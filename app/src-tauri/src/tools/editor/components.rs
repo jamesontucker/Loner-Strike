@@ -153,11 +153,11 @@ fn valid_mode(m: &str) -> bool {
 /// Where a pack lives in a game folder.
 pub fn pack_path(game_dir: &Path, map: &str, mode: Option<&str>) -> Result<PathBuf, String> {
     if !crate::maps::safe_arg(map) || map.len() > 31 {
-        return Err("That isn't a map name.".into());
+        return Err(crate::i18n::Msg::new("extras.thatIsntAMapName", "That isn't a map name.").en().into());
     }
     let file = match mode.filter(|m| !m.is_empty()) {
         Some(m) if valid_mode(m) => format!("{map}.{m}.ini"),
-        Some(_) => return Err("That isn't a mode id.".into()),
+        Some(_) => return Err(crate::i18n::Msg::new("tools.creatures.thatIsntAModeId", "That isn't a mode id.").en().into()),
         None => format!("{map}.ini"),
     };
     Ok(game_dir.join("addons").join("amxmodx").join("configs").join("components").join(file))
@@ -190,10 +190,10 @@ async fn api_save_pack(State(st): State<Shared>, Extension(ed): Extension<Ed>, h
             write_pack(&s.doc, req.map.trim())
         };
         if n == 0 {
-            return Err("There are no components (ls_ entities) in the map to save. Drag some in from Components.".into());
+            return Err(crate::i18n::Msg::new("tools.editor.components.thereAreNoComponentsLs", "There are no components (ls_ entities) in the map to save. Drag some in from Components.").en().into());
         }
         let dir = path.parent().ok_or("That folder can't be used.")?;
-        std::fs::create_dir_all(dir).map_err(|e| format!("Couldn't make the components folder ({e})."))?;
+        std::fs::create_dir_all(dir).map_err(|e| crate::i18n::Msg::new("tools.editor.components.couldntMakeTheComponentsFolder", "Couldn't make the components folder ({{reason}}).").arg("reason", &e).en())?;
         let rel = path.strip_prefix(&game).map(|p| p.to_string_lossy().replace('\\', "/")).unwrap_or_else(|_| path.to_string_lossy().to_string());
         // P5 (QA round 3): the same as the file there: nothing to save, no History entry, no .bak
         if std::fs::read(&path).is_ok_and(|old| old == text.as_bytes()) {
@@ -204,7 +204,7 @@ async fn api_save_pack(State(st): State<Shared>, Extension(ed): Extension<Ed>, h
         }
         let tmp = path.with_extension("ini.part");
         crate::safety::before("Map editor", "Saved the map's components", &path); // backups (P7, safety.rs)
-        std::fs::write(&tmp, text.as_bytes()).and_then(|_| std::fs::rename(&tmp, &path)).map_err(|e| format!("Couldn't write the component file ({e})."))?;
+        std::fs::write(&tmp, text.as_bytes()).and_then(|_| std::fs::rename(&tmp, &path)).map_err(|e| crate::i18n::Msg::new("tools.editor.components.couldntWriteTheComponentFile", "Couldn't write the component file ({{reason}}).").arg("reason", &e).en())?;
         Ok(json!({"ok": true, "count": n, "file": rel, "skipped": skipped}))
     })
     .await
@@ -222,12 +222,12 @@ async fn api_load_pack(State(st): State<Shared>, Extension(ed): Extension<Ed>, h
         let shipped = mine.parent().and_then(Path::parent).map(|c| c.join("gamemodes").join("components").join(mine.file_name().unwrap_or_default()));
         let path = [Some(mine.clone()), shipped].into_iter().flatten().find(|p| p.is_file()).ok_or("There's no component file for that map yet.")?;
         if std::fs::metadata(&path).map(|m| m.len()).unwrap_or(u64::MAX) > MAX_PACK {
-            return Err("That component file is too big.".into());
+            return Err(crate::i18n::Msg::new("tools.editor.components.thatComponentFileIsToo", "That component file is too big.").en().into());
         }
-        let text = String::from_utf8_lossy(&std::fs::read(&path).map_err(|e| format!("Couldn't read it ({e})."))?).to_string();
+        let text = String::from_utf8_lossy(&std::fs::read(&path).map_err(|e| crate::i18n::Msg::new("tools.editor.components.couldntReadWhy", "Couldn't read it ({{reason}}).").arg("reason", &e).en())?).to_string();
         let (ents, bad) = read_pack(&text);
         if ents.is_empty() {
-            return Err("That file has no components the editor can read.".into());
+            return Err(crate::i18n::Msg::new("tools.editor.components.thatFileHasNoComponents", "That file has no components the editor can read.").en().into());
         }
         let mut g = ed.lock();
         let s = g.as_mut().ok_or(NO_DOC)?;

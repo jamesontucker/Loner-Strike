@@ -1,6 +1,7 @@
 // Server names (the app's sharing::clean_name): Steam's server browser and master list take 64
 // bytes with the NUL, so 63 bytes of UTF-8. Counted in bytes, cut between characters (never
 // inside one), so "é" counts 2 and an emoji 4.
+import { tr } from "./i18n";
 
 export const MAX_NAME_BYTES = 63;
 
@@ -29,7 +30,7 @@ export function NameLeft({ name }: { name: string }) {
   if (left > 10) return null;
   return (
     <small className="name-left" aria-live="polite">
-      {left} left
+      {tr("common:charsLeft", { count: left })}
     </small>
   );
 }

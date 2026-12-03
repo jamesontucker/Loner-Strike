@@ -1,8 +1,12 @@
 // Comfort limits (limits.rs, the same ids): defaults, not hard caps. Adding a node that has one
 // adds its mode setting (a number variable lim_<id> in the "Limits" group) when the mode doesn't
 // have it yet: the creator sets its start value, hosts change it in mode settings.
+// The labels saved into the mode (the variable's name, the setting's label and help) stay English:
+// they go into the plugin and the game's mode settings. The Studio shows a limit variable that still
+// has its own name in the app's language (shownVarName, studio:limits.*).
 
 import type { GVariable, Graph } from "./schema";
+import { tr } from "../../../i18n";
 
 export type Limit = { id: string; label: string; default: number; lagAbove: number; max: number; kinds: string[] };
 
@@ -43,6 +47,14 @@ export const limitVar = (l: Limit): GVariable =>
     default: l.default,
     setting: { label: l.label, help: `A comfort limit (default ${l.default}). Higher may lag servers with many players.`, min: 1, max: l.max, step: 1, group: "Limits" },
   }) as GVariable;
+
+/** A variable's name as the Studio shows it: a limit setting that still has its saved English
+ *  name is shown in the app's language; any other name is the creator's own. */
+export function shownVarName(v: { id: string; name: string }): string {
+  if (!v.id.startsWith("lim_")) return v.name;
+  const l = LIMITS.find((x) => `lim_${x.id}` === v.id);
+  return l && v.name === l.label.slice(0, 30) ? tr(`studio:limits.${l.id}`) : v.name;
+}
 
 /** The graph with the limit settings a node of this type needs (unchanged when it has them). */
 export function withLimitVars(g: Graph, type: string): Graph {

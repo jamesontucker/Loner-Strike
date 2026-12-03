@@ -4,6 +4,8 @@
 import { post as postJson, ToolsError } from "../common/api";
 import { toNav, type Nav } from "../overlays";
 import type { Vec3 } from "../viewer/coords";
+import { tr, type Vars } from "../../../i18n";
+const tx = (k: string, v?: Vars) => tr(k, v, "navfix");
 
 /** One edit, as the app takes it. */
 export type Op =
@@ -72,13 +74,13 @@ export async function openFix(map: string, signal?: AbortSignal): Promise<FixSta
     r = await fetch(base(map), { credentials: "same-origin", headers: { "X-Panel": "1" }, signal });
   } catch (e) {
     if (e instanceof DOMException && e.name === "AbortError") throw e;
-    throw new FixError("Couldn't reach the app. Try again.");
+    throw new FixError(tx("couldntReachAppTry"));
   }
   let raw: Record<string, unknown>;
   try {
     raw = await r.json();
   } catch {
-    throw new FixError(r.status === 404 ? "The nav fixer isn't in this version of the app." : "Something went wrong opening the nav. Try again.");
+    throw new FixError(r.status === 404 ? tx("navFixerIsntVersion") : tx("somethingWentWrongOpening"));
   }
   return toState(raw);
 }
@@ -96,16 +98,16 @@ export const reloadNav = (map: string) => post(map, "reload");
 /** Starts rebuilding the bots' map knowledge for the saved nav (a setup job). */
 export async function rebuildKnowledge(map: string): Promise<string> {
   const r = await postJson<{ ok?: boolean; job?: string }>(`${base(map)}/rebuild`);
-  if (r.error || !r.job) throw new FixError(r.error ?? "The rebuild didn't start.");
+  if (r.error || !r.job) throw new FixError(r.error ?? tx("rebuildDidntStart"));
   return r.job;
 }
 
 /** Words for an area's attribute bits. */
-export const ATTRS: { bit: keyof Nav["attrBits"]; label: string; help: string }[] = [
-  { bit: "crouch", label: "Crouch", help: "Bots crouch here (vents, low gaps)." },
-  { bit: "jump", label: "Jump", help: "Bots jump here (onto a box, over a gap)." },
-  { bit: "precise", label: "Precise", help: "Bots walk carefully and don't cut corners (narrow beams, ledges)." },
-  { bit: "noJump", label: "No jump", help: "Bots never jump here." },
-];
+export const ATTRS = (): { bit: keyof Nav["attrBits"]; label: string; help: string }[] => ([
+  { bit: "crouch", label: tx("crouch"), help: tx("botsCrouchVentsLow") },
+  { bit: "jump", label: tx("jump"), help: tx("botsJumpOntoBox") },
+  { bit: "precise", label: tx("precise"), help: tx("botsWalkCarefullyDont") },
+  { bit: "noJump", label: tx("noJump"), help: tx("botsNeverJump") },
+]);
 
 export const DIRS = ["north", "east", "south", "west"];

@@ -1,0 +1,18 @@
+{
+  "anglesWatched": "盯守的角度",
+  "sees": "可见",
+  "corners": "拐角",
+  "areas_other": "{{count}} 个区域",
+  "hp": "{{name}} · {{hp}} HP",
+  "likeGameLightColors": "游戏效果：光照、颜色、天空、水面和透明部分都按 Counter-Strike 的画法绘制，并使用你游戏里的亮度和 gamma 设置。明亮：同样的效果但调亮，方便看清暗角。",
+  "look": "画面",
+  "openAround": "周围开阔度",
+  "reading": "正在读取 {{map}}…",
+  "preparedNewerLonerStrike": "这是由更新版本的 Loner-Strike 生成的。请更新应用后再查看。",
+  "unitsAverage": "平均 {{round}} 单位",
+  "damagedMap": "无法读取这张地图的 3D 数据，地图文件可能已损坏。",
+  "navArea": "导航区域 {{id}}",
+  "navAreaPlace": "导航区域 {{id}} · {{place}}",
+  "lookGame": "游戏效果",
+  "lookBright": "明亮"
+}

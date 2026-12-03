@@ -6,6 +6,7 @@ import { ComponentPanel } from "./ComponentPanel";
 import { KitPanel } from "./KitPanel"; // P5: mode map kits
 import { useP4 } from "./extras";
 import "./dialog.css";
+import { tr } from "../../../i18n";
 
 // P5: prefabs moved to the Content Browser (Content > Prefabs), so they're in one place with
 // models, sprites and sounds; Gameplay keeps components and mode kits.
@@ -17,21 +18,21 @@ export function LibraryPanel({ start }: { start?: "components" | "kits" }) {
   const placing = useP4((s) => s.placing);
   return (
     <section className="tools-panel p4-prefabs">
-      <div className="seg" role="group" aria-label="Gameplay">
+      <div className="seg" role="group" aria-label={tr("editor:libraryPanel.gameplay")}>
         <button type="button" aria-pressed={part === "components"} onClick={() => setPart("components")}>
-          Components
+          {tr("editor:libraryPanel.components")}
         </button>
         <button type="button" aria-pressed={part === "kits"} onClick={() => setPart("kits")}>
-          Mode kits
+          {tr("editor:libraryPanel.modeKits")}
         </button>
       </div>
       {placing && (
         <p className="banner p4-placing" role="status">
-          Click on the map to place {placing.name}. {placing.component ? "" : "R turns it, "}Shift keeps placing, Esc stops.
+          {tr(placing.component ? "editor:libraryPanel.placingComponent" : "editor:libraryPanel.placing", { name: placing.name })}
         </p>
       )}
       {part === "kits" ? <KitPanel /> : <ComponentPanel />}
-      <p className="small-note muted">Prefabs are in the Content panel (Content › Prefabs), with models, sprites and sounds.</p>
+      <p className="small-note muted">{tr("editor:libraryPanel.prefabsAreInTheContent")}</p>
     </section>
   );
 }

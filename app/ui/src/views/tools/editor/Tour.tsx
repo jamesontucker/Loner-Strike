@@ -9,6 +9,7 @@ import { create } from "zustand";
 import { useP5 } from "./p5store";
 import { keyHint } from "./Shortcuts";
 import { useEditor } from "./store";
+import { tr } from "../../../i18n";
 
 const KEY = "ls.editor.tour";
 
@@ -66,7 +67,7 @@ function finish(never = false) {
 // The first New map: "Starting a new map…" has just finished (watched from the start, as the
 // start screen's New map runs before the editor and its bar are there).
 useEditor.subscribe((now, before) => {
-  if (before.fileBusy === "Starting a new map…" && !now.fileBusy && now.doc) {
+  if (before.fileBusy === tr("editor:store.busy.new") && !now.fileBusy && now.doc) {
     const t = useTour.getState();
     if (!t.offered && !t.never && t.mode === null) t.set({ mode: "offer" });
   }
@@ -80,22 +81,22 @@ export function FirstMapTour() {
 
 function Offer() {
   return (
-    <aside className="banner p5-tour" role="dialog" aria-label="First map tour" aria-modal="false">
+    <aside className="banner p5-tour" role="dialog" aria-label={tr("editor:tour.firstMapTour")} aria-modal="false">
       <span>
-        <strong>New to making maps?</strong> A short tour: draw a room, hollow it, add a light and spawns, then play it. Each step ticks off as you do it.
+        <strong>{tr("editor:tour.newToMakingMaps")}</strong> {tr("editor:tour.aShortTourDraw")}
       </span>
       <div className="p5-tour-actions">
         <button type="button" className="btn small primary" onClick={() => (write({ offered: true, never: false }), startTour())}>
-          Start the tour
+          {tr("editor:tour.startTheTour")}
         </button>
         <button type="button" className="btn small" onClick={() => finish()}>
-          Not now
+          {tr("editor:tour.notNow")}
         </button>
         <button type="button" className="btn small" onClick={() => finish(true)}>
-          Don't show again
+          {tr("editor:tour.dontShowAgain")}
         </button>
       </div>
-      <span className="small-note muted">Help &gt; First map tour, any time.</span>
+      <span className="small-note muted">{tr("editor:tour.helpFirstMapTourAny")}</span>
     </aside>
   );
 }
@@ -118,11 +119,11 @@ function Steps() {
   const has = (c: string) => ents.some((e) => e.classname === c);
   const steps = useMemo(
     () => [
-      { short: "Room", done: !!st && brushes.size > st.brushes, text: `Draw a room: the Box tool${keyHint("tool.box")}, drag on the floor in the 3D view or in Top` },
-      { short: "Hollow", done: t.hollowed, text: `Hollow it${keyHint("edit.hollow")}: with the box picked, Hollow in Inspect makes walls round an empty middle` },
-      { short: "Light", done: !!st && ents.filter((e) => e.classname.startsWith("light")).length > st.lights, text: `Add a light: the Entity tool${keyHint("tool.entity")}, pick light, click inside the room` },
-      { short: "Spawns", done: has("info_player_start") && has("info_player_deathmatch"), text: "Spawns for both teams: info_player_start (CT) and info_player_deathmatch (T) inside the room (a new map has two of each: move them in)" },
-      { short: "Play", done: !!st && asked > st.playtests, text: `Play it${keyHint("map.playtest")}: Playtest compiles it and starts the game with bots` },
+      { short: tr("editor:tour.room"), done: !!st && brushes.size > st.brushes, text: tr("editor:tour.drawARoomTheBox", { keys: keyHint("tool.box") }) },
+      { short: tr("editor:tour.hollow"), done: t.hollowed, text: tr("editor:tour.hollowItWithTheBox", { keys: keyHint("edit.hollow") }) },
+      { short: tr("editor:tour.light"), done: !!st && ents.filter((e) => e.classname.startsWith("light")).length > st.lights, text: tr("editor:tour.addALightTheEntity", { entity: keyHint("tool.entity") }) },
+      { short: tr("editor:tour.spawns"), done: has("info_player_start") && has("info_player_deathmatch"), text: tr("editor:tour.spawnsForBothTeamsInfo") },
+      { short: tr("editor:tour.play"), done: !!st && asked > st.playtests, text: tr("editor:tour.playItPlaytestCompiles", { keys: keyHint("map.playtest") }) },
     ],
     [st, brushes, ents, t.hollowed, asked], // eslint-disable-line react-hooks/exhaustive-deps
   );
@@ -130,8 +131,8 @@ function Steps() {
   const all = n === steps.length;
   const next = steps.find((s) => !s.done);
   return (
-    <aside className="banner p5-tour p5-tour-on" role="complementary" aria-label="First map tour">
-      <strong>First map tour</strong>
+    <aside className="banner p5-tour p5-tour-on" role="complementary" aria-label={tr("editor:tour.firstMapTour")}>
+      <strong>{tr("editor:tour.firstMapTour")}</strong>
       <span className="muted">
         {n} of {steps.length}
       </span>
@@ -145,12 +146,12 @@ function Steps() {
           </li>
         ))}
       </ol>
-      {!t.folded && <span className="p5-tour-next">{all ? "That's a map. Save it (File > Save) to keep it as a project." : next?.text}</span>}
+      {!t.folded && <span className="p5-tour-next">{all ? tr("editor:tour.thatsAMapSave") : next?.text}</span>}
       <span className="p5-tour-actions">
-        <button type="button" className="btn small icon" aria-label={t.folded ? "Show the next step" : "Hide the next step"} title={t.folded ? "Show what to do next" : "Just the ticks"} onClick={() => t.set({ folded: !t.folded })}>
+        <button type="button" className="btn small icon" aria-label={t.folded ? tr("editor:tour.showTheNextStep") : tr("editor:tour.hideTheNextStep")} title={t.folded ? tr("editor:tour.showWhatToDoNext") : tr("editor:tour.justTheTicks")} onClick={() => t.set({ folded: !t.folded })}>
           {t.folded ? "▸" : "◂"}
         </button>
-        <button type="button" className="btn small icon" aria-label="Close the tour" title="Close (Help > First map tour brings it back)" onClick={() => finish()}>
+        <button type="button" className="btn small icon" aria-label={tr("editor:tour.closeTheTour")} title={tr("editor:tour.closeHelpFirstMapTour")} onClick={() => finish()}>
           ×
         </button>
       </span>

@@ -3,6 +3,7 @@
 // read while it is. Pure, so it's tested without a game (studio.test.ts).
 
 import type { DebugEvent } from "./studioApi";
+import { fmtNumber, tr } from "../../../i18n";
 
 export type NodeRun = {
   count: number;
@@ -70,7 +71,7 @@ export function applyEvents(s: DebugState, events: DebugEvent[], isEvent: (node:
         if (node) touch(node, (r) => ({ ...r, result: typeof ev.result === "string" ? ev.result : undefined, at: now }));
         break;
       case "node_error":
-        if (node) touch(node, (r) => ({ ...r, error: typeof ev.message === "string" ? ev.message : "Something went wrong here.", at: now }));
+        if (node) touch(node, (r) => ({ ...r, error: typeof ev.message === "string" ? ev.message : tr("studio:debugLog.somethingWentWrong"), at: now }));
         break;
       case "breakpoint_hit":
         if (!node) break;
@@ -123,14 +124,14 @@ export function pathPairs(path: string[]): Set<string> {
 export function describe(ev: DebugEvent, title: (node: string) => string): string {
   const n = ev.node ? title(ev.node) : "";
   switch (ev.e) {
-    case "session": return `Map ${String(ev.map ?? "")} loaded: the debugger is connected.`;
-    case "node_enter": return `${n} ran`;
+    case "session": return tr("studio:debugLog.session", { map: String(ev.map ?? "") });
+    case "node_enter": return tr("studio:debugLog.ran", { node: n });
     case "node_exit": return `${n}: ${String(ev.result ?? "done")}`;
     case "node_error": return `${n}: ${String(ev.message ?? "error")}`;
-    case "breakpoint_hit": return `Paused at ${n}`;
-    case "world_paused": return "The world is paused";
-    case "world_resumed": return `Resumed (paused for ${Number(ev.paused ?? 0).toFixed(1)} s)`;
-    case "vars": return `Round ${String(ev.round)}, ${String(ev.phase)}`;
+    case "breakpoint_hit": return tr("studio:debugLog.pausedAt", { node: n });
+    case "world_paused": return tr("studio:debugLog.worldPaused");
+    case "world_resumed": return tr("studio:debugLog.resumed", { seconds: fmtNumber(Number(ev.paused ?? 0), { minimumFractionDigits: 1, maximumFractionDigits: 1 }) });
+    case "vars": return tr("studio:debugLog.round", { round: String(ev.round), phase: String(ev.phase) });
     default: return ev.e;
   }
 }

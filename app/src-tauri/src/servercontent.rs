@@ -77,7 +77,7 @@ pub fn plan(section: &str, mod_id: i64, files: &[PathBuf]) -> Result<(Vec<(PathB
                 }
             }
             if out.is_empty() {
-                return Err("That download has no weapon models (v_, p_ or w_ files) to use on a server.".into());
+                return Err(crate::i18n::Msg::new("servercontent.thatDownloadHasNoWeapon", "That download has no weapon models (v_, p_ or w_ files) to use on a server.").en().into());
             }
             Ok((out, json!({"weapons": weapons})))
         }
@@ -88,7 +88,7 @@ pub fn plan(section: &str, mod_id: i64, files: &[PathBuf]) -> Result<(Vec<(PathB
                 let n = name_of(f).to_lowercase();
                 n.strip_suffix(".mdl").is_some_and(|s| !(s.ends_with('t') && stems.iter().any(|o| *o == s[..s.len() - 1])))
             });
-            let Some(main) = main else { return Err("That download has no player model (.mdl) in it.".into()) };
+            let Some(main) = main else { return Err(crate::i18n::Msg::new("servercontent.thatDownloadHasNoPlayer", "That download has no player model (.mdl) in it.").en().into()) };
             let stem = name_of(main).to_lowercase().trim_end_matches(".mdl").to_string();
             out.push((main.clone(), format!("models/player/{tag}/{tag}.mdl")));
             if let Some(t) = files.iter().find(|f| name_of(f).to_lowercase() == format!("{stem}t.mdl")) {
@@ -96,7 +96,7 @@ pub fn plan(section: &str, mod_id: i64, files: &[PathBuf]) -> Result<(Vec<(PathB
             }
             Ok((out, json!({"player": tag})))
         }
-        _ => Err("Only weapon skins and player models can be used on a server.".into()),
+        _ => Err(crate::i18n::Msg::new("servercontent.onlyWeaponSkinsAndPlayer", "Only weapon skins and player models can be used on a server.").en().into()),
     }
 }
 
@@ -135,8 +135,8 @@ pub fn save(game_dir: &Path, items: &[Value]) -> Result<(), String> {
     let _l = LOCK.lock().unwrap_or_else(|e| e.into_inner());
     let dir = game_dir.join(DATA);
     std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
-    crate::sys::write_atomic(&list_path(game_dir), serde_json::to_string_pretty(items).unwrap_or_default().as_bytes()).map_err(|e| format!("Couldn't save the list ({e})."))?;
-    crate::sys::write_atomic(&dir.join("content.ini"), ini_text(items).as_bytes()).map_err(|e| format!("Couldn't save content.ini ({e})."))?;
+    crate::sys::write_atomic(&list_path(game_dir), serde_json::to_string_pretty(items).unwrap_or_default().as_bytes()).map_err(|e| crate::i18n::Msg::new("modevote.couldntSaveTheList", "Couldn't save the list ({{reason}}).").arg("reason", &e).en())?;
+    crate::sys::write_atomic(&dir.join("content.ini"), ini_text(items).as_bytes()).map_err(|e| crate::i18n::Msg::new("servercontent.couldntSaveContentIni", "Couldn't save content.ini ({{reason}}).").arg("reason", &e).en())?;
     crate::servers::mark_changed_dir(game_dir);
     Ok(())
 }
@@ -146,7 +146,7 @@ pub fn add(game_dir: &Path, section: &str, mod_id: i64, info: &Value, files: &[P
     let (copies, what) = plan(section, mod_id, files)?;
     let mut items = load(game_dir);
     if items.iter().any(|i| i["mod"].as_i64() == Some(mod_id) && i["section"] == section) {
-        return Err("That's already on this server. Remove it first to add another version.".into());
+        return Err(crate::i18n::Msg::new("servercontent.thatsAlreadyOnThisServer", "That's already on this server. Remove it first to add another version.").en().into());
     }
     let mut placed = Vec::new();
     for (src, rel) in &copies {
@@ -154,7 +154,7 @@ pub fn add(game_dir: &Path, section: &str, mod_id: i64, info: &Value, files: &[P
         if let Some(d) = dest.parent() {
             std::fs::create_dir_all(d).map_err(|e| e.to_string())?;
         }
-        std::fs::copy(src, &dest).map_err(|e| format!("Couldn't copy {rel} ({e})."))?;
+        std::fs::copy(src, &dest).map_err(|e| crate::i18n::Msg::new("extras.couldntCopy", "Couldn't copy {{path}} ({{reason}}).").arg("path", &rel).arg("reason", &e).en())?;
         placed.push(rel.clone());
     }
     let mut item = json!({
@@ -233,9 +233,9 @@ async fn api_set(State(st): State<Shared>, headers: HeaderMap, Json(req): Json<S
     if !from_panel(&headers) {
         return (StatusCode::FORBIDDEN, Json(json!({"error": "forbidden"})));
     }
-    let Some(g) = st.game() else { return (StatusCode::OK, Json(json!({"error": "Couldn't find the server."}))) };
+    let Some(g) = st.game() else { return (StatusCode::OK, Json(json!({"error": crate::i18n::Msg::new("servercontent.couldntFindTheServer", "Couldn't find the server.").en()}))) };
     if req.who.as_deref().is_some_and(|w| !WHO.contains(&w)) {
-        return (StatusCode::BAD_REQUEST, Json(json!({"error": "Unknown choice."})));
+        return (StatusCode::BAD_REQUEST, Json(json!({"error": crate::i18n::Msg::new("servercontent.unknownChoice", "Unknown choice.").en()})));
     }
     let r = tokio::task::spawn_blocking(move || {
         let mut items = load(&g.dir);
@@ -250,7 +250,7 @@ async fn api_set(State(st): State<Shared>, headers: HeaderMap, Json(req): Json<S
         Ok::<_, String>(json!({"ok": true}))
     })
     .await
-    .unwrap_or_else(|_| Err("Loner-Strike hit an internal error. Try again.".into()));
+    .unwrap_or_else(|_| Err(crate::i18n::Msg::new("browser.lonerStrikeHitAnInternal", "Loner-Strike hit an internal error. Try again.").en().into()));
     match r {
         Ok(v) => (StatusCode::OK, Json(v)),
         Err(e) => (StatusCode::OK, Json(json!({"error": e}))),

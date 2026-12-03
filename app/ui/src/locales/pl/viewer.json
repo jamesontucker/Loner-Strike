@@ -1,0 +1,21 @@
+{
+  "anglesWatched": "Pilnowane kąty",
+  "sees": "Widzi",
+  "corners": "Rogi",
+  "areas_one": "Obszary: {{count}}",
+  "areas_few": "Obszary: {{count}}",
+  "areas_many": "Obszary: {{count}}",
+  "areas_other": "Obszary: {{count}}",
+  "hp": "{{name}} · {{hp}} HP",
+  "likeGameLightColors": "Jak w grze: światło, kolory, niebo, woda i przezroczyste elementy tak, jak rysuje je Counter-Strike, z twoimi ustawieniami jasności i gammy z gry. Jasny: to samo, ale rozjaśnione, żeby zajrzeć w ciemne kąty.",
+  "look": "Wygląd",
+  "openAround": "Przestrzeń wokół",
+  "reading": "Wczytywanie: {{map}}…",
+  "preparedNewerLonerStrike": "To przygotowała nowsza wersja Loner-Strike. Zaktualizuj aplikację, żeby to zobaczyć.",
+  "unitsAverage": "Średnio {{round}} jedn.",
+  "damagedMap": "Nie udało się odczytać danych 3D tej mapy. Plik mapy może być uszkodzony.",
+  "navArea": "Obszar nava {{id}}",
+  "navAreaPlace": "Obszar nava {{id}} · {{place}}",
+  "lookGame": "Jak w grze",
+  "lookBright": "Jasny"
+}

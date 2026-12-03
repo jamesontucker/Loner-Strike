@@ -84,7 +84,7 @@ fn start_download(m: &'static Model) -> Result<(), String> {
     {
         let mut d = DOWNLOAD.lock().unwrap_or_else(|e| e.into_inner());
         if d.as_ref().is_some_and(|d| !d.done) {
-            return Err("Another download is still going. Try again when it's done.".into());
+            return Err(crate::i18n::Msg::new("smartchat.anotherDownloadIsStillGoing", "Another download is still going. Try again when it's done.").en().into());
         }
         let rt = if runtime::server_exe().is_some() { 0 } else { catalog::runtime().map(|r| r.size).unwrap_or(0) };
         *d = Some(Download { id: m.id.into(), got: 0, total: m.size + rt, done: false, error: None });
@@ -397,8 +397,8 @@ async fn api_set(State(st): State<Shared>, headers: HeaderMap, on: Option<axum::
     if let Some(id) = &req.model {
         match catalog::model(id) {
             Some(m) if runtime::has_model(m) => {}
-            Some(_) => return (StatusCode::OK, Json(json!({"error": "Download that model first."}))),
-            None => return (StatusCode::OK, Json(json!({"error": "That model isn't in the list."}))),
+            Some(_) => return (StatusCode::OK, Json(json!({"error": crate::i18n::Msg::new("smartchat.downloadThatModelFirst", "Download that model first.").en()}))),
+            None => return (StatusCode::OK, Json(json!({"error": crate::i18n::Msg::new("smartchat.modelIsntList", "That model isn't in the list.").en()}))),
         }
     }
     edit_settings(|s| {
@@ -424,9 +424,9 @@ async fn api_download(headers: HeaderMap, on: Option<axum::Extension<crate::serv
     if !from_panel(&headers) || !crate::server::owner(&on, &phone) {
         return forbidden();
     }
-    let Some(m) = catalog::model(&req.id) else { return (StatusCode::OK, Json(json!({"error": "That model isn't in the list."}))) };
+    let Some(m) = catalog::model(&req.id) else { return (StatusCode::OK, Json(json!({"error": crate::i18n::Msg::new("smartchat.modelIsntList", "That model isn't in the list.").en()}))) };
     if catalog::runtime().is_none() {
-        return (StatusCode::OK, Json(json!({"error": "Smarter chat doesn't run on this kind of computer yet."})));
+        return (StatusCode::OK, Json(json!({"error": crate::i18n::Msg::new("smartchat.smarterChatDoesntRun", "Smarter chat doesn't run on this kind of computer yet.").en()})));
     }
     match start_download(m) {
         Ok(()) => (StatusCode::OK, Json(json!({"ok": true}))),
@@ -438,9 +438,9 @@ async fn api_remove(State(st): State<Shared>, headers: HeaderMap, Json(req): Jso
     if !from_panel(&headers) {
         return forbidden();
     }
-    let Some(m) = catalog::model(&req.id) else { return (StatusCode::OK, Json(json!({"error": "That model isn't in the list."}))) };
+    let Some(m) = catalog::model(&req.id) else { return (StatusCode::OK, Json(json!({"error": crate::i18n::Msg::new("smartchat.modelIsntList", "That model isn't in the list.").en()}))) };
     if DOWNLOAD.lock().unwrap_or_else(|e| e.into_inner()).as_ref().is_some_and(|d| d.id == m.id && !d.done) {
-        return (StatusCode::OK, Json(json!({"error": "It's still downloading."})));
+        return (StatusCode::OK, Json(json!({"error": crate::i18n::Msg::new("smartchat.itsStillDownloading", "It's still downloading.").en()})));
     }
     let res = tokio::task::spawn_blocking(move || {
         // stop it first if it's running (Windows can't delete an open file)
@@ -474,7 +474,7 @@ async fn api_remove(State(st): State<Shared>, headers: HeaderMap, Json(req): Jso
     .await;
     match res {
         Ok(Ok(())) | Ok(Err(_)) if !runtime::has_model(m) => (StatusCode::OK, Json(json!({"ok": true}))),
-        _ => (StatusCode::OK, Json(json!({"error": "Couldn't remove it. Close anything using it and try again."}))),
+        _ => (StatusCode::OK, Json(json!({"error": crate::i18n::Msg::new("smartchat.couldntRemoveItCloseAnything", "Couldn't remove it. Close anything using it and try again.").en()}))),
     }
 }
 
@@ -494,7 +494,7 @@ async fn api_try_start(State(st): State<Shared>, headers: HeaderMap, on: Option<
         return forbidden();
     }
     let m = req.model.as_deref().and_then(catalog::model).filter(|m| runtime::has_model(m)).or_else(chosen);
-    let Some(m) = m else { return (StatusCode::OK, Json(json!({"error": "Download a model first."}))) };
+    let Some(m) = m else { return (StatusCode::OK, Json(json!({"error": crate::i18n::Msg::new("smartchat.downloadAModelFirst", "Download a model first.").en()}))) };
     let changed = with_run(|r| {
         let changed = r.trial.map_or(true, |(t, _)| t.id != m.id);
         if changed {
@@ -537,7 +537,7 @@ async fn api_try(headers: HeaderMap, on: Option<axum::Extension<crate::server::O
     });
     let message = reply::plain(&req.message, 160);
     if message.is_empty() {
-        return (StatusCode::OK, Json(json!({"error": "Type something first."})));
+        return (StatusCode::OK, Json(json!({"error": crate::i18n::Msg::new("smartchat.typeSomethingFirst", "Type something first.").en()})));
     }
     let map = req.map.map(|m| reply::plain(&m, 31)).filter(|m| !m.is_empty()).unwrap_or_else(|| "de_dust2".into());
     let jobs: Vec<_> = SAMPLES
@@ -564,9 +564,9 @@ async fn api_try(headers: HeaderMap, on: Option<axum::Extension<crate::server::O
         let base = json!({"bot": r.bot, "persona": reply::persona_text(&r.persona), "mood": r.mood});
         let extra = match res {
             Ok(w) => json!({"text": w.text, "action": w.action, "rejected": w.raw, "ms": w.ms}),
-            Err(e) if e == "not ready" => json!({"error": "The model isn't ready yet."}),
-            Err(e) if e.contains("timed out") || e.contains("timeout") => json!({"error": "Too slow, so a written line would be used."}),
-            Err(_) => json!({"error": "No answer from the model."}),
+            Err(e) if e == "not ready" => json!({"error": crate::i18n::Msg::new("smartchat.modelIsntReady", "The model isn't ready yet.").en()}),
+            Err(e) if e.contains("timed out") || e.contains("timeout") => json!({"error": crate::i18n::Msg::new("smartchat.tooSlowSoAWritten", "Too slow, so a written line would be used.").en()}),
+            Err(_) => json!({"error": crate::i18n::Msg::new("smartchat.noAnswerFromTheModel", "No answer from the model.").en()}),
         };
         let mut v = base;
         if let (Value::Object(a), Value::Object(b)) = (&mut v, extra) {

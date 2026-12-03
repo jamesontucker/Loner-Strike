@@ -300,7 +300,7 @@ fn each_line(mut r: impl BufRead, mut f: impl FnMut(&str)) -> Result<(), String>
     loop {
         buf.clear();
         // (read a capped amount per line: a file with no newlines can't grow the buffer forever)
-        let n = std::io::Read::take(&mut r, MAX_LINE as u64 + 1).read_until(b'\n', &mut buf).map_err(|e| format!("Couldn't read the file: {e}"))?;
+        let n = std::io::Read::take(&mut r, MAX_LINE as u64 + 1).read_until(b'\n', &mut buf).map_err(|e| crate::i18n::Msg::new("tools.replay.couldntReadTheFile", "Couldn't read the file: {{reason}}").arg("reason", &e).en())?;
         if n == 0 {
             return Ok(());
         }
@@ -312,7 +312,7 @@ fn each_line(mut r: impl BufRead, mut f: impl FnMut(&str)) -> Result<(), String>
             // skip the rest of an overlong line
             loop {
                 buf.clear();
-                let m = std::io::Read::take(&mut r, MAX_LINE as u64).read_until(b'\n', &mut buf).map_err(|e| format!("Couldn't read the file: {e}"))?;
+                let m = std::io::Read::take(&mut r, MAX_LINE as u64).read_until(b'\n', &mut buf).map_err(|e| crate::i18n::Msg::new("tools.replay.couldntReadTheFile", "Couldn't read the file: {{reason}}").arg("reason", &e).en())?;
                 total += m as u64;
                 if total > MAX_FILE {
                     return Err(too_big(total));
@@ -542,7 +542,7 @@ pub fn parse_recording(r: impl BufRead) -> Result<Recording, String> {
         rec.heat = heat;
     }
     if rec.cols.len() == 0 && rec.kills.is_empty() && rec.rounds.is_empty() {
-        return Err("This file isn't a recording (no players, kills or rounds in it). Recordings are the CSV files gm_simrec writes.".into());
+        return Err(crate::i18n::Msg::new("tools.replay.thisFileIsntARecording", "This file isn't a recording (no players, kills or rounds in it). Recordings are the CSV files gm_simrec writes.").en().into());
     }
     Ok(rec)
 }
@@ -748,7 +748,7 @@ pub fn parse_trace(r: impl BufRead, rec: &Recording) -> Result<Value, String> {
     })?;
     finish(cur, &mut best);
     let Some(seg) = best else {
-        return Err("This trace file has no bot lines in it.".into());
+        return Err(crate::i18n::Msg::new("tools.replay.thisTraceFileHasNo", "This trace file has no bot lines in it.").en().into());
     };
     let bots: Vec<Value> = seg.rows.into_iter().map(|(id, rows)| json!({"id": id, "rows": rows})).collect();
     Ok(json!({

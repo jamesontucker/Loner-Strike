@@ -132,7 +132,7 @@ fn wait_first(rcon: &crate::rcon::Rcon, child: &mut std::process::Child, dir: &P
                 started = Instant::now();
             }
             None if closed => return Err("crashed".into()),
-            None if started.elapsed() > Duration::from_secs(240) => return Err("The hidden server didn't come up in time.".into()),
+            None if started.elapsed() > Duration::from_secs(240) => return Err(crate::i18n::Msg::new("tools.studio.testrun.theHiddenServerDidntCome", "The hidden server didn't come up in time.").en().into()),
             None => std::thread::sleep(Duration::from_millis(700)),
         }
     }
@@ -153,7 +153,7 @@ fn wait_up(rcon: &crate::rcon::Rcon, child: &mut std::process::Child, secs: u64)
         }
         std::thread::sleep(Duration::from_millis(700));
     }
-    Err("The hidden server didn't come up in time.".into())
+    Err(crate::i18n::Msg::new("tools.studio.testrun.theHiddenServerDidntCome", "The hidden server didn't come up in time.").en().into())
 }
 
 fn avg(v: &[(f64, f64, f64)]) -> Option<(f64, f64, f64)> {
@@ -250,7 +250,7 @@ fn prepare(st: &Shared) -> Result<(Hidden, std::sync::Arc<crate::game::Game>), S
     let game = st.local_game().ok_or(super::NO_GAME)?;
     let client = crate::servers::client(st).ok_or(super::NO_GAME)?;
     if client.kind == "crossover" && !Path::new(crate::servers::CROSSOVER_WINE).is_file() {
-        return Err("CrossOver isn't installed in Applications. The hidden server runs through it, like the game.".into());
+        return Err(crate::i18n::Msg::new("navs.crossoverIsntInstalledInApplications", "CrossOver isn't installed in Applications. The hidden server runs through it, like the game.").en().into());
     }
     let gf = super::super::health::game_folder(&game).to_string();
     // (tests never use the player's real servers folder: LS_SERVERS_DIR points at a test one,
@@ -561,7 +561,7 @@ fn run(st: &Shared, g: Graph) -> Result<Value, String> {
         problems.push(json!({"level": "error", "node": node, "message": msg}));
     }
     if !runtime.is_empty() {
-        summary.push(format!("{} run-time error{} in the mode.", runtime.len(), if runtime.len() == 1 { "" } else { "s" }));
+        summary.push(crate::i18n::Msg::plural("tools.studio.testrun.runTimeErrorsMode", "{{count}} run-time error in the mode.", "{{count}} run-time errors in the mode.").count(runtime.len()).en());
     }
     for (node, m) in &node_errors {
         warn = true;

@@ -1,0 +1,70 @@
+{
+  "post": {
+    "couldntReachTheApp": "Uygulamaya ulaşılamadı."
+  },
+  "useCopy": {
+    "lostTrackOfTheCopy": "Kopyalamanın izini kaybettik. Neyin geldiğini görmek için sunucunun haritalarına bak.",
+    "copied": "Kopyalandı.",
+    "couldntCopyThoseMaps": "Bu haritalar kopyalanamadı.",
+    "stopping": "Durduruluyor…"
+  },
+  "copyProgress": {
+    "copyingMaps": "Haritalar kopyalanıyor…",
+    "stop": "Durdur",
+    "mapsAlreadyCopiedStayOn": "Kopyalanmış haritalar sunucuda kalır."
+  },
+  "copyToServers": {
+    "copyToAServer": "{{map}} haritasını sunucuya kopyala",
+    "theMapGoesWithWhat": "Harita, ihtiyaç duyduğu her şeyle birlikte gider (texture'lar, gökyüzü, modeller, sesler, botların dosyası). Sunucuda zaten olan dosyalar olduğu gibi kalır.",
+    "lookingAtYourServers": "Sunucuların kontrol ediliyor…",
+    "youHaveNoServersThat": "Henüz kurulmuş bir sunucun yok.",
+    "servers": "Sunucular",
+    "hasIt": "Var",
+    "notInYourGame": "Oyununda yok",
+    "conditionZero": "Condition Zero",
+    "cs16": "CS 1.6",
+    "isAConditionZeroMap": "{{map}} bir Condition Zero haritası. Genelde CS 1.6'da da çalışır, ama açıldığını kontrol et.",
+    "copy": "Kopyala",
+    "close": "Kapat",
+    "copyToServers_other": "{{count}} sunucuya kopyala"
+  },
+  "copyFromGame": {
+    "copyingMapsTo": "Haritalar kopyalanıyor: {{name}}…",
+    "copyMapsFromYourGame": "Oyunundan harita kopyala",
+    "mapsInYourGameThat": "Oyununda olup {{name}} sunucusunda henüz olmayan haritalar. Her biri ihtiyaç duyduklarıyla birlikte gider; sunucuda zaten olan dosyalar olduğu gibi kalır.",
+    "lookingAtYourMaps": "Haritaların kontrol ediliyor…",
+    "hasEveryMapYourGame": "{{name}} sunucusunda oyunundaki tüm haritalar var.",
+    "searchYourMaps": "Haritalarında ara",
+    "searchMaps": "Harita ara",
+    "mapType": "Harita türü",
+    "selectAll": "Tümünü seç",
+    "clear": "Temizle",
+    "noMapsPickedYet": "Henüz harita seçilmedi",
+    "yourMaps": "Haritaların",
+    "conditionZero": "Condition Zero · ",
+    "noMapsMatch": "Eşleşen harita yok.",
+    "conditionZeroMapsUsuallyWork": "Condition Zero haritaları genelde CS 1.6'da da çalışır, ama açıldıklarını kontrol et.",
+    "copy": "Kopyala",
+    "copying": "Kopyalanıyor…",
+    "close": "Kapat",
+    "pickedSize_other": "{{count}} harita, {{size}}",
+    "copyMaps_other": "{{count}} harita kopyala"
+  },
+  "copyNote": {
+    "playersDownloadEachMapThe": "Oyuncular her haritayı ilk oynandığında indirir. Sunucuda Hızlı indirme yoksa büyük koleksiyonlar yavaş iner (Döngü ve ekstralar, Hızlı indirme)."
+  },
+  "cats": {
+    "recentlyPlayed": "Son oynananlar",
+    "bombDefusal": "Bomba imha",
+    "hostageRescue": "Rehine kurtarma",
+    "arenaFun": "Arena ve eğlence",
+    "all": "Tümü",
+    "favorites": "Favoriler",
+    "objectives": "Görev haritaları",
+    "surf": "Surf",
+    "other": "Diğer"
+  },
+  "busy": {
+    "copyingMap": "{{map}} kopyalanıyor…"
+  }
+}

@@ -14,6 +14,8 @@ import { useTools } from "../../../stores/tools";
 import { gsToThree, ROOT_ROTATION, type Vec3 } from "../viewer/coords";
 import { viewElement } from "./Marquee";
 import { selectionBounds, snap, useEditor, type ViewId } from "./store";
+import { tr } from "../../../i18n";
+import { modPrefix } from "../../../i18n/keys";
 
 type FlatView = Exclude<ViewId, "3d">;
 /** The axis a flat view looks along, and its two screen axes (right, up) in GoldSrc. */
@@ -167,7 +169,7 @@ export function FlatHandles({ view }: { view: FlatView }) {
         const back = new THREE.Matrix4().makeTranslation(-pivot[0], -pivot[1], -pivot[2]);
         useEditor.setState({ preview: t.multiply(sh).multiply(back) });
         setDrag([lo0, hi0]);
-        useTools.getState().setHover(`Shear ${Math.round(d * 100) / 100} units`);
+        useTools.getState().setHover(tr("editor:flatHandles.shear", { units: Math.round(d * 100) / 100 }));
         s.invalidate();
       };
       const up = async () => {
@@ -217,7 +219,7 @@ export function FlatHandles({ view }: { view: FlatView }) {
         useEditor.setState({ preview: scaleAbout(f, pivot) });
         setDrag([lo, hi]);
         const size = [u, v].map((i) => Math.round((hi[i] - lo[i]) * 100) / 100);
-        useTools.getState().setHover(`Size ${size[0]} × ${size[1]} (${/Mac/.test(navigator.platform) ? "⌘" : "Ctrl"}-drag an edge's middle to shear)`);
+        useTools.getState().setHover(tr("editor:flatHandles.size", { width: size[0], height: size[1], mod: modPrefix() }));
         s.invalidate();
       };
       const up = async () => {
@@ -325,7 +327,7 @@ export function startFlatMove(ev: PointerEvent, st: RootState, view: FlatView, o
     d = [0, 0, 0];
     for (const ax of [u, v]) d[ax] = round(snap(b0[0][ax] + p[ax] - start[ax]) - b0[0][ax]);
     useEditor.setState({ preview: new THREE.Matrix4().makeTranslation(d[0], d[1], d[2]) });
-    useTools.getState().setHover(`Move ${d[u]}, ${d[v]}`);
+    useTools.getState().setHover(tr("editor:flatHandles.moveBy", { du: d[u], dv: d[v] }));
     st.invalidate();
   };
   const up = async () => {

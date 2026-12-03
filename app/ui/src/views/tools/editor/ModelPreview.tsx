@@ -4,6 +4,7 @@
 import { useEffect, useState } from "react";
 import { getModel, type ModelBundle } from "../assets/assetsApi";
 import { ModelView } from "../assets/ModelView";
+import { tr } from "../../../i18n";
 
 const FOLDERS = ["cstrike", "cstrike_downloads", "czero", "valve"];
 
@@ -27,11 +28,11 @@ export default function ModelPreview({ path }: { path: string }) {
           if (ac.signal.aborted) return;
         }
       }
-      setError(`${rel} isn't in the game's folders, or it couldn't be read.`);
+      setError(tr("editor:modelPreview.isntInTheGamesFolders", { path: rel }));
     })();
     return () => ac.abort();
   }, [path]);
   if (error) return <span className="muted">{error}</span>;
-  if (!got) return <span className="muted"><span className="spinner" aria-hidden="true" /> Opening the model…</span>;
+  if (!got) return <span className="muted"><span className="spinner" aria-hidden="true" /> {tr("editor:modelPreview.openingTheModel")}</span>;
   return <ModelView key={lost} item={got.item} bundle={got.bundle} skin={0} body={[]} anim={null} playing={false} wire={false} onLost={() => setTimeout(() => setLost((n) => n + 1), 500)} />;
 }

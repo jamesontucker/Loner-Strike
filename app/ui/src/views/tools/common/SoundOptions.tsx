@@ -4,6 +4,8 @@
 
 import { useState } from "react";
 import "./soundOptions.css";
+import { tr, type Vars } from "../../../i18n";
+const tx = (k: string, v?: Vars) => tr(k, v, "toolsCommon");
 
 export type SoundOpts = { rate: 11025 | 22050 | 44100; bits: 8 | 16; stereo: boolean; trim: boolean };
 export const SOUND_DEFAULTS: SoundOpts = { rate: 22050, bits: 16, stereo: false, trim: false };
@@ -46,28 +48,28 @@ export function SoundOptions() {
   };
   return (
     <details className="ai-sound-opts">
-      <summary>Sound options</summary>
-      <p className="muted">WAV, MP3, Ogg and FLAC become a WAV the game plays well.</p>
+      <summary>{tx("soundOptions")}</summary>
+      <p className="muted">{tx("wavMp3OggFlac")}</p>
       <label>
-        Rate{" "}
-        <select value={o.rate} aria-label="Sample rate" onChange={(e) => set({ rate: Number(e.target.value) as SoundOpts["rate"] })}>
-          <option value={11025}>11 kHz (small)</option>
-          <option value={22050}>22 kHz</option>
-          <option value={44100}>44.1 kHz</option>
+        {tx("rate")}{" "}
+        <select value={o.rate} aria-label={tx("sampleRate")} onChange={(e) => set({ rate: Number(e.target.value) as SoundOpts["rate"] })}>
+          <option value={11025}>{tx("n11KhzSmall")}</option>
+          <option value={22050}>{tx("n22Khz")}</option>
+          <option value={44100}>{tx("n441Khz")}</option>
         </select>
       </label>
       <label>
-        Bits{" "}
-        <select value={o.bits} aria-label="Bit depth" onChange={(e) => set({ bits: Number(e.target.value) as SoundOpts["bits"] })}>
+        {tx("bits")}{" "}
+        <select value={o.bits} aria-label={tx("bitDepth")} onChange={(e) => set({ bits: Number(e.target.value) as SoundOpts["bits"] })}>
           <option value={16}>16-bit</option>
-          <option value={8}>8-bit (small)</option>
+          <option value={8}>{tx("n8BitSmall")}</option>
         </select>
       </label>
-      <label className="tl-check" title="Stereo plays only for sounds without a place in the world (music, menus). Sounds in the world are mono.">
-        <input type="checkbox" checked={o.stereo} onChange={(e) => set({ stereo: e.target.checked })} /> 2D only (keep stereo)
+      <label className="tl-check" title={tx("stereoPlaysSoundsWithout")}>
+        <input type="checkbox" checked={o.stereo} onChange={(e) => set({ stereo: e.target.checked })} /> {tx("n2dKeepStereo")}
       </label>
       <label className="tl-check">
-        <input type="checkbox" checked={o.trim} onChange={(e) => set({ trim: e.target.checked })} /> Trim silence
+        <input type="checkbox" checked={o.trim} onChange={(e) => set({ trim: e.target.checked })} /> {tx("trimSilence")}
       </label>
     </details>
   );

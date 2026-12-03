@@ -10,6 +10,7 @@ import { useEffect, useState } from "react";
 import { Info } from "../../../ui";
 import { alignOf, texUrl } from "./editorApi";
 import { facesOf, useEditor, type FaceRef } from "./store";
+import { tr, Trans } from "../../../i18n";
 
 const round = (x: number, k = 1000) => Math.round(x * k) / k;
 
@@ -47,7 +48,7 @@ export function RecentTextures({ onPick, onPaint }: { onPick: (t: string) => voi
   const current = useEditor((s) => s.texture);
   if (!recent.length) return null;
   return (
-    <div className="editor-recent" role="list" aria-label="Recent textures">
+    <div className="editor-recent" role="list" aria-label={tr("editor:faceSheet.recentTextures")}>
       {recent.map((t) => (
         <button
           key={t}
@@ -55,7 +56,7 @@ export function RecentTextures({ onPick, onPaint }: { onPick: (t: string) => voi
           role="listitem"
           className="editor-recent-tex"
           aria-pressed={t.toLowerCase() === current.toLowerCase()}
-          title={`${t}${onPaint ? " (double-click to paint the picked faces)" : ""}`}
+          title={onPaint ? tr("editor:faceSheet.paintHint", { texture: t }) : t}
           onClick={() => onPick(t)}
           onDoubleClick={() => onPaint?.(t)}
         >
@@ -91,33 +92,33 @@ export function FaceSheet() {
   return (
     <section className="tools-panel editor-facesheet">
       <h3>
-        {refs.length === 1 ? "Face" : `${refs.length} faces`}{" "}
-        <Info text="Shift-click faces in the view to pick more. Drag a picked face to slide its texture; drag the round handles to turn it (ring) or stretch it (the ends of the arrows)." />
+        {refs.length === 1 ? tr("editor:faceSheet.face") : tr("editor:count.faces", { count: refs.length })}{" "}
+        <Info text={tr("editor:faceSheet.shiftClickFaces")} />
       </h3>
       <div className="editor-face-tex">
         {first && <img src={texUrl(first.texture)} alt="" onError={(e) => (e.currentTarget.style.visibility = "hidden")} />}
         <div>
           <div className="mono">{texNames.length === 1 ? texNames[0] : `${texNames.length} textures`}</div>
           <div className="editor-row wrap">
-            <button type="button" className="btn small" disabled={!faces.length || texNames.every((t) => t === texture)} onClick={() => paint(texture)} title="Put the current texture on the picked faces">
+            <button type="button" className="btn small" disabled={!faces.length || texNames.every((t) => t === texture)} onClick={() => paint(texture)} title={tr("editor:faceSheet.putTheCurrentTexture")}>
               Paint “{texture}”
             </button>
             {texNames.length === 1 && texNames[0] !== texture && (
               <button type="button" className="btn small" onClick={() => s.set({ texture: texNames[0] })}>
-                Use this one
+                {tr("editor:faceSheet.useThisOne")}
               </button>
             )}
             <button
               type="button"
               className="btn small"
               aria-pressed={eyedrop}
-              title="Pick up a texture: click any face in a view to make its texture the current one (Alt+click does it any time)"
+              title={tr("editor:faceSheet.pickUpATextureClick")}
               onClick={() => {
                 useP5.getState().set({ eyedrop: !eyedrop });
                 if (!eyedrop && s.tool !== "texture") s.set({ tool: "texture" });
               }}
             >
-              {eyedrop ? "Click a face…" : "Pick up"}
+              {eyedrop ? tr("editor:faceSheet.clickAFace") : tr("editor:faceSheet.pickUp")}
             </button>
           </div>
         </div>
@@ -127,43 +128,43 @@ export function FaceSheet() {
 
       <div className="editor-sheet-grid">
         <span className="editor-sheet-head" />
-        <span className="editor-sheet-head">Across</span>
-        <span className="editor-sheet-head">Down</span>
-        <span className="editor-sheet-label" title="Texture offset in pixels">Shift</span>
-        <NumField label="Shift across" value={same("ou")} step={grid} onSet={(v) => set("ou", v)} />
-        <NumField label="Shift down" value={same("ov")} step={grid} onSet={(v) => set("ov", v)} />
-        <span className="editor-sheet-label" title="Units per texture pixel (1 is normal, 0.5 is twice as dense)">Scale</span>
-        <NumField label="Scale across" value={same("su")} step={0.05} onSet={(v) => set("su", v)} />
-        <NumField label="Scale down" value={same("sv")} step={0.05} onSet={(v) => set("sv", v)} />
-        <span className="editor-sheet-label">Turn</span>
-        <NumField label="Rotation (degrees)" value={same("rot")} step={15} onSet={(v) => set("rot", v)} />
+        <span className="editor-sheet-head">{tr("editor:faceSheet.across")}</span>
+        <span className="editor-sheet-head">{tr("editor:faceSheet.down")}</span>
+        <span className="editor-sheet-label" title={tr("editor:faceSheet.textureOffsetInPixels")}>{tr("editor:faceSheet.shift")}</span>
+        <NumField label={tr("editor:faceSheet.shiftAcross")} value={same("ou")} step={grid} onSet={(v) => set("ou", v)} />
+        <NumField label={tr("editor:faceSheet.shiftDown")} value={same("ov")} step={grid} onSet={(v) => set("ov", v)} />
+        <span className="editor-sheet-label" title={tr("editor:faceSheet.unitsPerTexturePixel")}>{tr("editor:faceSheet.scale")}</span>
+        <NumField label={tr("editor:faceSheet.scaleAcross")} value={same("su")} step={0.05} onSet={(v) => set("su", v)} />
+        <NumField label={tr("editor:faceSheet.scaleDown")} value={same("sv")} step={0.05} onSet={(v) => set("sv", v)} />
+        <span className="editor-sheet-label">{tr("editor:faceSheet.turn")}</span>
+        <NumField label={tr("editor:faceSheet.rotationDegrees")} value={same("rot")} step={15} onSet={(v) => set("rot", v)} />
         <span />
       </div>
       <div className="editor-row wrap editor-nudges">
-        <button type="button" className="btn small" title={`Slide left ${grid} pixels`} onClick={() => align("shift", { u: -grid, v: 0 })}>←</button>
-        <button type="button" className="btn small" title={`Slide right ${grid} pixels`} onClick={() => align("shift", { u: grid, v: 0 })}>→</button>
-        <button type="button" className="btn small" title={`Slide up ${grid} pixels`} onClick={() => align("shift", { u: 0, v: -grid })}>↑</button>
-        <button type="button" className="btn small" title={`Slide down ${grid} pixels`} onClick={() => align("shift", { u: 0, v: grid })}>↓</button>
+        <button type="button" className="btn small" title={tr("editor:faceSheet.slideLeftPixels", { grid })} onClick={() => align("shift", { u: -grid, v: 0 })}>←</button>
+        <button type="button" className="btn small" title={tr("editor:faceSheet.slideRightPixels", { grid })} onClick={() => align("shift", { u: grid, v: 0 })}>→</button>
+        <button type="button" className="btn small" title={tr("editor:faceSheet.slideUpPixels", { grid })} onClick={() => align("shift", { u: 0, v: -grid })}>↑</button>
+        <button type="button" className="btn small" title={tr("editor:faceSheet.slideDownPixels", { grid })} onClick={() => align("shift", { u: 0, v: grid })}>↓</button>
         <span className="editor-gap" />
         {[-90, -15, 15, 90].map((d) => (
-          <button key={d} type="button" className="btn small" title="Turn the texture" onClick={() => align("rotate", { degrees: d })}>
+          <button key={d} type="button" className="btn small" title={tr("editor:faceSheet.turnTheTexture")} onClick={() => align("rotate", { degrees: d })}>
             {d > 0 ? `+${d}°` : `${d}°`}
           </button>
         ))}
       </div>
 
       <h4>
-        Justify <Info text="Line the texture up with an edge of the face, or center it, or fit it once." />
+        {tr("editor:faceSheet.justify")} <Info text={tr("editor:faceSheet.lineTheTextureUp")} />
       </h4>
-      <div className="editor-justify" role="group" aria-label="Justify">
+      <div className="editor-justify" role="group" aria-label={tr("editor:faceSheet.justify")}>
         {(
           [
-            ["left", "Left"],
-            ["right", "Right"],
-            ["top", "Top"],
-            ["bottom", "Bottom"],
-            ["center", "Center"],
-            ["fit", "Fit"],
+            ["left", tr("editor:faceSheet.justifyLeft")],
+            ["right", tr("editor:faceSheet.justifyRight")],
+            ["top", tr("editor:faceSheet.justifyTop")],
+            ["bottom", tr("editor:faceSheet.justifyBottom")],
+            ["center", tr("editor:faceSheet.justifyCenter")],
+            ["fit", tr("editor:faceSheet.fit")],
           ] as const
         ).map(([m, l]) => (
           <button key={m} type="button" className="btn small" onClick={() => align("justify", { mode: m })}>
@@ -171,45 +172,44 @@ export function FaceSheet() {
           </button>
         ))}
       </div>
-      <label className="editor-check" title="Justify, fit and center work across all the picked faces as one surface, like a wall made of several brushes">
-        <input type="checkbox" checked={one} onChange={(e) => s.set({ treatAsOne: e.target.checked })} /> Treat as one
+      <label className="editor-check" title={tr("editor:faceSheet.justifyFitAndCenterWork")}>
+        <input type="checkbox" checked={one} onChange={(e) => s.set({ treatAsOne: e.target.checked })} /> {tr("editor:faceSheet.treatAsOne")}
       </label>
       <div className="editor-row">
-        <span className="muted">Fit</span>
-        <input type="number" min={0.1} step={1} value={fit[0]} onChange={(e) => setFit([Number(e.target.value), fit[1]])} aria-label="Repeats across" title="Repeats across" />
+        <span className="muted">{tr("editor:faceSheet.fit")}</span>
+        <input type="number" min={0.1} step={1} value={fit[0]} onChange={(e) => setFit([Number(e.target.value), fit[1]])} aria-label={tr("editor:faceSheet.repeatsAcross")} title={tr("editor:faceSheet.repeatsAcross")} />
         <span className="muted">×</span>
-        <input type="number" min={0.1} step={1} value={fit[1]} onChange={(e) => setFit([fit[0], Number(e.target.value)])} aria-label="Repeats down" title="Repeats down" />
-        <button type="button" className="btn small" title="Fit the texture this many times across and down" onClick={() => align("fit", { u: fit[0], v: fit[1] })}>
-          Fit repeats
+        <input type="number" min={0.1} step={1} value={fit[1]} onChange={(e) => setFit([fit[0], Number(e.target.value)])} aria-label={tr("editor:faceSheet.repeatsDown")} title={tr("editor:faceSheet.repeatsDown")} />
+        <button type="button" className="btn small" title={tr("editor:faceSheet.fitTheTextureThisMany")} onClick={() => align("fit", { u: fit[0], v: fit[1] })}>
+          {tr("editor:faceSheet.fitRepeats")}
         </button>
       </div>
-      <h4>Align</h4>
+      <h4>{tr("editor:faceSheet.align")}</h4>
       <div className="editor-row wrap">
-        <button type="button" className="btn small" title="Project from the world's axes, like a floor (Hammer's default)" onClick={() => align("world")}>
-          To the world
+        <button type="button" className="btn small" title={tr("editor:faceSheet.projectFromTheWorldsAxes")} onClick={() => align("world")}>
+          {tr("editor:faceSheet.toTheWorld")}
         </button>
-        <button type="button" className="btn small" title="Lie flat along this face (good for slopes)" onClick={() => align("face")}>
-          To the face
+        <button type="button" className="btn small" title={tr("editor:faceSheet.lieFlatAlongThisFace")} onClick={() => align("face")}>
+          {tr("editor:faceSheet.toTheFace")}
         </button>
         <button
           type="button"
           className="btn small"
-          title="Square to the view you're looking through: across runs to the right of the screen, down runs down it"
+          title={tr("editor:faceSheet.squareToTheViewYoure")}
           onClick={() => {
             const b = viewBasis(usePanes.getState().active ?? 0);
-            if (!b) return s.notify("Look at the face in a view first.", true);
+            if (!b) return s.notify(tr("editor:faceSheet.lookAtTheFace"), true);
             align("view", { right: b.right, up: b.up });
           }}
         >
-          To the view
+          {tr("editor:faceSheet.toTheView")}
         </button>
       </div>
       <p className="small-note muted p5-face-mouse">
-        In the 3D view with the Texture tool: <b>right-click</b> a face to paint it with “{texture}”; <b>Alt+right-click</b> to paint it and carry
-        this face's alignment onto it (the texture runs on round the corner, like Hammer); <b>Alt+click</b> picks up a face's texture.
+        <Trans t={tr} k="editor:faceSheet.mouseHelp" vars={{ texture }} components={{ b: <b /> }} />
       </p>
-      <label className="editor-check" title="Textures stay put on the surface when you move, turn or stretch a brush">
-        <input type="checkbox" checked={lock} onChange={(e) => s.set({ textureLock: e.target.checked })} /> Texture lock when moving brushes
+      <label className="editor-check" title={tr("editor:faceSheet.texturesStayPut")}>
+        <input type="checkbox" checked={lock} onChange={(e) => s.set({ textureLock: e.target.checked })} /> {tr("editor:faceSheet.textureLockWhenMovingBrushes")}
       </label>
     </section>
   );

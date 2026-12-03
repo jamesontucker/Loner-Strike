@@ -45,6 +45,13 @@ WORDS = {
     "analyse": "analyze", "analysed": "analyzed", "analysing": "analyzing",
     "judgement": "judgment", "whilst": "while", "towards": "toward", "amongst": "among", "learnt": "learned",
     "neighbour": "neighbor", "neighbours": "neighbors", "neighbouring": "neighboring",
+    "practise": "practice", "practised": "practiced", "practises": "practices", "practising": "practicing",
+    "enrol": "enroll", "fulfil": "fulfill", "aluminium": "aluminum", "mould": "mold",
+    # check boxes are checked in US English ("tick" alone stays: tick rate, On Tick)
+    "untick": "uncheck", "unticked": "unchecked", "unticking": "unchecking", "unticks": "unchecks", "ticked": "checked",
+    "tick box": "check box", "tickbox": "checkbox", "tick boxes": "check boxes", "tickboxes": "checkboxes",
+    "tick the box": "check the box", "tick this": "check this", "tick that": "check that",
+    "tick a": "check a", "tick all": "check all", "tick to": "check to", "tick which": "check which", "tick both": "check both",
 }
 WORD_RE = re.compile(r"(?<![A-Za-z0-9_\-])(" + "|".join(sorted(WORDS, key=len, reverse=True)) + r")(?![A-Za-z0-9_\-])", re.I)
 
@@ -187,6 +194,10 @@ def spans(path, src):
     return code_spans(src, ext)
 
 
+# translations: only the US English source is checked (src/locales/en, data/lang/loner_en.txt)
+OTHER_LANGUAGE = re.compile(r"[\\/]locales[\\/](?!en[\\/])[^\\/]+[\\/]|[\\/]data[\\/]lang[\\/]loner_(?!en\.)")
+
+
 def files(paths):
     for p in paths:
         p = os.path.join(ROOT, p)
@@ -196,7 +207,7 @@ def files(paths):
         for d, dirs, fs in os.walk(p):
             dirs[:] = [x for x in dirs if x not in SKIP_DIRS]
             for f in fs:
-                if os.path.splitext(f)[1] in EXTS:
+                if os.path.splitext(f)[1] in EXTS and not OTHER_LANGUAGE.search(os.path.join(d, f)):
                     yield os.path.join(d, f)
 
 

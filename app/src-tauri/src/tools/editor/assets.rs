@@ -355,12 +355,12 @@ fn copy_into(base: &Path, rel: &str, src: &Path) -> Result<bool, String> {
         return Ok(false);
     }
     let parent = dest.parent().ok_or("No folder to copy to.")?;
-    std::fs::create_dir_all(parent).map_err(|e| format!("Couldn't make {} ({e}).", parent.display()))?;
+    std::fs::create_dir_all(parent).map_err(|e| crate::i18n::Msg::new("tools.editor.assets.couldntMake", "Couldn't make {{parent}} ({{reason}}).").arg("parent", &parent.display()).arg("reason", &e).en())?;
     let (real_parent, real_base) = (std::fs::canonicalize(parent).map_err(|e| e.to_string())?, std::fs::canonicalize(base).map_err(|e| e.to_string())?);
     if !real_parent.starts_with(&real_base) {
         return Err(format!("{} leads outside {}, so {rel} wasn't copied.", parent.display(), base.display()));
     }
-    std::fs::copy(src, &dest).map_err(|e| format!("Couldn't copy {rel} ({e})."))?;
+    std::fs::copy(src, &dest).map_err(|e| crate::i18n::Msg::new("extras.couldntCopy", "Couldn't copy {{path}} ({{reason}}).").arg("path", &rel).arg("reason", &e).en())?;
     Ok(true)
 }
 
@@ -438,7 +438,10 @@ pub fn missing_note(assets: &[Asset]) -> Option<String> {
         ));
     }
     if sounds > 0 {
-        t.push_str(&format!("{}{sounds} sound{} it uses {} missing (they won't play).", if t.is_empty() { "" } else { " " }, if sounds == 1 { "" } else { "s" }, if sounds == 1 { "is" } else { "are" }));
+        if !t.is_empty() {
+            t.push(' ');
+        }
+        t.push_str(&crate::i18n::Msg::plural("tools.editor.assets.soundsMissing", "{{count}} sound it uses is missing (it won't play).", "{{count}} sounds it uses are missing (they won't play).").count(sounds).en());
     }
     if sky {
         t.push_str(if t.is_empty() { "Its sky's pictures are missing (the sky will be black)." } else { " Its sky's pictures are missing (black sky)." });
@@ -502,7 +505,11 @@ pub fn find_in(assets: &[Asset], places: &Places, folder: &Path, project_dir: Op
     }
     let msg = match (found.len(), still.len()) {
         (0, _) => format!("None of the missing files are in {}.", folder.display()),
-        (n, 0) => format!("Found all {n} missing file{} and copied {}.", if n == 1 { "" } else { "s" }, if places.hl.is_some() { "them into the game" } else { "them next to the project" }),
+        (n, 0) => if places.hl.is_some() {
+            crate::i18n::Msg::plural("tools.editor.assets.foundAllIntoGame", "Found the {{count}} missing file and copied it into the game.", "Found all {{count}} missing files and copied them into the game.").count(n).en()
+        } else {
+            crate::i18n::Msg::plural("tools.editor.assets.foundAllNextToProject", "Found the {{count}} missing file and copied it next to the project.", "Found all {{count}} missing files and copied them next to the project.").count(n).en()
+        },
         (n, m) => format!("Found {n} and copied them; {m} still missing: {}.", still.iter().take(5).cloned().collect::<Vec<_>>().join(", ")),
     };
     Ok(json!({"found": found.len(), "missing": still, "copied": copied, "message": msg}))
@@ -648,8 +655,8 @@ async fn api_copy(State(st): State<Shared>, Extension(ed): Extension<Ed>, h: Hea
         v["copied"] = json!(done);
         v["message"] = json!(match (done.len(), req.to.as_str()) {
             (0, _) => "Nothing to copy: they're there already.".to_string(),
-            (n, "game") => format!("Copied {n} file{} into the game's download folder.", if n == 1 { "" } else { "s" }),
-            (n, _) => format!("Copied {n} file{} next to the project.", if n == 1 { "" } else { "s" }),
+            (n, "game") => crate::i18n::Msg::plural("tools.editor.assets.copiedFilesIntoGameS", "Copied {{count}} file into the game's download folder.", "Copied {{count}} files into the game's download folder.").count(n).en(),
+            (n, _) => crate::i18n::Msg::plural("tools.editor.assets.copiedFilesNextProject", "Copied {{count}} file next to the project.", "Copied {{count}} files next to the project.").count(n).en(),
         });
         Ok(v)
     })

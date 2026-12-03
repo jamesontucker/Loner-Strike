@@ -37,6 +37,7 @@
 */
 
 #include <amxmodx>
+#include <ls_lang>
 #include <amxmisc>
 #include <cstrike>
 #include <fun>
@@ -83,7 +84,7 @@ new g_StartMoney[16], bool:g_MoneyChanged
 new g_Roster[2][MAX_ROSTER][32], g_RosterN[2]
 
 // Knife round vote
-new CsTeams:g_VoteSide, g_Vote[33], g_VoteMenu = -1
+new CsTeams:g_VoteSide, g_Vote[33], g_VoteMenus[33] = { -1, ... }
 
 // Pauses
 // bot economy: what each side does this round, and bots' money held back on a save
@@ -103,6 +104,7 @@ set_phase(ph)
 
 public plugin_init()
 {
+	ls_register_dictionaries()
 	register_plugin(PLUGIN, VERSION, AUTHOR)
 	// other plugins read this (gm_extras leaves warmup alone); a new map starts with no match
 	set_pcvar_num(register_cvar("gm_scrim_phase", "0"), PH_NONE)
@@ -225,23 +227,71 @@ public srv_scrim()
 	}
 	new a[16]
 	read_argv(1, a, charsmax(a))
-	if (equal(a, "start"))        admin_start("The host")
-	else if (equal(a, "restart")) admin_restart("The host")
-	else if (equal(a, "warmup"))  admin_warmup("The host")
-	else if (equal(a, "pause"))   request_pause(0, -1, "The host")
-	else if (equal(a, "unpause")) do_unpause("The host")
+	if (equal(a, "start"))        admin_start("@HOST@")
+	else if (equal(a, "restart")) admin_restart("@HOST@")
+	else if (equal(a, "warmup"))  admin_warmup("@HOST@")
+	else if (equal(a, "pause"))   request_pause(0, -1, "@HOST@")
+	else if (equal(a, "unpause")) do_unpause("@HOST@")
 	else                          server_print("[Match] Unknown action.")
 	write_status()
 	return PLUGIN_HANDLED
 }
 
-msg(id, const text[], any:...)
+// a dictionary line in chat for one player or everyone (id 0), each in their own language
+// (data/lang/loner_*.txt, SC_). @HOST@ in a value becomes "The host" in that language
+// (only as the one who did something: "%s started the match.").
+/* msg(0, ...) for a line with a count: each player gets the plural form of their language
+ * (ls_pkey), the server console the server's. The line takes the count as its only value. */
+msg_count(const base[], n)
 {
-	new buf[192]
-	vformat(buf, charsmax(buf), text, 3)
-	client_print_color(id, print_team_default, "%s %s", TAG, buf)
+	for (new p = 1; p <= MaxClients; p++)
+		if (is_user_connected(p) && !is_user_bot(p))
+			msg(p, ls_pkey(p, base, n), n)
+	new tmpl[384], buf[384], key[48]
+	copy(key, charsmax(key), ls_pkey(0, base, n))
+	if (!ls_lookup(tmpl, charsmax(tmpl), key, LANG_SERVER))
+		copy(tmpl, charsmax(tmpl), key)
+	formatex(buf, charsmax(buf), tmpl, n)
+	markers(LANG_SERVER, buf, charsmax(buf))
+	server_print("[Match] %s", buf)
+}
+
+msg(id, const key[], any:...)
+{
+	new tmpl[384], buf[384], tag[48]
+	for (new p = id ? id : 1; p <= (id ? id : MaxClients); p++)
+	{
+		if (!is_user_connected(p) || is_user_bot(p))
+			continue
+		if (!ls_lookup(tmpl, charsmax(tmpl), key, p))
+			copy(tmpl, charsmax(tmpl), key)
+		vformat(buf, charsmax(buf), tmpl, 3)
+		markers(p, buf, charsmax(buf))
+		ls_lookup(tag, charsmax(tag), "SC_TAG", p)
+		ls_chat_split(p, tag, buf)
+	}
 	if (id == 0)
+	{
+		if (!ls_lookup(tmpl, charsmax(tmpl), key, LANG_SERVER))
+			copy(tmpl, charsmax(tmpl), key)
+		vformat(buf, charsmax(buf), tmpl, 3)
+		markers(LANG_SERVER, buf, charsmax(buf))
 		server_print("[Match] %s", buf)
+	}
+}
+
+markers(lang, buf[], len)
+{
+	static const MARK[][] = { "@HOST@" }
+	static const KEY[][] = { "SC_HOST" }
+	new t[64]
+	for (new i = 0; i < sizeof MARK; i++)
+	{
+		if (contain(buf, MARK[i]) == -1)
+			continue
+		ls_lookup(t, charsmax(t), KEY[i], lang)
+		replace_all(buf, len, MARK[i], t)
+	}
 }
 
 bool:is_admin(id)
@@ -446,7 +496,7 @@ enter_warmup(bool:restart)
 		for (new p = 1; p <= MaxClients; p++)
 			if (is_user_connected(p) && on_team(p) && !is_user_alive(p))
 				queue_respawn(p, 1.0)
-	msg(0, "Warmup. Type ^4/ready^1 when you are; the match starts when %d players are ready.", needed())
+	msg_count("SC_WARMUP", needed())
 }
 
 restore_one(const cvar[])
@@ -487,19 +537,19 @@ public cmd_ready(id)
 		return PLUGIN_HANDLED
 	if (!on_team(id))
 	{
-		msg(id, "Join a team first.")
+		msg(id, "SC_JOIN_TEAM")
 		return PLUGIN_HANDLED
 	}
 	if (g_Ready[id])
 	{
-		msg(id, "You're already ready. Type ^4/notready^1 to take it back.")
+		msg(id, "SC_ALREADY_READY")
 		return PLUGIN_HANDLED
 	}
 	g_Ready[id] = true
 	g_ReadyOrder[id] = ++g_ReadyCount
 	new name[32]
 	get_user_name(id, name, charsmax(name))
-	msg(0, "%s is ready (%d/%d).", name, ready_count(), needed())
+	msg(0, "SC_READY", name, ready_count(), needed())
 	check_ready()
 	return PLUGIN_HANDLED
 }
@@ -513,11 +563,11 @@ public cmd_notready(id)
 	g_ReadyOrder[id] = 0
 	new name[32]
 	get_user_name(id, name, charsmax(name))
-	msg(0, "%s isn't ready any more (%d/%d).", name, ready_count(), needed())
+	msg(0, "SC_NOT_READY", name, ready_count(), needed())
 	if (task_exists(TASK_START))
 	{
 		remove_task(TASK_START)
-		msg(0, "Start canceled.")
+		msg(0, "SC_START_CANCELED")
 	}
 	return PLUGIN_HANDLED
 }
@@ -528,7 +578,7 @@ check_ready()
 		return
 	if (ready_count() >= needed())
 	{
-		msg(0, "Everyone's ready. Starting in 5 seconds.")
+		msg(0, "SC_ALL_READY")
 		set_task(5.0, "task_start", TASK_START)
 	}
 }
@@ -552,7 +602,7 @@ public cmd_start(id)
 {
 	if (!is_admin(id))
 	{
-		msg(id, "Only an admin can force the start. Type ^4/ready^1 instead.")
+		msg(id, "SC_ADMIN_START")
 		return PLUGIN_HANDLED
 	}
 	new name[32]
@@ -569,7 +619,7 @@ admin_start(const who[])
 		return
 	}
 	remove_task(TASK_START)
-	msg(0, "%s started the match.", who)
+	msg(0, "SC_STARTED", who)
 	start_match()
 }
 
@@ -589,7 +639,7 @@ start_knife()
 	set_if("mp_give_player_c4", "0")
 	g_IgnoreEnd = true
 	server_cmd("sv_restart 1")
-	msg(0, "Knife round. The winners pick their side.")
+	msg(0, "SC_KNIFE")
 }
 
 knife_won(CsTeams:side)
@@ -605,34 +655,35 @@ knife_won(CsTeams:side)
 		show_vote(p)
 		voters++
 	}
-	msg(0, "%s won the knife round and are choosing a side.", side == CS_TEAM_CT ? "The CTs" : "The Terrorists")
+	msg(0, side == CS_TEAM_CT ? "SC_KNIFE_WON_CT" : "SC_KNIFE_WON_T")
 	set_task(voters ? 15.0 : 3.0, "task_vote_end", TASK_VOTE)
 }
 
 show_vote(id)
 {
-	if (g_VoteMenu == -1)
+	// each player's own, in their language
+	if (g_VoteMenus[id] == -1)
 	{
-		g_VoteMenu = menu_create("You won the knife round.^nPick your side:", "menu_vote")
-		menu_additem(g_VoteMenu, g_VoteSide == CS_TEAM_CT ? "Stay CT" : "Stay T", "1")
-		menu_additem(g_VoteMenu, g_VoteSide == CS_TEAM_CT ? "Switch to T" : "Switch to CT", "2")
-		menu_setprop(g_VoteMenu, MPROP_EXIT, MEXIT_NEVER)
+		new menu = menu_create(fmt("%L", id, "SC_VOTE_TITLE"), "menu_vote")
+		menu_additem(menu, fmt("%L", id, g_VoteSide == CS_TEAM_CT ? "SC_STAY_CT" : "SC_STAY_T"), "1")
+		menu_additem(menu, fmt("%L", id, g_VoteSide == CS_TEAM_CT ? "SC_SWITCH_T" : "SC_SWITCH_CT"), "2")
+		menu_setprop(menu, MPROP_EXIT, MEXIT_NEVER)
+		g_VoteMenus[id] = menu
 	}
-	menu_display(id, g_VoteMenu)
+	menu_display(id, g_VoteMenus[id])
 }
 
 close_vote()
 {
-	if (g_VoteMenu != -1)
+	for (new p = 1; p <= MaxClients; p++)
 	{
-		for (new p = 1; p <= MaxClients; p++)
-		{
-			new menu, newmenu
-			if (is_human(p) && player_menu_info(p, menu, newmenu) && newmenu == g_VoteMenu)
-				menu_cancel(p)
-		}
-		menu_destroy(g_VoteMenu)
-		g_VoteMenu = -1
+		if (g_VoteMenus[p] == -1)
+			continue
+		new menu, newmenu
+		if (is_human(p) && player_menu_info(p, menu, newmenu) && newmenu == g_VoteMenus[p])
+			menu_cancel(p)
+		menu_destroy(g_VoteMenus[p])
+		g_VoteMenus[p] = -1
 	}
 }
 
@@ -665,7 +716,7 @@ cast_vote(id, choice)
 	get_user_name(id, name, charsmax(name))
 	for (new p = 1; p <= MaxClients; p++)
 		if (is_human(p) && cs_get_user_team(p) == g_VoteSide)
-			msg(p, "%s votes to %s.", name, choice == 1 ? "stay" : "switch")
+			msg(p, choice == 1 ? "SC_VOTES_STAY" : "SC_VOTES_SWITCH", name)
 	// everyone on the team has voted: no need to wait
 	new left = 0
 	for (new p = 1; p <= MaxClients; p++)
@@ -692,7 +743,7 @@ public task_vote_end()
 	}
 	close_vote()
 	new bool:sw = swap > stay
-	msg(0, sw ? "They switch sides." : "They stay on their side.")
+	msg(0, sw ? "SC_SWITCH" : "SC_STAY")
 	go_live(sw)
 }
 
@@ -726,7 +777,7 @@ go_live(bool:swap)
 	g_AnnounceLive = true
 	g_IgnoreEnd = true
 	server_cmd("sv_restart 1")
-	msg(0, "Going live: first to %d (MR%d)%s.", g_MaxRounds / 2 + 1, g_MaxRounds / 2, g_OtOn ? ", overtime on a tie" : "")
+	msg(0, g_OtOn ? "SC_GOING_LIVE_OT" : "SC_GOING_LIVE", g_MaxRounds / 2 + 1, g_MaxRounds / 2)
 }
 
 // Everyone on T goes CT and back, keeping a matching player model
@@ -804,16 +855,16 @@ public ev_newround()
 		{
 			g_AnnounceLive = false
 			set_hudmessage(80, 220, 120, -1.0, 0.3, 0, 0.0, 5.0, 0.2, 0.5, -1)
-			ShowSyncHudMsg(0, g_Hud, "LIVE^nGood luck, have fun")
-			msg(0, "^4LIVE.^1 Good luck, have fun.")
+			ShowSyncHudMsg(0, g_Hud, "%L", LANG_PLAYER, "SC_HUD_LIVE")
+			msg(0, "SC_LIVE")
 		}
 		new line[32]
 		score_line(line, charsmax(line))
 		new round = g_Rounds + 1
 		if (g_InOt)
-			msg(0, "Overtime %d, round %d of 6. %s", g_OtBlock + 1, g_OtRound + 1, line)
+			msg(0, "SC_OT_ROUND", g_OtBlock + 1, g_OtRound + 1, line)
 		else
-			msg(0, "Round %d of %d. %s", round, g_MaxRounds, line)
+			msg(0, "SC_ROUND", round, g_MaxRounds, line)
 		send_scores()
 		if (g_PausePending)
 			set_task(0.3, "task_pause_now")
@@ -965,7 +1016,7 @@ round_won(CsTeams:side)
 		if (side == CS_TEAM_T || side == CS_TEAM_CT)
 			knife_won(side)
 		else
-			msg(0, "A draw. The knife round goes again.")
+			msg(0, "SC_KNIFE_DRAW")
 		return
 	}
 	if (g_Phase != PH_LIVE)
@@ -978,9 +1029,9 @@ round_won(CsTeams:side)
 	new line[32]
 	score_line(line, charsmax(line))
 	if (side == CS_TEAM_UNASSIGNED)
-		msg(0, "Round drawn. %s", line)
+		msg(0, "SC_ROUND_DRAWN", line)
 	else
-		msg(0, "%s win the round. %s", side == CS_TEAM_CT ? "CTs" : "Terrorists", line)
+		msg(0, side == CS_TEAM_CT ? "SC_CTS_WIN" : "SC_TS_WIN", line)
 	check_progress()
 }
 
@@ -1024,7 +1075,7 @@ start_overtime_block()
 	g_OtRound = 0
 	g_OtBase[0] = g_Score[0]
 	g_OtBase[1] = g_Score[1]
-	msg(0, "Tied. Overtime %d: first to 4 of the next 6 rounds, $%d each.", g_OtBlock + 1, OT_MONEY)
+	msg(0, "SC_TIED", g_OtBlock + 1, OT_MONEY)
 	set_task(3.0, "task_ot_start", TASK_NEXT)
 }
 
@@ -1041,7 +1092,7 @@ halftime()
 {
 	new line[32]
 	score_line(line, charsmax(line))
-	msg(0, "Half-time. %s. Teams switch sides.", line)
+	msg(0, "SC_HALFTIME", line)
 	set_hudmessage(255, 255, 255, -1.0, 0.3, 0, 0.0, 4.0, 0.2, 0.5, -1)
 	ShowSyncHudMsg(0, g_Hud, "Half-time^n%s", line)
 	set_task(3.0, "task_halftime", TASK_NEXT)
@@ -1079,16 +1130,24 @@ add_roster()
 	}
 }
 
-team_label(t, out[], len)
+// the captain's name of match team t (0 or 1); false when it has none
+bool:team_captain(t, name[], len)
 {
 	new CsTeams:side = t == 0 ? g_Side0 : (g_Side0 == CS_TEAM_CT ? CS_TEAM_T : CS_TEAM_CT)
 	new c = captain_of(side)
-	if (c)
-	{
-		new name[32]
-		get_user_name(c, name, charsmax(name))
+	if (!c)
+		return false
+	get_user_name(c, name, len)
+	return true
+}
+
+// a team's name for matches.json (data the app reads, English on purpose); chat and the
+// HUD use SC_OVER_WIN_CAPTAIN / _NUMBER instead
+team_label(t, out[], len)
+{
+	new name[32]
+	if (team_captain(t, name, charsmax(name)))
 		formatex(out, len, "Team %s", name)
-	}
 	else
 		formatex(out, len, "Team %d", t + 1)
 }
@@ -1104,17 +1163,27 @@ finish()
 	set_hudmessage(255, 220, 80, -1.0, 0.28, 0, 0.0, 10.0, 0.2, 0.5, -1)
 	if (a == b)
 	{
-		msg(0, "Match over: a draw, %d - %d.", a, b)
-		ShowSyncHudMsg(0, g_Hud, "Match over^nDraw, %d - %d", a, b)
+		msg(0, "SC_OVER_DRAW", a, b)
+		ShowSyncHudMsg(0, g_Hud, "%L", LANG_PLAYER, "SC_HUD_OVER_DRAW", a, b)
 	}
 	else
 	{
-		msg(0, "Match over: %s wins %d - %d.", a > b ? l0 : l1, max(a, b), min(a, b))
-		ShowSyncHudMsg(0, g_Hud, "Match over^n%s wins %d - %d", a > b ? l0 : l1, max(a, b), min(a, b))
+		// a team is named after its captain, or numbered when it has none
+		new w = a > b ? 0 : 1, cap[32]
+		if (team_captain(w, cap, charsmax(cap)))
+		{
+			msg(0, "SC_OVER_WIN_CAPTAIN", cap, max(a, b), min(a, b))
+			ShowSyncHudMsg(0, g_Hud, "%L", LANG_PLAYER, "SC_HUD_OVER_WIN_CAPTAIN", cap, max(a, b), min(a, b))
+		}
+		else
+		{
+			msg(0, "SC_OVER_WIN_NUMBER", w + 1, max(a, b), min(a, b))
+			ShowSyncHudMsg(0, g_Hud, "%L", LANG_PLAYER, "SC_HUD_OVER_WIN_NUMBER", w + 1, max(a, b), min(a, b))
+		}
 	}
 	write_result(l0, l1)
 	write_status()
-	msg(0, "Back to warmup in 20 seconds.")
+	msg(0, "SC_BACK_TO_WARMUP")
 	set_task(20.0, "task_after_match", TASK_NEXT)
 	return 0
 }
@@ -1133,7 +1202,7 @@ public cmd_restart(id)
 {
 	if (!is_admin(id))
 	{
-		msg(id, "Only an admin can restart the match.")
+		msg(id, "SC_ADMIN_RESTART")
 		return PLUGIN_HANDLED
 	}
 	new name[32]
@@ -1151,23 +1220,23 @@ admin_restart(const who[])
 	{
 		remove_task(TASK_VOTE)
 		close_vote()
-		msg(0, "%s restarted the knife round.", who)
+		msg(0, "SC_RESTARTED_KNIFE", who)
 		start_knife()
 	}
 	else if (g_Phase == PH_LIVE || g_Phase == PH_OVER)
 	{
-		msg(0, "%s restarted the match from 0 - 0.", who)
+		msg(0, "SC_RESTARTED", who)
 		go_live(false)
 	}
 	else
-		msg(0, "No match yet: type ^4/start^1 to begin.")
+		msg(0, "SC_NO_MATCH")
 }
 
 public cmd_warmup(id)
 {
 	if (!is_admin(id))
 	{
-		msg(id, "Only an admin can stop the match.")
+		msg(id, "SC_ADMIN_STOP")
 		return PLUGIN_HANDLED
 	}
 	new name[32]
@@ -1182,7 +1251,7 @@ admin_warmup(const who[])
 		return
 	if (g_Paused)
 		do_unpause(who)
-	msg(0, "%s stopped the match.", who)
+	msg(0, "SC_STOPPED", who)
 	enter_warmup(true)
 }
 
@@ -1206,7 +1275,7 @@ public cmd_pause(id)
 	{
 		new cap = captain_of(side), cname[32]
 		get_user_name(cap, cname, charsmax(cname))
-		msg(id, "Only your captain (%s) or an admin can pause.", cname)
+		msg(id, "SC_CAPTAIN_PAUSE", cname)
 		return PLUGIN_HANDLED
 	}
 	request_pause(id, team_of(side), name)
@@ -1218,20 +1287,20 @@ request_pause(id, team, const who[])
 {
 	if (g_Phase != PH_LIVE)
 	{
-		if (id) msg(id, "Pauses are for live matches.")
+		if (id) msg(id, "SC_PAUSE_LIVE")
 		else server_print("[Match] Pauses are for live matches.")
 		return
 	}
 	if (g_Paused || g_PausePending)
 	{
-		if (id) msg(id, "A pause is already on or coming.")
+		if (id) msg(id, "SC_PAUSE_ON")
 		return
 	}
 	if (team >= 0)
 	{
 		if (g_PausesLeft[team] <= 0)
 		{
-			msg(id, "Your team has no pauses left.")
+			msg(id, "SC_NO_PAUSES")
 			return
 		}
 		g_PausesLeft[team]--
@@ -1243,7 +1312,7 @@ request_pause(id, team, const who[])
 	else
 	{
 		g_PausePending = true
-		msg(0, "%s called a pause. It starts at the next freeze time.", who)
+		msg(0, "SC_PAUSE_CALLED", who)
 	}
 }
 
@@ -1260,9 +1329,9 @@ pause_now()
 	g_PausedAt = get_systime()
 	new secs = max(10, get_pcvar_num(g_pPauseTime))
 	if (g_PauseTeam >= 0)
-		msg(0, "Paused by %s (%d left for their team). They can type ^4/unpause^1; anyone can after %d seconds.", g_PauseBy, g_PausesLeft[g_PauseTeam], secs)
+		msg(0, "SC_PAUSED", g_PauseBy, g_PausesLeft[g_PauseTeam], secs)
 	else
-		msg(0, "Paused by %s. An admin types ^4/unpause^1 to go on.", g_PauseBy)
+		msg(0, equal(g_PauseBy, "@HOST@") ? "SC_PAUSED_HOST" : "SC_PAUSED_ADMIN", g_PauseBy)
 	write_status()
 	set_cvar_num("pausable", 1)
 	// setpause/unpause don't toggle, so this stays in step with the game's own pause.
@@ -1290,7 +1359,7 @@ public cmd_unpause(id)
 			g_PausePending = false
 			if (g_PauseTeam >= 0)
 				g_PausesLeft[g_PauseTeam]++
-			msg(0, "Pause called off.")
+			msg(0, "SC_PAUSE_OFF")
 		}
 		return PLUGIN_HANDLED
 	}
@@ -1302,9 +1371,9 @@ public cmd_unpause(id)
 	if (is_admin(id) || mine || (g_PauseTeam >= 0 && waited >= limit))
 		do_unpause(name)
 	else if (g_PauseTeam >= 0)
-		msg(id, "The pause has %d seconds left. Their captain or an admin can end it sooner.", limit - waited)
+		msg(id, "SC_PAUSE_LEFT", limit - waited)
 	else
-		msg(id, "An admin paused the game; an admin ends it.")
+		msg(id, "SC_ADMIN_PAUSED")
 	return PLUGIN_HANDLED
 }
 
@@ -1316,7 +1385,7 @@ do_unpause(const who[])
 		return
 	}
 	g_Paused = false
-	msg(0, "%s ended the pause. Back to the game.", who)
+	msg(0, "SC_PAUSE_ENDED", who)
 	server_cmd("unpause")
 	new p = any_human()
 	if (p)
@@ -1427,15 +1496,23 @@ public task_hud()
 				format(notready, charsmax(notready), "%s%s%s", notready, n ? ", " : "", name)
 			n++
 		}
-		if (n > 5)
-			format(notready, charsmax(notready), "%s and %d more", notready, n - 5)
 		set_hudmessage(120, 200, 255, 0.02, 0.2, 0, 0.0, 1.1, 0.0, 0.0, -1)
-		ShowSyncHudMsg(0, g_Hud, "Warmup: %d/%d ready^nType /ready%s%s", ready_count(), needed(), n ? "^nWaiting for: " : "", notready)
+		for (new p = 1; p <= MaxClients; p++)
+		{
+			if (!is_human(p))
+				continue
+			if (!n)
+				ShowSyncHudMsg(p, g_Hud, "%L", p, "SC_HUD_WARMUP", ready_count(), needed())
+			else if (n > 5)
+				ShowSyncHudMsg(p, g_Hud, "%L", p, "SC_HUD_WARMUP_WAIT_MORE", ready_count(), needed(), notready, n - 5)
+			else
+				ShowSyncHudMsg(p, g_Hud, "%L", p, "SC_HUD_WARMUP_WAIT", ready_count(), needed(), notready)
+		}
 	}
 	else if (g_Phase == PH_VOTE)
 	{
 		set_hudmessage(255, 220, 80, -1.0, 0.2, 0, 0.0, 1.1, 0.0, 0.0, -1)
-		ShowSyncHudMsg(0, g_Hud, "%s won the knife round^nThey're picking a side", g_VoteSide == CS_TEAM_CT ? "The CTs" : "The Terrorists")
+		ShowSyncHudMsg(0, g_Hud, "%L", LANG_PLAYER, g_VoteSide == CS_TEAM_CT ? "SC_HUD_KNIFE_CTS" : "SC_HUD_KNIFE_TS")
 	}
 }
 
@@ -1445,18 +1522,18 @@ public cmd_score(id)
 	{
 		new line[32]
 		score_line(line, charsmax(line))
-		msg(id, "%s (%d of %d rounds played%s).", line, g_Rounds, g_MaxRounds, g_InOt ? ", overtime" : "")
+		msg(id, g_InOt ? "SC_SCORE_OT" : "SC_SCORE", line, g_Rounds, g_MaxRounds)
 	}
 	else if (g_Phase == PH_WARMUP)
-		msg(id, "Warmup: %d/%d ready.", ready_count(), needed())
+		msg(id, "SC_SCORE_WARMUP", ready_count(), needed())
 	else
-		msg(id, "Knife round.")
+		msg(id, "SC_SCORE_KNIFE")
 	return PLUGIN_HANDLED
 }
 
 public cmd_help(id)
 {
-	msg(id, "/ready, /notready, /score. Captains: /pause, /unpause. Admins: /start, /restart, /warmup.")
+	msg(id, "SC_HELP")
 	return PLUGIN_HANDLED
 }
 

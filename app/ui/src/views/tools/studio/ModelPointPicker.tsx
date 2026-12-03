@@ -2,6 +2,7 @@
 // of the node's Model, read from the game by the app (GET /api/tools/studio/model-points).
 import { useEffect, useState } from "react";
 import { getJson } from "../../../api";
+import { tr } from "../../../i18n";
 
 type Points = { bones?: string[]; attachments?: { index: number; name: string; bone: string }[]; fallback?: boolean; error?: string };
 
@@ -12,7 +13,7 @@ export function ModelPointPicker({ kind, model, value, onChange }: { kind: "bone
     setPts(null);
     getJson<Points>(`/api/tools/studio/model-points?model=${encodeURIComponent(model || "models/player.mdl")}`)
       .then((p) => live && setPts(p))
-      .catch(() => live && setPts({ error: "Couldn't read the model's list." }));
+      .catch(() => live && setPts({ get error() { return tr("studio:modelPointPicker.couldntReadTheModelsList"); } }));
     return () => {
       live = false;
     };
@@ -21,7 +22,7 @@ export function ModelPointPicker({ kind, model, value, onChange }: { kind: "bone
     return (
       <span className="st-muted">
         <span className="spinner" aria-hidden="true" />
-        Reading the model…
+        {tr("studio:modelPointPicker.readingTheModel")}
       </span>
     );
   if (kind === "bone") {
@@ -29,26 +30,26 @@ export function ModelPointPicker({ kind, model, value, onChange }: { kind: "bone
     const cur = String(value);
     return (
       <>
-        <select className="st-field" value={list.includes(cur) ? cur : ""} onChange={(e) => onChange(e.target.value)} aria-label="Bone">
-          <option value="">{list.length ? (cur && !list.includes(cur) ? `${cur} (not in this model)` : "Pick a bone…") : pts.error ?? "This model has no bones"}</option>
+        <select className="st-field" value={list.includes(cur) ? cur : ""} onChange={(e) => onChange(e.target.value)} aria-label={tr("studio:modelPointPicker.bone")}>
+          <option value="">{list.length ? (cur && !list.includes(cur) ? tr("studio:modelPointPicker.notInThisModel", { point: cur }) : tr("studio:modelPointPicker.pickABone")) : pts.error ?? tr("studio:modelPointPicker.thisModelHasNoBones")}</option>
           {list.map((b) => (
             <option key={b} value={b}>
               {b}
             </option>
           ))}
         </select>
-        {pts.fallback && <p className="st-side-help">The standard player skeleton (the game isn't set up here).</p>}
+        {pts.fallback && <p className="st-side-help">{tr("studio:modelPointPicker.theStandardPlayerSkeleton")}</p>}
       </>
     );
   }
   const atts = pts.attachments ?? [];
   const cur = Number(value) || 0;
   return (
-    <select className="st-field" value={String(cur)} onChange={(e) => onChange(Number(e.target.value))} aria-label="Attachment">
-      {atts.length === 0 && <option value={String(cur)}>{pts.error ?? (pts.fallback ? `Attachment ${cur}` : "This model has no attachments")}</option>}
+    <select className="st-field" value={String(cur)} onChange={(e) => onChange(Number(e.target.value))} aria-label={tr("studio:modelPointPicker.attachment")}>
+      {atts.length === 0 && <option value={String(cur)}>{pts.error ?? (pts.fallback ? tr("studio:modelPointPicker.attachmentN", { n: cur }) : tr("studio:modelPointPicker.thisModelHasNoAttachments"))}</option>}
       {atts.map((a) => (
         <option key={a.index} value={String(a.index)}>
-          {`Attachment ${a.index}${a.name ? `: ${a.name}` : ""}${a.bone ? ` (on ${a.bone})` : ""}`}
+          {a.bone ? tr(a.name ? "studio:modelPointPicker.attachmentNamedOn" : "studio:modelPointPicker.attachmentOn", { n: a.index, name: a.name, bone: a.bone }) : tr(a.name ? "studio:modelPointPicker.attachmentNamed" : "studio:modelPointPicker.attachmentN", { n: a.index, name: a.name })}
         </option>
       ))}
     </select>

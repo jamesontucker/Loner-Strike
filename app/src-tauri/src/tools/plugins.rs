@@ -127,11 +127,11 @@ pub fn resolve(dir: &Path, name: &str) -> Result<PathBuf, String> {
     let p = dir.join(name);
     if let Ok(meta) = std::fs::symlink_metadata(&p) {
         if !meta.is_file() {
-            return Err("That isn't a plugin source file.".into());
+            return Err(crate::i18n::Msg::new("tools.plugins.thatIsntAPluginSource", "That isn't a plugin source file.").en().into());
         }
-        let (Ok(real), Ok(real_dir)) = (p.canonicalize(), dir.canonicalize()) else { return Err("That file can't be opened.".into()) };
+        let (Ok(real), Ok(real_dir)) = (p.canonicalize(), dir.canonicalize()) else { return Err(crate::i18n::Msg::new("tools.plugins.thatFileCantBeOpened", "That file can't be opened.").en().into()) };
         if real.parent() != Some(real_dir.as_path()) {
-            return Err("That file can't be opened.".into());
+            return Err(crate::i18n::Msg::new("tools.plugins.thatFileCantBeOpened", "That file can't be opened.").en().into());
         }
     }
     Ok(p)
@@ -294,7 +294,7 @@ pub fn reset(g: &Game, f: Folder, name: &str) -> Result<Value, String> {
     let want = shipped_copy(f, name).ok_or("Loner-Strike doesn't ship a version of this file to go back to.")?;
     let path = file_path(g, f, name)?;
     if !path.is_file() {
-        return Err("That file isn't in your game, so there's nothing to reset: Loner-Strike's own copy is used.".into());
+        return Err(crate::i18n::Msg::new("tools.plugins.fileIsntGameNothing", "That file isn't in your game, so there's nothing to reset: Loner-Strike's own copy is used.").en().into());
     }
     crate::safety::before("Plugin Studio", &format!("Reset {name} to Loner-Strike's version"), &path);
     write_quiet(&path, &want)?;
@@ -310,7 +310,7 @@ pub fn reset(g: &Game, f: Folder, name: &str) -> Result<Value, String> {
     let message = match built {
         Ok(c) if c.ok => {
             let dest = amxx_dir(g).join("plugins").join(format!("{}.amxx", stem(name)));
-            let bytes = std::fs::read(&c.amxx).map_err(|e| format!("Couldn't read the compiled plugin ({e})."))?;
+            let bytes = std::fs::read(&c.amxx).map_err(|e| crate::i18n::Msg::new("tools.plugins.couldntReadTheCompiledPlugin", "Couldn't read the compiled plugin ({{reason}}).").arg("reason", &e).en())?;
             crate::safety::before("Plugin Studio", &format!("Rebuilt {} from Loner-Strike's version", stem(name)), &dest);
             write_quiet(&dest, &bytes)?;
             format!("{name} is back to Loner-Strike's version, and {}.amxx was rebuilt from it. It loads with the next map.", stem(name))
@@ -371,7 +371,7 @@ pub fn include_files(g: &Game) -> Vec<(String, PathBuf, u64, u64)> {
 /// only if it's one of the include files found (so a name never becomes a path of its own).
 fn file_path(g: &Game, f: Folder, name: &str) -> Result<PathBuf, String> {
     match f {
-        Folder::Include => include_files(g).into_iter().find(|(n, ..)| n == name).map(|(_, p, ..)| p).ok_or_else(|| "That include file isn't there.".to_string()),
+        Folder::Include => include_files(g).into_iter().find(|(n, ..)| n == name).map(|(_, p, ..)| p).ok_or_else(|| crate::i18n::Msg::new("tools.plugins.includeFileIsnt", "That include file isn't there.").en()),
         _ => resolve(&folder_dir(g, f), name),
     }
 }
@@ -453,7 +453,7 @@ pub fn read(g: &Game, f: Folder, name: &str) -> Result<Value, String> {
     let mut v = match path.filter(|p| p.is_file()) {
         None => match APP_INCS.iter().find(|(inc, _)| f == Folder::Include && *inc == name) {
             Some((_, text)) => json!({"name": name, "folder": f.id(), "text": text, "encoding": "utf8"}),
-            None => return Err("That file isn't there any more.".into()),
+            None => return Err(crate::i18n::Msg::new("tools.assetimport.fileIsntMore", "That file isn't there any more.").en().into()),
         },
         Some(path) => {
             // [Caps] size checked before reading
@@ -477,10 +477,10 @@ fn write_part(path: &Path, bytes: &[u8]) -> Result<(), String> {
 /// write_part without keeping a copy (the caller kept one, or it's the app's own scratch file).
 fn write_quiet(path: &Path, bytes: &[u8]) -> Result<(), String> {
     if let Some(d) = path.parent() {
-        std::fs::create_dir_all(d).map_err(|e| format!("Couldn't make the folder ({e})."))?;
+        std::fs::create_dir_all(d).map_err(|e| crate::i18n::Msg::new("tools.plugins.couldntMakeTheFolder", "Couldn't make the folder ({{reason}}).").arg("reason", &e).en())?;
     }
     let part = path.with_file_name(format!("{}.part", path.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default()));
-    std::fs::write(&part, bytes).map_err(|e| format!("Couldn't save it ({e})."))?;
+    std::fs::write(&part, bytes).map_err(|e| crate::i18n::Msg::new("browser.couldntSaveWhy", "Couldn't save it ({{reason}}).").arg("reason", &e).en())?;
     std::fs::rename(&part, path).map_err(|e| {
         let _ = std::fs::remove_file(&part);
         format!("Couldn't save it ({e}).")
@@ -499,14 +499,14 @@ pub fn save(g: &Game, f: Folder, name: &str, text: &str, encoding: &str, create:
         return Err(why);
     }
     if text.len() > MAX_SOURCE {
-        return Err("That's too big to save (over 2 MB).".into());
+        return Err(crate::i18n::Msg::new("tools.plugins.thatsTooBigToSave", "That's too big to save (over 2 MB).").en().into());
     }
     let path = resolve(&folder_dir(g, f), name)?;
     if create && path.exists() {
-        return Err(format!("There's already a file called {name}. Pick another name."));
+        return Err(crate::i18n::Msg::new("tools.plugins.theresAlreadyAFileCalled", "There's already a file called {{name}}. Pick another name.").arg("name", &name).en());
     }
     if f == Folder::Game && !amxx_dir(g).join("scripting").is_dir() {
-        return Err("AMX Mod X isn't installed in your game yet. Install the basics first.".into());
+        return Err(crate::i18n::Msg::new("tools.plugins.amxModXIsntInstalled", "AMX Mod X isn't installed in your game yet. Install the basics first.").en().into());
     }
     if f == Folder::Mine {
         keep_mine(g);
@@ -550,10 +550,10 @@ pub fn own_includes(dir: &Path, text: &str) -> Vec<String> {
 pub fn export_to(dir: &Path, name: &str, dest: &Path) -> Result<Value, String> {
     let src = resolve(dir, name)?;
     if !src.is_file() {
-        return Err("That file isn't there any more.".into());
+        return Err(crate::i18n::Msg::new("tools.assetimport.fileIsntMore", "That file isn't there any more.").en().into());
     }
     let bytes = crate::caps::read_file(&src, "file", MAX_SOURCE as u64)?;
-    std::fs::write(dest, &bytes).map_err(|e| format!("Couldn't save it there ({e})."))?;
+    std::fs::write(dest, &bytes).map_err(|e| crate::i18n::Msg::new("tools.plugins.couldntSaveWhy", "Couldn't save it there ({{reason}}).").arg("reason", &e).en())?;
     let mut saved = vec![dest.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default()];
     let mut kept = Vec::new();
     let to = dest.parent().unwrap_or(Path::new("."));
@@ -564,7 +564,7 @@ pub fn export_to(dir: &Path, name: &str, dest: &Path) -> Result<Value, String> {
             kept.push(inc);
             continue;
         }
-        std::fs::write(&d, &b).map_err(|e| format!("Couldn't save {inc} there ({e})."))?;
+        std::fs::write(&d, &b).map_err(|e| crate::i18n::Msg::new("tools.plugins.includeNotSaved", "Couldn't save {{inc}} there ({{reason}}).").arg("inc", &inc).arg("reason", &e).en())?;
         saved.push(inc);
     }
     let msg = if kept.is_empty() { format!("Saved {}.", saved.join(", ")) } else { format!("Saved {}. Left {} as it was there (a different file of that name).", saved.join(", "), kept.join(", ")) };
@@ -638,18 +638,18 @@ pub fn import_into(dir: &Path, files: &[PathBuf], renames: &std::collections::Ha
             }
         }
         if dir.join(&to).exists() || plan.iter().any(|(_, n)| n.eq_ignore_ascii_case(&to)) {
-            return Err(format!("There's already a file called {to} in My plugins."));
+            return Err(crate::i18n::Msg::new("tools.plugins.alreadyFileCalledMy", "There's already a file called {{file}} in My plugins.").arg("file", &to).en());
         }
         plan.push((p.clone(), to));
     }
-    std::fs::create_dir_all(dir).map_err(|e| format!("Couldn't make My plugins ({e})."))?;
+    std::fs::create_dir_all(dir).map_err(|e| crate::i18n::Msg::new("tools.plugins.couldntMakeMyPlugins", "Couldn't make My plugins ({{reason}}).").arg("reason", &e).en())?;
     let mut done = Vec::new();
     for (p, to) in &plan {
-        let b = std::fs::read(p).map_err(|e| format!("Couldn't read {} ({e}).", p.display()))?;
+        let b = std::fs::read(p).map_err(|e| crate::i18n::Msg::new("tools.plugins.couldntRead", "Couldn't read {{path}} ({{reason}}).").arg("path", &p.display()).arg("reason", &e).en())?;
         let dest = dir.join(to);
         // (create_new: a file that turned up meanwhile is never overwritten)
-        let mut f = std::fs::OpenOptions::new().write(true).create_new(true).open(&dest).map_err(|e| format!("Couldn't add {to} ({e})."))?;
-        std::io::Write::write_all(&mut f, &b).map_err(|e| format!("Couldn't add {to} ({e})."))?;
+        let mut f = std::fs::OpenOptions::new().write(true).create_new(true).open(&dest).map_err(|e| crate::i18n::Msg::new("tools.plugins.couldntAdd", "Couldn't add {{file}} ({{reason}}).").arg("file", &to).arg("reason", &e).en())?;
+        std::io::Write::write_all(&mut f, &b).map_err(|e| crate::i18n::Msg::new("tools.plugins.couldntAdd", "Couldn't add {{file}} ({{reason}}).").arg("file", &to).arg("reason", &e).en())?;
         done.push(to.clone());
     }
     let first = done.iter().find(|n| n.to_ascii_lowercase().ends_with(".sma")).or(done.first()).cloned();
@@ -669,7 +669,7 @@ pub fn import_into(dir: &Path, files: &[PathBuf], renames: &std::collections::Ha
 pub fn reveal(g: &Game, f: Folder, name: &str) -> Result<Value, String> {
     let path = resolve(&folder_dir(g, f), name)?;
     if !path.is_file() {
-        return Err("That file isn't there any more.".into());
+        return Err(crate::i18n::Msg::new("tools.assetimport.fileIsntMore", "That file isn't there any more.").en().into());
     }
     #[cfg(target_os = "macos")]
     let r = std::process::Command::new("open").arg("-R").arg(&path).spawn().map(crate::sys::reap);
@@ -677,38 +677,38 @@ pub fn reveal(g: &Game, f: Folder, name: &str) -> Result<Value, String> {
     let r = std::process::Command::new("explorer").arg(format!("/select,{}", path.display())).spawn().map(crate::sys::reap);
     #[cfg(not(any(target_os = "macos", windows)))]
     let r = std::process::Command::new("xdg-open").arg(path.parent().unwrap_or(&path)).spawn().map(crate::sys::reap);
-    r.map(|_| json!({"ok": true})).map_err(|e| format!("Couldn't show the folder ({e})."))
+    r.map(|_| json!({"ok": true})).map_err(|e| crate::i18n::Msg::new("tools.demos.couldntShowTheFolder", "Couldn't show the folder ({{reason}}).").arg("reason", &e).en())
 }
 
 pub fn delete(g: &Game, f: Folder, name: &str) -> Result<Value, String> {
     if f != Folder::Mine {
-        return Err("Only files in My plugins can be deleted here.".into());
+        return Err(crate::i18n::Msg::new("tools.plugins.onlyFilesInMyPlugins", "Only files in My plugins can be deleted here.").en().into());
     }
     let path = resolve(&folder_dir(g, f), name)?;
     if !path.is_file() {
-        return Err("That file isn't there any more.".into());
+        return Err(crate::i18n::Msg::new("tools.assetimport.fileIsntMore", "That file isn't there any more.").en().into());
     }
     keep_mine(g);
     crate::safety::before("Plugin Studio", &format!("Deleted {name}"), &path);
-    std::fs::remove_file(&path).map_err(|e| format!("Couldn't delete it ({e})."))?;
+    std::fs::remove_file(&path).map_err(|e| crate::i18n::Msg::new("hltv.couldntDeleteWhy", "Couldn't delete it ({{reason}}).").arg("reason", &e).en())?;
     Ok(json!({"ok": true}))
 }
 
 /// Renames a file in My plugins (the only folder the Studio renames in).
 pub fn rename(g: &Game, f: Folder, from: &str, to: &str) -> Result<Value, String> {
     if f != Folder::Mine {
-        return Err("Only files in My plugins can be renamed here.".into());
+        return Err(crate::i18n::Msg::new("tools.plugins.filesMyPluginsRenamed", "Only files in My plugins can be renamed here.").en().into());
     }
     let dir = folder_dir(g, f);
     let (src, dest) = (resolve(&dir, from)?, resolve(&dir, to)?);
     if !src.is_file() {
-        return Err("That file isn't there any more.".into());
+        return Err(crate::i18n::Msg::new("tools.assetimport.fileIsntMore", "That file isn't there any more.").en().into());
     }
     if from.rsplit('.').next().map(str::to_ascii_lowercase) != to.rsplit('.').next().map(str::to_ascii_lowercase) {
-        return Err("Keep the same ending (.sma or .inc).".into());
+        return Err(crate::i18n::Msg::new("tools.plugins.keepTheSameEndingSma", "Keep the same ending (.sma or .inc).").en().into());
     }
     if dest.exists() && !from.eq_ignore_ascii_case(to) {
-        return Err(format!("There's already a file called {to}. Pick another name."));
+        return Err(crate::i18n::Msg::new("tools.plugins.alreadyFileCalledPick", "There's already a file called {{file}}. Pick another name.").arg("file", &to).en());
     }
     keep_mine(g);
     let bytes = crate::caps::read_file(&src, "file", MAX_SOURCE as u64 * 4)?; // [Caps]
@@ -717,7 +717,7 @@ pub fn rename(g: &Game, f: Folder, from: &str, to: &str) -> Result<Value, String
     if !from.eq_ignore_ascii_case(to) || src.file_name() != dest.file_name() {
         if src.canonicalize().ok() != dest.canonicalize().ok() {
             crate::safety::before("Plugin Studio", &format!("Renamed {from} to {to}"), &src);
-            std::fs::remove_file(&src).map_err(|e| format!("Couldn't remove the old name ({e})."))?;
+            std::fs::remove_file(&src).map_err(|e| crate::i18n::Msg::new("tools.plugins.couldntRemoveTheOldName", "Couldn't remove the old name ({{reason}}).").arg("reason", &e).en())?;
         }
     }
     Ok(json!({"ok": true, "name": to}))
@@ -785,11 +785,11 @@ fn wine_noise(line: &str) -> bool {
 fn compiler(g: &Game) -> Result<(PathBuf, crate::steam::Install), String> {
     let exe = amxx_dir(g).join("scripting").join(crate::gamebin::AMXXPC);
     if !exe.is_file() {
-        return Err("Your game has no AMX Mod X compiler yet. Install the basics (Mods page) first.".into());
+        return Err(crate::i18n::Msg::new("tools.plugins.yourGameHasNoAmx", "Your game has no AMX Mod X compiler yet. Install the basics (Mods page) first.").en().into());
     }
     let install = install_of(g).ok_or("Couldn't find your game's install to run the compiler in. Set up your game on the Setup page first.")?;
     if install.kind == "crossover" && !Path::new(CROSSOVER_WINE).is_file() {
-        return Err("CrossOver isn't installed in Applications, so plugins can't be compiled on this Mac.".into());
+        return Err(crate::i18n::Msg::new("tools.plugins.crossoverIsntInstalledInApplications", "CrossOver isn't installed in Applications, so plugins can't be compiled on this Mac.").en().into());
     }
     Ok((exe, install))
 }
@@ -808,9 +808,9 @@ impl Compiled {
         let warnings = self.diagnostics.len() - errors;
         let size = std::fs::metadata(&self.amxx).map(|m| m.len()).unwrap_or(0);
         let message = if self.ok {
-            if warnings == 0 { "Compiled with no problems.".to_string() } else { format!("Compiled, with {warnings} warning{}.", if warnings == 1 { "" } else { "s" }) }
+            if warnings == 0 { "Compiled with no problems.".to_string() } else { crate::i18n::Msg::plural("tools.plugins.compiledWarnings", "Compiled, with {{count}} warning.", "Compiled, with {{count}} warnings.").count(warnings).en() }
         } else if errors > 0 {
-            format!("It didn't compile: {errors} error{} to fix.", if errors == 1 { "" } else { "s" })
+            crate::i18n::Msg::plural("tools.plugins.didntCompileErrorsFix", "It didn't compile: {{count}} error to fix.", "It didn't compile: {{count}} errors to fix.").count(errors).en()
         } else {
             format!("It didn't compile. {}", diag::summary(&self.output))
         };
@@ -823,7 +823,7 @@ pub fn run_compiler(exe: &Path, install: &crate::steam::Install, src: &Path, out
     static ONE_AT_A_TIME: Mutex<()> = Mutex::new(());
     let _turn = ONE_AT_A_TIME.lock().unwrap_or_else(|e| e.into_inner());
     if let Some(d) = out.parent() {
-        std::fs::create_dir_all(d).map_err(|e| format!("Couldn't make the build folder ({e})."))?;
+        std::fs::create_dir_all(d).map_err(|e| crate::i18n::Msg::new("tools.plugins.couldntMakeTheBuildFolder", "Couldn't make the build folder ({{reason}}).").arg("reason", &e).en())?;
     }
     let _ = std::fs::remove_file(out);
     let go = || {
@@ -847,7 +847,11 @@ pub fn run_compiler(exe: &Path, install: &crate::steam::Install, src: &Path, out
     }
     if crashed(&Some(output.clone())) {
         crate::diagnostics::log_error("plugin studio: compile", &output);
-        return Err(format!("The compiler stopped part way through{}. Try again.", if install.kind == "crossover" { " (this happens now and then under CrossOver)" } else { "" }));
+        return Err(if install.kind == "crossover" {
+            crate::i18n::Msg::new("tools.plugins.compilerStoppedCrossover", "The compiler stopped part way through (this happens now and then under CrossOver). Try again.").en()
+        } else {
+            crate::i18n::Msg::new("tools.plugins.compilerStopped", "The compiler stopped part way through. Try again.").en()
+        });
     }
     let name = src.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
     let diagnostics = diag::parse(&output, &name);
@@ -868,11 +872,11 @@ fn studio_include(g: &Game) -> Result<PathBuf, String> {
 
 pub fn compile(g: &Game, f: Folder, name: &str) -> Result<Compiled, String> {
     if !name.to_ascii_lowercase().ends_with(".sma") {
-        return Err("Only plugin sources (.sma) compile; include files are compiled with the plugins that use them.".into());
+        return Err(crate::i18n::Msg::new("tools.plugins.onlyPluginSourcesSmaCompile", "Only plugin sources (.sma) compile; include files are compiled with the plugins that use them.").en().into());
     }
     let src = resolve(&folder_dir(g, f), name)?;
     if !src.is_file() {
-        return Err("Save the file first.".into());
+        return Err(crate::i18n::Msg::new("tools.plugins.saveTheFileFirst", "Save the file first.").en().into());
     }
     let (exe, install) = compiler(g)?;
     let inc = studio_include(g)?;
@@ -901,7 +905,7 @@ pub fn studio_ini(names: &[String]) -> String {
 
 fn set_trying(g: &Game, names: &[String]) -> Result<(), String> {
     let am = amxx_dir(g);
-    crate::sys::write_atomic(&trying_path(g), serde_json::to_string_pretty(names).unwrap_or_default().as_bytes()).map_err(|e| format!("Couldn't save the list ({e})."))?;
+    crate::sys::write_atomic(&trying_path(g), serde_json::to_string_pretty(names).unwrap_or_default().as_bytes()).map_err(|e| crate::i18n::Msg::new("modevote.couldntSaveTheList", "Couldn't save the list ({{reason}}).").arg("reason", &e).en())?;
     let ini = am.join("configs").join(STUDIO_INI);
     if names.is_empty() {
         crate::safety::before("Plugin Studio", "Stopped trying plugins", &ini);
@@ -916,7 +920,7 @@ fn own_game(st: &Shared) -> Result<Arc<Game>, String> {
     remember_resources(st);
     let g = st.local_game().ok_or(NO_GAME)?;
     if g.remote.is_some() || g.dedicated {
-        return Err("The Plugin Studio only tries plugins in your own game on this computer.".into());
+        return Err(crate::i18n::Msg::new("tools.plugins.thePluginStudioOnlyTries", "The Plugin Studio only tries plugins in your own game on this computer.").en().into());
     }
     // (so History can list and restore My plugins' versions from the start)
     keep_mine(&g);
@@ -939,12 +943,12 @@ pub fn install_trial(g: &Game, name: &str, amxx: &Path) -> Result<(), String> {
     let stem = stem(name).to_string();
     let am = amxx_dir(g);
     if !am.join("configs").is_dir() {
-        return Err("AMX Mod X isn't installed in your game yet. Install the basics (Mods page) first.".into());
+        return Err(crate::i18n::Msg::new("tools.plugins.amxModXIsnt", "AMX Mod X isn't installed in your game yet. Install the basics (Mods page) first.").en().into());
     }
     trial_allowed(g, &stem)?;
     let mut names = trying(g);
     let dest = am.join("plugins").join(format!("{stem}.amxx"));
-    let bytes = std::fs::read(amxx).map_err(|e| format!("Couldn't read the compiled plugin ({e})."))?;
+    let bytes = std::fs::read(amxx).map_err(|e| crate::i18n::Msg::new("tools.plugins.couldntReadTheCompiledPlugin", "Couldn't read the compiled plugin ({{reason}}).").arg("reason", &e).en())?;
     write_part(&dest, &bytes)?;
     if !names.iter().any(|n| n.eq_ignore_ascii_case(&stem)) {
         names.push(stem);
@@ -965,7 +969,7 @@ pub fn trial_allowed(g: &Game, stem: &str) -> Result<(), String> {
         return Err(format!("{stem} is {whose}, so the Plugin Studio won't put a plugin by that name in your game. Save yours under another name to try it."));
     }
     if dest.exists() && !trying(g).iter().any(|n| n.eq_ignore_ascii_case(stem)) {
-        return Err(format!("Your game already has a plugin called {stem}.amxx that the Plugin Studio didn't put there. Save yours under another name to try it."));
+        return Err(crate::i18n::Msg::new("tools.plugins.gameAlreadyPluginCalled", "Your game already has a plugin called {{name}}.amxx that the Plugin Studio didn't put there. Save yours under another name to try it.").arg("name", &stem).en());
     }
     Ok(())
 }
@@ -973,7 +977,7 @@ pub fn trial_allowed(g: &Game, stem: &str) -> Result<(), String> {
 pub fn remove_trial(g: &Game, stem: &str) -> Result<(), String> {
     let mut names = trying(g);
     if !names.iter().any(|n| n == stem) || owner_of(stem).is_some() {
-        return Err("That plugin isn't one you're trying.".into());
+        return Err(crate::i18n::Msg::new("tools.plugins.thatPluginIsntOneYoure", "That plugin isn't one you're trying.").en().into());
     }
     names.retain(|n| n != stem);
     set_trying(g, &names)?;
@@ -1090,7 +1094,7 @@ fn answer(r: Result<Value, String>) -> Response {
 }
 
 fn forbidden() -> Response {
-    (StatusCode::FORBIDDEN, Json(json!({"error": "Not allowed."}))).into_response()
+    (StatusCode::FORBIDDEN, Json(json!({"error": crate::i18n::Msg::new("control.client.notAllowed", "Not allowed.").en()}))).into_response()
 }
 
 async fn blocking(f: impl FnOnce() -> Result<Value, String> + Send + 'static) -> Response {
@@ -1124,7 +1128,7 @@ struct FileQ {
 }
 
 fn folder_of(s: &str) -> Result<Folder, String> {
-    Folder::parse(s).ok_or_else(|| "That folder isn't one the Plugin Studio uses.".to_string())
+    Folder::parse(s).ok_or_else(|| crate::i18n::Msg::new("tools.plugins.folderIsntOnePlugin", "That folder isn't one the Plugin Studio uses.").en())
 }
 
 async fn api_read(State(st): State<Shared>, Query(q): Query<FileQ>) -> Response {
@@ -1194,7 +1198,7 @@ async fn api_export(State(st): State<Shared>, h: HeaderMap, Json(r): Json<FileRe
         Ok(g) => g,
         Err(e) => return answer(Err(e)),
     };
-    let Some(app) = st.app.get().cloned() else { return answer(Err("The save dialog isn't available.".into())) };
+    let Some(app) = st.app.get().cloned() else { return answer(Err(crate::i18n::Msg::new("tools.plugins.theSaveDialogIsntAvailable", "The save dialog isn't available.").en().into())) };
     blocking(move || {
         let dir = folder_dir(&g, folder_of(&r.folder)?);
         let Some(picked) = app.dialog().file().set_title("Export the plugin").set_file_name(&r.name).add_filter("Plugin source", &["sma", "inc"]).blocking_save_file() else {
@@ -1215,7 +1219,7 @@ async fn api_import_pick(State(st): State<Shared>, h: HeaderMap) -> Response {
         Ok(g) => g,
         Err(e) => return answer(Err(e)),
     };
-    let Some(app) = st.app.get().cloned() else { return answer(Err("The file picker isn't available.".into())) };
+    let Some(app) = st.app.get().cloned() else { return answer(Err(crate::i18n::Msg::new("tools.assetimport.theFilePickerIsntAvailable", "The file picker isn't available.").en().into())) };
     blocking(move || {
         let Some(picked) = app.dialog().file().set_title("Import plugins").add_filter("Plugin source", &["sma", "inc"]).blocking_pick_files() else {
             return Ok(json!({"cancelled": true}));

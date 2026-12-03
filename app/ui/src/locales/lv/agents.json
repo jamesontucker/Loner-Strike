@@ -1,0 +1,62 @@
+{
+  "aiAgents": "MI aģenti",
+  "changeFailed": "Neizdevās mainīt šo iestatījumu.",
+  "changes": {
+    "ask": "Ļaut MI aģentiem veikt izmaiņas? Tad tie varēs rīkos rediģēt kartes un nav failus, kā arī palaist, apturēt un mainīt tavus serverus. Pirms jebkā, kas pārraksta failu vai pārtrauc cilvēku spēli, tev šeit pajautās.",
+    "label": "Ļaut MI aģentiem veikt izmaiņas",
+    "note": "Rediģēt kartes un nav failus, palaist un apturēt serverus. Tev pajautās pirms jebkā, kas pārraksta failu vai pārtrauc cilvēku spēli.",
+    "title": "Atļaut izmaiņas"
+  },
+  "clear": "Notīrīt",
+  "clearing": "Notīra…",
+  "connect": {
+    "note": "Izslēgts, ja vien tu to neieslēdz. Aģenti var tikai skatīties, kamēr tu neatļausi arī izmaiņas.",
+    "title": "Ļaut MI aģentiem pieslēgties"
+  },
+  "copiedInto": "Nokopēts. Ielīmē to: {{where}}.",
+  "copiedTerminal": "Nokopēts. Ielīmē to terminālī.",
+  "copy": "Kopēt",
+  "copyFailed": "Neizdevās nokopēt. Iezīmē tekstu un nokopē to manuāli.",
+  "didnTWork": "Nesanāca",
+  "done": "Gatavs",
+  "intro": "Ļauj programmēšanas aģentiem, piemēram, Claude Code, izmantot Loner-Strike rīkus (beta): lasīt kartes, pārbaudīt tās botiem, būvēt karšu redaktorā, labot nav failus, vadīt tavus serverus. Pieslēgties var tikai programmas šajā datorā, kurām ir žetons.",
+  "limits": {
+    "secrets": "Paroles, žetoni un atslēgas aģentiem nekad netiek rādītas.",
+    "text": "Aģenti var darīt to pašu, ko tu lietotnē, pēc tām pašām lapu noteikumiem. Tev šeit vispirms pajautās pirms jebkā, kas dzēš, noņem, izmet vai nobano, aptur serveri, kurā ir cilvēki, aizver tavu spēli vai kļūst publisks vai tiešsaistē. Šīs lietas paliek tikai tev:",
+    "title": "Ko aģenti nevar darīt"
+  },
+  "loadFailed": "Neizdevās ielādēt šo iestatījumu.",
+  "log": {
+    "note": "Kopš Loner-Strike palaišanas, jaunākie vispirms.",
+    "title": "Ko aģenti darīja"
+  },
+  "making": "Veido…",
+  "notAllowed": "Nav atļauts",
+  "nothingYet": "Vēl nekā.",
+  "saving": "Saglabā iestatījumu…",
+  "setup": {
+    "agent": "Tavs aģents",
+    "http": "Aģentiem, kas nevar palaist programmas, vai ja dod priekšroku HTTP. Adrese un žetons ir uzstādījumos: zemāk saglabā to pašu žetonu pēc restartiem vai nokopē to vēlreiz pēc katra restarta.",
+    "movingPort": "Pāriet uz jauno portu…",
+    "note": "Uzstādi vienreiz. Parastā uzstādīšana palaiž Loner-Strike tiltu, kas pats atrod lietotni, tāpēc tas darbojas arī pēc restartiem.",
+    "port": "Ports MI aģentiem",
+    "portRange": "Izvēlies portu no 1024 līdz 65535.",
+    "title": "Pieslēgt aģentu",
+    "httpInstead": "Pieslēgties caur HTTP ar žetonu"
+  },
+  "token": {
+    "keep": "Saglabāt to pašu žetonu pēc restartiem",
+    "keepNote": "HTTP uzstādījumiem. Izslēgts: ik reizi, kad Loner-Strike startē, tiek izveidots jauns žetons, tāpēc vecais pats pārstāj darboties.",
+    "made": "Izveidots jauns žetons.",
+    "makingLong": "Veido jaunu žetonu…",
+    "new": "Jauns žetons",
+    "newAsk": "Izveidot jaunu žetonu? HTTP uzstādījumi ar veco pārstās darboties, līdz atkal nokopēsi uzstādījumus. stdio tilts jauno paņem pats.",
+    "portLabel": "Ports",
+    "tokenLabel": "Žetons:",
+    "hide": "Paslēpt",
+    "show": "Rādīt"
+  },
+  "turningOff": "Izslēdz MI aģentus…",
+  "turningOn": "Ieslēdz MI aģentus…",
+  "unreachable": "Neizdevās sasniegt lietotni."
+}

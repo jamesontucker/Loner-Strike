@@ -1,0 +1,39 @@
+{
+  "botNote": {
+    "great": "Bots spielen das gut",
+    "ok": "Bots sind mittelmäßig",
+    "weak": "Am besten zu zweit",
+    "none": "Solo, keine Bots"
+  },
+  "botRatingInfo": "Wie gut Bots jeden Modus spielen. Manche Modi sind für Menschen gemacht, dort sind Bots schwach oder fehlen ganz.",
+  "botStyle": {
+    "0": "Original",
+    "4": "Newbie-Lobby",
+    "1": "Pub-Server",
+    "8": "Gemischte Lobby",
+    "9": "LAN-Party",
+    "2": "Matchmaking",
+    "10": "Alte Hasen",
+    "3": "Veteranen",
+    "5": "Voll im Tunnel",
+    "7": "Götter",
+    "6": "Hacker"
+  },
+  "botStyleNote": {
+    "0": "Die originalen Bots des Spiels, unverändert: roboterhaft und berechenbar",
+    "4": "Neue Spieler: reagieren langsam, sprayen und treffen oft daneben",
+    "1": "Ein typischer Public-Server: ein paar starke Spieler, die meisten Durchschnitt, einige schlecht",
+    "8": "Jeder anders, vom Neuling bis zum Profi. Ein Stammspieler behält sein Level",
+    "9": "Freunde auf einer LAN: jedes Level, viel Gelaber, und sie spielen zusammen",
+    "2": "Solide Spieler, die als Team spielen",
+    "3": "Erfahren: schnell, präzise, kurze Salven",
+    "10": "Gutes Aim, langsam und methodisch. Sie campen viel und reden kaum",
+    "5": "Sehr gut und fokussiert. Zwischen den Kämpfen bunnyhoppen sie",
+    "6": "Ein Hacker-Server: Alle cheaten (Wallhacks, Aimbots, Spinbots, Triggerbots), jeder auf seine Art",
+    "7": "Alles auf Maximum. Fast jede Kugel in deiner Nähe ist ein Headshot"
+  },
+  "botsNote": {
+    "waiting": "Bots kommen, sobald jemand joint",
+    "playing": "{{bots}} von {{target}} spielen"
+  }
+}

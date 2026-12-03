@@ -9,6 +9,8 @@ import { createPortal } from "react-dom";
 import { placePopup } from "../../../ui";
 import { FONTS, fontCss } from "./doc";
 import { FALLBACK, fontState, isBuiltIn, listSystemFonts, loadSystemFont } from "./sysfonts";
+import { tr, Trans, type Vars } from "../../../i18n";
+const tx = (k: string, v?: Vars) => tr(k, v, "spray");
 
 type Item = { value: string; label: string; group: "builtin" | "system" };
 
@@ -109,7 +111,7 @@ export function FontPicker({ value, onPick }: { value: string; onPick: (font: st
         className="search sc-font-button"
         aria-haspopup="listbox"
         aria-expanded={open}
-        aria-label={`Font: ${label}`}
+        aria-label={tx("font", { label })}
         onClick={() => setOpen((o) => !o)}
         style={{ fontFamily: fontCss(value) }}
       >
@@ -120,7 +122,7 @@ export function FontPicker({ value, onPick }: { value: string; onPick: (font: st
       </button>
       {missing && (
         <small className="sc-font-missing" role="note">
-          “{value}” isn't installed on this computer, so the words show in {FALLBACK}. Pick another font, or install it and open the design again.
+          <Trans t={tx} k="isnTInstalledOnThis" vars={{ value, FALLBACK }} />
         </small>
       )}
       {open &&
@@ -129,8 +131,8 @@ export function FontPicker({ value, onPick }: { value: string; onPick: (font: st
             <input
               className="search"
               autoFocus
-              placeholder="Search fonts"
-              aria-label="Search fonts"
+              placeholder={tx("searchFonts")}
+              aria-label={tx("searchFonts")}
               role="combobox"
               aria-expanded="true"
               aria-controls={`${id}-list`}
@@ -138,12 +140,12 @@ export function FontPicker({ value, onPick }: { value: string; onPick: (font: st
               value={q}
               onChange={(e) => (setQ(e.target.value), setAt(0))}
             />
-            <div ref={list} id={`${id}-list`} className="sc-font-list" role="listbox" aria-label="Fonts">
+            <div ref={list} id={`${id}-list`} className="sc-font-list" role="listbox" aria-label={tx("fonts")}>
               {items.map((i, n) => (
                 <div key={i.group + i.value} role="presentation">
                   {(n === 0 && i.group === "builtin") || n === firstSystem ? (
                     <div className="sc-font-group" role="presentation">
-                      {i.group === "builtin" ? "Built-in" : "On this computer"}
+                      {i.group === "builtin" ? tx("builtIn") : tx("computer")}
                     </div>
                   ) : null}
                   <div
@@ -163,19 +165,19 @@ export function FontPicker({ value, onPick }: { value: string; onPick: (font: st
               {firstSystem < 0 && (
                 <>
                   <div className="sc-font-group" role="presentation">
-                    On this computer
+                    {tx("computer")}
                   </div>
                   <p className="muted sc-font-note" role="status">
                     {fonts.isPending ? (
                       <>
-                        <span className="spinner" aria-hidden="true" /> Looking for fonts…
+                        <span className="spinner" aria-hidden="true" /> {tx("lookingFonts")}
                       </>
                     ) : fonts.data?.error || fonts.isError ? (
-                      "Couldn't list this computer's fonts."
+                      tx("couldntListComputersFonts")
                     ) : q ? (
-                      "No installed font matches."
+                      tx("noInstalledFontMatches")
                     ) : (
-                      "No other fonts found."
+                      tx("noOtherFontsFound")
                     )}
                   </p>
                 </>

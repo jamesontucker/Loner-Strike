@@ -1,0 +1,176 @@
+{
+  "mapGameDoesnt": "karte, kuras tavā spēlē nav",
+  "recordingCsvFilePer": "Ieraksts ir .csv fails par katru maču, ko simulatora darbības laikā raksta spraudnis gm_simrec. Atver kādu ar pogu „Atvērt ierakstu…”.",
+  "recordingCsvFilePerFolder": "Ieraksts ir .csv fails par katru maču, ko simulatora darbības laikā raksta spraudnis gm_simrec. Atver kādu ar pogu „Atvērt ierakstu…” vai ieliec ierakstus mapē <folder>{{folder}}</folder>, un tie parādīsies šeit.",
+  "backRecordings": "Atpakaļ uz ierakstiem",
+  "beta": "Beta",
+  "camera": "Kamera",
+  "clickWatch": "{{file}}: noklikšķini, lai skatītos",
+  "couldntListRecordings": "Neizdevās ielādēt ierakstu sarakstu.",
+  "couldntOpen": "Neizdevās atvērt {{map}}",
+  "couldntOpenFile": "Neizdevās atvērt šo failu.",
+  "couldntOpenRecording": "Neizdevās atvērt šo ierakstu",
+  "facing": "{{xyz}} · virziens {{degrees}}°",
+  "getMap": "Iegūt karti",
+  "groups": {
+    "create": {
+      "label": "Radīt",
+      "blurb": "Būvē savas kartes, spēles režīmus, radības un spraudņus."
+    },
+    "mapTools": {
+      "label": "Karšu rīki",
+      "blurb": "Sagatavo jebkuru karti botiem un spēlētājiem: salabo trūkstošo, iemāci botiem, nosauc vietas, uztaisi radaru."
+    },
+    "personalize": {
+      "label": "Personalizēt",
+      "blurb": "Padari spēli par savu: tavs tēmēklis un taustiņi, kas ir boti, tavs sprejs."
+    },
+    "watch": {
+      "label": "Skatīties un pētīt",
+      "blurb": "Apskati kartes, skaties botu mačus un demo, pārlūko tekstūras un modeļus."
+    },
+    "share": {
+      "label": "Kopīgot",
+      "blurb": "Atrodi, ko citi uztaisījuši ar Loner-Strike, un dalies ar savu."
+    }
+  },
+  "lonerStrikeCantFind": "Loner-Strike tavā spēlē vēl neatrod nevienu karti. Pievieno kādu no „Iegūt vairāk” vai lapas „Kartes”, tad nāc atpakaļ un ieskaties tajās.",
+  "makeOwnMapsModes": "Taisi savas kartes un režīmus, sagatavo jebkuru karti botiem un padari spēli par savu. Karšu redaktors un studijas ir beta versijā.",
+  "min": "{{round}} min",
+  "minS": "{{floor}} min {{sec}} s",
+  "sec": "{{sec}} s",
+  "botsCount_zero": "{{n}} boti",
+  "botsCount_one": "{{n}} bots",
+  "botsCount_other": "{{n}} boti",
+  "playersCount_zero": "{{n}} spēlētāji",
+  "playersCount_one": "{{n}} spēlētājs",
+  "playersCount_other": "{{n}} spēlētāji",
+  "killsPart_zero": " · {{n}} kili",
+  "killsPart_one": " · {{n}} kils",
+  "killsPart_other": " · {{n}} kili",
+  "noMapsMatch": "Nav karšu, kas atbilst „{{query}}”.",
+  "noMapsYet": "Vēl nav karšu",
+  "noRecordingsYet": "Vēl nav ierakstu",
+  "notAvailable": "Nav pieejams.",
+  "nothingShow": "Nav ko rādīt",
+  "computer": "Tikai datorā",
+  "openRecording": "Atvērt ierakstu…",
+  "openMapSimulator": "Atvērt karšu simulatoru",
+  "opening": "Atver…",
+  "openingRecording": "Atver ierakstu…",
+  "otherMap": "Cita karte",
+  "otherRecording": "Cits ieraksts",
+  "pickMapLookInside": "Izvēlies karti, lai ieskatītos tajā",
+  "readingMap": "Nolasa karti…",
+  "readingRecording": "Nolasa ierakstu…",
+  "recordingNewestFirstClickOne_zero": "{{count}} ieraksti, jaunākie vispirms. Noklikšķini uz kāda, lai skatītos.",
+  "recordingNewestFirstClickOne_one": "{{count}} ieraksts, jaunākie vispirms. Noklikšķini uz tā, lai skatītos.",
+  "recordingNewestFirstClickOne_other": "{{count}} ieraksti, jaunākie vispirms. Noklikšķini uz kāda, lai skatītos.",
+  "registry": {
+    "editor": {
+      "label": "Karšu redaktors",
+      "blurb": "Būvē savas kartes no brašiem kā Hammer, vienā 3D skatā."
+    },
+    "studio": {
+      "label": "Game Mode Studio",
+      "blurb": "Uztaisi spēles režīmu no mezgliem un vadiem, tad testē to ar botiem un skaties, kā tas darbojas."
+    },
+    "creatures": {
+      "label": "Radību studija",
+      "blurb": "Taisi radības, ko režīmi met tev virsū: zombijus, citplanētiešus, torņus un bosus, kopā ar viļņiem."
+    },
+    "plugins": {
+      "label": "Spraudņu studija",
+      "blurb": "Raksti AMX Mod X spraudņus ar ieteikumiem un dokumentāciju, tad izmēģini tos spēlē ar vienu klikšķi."
+    },
+    "doctor": {
+      "label": "Karšu ārsts",
+      "blurb": "Atrodi kartē trūkstošās tekstūras, modeļus, skaņas, lejupielāžu sarakstu vai nav failu, nespēlējot to, un salabo."
+    },
+    "health": {
+      "label": "Karšu simulators",
+      "blurb": "Boti dažas minūtes spēlē maču kartē; atskaite rāda, kur viņi cīnās, krīt, iesprūst vai nekad neiet."
+    },
+    "navfix": {
+      "label": "Nav failu labotājs",
+      "blurb": "Salabo, kur boti var staigāt: pievieno sijas un dzegas, ko viņi palaida garām, savieno zonas, atzīmē kritienus."
+    },
+    "callouts": {
+      "label": "Kolauti",
+      "blurb": "Nosauc vietas kartē, lai boti pasaka, kur ir, un saprot, kur tu domā."
+    },
+    "radar": {
+      "label": "Radaru veidotājs",
+      "blurb": "Uztaisi kartes pārskatu: skatu no augšas, ko redz skatītāji un HLTV skatītāji, zīmētu no kartes."
+    },
+    "playercfg": {
+      "label": "Tēmēklis un konfigs",
+      "blurb": "Iestati savu tēmēkli, taustiņus, peli un savienojumu, ar tēmēkli, kas zīmējas uzreiz."
+    },
+    "people": {
+      "label": "Botu personas",
+      "blurb": "Izlem, kas ir boti: kādi cilvēki, kā viņi spēlē un runā, un pastāvīgo spēlētāju vārdi."
+    },
+    "spray": {
+      "label": "Spreju veidotājs",
+      "blurb": "Uztaisi savu spēles spreju no attēliem, vārdiem un uzlīmēm un redzi to tā, kā to zīmē spēle."
+    },
+    "map": {
+      "label": "Karšu skatītājs",
+      "blurb": "Pastaigā pa karti: spawni, durvis, trigeri, botu nav fails un tas, ko viņi iemācījušies."
+    },
+    "replay": {
+      "label": "Atkārtojums",
+      "blurb": "Skaties ierakstītu botu maču: kur katrs bots gāja, kāpēc un kur nokrita."
+    },
+    "demos": {
+      "label": "Demo",
+      "blurb": "Tavi ierakstītie demo un tavu serveru HLTV demo: kas tajos ir, pārdēvēt, dzēst, skatīties."
+    },
+    "assets": {
+      "label": "Tekstūras un modeļi",
+      "blurb": "Pārlūko visas spēles tekstūras un modeļus, pievieno savus vai iegūsti vairāk."
+    },
+    "community": {
+      "label": "Kopiena",
+      "blurb": "Atrodi kartes, režīmus un citus darbus, kas taisīti ar Loner-Strike, izmēģini ar vienu klikšķi; publicē savus."
+    }
+  },
+  "replaysComeMapSimulator": "Atkārtojumi nāk no karšu simulatora: boti spēlē karti, un tu skaties, kur viņi gāja.",
+  "searchMaps": "Meklēt kartes",
+  "showMoreLeft": "Rādīt vairāk (vēl {{left}})",
+  "somethingWentWrong": "Kaut kas nogāja greizi.",
+  "somethingWentWrongReading": "Kaut kas nogāja greizi, nolasot šo karti.",
+  "text": "{{players}} · {{mins}}{{thoughts}}",
+  "mapIsntGameMore": "Šīs kartes tavā spēlē vairs nav.",
+  "mapIsntComputer": "Šīs kartes šajā datorā nav",
+  "n3dViewStopped": "3D skats apstājās",
+  "fileIsntGame": "Faila {{wads}} tavā spēlē nav.",
+  "texturesMissingList_zero": "Trūkst tekstūru: {{count}} ({{list}}{{more}}). Tās tiek rādītas kā fuksīna rūtojums.",
+  "texturesMissingList_one": "Trūkst tekstūru: {{count}} ({{list}}{{more}}). Tās tiek rādītas kā fuksīna rūtojums.",
+  "texturesMissingList_other": "Trūkst tekstūru: {{count}} ({{list}}{{more}}). Tās tiek rādītas kā fuksīna rūtojums.",
+  "testRoomNoNav": "Testa istabai trūkst nav faila.",
+  "testRoomNoKnowledge": "Testa istabai nav zināšanu.",
+  "filesArentGame": "Šo failu tavā spēlē nav: {{list}}.",
+  "mapFileNoSurfaces": "Šajā kartes failā nav virsmu, ko zīmēt. Tas var būt nepabeigts vai bojāts.",
+  "mapsEntitiesCouldntRead": "Neizdevās nolasīt šīs kartes entītijas, tāpēc spawni un durvis netiek rādīti.",
+  "recordingGetMapOpen": "Šis ieraksts ir no kartes {{map}}. Iegūsti karti, tad atver ierakstu vēlreiz.",
+  "tools": "Rīki",
+  "toolsWorkComputerRunning": "Rīki darbojas datorā, kurā darbojas Loner-Strike.",
+  "wasdMoveShiftFaster": "WASD – kustēties · Shift – ātrāk · Klikšķis – atlasīt · Esc – atlaist",
+  "cameraGameUnitsX": "Kur atrodas kamera spēles vienībās (x y z) un uz kuru pusi tā skatās",
+  "botThoughts": " · ar botu domām",
+  "computersGraphicsStoppedDrawing": "Tava datora grafika pārstāja zīmēt karti. Tā var gadīties pēc miega režīma vai draivera atjauninājuma.",
+  "systemCantShow3d": "Tava sistēma nevar rādīt 3D",
+  "lonerStrikeCouldntStart": "Loner-Strike šajā datorā neizdevās palaist 3D zīmēšanu. Parasti palīdz sistēmas vai grafikas draiveru atjaunināšana.",
+  "dragTurnRightDrag": "Velc – griezt · Velc ar labo pogu – pārvietot · Ritini – tālummaiņa · Klikšķis – atlasīt",
+  "clickViewLookAround": "Noklikšķini uz skata, lai paskatītos apkārt",
+  "dragMoveScrollZoom": "Velc – pārvietot · Ritini – tālummaiņa · Klikšķis – atlasīt",
+  "unknownMap": "nezināma karte",
+  "cameraOrbit": "Orbīta",
+  "cameraFly": "Lidot",
+  "cameraTop": "No augšas",
+  "atPoint": "punktā {{point}}",
+  "damagedKnowledge": "Neizdevās nolasīt šīs kartes zināšanu failu. Tas var būt bojāts; spēlējot karti ar botiem, tas tiek uzbūvēts no jauna.",
+  "damagedRecording": "Neizdevās nolasīt šo ierakstu. Tas var būt nogriezts vai bojāts."
+}

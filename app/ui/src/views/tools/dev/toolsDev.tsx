@@ -15,7 +15,8 @@ import type { MapInfo } from "../../../types";
 import { ConfirmProvider, PageBoundary, Skeleton, ToastProvider } from "../../../ui";
 import { currentAddress, subscribeAddress } from "../common/address";
 import { get } from "../common/api";
-import { TOOL_GROUPS, TOOLS } from "../registry";
+import { TOOL_GROUPS, toolGroupLabel, TOOLS } from "../registry";
+import { DevLanguageRoot, startDevLanguage } from "./devI18n";
 import Tools from "../Tools";
 
 const q = new URLSearchParams(location.search);
@@ -69,7 +70,7 @@ function Shell() {
           </button>
           {TOOL_GROUPS.map((g) => (
             <div key={g}>
-              <div className="nav-group">{g}</div>
+              <div className="nav-group">{toolGroupLabel(g)}</div>
               {TOOLS.filter((t) => t.group === g).map((t) => (
                 <button key={t.id} className="nav-item" aria-current={tool === t.id ? "page" : undefined} onClick={() => go("tools", t.id)}>
                   {t.label}
@@ -92,12 +93,14 @@ function Shell() {
   );
 }
 
-createRoot(document.getElementById("root")!).render(
+void startDevLanguage().finally(() => createRoot(document.getElementById("root")!).render(
   <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false, refetchOnWindowFocus: false } } })}>
     <ToastProvider>
       <ConfirmProvider>
-        <Shell />
+        <DevLanguageRoot>
+          <Shell />
+        </DevLanguageRoot>
       </ConfirmProvider>
     </ToastProvider>
   </QueryClientProvider>,
-);
+));

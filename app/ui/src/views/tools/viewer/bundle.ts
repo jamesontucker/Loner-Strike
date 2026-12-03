@@ -1,3 +1,5 @@
+import { tr, type Vars } from "../../../i18n";
+const tx = (k: string, v?: Vars) => tr(k, v, "viewer");
 // The LSMB mesh bundle (plan 3.3), decoded into typed arrays that look straight into the
 // downloaded bytes (no copies).
 //
@@ -51,13 +53,13 @@ export type MeshBundle = {
 
 /** A bundle that can't be read: shown to the player as is. */
 export class BundleError extends Error {}
-const DAMAGED = "This map's 3D data couldn't be read. The map file may be damaged.";
+const DAMAGED = () => tr("viewer:damagedMap");
 
 const SIZE: Record<SectionType, number> = { f32: 4, u32: 4, u16: 2, u8: 1 };
 
 function view(buf: ArrayBuffer, s: Section) {
   const size = SIZE[s.type];
-  if (!size || s.offset < 0 || s.length < 0 || s.offset + s.length > buf.byteLength || s.length % size) throw new BundleError(DAMAGED);
+  if (!size || s.offset < 0 || s.length < 0 || s.offset + s.length > buf.byteLength || s.length % size) throw new BundleError(DAMAGED());
   const n = s.length / size;
   // typed arrays need their offset aligned; the writer aligns to 4, so this copy is a fallback
   const aligned = s.offset % size === 0;
@@ -80,13 +82,13 @@ function flagsOf(v: unknown): number {
 /** Any LSMB bundle (mesh, knowledge, replay): its header and its sections by name. */
 export type Lsmb = { version: number; header: Record<string, unknown>; get: (name: string) => Float32Array | Uint32Array | Uint16Array | Uint8Array | null };
 
-export function readLsmb(buf: ArrayBuffer, damaged = DAMAGED): Lsmb {
+export function readLsmb(buf: ArrayBuffer, damaged = DAMAGED()): Lsmb {
   if (buf.byteLength < 12) throw new BundleError(damaged);
   const dv = new DataView(buf);
   const magic = String.fromCharCode(dv.getUint8(0), dv.getUint8(1), dv.getUint8(2), dv.getUint8(3));
   if (magic !== "LSMB") throw new BundleError(damaged);
   const version = dv.getUint32(4, true);
-  if (version > LSMB_VERSION) throw new BundleError("This was prepared by a newer Loner-Strike. Update the app to view it.");
+  if (version > LSMB_VERSION) throw new BundleError(tx("preparedNewerLonerStrike"));
   const jsonLen = dv.getUint32(8, true);
   if (12 + jsonLen > buf.byteLength) throw new BundleError(damaged);
   let header: Record<string, unknown>;
@@ -113,10 +115,10 @@ export function decodeBundle(buf: ArrayBuffer): MeshBundle {
   const { version, header, get } = readLsmb(buf);
   const positions = get("positions");
   const indices = get("indices");
-  if (!(positions instanceof Float32Array) || positions.length % 3) throw new BundleError(DAMAGED);
+  if (!(positions instanceof Float32Array) || positions.length % 3) throw new BundleError(DAMAGED());
   // u16 indices are allowed, but three wants one type per geometry: widen them
   const idx = indices instanceof Uint32Array ? indices : indices instanceof Uint16Array ? Uint32Array.from(indices) : null;
-  if (!idx || idx.length % 3) throw new BundleError(DAMAGED);
+  if (!idx || idx.length % 3) throw new BundleError(DAMAGED());
   const verts = positions.length / 3;
   const f32 = (name: string, per: number) => {
     const a = get(name);
@@ -133,11 +135,11 @@ export function decodeBundle(buf: ArrayBuffer): MeshBundle {
     flags: flagsOf(d.flags),
     entityIndex: typeof d.entityIndex === "number" ? d.entityIndex : undefined,
   }));
-  if (draws.some((d) => d.start < 0 || d.count < 0 || d.start + d.count > idx.length)) throw new BundleError(DAMAGED);
+  if (draws.some((d) => d.start < 0 || d.count < 0 || d.start + d.count > idx.length)) throw new BundleError(DAMAGED());
   // an index past the vertices would read garbage on the GPU: checked once here
   let maxIndex = 0;
   for (let i = 0; i < idx.length; i++) if (idx[i] > maxIndex) maxIndex = idx[i];
-  if (idx.length && maxIndex >= verts) throw new BundleError(DAMAGED);
+  if (idx.length && maxIndex >= verts) throw new BundleError(DAMAGED());
 
   const min: [number, number, number] = [Infinity, Infinity, Infinity];
   const max: [number, number, number] = [-Infinity, -Infinity, -Infinity];

@@ -8,6 +8,8 @@ import { useQuery } from "@tanstack/react-query";
 import { useId } from "react";
 import { tryGet } from "./api";
 import "./creaturePicker.css";
+import { tr, Trans, type Vars } from "../../../i18n";
+const tx = (k: string, v?: Vars) => tr(k, v, "toolsCommon");
 
 export type CreatureNames = { builtin: string[]; planned?: string[]; own: string[]; installed: { name: string; label?: string; from: string[] }[] };
 
@@ -89,8 +91,8 @@ export function CreaturePicker({
           }}
         />
         {names && (
-          <select className="creature-picker-add" value="" aria-label={list ? (label ? `Add a type to ${label}` : "Add a type") : label ? `Pick ${label}` : "Pick a type"} onChange={(e) => pick(e.target.value)}>
-            <option value="">{list ? "Add…" : "Pick…"}</option>
+          <select className="creature-picker-add" value="" aria-label={list ? (label ? tx("addTypeAlt", { label }) : tx("addType")) : label ? tx("pick", { label }) : tx("pickType")} onChange={(e) => pick(e.target.value)}>
+            <option value="">{list ? tx("add") : tx("pickAlt")}</option>
             <Groups n={names} />
           </select>
         )}
@@ -98,10 +100,10 @@ export function CreaturePicker({
       {!list && names && (
         <datalist id={listId}>
           {names.builtin.map((t) => (
-            <option key={t} value={t} label="Built in" />
+            <option key={t} value={t} label={tx("built")} />
           ))}
           {names.own.map((t) => (
-            <option key={t} value={t} label="Yours" />
+            <option key={t} value={t} label={tx("yours")} />
           ))}
           {names.installed.map((t) => (
             <option key={t.name} value={t.name} label={t.label ?? t.name} />
@@ -111,7 +113,7 @@ export function CreaturePicker({
       {!list && names?.installed.find((t) => t.name === value)?.label && <span className="creature-picker-shown muted">{names.installed.find((t) => t.name === value)!.label}</span>}
       {unknown.length > 0 && (
         <span className="creature-picker-warn" role="status">
-          {unknown.length === 1 ? `This game has no creature type called ${unknown[0]}.` : `This game has no creature types called ${unknown.join(", ")}.`} Make it in the Creature Studio, or pick one.
+          <Trans t={tx} k="makeItInTheCreature" vars={{ missing: unknown.length === 1 ? tx("gameNoCreatureType", { type: unknown[0] }) : tx("gameNoCreatureTypes", { join: unknown.join(", ") }) }} />
         </span>
       )}
     </span>
@@ -121,7 +123,7 @@ export function CreaturePicker({
 function Groups({ n }: { n: CreatureNames }) {
   return (
     <>
-      <optgroup label="Built in">
+      <optgroup label={tx("built")}>
         {n.builtin.map((t) => (
           <option key={t} value={t}>
             {t}
@@ -129,7 +131,7 @@ function Groups({ n }: { n: CreatureNames }) {
         ))}
       </optgroup>
       {n.own.length > 0 && (
-        <optgroup label="Yours">
+        <optgroup label={tx("yours")}>
           {n.own.map((t) => (
             <option key={t} value={t}>
               {t}
@@ -138,7 +140,7 @@ function Groups({ n }: { n: CreatureNames }) {
         </optgroup>
       )}
       {n.installed.length > 0 && (
-        <optgroup label="Installed">
+        <optgroup label={tx("installed")}>
           {n.installed.map((t) => (
             <option key={t.name} value={t.name}>
               {t.label ?? t.name}

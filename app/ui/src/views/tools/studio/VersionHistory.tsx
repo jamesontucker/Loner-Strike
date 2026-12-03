@@ -9,12 +9,13 @@ import { useStudio } from "./store";
 import { parseGraph, type Graph } from "./schema";
 import * as api from "./studioApi";
 import { compareGraphs, useMarks } from "./versionOps";
+import { fmtDate, tr } from "../../../i18n";
 
 export type Version = { n: number; at: number; nodes: number; added: number; removed: number; changed: number };
 const when = (ms: number) => {
   const d = new Date(ms);
   const today = new Date().toDateString() === d.toDateString();
-  return today ? d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : d.toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
+  return today ? fmtDate(d, { hour: "2-digit", minute: "2-digit" }) : fmtDate(d, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
 };
 
 export function VersionHistory({ onClose, toast }: { onClose: () => void; toast: (m: string, bad?: boolean) => void }) {
@@ -40,10 +41,10 @@ export function VersionHistory({ onClose, toast }: { onClose: () => void; toast:
   }, [graph, pick]);
   if (!graph) return null;
   const show = async (v: Version) => {
-    setBusy(`Reading the version from ${when(v.at)}…`);
+    setBusy(tr("studio:versionHistory.readingTheVersion", { time: when(v.at) }));
     const r = await get<{ graph?: unknown; error?: string }>(`/api/tools/studio/history/${encodeURIComponent(id)}/${v.n}`).catch((e: Error) => ({ error: e.message }) as { graph?: unknown; error?: string });
     setBusy(null);
-    if (!r.graph) return toast(r.error ?? "Couldn't read that version.", true);
+    if (!r.graph) return toast(r.error ?? tr("studio:versionHistory.couldntReadThatVersion"), true);
     const p = parseGraph(r.graph);
     if ("error" in p) return toast(p.error, true);
     const c = compareGraphs(graph, p.graph);
@@ -54,7 +55,7 @@ export function VersionHistory({ onClose, toast }: { onClose: () => void; toast:
     if (!pick) return;
     // what's there now is kept first (it becomes the newest version)
     if (graph !== saved) {
-      setBusy("Saving what's there now…");
+      setBusy(tr("studio:versionHistory.savingWhatsThereNow"));
       const r = await api.saveGraph(graph).catch((e: Error) => ({ error: e.message }));
       if (r && "error" in r && r.error) {
         setBusy(null);
@@ -68,20 +69,20 @@ export function VersionHistory({ onClose, toast }: { onClose: () => void; toast:
     useStudio.getState().edit(() => ({ ...old, mode: { ...old.mode, id: graph.mode.id, uid: graph.mode.uid } }));
     useMarks.getState().set({});
     setPick(null);
-    toast("Restored. Undo brings back what was there; Save keeps it.");
+    toast(tr("studio:versionHistory.restoredUndoBringsBack"));
     void load();
   };
   const marks = pick ? Object.values(compareGraphs(graph, pick.graph).marks) : [];
   return (
-    <aside className="st-help st-versions" role="complementary" aria-label="Version history" data-testid="studio-versions">
+    <aside className="st-help st-versions" role="complementary" aria-label={tr("studio:versionHistory.versionHistory")} data-testid="studio-versions">
       <div className="st-help-head">
-        <strong>Version history</strong>
+        <strong>{tr("studio:versionHistory.versionHistory")}</strong>
         <span className="st-grow" />
-        <button type="button" className="btn small" onClick={onClose} aria-label="Close version history" title="Close">
+        <button type="button" className="btn small" onClick={onClose} aria-label={tr("studio:versionHistory.closeVersionHistory")} title={tr("studio:versionHistory.close")}>
           ✕
         </button>
       </div>
-      <p className="st-help-pad st-muted">The last 50 saves of this mode. Pick one to see how the graph has changed since; Restore brings it back.</p>
+      <p className="st-help-pad st-muted">{tr("studio:versionHistory.last50Saves")}</p>
       {busy && (
         <p className="st-help-pad" role="status">
           <span className="spinner" /> {busy}
@@ -91,20 +92,23 @@ export function VersionHistory({ onClose, toast }: { onClose: () => void; toast:
         <p className="st-help-pad st-bad-text">{error}</p>
       ) : !list ? (
         <p className="st-help-pad st-muted" role="status">
-          <span className="spinner" /> Reading the versions…
+          <span className="spinner" /> {tr("studio:versionHistory.readingTheVersions")}
         </p>
       ) : list.length === 0 ? (
-        <p className="st-help-pad st-muted">No saves yet: each Save adds one.</p>
+        <p className="st-help-pad st-muted">{tr("studio:versionHistory.noSavesYetEachSave")}</p>
       ) : (
-        <div className="st-help-list" role="listbox" aria-label="Versions">
+        <div className="st-help-list" role="listbox" aria-label={tr("studio:versionHistory.versions")}>
           {list.map((v, i) => (
             <button key={v.n} type="button" role="option" aria-selected={pick?.n === v.n} className={`st-palette-item${pick?.n === v.n ? " cur" : ""}`} onClick={() => void show(v)}>
               <span className="st-palette-title">
                 {when(v.at)}
-                {i === 0 ? " (the last save)" : ""}
+                {i === 0 ? tr("studio:versionHistory.lastSave") : ""}
               </span>
               <span className="st-palette-help">
-                {v.nodes} nodes{v.added || v.removed || v.changed ? ` · ${[v.added && `${v.added} added`, v.removed && `${v.removed} removed`, v.changed && `${v.changed} changed`].filter(Boolean).join(", ")}` : ""}
+                {tr("studio:versionHistory.nodeCount", { count: v.nodes })}
+                {v.added || v.removed || v.changed
+                  ? ` · ${[v.added && tr("studio:versionHistory.addedN", { count: v.added }), v.removed && tr("studio:versionHistory.removedN", { count: v.removed }), v.changed && tr("studio:versionHistory.changedN", { count: v.changed })].filter(Boolean).join(tr("studio:versionHistory.listSep"))}`
+                  : ""}
               </span>
             </button>
           ))}
@@ -113,15 +117,15 @@ export function VersionHistory({ onClose, toast }: { onClose: () => void; toast:
       {pick && (
         <div className="st-help-pad st-versions-pick">
           <p>
-            Since then: <span className="st-mark added">{marks.filter((m) => m === "added").length} added</span> · <span className="st-mark changed">{marks.filter((m) => m === "changed").length} changed</span> · {pick.gone.length} removed
-            {pick.gone.length > 0 && <span className="st-muted"> ({pick.gone.slice(0, 6).map((g) => g.title).join(", ")}{pick.gone.length > 6 ? "…" : ""})</span>}
+            {tr("studio:versionHistory.sinceThen")} <span className="st-mark added">{tr("studio:versionHistory.addedN", { count: marks.filter((m) => m === "added").length })}</span> · <span className="st-mark changed">{tr("studio:versionHistory.changedN", { count: marks.filter((m) => m === "changed").length })}</span> · {tr("studio:versionHistory.removedN", { count: pick.gone.length })}
+            {pick.gone.length > 0 && <span className="st-muted"> ({pick.gone.slice(0, 6).map((g) => g.title).join(tr("studio:versionHistory.listSep"))}{pick.gone.length > 6 ? "…" : ""})</span>}
           </p>
           <div className="row">
             <button type="button" className="btn small" onClick={() => (useMarks.getState().set({}), setPick(null))}>
-              Stop comparing
+              {tr("studio:versionHistory.stopComparing")}
             </button>
             <button type="button" className="btn small primary" disabled={!!busy} onClick={() => void restore()} data-testid="studio-version-restore">
-              Restore this version
+              {tr("studio:versionHistory.restoreThisVersion")}
             </button>
           </div>
         </div>

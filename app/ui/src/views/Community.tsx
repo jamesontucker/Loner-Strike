@@ -10,6 +10,7 @@ import { ck, failed, OFFLINE, STEAMID, MuteControl, type Data, type Err, type Fi
 import { ShareList } from "./ShareList";
 import { BanList, PlayerHistory } from "./Admins";
 import { takeSub, TabLink } from "./goto";
+import { tr, Trans, serverText, fmtDate, fmtNumber } from "../i18n";
 
 type StatRow = {
   pos: number;
@@ -38,28 +39,28 @@ type Report = { t: number; from_id: string; from: string; about_id: string; abou
 const STARTER = ["fuck", "fucking", "shit", "bitch", "cunt", "asshole", "bastard", "motherfucker", "retard", "faggot", "nigger", "whore", "slut"];
 
 type Tab = "stats" | "matches" | "chat" | "reports" | "mod" | "bans" | "history";
-const MOD_TABS: [Tab, string][] = [["reports", "Reports"], ["chat", "Chat log"], ["mod", "Mutes & filter"], ["bans", "Bans"], ["history", "Player history"]];
-const STAT_TABS: [Tab, string][] = [["stats", "Stats & ranks"], ["matches", "5v5 matches"]];
+const MOD_TABS = (): [Tab, string][] => ([["reports", tr("moderation:modTabs.reports")], ["chat", tr("moderation:modTabs.chatLog")], ["mod", tr("moderation:modTabs.mutesFilter")], ["bans", tr("moderation:modTabs.bans")], ["history", tr("moderation:modTabs.playerHistory")]]);
+const STAT_TABS = (): [Tab, string][] => ([["stats", tr("moderation:statsTab.statsRanks")], ["matches", tr("moderation:statsTab.matches")]]);
 /** Which part of the page: a server's Moderation or Stats tab, or both (your own game). */
 export type CommunityPart = "moderation" | "stats" | "all";
-const HEAD: Record<CommunityPart, [string, string]> = {
-  moderation: ["Moderation", "Player reports, the chat log, mutes and the swear filter, bans, and everyone who has joined."],
-  stats: ["Stats", "Player stats and ranks, and 5v5 matches."],
-  all: ["Moderation", "Player reports, the chat log, mutes and the swear filter, bans, everyone who has joined, stats and ranks, and 5v5 matches."],
-};
+const HEAD = (): Record<CommunityPart, [string, string]> => ({
+  moderation: [tr("moderation:head.moderation"), tr("moderation:head.playerReportsTheChatLog")],
+  stats: [tr("moderation:head.stats"), tr("moderation:head.playerStatsAndRanksAnd")],
+  all: [tr("moderation:head.moderation"), tr("moderation:head.playerReportsTheChatLog2")],
+});
 
 function clockTime(t: number) {
   const d = new Date(t * 1000);
   const today = new Date();
-  const time = d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-  return d.toDateString() === today.toDateString() ? time : `${d.toLocaleDateString([], { day: "numeric", month: "short" })} ${time}`;
+  const time = fmtDate(d, { hour: "2-digit", minute: "2-digit" });
+  return d.toDateString() === today.toDateString() ? time : `${fmtDate(d, { day: "numeric", month: "short" })} ${time}`;
 }
 
 function played(s: number) {
   if (!s) return "-";
-  if (s < 3600) return `${Math.max(1, Math.round(s / 60))} min`;
+  if (s < 3600) return tr("common:units.min", { n: Math.max(1, Math.round(s / 60)) });
   const h = Math.floor(s / 3600);
-  return h < 100 ? `${h} h ${Math.round((s % 3600) / 60)} min` : `${h} h`;
+  return h < 100 ? tr("common:units.hMin", { h, min: Math.round((s % 3600) / 60) }) : tr("common:units.h", { n: h });
 }
 
 /** The game's clock now (seconds): its time when the data came in, counted on locally.
@@ -77,21 +78,21 @@ function useGameNow(d: Data) {
 const activeGags = (d: Data, now: number) => d.gags.filter((g) => !g.until || g.until > now);
 
 function left(until: number, now: number) {
-  if (!until) return "until removed";
+  if (!until) return tr("moderation:left.untilRemoved");
   const m = Math.max(1, Math.ceil((until - now) / 60));
-  if (m < 60) return `${m} min left`;
-  if (m < 1440 * 2) return `${Math.floor(m / 60)} h ${m % 60} min left`;
-  return `${Math.round(m / 1440)} days left`;
+  if (m < 60) return tr("moderation:timeLeft.min", { minutes: m });
+  if (m < 1440 * 2) return tr("moderation:timeLeft.hMin", { hours: Math.floor(m / 60), minutes: m % 60 });
+  return tr("moderation:timeLeft.days", { count: Math.round(m / 1440) });
 }
 
 const settingKey = (s: Partial<Settings>) => ck(`settings:${Object.keys(s).join(",")}`);
-const SAVING: Record<keyof Settings, string> = {
-  filter: "Saving the swear filter…",
-  words: "Saving the word list…",
-  chatlog: "Saving the chat log setting…",
-  reports: "Saving the reports setting…",
-  stats_bots: "Saving the stats setting…",
-};
+const SAVING = (): Record<keyof Settings, string> => ({
+  filter: tr("moderation:saving.savingTheSwearFilter"),
+  words: tr("moderation:saving.savingTheWordList"),
+  chatlog: tr("moderation:saving.savingTheChatLogSetting"),
+  reports: tr("moderation:saving.savingTheReportsSetting"),
+  stats_bots: tr("moderation:saving.savingTheStatsSetting"),
+});
 
 const teamClass = (t: string) => (t === "T" ? "t" : t === "CT" ? "ct" : "");
 
@@ -112,7 +113,7 @@ export function Community({ target, part = "all" }: { target: string; part?: Com
   const [error, setError] = useState("");
   const [chatQuery, setChatQuery] = useState("");
   // 5v5 matches isn't a Moderator's
-  const tabs = (part === "moderation" ? MOD_TABS : part === "stats" ? STAT_TABS : [...MOD_TABS, ...STAT_TABS]).filter(([id]) => id !== "matches" || sharedRole() !== "moderator");
+  const tabs = (part === "moderation" ? MOD_TABS() : part === "stats" ? STAT_TABS() : [...MOD_TABS(), ...STAT_TABS()]).filter(([id]) => id !== "matches" || sharedRole() !== "moderator");
   const [tab, setTabRaw] = useState<Tab>(() => {
     // opened from a link elsewhere (Bans, say)
     const asked = takeSub(tabs.map(([id]) => id));
@@ -126,7 +127,7 @@ export function Community({ target, part = "all" }: { target: string; part?: Com
   });
   const setTab = async (t: Tab) => {
     if (t === tab) return;
-    if (dirty.current && !(await ask("Leave without saving your changes to the word list?", { ok: "Leave" }))) return;
+    if (dirty.current && !(await ask(tr("moderation:community.leaveWithoutSavingYourChanges"), { ok: tr("moderation:community.leave") }))) return;
     dirty.current = false;
     setTabRaw(t);
     try {
@@ -139,7 +140,7 @@ export function Community({ target, part = "all" }: { target: string; part?: Com
   const reload = useCallback(() => {
     getJson<Data | Err>("/api/community")
       .then((r) => (failed(r) ? setError(r.error) : (setD(r), setError(""))))
-      .catch((e) => !isAbort(e) && setError("Couldn't reach the app."));
+      .catch((e) => !isAbort(e) && setError(tr("moderation:get.couldntReachTheApp")));
   }, []);
 
   useEffect(() => {
@@ -152,7 +153,7 @@ export function Community({ target, part = "all" }: { target: string; part?: Com
   }, [target, reload]);
 
   // a failed reload keeps the page; the error only replaces it before anything loaded
-  const head = <SectionHead docs="moderation" title={HEAD[part][0]} note={HEAD[part][1]} />;
+  const head = <SectionHead docs="moderation" title={HEAD()[part][0]} note={HEAD()[part][1]} />;
   if (!d)
     return (
       <div className="stack narrow community">
@@ -171,10 +172,10 @@ export function Community({ target, part = "all" }: { target: string; part?: Com
     <div className="stack narrow community">
       {head}
       {!d.plugin && (
-        <NeedsSetup text="This game is missing the Loner-Strike plugin for stats and moderation." after="Until then your settings are saved here, but the game doesn't use them." />
+        <NeedsSetup text={tr("moderation:community.thisGameIsMissingThe")} after={tr("moderation:savedUntilThen")} />
       )}
       {/* (one section, as a Moderator's Stats: no tab bar of one) */}
-      {tabs.length > 1 && <div className="chips admin-tabs" role="tablist" aria-label={`${HEAD[part][0]} sections`}>
+      {tabs.length > 1 && <div className="chips admin-tabs" role="tablist" aria-label={tr("moderation:sectionsOf", { area: HEAD()[part][0] })}>
         {tabs.map(([id, label]) => (
           <button key={id} role="tab" className="chip" aria-selected={tab === id} onClick={() => setTab(id)}>
             {label}
@@ -218,11 +219,11 @@ function useSettings(d: Data, setD: SetData) {
     let ok = false;
     await run(settingKey(s), async () => {
       const r = await queue(d.settings, (cur) => ({ ...cur, ...s }), (full) => postJson<Data | Err>("/api/community/settings", full).catch(() => OFFLINE));
-      if (failed(r)) return toast(r.error, true);
+      if (failed(r)) return toast(serverText({ ...r }), true);
       setD(r);
       if (done) toast(done);
       ok = true;
-    }, SAVING[Object.keys(s)[0] as keyof Settings] ?? "Saving…");
+    }, SAVING()[Object.keys(s)[0] as keyof Settings] ?? tr("moderation:modTab.saving"));
     return ok;
   };
 }
@@ -233,29 +234,29 @@ function useBan() {
   const toast = useToast();
   const { run } = useActions();
   return async (id: string, name: string) => {
-    if (!STEAMID.test(id)) return toast("Only players with a SteamID can be banned. LAN players and bots can't.", true);
+    if (!STEAMID.test(id)) return toast(tr("moderation:useBan.onlyPlayersWithASteamid"), true);
     const mod = sharedRole() === "moderator";
-    const lift = isSharedId(targetKey()) ? "An Admin or the owner can lift it under Bans." : "You can lift it under Bans.";
-    if (!(await ask(`Ban ${name || id} ${mod ? "for a week" : "for good"}? They're kicked if they're playing. ${mod ? "A timed ban also ends if the server restarts." : lift}`, { ok: "Ban", danger: true }))) return;
+    const lift = isSharedId(targetKey()) ? tr("moderation:useBan.anAdminOrTheOwner") : tr("moderation:useBan.youCanLiftItUnder");
+    if (!(await ask(tr(mod ? "moderation:useBan.banWeek" : "moderation:useBan.banGood", { player: name || id, note: mod ? tr("moderation:useBan.aTimedBanAlsoEnds") : lift }), { ok: tr("moderation:useBan.ban"), danger: true }))) return;
     await run(ck(`ban:${id}`), async () => {
       const r = await postJson<{ error?: string }>("/api/admins/ban", { id, minutes: mod ? 10080 : 0 }).catch(() => OFFLINE);
-      if (failed(r)) toast(r.error, true);
-      else toast(`${name || id} is banned`);
-    }, `Banning ${name || id}…`);
+      if (failed(r)) toast(serverText({ ...r }), true);
+      else toast(tr("moderation:useBan.isBanned", { player: name || id }));
+    }, tr("moderation:useBan.banning", { player: name || id }));
   };
 }
 
 /** A Ban button for one player, busy while that ban is sent. */
-function BanButton({ id, name, label = "Ban" }: { id: string; name: string; label?: string }) {
+function BanButton({ id, name, label = tr("moderation:banButton.ban") }: { id: string; name: string; label?: string }) {
   const ban = useBan();
   const { busy } = useActions();
-  return <BusyButton className="btn danger" busy={busy(ck(`ban:${id}`))} label={label} busyLabel="Banning…" onClick={() => ban(id, name)} />;
+  return <BusyButton className="btn danger" busy={busy(ck(`ban:${id}`))} label={label} busyLabel={tr("moderation:banButton.banning")} onClick={() => ban(id, name)} />;
 }
 
 // ---- stats ------------------------------------------------------------------------------
 
 type Sort = "rank" | "k" | "kd" | "hs_pct" | "acc" | "time";
-const SORTS: [Sort, string][] = [["rank", "Rank"], ["k", "Kills"], ["kd", "K/D"], ["hs_pct", "Headshots"], ["acc", "Accuracy"], ["time", "Time played"]];
+const SORTS = (): [Sort, string][] => ([["rank", tr("moderation:sorts.rank")], ["k", tr("moderation:sorts.kills")], ["kd", "K/D"], ["hs_pct", tr("moderation:sorts.headshots")], ["acc", tr("moderation:sorts.accuracy")], ["time", tr("moderation:sorts.timePlayed")]]);
 const PAGE = 100;
 /** How long a stats dump counts as fresh: opening Stats again within it just reads the file. */
 const DUMP_EVERY_MS = 60_000;
@@ -293,7 +294,7 @@ function StatsTab({ d, setD }: { d: Data; setD: SetData }) {
       setBusy(false);
     }
     // before the first answer the error takes the list's place; after it, the old list stays
-    if (failed(r)) return loaded.current ? toast(r.error, true) : setError(r.error);
+    if (failed(r)) return loaded.current ? toast(serverText({ ...r }), true) : setError(r.error);
     loaded.current = true;
     setError("");
     setS(r);
@@ -322,31 +323,31 @@ function StatsTab({ d, setD }: { d: Data; setD: SetData }) {
   }, [s, q, sort]);
 
   const reset = async () => {
-    if (!(await ask("Reset everyone's stats and ranks? This can't be undone. /rank and /top15 in the game start over too.", { ok: "Reset stats", danger: true }))) return;
+    if (!(await ask(tr("moderation:statsTab.resetEveryonesStatsAndRanks"), { ok: tr("moderation:statsTab.resetStats"), danger: true }))) return;
     await run(ck("stats:reset"), async () => {
       const r = await postJson<{ ok?: boolean; message?: string; error?: string }>("/api/community/stats/reset").catch(() => OFFLINE);
-      if (failed(r)) return toast(r.error, true);
-      toast(r.message || "Stats reset");
+      if (failed(r)) return toast(serverText({ ...r }), true);
+      toast(r.message || tr("moderation:statsTab.statsReset"));
       load(false);
-    }, "Resetting stats…");
+    }, tr("moderation:statsTab.resettingStats"));
   };
 
   return (
     <section>
-      <SectionHead title="Stats & ranks" note="Everyone who has played here, ranked the same way as /rank and /top15 in the game. Bots are left out.">
-        <BusyButton busy={busy} label="Refresh" busyLabel="Refreshing…" onClick={() => load(true)} />
+      <SectionHead title={tr("moderation:statsTab.statsRanks")} note={tr("moderation:statsTab.everyoneWhoHasPlayedHere")}>
+        <BusyButton busy={busy} label={tr("moderation:statsTab.refresh")} busyLabel={tr("moderation:statsTab.refreshing")} onClick={() => load(true)} />
       </SectionHead>
       {!s ? (
         error ? <LoadError text={error} onRetry={() => (setError(""), load(true))} /> : <Skeleton rows={5} />
       ) : (
         <>
-          {s.reset_pending && <p className="panel cm-note">Stats clear when the map changes. Until then the old ones show here.</p>}
-          {!s.csx && <NeedsSetup className="panel cm-note" text="Stats need AMX Mod X's stats module, and this game is missing it." />}
-          <input className="search full" type="search" placeholder="Search names or SteamIDs" value={q} onChange={(e) => (setQ(e.target.value), setShown(PAGE))} aria-label="Search players" />
+          {s.reset_pending && <p className="panel cm-note">{tr("moderation:statsTab.statsClearWhenTheMap")}</p>}
+          {!s.csx && <NeedsSetup className="panel cm-note" text={tr("moderation:statsTab.statsNeedAmxModXs")} />}
+          <input className="search full" type="search" placeholder={tr("moderation:statsTab.searchNamesOrSteamids")} value={q} onChange={(e) => (setQ(e.target.value), setShown(PAGE))} aria-label={tr("moderation:statsTab.searchPlayers")} />
           <div className="row cm-sort">
-            <span className="muted">Sort by<Info text="Rank is the order /rank and /top15 use: kills minus deaths and team kills. HS is the share of kills that were headshots, Acc. the share of shots that hit." /></span>
-            <div className="seg" role="group" aria-label="Sort by">
-              {SORTS.map(([id, l]) => (
+            <span className="muted">{tr("moderation:statsTab.sortBy")}<Info text={tr("moderation:statsTab.rankIsTheOrderRank")} /></span>
+            <div className="seg" role="group" aria-label={tr("moderation:statsTab.sortBy")}>
+              {SORTS().map(([id, l]) => (
                 <button key={id} type="button" aria-pressed={sort === id} onClick={() => setSort(id)}>{l}</button>
               ))}
             </div>
@@ -354,22 +355,22 @@ function StatsTab({ d, setD }: { d: Data; setD: SetData }) {
           {rows.length === 0 ? (
             <p className="empty">
               {s.players.length
-                ? "Nobody matches that."
+                ? tr("moderation:statsTab.nobodyMatchesThat")
                 : s.has_file
-                  ? "No ranked players yet. Stats count once someone has played a round."
-                  : "No stats yet. They show up after a map ends, or when you press Refresh while the game is running."}
+                  ? tr("moderation:statsTab.noRankedPlayersYetStats")
+                  : tr("moderation:statsTab.noStatsYetTheyShow")}
             </p>
           ) : (
-            <ol className="cm-stats" aria-label="Players by rank">
+            <ol className="cm-stats" aria-label={tr("moderation:statsTab.playersByRank")}>
               <li className="cm-stat head" aria-hidden="true">
                 <span className="cm-pos">#</span>
-                <span className="cm-name">Player</span>
-                <span>Kills</span>
-                <span>Deaths</span>
-                <span>K/D</span>
-                <span>HS</span>
-                <span>Acc.</span>
-                <span>Played</span>
+                <span className="cm-name">{tr("moderation:statsTab.player")}</span>
+                <span>{tr("moderation:statsTab.kills")}</span>
+                <span>{tr("moderation:statsTab.deaths")}</span>
+                <span>{tr("moderation:statsTab.kD")}</span>
+                <span>{tr("moderation:statsTab.hs")}</span>
+                <span>{tr("moderation:statsTab.acc")}</span>
+                <span>{tr("moderation:statsTab.played")}</span>
               </li>
               {rows.slice(0, shown).map((p) => {
                 const key = `${p.rank}-${p.auth}-${p.name}`;
@@ -377,13 +378,13 @@ function StatsTab({ d, setD }: { d: Data; setD: SetData }) {
                   <li key={key} className="cm-stat-item">
                     <button className="cm-stat" aria-expanded={open === key} onClick={() => setOpen(open === key ? null : key)}>
                       <span className="cm-pos">{p.pos}</span>
-                      <span className="cm-name">{p.name}</span>
-                      <span data-label="Kills">{p.k}</span>
-                      <span data-label="Deaths">{p.d}</span>
-                      <span data-label="K/D">{p.kd.toFixed(2)}</span>
-                      <span data-label="HS">{p.hs_pct}%</span>
-                      <span data-label="Acc.">{p.shots ? `${p.acc}%` : "-"}</span>
-                      <span data-label="Played">{played(p.time)}</span>
+                      <span className="cm-name" title={p.name}>{p.name}</span>
+                      <span data-label={tr("moderation:statsTab.kills")}>{p.k}</span>
+                      <span data-label={tr("moderation:statsTab.deaths")}>{p.d}</span>
+                      <span data-label={tr("moderation:statsTab.kD")}>{p.kd.toFixed(2)}</span>
+                      <span data-label={tr("moderation:statsTab.hs")}>{p.hs_pct}%</span>
+                      <span data-label={tr("moderation:statsTab.acc")}>{p.shots ? `${p.acc}%` : "-"}</span>
+                      <span data-label={tr("moderation:statsTab.played")}>{played(p.time)}</span>
                     </button>
                     {open === key && <StatDetail p={p} d={d} setD={setD} />}
                   </li>
@@ -393,28 +394,28 @@ function StatsTab({ d, setD }: { d: Data; setD: SetData }) {
           )}
           {rows.length > shown && (
             <div className="row center">
-              <button className="btn" onClick={() => setShown(shown + PAGE)}>Show more ({rows.length - shown} left)</button>
+              <button className="btn" onClick={() => setShown(shown + PAGE)}>{tr("moderation:statsTab.showMoreLeft", { count: rows.length - shown })}</button>
             </div>
           )}
           <p className="muted small-note">
-            {s.updated ? `Updated ${clockTime(s.updated)}. ` : ""}
-            {s.players.length} {s.players.length === 1 ? "player" : "players"}
-            {s.bots_hidden ? `, ${s.bots_hidden} bot ${s.bots_hidden === 1 ? "entry" : "entries"} left out` : ""}.
-            {s.rank_by === 0 ? " Ranks go by player name, so a name change starts a new entry." : ""}
+            {s.updated ? tr("moderation:statsTab.updated", { time: clockTime(s.updated) }) : ""}
+            {tr("moderation:statsTab.players", { count: s.players.length })}
+            {s.bots_hidden ? tr("moderation:statsTab.botsLeftOut", { count: s.bots_hidden }) : ""}.
+            {s.rank_by === 0 ? tr("moderation:statsTab.ranksGoByPlayerName") : ""}
           </p>
         </>
       )}
       {sharedRole() !== "moderator" && <div className="settings cm-settings">
         <Toggle
-          label="Count games against bots"
-          note="Kills and deaths against bots count toward everyone's stats. Turn it off to rank only games between people. From the next map."
+          label={tr("moderation:statsTab.countGamesAgainstBots")}
+          note={tr("moderation:statsTab.killsAndDeathsAgainstBots")}
           on={d.settings.stats_bots}
           busy={isBusy(settingKey({ stats_bots: true }))}
           set={(v) => save({ stats_bots: v })}
         />
         <div className="setting">
-          <span className="name">Start over<span className="note">Clears every player's stats and rank, here and in the game's /rank and /top15.</span></span>
-          <div><BusyButton className="btn danger" busy={isBusy(ck("stats:reset"))} label="Reset stats" busyLabel="Resetting…" onClick={reset} /></div>
+          <span className="name"><Trans t={tr} k="moderation:statsTab.startOverClearsEveryPlayers" components={{ span: <span className="note" /> }} /></span>
+          <div><BusyButton className="btn danger" busy={isBusy(ck("stats:reset"))} label={tr("moderation:statsTab.resetStats")} busyLabel={tr("moderation:statsTab.resetting")} onClick={reset} /></div>
         </div>
       </div>}
     </section>
@@ -423,21 +424,21 @@ function StatsTab({ d, setD }: { d: Data; setD: SetData }) {
 
 function StatDetail({ p, d, setD }: { p: StatRow; d: Data; setD: SetData }) {
   const hits = p.body.head + p.body.chest + p.body.stomach + p.body.arms + p.body.legs;
-  const parts: [string, number][] = [["Head", p.body.head], ["Chest", p.body.chest], ["Stomach", p.body.stomach], ["Arms", p.body.arms], ["Legs", p.body.legs]];
+  const parts: [string, number][] = [[tr("moderation:statDetail.head"), p.body.head], [tr("moderation:statDetail.chest"), p.body.chest], [tr("moderation:statDetail.stomach"), p.body.stomach], [tr("moderation:statDetail.arms"), p.body.arms], [tr("moderation:statDetail.legs"), p.body.legs]];
   const now = useGameNow(d);
   const muted = activeGags(d, now).find((g) => g.id === p.auth);
   return (
     <div className="cm-detail">
       <dl className="cm-facts">
-        <div><dt>Server rank</dt><dd>{p.rank}</dd></div>
-        <div><dt>Headshots</dt><dd>{p.hs}</dd></div>
-        <div><dt>Damage</dt><dd>{p.dmg.toLocaleString()}</dd></div>
-        <div><dt>Shots / hits</dt><dd>{p.shots.toLocaleString()} / {p.hits.toLocaleString()}</dd></div>
-        <div><dt>Team kills</dt><dd>{p.tk}</dd></div>
-        <div><dt>Bombs</dt><dd>{p.bomb.planted} planted, {p.bomb.exploded} went off, {p.bomb.defused} defused</dd></div>
+        <div><dt>{tr("moderation:statDetail.serverRank")}</dt><dd>{p.rank}</dd></div>
+        <div><dt>{tr("moderation:statDetail.headshots")}</dt><dd>{p.hs}</dd></div>
+        <div><dt>{tr("moderation:statDetail.damage")}</dt><dd>{fmtNumber(p.dmg)}</dd></div>
+        <div><dt>{tr("moderation:statDetail.shotsHits")}</dt><dd>{fmtNumber(p.shots)} / {fmtNumber(p.hits)}</dd></div>
+        <div><dt>{tr("moderation:statDetail.teamKills")}</dt><dd>{p.tk}</dd></div>
+        <div><dt>{tr("moderation:statDetail.bombs")}</dt><dd>{tr("moderation:statDetail.plantedWentOffDefused", { planted: p.bomb.planted, exploded: p.bomb.exploded, defused: p.bomb.defused })}</dd></div>
       </dl>
       {hits > 0 && (
-        <div className="cm-body" aria-label="Where their shots hit">
+        <div className="cm-body" aria-label={tr("moderation:statDetail.whereTheirShotsHit")}>
           {parts.map(([label, n]) => (
             <div key={label} className="cm-bar">
               <span>{label}</span>
@@ -449,7 +450,7 @@ function StatDetail({ p, d, setD }: { p: StatRow; d: Data; setD: SetData }) {
       )}
       <p className="muted small-note">
         <span className="mono">{p.auth}</span>
-        {muted ? ` · muted, ${left(muted.until, now)}` : ""}
+        {muted ? tr("moderation:chatTab.muted", { left: left(muted.until, now) }) : ""}
       </p>
       {p.steam && (
         <div className="row">
@@ -463,7 +464,7 @@ function StatDetail({ p, d, setD }: { p: StatRow; d: Data; setD: SetData }) {
 
 // ---- chat log ---------------------------------------------------------------------------
 
-const STATUS: Record<string, string> = { muted: "muted, not sent", filtered: "words starred out", blocked: "not sent: swearing", report: "report" };
+const STATUS = (): Record<string, string> => ({ muted: tr("moderation:status.mutedNotSent"), filtered: tr("moderation:status.wordsStarredOut"), blocked: tr("moderation:status.notSentSwearing"), report: tr("moderation:status.report") });
 
 function ChatTab({ d, setD, initial }: { d: Data; setD: SetData; initial: string }) {
   const save = useSettings(d, setD);
@@ -522,17 +523,17 @@ function ChatTab({ d, setD, initial }: { d: Data; setD: SetData; initial: string
 
   return (
     <section>
-      <SectionHead title="Chat log" note="What people said, newest first, with the time and their SteamID. Select a line to mute or ban who said it." />
+      <SectionHead title={tr("moderation:chatTab.chatLog")} note={tr("moderation:chatTab.whatPeopleSaidNewestFirst")} />
       <div className="settings cm-settings top">
-        <Toggle label="Keep a chat log" note="Every chat line is kept. The oldest lines are dropped as the log grows." on={d.settings.chatlog} busy={busy(settingKey({ chatlog: true }))} set={(v) => save({ chatlog: v })} />
+        <Toggle label={tr("moderation:chatTab.keepAChatLog")} note={tr("moderation:chatTab.everyChatLineIsKept")} on={d.settings.chatlog} busy={busy(settingKey({ chatlog: true }))} set={(v) => save({ chatlog: v })} />
       </div>
-      <input className="search full" type="search" placeholder="Search names, SteamIDs or words" value={q} onChange={(e) => (setQ(e.target.value), setLimit(200))} aria-label="Search the chat log" />
+      <input className="search full" type="search" placeholder={tr("moderation:chatTab.searchNamesSteamidsOrWords")} value={q} onChange={(e) => (setQ(e.target.value), setLimit(200))} aria-label={tr("moderation:chatTab.searchTheChatLog")} />
       {!lines ? (
         error ? <LoadError text={error} onRetry={() => (setError(""), load())} /> : <Skeleton rows={6} />
       ) : lines.length === 0 ? (
-        <p className="empty">{q.trim() ? "Nothing matches that." : "Nothing said yet. Chat shows up here as people talk."}</p>
+        <p className="empty">{q.trim() ? tr("moderation:chatTab.nothingMatchesThat") : tr("moderation:chatTab.nothingSaidYetChatShows")}</p>
       ) : (
-        <ul className="cm-chat" aria-label="Chat lines">
+        <ul className="cm-chat" aria-label={tr("moderation:chatTab.chatLines")}>
           {lines.map((c, i) => {
             const key = keys[i];
             const muted = activeGags(d, now).find((g) => g.id === c.id);
@@ -542,8 +543,8 @@ function ChatTab({ d, setD, initial }: { d: Data; setD: SetData; initial: string
                   <time>{clockTime(c.t)}</time>
                   <span className="cm-said">
                     <b className={teamClass(c.team)}>{c.name}</b>
-                    {c.scope === "team" && <span className="quiet"> (team)</span>}
-                    {c.status && <i className={`cm-status ${c.status}`}>{STATUS[c.status] ?? c.status}</i>}
+                    {c.scope === "team" && <span className="quiet"> {tr("moderation:chatTab.team")}</span>}
+                    {c.status && <i className={`cm-status ${c.status}`}>{STATUS()[c.status] ?? c.status}</i>}
                     <span className="cm-text">{c.text}</span>
                   </span>
                 </button>
@@ -551,16 +552,16 @@ function ChatTab({ d, setD, initial }: { d: Data; setD: SetData; initial: string
                   <div className="cm-line-actions">
                     <p className="muted small-note">
                       <span className="mono">{c.id}</span>
-                      {muted ? ` · muted, ${left(muted.until, now)}` : ""}
+                      {muted ? tr("moderation:chatTab.muted", { left: left(muted.until, now) }) : ""}
                     </p>
                     {STEAMID.test(c.id) ? (
                       <div className="row">
                         <MuteControl steamid={c.id} name={c.name} onDone={setD} />
                         <BanButton id={c.id} name={c.name} />
-                        <button className="btn" onClick={() => setQ(c.id)}>Everything they said</button>
+                        <button className="btn" onClick={() => setQ(c.id)}>{tr("moderation:chatTab.everythingTheySaid")}</button>
                       </div>
                     ) : (
-                      <p className="muted small-note">No SteamID (a LAN player), so they can't be muted or banned from here. Admins in the game can use amx_gag.</p>
+                      <p className="muted small-note">{tr("moderation:chatTab.noSteamidALanPlayer")}</p>
                     )}
                   </div>
                 )}
@@ -571,7 +572,7 @@ function ChatTab({ d, setD, initial }: { d: Data; setD: SetData; initial: string
       )}
       {more && (
         <div className="row center">
-          <button className="btn" onClick={() => setLimit(Math.min(1000, limit + 200))} disabled={limit >= 1000}>Show older lines</button>
+          <button className="btn" onClick={() => setLimit(Math.min(1000, limit + 200))} disabled={limit >= 1000}>{tr("moderation:chatTab.showOlderLines")}</button>
         </div>
       )}
     </section>
@@ -610,23 +611,23 @@ function ReportsTab({ d, setD, reload, showChat }: { d: Data; setD: SetData; rel
   const reportKey = (r?: Report) => ck(r ? `report:${r.t}-${r.from_id}-${r.about}` : "reports:clear");
   const act = (action: string, r?: Report) => run(reportKey(r), async () => {
     const res = await postJson<{ reports: Report[] } | Err>("/api/community/reports", { action, t: r?.t ?? 0, from_id: r?.from_id ?? "", about: r?.about ?? "" }).catch(() => OFFLINE);
-    if (failed(res)) return toast(res.error, true);
+    if (failed(res)) return toast(serverText({ ...res }), true);
     setList(res.reports);
     reload();
-  }, action === "clear_done" ? "Removing handled reports…" : action === "done" ? "Marking the report handled…" : "Reopening the report…");
+  }, action === "clear_done" ? tr("moderation:reportsTab.removingHandledReports") : action === "done" ? tr("moderation:reportsTab.markingTheReportHandled") : tr("moderation:reportsTab.reopeningTheReport"));
 
   const handled = list?.filter((r) => r.done).length ?? 0;
 
   return (
     <section>
-      <SectionHead title="Reports" note="Players report someone with /report <name> <what happened>. Each one also shows as a notification on the computer running Loner-Strike." />
+      <SectionHead title={tr("moderation:reportsTab.reports")} note={tr("moderation:reportsTab.playersReportSomeoneWithReport")} />
       <div className="settings cm-settings top">
-        <Toggle label="Let players report" note="Say /report in the game. One report a minute per player. Admins playing see them too." on={d.settings.reports} busy={busy(settingKey({ reports: true }))} set={(v) => save({ reports: v })} />
+        <Toggle label={tr("moderation:reportsTab.letPlayersReport")} note={tr("moderation:reportsTab.sayReportInTheGame")} on={d.settings.reports} busy={busy(settingKey({ reports: true }))} set={(v) => save({ reports: v })} />
       </div>
       {!list ? (
         error ? <LoadError text={error} onRetry={() => (setError(""), load())} /> : <Skeleton rows={4} />
       ) : list.length === 0 ? (
-        <p className="empty">No reports.</p>
+        <p className="empty">{tr("moderation:reportsTab.noReports")}</p>
       ) : (
         <ul className="people cm-reports">
           {list.map((r) => {
@@ -635,10 +636,10 @@ function ReportsTab({ d, setD, reload, showChat }: { d: Data; setD: SetData; rel
               <li key={key} className={r.done ? "done" : ""}>
                 <div className="person">
                   <span className="person-name">
-                    {r.from} reported {r.about}
-                    {r.done && <i className="role-badge">Handled</i>}
+                    {tr("moderation:reportsTab.reported", { from: r.from, about: r.about })}
+                    {r.done && <i className="role-badge">{tr("moderation:reportsTab.handled")}</i>}
                   </span>
-                  <span className="cm-reason">{r.reason || "No reason given."}</span>
+                  <span className="cm-reason">{r.reason || tr("moderation:reportsTab.noReasonGiven")}</span>
                   <span className="person-sub">
                     {clockTime(r.t)}
                     {r.map ? ` · ${r.map}` : ""}
@@ -648,14 +649,14 @@ function ReportsTab({ d, setD, reload, showChat }: { d: Data; setD: SetData; rel
                   {open === key && STEAMID.test(r.about_id) && (
                     <div className="row cm-report-actions">
                       <MuteControl steamid={r.about_id} name={r.about} onDone={setD} />
-                      <BanButton id={r.about_id} name={r.about} label={`Ban ${r.about}`} />
+                      <BanButton id={r.about_id} name={r.about} label={tr("moderation:labels.banPlayer", { player: r.about })} />
                     </div>
                   )}
                 </div>
                 <div className="row cm-report-buttons">
-                  <button className="btn" onClick={() => showChat(STEAMID.test(r.about_id) ? r.about_id : r.about)}>Their chat</button>
-                  {STEAMID.test(r.about_id) && <button className="btn" aria-expanded={open === key} onClick={() => setOpen(open === key ? null : key)}>Mute or ban</button>}
-                  <BusyButton busy={busy(reportKey(r))} label={r.done ? "Reopen" : "Mark handled"} busyLabel="Saving…" onClick={() => act(r.done ? "open" : "done", r)} />
+                  <button className="btn" onClick={() => showChat(STEAMID.test(r.about_id) ? r.about_id : r.about)}>{tr("moderation:reportsTab.theirChat")}</button>
+                  {STEAMID.test(r.about_id) && <button className="btn" aria-expanded={open === key} onClick={() => setOpen(open === key ? null : key)}>{tr("moderation:reportsTab.muteOrBan")}</button>}
+                  <BusyButton busy={busy(reportKey(r))} label={r.done ? tr("moderation:reportsTab.reopen") : tr("moderation:reportsTab.markHandled")} busyLabel={tr("moderation:modTab.saving")} onClick={() => act(r.done ? "open" : "done", r)} />
                 </div>
               </li>
             );
@@ -666,9 +667,9 @@ function ReportsTab({ d, setD, reload, showChat }: { d: Data; setD: SetData; rel
         <div className="row">
           <BusyButton
             busy={busy(reportKey())}
-            label="Remove handled reports"
-            busyLabel="Removing…"
-            onClick={async () => (await ask(`Remove the ${handled} handled ${handled === 1 ? "report" : "reports"}?`, { ok: "Remove" })) && act("clear_done")}
+            label={tr("moderation:reportsTab.removeHandledReports")}
+            busyLabel={tr("moderation:reportsTab.removing")}
+            onClick={async () => (await ask(tr("moderation:reportsTab.removeHandled", { count: handled }), { ok: tr("moderation:reportsTab.remove") })) && act("clear_done")}
           />
         </div>
       )}
@@ -695,30 +696,30 @@ function ModTab({ d, setD, reload, onDirty }: { d: Data; setD: SetData; reload: 
   useEffect(() => () => onDirty(false), [onDirty]);
 
   const unmute = async (g: Gag) => {
-    if (!(await ask(`Unmute ${g.name || g.id}?`, { ok: "Unmute" }))) return;
+    if (!(await ask(tr("moderation:modTab.unmute", { player: g.name || g.id }), { ok: tr("moderation:modTab.unmute2") }))) return;
     await run(ck(`unmute:${g.id}`), async () => {
       const r = await postJson<Data | Err>("/api/community/ungag", { id: g.id }).catch(() => OFFLINE);
-      if (failed(r)) return toast(r.error, true);
+      if (failed(r)) return toast(serverText({ ...r }), true);
       setD(r);
-      toast(`${g.name || g.id} can talk again`);
-    }, `Unmuting ${g.name || g.id}…`);
+      toast(tr("moderation:modTab.canTalkAgain", { player: g.name || g.id }));
+    }, tr("moderation:modTab.unmuting", { player: g.name || g.id }));
   };
   const addWord = () => {
     const parts = word.toLowerCase().split(/[\s,]+/).filter(Boolean);
     if (!parts.length) return;
     const bad = parts.find((w) => w.length < 2 || w.length > 31);
-    if (bad) return toast(`"${bad}" is too short or too long. Words are 2 to 31 letters.`, true);
+    if (bad) return toast(tr("moderation:modTab.isTooShortOrToo", { word: bad }), true);
     setDraft([...new Set([...words, ...parts])].sort());
     setWord("");
   };
   const saveWords = async () => {
-    if (await save({ words }, "Word list saved")) setDraft(null);
+    if (await save({ words }, tr("moderation:modTab.wordListSaved"))) setDraft(null);
   };
 
   return (
     <>
       <section>
-        <SectionHead title="Muted players" note="A muted player can't use chat, voice or both until it runs out, even if they leave and come back. Their commands like /rtv still work. Bots are never muted." />
+        <SectionHead title={tr("moderation:modTab.mutedPlayers")} note={tr("moderation:modTab.aMutedPlayerCantUse")} />
         {d.gags_error && <p className="err-text">{d.gags_error}</p>}
         <ul className="people">
           {gags.map((g) => (
@@ -726,40 +727,40 @@ function ModTab({ d, setD, reload, onDirty }: { d: Data; setD: SetData; reload: 
               <div className="person">
                 <span className="person-name">{g.name || <span className="mono">{g.id}</span>}</span>
                 <span className="person-sub">
-                  {g.chat && g.voice ? "Chat and voice" : g.chat ? "Chat" : "Voice"} · {left(g.until, now)}
+                  {g.chat && g.voice ? tr("moderation:modTab.chatAndVoice") : g.chat ? tr("moderation:modTab.chat") : tr("moderation:modTab.voice")} · {left(g.until, now)}
                   {g.name ? <> · <span className="mono">{g.id}</span></> : null}
                 </span>
               </div>
-              {sharedRole() === "moderator" ? <span className="muted small-note">An admin or the owner lifts mutes</span> : <BusyButton busy={busy(ck(`unmute:${g.id}`))} label="Unmute" busyLabel="Unmuting…" onClick={() => unmute(g)} />}
+              {sharedRole() === "moderator" ? <span className="muted small-note">{tr("moderation:modTab.anAdminOrTheOwner")}</span> : <BusyButton busy={busy(ck(`unmute:${g.id}`))} label={tr("moderation:modTab.unmute2")} busyLabel={tr("moderation:modTab.unmutingBusy")} onClick={() => unmute(g)} />}
             </li>
           ))}
-          {!gags.length && <li className="empty">Nobody is muted.</li>}
+          {!gags.length && <li className="empty">{tr("moderation:modTab.nobodyIsMuted")}</li>}
         </ul>
         <div className="panel stack-tight">
           <label className="field">
-            <span>Mute by SteamID<Info text="Mutes them for everyone on the server. Players can still mute someone only for themselves from the scoreboard." /></span>
-            <input className="search" placeholder="SteamID, like STEAM_0:1:12345" value={id} onChange={(e) => setId(e.target.value)} spellCheck={false} />
-            <small>Or select someone on the <TabLink tab="players">Players</TabLink> tab, in the chat log or in the stats.</small>
+            <span>{tr("moderation:modTab.muteBySteamid")}<Info text={tr("moderation:modTab.mutesThemForEveryoneOn")} /></span>
+            <input className="search" placeholder={tr("moderation:modTab.steamidLikeSteam01")} value={id} onChange={(e) => setId(e.target.value)} spellCheck={false} />
+            <small><Trans t={tr} k="moderation:modTab.orSelectSomeoneOnThe" components={{ TabLink: <TabLink tab="players">{""}</TabLink> }} /></small>
           </label>
           {STEAMID.test(id.trim()) ? (
             <MuteControl steamid={id.trim()} name="" onDone={(r) => (setD(r), setId(""))} />
           ) : (
-            id.trim() && <p className="err-text">That isn't a SteamID yet. It looks like STEAM_0:1:12345.</p>
+            id.trim() && <p className="err-text">{tr("moderation:modTab.thatIsntASteamidYet")}</p>
           )}
         </div>
         <p className="muted small-note">
-          Admins and moderators in the game: <span className="mono">amx_gag &lt;name&gt; &lt;minutes&gt; [chat|voice|both]</span> and <span className="mono">amx_ungag &lt;name&gt;</span> in the console. 0 minutes means until removed.
+          <Trans t={tr} k="moderation:modTab.adminsAndModeratorsInThe" components={{ span: <span className="mono" />, span2: <span className="mono" /> }} />
         </p>
       </section>
 
       <section>
-        <SectionHead title="Swear filter" note="Words that get starred out, or stop the message. A word also catches longer words that start with it, so fuck catches fucking. Commands like /rtv are never touched." />
+        <SectionHead title={tr("moderation:modTab.swearFilter")} note={tr("moderation:modTab.wordsThatGetStarredOut")} />
         <ShareList list="filter" onShared={() => { setDraft(null); reload(); }} />
         <div className="settings">
           <div className="setting">
-            <span className="name">When someone swears<Info text="Star it out still sends the message, with the word hidden behind stars. Don't send it drops the whole message and tells the sender why." /><span className="note">{words.length ? `${words.length} ${words.length === 1 ? "word" : "words"} on the list.` : "Add words below first."}{sharedRole() === "moderator" && ` ${OWNER_ONLY}`}</span></span>
-            <div className="seg" role="group" aria-label="When someone swears">
-              {([["off", "Nothing"], ["replace", "Star it out"], ["block", "Don't send it"]] as [FilterMode, string][]).map(([m, l]) => (
+            <span className="name">{tr("moderation:modTab.whenSomeoneSwears")}<Info text={tr("moderation:modTab.starItOutStillSends")} /><span className="note">{words.length ? tr("moderation:modTab.onList", { count: words.length }) : tr("moderation:modTab.addWordsBelowFirst")}{sharedRole() === "moderator" && ` ${OWNER_ONLY()}`}</span></span>
+            <div className="seg" role="group" aria-label={tr("moderation:modTab.whenSomeoneSwears")}>
+              {([["off", tr("moderation:modTab.nothing")], ["replace", tr("moderation:modTab.starItOut")], ["block", tr("moderation:modTab.dontSendIt")]] as [FilterMode, string][]).map(([m, l]) => (
                 <button key={m} type="button" aria-pressed={d.settings.filter === m} disabled={busy(settingKey({ filter: m })) || sharedRole() === "moderator"} onClick={() => save({ filter: m })}>{l}</button>
               ))}
             </div>
@@ -769,20 +770,20 @@ function ModTab({ d, setD, reload, onDirty }: { d: Data; setD: SetData; reload: 
           {sharedRole() !== "moderator" && <div className="row">
             <input
               className="search grow"
-              placeholder="Add a word"
+              placeholder={tr("moderation:modTab.addAWord")}
               value={word}
               onChange={(e) => setWord(e.target.value)}
               onKeyDown={(e) => e.key === "Enter" && addWord()}
               spellCheck={false}
-              aria-label="Word to add"
+              aria-label={tr("moderation:modTab.wordToAdd")}
             />
-            <button className="btn" disabled={!word.trim()} onClick={addWord}>Add</button>
+            <button className="btn" disabled={!word.trim()} onClick={addWord}>{tr("moderation:modTab.add")}</button>
           </div>}
           {words.length ? (
-            <div className="chips cm-words" aria-label="Filtered words">
+            <div className="chips cm-words" aria-label={tr("moderation:modTab.filteredWords")}>
               {words.map((w) => (
                 sharedRole() === "moderator" ? <span key={w} className="chip">{w}</span> : (
-                <button key={w} className="chip" aria-label={`Remove ${w}`} onClick={() => setDraft(words.filter((x) => x !== w))}>
+                <button key={w} className="chip" aria-label={tr("moderation:labels.removeWord", { word: w })} onClick={() => setDraft(words.filter((x) => x !== w))}>
                   {w}
                   <Glyph d="M6 6l12 12M18 6L6 18" />
                 </button>)
@@ -790,17 +791,17 @@ function ModTab({ d, setD, reload, onDirty }: { d: Data; setD: SetData; reload: 
             </div>
           ) : (
             <div className="row">
-              <span className="muted">The list is empty.</span>
-              {sharedRole() !== "moderator" && <button className="btn" onClick={() => setDraft(STARTER)}>Use a starter list</button>}
+              <span className="muted">{tr("moderation:modTab.theListIsEmpty")}</span>
+              {sharedRole() !== "moderator" && <button className="btn" onClick={() => setDraft(STARTER)}>{tr("moderation:modTab.useAStarterList")}</button>}
             </div>
           )}
           {sharedRole() !== "moderator" && <>
           <div className="row">
-            <BusyButton className="btn primary" busy={busy(settingKey({ words }))} disabled={!dirty} label="Save word list" busyLabel="Saving…" onClick={saveWords} />
-            {dirty && <button className="btn" onClick={() => setDraft(null)}>Undo changes</button>}
-            {words.length > 0 && <button className="btn danger push" onClick={() => setDraft([])}>Remove all</button>}
+            <BusyButton className="btn primary" busy={busy(settingKey({ words }))} disabled={!dirty} label={tr("moderation:modTab.saveWordList")} busyLabel={tr("moderation:modTab.saving")} onClick={saveWords} />
+            {dirty && <button className="btn" onClick={() => setDraft(null)}>{tr("moderation:modTab.undoChanges")}</button>}
+            {words.length > 0 && <button className="btn danger push" onClick={() => setDraft([])}>{tr("moderation:modTab.removeAll")}</button>}
           </div>
-          <p className="muted small-note">{ON_THIS_COMPUTER ? "Click" : "Tap"} a word to take it off the list. Changes count as soon as you save, no map change needed.</p>
+          <p className="muted small-note">{tr(ON_THIS_COMPUTER ? "moderation:modTab.clickAWordToRemove" : "moderation:modTab.tapAWordToRemove")}</p>
           </>}
         </div>
       </section>
@@ -818,13 +819,13 @@ function Glyph({ d }: { d: string }) {
   );
 }
 
-const OWNER_ONLY = "Only the server's owner and admins can change this.";
+const OWNER_ONLY = () => (tr("moderation:ownerOnly.onlyTheServersOwnerAnd"));
 
 function Toggle({ label, note, on, set, busy }: { label: string; note: ReactNode; on: boolean; set: (v: boolean) => void; busy?: boolean }) {
   return (
     <div className="setting">
       {/* a Moderator sees the settings; the owner and Admins change them */}
-      <span className="name">{label}<span className="note">{note}{sharedRole() === "moderator" && ` ${OWNER_ONLY}`}</span></span>
+      <span className="name">{label}<span className="note">{note}{sharedRole() === "moderator" && ` ${OWNER_ONLY()}`}</span></span>
       <Switch on={on} onChange={set} label={label} disabled={busy || sharedRole() === "moderator"} />
     </div>
   );

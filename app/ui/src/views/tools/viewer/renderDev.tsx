@@ -11,6 +11,9 @@ import { useEntities, useMesh } from "../toolsApi";
 import { useLookMode } from "./look";
 import { Scene } from "./Scene";
 import { useModelMeshes } from "./World";
+import { tr, Trans, type Vars } from "../../../i18n";
+import { startDevLanguage } from "../dev/devI18n";
+const tx = (k: string, v?: Vars) => tr(k, v, "viewer");
 
 const q = new URLSearchParams(location.search);
 const map = q.get("map") ?? "de_dust2";
@@ -40,12 +43,12 @@ function View() {
     return () => clearInterval(t);
   }, [ready]);
   if (mesh.error) return <p style={{ color: "#fff" }}>{String(mesh.error)}</p>;
-  if (!ready) return <p style={{ color: "#fff" }}>Reading {map}…</p>;
+  if (!ready) return <p style={{ color: "#fff" }}><Trans t={tx} k="reading" vars={{ map }} /></p>;
   return <Scene bundle={mesh.data!} meshes={meshes} entities={ents.data!} map={map} overlays={none} onLost={() => location.reload()} />;
 }
 
-createRoot(document.getElementById("root")!).render(
+void startDevLanguage().finally(() => createRoot(document.getElementById("root")!).render(
   <QueryClientProvider client={new QueryClient()}>
     <View />
   </QueryClientProvider>,
-);
+));

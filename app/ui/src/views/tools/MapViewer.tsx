@@ -18,13 +18,15 @@ import { canDraw3d, Scene, SceneBoundary } from "./viewer/Scene";
 import { useModelMeshes } from "./viewer/World";
 import { ViewerControl, ViewerTools } from "./common/ViewerTools";
 import { matches, searchWords } from "./common/search";
+import { fmtList, tr, Trans, type Vars } from "../../i18n";
+const tx = (k: string, v?: Vars) => tr(k, v, "tools");
 
-const NO_3D = (
+const NO_3D = () => ((
   <LoadError
-    title="Your system can't show 3D"
-    text="Loner-Strike couldn't start 3D drawing on this computer. Updating your system or graphics drivers usually fixes this."
+    title={tx("systemCantShow3d")}
+    text={tx("lonerStrikeCouldntStart")}
   />
-);
+));
 
 export default function MapViewer({ maps }: { maps: MapInfo[] }) {
   const map = useTools((s) => s.map);
@@ -48,19 +50,19 @@ function MapPicker({ maps }: { maps: MapInfo[] }) {
   return (
     <div className="stack-tight">
       <div className="toolbar">
-        <input className="search" type="search" aria-label="Search maps" placeholder="Pick a map to look inside" value={q} onChange={(e) => setQ(e.target.value)} />
+        <input className="search" type="search" aria-label={tx("searchMaps")} placeholder={tx("pickMapLookInside")} value={q} onChange={(e) => setQ(e.target.value)} />
       </div>
       {!maps.length ? (
-        <Empty title="No maps yet" text="Loner-Strike can't find any maps in your game yet. Add some from Get more or the Maps page, then come back to look inside them." />
+        <Empty title={tx("noMapsYet")} text={tx("lonerStrikeCantFind")} />
       ) : (
         <div className="maps grid">
           {shown.slice(0, limit).map((m) => <MapCard key={m.name} map={m} onClick={pick} />)}
-          {!shown.length && <Empty plain text={`No maps match “${q.trim()}”.`} />}
+          {!shown.length && <Empty plain text={tx("noMapsMatch", { query: q.trim() })} />}
         </div>
       )}
       {shown.length > limit && (
         <div className="row center">
-          <button className="btn" onClick={() => setLimit(limit + PAGE * 2)}>Show more ({shown.length - limit} left)</button>
+          <button className="btn" onClick={() => setLimit(limit + PAGE * 2)}><Trans t={tx} k="showMoreLeft" vars={{ left: shown.length - limit }} /></button>
         </div>
       )}
     </div>
@@ -110,29 +112,28 @@ export function Viewer({ map, replay = null }: { map: string; replay?: ReplayExt
   const missing = (info.data?.textures ?? []).filter((t) => t.from === "missing").map((t) => t.name);
   const wads = Array.isArray(info.data?.missingWads) ? (info.data.missingWads as string[]) : [];
   const loading = mesh.isLoading || (mesh.isSuccess && ents.isLoading);
-  const failed = mesh.error instanceof Error ? mesh.error.message || "Something went wrong reading this map." : null;
+  const failed = mesh.error instanceof Error ? mesh.error.message || tx("somethingWentWrongReading") : null;
 
   return (
     <div className="tools-page">
       <div className="tools-bar">
         <span className="map-title">{replay ? replay.title : map}</span>
         {replay?.note ? <span className="muted small-note">{replay.note}</span> : null}
-        <button className="btn small" onClick={() => (replay ? replay.onBack() : openMap(null))}>{replay ? "Other recording" : "Other map"}</button>
+        <button className="btn small" onClick={() => (replay ? replay.onBack() : openMap(null))}>{replay ? tx("otherRecording") : tx("otherMap")}</button>
         <span className="push" />
-        <Segmented values="orbit fly top" labels="Orbit|Fly|Top-down" current={camera} onPick={(v) => setCamera(v as CameraMode)} label="Camera" />
+        <Segmented values="orbit fly top" labels={[tx("cameraOrbit"), tx("cameraFly"), tx("cameraTop")].join("|")} current={camera} onPick={(v) => setCamera(v as CameraMode)} label={tx("camera")} />
       </div>
       {missing.length > 0 && (
         <Banner>
-          {missing.length === 1 ? "1 texture is missing" : `${missing.length} textures are missing`}: {missing.slice(0, 6).join(", ")}
-          {missing.length > 6 ? "…" : ""}. They show as a magenta checker.
-          {wads.length > 0 && <> {wads.length === 1 ? `The file ${wads[0]} isn't in your game.` : `These files aren't in your game: ${wads.join(", ")}.`}</>}
+          {tx("texturesMissingList", { count: missing.length, list: fmtList(missing.slice(0, 6), "unit"), more: missing.length > 6 ? "…" : "" })}
+          {wads.length > 0 && <> {wads.length === 1 ? tx("fileIsntGame", { wads: wads[0] }) : tx("filesArentGame", { list: fmtList(wads) })}</>}
         </Banner>
       )}
-      {ents.isError && <Banner>This map's entities couldn't be read, so spawns and doors aren't shown.</Banner>}
+      {ents.isError && <Banner>{tx("mapsEntitiesCouldntRead")}</Banner>}
       {!webgl ? (
-        NO_3D
+        NO_3D()
       ) : failed ? (
-        <LoadError title={`Couldn't open ${map}`} text={failed} onRetry={() => void mesh.refetch()} />
+        <LoadError title={tx("couldntOpen", { map })} text={failed} onRetry={() => void mesh.refetch()} />
       ) : (
         <Loaded bundle={!loading ? mesh.data ?? null : null} entities={ents.data ?? []} map={map} overlays={overlays} />
       )}
@@ -156,7 +157,7 @@ function Loaded({ bundle, entities, map, overlays }: { bundle: MeshBundle | null
   };
   const stopped = (
     <div className="tools-overlay">
-      <LoadError title="The 3D view stopped" text="Your computer's graphics stopped drawing the map. This can happen after sleep or a driver update." onRetry={restart} />
+      <LoadError title={tx("n3dViewStopped")} text={tx("computersGraphicsStoppedDrawing")} onRetry={restart} />
     </div>
   );
   return (
@@ -165,7 +166,7 @@ function Loaded({ bundle, entities, map, overlays }: { bundle: MeshBundle | null
         <div className="tools-canvas">
           {bundle && !bundle.draws.length ? (
             <div className="tools-overlay">
-              <LoadError title="Nothing to show" text="This map file has no surfaces to draw. It may be unfinished or damaged." />
+              <LoadError title={tx("nothingShow")} text={tx("mapFileNoSurfaces")} />
             </div>
           ) : bundle && lost ? (
             stopped
@@ -177,7 +178,7 @@ function Loaded({ bundle, entities, map, overlays }: { bundle: MeshBundle | null
             </SceneBoundary>
           ) : (
             <div className="tools-overlay">
-              <Loading text="Reading the map…" />
+              <Loading text={tx("readingMap")} />
             </div>
           )}
           {looking && <div className="tools-crosshair" aria-hidden="true" />}
@@ -194,24 +195,24 @@ function Loaded({ bundle, entities, map, overlays }: { bundle: MeshBundle | null
   );
 }
 
-const HINTS: Record<CameraMode, string> = {
-  orbit: "Drag to turn · Right-drag to move · Scroll to zoom · Click to pick",
-  fly: "Click the view to look around",
-  top: "Drag to move · Scroll to zoom · Click to pick",
-};
+const HINTS = (): Record<CameraMode, string> => ({
+  orbit: tx("dragTurnRightDrag"),
+  fly: tx("clickViewLookAround"),
+  top: tx("dragMoveScrollZoom"),
+});
 
 function StatusBar() {
   const status = useTools((s) => s.status);
   const hover = useTools((s) => s.hover);
   const camera = useTools((s) => s.camera);
   const looking = useTools((s) => s.looking);
-  const hint = camera === "fly" && looking ? "WASD to move · Shift faster · Click to pick · Esc to let go" : HINTS[camera];
+  const hint = camera === "fly" && looking ? tx("wasdMoveShiftFaster") : HINTS()[camera];
   return (
     <div className="tools-status" aria-live="off">
-      <span className="mono" title="Where the camera is, in game units (x y z), and which way it faces">
-        {status ? <>{fmtVec(status.pos)} · facing {Math.round(status.yaw)}°</> : "—"}
+      <span className="mono" title={tx("cameraGameUnitsX")}>
+        {status ? <><Trans t={tx} k="facing" vars={{ xyz: fmtVec(status.pos), degrees: Math.round(status.yaw) }} /></> : "—"}
       </span>
-      <span className="tools-hover mono">{hover ? <>{hover.label}{hover.point && <span className="muted"> at {fmtVec(hover.point)}</span>}</> : ""}</span>
+      <span className="tools-hover mono">{hover ? <>{hover.label}{hover.point && <span className="muted"> {tx("atPoint", { point: fmtVec(hover.point) })}</span>}</> : ""}</span>
       <span className="tools-hint" title={hint}>{hint}</span>
     </div>
   );

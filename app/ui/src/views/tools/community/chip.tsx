@@ -12,6 +12,8 @@ import { getJson, ON_THIS_COMPUTER } from "../../../api";
 import { useEffect } from "react";
 import { useNav } from "../../../store";
 import { useToast } from "../../../ui";
+import { tr, Trans, type Vars } from "../../../i18n";
+const tx = (k: string, v?: Vars) => tr(k, v, "community");
 
 export type Chip = { key: string; name: string; author: string; url: string; kind: string };
 export type CommunityLookup = { maps: Record<string, Chip>; modes: Record<string, Chip>; prefabs: Record<string, Chip>; pages: Record<string, Chip>; updates?: number; waiting?: number };
@@ -44,10 +46,10 @@ export function CommunityChip({ chip }: { chip?: Chip | null }) {
       href={chip.url}
       target="_blank"
       rel="noreferrer"
-      title={`From Community: ${chip.name}${chip.author ? ` by ${chip.author}` : ""}. Opens its page.`}
+      title={tx("communityOpensPage", { name: chip.name, part: chip.author ? ` by ${chip.author}` : "" })}
       onClick={(e) => e.stopPropagation()}
     >
-      Community{chip.author ? ` · ${chip.author}` : ""}
+      <Trans t={tx} k="community" vars={{ author: chip.author ? ` · ${chip.author}` : "" }} />
     </a>
   );
 }
@@ -60,7 +62,7 @@ export function CommunityLink({ kind, label, link, before }: { kind: string; lab
     <button
       type="button"
       className={link ? "link" : "btn small"}
-      title="Opens Tools > Community: things other Loner-Strike players made, ready to try in a click"
+      title={tx("opensToolsCommunityThings")}
       onClick={() => {
         before?.();
         useNav.getState().go("tools", `community:browse:${kind}`);
@@ -83,7 +85,7 @@ export function useCommunityUpdateNotice(n: number) {
   useEffect(() => {
     if (n > told) {
       told = n;
-      toast(`${n} community update${n === 1 ? "" : "s"} ready: Tools > Community > Installed.`);
+      toast(tx("communityUpdateReadyTools", { n, count: n }));
     }
   }, [n, toast]);
 }
@@ -120,21 +122,24 @@ export function originText(o?: Origin | null): string {
   if (!o) return "";
   switch (o.kind) {
     case "mine":
-      return "Made by me";
+      return tx("madeMe");
     case "community":
-      return `Community${o.author ? ` · ${o.author}` : ""}`;
+      return o.author ? tx("communityBy", { author: o.author }) : tx("communityAlt");
     case "remix":
-      return `Remix of ${o.of || "a community mode"}${o.author ? ` by ${o.author}` : ""}`;
+      return o.of ? (o.author ? tx("remixOfBy", { of: o.of, author: o.author }) : tx("remixOf", { of: o.of })) : o.author ? tx("remixCommunityModeBy", { author: o.author }) : tx("remixCommunityMode");
     case "file":
-      return "From a file";
+      return tx("file");
   }
 }
+
+/** "From Community: name (by author)". */
+const fromCommunity = (name: string, author?: string | null) => (author ? tx("communityLabelBy", { name, author }) : tx("communityLabel", { name }));
 
 /** A small origin tag (not a link: safe inside a card's button). */
 export function OriginTag({ o }: { o?: Origin | null }) {
   if (!o) return null;
   return (
-    <span className="tag cm-chip" style={STYLE} title={o.kind === "community" ? `From Community: ${o.name ?? ""}${o.author ? ` by ${o.author}` : ""}` : originText(o)}>
+    <span className="tag cm-chip" style={STYLE} title={o.kind === "community" ? fromCommunity(o.name ?? "", o.author) : originText(o)}>
       {originText(o)}
     </span>
   );
@@ -144,19 +149,19 @@ export function OriginTag({ o }: { o?: Origin | null }) {
 
 export type SourceKind = "builtin" | "mine" | "community" | "added";
 export type Source = { kind: SourceKind; label: string; title: string };
-export const SOURCE_LABEL: Record<SourceKind, string> = { builtin: "Built-in", mine: "Made by you", community: "Community", added: "Added" };
+export const SOURCE_LABEL = (): Record<SourceKind, string> => ({ builtin: tx("builtIn"), mine: tx("madeAlt"), community: tx("communityAlt"), added: tx("added") });
 
 /** A mode's source: Community (the library knows the creator), your own Studio mode or remix, or
  *  else one that ships with Loner-Strike (nothing else records an origin for those). */
 export function modeSource(id: string, lib: CommunityLookup | undefined, origins: Origins | undefined): Source {
   const cm = communityMode(lib, id);
-  if (cm) return { kind: "community", label: `Community${cm.author ? ` · ${cm.author}` : ""}`, title: `From Community: ${cm.name}${cm.author ? ` by ${cm.author}` : ""}` };
+  if (cm) return { kind: "community", label: cm.author ? tx("communityBy", { author: cm.author }) : tx("communityAlt"), title: fromCommunity(cm.name, cm.author) };
   const o = origins?.modes[id];
-  if (o?.kind === "community") return { kind: "community", label: originText(o), title: `From Community${o.name ? `: ${o.name}` : ""}` };
-  if (o?.kind === "remix") return { kind: "mine", label: "Made by you", title: originText(o) };
-  if (o?.kind === "mine") return { kind: "mine", label: "Made by you", title: "Made in Game Mode Studio" };
-  if (o?.kind === "file") return { kind: "added", label: "Added", title: "Added from a file" };
-  return { kind: "builtin", label: "Built-in", title: "Comes with Loner-Strike" };
+  if (o?.kind === "community") return { kind: "community", label: originText(o), title: o.name ? tx("communityLabel", { name: o.name }) : tx("communityText") };
+  if (o?.kind === "remix") return { kind: "mine", label: tx("madeAlt"), title: originText(o) };
+  if (o?.kind === "mine") return { kind: "mine", label: tx("madeAlt"), title: tx("madeGameModeStudio") };
+  if (o?.kind === "file") return { kind: "added", label: tx("added"), title: tx("addedFile") };
+  return { kind: "builtin", label: "Built-in", title: tx("comesLonerStrike") };
 }
 
 /** The source as a small tag (not a link: safe inside a card's button). */
@@ -177,7 +182,7 @@ export function SourceFilter({ kinds, value, onChange, label }: { kinds: SourceK
     <div className="chips src-filter" role="group" aria-label={label}>
       {(["all", ...have] as const).map((k) => (
         <button key={k} type="button" className="chip" aria-pressed={value === k} onClick={() => onChange(k)}>
-          {k === "all" ? "All" : SOURCE_LABEL[k]}
+          {k === "all" ? tx("all") : SOURCE_LABEL()[k]}
         </button>
       ))}
     </div>

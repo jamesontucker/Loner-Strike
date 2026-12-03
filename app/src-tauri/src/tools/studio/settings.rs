@@ -175,7 +175,7 @@ fn write_values(f: &(impl Files + ?Sized), mode: &str, defs: &[Value], have: &Ma
             text.push_str(&format!("{cvar} \"{v}\"\n"));
         }
     }
-    f.write(&values_rel(mode), text.as_bytes()).map_err(|e| format!("Couldn't save the settings ({e})."))
+    f.write(&values_rel(mode), text.as_bytes()).map_err(|e| crate::i18n::Msg::new("community.couldntSaveTheSettings", "Couldn't save the settings ({{reason}}).").arg("reason", &e).en())
 }
 
 /// Changes some of a mode's settings (the rest kept); every value's type checked first.
@@ -185,7 +185,7 @@ pub fn set(f: &(impl Files + ?Sized), mode: &str, values: &Map<String, Value>) -
     let mut have = read_values(&crate::rcon::latin1(&f.read(&values_rel(mode))?.unwrap_or_default()));
     let mut warnings = Vec::new();
     for (k, v) in values {
-        let def = defs.iter().find(|d| d["cvar"].as_str() == Some(k.as_str())).ok_or_else(|| format!("This mode has no setting called {}.", k.chars().take(40).collect::<String>()))?;
+        let def = defs.iter().find(|d| d["cvar"].as_str() == Some(k.as_str())).ok_or_else(|| crate::i18n::Msg::new("tools.studio.settings.thisModeHasNoSetting", "This mode has no setting called {{take}}.").arg("take", &(k.chars().take(40).collect::<String>())).en())?;
         let (x, w) = check_value(def, v)?;
         warnings.extend(w);
         have.insert(k.clone(), json!(x));
@@ -206,7 +206,7 @@ pub fn reset(f: &(impl Files + ?Sized), mode: &str, which: &[String]) -> Result<
     } else {
         for k in which {
             if !defs.iter().any(|d| d["cvar"].as_str() == Some(k.as_str())) {
-                return Err(format!("This mode has no setting called {}.", k.chars().take(40).collect::<String>()));
+                return Err(crate::i18n::Msg::new("tools.studio.settings.thisModeHasNoSetting", "This mode has no setting called {{take}}.").arg("take", &(k.chars().take(40).collect::<String>())).en());
             }
             have.remove(k);
         }
@@ -222,14 +222,14 @@ pub struct Where {
 
 /// The game the request is about (the player's own, or the server it names), for this.
 fn target(st: &Shared) -> Result<std::sync::Arc<crate::game::Game>, String> {
-    st.game().ok_or_else(|| "Set up the game on this computer first.".to_string())
+    st.game().ok_or_else(|| crate::i18n::Msg::new("tools.studio.settings.setGameComputerFirst", "Set up the game on this computer first.").en())
 }
 
 pub async fn api_get(State(st): State<Shared>, Query(q): Query<Where>) -> Response {
     let g = target(&st);
     super::blocking(move || {
         if !graph::valid_mode_id(&q.mode) {
-            return Err("That isn't a mode id.".into());
+            return Err(crate::i18n::Msg::new("tools.creatures.thatIsntAModeId", "That isn't a mode id.").en().into());
         }
         get(g?.as_ref(), &q.mode)
     })
@@ -256,10 +256,10 @@ pub async fn api_set(State(st): State<Shared>, h: HeaderMap, Json(req): Json<Set
     super::blocking(move || {
         let g = g?;
         if !graph::valid_mode_id(&req.mode) {
-            return Err("That isn't a mode id.".into());
+            return Err(crate::i18n::Msg::new("tools.creatures.thatIsntAModeId", "That isn't a mode id.").en().into());
         }
         if req.values.len() > 64 || req.reset.len() > 64 {
-            return Err("Too many settings at once.".into());
+            return Err(crate::i18n::Msg::new("tools.studio.settings.tooManySettingsAtOnce", "Too many settings at once.").en().into());
         }
         if g.remote.is_none() {
             super::guard_real_game(&g.dir)?;

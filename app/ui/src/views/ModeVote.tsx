@@ -1,3 +1,4 @@
+import { serverText, tr } from "../i18n";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { getJsonAt, postJson, targetKey, useActions } from "../api";
 import { useTarget } from "../queries";
@@ -25,50 +26,50 @@ export function ModeVoteList({ data }: { data: Online }) {
   const send = (body: { modes?: string[]; reset?: boolean }, done: string) =>
     run(key, async () => {
       const r = await postJson<ModeVoteData>("/api/modevote", body);
-      if (r.error) return toast(r.error, true);
+      if (r.error) return toast(serverText(r), true);
       qc.setQueryData(queryKey, r);
       toast(done);
-    }, "Saving the modes in the vote…");
+    }, tr("misc:modeVote.saving"));
   const d = q.data && !q.data.error ? q.data : null;
   const chosen = d?.chosen ?? [];
   const tick = (id: string, on: boolean) => {
     if (!d) return;
     // in the order of the mode list, so the file reads like modes.ini
     const next = d.modes.map((m) => m.id).filter((m) => (m === id ? on : chosen.includes(m)));
-    send({ modes: next }, on ? "Added to the mode vote" : "Taken out of the mode vote");
+    send({ modes: next }, on ? tr("misc:modeVote.added") : tr("misc:modeVote.removed"));
   };
   const zombieToo = chosen.includes("zombie");
   return (
     <div className="modevote">
       <h3>
-        Modes in the vote
-        <Info text="Players pick from these when they rock the vote (type rtv in chat) and at the end of a map. Up to four show each time, the ones players nominated first. With the mode rotation on, these are the modes it goes through, in this order. A mode that needs its own maps, like Deathrun or Base Builder, is left out while no map for it is installed." />
+        {tr("misc:modeVote.title")}
+        <Info text={tr("misc:modeVote.info")} />
         {working && (
           <span className="muted small-note">
             {" "}
             <span className="spinner" aria-hidden="true" />
-            Saving…
+            {tr("misc:modeVote.savingShort")}
           </span>
         )}
       </h3>
-      {setting.value === "0" && <p className="muted small-note">Mode voting is off, so rock the vote only picks a map.</p>}
+      {setting.value === "0" && <p className="muted small-note">{tr("misc:modeVote.off")}</p>}
       {q.isError || q.data?.error ? (
-        <p className="muted small-note">Couldn't load the list of modes.</p>
+        <p className="muted small-note">{tr("misc:modeVote.loadFailed")}</p>
       ) : !d ? (
-        <p className="muted small-note">Loading the modes…</p>
+        <p className="muted small-note">{tr("misc:modeVote.loading")}</p>
       ) : (
         <>
           <div className="share-with">
             {d.modes.map((m) => (
               <label key={m.id} className="follow-toggle small-note">
                 <input type="checkbox" checked={chosen.includes(m.id)} disabled={working} onChange={(e) => tick(m.id, e.target.checked)} /> {m.name}
-                {m.id === "zp5" && !zombieToo && <span className="muted"> (shows as Zombie Plague)</span>}
+                {m.id === "zp5" && !zombieToo && <span className="muted"> {tr("misc:modeVote.asZp")}</span>}
               </label>
             ))}
           </div>
           {d.custom && (
             <p className="small-note">
-              <BusyButton className="btn small" busy={working} label="Use the default list" busyLabel="Saving…" onClick={() => send({ reset: true }, "Back to the default list")} />
+              <BusyButton className="btn small" busy={working} label={tr("misc:modeVote.useDefault")} busyLabel={tr("misc:modeVote.savingShort")} onClick={() => send({ reset: true }, tr("misc:modeVote.backToDefault"))} />
             </p>
           )}
         </>

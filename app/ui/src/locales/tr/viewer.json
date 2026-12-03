@@ -1,0 +1,18 @@
+{
+  "anglesWatched": "İzlenen açılar",
+  "sees": "Gördüğü",
+  "corners": "Köşeler",
+  "areas_other": "{{count}} alan",
+  "hp": "{{name}} · {{hp}} HP",
+  "likeGameLightColors": "Oyundaki gibi: ışık, renkler, gökyüzü, su ve saydam parçalar Counter-Strike'ın çizdiği gibi, oyununun kendi parlaklık ve gamma ayarlarıyla. Parlak: aynısı, biraz açılmış hali; karanlık köşelere bakmak için.",
+  "look": "Görünüm",
+  "openAround": "Çevredeki açıklık",
+  "reading": "Harita okunuyor: {{map}}…",
+  "preparedNewerLonerStrike": "Bu, daha yeni bir Loner-Strike ile hazırlanmış. Görmek için uygulamayı güncelle.",
+  "unitsAverage": "ortalama {{round}} birim",
+  "damagedMap": "Bu haritanın 3D verisi okunamadı. Harita dosyası bozuk olabilir.",
+  "navArea": "Nav alanı {{id}}",
+  "navAreaPlace": "Nav alanı {{id}} · {{place}}",
+  "lookGame": "Oyundaki gibi",
+  "lookBright": "Parlak"
+}

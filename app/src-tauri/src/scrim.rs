@@ -92,8 +92,8 @@ fn load(data: &Path) -> Settings {
 fn save(data: &Path, s: &Settings) -> Result<(), String> {
     std::fs::create_dir_all(data).map_err(|e| e.to_string())?;
     let text = serde_json::to_string_pretty(s).map_err(|e| e.to_string())?;
-    std::fs::write(data.join("scrim.json"), text).map_err(|e| format!("Couldn't save the settings ({e})."))?;
-    std::fs::write(data.join("scrim.cfg"), cfg(s)).map_err(|e| format!("Couldn't write scrim.cfg ({e})."))
+    std::fs::write(data.join("scrim.json"), text).map_err(|e| crate::i18n::Msg::new("community.couldntSaveTheSettings", "Couldn't save the settings ({{reason}}).").arg("reason", &e).en())?;
+    std::fs::write(data.join("scrim.cfg"), cfg(s)).map_err(|e| crate::i18n::Msg::new("scrim.couldntWriteScrimCfg", "Couldn't write scrim.cfg ({{reason}}).").arg("reason", &e).en())
 }
 
 /// matches.json: one match per line, newest first. Lines that aren't a match are skipped.
@@ -184,7 +184,7 @@ fn forbidden() -> Reply {
 
 fn answer(r: Option<Result<Value, String>>) -> Reply {
     match r {
-        None => (StatusCode::SERVICE_UNAVAILABLE, Json(json!({"ok": false, "error": "No game found."}))),
+        None => (StatusCode::SERVICE_UNAVAILABLE, Json(json!({"ok": false, "error": crate::i18n::Msg::new("admins.noGameFound", "No game found.").en()}))),
         Some(Ok(v)) => (StatusCode::OK, Json(v)),
         Some(Err(e)) => bad(e),
     }
@@ -229,13 +229,13 @@ async fn api_action(State(st): State<Shared>, headers: HeaderMap, Json(req): Jso
     if !from_panel(&headers) {
         return forbidden();
     }
-    let Some(line) = action_command(req.action.trim()) else { return bad("Unknown action.") };
+    let Some(line) = action_command(req.action.trim()) else { return bad(crate::i18n::Msg::new("community.unknownAction", "Unknown action.").en()) };
     answer(
         with_game(&st, move |g| {
             if current_mode(g) != MODE {
-                return Err("Switch to Match mode first.".to_string());
+                return Err(crate::i18n::Msg::new("scrim.switchToMatchModeFirst", "Switch to Match mode first.").en());
             }
-            g.rcon.send(&line).map_err(|_| "The game isn't running, or didn't answer.".to_string())?;
+            g.rcon.send(&line).map_err(|_| crate::i18n::Msg::new("scrim.gameIsntRunningDidnt", "The game isn't running, or didn't answer.").en())?;
             Ok(listing(g))
         })
         .await,

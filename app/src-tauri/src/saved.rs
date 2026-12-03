@@ -223,7 +223,7 @@ async fn change(st: Shared, headers: HeaderMap, f: impl FnOnce(&Game) -> Result<
     if !from_panel(&headers) {
         return (StatusCode::FORBIDDEN, Json(json!({"error": "forbidden"})));
     }
-    let Some(g) = st.game() else { return answer(Err("Couldn't find the game.".into())) };
+    let Some(g) = st.game() else { return answer(Err(crate::i18n::Msg::new("saved.couldntFindTheGame", "Couldn't find the game.").en().into())) };
     let r = tokio::task::spawn_blocking(move || {
         // (one change at a time: two at once would each write back the file as they read it)
         static WRITING: std::sync::Mutex<()> = std::sync::Mutex::new(());
@@ -231,11 +231,11 @@ async fn change(st: Shared, headers: HeaderMap, f: impl FnOnce(&Game) -> Result<
         if let Some(why) = blocked(&g) {
             return Err(why.to_string());
         }
-        std::fs::create_dir_all(&g.data).map_err(|e| format!("Couldn't save it ({e})."))?;
+        std::fs::create_dir_all(&g.data).map_err(|e| crate::i18n::Msg::new("browser.couldntSaveWhy", "Couldn't save it ({{reason}}).").arg("reason", &e).en())?;
         f(&g)
     })
     .await
-    .unwrap_or_else(|_| Err("Couldn't save it.".into()));
+    .unwrap_or_else(|_| Err(crate::i18n::Msg::new("saved.couldntSave", "Couldn't save it.").en().into()));
     answer(r.map(|()| json!({"ok": true})))
 }
 
@@ -247,7 +247,7 @@ struct ViewQuery {
 
 /// The settings the next game starts with, for `mode` (or the mode it starts in).
 async fn api_saved(State(st): State<Shared>, Query(q): Query<ViewQuery>) -> Json<Value> {
-    let Some(g) = st.game() else { return Json(json!({"error": "Couldn't find the game."})) };
+    let Some(g) = st.game() else { return Json(json!({"error": crate::i18n::Msg::new("saved.couldntFindTheGame", "Couldn't find the game.").en()})) };
     if g.remote.is_some() {
         return Json(json!({"error": blocked(&g).unwrap_or_default()}));
     }
@@ -256,7 +256,7 @@ async fn api_saved(State(st): State<Shared>, Query(q): Query<ViewQuery>) -> Json
         saved_view(&g, &mode)
     })
     .await
-    .unwrap_or_else(|_| json!({"error": "Couldn't read the settings."}));
+    .unwrap_or_else(|_| json!({"error": crate::i18n::Msg::new("saved.couldntReadTheSettings", "Couldn't read the settings.").en()}));
     Json(v)
 }
 
@@ -280,18 +280,18 @@ fn place(g: &Game, req: &SetReq) -> Result<std::path::PathBuf, String> {
         SC_MODE => {
             let mode = req.mode.clone().unwrap_or_else(|| current_mode(g));
             if !crate::maps::safe_arg(&mode) || !known_mode(g, &mode) {
-                return Err("That mode isn't installed.".into());
+                return Err(crate::i18n::Msg::new("saved.thatModeIsntInstalled", "That mode isn't installed.").en().into());
             }
             Ok(g.data.join(format!("mode_{mode}.cfg")))
         }
-        _ => Err("That setting isn't saved.".into()),
+        _ => Err(crate::i18n::Msg::new("saved.thatSettingIsntSaved", "That setting isn't saved.").en().into()),
     }
 }
 
 async fn api_saved_set(State(st): State<Shared>, headers: HeaderMap, Json(req): Json<SetReq>) -> Reply {
     change(st, headers, move |g| {
         let file = place(g, &req)?;
-        set_cfg_values(&file, &[(req.cvar.to_lowercase(), req.value)]).map_err(|e| format!("Couldn't save the setting ({e})."))
+        set_cfg_values(&file, &[(req.cvar.to_lowercase(), req.value)]).map_err(|e| crate::i18n::Msg::new("crashes.couldntSaveSettingWhy", "Couldn't save the setting ({{reason}}).").arg("reason", &e).en())
     })
     .await
 }
@@ -302,7 +302,7 @@ struct BotsReq {
 }
 
 async fn api_saved_bots(State(st): State<Shared>, headers: HeaderMap, Json(req): Json<BotsReq>) -> Reply {
-    change(st, headers, move |g| save_bots(&g.dir, req.bots).map_err(|e| format!("Couldn't save the bot count ({e}).")))
+    change(st, headers, move |g| save_bots(&g.dir, req.bots).map_err(|e| crate::i18n::Msg::new("saved.couldntSaveTheBotCount", "Couldn't save the bot count ({{reason}}).").arg("reason", &e).en()))
         .await
 }
 
@@ -330,13 +330,13 @@ async fn api_saved_addon(State(st): State<Shared>, headers: HeaderMap, Json(req)
             crate::sys::write_latin1_atomic(&g.dir.join("addons/amxmodx/configs/plugins-gmaddons.ini"), &plugins).map_err(|e| e.to_string())?;
             return Ok(());
         }
-        let (Some(cvar), Some(value)) = (req.cvar, req.value) else { return Err("Nothing to change.".into()) };
+        let (Some(cvar), Some(value)) = (req.cvar, req.value) else { return Err(crate::i18n::Msg::new("saved.nothingToChange", "Nothing to change.").en().into()) };
         let id = addon_rows(g).into_iter().map(|w| w[0].clone()).find(|i| i.eq_ignore_ascii_case(&req.id)).ok_or("That add-on isn't installed.")?;
         let set = addon_sets(g, &id).into_iter().find(|s| s[0].eq_ignore_ascii_case(&cvar)).ok_or("That isn't one of its settings.")?;
         if !set[2].split_whitespace().any(|v| v == value) || !crate::maps::safe_arg(&value) {
             return Err(format!("{value} isn't a choice for {}.", set[1]));
         }
-        set_cfg_values(&g.data.join(format!("addon_{id}.cfg")), &[(set[0].clone(), value)]).map_err(|e| format!("Couldn't save the setting ({e})."))
+        set_cfg_values(&g.data.join(format!("addon_{id}.cfg")), &[(set[0].clone(), value)]).map_err(|e| crate::i18n::Msg::new("crashes.couldntSaveSettingWhy", "Couldn't save the setting ({{reason}}).").arg("reason", &e).en())
     })
     .await
 }
@@ -369,20 +369,20 @@ async fn api_saved_reset(State(st): State<Shared>, headers: HeaderMap, Json(req)
                 return Ok(());
             }
             crate::safety::before("Settings", "Reset the shared bot and fun settings", &path);
-            crate::sys::write_latin1_atomic(&path, &without_shared(&read(&path))).map_err(|e| format!("Couldn't reset them ({e})."))
+            crate::sys::write_latin1_atomic(&path, &without_shared(&read(&path))).map_err(|e| crate::i18n::Msg::new("saved.couldntResetWhy", "Couldn't reset them ({{reason}}).").arg("reason", &e).en())
         }
         "mode" => {
             let mode = req.mode.unwrap_or_else(|| current_mode(g));
             if !crate::maps::safe_arg(&mode) || !known_mode(g, &mode) {
-                return Err("That mode isn't installed.".into());
+                return Err(crate::i18n::Msg::new("saved.thatModeIsntInstalled", "That mode isn't installed.").en().into());
             }
             crate::safety::before("Settings", &format!("Reset the {mode} mode's settings"), &g.data.join(format!("mode_{mode}.cfg")));
             match std::fs::remove_file(g.data.join(format!("mode_{mode}.cfg"))) {
-                Err(e) if e.kind() != std::io::ErrorKind::NotFound => Err(format!("Couldn't reset them ({e}).")),
+                Err(e) if e.kind() != std::io::ErrorKind::NotFound => Err(crate::i18n::Msg::new("saved.couldntResetWhy", "Couldn't reset them ({{reason}}).").arg("reason", &e).en()),
                 _ => Ok(()),
             }
         }
-        _ => Err("Nothing to reset.".into()),
+        _ => Err(crate::i18n::Msg::new("saved.nothingToReset", "Nothing to reset.").en().into()),
     })
     .await
 }

@@ -23,8 +23,8 @@ use std::time::Duration;
 /// the entry with the same id, in its place).
 pub fn load_catalog(res: &Path) -> Result<Vec<Value>, String> {
     let main = res.join("catalog").join("components.json");
-    let text = std::fs::read_to_string(&main).map_err(|e| format!("Loner-Strike's catalog is missing ({e})."))?;
-    let v: Value = serde_json::from_str(&text).map_err(|e| format!("Loner-Strike's catalog is damaged ({e})."))?;
+    let text = std::fs::read_to_string(&main).map_err(|e| crate::i18n::Msg::new("setup.components.lonerStrikesCatalogIsMissing", "Loner-Strike's catalog is missing ({{reason}}).").arg("reason", &e).en())?;
+    let v: Value = serde_json::from_str(&text).map_err(|e| crate::i18n::Msg::new("setup.components.lonerStrikesCatalogIsDamaged", "Loner-Strike's catalog is damaged ({{reason}}).").arg("reason", &e).en())?;
     let mut comps: Vec<Value> = v["components"].as_array().cloned().unwrap_or_default();
     let parts = res.join("catalog").join("parts");
     let mut names: Vec<String> = std::fs::read_dir(&parts)
@@ -32,8 +32,8 @@ pub fn load_catalog(res: &Path) -> Result<Vec<Value>, String> {
         .unwrap_or_default();
     names.sort();
     for name in names {
-        let t = std::fs::read_to_string(parts.join(&name)).map_err(|e| format!("Couldn't read the catalog ({name}: {e})."))?;
-        let part: Value = serde_json::from_str(&t).map_err(|e| format!("Loner-Strike's catalog is damaged ({name}: {e})."))?;
+        let t = std::fs::read_to_string(parts.join(&name)).map_err(|e| crate::i18n::Msg::new("setup.components.couldntReadTheCatalog", "Couldn't read the catalog ({{name}}: {{reason}}).").arg("name", &name).arg("reason", &e).en())?;
+        let part: Value = serde_json::from_str(&t).map_err(|e| crate::i18n::Msg::new("setup.components.lonerStrikesCatalogDamaged", "Loner-Strike's catalog is damaged ({{name}}: {{reason}}).").arg("name", &name).arg("reason", &e).en())?;
         match comps.iter().position(|c| c["id"] == part["id"]) {
             Some(i) => comps[i] = part,
             None => comps.push(part),
@@ -68,7 +68,7 @@ pub fn games_of(c: &Value) -> Vec<String> {
 fn copy_vendor(rec: &mut Record, ctx: &Ctx, vendor: &str) -> Result<(), String> {
     let root = inside(ctx.res, vendor).ok_or("The catalog names a folder outside Loner-Strike's files.")?;
     if !root.is_dir() {
-        return Err(format!("Loner-Strike's files are incomplete ({vendor} is missing). Reinstalling the app should fix it."));
+        return Err(crate::i18n::Msg::new("setup.components.lonerStrikesFilesAreIncomplete", "Loner-Strike's files are incomplete ({{vendor}} is missing). Reinstalling the app should fix it.").arg("vendor", &vendor).en());
     }
     for (full, rel) in tree(&root) {
         rec.copy(&full, &rel)?;

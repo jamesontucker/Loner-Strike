@@ -1,0 +1,19 @@
+{
+  "anglesWatched": "Angles watched",
+  "sees": "Sees",
+  "corners": "Corners",
+  "areas_one": "{{count}} area",
+  "areas_other": "{{count}} areas",
+  "hp": "{{name}} · {{hp}} hp",
+  "likeGameLightColors": "Like the game: the light, colors, sky, water and see-through parts as Counter-Strike draws them, with your game's own brightness and gamma settings. Bright: the same, lifted, for looking into dark corners.",
+  "look": "Look",
+  "openAround": "Open around",
+  "reading": "Reading {{map}}…",
+  "preparedNewerLonerStrike": "This was prepared by a newer Loner-Strike. Update the app to view it.",
+  "unitsAverage": "{{round}} units on average",
+  "damagedMap": "This map's 3D data couldn't be read. The map file may be damaged.",
+  "navArea": "Nav area {{id}}",
+  "navAreaPlace": "Nav area {{id}} · {{place}}",
+  "lookGame": "Like the game",
+  "lookBright": "Bright"
+}

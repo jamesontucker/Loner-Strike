@@ -127,18 +127,22 @@ pub fn hidden_issue(scan: &Scan, h: &Hidden) -> Option<Issue> {
     let (i, f) = *h.faces.first()?;
     let b = &scan.brushes[i];
     let n = h.faces.len();
-    let saving = if h.kept > 0 {
-        format!(" Making them NULL saves about {} KB of lighting and {} face{} the compiler would keep.", (h.lightmap_bytes + 1023) / 1024, h.kept, if h.kept == 1 { "" } else { "s" })
-    } else {
-        " The compiler drops these itself, so NULL only tidies the map.".to_string()
+    use crate::i18n::Msg;
+    // whole sentences for each case: with or without faces against the void, and what NULL saves
+    let msg = match (h.against_void > 0, h.kept) {
+        (false, 0) => Msg::plural("editor.checks.surfaces.hiddenTidy", "{{count}} face nobody can see isn't NULL. The compiler drops it itself, so NULL only tidies the map.", "{{count}} faces nobody can see aren't NULL. The compiler drops these itself, so NULL only tidies the map."),
+        (false, 1) => Msg::plural("editor.checks.surfaces.hiddenSavesOne", "{{count}} face nobody can see isn't NULL. Making it NULL saves about {{kb}} KB of lighting and 1 face the compiler would keep.", "{{count}} faces nobody can see aren't NULL. Making them NULL saves about {{kb}} KB of lighting and 1 face the compiler would keep."),
+        (false, _) => Msg::plural("editor.checks.surfaces.hiddenSaves", "{{count}} face nobody can see isn't NULL. Making it NULL saves about {{kb}} KB of lighting and {{kept}} faces the compiler would keep.", "{{count}} faces nobody can see aren't NULL. Making them NULL saves about {{kb}} KB of lighting and {{kept}} faces the compiler would keep."),
+        (true, 0) => Msg::plural("editor.checks.surfaces.hiddenVoidTidy", "{{count}} face nobody can see (facing the void outside the map: {{void}}) isn't NULL. The compiler drops it itself, so NULL only tidies the map.", "{{count}} faces nobody can see (facing the void outside the map: {{void}}) aren't NULL. The compiler drops these itself, so NULL only tidies the map."),
+        (true, 1) => Msg::plural("editor.checks.surfaces.hiddenVoidSavesOne", "{{count}} face nobody can see (facing the void outside the map: {{void}}) isn't NULL. Making it NULL saves about {{kb}} KB of lighting and 1 face the compiler would keep.", "{{count}} faces nobody can see (facing the void outside the map: {{void}}) aren't NULL. Making them NULL saves about {{kb}} KB of lighting and 1 face the compiler would keep."),
+        (true, _) => Msg::plural("editor.checks.surfaces.hiddenVoidSaves", "{{count}} face nobody can see (facing the void outside the map: {{void}}) isn't NULL. Making it NULL saves about {{kb}} KB of lighting and {{kept}} faces the compiler would keep.", "{{count}} faces nobody can see (facing the void outside the map: {{void}}) aren't NULL. Making them NULL saves about {{kb}} KB of lighting and {{kept}} faces the compiler would keep."),
     };
-    let void = if h.against_void > 0 { format!(" ({} face the void outside the map)", h.against_void) } else { String::new() };
     Some(Issue {
         brush: Some(b.id.0),
         face: Some(f),
         at: Some(at(polygon_center(&b.polys[f]))),
         hint: Some("NULL isn't drawn or lit, so faces against walls, floors or the void cost nothing.".into()),
-        ..issue(Level::Info, "hidden-faces", format!("{n} face{} nobody can see{void} aren't NULL.{saving}", if n == 1 { "" } else { "s" }))
+        ..issue(Level::Info, "hidden-faces", msg.count(n).arg("void", h.against_void).arg("kb", (h.lightmap_bytes + 1023) / 1024).arg("kept", h.kept).en())
     })
 }
 

@@ -1,6 +1,8 @@
 // Community creations' server side (tools/community.rs). Files live on GameBanana; the
 // Loner-Strike index adds modes, bot readiness, bot simulation results and trust.
 
+import { fmtDate, fmtList, fmtNumber, hasText, tr, type Vars } from "../../../i18n";
+const tx = (k: string, v?: Vars) => tr(k, v, "community");
 import { get, post, tryGet } from "../common/api";
 
 export type Kind = "map" | "mode" | "prefab" | "spray" | "texture" | "creature" | "other";
@@ -12,11 +14,31 @@ export type Trust = {
   allowed: boolean;
   confirm: string | null;
   note: string;
-  /** what a mode does beyond its own game, in plain words ("Runs server commands"): a badge each */
+  /** which case of the trust rules (pulled, content, notListed, settingsOnly, settingsRisky,
+   *  plugins): label and note are shown by it in the app's language (trustLabel, trustNote) */
+  id?: string;
+  /** what a mode does beyond its own game, in English ("Runs server commands"); shown by
+   *  riskCodes in the app's language (riskName) */
   risks?: string[];
   /** the same as codes: sent back with the yes, so the install is bound to what was shown */
   riskCodes?: string[];
 };
+
+// what a mode does beyond its own game (community.rs RISKS), by code: community:risk.*
+const riskKey = (code: string) => code.replace(/_(\w)/g, (_, c: string) => c.toUpperCase());
+/** A risk badge in the app's language ("Runs server commands"); the English when the code is new. */
+export const riskName = (code: string, en = code) => (hasText(`community:risk.${riskKey(code)}`) ? tr(`community:risk.${riskKey(code)}`) : en);
+/** The question before installing a mode that does these (the app's own words are English). */
+export function riskQuestion(codes: string[], differs: boolean): string {
+  const known = codes.filter((c) => hasText(`community:risk.inline.${riskKey(c)}`));
+  const list = fmtList(known.map((c) => tr(`community:risk.inline.${riskKey(c)}`)));
+  return tr(differs ? "community:risk.questionDiffers" : "community:risk.question", { list });
+}
+/** A trust case's label and note in the app's language (the backend's English for a case it doesn't know). */
+export const trustLabel = (t: Trust) => (t.id && hasText(`community:trust.${t.id}.label`) ? tr(`community:trust.${t.id}.label`) : t.label);
+export const trustNote = (t: Trust) => (t.id && hasText(`community:trust.${t.id}.note`) ? tr(`community:trust.${t.id}.note`) : t.note);
+/** The question a trust asks before installing, in the app's language. */
+export const trustConfirm = (t: Trust) => (t.confirm && t.riskCodes?.length ? riskQuestion(t.riskCodes, false) : t.confirm);
 
 export type Badge = "featured" | "bots" | "nav" | "checked" | "data";
 
@@ -172,14 +194,14 @@ export const register = (url: string, file: string) =>
   post<{ ok: boolean; state: MineState; error?: string | null; item: Item; copy: string; studio?: boolean }>(`${base}/register`, { url, file });
 
 export type ReportReason = "broken" | "malware" | "stolen" | "offensive" | "not-loner-strike" | "other";
-export const REPORT_REASONS: { id: ReportReason; label: string }[] = [
-  { id: "broken", label: "It doesn't work (crashes, missing files, broken)" },
-  { id: "malware", label: "It looks harmful (malware, something that runs code)" },
-  { id: "stolen", label: "It's someone else's work" },
-  { id: "offensive", label: "It's offensive or inappropriate" },
-  { id: "not-loner-strike", label: "It isn't a Loner-Strike creation" },
-  { id: "other", label: "Something else" },
-];
+export const REPORT_REASONS = (): { id: ReportReason; label: string }[] => ([
+  { id: "broken", label: tx("doesntWorkCrashesMissing") },
+  { id: "malware", label: tx("looksHarmfulMalwareSomething") },
+  { id: "stolen", label: tx("someoneElsesWork") },
+  { id: "offensive", label: tx("offensiveInappropriate") },
+  { id: "not-loner-strike", label: tx("isntLonerStrikeCreation") },
+  { id: "other", label: tx("somethingElse") },
+]);
 export const NOTE_MAX = 500;
 /** Sends a report to the Loner-Strike moderators: the page, a reason and an optional note, nothing about you. */
 export const report = (model: Model, id: number, reason: ReportReason, note: string) => post<{ ok: boolean }>(`${base}/report`, { model, id, reason, note });
@@ -248,25 +270,25 @@ export const setServerContent = (id: string, picks: { maps: string[]; modes: str
     modesNote?: string | null;
   }>(`${base}/server/${encodeURIComponent(id)}`, picks);
 
-export const KIND_LABEL: Record<Kind, string> = { map: "Map", mode: "Game mode", prefab: "Prefab", spray: "Spray", texture: "Textures", creature: "Creature", other: "Other" };
+export const KIND_LABEL = (): Record<Kind, string> => ({ map: tx("map"), mode: tx("gameModeAlt"), prefab: tx("prefab"), spray: tx("spray"), texture: tx("textures"), creature: tx("creature"), other: tx("other") });
 /** CP-kind: an installed shared creature as your own type (credited); `to` "" picks a free name. */
 export const remixCreature = (name: string, to = "") => post<{ ok?: boolean; name?: string; message?: string; error?: string }>("/api/tools/community/remix-creature", { name, to });
 
-export const BADGE_LABEL: Record<Badge, { label: string; help: string }> = {
-  featured: { label: "Featured", help: "Picked by the Loner-Strike team." },
-  bots: { label: "Works with bots", help: "Ships with a bot nav and finished map knowledge: bots play it well from the first round." },
-  nav: { label: "Bot nav", help: "Ships with a bot nav. The bots' map knowledge fills in as you play." },
-  checked: { label: "Checked with bots", help: "A Loner-Strike map simulation found no real problems (bots didn't fall, get stuck or hit errors)." },
-  data: { label: "Settings only", help: "A Game Mode Studio mode: settings, rules and graphs only, nothing that runs code." },
-};
+export const BADGE_LABEL = (): Record<Badge, { label: string; help: string }> => ({
+  featured: { label: tx("featured"), help: tx("pickedLonerStrikeTeam") },
+  bots: { label: tx("worksBots"), help: tx("shipsBotNavFinished") },
+  nav: { label: tx("botNav"), help: tx("shipsBotNavBots") },
+  checked: { label: tx("checkedBots"), help: tx("lonerStrikeMapSimulation") },
+  data: { label: tx("settings"), help: tx("gameModeStudioMode") },
+});
 
-export const sizeText = (b: number) => (b >= 1 << 20 ? `${(b / (1 << 20)).toFixed(1)} MB` : `${Math.max(1, Math.round(b / 1024))} KB`);
+export const sizeText = (b: number) => (b >= 1 << 20 ? tx("mb", { n: fmtNumber(b / (1 << 20), { minimumFractionDigits: 1, maximumFractionDigits: 1 }) }) : tx("kb", { n: Math.max(1, Math.round(b / 1024)) }));
 
 export const ago = (ts: number) => {
   if (!ts) return "";
   const d = Math.max(0, Date.now() / 1000 - ts);
-  if (d < 3600) return "just now";
-  if (d < 86400) return `${Math.round(d / 3600)} h ago`;
-  if (d < 86400 * 60) return Math.round(d / 86400) === 1 ? "yesterday" : `${Math.round(d / 86400)} days ago`;
-  return new Date(ts * 1000).toLocaleDateString();
+  if (d < 3600) return tx("justNow");
+  if (d < 86400) return tx("hAgo", { count: Math.round(d / 3600) });
+  if (d < 86400 * 60) return Math.round(d / 86400) === 1 ? tx("yesterday") : tx("daysAgo", { count: Math.round(d / 86400) });
+  return fmtDate(ts * 1000);
 };

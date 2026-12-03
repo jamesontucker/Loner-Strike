@@ -1,3 +1,4 @@
+import { tr } from "../i18n";
 import { targetKey, useActions } from "../api";
 import { useNav } from "../store";
 import type { Online } from "../types";
@@ -11,7 +12,7 @@ const ON_SOUNDS = ["quakesounds", "roundmusic"];
 /** Add-ons: switched in the game live, or with no game for the next one. */
 export function Addons({ data, refresh }: { data: Online | null; refresh: () => void }) {
   if (data) return <AddonsPage data={data} refresh={refresh} />;
-  return <WithSaved title="Add-ons">{(d, saved) => <AddonsPage data={d} refresh={refresh} saved={saved} />}</WithSaved>;
+  return <WithSaved title={tr("misc:addons.title")}>{(d, saved) => <AddonsPage data={d} refresh={refresh} saved={saved} />}</WithSaved>;
 }
 
 function AddonsPage({ data, refresh, saved }: { data: Online; refresh: () => void; saved?: Saved }) {
@@ -33,17 +34,17 @@ function AddonsPage({ data, refresh, saved }: { data: Online; refresh: () => voi
   return (
     <div className="stack">
       <div>
-        <SectionHead docs="mods-and-sounds" title="Add-ons" note={saved ? `Add-ons work in every mode. ${SAVED_NOTE}` : "Add-ons work in every mode. Turning one on or off needs a map restart."} />
+        <SectionHead docs="mods-and-sounds" title={tr("misc:addons.title")} note={saved ? `${tr("misc:addons.everyMode")} ${SAVED_NOTE}` : tr("misc:addons.note")} />
         {needsRestart && (
-          <Banner action={<BusyButton className="btn primary" busy={busy("restartmap")} label="Restart map" busyLabel="Restarting…" onClick={() => once(key("restartmap"), () => run("gm_restartmap"), "Restarting the map…")} />}>
-            Restart the map to apply your add-on changes.
+          <Banner action={<BusyButton className="btn primary" busy={busy("restartmap")} label={tr("misc:addons.restartMap")} busyLabel={tr("misc:addons.restarting")} onClick={() => once(key("restartmap"), () => run("gm_restartmap"), tr("misc:addons.restartingMap"))} />}>
+            {tr("misc:addons.restartToApply")}
           </Banner>
         )}
       </div>
       {!data.addons.length && (
         <div className="panel">
-          <p className="muted">No add-ons installed. Get them from Mods.</p>
-          <div className="row"><button className="btn primary" onClick={() => go("mods")}>Open Mods</button></div>
+          <p className="muted">{tr("misc:addons.none")}</p>
+          <div className="row"><button className="btn primary" onClick={() => go("mods")}>{tr("misc:addons.openMods")}</button></div>
         </div>
       )}
       <div className="addons">
@@ -55,18 +56,18 @@ function AddonsPage({ data, refresh, saved }: { data: Online; refresh: () => voi
             <div className="addon" key={a.id}>
               <div className="addon-head">
                 <div>
-                  <h3>{a.name} <SourceBadge s={{ kind: "builtin", label: "Built-in", title: "Comes with Loner-Strike" }} /></h3>
+                  <h3>{a.name} <SourceBadge s={{ kind: "builtin", label: tr("misc:addons.builtIn"), title: tr("misc:addons.builtInTitle") }} /></h3>
                   <p>
                     {a.desc}
-                    {a.on !== a.loaded && <span className="muted"> · applies after a map restart</span>}
+                    {a.on !== a.loaded && <span className="muted"> · {tr("misc:addons.afterRestart")}</span>}
                     {/* (said with the description, so the button sits where the other cards' switches do) */}
-                    {onSounds && <span className="muted"> · {a.on ? "On" : "Off"}. Turn it on or off in Sounds.</span>}
+                    {onSounds && <span className="muted"> · {a.on ? tr("misc:addons.onInSounds") : tr("misc:addons.offInSounds")}</span>}
                   </p>
                 </div>
                 {onSounds ? (
-                  <button className="btn" onClick={() => go("sounds")}>Open Sounds</button>
+                  <button className="btn" onClick={() => go("sounds")}>{tr("misc:addons.openSounds")}</button>
                 ) : (
-                  <Switch on={on} label={a.name} disabled={busy(`addon:${a.id}`)} onChange={(v) => send(`addon:${a.id}`, v ? "1" : "0", "gm_addon", [a.id, v ? "1" : "0"], `Turning ${a.name} ${v ? "on" : "off"}…`)} />
+                  <Switch on={on} label={a.name} disabled={busy(`addon:${a.id}`)} onChange={(v) => send(`addon:${a.id}`, v ? "1" : "0", "gm_addon", [a.id, v ? "1" : "0"], tr(v ? "misc:addons.turningOn" : "misc:addons.turningOff", { name: a.name }))} />
                 )}
               </div>
               {sets.length > 0 && (
@@ -80,7 +81,7 @@ function AddonsPage({ data, refresh, saved }: { data: Online; refresh: () => voi
                         labels={s.labels}
                         current={pending.value(`set:${a.id}:${s.cvar}`, s.value)}
                         disabled={busy(`set:${a.id}:${s.cvar}`)}
-                        onPick={(v) => send(`set:${a.id}:${s.cvar}`, v, "gm_addonset", [a.id, s.cvar, v], `Changing ${s.name}…`)}
+                        onPick={(v) => send(`set:${a.id}:${s.cvar}`, v, "gm_addonset", [a.id, s.cvar, v], tr("misc:addons.changingName", { name: s.name }))}
                       />
                     </div>
                   ))}

@@ -1,0 +1,141 @@
+{
+  "post": {
+    "couldntReachTheApp": "Neizdevās sasniegt lietotni."
+  },
+  "webStatus": {
+    "theServiceMovedToPort": "Serviss pārcēlās uz portu {{port}}. Cloudflare panelī novirzi hostname uz http://localhost:{{port}}.",
+    "theServiceIsUpdated": "Serviss ir atjaunināts",
+    "theServiceIsSetUp": "Serviss ir uzstādīts. HTTPS sertifikāta iegūšana var aizņemt minūti.",
+    "theServiceIsSetUp2": "Serviss ir uzstādīts",
+    "updatingTheServiceOn": "Atjaunina servisu mašīnā {{name}}…",
+    "settingUpTheServiceOn": "Uzstāda servisu mašīnā {{name}}…",
+    "turnOffTheServiceFast": "Izslēgt servisu? Pārstās darboties arī ātrās lejupielādes, Discord ziņas un palīgu kopīgā vadība.",
+    "turnItOff": "Izslēgt",
+    "theServiceIsOffYour": "Serviss ir izslēgts. Tavas pārējās izmaiņas vēl nav saglabātas.",
+    "theServiceIsOff": "Serviss ir izslēgts",
+    "turningOffTheServiceOn": "Izslēdz servisu mašīnā {{name}}…",
+    "settingUp": "Uzstāda",
+    "turningOff": "Izslēdz",
+    "notAnswering": "Neatbild",
+    "aSmallServiceOnThe": "Neliels serviss serverī. Pats par sevi tas paziņo Discord kanālā, kas spēlē. Ar adresi tavā domēnā tas arī dod spēlētājiem ātrās lejupielādes, ļauj palīgiem izmantot kopīgo vadību, kamēr tavs dators ir izslēgts, un nodod tavai mājaslapai servera nosaukumu, karti un spēlētājus.",
+    "cantReachTheAppShowing": "Nevar sasniegt lietotni. Rāda to, ko tā ziņoja pēdējo reizi.",
+    "service": "Serviss",
+    "itsOffFillInThe": "Tas ir izslēgts. Aizpildi iestatījumus un spied „Instalēt”.",
+    "runningOnTheServerIt": "Darbojas serverī. Tas sūta Discord ziņas. Pievieno adresi ātrajām lejupielādēm, palīgu kopīgajai vadībai un tavai mājaslapai.",
+    "game": "Spēle",
+    "thePageWorksTheGame": "Lapa darbojas. Spēles serveris tai pašlaik neatbild, tāpēc tava mājaslapa to rāda kā bezsaistē.",
+    "statusPageAddress": "Statusa lapas adrese",
+    "visitCounterAddress": "Apmeklējumu skaitītāja adrese",
+    "fastDownloads": "Ātrās lejupielādes",
+    "pasteTheStatusPageAddress": "Ielīmē statusa lapas adresi tur, kur tava mājaslapa to prasa.",
+    "checkedFromThisComputerEvery": "Pārbauda no šī datora ik pēc 15 sekundēm.",
+    "turnOff": "Izslēgt",
+    "settings": "Iestatījumi",
+    "discord": "Discord",
+    "keepsAMessageInA": "Uztur kanālā ziņu par to, kas spēlē, un publicē, kad cilvēki atnāk spēlēt, ne biežāk kā reizi stundā. Darbojas bez adreses. {{hookHowto}}",
+    "setAPublicAddressFor": "Vispirms iestati serverim publisko adresi cilnē „<TabLink>Kas var pievienoties</TabLink>”, lai ziņās varētu pateikt, kā pievienoties.",
+    "liveStatusMessage": "Reāllaika statusa ziņa",
+    "theChannelForTheLive": "kanāls reāllaika ziņai",
+    "whenPeopleComeOn": "Kad cilvēki atnāk",
+    "theChannelPeopleChatIn": "kanāls, kurā cilvēki čato",
+    "address": "Adrese",
+    "aNameOnADomain": "Nosaukums uz tava domēna, atsevišķs no tā, kuram pieslēdzas spēlētāji. Atstāj tukšu, ja gribi tikai Discord ziņas.",
+    "neededForFastDownloadsShared": "Vajadzīga ātrajām lejupielādēm, palīgu kopīgajai vadībai un tavai mājaslapai. Discord tā nav vajadzīga.",
+    "howItsReached": "Kā to sasniedz",
+    "itsOwnHttpsCaddy": "Savs HTTPS (Caddy)",
+    "cloudflareTunnel": "Cloudflare Tunnel",
+    "cloudflareCarriesTheAddressTo": "Cloudflare caur tuneli nogādā adresi līdz serverim, tāpēc porti netiek atvērti.",
+    "theServerAnswersOnIts": "Serveris atbild pats, ar bezmaksas HTTPS sertifikātu. Atver TCP portus 80 un 443.",
+    "theAppOpensTcp80": "Lietotne mašīnā atver TCP 80 un 443. Ja tavam pakalpojumu sniedzējam ir savs ugunsmūris (piemēram, Hetzner Cloud Firewall), atļauj TCP 80 un 443 arī tur. Caddy pats iegūst sertifikātu, tiklīdz nosaukums norāda uz serveri.",
+    "usingTheCloudflareTunnelAlready": "Izmanto Cloudflare Tunnel, kas jau ir šajā mašīnā.",
+    "inCloudflareTheTunnelsPublic": "Cloudflare panelī tuneļa public hostname {{domain}} jānorāda uz <code>{{service}}</code>.",
+    "theresACloudflareTunnelOn": "Šajā mašīnā ir Cloudflare Tunnel, bet tas nedarbojas. Palaid to atkal caur SSH ar sudo systemctl start cloudflared vai ielīmē žetonu zemāk, lai izveidotu jaunu.",
+    "inCloudflareOpenZeroTrust": "Cloudflare panelī atver Zero Trust, tad Networks, tad Tunnels un izveido tuneli ar tipu Cloudflared.",
+    "addAPublicHostnameWith": "Pievieno public hostname: {{domain}} ar servisu <code>{{service}}</code>.",
+    "onTheInstallConnectorPage": "Lapā Install connector nokopē žetonu (garo tekstu pēc cloudflared service install) un ielīmē to šeit.",
+    "tunnelToken": "Tuneļa žetons",
+    "keptOnThisComputerAnd": "Glabājas šajā datorā un serverī, nolasāms tikai to administratoriem. Pēc saglabāšanas tas vairs netiek rādīts.",
+    "saved": "Saglabāts",
+    "pasteTheToken": "Ielīmē žetonu",
+    "playersGetMissingMapsSounds": "Spēlētāji dažās sekundēs saņem trūkstošās kartes, skaņas un modeļus no šejienes, nevis lēni no spēles. Iestata servera lejupielādes adresi tavā vietā",
+    "playersGetMissingMapsSounds2": "Spēlētāji dažās sekundēs saņem trūkstošās kartes, skaņas un modeļus, nevis lēni no spēles. Vispirms ieraksti adresi augstāk",
+    "sitesThatMayShowIt": "Vietnes, kas to drīkst rādīt (nav obligāti)",
+    "yourSitesAddressBrowsersOnly": "Tavas mājaslapas adrese. Pārlūki ļauj tikai šīm vietnēm nolasīt servera reāllaika statusu. Pa vienai rindā.",
+    "enterAnAddressAboveFirst": "Vispirms ieraksti adresi augstāk",
+    "sitesThatMayShowIt2": "Vietnes, kas to drīkst rādīt",
+    "onlyForShowingTheServers": "Tikai servera nosaukuma, kartes un spēlētāju rādīšanai tavā mājaslapā. Atstāj tukšu, ja tādas nav.",
+    "visitCounterCountsEachVisit": "Apmeklējumu skaitītājs<span>Skaita katru tavas mājaslapas apmeklējumu. Neglabā adreses un neiestata sīkdatnes. Vajag vietni augstāk</span>",
+    "visitCounter": "Apmeklējumu skaitītājs",
+    "savedTokensAndLinksShow": "Saglabātie žetoni un saites ir redzami datorā, kurā darbojas Loner-Strike. Šeit tos var aizstāt.",
+    "saveAndUpdate": "Saglabāt un atjaunināt",
+    "install": "Instalēt",
+    "updatingTheService": "Atjaunina servisu…",
+    "settingUpTheService": "Uzstāda servisu…",
+    "unsavedChanges": "Nesaglabātas izmaiņas",
+    "settingUpInstalls": "Pirmajā reizē uzstādīšana var aizņemt minūti vai divas, kamēr tiek instalēts {{name}}.",
+    "playingOn": "{{name}}, spēlē {{players}} no {{max_players}}, karte {{map}}",
+    "playingOnBots_zero": "{{name}}, spēlē {{players}} no {{max_players}}, karte {{map}} (boti: {{count}})",
+    "playingOnBots_one": "{{name}}, spēlē {{players}} no {{max_players}}, karte {{map}} (boti: {{count}})",
+    "playingOnBots_other": "{{name}}, spēlē {{players}} no {{max_players}}, karte {{map}} (boti: {{count}})",
+    "yourAddress": "tava adrese",
+    "running": "Darbojas",
+    "off": "Izslēgts",
+    "turningOffBusy": "Izslēdz…",
+    "settingUpInstallsService": "Pirmajā reizē uzstādīšana var aizņemt minūti vai divas, kamēr tiek instalēts serviss.",
+    "dnsRecordAt": "Pievieno DNS ierakstu (tips A) adresei {{domain}}, kas norāda uz {{ip}}. Ar Cloudflare izmanto pelēko mākoni (DNS only) vai oranžo mākoni ar SSL/TLS režīmu Full.",
+    "dnsRecordAtServer": "Pievieno DNS ierakstu {{domain}}: tips A, norāda uz servera IP adresi. Ar Cloudflare izmanto pelēko mākoni (DNS only) vai oranžo mākoni ar SSL/TLS režīmu Full.",
+    "pasteStatusAndCounter": "Ielīmē statusa lapas adresi tur, kur tava mājaslapa to prasa. Skaitītāja adresi ielīmē tur, kur tā prasa apmeklējumu skaitītāju."
+  },
+  "hookField": {
+    "removedWhenYouSave": "Tiks noņemts, kad saglabāsi",
+    "saved": "Saglabāts",
+    "webhookUrlFor": "Webhook URL – {{what}}",
+    "keep": "Paturēt",
+    "remove": "Noņemt"
+  },
+  "secretInput": {
+    "hide": "Paslēpt",
+    "show": "Rādīt"
+  },
+  "portNote": {
+    "portInUse": "Ports {{usualPort}} šajā mašīnā jau ir aizņemts, tāpēc šis serveris izmanto portu {{port}}. Izmanto <code>http://localhost:{{port}}</code> Cloudflare iestatījumos."
+  },
+  "pagesPreviews": {
+    "addCloudflarePagesPreviews": "Pievienot Cloudflare Pages priekšskatījumus",
+    "pagesProjectName": "Pages projekta nosaukums",
+    "add": "Pievienot",
+    "cancel": "Atcelt"
+  },
+  "health": {
+    "sharedControl": "Kopīga vadība",
+    "fastDownloads": "Ātrās lejupielādes",
+    "discordLiveMessage": "Discord reāllaika ziņa",
+    "discordPosts": "Discord publikācijas",
+    "checkingTheRestFromOutside": "Pārbauda pārējo no ārpuses…",
+    "working": "Darbojas",
+    "notWorking": "Nedarbojas: {{why}}",
+    "checkAgain": "Pārbaudīt vēlreiz",
+    "checking": "Pārbauda…"
+  },
+  "copyRow": {
+    "copied": "Nokopēts",
+    "couldntCopySelectTheText": "Neizdevās nokopēt. Iezīmē tekstu un nokopē to manuāli.",
+    "copy": "Kopēt"
+  },
+  "hookHelp": {
+    "keptOnThisComputerAnd": "Glabājas šajā datorā un serverī, nolasāms tikai to administratoriem. Pēc saglabāšanas netiek rādīts."
+  },
+  "title": {
+    "websiteDownloadsDiscord": "Vietne, lejupielādes un Discord"
+  },
+  "secretShow": {
+    "token": "Rādīt tuneļa žetonu",
+    "live": "Rādīt reāllaika statusa ziņu",
+    "busy": "Rādīt „Kad cilvēki atnāk”"
+  },
+  "secretHide": {
+    "token": "Paslēpt tuneļa žetonu",
+    "live": "Paslēpt reāllaika statusa ziņu",
+    "busy": "Paslēpt „Kad cilvēki atnāk”"
+  }
+}

@@ -18,6 +18,9 @@ import type { ToolProps } from "../registry";
 import { loadCallouts, placeColours, saveCallouts, spoken, suggest, validPlace, type Area, type CalloutNav, type Change } from "./calloutsApi";
 import { TopDown, type Tool } from "./TopDown";
 import "./callouts.css";
+import { serverText, tr, Trans, useLang, type Vars } from "../../../i18n";
+import { ClipText } from "../common/ClipText";
+const tx = (k: string, v?: Vars) => tr(k, v, "callouts");
 
 export default function Callouts({ maps }: ToolProps) {
   const arg = useToolArg();
@@ -35,12 +38,12 @@ export default function Callouts({ maps }: ToolProps) {
         tool="callouts"
         maps={maps}
         onPick={setMap}
-        title="Pick a map to name its places"
-        note={<>Only maps with a bot nav. <Info text={'Bots say these names on the radio ("enemy spotted at Long"), and bot chat and voice commands understand them. Only maps with a bot nav are listed: the map doctor can teach bots the others.'} /></>}
-        action="Name places"
+        title={tx("pickMapNamePlaces")}
+        note={<>{tx("mapsBotNav")} <Info text={tx("botsSayNamesRadio")} /></>}
+        action={tx("namePlaces")}
         filter={(m, f) => !!(f ? f.nav : m.nav)}
-        none="None of your maps has a bot nav yet. The map doctor can teach bots a map; then you can name its places here."
-        badges={(_m, f) => (!f?.nav ? [] : f.nav.places ? [{ text: `${f.nav.places} place${f.nav.places === 1 ? "" : "s"}`, tone: "ok" }] : [{ text: "No places yet", tone: "warn" }])}
+        none={tx("noNavMaps")}
+        badges={(_m, f) => (!f?.nav ? [] : f.nav.places ? [{ text: tx("placeCount", { count: f.nav.places }), tone: "ok" }] : [{ text: tx("noPlacesYet"), tone: "warn" }])}
       />
     );
   return <Editor map={map} onBack={() => setMap(null)} />;
@@ -50,11 +53,11 @@ export default function Callouts({ maps }: ToolProps) {
 type Names = Record<number, string>;
 type Issue = { key: string; tone: "warn" | "bad" | "info"; text: string; areas: number[]; fix?: { label: string; run: () => void } };
 
-const TOOL_HINT: Record<Tool, string> = {
-  pick: "Click to pick · Shift adds · drag a box · double-click picks a place · right-drag moves",
-  paint: "Drag over areas to give them the name · right-drag or Space moves · scroll zooms",
-  erase: "Drag over areas to take their name off · right-drag or Space moves · scroll zooms",
-};
+const TOOL_HINT = (): Record<Tool, string> => ({
+  pick: tx("clickPickShiftAdds"),
+  paint: tx("dragOverAreasGive"),
+  erase: tx("dragOverAreasTake"),
+});
 
 const norm = (n: string) => n.toLowerCase().replace(/[_\s]/g, "");
 
@@ -129,7 +132,7 @@ function Editor({ map, onBack }: { map: string; onBack: () => void }) {
   const setNames = (ids: number[], place: string, what?: string) => {
     const next = { ...edits };
     for (const id of ids) next[id] = place;
-    push(next, what ?? (place ? `name ${ids.length} area${ids.length === 1 ? "" : "s"} ${place}` : `take the name off ${ids.length} area${ids.length === 1 ? "" : "s"}`));
+    push(next, what ?? (place ? tx("nameAreas", { count: ids.length, place }) : tx("takeNameOffAreas", { count: ids.length })));
   };
   const undo = () => at > 0 && setAt(at - 1);
   const redo = () => at < history.length - 1 && setAt(at + 1);
@@ -178,14 +181,14 @@ function Editor({ map, onBack }: { map: string; onBack: () => void }) {
     setSelected(s);
   };
   const rename = async (place: string) => {
-    const to = await askText(`Rename ${place} on every area that has it`, { label: "New name", placeholder: place, max: 31 }, { ok: "Rename" });
+    const to = await askText(tx("renameArea", { place }), { label: tx("newName"), placeholder: place, max: 31 }, { ok: tx("renameAlt") });
     if (to === null || !to || to === place) return;
-    if (!validPlace(to)) return toast("Use letters and numbers (and _), starting with a letter, up to 31.", true);
-    setNames(areas.filter((a) => a.place === place).map((a) => a.id), to, `rename ${place} to ${to}`);
+    if (!validPlace(to)) return toast(tx("useLettersNumbersStarting"), true);
+    setNames(areas.filter((a) => a.place === place).map((a) => a.id), to, tx("historyRename", { from: place, to }));
   };
   const onPaint = (list: number[]) => {
     if (tool === "erase") return setNames(list.map((i) => areas[i].id).filter((id, k) => areas[list[k]].place !== ""), "");
-    if (!nameOk) return toast("Type or pick a name first: that's what the brush paints.", true);
+    if (!nameOk) return toast(tx("typePickNameFirst"), true);
     const ids = list.filter((i) => areas[i].place !== trimmed).map((i) => areas[i].id);
     if (ids.length) setNames(ids, trimmed);
   };
@@ -202,10 +205,10 @@ function Editor({ map, onBack }: { map: string; onBack: () => void }) {
     if (c.length) {
       const next = { ...edits };
       for (const x of c) next[x.id] = x.place;
-      push(next, from === "marks" ? "names from bomb sites and spawns" : from === "usual" ? "the usual callouts" : "names from the other game's nav");
+      push(next, from === "marks" ? tx("historyFromMarks") : from === "usual" ? tx("historyUsual") : tx("historyOtherNav"));
       showAreas(c.map((x) => x.id));
     }
-    toast((r.message || "Done.") + (kept ? ` ${kept} area${kept === 1 ? "" : "s"} you named yourself kept ${kept === 1 ? "its name" : "their names"}.` : ""));
+    toast((serverText(r, "message") || tx("done")) + (kept ? tx("areaNamedYourselfKept", { count: kept }) : ""));
   };
 
   const save = async () => {
@@ -213,17 +216,18 @@ function Editor({ map, onBack }: { map: string; onBack: () => void }) {
     setSaving(true);
     const r = await saveCallouts(map, stamp, changes);
     setSaving(false);
-    if (r.error || !r.ok) return toast(r.error || "Couldn't save the names.", true);
-    toast(r.message || "Saved.");
+    if (r.error || !r.ok) return toast(r.error || tx("couldntSaveNames"), true);
+    toast(r.message || tx("saved"));
     await qc.invalidateQueries({ queryKey: ["tools", "callouts", map] });
   };
 
   const back = async () => {
-    if (changes.length && !(await confirm(`You have ${changes.length} unsaved name change${changes.length === 1 ? "" : "s"}. Leave without saving?`, { ok: "Leave", danger: true }))) return;
+    if (changes.length && !(await confirm(tx("unsavedNameChangeLeave", { count: changes.length }), { ok: tx("leave"), danger: true }))) return;
     onBack();
   };
 
   // ---- checks: two spellings of one place, a place in pieces far apart, one-area places, unnamed areas
+  const lang = useLang((s) => s.lang);
   const issues = useMemo<Issue[]>(() => {
     const out: Issue[] = [];
     const byNorm = new Map<string, string[]>();
@@ -236,27 +240,27 @@ function Editor({ map, onBack }: { map: string; onBack: () => void }) {
       out.push({
         key: `spell-${keep}`,
         tone: "bad",
-        text: `${names.join(" and ")} look like one place spelled ${names.length === 2 ? "two" : "different"} ways`,
+        text: tx(names.length === 2 ? "lookLikeOnePlaceTwo" : "lookLikeOnePlaceMany", { names: names.join(", ") }),
         areas: areas.filter((a) => names.includes(a.place)).map((a) => a.id),
-        fix: { label: `Use ${keep}`, run: () => setNames(areas.filter((a) => others.includes(a.place)).map((a) => a.id), keep, `use ${keep} for ${others.join(", ")}`) },
+        fix: { label: tx("use", { keep }), run: () => setNames(areas.filter((a) => others.includes(a.place)).map((a) => a.id), keep, tx("historyUse", { keep, others: others.join(", ") })) },
       });
     }
     for (const [p, n] of counts) {
       const mine = areas.filter((a) => a.place === p);
       const parts = pieces(mine);
-      if (parts.length > 1) out.push({ key: `split-${p}`, tone: "warn", text: `${p} is in ${parts.length} spots far apart`, areas: mine.map((a) => a.id) });
-      else if (n === 1 && mine[0] && (mine[0].x1 - mine[0].x0) * (mine[0].y1 - mine[0].y0) < 128 * 128) out.push({ key: `one-${p}`, tone: "info", text: `${p} names only one small area`, areas: mine.map((a) => a.id) });
+      if (parts.length > 1) out.push({ key: `split-${p}`, tone: "warn", text: tx("spotsFarApart", { p, count: parts.length }), areas: mine.map((a) => a.id) });
+      else if (n === 1 && mine[0] && (mine[0].x1 - mine[0].x0) * (mine[0].y1 - mine[0].y0) < 128 * 128) out.push({ key: `one-${p}`, tone: "info", text: tx("namesOneSmallArea", { p }), areas: mine.map((a) => a.id) });
     }
-    if (unnamed && counts.length) out.push({ key: "unnamed", tone: "info", text: `${unnamed} area${unnamed === 1 ? "" : "s"} without a name`, areas: areas.filter((a) => !a.place).map((a) => a.id) });
+    if (unnamed && counts.length) out.push({ key: "unnamed", tone: "info", text: tx("areaWithoutName", { unnamed, count: unnamed }), areas: areas.filter((a) => !a.place).map((a) => a.id) });
     return out;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [areas, counts, unnamed]);
+  }, [areas, counts, unnamed, lang]);
 
   const title = (
     <>
       <span className="map-title">{map}</span>
       {nav?.file && <span className="muted small-note">{nav.file}</span>}
-      <button className="btn small" onClick={back}>Other map</button>
+      <button className="btn small" onClick={back}>{tx("otherMap")}</button>
     </>
   );
 
@@ -264,14 +268,14 @@ function Editor({ map, onBack }: { map: string; onBack: () => void }) {
     return (
       <div className="tools-page">
         <div className="tools-bar">{title}</div>
-        <div className="tools-stage co-empty"><Loading text={`Reading ${map}'s nav…`} /></div>
+        <div className="tools-stage co-empty"><Loading text={tx("readingSNav", { map })} /></div>
       </div>
     );
   if (q.isError || !nav)
     return (
       <div className="tools-page">
         <div className="tools-bar">{title}</div>
-        <LoadError title={`Couldn't open ${map}'s nav`} text={(q.error as Error)?.message || "Couldn't load the nav."} onRetry={() => q.refetch()} />
+        <LoadError title={tx("couldntOpenSNav", { map })} text={(q.error as Error)?.message || tx("couldntLoadNav")} onRetry={() => q.refetch()} />
       </div>
     );
 
@@ -285,12 +289,12 @@ function Editor({ map, onBack }: { map: string; onBack: () => void }) {
       <div className="tools-bar">
         {title}
         <span className="push" />
-        <Segmented label="What dragging does" values="pick paint erase" labels="Pick|Paint|Erase" current={tool} onPick={(v) => setTool(v as Tool)} />
-        <button className="btn" onClick={undo} disabled={at === 0} title={at ? `Undo ${history[at].what} (Mod+Z)` : "Nothing to undo"}>Undo</button>
-        <button className="btn" onClick={redo} disabled={at >= history.length - 1} title={at < history.length - 1 ? `Redo ${history[at + 1].what}` : "Nothing to redo"}>Redo</button>
+        <Segmented label={tx("dragging")} values="pick paint erase" labels={[tx("toolPick"), tx("toolPaint"), tx("toolErase")].join("|")} current={tool} onPick={(v) => setTool(v as Tool)} />
+        <button className="btn" onClick={undo} disabled={at === 0} title={at ? tx("undoModZ", { what: history[at].what }) : tx("nothingUndo")}>{tx("undo")}</button>
+        <button className="btn" onClick={redo} disabled={at >= history.length - 1} title={at < history.length - 1 ? tx("redo", { what: history[at + 1].what }) : tx("nothingRedo")}>{tx("redoAlt")}</button>
       </div>
-      {locked && <Banner>The game has {map} loaded. You can name places, but saving waits until you change map (or close the game).</Banner>}
-      {nav.matchesMap === false && <Banner>This nav was made for another version of the map. Names still work; the map doctor can teach bots the map again.</Banner>}
+      {locked && <Banner><Trans t={tx} k="theGameHasLoadedYou" vars={{ map }} /></Banner>}
+      {nav.matchesMap === false && <Banner>{tx("navMadeAnotherVersion")}</Banner>}
 
       <div className="tools-viewer">
         <div className="tools-stage">
@@ -298,25 +302,25 @@ function Editor({ map, onBack }: { map: string; onBack: () => void }) {
             {areas.length ? (
               <TopDown areas={areas} colours={colours} selected={selected} onSelect={(s) => (setSelected(s), setFlash(new Set()))} zRange={zRange} fitKey={map + (nav.areas.length || 0)} tool={tool} brush={brushColour} onPaint={onPaint} flash={flash} onHoverArea={setHover} />
             ) : (
-              <div className="tools-overlay"><Empty plain title="The nav has no areas" text="There's nothing to name. Teach bots the map again in the map doctor." /></div>
+              <div className="tools-overlay"><Empty plain title={tx("navNoAreas")} text={tx("theresNothingNameTeach")} /></div>
             )}
             {tool === "paint" && (
               <div className="co-brush" aria-live="polite">
-                {nameOk ? <><span className="co-swatch" style={{ background: brushColour ?? undefined }} /> Painting <strong>{trimmed}</strong></> : "Pick a name to paint with"}
+                {nameOk ? <><span className="co-swatch" style={{ background: brushColour ?? undefined }} /> {tx("painting")} <strong>{trimmed}</strong></> : tx("pickNamePaint")}
               </div>
             )}
           </div>
           <div className="tools-status">
             {/* the pick count stays while the pointer is over the map (QA4-T2 L8) */}
-            <span className="mono">{areas.length} areas · {counts.length} places{picked.length ? ` · ${picked.length} picked` : ""}</span>
-            <span className="tools-hover">{hover ? <>{hover.place || <span className="muted">no name</span>}<span className="muted"> · area {hover.id} · height {Math.round(hover.z)}</span></> : ""}</span>
-            <span className="tools-hint">{TOOL_HINT[tool]}</span>
+            <ClipText className="mono"><Trans t={tx} k="areasPlaces" vars={{ areas: tx("count.areas", { count: areas.length }), places: tx("count.places", { count: counts.length }), picked: picked.length ? tx("picked", { count: picked.length }) : "" }} /></ClipText>
+            <ClipText className="tools-hover">{hover ? <>{hover.place || <span className="muted">{tx("noName")}</span>}<span className="muted"> {" "}<Trans t={tx} k="areaHeight" vars={{ id: hover.id, round: Math.round(hover.z) }} /></span></> : ""}</ClipText>
+            <span className="tools-hint">{TOOL_HINT()[tool]}</span>
           </div>
         </div>
 
         <aside className="tools-side">
           <section className="tools-panel">
-            <h3>{tool === "pick" ? (picked.length ? `Name ${picked.length} picked area${picked.length === 1 ? "" : "s"}` : "Name") : tool === "paint" ? "Brush" : "Erase"}</h3>
+            <h3>{tool === "pick" ? (picked.length ? tx("namePickedArea", { count: picked.length }) : tx("name")) : tool === "paint" ? tx("brush") : tx("erase")}</h3>
             <form
               className="co-name"
               onSubmit={(e) => {
@@ -324,27 +328,27 @@ function Editor({ map, onBack }: { map: string; onBack: () => void }) {
                 applyName();
               }}
             >
-              <input className="search" list="co-names" placeholder="Place name, e.g. Catwalk" aria-label="Place name" maxLength={31} value={name} onChange={(e) => setName(e.target.value.replace(/\s+/g, ""))} />
+              <input className="search" list="co-names" placeholder={tx("placeNameEG")} aria-label={tx("placeName")} maxLength={31} value={name} onChange={(e) => setName(e.target.value.replace(/\s+/g, ""))} />
               <datalist id="co-names">
                 {[...new Set([...counts.map((c) => c[0]), ...nav.voice, ...nav.chat])].map((n) => (
-                  <option key={n} value={n}>{voice.has(n) ? "bots say it on the radio" : "in chat"}</option>
+                  <option key={n} value={n}>{voice.has(n) ? tx("botsSayRadio") : tx("chat")}</option>
                 ))}
               </datalist>
               {tool === "pick" && (
                 <div className="row">
-                  <button className="btn primary small" type="submit" disabled={!picked.length || !nameOk}>Name {picked.length > 1 ? "them" : "it"}</button>
-                  <button className="btn small" type="button" disabled={!picked.length} onClick={clearName}>Remove the name</button>
+                  <button className="btn primary small" type="submit" disabled={!picked.length || !nameOk}>{tx("namePicked", { count: picked.length })}</button>
+                  <button className="btn small" type="button" disabled={!picked.length} onClick={clearName}>{tx("removeName")}</button>
                 </div>
               )}
             </form>
-            {trimmed && !nameOk && <p className="co-bad small-note">Letters and numbers (and _), starting with a letter, up to 31.</p>}
-            {nameOk && <p className="muted small-note">{voice.has(trimmed) ? "🔊 Said on the radio" : "In chat only"}: “{spoken(trimmed)}”</p>}
+            {trimmed && !nameOk && <p className="co-bad small-note">{tx("lettersNumbersStartingLetter")}</p>}
+            {nameOk && <p className="muted small-note">{voice.has(trimmed) ? tx("saidRadio") : tx("chatOnly")}: “{spoken(trimmed)}”</p>}
             {known.length > 0 && (
               <details className="co-known">
-                <summary>Names bots know</summary>
+                <summary>{tx("namesBotsKnow")}</summary>
                 <div className="chips">
                   {known.slice(0, 80).map((n) => (
-                    <button key={n} className="chip" aria-pressed={trimmed === n} title={voice.has(n) ? "Bots say it on the radio" : "Bot chat knows it"} onClick={() => setName(n)}>{n}</button>
+                    <button key={n} className="chip" aria-pressed={trimmed === n} title={voice.has(n) ? tx("botsSayRadioAlt") : tx("botChatKnows")} onClick={() => setName(n)}>{n}</button>
                   ))}
                 </div>
               </details>
@@ -353,22 +357,22 @@ function Editor({ map, onBack }: { map: string; onBack: () => void }) {
 
           <section className="tools-panel">
             <h3>
-              Places <span className="muted small-note">{counts.length}</span>
-              <Info text="Click a place to pick its areas (Shift adds) and make it the brush. Names with 🔊 have a radio voice line; any other name works in bot chat and voice commands (capitals and _ become spaces: UpperTunnel is 'upper tunnel'). Saving adds new names to the game's place list (BotChatter.db), which it needs to keep them." />
+              {tx("places")} <span className="muted small-note">{counts.length}</span>
+              <Info text={tx("clickPlacePickAreas")} />
             </h3>
             {counts.length === 0 ? (
-              <Empty plain text={nav.usual ? "No places yet. Paint some, or start from a suggestion below." : "No places yet. Pick areas and name them, or paint a name on (P)."} />
+              <Empty plain text={nav.usual ? tx("noPlacesYetPaint") : tx("noPlacesYetPick")} />
             ) : (
               <ul className="co-places">
                 {counts.map(([p, n]) => (
                   <li key={p}>
-                    <button className="co-place" aria-pressed={trimmed === p} onClick={(e) => pickPlace(p, e.shiftKey)} title="Pick its areas and paint with it (Shift adds)">
+                    <button className="co-place" aria-pressed={trimmed === p} onClick={(e) => pickPlace(p, e.shiftKey)} title={tx("pickAreasPaintShift")}>
                       <span className="co-swatch" style={{ background: colours.get(p) }} />
                       <span className="co-place-name">{p}</span>
-                      {voice.has(p) && <span className="co-voice" role="img" aria-label="has a radio voice line" title="Bots say it on the radio">🔊</span>}
+                      {voice.has(p) && <span className="co-voice" role="img" aria-label={tx("radioVoiceLine")} title={tx("botsSayRadioAlt")}>🔊</span>}
                       <span className="muted small-note push">{n}</span>
                     </button>
-                    <button className="btn small" onClick={() => rename(p)} aria-label={`Rename ${p}`} title={`Rename ${p}`}>Rename</button>
+                    <button className="btn small" onClick={() => rename(p)} aria-label={tx("rename", { p })} title={tx("rename", { p })}>{tx("renameAlt")}</button>
                   </li>
                 ))}
               </ul>
@@ -376,23 +380,23 @@ function Editor({ map, onBack }: { map: string; onBack: () => void }) {
           </section>
 
           <section className="tools-panel">
-            <h3>Suggestions <Info text="Suggestions only fill in names on the map; nothing is saved until you save, and Undo takes them back." /></h3>
+            <h3>{tx("suggestions")} <Info text={tx("suggestionsFillNamesMap")} /></h3>
             <div className="co-suggest">
-              <BusyButton className="btn small" busy={suggesting === "marks"} label="From bomb sites and spawns" busyLabel="Working…" disabled={suggesting !== null} onClick={() => fetchSuggest("marks")} />
-              {nav.usual && <BusyButton className="btn small" busy={suggesting === "usual"} label="The usual callouts" busyLabel="Working…" disabled={suggesting !== null} onClick={() => fetchSuggest("usual")} />}
-              {nav.other && <BusyButton className="btn small" busy={suggesting === "other"} label={`From ${nav.other === "czero" ? "Condition Zero's" : "CS 1.6's"} nav`} busyLabel="Working…" disabled={suggesting !== null} onClick={() => fetchSuggest("other")} />}
+              <BusyButton className="btn small" busy={suggesting === "marks"} label={tx("bombSitesSpawns")} busyLabel={tx("working")} disabled={suggesting !== null} onClick={() => fetchSuggest("marks")} />
+              {nav.usual && <BusyButton className="btn small" busy={suggesting === "usual"} label={tx("usualCallouts")} busyLabel={tx("working")} disabled={suggesting !== null} onClick={() => fetchSuggest("usual")} />}
+              {nav.other && <BusyButton className="btn small" busy={suggesting === "other"} label={tx("nav", { game: nav.other === "czero" ? tx("conditionZeros") : tx("cs16s") })} busyLabel={tx("working")} disabled={suggesting !== null} onClick={() => fetchSuggest("other")} />}
             </div>
           </section>
 
           {issues.length > 0 && (
             <section className="tools-panel">
-              <h3>Checks <span className="muted small-note">{issues.filter((i) => i.tone !== "info").length || ""}</span></h3>
+              <h3>{tx("checks")} <span className="muted small-note">{issues.filter((i) => i.tone !== "info").length || ""}</span></h3>
               <ul className="co-issues">
                 {issues.map((i) => (
                   <li key={i.key} className={`co-issue ${i.tone}`}>
                     <span>{i.text}</span>
                     <div className="row">
-                      <button className="btn small" onClick={() => showAreas(i.areas)}>Show me</button>
+                      <button className="btn small" onClick={() => showAreas(i.areas)}>{tx("showMe")}</button>
                       {i.fix && <button className="btn small" onClick={i.fix.run}>{i.fix.label}</button>}
                     </div>
                   </li>
@@ -403,25 +407,25 @@ function Editor({ map, onBack }: { map: string; onBack: () => void }) {
 
           <section className="tools-panel">
             <h3>
-              Floors <Info text="Show only the areas between two heights, to name one floor of a building at a time. The others are drawn faint and can't be picked." />
-              {floorsCut && <button className="btn small co-all" onClick={() => setZRange(zLimits)}>All</button>}
+              {tx("floors")} <Info text={tx("showAreasBetweenTwo")} />
+              {floorsCut && <button className="btn small co-all" onClick={() => setZRange(zLimits)}>{tx("all")}</button>}
             </h3>
-            <label className="co-range"><span className="small-note">From</span><input type="range" min={zLimits[0]} max={zLimits[1]} value={zRange[0]} aria-label="Lowest floor shown" onChange={(e) => setZRange([Math.min(+e.target.value, zRange[1]), zRange[1]])} /><span className="co-num">{zRange[0]}</span></label>
-            <label className="co-range"><span className="small-note">To</span><input type="range" min={zLimits[0]} max={zLimits[1]} value={zRange[1]} aria-label="Highest floor shown" onChange={(e) => setZRange([zRange[0], Math.max(+e.target.value, zRange[0])])} /><span className="co-num">{zRange[1]}</span></label>
+            <label className="co-range"><span className="small-note">{tx("from")}</span><input type="range" min={zLimits[0]} max={zLimits[1]} value={zRange[0]} aria-label={tx("lowestFloorShown")} onChange={(e) => setZRange([Math.min(+e.target.value, zRange[1]), zRange[1]])} /><span className="co-num">{zRange[0]}</span></label>
+            <label className="co-range"><span className="small-note">{tx("to")}</span><input type="range" min={zLimits[0]} max={zLimits[1]} value={zRange[1]} aria-label={tx("highestFloorShown")} onChange={(e) => setZRange([zRange[0], Math.max(+e.target.value, zRange[0])])} /><span className="co-num">{zRange[1]}</span></label>
           </section>
 
           <p className="small-note muted co-foot">
-            {nav.knowledge === false ? "The bots' map knowledge is for another nav; they work it out again when they next play the map. " : "Names don't move areas, so the bots' map knowledge still fits. "}
-            <button className="linkish" onClick={() => useNav.getState().go("tools", `doctor:${map}`)}>Check the map in the map doctor</button>
+            {nav.knowledge === false ? tx("botsMapKnowledgeAnother") : tx("namesDontMoveAreas")}
+            <button className="linkish" onClick={() => useNav.getState().go("tools", `doctor:${map}`)}>{tx("checkMapMapDoctor")}</button>
           </p>
         </aside>
       </div>
       <ActionBar
         dirty={changes.length > 0}
-        working={saving ? "Saving…" : null}
-        where={changes.length ? `${changes.length} area${changes.length === 1 ? "" : "s"} renamed · ${nav.file}` : nav.file}
-        info={`The old nav is kept as ${nav.file}.bak the first time, and every save is in History. Names don't move areas, so the bots' map knowledge still fits.`}
-        save={{ label: "Save names", onClick: save, disabled: !changes.length || locked, title: locked ? "The game has this map loaded" : undefined }}
+        working={saving ? tx("saving") : null}
+        where={changes.length ? tx("areaRenamed", { count: changes.length, file: nav.file }) : nav.file}
+        info={tx("oldNavKeptBak", { file: nav.file })}
+        save={{ label: tx("saveNames"), onClick: save, disabled: !changes.length || locked, title: locked ? tx("gameMapLoaded") : undefined }}
         undo={() => push({}, "put every name back")}
       />
     </div>

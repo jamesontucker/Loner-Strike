@@ -129,7 +129,7 @@ pub fn kit_of(g: &Graph) -> Value {
 
 /// Checks a kit from anywhere (a file, a community package): Ok, or what's wrong with it.
 pub fn check_kit(v: &Value) -> Result<(), String> {
-    let bad = |why: &str| Err(format!("That mode map kit isn't one this app can use: {why}."));
+    let bad = |why: &str| Err(crate::i18n::Msg::new("tools.studio.kit.thatModeMapKitIsnt", "That mode map kit isn't one this app can use: {{reason}}.").arg("reason", &why).en());
     if v.get("schema").and_then(Value::as_str) != Some(KIT_SCHEMA) {
         return bad("it isn't a kit");
     }
@@ -166,7 +166,7 @@ pub fn check_kit(v: &Value) -> Result<(), String> {
         if !["diamond", "box", "sphere", "cylinder", "line"].contains(&shape) {
             return bad("a marker's shape");
         }
-        markers.push(serde_json::from_value::<MarkerDef>(as_def).map_err(|_| "That mode map kit isn't one this app can use: a marker's fields.".to_string())?);
+        markers.push(serde_json::from_value::<MarkerDef>(as_def).map_err(|_| crate::i18n::Msg::new("tools.studio.kit.modeMapKitIsnt", "That mode map kit isn't one this app can use: a marker's fields can't be read.").en())?);
     }
     let map = v.get("map").cloned().unwrap_or(json!({}));
     let players = map.get("players").cloned().unwrap_or(json!({}));
@@ -221,10 +221,10 @@ pub fn check_kit(v: &Value) -> Result<(), String> {
 pub fn install_kit_in(dir: &Path, kit: &Value) -> Result<PathBuf, String> {
     check_kit(kit)?;
     let id = kit["mode"]["id"].as_str().unwrap_or_default();
-    std::fs::create_dir_all(dir).map_err(|e| format!("Couldn't keep the mode's map kit ({e})."))?;
+    std::fs::create_dir_all(dir).map_err(|e| crate::i18n::Msg::new("tools.studio.kit.couldntKeepTheModesMap", "Couldn't keep the mode's map kit ({{reason}}).").arg("reason", &e).en())?;
     let path = dir.join(format!("{id}.kit.json"));
     let text = serde_json::to_string_pretty(kit).map_err(|e| e.to_string())?;
-    crate::sys::write_atomic(&path, text.as_bytes()).map_err(|e| format!("Couldn't keep the mode's map kit ({e})."))?;
+    crate::sys::write_atomic(&path, text.as_bytes()).map_err(|e| crate::i18n::Msg::new("tools.studio.kit.couldntKeepTheModesMap", "Couldn't keep the mode's map kit ({{reason}}).").arg("reason", &e).en())?;
     Ok(path)
 }
 

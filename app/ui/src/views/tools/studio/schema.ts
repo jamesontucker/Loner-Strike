@@ -5,6 +5,7 @@
 // files from a newer app are refused with a readable message instead of half-opening.
 
 import { z } from "zod";
+import { tr } from "../../../i18n";
 
 export const SCHEMA = "loner-strike/graph";
 export const VERSION = 4;
@@ -165,7 +166,7 @@ export const MAX_EDGES = 6000;
 /** Why a graph is too big to save, or null (graph.rs size_error). */
 export const sizeError = (g: { nodes: unknown[]; edges: unknown[] }): string | null =>
   g.nodes.length > MAX_NODES || g.edges.length > MAX_EDGES
-    ? `That graph is too big to save: it has ${g.nodes.length} nodes and ${g.edges.length} wires, and a graph can have at most ${MAX_NODES} nodes and ${MAX_EDGES} wires. Move some of it into a Function or Macro, or remove what you don't need.`
+    ? tr("studio:ops.tooBigToSave", { nodes: g.nodes.length, wires: g.edges.length, maxNodes: MAX_NODES, maxWires: MAX_EDGES })
     : null;
 
 export const graphSchema = z.object({
@@ -264,16 +265,16 @@ export type ParamValue = GNode["params"][string];
 
 /** Reads a graph (a file, the clipboard): the graph, or the words to show. */
 export function parseGraph(v: unknown): { graph: Graph } | { error: string } {
-  if (!v || typeof v !== "object") return { error: "That isn't a Game Mode Studio graph." };
+  if (!v || typeof v !== "object") return { error: tr("studio:ops.notAGraph") };
   const o = v as Record<string, unknown>;
-  if (o.schema !== SCHEMA) return { error: "That isn't a Game Mode Studio graph." };
-  if (typeof o.version === "number" && o.version > VERSION) return { error: `That graph was made by a newer Loner-Strike (graph version ${o.version}). Update the app to open it.` };
+  if (o.schema !== SCHEMA) return { error: tr("studio:ops.notAGraph") };
+  if (typeof o.version === "number" && o.version > VERSION) return { error: tr("studio:ops.newerGraph", { version: o.version }) };
   if (Array.isArray(o.nodes) && Array.isArray(o.edges) && sizeError({ nodes: o.nodes, edges: o.edges }))
-    return { error: `That graph is too big to open: it has ${o.nodes.length} nodes and ${o.edges.length} wires (at most ${MAX_NODES} and ${MAX_EDGES}).` };
+    return { error: tr("studio:ops.tooBigToOpen", { nodes: o.nodes.length, wires: o.edges.length, maxNodes: MAX_NODES, maxWires: MAX_EDGES }) };
   const r = graphSchema.safeParse(v);
   if (!r.success) {
     const i = r.error.issues[0];
-    return { error: `That graph file is damaged (${i.path.join(".") || "file"}: ${i.message}).` };
+    return { error: tr("studio:ops.damagedFile", { where: i.path.join(".") || "file", why: i.message }) };
   }
   return { graph: volSpawnPins(projSpawnPins(r.data)) };
 }

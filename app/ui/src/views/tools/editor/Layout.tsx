@@ -11,7 +11,7 @@ function PaneLegend({ mode }: { mode: RenderMode }) {
   const cats = legendFor(mode);
   if (!cats) return null;
   return (
-    <ul className="ed-pane-legend" aria-label="What the colors mean">
+    <ul className="ed-pane-legend" aria-label={tr("editor:layout.whatTheColorsMean")}>
       {cats.map((c) => (
         <li key={c.id}>
           <span className="ed-swatch" style={{ background: c.color, opacity: Math.max(0.35, c.opacity ?? 1) }} />
@@ -21,7 +21,7 @@ function PaneLegend({ mode }: { mode: RenderMode }) {
       {mode === "collision" && (
         <li>
           <span className="ed-swatch ed-swatch-wire" />
-          Model boxes (orange: players, red: and bullets)
+          {tr("editor:layout.modelBoxesOrangePlayersRed")}
         </li>
       )}
     </ul>
@@ -37,11 +37,11 @@ function NavHint() {
   const preset = useNav((s) => s.preset);
   const seen = useNav((s) => s.hintDone);
   if (seen) return null;
-  const text = preset === "unreal" ? "Hold right mouse + WASD to fly · Alt+drag to orbit · F to frame" : preset === "hammer" ? "Hold left mouse + WASD to fly · Z for mouse-look · right-drag to move" : "Drag to orbit · right-drag to pan · scroll to zoom · F to fly";
+  const text = preset === "unreal" ? tr("editor:layout.holdRightMouseWasd") : preset === "hammer" ? tr("editor:layout.holdLeftMouseWasd") : tr("editor:layout.dragToOrbitRightDrag");
   return (
     <div className="ed-nav-hint" role="note">
       {text}
-      <button type="button" aria-label="Hide this hint" title="Hide (? shows the keys again)" onClick={() => useNav.getState().set({ hintDone: true })}>
+      <button type="button" aria-label={tr("editor:layout.hideThisHint")} title={tr("editor:layout.hideShowsTheKeysAgain")} onClick={() => useNav.getState().set({ hintDone: true })}>
         ×
       </button>
     </div>
@@ -69,14 +69,17 @@ function NavHud({ slot }: { slot: number }) {
   if (looking && pane != null && pane !== slot) return null; // (two 3D panes: the one flying)
   return (
     <div className="ed-nav-hud" aria-live="polite">
-      Speed {speed + 1} <span className="muted">· {Math.round(SPEEDS[speed] * scale)} u/s</span>
-      {looking && <span className="muted"> · {preset === "hammer" ? (held ? "let go to stop" : released ? "click or press a move key to look around · Z or Esc to stop" : "Z or Esc to stop") : "scroll: speed"}</span>}
+      {tr("editor:layout.speedN", { speed: speed + 1 })} <span className="muted">· {tr("editor:layout.unitsPerSecond", { units: Math.round(SPEEDS[speed] * scale) })}</span>
+      {looking && <span className="muted"> · {preset === "hammer" ? (held ? tr("editor:layout.letGoToStop") : released ? tr("editor:layout.clickOrPressAMove") : tr("editor:layout.zOrEscToStop")) : tr("editor:layout.scrollSpeed")}</span>}
     </div>
   );
 }
 import type { ViewId } from "./store";
+import { tr } from "../../../i18n";
 
-export const VIEW_LABELS: Record<ViewId, string> = { "3d": "3D", top: "Top", front: "Front", side: "Side" };
+/** a view's name in the current language ("3D", "Top", ...) */
+export const viewLabel = (v: ViewId) => tr(`editor:layout.view.${v === "3d" ? "v3d" : v}`);
+const VIEW_IDS: ViewId[] = ["3d", "top", "front", "side"];
 
 type Rect = [number, number, number, number]; // left, top, width, height (0-1)
 
@@ -181,16 +184,16 @@ export function PaneBoxes({ tracks }: { tracks: MutableRefObject<HTMLDivElement 
                 {n > 1 && (
                 <select
                   value={views[i]}
-                  aria-label={`What pane ${i + 1} shows`}
+                  aria-label={tr("editor:layout.paneShows", { number: i + 1 })}
                   onChange={(e) => {
                     const v = [...usePanes.getState().views];
                     v[i] = e.target.value as ViewId;
                     set({ views: v, active: i });
                   }}
                 >
-                  {(Object.keys(VIEW_LABELS) as ViewId[]).map((v) => (
+                  {VIEW_IDS.map((v) => (
                     <option key={v} value={v}>
-                      {VIEW_LABELS[v]}
+                      {viewLabel(v)}
                     </option>
                   ))}
                 </select>
@@ -198,8 +201,8 @@ export function PaneBoxes({ tracks }: { tracks: MutableRefObject<HTMLDivElement 
                 <select
                   className="ed-pane-mode"
                   value={modeFor(modes?.[i], views[i])}
-                  aria-label={`How pane ${i + 1} draws`}
-                  title="Textured, flat colors, wireframe, textured with the edges; or what blocks what (Collision), brushes by entity type, missing textures"
+                  aria-label={tr("editor:layout.paneDraws", { number: i + 1 })}
+                  title={tr("editor:layout.texturedFlatColorsWireframeTextured")}
                   onChange={(e) => setPaneMode(i, e.target.value as RenderMode)}
                 >
                   {RENDER_MODES.map((m) => (
@@ -210,7 +213,7 @@ export function PaneBoxes({ tracks }: { tracks: MutableRefObject<HTMLDivElement 
                 </select>
                 <PaneLegend mode={modeFor(modes?.[i], views[i])} />
                 {n > 1 && (
-                <button type="button" className="ed-pane-max" title={max === i ? "Put the panes back (Shift+Space)" : "Fill the space with this pane (Shift+Space)"} aria-label={max === i ? "Restore" : "Maximize"} onClick={() => toggleMaximise(i)}>
+                <button type="button" className="ed-pane-max" title={max === i ? tr("editor:layout.putThePanesBackShift") : tr("editor:layout.fillTheSpace")} aria-label={max === i ? tr("editor:layout.restore") : tr("editor:layout.maximize")} onClick={() => toggleMaximise(i)}>
                   {max === i ? "▣" : "□"}
                 </button>
                 )}
@@ -221,12 +224,12 @@ export function PaneBoxes({ tracks }: { tracks: MutableRefObject<HTMLDivElement 
       })}
       {max == null && layout !== "single" && (
         <>
-          <div className="ed-split v" style={{ left: pct(split.x) }} onPointerDown={drag("x")} role="separator" aria-orientation="vertical" aria-label="Resize the panes" />
-          {layout === "quad" && <div className="ed-split h" style={{ top: pct(split.y) }} onPointerDown={drag("y")} role="separator" aria-orientation="horizontal" aria-label="Resize the panes" />}
+          <div className="ed-split v" style={{ left: pct(split.x) }} onPointerDown={drag("x")} role="separator" aria-orientation="vertical" aria-label={tr("editor:layout.resizeThePanes")} />
+          {layout === "quad" && <div className="ed-split h" style={{ top: pct(split.y) }} onPointerDown={drag("y")} role="separator" aria-orientation="horizontal" aria-label={tr("editor:layout.resizeThePanes")} />}
           {layout === "one3" && (
             <>
-              <div className="ed-split h" style={{ top: pct(split.y), left: pct(split.x), right: 0 }} onPointerDown={drag("y")} role="separator" aria-orientation="horizontal" aria-label="Resize the panes" />
-              <div className="ed-split h" style={{ top: pct(split.y2), left: pct(split.x), right: 0 }} onPointerDown={drag("y2")} role="separator" aria-orientation="horizontal" aria-label="Resize the panes" />
+              <div className="ed-split h" style={{ top: pct(split.y), left: pct(split.x), right: 0 }} onPointerDown={drag("y")} role="separator" aria-orientation="horizontal" aria-label={tr("editor:layout.resizeThePanes")} />
+              <div className="ed-split h" style={{ top: pct(split.y2), left: pct(split.x), right: 0 }} onPointerDown={drag("y2")} role="separator" aria-orientation="horizontal" aria-label={tr("editor:layout.resizeThePanes")} />
             </>
           )}
         </>

@@ -461,7 +461,7 @@ fn basic(doc: &MapDocument, known_textures: Option<&HashSet<String>>) -> Vec<Iss
             let (level, msg) = if TOOL_TEXTURES.contains(&name.as_str()) {
                 (Level::Info, format!("\"{name}\" is a compiler tool texture; it comes from the compiler's own WAD."))
             } else {
-                (Level::Error, format!("Texture \"{name}\" isn't in any of the map's WADs ({} brush{}).", ids.len(), if ids.len() == 1 { "" } else { "es" }))
+                (Level::Error, crate::i18n::Msg::plural("editor.checks.textureIsntMapsWads", "Texture \"{{name}}\" isn't in any of the map's WADs ({{count}} brush).", "Texture \"{{name}}\" isn't in any of the map's WADs ({{count}} brushes).").count(ids.len()).arg("name", &name).en())
             };
             let fix = if level == Level::Error { fix_for("missing-texture") } else { None };
             out.push(Issue { brush: Some(ids[0].0), texture: Some(name.clone()), fix, ..issue(level, "missing-texture", msg) });

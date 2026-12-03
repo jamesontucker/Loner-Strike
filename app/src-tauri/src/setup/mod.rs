@@ -432,8 +432,11 @@ impl Progress for Job {
     }
     fn note(&self, text: &str) {
         let game = self.view.lock().unwrap().game.clone();
-        let prefix = game.map(|g| format!("{}: ", game_name(&g))).unwrap_or_default();
-        self.view.lock().unwrap().notes.push(format!("{prefix}{text}"));
+        let note = match game {
+            Some(g) => crate::i18n::Msg::new("setup.noteForGame", "{{game}}: {{note}}").arg("game", game_name(&g)).arg("note", text).en(),
+            None => text.to_string(),
+        };
+        self.view.lock().unwrap().notes.push(note);
         self.detail(text);
     }
     fn kept_other_brain(&self) {
@@ -645,7 +648,7 @@ fn install_game_with(job: &Job, plan: &InstallPlan, ctx: &Ctx, g: &str, rec: &mu
     }
     if !unbuilt.is_empty() {
         let names: Vec<&str> = unbuilt.iter().map(|(_, n)| n.as_str()).collect();
-        ctx.progress.note(&format!("Left out of the mode list until their plugins build: {}.", names.join(", ")));
+        ctx.progress.note(&crate::i18n::Msg::new("setup.leftOutOfModeList", "Left out of the mode list until their plugins build: {{modes}}.").arg("modes", &names.join(", ")).en());
     }
     run_step(job, &format!("{g}/core-configs"), || core::configs(rec, ctx, &modes, &addons))?;
     run_step(job, &format!("{g}/core-quake"), || core::quake_sounds(rec, ctx))?;
@@ -794,7 +797,7 @@ fn uninstall_game(job: &Job, plan: &UninstallPlan, ctx: &Ctx, g: &str) -> Result
             if has("maps") {
                 job.start(&format!("{g}/maps"));
                 let n = remove_maps(&ctx.store, &maps);
-                job.finish(&format!("{g}/maps"), Some(&format!("Removed {n} map download{}", if n == 1 { "" } else { "s" })));
+                job.finish(&format!("{g}/maps"), Some(&crate::i18n::Msg::plural("setup.removedMapDownloads", "Removed {{count}} map download", "Removed {{count}} map downloads").count(n).en()));
             }
             // (a record left behind because a file couldn't be put back forgets the removed
             // maps, or a later setup would take them as ones the player removed and skip them)

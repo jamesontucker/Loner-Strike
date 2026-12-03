@@ -8,11 +8,13 @@ import "../../../styles.css";
 import "../tools.css";
 import "../common/common.css";
 import MapEditor from "./MapEditor";
+import { DevLanguageRoot, startDevLanguage } from "../dev/devI18n";
 
 // (panels like the prefab library ask the app with react-query, as in the app)
 const queries = new QueryClient();
 
-createRoot(document.getElementById("root")!).render(
+void startDevLanguage().finally(() => createRoot(document.getElementById("root")!).render(
+  <DevLanguageRoot>
   <QueryClientProvider client={queries}>
   <ToastProvider>
     <ConfirmProvider>
@@ -21,5 +23,6 @@ createRoot(document.getElementById("root")!).render(
       </main>
     </ConfirmProvider>
   </ToastProvider>
-  </QueryClientProvider>,
-);
+  </QueryClientProvider>
+  </DevLanguageRoot>,
+));

@@ -1,3 +1,4 @@
+import { tr } from "../i18n";
 import { useEffect, useRef, useState } from "react";
 import { targetKey, useActions } from "../api";
 import { botsNote, botTarget, type Online, type Setting } from "../types";
@@ -12,7 +13,7 @@ import { SMARTER_CHAT, SmarterChat } from "./SmarterChat";
 /** The Bots page: the game's bots live, or with no game the next game's bot settings. */
 export function Bots({ data, refresh }: { data: Online | null; refresh: () => void }) {
   if (data) return <BotsPage data={data} refresh={refresh} />;
-  return <WithSaved title="Bots">{(d, saved) => <BotsPage data={d} refresh={refresh} saved={saved} />}</WithSaved>;
+  return <WithSaved title={tr("bots:title")}>{(d, saved) => <BotsPage data={d} refresh={refresh} saved={saved} />}</WithSaved>;
 }
 
 function BotsPage({ data, refresh, saved }: { data: Online; refresh: () => void; saved?: Saved }) {
@@ -63,7 +64,7 @@ function BotsPage({ data, refresh, saved }: { data: Online; refresh: () => void;
       } finally {
         wantN.current = null;
       }
-    }, "Saving the bot count…");
+    }, tr("bots:countSaving"));
   };
   const learning = st.navleft > 0;
   // learning one map doesn't show in navleft: remember it was started until the map has its nav
@@ -71,7 +72,7 @@ function BotsPage({ data, refresh, saved }: { data: Online; refresh: () => void;
   const learnSent = !!learnStarted[st.map] && !st.nav && !learning;
   const learn = () => act(key("learn"), async () => {
     if (await run("gm_nav", ["learn"])) setLearnStarted((l) => ({ ...l, [st.map]: true }));
-  }, `Starting to learn ${st.map}…`);
+  }, tr("bots:learning", { map: st.map }));
   const most = Math.max(1, st.maxplayers - 1);
   /** One more or one fewer, for the buttons beside the slider (easier than dragging on a phone). */
   const step = (d: number) => {
@@ -83,25 +84,25 @@ function BotsPage({ data, refresh, saved }: { data: Online; refresh: () => void;
   };
 
   const resetShared = async () => {
-    if (!(await ask("Reset bot and fun settings? This puts every bot and fun setting shared by all modes back to its default. The bot count stays, and so do each mode's own settings.", { ok: "Reset", danger: true }))) return;
-    act(key("resetshared"), () => (saved ? saved.reset("shared") : run("gm_match", ["resetshared"])), "Resetting bot and fun settings…");
+    if (!(await ask(tr("bots:resetAsk"), { ok: tr("bots:reset"), danger: true }))) return;
+    act(key("resetshared"), () => (saved ? saved.reset("shared") : run("gm_match", ["resetshared"])), tr("bots:resettingShared"));
   };
 
   return (
     <div className="stack">
-    <SettingsPage docs="bot-settings" title="Bots" note={saved ? "" : "Difficulty changes re-add the bots so they pick it up straight away."} data={data} cat={1} refresh={refresh} pickMode saved={saved}>
+    <SettingsPage docs="bot-settings" title={tr("bots:title")} note={saved ? "" : tr("bots:note")} data={data} cat={1} refresh={refresh} pickMode saved={saved}>
       {!saved && !st.nav && !learning && !learnSent && (
-        <Banner action={<BusyButton className="btn primary" busy={busy(key("learn"))} label="Learn this map" busyLabel="Starting…" onClick={learn} />}>
-          Bots don't know {st.map} yet. Learning it takes a few minutes. The game may pause, then the map restarts.
+        <Banner action={<BusyButton className="btn primary" busy={busy(key("learn"))} label={tr("bots:learn")} busyLabel={tr("bots:starting")} onClick={learn} />}>
+          {tr("bots:unknownMap", { map: st.map })}
         </Banner>
       )}
-      {!saved && (st.learn ?? -1) >= 0 && <Banner><span className="spinner" aria-hidden="true" />Bots are learning {st.map}: {st.learnstep || "working"}, {st.learn}%. It's once per map, and a big one can take a while; the game may pause, then the map restarts.</Banner>}
-      {!saved && learnSent && (st.learn ?? -1) < 0 && <Banner><span className="spinner" aria-hidden="true" />Bots are learning {st.map}. The game may pause, then the map restarts.</Banner>}
-      {!saved && learning && <Banner><span className="spinner" aria-hidden="true" />Bots are learning {st.map}… {st.navleft} map{st.navleft === 1 ? "" : "s"} left.</Banner>}
+      {!saved && (st.learn ?? -1) >= 0 && <Banner><span className="spinner" aria-hidden="true" />{tr("bots:learningStep", { map: st.map, step: st.learnstep || tr("bots:working"), pct: st.learn })}</Banner>}
+      {!saved && learnSent && (st.learn ?? -1) < 0 && <Banner><span className="spinner" aria-hidden="true" />{tr("bots:learningSent", { map: st.map })}</Banner>}
+      {!saved && learning && <Banner><span className="spinner" aria-hidden="true" />{tr("bots:learningBatch", { map: st.map, count: st.navleft })}</Banner>}
       <div className="slider-row">
-        <label htmlFor="botCount">Bots<Info text="How many bots play. Each one takes a player slot, so leave room for friends." /></label>
+        <label htmlFor="botCount">{tr("bots:count")}<Info text={tr("bots:countInfo")} /></label>
         <div className="slider-step">
-        <button type="button" className="btn step" aria-label="One bot fewer" disabled={countBusy || count <= 0} aria-busy={countBusy || undefined} onClick={() => step(-1)}>−</button>
+        <button type="button" className="btn step" aria-label={tr("bots:fewer")} disabled={countBusy || count <= 0} aria-busy={countBusy || undefined} onClick={() => step(-1)}>−</button>
         <input
           id="botCount"
           type="range"
@@ -125,28 +126,28 @@ function BotsPage({ data, refresh, saved }: { data: Online; refresh: () => void;
           }}
           onKeyUp={(e) => SLIDER_KEYS.includes(e.key) && sendCount(count)}
         />
-        <button type="button" className="btn step" aria-label="One more bot" disabled={countBusy || count >= most} aria-busy={countBusy || undefined} onClick={() => step(1)}>+</button>
+        <button type="button" className="btn step" aria-label={tr("bots:more")} disabled={countBusy || count >= most} aria-busy={countBusy || undefined} onClick={() => step(1)}>+</button>
         </div>
         <output htmlFor="botCount">{count}</output>
         <span className="muted" aria-live="polite" id="botCountNote">
           {countBusy ? (
             <>
               <span className="spinner" aria-hidden="true" />
-              Saving…
+              {tr("bots:saving")}
             </>
           ) : (
             note
           )}
         </span>
         {saved ? (
-          <p className="muted small-note">Adding a bot to a team, killing and kicking bots work once a game is running.</p>
+          <p className="muted small-note">{tr("bots:liveOnly")}</p>
         ) : (
         <div className="row">
-          <BusyButton busy={busy(key("addt"))} label="Add a Terrorist" busyLabel="Adding…" onClick={() => bots("addt", "Adding a Terrorist bot…")} />
-          <BusyButton busy={busy(key("addct"))} label="Add a Counter-Terrorist" busyLabel="Adding…" onClick={() => bots("addct", "Adding a Counter-Terrorist bot…")} />
-          <BusyButton busy={busy(key("kill"))} label="Kill all" busyLabel="Killing…" onClick={() => bots("kill", "Killing all bots…")} />
-          <BusyButton className="btn danger" busy={busy(key("kick"))} label="Kick all" busyLabel="Kicking…" onClick={async () => (await ask("Kick every bot? They stay out until you add more.", { ok: "Kick all", danger: true })) && bots("kick", "Kicking all bots…")} />
-          <Info text="Kill all only kills the bots, and they're back next round. Kick all takes every bot out until you add more." />
+          <BusyButton busy={busy(key("addt"))} label={tr("bots:addT")} busyLabel={tr("bots:adding")} onClick={() => bots("addt", tr("bots:addingT"))} />
+          <BusyButton busy={busy(key("addct"))} label={tr("bots:addCT")} busyLabel={tr("bots:adding")} onClick={() => bots("addct", tr("bots:addingCT"))} />
+          <BusyButton busy={busy(key("kill"))} label={tr("bots:killAll")} busyLabel={tr("bots:killing")} onClick={() => bots("kill", tr("bots:killingAll"))} />
+          <BusyButton className="btn danger" busy={busy(key("kick"))} label={tr("bots:kickAll")} busyLabel={tr("bots:kicking")} onClick={async () => (await ask(tr("bots:kickAsk"), { ok: tr("bots:kickAll"), danger: true })) && bots("kick", tr("bots:kickingAll"))} />
+          <Info text={tr("bots:killInfo")} />
         </div>
         )}
       </div>
@@ -157,22 +158,21 @@ function BotsPage({ data, refresh, saved }: { data: Online; refresh: () => void;
     {/* resetting goes last, as on Rules and Mods */}
     <div className="panel row between">
       <div>
-        <b>Reset bot and fun settings</b>
-        <p className="muted">Every bot and fun setting shared by all modes goes back to its default. The bot count stays.</p>
+        <b>{tr("bots:resetTitle")}</b>
+        <p className="muted">{tr("bots:resetNote")}</p>
       </div>
-      <BusyButton className="btn danger" busy={busy(key("resetshared"))} label="Reset" busyLabel="Resetting…" onClick={resetShared} />
+      <BusyButton className="btn danger" busy={busy(key("resetshared"))} label={tr("bots:reset")} busyLabel={tr("bots:resetting")} onClick={resetShared} />
     </div>
     </div>
   );
 }
 
 /** A few words for a personality strength (gm_personality, percent). */
+function strengthId(v: number) {
+  return v <= 0 ? "plain" : v < 100 ? "mild" : v === 100 ? "normal" : v < 200 ? "strong" : "exaggerated";
+}
 function strength(v: number) {
-  if (v <= 0) return "Plain";
-  if (v < 100) return "Mild";
-  if (v === 100) return "Normal";
-  if (v < 200) return "Strong";
-  return "Exaggerated";
+  return tr(`bots:personality.${strengthId(v)}`);
 }
 
 /** How strongly the bots' personalities show (gm_personality, 0 to 200 percent). */
@@ -206,14 +206,14 @@ function PersonalitySlider({ setting, refresh, nextGame }: { setting: Setting; r
       } finally {
         next.current = null;
       }
-    }, "Saving personality…");
+    }, tr("bots:personality.saving"));
   };
   const saving = busy(key);
   return (
     <div className="slider-row wide-out">
       <label htmlFor="botPersonality">
-        Personality
-        <Info text="How strongly each bot's personality shows. At 0% they play their style plainly: no tilt, quirks, show-off moments or habits, and they hardly chat. 100% is normal, 200% exaggerates it." />
+        {tr("bots:personality.label")}
+        <Info text={tr("bots:personality.info")} />
       </label>
       <div className="slider-step">
         <input
@@ -225,7 +225,7 @@ function PersonalitySlider({ setting, refresh, nextGame }: { setting: Setting; r
           value={value}
           // stays usable while saving, so it keeps focus: a newer value goes after the save
           aria-busy={saving || undefined}
-          aria-valuetext={`${value} percent, ${strength(value).toLowerCase()}`}
+          aria-valuetext={tr(`bots:personality.valueText.${strengthId(value)}`, { value })}
           onChange={(e) => {
             const n = +e.target.value;
             setDraft(n);
@@ -242,7 +242,7 @@ function PersonalitySlider({ setting, refresh, nextGame }: { setting: Setting; r
         {saving ? (
           <>
             <span className="spinner" aria-hidden="true" />
-            Saving…
+            {tr("bots:saving")}
           </>
         ) : (
           strength(value)

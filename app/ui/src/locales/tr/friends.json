@@ -1,0 +1,196 @@
+{
+  "method": {
+    "lan": {
+      "name": "Bu ağ",
+      "blurb": "Aynı odadaki ya da aynı Wi-Fi'daki arkadaşlar",
+      "tag": "LAN partisi"
+    },
+    "direct": {
+      "name": "Doğrudan",
+      "blurb": "Modemin portu kendisi açar. En iyi ping, kurulacak bir şey yok",
+      "tag": "UPnP"
+    },
+    "playit": {
+      "blurb": "Ücretsiz bir aktarıcı. Arkadaşlar hiçbir şey kurmaz"
+    },
+    "tailscale": {
+      "blurb": "Herkesin katıldığı özel bir ağ"
+    },
+    "zerotier": {
+      "blurb": "Herkesin katıldığı sanal bir LAN"
+    },
+    "radmin": {
+      "blurb": "Oyuncular için sanal bir LAN",
+      "tag": "Sadece Windows"
+    },
+    "hamachi": {
+      "blurb": "Daha eski bir sanal LAN. 5 kişiye kadar ücretsiz"
+    }
+  },
+  "busy": {
+    "connect": "playit.gg'ye bağlanılıyor…",
+    "disconnect": "playit.gg bağlantısı kesiliyor…",
+    "cancel": "İptal ediliyor…",
+    "start": "Paylaşım başlatılıyor…",
+    "stop": "Paylaşım durduruluyor…",
+    "server": "Sunucun kaydediliyor…",
+    "method": "Arkadaşların bağlanma yolu değiştiriliyor…",
+    "other": "İşleniyor…"
+  },
+  "vlanInfo": {
+    "zerotier": "ZeroTier senin ve arkadaşlarının bilgisayarlarını internet üzerinden tek bir özel ağa bağlar, böylece oyunun arkadaşlarının LAN sekmesinde aynı odadaymışsınız gibi görünür. Herkes kurar ve senin ağına katılır.",
+    "radmin": "Radmin VPN, Windows için ücretsiz, eski oyunlarda popüler bir sanal LAN. Herkes kurar ve senin ağına katılır, sonra oyunun onların LAN sekmesinde görünür.",
+    "hamachi": "Hamachi, birçok kişinin oyunlar için hâlâ kullandığı eski bir sanal LAN. Herkes ağına ID ve şifresiyle katılır; ücretsiz ağlar 5 kişi alır."
+  },
+  "invite": {
+    "join": "{{game}} oyunuma gel.",
+    "joinNamed": "{{game}} oyunuma gel: \"{{name}}\".",
+    "lanTab": "Oyunda \"Find Servers\", sonra \"LAN\" sekmesini açıp katıl. Ya da konsolu (~) açıp şunu yaz:",
+    "browser": "Bunu tarayıcının adres çubuğuna yapıştır, Steam oyunu açıp sunucuya bağlanır:",
+    "console": "Ya da oyunda konsolu (~) açıp şunu yaz:",
+    "password": "Şifre: {{pw}}",
+    "firstTime": "İlk girişte haritalarımı indirir, bu bir dakika sürebilir."
+  },
+  "copied": "Kopyalandı",
+  "copyFailed": "Kopyalanamadı. Metni seçip kendin kopyala.",
+  "noAddress": "Bu bilgisayarın ağ adresi bulunamadı.",
+  "which": {
+    "title": "Senin oyunun ya da dedicated sunucu",
+    "yours": "Arkadaşlar senin oynadığın oyuna girer: sunucu senin oyunun. Çıkınca, oyun değiştirince ya da oyunun çökünce herkes düşer.",
+    "dedicated": "Daha büyük bir grup ya da bütün bir akşam için dedicated sunucu aç: bu bilgisayarda ya da kiralık bir makinede kendi başına çalışmaya devam eder, sen de herkes gibi oynarsın.",
+    "make": "Dedicated sunucu oluştur",
+    "which": "Hangisini kullanmalıyım?"
+  },
+  "changeFailed": "Paylaşım değiştirilemedi. Tekrar dene.",
+  "unreachable": "Uygulamaya ulaşılamadı.",
+  "opening": "Modemden portu açması isteniyor…",
+  "closing": "Modemdeki port kapatılıyor…",
+  "titleServer": "Kimler girebilir",
+  "title": "Arkadaşlarla oyna",
+  "notInVersion": "Paylaşım uygulamanın bu sürümünde henüz yok.",
+  "loadFailed": "Arkadaşların nasıl bağlandığı yüklenemedi.",
+  "vlan": {
+    "intro": "Önce {{app}} açık olsun ve ağıma katıl ({{site}}).",
+    "install": "{{app}} kur",
+    "running": "Çalışıyor.",
+    "download": "<link>{{app}} indir</link> (ücretsiz), bu bilgisayara ve her arkadaşının bilgisayarına.",
+    "make": "Bir ağ oluştur ve paylaş",
+    "start": "Oyununu başlat",
+    "seeLan": "Aynı {{app}} ağındaki arkadaşlar sunucunu <b>Sunucu Bul</b> penceresinin <b>LAN</b> sekmesinde görür ya da aşağıdaki adresi kullanır.",
+    "zerotierHint": "my.zerotier.com adresinde ücretsiz bir ağ oluştur, ZeroTier uygulamasından Network ID ile katıl ve ID'yi arkadaşlarına gönder. Katıldıklarında ağın üye listesinden onayla.",
+    "radminMac": "Radmin VPN sadece Windows'ta çalışır, yani Mac'ten çalışmaz.",
+    "radminHint": "Radmin VPN'de Network menüsünden Create network'ü seç, bir ad ve şifre ver, katılabilmeleri için ikisini de arkadaşlarına gönder.",
+    "hamachiFree": "Ücretsiz plan ağ başına 5 kişiye izin verir.",
+    "hamachiHint": "Hamachi'de ID ve şifreyle yeni bir ağ oluştur, katılabilmeleri için ikisini de arkadaşlarına gönder."
+  },
+  "lan": {
+    "same": "Herkesi aynı ağa al",
+    "sameNote": "Aynı Wi-Fi ya da aynı modeme kablolu bağlı.",
+    "startServer": "Sunucuyu başlat",
+    "startGame": "Oyununu başlat",
+    "mac": "Bir arkadaşın ilk kez girdiğinde Mac'in oyun (CrossOver) için gelen bağlantılara izin verilip verilmeyeceğini sorabilir: \"İzin Ver\"e tıkla.",
+    "windows": "İlk seferde Windows oyunun güvenlik duvarından geçmesine izin verilip verilmeyeceğini sorabilir: özel ağlarda izin ver. Arkadaşların hâlâ göremiyorsa Windows bu Wi-Fi'ı herkese açık sanıyor olabilir: \"Ayarlar > Ağ ve internet\" altında Wi-Fi ağını aç ve \"Özel ağ\" seçeneğini seç.",
+    "join": "Arkadaşlar LAN sekmesinden girer",
+    "joinNote": "Counter-Strike'ta <b>Sunucu Bul</b>'u ve <b>LAN</b> sekmesini aç, sunucun orada.",
+    "joinNoteNamed": "Counter-Strike'ta <b>Sunucu Bul</b>'u ve <b>LAN</b> sekmesini aç, sunucun orada \"{{name}}\" adıyla."
+  },
+  "direct": {
+    "open": "Modemde portu aç",
+    "openInfo": "Arkadaşlar doğrudan senin bilgisayarına bağlanır, yani ping olabildiğince düşük. Modeminde UPnP'nin açık olması gerekir; internet sağlayıcın tek bir adresi birden fazla müşteriye veriyorsa çalışmaz.",
+    "note": "Loner-Strike modeminden oyun trafiğini bu bilgisayara yönlendirmesini ister (UPnP) ve sen durdurunca ya da çıkınca tekrar kapatır.",
+    "elsewhereServer": "Doğrudan bağlantı şu an {{port}} portu için açık. Burada başlatmak onu bu sunucuya taşır.",
+    "elsewhereGame": "Doğrudan bağlantı şu an {{port}} portu için açık. Burada başlatmak onu bu oyuna taşır.",
+    "stop": "Durdur",
+    "stopping": "Durduruluyor…",
+    "start": "Başlat",
+    "asking": "Modeme soruluyor…",
+    "shared": "İnternet bağlantın adresini başka müşterilerle paylaşıyor (mobil ve bazı fiber sağlayıcılarda yaygın), yani arkadaşlar sana doğrudan ulaşamaz. Onun yerine playit.gg kullan.",
+    "send": "Arkadaşlarına adresini gönder",
+    "sendNoteWho": "Bu, evinin internet adresi; sadece arkadaşlarınla paylaş. \"Kimler girebilir\" altından bir giriş şifresi koy.",
+    "sendNoteServer": "Bu, evinin internet adresi; sadece arkadaşlarınla paylaş. \"Sunucun\" bölümünden bir giriş şifresi koy."
+  },
+  "playit": {
+    "account": "Ücretsiz bir playit.gg hesabı aç",
+    "accountInfo": "playit.gg oyun trafiğini kendi sunucularından geçirir, yani modemine dokunmazsın ve arkadaşlar hiçbir şey kurmaz. Ping, aktarıcının ne kadar uzakta olduğuna göre \"Doğrudan\" bağlantıdan biraz yüksektir.",
+    "done": "Bitti.",
+    "signUp": "<link>playit.gg'ye kaydol</link>, sonra gönderdikleri e-postayı onayla. Ücretsiz plan yeterli.",
+    "connect": "Bu bilgisayarı hesabına bağla",
+    "disconnect": "Bağlantıyı kes",
+    "disconnecting": "Bağlantı kesiliyor…",
+    "disconnectAsk": "playit.gg bağlantısı kesilsin mi? Tekrar onaylaman gerekecek.",
+    "retry": "Tekrar dene",
+    "connecting": "Bağlanılıyor…",
+    "approve": "Bu bilgisayarı onaylamak için playit.gg'yi aç",
+    "comeBack": ", sonra geri gel.",
+    "waitingApprove": "Onaylaman bekleniyor…",
+    "waitingPage": "Sayfanın açılması bekleniyor…",
+    "cancel": "İptal",
+    "canceling": "İptal ediliyor…",
+    "connectBtn": "playit.gg'ye bağlan",
+    "share": "Oyunu paylaş",
+    "onlyOpen": "Paylaşım sadece Loner-Strike açıkken çalışır.",
+    "onceConnected": "Bu bilgisayar bağlanınca kullanılabilir.",
+    "elsewhereServer": "playit.gg şu an oyununu ya da başka bir sunucuyu paylaşıyor. Burada başlatmak onu taşır.",
+    "elsewhereGame": "playit.gg şu an bir sunucuyu paylaşıyor. Burada başlatmak onu taşır.",
+    "stopSharing": "Paylaşımı durdur",
+    "stopping": "Durduruluyor…",
+    "startSharing": "Paylaşımı başlat",
+    "starting": "Başlatılıyor…"
+  },
+  "tailscale": {
+    "intro": "Önce Tailscale açık olsun ve seninle paylaştığım ağda oturum aç (tailscale.com/download).",
+    "install": "Bu bilgisayara Tailscale kur",
+    "installInfo": "Tailscale, senin cihazların ve davet ettiğin arkadaşların için özel bir ağ. Oyununa sadece ağdakiler ulaşabilir; her arkadaşın da Tailscale kurar.",
+    "installed": "Kurulu.",
+    "download": "Tailscale'i indir (ücretsiz) ve oturum aç.",
+    "turnOn": "Aç",
+    "connectedAs": "Bağlı: {{name}}.",
+    "openApp": "Tailscale uygulamasını açıp bağlan.",
+    "openAppMac": "Menü çubuğundan Tailscale uygulamasını açıp bağlan.",
+    "openAppWindows": "Sistem tepsisinden Tailscale uygulamasını açıp bağlan.",
+    "after": "Kurduktan sonra.",
+    "letIn": "Arkadaşını içeri al",
+    "letInNote": "Arkadaşın da Tailscale kurar. Sonra <link>Tailscale yönetim konsolundan</link> bu bilgisayarı onunla paylaş ya da onu ağına davet et."
+  },
+  "server": {
+    "pwRule": "Şifrelerde harf, rakam, - ve _ kullanılabilir.",
+    "savedFor": "Kaydedildi: {{name}}",
+    "savedServer": "Kaydedildi. Sunucu başlayınca uygulanır.",
+    "savedApplied": "Kaydedildi ve oyuna uygulandı",
+    "savedGame": "Kaydedildi. Oyun başlatınca uygulanır.",
+    "title": "Sunucun",
+    "name": "Sunucu adı",
+    "nameInfo": "Sunucu listesinde ve skor tablosunda gösterilir.",
+    "namePlaceholder": "Mesela Cuma gecesi fragları",
+    "pw": "Giriş şifresi",
+    "pwInfo": "Nasıl bağlanırsa bağlansın, giren herkesin buna ihtiyacı var. Davet mesajında yer alır.",
+    "pwPlaceholder": "Şifre yok",
+    "makeOne": "Oluştur",
+    "pwNote": "Harf, rakam, - ve _. Adresi olan herkesin girmesi için boş bırak.",
+    "save": "Kaydet",
+    "saving": "Kaydediliyor…"
+  },
+  "vps": {
+    "note": "{{name}}, {{host}} üzerinde çalışıyor, yani arkadaşlar doğrudan ona bağlanır. Steam'de Counter-Strike'a ihtiyaçları var.",
+    "canJoin": "Arkadaşlar artık girebilir",
+    "startServer": "Sunucuyu başlat, arkadaşlar girebilsin",
+    "copyAddress": "Adresi kopyala",
+    "firewall": "Arkadaşlar bağlanamıyorsa sağlayıcının güvenlik duvarında (security list, security group ya da firewall group) UDP {{port}} portunun açık olduğunu kontrol et. Kurulum portu makinenin kendisinde açtı ama sağlayıcıda açmadı."
+  },
+  "sendThis": "Bunu arkadaşlarına gönder",
+  "copyMessage": "Mesajı kopyala",
+  "note": "Steam'de Counter-Strike'a ihtiyaçları var. Nasıl bağlanacaklarını seç.",
+  "noteServer": "Arkadaşlar şu sunucuya girer: {{name}}. Steam'de Counter-Strike'a ihtiyaçları var. Nasıl bağlanacaklarını seç.",
+  "lanOnly": "Bu sunucu sadece senin ağındakileri içeri alır. Bunu kullanmak için \"Kimler girebilir\" altında \"Adresi olan herkes\" ya da \"Steam'de listelenir\" seçeneğini seç, sonra kaydet.",
+  "how": "Arkadaşlar nasıl bağlanır",
+  "cantGetIn": "Arkadaşlar giremiyor mu? <link>Neleri kontrol etmeli</link>.",
+  "startGame": "Oyunu başlat, arkadaşlar girebilsin",
+  "fullServer": "Sunucu dolu, arkadaşlara yer yok. <tab>Genel bakış</tab> sekmesinden oyuncu slotu ekle.",
+  "fullGame": "Oyunun dolu, arkadaşlara yer yok.",
+  "fullBots": "Sunucu botlarla dolu, arkadaşlara yer yok.",
+  "makeRoom": "Yer aç",
+  "makingRoom": "Yer açılıyor…",
+  "kicking": "Yer açmak için botlar kickleniyor…",
+  "inGame": "Oyununda: {{names}}",
+  "inviteHere": "Arkadaşlar bağlanabildiğinde davetin burada görünür."
+}

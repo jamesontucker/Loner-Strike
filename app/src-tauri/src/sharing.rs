@@ -399,7 +399,7 @@ impl Sharing {
                 return Ok(());
             }
             if Instant::now() > give_up {
-                return Err("The setup link expired. Start again.".into());
+                return Err(crate::i18n::Msg::new("sharing.theSetupLinkExpiredStart", "The setup link expired. Start again.").en().into());
             }
             let step = call("/claim/setup", json!({"code": code, "agent_type": "self-managed", "version": VERSION}), None)?;
             let step = step.as_str().unwrap_or("");
@@ -420,7 +420,7 @@ impl Sharing {
                 return Ok(());
             }
             if Instant::now() > give_up {
-                return Err("The setup link expired. Start again.".into());
+                return Err(crate::i18n::Msg::new("sharing.theSetupLinkExpiredStart", "The setup link expired. Start again.").en().into());
             }
             match call("/claim/exchange", json!({"code": code}), None) {
                 Ok(d) => break d["secret_key"].as_str().map(String::from).ok_or("playit.gg sent no key.")?,
@@ -454,7 +454,7 @@ impl Sharing {
         let name = clean_name(name);
         let password = password.trim().to_string();
         if !password_ok(&password) {
-            return Err("Passwords can use letters, numbers, - and _ (up to 24).".into());
+            return Err(crate::i18n::Msg::new("browser.passwordsCanUseLettersNumbers", "Passwords can use letters, numbers, - and _ (up to 24).").en().into());
         }
         let _ = std::fs::write(data.join("friends.json"), json!({"name": name, "password": password}).to_string());
         let mut lines = Vec::new();

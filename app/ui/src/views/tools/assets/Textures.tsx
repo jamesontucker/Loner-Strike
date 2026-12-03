@@ -11,6 +11,8 @@ import { exportPng, mapTextureUrl, pickPicture, previewTexture, saveTexture, use
 import { matches, searchWords } from "../common/search";
 import { useAssetImport } from "../common/AssetImport";
 import { MakeSpriteButton } from "../common/SpriteMaker";
+import { tr, Trans, useLang, type Vars } from "../../../i18n";
+const tx = (k: string, v?: Vars) => tr(k, v, "assets");
 
 /** "all", "maps" (textures inside maps) or "folder/name.wad" */
 type Source = string;
@@ -52,17 +54,18 @@ export function Textures() {
     })) : [],
   });
 
+  const lang = useLang((s) => s.lang);
   const items: Item[] = useMemo(() => {
     if (scope === "maps") {
       const u = usage.data;
       if (!u) return [];
-      return u.embedded.map(([m, name, w, h]) => ({ name, width: w, height: h, url: mapTextureUrl(u.maps[m], name), where: `Inside ${u.maps[m]}`, source: { kind: "map", map: u.maps[m], tex: name } as ExportSource }));
+      return u.embedded.map(([m, name, w, h]) => ({ name, width: w, height: h, url: mapTextureUrl(u.maps[m], name), where: tx("inside", { maps: u.maps[m] }), source: { kind: "map", map: u.maps[m], tex: name } as ExportSource }));
     }
     const from = (w: WadInfo, ts: WadTexture[]) =>
       ts.map((t) => ({ name: t.name, width: t.width, height: t.height, url: wadTextureUrl(w.folder, w.name, t.name), where: `${w.folder}/${w.name}`, kind: t.kind, source: { kind: "wad", folder: w.folder, wad: w.name, tex: t.name } as ExportSource }));
     if (scope === "all") return readable.flatMap((w, i) => from(w, all[i]?.data ?? []));
     return one && single.data ? from(one, single.data) : [];
-  }, [scope, usage.data, single.data, one, all, readable]);
+  }, [scope, usage.data, single.data, one, all, readable, lang]);
 
   const found = needle ? items.filter((t) => matches(searchWords(needle), t.name)) : items;
   useEffect(() => setShown(PAGE), [source, needle]);
@@ -70,7 +73,6 @@ export function Textures() {
   const loading = scope === "maps" ? usage.isLoading : scope === "all" ? all.some((x) => x.isLoading) : single.isLoading;
   const error = (scope === "maps" ? usage.error : single.error) as Error | null;
   const unreadable = list.filter((w) => w.error);
-  const inWords = scope === "all" ? "every texture file" : scope === "maps" ? "maps" : one?.name ?? "";
 
   if (wads.isLoading) return <Skeleton rows={6} />;
   if (wads.error) return <LoadError text={(wads.error as Error).message} onRetry={() => wads.refetch()} />;
@@ -79,24 +81,24 @@ export function Textures() {
     <div className="assets-split">
       <div className="panel assets-browse">
         <div className="row assets-filters">
-          <input className="search assets-search" type="search" placeholder="Search textures by name" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search textures" />
-          <select value={source} onChange={(e) => (setSource(e.target.value), setChosen(true))} aria-label="Where from">
-            <option value="all">Every WAD ({readable.length})</option>
-            <option value="maps">Inside maps</option>
+          <input className="search assets-search" type="search" placeholder={tx("searchTexturesName")} value={q} onChange={(e) => setQ(e.target.value)} aria-label={tx("searchTextures")} />
+          <select value={source} onChange={(e) => (setSource(e.target.value), setChosen(true))} aria-label={tx("whereFrom")}>
+            <option value="all"><Trans t={tx} k="everyWad" vars={{ count: readable.length }} /></option>
+            <option value="maps">{tx("insideMaps")}</option>
             {list.map((w) => (
               <option key={wadKey(w)} value={wadKey(w)} disabled={!!w.error} title={w.error || undefined}>
-                {w.name} ({w.folder}){w.custom ? " · yours" : ""}{w.error ? " · can't be read" : w.textures != null ? ` · ${w.textures}` : ""}
+                {w.name} ({w.folder}){w.custom ? tx("yours") : ""}{w.error ? tx("cantRead") : w.textures != null ? ` · ${w.textures}` : ""}
               </option>
             ))}
           </select>
-          <button className="btn" onClick={() => setMaking((v) => !v)} aria-expanded={making}>Make your own…</button>
+          <button className="btn" onClick={() => setMaking((v) => !v)} aria-expanded={making}>{tx("makeOwn")}</button>
           <MakeSpriteIntoGame />
         </div>
         {one?.error && <p className="muted">{one.error}</p>}
         {unreadable.length > 0 && (
           <details className="assets-unreadable">
             <summary className="muted">
-              {unreadable.length} texture file{unreadable.length === 1 ? "" : "s"} can't be read
+              <Trans t={tx} k="textureFileCanTBe" vars={{ count: unreadable.length }} />
             </summary>
             <ul>
               {unreadable.map((w) => (
@@ -111,24 +113,24 @@ export function Textures() {
         <p className="muted assets-count">
           {loading ? (
             <>
-              <span className="spinner" aria-hidden="true" /> Reading textures…
+              <span className="spinner" aria-hidden="true" /> {tx("readingTextures")}
             </>
           ) : (
-            `${found.length} texture${found.length === 1 ? "" : "s"}${needle ? ` matching "${q.trim()}" in ${inWords}` : ""}`
+            (needle ? tx(scope === "all" ? "textureCountMatchingAll" : scope === "maps" ? "textureCountMatchingMaps" : "textureCountMatching", { count: found.length, query: q.trim(), where: one?.name ?? "" }) : tx("textureCount", { count: found.length }))
           )}
-          {scope === "maps" && " · textures that maps carry inside them"}
+          {scope === "maps" && tx("mapsScopeSuffix")}
           {needle && chosen && scope !== "all" && scope !== "maps" && (
             <>
               {" · "}
               <button type="button" className="link" onClick={() => setChosen(false)}>
-                Search every texture file
+                {tx("searchTextureFile")}
               </button>
             </>
           )}
         </p>
         {error ? <LoadError text={error.message} /> : loading && !items.length ? <Skeleton rows={4} /> : (
           <>
-            <ul className="assets-grid" aria-label="Textures">
+            <ul className="assets-grid" aria-label={tx("textures")}>
               {found.slice(0, shown).map((t) => (
                 <li key={`${t.where}/${t.name}`}>
                   <button className="assets-tile" aria-pressed={picked?.url === t.url} onClick={() => setPicked(t)} title={`${t.name} · ${t.width}×${t.height} · ${t.where}`}>
@@ -141,7 +143,7 @@ export function Textures() {
             </ul>
             {found.length > shown && (
               <div className="row assets-more">
-                <button className="btn" onClick={() => setShown((n) => n + PAGE)}>Show more ({found.length - shown} left)</button>
+                <button className="btn" onClick={() => setShown((n) => n + PAGE)}><Trans t={tx} k="showMoreLeft" vars={{ left: found.length - shown }} /></button>
               </div>
             )}
           </>
@@ -161,8 +163,8 @@ function TextureDetail({ item }: { item: Item | null }) {
   if (!item) {
     return (
       <div className="panel assets-detail">
-        <h3>Pick a texture</h3>
-        <p className="muted measure">Click any texture to see it large, how big it is, and which of your maps use it.</p>
+        <h3>{tx("pickTexture")}</h3>
+        <p className="muted measure">{tx("clickTextureSeeLarge")}</p>
       </div>
     );
   }
@@ -175,39 +177,39 @@ function TextureDetail({ item }: { item: Item | null }) {
     const r = await exportPng(item.source);
     setSaving(false);
     if (r.cancelled) return;
-    if (r.error || !r.ok) return toast(r.error || "Couldn't save the picture.", true);
-    toast(r.message || "Saved.");
+    if (r.error || !r.ok) return toast(r.error || tx("couldntSavePicture"), true);
+    toast(r.message || tx("saved"));
   };
   return (
     <div className="panel assets-detail">
       <h3 className="assets-detail-name">{item.name}</h3>
       <div className="assets-big">
-        <img src={item.url} alt={`The texture ${item.name}`} width={item.width * zoom} height={item.height * zoom} />
+        <img src={item.url} alt={tx("texture", { name: item.name })} width={item.width * zoom} height={item.height * zoom} />
       </div>
       <dl className="assets-facts">
-        <dt>Size</dt>
-        <dd>{item.width} × {item.height}{zoom > 1 ? <span className="muted"> (shown {zoom}× bigger)</span> : null}</dd>
-        <dt>From</dt>
-        <dd>{item.where}{item.kind === "decal" ? <span className="muted"> · a decal</span> : null}</dd>
-        {flags && (<><dt>Special</dt><dd>{flags}</dd></>)}
+        <dt>{tx("size")}</dt>
+        <dd>{item.width} × {item.height}{zoom > 1 ? <span className="muted"> {" "}<Trans t={tx} k="shownBigger" vars={{ zoom }} /></span> : null}</dd>
+        <dt>{tx("from")}</dt>
+        <dd>{item.where}{item.kind === "decal" ? <span className="muted"> {tx("decal")}</span> : null}</dd>
+        {flags && (<><dt>{tx("special")}</dt><dd>{flags}</dd></>)}
       </dl>
       <div className="row">
-        <BusyButton className="btn" busy={saving} label="Save as picture…" busyLabel="Saving…" onClick={save} />
+        <BusyButton className="btn" busy={saving} label={tx("savePicture")} busyLabel={tx("saving")} onClick={save} />
       </div>
       <h4>
-        Used by {usage.isLoading ? "…" : `${maps.length} map${maps.length === 1 ? "" : "s"}`}{" "}
-        <Info text="Maps whose textures include one with this name. A map takes each texture from the first of its WADs (or itself) that has it." />
+        {tx("used")} {usage.isLoading ? "…" : tx("mapCount", { count: maps.length })}{" "}
+        <Info text={tx("mapsWhoseTexturesInclude")} />
       </h4>
-      {usage.isLoading ? <p className="muted">Looking through your maps… <span className="spinner" aria-hidden /></p> : maps.length === 0 ? (
-        <p className="muted">None of your maps use it.</p>
+      {usage.isLoading ? <p className="muted">{tx("lookingThroughMaps")} <span className="spinner" aria-hidden /></p> : maps.length === 0 ? (
+        <p className="muted">{tx("noneMapsUse")}</p>
       ) : (
         <ul className="assets-maps">
           {(allMaps ? maps : maps.slice(0, 24)).map((m) => (
             <li key={m}>
-              <button className="link" onClick={() => useNav.getState().go("tools", `map:${m}`)} title="Open in the map viewer">{m}</button>
+              <button className="link" onClick={() => useNav.getState().go("tools", `map:${m}`)} title={tx("openMapViewer")}>{m}</button>
             </li>
           ))}
-          {!allMaps && maps.length > 24 && <li><button className="link" onClick={() => setAllMaps(true)}>and {maps.length - 24} more</button></li>}
+          {!allMaps && maps.length > 24 && <li><button className="link" onClick={() => setAllMaps(true)}>{tx("andMore", { count: maps.length - 24 })}</button></li>}
         </ul>
       )}
     </div>
@@ -216,11 +218,11 @@ function TextureDetail({ item }: { item: Item | null }) {
 
 /** What a texture name's first character means to the game. */
 function describe(name: string): string | null {
-  if (name.startsWith("{")) return "See-through where it's blue";
-  if (name.startsWith("!") || name.startsWith("*")) return "Water";
-  if (/^\+[0-9a-j]/i.test(name)) return "Animated (one frame of a set)";
-  if (/^-[0-9]/.test(name)) return "Random tiling";
-  if (/^sky$/i.test(name)) return "Sky";
+  if (name.startsWith("{")) return tx("seeThroughBlue");
+  if (name.startsWith("!") || name.startsWith("*")) return tx("water");
+  if (/^\+[0-9a-j]/i.test(name)) return tx("animatedOneFrameSet");
+  if (/^-[0-9]/.test(name)) return tx("randomTiling");
+  if (/^sky$/i.test(name)) return tx("sky");
   return null;
 }
 
@@ -255,7 +257,7 @@ function MakeTexture({ onDone }: { onDone: (wad: string | null) => void }) {
       if (!live) return;
       setPreviewing(false);
       if (r.error || !r.png) {
-        setProblem(r.error || "Couldn't make the texture.");
+        setProblem(r.error || tx("couldntMakeTexture"));
         setPreview(null);
       } else {
         setProblem(null);
@@ -273,7 +275,7 @@ function MakeTexture({ onDone }: { onDone: (wad: string | null) => void }) {
     const r = await pickPicture();
     setBusy(null);
     if (r.cancelled) return;
-    if (r.error || !r.name) return toast(r.error || "Couldn't open that picture.", true);
+    if (r.error || !r.name) return toast(r.error || tx("couldntOpenPicture"), true);
     setPicture({ name: r.name, width: r.width ?? 0, height: r.height ?? 0 });
     if (r.suggested) setName(r.suggested);
   };
@@ -281,8 +283,8 @@ function MakeTexture({ onDone }: { onDone: (wad: string | null) => void }) {
     setBusy("save");
     const r = await saveTexture({ name, size: Number(size), wad });
     setBusy(null);
-    if (r.error || !r.ok) return toast(r.error || "Couldn't save the texture.", true);
-    toast(r.message || "Texture saved.");
+    if (r.error || !r.ok) return toast(r.error || tx("couldntSaveTexture"), true);
+    toast(r.message || tx("textureSaved"));
     await qc.invalidateQueries({ queryKey: ["tools", "assets", "wads"] });
     await qc.invalidateQueries({ queryKey: ["tools", "assets", "wad"] });
     onDone(r.wad ?? null);
@@ -290,33 +292,33 @@ function MakeTexture({ onDone }: { onDone: (wad: string | null) => void }) {
 
   return (
     <div className="assets-make">
-      <h4>Make your own texture</h4>
+      <h4>{tx("makeOwnTexture")}</h4>
       <p className="muted measure">
-        A picture becomes a texture in a WAD of yours in the cstrike folder, ready for maps you make. Start the name with {"{"} to make its clear parts see-through.
+        {tx("pictureBecomesTextureWad")}
       </p>
       <div className="row assets-make-body">
         <div className="assets-make-preview">
-          {preview ? <img src={preview.png} alt="Your texture as the game draws it" /> : <span className="muted">{picture ? (problem ?? "Making a preview…") : "No picture yet"}</span>}
-          {previewing && preview && <span className="spinner assets-make-busy" aria-label="Updating the preview" />}
+          {preview ? <img src={preview.png} alt={tx("textureGameDraws")} /> : <span className="muted">{picture ? (problem ?? tx("makingPreview")) : tx("noPictureYet")}</span>}
+          {previewing && preview && <span className="spinner assets-make-busy" aria-label={tx("updatingPreview")} />}
         </div>
         <div className="assets-make-form">
           <Rows>
-            <Row name="Picture" note={picture ? `${picture.name} · ${picture.width} × ${picture.height}` : undefined}>
-              <BusyButton className="btn" busy={busy === "pick"} label={picture ? "Choose another…" : "Choose a picture…"} busyLabel="Opening…" onClick={pick} />
+            <Row name={tx("picture")} note={picture ? `${picture.name} · ${picture.width} × ${picture.height}` : undefined}>
+              <BusyButton className="btn" busy={busy === "pick"} label={picture ? tx("chooseAnother") : tx("choosePicture")} busyLabel={tx("opening")} onClick={pick} />
             </Row>
-            <Row name="Texture name" note="Up to 15 letters, digits, _ or -">
-              <input className="search" aria-label="Texture name" value={name} maxLength={15} onChange={(e) => setName(e.target.value.toLowerCase())} spellCheck={false} />
+            <Row name={tx("textureName")} note={tx("n15LettersDigits")}>
+              <input className="search" aria-label={tx("textureName")} value={name} maxLength={15} onChange={(e) => setName(e.target.value.toLowerCase())} spellCheck={false} />
             </Row>
-            <Row name="Biggest side" note={preview ? `Comes out ${preview.width} × ${preview.height}` : undefined}>
-              <Segmented values={SIZES.join(" ")} labels={SIZES.join("|")} current={size} onPick={setSize} label="Biggest side" />
+            <Row name={tx("biggestSide")} note={preview ? tx("comes", { width: preview.width, height: preview.height }) : undefined}>
+              <Segmented values={SIZES.join(" ")} labels={SIZES.join("|")} current={size} onPick={setSize} label={tx("biggestSide")} />
             </Row>
-            <Row name="Save in" note="A WAD you made here, or a new one">
-              <span className="row nowrap"><input className="search" aria-label="WAD to save in" value={wad} maxLength={40} onChange={(e) => setWad(e.target.value)} spellCheck={false} /><span className="muted">.wad</span></span>
+            <Row name={tx("saveAlt")} note={tx("wadMadeNewOne")}>
+              <span className="row nowrap"><input className="search" aria-label={tx("wadSave")} value={wad} maxLength={40} onChange={(e) => setWad(e.target.value)} spellCheck={false} /><span className="muted">.wad</span></span>
             </Row>
           </Rows>
           <div className="row assets-make-actions">
-            <BusyButton className="btn primary" busy={busy === "save"} disabled={!preview || !wad.trim()} label="Save texture" busyLabel="Saving…" onClick={save} />
-            <button className="btn" onClick={() => onDone(null)}>Close</button>
+            <BusyButton className="btn primary" busy={busy === "save"} disabled={!preview || !wad.trim()} label={tx("saveTexture")} busyLabel={tx("saving")} onClick={save} />
+            <button className="btn" onClick={() => onDone(null)}>{tx("close")}</button>
           </div>
         </div>
       </div>

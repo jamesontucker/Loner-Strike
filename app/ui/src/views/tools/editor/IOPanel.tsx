@@ -12,10 +12,11 @@ import type { Vec3 } from "../viewer/coords";
 import type { DocEntity } from "./editorApi";
 import { chainOf, ioLinks, KIND_COLOR, KIND_WORD, type IoLink } from "./ioGraph";
 import { keyOf, originOf, useEditor, type BrushGeo } from "./store";
+import { tr } from "../../../i18n";
 
 type Filter = "all" | "broken" | "chain";
 
-const label = (e: DocEntity | undefined) => (e ? `${e.classname}${keyOf(e.keys, "targetname") ? ` “${keyOf(e.keys, "targetname")}”` : ` #${e.id}`}` : "?");
+const label = (e: DocEntity | undefined) => (e ? (keyOf(e.keys, "targetname") ? tr("editor:iOPanel.entityNamed", { classname: e.classname, name: keyOf(e.keys, "targetname") }) : tr("editor:iOPanel.entityNumber", { classname: e.classname, id: e.id })) : "?");
 
 function centre(e: DocEntity, brushes: Map<number, BrushGeo>): Vec3 | null {
   if (!e.brushes.length) return originOf(e.keys);
@@ -60,47 +61,47 @@ export function IOPanel() {
   const remove = (l: IoLink) => void s.cmd({ op: "set_key", entity: l.from, key: l.key, value: "" });
 
   return (
-    <section className="tools-panel p5-io" aria-label="What triggers what">
+    <section className="tools-panel p5-io" aria-label={tr("editor:iOPanel.whatTriggers")}>
       <div className="row p5-io-head">
         <span className="small-note">
-          {links.length} link{links.length === 1 ? "" : "s"}
+          {tr("editor:count.links", { count: links.length })}
           {broken.length ? (
             <>
               {" · "}
-              <b className="p5-io-bad">{broken.length} broken</b>
+              <b className="p5-io-bad">{tr("editor:iOPanel.nBroken", { count: broken.length })}</b>
             </>
           ) : (
-            " · none broken"
+            tr("editor:iOPanel.noneBroken")
           )}
         </span>
         <span className="push" />
-        <div className="seg" role="group" aria-label="Show">
+        <div className="seg" role="group" aria-label={tr("editor:iOPanel.show")}>
           {(
             [
-              ["all", "All"],
-              ["broken", "Broken"],
-              ["chain", "Picked chain"],
+              ["all", tr("editor:iOPanel.filter.all")],
+              ["broken", tr("editor:iOPanel.filter.broken")],
+              ["chain", tr("editor:iOPanel.filter.chain")],
             ] as const
           ).map(([id, l]) => (
-            <button key={id} type="button" aria-pressed={filter === id} disabled={id === "chain" && picked == null} title={id === "chain" ? "What the picked entity sets off down the line, and what leads to it" : undefined} onClick={() => setFilter(id)}>
+            <button key={id} type="button" aria-pressed={filter === id} disabled={id === "chain" && picked == null} title={id === "chain" ? tr("editor:iOPanel.whatThePickedEntitySets") : undefined} onClick={() => setFilter(id)}>
               {l}
             </button>
           ))}
         </div>
       </div>
-      <input type="search" className="p5-io-search" placeholder="Find a name or a class" aria-label="Find in the links" value={q} onChange={(e) => setQ(e.target.value)} />
+      <input type="search" className="p5-io-search" placeholder={tr("editor:iOPanel.findAName")} aria-label={tr("editor:iOPanel.findInTheLinks")} value={q} onChange={(e) => setQ(e.target.value)} />
       <p className="small-note muted p5-io-legend">
         {(["fires", "kills", "master", "names"] as const).map((k) => (
           <span key={k}>
             <i style={{ background: KIND_COLOR[k] }} /> {KIND_WORD[k]}
           </span>
         ))}
-        <span>Pick an entity to see its chain as arrows.</span>
+        <span>{tr("editor:iOPanel.pickAnEntityToSee")}</span>
       </p>
       {!links.length ? (
-        <p className="small-note muted">Nothing triggers anything yet. Give an entity a name (targetname) and point another's target at it: a button at a door, a trigger at a multi_manager.</p>
+        <p className="small-note muted">{tr("editor:iOPanel.nothingTriggersAnythingYetGive")}</p>
       ) : !groups.size ? (
-        <p className="small-note muted">Nothing matches.</p>
+        <p className="small-note muted">{tr("editor:iOPanel.nothingMatches")}</p>
       ) : (
         <ul className="p5-io-list" role="list">
           {[...groups.entries()].slice(0, 400).map(([from, ls]) => {
@@ -109,10 +110,10 @@ export function IOPanel() {
             return (
               <li key={from} className={`p5-io-group${hot ? " hot" : ""}${from === picked ? " picked" : ""}`}>
                 <div className="p5-io-from">
-                  <button type="button" className="linklike" onClick={() => pick(from)} onDoubleClick={() => look(e)} title="Pick it (double-click: look at it)">
+                  <button type="button" className="linklike" onClick={() => pick(from)} onDoubleClick={() => look(e)} title={tr("editor:iOPanel.pickItDoubleClickLook")}>
                     {label(e)}
                   </button>
-                  <button type="button" className="btn small icon" aria-label={`Frame ${label(e)}`} title="Frame it: bring it into the middle of the view" onClick={() => look(e)}>
+                  <button type="button" className="btn small icon" aria-label={tr("editor:iOPanel.frameEntity", { entity: label(e) })} title={tr("editor:iOPanel.frameItBring")} onClick={() => look(e)}>
                     ◎
                   </button>
                 </div>
@@ -128,15 +129,15 @@ export function IOPanel() {
                           </button>
                         ))
                       ) : (
-                        <span className="p5-io-bad" title="No entity has this name (targetname), so nothing happens">
-                          “{l.name}”: nothing has this name
+                        <span className="p5-io-bad" title={tr("editor:iOPanel.noEntityHasThisName")}>
+                          {tr("editor:iOPanel.nothingHasThisName", { name: l.name })}
                         </span>
                       )}
-                      {l.delay != null && l.delay > 0 && <span className="muted">after {l.delay} s</span>}
+                      {l.delay != null && l.delay > 0 && <span className="muted">{tr("editor:iOPanel.afterSeconds", { seconds: l.delay })}</span>}
                       {l.key !== l.kind && l.key !== "target" && <span className="muted mono p5-io-key">{l.key}</span>}
                       {!l.to.length && (
-                        <button type="button" className="btn small" title={`Remove the key “${l.key}” from ${label(e)} (undoable)`} onClick={() => remove(l)}>
-                          Remove
+                        <button type="button" className="btn small" title={tr("editor:iOPanel.removeTheKeyFromUndoable", { key: l.key, entity: label(e) })} onClick={() => remove(l)}>
+                          {tr("editor:iOPanel.remove")}
                         </button>
                       )}
                     </li>

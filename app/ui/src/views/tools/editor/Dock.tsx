@@ -13,6 +13,7 @@ import { useEditor } from "./store";
 import { AREAS, closePanel, dockTo, floatPanel, panelWindows, popOut, useDock, type AreaId, type Float } from "./dockState";
 import { DOCK_PANELS, panelById } from "./dockPanels";
 import { useCompileRun } from "./compileApi";
+import { tr } from "../../../i18n";
 
 
 /** One panel failing doesn't take the editor down with it: it says so, with a way back. */
@@ -25,9 +26,9 @@ class PanelBoundary extends Component<{ title: string; children: ReactNode }, { 
     if (!this.state.failed) return this.props.children;
     return (
       <section className="tools-panel">
-        <p className="small-note">The {this.props.title} panel stopped working.</p>
+        <p className="small-note">{tr("editor:dock.thePanelStoppedWorking", { title: this.props.title })}</p>
         <button type="button" className="btn small" onClick={() => this.setState({ failed: null })}>
-          Try again
+          {tr("editor:dock.tryAgain")}
         </button>
       </section>
     );
@@ -65,8 +66,8 @@ function FoldButton() {
       type="button"
       className="ed-dock-more ed-dock-fold"
       aria-expanded={!folded}
-      aria-label={folded ? "Open the bottom panels" : "Fold the bottom panels"}
-      title={folded ? "Open the bottom panels" : "Fold the bottom panels to their tabs (the views get the room)"}
+      aria-label={folded ? tr("editor:dock.openTheBottomPanels") : tr("editor:dock.foldTheBottomPanels")}
+      title={folded ? tr("editor:dock.openTheBottomPanels") : tr("editor:dock.theirTabsTheViews")}
       onClick={() => useDock.getState().set({ bottomFolded: !folded })}
     >
       {folded ? "▴" : "▾"}
@@ -96,8 +97,8 @@ function Tabs({ area }: { area: AreaId }) {
             aria-selected={a.active === id}
             aria-pressed={a.active === id}
             className={p.bad?.() ? "editor-tab-bad" : undefined}
-            aria-label={busy ? `${p.label?.() ?? p.title} (running)` : undefined}
-            title={`${p.subtitle ? `${p.subtitle}. ` : ""}Drag to move it: along the tabs, to another side, or onto the view to float it`}
+            aria-label={busy ? tr("editor:dock.running", { name: p.label?.() ?? p.title }) : undefined}
+            title={`${p.subtitle ? `${p.subtitle}. ` : ""}${tr("editor:dock.dragTabHint")}`}
             onPointerDown={(ev) => startPanelDrag(ev, id, () => set({ areas: { ...useDock.getState().areas, [area]: { ...useDock.getState().areas[area], active: id } }, ...(area === "bottom" ? { bottomFolded: false } : {}) }))}
             onKeyDown={(ev) => ev.key === "Enter" && set({ areas: { ...useDock.getState().areas, [area]: { ...a, active: id } }, ...(area === "bottom" ? { bottomFolded: false } : {}) })}
           >
@@ -110,7 +111,7 @@ function Tabs({ area }: { area: AreaId }) {
       {area === "bottom" && <FoldButton />}
       {a.active && (
         <div className="ed-dock-menu">
-          <button ref={more} type="button" className="ed-dock-more" aria-label="Panel options" aria-expanded={menu} title="Float, own window, move, close" onClick={() => setMenu(!menu)}>
+          <button ref={more} type="button" className="ed-dock-more" aria-label={tr("editor:dock.panelOptions")} aria-expanded={menu} title={tr("editor:dock.floatOwnWindowMoveClose")} onClick={() => setMenu(!menu)}>
             ⋯
           </button>
           {menu && <PanelMenu id={a.active} from={area} anchor={more.current} onDone={() => setMenu(false)} />}
@@ -254,11 +255,11 @@ function PanelMenu({ id, from, onDone, anchor }: { id: string; from: AreaId | "f
     </li>
   );
   return createPortal(
-    <ul className="ed-ctx ed-dock-ctx" ref={ref} role="menu" aria-label="Panel options" style={pos}>
-      {from !== "float" && item("Float", () => floatPanel(id))}
-      {item("Open in its own window", () => popOut(id))}
-      {AREAS.filter((a) => a.id !== from).map((a) => item(`Dock: ${a.label}`, () => dockTo(id, a.id)))}
-      {item("Close (View > Panels opens it again)", () => closePanel(id))}
+    <ul className="ed-ctx ed-dock-ctx" ref={ref} role="menu" aria-label={tr("editor:dock.panelOptions")} style={pos}>
+      {from !== "float" && item(tr("editor:dock.float"), () => floatPanel(id))}
+      {item(tr("editor:dock.openInItsOwnWindow"), () => popOut(id))}
+      {AREAS.filter((a) => a.id !== from).map((a) => item(tr("editor:dock.dock", { area: a.label }), () => dockTo(id, a.id)))}
+      {item(tr("editor:dock.closePanel"), () => closePanel(id))}
     </ul>,
     (ref.current?.ownerDocument ?? anchor?.ownerDocument ?? document).body,
   );
@@ -314,7 +315,7 @@ export function DockArea({ side }: { side: "left" | "right" | "bottom" }) {
   if (side === "bottom") {
     return (
       <div className={`ed-dock-area ed-dock-bottom-area${folded ? " folded" : ""}`} style={folded ? undefined : { height: bottomH }}>
-        {!folded && <div className="ed-dock-edge h" onPointerDown={resize} role="separator" aria-orientation="horizontal" aria-label="Resize the bottom panels" />}
+        {!folded && <div className="ed-dock-edge h" onPointerDown={resize} role="separator" aria-orientation="horizontal" aria-label={tr("editor:dock.resizeTheBottomPanels")} />}
         <Stack area="bottom" folded={folded} />
       </div>
     );
@@ -333,13 +334,13 @@ export function DockArea({ side }: { side: "left" | "right" | "bottom" }) {
   };
   return (
     <aside ref={box} className={`ed-dock-area ed-dock-side ${side}`}>
-      <div className={`ed-dock-edge v ${side}`} onPointerDown={resize} role="separator" aria-orientation="vertical" aria-label={`Resize the ${side} panels`} />
+      <div className={`ed-dock-edge v ${side}`} onPointerDown={resize} role="separator" aria-orientation="vertical" aria-label={tr(`editor:dock.resizePanels.${side}`)} />
       {side === "left" ? (
         <Stack area="left" />
       ) : (
         <>
           <Stack area="right" style={top && low ? { flex: `0 0 ${split * 100}%` } : undefined} />
-          {top && low && <div className="ed-dock-split" onPointerDown={splitDrag} role="separator" aria-orientation="horizontal" aria-label="Resize the two right panels" />}
+          {top && low && <div className="ed-dock-split" onPointerDown={splitDrag} role="separator" aria-orientation="horizontal" aria-label={tr("editor:dock.resizeTheTwoRightPanels")} />}
           <Stack area="right2" />
         </>
       )}
@@ -362,7 +363,7 @@ export function DockDropZones() {
   }, [dragging]);
   if (!dragging || !main) return null;
   const drop = d?.drop ?? null;
-  const label: Record<AreaKey, string> = { left: "Dock left", right: "Dock right", right2: "Dock right, lower", bottom: "Dock at the bottom" };
+  const label: Record<AreaKey, string> = { get left() { return tr("editor:dock.dockLeft"); }, get right() { return tr("editor:dock.dockRight"); }, get right2() { return tr("editor:dock.dockRightLower"); }, get bottom() { return tr("editor:dock.dockAtTheBottom"); } };
   const p = panelById(dragging);
   return (
     <div className="ed-dock-zones" aria-hidden="true">
@@ -377,7 +378,7 @@ export function DockDropZones() {
           {p?.title}
           <span className="muted">
             {" "}
-            {drop == null ? "· let go to cancel" : drop.kind === "float" ? "· float here" : drop.kind === "area" ? `· ${label[drop.area].toLowerCase()}` : "· here"}
+            {drop == null ? tr("editor:dock.letGoToCancel") : drop.kind === "float" ? tr("editor:dock.floatHere") : drop.kind === "area" ? `· ${label[drop.area].toLowerCase()}` : tr("editor:dock.here")}
           </span>
         </div>
       )}
@@ -426,16 +427,16 @@ function FloatWin({ f, front }: { f: Float; front: boolean }) {
   };
   return (
     <div ref={win} className={`ed-float${front ? " front" : ""}`} style={{ left: f.x, top: f.y, width: f.w, height: f.h }} role="dialog" aria-label={p.title}>
-      <div className="ed-float-title" onPointerDown={drag} onDoubleClick={() => dockTo(f.id, "right")} title="Drag to move. Double-click to dock it on the right.">
+      <div className="ed-float-title" onPointerDown={drag} onDoubleClick={() => dockTo(f.id, "right")} title={tr("editor:dock.dragToMoveDoubleClick")}>
         <span>{p.label?.() ?? p.title}</span>
         <span className="push" />
         <div className="ed-dock-menu">
-          <button ref={more} type="button" className="ed-dock-more" aria-label="Panel options" onClick={() => setMenu(!menu)}>
+          <button ref={more} type="button" className="ed-dock-more" aria-label={tr("editor:dock.panelOptions")} onClick={() => setMenu(!menu)}>
             ⋯
           </button>
           {menu && <PanelMenu id={f.id} from="float" anchor={more.current} onDone={() => setMenu(false)} />}
         </div>
-        <button type="button" className="ed-dock-more" aria-label={`Dock ${p.title}`} title="Dock it on the right" onClick={() => dockTo(f.id, "right")}>
+        <button type="button" className="ed-dock-more" aria-label={tr("editor:dock.dockPanel", { name: p.title })} title={tr("editor:dock.dockItOnTheRight")} onClick={() => dockTo(f.id, "right")}>
           ⇥
         </button>
       </div>
@@ -474,12 +475,12 @@ function PanelWindow({ id }: { id: string }) {
       w = null;
     }
     if (!w || !w.document) {
-      useEditor.getState().notify("A separate window couldn't open here, so the panel floats inside the editor instead.", true);
+      useEditor.getState().notify(tr("editor:dock.aSeparateWindowCouldntOpen"), true);
       floatPanel(id);
       return;
     }
     const d = w.document;
-    d.title = `${p?.title ?? id} · Map editor`;
+    d.title = tr("editor:dock.windowTitle", { name: p?.title ?? id });
     d.head.replaceChildren();
     // the page's styles and theme go along
     for (const n of document.querySelectorAll('style, link[rel="stylesheet"]')) d.head.appendChild(n.cloneNode(true));

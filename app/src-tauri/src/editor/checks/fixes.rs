@@ -40,7 +40,7 @@ pub fn apply(tx: &mut Tx, fix: &str, brush: Option<BrushId>, entity: Option<Enti
             let (Some(id), Some(to)) = (entity, d.to) else { return Ok(0) };
             let Some(mut e) = tx.doc().entities.get(&id).cloned() else { return Ok(0) };
             if !to.iter().all(|x| x.is_finite() && x.abs() <= 65536.0) {
-                return Err("That spot is outside the map.".into());
+                return Err(crate::i18n::Msg::new("editor.checks.fixes.spotOutsideMap", "That spot is outside the map.").en().into());
             }
             e.set("origin", &format!("{} {} {}", fmt_num(to[0]), fmt_num(to[1]), fmt_num(to[2])));
             tx.set_entity(id, e);
@@ -86,6 +86,6 @@ pub fn apply(tx: &mut Tx, fix: &str, brush: Option<BrushId>, entity: Option<Enti
             tx.set_brush(id, b);
             1
         }
-        _ => return Err("That problem can't be fixed here.".into()),
+        _ => return Err(crate::i18n::Msg::new("editor.checks.fixes.thatProblemCantBeFixed", "That problem can't be fixed here.").en().into()),
     })
 }

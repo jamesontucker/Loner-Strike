@@ -1113,9 +1113,9 @@ pub(crate) fn sync_copy(from: &Path, to: &Path, stop: &AtomicBool) -> Result<usi
             }
         }
         if let Some(d) = dest.parent() {
-            std::fs::create_dir_all(d).map_err(|e| format!("Couldn't make the hidden server's folders ({e})."))?;
+            std::fs::create_dir_all(d).map_err(|e| crate::i18n::Msg::new("tools.health.couldntMakeTheHiddenServers", "Couldn't make the hidden server's folders ({{reason}}).").arg("reason", &e).en())?;
         }
-        std::fs::copy(&f, &dest).map_err(|e| format!("Couldn't copy {} into the hidden server ({e}).", rel.display()))?;
+        std::fs::copy(&f, &dest).map_err(|e| crate::i18n::Msg::new("tools.health.couldntCopyIntoTheHidden", "Couldn't copy {{path}} into the hidden server ({{reason}}).").arg("path", &rel.display()).arg("reason", &e).en())?;
         if let (Ok(t), Ok(file)) = (meta.modified(), std::fs::File::options().write(true).open(&dest)) {
             let _ = file.set_modified(t);
         }
@@ -1130,7 +1130,7 @@ fn write(p: &Path, text: &str) -> Result<(), String> {
     if let Some(d) = p.parent() {
         let _ = std::fs::create_dir_all(d);
     }
-    std::fs::write(p, text).map_err(|e| format!("Couldn't write the hidden server's {} ({e}).", p.file_name().unwrap_or_default().to_string_lossy()))
+    std::fs::write(p, text).map_err(|e| crate::i18n::Msg::new("tools.health.couldntWriteTheHiddenServers", "Couldn't write the hidden server's {{file}} ({{reason}}).").arg("file", &p.file_name().unwrap_or_default().to_string_lossy()).arg("reason", &e).en())
 }
 
 /// `key "value"` set in a cfg's text (replaced where it is, else added).
@@ -1182,7 +1182,7 @@ fn ensure_recorder(install: &crate::steam::Install, am: &Path, server: &str) -> 
         return Err(format!("\u{201c}{server}\u{201d} has no AMX Mod X compiler, which the map simulator needs once to build its recorder. Update that server's files and try again."));
     }
     if install.kind == "crossover" && !Path::new(crate::servers::CROSSOVER_WINE).is_file() {
-        return Err("CrossOver isn't installed in Applications. The hidden server runs through it, like the game.".into());
+        return Err(crate::i18n::Msg::new("navs.crossoverIsntInstalledInApplications", "CrossOver isn't installed in Applications. The hidden server runs through it, like the game.").en().into());
     }
     let src = am.join("scripting").join("gm_simrec.sma");
     write(&src, SIMREC_SMA)?;
@@ -1194,7 +1194,11 @@ fn ensure_recorder(install: &crate::steam::Install, am: &Path, server: &str) -> 
     if !all.contains("Done.") || !out.is_file() {
         crate::diagnostics::log_error("health check: compile gm_simrec", &cut(&all, 3000));
         let errors: Vec<&str> = all.lines().filter(|l| l.to_lowercase().contains("error")).take(3).collect();
-        return Err(format!("The recorder couldn't be built: {}", if errors.is_empty() { "the compiler gave no reason.".to_string() } else { errors.join(" / ") }));
+        return Err(if errors.is_empty() {
+            crate::i18n::Msg::new("tools.health.recorderNoReason", "The recorder couldn't be built: the compiler gave no reason.").en()
+        } else {
+            crate::i18n::Msg::new("tools.health.recorderNotBuilt", "The recorder couldn't be built: {{errors}}").arg("errors", &errors.join(" / ")).en()
+        });
     }
     let _ = std::fs::write(stamp, hash);
     Ok(())
@@ -1259,10 +1263,10 @@ fn low_priority(cmd: &mut std::process::Command) {
 
 pub(crate) fn spawn(client: &crate::steam::Install, dir: &Path, args: &[String], log: std::fs::File) -> Result<std::process::Child, String> {
     let mut cmd = crate::servers::hlds_command(&client.kind, client.bottle.as_deref(), dir, crate::servers::game_in_args(args), true)
-        .map_err(|_| "The hidden server has to be inside the game's CrossOver bottle.".to_string())?;
+        .map_err(|_| crate::i18n::Msg::new("navs.hiddenServerInsideGames", "The hidden server has to be inside the game's CrossOver bottle.").en())?;
     low_priority(&mut cmd);
     cmd.args(args).current_dir(dir).stdin(std::process::Stdio::null()).stdout(log.try_clone().map_err(|e| e.to_string())?).stderr(log);
-    cmd.spawn().map_err(|e| format!("The hidden server didn't start ({e})."))
+    cmd.spawn().map_err(|e| crate::i18n::Msg::new("navs.theHiddenServerDidntStart", "The hidden server didn't start ({{reason}}).").arg("reason", &e).en())
 }
 
 /// A UDP port nothing on this computer is using (the servers' own ports aside).
@@ -1270,7 +1274,7 @@ pub(crate) fn free_port() -> Result<u16, String> {
     let taken: HashSet<u16> = crate::servers::load().iter().filter(|e| e.remote.is_none()).map(|e| e.port).collect();
     (27150..27200)
         .find(|p| !taken.contains(p) && std::net::UdpSocket::bind(("0.0.0.0", *p)).is_ok())
-        .ok_or_else(|| "No free port for the hidden server.".to_string())
+        .ok_or_else(|| crate::i18n::Msg::new("navs.noFreePortHidden", "No free port for the hidden server.").en())
 }
 
 /// The end of a text file (at most `max` bytes), as text.
@@ -1289,10 +1293,10 @@ pub(crate) fn tail(path: &Path, max: u64) -> String {
 fn copy_map(p: &Plan, gdir: &Path) -> Result<(), String> {
     let maps = gdir.join("maps");
     let _ = std::fs::remove_dir_all(&maps);
-    std::fs::create_dir_all(&maps).map_err(|e| format!("Couldn't make the hidden server's maps folder ({e})."))?;
+    std::fs::create_dir_all(&maps).map_err(|e| crate::i18n::Msg::new("tools.health.couldntMakeHiddenServers", "Couldn't make the hidden server's maps folder ({{reason}}).").arg("reason", &e).en())?;
     let name = &p.map.name;
-    std::fs::copy(&p.map.bsp, maps.join(format!("{name}.bsp"))).map_err(|e| format!("The map couldn't be copied ({e})."))?;
-    std::fs::copy(&p.nav, maps.join(format!("{name}.nav"))).map_err(|e| format!("The map's nav couldn't be copied ({e})."))?;
+    std::fs::copy(&p.map.bsp, maps.join(format!("{name}.bsp"))).map_err(|e| crate::i18n::Msg::new("tools.health.theMapCouldntBeCopied", "The map couldn't be copied ({{reason}}).").arg("reason", &e).en())?;
+    std::fs::copy(&p.nav, maps.join(format!("{name}.nav"))).map_err(|e| crate::i18n::Msg::new("tools.health.mapsNavCouldntCopied", "The map's nav couldn't be copied ({{reason}}).").arg("reason", &e).en())?;
     if let Some(l) = &p.lsv {
         let _ = std::fs::copy(l, maps.join(format!("{name}.lsv")));
     }
@@ -1513,10 +1517,10 @@ fn load_reports(dir: &Path) -> Vec<Report> {
 }
 
 fn save_report(dir: &Path, r: &Report) -> Result<(), String> {
-    std::fs::create_dir_all(dir).map_err(|e| format!("Couldn't save the report ({e})."))?;
+    std::fs::create_dir_all(dir).map_err(|e| crate::i18n::Msg::new("tools.health.couldntSaveTheReport", "Couldn't save the report ({{reason}}).").arg("reason", &e).en())?;
     let tmp = dir.join(format!("{}.json.part", r.id));
-    std::fs::write(&tmp, serde_json::to_vec_pretty(r).unwrap_or_default()).map_err(|e| format!("Couldn't save the report ({e})."))?;
-    std::fs::rename(&tmp, dir.join(format!("{}.json", r.id))).map_err(|e| format!("Couldn't save the report ({e})."))?;
+    std::fs::write(&tmp, serde_json::to_vec_pretty(r).unwrap_or_default()).map_err(|e| crate::i18n::Msg::new("tools.health.couldntSaveTheReport", "Couldn't save the report ({{reason}}).").arg("reason", &e).en())?;
+    std::fs::rename(&tmp, dir.join(format!("{}.json", r.id))).map_err(|e| crate::i18n::Msg::new("tools.health.couldntSaveTheReport", "Couldn't save the report ({{reason}}).").arg("reason", &e).en())?;
     for old in load_reports(dir).into_iter().skip(KEEP_REPORTS) {
         let _ = std::fs::remove_file(dir.join(format!("{}.json", old.id)));
     }
@@ -1573,13 +1577,13 @@ fn run(p: Plan) -> Result<Option<String>, String> {
     let mark = p.hidden.join(MARK);
     if p.hidden.exists() && std::fs::read_to_string(&mark).map(|s| s.trim() != p.src.id).unwrap_or(true) && p.hidden.file_name().is_some_and(|n| n == HIDDEN) {
         update(|r| r.detail = "Clearing the old hidden server".into());
-        std::fs::remove_dir_all(&p.hidden).map_err(|e| format!("Couldn't clear the old hidden server ({e})."))?;
+        std::fs::remove_dir_all(&p.hidden).map_err(|e| crate::i18n::Msg::new("tools.health.couldntClearTheOldHidden", "Couldn't clear the old hidden server ({{reason}}).").arg("reason", &e).en())?;
     }
     let first = !crate::servers::hlds_in(&p.hidden).is_file();
     match &p.src.dir {
         Some(dir) => {
             update(|r| r.detail = if first { format!("Making a hidden copy of \u{201c}{}\u{201d} (the first time takes a while)", p.src.name) } else { format!("Bringing the hidden copy of \u{201c}{}\u{201d} up to date", p.src.name) });
-            std::fs::create_dir_all(&p.hidden).map_err(|e| format!("Couldn't make the hidden server's folder ({e})."))?;
+            std::fs::create_dir_all(&p.hidden).map_err(|e| crate::i18n::Msg::new("navs.couldntMakeTheHiddenServers", "Couldn't make the hidden server's folder ({{reason}}).").arg("reason", &e).en())?;
             let _ = std::fs::write(&mark, &p.src.id);
             sync_copy(dir, &p.hidden, &STOP)?;
         }
@@ -1651,7 +1655,7 @@ fn build_from_game(p: &Plan) -> Result<(), String> {
         std::thread::sleep(Duration::from_millis(500));
         let v = crate::setup::current();
         if v.id != job {
-            return Err("The hidden server's setup was replaced by another setup job. Try again.".into());
+            return Err(crate::i18n::Msg::new("tools.health.hiddenServersSetupReplaced", "The hidden server's setup was replaced by another setup job. Try again.").en().into());
         }
         let step = v.steps.iter().find(|s| s.state == "running").map(|s| s.label.clone()).unwrap_or_default();
         let stopping = STOP.load(Ordering::SeqCst);
@@ -1668,7 +1672,7 @@ fn build_from_game(p: &Plan) -> Result<(), String> {
             "running" => continue,
             "done" if stopping => return Err(STOPPED.into()),
             "done" => return Ok(()),
-            _ => return Err(format!("The hidden server couldn't be set up: {}", v.error.unwrap_or_else(|| "setup stopped.".into()))),
+            _ => return Err(crate::i18n::Msg::new("tools.health.hiddenServerCouldntSet", "The hidden server couldn't be set up: {{stopped}}").arg("stopped", &(v.error.unwrap_or_else(|| "setup stopped.".into()))).en()),
         }
     }
 }
@@ -1702,14 +1706,14 @@ fn plan(st: &Shared, req: StartReq) -> Result<Plan, String> {
     let game = st.local_game().ok_or(NO_GAME)?;
     let client = crate::servers::client(st).ok_or(NO_GAME)?;
     if client.kind == "crossover" && !Path::new(crate::servers::CROSSOVER_WINE).is_file() {
-        return Err("CrossOver isn't installed in Applications. The hidden server runs through it, like the game.".into());
+        return Err(crate::i18n::Msg::new("navs.crossoverIsntInstalledInApplications", "CrossOver isn't installed in Applications. The hidden server runs through it, like the game.").en().into());
     }
     if let Some(why) = setup_busy().or_else(user_busy) {
         return Err(why);
     }
     let map = super::mapinfo::locate(&game, &req.map).ok_or(super::mapinfo::NO_MAP)?;
     let (nav, lsv) = nav_files(&game.hl, &map);
-    let nav = nav.ok_or_else(|| format!("Bots don't know {} yet: it has no nav. Teach them the map first (Maps, then Teach bots), then check it.", map.name))?;
+    let nav = nav.ok_or_else(|| crate::i18n::Msg::new("tools.health.botsDontKnowNo", "Bots don't know {{name}} yet: it has no nav. Teach them the map first (Maps, then Teach bots), then check it.").arg("name", &map.name).en())?;
     let gf = game_folder(&game);
     let list = sources(gf);
     let entry = match req.server.as_deref().filter(|s| !s.is_empty()) {
@@ -1720,7 +1724,7 @@ fn plan(st: &Shared, req: StartReq) -> Result<Plan, String> {
         Some(e) => (Source { id: e.id.clone(), name: e.name.clone(), game: e.game.clone(), dir: Some(e.dir.clone()) }, None),
         None => (
             Source { id: FROM_GAME.into(), name: "your game".into(), game: gf.to_string(), dir: None },
-            Some(crate::setup_api::resources_for(st).map_err(|_| "Loner-Strike's own files couldn't be found, so a hidden server can't be set up. Reinstall the app.".to_string())?),
+            Some(crate::setup_api::resources_for(st).map_err(|_| crate::i18n::Msg::new("tools.health.lonerStrikesOwnFilesCouldnt", "Loner-Strike's own files couldn't be found, so a hidden server can't be set up. Reinstall the app.").en())?),
         ),
     };
     let modes = modes_from(&src, &game.hl);
@@ -1753,7 +1757,7 @@ fn start(st: &Shared, req: StartReq) -> Result<Value, String> {
     {
         let mut cur = RUN.lock().unwrap_or_else(|e| e.into_inner());
         if cur.as_ref().is_some_and(Run::active) {
-            return Err("A simulation is already running. Wait for it, or stop it first.".into());
+            return Err(crate::i18n::Msg::new("tools.health.aSimulationIsAlreadyRunning", "A simulation is already running. Wait for it, or stop it first.").en().into());
         }
         *cur = Some(Run {
             id: p.id.clone(),
@@ -1909,7 +1913,7 @@ async fn api_cancel(h: HeaderMap) -> Response {
         return forbidden();
     }
     if !running_now() {
-        return Json(json!({"error": "There's no simulation running."})).into_response();
+        return Json(json!({"error": crate::i18n::Msg::new("tools.health.theresNoSimulationRunning", "There's no simulation running.").en()})).into_response();
     }
     STOP.store(true, Ordering::SeqCst);
     update(|r| r.detail = "Stopping".into());
@@ -1922,12 +1926,12 @@ async fn api_reports() -> Response {
 
 async fn api_report(UrlPath(id): UrlPath<String>) -> Response {
     if !valid_id(&id) {
-        return (axum::http::StatusCode::BAD_REQUEST, Json(json!({"error": "That isn't a report."}))).into_response();
+        return (axum::http::StatusCode::BAD_REQUEST, Json(json!({"error": crate::i18n::Msg::new("tools.health.thatIsntAReport", "That isn't a report.").en()}))).into_response();
     }
     blocking(move || {
         let p = reports_dir().join(format!("{id}.json"));
-        let b = std::fs::read(&p).map_err(|_| "That report isn't here any more.".to_string())?;
-        let r: Report = serde_json::from_slice(&b).map_err(|_| "That report couldn't be read.".to_string())?;
+        let b = std::fs::read(&p).map_err(|_| crate::i18n::Msg::new("tools.health.reportIsntHereMore", "That report isn't here any more.").en())?;
+        let r: Report = serde_json::from_slice(&b).map_err(|_| crate::i18n::Msg::new("tools.health.thatReportCouldntBeRead", "That report couldn't be read.").en())?;
         Ok(json!({"report": r}))
     })
     .await

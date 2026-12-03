@@ -10,12 +10,13 @@
 
 import { create } from "zustand";
 import { useTools } from "../../../stores/tools";
+import { tr } from "../../../i18n";
 
 export type NavPreset = "unreal" | "blender" | "hammer";
 export const NAV_PRESETS: { id: NavPreset; label: string; tip: string }[] = [
-  { id: "unreal", label: "Unreal", tip: "Hold right mouse to look and WASD to fly, scroll for speed; Alt+drag to orbit" },
-  { id: "blender", label: "Blender", tip: "Drag to orbit, right-drag to pan, scroll to zoom; F to fly" },
-  { id: "hammer", label: "Hammer", tip: "Hold left mouse and WASD to fly, or Z for mouse-look; right-drag to move" },
+  { id: "unreal", get label() { return tr("editor:navigation.unreal"); }, get tip() { return tr("editor:navigation.holdRightMouseToLook"); } },
+  { id: "blender", get label() { return tr("editor:navigation.blender"); }, get tip() { return tr("editor:navigation.dragToOrbitRightDrag"); } },
+  { id: "hammer", get label() { return tr("editor:navigation.hammer"); }, get tip() { return tr("editor:navigation.holdLeftMouseAndWasd"); } },
 ];
 
 /** The camera speed steps (Unreal's 1-8), units per second at each. */
@@ -118,32 +119,33 @@ export const NAV_KEYS: Record<NavPreset, Record<string, string[]>> = {
 };
 
 /** What the cheat sheet says for each preset. */
-export const NAV_HELP: Record<NavPreset, [string, string][]> = {
+/** (a function: the text in the current language) */
+export const NAV_HELP = (): Record<NavPreset, [string, string][]> => ({
   unreal: [
-    ["Right mouse (hold) + mouse", "Look around"],
-    ["Right mouse + W A S D", "Fly (Q down, E up, Shift faster)"],
-    ["Right mouse + scroll", "Camera speed (shown in the view)"],
-    ["Left-drag on empty space", "Move forward/back and turn"],
-    ["Alt + left-drag", "Orbit round what's picked (or the point ahead)"],
-    ["Alt + right-drag", "Move closer / further"],
-    ["Middle-drag", "Pan"],
-    ["Scroll", "Move forward / back"],
-    ["F", "Frame selection"],
+    [tr("editor:navHelp.rightMouseHoldMouse"), tr("editor:navHelp.lookAround")],
+    [tr("editor:navHelp.rightMouseW"), tr("editor:navHelp.flyQDownE")],
+    [tr("editor:navHelp.rightMouseScroll"), tr("editor:navHelp.cameraSpeedShown")],
+    [tr("editor:navHelp.leftDragOnEmpty"), tr("editor:navHelp.moveForwardBack")],
+    [tr("editor:navHelp.altLeftDrag"), tr("editor:navHelp.orbitRoundWhatsPicked")],
+    [tr("editor:navHelp.altRightDrag"), tr("editor:navHelp.moveCloserFurther")],
+    [tr("editor:navHelp.middleDrag"), tr("editor:navHelp.pan")],
+    [tr("editor:navHelp.scroll"), tr("editor:navHelp.moveForwardBack2")],
+    [tr("editor:navHelp.f"), tr("editor:navHelp.frameSelection")],
   ],
   blender: [
-    ["Left-drag", "Orbit"],
-    ["Right-drag", "Pan"],
-    ["Scroll", "Zoom"],
-    ["F", "Fly camera (WASD, Esc lets go)"],
+    [tr("editor:navHelp.leftDrag"), tr("editor:navHelp.orbit")],
+    [tr("editor:navHelp.rightDrag"), tr("editor:navHelp.pan")],
+    [tr("editor:navHelp.scroll"), tr("editor:navHelp.zoom")],
+    [tr("editor:navHelp.f"), tr("editor:navHelp.flyCameraWasdEsc")],
   ],
   hammer: [
-    ["Z", "Mouse-look on / off (W A S D to move while on)"],
-    ["Left-drag on empty space", "Look around"],
-    ["Right-drag", "Move forward / back"],
-    ["Middle-drag", "Pan"],
-    ["Scroll", "Move forward / back"],
+    [tr("editor:navHelp.z"), tr("editor:navHelp.mouseLookOnOff")],
+    [tr("editor:navHelp.leftDragOnEmpty"), tr("editor:navHelp.lookAround")],
+    [tr("editor:navHelp.rightDrag"), tr("editor:navHelp.moveForwardBack2")],
+    [tr("editor:navHelp.middleDrag"), tr("editor:navHelp.pan")],
+    [tr("editor:navHelp.scroll"), tr("editor:navHelp.moveForwardBack2")],
   ],
-};
+});
 
 // dev builds: the browser tests read the camera state
 if (import.meta.env.DEV) (window as unknown as { __lsNav?: typeof useNav }).__lsNav = useNav;

@@ -1,0 +1,1400 @@
+{
+  "bot_quota": {
+    "name": "Anzahl Bots"
+  },
+  "gm_mappresets": {
+    "name": "Map-Presets",
+    "options": {
+      "0": "Aus",
+      "1": "An"
+    }
+  },
+  "bot_difficulty": {
+    "name": "Schwierigkeit",
+    "options": {
+      "0": "Leicht",
+      "1": "Normal",
+      "2": "Schwer",
+      "3": "Experte"
+    }
+  },
+  "gm_bot_weapons": {
+    "name": "Bot-Waffen",
+    "options": {
+      "0": "Alle",
+      "1": "Pistolen",
+      "2": "Sniper",
+      "3": "Messer"
+    }
+  },
+  "bot_chatter": {
+    "name": "Bot-Funk",
+    "options": {
+      "0": "Normal",
+      "1": "Minimal",
+      "2": "Funk",
+      "3": "Aus"
+    }
+  },
+  "bot_join_team": {
+    "name": "Bots joinen",
+    "options": {
+      "0": "Beliebig",
+      "1": "Terroristen",
+      "2": "CTs"
+    }
+  },
+  "gm_botstyle": {
+    "name": "Bot-Stil",
+    "options": {
+      "0": "Original",
+      "1": "Newbie-Lobby",
+      "2": "Pub-Server",
+      "3": "Gemischte Lobby",
+      "4": "LAN-Party",
+      "5": "Matchmaking",
+      "6": "Veteranen",
+      "7": "Alte Hasen",
+      "8": "Voll im Tunnel",
+      "9": "Götter",
+      "10": "Hacker"
+    }
+  },
+  "gm_mood": {
+    "name": "Lobby-Stimmung",
+    "options": {
+      "0": "Freundlich",
+      "1": "Normal",
+      "2": "Toxisch"
+    }
+  },
+  "gm_hb_reaction": {
+    "name": "Menschliche Reaktionszeit",
+    "options": {
+      "0": "An",
+      "1": "Aus"
+    }
+  },
+  "gm_hb_aim": {
+    "name": "Menschliches Aim & Salven",
+    "options": {
+      "0": "An",
+      "1": "Aus"
+    }
+  },
+  "gm_hb_mistakes": {
+    "name": "Bot-Fehler",
+    "options": {
+      "0": "An",
+      "1": "Aus"
+    }
+  },
+  "gm_hb_bhop": {
+    "name": "Pro-Bots bunnyhoppen",
+    "options": {
+      "0": "An",
+      "1": "Aus"
+    }
+  },
+  "gm_hack_level": {
+    "name": "Wie offensichtlich",
+    "options": {
+      "0": "Closet",
+      "1": "Gemischt",
+      "2": "Rage"
+    }
+  },
+  "gm_hack_wall": {
+    "name": "Wallhack und ESP",
+    "options": {
+      "0": "An",
+      "1": "Aus"
+    }
+  },
+  "gm_hack_aim": {
+    "name": "Aimbot",
+    "options": {
+      "0": "An",
+      "1": "Aus"
+    }
+  },
+  "gm_hack_trigger": {
+    "name": "Triggerbot",
+    "options": {
+      "0": "An",
+      "1": "Aus"
+    }
+  },
+  "gm_hack_spin": {
+    "name": "Spinbot",
+    "options": {
+      "0": "An",
+      "1": "Aus"
+    }
+  },
+  "gm_hack_recoil": {
+    "name": "No Recoil",
+    "options": {
+      "0": "An",
+      "1": "Aus"
+    }
+  },
+  "gm_hack_spread": {
+    "name": "No Spread",
+    "options": {
+      "0": "An",
+      "1": "Aus"
+    }
+  },
+  "gm_hack_noflash": {
+    "name": "No Flash / No Smoke",
+    "options": {
+      "0": "An",
+      "1": "Aus"
+    }
+  },
+  "gm_hack_wallbang": {
+    "name": "Wallbangs",
+    "options": {
+      "0": "An",
+      "1": "Aus"
+    }
+  },
+  "gm_hack_bhop": {
+    "name": "Bhop-Script",
+    "options": {
+      "0": "An",
+      "1": "Aus"
+    }
+  },
+  "gm_hack_backtrack": {
+    "name": "Backtrack",
+    "options": {
+      "0": "An",
+      "1": "Aus"
+    }
+  },
+  "gm_hack_occasional": {
+    "name": "Gelegentlicher Hacker",
+    "options": {
+      "0": "Aus",
+      "1": "An"
+    }
+  },
+  "gm_personality": {
+    "name": "Persönlichkeit",
+    "options": {
+      "0": "Schlicht",
+      "1": "Mild",
+      "2": "Normal",
+      "3": "Stark",
+      "4": "Übertrieben"
+    }
+  },
+  "gm_hb_hold": {
+    "name": "Bots halten Winkel",
+    "options": {
+      "0": "An",
+      "1": "Aus"
+    }
+  },
+  "bot_profile_db": {
+    "name": "Bot-Aufstellung",
+    "options": {
+      "0": "Klassisch",
+      "1": "Erweitert (nächste Map)"
+    }
+  },
+  "bot_stop": {
+    "name": "Bots einfrieren",
+    "options": {
+      "0": "Nein",
+      "1": "Ja"
+    }
+  },
+  "gm_autodiff": {
+    "name": "Auto-Schwierigkeit",
+    "options": {
+      "0": "Aus",
+      "1": "An (Bots passen sich deinem Spiel an)"
+    }
+  },
+  "gm_regulars": {
+    "name": "Bot-Namen",
+    "options": {
+      "0": "Stammspieler & Clantags",
+      "1": "Klassische CZ-Namen"
+    }
+  },
+  "gm_churn": {
+    "name": "Spieler kommen & gehen",
+    "options": {
+      "0": "Aus",
+      "1": "Ab und zu",
+      "2": "Viel Betrieb"
+    }
+  },
+  "gm_hb_habits": {
+    "name": "Bots spielen ihren Charakter",
+    "options": {
+      "0": "An",
+      "1": "Aus"
+    }
+  },
+  "gm_hb_tilt": {
+    "name": "Bots tilten & geraten in Panik",
+    "options": {
+      "0": "An",
+      "1": "Aus"
+    }
+  },
+  "gm_hb_showoff": {
+    "name": "Bots geben an",
+    "options": {
+      "0": "An",
+      "1": "Aus"
+    }
+  },
+  "gm_hb_afk": {
+    "name": "Bots gehen AFK",
+    "options": {
+      "0": "An",
+      "1": "Aus"
+    }
+  },
+  "gm_hb_sprays": {
+    "name": "Bots sprayen",
+    "options": {
+      "0": "An",
+      "1": "Aus"
+    }
+  },
+  "gm_hb_radio": {
+    "name": "Bots nutzen den Funk",
+    "options": {
+      "0": "An",
+      "1": "Aus"
+    }
+  },
+  "gm_hb_disrespect": {
+    "name": "Bots dürfen pöbeln",
+    "options": {
+      "0": "An",
+      "1": "Aus"
+    }
+  },
+  "gm_bf_weapons": {
+    "name": "Bots spielen an ihren Waffen herum",
+    "options": {
+      "0": "An",
+      "1": "Aus"
+    }
+  },
+  "gm_bf_spawn": {
+    "name": "Bots blödeln im Spawn",
+    "options": {
+      "0": "An",
+      "1": "Aus"
+    }
+  },
+  "gm_bf_flashlight": {
+    "name": "Bots spielen mit der Taschenlampe",
+    "options": {
+      "0": "An",
+      "1": "Aus"
+    }
+  },
+  "gm_bf_salute": {
+    "name": "Bots grüßen Teammates",
+    "options": {
+      "0": "An",
+      "1": "Aus"
+    }
+  },
+  "gm_bf_look": {
+    "name": "Bots schauen sich um",
+    "options": {
+      "0": "An",
+      "1": "Aus"
+    }
+  },
+  "gm_bf_celebrate": {
+    "name": "Bots feiern Siege",
+    "options": {
+      "0": "An",
+      "1": "Aus"
+    }
+  },
+  "gm_bf_breakables": {
+    "name": "Bots zerschießen Glas & Kisten",
+    "options": {
+      "0": "An",
+      "1": "Aus"
+    }
+  },
+  "gm_bf_drop": {
+    "name": "Bots droppen Waffen",
+    "options": {
+      "0": "An",
+      "1": "Aus"
+    }
+  },
+  "gm_bf_bad": {
+    "name": "Newbie-Angewohnheiten",
+    "options": {
+      "0": "An",
+      "1": "Aus"
+    }
+  },
+  "gm_bf_cheeky": {
+    "name": "Freche Bots",
+    "options": {
+      "0": "An",
+      "1": "Aus"
+    }
+  },
+  "gm_botchat": {
+    "name": "Bot-Chat",
+    "options": {
+      "0": "Aus",
+      "1": "Ab und zu",
+      "2": "Normal",
+      "3": "Gesprächig"
+    }
+  },
+  "gm_botchat_humans": {
+    "name": "Bots antworten dir",
+    "options": {
+      "0": "An",
+      "1": "Aus"
+    }
+  },
+  "gm_botchat_deadchat": {
+    "name": "Chat toter Bots",
+    "options": {
+      "0": "Alle sehen ihn",
+      "1": "Nur die Toten"
+    }
+  },
+  "gm_botchat_stop": {
+    "name": "Bots bleiben zum Tippen stehen",
+    "options": {
+      "0": "An",
+      "1": "Aus"
+    }
+  },
+  "gm_botchat_obey": {
+    "name": "Bots befolgen Befehle",
+    "options": {
+      "0": "Selten",
+      "1": "Auf ihre Art",
+      "2": "Meistens",
+      "3": "Immer"
+    }
+  },
+  "gm_clans": {
+    "name": "Clans halten zusammen",
+    "options": {
+      "0": "An",
+      "1": "Aus"
+    }
+  },
+  "gm_botjoin": {
+    "name": "Bots joinen nach und nach",
+    "options": {
+      "0": "An",
+      "1": "Aus"
+    }
+  },
+  "gm_botvotes": {
+    "name": "Bots stimmen für Maps",
+    "options": {
+      "0": "An",
+      "1": "Aus"
+    }
+  },
+  "gm_botping": {
+    "name": "Bots zeigen einen Ping",
+    "options": {
+      "0": "An",
+      "1": "Aus"
+    }
+  },
+  "gm_rtv": {
+    "name": "Rock the Vote",
+    "options": {
+      "0": "An",
+      "1": "Aus"
+    }
+  },
+  "gm_modevote": {
+    "name": "Modus-Abstimmung",
+    "options": {
+      "0": "An",
+      "1": "Aus"
+    }
+  },
+  "gm_modevote_every": {
+    "name": "Moduswechsel am Map-Ende",
+    "options": {
+      "0": "Aus",
+      "1": "Alle 2 Maps",
+      "2": "Alle 3 Maps",
+      "3": "Alle 5 Maps"
+    }
+  },
+  "gm_moderotate": {
+    "name": "Wie der Modus wechselt",
+    "options": {
+      "0": "Spieler stimmen ab",
+      "1": "Nächster auf der Liste",
+      "2": "Zufällig aus der Liste"
+    }
+  },
+  "gm_welcome": {
+    "name": "Willkommensbildschirm",
+    "options": {
+      "0": "Einmal pro Session",
+      "1": "Jede Map",
+      "2": "Aus"
+    }
+  },
+  "gm_atmo_adverts": {
+    "name": "Server-Werbung",
+    "options": {
+      "0": "An",
+      "1": "Aus"
+    }
+  },
+  "gm_atmo_spec": {
+    "name": "Bots setzen als Zuschauer aus",
+    "options": {
+      "0": "An",
+      "1": "Aus"
+    }
+  },
+  "wc3_xp_multiplier": {
+    "name": "Level-Tempo",
+    "options": {
+      "0": "Sehr schnell",
+      "1": "Schnell",
+      "2": "Normal",
+      "3": "Langsam (Original)"
+    }
+  },
+  "wc3_start_level": {
+    "name": "Start-Level",
+    "options": {
+      "0": "0",
+      "1": "2",
+      "2": "4",
+      "3": "6"
+    }
+  },
+  "wc3_races": {
+    "name": "Völker",
+    "options": {
+      "0": "Standard 8",
+      "1": "Plus Chameleon"
+    }
+  },
+  "wc3_ult_cooldown": {
+    "name": "Ultimate-Cooldown",
+    "options": {
+      "0": "Kurz",
+      "1": "Normal",
+      "2": "Lang"
+    }
+  },
+  "wc3_bot_buy_item": {
+    "name": "Bots kaufen Items",
+    "options": {
+      "0": "Nie",
+      "1": "Manchmal",
+      "2": "Oft",
+      "3": "Immer"
+    }
+  },
+  "zp_sniper_chance": {
+    "name": "Sniper-Runden",
+    "options": {
+      "0": "Oft",
+      "1": "Manchmal",
+      "2": "Selten"
+    }
+  },
+  "zp_assassin_enable": {
+    "name": "Assassin-Runden",
+    "options": {
+      "0": "An",
+      "1": "Aus"
+    }
+  },
+  "zp_starting_ammo_packs": {
+    "name": "Start-Ammo-Packs",
+    "options": {
+      "0": "5",
+      "1": "20",
+      "2": "100"
+    }
+  },
+  "hns_hidetime": {
+    "name": "Versteckzeit",
+    "options": {
+      "0": "5 s",
+      "1": "10 s",
+      "2": "15 s",
+      "3": "20 s"
+    }
+  },
+  "hns_hiders_flashbangs": {
+    "name": "Flashbangs der Verstecker",
+    "options": {
+      "0": "Keine",
+      "1": "Eine",
+      "2": "Zwei"
+    }
+  },
+  "hns_semiclip": {
+    "name": "Durch Spieler laufen",
+    "options": {
+      "0": "Aus",
+      "1": "Teammates",
+      "2": "Alle"
+    }
+  },
+  "pbr_deathmatch": {
+    "name": "Paintball-Respawn",
+    "options": {
+      "0": "Eliminierung",
+      "1": "Respawn nach 3 s"
+    }
+  },
+  "pbmoves_enabled": {
+    "name": "Sprint (Rechtsklick)",
+    "options": {
+      "0": "An",
+      "1": "Aus"
+    }
+  },
+  "kz_hook_prize": {
+    "name": "Hook nach dem Ziel",
+    "options": {
+      "0": "An",
+      "1": "Aus"
+    }
+  },
+  "deathrun_lifesystem": {
+    "name": "Extraleben",
+    "options": {
+      "0": "Keine",
+      "1": "Eins",
+      "2": "Zwei"
+    }
+  },
+  "lst_waves": {
+    "name": "Wellen",
+    "options": {
+      "0": "5",
+      "1": "10",
+      "2": "15",
+      "3": "Endlos"
+    }
+  },
+  "lst_difficulty": {
+    "name": "Wellen-Schwierigkeit",
+    "options": {
+      "0": "Leicht",
+      "1": "Normal",
+      "2": "Schwer",
+      "3": "Albtraum"
+    }
+  },
+  "lst_revive": {
+    "name": "Wiederbelebungszeit",
+    "options": {
+      "0": "Aus",
+      "1": "15 s",
+      "2": "30 s",
+      "3": "60 s"
+    }
+  },
+  "br_squad": {
+    "name": "Squads",
+    "options": {
+      "0": "Solo",
+      "1": "Duos",
+      "2": "4er-Squads"
+    }
+  },
+  "br_start": {
+    "name": "Start mit",
+    "options": {
+      "0": "Messer",
+      "1": "Messer und Pistole"
+    }
+  },
+  "br_drop": {
+    "name": "Loot-Zeit",
+    "options": {
+      "0": "10 s",
+      "1": "20 s",
+      "2": "40 s"
+    }
+  },
+  "br_zone_start": {
+    "name": "Zone startet nach",
+    "options": {
+      "0": "20 s",
+      "1": "40 s",
+      "2": "90 s"
+    }
+  },
+  "lst_overrun": {
+    "name": "Basis überrannt nach",
+    "options": {
+      "0": "10 s",
+      "1": "15 s",
+      "2": "25 s",
+      "3": "Nie"
+    }
+  },
+  "lst_last_chance": {
+    "name": "Letzte Chance der Bots",
+    "options": {
+      "0": "15 s",
+      "1": "30 s",
+      "2": "60 s",
+      "3": "Bots machen allein weiter"
+    }
+  },
+  "lst_lives": {
+    "name": "Albtraum-Leben",
+    "options": {
+      "0": "3",
+      "1": "5",
+      "2": "10"
+    }
+  },
+  "lst_shopkeeper": {
+    "name": "Händler",
+    "options": {
+      "0": "Barney",
+      "1": "G-Man",
+      "2": "Keiner (nächste Map)"
+    }
+  },
+  "lst_buy_anywhere": {
+    "name": "Überall kaufen",
+    "options": {
+      "0": "Aus",
+      "1": "Zwischen Wellen"
+    }
+  },
+  "lst_creatures": {
+    "name": "Gegner",
+    "options": {
+      "0": "Kreaturen (nächste Map)",
+      "1": "Zombie-Bots"
+    }
+  },
+  "deathrun_giveusp": {
+    "name": "Runner bekommen eine USP",
+    "options": {
+      "0": "Nein",
+      "1": "Ja"
+    }
+  },
+  "dr_bot_traps": {
+    "name": "Bot löst Fallen aus",
+    "options": {
+      "0": "An",
+      "1": "Aus"
+    }
+  },
+  "dr_bot_trap_chance": {
+    "name": "Fallen-Eifer des Bots",
+    "options": {
+      "0": "Niedrig",
+      "1": "Normal",
+      "2": "Hoch"
+    }
+  },
+  "bb_build_time": {
+    "name": "Bauzeit",
+    "options": {
+      "0": "45 s",
+      "1": "90 s",
+      "2": "145 s"
+    }
+  },
+  "bb_bot_zombie_classes": {
+    "name": "Zombie-Klassen der Bots",
+    "options": {
+      "0": "Basis",
+      "1": "3",
+      "2": "6",
+      "3": "Alle"
+    }
+  },
+  "sj_score": {
+    "name": "Tore zum Sieg",
+    "options": {
+      "0": "5",
+      "1": "10",
+      "2": "15",
+      "3": "25"
+    }
+  },
+  "sj_random": {
+    "name": "Teams mischen",
+    "options": {
+      "0": "Nein",
+      "1": "Ja"
+    }
+  },
+  "sj_bots": {
+    "name": "Bots jagen den Ball",
+    "options": {
+      "0": "An",
+      "1": "Aus"
+    }
+  },
+  "sh_maxpowers": {
+    "name": "Max. Helden",
+    "options": {
+      "0": "3",
+      "1": "5",
+      "2": "10",
+      "3": "15"
+    }
+  },
+  "sh_minlevel": {
+    "name": "Start-Level",
+    "options": {
+      "0": "0",
+      "1": "1",
+      "2": "3",
+      "3": "5"
+    }
+  },
+  "sh_maxbinds": {
+    "name": "Helden mit Power-Taste",
+    "options": {
+      "0": "1",
+      "1": "2",
+      "2": "3"
+    }
+  },
+  "sh_bot_powers": {
+    "name": "Bots nutzen Kräfte",
+    "options": {
+      "0": "An",
+      "1": "Aus"
+    }
+  },
+  "bot_allow_pistols": {
+    "name": "Bots nutzen Pistolen",
+    "options": {
+      "0": "Ja",
+      "1": "Nein"
+    }
+  },
+  "bot_allow_shotguns": {
+    "name": "Bots nutzen Shotguns",
+    "options": {
+      "0": "Ja",
+      "1": "Nein"
+    }
+  },
+  "bot_allow_sub_machine_guns": {
+    "name": "Bots nutzen MPs",
+    "options": {
+      "0": "Ja",
+      "1": "Nein"
+    }
+  },
+  "bot_allow_rifles": {
+    "name": "Bots nutzen Gewehre",
+    "options": {
+      "0": "Ja",
+      "1": "Nein"
+    }
+  },
+  "bot_allow_machine_guns": {
+    "name": "Bots nutzen MGs",
+    "options": {
+      "0": "Ja",
+      "1": "Nein"
+    }
+  },
+  "bot_allow_snipers": {
+    "name": "Bots nutzen Sniper",
+    "options": {
+      "0": "Ja",
+      "1": "Nein"
+    }
+  },
+  "bot_allow_grenades": {
+    "name": "Bots nutzen Granaten",
+    "options": {
+      "0": "Ja",
+      "1": "Nein"
+    }
+  },
+  "bot_defer_to_human": {
+    "name": "Ziel mir überlassen",
+    "options": {
+      "0": "Aus",
+      "1": "An"
+    }
+  },
+  "bot_walk": {
+    "name": "Bots rennen nie",
+    "options": {
+      "0": "Aus",
+      "1": "An"
+    }
+  },
+  "bot_allow_rogues": {
+    "name": "Einzelgänger-Bots",
+    "options": {
+      "0": "Einige",
+      "1": "Keine"
+    }
+  },
+  "bot_quota_mode": {
+    "name": "Bot-Anzahl-Modus",
+    "options": {
+      "0": "Fest",
+      "1": "Server auffüllen",
+      "2": "Pro Mensch"
+    }
+  },
+  "bot_zombie": {
+    "name": "Friedliche Bots",
+    "options": {
+      "0": "Aus",
+      "1": "An (bewegen sich nicht, schießen nicht)"
+    }
+  },
+  "mp_roundtime": {
+    "name": "Rundenzeit",
+    "options": {
+      "0": "1:45",
+      "1": "3:00",
+      "2": "5:00",
+      "3": "6:00",
+      "4": "9:00"
+    }
+  },
+  "mp_freezetime": {
+    "name": "Freezetime",
+    "options": {
+      "0": "0 s",
+      "1": "3 s",
+      "2": "6 s",
+      "3": "10 s"
+    }
+  },
+  "mp_buytime": {
+    "name": "Kaufzeit",
+    "options": {
+      "0": "Keine",
+      "1": "0:15",
+      "2": "0:30",
+      "3": "1:30",
+      "4": "3:00",
+      "5": "9:00"
+    }
+  },
+  "mp_startmoney": {
+    "name": "Startgeld",
+    "options": {
+      "0": "$800",
+      "1": "$3000",
+      "2": "$8000",
+      "3": "$16000"
+    }
+  },
+  "mp_friendlyfire": {
+    "name": "Friendly Fire",
+    "options": {
+      "0": "Aus",
+      "1": "An"
+    }
+  },
+  "mp_autoteambalance": {
+    "name": "Team-Ausgleich",
+    "options": {
+      "0": "Auto",
+      "1": "Aus"
+    }
+  },
+  "mp_limitteams": {
+    "name": "Max. Team-Unterschied",
+    "options": {
+      "0": "2 Spieler",
+      "1": "1 Spieler",
+      "2": "3 Spieler",
+      "3": "Kein Limit"
+    }
+  },
+  "mp_forcerespawn": {
+    "name": "Respawn",
+    "options": {
+      "0": "Aus",
+      "1": "Nach 1 s",
+      "2": "Nach 3 s",
+      "3": "Nach 5 s"
+    }
+  },
+  "mp_respawn_immunitytime": {
+    "name": "Spawnschutz",
+    "options": {
+      "0": "Aus",
+      "1": "2 s",
+      "2": "3 s",
+      "3": "5 s"
+    }
+  },
+  "mp_timelimit": {
+    "name": "Zeitlimit der Map",
+    "options": {
+      "0": "Keins",
+      "1": "10 Min.",
+      "2": "20 Min.",
+      "3": "30 Min.",
+      "4": "45 Min.",
+      "5": "60 Min."
+    }
+  },
+  "mp_maxrounds": {
+    "name": "Rundenlimit",
+    "options": {
+      "0": "Keins",
+      "1": "10",
+      "2": "16",
+      "3": "30"
+    }
+  },
+  "mp_buy_anywhere": {
+    "name": "Überall kaufen",
+    "options": {
+      "0": "Aus",
+      "1": "An"
+    }
+  },
+  "mp_round_infinite": {
+    "name": "Endlose Runden",
+    "options": {
+      "0": "Aus",
+      "1": "An"
+    }
+  },
+  "mp_falldamage": {
+    "name": "Fallschaden",
+    "options": {
+      "0": "An",
+      "1": "Aus"
+    }
+  },
+  "mp_footsteps": {
+    "name": "Schritte",
+    "options": {
+      "0": "An",
+      "1": "Aus"
+    }
+  },
+  "mp_free_armor": {
+    "name": "Gratis-Rüstung",
+    "options": {
+      "0": "Aus",
+      "1": "Kevlar",
+      "2": "Kevlar + Helm"
+    }
+  },
+  "mp_auto_reload_weapons": {
+    "name": "Auto-Nachladen",
+    "options": {
+      "0": "Aus",
+      "1": "An"
+    }
+  },
+  "mp_weapons_allow_map_placed": {
+    "name": "Waffen der Map",
+    "options": {
+      "0": "Behalten",
+      "1": "Entfernen"
+    }
+  },
+  "mp_scoreboard_showhealth": {
+    "name": "Leben im Scoreboard",
+    "options": {
+      "0": "Sichtbar",
+      "1": "Ausgeblendet"
+    }
+  },
+  "mp_scoreboard_showmoney": {
+    "name": "Geld im Scoreboard",
+    "options": {
+      "0": "Sichtbar",
+      "1": "Ausgeblendet"
+    }
+  },
+  "gm_nobomb": {
+    "name": "Bombenlegen",
+    "options": {
+      "0": "Erlaubt",
+      "1": "Aus"
+    }
+  },
+  "gg_block_objectives": {
+    "name": "Bombe & Geiseln",
+    "options": {
+      "0": "An",
+      "1": "Aus"
+    }
+  },
+  "mp_c4timer": {
+    "name": "C4-Timer",
+    "options": {
+      "0": "25 s",
+      "1": "35 s",
+      "2": "45 s"
+    }
+  },
+  "gmdm_random_spawns": {
+    "name": "Spawnpunkte",
+    "options": {
+      "0": "Zufällig",
+      "1": "Team-Spawns"
+    }
+  },
+  "gmdm_respawn_delay": {
+    "name": "Respawn-Verzögerung",
+    "options": {
+      "0": "0,5 s",
+      "1": "1,5 s",
+      "2": "3 s",
+      "3": "5 s"
+    }
+  },
+  "gmdm_protect": {
+    "name": "Spawnschutz",
+    "options": {
+      "0": "Aus",
+      "1": "2 s",
+      "2": "4 s"
+    }
+  },
+  "gmdm_guns": {
+    "name": "Waffenmenü",
+    "options": {
+      "0": "Alles",
+      "1": "Gewehre",
+      "2": "MPs & Shotguns",
+      "3": "Sniper",
+      "4": "Nur Pistolen"
+    }
+  },
+  "gmdm_grenade": {
+    "name": "Gratis-Granate",
+    "options": {
+      "0": "Ja",
+      "1": "Nein"
+    }
+  },
+  "gg_dm": {
+    "name": "Respawn",
+    "options": {
+      "0": "Sofort",
+      "1": "Nächste Runde"
+    }
+  },
+  "gg_dm_spawn_random": {
+    "name": "Spawnpunkte",
+    "options": {
+      "0": "Zufällig",
+      "1": "Team-Spawns"
+    }
+  },
+  "gg_dm_spawn_delay": {
+    "name": "Respawn-Verzögerung",
+    "options": {
+      "0": "0,5 s",
+      "1": "1,5 s",
+      "2": "3 s",
+      "3": "5 s"
+    }
+  },
+  "gg_dm_sp_time": {
+    "name": "Spawnschutz",
+    "options": {
+      "0": "Aus",
+      "1": "2 s",
+      "2": "4 s"
+    }
+  },
+  "gm_gg_order": {
+    "name": "Waffenreihenfolge",
+    "options": {
+      "0": "Klassisch",
+      "1": "Ohne Shotguns",
+      "2": "Kurzes Spiel",
+      "3": "Große Waffen zuerst",
+      "4": "Pistolen & Sniper"
+    }
+  },
+  "gg_warmup_timer_setting": {
+    "name": "Warmup",
+    "options": {
+      "0": "Aus",
+      "1": "30 s",
+      "2": "60 s"
+    }
+  },
+  "gg_ignore_bots": {
+    "name": "Bots können gewinnen",
+    "options": {
+      "0": "Ja",
+      "1": "Nein"
+    }
+  },
+  "gg_kills_per_lvl": {
+    "name": "Kills pro Waffe",
+    "options": {
+      "0": "1",
+      "1": "2",
+      "2": "3",
+      "3": "5"
+    }
+  },
+  "gg_kills_botmod": {
+    "name": "Bot-Kills zählen",
+    "options": {
+      "0": "Voll",
+      "1": "Halb"
+    }
+  },
+  "gg_turbo": {
+    "name": "Neue Waffe",
+    "options": {
+      "0": "Sofort",
+      "1": "Nächster Spawn"
+    }
+  },
+  "gg_knife_pro": {
+    "name": "Messer klaut ein Level",
+    "options": {
+      "0": "Ja",
+      "1": "Nein"
+    }
+  },
+  "gg_nade_glock": {
+    "name": "Pistole zur Granate",
+    "options": {
+      "0": "Ja",
+      "1": "Nein"
+    }
+  },
+  "zp_deathmatch": {
+    "name": "Respawn",
+    "options": {
+      "0": "Aus",
+      "1": "Als Mensch",
+      "2": "Als Zombie",
+      "3": "Zufällig",
+      "4": "Ausgeglichen"
+    }
+  },
+  "zp_spawn_delay": {
+    "name": "Respawn-Verzögerung",
+    "options": {
+      "0": "2 s",
+      "1": "5 s",
+      "2": "10 s"
+    }
+  },
+  "zp_zombie_health_scale": {
+    "name": "Zombie-Leben",
+    "options": {
+      "0": "Halb",
+      "1": "Normal",
+      "2": "1,5x",
+      "3": "Doppelt"
+    }
+  },
+  "zp_zombie_speed_scale": {
+    "name": "Zombie-Tempo",
+    "options": {
+      "0": "Langsamer",
+      "1": "Normal",
+      "2": "Schneller",
+      "3": "Viel schneller"
+    }
+  },
+  "zp_zombie_first_hp": {
+    "name": "Leben des ersten Zombies",
+    "options": {
+      "0": "Normal",
+      "1": "Doppelt",
+      "2": "Dreifach"
+    }
+  },
+  "zp_human_speed": {
+    "name": "Tempo der Menschen",
+    "options": {
+      "0": "Waffentempo",
+      "1": "Normal",
+      "2": "Schnell"
+    }
+  },
+  "zp_nvg_give": {
+    "name": "Nachtsicht",
+    "options": {
+      "0": "Automatisch an",
+      "1": "Im Inventar",
+      "2": "Keine"
+    }
+  },
+  "zp_human_health": {
+    "name": "Leben der Menschen",
+    "options": {
+      "0": "100",
+      "1": "200",
+      "2": "500"
+    }
+  },
+  "gm_zp_specials": {
+    "name": "Spezialrunden",
+    "options": {
+      "0": "Oft",
+      "1": "Manchmal",
+      "2": "Selten"
+    }
+  },
+  "zp_nem_enabled": {
+    "name": "Nemesis-Runden",
+    "options": {
+      "0": "An",
+      "1": "Aus"
+    }
+  },
+  "zp_surv_enabled": {
+    "name": "Survivor-Runden",
+    "options": {
+      "0": "An",
+      "1": "Aus"
+    }
+  },
+  "gm_weapons": {
+    "name": "Waffen",
+    "options": {
+      "0": "Alle",
+      "1": "Messer",
+      "2": "Pistolen",
+      "3": "Deagle",
+      "4": "AWP",
+      "5": "Scout",
+      "6": "Granaten"
+    }
+  },
+  "sv_gravity": {
+    "name": "Schwerkraft",
+    "options": {
+      "0": "Normal",
+      "1": "Niedrig",
+      "2": "Niedriger",
+      "3": "Scoutz & Knivez"
+    }
+  },
+  "sv_airaccelerate": {
+    "name": "Luftkontrolle",
+    "options": {
+      "0": "Normal",
+      "1": "Surf / Bhop"
+    }
+  },
+  "gm_infammo": {
+    "name": "Unendliche Munition",
+    "options": {
+      "0": "Aus",
+      "1": "An"
+    }
+  },
+  "gm_hsonly": {
+    "name": "Nur Headshots",
+    "options": {
+      "0": "Aus",
+      "1": "An"
+    }
+  },
+  "zp_lighting": {
+    "name": "Zombie-Dunkelheit",
+    "options": {
+      "0": "Stockdunkel",
+      "1": "Sehr dunkel",
+      "2": "Dunkel",
+      "3": "Dämmrig",
+      "4": "Normales Licht"
+    }
+  },
+  "gm_autobhop": {
+    "name": "Auto-Bunnyhop",
+    "options": {
+      "0": "Aus",
+      "1": "An"
+    }
+  },
+  "gm_tracers": {
+    "name": "Leuchtspuren",
+    "options": {
+      "0": "Aus",
+      "1": "Tracer",
+      "2": "Laser"
+    }
+  },
+  "gm_dmgnumbers": {
+    "name": "Schadenszahlen",
+    "options": {
+      "0": "Aus",
+      "1": "An"
+    }
+  },
+  "mp_infinite_grenades": {
+    "name": "Unendliche Granaten",
+    "options": {
+      "0": "Aus",
+      "1": "An"
+    }
+  },
+  "gm_impacts": {
+    "name": "Einschläge zeigen",
+    "options": {
+      "0": "Aus",
+      "1": "An"
+    }
+  },
+  "gm_nadetrail": {
+    "name": "Granaten-Spuren",
+    "options": {
+      "0": "Aus",
+      "1": "An"
+    }
+  },
+  "gm_autorespawn": {
+    "name": "Mich sofort respawnen",
+    "options": {
+      "0": "Aus",
+      "1": "An"
+    }
+  },
+  "gm_infmoney": {
+    "name": "Unendliches Geld",
+    "options": {
+      "0": "Aus",
+      "1": "An"
+    }
+  }
+}

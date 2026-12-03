@@ -10,6 +10,7 @@ import * as THREE from "three";
 import { useTools, type KnowMode, type NavColour } from "../../../stores/tools";
 import type { Know, Nav } from "../overlays";
 import { notAPick } from "./Cameras";
+import { tr } from "../../../i18n";
 
 const LIFT = 3;
 const MAIN = new THREE.Color("#6fc2b0");
@@ -188,7 +189,7 @@ export function NavLayer({ nav, know }: { nav: Nav; know: Know | null }) {
     if (!a) return;
     const place = a.place ? nav.places[a.place - 1] : "";
     const p = (e.object.parent ?? e.object).worldToLocal(e.point.clone());
-    useTools.getState().setHover(`Nav area ${a.id}${place ? ` · ${place}` : ""}`, [p.x, p.y, p.z]);
+    useTools.getState().setHover(place ? tr("viewer:navAreaPlace", { id: a.id, place }) : tr("viewer:navArea", { id: a.id }), [p.x, p.y, p.z]);
   };
 
   return (

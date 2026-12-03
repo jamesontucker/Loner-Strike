@@ -7,6 +7,7 @@
 
 import type { ComponentType } from "react";
 import type { MapInfo } from "../../types";
+import { tr } from "../../i18n";
 
 export type ToolProps = { maps: MapInfo[] };
 export type ToolGroup = "Create" | "Map tools" | "Personalize" | "Watch & inspect" | "Share";
@@ -41,3 +42,14 @@ export const TOOLS: ToolEntry[] = [
   { id: "assets", label: "Textures & models", group: "Watch & inspect", icon: "tool-assets", blurb: "Browse every texture and model in your game, add your own or get more.", load: () => import("./assets/AssetBrowser") },
   { id: "community", label: "Community", group: "Share", icon: "tool-community", blurb: "Find maps, modes and more made with Loner-Strike and try them in a click; publish your own.", load: () => import("./community/Community") },
 ];
+
+// The names and blurbs above are the English; what the app shows is looked up in the
+// language picked (locales/<lang>/tools.json, registry.<id>), each time it's read.
+const GROUP_KEYS: Record<ToolGroup, string> = { "Create": "create", "Map tools": "mapTools", "Personalize": "personalize", "Watch & inspect": "watch", "Share": "share" };
+/** a group's name in the language picked (the group values themselves stay English ids) */
+export const toolGroupLabel = (g: ToolGroup) => tr(`tools:groups.${GROUP_KEYS[g]}.label`);
+for (const g of TOOL_GROUPS) Object.defineProperty(TOOL_GROUP_BLURBS, g, { get: () => tr(`tools:groups.${GROUP_KEYS[g]}.blurb`), enumerable: true });
+for (const t of TOOLS) {
+  Object.defineProperty(t, "label", { get: () => tr(`tools:registry.${t.id}.label`), enumerable: true });
+  Object.defineProperty(t, "blurb", { get: () => tr(`tools:registry.${t.id}.blurb`), enumerable: true });
+}

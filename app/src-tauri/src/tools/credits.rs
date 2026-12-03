@@ -243,7 +243,7 @@ pub fn save_noted(app: &Path, all: &HashMap<String, Noted>) -> Result<(), String
     let p = noted_path(app);
     std::fs::create_dir_all(p.parent().unwrap_or(app)).map_err(|e| e.to_string())?;
     crate::safety::before("Community", "record a credit or permission", &p);
-    crate::sys::write_atomic(&p, &serde_json::to_vec_pretty(all).unwrap_or_default()).map_err(|e| format!("Couldn't save it ({e})."))
+    crate::sys::write_atomic(&p, &serde_json::to_vec_pretty(all).unwrap_or_default()).map_err(|e| crate::i18n::Msg::new("browser.couldntSaveWhy", "Couldn't save it ({{reason}}).").arg("reason", &e).en())
 }
 
 impl Ctx {
@@ -612,7 +612,7 @@ async fn run(f: impl FnOnce() -> Result<Value, String> + Send + 'static) -> Resp
     match tokio::task::spawn_blocking(f).await {
         Ok(Ok(v)) => Json(v).into_response(),
         Ok(Err(e)) => Json(json!({"error": e})).into_response(),
-        Err(_) => Json(json!({"error": "Loner-Strike hit an internal error. Try again."})).into_response(),
+        Err(_) => Json(json!({"error": crate::i18n::Msg::new("browser.lonerStrikeHitAnInternal", "Loner-Strike hit an internal error. Try again.").en()})).into_response(),
     }
 }
 
@@ -620,7 +620,7 @@ async fn api_map(State(st): State<Shared>, UrlPath(name): UrlPath<String>) -> Re
     let game = st.local_game();
     run(move || {
         if !crate::maps::safe_arg(&name) {
-            return Err("That isn't a map name.".into());
+            return Err(crate::i18n::Msg::new("extras.thatIsntAMapName", "That isn't a map name.").en().into());
         }
         let g = game.ok_or("Set up the game on this computer first.")?;
         let m = super::mapinfo::locate(&g, &name).ok_or("That map isn't on this computer.")?;
@@ -696,7 +696,7 @@ pub fn note(app: &Path, key: &str, granted: bool, note: &str, authors: Vec<Autho
     let key = clean_key(key).ok_or("That isn't a page or a file to note.")?;
     let note = one_line(note, 300);
     if granted && note.is_empty() {
-        return Err("Say how you got permission (who said yes, where, when).".into());
+        return Err(crate::i18n::Msg::new("tools.credits.sayHowYouGotPermission", "Say how you got permission (who said yes, where, when).").en().into());
     }
     let authors: Vec<Author> = authors
         .into_iter()

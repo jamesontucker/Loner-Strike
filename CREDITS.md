@@ -118,6 +118,8 @@ The radio, in the app and on the website, plays the stations' own streams; nothi
 | [Counter-Strike](https://www.dafont.com/counter-strike.font) (titles in the app and on the website) | SoJa | 100% free (dafont) |
 | [Barlow Semi Condensed](https://github.com/jpt/barlow) | Jeremy Tribby | SIL Open Font License 1.1 |
 | [Big Shoulders Stencil Display](https://github.com/xotypeco/big_shoulders) (fallback for titles in the app) | Patric King (XO Type) | SIL Open Font License 1.1 |
+| [Play](https://github.com/google/fonts/tree/main/ofl/play) (titles in the app in languages other than English) | Jonas Hecksher (Playtypes) | SIL Open Font License 1.1 |
+| [Roboto Condensed](https://github.com/googlefonts/RobotoCondensed) (Cyrillic and Greek text in the app) | Christian Robertson (Google) | SIL Open Font License 1.1 |
 
 The website and the app each carry their own copies of the fonts (the app's are in `app/ui/public/fonts`, with the OFL text beside them), so neither contacts Google Fonts and the app looks the same offline.
 

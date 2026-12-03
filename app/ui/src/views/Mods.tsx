@@ -7,36 +7,46 @@ import { useNav } from "../store";
 import { usePlayDrafts } from "../stores/playDraft";
 import type { AppInfo } from "../types";
 import { BusyButton, Info, LoadError, SectionHead, Skeleton, SteamProgress, useConfirm, useToast } from "../ui";
-import type { Scan } from "./Setup";
+import type { Job, Scan } from "./Setup";
 import { BOT_NOTE, BOT_RATING, BOT_RATING_INFO } from "../games";
 import { CommunityModes, OwnModes } from "./tools/community/Hooks";
 import { SourceBadge } from "./tools/community/chip";
+import { tr, useT, serverText, serverList } from "../i18n";
+
+/** Setup's notes about plugins that didn't build, picked by key (a note setup made for one
+ *  game comes as setup.noteForGame, with the note's own key in its args), translated. */
+const BUILD_NOTES = new Set(["setup.core.compilerCrashed", "setup.core.compilerCrashedCrossover", "setup.core.couldntCompile", "setup.core.couldntCompileCrossoverIsntInstalled", "setup.core.couldntCompileTheCompilerDidnt", "setup.leftOutOfModeList"]);
+function buildNotes(j: Job): string[] {
+  const r = j as Job & { notes_keys?: (string | null)[]; notes_args?: (Record<string, unknown> | null)[] };
+  const keyOf = (i: number) => (r.notes_keys?.[i] === "setup.noteForGame" ? r.notes_args?.[i]?.note_key : r.notes_keys?.[i]);
+  return serverList(j, "notes").filter((_, i) => BUILD_NOTES.has(String(keyOf(i))));
+}
 
 
 // Part of Loner-Strike's own plugin: always there once the basics are installed
-const BUILT_IN: { id: string; name: string; kind: "mode" | "addon"; description: string }[] = [
-  { id: "classic", name: "Classic", kind: "mode", description: "Bomb defusal and hostage rescue, the way the game plays" },
-  { id: "csdm", name: "Deathmatch", kind: "mode", description: "Teams, instant respawn, pick your guns" },
-  { id: "csdm_ffa", name: "Free for all", kind: "mode", description: "Everyone for themselves, instant respawn" },
-  { id: "knife", name: "Knife arena", kind: "mode", description: "Knives only" },
-  { id: "pistols", name: "Pistols only", kind: "mode", description: "No primaries" },
-  { id: "deagle", name: "Deagle only", kind: "mode", description: "Free Deagle every spawn" },
-  { id: "awp", name: "AWP only", kind: "mode", description: "Free AWP every spawn" },
-  { id: "scoutz", name: "Scoutz & Knivez", kind: "mode", description: "Scouts, low gravity, air control" },
-  { id: "grenadewar", name: "Grenade War", kind: "mode", description: "HE grenades only: a new one after every throw" },
-  { id: "fun", name: "Fun", kind: "mode", description: "Fun maps played as built: the map's own buttons, teleports, arenas and guns (bots work them out too)" },
-  { id: "race", name: "Racing", kind: "mode", description: "Kart and race maps: to the finish or laps of a circuit, the finish order on the HUD (bots drive the karts too)" },
-  { id: "jailbreak", name: "Jailbreak", kind: "mode", description: "Prisoners and guards on jail maps: the warden's orders, rebels, freedays and last-request duels (bots play every role)" },
-  { id: "surf", name: "Surf", kind: "mode", description: "Air control, free guns, long rounds" },
-  { id: "br", name: "Battle Royale", kind: "mode", description: "Everyone for themselves (or squads): loot up, stay in the closing zone, be the last one standing" },
-  { id: "br_duo", name: "Battle Royale: Duos", kind: "mode", description: "Battle Royale in pairs: knocked down first, your partner gets you up" },
-  { id: "br_squads", name: "Battle Royale: Squads", kind: "mode", description: "Battle Royale in squads of four, teamed up in a lobby (say /squad)" },
-  { id: "laststand", name: "Last Stand", kind: "mode", description: "Hold the base with your team and bots against waves of creatures" },
-  { id: "match", name: "Match (5v5)", kind: "mode", description: "Scrims and pick-up games: ready up, knife for sides, MR15 with half-time" },
-  { id: "quakesounds", name: "Quake sounds", kind: "addon", description: "Killing spree and headshot announcers" },
+const BUILT_IN = (): { id: string; name: string; kind: "mode" | "addon"; description: string }[] => [
+  { id: "classic", name: "Classic", kind: "mode", description: tr("mods:desc.classic") },
+  { id: "csdm", name: "Deathmatch", kind: "mode", description: tr("mods:desc.deathmatch") },
+  { id: "csdm_ffa", name: tr("mods:freeForAll"), kind: "mode", description: tr("mods:desc.ffa") },
+  { id: "knife", name: tr("mods:knifeArena"), kind: "mode", description: tr("mods:knivesOnly") },
+  { id: "pistols", name: tr("mods:pistolsOnly"), kind: "mode", description: tr("mods:noPrimaries") },
+  { id: "deagle", name: tr("mods:deagleOnly"), kind: "mode", description: tr("mods:desc.deagle") },
+  { id: "awp", name: tr("mods:awpOnly"), kind: "mode", description: tr("mods:desc.awp") },
+  { id: "scoutz", name: tr("mods:scoutzKnivez"), kind: "mode", description: tr("mods:desc.scoutzknivez") },
+  { id: "grenadewar", name: tr("mods:grenadeWar"), kind: "mode", description: tr("mods:desc.grenade") },
+  { id: "fun", name: "Fun", kind: "mode", description: tr("mods:desc.fun") },
+  { id: "race", name: "Racing", kind: "mode", description: tr("mods:desc.race") },
+  { id: "jailbreak", name: "Jailbreak", kind: "mode", description: tr("mods:desc.jail") },
+  { id: "surf", name: "Surf", kind: "mode", description: tr("mods:desc.surf") },
+  { id: "br", name: tr("mods:battleRoyale"), kind: "mode", description: tr("mods:desc.br") },
+  { id: "br_duo", name: tr("mods:battleRoyaleDuos"), kind: "mode", description: tr("mods:desc.brDuos") },
+  { id: "br_squads", name: tr("mods:battleRoyaleSquads"), kind: "mode", description: tr("mods:desc.brSquads") },
+  { id: "laststand", name: tr("mods:lastStand"), kind: "mode", description: tr("mods:desc.laststand") },
+  { id: "match", name: tr("mods:match5v5"), kind: "mode", description: tr("mods:desc.match") },
+  { id: "quakesounds", name: tr("mods:quakeSounds"), kind: "addon", description: tr("mods:desc.quake") },
 ];
-const SORTS: [string, string][] = [["name", "A to Z"], ["installed", "Installed first"], ["kind", "Modes first"], ["bots", "Best with bots"]];
-const FILTERS: [string, string][] = [["all", "All"], ["mode", "Game modes"], ["addon", "Add-ons"], ["installed", "Installed"]];
+const SORTS = (): [string, string][] => [["name", tr("mods:aToZ")], ["installed", tr("mods:installedFirst")], ["kind", tr("mods:modesFirst")], ["bots", tr("mods:bestWithBots")]];
+const FILTERS = (): [string, string][] => [["all", tr("mods:all")], ["mode", tr("mods:gameModes")], ["addon", tr("mods:addons")], ["installed", tr("mods:installed")]];
 const RANK = { great: 0, ok: 1, weak: 2, none: 3 } as const;
 /** Add-ons switched on and off from Sounds rather than Add-ons (one switch each). */
 const ON_SOUNDS = ["quakesounds", "roundmusic"];
@@ -57,6 +67,7 @@ const store = (k: string, v: string) => {
 
 /** Install or remove game modes and add-ons one at a time, on the game or server being managed. */
 export function Mods({ app, scan, running, onChanged: onChangedProp, openSetup, top }: { app: AppInfo | null; scan: Scan | null; running: boolean; onChanged: () => void; openSetup: () => void; top?: ReactNode }) {
+  const { t } = useT("mods");
   const onChanged = useStable(onChangedProp);
   const ask = useConfirm();
   const toast = useToast();
@@ -94,11 +105,11 @@ export function Mods({ app, scan, running, onChanged: onChangedProp, openSetup, 
   if (!game)
     return (
       <div className="panel">
-        <h3>No game yet</h3>
-        <p className="muted measure">Loner-Strike couldn't find Counter-Strike 1.6 or Condition Zero on this computer.</p>
+        <h3>{t("noGame.title")}</h3>
+        <p className="muted measure">{t("noGame.text")}</p>
         <div className="row">
-          <BusyButton className="btn primary" busy={acting("mods:rescan")} label="Look again" busyLabel="Looking…" onClick={() => run("mods:rescan", async () => { await Promise.all([reloadScan(), reloadAppInfo()]); }, "Looking for the game…")} />
-          {ON_THIS_COMPUTER && <button className="btn" onClick={() => go("settings", "game")}>Choose the game folder</button>}
+          <BusyButton className="btn primary" busy={acting("mods:rescan")} label={t("noGame.lookAgain")} busyLabel={t("noGame.looking")} onClick={() => run("mods:rescan", async () => { await Promise.all([reloadScan(), reloadAppInfo()]); }, t("noGame.lookingForGame"))} />
+          {ON_THIS_COMPUTER && <button className="btn" onClick={() => go("settings", "game")}>{t("noGame.choose")}</button>}
         </div>
       </div>
     );
@@ -107,7 +118,7 @@ export function Mods({ app, scan, running, onChanged: onChangedProp, openSetup, 
   type Item = { id: string; name: string; kind: "mode" | "addon"; description?: string; builtin: boolean; on: boolean; rating: "great" | "ok" | "weak" | "none" | null };
   const ratingFor = (kind: string, id: string) => (kind === "mode" ? BOT_RATING[id.replace(/^mode-/, "")] ?? "great" : null);
   const all: Item[] = [
-    ...BUILT_IN.map((b) => ({ ...b, builtin: true, on: setUp, rating: ratingFor(b.kind, b.id) })),
+    ...BUILT_IN().map((b) => ({ ...b, builtin: true, on: setUp, rating: ratingFor(b.kind, b.id) })),
     ...scan.catalog
       .filter((c) => !c.games || c.games.includes(game.id))
       .map((c) => ({ id: c.id, name: c.name, kind: c.kind, description: c.description, builtin: false, on: installed.has(c.id), rating: ratingFor(c.kind, c.id) })),
@@ -121,25 +132,30 @@ export function Mods({ app, scan, running, onChanged: onChangedProp, openSetup, 
       if (sort === "bots") return (a.rating ? RANK[a.rating] : 9) - (b.rating ? RANK[b.rating] : 9) || byName;
       return byName;
     });
-  const where = game.dedicated ? "this server" : game.id === "cstrike" ? "Counter-Strike 1.6" : "Condition Zero";
+  // texts about the whole install: <key> names the game ({{game}}), <key>Server says "this server"
+  const gameName = game.id === "cstrike" ? t("counterStrike16") : t("conditionZero");
+  const w = (k: string) => t(game.dedicated ? `${k}Server` : k, { game: gameName });
 
   const unbuilt = game.unbuilt ?? [];
   const change = async (id: string | null, remove: boolean, name?: string, again = false) => {
     if (busy) return;
-    if (remove && !(await ask(id ? `Remove ${name ?? id}? Its files go, and anything it replaced is put back.` : `Remove Loner-Strike from ${where}? Everything it changed is put back.`, { ok: "Remove", danger: true }))) return;
+    if (remove && !(await ask(id ? t("removeOneAsk", { name: name ?? id }) : w("removeAllAsk"), { ok: t("remove"), danger: true }))) return;
     // again: an installed mod put in once more (its files fresh, its plugins built again)
     const body = { hl: game.hl, games: [game.id], ...(id ? { components: [id] } : remove ? {} : { components: [] }), ...(again ? { repair: true } : {}) };
-    const label = id ? `${remove ? "Removing" : again ? "Reinstalling" : "Installing"} ${name ?? id}…` : remove ? `Removing Loner-Strike from ${where}…` : again ? `Repairing Loner-Strike in ${where}…` : "Installing the basics…";
+    const label = id ? t(remove ? "removingOne" : again ? "reinstallingOne" : "installingOne", { name: name ?? id }) : remove ? w("removingAll") : again ? w("repairingAll") : t("installingTheBasics");
     await run(`${prefix}${id ?? "core"}:${remove ? "remove" : again ? "repair" : "install"}`, async () => {
-      const r = await postJson<{ ok?: boolean; error?: string }>(remove ? "/api/setup/uninstall" : "/api/setup/install", body).catch(() => ({ error: "Couldn't reach the app." }));
-      if (r.error) return toast(r.error, true);
+      const r = await postJson<{ ok?: boolean; error?: string }>(remove ? "/api/setup/uninstall" : "/api/setup/install", body).catch(() => ({ error: t("unreachable") }));
+      if (r.error) return toast(serverText(r), true);
       const j = await waitForSetupJob();
-      const what = id ? name ?? id : remove ? `Loner-Strike from ${where}` : "the basics";
-      if (!j) toast("Lost track of it. Reload this page to see if it finished.", true);
-      else if (j.state === "done" && j.failed_compiles?.length) toast(`Done, but these didn't build, so they won't load: ${j.failed_compiles.join(", ")}.${(j.notes ?? []).filter((n) => n.includes("Couldn't compile") || n.includes("Left out of the mode list")).map((n) => ` ${n}`).join("")}`, true);
-      else if (j.state === "done" && !id && again) toast(`Repaired.${running || !game.dedicated ? " Restart the game so it loads." : ""}`);
-      else if (j.state === "done") toast(`${remove ? "Removed" : again ? "Reinstalled" : "Installed"} ${what}${running ? ". It loads on the next map." : ""}`);
-      else toast(j.error || (remove ? `Couldn't remove ${what}.` : `Couldn't install ${what}.`), true);
+      const what = name ?? id ?? "";
+      // the whole install or the basics: sentences of their own (no piece passed as {{what}})
+      const whole = id ? "" : remove ? "All" : "Basics";
+      const server = whole === "All" && game.dedicated ? "Server" : "";
+      if (!j) toast(t("lostTrack"), true);
+      else if (j.state === "done" && j.failed_compiles?.length) toast([t("doneNotBuilt", { list: j.failed_compiles.join(", ") }), ...buildNotes(j)].join(" "), true);
+      else if (j.state === "done" && !id && again) toast(running || !game.dedicated ? t("repairedRestart") : t("repaired"));
+      else if (j.state === "done") toast(t(`${remove ? "doneRemoved" : again ? "doneReinstalled" : "doneInstalled"}${whole}${server}${running ? "Next" : ""}`, { what, game: gameName }));
+      else toast(serverText(j) || t(`${remove ? "removeFailed" : "installFailed"}${whole}${server}`, { what, game: gameName }), true);
       onChanged();
     }, label);
   };
@@ -159,57 +175,57 @@ export function Mods({ app, scan, running, onChanged: onChangedProp, openSetup, 
     const sounds = ON_SOUNDS.includes(c.id.replace(/^addon-/, ""));
     return (
       <>
-        <span className="muted small-note">Turn it on or off in {sounds ? "Sounds" : "Add-ons"}</span>
-        <button className="btn" onClick={() => openTab(sounds ? "sounds" : "addons")}>{sounds ? "Open Sounds" : "Open Add-ons"}</button>
+        <span className="muted small-note">{sounds ? t("toggleInSounds") : t("toggleInAddons")}</span>
+        <button className="btn" onClick={() => openTab(sounds ? "sounds" : "addons")}>{sounds ? t("openSounds") : t("openAddOns")}</button>
       </>
     );
   };
   return (
     <div className="stack">
-      <SectionHead docs="mods-page" title="Mods" note={`Game modes and add-ons on ${where}. Everything is backed up, so removing something puts the original files back.`}>
+      <SectionHead docs="mods-page" title={t("mods")} note={w("pageNote")}>
         {ON_THIS_COMPUTER && !game.dedicated && (
           <>
-            <button className="btn" onClick={openSetup}>Run full setup</button>
-            <Info text="Set up another game, or add or remove many modes at once. Nothing already set up is lost." />
+            <button className="btn" onClick={openSetup}>{t("runFullSetup")}</button>
+            <Info text={t("fullSetupInfo")} />
           </>
         )}
       </SectionHead>
       {/* installing copies files on the computer: a phone looks, it doesn't change */}
-      {!ON_THIS_COMPUTER && <p className="muted">Install and remove mods on the computer running Loner-Strike.</p>}
+      {!ON_THIS_COMPUTER && <p className="muted">{t("phoneOnly")}</p>}
       {/* (a server's Copy mods: under the heading, not above it) */}
       {top}
 
       {busy && (
         <SteamProgress
           value={job?.progress ?? 0}
-          title={busy.endsWith(":remove") ? "Removing…" : busy === "core:repair" ? "Repairing…" : busy.endsWith(":repair") ? "Reinstalling…" : "Installing…"}
-          text={now ? `${now.label}${now.detail ? ` · ${now.detail}` : ""}` : "Getting ready…"}
+          title={busy.endsWith(":remove") ? t("removing") : busy === "core:repair" ? t("repairing") : busy.endsWith(":repair") ? t("reinstalling") : t("installing")}
+          text={now ? `${now.label}${now.detail ? ` · ${now.detail}` : ""}` : t("gettingReady")}
         />
       )}
-      {running && !game.dedicated && !busy && <div className="banner"><div>The game is running. Changes load on the next map; restart the game if something doesn't show up.</div></div>}
+      {running && !game.dedicated && !busy && <div className="banner"><div>{t("gameRunning")}</div></div>}
 
       {!setUp ? (
         <div className="panel">
-          <h3>Loner-Strike isn't on {where} yet</h3>
-          <p className="muted measure">The basics come first: the bots, the Game Mode Menu and the built-in modes. Then add whatever you like below.</p>
+          <h3>{w("notOnYet")}</h3>
+          <p className="muted measure">{t("basicsFirst")}</p>
           {ON_THIS_COMPUTER && (
             <div className="row">
-              <BusyButton className="btn primary" busy={busy === "core:install"} disabled={!!busy} label="Install the basics" busyLabel="Installing…" onClick={() => change(null, false)} />
+              <BusyButton className="btn primary" busy={busy === "core:install"} disabled={!!busy} label={t("installTheBasics")} busyLabel={t("installing")} onClick={() => change(null, false)} />
             </div>
           )}
         </div>
       ) : (
         <>
         <div className="toolbar mods-toolbar">
-          <div className="chips" role="group" aria-label="Show">
-            {FILTERS.map(([id, label]) => <button key={id} className="chip" aria-pressed={filter === id} onClick={() => setFilter(id)}>{label}</button>)}
-            <Info text="A game mode changes how the whole game plays, and you switch between modes. An add-on, like the grappling hook, works on top of whichever mode is on." />
+          <div className="chips" role="group" aria-label={t("show")}>
+            {FILTERS().map(([id, label]) => <button key={id} className="chip" aria-pressed={filter === id} onClick={() => setFilter(id)}>{label}</button>)}
+            <Info text={t("modeInfo")} />
             {sort === "bots" && <Info text={BOT_RATING_INFO} />}
           </div>
           <label className="sort">
-            <span>Sort</span>
+            <span>{t("sort")}</span>
             <select value={sort} onChange={(e) => setSort(e.target.value)}>
-              {SORTS.map(([id, label]) => <option key={id} value={id}>{label}</option>)}
+              {SORTS().map(([id, label]) => <option key={id} value={id}>{label}</option>)}
             </select>
           </label>
         </div>
@@ -219,7 +235,7 @@ export function Mods({ app, scan, running, onChanged: onChangedProp, openSetup, 
             return (
               <div key={c.id} className={`mod${on ? " on" : ""}`}>
                 <Icon name={c.id.replace(/^(mode|addon)-/, "")} size={22} />
-                <span className="mod-name">{c.name}<small>{c.kind === "addon" ? "Add-on" : "Game mode"}{!c.builtin && on ? " · installed" : ""}</small><span className="mode-src"><SourceBadge s={{ kind: "builtin", label: "Built-in", title: "Comes with Loner-Strike" }} /></span></span>
+                <span className="mod-name">{c.name}<small>{c.kind === "addon" ? t("addon") : t("gameMode")}{!c.builtin && on ? t("installedSuffix") : ""}</small><span className="mode-src"><SourceBadge s={{ kind: "builtin", label: t("builtInLabel"), title: t("builtIn") }} /></span></span>
                 {c.description && <span className="mod-desc">{c.description}</span>}
                 {/* how bots play it, under the description as on Play's mode cards */}
                 {rating && <span className={`bots-note ${rating}`} title={BOT_RATING_INFO}>{BOT_NOTE[rating]}</span>}
@@ -227,27 +243,27 @@ export function Mods({ app, scan, running, onChanged: onChangedProp, openSetup, 
                     the one to use it first, keeping it up next, removing last */}
                 <div className="row">
                   {c.builtin ? (
-                    <span className="muted small-note">Comes with Loner-Strike</span>
+                    <span className="muted small-note">{t("builtIn")}</span>
                   ) : !ON_THIS_COMPUTER ? (
-                    on && <span className="muted small-note">Installed</span>
+                    on && <span className="muted small-note">{t("installed")}</span>
                   ) : on && unbuilt.includes(c.id) ? (
-                    <span className="err-text small-note">Didn't build, so it won't load</span>
+                    <span className="err-text small-note">{t("notBuilt")}</span>
                   ) : null}
                   {switchAt(c)}
-                  {own && !running && on && c.kind === "mode" && <button className="btn" onClick={() => playIt(c.id)}>Play it</button>}
+                  {own && !running && on && c.kind === "mode" && <button className="btn" onClick={() => playIt(c.id)}>{t("playIt")}</button>}
                   {c.builtin || !ON_THIS_COMPUTER ? null : on ? (
                     <>
-                      <BusyButton className={`btn${unbuilt.includes(c.id) ? " primary" : ""}`} busy={busy === `${c.id}:repair`} disabled={!!busy} label={unbuilt.includes(c.id) ? "Try again" : "Reinstall"} busyLabel={unbuilt.includes(c.id) ? "Trying again…" : "Reinstalling…"} onClick={() => change(c.id, false, c.name, true)} />
-                      <BusyButton className="btn danger" busy={busy === `${c.id}:remove`} disabled={!!busy} label="Remove" busyLabel="Removing…" onClick={() => change(c.id, true, c.name)} />
+                      <BusyButton className={`btn${unbuilt.includes(c.id) ? " primary" : ""}`} busy={busy === `${c.id}:repair`} disabled={!!busy} label={unbuilt.includes(c.id) ? t("tryAgain") : t("reinstall")} busyLabel={unbuilt.includes(c.id) ? t("tryingAgain") : t("reinstalling")} onClick={() => change(c.id, false, c.name, true)} />
+                      <BusyButton className="btn danger" busy={busy === `${c.id}:remove`} disabled={!!busy} label={t("remove")} busyLabel={t("removing")} onClick={() => change(c.id, true, c.name)} />
                     </>
                   ) : (
-                    <BusyButton className="btn primary" busy={busy === `${c.id}:install`} disabled={!!busy} label="Install" busyLabel="Installing…" onClick={() => change(c.id, false, c.name)} />
+                    <BusyButton className="btn primary" busy={busy === `${c.id}:install`} disabled={!!busy} label={t("install")} busyLabel={t("installing")} onClick={() => change(c.id, false, c.name)} />
                   )}
                 </div>
               </div>
             );
           })}
-          {!items.length && <p className="muted">Nothing matches this filter.</p>}
+          {!items.length && <p className="muted">{t("noMatch")}</p>}
         </div>
         </>
       )}
@@ -261,10 +277,10 @@ export function Mods({ app, scan, running, onChanged: onChangedProp, openSetup, 
       {setUp && ON_THIS_COMPUTER && (
         <div ref={repairRef} className={`panel row between lightable${lit ? " settings-lit" : ""}`}>
           <div>
-            <b>Repair Loner-Strike</b>
-            <p className="muted">No bots, or the app can't connect? This puts the bots, the Game Mode Menu and what they run on back in {where}. Your settings and mods stay. Lines you added by hand to Loner-Strike's own mode files (like laststand.cfg or mappresets.ini) are replaced by an update or repair; your version is kept under Settings, Backups & defaults.</p>
+            <b>{t("repairAll")}</b>
+            <p className="muted">{w("repairNote")}</p>
           </div>
-          <BusyButton className="btn" busy={busy === "core:repair"} disabled={!!busy} label="Repair" busyLabel="Repairing…" onClick={() => change(null, false, undefined, true)} />
+          <BusyButton className="btn" busy={busy === "core:repair"} disabled={!!busy} label={t("repair")} busyLabel={t("repairing")} onClick={() => change(null, false, undefined, true)} />
         </div>
       )}
 
@@ -272,13 +288,13 @@ export function Mods({ app, scan, running, onChanged: onChangedProp, openSetup, 
       {setUp && ON_THIS_COMPUTER && (
         <div className="panel row between">
           <div>
-            <b>Remove Loner-Strike</b>
-            <p className="muted">Take Loner-Strike off {where} completely: every mod, the Game Mode Menu and the bot setup.</p>
+            <b>{t("removeAll")}</b>
+            <p className="muted">{w("removeAllNote")}</p>
           </div>
           {game.dedicated ? (
-            <BusyButton className="btn danger" busy={busy === "core:remove"} disabled={!!busy} label="Remove Loner-Strike" busyLabel="Removing…" onClick={() => change(null, true)} />
+            <BusyButton className="btn danger" busy={busy === "core:remove"} disabled={!!busy} label={t("removeAll")} busyLabel={t("removing")} onClick={() => change(null, true)} />
           ) : (
-            <button className="btn" onClick={() => go("settings", "setup")}>Remove it in Settings</button>
+            <button className="btn" onClick={() => go("settings", "setup")}>{t("removeInSettings")}</button>
           )}
         </div>
       )}
@@ -288,6 +304,7 @@ export function Mods({ app, scan, running, onChanged: onChangedProp, openSetup, 
 
 /** AMX Mod X plugins the player adds themselves: a .amxx, or a .sma compiled here. */
 function OwnPlugins() {
+  const { t } = useT("mods");
   const toast = useToast();
   const ask = useConfirm();
   const [list, setList] = useState<string[] | null>(null);
@@ -309,28 +326,28 @@ function OwnPlugins() {
   }, []);
   type R = { ok?: boolean; error?: string; cancelled?: boolean; name?: string; plugins?: string[] };
   const add = () => run(key("add"), async () => {
-    const r = await postJson<R>("/api/mods/plugins/add").catch((): R => ({ error: "Couldn't reach the app." }));
+    const r = await postJson<R>("/api/mods/plugins/add").catch((): R => ({ error: t("unreachable") }));
     if (r.cancelled) return;
-    if (r.error) return toast(r.error, true);
+    if (r.error) return toast(serverText(r), true);
     setList(r.plugins ?? []);
-    toast(`Added ${r.name}. It loads on the next map.`);
-  }, "Adding a plugin…");
+    toast(t("addedNext", { name: r.name }));
+  }, t("own.addingLong"));
   const remove = async (name: string) => {
-    if (!(await ask(`Remove ${name}? Its files are deleted and it stops loading on the next map.`, { ok: "Remove", danger: true }))) return;
+    if (!(await ask(t("removeOwnAsk", { name }), { ok: t("remove"), danger: true }))) return;
     await run(key(`remove:${name}`), async () => {
-      const r = await postJson<R>("/api/mods/plugins/remove", { name }).catch((): R => ({ error: "Couldn't reach the app." }));
-      if (r.error) return toast(r.error, true);
+      const r = await postJson<R>("/api/mods/plugins/remove", { name }).catch((): R => ({ error: t("unreachable") }));
+      if (r.error) return toast(serverText(r), true);
       setList(r.plugins ?? []);
-      toast(`Removed ${name}`);
-    }, `Removing ${name}…`);
+      toast(tr("mods:removedName", { name }));
+    }, tr("mods:removingName", { name }));
   };
   return (
     <section>
-      <SectionHead docs="own-plugins" title="Your own plugins" note="AMX Mod X plugins you have as a file. They load in every mode. A .sma source is compiled for you.">
-        {ON_THIS_COMPUTER && <BusyButton busy={busy(key("add"))} label="Add a plugin" busyLabel="Adding…" onClick={add} />}
+      <SectionHead docs="own-plugins" title={t("own.title")} note={t("own.note")}>
+        {ON_THIS_COMPUTER && <BusyButton busy={busy(key("add"))} label={t("own.add")} busyLabel={t("adding")} onClick={add} />}
       </SectionHead>
       {list === null && failed ? (
-        <LoadError text="Couldn't load your plugins." onRetry={load} />
+        <LoadError text={t("own.loadFailed")} onRetry={load} />
       ) : list === null ? (
         <Skeleton rows={2} />
       ) : list.length ? (
@@ -338,15 +355,15 @@ function OwnPlugins() {
           {list.map((n) => (
             <li key={n}>
               <div className="person">
-                <span className="person-name">{n} <SourceBadge s={mine.has(n.toLowerCase()) ? { kind: "mine", label: "Made by you", title: "Its source is in the Plugin Studio's My plugins" } : { kind: "added", label: "Added", title: "Added from a file" }} /></span>
+                <span className="person-name">{n} <SourceBadge s={mine.has(n.toLowerCase()) ? { kind: "mine", label: t("own.madeByYou"), title: t("own.studioSource") } : { kind: "added", label: t("added"), title: t("own.fromFile") }} /></span>
                 <span className="person-sub mono">addons/amxmodx/plugins/{n}.amxx</span>
               </div>
-              {ON_THIS_COMPUTER && <BusyButton className="btn danger" busy={busy(key(`remove:${n}`))} label="Remove" busyLabel="Removing…" onClick={() => remove(n)} />}
+              {ON_THIS_COMPUTER && <BusyButton className="btn danger" busy={busy(key(`remove:${n}`))} label={t("remove")} busyLabel={t("removing")} onClick={() => remove(n)} />}
             </li>
           ))}
         </ul>
       ) : (
-        <p className="muted">None yet.{ON_THIS_COMPUTER ? "" : " Add them from the computer running Loner-Strike."}</p>
+        <p className="muted">{ON_THIS_COMPUTER ? t("noneYet") : t("noneYetPhone")}</p>
       )}
     </section>
   );

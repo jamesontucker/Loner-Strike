@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { getJson, ON_THIS_COMPUTER, postJson, useActions } from "../api";
 import type { ServerInfo } from "../types";
 import { BusyButton, Info, LoadError, SectionHead, Skeleton, Switch, useConfirm, useToast } from "../ui";
+import { tr, Trans, serverText } from "../i18n";
 
 /** Advanced Bot Interaction (voice.rs): the bots hear what people say on voice. */
 type Status = {
@@ -20,8 +21,8 @@ type Status = {
 };
 type Reply = Partial<Status> & { ok?: boolean; error?: string };
 
-const post = (path: string, body: unknown = {}) => postJson<Reply>(path, body).catch((): Reply => ({ error: "Couldn't reach the app." }));
-const mb = (b: number) => `${Math.round(b / 1024 / 1024)} MB`;
+const post = (path: string, body: unknown = {}) => postJson<Reply>(path, body).catch((): Reply => ({ error: tr("misc:voice.unreachable") }));
+const mb = (b: number) => tr("common:units.mb", { n: Math.round(b / 1024 / 1024) });
 
 export function Voice({ server }: { server: ServerInfo }) {
   const toast = useToast();
@@ -33,7 +34,7 @@ export function Voice({ server }: { server: ServerInfo }) {
 
   const load = async () => {
     const r = await getJson<Status & { error?: string }>(`/api/servers/${server.id}/voice`).catch(() => null);
-    if (!r || r.installed === undefined) return setFailed(r?.error || "Couldn't reach the app.");
+    if (!r || r.installed === undefined) return setFailed(r?.error || tr("misc:voice.unreachable"));
     setFailed("");
     setSt(r);
   };
@@ -62,111 +63,110 @@ export function Voice({ server }: { server: ServerInfo }) {
   const install = () =>
     run(key("install"), async () => {
       const r = await post("/api/voice/install");
-      if (r.error) return toast(r.error, true);
+      if (r.error) return toast(serverText(r), true);
       let misses = 0;
       for (;;) {
         await new Promise((res) => setTimeout(res, 1500));
         const now = await getJson<Status & { error?: string }>(`/api/servers/${server.id}/voice`).catch(() => null);
         if (!now || now.installed === undefined) {
-          if (++misses >= 20) return toast("Lost track of the download. Check back in a minute.", true);
+          if (++misses >= 20) return toast(tr("misc:voice.lost"), true);
           continue;
         }
         misses = 0;
         setSt(now);
         if (now.installing) continue;
-        if (now.installed) toast("Installed. Turn it on for this server below.");
-        else toast(now.error || "The install stopped. Try again.", true);
+        if (now.installed) toast(tr("misc:voice.installed"));
+        else toast(serverText(now) || tr("misc:voice.stopped"), true);
         return;
       }
-    }, "Downloading the models…");
+    }, tr("misc:voice.downloadingModels"));
 
   const uninstall = async () => {
-    if (!(await ask("Remove bot voice commands? Voice turns off on every server and the models are deleted from this computer. You can install it again any time.", { ok: "Remove", danger: true }))) return;
+    if (!(await ask(tr("misc:voice.removeAsk"), { ok: tr("misc:voice.remove"), danger: true }))) return;
     run(key("uninstall"), async () => {
       const r = await post("/api/voice/uninstall");
-      if (r.error) toast(r.error, true);
-      else toast("Bot voice commands removed.");
+      if (r.error) toast(serverText(r), true);
+      else toast(tr("misc:voice.removed"));
       await load();
-    }, "Removing…");
+    }, tr("misc:voice.removing"));
   };
 
   const toggle = (on: boolean) =>
     run(key("save"), async () => {
       const r = await post(`/api/servers/${server.id}/voice`, { enabled: on });
-      if (r.error) toast(r.error, true);
+      if (r.error) toast(serverText(r), true);
       await load();
-    }, on ? (st?.remote ? "Setting up voice on the server…" : "Turning voice on…") : "Turning voice off…");
+    }, on ? (st?.remote ? tr("misc:voice.settingUp") : tr("misc:voice.turningOn")) : tr("misc:voice.turningOff"));
 
   return (
     <div className="voice-addon">
       <SectionHead
         docs="voice"
-        title="Bot voice commands"
-        note={'The bots hear what people say on voice chat and answer, the same way as typed team chat: "rush b", "two long", "flash for me", "someone buy me an AWP".'}
+        title={tr("misc:voice.title")}
+        note={tr("misc:voice.note")}
       />
       <p className="muted small-note">
-        <a href="https://lonerstrike.com/docs#voice" target="_blank" rel="noreferrer">How voice commands work</a>, and <a href="https://lonerstrike.com/docs#voice-not-working" target="_blank" rel="noreferrer">what to check</a> if the bots don't react.
+        <Trans t={tr} k="misc:voice.docs" components={{ how: <a href="https://lonerstrike.com/docs#voice" target="_blank" rel="noreferrer" />, check: <a href="https://lonerstrike.com/docs#voice-not-working" target="_blank" rel="noreferrer" /> }} />
       </p>
       <div className="panel">
         <p className="muted">
-          Speech is turned into text on {st.remote ? "the server's machine" : "this computer"} and given to the bots. No audio is kept or sent
-          anywhere; the lines it heard go in the server's log. Only teammates' voice reaches the bots, as in the game.
+          {tr(st.remote ? "misc:voice.privacyRemote" : "misc:voice.privacy")}
         </p>
         {!st.installed ? (
           <div className="row between">
             <div>
-              <b>Install</b>
-              <p className="muted">Downloads the speech and understanding models ({mb(st.model_bytes)}) once, for every server on this computer.</p>
+              <b>{tr("misc:voice.install")}</b>
+              <p className="muted">{tr("misc:voice.installNote", { size: mb(st.model_bytes) })}</p>
             </div>
             <BusyButton
               className="btn primary"
               busy={busy(key("install")) || st.installing}
-              label="Install"
-              busyLabel={st.progress > 0 ? `Downloading ${Math.round(st.progress * 100)}%…` : "Downloading…"}
+              label={tr("misc:voice.install")}
+              busyLabel={st.progress > 0 ? tr("misc:voice.downloadingPct", { pct: Math.round(st.progress * 100) }) : tr("misc:voice.downloading")}
               onClick={install}
             />
           </div>
         ) : null}
-        {!st.installed && st.error ? <p className="err-text">{st.error}</p> : null}
+        {!st.installed && st.error ? <p className="err-text">{serverText(st)}</p> : null}
         {st.installed && (
           <>
             {st.remote && !st.enabled && (
-              <p className="muted">Turning it on puts the voice programs on the server and downloads the models there ({mb(st.model_bytes)}). It runs with the server and can only talk to the server itself.</p>
+              <p className="muted">{tr("misc:voice.remoteNote", { size: mb(st.model_bytes) })}</p>
             )}
             {(
               <div className="setting">
                 <div className="name">
-                  Bots understand voice chat
+                  {tr("misc:voice.understand")}
                   <span className="note">
                     {busy(key("save")) ? (
                       <>
-                        <span className="spinner" aria-hidden="true" /> {st.remote ? "Setting up on the server. This can take a few minutes…" : "Saving…"}
+                        <span className="spinner" aria-hidden="true" /> {st.remote ? tr("misc:voice.settingUpLong") : tr("misc:voice.saving")}
                       </>
                     ) : st.enabled
                       ? st.running
-                        ? "On, and listening"
-                        : st.remote ? "On. It runs while the server does" : "On. It starts with the server"
-                      : "Off"}
+                        ? tr("misc:voice.listening")
+                        : st.remote ? tr("misc:voice.onRemote") : tr("misc:voice.onLocal")
+                      : tr("misc:voice.off")}
                   </span>
                 </div>
-                <Switch on={st.enabled} label="Bots understand voice chat" disabled={busy(key("save"))} onChange={toggle} />
+                <Switch on={st.enabled} label={tr("misc:voice.understand")} disabled={busy(key("save"))} onChange={toggle} />
               </div>
             )}
             {st.error && <p className="err-text">{st.error}</p>}
-            {failed && <p className="muted">Couldn't check on it just now. Showing what it last reported.</p>}
+            {failed && <p className="muted">{tr("misc:voice.checkFailed")}</p>}
             {(st.enabled || st.error) && st.log.length > 0 && (
               <details className="advanced">
-                <summary>What it heard (its log)</summary>
+                <summary>{tr("misc:voice.heard")}</summary>
                 <pre className="console small">{st.log.join("\n")}</pre>
               </details>
             )}
             {ON_THIS_COMPUTER && !st.remote && (
               <div className="row">
-                <BusyButton className="btn danger" busy={busy(key("uninstall"))} label="Remove" busyLabel="Removing…" onClick={uninstall} />
-                <Info text={`Turns voice off on every server and deletes the models (${mb(st.model_bytes)}).`} />
+                <BusyButton className="btn danger" busy={busy(key("uninstall"))} label={tr("misc:voice.remove")} busyLabel={tr("misc:voice.removing")} onClick={uninstall} />
+                <Info text={tr("misc:voice.removeInfo", { size: mb(st.model_bytes) })} />
               </div>
             )}
-            {!ON_THIS_COMPUTER && !st.remote && <p className="muted small-note">To remove it, use the computer running Loner-Strike.</p>}
+            {!ON_THIS_COMPUTER && !st.remote && <p className="muted small-note">{tr("misc:voice.removeOnComputer")}</p>}
           </>
         )}
       </div>

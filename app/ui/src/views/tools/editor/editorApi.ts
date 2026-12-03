@@ -5,6 +5,7 @@
 import { postJsonAt } from "../../../api";
 import { readLsmb } from "../viewer/bundle";
 import type { Vec3 } from "../viewer/coords";
+import { tr } from "../../../i18n";
 
 export type DocState = { docId: number; revision: number; name: string; saved: boolean; dirty: boolean; undo: string | null; redo: string | null };
 
@@ -160,7 +161,7 @@ async function getJson<T>(path: string): Promise<T & Err> {
     const r = await fetch(path, { credentials: "same-origin", headers: { "X-Panel": "1" } });
     return (await r.json()) as T & Err;
   } catch {
-    return { error: "Couldn't reach the app." } as T & Err;
+    return { error: tr("common:errors.unreachable") } as T & Err;
   }
 }
 
@@ -168,7 +169,7 @@ async function post<T>(path: string, body: unknown = {}): Promise<T & Err> {
   try {
     return await postJsonAt<T & Err>(path, body, null);
   } catch {
-    return { error: "Couldn't reach the app." } as T & Err;
+    return { error: tr("common:errors.unreachable") } as T & Err;
   }
 }
 
@@ -276,10 +277,10 @@ export async function getMeshes(docId: number | null, since: number | null): Pro
   try {
     r = await fetch(`${E}/meshes?${q}`, { credentials: "same-origin", headers: { "X-Panel": "1" } });
   } catch {
-    throw new Error("Couldn't reach the app.");
+    throw new Error(tr("common:errors.unreachable"));
   }
   if (!r.ok) {
-    let msg = "Couldn't read the map's shapes.";
+    let msg = tr("editor:editorApi.shapesUnreadable");
     try {
       msg = String((await r.json()).error ?? msg);
     } catch {
@@ -287,7 +288,7 @@ export async function getMeshes(docId: number | null, since: number | null): Pro
     }
     throw new Error(msg);
   }
-  const b = readLsmb(await r.arrayBuffer(), "The map's shapes couldn't be read.");
+  const b = readLsmb(await r.arrayBuffer(), tr("editor:editorApi.shapesUnreadableReply"));
   const h = b.header as Partial<MeshUpdate>;
   return {
     docId: Number(h.docId),

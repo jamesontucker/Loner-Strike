@@ -144,26 +144,26 @@ fn plain(s: &str, max: usize) -> bool {
 
 /// The kit, checked against the format; Err says what's wrong in plain words.
 pub fn parse(text: &str) -> Result<Kit, String> {
-    let v: Value = serde_json::from_str(text).map_err(|e| format!("It isn't valid JSON ({e})."))?;
+    let v: Value = serde_json::from_str(text).map_err(|e| crate::i18n::Msg::new("tools.editor.kits.itIsntValidJson", "It isn't valid JSON ({{reason}}).").arg("reason", &e).en())?;
     if v["schema"] != SCHEMA {
-        return Err("It isn't a mode map kit.".into());
+        return Err(crate::i18n::Msg::new("tools.editor.kits.itIsntAModeMap", "It isn't a mode map kit.").en().into());
     }
     // (no version: the 1.0 format; a newer one is refused whole: docs/notes/Compat.md)
     if v["version"].as_u64().unwrap_or(1) > VERSION as u64 {
         return Err(crate::compat::newer("map kit", v["app"].as_str()));
     }
-    let k: Kit = serde_json::from_value(v).map_err(|e| format!("It doesn't follow the kit format ({e})."))?;
+    let k: Kit = serde_json::from_value(v).map_err(|e| crate::i18n::Msg::new("tools.editor.kits.itDoesntFollowTheKit", "It doesn't follow the kit format ({{reason}}).").arg("reason", &e).en())?;
     if !name_ok(&k.mode.id, 24, true) || k.mode.id.len() < 2 {
-        return Err("Its mode id isn't 2–24 of a-z, 0-9 and _ starting with a letter.".into());
+        return Err(crate::i18n::Msg::new("tools.editor.kits.modeIdIsntZ", "Its mode id isn't 2–24 of a-z, 0-9 and _ starting with a letter.").en().into());
     }
     if k.mode.uid.as_deref().is_some_and(|u| !uid_ok(u)) {
-        return Err("Its mode uid isn't a UUID.".into());
+        return Err(crate::i18n::Msg::new("tools.editor.kits.itsModeUidIsntA", "Its mode uid isn't a UUID.").en().into());
     }
     if !plain(&k.mode.name, 40) || k.mode.name.trim().is_empty() || !plain(&k.mode.description, 60) || !plain(&k.notes, 600) {
-        return Err("Its mode name, description or notes are too long.".into());
+        return Err(crate::i18n::Msg::new("tools.editor.kits.modeNameDescriptionNotes", "Its mode name, description or notes are too long.").en().into());
     }
     if k.markers.len() > 32 || k.components.len() > 32 || k.creatures.len() > 64 {
-        return Err("It has too many markers, components or creatures.".into());
+        return Err(crate::i18n::Msg::new("tools.editor.kits.itHasTooManyMarkers", "It has too many markers, components or creatures.").en().into());
     }
     let mut seen = Vec::new();
     for m in &k.markers {
@@ -208,11 +208,11 @@ pub fn parse(text: &str) -> Result<Kit, String> {
     }
     for c in &k.components {
         if !c.classname.starts_with("ls_") || !name_ok(&c.classname, 32, true) || c.min > 64 || c.max.is_some_and(|x| x == 0 || x > 64 || x < c.min) || !plain(&c.note, 120) {
-            return Err(format!("Component “{}”: not an ls_ classname, or min/max out of range.", c.classname));
+            return Err(crate::i18n::Msg::new("tools.editor.kits.componentNotAnLsClassname", "Component “{{classname}}”: not an ls_ classname, or min/max out of range.").arg("classname", &c.classname).en());
         }
     }
     if k.creatures.iter().any(|c| !(1..=32).contains(&c.len()) || !c.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'_' || b == b'-')) {
-        return Err("A creature name isn't plain.".into());
+        return Err(crate::i18n::Msg::new("tools.editor.kits.aCreatureNameIsntPlain", "A creature name isn't plain.").en().into());
     }
     Ok(k)
 }
@@ -232,15 +232,15 @@ pub fn load(dir: &Path) -> (Vec<Kit>, Vec<Value>) {
         let name = p.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
         let md = std::fs::symlink_metadata(&p);
         let r = match md {
-            Ok(m) if m.is_file() && m.len() <= MAX_FILE => std::fs::read_to_string(&p).map_err(|_| "It couldn't be read.".to_string()).and_then(|t| parse(&t)),
-            Ok(m) if m.is_file() => Err("It's too big for a kit.".into()),
-            _ => Err("It isn't a plain file.".into()),
+            Ok(m) if m.is_file() && m.len() <= MAX_FILE => std::fs::read_to_string(&p).map_err(|_| crate::i18n::Msg::new("tools.editor.kits.itCouldntBeRead", "It couldn't be read.").en()).and_then(|t| parse(&t)),
+            Ok(m) if m.is_file() => Err(crate::i18n::Msg::new("tools.editor.kits.tooBigKit", "It's too big for a kit.").en().into()),
+            _ => Err(crate::i18n::Msg::new("tools.editor.kits.itIsntAPlainFile", "It isn't a plain file.").en().into()),
         };
         match r {
             Ok(k) if kits.len() < MAX_KITS || kits.contains_key(&kit_key(&k)) => {
                 kits.insert(kit_key(&k), k);
             }
-            Ok(_) => bad.push(json!({"file": name, "error": "Too many kits."})),
+            Ok(_) => bad.push(json!({"file": name, "error": crate::i18n::Msg::new("tools.editor.kits.tooManyKits", "Too many kits.").en()})),
             Err(e) => bad.push(json!({"file": name, "error": e})),
         }
     }

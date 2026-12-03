@@ -58,20 +58,20 @@ struct Save {
 fn save(data: &Path, req: &Save) -> Result<(), String> {
     let note = req.note.trim();
     if note.chars().count() > MAX_NOTE {
-        return Err(format!("Keep the message under {MAX_NOTE} characters."));
+        return Err(crate::i18n::Msg::new("welcome.keepTheMessageUnderCharacters", "Keep the message under {{max}} characters.").arg("max", &MAX_NOTE).en());
     }
     let url = req.url.trim();
     if req.style == "url" && !(url.starts_with("http://") || url.starts_with("https://")) {
-        return Err("Enter a web address that starts with https://.".into());
+        return Err(crate::i18n::Msg::new("welcome.enterWebAddressStarts", "Enter a web address that starts with https://.").en().into());
     }
     if url.len() > 200 || url.chars().any(|c| c.is_whitespace() || c.is_control()) {
-        return Err("That web address doesn't look right.".into());
+        return Err(crate::i18n::Msg::new("welcome.thatWebAddressDoesntLook", "That web address doesn't look right.").en().into());
     }
     if req.html.len() > MAX_HTML {
-        return Err(format!("The page is {} bytes, and the game only shows {MAX_HTML}. Trim it, or host it as a web page.", req.html.len()));
+        return Err(crate::i18n::Msg::new("welcome.pageBytesGameShows", "The page is {{html}} bytes, and the game only shows {{max}}. Trim it, or host it as a web page.").arg("html", &req.html.len()).arg("max", &MAX_HTML).en());
     }
     if req.style == "custom" && req.html.trim().is_empty() {
-        return Err("Write the page first, or pick the built-in one.".into());
+        return Err(crate::i18n::Msg::new("welcome.writePageFirstPick", "Write the page first, or pick the built-in one.").en().into());
     }
     let w = |name: &str, text: &str| -> Result<(), String> {
         let p = data.join(name);
@@ -95,7 +95,7 @@ fn save(data: &Path, req: &Save) -> Result<(), String> {
 async fn api_get(State(st): State<Shared>) -> Json<Value> {
     Json(match st.game() {
         Some(g) => current(&g.data),
-        None => json!({"error": "No game found."}),
+        None => json!({"error": crate::i18n::Msg::new("admins.noGameFound", "No game found.").en()}),
     })
 }
 
@@ -104,10 +104,10 @@ async fn api_set(State(st): State<Shared>, headers: HeaderMap, Json(req): Json<S
         return (StatusCode::FORBIDDEN, Json(json!({"error": "forbidden"})));
     }
     if !["builtin", "custom", "url"].contains(&req.style.as_str()) {
-        return (StatusCode::BAD_REQUEST, Json(json!({"error": "Unknown style."})));
+        return (StatusCode::BAD_REQUEST, Json(json!({"error": crate::i18n::Msg::new("welcome.unknownStyle", "Unknown style.").en()})));
     }
     let Some(g) = st.game() else {
-        return (StatusCode::OK, Json(json!({"error": "No game found."})));
+        return (StatusCode::OK, Json(json!({"error": crate::i18n::Msg::new("admins.noGameFound", "No game found.").en()})));
     };
     match save(&g.data, &req) {
         Ok(()) => (StatusCode::OK, Json(json!({"ok": true}))),

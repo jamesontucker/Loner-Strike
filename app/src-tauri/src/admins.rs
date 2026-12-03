@@ -286,7 +286,7 @@ fn load(data: &Path) -> Admins {
 
 fn save(data: &Path, a: &Admins) -> Result<(), String> {
     let text = serde_json::to_string_pretty(a).map_err(|e| e.to_string())?;
-    crate::sys::write_atomic(&data.join("admins.json"), text.as_bytes()).map_err(|e| format!("Couldn't save the admin list ({e})."))
+    crate::sys::write_atomic(&data.join("admins.json"), text.as_bytes()).map_err(|e| crate::i18n::Msg::new("admins.couldntSaveTheAdminList", "Couldn't save the admin list ({{reason}}).").arg("reason", &e).en())
 }
 
 /// The Loner-Strike block for users.ini (expired people left out).
@@ -369,16 +369,16 @@ fn write_files(g: &Game, a: &Admins) -> Result<bool, String> {
         // are only there, and must not be written over by this computer's copy. A failed
         // read is an error, never an empty file
         let old = match &g.remote {
-            Some(_) => crate::remote::game_file(g, USERS).map_err(|e| format!("Couldn't read the server's users.ini ({e})."))?.map(|b| crate::rcon::latin1(&b)).unwrap_or_default(),
+            Some(_) => crate::remote::game_file(g, USERS).map_err(|e| crate::i18n::Msg::new("admins.couldntReadTheServersUsers", "Couldn't read the server's users.ini ({{reason}}).").arg("reason", &e).en())?.map(|b| crate::rcon::latin1(&b)).unwrap_or_default(),
             None => crate::sys::read_latin1(&users).unwrap_or_default(),
         };
         let new = rewrite_users(&old, &a.people, &today());
         if new != old {
             if g.remote.is_some() {
                 let bytes: Vec<u8> = new.chars().map(|c| if (c as u32) < 256 { c as u8 } else { b'?' }).collect();
-                crate::remote::put_game_file(g, USERS, &bytes).map_err(|e| format!("Couldn't write users.ini ({e})."))?;
+                crate::remote::put_game_file(g, USERS, &bytes).map_err(|e| crate::i18n::Msg::new("admins.couldntWriteUsersIni", "Couldn't write users.ini ({{reason}}).").arg("reason", &e).en())?;
             } else {
-                crate::sys::write_latin1(&users, &new).map_err(|e| format!("Couldn't write users.ini ({e})."))?;
+                crate::sys::write_latin1(&users, &new).map_err(|e| crate::i18n::Msg::new("admins.couldntWriteUsersIni", "Couldn't write users.ini ({{reason}}).").arg("reason", &e).en())?;
             }
             changed = true;
         }
@@ -431,7 +431,7 @@ pub fn with_supporters(text: &str, steamids: &[String]) -> String {
 /// that changed. Ok(true): changed.
 pub fn set_supporters(g: &Game, steamids: &[String]) -> Result<bool, String> {
     if g.remote.is_some() {
-        return Err("Supporters on a Linux server come from its own shared control service.".into());
+        return Err(crate::i18n::Msg::new("admins.supportersOnALinuxServer", "Supporters on a Linux server come from its own shared control service.").en().into());
     }
     let users = g.dir.join("addons/amxmodx/configs/users.ini");
     if !users.parent().is_some_and(|d| d.is_dir()) {
@@ -443,7 +443,7 @@ pub fn set_supporters(g: &Game, steamids: &[String]) -> Result<bool, String> {
     if new == old {
         return Ok(false);
     }
-    crate::sys::write_latin1(&users, &new).map_err(|e| format!("Couldn't write users.ini ({e})."))?;
+    crate::sys::write_latin1(&users, &new).map_err(|e| crate::i18n::Msg::new("admins.couldntWriteUsersIni", "Couldn't write users.ini ({{reason}}).").arg("reason", &e).en())?;
     // gm_extras reloads admins when it sees this (no RCON: it would put the password in the console log)
     let dir = crate::roles::lslink_dir(&g.dir);
     let _ = std::fs::create_dir_all(&dir);
@@ -571,8 +571,8 @@ fn tell_game(g: &Game, line: &str) -> Result<bool, String> {
     match g.rcon.send(line) {
         Ok(_) => Ok(true),
         Err(RconError::Offline) => Ok(false),
-        Err(RconError::BadPassword) => Err("The game didn't accept Loner-Strike's console password. Restart the map once.".into()),
-        Err(RconError::Refused) => Err("That has characters the game's console can't take.".into()),
+        Err(RconError::BadPassword) => Err(crate::i18n::Msg::new("admins.theGameDidntAcceptLoner", "The game didn't accept Loner-Strike's console password. Restart the map once.").en().into()),
+        Err(RconError::Refused) => Err(crate::i18n::Msg::new("admins.thatHasCharactersTheGames", "That has characters the game's console can't take.").en().into()),
     }
 }
 
@@ -628,7 +628,7 @@ fn ban_text(g: &Game, kind: &str) -> Result<String, String> {
         None => match crate::sys::read_latin1(&g.dir.join(ban_file(kind))) {
             Ok(t) => Ok(t),
             Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(String::new()),
-            Err(e) => Err(format!("Couldn't read {} ({e}).", ban_file(kind))),
+            Err(e) => Err(crate::i18n::Msg::new("admins.couldntRead", "Couldn't read {{kind}} ({{reason}}).").arg("kind", &(ban_file(kind))).arg("reason", &e).en()),
         },
     }
 }
@@ -650,7 +650,7 @@ fn edit_ban_file(g: &Game, kind: &str, f: impl FnOnce(&str) -> String) -> Result
             crate::remote::write_file(r, &format!("{dir}/{}", ban_file(kind)), &bytes)?;
         }
         // (on a Linux server this computer's copy is only kept for sharing the list)
-        crate::sys::write_latin1(&path, &new).map_err(|e| format!("Couldn't write {} ({e}).", ban_file(kind)))?;
+        crate::sys::write_latin1(&path, &new).map_err(|e| crate::i18n::Msg::new("admins.couldntWrite", "Couldn't write {{kind}} ({{reason}}).").arg("kind", &(ban_file(kind))).arg("reason", &e).en())?;
     }
     Ok(())
 }
@@ -759,7 +759,7 @@ fn bad(msg: impl Into<String>) -> Reply {
 
 fn answer(r: Option<Result<Value, String>>) -> Reply {
     match r {
-        None => (StatusCode::SERVICE_UNAVAILABLE, Json(json!({"ok": false, "error": "No game found."}))),
+        None => (StatusCode::SERVICE_UNAVAILABLE, Json(json!({"ok": false, "error": crate::i18n::Msg::new("admins.noGameFound", "No game found.").en()}))),
         Some(Ok(v)) => (StatusCode::OK, Json(v)),
         Some(Err(e)) => bad(e),
     }
@@ -881,11 +881,11 @@ async fn api_person(State(st): State<Shared>, headers: HeaderMap, Json(req): Jso
     }
     let id = req.id.trim().to_uppercase();
     if !valid_steamid(&id) {
-        return bad("That isn't a SteamID. It looks like STEAM_0:1:12345. LAN and bot IDs can't be used.");
+        return bad(crate::i18n::Msg::new("admins.isntSteamidLooksLike", "That isn't a SteamID. It looks like STEAM_0:1:12345. LAN and bot IDs can't be used.").en());
     }
     let expires = req.expires.map(|e| e.trim().to_string()).filter(|e| !e.is_empty());
     if expires.as_deref().is_some_and(|e| !valid_date(e)) {
-        return bad("That end date isn't a real date.");
+        return bad(crate::i18n::Msg::new("admins.thatEndDateIsntA", "That end date isn't a real date.").en());
     }
     let person = Person { id: id.clone(), name: clean_text(&req.name, 32), role: req.role, expires, note: clean_text(&req.note, 120) };
     let was = req.was.map(|w| w.trim().to_uppercase());
@@ -894,7 +894,7 @@ async fn api_person(State(st): State<Shared>, headers: HeaderMap, Json(req): Jso
             change(g, |a| {
                 let key = was.unwrap_or_else(|| id.clone());
                 if key != id && a.people.iter().any(|p| p.id == id) {
-                    return Err("Someone with that SteamID is already on the list.".into());
+                    return Err(crate::i18n::Msg::new("admins.someoneSteamidAlreadyList", "Someone with that SteamID is already on the list.").en().into());
                 }
                 match a.people.iter_mut().find(|p| p.id == key) {
                     Some(p) => *p = person,
@@ -934,7 +934,7 @@ async fn api_settings(State(st): State<Shared>, headers: HeaderMap, Json(req): J
     }
     let donate = req.donate.trim().to_string();
     if !donate.is_empty() && !valid_url(&donate) {
-        return bad("The donate link has to be a web address starting with https:// (no quotes or spaces).");
+        return bad(crate::i18n::Msg::new("admins.donateLinkWebAddress", "The donate link has to be a web address starting with https:// (no quotes or spaces).").en());
     }
     let mut perks = req.perks;
     perks.money = perks.money.min(16000);
@@ -970,7 +970,7 @@ async fn api_ban(State(st): State<Shared>, headers: HeaderMap, helper: Option<ax
     }
     let id = req.id.trim().to_uppercase();
     if !valid_steamid(&id) {
-        return bad("That isn't a SteamID. It looks like STEAM_0:1:12345. LAN and bot IDs can't be banned.");
+        return bad(crate::i18n::Msg::new("admins.isntSteamidLooksLikeSteam", "That isn't a SteamID. It looks like STEAM_0:1:12345. LAN and bot IDs can't be banned.").en());
     }
     let minutes = req.minutes.min(525_600);
     answer(
@@ -979,7 +979,7 @@ async fn api_ban(State(st): State<Shared>, headers: HeaderMap, helper: Option<ax
             let online = tell_game(g, &format!("banid {minutes} {id} kick"))?;
             if minutes > 0 {
                 if !online {
-                    return Err("Bans for a set time need the game running. A permanent ban works any time.".into());
+                    return Err(crate::i18n::Msg::new("admins.bansForASetTime", "Bans for a set time need the game running. A permanent ban works any time.").en().into());
                 }
             } else {
                 // saved by hand instead of "writeid", which would overwrite bans the game hasn't loaded
@@ -1013,7 +1013,7 @@ async fn api_unban(State(st): State<Shared>, headers: HeaderMap, helper: Option<
     let kind = match req.kind.as_str() {
         "id" if valid_steamid(&value) => "id",
         "ip" if value.parse::<Ipv4Addr>().is_ok() => "ip",
-        _ => return bad("That isn't a SteamID or IP address."),
+        _ => return bad(crate::i18n::Msg::new("admins.isntSteamidIpAddress", "That isn't a SteamID or IP address.").en()),
     };
     answer(
         with_game(&st, move |g| {

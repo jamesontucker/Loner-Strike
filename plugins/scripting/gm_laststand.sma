@@ -18,6 +18,7 @@
  */
 
 #include <amxmodx>
+#include <ls_lang>
 #include <amxmisc>
 #include <fakemeta>
 #include <hamsandwich>
@@ -71,7 +72,7 @@ new Float:g_rightAt[33];
 new g_planned;
 new g_spawned;
 enum { PU_RESUPPLY = 0, PU_DOUBLE, PU_ONEHIT, PU_AIRSTRIKE, PU_COUNT };
-new const PU_NAME[PU_COUNT][] = { "Full resupply", "Double pay", "One-hit kills", "Airstrike" };
+new const PU_NAME[PU_COUNT][] = { "#LST_PU_RESUPPLY#", "#LST_PU_DOUBLE_PAY#", "#LST_PU_ONE_HIT#", "#LST_PU_AIRSTRIKE#" };
 new const PU_MODEL[PU_COUNT][] = { "models/w_9mmarclip.mdl", "models/w_kevlar.mdl", "models/w_backpack.mdl", "models/w_medkit.mdl" };
 new const PU_RGB[PU_COUNT][3] = { {80, 160, 255}, {255, 210, 40}, {255, 60, 60}, {255, 140, 0} };
 new const PU_KEY[PU_COUNT][] = { "resupply", "double", "onehit", "airstrike" };
@@ -195,6 +196,7 @@ public plugin_precache()
 
 public plugin_init()
 {
+	ls_register_dictionaries();
 	ls_register_mode("laststand", "Last Stand", VERSION, "Loner-Strike");
 
 	g_cWaves = register_cvar("lst_waves", "0");
@@ -379,7 +381,7 @@ public cmd_gates()
 
 public cmd_help(id)
 {
-	ls_chat(id, "Last Stand: hold the base. Buy and repair barricades (hold USE) between waves; hold USE on a downed teammate to revive them.");
+	ls_tell(id, print_team_default, "LS_TAG", "LST_LAST_STAND_HOLD_THE_2");
 	return PLUGIN_HANDLED;
 }
 
@@ -460,11 +462,11 @@ public round_setup()
 	/* turrets: from the armory (a kit), bots by the brain's offer */
 	ls_turret_setup(turrets_ok() ? TURRET_PRICE : 0, 150.0, 1, "turret", 0, true);
 	round_clock(floatround(get_pcvar_float(g_cPrepare)));
-	toast(0, 5.0, false, "Last Stand: hold the base! First wave in %d seconds", get_pcvar_num(g_cPrepare));
+	toast(0, 5.0, false, "LST_LAST_STAND_HOLD_THE", get_pcvar_num(g_cPrepare));
 	bots_to_shop(get_pcvar_num(g_cPrepare));
 	if (g_record > 0)
-		ls_chat(0, "Best on %s so far: wave %d.", g_mapname, g_record);
-	ls_chat(0, "Buy at the base, or press USE at the armory (say /shop) for repair kits, armor, grenades and ammo.");
+		ls_tell(0, print_team_default, "LS_TAG", "LST_BEST_ON_SO_FAR", g_mapname, g_record);
+	ls_tell(0, print_team_default, "LS_TAG", "LST_BUY_AT_THE_BASE");
 }
 
 /* the base: the middle of the CT respawn points, or of the CT spawns */
@@ -953,7 +955,7 @@ stock fall_back(inside)
 	}
 	g_fallBacks++;
 	log_amx("Last Stand: overrun (%d inside), the bots fall back to the middle together", inside);
-	toast(0, 3.0, false, "Overrun! Fall back to the middle!");
+	toast(0, 3.0, false, "LST_OVERRUN_FALL_BACK_TO");
 }
 
 /* step vs floor time (for tuning) */
@@ -1057,10 +1059,10 @@ stock lose_checks(why[], len)
 			g_overrun++;
 			if (g_overrun >= limit)
 			{
-				copy(why, len, "The base was overrun");
+				copy(why, len, "#LST_WHY_OVERRUN#");
 				return;
 			}
-			toast(0, 1.1, true, "Base being overrun! %d", limit - g_overrun);
+			toast(0, 1.1, true, "LST_BASE_BEING_OVERRUN", limit - g_overrun);
 		}
 		else
 			g_overrun = 0;
@@ -1081,11 +1083,11 @@ stock lose_checks(why[], len)
 		if (g_lastChanceEnd <= 0.0)
 		{
 			g_lastChanceEnd = now + float(chance);
-			toast(0, 3.0, false, "Every player is down! The bots have %d seconds to hold or revive you", chance);
+			toast(0, 3.0, false, "LST_EVERY_PLAYER_IS_DOWN", chance);
 		}
 		else if (now >= g_lastChanceEnd)
 		{
-			copy(why, len, "The bots couldn't hold without you");
+			copy(why, len, "#LST_WHY_BOTS_LOST#");
 			return;
 		}
 	}
@@ -1159,13 +1161,13 @@ stock start_wave(n)
 	g_lastKillAt = g_waveAt;
 	/* the round's start: a clear cue */
 	if (g_special == 1)
-		toast(0, 4.0, true, "Wave %d: a boss is coming!", n);
+		toast(0, 4.0, true, "LST_WAVE_A_BOSS_IS", n);
 	else if (g_special == 2 && equal(kind, "hound"))
-		toast(0, 4.0, true, "Wave %d: a hound pack! Fast and many", n);
+		toast(0, 4.0, true, "LST_WAVE_A_HOUND_PACK", n);
 	else if (g_special == 2)
-		toast(0, 4.0, true, "Wave %d: a swarm! Small, fast, everywhere", n);
+		toast(0, 4.0, true, "LST_WAVE_A_SWARM_SMALL", n);
 	else
-		toast(0, 3.0, true, "Wave %d", n);
+		toast(0, 3.0, true, "LST_WAVE", n);
 	shake_all();
 	client_cmd(0, "spk ^"%s^"", ROUND_SOUND);
 }
@@ -1197,7 +1199,7 @@ public ls_on_wave_cleared(wave)
 	if (waves > 0 && g_wave >= waves)
 	{
 		g_phase = PH_OVER;
-		toast(0, 8.0, false, "You held out all %d waves!", waves);
+		toast(0, 8.0, false, "LST_YOU_HELD_OUT_ALL", waves);
 		log_amx("The stand was won: all %d waves held", waves);
 		g_lostLast = false;
 		server_cmd("endround CT");
@@ -1263,7 +1265,7 @@ public ls_on_wave_cleared(wave)
 	new drops = get_pcvar_num(g_cDrops);
 	if (drops > 0 && g_wave % drops == 0)
 		supply_drop();
-	toast(0, 4.0, false, "Wave %d held! Next wave in %d seconds - restock at the armory", g_wave, brk);
+	toast(0, 4.0, false, "LST_WAVE_HELD_NEXT_WAVE", g_wave, brk);
 }
 
 stock supply_drop()
@@ -1322,7 +1324,7 @@ public tick()
 	if (g_phase == PH_BREAK && !g_traderWarned && g_phaseEnd - now <= 10.0)
 	{
 		g_traderWarned = true;
-		toast(0, 3.0, false, "The armory closes in 10 seconds!");
+		toast(0, 3.0, false, "LST_THE_ARMORY_CLOSES_IN");
 	}
 	/* the last seconds of a break: holders take their places for the wave */
 	if ((g_phase == PH_PREPARE || g_phase == PH_BREAK) && g_phaseEnd - now <= 10.0 && !g_preHeld)
@@ -1348,22 +1350,22 @@ public tick()
 	}
 	new why[64];
 	if (team > 0 && alive == 0 && g_phase == PH_WAVE)
-		copy(why, charsmax(why), "Nobody left standing");
+		copy(why, charsmax(why), "#LST_WHY_NOBODY#");
 	else if (g_phase == PH_WAVE)
 		lose_checks(why, charsmax(why));
 	if (why[0])
 	{
 		g_phase = PH_OVER;
-		ls_chat(0, "%s.", why);
+		ls_tell(0, print_team_default, "LS_TAG", "LST_WHY", why);
 		if (g_wave - 1 > g_record)
 		{
 			g_record = g_wave - 1;
 			record_save();
 		}
-		toast(0, 8.0, false, "The base fell on wave %d", g_wave);
+		toast(0, 8.0, false, "LST_THE_BASE_FELL_ON", g_wave);
 		log_amx("The base fell on wave %d (%s) after %d s (bots on raised floor %d%% of the time)", g_wave, why, floatround(get_gametime() - g_waveAt), g_stepSecs + g_floorSecs ? 100 * g_stepSecs / (g_stepSecs + g_floorSecs) : 0);
 		g_lostLast = true;
-		ls_chat(0, "Best on %s: wave %d.", g_mapname, g_record);
+		ls_tell(0, print_team_default, "LS_TAG", "LST_BEST_ON_WAVE", g_mapname, g_record);
 		server_cmd("endround T");
 		return;
 	}
@@ -1839,70 +1841,57 @@ stock bool:near_box(e, const Float:mn[3], const Float:mx[3], Float:reach)
 	return d <= reach * reach && o[2] > mn[2] - 80.0 && o[2] < mx[2] + 80.0;
 }
 
-stock hud()
+/* the wave line at the top, in a player's language */
+stock top_text(p, top[], len)
 {
 	new Float:now = get_gametime();
-	new top[96];
 	new waves = get_pcvar_num(g_cWaves);
+	top[0] = 0;
 	switch (g_phase)
 	{
 		case PH_PREPARE:
-			formatex(top, charsmax(top), "Get ready: first wave in %d s", max(floatround(g_phaseEnd - now), 0));
+			formatex(top, len, "%L", p, "LST_HUD_GET_READY", max(floatround(g_phaseEnd - now), 0));
 		case PH_BREAK:
-			formatex(top, charsmax(top), "Wave %d held - next in %d s", g_wave, max(floatround(g_phaseEnd - now), 0));
+			formatex(top, len, "%L", p, "LST_HUD_HELD", g_wave, max(floatround(g_phaseEnd - now), 0));
 		case PH_WAVE:
 		{
 			if (waves > 0)
-				formatex(top, charsmax(top), "WAVE %d/%d  -  %d left", g_wave, waves, enemies_left());
+				formatex(top, len, "%L", p, "LST_HUD_WAVE_OF", g_wave, waves, enemies_left());
 			else
-				formatex(top, charsmax(top), "WAVE %d  -  %d left  (best %d)", g_wave, enemies_left(), g_record);
+				formatex(top, len, "%L", p, "LST_HUD_WAVE_BEST", g_wave, enemies_left(), g_record);
 			if (g_lastChanceEnd > 0.0)
-				format(top, charsmax(top), "%s^nLAST CHANCE: %d s", top, max(floatround(g_lastChanceEnd - now), 0));
+				format(top, len, "%s^n%L", top, p, "LST_HUD_LAST_CHANCE", max(floatround(g_lastChanceEnd - now), 0));
 		}
 	}
 	if (nightmare() && g_phase != PH_IDLE)
-		format(top, charsmax(top), "%s   Lives %d", top, g_lives);
-	/* the team: who's up, who's down */
-	/* (at most 8 lines; more players: "+N more", so the block stays under the HUD's limit) */
-	new team[400], name[24], len = 0, lines = 0, more = 0;
-	for (new p = 1; p <= MaxClients; p++)
-	{
-		if (!is_user_connected(p) || cs_get_user_team(p) != CS_TEAM_CT)
-			continue;
-		if (lines >= 8 || len > charsmax(team) - 40)
-		{
-			more++;
-			continue;
-		}
-		lines++;
-		get_user_name(p, name, charsmax(name));
-		if (is_user_alive(p) && !is_down(p))
-			len += formatex(team[len], charsmax(team) - len, "%s  %d^n", name, get_user_health(p));
-		else if (ls_is_down(p))
-			len += formatex(team[len], charsmax(team) - len, "%s  DOWN %ds^n", name, floatround(ls_down_left(p)));
-		else if (g_down[p])
-			len += formatex(team[len], charsmax(team) - len, "%s  DOWN %ds^n", name, max(floatround(get_pcvar_float(g_cRevive) - (now - g_downAt[p])), 0));
-		else
-			len += formatex(team[len], charsmax(team) - len, "%s  out^n", name);
-	}
-	if (more)
-		len += formatex(team[len], charsmax(team) - len, "+%d more^n", more);
-	new gates[200];
-	gates_text(gates, charsmax(gates));
+		format(top, len, "%s   %L", top, p, "LST_HUD_LIVES", g_lives);
+}
+
+stock hud()
+{
+	new Float:now = get_gametime();
+	new top[160];
+	/* the barricades' state (what changed since the last look: rebuilding) */
+	new team[400], gates[320];
+	gates_update();
 	for (new p = 1; p <= MaxClients; p++)
 	{
 		if (!is_user_connected(p) || is_user_bot(p))
 			continue;
+		/* the team and the gates in this person's language */
+		team_text(p, team, charsmax(team), now);
+		gates_text(gates, charsmax(gates), false, p);
 		/* in the armory, how to buy, under the wave line (the centre is the game's own
 		   centre text and the toasts': nothing of ours sits there for long) */
 		new tags[48];
 		ls_perk_tags(p, tags, charsmax(tags));
+		top_text(p, top, charsmax(top));
 		if (ls_is_down(p))
-			ls_hud(p, LS_HUD_TOP, 1.1, "%s^nDOWN - %d s to be revived", top, floatround(ls_down_left(p)));
+			ls_hud(p, LS_HUD_TOP, 1.1, "%s^n%L", top, p, "LST_HUD_DOWN", floatround(ls_down_left(p)));
 		else if (g_down[p])
-			ls_hud(p, LS_HUD_TOP, 1.1, "%s^nDOWN - %d s to be revived", top, max(floatround(get_pcvar_float(g_cRevive) - (now - g_downAt[p])), 0));
+			ls_hud(p, LS_HUD_TOP, 1.1, "%s^n%L", top, p, "LST_HUD_DOWN", max(floatround(get_pcvar_float(g_cRevive) - (now - g_downAt[p])), 0));
 		else if (at_shop(p))
-			ls_hud(p, LS_HUD_TOP, 1.1, "%s^nArmory  -  B: weapons   USE at the counter: supplies%s%s", top, tags[0] ? "^n" : "", tags);
+			ls_hud(p, LS_HUD_TOP, 1.1, "%s^n%L%s%s", top, p, "LST_HUD_ARMORY", tags[0] ? "^n" : "", tags);
 		else
 			ls_hud(p, LS_HUD_TOP, 1.1, "%s%s%s", top, tags[0] ? "^n" : "", tags);
 		/* the team and the nearest barricade on the right: menus open on the left, the
@@ -1930,7 +1919,7 @@ stock hud_wait()
 {
 	for (new p = 1; p <= MaxClients; p++)
 		if (is_user_connected(p) && !is_user_bot(p))
-			ls_hud(p, LS_HUD_TOP, 1.1, "Last Stand starts when a player joins the Counter-Terrorists");
+			ls_hud(p, LS_HUD_TOP, 1.1, "%L", p, "LST_HUD_WAITING");
 }
 
 /* Every gate on the map in one block under the team list: "Gates" then one per line, "West gate
@@ -1970,7 +1959,8 @@ stock gate_centre(b, Float:c[3])
 
 stock gate_compass(b, out[], len)
 {
-	static const DIRS[][] = { "E", "NE", "N", "NW", "W", "SW", "S", "SE" };
+	/* a compass point's key (CP_COMPASS_*: the letters in each language) */
+	static const DIRS[][] = { "CP_COMPASS_E", "CP_COMPASS_NE", "CP_COMPASS_N", "CP_COMPASS_NW", "CP_COMPASS_W", "CP_COMPASS_SW", "CP_COMPASS_S", "CP_COMPASS_SE" };
 	new Float:c[3];
 	gate_centre(b, c);
 	new Float:a = floatatan2(c[1] - g_base[1], c[0] - g_base[0], degrees);
@@ -1979,9 +1969,56 @@ stock gate_compass(b, out[], len)
 	copy(out, len, DIRS[floatround(a / 45.0) % 8]);
 }
 
-stock gates_text(out[], len, bool:all = false)
+/* the team: who's up, who's down, for one person to read (at most 8 lines; more players:
+   "+N more", so the block stays under the HUD's limit) */
+stock team_text(id, team[], tlen, Float:now)
 {
-	new ents[16], names[16][28], pct[16], n = 0;
+	new name[24], len = 0, lines = 0, more = 0;
+	team[0] = EOS;
+	for (new p = 1; p <= MaxClients; p++)
+	{
+		if (!is_user_connected(p) || cs_get_user_team(p) != CS_TEAM_CT)
+			continue;
+		if (lines >= 8 || len > tlen - 40)
+		{
+			more++;
+			continue;
+		}
+		lines++;
+		get_user_name(p, name, charsmax(name));
+		if (is_user_alive(p) && !is_down(p))
+			len += formatex(team[len], tlen - len, "%s  %d^n", name, get_user_health(p));
+		else if (ls_is_down(p))
+			len += formatex(team[len], tlen - len, "%s  %L^n", name, id, "LST_TEAM_DOWN", floatround(ls_down_left(p)));
+		else if (g_down[p])
+			len += formatex(team[len], tlen - len, "%s  %L^n", name, id, "LST_TEAM_DOWN", max(floatround(get_pcvar_float(g_cRevive) - (now - g_downAt[p])), 0));
+		else
+			len += formatex(team[len], tlen - len, "%s  %L^n", name, id, "LST_TEAM_OUT");
+	}
+	if (more)
+		len += formatex(team[len], tlen - len, "%L^n", id, "LST_TEAM_MORE", more);
+}
+
+/* rebuilding: a barricade's health went up in the last 3 s (looked at once a HUD update) */
+stock gates_update()
+{
+	new Float:now = get_gametime();
+	for (new b = ls_comp_find("ls_barricade"); b; b = ls_comp_find("ls_barricade", b))
+	{
+		if (b >= sizeof g_gatePct)
+			continue;
+		new mx = floatround(ls_comp_getf(b, "hp", 500.0));
+		new pct = clamp(100 * ls_barricade_hp(b) / max(mx, 1), 0, 100);
+		/* (stored + 1: 0 is "not seen yet") */
+		if (g_gatePct[b] && pct + 1 > g_gatePct[b])
+			g_gateUpAt[b] = now;
+		g_gatePct[b] = pct + 1;
+	}
+}
+
+stock gates_text(out[], len, bool:all = false, id = LANG_SERVER)
+{
+	new ents[16], names[16][48], pct[16], n = 0;
 	for (new b = ls_comp_find("ls_barricade"); b && n < sizeof ents; b = ls_comp_find("ls_barricade", b))
 	{
 		ents[n] = b;
@@ -1997,9 +2034,9 @@ stock gates_text(out[], len, bool:all = false)
 	{
 		if (names[i][0])
 			continue;
-		new dir[4];
+		new dir[16];
 		gate_compass(ents[i], dir, charsmax(dir));
-		formatex(names[i], charsmax(names[]), "%s gate", dir);
+		formatex(names[i], charsmax(names[]), "%L", id, "LST_GATE_COMPASS", ls_t(id, dir));
 	}
 	for (new i = 0; i < n; i++)
 	{
@@ -2011,18 +2048,7 @@ stock gates_text(out[], len, bool:all = false)
 				format(names[j], charsmax(names[]), "%s %d", names[j], k);
 			}
 	}
-	/* rebuilding: health went up in the last 3 s */
 	new Float:now = get_gametime();
-	for (new i = 0; i < n; i++)
-	{
-		new e = ents[i];
-		if (e >= sizeof g_gatePct)
-			continue;
-		/* (stored + 1: 0 is "not seen yet") */
-		if (g_gatePct[e] && pct[i] + 1 > g_gatePct[e])
-			g_gateUpAt[e] = now;
-		g_gatePct[e] = pct[i] + 1;
-	}
 	new order[16], shown = n;
 	for (new i = 0; i < n; i++)
 		order[i] = i;
@@ -2038,20 +2064,20 @@ stock gates_text(out[], len, bool:all = false)
 				}
 		shown = 3;
 	}
-	copy(out, len, "^n^nGates");
+	formatex(out, len, "^n^n%L", id, "LST_GATES");
 	for (new k = 0; k < shown; k++)
 	{
-		new i = order[k], e = ents[i], st[24];
+		new i = order[k], e = ents[i], st[48];
 		if (pct[i] <= 0)
-			copy(st, charsmax(st), "broken");
+			formatex(st, charsmax(st), "%L", id, "LST_GATE_BROKEN");
 		else if (e < sizeof g_gatePct && pct[i] < 100 && now - g_gateUpAt[e] < 3.0)
-			formatex(st, charsmax(st), "rebuilding %d%%", pct[i]);
+			formatex(st, charsmax(st), "%L", id, "LST_GATE_REBUILDING", pct[i]);
 		else
 			formatex(st, charsmax(st), "%d%%%s", pct[i], pct[i] < 50 ? " !" : "");
 		format(out, len, "%s^n%s  %s", out, names[i], st);
 	}
 	if (shown < n)
-		format(out, len, "%s^nand %d more", out, n - shown);
+		format(out, len, "%s^n%L", out, id, "LST_GATES_MORE", n - shown);
 }
 
 stock nearest_barricade(p)
@@ -2125,7 +2151,7 @@ public ham_player_killed(victim, killer, gib)
 		clear_down(victim);
 		new name[32];
 		get_user_name(victim, name, charsmax(name));
-		ls_chat(0, "%s bled out and is out until the next wave.", name);
+		ls_tell(0, print_team_default, "LS_TAG", "LST_BLED_OUT_AND_IS", name);
 		return HAM_IGNORED;
 	}
 	if (g_phase == PH_WAVE && !g_creatures && is_user_connected(victim) && cs_get_user_team(victim) == CS_TEAM_T)
@@ -2154,7 +2180,7 @@ public ham_player_killed(victim, killer, gib)
 	g_revProg[victim] = 0.0;
 	new name[32];
 	get_user_name(victim, name, charsmax(name));
-	ls_chat(0, "%s is down! Hold USE on the blue beam to revive them.", name);
+	ls_tell(0, print_team_default, "LS_TAG", "LST_IS_DOWN_HOLD_USE", name);
 	send_revive(victim);
 	return HAM_IGNORED;
 }
@@ -2221,7 +2247,7 @@ public tick_revive()
 			{
 				new name[32];
 				get_user_name(d, name, charsmax(name));
-				ls_chat(0, "%s is out until the next wave.", name);
+				ls_tell(0, print_team_default, "LS_TAG", "LST_IS_OUT_UNTIL_THE", name);
 			}
 			clear_down(d);
 			continue;
@@ -2273,7 +2299,7 @@ stock revive(d, by)
 	new a[32], b[32];
 	get_user_name(d, a, charsmax(a));
 	get_user_name(by, b, charsmax(b));
-	ls_chat(0, "%s revived %s.", b, a);
+	ls_tell(0, print_team_default, "LS_TAG", "LST_REVIVED", b, a);
 }
 
 stock bar(id, secs)
@@ -2342,7 +2368,7 @@ public ham_creature_killed(ent, killer, gib)
 	{
 		new name[32];
 		get_user_name(killer, name, charsmax(name));
-		toast(0, 4.0, false, "%s brought the boss down!", name);
+		toast(0, 4.0, false, "LST_BROUGHT_THE_BOSS_DOWN", name);
 	}
 	return HAM_IGNORED;
 }
@@ -2390,7 +2416,7 @@ public ls_on_down(id, attacker)
 	log_amx("Last Stand: defender %d down in wave %d by %s at %.0f %.0f %.0f (%s the base)", id, g_wave, what, o[0], o[1], o[2], in_base(id) ? "in" : "outside");
 	new name[32];
 	get_user_name(id, name, charsmax(name));
-	ls_chat(0, "%s is down! Hold USE on them to revive (%d s left).", name, get_pcvar_num(g_cRevive));
+	ls_tell(0, print_team_default, "LS_TAG", "LST_IS_DOWN_HOLD_USE_2", name, get_pcvar_num(g_cRevive));
 	return PLUGIN_CONTINUE;
 }
 
@@ -2404,11 +2430,11 @@ public ls_on_revive(id, by)
 	new a[32], b[32];
 	get_user_name(id, a, charsmax(a));
 	if (by == id)
-		ls_chat(0, "%s got back up (Quick revive).", a);
+		ls_tell(0, print_team_default, "LS_TAG", "LST_GOT_BACK_UP_QUICK", a);
 	else if (1 <= by <= MaxClients && is_user_connected(by))
 	{
 		get_user_name(by, b, charsmax(b));
-		ls_chat(0, "%s revived %s.", b, a);
+		ls_tell(0, print_team_default, "LS_TAG", "LST_REVIVED", b, a);
 		log_amx("Last Stand: %d revived %d in wave %d", by, id, g_wave);
 	}
 }
@@ -2640,7 +2666,7 @@ stock spawn_powerup(kind, const Float:o[3])
 	if (!ls_pickup_spawn(PU_KEY[kind], o, 25.0, PU_MODEL[kind], PU_RGB[kind][0], PU_RGB[kind][1], PU_RGB[kind][2], 2))
 		return;
 	g_puThisWave++;
-	toast(0, 2.0, false, "%s dropped!", PU_NAME[kind]);
+	toast(0, 2.0, false, "LST_DROPPED", PU_NAME[kind]);
 }
 
 public ls_on_pickup(ent, id, const kind[])
@@ -2661,12 +2687,12 @@ public tick_powerups()
 	if (g_doubleUntil > 0.0 && now >= g_doubleUntil)
 	{
 		g_doubleUntil = 0.0;
-		toast(0, 2.0, false, "Double pay is over");
+		toast(0, 2.0, false, "LST_DOUBLE_PAY_IS_OVER");
 	}
 	if (g_instaUntil > 0.0 && now >= g_instaUntil)
 	{
 		g_instaUntil = 0.0;
-		toast(0, 2.0, false, "One-hit kills are over");
+		toast(0, 2.0, false, "LST_ONE_HIT_KILLS_ARE");
 	}
 }
 
@@ -2681,17 +2707,17 @@ stock take_powerup(kind, by)
 			for (new p = 1; p <= MaxClients; p++)
 				if (is_user_alive(p) && cs_get_user_team(p) == CS_TEAM_CT)
 					ls_give_item(p, "ammo");
-			toast(0, 3.0, false, "Full resupply! (%s)", name);
+			toast(0, 3.0, false, "LST_FULL_RESUPPLY", name);
 		}
 		case PU_DOUBLE:
 		{
 			g_doubleUntil = get_gametime() + 30.0;
-			toast(0, 3.0, false, "Double pay for 30 seconds! (%s)", name);
+			toast(0, 3.0, false, "LST_DOUBLE_PAY_FOR_SECONDS", name);
 		}
 		case PU_ONEHIT:
 		{
 			g_instaUntil = get_gametime() + 30.0;
-			toast(0, 3.0, false, "One-hit kills for 30 seconds! (%s)", name);
+			toast(0, 3.0, false, "LST_ONE_HIT_KILLS_FOR", name);
 		}
 		case PU_AIRSTRIKE:
 		{
@@ -2711,7 +2737,7 @@ stock take_powerup(kind, by)
 				if (is_user_connected(p) && cs_get_user_team(p) == CS_TEAM_CT)
 					pay(p, 400);
 			shake_all();
-			toast(0, 3.0, false, "Airstrike! %d cleared (%s)", n, name);
+			toast(0, 3.0, false, "LST_AIRSTRIKE_CLEARED", n, name);
 		}
 	}
 	log_amx("Last Stand: %s picked up by %d in wave %d", PU_NAME[kind], by, g_wave);
@@ -2735,9 +2761,10 @@ stock clear_powerups()
  * ========================================================================= */
 
 new Float:g_useNext[33];
-new const SHOP_ITEMS[] = "Barricade repair kit|600|@repair|rebuild the most broken barricade fully; Armor|650|vesthelm|kevlar + helmet; 3 HE grenades|900|@he3|three HE grenades; Ammo|300|ammo|refill all your guns; Medkit|500|hp:50|+50 HP";
+/* (names and descriptions are dictionary keys between # signs: the shop shows each person theirs) */
+new const SHOP_ITEMS[] = "#LST_ITEM_REPAIR#|600|@repair|#LST_ITEM_REPAIR_D#; #LST_ITEM_ARMOR#|650|vesthelm|#LST_ITEM_ARMOR_D#; #LST_ITEM_HE3#|900|@he3|#LST_ITEM_HE3_D#; #LST_ITEM_AMMO#|300|ammo|#LST_ITEM_AMMO_D#; #LST_ITEM_MEDKIT#|500|hp:50|+50 HP";
 /* with friendly creatures in the game DLL (ls-next3 cfd2c3d+): a sentry turret, placed from a kit */
-new const SHOP_TURRET[] = "; Sentry turret|2500|turret|guards where you put it for 150 s";
+new const SHOP_TURRET[] = "; #LST_ITEM_TURRET#|2500|turret|#LST_ITEM_TURRET_D#";
 
 
 /* an entity or component named lst_shop (the map's armory), else the base */
@@ -2776,8 +2803,8 @@ stock shop_component()
 	get_pcvar_string(g_cKeeper, keeper, charsmax(keeper));
 	new keys[512], Float:o[3];
 	o = g_shop;
-	formatex(keys, charsmax(keys), "name=Armory radius=160 height=200 team=ct price_rise=0.05 upgrades=1 buy_menu=1 keeper=%s hint=^"Armory: B for weapons - USE at the counter for supplies^" greet=^"%s^" items=^"%s^"",
-		keeper, equali(keeper, "gman") ? "Weapons... on the B menu. Supplies... from me." : "Guns are on the B menu, supplies from me.", SHOP_ITEMS);
+	formatex(keys, charsmax(keys), "name=#LST_ARMORY# radius=160 height=200 team=ct price_rise=0.05 upgrades=1 buy_menu=1 keeper=%s hint=^"#LST_ARMORY_HINT#^" greet=^"%s^" items=^"%s^"",
+		keeper, equali(keeper, "gman") ? "#LST_GREET_GMAN#" : "#LST_GREET#", SHOP_ITEMS);
 	if (turrets_ok())
 	{
 		new l = strlen(keys);
@@ -2811,12 +2838,12 @@ public ls_on_shop_item(ent, id, const item[])
 {
 	if (equal(item, "@repair") && !most_broken_barricade())
 	{
-		ls_shop_why("the barricades are fine");
+		ls_shop_why("#LST_WHY_BARRICADES_FINE#");
 		return PLUGIN_HANDLED;
 	}
 	if (equal(item, "@he3") && (g_carryRaised ? cs_get_user_bpammo(id, CSW_HEGRENADE) >= clamp(get_pcvar_num(g_cHeCarry), 1, 10) : g_hePack[id] >= 3))
 	{
-		ls_shop_why("you have 3 already");
+		ls_shop_why("#LST_WHY_HAVE_3#");
 		return PLUGIN_HANDLED;
 	}
 	return PLUGIN_CONTINUE;
@@ -2839,13 +2866,13 @@ public ls_on_shop_buy(ent, id, const item[], price)
 			new cap = clamp(get_pcvar_num(g_cHeCarry), 1, 10);
 			cs_set_user_bpammo(id, CSW_HEGRENADE, min(max(cs_get_user_bpammo(id, CSW_HEGRENADE), 0) + 3, cap));
 			if (!is_user_bot(id))
-				client_print(id, print_center, "HE grenades: %d", cs_get_user_bpammo(id, CSW_HEGRENADE));
+				client_print(id, print_center, "%L", id, "LST_HE_COUNT", cs_get_user_bpammo(id, CSW_HEGRENADE));
 			return PLUGIN_CONTINUE;
 		}
 		cs_set_user_bpammo(id, CSW_HEGRENADE, 1);
 		g_hePack[id] = 3;
 		if (!is_user_bot(id))
-			client_print(id, print_center, "3 HE grenades: throw one and the next comes out");
+			client_print(id, print_center, "%L", id, "LST_HE_PACK");
 	}
 	return PLUGIN_CONTINUE;
 }
@@ -2929,7 +2956,7 @@ public cmd_shop(id)
 		return PLUGIN_HANDLED;
 	if (!at_shop(id))
 	{
-		ls_chat(id, "The armory is at the base: go there and press USE (or say /shop).");
+		ls_tell(id, print_team_default, "LS_TAG", "LST_THE_ARMORY_IS_AT");
 		return PLUGIN_HANDLED;
 	}
 	ls_shop_menu(g_shopEnt, id);
@@ -2950,9 +2977,9 @@ public fm_setmodel_post(ent, const model[])
 	if (!is_user_bot(id))
 	{
 		if (g_hePack[id] > 0)
-			client_print(id, print_center, "HE grenades: %d more", g_hePack[id]);
+			client_print(id, print_center, "%L", id, "LST_HE_MORE", g_hePack[id]);
 		else
-			client_print(id, print_center, "That was your last HE grenade");
+			client_print(id, print_center, "%L", id, "LST_HE_LAST");
 	}
 	return FMRES_IGNORED;
 }
@@ -3091,11 +3118,21 @@ stock bot_buy_guns(p)
 }
 
 /* big announcements go on gm_components' toast line: one at a time, never two on top of each other */
-stock toast(id, Float:secs, bool:replace, const fmt[], any:...)
+/* a dictionary line (LST_) on the toast line, each player in their own language (#KEY# values
+   translated too: ls_expand) */
+stock toast(id, Float:secs, bool:replace, const key[], any:...)
 {
-	new msg[128];
-	vformat(msg, charsmax(msg), fmt, 5);
-	ls_toast(id, secs, msg, 255, 200, 60, replace ? 1 : 0);
+	new tmpl[256], msg[256];
+	for (new p = id ? id : 1; p <= (id ? id : MaxClients); p++)
+	{
+		if (!is_user_connected(p) || is_user_bot(p))
+			continue;
+		if (!ls_lookup(tmpl, charsmax(tmpl), key, p))
+			copy(tmpl, charsmax(tmpl), key);
+		vformat(msg, charsmax(msg), tmpl, 5);
+		ls_expand(p, msg, charsmax(msg));
+		ls_toast(p, secs, msg, 255, 200, 60, replace ? 1 : 0);
+	}
 }
 
 /* =========================================================================

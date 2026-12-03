@@ -2,12 +2,15 @@
 // only lists nodes that wire can attach to). Besides the registry's nodes it lists the mode's own
 // Functions, Macros, structs and enums (Call X, Make X, Switch on X), and only what fits the tab.
 
+import { categoryLabel } from "./nodeLang";
+import { useLang } from "../../../i18n";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { CATEGORIES, compatible, defaultParams, matchRank, nodeDef, searchNodes, type NodeDef, type PinType } from "./registry";
 import { pinsOf, typeLabel } from "./pins";
 import type { Graph } from "./schema";
 import type { LibItem } from "./library";
 import { useStudio } from "./store";
+import { tr } from "../../../i18n";
 
 export type PaletteAt = {
   /** screen position, relative to the canvas box */
@@ -55,27 +58,27 @@ function ownItems(g: Graph, tab: string): PaletteItem[] {
   };
   for (const f of g.functions ?? []) {
     if (f.id === tab) continue;
-    add(f.pure ? "fn.call_pure" : "fn.call", f.name, `Call this mode's Function${f.pure ? " (pure)" : ""}.`, "Functions", { func: f.id });
+    add(f.pure ? "fn.call_pure" : "fn.call", f.name, tr(f.pure ? "studio:palette.callFunctionPure" : "studio:palette.callFunction"), "Functions", { func: f.id });
   }
   for (const m of g.macros ?? []) {
     if (m.id === tab) continue;
-    add("macro.use", m.name, "Use this mode's Macro (copied in when the mode is made).", "Macros", { macro: m.id });
+    add("macro.use", m.name, tr("studio:palette.useThisModesMacroCopied"), "Macros", { macro: m.id });
   }
   for (const t of g.timelines ?? []) {
-    add("timeline.play", `Timeline: ${t.name}`, `Plays ${t.name}: its tracks' values every tick, its events at their moments.`, "Timelines", { timeline: t.id });
+    add("timeline.play", tr("studio:nodeName.timeline", { name: t.name }), tr("studio:palette.playsItsTracksValuesEvery", { name: t.name }), "Timelines", { timeline: t.id });
   }
   for (const c of g.customEvents ?? []) {
-    add("event.custom", `Custom Event: ${c.name}`, `Runs when ${c.name} is called (or the map fires it).`, "Custom events", { event: c.id });
-    add("event.call", `Call ${c.name}`, `Runs ${c.name} now${c.inputs.length ? " with these values" : ""}.`, "Custom events", { event: c.id });
-    if (!c.inputs.length) add("timer.by_event", `Set Timer by ${c.name}`, `Runs ${c.name} after some seconds (again and again if Looping).`, "Custom events", { event: c.id });
+    add("event.custom", tr("studio:palette.customEvent", { name: c.name }), tr("studio:palette.runsWhenIsCalled", { name: c.name }), "Custom events", { event: c.id });
+    add("event.call", tr("studio:palette.callEvent", { name: c.name }), tr(c.inputs.length ? "studio:palette.runsNowWithThese" : "studio:palette.runsNow", { name: c.name }), "Custom events", { event: c.id });
+    if (!c.inputs.length) add("timer.by_event", tr("studio:palette.setTimer", { name: c.name }), tr("studio:palette.runsAfterSomeSecondsAgain", { name: c.name }), "Custom events", { event: c.id });
   }
   for (const s of g.structs ?? []) {
-    add("struct.make", `Make ${s.name}`, `A ${s.name} from its fields.`, "Structs", { struct: s.id });
-    add("struct.break", `Break ${s.name}`, `A ${s.name}'s fields.`, "Structs", { struct: s.id });
+    add("struct.make", tr("studio:nodeName.make", { name: s.name }), tr("studio:palette.aFromItsFields", { name: s.name }), "Structs", { struct: s.id });
+    add("struct.break", tr("studio:nodeName.break", { name: s.name }), tr("studio:palette.itsFields", { name: s.name }), "Structs", { struct: s.id });
   }
   for (const e of g.enums ?? []) {
-    add("flow.switch_enum", `Switch on ${e.name}`, `Goes to the output for the ${e.name}.`, "Enums", { enum: e.id });
-    e.values.forEach((v, i) => add("enum.value", `${e.name}: ${v}`, `The ${e.name} value ${v}.`, "Enums", { enum: e.id, value: i }));
+    add("flow.switch_enum", tr("studio:palette.switch", { name: e.name }), tr("studio:palette.goesToTheOutput", { name: e.name }), "Enums", { enum: e.id });
+    e.values.forEach((v, i) => add("enum.value", `${e.name}: ${v}`, tr("studio:palette.enumValue", { name: e.name, value: v }), "Enums", { enum: e.id, value: i }));
   }
   return out;
 }
@@ -109,6 +112,7 @@ function saveList(key: string, v: string[]) {
 export const itemKey = (it: PaletteItem) => (it.lib ? `lib:${it.lib.id}` : `${it.def.type}:${JSON.stringify(it.params ?? {})}`);
 
 /** A big category splits into sub-folders: Events, Values (no flow), Actions. */
+
 function subOf(it: PaletteItem, big: boolean): string {
   if (!big) return "";
   if (it.def.event) return "Events";
@@ -145,6 +149,8 @@ export function Palette({
   const [opened, setOpened] = useState<Record<string, boolean>>({});
   const wire = context ? at.wire : undefined;
   const library = useStudio((s) => s.library);
+  // (the titles are copied into the list: a language change makes it again)
+  const lang = useLang((s) => `${s.lang}:${s.rev}`);
   const list = useMemo(() => {
     const words = q.trim().toLowerCase();
     const reg: PaletteItem[] = searchNodes(q, wire && { type: wire.type, dir: wire.dir })
@@ -174,7 +180,7 @@ export function Palette({
       .map((it, k) => ({ it, k, r: rank(it) }))
       .sort((a, b) => a.r - b.r || catRank(a.it.category) - catRank(b.it.category) || a.k - b.k)
       .map((x) => x.it);
-  }, [q, wire, at.only, graph, tab, library]);
+  }, [q, wire, at.only, graph, tab, library, lang]);
   const searching = q.trim() !== "";
   // folders: open while searching (those with matches), when the list is short, or when opened
   const rows = useMemo(() => {
@@ -190,8 +196,8 @@ export function Palette({
       if (open) for (const it of items) out.push({ kind: "item", it, depth: 1, i: i++, folder: id });
     };
     if (!searching && !at.only) {
-      section("fav", "Favorites", favs.map((k) => byKey.get(k)).filter((x): x is PaletteItem => !!x), true);
-      section("recent", "Recently used", recent.map((k) => byKey.get(k)).filter((x): x is PaletteItem => !!x).slice(0, 10), true);
+      section("fav", tr("studio:palette.favorites"), favs.map((k) => byKey.get(k)).filter((x): x is PaletteItem => !!x), true);
+      section("recent", tr("studio:palette.recentlyUsed"), recent.map((k) => byKey.get(k)).filter((x): x is PaletteItem => !!x).slice(0, 10), true);
     }
     // (searching: folders in the order of their best match; else the usual order)
     const cats: string[] = [];
@@ -201,7 +207,7 @@ export function Palette({
       const items = list.filter((it) => it.category === c);
       const id = `cat:${c}`;
       const open = isOpen(id, openAll);
-      out.push({ kind: "folder", id, label: c, depth: 0, open, count: items.length });
+      out.push({ kind: "folder", id, label: categoryLabel(c), depth: 0, open, count: items.length });
       if (!open) continue;
       const big = items.length > 24;
       const subs: string[] = [];
@@ -214,7 +220,7 @@ export function Palette({
         }
         const sid = `${id}/${sub}`;
         const sopen = isOpen(sid, openAll);
-        out.push({ kind: "folder", id: sid, label: sub, depth: 1, open: sopen, count: inSub.length });
+        out.push({ kind: "folder", id: sid, label: categoryLabel(sub), depth: 1, open: sopen, count: inSub.length });
         if (sopen) for (const it of inSub) out.push({ kind: "item", it, depth: 2, i: i++, folder: sid });
       }
     }
@@ -246,12 +252,12 @@ export function Palette({
     saveList(FAVS, next);
   };
   return (
-    <div className="st-palette" ref={box} style={{ left: at.left, top: at.top }} role="dialog" aria-label="Add a node">
+    <div className="st-palette" ref={box} style={{ left: at.left, top: at.top }} role="dialog" aria-label={tr("studio:palette.addANode")}>
       <div className="st-palette-head">
         <input
           className="st-palette-search"
           autoFocus
-          placeholder={wire ? `Nodes for this ${typeLabel(graph, wire.type)} wire…` : "Search all actions…"}
+          placeholder={wire ? tr("studio:palette.nodesForThisWire", { type: typeLabel(graph, wire.type) }) : tr("studio:palette.searchAllActions")}
           value={q}
           onChange={(e) => (setQ(e.target.value), setCur(null))}
           onKeyDown={(e) => {
@@ -283,13 +289,13 @@ export function Palette({
           }}
         />
         {at.wire && (
-          <label className="st-palette-context" title="Only nodes that can attach to the wire you're dragging">
-            <input type="checkbox" checked={context} onChange={(e) => (setContext(e.target.checked), setCur(null))} /> Context Sensitive
+          <label className="st-palette-context" title={tr("studio:palette.onlyNodesThatCanAttach")}>
+            <input type="checkbox" checked={context} onChange={(e) => (setContext(e.target.checked), setCur(null))} /> {tr("studio:palette.contextSensitive")}
           </label>
         )}
       </div>
       <div className="st-palette-list" role="tree">
-        {rows.length === 0 && <div className="st-palette-none">No node matches{wire ? " this wire" : ""}.</div>}
+        {rows.length === 0 && <div className="st-palette-none">{tr("studio:palette.noNodeMatches")}{wire ? tr("studio:palette.wire") : ""}.</div>}
         {rows.map((r, n) =>
           r.kind === "folder" ? (
             <button
@@ -311,7 +317,7 @@ export function Palette({
                 <span className="st-palette-title">{r.it.title}</span>
                 <span className="st-palette-help">{r.it.help}</span>
               </button>
-              <button type="button" className={`st-palette-star${favs.includes(itemKey(r.it)) ? " on" : ""}`} onClick={() => star(r.it)} title={favs.includes(itemKey(r.it)) ? "Take out of Favorites" : "Add to Favorites"} aria-label={favs.includes(itemKey(r.it)) ? `Take ${r.it.title} out of Favorites` : `Add ${r.it.title} to Favorites`}>
+              <button type="button" className={`st-palette-star${favs.includes(itemKey(r.it)) ? " on" : ""}`} onClick={() => star(r.it)} title={favs.includes(itemKey(r.it)) ? tr("studio:palette.outOfFavorites") : tr("studio:palette.addToFavorites")} aria-label={favs.includes(itemKey(r.it)) ? tr("studio:palette.takeOutOfFavorites", { title: r.it.title }) : tr("studio:palette.titleToFavorites", { title: r.it.title })}>
                 {favs.includes(itemKey(r.it)) ? "★" : "☆"}
               </button>
             </div>
@@ -319,22 +325,22 @@ export function Palette({
         )}
         {!at.wire && !q && (onComment || onCollapse) && (
           <>
-            <div className="st-palette-cat">Selection</div>
+            <div className="st-palette-cat">{tr("studio:palette.selection")}</div>
             {onComment && (
               <button type="button" className="st-palette-item" onClick={onComment}>
-                <span className="st-palette-title">Comment</span>
-                <span className="st-palette-help">A box with a note, around the selected nodes (C).</span>
+                <span className="st-palette-title">{tr("studio:palette.comment")}</span>
+                <span className="st-palette-help">{tr("studio:palette.aBoxWithANote")}</span>
               </button>
             )}
             {onCollapse && (
               <>
                 <button type="button" className="st-palette-item" onClick={() => onCollapse("function")}>
-                  <span className="st-palette-title">Collapse to Function</span>
-                  <span className="st-palette-help">The selected nodes become a Function of their own, called from here.</span>
+                  <span className="st-palette-title">{tr("studio:palette.collapseToFunction")}</span>
+                  <span className="st-palette-help">{tr("studio:palette.theSelectedNodesBecome")}</span>
                 </button>
                 <button type="button" className="st-palette-item" onClick={() => onCollapse("macro")}>
-                  <span className="st-palette-title">Collapse to Macro</span>
-                  <span className="st-palette-help">The selected nodes become a Macro (several flows in and out, Delays allowed).</span>
+                  <span className="st-palette-title">{tr("studio:palette.collapseToMacro")}</span>
+                  <span className="st-palette-help">{tr("studio:palette.selectedNodesBecome")}</span>
                 </button>
               </>
             )}

@@ -54,7 +54,12 @@ pub fn game_place(kind: &str, name: &str) -> Result<(String, &'static str), Stri
     let (want_ext, dir) = kind_spec(kind).ok_or("That isn't a kind of file the pickers take.")?;
     let (rel, ext) = place_for(name)?;
     if ext != want_ext {
-        return Err(format!("This picker takes {}.", kind_words(kind)));
+        return Err(match kind {
+            "model" => crate::i18n::Msg::new("tools.assetimport.pickerTakesModel", "This picker takes a model (.mdl)."),
+            "sprite" => crate::i18n::Msg::new("tools.assetimport.pickerTakesSprite", "This picker takes a sprite (.spr)."),
+            _ => crate::i18n::Msg::new("tools.assetimport.pickerTakesSound", "This picker takes a sound (.wav)."),
+        }
+        .en());
     }
     let file = rel.rsplit('/').next().unwrap_or(&rel);
     Ok((format!("{dir}{file}"), ext))
@@ -85,7 +90,7 @@ fn renamed(name: &str, main_stem: &str, new_stem: &str) -> String {
 /// any of them is taken: the answer offers a free name for the whole set instead.
 pub fn import_to_game(hl: &Path, game: &str, kind: &str, mut files: Vec<(String, Vec<u8>)>, rename: Option<&str>) -> Result<Value, String> {
     if files.is_empty() {
-        return Err("Nothing to import.".into());
+        return Err(crate::i18n::Msg::new("tools.assetimport.nothingToImport", "Nothing to import.").en().into());
     }
     let main_name = files[0].0.rsplit(['/', '\\']).next().unwrap_or("").to_string();
     let (_, ext) = game_place(kind, &main_name)?;
@@ -119,7 +124,7 @@ pub fn import_to_game(hl: &Path, game: &str, kind: &str, mut files: Vec<(String,
             return Err(format!("{n} isn't really a .{e} file (its first bytes say otherwise)."));
         }
         if stock(&rel, e, game) || stock(&format!("{}/{n}", rel.split('/').next().unwrap_or("")), e, game) {
-            return Err(format!("The game has its own file called {n}. Pick another name."));
+            return Err(crate::i18n::Msg::new("tools.assetimport.theGameHasItsOwn", "The game has its own file called {{file}}. Pick another name.").arg("file", &n).en());
         }
         targets.push(rel);
     }
@@ -154,7 +159,7 @@ pub fn import_to_game(hl: &Path, game: &str, kind: &str, mut files: Vec<(String,
     let path = targets[0].clone();
     // (sounds are named without sound/ in creatures and modes)
     let use_as = if kind == "sound" { path.trim_start_matches("sound/").to_string() } else { path.clone() };
-    let mut out = json!({"ok": true, "path": path, "use": use_as, "files": written, "message": format!("Added {} to your game.", path.rsplit('/').next().unwrap_or(&path))});
+    let mut out = json!({"ok": true, "path": path, "use": use_as, "files": written, "message": crate::i18n::Msg::new("tools.assetimport.addedToYourGame", "Added {{next}} to your game.").arg("next", &(path.rsplit('/').next().unwrap_or(&path))).en()});
     if let Some(c) = credit_of(hl, game, &path) {
         out["credit"] = c;
     }
@@ -226,12 +231,12 @@ pub fn adopt(hl: &Path, game: &str, projects: &[PathBuf], kind: &str, project: &
     let folder = proj.parent().ok_or("That project's folder can't be read.")?;
     let rel = rel.replace('\\', "/");
     if rel.is_empty() || rel.starts_with('/') || rel.split('/').any(|p| p == ".." || p.is_empty() || p.contains(':')) {
-        return Err("That file isn't in the project's folder.".into());
+        return Err(crate::i18n::Msg::new("tools.assetimport.fileIsntProjectsFolder", "That file isn't in the project's folder.").en().into());
     }
     let file = folder.join(&rel);
-    let (Ok(real), Ok(real_folder)) = (file.canonicalize(), folder.canonicalize()) else { return Err("That file isn't there any more.".into()) };
+    let (Ok(real), Ok(real_folder)) = (file.canonicalize(), folder.canonicalize()) else { return Err(crate::i18n::Msg::new("tools.assetimport.fileIsntMore", "That file isn't there any more.").en().into()) };
     if !real.starts_with(&real_folder) || !std::fs::symlink_metadata(&file).is_ok_and(|m| m.is_file()) {
-        return Err("That file isn't in the project's folder.".into());
+        return Err(crate::i18n::Msg::new("tools.assetimport.fileIsntProjectsFolder", "That file isn't in the project's folder.").en().into());
     }
     let mut files = Vec::new();
     for f in with_companions(&file) {
@@ -240,7 +245,7 @@ pub fn adopt(hl: &Path, game: &str, projects: &[PathBuf], kind: &str, project: &
         if len > MAX_TOTAL {
             return Err(format!("{n} is too big to copy."));
         }
-        files.push((n, std::fs::read(&f).map_err(|e| format!("Couldn't read the file ({e})."))?));
+        files.push((n, std::fs::read(&f).map_err(|e| crate::i18n::Msg::new("tools.assetimport.couldntReadTheFile", "Couldn't read the file ({{reason}}).").arg("reason", &e).en())?));
     }
     import_to_game(hl, game, kind, files, rename)
 }
@@ -257,7 +262,7 @@ fn answer(r: Result<Value, String>) -> Response {
 async fn blocking(f: impl FnOnce() -> Result<Value, String> + Send + 'static) -> Response {
     match tokio::task::spawn_blocking(f).await {
         Ok(r) => answer(r),
-        Err(_) => answer(Err("Something went wrong. Try again.".into())),
+        Err(_) => answer(Err(crate::i18n::Msg::new("setupApi.somethingWentWrongTryAgain", "Something went wrong. Try again.").en().into())),
     }
 }
 
@@ -270,7 +275,7 @@ fn forbidden() -> Response {
 fn target(st: &Shared) -> Result<(PathBuf, String), String> {
     let g = st.local_game().ok_or("Set up the game on this computer first.")?;
     if g.remote.is_some() {
-        return Err("This server is on another computer: add files to it there.".into());
+        return Err(crate::i18n::Msg::new("tools.assetimport.thisServerIsOnAnother", "This server is on another computer: add files to it there.").en().into());
     }
     super::studio::guard_real_game(&g.dir)?;
     Ok((g.hl.clone(), g.name.clone()))
@@ -359,9 +364,9 @@ async fn api_import(State(st): State<Shared>, h: HeaderMap, Json(req): Json<Impo
         Ok(x) => x,
         Err(e) => return answer(Err(e)),
     };
-    let Some((ext, _)) = kind_spec(&req.kind) else { return answer(Err("That isn't a kind of file the pickers take.".into())) };
+    let Some((ext, _)) = kind_spec(&req.kind) else { return answer(Err(crate::i18n::Msg::new("tools.assetimport.isntKindFilePickers", "That isn't a kind of file the pickers take.").en().into())) };
     if req.pick {
-        let Some(app) = st.app.get().cloned() else { return answer(Err("The file picker isn't available.".into())) };
+        let Some(app) = st.app.get().cloned() else { return answer(Err(crate::i18n::Msg::new("tools.assetimport.theFilePickerIsntAvailable", "The file picker isn't available.").en().into())) };
         return blocking(move || {
             let title = format!("Add {} to your game", kind_words(&req.kind));
             let exts: &[&str] = if req.kind == "sound" { &["wav", "mp3", "ogg", "flac"] } else { &[ext] };
@@ -375,9 +380,9 @@ async fn api_import(State(st): State<Shared>, h: HeaderMap, Json(req): Json<Impo
                 let n = f.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
                 total += std::fs::metadata(&f).map(|m| m.len() as usize).unwrap_or(usize::MAX);
                 if total > MAX_TOTAL {
-                    return Err(format!("That's more than {} MB.", MAX_TOTAL >> 20));
+                    return Err(crate::i18n::Msg::new("tools.assetimport.thatsMoreThanMb", "That's more than {{maxMb}} MB.").arg("maxMb", &(MAX_TOTAL >> 20)).en());
                 }
-                files.push((n, std::fs::read(&f).map_err(|e| format!("Couldn't read the file ({e})."))?));
+                files.push((n, std::fs::read(&f).map_err(|e| crate::i18n::Msg::new("tools.assetimport.couldntReadTheFile", "Couldn't read the file ({{reason}}).").arg("reason", &e).en())?));
             }
             import_with(&hl, &game, &req.kind, files, &req.rename, req.sound)
         })
@@ -386,13 +391,13 @@ async fn api_import(State(st): State<Shared>, h: HeaderMap, Json(req): Json<Impo
     blocking(move || {
         let mut files = vec![(req.name.clone(), decode(&req.name, &req.data)?)];
         if req.files.len() > 16 {
-            return Err("Too many files at once.".into());
+            return Err(crate::i18n::Msg::new("tools.assetimport.tooManyFilesAtOnce", "Too many files at once.").en().into());
         }
         for f in &req.files {
             files.push((f.name.clone(), decode(&f.name, &f.data)?));
         }
         if files.iter().map(|f| f.1.len()).sum::<usize>() > MAX_TOTAL {
-            return Err(format!("That's more than {} MB.", MAX_TOTAL >> 20));
+            return Err(crate::i18n::Msg::new("tools.assetimport.thatsMoreThanMb", "That's more than {{maxMb}} MB.").arg("maxMb", &(MAX_TOTAL >> 20)).en());
         }
         import_with(&hl, &game, &req.kind, files, &req.rename, req.sound)
     })
@@ -406,7 +411,7 @@ struct KindQ {
 
 async fn api_project_files(Query(q): Query<KindQ>) -> Response {
     if kind_spec(&q.kind).is_none() {
-        return answer(Err("That isn't a kind of file the pickers take.".into()));
+        return answer(Err(crate::i18n::Msg::new("tools.assetimport.isntKindFilePickers", "That isn't a kind of file the pickers take.").en().into()));
     }
     blocking(move || Ok(json!({"files": project_files(&super::editor::recent_projects(), &q.kind)}))).await
 }

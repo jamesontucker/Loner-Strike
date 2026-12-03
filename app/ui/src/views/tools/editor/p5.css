@@ -70,8 +70,9 @@
 .ed-cheats-cols h3 { margin: 4px 0; font-size: 14px; }
 .ed-cheats-cols dl { margin: 0; }
 .ed-cheats-cols dl > div { display: flex; gap: 10px; justify-content: space-between; padding: 2px 0; font-size: 13px; border-bottom: 1px dotted var(--line); }
-.ed-cheats-cols dt { flex: none; }
-.ed-cheats-cols dd { margin: 0; text-align: right; color: var(--bone-dim); }
+.ed-cheats-cols dt { flex: none; max-width: 70%; }
+.ed-cheats-cols dt kbd { white-space: normal; }
+.ed-cheats-cols dd { margin: 0; min-width: 0; overflow-wrap: anywhere; text-align: right; color: var(--bone-dim); }
 .sheet.ed-keyedit { width: min(760px, 94vw); }
 .ed-keyedit input[type="search"] { width: 100%; margin: 6px 0; }
 .ed-keyedit-list { max-height: min(50vh, 480px); overflow-y: auto; border: 1px solid var(--line); border-radius: 3px; }

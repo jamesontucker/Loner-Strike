@@ -701,12 +701,12 @@ fn new_model_dest(file: &str, m: &Model) -> String {
 fn import_new_model(game_dir: &Path, folder_name: &str, app: &Path, src: &Path, m: &Model) -> Result<String, String> {
     let file = src.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
     if !content::safe_part(&file) {
-        return Err("That file's name has characters the game can't use. Rename it (letters, digits, - and _) and try again.".into());
+        return Err(crate::i18n::Msg::new("tools.assets.thatFilesNameHasCharacters", "That file's name has characters the game can't use. Rename it (letters, digits, - and _) and try again.").en().into());
     }
     let dest = new_model_dest(&file, m);
     let (target, rel, exists) = content::resolve(game_dir, &dest);
     if exists {
-        return Err(format!("The game already has {rel}."));
+        return Err(crate::i18n::Msg::new("tools.assets.gameAlready", "The game already has {{path}}.").arg("path", &rel).en());
     }
     let mut copies = vec![(src.to_path_buf(), target.clone(), rel.clone())];
     // its textures file, when they're apart (fooT.mdl next to foo.mdl)
@@ -721,16 +721,16 @@ fn import_new_model(game_dir: &Path, folder_name: &str, app: &Path, src: &Path, 
                     copies.push((t, tt, trel));
                 }
             }
-            None => return Err(format!("This model keeps its textures in {}T.mdl, which isn't next to it. Put both files in the same folder and try again.", &file[..file.len() - 4])),
+            None => return Err(crate::i18n::Msg::new("tools.assets.thisModelKeepsItsTextures", "This model keeps its textures in {{file}}T.mdl, which isn't next to it. Put both files in the same folder and try again.").arg("file", &(&file[..file.len() - 4])).en()),
         }
     }
     let mut done = imported(app);
     for (from, to, rel) in &copies {
         if let Some(parent) = to.parent() {
-            std::fs::create_dir_all(parent).map_err(|e| format!("Couldn't make the folder: {e}"))?;
+            std::fs::create_dir_all(parent).map_err(|e| crate::i18n::Msg::new("tools.assets.couldntMakeTheFolder", "Couldn't make the folder: {{reason}}").arg("reason", &e).en())?;
         }
         crate::safety::before("Textures & models", &format!("Added {rel}"), to);
-        std::fs::copy(from, to).map_err(|e| format!("Couldn't copy the model: {e}"))?;
+        std::fs::copy(from, to).map_err(|e| crate::i18n::Msg::new("tools.assets.couldntCopyTheModel", "Couldn't copy the model: {{reason}}").arg("reason", &e).en())?;
         done.push(format!("{folder_name}/{}", rel.to_lowercase()));
     }
     save_imported(app, &done).map_err(|e| e.to_string())?;
@@ -742,7 +742,7 @@ fn remove_imported(game: &Game, folder_name: &str, rel: &str) -> Result<(), Stri
     let mut list = imported(&game.app);
     let key = format!("{folder_name}/{}", rel.to_lowercase());
     if !list.contains(&key) {
-        return Err("Only models added here can be removed here. Others are removed in Get more.".into());
+        return Err(crate::i18n::Msg::new("tools.assets.modelsAddedHereRemoved", "Only models added here can be removed here. Others are removed in Get more.").en().into());
     }
     let base = folder(&game.hl, folder_name).map_err(|f| f.msg)?;
     // the model and its textures file
@@ -752,7 +752,7 @@ fn remove_imported(game: &Game, folder_name: &str, rel: &str) -> Result<(), Stri
         let r = &k[folder_name.len() + 1..];
         if let Ok(p) = inside(&base, r) {
             crate::safety::before("Textures & models", &format!("Removed {r}"), &p);
-            std::fs::remove_file(&p).map_err(|e| format!("Couldn't remove it: {e}"))?;
+            std::fs::remove_file(&p).map_err(|e| crate::i18n::Msg::new("tools.assets.couldntRemoveWhy", "Couldn't remove it: {{reason}}").arg("reason", &e).en())?;
             // an emptied player folder goes too
             if let Some(d) = p.parent().filter(|d| d.parent().is_some_and(|pp| pp.file_name().is_some_and(|n| n.eq_ignore_ascii_case("player")))) {
                 let _ = std::fs::remove_dir(d);
@@ -844,7 +844,7 @@ fn save_texture(game_dir: &Path, folder_name: &str, app: &Path, wad: &str, t: &w
     let replaced = lumps.iter().any(|l| l.name.eq_ignore_ascii_case(&t.name));
     wadwrite::put_lump(&mut lumps, wadwrite::miptex_lump(t)).map_err(|e| e.to_string())?;
     crate::safety::before("Textures & models", &format!("Saved {} in {real}", t.name), &path);
-    crate::sys::write_atomic(&path, &wadwrite::write_lumps(&lumps)).map_err(|e| format!("Couldn't save the WAD: {e}"))?;
+    crate::sys::write_atomic(&path, &wadwrite::write_lumps(&lumps)).map_err(|e| crate::i18n::Msg::new("tools.assets.couldntSaveTheWad", "Couldn't save the WAD: {{reason}}").arg("reason", &e).en())?;
     add_custom(app, &key).map_err(|e| e.to_string())?;
     Ok((real, replaced))
 }
@@ -852,7 +852,7 @@ fn save_texture(game_dir: &Path, folder_name: &str, app: &Path, wad: &str, t: &w
 // ---- handlers -------------------------------------------------------------------------
 
 fn forbidden() -> Response {
-    (StatusCode::FORBIDDEN, Json(json!({"error": "Not allowed."}))).into_response()
+    (StatusCode::FORBIDDEN, Json(json!({"error": crate::i18n::Msg::new("control.client.notAllowed", "Not allowed.").en()}))).into_response()
 }
 
 async fn api_wads(State(st): State<Shared>) -> Response {
@@ -1036,8 +1036,8 @@ async fn api_export(State(st): State<Shared>, h: HeaderMap, Json(req): Json<Expo
                     return Ok(json!({"cancelled": true}));
                 };
                 let dest = dest.into_path().map_err(|e| e.to_string())?;
-                std::fs::write(&dest, png).map_err(|e| format!("Couldn't save it: {e}"))?;
-                Ok(json!({"ok": true, "message": format!("Saved {}.", dest.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default())}))
+                std::fs::write(&dest, png).map_err(|e| crate::i18n::Msg::new("tools.assets.couldntSaveWhy", "Couldn't save it: {{reason}}").arg("reason", &e).en())?;
+                Ok(json!({"ok": true, "message": crate::i18n::Msg::new("tools.assets.saved", "Saved {{file}}.").arg("file", &(dest.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default())).en()}))
             })
             .await
         }
@@ -1142,24 +1142,24 @@ async fn api_add_file(State(st): State<Shared>, h: HeaderMap, Json(req): Json<Ad
 fn add_own_file(g: &Game, path: &Path, ext: &str) -> Done<Value> {
     let file = path.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
     if !file.to_lowercase().ends_with(&format!(".{ext}")) {
-        return Err(format!("That isn't a .{ext} file.").into());
+        return Err(crate::i18n::Msg::new("tools.assets.thatIsntAFile", "That isn't a .{{ext}} file.").arg("ext", &ext).en().into());
     }
     if ext == "wad" {
         let bytes = goldsrc::read_capped(path, "texture file", goldsrc::MAX_WAD)?;
         let lumps = wadwrite::read_lumps(&bytes)?;
         let textures = lumps.iter().filter(|l| l.kind == 0x43).count();
         if textures == 0 {
-            return Err("That WAD has no textures in it.".to_string().into());
+            return Err(crate::i18n::Msg::new("tools.assets.thatWadHasNoTextures", "That WAD has no textures in it.").en().into());
         }
         if STOCK_WADS.contains(&file.to_lowercase().as_str()) {
             return Err(format!("{file} is one of the game's own files, so it can't be replaced here.").into());
         }
         let job = g.store.start_local_install("textures", path).map_err(|e| e.message())?;
-        return Ok(json!({"ok": true, "job": job, "message": format!("Adding {file} ({textures} textures).")}));
+        return Ok(json!({"ok": true, "job": job, "message": crate::i18n::Msg::new("tools.assets.addingTextures", "Adding {{file}} ({{textures}} textures).").arg("file", &file).arg("textures", &textures).en()}));
     }
     let model = Model::parse(goldsrc::read_capped(path, "model file", mdl::MAX_MDL)?)?;
     if model.bodyparts.is_empty() {
-        return Err("That file only holds another model's textures. Add the main model (without the T) instead.".to_string().into());
+        return Err(crate::i18n::Msg::new("tools.assets.thatFileOnlyHoldsAnother", "That file only holds another model's textures. Add the main model (without the T) instead.").en().into());
     }
     let low = file.to_lowercase();
     let game_dirs = [g.dir.clone(), g.hl.join("cstrike")];
@@ -1182,14 +1182,14 @@ fn add_own_file(g: &Game, path: &Path, ext: &str) -> Done<Value> {
         let section = match plan.first() {
             Some((_, d)) if d.to_lowercase().starts_with("models/player/") => "players",
             Some(_) => "skins",
-            None => return Err(format!("The game has more than one {file}, so the app can't tell which one to replace.").into()),
+            None => return Err(crate::i18n::Msg::new("tools.assets.gameMoreOneApp", "The game has more than one {{file}}, so the app can't tell which one to replace.").arg("file", &file).en().into()),
         };
         let job = g.store.start_local_install(section, path).map_err(|e| e.message())?;
-        return Ok(json!({"ok": true, "job": job, "message": format!("Adding {file}. The game's own file is kept and comes back if you remove it in Get more.")}));
+        return Ok(json!({"ok": true, "job": job, "message": crate::i18n::Msg::new("tools.assets.addingTheGamesOwnFile", "Adding {{file}}. The game's own file is kept and comes back if you remove it in Get more.").arg("file", &file).en()}));
     }
     let folder_name = g.dir.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_else(|| "cstrike".into());
     let rel = import_new_model(&g.dir, &folder_name, &g.app, path, &model)?;
-    Ok(json!({"ok": true, "folder": folder_name, "path": rel, "message": format!("Added {rel}.")}))
+    Ok(json!({"ok": true, "folder": folder_name, "path": rel, "message": crate::i18n::Msg::new("tools.assets.added", "Added {{path}}.").arg("path", &rel).en()}))
 }
 
 #[derive(Deserialize)]

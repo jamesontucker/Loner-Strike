@@ -112,10 +112,10 @@ pub fn cmd_duplicate(doc: &mut MapDocument, h: &mut History, brushes: &[BrushId]
 #[allow(clippy::too_many_arguments)]
 pub fn cmd_duplicate_as(doc: &mut MapDocument, h: &mut History, brushes: &[BrushId], entities: &[EntityId], offset: Vec3, rename: bool, label: &str, merge: Option<&str>) -> OpResult<Created> {
     if brushes.is_empty() && entities.is_empty() {
-        return Err("Pick something to duplicate first.".into());
+        return Err(crate::i18n::Msg::new("editor.bulk.pickSomethingToDuplicateFirst", "Pick something to duplicate first.").en().into());
     }
     if [offset.x, offset.y, offset.z].iter().any(|x| !x.is_finite() || x.abs() > 65536.0) {
-        return Err("That's too far to move a copy.".into());
+        return Err(crate::i18n::Msg::new("editor.bulk.thatsTooFarToMove", "That's too far to move a copy.").en().into());
     }
     let mut copies: Vec<(EntityId, Entity)> = Vec::new();
     for id in entities {
@@ -296,25 +296,25 @@ pub fn find(doc: &MapDocument, spec: &FindSpec) -> Found {
 
 fn check_text(field: Field, s: &str) -> OpResult<()> {
     if s.chars().any(|c| c == '"' || c == '\n' || c == '\r') {
-        return Err("Names and values can't have quotes or line breaks.".into());
+        return Err(crate::i18n::Msg::new("editor.bulk.namesValuesCantQuotes", "Names and values can't have quotes or line breaks.").en().into());
     }
     match field {
         Field::Texture => {
             if s.is_empty() || s.len() > 15 || !s.is_ascii() || s.contains(char::is_whitespace) {
-                return Err("A texture name is 1 to 15 letters, digits or symbols, without spaces.".into());
+                return Err(crate::i18n::Msg::new("editor.bulk.textureNameLettersDigits", "A texture name is 1 to 15 letters, digits or symbols, without spaces.").en().into());
             }
         }
         Field::Classname | Field::Key => {
             if s.is_empty() || s.contains(char::is_whitespace) {
-                return Err("Names can't be empty or have spaces.".into());
+                return Err(crate::i18n::Msg::new("editor.bulk.namesCantEmptySpaces", "Names can't be empty or have spaces.").en().into());
             }
             if s.len() > 63 {
-                return Err("That name is too long (63 characters at most).".into());
+                return Err(crate::i18n::Msg::new("editor.bulk.thatNameIsTooLong", "That name is too long (63 characters at most).").en().into());
             }
         }
         Field::Value => {
             if s.len() > 1023 {
-                return Err("That value is too long (1023 characters at most).".into());
+                return Err(crate::i18n::Msg::new("editor.bulk.thatValueIsTooLong", "That value is too long (1023 characters at most).").en().into());
             }
         }
     }
@@ -324,7 +324,7 @@ fn check_text(field: Field, s: &str) -> OpResult<()> {
 /// Replace everywhere the search matches; returns how many places changed.
 pub fn cmd_replace(doc: &mut MapDocument, h: &mut History, spec: &FindSpec) -> OpResult<usize> {
     if spec.find.is_empty() {
-        return Err("Type what to find first.".into());
+        return Err(crate::i18n::Msg::new("editor.bulk.typeWhatToFindFirst", "Type what to find first.").en().into());
     }
     let found = find(doc, spec);
     if found.count == 0 {
@@ -590,11 +590,11 @@ fn move_obj(tx: &mut Tx, o: Obj, d: Vec3, lock: bool) -> OpResult<()> {
 /// one axis (0 x, 1 y, 2 z).
 pub fn cmd_align_objects(doc: &mut MapDocument, h: &mut History, brushes: &[BrushId], entities: &[EntityId], ax: usize, edge: Edge, lock: bool) -> OpResult<usize> {
     if ax > 2 {
-        return Err("That edit wasn't understood.".into());
+        return Err(crate::i18n::Msg::new("editor.bulk.thatEditWasntUnderstood", "That edit wasn't understood.").en().into());
     }
     let objs = objects(doc, brushes, entities);
     if objs.len() < 2 {
-        return Err("Pick two or more things to line up.".into());
+        return Err(crate::i18n::Msg::new("editor.bulk.pickTwoOrMoreThings", "Pick two or more things to line up.").en().into());
     }
     let sb = sel_bounds(doc, &objs).ok_or("Something picked has no place in the map.")?;
     let target = match edge {
@@ -630,11 +630,11 @@ pub fn cmd_align_objects(doc: &mut MapDocument, h: &mut History, brushes: &[Brus
 /// and last stay put).
 pub fn cmd_distribute(doc: &mut MapDocument, h: &mut History, brushes: &[BrushId], entities: &[EntityId], ax: usize, lock: bool) -> OpResult<usize> {
     if ax > 2 {
-        return Err("That edit wasn't understood.".into());
+        return Err(crate::i18n::Msg::new("editor.bulk.thatEditWasntUnderstood", "That edit wasn't understood.").en().into());
     }
     let objs = objects(doc, brushes, entities);
     if objs.len() < 3 {
-        return Err("Pick three or more things to spread out.".into());
+        return Err(crate::i18n::Msg::new("editor.bulk.pickThreeOrMoreThings", "Pick three or more things to spread out.").en().into());
     }
     let mut items: Vec<(Obj, f64, f64)> = objs.iter().filter_map(|o| obj_bounds(doc, *o).map(|b| (*o, axis(b.min, ax), axis(b.max, ax)))).collect();
     items.sort_by(|a, b| (a.1 + a.2).partial_cmp(&(b.1 + b.2)).unwrap_or(std::cmp::Ordering::Equal));
@@ -678,16 +678,16 @@ impl Tidy for f64 {
 pub fn cmd_set_key_many(doc: &mut MapDocument, h: &mut History, entities: &[EntityId], key: &str, value: &str) -> OpResult<usize> {
     let key = key.trim();
     if entities.is_empty() {
-        return Err("Pick some entities first.".into());
+        return Err(crate::i18n::Msg::new("editor.bulk.pickSomeEntitiesFirst", "Pick some entities first.").en().into());
     }
     if key.is_empty() || key.len() > 63 || key.contains(['"', '\n', '\r']) || key.contains(char::is_whitespace) {
-        return Err("A key is 1 to 63 characters, without spaces or quotes.".into());
+        return Err(crate::i18n::Msg::new("editor.bulk.aKeyIsToCharacters", "A key is 1 to 63 characters, without spaces or quotes.").en().into());
     }
     if value.len() > 1023 || value.contains(['"', '\n', '\r']) {
-        return Err("A value is at most 1023 characters, without quotes or line breaks.".into());
+        return Err(crate::i18n::Msg::new("editor.bulk.aValueIsAtMost", "A value is at most 1023 characters, without quotes or line breaks.").en().into());
     }
     if key == "classname" && value.trim().is_empty() {
-        return Err("Every entity needs a classname.".into());
+        return Err(crate::i18n::Msg::new("editor.bulk.everyEntityNeedsAClassname", "Every entity needs a classname.").en().into());
     }
     let mut changed = Vec::new();
     for id in entities {
@@ -719,22 +719,22 @@ pub fn cmd_set_key_many(doc: &mut MapDocument, h: &mut History, entities: &[Enti
 /// (a paste that also moves). Returns how many entities changed.
 pub fn cmd_set_keys(doc: &mut MapDocument, h: &mut History, sets: &[(EntityId, String, String)], label: &str, merge: Option<&str>) -> OpResult<usize> {
     if sets.is_empty() {
-        return Err("Nothing to paste.".into());
+        return Err(crate::i18n::Msg::new("editor.bulk.nothingToPaste", "Nothing to paste.").en().into());
     }
     if sets.len() > 4096 {
-        return Err("That's too many keys at once.".into());
+        return Err(crate::i18n::Msg::new("editor.bulk.thatsTooManyKeys", "That's too many keys at once.").en().into());
     }
     let mut work: std::collections::BTreeMap<EntityId, Entity> = std::collections::BTreeMap::new();
     for (id, key, value) in sets {
         let key = key.trim();
         if key.is_empty() || key.len() > 63 || key.contains(['"', '\n', '\r']) || key.contains(char::is_whitespace) {
-            return Err("A key is 1 to 63 characters, without spaces or quotes.".into());
+            return Err(crate::i18n::Msg::new("editor.bulk.aKeyIsToCharacters", "A key is 1 to 63 characters, without spaces or quotes.").en().into());
         }
         if value.len() > 1023 || value.contains(['"', '\n', '\r']) {
-            return Err("A value is at most 1023 characters, without quotes or line breaks.".into());
+            return Err(crate::i18n::Msg::new("editor.bulk.aValueIsAtMost", "A value is at most 1023 characters, without quotes or line breaks.").en().into());
         }
         if key == "classname" {
-            return Err("Paste doesn't change what an entity is (its classname).".into());
+            return Err(crate::i18n::Msg::new("editor.bulk.pasteDoesntChangeEntity", "Paste doesn't change what an entity is (its classname).").en().into());
         }
         let e = match work.get_mut(id) {
             Some(e) => e,
@@ -770,7 +770,7 @@ pub fn cmd_set_keys(doc: &mut MapDocument, h: &mut History, sets: &[(EntityId, S
 pub fn cmd_rename_group(doc: &mut MapDocument, h: &mut History, id: GroupId, name: &str) -> OpResult<()> {
     let name = name.trim();
     if name.is_empty() || name.len() > 64 || name.contains(['"', '\n', '\r']) {
-        return Err("A group name is 1 to 64 characters, without quotes.".into());
+        return Err(crate::i18n::Msg::new("editor.bulk.groupNameCharactersWithout", "A group name is 1 to 64 characters, without quotes.").en().into());
     }
     let mut g = doc.groups.get(&id).cloned().ok_or("That group no longer exists.")?;
     if g.name == name {
@@ -788,7 +788,7 @@ pub fn cmd_rename_group(doc: &mut MapDocument, h: &mut History, id: GroupId, nam
 pub fn cmd_move_to_group(doc: &mut MapDocument, h: &mut History, group: Option<GroupId>, brushes: &[BrushId], entities: &[EntityId], groups: &[GroupId]) -> OpResult<usize> {
     if let Some(g) = group {
         if !doc.groups.contains_key(&g) {
-            return Err("That group no longer exists.".into());
+            return Err(crate::i18n::Msg::new("editor.bulk.thatGroupNoLongerExists", "That group no longer exists.").en().into());
         }
     }
     for gid in groups {
@@ -796,7 +796,7 @@ pub fn cmd_move_to_group(doc: &mut MapDocument, h: &mut History, group: Option<G
         let mut cur = group;
         for _ in 0..64 {
             match cur {
-                Some(c) if c == *gid => return Err("A group can't go inside itself.".into()),
+                Some(c) if c == *gid => return Err(crate::i18n::Msg::new("editor.bulk.aGroupCantGoInside", "A group can't go inside itself.").en().into()),
                 Some(c) => cur = doc.groups.get(&c).and_then(|x| x.parent),
                 None => break,
             }

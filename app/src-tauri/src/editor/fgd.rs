@@ -105,7 +105,7 @@ fn lex(text: &str) -> Result<Vec<(Tok, usize)>, String> {
                 i += 1;
             }
             if i >= b.len() {
-                return Err(format!("Line {start}: a quote is never closed."));
+                return Err(crate::i18n::Msg::new("editor.fgd.lineAQuoteIsNever", "Line {{start}}: a quote is never closed.").arg("start", &start).en());
             }
             i += 1;
             out.push((Tok::Str(s), start));
@@ -121,7 +121,7 @@ fn lex(text: &str) -> Result<Vec<(Tok, usize)>, String> {
             out.push((Tok::Word(s), line));
         }
         if out.len() > 2_000_000 {
-            return Err("That entity definition file is too big.".into());
+            return Err(crate::i18n::Msg::new("editor.fgd.entityDefinitionFileToo", "That entity definition file is too big.").en().into());
         }
     }
     Ok(out)
@@ -158,20 +158,20 @@ impl P {
         if self.eat(c) {
             Ok(())
         } else {
-            Err(format!("Line {}: expected \"{c}\".", self.line()))
+            Err(crate::i18n::Msg::new("editor.fgd.lineExpected", "Line {{line}}: expected \"{{expected}}\".").arg("line", &self.line()).arg("expected", &c).en())
         }
     }
     /// A string, with `"a" + "b"` joined.
     fn string(&mut self) -> Result<String, String> {
         let mut s = match self.next() {
             Some(Tok::Str(s)) => s,
-            _ => return Err(format!("Line {}: expected some text in quotes.", self.line())),
+            _ => return Err(crate::i18n::Msg::new("editor.fgd.lineExpectedTextQuotes", "Line {{line}}: expected some text in quotes.").arg("line", &self.line()).en()),
         };
         while self.is('+') {
             self.i += 1;
             match self.next() {
                 Some(Tok::Str(x)) => s.push_str(&x),
-                _ => return Err(format!("Line {}: expected text after \"+\".", self.line())),
+                _ => return Err(crate::i18n::Msg::new("editor.fgd.lineExpectedTextAfter", "Line {{line}}: expected text after \"+\".").arg("line", &self.line()).en()),
             }
         }
         Ok(s)
@@ -181,7 +181,7 @@ impl P {
         match self.next() {
             Some(Tok::Str(s)) => Ok(s),
             Some(Tok::Word(w)) => Ok(w),
-            _ => Err(format!("Line {}: expected a value.", self.line())),
+            _ => Err(crate::i18n::Msg::new("editor.fgd.lineExpectedAValue", "Line {{line}}: expected a value.").arg("line", &self.line()).en()),
         }
     }
     /// Skip a balanced `( ... )`.
@@ -195,7 +195,7 @@ impl P {
                 Some(Tok::Punct(')')) => depth -= 1,
                 Some(Tok::Word(w)) | Some(Tok::Str(w)) => words.push(w),
                 Some(_) => {}
-                None => return Err("A bracket is never closed.".into()),
+                None => return Err(crate::i18n::Msg::new("editor.fgd.aBracketIsNeverClosed", "A bracket is never closed.").en().into()),
             }
         }
         Ok(words)
@@ -213,7 +213,7 @@ fn parse_key(p: &mut P, name: String) -> Result<Key, String> {
     p.expect('(')?;
     let kind = match p.next() {
         Some(Tok::Word(w)) => w.to_ascii_lowercase(),
-        _ => return Err(format!("Line {}: expected the key's type.", p.line())),
+        _ => return Err(crate::i18n::Msg::new("editor.fgd.lineExpectedTheKeysType", "Line {{line}}: expected the key's type.").arg("line", &p.line()).en()),
     };
     p.expect(')')?;
     // some FGDs mark keys `readonly` or `report` after the type
@@ -252,7 +252,7 @@ fn parse_key(p: &mut P, name: String) -> Result<Key, String> {
                 if p.eat(':') {
                     let _ = p.string();
                 }
-                let bit = v.parse::<u32>().map_err(|_| format!("Line {}: a flag must be a number.", p.line()))?;
+                let bit = v.parse::<u32>().map_err(|_| crate::i18n::Msg::new("editor.fgd.lineFlagMustNumber", "Line {{line}}: a flag must be a number.").arg("line", &p.line()).en())?;
                 k.flags.push(Flag { bit, label, on });
             } else {
                 if p.eat(':') {
@@ -261,7 +261,7 @@ fn parse_key(p: &mut P, name: String) -> Result<Key, String> {
                 k.choices.push(Choice { value: v, label });
             }
             if p.i > p.t.len() {
-                return Err("A list of choices is never closed.".into());
+                return Err(crate::i18n::Msg::new("editor.fgd.listChoicesNeverClosed", "A list of choices is never closed.").en().into());
             }
         }
     }
@@ -309,12 +309,12 @@ fn parse_class(p: &mut P, kind: &str) -> Result<Raw, String> {
                     }
                 }
             }
-            _ => return Err(format!("Line {}: expected \"=\" and a class name.", p.line())),
+            _ => return Err(crate::i18n::Msg::new("editor.fgd.lineExpectedAndAClass", "Line {{line}}: expected \"=\" and a class name.").arg("line", &p.line()).en()),
         }
     }
     let name = match p.next() {
         Some(Tok::Word(w)) => w,
-        _ => return Err(format!("Line {}: expected a class name.", p.line())),
+        _ => return Err(crate::i18n::Msg::new("editor.fgd.lineExpectedAClassName", "Line {{line}}: expected a class name.").arg("line", &p.line()).en()),
     };
     let mut description = String::new();
     if p.eat(':') {
@@ -326,7 +326,7 @@ fn parse_class(p: &mut P, kind: &str) -> Result<Raw, String> {
         match p.next() {
             Some(Tok::Word(k)) => keys.push(parse_key(p, k)?),
             None => return Err(format!("{name}: its list of keys is never closed.")),
-            _ => return Err(format!("Line {}: expected a key name.", p.line())),
+            _ => return Err(crate::i18n::Msg::new("editor.fgd.lineExpectedAKeyName", "Line {{line}}: expected a key name.").arg("line", &p.line()).en()),
         }
     }
     Ok(Raw { class: Class { name, kind: kind.into(), description, size, color, keys }, bases })
@@ -339,11 +339,11 @@ pub fn parse(text: &str) -> Result<Vec<Class>, String> {
     let mut raw: Vec<Raw> = Vec::new();
     while p.peek().is_some() {
         if !p.eat('@') {
-            return Err(format!("Line {}: expected an @ class.", p.line()));
+            return Err(crate::i18n::Msg::new("editor.fgd.lineExpectedAnClass", "Line {{line}}: expected an @ class.").arg("line", &p.line()).en());
         }
         let what = match p.next() {
             Some(Tok::Word(w)) => w.to_ascii_lowercase(),
-            _ => return Err(format!("Line {}: expected a class type after @.", p.line())),
+            _ => return Err(crate::i18n::Msg::new("editor.fgd.lineExpectedAClassType", "Line {{line}}: expected a class type after @.").arg("line", &p.line()).en()),
         };
         match what.as_str() {
             "baseclass" => raw.push(parse_class(&mut p, "base")?),

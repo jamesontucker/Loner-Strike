@@ -80,7 +80,7 @@ fn find_install(hl: &str) -> Result<crate::steam::Install, String> {
         .into_iter()
         .find(|i| i.hl == Path::new(hl))
         .or_else(|| crate::servers::find_install(Path::new(hl)))
-        .ok_or_else(|| "That game folder wasn't found any more. Scan again.".into())
+        .ok_or_else(|| crate::i18n::Msg::new("setupApi.thatGameFolderWasntFound", "That game folder wasn't found any more. Scan again.").en().into())
 }
 
 async fn scan(State(st): State<Shared>) -> Response {
@@ -90,7 +90,7 @@ async fn scan(State(st): State<Shared>) -> Response {
     };
     match tokio::task::spawn_blocking(move || setup::scan(&res)).await {
         Ok(v) => reply(StatusCode::OK, v),
-        Err(_) => reply(StatusCode::INTERNAL_SERVER_ERROR, json!({"ok": false, "error": "Couldn't look for the game."})),
+        Err(_) => reply(StatusCode::INTERNAL_SERVER_ERROR, json!({"ok": false, "error": crate::i18n::Msg::new("setupApi.couldntLookForTheGame", "Couldn't look for the game.").en()})),
     }
 }
 
@@ -125,7 +125,7 @@ async fn install(State(st): State<Shared>, headers: HeaderMap, raw: Bytes) -> Re
         // a server on this computer that's running has its files open (Windows won't
         // let them be replaced, and a server shouldn't change under its players anyway)
         if install.dedicated && crate::servers::running_at(&install.hl) {
-            return Err("Stop the server first, then try again.".into());
+            return Err(crate::i18n::Msg::new("setupApi.stopServerFirstTry", "Stop the server first, then try again.").en().into());
         }
         let plan = setup::plan_install(install, &list(&req["games"]), &list(&req["components"]), &res, req["repair"].as_bool() == Some(true))?;
         let held = held_server(&plan, &res);
@@ -155,7 +155,7 @@ async fn use_our_brain(State(st): State<Shared>, headers: HeaderMap, raw: Bytes)
             return Err(CLOSE_GAME.into());
         }
         if install.dedicated && crate::servers::running_at(&install.hl) {
-            return Err("Stop the server first, then try again.".into());
+            return Err(crate::i18n::Msg::new("setupApi.stopServerFirstTry", "Stop the server first, then try again.").en().into());
         }
         setup::use_our_brain(&install, &res, req["game"].as_str().unwrap_or(""))
     })
@@ -163,7 +163,7 @@ async fn use_our_brain(State(st): State<Shared>, headers: HeaderMap, raw: Bytes)
     match r {
         Ok(Ok(msg)) => reply(StatusCode::OK, json!({"ok": true, "message": msg})),
         Ok(Err(e)) => reply(StatusCode::OK, json!({"ok": false, "error": e})),
-        Err(_) => reply(StatusCode::OK, json!({"ok": false, "error": "Something went wrong. Try again."})),
+        Err(_) => reply(StatusCode::OK, json!({"ok": false, "error": crate::i18n::Msg::new("setupApi.somethingWentWrongTryAgain", "Something went wrong. Try again.").en()})),
     }
 }
 
@@ -199,7 +199,7 @@ async fn uninstall(State(st): State<Shared>, headers: HeaderMap, raw: Bytes) -> 
         // a server on this computer that's running has its files open (Windows won't
         // let them be replaced, and a server shouldn't change under its players anyway)
         if install.dedicated && crate::servers::running_at(&install.hl) {
-            return Err("Stop the server first, then try again.".into());
+            return Err(crate::i18n::Msg::new("setupApi.stopServerFirstTry", "Stop the server first, then try again.").en().into());
         }
         let comps = req.get("components").filter(|c| c.is_array()).map(list);
         let plan = setup::plan_uninstall(install, &list(&req["games"]), comps, &res)?;
@@ -215,7 +215,7 @@ fn started(r: Result<Result<String, String>, tokio::task::JoinError>) -> Respons
         Ok(Ok(id)) => reply(StatusCode::OK, json!({"ok": true, "job": id})),
         Ok(Err(e)) if e.starts_with("Setup is already") => reply(StatusCode::CONFLICT, json!({"ok": false, "error": e})),
         Ok(Err(e)) => bad(e),
-        Err(_) => reply(StatusCode::INTERNAL_SERVER_ERROR, json!({"ok": false, "error": "Setup couldn't start."})),
+        Err(_) => reply(StatusCode::INTERNAL_SERVER_ERROR, json!({"ok": false, "error": crate::i18n::Msg::new("setupApi.setupCouldntStart", "Setup couldn't start.").en()})),
     }
 }
 

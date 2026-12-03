@@ -1,0 +1,39 @@
+{
+  "botNote": {
+    "great": "Bots play this well",
+    "ok": "Bots are so-so",
+    "weak": "Best with a friend",
+    "none": "Solo, no bots"
+  },
+  "botRatingInfo": "How well bots play each mode. Some modes are made for people, so bots are weak or missing there.",
+  "botStyle": {
+    "0": "Original",
+    "4": "Newbie lobby",
+    "1": "Pub server",
+    "8": "Mixed lobby",
+    "9": "LAN party",
+    "2": "Matchmaking",
+    "10": "Old-timers",
+    "3": "Veterans",
+    "5": "Locked in",
+    "7": "Gods",
+    "6": "Hackers"
+  },
+  "botStyleNote": {
+    "0": "The game's stock bots, unchanged: robotic and predictable",
+    "4": "New players: slow to react, they spray and miss a lot",
+    "1": "A typical public server: a few sharp players, most average, some bad",
+    "8": "Everyone different, from new to very good. A regular keeps their level",
+    "9": "Friends at a LAN: every level, lots of banter, and they play together",
+    "2": "Solid players who work as a team",
+    "3": "Experienced: quick, accurate, short bursts",
+    "10": "Good aim, slow and methodical. They camp a lot and rarely talk",
+    "5": "Very good and focused. They bunnyhop between fights",
+    "6": "A hacking server: everyone cheats (wallhacks, aimbots, spinbots, triggerbots), each their own way",
+    "7": "Everything maxed. Nearly every bullet near you is a headshot"
+  },
+  "botsNote": {
+    "waiting": "Bots join when someone does",
+    "playing": "{{bots}} of {{target}} playing"
+  }
+}

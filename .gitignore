@@ -2,6 +2,8 @@
 panel_rcon.txt
 secret.txt
 sharing.json
+# (the translations of the Sharing page are text, not state)
+!app/ui/src/locales/*/sharing.json
 *.vault
 *.sq3
 regulars.ini

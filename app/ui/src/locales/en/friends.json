@@ -1,0 +1,196 @@
+{
+  "method": {
+    "lan": {
+      "name": "This network",
+      "blurb": "Friends in the same room or on the same Wi-Fi",
+      "tag": "LAN party"
+    },
+    "direct": {
+      "name": "Direct",
+      "blurb": "Your router opens the port itself. Best ping, nothing to install",
+      "tag": "UPnP"
+    },
+    "playit": {
+      "blurb": "A free relay. Friends install nothing"
+    },
+    "tailscale": {
+      "blurb": "A private network everyone joins"
+    },
+    "zerotier": {
+      "blurb": "A virtual LAN everyone joins"
+    },
+    "radmin": {
+      "blurb": "A virtual LAN for gamers",
+      "tag": "Windows only"
+    },
+    "hamachi": {
+      "blurb": "An older virtual LAN. Up to 5 people free"
+    }
+  },
+  "busy": {
+    "connect": "Connecting to playit.gg…",
+    "disconnect": "Disconnecting from playit.gg…",
+    "cancel": "Canceling…",
+    "start": "Starting sharing…",
+    "stop": "Stopping sharing…",
+    "server": "Saving your server…",
+    "method": "Switching how friends connect…",
+    "other": "Working…"
+  },
+  "vlanInfo": {
+    "zerotier": "ZeroTier links your computers into one private network over the internet, so your game shows up in friends' LAN tab as if you were in the same room. Everyone installs it and joins your network.",
+    "radmin": "Radmin VPN is a free virtual LAN for Windows, popular for old games. Everyone installs it and joins your network, then your game shows up in their LAN tab.",
+    "hamachi": "Hamachi is an older virtual LAN that many people still use for games. Everyone joins your network by its ID and password; free networks hold 5 people."
+  },
+  "invite": {
+    "join": "Join my {{game}} game.",
+    "joinNamed": "Join my {{game}} game \"{{name}}\".",
+    "lanTab": "In the game, open Find Servers, then LAN, and join it. Or open the console (~) and type:",
+    "browser": "Paste this into your browser's address bar and Steam opens the game and joins:",
+    "console": "Or in the game, open the console (~) and type:",
+    "password": "Password: {{pw}}",
+    "firstTime": "The first time you join it downloads my maps, which can take a minute."
+  },
+  "copied": "Copied",
+  "copyFailed": "Couldn't copy. Select the text and copy it yourself.",
+  "noAddress": "Couldn't find this computer's network address.",
+  "which": {
+    "title": "Your game or a dedicated server",
+    "yours": "Friends join the game you're playing: your game is the server. When you quit, change games or your game crashes, everyone drops.",
+    "dedicated": "For a bigger group or a whole evening, run a dedicated server: it keeps going on its own, on this computer or a rented machine, while you play like everyone else.",
+    "make": "Make a dedicated server",
+    "which": "Which should I use?"
+  },
+  "changeFailed": "Couldn't change sharing. Try again.",
+  "unreachable": "Couldn't reach the app.",
+  "opening": "Asking your router to open the port…",
+  "closing": "Closing the port on your router…",
+  "titleServer": "Who can join",
+  "title": "Play with friends",
+  "notInVersion": "Sharing isn't in this version of the app yet.",
+  "loadFailed": "Couldn't load how friends connect.",
+  "vlan": {
+    "intro": "Have {{app}} running and join my network first ({{site}}).",
+    "install": "Install {{app}}",
+    "running": "Running.",
+    "download": "<link>Download {{app}}</link> (free) on this computer and every friend's.",
+    "make": "Make a network and share it",
+    "start": "Start your game",
+    "seeLan": "On the same {{app}} network, friends see your server in the <b>LAN</b> tab of <b>Find Servers</b>, or use the address below.",
+    "zerotierHint": "Create a free network at my.zerotier.com, join it from the ZeroTier app with its Network ID, and send friends the ID. Approve them in the network's member list when they join.",
+    "radminMac": "Radmin VPN only runs on Windows, so it won't work from a Mac.",
+    "radminHint": "In Radmin VPN, choose Create network from the Network menu, give it a name and password, and send both to your friends so they can join.",
+    "hamachiFree": "The free plan allows 5 people per network.",
+    "hamachiHint": "In Hamachi, create a new network with an ID and password, and send both to your friends so they can join it."
+  },
+  "lan": {
+    "same": "Get everyone on the same network",
+    "sameNote": "Same Wi-Fi, or plugged into the same router.",
+    "startServer": "Start the server",
+    "startGame": "Start your game",
+    "mac": "The first time a friend joins, your Mac may ask whether to allow incoming connections for the game (CrossOver): click Allow.",
+    "windows": "The first time, Windows may ask whether to let the game through its firewall: allow it on private networks. If friends still can't see it, Windows may think this Wi-Fi is public: in Settings, Network & internet, open your Wi-Fi and pick Private network.",
+    "join": "Friends join from the LAN tab",
+    "joinNote": "In Counter-Strike, open <b>Find Servers</b> and the <b>LAN</b> tab, and your server is there.",
+    "joinNoteNamed": "In Counter-Strike, open <b>Find Servers</b> and the <b>LAN</b> tab, and your server is there as \"{{name}}\"."
+  },
+  "direct": {
+    "open": "Open the port on your router",
+    "openInfo": "Friends connect straight to your computer, so ping is as low as it gets. Needs UPnP switched on in your router, and doesn't work if your internet provider shares one address between customers.",
+    "note": "Loner-Strike asks your router to send game traffic to this computer (UPnP), and closes it again when you stop or quit.",
+    "elsewhereServer": "Direct is open for port {{port}} right now. Starting it here moves it to this server.",
+    "elsewhereGame": "Direct is open for port {{port}} right now. Starting it here moves it to this game.",
+    "stop": "Stop",
+    "stopping": "Stopping…",
+    "start": "Start",
+    "asking": "Asking your router…",
+    "shared": "Your internet connection shares its address with other customers (common with mobile and some fiber providers), so friends can't reach you directly. Use playit.gg instead.",
+    "send": "Send friends your address",
+    "sendNoteWho": "It's your home's internet address, so only share it with friends. Set a join password under Who can join.",
+    "sendNoteServer": "It's your home's internet address, so only share it with friends. Set a join password under Your server."
+  },
+  "playit": {
+    "account": "Make a free playit.gg account",
+    "accountInfo": "playit.gg passes game traffic through its own servers, so you don't touch your router and friends install nothing. Ping is a little higher than Direct, depending on how far the relay is.",
+    "done": "Done.",
+    "signUp": "<link>Sign up at playit.gg</link>, then confirm the email they send you. The free plan is enough.",
+    "connect": "Connect this computer to your account",
+    "disconnect": "Disconnect",
+    "disconnecting": "Disconnecting…",
+    "disconnectAsk": "Disconnect from playit.gg? You'll need to approve it again.",
+    "retry": "Try again",
+    "connecting": "Connecting…",
+    "approve": "Open playit.gg to approve this computer",
+    "comeBack": ", then come back.",
+    "waitingApprove": "Waiting for you to approve…",
+    "waitingPage": "Waiting for the page to open…",
+    "cancel": "Cancel",
+    "canceling": "Canceling…",
+    "connectBtn": "Connect to playit.gg",
+    "share": "Share the game",
+    "onlyOpen": "Sharing runs only while Loner-Strike is open.",
+    "onceConnected": "Available once this computer is connected.",
+    "elsewhereServer": "playit.gg is sharing your game or another server right now. Starting it here moves it.",
+    "elsewhereGame": "playit.gg is sharing a server right now. Starting it here moves it.",
+    "stopSharing": "Stop sharing",
+    "stopping": "Stopping…",
+    "startSharing": "Start sharing",
+    "starting": "Starting…"
+  },
+  "tailscale": {
+    "intro": "Have Tailscale running and signed in to the network I shared with you first (tailscale.com/download).",
+    "install": "Install Tailscale on this computer",
+    "installInfo": "Tailscale is a private network for your devices and the friends you invite. Only people on it can reach your game; each friend installs Tailscale too.",
+    "installed": "Installed.",
+    "download": "Download Tailscale (free) and sign in.",
+    "turnOn": "Turn it on",
+    "connectedAs": "Connected as {{name}}.",
+    "openApp": "Open the Tailscale app and connect.",
+    "openAppMac": "Open the Tailscale app from the menu bar and connect.",
+    "openAppWindows": "Open the Tailscale app from the system tray and connect.",
+    "after": "After installing.",
+    "letIn": "Let your friend in",
+    "letInNote": "Your friend installs Tailscale too. Then share this computer with them, or invite them to your network, from the <link>Tailscale admin console</link>."
+  },
+  "server": {
+    "pwRule": "Passwords can use letters, numbers, - and _.",
+    "savedFor": "Saved for {{name}}",
+    "savedServer": "Saved. It applies when the server starts.",
+    "savedApplied": "Saved and applied to the game",
+    "savedGame": "Saved. It applies when you start a game.",
+    "title": "Your server",
+    "name": "Server name",
+    "nameInfo": "Shown in the server browser and on the scoreboard.",
+    "namePlaceholder": "Like Friday night frags",
+    "pw": "Join password",
+    "pwInfo": "Everyone who joins needs this, however they connect. The invite message includes it.",
+    "pwPlaceholder": "No password",
+    "makeOne": "Make one",
+    "pwNote": "Letters, numbers, - and _. Leave it empty to let in anyone who has the address.",
+    "save": "Save",
+    "saving": "Saving…"
+  },
+  "vps": {
+    "note": "{{name}} runs on {{host}}, so friends connect straight to it. They need Counter-Strike on Steam.",
+    "canJoin": "Friends can join now",
+    "startServer": "Start the server and friends can join",
+    "copyAddress": "Copy address",
+    "firewall": "If friends can't connect, check UDP port {{port}} is open in your provider's firewall (security list, security group or firewall group). Setup opened it on the machine itself, but not at the provider."
+  },
+  "sendThis": "Send this to your friends",
+  "copyMessage": "Copy message",
+  "note": "They need Counter-Strike on Steam. Pick how they connect.",
+  "noteServer": "Friends join {{name}}. They need Counter-Strike on Steam. Pick how they connect.",
+  "lanOnly": "This server only lets in people on your network. To use this, pick Anyone with the address or Listed on Steam under Who can join, then save.",
+  "how": "How friends connect",
+  "cantGetIn": "Friends can't get in? <link>What to check</link>.",
+  "startGame": "Start the game and friends can join",
+  "fullServer": "The server is full, so there's no room for friends. Add more Player slots on its <tab>Overview</tab> tab.",
+  "fullGame": "Your game is full, so there's no room for friends.",
+  "fullBots": "The server is full of bots, so there's no room for friends.",
+  "makeRoom": "Make room",
+  "makingRoom": "Making room…",
+  "kicking": "Kicking bots to make room…",
+  "inGame": "In your game: {{names}}",
+  "inviteHere": "Your invite shows here once friends can connect."
+}

@@ -37,20 +37,20 @@ pub fn points(bytes: &[u8]) -> Result<(Vec<String>, Vec<Value>), String> {
         let n = r.i32(count_at).map_err(|_| bad())?;
         let off = r.i32(count_at + 4).map_err(|_| bad())?;
         if n < 0 || n as usize > max || off < 0 {
-            return Err("The model file is damaged.".into());
+            return Err(crate::i18n::Msg::new("tools.studio.modelpoints.theModelFileIsDamaged", "The model file is damaged.").en().into());
         }
         Ok((n as usize, off as usize))
     };
     let (nb, ob) = table(140, 128)?;
     let mut bones = Vec::with_capacity(nb);
     for i in 0..nb {
-        bones.push(cname(r.bytes(ob + i * 112, 32).map_err(|_| "The model file is damaged.".to_string())?));
+        bones.push(cname(r.bytes(ob + i * 112, 32).map_err(|_| crate::i18n::Msg::new("tools.studio.modelpoints.theModelFileIsDamaged", "The model file is damaged.").en())?));
     }
     let (na, oa) = table(212, 16)?;
     let mut atts = Vec::with_capacity(na);
     for i in 0..na {
         let at = oa + i * 88;
-        let name = cname(r.bytes(at, 32).map_err(|_| "The model file is damaged.".to_string())?);
+        let name = cname(r.bytes(at, 32).map_err(|_| crate::i18n::Msg::new("tools.studio.modelpoints.theModelFileIsDamaged", "The model file is damaged.").en())?);
         let bone = r.i32(at + 36).unwrap_or(-1);
         let on = usize::try_from(bone).ok().and_then(|b| bones.get(b)).cloned().unwrap_or_default();
         atts.push(json!({"index": i, "name": name, "bone": on}));
@@ -66,7 +66,7 @@ fn clean(model: &str) -> Option<String> {
 
 /// A model's points from the game's folders.
 pub fn lookup(hl: Option<(&Path, &str)>, model: &str) -> Value {
-    let Some(m) = clean(model) else { return json!({"error": "Pick a model file: models/...mdl."}) };
+    let Some(m) = clean(model) else { return json!({"error": crate::i18n::Msg::new("tools.studio.modelpoints.pickAModelFileModels", "Pick a model file: models/...mdl.").en()}) };
     if let Some((hl, game)) = hl {
         if let Some(p) = crate::tools::doctor::game_path(hl, game).iter().map(|d| d.join(&m)).find(|p| p.is_file()) {
             return match std::fs::read(&p).map_err(|e| e.to_string()).and_then(|b| points(&b)) {
@@ -88,7 +88,7 @@ struct Q {
 
 async fn api_points(State(st): State<Shared>, Query(q): Query<Q>) -> Json<Value> {
     let g = st.local_game();
-    let v = tokio::task::spawn_blocking(move || lookup(g.as_ref().map(|g| (g.hl.as_path(), g.name.as_str())), &q.model)).await.unwrap_or_else(|_| json!({"error": "That didn't finish."}));
+    let v = tokio::task::spawn_blocking(move || lookup(g.as_ref().map(|g| (g.hl.as_path(), g.name.as_str())), &q.model)).await.unwrap_or_else(|_| json!({"error": crate::i18n::Msg::new("crashes.thatDidntFinish", "That didn't finish.").en()}));
     Json(v)
 }
 

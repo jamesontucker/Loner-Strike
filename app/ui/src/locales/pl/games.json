@@ -1,0 +1,39 @@
+{
+  "botNote": {
+    "great": "Boty grają tu dobrze",
+    "ok": "Boty grają tak sobie",
+    "weak": "Najlepiej ze znajomym",
+    "none": "Solo, bez botów"
+  },
+  "botRatingInfo": "Jak dobrze boty grają w każdy tryb. Niektóre tryby są stworzone dla ludzi, więc boty są w nich słabe albo ich nie ma.",
+  "botStyle": {
+    "0": "Oryginalny",
+    "4": "Lobby nowicjuszy",
+    "1": "Serwer publiczny",
+    "8": "Mieszane lobby",
+    "9": "LAN party",
+    "2": "Matchmaking",
+    "10": "Starzy wyjadacze",
+    "3": "Weterani",
+    "5": "Pełne skupienie",
+    "7": "Bogowie",
+    "6": "Cziterzy"
+  },
+  "botStyleNote": {
+    "0": "Standardowe boty z gry, bez zmian: robotyczne i przewidywalne",
+    "4": "Nowi gracze: wolno reagują, sprayują i często pudłują",
+    "1": "Typowy pub: kilku ostrych graczy, większość przeciętna, paru słabych",
+    "8": "Każdy inny, od nowicjusza po bardzo dobrego. Stały bywalec trzyma swój poziom",
+    "9": "Znajomi na LAN-ie: każdy poziom, dużo docinek i grają razem",
+    "2": "Solidni gracze, którzy grają zespołowo",
+    "3": "Doświadczeni: szybcy, celni, krótkie serie",
+    "10": "Dobry aim, wolni i metodyczni. Dużo kampią i rzadko gadają",
+    "5": "Bardzo dobrzy i skupieni. Między walkami skaczą bhopem",
+    "6": "Serwer z cziterami: każdy cziteruje (wallhack, aimbot, spinbot, triggerbot), każdy po swojemu",
+    "7": "Wszystko na maksa. Prawie każdy strzał w twoją stronę to headshot"
+  },
+  "botsNote": {
+    "waiting": "Boty dołączą, gdy ktoś wejdzie",
+    "playing": "Gra {{bots}} z {{target}}"
+  }
+}

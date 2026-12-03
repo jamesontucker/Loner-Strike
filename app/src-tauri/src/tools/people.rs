@@ -427,29 +427,26 @@ pub fn check(p: &People) -> Vec<Problem> {
 
 /// A name gm_pubserver hands out (load_names): no quote, not a comment, under 32 characters,
 /// no year in it.
-pub fn name_problem(n: &str) -> Option<&'static str> {
-    if n.trim().is_empty() {
-        return Some("is empty");
-    }
-    if n.trim() != n {
-        return Some("starts or ends with a space");
-    }
-    if n.contains('"') {
-        return Some("has a quote in it (the game couldn't kick that bot)");
-    }
-    if n.starts_with(';') || n.starts_with('#') {
-        return Some("starts with ; or # (read as a note)");
-    }
-    if n.len() >= 32 {
-        return Some("is 32 characters or more");
-    }
-    if n.chars().any(|c| c.is_control()) {
-        return Some("has a control character in it");
-    }
-    if has_year(n) {
-        return Some("has a year in it (1950 to 2039), which the game skips");
-    }
-    None
+pub fn name_problem(n: &str) -> Option<crate::i18n::Msg> {
+    use crate::i18n::Msg;
+    let m = if n.trim().is_empty() {
+        Msg::new("tools.people.nameEmpty", "The name {{name}} is empty.")
+    } else if n.trim() != n {
+        Msg::new("tools.people.nameSpace", "The name {{name}} starts or ends with a space.")
+    } else if n.contains('"') {
+        Msg::new("tools.people.nameQuote", "The name {{name}} has a quote in it (the game couldn't kick that bot).")
+    } else if n.starts_with(';') || n.starts_with('#') {
+        Msg::new("tools.people.nameNote", "The name {{name}} starts with ; or # (read as a note).")
+    } else if n.len() >= 32 {
+        Msg::new("tools.people.nameLong", "The name {{name}} is 32 characters or more.")
+    } else if n.chars().any(|c| c.is_control()) {
+        Msg::new("tools.people.nameControl", "The name {{name}} has a control character in it.")
+    } else if has_year(n) {
+        Msg::new("tools.people.nameYear", "The name {{name}} has a year in it (1950 to 2039), which the game skips.")
+    } else {
+        return None;
+    };
+    Some(m.arg("name", format!("{:?}", n)))
 }
 
 fn has_year(n: &str) -> bool {
@@ -499,7 +496,7 @@ impl NameEdits {
 pub fn edit_names(text: &str, e: &NameEdits) -> Result<String, String> {
     for n in e.renamed.iter().map(|(_, n)| n).chain(e.added.iter()) {
         if let Some(why) = name_problem(n) {
-            return Err(format!("The name {n:?} {why}."));
+            return Err(why.en());
         }
     }
     let crlf = text.contains("\r\n");
@@ -834,7 +831,7 @@ fn read_text(p: &Path) -> Result<Option<String>, String> {
     match std::fs::metadata(p) {
         Err(_) => Ok(None),
         Ok(m) if m.len() > MAX_FILE => Err(format!("{} is too big to be a settings file.", p.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default())),
-        Ok(_) => crate::sys::read_latin1(p).map(Some).map_err(|e| format!("Couldn't read {}: {e}", p.display())),
+        Ok(_) => crate::sys::read_latin1(p).map(Some).map_err(|e| crate::i18n::Msg::new("tools.creatures.couldntRead", "Couldn't read {{path}}: {{reason}}").arg("path", &p.display()).arg("reason", &e).en()),
     }
 }
 
@@ -862,15 +859,15 @@ fn put(app: &Path, path: &Path, text: &str, backup: bool) -> Result<(), String> 
     crate::safety::before("Bot people", &if backup { format!("Saved {file}") } else { format!("Put back the previous {file}") }, path);
     if backup && path.is_file() {
         let b = backup_dir(app);
-        std::fs::create_dir_all(&b).map_err(|e| format!("Couldn't keep a copy of {file}: {e}"))?;
+        std::fs::create_dir_all(&b).map_err(|e| crate::i18n::Msg::new("tools.people.couldntKeepCopyWhy", "Couldn't keep a copy of {{file}}: {{reason}}").arg("file", &file).arg("reason", &e).en())?;
         let ms = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_millis()).unwrap_or(0);
-        std::fs::copy(path, b.join(format!("{file}-{ms:015}"))).map_err(|e| format!("Couldn't keep a copy of {file}: {e}"))?;
+        std::fs::copy(path, b.join(format!("{file}-{ms:015}"))).map_err(|e| crate::i18n::Msg::new("tools.people.couldntKeepCopyWhy", "Couldn't keep a copy of {{file}}: {{reason}}").arg("file", &file).arg("reason", &e).en())?;
         for old in backups(app, &file).into_iter().skip(KEEP) {
             let _ = std::fs::remove_file(old);
         }
     }
     if let Some(d) = path.parent() {
-        std::fs::create_dir_all(d).map_err(|e| format!("Couldn't save {file}: {e}"))?;
+        std::fs::create_dir_all(d).map_err(|e| crate::i18n::Msg::new("tools.creatures.couldntSave", "Couldn't save {{file}}: {{reason}}").arg("file", &file).arg("reason", &e).en())?;
     }
     crate::sys::make_writable(path);
     crate::sys::write_latin1_atomic(path, text).map_err(|e| match e.kind() {
@@ -955,8 +952,8 @@ pub fn save(f: &Files, req: &SaveReq) -> Result<Vec<&'static str>, String> {
 }
 
 pub fn restore(f: &Files) -> Result<(), String> {
-    let Some(newest) = backups(&f.app, "people.ini").into_iter().next() else { return Err("There's no earlier people.ini kept.".into()) };
-    let text = crate::sys::read_latin1(&newest).map_err(|e| format!("Couldn't read the kept copy: {e}"))?;
+    let Some(newest) = backups(&f.app, "people.ini").into_iter().next() else { return Err(crate::i18n::Msg::new("tools.people.theresNoEarlierPeopleIni", "There's no earlier people.ini kept.").en().into()) };
+    let text = crate::sys::read_latin1(&newest).map_err(|e| crate::i18n::Msg::new("tools.people.couldntReadTheKeptCopy", "Couldn't read the kept copy: {{reason}}").arg("reason", &e).en())?;
     put(&f.app, &f.people(), &text, false)?;
     let _ = std::fs::remove_file(&newest);
     Ok(())
@@ -982,7 +979,7 @@ async fn blocking(f: impl FnOnce() -> Result<Value, String> + Send + 'static) ->
 fn target(st: &Shared) -> Result<(std::sync::Arc<crate::game::Game>, Files), String> {
     let g = st.local_game().ok_or(NO_GAME)?;
     if g.remote.is_some() {
-        return Err("This server is on another computer: edit its bots' people there.".into());
+        return Err(crate::i18n::Msg::new("tools.people.thisServerIsOnAnother", "This server is on another computer: edit its bots' people there.").en().into());
     }
     let label = if g.dedicated { format!("the server on port {}", g.port) } else if g.name == "czero" { "Condition Zero".into() } else { "Counter-Strike 1.6".into() };
     let f = Files { cfg: g.dir.join("addons/amxmodx/configs/gamemodes"), data: g.data.clone(), app: g.app.clone(), label };
@@ -1031,7 +1028,7 @@ async fn api_save(State(st): State<Shared>, h: HeaderMap, Json(r): Json<SaveReq>
     blocking(move || {
         let wrote = save(&f, &r)?;
         if wrote.is_empty() {
-            return Ok(json!({"ok": true, "message": "Nothing changed.", "status": status(&f)?}));
+            return Ok(json!({"ok": true, "message": crate::i18n::Msg::new("tools.people.nothingChanged", "Nothing changed.").en(), "status": status(&f)?}));
         }
         let live = wrote.contains(&"people") && reload(&g);
         let mut msg = String::from("Saved.");
@@ -1090,8 +1087,8 @@ async fn api_export(State(st): State<Shared>, h: HeaderMap, Json(r): Json<CheckR
             return Ok(json!({"cancelled": true}));
         };
         let path = path.into_path().map_err(|e| e.to_string())?;
-        crate::sys::write_latin1_atomic(&path, &parse(&base).write(&r.people)).map_err(|e| format!("Couldn't save the file: {e}"))?;
-        Ok(json!({"ok": true, "message": format!("Saved as {}.", path.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default())}))
+        crate::sys::write_latin1_atomic(&path, &parse(&base).write(&r.people)).map_err(|e| crate::i18n::Msg::new("tools.people.couldntSaveTheFile", "Couldn't save the file: {{reason}}").arg("reason", &e).en())?;
+        Ok(json!({"ok": true, "message": crate::i18n::Msg::new("tools.people.saved", "Saved as {{file}}.").arg("file", &(path.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default())).en()}))
     })
     .await
 }
@@ -1111,7 +1108,7 @@ async fn api_import(State(st): State<Shared>, h: HeaderMap) -> Response {
         let text = read_text(&path)?.ok_or("Couldn't open that file.")?;
         let people = parse(&text).people;
         if people.archetypes.is_empty() {
-            return Err("That file has no kinds of people in it (an [archetypes] section). Is it a people.ini?".into());
+            return Err(crate::i18n::Msg::new("tools.people.thatFileHasNoKinds", "That file has no kinds of people in it (an [archetypes] section). Is it a people.ini?").en().into());
         }
         Ok(json!({"problems": check(&people), "people": people}))
     })
@@ -1219,7 +1216,7 @@ mod tests {
         assert!(edit_names(&text, &NameEdits { added: vec!["nacho2004".into()], ..Default::default() }).is_err());
         assert!(edit_names(&text, &NameEdits { added: vec!["a\"b".into()], ..Default::default() }).is_err());
         assert!(edit_names(&text, &NameEdits { renamed: vec![("Crackle".into(), "Ember".into())], ..Default::default() }).is_err());
-        assert_eq!(name_problem("x".repeat(32).as_str()), Some("is 32 characters or more"));
+        assert_eq!(name_problem("x".repeat(32).as_str()).map(|m| m.en()), Some(format!("The name {:?} is 32 characters or more.", "x".repeat(32))));
         assert_eq!(name_problem("thunder123"), None);
     }
 

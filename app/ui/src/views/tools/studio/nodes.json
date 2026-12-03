@@ -521,7 +521,7 @@
   },
   {
    "type": "comp.on_zone_stage",
-   "title": "Zone Stage",
+   "title": "Zone Stage Started",
    "category": "Components",
    "help": "A shrinking zone started a new stage.",
    "inputs": [],
@@ -2132,7 +2132,7 @@
    "type": "player.set_team",
    "title": "Set Team",
    "category": "Players",
-   "help": "Moves a player to a team (it shows from their next spawn).",
+   "help": "Moves a player to a team at once, without killing them; their player model changes at their next spawn.",
    "inputs": [
     {
      "id": "exec",
@@ -2446,7 +2446,7 @@
    "type": "comp.create",
    "title": "Create Component",
    "category": "Components",
-   "help": "Makes a component at an entity (wired into At, or the one with this name), with keys like radius=160 capture_secs=8. If the spot is blocked (Unreal's Spawn Collision Handling): Always spawn, ignore collisions (Unreal's Always Spawn: it may get stuck); Try a nearby spot, but always spawn (Adjust If Possible But Always Spawn); Try a nearby spot, don't spawn if still blocked (Adjust If Possible But Don't Spawn If Colliding); Don't spawn if blocked (Do Not Spawn); or Retry every N seconds up to M tries (0: until it's clear). Nearby means within Max distance; Moved says it was moved. Outputs: Then goes on right away; Spawned once it exists, Failed once it gives up (Retry can make these come later); Entity, Success, Moved and Failure Reason (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) let you try a fallback, like another spot. Where: At entity (its spot, moved by Local offset along its own forward, right and up; it faces the way the entity does if Face the way At entity faces is on, turned by Rotation offset) or At position. Rotation (pitch, yaw, roll) sets the facing outright (no Velocity or Scale: a component is a zone).",
+   "help": "Makes a component at an entity (wired into At entity, or the one with this name), with keys like radius=160 capture_secs=8. If the spot is blocked (Unreal's Spawn Collision Handling): Always spawn, ignore collisions (Unreal's Always Spawn: it may get stuck); Try a nearby spot, but always spawn (Adjust If Possible But Always Spawn); Try a nearby spot, don't spawn if still blocked (Adjust If Possible But Don't Spawn If Colliding); Don't spawn if blocked (Do Not Spawn); or Retry every N seconds up to M tries (0: until it's clear). Nearby means within Max distance; Moved says it was moved. Outputs: Then goes on right away; Spawned once it exists, Failed once it gives up (Retry can make these come later); Entity, Success, Moved and Failure Reason (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) let you try a fallback, like another spot. Where: At entity (its spot, moved by Local offset along its own forward, right and up; it faces the way the entity does if Face the way At entity faces is on, turned by Rotation offset) or At position. Rotation (pitch, yaw, roll) sets the facing outright (no Velocity or Scale: a component is a zone).",
    "inputs": [
     {
      "id": "exec",
@@ -3256,7 +3256,7 @@
    "type": "creature.spawn",
    "title": "Spawn Creature",
    "category": "Creatures",
-   "help": "Makes a creature of this type at an entity (wired into At, or the one with this name). Needs the Loner-Strike bot brain with creatures (the debugger says so if not). If the spot is blocked (Unreal's Spawn Collision Handling): Always spawn, ignore collisions (Unreal's Always Spawn: it may get stuck); Try a nearby spot, but always spawn (Adjust If Possible But Always Spawn); Try a nearby spot, don't spawn if still blocked (Adjust If Possible But Don't Spawn If Colliding); Don't spawn if blocked (Do Not Spawn); or Retry every N seconds up to M tries (0: until it's clear). Nearby means within Max distance; Moved says it was moved. Outputs: Then goes on right away; Spawned once it exists, Failed once it gives up (Retry can make these come later); Entity, Success, Moved and Failure Reason (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) let you try a fallback, like another spot. Where: At entity (its spot, moved by Local offset along its own forward, right and up; it faces the way the entity does if Face the way At entity faces is on, turned by Rotation offset) or At position. Rotation (pitch, yaw, roll) sets the facing outright; Velocity starts it moving (a still thing then falls and slides); Scale sizes models and sprites.",
+   "help": "Makes a creature of this type at an entity (wired into At entity, or the one with this name). Needs the Loner-Strike bot brain with creatures (the debugger says so if not). If the spot is blocked (Unreal's Spawn Collision Handling): Always spawn, ignore collisions (Unreal's Always Spawn: it may get stuck); Try a nearby spot, but always spawn (Adjust If Possible But Always Spawn); Try a nearby spot, don't spawn if still blocked (Adjust If Possible But Don't Spawn If Colliding); Don't spawn if blocked (Do Not Spawn); or Retry every N seconds up to M tries (0: until it's clear). Nearby means within Max distance; Moved says it was moved. Outputs: Then goes on right away; Spawned once it exists, Failed once it gives up (Retry can make these come later); Entity, Success, Moved and Failure Reason (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) let you try a fallback, like another spot. Where: At entity (its spot, moved by Local offset along its own forward, right and up; it faces the way the entity does if Face the way At entity faces is on, turned by Rotation offset) or At position. Rotation (pitch, yaw, roll) sets the facing outright; Velocity starts it moving (a still thing then falls and slides); Scale sizes models and sprites.",
    "inputs": [
     {
      "id": "exec",
@@ -3388,15 +3388,15 @@
       ],
       [
        "1",
-       "1"
+       "Tier 1"
       ],
       [
        "2",
-       "2"
+       "Tier 2"
       ],
       [
        "3",
-       "3"
+       "Tier 3"
       ]
      ]
     },
@@ -4357,7 +4357,7 @@
   },
   {
    "type": "player.set_gravity",
-   "title": "Set Gravity",
+   "title": "Set Player Gravity",
    "category": "Players",
    "help": "How strongly a player falls (1 is normal, 0.5 half).",
    "inputs": [
@@ -6588,7 +6588,7 @@
    "type": "npc.spawn",
    "title": "Spawn NPC",
    "category": "NPCs",
-   "help": "Makes an NPC at an entity (wired into At), a point, or the entity with this name. Its model is loaded with the map (models/...mdl). If the spot is blocked (Unreal's Spawn Collision Handling): Always spawn, ignore collisions (Unreal's Always Spawn: it may get stuck); Try a nearby spot, but always spawn (Adjust If Possible But Always Spawn); Try a nearby spot, don't spawn if still blocked (Adjust If Possible But Don't Spawn If Colliding); Don't spawn if blocked (Do Not Spawn); or Retry every N seconds up to M tries (0: until it's clear). Nearby means within Max distance; Moved says it was moved. Outputs: Then goes on right away; Spawned once it exists, Failed once it gives up (Retry can make these come later); Entity, Success, Moved and Failure Reason (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) let you try a fallback, like another spot. Where: At entity (its spot, moved by Local offset along its own forward, right and up; it faces the way the entity does if Face the way At entity faces is on, turned by Rotation offset) or At position. Rotation (pitch, yaw, roll) sets the facing outright; Velocity starts it moving (a still thing then falls and slides); Scale sizes models and sprites.",
+   "help": "Makes an NPC at an entity (wired into At entity), a point, or the entity with this name. Its model is loaded with the map (models/...mdl). If the spot is blocked (Unreal's Spawn Collision Handling): Always spawn, ignore collisions (Unreal's Always Spawn: it may get stuck); Try a nearby spot, but always spawn (Adjust If Possible But Always Spawn); Try a nearby spot, don't spawn if still blocked (Adjust If Possible But Don't Spawn If Colliding); Don't spawn if blocked (Do Not Spawn); or Retry every N seconds up to M tries (0: until it's clear). Nearby means within Max distance; Moved says it was moved. Outputs: Then goes on right away; Spawned once it exists, Failed once it gives up (Retry can make these come later); Entity, Success, Moved and Failure Reason (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) let you try a fallback, like another spot. Where: At entity (its spot, moved by Local offset along its own forward, right and up; it faces the way the entity does if Face the way At entity faces is on, turned by Rotation offset) or At position. Rotation (pitch, yaw, roll) sets the facing outright; Velocity starts it moving (a still thing then falls and slides); Scale sizes models and sprites.",
    "inputs": [
     {
      "id": "exec",
@@ -6806,7 +6806,7 @@
    "type": "npc.spawn_use",
    "title": "Spawn Interactable",
    "category": "NPCs",
-   "help": "Makes an interactable at an entity (wired into At), a point, or the entity with this name: a model players use (E), with a prompt when they look at it. Once: usable once a round. If the spot is blocked (Unreal's Spawn Collision Handling): Always spawn, ignore collisions (Unreal's Always Spawn: it may get stuck); Try a nearby spot, but always spawn (Adjust If Possible But Always Spawn); Try a nearby spot, don't spawn if still blocked (Adjust If Possible But Don't Spawn If Colliding); Don't spawn if blocked (Do Not Spawn); or Retry every N seconds up to M tries (0: until it's clear). Nearby means within Max distance; Moved says it was moved. Outputs: Then goes on right away; Spawned once it exists, Failed once it gives up (Retry can make these come later); Entity, Success, Moved and Failure Reason (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) let you try a fallback, like another spot. Where: At entity (its spot, moved by Local offset along its own forward, right and up; it faces the way the entity does if Face the way At entity faces is on, turned by Rotation offset) or At position. Rotation (pitch, yaw, roll) sets the facing outright; Velocity starts it moving (a still thing then falls and slides); Scale sizes models and sprites.",
+   "help": "Makes an interactable at an entity (wired into At entity), a point, or the entity with this name: a model players use (E), with a prompt when they look at it. Once: usable once a round. If the spot is blocked (Unreal's Spawn Collision Handling): Always spawn, ignore collisions (Unreal's Always Spawn: it may get stuck); Try a nearby spot, but always spawn (Adjust If Possible But Always Spawn); Try a nearby spot, don't spawn if still blocked (Adjust If Possible But Don't Spawn If Colliding); Don't spawn if blocked (Do Not Spawn); or Retry every N seconds up to M tries (0: until it's clear). Nearby means within Max distance; Moved says it was moved. Outputs: Then goes on right away; Spawned once it exists, Failed once it gives up (Retry can make these come later); Entity, Success, Moved and Failure Reason (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) let you try a fallback, like another spot. Where: At entity (its spot, moved by Local offset along its own forward, right and up; it faces the way the entity does if Face the way At entity faces is on, turned by Rotation offset) or At position. Rotation (pitch, yaw, roll) sets the facing outright; Velocity starts it moving (a still thing then falls and slides); Scale sizes models and sprites.",
    "inputs": [
     {
      "id": "exec",
@@ -7569,7 +7569,7 @@
    "type": "br.armor",
    "title": "Set Armor Levels",
    "category": "Battle Royale",
-   "help": "Sets a player's vest and helmet levels (1-3; 0 none; keep: as they are).",
+   "help": "Sets a player's vest and helmet levels (Level 1 to 3, None, or Keep: as they are).",
    "inputs": [
     {
      "id": "exec",
@@ -7607,15 +7607,15 @@
       ],
       [
        "1",
-       "1"
+       "Level 1"
       ],
       [
        "2",
-       "2"
+       "Level 2"
       ],
       [
        "3",
-       "3"
+       "Level 3"
       ]
      ]
     },
@@ -7635,15 +7635,15 @@
       ],
       [
        "1",
-       "1"
+       "Level 1"
       ],
       [
        "2",
-       "2"
+       "Level 2"
       ],
       [
        "3",
-       "3"
+       "Level 3"
       ]
      ]
     }
@@ -8898,7 +8898,7 @@
    "type": "game.run_command",
    "title": "Run Server Command",
    "category": "Advanced",
-   "help": "Runs a server console command, like sv_gravity 400 or mp_restartgame 1. Commands that touch passwords, files, plugins or quit the server are refused, and only one command at a time (no ; ). Community modes that use it show \"runs server commands\".",
+   "help": "Runs a server console command, like sv_gravity 400 or mp_restartgame 1. Commands that touch passwords, files, plugins or quit the server are refused, and only one command at a time (no ; ). Community modes that use it show \"Runs server commands\".",
    "inputs": [
     {
      "id": "exec",
@@ -9000,7 +9000,7 @@
    "type": "world.set_gravity",
    "title": "Set Gravity",
    "category": "World",
-   "help": "How strongly everyone falls (800 normal). (sv_gravity)",
+   "help": "Sets how strongly everyone falls (800 normal). (sv_gravity)",
    "inputs": [
     {
      "id": "exec",
@@ -9056,7 +9056,7 @@
    "type": "world.set_friction",
    "title": "Set Friction",
    "category": "World",
-   "help": "How quickly players stop sliding (4 normal). (sv_friction)",
+   "help": "Sets how quickly players stop sliding (4 normal). (sv_friction)",
    "inputs": [
     {
      "id": "exec",
@@ -9112,7 +9112,7 @@
    "type": "world.set_max_speed",
    "title": "Set Max Speed",
    "category": "World",
-   "help": "The fastest anyone can run (320 normal). (sv_maxspeed)",
+   "help": "Sets the fastest anyone can run (320 normal). (sv_maxspeed)",
    "inputs": [
     {
      "id": "exec",
@@ -9168,7 +9168,7 @@
    "type": "world.set_round_time",
    "title": "Set Round Time",
    "category": "World",
-   "help": "Minutes a round lasts. (mp_roundtime)",
+   "help": "Sets how many minutes a round lasts. (mp_roundtime)",
    "inputs": [
     {
      "id": "exec",
@@ -9224,7 +9224,7 @@
    "type": "world.set_freeze_time",
    "title": "Set Freeze Time",
    "category": "World",
-   "help": "Seconds frozen at a round's start. (mp_freezetime)",
+   "help": "Sets how many seconds everyone is frozen at a round's start. (mp_freezetime)",
    "inputs": [
     {
      "id": "exec",
@@ -9280,7 +9280,7 @@
    "type": "world.set_buy_time",
    "title": "Set Buy Time",
    "category": "World",
-   "help": "Minutes players can buy after the round starts. (mp_buytime)",
+   "help": "Sets how many minutes players can buy after the round starts. (mp_buytime)",
    "inputs": [
     {
      "id": "exec",
@@ -9336,7 +9336,7 @@
    "type": "world.set_friendly_fire",
    "title": "Set Friendly Fire",
    "category": "World",
-   "help": "Can teammates hurt each other? (mp_friendlyfire)",
+   "help": "Lets teammates hurt each other (on) or not (off). (mp_friendlyfire)",
    "inputs": [
     {
      "id": "exec",
@@ -9390,7 +9390,7 @@
    "type": "world.set_team_balance",
    "title": "Set Team Balance",
    "category": "World",
-   "help": "Does the game move players to even the teams? (mp_autoteambalance)",
+   "help": "Lets the game move players to even the teams (on) or not (off). (mp_autoteambalance)",
    "inputs": [
     {
      "id": "exec",
@@ -9444,7 +9444,7 @@
    "type": "world.set_team_limit",
    "title": "Set Team Limit",
    "category": "World",
-   "help": "How many more players one team may have (0: no limit). (mp_limitteams)",
+   "help": "Sets how many more players one team may have (0: no limit). (mp_limitteams)",
    "inputs": [
     {
      "id": "exec",
@@ -9500,7 +9500,7 @@
    "type": "world.set_start_money",
    "title": "Set Start Money",
    "category": "World",
-   "help": "Money at the start. (mp_startmoney)",
+   "help": "Sets the money players start with. (mp_startmoney)",
    "inputs": [
     {
      "id": "exec",
@@ -9556,7 +9556,7 @@
    "type": "world.set_c4_timer",
    "title": "Set C4 Timer",
    "category": "World",
-   "help": "Seconds until a planted bomb explodes. (mp_c4timer)",
+   "help": "Sets how many seconds a planted bomb takes to explode. (mp_c4timer)",
    "inputs": [
     {
      "id": "exec",
@@ -9612,7 +9612,7 @@
    "type": "world.set_fall_damage",
    "title": "Set Fall Damage",
    "category": "World",
-   "help": "Falls hurt (realistic) or not. (mp_falldamage)",
+   "help": "Makes falls hurt (on, realistic) or not (off). (mp_falldamage)",
    "inputs": [
     {
      "id": "exec",
@@ -9666,7 +9666,7 @@
    "type": "world.set_footsteps",
    "title": "Set Footsteps",
    "category": "World",
-   "help": "Can footsteps be heard? (mp_footsteps)",
+   "help": "Makes footsteps heard (on) or silent (off). (mp_footsteps)",
    "inputs": [
     {
      "id": "exec",
@@ -9720,7 +9720,7 @@
    "type": "world.set_alltalk",
    "title": "Set All Talk",
    "category": "World",
-   "help": "Can everyone hear everyone's voice? (sv_alltalk)",
+   "help": "Lets everyone hear everyone's voice (on), or only their own team (off). (sv_alltalk)",
    "inputs": [
     {
      "id": "exec",
@@ -9774,7 +9774,7 @@
    "type": "world.set_time_limit",
    "title": "Set Time Limit",
    "category": "World",
-   "help": "Minutes before the map changes (0: none). (mp_timelimit)",
+   "help": "Sets how many minutes before the map changes (0: none). (mp_timelimit)",
    "inputs": [
     {
      "id": "exec",
@@ -9830,7 +9830,7 @@
    "type": "world.set_win_limit",
    "title": "Set Win Limit",
    "category": "World",
-   "help": "Rounds won before the map changes (0: none). (mp_winlimit)",
+   "help": "Sets how many rounds a team wins before the map changes (0: none). (mp_winlimit)",
    "inputs": [
     {
      "id": "exec",
@@ -9886,7 +9886,7 @@
    "type": "world.set_frag_limit",
    "title": "Set Frag Limit",
    "category": "World",
-   "help": "Kills before the map changes (0: none). (mp_fraglimit)",
+   "help": "Sets how many kills before the map changes (0: none). (mp_fraglimit)",
    "inputs": [
     {
      "id": "exec",
@@ -10336,7 +10336,7 @@
    "type": "player.is_supporter",
    "title": "Is Supporter",
    "category": "Players",
-   "help": "Has the player the Loner-Strike supporter role (from the Loner-Strike Discord, kept in sync by the app: access flag s)? Not the same as Is VIP (a reserved slot on this server). Bots: no.",
+   "help": "Does the player have the Loner-Strike supporter role (from the Loner-Strike Discord, kept in sync by the app: access flag s)? Not the same as Is VIP (a reserved slot on this server). Bots: no.",
    "inputs": [
     {
      "id": "player",
@@ -10423,7 +10423,7 @@
    "type": "player.gravity",
    "title": "Gravity Of",
    "category": "Players",
-   "help": "A player's own gravity (1 normal; Set Gravity changes it).",
+   "help": "A player's own gravity (1 normal; Set Player Gravity changes it).",
    "inputs": [
     {
      "id": "player",
@@ -11456,7 +11456,7 @@
    "type": "player.kick",
    "title": "Kick",
    "category": "Players",
-   "help": "Kicks a player from the server with a reason. Asks first when an agent does it; community modes that use it show \"kicks players\". (Bans stay with the app's admins: use Notify Admins.)",
+   "help": "Kicks a player from the server with a reason. Asks first when an agent does it; community modes that use it show \"Can kick players\". (Bans stay with the app's admins: use Notify Admins.)",
    "inputs": [
     {
      "id": "exec",
@@ -11735,7 +11735,7 @@
    "type": "ent.spawn_prop",
    "title": "Spawn Prop",
    "category": "Entities",
-   "help": "A model (models/...mdl, loaded with the map) at an entity's place; solid or not. If the spot is blocked (Unreal's Spawn Collision Handling): Always spawn, ignore collisions (Unreal's Always Spawn: it may get stuck); Try a nearby spot, but always spawn (Adjust If Possible But Always Spawn); Try a nearby spot, don't spawn if still blocked (Adjust If Possible But Don't Spawn If Colliding); Don't spawn if blocked (Do Not Spawn); or Retry every N seconds up to M tries (0: until it's clear). Nearby means within Max distance; Moved says it was moved. Outputs: Then goes on right away; Spawned once it exists, Failed once it gives up (Retry can make these come later); Entity, Success, Moved and Failure Reason (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) let you try a fallback, like another spot. Where: At entity (its spot, moved by Local offset along its own forward, right and up; it faces the way the entity does if Face the way At entity faces is on, turned by Rotation offset) or At position. Rotation (pitch, yaw, roll) sets the facing outright; Velocity starts it moving (a still thing then falls and slides); Scale sizes models and sprites. Collision: None (walk through), Box, players only, or Box, players and bullets: a box the model's own size. At run time both boxes stop bullets too (the engine has no players-only solid for an entity; in the map editor, players only is an invisible CLIP brush).",
+   "help": "A model (models/...mdl, loaded with the map) at an entity's place; solid or not. If the spot is blocked (Unreal's Spawn Collision Handling): Always spawn, ignore collisions (Unreal's Always Spawn: it may get stuck); Try a nearby spot, but always spawn (Adjust If Possible But Always Spawn); Try a nearby spot, don't spawn if still blocked (Adjust If Possible But Don't Spawn If Colliding); Don't spawn if blocked (Do Not Spawn); or Retry every N seconds up to M tries (0: until it's clear). Nearby means within Max distance; Moved says it was moved. Outputs: Then goes on right away; Spawned once it exists, Failed once it gives up (Retry can make these come later); Entity, Success, Moved and Failure Reason (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) let you try a fallback, like another spot. Where: At entity (its spot, moved by Local offset along its own forward, right and up; it faces the way the entity does if Face the way At entity faces is on, turned by Rotation offset) or At position. Rotation (pitch, yaw, roll) sets the facing outright; Velocity starts it moving (a still thing then falls and slides); Scale sizes models and sprites. Collision: As Solid says (a 32-unit box), None (walk through), Box, players only, or Box, players and bullets: a box the model's own size. At run time both boxes stop bullets too (the engine has no players-only solid for an entity; in the map editor, players only is an invisible CLIP brush).",
    "inputs": [
     {
      "id": "exec",
@@ -12192,7 +12192,7 @@
   },
   {
    "type": "fx.sound_at",
-   "title": "Play Sound At",
+   "title": "Play Sound at Position (Old)",
    "category": "Effects",
    "help": "A sound (sound/...wav, loaded with the map) heard around a position. Superseded by Play Sound at Location (volume, pitch, falloff); this one still works.",
    "inputs": [
@@ -13167,7 +13167,7 @@
    "type": "fun.bury",
    "title": "Bury",
    "category": "Players",
-   "help": "Sinks a living player into the floor up to the chest; they can't walk, but can look round and shoot. Unbury gets them out (also death and a new round).",
+   "help": "Sinks a living player into the floor up to the chest; they can't walk, but can look around and shoot. Unbury gets them out (also death and a new round).",
    "inputs": [
     {
      "id": "exec",
@@ -14033,7 +14033,7 @@
    "type": "event.player_said",
    "title": "Player Said",
    "category": "Events",
-   "help": "Runs when a player chats (anything; Team Only for team chat).",
+   "help": "Runs when a player chats (anything; Team only is yes for team chat).",
    "inputs": [],
    "outputs": [
     {
@@ -14893,7 +14893,7 @@
     },
     {
      "id": "kind",
-     "label": "What",
+     "label": "Kind",
      "kind": "choice",
      "default": "perk",
      "choices": [
@@ -15410,7 +15410,7 @@
    "type": "comp.zone_stage",
    "title": "Zone Stage",
    "category": "Components",
-   "help": "The Shrinking zone's stage (the zone or its shrinker); 0 before the first.",
+   "help": "The shrinking zone's stage (the zone or its shrinker); 0 before the first.",
    "inputs": [
     {
      "id": "zone",
@@ -17085,7 +17085,7 @@
   },
   {
    "type": "flow.if_valid",
-   "title": "Is Valid?",
+   "title": "If Valid",
    "category": "Conditions",
    "help": "Goes to Is Valid when the entity is there, else Is Not Valid. Any entity handle works: a player or bot, a prop, creature, NPC, interactable, component, spawned entity or weapon (a spawn node's Entity), a map entity. A removed one isn't valid.",
    "inputs": [
@@ -17267,7 +17267,7 @@
    "type": "event.custom",
    "title": "Custom Event",
    "category": "Events",
-   "help": "Runs when something calls this Custom Event (Call Custom Event, Set Timer by Event, or the map: an ls_event entity, or an info_target named lsev_<its map name>, when triggered). Its inputs are its own (My mode, Custom events).",
+   "help": "Runs when something calls this Custom Event (Call Custom Event, Set Timer by Event, or the map: an ls_event entity, or an info_target named lsev_ followed by its map name, when triggered). Its inputs are its own (My mode, Custom events).",
    "inputs": [],
    "outputs": [
     {
@@ -17503,7 +17503,7 @@
    "type": "creature.go_to",
    "title": "Creature Go To",
    "category": "Creatures",
-   "help": "Sends a creature to a place: an entity wired in (a player, a marker's entity), a point, or the entity with this name. Guard there: it stays and fights there. Then resume: it goes back to hunting once there.",
+   "help": "Sends a creature to a place: an entity wired in (a player, a marker's entity), a point, or the entity with this name. Then: Guard there (it stays and fights there) or Resume hunting (it goes back to hunting once there).",
    "inputs": [
     {
      "id": "exec",
@@ -18270,7 +18270,7 @@
    "type": "timer.clear",
    "title": "Clear Timer",
    "category": "Timers",
-   "help": "Stops a timer (a Delay, Repeat, Countdown or Set Timer's handle).",
+   "help": "Stops a timer: the Timer from a Delay, Repeat, Countdown, Set Timer by Function or Set Timer by Event.",
    "inputs": [
     {
      "id": "exec",
@@ -21070,7 +21070,7 @@
    "type": "eng.hide_hud",
    "title": "Hide HUD Parts",
    "category": "HUD & View",
-   "help": "Hides parts of a player's HUD (or everyone's): the crosshair, money, the round timer, the radar with health and armor (one switch in the game), the weapon and ammo panel, the flashlight icon. Nothing ticked shows it all again. It stays through the game redrawing the HUD; Back to normal on death/respawn ends it there.",
+   "help": "Hides parts of a player's HUD (or everyone's): the crosshair, money, the round timer, the radar with health and armor (one switch in the game), the weapon and ammo panel, the flashlight icon. Nothing checked shows it all again. It stays through the game redrawing the HUD; Back to normal on death/respawn ends it there.",
    "inputs": [
     {
      "id": "exec",
@@ -21561,7 +21561,7 @@
    "type": "eng.score_color",
    "title": "Scoreboard Team Color",
    "category": "HUD & View",
-   "help": "Shows a player as a Terrorist, Counter-Terrorist or spectator in everyone's game (name color, scoreboard section) without moving them: their real team, spawns and rules stay. Real team undoes it. Side effects: the radar and name tags follow what's shown, and the player's own buy menu and team HUD do too.",
+   "help": "Shows a player as a Terrorist, Counter-Terrorist or spectator in everyone's game (name color, scoreboard section) without moving them: their real team, spawns and rules stay. Show as Real team puts it back. Side effects: the radar and name tags follow what's shown, and the player's own buy menu and team HUD do too.",
    "inputs": [
     {
      "id": "exec",
@@ -23094,7 +23094,7 @@
    "type": "col.takes_damage",
    "title": "Entity Takes Damage",
    "category": "Collision",
-   "help": "Whether a prop or an NPC can be hurt (on) or not (off). Not for players (Set God Mode is theirs).",
+   "help": "Whether a prop or an NPC can be hurt (on) or not (off). Not for players (God Mode is theirs).",
    "inputs": [
     {
      "id": "exec",
@@ -23691,7 +23691,7 @@
    "type": "col.on_landed",
    "title": "Player Landed",
    "category": "Events",
-   "help": "Runs when a player lands after a fall: how fast they were falling (units a second; over 580 hurts) and the fall damage the game gives for it (0 if Fall Damage Off). Small hops don't count.",
+   "help": "Runs when a player lands after a fall: how fast they were falling (units a second; over 580 hurts) and the fall damage the game gives for it (0 with No Fall Damage, or when fall damage is off). Small hops don't count.",
    "inputs": [],
    "outputs": [
     {
@@ -25021,7 +25021,7 @@
    "type": "game.remove_objectives",
    "title": "Remove Map Objectives",
    "category": "Game",
-   "help": "Takes the map's objectives away (tick which): buy zones, bomb sites, hostages, hostage rescue zones, VIP safety zones, escape zones. The game notices at the next round (the bomb isn't given, no hostages to save); removed buy zones don't fall back to buying at spawn. Best at Map Started.",
+   "help": "Takes the map's objectives away (check which): buy zones, bomb sites, hostages, hostage rescue zones, VIP safety zones, escape zones. The game notices at the next round (the bomb isn't given, no hostages to save); removed buy zones don't fall back to buying at spawn. Best at Map Started.",
    "inputs": [
     {
      "id": "exec",
@@ -27136,7 +27136,7 @@
   },
   {
    "type": "fx.decal",
-   "title": "Decal",
+   "title": "Place Decal",
    "category": "Effects",
    "help": "Puts a decal (a scorch, blood, a bullet hole...) on the surface nearest a position: it looks six ways from the point within Reach and paints the closest wall, floor or ceiling, or a door it hits. The game's own decals; they fade like any decal.",
    "inputs": [
@@ -27507,7 +27507,7 @@
    "type": "snd.play_2d",
    "title": "Play Sound 2D",
    "category": "Effects",
-   "help": "A sound heard as is, not from a place: by one player, a team or everyone. Any sound: the game's own or yours. Volume 0 to 1, pitch 50 to 255 (100 normal). Map sounds are best mono: a stereo .wav is heard in the middle of your head, not from where it plays. Your own sounds (sound/custom/...wav) are loaded with the map and go with the mode when you publish it.",
+   "help": "A sound heard as is, not from a place: by one player, a team or everyone. Any sound: the game's own or yours. Volume 0 to 1, pitch 50 to 255 (100 normal). Use mono .wav files: a stereo one is heard inside the player's head, not from where it plays. Your own sounds (sound/custom/...wav) are loaded with the map and go with the mode when you publish it.",
    "inputs": [
     {
      "id": "exec",
@@ -27601,7 +27601,7 @@
    "type": "snd.play_at",
    "title": "Play Sound at Location",
    "category": "Effects",
-   "help": "A sound from a place (a position, or where an entity is now), heard louder close by. Heard is how far it carries. Volume 0 to 1, pitch 50 to 255 (100 normal). Map sounds are best mono: a stereo .wav is heard in the middle of your head, not from where it plays. Your own sounds (sound/custom/...wav) are loaded with the map and go with the mode when you publish it.",
+   "help": "A sound from a place (a position, or where an entity is now), heard louder close by. Heard is how far it carries. Volume 0 to 1, pitch 50 to 255 (100 normal). Use mono .wav files: a stereo one is heard inside the player's head, not from where it plays. Your own sounds (sound/custom/...wav) are loaded with the map and go with the mode when you publish it.",
    "inputs": [
     {
      "id": "exec",
@@ -27701,7 +27701,7 @@
    "type": "snd.play_on",
    "title": "Play Sound on Entity",
    "category": "Effects",
-   "help": "A sound that comes from an entity or a player and moves with it, on a channel (a new sound on the same channel replaces the last one). Volume 0 to 1, pitch 50 to 255 (100 normal). Map sounds are best mono: a stereo .wav is heard in the middle of your head, not from where it plays. Your own sounds (sound/custom/...wav) are loaded with the map and go with the mode when you publish it.",
+   "help": "A sound that comes from an entity or a player and moves with it, on a channel (a new sound on the same channel replaces the last one). Volume 0 to 1, pitch 50 to 255 (100 normal). Use mono .wav files: a stereo one is heard inside the player's head, not from where it plays. Your own sounds (sound/custom/...wav) are loaded with the map and go with the mode when you publish it.",
    "inputs": [
     {
      "id": "exec",
@@ -27831,7 +27831,7 @@
    "type": "snd.loop",
    "title": "Loop Sound",
    "category": "Effects",
-   "help": "A sound that keeps playing at a spot, or riding on an entity, until Stop Sound gets its Handle (or the round ends with the entity). A .wav with loop points loops by itself; for one without, set Play again every (seconds). How many play at once is a mode setting (Limits: Loop sounds at once, 16 to start). Map sounds are best mono: a stereo .wav is heard in the middle of your head, not from where it plays. Your own sounds (sound/custom/...wav) are loaded with the map and go with the mode when you publish it.",
+   "help": "A sound that keeps playing at a spot, or riding on an entity, until Stop Sound gets its Handle (or the round ends with the entity). A .wav with loop points loops by itself; for one without, set Play again every (seconds). How many play at once is a mode setting (Limits: Loop sounds at once, 16 to start). Use mono .wav files: a stereo one is heard inside the player's head, not from where it plays. Your own sounds (sound/custom/...wav) are loaded with the map and go with the mode when you publish it.",
    "inputs": [
     {
      "id": "exec",
@@ -28047,7 +28047,7 @@
    "type": "ent.spawn_entity",
    "title": "Spawn Entity",
    "category": "Entities",
-   "help": "Makes one of the game's entities with your keys (key=value pairs as in a map, | between them: model=sprites/glow01.spr|rendercolor=255 0 0|targetname=door_fx). Only classes that are safe to make while the game runs are listed: effects, sounds, markers, relays, pickups. Never players, worldspawn, game_* server controls or anything that runs commands. Files its keys name are loaded with the map; if one isn't on the server it's skipped, never a crash. Where: At entity (its spot, moved by Local offset along its own forward, right and up; it faces the way the entity does if Face the way At entity faces is on, turned by Rotation offset) or At position. Rotation (pitch, yaw, roll) sets the facing outright; Velocity starts it moving (a still thing then falls and slides); Scale sizes models and sprites. If the spot is blocked (Unreal's Spawn Collision Handling): Always spawn, ignore collisions (Unreal's Always Spawn: it may get stuck); Try a nearby spot, but always spawn (Adjust If Possible But Always Spawn); Try a nearby spot, don't spawn if still blocked (Adjust If Possible But Don't Spawn If Colliding); Don't spawn if blocked (Do Not Spawn); or Retry every N seconds up to M tries (0: until it's clear). Nearby means within Max distance; Moved says it was moved. Outputs: Then goes on right away; Spawned once it exists, Failed once it gives up (Retry can make these come later); Entity, Success, Moved and Failure Reason (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) let you try a fallback, like another spot. Collision (a model class: cycler_sprite, cycler): None (walk through), Box, players only, or Box, players and bullets: a box the model's own size. At run time both boxes stop bullets too (the engine has no players-only solid for an entity; in the map editor, players only is an invisible CLIP brush).",
+   "help": "Makes one of the game's entities with your keys (key=value pairs as in a map, | between them: model=sprites/glow01.spr|rendercolor=255 0 0|targetname=door_fx). Only classes that are safe to make while the game runs are listed: effects, sounds, markers, relays, pickups. Never players, worldspawn, game_* server controls or anything that runs commands. Files its keys name are loaded with the map; if one isn't on the server it's skipped, never a crash. Where: At entity (its spot, moved by Local offset along its own forward, right and up; it faces the way the entity does if Face the way At entity faces is on, turned by Rotation offset) or At position. Rotation (pitch, yaw, roll) sets the facing outright; Velocity starts it moving (a still thing then falls and slides); Scale sizes models and sprites. If the spot is blocked (Unreal's Spawn Collision Handling): Always spawn, ignore collisions (Unreal's Always Spawn: it may get stuck); Try a nearby spot, but always spawn (Adjust If Possible But Always Spawn); Try a nearby spot, don't spawn if still blocked (Adjust If Possible But Don't Spawn If Colliding); Don't spawn if blocked (Do Not Spawn); or Retry every N seconds up to M tries (0: until it's clear). Nearby means within Max distance; Moved says it was moved. Outputs: Then goes on right away; Spawned once it exists, Failed once it gives up (Retry can make these come later); Entity, Success, Moved and Failure Reason (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) let you try a fallback, like another spot. Collision (a model class: cycler_sprite, cycler): As the class makes it, None (walk through), Box, players only, or Box, players and bullets: a box the model's own size. At run time both boxes stop bullets too (the engine has no players-only solid for an entity; in the map editor, players only is an invisible CLIP brush).",
    "inputs": [
     {
      "id": "exec",

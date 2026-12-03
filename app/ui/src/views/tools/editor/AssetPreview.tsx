@@ -5,6 +5,7 @@
 import { lazy, Suspense, useEffect, useState } from "react";
 import { toggleSound, useSound } from "./soundPlayer";
 import "./p4.css";
+import { tr } from "../../../i18n";
 
 const ModelPreview = lazy(() => import("./ModelPreview"));
 
@@ -25,8 +26,8 @@ export function SoundButton({ path, label }: { path: string; label?: string }) {
       <button
         type="button"
         className="btn small icon p5-sound-btn"
-        title={state === "missing" ? "That sound isn't in the game's folders" : state === "playing" ? `Pause ${name}` : `Play ${name}`}
-        aria-label={state === "playing" ? `Pause ${name}` : `Play ${name}`}
+        title={state === "missing" ? tr("editor:assetPreview.thatSoundIsnt") : state === "playing" ? tr("editor:assetPreview.pause", { name }) : tr("editor:assetPreview.play", { name })}
+        aria-label={state === "playing" ? tr("editor:assetPreview.pause", { name }) : tr("editor:assetPreview.play", { name })}
         aria-pressed={state === "playing"}
         data-state={state}
         onClick={(e) => {
@@ -36,7 +37,7 @@ export function SoundButton({ path, label }: { path: string; label?: string }) {
       >
         {state === "playing" ? "❚❚" : state === "loading" ? <span className="spinner" aria-hidden="true" /> : "▶"}
       </button>
-      {state === "missing" && <span className="small-note muted">not found</span>}
+      {state === "missing" && <span className="small-note muted">{tr("editor:assetPreview.notFound")}</span>}
     </span>
   );
 }
@@ -50,12 +51,12 @@ export function AssetPreview({ value, fgdType }: { value: string; fgdType?: stri
   if (kind !== "model") return null;
   return (
     <>
-      <button type="button" className="btn small" aria-pressed={open} title={`Look at ${value}`} onClick={() => setOpen((o) => !o)}>
-        Look
+      <button type="button" className="btn small" aria-pressed={open} title={tr("editor:assetPreview.model", { model: value })} onClick={() => setOpen((o) => !o)}>
+        {tr("editor:assetPreview.look")}
       </button>
       {open && (
         <div className="p4-model">
-          <Suspense fallback={<span className="muted">Opening the model…</span>}>
+          <Suspense fallback={<span className="muted">{tr("editor:assetPreview.openingTheModel")}</span>}>
             <ModelPreview path={value.trim()} />
           </Suspense>
         </div>

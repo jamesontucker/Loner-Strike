@@ -88,14 +88,14 @@ NOTES = {
     "flow.for_each_entity": {"cost": "Searches the whole map each time it runs. Fine at a round's start; in a fast Repeat it can slow the server.",
         "pins": {"break": "Stops the loop after the current entity (Then still runs).", "name": "The kind (classname) or name to look for, by the Which setting. Not wired: the Kind or name setting.", "only": "Go through these entities instead of searching (from Find Entities, Entities In Radius...). Removed ones are skipped.", "index": "How many entities came before this one (0 for the first)."},
         "related": ["flow.for_each_array", "flow.pick_entity", "ent.find_all"]},
-    "flow.pick_player": {"pins": {"who": "Which players, as the built-in Who enum (wire a variable or a Select). Not wired: the Who setting.", "team": "Only this team's players. Wired, it decides instead of Who.", "only": "Pick from these players instead of searching (players who left are skipped)."}},
-    "flow.pick_entity": {"pins": {"name": "The kind (classname) or name to look for, by the Which setting. Not wired: the Kind or name setting.", "only": "Pick from these entities instead of searching."}},
+    "flow.pick_player": {"pins": {"then": "Runs with the player it picked.", "who": "Which players, as the built-in Who enum (wire a variable or a Select). Not wired: the Who setting.", "team": "Only this team's players. Wired, it decides instead of Who.", "only": "Pick from these players instead of searching (players who left are skipped)."}},
+    "flow.pick_entity": {"pins": {"then": "Runs with the entity it picked.", "name": "The kind (classname) or name to look for, by the Which setting. Not wired: the Kind or name setting.", "only": "Pick from these entities instead of searching."}},
     "flow.sequence": {"more": "Up to 32 outputs: press + Add pin on the node (or set Outputs in Details); the minus by it takes the last one off when nothing is wired to it."},
     "flow.multi_gate": {"more": "Up to 32 outputs: press + Add pin on the node (or set Outputs in Details); the minus by it takes the last one off when nothing is wired to it."},
-    "flow.for_loop": {"cost": "Each step runs everything wired to Body. Thousands of steps in one go can stall the server for a moment."},
+    "flow.for_loop": {"cost": "Each step runs everything wired to Loop Body. Thousands of steps in one go can stall the server for a moment."},
     "flow.while": {"more": "Repeats Body while the condition is true. Limit stops it after that many times, so a condition that never turns false can't freeze the server.", "risk": "A loop that never ends is stopped by Limit; the Problems panel says when that happened."},
     "timer.delay": {"more": "Waits, then goes on. Other things keep running while it waits. Running it again before it's done starts another wait."},
-    "timer.repeat": {"more": "Runs Tick every so many seconds, Times times (0: until the round ends or you stop it). Then runs right away.", "cost": "A short interval with a lot after Tick is the most common way a mode gets heavy. Half a second or more is usually plenty."},
+    "timer.repeat": {"more": "Runs Each every so many seconds, Times times (0: until the round ends or you stop it). Then runs right away.", "cost": "A short interval with a lot after Each is the most common way a mode gets heavy. Half a second or more is usually plenty."},
     "timer.retrigger": {"more": "Like Delay, but running it again starts the wait over, so Then runs once things go quiet."},
     "timer.countdown": {"more": "Shows a countdown in the HUD each second, then runs Done."},
     "ent.find_all": {"cost": "Searches the whole map. Find once (at a round's start) and keep the list in a variable instead of finding again and again."},
@@ -103,30 +103,29 @@ NOTES = {
     "ent.remove": {"risk": "Removing map entities the game needs (spawns, bomb sites, buy zones) can break a round."},
     "fx.explosion": {"pins": {"dmg": "How much it hurts players near it (0: only the look and sound)."}, "risk": "With damage, it can kill players, and those count as deaths by the world."},
     "fx.lights": {"more": "Changes the light of the whole map for everyone, until set back to Normal or the map changes."},
-    "game.run_command": {"risk": "Only gameplay settings and a short list of safe commands are allowed; anything else is refused and the node's OK is No. A community mode that has this shows \"runs server commands\".", "related": ["game.set_cvar", "game.amx_command"]},
-    "game.amx_command": {"risk": "Only slap, slay, kick, say commands, map changes to real maps and allowed settings are let through. A community mode with this shows \"runs AMX commands\"."},
-    "amx.call": {"risk": "Calls into another plugin. If that plugin or function isn't there, OK is No and nothing happens. A community mode with this shows \"calls other plugins\"."},
-    "player.kick": {"risk": "Takes the player off the server. A community mode with this shows \"kicks players\", so use it only when the mode needs it."},
+    "game.run_command": {"risk": "Only gameplay settings and a short list of safe commands are allowed; anything else is refused and Ran is No. A community mode that has this shows \"Runs server commands\".", "related": ["game.set_cvar", "game.amx_command"]},
+    "game.amx_command": {"risk": "Only slap, slay, kick, say commands, map changes to real maps and allowed settings are let through. A community mode with this shows \"Runs AMX Mod X commands\"."},
+    "amx.call": {"risk": "Calls into another plugin. If that plugin or function isn't there, Called is No and nothing happens. A community mode with this shows \"calls other plugins\"."},
+    "player.kick": {"risk": "Takes the player off the server. A community mode with this shows \"Can kick players\", so use it only when the mode needs it."},
     "game.change_map": {"risk": "Ends the game on this map for everyone. Only maps the server has are allowed."},
     "game.restart_round": {"risk": "Restarts the round for everyone, like sv_restartround."},
     "player.respawn": {"more": "Brings a dead player back at a spawn point. Nothing happens if they're alive or a spectator."},
     "player.kill": {"more": "Kills the player as a suicide (Player Killed sees Suicide)."},
     "player.set_speed": {"more": "The game sets speed again when a player switches weapons, so set it after Switch To Weapon, or on a Repeat, to keep it."},
-    "player.set_team": {"more": "Moves the player to the other team at once, without killing them."},
-    "player.strip": {"more": "Takes every weapon away; keeps the knife unless you turn Knife off."},
+    "player.strip": {"more": "Takes every weapon away; keeps the knife when Keep the knife is on."},
     "player.give_weapon": {"more": "Gives the weapon with reserve ammo. A player who already has one in that slot gets it as well; Strip first for a clean loadout."},
     "game.set_cvar": {"more": "A setting changed for the rest of the map. For settings the mode always wants, add them under This mode's Game settings instead (set every map).", "risk": "A few settings are set again by the game's own game.cfg after the mode's, so they don't stick: the bomb for the Terrorists (mp_give_player_c4) is one. Take the bomb with Remove Weapon (c4) at Round Started instead."},
     "player.take_weapon": {"more": "Takes one weapon away; the C4 choice takes the bomb (a mode without bomb sites should, at Round Started: the bomb can't be turned off with a setting)."},
     "table.get_row": {"more": "Data tables (My mode > Data tables) are grids of values you type or paste from a spreadsheet: a gun list, prices, waves. Get Row finds the row whose key column has this value and gives every cell of it as a pin.", "pins": {"key": "The value to look for in the key column.", "found": "Yes when a row has that key.", "row": "The row's number (from 0), or -1 when none has the key."}, "related": ["table.get_cell", "table.for_each", "table.find"]},
     "table.get_cell": {"more": "Reads one cell. Rows count from 0, so the first row is 0; a row past the end gives 0, No or empty text.", "related": ["table.get_row", "table.count"]},
     "table.for_each": {"more": "Runs Each for every row in order, with that row's cells as pins (and Row, its number). Then runs once after the last.", "cost": "A table has at most 256 rows, and reading one costs almost nothing: the plugin holds tables as fixed lists."},
-    "table.find": {"more": "Every row (as row numbers, in order) where the column you pick has this value. Read their cells with Get Cell, or loop over them with For Each.", "related": ["table.get_cell", "flow.for_each_array"]},
+    "table.find": {"pins": {"out": "The matching row numbers, as a list (in row order)."}, "more": "Every row (as row numbers, in order) where the column you pick has this value. Read their cells with Get Cell, or loop over them with For Each.", "related": ["table.get_cell", "flow.for_each_array"]},
     "timeline.play": {"more": "Each key says how the track goes to the next: Linear, Constant (a step), Ease In, Ease Out, Ease In-Out, or Custom, where you drag the key's tangent handles to shape the curve (Alt drags one side; Auto tangents puts them back). The plugin works the curves out with a few multiplications a tick, no tables.", "cost": "A Timeline in a Function with a Player input runs once per player: up to 32 copies, each ticking 20 times a second at the default Tick."},
     "player.to_spectators": {"more": "Moves the player to the spectators. They choose a team again to come back."},
     "var.set": {"more": "Sets a variable. A per-player variable needs a Player wired in, a per-team one a Team."},
     "msg.hud": {"more": "Shows a line of text on the player's screen (everyone's when no player is wired in) for a few seconds. Each of the four slots holds one line, so a new message in the same slot replaces the old one."},
     "msg.broadcast": {"more": "Shows a big message in the middle of the screen."},
-    "debug.print": {"more": "Writes a line to the server console (and the chat, unless Chat is off). Handy while you build: Test run's log shows these lines."},
+    "debug.print": {"more": "Writes a line to the server console (and the chat, when Also in chat is on). Handy while you build: Test run's log shows these lines."},
     "comp.create": {"risk": "Each component is an entity; remove the ones you're done with."},
 }
 
@@ -254,7 +253,8 @@ def caption(d, ex):
 def setting_help(p, pinned):
     k = p["kind"]
     if k == "choice":
-        s = "Pick one: " + ", ".join(c[1] for c in p.get("choices", [])[:12]) + ("…" if len(p.get("choices", [])) > 12 else "") + "."
+        ch = p.get("choices", [])
+        s = "Pick one: " + ", ".join(c[1] for c in ch[:12]) + (f", and {len(ch) - 12} more." if len(ch) > 12 else ".")
     elif k == "number":
         lo, hi = p.get("min"), p.get("max")
         s = f"A number{f' from {lo:g} to {hi:g}' if lo is not None and hi is not None else ''}."
@@ -302,7 +302,7 @@ NOTES.update({
 
 # P5: player input, cooldowns, pickups, weapon tuning, saving (gen/p5.rs)
 NOTES.update({
-    "in.pressed": {"more": "Works the same on your own game, a listen server and a dedicated Linux server: the server sees a button when the player's game sends it, so it arrives with their ping (a 100 ms player's press shows up about 100 ms after they pressed). Only buttons the game itself has: fire, right click, use, jump, duck, reload, walk and the move keys. For any other key, use Player Command (players bind the key to it). Include bots: bots press buttons too (on by default); untick it for something only people should set off.",
+    "in.pressed": {"more": "Works the same on your own game, a listen server and a dedicated Linux server: the server sees a button when the player's game sends it, so it arrives with their ping (a 100 ms player's press shows up about 100 ms after they pressed). Only buttons the game itself has: fire, right click, use, jump, duck, reload, walk and the move keys. For any other key, use Player Command (players bind the key to it). Include bots: bots press buttons too (on by default); uncheck it for something only people should set off.",
         "pins": {"only": "A player to listen to (from a variable, set when they're picked): nobody else's presses run it. Not wired: everyone's.", "player": "Who pressed it.", "button": "Which button, by name: attack, attack2, use, jump, duck, reload, walk, forward, back, left, right."},
         "cost": "A check of each player's buttons every server frame, only when a mode has this node; the flow runs only on a press.", "related": ["in.holding", "in.command", "cd.start"]},
     "in.holding": {"more": "What reached the server, so it trails the player's screen by their ping. Use it inside a flow that's already running (a timer, On Tick) to ask whether fire or duck is held right now.", "related": ["in.pressed"]},
@@ -315,7 +315,7 @@ NOTES.update({
     "cd.ready": {"related": ["cd.start", "cd.left"]},
     "cd.left": {"more": "Good for a HUD line (Dash ready in 3 s).", "related": ["cd.start", "cd.ready"]},
     "cd.reset": {"related": ["cd.start"]},
-    "item.picked_up": {"more": "Weapons and grenades from the ground (dropped ones, or a map's armoury), and armor from a map's armoury. Not what's bought, given by the mode, or handed out at spawn.",
+    "item.picked_up": {"more": "Weapons and grenades from the ground (dropped ones, or a map's armory), and armor from a map's armory. Not what's bought, given by the mode, or handed out at spawn.",
         "pins": {"player": "Who picked it up.", "item": "Its short name: ak47, deagle, hegrenade, kevlar."}, "related": ["item.dropped", "player.give_weapon"]},
     "item.dropped": {"pins": {"player": "Who dropped it.", "weapon": "Its short name: ak47, deagle, c4."}, "related": ["item.picked_up", "player.drop_weapon"]},
     "wpn.infinite_ammo": {"more": "The clip: every shot puts the bullet back, so they never reload. Spare ammo: topped up to the most that gun can carry whenever it changes. Works with every gun; grenades aren't ammo.", "related": ["wpn.fire_rate", "wpn.recoil"]},
@@ -330,6 +330,20 @@ NOTES.update({
         "cost": "Goes through the whole save file each time it runs: run it now and then (a round's start, a chat command), not every tick.", "related": ["save.get", "save.add", "save.set"]},
 })
 
+# pins whose type words would say the wrong thing (English fixes, round 3)
+NOTES.update({
+    "fx.marker_remove": {"pins": {"marker": "The Objective Marker to take away (an Objective Marker handle). Not wired: all of them."}},
+    "flow.do_n": {"pins": {"n": "How many times it lets the flow through. Leave it empty to use the setting."}},
+    "table.keys": {"pins": {"out": "The keys, as a list (in row order)."}},
+    "game.start_vote": {"pins": {"none": "Runs when nobody voted, or when another vote was already running."}},
+})
+
+# flow outputs whose label alone says little (by pin id; numbered ones by node below)
+EXEC_OUT_NAMED = {"spawned": "Runs once it exists (with Retry, maybe later).", "failed": "Runs once it gives up.", "arrived": "Runs when it gets there.",
+    "finished": "Runs when it reaches the end.", "timeout": "Runs when no reply was picked in time.", "away": "Runs when they walked away.",
+    "on_hit": "Runs when it hits something.", "on_expire": "Runs when its time is up.", "tie": "Runs when the top answers tie.",
+    "update": "Runs every tick while it plays.", "point": "Runs at each point it reaches.", "a": "Runs the first time, then every other time.",
+    "b": "Runs the second time, then every other time."}
 EXEC_OUT = {"then": "Goes on when it's done.", "true": "Runs when the answer is yes.", "false": "Runs when the answer is no.", "each": "Runs once for every item.", "body": "Runs once for every step.", "none": "Runs when nothing was found.", "tick": "Runs every time the timer fires.", "done": "Runs when it's over.", "default": "Runs when no case matches.", "valid": "Runs when it's there.", "invalid": "Runs when it isn't."}
 
 
@@ -349,9 +363,29 @@ def pin_help(d, p, out, notes):
     if p["type"] == "exec":
         if not out:
             return {"exec": "Runs this node.", "reset": "Lets it run again.", "break": "Stops the loop.", "open": "Opens the gate.", "close": "Closes the gate.", "toggle": "Opens or closes the gate."}.get(p["id"], f"Runs {p.get('label') or p['id']}.")
-        return EXEC_OUT.get(p["id"], f"Runs on {p.get('label') or p['id']}.")
+        if p["id"] in EXEC_OUT:
+            return EXEC_OUT[p["id"]]
+        if d["type"].startswith("cast.") and p["id"] in ("ok", "fail"):
+            return "Runs when it is one." if p["id"] == "ok" else "Runs when it isn't one."
+        if p["id"] in EXEC_OUT_NAMED:
+            return EXEC_OUT_NAMED[p["id"]]
+        num = "".join(c for c in p["id"] if c.isdigit())
+        if num:
+            if d["type"] == "msg.menu":
+                return f"Runs when they pick choice {num}."
+            if d["type"] == "game.start_vote":
+                return f"Runs when answer {num} wins."
+            if d["type"] == "npc.choose":
+                return f"Runs when they pick reply {num}."
+            if d["type"] == "flow.sequence":
+                return "Runs in turn, after the outputs above it."
+            if d["type"] == "flow.multi_gate":
+                return "Runs when it's this output's turn."
+        return f"Runs in the {p.get('label') or p['id']} case."
     label = p.get("label") or p["id"]
     words = type_words(p["type"])
+    if p["type"] == "vector" and (p["id"].startswith("angles") or p["id"] == "to_angles" or label.startswith(("Rotation", "Angles"))):
+        words = "angles in degrees" if "pitch" in label else "angles in degrees (pitch, yaw, roll)"
     s = f"The {label.lower()}." if words.split(" ", 1)[-1].startswith(label.lower()) else f"{label}: {words}."
     if not out:
         if p.get("param"):

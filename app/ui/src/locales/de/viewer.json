@@ -1,0 +1,19 @@
+{
+  "anglesWatched": "Beobachtete Winkel",
+  "sees": "Sieht",
+  "corners": "Ecken",
+  "areas_one": "{{count}} Area",
+  "areas_other": "{{count}} Areas",
+  "hp": "{{name}} · {{hp}} HP",
+  "likeGameLightColors": "Wie im Spiel: Licht, Farben, Himmel, Wasser und durchsichtige Teile so, wie Counter-Strike sie zeichnet, mit Helligkeit und Gamma deines Spiels. Hell: dasselbe, aufgehellt, um in dunkle Ecken zu schauen.",
+  "look": "Darstellung",
+  "openAround": "Freiraum ringsum",
+  "reading": "{{map}} wird gelesen…",
+  "preparedNewerLonerStrike": "Das wurde von einer neueren Loner-Strike-Version erstellt. Aktualisiere die App, um es anzusehen.",
+  "unitsAverage": "Im Schnitt {{round}} Units",
+  "damagedMap": "Die 3D-Daten dieser Map ließen sich nicht lesen. Die Map-Datei ist vielleicht beschädigt.",
+  "navArea": "Nav-Area {{id}}",
+  "navAreaPlace": "Nav-Area {{id}} · {{place}}",
+  "lookGame": "Wie im Spiel",
+  "lookBright": "Hell"
+}

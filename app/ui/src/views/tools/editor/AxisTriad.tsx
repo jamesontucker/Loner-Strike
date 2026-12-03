@@ -10,14 +10,16 @@ import { useContext, useEffect, useRef } from "react";
 import * as THREE from "three";
 import { useP5 } from "./p5store";
 import { PaneCtx } from "./panes";
+import { tr } from "../../../i18n";
 
 export const AXES = [
-  { id: "X", word: "east", colour: "#ff5f56", three: new THREE.Vector3(1, 0, 0) },
-  { id: "Y", word: "north", colour: "#5fd35f", three: new THREE.Vector3(0, 0, -1) },
-  { id: "Z", word: "up", colour: "#5aa0ff", three: new THREE.Vector3(0, 1, 0) },
+  { id: "X", colour: "#ff5f56", three: new THREE.Vector3(1, 0, 0) },
+  { id: "Y", colour: "#5fd35f", three: new THREE.Vector3(0, 0, -1) },
+  { id: "Z", colour: "#5aa0ff", three: new THREE.Vector3(0, 1, 0) },
 ] as const;
 
-export const COORDS_NOTE = "GoldSrc and Hammer axes: Z is up, X points east, Y points north. Every number in the editor is the engine's own, whatever key set you use.";
+/** (a getter: text in the current language) */
+export const coordsNote = () => tr("editor:axisTriad.coordsNote");
 
 const feeds = new Map<number, (q: THREE.Quaternion) => void>();
 const seen = new Map<number, THREE.Quaternion>();
@@ -85,7 +87,7 @@ export function AxisTriad({ slot }: { slot: number }) {
   }, [slot]);
   const open = () => useP5.getState().set({ dialog: "coords" });
   return (
-    <button type="button" className="ed-triad" title={`${COORDS_NOTE} Click for more.`} aria-label="Axes: Z up, X east, Y north. Click for more about coordinates." onPointerDown={(e) => e.stopPropagation()} onClick={open}>
+    <button type="button" className="ed-triad" title={tr("editor:axisTriad.clickForMore", { note: coordsNote() })} aria-label={tr("editor:axisTriad.axesZUpXEast")} onPointerDown={(e) => e.stopPropagation()} onClick={open}>
       <svg ref={svg} width="72" height="72" viewBox="-36 -36 72 72" aria-hidden="true">
         {AXES.map((a, i) => (
           <g key={a.id} data-axis={i}>

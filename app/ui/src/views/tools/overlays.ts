@@ -4,6 +4,7 @@
 
 import { BundleError, readLsmb } from "./viewer/bundle";
 import type { Vec3 } from "./viewer/coords";
+import { tr } from "../../i18n";
 
 // ---- nav ------------------------------------------------------------------------------------
 
@@ -138,7 +139,7 @@ export function toNav(raw: Record<string, unknown>): Nav {
 /** The moves an area asks for, in plain words. */
 export function attrWords(nav: Nav, attr: number): string[] {
   const b = nav.attrBits;
-  return [attr & b.crouch && "crouch", attr & b.jump && "jump", attr & b.precise && "walk carefully", attr & b.noJump && "no jumping"].filter(Boolean) as string[];
+  return [attr & b.crouch && tr("panels:moveCrouch"), attr & b.jump && tr("panels:moveJump"), attr & b.precise && tr("panels:moveCarefully"), attr & b.noJump && tr("panels:moveNoJump")].filter(Boolean) as string[];
 }
 
 // ---- knowledge (.lsv) -----------------------------------------------------------------------
@@ -161,24 +162,24 @@ export type Know = {
   angleCount: Uint8Array; angles: Float32Array;
 };
 
-const KNOW_DAMAGED = "This map's knowledge file couldn't be read. It may be damaged; playing the map with bots rebuilds it.";
+const KNOW_DAMAGED = () => tr("tools:damagedKnowledge");
 
 export function decodeKnow(buf: ArrayBuffer): Know {
-  const { header: h, get } = readLsmb(buf, KNOW_DAMAGED);
+  const { header: h, get } = readLsmb(buf, KNOW_DAMAGED());
   const n = num(h.count);
   const need = <T extends ArrayBufferView>(name: string, type: new (...a: never[]) => T, per: number, exact = true): T => {
     const a = get(name);
-    if (!(a instanceof type) || (exact && (a as unknown as { length: number }).length !== n * per)) throw new BundleError(KNOW_DAMAGED);
+    if (!(a instanceof type) || (exact && (a as unknown as { length: number }).length !== n * per)) throw new BundleError(KNOW_DAMAGED());
     return a as T;
   };
   const sight = need("sight", Uint8Array, 0, false);
-  if (sight.length < Math.ceil((n * n) / 8)) throw new BundleError(KNOW_DAMAGED);
+  if (sight.length < Math.ceil((n * n) / 8)) throw new BundleError(KNOW_DAMAGED());
   const pairA = need("pairA", Uint16Array, 0, false), pairB = need("pairB", Uint16Array, 0, false);
   const bangA = need("bangA", Uint16Array, 0, false), bangB = need("bangB", Uint16Array, 0, false);
   const pairQuality = need("pairQuality", Uint8Array, 0, false), pairFlags = need("pairFlags", Uint8Array, 0, false);
   const bangThick = need("bangThick", Uint8Array, 0, false), bangMat = need("bangMat", Uint8Array, 0, false);
-  if (pairB.length !== pairA.length || pairQuality.length !== pairA.length || pairFlags.length !== pairA.length) throw new BundleError(KNOW_DAMAGED);
-  if (bangB.length !== bangA.length || bangThick.length !== bangA.length || bangMat.length !== bangA.length) throw new BundleError(KNOW_DAMAGED);
+  if (pairB.length !== pairA.length || pairQuality.length !== pairA.length || pairFlags.length !== pairA.length) throw new BundleError(KNOW_DAMAGED());
+  if (bangB.length !== bangA.length || bangThick.length !== bangA.length || bangMat.length !== bangA.length) throw new BundleError(KNOW_DAMAGED());
   return {
     count: n,
     stageName: String(h.stageName ?? ""),
@@ -230,23 +231,23 @@ export type Replay = {
   hp: Uint8Array; duck: Uint8Array;
 };
 
-const REC_DAMAGED = "This recording couldn't be read. It may be cut off or damaged.";
+const REC_DAMAGED = () => tr("tools:damagedRecording");
 
 export function decodeReplay(buf: ArrayBuffer): Replay {
-  const { header: h, get } = readLsmb(buf, REC_DAMAGED);
+  const { header: h, get } = readLsmb(buf, REC_DAMAGED());
   const f32 = (n: string) => {
     const a = get(n);
-    if (!(a instanceof Float32Array)) throw new BundleError(REC_DAMAGED);
+    if (!(a instanceof Float32Array)) throw new BundleError(REC_DAMAGED());
     return a;
   };
   const u8 = (n: string) => {
     const a = get(n);
-    if (!(a instanceof Uint8Array)) throw new BundleError(REC_DAMAGED);
+    if (!(a instanceof Uint8Array)) throw new BundleError(REC_DAMAGED());
     return a;
   };
   const t = f32("t");
   const cols = { x: f32("x"), y: f32("y"), z: f32("z"), yaw: f32("yaw"), pitch: f32("pitch"), hp: u8("hp"), duck: u8("duck") };
-  if (Object.values(cols).some((c) => c.length !== t.length)) throw new BundleError(REC_DAMAGED);
+  if (Object.values(cols).some((c) => c.length !== t.length)) throw new BundleError(REC_DAMAGED());
   const players: Player[] = (Array.isArray(h.players) ? h.players : []).map((p: Record<string, unknown>) => ({
     id: num(p.id), name: String(p.name ?? `#${p.id}`), bot: !!p.bot, team: num(p.team), start: num(p.start), count: num(p.count),
   })).filter((p) => p.start >= 0 && p.count >= 0 && p.start + p.count <= t.length);

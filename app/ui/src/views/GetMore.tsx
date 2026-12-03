@@ -7,20 +7,26 @@ import type { GbDetails, GbItem, GbJob, GbPage, GbSection } from "../types";
 import { BusyButton, LoadError, SectionHead, Sheet, Skeleton, Switch, useConfirm, useToast } from "../ui";
 import { CommunityLink } from "./tools/community/chip";
 import { LicenseTerms, type Licence } from "./tools/community/Terms";
+import { fmtDate, hasText, serverText, tr, useT } from "../i18n";
 /** (community) Get more sections → the Community browser's kinds */
 const COMMUNITY_KIND: Record<string, string> = { maps: "map", sprays: "spray", textures: "texture" };
 
-const SORTS: [string, string][] = [["popular", "Most downloaded"], ["new", "Newest"], ["liked", "Most liked"]];
+/** A section's name in a form (name: a tab, lower: inside a sentence, one: a single item);
+ *  the server's English name for a section the catalog doesn't know. */
+const sectionText = (id: string, form: "name" | "lower" | "one", english: string) =>
+  hasText(`getMore:section.${id}.${form}`) ? tr(`getMore:section.${id}.${form}`) : english;
+
+const SORTS = (): [string, string][] => [["popular", tr("getMore:mostDownloaded")], ["new", tr("getMore:newest")], ["liked", tr("getMore:mostLiked")]];
 // Shown until the server sends its own list
-const FALLBACK_SECTIONS: GbSection[] = [["maps", "Maps", [[5474, "All maps"]]]];
-const NOTES: Record<string, string> = {
-  maps: "Only map files are copied in, and nothing you have is replaced.",
-  default: "These replace the game's own files. Everything they replace is backed up, and removing one puts the originals back.",
-};
+const FALLBACK_SECTIONS = (): GbSection[] => [["maps", tr("getMore:maps"), [[5474, tr("getMore:allMaps")]]]];
+const NOTES = (): Record<string, string> => ({
+  maps: tr("getMore:note.maps"),
+  default: tr("getMore:note.replace"),
+});
 /** A dedicated server can only send players what has a name of its own: maps, and weapon
  *  skins and player models, which go in under new names (servercontent.rs). */
 const SERVER_SECTIONS = ["maps", "skins", "players"];
-const SERVER_NOTE = "Players download what this server uses when they join. Skins and player models go in under their own names, so everyone sees them, not just you.";
+const SERVER_NOTE = () => tr("getMore:note.serverDownload");
 type Slots = { map?: string; models?: number; sounds?: number; generic?: number };
 type ServerContent = { items: { mod: number; section: string }[]; slots: Slots | null; limit: number; ours: number };
 /** Shared by the browser and the lists of what you have, so removing shows on both. */
@@ -30,15 +36,15 @@ const removeKey = (section: string, mod: number) => `getmore:${targetKey()}:remo
 const KINDS = ["maps", "skins", "players", "sprays", "sprites", "gui", "sounds"];
 /** Where what you have of each kind lives in My library (removing is there too): page, its
  *  focus (Sounds' own tab) and name. */
-const LIBRARY: [Section, string | undefined, string][] = [["maps", undefined, "Maps"], ["skins", undefined, "Skins & models"], ["sounds", "yours", "Sounds"]];
-const size = (n: number) => (n > 1048576 ? `${(n / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`);
+const LIBRARY = (): [Section, string | undefined, string][] => [["maps", undefined, tr("getMore:maps")], ["skins", undefined, tr("getMore:skinsModels")], ["sounds", "yours", tr("getMore:sounds")]];
+const size = (n: number) => (n > 1048576 ? tr("common:units.mb", { n: (n / 1048576).toFixed(1) }) : tr("common:units.kb", { n: Math.max(1, Math.round(n / 1024)) }));
 
 /** GameBanana's Counter-Strike 1.6 section: maps, skins, models, sounds and more.
  *  server: for a dedicated server (maps, skins and player models it sends players).
  *  only: just these sections, opened from the page that manages them (a server's Maps or
  *  Skins & models), with a way back there instead of the links to My library.
  *  Your own game's Get more opens on the kind in the nav focus ("skins"), from a page's Get button. */
-export function GetMore({ onInstalled: onInstalledProp, server, only, title = "Get more", back }: { onInstalled: () => void; server?: boolean; only?: string[]; title?: string; back?: { label: string; go: () => void } }) {
+export function GetMore({ onInstalled: onInstalledProp, server, only, title = tr("getMore:getMore"), back }: { onInstalled: () => void; server?: boolean; only?: string[]; title?: string; back?: { label: string; go: () => void } }) {
   const onInstalled = useStable(onInstalledProp);
   const ask = useConfirm();
   const toast = useToast();
@@ -46,7 +52,7 @@ export function GetMore({ onInstalled: onInstalledProp, server, only, title = "G
     const f = useNav.getState().focus;
     return only?.[0] ?? (!server && f && KINDS.includes(f) ? f : "maps");
   });
-  const [sections, setSections] = useState<GbSection[]>(FALLBACK_SECTIONS);
+  const [sections, setSections] = useState<GbSection[]>(FALLBACK_SECTIONS());
   const [cat, setCat] = useState<number | null>(null);
   const [sort, setSort] = useState("popular");
   const [q, setQ] = useState("");
@@ -110,7 +116,7 @@ export function GetMore({ onInstalled: onInstalledProp, server, only, title = "G
         if (mine !== latest.current) return;
         // a new search that failed: the old results aren't its results
         if (reset) setItems([]);
-        setError((e as Error).message.includes("Start") || (e as Error).message.includes("game") ? (e as Error).message : "Couldn't reach GameBanana. Check your internet connection.");
+        setError((e as Error).message.includes("Start") || (e as Error).message.includes("game") ? (e as Error).message : tr("getMore:gbUnreachable"));
       } finally {
         if (mine === latest.current) setLoading(false);
       }
@@ -152,7 +158,7 @@ export function GetMore({ onInstalled: onInstalledProp, server, only, title = "G
     for (const j of list) {
       if ((j.state === "done" || j.state === "error") && !seenDone.current.has(j.id)) {
         seenDone.current.add(j.id);
-        toast(j.message || (j.state === "done" ? "Installed" : "Couldn't install that."), j.state === "error");
+        toast(j.message || (j.state === "done" ? tr("getMore:installed") : tr("getMore:installFailed")), j.state === "error");
         if (j.state === "done") {
           onInstalled();
           setItems((old) => old.map((m) => (m.id === j.mod ? { ...m, installed: true } : m)));
@@ -166,26 +172,26 @@ export function GetMore({ onInstalled: onInstalledProp, server, only, title = "G
     const d = await getJson<GbDetails>(`/api/gb/mod/${id}?section=${section}`).catch((e) => (isAbort(e) ? undefined : null));
     if (d === undefined) return;
     if (d && !(d as unknown as { error?: string }).error) setOpen(d);
-    else toast("Couldn't load the details from GameBanana. Try again.", true);
-  }, `Opening ${name}…`);
+    else toast(tr("getMore:detailsFailed"), true);
+  }, tr("getMore:openingName", { name }));
   const install = (mod: number, file: number, name: string) => run(key(`install:${mod}:${file}`), async () => {
-    const r = await postJson<{ ok?: boolean; error?: string }>("/api/gb/install", { mod, file, section }).catch(() => ({ error: "Couldn't start the download." }));
-    if (r.error) toast(r.error, true);
+    const r = await postJson<{ ok?: boolean; error?: string }>("/api/gb/install", { mod, file, section }).catch(() => ({ error: tr("getMore:downloadFailed") }));
+    if (r.error) toast(serverText(r), true);
     else {
-      toast("Downloading…");
+      toast(tr("getMore:downloading"));
       setOpen(null);
     }
-  }, `Installing ${name}…`);
+  }, tr("getMore:installingName", { name }));
   const remove = async (mod: number, name: string) => {
-    if (!(await ask(`Remove ${name}? ${section === "maps" ? "Its maps are deleted." : "The game's original files are put back."}`, { ok: "Remove", danger: true }))) return;
+    if (!(await ask(tr("getMore:removeAsk", { name, what: section === "maps" ? tr("getMore:mapsDeletedUnknown") : tr("getMore:originalsBack") }), { ok: tr("getMore:remove"), danger: true }))) return;
     await run(removeKey(section, mod), async () => {
-      const r = await postJson<{ ok?: boolean; error?: string }>("/api/gb/uninstall", { mod, section }).catch(() => ({ error: "Couldn't remove it." }));
-      if (r.error) return toast(r.error, true);
-      toast(`Removed ${name}`);
+      const r = await postJson<{ ok?: boolean; error?: string }>("/api/gb/uninstall", { mod, section }).catch(() => ({ error: tr("getMore:removeFailed") }));
+      if (r.error) return toast(serverText(r), true);
+      toast(tr("getMore:removedName", { name }));
       setOpen(null);
       setItems((old) => old.map((m) => (m.id === mod ? { ...m, installed: false } : m)));
       onInstalled();
-    }, `Removing ${name}…`);
+    }, tr("getMore:removingName", { name }));
   };
 
   // one sound preview at a time, straight from the grid
@@ -197,7 +203,7 @@ export function GetMore({ onInstalled: onInstalledProp, server, only, title = "G
     const a = new Audio(url);
     a.onended = () => setPlaying(null);
     // a pause from the next click rejects play() with AbortError: that's not a failure
-    a.play().then(() => setPlaying(id)).catch((e: Error) => e.name !== "AbortError" && toast("Couldn't play the preview.", true));
+    a.play().then(() => setPlaying(id)).catch((e: Error) => e.name !== "AbortError" && toast(tr("getMore:previewFailed"), true));
     player.current = a;
   };
   useEffect(() => () => player.current?.pause(), []);
@@ -208,39 +214,39 @@ export function GetMore({ onInstalled: onInstalledProp, server, only, title = "G
 
   const active = jobs.filter((j) => !["done", "error"].includes(j.state));
   const jobFor = (mod: number) => active.find((j) => j.mod === mod);
-  const jobText = (j: GbJob) => (j.size && (j.got ?? 0) < j.size ? `Downloading ${Math.round(((j.got ?? 0) / j.size) * 100)}%` : j.size ? "Installing…" : "Downloading…");
-  const label = sections.find((s) => s[0] === section)?.[1] ?? "Maps";
+  const jobText = (j: GbJob) => (j.size && (j.got ?? 0) < j.size ? tr("getMore:downloadingPercent", { percent: Math.round(((j.got ?? 0) / j.size) * 100) }) : j.size ? tr("getMore:installing") : tr("getMore:downloading"));
+  const label = sections.find((s) => s[0] === section)?.[1] ?? tr("getMore:maps");
 
   return (
     <div className="stack">
       <div>
-        <SectionHead docs="get-more" title={title} note={`From GameBanana's Counter-Strike 1.6 section. ${server ? (section === "maps" ? NOTES.maps : SERVER_NOTE) : NOTES[section] ?? NOTES.default}`}>
+        <SectionHead docs="get-more" title={title} note={tr("getMore:fromGameBanana", { more: server ? (section === "maps" ? NOTES().maps : SERVER_NOTE()) : NOTES()[section] ?? NOTES().default })}>
           {back && <button className="btn" onClick={back.go}>{back.label}</button>}
-          {!server && <CommunityLink kind={COMMUNITY_KIND[section] ?? "all"} label="Made with Loner-Strike: Community" />}{/* (community) */}
+          {!server && <CommunityLink kind={COMMUNITY_KIND[section] ?? "all"} label={tr("getMore:madeWithCommunity")} />}{/* (community) */}
           {ON_THIS_COMPUTER && !isSharedId(targetKey()) && (
-            <BusyButton busy={busy(key(`add-file:${section}`))} label="Add from a file" busyLabel="Adding…" onClick={() => run(key(`add-file:${section}`), async () => {
+            <BusyButton busy={busy(key(`add-file:${section}`))} label={tr("getMore:addFromAFile")} busyLabel={tr("getMore:adding")} onClick={() => run(key(`add-file:${section}`), async () => {
               const r = await addFromFile(section);
               if (!r) return;
-              toast(r.message, !r.ok);
+              toast(serverText(r, "message"), !r.ok);
               if (r.ok) onInstalled();
-            }, `Adding ${label.toLowerCase()} from a file…`)} />
+            }, tr("getMore:addingFromFile", { what: sectionText(section, "lower", label) }))} />
           )}
         </SectionHead>
         {server && !only && <SlotsBar />}
         {/* where what's downloaded is: under the heading, so the tabs sit on the search they go with */}
         {!only && !server && (
           <p className="muted small-note">
-            What you've downloaded is in My library, to remove what you don't want:{" "}
-            {LIBRARY.map(([id, f, name], i) => (
+            {tr("getMore:libraryNote")}{" "}
+            {LIBRARY().map(([id, f, name], i) => (
               <span key={id}>
-                {i ? (i === LIBRARY.length - 1 ? " and " : ", ") : ""}
+                {i ? (i === LIBRARY().length - 1 ? tr("common:listLastSep") : tr("common:listSep")) : ""}
                 <button type="button" className="link inline" onClick={() => useNav.getState().go(id, f)}>{name}</button>
               </span>
             ))}
             .
           </p>
         )}
-        {(!only || sections.length > 1) && <div className="chips section-tabs" role="tablist" aria-label="What to get">
+        {(!only || sections.length > 1) && <div className="chips section-tabs" role="tablist" aria-label={tr("getMore:whatToGet")}>
           {sections.map(([id, name]) => (
             <button key={id} className="chip" role="tab" aria-selected={section === id} onClick={() => {
               // the same tab again keeps what's shown and checks for new
@@ -249,7 +255,7 @@ export function GetMore({ onInstalled: onInstalledProp, server, only, title = "G
               setCat(null);
               setItems([]);
             }}>
-              {name}
+              {sectionText(id, "name", name)}
             </button>
           ))}
         </div>}
@@ -261,17 +267,17 @@ export function GetMore({ onInstalled: onInstalledProp, server, only, title = "G
         ))}
         <div className="toolbar">
           <form className="gb-search" role="search" onSubmit={(e) => { e.preventDefault(); search(); }}>
-            <input className="search" type="search" aria-label={`Search ${label.toLowerCase()}`} placeholder={`Search ${label.toLowerCase()}`} value={q} onChange={(e) => setQ(e.target.value)} />
-            <BusyButton type="submit" busy={searching && !!query} label="Search" busyLabel="Searching…" />
+            <input className="search" type="search" aria-label={tr("getMore:searchWhat", { what: sectionText(section, "lower", label) })} placeholder={tr("getMore:searchWhat", { what: sectionText(section, "lower", label) })} value={q} onChange={(e) => setQ(e.target.value)} />
+            <BusyButton type="submit" busy={searching && !!query} label={tr("getMore:search")} busyLabel={tr("getMore:searching")} />
           </form>
-          {searching && !query && <span className="search-status" role="status"><span className="spinner" aria-hidden="true" />Loading…</span>}
+          {searching && !query && <span className="search-status" role="status"><span className="spinner" aria-hidden="true" />{tr("getMore:loading")}</span>}
           {cats.length > 1 && (
-            <select value={cat ?? cats[0][0]} onChange={(e) => setCat(+e.target.value)} aria-label="Type">
+            <select value={cat ?? cats[0][0]} onChange={(e) => setCat(+e.target.value)} aria-label={tr("getMore:type")}>
               {cats.map(([id, name]) => <option key={id} value={id}>{name}</option>)}
             </select>
           )}
-          <div className="seg" role="group" aria-label="Sort">
-            {SORTS.map(([id, l]) => (
+          <div className="seg" role="group" aria-label={tr("getMore:sort")}>
+            {SORTS().map(([id, l]) => (
               <button key={id} aria-pressed={sort === id} onClick={() => setSort(id)}>{l}</button>
             ))}
           </div>
@@ -289,13 +295,13 @@ export function GetMore({ onInstalled: onInstalledProp, server, only, title = "G
                     <img src={m.image} alt="" loading="lazy" />
                   ) : (
                     <div className="no-pic" aria-hidden="true">
-                      <span className="no-pic-kind">{label.replace(/s$/, "")}</span>
+                      <span className="no-pic-kind">{sectionText(section, "one", label)}</span>
                       <span className="no-pic-name small-name">{m.name}</span>
                     </div>
                   )}
-                  {m.installed && !job && !busy(key(`details:${m.id}`)) && <span className="badge">Installed</span>}
+                  {m.installed && !job && !busy(key(`details:${m.id}`)) && <span className="badge">{tr("getMore:installed")}</span>}
                   {job && <span className="badge busy" role="status">{jobText(job)}</span>}
-                  {!job && busy(key(`details:${m.id}`)) && <span className="badge busy" role="status"><span className="spinner" aria-hidden="true" />Opening…</span>}
+                  {!job && busy(key(`details:${m.id}`)) && <span className="badge busy" role="status"><span className="spinner" aria-hidden="true" />{tr("getMore:opening")}</span>}
                 </div>
                 <span className="map-label">{m.name}</span>
                 <span className="map-sub">{m.author} · ♥ {m.likes}</span>
@@ -305,7 +311,7 @@ export function GetMore({ onInstalled: onInstalledProp, server, only, title = "G
                   <button
                     type="button"
                     className={`play-preview${playing === m.id ? " on" : ""}`}
-                    aria-label={playing === m.id ? `Stop ${m.name}` : `Play ${m.name}`}
+                    aria-label={playing === m.id ? tr("getMore:stopName", { name: m.name }) : tr("getMore:playName", { name: m.name })}
                     onClick={() => preview(m.id, m.audio!)}
                   >
                     {playing === m.id ? "■" : "▶"}
@@ -315,13 +321,13 @@ export function GetMore({ onInstalled: onInstalledProp, server, only, title = "G
             </div>
           );
         })}
-        {!items.length && !loading && !error && <p className="muted">Nothing matches. Try another search or type.</p>}
+        {!items.length && !loading && !error && <p className="muted">{tr("getMore:noMatch")}</p>}
         {!items.length && loading && Array.from({ length: 10 }, (_, i) => <div key={i} className="map-card ghost" aria-hidden="true"><div className="map-pic" /><span className="ghost-label" /></div>)}
       </div>
       {!done && items.length > 0 && (
         <div className="row center">
           {error && !loading && <p className="err-text" role="alert">{error}</p>}
-          <BusyButton busy={loading} label={error ? "Try again" : "Show more"} busyLabel="Loading…" onClick={() => load(error ? lastReset.current : false)} />
+          <BusyButton busy={loading} label={error ? tr("getMore:tryAgain") : tr("getMore:showMore")} busyLabel={tr("getMore:loading")} onClick={() => load(error ? lastReset.current : false)} />
         </div>
       )}
 
@@ -330,15 +336,15 @@ export function GetMore({ onInstalled: onInstalledProp, server, only, title = "G
           <div className="sheet-pic">{open.images[0] && <img src={open.images[0]} alt="" />}</div>
           <div className="sheet-body">
             <h2>{open.name}</h2>
-            <p className="muted">by {open.author}{open.type ? ` · ${open.type}` : ""}</p>
+            <p className="muted">{open.type ? tr("getMore:byAuthorType", { author: open.author, type: open.type }) : tr("getMore:byAuthor", { author: open.author })}</p>
             {open.audio && <audio controls src={open.audio} className="preview" />}
             <p className="gb-text">{open.text}</p>
             <LicenseTerms licence={(open as { licence?: Licence }).licence} />{/* (credits: the terms before download) */}
             {open.installed ? (
               <div className="banner">
-                <div>Installed.{ON_THIS_COMPUTER ? "" : " To remove it, use the computer running Loner-Strike."}</div>
-                {startMap && <button className="btn primary" onClick={() => startOn(startMap)}>Start a game on {startMap}</button>}
-                {ON_THIS_COMPUTER && <BusyButton className="btn danger" busy={busy(removeKey(section, open.id))} label="Remove" busyLabel="Removing…" onClick={() => remove(open.id, open.name)} />}
+                <div>{ON_THIS_COMPUTER ? tr("getMore:installedDone") : tr("getMore:installedDoneRemote")}</div>
+                {startMap && <button className="btn primary" onClick={() => startOn(startMap)}>{tr("getMore:startOn", { map: startMap })}</button>}
+                {ON_THIS_COMPUTER && <BusyButton className="btn danger" busy={busy(removeKey(section, open.id))} label={tr("getMore:remove")} busyLabel={tr("getMore:removing")} onClick={() => remove(open.id, open.name)} />}
               </div>
             ) : (
               <ul className="files">
@@ -347,23 +353,23 @@ export function GetMore({ onInstalled: onInstalledProp, server, only, title = "G
                     <div>
                       <span>{f.file} <small>{size(f.size)}</small></span>
                       {f.replaces && f.replaces.length > 0 && (
-                        <p className="muted small-note">Replaces {f.replaces.length === 1 ? f.replaces[0] : `${f.replaces.length} game files (${f.replaces.slice(0, 3).join(", ")}${f.replaces.length > 3 ? " and more" : ""})`}. Backed up first.</p>
+                        <p className="muted small-note">{f.replaces.length === 1 ? tr("getMore:replacesOne", { file: f.replaces[0] }) : tr(f.replaces.length > 3 ? "getMore:replacesMore" : "getMore:replacesFew", { count: f.replaces.length, list: f.replaces.slice(0, 3).join(", ") })}</p>
                       )}
                       {f.conflicts && f.conflicts.length > 0 && (
-                        <p className="err-text small-note">Also changes files from {[...new Set(f.conflicts.map((c) => c.name))].join(", ")}. Removing either later puts things back in order.</p>
+                        <p className="err-text small-note">{tr("getMore:conflicts", { list: [...new Set(f.conflicts.map((c) => c.name))].join(", ") })}</p>
                       )}
-                      {f.listed === false && <p className="muted small-note">Its contents are checked after downloading.</p>}
+                      {f.listed === false && <p className="muted small-note">{tr("getMore:checkedAfter")}</p>}
                     </div>
-                    {f.virus ? <span className="muted">Flagged by GameBanana's virus scan</span> : f.supported ? (
-                      <BusyButton className="btn primary" busy={busy(key(`install:${open.id}:${f.id}`))} disabled={!!jobFor(open.id)} label={jobFor(open.id) ? jobText(jobFor(open.id)!) : server && section !== "maps" ? "Use on this server" : "Install"} busyLabel="Installing…" onClick={() => install(open.id, f.id, open.name)} />
-                    ) : <span className="muted">Can't open this kind of file</span>}
+                    {f.virus ? <span className="muted">{tr("getMore:virusFlag")}</span> : f.supported ? (
+                      <BusyButton className="btn primary" busy={busy(key(`install:${open.id}:${f.id}`))} disabled={!!jobFor(open.id)} label={jobFor(open.id) ? jobText(jobFor(open.id)!) : server && section !== "maps" ? tr("getMore:useOnThisServer") : tr("getMore:install")} busyLabel={tr("getMore:installing")} onClick={() => install(open.id, f.id, open.name)} />
+                    ) : <span className="muted">{tr("getMore:cantOpen")}</span>}
                   </li>
                 ))}
               </ul>
             )}
             <div className="row">
-              <a className="btn" href={open.url} target="_blank" rel="noreferrer">Open on GameBanana</a>
-              <button className="btn" onClick={() => setOpen(null)}>Close</button>
+              <a className="btn" href={open.url} target="_blank" rel="noreferrer">{tr("getMore:openOnGamebanana")}</a>
+              <button className="btn" onClick={() => setOpen(null)}>{tr("getMore:close")}</button>
             </div>
           </div>
         </Sheet>
@@ -373,10 +379,11 @@ export function GetMore({ onInstalled: onInstalledProp, server, only, title = "G
 }
 
 type Installed = { mod: number; section: string; name: string; author?: string | null; url?: string | null; date?: number; maps?: string[]; files?: number; local?: boolean; server?: boolean; who?: string; on?: boolean };
-const WHO: [string, string][] = [["all", "Everyone"], ["ct", "Counter-Terrorists"], ["t", "Terrorists"], ["admin", "Admins only"]];
+const WHO = (): [string, string][] => [["all", tr("getMore:everyone")], ["ct", tr("getMore:cts")], ["t", tr("getMore:ts")], ["admin", tr("getMore:adminsOnly")]];
 
 /** What the last map loaded, against the engine's 512-a-kind limit (over it the server stops). */
 function SlotsBar() {
+  const { t } = useT("getMore");
   const [d, setD] = useState<ServerContent | null>(null);
   useEffect(() => {
     getJson<ServerContent>("/api/servercontent").then(setD).catch(() => setD(null));
@@ -384,20 +391,21 @@ function SlotsBar() {
   if (!d) return null;
   const s = d.slots;
   if (!s || s.models === undefined) {
-    return <p className="muted small-note">The server counts what each map loads (models and sounds, 512 of each at most) when it next starts a map.</p>;
+    return <p className="muted small-note">{t("precacheNote")}</p>;
   }
   const near = (n?: number) => (n ?? 0) >= d.limit - 32;
   return (
     <p className={`small-note slots-bar${near(s.models) || near(s.sounds) ? " err-text" : " muted"}`}>
-      {s.map ? `${s.map}: ` : ""}models {s.models} of {d.limit}, sounds {s.sounds} of {d.limit}.
-      {near(s.models) || near(s.sounds) ? " That's close to the limit: a map that loads more stops the server. Take something off before adding more." : " Each skin uses one to three model slots, a player model one."}
+      {s.map ? tr("getMore:slotsMap", { map: s.map, models: s.models, sounds: s.sounds, limit: d.limit }) : tr("getMore:slots", { models: s.models, sounds: s.sounds, limit: d.limit })}
+      {" "}{near(s.models) || near(s.sounds) ? tr("getMore:slotsNear") : tr("getMore:slotsNote")}
     </p>
   );
 }
-const SECTION_NAME: Record<string, string> = { maps: "Map", skins: "Weapon skin", players: "Player model", sounds: "Sound", sprays: "Spray", sprites: "Effect", gui: "HUD & menus", textures: "Texture pack" };
+const SECTION_NAME = (): Record<string, string> => ({ maps: tr("getMore:map"), skins: tr("getMore:weaponSkin"), players: tr("getMore:playerModel"), sounds: tr("getMore:sound"), sprays: tr("getMore:spray"), sprites: tr("getMore:effect"), gui: tr("getMore:hudMenus"), textures: tr("getMore:texturePack") });
 
 /** Everything downloaded into this game, in one place, to remove what you don't want. */
-function InstalledList({ onChanged, server, only, empty = "Nothing downloaded yet. Anything you install from here shows up in this list." }: { onChanged: () => void; server?: boolean; only?: string[]; empty?: string }) {
+function InstalledList({ onChanged, server, only, empty = tr("getMore:nothingYet") }: { onChanged: () => void; server?: boolean; only?: string[]; empty?: string }) {
+  const { t } = useT("getMore");
   const toast = useToast();
   const ask = useConfirm();
   const { run, busy } = useActions();
@@ -413,55 +421,55 @@ function InstalledList({ onChanged, server, only, empty = "Nothing downloaded ye
     load();
   }, []);
   const remove = async (it: Installed) => {
-    const what = it.section === "maps" ? `Its map${(it.maps?.length ?? 0) === 1 ? " is" : "s are"} deleted.` : it.server ? "It's taken off this server from the next map." : "The game's original files are put back.";
-    if (!(await ask(`Remove ${it.name}? ${what}`, { ok: "Remove", danger: true }))) return;
+    const what = it.section === "maps" ? t("mapsDeleted", { count: it.maps?.length ?? 0 }) : it.server ? t("offNextMap") : t("originalsBack");
+    if (!(await ask(t("removeAsk", { name: it.name, what }), { ok: t("remove"), danger: true }))) return;
     await run(removeKey(it.section, it.mod), async () => {
-      const r = await postJson<{ ok?: boolean; error?: string }>("/api/gb/uninstall", { mod: it.mod, section: it.section }).catch(() => ({ error: "Couldn't remove it." }));
-      if (r.error) return toast(r.error, true);
-      toast(`Removed ${it.name}`);
+      const r = await postJson<{ ok?: boolean; error?: string }>("/api/gb/uninstall", { mod: it.mod, section: it.section }).catch(() => ({ error: t("removeFailed") }));
+      if (r.error) return toast(serverText(r), true);
+      toast(tr("getMore:removedName", { name: it.name }));
       load();
       onChanged();
-    }, `Removing ${it.name}…`);
+    }, tr("getMore:removingName", { name: it.name }));
   };
   const setKey = (it: Installed) => `getmore:${targetKey()}:set:${it.section}:${it.mod}`;
   const setItem = (it: Installed, change: { who?: string; on?: boolean }) =>
     run(setKey(it), async () => {
-      const r = await postJson<{ ok?: boolean; error?: string }>("/api/servercontent/set", { mod: it.mod, section: it.section, ...change }).catch(() => ({ error: "Couldn't save it." }));
-      if (r.error) return toast(r.error, true);
-      toast(`${it.name} changed. It applies from the next map.`);
+      const r = await postJson<{ ok?: boolean; error?: string }>("/api/servercontent/set", { mod: it.mod, section: it.section, ...change }).catch(() => ({ error: t("saveFailed") }));
+      if (r.error) return toast(serverText(r), true);
+      toast(t("changedNext", { name: it.name }));
       load();
-    }, `Saving ${it.name}…`);
-  if (failed && !list) return <LoadError text="Couldn't load what's installed." onRetry={load} />;
+    }, tr("getMore:savingName", { name: it.name }));
+  if (failed && !list) return <LoadError text={t("installedLoadFailed")} onRetry={load} />;
   if (!list) return <Skeleton />;
   if (!list.length) return <p className="muted">{empty}</p>;
   return (
     <>
-    {!ON_THIS_COMPUTER && <p className="muted small-note">To remove one, use the computer running Loner-Strike.</p>}
+    {!ON_THIS_COMPUTER && <p className="muted small-note">{t("computerOnly")}</p>}
     <ul className="people installed-list">
       {list.map((it) => (
         <li key={`${it.section}:${it.mod}`}>
           <div className="person">
             <span className="person-name">
               {it.name}
-              <i className="role-badge">{SECTION_NAME[it.section] ?? it.section}</i>
+              <i className="role-badge">{SECTION_NAME()[it.section] ?? it.section}</i>
             </span>
             <span className="person-sub">
-              {it.local ? "Added from a file" : it.author ? `by ${it.author}` : ""}
-              {it.maps?.length ? ` · ${it.maps.length > 3 ? `${it.maps.length} maps` : it.maps.join(", ")}` : ""}
-              {it.date ? ` · added ${new Date(it.date * 1000).toLocaleDateString([], { day: "numeric", month: "short", year: "numeric" })}` : ""}
+              {it.local ? t("addedFromAFile") : it.author ? tr("getMore:byAuthor", { author: it.author }) : ""}
+              {it.maps?.length ? ` · ${it.maps.length > 3 ? tr("getMore:mapCount", { count: it.maps.length }) : it.maps.join(", ")}` : ""}
+              {it.date ? tr("getMore:addedOn", { date: fmtDate(it.date * 1000, { day: "numeric", month: "short", year: "numeric" }) }) : ""}
             </span>
           </div>
           <div className="row">
             {server && it.server && (
               <>
-                <select aria-label={`Who sees ${it.name}`} value={it.who ?? "all"} disabled={busy(setKey(it))} onChange={(e) => setItem(it, { who: e.target.value })}>
-                  {WHO.map(([w, l]) => <option key={w} value={w}>{l}</option>)}
+                <select aria-label={t("whoSees", { name: it.name })} value={it.who ?? "all"} disabled={busy(setKey(it))} onChange={(e) => setItem(it, { who: e.target.value })}>
+                  {WHO().map(([w, l]) => <option key={w} value={w}>{l}</option>)}
                 </select>
-                <Switch on={it.on !== false} label={`${it.name} on`} disabled={busy(setKey(it))} onChange={(v) => setItem(it, { on: v })} />
+                <Switch on={it.on !== false} label={it.on !== false ? tr("getMore:nameOn", { name: it.name }) : tr("getMore:nameOff", { name: it.name })} disabled={busy(setKey(it))} onChange={(v) => setItem(it, { on: v })} />
               </>
             )}
-            {it.url && <a className="btn" href={it.url} target="_blank" rel="noreferrer">Open on GameBanana</a>}
-            {ON_THIS_COMPUTER && <BusyButton className="btn danger" busy={busy(removeKey(it.section, it.mod))} label="Remove" busyLabel="Removing…" onClick={() => remove(it)} />}
+            {it.url && <a className="btn" href={it.url} target="_blank" rel="noreferrer">{t("openOnGamebanana")}</a>}
+            {ON_THIS_COMPUTER && <BusyButton className="btn danger" busy={busy(removeKey(it.section, it.mod))} label={t("remove")} busyLabel={t("removing")} onClick={() => remove(it)} />}
           </div>
         </li>
       ))}
@@ -475,11 +483,12 @@ function InstalledList({ onChanged, server, only, empty = "Nothing downloaded ye
 /** What you have of some kinds of GameBanana content in your own game, with Remove on each
  *  and a way to get more of that kind (Get more, opened on it): a chip per kind when there's
  *  more than one. */
-const KIND_NAMES: Record<string, string> = { skins: "Weapon skins", players: "Player models", sprays: "Sprays", sprites: "Effects", gui: "HUD & menus", sounds: "Sounds", textures: "Textures" };
+const KIND_NAMES = (): Record<string, string> => ({ skins: tr("getMore:weaponSkins"), players: tr("getMore:playerModels"), sprays: tr("getMore:section.sprays.name"), sprites: tr("getMore:effects"), gui: tr("getMore:hudMenus"), sounds: tr("getMore:sounds"), textures: tr("getMore:section.textures.name") });
 export function MyContent({ kinds, title, note, empty }: { kinds: string[]; title: string; note: string; empty: string }) {
+  const { t } = useT("getMore");
   const [kind, setKind] = useState<string>(kinds.length > 1 ? "all" : kinds[0]);
   const these = kind === "all" ? kinds : [kind];
-  const name = kind === "all" ? title.toLowerCase() : KIND_NAMES[kind]?.toLowerCase() ?? kind;
+  const name = kind === "all" ? title.toLowerCase() : KIND_NAMES()[kind]?.toLowerCase() ?? kind;
   // Get more, on this kind (Back comes back here)
   const shop = () => useNav.getState().go("more", these[0]);
   return (
@@ -487,12 +496,12 @@ export function MyContent({ kinds, title, note, empty }: { kinds: string[]; titl
       {/* the heading, its filter and note together (as Get more and Maps have them), then the list */}
       <div>
         <SectionHead title={title} note={note}>
-          <button className="btn" onClick={shop}>{`Get ${name}`}</button>
+          <button className="btn" onClick={shop}>{tr("getMore:getName", { name })}</button>
         </SectionHead>
         {kinds.length > 1 && (
-          <div className="chips" role="group" aria-label="Show">
+          <div className="chips" role="group" aria-label={t("show")}>
             {["all", ...kinds].map((k) => (
-              <button key={k} className="chip" aria-pressed={kind === k} onClick={() => setKind(k)}>{k === "all" ? "All" : KIND_NAMES[k] ?? k}</button>
+              <button key={k} className="chip" aria-pressed={kind === k} onClick={() => setKind(k)}>{k === "all" ? tr("getMore:all") : KIND_NAMES()[k] ?? k}</button>
             ))}
           </div>
         )}
@@ -503,17 +512,19 @@ export function MyContent({ kinds, title, note, empty }: { kinds: string[]; titl
 }
 
 export function MySkins() {
+  const { t } = useT("getMore");
   return (
     <MyContent
       kinds={["skins", "players", "sprays", "sprites", "gui"]}
-      title="Skins & models"
-      note="Weapon skins, player models, sprays, effects and HUD in your game. Only you see them. Removing one puts the game's own back."
-      empty="Nothing here yet: your game uses its own. Get some from GameBanana with the button above."
+      title={t("skinsModels")}
+      note={t("skins.note")}
+      empty={t("skins.none")}
     />
   );
 }
 
 export function ServerSkins() {
+  const { t } = useT("getMore");
   const [shop, setShop] = useState<string | null>(null);
   // a new list after the browser, for what was added there
   const [seen, setSeen] = useState(0);
@@ -522,8 +533,8 @@ export function ServerSkins() {
       <GetMore
         server
         only={[shop]}
-        title={shop === "skins" ? "Get weapon skins" : "Get player models"}
-        back={{ label: "Back to skins & models", go: () => { setShop(null); setSeen((n) => n + 1); } }}
+        title={shop === "skins" ? t("getWeaponSkins") : t("getPlayerModels")}
+        back={{ label: t("skins.back"), go: () => { setShop(null); setSeen((n) => n + 1); } }}
         onInstalled={() => {}}
       />
     );
@@ -531,21 +542,21 @@ export function ServerSkins() {
   return (
     <div className="stack">
       <div>
-        <SectionHead docs="skins" title="Skins & models" note="Weapon skins and player models this server uses. Players download them when they join. Changes apply from the next map.">
+        <SectionHead docs="skins" title={t("skinsModels")} note={t("skins.noteServer")}>
           <span className="row">
-            <button className="btn" onClick={() => setShop("skins")}>Get weapon skins</button>
-            <button className="btn" onClick={() => setShop("players")}>Get player models</button>
+            <button className="btn" onClick={() => setShop("skins")}>{t("getWeaponSkins")}</button>
+            <button className="btn" onClick={() => setShop("players")}>{t("getPlayerModels")}</button>
           </span>
         </SectionHead>
         <SlotsBar />
-        <p className="muted small-note">Modes with their own models keep them: nothing changes in Paintball, Hide and Seek, Base Builder or the zombie modes, and Superhero and Warcraft 3 keep their own player models.</p>
+        <p className="muted small-note">{t("modesKeepModels")}</p>
       </div>
       <InstalledList
         key={seen}
         server
         only={["skins", "players"]}
         onChanged={() => {}}
-        empty="This server uses the game's own skins and models. Get some above: they go in under their own names, so the game's files stay as they are."
+        empty={t("skins.noneServer")}
       />
     </div>
   );

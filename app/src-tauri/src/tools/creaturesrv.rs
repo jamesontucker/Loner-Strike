@@ -215,9 +215,9 @@ pub fn carry_types(local_game: &Path, game: &str, server_game: &Path, id: &str, 
             continue;
         }
         if let Some(d) = dest.parent() {
-            std::fs::create_dir_all(d).map_err(|e| format!("Couldn't copy {rel} ({e})."))?;
+            std::fs::create_dir_all(d).map_err(|e| crate::i18n::Msg::new("extras.couldntCopy", "Couldn't copy {{path}} ({{reason}}).").arg("path", &rel).arg("reason", &e).en())?;
         }
-        std::fs::copy(&src, &dest).map_err(|e| format!("Couldn't copy {rel} ({e})."))?;
+        std::fs::copy(&src, &dest).map_err(|e| crate::i18n::Msg::new("extras.couldntCopy", "Couldn't copy {{path}} ({{reason}}).").arg("path", &rel).arg("reason", &e).en())?;
         wrote.push(rel.clone());
     }
     // the block, written the way creaturepack reads it back
@@ -237,10 +237,10 @@ pub fn carry_types(local_game: &Path, game: &str, server_game: &Path, id: &str, 
     let text = cp::join_blocks(&user, &blocks);
     crate::safety::before(TOOL, &format!("Add {what} to a server"), &server_ini_path);
     if let Some(d) = server_ini_path.parent() {
-        std::fs::create_dir_all(d).map_err(|e| format!("Couldn't save creatures.ini ({e})."))?;
+        std::fs::create_dir_all(d).map_err(|e| crate::i18n::Msg::new("tools.creaturepack.couldntSaveCreaturesIni", "Couldn't save creatures.ini ({{reason}}).").arg("reason", &e).en())?;
     }
     crate::sys::make_writable(&server_ini_path);
-    crate::sys::write_latin1_atomic(&server_ini_path, &text).map_err(|e| format!("Couldn't save creatures.ini ({e})."))?;
+    crate::sys::write_latin1_atomic(&server_ini_path, &text).map_err(|e| crate::i18n::Msg::new("tools.creaturepack.couldntSaveCreaturesIni", "Couldn't save creatures.ini ({{reason}}).").arg("reason", &e).en())?;
     Ok(json!({"types": types, "kept": kept, "skipped": skipped}))
 }
 

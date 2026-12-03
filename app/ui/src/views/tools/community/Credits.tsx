@@ -6,14 +6,16 @@ import { useState } from "react";
 import { BusyButton, useToast } from "../../../ui";
 import { useBusy } from "../common/api";
 import { notePermission, type CreditAsset } from "./communityApi";
+import { tr, type Vars } from "../../../i18n";
+const tx = (k: string, v?: Vars) => tr(k, v, "community");
 
-const SOURCE: Record<string, string> = {
-  gamebanana: "GameBanana download",
-  community: "Loner-Strike Community",
-  manual: "Credited by you",
-  unknown: "Where's this from?",
-};
-const VERDICT: Record<string, [string, string]> = { ok: ["ok", "Can be shared"], ask: ["warn", "Ask first"], no: ["bad", "Not allowed"] };
+const SOURCE = (): Record<string, string> => ({
+  gamebanana: tx("source.gamebanana"),
+  community: tx("source.community"),
+  manual: tx("source.manual"),
+  unknown: tx("source.unknown"),
+});
+const VERDICT = (): Record<string, [string, string]> => ({ ok: ["ok", tx("shared")], ask: ["warn", tx("verdictAsk")], no: ["bad", tx("verdictNo")] });
 
 function Row({ a, onChanged }: { a: CreditAsset; onChanged: () => void }) {
   const toast = useToast();
@@ -23,9 +25,9 @@ function Row({ a, onChanged }: { a: CreditAsset; onChanged: () => void }) {
   const [page, setPage] = useState("");
   const { working, run } = useBusy();
   const granted = !!a.permission?.granted;
-  const v = granted ? (["ok", "Permission recorded"] as [string, string]) : VERDICT[a.verdict] ?? ["ok", ""];
+  const v = granted ? (["ok", tx("permissionRecorded")] as [string, string]) : VERDICT()[a.verdict] ?? ["ok", ""];
   const save = () =>
-    run("Saving…", async () => {
+    run(tx("saving"), async () => {
       const r =
         a.source === "unknown"
           ? await notePermission({ key: `sha:${a.sha256}`, granted: false, note: "", authors: [{ name: who.trim(), role: "", url: "" }], page: page.trim() })
@@ -35,7 +37,7 @@ function Row({ a, onChanged }: { a: CreditAsset; onChanged: () => void }) {
       onChanged();
     });
   const clear = () =>
-    run("Saving…", async () => {
+    run(tx("saving"), async () => {
       const r = await notePermission({ key: a.page, granted: false, note: "" });
       if (r.error) return toast(r.error, true);
       onChanged();
@@ -46,10 +48,10 @@ function Row({ a, onChanged }: { a: CreditAsset; onChanged: () => void }) {
       <div className="cm-credit-main">
         <code>{a.rel}</code>
         <span className="small-note">
-          {SOURCE[a.source] ?? a.source}
+          {SOURCE()[a.source] ?? a.source}
           {a.name ? `: ${a.name}` : ""}
           {a.authors.length ? ` · ${a.authors.map((x) => x.name).join(", ")}` : ""}
-          {a.page ? <> · <a href={a.page} target="_blank" rel="noreferrer">page</a></> : null}
+          {a.page ? <> · <a href={a.page} target="_blank" rel="noreferrer">{tx("pageLink")}</a></> : null}
         </span>
         {v[1] && <span className={`cm-line ${v[0]} small-note`}>{v[1]}{granted && a.permission?.note ? `: ${a.permission.note}` : ""}</span>}
         {!granted && a.verdict !== "ok" && <span className="muted small-note">{a.why}</span>}
@@ -57,9 +59,9 @@ function Row({ a, onChanged }: { a: CreditAsset; onChanged: () => void }) {
       {canNote && !open && (
         <div className="row">
           {granted ? (
-            <BusyButton className="btn small" busy={working !== null} busyLabel="Saving…" label="Clear permission" onClick={clear} />
+            <BusyButton className="btn small" busy={working !== null} busyLabel={tx("saving")} label={tx("clearPermission")} onClick={clear} />
           ) : (
-            <button className="btn small" onClick={() => setOpen(true)}>{a.source === "unknown" ? "Add credit…" : "Permission granted…"}</button>
+            <button className="btn small" onClick={() => setOpen(true)}>{a.source === "unknown" ? tx("addCredit") : tx("permissionGranted")}</button>
           )}
         </div>
       )}
@@ -67,14 +69,14 @@ function Row({ a, onChanged }: { a: CreditAsset; onChanged: () => void }) {
         <form className="cm-credit-form" onSubmit={(e) => { e.preventDefault(); save(); }}>
           {a.source === "unknown" ? (
             <>
-              <input value={who} maxLength={60} onChange={(e) => setWho(e.target.value)} placeholder="Who made it" aria-label="Who made it" />
-              <input value={page} maxLength={200} onChange={(e) => setPage(e.target.value)} placeholder="Its GameBanana page (optional)" aria-label="Its page" />
+              <input value={who} maxLength={60} onChange={(e) => setWho(e.target.value)} placeholder={tx("whoMade")} aria-label={tx("whoMade")} />
+              <input value={page} maxLength={200} onChange={(e) => setPage(e.target.value)} placeholder={tx("gamebananaPageOptional")} aria-label={tx("page")} />
             </>
           ) : (
-            <input value={note} maxLength={300} onChange={(e) => setNote(e.target.value)} placeholder="How you got permission: who said yes, where, when" aria-label="How you got permission" />
+            <input value={note} maxLength={300} onChange={(e) => setNote(e.target.value)} placeholder={tx("gotPermissionSaidYes")} aria-label={tx("gotPermission")} />
           )}
-          <BusyButton type="submit" className="btn small primary" busy={working !== null} busyLabel="Saving…" label="Save" disabled={a.source === "unknown" ? !who.trim() : !note.trim()} />
-          <button type="button" className="btn small" onClick={() => setOpen(false)}>Cancel</button>
+          <BusyButton type="submit" className="btn small primary" busy={working !== null} busyLabel={tx("saving")} label={tx("save")} disabled={a.source === "unknown" ? !who.trim() : !note.trim()} />
+          <button type="button" className="btn small" onClick={() => setOpen(false)}>{tx("cancel")}</button>
         </form>
       )}
     </li>
@@ -87,8 +89,8 @@ export function CreditsPanel({ assets, onChanged }: { assets: CreditAsset[]; onC
   if (!shown.length) return null;
   return (
     <section className="cm-credits">
-      <h4>Credits for the files it uses</h4>
-      <p className="muted small-note">Loner-Strike traces each file to where it came from. The credits go into the package's README, the GameBanana form and the Community listing.</p>
+      <h4>{tx("creditsFilesUses")}</h4>
+      <p className="muted small-note">{tx("lonerStrikeTracesFile")}</p>
       <ul>{shown.map((a) => <Row key={a.rel} a={a} onChanged={onChanged} />)}</ul>
     </section>
   );

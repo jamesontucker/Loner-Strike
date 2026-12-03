@@ -14,6 +14,7 @@ import { duplicateWith, frame, selectIds } from "./commands";
 import { deleteSelection, hideSelection, isolateSelection } from "./Panels";
 import { cmd2, useP5 } from "./p5store";
 import { keyOf, originOf, useEditor } from "./store";
+import { tr } from "../../../i18n";
 
 const PAGE = 300;
 type Ids = { brushes: number[]; entities: number[] };
@@ -26,16 +27,7 @@ type Row =
 type Filter = "all" | "entities" | "brushes" | "lights" | "spawns" | "triggers" | "hidden" | "locked";
 type SortCol = "name" | "type" | "texture";
 
-const FILTERS: [Filter, string][] = [
-  ["all", "All"],
-  ["entities", "Entities"],
-  ["brushes", "Brushes"],
-  ["lights", "Lights"],
-  ["spawns", "Spawns"],
-  ["triggers", "Triggers"],
-  ["hidden", "Hidden"],
-  ["locked", "Locked"],
-];
+const FILTERS: Filter[] = ["all", "entities", "brushes", "lights", "spawns", "triggers", "hidden", "locked"];
 
 // ---- icons ---------------------------------------------------------------------------------
 
@@ -188,7 +180,7 @@ export function OutlinePanel({ extra }: { extra?: ReactNode }) {
     };
     const top = childGroups(null);
     if (top.length) {
-      out.push({ kind: "head", key: "h-groups", label: "Folders", count: top.length, dropToTop: false });
+      out.push({ kind: "head", key: "h-groups", get label() { return tr("editor:outlinePanel.folders"); }, count: top.length, dropToTop: false });
       if (open["groups"] ?? true) top.forEach((g) => pushGroup(g, 0));
     }
     const loose = sortE(entsIn(null));
@@ -201,10 +193,10 @@ export function OutlinePanel({ extra }: { extra?: ReactNode }) {
     };
     const solid = loose.filter((e) => e.brushes.length);
     const point = loose.filter((e) => !e.brushes.length);
-    section("solid", "Brush entities", solid.map((e) => () => pushEntity(e, 0)), solid.length);
-    section("point", "Point entities", point.map((e) => () => pushEntity(e, 0)), point.length);
+    section("solid", tr("editor:outlinePanel.brushEntities"), solid.map((e) => () => pushEntity(e, 0)), solid.length);
+    section("point", tr("editor:outlinePanel.pointEntities"), point.map((e) => () => pushEntity(e, 0)), point.length);
     const world = sortB(brushesIn(null));
-    section("world", "World brushes", world.map((b) => () => out.push({ kind: "brush", key: `b${b.id}`, depth: 0, b, inEntity: false })), world.length);
+    section("world", tr("editor:outlinePanel.worldBrushes"), world.map((b) => () => out.push({ kind: "brush", key: `b${b.id}`, depth: 0, b, inEntity: false })), world.length);
     return out;
   }, [doc, filter, query, hidden, locked, meshes, open, more, sort]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -277,7 +269,7 @@ export function OutlinePanel({ extra }: { extra?: ReactNode }) {
     if ((ev.target as HTMLElement).closest("button, input")) return;
     const start = { x: ev.clientX, y: ev.clientY };
     const payload = r.kind === "group" ? { brushes: [] as number[], entities: [] as number[], groups: [r.g.id] } : isOn(r) ? { brushes: s.sel.brushes, entities: s.sel.entities, groups: [] as number[] } : { ...idsOf(r), groups: [] as number[] };
-    const label = r.kind === "group" ? r.g.name : payload.brushes.length + payload.entities.length > 1 ? `${payload.brushes.length + payload.entities.length} things` : r.kind === "entity" ? nameOfE(r.e) || r.e.classname : `Brush ${r.kind === "brush" ? r.b.id : ""}`;
+    const label = r.kind === "group" ? r.g.name : payload.brushes.length + payload.entities.length > 1 ? tr("editor:outlinePanel.things", { count: payload.brushes.length + payload.entities.length }) : r.kind === "entity" ? nameOfE(r.e) || r.e.classname : tr("editor:outlinePanel.brushN", { id: r.kind === "brush" ? r.b.id : "" });
     let on = false;
     const targetAt = (x: number, y: number) => (document.elementFromPoint(x, y) as HTMLElement | null)?.closest<HTMLElement>("[data-ol-drop]") ?? null;
     const move = (m: PointerEvent) => {
@@ -331,7 +323,7 @@ export function OutlinePanel({ extra }: { extra?: ReactNode }) {
       const k = r.key.slice(2);
       const isOpen = open[k] ?? true;
       return (
-        <div key={r.key} className={`ed-ol-head${dragOver === r.key ? " drop" : ""}`} {...(r.dropToTop ? dropOn(r.key, null) : {})} title={r.dropToTop ? "Drop things here to take them out of their folder" : undefined}>
+        <div key={r.key} className={`ed-ol-head${dragOver === r.key ? " drop" : ""}`} {...(r.dropToTop ? dropOn(r.key, null) : {})} title={r.dropToTop ? tr("editor:outlinePanel.dropThingsHereToTake") : undefined}>
           <button type="button" className="ed-ol-twist" aria-expanded={isOpen} aria-label={`${isOpen ? "Fold" : "Unfold"} ${r.label}`} onClick={() => setOpen((o) => ({ ...o, [k]: !isOpen }))}>
             {isOpen ? "▾" : "▸"}
           </button>
@@ -343,15 +335,15 @@ export function OutlinePanel({ extra }: { extra?: ReactNode }) {
     if (r.kind === "more") {
       return (
         <button key={r.key} type="button" className="btn small ed-ol-more" onClick={() => setMore((x) => ({ ...x, [r.section]: (x[r.section] ?? PAGE) + PAGE }))}>
-          Show more ({r.left} left)
+          {tr("editor:outlinePanel.showMoreLeft", { count: r.left })}
         </button>
       );
     }
     const on = isOn(r);
     const hid = hiddenOf(r);
     const lck = lockedOf(r);
-    const name = r.kind === "group" ? r.g.name : r.kind === "entity" ? nameOfE(r.e) || r.e.classname : `Brush ${r.b.id}`;
-    const type = r.kind === "group" ? `Folder · ${r.count}` : r.kind === "entity" ? (r.e.brushes.length ? `${r.e.classname} · ${r.e.brushes.length}` : r.e.classname) : dims(r.b);
+    const name = r.kind === "group" ? r.g.name : r.kind === "entity" ? nameOfE(r.e) || r.e.classname : tr("editor:outlinePanel.brushN", { id: r.b.id });
+    const type = r.kind === "group" ? tr("editor:outlinePanel.folderCount", { count: r.count }) : r.kind === "entity" ? (r.e.brushes.length ? `${r.e.classname} · ${r.e.brushes.length}` : r.e.classname) : dims(r.b);
     const tex = r.kind === "entity" ? entTex(r.e) : r.kind === "brush" ? texOf(r.b.id).slice(0, 2).join(", ") + (texOf(r.b.id).length > 2 ? "…" : "") : "";
     const icon = r.kind === "group" ? (open[r.key] ? "folderOpen" : "folder") : r.kind === "entity" ? iconOf(r.e) : "brush";
     const canOpen = r.kind === "group" || (r.kind === "entity" && r.e.brushes.length > 0);
@@ -381,7 +373,7 @@ export function OutlinePanel({ extra }: { extra?: ReactNode }) {
         data-key={r.key}
       >
         {canOpen ? (
-          <button type="button" className="ed-ol-twist" aria-label={isOpen ? "Fold" : "Unfold"} onClick={(ev) => (ev.stopPropagation(), setOpen((o) => ({ ...o, [r.key]: !isOpen })))} onDoubleClick={(ev) => ev.stopPropagation()}>
+          <button type="button" className="ed-ol-twist" aria-label={isOpen ? tr("editor:outlinePanel.fold") : tr("editor:outlinePanel.unfold")} onClick={(ev) => (ev.stopPropagation(), setOpen((o) => ({ ...o, [r.key]: !isOpen })))} onDoubleClick={(ev) => ev.stopPropagation()}>
             {isOpen ? "▾" : "▸"}
           </button>
         ) : (
@@ -411,10 +403,10 @@ export function OutlinePanel({ extra }: { extra?: ReactNode }) {
         <span className="ed-ol-tex muted">{tex}</span>
         {r.kind !== "brush" || !r.inEntity ? (
           <span className="ed-ol-toggles">
-            <button type="button" className={`ed-ol-eye${hid ? " off" : ""}`} title={hid ? "Hidden: show it" : "Hide it in the views"} aria-label={hid ? "Show" : "Hide"} aria-pressed={hid} onClick={(ev) => (ev.stopPropagation(), live.current!.toggleHide(r))} onDoubleClick={(ev) => ev.stopPropagation()}>
+            <button type="button" className={`ed-ol-eye${hid ? " off" : ""}`} title={hid ? tr("editor:outlinePanel.hiddenShow") : tr("editor:outlinePanel.hideItInTheViews")} aria-label={hid ? tr("editor:outlinePanel.show") : tr("editor:outlinePanel.hide")} aria-pressed={hid} onClick={(ev) => (ev.stopPropagation(), live.current!.toggleHide(r))} onDoubleClick={(ev) => ev.stopPropagation()}>
               <Icon d={hid ? "eyeOff" : "eye"} />
             </button>
-            <button type="button" className={`ed-ol-lock${lck ? " on" : ""}`} title={lck ? "Locked (can't be picked in the views): unlock" : "Lock (can't be picked in the views)"} aria-label={lck ? "Unlock" : "Lock"} aria-pressed={lck} onClick={(ev) => (ev.stopPropagation(), live.current!.toggleLock(r))} onDoubleClick={(ev) => ev.stopPropagation()}>
+            <button type="button" className={`ed-ol-lock${lck ? " on" : ""}`} title={lck ? tr("editor:outlinePanel.lockedCantBePicked") : tr("editor:outlinePanel.lockCantBePicked")} aria-label={lck ? tr("editor:outlinePanel.unlock") : tr("editor:outlinePanel.lock")} aria-pressed={lck} onClick={(ev) => (ev.stopPropagation(), live.current!.toggleLock(r))} onDoubleClick={(ev) => ev.stopPropagation()}>
               <Icon d={lck ? "lock" : "unlock"} />
             </button>
           </span>
@@ -432,44 +424,44 @@ export function OutlinePanel({ extra }: { extra?: ReactNode }) {
     const ids = idsOf(r);
     const groups = doc.groups;
     return [
-      ["Frame", () => look(r)],
-      r.kind === "group" || r.kind === "entity" ? ["Rename… (F2)", () => setRenaming(r.key)] : undefined,
-      ["Select same type", () => void cmd2({ op: "similar", ...ids, similar: { by: "class" } }).then((x) => x.select && selectIds(x.select))],
+      [tr("editor:outlinePanel.frame"), () => look(r)],
+      r.kind === "group" || r.kind === "entity" ? [tr("editor:outlinePanel.renameF2"), () => setRenaming(r.key)] : undefined,
+      [tr("editor:outlinePanel.selectSameType"), () => void cmd2({ op: "similar", ...ids, similar: { by: "class" } }).then((x) => x.select && selectIds(x.select))],
       null,
-      ["Duplicate", () => void duplicateWith([s.grid, s.grid, 0])],
-      ["Delete", () => deleteSelection()],
+      [tr("editor:outlinePanel.duplicate"), () => void duplicateWith([s.grid, s.grid, 0])],
+      [tr("editor:outlinePanel.delete"), () => deleteSelection()],
       null,
-      [hiddenOf(r) ? "Show" : "Hide", () => toggleHide(r)],
-      ["Hide everything else", () => isolateSelection()],
-      ["Hide what's picked", () => hideSelection()],
-      [lockedOf(r) ? "Unlock" : "Lock", () => toggleLock(r)],
+      [tr(hiddenOf(r) ? "editor:outlinePanel.show" : "editor:outlinePanel.hide"), () => toggleHide(r)],
+      [tr("editor:outlinePanel.hideEverythingElse"), () => isolateSelection()],
+      [tr("editor:outlinePanel.hideWhatsPicked"), () => hideSelection()],
+      [tr(lockedOf(r) ? "editor:outlinePanel.unlock" : "editor:outlinePanel.lock"), () => toggleLock(r)],
       null,
-      ["New folder from what's picked", () => void s.cmd({ op: "group", name: `Folder ${groups.length + 1}`, brushes: s.sel.brushes, entities: s.sel.entities })],
-      ...groups.slice(0, 12).map((g): [string, () => void] => [`Move to “${g.name}”`, () => void cmd2({ op: "move_to_group", group: g.id, brushes: s.sel.brushes, entities: s.sel.entities, groups: r.kind === "group" ? [r.g.id] : [] })]),
-      r.kind !== "group" && (r.kind === "entity" ? r.e.group != null : r.kind === "brush" && r.b.group != null) ? ["Take out of its folder", () => void cmd2({ op: "move_to_group", group: null, brushes: s.sel.brushes, entities: s.sel.entities, groups: [] })] : undefined,
-      r.kind === "group" ? ["Ungroup (keep what's in it)", () => void s.cmd({ op: "ungroup", group: r.g.id })] : undefined,
+      [tr("editor:outlinePanel.newFolderFromWhatsPicked"), () => void s.cmd({ op: "group", name: tr("editor:outlinePanel.folderN", { n: groups.length + 1 }), brushes: s.sel.brushes, entities: s.sel.entities })],
+      ...groups.slice(0, 12).map((g): [string, () => void] => [tr("editor:outlinePanel.move", { name: g.name }), () => void cmd2({ op: "move_to_group", group: g.id, brushes: s.sel.brushes, entities: s.sel.entities, groups: r.kind === "group" ? [r.g.id] : [] })]),
+      r.kind !== "group" && (r.kind === "entity" ? r.e.group != null : r.kind === "brush" && r.b.group != null) ? [tr("editor:outlinePanel.takeOutOfItsFolder"), () => void cmd2({ op: "move_to_group", group: null, brushes: s.sel.brushes, entities: s.sel.entities, groups: [] })] : undefined,
+      r.kind === "group" ? [tr("editor:outlinePanel.ungroupKeepWhats"), () => void s.cmd({ op: "ungroup", group: r.g.id })] : undefined,
     ];
   };
 
   return (
     <section className="tools-panel editor-outline ed-outline">
       <div className="ed-ol-top">
-        <input type="search" placeholder="Find a name, type or texture" title="Find by name, type, texture or number" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Find in the map" />
-        <select value={filter} onChange={(e) => setFilter(e.target.value as Filter)} aria-label="Show only" title="Show only one kind">
-          {FILTERS.map(([id, l]) => (
+        <input type="search" placeholder={tr("editor:outlinePanel.findANameType")} title={tr("editor:outlinePanel.findByNameTypeTexture")} value={q} onChange={(e) => setQ(e.target.value)} aria-label={tr("editor:outlinePanel.findInTheMap")} />
+        <select value={filter} onChange={(e) => setFilter(e.target.value as Filter)} aria-label={tr("editor:outlinePanel.showOnly")} title={tr("editor:outlinePanel.showOnlyOneKind")}>
+          {FILTERS.map((id) => (
             <option key={id} value={id}>
-              {id === "hidden" && nHidden ? `${l} (${nHidden})` : id === "locked" && nLocked ? `${l} (${nLocked})` : l}
+              {id === "hidden" && nHidden ? tr("editor:outlinePanel.filterCount", { label: tr(`editor:outlinePanel.filter.${id}`), count: nHidden }) : id === "locked" && nLocked ? tr("editor:outlinePanel.filterCount", { label: tr(`editor:outlinePanel.filter.${id}`), count: nLocked }) : tr(`editor:outlinePanel.filter.${id}`)}
             </option>
           ))}
         </select>
       </div>
       {extra}
       <div className="ed-ol-cols" role="row">
-        <button type="button" onClick={() => sortBy("name")} title="Sort by name (again: reverse, third time: map order)">
-          Name{arrow("name")}
+        <button type="button" onClick={() => sortBy("name")} title={tr("editor:outlinePanel.sortByNameAgainReverse")}>
+          {tr("editor:outlinePanel.name")}{arrow("name")}
         </button>
-        <button type="button" onClick={() => sortBy("type")}>Type{arrow("type")}</button>
-        <button type="button" onClick={() => sortBy("texture")}>Texture{arrow("texture")}</button>
+        <button type="button" onClick={() => sortBy("type")}>{tr("editor:outlinePanel.type")}{arrow("type")}</button>
+        <button type="button" onClick={() => sortBy("texture")}>{tr("editor:outlinePanel.texture")}{arrow("texture")}</button>
         <span className="ed-ol-cols-icons" aria-hidden="true">
           <Icon d="eye" />
           <Icon d="lock" />
@@ -479,7 +471,7 @@ export function OutlinePanel({ extra }: { extra?: ReactNode }) {
         className="ed-ol-tree"
         ref={tree}
         role="tree"
-        aria-label="Everything in the map"
+        aria-label={tr("editor:outlinePanel.everythingInTheMap")}
         aria-multiselectable
         onKeyDown={(e) => {
           if (e.key === "F2") {
@@ -492,12 +484,12 @@ export function OutlinePanel({ extra }: { extra?: ReactNode }) {
         {rows.map(rowEl)}
       </div>
       <p className="small-note muted ed-ol-foot">
-        {total} things · {sel.brushes.length + sel.entities.length} picked{nHidden ? ` · ${nHidden} hidden` : ""}. Double-click to frame; right-click for more; drag onto a folder.
+        {tr("editor:outlinePanel.footLine", { stats: [tr("editor:outlinePanel.things", { count: total }), tr("editor:outlinePanel.pickedCount", { count: sel.brushes.length + sel.entities.length }), ...(nHidden ? [tr("editor:outlinePanel.hiddenCount", { count: nHidden })] : [])].join(" · ") })}
       </p>
       {ghost && (
         <div className="ed-dock-ghost" style={{ left: ghost.x + 12, top: ghost.y + 10, zIndex: 80 }}>
           {ghost.label}
-          <span className="muted"> {ghost.ok ? "· into this folder" : "· onto a folder"}</span>
+          <span className="muted"> {ghost.ok ? tr("editor:outlinePanel.intoThisFolder") : "· onto a folder"}</span>
         </div>
       )}
       {menu && (

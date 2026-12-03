@@ -6,6 +6,7 @@ import { create } from "zustand";
 import type { Vec3 } from "../viewer/coords";
 import * as api from "./editorApi";
 import type { Checks, CmdResult, Doc, DocChanges, DocState, MeshBrush, MeshFace, MeshUpdate } from "./editorApi";
+import { serverList, tr } from "../../../i18n";
 
 export type ToolId = "select" | "move" | "rotate" | "scale" | "vertex" | "box" | "shape" | "clip" | "entity" | "texture" | "measure" | "hint";
 export type ShapeKind = "cylinder" | "wedge" | "spike" | "sphere" | "arch" | "cone" | "torus"; // Parity A: cone, torus
@@ -488,7 +489,7 @@ export const useEditor = create<EditorState>((set, get) => ({
       await get().syncMeshes(() => {
         if (r.state) mergeState(r.state);
         if (!get().applyChanges(r.changes)) catchUp = true; // P5 (perf)
-        if (r.label) get().notify(`Undid ${r.label.toLowerCase()}`);
+        if (r.label) get().notify(tr("editor:store.undid", { what: r.label.toLowerCase() }));
         if (!catchUp) settle();
       });
       if (catchUp) await get().catchUp();
@@ -517,7 +518,7 @@ export const useEditor = create<EditorState>((set, get) => ({
       await get().syncMeshes(() => {
         if (r.state) mergeState(r.state);
         if (!get().applyChanges(r.changes)) catchUp = true; // P5 (perf)
-        if (r.label) get().notify(`Redid ${r.label.toLowerCase()}`);
+        if (r.label) get().notify(tr("editor:store.redid", { what: r.label.toLowerCase() }));
         if (!catchUp) settle();
       });
       if (catchUp) await get().catchUp();
@@ -528,29 +529,32 @@ export const useEditor = create<EditorState>((set, get) => ({
   },
 
   file: async (what) => {
-    const labels = { new: "Starting a new map…", open: "Opening…", import: "Importing…", save: "Saving…", saveAs: "Saving…", export: "Exporting…", recover: "Recovering…" } as const;
+    const labels = { new: tr("editor:store.busy.new"), open: tr("editor:store.busy.open"), import: tr("editor:store.busy.import"), save: tr("editor:store.busy.save"), saveAs: tr("editor:store.busy.save"), export: tr("editor:store.busy.export"), recover: tr("editor:store.busy.recover") };
     // P5 (QA4-A): a file action while another runs (Import clicked during "Starting a new map…")
     // waits for it and then runs, instead of doing nothing; a second one replaces the first
     const busy = get().fileBusy;
     if (busy) {
       fileQueued = what;
-      get().notify(`${busy.replace(/…$/, "")} first. ${typeof what === "number" ? "Opening it" : labels[what].replace(/…$/, "")} right after.`);
+      // the actions are named by store.task.* (the busy labels stay as translated, "…" and all)
+      const nowId = (Object.keys(labels) as (keyof typeof labels)[]).find((k) => labels[k] === busy);
+      const nextId = typeof what === "number" ? "open" : what === "saveAs" ? "save" : what;
+      get().notify(tr("editor:store.queued", { now: nowId ? tr(`editor:store.task.${nowId === "saveAs" ? "save" : nowId}`) : busy, next: tr(`editor:store.task.${nextId}`) }));
       return;
     }
-    set({ fileBusy: typeof what === "number" ? "Opening…" : labels[what] });
+    set({ fileBusy: typeof what === "number" ? labels.open : labels[what] });
     try {
       if (what === "save" || what === "saveAs") {
         const r = await api.saveProject(what === "saveAs");
         if (r.error) return get().notify(r.error, true);
         if (r.cancelled) return;
         if (r.state) mergeState(r.state);
-        get().notify(`Saved ${r.file ?? ""}`.trim());
+        get().notify(r.file ? tr("editor:store.saved", { file: r.file }) : tr("editor:store.savedNoName"));
         return;
       }
       if (what === "export") {
         const r = await api.exportMap();
         if (r.error) return get().notify(r.error, true);
-        if (!r.cancelled) get().notify(`Exported ${r.file ?? "the .map"}. Open it in any GoldSrc map compiler.`);
+        if (!r.cancelled) get().notify(tr("editor:store.exported", { file: r.file ?? tr("editor:store.theMap") }));
         return;
       }
       const r =
@@ -560,7 +564,7 @@ export const useEditor = create<EditorState>((set, get) => ({
       await get().load();
       // P5: what an imported map is missing (models, sprites, sounds), said at once
       const notes = (r as { notes?: string[] }).notes;
-      if (notes?.length) get().notify(`Imported. ${notes.join(" ")}`, true);
+      if (notes?.length) get().notify(tr("editor:store.imported", { notes: serverList(r, "notes").join(" ") }), true);
     } finally {
       set({ fileBusy: null });
       const next = fileQueued;

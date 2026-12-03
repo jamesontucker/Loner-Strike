@@ -70,10 +70,10 @@ fn hex(s: &str) -> Option<[u8; 3]> {
 /// One picture from the page (a data: URL or bare base64), refusing huge or unreadable ones.
 pub fn picture(data: &str) -> Result<RgbaImage, String> {
     let b64 = data.split_once("base64,").map_or(data, |x| x.1);
-    let bytes = base64::engine::general_purpose::STANDARD.decode(b64.trim().as_bytes()).map_err(|_| "A picture couldn't be read.".to_string())?;
-    let mut r = image::ImageReader::new(std::io::Cursor::new(bytes)).with_guessed_format().map_err(|_| "A picture couldn't be read.".to_string())?;
+    let bytes = base64::engine::general_purpose::STANDARD.decode(b64.trim().as_bytes()).map_err(|_| crate::i18n::Msg::new("tools.spritemaker.aPictureCouldntBeRead", "A picture couldn't be read.").en())?;
+    let mut r = image::ImageReader::new(std::io::Cursor::new(bytes)).with_guessed_format().map_err(|_| crate::i18n::Msg::new("tools.spritemaker.aPictureCouldntBeRead", "A picture couldn't be read.").en())?;
     if r.format().is_none() {
-        return Err("That isn't a picture the Sprite maker reads. Use PNG, JPEG, BMP, TGA or WebP.".into());
+        return Err(crate::i18n::Msg::new("tools.spritemaker.isntPictureSpriteMaker", "That isn't a picture the Sprite maker reads. Use PNG, JPEG, BMP, TGA or WebP.").en().into());
     }
     let mut limits = image::Limits::default();
     limits.max_image_width = Some(MAX_PICTURE);
@@ -112,16 +112,16 @@ pub fn build(req: &BuildReq) -> Result<Value, String> {
         "additive" => TexFormat::Additive,
         "indexalpha" => TexFormat::IndexAlpha,
         "alphatest" => TexFormat::AlphaTest,
-        _ => return Err("Pick a render format: normal, additive, index alpha or alpha test.".into()),
+        _ => return Err(crate::i18n::Msg::new("tools.spritemaker.pickARenderFormatNormal", "Pick a render format: normal, additive, index alpha or alpha test.").en().into()),
     };
     if !(0..=4).contains(&req.orientation) {
-        return Err("Pick how it faces: 0 to 4.".into());
+        return Err(crate::i18n::Msg::new("tools.spritemaker.pickHowFaces", "Pick how it faces: 0 to 4.").en().into());
     }
     let fit = match req.fit.as_str() {
         "" | "contain" => Fit::Contain,
         "cover" => Fit::Cover,
         "stretch" => Fit::Stretch,
-        _ => return Err("Pick how pictures fit: contain, cover or stretch.".into()),
+        _ => return Err(crate::i18n::Msg::new("tools.spritemaker.pickHowPicturesFitContain", "Pick how pictures fit: contain, cover or stretch.").en().into()),
     };
     let key = match req.key.as_deref().filter(|k| !k.is_empty()) {
         Some(k) => Some(hex(k).ok_or("The clear color isn't a color (#rrggbb).")?),
@@ -135,7 +135,7 @@ pub fn build(req: &BuildReq) -> Result<Value, String> {
     let o = Options { width: req.width, height: req.height, orientation: req.orientation, format, fit, key, tint };
     let made = sprwrite::make(&pictures, &o)?;
     // the preview is the file read back, so what you see is what the game gets
-    let s = spr::parse(&made.bytes, false).map_err(|e| format!("The sprite came out wrong ({e})."))?;
+    let s = spr::parse(&made.bytes, false).map_err(|e| crate::i18n::Msg::new("tools.spritemaker.theSpriteCameOutWrong", "The sprite came out wrong ({{reason}}).").arg("reason", &e).en())?;
     let mut preview = Vec::new();
     for i in 0..s.frames.len() {
         let (w, h, px) = s.rgba(i).ok_or("The sprite came out wrong.")?;
@@ -160,7 +160,7 @@ async fn api_build(h: HeaderMap, Json(req): Json<BuildReq>) -> Response {
     if !crate::panel_api::from_panel(&h) {
         return (StatusCode::FORBIDDEN, Json(json!({"error": "forbidden"}))).into_response();
     }
-    let r = tokio::task::spawn_blocking(move || build(&req)).await.unwrap_or_else(|_| Err("The sprite couldn't be made.".into()));
+    let r = tokio::task::spawn_blocking(move || build(&req)).await.unwrap_or_else(|_| Err(crate::i18n::Msg::new("tools.spritemaker.theSpriteCouldntBeMade", "The sprite couldn't be made.").en().into()));
     match r {
         Ok(v) => Json(v).into_response(),
         Err(e) => Json(json!({"error": e})).into_response(),

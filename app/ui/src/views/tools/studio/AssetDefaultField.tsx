@@ -9,6 +9,7 @@ import { AssetPreview } from "../editor/AssetPreview";
 import { spriteUrl } from "../editor/contentApi";
 import { validAsset, type AssetType } from "./schema";
 import { nodeDef } from "./registry";
+import { tr } from "../../../i18n";
 
 const FOLDERS = ["cstrike", "cstrike_downloads", "czero", "valve"];
 
@@ -16,8 +17,8 @@ const FOLDERS = ["cstrike", "cstrike_downloads", "czero", "valve"];
 function SpriteThumb({ path }: { path: string }) {
   const [at, setAt] = useState(0);
   useEffect(() => setAt(0), [path]);
-  if (at >= FOLDERS.length) return <span className="small-note muted">not found</span>;
-  return <img className="st-asset-thumb" src={spriteUrl({ folder: FOLDERS[at], path }, 0)} alt={`First frame of ${path}`} onError={() => setAt((a) => a + 1)} />;
+  if (at >= FOLDERS.length) return <span className="small-note muted">{tr("studio:assetDefaultField.notFound")}</span>;
+  return <img className="st-asset-thumb" src={spriteUrl({ folder: FOLDERS[at], path }, 0)} alt={tr("studio:assetDefaultField.firstFrame", { path })} onError={() => setAt((a) => a + 1)} />;
 }
 
 export function AssetDefaultField({ kind, value, onChange, disabled, label }: { kind: AssetType | "decal" | "visual"; value: string; onChange: (v: string) => void; disabled?: boolean; label?: string }) {
@@ -26,7 +27,7 @@ export function AssetDefaultField({ kind, value, onChange, disabled, label }: { 
     const kinds = (nodeDef("fx.decal")?.params.find((p) => p.id === "decal")?.choices ?? []) as [string, string][];
     return (
       <select className="st-field" aria-label={label ?? "Decal"} value={value} disabled={disabled} onChange={(e) => onChange(e.target.value)}>
-        <option value="">None</option>
+        <option value="">{tr("studio:assetDefaultField.none")}</option>
         {kinds.map(([k, l]) => (
           <option key={k} value={k}>
             {l}
@@ -42,7 +43,7 @@ export function AssetDefaultField({ kind, value, onChange, disabled, label }: { 
       <AssetField kind={pick} value={value} max={64} allowed={/^[A-Za-z0-9_\-./]*$/} label={label} onChange={(v) => !disabled && onChange(v)} />
       {value && !ok && (
         <span className="st-warn small-note" role="alert">
-          {pick === "sound" ? "A sound from inside sound/, ending .wav" : pick === "sprite" ? "A sprite: sprites/….spr" : "A model: models/….mdl"}
+          {pick === "sound" ? tr("studio:assetDefaultField.aSoundFromInsideSound") : pick === "sprite" ? tr("studio:assetDefaultField.aSpriteSpritesSpr") : tr("studio:assetDefaultField.aModelModelsMdl")}
         </span>
       )}
       {value && ok && (pick === "sprite" ? <SpriteThumb path={value} /> : <AssetPreview value={value} />)}

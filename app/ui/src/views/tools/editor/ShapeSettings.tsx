@@ -9,6 +9,7 @@ import { shapeOutline, type Seg } from "./shapePreview";
 import { useCurrentShape, useShapeParams } from "./shapeParams";
 import { useEditor } from "./store";
 import "./parityA.css";
+import { tr } from "../../../i18n";
 
 const num = (v: string, lo: number, hi: number, fallback: number) => {
   const n = Number(v);
@@ -23,20 +24,20 @@ export function ShapeExtraFields() {
   return (
     <>
       {shape === "cone" && (
-        <label title="The top's size as a share of the base: 0 comes to a point, more cuts it off flat">
-          Top %
+        <label title={tr("editor:shapeSettings.theTopsSize")}>
+          {tr("editor:shapeSettings.top")}
           <input type="number" min={0} max={95} step={5} value={Math.round(x.coneTop * 100)} onChange={(e) => x.set({ coneTop: num(e.target.value, 0, 95, 0) / 100 })} />
         </label>
       )}
       {shape === "torus" && (
-        <label title="How many sides the tube has (3-32)">
-          Tube sides
+        <label title={tr("editor:shapeSettings.howManySidesTheTube")}>
+          {tr("editor:shapeSettings.tubeSides")}
           <input type="number" min={3} max={32} value={x.tubeSides} onChange={(e) => x.set({ tubeSides: Math.round(num(e.target.value, 3, 32, 8)) })} />
         </label>
       )}
       {(shape === "arch" || shape === "torus") && (
-        <label title="Each piece sits this much higher than the last: spiral stairs, ramps and slides (0: flat)">
-          Add height
+        <label title={tr("editor:shapeSettings.eachPieceSitsThisMuch")}>
+          {tr("editor:shapeSettings.addHeight")}
           <input type="number" min={-4096} max={4096} step={grid} value={x.addHeight} onChange={(e) => x.set({ addHeight: num(e.target.value, -4096, 4096, 0) })} />
         </label>
       )}
@@ -63,15 +64,16 @@ function ShapePreviewButton() {
   }, [open]);
   return (
     <span className="pa-shape-wrap" ref={wrap}>
-      <button type="button" className="pa-shape-btn" aria-expanded={open} title="Every setting of this shape, with a preview" onClick={() => setOpen((o) => !o)}>
-        Preview…
+      <button type="button" className="pa-shape-btn" aria-expanded={open} title={tr("editor:shapeSettings.everySettingOfThisShape")} onClick={() => setOpen((o) => !o)}>
+        {tr("editor:shapeSettings.preview")}
       </button>
       {open && <ShapePopover />}
     </span>
   );
 }
 
-const LABELS: Record<string, string> = { cylinder: "Cylinder", wedge: "Wedge", spike: "Spike", sphere: "Sphere", arch: "Arch", cone: "Cone", torus: "Torus" };
+const SHAPE_IDS = ["cylinder", "wedge", "spike", "sphere", "arch", "cone", "torus"];
+const shapeLabel = (s: string) => (SHAPE_IDS.includes(s) ? tr(`editor:panels.${s}`) : s);
 
 function ShapePopover() {
   const s = useEditor();
@@ -83,17 +85,17 @@ function ShapePopover() {
   const sidesMin = shape === "sphere" ? 4 : 3;
   const sidesMax = shape === "sphere" ? 32 : 64;
   return (
-    <div className="pa-shape-pop" role="dialog" aria-label={`${LABELS[shape] ?? shape} settings`}>
-      <div className="pa-shape-head">{LABELS[shape] ?? shape}</div>
+    <div className="pa-shape-pop" role="dialog" aria-label={tr("editor:shapeSettings.settingsOf", { shape: shapeLabel(shape) })}>
+      <div className="pa-shape-head">{shapeLabel(shape)}</div>
       <ShapeWire />
       <div className="pa-shape-fields">
         <label>
-          Height
+          {tr("editor:shapeSettings.height")}
           <input type="number" min={1} max={4096} step={s.grid} value={s.boxHeight} onChange={(e) => s.set({ boxHeight: num(e.target.value, 1, 4096, 128) })} />
         </label>
         {shape !== "wedge" && (
           <label>
-            {round ? "Pieces" : shape === "sphere" ? "Segments" : "Sides"}
+            {round ? tr("editor:shapeSettings.pieces") : shape === "sphere" ? tr("editor:shapeSettings.segments") : tr("editor:shapeSettings.sides")}
             <input type="number" min={sidesMin} max={sidesMax} value={s.sides} onChange={(e) => s.set({ sides: Math.round(num(e.target.value, sidesMin, sidesMax, 12)) })} />
           </label>
         )}
@@ -108,30 +110,30 @@ function ShapePopover() {
               <input type="number" min={-360} max={360} step={15} value={start} onChange={(e) => useP5.getState().set({ archStart: num(e.target.value, -360, 360, 0) })} />
             </label>
             <label>
-              {shape === "torus" ? "Tube width" : "Wall"}
+              {shape === "torus" ? tr("editor:shapeSettings.tubeWidth") : tr("editor:shapeSettings.wall")}
               <input type="number" min={1} max={1024} step={s.grid} value={s.archWall} onChange={(e) => s.set({ archWall: num(e.target.value, 1, 1024, 16) })} />
             </label>
             <label>
-              Add height
+              {tr("editor:shapeSettings.addHeight")}
               <input type="number" min={-4096} max={4096} step={s.grid} value={x.addHeight} onChange={(e) => x.set({ addHeight: num(e.target.value, -4096, 4096, 0) })} />
             </label>
           </>
         )}
         {shape === "torus" && (
           <label>
-            Tube sides
+            {tr("editor:shapeSettings.tubeSides")}
             <input type="number" min={3} max={32} value={x.tubeSides} onChange={(e) => x.set({ tubeSides: Math.round(num(e.target.value, 3, 32, 8)) })} />
           </label>
         )}
         {shape === "cone" && (
           <label>
-            Top %
+            {tr("editor:shapeSettings.top")}
             <input type="number" min={0} max={95} step={5} value={Math.round(x.coneTop * 100)} onChange={(e) => x.set({ coneTop: num(e.target.value, 0, 95, 0) / 100 })} />
           </label>
         )}
       </div>
       <p className="pa-shape-note muted">
-        {p.shape === "arch" || p.shape === "torus" ? `${p.sides} brushes. ` : "One brush. "}Drag it out in the 3D or Top view; the box you drag is its outside size.
+        {p.shape === "arch" || p.shape === "torus" ? tr("editor:shapeSettings.brushesHelp", { count: p.sides }) : tr("editor:shapeSettings.oneBrushHelp")}
       </p>
     </div>
   );
@@ -178,7 +180,7 @@ function ShapeWire() {
   const pad = 12;
   const vb = Number.isFinite(minX) ? `${minX - pad} ${minY - pad} ${maxX - minX + pad * 2} ${maxY - minY + pad * 2}` : "0 0 10 10";
   return (
-    <svg className="pa-shape-wire" viewBox={vb} preserveAspectRatio="xMidYMid meet" aria-label="Preview of the shape" role="img" data-segments={segs.length}>
+    <svg className="pa-shape-wire" viewBox={vb} preserveAspectRatio="xMidYMid meet" aria-label={tr("editor:shapeSettings.previewOfTheShape")} role="img" data-segments={segs.length}>
       <path d={lines.join("")} vectorEffect="non-scaling-stroke" />
     </svg>
   );

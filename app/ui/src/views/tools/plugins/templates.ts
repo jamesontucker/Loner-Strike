@@ -1,3 +1,5 @@
+import { tr, type Vars } from "../../../i18n";
+const tx = (k: string, v?: Vars) => tr(k, v, "plugins");
 // Starting points for a new plugin, and the snippets the editor offers while typing.
 // Templates are whole files; snippets are Monaco snippet text (${1:name} placeholders).
 
@@ -10,11 +12,11 @@ const head = (name: string, what: string) => `/*
 #include <amxmodx>
 `;
 
-export const TEMPLATES: Template[] = [
+export const TEMPLATES = (): Template[] => ([
   {
     id: "blank",
-    label: "Empty plugin",
-    blurb: "Just the basics: a name and plugin_init.",
+    label: tx("emptyPlugin"),
+    blurb: tx("basicsNamePluginInit"),
     text: (n) => `${head(n, "my plugin")}
 public plugin_init()
 {
@@ -24,8 +26,8 @@ public plugin_init()
   },
   {
     id: "mode",
-    label: "New game mode",
-    blurb: "A mode for the Game Mode Menu, with loner.inc: gear on spawn, a countdown, a HUD line.",
+    label: tx("newGameMode"),
+    blurb: tx("modeGameModeMenu"),
     text: (n) => `${head(n, "a game mode for Loner-Strike's Game Mode Menu")}#include <hamsandwich>
 #include <loner>
 
@@ -63,8 +65,8 @@ public on_spawn(id)
   },
   {
     id: "command",
-    label: "New chat command",
-    blurb: "Players type /hello in chat and get an answer.",
+    label: tx("newChatCommand"),
+    blurb: tx("playersTypeHelloChat"),
     text: (n) => `${head(n, "a chat command")}
 public plugin_init()
 {
@@ -84,8 +86,8 @@ public cmd_hello(id)
   },
   {
     id: "killed",
-    label: "On player killed",
-    blurb: "Do something when someone is killed: here, a headshot bonus.",
+    label: tx("playerKilled"),
+    blurb: tx("somethingSomeoneKilledHeadshot"),
     text: (n) => `${head(n, "something on every kill")}#include <cstrike>
 
 public plugin_init()
@@ -109,8 +111,8 @@ public on_death()
   },
   {
     id: "give",
-    label: "Give items on spawn",
-    blurb: "Everyone gets armor and a grenade when they spawn.",
+    label: tx("giveItemsSpawn"),
+    blurb: tx("everyoneGetsArmorGrenade"),
     text: (n) => `${head(n, "items on spawn")}#include <fun>
 #include <cstrike>
 #include <hamsandwich>
@@ -132,8 +134,8 @@ public on_spawn(id)
   },
   {
     id: "hud",
-    label: "HUD message",
-    blurb: "A line of text on everyone's screen every few seconds.",
+    label: tx("hudMessage"),
+    blurb: tx("lineTextEveryonesScreen"),
     text: (n) => `${head(n, "a HUD message")}
 new g_Sync
 
@@ -153,8 +155,8 @@ public show_message()
   },
   {
     id: "menu",
-    label: "Menu",
-    blurb: "A menu players open with /guns and pick from.",
+    label: tx("menu"),
+    blurb: tx("menuPlayersOpenGuns"),
     text: (n) => `${head(n, "a menu")}#include <fun>
 
 public plugin_init()
@@ -190,8 +192,8 @@ public menu_picked(id, menu, item)
   },
   {
     id: "timer",
-    label: "Timer",
-    blurb: "Something every minute, and once 5 seconds after a player joins.",
+    label: tx("timer"),
+    blurb: tx("somethingEveryMinuteOnce"),
     text: (n) => `${head(n, "timers")}
 #define TASK_WELCOME 1000
 
@@ -224,7 +226,7 @@ public welcome(task)
 }
 `,
   },
-];
+]);
 
 /** Snippets offered by the editor's completion: label, what it does, the snippet text. */
 export const SNIPPETS: [string, string, string][] = [

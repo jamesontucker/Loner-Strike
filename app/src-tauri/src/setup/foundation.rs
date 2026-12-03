@@ -118,7 +118,7 @@ pub fn tree(root: &Path) -> Vec<(std::path::PathBuf, String)> {
 
 fn get(p: &Pinned, ctx: &Ctx, tmp: &TempDir, sub: &str) -> Result<std::path::PathBuf, String> {
     let file = fetch::download(p.url, Some(p.sha256), p.what, ctx.progress)?;
-    ctx.progress.detail(&format!("Unpacking {}", p.what));
+    ctx.progress.detail(&crate::i18n::Msg::new("setup.foundation.unpacking", "Unpacking {{what}}").arg("what", &p.what).en());
     fetch::unpack(&file, &tmp.0.join(sub))
 }
 
@@ -126,7 +126,7 @@ fn need(path: std::path::PathBuf, what: &str) -> Result<std::path::PathBuf, Stri
     if path.is_file() {
         Ok(path)
     } else {
-        Err(format!("The {what} download is missing a file Loner-Strike needs ({}).", path.file_name().unwrap_or_default().to_string_lossy()))
+        Err(crate::i18n::Msg::new("setup.foundation.theDownloadIsMissingA", "The {{what}} download is missing a file Loner-Strike needs ({{file}}).").arg("what", &what).arg("file", &path.file_name().unwrap_or_default().to_string_lossy()).en())
     }
 }
 

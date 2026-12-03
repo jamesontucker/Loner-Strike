@@ -23,6 +23,9 @@ import type { ToolProps } from "../registry";
 import { currentUrl, DEFAULT_CHOICE, installOverview, overviewInfo, previewUrl, restoreOverview, type Choice, type Format, type MarkKind, type OverviewInfo, type Style } from "./overviewApi";
 import { FIT, PanZoom, zoomBy, type View } from "./PanZoom";
 import "./overview.css";
+import { fmtNumber, tr, Trans, type Vars } from "../../../i18n";
+import { ClipText } from "../common/ClipText";
+const tx = (k: string, v?: Vars) => tr(k, v, "overview");
 
 export default function OverviewMaker({ maps }: ToolProps) {
   const arg = useToolArg();
@@ -40,10 +43,10 @@ export default function OverviewMaker({ maps }: ToolProps) {
         tool="radar"
         maps={maps}
         onPick={setMap}
-        title="Pick a map to make its overview"
-        note={<>The top-down picture spectators and HLTV viewers see, drawn from the map. <Info text={WHO} /></>}
-        action={(m) => (m.thumb === "radar" ? "Remake overview" : "Make overview")}
-        badges={(m) => (m.thumb === "radar" ? [{ text: "Has an overview", tone: "ok" }] : [])}
+        title={tx("pickMapMakeOverview")}
+        note={<>{tx("topDownPictureSpectators")} <Info text={WHO} /></>}
+        action={(m) => (m.thumb === "radar" ? tx("remakeOverview") : tx("makeOverview"))}
+        badges={(m) => (m.thumb === "radar" ? [{ text: tx("overview"), tone: "ok" }] : [])}
       />
     );
   return <Maker key={map} map={map} onBack={() => setMap(null)} />;
@@ -51,24 +54,24 @@ export default function OverviewMaker({ maps }: ToolProps) {
 
 const WHO = (
   <>
-    <strong>Who sees it:</strong> spectators (overview mode and the small map in the corner) and anyone watching an HLTV demo of the map. Not the round radar players see while alive: in CS 1.6 and Condition Zero that's a plain circle. Players joining your server get it with the map only if they have no overview for it yet.
+    <Trans t={tx} k="whoSeesItSpectatorsOverview" components={{ strong: <strong /> }} />
   </>
 );
 
-const MARKS: [MarkKind, string][] = [
-  ["bomb", "Bomb sites"],
-  ["rescue", "Hostage rescue"],
-  ["vip", "VIP escape"],
-  ["buy", "Buy zones"],
-  ["spawns", "Spawns"],
-  ["hostages", "Hostages"],
-];
+const MARKS = (): [MarkKind, string][] => ([
+  ["bomb", tx("bombSites")],
+  ["rescue", tx("hostageRescue")],
+  ["vip", tx("vipEscape")],
+  ["buy", tx("buyZones")],
+  ["spawns", tx("spawns")],
+  ["hostages", tx("hostages")],
+]);
 
-const STYLES: [Style, string, string][] = [
-  ["game", "Game", "Like the game: the map's own textures, lit as the game lights them"],
-  ["clean", "Clean", "Clean: colors by height, with the map's light: easy to read"],
-  ["simple", "Simple", "Simple: colors by height only"],
-];
+const STYLES = (): [Style, string, string][] => ([
+  ["game", tx("game"), tx("likeGameMapsOwn")],
+  ["clean", tx("clean"), tx("cleanColorsHeightMaps")],
+  ["simple", tx("simple"), tx("simpleColorsHeight")],
+]);
 
 type Show = "ours" | "split" | "installed";
 
@@ -91,7 +94,7 @@ function usePicture(key: string | null, load: (signal: AbortSignal) => Promise<s
         setError(null);
       } catch (e) {
         if (isAbort(e)) return;
-        setError(errorText(e, "Couldn't draw the map."));
+        setError(errorText(e, tx("couldntDrawMap")));
       }
       setDrawing(false);
     }, wait);
@@ -113,9 +116,9 @@ function Picture({ pic, alt, view, onView, tag }: { pic: ReturnType<typeof usePi
         </PanZoom>
       )}
       {pic.error && <p className="ov-msg">{pic.error}</p>}
-      {!pic.url && !pic.error && <Loading className="ov-msg" text="Drawing…" />}
+      {!pic.url && !pic.error && <Loading className="ov-msg" text={tx("drawing")} />}
       {tag && <span className="ov-tag">{tag}</span>}
-      {pic.drawing && pic.url && <span className="spinner ov-busy" aria-label="Drawing" />}
+      {pic.drawing && pic.url && <span className="spinner ov-busy" aria-label={tx("drawingAlt")} />}
     </div>
   );
 }
@@ -173,8 +176,8 @@ function Maker({ map, onBack }: { map: string; onBack: () => void }) {
   const title = (
     <>
       <span className="map-title">{map}</span>
-      {i && <span className={`tag ${hasCurrent ? "" : "ov-none"}`}>{!i.current ? "No overview yet" : i.current.ours ? "Overview made here" : hasCurrent ? "Has an overview" : "Overview file missing"}</span>}
-      <button className="btn small" onClick={onBack}>Other map</button>
+      {i && <span className={`tag ${hasCurrent ? "" : "ov-none"}`}>{!i.current ? tx("noOverviewYet") : i.current.ours ? tx("overviewMade") : hasCurrent ? tx("overview") : tx("overviewFileMissing")}</span>}
+      <button className="btn small" onClick={onBack}>{tx("otherMap")}</button>
     </>
   );
 
@@ -182,7 +185,7 @@ function Maker({ map, onBack }: { map: string; onBack: () => void }) {
     return (
       <div className="tools-page">
         <div className="tools-bar">{title}</div>
-        <div className="tools-stage ov-empty"><Loading text={`Reading ${map}…`} /></div>
+        <div className="tools-stage ov-empty"><Loading text={tx("reading", { map })} /></div>
       </div>
     );
   if (info.isError || !i)
@@ -190,9 +193,9 @@ function Maker({ map, onBack }: { map: string; onBack: () => void }) {
       <div className="tools-page">
         <div className="tools-bar">{title}</div>
         <LoadError
-          title={`Couldn't read ${map}`}
-          text={errorText(info.error, "Couldn't read that map.")}
-          action={deadEnd(info.error) ? { label: "Check it in the Map doctor", run: () => useNav.getState().go("tools", `doctor:${map}`) } : undefined}
+          title={tx("couldntRead", { map })}
+          text={errorText(info.error, tx("couldntReadMap"))}
+          action={deadEnd(info.error) ? { label: tx("checkMapDoctor"), run: () => useNav.getState().go("tools", `doctor:${map}`) } : undefined}
           onRetry={deadEnd(info.error) ? undefined : () => info.refetch()}
         />
       </div>
@@ -202,26 +205,26 @@ function Maker({ map, onBack }: { map: string; onBack: () => void }) {
     setBusy("install");
     const r = await installOverview(map, choice, format, res && !i.stock);
     setBusy(null);
-    if (r.error || !r.ok) return toast(r.error || "Couldn't install the overview.", true);
+    if (r.error || !r.ok) return toast(r.error || tx("couldntInstallOverview"), true);
     setDone(r.message || "Installed.");
     setN((x) => x + 1);
     qc.invalidateQueries({ queryKey: ["tools", "overview", map] });
   };
 
   const restore = async () => {
-    if (!(await confirm(`Put back the overview ${map} had before? The one made here is replaced.`, { ok: "Put it back" }))) return;
+    if (!(await confirm(tx("putBackOverviewBefore", { map }), { ok: tx("putBack") }))) return;
     setBusy("restore");
     const r = await restoreOverview(map);
     setBusy(null);
-    if (r.error || !r.ok) return toast(r.error || "Couldn't put the old overview back.", true);
-    toast(r.message || "Put the old overview back.");
+    if (r.error || !r.ok) return toast(r.error || tx("couldntPutOldOverview"), true);
+    toast(r.message || tx("putOldOverviewBack"));
     setDone(null);
     setN((x) => x + 1);
     setShow("installed");
     qc.invalidateQueries({ queryKey: ["tools", "overview", map] });
   };
 
-  const present = MARKS.filter(([k]) => (i.marks[k] ?? 0) > 0);
+  const present = MARKS().filter(([k]) => (i.marks[k] ?? 0) > 0);
   const cut = choice.cut ?? i.heights.cut;
   const mode: Show = hasCurrent ? show : "ours";
 
@@ -230,35 +233,35 @@ function Maker({ map, onBack }: { map: string; onBack: () => void }) {
       <div className="tools-bar">
         {title}
         <span className="push" />
-        {hasCurrent && <Segmented label="Show" values="ours split installed" labels="New|Side by side|Installed now" current={mode} onPick={(v) => setShow(v as Show)} />}
+        {hasCurrent && <Segmented label={tx("show")} values="ours split installed" labels={[tx("showNew"), tx("showSplit"), tx("showInstalled")].join("|")} current={mode} onPick={(v) => setShow(v as Show)} />}
       </div>
-      {i.inUse && <Banner>The game has {map} loaded. It reads the overview when a map loads, so a new one shows after the next map change.</Banner>}
+      {i.inUse && <Banner><Trans t={tx} k="theGameHasLoadedIt" vars={{ map }} /></Banner>}
 
       <div className="tools-viewer">
         <div className="tools-stage">
           <div className={`tools-canvas ov-stage ov-${mode}`} style={{ background: choice.background === "green" ? "#0c120c" : "#0b0d0b" }}>
             <div className="ov-panes">
-            {mode !== "installed" && <Picture pic={ours} alt={`The new overview of ${map}`} view={view} onView={setView} tag={mode === "split" ? "New" : undefined} />}
-            {mode !== "ours" && <Picture pic={installed} alt={`The overview ${map} has now`} view={view} onView={setView} tag={mode === "split" ? "Installed now" : undefined} />}
+            {mode !== "installed" && <Picture pic={ours} alt={tx("newOverview", { map })} view={view} onView={setView} tag={mode === "split" ? tx("new") : undefined} />}
+            {mode !== "ours" && <Picture pic={installed} alt={tx("overviewNow", { map })} view={view} onView={setView} tag={mode === "split" ? tx("installedNow") : undefined} />}
             </div>
-            <div className="ov-zoom" role="group" aria-label="Zoom">
-              <button className="btn small" aria-label="Zoom in" title="Zoom in (+)" onClick={() => setView((v) => zoomCentre(v, 1.4))}>+</button>
-              <button className="btn small" aria-label="Zoom out" title="Zoom out (−)" disabled={view.s <= 1} onClick={() => setView((v) => zoomCentre(v, 1 / 1.4))}>−</button>
-              <button className="btn small" title="Fit (0, or double-click)" disabled={view.s === 1} onClick={() => setView(FIT)}>Fit</button>
+            <div className="ov-zoom" role="group" aria-label={tx("zoom")}>
+              <button className="btn small" aria-label={tx("zoomAlt")} title={tx("zoomNote")} onClick={() => setView((v) => zoomCentre(v, 1.4))}>+</button>
+              <button className="btn small" aria-label={tx("zoomOut")} title={tx("zoomOutAlt")} disabled={view.s <= 1} onClick={() => setView((v) => zoomCentre(v, 1 / 1.4))}>−</button>
+              <button className="btn small" title={tx("fit0DoubleClick")} disabled={view.s === 1} onClick={() => setView(FIT)}>{tx("fit")}</button>
             </div>
           </div>
           <div className="tools-status">
             <span className="mono">1024×768</span>
-            <span className="tools-hover">{mode === "installed" ? i.current?.file : writes(choice.orient, i.frame)}{view.s > 1 ? ` · ${Math.round(view.s * 100)}%` : ""}</span>
-            <span className="tools-hint">Scroll to zoom · drag to move · double-click fits</span>
+            <ClipText className="tools-hover">{mode === "installed" ? i.current?.file : writes(choice.orient, i.frame)}{view.s > 1 ? ` · ${Math.round(view.s * 100)}%` : ""}</ClipText>
+            <span className="tools-hint">{tx("scrollZoomDragMove")}</span>
           </div>
         </div>
 
         <aside className="tools-side">
           <section className="tools-panel">
-            <h3 className="ov-step"><span>1</span> Look <Info text={WHO} /></h3>
-            <div className="ov-styles" role="group" aria-label="Style">
-              {STYLES.map(([s, label, help]) => (
+            <h3 className="ov-step"><span>1</span> {tx("look")} <Info text={WHO} /></h3>
+            <div className="ov-styles" role="group" aria-label={tx("style")}>
+              {STYLES().map(([s, label, help]) => (
                 <button key={s} className="ov-style" aria-pressed={choice.style === s} title={help} onClick={() => set({ style: s })}>
                   <span className="ov-thumb">{thumbs[s].url ? <img src={thumbs[s].url!} alt="" /> : <span className="spinner" aria-hidden="true" />}</span>
                   <span className="ov-style-name">{label}</span>
@@ -266,18 +269,18 @@ function Maker({ map, onBack }: { map: string; onBack: () => void }) {
               ))}
             </div>
             <div className="tools-field">
-              <span>Around the map <Info text="The game's own overviews are bright green around the map. Black is easier on the eyes." /></span>
-              <div className="ov-swatches" role="group" aria-label="Around the map">
-                <button className={`ov-swatch green`} aria-pressed={choice.background === "green"} title="Green, like the game's" aria-label="Green, like the game's" onClick={() => set({ background: "green" })} />
-                <button className={`ov-swatch black`} aria-pressed={choice.background === "black"} title="Black" aria-label="Black" onClick={() => set({ background: "black" })} />
+              <span>{tx("aroundMap")} <Info text={tx("gamesOwnOverviewsBright")} /></span>
+              <div className="ov-swatches" role="group" aria-label={tx("aroundMap")}>
+                <button className={`ov-swatch green`} aria-pressed={choice.background === "green"} title={tx("greenLikeGames")} aria-label={tx("greenLikeGames")} onClick={() => set({ background: "green" })} />
+                <button className={`ov-swatch black`} aria-pressed={choice.background === "black"} title={tx("black")} aria-label={tx("black")} onClick={() => set({ background: "black" })} />
               </div>
             </div>
           </section>
 
           <section className="tools-panel">
-            <h3 className="ov-step"><span>2</span> What's drawn</h3>
+            <h3 className="ov-step"><Trans t={tx} k="n2WhatSDrawn" components={{ span: <span /> }} /></h3>
             {present.length > 0 && (
-              <div className="chips" role="group" aria-label="Marks">
+              <div className="chips" role="group" aria-label={tx("marks")}>
                 {present.map(([k, label]) => (
                   <button key={k} className="chip" aria-pressed={choice.marks.includes(k)} onClick={() => set({ marks: choice.marks.includes(k) ? choice.marks.filter((x) => x !== k) : [...choice.marks, k] })}>
                     {label}
@@ -286,61 +289,61 @@ function Maker({ map, onBack }: { map: string; onBack: () => void }) {
               </div>
             )}
             <div className="tools-field">
-              <span>Roofs <Info text="A roof seen from above hides the rooms under it. With the bots' nav, roofs over places players walk are left out. Without one, pick a height: anything higher isn't drawn." /></span>
-              <Segmented label="Leave out roofs" values={i.hasNav ? "nav cut" : "cut"} labels={i.hasNav ? "By the nav|By height" : "By height"} current={choice.roofs} onPick={(v) => set({ roofs: v as Choice["roofs"] })} />
+              <span>{tx("roofs")} <Info text={tx("roofSeenAboveHides")} /></span>
+              <Segmented label={tx("leaveRoofs")} values={i.hasNav ? "nav cut" : "cut"} labels={i.hasNav ? [tx("byNav"), tx("height")] : [tx("height")]} current={choice.roofs} onPick={(v) => set({ roofs: v as Choice["roofs"] })} />
             </div>
             {choice.roofs === "cut" && (
               <label className="ov-height">
-                <input type="range" aria-label="Height above which nothing is drawn" min={Math.floor(i.heights.low)} max={Math.ceil(i.heights.high + 512)} step={8} value={cut} onChange={(e) => set({ cut: Number(e.target.value) })} />
+                <input type="range" aria-label={tx("heightAboveNothingDrawn")} min={Math.floor(i.heights.low)} max={Math.ceil(i.heights.high + 512)} step={8} value={cut} onChange={(e) => set({ cut: Number(e.target.value) })} />
                 <span className="ov-num">{Math.round(cut)}</span>
               </label>
             )}
             <div className="tools-field">
-              <span>Outline walls</span>
-              <Switch on={choice.outline} onChange={(v) => set({ outline: v })} label="Outline walls" />
+              <span>{tx("outlineWalls")}</span>
+              <Switch on={choice.outline} onChange={(v) => set({ outline: v })} label={tx("outlineWalls")} />
             </div>
             <div className="tools-field">
-              <span>Turn <Info text="Auto turns the picture so the map fills it best. The game shows it the right way round either way." /></span>
-              <Segmented label="Turn" values="auto north turned" labels="Auto|North up|Sideways" current={choice.orient} onPick={(v) => set({ orient: v as Choice["orient"] })} />
+              <span>{tx("turn")} <Info text={tx("autoTurnsPictureMap")} /></span>
+              <Segmented label={tx("turn")} values="auto north turned" labels={[tx("turnAuto"), tx("turnNorth"), tx("turnSideways")].join("|")} current={choice.orient} onPick={(v) => set({ orient: v as Choice["orient"] })} />
             </div>
           </section>
 
           <section className="tools-panel">
-            <h3 className="ov-step"><span>3</span> Install</h3>
+            <h3 className="ov-step"><Trans t={tx} k="n3Install" components={{ span: <span /> }} /></h3>
             <div className="tools-field">
-              <span>File <Info text="256 colors (.bmp) is what the game's own overviews use and is a small download for players. Full color (.tga) looks better; the game reads both." /></span>
-              <Segmented label="File" values="bmp tga" labels=".bmp|.tga" current={format} onPick={(v) => setFormat(v as Format)} />
+              <span>{tx("file")} <Info text={tx("n256ColorsBmpGames")} /></span>
+              <Segmented label={tx("file")} values="bmp tga" labels=".bmp|.tga" current={format} onPick={(v) => setFormat(v as Format)} />
             </div>
             {!i.stock && (
               <div className="tools-field">
-                <span>Send to players <Info text={`Adds it to ${map}.res, so players joining your server download it (if they have no overview for this map yet).`} /></span>
-                <Switch on={res} onChange={setRes} label="Send it to players" />
+                <span>{tx("sendPlayersAlt")} <Info text={tx("addsResPlayersJoining", { map })} /></span>
+                <Switch on={res} onChange={setRes} label={tx("sendPlayers")} />
               </div>
             )}
             {done ? (
               <div className="ov-done" role="status">
-                <strong>Installed</strong>
+                <strong>{tx("installed")}</strong>
                 <span>{done}</span>
-                <span className="small-note muted">Spectate on {map} and press the overview key to see it.</span>
+                <span className="small-note muted"><Trans t={tx} k="spectateOnAndPressThe" vars={{ map }} /></span>
                 <div className="row">
-                  <button className="btn small" onClick={() => setShow("split")}>Compare with the old one</button>
+                  <button className="btn small" onClick={() => setShow("split")}>{tx("compareOldOne")}</button>
                 </div>
               </div>
             ) : (
-              i.current && !i.current.ours && <p className="small-note muted">The old files are kept (.bak), so you can put them back.</p>
+              i.current && !i.current.ours && <p className="small-note muted">{tx("oldFilesKeptBak")}</p>
             )}
-            {i.backups && !done && <p className="small-note muted">To put the old overview back: More, below.</p>}
+            {i.backups && !done && <p className="small-note muted">{tx("putOldOverviewBackAlt")}</p>}
           </section>
         </aside>
       </div>
       <ActionBar
         dirty={!done}
-        working={busy === "install" ? "Installing…" : busy === "restore" ? "Putting it back…" : null}
-        status={busy ? undefined : done ? <span className="tl-ab-state saved">✓ Installed</span> : <span className="tl-ab-state">{i.current ? "Not installed: the game still has the old one" : "Not installed yet"}</span>}
-        where={`${i.game}/overviews/${map}.txt and .${format}`}
-        info="The game reads the overview when a map loads. Replaced files are kept (.bak, and in History), so you can put them back."
-        save={{ label: i.current ? "Install, replacing the old one" : "Install overview", busyLabel: "Installing…", onClick: install, disabled: busy !== null || !!ours.error }}
-        more={i.backups ? [{ label: "Put the old one back", busyLabel: "Putting it back…", onClick: restore }] : []}
+        working={busy === "install" ? tx("installing") : busy === "restore" ? tx("puttingBack") : null}
+        status={busy ? undefined : done ? <span className="tl-ab-state saved">{tx("installedAlt")}</span> : <span className="tl-ab-state">{i.current ? tx("notInstalledGameStill") : tx("notInstalledYet")}</span>}
+        where={tx("writesFiles", { game: i.game, map, format })}
+        info={tx("gameReadsOverviewMap")}
+        save={{ label: i.current ? tx("installReplacingOldOne") : tx("installOverview"), busyLabel: tx("installing"), onClick: install, disabled: busy !== null || !!ours.error }}
+        more={i.backups ? [{ label: tx("putOldOneBack"), busyLabel: tx("puttingBack"), onClick: restore }] : []}
       />
     </div>
   );
@@ -358,6 +361,7 @@ function zoomCentre(v: View, f: number): View {
 function writes(orient: string, frame: { zoom: number; rotated: boolean }): string {
   const auto = orient === "auto";
   const rotated = auto ? frame.rotated : orient === "north";
-  const way = rotated ? "north up" : "sideways";
-  return `Writes ${auto ? `${way} (Auto)` : way}${rotated === frame.rotated ? ` · zoom ${frame.zoom.toFixed(2)}` : ""}`;
+  const way = rotated ? tx("turnNorth") : tx("turnSideways");
+  const what = auto ? tx("wayAuto", { way }) : way;
+  return rotated === frame.rotated ? tx("writesZoom", { what, zoom: fmtNumber(frame.zoom, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }) : tx("writes", { what });
 }

@@ -1,0 +1,62 @@
+{
+  "aiAgents": "KI-Agenten",
+  "changeFailed": "Diese Einstellung konnte nicht geändert werden.",
+  "changes": {
+    "ask": "KI-Agenten Änderungen erlauben? Sie können dann Maps und Navs in den Tools bearbeiten und deine Server starten, stoppen und ändern. Vor allem, was eine Datei überschreibt oder Leute beim Spielen unterbricht, wirst du hier gefragt.",
+    "label": "KI-Agenten Änderungen erlauben",
+    "note": "Maps und Navs bearbeiten, Server starten und stoppen. Vor allem, was eine Datei überschreibt oder Leute beim Spielen unterbricht, wirst du gefragt.",
+    "title": "Änderungen erlauben"
+  },
+  "clear": "Leeren",
+  "clearing": "Wird geleert…",
+  "connect": {
+    "note": "Aus, solange du es nicht einschaltest. Agenten können nur schauen, bis du auch Änderungen erlaubst.",
+    "title": "KI-Agenten verbinden lassen"
+  },
+  "copiedInto": "Kopiert. Füge es in {{where}} ein.",
+  "copiedTerminal": "Kopiert. Füge es in ein Terminal ein.",
+  "copy": "Kopieren",
+  "copyFailed": "Kopieren fehlgeschlagen. Markiere den Text und kopiere ihn von Hand.",
+  "didnTWork": "Fehlgeschlagen",
+  "done": "Erledigt",
+  "intro": "Lass Coding-Agenten wie Claude Code die Tools (Beta) von Loner-Strike nutzen: Maps lesen, sie auf Bot-Tauglichkeit prüfen, im Map-Editor bauen, Navs reparieren, deine Server betreiben. Nur Programme auf diesem Computer mit dem Token können sich verbinden.",
+  "limits": {
+    "secrets": "Passwörter, Tokens und Schlüssel werden Agenten nie gezeigt.",
+    "text": "Agenten können alles, was du in der App kannst, nach denselben Regeln wie auf den Seiten. Du wirst hier zuerst gefragt, bevor etwas gelöscht, entfernt, gekickt oder gebannt wird, ein Server mit Spielern gestoppt wird, dein Spiel geschlossen wird oder etwas öffentlich oder online geht. Das bleibt allein dir vorbehalten:",
+    "title": "Was Agenten nicht können"
+  },
+  "loadFailed": "Diese Einstellung konnte nicht geladen werden.",
+  "log": {
+    "note": "Seit dem Start von Loner-Strike, neueste zuerst.",
+    "title": "Was Agenten getan haben"
+  },
+  "making": "Wird erstellt…",
+  "notAllowed": "Nicht erlaubt",
+  "nothingYet": "Noch nichts.",
+  "saving": "Einstellung wird gespeichert…",
+  "setup": {
+    "agent": "Dein Agent",
+    "http": "Für Agenten, die keine Programme starten können, oder wenn du HTTP bevorzugst. Adresse und Token stehen im Setup: Behalte unten denselben Token über Neustarts hinweg, oder kopiere ihn nach jedem Neustart erneut.",
+    "movingPort": "Wechselt auf den neuen Port…",
+    "note": "Einmal einrichten. Das übliche Setup startet die Bridge von Loner-Strike, die die App selbst findet, also funktioniert es auch nach Neustarts.",
+    "port": "Port für KI-Agenten",
+    "portRange": "Wähle einen Port von 1024 bis 65535.",
+    "title": "Agenten verbinden",
+    "httpInstead": "Stattdessen über HTTP mit dem Token verbinden"
+  },
+  "token": {
+    "keep": "Denselben Token über Neustarts behalten",
+    "keepNote": "Für HTTP-Setups. Aus: Bei jedem Start von Loner-Strike gibt es einen neuen Token, ein alter funktioniert also von selbst nicht mehr.",
+    "made": "Neuer Token erstellt.",
+    "makingLong": "Neuer Token wird erstellt…",
+    "new": "Neuer Token",
+    "newAsk": "Neuen Token erstellen? HTTP-Setups mit dem alten funktionieren nicht mehr, bis du das Setup erneut kopierst. Die stdio-Bridge übernimmt den neuen von selbst.",
+    "portLabel": "Port",
+    "tokenLabel": "Token:",
+    "hide": "Verbergen",
+    "show": "Anzeigen"
+  },
+  "turningOff": "KI-Agenten werden ausgeschaltet…",
+  "turningOn": "KI-Agenten werden eingeschaltet…",
+  "unreachable": "Die App ist nicht erreichbar."
+}

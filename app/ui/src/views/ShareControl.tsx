@@ -6,6 +6,7 @@ import { BusyButton, Info, Sheet, Switch, useConfirm, useToast } from "../ui";
 import { openTab } from "./goto";
 import { describeRoles, previewInvite } from "./communityRoles"; // P5: community roles
 import { DocsLink } from "./DocsLink"; // P5
+import { tr, Trans, serverText, fmtDate } from "../i18n";
 
 /**
  * Shared control (control/ in the app): friends with Loner-Strike help run a server from
@@ -24,30 +25,30 @@ type Control = {
 };
 type Reply = { ok?: boolean; error?: string; invite?: string; id?: string; name?: string | null; role?: Role; address?: string; port?: number; need_restart_game?: boolean; left_bans?: boolean };
 
-const post = (path: string, body: unknown = {}) => postJson<Reply>(path, body).catch((): Reply => ({ error: "Couldn't reach the app." }));
+const post = (path: string, body: unknown = {}) => postJson<Reply>(path, body).catch((): Reply => ({ error: tr("sharing:post.couldntReachTheApp") }));
 
-export const ROLE_NAME: Record<Role, string> = { admin: "Admin", moderator: "Moderator" };
-const ROLE_NOTE: Record<Role, string> = {
-  admin: "Settings, modes, rules and bots, maps and sounds, the rotation, restarts, kicks and bans, and inviting Moderators",
-  moderator: "Kick, ban (up to 7 days), mute and gag players, change or restart the map, and see the console and chat",
-};
+export const ROLE_NAME = (): Record<Role, string> => ({ admin: tr("sharing:roleName.admin"), moderator: tr("sharing:roleName.moderator") });
+const ROLE_NOTE = (): Record<Role, string> => ({
+  admin: tr("sharing:roleNote.settingsModesRulesAndBots"),
+  moderator: tr("sharing:roleNote.kickBanUpTo7"),
+});
 /** What each role does, as a short list (the role banner on a shared server's page). */
-export const ROLE_CAN: Record<Role, string[]> = {
+export const ROLE_CAN = (): Record<Role, string[]> => ({
   admin: [
-    "Change the settings, modes, rules and bots",
-    "Add maps and sounds, and set the map rotation",
-    "Start, stop and restart the server",
-    "Kick, ban and mute players, and lift bans",
-    "Invite Moderators",
+    tr("sharing:roleCan.changeTheSettingsModesRules"),
+    tr("sharing:roleCan.addMapsAndSoundsAnd"),
+    tr("sharing:roleCan.startStopAndRestartThe"),
+    tr("sharing:roleCan.kickBanAndMutePlayers"),
+    tr("sharing:roleCan.inviteModerators"),
   ],
   moderator: [
-    "Kick players, and ban or mute them for up to 7 days",
-    "Read reports, the chat log and the bans",
-    "Change or restart the map",
-    "See the console and send a Moderator's commands",
+    tr("sharing:roleCan.kickPlayersAndBanOr"),
+    tr("sharing:roleCan.readReportsTheChatLog"),
+    tr("sharing:roleCan.changeOrRestartTheMap"),
+    tr("sharing:roleCan.seeTheConsoleAndSend"),
   ],
-};
-const OWNER_ONLY = "Passwords and webhooks, the machine and its files, start options, your own plugins, backups, and deleting the server always stay with you.";
+});
+const OWNER_ONLY = () => (tr("sharing:ownerOnly.passwordsAndWebhooksTheMachine"));
 
 /** A change's name in the log, for Undo: its own id (older entries: who and when) */
 const keyOf = (a: Activity) => a.id ?? `${a.member}:${a.at}`;
@@ -55,26 +56,26 @@ const keyOf = (a: Activity) => a.id ?? `${a.member}:${a.at}`;
 /** "20261107-142233" -> "7 Nov 2026" */
 function made(stamp: string) {
   const m = /^(\d{4})(\d{2})(\d{2})/.exec(stamp ?? "");
-  return m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" }) : "";
+  return m ? fmtDate(new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])), { day: "numeric", month: "short", year: "numeric" }) : "";
 }
 
 /** "in 23 hours", "in 40 minutes" */
 function until(unix: number) {
   const s = unix - Date.now() / 1000;
-  if (s <= 0) return "now";
-  return s < 3600 ? `in ${Math.max(1, Math.round(s / 60))} minutes` : `in ${Math.round(s / 3600)} hours`;
+  if (s <= 0) return tr("sharing:untilNow");
+  return s < 3600 ? tr("sharing:inMinutes", { count: Math.max(1, Math.round(s / 60)) }) : tr("sharing:inHours", { count: Math.round(s / 3600) });
 }
 
 /** A new invite: hidden like a password until the eye shows it; Copy copies it either way. */
 export function InviteBox({ invite, note }: { invite: string; note: string }) {
   const toast = useToast();
   const [shown, setShown] = useState(false);
-  const copy = async () => toast((await copyText(invite)) ? "Invite copied" : "Couldn't copy it: show it, then select it and copy it yourself", false);
+  const copy = async () => toast((await copyText(invite)) ? tr("sharing:inviteBox.inviteCopied") : tr("sharing:inviteBox.couldntCopyItShowIt"), false);
   return (
     <div className="invite-box">
       <div className="reveal">
-        <code className="mono invite-code" aria-label={shown ? "Invite" : "Invite, hidden"}>{shown ? invite : `LS1.${"•".repeat(24)}`}</code>
-        <button type="button" className="btn small" aria-pressed={shown} aria-label={shown ? "Hide the invite" : "Show the invite"} title={shown ? "Hide" : "Show"} onClick={() => setShown((v) => !v)}>
+        <code className="mono invite-code" aria-label={shown ? tr("sharing:inviteBox.invite") : tr("sharing:inviteBox.inviteHidden")}>{shown ? invite : `LS1.${"•".repeat(24)}`}</code>
+        <button type="button" className="btn small" aria-pressed={shown} aria-label={shown ? tr("sharing:inviteBox.hideTheInvite") : tr("sharing:inviteBox.showTheInvite")} title={shown ? tr("sharing:inviteBox.hide") : tr("sharing:inviteBox.show")} onClick={() => setShown((v) => !v)}>
           <svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true">
             <path d="M1 7c2-3.6 4.8-5.5 8-5.5S15 3.4 17 7c-2 3.6-4.8 5.5-8 5.5S3 10.6 1 7z" />
             <circle cx="9" cy="7" r="2.4" />
@@ -83,7 +84,7 @@ export function InviteBox({ invite, note }: { invite: string; note: string }) {
         </button>
       </div>
       <div className="row">
-        <button className="btn primary" onClick={copy}>Copy invite</button>
+        <button className="btn primary" onClick={copy}>{tr("sharing:inviteBox.copyInvite")}</button>
         <span className="muted small-note">{note}</span>
       </div>
     </div>
@@ -92,20 +93,20 @@ export function InviteBox({ invite, note }: { invite: string; note: string }) {
 
 /** "3 minutes ago", "yesterday", "12 Nov" */
 export function ago(unix: number | null | undefined) {
-  if (!unix) return "never";
+  if (!unix) return tr("sharing:ago.never");
   const s = Date.now() / 1000 - unix;
-  if (s < 90) return "just now";
-  if (s < 3600) return `${Math.round(s / 60)} minutes ago`;
-  if (s < 86400) return `${Math.round(s / 3600)} hours ago`;
-  if (s < 172800) return "yesterday";
-  return new Date(unix * 1000).toLocaleDateString(undefined, { day: "numeric", month: "short" });
+  if (s < 90) return tr("sharing:ago.justNow");
+  if (s < 3600) return tr("sharing:timeAgo.minutes", { count: Math.round(s / 60) });
+  if (s < 86400) return tr("sharing:timeAgo.hours", { count: Math.round(s / 3600) });
+  if (s < 172800) return tr("sharing:ago.yesterday");
+  return fmtDate(unix * 1000, { day: "numeric", month: "short" });
 }
 
-const CMD_WORDS: Record<string, string> = {
-  gm_map: "Changed the map to", gm_mode: "Switched the mode to", gm_restartmap: "Restarted the map", gm_announce: "Said to everyone:", gm_set: "Set",
-  gm_bots: "Changed the bots:", gm_addon: "Turned an add-on", gm_preset: "Loaded the preset", gm_pause: "Paused or unpaused the game", gm_team: "Changed teams:",
-  gm_votemode: "Started a mode vote", gm_player: "Player action:", gm_do: "Did", gm_match: "5v5 match:", gm_nav: "Bot navigation:",
-};
+const CMD_WORDS = (): Record<string, string> => ({
+  gm_map: tr("sharing:cmdWords.changedTheMapTo"), gm_mode: tr("sharing:cmdWords.switchedTheModeTo"), gm_restartmap: tr("sharing:cmdWords.restartedTheMap"), gm_announce: tr("sharing:cmdWords.saidToEveryone"), gm_set: tr("sharing:cmdWords.set"),
+  gm_bots: tr("sharing:cmdWords.changedTheBots"), gm_addon: tr("sharing:cmdWords.turnedAnAddOn"), gm_preset: tr("sharing:cmdWords.loadedThePreset"), gm_pause: tr("sharing:cmdWords.pausedOrUnpausedTheGame"), gm_team: tr("sharing:cmdWords.changedTeams"),
+  gm_votemode: tr("sharing:cmdWords.startedAModeVote"), gm_player: tr("sharing:cmdWords.playerAction"), gm_do: tr("sharing:cmdWords.did"), gm_match: tr("sharing:cmdWords.match"), gm_nav: tr("sharing:cmdWords.botNavigation"),
+});
 
 /** What a change in the activity log was, in words. */
 function describe(a: Activity) {
@@ -114,63 +115,71 @@ function describe(a: Activity) {
   const args = Array.isArray(b.args) ? (b.args as unknown[]).map(String).join(" ") : "";
   if (p === "/api/cmd") {
     const cmd = String(b.cmd ?? "");
-    return `${CMD_WORDS[cmd] ?? `Sent ${cmd}`}${args ? ` ${args}` : ""}`.trim();
+    return `${CMD_WORDS()[cmd] ?? tr("sharing:describe.sent", { cmd })}${args ? ` ${args}` : ""}`.trim();
   }
-  if (/^\/api\/servers\/[^/]+$/.test(p)) return `Changed the server's settings: ${Object.keys(b).join(", ") || "nothing"}`;
+  if (/^\/api\/servers\/[^/]+$/.test(p)) return tr("sharing:describe.changedTheServersSettings", { settings: Object.keys(b).join(", ") || tr("sharing:describe.nothing") });
   const action = p.match(/^\/api\/servers\/[^/]+\/(start|stop|restart)$/)?.[1];
-  if (action) return { start: "Started the server", stop: "Stopped the server", restart: "Restarted the server" }[action]!;
-  if (p === "/api/admins/ban") return `Banned ${b.id ?? "a player"} ${Number(b.minutes) > 0 ? `for ${b.minutes} minutes` : "for good"}`;
-  if (p === "/api/admins/unban") return `Lifted the ban on ${b.id ?? "a player"}`;
-  if (p === "/api/admins/kick") return "Kicked a player";
-  if (p === "/api/community/gag") return `Muted ${b.name ?? "a player"}`;
-  if (p === "/api/community/ungag") return "Unmuted a player";
-  if (p === "/api/gb/install") return "Installed a download from GameBanana";
-  if (p === "/api/gb/uninstall") return "Removed a GameBanana download";
-  if (p.startsWith("/api/extras")) return "Changed the rotation, schedule or rules";
-  if (p === "/api/welcome") return "Changed the welcome page";
-  if (p.startsWith("/api/sounds")) return "Changed the sounds";
-  if (p.startsWith("/api/servercontent")) return "Changed the skins and models";
-  if (p === "/api/app/mode-settings") return `Set ${b.cvar ?? "a setting"} to ${b.value ?? ""} for ${b.mode ?? "a mode"}`;
-  if (p === "/api/community/reports") return "Marked a report handled or reopened it";
-  if (p.startsWith("/api/community")) return "Changed stats and moderation";
-  if (p === "/api/mapflag") return "Changed a map's favorite or hidden mark";
+  if (action) return { start: tr("sharing:describe.startedTheServer"), stop: tr("sharing:describe.stoppedTheServer"), restart: tr("sharing:describe.restartedTheServer") }[action]!;
+  if (p === "/api/admins/ban") {
+    const minutes = Number(b.minutes);
+    if (b.id == null) return minutes > 0 ? tr("sharing:describe.bannedAPlayerFor", { count: minutes }) : tr("sharing:describe.bannedAPlayerForGood");
+    return minutes > 0 ? tr("sharing:describe.bannedFor", { who: String(b.id), count: minutes }) : tr("sharing:describe.bannedForGood", { who: String(b.id) });
+  }
+  if (p === "/api/admins/unban") return b.id == null ? tr("sharing:describe.liftedABan") : tr("sharing:describe.liftedTheBanOn", { player: String(b.id) });
+  if (p === "/api/admins/kick") return tr("sharing:describe.kickedAPlayer");
+  if (p === "/api/community/gag") return b.name == null ? tr("sharing:describe.mutedAPlayer") : tr("sharing:describe.muted", { who: String(b.name) });
+  if (p === "/api/community/ungag") return tr("sharing:describe.unmutedAPlayer");
+  if (p === "/api/gb/install") return tr("sharing:describe.installedADownloadFromGamebanana");
+  if (p === "/api/gb/uninstall") return tr("sharing:describe.removedAGamebananaDownload");
+  if (p.startsWith("/api/extras")) return tr("sharing:describe.changedTheRotationScheduleOr");
+  if (p === "/api/welcome") return tr("sharing:describe.changedTheWelcomePage");
+  if (p.startsWith("/api/sounds")) return tr("sharing:describe.changedTheSounds");
+  if (p.startsWith("/api/servercontent")) return tr("sharing:describe.changedTheSkinsAndModels");
+  if (p === "/api/app/mode-settings") {
+    if (b.cvar == null) return tr("sharing:describe.changedAModeSetting");
+    const vars = { cvar: String(b.cvar), value: String(b.value ?? ""), mode: String(b.mode ?? "") };
+    return tr(b.mode == null ? "sharing:describe.setTo" : "sharing:describe.setFor", vars);
+  }
+  if (p === "/api/community/reports") return tr("sharing:describe.markedAReportHandledOr");
+  if (p.startsWith("/api/community")) return tr("sharing:describe.changedStatsAndModeration");
+  if (p === "/api/mapflag") return tr("sharing:describe.changedAMapsFavoriteOr");
   const roles = describeRoles(p, b); // P5
   if (roles) return roles;
-  if (p === "/api/control/redeem") return "Accepted an invite";
-  if (p === "/api/control/invite") return "Made an invite for a Moderator";
-  if (/^\/api\/servers\/[^/]+\/console\/send$/.test(p)) return `Typed in the console: ${String(b.command ?? "").slice(0, 80)}`;
-  if (p === "/api/modevote") return "Changed the modes in the mode vote";
-  if (p.startsWith("/api/scrim")) return "Changed a 5v5 match";
+  if (p === "/api/control/redeem") return tr("sharing:describe.acceptedAnInvite");
+  if (p === "/api/control/invite") return tr("sharing:describe.madeAnInviteForA");
+  if (/^\/api\/servers\/[^/]+\/console\/send$/.test(p)) return tr("sharing:describe.typedInTheConsole", { command: String(b.command ?? "").slice(0, 80) });
+  if (p === "/api/modevote") return tr("sharing:describe.changedTheModesInThe");
+  if (p.startsWith("/api/scrim")) return tr("sharing:describe.changedA5v5Match");
   return p;
 }
 
 /** Asked when an invite has no SteamID */
-const NO_STEAM = "Invite without their SteamID? Without it the server can't tell them apart in the game, so a Moderator could ban, mute or kick them. They find it by typing status in the game's console.";
+const NO_STEAM = () => (tr("sharing:noSteam.inviteWithoutTheirSteamidWithout"));
 
 /** The Cloudflare route a tunnel needs for shared control (also shown in Website, downloads & Discord):
  * each value with a copy button, and where it goes in the list. */
 export function ControlRoute({ domain, port }: { domain: string; port: number }) {
   const toast = useToast();
   const rows: [string, string][] = [
-    ["Hostname", domain || "the server's address"],
-    ["Path", "^/control/"],
-    ["Service URL", `http://127.0.0.1:${port}`],
+    [tr("sharing:controlRoute.hostname"), domain || tr("sharing:controlRoute.theServersAddress")],
+    [tr("sharing:controlRoute.path"), "^/control/"],
+    [tr("sharing:controlRoute.serviceUrl"), `http://127.0.0.1:${port}`],
   ];
   return (
     <div className="control-route">
-      <p className="muted small-note">In Cloudflare, add a second published application to the tunnel:</p>
+      <p className="muted small-note">{tr("sharing:controlRoute.inCloudflareAddASecond")}</p>
       <dl>
         {rows.map(([k, v]) => (
           <div key={k}>
             <dt>{k}</dt>
             <dd>
               <code className="mono">{v}</code>
-              <button type="button" className="btn small" onClick={() => void copyText(v).then(() => toast(`${k} copied`))}>Copy</button>
+              <button type="button" className="btn small" onClick={() => void copyText(v).then(() => toast(tr("sharing:controlRoute.copied", { what: k })))}>{tr("sharing:controlRoute.copy")}</button>
             </dd>
           </div>
         ))}
       </dl>
-      <p className="muted small-note">Then drag it above the {domain || "status"} route without a path: Cloudflare uses the first route that matches.</p>
+      <p className="muted small-note">{tr("sharing:controlRoute.dragAbove", { host: domain || "status" })}</p>
     </div>
   );
 }
@@ -181,9 +190,9 @@ function ServerReach({ c }: { c: Control }) {
   if (!c.url) {
     return (
       <div className="stack-tight">
-        <p className="muted small-note">Helpers connect to the server itself, so this computer can be off. That needs an address on a domain you own: enter one in this server's Website, downloads & Discord tab.</p>
+        <p className="muted small-note">{tr("sharing:serverReach.helpersConnectToTheServer")}</p>
         <div className="row">
-          <button className="btn" onClick={() => openTab("webstatus")}>Set up an address</button>
+          <button className="btn" onClick={() => openTab("webstatus")}>{tr("sharing:serverReach.setUpAnAddress")}</button>
         </div>
       </div>
     );
@@ -191,26 +200,26 @@ function ServerReach({ c }: { c: Control }) {
   return (
     <div className="share-reach">
       <p className="muted small-note">
-        Helpers connect to the server itself at <code className="mono">{c.url}</code>, so this computer can be off.{" "}
-        {c.reachable ? <span className="live on inline">Reachable</span> : <span className="live inline">Not reachable yet</span>}
+        <Trans t={tr} k="sharing:serverReach.helpersConnectAt" vars={{ url: c.url }} components={{ code: <code className="mono" /> }} />{" "}
+        {c.reachable ? <span className="live on inline">{tr("sharing:serverReach.reachable")}</span> : <span className="live inline">{tr("sharing:serverReach.notReachableYet")}</span>}
       </p>
       {!c.reachable && (
         <>
-          <p className="err-text small-note">Helpers' apps can't reach it there yet{c.reach_error ? ` (${c.reach_error})` : ""}. Check the Website, downloads & Discord tab, then open this tab again.</p>
+          <p className="err-text small-note">{c.reach_error ? tr("sharing:serverReach.cantReachWhy", { error: c.reach_error }) : tr("sharing:serverReach.cantReach")}</p>
           <div className="row">
-            <button className="btn small" onClick={() => openTab("webstatus")}>Open Website, downloads & Discord</button>
+            <button className="btn small" onClick={() => openTab("webstatus")}>{tr("sharing:serverReach.openWebsiteDownloadsDiscord")}</button>
           </div>
         </>
       )}
       {c.tunnel && (c.reachable ? (
         <details className="advanced">
-          <summary>The Cloudflare route it uses</summary>
+          <summary>{tr("sharing:serverReach.theCloudflareRouteItUses")}</summary>
           <ControlRoute domain={c.domain ?? ""} port={c.port ?? 0} />
         </details>
       ) : (
         <ControlRoute domain={c.domain ?? ""} port={c.port ?? 0} />
       ))}
-      <p className="muted small-note">Only invite people you trust.</p>
+      <p className="muted small-note">{tr("sharing:serverReach.onlyInvitePeopleYouTrust")}</p>
     </div>
   );
 }
@@ -233,7 +242,7 @@ export function ShareControl({ server }: { server: ServerInfo }) {
     setHelperNotesState(v);
     const r = await post(`/api/servers/${server.id}`, { notify_helpers: v });
     if (r.error) {
-      toast(r.error, true);
+      toast(serverText({ ...r }), true);
       // it may have been saved before the error: the switch shows what's saved
       await reloadServers();
       const now = queryClient.getQueryData<ServerList>(["servers"])?.servers.find((x) => x.id === server.id);
@@ -248,7 +257,7 @@ export function ShareControl({ server }: { server: ServerInfo }) {
         setC(r);
         if (r.addresses?.length) setAddresses((a) => a || r.addresses!.join(", "));
       })
-      .catch(() => setC({ error: "Couldn't reach the app." }));
+      .catch(() => setC({ error: tr("sharing:post.couldntReachTheApp") }));
   useEffect(() => {
     load();
     // addresses this computer has that friends might reach: its network, virtual LANs
@@ -263,89 +272,89 @@ export function ShareControl({ server }: { server: ServerInfo }) {
   // a Linux server: helpers reach the server itself, at its website status address
   const onServer = c?.mode === "server";
   const make = async () => {
-    if (!onServer && !list.length) return toast("Add at least one address friends reach this computer at.", true);
-    if (!steam.trim() && !(await ask(NO_STEAM, { ok: "Invite without it" }))) return;
+    if (!onServer && !list.length) return toast(tr("sharing:shareControl.addAtLeastOneAddress"), true);
+    if (!steam.trim() && !(await ask(NO_STEAM(), { ok: tr("sharing:shareControl.inviteWithoutIt") }))) return;
     return run(`${server.id}:invite`, async () => {
     const r = await post(`/api/control/server/${server.id}/invite`, { role, steam: steam.trim(), addresses: list });
-    if (r.error) return toast(r.error, true);
+    if (r.error) return toast(serverText({ ...r }), true);
     setInvite(r.invite ?? "");
     setInviteId(r.id ?? "");
     setSteam("");
     load();
-  }, "Making an invite…");
+  }, tr("sharing:shareControl.makingAnInvite"));
   };
   const setMemberRole = async (m: Member, r: Role) => {
-    if (r === "admin" && !(await ask(`Make ${m.name} an Admin? They can change settings, modes, maps and restart the server.`, { ok: "Make them an Admin" }))) return;
+    if (r === "admin" && !(await ask(tr("sharing:shareControl.makeAnAdminTheyCan", { name: m.name }), { ok: tr("sharing:shareControl.makeThemAnAdmin") }))) return;
     return run(`member:${m.id}`, async () => {
     const x = await post(`/api/control/member/${m.id}`, { role: r, server: server.id });
-    if (x.error) return toast(x.error, true);
-    toast(`${m.name} is now ${r === "admin" ? "an Admin" : "a Moderator"}`);
+    if (x.error) return toast(serverText({ ...x }), true);
+    toast((r === "admin" ? tr("sharing:shareControl.isNowAdmin", { name: m.name }) : tr("sharing:shareControl.isNowModerator", { name: m.name })));
     load();
-  }, `Changing ${m.name}'s role…`);
+  }, tr("sharing:shareControl.changingSRole", { name: m.name }));
   };
   const remove = async (m: Member) => {
-    if (!(await ask(`Take away ${m.name}'s access to ${server.name}? Their app stops working on it straight away.`, { ok: "Take away access", danger: true }))) return;
+    if (!(await ask(tr("sharing:shareControl.takeAwaySAccessTo", { helper: m.name, server: server.name }), { ok: tr("sharing:shareControl.takeAwayAccess"), danger: true }))) return;
     let removed = false;
     await run(`member:${m.id}`, async () => {
       const x = await post(`/api/control/member/${m.id}/remove`, { server: server.id });
-      if (x.error) return toast(x.error, true);
+      if (x.error) return toast(serverText({ ...x }), true);
       removed = true;
-      toast(x.left_bans ? `${m.name} no longer has access. ${server.name} stopped sharing bans with your other servers, so changes made while helpers ran it stay there; turn sharing back on under Moderation, Bans.` : `${m.name} no longer has access`);
+      toast(x.left_bans ? tr("sharing:shareControl.noLongerHasAccessStopped", { helper: m.name, server: server.name }) : tr("sharing:shareControl.noLongerHasAccess", { name: m.name }));
       load();
-    }, `Taking away ${m.name}'s access…`);
+    }, tr("sharing:shareControl.takingAwaySAccess", { name: m.name }));
     // they could still join with the password their game kept: a new one shuts them out
-    if (!removed || !server.password || !(await ask(`Change ${server.name}'s join password too? ${m.name}'s game may still have the old one.`, { ok: "Make a new password" }))) return;
+    if (!removed || !server.password || !(await ask(tr("sharing:shareControl.changeSJoinPasswordToo", { server: server.name, helper: m.name }), { ok: tr("sharing:shareControl.makeANewPassword") }))) return;
     await run(`member:${m.id}`, async () => {
       const pw = Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) => "abcdefghjkmnpqrstuvwxyz23456789"[b % 31]).join("");
       const r = await post(`/api/servers/${server.id}`, { password: pw });
-      if (r.error) return toast(r.error, true);
+      if (r.error) return toast(serverText({ ...r }), true);
       // (stays up until closed, with a copy button: it's needed afterwards)
-      toast(`New join password: ${pw}. Join in this app uses it for you; tell the people you play with.`, false, { label: "Copy", run: () => void copyText(pw) });
+      toast(tr("sharing:shareControl.newJoinPasswordJoinIn", { pw }), false, { label: tr("sharing:shareControl.copy"), run: () => void copyText(pw) });
       void reloadServers();
-    }, "Making a new password…");
+    }, tr("sharing:shareControl.makingANewPassword"));
   };
   const cancel = async (i: OpenInvite) => {
-    if (!(await ask("Cancel this invite? Whoever has it can't use it any more.", { ok: "Cancel the invite", danger: true }))) return;
+    if (!(await ask(tr("sharing:shareControl.cancelThisInviteWhoeverHas"), { ok: tr("sharing:shareControl.cancelTheInvite"), danger: true }))) return;
     return run(`invite:${i.id}`, async () => {
     const r = await post(`/api/control/invite/${i.id}/cancel`, { server: server.id });
-    if (r.error) return toast(r.error, true);
-    toast("Invite canceled");
+    if (r.error) return toast(serverText({ ...r }), true);
+    toast(tr("sharing:shareControl.inviteCanceled"));
     if (i.id === inviteId) setInvite("");
     load();
   });
   };
   const undo = (a: Activity) => run(`undo:${keyOf(a)}`, async () => {
     const r = await post(`/api/control/server/${server.id}/undo`, { key: keyOf(a) });
-    if (r.error) return toast(r.error, true);
-    toast("Undone.");
+    if (r.error) return toast(serverText({ ...r }), true);
+    toast(tr("sharing:shareControl.undone"));
     load();
-  }, "Undoing…");
+  }, tr("sharing:shareControl.undoing"));
   const openPort = async () => {
     const ok = await ask(
-      `Open TCP port ${c?.port ?? 27030} on your router? Only people with an invite get in, but invite only people you trust. It closes within an hour after you quit Loner-Strike.`,
-      { ok: "Open the port", danger: true },
+      tr("sharing:shareControl.openTcpPortOnYour", { port: c?.port ?? 27030 }),
+      { ok: tr("sharing:shareControl.openThePort"), danger: true },
     );
     if (!ok) return;
     return run("share:upnp", async () => {
     const r = await post("/api/control/open-port");
-    if (r.error) return toast(r.error, true);
+    if (r.error) return toast(serverText({ ...r }), true);
     setAddresses((a) => (a.split(/[\s,]+/).includes(r.address!) ? a : [r.address, a].filter(Boolean).join(", ")));
-    toast(`Your router forwards port ${r.port} to this computer. Your internet address ${r.address} was added.`);
+    toast(tr("sharing:shareControl.yourRouterForwardsPortTo", { port: r.port, address: r.address }));
     load();
-  }, "Asking your router…");
+  }, tr("sharing:shareControl.askingYourRouter"));
   };
   const [portText, setPortText] = useState("");
   const [changingPort, setChangingPort] = useState(false);
   const setPort = async () => {
     const p = Number(portText);
-    if (!Number.isInteger(p) || p < 1024 || p > 65535 || (p >= 27015 && p <= 27020)) return toast("Pick a port from 1024 to 65535 that isn't a game port (27015 to 27020).", true);
-    if (members.length && !(await ask(`Move sharing to port ${p}? Everyone who has access now loses it until you send them a new invite.`, { ok: "Move it", danger: true }))) return;
+    if (!Number.isInteger(p) || p < 1024 || p > 65535 || (p >= 27015 && p <= 27020)) return toast(tr("sharing:shareControl.pickAPortFrom1024"), true);
+    if (members.length && !(await ask(tr("sharing:shareControl.moveSharingToPortEveryone", { port: p }), { ok: tr("sharing:shareControl.moveIt"), danger: true }))) return;
     return run("share:port", async () => {
     const r = await post("/api/control/port", { port: p });
-    if (r.error) return toast(r.error, true);
+    if (r.error) return toast(serverText({ ...r }), true);
     setPortText("");
     setChangingPort(false);
-    toast(`Friends' apps now reach this computer on port ${p}. Send new invites: older ones, and people who had access, use the old port.`);
+    toast(tr("sharing:shareControl.friendsAppsNowReachThis", { port: p }));
     load();
   });
   };
@@ -354,36 +363,41 @@ export function ShareControl({ server }: { server: ServerInfo }) {
   return (
     <div className="stack">
       <section>
-        <div className="section-head"><h2>Shared control</h2>
-          <p>Friends who have Loner-Strike can help run {server.name} from their own app, as an Admin or a Moderator. {OWNER_ONLY}</p>
+        <div className="section-head"><h2>{tr("sharing:shareControl.sharedControl")}</h2>
+          <p>{tr("sharing:shareControl.friendsWhoHaveLonerStrike", { name: server.name, ownerOnlyNote: OWNER_ONLY() })}</p>
         </div>
         {c?.error && <p className="err-text">{c.error}</p>}
         <div className="panel">
           <div className="row between">
             <h3 style={{ margin: 0 }}>
-              People who can run it <DocsLink to="shared-control" what="shared control" />
+              {tr("sharing:shareControl.peopleWhoCanRunIt")} <DocsLink to="shared-control" what={tr("sharing:shareControl.sharedControl2")} />
             </h3>
             <label className="check-row">
-              <Switch on={helperNotes} label="Tell me when helpers start, stop or restart it, or change downloads" disabled={busy(`${server.id}:notify`)} onChange={setHelperNotes} />
-              <span className="small-note">Tell me when helpers start, stop or restart it, or change downloads</span>
+              <Switch on={helperNotes} label={tr("sharing:shareControl.tellMeWhenHelpersStart")} disabled={busy(`${server.id}:notify`)} onChange={setHelperNotes} />
+              <span className="small-note">{tr("sharing:shareControl.tellMeWhenHelpersStart")}</span>
             </label>
           </div>
-          {!members.length && <p className="muted">Nobody yet. Invite someone below.</p>}
+          {!members.length && <p className="muted">{tr("sharing:shareControl.nobodyYetInviteSomeoneBelow")}</p>}
           {members.map((m) => (
             <div key={m.id} className="row between share-person">
               <div>
-                <b>{m.name}</b> <span className={`tag role-${m.role}`}>{ROLE_NAME[m.role]}</span>
+                <b>{m.name}</b> <span className={`tag role-${m.role}`}>{ROLE_NAME()[m.role]}</span>
                 <p className="muted small-note">
-                  {m.steam ? `${m.steam} · ` : ""}added {made(m.added)} · {m.seen ? `last here ${ago(m.seen)}` : "hasn't connected yet"}{m.invited_by && m.invited_by !== "owner" ? " · invited by an Admin" : ""}
-                  {onServer && m.via_app ? " · connects through this computer" : ""}
+                  {[
+                    m.steam ?? "",
+                    tr("sharing:shareControl.added", { date: made(m.added) }),
+                    m.seen ? tr("sharing:shareControl.lastHere", { ago: ago(m.seen) }) : tr("sharing:shareControl.hasntConnectedYet"),
+                    m.invited_by && m.invited_by !== "owner" ? tr("sharing:shareControl.invitedByAnAdmin") : "",
+                    onServer && m.via_app ? tr("sharing:shareControl.connectsThroughThisComputer") : "",
+                  ].filter(Boolean).join(" · ")}
                 </p>
               </div>
               <div className="row">
-                <select aria-label={`${m.name}'s role`} value={m.role} disabled={busy(`member:${m.id}`)} onChange={(e) => setMemberRole(m, e.target.value as Role)}>
-                  <option value="admin">Admin</option>
-                  <option value="moderator">Moderator</option>
+                <select aria-label={tr("sharing:memberRole", { name: m.name })} value={m.role} disabled={busy(`member:${m.id}`)} onChange={(e) => setMemberRole(m, e.target.value as Role)}>
+                  <option value="admin">{tr("sharing:shareControl.admin")}</option>
+                  <option value="moderator">{tr("sharing:shareControl.moderator")}</option>
                 </select>
-                <BusyButton className="btn small danger" busy={busy(`member:${m.id}`)} label="Remove" busyLabel="Removing…" onClick={() => remove(m)} />
+                <BusyButton className="btn small danger" busy={busy(`member:${m.id}`)} label={tr("sharing:shareControl.remove")} busyLabel={tr("sharing:shareControl.removing")} onClick={() => remove(m)} />
               </div>
             </div>
           ))}
@@ -391,39 +405,39 @@ export function ShareControl({ server }: { server: ServerInfo }) {
       </section>
 
       <section className="panel">
-        <h3>Invite someone</h3>
-        <div className="methods two" role="radiogroup" aria-label="Their role">
+        <h3>{tr("sharing:shareControl.inviteSomeone")}</h3>
+        <div className="methods two" role="radiogroup" aria-label={tr("sharing:shareControl.theirRole")}>
           {(["admin", "moderator"] as Role[]).map((r) => (
             <button key={r} type="button" className="method" role="radio" aria-checked={role === r} onClick={() => setRole(r)}>
-              <span className="method-name">{ROLE_NAME[r]}</span>
-              <span className="method-blurb">{ROLE_NOTE[r]}</span>
+              <span className="method-name">{ROLE_NAME()[r]}</span>
+              <span className="method-blurb">{ROLE_NOTE()[r]}</span>
             </button>
           ))}
         </div>
         <div className="row" style={{ marginTop: 12, alignItems: "start" }}>
           <label className="field" style={{ flex: "1 1 240px" }}>
-            <span>Their SteamID (recommended)<Info text="Makes them an in-game admin on this server too, with the same powers, and stops Moderators banning, muting or kicking them. It looks like STEAM_0:1:12345: they find it by typing status in the game's console." /></span>
-            <input className="search" placeholder="STEAM_0:1:12345" value={steam} onChange={(e) => setSteam(e.target.value.trim())} spellCheck={false} />
+            <span>{tr("sharing:shareControl.theirSteamidRecommended")}<Info text={tr("sharing:shareControl.makesThemAnInGame")} /></span>
+            <input className="search" placeholder={tr("sharing:shareControl.steam0112345")} value={steam} onChange={(e) => setSteam(e.target.value.trim())} spellCheck={false} />
           </label>
           {!onServer && <div className="field" style={{ flex: "2 1 320px" }}>
-            <label htmlFor="share-addresses">Where friends reach this computer<Info text={`Their Loner-Strike connects to this computer on TCP port ${c?.port ?? 27030}. Use your internet address (with that port forwarded on your router), a virtual LAN address you're both on (ZeroTier, Radmin VPN, Hamachi), or a tunnel's https:// address. Several, separated by commas, are tried in order.`} /></label>
-            <input id="share-addresses" className="search" placeholder="Your internet address, or a virtual LAN address" value={addresses} onChange={(e) => setAddresses(e.target.value)} spellCheck={false} />
+            <label htmlFor="share-addresses">{tr("sharing:shareControl.whereFriendsReachThisComputer")}<Info text={tr("sharing:shareControl.theirLonerStrikeConnectsTo", { port: c?.port ?? 27030 })} /></label>
+            <input id="share-addresses" className="search" placeholder={tr("sharing:shareControl.yourInternetAddressOrA")} value={addresses} onChange={(e) => setAddresses(e.target.value)} spellCheck={false} />
             <span className="row">
-              <BusyButton className="btn small" busy={busy("share:upnp")} label="Open the port on my router" busyLabel="Asking…" onClick={openPort} />
-              <span className="muted small-note">Port {c?.port ?? 27030} (TCP){c?.listening || (!members.length && !c?.invites?.length) ? "" : " · not listening: another program may be using this port. Change it to another."}</span>
-              {!changingPort && <button type="button" className="btn small" onClick={() => setChangingPort(true)}>Change port</button>}
+              <BusyButton className="btn small" busy={busy("share:upnp")} label={tr("sharing:shareControl.openThePortOnMy")} busyLabel={tr("sharing:shareControl.asking")} onClick={openPort} />
+              <span className="muted small-note">{tr("sharing:shareControl.port")} {c?.port ?? 27030} {tr("sharing:shareControl.tcp")}{c?.listening || (!members.length && !c?.invites?.length) ? "" : tr("sharing:shareControl.notListeningAnotherProgramMay")}</span>
+              {!changingPort && <button type="button" className="btn small" onClick={() => setChangingPort(true)}>{tr("sharing:shareControl.changePort")}</button>}
             </span>
             {changingPort && (
               <span className="row" style={{ alignItems: "center" }}>
-                <span className="small-note">New port</span>
-                <input className="search narrow" style={{ width: 110, flex: "none" }} type="number" min={1024} max={65535} placeholder={String(c?.port ?? 27030)} aria-label="Sharing port" value={portText} onChange={(e) => setPortText(e.target.value)} autoFocus />
-                <BusyButton className="btn small" busy={busy("share:port")} disabled={!portText} label="Use it" busyLabel="Moving…" onClick={setPort} />
-                <button type="button" className="btn small" onClick={() => { setChangingPort(false); setPortText(""); }}>Cancel</button>
+                <span className="small-note">{tr("sharing:shareControl.newPort")}</span>
+                <input className="search narrow" style={{ width: 110, flex: "none" }} type="number" min={1024} max={65535} placeholder={String(c?.port ?? 27030)} aria-label={tr("sharing:shareControl.sharingPort")} value={portText} onChange={(e) => setPortText(e.target.value)} autoFocus />
+                <BusyButton className="btn small" busy={busy("share:port")} disabled={!portText} label={tr("sharing:shareControl.useIt")} busyLabel={tr("sharing:shareControl.moving")} onClick={setPort} />
+                <button type="button" className="btn small" onClick={() => { setChangingPort(false); setPortText(""); }}>{tr("sharing:shareControl.cancel")}</button>
               </span>
             )}
             {suggest.length > 0 && (
               <small>
-                On this computer:{" "}
+                {tr("sharing:shareControl.onThisComputer")}
                 {suggest.map((s, i) => (
                   <span key={s}>
                     {i > 0 && ", "}
@@ -438,23 +452,23 @@ export function ShareControl({ server }: { server: ServerInfo }) {
           <ServerReach c={c!} />
         ) : (
           <p className="muted small-note">
-            Friends reach this computer while Loner-Strike is open. Windows may ask to let Loner-Strike through its firewall the first time: allow it, or their app can't connect. Only invite people you trust.
+            {tr("sharing:shareControl.friendsReachThisComputerWhile")}
           </p>
         )}
         <div className="row">
-          <BusyButton className="btn primary" busy={busy(`${server.id}:invite`)} disabled={onServer && !c?.url} label="Make an invite" busyLabel="Making…" onClick={make} />
+          <BusyButton className="btn primary" busy={busy(`${server.id}:invite`)} disabled={onServer && !c?.url} label={tr("sharing:shareControl.makeAnInvite")} busyLabel={tr("sharing:shareControl.making")} onClick={make} />
         </div>
-        {invite && <InviteBox invite={invite} note="Send it to them however you like. It works once, for one person, for 24 hours. They paste it in Servers, Add a shared server. It's only shown now: if it gets out, cancel it below." />}
+        {invite && <InviteBox invite={invite} note={tr("sharing:shareControl.sendItToThemHowever")} />}
         {!!c?.invites?.length && (
           <div className="share-invites">
-            <b>Invites not used yet</b>
+            <b>{tr("sharing:shareControl.invitesNotUsedYet")}</b>
             {c.invites.map((i) => (
               <div key={i.id || i.expires} className="row between share-person">
                 <span>
-                  <span className={`tag role-${i.role}`}>{ROLE_NAME[i.role]}</span>
-                  <span className="muted small-note"> {i.steam ? `${i.steam} · ` : ""}made by {i.by} · runs out {until(i.expires)}</span>
+                  <span className={`tag role-${i.role}`}>{ROLE_NAME()[i.role]}</span>
+                  <span className="muted small-note"> {i.steam ? `${i.steam} · ` : ""}{tr("sharing:shareControl.madeByRunsOut", { by: i.by, until: until(i.expires) })}</span>
                 </span>
-                {i.id && <BusyButton className="btn small danger" busy={busy(`invite:${i.id}`)} label="Cancel" busyLabel="Canceling…" onClick={() => cancel(i)} />}
+                {i.id && <BusyButton className="btn small danger" busy={busy(`invite:${i.id}`)} label={tr("sharing:shareControl.cancel")} busyLabel={tr("sharing:shareControl.canceling")} onClick={() => cancel(i)} />}
               </div>
             ))}
           </div>
@@ -462,16 +476,16 @@ export function ShareControl({ server }: { server: ServerInfo }) {
       </section>
 
       <section className="panel">
-        <h3>What people changed</h3>
-        {!(c?.activity ?? []).length && <p className="muted">Nothing yet.</p>}
+        <h3>{tr("sharing:shareControl.whatPeopleChanged")}</h3>
+        {!(c?.activity ?? []).length && <p className="muted">{tr("sharing:shareControl.nothingYet")}</p>}
         <div className="share-log">
           {(c?.activity ?? []).map((a) => (
             <div key={keyOf(a)} className="share-log-row">
               <span className="muted">{ago(a.at)}</span>
-              <span><b>{a.who}</b> <span className={`tag role-${a.role}`}>{ROLE_NAME[a.role]}</span></span>
+              <span><b>{a.who}</b> <span className={`tag role-${a.role}`}>{ROLE_NAME()[a.role]}</span></span>
               <span>{describe(a)}</span>
               <span>
-                {a.undone ? <span className="tag">Undone</span> : a.can_undo ? <BusyButton className="btn small" busy={busy(`undo:${keyOf(a)}`)} label="Undo" busyLabel="Undoing…" onClick={() => undo(a)} /> : null}
+                {a.undone ? <span className="tag">{tr("sharing:shareControl.undone2")}</span> : a.can_undo ? <BusyButton className="btn small" busy={busy(`undo:${keyOf(a)}`)} label={tr("sharing:shareControl.undo")} busyLabel={tr("sharing:shareControl.undoing")} onClick={() => undo(a)} /> : null}
               </span>
             </div>
           ))}
@@ -512,39 +526,39 @@ export function AddShared({ initial = "", onClose, onAdded }: { initial?: string
     }
     const r = await post("/api/control/accept", { invite: invite.trim(), name: name.trim() });
     if (r.error) return setProblem(r.error);
-    toast(`${r.name} is in your servers. You're ${r.role === "admin" ? "an Admin" : "a Moderator"} there.`);
+    toast((r.role === "admin" ? tr("sharing:addShared.inYourServersAdmin", { name: r.name }) : tr("sharing:addShared.inYourServersModerator", { name: r.name })));
     onAdded(r.id!);
-  }, "Connecting to the owner's Loner-Strike…");
+  }, tr("sharing:addShared.connectingToTheOwnersLoner"));
   return (
-    <Sheet label="Join as moderator" onClose={busy("shared:add") ? undefined : onClose}>
+    <Sheet label={tr("sharing:addShared.joinAsModerator")} onClose={busy("shared:add") ? undefined : onClose}>
       <div className="sheet-body">
-        <h2>{preview?.role === "admin" ? "Join as Admin" : "Join as moderator"}</h2>
-        <p className="muted">Someone who runs a server with Loner-Strike sent you an invite (maybe through the Loner-Strike Discord). Paste it here. For a server on their own computer, their Loner-Strike has to be open.</p>
+        <h2>{preview?.role === "admin" ? tr("sharing:addShared.joinAsAdmin") : tr("sharing:addShared.joinAsModerator")}</h2>
+        <p className="muted">{tr("sharing:addShared.someoneWhoRunsAServer")}</p>
         <label className="field">
-          <span>Invite</span>
-          <textarea className="search invite-input" rows={3} placeholder="LS1.…" value={invite} onChange={(e) => { setInvite(e.target.value); setProblem(""); }} spellCheck={false} aria-invalid={!!problem || (!!invite.trim() && !looks)} />
-          {invite.trim() && !looks && <small className="err-text">That doesn't look like an invite. It starts with LS1.</small>}
+          <span>{tr("sharing:addShared.invite")}</span>
+          <textarea className="search invite-input" rows={3} placeholder={tr("sharing:addShared.lsBusy")} value={invite} onChange={(e) => { setInvite(e.target.value); setProblem(""); }} spellCheck={false} aria-invalid={!!problem || (!!invite.trim() && !looks)} />
+          {invite.trim() && !looks && <small className="err-text">{tr("sharing:addShared.thatDoesntLookLikeAn")}</small>}
         </label>
         <label className="field">
-          <span>Your name<Info text="What the owner sees in their list of people, and next to what you change." /></span>
-          <input className="search" maxLength={32} placeholder="Like your Steam name" value={name} onChange={(e) => setName(e.target.value)} />
+          <span>{tr("sharing:addShared.yourName")}<Info text={tr("sharing:addShared.whatTheOwnerSeesIn")} /></span>
+          <input className="search" maxLength={32} placeholder={tr("sharing:addShared.likeYourSteamName")} value={name} onChange={(e) => setName(e.target.value)} />
         </label>
         {preview && (
-          <div className="roles-join" aria-label="What you'll be able to do">
+          <div className="roles-join" aria-label={tr("sharing:addShared.whatYoullBeAbleTo")}>
             <p>
-              You'll join <b>{preview.server}</b> as {preview.role === "admin" ? "an Admin" : "a Moderator"}. You'll be able to:
+              <Trans t={tr} k={preview.role === "admin" ? "sharing:addShared.youllJoinAdmin" : "sharing:addShared.youllJoinModerator"} vars={{ server: preview.server }} components={{ b: <b /> }} />
             </p>
             <ul>
-              {ROLE_CAN[preview.role].map((c) => <li key={c}>{c}</li>)}
+              {ROLE_CAN()[preview.role].map((c) => <li key={c}>{c}</li>)}
             </ul>
-            <p className="muted small-note">{OWNER_ONLY} Everything you change shows in the owner's activity log, and they can remove you any time.</p>
+            <p className="muted small-note">{tr("sharing:addShared.everythingYouChangeShowsIn", { ownerOnlyNote: OWNER_ONLY() })}</p>
           </div>
         )}
-        {looks && !preview && <small className="err-text">That invite looks cut off. Copy the whole thing.</small>}
+        {looks && !preview && <small className="err-text">{tr("sharing:addShared.thatInviteLooksCutOff")}</small>}
         {problem && <p className="err-text" role="alert">{problem}</p>}
         <div className="row">
-          <BusyButton className="btn primary" busy={busy("shared:add")} disabled={!preview} label={preview?.role === "admin" ? "Join as Admin" : "Join as moderator"} busyLabel="Joining…" onClick={add} />
-          <button className="btn" disabled={busy("shared:add")} onClick={onClose}>Cancel</button>
+          <BusyButton className="btn primary" busy={busy("shared:add")} disabled={!preview} label={preview?.role === "admin" ? tr("sharing:addShared.joinAsAdmin") : tr("sharing:addShared.joinAsModerator")} busyLabel={tr("sharing:addShared.joining")} onClick={add} />
+          <button className="btn" disabled={busy("shared:add")} onClick={onClose}>{tr("sharing:addShared.cancel")}</button>
         </div>
       </div>
     </Sheet>
@@ -559,26 +573,26 @@ export function InviteModerator({ server }: { server: ServerInfo }) {
   const [invite, setInvite] = useState("");
   const { run, busy } = useActions();
   const make = async () => {
-    if (!steam.trim() && !(await ask(NO_STEAM, { ok: "Invite without it" }))) return;
+    if (!steam.trim() && !(await ask(NO_STEAM(), { ok: tr("sharing:shareControl.inviteWithoutIt") }))) return;
     return run(`${server.id}:invite`, async () => {
     const r = await post("/api/control/invite", { steam: steam.trim() });
-    if (r.error) return toast(r.error, true);
+    if (r.error) return toast(serverText({ ...r }), true);
     setInvite(r.invite ?? "");
     setSteam("");
-  }, "Making an invite…");
+  }, tr("sharing:shareControl.makingAnInvite"));
   };
   return (
     <section className="panel">
-      <h3>Invite a Moderator</h3>
-      <p className="muted measure">As an Admin you can bring in Moderators to help: {ROLE_NOTE.moderator.toLowerCase()}. The owner sees who you invite, and can remove them.</p>
+      <h3>{tr("sharing:inviteModerator.inviteAModerator")}</h3>
+      <p className="muted measure">{tr("sharing:inviteModerator.asAnAdminYouCan")}</p>
       <label className="field">
-        <span>Their SteamID (recommended)<Info text="Makes them an in-game Moderator on this server too, and stops other Moderators banning, muting or kicking them. It looks like STEAM_0:1:12345." /></span>
-        <input className="search" placeholder="STEAM_0:1:12345" value={steam} onChange={(e) => setSteam(e.target.value.trim())} spellCheck={false} />
+        <span>{tr("sharing:shareControl.theirSteamidRecommended")}<Info text={tr("sharing:inviteModerator.makesThemAnInGame")} /></span>
+        <input className="search" placeholder={tr("sharing:inviteModerator.steam0112345")} value={steam} onChange={(e) => setSteam(e.target.value.trim())} spellCheck={false} />
       </label>
       <div className="row">
-        <BusyButton className="btn primary" busy={busy(`${server.id}:invite`)} label="Make an invite" busyLabel="Making…" onClick={make} />
+        <BusyButton className="btn primary" busy={busy(`${server.id}:invite`)} label={tr("sharing:shareControl.makeAnInvite")} busyLabel={tr("sharing:shareControl.making")} onClick={make} />
       </div>
-      {invite && <InviteBox invite={invite} note="It works once, for one person, for 24 hours. They paste it in Servers, Add a shared server. If it gets out, ask the owner to cancel it." />}
+      {invite && <InviteBox invite={invite} note={tr("sharing:inviteModerator.itWorksOnceForOne")} />}
     </section>
   );
 }

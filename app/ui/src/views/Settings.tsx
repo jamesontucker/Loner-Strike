@@ -2,97 +2,34 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { currentTarget, getJson, options, postJson, sameValue, targetKey, useActions } from "../api";
 import { BOT_STYLE_NOTE, BOT_STYLES } from "../games";
+import { serverText, hasText, tr, useLang } from "../i18n";
 import { reloadAppInfo, useAppInfo } from "../queries";
 import { usePlayDrafts } from "../stores/playDraft";
 import type { Addon, AddonSet, LiveState, Mode, Online, Setting } from "../types";
 import { ModeVoteList } from "./ModeVote";
 import { BusyButton, Info, LoadError, SectionHead, Segmented, Skeleton, useCommand, useConfirm, useToast } from "../ui";
 
+/** Text by cvar from rules:<group>.<cvar>, in the current language; undefined when there is none. */
+function textFor(group: string): Record<string, string | undefined> {
+  return new Proxy({} as Record<string, string | undefined>, {
+    get: (_, k) => (typeof k === "string" && hasText(`rules:${group}.${k}`) ? tr(`rules:${group}.${k}`) : undefined),
+  });
+}
 // Short explanations under settings, as in the old panel
-const NOTES: Record<string, string> = {
-  bot_profile_db: "Takes effect on the next map",
-  gm_bot_weapons: "What bots buy and use",
-  gm_weapons: "Restricts buying and hands out the gun",
-  sv_airaccelerate: "Lets players steer in mid-air. Surf maps need it",
-  gm_hb_reaction: "Bots wait a human reaction time before shooting",
-  gm_hb_aim: "Flicks that overshoot, aim wobble, sprays in bursts",
-  gm_hb_mistakes: "The odd whiffed shot, late reaction or panic spray",
-  gm_hb_bhop: "Locked in and Gods hop between fights, and hackers with the bhop script",
-  gm_hack_level: "Closet hackers could pass for good players. Mixed goes by each one's personality: show-offs and trolls rage, careful players hide it. Rage is as blatant as it gets",
-  gm_hack_wall: "Hackers know where you are through walls: the crosshair follows you, they walk to you, and CTs know where the bomb is",
-  gm_hack_aim: "A snap to the head the moment they see you, all round them and through smoke",
-  gm_hack_trigger: "They fire the instant you cross their crosshair",
-  gm_hack_spin: "The body spins round and round, and the shots still land",
-  gm_hack_recoil: "Sprays stay dead on target",
-  gm_hack_spread: "Every bullet goes exactly where the crosshair is",
-  gm_hack_noflash: "Flashbangs don't blind them and smoke doesn't hide you",
-  gm_hack_wallbang: "They shoot through thin walls at someone they know is there",
-  gm_hack_bhop: "Perfect chained bunnyhops",
-  gm_hack_backtrack: "The odd shot still lands just after you got behind cover. Only the most blatant hackers use it",
-  gm_hack_occasional: "Now and then one or two hackers slip into this lobby, about one map in twelve",
-  gm_regulars: "The same regulars keep coming back, plus the odd newcomer",
-  gm_churn: "Now and then someone leaves and a new player takes the slot",
-  gm_hb_habits: "Each bot plays like its personality: favorite guns, warming up, getting tired, nervous reloads, a rival",
-  gm_hb_tilt: "A bad run makes most bots sloppier (some careful); outnumbered or low on health, some panic",
-  gm_hb_afk: "Now and then a bot is a moment slow to move at round start, and the odd regular one stands still a few seconds (not in deathmatch or matches)",
-  gm_hb_sprays: "Bots spray the Loner-Strike logo now and then, after respawning in deathmatch too",
-  gm_hb_disrespect: "Insults and teabagging (crouch spam over someone they killed). Stays off until you turn it on, and a Friendly lobby is never rude even then",
-  gm_mood: "How the lobby gets along. Toxic brings rage, tilt and hack accusations, and with Bots can be rude on, trash talk and teabagging too. Friendly is warm and polite",
-  gm_hb_showoff: "Now and then after a kill: a jump or the knife out, and crouch spam if bots can be rude (never in a match)",
-  gm_bf_weapons: "Flicking between weapons, the silencer off and on, the scope in and out, reloading a nearly full gun",
-  gm_bf_spawn: "Jumping out of spawn (teammates sometimes join in), and in freeze time jumping on the spot, the knife out and back, weapon flicking",
-  gm_bf_flashlight: "The flashlight on and off a few times, where the server allows flashlights",
-  gm_bf_salute: "Looking up and down at a teammate in freeze time, the classic gun salute",
-  gm_bf_look: "Stopping for a moment to look around or glance down, and good aimers flicking between teammates' heads in freeze time",
-  gm_bf_celebrate: "A few of the winners shoot into the air when the round is won",
-  gm_bf_breakables: "Shooting the glass in view after the round, and a few slash the same crate every time they walk past",
-  gm_bf_drop: "A well-off bot sometimes drops its gun for a broke teammate who asks in chat, like drop pls, and broke bots sometimes ask",
-  gm_bf_bad: "Newer players reload after every kill, flick weapons for no reason, walk about with the knife out and pull a grenade out of spawn",
-  gm_bf_cheeky: "On public games a few jokers slash a teammate on the way out of spawn (only with friendly fire off) and jump about after the round (and teabag a kill, with Bots can be rude on)",
-  gm_hb_radio: "The odd radio call that fits the moment: enemy spotted, enemy down, the team's caller says go",
-  gm_hb_hold: "Careful players and lurkers stop now and then and hold an angle for a few seconds (not in deathmatch)",
-  gm_botchat: "How often bots talk: kills, deaths, rage, callouts like rush b, encouraging teammates, answering you",
-  gm_botchat_humans: "Bots answer what people type in chat and do what they're asked, each by its personality",
-  gm_botchat_stop: "Now and then a bot typing a long line stands still for the last few seconds of it",
-  gm_botchat_obey: "Whether bots do what you ask in chat or by voice. Their own way: each bot decides by its personality, and some rarely listen. Mostly: nearly everyone goes along. Always: every bot that can, does",
-  gm_botchat_deadchat: "In CS the living can't see what the dead say; like old pub servers, this shows dead bots' chat to everyone",
-  gm_clans: "Bots with the same clan tag join together and play on the same side",
-  gm_botjoin: "When a map starts, bots join a few at a time instead of all at once",
-  gm_botvotes: "Bots join rock the vote and vote for maps; people's votes still decide",
-  gm_botping: "Bots show a believable ping on the scoreboard instead of BOT",
-  gm_rtv: "Say rtv in chat to vote for a new map, nominate <map> to suggest one",
-  gm_welcome: "Shown when you or a friend joins. Say /welcome to see it again",
-  gm_atmo_adverts: "Every few minutes a line in chat with the server's rules and tips, like pub servers ran. The lines are in adverts.ini",
-  gm_atmo_spec: "Now and then a bot sits a few rounds out in spectator, then joins again",
-  mp_autoteambalance: "Moves players at round end to keep the teams even",
-  mp_limitteams: "How many more players one team can have before joining it is blocked",
-  mp_respawn_immunitytime: "Players can't be hurt for a moment after they spawn; good with deathmatch",
-  mp_forcerespawn: "Everyone, bots too, comes back this long after dying instead of waiting for the next round. Pair it with Spawn protection",
-  gmdm_random_spawns: "Random spreads spawns over the whole map, from the bots' map knowledge. On a map the bots are still learning, team spawns are used until they finish, then random ones take over",
-  gg_dm_spawn_random: "Random spreads spawns over the whole map, from the bots' map knowledge. On a map the bots are still learning, team spawns are used until they finish, then random ones take over",
-};
+// (in the rules namespace: notes.<cvar>; a setting without one has none)
+const NOTES = textFor("notes");
 // A "?" for settings whose name and choices don't explain them and that have no note
-const INFO: Record<string, string> = {
-  bot_quota_mode: "Fixed keeps exactly the number of bots you set. Fill server counts people too, so a bot leaves each time someone joins. Per human adds that many bots for each person playing.",
-  bot_chatter: "The bots' voice lines, like calling out enemies. Minimal keeps only the important ones. Radio keeps only the standard radio messages.",
-  bot_stop: "Every bot stops dead where it is until you turn this off. Handy for looking around a map or lining up a shot.",
-  bot_defer_to_human: "When a person is on their team, bots leave the objective to them: planting, defusing and rescuing hostages.",
-  bot_walk: "Bots never run, so they're slower and quieter. Good for practising.",
-  bot_allow_rogues: "Now and then a bot ignores radio commands and the objective and goes off on its own, like a real pub player. None keeps every bot on task.",
-  mp_freezetime: "Seconds at the start of each round when nobody can move, for buying.",
-  mp_round_infinite: "Rounds never end on their own, not when a team is wiped out and not when the time runs out. Useful for practice.",
-  mp_weapons_allow_map_placed: "Guns some maps leave lying on the ground, like on aim_ and fy_ maps. Remove takes them away.",
-  wc3_races: "Chameleon is a ninth race whose skills are picked at random from the other races.",
-  wc3_ult_cooldown: "How long before a player can use their ultimate, their race's strongest power, again.",
-  zp_starting_ammo_packs: "Ammo packs are Zombie Plague's money: players spend them on extra items and weapons.",
-  zp_nem_enabled: "Rounds where one zombie, the Nemesis, has huge health and takes on all the humans.",
-  zp_surv_enabled: "Rounds where one human, the Survivor, gets a powerful gun and lots of health against all the zombies.",
-  bb_build_time: "How long the builders have to put up barricades before the zombies are let out.",
-  gm_modevote: "Players type rtv or rtm in chat to vote for a different mode. If it passes they pick the mode, then a map for it.",
-  gm_modevote_every: "Every few maps, the mode changes near the end of the map: by a vote or by the rotation, as set below.",
-  gm_moderotate: "With Players vote, a vote picks the mode and then a map for it (needs mode voting on). With Next on the list or Random from the list, the mode changes on its own, even with nobody on, to one of the Modes in the vote with a map that suits it. Rock the vote still works on top.",
-  sh_maxbinds: "How many heroes with a power you trigger with a key each player can pick. The rest of their heroes work on their own.",
-};
+const INFO = textFor("info");
+
+/** The catalog's key for a cvar: lowercase, as the script writes it (the game has PBR_Deathmatch). */
+const msKey = (cvar: string) => cvar.toLowerCase();
+/** A setting's name in the current language: modeSettings:<cvar>.name, written from the game's
+ *  dictionary (GMS_<CVAR>) by scripts/i18n-game-to-app.py; else the name the game sends. */
+const settingName = (s: Pick<Setting, "cvar" | "name">) => (hasText(`modeSettings:${msKey(s.cvar)}.name`) ? tr(`modeSettings:${msKey(s.cvar)}.name`) : s.name);
+/** Its choices' labels ("|"-separated, in the order of its values) the same way, from
+ *  modeSettings:<cvar>.options.<n> (GMS_<CVAR>_V); a label without one stays as the game sends it. */
+const settingLabels = (s: Setting) =>
+  options(s.values, s.labels).map(([, l], i) => (hasText(`modeSettings:${msKey(s.cvar)}.options.${i}`) ? tr(`modeSettings:${msKey(s.cvar)}.options.${i}`) : l)).join("|");
 
 /** Settings the page shows as its own slider instead of in the list (Bots: Personality). */
 export const SLIDER_SETTINGS = ["gm_personality"];
@@ -101,7 +38,7 @@ const listed = (s: Setting) => s.visible && !SLIDER_SETTINGS.includes(s.cvar);
 /** The game's scope for a setting saved per mode (0: not saved, 1: every mode, 2: this mode). */
 const SCOPE_MODE = 2;
 const SCOPE_EVERY = 1;
-const modeName = (data: Online) => data.modes.find((m) => m.id === data.state.mode)?.name ?? "this mode";
+const modeName = (data: Online) => data.modes.find((m) => m.id === data.state.mode)?.name ?? tr("rules:thisMode");
 /** Whether every listed setting of a section is saved per mode, some are, or none. */
 function scopeOf(data: Online, cat: number): "all" | "some" | "none" {
   const all = data.settings.filter((s) => s.cat === cat && listed(s));
@@ -112,11 +49,11 @@ function scopeOf(data: Online, cat: number): "all" | "some" | "none" {
 export function savedNote(data: Online, cat: number) {
   const scope = scopeOf(data, cat);
   const mode = modeName(data);
-  return scope === "all" ? `Saved for ${mode}.` : scope === "some" ? `Settings marked ${mode} are saved for that mode only; the rest for every mode.` : "";
+  return scope === "all" ? tr("rules:savedFor", { mode }) : scope === "some" ? tr("rules:savedSome", { mode }) : "";
 }
 /** Rules and Fun & effects: the same words on your game and on servers. */
-export const RULES_NOTE = (data: Online) => `${savedNote(data, 2)} Round changes take effect next round.`.trim();
-export const FUN_NOTE = (data: Online) => `${savedNote(data, 3)} Most apply straight away. Round changes take effect next round.`.trim();
+export const RULES_NOTE = (data: Online) => `${savedNote(data, 2)} ${tr("rules:rulesNote")}`.trim();
+export const FUN_NOTE = (data: Online) => `${savedNote(data, 3)} ${tr("rules:funNote")}`.trim();
 
 /** How long a picked value shows before the game's own answer wins regardless. */
 const PENDING_MS = 3000;
@@ -151,11 +88,11 @@ export function usePending() {
 /** The Rules page's tabs: the game's general settings by subject; anything else belongs to
  *  the mode (GunGame's weapon order, Zombie Plague's zombies, ...) and gets its own tab. */
 const RULE_TABS: [string, string, string[]][] = [
-  ["rounds", "Rounds & time", ["mp_roundtime", "mp_freezetime", "mp_timelimit", "mp_maxrounds", "mp_round_infinite", "mp_c4timer", "gm_nobomb"]],
-  ["teams", "Teams", ["mp_friendlyfire", "mp_autoteambalance", "mp_limitteams"]],
-  ["money", "Money & weapons", ["mp_startmoney", "mp_buytime", "mp_buy_anywhere", "mp_free_armor", "mp_auto_reload_weapons", "mp_weapons_allow_map_placed"]],
-  ["players", "Players", ["mp_forcerespawn", "mp_respawn_immunitytime", "mp_falldamage", "mp_footsteps", "mp_scoreboard_showhealth", "mp_scoreboard_showmoney", "gm_welcome"]],
-  ["voting", "Voting", ["gm_rtv", "gm_modevote", "gm_modevote_every", "gm_moderotate"]],
+  ["rounds", "rounds", ["mp_roundtime", "mp_freezetime", "mp_timelimit", "mp_maxrounds", "mp_round_infinite", "mp_c4timer", "gm_nobomb"]],
+  ["teams", "teams", ["mp_friendlyfire", "mp_autoteambalance", "mp_limitteams"]],
+  ["money", "money", ["mp_startmoney", "mp_buytime", "mp_buy_anywhere", "mp_free_armor", "mp_auto_reload_weapons", "mp_weapons_allow_map_placed"]],
+  ["players", "players", ["mp_forcerespawn", "mp_respawn_immunitytime", "mp_falldamage", "mp_footsteps", "mp_scoreboard_showhealth", "mp_scoreboard_showmoney", "gm_welcome"]],
+  ["voting", "voting", ["gm_rtv", "gm_modevote", "gm_modevote_every", "gm_moderotate"]],
 ];
 const ruleTab = (cvar: string) => RULE_TABS.find(([, , cvars]) => cvars.includes(cvar))?.[0] ?? "mode";
 
@@ -226,7 +163,12 @@ export type Saved = {
 };
 
 /** The note on every page without a game: where the changes go. */
-export const SAVED_NOTE = "Changes apply when you start a game.";
+export let SAVED_NOTE = "";
+const relabel = () => {
+  SAVED_NOTE = tr("rules:savedNote");
+};
+relabel();
+useLang.subscribe(relabel);
 
 /** Settings that need Loner-Strike's game DLL (its ls_bot), as gamemodes.sma's setting_visible. */
 const NEEDS_LS_DLL = ["gm_bf_salute", "gm_bf_look", "gm_bf_celebrate", "gm_botchat_stop"];
@@ -287,8 +229,8 @@ export function useSaved() {
   });
   const v = q.data && !q.data.error && Array.isArray(q.data.settings) ? q.data : null;
   const send = async (path: string, body: unknown) => {
-    const r = await postJson<SavedReply>(path, body).catch((): SavedReply => ({ error: "Couldn't reach the app." }));
-    if (r.error) toast(r.error, true);
+    const r = await postJson<SavedReply>(path, body).catch((): SavedReply => ({ error: tr("rules:unreachable") }));
+    if (r.error) toast(serverText(r), true);
     await Promise.all([qc.invalidateQueries({ queryKey: ["savedSettings", targetKey()] }), qc.invalidateQueries({ queryKey: ["startOptions"] }), qc.invalidateQueries({ queryKey: ["modeSettings", targetKey()] })]);
     return !r.error;
   };
@@ -337,7 +279,7 @@ export function WithSaved({ title, children }: { title: string; children: (data:
   return (
     <div className="stack">
       <SectionHead title={title} note={SAVED_NOTE} />
-      {error ? <p className="muted">{error}</p> : q.isError ? <LoadError text="Couldn't load the saved settings." onRetry={() => q.refetch()} /> : <Skeleton rows={4} />}
+      {error ? <p className="muted">{error}</p> : q.isError ? <LoadError text={tr("rules:loadSavedFailed")} onRetry={() => q.refetch()} /> : <Skeleton rows={4} />}
     </div>
   );
 }
@@ -353,7 +295,7 @@ export function SettingsList({ data, cat, refresh, q = "", tab, editing, saved }
     // file; settings shared by every mode change live
     const ok = saved ? await saved.save(s.cvar, v) : editing && s.scope === SCOPE_MODE ? await editing.save(s.cvar, v) : await run("gm_set", [s.cvar, v], true);
     if (!ok) pending.clear(s.cvar);
-  }, `Changing ${s.name}${editing ? ` for ${editing.mode.name}` : ""}…`);
+  }, editing ? tr("rules:changingFor", { name: settingName(s), mode: editing.mode.name }) : tr("rules:changing", { name: settingName(s) }));
   const all = editing
     ? // another mode: its own saved settings, and the ones every mode shares (as they are now)
       data.settings.filter((s) => s.cat === cat && !SLIDER_SETTINGS.includes(s.cvar) && (s.scope === SCOPE_MODE ? belongsTo(s, editing.mode) : s.scope === SCOPE_EVERY && listed(s)))
@@ -361,16 +303,16 @@ export function SettingsList({ data, cat, refresh, q = "", tab, editing, saved }
   const words = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
   // a search looks through every tab
   const list = all.filter((s) => words.length > 0 || !tab || ruleTab(s.cvar) === tab).filter((s) => {
-    const text = `${s.name} ${NOTES[s.cvar] ?? ""} ${s.labels}`.toLowerCase();
+    const text = `${settingName(s)} ${NOTES[s.cvar] ?? ""} ${settingLabels(s)} ${s.name}`.toLowerCase();
     return words.every((w) => text.includes(w));
   });
   // with some settings per mode and some not, the per-mode ones carry the mode's name
   const markMode = !editing && scopeOf(data, cat) === "some";
   const mode = modeName(data);
-  if (!all.length) return <p className="muted">Nothing to set here in this mode.</p>;
+  if (!all.length) return <p className="muted">{tr("rules:nothingHere")}</p>;
   // a tab whose only content is below the list (Voting's mode list)
   if (tab && !words.length && !list.length) return null;
-  if (!list.length) return <p className="muted">No settings match "{q.trim()}".</p>;
+  if (!list.length) return <p className="muted">{tr("rules:noMatch", { q: q.trim() })}</p>;
   return (
     <div className="settings">
       {list.map((s: Setting) => {
@@ -379,29 +321,29 @@ export function SettingsList({ data, cat, refresh, q = "", tab, editing, saved }
         // with Personality at Plain the bots hardly talk, so the lobby's mood has nothing to show in
         const personality = data.settings.find((x) => x.cvar === "gm_personality");
         const moodOff = s.cvar === "gm_mood" && !!personality && Number(pending.value("gm_personality", personality.value)) === 0;
-        const note = moodOff ? "Personality is set to Plain, so bots hardly talk and the mood doesn't show" : style ? BOT_STYLE_NOTE[value] : NOTES[s.cvar];
+        const note = moodOff ? tr("rules:moodOff") : style ? BOT_STYLE_NOTE[value] : NOTES[s.cvar];
         // our own names for the bot styles (the game's menu has older ones)
-        const labels = style ? options(s.values, s.labels).map(([v, l]) => BOT_STYLES.find(([id]) => id === v)?.[1] ?? l).join("|") : s.labels;
+        const labels = style ? options(s.values, s.labels).map(([v, l]) => BOT_STYLES.find(([id]) => id === v)?.[1] ?? l).join("|") : settingLabels(s);
         return (
           <div className="setting" key={s.cvar}>
             <div className="name">
-              {s.name}
+              {settingName(s)}
               {INFO[s.cvar] && !NOTES[s.cvar] && <Info text={INFO[s.cvar]} />}
-              {markMode && s.scope === SCOPE_MODE && <span className="tag scope-tag" title={`Saved for ${mode} only`}>{mode}</span>}
-              {editing && s.scope === SCOPE_EVERY && <span className="tag scope-tag" title="The same in every mode: changing it here changes it everywhere, straight away">Every mode</span>}
+              {markMode && s.scope === SCOPE_MODE && <span className="tag scope-tag" title={tr("rules:savedForOnly", { mode })}>{mode}</span>}
+              {editing && s.scope === SCOPE_EVERY && <span className="tag scope-tag" title={tr("rules:everyModeInfo")}>{tr("rules:everyMode")}</span>}
               {note && <span className="note">{note}</span>}
             </div>
             {style ? (
               // (bot style: a dropdown in order of difficulty, Original first - too many for buttons)
               <label className="sort style-pick">
-                <select aria-label={s.name} value={value} disabled={busy(key(s.cvar))} onChange={(e) => pick(s, e.target.value)}>
+                <select aria-label={settingName(s)} value={value} disabled={busy(key(s.cvar))} onChange={(e) => pick(s, e.target.value)}>
                   {BOT_STYLES.filter(([v]) => options(s.values, s.labels).some(([id]) => id === v)).map(([v, l]) => (
                     <option key={v} value={v}>{l}</option>
                   ))}
                 </select>
               </label>
             ) : (
-              <Segmented label={s.name} values={s.values} labels={labels} current={value} disabled={busy(key(s.cvar)) || moodOff} onPick={(v) => pick(s, v)} />
+              <Segmented label={settingName(s)} values={s.values} labels={labels} current={value} disabled={busy(key(s.cvar)) || moodOff} onPick={(v) => pick(s, v)} />
             )}
           </div>
         );
@@ -456,8 +398,8 @@ export function SettingsPage({
     mode: other,
     values: savedQ.data?.values ?? {},
     save: async (cvar, value) => {
-      const r = await postJson<{ ok?: boolean; error?: string }>("/api/app/mode-settings", { mode: other.id, cvar, value }).catch(() => ({ error: "Couldn't reach the app." }) as { ok?: boolean; error?: string });
-      if (r.error) toast(r.error, true);
+      const r = await postJson<{ ok?: boolean; error?: string }>("/api/app/mode-settings", { mode: other.id, cvar, value }).catch(() => ({ error: tr("rules:unreachable") }) as { ok?: boolean; error?: string });
+      if (r.error) toast(serverText(r), true);
       await qc.invalidateQueries({ queryKey: ["modeSettings", targetKey(), other.id] });
       return !r.error;
     },
@@ -469,7 +411,7 @@ export function SettingsPage({
   // Rules: tabs by subject, the mode's own settings first; tabs with nothing to set are left out
   const tabs: [string, string][] =
     cat === 2
-      ? ([["mode", other ? other.name : modeName(data)], ...RULE_TABS.map(([id, label]) => [id, label])] as [string, string][]).filter(
+      ? ([["mode", other ? other.name : modeName(data)], ...RULE_TABS.map(([id, label]) => [id, tr(`rules:tabs.${label}`)])] as [string, string][]).filter(
           ([id]) => (id === "voting" && !editing) || shown.some((s) => ruleTab(s.cvar) === id),
         )
       : [];
@@ -478,13 +420,13 @@ export function SettingsPage({
   return (
     <div className="stack">
       <div>
-        <SectionHead docs={docs} title={title} note={editing ? `Saved for ${editing.mode.name}: used the next time it starts. Ones marked "Every mode" are shared by all modes and change straight away.` : saved ? `${SAVED_NOTE} ${note}`.trim() : note} />
+        <SectionHead docs={docs} title={title} note={editing ? tr("rules:editingNote", { mode: editing.mode.name }) : saved ? `${SAVED_NOTE} ${note}`.trim() : note} />
         {children}
       </div>
       <div className="stack-tight">
         {pickMode && data.modes.length > 1 && (
           <label className="sort mode-pick">
-            <span>Settings for</span>
+            <span>{tr("rules:settingsFor")}</span>
             <select
               value={other ? other.id : playing}
               onChange={(e) => {
@@ -494,16 +436,16 @@ export function SettingsPage({
               }}
             >
               {[...data.modes].sort((a, b) => a.name.localeCompare(b.name)).map((m) => (
-                <option key={m.id} value={m.id}>{m.name}{m.id === playing && !saved ? " (playing now)" : ""}</option>
+                <option key={m.id} value={m.id}>{m.id === playing && !saved ? tr("rules:playingNow", { mode: m.name }) : m.name}</option>
               ))}
             </select>
           </label>
         )}
         {count > 6 && (
-          <input className="search full" type="search" placeholder={`Filter ${count} settings, like ${FILTER_EXAMPLES[cat] ?? '"time"'}`} value={q} onChange={(e) => setQ(e.target.value)} aria-label="Filter settings" />
+          <input className="search full" type="search" placeholder={tr("rules:filter", { count, example: tr(`rules:filterExamples.${FILTER_EXAMPLES[cat] ?? "other"}`) })} value={q} onChange={(e) => setQ(e.target.value)} aria-label={tr("rules:filterLabel")} />
         )}
         {tabs.length > 1 && !searching && (
-          <div className="chips rule-tabs" role="tablist" aria-label={`${title} sections`}>
+          <div className="chips rule-tabs" role="tablist" aria-label={tr("rules:sections", { title })}>
             {tabs.map(([id, label]) => (
               <button key={id} role="tab" className="chip" aria-selected={tab === id} onClick={() => setPicked(id)}>
                 {label}
@@ -514,7 +456,7 @@ export function SettingsPage({
         {editing && savedQ.data?.error ? (
           <p className="muted">{savedQ.data.error}</p>
         ) : editing && savedQ.isLoading ? (
-          <p className="muted"><span className="spinner" aria-hidden="true" />Loading {editing.mode.name}'s settings…</p>
+          <p className="muted"><span className="spinner" aria-hidden="true" />{tr("rules:loadingMode", { mode: editing.mode.name })}</p>
         ) : (
           <SettingsList data={data} cat={cat} refresh={refresh} q={q} tab={tab} editing={editing} saved={saved} />
         )}
@@ -526,17 +468,17 @@ export function SettingsPage({
 
 /** Rules and Fun & effects with no game running: the next game's settings. */
 /** The filter box's examples: settings that are on that page (Bots, Rules, Fun & effects). */
-const FILTER_EXAMPLES: Record<number, string> = { 1: '"difficulty" or "weapons"', 2: '"round" or "respawn"', 3: '"gravity" or "ammo"' };
+const FILTER_EXAMPLES: Record<number, string> = { 1: "1", 2: "2", 3: "3" };
 
 export function SavedSettingsPage({ cat }: { cat: 2 | 3 }) {
-  const title = cat === 2 ? "Rules" : "Fun & effects";
+  const title = cat === 2 ? tr("rules:rules") : tr("rules:fun");
   return (
     <WithSaved title={title}>
       {(data, saved) => (
         <div className="stack">
           {/* where the round buttons are with a game: what they need (as Bots says for its buttons) */}
           <SettingsPage title={title} note={savedNote(data, cat)} data={data} cat={cat} refresh={() => undefined} pickMode saved={saved}>
-            {cat === 2 && <p className="muted small-note">Restarting or ending the round, adding time and mode votes work once a game is running.</p>}
+            {cat === 2 && <p className="muted small-note">{tr("rules:roundButtonsNote")}</p>}
           </SettingsPage>
           {/* the reset, last and in its own panel, as Bots' and Mods' are */}
           {cat === 2 && <MatchButtons refresh={() => undefined} data={data} saved={saved} />}
@@ -553,36 +495,36 @@ export function MatchButtons({ refresh, data, saved }: { refresh: () => void; da
   const run = useCommand(refresh);
   const { run: act, busy } = useActions();
   const key = (what: string) => `match:${targetKey()}:${what}`;
-  const resetAsk = `Reset ${mode}'s own settings to their defaults? That includes its rules, fun settings and its own bot settings. Settings shared by every mode stay.`;
+  const resetAsk = tr("rules:resetAsk", { mode });
   if (saved) {
     return (
       <div className="panel row between">
         <div>
-          <b>Reset {mode}'s settings</b>
-          <p className="muted">Its own rules, fun settings and bot settings go back to their defaults. Settings shared by every mode stay.</p>
+          <b>{tr("rules:resetTitle", { mode })}</b>
+          <p className="muted">{tr("rules:resetNote")}</p>
         </div>
         <BusyButton
           className="btn danger"
           busy={busy(key(`reset:${saved.mode}`))}
-          label="Reset"
-          busyLabel="Resetting…"
-          onClick={async () => (await ask(resetAsk, { ok: "Reset", danger: true })) && act(key(`reset:${saved.mode}`), () => saved.reset("mode"), `Resetting ${mode}'s settings…`)}
+          label={tr("rules:reset")}
+          busyLabel={tr("rules:resetting")}
+          onClick={async () => (await ask(resetAsk, { ok: tr("rules:reset"), danger: true })) && act(key(`reset:${saved.mode}`), () => saved.reset("mode"), tr("rules:resettingMode", { mode }))}
         />
       </div>
     );
   }
   return (
     <div className="row">
-      <BusyButton className="btn primary" busy={busy(key("restart"))} label="Restart round" busyLabel="Restarting…" onClick={() => act(key("restart"), () => run("gm_match", ["restart"]), "Restarting the round…")} />
-      <BusyButton busy={busy(key("endround"))} label="End round" busyLabel="Ending…" onClick={() => act(key("endround"), () => run("gm_do", ["endround"]), "Ending the round…")} />
-      <BusyButton busy={busy(key("addtime"))} label="Add 10 minutes" busyLabel="Adding…" onClick={() => act(key("addtime"), () => run("gm_do", ["addtime"]), "Adding 10 minutes…")} />
-      <BusyButton busy={busy(key("modevote"))} label="Start a mode vote" busyLabel="Starting…" onClick={() => act(key("modevote"), () => run("gm_votemode"), "Starting a mode vote…")} />
+      <BusyButton className="btn primary" busy={busy(key("restart"))} label={tr("rules:restartRound")} busyLabel={tr("rules:restarting")} onClick={() => act(key("restart"), () => run("gm_match", ["restart"]), tr("rules:restartingRound"))} />
+      <BusyButton busy={busy(key("endround"))} label={tr("rules:endRound")} busyLabel={tr("rules:ending")} onClick={() => act(key("endround"), () => run("gm_do", ["endround"]), tr("rules:endingRound"))} />
+      <BusyButton busy={busy(key("addtime"))} label={tr("rules:addTime")} busyLabel={tr("rules:adding")} onClick={() => act(key("addtime"), () => run("gm_do", ["addtime"]), tr("rules:addingTime"))} />
+      <BusyButton busy={busy(key("modevote"))} label={tr("rules:modeVote")} busyLabel={tr("rules:starting")} onClick={() => act(key("modevote"), () => run("gm_votemode"), tr("rules:startingVote"))} />
       <BusyButton
         className="btn danger"
         busy={busy(key("reset"))}
-        label="Reset this mode's settings"
-        busyLabel="Resetting…"
-        onClick={async () => (await ask(resetAsk, { ok: "Reset", danger: true })) && act(key("reset"), () => run("gm_match", ["reset"]), "Resetting this mode's settings…")}
+        label={tr("rules:resetThis")}
+        busyLabel={tr("rules:resetting")}
+        onClick={async () => (await ask(resetAsk, { ok: tr("rules:reset"), danger: true })) && act(key("reset"), () => run("gm_match", ["reset"]), tr("rules:resettingThis"))}
       />
     </div>
   );

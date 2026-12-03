@@ -1,0 +1,39 @@
+{
+  "botNote": {
+    "great": "Bots jogam bem",
+    "ok": "Bots mais ou menos",
+    "weak": "Melhor com um amigo",
+    "none": "Solo, sem bots"
+  },
+  "botRatingInfo": "O quanto os bots jogam bem cada modo. Alguns modos são feitos para pessoas, então os bots são fracos ou nem existem neles.",
+  "botStyle": {
+    "0": "Original",
+    "4": "Lobby de noob",
+    "1": "Servidor pub",
+    "8": "Lobby misto",
+    "9": "Lan house",
+    "2": "Matchmaking",
+    "10": "Das antigas",
+    "3": "Veteranos",
+    "5": "Concentrados",
+    "7": "Deuses",
+    "6": "Hackers"
+  },
+  "botStyleNote": {
+    "0": "Os bots originais do jogo, sem mudança: robóticos e previsíveis",
+    "4": "Jogadores novatos: reagem devagar, sprayam e erram muito",
+    "1": "Um servidor público típico: alguns jogadores bons, a maioria mediana, alguns ruins",
+    "8": "Cada um de um nível, de novato a muito bom. Um regular mantém o seu nível",
+    "9": "Amigos na lan house: de todo nível, muita zoeira, e jogam juntos",
+    "2": "Jogadores sólidos que jogam em time",
+    "3": "Experientes: rápidos, precisos, rajadas curtas",
+    "10": "Mira boa, lentos e metódicos. Camperam muito e quase não falam",
+    "5": "Muito bons e focados. Dão bunny hop entre as trocas de tiro",
+    "6": "Um servidor de hacker: todo mundo usa cheat (wallhack, aimbot, spinbot, triggerbot), cada um do seu jeito",
+    "7": "Tudo no máximo. Quase toda bala perto de você é headshot"
+  },
+  "botsNote": {
+    "waiting": "Os bots entram quando alguém entra",
+    "playing": "{{bots}} de {{target}} jogando"
+  }
+}

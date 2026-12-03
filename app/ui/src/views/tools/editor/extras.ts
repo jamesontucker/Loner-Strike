@@ -14,6 +14,7 @@ import { gsToThree, threeToGs, type Vec3 } from "../viewer/coords";
 import * as api from "./editorApi";
 import type { Cordon, CordonBox, Doc, VisSet } from "./editorApi";
 import { localEditAt, mergeState, useEditor } from "./store";
+import { tr } from "../../../i18n";
 import { hangPlacement } from "./ceiling"; // Y: barnacles hang from the ceiling
 
 // ---- the views, from outside the canvas ---------------------------------------------------
@@ -205,7 +206,7 @@ export const useP4 = create<P4State>((set) => ({
 export async function placePrefabAt(id: string, x: number, y: number) {
   const s = useEditor.getState();
   const hit = pickAt(x, y);
-  if (!hit) return s.notify("Drop it on the map in the view.", true);
+  if (!hit) return s.notify(tr("editor:extras.dropItOnTheMap"), true);
   const r = await s.cmd({ op: "place_prefab", prefab: id, point: hit.point, normal: hit.normal, grid: s.alt ? 0 : s.grid, yaw: useP4.getState().turn });
   if (r.created) {
     const owned = new Set(r.created.entities);
@@ -296,7 +297,7 @@ export function assetEntity(kind: "model" | "sprite" | "sound", path: string): {
 export async function placeComponentAt(cls: string, x: number, y: number) {
   const s = useEditor.getState();
   const hit = pickAt(x, y);
-  if (!hit) return s.notify("Drop it on the map in the view.", true);
+  if (!hit) return s.notify(tr("editor:extras.dropItOnTheMap"), true);
   // P5: a mode map kit's marker or component ("kit:<mode>:<id>", kits.ts)
   let keys: [string, string][] | undefined;
   // P5: a file from the Content Browser ("asset:<kind>:<folder>:<path>"): the entity that shows it
@@ -310,7 +311,7 @@ export async function placeComponentAt(cls: string, x: number, y: number) {
   }
   if (cls.startsWith("kit:")) {
     const k = kitPlacement(cls);
-    if (!k) return s.notify("That mode's kit isn't installed any more.", true);
+    if (!k) return s.notify(tr("editor:extras.modesKitIsntInstalled"), true);
     cls = k.classname;
     keys = k.keys.length ? k.keys : undefined;
   }

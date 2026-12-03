@@ -459,13 +459,14 @@ pub(crate) fn on_machine<'a>(r: &'a crate::remote::RemoteInfo, all: &'a [Entry],
     all.iter().filter(move |o| o.id != except && o.remote.as_ref().is_some_and(|x| crate::remote::same_machine(x, r)))
 }
 
-/// The game and HLTV ports the app's servers use on that machine: (port, what uses it).
-pub(crate) fn machine_ports(r: &crate::remote::RemoteInfo, all: &[Entry], except: &str) -> Vec<(u16, String)> {
+/// The game and HLTV ports the app's servers use on that machine: (port, the server's name,
+/// whether it's that server's HLTV).
+pub(crate) fn machine_ports(r: &crate::remote::RemoteInfo, all: &[Entry], except: &str) -> Vec<(u16, String, bool)> {
     let mut out = Vec::new();
     for o in on_machine(r, all, except) {
-        out.push((o.port, format!("\"{}\"", o.name)));
+        out.push((o.port, o.name.clone(), false));
         if o.hltv.enabled {
-            out.push((crate::hltv::port_of(o), format!("HLTV on \"{}\"", o.name)));
+            out.push((crate::hltv::port_of(o), o.name.clone(), true));
         }
     }
     out.sort();
@@ -475,7 +476,7 @@ pub(crate) fn machine_ports(r: &crate::remote::RemoteInfo, all: &[Entry], except
 /// The first game port no saved server on that machine uses (27015 on a machine of its own).
 pub(crate) fn suggest_remote_port(r: &crate::remote::RemoteInfo, all: &[Entry], except: &str) -> Option<u16> {
     let used = machine_ports(r, all, except);
-    REMOTE_PORTS.clone().find(|p| !used.iter().any(|(u, _)| u == p))
+    REMOTE_PORTS.clone().find(|p| !used.iter().any(|(u, _, _)| u == p))
 }
 
 /// A game port is free for a server on that machine: in the range, not one the app's other
@@ -483,13 +484,18 @@ pub(crate) fn suggest_remote_port(r: &crate::remote::RemoteInfo, all: &[Entry], 
 /// the app doesn't know). The check over SSH is skipped only when `live` is None.
 pub(crate) fn remote_port_free(p: u16, r: &crate::remote::RemoteInfo, all: &[Entry], except: &str, live: Option<&std::collections::BTreeSet<u16>>) -> Result<(), String> {
     if !REMOTE_PORTS.contains(&p) {
-        return Err("Pick a port from 27015 to 27019 (27020 is for HLTV).".into());
+        return Err(crate::i18n::Msg::new("servers.pickPortHltv", "Pick a port from 27015 to 27019 (27020 is for HLTV).").en().into());
     }
-    if let Some((_, who)) = machine_ports(r, all, except).into_iter().find(|(u, _)| *u == p) {
-        return Err(format!("Port {p} is already used on this machine by {who}. Pick another."));
+    if let Some((_, server, hltv)) = machine_ports(r, all, except).into_iter().find(|(u, _, _)| *u == p) {
+        let msg = if hltv {
+            crate::i18n::Msg::new("servers.portUsedByHltv", "Port {{port}} is already used on this machine by HLTV on “{{server}}”. Pick another.")
+        } else {
+            crate::i18n::Msg::new("servers.portUsedByServer", "Port {{port}} is already used on this machine by “{{server}}”. Pick another.")
+        };
+        return Err(msg.arg("port", &p).arg("server", &server).en());
     }
     if live.is_some_and(|l| l.contains(&p)) {
-        return Err(format!("Port {p} is already used on this machine by another program. Pick another."));
+        return Err(crate::i18n::Msg::new("hltv.portAlreadyUsedMachine", "Port {{port}} is already used on this machine by another program. Pick another.").arg("port", &p).en());
     }
     Ok(())
 }
@@ -504,7 +510,7 @@ const OWN_ARGS: &[&str] = &[
 pub fn extra_args(text: &str) -> Result<Vec<String>, String> {
     let words: Vec<String> = text.split_whitespace().map(String::from).collect();
     if text.len() > 300 || words.len() > 30 {
-        return Err("That's too many start options.".into());
+        return Err(crate::i18n::Msg::new("servers.thatsTooManyStartOptions", "That's too many start options.").en().into());
     }
     for w in &words {
         if !w.chars().all(|c| c.is_ascii_alphanumeric() || "+-_.:/".contains(c)) {
@@ -515,7 +521,7 @@ pub fn extra_args(text: &str) -> Result<Vec<String>, String> {
         }
     }
     if words.first().is_some_and(|w| !w.starts_with(['-', '+'])) {
-        return Err("Start options begin with - or +, like -pingboost 2. Game settings (gravity, round time) belong in the Game Mode Menu: the server sets them again on every map.".into());
+        return Err(crate::i18n::Msg::new("servers.startOptionsBeginLike", "Start options begin with - or +, like -pingboost 2. Game settings (gravity, round time) belong in the Game Mode Menu: the server sets them again on every map.").en().into());
     }
     Ok(words)
 }
@@ -536,7 +542,7 @@ pub(crate) fn join_password(e: &Entry) -> String {
 /// to 1 on every map, and this runs after it.
 pub(crate) fn write_join(data: &Path, name: &str, password: &str, bots_empty: bool, listed: bool) -> Result<(), String> {
     if !crate::sharing::password_ok(password) {
-        return Err("Passwords can use letters, numbers, - and _ (up to 24).".into());
+        return Err(crate::i18n::Msg::new("browser.passwordsCanUseLettersNumbers", "Passwords can use letters, numbers, - and _ (up to 24).").en().into());
     }
     let name = crate::sharing::clean_name(name);
     std::fs::create_dir_all(data).map_err(|e| e.to_string())?;
@@ -610,7 +616,7 @@ fn write_bots_line(e: &Entry) -> Result<bool, String> {
         return Ok(false);
     }
     std::fs::create_dir_all(&data).map_err(|err| err.to_string())?;
-    std::fs::write(&path, new).map_err(|err| format!("Couldn't write friends.cfg ({err})."))?;
+    std::fs::write(&path, new).map_err(|err| crate::i18n::Msg::new("servers.couldntWriteFriendsCfg", "Couldn't write friends.cfg ({{reason}}).").arg("reason", &err).en())?;
     Ok(true)
 }
 
@@ -632,7 +638,7 @@ fn load_checked() -> Result<Vec<Entry>, String> {
             Vec::new()
         }),
         Ok(None) => Vec::new(),
-        Err(e) => return Err(format!("Couldn't read the server list ({e}). Try again in a moment.")),
+        Err(e) => return Err(crate::i18n::Msg::new("servers.couldntReadTheServerList", "Couldn't read the server list ({{reason}}). Try again in a moment.").arg("reason", &e).en()),
     };
     // servers made before they started at 27016 shared the game's port: move them
     // (saved with the next change)
@@ -3389,7 +3395,7 @@ async fn api_probe_remote(headers: HeaderMap, Json(req): Json<NewRemote>) -> (St
         let mut me = info.clone();
         me.host_key = Some(fingerprint.clone());
         let all = load();
-        let used: Vec<Value> = machine_ports(&me, &all, "").into_iter().map(|(p, who)| json!({"port": p, "by": who})).collect();
+        let used: Vec<Value> = machine_ports(&me, &all, "").into_iter().map(|(p, by, hltv)| json!({"port": p, "by": by, "hltv": hltv})).collect();
         Ok(json!({"ok": true, "fingerprint": fingerprint, "known": known, "arch": arch, "x86": arch == "x86_64",
                   "port": suggest_remote_port(&me, &all, ""), "used": used}))
     })
@@ -4661,7 +4667,7 @@ mod tests {
         // the same machine by its host name: 27015 is taken, so 27016
         let named = r("play.lonerstrike.com", "SHA256:box");
         assert_eq!(suggest_remote_port(&named, &[at.clone()], ""), Some(27016));
-        assert_eq!(remote_port_free(27015, &named, &[at.clone()], "", None).unwrap_err(), "Port 27015 is already used on this machine by \"Alone Together\". Pick another.");
+        assert_eq!(remote_port_free(27015, &named, &[at.clone()], "", None).unwrap_err(), "Port 27015 is already used on this machine by “Alone Together”. Pick another.");
         assert!(remote_port_free(27016, &named, &[at.clone()], "", None).is_ok());
         // what listens there now counts too
         let live: std::collections::BTreeSet<u16> = [27016].into();
@@ -4669,7 +4675,7 @@ mod tests {
         assert!(remote_port_free(27020, &named, &[], "", None).is_err(), "27020 is HLTV's");
         // its HLTV port counts; another machine is free; a machine full of servers has none
         at.hltv.enabled = true;
-        assert!(machine_ports(&named, &[at.clone()], "").contains(&(27020, "HLTV on \"Alone Together\"".into())));
+        assert!(machine_ports(&named, &[at.clone()], "").contains(&(27020, "Alone Together".into(), true)));
         assert_eq!(suggest_remote_port(&r("203.0.113.9", "SHA256:other"), &[at.clone()], ""), Some(27015));
         let full: Vec<Entry> = (0..5).map(|i| on_box(&format!("s{i}"), "S", 27015 + i, "178.156.241.180", "SHA256:box")).collect();
         assert_eq!(suggest_remote_port(&named, &full, ""), None);

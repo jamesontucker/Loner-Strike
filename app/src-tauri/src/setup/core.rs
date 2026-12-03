@@ -94,7 +94,7 @@ pub fn compile_plugin(rec: &mut Record, ctx: &Ctx, src_rel: &str, out_name: &str
     let out_rel = format!("addons/amxmodx/plugins/{out_name}.amxx");
     let out_full = rec.prepare(&out_rel)?;
     if install_is_crossover(ctx) && !std::path::Path::new(CROSSOVER_WINE).is_file() {
-        ctx.progress.note(&format!("Couldn't compile {src_rel}: CrossOver isn't installed in Applications."));
+        ctx.progress.note(&crate::i18n::Msg::new("setup.core.couldntCompileCrossoverIsntInstalled", "Couldn't compile {{path}}: CrossOver isn't installed in Applications.").arg("path", &src_rel).en());
         return Ok(false);
     }
     let compile = || {
@@ -118,11 +118,11 @@ pub fn compile_plugin(rec: &mut Record, ctx: &Ctx, src_rel: &str, out_name: &str
         }
     };
     if crashed(&ran) {
-        ctx.progress.note(&format!("The compiler stopped part way through {src_rel}; trying it once more."));
+        ctx.progress.note(&crate::i18n::Msg::new("setup.core.theCompilerStoppedPartWay", "The compiler stopped part way through {{path}}; trying it once more.").arg("path", &src_rel).en());
         ran = compile();
     }
     let Some((_, out, err)) = ran else {
-        ctx.progress.note(&format!("Couldn't compile {src_rel}: the compiler didn't run or took too long."));
+        ctx.progress.note(&crate::i18n::Msg::new("setup.core.couldntCompileTheCompilerDidnt", "Couldn't compile {{path}}: the compiler didn't run or took too long.").arg("path", &src_rel).en());
         return Ok(false);
     };
     // (Linux: the 32-bit libraries it needs aren't there; every plugin would fail the same way)
@@ -137,10 +137,11 @@ pub fn compile_plugin(rec: &mut Record, ctx: &Ctx, src_rel: &str, out_name: &str
         crate::diagnostics::log_error(&format!("compile {src_rel}"), &tail);
     }
     if crashed(&Some((false, all.clone(), String::new()))) {
-        ctx.progress.note(&format!(
-            "Couldn't compile {src_rel}: the compiler crashed{}. Run full setup again to try it once more.",
-            if install_is_crossover(ctx) { " (this happens now and then under CrossOver)" } else { "" }
-        ));
+        ctx.progress.note(&if install_is_crossover(ctx) {
+            crate::i18n::Msg::new("setup.core.compilerCrashedCrossover", "Couldn't compile {{path}}: the compiler crashed (this happens now and then under CrossOver). Run full setup again to try it once more.").arg("path", &src_rel).en()
+        } else {
+            crate::i18n::Msg::new("setup.core.compilerCrashed", "Couldn't compile {{path}}: the compiler crashed. Run full setup again to try it once more.").arg("path", &src_rel).en()
+        });
         return Ok(false);
     }
     if !all.contains("Done.") {
@@ -153,7 +154,7 @@ pub fn compile_plugin(rec: &mut Record, ctx: &Ctx, src_rel: &str, out_name: &str
         } else {
             errors.join(" / ")
         };
-        ctx.progress.note(&format!("Couldn't compile {src_rel}: {}", why.trim()));
+        ctx.progress.note(&crate::i18n::Msg::new("setup.core.couldntCompile", "Couldn't compile {{path}}: {{reason}}").arg("path", &src_rel).arg("reason", &why.trim()).en());
         return Ok(false);
     }
     Ok(true)
@@ -185,9 +186,9 @@ pub fn plugins(rec: &mut Record, ctx: &Ctx) -> Result<Vec<String>, String> {
     for name in OUR_PLUGINS {
         rec.copy(&src.join(format!("{name}.sma")), &format!("addons/amxmodx/scripting/{name}.sma"))?;
     }
-    // our own includes (loner.inc, ls_components.inc, ls_bots.inc, ls_navspawns.inc): the modes'
-    // sources #include them
-    for inc in ["loner.inc", "ls_components.inc", "ls_bots.inc", "ls_navspawns.inc"] {
+    // our own includes (loner.inc, ls_components.inc, ls_bots.inc, ls_navspawns.inc, ls_lang.inc):
+    // the modes' sources #include them
+    for inc in ["loner.inc", "ls_components.inc", "ls_bots.inc", "ls_navspawns.inc", "ls_lang.inc"] {
         rec.copy(&src.join("include").join(inc), &format!("addons/amxmodx/scripting/include/{inc}"))?;
     }
     // files the plugins use in the game itself (the bots' spray), at the same place there
@@ -197,7 +198,7 @@ pub fn plugins(rec: &mut Record, ctx: &Ctx) -> Result<Vec<String>, String> {
             let dir = crate::sys::app_dir().join("kits");
             let _ = std::fs::create_dir_all(&dir);
             if let Err(e) = std::fs::copy(&full, dir.join(name)) {
-                ctx.progress.note(&format!("Couldn't copy the mode map kit {name} ({e})."));
+                ctx.progress.note(&crate::i18n::Msg::new("setup.core.couldntCopyTheModeMap", "Couldn't copy the mode map kit {{name}} ({{reason}}).").arg("name", &name).arg("reason", &e).en());
             }
             continue;
         }
@@ -205,7 +206,7 @@ pub fn plugins(rec: &mut Record, ctx: &Ctx) -> Result<Vec<String>, String> {
     }
     let mut failed = vec![];
     for (i, name) in OUR_PLUGINS.iter().enumerate() {
-        ctx.progress.detail(&format!("Compiling {name} ({} of {})", i + 1, OUR_PLUGINS.len()));
+        ctx.progress.detail(&crate::i18n::Msg::new("setup.core.compiling", "Compiling {{name}} ({{number}} of {{total}})").arg("name", &name).arg("number", &(i + 1)).arg("total", &OUR_PLUGINS.len()).en());
         ctx.progress.fraction(i as f64 / OUR_PLUGINS.len() as f64);
         if !compile_plugin(rec, ctx, &format!("{name}.sma"), name, None)? {
             failed.push(name.to_string());
@@ -353,7 +354,7 @@ pub fn announcer_of(game_dir: &std::path::Path) -> &'static str {
 /// An announcer's miscstats.ini, with Windows line ends (as AMX Mod X ships it).
 pub fn announcer_ini(res: &std::path::Path, which: &str) -> Result<String, String> {
     let file = ANNOUNCERS.iter().find(|(id, _)| *id == which).map(|(_, f)| *f).ok_or("Unknown announcer.")?;
-    let text = crate::sys::read_latin1(&res.join("plugins").join("configs").join("quake").join(file)).map_err(|e| format!("Loner-Strike's files are incomplete ({file}: {e})."))?;
+    let text = crate::sys::read_latin1(&res.join("plugins").join("configs").join("quake").join(file)).map_err(|e| crate::i18n::Msg::new("setup.core.lonerStrikesFilesAreIncomplete", "Loner-Strike's files are incomplete ({{file}}: {{reason}}).").arg("file", &file).arg("reason", &e).en())?;
     Ok(text.replace("\r\n", "\n").replace('\n', "\r\n"))
 }
 
@@ -363,8 +364,8 @@ pub fn announcer_ini(res: &std::path::Path, which: &str) -> Result<String, Strin
 /// mode's (players download them).
 pub fn quake_sounds(rec: &mut Record, ctx: &Ctx) -> Result<(), String> {
     let dir = ctx.res.join("plugins").join("configs").join("quake");
-    let list: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(dir.join("sounds.json")).map_err(|e| format!("Loner-Strike's files are incomplete (quake sounds: {e})."))?)
-        .map_err(|e| format!("Loner-Strike's files are damaged (quake sounds: {e})."))?;
+    let list: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(dir.join("sounds.json")).map_err(|e| crate::i18n::Msg::new("setup.core.lonerStrikesFilesIncomplete", "Loner-Strike's files are incomplete (quake sounds: {{reason}}).").arg("reason", &e).en())?)
+        .map_err(|e| crate::i18n::Msg::new("setup.core.lonerStrikesFilesAreDamaged", "Loner-Strike's files are damaged (quake sounds: {{reason}}).").arg("reason", &e).en())?;
     let tmp = super::TempDir::new()?;
     super::components::fetch_all(rec, ctx, &serde_json::json!({"name": "Quake sounds", "fetch": list["fetch"]}), &tmp)?;
     let ini = announcer_ini(ctx.res, announcer_of(&rec.game))?;
@@ -472,7 +473,7 @@ pub fn configs(rec: &mut Record, ctx: &Ctx, modes: &BTreeSet<String>, addons: &B
         if (base.ends_with(".plugins.ini") || (base.ends_with(".cfg") && !rel.contains('/') && base != "base.cfg")) && !mode_ok(&mode_id) {
             continue;
         }
-        let text = crate::sys::read_latin1(&full).map_err(|e| format!("Couldn't read {rel} from Loner-Strike's files ({e})."))?;
+        let text = crate::sys::read_latin1(&full).map_err(|e| crate::i18n::Msg::new("setup.core.couldntReadFromLonerStrikes", "Couldn't read {{path}} from Loner-Strike's files ({{reason}}).").arg("path", &rel).arg("reason", &e).en())?;
         let current = if base == "modes.ini" { rec.read(&dest).unwrap_or_default() } else { String::new() };
         let text = shape_config(&base, text, &mode_ok, &|a| addons.contains(a), &current, &rec.full("addons/amxmodx/configs/gamemodes")?);
         if EDITABLE.contains(&rel.as_str()) {
@@ -487,7 +488,7 @@ pub fn configs(rec: &mut Record, ctx: &Ctx, modes: &BTreeSet<String>, addons: &B
                 rec.write(&beside, &text)?;
                 wanted.insert(beside);
                 wanted.insert(dest);
-                ctx.progress.note(&format!("Kept your changes to {rel}. This version's is beside it as {rel}.new."));
+                ctx.progress.note(&crate::i18n::Msg::new("setup.core.keptChangesVersionsBeside", "Kept your changes to {{path}}. This version's is beside it as {{path}}.new.").arg("path", &rel).en());
                 continue;
             }
             let notes = rec.data.extra.entry(WRITTEN.to_string()).or_insert_with(|| serde_json::json!({}));
@@ -505,7 +506,7 @@ pub fn configs(rec: &mut Record, ctx: &Ctx, modes: &BTreeSet<String>, addons: &B
                 crate::safety::before("Setup", "Updated by Loner-Strike's setup", &full);
                 // (modes.ini: the Game Mode Studio's lines in it stay, see shape_config)
                 if base != "modes.ini" && written.is_some_and(|w| w != content_hash(&current)) {
-                    ctx.progress.note(&format!("Your changes to {rel} were replaced by this version's; yours is kept under Settings, Backups & defaults."));
+                    ctx.progress.note(&crate::i18n::Msg::new("setup.core.yourChangesToWereReplaced", "Your changes to {{path}} were replaced by this version's; yours is kept under Settings, Backups & defaults.").arg("path", &rel).en());
                 }
             }
             let notes = rec.data.extra.entry(WRITTEN.to_string()).or_insert_with(|| serde_json::json!({}));

@@ -1061,7 +1061,7 @@ input[type="search"]::-webkit-search-cancel-button:hover { background: #e8ecdf; 
   <h2 id="playtest">Playtest with bots</h2>
   <ol>
     <li>Under <b>Playtest</b>, pick the <b>Mode</b> and how many <b>Bots</b>.</li>
-    <li>Leave <b>Teach bots the map first</b> ticked (about a minute).</li>
+    <li>Leave <b>Teach bots the map first</b> checked (about a minute).</li>
     <li>Press <b>Playtest</b>. It compiles, puts the map in your game (backing up any map with the same name) and starts it with bots.</li>
   </ol>
   <p><span class="kbd">F5</span> or <b>Map › Playtest</b> does the same from anywhere. Stock maps can't be overwritten: use another name. A missing custom model or sprite blocks the playtest (<a href="#editor-checks">Checks</a>); missing sounds or sky only warn.</p>
@@ -1131,7 +1131,7 @@ input[type="search"]::-webkit-search-cancel-button:hover { background: #e8ecdf; 
   <h2 id="studio-nodes">Nodes and wires</h2>
   <ul>
     <li>Right-click or <span class="kbd">Space</span> opens the node list. It's in folders by kind (Players › Actions, Game › Settings…); typing searches titles, help and other words (gravity finds sv_gravity). <b>Favorites</b> (the star) and <b>Recently used</b> sit at the top. Arrow keys open folders and <span class="kbd">Enter</span> places a node.</li>
-    <li>Drag from a pin to empty space to see only nodes that fit (<b>Context Sensitive</b>; untick it to see everything).</li>
+    <li>Drag from a pin to empty space to see only nodes that fit (<b>Context Sensitive</b>; uncheck it to see everything).</li>
     <li>White pentagon pins carry the flow; round pins carry values, colored by type. Square pins hold files, a letter on an entity pin says what kind it is (C a creature, N an NPC), and <b>#</b> marks a whole number (<a href="#studio-types">types</a>).</li>
     <li><span class="kbd">C</span> adds a comment box, double-clicking a wire adds a reroute point, and <b>Tidy up</b> lays nodes out.</li>
   </ul>
@@ -1167,7 +1167,7 @@ input[type="search"]::-webkit-search-cancel-button:hover { background: #e8ecdf; 
     <li><b>Damage</b>: <b>Deal Damage</b> hurts a player or anything that can be hurt (a breakable, an NPC, a creature) as if the Attacker did it, so kills, the kill feed and scores count. Pick the kind (burn, fall, blast…) and the hit zone (a head hit shows as a headshot).</li>
     <li><b>Entities</b>: <b>Get/Set Entity Property</b> reads or changes render mode, effect, color, amount, skin, body, scale, gravity, movement, collision, health and animation speed on any entity, so props and NPCs can glow or fade too. A player's movement and collision stay theirs (No Clip, Freeze). <b>Play Animation</b> plays a model's sequence; <b>Attach To</b> makes a prop or sprite follow a player or entity (or one of its model's attachment points) until <b>Detach</b>. <b>Set Grenade Fuse</b> changes when a thrown grenade goes off.</li>
     <li><b>Messages</b>: <b>Big HUD Text</b> (bigger text anywhere on screen, in a color, faded, flickering or typed out), <b>Colored Chat</b> (a green tag, then a team color, green or yellow; color codes in names never get through), <b>Play Radio</b> (the game's radio lines and announcer, to a player, a team or everyone) and <b>Show Info Window</b> (the message-of-the-day window with your title and text, [br] for a new line and [b] for bold; plain text only, never a web page). Too many big texts or colored lines in one moment are skipped, so the server never floods players.</li>
-    <li><b>Movement</b>: <b>Player Movement State</b> (on ground, ducking, in water and how deep, on a ladder, speed), <b>Push</b> (along the aim, facing, a direction, away from a point or up: jump pads, dashes, knockback) and <b>Jump Rules</b> (block jumping or ducking, extra air jumps, auto bunny hop, each back to normal on death or at a new round if ticked).</li>
+    <li><b>Movement</b>: <b>Player Movement State</b> (on ground, ducking, in water and how deep, on a ladder, speed), <b>Push</b> (along the aim, facing, a direction, away from a point or up: jump pads, dashes, knockback) and <b>Jump Rules</b> (block jumping or ducking, extra air jumps, auto bunny hop, each back to normal on death or at a new round if checked).</li>
     <li><b>Events</b>: <b>Grenade Thrown</b> and <b>Grenade Exploded</b> (who, the grenade, its kind and where), <b>Weapon Switched</b> (the new and old weapon), <b>Entered/Left Map Zone</b>, and <b>On Map Entity Fired</b>: any named entity of the map being triggered or used, with who set it off, so a map's buttons, relays and timers drive a mode without an ls_event.</li>
     <li><b>Game</b>: <b>Remove Map Objectives</b> (buy zones, bomb sites, hostages, rescue, VIP and escape zones; the game notices from the next round), <b>Map Type</b> (bomb, hostage, VIP, escape or other), <b>In Map Zone</b>, and <b>Voice Rules</b> (everyone, teammates, dead with dead, or within a distance) with a per-player <b>Voice Override</b>. Mute Voice still mutes.</li>
     <li><b>Rounds, votes and admins</b>: <b>Round End Rules</b> keeps rounds going when a team is wiped out, when time runs out, or both (End Round still ends one; a new mode starts as usual). <b>Start Vote</b> asks a question with 2 to 8 answers and runs the winner's output, Tie or No votes; <b>Vote Count</b> reads the result. It never opens over the server's map or mode vote or another open menu. <b>Has Admin Flag</b> checks one flag from the admin list.</li>
@@ -1202,7 +1202,7 @@ input[type="search"]::-webkit-search-cancel-button:hover { background: #e8ecdf; 
   <ul>
     <li><b>Graphs</b> in My mode adds more event graphs, to keep a big mode tidy (one for the shop, one for scoring). They're only for you: two of the same event, in different graphs, both run, in tab order.</li>
     <li><b>Custom events</b> are your own events, with inputs you choose. <b>Call Custom Event</b> runs every <b>Custom Event</b> node for it, from anywhere; <b>Set Timer by Event</b> runs one later or again and again.</li>
-    <li>A map can fire one too: tick <b>The map can fire it</b>, and in the map editor point a button or trigger at an <b>ls_event</b> entity with the event's name. Player is whoever set it off.</li>
+    <li>A map can fire one too: check <b>The map can fire it</b>, and in the map editor point a button or trigger at an <b>ls_event</b> entity with the event's name. Player is whoever set it off.</li>
   </ul>
   <h2 id="studio-timelines" data-keywords="animation curve keyframe moving platform pulse">Timelines</h2>
   <p>A <b>Timeline</b> is values that change over time and events at set moments: a lifting platform, a pulsing glow, a 3-2-1 countdown. Add one under <b>Timelines</b>, add tracks (a number, a position, a color, or events), click to add keys and drag them. A <b>Timeline</b> node plays it: <b>Update</b> runs every tick with the tracks' values, <b>Finished</b> at the end, and each event track has its own pin. It can loop, reverse and jump to a time.</p>
@@ -2068,7 +2068,7 @@ lsctl logs        the last 100 console lines</code></pre>
   <ul>
     <li><b>Checks</b> first: the graph has to compile, and every file the mode uses (in node settings, file variables and table cells) has to be on your computer or linked to the GameBanana item that has it (<b>My mode › Details › Requirements</b> in the Studio).</li>
     <li>Set <b>How well bots play it</b> (the Studio may suggest it); it shows as a badge and in the Bots filter.</li>
-    <li><b>Screenshots</b>: a <b>cover card</b> drawn from the name and line comes first (untick it to leave it out), then up to 5 of yours.</li>
+    <li><b>Screenshots</b>: a <b>cover card</b> drawn from the name and line comes first (uncheck it to leave it out), then up to 5 of yours.</li>
     <li>If the mode runs server commands, kicks players or calls other plugins, the listing says so with a <a href="#community-badges">badge</a>.</li>
   </ul>
   <p>Others can play and remix it, with your name on it.</p>
@@ -2087,7 +2087,7 @@ lsctl logs        the last 100 console lines</code></pre>
   </ul>
   <p>The credits go into <code>README.txt</code>, the Community listing, and a block for GameBanana's <b>Authors</b> module: one line per person, like <code>jam — Map</code>. It names you, the maker of the original when it's a remix, the makers of shared creatures it carries, and the makers of the files above. Nobody else.</p>
   <h2 id="share-remix" data-keywords="remix source lsmap map trenchbroom hammer jack editable">Share and remix maps</h2>
-  <p>When you publish a map, tick <b>Include the editable source (others can remix it)</b> and pick the map's project (the one named like the map is picked for you). The package then also has a <code>source/</code> folder:</p>
+  <p>When you publish a map, check <b>Include the editable source (others can remix it)</b> and pick the map's project (the one named like the map is picked for you). The package then also has a <code>source/</code> folder:</p>
   <ul>
     <li>the map editor's project (<code>.lsmap</code>);</li>
     <li>a Valve 220 <code>.map</code> that <b>TrenchBroom</b>, <b>Hammer</b> and <b>J.A.C.K.</b> open;</li>
@@ -2187,7 +2187,7 @@ args = ["--mcp-stdio"]</code></pre>
   <p>In <code>.vscode/mcp.json</code>, or <b>MCP: Open User Configuration</b>:</p>
 <pre><code>"servers": {"loner-strike": {"type": "stdio", "command": "&lt;app&gt;", "args": ["--mcp-stdio"]}}</code></pre>
   <h3>Others</h3>
-  <p>Other MCP agents (Windsurf and the rest) use the same shape: <code>command</code> is the app's path, with <code>--mcp-stdio</code> as its argument. HTTP-only agents can use <b>Connect over HTTP with the token instead</b>: <code>http://127.0.0.1:8029/mcp</code> with <code>Authorization: Bearer &lt;token&gt;</code>. The token is on the same page and changes every launch unless you tick <b>Keep the same token across restarts</b>.</p>
+  <p>Other MCP agents (Windsurf and the rest) use the same shape: <code>command</code> is the app's path, with <code>--mcp-stdio</code> as its argument. HTTP-only agents can use <b>Connect over HTTP with the token instead</b>: <code>http://127.0.0.1:8029/mcp</code> with <code>Authorization: Bearer &lt;token&gt;</code>. The token is on the same page and changes every launch unless you check <b>Keep the same token across restarts</b>.</p>
   <h2 id="mcp-what">What agents can do</h2>
   <ul>
     <li>Read and check maps, build, compile and playtest in the map editor, fix navs, name places, make overviews.</li>
@@ -2463,7 +2463,7 @@ args = ["--mcp-stdio"]</code></pre>
     <li>Check the address and join password.</li>
     <li>Over the internet without a tunnel, forward UDP 27015 on your router and allow it in your firewall (or use playit.gg or Tailscale).</li>
     <li>Allow the game when Windows Defender Firewall asks (on a Mac, when macOS asks), on private networks at least. Each server has its own <code>hlds.exe</code>, so a new server asks again.</li>
-    <li>Clicked <b>Cancel</b> by mistake? Open Windows Security › Firewall &amp; network protection › <b>Allow an app through firewall</b> › Change settings, find <code>hlds.exe</code> (add it with Allow another app… from the server's folder if it isn't there) and tick both <b>Private</b> and <b>Public</b>.</li>
+    <li>Clicked <b>Cancel</b> by mistake? Open Windows Security › Firewall &amp; network protection › <b>Allow an app through firewall</b> › Change settings, find <code>hlds.exe</code> (add it with Allow another app… from the server's folder if it isn't there) and check both <b>Private</b> and <b>Public</b>.</li>
     <li>On Linux, if you've turned on a firewall (such as ufw), allow UDP 27015 for the game.</li>
     <li>"Failed to contact game server" on Linux: allow UDP 27015 to 27020 in <a href="#open-ports">the provider's firewall</a>.</li>
   </ul>

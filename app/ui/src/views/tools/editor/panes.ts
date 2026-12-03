@@ -7,13 +7,14 @@
 import { createContext, useContext } from "react";
 import { create } from "zustand";
 import { useEditor, type ViewId } from "./store";
+import { tr } from "../../../i18n";
 
 export type LayoutId = "single" | "quad" | "one3" | "two";
 export const LAYOUTS: { id: LayoutId; label: string; tip: string }[] = [
-  { id: "single", label: "Single", tip: "One view" },
-  { id: "quad", label: "Quad", tip: "3D, Top, Front and Side at once, like Hammer" },
-  { id: "one3", label: "1+3", tip: "One big view and three small ones" },
-  { id: "two", label: "Two", tip: "Two views side by side" },
+  { id: "single", get label() { return tr("editor:panes.single"); }, get tip() { return tr("editor:panes.oneView"); } },
+  { id: "quad", get label() { return tr("editor:panes.quad"); }, get tip() { return tr("editor:panes.n3dTopFrontAndSide"); } },
+  { id: "one3", label: "1+3", get tip() { return tr("editor:panes.oneBigViewAndThree"); } },
+  { id: "two", get label() { return tr("editor:panes.two"); }, get tip() { return tr("editor:panes.twoViewsSideBySide"); } },
 ];
 
 /** How many panes a layout shows. */

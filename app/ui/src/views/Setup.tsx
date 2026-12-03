@@ -8,6 +8,8 @@ import { useNav } from "../store";
 import { BusyButton, Info, SteamProgress, useToast } from "../ui";
 import logo from "../assets/logo.svg";
 import { openRadio, pinRadio, RadioButton, useRadioOn, useRadioOpen } from "./Radio";
+import { serverList, serverText, Trans, useT } from "../i18n";
+import { LanguagePicker } from "../i18n/LanguagePicker";
 
 // ---- what the setup API returns -------------------------------------------------
 export type SetupGame = { id: "cstrike" | "czero"; name: string; installed: boolean; components: string[]; foreign: boolean; unbuilt?: string[] };
@@ -32,7 +34,6 @@ const ratingOf = (c: CatalogItem) => {
   const mode = c.id.replace(/^mode-/, "");
   return BOT_RATING[mode] ?? "great";
 };
-const BASICS = "Classic, Deathmatch, Free for all, knife/pistol/deagle/AWP/scout/grenade modes, Fun, Racing, Jailbreak, Surf, Match (5v5), Last Stand and Battle Royale";
 
 export const anySetUp = (scan: Scan | null) => !!scan?.installs.some((i) => i.games.some((g) => g.installed));
 
@@ -44,6 +45,7 @@ const IS_MAC = typeof navigator !== "undefined" && /Mac/.test(navigator.platform
 /** First-run setup, or (fromSettings) setup run again from Settings: then it starts at
  *  the game choice and its way out is Cancel. */
 export function Setup({ scan, fromSettings, onClose, onDone, onRescan }: { scan: Scan; fromSettings?: boolean; onClose: () => void; onDone: () => void; onRescan: () => void }) {
+  const { t } = useT("setup");
   const toast = useToast();
   // opened with Watch the intro: the way out closes it, it isn't "later"
   const intro = useNav((n) => n.setupIntro);
@@ -87,8 +89,7 @@ export function Setup({ scan, fromSettings, onClose, onDone, onRescan }: { scan:
   const gameOpen = stage === "review" && !!runningQ.data?.running;
 
   const chosen = preset === "all" ? usable : preset === "basics" ? [] : usable.filter((c) => picked.has(c.id));
-  // setup also brings the fun and popular maps the game doesn't have yet (up to 24, from GameBanana)
-  const mapsNote = ", plus the popular maps you don't have yet";
+  // (setup also brings the fun and popular maps the game doesn't have yet: up to 24, from GameBanana)
 
   const { run, busy } = useActions();
   const start = () => run("setup:install", async () => {
@@ -96,13 +97,13 @@ export function Setup({ scan, fromSettings, onClose, onDone, onRescan }: { scan:
       hl: install.hl,
       games,
       components: chosen.map((c) => c.id),
-    }).catch((): { ok?: boolean; job?: string; error?: string } => ({ error: "Setup couldn't start." }));
-    if (!r.ok) return toast(r.error || "Setup couldn't start.", true);
+    }).catch((): { ok?: boolean; job?: string; error?: string } => ({ error: t("startFailed") }));
+    if (!r.ok) return toast(serverText(r) || t("startFailed"), true);
     setLost(false);
     // the new job, not the last one's end, before the progress shows
     await jobQ.refetch();
     setStage("install");
-  }, "Starting setup…");
+  }, t("starting"));
 
   // follow the job to its end; the progress itself comes from useSetupJob
   useEffect(() => {
@@ -121,7 +122,7 @@ export function Setup({ scan, fromSettings, onClose, onDone, onRescan }: { scan:
   const finish = () => run("setup:finish", async () => {
     await postJson("/api/app/game", { hl: install.hl, game: games[0] }).catch(() => null);
     onDone();
-  }, "Opening Loner-Strike…");
+  }, t("opening"));
 
   if (!scan.installs.length) return <NoGame nativeMac={scan.native_mac} onRescan={onRescan} onClose={onClose} />;
 
@@ -133,49 +134,51 @@ export function Setup({ scan, fromSettings, onClose, onDone, onRescan }: { scan:
           <RadioButton />
           {showTip && (
             <div className="radio-tip" role="note">
-              <p>This takes a few minutes. Try the radio: classic stations from drum and bass and trance to game music and 2000s hits.</p>
+              <p>{t("radioTip")}</p>
               <div className="row">
-                <button type="button" className="btn small primary" onClick={openRadio}>Listen</button>
-                <button type="button" className="btn small" onClick={() => setRadioTip(false)}>No thanks</button>
+                <button type="button" className="btn small primary" onClick={openRadio}>{t("listen")}</button>
+                <button type="button" className="btn small" onClick={() => setRadioTip(false)}>{t("noThanks")}</button>
               </div>
             </div>
           )}
         </div>
-        <ol className="setup-steps" aria-label="Setup steps">
+        <ol className="setup-steps" aria-label={t("stepsLabel")}>
           {(["games", "content", "review", "install"] as Stage[]).map((s, i) => (
             <li key={s} className={stage === s ? "now" : order(stage) > order(s) ? "done" : ""}>
               <span>{i + 1}</span>
-              {{ games: "Game", content: "What to install", review: "Review", install: "Install" }[s as "games"]}
+              {t(`steps.${s}`)}
             </li>
           ))}
         </ol>
 
         {stage === "welcome" && (
           <section className="setup-pane welcome">
+            {/* the first thing to pick: everything after it is in that language */}
+            <SetupLanguage />
             <img src={logo} alt="" width={112} height={112} />
-            <h1>Loner-Strike</h1>
-            <p className="tagline">Play Counter-Strike like it's 2004,<br />alone or with the friends you don't have.</p>
-            <p>Setup adds bots that play like people, 22 classic community modes, Last Stand and Battle Royale. This app also makes maps and game modes. Everything it changes is backed up and can be removed again.</p>
-            <p className="muted">Close Counter-Strike before you start.</p>
+            <h1 className="brand-name">Loner-Strike</h1>
+            <p className="tagline"><Trans t={t} k="welcome.tagline" /></p>
+            <p>{t("welcome.intro")}</p>
+            <p className="muted">{t("welcome.closeGame")}</p>
             <div className="row">
-              <button className="btn primary big-btn" onClick={() => setStage("games")}>Set it up</button>
-              <button className="btn" onClick={onClose}>{intro ? "Close" : "Set up later"}</button>
+              <button className="btn primary big-btn" onClick={() => setStage("games")}>{t("welcome.start")}</button>
+              <button className="btn" onClick={onClose}>{intro ? t("welcome.close") : t("welcome.later")}</button>
             </div>
-            <p className="muted later">Later, you can add or remove any of it under Mods.</p>
+            <p className="muted later">{t("welcome.laterNote")}</p>
             {/* (terms: shown where people start using the app, so setting it up is agreeing) */}
-            <p className="muted later">By using Loner-Strike you agree to the <a href="https://lonerstrike.com/terms" target="_blank" rel="noreferrer">Terms</a> and <a href="https://lonerstrike.com/privacy" target="_blank" rel="noreferrer">Privacy policy</a>.</p>
-            <p className="made-by setup-by">by <a href="https://nanoshrine.com" target="_blank" rel="noreferrer">nanoshrine</a><span aria-hidden="true"> · </span><a href="https://lonerstrike.com/docs" target="_blank" rel="noreferrer">Docs</a></p>
+            <p className="muted later"><Trans t={t} k="welcome.terms" components={{ terms: <a href="https://lonerstrike.com/terms" target="_blank" rel="noreferrer" />, privacy: <a href="https://lonerstrike.com/privacy" target="_blank" rel="noreferrer" /> }} /></p>
+            <p className="made-by setup-by"><Trans t={t} k="welcome.by" components={{ maker: <a href="https://nanoshrine.com" target="_blank" rel="noreferrer" /> }} /><span aria-hidden="true"> · </span><a href="https://lonerstrike.com/docs" target="_blank" rel="noreferrer">{t("welcome.docs")}</a></p>
           </section>
         )}
 
         {stage === "games" && (
           <section className="setup-pane">
-            <h2>Which game?</h2>
+            <h2>{t("games.title")}</h2>
             {scan.installs.length > 1 && (
               <label className="field">
-                <span>Steam install<Info text="Loner-Strike found more than one Steam on this computer; on a Mac each CrossOver bottle with Steam counts. Pick the one your Counter-Strike is in." /></span>
+                <span>{t("games.steam")}<Info text={t("games.steamInfo")} /></span>
                 <select value={installIdx} onChange={(e) => { const n = +e.target.value; setInstallIdx(n); setGames((["cstrike", "czero"] as const).filter((id) => scan.installs[n].games.some((g) => g.id === id))); }}>
-                  {scan.installs.map((i, n) => <option key={i.hl} value={n}>{i.kind === "crossover" ? `CrossOver bottle "${i.bottle}"` : "Steam"}: {i.hl}</option>)}
+                  {scan.installs.map((i, n) => <option key={i.hl} value={n}>{i.kind === "crossover" ? t("games.bottle", { bottle: i.bottle, path: i.hl }) : t("games.plainSteam", { path: i.hl })}</option>)}
                 </select>
               </label>
             )}
@@ -195,35 +198,35 @@ export function Setup({ scan, fromSettings, onClose, onDone, onRescan }: { scan:
                     {/* which folder: it matters once a chosen folder sits beside Steam's (QA4-CORE UX 9) */}
                     {g && scan.installs.length > 1 && <span className="game-folder mono" title={`${install.hl}/${id}`}>{`${install.hl}/${id}`}</span>}
                     <span className="muted">
-                      {!g ? "Not installed in this Steam" : g.installed ? "Set up already; picking it updates it" : g.foreign ? "Has other mods installed; Loner-Strike works alongside them" : "Ready to set up"}
+                      {!g ? t("games.notInstalled") : g.installed ? t("games.alreadySetUp") : g.foreign ? t("games.foreign") : t("games.ready")}
                     </span>
                     <span className="check" aria-hidden="true">{on ? "✓" : ""}</span>
                   </button>
                 );
               })}
             </div>
-            <p className="muted">Both use the same bots. Condition Zero adds more bot voices and its own versions of the maps.</p>
-            {IS_MAC && <p className="muted">On a Mac, Counter-Strike runs through CrossOver (Windows Steam in a CrossOver bottle), which is where Loner-Strike found your games. With Parallels instead, use the Windows version of Loner-Strike inside Windows.</p>}
-            <Nav back={fromSettings ? onClose : () => setStage("welcome")} backLabel={fromSettings ? "Cancel" : "Back"} next={() => setStage("content")} canNext={games.length > 0} />
+            <p className="muted">{t("games.same")}</p>
+            {IS_MAC && <p className="muted">{t("games.mac")}</p>}
+            <Nav back={fromSettings ? onClose : () => setStage("welcome")} backLabel={fromSettings ? t("nav.cancel") : t("nav.back")} next={() => setStage("content")} canNext={games.length > 0} />
           </section>
         )}
 
         {stage === "content" && (
           <section className="setup-pane">
-            <h2>What to install</h2>
-            <div className="seg presets-seg" role="group" aria-label="How much">
-              <button aria-pressed={preset === "all"} onClick={() => setPreset("all")}>Everything ({usable.length})</button>
-              <button aria-pressed={preset === "basics"} onClick={() => setPreset("basics")}>Only the basics</button>
-              <button aria-pressed={preset === "pick"} onClick={() => setPreset("pick")}>Let me pick</button>
+            <h2>{t("content.title")}</h2>
+            <div className="seg presets-seg" role="group" aria-label={t("content.howMuch")}>
+              <button aria-pressed={preset === "all"} onClick={() => setPreset("all")}>{t("content.everything", { count: usable.length })}</button>
+              <button aria-pressed={preset === "basics"} onClick={() => setPreset("basics")}>{t("content.basicsOnly")}</button>
+              <button aria-pressed={preset === "pick"} onClick={() => setPreset("pick")}>{t("content.pick")}</button>
             </div>
-            <p className="muted">The basics are always included: {BASICS}. You can add or remove anything later under Mods.</p>
+            <p className="muted">{t("content.basicsNote", { basics: t("basics") })}</p>
             {preset === "pick" && (
               <div className="row pick-count">
                 <span aria-live="polite">
-                  <b>{chosen.length}</b> of {usable.length} selected
+                  <Trans t={t} k="content.selected" vars={{ count: chosen.length, total: usable.length }} components={{ b: <b /> }} />
                 </span>
-                <button className="link" onClick={() => setPicked(new Set(usable.map((c) => c.id)))} disabled={chosen.length === usable.length}>Select all</button>
-                <button className="link" onClick={() => setPicked(new Set())} disabled={!chosen.length}>Clear</button>
+                <button className="link" onClick={() => setPicked(new Set(usable.map((c) => c.id)))} disabled={chosen.length === usable.length}>{t("content.selectAll")}</button>
+                <button className="link" onClick={() => setPicked(new Set())} disabled={!chosen.length}>{t("content.clear")}</button>
               </div>
             )}
             {preset !== "basics" && (
@@ -239,7 +242,7 @@ export function Setup({ scan, fromSettings, onClose, onDone, onRescan }: { scan:
                       onClick={() => setPicked((p) => { const n = new Set(p); if (n.has(c.id)) n.delete(c.id); else n.add(c.id); return n; })}
                     >
                       <Icon name={c.id.replace(/^(mode|addon)-/, "")} size={22} />
-                      <span className="pick-name">{c.name}<small>{c.kind === "addon" ? "Add-on" : "Game mode"}</small></span>
+                      <span className="pick-name">{c.name}<small>{c.kind === "addon" ? t("content.addon") : t("content.mode")}</small></span>
                       {c.description && <span className="pick-desc">{c.description}</span>}
                       {ratingOf(c) && <span className={`bots-note ${ratingOf(c)}`} title={BOT_RATING_INFO}>{BOT_NOTE[ratingOf(c)!]}</span>}
                     </button>
@@ -253,28 +256,28 @@ export function Setup({ scan, fromSettings, onClose, onDone, onRescan }: { scan:
 
         {stage === "review" && (
           <section className="setup-pane">
-            <h2>Ready to install</h2>
+            <h2>{t("review.title")}</h2>
             <ul className="review">
-              <li><b>Game{games.length > 1 ? "s" : ""}:</b> {games.map(gameTitle).join(" and ")}</li>
-              <li><b>Mods:</b> Metamod-P, AMX Mod X and ReGameDLL (the pieces that let mods run)</li>
-              <li><b>Loner-Strike:</b> bot styles, regular bots (the same names keep coming back, like on a real server), the Game Mode Menu (F3 in the game) and this app</li>
-              <li><b>Modes and add-ons:</b> the basics{chosen.length ? ` plus ${chosen.map((c) => c.name).join(", ")}` : ""}</li>
+              <li><b>{t("review.game", { count: games.length })}</b> {games.length > 1 ? t("review.gamesJoin", { first: gameTitle(games[0]), second: gameTitle(games[1]) }) : games.map(gameTitle).join("")}</li>
+              <li><b>{t("review.mods")}</b> {t("review.modsText")}</li>
+              <li><b>{t("review.ls")}</b> {t("review.lsText")}</li>
+              <li><b>{t("review.modes")}</b> {chosen.length ? t("review.modesPlus", { list: chosen.map((c) => c.name).join(", ") }) : t("review.modesBasics")}</li>
             </ul>
-            <p className="muted">It downloads from the original projects (GameBanana for maps), compiles the plugins, and backs up every file it replaces.</p>
+            <p className="muted">{t("review.how")}</p>
             <p className="estimate">
               {/* (measured: everything took about 7 minutes on a busy Mac, a third of it the maps; they now come 4 at a time) */}
               {preset === "basics" || !chosen.length
-                ? `About 15 MB${mapsNote}. Usually 2 to 4 minutes.`
+                ? t("review.sizeBasics")
                 : preset === "all"
-                  ? `About 100 MB${mapsNote}. Usually 4 to 8 minutes.`
-                  : `Between 15 and 100 MB${mapsNote}, depending on what you picked. Usually 2 to 8 minutes.`}
+                  ? t("review.sizeAll")
+                  : t("review.sizePick")}
             </p>
             {gameOpen && (
               <div className="banner">
-                <div>Counter-Strike is open. Close it to continue: setup can't change the game's files while it's running.</div>
+                <div>{t("review.gameOpen")}</div>
               </div>
             )}
-            <Nav back={() => setStage("content")} next={start} nextLabel="Install" canNext={!gameOpen} busy={busy("setup:install")} busyLabel="Starting…" cancel={cancel} />
+            <Nav back={() => setStage("content")} next={start} nextLabel={t("review.install")} canNext={!gameOpen} busy={busy("setup:install")} busyLabel={t("review.starting")} cancel={cancel} />
           </section>
         )}
 
@@ -282,31 +285,31 @@ export function Setup({ scan, fromSettings, onClose, onDone, onRescan }: { scan:
           <section className="setup-pane">
             {lost && job?.state !== "error" && (
               <>
-                <h2>Lost contact with setup</h2>
-                <p className="err-text">Loner-Strike stopped answering, so there's no telling how far setup got.</p>
-                <p className="muted">Try again to check on it. If the app restarted, run setup again: whatever finished is kept.</p>
+                <h2>{t("install.lost")}</h2>
+                <p className="err-text">{t("install.lostText")}</p>
+                <p className="muted">{t("install.lostHelp")}</p>
                 <div className="row">
-                  <button className="btn primary" onClick={() => { setLost(false); jobQ.refetch(); }}>Try again</button>
-                  <button className="btn" onClick={onClose}>Close</button>
+                  <button className="btn primary" onClick={() => { setLost(false); jobQ.refetch(); }}>{t("install.tryAgain")}</button>
+                  <button className="btn" onClick={onClose}>{t("install.close")}</button>
                 </div>
               </>
             )}
             {!(lost && job?.state !== "error") && <>
-            <h2>{job?.state === "error" ? "Setup stopped" : "Installing"}</h2>
-            {job?.state !== "error" && <p className="muted">Keep Loner-Strike open and Counter-Strike closed until this finishes.</p>}
+            <h2>{job?.state === "error" ? t("install.stopped") : t("install.installing")}</h2>
+            {job?.state !== "error" && <p className="muted">{t("install.keepOpen")}</p>}
             <SteamProgress
               value={job?.progress ?? 0}
-              title={job?.state === "error" ? "Setup stopped" : "Installing Loner-Strike…"}
-              text={(() => { const now = job?.steps.find((x) => x.state === "running"); return now ? `${now.label}${now.detail ? ` · ${now.detail}` : ""}` : "Getting ready…"; })()}
+              title={job?.state === "error" ? t("install.stopped") : t("install.progressTitle")}
+              text={(() => { const now = job?.steps.find((x) => x.state === "running"); if (!now) return t("install.gettingReady"); const label = serverText(now, "label"); const detail = serverText(now, "detail"); return detail ? `${label} · ${detail}` : label; })()}
               error={job?.state === "error"}
-              foot="This may take a few minutes. Just like it used to."
+              foot={t("install.foot")}
             />
             <ul className="job-steps">
               {(job?.steps ?? []).map((s) => (
                 <li key={`${s.game}-${s.id}`} className={s.state}>
                   <span className="dot-state" aria-hidden="true">{s.state === "done" ? "✓" : s.state === "error" ? "!" : s.state === "running" ? "•" : ""}</span>
                   <span>
-                    {s.label}
+                    {serverText(s, "label")}
                     {s.game && games.length > 1 ? <small> · {gameShort(s.game)}</small> : null}
                   </span>
                 </li>
@@ -314,11 +317,11 @@ export function Setup({ scan, fromSettings, onClose, onDone, onRescan }: { scan:
             </ul>
             {job?.state === "error" && (
               <>
-                <p className="err-text">{job.error}</p>
-                <p className="muted">Nothing that finished is lost. Go back to review and install again to carry on. Still failing? <a href="https://lonerstrike.com/docs#setup-help" target="_blank" rel="noreferrer">The docs</a> cover the usual causes.</p>
+                <p className="err-text">{serverText(job)}</p>
+                <p className="muted"><Trans t={t} k="install.errorHelp" components={{ docs: <a href="https://lonerstrike.com/docs#setup-help" target="_blank" rel="noreferrer" /> }} /></p>
                 <div className="row">
-                  <button className="btn primary" onClick={() => setStage("review")}>Back to review</button>
-                  <button className="btn" onClick={onClose}>Close</button>
+                  <button className="btn primary" onClick={() => setStage("review")}>{t("install.backToReview")}</button>
+                  <button className="btn" onClick={onClose}>{t("install.close")}</button>
                 </div>
               </>
             )}
@@ -329,23 +332,23 @@ export function Setup({ scan, fromSettings, onClose, onDone, onRescan }: { scan:
         {stage === "done" && (
           <section className="setup-pane welcome">
             <div className="done-mark" aria-hidden="true"><img src={logo} alt="" /></div>
-            <h1>You're set</h1>
-            <p>Start the game and Loner-Strike connects by itself.</p>
+            <h1>{t("done.title")}</h1>
+            <p>{t("done.text")}</p>
             <ul className="done-tips">
-              <li><span className="kbd">F3</span><span>In the game: modes, maps, bots and settings. <b>F4</b> is the quick menu.</span></li>
-              <li><span className="kbd">Maps</span><span>Most maps come ready for the bots. A new one takes them a few minutes to learn.</span></li>
-              <li><span className="kbd">Make</span><span>Build maps and game modes, or host a server, under Tools and Servers.</span></li>
-              <li><span className="kbd">Phone</span><span>Run everything from here, or from your phone (see Use on your phone in Settings).</span></li>
+              <li><span className="kbd">F3</span><span><Trans t={t} k="done.f3" components={{ b: <b /> }} /></span></li>
+              <li><span className="kbd">{t("done.mapsKey")}</span><span>{t("done.maps")}</span></li>
+              <li><span className="kbd">{t("done.makeKey")}</span><span>{t("done.make")}</span></li>
+              <li><span className="kbd">{t("done.phoneKey")}</span><span>{t("done.phone")}</span></li>
               {new Set([...games, ...(install?.games.filter((g) => g.installed).map((g) => g.id) ?? [])]).size > 1 && (
-                <li><span className="kbd">Games</span><span>Two games: switch between them with the CS 1.6 and CZ buttons at the top.</span></li>
+                <li><span className="kbd">{t("done.gamesKey")}</span><span>{t("done.games")}</span></li>
               )}
             </ul>
-            {!!job?.failed_compiles?.length && <p className="err-text">These didn't build, so they won't load: {job.failed_compiles.join(", ")}. Run full setup again from Settings to retry. If it keeps failing, use Copy diagnostics under Settings, Help.</p>}
+            {!!job?.failed_compiles?.length && <p className="err-text">{t("done.failedCompiles", { list: job.failed_compiles.join(", ") })}</p>}
             {install && job?.other_brain?.map((g) => <OtherBrain key={g} hl={install.hl} game={g} />)}
-            {job?.notes?.filter((n) => !(job.other_brain?.length && n.includes("Kept the ReGameDLL"))).map((n) => <p key={n} className="muted">{n}</p>)}
-            <BusyButton className="btn primary big-btn" busy={busy("setup:finish")} label="Start playing" busyLabel="Opening…" onClick={finish} />
+            {job?.notes?.map((n, i) => ({ n, text: serverList(job, "notes")[i] })).filter(({ n }) => !(job.other_brain?.length && n.includes("Kept the ReGameDLL"))).map(({ n, text }) => <p key={n} className="muted">{text}</p>)}
+            <BusyButton className="btn primary big-btn" busy={busy("setup:finish")} label={t("done.start")} busyLabel={t("done.opening")} onClick={finish} />
             <p className="muted done-links">
-              Find people to play with on <a href="https://discord.gg/K9eBHVVwZE" target="_blank" rel="noreferrer">our Discord</a>, and what's new at <a href="https://lonerstrike.com" target="_blank" rel="noreferrer">lonerstrike.com</a>.
+              <Trans t={t} k="done.links" components={{ discord: <a href="https://discord.gg/K9eBHVVwZE" target="_blank" rel="noreferrer" />, site: <a href="https://lonerstrike.com" target="_blank" rel="noreferrer" /> }} />
             </p>
           </section>
         )}
@@ -357,24 +360,24 @@ export function Setup({ scan, fromSettings, onClose, onDone, onRescan }: { scan:
 /** QA4-CORE F4: the game kept a ReGameDLL that isn't Loner-Strike's, so its bots don't have
  *  Loner-Strike's brain. Said plainly, with a way to switch (the old one is backed up). */
 export function OtherBrain({ hl, game }: { hl: string; game: string }) {
+  const { t } = useT("setup");
   const { run, busy } = useActions();
   const toast = useToast();
   const [done, setDone] = useState("");
   const use = () =>
     run(`brain:${game}`, async () => {
       type Reply = { ok?: boolean; message?: string; error?: string };
-      const r = await postJson<Reply>("/api/setup/use-our-brain", { hl, game }).catch((): Reply => ({ ok: false, error: "Couldn't reach the app." }));
-      if (!r.ok) return toast(r.error ?? "Couldn't replace it.", true);
-      setDone(r.message ?? "Done.");
-    }, "Replacing the server code…");
+      const r = await postJson<Reply>("/api/setup/use-our-brain", { hl, game }).catch((): Reply => ({ ok: false, error: t("brain.unreachable") }));
+      if (!r.ok) return toast(r.error ? serverText(r) : t("brain.failed"), true);
+      setDone(r.message ? serverText(r, "message") : t("brain.done"));
+    }, t("brain.replacing"));
   if (done) return <p className="other-brain ok" role="status">{done}</p>;
   return (
-    <div className="other-brain" role="group" aria-label={`${gameTitle(game)}: server code`}>
+    <div className="other-brain" role="group" aria-label={t("brain.label", { game: gameTitle(game) })}>
       <p>
-        <b>{gameTitle(game)}: the bots won't have Loner-Strike's brain.</b> This game already had another ReGameDLL (the server code), so setup kept it. Bots play the old
-        way until it's replaced with Loner-Strike's. The one there now is backed up first.
+        <b>{t("brain.title", { game: gameTitle(game) })}</b> {t("brain.text")}
       </p>
-      <BusyButton className="btn primary" busy={busy(`brain:${game}`)} label="Use Loner-Strike's" busyLabel="Replacing…" onClick={use} />
+      <BusyButton className="btn primary" busy={busy(`brain:${game}`)} label={t("brain.use")} busyLabel={t("brain.busy")} onClick={use} />
     </div>
   );
 }
@@ -383,14 +386,15 @@ function order(s: Stage) {
   return ["welcome", "games", "content", "review", "install", "done"].indexOf(s);
 }
 
-function Nav({ back, backLabel = "Back", next, canNext = true, nextLabel = "Continue", busy = false, busyLabel = "", cancel }: { back: () => void; backLabel?: string; next: () => void; canNext?: boolean; nextLabel?: string; busy?: boolean; busyLabel?: string; cancel?: () => void }) {
+function Nav({ back, backLabel, next, canNext = true, nextLabel, busy = false, busyLabel = "", cancel }: { back: () => void; backLabel?: string; next: () => void; canNext?: boolean; nextLabel?: string; busy?: boolean; busyLabel?: string; cancel?: () => void }) {
+  const { t } = useT("setup");
   return (
     <div className="setup-nav">
       <div className="row">
-        <button className="btn" disabled={busy} onClick={back}>{backLabel}</button>
-        {cancel && <button className="btn" disabled={busy} onClick={cancel}>Cancel</button>}
+        <button className="btn" disabled={busy} onClick={back}>{backLabel ?? t("nav.back")}</button>
+        {cancel && <button className="btn" disabled={busy} onClick={cancel}>{t("nav.cancel")}</button>}
       </div>
-      <BusyButton className="btn primary" busy={busy} disabled={!canNext} label={nextLabel} busyLabel={busyLabel} onClick={next} />
+      <BusyButton className="btn primary" busy={busy} disabled={!canNext} label={nextLabel ?? t("nav.continue")} busyLabel={busyLabel} onClick={next} />
     </div>
   );
 }
@@ -398,6 +402,7 @@ function Nav({ back, backLabel = "Back", next, canNext = true, nextLabel = "Cont
 function NoGame({ nativeMac, onRescan, onClose }: { nativeMac: boolean; onRescan: () => void; onClose: () => void }) {
   const [looking, setLooking] = useState(false);
   const [choosing, setChoosing] = useState(false);
+  const { t } = useT("setup");
   const toast = useToast();
   // a game somewhere Loner-Strike doesn't look (another Steam library, another bottle):
   // the player points at its Half-Life folder, and it's looked for again
@@ -405,12 +410,12 @@ function NoGame({ nativeMac, onRescan, onClose }: { nativeMac: boolean; onRescan
     setChoosing(true);
     try {
       type Picked = { dir?: string | null; error?: string };
-      const picked: Picked = await postJson<Picked>("/api/servers/pick-folder", { purpose: "game" }).catch((): Picked => ({ error: "Couldn't open the folder picker." }));
-      if (picked.error) return toast(picked.error, true);
+      const picked: Picked = await postJson<Picked>("/api/servers/pick-folder", { purpose: "game" }).catch((): Picked => ({ error: t("noGame.pickerFailed") }));
+      if (picked.error) return toast(serverText(picked), true);
       if (!picked.dir) return;
-      const r = await postJson<{ error?: string }>("/api/app/game-folder", { dir: picked.dir }).catch(() => ({ error: "Couldn't reach the app." }));
-      if (r.error) return toast(r.error, true);
-      toast("Found it. Looking again…");
+      const r = await postJson<{ error?: string }>("/api/app/game-folder", { dir: picked.dir }).catch(() => ({ error: t("noGame.unreachable") }));
+      if (r.error) return toast(serverText(r), true);
+      toast(t("noGame.found"));
       onRescan();
     } finally {
       setChoosing(false);
@@ -420,23 +425,26 @@ function NoGame({ nativeMac, onRescan, onClose }: { nativeMac: boolean; onRescan
     <div className="setup">
       <div className="setup-card">
         <section className="setup-pane welcome">
+          <SetupLanguage />
           <img src={logo} alt="" width={96} height={96} />
-          <h1>No game found</h1>
-          {nativeMac ? (
-            <p>You have the Mac version of Half-Life, which mods can't run on. Install the Windows version of Steam in CrossOver, install Counter-Strike 1.6 or Condition Zero there, then click Look again (<a href="https://lonerstrike.com/docs#mac" target="_blank" rel="noreferrer">how</a>). With Parallels, use the Windows version of Loner-Strike inside Windows.</p>
-          ) : (
-            <p>Loner-Strike needs Counter-Strike 1.6 or Condition Zero from Steam{navigator.platform.startsWith("Mac") ? ", installed through Steam in CrossOver (or, with Parallels, use the Windows version of Loner-Strike inside Windows)" : ""}. Install one, then click Look again{navigator.platform.startsWith("Mac") ? <> (<a href="https://lonerstrike.com/docs#mac" target="_blank" rel="noreferrer">how</a>)</> : null}.</p>
-          )}
+          <h1>{t("noGame.title")}</h1>
+          <p>
+            <Trans
+              t={t}
+              k={nativeMac ? "noGame.nativeMac" : navigator.platform.startsWith("Mac") ? "noGame.needsMac" : "noGame.needs"}
+              components={{ how: <a href="https://lonerstrike.com/docs#mac" target="_blank" rel="noreferrer" /> }}
+            />
+          </p>
           <div className="row">
-            <BusyButton className="btn primary" busy={looking} label="Look again" busyLabel="Looking…" onClick={() => { setLooking(true); onRescan(); setTimeout(() => setLooking(false), 1500); }} />
+            <BusyButton className="btn primary" busy={looking} label={t("noGame.lookAgain")} busyLabel={t("noGame.looking")} onClick={() => { setLooking(true); onRescan(); setTimeout(() => setLooking(false), 1500); }} />
             {/* (also with the Mac Half-Life: the CrossOver one may be in a bottle Loner-Strike didn't look in: QA4-CORE UX 13) */}
-            <BusyButton className="btn" busy={choosing} label="Choose the game folder" busyLabel="Choosing…" onClick={choose} />
-            <button className="btn" onClick={onClose}>Continue anyway</button>
+            <BusyButton className="btn" busy={choosing} label={t("noGame.choose")} busyLabel={t("noGame.choosing")} onClick={choose} />
+            <button className="btn" onClick={onClose}>{t("noGame.continue")}</button>
           </div>
           <p className="muted small-note">
             {nativeMac
-              ? "Already have it in CrossOver, in a bottle or folder Loner-Strike didn't find? Choose that Half-Life folder: the one with cstrike or czero in it."
-              : "Installed somewhere unusual, like another Steam library or drive? Choose the Half-Life folder: the one with cstrike or czero in it."}
+              ? t("noGame.hintMac")
+              : t("noGame.hint")}
           </p>
         </section>
       </div>
@@ -444,3 +452,14 @@ function NoGame({ nativeMac, onRescan, onClose }: { nativeMac: boolean; onRescan
   );
 }
 
+/** The language, on setup's first screen: picked before anything else, and the screen
+ *  changes to it right away. */
+function SetupLanguage() {
+  const { t } = useT("setup");
+  return (
+    <div className="setup-lang">
+      <span aria-hidden="true">{t("language")}</span>
+      <LanguagePicker />
+    </div>
+  );
+}

@@ -1,0 +1,142 @@
+{
+  "post": {
+    "couldntReachTheApp": "Не удалось связаться с приложением."
+  },
+  "webStatus": {
+    "theServiceMovedToPort": "Служба переехала на порт {{port}}. В Cloudflare направь hostname на http://localhost:{{port}}.",
+    "theServiceIsUpdated": "Служба обновлена",
+    "theServiceIsSetUp": "Служба установлена. HTTPS-сертификат может появиться через минуту.",
+    "theServiceIsSetUp2": "Служба установлена",
+    "updatingTheServiceOn": "Обновление службы на {{name}}…",
+    "settingUpTheServiceOn": "Установка службы на {{name}}…",
+    "turnOffTheServiceFast": "Выключить службу? Быстрые загрузки, сообщения в Discord и общее управление для помощников тоже перестанут работать.",
+    "turnItOff": "Выключить",
+    "theServiceIsOffYour": "Служба выключена. Остальные изменения ещё не сохранены.",
+    "theServiceIsOff": "Служба выключена",
+    "turningOffTheServiceOn": "Выключение службы на {{name}}…",
+    "settingUp": "Установка",
+    "turningOff": "Выключение",
+    "notAnswering": "Не отвечает",
+    "aSmallServiceOnThe": "Небольшая служба на сервере. Сама по себе она пишет в Discord, кто играет. С адресом на твоём домене она ещё даёт игрокам быстрые загрузки, позволяет помощникам пользоваться общим управлением, пока твой компьютер выключен, и сообщает твоему сайту название сервера, карту и игроков.",
+    "cantReachTheAppShowing": "Нет связи с приложением. Показано то, что оно сообщило в последний раз.",
+    "service": "Служба",
+    "itsOffFillInThe": "Выключена. Заполни настройки и нажми «Установить».",
+    "runningOnTheServerIt": "Работает на сервере и отправляет сообщения в Discord. Добавь адрес для быстрых загрузок, общего управления для помощников и своего сайта.",
+    "game": "Игра",
+    "thePageWorksTheGame": "Страница работает. Игровой сервер сейчас ей не отвечает, так что сайт показывает его как офлайн.",
+    "statusPageAddress": "Адрес страницы статуса",
+    "visitCounterAddress": "Адрес счётчика посещений",
+    "fastDownloads": "Быстрые загрузки",
+    "pasteTheStatusPageAddress": "Вставь адрес страницы статуса туда, где его просит твой сайт.",
+    "checkedFromThisComputerEvery": "Проверяется с этого компьютера каждые 15 секунд.",
+    "turnOff": "Выключить",
+    "settings": "Настройки",
+    "discord": "Discord",
+    "keepsAMessageInA": "Держит в канале сообщение о том, кто играет, всегда актуальным, и пишет, когда люди заходят поиграть, — не чаще раза в час. Работает и без адреса. {{hookHowto}}",
+    "setAPublicAddressFor": "Сначала задай серверу публичный адрес в разделе <TabLink>Кто может зайти</TabLink>, чтобы в сообщениях было написано, как зайти.",
+    "liveStatusMessage": "Живой статус",
+    "theChannelForTheLive": "канала для живого статуса",
+    "whenPeopleComeOn": "Когда люди заходят",
+    "theChannelPeopleChatIn": "канала, где общаются люди",
+    "address": "Адрес",
+    "aNameOnADomain": "Имя на твоём домене, отдельное от того, к которому подключаются игроки. Оставь пустым, если нужны только сообщения в Discord.",
+    "neededForFastDownloadsShared": "Нужен для быстрых загрузок, общего управления для помощников и твоего сайта. Для Discord не нужен.",
+    "howItsReached": "Как к нему подключаются",
+    "itsOwnHttpsCaddy": "Свой HTTPS (Caddy)",
+    "cloudflareTunnel": "Cloudflare Tunnel",
+    "cloudflareCarriesTheAddressTo": "Cloudflare доводит адрес до сервера через туннель, так что порты не открываются.",
+    "theServerAnswersOnIts": "Сервер отвечает сам, с бесплатным HTTPS-сертификатом. Открывает TCP-порты 80 и 443.",
+    "theAppOpensTcp80": "Приложение открывает TCP 80 и 443 на машине. Если у провайдера свой брандмауэр (например, Cloud Firewall у Hetzner), разреши TCP 80 и 443 и там. Caddy сам получит сертификат, как только имя будет указывать на сервер.",
+    "usingTheCloudflareTunnelAlready": "Используется Cloudflare Tunnel, который уже есть на этой машине.",
+    "inCloudflareTheTunnelsPublic": "В Cloudflare public hostname туннеля {{domain}} должен указывать на <code>{{service}}</code>.",
+    "theresACloudflareTunnelOn": "На этой машине есть Cloudflare Tunnel, но он не запущен. Запусти его снова по SSH командой sudo systemctl start cloudflared или вставь токен ниже, чтобы создать новый.",
+    "inCloudflareOpenZeroTrust": "В Cloudflare открой Zero Trust, затем Networks, затем Tunnels и создай туннель типа Cloudflared.",
+    "addAPublicHostnameWith": "Добавь public hostname: {{domain}}, с сервисом <code>{{service}}</code>.",
+    "onTheInstallConnectorPage": "На странице Install connector скопируй токен (длинный текст после cloudflared service install) и вставь сюда.",
+    "tunnelToken": "Токен туннеля",
+    "keptOnThisComputerAnd": "Хранится на этом компьютере и на сервере, читать его могут только их администраторы. После сохранения больше не показывается.",
+    "saved": "Сохранено",
+    "pasteTheToken": "Вставь токен",
+    "playersGetMissingMapsSounds": "Игроки получают недостающие карты, звуки и модели отсюда за секунды, а не медленно из игры. Адрес загрузок сервера задаётся автоматически",
+    "playersGetMissingMapsSounds2": "Игроки получают недостающие карты, звуки и модели за секунды, а не медленно из игры. Сначала укажи адрес выше",
+    "sitesThatMayShowIt": "Сайты, которым можно его показывать (необязательно)",
+    "yourSitesAddressBrowsersOnly": "Адрес твоего сайта. Браузеры позволят только этим сайтам читать живой статус сервера. По одному на строку.",
+    "enterAnAddressAboveFirst": "Сначала укажи адрес выше",
+    "sitesThatMayShowIt2": "Сайты, которым можно его показывать",
+    "onlyForShowingTheServers": "Только чтобы показывать название сервера, карту и игроков на своём сайте. Оставь пустым, если сайта нет.",
+    "visitCounterCountsEachVisit": "Счётчик посещений<span>Считает каждое посещение твоего сайта. Не хранит адреса и не ставит cookie. Нужен сайт выше</span>",
+    "visitCounter": "Счётчик посещений",
+    "savedTokensAndLinksShow": "Сохранённые токены и ссылки видны на компьютере, где запущен Loner-Strike. Здесь их можно заменить.",
+    "saveAndUpdate": "Сохранить и обновить",
+    "install": "Установить",
+    "updatingTheService": "Обновление службы…",
+    "settingUpTheService": "Установка службы…",
+    "unsavedChanges": "Несохранённые изменения",
+    "settingUpInstalls": "В первый раз установка может занять минуту-две, пока ставится {{name}}.",
+    "playingOn": "{{name}}: играют {{players}} из {{max_players}} на {{map}}",
+    "playingOnBots_one": "{{name}}: играют {{players}} из {{max_players}} на {{map}} (ботов: {{count}})",
+    "playingOnBots_few": "{{name}}: играют {{players}} из {{max_players}} на {{map}} (ботов: {{count}})",
+    "playingOnBots_many": "{{name}}: играют {{players}} из {{max_players}} на {{map}} (ботов: {{count}})",
+    "playingOnBots_other": "{{name}}: играют {{players}} из {{max_players}} на {{map}} (ботов: {{count}})",
+    "yourAddress": "<твой адрес>",
+    "running": "Работает",
+    "off": "Выключена",
+    "turningOffBusy": "Выключение…",
+    "settingUpInstallsService": "В первый раз установка может занять минуту-две, пока ставится служба.",
+    "dnsRecordAt": "Добавь для {{domain}} DNS-запись типа A, указывающую на {{ip}}. В Cloudflare используй серое облако (DNS only) или оранжевое с режимом SSL/TLS Full.",
+    "dnsRecordAtServer": "Добавь DNS-запись для {{domain}}: тип A, указывающую на IP-адрес сервера. В Cloudflare используй серое облако (DNS only) или оранжевое с режимом SSL/TLS Full.",
+    "pasteStatusAndCounter": "Вставь адрес страницы статуса туда, где его просит твой сайт. Адрес счётчика — туда, где сайт просит счётчик посещений."
+  },
+  "hookField": {
+    "removedWhenYouSave": "Удалится при сохранении",
+    "saved": "Сохранено",
+    "webhookUrlFor": "URL вебхука {{what}}",
+    "keep": "Оставить",
+    "remove": "Убрать"
+  },
+  "secretInput": {
+    "hide": "Скрыть",
+    "show": "Показать"
+  },
+  "portNote": {
+    "portInUse": "Порт {{usualPort}} на этой машине уже занят, поэтому сервер использует порт {{port}}. Укажи <code>http://localhost:{{port}}</code> в Cloudflare."
+  },
+  "pagesPreviews": {
+    "addCloudflarePagesPreviews": "Добавить превью Cloudflare Pages",
+    "pagesProjectName": "Название проекта Pages",
+    "add": "Добавить",
+    "cancel": "Отмена"
+  },
+  "health": {
+    "sharedControl": "Общее управление",
+    "fastDownloads": "Быстрые загрузки",
+    "discordLiveMessage": "Живой статус в Discord",
+    "discordPosts": "Сообщения в Discord",
+    "checkingTheRestFromOutside": "Проверка остального снаружи…",
+    "working": "Работает",
+    "notWorking": "Не работает: {{why}}",
+    "checkAgain": "Проверить снова",
+    "checking": "Проверка…"
+  },
+  "copyRow": {
+    "copied": "Скопировано",
+    "couldntCopySelectTheText": "Не удалось скопировать. Выдели текст вручную.",
+    "copy": "Копировать"
+  },
+  "hookHelp": {
+    "keptOnThisComputerAnd": "Хранится на этом компьютере и на сервере, читать его могут только их администраторы. После сохранения больше не показывается."
+  },
+  "title": {
+    "websiteDownloadsDiscord": "Сайт, загрузки и Discord"
+  },
+  "secretShow": {
+    "token": "Показать токен туннеля",
+    "live": "Показать вебхук живого статуса",
+    "busy": "Показать вебхук «Когда люди заходят»"
+  },
+  "secretHide": {
+    "token": "Скрыть токен туннеля",
+    "live": "Скрыть вебхук живого статуса",
+    "busy": "Скрыть вебхук «Когда люди заходят»"
+  }
+}

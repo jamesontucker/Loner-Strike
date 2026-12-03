@@ -220,10 +220,10 @@ fn read_graph(b: &[u8]) -> Result<(Vec<Node>, i32, String), String> {
     let comp = i32_at(b, 16).unwrap_or(-1);
     let full = i32_at(b, 20).unwrap_or(-1);
     if opts & 8 == 0 {
-        return Err("That YaPB file isn't a graph (it may be a practice or vis file).".into());
+        return Err(crate::i18n::Msg::new("tools.waypoints.thatYapbFileIsntA", "That YaPB file isn't a graph (it may be a practice or vis file).").en().into());
     }
     if !(1..=MAX_NODES as i32).contains(&n) || comp <= 0 || full != n * 220 || 24 + comp as usize > b.len() {
-        return Err("The YaPB graph is damaged or from a version this doesn't read.".into());
+        return Err(crate::i18n::Msg::new("tools.waypoints.theYapbGraphIsDamaged", "The YaPB graph is damaged or from a version this doesn't read.").en().into());
     }
     let body = ulz_decode(&b[24..24 + comp as usize], full as usize)?;
     let author = if opts & 64 != 0 { b.get(24 + comp as usize..).map(|t| cstr(&t[..t.len().min(32)])).unwrap_or_default() } else { String::new() };
@@ -247,7 +247,7 @@ fn read_pod_nodes(body: &[u8], n: usize, ver: i32) -> Result<Vec<Node>, String> 
         _ => (204, 8),
     };
     if body.len() < n * size {
-        return Err("The waypoint file is cut short.".into());
+        return Err(crate::i18n::Msg::new("tools.waypoints.theWaypointFileIsCut", "The waypoint file is cut short.").en().into());
     }
     let mut nodes = Vec::with_capacity(n);
     for k in 0..n {
@@ -263,7 +263,7 @@ fn read_pod_nodes(body: &[u8], n: usize, ver: i32) -> Result<Vec<Node>, String> 
 
 fn read_ebot_nodes(body: &[u8], n: usize, ver: i32) -> Result<Vec<Node>, String> {
     if body.len() < n * 56 {
-        return Err("The E-Bot waypoint file is cut short or damaged.".into());
+        return Err(crate::i18n::Msg::new("tools.waypoints.theEBotWaypointFile", "The E-Bot waypoint file is cut short or damaged.").en().into());
     }
     let mut nodes = Vec::with_capacity(n);
     for k in 0..n {
@@ -411,7 +411,7 @@ fn to_hints(nodes: &[Node], flavor: Flavor) -> (Vec<Hint>, Vec<String>) {
 /// Reads a waypoint file (by its bytes; the name's extension is only a tie-breaker).
 pub fn import(name: &str, b: &[u8]) -> Result<Imported, String> {
     if b.len() < 24 {
-        return Err("That file is too small to be a waypoint file.".into());
+        return Err(crate::i18n::Msg::new("tools.waypoints.thatFileIsTooSmall", "That file is too small to be a waypoint file.").en().into());
     }
     let magic = &b[..8.min(b.len())];
     let (flavor, format, ver, author, map, nodes) = if &b[..4] == b"BPAY" || &b[..4] == b"UBOT" {
@@ -419,12 +419,12 @@ pub fn import(name: &str, b: &[u8]) -> Result<Imported, String> {
         (Flavor::Yapb, "YaPB graph", ver, author, String::new(), nodes)
     } else if magic.starts_with(b"PODWAY!") || magic.starts_with(b"EBOTWP!") || name.to_ascii_lowercase().ends_with(".pwf") || name.to_ascii_lowercase().ends_with(".ewp") {
         if b.len() < 80 {
-            return Err("That waypoint file is cut short.".into());
+            return Err(crate::i18n::Msg::new("tools.waypoints.thatWaypointFileIsCut", "That waypoint file is cut short.").en().into());
         }
         let ver = i32_at(b, 8).unwrap_or(0);
         let n = i32_at(b, 12).unwrap_or(0);
         if !(1..=MAX_NODES as i32).contains(&n) {
-            return Err("That waypoint file has no waypoints, or is damaged.".into());
+            return Err(crate::i18n::Msg::new("tools.waypoints.thatWaypointFileHasNo", "That waypoint file has no waypoints, or is damaged.").en().into());
         }
         let n = n as usize;
         let map = cstr(&b[16..48]);
@@ -437,10 +437,10 @@ pub fn import(name: &str, b: &[u8]) -> Result<Imported, String> {
         } else if (5..=7).contains(&ver) {
             (if ebot { Flavor::Ebot } else { Flavor::Podbot }, if ebot { "E-Bot waypoints" } else { "PODBot / SyPB waypoints" }, ver, author, map, read_pod_nodes(body, n, ver)?)
         } else {
-            return Err(format!("That waypoint file is version {ver}, which this doesn't read (PODBot/SyPB 5-7, E-Bot 125-127)."));
+            return Err(crate::i18n::Msg::new("tools.waypoints.thatWaypointFileIsVersion", "That waypoint file is version {{version}}, which this doesn't read (PODBot/SyPB 5-7, E-Bot 125-127).").arg("version", &ver).en());
         }
     } else {
-        return Err("That isn't a waypoint file this reads (YaPB .graph, PODBot / SyPB .pwf, E-Bot .ewp).".into());
+        return Err(crate::i18n::Msg::new("tools.waypoints.thatIsntAWaypointFile", "That isn't a waypoint file this reads (YaPB .graph, PODBot / SyPB .pwf, E-Bot .ewp).").en().into());
     };
     let (hints, skipped) = to_hints(&nodes, flavor);
     let mut counts: Vec<(String, usize)> = vec![];

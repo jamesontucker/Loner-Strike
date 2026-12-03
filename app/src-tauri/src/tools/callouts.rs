@@ -103,7 +103,7 @@ pub fn apply_changes(n: &mut nav::Nav, changes: &[(u32, String)]) -> Result<usiz
     let mut names: Vec<String> = n.areas.iter().map(|a| n.place_name(a).to_string()).collect();
     let mut changed = 0;
     for (id, place) in changes {
-        let Some(&i) = idx.get(id) else { return Err(format!("There's no area {id} on this nav.")) };
+        let Some(&i) = idx.get(id) else { return Err(crate::i18n::Msg::new("tools.callouts.noAreaNav", "There's no area {{id}} on this nav.").arg("id", &id).en()) };
         if !place.is_empty() && !valid_place(place) {
             return Err(format!("\"{place}\" can't be a place name: use letters and numbers (and _), starting with a letter, up to 31."));
         }
@@ -119,7 +119,7 @@ pub fn apply_changes(n: &mut nav::Nav, changes: &[(u32, String)]) -> Result<usiz
         }
     }
     if places.len() > MAX_PLACES {
-        return Err(format!("That's {} places; a nav can hold {MAX_PLACES}.", places.len()));
+        return Err(crate::i18n::Msg::new("tools.callouts.thatsPlacesNavHold", "That's {{places}} places; a nav can hold {{max}}.").arg("places", &places.len()).arg("max", &MAX_PLACES).en());
     }
     for (a, x) in n.areas.iter_mut().zip(&names) {
         a.place = if x.is_empty() { 0 } else { places.iter().position(|p| p == x).map(|i| i as u16 + 1).unwrap_or(0) };
@@ -132,12 +132,12 @@ pub fn apply_changes(n: &mut nav::Nav, changes: &[(u32, String)]) -> Result<usiz
 /// the brain's key with it (so its map knowledge still fits).
 pub fn write_checked(before: &nav::Nav, after: &nav::Nav) -> Result<Vec<u8>, String> {
     let bytes = after.write();
-    let back = nav::Nav::parse(&bytes).map_err(|e| format!("The new nav didn't read back ({e}). Nothing was saved."))?;
+    let back = nav::Nav::parse(&bytes).map_err(|e| crate::i18n::Msg::new("tools.callouts.theNewNavDidntRead", "The new nav didn't read back ({{reason}}). Nothing was saved.").arg("reason", &e).en())?;
     let same = back.areas.len() == before.areas.len()
         && back.areas.iter().zip(&before.areas).all(|(a, b)| a.id == b.id && a.lo == b.lo && a.hi == b.hi && a.conns == b.conns && a.hiding == b.hiding)
         && back.areas.iter().zip(&after.areas).all(|(a, b)| back.place_name(a) == after.place_name(b));
     if !same || lsv::nav_key(&back) != lsv::nav_key(before) {
-        return Err("The new nav didn't come back the same. Nothing was saved.".into());
+        return Err(crate::i18n::Msg::new("tools.callouts.theNewNavDidntCome", "The new nav didn't come back the same. Nothing was saved.").en().into());
     }
     Ok(bytes)
 }
@@ -196,7 +196,7 @@ pub fn teach_places(game_dir: &Path, names: &[String], history: bool) -> Result<
     // (under test: never into a real Half-Life install; LS_TEST_GAME points at a copy)
     super::studio::guard_real_game(game_dir).map_err(|_| UNDER_TEST.to_string())?;
     let p = game_dir.join(CHATTER);
-    let Ok(bytes) = std::fs::read(&p) else { return Err(format!("There's no {CHATTER} in {}.", game_dir.display())) };
+    let Ok(bytes) = std::fs::read(&p) else { return Err(crate::i18n::Msg::new("tools.callouts.no", "There's no {{file}} in {{game_dir}}.").arg("file", &CHATTER).arg("game_dir", &game_dir.display()).en()) };
     let text: String = bytes.iter().map(|&c| c as char).collect();
     let Some((more, added)) = chatter_additions(&text, names) else { return Ok(Vec::new()) };
     if history {
@@ -524,11 +524,11 @@ pub fn save(m: &MapFile, seen: &str, changes: &[(u32, String)]) -> Result<Value,
     let mut after = before.clone();
     let changed = apply_changes(&mut after, changes)?;
     if changed == 0 {
-        return Ok(json!({"ok": true, "changed": 0, "message": "Nothing to save: the names are the same.", "stamp": stamp(&p)}));
+        return Ok(json!({"ok": true, "changed": 0, "message": crate::i18n::Msg::new("tools.callouts.nothingToSaveTheNames", "Nothing to save: the names are the same.").en(), "stamp": stamp(&p)}));
     }
     let bytes = write_checked(&before, &after)?;
-    let backed = save_file(&p, &bytes).map_err(|e| format!("The nav couldn't be saved in the maps folder ({e})."))?;
-    let mut msg = format!("Saved {changed} area name{}.", if changed == 1 { "" } else { "s" });
+    let backed = save_file(&p, &bytes).map_err(|e| crate::i18n::Msg::new("tools.callouts.theNavCouldntBeSaved", "The nav couldn't be saved in the maps folder ({{reason}}).").arg("reason", &e).en())?;
+    let mut msg = crate::i18n::Msg::plural("tools.callouts.savedAreaNames", "Saved {{count}} area name.", "Saved {{count}} area names.").count(changed).en();
     if before.version < nav::NAV_VERSION {
         msg.push_str(&format!(" The nav was an old version ({}); it's saved as version 5, which the game reads.", before.version));
     }
@@ -606,7 +606,14 @@ async fn api_suggest(State(st): State<Shared>, UrlPath(name): UrlPath<String>, q
                         format!("Nothing to add: the areas {words} can name have names already.")
                     }
                 } else {
-                    format!("{} area{} named from {words}. Look them over, then save.", changes.len(), if changes.len() == 1 { "" } else { "s" })
+                    // (one message per source: no English piece passed in)
+                    let named = match (from.as_str(), words) {
+                        ("usual", _) => crate::i18n::Msg::plural("tools.callouts.namedFromUsual", "{{count}} area named from the usual callouts for this map. Look it over, then save.", "{{count}} areas named from the usual callouts for this map. Look them over, then save."),
+                        ("marks", _) => crate::i18n::Msg::plural("tools.callouts.namedFromMarks", "{{count}} area named from the map's bomb sites, spawns and zones. Look it over, then save.", "{{count}} areas named from the map's bomb sites, spawns and zones. Look them over, then save."),
+                        (_, w) if w.starts_with("Condition Zero") => crate::i18n::Msg::plural("tools.callouts.namedFromCzeroNav", "{{count}} area named from Condition Zero's nav of this map. Look it over, then save.", "{{count}} areas named from Condition Zero's nav of this map. Look them over, then save."),
+                        _ => crate::i18n::Msg::plural("tools.callouts.namedFromCstrikeNav", "{{count}} area named from CS 1.6's nav of this map. Look it over, then save.", "{{count}} areas named from CS 1.6's nav of this map. Look them over, then save."),
+                    };
+                    named.count(changes.len()).en()
                 };
                 Ok(json!({"changes": changes_json(&changes), "message": msg}))
             })

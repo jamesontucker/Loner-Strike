@@ -25,6 +25,8 @@ import {
   modeReadiness, publish, publishMode, readiness, register, reveal, sizeText, studioGraphs,
   type AssetCredit, type Form, type MapOrigin, type MineState, type Package, type Readiness, type Shot, type SourceProject,
 } from "./communityApi";
+import { fmtDate, serverText, tr, Trans, type Vars } from "../../../i18n";
+const tx = (k: string, v?: Vars) => tr(k, v, "community");
 
 const MAX_SHOTS = 6;
 const MAX_SHOT = 8 << 20;
@@ -40,16 +42,16 @@ export default function Publish({ maps, map, onMap, onDone }: { maps: MapInfo[];
   return (
     <div className="cm-pub">
       <details className="cm-step panel cm-register-own" data-testid="register-own">
-        <summary>Already uploaded? Add a GameBanana page to Community</summary>
-        <p className="muted small-note">For a page that's already on GameBanana: made on another computer, or a map that comes with Loner-Strike. Paste its link; no package needed.</p>
+        <summary>{tx("alreadyUploadedAddGamebanana")}</summary>
+        <p className="muted small-note">{tx("pageThatsAlreadyGamebanana")}</p>
         <RegisterForm file="" onDone={onDone} />
       </details>
-      <Step n={1} title="What are you publishing?">
-        <Segmented label="What to publish" values="map mode prefab" labels="A map|A game mode|A prefab" current={what} onPick={(v) => setWhat(v as What)} />
+      <Step n={1} title={tx("publishing")}>
+        <Segmented label={tx("whatPublish")} values="map mode prefab" labels={[tx("whatMap"), tx("whatMode"), tx("whatPrefab")].join("|")} current={what} onPick={(v) => setWhat(v as What)} />
         {what === "map" && (
           <>
-            <p className="muted small-note">A map you made: it's checked, then packed with its bot nav, map knowledge, download list and radar picture. Maps you added come first; downloaded ones are someone else's, so share those only with permission.</p>
-            <MapList maps={maps} onPick={onMap} placeholder="Pick a map to publish" filter={(m) => m.source !== "stock"} order={mineFirst} none="Only maps you made or added can be published; the game's own maps can't." note={(m) => (m.nav ? null : "no bot nav yet")} />
+            <p className="muted small-note">{tx("mapMadeCheckedPacked")}</p>
+            <MapList maps={maps} onPick={onMap} placeholder={tx("pickMapPublish")} filter={(m) => m.source !== "stock"} order={mineFirst} none={tx("onlyYourMaps")} note={(m) => (m.nav ? null : tx("noBotNavYet"))} />
           </>
         )}
         {what === "mode" && <ModeList onPick={(id) => onMap(`mode:${id}`)} />}
@@ -80,7 +82,7 @@ function Step({ n, title, note, children, id }: { n: number; title: string; note
 }
 
 type Check = { state: "ok" | "warn" | "bad" | "tip"; title: string; why: string; fix?: { label: string; to: string } };
-const MARK: Record<Check["state"], [string, string]> = { ok: ["✓", "Done"], warn: ["!", "Worth a look"], bad: ["✕", "Must fix"], tip: ["·", "Optional"] };
+const MARK = (): Record<Check["state"], [string, string]> => ({ ok: ["✓", tx("doneAlt")], warn: ["!", tx("worthLook")], bad: ["✕", tx("mustFix")], tip: ["·", tx("optional")] });
 
 /** The checks: one line each, with the button that fixes it. */
 function Checks({ rows }: { rows: Check[] }) {
@@ -90,7 +92,7 @@ function Checks({ rows }: { rows: Check[] }) {
       {rows.map((c, i) => (
         // (two checks can share a title: "Requirements" for each file, P5 QA4-G)
         <li key={`${i}:${c.title}`} className={`cm-check ${c.state}`}>
-          <span className="cm-check-mark" role="img" aria-label={MARK[c.state][1]} title={MARK[c.state][1]}>{MARK[c.state][0]}</span>
+          <span className="cm-check-mark" role="img" aria-label={MARK()[c.state][1]} title={MARK()[c.state][1]}>{MARK()[c.state][0]}</span>
           <span className="cm-check-title">{c.title}</span>
           <span className="cm-check-why muted">{c.why}</span>
           {c.fix ? (
@@ -130,15 +132,15 @@ function Details({ title, setTitle, author, setAuthor, summary, setSummary, abou
   return (
     <div className="cm-grid2">
       <label className="cm-field">
-        <span>Name</span>
-        <input className="search" value={title} maxLength={80} onChange={(e) => setTitle(e.target.value)} placeholder="What players will see" />
+        <span>{tx("name")}</span>
+        <input className="search" value={title} maxLength={80} onChange={(e) => setTitle(e.target.value)} placeholder={tx("playersSee")} />
       </label>
       <label className="cm-field">
-        <span>Made by</span>
-        <input className="search" value={author} maxLength={40} onChange={(e) => setAuthor(e.target.value)} placeholder="Your GameBanana name" />
+        <span>{tx("made")}</span>
+        <input className="search" value={author} maxLength={40} onChange={(e) => setAuthor(e.target.value)} placeholder={tx("gamebananaName")} />
       </label>
       <label className="cm-field cm-span2">
-        <span>About it</span>
+        <span>{tx("aboutAlt")}</span>
         <textarea className="search" value={summary} maxLength={400} rows={3} onChange={(e) => setSummary(e.target.value)} placeholder={about} />
       </label>
     </div>
@@ -171,12 +173,12 @@ function Head({ title, kind, onBack, busy, onRecheck }: { title: string; kind: s
   return (
     <div className="tl-head cm-pub-head">
       <div className="tl-head-title">
-        <h3>Publish {title}</h3>
+        <h3><Trans t={tx} k="publish" vars={{ title }} /></h3>
         <span className="muted">{kind}</span>
       </div>
       <div className="tl-head-actions">
-        <button className="btn" onClick={onBack}>Pick something else</button>
-        <BusyButton className="btn" busy={busy} label="Check again" busyLabel="Checking…" onClick={onRecheck} />
+        <button className="btn" onClick={onBack}>{tx("pickSomethingElse")}</button>
+        <BusyButton className="btn" busy={busy} label={tx("checkAgain")} busyLabel={tx("checking")} onClick={onRecheck} />
       </div>
     </div>
   );
@@ -187,24 +189,24 @@ function Head({ title, kind, onBack, busy, onRecheck }: { title: string; kind: s
 /** Your Game Mode Studio modes (remixes included): only the graph is shared, each player's app builds it. */
 function ModeList({ onPick }: { onPick: (id: string) => void }) {
   const q = useQuery({ queryKey: ["tools", "community", "studio-graphs"], queryFn: () => studioGraphs(), retry: false });
-  if (q.isPending) return <Loading text="Loading your modes…" />;
+  if (q.isPending) return <Loading text={tx("loadingModes")} />;
   if (q.data?.error) return <LoadError text={q.data.error} onRetry={() => q.refetch()} />;
   const list = (q.data?.graphs ?? []).filter((g) => !g.damaged);
   if (!list.length)
     return (
-      <Empty title="No Game Mode Studio modes yet" text="Make one in Tools > Game Mode Studio, or remix one you installed from Community.">
-        <button className="btn" onClick={() => useNav.getState().go("tools", "studio")}>Open Game Mode Studio</button>
+      <Empty title={tx("noGameModeStudio")} text={tx("makeOneToolsGame")}>
+        <button className="btn" onClick={() => useNav.getState().go("tools", "studio")}>{tx("openGameModeStudio")}</button>
       </Empty>
     );
   return (
     <>
-      <p className="muted small-note">Only the mode's graph is shared: each player's Loner-Strike builds it on their own computer, so nothing that runs code is downloaded.</p>
+      <p className="muted small-note">{tx("modesGraphSharedPlayers")}</p>
       <ul className="tl-maps">
         {list.map((g) => (
           <li key={g.id}>
             <button className="tl-map" onClick={() => onPick(g.id)}>
               <span className="tl-map-name">{g.name}</span>
-              <span className="muted small-note">{g.nodes != null ? `${g.nodes} nodes` : ""}</span>
+              <span className="muted small-note">{g.nodes != null ? tx("nodes", { count: g.nodes }) : ""}</span>
             </button>
           </li>
         ))}
@@ -217,24 +219,24 @@ type PrefabRow = { id: string; name: string; builtin: boolean; brushes: number; 
 
 function PrefabList({ onPick }: { onPick: (id: string) => void }) {
   const q = useQuery({ queryKey: ["tools", "community", "my-prefabs"], queryFn: () => getJson<{ prefabs: PrefabRow[] }>("/api/tools/editor/prefabs"), retry: false });
-  if (q.isPending) return <Loading text="Loading your prefabs…" />;
-  if (q.isError) return <LoadError text={errorText(q.error, "Couldn't load your prefabs.")} onRetry={() => q.refetch()} />;
+  if (q.isPending) return <Loading text={tx("loadingPrefabs")} />;
+  if (q.isError) return <LoadError text={errorText(q.error, tx("couldntLoadPrefabs"))} onRetry={() => q.refetch()} />;
   const list = (q.data.prefabs ?? []).filter((p) => !p.builtin);
   if (!list.length)
     return (
-      <Empty title="No prefabs of your own yet" text="In the map editor, pick some brushes and entities and choose Save what's picked.">
-        <button className="btn" onClick={() => useNav.getState().go("tools", "editor:prefabs")}>Open the map editor</button>
+      <Empty title={tx("noPrefabsOwnYet")} text={tx("mapEditorPickBrushes")}>
+        <button className="btn" onClick={() => useNav.getState().go("tools", "editor:prefabs")}>{tx("openMapEditor")}</button>
       </Empty>
     );
   return (
     <>
-      <p className="muted small-note">A prefab from your library: shared as a package other mappers add to their prefab library, with the credits of the models and textures it uses.</p>
+      <p className="muted small-note">{tx("prefabLibrarySharedPackage")}</p>
       <ul className="tl-maps">
         {list.map((p) => (
           <li key={p.id}>
             <button className="tl-map" onClick={() => onPick(p.id)}>
               <span className="tl-map-name">{p.name}</span>
-              <span className="muted small-note">{p.brushes} brushes{p.entities ? `, ${p.entities} entities` : ""}</span>
+              <span className="muted small-note">{tx("brushCount", { count: p.brushes })}{p.entities ? tx("entities", { entities: p.entities }) : ""}</span>
             </button>
           </li>
         ))}
@@ -258,9 +260,9 @@ function MemberField({ known, value, setValue }: { known: number; value: string;
   const bad = value.trim() !== "" && !memberFrom(value);
   return (
     <label className="cm-field" data-testid="cm-member">
-      <span>Your GameBanana profile</span>
-      <input className="search" value={value} onChange={(e) => setValue(e.target.value)} placeholder="https://gamebanana.com/members/123456" aria-label="Your GameBanana profile" />
-      <span className={bad ? "cs-error small-note" : "muted small-note"}>{bad ? "Paste your profile link, or its number." : "Your creatures are named for your account, so they never clash with anyone else's."}</span>
+      <span>{tx("gamebananaProfile")}</span>
+      <input className="search" value={value} onChange={(e) => setValue(e.target.value)} placeholder="https://gamebanana.com/members/123456" aria-label={tx("gamebananaProfile")} />
+      <span className={bad ? "cs-error small-note" : "muted small-note"}>{bad ? tx("pasteProfileLinkNumber") : tx("creaturesNamedAccountNever")}</span>
     </label>
   );
 }
@@ -268,48 +270,48 @@ function MemberField({ known, value, setValue }: { known: number; value: string;
 /** The custom creatures a creation brings (packed with it, named for who made it). */
 function creatureCheck(list?: string[]): Check | null {
   if (!list?.length) return null;
-  return { state: "ok", title: "Custom creatures", why: `Includes: ${list.join(", ")}. Named for you, so they never clash with players' own types.` };
+  return { state: "ok", title: tx("customCreatures"), why: tx("includesNamedNeverClash", { join: list.join(", ") }) };
 }
 
 // ---- a map ----------------------------------------------------------------------------------------
 
 /** The map's checks as a status list (from the server's readiness), each with its fix. */
 function mapChecks(map: string, r: Readiness, maker: string | null): Check[] {
-  const rows: Check[] = r.blockers.map((b) => ({ state: "bad" as const, title: "Can't publish yet", why: b }));
+  const rows: Check[] = r.blockers.map((b) => ({ state: "bad" as const, title: tx("cantPublishYet"), why: b }));
   const credit = (r.assets ?? []).filter((a) => (a.verdict === "ask" || a.verdict === "no") && !a.permission?.granted);
   const creditNo = credit.some((a) => a.verdict === "no");
   // (by kind, not wording: the bot nav warning also names the map doctor)
   const files = r.fileWarnings ?? [];
   rows.push(
     files.length
-      ? { state: "warn", title: "Files and textures", why: files[0], fix: { label: "Open the map doctor", to: `doctor:${map}` } }
-      : { state: "ok", title: "Files and textures", why: "Everything the map uses is where the game looks." },
+      ? { state: "warn", title: tx("filesTextures"), why: files[0], fix: { label: tx("openMapDoctor"), to: `doctor:${map}` } }
+      : { state: "ok", title: tx("filesTextures"), why: tx("everythingMapUsesGame") },
     r.map.nav
-      ? { state: "ok", title: "Bots know the map", why: "It ships with a bot nav." }
-      : { state: "warn", title: "Bots know the map", why: "No nav that fits this map yet, so it won't get the Works with bots badge.", fix: { label: "Teach the bots", to: `doctor:${map}` } },
+      ? { state: "ok", title: tx("botsKnowMap"), why: tx("shipsBotNav") }
+      : { state: "warn", title: tx("botsKnowMap"), why: tx("noNavFitsMap"), fix: { label: tx("teachBots"), to: `doctor:${map}` } },
     r.map.lsv
-      ? { state: "ok", title: "Bot map knowledge", why: "Finished, so bots play it well from the first round." }
-      : { state: "tip", title: "Bot map knowledge", why: "Not finished yet; a run in the Map simulator fills it in.", fix: { label: "Open the Map simulator", to: `health:${map}` } },
+      ? { state: "ok", title: tx("botMapKnowledge"), why: tx("finishedBotsPlayWell") }
+      : { state: "tip", title: tx("botMapKnowledge"), why: tx("notFinishedYetRun"), fix: { label: tx("openMapSimulator"), to: `health:${map}` } },
     r.map.places
-      ? { state: "ok", title: "Callouts", why: "Places are named, so bots say where they are." }
-      : { state: "tip", title: "Callouts", why: "Name places so bots call out where they are.", fix: { label: "Open Callouts", to: `callouts:${map}` } },
+      ? { state: "ok", title: tx("callouts"), why: tx("placesNamedBotsSay") }
+      : { state: "tip", title: tx("callouts"), why: tx("namePlacesBotsCall"), fix: { label: tx("openCallouts"), to: `callouts:${map}` } },
     r.map.overview
-      ? { state: "ok", title: "Radar picture", why: "It ships with an overview." }
-      : { state: "tip", title: "Radar picture", why: "No overview (radar) picture for this map.", fix: { label: "Open the Radar maker", to: `radar:${map}` } },
+      ? { state: "ok", title: tx("radarPicture"), why: tx("shipsOverview") }
+      : { state: "tip", title: tx("radarPicture"), why: tx("noOverviewRadarPicture"), fix: { label: tx("openRadarMaker"), to: `radar:${map}` } },
     !r.health
-      ? { state: "tip", title: "Bot simulation", why: "Run one: a good result earns the Checked with bots badge.", fix: { label: "Open the Map simulator", to: `health:${map}` } }
+      ? { state: "tip", title: tx("botSimulation"), why: tx("runOneGoodResult"), fix: { label: tx("openMapSimulator"), to: `health:${map}` } }
       : r.health.verdict === "bad"
-        ? { state: "warn", title: "Bot simulation", why: "The last run found real problems (falls, stuck bots or errors).", fix: { label: "See the report", to: `health:${map}` } }
-        : { state: "ok", title: "Bot simulation", why: `Last run ${new Date(r.health.when * 1000).toLocaleDateString()}: ${r.health.verdict}.` },
+        ? { state: "warn", title: tx("botSimulation"), why: tx("lastRunFoundReal"), fix: { label: tx("seeReport"), to: `health:${map}` } }
+        : { state: "ok", title: tx("botSimulation"), why: tx("lastRun", { date: fmtDate(r.health.when * 1000), verdict: r.health.verdict }) },
     maker !== null
-      ? { state: "warn", title: "Credits and permissions", why: `The map is ${maker ? `by ${maker}` : "someone else's"}: share it only with their permission, and credit them.`, fix: { label: "See credits", to: "#cm-credits" } }
+      ? { state: "warn", title: tx("creditsPermissions"), why: maker ? tx("mapSharePermissionCreditBy", { maker }) : tx("mapSharePermissionCredit"), fix: { label: tx("seeCredits"), to: "#cm-credits" } }
       : credit.length
-        ? { state: creditNo ? "bad" : "warn", title: "Credits and permissions", why: `${credit.length} file${credit.length === 1 ? "" : "s"} ${creditNo ? "may not be shared without permission" : "ask for permission first"}.`, fix: { label: "See credits", to: "#cm-credits" } }
-        : { state: "ok", title: "Credits and permissions", why: "Everyone whose files it uses is credited." },
+        ? { state: creditNo ? "bad" : "warn", title: tx("creditsPermissions"), why: tx(creditNo ? "creditFilesNotShareable" : "creditFilesAskFirst", { count: credit.length }), fix: { label: tx("seeCredits"), to: "#cm-credits" } }
+        : { state: "ok", title: tx("creditsPermissions"), why: tx("everyoneWhoseFilesUses") },
   );
   const cr = creatureCheck(r.creatures);
   if (cr) rows.push(cr);
-  for (const w of r.warnings.filter((x) => /can be listed once|the full name is too long/.test(x))) rows.push({ state: "warn", title: "Creature names", why: w });
+  for (const w of r.warnings.filter((x) => /can be listed once|the full name is too long/.test(x))) rows.push({ state: "warn", title: tx("creatureNames"), why: w });
   return rows;
 }
 
@@ -317,18 +319,18 @@ function mapChecks(map: string, r: Readiness, maker: string | null): Check[] {
 function MadeIt({ origin, maker, mine, setMine, allowed, setAllowed }: { origin: MapOrigin; maker: string; mine: "yes" | "no" | null; setMine: (v: "yes" | "no") => void; allowed: boolean; setAllowed: (v: boolean) => void }) {
   const why =
     origin.kind === "download"
-      ? `It was downloaded from GameBanana${origin.author ? `, where it's by ${origin.author}` : ""}.`
+      ? (origin.author ? tx("downloadedFromGbBy", { author: origin.author }) : tx("downloadedFromGb"))
       : origin.named
-        ? `Its own text says it's by ${origin.named}.`
-        : "It wasn't made in Loner-Strike's map editor on this computer.";
+        ? tx("ownTextSays", { named: origin.named })
+        : tx("wasntMadeLonerStrikes");
   return (
     <div className="cm-made-it" data-testid="cm-made-it">
-      <b>Did you make this map?</b>
+      <b>{tx("makeMap")}</b>
       <p className="muted small-note">{why}</p>
-      <Segmented label="Did you make this map?" values="yes no" labels="Yes, I made it|No, someone else did" current={mine ?? ""} onPick={(v) => setMine(v as "yes" | "no")} />
+      <Segmented label={tx("makeMap")} values="yes no" labels={[tx("mineYes"), tx("mineNo")].join("|")} current={mine ?? ""} onPick={(v) => setMine(v as "yes" | "no")} />
       {mine === "no" && (
         <label className="cm-wide-check">
-          <input type="checkbox" checked={allowed} onChange={(e) => setAllowed(e.target.checked)} /> I have {maker ? `${maker}'s` : "the maker's"} permission to share it
+          <input type="checkbox" checked={allowed} onChange={(e) => setAllowed(e.target.checked)} /> {maker ? tx("havePermissionOf", { maker }) : tx("haveMakersPermission")}
         </label>
       )}
     </div>
@@ -341,24 +343,24 @@ function SourceStep({ projects, project, setProject, on, setOn }: { projects: So
   return (
     <div className="stack-tight cm-source" data-testid="cm-source">
       <label className="cm-wide-check">
-        <input type="checkbox" checked={on} onChange={(e) => setOn(e.target.checked)} /> Include the editable source (others can remix it)
+        <input type="checkbox" checked={on} onChange={(e) => setOn(e.target.checked)} /> {tx("includeEditableSourceOthers")}
       </label>
       <label className="small-note">
-        The map's project{" "}
-        <select value={project} onChange={(e) => setProject(e.target.value)} aria-label="The map's project">
-          <option value="">None</option>
+        {tx("mapsProject")}{" "}
+        <select value={project} onChange={(e) => setProject(e.target.value)} aria-label={tx("mapsProject")}>
+          <option value="">{tx("none")}</option>
           {projects.map((p) => (
             <option key={p.path} value={p.path}>
-              {p.name}.lsmap{p.match ? " (named like the map)" : ""}
+              {p.name}.lsmap{p.match ? tx("namedLikeMap") : ""}
             </option>
           ))}
         </select>
       </label>
-      {!projects.length && <p className="muted small-note">No map projects in the editor's recent list. Open the map's project in the map editor once, then Check again.</p>}
-      {on && <p className="muted small-note">Adds source/ to the package: the project, a Valve 220 .map, and a texture file with only the map's own textures (never the game's).</p>}
+      {!projects.length && <p className="muted small-note">{tx("noMapProjectsEditors")}</p>}
+      {on && <p className="muted small-note">{tx("addsSourcePackageProject")}</p>}
       {picked?.remixOf && (
         <p className="small-note">
-          A remix of <b>{picked.remixOf.name}</b> by {picked.remixOf.author}: the package, its README and the GameBanana text credit it.
+          <Trans t={tx} k="remixCreditLine" vars={{ name: picked.remixOf.name, author: picked.remixOf.author }} components={{ b: <b /> }} />
         </p>
       )}
     </div>
@@ -391,8 +393,8 @@ function PublishMap({ map, onBack, onDone }: { map: string; onBack: () => void; 
   }, [q.data]);
 
   const head = <Head title={map} kind="Map" onBack={onBack} busy={q.isFetching} onRecheck={() => q.refetch()} />;
-  if (q.isPending) return <div className="cm-pub">{head}<Loading text={`Checking ${map}…`} /></div>;
-  if (q.isError) return <div className="cm-pub">{head}<LoadError text={errorText(q.error, "Couldn't check that map.")} onRetry={() => q.refetch()} /></div>;
+  if (q.isPending) return <div className="cm-pub">{head}<Loading text={tx("checkingAlt", { map })} /></div>;
+  if (q.isError) return <div className="cm-pub">{head}<LoadError text={errorText(q.error, tx("couldntCheckMap"))} onRetry={() => q.refetch()} /></div>;
   const r = q.data.ready;
   if (done) return <div className="cm-pub">{head}<Upload pkg={done.pkg} form={done.form} onDone={onDone} /></div>;
   const choices = q.data.modeChoices ?? [];
@@ -403,11 +405,11 @@ function PublishMap({ map, onBack, onDone }: { map: string; onBack: () => void; 
     const read: Shot[] = [];
     for (const f of Array.from(files).slice(0, Math.max(0, room))) {
       if (!/^image\/(png|jpeg)$/.test(f.type)) {
-        toast(`${f.name} isn't a PNG or JPEG picture.`, true);
+        toast(tx("isntPngJpegPicture", { name: f.name }), true);
         continue;
       }
       if (f.size > MAX_SHOT) {
-        toast(`${f.name} is over 8 MB.`, true);
+        toast(tx("over8Mb", { name: f.name }), true);
         continue;
       }
       const data = await new Promise<string>((ok, bad) => {
@@ -418,11 +420,11 @@ function PublishMap({ map, onBack, onDone }: { map: string; onBack: () => void; 
       }).catch(() => "");
       if (data) read.push({ name: f.name, data });
     }
-    if (files.length > room) toast(`At most ${MAX_SHOTS} screenshots.`, true);
+    if (files.length > room) toast(tx("mostScreenshots", { MAX_SHOTS }), true);
     setShots((s) => [...s, ...read]);
   };
   const build = () =>
-    run("Packing…", async () => {
+    run(tx("packing"), async () => {
       remember();
       const res = await publish(map, { title, summary, author, modes: picked, screenshots: shots, project: project ?? "", source: withSource && !!project, member: r.member || memberFrom(memberText) });
       if (res.error) return toast(res.error, true);
@@ -439,58 +441,57 @@ function PublishMap({ map, onBack, onDone }: { map: string; onBack: () => void; 
   return (
     <div className="cm-pub">
       {head}
-      <Step n={1} title="Checks" note={blocked ? "Fix what's marked Must fix, then Check again." : "Optional items earn badges; nothing here stops you except Must fix."}>
+      <Step n={1} title={tx("checks")} note={blocked ? tx("fixWhatsMarkedMust") : tx("optionalItemsEarnBadges")}>
         {ask && origin && <MadeIt origin={origin} maker={otherMaker} mine={mine} setMine={setMine} allowed={allowed} setAllowed={setAllowed} />}
         <Checks rows={mapChecks(map, r, theirs ? otherMaker : null)} />
         <p className="muted small-note cm-ships">
-          In the package: the map{r.map.nav ? ", its bot nav" : ""}{r.map.lsv ? ", bot map knowledge" : ""}, a fresh download list (.res)
-          {r.files.length ? ` and ${r.files.length} file${r.files.length === 1 ? "" : "s"} it uses` : ""}.
+          <Trans t={tx} k="inThePackageTheMap" vars={{ nav: r.map.nav ? tx("botNavAlt") : "", knowledge: r.map.lsv ? tx("botMapKnowledgeAlt") : "", files: r.files.length ? tx("fileUses", { count: r.files.length }) : "" }} />
         </p>
       </Step>
-      <Step n={2} title="Details">
-        <Details title={title} setTitle={setTitle} author={author} setAuthor={setAuthor} summary={summary} setSummary={setSummary} about="One or two sentences: what it is and what makes it fun" />
+      <Step n={2} title={tx("details")}>
+        <Details title={title} setTitle={setTitle} author={author} setAuthor={setAuthor} summary={summary} setSummary={setSummary} about={tx("aboutMap")} />
         {(r.creatures?.length ?? 0) > 0 && <MemberField known={r.member ?? 0} value={memberText} setValue={setMemberText} />}
       </Step>
-      <Step n={3} title="Game modes it's made for" note="Picked from the map's own Made for list when it has one. Players see these on its card.">
-        {choices.length ? <Chips choices={choices} picked={picked} onToggle={toggle} label="Game modes" /> : <p className="muted small-note">No modes found in your game; it's listed for the usual mode.</p>}
+      <Step n={3} title={tx("gameModesMade")} note={tx("pickedMapsOwnMade")}>
+        {choices.length ? <Chips choices={choices} picked={picked} onToggle={toggle} label={tx("gameModes")} /> : <p className="muted small-note">{tx("noModesFoundGame")}</p>}
       </Step>
-      <Step n={4} title="Screenshots" note="PNG or JPEG, up to 8 MB each, up to 6. Saved next to the package for GameBanana's picture upload.">
+      <Step n={4} title={tx("screenshots")} note={tx("pngJpegUpMb")}>
         <div className="cm-shots">
           {shots.map((s, i) => (
             <figure key={i}>
               <img src={s.data} alt={s.name} />
-              <button type="button" className="btn small" onClick={() => setShots(shots.filter((_, j) => j !== i))} aria-label={`Remove ${s.name}`}>Remove</button>
+              <button type="button" className="btn small" onClick={() => setShots(shots.filter((_, j) => j !== i))} aria-label={tx("removeAlt", { name: s.name })}>{tx("remove")}</button>
             </figure>
           ))}
           {shots.length < MAX_SHOTS && (
             <label className="btn cm-add">
-              Add pictures
+              {tx("addPictures")}
               <input type="file" accept="image/png,image/jpeg" multiple hidden onChange={(e) => { void addShots(e.target.files); e.target.value = ""; }} />
             </label>
           )}
         </div>
       </Step>
-      <Step n={5} title="Credits and permissions" id="cm-credits" note="Where each file the map ships came from. Credits go into the README, GameBanana's Credits module and the Community listing.">
+      <Step n={5} title={tx("creditsPermissions")} id="cm-credits" note={tx("fileMapShipsCame")}>
         {theirs && (
           <p className="small-note" data-testid="cm-map-maker">
-            The map itself is {otherMaker ? <>by <b>{otherMaker}</b></> : "someone else's"}. Name them in About it, and add them as the map's author in GameBanana's Credits.
+            {otherMaker ? <Trans t={tx} k="mapMakerBy" vars={{ maker: otherMaker }} components={{ b: <b /> }} /> : tx("mapMakerSomeone")}
           </p>
         )}
         {(r.assets ?? []).some((a) => a.source !== "stock" && a.source !== "mine") ? (
           <CreditsPanel assets={r.assets ?? []} onChanged={() => q.refetch()} />
         ) : theirs ? (
-          <p className="muted small-note">Its other files are the game's own.</p>
+          <p className="muted small-note">{tx("otherFilesGamesOwn")}</p>
         ) : ask && mine === null ? (
-          <p className="muted small-note">The map only uses the game's own files and the map's own. Say above whether you made it.</p>
+          <p className="muted small-note">{tx("mapUsesGamesOwn")}</p>
         ) : (
-          <p className="muted small-note">The map only uses the game's own files and yours: nobody else to credit.</p>
+          <p className="muted small-note">{tx("mapOnlyUsesGames")}</p>
         )}
       </Step>
-      <Step n={6} title="Editable source" note="Optional. Others can open the map in Loner-Strike's editor (Remix this map), or the .map in Hammer, J.A.C.K. or TrenchBroom, and make their own version that credits yours.">
+      <Step n={6} title={tx("editableSource")} note={tx("optionalOthersOpenMap")}>
         <SourceStep projects={q.data.projects ?? []} project={project ?? ""} setProject={setProject} on={withSource} setOn={setWithSource} />
       </Step>
-      <Action note={blocked ? "Fix the checks marked Must fix first." : unanswered ? (mine === "no" ? "Tick that you have the maker's permission first." : "Say whether you made this map first (step 1).") : !title.trim() || !author.trim() ? "Give it a name and say who made it." : "Next: upload it to GameBanana and add it to Community."}>
-        <BusyButton className="btn primary" busy={working !== null} busyLabel={working ?? "Packing…"} label="Make the package" disabled={blocked || unanswered || !title.trim() || !author.trim() || (withSource && !project)} onClick={build} />
+      <Action note={blocked ? tx("fixChecksMarkedMust") : unanswered ? (mine === "no" ? tx("tickMakersPermissionFirst") : tx("sayWhetherMadeMap")) : !title.trim() || !author.trim() ? tx("giveNameSayMade") : tx("nextUploadGamebananaAdd")}>
+        <BusyButton className="btn primary" busy={working !== null} busyLabel={working ?? tx("packing")} label={tx("makePackage")} disabled={blocked || unanswered || !title.trim() || !author.trim() || (withSource && !project)} onClick={build} />
       </Action>
     </div>
   );
@@ -515,9 +516,9 @@ function PublishMode({ id, onBack, onDone }: { id: string; onBack: () => void; o
   const [picked, setPicked] = useState<Shot[]>([]);
   const play = useQuery({ queryKey: ["tools", "community", "playtest-shots"], queryFn: () => getJson<{ shots?: (Shot & { map: string; at: number })[]; hint?: string; error?: string }>("/api/tools/community/playtest-shots"), staleTime: 10_000 });
   const tags = [
-    ...(q.data?.requirements?.known?.creatures?.length ? ["Creatures"] : []),
-    ...(bots && bots !== "none" ? ["With bots"] : []),
-    ...(q.data?.requirements?.maps?.length ? [`${q.data.requirements.maps.length} map${q.data.requirements.maps.length === 1 ? "" : "s"}`] : []),
+    ...(q.data?.requirements?.known?.creatures?.length ? [tx("kindCreatures")] : []),
+    ...(bots && bots !== "none" ? [tx("botsAlt")] : []),
+    ...(q.data?.requirements?.maps?.length ? [tx("mapCount", { count: q.data.requirements.maps.length })] : []),
   ];
   useEffect(() => {
     let gone = false;
@@ -530,15 +531,15 @@ function PublishMode({ id, onBack, onDone }: { id: string; onBack: () => void; o
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [title, summary, tags.join("|")]);
   const shotsToSend = (): Shot[] => [...(useCover && cover ? [{ name: "cover.png", data: cover }] : []), ...picked].slice(0, MAX_SHOTS);
-  const togglePick = (s: Shot) => setPicked((p) => (p.some((x) => x.name === s.name) ? p.filter((x) => x.name !== s.name) : p.length + (useCover ? 1 : 0) >= MAX_SHOTS ? (toast(`At most ${MAX_SHOTS} screenshots.`, true), p) : [...p, s]));
+  const togglePick = (s: Shot) => setPicked((p) => (p.some((x) => x.name === s.name) ? p.filter((x) => x.name !== s.name) : p.length + (useCover ? 1 : 0) >= MAX_SHOTS ? (toast(tx("mostScreenshots", { MAX_SHOTS }), true), p) : [...p, s]));
   const addFiles = async (files: FileList | null) => {
     for (const f of Array.from(files ?? [])) {
       if (!/^image\/(png|jpeg)$/.test(f.type)) {
-        toast(`${f.name} isn't a PNG or JPEG picture.`, true);
+        toast(tx("isntPngJpegPicture", { name: f.name }), true);
         continue;
       }
       if (f.size > MAX_SHOT) {
-        toast(`${f.name} is over 8 MB.`, true);
+        toast(tx("over8Mb", { name: f.name }), true);
         continue;
       }
       const data = await new Promise<string>((ok) => {
@@ -557,28 +558,28 @@ function PublishMode({ id, onBack, onDone }: { id: string; onBack: () => void; o
     setBots((b) => b || q.data.botsSuggested || "");
   }, [q.data]);
   const head = <Head title={q.data?.name ?? id} kind="Game Mode Studio mode" onBack={onBack} busy={q.isFetching} onRecheck={() => q.refetch()} />;
-  if (q.isPending) return <div className="cm-pub">{head}<Loading text="Checking the mode…" /></div>;
-  if (q.isError) return <div className="cm-pub">{head}<LoadError text={errorText(q.error, "Couldn't check that mode.")} onRetry={() => q.refetch()} /></div>;
+  if (q.isPending) return <div className="cm-pub">{head}<Loading text={tx("checkingMode")} /></div>;
+  if (q.isError) return <div className="cm-pub">{head}<LoadError text={errorText(q.error, tx("couldntCheckMode"))} onRetry={() => q.refetch()} /></div>;
   if (done) return <div className="cm-pub">{head}<Upload pkg={done.pkg} form={done.form} onDone={onDone} /></div>;
   const r = q.data;
   const blocked = r.blockers.length > 0;
   const checks: Check[] = blocked
-    ? r.blockers.map((b) => ({ state: "bad" as const, title: "The graph has problems", why: b, fix: { label: "Open in the Studio", to: `studio:${id}` } }))
-    : [{ state: "ok", title: "The graph", why: `Passes the Studio's checks (${r.nodes} nodes).` }];
+    ? r.blockers.map((b) => ({ state: "bad" as const, title: tx("graphProblems"), why: b, fix: { label: tx("openStudioAlt"), to: `studio:${id}` } }))
+    : [{ state: "ok", title: tx("graph"), why: tx("passesStudiosChecksNodes", { count: r.nodes }) }];
   // (MCP: the mode's requirements: what players may not have)
-  for (const w of r.requirementWarnings ?? []) checks.push({ state: "warn", title: "Requirements", why: w, fix: { label: "Open in the Studio", to: `studio:${id}` } });
+  for (const w of r.requirementWarnings ?? []) checks.push({ state: "warn", title: tx("requirements"), why: w, fix: { label: tx("openStudioAlt"), to: `studio:${id}` } });
   // what players need beyond the game: the package and its page say so (QA4-G F6)
   const nd = r.requirements?.needs;
   if (nd && (nd.componentsPlugin || nd.creatures.length || nd.features.length)) {
-    const brain = [nd.modeVer ? `bots version ${nd.modeVer}` : "", nd.creatureVer ? `creatures version ${nd.creatureVer}` : ""].filter(Boolean).join(" and ");
-    const parts = [nd.componentsPlugin ? "Loner-Strike's components" : "", nd.creatures.length ? `creatures (${nd.creatures.includes("all") ? "the wave spawner's types" : nd.creatures.join(", ")})` : "", brain ? `the bot brain, ${brain} or newer (${nd.features.map((f) => f.name).join("; ")})` : ""].filter(Boolean);
-    checks.push({ state: "ok", title: "What players need", why: `Needs ${parts.join(", ")}. The package, its README and the page say so; players with an older Loner-Strike are told to update.` });
+    const brain = nd.modeVer && nd.creatureVer ? tx("brainBoth", { bots: nd.modeVer, creatures: nd.creatureVer }) : nd.modeVer ? tx("brainBots", { version: nd.modeVer }) : nd.creatureVer ? tx("brainCreatures", { version: nd.creatureVer }) : "";
+    const parts = [nd.componentsPlugin ? tx("lonerStrikesComponents") : "", nd.creatures.length ? tx("needsCreatures", { types: nd.creatures.includes("all") ? tx("waveSpawnersTypes") : nd.creatures.join(", ") }) : "", brain ? tx("needsBrain", { brain, features: nd.features.map((f) => f.name).join("; ") }) : ""].filter(Boolean);
+    checks.push({ state: "ok", title: tx("playersNeed"), why: tx("needsPackageReadmePage", { parts: parts.join(", ") }) });
   }
   const cr = creatureCheck(r.creatures);
   if (cr) checks.push(cr);
-  if (r.remixOf) checks.push({ state: "ok", title: "Remix credit", why: `A remix of ${r.remixOf.name}${r.remixOf.author ? ` by ${r.remixOf.author}` : ""}: the package and its page credit them.` });
+  if (r.remixOf) checks.push({ state: "ok", title: tx("remixCredit"), why: tx("remixPackagePageCredit", { name: r.remixOf.name, part: r.remixOf.author ? ` by ${r.remixOf.author}` : "" }) });
   const build = () =>
-    run("Packing…", async () => {
+    run(tx("packing"), async () => {
       remember();
       const res = await publishMode(id, { title, summary, author, maps: maps.split(/[\s,]+/).filter(Boolean), screenshots: shotsToSend(), bots, member: r.member || memberFrom(memberText) });
       if (res.error) return toast(res.error, true);
@@ -587,60 +588,60 @@ function PublishMode({ id, onBack, onDone }: { id: string; onBack: () => void; o
   return (
     <div className="cm-pub">
       {head}
-      <Step n={1} title="Checks"><Checks rows={checks} /></Step>
-      <Step n={2} title="Details">
-        <Details title={title} setTitle={setTitle} author={author} setAuthor={setAuthor} summary={summary} setSummary={setSummary} about="How it plays, in a sentence or two" />
+      <Step n={1} title={tx("checks")}><Checks rows={checks} /></Step>
+      <Step n={2} title={tx("details")}>
+        <Details title={title} setTitle={setTitle} author={author} setAuthor={setAuthor} summary={summary} setSummary={setSummary} about={tx("aboutMode")} />
         {(r.creatures?.length ?? 0) > 0 && <MemberField known={r.member ?? 0} value={memberText} setValue={setMemberText} />}
       </Step>
-      <Step n={3} title="How well bots play it" note={`${BOT_RATING_INFO}${r.botsSuggested ? " The Studio suggested one from the graph." : ""}`}>
+      <Step n={3} title={tx("wellBotsPlay")} note={r.botsSuggested ? tx("botRatingSuggested", { info: BOT_RATING_INFO }) : BOT_RATING_INFO}>
         <Chips
-          choices={[{ id: "", name: "Not saying" }, ...(["great", "ok", "weak", "none"] as const).map((k) => ({ id: k, name: BOT_NOTE[k] }))]}
+          choices={[{ id: "", name: tx("notSaying") }, ...(["great", "ok", "weak", "none"] as const).map((k) => ({ id: k, name: BOT_NOTE[k] }))]}
           picked={[bots]}
           onToggle={setBots}
-          label="Bot rating"
+          label={tx("botRating")}
         />
       </Step>
-      <Step n={4} title="Maps it's made for" note="Optional: map names, separated by commas.">
-        <input className="search cm-wide-input" value={maps} onChange={(e) => setMaps(e.target.value)} placeholder="de_dust2, cs_office" aria-label="Maps it's made for" />
+      <Step n={4} title={tx("mapsMade")} note={tx("optionalMapNamesSeparated")}>
+        <input className="search cm-wide-input" value={maps} onChange={(e) => setMaps(e.target.value)} placeholder={tx("deDust2CsOffice")} aria-label={tx("mapsMade")} />
       </Step>
-      <Step n={5} title="Screenshots" note="PNG or JPEG, up to 8 MB each, up to 6. The cover card comes first; saved next to the package for GameBanana's picture upload.">
+      <Step n={5} title={tx("screenshots")} note={tx("pngJpeg8Mb")}>
         <div className="cm-shots">
           <figure>
-            {cover ? <img src={cover} alt="The cover card" /> : <span className="muted small-note"><span className="spinner" aria-hidden="true" />Drawing the cover card…</span>}
+            {cover ? <img src={cover} alt={tx("coverCard")} /> : <span className="muted small-note"><span className="spinner" aria-hidden="true" />{tx("drawingCoverCard")}</span>}
             <label className="small-note">
-              <input type="checkbox" checked={useCover} onChange={(e) => setUseCover(e.target.checked)} /> Use the cover card (drawn from the name and the line)
+              <input type="checkbox" checked={useCover} onChange={(e) => setUseCover(e.target.checked)} /> {tx("useCoverCardDrawn")}
             </label>
           </figure>
           {picked.filter((p) => !(play.data?.shots ?? []).some((x) => x.name === p.name)).map((p) => (
             <figure key={p.name}>
               <img src={p.data} alt={p.name} />
-              <button type="button" className="btn small" onClick={() => togglePick(p)} aria-label={`Remove ${p.name}`}>Remove</button>
+              <button type="button" className="btn small" onClick={() => togglePick(p)} aria-label={tx("removeAlt", { name: p.name })}>{tx("remove")}</button>
             </figure>
           ))}
           {picked.length + (useCover ? 1 : 0) < MAX_SHOTS && (
             <label className="btn cm-add">
-              Add pictures
+              {tx("addPictures")}
               <input type="file" accept="image/png,image/jpeg" multiple hidden onChange={(e) => { void addFiles(e.target.files); e.target.value = ""; }} />
             </label>
           )}
         </div>
-        <h4>From your playtests</h4>
+        <h4>{tx("playtests")}</h4>
         {play.isPending ? (
-          <p className="muted small-note"><span className="spinner" aria-hidden="true" />Looking for playtest screenshots…</p>
+          <p className="muted small-note"><span className="spinner" aria-hidden="true" />{tx("lookingPlaytestScreenshots")}</p>
         ) : (play.data?.shots ?? []).length === 0 ? (
-          <p className="muted small-note">{play.data?.error ?? play.data?.hint ?? "No playtest screenshots yet."}</p>
+          <p className="muted small-note">{play.data?.error ?? play.data?.hint ?? tx("noPlaytestScreenshotsYet")}</p>
         ) : (
           <>
-            <p className="muted small-note">{play.data?.hint} Click to pick.</p>
+            <p className="muted small-note"><Trans t={tx} k="clickToPick" vars={{ hint: play.data?.hint ?? "" }} /></p>
             <div className="cm-shots">
               {(play.data?.shots ?? []).map((sh) => {
                 const on = picked.some((p) => p.name === sh.name);
                 return (
                   <figure key={sh.name} className={on ? "cm-shot-on" : undefined}>
                     <button type="button" className="cm-shot-pick" aria-pressed={on} onClick={() => togglePick({ name: sh.name, data: sh.data })} title={`${sh.map}${on ? " (picked)" : ""}`}>
-                      <img src={sh.data} alt={`${sh.map} playtest screenshot`} />
+                      <img src={sh.data} alt={tx("playtestScreenshot", { map: sh.map })} />
                     </button>
-                    <figcaption className="small-note">{on ? "Picked · " : ""}{sh.map}</figcaption>
+                    <figcaption className="small-note">{on ? tx("picked") : ""}{sh.map}</figcaption>
                   </figure>
                 );
               })}
@@ -648,8 +649,8 @@ function PublishMode({ id, onBack, onDone }: { id: string; onBack: () => void; o
           </>
         )}
       </Step>
-      <Action note={blocked ? "Fix the graph first." : !title.trim() || !author.trim() ? "Give it a name and say who made it." : "Next: upload it to GameBanana and add it to Community."}>
-        <BusyButton className="btn primary" busy={working !== null} busyLabel={working ?? "Packing…"} label="Make the package" disabled={blocked || !title.trim() || !author.trim()} onClick={build} />
+      <Action note={blocked ? tx("fixGraphFirst") : !title.trim() || !author.trim() ? tx("giveNameSayMade") : tx("nextUploadGamebananaAdd")}>
+        <BusyButton className="btn primary" busy={working !== null} busyLabel={working ?? tx("packing")} label={tx("makePackage")} disabled={blocked || !title.trim() || !author.trim()} onClick={build} />
       </Action>
     </div>
   );
@@ -675,12 +676,12 @@ function PublishPrefab({ id, onBack, onDone }: { id: string; onBack: () => void;
     if (q.data.author) setAuthor(author || q.data.author);
   }, [q.data]); // eslint-disable-line react-hooks/exhaustive-deps
   const head = <Head title={q.data?.name ?? id.replace(/^mine:/, "")} kind="Prefab" onBack={onBack} busy={q.isFetching} onRecheck={() => q.refetch()} />;
-  if (q.isPending) return <div className="cm-pub">{head}<Loading text="Reading the prefab…" /></div>;
-  if (q.isError || q.data.error) return <div className="cm-pub">{head}<LoadError text={q.data?.error ?? errorText(q.error, "Couldn't read that prefab.")} onRetry={() => q.refetch()} /></div>;
+  if (q.isPending) return <div className="cm-pub">{head}<Loading text={tx("readingPrefab")} /></div>;
+  if (q.isError || q.data.error) return <div className="cm-pub">{head}<LoadError text={q.data?.error ?? errorText(q.error, tx("couldntReadPrefab"))} onRetry={() => q.refetch()} /></div>;
   if (done) return <div className="cm-pub">{head}<Upload pkg={done.pkg} form={done.form} onDone={onDone} /></div>;
   const r = q.data;
   const build = () =>
-    run("Packing…", async () => {
+    run(tx("packing"), async () => {
       remember();
       const res = await post<{ package: Package; form: Form }>(`/api/tools/community/publish-prefab/${encodeURIComponent(id)}`, { title, summary, author, modes: [], screenshots: [], member: r.member || memberFrom(memberText) });
       if (res.error) return toast(res.error, true);
@@ -689,32 +690,32 @@ function PublishPrefab({ id, onBack, onDone }: { id: string; onBack: () => void;
   return (
     <div className="cm-pub">
       {head}
-      <Step n={1} title="Checks">
+      <Step n={1} title={tx("checks")}>
         <Checks rows={[
-          { state: "ok", title: "The prefab", why: `${r.brushes} brushes${r.entities ? `, ${r.entities} entities` : ""}; a plain .map any GoldSrc editor can paste.` },
+          { state: "ok", title: tx("prefabAlt"), why: tx("brushesPlainMapGoldsrc", { count: r.brushes, part: r.entities ? tx("entities", { count: r.entities }) : "" }) },
           r.credits.length
-            ? { state: "ok", title: "Credits", why: `Credits ${r.credits.length} source${r.credits.length === 1 ? "" : "s"} of models and textures it uses.` }
-            : { state: "ok", title: "Credits", why: "Uses only the game's own files and yours." },
-          ...(r.blockers ?? []).map((b) => ({ state: "bad" as const, title: "Can't publish yet", why: b })),
+            ? { state: "ok", title: tx("credits"), why: tx("creditsSourceModelsTextures", { count: r.credits.length }) }
+            : { state: "ok", title: tx("credits"), why: tx("usesGamesOwnFiles") },
+          ...(r.blockers ?? []).map((b) => ({ state: "bad" as const, title: tx("cantPublishYet"), why: b })),
           ...[creatureCheck(r.creatures)].filter((c): c is Check => !!c),
-          ...(r.warnings ?? []).map((w) => ({ state: "warn" as const, title: "Creature names", why: w })),
+          ...(r.warnings ?? []).map((w) => ({ state: "warn" as const, title: tx("creatureNames"), why: w })),
         ]} />
       </Step>
-      <Step n={2} title="Details">
-        <Details title={title} setTitle={setTitle} author={author} setAuthor={setAuthor} summary={summary} setSummary={setSummary} about="What it is, in a sentence" />
+      <Step n={2} title={tx("details")}>
+        <Details title={title} setTitle={setTitle} author={author} setAuthor={setAuthor} summary={summary} setSummary={setSummary} about={tx("aboutPrefab")} />
         {(r.creatures?.length ?? 0) > 0 && <MemberField known={r.member ?? 0} value={memberText} setValue={setMemberText} />}
       </Step>
       {r.credits.length > 0 && (
-        <Step n={3} title="Credits" note="Carried in the package, so whoever uses the prefab credits these too.">
+        <Step n={3} title={tx("credits")} note={tx("carriedPackageWhoeverUses")}>
           <ul className="cm-credit-list">
             {r.credits.map((c, i) => (
-              <li key={i}><strong>{c.name || "Files"}</strong> <span className="muted small-note">{c.authors.map((a) => a.name).join(", ")} · {c.files.join(", ")}</span></li>
+              <li key={i}><strong>{c.name || tx("files")}</strong> <span className="muted small-note">{c.authors.map((a) => a.name).join(", ")} · {c.files.join(", ")}</span></li>
             ))}
           </ul>
         </Step>
       )}
-      <Action note={!title.trim() || !author.trim() ? "Give it a name and say who made it." : "Next: upload it to GameBanana's Prefabs and add it to Community."}>
-        <BusyButton className="btn primary" busy={working !== null} busyLabel={working ?? "Packing…"} label="Make the package" disabled={!title.trim() || !author.trim()} onClick={build} />
+      <Action note={!title.trim() || !author.trim() ? tx("giveNameSayMade") : tx("nextUploadGamebananasPrefabs")}>
+        <BusyButton className="btn primary" busy={working !== null} busyLabel={working ?? tx("packing")} label={tx("makePackage")} disabled={!title.trim() || !author.trim()} onClick={build} />
       </Action>
     </div>
   );
@@ -747,22 +748,22 @@ function PublishCreature({ name, onBack, onDone }: { name: string; onBack: () =>
     }
   }, [t?.name]); // eslint-disable-line react-hooks/exhaustive-deps
   const head = <Head title={t?.display || name} kind="Creature" onBack={onBack} busy={q.isFetching} onRecheck={() => q.refetch()} />;
-  if (q.isPending) return <div className="cm-pub">{head}<Loading text="Reading the creature…" /></div>;
-  if (q.isError || q.data.error) return <div className="cm-pub">{head}<LoadError text={q.data?.error ?? errorText(q.error, "Couldn't read that creature.")} onRetry={() => q.refetch()} /></div>;
+  if (q.isPending) return <div className="cm-pub">{head}<Loading text={tx("readingCreature")} /></div>;
+  if (q.isError || q.data.error) return <div className="cm-pub">{head}<LoadError text={q.data?.error ?? errorText(q.error, tx("couldntReadCreature"))} onRetry={() => q.refetch()} /></div>;
   if (done) return <div className="cm-pub">{head}<Upload pkg={done.pkg} form={done.form} onDone={onDone} /></div>;
   const r = q.data;
   const snap = () => {
     const c = view.current?.querySelector("canvas");
     try {
       const url = c?.toDataURL("image/png");
-      if (!url || url.length < 200) return toast("Couldn't take the picture. Wait for the model, then try again.", true);
+      if (!url || url.length < 200) return toast(tx("couldntTakePictureWait"), true);
       setPicture(url);
     } catch {
-      toast("Couldn't take the picture.", true);
+      toast(tx("couldntTakePicture"), true);
     }
   };
   const build = () =>
-    run("Packing…", async () => {
+    run(tx("packing"), async () => {
       remember();
       const res = await post<{ package: Package; form: Form }>(`/api/tools/community/publish-creature/${encodeURIComponent(name)}`, { title, summary, author, modes: [], screenshots: [], member: r.member || memberFrom(memberText), preview: { name: "preview.png", data: picture ?? "" } });
       if (res.error) return toast(res.error, true);
@@ -772,38 +773,38 @@ function PublishCreature({ name, onBack, onDone }: { name: string; onBack: () =>
   return (
     <div className="cm-pub" data-testid="cm-pub-creature">
       {head}
-      <Step n={1} title="Checks">
+      <Step n={1} title={tx("checks")}>
         <Checks rows={[
-          { state: "ok", title: "The creature", why: `${r.includes.join(", ") || name}. Shared under your GameBanana account, so it never clashes with players' own types.` },
-          ...r.blockers.map((b) => ({ state: "bad" as const, title: "Can't publish yet", why: b })),
-          ...(r.remixOf ? [{ state: "ok" as const, title: "Remix credit", why: `A remix of ${r.remixOf.name}${r.remixOf.author ? ` by ${r.remixOf.author}` : ""}: the package and its page credit them.` }] : []),
+          { state: "ok", title: tx("creatureAlt"), why: tx("sharedUnderGamebananaAccount", { names: r.includes.join(", ") || name }) },
+          ...r.blockers.map((b) => ({ state: "bad" as const, title: tx("cantPublishYet"), why: b })),
+          ...(r.remixOf ? [{ state: "ok" as const, title: tx("remixCredit"), why: tx("remixPackagePageCredit", { name: r.remixOf.name, part: r.remixOf.author ? ` by ${r.remixOf.author}` : "" }) }] : []),
         ]} />
       </Step>
-      <Step n={2} title="Details">
-        <Details title={title} setTitle={setTitle} author={author} setAuthor={setAuthor} summary={summary} setSummary={setSummary} about="What it does, in a sentence" />
+      <Step n={2} title={tx("details")}>
+        <Details title={title} setTitle={setTitle} author={author} setAuthor={setAuthor} summary={summary} setSummary={setSummary} about={tx("aboutThing")} />
         <MemberField known={r.member ?? 0} value={memberText} setValue={setMemberText} />
       </Step>
-      <Step n={3} title="Picture" note="Turn it to a good angle, then take the picture. It's the card's picture in Community.">
+      <Step n={3} title={tx("pictureNote")} note={tx("turnGoodAngleTake")}>
         <div className="cm-creature-shot">
           <div ref={view} className="cm-creature-view">
             {look.data?.model ? (
-              <Suspense fallback={<p className="muted"><span className="spinner" aria-hidden="true" /> Loading the 3D view…</p>}>
+              <Suspense fallback={<p className="muted"><span className="spinner" aria-hidden="true" /> {tx("loading3dView")}</p>}>
                 <CreaturePreview look={look.data} skin={t?.skin ?? 0} glow={t?.glow ?? [0, 0, 0]} fallbackGlow={t?.fallback_glow ?? [0, 0, 0]} scale={t?.scale ?? 1} />
               </Suspense>
             ) : look.isFetching ? (
-              <p className="muted"><span className="spinner" aria-hidden="true" /> Looking for the model…</p>
+              <p className="muted"><span className="spinner" aria-hidden="true" /> {tx("lookingModel")}</p>
             ) : (
-              <p className="muted">{look.data?.modelError ?? "None of its models are in your game, so there's nothing to show."}</p>
+              <p className="muted">{look.data?.modelError ?? tx("noneModelsGameTheres")}</p>
             )}
           </div>
           <div className="cm-creature-pic">
-            {picture ? <img src={picture} alt={`Picture of ${name}`} /> : <p className="muted small-note">No picture yet.</p>}
-            <button type="button" className="btn small" disabled={!look.data?.model} onClick={snap}>{picture ? "Take it again" : "Take the picture"}</button>
+            {picture ? <img src={picture} alt={tx("pictureLabel", { name })} /> : <p className="muted small-note">{tx("noPictureYet")}</p>}
+            <button type="button" className="btn small" disabled={!look.data?.model} onClick={snap}>{picture ? tx("takeAgain") : tx("takePictureAlt")}</button>
           </div>
         </div>
       </Step>
-      <Action note={blocked ? "Fix what's above first." : !title.trim() || !author.trim() ? "Give it a name and say who made it." : !(r.member || memberFrom(memberText)) ? "Add your GameBanana profile." : !picture ? "Take its picture." : "Next: upload it to GameBanana's Skins and add it to Community."}>
-        <BusyButton className="btn primary" busy={working !== null} busyLabel={working ?? "Packing…"} label="Make the package" disabled={blocked || !title.trim() || !author.trim() || !picture || !(r.member || memberFrom(memberText))} onClick={build} />
+      <Action note={blocked ? tx("fixWhatsAboveFirst") : !title.trim() || !author.trim() ? tx("giveNameSayMade") : !(r.member || memberFrom(memberText)) ? tx("addGamebananaProfile") : !picture ? tx("takePicture") : tx("nextUploadGamebananasSkins")}>
+        <BusyButton className="btn primary" busy={working !== null} busyLabel={working ?? tx("packing")} label={tx("makePackage")} disabled={blocked || !title.trim() || !author.trim() || !picture || !(r.member || memberFrom(memberText))} onClick={build} />
       </Action>
     </div>
   );
@@ -817,7 +818,7 @@ function CopyRow({ label, value, long }: { label: string; value: string; long?: 
     <div className="cm-copy">
       <span className="muted small-note">{label}</span>
       {long ? <textarea readOnly rows={6} value={value} /> : <input readOnly value={value} />}
-      <button type="button" className="btn small" onClick={async () => toast((await copyText(value)) ? "Copied." : "Couldn't copy.", false)}>Copy</button>
+      <button type="button" className="btn small" onClick={async () => toast((await copyText(value)) ? tx("copied") : tx("couldntCopy"), false)}>{tx("copy")}</button>
     </div>
   );
 }
@@ -826,14 +827,14 @@ function CopyRow({ label, value, long }: { label: string; value: string; long?: 
  *  in plain words, beside the reason itself. */
 export function fixFor(why: string): string | null {
   const w = why.toLowerCase();
-  if (/counter-strike 1\.6 section|wrong game|category/.test(w)) return "Move the page to GameBanana's Counter-Strike 1.6 section (and the right category), then press Add to Community again.";
-  if (/software used|lonerstrike|\btag\b/.test(w)) return "On GameBanana's Technical tab, under Tags, add a Custom Tag with the value LonerStrike (the title can stay empty), then press + and save. Then press Add to Community again.";
-  if (/still checking|checksum yet|try again in a few minutes|didn't answer/.test(w)) return "GameBanana hasn't finished checking the file yet. Try again in a few minutes.";
-  if (/virus check/.test(w)) return "GameBanana's file check didn't pass it. Make the package again with Publish and upload the new zip.";
-  if (/run code|plugin/.test(w)) return "Shared creations can't carry plugins or programs. Make the mode in Game Mode Studio, or leave those files out.";
-  if (/unchanged|loner-strike\.json|the app made|isn't on the page|has no file|file list|entries don't match|same file twice/.test(w)) return "Upload the zip Publish made, exactly as it is (don't unpack or re-zip it), then press Add to Community again.";
-  if (/flagged/.test(w)) return "GameBanana has flagged the page. Sort it out with GameBanana first.";
-  if (/turned this file down|pulled/.test(w)) return "Ask in the Loner-Strike Discord if you're not sure why.";
+  if (/counter-strike 1\.6 section|wrong game|category/.test(w)) return tx("movePageGamebananasCounter");
+  if (/software used|lonerstrike|\btag\b/.test(w)) return tx("gamebananasTechnicalTabUnder");
+  if (/still checking|checksum yet|try again in a few minutes|didn't answer/.test(w)) return tx("gamebananaHasntFinishedChecking");
+  if (/virus check/.test(w)) return tx("gamebananasFileCheckDidnt");
+  if (/run code|plugin/.test(w)) return tx("sharedCreationsCantCarry");
+  if (/unchanged|loner-strike\.json|the app made|isn't on the page|has no file|file list|entries don't match|same file twice/.test(w)) return tx("uploadZipPublishMade");
+  if (/flagged/.test(w)) return tx("gamebananaFlaggedPageSort");
+  if (/turned this file down|pulled/.test(w)) return tx("askLonerStrikeDiscord");
   return null;
 }
 
@@ -847,7 +848,7 @@ function Refused({ why }: { why: string }) {
   const fix = saysWhatToDo(why) ? null : fixFor(why);
   return (
     <div className="inline-error cm-refusal">
-      <p className="cm-line bad err-text" data-testid="refusal-why">Not added: {why}</p>
+      <p className="cm-line bad err-text" data-testid="refusal-why"><Trans t={tx} k="notAdded" vars={{ why }} /></p>
       {fix && <p className="small-note" data-testid="refusal-fix">{fix}</p>}
     </div>
   );
@@ -861,27 +862,27 @@ function Upload({ pkg, form, onDone }: { pkg: Package; form: Form; onDone: () =>
   };
   return (
     <>
-      <Step n={1} title="The package is ready" note={`${pkg.file} · ${sizeText(pkg.size)} · ${pkg.contents.length} files${pkg.screenshots.length ? ` · ${pkg.screenshots.length} screenshots beside it` : ""}`}>
+      <Step n={1} title={tx("packageReady")} note={tx("filesNote", { file: pkg.file, size: sizeText(pkg.size), count: pkg.contents.length, part: pkg.screenshots.length ? tx("screenshotsBeside", { count: pkg.screenshots.length }) : "" })}>
         {pkg.warnings.map((w) => <p key={w} className="cm-line warn">{w}</p>)}
-        <div className="row"><button className="btn" onClick={show}>Show it in the folder</button></div>
+        <div className="row"><button className="btn" onClick={show}>{tx("showFolderAlt")}</button></div>
       </Step>
-      <Step n={2} title="Upload it to GameBanana" note="Sign in there first. Then:">
-        <ol className="cm-checklist" aria-label="Getting it into Community">
-          <li>Upload <b>{form.file}</b> unchanged in the <b>{form.game}</b> section ({form.category}), with the screenshots.</li>
-          <li>On GameBanana's <b>Technical</b> tab, under <b>Tags</b>, add a <b>Custom Tag</b> with the value <b>{form.tag.value}</b> (the title can stay empty), then press <b>+</b> and save. Copy the value below.</li>
-          <li>Paste the <b>Authors</b> credits (copy below).</li>
-          <li>Wait for GameBanana's file check, then paste the page's link in step 3 and press <b>Add to Community</b>.</li>
+      <Step n={2} title={tx("uploadGamebanana")} note={tx("signFirst")}>
+        <ol className="cm-checklist" aria-label={tx("gettingCommunity")}>
+          <li><Trans t={tx} k="uploadStep" vars={{ file: form.file, game: form.game, category: form.category }} components={{ b: <b /> }} /></li>
+          <li><Trans t={tx} k="customTagStep" vars={{ value: form.tag.value }} components={{ b: <b /> }} /></li>
+          <li><Trans t={tx} k="pasteTheAuthorsCreditsCopy" components={{ b: <b /> }} /></li>
+          <li><Trans t={tx} k="waitForGamebananaSFile" components={{ b: <b /> }} /></li>
         </ol>
-        <div className="row"><a className="btn primary" href={form.submitUrl} target="_blank" rel="noreferrer">Open GameBanana's submit page</a></div>
+        <div className="row"><a className="btn primary" href={form.submitUrl} target="_blank" rel="noreferrer">{tx("openGamebananasSubmitPage")}</a></div>
         <div className="cm-copies">
-          <CopyRow label="Name" value={form.title} />
-          <CopyRow label="Description" value={form.text} long />
-          <CopyRow label="Custom Tag value" value={form.tag.value} />
-          {form.authors && form.authors.length > 0 && <CopyRow label="Credits for GameBanana's Authors module (one per person)" value={form.authors.join("\n")} long />}
+          <CopyRow label={tx("name")} value={form.title} />
+          <CopyRow label={tx("description")} value={form.text} long />
+          <CopyRow label={tx("customTagValue")} value={form.tag.value} />
+          {form.authors && form.authors.length > 0 && <CopyRow label={tx("creditsGamebananasAuthorsModule")} value={form.authors.join("\n")} long />}
         </div>
-        <p className="muted small-note">On GameBanana's Technical tab, under Tags, add a Custom Tag with the value <code>{form.tag.value}</code> (the title can stay empty), then press + and save. That's how Community finds it.</p>
+        <p className="muted small-note">{tx("gamebananasTechnicalTabUnderAlt")} <code>{form.tag.value}</code> {tx("titleCanStayEmpty")}</p>
       </Step>
-      <Step n={3} title="Add to Community" note="Paste the page's link once GameBanana has checked the file.">
+      <Step n={3} title={tx("addCommunity")} note={tx("pastePagesLinkOnce")}>
         <RegisterForm file={pkg.file} onDone={onDone} />
       </Step>
     </>
@@ -903,7 +904,7 @@ function RegisterForm({ file, onDone }: { file: string; onDone: () => void }) {
   const [checkErr, setCheckErr] = useState<string | null>(null);
 
   const send = () =>
-    run("Checking the page…", async () => {
+    run(tx("busy.checkingThePage"), async () => {
       const r = await register(url.trim(), file);
       setStudio(!!r.studio);
       setCheckErr(null);
@@ -919,14 +920,14 @@ function RegisterForm({ file, onDone }: { file: string; onDone: () => void }) {
   return (
     <>
         <form className="cm-register" onSubmit={(e) => { e.preventDefault(); send(); }}>
-          <input value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://gamebanana.com/mods/…" aria-label="GameBanana link" aria-describedby="cm-needs" />
-          <p className="muted small-note" id="cm-needs">Needs: Counter-Strike 1.6 section, a Custom Tag with the value LonerStrike (Technical tab, Tags), and GameBanana's file check done.</p>
+          <input value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://gamebanana.com/mods/…" aria-label={tx("gamebananaLink")} aria-describedby="cm-needs" />
+          <p className="muted small-note" id="cm-needs">{tx("needsCounterStrikeSection")}</p>
           <label className="check-row cm-agree">
             <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} required />
-            <span>I have the right to share this, and I accept the <a href="https://lonerstrike.com/terms" target="_blank" rel="noreferrer">Terms</a>.</span>
+            <span><Trans t={tx} k="iHaveTheRightTo" components={{ a: <a href="https://lonerstrike.com/terms" target="_blank" rel="noreferrer" /> }} /></span>
           </label>
           <div className="row">
-            <BusyButton type="submit" className="btn primary" busy={working !== null} busyLabel={working ?? "Checking…"} label="Add to Community" disabled={!url.trim() || !agree} />
+            <BusyButton type="submit" className="btn primary" busy={working !== null} busyLabel={working ?? tx("checking")} label={tx("addCommunity")} disabled={!url.trim() || !agree} />
           </div>
         </form>
         {checkErr && (
@@ -936,25 +937,25 @@ function RegisterForm({ file, onDone }: { file: string; onDone: () => void }) {
         )}
         {studio && (
           <div className="cm-result" role="status">
-            <p className="cm-line warn" data-testid="register-result">Plugin modes can't be shared yet. A mode made in Game Mode Studio can: the app builds its code on each player's computer.</p>
-            <button className="btn primary" onClick={() => useNav.getState().go("tools", "studio")}>Open in Game Mode Studio</button>
+            <p className="cm-line warn" data-testid="register-result">{tx("pluginModesCantShared")}</p>
+            <button className="btn primary" onClick={() => useNav.getState().go("tools", "studio")}>{tx("openGameModeStudioAlt")}</button>
           </div>
         )}
         {result && (
           <div className="cm-result" role="status">
             {result.state === "listed" || result.state === "sent" ? (
-              <p className="cm-line ok" data-testid="register-result">Listed. It shows in Community within a few minutes.</p>
+              <p className="cm-line ok" data-testid="register-result">{tx("listedShowsCommunityWithin")}</p>
             ) : result.state === "pending" ? (
-              <p className="cm-line ok" data-testid="register-result">Sent. A Loner-Strike moderator looks at it first; it shows under Yours once it's listed.</p>
+              <p className="cm-line ok" data-testid="register-result">{tx("sentLonerStrikeModerator")}</p>
             ) : result.state === "refused" ? (
-              <Refused why={result.error || "the Loner-Strike list gave no reason."} />
+              <Refused why={result.error ? serverText(result) : tx("listGaveNoReason")} />
             ) : (
               <>
-                <p className="cm-line warn" data-testid="register-result">The page checks out, but the Loner-Strike list didn't answer. It's kept here and sent automatically later; you can also post this in the Loner-Strike Discord:</p>
-                <CopyRow label="Entry" value={result.copy} long />
+                <p className="cm-line warn" data-testid="register-result">{tx("pageChecksButLoner")}</p>
+                <CopyRow label={tx("entry")} value={result.copy} long />
               </>
             )}
-            <button className="btn" onClick={onDone}>See what you've published</button>
+            <button className="btn" onClick={onDone}>{tx("seeYouvePublished")}</button>
           </div>
         )}
     </>

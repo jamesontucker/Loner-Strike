@@ -6,6 +6,8 @@ import { clock } from "../../../api";
 import { useTools } from "../../../stores/tools";
 import { stateAt, type Replay } from "../overlays";
 import { TEAM_COLOUR } from "../viewer/ReplayLayer";
+import { tr, type Vars } from "../../../i18n";
+const tx = (k: string, v?: Vars) => tr(k, v, "panels");
 
 const SPEEDS = [1, 2, 4, 8, 16];
 
@@ -66,16 +68,16 @@ export function Timeline({ replay }: { replay: Replay }) {
   const players = [...replay.players].sort((a, b) => a.team - b.team || a.name.localeCompare(b.name));
 
   return (
-    <section className="tools-panel" aria-label="Replay">
-      <h3>Replay</h3>
+    <section className="tools-panel" aria-label={tx("replay")}>
+      <h3>{tx("replay")}</h3>
       <div className="row">
         <button className="btn small primary" onClick={() => {
           if (time >= replay.end) setTime(replay.start);
           setPlaying(!playing);
-        }}>{playing ? "Pause" : "Play"}</button>
+        }}>{playing ? tx("pause") : tx("play")}</button>
         <span className="mono small">{clock(Math.floor(Math.max(0, time - replay.start)))} / {clock(Math.floor(span))}</span>
         <label className="sort push">
-          <span>Speed</span>
+          <span>{tx("speed")}</span>
           <select value={speed} onChange={(e) => setSpeed(Number(e.target.value))}>
             {SPEEDS.map((s) => <option key={s} value={s}>{s}×</option>)}
           </select>
@@ -86,10 +88,10 @@ export function Timeline({ replay }: { replay: Replay }) {
           {replay.rounds.map((r, i) => <i key={`r${i}`} className="round" style={{ left: pct(r.start) }} />)}
           {replay.kills.map((k, i) => <i key={`k${i}`} className={k.fall || k.cause === "world" || k.cause === "trigger_hurt" ? "fall" : "kill"} style={{ left: pct(k.t) }} />)}
         </div>
-        <input type="range" aria-label="Time" min={replay.start} max={replay.end} step={0.1} value={Math.min(replay.end, Math.max(replay.start, time))} onChange={(e) => setTime(Number(e.target.value))} />
+        <input type="range" aria-label={tx("time")} min={replay.start} max={replay.end} step={0.1} value={Math.min(replay.end, Math.max(replay.start, time))} onChange={(e) => setTime(Number(e.target.value))} />
       </div>
-      <p className="small-note muted">Red marks are kills, pink ones are falls. Space plays and pauses.</p>
-      <h4>Players</h4>
+      <p className="small-note muted">{tx("redMarksKillsPink")}</p>
+      <h4>{tx("players")}</h4>
       <ul className="tools-links tools-players">
         {players.map((p) => {
           const alive = !!stateAt(replay, p, time);
@@ -98,19 +100,19 @@ export function Timeline({ replay }: { replay: Replay }) {
             <li key={p.id} className={alive ? "" : "muted"}>
               <button type="button" className="link inline" style={{ color: TEAM_COLOUR[p.team] }} aria-pressed={picked} onClick={() => select({ kind: "bot", id: p.id })}>{p.name}</button>
               {alive && (
-                <button type="button" className={`chip tools-follow${follow === p.id ? " on" : ""}`} aria-pressed={follow === p.id} title="Keep the camera on this player (Orbit view)" onClick={() => {
+                <button type="button" className={`chip tools-follow${follow === p.id ? " on" : ""}`} aria-pressed={follow === p.id} title={tx("keepCameraPlayerOrbit")} onClick={() => {
                   setFollow(follow === p.id ? null : p.id);
                   if (follow !== p.id && useTools.getState().camera !== "orbit") useTools.getState().setCamera("orbit");
-                }}>{follow === p.id ? "Following" : "Follow"}</button>
+                }}>{follow === p.id ? tx("following") : tx("follow")}</button>
               )}
-              {!alive && <span className="small"> dead</span>}
+              {!alive && <span className="small"> {tx("deadTag")}</span>}
             </li>
           );
         })}
       </ul>
       {recent.length > 0 && (
         <>
-          <h4>Just now</h4>
+          <h4>{tx("now")}</h4>
           <ul className="tools-links">
             {recent.map((k, i) => (
               <li key={i}>
@@ -119,7 +121,7 @@ export function Timeline({ replay }: { replay: Replay }) {
                   setTime(Math.max(replay.start, (k.fall?.fromT ?? k.t) - 2));
                   useTools.getState().look(k.at, 200);
                 }}>
-                  {k.fall ? `${name.get(k.victim) ?? "?"} fell (${Math.round(k.fall.drop)} units)` : k.cause === "world" || k.cause === "trigger_hurt" ? `${name.get(k.victim) ?? "?"} died to the map` : `${name.get(k.killer) ?? "?"} killed ${name.get(k.victim) ?? "?"}`}
+                  {k.fall ? tx("fellUnits", { victim: name.get(k.victim) ?? "?", drop: Math.round(k.fall.drop) }) : k.cause === "world" || k.cause === "trigger_hurt" ? tx("diedMap", { victim: name.get(k.victim) ?? "?" }) : tx("killed", { killer: name.get(k.killer) ?? "?", victim: name.get(k.victim) ?? "?" })}
                 </button>
               </li>
             ))}
@@ -137,7 +139,7 @@ function FallList({ replay, names }: { replay: Replay; names: Map<number, string
   if (!falls.length) return null;
   return (
     <details className="tools-groups">
-      <summary>Falls and map deaths <span className="muted">{falls.length}</span></summary>
+      <summary>{tx("fallsMapDeaths")} <span className="muted">{falls.length}</span></summary>
       <ul className="tools-links">
         {falls.map((k, i) => (
           <li key={i}>
@@ -146,7 +148,7 @@ function FallList({ replay, names }: { replay: Replay; names: Map<number, string
               s.setPlaying(false);
               s.setTime(Math.max(replay.start, (k.fall?.fromT ?? k.t) - 2));
               s.look(k.fall?.from ?? k.at, 300);
-            }}>{clock(Math.floor(Math.max(0, k.t - replay.start)))} {names.get(k.victim) ?? "?"}{k.fall ? ` · dropped ${Math.round(k.fall.drop)}` : ` · ${k.cause}`}</button>
+            }}>{clock(Math.floor(Math.max(0, k.t - replay.start)))} {names.get(k.victim) ?? "?"}{k.fall ? tx("dropped", { drop: Math.round(k.fall.drop) }) : ` · ${k.cause}`}</button>
           </li>
         ))}
       </ul>

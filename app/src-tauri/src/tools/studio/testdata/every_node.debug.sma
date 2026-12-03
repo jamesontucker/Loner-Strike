@@ -6207,7 +6207,7 @@ lsg_n49(ctx[])
 	}
 }
 
-// Zone Stage (zs)
+// Zone Stage Started (zs)
 lsg_n50(ctx[])
 {
 	if (lsd_want(50))
@@ -7151,7 +7151,7 @@ lsg_n95(ctx[])
 	}
 }
 
-// Set Gravity (cmd_grav)
+// Set Player Gravity (cmd_grav)
 lsg_n96(ctx[])
 {
 	new lsi0 = ctx[0]
@@ -9754,7 +9754,7 @@ lsg_n219(ctx[])
 	}
 }
 
-// Is Valid? (e_iv)
+// If Valid (e_iv)
 lsg_n220(ctx[])
 {
 	new lsi0 = ctx[0]

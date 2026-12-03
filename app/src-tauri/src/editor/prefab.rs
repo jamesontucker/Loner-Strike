@@ -186,7 +186,7 @@ fn shift_entity(e: &mut Entity, d: Vec3) {
 pub fn centre(frag: &mut MapDocument) -> Result<(), String> {
     let b = bounds(frag);
     if b.is_empty() {
-        return Err("That prefab is empty.".into());
+        return Err(crate::i18n::Msg::new("editor.history.thatPrefabIsEmpty", "That prefab is empty.").en().into());
     }
     let c = b.center();
     let d = v3(-c.x.round(), -c.y.round(), -b.min.z.round());
@@ -264,14 +264,14 @@ pub fn to_files(frag: &MapDocument, meta: &PrefabMeta) -> Result<(String, String
 /// Reads a prefab's .map (and its JSON, when there is one; a plain .map gets one made up).
 pub fn from_files(map: &str, json: Option<&str>, fallback_name: &str) -> Result<(MapDocument, PrefabMeta), String> {
     if map.len() > MAX_PREFAB_MAP {
-        return Err("That prefab is too big (over 8 MB).".into());
+        return Err(crate::i18n::Msg::new("editor.prefab.thatPrefabIsTooBig", "That prefab is too big (over 8 MB).").en().into());
     }
-    let mut frag = mapfile::read_map(map).map_err(|e| format!("That prefab's .map couldn't be read: {e}"))?;
+    let mut frag = mapfile::read_map(map).map_err(|e| crate::i18n::Msg::new("editor.prefab.prefabsMapCouldntRead", "That prefab's .map couldn't be read: {{reason}}").arg("reason", &e).en())?;
     if frag.brushes.is_empty() && frag.entities.is_empty() {
-        return Err("That prefab is empty.".into());
+        return Err(crate::i18n::Msg::new("editor.history.thatPrefabIsEmpty", "That prefab is empty.").en().into());
     }
     if frag.brushes.len() > 50_000 || frag.entities.len() > 10_000 {
-        return Err("That prefab is too big.".into());
+        return Err(crate::i18n::Msg::new("editor.prefab.prefabTooBig", "That prefab is too big.").en().into());
     }
     // groups don't come along: placing makes one group of the lot
     frag.groups.clear();
@@ -283,7 +283,7 @@ pub fn from_files(map: &str, json: Option<&str>, fallback_name: &str) -> Result<
     }
     let meta = match json {
         Some(j) => {
-            let m: PrefabMeta = serde_json::from_str(j).map_err(|e| format!("That prefab's details couldn't be read: {e}"))?;
+            let m: PrefabMeta = serde_json::from_str(j).map_err(|e| crate::i18n::Msg::new("editor.prefab.prefabsDetailsCouldntRead", "That prefab's details couldn't be read: {{reason}}").arg("reason", &e).en())?;
             if m.format > PREFAB_FORMAT {
                 return Err(crate::compat::newer("prefab", Some(&m.saved_by)));
             }
@@ -658,12 +658,12 @@ fn line(img: &mut image::RgbaImage, a: (f64, f64), b: (f64, f64), c: [u8; 4]) {
 /// Checks a thumbnail the page sent: a real PNG, not huge.
 pub fn check_png(bytes: &[u8]) -> Result<(), String> {
     if bytes.len() > 1024 * 1024 || !bytes.starts_with(&[0x89, b'P', b'N', b'G']) {
-        return Err("The thumbnail isn't a PNG picture under 1 MB.".into());
+        return Err(crate::i18n::Msg::new("editor.prefab.theThumbnailIsntAPng", "The thumbnail isn't a PNG picture under 1 MB.").en().into());
     }
     // [Caps] the size from the header is checked before any pixels are decoded
     let img = crate::caps::decode_picture(bytes, Some(image::ImageFormat::Png), 1024).map_err(|e| if e.contains("too big") { e.replacen("That picture", "The thumbnail", 1) } else { "The thumbnail couldn't be read.".to_string() })?;
     if img.width() > 1024 || img.height() > 1024 {
-        return Err("The thumbnail is too big.".into());
+        return Err(crate::i18n::Msg::new("editor.prefab.theThumbnailIsTooBig", "The thumbnail is too big.").en().into());
     }
     Ok(())
 }

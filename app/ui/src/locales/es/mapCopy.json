@@ -1,0 +1,76 @@
+{
+  "post": {
+    "couldntReachTheApp": "No se pudo conectar con la app."
+  },
+  "useCopy": {
+    "lostTrackOfTheCopy": "Se perdió el rastro de la copia. Revisa los mapas del servidor para ver qué llegó.",
+    "copied": "Copiado.",
+    "couldntCopyThoseMaps": "No se pudieron copiar esos mapas.",
+    "stopping": "Deteniendo…"
+  },
+  "copyProgress": {
+    "copyingMaps": "Copiando mapas…",
+    "stop": "Detener",
+    "mapsAlreadyCopiedStayOn": "Los mapas ya copiados se quedan en el servidor."
+  },
+  "copyToServers": {
+    "copyToAServer": "Copiar {{map}} a un servidor",
+    "theMapGoesWithWhat": "El mapa va con lo que necesita (texturas, cielo, modelos, sonidos, el archivo de los bots). Los archivos que un servidor ya tiene quedan como están.",
+    "lookingAtYourServers": "Revisando tus servidores…",
+    "youHaveNoServersThat": "Todavía no tienes servidores instalados.",
+    "servers": "Servidores",
+    "hasIt": "Lo tiene",
+    "notInYourGame": "No está en tu juego",
+    "conditionZero": "Condition Zero",
+    "cs16": "CS 1.6",
+    "isAConditionZeroMap": "{{map}} es un mapa de Condition Zero. Normalmente funciona en CS 1.6, pero comprueba que cargue.",
+    "copy": "Copiar",
+    "close": "Cerrar",
+    "copyToServers_one": "Copiar a {{count}} servidor",
+    "copyToServers_other": "Copiar a {{count}} servidores",
+    "copyToServers_many": "Copiar a {{count}} servidores"
+  },
+  "copyFromGame": {
+    "copyingMapsTo": "Copiando mapas a {{name}}…",
+    "copyMapsFromYourGame": "Copiar mapas de tu juego",
+    "mapsInYourGameThat": "Mapas de tu juego que {{name}} todavía no tiene. Cada uno va con lo que necesita; los archivos que el servidor ya tiene quedan como están.",
+    "lookingAtYourMaps": "Revisando tus mapas…",
+    "hasEveryMapYourGame": "{{name}} tiene todos los mapas de tu juego.",
+    "searchYourMaps": "Buscar en tus mapas",
+    "searchMaps": "Buscar mapas",
+    "mapType": "Tipo de mapa",
+    "selectAll": "Seleccionar todos",
+    "clear": "Borrar selección",
+    "noMapsPickedYet": "Todavía no elegiste mapas",
+    "yourMaps": "Tus mapas",
+    "conditionZero": "Condition Zero · ",
+    "noMapsMatch": "Ningún mapa coincide.",
+    "conditionZeroMapsUsuallyWork": "Los mapas de Condition Zero normalmente funcionan en CS 1.6, pero comprueba que carguen.",
+    "copy": "Copiar",
+    "copying": "Copiando…",
+    "close": "Cerrar",
+    "pickedSize_one": "{{count}} mapa, {{size}}",
+    "pickedSize_other": "{{count}} mapas, {{size}}",
+    "pickedSize_many": "{{count}} mapas, {{size}}",
+    "copyMaps_one": "Copiar {{count}} mapa",
+    "copyMaps_other": "Copiar {{count}} mapas",
+    "copyMaps_many": "Copiar {{count}} mapas"
+  },
+  "copyNote": {
+    "playersDownloadEachMapThe": "Los jugadores descargan cada mapa la primera vez que se juega. Las colecciones grandes se descargan lento salvo que el servidor tenga Descargas rápidas (Rotación y extras, Descargas rápidas)."
+  },
+  "cats": {
+    "recentlyPlayed": "Jugados hace poco",
+    "bombDefusal": "Bomba",
+    "hostageRescue": "Rehenes",
+    "arenaFun": "Arena y diversión",
+    "all": "Todos",
+    "favorites": "Favoritos",
+    "objectives": "Objetivos",
+    "surf": "Surf",
+    "other": "Otros"
+  },
+  "busy": {
+    "copyingMap": "Copiando {{map}}…"
+  }
+}

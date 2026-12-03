@@ -79,12 +79,12 @@ fn copy_remote(r: &crate::remote::RemoteInfo, id: &str, name: &str, src: &Path, 
     if have == want || have == "none" {
         return Ok(false);
     }
-    let data = std::fs::read(src).map_err(|e| format!("Couldn't read {name}.mdl ({e})."))?;
+    let data = std::fs::read(src).map_err(|e| crate::i18n::Msg::new("hlmodels.couldntReadMdl", "Couldn't read {{name}}.mdl ({{reason}}).").arg("name", &name).arg("reason", &e).en())?;
     let new = format!("{rel}.new");
     write_file(r, &new, &data)?;
     let (code, out) = exec_quick(r, &format!("cd \"$HOME\" && mv -f {} {q}", shell_quote(&new)))?;
     if code != 0 {
-        return Err(format!("Couldn't put {name}.mdl in place ({}).", out.trim()));
+        return Err(crate::i18n::Msg::new("hlmodels.couldntPutMdlInPlace", "Couldn't put {{name}}.mdl in place ({{details}}).").arg("name", &name).arg("details", &out.trim()).en());
     }
     Ok(true)
 }

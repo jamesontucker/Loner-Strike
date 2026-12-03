@@ -153,11 +153,11 @@ pub fn parse(text: &str) -> Result<(Vec<Hint>, Vec<String>), String> {
     let head = lines.next().unwrap_or("");
     let mut hw = head.split_whitespace();
     if hw.next() != Some("lsh") {
-        return Err("That isn't a Loner-Strike hints file.".into());
+        return Err(crate::i18n::Msg::new("tools.hints.thatIsntALonerStrike", "That isn't a Loner-Strike hints file.").en().into());
     }
     let ver: u32 = hw.next().and_then(|v| v.parse().ok()).unwrap_or(0);
     if ver == 0 {
-        return Err("That hints file has no version.".into());
+        return Err(crate::i18n::Msg::new("tools.hints.thatHintsFileHasNo", "That hints file has no version.").en().into());
     }
     let mut hints = vec![];
     let mut skipped = vec![];
@@ -262,21 +262,21 @@ fn answer(p: &std::path::Path, hints: Vec<Hint>, skipped: Vec<String>, exists: b
 /// Writes the hints (none: the file goes, so the map plays as it did without one).
 pub fn save_to(p: &std::path::Path, hints: &[Hint]) -> Result<bool, String> {
     if hints.len() > MAX_HINTS {
-        return Err(format!("A map can have up to {MAX_HINTS} hints."));
+        return Err(crate::i18n::Msg::new("tools.hints.mapHints", "A map can have up to {{max}} hints.").arg("max", &MAX_HINTS).en());
     }
     if let Some(why) = hints.iter().find_map(problem) {
         return Err(why);
     }
     if hints.is_empty() {
         if p.is_file() {
-            std::fs::remove_file(p).map_err(|e| format!("Couldn't remove the hints file ({e})."))?;
+            std::fs::remove_file(p).map_err(|e| crate::i18n::Msg::new("tools.hints.couldntRemoveTheHintsFile", "Couldn't remove the hints file ({{reason}}).").arg("reason", &e).en())?;
         }
         return Ok(false);
     }
     if let Some(dir) = p.parent() {
-        std::fs::create_dir_all(dir).map_err(|e| format!("Couldn't make the maps folder ({e})."))?;
+        std::fs::create_dir_all(dir).map_err(|e| crate::i18n::Msg::new("tools.hints.couldntMakeTheMapsFolder", "Couldn't make the maps folder ({{reason}}).").arg("reason", &e).en())?;
     }
-    crate::sys::write_atomic(p, write(hints).as_bytes()).map_err(|e| format!("Couldn't save the hints ({e})."))?;
+    crate::sys::write_atomic(p, write(hints).as_bytes()).map_err(|e| crate::i18n::Msg::new("tools.hints.couldntSaveTheHints", "Couldn't save the hints ({{reason}}).").arg("reason", &e).en())?;
     Ok(true)
 }
 
@@ -327,7 +327,7 @@ async fn api_save(State(st): State<Shared>, Path(name): Path<String>, h: HeaderM
                 let n = b.hints.len();
                 let mut v = answer(&p, b.hints, vec![], wrote);
                 v["saved"] = json!(true);
-                v["message"] = json!(if wrote { format!("Saved {n} hint{} for {name}.", if n == 1 { "" } else { "s" }) } else { format!("No hints left: {name} plays as it does without them.") });
+                v["message"] = json!(if wrote { crate::i18n::Msg::plural("tools.hints.savedHints", "Saved {{count}} hint for {{name}}.", "Saved {{count}} hints for {{name}}.").count(n).arg("name", &name).en() } else { format!("No hints left: {name} plays as it does without them.") });
                 Ok(v)
             })
             .await

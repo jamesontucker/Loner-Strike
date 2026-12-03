@@ -63,6 +63,7 @@
 */
 
 #include <amxmodx>
+#include <ls_lang>
 #include <amxmisc>
 #include <cstrike>
 #include <fakemeta>
@@ -117,7 +118,7 @@ new g_pEmpty, g_pEmptyMap, g_pEmptyMode
 new bool:g_Geo
 
 // the vote going on (g_VoteMenu -1: none)
-new g_VoteMenu = -1, bool:g_VoteBan, g_VoteUid, g_VoteName[32], g_VoteAuth[40], g_VoteIp[24]
+new g_VoteMenu = -1, g_VoteMenuOf[33] = { -1, ... }, bool:g_VoteBan, g_VoteUid, g_VoteName[32], g_VoteAuth[40], g_VoteIp[24]
 new g_VoteYes, g_VoteNo, g_VoteVoters, bool:g_CanVote[33], g_Voted[33], Float:g_VoteEnded
 // /link (community roles): when each player last asked, and until when to look for answers
 #define TASK_LINK 7300
@@ -128,6 +129,7 @@ new Float:g_LinkPollUntil
 
 public plugin_init()
 {
+	ls_register_dictionaries()
 	register_plugin(PLUGIN, VERSION, AUTHOR)
 	g_pRotRandom   = register_cvar("gm_rotation_random", "0")
 	register_cvar("gm_rtv_cycle", "0")                      // read by gm_pubserver
@@ -624,7 +626,7 @@ show_ad()
 // (gm_credit 0 turns it off; the app's Chat messages page has the switch)
 show_credit()
 {
-	client_print_color(0, print_team_default, "^4[Loner-Strike]^1 This server runs on Loner-Strike, free for CS 1.6 and Condition Zero at ^4lonerstrike.com")
+	ls_tell(0, print_team_default, "EX_LS_TAG", "EX_LONER_STRIKE_THIS_SERVER")
 }
 
 // ---------------------------------------------------------------------------
@@ -671,13 +673,13 @@ public cmd_link(id)
 	get_user_authid(id, auth, charsmax(auth))
 	if (!equal(auth, "STEAM_", 6) || containi(auth, "ID_") != -1)
 	{
-		client_print_color(id, print_team_default, "^4[Loner-Strike]^1 Linking needs a Steam account the server can see (yours shows as %s).", auth)
+		ls_tell(id, print_team_default, "EX_LS_TAG", "EX_LONER_STRIKE_LINKING_NEEDS", auth)
 		return PLUGIN_HANDLED
 	}
 	new Float:now = get_gametime()
 	if (g_LinkAsked[id] > 0.0 && now - g_LinkAsked[id] < LINK_COOLDOWN)
 	{
-		client_print_color(id, print_team_default, "^4[Loner-Strike]^1 Wait a few seconds before asking again.")
+		ls_tell(id, print_team_default, "EX_LS_TAG", "EX_LONER_STRIKE_WAIT_A")
 		return PLUGIN_HANDLED
 	}
 	g_LinkAsked[id] = now
@@ -688,7 +690,7 @@ public cmd_link(id)
 		mkdir(dir)
 	if (!dir_exists(dir))
 	{
-		client_print_color(id, print_team_default, "^4[Loner-Strike]^1 This server can't make link codes right now. Type /link on an official Loner-Strike server.")
+		ls_tell(id, print_team_default, "EX_LS_TAG", "EX_LONER_STRIKE_THIS_SERVER_2")
 		return PLUGIN_HANDLED
 	}
 	// the name goes last (it may hold spaces); nothing in it can start a new line
@@ -702,7 +704,7 @@ public cmd_link(id)
 	if (file_exists(req) && file_size(req) > 65536)
 		delete_file(req)
 	write_file(req, line)
-	client_print_color(id, print_team_default, "^4[Loner-Strike]^1 Getting your link code... It will also be in your console: press ~.")
+	ls_tell(id, print_team_default, "EX_LS_TAG", "EX_LONER_STRIKE_GETTING_YOUR")
 	remove_task(TASK_LINK + id)
 	set_task(15.0, "task_link_none", TASK_LINK + id)
 	// answers come in a file: look every second for a while
@@ -747,7 +749,7 @@ public task_link_none(taskid)
 {
 	new id = taskid - TASK_LINK
 	if (is_user_connected(id))
-		client_print_color(id, print_team_default, "^4[Loner-Strike]^1 This server can't make link codes right now. Type /link on an official Loner-Strike server.")
+		ls_tell(id, print_team_default, "EX_LS_TAG", "EX_LONER_STRIKE_THIS_SERVER_2")
 }
 
 // Every 10 s: the SteamIDs of the people here, for the supporters check (lslink/players.txt),
@@ -906,10 +908,10 @@ link_show(id, const code[])
 		if (!isalnum(code[i]) && code[i] != '-')
 			return
 	remove_task(TASK_LINK + id)
-	client_print_color(id, print_team_default, "^4[Loner-Strike]^1 Your link code is ^4%s^1. In the Loner-Strike Discord type ^4/link %s^1 (10 minutes). It's also in your console: press ~.", code, code)
-	client_print(id, print_console, "^n[Loner-Strike] Your link code is %s^n[Loner-Strike] In the Loner-Strike Discord type:  /link %s^n[Loner-Strike] (It works for 10 minutes.)^n", code, code)
+	ls_tell(id, print_team_default, "EX_LS_TAG", "EX_LONER_STRIKE_YOUR_LINK", code, code)
+	client_print(id, print_console, "%L", id, "EX_LINK_CONSOLE", code, code)
 	set_hudmessage(80, 255, 80, -1.0, 0.3, 0, 0.0, 12.0, 0.2, 0.5, -1)
-	show_hudmessage(id, "Link code: %s^nIn the Loner-Strike Discord: /link %s", code, code)
+	show_hudmessage(id, "%L", id, "EX_LINK_CODE_IN_THE", code, code)
 }
 
 public srv_link_fail()
@@ -927,15 +929,15 @@ link_fail(id, const why[])
 {
 	remove_task(TASK_LINK + id)
 	if (equal(why, "away"))
-		client_print_color(id, print_team_default, "^4[Loner-Strike]^1 The list service didn't see you on this server yet. Stay a moment and try /link again.")
+		ls_tell(id, print_team_default, "EX_LS_TAG", "EX_LONER_STRIKE_THE_LIST")
 	else if (equal(why, "limit"))
-		client_print_color(id, print_team_default, "^4[Loner-Strike]^1 Too many link codes for now. Use your newest code, or try again later.")
+		ls_tell(id, print_team_default, "EX_LS_TAG", "EX_LONER_STRIKE_TOO_MANY")
 	else if (equal(why, "unclaimed"))
-		client_print_color(id, print_team_default, "^4[Loner-Strike]^1 This server can't make link codes. Type /link on an official Loner-Strike server.")
+		ls_tell(id, print_team_default, "EX_LS_TAG", "EX_LONER_STRIKE_THIS_SERVER_3")
 	else if (equal(why, "steamid"))
-		client_print_color(id, print_team_default, "^4[Loner-Strike]^1 Your SteamID can't be linked (bots, LAN and pending ids can't).")
+		ls_tell(id, print_team_default, "EX_LS_TAG", "EX_LONER_STRIKE_YOUR_STEAMID")
 	else
-		client_print_color(id, print_team_default, "^4[Loner-Strike]^1 Couldn't get a link code right now. Try again in a minute.")
+		ls_tell(id, print_team_default, "EX_LS_TAG", "EX_LONER_STRIKE_COULDN_T")
 }
 
 public client_infochanged(id)
@@ -1001,9 +1003,9 @@ to_spec(id, kick_after)
 	g_Warned[id] = false
 	new name[32]
 	get_user_name(id, name, charsmax(name))
-	client_print_color(0, print_team_grey, "%s ^3%s^1 was moved to spectator for being away.", TAG, name)
+	client_print_color(0, print_team_grey, "^4[%L]^1 %L", LANG_PLAYER, "EX_TAG", LANG_PLAYER, "EX_WAS_MOVED_TO_SPECTATOR", name)
 	if (kick_after > 0)
-		client_print_color(id, print_team_default, "%s Pick a team within %d seconds to stay on the server.", TAG, kick_after)
+		client_print_color(id, print_team_default, "^4[%L]^1 %L", id, "EX_TAG", id, "EX_PICK_A_TEAM_WITHIN", kick_after)
 }
 
 public task_afk()
@@ -1048,7 +1050,7 @@ public task_afk()
 			else if (!g_Warned[id] && g_Idle[id] + 15 >= spec)
 			{
 				g_Warned[id] = true
-				client_print_color(id, print_team_red, "%s ^3Are you there?^1 Move, or you'll be moved to spectator in %d seconds.", TAG, spec - g_Idle[id])
+				client_print_color(id, print_team_red, "^4[%L]^1 %L", id, "EX_TAG", id, "EX_ARE_YOU_THERE_MOVE", spec - g_Idle[id])
 			}
 		}
 		else if (kick_after > 0 && (g_Moved[id] || team == CS_TEAM_UNASSIGNED))
@@ -1056,11 +1058,11 @@ public task_afk()
 			g_Away[id] += AFK_STEP
 			new limit = g_Moved[id] ? kick_after : spec + kick_after
 			if (g_Away[id] >= limit)
-				kick(id, "You were away too long (AFK). Come back any time!")
+				kick(id, fmt("%L", id, "EX_KICK_AFK"))
 			else if (!g_Warned[id] && g_Away[id] + 20 >= limit)
 			{
 				g_Warned[id] = true
-				client_print_color(id, print_team_red, "%s ^3Pick a team^1 or you'll be kicked for being away in %d seconds.", TAG, limit - g_Away[id])
+				client_print_color(id, print_team_red, "^4[%L]^1 %L", id, "EX_TAG", id, "EX_PICK_A_TEAM_OR", limit - g_Away[id])
 			}
 		}
 		else
@@ -1106,11 +1108,11 @@ public task_ping()
 		if (++g_Strikes[id] >= checks)
 		{
 			new reason[96]
-			formatex(reason, charsmax(reason), "Your ping was too high (%d ms, the limit here is %d ms)", avg, limit)
+			formatex(reason, charsmax(reason), "%L", id, "EX_KICK_PING", avg, limit)
 			kick(id, reason)
 		}
 		else
-			client_print_color(id, print_team_red, "%s Your ping is high: ^3%d ms^1 (the limit is %d). Warning %d of %d before a kick.", TAG, avg, limit, g_Strikes[id], checks - 1)
+			client_print_color(id, print_team_red, "^4[%L]^1 %L", id, "EX_TAG", id, "EX_YOUR_PING_IS_HIGH", avg, limit, g_Strikes[id], checks - 1)
 	}
 }
 
@@ -1206,9 +1208,9 @@ joined(id)
 			country[0] = 0
 	}
 	if (country[0])
-		client_print_color(0, print_team_grey, "%s ^3%s^1 (%s) joined.", TAG, name, country)
+		client_print_color(0, print_team_grey, "^4[%L]^1 %L", LANG_PLAYER, "EX_TAG", LANG_PLAYER, "EX_JOINED", name, country)
 	else
-		client_print_color(0, print_team_grey, "%s ^3%s^1 joined.", TAG, name)
+		client_print_color(0, print_team_grey, "^4[%L]^1 %L", LANG_PLAYER, "EX_TAG", LANG_PLAYER, "EX_JOINED_2", name)
 }
 
 // from what was kept at join: the player is on the way out
@@ -1217,7 +1219,7 @@ left(id)
 	set_here(g_Uid[id], false)
 	if (g_Career || !get_pcvar_num(g_pJoins) || (g_Bot[id] && get_pcvar_num(g_pJoinsSkipBots)))
 		return
-	client_print_color(0, print_team_grey, "%s ^3%s^1 left.", TAG, g_Name[id])
+	client_print_color(0, print_team_grey, "^4[%L]^1 %L", LANG_PLAYER, "EX_TAG", LANG_PLAYER, "EX_LEFT", g_Name[id])
 }
 
 // ---------------------------------------------------------------------------
@@ -1257,28 +1259,26 @@ bool:may_start(id, bool:ban)
 {
 	if (g_Career || !is_user_connected(id) || is_user_bot(id) || is_user_hltv(id))
 		return false
-	new what[8]
-	copy(what, charsmax(what), ban ? "ban" : "kick")
 	if (!get_pcvar_num(ban ? g_pVoteBan : g_pVoteKick))
 	{
-		client_print_color(id, print_team_default, "%s Vote %s is off on this server.", TAG, what)
+		client_print_color(id, print_team_default, "^4[%L]^1 %L", id, "EX_TAG", id, ban ? "EX_VOTE_BAN_OFF" : "EX_VOTE_KICK_OFF")
 		return false
 	}
 	if (g_VoteMenu != -1)
 	{
-		client_print_color(id, print_team_default, "%s A vote is going on already.", TAG)
+		client_print_color(id, print_team_default, "^4[%L]^1 %L", id, "EX_TAG", id, "EX_A_VOTE_IS_GOING")
 		return false
 	}
 	new need = clamp(get_pcvar_num(g_pVoteMin), 2, 32)
 	if (humans() < need)
 	{
-		client_print_color(id, print_team_default, "%s Vote %s needs at least %d players on the server.", TAG, what, need)
+		client_print_color(id, print_team_default, "^4[%L]^1 %L", id, "EX_TAG", id, ls_pkey(id, ban ? "EX_VOTE_BAN_NEEDS" : "EX_VOTE_KICK_NEEDS", need), need)
 		return false
 	}
 	new wait = floatround(g_VoteEnded + clamp(get_pcvar_num(g_pVoteCool), 0, 60) * 60.0 - get_gametime(), floatround_ceil)
 	if (g_VoteEnded > 0.0 && wait > 0)
 	{
-		client_print_color(id, print_team_default, "%s The next vote can start in %d:%02d.", TAG, wait / 60, wait % 60)
+		client_print_color(id, print_team_default, "^4[%L]^1 %L", id, "EX_TAG", id, "EX_THE_NEXT_VOTE_CAN", wait / 60, wait % 60)
 		return false
 	}
 	return true
@@ -1288,7 +1288,7 @@ vote_menu(id, bool:ban)
 {
 	if (!may_start(id, ban))
 		return
-	new menu = menu_create(ban ? "\yVote to ban who?" : "\yVote to kick who?", "pick_handler")
+	new menu = menu_create(fmt("%L", id, ban ? "EX_VOTE_BAN_WHO" : "EX_VOTE_KICK_WHO"), "pick_handler")
 	new name[32], info[16], n
 	for (new i = 1; i <= MaxClients; i++)
 	{
@@ -1302,7 +1302,7 @@ vote_menu(id, bool:ban)
 	if (!n)
 	{
 		menu_destroy(menu)
-		client_print_color(id, print_team_default, "%s There's nobody here you can vote to %s.", TAG, ban ? "ban" : "kick")
+		client_print_color(id, print_team_default, "^4[%L]^1 %L", id, "EX_TAG", id, ban ? "EX_NOBODY_BAN" : "EX_NOBODY_KICK")
 		return
 	}
 	menu_display(id, menu)
@@ -1334,7 +1334,7 @@ public pick_handler(id, menu, item)
 		return PLUGIN_HANDLED
 	if (!target || !can_target(target, ban, id))
 	{
-		client_print_color(id, print_team_default, "%s That player can't be voted on any more.", TAG)
+		client_print_color(id, print_team_default, "^4[%L]^1 %L", id, "EX_TAG", id, "EX_THAT_PLAYER_CAN_T")
 		return PLUGIN_HANDLED
 	}
 	start_vote(id, target, ban)
@@ -1357,6 +1357,7 @@ start_vote(starter, target, bool:ban)
 		formatex(title, charsmax(title), "\yBan %s for %d minutes?", g_VoteName, clamp(get_pcvar_num(g_pVoteBanTime), 1, 10080))
 	else
 		formatex(title, charsmax(title), "\yKick %s?", g_VoteName)
+	// (g_VoteMenu: the vote going on; each voter gets their own copy in their language)
 	g_VoteMenu = menu_create(title, "vote_handler")
 	menu_additem(g_VoteMenu, "Yes")
 	menu_additem(g_VoteMenu, "No")
@@ -1364,7 +1365,7 @@ start_vote(starter, target, bool:ban)
 
 	new name[32]
 	get_user_name(starter, name, charsmax(name))
-	client_print_color(0, print_team_grey, "%s ^3%s^1 started a vote to %s ^3%s^1. Vote in the menu.", TAG, name, ban ? "ban" : "kick", g_VoteName)
+	client_print_color(0, print_team_grey, "^4[%L]^1 %L", LANG_PLAYER, "EX_TAG", LANG_PLAYER, ban ? "EX_VOTE_BAN_STARTED" : "EX_VOTE_KICK_STARTED", name, g_VoteName)
 	for (new i = 1; i <= MaxClients; i++)
 	{
 		g_Voted[i] = 0
@@ -1378,7 +1379,18 @@ start_vote(starter, target, bool:ban)
 			g_VoteYes++
 		}
 		else
-			menu_display(i, g_VoteMenu, 0, VOTE_TIME)
+		{
+			new m
+			if (ban)
+				m = menu_create(fmt("%L", i, "EX_VOTE_BAN_TITLE", g_VoteName, clamp(get_pcvar_num(g_pVoteBanTime), 1, 10080)), "vote_handler")
+			else
+				m = menu_create(fmt("%L", i, "EX_VOTE_KICK_TITLE", g_VoteName), "vote_handler")
+			menu_additem(m, fmt("%L", i, "EX_YES"))
+			menu_additem(m, fmt("%L", i, "EX_NO"))
+			menu_setprop(m, MPROP_EXIT, MEXIT_NEVER)
+			g_VoteMenuOf[i] = m
+			menu_display(i, m, 0, VOTE_TIME)
+		}
 	}
 	set_task(VOTE_TIME + 1.0, "task_vote_end", TASK_VOTE)
 	// a couple of bots say what they think: a bot being voted on gets more yeses
@@ -1402,7 +1414,7 @@ public task_bot_vote_say(code)
 
 public vote_handler(id, menu, item)
 {
-	if (menu != g_VoteMenu || item < 0 || id < 1 || id > MaxClients || !g_CanVote[id] || g_Voted[id])
+	if ((menu != g_VoteMenu && menu != g_VoteMenuOf[id]) || item < 0 || id < 1 || id > MaxClients || !g_CanVote[id] || g_Voted[id])
 		return PLUGIN_HANDLED
 	g_Voted[id] = item == 0 ? 1 : 2
 	if (item == 0)
@@ -1422,7 +1434,7 @@ vote_left(id)
 	if (g_Uid[id] == g_VoteUid && !g_VoteBan)
 	{
 		close_vote()
-		client_print_color(0, print_team_grey, "%s ^3%s^1 left, so the vote is over.", TAG, g_VoteName)
+		client_print_color(0, print_team_grey, "^4[%L]^1 %L", LANG_PLAYER, "EX_TAG", LANG_PLAYER, "EX_LEFT_SO_THE_VOTE", g_VoteName)
 		return
 	}
 	if (g_CanVote[id])
@@ -1451,8 +1463,13 @@ close_vote()
 	for (new i = 1; i <= MaxClients; i++)
 	{
 		new old, open
-		if (is_user_connected(i) && player_menu_info(i, old, open) && open == menu)
+		if (is_user_connected(i) && player_menu_info(i, old, open) && (open == menu || (open != -1 && open == g_VoteMenuOf[i])))
 			menu_cancel(i)
+		if (g_VoteMenuOf[i] != -1)
+		{
+			menu_destroy(g_VoteMenuOf[i])
+			g_VoteMenuOf[i] = -1
+		}
 	}
 	menu_destroy(menu)
 }
@@ -1490,7 +1507,7 @@ end_vote()
 	new need = (pct * voters + 99) / 100
 	if (g_VoteYes < need)
 	{
-		client_print_color(0, print_team_grey, "%s The vote failed: %d of %d voted yes, %d needed. ^3%s^1 stays.", TAG, g_VoteYes, voters, need, g_VoteName)
+		client_print_color(0, print_team_grey, "^4[%L]^1 %L", LANG_PLAYER, "EX_TAG", LANG_PLAYER, "EX_THE_VOTE_FAILED_OF", g_VoteYes, voters, need, g_VoteName)
 		return
 	}
 	new target = by_userid(g_VoteUid)
@@ -1503,13 +1520,13 @@ end_vote()
 		else if (plain_ip(g_VoteIp) && !equal(g_VoteIp, "127.", 4))
 			server_cmd("addip %d %s", minutes, g_VoteIp)
 		if (target)
-			kick(target, fmt("Banned for %d minutes by a vote of the players", minutes))
-		client_print_color(0, print_team_grey, "%s The vote passed (%d of %d). ^3%s^1 is banned for %d minutes.", TAG, g_VoteYes, voters, g_VoteName, minutes)
+			kick(target, fmt("%L", target, "EX_KICK_BANNED", minutes))
+		client_print_color(0, print_team_grey, "^4[%L]^1 %L", LANG_PLAYER, "EX_TAG", LANG_PLAYER, "EX_THE_VOTE_PASSED_OF", g_VoteYes, voters, g_VoteName, minutes)
 		return
 	}
 	if (!target)
 	{
-		client_print_color(0, print_team_grey, "%s The vote passed, but ^3%s^1 left already.", TAG, g_VoteName)
+		client_print_color(0, print_team_grey, "^4[%L]^1 %L", LANG_PLAYER, "EX_TAG", LANG_PLAYER, "EX_THE_VOTE_PASSED_BUT", g_VoteName)
 		return
 	}
 	if (is_user_bot(target))
@@ -1519,8 +1536,8 @@ end_vote()
 		if (quota && get_pcvar_num(quota) > 0)
 			set_pcvar_num(quota, get_pcvar_num(quota) - 1)
 	}
-	kick(target, "Kicked by a vote of the players")
-	client_print_color(0, print_team_grey, "%s The vote passed (%d of %d). ^3%s^1 was kicked.", TAG, g_VoteYes, voters, g_VoteName)
+	kick(target, fmt("%L", target, "EX_KICK_VOTED"))
+	client_print_color(0, print_team_grey, "^4[%L]^1 %L", LANG_PLAYER, "EX_TAG", LANG_PLAYER, "EX_THE_VOTE_PASSED_OF_2", g_VoteYes, voters, g_VoteName)
 }
 
 // ---------------------------------------------------------------------------
@@ -1586,17 +1603,21 @@ public task_empty()
 
 public srv_warn()
 {
-	new arg[8], text[96]
+	new arg[8]
 	read_argv(1, arg, charsmax(arg))
 	new minutes = str_to_num(arg)
-	if (minutes <= 0)
-		copy(text, charsmax(text), "The server is restarting now. Rejoin in a minute.")
-	else if (minutes == 1)
-		copy(text, charsmax(text), "The server restarts in 1 minute.")
-	else
-		formatex(text, charsmax(text), "The server restarts in %d minutes.", minutes)
+	new key[48]
 	set_hudmessage(255, 220, 80, -1.0, 0.3, 0, 0.0, 8.0, 0.3, 0.5, -1)
-	show_hudmessage(0, "%s", text)
-	client_print_color(0, print_team_red, "%s ^3%s", TAG, text)
+	for (new p = 1; p <= MaxClients; p++)	// (per person: the count's plural form is per language)
+	{
+		if (!is_user_connected(p) || is_user_bot(p))
+			continue
+		if (minutes <= 0)
+			copy(key, charsmax(key), "EX_RESTART_NOW")
+		else
+			copy(key, charsmax(key), ls_pkey(p, "EX_RESTART_IN", minutes))
+		show_hudmessage(p, "%L", p, key, minutes)
+		client_print_color(p, print_team_red, "^4[%L]^1 ^3%L", p, "EX_TAG", p, key, minutes)
+	}
 	return PLUGIN_HANDLED
 }

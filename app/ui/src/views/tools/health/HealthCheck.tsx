@@ -29,6 +29,8 @@ import {
 } from "./healthApi";
 import { SimMap } from "./SimMap";
 import "./health.css";
+import { fmtDate, fmtNumber, tr, Trans, type Vars } from "../../../i18n";
+const tx = (k: string, v?: Vars) => tr(k, v, "health");
 
 const MINUTES = ["2", "5", "10", "15"];
 /** the server name a run made from the game's own files has (health.rs Source) */
@@ -39,12 +41,13 @@ const BOTS = ["6", "12", "20"];
 function duration(secs: number) {
   const s = Math.max(0, Math.round(secs));
   if (s < 60) return `${s} s`;
-  return s % 60 ? `${Math.floor(s / 60)} min ${s % 60} s` : `${s / 60} min`;
+  return s % 60 ? tx("minS", { floor: Math.floor(s / 60), sec: s % 60 }) : tx("min", { min: s / 60 });
 }
 
-const when = (unix: number) => new Date(unix * 1000).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
+const when = (unix: number) => fmtDate(unix * 1000, { dateStyle: "medium", timeStyle: "short" });
+// a nav place name (map data, not translated) starts with a capital in a list
 const capital = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
-const where = (s: Spot) => s.place || `the spot at ${s.at.map((v) => Math.round(v)).join(" ")}`;
+const where = (s: { place?: string; at: number[] }) => (s.place ? capital(s.place) : tx("spotAt", { at: s.at.map((v) => Math.round(v)).join(" ") }));
 
 /** Opens the map viewer on the map, looking at a spot. */
 function openInViewer(map: string, s: Spot) {
@@ -85,18 +88,18 @@ export default function HealthCheck({ maps }: ToolProps) {
       {active && run ? <Running p={progress.data!} /> : <Setup maps={maps} onStarted={() => progress.refetch()} />}
       {!active && run && (run.phase === "failed" || run.phase === "stopped") && (
         <div className={`panel health-ended ${run.phase}`} role="status">
-          <strong>{run.phase === "failed" ? `The simulation of ${run.map} didn't finish.` : `The simulation of ${run.map} was stopped.`}</strong>
+          <strong>{run.phase === "failed" ? tx("simulationDidntFinish", { map: run.map }) : tx("simulationStopped", { map: run.map })}</strong>
           {run.error && <p>{run.error}</p>}
         </div>
       )}
       <div className="panel">
-        <h3>Earlier simulations</h3>
+        <h3>{tx("earlierSimulations")}</h3>
         {reports.isPending ? (
           <Skeleton rows={2} />
         ) : reports.isError || reports.data?.error ? (
-          <LoadError text={reports.data?.error ?? "Couldn't load the earlier simulations."} onRetry={() => reports.refetch()} />
+          <LoadError text={reports.data?.error ?? tx("couldntLoadEarlierSimulations")} onRetry={() => reports.refetch()} />
         ) : (reports.data?.reports ?? []).length === 0 ? (
-          <Empty plain text="None yet. Run a simulation above and its report shows up here, with a recording you can watch in Replay." />
+          <Empty plain text={tx("noneYetRunSimulation")} />
         ) : (
           <ul className="health-list">
             {(reports.data?.reports ?? []).map((r) => (
@@ -110,7 +113,7 @@ export default function HealthCheck({ maps }: ToolProps) {
 }
 
 function Verdict({ v }: { v: Report["verdict"] }) {
-  const text = v === "good" ? "Looks fine" : v === "warn" ? "Worth a look" : "Problems";
+  const text = v === "good" ? tx("looksFine") : v === "warn" ? tx("worthLook") : tx("problems");
   return <span className={`health-verdict ${v}`}>{text}</span>;
 }
 
@@ -121,7 +124,7 @@ function SummaryRow({ r, onOpen }: { r: ReportSummary; onOpen: () => void }) {
         <span className="health-row-map">
           <strong>{r.map}</strong>
           <span className="muted">
-            {r.modeName || r.mode} · {r.bots} bots · {r.minutes} min · {when(r.when)}
+            <Trans t={tx} k="botsMin" vars={{ mode: r.modeName || r.mode, count: r.bots, minutes: r.minutes, when: when(r.when) }} />
           </span>
         </span>
         <span className="health-row-head">{r.headline}</span>
@@ -175,38 +178,38 @@ function Setup({ maps, onStarted }: { maps: MapInfo[]; onStarted: () => void }) 
     setStarting(true);
     const r = await startHealth({ map: o.map, mode: pickedMode, minutes: Number(minutes), bots: Number(bots), server: pickedServer ?? o.server });
     setStarting(false);
-    if (r.error || !r.ok) return toast(r.error || "Couldn't start the simulation.", true);
+    if (r.error || !r.ok) return toast(r.error || tx("couldntStartSimulation"), true);
     onStarted();
   };
 
   return (
     <div className="panel health-setup">
-      <h3>Simulate a match</h3>
+      <h3>{tx("simulateMatch")}</h3>
       <p className="muted measure">
-        Bots play the map on a hidden server for a few minutes while you do something else. Then you get a report with the map from above: where bots went and never went, where fights happen, where they fall or get stuck, which side wins and how long rounds last, and any errors. The game and your servers need to be closed while it runs.
+        {tx("botsPlayMapHidden")}
       </p>
       <Rows>
-        <Row name="Map" wide>
-          <input className="search" type="search" placeholder="Find a map" value={filter} onChange={(e) => setFilter(e.target.value)} aria-label="Find a map" />
-          <select value={map} onChange={(e) => setMap(e.target.value)} aria-label="Map">
+        <Row name={tx("map")} wide>
+          <input className="search" type="search" placeholder={tx("findMap")} value={filter} onChange={(e) => setFilter(e.target.value)} aria-label={tx("findMap")} />
+          <select value={map} onChange={(e) => setMap(e.target.value)} aria-label={tx("map")}>
               <option value="" disabled>
-                Choose a map
+                {tx("chooseMap")}
               </option>
               {list.map((m) => (
                 <option key={m.name} value={m.name}>
                   {m.name}
-                  {m.nav ? "" : " (bots don't know it yet)"}
+                  {m.nav ? "" : tx("botsDontKnowYet")}
                 </option>
               ))}
           </select>
         </Row>
-        {map && opts.isPending && <Loading className="health-wait" text="Reading the map…" />}
-        {map && (opts.isError || opts.data?.error) && <LoadError text={opts.data?.error ?? "Couldn't read that map's details."} onRetry={() => opts.refetch()} />}
+        {map && opts.isPending && <Loading className="health-wait" text={tx("readingMap")} />}
+        {map && (opts.isError || opts.data?.error) && <LoadError text={opts.data?.error ?? tx("couldntReadMapsDetails")} onRetry={() => opts.refetch()} />}
         {o && (
           <>
             {o.modes.length > 0 && (
-              <Row name="Game mode" note="The map's own mode is picked for you">
-                <select value={pickedMode} onChange={(e) => setMode(e.target.value)} aria-label="Game mode">
+              <Row name={tx("gameMode")} note={tx("mapsOwnModePicked")}>
+                <select value={pickedMode} onChange={(e) => setMode(e.target.value)} aria-label={tx("gameMode")}>
                   {o.modes.map((m) => (
                     <option key={m.id} value={m.id}>
                       {m.name}
@@ -215,15 +218,15 @@ function Setup({ maps, onStarted }: { maps: MapInfo[]; onStarted: () => void }) 
                 </select>
               </Row>
             )}
-            <Row name="How long" note="Longer runs find rarer problems and give fairer round and side numbers">
-              <Segmented label="How long" values={MINUTES.join(" ")} labels={MINUTES.map((m) => `${m} min`).join("|")} current={minutes} onPick={setMinutes} />
+            <Row name={tx("long")} note={tx("longerRunsFindRarer")}>
+              <Segmented label={tx("long")} values={MINUTES.join(" ")} labels={MINUTES.map((m) => tx("minAlt", { m })).join("|")} current={minutes} onPick={setMinutes} />
             </Row>
-            <Row name="Bots">
-              <Segmented label="Bots" values={BOTS.join(" ")} labels={BOTS.join("|")} current={bots} onPick={setBots} />
+            <Row name={tx("bots")}>
+              <Segmented label={tx("bots")} values={BOTS.join(" ")} labels={BOTS.join("|")} current={bots} onPick={setBots} />
             </Row>
             {o.servers.length > 1 && (
-              <Row name="Plugins and modes from" info="The simulation runs on a hidden copy of one of your servers on this computer, so the bots play with its plugins, modes and settings. Your server itself isn't touched.">
-                <select value={pickedServer ?? ""} onChange={(e) => setServer(e.target.value)} aria-label="Server to copy">
+              <Row name={tx("pluginsModes")} info={tx("simulationRunsHiddenCopy")}>
+                <select value={pickedServer ?? ""} onChange={(e) => setServer(e.target.value)} aria-label={tx("serverCopy")}>
                   {o.servers.map((s) => (
                     <option key={s.id} value={s.id}>
                       {s.name}
@@ -237,24 +240,24 @@ function Setup({ maps, onStarted }: { maps: MapInfo[]; onStarted: () => void }) 
       </Rows>
       {blocked && <p className="health-blocked">{blocked}</p>}
       <div className="row health-actions">
-        <BusyButton className="btn primary" busy={starting} disabled={!o || !!blocked} label="Run the simulation" busyLabel="Starting…" onClick={go} />
+        <BusyButton className="btn primary" busy={starting} disabled={!o || !!blocked} label={tx("runSimulation")} busyLabel={tx("starting")} onClick={go} />
         {o && !blocked && (
           <span className="muted">
-            About {duration(Number(minutes) * 60 + 60)}{o.fromGame ? ", plus a few minutes to set the hidden server up" : ""}. {o.fromGame ?? (o.servers.length === 1 ? `Uses a hidden copy of your server “${o.servers[0].name}”.` : "")}
+            <Trans t={tx} k="about" vars={{ duration: duration(Number(minutes) * 60 + 60), plusSetup: o.fromGame ? tx("plusFewMinutesSet") : "", server: o.fromGame ?? (o.servers.length === 1 ? tx("usesHiddenCopyServer", { name: o.servers[0].name }) : "") }} />
           </span>
         )}
-        {!map && <span className="muted">Choose a map first.</span>}
+        {!map && <span className="muted">{tx("chooseMapFirst")}</span>}
       </div>
     </div>
   );
 }
 
-const PHASE: Record<string, string> = {
-  preparing: "Getting the hidden server ready",
-  starting: "Starting the server",
-  playing: "Bots are playing",
-  reading: "Reading the recording",
-};
+const PHASE = (): Record<string, string> => ({
+  preparing: tx("gettingHiddenServerReady"),
+  starting: tx("startingServer"),
+  playing: tx("botsPlaying"),
+  reading: tx("readingRecording"),
+});
 
 function Running({ p }: { p: Progress }) {
   const toast = useToast();
@@ -272,15 +275,15 @@ function Running({ p }: { p: Progress }) {
     <div className="panel health-running" aria-live="polite">
       <SteamProgress
         value={p.fraction ?? 0}
-        title={`Simulating ${run.map} · ${run.modeName || run.mode}`}
-        text={run.detail || PHASE[run.phase] || "Working"}
-        foot={p.left ? `About ${duration(p.left)} left` : "Almost done"}
+        title={tx("simulating", { map: run.map, modeName: run.modeName || run.mode })}
+        text={run.detail || PHASE()[run.phase] || tx("working")}
+        foot={p.left ? tx("aboutLeft", { duration: duration(p.left) }) : tx("almostDone")}
       />
       <div className="row between health-running-foot">
         <span className="muted">
-          {PHASE[run.phase] ?? ""} · {run.bots} bots for {run.minutes} min, {run.server === FROM_GAME_NAME ? "on a hidden temporary server made from your game" : `on a hidden copy of “${run.server}”`}. You can leave this page; it carries on.
+          <Trans t={tx} k="botsForMinYouCan" vars={{ phase: PHASE()[run.phase] ?? "", count: run.bots, minutes: run.minutes, server: run.server === FROM_GAME_NAME ? tx("hiddenTemporaryServerMade") : tx("hiddenCopy", { server: run.server }) }} />
         </span>
-        <BusyButton className="btn" busy={stopping} label="Stop" busyLabel="Stopping…" onClick={stop} />
+        <BusyButton className="btn" busy={stopping} label={tx("stop")} busyLabel={tx("stopping")} onClick={stop} />
       </div>
     </div>
   );
@@ -295,10 +298,10 @@ function WatchButton({ s, recording }: { s: Spot; recording: string | null }) {
     setOpening(true);
     const rid = await recordingId(recording);
     setOpening(false);
-    if (!rid) return toast("That recording isn't in the recordings folder any more.", true);
+    if (!rid) return toast(tx("recordingIsntRecordingsFolder"), true);
     useNav.getState().go("tools", `replay:${rid}@${Math.max(0, s.t! - 3).toFixed(1)}${s.bot ? `,${s.bot}` : ""}`);
   };
-  return <BusyButton className="btn small" busy={opening} label="Watch in Replay" busyLabel="Opening…" onClick={watch} />;
+  return <BusyButton className="btn small" busy={opening} label={tx("watchReplay")} busyLabel={tx("opening")} onClick={watch} />;
 }
 
 // engine-error notices put away with "It's fine", per report (this computer only)
@@ -319,8 +322,8 @@ function FindingRow({ f, map, recording, onDismiss }: { f: Finding; map: string;
       <span className="health-finding-text">{f.text}</span>
       {f.kind === "engine" && onDismiss && (
         <span className="row health-finding-actions">
-          <button type="button" className="btn small" onClick={onDismiss} title="Hide this notice for this report">
-            It's fine
+          <button type="button" className="btn small" onClick={onDismiss} title={tx("hideNoticeReport")}>
+            {tx("fine")}
           </button>
         </span>
       )}
@@ -328,7 +331,7 @@ function FindingRow({ f, map, recording, onDismiss }: { f: Finding; map: string;
         <span className="row health-finding-actions">
           <WatchButton s={f.spot} recording={recording} />
           <button type="button" className="btn small" onClick={() => openInViewer(map, f.spot!)}>
-            Open in map viewer
+            {tx("openMapViewer")}
           </button>
         </span>
       )}
@@ -357,11 +360,11 @@ function SpotList({ title, spots, map, what, recording }: { title: string; spots
       <ul className="health-spots">
         {spots.map((s, i) => (
           <li key={i}>
-            <span className="health-spot-place">{capital(where(s))}</span>
+            <span className="health-spot-place">{where(s)}</span>
             <span className="muted">{what(s)}</span>
             <WatchButton s={s} recording={recording} />
             <button type="button" className="btn small" onClick={() => openInViewer(map, s)}>
-              Open in map viewer
+              {tx("openMapViewer")}
             </button>
           </li>
         ))}
@@ -370,8 +373,8 @@ function SpotList({ title, spots, map, what, recording }: { title: string; spots
   );
 }
 
-const KNOWLEDGE: Record<string, string> = { loaded: "Loaded", rebuilt: "Didn't fit", none: "Not loaded" };
-const pct = (v: number | null | undefined) => (v == null ? "—" : `${v.toFixed(v < 10 ? 1 : 0)}%`);
+const KNOWLEDGE = (): Record<string, string> => ({ loaded: "Loaded", rebuilt: tx("didntFit"), none: tx("notLoaded") });
+const pct = (v: number | null | undefined) => (v == null ? "—" : fmtNumber(v / 100, { style: "percent", minimumFractionDigits: v < 10 ? 1 : 0, maximumFractionDigits: v < 10 ? 1 : 0 }));
 
 function ReportView({ id, onBack }: { id: string; onBack: () => void }) {
   const toast = useToast();
@@ -389,16 +392,16 @@ function ReportView({ id, onBack }: { id: string; onBack: () => void }) {
   };
   useReportAddress("health", `health:report:${id}`);
   const reportMap = q.data?.report?.map;
-  useToolCrumbs("health", reportMap ? [{ label: reportMap, address: `health:${reportMap}`, title: `Simulate ${reportMap} again` }, { label: "Report" }] : [{ label: "Report" }]);
+  useToolCrumbs("health", reportMap ? [{ label: reportMap, address: `health:${reportMap}`, title: tx("simulateAgain", { reportMap }) }, { label: tx("report") }] : [{ label: tx("report") }]);
   if (q.isPending) return <Skeleton rows={6} />;
   const r = q.data?.report;
   if (q.isError || !r)
     return (
       <div className="tl-page health-page">
         <button type="button" className="btn" onClick={onBack}>
-          Back
+          {tx("back")}
         </button>
-        <LoadError text={q.data?.error ?? "Couldn't load that report."} onRetry={() => q.refetch()} />
+        <LoadError text={q.data?.error ?? tx("couldntLoadReport")} onRetry={() => q.refetch()} />
       </div>
     );
 
@@ -407,7 +410,7 @@ function ReportView({ id, onBack }: { id: string; onBack: () => void }) {
     setReplaying(true);
     const rid = await recordingId(r.recording);
     setReplaying(false);
-    if (!rid) return toast("That recording isn't in the recordings folder any more.", true);
+    if (!rid) return toast(tx("recordingIsntRecordingsFolder"), true);
     useNav.getState().go("tools", `replay:${rid}`);
   };
 
@@ -420,14 +423,13 @@ function ReportView({ id, onBack }: { id: string; onBack: () => void }) {
               {r.map} <Verdict v={r.verdict} />
             </h3>
             <p className="muted">
-              {r.modeName || r.mode} · {r.botsWanted} bots · {duration(r.seconds)} recorded · {when(r.when)}
-              {r.server ? (r.server === FROM_GAME_NAME ? " · plugins and modes from your game" : ` · plugins and modes from “${r.server}”`) : ""}
+              <Trans t={tx} k="botsRecorded" vars={{ mode: r.modeName || r.mode, count: r.botsWanted, duration: duration(r.seconds), when: when(r.when), plugins: r.server ? (r.server === FROM_GAME_NAME ? tx("pluginsModesGame") : tx("pluginsModesAlt", { server: r.server })) : "" }} />
             </p>
           </div>
           <div className="row">
-            {r.recording && <BusyButton className="btn" busy={replaying} label="Watch in Replay" busyLabel="Opening…" onClick={replay} />}
+            {r.recording && <BusyButton className="btn" busy={replaying} label={tx("watchReplay")} busyLabel={tx("opening")} onClick={replay} />}
             <button type="button" className="btn" onClick={onBack}>
-              Back
+              {tx("back")}
             </button>
           </div>
         </div>
@@ -441,7 +443,7 @@ function ReportView({ id, onBack }: { id: string; onBack: () => void }) {
       </div>
 
       <div className="panel">
-        <h3>The map</h3>
+        <h3>{tx("mapAlt")}</h3>
         <SimMap r={r} />
       </div>
 
@@ -449,32 +451,32 @@ function ReportView({ id, onBack }: { id: string; onBack: () => void }) {
       <FightList r={r} />
 
       <div className="panel">
-        <h3>The numbers</h3>
+        <h3>{tx("numbers")}</h3>
         <div className="health-stats">
-          <Stat label="Bots that played" value={`${r.botsSeen} of ${r.botsWanted}`} />
-          <Stat label="Kills a bot-minute" value={r.killsPerBotMin.toFixed(2)} note={`${r.kills} kills, ${Math.round(r.botMinutes)} bot-minutes`} help="Kills for every minute a bot was alive and in play. Fighting modes usually sit around 0.6 to 1.2." />
-          <Stat label="Stuck" value={pct(r.stuckPct)} note="of bot time" help="Trying to move (walking keys held) but staying within a few steps of one spot for 8 seconds or more, with no enemy in sight. Holding an angle, camping, planting and defusing don't count." />
-          <Stat label="Standing still" value={pct(r.stillPct)} note="with no enemy in sight" help="Some is normal: holding an angle, waiting for a teammate." />
-          <Stat label="Map used" value={pct(r.coveragePct)} note={r.navAreas ? `of ${r.navAreas} nav areas` : "no nav"} help="How much of the bots' nav they walked over. Low means parts of the map are hard to reach or not worth going to." />
-          <Stat label="Never left spawn" value={`${r.spawnSitters} of ${r.botRounds}`} note="times in a round" />
-          <Stat label="Deaths to the map" value={`${r.worldDeaths} of ${r.deaths}`} note={`${r.falls} ${r.falls === 1 ? "fall" : "falls"}`} />
-          <Stat label="Map knowledge" value={KNOWLEDGE[r.knowledge] ?? r.knowledge} help="What the bots learned about the map's cover and angles. 'Didn't fit' means the saved file is for a different version of the map or nav." />
-          <Stat label="Plugin errors" value={String(r.pluginErrors)} />
+          <Stat label={tx("botsPlayed")} value={tx("of", { botsSeen: r.botsSeen, botsWanted: r.botsWanted })} />
+          <Stat label={tx("killsBotMinute")} value={fmtNumber(r.killsPerBotMin, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} note={tx("killsBotMinutes", { kills: r.kills, botMinutes: Math.round(r.botMinutes) })} help={tx("killsMinuteBotAlive")} />
+          <Stat label={tx("stuck")} value={pct(r.stuckPct)} note={tx("botTime")} help={tx("tryingMoveWalkingKeys")} />
+          <Stat label={tx("standingStill")} value={pct(r.stillPct)} note={tx("noEnemySight")} help={tx("normalHoldingAngleWaiting")} />
+          <Stat label={tx("mapUsed")} value={pct(r.coveragePct)} note={r.navAreas ? tx("navAreas", { navAreas: r.navAreas }) : tx("noNav")} help={tx("muchBotsNavWalked")} />
+          <Stat label={tx("neverLeftSpawn")} value={tx("ofAlt", { spawnSitters: r.spawnSitters, botRounds: r.botRounds })} note={tx("timesRound")} />
+          <Stat label={tx("deathsMap")} value={tx("ofNote", { worldDeaths: r.worldDeaths, deaths: r.deaths })} note={tx("fallsCount", { count: r.falls })} />
+          <Stat label={tx("mapKnowledge")} value={KNOWLEDGE()[r.knowledge] ?? r.knowledge} help={tx("botsLearnedAboutMaps")} />
+          <Stat label={tx("pluginErrors")} value={String(r.pluginErrors)} />
         </div>
-        {r.compared.length > 0 && <p className="muted health-compared">Compared with other {r.modeName || r.mode} maps simulated on this computer.</p>}
+        {r.compared.length > 0 && <p className="muted health-compared"><Trans t={tx} k="comparedWithOtherMapsSimulated" vars={{ mode: r.modeName || r.mode }} /></p>}
       </div>
 
-      <SpotList title="Where bots fell" recording={r.recording} spots={r.fallSpots} map={r.map} what={(s) => `${s.count} ${s.count === 1 ? "time" : "times"}${s.drop > 0 ? ` · drops of up to ${Math.round(s.drop)} units` : ""}`} />
-      <SpotList title="Where bots got stuck" recording={r.recording} spots={r.stuckSpots} map={r.map} what={(s) => `${duration(s.seconds)} in all · ${s.count} ${s.count === 1 ? "time" : "times"}`} />
-      <SpotList title="Where the map killed bots" recording={r.recording} spots={r.hurtSpots} map={r.map} what={(s) => `${s.count} ${s.count === 1 ? "time" : "times"} (hurt areas, crushers, explosions)`} />
+      <SpotList title={tx("botsFell")} recording={r.recording} spots={r.fallSpots} map={r.map} what={(s) => (s.drop > 0 ? tx("fellTimesDrop", { count: s.count, drop: Math.round(s.drop) }) : tx("fellTimes", { count: s.count }))} />
+      <SpotList title={tx("botsGotStuck")} recording={r.recording} spots={r.stuckSpots} map={r.map} what={(s) => tx("stuckAll", { duration: duration(s.seconds), count: s.count })} />
+      <SpotList title={tx("mapKilledBots")} recording={r.recording} spots={r.hurtSpots} map={r.map} what={(s) => tx("hurtAreasCrushersExplosions", { count: s.count })} />
 
       {(r.pluginErrorList.length > 0 || r.fatal.length > 0) && (
         <div className="panel">
-          <h3>From the server's console</h3>
+          <h3>{tx("serversConsole")}</h3>
           <ul className="health-console">
             {r.fatal.map((l, i) => (
               <li key={`f${i}`}>
-                <strong>Engine:</strong> <code>{l}</code>
+                <strong>{tx("engine")}</strong> <code>{l}</code>
               </li>
             ))}
             {r.pluginErrorList.map((p) => (
@@ -502,28 +504,28 @@ function RoundsPanel({ r }: { r: Report }) {
   const max = secs.length ? secs[secs.length - 1] : 0;
   return (
     <div className="panel">
-      <h3>Rounds and sides</h3>
+      <h3>{tx("roundsSides")}</h3>
       {decided > 0 ? (
-        <div className="sim-sides" role="img" aria-label={`Terrorists won ${t} rounds, CTs won ${ct}`}>
+        <div className="sim-sides" role="img" aria-label={tx("terroristsWonRoundsCts", { count: t, ct })}>
           <span className="sim-side t" style={{ flexGrow: Math.max(t, 0.001) }}>
             {t > 0 && `T ${t}`}
           </span>
           <span className="sim-side ct" style={{ flexGrow: Math.max(ct, 0.001) }}>
-            {ct > 0 && `CT ${ct}`}
+            {ct > 0 && tx("ct", { ct })}
           </span>
         </div>
       ) : (
-        <p className="muted">Who won each round wasn't recorded{rounds.length ? "" : ": no round finished"}. {rounds.length ? "Reports from before this version, and modes without round wins, leave it out." : ""}</p>
+        <p className="muted">{rounds.length ? tx("winsNotRecordedOlder") : tx("winsNotRecordedNoRounds")}</p>
       )}
       <div className="health-stats sim-round-stats">
-        {decided > 0 && <Stat label="Rounds won" value={`T ${t} · CT ${ct}`} note={`${Math.round((100 * t) / decided)}% to the Terrorists`} help="With bots on both sides, a big lean points at the map: one side runs further, or there's a choke it can't take." />}
-        <Stat label="Kills by side" value={`T ${tk} · CT ${ctk}`} note="enemies killed" />
-        {secs.length > 0 && <Stat label="Round length" value={duration(mid)} note={`middle of ${secs.length}; ${duration(secs[0])} to ${duration(max)}`} help="From the end of the freeze time to the round's end." />}
+        {decided > 0 && <Stat label={tx("roundsWon")} value={tx("tCt", { t, ct })} note={tx("terrorists", { round: Math.round((100 * t) / decided) })} help={tx("botsBothSidesBig")} />}
+        <Stat label={tx("killsSide")} value={tx("tCtAlt", { tk, ctk })} note={tx("enemiesKilled")} />
+        {secs.length > 0 && <Stat label={tx("roundLength")} value={duration(mid)} note={tx("middle", { secsCount: secs.length, duration: duration(secs[0]), duration2: duration(max) })} help={tx("endFreezeTimeRounds")} />}
       </div>
       {secs.length > 1 && (
-        <div className="sim-round-strip" aria-label="Each round's length, in order">
+        <div className="sim-round-strip" aria-label={tx("roundsLengthOrder")}>
           {rounds.map((x, i) => (
-            <span key={i} className={`sim-round w${x.winner}`} style={{ height: `${Math.max(6, (100 * x.seconds) / Math.max(1, max))}%` }} title={`Round ${i + 1}: ${duration(x.seconds)}${x.winner ? `, ${x.winner === 1 ? "T" : "CT"} win` : ""}`} />
+            <span key={i} className={`sim-round w${x.winner}`} style={{ height: `${Math.max(6, (100 * x.seconds) / Math.max(1, max))}%` }} title={tx(x.winner === 1 ? "roundTWin" : x.winner ? "roundCtWin" : "roundTime", { round: i + 1, duration: duration(x.seconds) })} />
           ))}
         </div>
       )}
@@ -538,24 +540,24 @@ function FightList({ r }: { r: Report }) {
   return (
     <div className="panel">
       <h3>
-        Where fights happen <Info text="Where bots were killed by enemies, by place: the map's choke points, as bots play it. The split says which side lost more there." />
+        {tx("fightsHappen")} <Info text={tx("botsKilledEnemiesPlace")} />
       </h3>
       <ul className="health-spots">
         {spots.map((s, i) => (
           <li key={i}>
-            <span className="health-spot-place">{capital(s.place || `the spot at ${s.at.map((v) => Math.round(v)).join(" ")}`)}</span>
+            <span className="health-spot-place">{where(s)}</span>
             <span className="muted">
-              {s.deaths} {s.deaths === 1 ? "death" : "deaths"} · {s.tDeaths} T, {s.ctDeaths} CT
+              {tx("deathsBySide", { count: s.deaths, t: s.tDeaths, ct: s.ctDeaths })}
             </span>
             <button type="button" className="btn small" onClick={() => openInViewer(r.map, { at: s.at, place: s.place, count: s.deaths, seconds: 0, drop: 0 })}>
-              Open in map viewer
+              {tx("openMapViewer")}
             </button>
           </li>
         ))}
       </ul>
       {(r.unvisitedPlaces ?? []).length > 0 && r.seconds >= 240 && (
         <p className="muted sim-never">
-          Nobody went to: {r.unvisitedPlaces!.join(", ")}.
+          <Trans t={tx} k="nobodyWentTo" vars={{ join: r.unvisitedPlaces!.join(", ") }} />
         </p>
       )}
     </div>

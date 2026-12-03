@@ -68,10 +68,10 @@ pub fn make_box(a: Vec3, b: Vec3, texture: &str) -> Brush {
 /// whole-unit points; pass 0 to keep them exact).
 pub fn make_cylinder(base: Vec3, radius: f64, height: f64, sides: usize, grid: f64, texture: &str) -> OpResult<Brush> {
     if !(3..=64).contains(&sides) {
-        return Err("A cylinder needs between 3 and 64 sides.".into());
+        return Err(crate::i18n::Msg::new("editor.ops.cylinderNeedsBetweenSides", "A cylinder needs between 3 and 64 sides.").en().into());
     }
     if !(radius > 0.5) || !(height > 0.5) {
-        return Err("The cylinder is too small.".into());
+        return Err(crate::i18n::Msg::new("editor.ops.theCylinderIsTooSmall", "The cylinder is too small.").en().into());
     }
     let ring = |snap: f64| -> Vec<Vec3> {
         (0..sides)
@@ -93,7 +93,7 @@ pub fn make_cylinder(base: Vec3, radius: f64, height: f64, sides: usize, grid: f
         for i in 0..pts.len() {
             let (a, b) = (pts[i], pts[(i + 1) % pts.len()]);
             if a.approx_eq(b, 1e-6) {
-                return Err("Rounding merged two corners.".into());
+                return Err(crate::i18n::Msg::new("editor.ops.roundingMergedTwoCorners", "Rounding merged two corners.").en().into());
             }
             // Counter-clockwise ring seen from above: outward normal is (b - a) x up.
             let n = (b - a).cross(up).normalized();
@@ -101,7 +101,7 @@ pub fn make_cylinder(base: Vec3, radius: f64, height: f64, sides: usize, grid: f
         }
         let b = brush_from_planes(&planes, |p| (texture.to_string(), world_aligned(p.normal)))?;
         if b.faces.len() != sides + 2 {
-            return Err("Rounding bent the cylinder.".into());
+            return Err(crate::i18n::Msg::new("editor.ops.roundingBentTheCylinder", "Rounding bent the cylinder.").en().into());
         }
         Ok(b)
     };
@@ -122,7 +122,7 @@ pub fn transform(b: &Brush, t: &Affine, lock: bool) -> OpResult<Brush> {
 /// than stretching it.
 pub fn transform_with(b: &Brush, t: &Affine, lock: bool, keep_scale: bool) -> OpResult<Brush> {
     if t.m.inverse().is_none() {
-        return Err("That would flatten the brush.".into());
+        return Err(crate::i18n::Msg::new("editor.ops.thatWouldFlattenTheBrush", "That would flatten the brush.").en().into());
     }
     let mirror = t.m.det() < 0.0;
     let mut out = b.clone();
@@ -135,7 +135,7 @@ pub fn transform_with(b: &Brush, t: &Affine, lock: bool, keep_scale: bool) -> Op
         if mirror {
             f.points.swap(1, 2);
         }
-        let Some(plane) = f.plane() else { return Err("A face collapsed.".into()) };
+        let Some(plane) = f.plane() else { return Err(crate::i18n::Msg::new("editor.ops.aFaceCollapsed", "A face collapsed.").en().into()) };
         f.align = match (lock, keep_scale) {
             (true, true) => locked_keep_scale(&f.align, t, f.points[0]),
             (true, false) => locked(&f.align, t),
@@ -174,11 +174,11 @@ pub fn move_face(b: &Brush, face: usize, distance: f64, lock: bool) -> OpResult<
     let moved = out.faces[face].clone();
     let polys = brush_polygons(&out);
     if polys[face].is_empty() {
-        return Err("The face can't go that far: the brush would turn inside out.".into());
+        return Err(crate::i18n::Msg::new("editor.ops.faceCantGoFar", "The face can't go that far: the brush would turn inside out.").en().into());
     }
     drop_unused_faces(&mut out);
     if !out.faces.contains(&moved) {
-        return Err("The face can't go that far.".into());
+        return Err(crate::i18n::Msg::new("editor.ops.faceCantGoThatFar", "The face can't go that far.").en().into());
     }
     check(out)
 }
@@ -281,22 +281,22 @@ fn split_keep_tex(b: &Brush, pl: &Plane, cutter_face: &Face) -> (Option<Brush>, 
 /// Hollow: replace the brush with walls `thickness` thick (positive = walls go inwards).
 pub fn hollow(b: &Brush, thickness: f64) -> OpResult<Vec<Brush>> {
     if !(thickness > 0.0) {
-        return Err("Wall thickness must be more than 0.".into());
+        return Err(crate::i18n::Msg::new("editor.ops.wallThicknessMustBeMore", "Wall thickness must be more than 0.").en().into());
     }
     let mut inner = b.clone();
     for f in &mut inner.faces {
-        let Some(pl) = f.plane() else { return Err("The brush has a broken face.".into()) };
+        let Some(pl) = f.plane() else { return Err(crate::i18n::Msg::new("editor.ops.theBrushHasABroken", "The brush has a broken face.").en().into()) };
         let d = -pl.normal * thickness;
         for p in &mut f.points {
             *p += d;
         }
     }
     if brush_polygons(&inner).iter().any(|p| p.is_empty()) || brush_volume(&inner) <= MIN_VOLUME || !validate(&inner).is_empty() {
-        return Err("The walls are too thick for this brush.".into());
+        return Err(crate::i18n::Msg::new("editor.ops.theWallsAreTooThick", "The walls are too thick for this brush.").en().into());
     }
     let walls = subtract(b, &inner);
     if walls.is_empty() {
-        return Err("Hollowing left nothing.".into());
+        return Err(crate::i18n::Msg::new("editor.ops.hollowingLeftNothing", "Hollowing left nothing.").en().into());
     }
     Ok(walls)
 }
@@ -333,7 +333,7 @@ pub struct Merged {
 
 pub fn merge(brushes: &[Brush]) -> OpResult<Merged> {
     if brushes.len() < 2 {
-        return Err("Pick at least two brushes to merge.".into());
+        return Err(crate::i18n::Msg::new("editor.ops.pickAtLeastTwoBrushes", "Pick at least two brushes to merge.").en().into());
     }
     let pts: Vec<Vec3> = brushes.iter().flat_map(brush_vertices).collect();
     let planes = convex_hull_planes(&pts);
@@ -364,7 +364,7 @@ pub fn snap_plane_points(b: &Brush, grid: f64) -> OpResult<Brush> {
             *p = p.snapped(grid);
         }
     }
-    check(out).map_err(|e| format!("Snapping to the {grid} grid breaks this brush: {e}"))
+    check(out).map_err(|e| crate::i18n::Msg::new("editor.ops.snappingToTheGridBreaks", "Snapping to the {{grid}} grid breaks this brush: {{reason}}").arg("grid", &grid).arg("reason", &e).en())
 }
 
 /// Round every corner to the grid and rebuild the brush around them (vertex snapping).
@@ -373,7 +373,7 @@ pub fn snap_vertices(b: &Brush, grid: f64) -> OpResult<Brush> {
     let planes = convex_hull_planes(&pts);
     let src = sources_of([b]);
     let mut out = brush_from_planes(&planes, |pl| style_from(&src, pl))
-        .map_err(|e| format!("Snapping to the {grid} grid flattens this brush: {e}"))?;
+        .map_err(|e| crate::i18n::Msg::new("editor.ops.snappingToTheGridFlattens", "Snapping to the {{grid}} grid flattens this brush: {{reason}}").arg("grid", &grid).arg("reason", &e).en())?;
     out.entity = b.entity;
     out.group = b.group;
     Ok(out)

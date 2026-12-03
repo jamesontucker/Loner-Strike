@@ -6,6 +6,8 @@
 import { container, nodeDef, PIN_TYPES, type NodeDef, type PinDef, type PinType } from "./registry";
 import { allEnums, allStructs, type GMember, type GNode, type Graph } from "./schema";
 import { tablePins } from "./tables";
+import { tr } from "../../../i18n";
+import { shownVarName } from "./limits";
 
 export const BASE_TYPES = [
   "number", "bool", "text", "player", "entity", "team", "vector", "timer",
@@ -33,7 +35,7 @@ export function typeOk(g: Graph, t: string): boolean {
 /** A type's name for people: Number, Array of Players, Loadout... */
 export function typeLabel(g: Graph | null, t: string): string {
   const c = container(t);
-  if (c) return c.kind === "array" ? `Array of ${typeLabel(g, c.item)}` : `Map of ${typeLabel(g, c.key ?? "text")} to ${typeLabel(g, c.item)}`;
+  if (c) return c.kind === "array" ? tr("studio:pins.array", { type: typeLabel(g, c.item) }) : tr("studio:pins.map", { key: typeLabel(g, c.key ?? "text"), type: typeLabel(g, c.item) });
   if (t.startsWith("enum:")) return allEnums(g).find((e) => `enum:${e.id}` === t)?.name ?? "Enum";
   if (t.startsWith("struct:")) return allStructs(g).find((s) => `struct:${s.id}` === t)?.name ?? "Struct";
   return PIN_TYPES[t]?.label ?? t;
@@ -180,14 +182,14 @@ export function pinsOf(g: Graph, n: GNode): Pins {
     }
     case "flow.switch_num":
     case "flow.switch_text":
-      outputs = [...switchCases(n, def).map((c, i) => execPin(`c${i}`, c)), execPin("default", "Default")];
+      outputs = [...switchCases(n, def).map((c, i) => execPin(`c${i}`, c)), execPin("default", def.outputs.find((p) => p.id === "default")?.label || "Default")];
       break;
     case "flow.sequence":
-      outputs = Array.from({ length: Math.max(1, countParam(n, def, "count", 32)) }, (_, i) => execPin(`then${i}`, `Then ${i}`));
+      outputs = Array.from({ length: Math.max(1, countParam(n, def, "count", 32)) }, (_, i) => execPin(`then${i}`, tr("studio:pins.thenN", { n: i })));
       break;
     // W1: Multi Gate's outputs
     case "flow.multi_gate":
-      outputs = Array.from({ length: Math.max(1, countParam(n, def, "count", 32)) }, (_, i) => execPin(`then${i}`, `Out ${i}`));
+      outputs = Array.from({ length: Math.max(1, countParam(n, def, "count", 32)) }, (_, i) => execPin(`then${i}`, tr("studio:pins.outN", { n: i })));
       break;
     case "array.make": {
       const item = def.inputs[0];
@@ -281,12 +283,12 @@ export function nodeTitle(g: Graph, n: GNode): string {
   switch (n.type) {
     case "fn.call":
     case "fn.call_pure":
-      return fnOf(g, n.params.func)?.name ?? "Call (pick a Function)";
+      return fnOf(g, n.params.func)?.name ?? tr("studio:nodeName.callPick");
     case "fn.entry":
       return fnOf(g, n.graph)?.name ?? def.title;
     case "timeline.play": {
       const tl = (g.timelines ?? []).find((x) => x.id === n.params.timeline);
-      return tl ? `Timeline: ${tl.name}` : def.title;
+      return tl ? tr("studio:nodeName.timeline", { name: tl.name }) : def.title;
     }
     case "table.get_row":
     case "table.get_cell":
@@ -302,22 +304,23 @@ export function nodeTitle(g: Graph, n: GNode): string {
     case "timer.by_event": {
       const c = (g.customEvents ?? []).find((x) => x.id === n.params.event);
       if (!c) return def.title;
-      return n.type === "event.custom" ? `Custom Event: ${c.name}` : n.type === "event.call" ? `Call ${c.name}` : `Set Timer by ${c.name}`;
+      return tr(n.type === "event.custom" ? "studio:palette.customEvent" : n.type === "event.call" ? "studio:palette.callEvent" : "studio:palette.setTimer", { name: c.name });
     }
     case "macro.use":
-      return macroOf(g, n.params.macro)?.name ?? "Macro (pick one)";
+      return macroOf(g, n.params.macro)?.name ?? tr("studio:nodeName.macroPick");
     case "macro.entry":
-      return `${macroOf(g, n.graph)?.name ?? "Macro"}: In`;
-    case "macro.exit":
-      return `${macroOf(g, n.graph)?.name ?? "Macro"}: Out`;
+    case "macro.exit": {
+      const m = macroOf(g, n.graph);
+      return m ? tr(n.type === "macro.entry" ? "studio:nodeName.macroIn" : "studio:nodeName.macroOut", { name: m.name }) : def.title;
+    }
     case "struct.make":
     case "struct.break": {
       const s = structOf(g, n.params.struct);
-      return s ? `${n.type === "struct.make" ? "Make" : "Break"} ${s.name}` : def.title;
+      return s ? tr(n.type === "struct.make" ? "studio:nodeName.make" : "studio:nodeName.break", { name: s.name }) : def.title;
     }
     case "flow.switch_enum": {
       const e = enumOf(g, n.params.enum);
-      return e ? `Switch on ${e.name}` : def.title;
+      return e ? tr("studio:pins.switch", { name: e.name }) : def.title;
     }
     case "enum.value": {
       const e = enumOf(g, n.params.enum);
@@ -326,7 +329,7 @@ export function nodeTitle(g: Graph, n: GNode): string {
     case "var.get":
     case "var.set": {
       const v = allVariables(g).find((x) => x.id === n.params.var);
-      return v ? `${n.type === "var.get" ? "Get" : "Set"} ${v.name}` : def.title;
+      return v ? tr(n.type === "var.get" ? "studio:nodeName.get" : "studio:nodeName.set", { name: shownVarName(v) }) : def.title;
     }
   }
   return def.title;

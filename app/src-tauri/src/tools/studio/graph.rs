@@ -2717,8 +2717,12 @@ pub fn cost_warnings(g: &Graph, v: &View) -> Vec<Problem> {
         let work = 1 + flow_from(v, &t.id, &["update"]).len();
         let ups = copies * rate;
         if ups > 200.0 || ups * work as f64 > 1000.0 {
-            let who = if per_player { format!("once per player (up to 32 copies) x {} updates a second", rate.round()) } else { format!("{} updates a second", rate.round()) };
-            warn(&mut p, &t.id, "timeline", format!("This Timeline runs {who}: up to {} updates a second, each running {work} node{}. Raise its Tick (0.2 s still looks smooth), keep Update short, or play one Timeline for everyone.", ups.round(), if work == 1 { "" } else { "s" }));
+            let msg = if per_player {
+                crate::i18n::Msg::plural("tools.studio.graph.timelinePerPlayerTooBusy", "This Timeline runs once per player (up to 32 copies), {{rate}} updates a second each: up to {{updates}} updates a second, each running {{count}} node. Raise its Tick (0.2 s still looks smooth), keep Update short, or play one Timeline for everyone.", "This Timeline runs once per player (up to 32 copies), {{rate}} updates a second each: up to {{updates}} updates a second, each running {{count}} nodes. Raise its Tick (0.2 s still looks smooth), keep Update short, or play one Timeline for everyone.")
+            } else {
+                crate::i18n::Msg::plural("tools.studio.graph.timelineTooBusy", "This Timeline runs {{updates}} updates a second, each running {{count}} node. Raise its Tick (0.2 s still looks smooth), keep Update short, or play one Timeline for everyone.", "This Timeline runs {{updates}} updates a second, each running {{count}} nodes. Raise its Tick (0.2 s still looks smooth), keep Update short, or play one Timeline for everyone.")
+            };
+            warn(&mut p, &t.id, "timeline", msg.count(work).arg("rate", &rate.round()).arg("updates", &ups.round()).en());
         }
     }
     // fast timers: real work many times a second

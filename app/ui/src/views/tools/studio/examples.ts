@@ -8,13 +8,23 @@ import chamberRaw from "./templates/one-in-the-chamber.graph.json?raw";
 import juggernautRaw from "./templates/juggernaut.graph.json?raw";
 import questRaw from "./templates/quest-giver.graph.json?raw";
 
-export type Example = { id: string; label: string; blurb: string; raw: string };
+import { tr } from "../../../i18n";
+
+/** label: the English name (ids and saved names are made from it); name and blurb: shown, in the app's language */
+export type Example = { id: string; label: string; name: string; blurb: string; raw: string };
+const ex = (id: string, label: string, raw: string): Example => ({
+  id,
+  label,
+  get name() { return tr(`studio:examples.${id}.name`); },
+  get blurb() { return tr(`studio:examples.${id}.blurb`); },
+  raw,
+});
 
 export const EXAMPLES: Example[] = [
-  { id: "infection", label: "Infection", blurb: "One zombie; whoever it kills turns. Teams, a round clock and a Function.", raw: infectionRaw },
-  { id: "gungame", label: "Gun Game Lite", blurb: "Each kill gives the next gun; a knife kill wins. Per-player variables and a data table.", raw: gunGameRaw },
-  { id: "hill", label: "King of the Hill", blurb: "Hold the hill to score. A capture point, a map marker, a timer and team scores.", raw: hillRaw },
-  { id: "chamber", label: "One in the Chamber", blurb: "One bullet, a kill gives one more, three lives. Ammo, damage and lives.", raw: chamberRaw },
-  { id: "juggernaut", label: "Juggernaut", blurb: "Kill the big one to become it. Player looks, a bonus, and bots told to hunt.", raw: juggernautRaw },
-  { id: "quest", label: "The Quest Giver", blurb: "An NPC asks you to find his note; bring it back and he pays. Per-player flags, a conversation and an interactable.", raw: questRaw },
+  ex("infection", "Infection", infectionRaw),
+  ex("gungame", "Gun Game Lite", gunGameRaw),
+  ex("hill", "King of the Hill", hillRaw),
+  ex("chamber", "One in the Chamber", chamberRaw),
+  ex("juggernaut", "Juggernaut", juggernautRaw),
+  ex("quest", "The Quest Giver", questRaw),
 ];

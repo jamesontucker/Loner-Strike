@@ -1,3 +1,4 @@
+import { tr } from "../../../i18n";
 // Timeline curves: how a track goes from one key to the next (the key it leaves says): Linear,
 // Constant (a step), Ease In, Ease Out, Ease In-Out, or Custom (a cubic Hermite curve shaped by
 // the keys' tangents: their own when dragged, else worked out from the neighbors, "Auto"). The
@@ -6,13 +7,14 @@
 import type { GKey } from "./graphOps";
 
 export type Ease = "linear" | "constant" | "ease" | "in" | "out" | "custom";
-export const EASES: [Ease, string][] = [
-  ["linear", "Linear"],
-  ["constant", "Constant (a step)"],
-  ["in", "Ease In"],
-  ["out", "Ease Out"],
-  ["ease", "Ease In-Out"],
-  ["custom", "Custom (drag the tangents)"],
+/** (a function: the labels in the current language) */
+export const EASES = (): [Ease, string][] => [
+  ["linear", tr("studio:curves.ease.linear")],
+  ["constant", tr("studio:curves.ease.constant")],
+  ["in", tr("studio:curves.ease.in")],
+  ["out", tr("studio:curves.ease.out")],
+  ["ease", tr("studio:curves.ease.ease")],
+  ["custom", tr("studio:curves.ease.custom")],
 ];
 
 export const num = (v: unknown, c?: number): number => (c === undefined ? (typeof v === "number" ? v : 0) : Array.isArray(v) && typeof v[c] === "number" ? v[c] : 0);

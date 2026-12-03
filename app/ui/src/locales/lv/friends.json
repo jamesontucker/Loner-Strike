@@ -1,0 +1,196 @@
+{
+  "method": {
+    "lan": {
+      "name": "Šis tīkls",
+      "blurb": "Draugi tajā pašā telpā vai tajā pašā Wi-Fi",
+      "tag": "LAN ballīte"
+    },
+    "direct": {
+      "name": "Tieši",
+      "blurb": "Tavs maršrutētājs pats atver portu. Labākais pings, nekas nav jāinstalē",
+      "tag": "UPnP"
+    },
+    "playit": {
+      "blurb": "Bezmaksas releja serveris. Draugiem nekas nav jāinstalē"
+    },
+    "tailscale": {
+      "blurb": "Privāts tīkls, kuram pievienojas visi"
+    },
+    "zerotier": {
+      "blurb": "Virtuāls LAN, kuram pievienojas visi"
+    },
+    "radmin": {
+      "blurb": "Virtuāls LAN geimeriem",
+      "tag": "Tikai Windows"
+    },
+    "hamachi": {
+      "blurb": "Vecāks virtuāls LAN. Līdz 5 cilvēkiem bez maksas"
+    }
+  },
+  "busy": {
+    "connect": "Savienojas ar playit.gg…",
+    "disconnect": "Atvienojas no playit.gg…",
+    "cancel": "Atceļ…",
+    "start": "Sāk koplietošanu…",
+    "stop": "Aptur koplietošanu…",
+    "server": "Saglabā tavu serveri…",
+    "method": "Maina to, kā draugi pieslēdzas…",
+    "other": "Strādā…"
+  },
+  "vlanInfo": {
+    "zerotier": "ZeroTier caur internetu savieno tavus datorus vienā privātā tīklā, tāpēc tava spēle parādās draugu LAN cilnē, it kā jūs būtu vienā telpā. Visi to instalē un pievienojas tavam tīklam.",
+    "radmin": "Radmin VPN ir bezmaksas virtuāls LAN operētājsistēmai Windows, populārs vecām spēlēm. Visi to instalē un pievienojas tavam tīklam, tad tava spēle parādās viņu LAN cilnē.",
+    "hamachi": "Hamachi ir vecāks virtuāls LAN, ko daudzi joprojām lieto spēlēm. Visi pievienojas tavam tīklam ar tā ID un paroli; bezmaksas tīklos ietilpst 5 cilvēki."
+  },
+  "invite": {
+    "join": "Nāc uz manu {{game}} spēli.",
+    "joinNamed": "Nāc uz manu {{game}} spēli „{{name}}”.",
+    "lanTab": "Spēlē atver „Find Servers”, tad „LAN”, un pievienojies. Vai atver konsoli (~) un ieraksti:",
+    "browser": "Ielīmē šo pārlūka adreses joslā, un Steam atvērs spēli un pievienosies:",
+    "console": "Vai spēlē atver konsoli (~) un ieraksti:",
+    "password": "Parole: {{pw}}",
+    "firstTime": "Pirmajā reizē tiks lejupielādētas manas kartes, tas var aizņemt minūti."
+  },
+  "copied": "Nokopēts",
+  "copyFailed": "Neizdevās nokopēt. Iezīmē tekstu un nokopē to manuāli.",
+  "noAddress": "Neizdevās atrast šī datora tīkla adresi.",
+  "which": {
+    "title": "Tava spēle vai dedikētais serveris",
+    "yours": "Draugi pievienojas spēlei, ko tu spēlē: tava spēle ir serveris. Kad tu izej, maini spēli vai tava spēle nogāžas, visi izkrīt.",
+    "dedicated": "Lielākai grupai vai visam vakaram palaid dedikēto serveri: tas darbojas pats, šajā datorā vai īrētā mašīnā, kamēr tu spēlē kā visi pārējie.",
+    "make": "Izveidot dedikēto serveri",
+    "which": "Kuru izvēlēties?"
+  },
+  "changeFailed": "Neizdevās mainīt koplietošanu. Mēģini vēlreiz.",
+  "unreachable": "Neizdevās sasniegt lietotni.",
+  "opening": "Lūdz maršrutētājam atvērt portu…",
+  "closing": "Aizver portu maršrutētājā…",
+  "titleServer": "Kas var pievienoties",
+  "title": "Spēlēt ar draugiem",
+  "notInVersion": "Koplietošanas šajā lietotnes versijā vēl nav.",
+  "loadFailed": "Neizdevās ielādēt, kā draugi pieslēdzas.",
+  "vlan": {
+    "intro": "Vispirms palaid {{app}} un pievienojies manam tīklam ({{site}}).",
+    "install": "Instalēt {{app}}",
+    "running": "Darbojas.",
+    "download": "<link>Lejupielādē {{app}}</link> (bez maksas) šajā datorā un katra drauga datorā.",
+    "make": "Izveido tīklu un dalies ar to",
+    "start": "Palaid savu spēli",
+    "seeLan": "Tajā pašā {{app}} tīklā draugi redz tavu serveri <b>Find Servers</b> cilnē <b>LAN</b> vai izmanto adresi zemāk.",
+    "zerotierHint": "Izveido bezmaksas tīklu vietnē my.zerotier.com, pievienojies tam no ZeroTier lietotnes ar tā Network ID un nosūti ID draugiem. Apstiprini viņus tīkla dalībnieku sarakstā, kad viņi pievienojas.",
+    "radminMac": "Radmin VPN darbojas tikai Windows, tāpēc no Mac tas nestrādās.",
+    "radminHint": "Radmin VPN izvēlnē „Network” izvēlies „Create network”, dod tam nosaukumu un paroli un nosūti abus draugiem, lai viņi var pievienoties.",
+    "hamachiFree": "Bezmaksas plāns atļauj 5 cilvēkus vienā tīklā.",
+    "hamachiHint": "Hamachi izveido jaunu tīklu ar ID un paroli un nosūti abus draugiem, lai viņi var tam pievienoties."
+  },
+  "lan": {
+    "same": "Savieno visus vienā tīklā",
+    "sameNote": "Tas pats Wi-Fi vai pieslēgts tam pašam maršrutētājam.",
+    "startServer": "Palaid serveri",
+    "startGame": "Palaid savu spēli",
+    "mac": "Pirmajā reizē, kad draugs pievienojas, Mac var jautāt, vai atļaut spēlei (CrossOver) ienākošos savienojumus: spied „Allow” („Atļaut”).",
+    "windows": "Pirmajā reizē Windows var jautāt, vai laist spēli cauri ugunsmūrim: atļauj privātajos tīklos. Ja draugi joprojām to neredz, Windows varbūt uzskata šo Wi-Fi par publisku: atver „Iestatījumi” → „Tīkls un internets”, atver savu Wi-Fi un izvēlies „Privāts tīkls”.",
+    "join": "Draugi pievienojas no LAN cilnes",
+    "joinNote": "Counter-Strike atver <b>Find Servers</b> un cilni <b>LAN</b>, un tavs serveris ir tur.",
+    "joinNoteNamed": "Counter-Strike atver <b>Find Servers</b> un cilni <b>LAN</b>, un tavs serveris ir tur kā „{{name}}”."
+  },
+  "direct": {
+    "open": "Atver portu maršrutētājā",
+    "openInfo": "Draugi pieslēdzas tieši tavam datoram, tāpēc pings ir viszemākais. Maršrutētājā jābūt ieslēgtam UPnP, un tas nestrādā, ja interneta pakalpojumu sniedzējs dala vienu adresi starp klientiem.",
+    "note": "Loner-Strike lūdz maršrutētājam sūtīt spēles trafiku uz šo datoru (UPnP) un atkal aizver portu, kad aptur vai izej.",
+    "elsewhereServer": "„Tieši” pašlaik ir atvērts portam {{port}}. Palaižot šeit, tas pāries uz šo serveri.",
+    "elsewhereGame": "„Tieši” pašlaik ir atvērts portam {{port}}. Palaižot šeit, tas pāries uz šo spēli.",
+    "stop": "Apturēt",
+    "stopping": "Aptur…",
+    "start": "Palaist",
+    "asking": "Jautā maršrutētājam…",
+    "shared": "Tavs interneta savienojums dala adresi ar citiem klientiem (bieži mobilajam internetam un dažiem optikas pakalpojumu sniedzējiem), tāpēc draugi tevi tieši nesasniegs. Izmanto playit.gg.",
+    "send": "Nosūti draugiem savu adresi",
+    "sendNoteWho": "Tā ir tavas mājas interneta adrese, tāpēc dalies ar to tikai ar draugiem. Iestati pievienošanās paroli sadaļā „Kas var pievienoties”.",
+    "sendNoteServer": "Tā ir tavas mājas interneta adrese, tāpēc dalies ar to tikai ar draugiem. Iestati pievienošanās paroli sadaļā „Tavs serveris”."
+  },
+  "playit": {
+    "account": "Izveido bezmaksas playit.gg kontu",
+    "accountInfo": "playit.gg laiž spēles trafiku caur saviem serveriem, tāpēc maršrutētājs nav jāaiztiek un draugiem nekas nav jāinstalē. Pings ir nedaudz augstāks nekā „Tieši”, atkarībā no tā, cik tālu ir relejs.",
+    "done": "Gatavs.",
+    "signUp": "<link>Reģistrējies playit.gg</link>, tad apstiprini e-pastu, ko viņi atsūta. Bezmaksas plāns ir pietiekams.",
+    "connect": "Pieslēdz šo datoru savam kontam",
+    "disconnect": "Atvienot",
+    "disconnecting": "Atvieno…",
+    "disconnectAsk": "Atvienoties no playit.gg? Tev to vajadzēs apstiprināt vēlreiz.",
+    "retry": "Mēģināt vēlreiz",
+    "connecting": "Savienojas…",
+    "approve": "Atver playit.gg, lai apstiprinātu šo datoru",
+    "comeBack": ", tad atgriezies.",
+    "waitingApprove": "Gaida tavu apstiprinājumu…",
+    "waitingPage": "Gaida, kad atvērsies lapa…",
+    "cancel": "Atcelt",
+    "canceling": "Atceļ…",
+    "connectBtn": "Pieslēgties playit.gg",
+    "share": "Koplietot spēli",
+    "onlyOpen": "Koplietošana darbojas tikai, kamēr Loner-Strike ir atvērts.",
+    "onceConnected": "Pieejams, kad šis dators ir pieslēgts.",
+    "elsewhereServer": "playit.gg pašlaik koplieto tavu spēli vai citu serveri. Palaižot šeit, tā pāries uz šejieni.",
+    "elsewhereGame": "playit.gg pašlaik koplieto serveri. Palaižot šeit, tā pāries uz šejieni.",
+    "stopSharing": "Apturēt koplietošanu",
+    "stopping": "Aptur…",
+    "startSharing": "Sākt koplietošanu",
+    "starting": "Sāk…"
+  },
+  "tailscale": {
+    "intro": "Vispirms palaid Tailscale un pieslēdzies tīklam, ar ko es ar tevi dalījos (tailscale.com/download).",
+    "install": "Instalē Tailscale šajā datorā",
+    "installInfo": "Tailscale ir privāts tīkls tavām ierīcēm un draugiem, ko uzaicini. Tavu spēli var sasniegt tikai cilvēki tajā; katrs draugs arī instalē Tailscale.",
+    "installed": "Instalēts.",
+    "download": "Lejupielādē Tailscale (bez maksas) un pieraksties.",
+    "turnOn": "Ieslēdz to",
+    "connectedAs": "Pieslēdzies kā {{name}}.",
+    "openApp": "Atver Tailscale lietotni un pieslēdzies.",
+    "openAppMac": "Atver Tailscale lietotni no izvēļņu joslas un pieslēdzies.",
+    "openAppWindows": "Atver Tailscale lietotni no sistēmas teknes un pieslēdzies.",
+    "after": "Pēc instalēšanas.",
+    "letIn": "Ielaid savu draugu",
+    "letInNote": "Tavs draugs arī instalē Tailscale. Tad kopīgo ar viņu šo datoru vai uzaicini viņu savā tīklā no <link>Tailscale administrēšanas konsoles</link>."
+  },
+  "server": {
+    "pwRule": "Parolēs var izmantot burtus, ciparus, - un _.",
+    "savedFor": "Saglabāts serverim {{name}}",
+    "savedServer": "Saglabāts. Stāsies spēkā, kad serveris palaidīsies.",
+    "savedApplied": "Saglabāts un piemērots spēlei",
+    "savedGame": "Saglabāts. Stāsies spēkā, kad sāksi spēli.",
+    "title": "Tavs serveris",
+    "name": "Servera nosaukums",
+    "nameInfo": "Rāda serveru pārlūkā un rezultātu tabulā.",
+    "namePlaceholder": "Piemēram, Piektdienas vakara fragi",
+    "pw": "Pievienošanās parole",
+    "pwInfo": "Tā vajadzīga katram, kas pievienojas, neatkarīgi no tā, kā viņš pieslēdzas. Ielūguma ziņojumā tā ir iekļauta.",
+    "pwPlaceholder": "Bez paroles",
+    "makeOne": "Izveidot",
+    "pwNote": "Burti, cipari, - un _. Atstāj tukšu, lai ielaistu ikvienu, kam ir adrese.",
+    "save": "Saglabāt",
+    "saving": "Saglabā…"
+  },
+  "vps": {
+    "note": "{{name}} darbojas mašīnā {{host}}, tāpēc draugi pieslēdzas tieši tam. Viņiem vajag Counter-Strike no Steam.",
+    "canJoin": "Draugi var pievienoties tagad",
+    "startServer": "Palaid serveri, un draugi varēs pievienoties",
+    "copyAddress": "Kopēt adresi",
+    "firewall": "Ja draugi nevar pieslēgties, pārbaudi, vai UDP ports {{port}} ir atvērts tava pakalpojumu sniedzēja ugunsmūrī (security list, security group vai firewall group). Uzstādīšana to atvēra pašā mašīnā, bet ne pie pakalpojumu sniedzēja."
+  },
+  "sendThis": "Nosūti šo draugiem",
+  "copyMessage": "Kopēt ziņojumu",
+  "note": "Viņiem vajag Counter-Strike no Steam. Izvēlies, kā viņi pieslēgsies.",
+  "noteServer": "Draugi pievienojas serverim {{name}}. Viņiem vajag Counter-Strike no Steam. Izvēlies, kā viņi pieslēgsies.",
+  "lanOnly": "Šis serveris ielaiž tikai cilvēkus no tava tīkla. Lai to izmantotu, sadaļā „Kas var pievienoties” izvēlies „Ikviens ar adresi” vai „Steam sarakstā”, tad saglabā.",
+  "how": "Kā draugi pieslēdzas",
+  "cantGetIn": "Draugi netiek iekšā? <link>Ko pārbaudīt</link>.",
+  "startGame": "Palaid spēli, un draugi varēs pievienoties",
+  "fullServer": "Serveris ir pilns, tāpēc draugiem nav vietas. Pievieno vairāk spēlētāju vietu tā cilnē „<tab>Pārskats</tab>”.",
+  "fullGame": "Tava spēle ir pilna, tāpēc draugiem nav vietas.",
+  "fullBots": "Serveris ir pilns ar botiem, tāpēc draugiem nav vietas.",
+  "makeRoom": "Atbrīvot vietu",
+  "makingRoom": "Atbrīvo vietu…",
+  "kicking": "Izmet botus, lai atbrīvotu vietu…",
+  "inGame": "Tavā spēlē: {{names}}",
+  "inviteHere": "Tavs ielūgums parādīsies šeit, kad draugi varēs pieslēgties."
+}

@@ -28,15 +28,15 @@ pub fn size(n: u64) -> String {
 /// Reads a whole file, refusing it before reading when it's over `max`.
 /// `what` names it for the message: "That {what} is too big: 80 MB — the most is 64 MB."
 pub fn read_file(path: &Path, what: &str, max: u64) -> Result<Vec<u8>, String> {
-    let len = std::fs::metadata(path).map_err(|_| format!("That {what} couldn't be opened."))?.len();
+    let len = std::fs::metadata(path).map_err(|_| crate::i18n::Msg::new("caps.thatCouldntBeOpened", "That {{what}} couldn't be opened.").arg("what", &what).en())?.len();
     if len > max {
-        return Err(format!("That {what} is too big: {} — the most is {}.", size(len), size(max)));
+        return Err(crate::i18n::Msg::new("caps.fileTooBigSize", "That {{what}} is too big: {{size}} — the most is {{max}}.").arg("what", &what).arg("size", &(size(len))).arg("max", &(size(max))).en());
     }
     let mut out = Vec::with_capacity(len as usize);
     // (take: the file may grow between the check and the read)
-    std::fs::File::open(path).and_then(|f| f.take(max + 1).read_to_end(&mut out)).map_err(|_| format!("That {what} couldn't be read."))?;
+    std::fs::File::open(path).and_then(|f| f.take(max + 1).read_to_end(&mut out)).map_err(|_| crate::i18n::Msg::new("caps.thatCouldntBeRead", "That {{what}} couldn't be read.").arg("what", &what).en())?;
     if out.len() as u64 > max {
-        return Err(format!("That {what} is too big — the most is {}.", size(max)));
+        return Err(crate::i18n::Msg::new("caps.fileTooBig", "That {{what}} is too big — the most is {{max}}.").arg("what", &what).arg("max", &(size(max))).en());
     }
     Ok(out)
 }
@@ -49,9 +49,9 @@ pub fn read_text(path: &Path, what: &str, max: u64) -> Result<String, String> {
 /// At most `max` bytes from a reader (a network answer, a child process); more is an error.
 pub fn read_up_to(r: impl Read, what: &str, max: u64) -> Result<Vec<u8>, String> {
     let mut out = Vec::new();
-    r.take(max + 1).read_to_end(&mut out).map_err(|_| format!("The {what} couldn't be read."))?;
+    r.take(max + 1).read_to_end(&mut out).map_err(|_| crate::i18n::Msg::new("caps.theCouldntBeRead", "The {{what}} couldn't be read.").arg("what", &what).en())?;
     if out.len() as u64 > max {
-        return Err(format!("The {what} was too big — the most is {}.", size(max)));
+        return Err(crate::i18n::Msg::new("caps.answerTooBig", "The {{what}} was too big — the most is {{max}}.").arg("what", &what).arg("max", &(size(max))).en());
     }
     Ok(out)
 }
@@ -67,22 +67,22 @@ pub fn decode_picture(bytes: &[u8], format: Option<image::ImageFormat>, max_side
     let cur = std::io::Cursor::new(bytes);
     let mut r = match format {
         Some(f) => image::ImageReader::with_format(cur, f),
-        None => image::ImageReader::new(cur).with_guessed_format().map_err(|_| "That picture couldn't be read.".to_string())?,
+        None => image::ImageReader::new(cur).with_guessed_format().map_err(|_| crate::i18n::Msg::new("caps.thatPictureCouldntBeRead", "That picture couldn't be read.").en())?,
     };
     if r.format().is_none() {
-        return Err("That isn't a picture Loner-Strike can read. Use a PNG, JPEG, BMP, TGA or WebP file.".into());
+        return Err(crate::i18n::Msg::new("caps.thatIsntAPictureLoner", "That isn't a picture Loner-Strike can read. Use a PNG, JPEG, BMP, TGA or WebP file.").en().into());
     }
     // the size from the header first, so the message can say how big it is
     let (w, h) = {
         let cur = std::io::Cursor::new(bytes);
         let probe = match format {
             Some(f) => image::ImageReader::with_format(cur, f),
-            None => image::ImageReader::new(cur).with_guessed_format().map_err(|_| "That picture couldn't be read.".to_string())?,
+            None => image::ImageReader::new(cur).with_guessed_format().map_err(|_| crate::i18n::Msg::new("caps.thatPictureCouldntBeRead", "That picture couldn't be read.").en())?,
         };
-        probe.into_dimensions().map_err(|_| "That picture looks damaged.".to_string())?
+        probe.into_dimensions().map_err(|_| crate::i18n::Msg::new("caps.thatPictureLooksDamaged", "That picture looks damaged.").en())?
     };
     if w > max_side || h > max_side {
-        return Err(format!("That picture is too big: {w}×{h} — the most is {max_side}×{max_side}."));
+        return Err(crate::i18n::Msg::new("caps.thatPictureIsTooBig", "That picture is too big: {{width}}×{{height}} — the most is {{max}}×{{max}}.").arg("width", &w).arg("height", &h).arg("max", &max_side).en());
     }
     let mut limits = image::Limits::default();
     limits.max_image_width = Some(max_side);
@@ -98,6 +98,38 @@ pub fn decode_picture(bytes: &[u8], format: Option<image::ImageFormat>, max_side
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// The words passed as {{what}}: each has a key (caps.what.*), so the panel shows it translated.
+    /// i18n::annotate finds them by their English; a new word needs a line here (scripts/i18n-rust.py).
+    const WHAT: &[crate::i18n::Msg] = &[
+        crate::i18n::Msg::new("caps.what.answer", "answer"),
+        crate::i18n::Msg::new("caps.what.demo", "demo"),
+        crate::i18n::Msg::new("caps.what.design", "design"),
+        crate::i18n::Msg::new("caps.what.fastDownloadManifest", "fast download manifest"),
+        crate::i18n::Msg::new("caps.what.file", "file"),
+        crate::i18n::Msg::new("caps.what.include", "include"),
+        crate::i18n::Msg::new("caps.what.knowledgeFile", "knowledge file"),
+        crate::i18n::Msg::new("caps.what.mapProject", "map project"),
+        crate::i18n::Msg::new("caps.what.map", "map"),
+        crate::i18n::Msg::new("caps.what.modeGraph", "mode's graph"),
+        crate::i18n::Msg::new("caps.what.nav", "nav"),
+        crate::i18n::Msg::new("caps.what.picture", "picture"),
+        crate::i18n::Msg::new("caps.what.prefabInfo", "prefab info"),
+        crate::i18n::Msg::new("caps.what.savedNav", "saved nav"),
+        crate::i18n::Msg::new("caps.what.serverList", "server list"),
+        crate::i18n::Msg::new("caps.what.sound", "sound"),
+        crate::i18n::Msg::new("caps.what.sprite", "sprite"),
+        crate::i18n::Msg::new("caps.what.statusPage", "status page"),
+    ];
+
+    #[test]
+    fn what_words_have_keys() {
+        for w in WHAT {
+            let mut v = serde_json::json!({"error": format!("The {} was too big — the most is 1 KB.", w.en())});
+            crate::i18n::annotate(&mut v);
+            assert_eq!(v["error_args"]["what_key"], w.error_json()["error_key"], "{}", w.en());
+        }
+    }
 
     fn png(w: u32, h: u32) -> Vec<u8> {
         let mut b = Vec::new();

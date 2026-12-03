@@ -13,6 +13,7 @@ import type { Vec3 } from "../viewer/coords";
 import { kitFor, madeForOf, useKits, loadKits } from "./kits";
 import { originOf, selectionBounds, useEditor } from "./store";
 import "./p5.css";
+import { fmtDate, fmtNumber, serverText, tr, Trans } from "../../../i18n";
 
 export type Contributor = { label: string; entities: number[]; brushes: number[]; share?: number; cost?: number; texture?: string; kind?: string };
 export type Bar = { id: string; name: string; used: number; max: number; pct: number; what: string; reserve?: number; contributors?: { fix: string; rows: Contributor[]; basis?: string } };
@@ -115,12 +116,12 @@ export async function budgetWarnings(): Promise<string[]> {
   const r = await getBudget();
   if (!r) return [];
   const out: string[] = [];
-  for (const b of [...(r.compile?.rows ?? []), ...r.live]) if (b.pct > 90) out.push(`${b.name}: ${b.used} of ${b.max} (${Math.round(b.pct)}%)`);
+  for (const b of [...(r.compile?.rows ?? []), ...r.live]) if (b.pct > 90) out.push(tr("editor:budgetPanel.barOver", { name: serverText(b, "name"), used: b.used, max: b.max, pct: Math.round(b.pct) }));
   const mode = await modeLoad();
   const pm = BASELINE.models + r.precache.models + (mode?.models ?? 0);
   const ps = BASELINE.sounds + r.precache.sounds + (mode?.sounds ?? 0);
-  if (pm / 512 > 0.9) out.push(`Precached models: about ${pm} of 512`);
-  if (ps / 512 > 0.9) out.push(`Precached sounds: about ${ps} of 512`);
+  if (pm / 512 > 0.9) out.push(tr("editor:budgetPanel.precachedModelsAboutCount", { count: pm }));
+  if (ps / 512 > 0.9) out.push(tr("editor:budgetPanel.precachedSoundsAboutCount", { count: ps }));
   return out;
 }
 
@@ -140,37 +141,37 @@ function BarRow({ b, open, onToggle }: { b: Bar; open: boolean; onToggle: () => 
   const t = tone(b.pct);
   return (
     <li className={`p5-bud ${t}`}>
-      <button type="button" className="p5-bud-head" aria-expanded={open} onClick={onToggle} title={`${b.what}. Click for what uses it.`}>
-        <span className="p5-bud-name">{b.name}</span>
+      <button type="button" className="p5-bud-head" aria-expanded={open} onClick={onToggle} title={tr("editor:budgetPanel.clickForWhatUses", { what: serverText(b, "what") })}>
+        <span className="p5-bud-name">{serverText(b, "name")}</span>
         <span className="p5-bud-num mono">
-          {b.used.toLocaleString("en-US")} / {b.max.toLocaleString("en-US")}
+          {fmtNumber(b.used)} / {fmtNumber(b.max)}
         </span>
-        <span className="p5-bud-track" role="meter" aria-valuemin={0} aria-valuemax={b.max} aria-valuenow={b.used} aria-label={`${b.name}: ${Math.round(b.pct)}%`}>
+        <span className="p5-bud-track" role="meter" aria-valuemin={0} aria-valuemax={b.max} aria-valuenow={b.used} aria-label={`${serverText(b, "name")}: ${Math.round(b.pct)}%`}>
           <span className="p5-bud-fill" style={{ width: `${Math.min(100, b.pct)}%` }} />
-          {b.reserve ? <span className="p5-bud-reserve" style={{ width: `${(b.reserve / b.max) * 100}%` }} title={`${b.reserve} slots the creature guard keeps free (ls_creature_reserve)`} /> : null}
+          {b.reserve ? <span className="p5-bud-reserve" style={{ width: `${(b.reserve / b.max) * 100}%` }} title={tr("editor:budgetPanel.slotsTheCreatureGuardKeeps", { count: b.reserve })} /> : null}
         </span>
         <span className="p5-bud-pct mono">{Math.round(b.pct)}%</span>
       </button>
       {open && b.contributors && (
         <div className="p5-bud-more">
-          {b.contributors.fix && <p className="small-note">{b.contributors.fix}</p>}
-          {b.contributors.basis && <p className="small-note muted">Shares are {b.contributors.basis}.</p>}
+          {b.contributors.fix && <p className="small-note">{serverText(b.contributors, "fix")}</p>}
+          {b.contributors.basis && <p className="small-note muted">{tr("editor:budgetPanel.sharesEstimate")}</p>}
           {b.contributors.rows.length ? (
             <ul>
               {b.contributors.rows.map((c, i) => (
                 <li key={i}>
-                  <span className="p5-bud-clabel">{c.label}</span>
+                  <span className="p5-bud-clabel">{serverText(c, "label")}</span>
                   {c.share != null && <span className="muted mono">{c.share}%</span>}
                   {c.entities.length + c.brushes.length > 0 && (
-                    <button type="button" className="btn small" onClick={() => pick(c)} title="Select it in the map and look at it">
-                      Pick
+                    <button type="button" className="btn small" onClick={() => pick(c)} title={tr("editor:budgetPanel.selectItInTheMap")}>
+                      {tr("editor:budgetPanel.pick")}
                     </button>
                   )}
                 </li>
               ))}
             </ul>
           ) : (
-            <p className="small-note muted">Nothing in particular.</p>
+            <p className="small-note muted">{tr("editor:budgetPanel.nothingInParticular")}</p>
           )}
         </div>
       )}
@@ -206,7 +207,7 @@ export function BudgetPanel() {
     return (
       <section className="tools-panel p5-budget">
         <p className="small-note muted" role="status">
-          <span className="spinner" aria-hidden="true" /> Counting…
+          <span className="spinner" aria-hidden="true" /> {tr("editor:budgetPanel.counting2")}
         </p>
       </section>
     );
@@ -217,50 +218,58 @@ export function BudgetPanel() {
   const pre: Bar[] = [
     {
       id: "pre_models",
-      name: "Precached models",
+      name: tr("editor:budgetPanel.precachedModels"),
       used: pm,
       max: 512,
       pct: (pm / 512) * 100,
       reserve: RESERVE.models,
-      what: `the game, map and plugins before creatures (about ${BASELINE.models}, measured by Y), this map's ${r.precache.models} (models, sprites and ${r.precache.inlineModels} brush entities)${mode ? `, and ${mode.label}'s ${mode.models}` : ""}; the striped end is the guard's reserve of ${RESERVE.models}`,
-      contributors: { fix: "Use fewer different models and sprites; each brush entity counts too (func_detail doesn't).", rows: r.precache.modelRows.map((c) => ({ ...c, label: `${c.label}${c.entities.length ? ` (${c.entities.length}×)` : ""}` })) },
+      what: mode
+        ? tr("editor:budgetPanel.modelsWhatMode", { base: BASELINE.models, map: r.precache.models, brushEntities: r.precache.inlineModels, mode: mode.label, modeCount: mode.models, reserve: RESERVE.models })
+        : tr("editor:budgetPanel.modelsWhat", { base: BASELINE.models, map: r.precache.models, brushEntities: r.precache.inlineModels, reserve: RESERVE.models }),
+      contributors: { fix: tr("editor:budgetPanel.modelsFix"), rows: r.precache.modelRows.map((c) => ({ ...c, label: `${c.label}${c.entities.length ? ` (${c.entities.length}×)` : ""}` })) },
     },
     {
       id: "pre_sounds",
-      name: "Precached sounds",
+      name: tr("editor:budgetPanel.precachedSounds"),
       used: ps,
       max: 512,
       pct: (ps / 512) * 100,
       reserve: RESERVE.sounds,
-      what: `the game, map and plugins before creatures (about ${BASELINE.sounds}, measured by Y), this map's ${r.precache.sounds}${mode ? `, and ${mode.label}'s ${mode.sounds} (2 sounds per kind)` : ""}; the striped end is the guard's reserve of ${RESERVE.sounds}`,
-      contributors: { fix: "Reuse the same sounds on doors, buttons and ambient_generics; a creature type brings all its sounds.", rows: r.precache.soundRows.map((c) => ({ ...c, label: `${c.label}${c.entities.length ? ` (${c.entities.length}×)` : ""}` })) },
+      what: mode
+        ? tr("editor:budgetPanel.soundsWhatMode", { base: BASELINE.sounds, map: r.precache.sounds, mode: mode.label, modeCount: mode.sounds, reserve: RESERVE.sounds })
+        : tr("editor:budgetPanel.soundsWhat", { base: BASELINE.sounds, map: r.precache.sounds, reserve: RESERVE.sounds }),
+      contributors: { fix: tr("editor:budgetPanel.soundsFix"), rows: r.precache.soundRows.map((c) => ({ ...c, label: `${c.label}${c.entities.length ? ` (${c.entities.length}×)` : ""}` })) },
     },
   ];
   const red = [...(r.compile?.rows ?? []), ...r.live, ...pre].filter((b) => b.pct > 90).length;
   return (
-    <section className="tools-panel p5-budget" aria-label="Budget">
+    <section className="tools-panel p5-budget" aria-label={tr("editor:budgetPanel.budget")}>
       <div className="row">
-        {red > 0 ? <strong className="p5-bud-alert">{red} over 90%: Playtest and Publish will ask first.</strong> : <span className="small-note muted">Green: room to spare. Yellow over 75%, red over 90%.</span>}
+        {red > 0 ? <strong className="p5-bud-alert">{tr("editor:budgetPanel.over90PlaytestAndPublish", { count: red })}</strong> : <span className="small-note muted">{tr("editor:budgetPanel.greenRoomToSpareYellow")}</span>}
         <span className="push" />
-        {busy && <span className="spinner" aria-label="Counting" />}
-        <button type="button" className="btn small" disabled={busy} onClick={() => setN((x) => x + 1)} title="Count again (and read the last compile)">
-          Refresh
+        {busy && <span className="spinner" aria-label={tr("editor:budgetPanel.counting")} />}
+        <button type="button" className="btn small" disabled={busy} onClick={() => setN((x) => x + 1)} title={tr("editor:budgetPanel.countAgainAndRead")}>
+          {tr("editor:budgetPanel.refresh")}
         </button>
       </div>
 
-      <h4>Precache</h4>
+      <h4>{tr("editor:budgetPanel.precache")}</h4>
       <p className="small-note">
         {mode ? (
           <>
-            {mode.label}
-            {mode.roster.length ? ` with this roster (${mode.roster.join(", ")})` : ""}: <b>{Math.max(0, 512 - RESERVE.sounds - ps)} sounds</b> and <b>{Math.max(0, 512 - RESERVE.models - pm)} models</b> of headroom (after the guard's reserve).
+            <Trans
+              t={tr}
+              k={mode.roster.length ? "editor:budgetPanel.headroomRoster" : "editor:budgetPanel.headroomMode"}
+              vars={{ mode: mode.label, roster: mode.roster.join(", "), sounds: Math.max(0, 512 - RESERVE.sounds - ps), models: Math.max(0, 512 - RESERVE.models - pm) }}
+              components={{ b: <b /> }}
+            />
           </>
         ) : (
           <>
-            <b>{Math.max(0, 512 - RESERVE.sounds - ps)} sounds</b> and <b>{Math.max(0, 512 - RESERVE.models - pm)} models</b> of headroom after the guard's reserve (no mode chosen: Gameplay › Mode kits › Made for adds its creatures).
+            <Trans t={tr} k="editor:budgetPanel.headroomNoMode" vars={{ sounds: Math.max(0, 512 - RESERVE.sounds - ps), models: Math.max(0, 512 - RESERVE.models - pm) }} components={{ b: <b /> }} />
           </>
         )}{" "}
-        <span className="muted">The game's share is Y's measurement on a Loner-Strike map; stock maps differ.</span>
+        <span className="muted">{tr("editor:budgetPanel.gameShare")}</span>
       </p>
       <ul className="p5-bud-list">
         {pre.map((b) => (
@@ -268,18 +277,18 @@ export function BudgetPanel() {
         ))}
       </ul>
 
-      <h4>As you build</h4>
+      <h4>{tr("editor:budgetPanel.asYouBuild")}</h4>
       <ul className="p5-bud-list">
         {r.live.map((b) => (
           <BarRow key={b.id} b={b} open={open === b.id} onToggle={() => toggle(b.id)} />
         ))}
       </ul>
 
-      <h4>Last compile</h4>
+      <h4>{tr("editor:budgetPanel.lastCompile")}</h4>
       {r.compile ? (
         <>
           <p className="small-note muted">
-            {r.compile.map ?? r.map}, {new Date(r.compile.when * 1000).toLocaleString("en-US")}. Compile again to update it.
+            {r.compile.map ?? r.map}, {fmtDate(r.compile.when * 1000, { dateStyle: "medium", timeStyle: "short" })}{tr("editor:budgetPanel.compileAgainToUpdate")}
           </p>
           <ul className="p5-bud-list">
             {r.compile.rows.map((b) => (
@@ -288,7 +297,7 @@ export function BudgetPanel() {
           </ul>
         </>
       ) : (
-        <p className="small-note muted">This map hasn't been compiled yet: planes, clipnodes, faces, leaves and lighting show here after a compile (Compile panel, or F5 Playtest).</p>
+        <p className="small-note muted">{tr("editor:budgetPanel.thisMapHasntBeenCompiled")}</p>
       )}
     </section>
   );

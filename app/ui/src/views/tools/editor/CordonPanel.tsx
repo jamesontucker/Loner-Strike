@@ -13,6 +13,7 @@ import { cordonOf, setCordon, viewBox } from "./extras";
 import { selectionBounds, useEditor } from "./store";
 import "./p4.css";
 import "./dialog.css";
+import { tr } from "../../../i18n";
 
 const fmt = (v: Vec3) => v.map((x) => Math.round(x)).join(" ");
 
@@ -30,21 +31,21 @@ export function CordonPanel({ disabled }: { disabled?: boolean }) {
   const c = cordonOf(doc);
   const hasSel = sel.brushes.length + sel.entities.length > 0;
   const on = c.on && c.boxes.length > 0;
-  const summary = !c.boxes.length ? "Whole map" : `${on ? "Only inside" : "Off:"} ${c.boxes.length === 1 ? "1 box" : `${c.boxes.length} boxes`}, ${c.seal === "black" ? "black" : "sky"} seal${c.keepLights ? ", lights kept" : ""}`;
+  const summary = !c.boxes.length ? tr("editor:cordonPanel.wholeMap") : tr(`editor:cordonPanel.summary.${on ? "on" : "off"}.${c.seal === "black" ? "black" : "sky"}${c.keepLights ? "Lights" : ""}`, { count: c.boxes.length });
   return (
     <div className="p4-cordon-line">
-      <label className="ed-check" title={c.boxes.length ? "Compile only what's inside the boxes (faster). Everything outside is dimmed in the view." : "Add a box first"}>
+      <label className="ed-check" title={c.boxes.length ? tr("editor:cordonPanel.compileOnlyWhatsInside") : tr("editor:cordonPanel.addABoxFirst")}>
         <input type="checkbox" checked={on} disabled={disabled || !c.boxes.length} onChange={(e) => void setCordon({ on: e.target.checked })} />
         <span className="ed-ellipsis" title={summary}>
           Cordon: {summary}
         </span>
       </label>
       <span className="p4-actions">
-        <button type="button" className="btn small" disabled={disabled || !hasSel} title={hasSel ? "Compile only a box round what's picked" : "Pick something first"} onClick={() => { const b = fromSelection(); if (b) void setCordon({ boxes: [b], on: true }); }}>
-          Box round what's picked
+        <button type="button" className="btn small" disabled={disabled || !hasSel} title={hasSel ? tr("editor:cordonPanel.compileOnlyABoxRound") : tr("editor:cordonPanel.pickSomethingFirst")} onClick={() => { const b = fromSelection(); if (b) void setCordon({ boxes: [b], on: true }); }}>
+          {tr("editor:cordonPanel.boxRoundWhatsPicked")}
         </button>
         <button type="button" className="btn small" disabled={disabled} onClick={() => setOpen(true)}>
-          Cordon…
+          {tr("editor:cordonPanel.cordon2")}
         </button>
       </span>
       {open && <CordonDialog onClose={() => setOpen(false)} />}
@@ -59,38 +60,38 @@ function CordonDialog({ onClose }: { onClose: () => void }) {
   const hasSel = sel.brushes.length + sel.entities.length > 0;
   const [msg, setMsg] = useState<string | null>(null);
   const add = (b: CordonBox | null, replace: boolean) => {
-    if (!b) return setMsg("Pick some brushes or entities first.");
+    if (!b) return setMsg(tr("editor:cordonPanel.pickSomeBrushesOrEntities"));
     setMsg(null);
     void setCordon({ boxes: replace ? [b] : [...c.boxes, b].slice(0, 32), on: true });
   };
   const fromView = () => {
     const b = doc ? viewBox(doc.bounds) : null;
-    if (!b) return setMsg("Open a view of the map first.");
+    if (!b) return setMsg(tr("editor:cordonPanel.openAView"));
     add(b, false);
   };
   return (
     <EditorDialog
-      title="Cordon"
-      subtitle="Compile only part of the map: what's inside the boxes, sealed off. Kept with the project."
+      title={tr("editor:cordonPanel.cordon")}
+      subtitle={tr("editor:cordonPanel.compileOnlyPart")}
       onClose={onClose}
-      closeLabel="Done"
+      closeLabel={tr("toolsCommon:done")}
       error={msg}
       secondary={
         <label className="ed-check">
-          <input type="checkbox" checked={c.on && c.boxes.length > 0} disabled={!c.boxes.length} onChange={(e) => void setCordon({ on: e.target.checked })} /> Compile only inside the boxes
+          <input type="checkbox" checked={c.on && c.boxes.length > 0} disabled={!c.boxes.length} onChange={(e) => void setCordon({ on: e.target.checked })} /> {tr("editor:cordonPanel.compileOnlyInsideTheBoxes")}
         </label>
       }
     >
-      <DialogSection title="Boxes" aside={<span className="small-note muted">{c.boxes.length} of 32</span>}>
+      <DialogSection title={tr("editor:cordonPanel.boxes")} aside={<span className="small-note muted">{c.boxes.length} of 32</span>}>
         <div className="ed-inline">
-          <button type="button" className="btn small" disabled={!hasSel} title="One box round what's picked (replaces the others)" onClick={() => add(fromSelection(), true)}>
-            Round what's picked
+          <button type="button" className="btn small" disabled={!hasSel} title={tr("editor:cordonPanel.oneBoxRoundWhatsPicked")} onClick={() => add(fromSelection(), true)}>
+            {tr("editor:cordonPanel.roundWhatsPicked")}
           </button>
-          <button type="button" className="btn small" disabled={!hasSel} title="Another box round what's picked, compiled with the others" onClick={() => add(fromSelection(), false)}>
-            Add one round what's picked
+          <button type="button" className="btn small" disabled={!hasSel} title={tr("editor:cordonPanel.anotherBoxRoundWhatsPicked")} onClick={() => add(fromSelection(), false)}>
+            {tr("editor:cordonPanel.addOneRoundWhatsPicked")}
           </button>
-          <button type="button" className="btn small" title="A box round what the view shows (flat views: all of it; 3D: where the camera looks)" onClick={fromView}>
-            Add one from the view
+          <button type="button" className="btn small" title={tr("editor:cordonPanel.aBoxRound")} onClick={fromView}>
+            {tr("editor:cordonPanel.addOneFromTheView")}
           </button>
         </div>
         {c.boxes.length ? (
@@ -100,39 +101,39 @@ function CordonDialog({ onClose }: { onClose: () => void }) {
                 <span className="mono" title={`${fmt(b.min)} to ${fmt(b.max)}`}>
                   {i + 1}. {fmt(b.min)} → {fmt(b.max)}
                 </span>
-                <button type="button" className="btn small icon" aria-label={`Remove box ${i + 1}`} title="Remove this box" onClick={() => void setCordon({ boxes: c.boxes.filter((_, j) => j !== i), on: c.boxes.length > 1 && c.on })}>
+                <button type="button" className="btn small icon" aria-label={tr("editor:cordonPanel.removeBox", { number: i + 1 })} title={tr("editor:cordonPanel.removeThisBox")} onClick={() => void setCordon({ boxes: c.boxes.filter((_, j) => j !== i), on: c.boxes.length > 1 && c.on })}>
                   ×
                 </button>
               </li>
             ))}
           </ul>
         ) : (
-          <p className="small-note muted">No boxes yet: the whole map compiles.</p>
+          <p className="small-note muted">{tr("editor:cordonPanel.noBoxesYetTheWhole")}</p>
         )}
         {c.boxes.length > 0 && (
           <button type="button" className="btn small" onClick={() => void setCordon({ boxes: [], on: false })}>
-            Remove all boxes
+            {tr("editor:cordonPanel.removeAllBoxes")}
           </button>
         )}
       </DialogSection>
-      <DialogSection title="How it's closed off" cols={2}>
-        <Field label="Seal" hint="Sky lets the sun in (outdoor areas). Black keeps the light as it is in the whole map (indoors).">
+      <DialogSection title={tr("editor:cordonPanel.howItsClosedOff")} cols={2}>
+        <Field label={tr("editor:cordonPanel.seal")} hint={tr("editor:cordonPanel.skyLetsTheSun")}>
           {(id) => (
             <select id={id} value={c.seal} onChange={(e) => void setCordon({ seal: e.target.value as "sky" | "black" })}>
-              <option value="sky">Sky (outdoors)</option>
-              <option value="black">Black (indoors)</option>
+              <option value="sky">{tr("editor:cordonPanel.skyOutdoors")}</option>
+              <option value="black">{tr("editor:cordonPanel.blackIndoors")}</option>
             </select>
           )}
         </Field>
-        <Field label="Lights" hint="Lights up to 1024 units outside a box come along: the box grows to take them in, with what's between, so the area is lit as in the whole map.">
+        <Field label={tr("editor:cordonPanel.lights")} hint={tr("editor:cordonPanel.lightsUpTo1024Units")}>
           {(id) => (
             <label className="ed-check" htmlFor={id}>
-              <input id={id} type="checkbox" checked={c.keepLights} onChange={(e) => void setCordon({ keepLights: e.target.checked })} /> Keep lights from outside
+              <input id={id} type="checkbox" checked={c.keepLights} onChange={(e) => void setCordon({ keepLights: e.target.checked })} /> {tr("editor:cordonPanel.keepLightsFromOutside")}
             </label>
           )}
         </Field>
       </DialogSection>
-      <p className="small-note muted">Touching boxes are joined. Links (target → targetname) crossing a box's edge are listed after compiling. Playtest puts you inside: at the 3D camera if it's in a box, else on a floor.</p>
+      <p className="small-note muted">{tr("editor:cordonPanel.touchingBoxesAreJoinedLinks")}</p>
     </EditorDialog>
   );
 }

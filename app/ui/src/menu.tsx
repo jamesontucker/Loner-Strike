@@ -6,6 +6,7 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { zoom } from "./ui";
+import { tr } from "./i18n";
 
 export type MenuItem = {
   label: string;
@@ -131,7 +132,7 @@ export function Menu({
         {running ? (
           <>
             <span className="spinner" aria-hidden="true" />
-            {running.busyLabel ?? "Sending…"}
+            {running.busyLabel ?? tr("common:shared.sending")}
           </>
         ) : (
           <>
@@ -161,7 +162,7 @@ export function Menu({
                   }}
                 >
                   <span className="tick" aria-hidden="true">{i.busy ? <span className="spinner" /> : i.pressed ? "✓" : ""}</span>
-                  {i.busy ? i.busyLabel ?? "Sending…" : i.label}
+                  {i.busy ? i.busyLabel ?? tr("common:shared.sending") : i.label}
                 </button>
               ))}
               {g.note && <div className="qmenu-note" id={`${id}-n${n}`} role="presentation">{g.note}</div>}

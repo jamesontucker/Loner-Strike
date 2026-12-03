@@ -154,7 +154,7 @@ fn shipped(res: &std::path::Path, rel: &str) -> Result<(String, Vec<u8>), String
     let want = want.split_whitespace().next().unwrap_or("").to_ascii_lowercase();
     let have: String = Sha256::digest(&bytes).iter().map(|b| format!("{b:02x}")).collect();
     if want.len() != 64 || want != have || !bytes.starts_with(b"\x7fELF\x02") {
-        return Err("The app's copy of the voice program doesn't match its checksum. Reinstalling the app should fix it.".into());
+        return Err(crate::i18n::Msg::new("voice.appsCopyVoiceProgram", "The app's copy of the voice program doesn't match its checksum. Reinstalling the app should fix it.").en().into());
     }
     Ok((have, bytes))
 }
@@ -171,7 +171,7 @@ fn send_program(r: &RemoteInfo, bin: &str, sha: &str, bytes: &[u8]) -> Result<()
     let n = shell_quote(&new);
     let (code, out) = remote::exec(r, &format!("cd \"$HOME\" && [ \"$(sha256sum {n} | cut -c1-64)\" = {} ] && chmod 755 {n} && mv -f {n} {q}", shell_quote(sha)))?;
     if code != 0 {
-        return Err(format!("The voice program didn't arrive whole on the server ({}). Try again.", out.trim()));
+        return Err(crate::i18n::Msg::new("voice.theVoiceProgramDidntArrive", "The voice program didn't arrive whole on the server ({{details}}). Try again.").arg("details", &out.trim()).en());
     }
     Ok(())
 }
@@ -304,7 +304,11 @@ fn remote_apply(e: &Entry, on: bool, res: &std::path::Path) -> Result<(), String
         }
     })?;
     if code != 0 {
-        return Err(format!("Couldn't {} voice on the server ({last}). Try again; if it keeps failing, check the server's Security and health panel.", if on { "set up" } else { "turn off" }));
+        return Err(if on {
+            crate::i18n::Msg::new("voice.setUpFailed", "Couldn't set up voice on the server ({{reason}}). Try again; if it keeps failing, check the server's Security and health panel.").arg("reason", &last).en()
+        } else {
+            crate::i18n::Msg::new("voice.turnOffFailed", "Couldn't turn off voice on the server ({{reason}}). Try again; if it keeps failing, check the server's Security and health panel.").arg("reason", &last).en()
+        });
     }
     Ok(())
 }
@@ -414,10 +418,10 @@ pub fn cpu_too_old() -> Option<&'static str> {
 /// Starts ls-voice for a server on this computer, once the server answers.
 pub fn start(e: &Entry) -> Result<(), String> {
     if e.remote.is_some() {
-        return Err("Voice on a Linux server is set up from its page.".into());
+        return Err(crate::i18n::Msg::new("voice.voiceOnALinuxServer", "Voice on a Linux server is set up from its page.").en().into());
     }
     if !installed() {
-        return Err("Install bot voice commands first, from this tab.".into());
+        return Err(crate::i18n::Msg::new("voice.installBotVoiceCommandsFirst", "Install bot voice commands first, from this tab.").en().into());
     }
     let exe = program("ls-voice", "voice-agent").ok_or(
         "The voice program is missing from the app. An antivirus may have removed it: allow Loner-Strike's folder in it, then reinstall Loner-Strike.",
@@ -443,8 +447,8 @@ pub fn start(e: &Entry) -> Result<(), String> {
             std::thread::sleep(Duration::from_secs(2));
         }
         let result = match (up, servers::get(&id)) {
-            (false, _) => Err("The server didn't come up, so voice wasn't started.".to_string()),
-            (true, None) => Err("That server isn't there any more.".to_string()),
+            (false, _) => Err(crate::i18n::Msg::new("voice.serverDidntComeVoice", "The server didn't come up, so voice wasn't started.").en()),
+            (true, None) => Err(crate::i18n::Msg::new("crashes.serverIsntMore", "That server isn't there any more.").en()),
             // (turned off, or off and on again, while it waited: not this one's to start)
             (true, Some(_)) if !with_runs(|r| r.owns(&id, waiter)) => return,
             (true, Some(e)) => spawn(&e, &exe),
@@ -484,7 +488,7 @@ fn spawn(e: &Entry, exe: &PathBuf) -> Result<Child, String> {
         end_leftover(e);
     }
     if std::net::UdpSocket::bind(("127.0.0.1", port)).is_err() {
-        return Err(format!("Port {port} on this computer is in use by another program, so voice couldn't start."));
+        return Err(crate::i18n::Msg::new("voice.portComputerUseAnother", "Port {{port}} on this computer is in use by another program, so voice couldn't start.").arg("port", &port).en());
     }
     let log = std::fs::File::create(e.dir.join(OUT_LOG)).map_err(|err| err.to_string())?;
     sys::command(exe)
@@ -494,7 +498,7 @@ fn spawn(e: &Entry, exe: &PathBuf) -> Result<Child, String> {
         .stdout(log.try_clone().map_err(|err| err.to_string())?)
         .stderr(log)
         .spawn()
-        .map_err(|err| format!("Voice didn't start ({err}). Try turning it off and on again, or Remove and install it again."))
+        .map_err(|err| crate::i18n::Msg::new("voice.voiceDidntStartTryTurning", "Voice didn't start ({{reason}}). Try turning it off and on again, or Remove and install it again.").arg("reason", &err).en())
         .inspect(|child| {
             let _ = std::fs::write(pid_file(e), child.id().to_string());
         })
@@ -625,14 +629,14 @@ fn start_install() -> Result<(), String> {
     {
         let mut busy = INSTALLING.lock().unwrap();
         if busy.is_some() {
-            return Err("It's being installed already.".into());
+            return Err(crate::i18n::Msg::new("voice.itsBeingInstalledAlready", "It's being installed already.").en().into());
         }
         *busy = Some(Instant::now());
     }
     *INSTALL_ERROR.lock().unwrap() = None;
     *PROGRESS.lock().unwrap() = 0.0;
     std::thread::spawn(|| {
-        let r = std::panic::catch_unwind(install).unwrap_or_else(|_| Err("Something went wrong installing it. Try again.".into()));
+        let r = std::panic::catch_unwind(install).unwrap_or_else(|_| Err(crate::i18n::Msg::new("voice.somethingWentWrongInstalling", "Something went wrong installing it. Try again.").en().into()));
         *INSTALL_ERROR.lock().unwrap() = r.err();
         *INSTALLING.lock().unwrap() = None;
     });
@@ -642,7 +646,7 @@ fn start_install() -> Result<(), String> {
 /// The download itself (start_install has marked it as going).
 fn install() -> Result<(), String> {
     let result = (|| {
-        std::fs::create_dir_all(dir()).map_err(|err| format!("Couldn't make a folder for the models ({err}). Check there's free disk space and try again."))?;
+        std::fs::create_dir_all(dir()).map_err(|err| crate::i18n::Msg::new("voice.couldntMakeFolderModels", "Couldn't make a folder for the models ({{reason}}). Check there's free disk space and try again.").arg("reason", &err).en())?;
         let whole = (MODEL_BYTES + INTENT_BYTES) as f64;
         let speech = MODEL_BYTES as f64 / whole;
         for (url, sha, what, to, from, share) in [
@@ -652,7 +656,7 @@ fn install() -> Result<(), String> {
             let got = crate::setup::fetch::download(url, Some(sha), what, &Download { from, share })?;
             // (moved, not copied: no second copy of a few hundred MB on the disk)
             if std::fs::rename(&got, &to).is_err() {
-                std::fs::copy(&got, &to).map_err(|err| format!("Couldn't save {what} ({err})."))?;
+                std::fs::copy(&got, &to).map_err(|err| crate::i18n::Msg::new("voice.couldntSave", "Couldn't save {{what}} ({{reason}}).").arg("what", &what).arg("reason", &err).en())?;
                 let _ = std::fs::remove_file(&got);
             }
             let _ = std::fs::remove_file(&got);
@@ -676,7 +680,7 @@ fn uninstall() -> Result<(), String> {
     match std::fs::remove_dir_all(dir()) {
         Ok(()) => Ok(()),
         Err(err) if err.kind() == std::io::ErrorKind::NotFound => Ok(()),
-        Err(err) => Err(format!("Couldn't delete the models ({err}). Stop any server using voice and try again.")),
+        Err(err) => Err(crate::i18n::Msg::new("voice.couldntDeleteTheModelsStop", "Couldn't delete the models ({{reason}}). Stop any server using voice and try again.").arg("reason", &err).en()),
     }
 }
 
@@ -690,12 +694,12 @@ async fn blocking(f: impl FnOnce() -> Result<Value, String> + Send + 'static) ->
     match tokio::task::spawn_blocking(f).await {
         Ok(Ok(v)) => (StatusCode::OK, Json(v)),
         Ok(Err(e)) => (StatusCode::OK, Json(json!({"error": e}))),
-        Err(_) => (StatusCode::OK, Json(json!({"error": "Loner-Strike hit an internal error. Try again, and copy the diagnostics from Settings if it keeps happening."}))),
+        Err(_) => (StatusCode::OK, Json(json!({"error": crate::i18n::Msg::new("extras.lonerStrikeHitAnInternal", "Loner-Strike hit an internal error. Try again, and copy the diagnostics from Settings if it keeps happening.").en()}))),
     }
 }
 
 fn entry(id: &str) -> Result<Entry, String> {
-    servers::get(id).ok_or_else(|| "That server isn't there any more.".to_string())
+    servers::get(id).ok_or_else(|| crate::i18n::Msg::new("crashes.serverIsntMore", "That server isn't there any more.").en())
 }
 
 async fn api_status(UrlPath(id): UrlPath<String>) -> (StatusCode, Json<Value>) {
@@ -727,7 +731,7 @@ async fn api_save(State(st): State<Shared>, UrlPath(id): UrlPath<String>, header
             return Ok(status(&entry(&id)?));
         }
         if req.enabled && !installed() {
-            return Err("Install bot voice commands first, from this tab.".into());
+            return Err(crate::i18n::Msg::new("voice.installBotVoiceCommandsFirst", "Install bot voice commands first, from this tab.").en().into());
         }
         servers::edit(|l| {
             if let Some(x) = l.iter_mut().find(|x| x.id == id) {
@@ -755,7 +759,7 @@ async fn api_addon(UrlPath(action): UrlPath<String>, headers: HeaderMap, on: Opt
         match action.as_str() {
             "install" => start_install()?,
             "uninstall" => uninstall()?,
-            _ => return Err("Unknown action.".into()),
+            _ => return Err(crate::i18n::Msg::new("community.unknownAction", "Unknown action.").en().into()),
         }
         Ok(json!({"ok": true, "installed": installed()}))
     })

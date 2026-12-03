@@ -1,0 +1,196 @@
+{
+  "method": {
+    "lan": {
+      "name": "Dieses Netzwerk",
+      "blurb": "Freunde im selben Raum oder im selben WLAN",
+      "tag": "LAN-Party"
+    },
+    "direct": {
+      "name": "Direkt",
+      "blurb": "Dein Router öffnet den Port selbst. Bester Ping, nichts zu installieren",
+      "tag": "UPnP"
+    },
+    "playit": {
+      "blurb": "Ein kostenloses Relay. Freunde installieren nichts"
+    },
+    "tailscale": {
+      "blurb": "Ein privates Netzwerk, dem alle beitreten"
+    },
+    "zerotier": {
+      "blurb": "Ein virtuelles LAN, dem alle beitreten"
+    },
+    "radmin": {
+      "blurb": "Ein virtuelles LAN für Gamer",
+      "tag": "Nur Windows"
+    },
+    "hamachi": {
+      "blurb": "Ein älteres virtuelles LAN. Bis zu 5 Leute kostenlos"
+    }
+  },
+  "busy": {
+    "connect": "Verbindet mit playit.gg…",
+    "disconnect": "Trennt die Verbindung zu playit.gg…",
+    "cancel": "Bricht ab…",
+    "start": "Teilen startet…",
+    "stop": "Teilen wird gestoppt…",
+    "server": "Dein Server wird gespeichert…",
+    "method": "Verbindungsart wird gewechselt…",
+    "other": "Arbeitet…"
+  },
+  "vlanInfo": {
+    "zerotier": "ZeroTier verbindet eure Computer über das Internet zu einem privaten Netzwerk, sodass dein Spiel im LAN-Tab deiner Freunde erscheint, als wärt ihr im selben Raum. Alle installieren es und treten deinem Netzwerk bei.",
+    "radmin": "Radmin VPN ist ein kostenloses virtuelles LAN für Windows, beliebt für alte Spiele. Alle installieren es und treten deinem Netzwerk bei, dann erscheint dein Spiel in ihrem LAN-Tab.",
+    "hamachi": "Hamachi ist ein älteres virtuelles LAN, das viele noch für Spiele nutzen. Alle treten deinem Netzwerk mit seiner ID und seinem Passwort bei; kostenlose Netzwerke fassen 5 Leute."
+  },
+  "invite": {
+    "join": "Komm in mein Spiel ({{game}}).",
+    "joinNamed": "Komm in mein {{game}}-Spiel „{{name}}“.",
+    "lanTab": "Öffne im Spiel „Server suchen“, dann „LAN“, und joine. Oder öffne die Konsole (~) und tippe:",
+    "browser": "Füg das in die Adressleiste deines Browsers ein, dann öffnet Steam das Spiel und joint:",
+    "console": "Oder öffne im Spiel die Konsole (~) und tippe:",
+    "password": "Passwort: {{pw}}",
+    "firstTime": "Beim ersten Joinen werden meine Maps heruntergeladen, das kann eine Minute dauern."
+  },
+  "copied": "Kopiert",
+  "copyFailed": "Kopieren fehlgeschlagen. Markiere den Text und kopiere ihn selbst.",
+  "noAddress": "Die Netzwerkadresse dieses Computers wurde nicht gefunden.",
+  "which": {
+    "title": "Dein Spiel oder ein dedizierter Server",
+    "yours": "Freunde joinen dein Spiel, das du gerade spielst: Dein Spiel ist der Server. Wenn du rausgehst, das Spiel wechselst oder dein Spiel abstürzt, fliegen alle raus.",
+    "dedicated": "Für eine größere Gruppe oder einen ganzen Abend starte einen dedizierten Server: Er läuft von selbst weiter, auf diesem Computer oder einer gemieteten Maschine, während du spielst wie alle anderen.",
+    "make": "Dedizierten Server erstellen",
+    "which": "Was soll ich nehmen?"
+  },
+  "changeFailed": "Teilen konnte nicht geändert werden. Versuch es nochmal.",
+  "unreachable": "Die App ist nicht erreichbar.",
+  "opening": "Bittet deinen Router, den Port zu öffnen…",
+  "closing": "Port auf deinem Router wird geschlossen…",
+  "titleServer": "Wer joinen darf",
+  "title": "Mit Freunden spielen",
+  "notInVersion": "Teilen gibt es in dieser Version der App noch nicht.",
+  "loadFailed": "Konnte nicht laden, wie Freunde sich verbinden.",
+  "vlan": {
+    "intro": "Lass zuerst {{app}} laufen und tritt meinem Netzwerk bei ({{site}}).",
+    "install": "{{app}} installieren",
+    "running": "Läuft.",
+    "download": "<link>Lade {{app}} herunter</link> (kostenlos), auf diesem Computer und bei jedem Freund.",
+    "make": "Netzwerk erstellen und teilen",
+    "start": "Dein Spiel starten",
+    "seeLan": "Im selben {{app}}-Netzwerk sehen Freunde deinen Server im Tab <b>LAN</b> unter <b>Server suchen</b>, oder sie nutzen die Adresse unten.",
+    "zerotierHint": "Erstell ein kostenloses Netzwerk auf my.zerotier.com, tritt ihm in der ZeroTier-App mit seiner Network ID bei und schick Freunden die ID. Bestätige sie in der Mitgliederliste des Netzwerks, wenn sie beitreten.",
+    "radminMac": "Radmin VPN läuft nur unter Windows, also geht es nicht von einem Mac aus.",
+    "radminHint": "Wähle in Radmin VPN im Menü Netzwerk die Option Netzwerk erstellen, gib ihm einen Namen und ein Passwort und schick beides deinen Freunden, damit sie beitreten können.",
+    "hamachiFree": "Der kostenlose Tarif erlaubt 5 Leute pro Netzwerk.",
+    "hamachiHint": "Erstell in Hamachi ein neues Netzwerk mit ID und Passwort und schick beides deinen Freunden, damit sie beitreten können."
+  },
+  "lan": {
+    "same": "Bring alle ins selbe Netzwerk",
+    "sameNote": "Selbes WLAN oder am selben Router eingesteckt.",
+    "startServer": "Server starten",
+    "startGame": "Dein Spiel starten",
+    "mac": "Wenn ein Freund zum ersten Mal joint, fragt dein Mac vielleicht, ob eingehende Verbindungen für das Spiel (CrossOver) erlaubt werden sollen: Klick auf Erlauben.",
+    "windows": "Beim ersten Mal fragt Windows vielleicht, ob das Spiel durch die Firewall darf: Erlaub es für private Netzwerke. Wenn Freunde es dann immer noch nicht sehen, hält Windows dieses WLAN vielleicht für öffentlich: Öffne in den Einstellungen unter Netzwerk und Internet dein WLAN und wähle Privates Netzwerk.",
+    "join": "Freunde joinen über den LAN-Tab",
+    "joinNote": "Öffne in Counter-Strike <b>Server suchen</b> und den Tab <b>LAN</b>, dort ist dein Server.",
+    "joinNoteNamed": "Öffne in Counter-Strike <b>Server suchen</b> und den Tab <b>LAN</b>, dort ist dein Server als „{{name}}“."
+  },
+  "direct": {
+    "open": "Port auf deinem Router öffnen",
+    "openInfo": "Freunde verbinden sich direkt mit deinem Computer, also ist der Ping so niedrig wie möglich. Braucht eingeschaltetes UPnP im Router und klappt nicht, wenn dein Internetanbieter eine Adresse unter mehreren Kunden teilt.",
+    "note": "Loner-Strike bittet deinen Router, Spieldaten an diesen Computer weiterzuleiten (UPnP), und schließt das wieder, wenn du stoppst oder beendest.",
+    "elsewhereServer": "Direkt ist gerade für Port {{port}} offen. Wenn du es hier startest, wechselt es auf diesen Server.",
+    "elsewhereGame": "Direkt ist gerade für Port {{port}} offen. Wenn du es hier startest, wechselt es auf dieses Spiel.",
+    "stop": "Stoppen",
+    "stopping": "Stoppt…",
+    "start": "Starten",
+    "asking": "Fragt deinen Router…",
+    "shared": "Deine Internetverbindung teilt ihre Adresse mit anderen Kunden (üblich bei Mobilfunk und manchen Glasfaseranbietern), also können Freunde dich nicht direkt erreichen. Nimm stattdessen playit.gg.",
+    "send": "Schick Freunden deine Adresse",
+    "sendNoteWho": "Das ist die Internetadresse deines Zuhauses, also teil sie nur mit Freunden. Setz ein Join-Passwort unter „Wer joinen darf“.",
+    "sendNoteServer": "Das ist die Internetadresse deines Zuhauses, also teil sie nur mit Freunden. Setz ein Join-Passwort unter „Dein Server“."
+  },
+  "playit": {
+    "account": "Kostenloses playit.gg-Konto erstellen",
+    "accountInfo": "playit.gg leitet die Spieldaten über eigene Server, also fasst du deinen Router nicht an und Freunde installieren nichts. Der Ping ist etwas höher als bei Direkt, je nachdem, wie weit weg das Relay ist.",
+    "done": "Fertig.",
+    "signUp": "<link>Registrier dich bei playit.gg</link> und bestätige dann die E-Mail, die sie dir schicken. Der kostenlose Plan reicht.",
+    "connect": "Diesen Computer mit deinem Konto verbinden",
+    "disconnect": "Trennen",
+    "disconnecting": "Trennt…",
+    "disconnectAsk": "Von playit.gg trennen? Du musst es dann erneut bestätigen.",
+    "retry": "Erneut versuchen",
+    "connecting": "Verbindet…",
+    "approve": "Öffne playit.gg, um diesen Computer zu bestätigen",
+    "comeBack": ", und komm dann zurück.",
+    "waitingApprove": "Wartet auf deine Bestätigung…",
+    "waitingPage": "Wartet, bis sich die Seite öffnet…",
+    "cancel": "Abbrechen",
+    "canceling": "Bricht ab…",
+    "connectBtn": "Mit playit.gg verbinden",
+    "share": "Spiel teilen",
+    "onlyOpen": "Teilen läuft nur, solange Loner-Strike offen ist.",
+    "onceConnected": "Verfügbar, sobald dieser Computer verbunden ist.",
+    "elsewhereServer": "playit.gg teilt gerade dein Spiel oder einen anderen Server. Wenn du es hier startest, wechselt es hierher.",
+    "elsewhereGame": "playit.gg teilt gerade einen Server. Wenn du es hier startest, wechselt es hierher.",
+    "stopSharing": "Teilen stoppen",
+    "stopping": "Stoppt…",
+    "startSharing": "Teilen starten",
+    "starting": "Startet…"
+  },
+  "tailscale": {
+    "intro": "Lass zuerst Tailscale laufen und melde dich im Netzwerk an, das ich mit dir geteilt habe (tailscale.com/download).",
+    "install": "Tailscale auf diesem Computer installieren",
+    "installInfo": "Tailscale ist ein privates Netzwerk für deine Geräte und die Freunde, die du einlädst. Nur Leute darin erreichen dein Spiel; jeder Freund installiert auch Tailscale.",
+    "installed": "Installiert.",
+    "download": "Lade Tailscale herunter (kostenlos) und melde dich an.",
+    "turnOn": "Einschalten",
+    "connectedAs": "Verbunden als {{name}}.",
+    "openApp": "Öffne die Tailscale-App und verbinde dich.",
+    "openAppMac": "Öffne die Tailscale-App in der Menüleiste und verbinde dich.",
+    "openAppWindows": "Öffne die Tailscale-App im Infobereich der Taskleiste und verbinde dich.",
+    "after": "Nach der Installation.",
+    "letIn": "Lass deinen Freund rein",
+    "letInNote": "Dein Freund installiert auch Tailscale. Dann teil diesen Computer mit ihm oder lade ihn in dein Netzwerk ein, über die <link>Tailscale-Admin-Konsole</link>."
+  },
+  "server": {
+    "pwRule": "Passwörter dürfen Buchstaben, Zahlen, - und _ enthalten.",
+    "savedFor": "Für {{name}} gespeichert",
+    "savedServer": "Gespeichert. Gilt beim Serverstart.",
+    "savedApplied": "Gespeichert und im Spiel übernommen",
+    "savedGame": "Gespeichert. Gilt, wenn du ein Spiel startest.",
+    "title": "Dein Server",
+    "name": "Servername",
+    "nameInfo": "Erscheint im Serverbrowser und im Scoreboard.",
+    "namePlaceholder": "Etwa Freitagabend-Frags",
+    "pw": "Join-Passwort",
+    "pwInfo": "Jeder, der joint, braucht es, egal wie er sich verbindet. Die Einladung enthält es.",
+    "pwPlaceholder": "Kein Passwort",
+    "makeOne": "Generieren",
+    "pwNote": "Buchstaben, Zahlen, - und _. Leer lassen, um jeden mit der Adresse reinzulassen.",
+    "save": "Speichern",
+    "saving": "Speichert…"
+  },
+  "vps": {
+    "note": "{{name}} läuft auf {{host}}, also verbinden sich Freunde direkt damit. Sie brauchen Counter-Strike auf Steam.",
+    "canJoin": "Freunde können jetzt joinen",
+    "startServer": "Starte den Server, dann können Freunde joinen",
+    "copyAddress": "Adresse kopieren",
+    "firewall": "Wenn Freunde sich nicht verbinden können, prüf, ob UDP-Port {{port}} in der Firewall deines Anbieters offen ist (Security List, Security Group oder Firewall-Gruppe). Das Setup hat ihn auf der Maschine selbst geöffnet, aber nicht beim Anbieter."
+  },
+  "sendThis": "Schick das deinen Freunden",
+  "copyMessage": "Nachricht kopieren",
+  "note": "Sie brauchen Counter-Strike auf Steam. Wähle, wie sie sich verbinden.",
+  "noteServer": "Freunde joinen {{name}}. Sie brauchen Counter-Strike auf Steam. Wähle, wie sie sich verbinden.",
+  "lanOnly": "Dieser Server lässt nur Leute aus deinem Netzwerk rein. Um das hier zu nutzen, wähle unter „Wer joinen darf“ die Option „Jeder mit der Adresse“ oder „In Steam gelistet“ und speichere.",
+  "how": "Wie Freunde sich verbinden",
+  "cantGetIn": "Freunde kommen nicht rein? <link>Was du prüfen kannst</link>.",
+  "startGame": "Starte das Spiel, dann können Freunde joinen",
+  "fullServer": "Der Server ist voll, also ist kein Platz für Freunde. Füg im Tab <tab>Übersicht</tab> mehr Spieler-Slots hinzu.",
+  "fullGame": "Dein Spiel ist voll, also ist kein Platz für Freunde.",
+  "fullBots": "Der Server ist voller Bots, also ist kein Platz für Freunde.",
+  "makeRoom": "Platz machen",
+  "makingRoom": "Macht Platz…",
+  "kicking": "Bots werden gekickt, um Platz zu machen…",
+  "inGame": "In deinem Spiel: {{names}}",
+  "inviteHere": "Deine Einladung erscheint hier, sobald Freunde sich verbinden können."
+}

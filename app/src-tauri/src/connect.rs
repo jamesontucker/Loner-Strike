@@ -60,10 +60,10 @@ fn open_unless_closed(port: u16, since: Option<u64>) -> Value {
         let mut opts = igd_next::SearchOptions::default();
         opts.timeout = Some(Duration::from_secs(4));
         let gw = igd_next::search_gateway(opts)
-            .map_err(|_| "Your router didn't answer. UPnP may be turned off in its settings, or it doesn't support it. Try playit.gg instead.".to_string())?;
+            .map_err(|_| crate::i18n::Msg::new("connect.yourRouterDidntAnswerUpnp", "Your router didn't answer. UPnP may be turned off in its settings, or it doesn't support it. Try playit.gg instead.").en())?;
         let external = match gw.get_external_ip() {
             Ok(IpAddr::V4(ip)) => ip,
-            _ => return Err("Your router didn't say what its internet address is. Try playit.gg instead.".into()),
+            _ => return Err(crate::i18n::Msg::new("connect.routerDidntSayInternet", "Your router didn't say what its internet address is. Try playit.gg instead.").en().into()),
         };
         gw.add_port(
             igd_next::PortMappingProtocol::UDP,
@@ -72,7 +72,7 @@ fn open_unless_closed(port: u16, since: Option<u64>) -> Value {
             LEASE_SECS,
             DESCRIPTION,
         )
-        .map_err(|e| format!("Your router refused to open the port ({e}). Try playit.gg instead."))?;
+        .map_err(|e| crate::i18n::Msg::new("connect.yourRouterRefusedToOpen", "Your router refused to open the port ({{reason}}). Try playit.gg instead.").arg("reason", &e).en())?;
         Ok((external, not_public(external)))
     })();
     let mut d = DIRECT.lock().unwrap();
@@ -103,13 +103,13 @@ pub fn open_tcp(port: u16) -> Result<(Ipv4Addr, bool), String> {
     let local = local_ipv4().ok_or("This computer isn't on a network right now.")?;
     let mut opts = igd_next::SearchOptions::default();
     opts.timeout = Some(Duration::from_secs(4));
-    let gw = igd_next::search_gateway(opts).map_err(|_| "Your router didn't answer. UPnP may be turned off in its settings: forward the port yourself, or use a virtual LAN.".to_string())?;
+    let gw = igd_next::search_gateway(opts).map_err(|_| crate::i18n::Msg::new("connect.routerDidntAnswerUpnp", "Your router didn't answer. UPnP may be turned off in its settings: forward the port yourself, or use a virtual LAN.").en())?;
     let external = match gw.get_external_ip() {
         Ok(IpAddr::V4(ip)) => ip,
-        _ => return Err("Your router didn't say what its internet address is.".into()),
+        _ => return Err(crate::i18n::Msg::new("connect.routerDidntSayInternetAddress", "Your router didn't say what its internet address is.").en().into()),
     };
     gw.add_port(igd_next::PortMappingProtocol::TCP, port, SocketAddr::V4(SocketAddrV4::new(local, port)), LEASE_SECS, "Loner-Strike (shared control)")
-        .map_err(|e| format!("Your router refused to open the port ({e}). Forward TCP {port} to this computer yourself, or use a virtual LAN."))?;
+        .map_err(|e| crate::i18n::Msg::new("connect.routerRefusedOpenPort", "Your router refused to open the port ({{reason}}). Forward TCP {{port}} to this computer yourself, or use a virtual LAN.").arg("reason", &e).arg("port", &port).en())?;
     Ok((external, not_public(external)))
 }
 

@@ -8,14 +8,15 @@ import { useSetupJob, waitForSetupJob } from "../queries";
 import type { MapInfo } from "../types";
 import { BusyButton, Sheet, useToast } from "../ui";
 import { JobProgress } from "./JobProgress";
+import { tr, serverText } from "../i18n";
 
-const COPY_NOTE = "Players download each map the first time it plays. Big collections download slowly unless the server has Fast downloads (Rotation & extras, Fast downloads).";
+const COPY_NOTE = () => (tr("mapCopy:copyNote.playersDownloadEachMapThe"));
 const KIND = "mapcopy";
-export const CATS: [string, string][] = [
-  ["all", "All"], ["fav", "Favorites"], ["recent", "Recently played"], ["defuse", "Bomb defusal"],
-  ["hostage", "Hostage rescue"], ["objective", "Objectives"], ["surf", "Surf"], ["arena", "Arena & fun"],
-  ["other", "Other"],
-];
+export const CATS = (): [string, string][] => ([
+  ["all", tr("mapCopy:cats.all")], ["fav", tr("mapCopy:cats.favorites")], ["recent", tr("mapCopy:cats.recentlyPlayed")], ["defuse", tr("mapCopy:cats.bombDefusal")],
+  ["hostage", tr("mapCopy:cats.hostageRescue")], ["objective", tr("mapCopy:cats.objectives")], ["surf", tr("mapCopy:cats.surf")], ["arena", tr("mapCopy:cats.arenaFun")],
+  ["other", tr("mapCopy:cats.other")],
+]);
 
 type Reply = { ok?: boolean; error?: string; job?: string };
 type Result = { message?: string; copied?: number; stopped?: boolean };
@@ -28,19 +29,18 @@ async function post(path: string, body: unknown = {}): Promise<Reply> {
     const r = await fetch(path, { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json", "X-Panel": "1" }, body: JSON.stringify(body) });
     return (await r.json()) as Reply;
   } catch {
-    return { error: "Couldn't reach the app." };
+    return { error: tr("mapCopy:post.couldntReachTheApp") };
   }
 }
 
 /** "184 MB", "1.2 GB", "640 KB" */
 export function size(bytes: number) {
-  if (bytes >= 1e9) return `${(bytes / 1e9).toFixed(1)} GB`;
-  if (bytes >= 1e7) return `${Math.round(bytes / 1e6)} MB`;
-  if (bytes >= 1e6) return `${(bytes / 1e6).toFixed(1)} MB`;
-  return `${Math.max(1, Math.round(bytes / 1e3))} KB`;
+  if (bytes >= 1e9) return tr("common:units.gb", { n: (bytes / 1e9).toFixed(1) });
+  if (bytes >= 1e7) return tr("common:units.mb", { n: Math.round(bytes / 1e6) });
+  if (bytes >= 1e6) return tr("common:units.mb", { n: (bytes / 1e6).toFixed(1) });
+  return tr("common:units.kb", { n: Math.max(1, Math.round(bytes / 1e3)) });
 }
 
-const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 
 /** Starts a copy and follows it to the end with a toast. Whether it started. */
 function useCopy() {
@@ -51,19 +51,19 @@ function useCopy() {
   const copy = (key: string, maps: string[], servers: string[], label: string, after: () => void) =>
     run(key, async () => {
       const r = await post("/api/mapcopy", { maps, servers });
-      if (r.error) return toast(r.error, true);
+      if (r.error) return toast(serverText({ ...r }), true);
       const j = await waitForSetupJob();
       const res = await getJsonAt<{ result?: Result | null }>("/api/mapcopy", null).catch(() => null);
       const msg = res?.result?.message;
-      if (!j) toast("Lost track of the copy. Check the server's maps to see what arrived.", true);
-      else if (j.state === "done") toast(msg || "Copied.");
-      else toast(msg || j.error || "Couldn't copy those maps.", true);
+      if (!j) toast(tr("mapCopy:useCopy.lostTrackOfTheCopy"), true);
+      else if (j.state === "done") toast(msg || tr("mapCopy:useCopy.copied"));
+      else toast(msg || j.error || tr("mapCopy:useCopy.couldntCopyThoseMaps"), true);
       after();
     }, label);
   const stop = () => run("mapcopy:stop", async () => {
     const r = await post("/api/mapcopy/stop");
-    if (r.error) toast(r.error, true);
-  }, "Stopping…");
+    if (r.error) toast(serverText({ ...r }), true);
+  }, tr("mapCopy:useCopy.stopping"));
   return { copy, stop, running, busy };
 }
 
@@ -71,10 +71,10 @@ function useCopy() {
 function CopyProgress({ stop, stopping }: { stop: () => void; stopping: boolean }) {
   return (
     <div className="stack-tight">
-      <JobProgress title="Copying maps…" onEnd={() => {}} />
+      <JobProgress title={tr("mapCopy:copyProgress.copyingMaps")} onEnd={() => {}} />
       <div className="row">
-        <BusyButton className="btn" busy={stopping} label="Stop" busyLabel="Stopping…" onClick={stop} />
-        <span className="muted small-note">Maps already copied stay on the server.</span>
+        <BusyButton className="btn" busy={stopping} label={tr("mapCopy:copyProgress.stop")} busyLabel={tr("mapCopy:useCopy.stopping")} onClick={stop} />
+        <span className="muted small-note">{tr("mapCopy:copyProgress.mapsAlreadyCopiedStayOn")}</span>
       </div>
     </div>
   );
@@ -91,7 +91,7 @@ export function CopyToServers({ map, onClose }: { map: string; onClose: () => vo
   const load = () =>
     getJsonAt<{ servers?: ServerChoice[]; error?: string }>(`/api/mapcopy/servers?map=${encodeURIComponent(map)}`, null)
       .then((r) => (r.error ? setError(r.error) : setList(r.servers ?? [])))
-      .catch(() => setError("Couldn't reach the app."));
+      .catch(() => setError(tr("mapCopy:post.couldntReachTheApp")));
   useEffect(() => {
     void load();
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -102,41 +102,41 @@ export function CopyToServers({ map, onClose }: { map: string; onClose: () => vo
     else n.delete(id);
     return n;
   });
-  const start = () => copy(key, [map], [...chosen], `Copying ${map}…`, () => {
+  const start = () => copy(key, [map], [...chosen], tr("mapCopy:busy.copyingMap", { map }), () => {
     setChosen(new Set());
     void load();
   });
   const cz = list?.some((s) => chosen.has(s.id) && s.czOnly);
   return (
-    <Sheet label={`Copy ${map} to a server`} onClose={onClose}>
+    <Sheet label={tr("mapCopy:copyToServers.copyToAServer", { map })} onClose={onClose}>
       <div className="sheet-body">
-        <h2>Copy {map} to a server</h2>
-        <p className="muted measure">The map goes with what it needs (textures, sky, models, sounds, the bots' file). Files a server already has stay as they are.</p>
+        <h2>{tr("mapCopy:copyToServers.copyToAServer", { map })}</h2>
+        <p className="muted measure">{tr("mapCopy:copyToServers.theMapGoesWithWhat")}</p>
         {error ? (
           <p className="muted">{error}</p>
         ) : !list ? (
-          <p className="muted"><span className="spinner" aria-hidden="true" />Looking at your servers…</p>
+          <p className="muted"><span className="spinner" aria-hidden="true" />{tr("mapCopy:copyToServers.lookingAtYourServers")}</p>
         ) : !list.length ? (
-          <p className="muted">You have no servers that are set up yet.</p>
+          <p className="muted">{tr("mapCopy:copyToServers.youHaveNoServersThat")}</p>
         ) : (
-          <div className="pick-list" role="group" aria-label="Servers">
+          <div className="pick-list" role="group" aria-label={tr("mapCopy:copyToServers.servers")}>
             {list.map((s) => (
               <label key={s.id} className="pick-row">
                 <input type="checkbox" checked={s.has || chosen.has(s.id)} disabled={s.has || s.missing || working || running} onChange={(e) => tick(s.id, e.target.checked)} />
                 <span className="grow">{s.name}</span>
                 <span className="muted small-note">
-                  {s.has ? "Has it" : s.missing ? "Not in your game" : s.game === "czero" ? "Condition Zero" : "CS 1.6"}
+                  {s.has ? tr("mapCopy:copyToServers.hasIt") : s.missing ? tr("mapCopy:copyToServers.notInYourGame") : s.game === "czero" ? tr("mapCopy:copyToServers.conditionZero") : tr("mapCopy:copyToServers.cs16")}
                 </span>
               </label>
             ))}
           </div>
         )}
-        {cz && <p className="muted small-note">{map} is a Condition Zero map. It usually works on CS 1.6, but check it loads.</p>}
-        <p className="muted small-note">{COPY_NOTE}</p>
+        {cz && <p className="muted small-note">{tr("mapCopy:copyToServers.isAConditionZeroMap", { map })}</p>}
+        <p className="muted small-note">{COPY_NOTE()}</p>
         {(working || running) && <CopyProgress stop={stop} stopping={busy("mapcopy:stop")} />}
         <div className="row">
-          <BusyButton className="btn primary" busy={working} disabled={!chosen.size || running} label={chosen.size > 1 ? `Copy to ${chosen.size} servers` : "Copy"} busyLabel="Copying…" onClick={start} />
-          <button className="btn" onClick={onClose}>Close</button>
+          <BusyButton className="btn primary" busy={working} disabled={!chosen.size || running} label={chosen.size > 1 ? tr("mapCopy:copyToServers.copyToServers", { count: chosen.size }) : tr("mapCopy:copyToServers.copy")} busyLabel={tr("mapCopy:copyFromGame.copying")} onClick={start} />
+          <button className="btn" onClick={onClose}>{tr("mapCopy:copyToServers.close")}</button>
         </div>
       </div>
     </Sheet>
@@ -157,7 +157,7 @@ export function CopyFromGame({ server, name, onClose, onDone }: { server: string
   const load = () =>
     getJsonAt<{ maps?: LocalMap[]; error?: string }>(`/api/mapcopy/local?server=${encodeURIComponent(server)}`, null)
       .then((r) => (r.error ? setError(r.error) : setMaps(r.maps ?? [])))
-      .catch(() => setError("Couldn't reach the app."));
+      .catch(() => setError(tr("mapCopy:post.couldntReachTheApp")));
   useEffect(() => {
     void load();
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -188,7 +188,7 @@ export function CopyFromGame({ server, name, onClose, onDone }: { server: string
     return n;
   });
   const allShown = shown.length > 0 && shown.every((m) => chosen.has(m.name));
-  const start = () => copy(key, [...chosen], [server], `Copying maps to ${name}…`, () => {
+  const start = () => copy(key, [...chosen], [server], tr("mapCopy:copyFromGame.copyingMapsTo", { name }), () => {
     setChosen(new Set());
     onDone();
     void load();
@@ -197,32 +197,32 @@ export function CopyFromGame({ server, name, onClose, onDone }: { server: string
   const locked = working || running;
 
   return (
-    <Sheet label="Copy maps from your game" className="sheet wide" onClose={onClose}>
+    <Sheet label={tr("mapCopy:copyFromGame.copyMapsFromYourGame")} className="sheet wide" onClose={onClose}>
       <div className="sheet-body">
-        <h2>Copy maps from your game</h2>
-        <p className="muted measure">Maps in your game that {name} doesn't have yet. Each goes with what it needs; files the server already has stay as they are.</p>
+        <h2>{tr("mapCopy:copyFromGame.copyMapsFromYourGame")}</h2>
+        <p className="muted measure">{tr("mapCopy:copyFromGame.mapsInYourGameThat", { name })}</p>
         {error ? (
           <p className="muted">{error}</p>
         ) : !maps ? (
-          <p className="muted"><span className="spinner" aria-hidden="true" />Looking at your maps…</p>
+          <p className="muted"><span className="spinner" aria-hidden="true" />{tr("mapCopy:copyFromGame.lookingAtYourMaps")}</p>
         ) : !maps.length ? (
-          <p className="muted">{name} has every map your game has.</p>
+          <p className="muted">{tr("mapCopy:copyFromGame.hasEveryMapYourGame", { name })}</p>
         ) : (
           <>
             <div className="toolbar">
-              <input className="search" type="search" aria-label="Search your maps" placeholder="Search maps" value={q} onChange={(e) => setQ(e.target.value)} />
-              <div className="chips" role="group" aria-label="Map type">
-                {CATS.map(([id, label]) => (
+              <input className="search" type="search" aria-label={tr("mapCopy:copyFromGame.searchYourMaps")} placeholder={tr("mapCopy:copyFromGame.searchMaps")} value={q} onChange={(e) => setQ(e.target.value)} />
+              <div className="chips" role="group" aria-label={tr("mapCopy:copyFromGame.mapType")}>
+                {CATS().map(([id, label]) => (
                   <button key={id} className="chip" aria-pressed={cat === id} onClick={() => setCat(id)}>{label}</button>
                 ))}
               </div>
             </div>
             <div className="row">
-              <button className="btn" disabled={locked || !shown.length || allShown} onClick={() => setChosen((c) => new Set([...c, ...shown.map((m) => m.name)]))}>Select all</button>
-              <button className="btn" disabled={locked || !chosen.size} onClick={() => setChosen(new Set())}>Clear</button>
-              <span className="muted">{chosen.size ? `${plural(chosen.size, "map")}, ${size(total)}` : "No maps picked yet"}</span>
+              <button className="btn" disabled={locked || !shown.length || allShown} onClick={() => setChosen((c) => new Set([...c, ...shown.map((m) => m.name)]))}>{tr("mapCopy:copyFromGame.selectAll")}</button>
+              <button className="btn" disabled={locked || !chosen.size} onClick={() => setChosen(new Set())}>{tr("mapCopy:copyFromGame.clear")}</button>
+              <span className="muted">{chosen.size ? tr("mapCopy:copyFromGame.pickedSize", { count: chosen.size, size: size(total) }) : tr("mapCopy:copyFromGame.noMapsPickedYet")}</span>
             </div>
-            <div className="pick-list" role="group" aria-label="Your maps">
+            <div className="pick-list" role="group" aria-label={tr("mapCopy:copyFromGame.yourMaps")}>
               {shown.map((m) => (
                 <label key={m.name} className="pick-row">
                   <input type="checkbox" checked={chosen.has(m.name)} disabled={locked} onChange={(e) => tick(m.name, e.target.checked)} />
@@ -230,19 +230,19 @@ export function CopyFromGame({ server, name, onClose, onDone }: { server: string
                     {m.name}
                     {m.title && m.title !== m.name && <span className="muted small-note"> · {m.title}</span>}
                   </span>
-                  <span className="muted small-note">{m.czOnly ? "Condition Zero · " : ""}{size(bytesOf(m))}</span>
+                  <span className="muted small-note">{m.czOnly ? tr("mapCopy:copyFromGame.conditionZero") : ""}{size(bytesOf(m))}</span>
                 </label>
               ))}
-              {!shown.length && <p className="muted">No maps match.</p>}
+              {!shown.length && <p className="muted">{tr("mapCopy:copyFromGame.noMapsMatch")}</p>}
             </div>
           </>
         )}
-        {cz && <p className="muted small-note">Condition Zero maps usually work on CS 1.6, but check they load.</p>}
-        <p className="muted small-note">{COPY_NOTE}</p>
+        {cz && <p className="muted small-note">{tr("mapCopy:copyFromGame.conditionZeroMapsUsuallyWork")}</p>}
+        <p className="muted small-note">{COPY_NOTE()}</p>
         {locked && <CopyProgress stop={stop} stopping={busy("mapcopy:stop")} />}
         <div className="row">
-          <BusyButton className="btn primary" busy={working} disabled={!chosen.size || running} label={chosen.size ? `Copy ${plural(chosen.size, "map")}` : "Copy"} busyLabel="Copying…" onClick={start} />
-          <button className="btn" onClick={onClose}>Close</button>
+          <BusyButton className="btn primary" busy={working} disabled={!chosen.size || running} label={chosen.size ? tr("mapCopy:copyFromGame.copyMaps", { count: chosen.size }) : tr("mapCopy:copyFromGame.copy")} busyLabel={tr("mapCopy:copyFromGame.copying")} onClick={start} />
+          <button className="btn" onClick={onClose}>{tr("mapCopy:copyFromGame.close")}</button>
         </div>
       </div>
     </Sheet>

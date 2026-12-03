@@ -270,7 +270,7 @@ pub fn gameplay(scan: &Scan, map: &str, out: &mut Vec<Issue>) {
                 place: None,
                 fix: Some(if team == "CT" { "place:info_player_start" } else { "place:info_player_deathmatch" }),
                 hint: Some("A full server has 16 players a side; most maps have 10 to 20 spawns per team.".into()),
-                ..issue(Level::Warning, "few-spawns", format!("Only {} {team} spawn{} ({cls}); about 10 or more is usual.", list.len(), if list.len() == 1 { "" } else { "s" }))
+                ..issue(Level::Warning, "few-spawns", crate::i18n::Msg::plural("editor.checks.things.onlySpawnsAboutMoreUsual", "Only {{count}} {{team}} spawn ({{classname}}); about 10 or more is usual.", "Only {{count}} {{team}} spawns ({{classname}}); about 10 or more is usual.").count(list.len()).arg("team", &team).arg("classname", &cls).en())
             });
         }
     }
@@ -324,7 +324,7 @@ pub fn gameplay(scan: &Scan, map: &str, out: &mut Vec<Issue>) {
             if let Some((id, e)) = outside.first() {
                 out.push(Issue {
                     hint: Some("Stretch a func_buyzone over the spawns (team 2 = CT, 1 = T, 0 = both).".into()),
-                    ..ent_issue(**id, Level::Warning, "spawn-no-buyzone", format!("{} {team} spawn{} outside every {team} buy zone.", outside.len(), if outside.len() == 1 { " is" } else { "s are" }), e.origin().unwrap_or_default())
+                    ..ent_issue(**id, Level::Warning, "spawn-no-buyzone", crate::i18n::Msg::plural("editor.checks.things.spawnsOutsideEveryBuyZone", "{{count}} {{team}} spawn is outside every {{team}} buy zone.", "{{count}} {{team}} spawns are outside every {{team}} buy zone.").count(outside.len()).arg("team", &team).en(), e.origin().unwrap_or_default())
                 });
             }
         }

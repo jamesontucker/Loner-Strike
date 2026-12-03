@@ -23,7 +23,7 @@ import { useToolCrumbs, type Crumb } from "../common/shell";
 import { Empty, Loading } from "../common";
 import type { ToolProps } from "../registry";
 import {
-  BADGE_LABEL, KIND_LABEL, NOTE_MAX, REPORT_REASONS, ago, browse, details, launch, remixCreature, remixMap, report, sizeText, startModes, tryIt,
+  BADGE_LABEL, KIND_LABEL, NOTE_MAX, REPORT_REASONS, ago, browse, details, launch, remixCreature, remixMap, report, riskName, riskQuestion, sizeText, startModes, trustConfirm, trustLabel, trustNote, tryIt,
   type Details, type Entry, type Model, type ReportReason, type Trust,
 } from "./communityApi";
 import Publish from "./Publish";
@@ -32,6 +32,8 @@ import InstalledList, { InstalledActions } from "./Installed";
 import "./community.css";
 import { BOT_NOTE, BOT_RATING_INFO } from "../../../games";
 import { DiscordButton } from "../../DiscordButton";
+import { fmtNumber, serverText, tr, Trans, type Vars } from "../../../i18n";
+const tx = (k: string, v?: Vars) => tr(k, v, "community");
 
 type Tab = "browse" | "installed" | "publish" | "yours";
 
@@ -83,22 +85,22 @@ export default function Community({ maps }: ToolProps) {
   // each tab and creation has its own address, so Back and the crumbs step between them
   const shown = tab === "browse" && open ? open : null;
   const item = useQuery({ queryKey: ["tools", "community", "item", shown?.model, shown?.id], queryFn: ({ signal }) => details(shown!.model, shown!.id, signal), retry: false, enabled: !!shown });
-  const tabCrumb: Record<Tab, Crumb> = { browse: { label: "Browse", address: "community" }, installed: { label: "Installed", address: "community:installed" }, publish: { label: "Publish", address: "community:publish" }, yours: { label: "Yours", address: "community:yours" } };
+  const tabCrumb: Record<Tab, Crumb> = { browse: { label: tx("browse"), address: "community" }, installed: { label: tx("installedNote"), address: "community:installed" }, publish: { label: tx("publishAlt"), address: "community:publish" }, yours: { label: tx("yours"), address: "community:yours" } };
   useReportAddress(
     "community",
     shown ? `community:${shown.model === "Mod" ? "mod" : "spray"}:${shown.id}` : tab === "publish" ? `community:publish${publishMap ? `:${publishMap}` : ""}` : tab === "yours" ? "community:yours" : tab === "installed" ? "community:installed" : null,
   );
   useToolCrumbs(
     "community",
-    shown ? [tabCrumb.browse, { label: item.data?.name ?? "Creation" }] : tab === "publish" && publishMap ? [tabCrumb.publish, { label: publishMap.replace(/^(mode|prefab):(mine:)?/, "") }] : [tabCrumb[tab]],
+    shown ? [tabCrumb.browse, { label: item.data?.name ?? tx("creation") }] : tab === "publish" && publishMap ? [tabCrumb.publish, { label: publishMap.replace(/^(mode|prefab):(mine:)?/, "") }] : [tabCrumb[tab]],
   );
 
   return (
     <div className="cm stack-tight">
       <div className="cm-tabs">
-        <Segmented label="Community" values="browse installed publish yours" labels="Browse|Installed|Publish|Yours" current={tab} onPick={(v) => setTab(v as Tab)} />
+        <Segmented label={tx("communityAlt")} values="browse installed publish yours" labels={[tx("tabBrowse"), tx("tabInstalled"), tx("tabPublish"), tx("tabYours")].join("|")} current={tab} onPick={(v) => setTab(v as Tab)} />
       </div>
-      {tab === "browse" && !open && <DiscordButton note="Show off what you made, find people to play with, and tell us what Community needs." />}
+      {tab === "browse" && !open && <DiscordButton note={tx("showOffMadeFind")} />}
       {tab === "browse" && (open ? <CreationPage model={open.model} id={open.id} onBack={() => setOpen(null)} /> : <BrowseList kind={kind} setKind={setKind} onOpen={(e) => setOpen({ model: e.model, id: e.id })} />)}
       {tab === "installed" && <InstalledList onOpen={(m, id) => { setOpen({ model: m, id }); setTab("browse"); }} onBrowse={() => setTab("browse")} />}
       {tab === "publish" && <Publish maps={maps} map={publishMap} onMap={setPublishMap} onDone={() => setTab("yours")} />}
@@ -142,26 +144,26 @@ function BrowseList({ onOpen, kind, setKind }: { onOpen: (e: Entry) => void; kin
   return (
     <>
       <p className="muted measure">
-        Maps, game modes and more made with Loner-Strike. Try one and it's installed and ready to play with bots in a click. Only content and Game Mode Studio modes are shared: nothing that runs code.
+        {tx("mapsGameModesMore")}
       </p>
       <div className="toolbar cm-toolbar">
-        <input className="search" type="search" aria-label="Search creations" placeholder="Search names, authors, modes" value={text} onChange={(e) => setText(e.target.value)} />
-        <Segmented label="Kind" values="all map mode prefab spray texture creature" labels="All Maps Modes Prefabs Sprays Textures Creatures" current={kind} onPick={setKind} />
+        <input className="search" type="search" aria-label={tx("searchCreations")} placeholder={tx("searchNamesAuthorsModes")} value={text} onChange={(e) => setText(e.target.value)} />
+        <Segmented label={tx("kind")} values="all map mode prefab spray texture creature" labels={[tx("kindAll"), tx("kindMaps"), tx("kindModes"), tx("kindPrefabs"), tx("kindSprays"), tx("kindTextures"), tx("kindCreatures")].join("|")} current={kind} onPick={setKind} />
         <label className="cm-sort">
-          <span className="muted small-note">Sort</span>
-          <select value={sort} onChange={(e) => setSort(e.target.value)} aria-label="Sort">
-            <option value="new">Newest</option>
-            <option value="liked">Most liked</option>
-            <option value="name">Name</option>
+          <span className="muted small-note">{tx("sort")}</span>
+          <select value={sort} onChange={(e) => setSort(e.target.value)} aria-label={tx("sort")}>
+            <option value="new">{tx("newest")}</option>
+            <option value="liked">{tx("mostLiked")}</option>
+            <option value="name">{tx("name")}</option>
           </select>
         </label>
         {(kind === "all" || kind === "mode") && (
           <label className="cm-sort">
-            <span className="muted small-note">Bots</span>
-            <select value={botsAt} onChange={(e) => setBotsAt(e.target.value)} aria-label="Bot support">
-              <option value="any">Any</option>
+            <span className="muted small-note">{tx("bots")}</span>
+            <select value={botsAt} onChange={(e) => setBotsAt(e.target.value)} aria-label={tx("botSupport")}>
+              <option value="any">{tx("any")}</option>
               <option value="great">{BOT_NOTE.great}</option>
-              <option value="ok">{BOT_NOTE.ok} or better</option>
+              <option value="ok"><Trans t={tx} k="orBetter" vars={{ ok: BOT_NOTE.ok }} /></option>
               <option value="weak">{BOT_NOTE.weak}</option>
               <option value="none">{BOT_NOTE.none}</option>
             </select>
@@ -169,28 +171,28 @@ function BrowseList({ onOpen, kind, setKind }: { onOpen: (e: Entry) => void; kin
         )}
         <label className="cm-checkonly">
           <input type="checkbox" checked={checkedOnly} onChange={(e) => setCheckedOnly(e.target.checked)} />
-          <span title={CHECKED_HELP}>Checked only</span>
+          <span title={CHECKED_HELP()}>{tx("checkedOnly")}</span>
         </label>
-        <BusyButton className="btn" busy={list.isFetching} label="Refresh" busyLabel="Loading…" onClick={again} />
+        <BusyButton className="btn" busy={list.isFetching} label={tx("refresh")} busyLabel={tx("loading")} onClick={again} />
       </div>
       {list.data && <SourceNote data={list.data} />}
       {list.isPending ? (
-        <Loading text="Finding creations…" />
+        <Loading text={tx("findingCreations")} />
       ) : list.isError ? (
-        <LoadError text={errorText(list.error, "Couldn't load the community list.")} onRetry={again} />
+        <LoadError text={errorText(list.error, tx("couldntLoadCommunityList"))} onRetry={again} />
       ) : shown.length === 0 ? (
         <Empty
-          title={q || kind !== "all" || filtered ? "Nothing matches" : "Nothing here yet"}
+          title={q || kind !== "all" || filtered ? tx("nothingMatches") : tx("nothingYet")}
           text={
             filtered && list.data.items.length > 0
-              ? "Nothing here passes those filters. Turn off Checked only, or set Bots to Any."
+              ? tx("nothingPassesFiltersTurn")
               : q || kind !== "all"
-              ? "Try other words, or All."
-              : <>Nobody has published with Loner-Strike yet. Be the first: Publish packages your map. On GameBanana's Technical tab, under Tags, add a Custom Tag with the value <code>LonerStrike</code> (the title can stay empty), then press + and save, and it shows up here.</>
+              ? tx("tryOtherWordsAll")
+              : <><Trans t={tx} k="nobodyHasPublishedWithLoner" components={{ code: <code /> }} /></>
           }
         />
       ) : (
-        <ul className="cm-grid" aria-label="Creations">
+        <ul className="cm-grid" aria-label={tx("creations")}>
           {shown.map((e) => (
             <li key={e.key}>
               <Card e={e} onOpen={() => onOpen(e)} />
@@ -204,11 +206,11 @@ function BrowseList({ onOpen, kind, setKind }: { onOpen: (e: Entry) => void; kin
 
 function SourceNote({ data }: { data: { index: string; gamebanana: string } }) {
   if (data.gamebanana === "offline" && data.index === "none")
-    return <Banner>Couldn't reach GameBanana or the Loner-Strike list. Check your internet connection and Refresh.</Banner>;
-  if (data.gamebanana === "offline") return <Banner>GameBanana didn't answer, so this is the Loner-Strike list only. Trying one still needs GameBanana.</Banner>;
-  if (data.index === "newer") return <Banner>Update Loner-Strike to see the newest list: the Loner-Strike list is in a newer format than this version reads{data.gamebanana === "offline" ? "." : ", so badges may be missing or from earlier."}</Banner>;
-  if (data.index === "none") return <p className="muted small-note">The Loner-Strike list couldn't be reached: badges (works with bots, checked, modes) are missing for now.</p>;
-  if (data.index === "cached") return <p className="muted small-note">Showing the Loner-Strike list from earlier (the download server didn't answer).</p>;
+    return <Banner>{tx("couldntReachGamebananaLoner")}</Banner>;
+  if (data.gamebanana === "offline") return <Banner>{tx("gamebananaDidntAnswerLoner")}</Banner>;
+  if (data.index === "newer") return <Banner><Trans t={tx} k="updateLonerStrikeToSee" vars={{ ending: data.gamebanana === "offline" ? "." : tx("badgesMayMissingEarlier") }} /></Banner>;
+  if (data.index === "none") return <p className="muted small-note">{tx("lonerStrikeListCouldnt")}</p>;
+  if (data.index === "cached") return <p className="muted small-note">{tx("showingLonerStrikeList")}</p>;
   return null;
 }
 
@@ -219,24 +221,24 @@ const needsSomething = (b: BrainNeeds) => b.componentsPlugin || b.components.len
 function BrainNeedsList({ b }: { b: BrainNeeds }) {
   if (!needsSomething(b)) return null;
   const mark = (have: boolean | undefined) =>
-    have ? <span className="tag cm-badge-bots">You have it</span> : <span className="tag cm-trust-unreviewed" title="A newer Loner-Strike brings it: update the app, then the game files it offers">{b.here ? "Update Loner-Strike" : "Needs the game set up"}</span>;
+    have ? <span className="tag cm-badge-bots">{tx("youHaveIt")}</span> : <span className="tag cm-trust-unreviewed" title={tx("newerLonerStrikeBrings")}>{b.here ? tx("updateLonerStrike") : tx("needsGameSet")}</span>;
   return (
     <>
-      <h4>Needs</h4>
+      <h4>{tx("needs")}</h4>
       <ul data-testid="cm-brain-needs">
         {(b.componentsPlugin || b.components.length > 0) && (
           <li>
-            Loner-Strike's components{b.components.length ? `: ${b.components.join(", ")}` : ""} {mark(true)} <span className="muted small-note">they come with the app</span>
+            <Trans t={tx} k="lonerStrikeSComponentsThey" vars={{ components: b.components.length ? `: ${b.components.join(", ")}` : "" }} components={{ mark: mark(true), span: <span className="muted small-note" /> }} />
           </li>
         )}
         {b.creatures.length > 0 && (
           <li>
-            Creatures: {b.creatures.includes("all") ? "the wave spawner's types" : b.creatures.join(", ")} {mark(b.creaturesHave)}
+            <Trans t={tx} k="creatures" vars={{ types: b.creatures.includes("all") ? tx("waveSpawnersTypes") : b.creatures.join(", ") }} components={{ mark: mark(b.creaturesHave) }} />
           </li>
         )}
         {b.features.map((f) => (
           <li key={f.id}>
-            {f.name} <span className="muted small-note">(bot brain: {f.brain === "creature" ? "creatures" : "bots"} version {f.ver} or newer)</span> {mark(f.have)}
+            {f.name} <span className="muted small-note"><Trans t={tx} k={f.brain === "creature" ? "creatureBrainVersionOrNewer" : "botBrainVersionOrNewer"} vars={{ version: f.ver }} /></span> {mark(f.have)}
           </li>
         ))}
       </ul>
@@ -246,17 +248,17 @@ function BrainNeedsList({ b }: { b: BrainNeeds }) {
 
 /** A mode's "Plays on" and "Needs", each with whether you have it. */
 function ModeNeeds({ needs }: { needs: Needs }) {
-  const mark = (have: boolean) => <span className={`tag ${have ? "cm-badge-bots" : "cm-trust-unreviewed"}`}>{have ? "You have it" : "Missing"}</span>;
+  const mark = (have: boolean) => <span className={`tag ${have ? "cm-badge-bots" : "cm-trust-unreviewed"}`}>{have ? tx("youHaveIt") : tx("missing")}</span>;
   return (
     <div className="cm-needs">
       {needs.maps.length > 0 && (
         <>
-          <h4>Plays on</h4>
+          <h4>{tx("plays")}</h4>
           <ul>
             {needs.maps.map((m) => (
               <li key={m.name}>
                 {m.name}
-                {m.name === needs.defaultMap ? " (default)" : ""} {mark(m.have)} {!m.have && !m.item && <span className="muted small-note">not shared on the community list</span>}
+                {m.name === needs.defaultMap ? tx("default") : ""} {mark(m.have)} {!m.have && !m.item && <span className="muted small-note">{tx("notSharedCommunityList")}</span>}
               </li>
             ))}
           </ul>
@@ -265,11 +267,11 @@ function ModeNeeds({ needs }: { needs: Needs }) {
       {needs.brain && <BrainNeedsList b={needs.brain} />}
       {needs.content.length > 0 && (
         <>
-          <h4>{needs.brain && needsSomething(needs.brain) ? "Also needs" : "Needs"}</h4>
+          <h4>{needs.brain && needsSomething(needs.brain) ? tx("alsoNeeds") : tx("needs")}</h4>
           <ul>
             {needs.content.map((c) => (
               <li key={c.path}>
-                <code>{c.path}</code> {mark(c.have)} {c.link && <span className="muted small-note">from {c.link.name || `page ${c.link.id}`}</span>}
+                <code>{c.path}</code> {mark(c.have)} {c.link && <span className="muted small-note">{tx("fromLink", { name: c.link.name || tx("pageNumber", { id: c.link.id }) })}</span>}
               </li>
             ))}
           </ul>
@@ -279,22 +281,22 @@ function ModeNeeds({ needs }: { needs: Needs }) {
   );
 }
 
-const CHECKED_HELP = "Its package passed Loner-Strike's automatic checks.";
+const CHECKED_HELP = () => tx("checkedHelp");
 
 function Badges({ list, trust, listed }: { list: Entry["badges"]; trust?: Trust; listed?: boolean }) {
   return (
     <span className="cm-badges">
-      {listed && <span className="tag cm-badge cm-badge-listed" data-testid="cm-checked" title={CHECKED_HELP}>✓ Checked</span>}
+      {listed && <span className="tag cm-badge cm-badge-listed" data-testid="cm-checked" title={CHECKED_HELP()}>{tx("checked")}</span>}
       {list.map((b) => (
-        <span key={b} className={`tag cm-badge cm-badge-${b}`} title={BADGE_LABEL[b].help}>{BADGE_LABEL[b].label}</span>
+        <span key={b} className={`tag cm-badge cm-badge-${b}`} title={BADGE_LABEL()[b].help}>{BADGE_LABEL()[b].label}</span>
       ))}
       {/* (no negative tag on a page that's only tagged on GameBanana: only the positive Checked) */}
       {trust && (trust.level === "reviewed" || trust.level === "verified" || (trust.level === "unreviewed" && listed)) && (
-        <span className={`tag cm-trust cm-trust-${trust.level}`} title={trust.note}>{trust.label}</span>
+        <span className={`tag cm-trust cm-trust-${trust.level}`} title={trustNote(trust)}>{trustLabel(trust)}</span>
       )}
-      {trust?.risks?.map((r) => (
-        <span key={r} className="tag cm-risk" title="This mode does more than its own game. You're asked before it installs.">
-          {r}
+      {(trust?.riskCodes ?? []).map((c, i) => (
+        <span key={c} className="tag cm-risk" title={tx("modeMoreOwnGame")}>
+          {riskName(c, trust?.risks?.[i])}
         </span>
       ))}
     </span>
@@ -304,23 +306,23 @@ function Badges({ list, trust, listed }: { list: Entry["badges"]; trust?: Trust;
 function Card({ e, onOpen }: { e: Entry; onOpen: () => void }) {
   return (
     <button className="cm-card" onClick={onOpen} title={e.summary || e.name}>
-      <span className="cm-thumb">{e.image ? <img src={e.image} alt="" loading="lazy" referrerPolicy="no-referrer" /> : <span className="cm-noimg">{KIND_LABEL[e.kind]}</span>}</span>
+      <span className="cm-thumb">{e.image ? <img src={e.image} alt="" loading="lazy" referrerPolicy="no-referrer" /> : <span className="cm-noimg">{KIND_LABEL()[e.kind]}</span>}</span>
       <span className="cm-card-body">
         <span className="cm-card-title">{e.name}</span>
         <span className="muted small-note">
-          {KIND_LABEL[e.kind]}
+          {KIND_LABEL()[e.kind]}
           {e.author ? ` · ${e.author}` : ""}
           {e.updated || e.added ? ` · ${ago(e.updated || e.added)}` : ""}
-          {e.have ? " · in your game" : ""}
+          {e.have ? tx("game") : ""}
         </span>
-        {e.modes.length > 0 && <span className="muted small-note">Modes: {e.modes.join(", ")}</span>}
+        {e.modes.length > 0 && <span className="muted small-note"><Trans t={tx} k="modes" vars={{ join: e.modes.join(", ") }} /></span>}
         {(e.creatures ?? 0) > 0 && (
-          <span className="muted small-note" data-testid="cm-card-creatures" title="Custom creatures come with it and go in your game when you install it.">
-            Includes {e.creatures} creature{e.creatures === 1 ? "" : "s"}
+          <span className="muted small-note" data-testid="cm-card-creatures" title={tx("customCreaturesComeGo")}>
+            <Trans t={tx} k="includesCreature" vars={{ count: e.creatures }} />
           </span>
         )}
         {e.kind === "mode" && e.bots && <span className={`bots-note ${e.bots}`} title={BOT_RATING_INFO}>{BOT_NOTE[e.bots]}</span>}
-        {e.otherGame && <span className="tag cm-risk" title="Made for the other game: it may not work in yours. You're asked before it installs.">For {(e.games ?? []).includes("czero") ? "Condition Zero" : "Counter-Strike 1.6"}</span>}
+        {e.otherGame && <span className="tag cm-risk" title={tx("madeOtherGameMay")}><Trans t={tx} k="for" vars={{ game: (e.games ?? []).includes("czero") ? tx("conditionZero") : tx("counterStrike") }} /></span>}
         <Badges list={e.badges} trust={e.trust} listed={e.listed} />
       </span>
     </button>
@@ -338,20 +340,20 @@ function CreationPage({ model, id, onBack }: { model: Model; id: number; onBack:
     <>
     <div className="tl-head">
       <div className="tl-head-title">
-        <h3>{q.data?.name ?? "Creation"}</h3>
-        {q.data && <span className="muted">{KIND_LABEL[q.data.kind]}{q.data.author ? ` by ${q.data.author}` : ""}</span>}
+        <h3>{q.data?.name ?? tx("creation")}</h3>
+        {q.data && <span className="muted">{KIND_LABEL()[q.data.kind]}{q.data.author ? tx("byAuthorSuffix", { author: q.data.author }) : ""}</span>}
       </div>
       <div className="tl-head-actions">
-        <button className="btn" onClick={onBack}>Back to the list</button>
-        {q.data && <a className="btn" href={q.data.url} target="_blank" rel="noreferrer">Open on GameBanana</a>}
-        <button className="btn" aria-expanded={reporting} onClick={() => setReporting((v) => !v)}>Report</button>
+        <button className="btn" onClick={onBack}>{tx("backList")}</button>
+        {q.data && <a className="btn" href={q.data.url} target="_blank" rel="noreferrer">{tx("openGamebanana")}</a>}
+        <button className="btn" aria-expanded={reporting} onClick={() => setReporting((v) => !v)}>{tx("report")}</button>
       </div>
     </div>
     {reporting && <ReportForm model={model} id={id} name={q.data?.name} onClose={() => setReporting(false)} />}
     </>
   );
-  if (q.isPending) return <div className="panel">{head}<Loading text="Opening it…" /></div>;
-  if (q.isError) return <div className="panel">{head}<LoadError text={errorText(q.error, "Couldn't open that one.")} onRetry={() => q.refetch()} /></div>;
+  if (q.isPending) return <div className="panel">{head}<Loading text={tx("opening")} /></div>;
+  if (q.isError) return <div className="panel">{head}<LoadError text={errorText(q.error, tx("couldntOpenOne"))} onRetry={() => q.refetch()} /></div>;
   return <div className="panel">{head}<Creation d={q.data} /></div>;
 }
 
@@ -374,10 +376,10 @@ function Creation({ d }: { d: Details }) {
   const getEverything = async () => {
     const notes: string[] = [];
     for (const it of missingNeeds) {
-      setGetting(`Getting ${it.name || `item ${it.id}`}…`);
+      setGetting(tx("gettingItem", { name: it.name || tx("itemNumber", { id: it.id }) }));
       const r = await tryIt(it.model, it.id, false);
       if (r.error) {
-        notes.push(`${it.name || `Item ${it.id}`}: ${r.error}`);
+        notes.push(tx("itemNote", { name: it.name || tx("itemNumberCap", { id: it.id }), note: serverText(r) }));
         continue;
       }
       if (r.job) {
@@ -388,7 +390,7 @@ function Creation({ d }: { d: Details }) {
           const j = Array.isArray(list) ? list.find((x) => x.id === r.job) : undefined;
           if (!j || j.state === "done") break;
           if (j.state === "error") {
-            notes.push(`${it.name || `Item ${it.id}`}: ${j.message || "couldn't install it"}`);
+            notes.push(tx("itemNote", { name: it.name || tx("itemNumberCap", { id: it.id }), note: j.message ? serverText(j, "message") : tx("couldntInstallIt") }));
             break;
           }
         }
@@ -418,7 +420,7 @@ function Creation({ d }: { d: Details }) {
         // (the library notes it a moment after the job ends)
         setTimeout(() => qc.invalidateQueries({ queryKey: ["tools", "community"] }), 1500);
       }
-      else if (j.state === "error") setStage({ state: "failed", message: j.message || "Couldn't install it." });
+      else if (j.state === "error") setStage({ state: "failed", message: j.message || tx("couldntInstall") });
       else setStage({ state: "installing", job: stage.job, got: j.got, size: j.size, message: j.message });
     };
     const t = setInterval(tick, 1000);
@@ -437,7 +439,7 @@ function Creation({ d }: { d: Details }) {
     const r = await tryIt(d.model, d.id, confirmed, undefined, codes);
     // the mode's own graph does more than what was shown: asked again before anything installs
     if (!r.error && r.needsConfirm) {
-      setAsk(r.needsConfirm);
+      setAsk(r.riskCodes?.length ? riskQuestion(r.riskCodes, !!r.differs) : r.needsConfirm);
       setAskCodes(r.riskCodes ?? []);
       return setStage({ state: "asking" });
     }
@@ -461,7 +463,7 @@ function Creation({ d }: { d: Details }) {
       return;
     }
     if (r.error || !r.job) {
-      setStage({ state: "failed", message: r.error || "Couldn't start the install." });
+      setStage({ state: "failed", message: r.error || tx("couldntStartInstall") });
       return;
     }
     setStage({ state: "installing", job: r.job });
@@ -474,7 +476,7 @@ function Creation({ d }: { d: Details }) {
     // (a mode starts on its default map, else the first it's made for)
     const r = await launch(m ?? d.needs?.defaultMap ?? d.item?.mode?.maps?.[0] ?? null, mode);
     if (r.error) toast(r.error, true);
-    else toast("Starting the game…");
+    else toast(tx("startingGame"));
   };
 
   const already = d.have && d.kind === "map";
@@ -486,11 +488,11 @@ function Creation({ d }: { d: Details }) {
       <div className="cm-media">
         {d.images.length > 0 ? (
           <>
-            <img className="cm-shot" src={d.images[pic]} alt={`${d.name}, picture ${pic + 1}`} referrerPolicy="no-referrer" />
+            <img className="cm-shot" src={d.images[pic]} alt={tx("picture", { name: d.name, number: pic + 1 })} referrerPolicy="no-referrer" />
             {d.images.length > 1 && (
-              <div className="cm-thumbs" role="group" aria-label="Pictures">
+              <div className="cm-thumbs" role="group" aria-label={tx("pictures")}>
                 {d.images.map((u, i) => (
-                  <button key={u} aria-pressed={i === pic} onClick={() => setPic(i)} aria-label={`Picture ${i + 1}`}>
+                  <button key={u} aria-pressed={i === pic} onClick={() => setPic(i)} aria-label={tx("pictureAlt", { number: i + 1 })}>
                     <img src={u} alt="" referrerPolicy="no-referrer" />
                   </button>
                 ))}
@@ -498,7 +500,7 @@ function Creation({ d }: { d: Details }) {
             )}
           </>
         ) : (
-          <div className="cm-shot cm-noimg">No pictures</div>
+          <div className="cm-shot cm-noimg">{tx("noPictures")}</div>
         )}
       </div>
       <div className="cm-info stack-tight">
@@ -509,83 +511,83 @@ function Creation({ d }: { d: Details }) {
         {d.needs && <ModeNeeds needs={d.needs} />}
         {(d.item?.creatures?.length ?? 0) > 0 && (
           <div className="cm-needs" data-testid="cm-includes-creatures">
-            <h4>Includes</h4>
+            <h4>{tx("includes")}</h4>
             <ul>
               {d.item!.creatures!.map((c) => (
                 <li key={c.name}>
                   {c.name}
-                  {c.model || c.sounds ? <span className="muted small-note"> (with its {[c.model ? "model" : "", c.sounds ? `${c.sounds} sound${c.sounds === 1 ? "" : "s"}` : ""].filter(Boolean).join(" and ")})</span> : null}
+                  {c.model || c.sounds ? <span className="muted small-note"> {" "}{c.model && c.sounds ? tx("withModelAndSounds", { count: c.sounds }) : c.model ? tx("withModel") : tx("withSounds", { count: c.sounds })}</span> : null}
                 </li>
               ))}
             </ul>
-            <p className="muted small-note">These creatures go in your game with it, kept apart from your own types.</p>
+            <p className="muted small-note">{tx("creaturesGoGameKept")}</p>
           </div>
         )}
 
         <div className="cm-try">
           {stage.state === "asking" && (ask || d.trust.confirm) ? (
-            <div className="cm-confirm" role="alertdialog" aria-label="Before installing">
-              <p>{ask || d.trust.confirm}</p>
+            <div className="cm-confirm" role="alertdialog" aria-label={tx("beforeInstalling")}>
+              <p>{ask || trustConfirm(d.trust)}</p>
               <div className="row">
-                <button className="btn primary" onClick={() => go(true)}>Install it</button>
-                <button className="btn" onClick={() => setStage({ state: "idle" })}>Cancel</button>
+                <button className="btn primary" onClick={() => go(true)}>{tx("install")}</button>
+                <button className="btn" onClick={() => setStage({ state: "idle" })}>{tx("cancel")}</button>
               </div>
             </div>
           ) : stage.state === "installing" ? (
             <div className="cm-progress" aria-live="polite">
               <span className="spinner" aria-hidden="true" />
-              <span>{stage.message || "Installing…"}{pct !== null ? ` ${pct}%` : ""}</span>
+              <span>{stage.message || tx("installing")}{pct !== null ? ` ${pct}%` : ""}</span>
             </div>
           ) : done && map ? (
             <div className="stack-tight">
-              <p className="cm-ok">{already && stage.state !== "done" ? `${map} is in your game.` : "Installed. Ready to play."}</p>
+              <p className="cm-ok">{already && stage.state !== "done" ? tx("gameAlt", { map }) : tx("installedReadyPlay")}</p>
               <div className="row cm-play">
-                <button className="btn primary" onClick={() => play()}>Play with bots</button>
+                <button className="btn primary" onClick={() => play()}>{tx("playBots")}</button>
                 {playable.map((m) => (
-                  <button key={m.id} className="btn" onClick={() => play(m.id)}>Play {m.name}</button>
+                  <button key={m.id} className="btn" onClick={() => play(m.id)}><Trans t={tx} k="play" vars={{ name: m.name }} /></button>
                 ))}
               </div>
               {wanted.length > playable.length && modes.data && (
-                <p className="muted small-note">Made for {wanted.filter((w) => !playable.some((p) => p.id === w)).join(", ")} too; add {wanted.length - playable.length === 1 ? "that mode" : "those modes"} in Mods to play {wanted.length - playable.length === 1 ? "it" : "them"}.</p>
+                <p className="muted small-note"><Trans t={tx} k="madeForTooAddIn" vars={{ join: wanted.filter((w) => !playable.some((p) => p.id === w)).join(", "), modes: wanted.length - playable.length === 1 ? tx("modeAlt") : tx("thoseModes"), count: wanted.length - playable.length }} /></p>
               )}
             </div>
           ) : (stage.state === "done" && stage.mode) || (d.kind === "mode" && d.installed?.mode && stage.state !== "done") ? (
             <div className="stack-tight">
-              <p className="cm-ok">{stage.state === "done" ? "Built on this computer and added to your modes." : "In your modes."}</p>
+              <p className="cm-ok">{stage.state === "done" ? tx("builtComputerAddedModes") : tx("modesAlt")}</p>
               <div className="row cm-play">
-                <button className="btn primary" onClick={() => play(stage.state === "done" ? stage.mode : d.installed!.mode)}>Play with bots</button>
+                <button className="btn primary" onClick={() => play(stage.state === "done" ? stage.mode : d.installed!.mode)}>{tx("playBots")}</button>
               </div>
             </div>
           ) : (stage.state === "done" && stage.creatures) || (d.kind === "creature" && d.installed && stage.state !== "done") ? (
             <div className="stack-tight" data-testid="cm-creature-done">
-              <p className="cm-ok">{stage.state === "done" ? stage.message || "Added to your creatures." : "In your creatures."}</p>
+              <p className="cm-ok">{stage.state === "done" ? stage.message || tx("addedCreatures") : tx("creaturesAlt")}</p>
               <div className="row">
-                <button className="btn primary" onClick={() => useNav.getState().go("tools", "creatures")}>Open Creature Studio</button>
+                <button className="btn primary" onClick={() => useNav.getState().go("tools", "creatures")}>{tx("openCreatureStudio")}</button>
                 <RemixCreatureButton name={(stage.state === "done" ? stage.creatures?.[stage.creatures.length - 1] : undefined) ?? d.item?.creatures?.[d.item.creatures.length - 1]?.name ?? ""} title={d.name} />
               </div>
             </div>
           ) : stage.state === "done" && stage.prefabs ? (
             <div className="stack-tight">
-              <p className="cm-ok">Added to your prefab library: {stage.prefabs.join(", ")}.</p>
+              <p className="cm-ok"><Trans t={tx} k="addedToYourPrefabLibrary" vars={{ join: stage.prefabs.join(", ") }} /></p>
               <div className="row">
-                <button className="btn primary" onClick={() => useNav.getState().go("tools", "editor:prefabs")}>Open the map editor</button>
+                <button className="btn primary" onClick={() => useNav.getState().go("tools", "editor:prefabs")}>{tx("openMapEditor")}</button>
               </div>
             </div>
           ) : done ? (
-            <p className="cm-ok">Installed.{d.kind === "spray" ? " Pick it in Get more > Sprays to use it." : ""}</p>
+            <p className="cm-ok"><Trans t={tx} k="installed" vars={{ sprayNote: d.kind === "spray" ? tx("pickGetMoreSprays") : "" }} /></p>
           ) : (
             <>
-              <button className="btn primary cm-tryit" disabled={!d.canTry || getting !== null} title={!d.canTry ? d.why || (d.trust.allowed ? undefined : d.trust.note) : undefined} onClick={() => go(false)}>{missingNeeds.length ? "Just the mode" : d.kind === "creature" ? "Get" : "Try it"}</button>
+              <button className="btn primary cm-tryit" disabled={!d.canTry || getting !== null} title={!d.canTry ? d.why || (d.trust.allowed ? undefined : trustNote(d.trust)) : undefined} onClick={() => go(false)}>{missingNeeds.length ? tx("justMode") : d.kind === "creature" ? tx("get") : tx("try")}</button>
               {d.kind === "map" && d.item?.source && <RemixButton model={d.model} id={d.id} name={d.name} />}
               {missingNeeds.length > 0 && (
-                <button className="btn" disabled={!d.canTry || getting !== null} onClick={() => void getEverything()} title="The mode plus the maps and content it needs, each through its own installer and checks">
+                <button className="btn" disabled={!d.canTry || getting !== null} onClick={() => void getEverything()} title={tx("modePlusMapsContent")}>
                   {getting !== null ? (
                     <>
                       <span className="spinner" aria-hidden="true" />
                       {getting}
                     </>
                   ) : (
-                    "Get everything"
+                    tx("getEverything")
                   )}
                 </button>
               )}
@@ -602,28 +604,28 @@ function Creation({ d }: { d: Details }) {
 
         {d.text && (
           <details className="cm-more" open={!d.item?.summary}>
-            <summary>About it (from GameBanana)</summary>
+            <summary>{tx("aboutGamebanana")}</summary>
             <p className="cm-text">{d.text}</p>
           </details>
         )}
         {d.files.length > 0 && (
           <details className="cm-more">
-            <summary>Files on the page</summary>
+            <summary>{tx("filesPage")}</summary>
             <ul className="cm-files">
               {d.files.map((f) => (
                 <li key={f.id}>
                   <code>{f.file}</code>
                   <span className="muted small-note">
                     {sizeText(f.size)} · {ago(f.added)}
-                    {!f.clean ? " · flagged by GameBanana's virus check" : !f.supported ? " · not something the app installs" : ""}
-                    {d.item?.file === f.id ? " · the one Loner-Strike lists" : ""}
+                    {!f.clean ? tx("flaggedGamebananasVirusCheck") : !f.supported ? tx("notSomethingAppInstalls") : ""}
+                    {d.item?.file === f.id ? tx("oneLonerStrikeLists") : ""}
                   </span>
                 </li>
               ))}
             </ul>
           </details>
         )}
-        <p className="muted small-note">{d.likes} likes · {d.downloads} downloads{d.category ? ` · ${d.category}` : ""}</p>
+        <p className="muted small-note"><Trans t={tx} k="likesDownloads" vars={{ likes: tx("likesCount", { count: d.likes }), downloads: tx("downloadsCount", { count: d.downloads }), category: d.category ? ` · ${d.category}` : "" }} /></p>
       </div>
     </div>
   );
@@ -638,7 +640,7 @@ function ReportForm({ model, id, name, onClose }: { model: Model; id: number; na
   const [sent, setSent] = useState(false);
   const { working, run } = useBusy();
   const send = () =>
-    run("Sending…", async () => {
+    run(tx("sending"), async () => {
       if (!reason) return;
       setError(null);
       const r = await report(model, id, reason, note.trim());
@@ -648,15 +650,15 @@ function ReportForm({ model, id, name, onClose }: { model: Model; id: number; na
   if (sent)
     return (
       <div className="cm-report" role="status">
-        <p className="cm-line ok">Thanks. The Loner-Strike moderators have your report{name ? ` about ${name}` : ""} and will take a look.</p>
-        <div className="row"><button className="btn" onClick={onClose}>Close</button></div>
+        <p className="cm-line ok"><Trans t={tx} k="thanksTheLonerStrikeModerators" vars={{ about: name ? tx("about", { name }) : "" }} /></p>
+        <div className="row"><button className="btn" onClick={onClose}>{tx("close")}</button></div>
       </div>
     );
   return (
-    <form className="cm-report" aria-label="Report this creation" onSubmit={(e) => { e.preventDefault(); send(); }}>
+    <form className="cm-report" aria-label={tx("reportCreation")} onSubmit={(e) => { e.preventDefault(); send(); }}>
       <fieldset>
-        <legend>What's wrong with it?</legend>
-        {REPORT_REASONS.map((r) => (
+        <legend>{tx("whatsWrong")}</legend>
+        {REPORT_REASONS().map((r) => (
           <label key={r.id} className="cm-report-reason">
             <input type="radio" name="reason" value={r.id} checked={reason === r.id} onChange={() => setReason(r.id)} />
             {r.label}
@@ -664,14 +666,14 @@ function ReportForm({ model, id, name, onClose }: { model: Model; id: number; na
         ))}
       </fieldset>
       <label className="cm-report-note">
-        <span className="muted small-note">Anything that helps (optional, {NOTE_MAX - note.length} characters left)</span>
+        <span className="muted small-note"><Trans t={tx} k="anythingThatHelpsOptionalCharacters" vars={{ count: NOTE_MAX - note.length }} /></span>
         <textarea rows={3} maxLength={NOTE_MAX} value={note} onChange={(e) => setNote(e.target.value)} />
       </label>
-      <p className="muted small-note">Only this page, the reason and your note are sent: nothing about you or your computer.</p>
+      <p className="muted small-note">{tx("pageReasonNoteSent")}</p>
       {error && <p className="cm-bad" role="alert">{error}</p>}
       <div className="row">
-        <BusyButton type="submit" className="btn primary" busy={working !== null} busyLabel={working ?? "Sending…"} label="Send report" disabled={!reason} />
-        <button type="button" className="btn" onClick={onClose}>Cancel</button>
+        <BusyButton type="submit" className="btn primary" busy={working !== null} busyLabel={working ?? tx("sending")} label={tx("sendReport")} disabled={!reason} />
+        <button type="button" className="btn" onClick={onClose}>{tx("cancel")}</button>
       </div>
     </form>
   );
@@ -690,12 +692,12 @@ function badgesOf(d: Details): Entry["badges"] {
 
 function TrustNote({ trust, listed }: { trust: Trust; listed: boolean }) {
   // a mode that's only tagged on GameBanana: the plain reason, no "Not checked" label
-  if (!listed && trust.level === "unreviewed") return <p className="muted small-note" data-testid="cm-not-listed">{trust.note}</p>;
+  if (!listed && trust.level === "unreviewed") return <p className="muted small-note" data-testid="cm-not-listed">{trustNote(trust)}</p>;
   const tone = trust.level === "blocked" || trust.level === "unreviewed" ? "bad" : trust.level === "verified" ? "warn" : "ok";
   return (
     <p className={`cm-trustline ${tone}`}>
-      <strong>{trust.label}.</strong> {trust.note}
-      {!listed && trust.level === "content" ? " It isn't in the Loner-Strike list yet, so there are no bot or health details." : ""}
+      <strong>{trustLabel(trust)}.</strong> {trustNote(trust)}
+      {!listed && trust.level === "content" ? tx("isntLonerStrikeList") : ""}
     </p>
   );
 }
@@ -705,13 +707,12 @@ function BotFacts({ d }: { d: Details }) {
   const h = d.item!.health;
   return (
     <ul className="cm-facts">
-      <li>{m.nav ? (m.lsv ? "Bots know this map from the first round (nav and map knowledge included)." : "Comes with a bot nav; their map knowledge fills in as you play.") : "No bot nav: bots learn the map the first time it loads."}</li>
-      {m.nav && m.places && <li>Places are named, so bots call out where they are.</li>}
-      {m.modes.length > 0 && <li>Made for: {m.modes.join(", ")}.</li>}
+      <li>{m.nav ? (m.lsv ? tx("botsKnowMapFirst") : tx("comesBotNavMap")) : tx("noBotNavBots")}</li>
+      {m.nav && m.places && <li>{tx("placesNamedBotsCall")}</li>}
+      {m.modes.length > 0 && <li><Trans t={tx} k="madeFor" vars={{ join: m.modes.join(", ") }} /></li>}
       {h && (
         <li>
-          Bot simulation ({h.minutes} min, {h.bots} bots): {h.verdict === "good" ? "no real problems" : h.verdict === "warn" ? "a few things worth a look" : "real problems found"}
-          {h.falls ? `, ${h.falls} falls` : ""}, stuck {h.stuckPct.toFixed(1)}% of the time{h.coveragePct != null ? `, bots used ${Math.round(h.coveragePct)}% of the map` : ""}.
+          <Trans t={tx} k="botSimulationMinBotsStuck" vars={{ minutes: h.minutes, count: h.bots, verdict: h.verdict === "good" ? tx("noRealProblems") : h.verdict === "warn" ? tx("fewThingsWorthLook") : tx("realProblemsFound"), falls: h.falls ? tx("falls", { count: h.falls }) : "", stuckPct: fmtNumber(h.stuckPct, { minimumFractionDigits: 1, maximumFractionDigits: 1 }), coverage: h.coveragePct != null ? tx("botsUsedMap", { coveragePct: Math.round(h.coveragePct) }) : "" }} />
         </li>
       )}
     </ul>
@@ -723,14 +724,14 @@ function RemixCreatureButton({ name, title }: { name: string; title: string }) {
   const toast = useToast();
   const { working, run } = useBusy();
   const go = () =>
-    run("Remixing…", async () => {
+    run(tx("remixing"), async () => {
       const r = await remixCreature(name);
       if (r.error) return toast(r.error, true);
-      toast(r.message || `${r.name} is yours to change: a remix of ${title}.`);
+      toast(r.message || tx("yoursChangeRemix", { name: r.name, title }));
       useNav.getState().go("tools", "creatures");
     });
   if (!name) return null;
-  return <BusyButton className="btn" busy={working !== null} busyLabel={working ?? "Remixing…"} label="Remix" onClick={go} />;
+  return <BusyButton className="btn" busy={working !== null} busyLabel={working ?? tx("remixing")} label={tx("remix")} onClick={go} />;
 }
 
 /** P5: "Remix this map": its editable source as a new project of yours (credited), opened in the editor. */
@@ -738,18 +739,18 @@ function RemixButton({ model, id, name }: { model: Model; id: number; name: stri
   const toast = useToast();
   const { working, run } = useBusy();
   const go = () =>
-    run("Remixing…", async () => {
+    run(tx("remixing"), async () => {
       const r = await remixMap(model, id);
       if (r.error) return toast(r.error, true);
-      toast(`${r.name} is yours to change: a remix of ${name}. Publishing it credits the original.`);
+      toast(tx("yoursChangeRemixPublishing", { name: r.name, name2: name }));
       useNav.getState().go("tools", "editor");
     });
   return (
     <BusyButton
       className="btn"
       busy={working !== null}
-      busyLabel={working ?? "Remixing…"}
-      label="Remix this map"
+      busyLabel={working ?? tx("remixing")}
+      label={tx("remixMap")}
       onClick={go}
     />
   );

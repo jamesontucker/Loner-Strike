@@ -1,0 +1,76 @@
+{
+  "post": {
+    "couldntReachTheApp": "Neizdevās sasniegt lietotni."
+  },
+  "useCopy": {
+    "lostTrackOfTheCopy": "Kopēšanas stāvoklis nav zināms. Apskati servera kartes, lai redzētu, kas ir nonācis.",
+    "copied": "Nokopēts.",
+    "couldntCopyThoseMaps": "Neizdevās nokopēt šīs kartes.",
+    "stopping": "Aptur…"
+  },
+  "copyProgress": {
+    "copyingMaps": "Kopē kartes…",
+    "stop": "Apturēt",
+    "mapsAlreadyCopiedStayOn": "Jau nokopētās kartes paliek serverī."
+  },
+  "copyToServers": {
+    "copyToAServer": "Kopēt {{map}} uz serveri",
+    "theMapGoesWithWhat": "Karte tiek kopēta kopā ar visu, kas tai vajadzīgs (tekstūras, debesis, modeļi, skaņas, botu fails). Faili, kas serverim jau ir, paliek, kā ir.",
+    "lookingAtYourServers": "Apskata tavus serverus…",
+    "youHaveNoServersThat": "Tev vēl nav neviena uzstādīta servera.",
+    "servers": "Serveri",
+    "hasIt": "Jau ir",
+    "notInYourGame": "Nav tavā spēlē",
+    "conditionZero": "Condition Zero",
+    "cs16": "CS 1.6",
+    "isAConditionZeroMap": "{{map}} ir Condition Zero karte. Parasti tā darbojas arī CS 1.6, bet pārbaudi, vai tā ielādējas.",
+    "copy": "Kopēt",
+    "close": "Aizvērt",
+    "copyToServers_zero": "Kopēt uz {{count}} serveriem",
+    "copyToServers_one": "Kopēt uz {{count}} serveri",
+    "copyToServers_other": "Kopēt uz {{count}} serveriem"
+  },
+  "copyFromGame": {
+    "copyingMapsTo": "Kopē kartes uz {{name}}…",
+    "copyMapsFromYourGame": "Kopēt kartes no tavas spēles",
+    "mapsInYourGameThat": "Kartes tavā spēlē, kuru serverim {{name}} vēl nav. Katra tiek kopēta ar visu, kas tai vajadzīgs; faili, kas serverim jau ir, paliek, kā ir.",
+    "lookingAtYourMaps": "Apskata tavas kartes…",
+    "hasEveryMapYourGame": "Serverim {{name}} ir visas kartes, kas ir tavai spēlei.",
+    "searchYourMaps": "Meklēt tavās kartēs",
+    "searchMaps": "Meklēt kartes",
+    "mapType": "Kartes tips",
+    "selectAll": "Atlasīt visas",
+    "clear": "Notīrīt",
+    "noMapsPickedYet": "Vēl nav izvēlētu karšu",
+    "yourMaps": "Tavas kartes",
+    "conditionZero": "Condition Zero · ",
+    "noMapsMatch": "Neviena karte neatbilst.",
+    "conditionZeroMapsUsuallyWork": "Condition Zero kartes parasti darbojas arī CS 1.6, bet pārbaudi, vai tās ielādējas.",
+    "copy": "Kopēt",
+    "copying": "Kopē…",
+    "close": "Aizvērt",
+    "pickedSize_zero": "{{count}} kartes, {{size}}",
+    "pickedSize_one": "{{count}} karte, {{size}}",
+    "pickedSize_other": "{{count}} kartes, {{size}}",
+    "copyMaps_zero": "Kopēt {{count}} kartes",
+    "copyMaps_one": "Kopēt {{count}} karti",
+    "copyMaps_other": "Kopēt {{count}} kartes"
+  },
+  "copyNote": {
+    "playersDownloadEachMapThe": "Spēlētāji lejupielādē katru karti, kad tā tiek spēlēta pirmo reizi. Lielas kolekcijas lejupielādējas lēni, ja vien serverim nav ātro lejupielāžu („Rotācija un papildus”, „Ātrās lejupielādes”)."
+  },
+  "cats": {
+    "recentlyPlayed": "Nesen spēlētās",
+    "bombDefusal": "Bumbas atmīnēšana",
+    "hostageRescue": "Ķīlnieku glābšana",
+    "arenaFun": "Arēna un izklaide",
+    "all": "Visas",
+    "favorites": "Izlase",
+    "objectives": "Uzdevumi",
+    "surf": "Surf",
+    "other": "Citas"
+  },
+  "busy": {
+    "copyingMap": "Kopē {{map}}…"
+  }
+}

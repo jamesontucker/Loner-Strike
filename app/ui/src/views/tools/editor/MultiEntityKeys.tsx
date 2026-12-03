@@ -7,6 +7,7 @@ import { Info } from "../../../ui";
 import { useFgd } from "./fgd";
 import { cmd2 } from "./p5store";
 import { useEditor } from "./store";
+import { tr } from "../../../i18n";
 
 const HIDE = new Set(["origin"]);
 
@@ -34,8 +35,8 @@ export function MultiEntityKeys() {
   return (
     <div className="ed-multikeys">
       <h4>
-        Keys of {ents.length} entities{" "}
-        <Info text="A value they all share is shown. Blank means they differ: typing a value sets it on all of them. × takes the key off all of them. One undo step each time." />
+        {tr("editor:multiEntityKeys.keysOfEntities", { count: ents.length })}{" "}
+        <Info text={tr("editor:multiEntityKeys.aValueTheyAllShare")} />
       </h4>
       <p className="small-note muted">{classes.length === 1 ? classes[0] : `${classes.length} kinds: ${classes.slice(0, 4).join(", ")}${classes.length > 4 ? "…" : ""}`}</p>
       <div className="ed-multikeys-grid">
@@ -60,7 +61,7 @@ export function MultiEntityKeys() {
                   if (v.same ? nv !== v.value : nv !== "") set(k, nv);
                 }}
               />
-              <button type="button" className="btn small icon" aria-label={`Remove ${k} from all`} title="Remove from all" disabled={k === "classname"} onClick={() => set(k, "")}>
+              <button type="button" className="btn small icon" aria-label={tr("editor:multiEntityKeys.keyFromAll", { key: k })} title={tr("editor:multiEntityKeys.removeFromAll")} disabled={k === "classname"} onClick={() => set(k, "")}>
                 ×
               </button>
             </div>
@@ -68,9 +69,9 @@ export function MultiEntityKeys() {
         })}
       </div>
       <div className="ed-multikeys-row">
-        <input value={newKey} onChange={(e) => setNewKey(e.target.value)} placeholder="New key" aria-label="New key" spellCheck={false} list="ed-multikeys-keys" />
+        <input value={newKey} onChange={(e) => setNewKey(e.target.value)} placeholder={tr("editor:multiEntityKeys.newKey")} aria-label={tr("editor:multiEntityKeys.newKey")} spellCheck={false} list="ed-multikeys-keys" />
         <datalist id="ed-multikeys-keys">{oneClass?.keys.map((x) => <option key={x.name} value={x.name}>{x.label}</option>)}</datalist>
-        <input value={newVal} onChange={(e) => setNewVal(e.target.value)} placeholder="Value" aria-label="Value" spellCheck={false} />
+        <input value={newVal} onChange={(e) => setNewVal(e.target.value)} placeholder={tr("editor:multiEntityKeys.value")} aria-label={tr("editor:multiEntityKeys.value")} spellCheck={false} />
         <button
           type="button"
           className="btn small"
@@ -81,7 +82,7 @@ export function MultiEntityKeys() {
             setNewVal("");
           }}
         >
-          Add to all
+          {tr("editor:multiEntityKeys.addToAll")}
         </button>
       </div>
     </div>

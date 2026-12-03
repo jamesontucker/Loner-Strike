@@ -7,6 +7,8 @@ import { useEffect, useMemo } from "react";
 import * as THREE from "three";
 import { useTools } from "../../../stores/tools";
 import { sees, type Know, type Nav } from "../overlays";
+import { fmtNumber, tr, type Vars } from "../../../i18n";
+const tx = (k: string, v?: Vars) => tr(k, v, "viewer");
 
 const EYE = 60;
 
@@ -97,9 +99,9 @@ export function knowFacts(know: Know, i: number): [string, string][] {
   let open = 0;
   for (let d = 0; d < 16; d++) open += Math.min(1024, know.coverHigh[i * 16 + d]);
   return [
-    ["Sees", `${know.sees[i]} areas`],
-    ["Open around", `${Math.round(open / 16)} units on average`],
-    ["Corners", String(know.cornerCount[i])],
-    ["Angles watched", String(know.angleCount[i])],
+    [tx("sees"), tx("areas", { count: know.sees[i] })],
+    [tx("openAround"), tx("unitsAverage", { round: Math.round(open / 16) })],
+    [tx("corners"), fmtNumber(know.cornerCount[i])],
+    [tx("anglesWatched"), fmtNumber(know.angleCount[i])],
   ];
 }

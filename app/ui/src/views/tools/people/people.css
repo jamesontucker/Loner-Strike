@@ -41,7 +41,7 @@
 .pp-bar span:nth-child(even) { background: #8c9a6a; }
 .pp-weight-rows { display: grid; gap: 2px; }
 .pp-weight-row { display: grid; grid-template-columns: minmax(90px, 140px) minmax(0, 1fr) 44px; gap: 10px; align-items: center; }
-.pp-weight-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pp-weight-name { overflow-wrap: break-word; min-width: 0; }
 .pp-pct { text-align: right; font-size: 13px; }
 
 .pp-never { display: grid; gap: 6px; margin-bottom: 12px; }

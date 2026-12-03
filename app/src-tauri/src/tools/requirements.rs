@@ -284,7 +284,7 @@ pub fn cleaned(req: &Value) -> Result<Saved, String> {
     let name_ok = |m: &str| crate::maps::safe_arg(m) && m.len() <= 31;
     let default_map = req["defaultMap"].as_str().unwrap_or("").trim().to_string();
     if !default_map.is_empty() && !name_ok(&default_map) {
-        return Err("That isn't a map name.".into());
+        return Err(crate::i18n::Msg::new("extras.thatIsntAMapName", "That isn't a map name.").en().into());
     }
     let mut maps: Vec<String> = vec![];
     for m in req["maps"].as_array().into_iter().flatten().filter_map(Value::as_str).map(str::trim) {
@@ -296,7 +296,7 @@ pub fn cleaned(req: &Value) -> Result<Saved, String> {
         }
     }
     if maps.len() > MAX_MAPS {
-        return Err(format!("At most {MAX_MAPS} recommended maps."));
+        return Err(crate::i18n::Msg::new("tools.requirements.atMostRecommendedMaps", "At most {{max}} recommended maps.").arg("max", &MAX_MAPS).en());
     }
     let mut links = BTreeMap::new();
     for (p, l) in req["links"].as_object().into_iter().flatten() {
@@ -307,14 +307,14 @@ pub fn cleaned(req: &Value) -> Result<Saved, String> {
         let model = match l["model"].as_str().unwrap_or("Mod") {
             "Mod" | "mod" => "Mod",
             "Spray" | "spray" => "Spray",
-            _ => return Err("A link is a GameBanana Mod or Spray page.".into()),
+            _ => return Err(crate::i18n::Msg::new("tools.requirements.aLinkIsAGamebanana", "A link is a GameBanana Mod or Spray page.").en().into()),
         };
         let id = l["id"].as_i64().filter(|i| *i > 0 && *i < 100_000_000).ok_or("A link needs the page's number.")?;
         let name: String = l["name"].as_str().unwrap_or("").chars().filter(|c| !c.is_control()).take(80).collect();
         links.insert(path, Link { model: model.into(), id, name });
     }
     if links.len() > MAX_LINKS {
-        return Err("That's too many links.".into());
+        return Err(crate::i18n::Msg::new("tools.requirements.thatsTooManyLinks", "That's too many links.").en().into());
     }
     Ok(Saved { schema: SCHEMA.into(), version: 1, default_map, maps, links })
 }
@@ -323,9 +323,9 @@ pub fn cleaned(req: &Value) -> Result<Saved, String> {
 
 fn read_graph(dir: &Path, id: &str) -> Result<Graph, String> {
     if !graph::valid_mode_id(id) {
-        return Err("That isn't a mode id.".into());
+        return Err(crate::i18n::Msg::new("tools.creatures.thatIsntAModeId", "That isn't a mode id.").en().into());
     }
-    let text = std::fs::read_to_string(dir.join(format!("{id}.graph.json"))).map_err(|_| "There's no graph with that id.".to_string())?;
+    let text = std::fs::read_to_string(dir.join(format!("{id}.graph.json"))).map_err(|_| crate::i18n::Msg::new("tools.requirements.noGraphId", "There's no graph with that id.").en())?;
     graph::parse(&text)
 }
 
@@ -360,7 +360,7 @@ pub fn save(st: &Shared, id: &str, req: &Value) -> Result<Value, String> {
     read_graph(&dir, id)?;
     let s = cleaned(req)?;
     let text = serde_json::to_string_pretty(&s).map_err(|e| e.to_string())?;
-    crate::sys::write_atomic(&path_of(&dir, id), text.as_bytes()).map_err(|e| format!("Couldn't save the requirements ({e})."))?;
+    crate::sys::write_atomic(&path_of(&dir, id), text.as_bytes()).map_err(|e| crate::i18n::Msg::new("tools.requirements.couldntSaveTheRequirements", "Couldn't save the requirements ({{reason}}).").arg("reason", &e).en())?;
     report(st, id)
 }
 
@@ -372,14 +372,14 @@ fn answer_json(r: Result<Value, String>) -> (StatusCode, Json<Value>) {
 }
 
 async fn api_get(State(st): State<Shared>, UrlPath(id): UrlPath<String>) -> (StatusCode, Json<Value>) {
-    answer_json(tokio::task::spawn_blocking(move || report(&st, &id)).await.unwrap_or_else(|_| Err("That didn't finish.".into())))
+    answer_json(tokio::task::spawn_blocking(move || report(&st, &id)).await.unwrap_or_else(|_| Err(crate::i18n::Msg::new("crashes.thatDidntFinish", "That didn't finish.").en().into())))
 }
 
 async fn api_set(State(st): State<Shared>, UrlPath(id): UrlPath<String>, h: HeaderMap, Json(req): Json<Value>) -> (StatusCode, Json<Value>) {
     if !crate::panel_api::from_panel(&h) {
         return (StatusCode::FORBIDDEN, Json(json!({"error": "forbidden"})));
     }
-    answer_json(tokio::task::spawn_blocking(move || save(&st, &id, &req)).await.unwrap_or_else(|_| Err("That didn't finish.".into())))
+    answer_json(tokio::task::spawn_blocking(move || save(&st, &id, &req)).await.unwrap_or_else(|_| Err(crate::i18n::Msg::new("crashes.thatDidntFinish", "That didn't finish.").en().into())))
 }
 
 pub fn routes() -> Router<Shared> {

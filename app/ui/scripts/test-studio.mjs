@@ -8,6 +8,7 @@ import { join, dirname, resolve } from "node:path";
 import { tmpdir } from "node:os";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
+import { i18nGlob } from "./esbuild-i18n.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const tests = [join(root, "scripts/studio.test.ts"), join(root, "scripts/studio-help.test.ts")];
@@ -21,7 +22,7 @@ const raw = {
   },
 };
 try {
-  await build({ entryPoints: tests, outdir: out, bundle: true, platform: "node", format: "esm", outExtension: { ".js": ".mjs" }, plugins: [raw], logLevel: "warning" });
+  await build({ entryPoints: tests, outdir: out, bundle: true, platform: "node", format: "esm", outExtension: { ".js": ".mjs" }, plugins: [raw, i18nGlob(root)], logLevel: "warning" });
   const files = readdirSync(out).map((f) => join(out, f));
   const r = spawnSync(process.execPath, ["--test", ...files], { stdio: "inherit" });
   process.exitCode = r.status ?? 1;

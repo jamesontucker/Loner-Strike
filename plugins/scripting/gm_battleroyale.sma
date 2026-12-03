@@ -32,6 +32,7 @@
  */
 
 #include <amxmodx>
+#include <ls_lang>
 #include <amxmisc>
 #include <fakemeta>
 #include <hamsandwich>
@@ -112,6 +113,7 @@ public br_native_filter(const name[], index, trap)
 
 public plugin_init()
 {
+	ls_register_dictionaries();
 	ls_register_mode("br", "Battle Royale", VERSION, "Loner-Strike");
 
 	g_cSquad = register_cvar("br_squad", "1");
@@ -160,11 +162,20 @@ public plugin_end()
 }
 
 /* big announcements on gm_components' toast line: one at a time, never on top of each other */
-stock toast(id, Float:secs, const fmt[], any:...)
+/* a dictionary line (BR_) on the toast line, each player in their own language */
+stock toast(id, Float:secs, const key[], any:...)
 {
-	new msg[128];
-	vformat(msg, charsmax(msg), fmt, 4);
-	ls_toast(id, secs, msg);
+	new tmpl[256], msg[256];
+	for (new p = id ? id : 1; p <= (id ? id : MaxClients); p++)
+	{
+		if (!is_user_connected(p) || is_user_bot(p))
+			continue;
+		if (!ls_lookup(tmpl, charsmax(tmpl), key, p))
+			copy(tmpl, charsmax(tmpl), key);
+		vformat(msg, charsmax(msg), tmpl, 4);
+		ls_expand(p, msg, charsmax(msg));
+		ls_toast(p, secs, msg);
+	}
 }
 
 /* server: each bot's loot-up target and how far it is (for tests) */
@@ -203,8 +214,8 @@ public cmd_nobuy(id)
 
 public cmd_help(id)
 {
-	ls_chat(id, "Battle Royale: loot crates (hold USE) and floor weapons, stay inside the zone, be the last one standing.");
-	ls_chat(id, "Healing items: slot 5, F or say /heal. USE on a crate where someone fell: what they had. Squads: say /squad.");
+	ls_tell(id, print_team_default, "LS_TAG", "BR_BATTLE_ROYALE_LOOT_CRATES");
+	ls_tell(id, print_team_default, "LS_TAG", "BR_HEALING_ITEMS_SLOT_F");
 	return PLUGIN_HANDLED;
 }
 
@@ -400,12 +411,12 @@ stock start_drop()
 	for (new p = 1; p <= MaxClients; p++)
 		if (is_user_alive(p) && !ls_dropping(p))
 			loot_goal_on_landing(p);
-	toast(0, 5.0, "Battle Royale: loot up! Fighting starts in %d seconds", drop);
+	toast(0, 5.0, "BR_BATTLE_ROYALE_LOOT_UP", drop);
 	log_amx("Battle Royale on %s: game starts, %d players, pace %.2f, loot-up %d s", g_mapname, alive_count(), g_pace, drop);
 	g_players = alive_count();
 	arrayset(g_place, 0, sizeof g_place);
 	if (get_pcvar_num(g_cSquad) > 1)
-		ls_chat(0, "Squads of %d: your squad mates are on your side (say /br for help).", get_pcvar_num(g_cSquad));
+		ls_tell(0, print_team_default, "LS_TAG", "BR_SQUADS_OF_YOUR_SQUAD", get_pcvar_num(g_cSquad));
 }
 
 stock start_play()
@@ -444,7 +455,7 @@ stock start_play()
 			high++;
 	}
 	log_amx("Battle Royale: fight starts, %d pairs within 100 u, %d more within 350 u; %d of %d armed (%d guns picked up in the loot-up, %d sent for one), %d below ground, %d high, %d on the surface", close, near, armed, alive, g_lootupGuns, g_gunGoals, below, high, alive - below - high);
-	toast(0, 3.0, "Fight! %d left", ls_squads_alive());
+	toast(0, 3.0, "BR_FIGHT_LEFT", ls_squads_alive());
 	/* supply drops spread over the game */
 	g_ndrops = min(get_pcvar_num(g_cDrops), sizeof g_dropAt);
 	for (new i = 0; i < g_ndrops; i++)
@@ -524,7 +535,7 @@ public tick()
 			server_cmd("endround");
 			return;
 		}
-		hud_line("Battle Royale starts when a player joins");
+		hud_line("BR_HUD_WAITING");
 		return;
 	}
 	if (g_phase == PH_LOBBY)
@@ -685,7 +696,7 @@ stock bool:check_winner()
 			went++;
 	if (sides == 0 || !last)
 	{
-		end_screen("Nobody survived");
+		end_screen("#BR_NOBODY_SURVIVED#");
 		/* (the game's figures even with no winner - QA4-DE F5) */
 		log_amx("Battle Royale on %s: nobody survived, after %d s of fighting; %d players went below ground, %d%% of the time there; %d knocked down, %d revived", g_mapname, floatround(get_gametime() - g_playAt), went, g_secsAll ? 100 * g_secsBelow / g_secsAll : 0, g_knocks, g_revives);
 		server_cmd("endround");
@@ -694,9 +705,9 @@ stock bool:check_winner()
 	new name[32], head[64];
 	get_user_name(last, name, charsmax(name));
 	if (get_pcvar_num(g_cSquad) > 1)
-		formatex(head, charsmax(head), "Winner: %s's squad", name);
+		formatex(head, charsmax(head), "#BR_WINNER_SQUAD#%s", name);
 	else
-		formatex(head, charsmax(head), "Winner: %s (%d kills)", name, ls_kills(last));
+		formatex(head, charsmax(head), "#BR_WINNER#%s^t%d", name, ls_kills(last));
 	end_screen(head);
 	log_amx("Battle Royale on %s won by %s (%d kills) after %d s of fighting; %d players went below ground, %d%% of the time there; %d knocked down, %d revived", g_mapname, name, ls_kills(last), floatround(get_gametime() - g_playAt), went, g_secsAll ? 100 * g_secsBelow / g_secsAll : 0, g_knocks, g_revives);
 	server_cmd(cs_get_user_team(last) == CS_TEAM_T ? "endround T" : "endround CT");
@@ -705,6 +716,24 @@ stock bool:check_winner()
 
 /* the end of a game, for each person: the winner, big, and where they placed (those still in at
    the end, standing or down, placed first) with their kills, for a few seconds before the next */
+/* the end screen's headline for a player: "#KEY#name" or "#KEY#name^tkills" (end_screen) */
+stock head_text(p, const head[])
+{
+	static out[96];
+	new key[32], rest[64], name[40], kills[8];
+	if (head[0] != '#' || contain(head[1], "#") < 0)
+	{
+		copy(out, charsmax(out), head);
+		return out;
+	}
+	new e = contain(head[1], "#") + 1;
+	copy(key, min(e - 1, charsmax(key)), head[1]);
+	copy(rest, charsmax(rest), head[e + 1]);
+	strtok2(rest, name, charsmax(name), kills, charsmax(kills), '^t');
+	formatex(out, charsmax(out), "%L", p, key, name, str_to_num(kills));
+	return out;
+}
+
 stock end_screen(const head[])
 {
 	for (new p = 1; p <= MaxClients; p++)
@@ -713,10 +742,10 @@ stock end_screen(const head[])
 			continue;
 		new place = g_place[p] ? g_place[p] : 1;
 		set_dhudmessage(255, 210, 90, -1.0, 0.30, 0, 0.0, 7.0, 0.3, 0.6);
-		show_dhudmessage(p, "%s", head);
+		show_dhudmessage(p, "%s", head_text(p, head));
 		set_dhudmessage(230, 230, 230, -1.0, 0.36, 0, 0.0, 7.0, 0.3, 0.6);
 		if (g_players > 0)
-			show_dhudmessage(p, "You placed #%d of %d  -  %d kills", place, max(g_players, place), ls_kills(p));
+			show_dhudmessage(p, "%L", p, "BR_YOU_PLACED", place, max(g_players, place), ls_kills(p));
 	}
 }
 
@@ -736,9 +765,9 @@ public task_mid_note()
 	if (g_botsMid > 0 && (g_phase == PH_DROP || g_phase == PH_PLAY))
 	{
 		if (g_botsMid == 1)
-			toast(0, 6.0, "A new bot joins from the next game.");
+			toast(0, 6.0, "BR_A_NEW_BOT_JOINS");
 		else
-			toast(0, 6.0, "%d new bots join from the next game.", g_botsMid);
+			toast(0, 6.0, "BR_NEW_BOTS_JOIN_FROM", g_botsMid);
 		log_amx("Battle Royale: %d bots came in during the game; they play from the next one", g_botsMid);
 	}
 	g_botsMid = 0;
@@ -774,7 +803,7 @@ stock late_joiners()
 		set_task(0.5, "task_late_place", TASK_GEAR + 96 + p);
 		new name[32];
 		get_user_name(mate, name, charsmax(name));
-		toast(p, 5.0, "You're in %s's squad: they need you!", name);
+		toast(p, 5.0, "BR_YOU_RE_IN_S", name);
 		log_amx("Battle Royale: player %d joined late into squad %d", p, sq);
 	}
 }
@@ -1388,15 +1417,15 @@ public ls_on_down(id, attacker)
 				set_task(0.1, "task_squad_out", TASK_GEAR + 128 + q);
 		return PLUGIN_HANDLED;
 	}
-	new vn[32], kn[32], line[96];
+	new vn[32], kn[32], line[112];
 	get_user_name(id, vn, charsmax(vn));
 	if (1 <= attacker <= MaxClients && attacker != id && is_user_connected(attacker))
 	{
 		get_user_name(attacker, kn, charsmax(kn));
-		formatex(line, charsmax(line), "%s knocked down %s", kn, vn);
+		ls_keyed(line, charsmax(line), "BR_FEED_KNOCKED", kn, vn);
 	}
 	else
-		formatex(line, charsmax(line), "%s is down", vn);
+		ls_keyed(line, charsmax(line), "BR_FEED_DOWN", vn);
 	ls_feed(line);
 	g_knocks++;
 	log_amx("Battle Royale: player %d knocked down at %d s by %d", id, floatround(get_gametime() - g_playAt), attacker);
@@ -1459,7 +1488,7 @@ public task_watch_squad(tid)
 			ls_spectate(id, q);
 			new name[32];
 			get_user_name(q, name, charsmax(name));
-			ls_chat(id, "Watching %s from your squad.", name);
+			ls_tell(id, print_team_default, "LS_TAG", "BR_WATCHING_FROM_YOUR_SQUAD", name);
 			return;
 		}
 	}
@@ -1483,14 +1512,14 @@ public ls_on_drop(ent, stage, const Float:origin[3])
 		while (yaw < -180.0) yaw += 360.0;
 		new dir[24];
 		if (floatabs(yaw) < 30.0)
-			copy(dir, charsmax(dir), "ahead of you");
+			copy(dir, charsmax(dir), "#BR_DIR_AHEAD#");
 		else if (floatabs(yaw) > 150.0)
-			copy(dir, charsmax(dir), "behind you");
+			copy(dir, charsmax(dir), "#BR_DIR_BEHIND#");
 		else if (yaw > 0.0)
-			copy(dir, charsmax(dir), "to your left");
+			copy(dir, charsmax(dir), "#BR_DIR_LEFT#");
 		else
-			copy(dir, charsmax(dir), "to your right");
-		ls_chat(p, "Supply drop coming down %d m %s.", floatround(d * 0.0254), dir);
+			copy(dir, charsmax(dir), "#BR_DIR_RIGHT#");
+		ls_tell(p, print_team_default, "LS_TAG", "BR_SUPPLY_DROP_COMING_DOWN", floatround(d * 0.0254), dir);
 	}
 }
 
@@ -1592,11 +1621,11 @@ stock bot_goals()
  * HUD
  * ========================================================================= */
 
-stock hud_line(const text[])
+stock hud_line(const key[])
 {
 	for (new p = 1; p <= MaxClients; p++)
 		if (is_user_connected(p) && !is_user_bot(p))
-			ls_hud(p, LS_HUD_TOP, 1.1, "%s", text);
+			ls_hud(p, LS_HUD_TOP, 1.1, "%L", p, key);
 }
 
 stock hud()
@@ -1604,10 +1633,17 @@ stock hud()
 	/* (players left, kills, zone, armor, heals, the kill feed and the squad list: gm_components'
 	   match HUD; this adds the game's phase in place of the zone timer until the zone starts) */
 	new Float:now = get_gametime();
-	new text[96];
+	new text[96], secs[12];
+	/* (each person reads it in their language: gm_components' match HUD unpacks it) */
 	if (g_phase == PH_DROP)
-		formatex(text, charsmax(text), "Loot up: fighting in %d s", max(floatround(g_phaseEnd - now), 0));
+	{
+		num_to_str(max(floatround(g_phaseEnd - now), 0), secs, charsmax(secs));
+		ls_keyed(text, charsmax(text), "BR_HUD_LOOT_UP", secs);
+	}
 	else if (g_phase == PH_PLAY && !g_zoneStarted)
-		formatex(text, charsmax(text), "The zone starts closing in %d s", max(floatround(zone_start_secs() - (now - g_playAt)), 0));
+	{
+		num_to_str(max(floatround(zone_start_secs() - (now - g_playAt)), 0), secs, charsmax(secs));
+		ls_keyed(text, charsmax(text), "BR_HUD_ZONE_STARTS", secs);
+	}
 	ls_match_hud_text(text);
 }

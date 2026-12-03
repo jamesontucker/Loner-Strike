@@ -13,6 +13,7 @@ import { CommunityLink, modeSource, SourceBadge, SourceFilter, useCommunity, use
 import { DocsLink } from "./DocsLink";
 import { MatchMode } from "./MatchMode";
 import { ModeSettings } from "./ModeSettings";
+import { serverText, gameLanguage, tr, Trans, useT } from "../i18n";
 
 /** What starting the game answers; `note` is a quiet line to show (e.g. the fixed Ham Sandwich put back). */
 type LaunchReply = { ok?: boolean; error?: string; note?: string | null };
@@ -26,6 +27,7 @@ const STUCK_MS = 20000;
 /** The game modes as cards, each saying how well bots play it: the same before a game (to
  *  pick the one to start in) and in one (to switch). */
 function ModeCards({ modes, current, busy, onPick, live }: { modes: { id: string; name: string; desc?: string }[]; current?: string; busy?: string | null; onPick: (id: string) => void; live?: boolean }) {
+  const { t } = useT("play");
   const community = useCommunity(); // (community chip)
   const origins = useOrigins(); // (origin: your own and remixed Studio modes)
   // where each came from (Built-in, Made by you, Community), with a filter on a long list
@@ -36,7 +38,7 @@ function ModeCards({ modes, current, busy, onPick, live }: { modes: { id: string
   const mixed = new Set(listed.map((x) => x.src.kind)).size > 1;
   return (
     <>
-    {listed.length > 6 && <SourceFilter label="Show modes" kinds={listed.map((x) => x.src.kind)} value={only} onChange={setOnly} />}
+    {listed.length > 6 && <SourceFilter label={t("modes.show")} kinds={listed.map((x) => x.src.kind)} value={only} onChange={setOnly} />}
     <div className="modes">
       {shown.map(({ m, src }) => {
         const rating = BOT_RATING[m.id] ?? "great";
@@ -45,7 +47,7 @@ function ModeCards({ modes, current, busy, onPick, live }: { modes: { id: string
             <span className="mode-icon">
               <Icon name={m.id} size={26} />
             </span>
-            {live && current === m.id && <span className="tag mode-now">Playing now</span>}
+            {live && current === m.id && <span className="tag mode-now">{t("modes.playingNow")}</span>}
             <span className="mode-name">{busy === m.id && <span className="spinner" aria-hidden="true" />}{m.name}</span>
             {m.desc && <span className="mode-desc">{m.desc}</span>}
             {mixed && <span className="mode-src"><SourceBadge s={src} /></span>}
@@ -58,20 +60,26 @@ function ModeCards({ modes, current, busy, onPick, live }: { modes: { id: string
   );
 }
 
-const MODES_NOTE = <>Each mode remembers its own settings. Each card says how well bots <span className="nowrap">play it.<Info text={BOT_RATING_INFO} /></span></>;
+/** "Each mode remembers its own settings..." with the bot rating's ? kept on the last word */
+function ModesNote() {
+  const { t } = useT("play");
+  return <Trans t={t} k="modes.note" components={{ nowrap: <NowrapInfo /> }} />;
+}
+const NowrapInfo = ({ children }: { children?: React.ReactNode }) => <span className="nowrap">{children}<Info text={BOT_RATING_INFO} /></span>;
 const getMoreModes = (before?: () => void) => (
-  <button className="link" onClick={() => { before?.(); useNav.getState().go("mods"); }}>Get more modes</button>
+  <button className="link" onClick={() => { before?.(); useNav.getState().go("mods"); }}>{tr("play:modes.getMore")}</button>
 );
 
 export function PlayIdle({ app, reason, gameOpen, maps, openSetup }: { app: AppInfo | null; reason: string; gameOpen: boolean; maps: MapInfo[]; openSetup: () => void }) {
+  const { t } = useT("play");
   const toast = useToast();
   const ask = useConfirm();
   const { run, busy } = useActions();
-  const t = targetKey();
-  const key = (what: string) => `play:${t}:${what}`;
+  const tk = targetKey();
+  const key = (what: string) => `play:${tk}:${what}`;
   // after a start is sent, the button keeps saying Starting… until the game comes up
   // (stores/playDraft ends it), the request fails, or LAUNCH_CEILING_MS passes
-  const launchedAt = usePlayDrafts((s) => s.launching[t]);
+  const launchedAt = usePlayDrafts((s) => s.launching[tk]);
   const { startLaunch, endLaunch } = usePlayDrafts.getState();
   const [, tick] = useState(0);
   const overdue = launchedAt !== undefined && Date.now() - launchedAt >= LAUNCH_CEILING_MS;
@@ -103,35 +111,35 @@ export function PlayIdle({ app, reason, gameOpen, maps, openSetup }: { app: AppI
   });
   const opts = optsQ.data && Array.isArray(optsQ.data.modes) ? optsQ.data : null;
   const launchMenu = () => run(key("open"), async () => {
-    const r = await postJson<LaunchReply>("/api/app/launch", { menu: true }).catch((): LaunchReply => ({ error: "Couldn't reach the app." }));
-    if (r.error) toast(r.error, true);
+    const r = await postJson<LaunchReply>("/api/app/launch", { menu: true, lang: gameLanguage() }).catch((): LaunchReply => ({ error: tr("common:errors.unreachable") }));
+    if (r.error) toast(serverText(r), true);
     else {
-      toast(`Opening ${game}…`);
+      toast(tr("play:launch.opening", { game }));
       if (r.note) toast(r.note);
     }
-  }, `Opening ${game}…`);
+  }, tr("play:launch.opening", { game }));
   // an open game ignores a new launch, so starting means closing it first (asked here; a
   // phone can't close it, and the app answers it with what to do)
   const restart = gameOpen;
   const closeHere = restart && ON_THIS_COMPUTER;
   const launch = async (map?: string, bots?: number) => {
     if (starting) return;
-    if (closeHere && !(await ask(`${game} is open (at its menu or on another server). Close it and start ${map ? `on ${map}` : "the game"}?`, { ok: "Restart and start" }))) return;
+    if (closeHere && !(await ask(map ? tr("play:launch.closeAskMap", { game, map }) : tr("play:launch.closeAsk", { game }), { ok: tr("play:launch.restartAndStart") }))) return;
     // never chosen before: start with the defaults shown, so they're saved like a choice
     const fresh = Object.fromEntries(Object.entries(DEFAULTS).filter(([k]) => !changed[k] && mode?.settings[k] == null));
     const start = mode ? { mode: mode.id, settings: { ...fresh, ...changed } } : {};
     return run(key("launch"), async () => {
-      const r = await postJson<LaunchReply>("/api/app/launch", { ...(map ? { map } : {}), ...(bots !== undefined ? { bots } : {}), ...start, ...(restart ? { restart: true } : {}) }).catch((): LaunchReply => ({ error: "Couldn't reach the app." }));
+      const r = await postJson<LaunchReply>("/api/app/launch", { ...(map ? { map } : {}), ...(bots !== undefined ? { bots } : {}), ...start, ...(restart ? { restart: true } : {}), lang: gameLanguage() }).catch((): LaunchReply => ({ error: tr("common:errors.unreachable") }));
       if (r.error) {
-        endLaunch(t);
-        toast(r.error, true);
+        endLaunch(tk);
+        toast(serverText(r), true);
       } else {
-        toast(`Starting ${game}…`);
+        toast(tr("play:launch.starting", { game }));
         // (quiet: the app put the fixed Ham Sandwich back before starting, hamguard.rs)
         if (r.note) toast(r.note);
-        startLaunch(t);
+        startLaunch(tk);
       }
-    }, `${closeHere ? "Restarting" : "Starting"} ${game}${map ? ` on ${map}` : ""}…`);
+    }, tr(`play:launch.${closeHere ? "restarting" : "starting"}${map ? "On" : ""}`, { game, map }));
   };
   const bots = app?.bots ?? null;
   const modes = opts ? [...opts.modes].sort((a, b) => a.name.localeCompare(b.name)) : [];
@@ -165,19 +173,22 @@ export function PlayIdle({ app, reason, gameOpen, maps, openSetup }: { app: AppI
     return (
       <div className="idle">
         <div className="idle-hero">
-          <h1>Not set up yet</h1>
-          <p>Loner-Strike adds the bots, the modes and the Game Mode Menu to {game}. Setup usually takes 2 to 8 minutes, depending on what you pick, and everything it changes is backed up.</p>
+          <h1>{t("notSetUp.title")}</h1>
+          <p>{t("notSetUp.text", { game })}</p>
           {ON_THIS_COMPUTER ? (
             <button className="btn launch" onClick={openSetup}>
               <Icon name="play" size={22} />
-              Set it up
+              {t("notSetUp.setUp")}
             </button>
           ) : (
             <p className="muted">{SETUP_ON_COMPUTER}</p>
           )}
           <div className="last">
-            {overdue ? "Still not open? " : "Or "}
-            <button className="link inline" disabled={starting} aria-busy={starting} onClick={() => launch()}>{starting ? `starting ${game}…` : overdue ? "Start it again" : `start ${game} without it`}</button>.
+            {starting ? (
+              <button className="link inline" disabled aria-busy>{t("notSetUp.starting", { game })}</button>
+            ) : (
+              <Trans t={t} k={overdue ? "notSetUp.stillNotOpen" : "notSetUp.startWithout"} vars={{ game }} components={{ start: <button className="link inline" onClick={() => launch()} /> }} />
+            )}
           </div>
         </div>
       </div>
@@ -195,11 +206,11 @@ export function PlayIdle({ app, reason, gameOpen, maps, openSetup }: { app: AppI
     return (
       <div className="idle">
         <div className="idle-hero">
-          <h1>No game yet</h1>
-          <p>{reason || "Loner-Strike couldn't find Counter-Strike 1.6 or Condition Zero on this computer."}</p>
+          <h1>{t("noGame.title")}</h1>
+          <p>{reason || t("noGame.text")}</p>
           <div className="row">
-            <BusyButton className="btn primary" busy={busy(key("rescan"))} label="Look again" busyLabel="Looking…" onClick={() => run(key("rescan"), async () => { await Promise.all([reloadScan(), reloadAppInfo()]); }, "Looking for the game…")} />
-            {ON_THIS_COMPUTER && <button className="btn" onClick={() => useNav.getState().go("settings", "game")}>Choose the game folder</button>}
+            <BusyButton className="btn primary" busy={busy(key("rescan"))} label={t("noGame.lookAgain")} busyLabel={t("noGame.looking")} onClick={() => run(key("rescan"), async () => { await Promise.all([reloadScan(), reloadAppInfo()]); }, t("noGame.lookingFor"))} />
+            {ON_THIS_COMPUTER && <button className="btn" onClick={() => useNav.getState().go("settings", "game")}>{t("noGame.chooseFolder")}</button>}
           </div>
         </div>
       </div>
@@ -210,41 +221,41 @@ export function PlayIdle({ app, reason, gameOpen, maps, openSetup }: { app: AppI
     <div className="idle">
       <div className="idle-hero">
         <span className="idle-docs"><DocsLink to="playing" what="playing" /></span>
-        <h1>Start a game</h1>
+        <h1>{t("start.title")}</h1>
         <p>
           {gameOpen && !ON_THIS_COMPUTER
-            ? `${game} is open on the computer. Start a game from its New Game menu there, or close it and start one here.`
+            ? t("start.openOnComputer", { game })
             : gameOpen
-            ? `${game} is open, but not hosting a game. Pick everything here and Loner-Strike restarts it into your game, or start one from its New Game menu.`
-            : "Pick a mode, a map and the bots. Loner-Strike starts the game and connects by itself."}
+            ? t("start.openNotHosting", { game })
+            : t("start.intro")}
         </p>
         {stuck && ON_THIS_COMPUTER && (
-          <Banner action={<button className="btn" onClick={() => useNav.getState().go("mods", "repair")}>Open Mods</button>}>
-            Still not connecting? Repair it in Mods.
+          <Banner action={<button className="btn" onClick={() => useNav.getState().go("mods", "repair")}>{t("start.openMods")}</button>}>
+            {t("start.stuck")}
           </Banner>
         )}
         <div className="start-box">
           {/* the modes didn't load (or came back unreadable): said where the Mode picker goes, with Retry */}
           {!opts && !optsQ.isLoading && !optsQ.isFetching && (
             <div className="field">
-              <span>Mode<Info text="Starting now uses the game's last mode and settings." /></span>
+              <span>{t("field.mode")}<Info text={t("field.modeFailedInfo")} /></span>
               <div className="mode-load-error" role="alert">
-                <span>Couldn't load modes</span>
+                <span>{t("field.modesFailed")}</span>
                 <span aria-hidden="true">·</span>
-                <button type="button" className="link inline" onClick={() => void optsQ.refetch()}>Retry</button>
+                <button type="button" className="link inline" onClick={() => void optsQ.refetch()}>{t("field.retry")}</button>
               </div>
             </div>
           )}
           {!opts && optsQ.isFetching && !optsQ.isLoading && (
             <div className="field">
-              <span>Mode</span>
-              <div className="mode-load-error" aria-live="polite"><span className="spinner" aria-hidden="true" /> Loading modes…</div>
+              <span>{t("field.mode")}</span>
+              <div className="mode-load-error" aria-live="polite"><span className="spinner" aria-hidden="true" /> {t("field.loadingModes")}</div>
             </div>
           )}
           {optsQ.isLoading && <div className="start-skeleton"><Skeleton rows={2} /></div>}
           {modes.length > 0 && mode && (
             <div className="field">
-              <span id="start-mode">Mode<Info text="The mode the game starts in. Each mode remembers its own settings, and you can switch once you're in." /></span>
+              <span id="start-mode">{t("field.mode")}<Info text={t("field.modeInfo")} /></span>
               <button type="button" className="map-picker-button" aria-haspopup="dialog" aria-labelledby="start-mode start-mode-name" onClick={() => setPickingMode(true)}>
                 <span id="start-mode-name">{mode.name}</span>
                 <span className="caret" aria-hidden="true">▾</span>
@@ -253,19 +264,19 @@ export function PlayIdle({ app, reason, gameOpen, maps, openSetup }: { app: AppI
           )}
           {mode && <ModeSettings mode={mode.id} />}
           {pickingMode && (
-            <Sheet label="Pick a mode" onClose={() => setPickingMode(false)} className="sheet wide switch-mode">
+            <Sheet label={t("modes.pick")} onClose={() => setPickingMode(false)} className="sheet wide switch-mode">
               <div className="sheet-body">
-                <SectionHead docs="modes" title="Pick a mode" note={MODES_NOTE}>{getMoreModes(() => setPickingMode(false))}</SectionHead>
+                <SectionHead docs="modes" title={t("modes.pick")} note={<ModesNote />}>{getMoreModes(() => setPickingMode(false))}</SectionHead>
                 <ModeCards modes={modes} current={mode?.id} onPick={(id) => { pickMode(id); setPickingMode(false); }} />
-                {targetKey() === "local" && <p className="small-note"><CommunityLink kind="mode" label="More modes from Community →" link before={() => setPickingMode(false)} /></p>}{/* (community) */}
+                {targetKey() === "local" && <p className="small-note"><CommunityLink kind="mode" label={t("modes.community")} link before={() => setPickingMode(false)} /></p>}{/* (community) */}
                 <div className="row">
-                  <button className="btn" onClick={() => setPickingMode(false)}>Cancel</button>
+                  <button className="btn" onClick={() => setPickingMode(false)}>{tr("common:actions.cancel")}</button>
                 </div>
               </div>
             </Sheet>
           )}
           <div className="field">
-            <span id="start-map">Map<Info text="Recently played maps and favorites come first, then maps made for this mode. Open the list and type to search." /></span>
+            <span id="start-map">{t("field.map")}<Info text={t("field.mapInfo")} /></span>
             <MapPicker value={map} maps={maps} mode={mode?.id} modeName={mode?.name} recent={recent} favs={favs} onPick={(m) => setDraft({ map: m })} labelledBy="start-map" />
           </div>
         </div>
@@ -274,39 +285,39 @@ export function PlayIdle({ app, reason, gameOpen, maps, openSetup }: { app: AppI
               never pushes a row of fields under it down */}
           {mode && (
             <label className="field">
-              <span>Time limit<Info text="How long a map lasts before the next one. None plays until you change it." /></span>
+              <span>{t("field.timeLimit")}<Info text={t("field.timeLimitInfo")} /></span>
               <select value={value("mp_timelimit") ?? ""} onChange={(e) => change("mp_timelimit", e.target.value)}>
-                {value("mp_timelimit") === null && <option value="">As the mode has it</option>}
-                {TIME_LIMITS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
-                {value("mp_timelimit") !== null && !TIME_LIMITS.some(([v]) => v === value("mp_timelimit")) && <option value={value("mp_timelimit")!}>{value("mp_timelimit")} min</option>}
+                {value("mp_timelimit") === null && <option value="">{t("field.asMode")}</option>}
+                {TIME_LIMITS.map((v) => <option key={v} value={v}>{v === "0" ? t("field.none") : t("field.minutes", { n: v })}</option>)}
+                {value("mp_timelimit") !== null && !TIME_LIMITS.some((v) => v === value("mp_timelimit")) && <option value={value("mp_timelimit")!}>{t("field.minutes", { n: value("mp_timelimit") })}</option>}
               </select>
             </label>
           )}
           {mode && (
             <div className="field">
-              <span>Friendly fire<Info text="On: bullets and grenades hurt your own team." /></span>
-              <div className="seg" role="group" aria-label="Friendly fire">
-                {[["0", "Off"], ["1", "On"]].map(([v, l]) => <button key={v} aria-pressed={(value("mp_friendlyfire") ?? "0") === v} onClick={() => change("mp_friendlyfire", v)}>{l}</button>)}
+              <span>{t("field.friendlyFire")}<Info text={t("field.friendlyFireInfo")} /></span>
+              <div className="seg" role="group" aria-label={t("field.friendlyFire")}>
+                {[["0", t("field.off")], ["1", t("field.on")]].map(([v, l]) => <button key={v} aria-pressed={(value("mp_friendlyfire") ?? "0") === v} onClick={() => change("mp_friendlyfire", v)}>{l}</button>)}
               </div>
             </div>
           )}
           <div className="field">
-            <span>Bots<Info text="How many bots play. Each one takes a player slot, so leave room for friends." /></span>
-            <div className="seg" role="group" aria-label="Bots">
-              {[...new Set([0, 5, 9, 15, botCount])].sort((a, b) => a - b).map((n) => <button key={n} aria-pressed={botCount === n} onClick={() => setBots(n)}>{n === 0 ? "None" : n}</button>)}
+            <span>{t("field.bots")}<Info text={t("field.botsInfo")} /></span>
+            <div className="seg" role="group" aria-label={t("field.bots")}>
+              {[...new Set([0, 5, 9, 15, botCount])].sort((a, b) => a - b).map((n) => <button key={n} aria-pressed={botCount === n} onClick={() => setBots(n)}>{n === 0 ? t("field.none") : n}</button>)}
             </div>
           </div>
           {mode && botCount > 0 && (
             <div className="field">
-              <span>Bot difficulty<Info text="How smart the bots are: how aware they are, their tactics, how they move as a team. Their aim and reactions come from the bot style. Hard suits most bot styles." /></span>
-              <div className="seg" role="group" aria-label="Bot difficulty">
-                {["Easy", "Normal", "Hard", "Expert"].map((l, i) => <button key={l} aria-pressed={value("bot_difficulty") === String(i)} onClick={() => change("bot_difficulty", String(i))}>{l}</button>)}
+              <span>{t("field.difficulty")}<Info text={t("field.difficultyInfo")} /></span>
+              <div className="seg" role="group" aria-label={t("field.difficulty")}>
+                {["easy", "normal", "hard", "expert"].map((l, i) => <button key={l} aria-pressed={value("bot_difficulty") === String(i)} onClick={() => change("bot_difficulty", String(i))}>{t(`field.level.${l}`)}</button>)}
               </div>
             </div>
           )}
           {mode && botCount > 0 && (
             <label className="field">
-              <span>Bot style<Info text="How the bots aim, react and behave: from new players to suspiciously good. Mixed lobby gives every bot its own level, like a real server." /></span>
+              <span>{t("field.style")}<Info text={t("field.styleInfo")} /></span>
               <select value={value("gm_botstyle") ?? DEFAULTS.gm_botstyle} onChange={(e) => change("gm_botstyle", e.target.value)}>
                 {BOT_STYLES.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
               </select>
@@ -317,26 +328,27 @@ export function PlayIdle({ app, reason, gameOpen, maps, openSetup }: { app: AppI
         <BusyButton
           className="btn launch"
           busy={starting}
-          label={<><Icon name="play" size={22} />{overdue ? "Still not open? Start again" : closeHere ? `Restart ${game} and play ${mode ? `${mode.name} on ` : ""}${map}` : mode ? `Play ${mode.name} on ${map}` : `Play ${map}`}</>}
-          busyLabel={closeHere ? "Restarting…" : "Starting…"}
+          label={<><Icon name="play" size={22} />{overdue ? t("launch.startAgain") : closeHere ? (mode ? t("launch.restartPlayMode", { game, mode: mode.name, map }) : t("launch.restartPlay", { game, map })) : mode ? t("launch.playMode", { mode: mode.name, map }) : t("launch.play", { map })}</>}
+          busyLabel={closeHere ? t("launch.restartingShort") : t("launch.startingShort")}
           onClick={() => launch(map, botCount)}
         />
         <p className="last">
-          Fine-tune it in{" "}
-          <button className="link inline" onClick={() => useNav.getState().go("bots")}>Bots</button>,{" "}
-          <button className="link inline" onClick={() => useNav.getState().go("match")}>Rules</button> or{" "}
-          <button className="link inline" onClick={() => useNav.getState().go("addons")}>Add-ons</button>, and change anything later, here or with F3 in the game.
+          <Trans t={t} k="start.fineTune" components={{
+            bots: <button className="link inline" onClick={() => useNav.getState().go("bots")} />,
+            rules: <button className="link inline" onClick={() => useNav.getState().go("match")} />,
+            addons: <button className="link inline" onClick={() => useNav.getState().go("addons")} />,
+          }} />
         </p>
         <p className="last">
           {/* the other way in, said like the not-set-up screen's "Or start it without it" */}
-          Or{" "}
-          <button className="link inline" disabled={busy(key("open"))} aria-busy={busy(key("open"))} onClick={() => launchMenu()}>{busy(key("open")) ? `opening ${game}…` : `open ${game} to its main menu`}</button>
+          {t("start.or")}{" "}
+          <button className="link inline" disabled={busy(key("open"))} aria-busy={busy(key("open"))} onClick={() => launchMenu()}>{busy(key("open")) ? t("start.openingLower", { game }) : t("start.openMenu", { game })}</button>
           {busy(key("open")) ? "" : "."}
         </p>
       </div>
       {(recent.length > 0 || favs.length > 0) && (
         <section>
-          <SectionHead title="Jump straight in" note="Starts right away with the settings above." />
+          <SectionHead title={t("jump.title")} note={t("jump.note")} />
           <div className="maps">
             {(recent.length > 0 ? recent.slice(0, 6) : favs.slice(0, 6)).map((m) => (
               <MapCard key={m.name} map={m} onClick={() => launch(m.name, botCount)} />
@@ -349,21 +361,22 @@ export function PlayIdle({ app, reason, gameOpen, maps, openSetup }: { app: AppI
 }
 
 export function PlayLive({ data, maps, refresh, openMaps }: { data: Online; maps: MapInfo[]; refresh: () => void; openMaps: () => void }) {
+  const { t } = useT("play");
   const ask = useConfirm();
   const run = useCommand(refresh);
   const st = data.state;
   const recent = maps.filter((m) => m.recent >= 0 && m.name.toLowerCase() !== st.map.toLowerCase()).sort((a, b) => a.recent - b.recent).slice(0, 6);
   const [switching, setSwitching] = useState<Mode | null>(null);
   const { run: once } = useActions();
-  const t = targetKey();
+  const tk = targetKey();
   const active = useActivity();
   // a mode switch or preset in progress (only one at a time), and a map change (same key as the Maps page)
-  const modeBusy = active.find(([k]) => k.startsWith(`play:${t}:mode:`))?.[0].slice(`play:${t}:mode:`.length) ?? null;
-  const presetBusy = active.find(([k]) => k.startsWith(`play:${t}:preset:`))?.[0].slice(`play:${t}:preset:`.length) ?? null;
-  const changeMap = (map: string) => once(`maps:${t}:change`, () => run("gm_map", [map]), `Changing the map to ${map}…`);
+  const modeBusy = active.find(([k]) => k.startsWith(`play:${tk}:mode:`))?.[0].slice(`play:${tk}:mode:`.length) ?? null;
+  const presetBusy = active.find(([k]) => k.startsWith(`play:${tk}:preset:`))?.[0].slice(`play:${tk}:preset:`.length) ?? null;
+  const changeMap = (map: string) => once(`maps:${tk}:change`, () => run("gm_map", [map]), tr("play:live.changingMap", { map }));
   const switchMode = (m: Mode, map: string | null) => {
     if (modeBusy) return;
-    once(`play:${t}:mode:${m.id}`, () => run("gm_mode", map ? [m.id, map] : [m.id]), `Switching to ${m.name}${map ? ` on ${map}` : ""}…`);
+    once(`play:${tk}:mode:${m.id}`, () => run("gm_mode", map ? [m.id, map] : [m.id]), map ? tr("play:live.switchingOn", { mode: m.name, map }) : tr("play:live.switching", { mode: m.name }));
   };
 
   return (
@@ -373,7 +386,7 @@ export function PlayLive({ data, maps, refresh, openMaps }: { data: Online; maps
       {switching && <SwitchMode mode={switching} current={st.mode} map={st.map} maps={maps} onClose={() => setSwitching(null)} onGo={(map) => { setSwitching(null); if (switching.id === st.mode) { if (map) changeMap(map); } else switchMode(switching, map); }} />}
       {data.presets.length > 0 && (
         <section>
-          <SectionHead title="Presets" note="One click sets the mode, its settings and the bots." />
+          <SectionHead title={t("live.presets")} note={t("live.presetsNote")} />
           <div className="presets">
             {data.presets.map((p) => (
               <button
@@ -382,7 +395,7 @@ export function PlayLive({ data, maps, refresh, openMaps }: { data: Online; maps
                 aria-pressed={st.preset === p.id}
                 disabled={!!presetBusy}
                 aria-busy={presetBusy === p.id}
-                onClick={async () => (await ask(`Play "${p.name}"? This resets that mode's settings to the preset.`, { ok: "Play it" })) && once(`play:${t}:preset:${p.id}`, () => run("gm_preset", [p.id]), `Loading the "${p.name}" preset…`)}
+                onClick={async () => (await ask(t("live.presetAsk", { name: p.name }), { ok: t("live.playIt") })) && once(`play:${tk}:preset:${p.id}`, () => run("gm_preset", [p.id]), t("live.loadingPreset", { name: p.name }))}
               >
                 <span className="preset-name">{presetBusy === p.id && <span className="spinner" aria-hidden="true" />}{p.name}</span>
                 <span className="preset-desc">{p.desc}</span>
@@ -392,18 +405,18 @@ export function PlayLive({ data, maps, refresh, openMaps }: { data: Online; maps
         </section>
       )}
       <section>
-        <SectionHead docs="playing" title="Game mode" note={<>Switching reloads the map. {MODES_NOTE}</>}>{getMoreModes()}</SectionHead>
+        <SectionHead docs="playing" title={t("live.gameMode")} note={<>{t("live.reloads")} <ModesNote /></>}>{getMoreModes()}</SectionHead>
         <ModeCards live modes={data.modes} current={st.mode} busy={modeBusy} onPick={(id) => { const m = data.modes.find((x) => x.id === id); if (m) setSwitching(m); }} />
-        {targetKey() === "local" && <p className="small-note"><CommunityLink kind="mode" label="More modes from Community →" link /></p>}{/* (community) */}
+        {targetKey() === "local" && <p className="small-note"><CommunityLink kind="mode" label={t("modes.community")} link /></p>}{/* (community) */}
       </section>
       {recent.length > 0 && (
         <section>
-          <SectionHead title="Recently played">
-            <button className="link" onClick={openMaps}>All maps</button>
+          <SectionHead title={t("maps.recent")}>
+            <button className="link" onClick={openMaps}>{t("maps.all")}</button>
           </SectionHead>
           <div className="maps">
             {recent.map((m) => (
-              <MapCard key={m.name} map={m} onClick={async () => (await ask(`Change the map to ${m.name}? Everyone playing moves to it.`, { ok: "Change map" })) && changeMap(m.name)} />
+              <MapCard key={m.name} map={m} onClick={async () => (await ask(t("live.changeMapAsk", { map: m.name }), { ok: t("live.changeMap") })) && changeMap(m.name)} />
             ))}
           </div>
         </section>
@@ -415,13 +428,14 @@ export function PlayLive({ data, maps, refresh, openMaps }: { data: Online; maps
 type StartOptions = { modes: { id: string; name: string; desc?: string; settings: Record<string, string | null> }[]; mode: string };
 // What the screen shows (and starts the game with) when nothing's been chosen yet
 const DEFAULTS: Record<string, string> = { bot_difficulty: "2", gm_botstyle: "1" };
-const TIME_LIMITS: [string, string][] = [["0", "None"], ["10", "10 min"], ["20", "20 min"], ["30", "30 min"], ["45", "45 min"], ["60", "60 min"]];
+const TIME_LIMITS = ["0", "10", "20", "30", "45", "60"];
 
 /** A touch screen: the search box doesn't take focus by itself (that opens the keyboard over the list). */
 const TOUCH = window.matchMedia("(pointer: coarse)").matches;
 
 /** A map list you can type into: recent and favorites first, then the mode's maps. */
 function MapPicker({ value, maps, mode, modeName, recent, favs, onPick, labelledBy }: { value: string; maps: MapInfo[]; mode?: string; modeName?: string; recent: MapInfo[]; favs: MapInfo[]; onPick: (m: string) => void; labelledBy: string }) {
+  const { t } = useT("play");
   const [open, setOpen] = useState(false);
   const [q, setQ] = useState("");
   const [active, setActive] = useState(0);
@@ -445,10 +459,10 @@ function MapPicker({ value, maps, mode, modeName, recent, favs, onPick, labelled
   const groups: [string, MapInfo[]][] = query
     ? [["", found]]
     : [
-        ["Recently played", recent],
-        ["Favorites", favs],
-        [`Maps for ${modeName ?? "this mode"}`, forMode],
-        ["All maps", have],
+        [t("maps.recent"), recent],
+        [t("maps.favorites"), favs],
+        [modeName ? t("maps.forMode", { mode: modeName }) : t("maps.forThisMode"), forMode],
+        [t("maps.all"), have],
       ];
   const shown = groups.map(([label, list]) => [label, list.slice(0, query ? 80 : 200)] as [string, MapInfo[]]).filter(([, l]) => l.length);
   const flat = shown.flatMap(([, l]) => l);
@@ -486,9 +500,9 @@ function MapPicker({ value, maps, mode, modeName, recent, favs, onPick, labelled
       </button>
       {open && (
         <div className="map-picker-pop">
-          <input className="search" type="search" autoFocus={!TOUCH} placeholder="Search maps" value={q} onChange={(e) => { setQ(e.target.value); setActive(0); }} onKeyDown={key} aria-label="Search maps" role="combobox" aria-expanded="true" aria-controls={`${labelledBy}-list`} aria-autocomplete="list" aria-activedescendant={flat[active] ? optId(active) : undefined} />
-          <div className="map-picker-list" id={`${labelledBy}-list`} role="listbox" aria-label="Maps">
-            {flat.length === 0 && <p className="muted small-note">No map matches. Find more in <button type="button" className="link inline" onClick={() => useNav.getState().go("more", "maps")}>Get more</button>.</p>}
+          <input className="search" type="search" autoFocus={!TOUCH} placeholder={t("maps.search")} value={q} onChange={(e) => { setQ(e.target.value); setActive(0); }} onKeyDown={key} aria-label={t("maps.search")} role="combobox" aria-expanded="true" aria-controls={`${labelledBy}-list`} aria-autocomplete="list" aria-activedescendant={flat[active] ? optId(active) : undefined} />
+          <div className="map-picker-list" id={`${labelledBy}-list`} role="listbox" aria-label={t("maps.label")}>
+            {flat.length === 0 && <p className="muted small-note"><Trans t={t} k="maps.noMatchGetMore" components={{ link: <button type="button" className="link inline" onClick={() => useNav.getState().go("more", "maps")} /> }} /></p>}
             {shown.map(([label, list]) => (
               <div key={label || "results"}>
                 {label && <div className="map-picker-group">{label}</div>}
@@ -498,7 +512,7 @@ function MapPicker({ value, maps, mode, modeName, recent, favs, onPick, labelled
                   return (
                     <button key={label + m.name} id={optId(i)} type="button" role="option" tabIndex={-1} aria-selected={m.name === value} className={i === active ? "active" : ""} onMouseEnter={() => setActive(i)} onClick={() => choose(m.name)}>
                       {m.name}
-                      {m.fav && <span className="muted" aria-label="favorite"> ★</span>}
+                      {m.fav && <span className="muted" aria-label={t("maps.favorite")}> ★</span>}
                     </button>
                   );
                 })}
@@ -523,6 +537,7 @@ const MODE_PREFIX: Record<string, string[]> = {
 
 /** Switching mode, with the map to play it on: the mode's own maps first, or the current one. */
 function SwitchMode({ mode, current, map, maps, onClose, onGo }: { mode: Mode; current: string; map: string; maps: MapInfo[]; onClose: () => void; onGo: (map: string | null) => void }) {
+  const { t } = useT("play");
   const target = useTarget();
   const listedQ = useQuery({
     queryKey: ["modeMaps", target, mode.id],
@@ -548,10 +563,10 @@ function SwitchMode({ mode, current, map, maps, onClose, onGo }: { mode: Mode; c
   // the search narrows whichever is picked
   const [show, setShow] = useState<"mode" | "all" | "fav" | "recent" | null>(null);
   const filters: ["mode" | "all" | "fav" | "recent", string][] = [
-    ...(suggested.length ? [["mode", `Maps for ${mode.name}`] as ["mode", string]] : []),
-    ["all", "All"],
-    ["fav", "Favorites"],
-    ["recent", "Recent"],
+    ...(suggested.length ? [["mode", t("maps.forMode", { mode: mode.name })] as ["mode", string]] : []),
+    ["all", tr("common:all")],
+    ["fav", t("maps.favorites")],
+    ["recent", t("maps.recentShort")],
   ];
   const which = show && filters.some(([id]) => id === show) ? show : listed === null ? "mode" : filters[0][0];
   const pool =
@@ -566,9 +581,9 @@ function SwitchMode({ mode, current, map, maps, onClose, onGo }: { mode: Mode; c
     useNav.getState().go(s, s === "more" ? "maps" : undefined);
   };
   const emptyNote =
-    which === "fav" ? <>No favorite maps yet. Star maps on the <button type="button" className="link inline" onClick={() => goTo("maps")}>Maps page</button>.</>
-    : which === "recent" ? "No maps played yet."
-    : <>No maps yet. Get some from <button type="button" className="link inline" onClick={() => goTo("more")}>Get more</button>.</>;
+    which === "fav" ? <Trans t={t} k="switch.noFavorites" components={{ link: <button type="button" className="link inline" onClick={() => goTo("maps")} /> }} />
+    : which === "recent" ? t("switch.noRecent")
+    : <Trans t={t} k="switch.noMaps" components={{ link: <button type="button" className="link inline" onClick={() => goTo("more")} /> }} />;
   const fits = !listed?.length && (!prefixes.length || prefixes.some((p) => map.toLowerCase().startsWith(p)));
   // a map built for one particular mode (a SoccerJam pitch, a zombie or climb map): its goals,
   // traps or course are part of the map and stay whatever mode is loaded
@@ -578,31 +593,31 @@ function SwitchMode({ mode, current, map, maps, onClose, onGo }: { mode: Mode; c
   const same = mode.id === current;
   const chosen = pick === "" ? null : pick ?? (same || fits ? null : suggested[0]?.name ?? null);
   return (
-    <Sheet label={`Play ${mode.name}`} onClose={onClose} className="sheet wide switch-mode">
+    <Sheet label={t("switch.label", { mode: mode.name })} onClose={onClose} className="sheet wide switch-mode">
         <div className="sheet-body">
           <div className="row between">
             <h2>{mode.name}</h2>
             <span className="muted">{mode.desc}</span>
           </div>
-          <p className="muted">{same ? "You're playing this mode. Pick a map to change to." : "Pick the map to play it on. The mode remembers its own settings."}</p>
+          <p className="muted">{same ? t("switch.same") : t("switch.pick")}</p>
           <div className="toolbar">
             {!same && (
               <button className="chip" aria-pressed={chosen === null} onClick={() => setPick("")}>
-                Keep {map}{fits ? "" : madeForOther ? " (built for another mode)" : " (may not suit this mode)"}
+                {t(fits ? "switch.keep" : madeForOther ? "switch.keepOtherMode" : "switch.keepMayNotSuit", { map })}
               </button>
             )}
-            <input className="search grow" type="search" placeholder="Search maps" aria-label="Search maps" value={q} onChange={(e) => setQ(e.target.value)} />
+            <input className="search grow" type="search" placeholder={t("maps.search")} aria-label={t("maps.search")} value={q} onChange={(e) => setQ(e.target.value)} />
           </div>
-          <div className="chips" role="tablist" aria-label="Which maps">
+          <div className="chips" role="tablist" aria-label={t("switch.whichMaps")}>
             {filters.map(([id, label]) => (
               <button key={id} role="tab" className="chip" aria-selected={which === id} onClick={() => setShow(id)}>
                 {label}
               </button>
             ))}
           </div>
-          {listed === null && which === "mode" && <p className="muted small-note"><span className="spinner" aria-hidden="true" />Finding maps for this mode…</p>}
-          {listed !== null && !suggested.length && which === "all" && !query && <p className="muted small-note">No maps look made for this mode yet, so here's every map.</p>}
-          {shown.length === 0 && listed !== null && <p className="muted small-note">{query ? `No map matches "${q.trim()}" here.` : emptyNote}</p>}
+          {listed === null && which === "mode" && <p className="muted small-note"><span className="spinner" aria-hidden="true" />{t("switch.finding")}</p>}
+          {listed !== null && !suggested.length && which === "all" && !query && <p className="muted small-note">{t("switch.noneForMode")}</p>}
+          {shown.length === 0 && listed !== null && <p className="muted small-note">{query ? t("switch.noMatch", { q: q.trim() }) : emptyNote}</p>}
           <div className="maps grid switch-maps">
             {shown.map((m) => (
               <MapCard key={m.name} map={m} selected={chosen === m.name} onClick={() => setPick(m.name)} />
@@ -610,9 +625,9 @@ function SwitchMode({ mode, current, map, maps, onClose, onGo }: { mode: Mode; c
           </div>
           <div className="row">
             <button className="btn primary" disabled={same && !chosen} onClick={() => onGo(chosen)}>
-              {same ? `Change to ${chosen ?? "a map"}` : `Play ${mode.name} on ${chosen ?? map}`}
+              {same ? (chosen ? t("switch.changeTo", { map: chosen }) : t("switch.changeToAny")) : t("launch.playMode", { mode: mode.name, map: chosen ?? map })}
             </button>
-            <button className="btn" onClick={onClose}>Cancel</button>
+            <button className="btn" onClick={onClose}>{tr("common:actions.cancel")}</button>
           </div>
         </div>
     </Sheet>

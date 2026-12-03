@@ -4966,7 +4966,7 @@ lsg_n49(ctx[])
 	#pragma unused ctx
 }
 
-// Zone Stage (zs)
+// Zone Stage Started (zs)
 lsg_n50(ctx[])
 {
 	lsg_n51(ctx)
@@ -5451,7 +5451,7 @@ lsg_n95(ctx[])
 	}
 }
 
-// Set Gravity (cmd_grav)
+// Set Player Gravity (cmd_grav)
 lsg_n96(ctx[])
 {
 	if (!(!ls_alive(ctx[0])))
@@ -6791,7 +6791,7 @@ lsg_n219(ctx[])
 	}
 }
 
-// Is Valid? (e_iv)
+// If Valid (e_iv)
 lsg_n220(ctx[])
 {
 	if (lsg_valid(ctx[0]))

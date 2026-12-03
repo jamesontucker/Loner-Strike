@@ -56,7 +56,7 @@ fn save(g: &crate::game::Game, names: &[String]) -> Result<(), String> {
     let ini = g.dir.join("addons/amxmodx/configs/plugins.ini");
     let old = crate::sys::read_latin1(&ini).unwrap_or_default();
     crate::safety::before("Mods", "Changed your plugins in plugins.ini", &ini);
-    crate::sys::write_latin1(&ini, &rewrite_ini(&old, names)).map_err(|e| format!("Couldn't update plugins.ini ({e})."))
+    crate::sys::write_latin1(&ini, &rewrite_ini(&old, names)).map_err(|e| crate::i18n::Msg::new("backup.couldntUpdatePluginsIni", "Couldn't update plugins.ini ({{reason}}).").arg("reason", &e).en())
 }
 
 /// The install a game folder belongs to (for running the compiler in its bottle).
@@ -68,28 +68,28 @@ fn install_of(g: &crate::game::Game) -> Option<crate::steam::Install> {
 pub fn add(g: &crate::game::Game, file: &Path) -> Result<String, String> {
     let am = g.dir.join("addons/amxmodx");
     if !am.join("configs").is_dir() {
-        return Err("AMX Mod X isn't installed here yet. Install the basics first.".into());
+        return Err(crate::i18n::Msg::new("plugins.amxModXIsntInstalled", "AMX Mod X isn't installed here yet. Install the basics first.").en().into());
     }
     let fname = file.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
     let (stem, ext) = fname.rsplit_once('.').map(|(a, b)| (a.to_string(), b.to_lowercase())).unwrap_or_default();
     if !safe_name(&stem) {
-        return Err("Rename the file to use only letters, numbers, - and _ first.".into());
+        return Err(crate::i18n::Msg::new("plugins.renameTheFileToUse", "Rename the file to use only letters, numbers, - and _ first.").en().into());
     }
     let mine = load(g);
     let out = am.join("plugins").join(format!("{stem}.amxx"));
     if out.exists() && !mine.contains(&stem) {
-        return Err(format!("There's already a plugin called {stem}.amxx that you didn't add here. Rename yours to add it."));
+        return Err(crate::i18n::Msg::new("plugins.theresAlreadyAPluginCalled", "There's already a plugin called {{name}}.amxx that you didn't add here. Rename yours to add it.").arg("name", &stem).en());
     }
     match ext.as_str() {
         "amxx" => {
-            std::fs::copy(file, &out).map_err(|e| format!("Couldn't copy it ({e})."))?;
+            std::fs::copy(file, &out).map_err(|e| crate::i18n::Msg::new("hltv.couldntCopyWhy", "Couldn't copy it ({{reason}}).").arg("reason", &e).en())?;
         }
         "sma" => {
             let src = am.join("scripting").join(format!("{stem}.sma"));
-            std::fs::copy(file, &src).map_err(|e| format!("Couldn't copy it ({e})."))?;
+            std::fs::copy(file, &src).map_err(|e| crate::i18n::Msg::new("hltv.couldntCopyWhy", "Couldn't copy it ({{reason}}).").arg("reason", &e).en())?;
             let install = install_of(g).ok_or("Couldn't find this game's install to compile with.")?;
             if install.kind == "crossover" && !Path::new("/Applications/CrossOver.app/Contents/SharedSupport/CrossOver/bin/wine").is_file() {
-                return Err("CrossOver isn't installed in Applications, so the plugin can't be compiled. Add its .amxx instead.".into());
+                return Err(crate::i18n::Msg::new("plugins.crossoverIsntInstalledInApplications", "CrossOver isn't installed in Applications, so the plugin can't be compiled. Add its .amxx instead.").en().into());
             }
             let mut cmd = crate::setup::core::windows_command(&install, &am.join("scripting").join(crate::gamebin::AMXXPC));
             cmd.arg(&src).arg(format!("-o{}", out.display()));
@@ -100,10 +100,14 @@ pub fn add(g: &crate::game::Game, file: &Path) -> Result<String, String> {
             }
             if !all.contains("Done.") || !out.is_file() {
                 let errors: Vec<&str> = all.lines().filter(|l| l.to_lowercase().contains("error")).take(4).collect();
-                return Err(format!("It didn't compile: {}", if errors.is_empty() { "the compiler gave no reason".into() } else { errors.join(" / ") }));
+                return Err(if errors.is_empty() {
+                    crate::i18n::Msg::new("plugins.didntCompileNoReason", "It didn't compile: the compiler gave no reason").en()
+                } else {
+                    crate::i18n::Msg::new("plugins.didntCompile", "It didn't compile: {{errors}}").arg("errors", &errors.join(" / ")).en()
+                });
             }
         }
-        _ => return Err("Pick an AMX Mod X plugin: a .amxx file, or its .sma source.".into()),
+        _ => return Err(crate::i18n::Msg::new("plugins.pickAnAmxModX", "Pick an AMX Mod X plugin: a .amxx file, or its .sma source.").en().into()),
     }
     let mut names = mine;
     if !names.contains(&stem) {
@@ -116,7 +120,7 @@ pub fn add(g: &crate::game::Game, file: &Path) -> Result<String, String> {
 pub fn remove(g: &crate::game::Game, name: &str) -> Result<(), String> {
     let mut names = load(g);
     if !names.iter().any(|n| n == name) {
-        return Err("That plugin isn't one you added.".into());
+        return Err(crate::i18n::Msg::new("plugins.pluginIsntOneAdded", "That plugin isn't one you added.").en().into());
     }
     names.retain(|n| n != name);
     save(g, &names)?;
@@ -141,7 +145,7 @@ async fn api_add(State(st): State<Shared>, headers: HeaderMap) -> Reply {
         return (StatusCode::FORBIDDEN, Json(json!({"error": "forbidden"})));
     }
     let (Some(g), Some(app)) = (st.game(), st.app.get().cloned()) else {
-        return (StatusCode::OK, Json(json!({"error": "No game found."})));
+        return (StatusCode::OK, Json(json!({"error": crate::i18n::Msg::new("admins.noGameFound", "No game found.").en()})));
     };
     let r = tokio::task::spawn_blocking(move || {
         let Some(path) = app.dialog().file().set_title("Add an AMX Mod X plugin").add_filter("AMX Mod X plugin", &["amxx", "sma"]).blocking_pick_file() else {
@@ -151,7 +155,7 @@ async fn api_add(State(st): State<Shared>, headers: HeaderMap) -> Reply {
         add(&g, &path).map(|name| json!({"ok": true, "name": name, "plugins": load(&g)}))
     })
     .await
-    .unwrap_or_else(|_| Err("Loner-Strike hit an internal error. Try again, and copy the diagnostics from Settings if it keeps happening.".into()));
+    .unwrap_or_else(|_| Err(crate::i18n::Msg::new("extras.lonerStrikeHitAnInternal", "Loner-Strike hit an internal error. Try again, and copy the diagnostics from Settings if it keeps happening.").en().into()));
     (StatusCode::OK, Json(r.unwrap_or_else(|e| json!({"error": e}))))
 }
 
@@ -164,7 +168,7 @@ async fn api_remove(State(st): State<Shared>, headers: HeaderMap, Json(req): Jso
     if !from_panel(&headers) {
         return (StatusCode::FORBIDDEN, Json(json!({"error": "forbidden"})));
     }
-    let Some(g) = st.game() else { return (StatusCode::OK, Json(json!({"error": "No game found."}))) };
+    let Some(g) = st.game() else { return (StatusCode::OK, Json(json!({"error": crate::i18n::Msg::new("admins.noGameFound", "No game found.").en()}))) };
     let r = remove(&g, req.name.trim()).map(|_| json!({"ok": true, "plugins": load(&g)}));
     (StatusCode::OK, Json(r.unwrap_or_else(|e| json!({"error": e}))))
 }

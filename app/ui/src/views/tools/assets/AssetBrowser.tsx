@@ -11,6 +11,8 @@ import { GetAssets } from "./GetAssets";
 import { Models } from "./Models";
 import { Textures } from "./Textures";
 import "./assets.css";
+import { tr, type Vars } from "../../../i18n";
+const tx = (k: string, v?: Vars) => tr(k, v, "assets");
 
 type Tab = "textures" | "models" | "get";
 
@@ -19,12 +21,12 @@ export default function AssetBrowser(_: ToolProps) {
   const arg = useToolArg();
   const [tab, setTab] = useState<Tab>(arg === "models" || arg === "get" ? arg : "textures");
   useReportAddress("assets", tab === "textures" ? null : `assets:${tab}`);
-  useToolCrumbs("assets", [{ label: tab === "textures" ? "Textures" : tab === "models" ? "Models" : "Get more" }]);
+  useToolCrumbs("assets", [{ label: tab === "textures" ? tx("textures") : tab === "models" ? tx("models") : tx("getMore") }]);
   return (
     <div className="assets">
       <div className="row between assets-head">
-        <Segmented values="textures models get" labels="Textures|Models|Get more" current={tab} onPick={(v) => setTab(v as Tab)} label="Show" />
-        <span className="muted assets-note">Browsing changes nothing in your game.</span>
+        <Segmented values="textures models get" labels={[tx("tabTextures"), tx("tabModels"), tx("tabGet")].join("|")} current={tab} onPick={(v) => setTab(v as Tab)} label={tx("show")} />
+        <span className="muted assets-note">{tx("browsingChangesNothingGame")}</span>
       </div>
       {tab === "textures" && <Textures />}
       {tab === "models" && <Models />}

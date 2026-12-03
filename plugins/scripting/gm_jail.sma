@@ -84,6 +84,7 @@
 */
 
 #include <amxmodx>
+#include <ls_lang>
 #include <amxmisc>
 #include <fakemeta>
 #include <hamsandwich>
@@ -92,6 +93,9 @@
 
 #define LSB_OWN_PLUGIN_NATIVES
 #include <ls_bots>
+
+// (room for the per-player chat and HUD lines: say_all, ls_expand)
+#pragma dynamic 8192
 
 #define PLUGIN  "GM Jailbreak"
 #define VERSION "1.0"
@@ -139,9 +143,10 @@ enum
 	O_HIDE,
 	O_KINDS
 }
-new const ORDER_NAME[O_KINDS][] = { "No orders", "Stay in your cells", "Freeday", "Stay where you are",
-	"Follow the warden", "Go to the ring", "Race to the ring: the last one there loses", "Boxing: prisoners fight",
-	"Simon Says", "Red light, green light", "The last one to react is out", "Hide and seek" }
+// (what players read: ORDER_KEY in data/lang)
+new const ORDER_KEY[O_KINDS][] = { "JB_ORDER_NONE", "JB_ORDER_CELLS", "JB_ORDER_FREEDAY", "JB_ORDER_STAY",
+	"JB_ORDER_FOLLOW", "JB_ORDER_GO", "JB_ORDER_RACE", "JB_ORDER_BOXING",
+	"JB_ORDER_SIMON", "JB_ORDER_REDLIGHT", "JB_ORDER_REACT", "JB_ORDER_HIDE" }
 new const ORDER_ID[O_KINDS][] = { "none", "cells", "freeday", "stay", "follow", "goto", "race", "box",
 	"simon", "redlight", "react", "hide" }
 
@@ -160,73 +165,10 @@ new const SPECIAL_ID[][] = { "none", "warday", "hns" }
 enum { Z_ARMORY = 0, Z_CONTROL }
 new const ZONE_ID[][] = { "armory", "control" }
 
-/* ---- what players read (round 3) ---------------------------------------------------------------
-   Every sentence the round-3 rules add is here, in one place: TX is the English, TX_KEY the
-   dictionary key it gets when gm_jail moves to %L dictionaries (data/lang/gm_jail.txt). */
-enum
-{
-	TX_KOS = 0, TX_OUT, TX_WARN, TX_WARN_HUD, TX_ZONE_WARN, TX_ZONE_HUD, TX_ZONE_ARMORY, TX_ZONE_CONTROL,
-	TX_WHY_ARMORY, TX_WHY_CONTROL, TX_WHY_VENT,
-	TX_SIMON_START, TX_SIMON_CROUCH, TX_SIMON_STAND, TX_SIMON_JUMP, TX_PLAIN_CROUCH, TX_PLAIN_STAND, TX_PLAIN_JUMP,
-	TX_SIMON_LAST_JUMP, TX_SIMON_LAST_STAND, TX_WHY_FOOLED, TX_WHY_MISSED, TX_WHY_LAST_JUMP, TX_WHY_LAST_STAND,
-	TX_RL_START, TX_GREEN, TX_RED, TX_WHY_RED, TX_WHY_RL_LAST,
-	TX_REACT_START, TX_REACT_CROUCH, TX_REACT_JUMP, TX_WHY_REACT_CROUCH, TX_WHY_REACT_JUMP, TX_WHY_REACT_NONE,
-	TX_HIDE_START, TX_HIDE_SEEK, TX_HIDE_END, TX_WHY_FOUND, TX_HIDE_EYES,
-	TX_GAME_OVER, TX_GAME_NONE_OUT,
-	TX_TAKEOVER, TX_FD_NO_WARDEN, TX_FD_NO_ORDERS,
-	TX_WARDAY, TX_WHY_WARDAY, TX_HNSDAY, TX_SPECIAL_CAP, TX_SPECIAL_LATE,
-	TX_S4S_TURN, TX_TOSS_START, TX_TOSS_WIN, TX_TOSS_NONE, TX_RR_CLICK, TX_RR_BANG, TX_RR_TURN, TX_RACE_START, TX_RACE_GO,
-	TX_MENU_GAMES, TX_MENU_SPECIAL, TX_MENU_WARDAY, TX_MENU_HNSDAY, TX_HUD_KOS, TX_HUD_GAME_OUT,
-	TX_KINDS
-}
-stock const TX_KEY[TX_KINDS][] = {
-	"JB_KOS", "JB_OUT", "JB_WARN", "JB_WARN_HUD", "JB_ZONE_WARN", "JB_ZONE_HUD", "JB_ZONE_ARMORY", "JB_ZONE_CONTROL",
-	"JB_WHY_ARMORY", "JB_WHY_CONTROL", "JB_WHY_VENT",
-	"JB_SIMON_START", "JB_SIMON_CROUCH", "JB_SIMON_STAND", "JB_SIMON_JUMP", "JB_PLAIN_CROUCH", "JB_PLAIN_STAND", "JB_PLAIN_JUMP",
-	"JB_SIMON_LAST_JUMP", "JB_SIMON_LAST_STAND", "JB_WHY_FOOLED", "JB_WHY_MISSED", "JB_WHY_LAST_JUMP", "JB_WHY_LAST_STAND",
-	"JB_RL_START", "JB_GREEN", "JB_RED", "JB_WHY_RED", "JB_WHY_RL_LAST",
-	"JB_REACT_START", "JB_REACT_CROUCH", "JB_REACT_JUMP", "JB_WHY_REACT_CROUCH", "JB_WHY_REACT_JUMP", "JB_WHY_REACT_NONE",
-	"JB_HIDE_START", "JB_HIDE_SEEK", "JB_HIDE_END", "JB_WHY_FOUND", "JB_HIDE_EYES",
-	"JB_GAME_OVER", "JB_GAME_NONE_OUT",
-	"JB_TAKEOVER", "JB_FD_NO_WARDEN", "JB_FD_NO_ORDERS",
-	"JB_WARDAY", "JB_WHY_WARDAY", "JB_HNSDAY", "JB_SPECIAL_CAP", "JB_SPECIAL_LATE",
-	"JB_S4S_TURN", "JB_TOSS_START", "JB_TOSS_WIN", "JB_TOSS_NONE", "JB_RR_CLICK", "JB_RR_BANG", "JB_RR_TURN", "JB_RACE_START", "JB_RACE_GO",
-	"JB_MENU_GAMES", "JB_MENU_SPECIAL", "JB_MENU_WARDAY", "JB_MENU_HNSDAY", "JB_HUD_KOS", "JB_HUD_GAME_OUT"
-}
-new const TX[TX_KINDS][] = {
-	"^3%n^1 is ^3kill on sight^1 (%s).",
-	"^3%n^1 is out (%s): ^3kill on sight^1.",
-	"^3%n^1: a ^4warning^1 (%s). Do as you're told, or you're kill on sight.",
-	"WARNING: %s^nDo as you're told, or you're kill on sight",
-	"^3%n^1: out of the %s, now.",
-	"RESTRICTED AREA: the %s^nLeave now, or you're kill on sight",
-	"armory", "control room",
-	"went into the armory", "went into the control room", "broke a vent",
-	"^4Simon Says^1: do it only when it starts with ^4Simon says^1. Stay where you are.",
-	"Simon says: crouch!", "Simon says: stand up!", "Simon says: jump!", "Crouch!", "Stand up!", "Jump!",
-	"Simon says: jump! The last one to jump is out.", "Simon says: stand up! The last one up is out.",
-	"did it without Simon says", "didn't do what Simon said", "last to jump", "last to stand up",
-	"^4Red light, green light^1: walk to the ring on green, freeze on red. Anyone moving on red is out.",
-	"GREEN LIGHT", "RED LIGHT", "moved on red light", "last to the ring",
-	"Stand still and get ready: the last one to do what I say is out.",
-	"Crouch! The last one down is out.", "Jump! The last one to jump is out.",
-	"last to crouch", "last to jump", "didn't do it",
-	"^4Hide and seek^1: prisoners, hide! You have %d seconds. Anyone found is out.",
-	"Ready or not, here we come: the guards are seeking.", "Hide and seek is over: everyone back to the warden.",
-	"found", "Hide and seek: eyes closed, %d seconds",
-	"%s is over: %d out.", "%s is over: nobody's out.",
-	"The warden is dead. A guard has %d seconds to take over (say ^4/w^1), or it's a freeday.",
-	"Nobody took over as warden: it's a ^4freeday^1.", "No orders for %d seconds: it's a ^4freeday^1.",
-	"^4WARDAY^1: the prisoners are armed, and everyone is fair game.", "warday",
-	"^4HIDE AND SEEK DAY^1: prisoners hide for %d seconds, then the guards hunt. Anyone found is kill on sight.",
-	"No more special days on this map (%d at most).", "A special day starts before the cells open.",
-	"Shot for shot: ^3%n^1's shot.",
-	"Gun toss: drop your empty deagle (G). The furthest throw gets it back loaded.",
-	"^3%n^1 threw it furthest (%d vs %d units) and gets a loaded deagle.", "Nobody threw: the prisoner loses.",
-	"*click* (%d of 6)", "BANG!", "Russian roulette: ^3%n^1 pulls the trigger.",
-	"Race to the ring: the first one there wins. Get ready...", "GO!",
-	"Games", "Special day", "Warday", "Hide and seek day", "KOS: ", " (%d out)"
-}
+/* ---- what players read --------------------------------------------------------------------------
+   Every sentence players see is a JB_ key in data/lang/loner_<lang>.txt (English: loner_en.txt),
+   shown in each player's language (say_all, big_call, %L). Reasons stay English in the code and the
+   log; why_key() gives their keys. */
 
 // guards' posts
 enum { POST_DOORS = 0, POST_ARMORY, POST_CHOKE, POST_WATCH }
@@ -239,8 +181,9 @@ new const OPEN_ID[][] = { "no", "bot_press", "human_press", "menu", "auto", "fre
 // last request duels
 enum { D_KNIFE = 0, D_DEAGLE, D_SCOUT, D_SHOTGUN, D_S4S, D_TOSS, D_NOSCOPE, D_HE, D_ROULETTE, D_RACE, D_KINDS }
 #define D_CLASSIC 4	// (gm_jb_lr_types 0: the first four)
-new const DUEL_NAME[D_KINDS][] = { "Knife", "Deagle", "Scout", "Shotgun", "Shot for shot", "Gun toss", "No-scope",
-	"Dodgeball (HE)", "Russian roulette", "Race" }
+// (what players read: data/lang)
+new const DUEL_KEY[D_KINDS][] = { "JB_DUEL_KNIFE", "JB_DUEL_DEAGLE", "JB_DUEL_SCOUT", "JB_DUEL_SHOTGUN", "JB_DUEL_S4S",
+	"JB_DUEL_TOSS", "JB_DUEL_NOSCOPE", "JB_DUEL_HE", "JB_DUEL_ROULETTE", "JB_DUEL_RACE" }
 new const DUEL_ID[D_KINDS][] = { "knife", "deagle", "scout", "shotgun", "s4s", "guntoss", "noscope", "he", "roulette", "race" }
 new const DUEL_GUN[D_KINDS][] = { "weapon_knife", "weapon_deagle", "weapon_scout", "weapon_m3", "weapon_deagle",
 	"weapon_deagle", "weapon_scout", "weapon_hegrenade", "weapon_deagle", "weapon_knife" }
@@ -442,6 +385,7 @@ public fw_keyvalue(ent, kvd)
 
 public plugin_init()
 {
+	ls_register_dictionaries()
 	register_plugin(PLUGIN, VERSION, AUTHOR)
 	g_pOn = register_cvar("gm_jb", "1")
 	g_pRatio = register_cvar("gm_jb_ratio", "3")
@@ -1369,7 +1313,7 @@ public ev_round_start()
 			formatex(tag, charsmax(tag), "jbzone%d", z)
 			lsbot_add_avoid(tag, g_Zone[z], g_ZoneR[z], 8.0, LSB_FOREVER, T_TEAM)
 		}
-	say_all("^4Day %d^1 begins.%s Say ^4/jb^1 for the rules.", g_Day, g_Freeday ? " It's a ^4freeday^1." : "")
+	say_all(g_Freeday ? "JB_DAY_FREEDAY" : "JB_DAY", g_Day)
 	set_task(floatmax(get_pcvar_float(g_pWardenWait), 1.0), "task_pick_warden", TASK_WARDEN)
 	if (g_Freeday)
 		set_order(O_FREEDAY, 0, Float:{0.0, 0.0, 0.0})
@@ -1427,7 +1371,7 @@ public task_balance()
 		if (g_FkMove[id] && team == CT_TEAM)
 		{
 			move_team(id, T_TEAM)
-			say_all("^3%n^1 freekilled too often: a prisoner from now on.", id)
+			say_all("JB_FREEKILL_DEMOTED", id)
 			g_FkMove[id] = false
 			g_Freekills[id] = 0
 			team = T_TEAM
@@ -1612,11 +1556,11 @@ make_warden(id, const how[])
 		remove_task(TASK_CLAIM + g)
 	if (old && old != id && is_user_bot(old))
 		guard_reset(old)
-	say_all("^3%n^1 is the warden (%s).", id, how)
+	say_all("JB_WARDEN_IS", id, why_key(how))
 	jlog("warden %d bot %d how %s t %.1f", id, g_WardenBot, how, get_gametime() - g_RoundStart)
 	if (!g_WardenBot)
 	{
-		client_print(id, print_center, "You are the warden: say /menu for orders")
+		client_print(id, print_center, "%L", id, "JB_YOU_ARE_WARDEN")
 		set_task(0.3, "task_menu", id)
 	}
 	else
@@ -1634,7 +1578,7 @@ start_takeover()
 {
 	new Float:secs = floatmax(get_pcvar_float(g_pTakeover), 3.0)
 	g_TakeoverUntil = get_gametime() + secs
-	say_all(TX[TX_TAKEOVER], floatround(secs))
+	say_all_n("JB_TAKEOVER", floatround(secs), floatround(secs))
 	jlog("takeover_wait secs %.0f", secs)
 	for (new g = 1; g <= g_MaxPlayers; g++)
 	{
@@ -1754,10 +1698,10 @@ set_order(order, by, const Float:pos[3])
 	if (by)
 		get_user_name(by, who, charsmax(who))
 	else
-		copy(who, charsmax(who), "the prison")
-	say_all("^3%s^1: ^4%s^1", who, ORDER_NAME[order])
+		copy(who, charsmax(who), "#JB_THE_PRISON#")
+	say_all("JB_ORDER_BY", who, fmt("#%s#", ORDER_KEY[order]))
 	set_hudmessage(255, 200, 60, -1.0, 0.25, 0, 0.0, 4.0, 0.2, 0.5, -1)
-	ShowSyncHudMsg(0, g_HudBig, "%s", ORDER_NAME[order])
+	ShowSyncHudMsg(0, g_HudBig, "%L", LANG_PLAYER, ORDER_KEY[order])
 	jlog("order %s by %d bot %d t %.1f", ORDER_ID[order], by, g_OrderByBot, get_gametime() - g_RoundStart)
 	if (is_game(order))
 		game_begin(order)
@@ -1814,7 +1758,7 @@ cells_opened(how, by)
 	g_OpenHow = how
 	g_OpenAt = get_gametime()
 	jlog("cells_open how %s by %d t %.1f", OPEN_ID[how], by, g_OpenAt - g_RoundStart)
-	say_all("The cells are ^4open^1.")
+	say_all("JB_CELLS_OPEN")
 	// (every cell door, a moment later: jb_temple's upper cells have a button of their own, and a
 	// warden's press opened only the lower ones - their prisoners shut in, "not following")
 	if (!task_exists(TASK_DOORS))
@@ -1875,7 +1819,7 @@ make_rebel(id, const why[], bool:game = false, bool:quiet = false)
 	g_RebelAt[id] = get_gametime()
 	copy(g_RebelWhy[id], charsmax(g_RebelWhy[]), why)
 	if (!quiet)
-		say_all(TX[game ? TX_OUT : TX_KOS], id, why)
+		say_all(game ? "JB_OUT" : "JB_KOS", id, why_key(why))
 	new Float:at[3]
 	pev(id, pev_origin, at)
 	jlog("rebel %d bot %d why %s plan %s t %.1f traits %s at %.0f %.0f %.0f game %d", id, is_user_bot(id) != 0, why, PLAN_ID[g_Plan[id]],
@@ -2012,9 +1956,9 @@ public fw_killed_post(victim, killer, gib)
 		{
 			g_Freekills[killer]++
 			new lim = get_pcvar_num(g_pFkLimit)
-			say_all("^3%n^1 ^3freekilled^1 %n (%d of %d).", killer, victim, g_Freekills[killer], lim)
+			say_all("JB_FREEKILLED", killer, victim, g_Freekills[killer], lim)
 			set_hudmessage(255, 40, 40, -1.0, 0.32, 0, 0.0, 5.0, 0.1, 0.5, -1)
-			ShowSyncHudMsg(killer, g_HudBig, "FREEKILL: %d of %d", g_Freekills[killer], lim)
+			ShowSyncHudMsg(killer, g_HudBig, "%L", killer, "JB_HUD_FREEKILL", g_Freekills[killer], lim)
 			jlog("freekill %d bot %d victim %d vbot %d order %s count %d", killer, is_user_bot(killer) != 0, victim,
 				is_user_bot(victim) != 0, ORDER_ID[g_Order], g_Freekills[killer])
 			if (lim > 0 && g_Freekills[killer] >= lim)
@@ -2055,7 +1999,7 @@ warden_gone()
 		start_takeover()
 	else
 	{
-		say_all("The warden is dead.")
+		say_all("JB_WARDEN_DEAD")
 		set_task(3.0, "task_pick_warden", TASK_WARDEN)
 	}
 }
@@ -2089,7 +2033,7 @@ check_lr()
 		g_Order = O_NONE
 		g_OrderSerial++
 	}
-	say_all("^3%n^1 is the last prisoner: a ^4last request^1.", last)
+	say_all("JB_LAST_PRISONER", last)
 	if (is_user_bot(last))
 		set_task(random_float(1.5, 4.0), "task_bot_lr", last)
 	else
@@ -2159,9 +2103,9 @@ nearest_guard(id)
 
 lr_menu(id)
 {
-	new m = menu_create("\yLast request: pick a duel", "lr_menu_h")
+	new m = menu_create(fmt("%L", id, "JB_LR_PICK"), "lr_menu_h")
 	for (new k = 0; k < lr_kinds(); k++)
-		menu_additem(m, DUEL_NAME[k])
+		menu_additem(m, fmt("%L", id, DUEL_KEY[k]))
 	menu_display(id, m)
 }
 
@@ -2180,7 +2124,7 @@ public lr_menu_h(id, m, item)
 		return PLUGIN_HANDLED
 	}
 	new title[64], info[8], name[32]
-	formatex(title, charsmax(title), "\y%s duel: against", DUEL_NAME[item])
+	formatex(title, charsmax(title), "%L", id, "JB_LR_AGAINST", fmt("%L", id, DUEL_KEY[item]))
 	new g = menu_create(title, "lr_guard_h")
 	for (new i = 0; i < n; i++)
 	{
@@ -2302,16 +2246,16 @@ start_duel(p, g, kind)
 			lsbot_ignore(id, p, LSB_FOREVER)
 			lsbot_ignore(id, g, LSB_FOREVER)
 		}
-	say_all("Last request: ^3%n^1 vs ^3%n^1, ^4%s^1.", p, g, DUEL_NAME[kind])
+	say_all("JB_LR_START", p, g, fmt("#%s#", DUEL_KEY[kind]))
 	jlog("lr_start %d bot %d vs %d bot %d kind %s", p, is_user_bot(p) != 0, g, is_user_bot(g) != 0, DUEL_ID[kind])
 	switch (kind)
 	{
 		case D_S4S, D_ROULETTE: give_turn(g_DuelTurn)
-		case D_TOSS: say_all(TX[TX_TOSS_START])
+		case D_TOSS: say_all("JB_TOSS_START")
 		case D_RACE:
 		{
 			race_spot()
-			say_all(TX[TX_RACE_START])
+			say_all("JB_RACE_START")
 			set_frozen(p, true)
 			set_frozen(g, true)
 			g_DuelEnd = now + 63.0
@@ -2334,7 +2278,7 @@ give_turn(i)
 		if (g_DuelKind == D_ROULETTE)
 			set_task(random_float(1.0, 3.0), "task_duel_bot", TASK_DUEL + id)
 	}
-	say_all(TX[g_DuelKind == D_ROULETTE ? TX_RR_TURN : TX_S4S_TURN], id)
+	say_all(g_DuelKind == D_ROULETTE ? "JB_RR_TURN" : "JB_S4S_TURN", id)
 }
 
 set_deagle_clip(id, clip)
@@ -2418,8 +2362,8 @@ public task_race_go()
 	if (!g_DuelOn || g_DuelKind != D_RACE)
 		return
 	g_DuelPhase = 1
-	say_all(TX[TX_RACE_GO])
-	big_call(60, 255, 60, TX[TX_RACE_GO])
+	say_all("JB_RACE_GO")
+	big_call(60, 255, 60, "JB_RACE_GO")
 	for (new i = 0; i < 2; i++)
 	{
 		new id = g_Duel[i]
@@ -2603,7 +2547,7 @@ toss_tick(Float:now)
 	new win
 	if (g_TossDist[0] < 0.0 && g_TossDist[1] < 0.0)
 	{
-		say_all(TX[TX_TOSS_NONE])
+		say_all("JB_TOSS_NONE")
 		win = 1
 	}
 	else
@@ -2612,7 +2556,7 @@ toss_tick(Float:now)
 	new loser = g_Duel[1 - win]
 	g_DuelPhase = 2
 	g_DuelEnd = now + 25.0
-	say_all(TX[TX_TOSS_WIN], g_TossWin, floatround(floatmax(g_TossDist[win], 0.0)), floatround(floatmax(g_TossDist[1 - win], 0.0)))
+	say_all("JB_TOSS_WIN", g_TossWin, floatround(floatmax(g_TossDist[win], 0.0)), floatround(floatmax(g_TossDist[1 - win], 0.0)))
 	jlog("toss_result winner %d %.0f vs %.0f", g_TossWin, g_TossDist[win], g_TossDist[1 - win])
 	for (new i = 0; i < 2; i++)
 		if (g_TossBox[i] && pev_valid(g_TossBox[i]))
@@ -2694,12 +2638,12 @@ rr_pull(id)
 	set_deagle_clip(id, 0)
 	if (g_Pulls >= g_Chamber)
 	{
-		say_all(TX[TX_RR_BANG])
+		say_all("JB_RR_BANG")
 		jlog("rr_pull %d n %d live 1", id, g_Pulls)
 		force_kill(other, id)
 		return
 	}
-	say_all(TX[TX_RR_CLICK], g_Pulls)
+	say_all("JB_RR_CLICK", g_Pulls)
 	jlog("rr_pull %d n %d live 0", id, g_Pulls)
 	give_turn(1 - g_DuelTurn)
 }
@@ -2745,7 +2689,7 @@ end_duel(winner, const how[])
 	jlog("lr_end kind %s winner %s how %s secs %.1f", DUEL_ID[g_DuelKind], winner == p ? "prisoner" : (winner == g ? "guard" : "none"),
 		how, get_gametime() - g_DuelStart)
 	if (winner)
-		say_all("^3%n^1 won the duel.", winner)
+		say_all("JB_DUEL_WON", winner)
 	remove_task(TASK_DUEL)
 	for (new i = 0; i < 2; i++)
 	{
@@ -2826,19 +2770,19 @@ game_begin(order)
 		{
 			g_GCmds = urgent() ? random_num(3, 4) : random_num(4, 6)
 			g_GNext = now + 3.5
-			say_all(TX[TX_SIMON_START])
+			say_all("JB_SIMON_START")
 		}
 		case O_REDLIGHT:
 		{
 			// (the first switch, after a moment, is to green)
 			g_GNext = now + 3.0
-			say_all(TX[TX_RL_START])
+			say_all("JB_RL_START")
 		}
 		case O_REACT:
 		{
 			g_GAct = random_num(0, 1) ? A_CROUCH : A_JUMP
 			g_GNext = now + random_float(3.5, 7.0)
-			say_all(TX[TX_REACT_START])
+			say_all("JB_REACT_START")
 		}
 		case O_HIDE:
 			hide_begin(now)
@@ -2856,9 +2800,9 @@ end_game(bool:announce)
 	if (announce)
 	{
 		if (g_GOut)
-			say_all(TX[TX_GAME_OVER], ORDER_NAME[k], g_GOut)
+			say_all_n("JB_GAME_OVER", g_GOut, fmt("#%s#", ORDER_KEY[k]), g_GOut)
 		else
-			say_all(TX[TX_GAME_NONE_OUT], ORDER_NAME[k])
+			say_all("JB_GAME_NONE_OUT", fmt("#%s#", ORDER_KEY[k]))
 	}
 	for (new id = 1; id <= g_MaxPlayers; id++)
 	{
@@ -2899,7 +2843,7 @@ finish_game(Float:now)
 	end_game(true)
 	if (k == O_HIDE)
 	{
-		say_all(TX[TX_HIDE_END])
+		say_all("JB_HIDE_END")
 		new Float:at[3]
 		if (g_Warden && is_user_alive(g_Warden))
 			pev(g_Warden, pev_origin, at)
@@ -2956,10 +2900,21 @@ game_tick(Float:now)
 	}
 }
 
-big_call(r, g, b, const text[])
+// a big call in the middle of the screen (a JB_ key), each player in their own language
+big_call(r, g, b, const key[], any:...)
 {
+	new tmpl[128], text[128]
 	set_hudmessage(r, g, b, -1.0, 0.25, 0, 0.0, 2.5, 0.05, 0.3, -1)
-	ShowSyncHudMsg(0, g_HudBig, "%s", text)
+	for (new p = 1; p <= MaxClients; p++)
+	{
+		if (!is_user_connected(p) || is_user_bot(p))
+			continue
+		if (!ls_lookup(tmpl, charsmax(tmpl), key, p))
+			copy(tmpl, charsmax(tmpl), key)
+		vformat(text, charsmax(text), tmpl, 5)
+		ls_expand(p, text, charsmax(text))
+		ShowSyncHudMsg(p, g_HudBig, "%s", text)
+	}
 }
 
 // -- Simon Says: a command every few seconds, 3 s to do it; with "Simon says" everyone must, without it
@@ -2984,7 +2939,7 @@ simon_tick(Float:now)
 			{
 				if (!did)
 				{
-					game_out(id, TX[act == A_STAND ? TX_WHY_LAST_STAND : TX_WHY_LAST_JUMP])
+					game_out(id, act == A_STAND ? "last to stand up" : "last to jump")
 					continue
 				}
 				new Float:t = act == A_STAND ? g_StandAt[id] : g_JumpAt[id]
@@ -2996,15 +2951,15 @@ simon_tick(Float:now)
 				}
 			}
 			else if (g_GSaid && !did)
-				game_out(id, TX[TX_WHY_MISSED])
+				game_out(id, "didn't do what Simon said")
 			else if (!g_GSaid && did)
-				game_out(id, TX[TX_WHY_FOOLED])
+				game_out(id, "did it without Simon says")
 		}
 		jlog("simon_eval said %d did %d of %d out %d", g_GSaid, nDid, nAll, g_GOut)
 		if (fin)
 		{
 			if (!g_GOut && slow && didn >= 2)
-				game_out(slow, TX[act == A_STAND ? TX_WHY_LAST_STAND : TX_WHY_LAST_JUMP])
+				game_out(slow, act == A_STAND ? "last to stand up" : "last to jump")
 			finish_game(now)
 			return
 		}
@@ -3027,13 +2982,13 @@ simon_tick(Float:now)
 	}
 	if (now < g_GNext)
 		return
-	new tx
+	new tx[24]
 	if (g_GStep == 99)
 	{
 		g_GStep = 100
 		g_GSaid = true
 		g_GAct = g_GDown ? A_STAND : A_JUMP
-		tx = g_GDown ? TX_SIMON_LAST_STAND : TX_SIMON_LAST_JUMP
+		copy(tx, charsmax(tx), g_GDown ? "JB_SIMON_LAST_STAND" : "JB_SIMON_LAST_JUMP")
 	}
 	else
 	{
@@ -3044,13 +2999,12 @@ simon_tick(Float:now)
 		g_GAct = g_GDown ? A_STAND : (random_num(0, 1) ? A_CROUCH : A_JUMP)
 		if (!g_GDown && g_GStep > 2 && g_GAct == last && random_num(0, 1))
 			g_GAct = last == A_JUMP ? A_CROUCH : A_JUMP
-		static const SAID[] = { TX_SIMON_CROUCH, TX_SIMON_STAND, TX_SIMON_JUMP }
-		static const PLAIN[] = { TX_PLAIN_CROUCH, TX_PLAIN_STAND, TX_PLAIN_JUMP }
-		tx = g_GSaid ? SAID[g_GAct] : PLAIN[g_GAct]
+		static const SAID[][] = { "JB_SIMON_CROUCH", "JB_SIMON_STAND", "JB_SIMON_JUMP" }
+		static const PLAIN[][] = { "JB_PLAIN_CROUCH", "JB_PLAIN_STAND", "JB_PLAIN_JUMP" }
+		copy(tx, charsmax(tx), g_GSaid ? SAID[g_GAct] : PLAIN[g_GAct])
 	}
 	g_GCmdAt = now
-	say_all("^3%n^1: ^4%s^1", g_Warden, TX[tx])
-	big_call(255, 220, 80, TX[tx])
+	warden_call(tx)
 	static const ACT_ID[][] = { "crouch", "stand", "jump" }
 	jlog("simon_cmd %s said %d step %d", ACT_ID[g_GAct], g_GSaid, g_GStep)
 	bots_react(g_GAct, g_GSaid, g_GStep >= 100)
@@ -3158,9 +3112,7 @@ react_tick(Float:now)
 		if (now < g_GNext)
 			return
 		g_GCmdAt = now
-		new tx = g_GAct == A_CROUCH ? TX_REACT_CROUCH : TX_REACT_JUMP
-		say_all("^3%n^1: ^4%s^1", g_Warden, TX[tx])
-		big_call(255, 220, 80, TX[tx])
+		warden_call(g_GAct == A_CROUCH ? "JB_REACT_CROUCH" : "JB_REACT_JUMP")
 		jlog("react_cmd %s", g_GAct == A_CROUCH ? "crouch" : "jump")
 		bots_react(g_GAct, true, true)
 		return
@@ -3175,7 +3127,7 @@ react_tick(Float:now)
 		new Float:t = g_GAct == A_CROUCH ? g_DuckAt[id] : g_JumpAt[id]
 		if (t <= g_GCmdAt)
 		{
-			game_out(id, TX[TX_WHY_REACT_NONE])
+			game_out(id, "didn't do it")
 			continue
 		}
 		didn++
@@ -3188,7 +3140,7 @@ react_tick(Float:now)
 	if (!g_GOut && slow && didn >= 2)
 	{
 		jlog("react_slowest %d secs %.2f", slow, slowAt - g_GCmdAt)
-		game_out(slow, TX[g_GAct == A_CROUCH ? TX_WHY_REACT_CROUCH : TX_WHY_REACT_JUMP])
+		game_out(slow, g_GAct == A_CROUCH ? "last to crouch" : "last to jump")
 	}
 	finish_game(now)
 }
@@ -3236,13 +3188,13 @@ redlight_tick(Float:now)
 		if (g_GGreen)
 		{
 			g_GNext = now + random_float(2.5, 5.5)
-			big_call(60, 255, 60, TX[TX_GREEN])
+			big_call(60, 255, 60, "JB_GREEN")
 		}
 		else
 		{
 			g_GNext = now + random_float(2.5, 4.5)
 			g_GCmdAt = now
-			big_call(255, 40, 40, TX[TX_RED])
+			big_call(255, 40, 40, "JB_RED")
 		}
 		jlog("redlight %s", g_GGreen ? "green" : "red")
 	}
@@ -3257,7 +3209,7 @@ redlight_tick(Float:now)
 			if (v[0] * v[0] + v[1] * v[1] <= 90.0 * 90.0)
 				g_RedMoves[id] = 0
 			else if (++g_RedMoves[id] >= 2)
-				game_out(id, TX[TX_WHY_RED])
+				game_out(id, "moved on red light")
 		}
 	else
 		for (new id = 1; id <= g_MaxPlayers; id++)
@@ -3285,7 +3237,7 @@ redlight_tick(Float:now)
 	if (!left || now - g_OrderAt > 75.0 || g_GOut >= game_cap(2))
 	{
 		if (!g_GOut && (far || (lastIn && g_RaceN >= 2)))
-			game_out(far ? far : lastIn, TX[TX_WHY_RL_LAST])
+			game_out(far ? far : lastIn, "last to the ring")
 		finish_game(now)
 	}
 }
@@ -3299,9 +3251,9 @@ hide_begin(Float:now)
 	g_HideUntil = now + float(secs)
 	g_GStep = 0
 	if (g_HideSpecial)
-		say_all(TX[TX_HNSDAY], secs)
+		say_all_n("JB_HNSDAY", secs, secs)
 	else
-		say_all(TX[TX_HIDE_START], secs)
+		say_all_n("JB_HIDE_START", secs, secs)
 	for (new id = 1; id <= g_MaxPlayers; id++)
 	{
 		if (!is_user_alive(id))
@@ -3328,13 +3280,16 @@ hide_tick(Float:now)
 		{
 			for (new id = 1; id <= g_MaxPlayers; id++)
 				if (is_user_alive(id) && !is_user_bot(id) && get_user_team(id) == CT_TEAM)
-					client_print(id, print_center, TX[TX_HIDE_EYES], floatround(g_HideUntil - now))
+				{
+					new left = floatround(g_HideUntil - now)
+					client_print(id, print_center, "%L", id, ls_pkey(id, "JB_HIDE_EYES", left), left)
+				}
 			return
 		}
 		g_GStep = 1
 		g_GNext = now + 35.0
-		say_all(TX[TX_HIDE_SEEK])
-		big_call(255, 220, 80, TX[TX_HIDE_SEEK])
+		say_all("JB_HIDE_SEEK")
+		big_call(255, 220, 80, "JB_HIDE_SEEK")
 		for (new id = 1; id <= g_MaxPlayers; id++)
 			if (is_user_alive(id) && get_user_team(id) == CT_TEAM)
 			{
@@ -3377,7 +3332,7 @@ hide_tick(Float:now)
 			if (frac < 1.0)
 				continue
 			jlog("hide_found %d by %d dist %.0f", id, c, len)
-			game_out(id, TX[TX_WHY_FOUND])
+			game_out(id, "found")
 		}
 	}
 	if (!g_HideSpecial && (now > g_GNext || g_GOut >= game_cap(1) || !obeying_count()))
@@ -3503,8 +3458,8 @@ start_special(kind)
 	open_cells(g_Warden, OPEN_MENU)
 	if (kind == SD_WAR)
 	{
-		say_all(TX[TX_WARDAY])
-		big_call(255, 40, 40, "WARDAY")
+		say_all("JB_WARDAY")
+		big_call(255, 40, 40, "JB_WARDAY_BIG")
 		g_Order = O_NONE
 		g_OrderSerial++
 		// (the guards get a few seconds to fall back - the place furthest from the cells - before the
@@ -3551,7 +3506,7 @@ public task_warday_arm()
 		g_Plan[id] = P_NONE
 		if (is_user_bot(id))
 			lsbot_block_pickup(id, 0.0)
-		make_rebel(id, TX[TX_WHY_WARDAY], true, true)
+		make_rebel(id, "warday", true, true)
 	}
 	jlog("warday_armed")
 }
@@ -3564,7 +3519,7 @@ freeday_checks(Float:now)
 		g_TakeoverUntil = 0.0
 		if (!g_Warden || !is_user_alive(g_Warden))
 		{
-			say_all(TX[TX_FD_NO_WARDEN])
+			say_all("JB_FD_NO_WARDEN")
 			auto_freeday("warden_dead")
 		}
 	}
@@ -3572,7 +3527,7 @@ freeday_checks(Float:now)
 	if (dl > 0.0 && get_pcvar_num(g_pAutoFd) && g_CellsOpen && !g_Freeday && g_Special == SD_NONE && !g_DuelOn
 		&& g_LastOrderAt < g_OpenAt && now - g_OpenAt >= dl)
 	{
-		say_all(TX[TX_FD_NO_ORDERS], floatround(dl))
+		say_all_n("JB_FD_NO_ORDERS", floatround(dl), floatround(dl))
 		auto_freeday("no_orders")
 	}
 }
@@ -3605,10 +3560,11 @@ zone_check(Float:now)
 			if (g_ZoneGrace[id] > 2.0)
 			{
 				g_ZoneWarned[id] = true
-				new name = g_ZoneKind[z] == Z_ARMORY ? TX_ZONE_ARMORY : TX_ZONE_CONTROL
-				say_all(TX[TX_ZONE_WARN], id, TX[name])
+				new bool:armory = g_ZoneKind[z] == Z_ARMORY
+				say_all(armory ? "JB_ZONE_WARN_ARMORY" : "JB_ZONE_WARN_CONTROL", id)
 				set_hudmessage(255, 160, 40, -1.0, 0.35, 0, 0.0, 4.0, 0.1, 0.5, -1)
-				ShowSyncHudMsg(id, g_HudBig, TX[TX_ZONE_HUD], TX[name])
+				if (!is_user_bot(id))
+					ShowSyncHudMsg(id, g_HudBig, "%L", id, "JB_ZONE_HUD", fmt("%L", id, armory ? "JB_ZONE_ARMORY" : "JB_ZONE_CONTROL"))
 				jlog("zone_warn %d bot %d zone %s order %s", id, is_user_bot(id) != 0, ZONE_ID[g_ZoneKind[z]], ORDER_ID[g_Order])
 				// (a bot steps out, and stays there if it was told to stay)
 				if (is_user_bot(id))
@@ -3642,10 +3598,7 @@ zone_check(Float:now)
 		}
 		if (now - g_ZoneIn[id] >= g_ZoneGrace[id])
 		{
-			new why = TX_WHY_CONTROL
-			if (g_ZoneKind[z] == Z_ARMORY)
-				why = TX_WHY_ARMORY
-			make_rebel(id, TX[why])
+			make_rebel(id, g_ZoneKind[z] == Z_ARMORY ? "went into the armory" : "went into the control room")
 		}
 	}
 }
@@ -3675,7 +3628,7 @@ public fw_break_post(ent, inflictor, attacker, Float:damage, bits)
 	if (pev(ent, pev_solid) != SOLID_NOT && hp > 0.0)
 		return
 	jlog("vent_kos %d ent %d", attacker, ent)
-	make_rebel(attacker, TX[TX_WHY_VENT])
+	make_rebel(attacker, "broke a vent")
 }
 
 /* ---- the tick: rules, bots -------------------------------------------------------------- */
@@ -3837,9 +3790,15 @@ check_orders(Float:now)
 warn(id, const why[])
 {
 	g_WarnSerial[id] = g_OrderSerial
-	say_all(TX[TX_WARN], id, why)
+	say_all("JB_WARN", id, why_key(why))
 	set_hudmessage(255, 160, 40, -1.0, 0.35, 0, 0.0, 4.0, 0.1, 0.5, -1)
-	ShowSyncHudMsg(id, g_HudBig, TX[TX_WARN_HUD], why)
+	if (!is_user_bot(id))
+	{
+		new w[160]
+		copy(w, charsmax(w), why_key(why))
+		ls_expand(id, w, charsmax(w))
+		ShowSyncHudMsg(id, g_HudBig, "%L", id, "JB_WARN_HUD", w)
+	}
 	jlog("warn %d bot %d why %s order %s", id, is_user_bot(id) != 0, why, ORDER_ID[g_Order])
 	if (is_user_bot(id))
 		g_Sent[id] = 0
@@ -5471,7 +5430,7 @@ public cmd_say(id)
 		if (g_LrOffered == id && obeying(id) && !g_DuelOn)
 			lr_menu(id)
 		else
-			client_print(id, print_chat, "[Jailbreak] Only the last prisoner gets a last request.")
+			client_print(id, print_chat, "[%L] %L", id, "JB_TAG", id, "JB_LR_ONLY_LAST")
 		return PLUGIN_HANDLED
 	}
 	if (equali(cmd, "w") || equali(cmd, "warden") || equali(cmd, "simon"))
@@ -5484,7 +5443,7 @@ public cmd_say(id)
 		if (id == g_Warden)
 		{
 			g_Warden = 0
-			say_all("^3%n^1 is no longer the warden.", id)
+			say_all("JB_NO_LONGER_WARDEN", id)
 			set_task(2.0, "task_pick_warden", TASK_WARDEN)
 		}
 		return PLUGIN_HANDLED
@@ -5537,12 +5496,12 @@ claim_warden(id)
 		return
 	if (!is_user_alive(id) || get_user_team(id) != CT_TEAM)
 	{
-		client_print(id, print_chat, "[Jailbreak] Only a living guard can be the warden.")
+		client_print(id, print_chat, "[%L] %L", id, "JB_TAG", id, "JB_WARDEN_ONLY_GUARD")
 		return
 	}
 	if (g_Warden && is_user_alive(g_Warden) && !g_WardenBot)
 	{
-		client_print(id, print_chat, "[Jailbreak] %n is already the warden.", g_Warden)
+		client_print(id, print_chat, "[%L] %L", id, "JB_TAG", id, "JB_WARDEN_ALREADY", g_Warden)
 		return
 	}
 	if (id == g_Warden)
@@ -5557,17 +5516,17 @@ claim_warden(id)
 warden_menu(id)
 {
 	// (the info is order_cmd's item; "g" and "s" open the games and the special days)
-	new m = menu_create("\yWarden's orders", "warden_menu_h")
-	menu_additem(m, g_CellsOpen ? "\dOpen the cells (open)" : "Open the cells", "0")
-	menu_additem(m, "Freeday", "1")
-	menu_additem(m, "Stay where you are", "2")
-	menu_additem(m, "Follow me", "3")
-	menu_additem(m, "Go to where I'm looking", "4")
-	menu_additem(m, TX[TX_MENU_GAMES], "g")
-	menu_additem(m, "No orders", "7")
-	menu_additem(m, "Mark the prisoner I'm looking at as a rebel", "8")
+	new m = menu_create(fmt("%L", id, "JB_WARDEN_MENU"), "warden_menu_h")
+	menu_additem(m, fmt("%L", id, g_CellsOpen ? "JB_WM_CELLS_OPEN" : "JB_WM_CELLS"), "0")
+	menu_additem(m, fmt("%L", id, "JB_WM_FREEDAY"), "1")
+	menu_additem(m, fmt("%L", id, "JB_WM_STAY"), "2")
+	menu_additem(m, fmt("%L", id, "JB_WM_FOLLOW"), "3")
+	menu_additem(m, fmt("%L", id, "JB_WM_GO"), "4")
+	menu_additem(m, fmt("%L", id, "JB_MENU_GAMES"), "g")
+	menu_additem(m, fmt("%L", id, "JB_WM_NONE"), "7")
+	menu_additem(m, fmt("%L", id, "JB_WM_MARK"), "8")
 	if (get_pcvar_num(g_pSpecial))
-		menu_additem(m, TX[TX_MENU_SPECIAL], "s")
+		menu_additem(m, fmt("%L", id, "JB_MENU_SPECIAL"), "s")
 	menu_setprop(m, MPROP_PERPAGE, 0)
 	menu_setprop(m, MPROP_EXIT, MEXIT_ALL)
 	menu_display(id, m)
@@ -5575,13 +5534,13 @@ warden_menu(id)
 
 games_menu(id)
 {
-	new m = menu_create("\yGames (the losers are kill on sight)", "warden_menu_h")
-	menu_additem(m, "Race to where I'm looking (last one loses)", "5")
-	menu_additem(m, "Boxing (prisoners fight)", "6")
-	menu_additem(m, ORDER_NAME[O_SIMON], "9")
-	menu_additem(m, "Red light, green light (to where I'm looking)", "10")
-	menu_additem(m, ORDER_NAME[O_REACT], "11")
-	menu_additem(m, ORDER_NAME[O_HIDE], "12")
+	new m = menu_create(fmt("%L", id, "JB_GAMES_MENU"), "warden_menu_h")
+	menu_additem(m, fmt("%L", id, "JB_WM_RACE"), "5")
+	menu_additem(m, fmt("%L", id, "JB_WM_BOXING"), "6")
+	menu_additem(m, fmt("%L", id, ORDER_KEY[O_SIMON]), "9")
+	menu_additem(m, fmt("%L", id, "JB_WM_REDLIGHT"), "10")
+	menu_additem(m, fmt("%L", id, ORDER_KEY[O_REACT]), "11")
+	menu_additem(m, fmt("%L", id, ORDER_KEY[O_HIDE]), "12")
 	menu_setprop(m, MPROP_PERPAGE, 0)
 	menu_setprop(m, MPROP_EXIT, MEXIT_ALL)
 	menu_display(id, m)
@@ -5589,9 +5548,9 @@ games_menu(id)
 
 special_menu(id)
 {
-	new m = menu_create("\ySpecial day", "warden_menu_h")
-	menu_additem(m, TX[TX_MENU_WARDAY], "13")
-	menu_additem(m, TX[TX_MENU_HNSDAY], "14")
+	new m = menu_create(fmt("%L", id, "JB_SPECIAL_MENU"), "warden_menu_h")
+	menu_additem(m, fmt("%L", id, "JB_MENU_WARDAY"), "13")
+	menu_additem(m, fmt("%L", id, "JB_MENU_HNSDAY"), "14")
 	menu_setprop(m, MPROP_PERPAGE, 0)
 	menu_setprop(m, MPROP_EXIT, MEXIT_ALL)
 	menu_display(id, m)
@@ -5658,9 +5617,9 @@ order_cmd(id, item)
 		case 13, 14:
 		{
 			if (g_CellsOpen || g_Special != SD_NONE)
-				client_print_color(id, print_team_default, "^4[Jailbreak]^1 %s", TX[TX_SPECIAL_LATE])
+				ls_tell(id, print_team_default, "JB_TAG", "JB_SPECIAL_LATE")
 			else if (g_SpecialN >= get_pcvar_num(g_pSpecialMax))
-				client_print_color(id, print_team_default, "^4[Jailbreak]^1 %s", fmt(TX[TX_SPECIAL_CAP], get_pcvar_num(g_pSpecialMax)))
+				ls_tell(id, print_team_default, "JB_TAG", "JB_SPECIAL_CAP", get_pcvar_num(g_pSpecialMax))
 			else
 				start_special(item == 13 ? SD_WAR : SD_HNS)
 		}
@@ -5676,10 +5635,10 @@ order_cmd(id, item)
 
 rules(id)
 {
-	client_print(id, print_chat, "[Jailbreak] Prisoners (T) do what the warden says; guards (CT) may only kill rebels.")
-	client_print(id, print_chat, "[Jailbreak] Kill on sight: hitting a guard, picking up a gun, breaking a vent, losing a game, disobeying after a warning, the armory or control room. Killing anyone else is a freekill.")
-	client_print(id, print_chat, "[Jailbreak] Simon Says: only orders that start with ^"Simon says^" count. Red light: freeze on red.")
-	client_print(id, print_chat, "[Jailbreak] Guards: /w to be the warden, /menu for orders and games. The last prisoner gets a last request (/lr).")
+	ls_tell(id, print_team_default, "JB_TAG", "JB_RULES_1")
+	ls_tell(id, print_team_default, "JB_TAG", "JB_RULES_2")
+	ls_tell(id, print_team_default, "JB_TAG", "JB_RULES_SIMON")
+	ls_tell(id, print_team_default, "JB_TAG", "JB_RULES_3")
 }
 
 /* ---- HUD, helpers -------------------------------------------------------------------------- */
@@ -5700,26 +5659,43 @@ public task_hud()
 			format(rebels, charsmax(rebels), "%s%s%s", rebels, n ? ", " : "", name)
 			n++
 		}
+	if (total > n)
+		format(rebels, charsmax(rebels), "%s +%d", rebels, total - n)
 	new warden[32]
 	if (g_Warden && is_user_connected(g_Warden))
 		get_user_name(g_Warden, warden, charsmax(warden))
 	else
-		copy(warden, charsmax(warden), "none")
+		warden[0] = 0
 	set_hudmessage(110, 200, 255, 0.02, 0.2, 0, 0.0, 1.1, 0.0, 0.0, -1)
-	if (g_DuelOn)
-		ShowSyncHudMsg(0, g_Hud, "Day %d  |  Warden: %s^nLast request: %n vs %n (%s)", g_Day, warden, g_Duel[0], g_Duel[1], DUEL_NAME[g_DuelKind])
+	// each player's own language
+	new line[512], w[48], day[48], order[96], dkey[24]
+	if (g_Special)
+		copy(dkey, charsmax(dkey), g_Special == SD_WAR ? "JB_HUD_DAY_WARDAY" : "JB_HUD_DAY_HNS")
 	else
+		copy(dkey, charsmax(dkey), g_Freeday ? "JB_HUD_DAY_FREEDAY" : "JB_HUD_DAY")
+	for (new p = 1; p <= MaxClients; p++)
 	{
-		new extra[48]
+		if (!is_user_connected(p) || is_user_bot(p))
+			continue
+		if (warden[0])
+			copy(w, charsmax(w), warden)
+		else
+			formatex(w, charsmax(w), "%L", p, "JB_HUD_NO_WARDEN")
+		if (g_DuelOn)
+		{
+			ShowSyncHudMsg(p, g_Hud, "%L", p, "JB_HUD_DUEL", g_Day, w, g_Duel[0], g_Duel[1], fmt("%L", p, DUEL_KEY[g_DuelKind]))
+			continue
+		}
+		formatex(order, charsmax(order), "%L", p, ORDER_KEY[g_Order])
 		if (g_GameOn == O_REDLIGHT)
-			formatex(extra, charsmax(extra), " - %s", TX[g_GGreen ? TX_GREEN : TX_RED])
+			format(order, charsmax(order), "%s - %L", order, p, g_GGreen ? "JB_GREEN" : "JB_RED")
 		else if (game_on() && g_GOut)
-			formatex(extra, charsmax(extra), TX[TX_HUD_GAME_OUT], g_GOut)
-		if (total > n)
-			format(rebels, charsmax(rebels), "%s +%d", rebels, total - n)
-		ShowSyncHudMsg(0, g_Hud, "Day %d%s%s  |  Warden: %s^nOrder: %s%s^nCells: %s%s%s%s", g_Day, g_Freeday ? " (freeday)" : "",
-			g_Special ? (g_Special == SD_WAR ? " (warday)" : " (hide and seek)") : "", warden,
-			ORDER_NAME[g_Order], extra, g_CellsOpen ? "open" : "shut", n ? "^n" : "", n ? TX[TX_HUD_KOS] : "", rebels)
+			format(order, charsmax(order), "%s %L", order, p, ls_pkey(p, "JB_HUD_GAME_OUT", g_GOut), g_GOut)
+		formatex(day, charsmax(day), "%L", p, dkey, g_Day)
+		formatex(line, charsmax(line), "%L", p, g_CellsOpen ? "JB_HUD_OPEN" : "JB_HUD_SHUT", day, w, order)
+		if (n)
+			format(line, charsmax(line), "%s^n%L", line, p, "JB_HUD_REBELS", rebels)
+		ShowSyncHudMsg(p, g_Hud, "%s", line)
 	}
 }
 
@@ -5755,11 +5731,78 @@ restore_ff()
 	g_FFSet = false
 }
 
-say_all(const fmt[], any:...)
+// a dictionary line (JB_) to everyone in chat, each in their own language; #KEY# values
+// (an order, a duel, a reason) are translated too (ls_expand)
+say_all(const key[], any:...)
 {
-	new msg[192]
-	vformat(msg, charsmax(msg), fmt, 2)
-	client_print_color(0, print_team_default, "^4[Jailbreak]^1 %s", msg)
+	new tmpl[384], text[384], tag[48]
+	for (new p = 1; p <= MaxClients; p++)
+	{
+		if (!is_user_connected(p) || is_user_bot(p))
+			continue
+		if (!ls_lookup(tmpl, charsmax(tmpl), key, p))
+			copy(tmpl, charsmax(tmpl), key)
+		vformat(text, charsmax(text), tmpl, 2)
+		ls_expand(p, text, charsmax(text))
+		ls_lookup(tag, charsmax(tag), "JB_TAG", p)
+		ls_chat_split(p, tag, text)
+	}
+}
+
+// the same with a count: base_ONE/_FEW/_MANY/_OTHER by each player's language (ls_pkey); the
+// count goes in the arguments too where the text shows it
+say_all_n(const base[], n, any:...)
+{
+	new tmpl[384], text[384], tag[48]
+	for (new p = 1; p <= MaxClients; p++)
+	{
+		if (!is_user_connected(p) || is_user_bot(p))
+			continue
+		new key[48]
+		copy(key, charsmax(key), ls_pkey(p, base, n))
+		if (!ls_lookup(tmpl, charsmax(tmpl), key, p))
+			copy(tmpl, charsmax(tmpl), key)
+		vformat(text, charsmax(text), tmpl, 3)
+		ls_expand(p, text, charsmax(text))
+		ls_lookup(tag, charsmax(tag), "JB_TAG", p)
+		ls_chat_split(p, tag, text)
+	}
+}
+
+// the warden calls out a move in a game (a JB_ key): in chat with his name, and big on screen
+warden_call(const key[])
+{
+	new who[32]
+	if (g_Warden && is_user_connected(g_Warden))
+		get_user_name(g_Warden, who, charsmax(who))
+	else
+		copy(who, charsmax(who), "#JB_THE_PRISON#")
+	say_all("JB_ORDER_BY", who, fmt("#%s#", key))
+	big_call(255, 220, 80, key)
+}
+
+// the words for a reason or how something happened, as #KEY# for say_all (logs keep English)
+why_key(const why[])
+{
+	static const EN[][] = { "picked", "took over", "claimed", "opened the cells", "hit a guard", "picked up a gun",
+		"out of last requests", "left the cells", "moved off", "didn't follow", "didn't go", "lost the race", "the warden says so",
+		"went into the armory", "went into the control room", "broke a vent", "did it without Simon says",
+		"didn't do what Simon said", "last to jump", "last to stand up", "moved on red light", "last to the ring",
+		"last to crouch", "didn't do it", "found" }
+	static const KEY[][] = { "JB_HOW_PICKED", "JB_HOW_TOOK_OVER", "JB_HOW_CLAIMED", "JB_WHY_OPENED_CELLS", "JB_WHY_HIT_GUARD", "JB_WHY_GUN",
+		"JB_WHY_OUT_OF_LR", "JB_WHY_LEFT_CELLS", "JB_WHY_MOVED", "JB_WHY_DIDNT_FOLLOW", "JB_WHY_DIDNT_GO", "JB_WHY_LOST_RACE", "JB_WHY_WARDEN_SAYS",
+		"JB_WHY_ARMORY", "JB_WHY_CONTROL", "JB_WHY_VENT", "JB_WHY_FOOLED",
+		"JB_WHY_MISSED", "JB_WHY_LAST_JUMP", "JB_WHY_LAST_STAND", "JB_WHY_RED", "JB_WHY_RL_LAST",
+		"JB_WHY_LAST_CROUCH", "JB_WHY_DIDNT_DO", "JB_WHY_FOUND" }
+	static out[48]
+	for (new i = 0; i < sizeof EN; i++)
+		if (equal(why, EN[i]))
+		{
+			formatex(out, charsmax(out), "#%s#", KEY[i])
+			return out
+		}
+	copy(out, charsmax(out), why)
+	return out
 }
 
 jlog(const fmt[], any:...)

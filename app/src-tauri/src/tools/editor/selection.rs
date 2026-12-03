@@ -181,7 +181,7 @@ async fn api_set(Extension(ed): Extension<Ed>, h: HeaderMap, Json(req): Json<Req
     }
     blocking(move || {
         if req.brushes.len() + req.entities.len() + req.faces.len() > MAX {
-            return Err("That's too much to select at once.".into());
+            return Err(crate::i18n::Msg::new("tools.editor.selection.thatsTooMuchToSelect", "That's too much to select at once.").en().into());
         }
         let g = ed.lock();
         let s = g.as_ref().ok_or(NO_DOC)?;

@@ -8,12 +8,14 @@ import { BusyButton, LoadError, useToast } from "../../../ui";
 import { errorText, post } from "../common/api";
 import { Empty, Loading } from "../common";
 import { KIND_LABEL, ago, mine, reveal, sizeText, type Mine } from "./communityApi";
+import { tr, Trans, type Vars } from "../../../i18n";
+const tx = (k: string, v?: Vars) => tr(k, v, "community");
 
 function MineState({ m }: { m: Mine }) {
-  if (m.state === "listed" || m.state === "sent") return <span className="cm-ok">Listed in Community (it shows up once the list is next updated, within a few minutes)</span>;
-  if (m.state === "pending") return <span className="cm-warn">Waiting for a moderator to look at it</span>;
-  if (m.state === "refused") return <span className="cm-bad">Refused: {m.error || "the Loner-Strike list turned it down."} Fix it and add the link again in Publish.</span>;
-  return <span className="cm-warn">Waiting to be sent (the Loner-Strike list didn't answer; it's tried again each time you open this)</span>;
+  if (m.state === "listed" || m.state === "sent") return <span className="cm-ok">{tx("listedCommunityShowsOnce")}</span>;
+  if (m.state === "pending") return <span className="cm-warn">{tx("waitingModeratorLook")}</span>;
+  if (m.state === "refused") return <span className="cm-bad"><Trans t={tx} k="refusedFixItAndAdd" vars={{ reason: m.error || tx("lonerStrikeListTurned") }} /></span>;
+  return <span className="cm-warn">{tx("waitingSentLonerStrike")}</span>;
 }
 
 type UnlistAnswer = { state?: "needs-proof" | "unlisted" | "listed" | null; code?: string | null; how?: string | null; note?: string | null; error?: string };
@@ -41,19 +43,19 @@ function UnlistControl({ m }: { m: Mine }) {
       if (r.state === "needs-proof") return setProof(r);
       setProof(null);
       setListed(r.state === "listed");
-      toast(r.state === "unlisted" ? `${m.item.name} is unlisted. ${r.note ?? ""}` : `${m.item.name} is on the list again. ${r.note ?? ""}`);
+      toast(r.state === "unlisted" ? tx("unlisted", { name: m.item.name, note: r.note ?? "" }) : tx("listAgainAlt", { name: m.item.name, note: r.note ?? "" }));
     } finally {
       setBusy(false);
     }
   };
   return (
     <div className="stack-tight">
-      <BusyButton className="btn small" busy={busy} busyLabel="Checking…" label={proof ? "I've added it, check again" : listed ? "Unlist" : "List again"} onClick={() => void ask()} />
+      <BusyButton className="btn small" busy={busy} busyLabel={tx("checking")} label={proof ? tx("iveAddedCheckAgain") : listed ? tx("unlist") : tx("listAgain")} onClick={() => void ask()} />
       {proof?.code && (
         <div className="small-note">
           <p>
             {proof.how} <code>{proof.code}</code>{" "}
-            <button type="button" className="btn small" onClick={async () => toast((await copyText(proof.code ?? "")) ? "Copied." : "Couldn't copy it.")}>Copy</button>
+            <button type="button" className="btn small" onClick={async () => toast((await copyText(proof.code ?? "")) ? tx("copied") : tx("couldntCopyAlt"))}>{tx("copy")}</button>
           </p>
           {proof.note && <p className="muted">{proof.note}</p>}
         </div>
@@ -65,13 +67,13 @@ function UnlistControl({ m }: { m: Mine }) {
 export default function Yours({ onPublish }: { onPublish: () => void }) {
   const toast = useToast();
   const q = useQuery({ queryKey: ["tools", "community", "mine"], queryFn: ({ signal }) => mine(signal), retry: false });
-  if (q.isPending) return <Loading text="Loading what you've published…" />;
-  if (q.isError) return <LoadError text={errorText(q.error, "Couldn't load what you've published.")} onRetry={() => q.refetch()} />;
+  if (q.isPending) return <Loading text={tx("loadingYouvePublished")} />;
+  if (q.isError) return <LoadError text={errorText(q.error, tx("couldntLoadYouvePublished"))} onRetry={() => q.refetch()} />;
   const { mine: list, packages } = q.data;
   if (!list.length && !packages.length)
     return (
-      <Empty title="Nothing published yet" text="Make a package of a map you built, put it on GameBanana, and it's listed here.">
-        <button className="btn primary" onClick={onPublish}>Publish a map</button>
+      <Empty title={tx("nothingPublishedYet")} text={tx("makePackageMapBuilt")}>
+        <button className="btn primary" onClick={onPublish}>{tx("publishMap")}</button>
       </Empty>
     );
   const show = async (file: string) => {
@@ -81,22 +83,22 @@ export default function Yours({ onPublish }: { onPublish: () => void }) {
   return (
     <div className="stack-tight">
       <div className="row">
-        <BusyButton className="btn" busy={q.isFetching} label="Refresh" busyLabel="Loading…" onClick={() => q.refetch()} />
+        <BusyButton className="btn" busy={q.isFetching} label={tx("refresh")} busyLabel={tx("loading")} onClick={() => q.refetch()} />
       </div>
       {list.length > 0 && (
         <section className="panel">
-          <h3>On GameBanana</h3>
+          <h3>{tx("gamebanana")}</h3>
           <ul className="cm-mine">
             {list.map((m) => (
               <li key={`${m.item.model}:${m.item.gb}`}>
                 <div>
-                  <strong>{m.item.name}</strong> <span className="muted small-note">{KIND_LABEL[m.item.kind]} · {ago(m.when)}</span>
+                  <strong>{m.item.name}</strong> <span className="muted small-note">{KIND_LABEL()[m.item.kind]} · {ago(m.when)}</span>
                   <div className="small-note">
                     <MineState m={m} />
                   </div>
                 </div>
                 <div className="row">
-                  <a className="btn small" href={m.url} target="_blank" rel="noreferrer">Open page</a>
+                  <a className="btn small" href={m.url} target="_blank" rel="noreferrer">{tx("openPage")}</a>
                   {(m.state === "listed" || m.state === "sent") && <UnlistControl m={m} />}
                 </div>
               </li>
@@ -106,14 +108,14 @@ export default function Yours({ onPublish }: { onPublish: () => void }) {
       )}
       {packages.length > 0 && (
         <section className="panel">
-          <h3>Packages</h3>
+          <h3>{tx("packages")}</h3>
           <ul className="cm-mine">
             {packages.map((p) => (
               <li key={p.file}>
                 <div>
                   <strong>{p.name}</strong> <span className="muted small-note"><code>{p.file}</code> · {sizeText(p.size)} · {ago(p.made)}</span>
                 </div>
-                <button className="btn small" onClick={() => show(p.file)}>Show in folder</button>
+                <button className="btn small" onClick={() => show(p.file)}>{tx("showFolder")}</button>
               </li>
             ))}
           </ul>

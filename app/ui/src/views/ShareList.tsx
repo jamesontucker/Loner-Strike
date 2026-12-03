@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
 import { getJson, isSharedId, postJson, targetKey, useActions } from "../api";
 import { Info, Switch, useConfirm, useToast } from "../ui";
+import { tr, serverText } from "../i18n";
 
 export type ListId = "admins" | "bans" | "filter" | "welcome" | "messages";
-type Data = { lists: Record<ListId, string[]>; names: Record<ListId, string>; targets: { id: string; name: string }[] };
+type Data = { lists: Record<ListId, string[]>; targets: { id: string; name: string }[] };
 
-/** "Share across servers" for one list: a change saved on any of the ticked servers
+/** "Share across servers" for one list: a change saved on any of the checked servers
  *  (or your game) is copied to the others. */
 export function ShareList(props: { list: ListId; onShared?: () => void }) {
   // a server a friend shared with you: its lists are its owner's to share
@@ -29,7 +30,8 @@ function ShareListFor({ list, onShared }: { list: ListId; onShared?: () => void 
   }, []);
   if (!data || data.targets.length < 2) return null;
 
-  const label = data.names[list].toLowerCase();
+  // the list's name as the page calls it (sharing:listName.*), quoted in the sentences
+  const label = tr(`sharing:listName.${list}`);
   const members = data.lists[list] ?? [];
   const on = members.includes(me) && members.length >= 2;
   const others = data.targets.filter((t) => t.id !== me);
@@ -41,8 +43,8 @@ function ShareListFor({ list, onShared }: { list: ListId; onShared?: () => void 
     let ok = false;
     setDoing(saying);
     await run(key, async () => {
-      const r = await postJson<{ ok?: boolean; error?: string }>("/api/lists", { list, members: next, from }).catch(() => ({ error: "Couldn't reach the app." }));
-      if (r.error) return toast(r.error, true);
+      const r = await postJson<{ ok?: boolean; error?: string }>("/api/lists", { list, members: next, from }).catch(() => ({ error: tr("sharing:post.couldntReachTheApp") }));
+      if (r.error) return toast(serverText({ ...r }), true);
       ok = true;
       toast(done);
       await load();
@@ -56,37 +58,37 @@ function ShareListFor({ list, onShared }: { list: ListId; onShared?: () => void 
       if (picking && !on) return setPicking(false);
       // the ones who stay keep sharing (they all have the same list, so any of them is the source)
       const rest = members.filter((m) => m !== me);
-      return set(rest, rest.find((m) => data.targets.some((t) => t.id === m)) ?? rest[0] ?? me, `Stopped sharing the ${label}`, `Stopping sharing the ${label}…`);
+      return set(rest, rest.find((m) => data.targets.some((t) => t.id === m)) ?? rest[0] ?? me, tr("sharing:shareList.stopped", { list: label }), tr("sharing:shareList.stopping", { list: label }));
     }
     // a group already shares it: join that one and take its list
     if (members.length >= 2) {
       const names = members.map(nameOf).join(", ");
-      if (!(await ask(`Use the ${label} shared by ${names}? This one's are replaced with theirs.`, { ok: "Use the shared list" }))) return;
+      if (!(await ask(tr("sharing:shareListFor.useTheSharedByThis", { label, servers: names }), { ok: tr("sharing:shareListFor.useTheSharedList") }))) return;
       // the source has to be one the app can open right now (your other game may not be)
       const from = members.find((m) => data.targets.some((t) => t.id === m)) ?? members[0];
-      return set([...members, me], from, `Now sharing the ${label} with ${names}`, `Sharing the ${label}…`);
+      return set([...members, me], from, tr("sharing:shareList.nowSharingWith", { list: label, servers: names }), tr("sharing:shareList.sharingBusy", { list: label }));
     }
     // nothing shared yet: pick which servers to share with
     setPicking(true);
   };
   const tick = async (id: string, v: boolean) => {
     if (v) {
-      if (!(await ask(`${nameOf(id)}'s ${label} are replaced with this one's. Go ahead?`, { ok: `Share the ${label}` }))) return;
+      if (!(await ask(tr("sharing:shareListFor.sAreReplacedWithThis", { server: nameOf(id), label }), { ok: tr("sharing:shareListFor.shareThe", { label }) }))) return;
       // the first tick starts the group, with this one in it
       const next = on ? [...members, id] : [me, id];
       // the list stays open when it didn't work, to try again
-      if (await set(next, me, `${nameOf(id)} now shares the ${label}`, `Sharing the ${label} with ${nameOf(id)}…`)) setPicking(false);
+      if (await set(next, me, tr("sharing:shareList.nowShares", { name: nameOf(id), label }), tr("sharing:shareList.sharingWith", { name: nameOf(id), label }))) setPicking(false);
       return;
     }
-    set(members.filter((m) => m !== id), me, `${nameOf(id)} keeps its own ${label} now`, `Stopping sharing with ${nameOf(id)}…`);
+    set(members.filter((m) => m !== id), me, tr("sharing:shareList.keepsOwn", { name: nameOf(id), label }), tr("sharing:shareList.stoppingWith", { name: nameOf(id), label }));
   };
 
   const working = busy(key);
   return (
     <div className="share-list">
       <label className="row">
-        <Switch on={on || picking} onChange={turn} label="Share across servers" disabled={working} />
-        <span>Share across servers<Info text={`Changes to the ${label} here are copied to the servers you tick, and theirs come here. Mods, plugins and other settings stay separate.`} /></span>
+        <Switch on={on || picking} onChange={turn} label={tr("sharing:shareListFor.shareAcrossServers")} disabled={working} />
+        <span>{tr("sharing:shareListFor.shareAcrossServers")}<Info text={tr("sharing:shareListFor.changesToTheHereAre", { label })} /></span>
         {working && (
           <span className="muted small-note" role="status">
             <span className="spinner" aria-hidden="true" />
@@ -94,7 +96,7 @@ function ShareListFor({ list, onShared }: { list: ListId; onShared?: () => void 
           </span>
         )}
       </label>
-      {picking && !on && <p className="muted small-note">Tick the servers to share with.</p>}
+      {picking && !on && <p className="muted small-note">{tr("sharing:shareListFor.tickTheServersToShare")}</p>}
       {(on || picking) && (
         <div className="share-with">
           {others.map((t) => (
@@ -104,7 +106,7 @@ function ShareListFor({ list, onShared }: { list: ListId; onShared?: () => void 
           ))}
         </div>
       )}
-      {!on && members.length >= 2 && <p className="muted small-note">Shared by {members.map(nameOf).join(", ")}.</p>}
+      {!on && members.length >= 2 && <p className="muted small-note">{tr("sharing:shareListFor.sharedBy", { servers: members.map(nameOf).join(", ") })}</p>}
     </div>
   );
 }

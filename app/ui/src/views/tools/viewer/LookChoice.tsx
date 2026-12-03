@@ -2,6 +2,8 @@
 
 import { Info, Segmented } from "../../../ui";
 import { useLookMode } from "./look";
+import { tr, type Vars } from "../../../i18n";
+const tx = (k: string, v?: Vars) => tr(k, v, "viewer");
 
 export function LookChoice() {
   const mode = useLookMode((s) => s.mode);
@@ -9,10 +11,10 @@ export function LookChoice() {
   return (
     <div className="setting">
       <span className="name">
-        Look
-        <Info text="Like the game: the light, colors, sky, water and see-through parts as Counter-Strike draws them, with your game's own brightness and gamma settings. Bright: the same, lifted, for looking into dark corners." />
+        {tx("look")}
+        <Info text={tx("likeGameLightColors")} />
       </span>
-      <Segmented values="game bright" labels="Like the game|Bright" current={mode} onPick={(v) => setMode(v === "bright" ? "bright" : "game")} label="Look" />
+      <Segmented values="game bright" labels={[tx("lookGame"), tx("lookBright")].join("|")} current={mode} onPick={(v) => setMode(v === "bright" ? "bright" : "game")} label={tx("look")} />
     </div>
   );
 }

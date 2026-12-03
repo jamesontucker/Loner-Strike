@@ -137,7 +137,7 @@ fn run2(s: &mut Session, cmd: Cmd2) -> Result<Value, String> {
         }
         Cmd2::Replace { spec } => {
             let n = bulk::cmd_replace(d, h, &spec)?;
-            json!({"replaced": n, "note": if n == 0 { "Nothing matched.".to_string() } else { format!("Replaced {n} place{}.", if n == 1 { "" } else { "s" }) }})
+            json!({"replaced": n, "note": if n == 0 { "Nothing matched.".to_string() } else { crate::i18n::Msg::plural("tools.editor.workspace.replacedPlaces", "Replaced {{count}} place.", "Replaced {{count}} places.").count(n).en() }})
         }
         Cmd2::Similar { brushes, entities, similar } => {
             let (b, e) = bulk::similar(d, &bids(&brushes), &eids(&entities), &similar);

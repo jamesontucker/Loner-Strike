@@ -14,14 +14,16 @@ import { useP5 } from "./p5store";
 import { useEditor } from "./store";
 import { blenderFly, NAV_KEYS, useNav } from "./navigation";
 import { navWantsKey } from "./NavCamera";
+import { tr } from "../../../i18n";
+import { shortcut } from "../../../i18n/keys";
 
 export const MAC = typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform);
 
 export type PresetId = "loner" | "hammer" | "trenchbroom";
 export const PRESETS: { id: PresetId; label: string; tip: string }[] = [
-  { id: "loner", label: "Loner-Strike", tip: "One letter per tool, Ctrl for edits" },
-  { id: "hammer", label: "Hammer-style", tip: "Shift+letter tools, Ctrl+T tie, Ctrl+M transform, F9 compile, four views" },
-  { id: "trenchbroom", label: "TrenchBroom-style", tip: "Letter tools, Ctrl+I isolate, Ctrl+Space maximize" },
+  { id: "loner", label: "Loner-Strike", get tip() { return tr("editor:shortcuts.oneLetterPerToolCtrl"); } },
+  { id: "hammer", get label() { return tr("editor:shortcuts.hammerStyle"); }, get tip() { return tr("editor:shortcuts.shiftLetterToolsCtrlT"); } },
+  { id: "trenchbroom", get label() { return tr("editor:shortcuts.trenchbroomStyle"); }, get tip() { return tr("editor:shortcuts.letterToolsCtrlIIsolate"); } },
 ];
 
 type Keys = Record<string, string[]>;
@@ -269,10 +271,8 @@ export function keyName(e: KeyboardEvent): string | null {
 
 /** How a key reads on this computer: ⌘ on a Mac. */
 export function showKey(k: string): string {
-  return norm(k)
-    .replace(/^Mod\+/, MAC ? "⌘" : "Ctrl+")
-    .replace(/Alt\+/, MAC ? "⌥" : "Alt+")
-    .replace(/Shift\+/, MAC ? "⇧" : "Shift+");
+  // (key names in the app's language: i18n/keys.ts)
+  return shortcut(norm(k));
 }
 
 const isField = (t: EventTarget | null) => t instanceof HTMLElement && (t.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(t.tagName));
@@ -301,7 +301,7 @@ let wasdTold = false;
 /** The keys of a command in the current key set, as shown (" (⌘H)"), or "". */
 export function keyHint(id: string): string {
   const k = keysOf(id).slice(0, 2).map(showKey);
-  return k.length ? ` (${k.join(" or ")})` : "";
+  return k.length ? ` (${k.length > 1 ? tr("common:keyNames.alternatives", { first: k[0], second: k[1] }) : k[0]})` : "";
 }
 
 /** P5: every button with `data-cmd="<command id>"` shows that command's keys (from the key set
@@ -358,7 +358,7 @@ export function useShortcuts() {
       // Unreal: W/E/R pick tools unless right mouse is held; say so once
       if (id && !flying && useNav.getState().preset === "unreal" && s.view === "3d" && /^[WASDQE]$/.test(name) && !wasdTold) {
         wasdTold = true;
-        s.notify("Hold right mouse to fly — W/E/R pick tools.");
+        s.notify(tr("editor:shortcuts.holdRightMouseToFly"));
       }
       if (id) {
         const c = commandById(id);

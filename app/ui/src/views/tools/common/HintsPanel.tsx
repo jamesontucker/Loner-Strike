@@ -6,9 +6,10 @@ import { useRef, useState } from "react";
 import { BusyButton, Info, Sheet, useConfirm, useToast } from "../../../ui";
 import { importWaypoints, isDirty, kindInfo, KINDS, useHints, type Hint, type Imported } from "./hints";
 import "./hints.css";
+import { tr, Trans, type Vars } from "../../../i18n";
+const tx = (k: string, v?: Vars) => tr(k, v, "toolsCommon");
 
-const LIKE_WAYPOINTS =
-  "Like waypoints, but only hints: the nav still decides where bots can walk, and these only tell them more (good spots, buttons, jumps, places to stay away from). One file for the map (next to its nav), used by the Nav fixer and the Map editor. No hints: bots play as they always have.";
+const LIKE_WAYPOINTS = () => tx("likeWaypoints");
 
 export function HintsPanel({ map, where }: { map: string; where: "navfix" | "editor" }) {
   const s = useHints();
@@ -20,7 +21,7 @@ export function HintsPanel({ map, where }: { map: string; where: "navfix" | "edi
   const dirty = isDirty(s);
   const picked = s.sel != null ? s.hints[s.sel] : null;
   const info = kindInfo(s.kind);
-  const counts = KINDS.map((k) => [k, s.hints.filter((h) => h.kind === k.kind).length] as const).filter(([, n]) => n > 0);
+  const counts = KINDS().map((k) => [k, s.hints.filter((h) => h.kind === k.kind).length] as const).filter(([, n]) => n > 0);
 
   const pick = async (f: File | undefined) => {
     if (!f) return;
@@ -42,21 +43,21 @@ export function HintsPanel({ map, where }: { map: string; where: "navfix" | "edi
   };
   const keep = async (replace: boolean) => {
     if (!got) return;
-    if (replace && s.hints.length && !(await confirm(`Replace the ${s.hints.length} hints here with the ${got.hints.length} imported ones?`, { ok: "Replace", danger: true }))) return;
+    if (replace && s.hints.length && !(await confirm(tx("replaceHintsImportedOnes", { count: s.hints.length, count2: got.hints.length }), { ok: tx("replace"), danger: true }))) return;
     s.take(got.hints, replace);
-    toast(`Added ${got.hints.length} hints from the waypoints. Check them on the map, then Save hints.`);
+    toast(tx("addedHintsWaypointsCheck", { count: got.hints.length }));
     setGot(null);
   };
 
   return (
     <section className="tools-panel hints-panel" data-where={where}>
       <h3>
-        Map hints <Info text={LIKE_WAYPOINTS} />
+        {tx("mapHints")} <Info text={LIKE_WAYPOINTS()} />
       </h3>
-      <p className="small-note">Like waypoints, on top of the nav: click the map to place the kind picked below. Click a hint to pick it.</p>
+      <p className="small-note">{tx("likeWaypointsTopNav")}</p>
       {s.error && <p className="small-note hints-error">{s.error}</p>}
-      <div className="hints-kinds" role="group" aria-label="Hint to place">
-        {KINDS.map((k) => (
+      <div className="hints-kinds" role="group" aria-label={tx("hintPlace")}>
+        {KINDS().map((k) => (
           <button key={k.kind} type="button" aria-pressed={s.kind === k.kind} title={k.help} onClick={() => s.set({ kind: k.kind, route: [], armed: null })}>
             <span className="hints-dot" style={{ background: k.color }} aria-hidden="true" />
             {k.label}
@@ -66,38 +67,37 @@ export function HintsPanel({ map, where }: { map: string; where: "navfix" | "edi
       <p className="small-note hints-help">{info.help}</p>
       {s.route.length > 0 && (
         <div className="hints-row">
-          <span className="small-note">Route: {s.route.length} point{s.route.length === 1 ? "" : "s"}</span>
-          <button type="button" className="btn small primary" disabled={s.route.length < 2} onClick={s.finishRoute} title="Enter">
-            Finish route
+          <span className="small-note"><Trans t={tx} k="routePoint" vars={{ count: s.route.length }} /></span>
+          <button type="button" className="btn small primary" disabled={s.route.length < 2} onClick={s.finishRoute} title={tx("enter")}>
+            {tx("finishRoute")}
           </button>
           <button type="button" className="btn small" onClick={() => s.set({ route: [] })}>
-            Cancel
+            {tx("cancel")}
           </button>
         </div>
       )}
       {picked && s.sel != null && <Picked i={s.sel} h={picked} />}
-      <div className="hints-row hints-counts" aria-label="Hints on this map">
+      <div className="hints-row hints-counts" aria-label={tx("hintsMap")}>
         {counts.length ? counts.map(([k, n]) => (
           <span key={k.kind} className="hints-count" title={k.help}>
             <span className="hints-dot" style={{ background: k.color }} aria-hidden="true" />
-            {n} {k.label.toLowerCase()}
-            {n === 1 ? "" : "s"}
+            {tx(`hintCount.${k.kind}`, { count: n })}
           </span>
-        )) : <span className="small-note">No hints on this map yet.</span>}
+        )) : <span className="small-note">{tx("noHintsMapYet")}</span>}
       </div>
       <div className="hints-row">
-        <BusyButton busy={importing} label="Import waypoints…" busyLabel="Reading…" className="btn small" title="YaPB .graph, PODBot / SyPB .pwf, E-Bot .ewp: their camp, sniper, button, jump and crouch marks become hints (never a nav)" onClick={() => fileBox.current?.click()} disabled={!!s.busy} />
-        <input ref={fileBox} type="file" hidden accept=".graph,.pwf,.ewp,.wpt" aria-label="Waypoint file" onChange={(e) => void pick(e.target.files?.[0]).then(() => (e.target.value = ""))} />
-        <button type="button" className="btn small" disabled={!s.past.length || !!s.busy} onClick={s.undo} title="Undo the last hint change">
-          Undo
+        <BusyButton busy={importing} label={tx("importWaypoints")} busyLabel={tx("reading")} className="btn small" title={tx("yapbGraphPodbotSypb")} onClick={() => fileBox.current?.click()} disabled={!!s.busy} />
+        <input ref={fileBox} type="file" hidden accept=".graph,.pwf,.ewp,.wpt" aria-label={tx("waypointFile")} onChange={(e) => void pick(e.target.files?.[0]).then(() => (e.target.value = ""))} />
+        <button type="button" className="btn small" disabled={!s.past.length || !!s.busy} onClick={s.undo} title={tx("undoLastHintChange")}>
+          {tx("undo")}
         </button>
         <button type="button" className="btn small" disabled={!s.future.length || !!s.busy} onClick={s.redo}>
-          Redo
+          {tx("redo")}
         </button>
         <span className="push" />
-        <BusyButton busy={s.busy === "Saving…"} label="Save hints" busyLabel="Saving…" className="btn small primary" disabled={!dirty || !!s.busy} onClick={() => void save()} title={s.file ?? undefined} />
+        <BusyButton busy={s.busy === tx("saving")} label={tx("saveHints")} busyLabel={tx("saving")} className="btn small primary" disabled={!dirty || !!s.busy} onClick={() => void save()} title={s.file ?? undefined} />
       </div>
-      {s.file && <p className="small-note muted hints-file">{dirty ? "Not saved yet · " : ""}{s.file}</p>}
+      {s.file && <p className="small-note muted hints-file">{dirty ? `${tx("notSavedYet")} · ` : ""}{s.file}</p>}
       {got && <ImportSheet got={got} have={s.hints.length} onKeep={(r) => void keep(r)} onClose={() => setGot(null)} />}
     </section>
   );
@@ -109,7 +109,7 @@ function Picked({ i, h }: { i: number; h: Hint }) {
   const num = (v: string) => (v.trim() === "" || !Number.isFinite(Number(v)) ? undefined : Number(v));
   const p = h.pts[0];
   return (
-    <div className="hints-picked" aria-label="Picked hint">
+    <div className="hints-picked" aria-label={tx("pickedHint")}>
       <div className="hints-row">
         <strong>
           <span className="hints-dot" style={{ background: info.color }} aria-hidden="true" />
@@ -117,55 +117,55 @@ function Picked({ i, h }: { i: number; h: Hint }) {
         </strong>
         <span className="mono small-note">
           {Math.round(p[0])} {Math.round(p[1])} {Math.round(p[2])}
-          {h.kind === "route" ? ` · ${h.pts.length} points` : ""}
+          {h.kind === "route" ? ` · ${tx("points", { count: h.pts.length })}` : ""}
         </span>
       </div>
       <div className="hints-fields">
         {info.sized && (
           <label>
-            Size
+            {tx("size")}
             <input type="number" min={8} max={4096} step={8} value={h.r ?? ""} placeholder={String(info.r)} onChange={(e) => s.update(i, { r: num(e.target.value) })} />
           </label>
         )}
         {info.faces && (
           <label>
-            Facing
+            {tx("facing")}
             <input type="number" min={0} max={359} step={15} value={h.yaw ?? ""} placeholder="any" onChange={(e) => s.update(i, { yaw: num(e.target.value) })} />
           </label>
         )}
         {h.kind !== "use" && h.kind !== "jump" && h.kind !== "duck" && h.kind !== "avoid" ? (
           <label>
-            Team
+            {tx("team")}
             <select value={h.team ?? ""} onChange={(e) => s.update(i, { team: (e.target.value || undefined) as Hint["team"] })}>
-              <option value="">Both</option>
-              <option value="t">T only</option>
-              <option value="ct">CT only</option>
+              <option value="">{tx("both")}</option>
+              <option value="t">{tx("t")}</option>
+              <option value="ct">{tx("ct")}</option>
             </select>
           </label>
         ) : null}
         {h.kind === "use" && (
-          <label title="Leave empty for the button nearest the mark, or name it (its model like *12, or its name)">
-            Button
+          <label title={tx("leaveEmptyButtonNearest")}>
+            {tx("button")}
             <input value={h.ent ?? ""} placeholder="nearest" maxLength={64} spellCheck={false} onChange={(e) => s.update(i, { ent: e.target.value.replace(/[^A-Za-z0-9*_.-]/g, "") || undefined })} />
           </label>
         )}
         <label className="hints-note-field">
-          Note
-          <input value={h.note ?? ""} maxLength={120} placeholder="for people (bots skip it)" onChange={(e) => s.update(i, { note: e.target.value || undefined })} />
+          {tx("note")}
+          <input value={h.note ?? ""} maxLength={120} placeholder={tx("peopleBotsSkip")} onChange={(e) => s.update(i, { note: e.target.value || undefined })} />
         </label>
       </div>
       <div className="hints-row">
-        <button type="button" className="btn small" aria-pressed={s.armed === "move"} onClick={() => s.set({ armed: s.armed === "move" ? null : "move" })} title="Then click where it goes">
-          {s.armed === "move" ? "Click where it goes…" : "Move"}
+        <button type="button" className="btn small" aria-pressed={s.armed === "move"} onClick={() => s.set({ armed: s.armed === "move" ? null : "move" })} title={tx("thenClickWhereGoes")}>
+          {s.armed === "move" ? tx("clickGoes") : tx("move")}
         </button>
         {info.faces && (
-          <button type="button" className="btn small" aria-pressed={s.armed === "face"} onClick={() => s.set({ armed: s.armed === "face" ? null : "face" })} title="Then click what it looks at">
-            {s.armed === "face" ? "Click what it faces…" : "Face a spot"}
+          <button type="button" className="btn small" aria-pressed={s.armed === "face"} onClick={() => s.set({ armed: s.armed === "face" ? null : "face" })} title={tx("clickLooks")}>
+            {s.armed === "face" ? tx("clickFaces") : tx("faceSpot")}
           </button>
         )}
         <span className="push" />
-        <button type="button" className="btn small danger" onClick={() => s.remove(i)} title="Delete (Del)">
-          Delete
+        <button type="button" className="btn small danger" onClick={() => s.remove(i)} title={tx("deleteDel")}>
+          {tx("delete")}
         </button>
       </div>
     </div>
@@ -174,12 +174,11 @@ function Picked({ i, h }: { i: number; h: Hint }) {
 
 function ImportSheet({ got, have, onKeep, onClose }: { got: Imported; have: number; onKeep: (replace: boolean) => void; onClose: () => void }) {
   return (
-    <Sheet label="Import waypoints" onClose={onClose}>
+    <Sheet label={tx("importWaypointsAlt")} onClose={onClose}>
       <div className="hints-import">
-        <h3>Waypoints to hints</h3>
+        <h3>{tx("waypointsHints")}</h3>
         <p className="small-note">
-          {got.format} (version {got.version}){got.map ? ` for ${got.map}` : ""}
-          {got.author ? `, by ${got.author}` : ""}: {got.nodes} waypoints.
+          <Trans t={tx} k="versionWaypoints" vars={{ format: got.format, version: got.version, map: got.map ? tx("for", { map: got.map }) : "", author: got.author ? tx("byAlt", { author: got.author }) : "", count: got.nodes }} />
         </p>
         {got.hints.length ? (
           <ul className="hints-import-list">
@@ -188,36 +187,35 @@ function ImportSheet({ got, have, onKeep, onClose }: { got: Imported; have: numb
               return (
                 <li key={k}>
                   <span className="hints-dot" style={{ background: info.color }} aria-hidden="true" />
-                  <strong>{n}</strong> {info.label.toLowerCase()}
-                  {n === 1 ? "" : "s"}
+                  {tx(`hintCount.${k}`, { count: n })}
                 </li>
               );
             })}
           </ul>
         ) : (
-          <p>Nothing in it turns into a hint (no camp, sniper, button, jump or crouch marks).</p>
+          <p>{tx("nothingTurnsHintNo")}</p>
         )}
         <details>
-          <summary>Left out</summary>
+          <summary>{tx("leftOut")}</summary>
           <ul className="small-note">
             {got.skipped.map((t) => (
               <li key={t}>{t}</li>
             ))}
           </ul>
         </details>
-        <p className="small-note">They're added to the map's hints here, not saved yet: look them over on the map, then Save hints.</p>
+        <p className="small-note">{tx("theyreAddedMapsHints")}</p>
         <div className="hints-row">
           <button type="button" className="btn" onClick={onClose}>
-            Cancel
+            {tx("cancel")}
           </button>
           <span className="push" />
           {have > 0 && (
             <button type="button" className="btn" disabled={!got.hints.length} onClick={() => onKeep(true)}>
-              Replace {have} hints
+              <Trans t={tx} k="replaceHints" vars={{ count: have }} />
             </button>
           )}
           <button type="button" className="btn primary" disabled={!got.hints.length} onClick={() => onKeep(false)} autoFocus>
-            Add {got.hints.length} hints
+            <Trans t={tx} k="addHints" vars={{ count: got.hints.length }} />
           </button>
         </div>
       </div>

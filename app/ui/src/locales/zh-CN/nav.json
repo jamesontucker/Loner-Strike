@@ -1,0 +1,179 @@
+{
+  "sections": "栏目",
+  "section": {
+    "play": "开始游戏",
+    "bots": "机器人",
+    "match": "规则",
+    "fun": "娱乐",
+    "addons": "扩展",
+    "extras": "轮换和额外",
+    "players": "玩家",
+    "community": "管理",
+    "stats": "统计",
+    "admins": "管理员",
+    "welcome": "欢迎页",
+    "friends": "和朋友玩",
+    "browser": "查找服务器",
+    "maps": "地图",
+    "mods": "模组",
+    "skins": "皮肤和模型",
+    "sounds": "声音",
+    "more": "获取更多",
+    "servers": "服务器",
+    "tools": "工具",
+    "settings": "设置"
+  },
+  "group": {
+    "game": "游戏",
+    "people": "玩家",
+    "online": "联机",
+    "library": "我的库",
+    "hosting": "开服",
+    "tools": "工具",
+    "app": "应用"
+  },
+  "beta": "Beta",
+  "funTitle": "娱乐和特效",
+  "needsHostedGame": "需要你开的游戏",
+  "needsGame": "需要运行游戏",
+  "yourGame": "你的游戏",
+  "gameSwitch": {
+    "back": "回到你的游戏",
+    "backThenSwitch": "回到你的游戏，然后切换到 {{game}}"
+  },
+  "mine": {
+    "head": "我的游戏",
+    "title": "这些页面是你自己的游戏，不是 {{server}}",
+    "titleGame": "这些页面是你自己的游戏（{{game}}），不是 {{server}}",
+    "theServer": "服务器"
+  },
+  "switchGame": {
+    "unsaved": "不保存更改就切换游戏吗？",
+    "ok": "切换",
+    "whileOpen": "切换到 {{game}}？已打开的游戏会继续运行，但应用会显示 {{game}}，直到你切换回来。",
+    "busy": "正在切换到 {{game}}…"
+  },
+  "leave": {
+    "unsaved": "不保存更改就离开吗？",
+    "ok": "离开"
+  },
+  "update": {
+    "checkFailed": "无法检查更新。",
+    "outInstall": "Loner-Strike {{version}} 已发布，去设置里安装吧。",
+    "latest": "你已经是最新版本。",
+    "checking": "正在检查更新…",
+    "didntInstall": "更新没有安装成功。",
+    "installedRestarting": "已安装，正在重启…",
+    "installingVersion": "正在安装 Loner-Strike {{version}}…",
+    "out": "Loner-Strike {{version}} 已发布",
+    "details": "详情",
+    "install": "安装",
+    "restarting": "重启中…",
+    "installing": "安装中…",
+    "hide": "隐藏，直到下次更新"
+  },
+  "attention": {
+    "servers": "{{n}} 个需要查看：有待装更新、无响应、已崩溃停止、安装未完成或等待重启的服务器",
+    "mods": "{{n}} 个待更新：Loner-Strike 中有更新等待安装的部分",
+    "community": "{{n}} 条待读：还没人看过的玩家举报",
+    "settings": "Loner-Strike 有 {{n}} 个更新"
+  },
+  "splash": {
+    "signedOut": "未登录",
+    "notAnswering": "Loner-Strike 没有响应",
+    "serverDidntStart": "应用自带的服务没有启动，请重启 Loner-Strike。",
+    "cantReachComputer": "连不上你的电脑。请确认电脑已开机，并且和这部手机在同一个 Wi-Fi 下。",
+    "loading": "加载中…",
+    "cantReach": "无法连接到 Loner-Strike"
+  },
+  "phoneSetup": {
+    "title": "请在电脑上完成安装",
+    "text": "Loner-Strike 还没有安装好。在装有游戏的电脑上打开它并完成安装，这个页面就会显示内容。",
+    "checkAgain": "再检查一次",
+    "useAnyway": "仍然使用"
+  },
+  "foot": {
+    "website": "网站",
+    "docs": "文档",
+    "madeBy": "由 <link>nanoshrine</link> 制作"
+  },
+  "more": {
+    "tab": "更多",
+    "toLookAt": "{{n}} 个需要查看",
+    "sheet": "更多栏目",
+    "mine": "这些会打开你自己的游戏，而不是 {{server}}。"
+  },
+  "serverState": {
+    "unreachable": "无法连接",
+    "running": "运行中",
+    "settingUp": "安装中",
+    "failed": "未完成",
+    "crashed": "已崩溃",
+    "stopped": "已停止"
+  },
+  "servers": {
+    "all": "所有服务器",
+    "allCount": "所有服务器（{{n}}）",
+    "shared": "共享",
+    "sharedWithYou": "共享给你",
+    "admin": "管理员",
+    "moderator": "协管",
+    "new": "新建服务器"
+  },
+  "tools": {
+    "overview": "概览",
+    "updatesReady_other": "{{count}} 个更新可用",
+    "communityUpdatesReady_other": "{{count}} 个社区更新可用"
+  },
+  "working": {
+    "more": "（还有 {{n}} 个）"
+  },
+  "strip": {
+    "cantReach": "无法连接",
+    "notHosting": "未开服",
+    "notRunning": "未运行",
+    "players_other": "{{n}}/{{max}} 名玩家",
+    "bots_other": "（{{count}} 个机器人）",
+    "left": "剩余 {{time}}",
+    "next": "下一张 {{map}}",
+    "paused": "已暂停",
+    "recording": "录制中",
+    "scoreRounds": "回合胜场：T {{t}}，CT {{ct}}",
+    "scoreKills": "击杀：T {{t}}，CT {{ct}}",
+    "scoreKillsByTeam": "各队击杀：T {{t}}，CT {{ct}}",
+    "rounds": "回合",
+    "kills": "击杀",
+    "updating": "更新中…",
+    "healthTab": "它的“运行状况”标签页",
+    "updateWaiting": "有待装更新",
+    "reconnecting": "重新连接中…",
+    "live": "实时"
+  },
+  "uptime": {
+    "justStarted": "刚启动",
+    "min": "已运行 {{m}} 分",
+    "hours": "已运行 {{h}} 时 {{m}} 分",
+    "days": "已运行 {{d}} 天 {{h}} 时"
+  },
+  "where": {
+    "server": "服务器：<b>{{name}}</b>",
+    "sharedAdmin": "以管理员身份共享给你",
+    "sharedModerator": "以协管身份共享给你",
+    "back": "回到我的游戏",
+    "yourGame": "你的游戏"
+  },
+  "waiting": {
+    "gameOpenComputer": "这个功能用于你开的游戏。{{game}} 已打开，但没有开局：从游戏的“新游戏”菜单开一局，或者在“开始游戏”里选一个，Loner-Strike 会重启游戏。",
+    "gameOpenPhone": "这个功能用于你开的游戏。{{game}} 已打开，但没有开局：从游戏的“新游戏”菜单开一局，或者在电脑上关掉游戏，再从“开始游戏”里开一局。",
+    "start": "这个功能用于你开的游戏。从“开始游戏”开一局，这个页面就会显示内容。",
+    "goToPlay": "前往“开始游戏”",
+    "startGame": "开一局游戏",
+    "notSetUp": "这个游戏还没有安装 Loner-Strike，所以没有可控制的内容。",
+    "setUp": "安装"
+  },
+  "homeHint": {
+    "ios": "把 Loner-Strike 放到主屏幕：点<b>分享</b>，再点<b>添加到主屏幕</b>，就能像应用一样打开。",
+    "android": "把 Loner-Strike 放到主屏幕：点 <b>⋮</b>，再点<b>添加到主屏幕</b>。",
+    "gotIt": "知道了"
+  }
+}

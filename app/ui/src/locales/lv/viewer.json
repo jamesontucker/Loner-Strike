@@ -1,0 +1,20 @@
+{
+  "anglesWatched": "Vērotie leņķi",
+  "sees": "Redz",
+  "corners": "Stūri",
+  "areas_zero": "Zonas: {{count}}",
+  "areas_one": "Zonas: {{count}}",
+  "areas_other": "Zonas: {{count}}",
+  "hp": "{{name}} · {{hp}} HP",
+  "likeGameLightColors": "Kā spēlē: gaisma, krāsas, debesis, ūdens un caurspīdīgās daļas tā, kā tās zīmē Counter-Strike, ar tavas spēles spilgtuma un gammas iestatījumiem. Gaišs: tas pats, tikai gaišāk, lai ieskatītos tumšos stūros.",
+  "look": "Izskats",
+  "openAround": "Brīva telpa apkārt",
+  "reading": "Nolasa {{map}}…",
+  "preparedNewerLonerStrike": "To sagatavoja jaunāka Loner-Strike versija. Atjaunini lietotni, lai to apskatītu.",
+  "unitsAverage": "Vidēji {{round}} (vienībās)",
+  "damagedMap": "Neizdevās nolasīt šīs kartes 3D datus. Kartes fails var būt bojāts.",
+  "navArea": "Zona {{id}}",
+  "navAreaPlace": "Zona {{id}} · {{place}}",
+  "lookGame": "Kā spēlē",
+  "lookBright": "Gaišs"
+}

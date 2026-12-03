@@ -13,6 +13,7 @@ import { useTools } from "../../../stores/tools";
 import { threeToGs, type Vec3 } from "../viewer/coords";
 import { viewElement } from "./Marquee";
 import { snap, useEditor } from "./store";
+import { tr } from "../../../i18n";
 
 const add = (a: Vec3, b: Vec3): Vec3 => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
 const sub = (a: Vec3, b: Vec3): Vec3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
@@ -104,7 +105,7 @@ export function startExtrude(ev: PointerEvent, st: RootState, hit: FaceHit, cont
     if (t == null) t = -(m.clientY - start.y);
     // the new brush's far side on the grid (axis-aligned faces), else whole grid steps out
     const d = Math.max(0, axisAligned && !useEditor.getState().alt ? snap(planeD + t) - planeD : snap(t));
-    useTools.getState().setHover(d > 0 ? `Extrude ${Math.round(d * 100) / 100} units` : "Drag outwards to pull out a new brush");
+    useTools.getState().setHover(d > 0 ? tr("editor:extrude.extrudeUnits", { units: Math.round(d * 100) / 100 }) : tr("editor:extrude.dragOutwardsToPullOut"));
     step.to(d);
   };
   const up = async () => {
@@ -150,7 +151,7 @@ export function startSplit(ev: PointerEvent, st: RootState, brush: number, at: V
     const target = add(at, sub(q, startAt)).map((x) => snap(x)) as Vec3;
     if (axis != null) target[axis] = at[axis];
     last = sub(target, at);
-    useTools.getState().setHover(`New corner at ${target.map((x) => Math.round(x * 100) / 100).join(" ")}`);
+    useTools.getState().setHover(tr("editor:extrude.newCorner", { map: target.map((x) => Math.round(x * 100) / 100).join(" ") }));
     step.to(last);
   };
   const up = async () => {
@@ -176,7 +177,7 @@ export async function mergePickedCorners() {
   const by = new Map<number, Vec3[]>();
   for (const v of s.verts) by.set(v.brush, [...(by.get(v.brush) ?? []), v.p]);
   const groups = [...by.entries()].filter(([, ps]) => ps.length >= 2);
-  if (!groups.length) return s.notify("Pick two or more corners of one brush to merge.", true);
+  if (!groups.length) return s.notify(tr("editor:extrude.pickTwoOrMoreCorners"), true);
   const next: { brush: number; p: Vec3 }[] = [];
   for (const [brush, picks] of groups) {
     const r = await s.cmd({ op: "merge_vertices", brush, picks });

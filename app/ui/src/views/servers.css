@@ -9,3 +9,8 @@
   .server-tabs .tab-group-name { flex: none; min-width: 50px; }
   .server-tabs .chips { gap: 6px; }
 }
+
+/* The line under a server's name ("Linux server · Counter-Strike 1.6 · address · Running"): each
+   part stays whole (nowrap, its " ·" after it), and may start a new line after its separator, so
+   a narrow window (a phone) wraps it instead of pushing the page wider. */
+.server-top p.muted > span::after { content: "\200b"; white-space: normal; }

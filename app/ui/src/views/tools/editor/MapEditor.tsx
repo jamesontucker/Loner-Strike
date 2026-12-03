@@ -3,7 +3,7 @@
 // (Alt ignores it), live checks, undo for every gesture, save/open and .map import/export.
 // The document lives in the app (tools/editor.rs); this page draws it and sends commands.
 
-import { AXES, COORDS_NOTE } from "./AxisTriad";
+import { AXES, coordsNote } from "./AxisTriad";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { sheetOpen, useConfirm, useToast } from "../../../ui";
 import { useTools } from "../../../stores/tools";
@@ -34,9 +34,11 @@ import { EMPTY_SEL, facesOf, useEditor, type ViewId } from "./store";
 /** How often unsaved changes are written to the autosave file. */
 const AUTOSAVE_MS = 3 * 60 * 1000;
 import "./editor.css";
+import { fmtDate, tr } from "../../../i18n";
 import { useSelectionSync } from "./selectionSync"; // MCP: agents see the selection
 import { FrameTimeReadout } from "./FrameTime"; // MCP: frame-time readout
 import { useHintKeys } from "./HintsDock"; // the Hint tool: its panel and keys
+import { ClipText } from "../common/ClipText";
 
 type Tab = "inspect" | "outline" | "textures" | "library" | "checks" | "compile" | "project" | "history" | "content"; // P5: project, history, content
 
@@ -80,7 +82,7 @@ export default function MapEditor(_: ToolProps) {
   /** Starting over (new, open, import) asks first when there are unsaved changes. */
   const replace = async (what: "new" | "open" | "import" | "recover" | number) => {
     const d = useEditor.getState().doc;
-    if (d?.dirty && !(await ask(`“${d.name}” has unsaved changes. Leave them and ${what === "new" ? "start a new map" : "open another"}?`, { ok: "Leave them", danger: true }))) return;
+    if (d?.dirty && !(await ask(tr(what === "new" ? "editor:unsaved.newMap" : "editor:unsaved.openAnother", { name: d.name }), { ok: tr("editor:mapEditor.leave"), danger: true }))) return;
     await useEditor.getState().file(what);
   };
 
@@ -89,7 +91,7 @@ export default function MapEditor(_: ToolProps) {
       <div className="tools-page">
         <p className="muted">
           <span className="spinner" aria-hidden="true" />
-          Opening the editor…
+          {tr("editor:mapEditor.openingTheEditor")}
         </p>
       </div>
     );
@@ -107,28 +109,28 @@ function Start({ onPick, busy, error, open }: { onPick: (w: Pick) => void; busy:
     void api.getRecentShown().then((r) => !r.error && setRecent(r.files ?? []));
     void api.getRecovery().then((r) => !r.error && setRec(r));
   }, []);
-  const when = rec?.time ? new Date(rec.time * 1000).toLocaleString() : "";
+  const when = rec?.time ? fmtDate(rec.time * 1000, { dateStyle: "short", timeStyle: "short" }) : "";
   return (
     <div className="tools-page">
       <section className="panel editor-start">
         <h3>
-          Map editor <span className="tag tools-beta">Beta</span>
+          {tr("editor:mapEditor.mapEditor")} <span className="tag tools-beta">{tr("editor:mapEditor.beta")}</span>
         </h3>
         <p className="muted measure">
-          Build Counter-Strike maps with brushes, like Hammer, in one 3D view. Draw boxes, push and pull their faces, place spawns and lights, paint textures. Your map is checked as you go. Save it as a project, or export a .map for any GoldSrc compiler.
+          {tr("editor:mapEditor.buildCounterStrikeMaps")}
         </p>
         {error && <p className="banner">{error}</p>}
         {rec?.found && (
           <div className="banner editor-recover" role="status">
             <span>
-              Unsaved work from “{rec.name || "Untitled"}” was kept{when ? ` (${when})` : ""}: {rec.brushes ?? 0} brushes, {rec.entities ?? 0} entities. The editor may have closed before it was saved.
+              {tr(when ? "editor:mapEditor.recoveredWhen" : "editor:mapEditor.recovered", { name: rec.name || tr("editor:mapEditor.untitled"), when, brushes: tr("editor:count.brushes", { count: rec.brushes ?? 0 }), entities: tr("editor:count.entities", { count: rec.entities ?? 0 }) })}
             </span>
             <span className="editor-recover-actions">
               <button type="button" className="btn small primary" disabled={!!busy} onClick={() => onPick("recover")}>
-                Recover it
+                {tr("editor:mapEditor.recover")}
               </button>
               <button type="button" className="btn small" disabled={!!busy} onClick={() => void api.discardRecovery().then(() => setRec(null))}>
-                Throw it away
+                {tr("editor:mapEditor.throwItAway")}
               </button>
             </span>
           </div>
@@ -137,46 +139,46 @@ function Start({ onPick, busy, error, open }: { onPick: (w: Pick) => void; busy:
         {open && (
           <div className="banner editor-recover" role="status">
             <span>
-              “{open.name}” is still open{open.dirty ? " (with unsaved changes)" : ""}.
+              {tr(open.dirty ? "editor:mapEditor.stillOpenDirty" : "editor:mapEditor.stillOpen", { name: open.name })}
             </span>
             <span className="editor-recover-actions">
               <button type="button" className="btn small primary" disabled={!!busy} onClick={open.go}>
-                Back to {open.name}
+                {tr("editor:mapEditor.backTo", { name: open.name })}
               </button>
             </span>
           </div>
         )}
         <div className="editor-start-actions">
           <button type="button" className="btn primary" disabled={!!busy} onClick={() => onPick("new")}>
-            New map
+            {tr("editor:mapEditor.newMap")}
           </button>
           <button type="button" className="btn" disabled={!!busy} onClick={() => onPick("open")}>
-            Open a project
+            {tr("editor:mapEditor.openAProject")}
           </button>
-          <button type="button" className="btn" disabled={!!busy} title="A .map from TrenchBroom, Hammer, J.A.C.K. or any GoldSrc editor (TrenchBroom's groups and layers come in as groups)" onClick={() => onPick("import")}>
-            Import a .map
+          <button type="button" className="btn" disabled={!!busy} title={tr("editor:mapEditor.aMapFromTrenchbroomHammer")} onClick={() => onPick("import")}>
+            {tr("editor:mapEditor.importAMap")}
           </button>
           {/* P5: Hammer .rmf / J.A.C.K. .jmf */}
-          <button type="button" className="btn" disabled={!!busy} title="Brushes, entities, groups and visgroups come over" onClick={() => void importOther()}>
-            Import from Hammer / J.A.C.K.
+          <button type="button" className="btn" disabled={!!busy} title={tr("editor:mapEditor.brushesEntitiesGroupsAndVisgroups")} onClick={() => void importOther()}>
+            {tr("editor:mapEditor.importFromHammerJ")}
           </button>
           <BusyLabel busy={!!busy} label={busy ?? ""} />
         </div>
-        <p className="small-note muted">A new map starts as an open-sky room with two spawns for each team.</p>
+        <p className="small-note muted">{tr("editor:mapEditor.aNewMapStarts")}</p>
         {recent.length > 0 && (
           <div className="editor-recent-files">
             <h4>
-              Recent
+              {tr("editor:mapEditor.recent")}
               {recent.some((f) => !f.found) && (
-                <button type="button" className="linklike small-note editor-recent-clear" title="Take the files that aren't there any more off this list" onClick={() => setRecent(api.removeMissingRecent(recent))}>
-                  Remove missing
+                <button type="button" className="linklike small-note editor-recent-clear" title={tr("editor:mapEditor.takeTheFilesThatArent")} onClick={() => setRecent(api.removeMissingRecent(recent))}>
+                  {tr("editor:mapEditor.removeMissing")}
                 </button>
               )}
             </h4>
             <ul>
               {recent.map((f) => (
                 <li key={f.index}>
-                  <button type="button" className="linklike" disabled={!!busy || !f.found} title={f.found ? `Open ${f.name}` : "Not there any more"} onClick={() => onPick(f.index)}>
+                  <button type="button" className="linklike" disabled={!!busy || !f.found} title={f.found ? tr("editor:mapEditor.openName", { name: f.name }) : tr("editor:mapEditor.notThereAnyMore")} onClick={() => onPick(f.index)}>
                     {f.name}
                   </button>{" "}
                   <span className="muted small-note">
@@ -236,15 +238,15 @@ function Editor({ replace }: { replace: (w: Pick) => Promise<void> }) {
           <ToolOptions />
           <div className="tools-canvas">
             {!has3d ? (
-              <div className="tools-overlay">Your system can't show 3D, so the editor can't open here.</div>
+              <div className="tools-overlay">{tr("editor:mapEditor.yourSystemCantShow3d")}</div>
             ) : (
               <SceneBoundary
                 key={lost}
                 fallback={
                   <div className="tools-overlay">
-                    The 3D view stopped.
+                    {tr("editor:mapEditor.the3dViewStopped")}
                     <button type="button" className="btn" onClick={() => setLost((n) => n + 1)}>
-                      Try again
+                      {tr("editor:mapEditor.tryAgain")}
                     </button>
                   </div>
                 }
@@ -285,18 +287,18 @@ function Status() {
   const navPreset = useNavPreset((n) => n.preset); // P5: the hint follows the navigation preset
   const camHint =
     view !== "3d"
-      ? "Drag on empty space to box-pick. Right-drag to pan, scroll to zoom."
+      ? tr("editor:mapEditor.dragOnEmptySpace")
       : navPreset === "unreal"
-        ? "Hold right mouse to look, WASD/QE to fly, scroll for speed. Alt+drag orbits, middle-drag pans. F: frame."
+        ? tr("editor:mapEditor.flyHint")
         : navPreset === "hammer"
-          ? "Hold left + WASD to fly, Z: mouse-look. Right-drag moves, middle-drag pans."
+          ? tr("editor:mapEditor.holdLeftWasdToFly")
           : camera === "fly"
-            ? "Fly: WASD to move, Esc lets go of the mouse. F: orbit."
-            : "Drag to turn, right-drag to pan, scroll to zoom. F: fly.";
+            ? tr("editor:mapEditor.flyWasdToMoveEsc")
+            : tr("editor:mapEditor.dragToTurnRightDrag");
   return (
     <div className="tools-status">
-      <span className="mono">
-        <span className="ed-coords" title={COORDS_NOTE}>
+      <ClipText className="mono">
+        <span className="ed-coords" title={coordsNote()}>
           {cursor
             ? AXES.map((a, i) => (
                 <span key={a.id}>
@@ -304,20 +306,20 @@ function Status() {
                 </span>
               ))
             : "–"}
-          <span className="muted ed-coords-note">Z up</span>
+          <span className="muted ed-coords-note">{tr("editor:mapEditor.zUp")}</span>
         </span>
         <SelectionSize /> {/* P5 */}
-      </span>
+      </ClipText>
       {/* one line here (editor.css), so the full text shows on hover when the bar is narrow */}
       <span className="tools-hint" title={`${hover?.label ? hover.label : `${t?.label}: ${t?.tip}`} ${camHint}`}>
         {hover?.label ? hover.label : `${t?.label}: ${t?.tip}`} {camHint}
       </span>
       <span>
         {slow ? (
-          <span role="status" aria-live="polite"><BusyLabel busy label="Working…" /></span>
+          <span role="status" aria-live="polite"><BusyLabel busy label={tr("editor:mapEditor.working")} /></span>
         ) : (
           // P5: the map's own entities (stats.entities also counts worldspawn, for the game's limit)
-          stats && `${stats.brushes} brushes · ${stats.point_entities + stats.brush_entities} entities${autosaved ? ` · autosaved ${autosaved}` : ""}`
+          stats && tr(autosaved ? "editor:mapEditor.statsAutosaved" : "editor:mapEditor.stats", { brushes: tr("editor:count.brushes", { count: stats.brushes }), entities: tr("editor:count.entities", { count: stats.point_entities + stats.brush_entities }), time: autosaved })
         )}
       </span>
     </div>
@@ -331,7 +333,7 @@ function useAutosave() {
       const s = useEditor.getState();
       if (!s.doc?.dirty || s.fileBusy) return;
       const r = await api.autosave();
-      if (r.saved) useEditor.setState({ autosavedAt: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) });
+      if (r.saved) useEditor.setState({ autosavedAt: fmtDate(new Date(), { hour: "2-digit", minute: "2-digit" }) });
     }, AUTOSAVE_MS);
     return () => clearInterval(id);
   }, []);
@@ -353,7 +355,7 @@ export async function copySelection(cut = false) {
   if (cut) {
     const d = await s.cmd({ op: "delete", brushes: s.sel.brushes, entities: s.sel.entities });
     if (!d.error) s.select(EMPTY_SEL);
-  } else s.notify(`Copied ${r.brushes} brush${r.brushes === 1 ? "" : "es"}${r.entities ? ` and ${r.entities} entit${r.entities === 1 ? "y" : "ies"}` : ""}. Paste into this map or another.`);
+  } else s.notify(tr("editor:mapEditor.copied", { what: r.entities ? tr("editor:mapEditor.brushesAndEntities", { brushes: tr("editor:count.brushes", { count: r.brushes }), entities: tr("editor:count.entities", { count: r.entities }) }) : tr("editor:count.brushes", { count: r.brushes }) }));
 }
 
 export async function paste() {
@@ -365,7 +367,7 @@ export async function paste() {
     /* fall back to the editor's own copy */
   }
   if (!text || !text.includes("{")) text = s.clip;
-  if (!text) return s.notify("Copy some brushes or entities first.", true);
+  if (!text) return s.notify(tr("editor:mapEditor.copySomeBrushesOrEntities"), true);
   // pasted back into the map it came from: one grid step over, so it isn't hidden in the original
   const off = text === s.clip && s.sel.brushes.length + s.sel.entities.length > 0 ? [s.grid, s.grid, 0] : [0, 0, 0];
   const r = await s.cmd({ op: "paste", text, offset: off });

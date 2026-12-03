@@ -14,6 +14,8 @@
 .tools-card-title .tools-beta { margin: 0; }
 /* (1.0.1: three lines; the blurbs in registry.tsx are written to fit them at 1440) */
 .tools-card-blurb { color: var(--bone-dim); font-size: 14px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+/* (i18n: other languages' blurbs run longer than the English they were written to fit) */
+html:not([lang="en"]) .tools-card-blurb { -webkit-line-clamp: 5; }
 /* the viewer fills the page's height: the page stops scrolling and the view takes the rest */
 .content:has(> .tools-page) { display: flex; flex-direction: column; padding-bottom: 16px; }
 .tools-page { flex: 1 1 auto; min-height: 460px; display: flex; flex-direction: column; gap: 10px; }
@@ -59,6 +61,11 @@
 .tools-sub { display: grid; gap: 6px; padding: 2px 0 6px 10px; border-left: 2px solid var(--bevel-lo); }
 .tools-field { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; }
 .tools-field select { max-width: 170px; }
+/* (i18n) a name and a segmented pick: in other languages the pick drops under the name when both
+   don't fit on one line (English keeps its one-line grid: its labels were sized for it) */
+html:not([lang="en"]) .tools-field:has(> .seg) { display: flex; flex-wrap: wrap; justify-content: space-between; }
+html:not([lang="en"]) .tools-field:has(> .seg) > :first-child { flex: 1 1 auto; min-width: 0; }
+html:not([lang="en"]) .tools-field:has(> .seg) > .seg { flex: none; max-width: 100%; margin-inline-start: auto; }
 .tools-warn { color: var(--warn); }
 .tools-oneway { color: #f08a3c; }
 .tools-place { font: 600 12px/1 var(--text); color: #fff; background: rgba(20, 24, 16, .72); padding: 2px 6px; border-radius: 2px; white-space: nowrap; }

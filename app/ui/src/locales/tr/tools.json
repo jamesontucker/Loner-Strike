@@ -1,0 +1,166 @@
+{
+  "mapGameDoesnt": "oyununda olmayan bir harita",
+  "recordingCsvFilePer": "Kayıt, simülatör çalışırken gm_simrec plugininin her maç için yazdığı bir .csv dosyasıdır. Birini \"Kayıt aç…\" düğmesiyle aç.",
+  "recordingCsvFilePerFolder": "Kayıt, simülatör çalışırken gm_simrec plugininin her maç için yazdığı bir .csv dosyasıdır. Birini \"Kayıt aç…\" düğmesiyle aç ya da kayıtları <folder>{{folder}}</folder> klasörüne koy, burada görünürler.",
+  "backRecordings": "Kayıtlara dön",
+  "beta": "Beta",
+  "camera": "Kamera",
+  "clickWatch": "{{file}}: izlemek için tıkla",
+  "couldntListRecordings": "Kayıtlar listelenemedi.",
+  "couldntOpen": "Açılamadı: {{map}}",
+  "couldntOpenFile": "Bu dosya açılamadı.",
+  "couldntOpenRecording": "Bu kayıt açılamadı",
+  "facing": "{{xyz}} · yön {{degrees}}°",
+  "getMap": "Haritayı al",
+  "groups": {
+    "create": {
+      "label": "Oluştur",
+      "blurb": "Kendi haritalarını, oyun modlarını, yaratıklarını ve pluginlerini yap."
+    },
+    "mapTools": {
+      "label": "Harita araçları",
+      "blurb": "Her haritayı botlara ve oyunculara hazırla: eksikleri düzelt, botlara öğret, bölgelere isim ver, radarını yap."
+    },
+    "personalize": {
+      "label": "Kişiselleştir",
+      "blurb": "Oyunu kendine göre yap: nişangâhın ve tuşların, botların kim olduğu, sprayin."
+    },
+    "watch": {
+      "label": "İzle ve incele",
+      "blurb": "Haritalarda gez, bot maçlarını ve demoları izle, texture ve modellere göz at."
+    },
+    "share": {
+      "label": "Paylaş",
+      "blurb": "Başkalarının Loner-Strike ile yaptıklarını bul, kendi yaptıklarını paylaş."
+    }
+  },
+  "lonerStrikeCantFind": "Loner-Strike oyununda henüz hiç harita bulamıyor. \"Daha fazlası\" ya da \"Haritalar\" sayfasından birkaç harita ekle, sonra içlerine bakmak için geri gel.",
+  "makeOwnMapsModes": "Kendi haritalarını ve modlarını yap, her haritayı botlara hazırla, oyunu kendine göre yap. Harita editörü ve stüdyolar beta aşamasında.",
+  "min": "{{round}} dk",
+  "minS": "{{floor}} dk {{sec}} sn",
+  "sec": "{{sec}} sn",
+  "botsCount_other": "{{n}} bot",
+  "playersCount_other": "{{n}} oyuncu",
+  "killsPart_other": " · {{n}} öldürme",
+  "noMapsMatch": "\"{{query}}\" ile eşleşen harita yok.",
+  "noMapsYet": "Henüz harita yok",
+  "noRecordingsYet": "Henüz kayıt yok",
+  "notAvailable": "Kullanılamıyor.",
+  "nothingShow": "Gösterilecek bir şey yok",
+  "computer": "Sadece bilgisayarda",
+  "openRecording": "Kayıt aç…",
+  "openMapSimulator": "Harita simülatörünü aç",
+  "opening": "Açılıyor…",
+  "openingRecording": "Kayıt açılıyor…",
+  "otherMap": "Başka harita",
+  "otherRecording": "Başka kayıt",
+  "pickMapLookInside": "İçine bakmak için bir harita seç",
+  "readingMap": "Harita okunuyor…",
+  "readingRecording": "Kayıt okunuyor…",
+  "recordingNewestFirstClickOne_other": "{{count}} kayıt, en yenisi başta. İzlemek için birine tıkla.",
+  "registry": {
+    "editor": {
+      "label": "Harita editörü",
+      "blurb": "Hammer'daki gibi brush'larla, tek bir 3D görünümde kendi haritalarını yap."
+    },
+    "studio": {
+      "label": "Game Mode Studio",
+      "blurb": "Node'lar ve kablolarla bir oyun modu yap, sonra botlarla test et ve çalışmasını izle."
+    },
+    "creatures": {
+      "label": "Creature Studio",
+      "blurb": "Modların senin üstüne saldığı yaratıkları yap: zombiler, uzaylılar, taretler ve bosslar, dalgalarıyla birlikte."
+    },
+    "plugins": {
+      "label": "Plugin Studio",
+      "blurb": "Öneriler ve dokümanlarla AMX Mod X pluginleri yaz, sonra tek tıkla oyununda dene."
+    },
+    "doctor": {
+      "label": "Harita doktoru",
+      "blurb": "Bir haritanın eksik texture, model, ses, indirme listesi ya da nav'ını oynamadan bul ve düzelt."
+    },
+    "health": {
+      "label": "Harita simülatörü",
+      "blurb": "Botlar bir haritada birkaç dakika maç oynar; rapor nerede çatıştıklarını, düştüklerini, takıldıklarını ya da hiç gitmediklerini gösterir."
+    },
+    "navfix": {
+      "label": "Nav düzeltici",
+      "blurb": "Botların yürüyebildiği yerleri düzelt: kaçırdıkları kirişleri ve çıkıntıları ekle, alanları bağla, düşüşleri işaretle."
+    },
+    "callouts": {
+      "label": "Callout'lar",
+      "blurb": "Haritadaki yerlere isim ver; botlar nerede olduklarını söylesin, senin nereyi kastettiğini anlasın."
+    },
+    "radar": {
+      "label": "Radar yapıcı",
+      "blurb": "Haritanın overview'unu yap: izleyicilerin ve HLTV seyircilerinin gördüğü, haritadan çizilen kuşbakışı resim."
+    },
+    "playercfg": {
+      "label": "Nişangâh ve config",
+      "blurb": "Nişangâhını, tuşlarını, mouse ve bağlantı ayarlarını yap; nişangâh canlı çizilir."
+    },
+    "people": {
+      "label": "Bot insanları",
+      "blurb": "Botların kim olduğuna karar ver: insan tipleri, nasıl oynayıp konuştukları ve müdavimlerin isimleri."
+    },
+    "spray": {
+      "label": "Spray yapıcı",
+      "blurb": "Resimlerden, yazılardan ve çıkartmalardan oyun içi sprayini yap, oyunun çizdiği gibi gör."
+    },
+    "map": {
+      "label": "Harita görüntüleyici",
+      "blurb": "Haritada gez: spawn'lar, kapılar, trigger'lar, botların nav'ı ve öğrendikleri."
+    },
+    "replay": {
+      "label": "Replay",
+      "blurb": "Kaydedilmiş bir bot maçını izle: her bot nereye gitti, neden gitti, nerede düştü."
+    },
+    "demos": {
+      "label": "Demolar",
+      "blurb": "Kaydettiğin demolar ve sunucularının HLTV demoları: içinde ne var, yeniden adlandır, sil, izle."
+    },
+    "assets": {
+      "label": "Texture ve modeller",
+      "blurb": "Oyunundaki tüm texture ve modellere göz at, kendi dosyalarını ekle ya da daha fazlasını al."
+    },
+    "community": {
+      "label": "Topluluk",
+      "blurb": "Loner-Strike ile yapılmış harita, mod ve fazlasını bul, tek tıkla dene; kendi eserlerini yayınla."
+    }
+  },
+  "replaysComeMapSimulator": "Replay'ler Harita simülatöründen gelir: botlar bir haritayı oynar, sen de nereye gittiklerini izlersin.",
+  "searchMaps": "Harita ara",
+  "showMoreLeft": "Daha fazla göster ({{left}} kaldı)",
+  "somethingWentWrong": "Bir şeyler ters gitti.",
+  "somethingWentWrongReading": "Bu harita okunurken bir şeyler ters gitti.",
+  "text": "{{players}} · {{mins}}{{thoughts}}",
+  "mapIsntGameMore": "Bu harita artık oyununda yok.",
+  "mapIsntComputer": "Bu harita bu bilgisayarda yok",
+  "n3dViewStopped": "3D görünüm durdu",
+  "fileIsntGame": "{{wads}} dosyası oyununda yok.",
+  "texturesMissingList_other": "{{count}} texture eksik: {{list}}{{more}}. Macenta dama deseni olarak görünürler.",
+  "testRoomNoNav": "Test odasının nav'ı yok.",
+  "testRoomNoKnowledge": "Test odasının harita bilgisi yok.",
+  "filesArentGame": "Bu dosyalar oyununda yok: {{list}}.",
+  "mapFileNoSurfaces": "Bu harita dosyasında çizilecek yüzey yok. Bitmemiş ya da bozuk olabilir.",
+  "mapsEntitiesCouldntRead": "Bu haritanın entity'leri okunamadı, bu yüzden spawn'lar ve kapılar gösterilmiyor.",
+  "recordingGetMapOpen": "Bu kayıt şu haritada: {{map}}. Haritayı al, sonra kaydı yeniden aç.",
+  "tools": "Araçlar",
+  "toolsWorkComputerRunning": "Araçlar, Loner-Strike'ın çalıştığı bilgisayarda çalışır.",
+  "wasdMoveShiftFaster": "WASD ile hareket · Shift daha hızlı · Seçmek için tıkla · Bırakmak için Esc",
+  "cameraGameUnitsX": "Kameranın oyun birimi cinsinden konumu (x y z) ve baktığı yön",
+  "botThoughts": " · bot düşünceleriyle",
+  "computersGraphicsStoppedDrawing": "Ekran kartın haritayı çizmeyi bıraktı. Bu, uyku modundan ya da sürücü güncellemesinden sonra olabilir.",
+  "systemCantShow3d": "Sistemin 3D gösteremiyor",
+  "lonerStrikeCouldntStart": "Loner-Strike bu bilgisayarda 3D çizimi başlatamadı. Sistemini ya da ekran kartı sürücülerini güncellemek genelde bunu çözer.",
+  "dragTurnRightDrag": "Döndürmek için sürükle · Kaydırmak için sağ tıkla sürükle · Yakınlaştırmak için tekerlek · Seçmek için tıkla",
+  "clickViewLookAround": "Etrafa bakmak için görünüme tıkla",
+  "dragMoveScrollZoom": "Kaydırmak için sürükle · Yakınlaştırmak için tekerlek · Seçmek için tıkla",
+  "unknownMap": "bilinmeyen harita",
+  "cameraOrbit": "Yörünge",
+  "cameraFly": "Uç",
+  "cameraTop": "Kuşbakışı",
+  "atPoint": "konum: {{point}}",
+  "damagedKnowledge": "Bu haritanın bilgi dosyası okunamadı. Bozuk olabilir; haritayı botlarla oynamak onu yeniden oluşturur.",
+  "damagedRecording": "Bu kayıt okunamadı. Yarım kalmış ya da bozuk olabilir."
+}

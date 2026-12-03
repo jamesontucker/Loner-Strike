@@ -87,10 +87,10 @@ pub fn load(dir: &Path, id: &str) -> Result<(MapDocument, PrefabMeta), String> {
         return load(dir, &id_of_uid(dir, u).ok_or("That prefab isn't in your library any more.")?);
     }
     if let Some(b) = id.strip_prefix(BUILTIN) {
-        return prefab::builtins().into_iter().find(|(i, _, _)| *i == b).map(|(_, m, f)| (f, m)).ok_or_else(|| "That prefab isn't there any more.".to_string());
+        return prefab::builtins().into_iter().find(|(i, _, _)| *i == b).map(|(_, m, f)| (f, m)).ok_or_else(|| crate::i18n::Msg::new("tools.editor.prefabs.prefabIsntMore", "That prefab isn't there any more.").en());
     }
     let own = id.strip_prefix(MINE).filter(|x| prefab::valid_id(x)).ok_or("That prefab isn't there any more.")?;
-    let map = std::fs::read_to_string(dir.join(format!("{own}.map"))).map_err(|_| "That prefab isn't there any more.".to_string())?;
+    let map = std::fs::read_to_string(dir.join(format!("{own}.map"))).map_err(|_| crate::i18n::Msg::new("tools.editor.prefabs.prefabIsntMore", "That prefab isn't there any more.").en())?;
     let meta = std::fs::read_to_string(dir.join(format!("{own}.json"))).ok();
     prefab::from_files(&map, meta.as_deref(), own)
 }
@@ -127,9 +127,9 @@ fn write_file(path: &Path, bytes: &[u8]) -> Result<(), String> {
 /// one: an existing prefab is only ever changed by `save_over` (an explicit replace or update).
 pub fn save(dir: &Path, frag: &MapDocument, meta: &PrefabMeta, thumb: Option<&[u8]>) -> Result<String, String> {
     if mine(dir).len() >= MAX_MINE {
-        return Err("Your prefab library is full (2000). Delete some first.".into());
+        return Err(crate::i18n::Msg::new("tools.editor.prefabs.yourPrefabLibraryIsFull", "Your prefab library is full (2000). Delete some first.").en().into());
     }
-    std::fs::create_dir_all(dir).map_err(|e| format!("Couldn't make the prefab folder ({e})."))?;
+    std::fs::create_dir_all(dir).map_err(|e| crate::i18n::Msg::new("tools.editor.prefabs.couldntMakeThePrefabFolder", "Couldn't make the prefab folder ({{reason}}).").arg("reason", &e).en())?;
     let mut meta = meta.clone();
     let taken = prefab::builtins().into_iter().any(|(_, m, _)| m.uid == meta.uid) || mine(dir).iter().any(|(_, m)| m.uid == meta.uid);
     if !crate::editor::doc::valid_uid(&meta.uid) || taken {
@@ -208,7 +208,7 @@ fn pending_target(lib: &Path, uid: &str) -> Result<(String, PrefabMeta), String>
     let d = pending_dir(lib).join(uid);
     let t: Value = std::fs::read_to_string(d.join("target.json")).ok().and_then(|x| serde_json::from_str(&x).ok()).ok_or("That update can't be checked.")?;
     let id = t["id"].as_str().filter(|x| prefab::valid_id(x)).ok_or("That update can't be checked.")?;
-    let origin: prefab::Origin = serde_json::from_value(t["origin"].clone()).map_err(|_| "That update can't be checked.".to_string())?;
+    let origin: prefab::Origin = serde_json::from_value(t["origin"].clone()).map_err(|_| crate::i18n::Msg::new("tools.editor.prefabs.thatUpdateCantBeChecked", "That update can't be checked.").en())?;
     let (own, old) = mine(lib).into_iter().find(|(_, m)| m.uid == uid).ok_or("The prefab it updates isn't in your library any more.")?;
     if own != id || !prefab::same_source(&old, &origin) {
         return Err(format!("“{}” isn't the prefab this update was for any more, so it wasn't changed.", old.name));
@@ -240,16 +240,16 @@ pub fn pending(lib: &Path) -> Vec<Value> {
 /// The player said yes (apply) or no to a waiting update.
 pub fn settle(lib: &Path, uid: &str, apply: bool) -> Result<Value, String> {
     if !crate::editor::doc::valid_uid(uid) {
-        return Err("That update isn't there any more.".into());
+        return Err(crate::i18n::Msg::new("tools.editor.prefabs.updateIsntMore", "That update isn't there any more.").en().into());
     }
     let d = pending_dir(lib).join(uid);
     if !d.is_dir() {
-        return Err("That update isn't there any more.".into());
+        return Err(crate::i18n::Msg::new("tools.editor.prefabs.updateIsntMore", "That update isn't there any more.").en().into());
     }
     let r = if apply {
         (|| {
             let (own, old) = pending_target(lib, uid)?;
-            let map = std::fs::read_to_string(d.join("prefab.map")).map_err(|_| "That update couldn't be read.".to_string())?;
+            let map = std::fs::read_to_string(d.join("prefab.map")).map_err(|_| crate::i18n::Msg::new("tools.editor.prefabs.thatUpdateCouldntBeRead", "That update couldn't be read.").en())?;
             let js = std::fs::read_to_string(d.join("prefab.json")).ok();
             let (frag, mut meta) = prefab::from_files(&map, js.as_deref(), &own)?;
             meta.origin = old.origin.clone();
@@ -266,7 +266,7 @@ pub fn settle(lib: &Path, uid: &str, apply: bool) -> Result<Value, String> {
 /// Deletes one of the player's prefabs, and any update waiting for it.
 pub fn delete(lib: &Path, own: &str) -> Result<(), String> {
     if !prefab::valid_id(own) {
-        return Err("That prefab isn't there any more.".into());
+        return Err(crate::i18n::Msg::new("tools.editor.prefabs.prefabIsntMore", "That prefab isn't there any more.").en().into());
     }
     let uid = mine(lib).into_iter().find(|(i, _)| i == own).map(|(_, m)| m.uid);
     let mut any = false;
@@ -279,7 +279,7 @@ pub fn delete(lib: &Path, own: &str) -> Result<(), String> {
     if any {
         Ok(())
     } else {
-        Err("That prefab isn't there any more.".into())
+        Err(crate::i18n::Msg::new("tools.editor.prefabs.prefabIsntMore", "That prefab isn't there any more.").en().into())
     }
 }
 
@@ -343,7 +343,7 @@ pub fn install_dir(lib: &Path, src: &Path, author_hint: &str, origin: &prefab::O
                     if prefab::same_source(&old, origin) {
                         let d = pending_dir(lib).join(&meta.uid);
                         let _ = std::fs::remove_dir_all(&d);
-                        std::fs::create_dir_all(&d).map_err(|e| format!("Couldn't keep the update ({e})."))?;
+                        std::fs::create_dir_all(&d).map_err(|e| crate::i18n::Msg::new("tools.editor.prefabs.couldntKeepTheUpdate", "Couldn't keep the update ({{reason}}).").arg("reason", &e).en())?;
                         let (map, js) = prefab::to_files(&frag, &meta)?;
                         write_file(&d.join("prefab.map"), map.as_bytes())?;
                         write_file(&d.join("prefab.json"), js.as_bytes())?;
@@ -368,8 +368,10 @@ pub fn install_dir(lib: &Path, src: &Path, author_hint: &str, origin: &prefab::O
         }
     }
     if got.prefabs.is_empty() && got.waiting.is_empty() {
-        let why = got.skipped.first().cloned().map(|s| format!(" ({s})")).unwrap_or_default();
-        return Err(format!("There's no prefab (.map) in it the editor can use{why}."));
+        return Err(match got.skipped.first() {
+            Some(why) => crate::i18n::Msg::new("tools.editor.prefabs.noneUsableWhy", "There's no prefab (.map) in it the editor can use ({{reason}}).").arg("reason", why).en(),
+            None => crate::i18n::Msg::new("tools.editor.prefabs.noneUsable", "There's no prefab (.map) in it the editor can use.").en(),
+        });
     }
     Ok(got)
 }

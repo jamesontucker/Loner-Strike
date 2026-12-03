@@ -1,3 +1,4 @@
+import { tr } from "../i18n";
 import { useEffect, useState } from "react";
 // the changelog, bundled with the app: what's new in this version, without asking the internet
 import changelog from "../../../../CHANGELOG.md?raw";
@@ -96,10 +97,10 @@ export function WhatsNew({ version }: { version?: string }) {
     setShow(false);
   };
   return (
-    <section className="panel whats-new" aria-label={`What's new in ${version}`}>
+    <section className="panel whats-new" aria-label={tr("misc:whatsNew.title", { version })}>
       <div className="row between">
-        <h3>What's new in {version}</h3>
-        <button className="btn" onClick={dismiss}>Got it</button>
+        <h3>{tr("misc:whatsNew.title", { version })}</h3>
+        <button className="btn" onClick={dismiss}>{tr("misc:whatsNew.gotIt")}</button>
       </div>
       <ReleaseNotes text={changelogFor(version)} />
     </section>

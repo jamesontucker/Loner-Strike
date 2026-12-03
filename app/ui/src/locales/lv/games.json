@@ -1,0 +1,39 @@
+{
+  "botNote": {
+    "great": "Boti to spēlē labi",
+    "ok": "Boti tā pa vidu",
+    "weak": "Labāk ar draugu",
+    "none": "Solo, bez botiem"
+  },
+  "botRatingInfo": "Cik labi boti spēlē katru režīmu. Daži režīmi ir domāti cilvēkiem, tāpēc tur boti ir vāji vai to nav vispār.",
+  "botStyle": {
+    "0": "Oriģināls",
+    "4": "Iesācēju lobijs",
+    "1": "Publiskais serveris",
+    "8": "Jaukts lobijs",
+    "9": "LAN ballīte",
+    "2": "Mačmeikings",
+    "10": "Vecie vilki",
+    "3": "Veterāni",
+    "5": "Pilnā fokusā",
+    "7": "Dievi",
+    "6": "Hakeri"
+  },
+  "botStyleNote": {
+    "0": "Spēles standarta boti bez izmaiņām: robotiski un paredzami",
+    "4": "Jauni spēlētāji: lēni reaģē, sprejo un bieži netrāpa",
+    "1": "Tipisks publiskais serveris: daži asi spēlētāji, vairums vidēji, daži vāji",
+    "8": "Visi atšķirīgi, no iesācējiem līdz ļoti labiem. Pastāvīgais spēlētājs saglabā savu līmeni",
+    "9": "Draugi LAN ballītē: visi līmeņi, daudz jokošanās, un viņi spēlē kopā",
+    "2": "Stabili spēlētāji, kas spēlē kā komanda",
+    "3": "Pieredzējuši: ātri, precīzi, īsas kārtas",
+    "10": "Laba tēmēšana, lēni un metodiski. Daudz kempo un reti runā",
+    "5": "Ļoti labi un fokusēti. Starp cīņām bunnyhopo",
+    "6": "Hakeru serveris: visi čīto (wallhack, aimbot, spinbot, triggerbot), katrs savā veidā",
+    "7": "Viss uz maksimumu. Gandrīz katra lode tavā tuvumā ir hedšots"
+  },
+  "botsNote": {
+    "waiting": "Boti pievienojas, kad pievienojas kāds spēlētājs",
+    "playing": "Spēlē {{bots}} no {{target}}"
+  }
+}

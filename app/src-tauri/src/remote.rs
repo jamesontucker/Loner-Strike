@@ -71,22 +71,22 @@ static SESSIONS: Mutex<Option<HashMap<String, (Arc<Mutex<Session>>, String)>>> =
 fn connect(r: &RemoteInfo) -> Result<Session, String> {
     let addr = (r.host.as_str(), r.ssh_port)
         .to_socket_addrs()
-        .map_err(|_| format!("Couldn't find {}. Check the address.", r.host))?
+        .map_err(|_| crate::i18n::Msg::new("remote.couldntFindCheckTheAddress", "Couldn't find {{host}}. Check the address.").arg("host", &r.host).en())?
         .next()
-        .ok_or_else(|| format!("Couldn't find {}.", r.host))?;
+        .ok_or_else(|| crate::i18n::Msg::new("remote.couldntFind", "Couldn't find {{host}}.").arg("host", &r.host).en())?;
     let tcp = TcpStream::connect_timeout(&addr, Duration::from_secs(10))
-        .map_err(|_| format!("Couldn't reach {} on port {}. Check the machine is running and SSH (TCP 22) is open.", r.host, r.ssh_port))?;
+        .map_err(|_| crate::i18n::Msg::new("remote.couldntReachOnPortCheck", "Couldn't reach {{host}} on port {{ssh_port}}. Check the machine is running and SSH (TCP 22) is open.").arg("host", &r.host).arg("ssh_port", &r.ssh_port).en())?;
     let mut s = Session::new().map_err(|e| e.to_string())?;
     s.set_tcp_stream(tcp);
     s.set_timeout(30_000);
-    s.handshake().map_err(|e| format!("SSH didn't start ({e})."))?;
+    s.handshake().map_err(|e| crate::i18n::Msg::new("remote.sshDidntStart", "SSH didn't start ({{reason}}).").arg("reason", &e).en())?;
     check_identity(&s, r)?;
     if !r.key.is_file() {
-        return Err(format!("The key file {} isn't there.", r.key.display()));
+        return Err(crate::i18n::Msg::new("remote.keyFileIsnt", "The key file {{key}} isn't there.").arg("key", &r.key.display()).en());
     }
     let first = std::fs::read_to_string(&r.key).unwrap_or_default();
     if first.starts_with("PuTTY-User-Key-File") {
-        return Err("That's a PuTTY key (.ppk). Export it as an OpenSSH key in PuTTYgen (Conversions, then Export OpenSSH key) and pick that.".into());
+        return Err(crate::i18n::Msg::new("remote.thatsAPuttyKeyPpk", "That's a PuTTY key (.ppk). Export it as an OpenSSH key in PuTTYgen (Conversions, then Export OpenSSH key) and pick that.").en().into());
     }
     // libssh2 opens files with the ANSI API on Windows, so a key under a non-ASCII
     // user name (C:\\Users\\José) can't be opened by path: hand it the text instead
@@ -113,7 +113,7 @@ fn connect(r: &RemoteInfo) -> Result<Session, String> {
         }
     })?;
     if !s.authenticated() {
-        return Err("The server didn't accept the key.".into());
+        return Err(crate::i18n::Msg::new("remote.serverDidntAcceptKey", "The server didn't accept the key.").en().into());
     }
     s.set_keepalive(true, 30);
     Ok(s)
@@ -276,7 +276,7 @@ fn with_session<T>(r: &RemoteInfo, f: impl Fn(&Session) -> Result<T, ssh2::Error
                 drop_session(r, false);
                 let _ = e;
             }
-            Err(e) => return Err(format!("Couldn't connect to {} ({e}). Check the machine is running.", r.host)),
+            Err(e) => return Err(crate::i18n::Msg::new("remote.couldntConnectCheckMachine", "Couldn't connect to {{host}} ({{reason}}). Check the machine is running.").arg("host", &r.host).arg("reason", &e).en()),
         }
     }
     unreachable!()
@@ -415,7 +415,7 @@ fn exec_feed(r: &RemoteInfo, cmd: &str, feed: impl FnOnce(&mut dyn Write) -> Res
                 drop_session(r, false);
                 attempt += 1;
                 if attempt >= 2 {
-                    return Err(format!("Couldn't connect to {} ({e}). Check the machine is running.", r.host));
+                    return Err(crate::i18n::Msg::new("remote.couldntConnectCheckMachine", "Couldn't connect to {{host}} ({{reason}}). Check the machine is running.").arg("host", &r.host).arg("reason", &e).en());
                 }
             }
         }
@@ -618,7 +618,7 @@ pub fn upload_dir_with(r: &RemoteInfo, from: &Path, to: &str, keep: &dyn Fn(&Pat
                         forget_down(r);
                     }
                     if tries >= 3 {
-                        return Err(format!("The connection to {} kept stalling while sending files ({e}). The route between your internet and the server may be having trouble: try again later.", r.host));
+                        return Err(crate::i18n::Msg::new("remote.theConnectionToKeptStalling", "The connection to {{host}} kept stalling while sending files ({{reason}}). The route between your internet and the server may be having trouble: try again later.").arg("host", &r.host).arg("reason", &e).en());
                     }
                     sent.set(before);
                     progress(before, total);
@@ -682,7 +682,7 @@ fn upload_piece(r: &RemoteInfo, from: &Path, to: &str, files: &[PathBuf], sent: 
                 h.set_mtime(std::fs::metadata(file).ok().and_then(|m| m.modified().ok()).and_then(|t| t.duration_since(std::time::UNIX_EPOCH).ok()).map(|d| d.as_secs()).unwrap_or(0));
                 h.set_cksum();
                 let reader = Counting { inner: &data[..], sent, total, progress };
-                tar.append_data(&mut h, &name, reader).map_err(|e| format!("Couldn't send {name} ({e})."))?;
+                tar.append_data(&mut h, &name, reader).map_err(|e| crate::i18n::Msg::new("remote.couldntSend", "Couldn't send {{name}} ({{reason}}).").arg("name", &name).arg("reason", &e).en())?;
                 count += 1;
             }
             tar.into_inner().and_then(|gz| gz.finish()).map(|_| ()).map_err(|e| e.to_string())
@@ -1366,7 +1366,13 @@ pub fn systemctl(r: &RemoteInfo, id: &str, action: &str) -> Result<(), String> {
     // on the quick connection: Start and Stop don't wait for an upload to finish
     let (code, out) = exec_quick_for(r, &format!("sudo systemctl {action} {}", unit(id)), 90)?;
     if code != 0 {
-        return Err(format!("The server didn't {action} ({}).", out.trim()));
+        let m = match action {
+            "start" => crate::i18n::Msg::new("remote.serverDidntStart", "The server didn't start ({{details}})."),
+            "stop" => crate::i18n::Msg::new("remote.serverDidntStop", "The server didn't stop ({{details}})."),
+            "restart" => crate::i18n::Msg::new("remote.serverDidntRestart", "The server didn't restart ({{details}})."),
+            _ => crate::i18n::Msg::new("remote.serverCommandFailed", "The server didn't do that ({{details}})."),
+        };
+        return Err(m.arg("details", out.trim()).en());
     }
     Ok(())
 }
@@ -1395,7 +1401,7 @@ pub fn remove(r: &RemoteInfo, id: &str, for_good: bool) -> Result<(), String> {
         ),
     )?;
     if code != 0 {
-        return Err(format!("Couldn't remove it from the server ({}).", out.trim()));
+        return Err(crate::i18n::Msg::new("remote.couldntRemoveServer", "Couldn't remove it from the server ({{details}}).").arg("details", &out.trim()).en());
     }
     Ok(())
 }
@@ -1536,7 +1542,7 @@ pub fn same_machine(a: &RemoteInfo, b: &RemoteInfo) -> bool {
 pub fn listening(r: &RemoteInfo) -> Result<(std::collections::BTreeSet<u16>, std::collections::BTreeSet<u16>), String> {
     let (code, out) = exec_quick(r, "ss -Hlun 2>/dev/null; echo ---; ss -Hltn 2>/dev/null")?;
     if code != 0 {
-        return Err("Couldn't see which ports are in use on the machine.".into());
+        return Err(crate::i18n::Msg::new("remote.couldntSeePortsUse", "Couldn't see which ports are in use on the machine.").en().into());
     }
     let (udp, tcp) = out.split_once("---").unwrap_or((&out, ""));
     Ok((listening_ports(udp), listening_ports(tcp)))
@@ -1558,7 +1564,7 @@ pub fn cat_files(r: &RemoteInfo, dir: &str, rels: &[&str]) -> Result<Vec<Option<
     );
     let (code, out) = exec_quick(r, &cmd)?;
     if code != 0 {
-        return Err(format!("Couldn't read the server's files ({}).", out.trim()));
+        return Err(crate::i18n::Msg::new("remote.couldntReadTheServersFiles", "Couldn't read the server's files ({{details}}).").arg("details", &out.trim()).en());
     }
     Ok(split_cat(&out, rels.len()))
 }
@@ -1583,7 +1589,7 @@ pub fn game_file(g: &crate::game::Game, rel: &str) -> Result<Option<Vec<u8>>, St
         None => match std::fs::read(g.dir.join(rel)) {
             Ok(b) => Ok(Some(b)),
             Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(None),
-            Err(e) => Err(format!("Couldn't read {rel} ({e}).")),
+            Err(e) => Err(crate::i18n::Msg::new("fastdl.couldntRead", "Couldn't read {{path}} ({{reason}}).").arg("path", &rel).arg("reason", &e).en()),
         },
     }
 }
@@ -1597,7 +1603,7 @@ pub fn put_game_file(g: &crate::game::Game, rel: &str, data: &[u8]) -> Result<()
         if let Some((parent, _)) = path.rsplit_once('/') {
             let (code, out) = exec_quick(r, &format!("mkdir -p {}", shell_quote(parent)))?;
             if code != 0 {
-                return Err(format!("Couldn't make the server's folder for {rel} ({}).", out.trim()));
+                return Err(crate::i18n::Msg::new("remote.couldntMakeTheServersFolder", "Couldn't make the server's folder for {{path}} ({{details}}).").arg("path", &rel).arg("details", &out.trim()).en());
             }
         }
         write_file(r, &path, data)?;
@@ -1606,7 +1612,7 @@ pub fn put_game_file(g: &crate::game::Game, rel: &str, data: &[u8]) -> Result<()
     if let Some(d) = p.parent() {
         let _ = std::fs::create_dir_all(d);
     }
-    crate::sys::write_atomic(&p, data).map_err(|e| format!("Couldn't save {rel} ({e})."))
+    crate::sys::write_atomic(&p, data).map_err(|e| crate::i18n::Msg::new("remote.couldntSave", "Couldn't save {{path}} ({{reason}}).").arg("path", &rel).arg("reason", &e).en())
 }
 
 /// For a server on another machine: what the plugin has added to a log there since last
@@ -1621,7 +1627,7 @@ pub fn take_log(g: &crate::game::Game, rel: &str) -> Result<(), String> {
     let cmd = format!("cd {} 2>/dev/null || exit 0; [ -e {t} ] || mv {f} {t} 2>/dev/null || exit 0; cat {t} && rm -f {t}", shell_quote(dir));
     let (code, out) = exec_quick(r, &cmd)?;
     if code != 0 {
-        return Err(format!("Couldn't read the server's {rel} ({}).", out.trim()));
+        return Err(crate::i18n::Msg::new("remote.couldntReadTheServers", "Couldn't read the server's {{path}} ({{details}}).").arg("path", &rel).arg("details", &out.trim()).en());
     }
     if out.is_empty() {
         return Ok(());
@@ -1632,7 +1638,7 @@ pub fn take_log(g: &crate::game::Game, rel: &str) -> Result<(), String> {
         let _ = std::fs::create_dir_all(d);
     }
     use std::io::Write as _;
-    std::fs::OpenOptions::new().create(true).append(true).open(&p).and_then(|mut file| file.write_all(&bytes)).map_err(|e| format!("Couldn't save {rel} ({e})."))
+    std::fs::OpenOptions::new().create(true).append(true).open(&p).and_then(|mut file| file.write_all(&bytes)).map_err(|e| crate::i18n::Msg::new("remote.couldntSave", "Couldn't save {{path}} ({{reason}}).").arg("path", &rel).arg("reason", &e).en())
 }
 
 /// AMX Mod X's Ham Sandwich for Linux with the special-bot queue fix (resources/linux/
@@ -1652,7 +1658,7 @@ pub fn ensure_ham(r: &RemoteInfo, id: &str, game: &str) -> Result<bool, String> 
         write_file(r, &format!("{keep}.new"), HAM_LINUX)?;
         let (code, out) = exec_quick(r, &format!("cd \"$HOME\" && mv -f {keep}.new {keep}"))?;
         if code != 0 {
-            return Err(format!("Couldn't keep a copy of the fixed Ham Sandwich ({}).", out.trim()));
+            return Err(crate::i18n::Msg::new("remote.couldntKeepCopyFixed", "Couldn't keep a copy of the fixed Ham Sandwich ({{details}}).").arg("details", &out.trim()).en());
         }
     }
     let rel = format!("{}/{game}/addons/amxmodx/modules/hamsandwich_amxx_i386.so", server_dir(id));
@@ -1666,7 +1672,7 @@ pub fn ensure_ham(r: &RemoteInfo, id: &str, game: &str) -> Result<bool, String> 
     write_file(r, &new, HAM_LINUX)?;
     let (code, out) = exec_quick(r, &format!("cd \"$HOME\" && mv -f {} {q}", shell_quote(&new)))?;
     if code != 0 {
-        return Err(format!("Couldn't put the fixed Ham Sandwich in place ({}).", out.trim()));
+        return Err(crate::i18n::Msg::new("remote.couldntPutTheFixedHam", "Couldn't put the fixed Ham Sandwich in place ({{details}}).").arg("details", &out.trim()).en());
     }
     Ok(true)
 }
@@ -1718,7 +1724,7 @@ pub fn logs_now(r: &RemoteInfo, id: &str, game: &str) -> Result<(), String> {
     // (as the servers' own user, the one the app logs in as: never root)
     let (code, out) = exec(r, "/usr/local/sbin/lonerstrike-logs")?;
     if code != 0 {
-        return Err(format!("The log upkeep didn't run ({}).", out.trim()));
+        return Err(crate::i18n::Msg::new("remote.theLogUpkeepDidntRun", "The log upkeep didn't run ({{details}}).").arg("details", &out.trim()).en());
     }
     Ok(())
 }

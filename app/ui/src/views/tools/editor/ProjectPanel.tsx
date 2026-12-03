@@ -10,6 +10,7 @@ import type { RecentFile } from "./editorApi";
 import { fileHooks } from "./commands";
 import { afterJump, copyAssets, findAssets, getProject, projectAction, type ProjectFile, type ProjectInfo } from "./p5store";
 import { useEditor } from "./store";
+import { fmtDate, tr } from "../../../i18n";
 import { remixUpdates, type RemixUpdate } from "./compileApi"; // Parity A
 
 function size(n: number | null) {
@@ -22,16 +23,16 @@ function when(t: number | null) {
   if (!t) return "";
   const d = new Date(t * 1000);
   const today = new Date().toDateString() === d.toDateString();
-  return today ? d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : d.toLocaleDateString();
+  return today ? fmtDate(d, { hour: "2-digit", minute: "2-digit" }) : fmtDate(d);
 }
 
 const GROUP_NOTE: Record<string, string> = {
-  Project: "The project and files beside it",
-  Backups: "Kept each time you save over the project (last 10)",
-  Compiled: "What the compiler made last time",
-  "In the game": "What Playtest and the other tools put in the game folder",
-  "Texture files": "The WADs this map names",
-  "Sounds, models and sky": "Files the map's entities and sky use",
+  get Project() { return tr("editor:projectPanel.theProjectAndFilesBeside"); },
+  get Backups() { return tr("editor:projectPanel.keptEachTimeYouSave"); },
+  get Compiled() { return tr("editor:projectPanel.whatTheCompilerMadeLast"); },
+  get "In the game"() { return tr("editor:projectPanel.sectionTip.inGame"); },
+  get "Texture files"() { return tr("editor:projectPanel.sectionTip.textureFiles"); },
+  get "Sounds, models and sky"() { return tr("editor:projectPanel.sectionTip.assets"); },
 };
 
 export function ProjectPanel() {
@@ -73,14 +74,14 @@ export function ProjectPanel() {
     if (!f.path) return;
     let newName = "";
     if (action === "rename") {
-      const v = await askText(`Rename ${f.label} to:`, { label: "New name", placeholder: f.label.replace(/\.[^.]+$/, ""), max: 64 }, { ok: "Rename" });
+      const v = await askText(tr("editor:projectPanel.label", { label: f.label }), { get label() { return tr("editor:projectPanel.newName"); }, placeholder: f.label.replace(/\.[^.]+$/, ""), max: 64 }, { ok: tr("editor:projectPanel.rename") });
       if (!v?.trim()) return;
       newName = v.trim();
     }
-    if (action === "delete" && !(await ask(`Delete ${f.label}? It's moved to the editor's deleted files folder, not gone for good.`, { ok: "Delete", danger: true }))) return;
+    if (action === "delete" && !(await ask(tr("editor:projectPanel.deleteItsMoved", { label: f.label }), { ok: tr("editor:projectPanel.delete"), danger: true }))) return;
     if (action === "open" && f.openHere) {
       const d = useEditor.getState().doc;
-      if (d?.dirty && !(await ask(`“${d.name}” has unsaved changes. Leave them and open ${f.label}?`, { ok: "Leave them", danger: true }))) return;
+      if (d?.dirty && !(await ask(tr("editor:projectPanel.hasUnsavedChangesLeave", { name: d.name, label: f.label }), { ok: tr("editor:projectPanel.leave"), danger: true }))) return;
     }
     setBusy(f.path + action);
     try {
@@ -91,10 +92,10 @@ export function ProjectPanel() {
         return;
       }
       if (r.renamed) {
-        notify(`Renamed to ${r.renamed}.`);
+        notify(tr("editor:projectPanel.renamed", { name: r.renamed }));
         if (r.state) await afterJump(r.state);
       }
-      if (r.deleted) notify(`Deleted ${f.label}.`);
+      if (r.deleted) notify(tr("editor:projectPanel.deletedName", { name: f.label }));
       setN((x) => x + 1);
     } finally {
       setBusy(null);
@@ -119,7 +120,7 @@ export function ProjectPanel() {
       <section className="tools-panel">
         <p className="small-note muted">
           <span className="spinner" aria-hidden="true" />
-          Looking at the map's files…
+          {tr("editor:projectPanel.lookingAtTheMapsFiles")}
         </p>
       </section>
     );
@@ -132,16 +133,16 @@ export function ProjectPanel() {
       <div className="ed-project-head">
         <strong>{info.name}</strong>
         <span className="muted small-note">
-          {info.folder ? info.folder : "Not saved yet"} · compiles as <span className="mono">{info.map}.bsp</span>
+          {info.folder ? info.folder : tr("editor:projectPanel.notSavedYet")} {tr("editor:projectPanel.compiles")}{" "}<span className="mono">{info.map}.bsp</span>
         </span>
       </div>
       {(() => {
         const u = info.project ? upd.find((x) => x.project === info.project) : undefined;
         return u ? (
           <p className="small-note ed-remix-note" data-testid="remix-updated">
-            The original was updated.{" "}
-            <a href={u.url} target="_blank" rel="noreferrer" title={`${u.original} by ${u.author} on GameBanana. Your remix stays as it is.`}>
-              See what changed.
+            {tr("editor:projectPanel.originalWasUpdated")}{" "}
+            <a href={u.url} target="_blank" rel="noreferrer" title={tr("editor:projectPanel.byOnGamebananaYourRemix", { original: u.original, author: u.author })}>
+              {tr("editor:projectPanel.seeWhatChanged")}
             </a>
           </p>
         ) : null;
@@ -149,26 +150,26 @@ export function ProjectPanel() {
       {!info.project && (
         <div className="row wrap">
           <button type="button" className="btn small primary" onClick={() => void useEditor.getState().file("saveAs")}>
-            Save as a project…
+            {tr("editor:projectPanel.saveAsAProject")}
           </button>
         </div>
       )}
       {missing.length > 0 && (
         <p className="banner ed-project-missing" role="status">
-          {missing.length} file{missing.length === 1 ? " this map uses is" : "s this map uses are"} missing on this computer.{" "}
+          {tr("editor:projectPanel.filesMissing", { count: missing.length })}{" "}
           <button type="button" className="linklike" onClick={() => setOnlyMissing(!onlyMissing)}>
-            {onlyMissing ? "Show all files" : "Show which"}
+            {onlyMissing ? tr("editor:projectPanel.showAllFiles") : tr("editor:projectPanel.which")}
           </button>
         </p>
       )}
       {info.assets && info.assets.assets.some((a) => a.status !== "game" || !a.stock) && (
-        <div className="ed-project-assets" role="group" aria-label="The map's models, sprites and sounds">
+        <div className="ed-project-assets" role="group" aria-label={tr("editor:projectPanel.theMapsModelsSprites")}>
           <p className="small-note">
             {info.assets.missing > 0
-              ? `${info.assets.missing} model, sprite, sound or sky file${info.assets.missing === 1 ? " isn't" : "s aren't"} on this computer. A missing model or sprite stops the server loading the map, so Playtest waits for those; a missing sound just doesn't play. Find them in a folder you pick, put them beside the project, or change the entities.`
+              ? tr("editor:projectPanel.assetsMissing", { count: info.assets.missing })
               : info.assets.toGame > 0
-                ? `${info.assets.toGame} file${info.assets.toGame === 1 ? " the map uses is" : "s the map uses are"} beside the map but not in the game yet. Playtest copies ${info.assets.toGame === 1 ? "it" : "them"} into the game's download folder.`
-                : "Every model, sprite and sound the map uses is in the game."}
+                ? tr("editor:projectPanel.assetsToGame", { count: info.assets.toGame })
+                : tr("editor:projectPanel.everyModelSpriteAndSound")}
           </p>
           <div className="row wrap">
             {info.assets.missing > 0 && (
@@ -176,7 +177,7 @@ export function ProjectPanel() {
                 type="button"
                 className="btn small primary"
                 disabled={!!busy}
-                title="Pick a folder (the map's download, another game's cstrike folder…): the missing files found there are copied into the game and next to the project"
+                title={tr("editor:projectPanel.pickAFolderTheMaps")}
                 onClick={async () => {
                   setBusy("find");
                   try {
@@ -189,26 +190,26 @@ export function ProjectPanel() {
                   }
                 }}
               >
-                {busy === "find" ? <><span className="spinner" aria-hidden="true" /> Looking…</> : "Find missing files…"}
+                {busy === "find" ? <><span className="spinner" aria-hidden="true" /> {tr("editor:projectPanel.looking")}</> : tr("editor:projectPanel.findMissingFiles")}
               </button>
             )}
             {info.assets.toGame > 0 && (
-              <button type="button" className="btn small" disabled={!!busy} onClick={() => void copy("game")} title="Into the game's download folder, where the game looks and servers send them from">
-                {busy === "copy-game" ? <><span className="spinner" aria-hidden="true" /> Copying…</> : "Copy into the game"}
+              <button type="button" className="btn small" disabled={!!busy} onClick={() => void copy("game")} title={tr("editor:projectPanel.intoTheGamesDownloadFolder")}>
+                {busy === "copy-game" ? <><span className="spinner" aria-hidden="true" /> {tr("editor:projectPanel.copying")}</> : tr("editor:projectPanel.copyIntoTheGame")}
               </button>
             )}
             {info.project && info.assets.assets.some((a) => a.status !== "missing" && !a.stock && !a.inProject) && (
-              <button type="button" className="btn small" disabled={!!busy} onClick={() => void copy("project")} title="So the project folder holds everything the map needs (to move or share it)">
-                {busy === "copy-project" ? <><span className="spinner" aria-hidden="true" /> Copying…</> : "Copy next to the project"}
+              <button type="button" className="btn small" disabled={!!busy} onClick={() => void copy("project")} title={tr("editor:projectPanel.soTheProjectFolderHolds")}>
+                {busy === "copy-project" ? <><span className="spinner" aria-hidden="true" /> {tr("editor:projectPanel.copying")}</> : tr("editor:projectPanel.copyNextToTheProject")}
               </button>
             )}
           </div>
         </div>
       )}
-      {!info.game && <p className="small-note muted">Set up the game on this computer to check texture files, sounds and models.</p>}
+      {!info.game && <p className="small-note muted">{tr("editor:projectPanel.setUpTheGame")}</p>}
       <div className="row wrap">
         <button type="button" className="btn small" onClick={() => setN((x) => x + 1)}>
-          Look again
+          {tr("editor:projectPanel.lookAgain")}
         </button>
       </div>
       {groups.map((g) => (
@@ -223,11 +224,11 @@ export function ProjectPanel() {
                 <li key={(f.path ?? f.label) + i} className={f.missing ? "missing" : f.exists ? undefined : "absent"}>
                   <div className="ed-project-file">
                     <span className="ed-project-name" title={f.path ?? f.note}>
-                      {f.missing && <span className="ed-warn" aria-label="Missing" title="Missing on this computer">!</span>}
+                      {f.missing && <span className="ed-warn" aria-label={tr("editor:projectPanel.missing")} title={tr("editor:projectPanel.missingOnThisComputer")}>!</span>}
                       {f.label}
                     </span>
                     <span className="muted small-note">
-                      {f.missing ? "Missing" : f.note}
+                      {f.missing ? tr("editor:projectPanel.missing") : f.note}
                       {f.exists && (f.note ? " · " : "")}
                       {f.exists && `${size(f.size)} · ${when(f.modified)}`}
                     </span>
@@ -235,27 +236,27 @@ export function ProjectPanel() {
                   {f.exists && (
                     <span className="ed-project-actions">
                       {f.openHere ? (
-                        <button type="button" className="btn small" disabled={!!busy} title="Open it in the editor" onClick={() => void act(f, "open")}>
-                          Open
+                        <button type="button" className="btn small" disabled={!!busy} title={tr("editor:projectPanel.openItInTheEditor")} onClick={() => void act(f, "open")}>
+                          {tr("editor:projectPanel.open")}
                         </button>
                       ) : (
                         !/Texture files|Sounds/.test(g) && (
-                          <button type="button" className="btn small" disabled={!!busy} title="Open with this computer's app for it" onClick={() => void act(f, "open")}>
-                            Open
+                          <button type="button" className="btn small" disabled={!!busy} title={tr("editor:projectPanel.openWithThisComputersApp")} onClick={() => void act(f, "open")}>
+                            {tr("editor:projectPanel.open")}
                           </button>
                         )
                       )}
-                      <button type="button" className="btn small" disabled={!!busy} title="Show it in its folder" onClick={() => void act(f, "reveal")}>
-                        Show
+                      <button type="button" className="btn small" disabled={!!busy} title={tr("editor:projectPanel.showItInItsFolder")} onClick={() => void act(f, "reveal")}>
+                        {tr("editor:projectPanel.show")}
                       </button>
                       {f.canRename && (
                         <button type="button" className="btn small" disabled={!!busy} onClick={() => void act(f, "rename")}>
-                          Rename
+                          {tr("editor:projectPanel.rename")}
                         </button>
                       )}
                       {f.canDelete && (
                         <button type="button" className="btn small danger" disabled={!!busy} onClick={() => void act(f, "delete")}>
-                          Delete
+                          {tr("editor:projectPanel.delete")}
                         </button>
                       )}
                     </span>
@@ -267,7 +268,7 @@ export function ProjectPanel() {
       ))}
       {recent.length > 0 && (
         <div className="ed-project-group">
-          <h4>Recent projects</h4>
+          <h4>{tr("editor:projectPanel.recentProjects")}</h4>
           <ul>
             {recent.map((f) => (
               <li key={f.index} className={f.found ? undefined : "absent"}>
@@ -276,10 +277,10 @@ export function ProjectPanel() {
                     type="button"
                     className="linklike"
                     disabled={!f.found}
-                    title={f.found ? undefined : "This file isn't there any more (moved or deleted)"}
+                    title={f.found ? undefined : tr("editor:projectPanel.thisFileIsntThereAny")}
                     onClick={async () => {
                       const d = useEditor.getState().doc;
-                      if (d?.dirty && !(await ask(`“${d.name}” has unsaved changes. Leave them and open ${f.name}?`, { ok: "Leave them", danger: true }))) return;
+                      if (d?.dirty && !(await ask(tr("editor:projectPanel.nameHasUnsavedChanges", { name: d.name, other: f.name }), { ok: tr("editor:projectPanel.leave"), danger: true }))) return;
                       await useEditor.getState().file(f.index);
                     }}
                   >
@@ -295,7 +296,7 @@ export function ProjectPanel() {
             ))}
           </ul>
           <button type="button" className="btn small" onClick={() => fileHooks.replace("open")}>
-            Open another…
+            {tr("editor:projectPanel.openAnother")}
           </button>
         </div>
       )}

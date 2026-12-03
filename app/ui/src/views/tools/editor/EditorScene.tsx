@@ -55,6 +55,7 @@ import { NavCamera, navTookPress } from "./NavCamera";
 import { Bookmarks, MeasureLine, sameP, SelectRect, TexHandles, VertexHandles } from "./SceneExtras";
 import { HintMarkers } from "../common/HintMarkers";
 import { useHints } from "../common/hints";
+import { tr } from "../../../i18n";
 
 // ---- small helpers ---------------------------------------------------------------------
 
@@ -581,8 +582,8 @@ function ToolLayer({ bounds }: { bounds: [Vec3, Vec3] }) {
   const doClip = async () => {
     const pts = clipPoints();
     const ids = selectionIds().brushes;
-    if (!pts) return useEditor.getState().notify("Click two points to place the cut first.", true);
-    if (!ids.length) return useEditor.getState().notify("Pick the brushes to cut first.", true);
+    if (!pts) return useEditor.getState().notify(tr("editor:editorScene.clickTwoPointsToPlace"), true);
+    if (!ids.length) return useEditor.getState().notify(tr("editor:editorScene.pickTheBrushesToCut"), true);
     const r = await useEditor.getState().cmd({ op: "clip", brushes: ids, points: pts, keep: clipKeep, texture: useEditor.getState().texture });
     if (!r.error) setClip([]);
   };
@@ -677,7 +678,7 @@ function ToolLayer({ bounds }: { bounds: [Vec3, Vec3] }) {
         const target = ps.length > 1 ? add(p, snapVec(sub(q, startAt))) : snapVec(add(p, sub(q, startAt)));
         for (let i = 0; i < 3; i++) if (n[i]) target[i] = p[i];
         last = sub(target, p);
-        useTools.getState().setHover(`Corner to ${target.map((x) => Math.round(x * 100) / 100).join(" ")}`);
+        useTools.getState().setHover(tr("editor:editorScene.corner", { map: target.map((x) => Math.round(x * 100) / 100).join(" ") }));
         sender.to(last);
       };
       const up = async () => {
@@ -734,7 +735,7 @@ function ToolLayer({ bounds }: { bounds: [Vec3, Vec3] }) {
         if (kind === "tex-rot") {
           let ang = (Math.atan2(dot(n, cross(d0, d1)), dot(d0, d1)) * 180) / Math.PI;
           if (!useEditor.getState().alt) ang = Math.round(ang / 15) * 15;
-          useTools.getState().setHover(`Turn ${Math.round(ang)}°`);
+          useTools.getState().setHover(tr("editor:editorScene.turnDeg", { deg: Math.round(ang) }));
           sender.to(ang);
         } else {
           const axisV = kind === "tex-su" ? u : vax;
@@ -744,7 +745,7 @@ function ToolLayer({ bounds }: { bounds: [Vec3, Vec3] }) {
           let k = (kind === "tex-su" ? su0 : sv0) * (a1 / a0);
           k = useEditor.getState().alt ? Math.round(k * 1000) / 1000 : Math.round(k * 20) / 20;
           if (Math.abs(k) < 0.05) k = k < 0 ? -0.05 : 0.05;
-          useTools.getState().setHover(`Scale ${k}`);
+          useTools.getState().setHover(tr("editor:editorScene.scaleBy", { k }));
           sender.to(k);
         }
       };
@@ -820,7 +821,7 @@ function ToolLayer({ bounds }: { bounds: [Vec3, Vec3] }) {
           const r = await s.cmd({ op: "add_box", min: a, max: end, texture: s.texture });
           if (r.created) s.select({ brushes: r.created.brushes, entities: [], face: null });
         } else if (s.shape !== "cylinder") {
-          if (axis !== 2 && s.shape !== "wedge") return s.notify("Draw this shape in the 3D or top view: it stands upright.", true);
+          if (axis !== 2 && s.shape !== "wedge") return s.notify(tr("editor:editorScene.drawThisShape"), true);
           const min = a.map((x, i) => Math.min(x, end[i]));
           const max = a.map((x, i) => Math.max(x, end[i]));
           const r = await s.cmd({ op: "add_shape", ...shapeCommand(), min, max, texture: s.texture, grid: s.alt ? 0 : 1 }); // Parity A: every shape setting
@@ -829,7 +830,7 @@ function ToolLayer({ bounds }: { bounds: [Vec3, Vec3] }) {
           const u = [0, 1, 2].filter((i) => i !== axis);
           const centre = mul(add(a, end), 0.5);
           const radius = Math.min(size[u[0]], size[u[1]]) / 2;
-          if (axis !== 2) return s.notify("Draw cylinders in the 3D or top view: they stand upright.", true);
+          if (axis !== 2) return s.notify(tr("editor:editorScene.drawCylindersInThe3d"), true);
           const base: Vec3 = [centre[0], centre[1], Math.min(a[2], end[2])];
           const r = await s.cmd({ op: "add_cylinder", base, radius, height: Math.abs(end[2] - a[2]), sides: s.sides, texture: s.texture, grid: s.alt ? 0 : 1 });
           if (r.created) s.select({ brushes: r.created.brushes, entities: [], face: null });
@@ -945,7 +946,7 @@ function ToolLayer({ bounds }: { bounds: [Vec3, Vec3] }) {
           du = Math.round(du);
           dv = Math.round(dv);
         }
-        useTools.getState().setHover(`Slide ${du}, ${dv}`);
+        useTools.getState().setHover(tr("editor:editorScene.slideBy", { du, dv }));
         sender.to([du, dv]);
       };
       const up = async () => {
@@ -1005,7 +1006,7 @@ function ToolLayer({ bounds }: { bounds: [Vec3, Vec3] }) {
       if (t == null) t = -(m.clientY - start.y);
       // snap where the face ends up (axis-aligned faces land on the grid), not the distance
       const d = axisAligned && !useEditor.getState().alt ? snap(planeD + t) - planeD : snap(t);
-      useTools.getState().setHover(`Push/pull ${Math.round(d)} units`);
+      useTools.getState().setHover(tr("editor:editorScene.pushPullUnits", { units: Math.round(d) }));
       pushing.to(d);
     };
     const up = async () => {

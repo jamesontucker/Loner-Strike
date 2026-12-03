@@ -133,17 +133,17 @@ pub fn move_in(project: &Path, doc: &mut MapDocument, history: &mut crate::edito
     let from = checked_rel(from)?;
     let to = checked_rel(to)?;
     if root_of(&from) != root_of(&to) {
-        return Err("A file stays with its kind: models in models/, sprites in sprites/, sounds in sound/.".into());
+        return Err(crate::i18n::Msg::new("tools.editor.filemgr.fileStaysKindModels", "A file stays with its kind: models in models/, sprites in sprites/, sounds in sound/.").en().into());
     }
     if from.rsplit_once('.').map(|x| x.1.to_ascii_lowercase()) != to.rsplit_once('.').map(|x| x.1.to_ascii_lowercase()) {
-        return Err("Keep the file's type (its ending): .mdl, .spr, .wav or .wad.".into());
+        return Err(crate::i18n::Msg::new("tools.editor.filemgr.keepFilesTypeEnding", "Keep the file's type (its ending): .mdl, .spr, .wav or .wad.").en().into());
     }
     if from.eq_ignore_ascii_case(&to) {
-        return Err("That's where it is already.".into());
+        return Err(crate::i18n::Msg::new("tools.editor.filemgr.thatsWhereItIsAlready", "That's where it is already.").en().into());
     }
     let is_stock = |r: &str| if r.ends_with(".wad") { crate::tools::doctor::stock_wad_names(game).iter().any(|w| w.eq_ignore_ascii_case(r)) } else { crate::tools::doctor::is_stock(r, game) };
     if is_stock(&to) {
-        return Err(format!("The game has its own {to}: pick another name."));
+        return Err(crate::i18n::Msg::new("tools.editor.filemgr.theGameHasItsOwn", "The game has its own {{file}}: pick another name.").arg("file", &to).en());
     }
     let src = project.join(&from);
     if !src.is_file() {
@@ -161,7 +161,7 @@ pub fn move_in(project: &Path, doc: &mut MapDocument, history: &mut crate::edito
     }
     for (_, b) in &pairs {
         if project.join(b).exists() || crate::mapcopy::Finder::default().find(project, b).is_some() {
-            return Err(format!("There's a {b} already. Pick another name."));
+            return Err(crate::i18n::Msg::new("tools.editor.filemgr.theresAAlreadyPickAnother", "There's a {{name}} already. Pick another name.").arg("name", &b).en());
         }
     }
     let label = if from.rsplit_once('/').map(|x| x.0) == to.rsplit_once('/').map(|x| x.0) { format!("Rename {from}") } else { format!("Move {from}") };
@@ -238,7 +238,7 @@ pub fn new_folder(project: &Path, kind: &str, path: &str) -> Result<String, Stri
     if dir.exists() {
         return Err(format!("{rel} is there already."));
     }
-    std::fs::create_dir_all(&dir).map_err(|e| format!("Couldn't make {rel} ({e})."))?;
+    std::fs::create_dir_all(&dir).map_err(|e| crate::i18n::Msg::new("tools.editor.filemgr.couldntMake", "Couldn't make {{path}} ({{reason}}).").arg("path", &rel).arg("reason", &e).en())?;
     Ok(rel)
 }
 
@@ -308,7 +308,7 @@ async fn api_move(State(st): State<Shared>, Extension(ed): Extension<Ed>, h: Hea
         let mut v = move_in(&dir, &mut s.doc, &mut s.history, &req.from, &req.to, &game)?;
         let n = others(&file);
         if n > 0 {
-            v["others"] = json!(format!("{n} other project{} in this folder may use it too; only the open one was updated.", if n == 1 { "" } else { "s" }));
+            v["others"] = json!(crate::i18n::Msg::plural("tools.editor.filemgr.otherProjectsFolderMayUse", "{{count}} other project in this folder may use it too; only the open one was updated.", "{{count}} other projects in this folder may use it too; only the open one was updated.").count(n).en());
         }
         v["state"] = s.state();
         Ok(v)
@@ -335,7 +335,7 @@ async fn api_delete(Extension(ed): Extension<Ed>, h: HeaderMap, Json(req): Json<
         let rel = checked_rel(&req.path)?;
         let n = uses(&s.doc, &rel);
         if n > 0 && !req.confirm {
-            return Ok(json!({"uses": n, "ask": format!("The map still uses {rel} ({n} place{}). Delete it anyway?", if n == 1 { "" } else { "s" })}));
+            return Ok(json!({"uses": n, "ask": crate::i18n::Msg::plural("tools.editor.filemgr.mapStillUsesPlacesDelete", "The map still uses {{file}} ({{count}} place). Delete it anyway?", "The map still uses {{file}} ({{count}} places). Delete it anyway?").count(n).arg("file", &rel).en()}));
         }
         let mut v = delete_in(&dir, &bin, &mut s.doc, &mut s.history, &rel)?;
         v["state"] = s.state();
@@ -359,7 +359,7 @@ async fn api_copy_to_mine(State(st): State<Shared>, Extension(ed): Extension<Ed>
         let game = if g.is_czero() { "czero" } else { "cstrike" };
         let dir = ed.lock().as_ref().and_then(|s| s.project.as_deref().and_then(Path::parent).map(Path::to_path_buf)).ok_or(NO_PROJECT)?;
         if req.folder == "project" {
-            return Err("That one is yours already.".into());
+            return Err(crate::i18n::Msg::new("tools.editor.filemgr.thatOneIsYoursAlready", "That one is yours already.").en().into());
         }
         let src = super::browser::resolve_file(&g.hl, game, Some(&dir), &req.folder, &req.path).ok_or("That file isn't there any more.")?;
         Ok(copy_to_mine(&src, &req.path, &dir, game))

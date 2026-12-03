@@ -62,17 +62,17 @@ fn picked<T>(f: impl FnOnce(&Picked) -> T) -> Option<T> {
 
 /// Opens a picture file (PNG, JPEG, BMP, TGA, WebP), refusing huge ones.
 pub fn load_picture(path: &Path) -> Result<RgbaImage, String> {
-    let size = std::fs::metadata(path).map_err(|e| format!("Couldn't open that file: {e}"))?.len();
+    let size = std::fs::metadata(path).map_err(|e| crate::i18n::Msg::new("tools.spray.couldntOpenThatFile", "Couldn't open that file: {{reason}}").arg("reason", &e).en())?.len();
     if size > MAX_FILE {
-        return Err(format!("That picture is too big ({} MB). Pick one under {} MB.", size >> 20, MAX_FILE >> 20));
+        return Err(crate::i18n::Msg::new("tools.spray.thatPictureIsTooBig", "That picture is too big ({{size}} MB). Pick one under {{maxMb}} MB.").arg("size", &(size >> 20)).arg("maxMb", &(MAX_FILE >> 20)).en());
     }
-    let mut r = image::ImageReader::open(path).map_err(|e| format!("Couldn't open that file: {e}"))?.with_guessed_format().map_err(|e| format!("Couldn't open that file: {e}"))?;
+    let mut r = image::ImageReader::open(path).map_err(|e| crate::i18n::Msg::new("tools.spray.couldntOpenThatFile", "Couldn't open that file: {{reason}}").arg("reason", &e).en())?.with_guessed_format().map_err(|e| crate::i18n::Msg::new("tools.spray.couldntOpenThatFile", "Couldn't open that file: {{reason}}").arg("reason", &e).en())?;
     let mut limits = image::Limits::default();
     limits.max_image_width = Some(MAX_SIDE);
     limits.max_image_height = Some(MAX_SIDE);
     r.limits(limits);
     if r.format().is_none() {
-        return Err("That isn't a picture Loner-Strike can read. Use a PNG, JPEG, BMP, TGA or WebP file.".into());
+        return Err(crate::i18n::Msg::new("caps.thatIsntAPictureLoner", "That isn't a picture Loner-Strike can read. Use a PNG, JPEG, BMP, TGA or WebP file.").en().into());
     }
     let img = r.decode().map_err(|e| match e {
         image::ImageError::Limits(_) => format!("That picture is too big. Pick one under {MAX_SIDE}x{MAX_SIDE} pixels."),
@@ -198,9 +198,9 @@ fn put(app: &Path, game: &str, dir: &Path, bytes: &[u8], lock: bool, backup: boo
     if target.is_file() {
         if backup {
             let b = backup_dir(app);
-            std::fs::create_dir_all(&b).map_err(|e| format!("Couldn't keep a copy of your old spray: {e}"))?;
+            std::fs::create_dir_all(&b).map_err(|e| crate::i18n::Msg::new("tools.spray.couldntKeepCopyOld", "Couldn't keep a copy of your old spray: {{reason}}").arg("reason", &e).en())?;
             let ms = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_millis()).unwrap_or(0);
-            std::fs::copy(&target, b.join(format!("{game}-{ms:015}.wad"))).map_err(|e| format!("Couldn't keep a copy of your old spray: {e}"))?;
+            std::fs::copy(&target, b.join(format!("{game}-{ms:015}.wad"))).map_err(|e| crate::i18n::Msg::new("tools.spray.couldntKeepCopyOld", "Couldn't keep a copy of your old spray: {{reason}}").arg("reason", &e).en())?;
             for old in backups(app, game).into_iter().skip(KEEP) {
                 let _ = std::fs::remove_file(old);
             }
@@ -253,26 +253,26 @@ pub fn install(hl: &Path, app: &Path, img: &RgbaImage, choice: &Choice, games: &
     let bytes = wadwrite::write_wad(&spray).map_err(|e| e.to_string())?;
     let dirs: Vec<_> = game_dirs(hl).into_iter().filter(|(g, ..)| games.is_empty() || games.iter().any(|w| w == g)).collect();
     if dirs.is_empty() {
-        return Err("Couldn't find Counter-Strike 1.6 or Condition Zero on this computer.".into());
+        return Err(crate::i18n::Msg::new("tools.spray.couldntFindCounterStrike", "Couldn't find Counter-Strike 1.6 or Condition Zero on this computer.").en().into());
     }
     let mut done = Vec::new();
     for (g, label, dir) in dirs {
         put(app, g, &dir, &bytes, lock, true)?;
         done.push(label);
     }
-    Ok(json!({"ok": true, "installed": done, "message": "Spray installed. Press T in game to spray it."}))
+    Ok(json!({"ok": true, "installed": done, "message": crate::i18n::Msg::new("tools.spray.sprayInstalledPressGame", "Spray installed. Press T in game to spray it.").en()}))
 }
 
 /// Puts the newest kept spray back in one game folder (and forgets that copy, so doing it
 /// again goes one further back).
 pub fn restore(hl: &Path, app: &Path, game: &str) -> Result<Value, String> {
     let Some((g, label, dir)) = game_dirs(hl).into_iter().find(|(g, ..)| *g == game) else {
-        return Err("That game isn't on this computer.".into());
+        return Err(crate::i18n::Msg::new("tools.playercfg.gameNotHere", "That game isn't on this computer.").en().into());
     };
     let Some(newest) = backups(app, g).into_iter().next() else {
-        return Err(format!("There's no earlier spray kept for {label}."));
+        return Err(crate::i18n::Msg::new("tools.spray.theresNoEarlierSprayKept", "There's no earlier spray kept for {{label}}.").arg("label", &label).en());
     };
-    let bytes = std::fs::read(&newest).map_err(|e| format!("Couldn't read the copy of your old spray: {e}"))?;
+    let bytes = std::fs::read(&newest).map_err(|e| crate::i18n::Msg::new("tools.spray.couldntReadCopyOld", "Couldn't read the copy of your old spray: {{reason}}").arg("reason", &e).en())?;
     // the old file as it was, writable too (QA4-T2 F3: a read-only one left behind made picking
     // a spray in the game's Options fail without a word); the copy keeps the old file's mode
     let lock = is_read_only(&newest);
@@ -281,7 +281,7 @@ pub fn restore(hl: &Path, app: &Path, game: &str) -> Result<Value, String> {
         let _ = set_read_only(&newest, false);
     }
     let _ = std::fs::remove_file(&newest);
-    Ok(json!({"ok": true, "message": format!("Your previous spray is back in {label}.")}))
+    Ok(json!({"ok": true, "message": crate::i18n::Msg::new("tools.spray.yourPreviousSprayIsBack", "Your previous spray is back in {{label}}.").arg("label", &label).en()}))
 }
 
 // ---- the composer: a drawn spray, saved compositions -----------------------------------
@@ -290,9 +290,9 @@ pub fn restore(hl: &Path, app: &Path, game: &str) -> Result<Value, String> {
 pub fn use_drawn(name: &str, data_url: &str) -> Result<Value, String> {
     let b64 = data_url.strip_prefix("data:image/png;base64,").ok_or("The drawn spray wasn't a PNG.")?;
     if b64.len() > MAX_USE {
-        return Err("The drawn spray is too big.".into());
+        return Err(crate::i18n::Msg::new("tools.spray.theDrawnSprayIsToo", "The drawn spray is too big.").en().into());
     }
-    let bytes = base64::engine::general_purpose::STANDARD.decode(b64.trim()).map_err(|_| "The drawn spray was damaged.".to_string())?;
+    let bytes = base64::engine::general_purpose::STANDARD.decode(b64.trim()).map_err(|_| crate::i18n::Msg::new("tools.spray.theDrawnSprayWasDamaged", "The drawn spray was damaged.").en())?;
     let mut r = image::ImageReader::with_format(std::io::Cursor::new(bytes), image::ImageFormat::Png);
     let mut limits = image::Limits::default();
     limits.max_image_width = Some(2048);
@@ -324,7 +324,7 @@ fn design_id_ok(id: &str) -> bool {
 
 fn design_path(app: &Path, id: &str) -> Result<PathBuf, String> {
     if !design_id_ok(id) {
-        return Err("That design isn't there any more.".into());
+        return Err(crate::i18n::Msg::new("tools.spray.designIsntMore", "That design isn't there any more.").en().into());
     }
     Ok(designs_dir(app).join(format!("{id}.json")))
 }
@@ -353,7 +353,7 @@ pub fn open_design(app: &Path, id: &str) -> Result<Value, String> {
     let p = design_path(app, id)?;
     // [Caps] never bigger than save_design lets through
     let bytes = crate::caps::read_file(&p, "design", MAX_DESIGN as u64 + 4096).map_err(|e| if e.contains("too big") { e } else { "That design isn't there any more.".to_string() })?;
-    let mut d: Value = serde_json::from_slice(&bytes).map_err(|_| "That design's file is damaged.".to_string())?;
+    let mut d: Value = serde_json::from_slice(&bytes).map_err(|_| crate::i18n::Msg::new("tools.spray.thatDesignsFileIsDamaged", "That design's file is damaged.").en())?;
     d["id"] = json!(id);
     Ok(d)
 }
@@ -379,13 +379,13 @@ fn designs_bytes(dir: &Path, except: Option<&Path>) -> (usize, u64) {
 /// (MAX_DESIGN bytes each with its pictures, MAX_DESIGNS_BYTES in all; any number of designs).
 pub fn save_design(app: &Path, id: Option<&str>, name: &str, doc: Value, thumb: Option<&str>) -> Result<Value, String> {
     if !doc.is_object() {
-        return Err("Nothing to save.".into());
+        return Err(crate::i18n::Msg::new("tools.spray.nothingToSave", "Nothing to save.").en().into());
     }
     let dir = designs_dir(app);
     let id = match id {
         Some(i) => {
             if !design_path(app, i)?.is_file() {
-                return Err("That design isn't there any more. Save it as a new one.".into());
+                return Err(crate::i18n::Msg::new("tools.spray.designIsntMoreSave", "That design isn't there any more. Save it as a new one.").en().into());
             }
             i.to_string()
         }
@@ -407,25 +407,25 @@ pub fn save_design(app: &Path, id: Option<&str>, name: &str, doc: Value, thumb: 
     let thumb = thumb.filter(|t| t.starts_with("data:image/png;base64,") && t.len() < 512 << 10);
     let body = serde_json::to_vec(&json!({"name": name, "updated": updated, "thumb": thumb, "doc": doc})).map_err(|e| e.to_string())?;
     if body.len() > MAX_DESIGN {
-        return Err(format!("This design is too big to save ({} MB). Use smaller pictures.", body.len() >> 20));
+        return Err(crate::i18n::Msg::new("tools.spray.thisDesignIsTooBig", "This design is too big to save ({{body}} MB). Use smaller pictures.").arg("body", &(body.len() >> 20)).en());
     }
     let (_, bytes) = designs_bytes(&dir, Some(&p));
     if bytes + body.len() as u64 > MAX_DESIGNS_BYTES {
-        return Err(format!("Your saved designs take up {} MB, the most kept. Delete some first.", MAX_DESIGNS_BYTES >> 20));
+        return Err(crate::i18n::Msg::new("tools.spray.savedDesignsTakeMb", "Your saved designs take up {{maxMb}} MB, the most kept. Delete some first.").arg("maxMb", &(MAX_DESIGNS_BYTES >> 20)).en());
     }
-    std::fs::create_dir_all(&dir).map_err(|e| format!("Couldn't save the design: {e}"))?;
+    std::fs::create_dir_all(&dir).map_err(|e| crate::i18n::Msg::new("tools.spray.couldntSaveTheDesign", "Couldn't save the design: {{reason}}").arg("reason", &e).en())?;
     let tmp = dir.join(format!("{id}.json.new"));
-    std::fs::write(&tmp, &body).map_err(|e| format!("Couldn't save the design: {e}"))?;
+    std::fs::write(&tmp, &body).map_err(|e| crate::i18n::Msg::new("tools.spray.couldntSaveTheDesign", "Couldn't save the design: {{reason}}").arg("reason", &e).en())?;
     if let Err(e) = std::fs::rename(&tmp, &p) {
         let _ = std::fs::remove_file(&tmp);
-        return Err(format!("Couldn't save the design: {e}"));
+        return Err(crate::i18n::Msg::new("tools.spray.couldntSaveTheDesign", "Couldn't save the design: {{reason}}").arg("reason", &e).en());
     }
     Ok(json!({"ok": true, "id": id, "name": name, "updated": updated}))
 }
 
 pub fn delete_design(app: &Path, id: &str) -> Result<Value, String> {
     let p = design_path(app, id)?;
-    std::fs::remove_file(&p).map_err(|_| "That design isn't there any more.".to_string())?;
+    std::fs::remove_file(&p).map_err(|_| crate::i18n::Msg::new("tools.spray.designIsntMore", "That design isn't there any more.").en())?;
     Ok(json!({"ok": true}))
 }
 

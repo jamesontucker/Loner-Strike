@@ -1,4 +1,5 @@
 // The two games, and how well the bots handle each mode: one place for every page.
+import { tr, useLang } from "./i18n";
 
 export type GameId = "cstrike" | "czero";
 
@@ -15,27 +16,27 @@ export const BOT_RATING: Record<string, BotRating> = {
   hns: "ok", deathrun: "ok", jailbreak: "ok", match: "great", surf: "ok", soccerjam: "great", basebuilder: "weak", kreedz: "none",
 };
 
-export const BOT_NOTE: Record<BotRating, string> = { great: "Bots play this well", ok: "Bots are so-so", weak: "Best with a friend", none: "Solo, no bots" };
+// The text below is in the current language: these are live bindings, rebuilt when the
+// language changes (importers read them at render time).
+const STYLE_ORDER = ["0", "4", "1", "8", "9", "2", "10", "3", "5", "7", "6"];
+export let BOT_NOTE: Record<BotRating, string> = { great: "", ok: "", weak: "", none: "" };
 
 /** What the bot rating badges mean (their "?" or hover text). */
-export const BOT_RATING_INFO = "How well bots play each mode. Some modes are made for people, so bots are weak or missing there.";
+export let BOT_RATING_INFO = "";
 
 /** Bot styles (gm_botstyle), in the order the in-game menu shows them. */
 // Original first, then easiest to hardest (Mixed and LAN party are mixes of levels, about Pub to
 // Matchmaking on average; Old-timers mostly Veteran level with a few a notch below)
-export const BOT_STYLES: [string, string][] = [["0", "Original"], ["4", "Newbie lobby"], ["1", "Pub server"], ["8", "Mixed lobby"], ["9", "LAN party"], ["2", "Matchmaking"], ["10", "Old-timers"], ["3", "Veterans"], ["5", "Locked in"], ["7", "Gods"], ["6", "Hackers"]];
+export let BOT_STYLES: [string, string][] = [];
 
 /** What each bot style is like, by gm_botstyle value. */
-export const BOT_STYLE_NOTE: Record<string, string> = {
-  "0": "The game's stock bots, unchanged: robotic and predictable",
-  "4": "New players: slow to react, they spray and miss a lot",
-  "1": "A typical public server: a few sharp players, most average, some bad",
-  "8": "Everyone different, from new to very good. A regular keeps their level",
-  "9": "Friends at a LAN: every level, lots of banter, and they play together",
-  "2": "Solid players who work as a team",
-  "3": "Experienced: quick, accurate, short bursts",
-  "10": "Good aim, slow and methodical. They camp a lot and rarely talk",
-  "5": "Very good and focused. They bunnyhop between fights",
-  "6": "A hacking server: everyone cheats (wallhacks, aimbots, spinbots, triggerbots), each their own way",
-  "7": "Everything maxed. Nearly every bullet near you is a headshot",
+export let BOT_STYLE_NOTE: Record<string, string> = {};
+
+const relabel = () => {
+  BOT_NOTE = { great: tr("games:botNote.great"), ok: tr("games:botNote.ok"), weak: tr("games:botNote.weak"), none: tr("games:botNote.none") };
+  BOT_RATING_INFO = tr("games:botRatingInfo");
+  BOT_STYLES = STYLE_ORDER.map((v) => [v, tr(`games:botStyle.${v}`)]);
+  BOT_STYLE_NOTE = Object.fromEntries(STYLE_ORDER.map((v) => [v, tr(`games:botStyleNote.${v}`)]));
 };
+relabel();
+useLang.subscribe(relabel);

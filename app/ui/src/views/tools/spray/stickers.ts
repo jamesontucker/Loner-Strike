@@ -1,3 +1,5 @@
+import { tr, type Vars } from "../../../i18n";
+const tx = (k: string, v?: Vars) => tr(k, v, "spray");
 // The composer's built-in stickers: simple shapes drawn for Loner-Strike, each a path in a
 // 100×100 box centred on 0,0 (so it turns and scales about its middle). `stroke` draws the
 // path as lines that wide instead of filling it; `aspect` is height / width; `fill` "nonzero" lets
@@ -138,11 +140,11 @@ function wing(p: Path2D, side: 1 | -1, aspect: number) {
   poly(p, side === 1 ? pts : pts.map(([x, y]) => [-x, y] as [number, number]).reverse(), aspect);
 }
 
-export const STICKERS: Sticker[] = [
-  { id: "splat", label: "Splat", colour: "#d23a2a", path: once("splat", splat) },
+export const STICKERS = (): Sticker[] => ([
+  { id: "splat", label: tx("splat"), colour: "#d23a2a", path: once("splat", splat) },
   {
     id: "skull",
-    label: "Skull",
+    label: tx("skull"),
     colour: "#f1ead8",
     aspect: 1.1,
     path: once("skull", (p) => {
@@ -173,11 +175,11 @@ export const STICKERS: Sticker[] = [
       for (const x of [-15, -5, 5]) p.rect(x, 33, 8, 10);
     }),
   },
-  { id: "star", label: "Star", colour: "#f2c230", path: once("star", (p) => star(p, 5, 50, 21)) },
-  { id: "burst", label: "Burst", colour: "#ff7818", path: once("burst", (p) => star(p, 14, 50, 36)) },
+  { id: "star", label: tx("star"), colour: "#f2c230", path: once("star", (p) => star(p, 5, 50, 21)) },
+  { id: "burst", label: tx("burst"), colour: "#ff7818", path: once("burst", (p) => star(p, 14, 50, 36)) },
   {
     id: "heart",
-    label: "Heart",
+    label: tx("heart"),
     colour: "#e0405a",
     aspect: 0.9,
     path: once("heart", (p) => {
@@ -191,7 +193,7 @@ export const STICKERS: Sticker[] = [
   },
   {
     id: "bolt",
-    label: "Bolt",
+    label: tx("bolt"),
     colour: "#ffd23c",
     aspect: 1.4,
     path: once("bolt", (p) => {
@@ -206,7 +208,7 @@ export const STICKERS: Sticker[] = [
   },
   {
     id: "flame",
-    label: "Flame",
+    label: tx("flame"),
     colour: "#ff6a1a",
     aspect: 1.25,
     path: once("flame", (p) => {
@@ -222,7 +224,7 @@ export const STICKERS: Sticker[] = [
   },
   {
     id: "crown",
-    label: "Crown",
+    label: tx("crown"),
     colour: "#f2c230",
     aspect: 0.75,
     path: once("crown", (p) => {
@@ -239,7 +241,7 @@ export const STICKERS: Sticker[] = [
   },
   {
     id: "shield",
-    label: "Shield",
+    label: tx("shield"),
     colour: "#3a6ea8",
     aspect: 1.15,
     path: once("shield", (p) => {
@@ -252,7 +254,7 @@ export const STICKERS: Sticker[] = [
   },
   {
     id: "target",
-    label: "Crosshair",
+    label: tx("crosshair"),
     colour: "#3ce05a",
     stroke: 7,
     path: once("target", (p) => {
@@ -264,10 +266,10 @@ export const STICKERS: Sticker[] = [
       }
     }),
   },
-  { id: "circle", label: "Circle", colour: "#ff7818", path: once("circle", (p) => circle(p, 0, 0, 50)) },
+  { id: "circle", label: tx("circle"), colour: "#ff7818", path: once("circle", (p) => circle(p, 0, 0, 50)) },
   {
     id: "ring",
-    label: "Ring",
+    label: tx("ring"),
     colour: "#ffffff",
     path: once("ring", (p) => {
       circle(p, 0, 0, 50);
@@ -276,7 +278,7 @@ export const STICKERS: Sticker[] = [
   },
   {
     id: "square",
-    label: "Square",
+    label: tx("square"),
     colour: "#2a2a2a",
     path: once("square", (p) => {
       p.roundRect(-50, -50, 100, 100, 10);
@@ -284,7 +286,7 @@ export const STICKERS: Sticker[] = [
   },
   {
     id: "diamond",
-    label: "Diamond",
+    label: tx("diamond"),
     colour: "#38b4c8",
     path: once("diamond", (p) => {
       p.moveTo(0, -50);
@@ -296,7 +298,7 @@ export const STICKERS: Sticker[] = [
   },
   {
     id: "triangle",
-    label: "Triangle",
+    label: tx("triangle"),
     colour: "#f2c230",
     aspect: 0.88,
     path: once("triangle", (p) => {
@@ -308,7 +310,7 @@ export const STICKERS: Sticker[] = [
   },
   {
     id: "arrow",
-    label: "Arrow",
+    label: tx("arrow"),
     colour: "#ffffff",
     aspect: 0.6,
     path: once("arrow", (p) => {
@@ -324,7 +326,7 @@ export const STICKERS: Sticker[] = [
   },
   {
     id: "bubble",
-    label: "Speech",
+    label: tx("speech"),
     colour: "#ffffff",
     aspect: 0.8,
     path: once("bubble", (p) => {
@@ -339,7 +341,7 @@ export const STICKERS: Sticker[] = [
   },
   {
     id: "banner",
-    label: "Banner",
+    label: tx("banner"),
     colour: "#b02a2a",
     aspect: 0.32,
     path: once("banner", (p) => {
@@ -354,7 +356,7 @@ export const STICKERS: Sticker[] = [
   },
   {
     id: "wings",
-    label: "Wings",
+    label: tx("wings"),
     colour: "#e2b23c",
     aspect: 0.6,
     path: once("wings", (p) => {
@@ -364,7 +366,7 @@ export const STICKERS: Sticker[] = [
   },
   {
     id: "rifles",
-    label: "Crossed rifles",
+    label: tx("crossedRifles"),
     colour: "#e8e0c8",
     fill: "nonzero",
     path: once("rifles", (p) => {
@@ -374,7 +376,7 @@ export const STICKERS: Sticker[] = [
   },
   {
     id: "bomb",
-    label: "Bomb",
+    label: tx("bomb"),
     colour: "#c9b27a",
     aspect: 0.72,
     path: once("bomb", (p) => {
@@ -390,7 +392,7 @@ export const STICKERS: Sticker[] = [
   },
   {
     id: "drips",
-    label: "Paint drips",
+    label: tx("paintDrips"),
     colour: "#d23a2a",
     aspect: 0.5,
     path: once("drips", (p) => {
@@ -412,7 +414,7 @@ export const STICKERS: Sticker[] = [
   },
   {
     id: "can",
-    label: "Spray can",
+    label: tx("spray"),
     colour: "#3ab0e0",
     aspect: 1.4,
     path: once("can", (p) => {
@@ -425,7 +427,7 @@ export const STICKERS: Sticker[] = [
   },
   {
     id: "laurel",
-    label: "Laurel",
+    label: tx("laurel"),
     colour: "#e2b23c",
     fill: "nonzero",
     path: once("laurel", (p) => {
@@ -445,7 +447,7 @@ export const STICKERS: Sticker[] = [
   },
   {
     id: "chevrons",
-    label: "Chevrons",
+    label: tx("chevrons"),
     colour: "#f2c230",
     path: once("chevrons", (p) => {
       for (const y of [-34, -4, 26]) poly(p, [[-46, y], [0, y - 20], [46, y], [46, y + 16], [0, y - 4], [-46, y + 16]]);
@@ -453,7 +455,7 @@ export const STICKERS: Sticker[] = [
   },
   {
     id: "plate",
-    label: "Plate",
+    label: tx("plate"),
     colour: "#f2c230",
     aspect: 0.62,
     path: once("plate", (p) => {
@@ -467,7 +469,7 @@ export const STICKERS: Sticker[] = [
         }
     }),
   },
-  { id: "pixel-heart", label: "Pixel heart", colour: "#e8344a", aspect: PIXEL_HEART.length / PIXEL_HEART[0].length, path: once("pixel-heart", pixels(PIXEL_HEART)) },
-  { id: "pixel-skull", label: "Pixel skull", colour: "#f1ead8", aspect: PIXEL_SKULL.length / PIXEL_SKULL[0].length, path: once("pixel-skull", pixels(PIXEL_SKULL)) },
-  { id: "pixel-star", label: "Pixel star", colour: "#ffd23c", aspect: PIXEL_STAR.length / PIXEL_STAR[0].length, path: once("pixel-star", pixels(PIXEL_STAR)) },
-];
+  { id: "pixel-heart", label: tx("pixelHeart"), colour: "#e8344a", aspect: PIXEL_HEART.length / PIXEL_HEART[0].length, path: once("pixel-heart", pixels(PIXEL_HEART)) },
+  { id: "pixel-skull", label: tx("pixelSkull"), colour: "#f1ead8", aspect: PIXEL_SKULL.length / PIXEL_SKULL[0].length, path: once("pixel-skull", pixels(PIXEL_SKULL)) },
+  { id: "pixel-star", label: tx("pixelStar"), colour: "#ffd23c", aspect: PIXEL_STAR.length / PIXEL_STAR[0].length, path: once("pixel-star", pixels(PIXEL_STAR)) },
+]);

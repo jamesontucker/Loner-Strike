@@ -21,6 +21,8 @@ import { Info } from "../../../ui";
 import { MenuButton, type MenuItem } from "./Menu";
 import { useResetDefaults } from "./resetDefaults";
 import "./ux.css";
+import { tr, Trans, type Vars } from "../../../i18n";
+const tx = (k: string, v?: Vars) => tr(k, v, "toolsCommon");
 
 export type BarAction = {
   label: ReactNode;
@@ -116,7 +118,7 @@ export function ActionBar({ dirty, errors = 0, working, where, info, status, sav
       root.style.removeProperty("--tl-ab-h");
     };
   }, []);
-  const saving = save?.busyLabel ?? "Saving…";
+  const saving = save?.busyLabel ?? tx("saving");
 
   const words = status ?? (
     busy ? (
@@ -126,19 +128,19 @@ export function ActionBar({ dirty, errors = 0, working, where, info, status, sav
       </span>
     ) : errors > 0 ? (
       <span className="tl-ab-state error">
-        {errors} thing{errors === 1 ? "" : "s"} to fix before saving
+        <Trans t={tx} k="thingToFixBeforeSaving" vars={{ errors, count: errors }} />
       </span>
     ) : dirty ? (
       <span className="tl-ab-state dirty">
         <span className="tl-ab-dot" aria-hidden="true" />
-        Unsaved changes
+        {tx("unsavedChanges")}
       </span>
     ) : saved ? (
       <span className="tl-ab-state saved">
-        <Tick /> Saved
+        <Tick /> {tx("saved")}
       </span>
     ) : (
-      <span className="tl-ab-state">No unsaved changes</span>
+      <span className="tl-ab-state">{tx("noUnsavedChanges")}</span>
     )
   );
 
@@ -148,7 +150,7 @@ export function ActionBar({ dirty, errors = 0, working, where, info, status, sav
   if (reset && resetter.available) menu.push({ label: resetter.label, onClick: resetter.open, disabled: busy, danger: true, separator: menu.length > 0 });
 
   return (
-    <div ref={bar} className={`tl-actionbar ${className}`} role="region" aria-label="Save">
+    <div ref={bar} className={`tl-actionbar ${className}`} role="region" aria-label={tx("save")}>
       <div className="tl-ab-row">
         <div className="tl-ab-status" aria-live="polite">
           {words}
@@ -158,7 +160,7 @@ export function ActionBar({ dirty, errors = 0, working, where, info, status, sav
         <div className="tl-ab-actions">
           {undo && dirty && (
             <button type="button" className="btn" disabled={busy} onClick={() => undo()}>
-              Undo changes
+              {tx("undoChanges")}
             </button>
           )}
           {actions
@@ -166,12 +168,12 @@ export function ActionBar({ dirty, errors = 0, working, where, info, status, sav
             .map((a, i) => (
               <BarButton key={i} a={a} working={working} busy={busy} />
             ))}
-          {menu.length > 0 && <MenuButton label="More" items={menu} side="top" align="end" title="More actions" />}
+          {menu.length > 0 && <MenuButton label={tx("more")} items={menu} side="top" align="end" title={tx("moreActions")} />}
           {save && (
             <BarButton
               primary
               a={{
-                label: save.label ?? "Save",
+                label: save.label ?? tx("save"),
                 busyLabel: saving,
                 title: save.title,
                 disabled: save.disabled ?? (!dirty || errors > 0),

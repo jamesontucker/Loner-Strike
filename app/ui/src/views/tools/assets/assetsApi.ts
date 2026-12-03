@@ -5,6 +5,8 @@
 import { useQuery } from "@tanstack/react-query";
 import { get as json, getBytes, post } from "../common/api";
 import { readLsmb } from "../viewer/bundle";
+import { tr, type Vars } from "../../../i18n";
+const tx = (k: string, v?: Vars) => tr(k, v, "assets");
 
 export type WadInfo = { folder: string; name: string; size: number; textures?: number; custom: boolean; stock: boolean; error?: string };
 export type WadTexture = { name: string; width: number; height: number; kind: "texture" | "decal" };
@@ -65,30 +67,30 @@ export type ModelBundle = {
   bounds: [[number, number, number], [number, number, number]];
 };
 
-const DAMAGED = "This model couldn't be read. The file may be damaged.";
+const DAMAGED = () => tr("assets:damagedModel");
 
 // (a model that isn't there or can't be read: the app's words, else DAMAGED)
-const fetchBin = (path: string, signal?: AbortSignal) => getBytes(path, signal, DAMAGED);
+const fetchBin = (path: string, signal?: AbortSignal) => getBytes(path, signal, DAMAGED());
 
 export async function getModel(m: { folder: string; path: string }, signal?: AbortSignal): Promise<ModelBundle> {
-  const { header: h, get } = readLsmb(await fetchBin(`/api/tools/assets/model?${modelQuery(m)}`, signal), DAMAGED);
+  const { header: h, get } = readLsmb(await fetchBin(`/api/tools/assets/model?${modelQuery(m)}`, signal), DAMAGED());
   const f32 = (n: string) => {
     const a = get(n);
-    if (!(a instanceof Float32Array)) throw new Error(DAMAGED);
+    if (!(a instanceof Float32Array)) throw new Error(DAMAGED());
     return a;
   };
   const u16 = (n: string) => {
     const a = get(n);
-    if (!(a instanceof Uint16Array)) throw new Error(DAMAGED);
+    if (!(a instanceof Uint16Array)) throw new Error(DAMAGED());
     return a;
   };
   const indices = get("indices");
-  if (!(indices instanceof Uint32Array)) throw new Error(DAMAGED);
+  if (!(indices instanceof Uint32Array)) throw new Error(DAMAGED());
   const positions = f32("positions");
   const verts = positions.length / 3;
-  for (let i = 0; i < indices.length; i++) if (indices[i] >= verts) throw new Error(DAMAGED);
+  for (let i = 0; i < indices.length; i++) if (indices[i] >= verts) throw new Error(DAMAGED());
   const draws = (Array.isArray(h.draws) ? h.draws : []) as ModelDraw[];
-  if (draws.some((d) => d.start < 0 || d.count < 0 || d.start + d.count > indices.length)) throw new Error(DAMAGED);
+  if (draws.some((d) => d.start < 0 || d.count < 0 || d.start + d.count > indices.length)) throw new Error(DAMAGED());
   const b = h.bounds as ModelBundle["bounds"] | undefined;
   return {
     name: String(h.name ?? ""),
@@ -114,7 +116,7 @@ export async function getModel(m: { folder: string; path: string }, signal?: Abo
 export type Animation = { fps: number; frames: number; bones: number; loop: boolean; data: Float32Array };
 
 export async function getAnimation(m: { folder: string; path: string }, seq: number, signal?: AbortSignal): Promise<Animation> {
-  const msg = "That animation couldn't be read.";
+  const msg = tx("animationCouldntRead");
   const { header: h, get } = readLsmb(await fetchBin(`/api/tools/assets/model/anim?${modelQuery(m)}&seq=${seq}`, signal), msg);
   const data = get("frames");
   const frames = Number(h.frames) || 0, bones = Number(h.bones) || 0;

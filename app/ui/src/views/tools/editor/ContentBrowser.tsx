@@ -55,20 +55,21 @@ import { useNav } from "../../../store";
 import type { Vec3 } from "../viewer/coords";
 import { MakeSpriteButton } from "../common/SpriteMaker"; // T1fix
 import "./p5.css";
+import { fmtNumber, useLang, tr } from "../../../i18n";
 
 const GetMore = lazy(() => import("../../GetMore").then((m) => ({ default: m.GetMore })));
 const ModelPreview = lazy(() => import("./ModelPreview"));
 
 type Section = AssetKind | "texture" | "prefab" | "gamebanana";
 const SECTIONS: { id: Section; label: string }[] = [
-  { id: "model", label: "Models" },
-  { id: "sprite", label: "Sprites" },
-  { id: "sound", label: "Sounds" },
-  { id: "texture", label: "Textures" },
-  { id: "prefab", label: "Prefabs" },
+  { id: "model", get label() { return tr("editor:contentBrowser.models"); } },
+  { id: "sprite", get label() { return tr("editor:contentBrowser.sprites"); } },
+  { id: "sound", get label() { return tr("editor:contentBrowser.sounds"); } },
+  { id: "texture", get label() { return tr("editor:contentBrowser.textures"); } },
+  { id: "prefab", get label() { return tr("editor:contentBrowser.prefabs"); } },
   { id: "gamebanana", label: "GameBanana" },
 ];
-const SOURCE_LABEL: Record<string, string> = { game: "The game's own", downloaded: "Downloaded", community: "Community", mine: "Yours (next to the project)", other: "Other files in the game" };
+const SOURCE_LABEL: Record<string, string> = { get game() { return tr("editor:contentBrowser.theGamesOwn"); }, get downloaded() { return tr("editor:contentBrowser.sourceDownloaded"); }, get community() { return tr("editor:contentBrowser.sourceCommunity"); }, get mine() { return tr("editor:contentBrowser.yoursNextToTheProject"); }, get other() { return tr("editor:contentBrowser.otherFilesInTheGame"); } };
 
 const pref = (k: string, f: string) => {
   try {
@@ -84,7 +85,7 @@ const keep = (k: string, v: string) => {
     /* private window */
   }
 };
-const kb = (n: number) => (n >= 1048576 ? `${(n / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`);
+const kb = (n: number) => (n >= 1048576 ? tr("common:units.mb", { n: fmtNumber(n / 1048576, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) }) : tr("common:units.kb", { n: fmtNumber(Math.max(1, Math.round(n / 1024))) }));
 
 /** What a tile drags onto the map ("asset:<kind>:<folder>:<path>", extras.ts places it). */
 export const assetDragId = (a: AssetItem) => `asset:${a.kind}:${a.folder}:${a.path}`;
@@ -127,9 +128,9 @@ function Thumb({ a, size }: { a: AssetItem; size: number }) {
       ) : url ? (
         <img src={url} alt="" draggable={false} />
       ) : url === null ? (
-        <span className="muted small-note">No picture</span>
+        <span className="muted small-note">{tr("editor:contentBrowser.noPicture")}</span>
       ) : (
-        <span className="spinner" aria-label="Drawing the model" />
+        <span className="spinner" aria-label={tr("editor:contentBrowser.drawingTheModel")} />
       )}
     </div>
   );
@@ -140,6 +141,7 @@ const play = (path: string) => toggleSound(path);
 // ---- the browser -------------------------------------------------------------------------------
 
 function ContentBrowserView({ drawer }: { drawer?: boolean }) {
+  useLang((l) => l.lang); // memo'd: re-render when the language changes
   const [section, setSection] = useState<Section>(() => pref("ls.editor.content.section", "model") as Section);
   const [source, setSource] = useState("all");
   const [q, setQ] = useState("");
@@ -258,8 +260,8 @@ function ContentBrowserView({ drawer }: { drawer?: boolean }) {
   // Parity A: files into the project's folder; a name that's taken asks before taking a new one
   const runImport = async (picked: File[]) => {
     const files = picked.filter((f) => /\.(mdl|spr|wav|mp3|ogg|oga|flac|wad)$/i.test(f.name));
-    const skipped = picked.filter((f) => !files.includes(f)).map((f) => ({ name: f.name, why: "only models (.mdl), sprites (.spr), sounds (.wav .mp3 .ogg .flac) and texture files (.wad) can be imported" }));
-    if (!files.length) return setSummary({ refused: skipped, message: "Nothing imported." });
+    const skipped = picked.filter((f) => !files.includes(f)).map((f) => ({ name: f.name, why: tr("editor:contentBrowser.onlyModelsMdlSpritesSpr") }));
+    if (!files.length) return setSummary({ refused: skipped, get message() { return tr("editor:contentBrowser.nothingImported"); } });
     setImporting(true);
     setSummary(null);
     try {
@@ -267,7 +269,7 @@ function ContentBrowserView({ drawer }: { drawer?: boolean }) {
       let r = await importFiles(data);
       if (r.taken?.length && !r.error && !r.needProject) {
         const names = r.taken.map((t) => `${t.path} (as ${t.suggest})`).join(", ");
-        if (await askRename(`${r.taken.length === 1 ? "This file is" : "These files are"} in the project already: ${names}. Import under the new name${r.taken.length === 1 ? "" : "s"}? Nothing there is replaced.`)) {
+        if (await askRename(tr("editor:contentBrowser.alreadyInProject", { count: r.taken.length, names }))) {
           const again = await importFiles(data.filter((d) => r.taken!.some((t) => t.name === d.name)).map((d) => ({ ...d, rename: true })));
           r = { ...r, imported: [...(r.imported ?? []), ...(again.imported ?? [])], renamed: [...(r.renamed ?? []), ...(again.renamed ?? [])], refused: [...(r.refused ?? []), ...(again.refused ?? [])], taken: again.taken ?? [] };
         }
@@ -279,7 +281,7 @@ function ContentBrowserView({ drawer }: { drawer?: boolean }) {
       setImporting(false);
     }
   };
-  const askRename = (text: string) => ask(text, { ok: "Import under new names" });
+  const askRename = (text: string) => ask(text, { get ok() { return tr("editor:contentBrowser.importUnderNewNames"); } });
 
   // Parity A: move, rename, delete your own files; the map's references follow in one undo step
   const fileName = (p: string) => p.slice(p.lastIndexOf("/") + 1);
@@ -294,12 +296,11 @@ function ContentBrowserView({ drawer }: { drawer?: boolean }) {
     const r = await moveFile(a.path, to);
     if (r.error) return setSummary({ error: r.error });
     movedAsset(a.kind, a.path, r.path ?? to);
-    const refs = r.references ? ` ${r.references} place${r.references === 1 ? "" : "s"} in the map updated (Undo puts it all back).` : "";
-    afterFileOp(`Moved to ${r.path}.${refs}`, r.others);
+    afterFileOp(r.references ? tr("editor:contentBrowser.movedToUpdated", { path: r.path, count: r.references }) : tr("editor:contentBrowser.moved", { path: r.path }), r.others);
   };
   const rename = async (a: AssetItem) => {
     const ext = a.path.slice(a.path.lastIndexOf("."));
-    const v = await askText(`Rename ${fileName(a.path)} to:`, { label: "New name", placeholder: fileName(a.path).slice(0, -ext.length), max: 60 }, { ok: "Rename" });
+    const v = await askText(tr("editor:contentBrowser.name", { name: fileName(a.path) }), { get label() { return tr("editor:contentBrowser.newName"); }, placeholder: fileName(a.path).slice(0, -ext.length), max: 60 }, { ok: tr("editor:contentBrowser.rename3") });
     if (!v?.trim()) return;
     const name = v.trim().toLowerCase().endsWith(ext.toLowerCase()) ? v.trim() : `${v.trim()}${ext}`;
     await doMove(a, dirOf(a.path) ? `${dirOf(a.path)}/${name}` : name);
@@ -307,7 +308,7 @@ function ContentBrowserView({ drawer }: { drawer?: boolean }) {
   const moveTo = async (a: AssetItem) => {
     const root = a.path.split("/")[0];
     const opts = [root, ...((folders[a.kind] as string[] | undefined) ?? [])];
-    const v = await askText(`Move ${fileName(a.path)} to which folder? (${opts.join(", ")})`, { label: "Folder", placeholder: root, max: 120 }, { ok: "Move" });
+    const v = await askText(tr("editor:contentBrowser.moveToWhichFolder", { path: fileName(a.path), folders: opts.join(", ") }), { get label() { return tr("editor:contentBrowser.folder"); }, placeholder: root, max: 120 }, { ok: tr("editor:contentBrowser.move") });
     if (!v?.trim()) return;
     const dir = v.trim().replace(/\/+$/, "");
     await doMove(a, `${dir.toLowerCase().startsWith(`${root}/`) || dir === root ? dir : `${root}/${dir}`}/${fileName(a.path)}`);
@@ -319,12 +320,12 @@ function ContentBrowserView({ drawer }: { drawer?: boolean }) {
     if (r.ask) return (setUses(null), setExporting(null), setDelAsk({ a, text: r.ask }));
     setDelAsk(null);
     movedAsset(a.kind, a.path, null);
-    afterFileOp(`Deleted ${r.deleted?.join(", ")}. Undo brings ${r.deleted && r.deleted.length > 1 ? "them" : "it"} back.`);
+    afterFileOp(tr("editor:contentBrowser.deleted", { names: r.deleted?.join(", "), count: r.deleted?.length ?? 1 }));
   };
   const addFolder = async () => {
     if (!kind) return;
     const root = kind === "model" ? "models" : kind === "sprite" ? "sprites" : "sound";
-    const v = await askText(`New folder in ${mineDir ?? root}:`, { label: "Folder name", placeholder: "props", max: 40 }, { ok: "Make it" });
+    const v = await askText(tr("editor:contentBrowser.newFolder2", { folder: mineDir ?? root }), { get label() { return tr("editor:contentBrowser.folderName"); }, placeholder: "props", max: 40 }, { ok: tr("editor:contentBrowser.make") });
     if (!v?.trim()) return;
     const r = await newFolder(kind, `${mineDir ?? root}/${v.trim()}`);
     if (r.error) return setSummary({ error: r.error });
@@ -360,7 +361,7 @@ function ContentBrowserView({ drawer }: { drawer?: boolean }) {
   return (
     <section
       className={`tools-panel p5-cb${drawer ? " in-drawer" : ""}${dropOver ? " drop-over" : ""}`}
-      aria-label="Content browser"
+      aria-label={tr("editor:contentBrowser.contentBrowser")}
       onDragOver={(e) => {
         if (!e.dataTransfer.types.includes("Files")) return;
         e.preventDefault();
@@ -379,7 +380,7 @@ function ContentBrowserView({ drawer }: { drawer?: boolean }) {
     >
       <div className="p5-cb-top">
         <input ref={picker} type="file" accept={IMPORT_TYPES} multiple hidden data-testid="content-import-input" onChange={(e) => { const f = [...(e.target.files ?? [])]; e.target.value = ""; void runImport(f); }} />
-        <div className="seg" role="tablist" aria-label="Content">
+        <div className="seg" role="tablist" aria-label={tr("editor:contentBrowser.content")}>
           {SECTIONS.map((s) => (
             <button key={s.id} type="button" role="tab" aria-selected={section === s.id} aria-pressed={section === s.id} onClick={() => (setSection(s.id), setQ(""), setSource("all"))}>
               {s.label}
@@ -388,8 +389,8 @@ function ContentBrowserView({ drawer }: { drawer?: boolean }) {
         </div>
         {kind && (
           <>
-            <input type="search" className="p5-cb-search" placeholder={`Search ${SECTIONS.find((s) => s.id === section)!.label.toLowerCase()}`} value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search" />
-            <label className="p5-cb-size" title="Thumbnail size">
+            <input type="search" className="p5-cb-search" placeholder={tr(`editor:contentBrowser.searchIn.${kind}`)} value={q} onChange={(e) => setQ(e.target.value)} aria-label={tr("editor:contentBrowser.search")} />
+            <label className="p5-cb-size" title={tr("editor:contentBrowser.thumbnailSize")}>
               <span aria-hidden="true">▫</span>
               <input
                 type="range"
@@ -397,7 +398,7 @@ function ContentBrowserView({ drawer }: { drawer?: boolean }) {
                 max={192}
                 step={8}
                 value={size}
-                aria-label="Thumbnail size"
+                aria-label={tr("editor:contentBrowser.thumbnailSize")}
                 onChange={(e) => {
                   setSize(Number(e.target.value));
                   keep("ls.editor.content.size", e.target.value);
@@ -406,7 +407,7 @@ function ContentBrowserView({ drawer }: { drawer?: boolean }) {
               <span aria-hidden="true">◻</span>
             </label>
             {kind === "sound" && (
-              <label className="editor-check small-note" title="Play a sound when the pointer rests on it">
+              <label className="editor-check small-note" title={tr("editor:contentBrowser.playASound")}>
                 <input
                   type="checkbox"
                   checked={hoverPlay}
@@ -415,14 +416,14 @@ function ContentBrowserView({ drawer }: { drawer?: boolean }) {
                     keep("ls.editor.content.hoverPlay", e.target.checked ? "1" : "0");
                   }}
                 />{" "}
-                Play on hover
+                {tr("editor:contentBrowser.playOnHover")}
               </label>
             )}
-            <button type="button" className="btn small" title="Read the folders again" onClick={() => setRev((n) => n + 1)}>
-              Refresh
+            <button type="button" className="btn small" title={tr("editor:contentBrowser.readTheFoldersAgain")} onClick={() => setRev((n) => n + 1)}>
+              {tr("editor:contentBrowser.refresh")}
             </button>
-            <button type="button" className="btn small" disabled={importing} title="Copy your own models, sprites, sounds or texture files (.mdl .spr .wav .mp3 .ogg .flac .wad) into the project's folder. Sounds become WAVs the game plays well. You can also drop them here." onClick={() => picker.current?.click()}>
-              {importing ? <><span className="spinner" aria-hidden="true" /> Importing…</> : "Import…"}
+            <button type="button" className="btn small" disabled={importing} title={tr("editor:contentBrowser.copyYourOwnModelsSprites")} onClick={() => picker.current?.click()}>
+              {importing ? <><span className="spinner" aria-hidden="true" /> {tr("editor:contentBrowser.importing")}</> : tr("editor:contentBrowser.import")}
             </button>
             <SoundOptions />
             {/* T1fix: a sprite made from pictures goes in like an imported one */}
@@ -435,41 +436,41 @@ function ContentBrowserView({ drawer }: { drawer?: boolean }) {
           <div className="row">
             <strong className="small-note">{summary.error ?? summary.message}</strong>
             <span className="push" />
-            <button type="button" className="btn small icon" aria-label="Close" onClick={() => setSummary(null)}>×</button>
+            <button type="button" className="btn small icon" aria-label={tr("editor:contentBrowser.close")} onClick={() => setSummary(null)}>×</button>
           </div>
           {summary.needProject && (
             <div className="row wrap">
-              <button type="button" className="btn small primary" onClick={() => void useEditor.getState().file("save")}>Save the project…</button>
-              <button type="button" className="btn small" onClick={() => useNav.getState().go("tools", "assets")}>Tools › Add your own</button>
+              <button type="button" className="btn small primary" onClick={() => void useEditor.getState().file("save")}>{tr("editor:contentBrowser.saveTheProject")}</button>
+              <button type="button" className="btn small" onClick={() => useNav.getState().go("tools", "assets")}>{tr("editor:contentBrowser.toolsAddYourOwn")}</button>
             </div>
           )}
           <ul className="small-note">
-            {(summary.imported ?? []).map((x) => <li key={`i${x.path}`}>Imported {x.path}{x.converted ? ` (${x.converted})` : ""}</li>)}
-            {(summary.renamed ?? []).map((x) => <li key={`r${x.to}`}>{x.from} was taken: saved as {x.to}</li>)}
-            {(summary.taken ?? []).map((x) => <li key={`t${x.path}`}>Not imported: {x.path} is there already</li>)}
-            {(summary.refused ?? []).map((x) => <li key={`x${x.name}`} className="compile-bad">Refused {x.name}: {x.why}</li>)}
+            {(summary.imported ?? []).map((x) => <li key={`i${x.path}`}>{tr("editor:contentBrowser.imported")}{" "}{x.path}{x.converted ? ` (${x.converted})` : ""}</li>)}
+            {(summary.renamed ?? []).map((x) => <li key={`r${x.to}`}>{tr("editor:contentBrowser.wasTakenSaved", { from: x.from, to: x.to })}</li>)}
+            {(summary.taken ?? []).map((x) => <li key={`t${x.path}`}>{tr("editor:contentBrowser.notImportedIsThereAlready", { path: x.path })}</li>)}
+            {(summary.refused ?? []).map((x) => <li key={`x${x.name}`} className="compile-bad">{tr("editor:contentBrowser.refused")}{" "}{x.name}: {x.why}</li>)}
           </ul>
-          {!!summary.imported?.length && <p className="small-note muted">They're under Mine, and go with Playtest and Publish. Publish asks who made each one unless you mark it as yours.</p>}
+          {!!summary.imported?.length && <p className="small-note muted">{tr("editor:contentBrowser.theyreUnderMineAndGo")}</p>}
         </div>
       )}
       {section === "texture" && <TextureBrowser />}
       {section === "prefab" && <PrefabPanel />}
       {section === "gamebanana" && (
         <Suspense fallback={<Skeleton rows={4} />}>
-          <p className="small-note muted">Props and models (Weapon skins › Map props), sprites and sounds from GameBanana. Each page's credits and terms show before Download; what you download lands in Downloaded, with its page.</p>
-          <GetMore only={["skins", "sprites", "sounds"]} title="From GameBanana" onInstalled={() => setRev((n) => n + 1)} />
+          <p className="small-note muted">{tr("editor:contentBrowser.propsAndModelsWeaponSkins")}</p>
+          <GetMore only={["skins", "sprites", "sounds"]} title={tr("editor:contentBrowser.fromGamebanana")} onInstalled={() => setRev((n) => n + 1)} />
         </Suspense>
       )}
       {kind && (
         <div className="p5-cb-body">
-          <nav className="p5-cb-tree" aria-label="Where from">
+          <nav className="p5-cb-tree" aria-label={tr("editor:contentBrowser.where")}>
             {[
-              ["all", "Everything", list?.items.length],
-              ["game", "Game", counts("game")],
-              ["downloaded", "Downloaded", counts("downloaded")],
-              ["community", "Community", counts("community")],
-              ["mine", "Mine", counts("mine")],
-              ["other", "Other", counts("other")],
+              ["all", tr("editor:contentBrowser.tree.all"), list?.items.length],
+              ["game", tr("editor:contentBrowser.tree.game"), counts("game")],
+              ["downloaded", tr("editor:contentBrowser.tree.downloaded"), counts("downloaded")],
+              ["community", tr("editor:contentBrowser.tree.community"), counts("community")],
+              ["mine", tr("editor:contentBrowser.tree.mine"), counts("mine")],
+              ["other", tr("editor:contentBrowser.tree.other"), counts("other")],
             ].map(([id, label, n]) => (
               <span key={id as string} className="p5-cb-tree-item">
                 <button
@@ -483,7 +484,7 @@ function ContentBrowserView({ drawer }: { drawer?: boolean }) {
                   {label} {n != null && <span className="muted">{n as number}</span>}
                 </button>
                 {id === "mine" && source === "mine" && kind && (
-                  <span className="p5-cb-folders" role="group" aria-label="Folders">
+                  <span className="p5-cb-folders" role="group" aria-label={tr("editor:contentBrowser.folders")}>
                     {((folders[kind] as string[] | undefined) ?? []).map((f) => (
                       <button
                         key={f}
@@ -491,7 +492,7 @@ function ContentBrowserView({ drawer }: { drawer?: boolean }) {
                         className={`p5-cb-folder${dropDir === f ? " drop-over" : ""}`}
                         style={{ paddingLeft: 10 + 10 * (f.split("/").length - 1) }}
                         aria-pressed={mineDir === f}
-                        title={`${f}: drop a file here to move it`}
+                        title={tr("editor:contentBrowser.dropAFileHere", { folder: f })}
                         onClick={() => setMineDir(f)}
                         {...dropOn(f)}
                       >
@@ -499,7 +500,7 @@ function ContentBrowserView({ drawer }: { drawer?: boolean }) {
                       </button>
                     ))}
                     <button type="button" className="p5-cb-folder linklike" onClick={() => void addFolder()}>
-                      + New folder
+                      {tr("editor:contentBrowser.newFolder")}
                     </button>
                   </span>
                 )}
@@ -512,21 +513,21 @@ function ContentBrowserView({ drawer }: { drawer?: boolean }) {
             ))}
             <hr />
             <button type="button" aria-pressed={source === "favorites"} onClick={() => setSource("favorites")}>
-              ★ Favorites <span className="muted">{favorites.filter((k) => k.startsWith(`${kind}:`)).length}</span>
+              {tr("editor:contentBrowser.favorites")} <span className="muted">{favorites.filter((k) => k.startsWith(`${kind}:`)).length}</span>
             </button>
             <button type="button" aria-pressed={source === "recent"} onClick={() => setSource("recent")}>
-              Recent <span className="muted">{recent.filter((k) => k.startsWith(`${kind}:`)).length}</span>
+              {tr("editor:contentBrowser.recent")} <span className="muted">{recent.filter((k) => k.startsWith(`${kind}:`)).length}</span>
             </button>
           </nav>
           <div className="p5-cb-main">
             {!list ? (
               <p className="small-note muted" role="status">
-                <span className="spinner" aria-hidden="true" /> Reading the game's folders…
+                <span className="spinner" aria-hidden="true" /> {tr("editor:contentBrowser.readingTheGamesFolders")}
               </p>
             ) : !list.game ? (
-              <p className="small-note muted">Set up the game on this computer to browse its {section}s.</p>
+              <p className="small-note muted">{tr(`editor:contentBrowser.setUpTheGameFor.${kind ?? "model"}`)}</p>
             ) : !shown.length ? (
-              <p className="small-note muted">{source === "favorites" ? "No favorites yet: right-click a file, Add to favorites." : source === "recent" ? "Nothing used yet: what you place or choose shows here." : q ? "Nothing matches." : "Nothing here."}</p>
+              <p className="small-note muted">{source === "favorites" ? tr("editor:contentBrowser.noFavoritesYetRightClick") : source === "recent" ? tr("editor:contentBrowser.nothingUsedYet") : q ? tr("editor:contentBrowser.nothingMatches") : tr("editor:contentBrowser.nothingHere")}</p>
             ) : (
               <div ref={grid} className="p5-cb-grid" role="listbox" aria-label={`${section}s`} style={{ gridTemplateColumns: `repeat(auto-fill, minmax(${size + 8}px, 1fr))` }}>
                 {shown.map((a) => (
@@ -538,7 +539,7 @@ function ContentBrowserView({ drawer }: { drawer?: boolean }) {
                     className="p5-cb-tile"
                     tabIndex={0}
                     draggable
-                    title={`${a.path}\nDrag onto the map to place it. Right-click for more.`}
+                    title={tr("editor:contentBrowser.dragOntoTheMap", { path: a.path })}
                     onClick={() => pick(a)}
                     onKeyDown={(e) => e.key === "Enter" && pick(a)}
                     onDoubleClick={() => a.kind === "sound" && play(a.path)}
@@ -559,7 +560,7 @@ function ContentBrowserView({ drawer }: { drawer?: boolean }) {
                   >
                     <Thumb a={a} size={size} />
                     <span className="p5-cb-name">
-                      {favorites.includes(assetKey(a)) && <span aria-label="Favorite">★ </span>}
+                      {favorites.includes(assetKey(a)) && <span aria-label={tr("editor:contentBrowser.favorite")}>★ </span>}
                       {a.name}
                     </span>
                     {a.kind === "sound" && (
@@ -571,7 +572,7 @@ function ContentBrowserView({ drawer }: { drawer?: boolean }) {
                 ))}
               </div>
             )}
-            {list?.capped && <p className="small-note muted">Only the first 6000 are listed: search to find the rest.</p>}
+            {list?.capped && <p className="small-note muted">{tr("editor:contentBrowser.onlyTheFirst6000AreListed")}</p>}
           </div>
           <Details a={sel} onUses={setUses} />
         </div>
@@ -580,23 +581,23 @@ function ContentBrowserView({ drawer }: { drawer?: boolean }) {
         <ul ref={menuEl} className="p5-cb-menu" role="menu" style={{ left: menu.x, top: menu.y }} onPointerDown={(e) => e.stopPropagation()}>
           <li role="none">
             <button type="button" role="menuitem" onClick={() => (setUses(menu.a), setMenu(null))}>
-              Find uses in the map
+              {tr("editor:contentBrowser.findUsesInTheMap")}
             </button>
           </li>
           <li role="none">
             <button type="button" role="menuitem" onClick={() => (toggleFavorite(menu.a), setMenu(null))}>
-              {favorites.includes(assetKey(menu.a)) ? "Remove from favorites" : "Add to favorites"}
+              {favorites.includes(assetKey(menu.a)) ? tr("editor:contentBrowser.removeFromFavorites") : tr("editor:contentBrowser.addToFavorites")}
             </button>
           </li>
           <li role="none">
             <button type="button" role="menuitem" onClick={() => (void navigator.clipboard?.writeText(keyValue(menu.a)), setMenu(null))}>
-              Copy its path
+              {tr("editor:contentBrowser.copyItsPath")}
             </button>
           </li>
           {menu.a.kind === "sound" && (
             <li role="none">
               <button type="button" role="menuitem" onClick={() => (play(menu.a.path), setMenu(null))}>
-                Play
+                {tr("editor:contentBrowser.play")}
               </button>
             </li>
           )}
@@ -604,47 +605,47 @@ function ContentBrowserView({ drawer }: { drawer?: boolean }) {
             <>
               <li role="none">
                 <button type="button" role="menuitem" onClick={() => { const a = menu.a; setMenu(null); void rename(a); }}>
-                  Rename…
+                  {tr("editor:contentBrowser.rename")}
                 </button>
               </li>
               <li role="none">
                 <button type="button" role="menuitem" onClick={() => { const a = menu.a; setMenu(null); void moveTo(a); }}>
-                  Move to…
+                  {tr("editor:contentBrowser.move2")}
                 </button>
               </li>
               <li role="none">
                 <button type="button" role="menuitem" onClick={() => { const a = menu.a; setMenu(null); void remove(a); }}>
-                  Delete…
+                  {tr("editor:contentBrowser.delete")}
                 </button>
               </li>
             </>
           ) : (
             <li role="none">
-              <button type="button" role="menuitem" title="A copy of yours in the project's folder, to change (its credits stay with it)" onClick={() => { const a = menu.a; setMenu(null); void copyMine(a); }}>
-                Copy to Mine
+              <button type="button" role="menuitem" title={tr("editor:contentBrowser.aCopyOfYours")} onClick={() => { const a = menu.a; setMenu(null); void copyMine(a); }}>
+                {tr("editor:contentBrowser.copyToMine")}
               </button>
             </li>
           )}
           <li role="none">
             <button type="button" role="menuitem" onClick={() => { const a = menu.a; setMenu(null); void showInFolder(a).then((r) => r.error && setSummary({ error: r.error })); }}>
-              {/Win/i.test(navigator.platform) ? "Show in Explorer" : "Show in Finder"}
+              {/Win/i.test(navigator.platform) ? tr("editor:contentBrowser.showInExplorer") : tr("editor:contentBrowser.showInFinder")}
             </button>
           </li>
           <li role="none">
             <button type="button" role="menuitem" onClick={() => (setUses(null), setDelAsk(null), setExporting(menu.a), setMenu(null))}>
-              Export…
+              {tr("editor:contentBrowser.export")}
             </button>
           </li>
         </ul>
       )}
       {exporting && <ExportBox a={exporting} onClose={() => setExporting(null)} onDone={(m) => setSummary({ message: m })} />}
       {delAsk && (
-        <div className="p5-cb-uses" role="alertdialog" aria-label={`Delete ${delAsk.a.name}`}>
+        <div className="p5-cb-uses" role="alertdialog" aria-label={tr("editor:contentBrowser.deleteName", { name: delAsk.a.name })}>
           <p className="small-note">{delAsk.text}</p>
           <div className="row">
-            <button type="button" className="btn small danger" onClick={() => void remove(delAsk.a, true)}>Delete anyway</button>
-            <button type="button" className="btn small" onClick={() => (setUses(delAsk.a), setDelAsk(null))}>Show uses</button>
-            <button type="button" className="btn small" onClick={() => setDelAsk(null)}>Cancel</button>
+            <button type="button" className="btn small danger" onClick={() => void remove(delAsk.a, true)}>{tr("editor:contentBrowser.deleteAnyway")}</button>
+            <button type="button" className="btn small" onClick={() => (setUses(delAsk.a), setDelAsk(null))}>{tr("editor:contentBrowser.showUses")}</button>
+            <button type="button" className="btn small" onClick={() => setDelAsk(null)}>{tr("editor:contentBrowser.cancel")}</button>
           </div>
         </div>
       )}
@@ -666,7 +667,7 @@ function ExportBox({ a, onClose, onDone }: { a: AssetItem; onClose: () => void; 
     };
   }, [a]);
   const badge = verdictBadge(c?.verdict);
-  const who = c?.authors?.map((x) => x.name).join(", ") || c?.submitter?.name || (c?.source === "mine" ? "you" : c?.source === "stock" ? "Valve (the game's own)" : "not known");
+  const who = c?.authors?.map((x) => x.name).join(", ") || c?.submitter?.name || (c?.source === "mine" ? tr("editor:contentBrowser.you") : c?.source === "stock" ? tr("editor:contentBrowser.valveTheGamesOwn") : tr("editor:contentBrowser.notKnown"));
   const go = async () => {
     setBusy(true);
     setErr(null);
@@ -674,29 +675,29 @@ function ExportBox({ a, onClose, onDone }: { a: AssetItem; onClose: () => void; 
     setBusy(false);
     if (r.error) return setErr(r.error);
     if (r.cancelled) return;
-    onDone(`Exported ${r.files?.join(", ")} to ${r.folder}.`);
+    onDone(tr("editor:contentBrowser.exported", { files: r.files?.join(", "), folder: r.folder }));
     onClose();
   };
   return (
-    <div className="p5-cb-uses p5-cb-export" role="dialog" aria-label={`Export ${a.name}`}>
-      <strong>Export {a.path}</strong>
-      {a.kind === "model" && <p className="small-note muted">A model's texture (T) and sequence files beside it go too.</p>}
+    <div className="p5-cb-uses p5-cb-export" role="dialog" aria-label={tr("editor:contentBrowser.exportName", { name: a.name })}>
+      <strong>{tr("editor:contentBrowser.export2")}{" "}{a.path}</strong>
+      {a.kind === "model" && <p className="small-note muted">{tr("editor:contentBrowser.aModelsTextureT")}</p>}
       {c === undefined ? (
-        <p className="small-note muted"><span className="spinner" aria-hidden="true" /> Checking whose work it is…</p>
+        <p className="small-note muted"><span className="spinner" aria-hidden="true" /> {tr("editor:contentBrowser.checkingWhoseWork")}</p>
       ) : (
         <p className="small-note" data-testid="export-credits">
-          Made by: <b>{who}</b>
-          {c?.page?.url ? <> · <a href={c.page.url} target="_blank" rel="noreferrer">{c.page.name || "its page"}</a></> : null}{" "}
+          {tr("editor:contentBrowser.made")} <b>{who}</b>
+          {c?.page?.url ? <> · <a href={c.page.url} target="_blank" rel="noreferrer">{c.page.name || tr("editor:contentBrowser.page")}</a></> : null}{" "}
           <span className={`p5-cb-badge ${badge.tone}`} title={c?.why ?? badge.tip}>{badge.label}</span>
         </p>
       )}
-      <p className="small-note muted">Credit its makers if you share it, and follow what its page allows.</p>
+      <p className="small-note muted">{tr("editor:contentBrowser.creditItsMakers")}</p>
       {err && <p className="small-note compile-bad">{err}</p>}
       <div className="row">
         <button type="button" className="btn small primary" disabled={busy} onClick={() => void go()}>
-          {busy ? <><span className="spinner" aria-hidden="true" /> Exporting…</> : "Choose a folder and export"}
+          {busy ? <><span className="spinner" aria-hidden="true" /> {tr("editor:contentBrowser.exporting")}</> : tr("editor:contentBrowser.chooseAFolderAndExport")}
         </button>
-        <button type="button" className="btn small" onClick={onClose}>Cancel</button>
+        <button type="button" className="btn small" onClick={onClose}>{tr("editor:contentBrowser.cancel")}</button>
       </div>
     </div>
   );
@@ -708,18 +709,18 @@ function Uses({ a, onClose }: { a: AssetItem; onClose: () => void }) {
   const ents = usesOf(a);
   const s = useEditor.getState();
   return (
-    <div className="p5-cb-uses" role="dialog" aria-label={`Uses of ${a.name}`}>
+    <div className="p5-cb-uses" role="dialog" aria-label={tr("editor:contentBrowser.uses", { name: a.name })}>
       <div className="row">
         <strong>
-          {ents.length ? `${ents.length} entit${ents.length === 1 ? "y uses" : "ies use"}` : "Nothing in the map uses"} {a.name}
+          {ents.length ? tr("editor:contentBrowser.entitiesUse", { count: ents.length, name: a.name }) : tr("editor:contentBrowser.nothingUses", { name: a.name })}
         </strong>
         <span className="push" />
         {ents.length > 1 && (
           <button type="button" className="btn small" onClick={() => s.select({ brushes: [], entities: ents.map((e) => e.id), face: null })}>
-            Pick them all
+            {tr("editor:contentBrowser.pickThemAll")}
           </button>
         )}
-        <button type="button" className="btn small icon" aria-label="Close" onClick={onClose}>
+        <button type="button" className="btn small icon" aria-label={tr("editor:contentBrowser.close")} onClick={onClose}>
           ×
         </button>
       </div>
@@ -751,7 +752,7 @@ function Badge({ c, loading }: { c: Credits | null; loading: boolean }) {
   if (loading)
     return (
       <span className="p5-cb-badge muted">
-        <span className="spinner" aria-hidden="true" /> Checking…
+        <span className="spinner" aria-hidden="true" /> {tr("editor:contentBrowser.checking")}
       </span>
     );
   const b = verdictBadge(c?.verdict);
@@ -792,10 +793,10 @@ function Details({ a, onUses }: { a: AssetItem | null; onUses: (a: AssetItem) =>
     const id = setInterval(() => setFrame((f) => (f + 1) % spr.frames), 100);
     return () => clearInterval(id);
   }, [spr]);
-  if (!a) return <aside className="p5-cb-details muted small-note">Click a file to see where it's from, its credits and what it allows. Drag it onto the map to place it.</aside>;
+  if (!a) return <aside className="p5-cb-details muted small-note">{tr("editor:contentBrowser.clickAFileToSee")}</aside>;
   const n = usesOf(a).length;
   return (
-    <aside className="p5-cb-details" aria-label="Details">
+    <aside className="p5-cb-details" aria-label={tr("editor:contentBrowser.details")}>
       <strong className="p5-cb-dname">{a.name}</strong>
       <span className="mono small-note p5-cb-path">{a.path}</span>
       {a.kind === "sprite" && (
@@ -812,18 +813,18 @@ function Details({ a, onUses }: { a: AssetItem | null; onUses: (a: AssetItem) =>
           </div>
         ) : (
           <button type="button" className="btn small" onClick={() => setLook(true)}>
-            Look in 3D
+            {tr("editor:contentBrowser.lookIn3d")}
           </button>
         ))}
       {a.kind === "sound" && (
         <SoundButton path={a.path} label={a.name} />
       )}
       <dl className="p5-cb-facts">
-        <dt>Size</dt>
+        <dt>{tr("editor:contentBrowser.size")}</dt>
         <dd>{kb(a.size)}</dd>
-        <dt>In</dt>
-        <dd>{a.folder === "project" ? "the project's folder" : a.folder}</dd>
-        <dt>From</dt>
+        <dt>{tr("editor:contentBrowser.in")}</dt>
+        <dd>{a.folder === "project" ? tr("editor:contentBrowser.projectsFolder") : a.folder}</dd>
+        <dt>{tr("editor:contentBrowser.from")}</dt>
         <dd>
           {a.page ? (
             <>
@@ -838,36 +839,36 @@ function Details({ a, onUses }: { a: AssetItem | null; onUses: (a: AssetItem) =>
         </dd>
         {spr && !spr.error && (
           <>
-            <dt>Sprite</dt>
+            <dt>{tr("editor:contentBrowser.sprite")}</dt>
             <dd>
-              {spr.width}×{spr.height}, {spr.frames} frame{spr.frames === 1 ? "" : "s"}, {spr.format}, {spr.orientation}
+              {spr.width}×{spr.height}, {tr("editor:contentBrowser.frames", { count: spr.frames })}, {spr.format}, {spr.orientation}
             </dd>
           </>
         )}
         {snd && !snd.error && snd.format === "wav" && (
           <>
-            <dt>Sound</dt>
+            <dt>{tr("editor:contentBrowser.sound")}</dt>
             <dd>
-              {snd.seconds}s, {(snd.rate ?? 0) / 1000} kHz, {snd.bits}-bit, {snd.channels === 1 ? "mono" : "stereo"}
-              {snd.loops ? ", loops" : ""}
+              {snd.seconds}s, {(snd.rate ?? 0) / 1000} kHz, {snd.bits}-bit, {snd.channels === 1 ? tr("editor:contentBrowser.mono") : tr("editor:contentBrowser.stereo")}
+              {snd.loops ? tr("editor:contentBrowser.loops") : ""}
             </dd>
           </>
         )}
-        <dt>Used</dt>
+        <dt>{tr("editor:contentBrowser.used")}</dt>
         <dd>
           {n ? (
             <button type="button" className="linklike" onClick={() => onUses(a)}>
-              by {n} entit{n === 1 ? "y" : "ies"}
+              {tr("editor:contentBrowser.byEntities", { count: n })}
             </button>
           ) : (
-            "not in this map"
+            tr("editor:contentBrowser.notInThisMap")
           )}
         </dd>
       </dl>
       {snd?.warn && <p className="small-note p5-cb-warn">{snd.warn}</p>}
       {snd?.note && <p className="small-note muted">{snd.note}</p>}
       <div className="p5-cb-rights">
-        <span className="small-note muted">Sharing it in a map:</span> <Badge c={credits} loading={checking} />
+        <span className="small-note muted">{tr("editor:contentBrowser.sharingItInAMap")}</span> <Badge c={credits} loading={checking} />
         {credits?.authors?.length ? (
           <ul className="small-note">
             {credits.authors.slice(0, 12).map((x, i) => (
@@ -885,7 +886,7 @@ function Details({ a, onUses }: { a: AssetItem | null; onUses: (a: AssetItem) =>
             ))}
           </ul>
         ) : null}
-        {credits?.ported && <p className="small-note">Ported from another game: credit its makers.</p>}
+        {credits?.ported && <p className="small-note">{tr("editor:contentBrowser.portedFromAnotherGameCredit")}</p>}
         {credits?.why && <p className="small-note muted">{credits.why}</p>}
       </div>
     </aside>
@@ -928,7 +929,7 @@ export function ContentDrawer() {
   }, [open]);
   if (!open || !rect) return null;
   return (
-    <div ref={box} className="p5-cb-drawer" role="dialog" aria-label="Content drawer" style={{ left: rect.left, width: rect.width, bottom: rect.bottom, height: rect.height }}>
+    <div ref={box} className="p5-cb-drawer" role="dialog" aria-label={tr("editor:contentBrowser.contentDrawer")} style={{ left: rect.left, width: rect.width, bottom: rect.bottom, height: rect.height }}>
       <ContentBrowser drawer />
     </div>
   );

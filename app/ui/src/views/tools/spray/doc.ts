@@ -8,13 +8,15 @@
 // picture from the file dialog (goldsrc/wadwrite.rs).
 
 import { STICKERS } from "./stickers";
+import { tr, type Vars } from "../../../i18n";
+const tx = (k: string, v?: Vars) => tr(k, v, "spray");
 
 export type Shape = "square" | "wide" | "tall";
-export const SHAPES: Record<Shape, { w: number; h: number; label: string }> = {
-  square: { w: 512, h: 512, label: "Square" },
-  wide: { w: 512, h: 384, label: "Wide" },
-  tall: { w: 384, h: 512, label: "Tall" },
-};
+export const SHAPES = (): Record<Shape, { w: number; h: number; label: string }> => ({
+  square: { w: 512, h: 512, label: tx("square") },
+  wide: { w: 512, h: 384, label: tx("wide") },
+  tall: { w: 384, h: 512, label: tx("tall") },
+});
 
 type Base = {
   id: string;
@@ -101,25 +103,25 @@ let seq = 0;
 export const newId = () => `l${Date.now().toString(36)}${(seq++).toString(36)}`;
 
 const base = (doc: Doc, name: string): Base => {
-  const s = SHAPES[doc.shape];
+  const s = SHAPES()[doc.shape];
   return { id: newId(), name, x: s.w / 2, y: s.h / 2, rot: 0, scale: 1, flipX: false, flipY: false, opacity: 1, hidden: false, locked: false };
 };
 
-export function textLayer(doc: Doc, text = "Your name", over: Partial<TextLayer> = {}): TextLayer {
-  return { ...base(doc, "Words"), kind: "text", text, font: FONTS[1][0], size: 96, bold: false, italic: false, colour: "#ffffff", outline: 8, outlineColour: "#111111", shadow: true, shadowColour: "#000000", ...over };
+export function textLayer(doc: Doc, text = tx("nameAlt"), over: Partial<TextLayer> = {}): TextLayer {
+  return { ...base(doc, tx("words")), kind: "text", text, font: FONTS[1][0], size: 96, bold: false, italic: false, colour: "#ffffff", outline: 8, outlineColour: "#111111", shadow: true, shadowColour: "#000000", ...over };
 }
 
 export function shapeLayer(doc: Doc, shape: string, over: Partial<ShapeLayer> = {}): ShapeLayer {
-  const st = STICKERS.find((s) => s.id === shape) ?? STICKERS[0];
-  const side = Math.min(SHAPES[doc.shape].w, SHAPES[doc.shape].h) * 0.55;
+  const st = STICKERS().find((s) => s.id === shape) ?? STICKERS()[0];
+  const side = Math.min(SHAPES()[doc.shape].w, SHAPES()[doc.shape].h) * 0.55;
   return { ...base(doc, st.label), kind: "shape", shape: st.id, w: side, h: side * (st.aspect ?? 1), colour: st.colour ?? "#ff7818", outline: 0, outlineColour: "#111111", ...over };
 }
 
 /** A picture layer fitted inside the canvas (90%). */
 export function imageLayer(doc: Doc, src: string, natW: number, natH: number, name: string): ImageLayer {
-  const s = SHAPES[doc.shape];
+  const s = SHAPES()[doc.shape];
   const fit = Math.min((s.w * 0.9) / natW, (s.h * 0.9) / natH);
-  return { ...base(doc, name.slice(0, 40) || "Picture"), kind: "image", src, w: natW * fit, h: natH * fit, keyOut: false, tint: "#ff7818", tintAmount: 0 };
+  return { ...base(doc, name.slice(0, 40) || tx("defaultLayer.picture")), kind: "image", src, w: natW * fit, h: natH * fit, keyOut: false, tint: "#ff7818", tintAmount: 0 };
 }
 
 export const blankDoc = (shape: Shape = "square"): Doc => ({ v: 2, shape, background: "", layers: [] });
@@ -127,15 +129,15 @@ export const blankDoc = (shape: Shape = "square"): Doc => ({ v: 2, shape, backgr
 /** The doc as read from a saved file, with anything missing or odd put right. */
 export function cleanDoc(raw: unknown): Doc {
   const d = (raw && typeof raw === "object" ? raw : {}) as Partial<Doc>;
-  const shape: Shape = d.shape && d.shape in SHAPES ? d.shape : "square";
+  const shape: Shape = d.shape && d.shape in SHAPES() ? d.shape : "square";
   const doc = blankDoc(shape);
   doc.background = typeof d.background === "string" && /^#[0-9a-f]{6}$/i.test(d.background) ? d.background : "";
   const num = (v: unknown, def: number) => (typeof v === "number" && Number.isFinite(v) ? v : def);
   for (const l of Array.isArray(d.layers) ? d.layers.slice(0, 64) : []) {
     if (!l || typeof l !== "object") continue;
-    const b = { ...base(doc, "Layer"), ...l, id: newId() } as Layer;
-    b.x = num(b.x, SHAPES[shape].w / 2);
-    b.y = num(b.y, SHAPES[shape].h / 2);
+    const b = { ...base(doc, tx("defaultLayer.layer")), ...l, id: newId() } as Layer;
+    b.x = num(b.x, SHAPES()[shape].w / 2);
+    b.y = num(b.y, SHAPES()[shape].h / 2);
     b.rot = num(b.rot, 0);
     b.scale = Math.max(0.02, num(b.scale, 1));
     const seeThrough = (l as { seeThrough?: unknown }).seeThrough;
@@ -308,7 +310,7 @@ function drawLayer(g: CanvasRenderingContext2D, l: Layer, redraw?: () => void) {
       g.fillText(t, 0, y);
     });
   } else {
-    const st = STICKERS.find((s) => s.id === l.shape) ?? STICKERS[0];
+    const st = STICKERS().find((s) => s.id === l.shape) ?? STICKERS()[0];
     g.scale(l.w / 100, l.h / 100);
     const path = st.path();
     if (l.outline > 0) {
@@ -332,7 +334,7 @@ function drawLayer(g: CanvasRenderingContext2D, l: Layer, redraw?: () => void) {
 
 /** Draws the design on a canvas `scale` times its design size. */
 export function render(g: CanvasRenderingContext2D, doc: Doc, scale = 1, redraw?: () => void) {
-  const s = SHAPES[doc.shape];
+  const s = SHAPES()[doc.shape];
   px = scale;
   g.save();
   g.setTransform(scale, 0, 0, scale, 0, 0);
@@ -347,7 +349,7 @@ export function render(g: CanvasRenderingContext2D, doc: Doc, scale = 1, redraw?
 
 /** The design as a PNG data URL, `scale` times its design size. */
 export function toPng(doc: Doc, scale = 1): string {
-  const s = SHAPES[doc.shape];
+  const s = SHAPES()[doc.shape];
   const c = document.createElement("canvas");
   c.width = Math.round(s.w * scale);
   c.height = Math.round(s.h * scale);
@@ -374,7 +376,7 @@ export function imagesReady(doc: Doc): Promise<void> {
 /** Reads a picture file into a data URL no bigger than 1024 on its long side. */
 export function readPicture(file: File): Promise<{ src: string; w: number; h: number; name: string }> {
   return new Promise((ok, fail) => {
-    if (file.size > 40 << 20) return fail(new Error(`${file.name} is too big. Pick one under 40 MB.`));
+    if (file.size > 40 << 20) return fail(new Error(tx("tooBigPickOne", { name: file.name })));
     const url = URL.createObjectURL(file);
     const img = new Image();
     img.onload = () => {
@@ -390,7 +392,7 @@ export function readPicture(file: File): Promise<{ src: string; w: number; h: nu
     };
     img.onerror = () => {
       URL.revokeObjectURL(url);
-      fail(new Error(`${file.name} isn't a picture Loner-Strike can read. Use a PNG, JPEG, GIF, BMP or WebP file.`));
+      fail(new Error(tx("isntPictureLonerStrike", { name: file.name })));
     };
     img.src = url;
   });

@@ -6,25 +6,27 @@ import type { AdminList, AdminReply, AdminRole, Online, Player } from "../types"
 import { BusyButton, SectionHead, useAskText, useCommand, useConfirm, useToast } from "../ui";
 import { ck, failed, MuteControl, OFFLINE, STEAMID, type Data as CommunityData, type Err } from "./MuteControl";
 import { TabLink } from "./goto";
+import { serverText, tr, Trans, useT, fmtDate, fmtNumber } from "../i18n";
 
-const WEAPONS: [string, string][] = [
-  ["weapon_ak47", "AK-47"], ["weapon_m4a1", "M4A1"], ["weapon_awp", "AWP"], ["weapon_deagle", "Desert Eagle"],
+const WEAPONS = (): [string, string][] => [
+  ["weapon_ak47", "AK-47"], ["weapon_m4a1", "M4A1"], ["weapon_awp", "AWP"], ["weapon_deagle", tr("players:weapons.deagle")],
   ["weapon_scout", "Scout"], ["weapon_m249", "M249"], ["weapon_mp5navy", "MP5"], ["weapon_p90", "P90"],
-  ["weapon_xm1014", "Auto shotgun"], ["weapon_sg552", "SG-552"], ["weapon_aug", "AUG"], ["weapon_g3sg1", "G3SG1"],
-  ["weapon_elite", "Dual Elites"], ["nades", "Grenade pack"], ["armor", "Kevlar and helmet"],
+  ["weapon_xm1014", tr("players:weapons.autoShotgun")], ["weapon_sg552", "SG-552"], ["weapon_aug", "AUG"], ["weapon_g3sg1", "G3SG1"],
+  ["weapon_elite", tr("players:weapons.elites")], ["nades", tr("players:weapons.grenades")], ["armor", tr("players:weapons.armor")],
 ];
 
-// What a player action says while it's sent: [on the button, in the top bar before the name]
-const DOING: Record<string, [string, string]> = {
-  god: ["Switching…", "Switching god mode for"], noclip: ["Switching…", "Switching noclip for"], heal: ["Healing…", "Healing"],
-  money: ["Giving…", "Giving $16,000 to"], respawn: ["Respawning…", "Respawning"], team: ["Switching…", "Switching the team of"],
-  give: ["Giving…", "Giving a weapon to"], bring: ["Bringing…", "Bringing"], goto: ["Going…", "Going to"], freeze: ["Freezing…", "Freezing"],
-  slap: ["Slapping…", "Slapping"], slay: ["Slaying…", "Slaying"], kick: ["Kicking…", "Kicking"],
-};
+// What a player action says while it's sent: [on the button, the top bar's key ({{name}} is the player)]
+const DOING = (): Record<string, [string, string]> => ({
+  god: [tr("players:switching"), "busy.god"], noclip: [tr("players:switching"), "busy.noclip"], heal: [tr("players:healing"), "busy.heal"],
+  money: [tr("players:giving"), "busy.money"], respawn: [tr("players:respawning"), "busy.respawn"], team: [tr("players:switching"), "busy.team"],
+  give: [tr("players:giving"), "busy.weapon"], bring: [tr("players:bringing"), "busy.bring"], goto: [tr("players:going"), "busy.goTo"], freeze: [tr("players:freezing"), "busy.freeze"],
+  slap: [tr("players:slapping"), "busy.slap"], slay: [tr("players:slaying"), "busy.slay"], kick: [tr("players:kicking"), "busy.kick"],
+});
 
-/** Ban lengths offered for someone playing now: [minutes (0 for good), how it reads after "Ban"] */
-const BANS: [number, string][] = [[60, "for 1 hour"], [1440, "for 1 day"], [10080, "for 1 week"], [0, "forever"]];
-const ROLE_NAME: Record<AdminRole, string> = { owner: "Owner", admin: "Admin", moderator: "Moderator", vip: "VIP" };
+/** Ban lengths offered for someone playing now: [minutes (0 for good), the length's key
+ *  (players:banFor.<key>, banAsk.<key>, banned.<key>: whole sentences per length)] */
+const BANS: [number, string][] = [[60, "hour"], [1440, "day"], [10080, "week"], [0, "forever"]];
+const ROLE_NAME: Record<AdminRole, string> = { owner: "roleOwner", admin: "roleAdmin", moderator: "roleModerator", vip: "roleVip" };
 
 /** YYYY-MM-DD n days after day (as the Admins page counts them). */
 function addDays(day: string, n: number) {
@@ -32,10 +34,11 @@ function addDays(day: string, n: number) {
   d.setUTCDate(d.getUTCDate() + n);
   return d.toISOString().slice(0, 10);
 }
-const dayDate = (day: string) => new Date(`${day}T00:00:00Z`).toLocaleDateString([], { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
-const shortDate = (t: number) => new Date(t * 1000).toLocaleDateString([], { day: "numeric", month: "short", year: "numeric" });
+const dayDate = (day: string) => fmtDate(new Date(`${day}T00:00:00Z`), { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+const shortDate = (t: number) => fmtDate(t * 1000, { day: "numeric", month: "short", year: "numeric" });
 
 export function Players({ data, refresh }: { data: Online; refresh: () => void }) {
+  const { t } = useT("players");
   const ask = useConfirm();
   const askText = useAskText();
   const toast = useToast();
@@ -44,12 +47,12 @@ export function Players({ data, refresh }: { data: Online; refresh: () => void }
   const key = (what: string) => `players:${targetKey()}:${what}`;
   const all = (what: string, command: string, args: string[], label: string) => once(key(what), () => run(command, args), label);
   const [open, setOpen] = useState<number | null>(null);
-  const [gun, setGun] = useState(WEAPONS[0][0]);
+  const [gun, setGun] = useState(WEAPONS()[0][0]);
   // who the lists show: everyone, only people, or only bots
   const [who, setWho] = useState<"all" | "people" | "bots">("all");
   const counted = data.players.filter((p) => p.team === "T" || p.team === "CT" || p.team === "SPEC");
   const nBots = counted.filter((p) => p.bot).length;
-  const teams: [string, string, string][] = [["T", "Terrorists", "t"], ["CT", "Counter-Terrorists", "ct"], ["SPEC", "Spectators", "spec"]];
+  const teams: [string, string, string][] = [["T", t("teamName.t"), "t"], ["CT", t("teamName.ct"), "ct"], ["SPEC", t("teamName.spec"), "spec"]];
 
   const admins = useAdminList();
   const roster = admins.data;
@@ -68,63 +71,63 @@ export function Players({ data, refresh }: { data: Online; refresh: () => void }
 
   const act = async (p: Player, a: string) => {
     if (a === "kick") return kick(p);
-    const doing = a === "freeze" && p.frozen ? "Unfreezing" : DOING[a]?.[1] ?? "Sending to";
-    once(key(`${p.uid}:${a}`), () => run("gm_player", [String(p.uid), a], true), `${doing} ${p.name}…`);
+    const doing = a === "freeze" && p.frozen ? "busy.unfreeze" : DOING()[a]?.[1] ?? "busy.send";
+    once(key(`${p.uid}:${a}`), () => run("gm_player", [String(p.uid), a], true), t(doing, { name: p.name }));
   };
   // a button for one player's action
   const pb = (p: Player, a: string, label: string, className?: string) => (
-    <BusyButton className={className} busy={busy(key(`${p.uid}:${a}`))} label={label} busyLabel={a === "freeze" && p.frozen ? "Unfreezing…" : DOING[a]?.[0] ?? "Sending…"} onClick={() => act(p, a)} />
+    <BusyButton className={className} busy={busy(key(`${p.uid}:${a}`))} label={label} busyLabel={a === "freeze" && p.frozen ? t("unfreezing") : DOING()[a]?.[0] ?? t("sending")} onClick={() => act(p, a)} />
   );
 
   const kick = async (p: Player) => {
     // a bot never reads the reason
     const reason = p.bot
-      ? (await ask(`Kick ${p.name}?`, { ok: "Kick", danger: true })) ? "" : null
-      : await askText(`Kick ${p.name}?`, { label: "Reason (optional)", placeholder: "They see this as they leave", max: 64 }, { ok: "Kick", danger: true });
+      ? (await ask(t("kickAsk", { name: p.name }), { ok: t("kick"), danger: true })) ? "" : null
+      : await askText(t("kickAsk", { name: p.name }), { label: t("kickReason"), placeholder: t("kickReasonNote"), max: 64 }, { ok: t("kick"), danger: true });
     if (reason === null) return;
     once(key(`${p.uid}:kick`), async () => {
       const r = await postJson<{ ok?: boolean; error?: string }>("/api/admins/kick", { uid: p.uid, reason }).catch(() => OFFLINE);
-      if (r.error) return toast(r.error, true);
-      toast(`Kicked ${p.name}`);
+      if (r.error) return toast(serverText(r), true);
+      toast(tr("players:kickedName", { name: p.name }));
       later();
-    }, `Kicking ${p.name}…`);
+    }, tr("players:kickingName", { name: p.name }));
   };
   /** Posts an Admins change; the answer is the new list, shared with the Admins page. */
   const sendAdmin = async (path: string, body: unknown): Promise<AdminList | null> => {
     const r = await postJson<AdminReply>(path, body).catch(() => null);
-    if (!r) return toast("Couldn't reach the app.", true), null;
+    if (!r) return toast(t("unreachable"), true), null;
     // a shared server's owner sends back only that it worked, not their Admins list
-    if (!("people" in r)) return (r as { ok?: boolean }).ok ? (r as unknown as AdminList) : (toast(r.error || "Couldn't save that. Try again.", true), null);
+    if (!("people" in r)) return (r as { ok?: boolean }).ok ? (r as unknown as AdminList) : (toast(serverText(r) || t("saveFailed"), true), null);
     setAdminList(r);
     return r;
   };
   const ban = async (p: Player, minutes: number) => {
     const id = p.steamid!;
     const how = BANS.find(([m]) => m === minutes)?.[1] ?? "forever";
-    const more = minutes ? "A timed ban also ends if the game or server restarts." : isSharedId(targetKey()) ? "An Admin or the owner can lift it under Moderation, Bans." : "You can lift it under Moderation, Bans.";
-    if (!(await ask(`Ban ${p.name} ${how}? They're kicked now. ${more}`, { ok: "Ban", danger: true }))) return;
+    const more = minutes ? t("banNote.timed") : isSharedId(targetKey()) ? t("banNote.lift") : t("banNote.liftYou");
+    if (!(await ask(t(`banAsk.${how}`, { name: p.name, more }), { ok: t("ban"), danger: true }))) return;
     once(adminKey(`ban:${id}`), async () => {
       if (!(await sendAdmin("/api/admins/ban", { id, minutes }))) return;
-      toast(`Banned ${p.name} ${how}`);
+      toast(tr(`players:banned.${how}`, { name: p.name }));
       later();
-    }, `Banning ${p.name}…`);
+    }, tr("players:banningName", { name: p.name }));
   };
   const grant = async (p: Player, role: "admin" | "vip", days?: number) => {
     if (!roster) return;
     const id = p.steamid!;
     const existing = roster.people.find((x) => x.id === id);
-    if (role === "admin" && !(await ask(`Make ${p.name} an admin? Admins can kick, ban, slay and change maps.`, { ok: "Make admin" }))) return;
+    if (role === "admin" && !(await ask(t("makeAdminAsk", { name: p.name }), { ok: t("makeAdmin") }))) return;
     once(adminKey(`grant:${id}`), async () => {
       const r = await sendAdmin("/api/admins/person", { id, name: existing?.name || p.name, role, expires: days ? addDays(roster.today, days) : null, note: existing?.note ?? "", was: existing?.id });
-      if (r) toast(role === "admin" ? `${p.name} is now an admin` : days ? `${p.name} is a VIP for ${days} days` : `${p.name} is now a VIP`);
-    }, role === "admin" ? `Making ${p.name} an admin…` : `Making ${p.name} a VIP…`);
+      if (r) toast(role === "admin" ? t("role.nowAdmin", { name: p.name }) : days ? t("role.vipFor", { name: p.name, count: days }) : t("role.nowVip", { name: p.name }));
+    }, role === "admin" ? t("role.makingAdmin", { name: p.name }) : t("role.makingVip", { name: p.name }));
   };
   const unrole = async (p: Player, role: AdminRole) => {
     const id = p.steamid!;
-    if (!(await ask(`Take away ${p.name}'s ${ROLE_NAME[role]} role? They go back to being a normal player.`, { ok: "Remove role", danger: true }))) return;
+    if (!(await ask(t("removeRoleAsk", { name: p.name, role: t(ROLE_NAME[role]) }), { ok: t("removeRole"), danger: true }))) return;
     once(adminKey(`remove:${id}`), async () => {
-      if (await sendAdmin("/api/admins/remove", { id })) toast(`${p.name} is a normal player again`);
-    }, `Removing ${p.name}'s role…`);
+      if (await sendAdmin("/api/admins/remove", { id })) toast(t("role.removed", { name: p.name }));
+    }, t("role.removing", { name: p.name }));
   };
   // the map's time left, as a mute's length (a map without a time limit gets an hour)
   const st = data.state;
@@ -133,13 +136,13 @@ export function Players({ data, refresh }: { data: Online; refresh: () => void }
     const id = p.steamid!;
     once(ck(`mute:${id}`), async () => {
       const r = await postJson<CommunityData | Err>("/api/community/gag", { id, name: p.name, minutes: mapMinutes || 60, chat: true, voice: false }).catch(() => OFFLINE);
-      if (failed(r)) return toast(r.error, true);
-      toast(mapMinutes ? `${p.name} can't chat until this map ends` : `${p.name} can't chat for an hour`);
-    }, `Muting ${p.name}…`);
+      if (failed(r)) return toast(serverText(r), true);
+      toast(mapMinutes ? t("mute.mapDone", { name: p.name }) : t("mute.hourDone", { name: p.name }));
+    }, t("mute.busy", { name: p.name }));
   };
   const copyId = async (p: Player) => {
-    if (await copyText(p.steamid!)) toast("SteamID copied");
-    else toast(`Couldn't copy it. Their SteamID is ${p.steamid}`, true);
+    if (await copyText(p.steamid!)) toast(t("steamidCopied"));
+    else toast(t("copySteamIdFailed", { steamid: p.steamid }), true);
   };
 
   /** The row's "…" menu: everything you can do to this player, grouped. */
@@ -151,24 +154,24 @@ export function Players({ data, refresh }: { data: Online; refresh: () => void }
       label,
       on: () => act(p, a),
       busy: busy(key(`${p.uid}:${a}`)),
-      busyLabel: a === "freeze" && p.frozen ? "Unfreezing…" : DOING[a]?.[0] ?? "Sending…",
+      busyLabel: a === "freeze" && p.frozen ? t("unfreezing") : DOING()[a]?.[0] ?? t("sending"),
       ...extra,
     });
     const why = p.bot
-      ? "Bots have no SteamID, so they can't be banned, muted or given a role."
-      : "No SteamID (they show as STEAM_ID_LAN), so they can't be banned, muted or given a role. Players who join through Steam have one.";
+      ? t("noSteamId.bot")
+      : t("noSteamId.lan");
     const role = id ? roster?.people.find((x) => x.id === id) : undefined;
     const seen = id ? roster?.seen.find((x) => x.id === id) : undefined;
     const roleBusy = busy(adminKey(`grant:${id}`)) || busy(adminKey(`remove:${id}`));
     const groups: MenuGroup[] = [
       {
-        title: "Moderation",
+        title: t("moderation"),
         items: [
           // Kick and Ban are also on the row, which shows them running
-          { label: "Kick", on: () => kick(p), disabled: busy(key(`${p.uid}:kick`)), danger: true },
+          { label: t("kick"), on: () => kick(p), disabled: busy(key(`${p.uid}:kick`)), danger: true },
           // a Moderator bans for up to a week
-          ...BANS.filter(([m]) => m > 0 || !mod).map(([m, how]): MenuItem => ({ label: `Ban ${how}`, on: () => ban(p, m), disabled: busy(adminKey(`ban:${id}`)), danger: true, show: !!id })),
-          { label: mapMinutes ? "Mute chat for this map" : "Mute chat for 1 hour", on: () => muteChat(p), busy: busy(ck(`mute:${id}`)), busyLabel: "Muting…", show: !!id },
+          ...BANS.filter(([m]) => m > 0 || !mod).map(([m, how]): MenuItem => ({ label: t(`banFor.${how}`), on: () => ban(p, m), disabled: busy(adminKey(`ban:${id}`)), danger: true, show: !!id })),
+          { label: mapMinutes ? t("mute.map") : t("mute.hour"), on: () => muteChat(p), busy: busy(ck(`mute:${id}`)), busyLabel: t("muting"), show: !!id },
           item("slay", "Slay", { danger: true, show: !!p.alive && !mod }),
           item("slap", "Slap", { show: !!p.alive && !mod }),
         ],
@@ -179,47 +182,47 @@ export function Players({ data, refresh }: { data: Online; refresh: () => void }
     if (id && !sharedRole()) {
       const now = role && !role.expired ? role : undefined;
       groups.push({
-        title: "Roles",
+        title: t("roles"),
         items: roster
           ? [
-              { label: "Make admin", on: () => grant(p, "admin"), busy: roleBusy, busyLabel: "Saving…", show: now?.role !== "admin" && now?.role !== "owner" },
-              { label: "Make VIP for 30 days", on: () => grant(p, "vip", 30), busy: roleBusy, busyLabel: "Saving…" },
-              { label: "Make VIP for good", on: () => grant(p, "vip"), busy: roleBusy, busyLabel: "Saving…", show: !(now?.role === "vip" && !now.expires) },
-              { label: "Remove role", on: () => unrole(p, role!.role), busy: roleBusy, busyLabel: "Removing…", danger: true, show: !!role },
+              { label: t("makeAdmin"), on: () => grant(p, "admin"), busy: roleBusy, busyLabel: t("saving"), show: now?.role !== "admin" && now?.role !== "owner" },
+              { label: t("vip.days30"), on: () => grant(p, "vip", 30), busy: roleBusy, busyLabel: t("saving") },
+              { label: t("vip.forever"), on: () => grant(p, "vip"), busy: roleBusy, busyLabel: t("saving"), show: !(now?.role === "vip" && !now.expires) },
+              { label: t("removeRole"), on: () => unrole(p, role!.role), busy: roleBusy, busyLabel: t("removing"), danger: true, show: !!role },
             ]
           : [],
         note: !roster
-          ? admins.isError ? "Couldn't load roles. Open Admins to try again." : "Loading roles…"
+          ? admins.isError ? t("rolesLoadFailed") : t("loadingRoles")
           : now
-            ? `${ROLE_NAME[now.role]}${now.expires ? ` until ${dayDate(now.expires)}` : ""}.${roster.users_ini ? "" : " Loner-Strike isn't set up for this game yet, so roles don't do anything."}`
-            : roster.users_ini ? undefined : "Loner-Strike isn't set up for this game yet, so roles don't do anything.",
+            ? `${now.expires ? t("roleUntil", { role: t(ROLE_NAME[now.role]), date: dayDate(now.expires) }) : t("roleIs", { role: t(ROLE_NAME[now.role]) })}${roster.users_ini ? "" : ` ${t("rolesNotSetUp")}`}`
+            : roster.users_ini ? undefined : t("rolesNotSetUp"),
       });
     }
     // (gm_player: the owner's and Admins')
     if (!mod) groups.push({
-      title: "Help and fun",
+      title: t("menu.help"),
       items: [
         item("respawn", "Respawn"),
-        item("heal", "Heal and armor", { show: !!p.alive }),
-        item("money", "Give $16,000"),
-        item("team", "Switch team"),
+        item("heal", t("menu.heal"), { show: !!p.alive }),
+        item("money", t("menu.money")),
+        item("team", t("menu.team")),
         item("freeze", p.frozen ? "Unfreeze" : "Freeze", { show: !!p.alive }),
         // on a server there's no "you" to bring them to
-        item("bring", "Bring to me", { show: local && !!p.alive }),
-        item("goto", "Go to them", { show: local && !!p.alive }),
+        item("bring", t("menu.bring"), { show: local && !!p.alive }),
+        item("goto", t("menu.goTo"), { show: local && !!p.alive }),
       ],
     });
     if (id) {
       const aka = seen?.aka.filter((n) => n !== p.name) ?? [];
       groups.push({
-        title: "Info",
-        items: [{ label: "Copy SteamID", on: () => copyId(p) }],
+        title: t("info"),
+        items: [{ label: t("menu.copySteamId"), on: () => copyId(p) }],
         note: (
           <>
             <span className="mono">{id}</span>
             <br />
-            {seen ? `Seen ${seen.visits} time${seen.visits === 1 ? "" : "s"}, first on ${shortDate(seen.first)}.` : roster ? "No earlier visits on record." : ""}
-            {aka.length > 0 && <><br />Also played as {aka.slice(0, 5).join(", ")}{aka.length > 5 ? ` and ${aka.length - 5} more` : ""}.</>}
+            {seen ? t("seen", { count: seen.visits, date: shortDate(seen.first) }) : roster ? t("noVisits") : ""}
+            {aka.length > 0 && <><br />{aka.length > 5 ? t("akaMore", { names: aka.slice(0, 5).join(", "), count: aka.length - 5 }) : t("aka", { names: aka.join(", ") })}</>}
           </>
         ),
       });
@@ -236,16 +239,16 @@ export function Players({ data, refresh }: { data: Online; refresh: () => void }
     const id = p.steamid && STEAMID.test(p.steamid) ? p.steamid : "";
     return (
       <>
-        <BusyButton className="btn small danger" busy={busy(key(`${p.uid}:kick`))} label="Kick" busyLabel="Kicking…" onClick={() => kick(p)} />
+        <BusyButton className="btn small danger" busy={busy(key(`${p.uid}:kick`))} label={t("kick")} busyLabel={t("kicking")} onClick={() => kick(p)} />
         {id && (
           <Menu
             className="btn small danger"
-            label="Ban"
-            ariaLabel={`Ban ${p.name}`}
-            items={BANS.filter(([m]) => m > 0 || sharedRole() !== "moderator").map(([m, how]) => ({ label: `Ban ${how}`, on: () => ban(p, m), busy: busy(adminKey(`ban:${id}`)), busyLabel: "Banning…" }))}
+            label={t("ban")}
+            ariaLabel={tr("players:banName", { name: p.name })}
+            items={BANS.filter(([m]) => m > 0 || sharedRole() !== "moderator").map(([m, how]) => ({ label: t(`banFor.${how}`), on: () => ban(p, m), busy: busy(adminKey(`ban:${id}`)), busyLabel: t("banning") }))}
           />
         )}
-        <Menu className="btn small pmore" label="…" caret={false} wide ariaLabel={`More actions for ${p.name}`} groups={menuFor(p)} />
+        <Menu className="btn small pmore" label="…" caret={false} wide ariaLabel={t("moreActions", { name: p.name })} groups={menuFor(p)} />
       </>
     );
   };
@@ -254,39 +257,39 @@ export function Players({ data, refresh }: { data: Online; refresh: () => void }
     <div className="stack">
       <div>
         <SectionHead
-          title="Players"
+          title={t("players")}
           note={
             <>
-              {sharedRole() === "moderator" ? "Kick, ban and mute are on each row." : "Select someone for god mode, weapons and teleporting. Kick, ban, roles and the rest are under … on their row."}{" "}
-              Reports, the chat log and bans are under <TabLink tab="moderation">Moderation</TabLink>.
+              {sharedRole() === "moderator" ? t("actionsNote") : t("selectNote")}{" "}
+              <Trans t={t} k="reportsUnder" components={{ tab: <TabLink tab="moderation">{null}</TabLink> }} />
             </>
           }
         />
         <div className="player-actions">
           {sharedRole() !== "moderator" && <div className="row" role="group" aria-labelledby="pa-everyone">
-            <span className="pa-label" id="pa-everyone">Everyone</span>
-            <BusyButton busy={busy(key("all:respawn"))} label="Respawn the dead" busyLabel="Respawning…" onClick={() => all("all:respawn", "gm_player", ["all", "respawn"], "Respawning the dead…")} />
-            <BusyButton busy={busy(key("all:heal"))} label="Heal everyone" busyLabel="Healing…" onClick={() => all("all:heal", "gm_player", ["all", "heal"], "Healing everyone…")} />
+            <span className="pa-label" id="pa-everyone">{t("everyone")}</span>
+            <BusyButton busy={busy(key("all:respawn"))} label={t("all.respawn")} busyLabel={t("respawning")} onClick={() => all("all:respawn", "gm_player", ["all", "respawn"], t("all.respawning"))} />
+            <BusyButton busy={busy(key("all:heal"))} label={t("all.heal")} busyLabel={t("healing")} onClick={() => all("all:heal", "gm_player", ["all", "heal"], t("all.healing"))} />
             <BusyButton
               busy={busy(key("team:swap"))}
-              label="Swap teams"
-              busyLabel="Swapping…"
-              onClick={async () => (await ask("Swap everyone to the other team? The round restarts.", { ok: "Swap teams" })) && all("team:swap", "gm_team", ["swap"], "Swapping teams…")}
+              label={t("all.swap")}
+              busyLabel={t("swapping")}
+              onClick={async () => (await ask(t("all.swapAsk"), { ok: t("all.swap") })) && all("team:swap", "gm_team", ["swap"], t("all.swapping"))}
             />
           </div>}
           {/* on a server there's no "you" in the game */}
           {!currentTarget() && (
             <div className="row" role="group" aria-labelledby="pa-you">
-              <span className="pa-label" id="pa-you">You</span>
-              <BusyButton busy={busy(key("team:t"))} label="Join Terrorists" busyLabel="Joining…" onClick={() => all("team:t", "gm_team", ["t"], "Joining the Terrorists…")} />
-              <BusyButton busy={busy(key("team:ct"))} label="Join Counter-Terrorists" busyLabel="Joining…" onClick={() => all("team:ct", "gm_team", ["ct"], "Joining the Counter-Terrorists…")} />
-              <BusyButton busy={busy(key("team:spec"))} label="Spectate" busyLabel="Moving…" onClick={() => all("team:spec", "gm_team", ["spec"], "Moving you to spectators…")} />
+              <span className="pa-label" id="pa-you">{t("you")}</span>
+              <BusyButton busy={busy(key("team:t"))} label={t("join.t")} busyLabel={t("joining")} onClick={() => all("team:t", "gm_team", ["t"], t("join.joiningT"))} />
+              <BusyButton busy={busy(key("team:ct"))} label={t("join.ct")} busyLabel={t("joining")} onClick={() => all("team:ct", "gm_team", ["ct"], t("join.joiningCT"))} />
+              <BusyButton busy={busy(key("team:spec"))} label={t("spectate")} busyLabel={t("moving")} onClick={() => all("team:spec", "gm_team", ["spec"], t("join.spectating"))} />
             </div>
           )}
           {nBots > 0 && nBots < counted.length && (
             <div className="row" role="group" aria-labelledby="pa-show">
-              <span className="pa-label" id="pa-show">Show</span>
-              {([["all", "Everyone", counted.length], ["people", "People", counted.length - nBots], ["bots", "Bots", nBots]] as const).map(([id, label, n]) => (
+              <span className="pa-label" id="pa-show">{t("show")}</span>
+              {([["all", t("everyone"), counted.length], ["people", t("whoPeople"), counted.length - nBots], ["bots", t("whoBots"), nBots]] as const).map(([id, label, n]) => (
                 <button key={id} className="chip" aria-pressed={who === id} onClick={() => setWho(id)}>
                   {label} <span className="chip-n">{n}</span>
                 </button>
@@ -307,9 +310,9 @@ export function Players({ data, refresh }: { data: Online; refresh: () => void }
               {list.length > 0 && (
                 <div className="prow-line" aria-hidden="true">
                   <div className="prow prow-head">
-                    <span>Name</span>
-                    <span>Health</span>
-                    <span className="num">Money</span>
+                    <span>{t("name")}</span>
+                    <span>{t("health")}</span>
+                    <span className="num">{t("money")}</span>
                     <span className="num kd">K/D</span>
                   </div>
                   <span className="prow-act" />
@@ -322,18 +325,18 @@ export function Players({ data, refresh }: { data: Online; refresh: () => void }
                       <button className="prow" aria-expanded={open === p.uid} onClick={() => setOpen(open === p.uid ? null : p.uid)}>
                         <span className="pname">
                           {p.name}
-                          {p.host ? <small>you</small> : null}
-                          {p.bot ? <i className="flag bot" title="A bot">bot</i> : null}
-                          {p.god ? <i className="flag">god</i> : null}
-                          {p.noclip ? <i className="flag">noclip</i> : null}
-                          {p.frozen ? <i className="flag">frozen</i> : null}
-                          {roleOf(p) && <i className={`role-badge ${roleOf(p)}`}>{ROLE_NAME[roleOf(p)!]}</i>}
+                          {p.host ? <small>{t("tag.you")}</small> : null}
+                          {p.bot ? <i className="flag bot" title={t("aBot")}>{t("tag.bot")}</i> : null}
+                          {p.god ? <i className="flag">{t("tag.god")}</i> : null}
+                          {p.noclip ? <i className="flag">{t("tag.noclip")}</i> : null}
+                          {p.frozen ? <i className="flag">{t("tag.frozen")}</i> : null}
+                          {roleOf(p) && <i className={`role-badge ${roleOf(p)}`}>{t(ROLE_NAME[roleOf(p)!])}</i>}
                         </span>
-                        <span className={`hp${p.hp && p.hp < 35 ? " low" : ""}`} role="meter" aria-label="Health" aria-valuenow={Math.max(0, p.hp)} aria-valuemin={0} aria-valuemax={Math.max(100, p.hp)}>
+                        <span className={`hp${p.hp && p.hp < 35 ? " low" : ""}`} role="meter" aria-label={t("health")} aria-valuenow={Math.max(0, p.hp)} aria-valuemin={0} aria-valuemax={Math.max(100, p.hp)}>
                           <i style={{ width: `${Math.min(100, p.hp)}%` }} />
                         </span>
-                        <span className="num"><span className="ls-sr">Money </span>${p.money.toLocaleString()}</span>
-                        <span className="num kd"><span className="ls-sr">Kills and deaths </span>{p.frags}/{p.deaths}</span>
+                        <span className="num"><span className="ls-sr">{t("money")} </span>${fmtNumber(p.money)}</span>
+                        <span className="num kd"><span className="ls-sr">{t("killsDeaths")} </span>{p.frags}/{p.deaths}</span>
                       </button>
                       <div className="prow-act">{rowActions(p)}</div>
                     </div>
@@ -342,24 +345,24 @@ export function Players({ data, refresh }: { data: Online; refresh: () => void }
                         {/* god mode, weapons and the rest are for the owner and Admins */}
                         {sharedRole() !== "moderator" && <>
                         <div className="row">
-                          {pb(p, "god", p.god ? "God mode off" : "God mode")}
-                          {pb(p, "noclip", p.noclip ? "Noclip off" : "Noclip")}
-                          {pb(p, "heal", "Heal and armor")}
-                          {pb(p, "money", "Give $16,000")}
+                          {pb(p, "god", p.god ? t("godModeOff") : t("godMode"))}
+                          {pb(p, "noclip", p.noclip ? t("noclipOff") : "Noclip")}
+                          {pb(p, "heal", t("menu.heal"))}
+                          {pb(p, "money", t("menu.money"))}
                           {pb(p, "respawn", "Respawn")}
-                          {pb(p, "team", "Switch team")}
+                          {pb(p, "team", t("menu.team"))}
                         </div>
                         <div className="row">
-                          <select value={gun} onChange={(e) => setGun(e.target.value)} aria-label="Weapon">
-                            {WEAPONS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+                          <select value={gun} onChange={(e) => setGun(e.target.value)} aria-label={t("weapon")}>
+                            {WEAPONS().map(([v, l]) => <option key={v} value={v}>{l}</option>)}
                           </select>
-                          <BusyButton busy={busy(key(`${p.uid}:give`))} label="Give" busyLabel="Giving…" onClick={() => once(key(`${p.uid}:give`), () => run("gm_player", [String(p.uid), "give", gun], true), `Giving ${WEAPONS.find(([v]) => v === gun)?.[1] ?? "a weapon"} to ${p.name}…`)} />
+                          <BusyButton busy={busy(key(`${p.uid}:give`))} label={t("give")} busyLabel={t("giving")} onClick={() => once(key(`${p.uid}:give`), () => run("gm_player", [String(p.uid), "give", gun], true), tr("players:givingWeapon", { weapon: WEAPONS().find(([v]) => v === gun)?.[1] ?? tr("players:aWeapon"), name: p.name }))} />
                         </div>
                         {!p.host && (
                           <div className="row">
                             {/* on a server there's no "you" to bring them to */}
-                            {!currentTarget() && pb(p, "bring", "Bring to me")}
-                            {!currentTarget() && pb(p, "goto", "Go to them")}
+                            {!currentTarget() && pb(p, "bring", t("menu.bring"))}
+                            {!currentTarget() && pb(p, "goto", t("menu.goTo"))}
                             {pb(p, "freeze", p.frozen ? "Unfreeze" : "Freeze")}
                             {pb(p, "slap", "Slap")}
                             {pb(p, "slay", "Slay", "btn danger")}
@@ -371,7 +374,7 @@ export function Players({ data, refresh }: { data: Online; refresh: () => void }
                     )}
                   </li>
                 ))}
-                {!list.length && <li className="empty">Nobody yet</li>}
+                {!list.length && <li className="empty">{t("nobodyYet")}</li>}
               </ul>
             </div>
           );
@@ -383,10 +386,11 @@ export function Players({ data, refresh }: { data: Online; refresh: () => void }
 }
 
 function Feed({ data }: { data: Online }) {
+  const { t } = useT("players");
   const events = [...data.events].reverse().slice(0, 40);
   return (
     <div>
-      <SectionHead title="Feed" note="Kills, chat and round results from this map, newest first." />
+      <SectionHead title={t("feed")} note={t("feedNote")} />
       <ul className="feed">
         {events.map((e) => (
           <li key={e.seq}>
@@ -394,7 +398,7 @@ function Feed({ data }: { data: Online }) {
             <span>{line(e)}</span>
           </li>
         ))}
-        {!events.length && <li className="empty">Nothing yet. Kills and chat show up here as they happen.</li>}
+        {!events.length && <li className="empty">{t("feedNone")}</li>}
       </ul>
     </div>
   );
@@ -405,11 +409,11 @@ const team = (t: unknown) => (String(t).toLowerCase() === "t" ? "t" : String(t).
 function line(e: Record<string, unknown>) {
   const s = (k: string) => String(e[k] ?? "");
   if (s("kind") === "kill") {
-    if (!s("killer")) return <><b className={team(e.vteam)}>{s("victim")}</b> <span className="quiet">died</span></>;
+    if (!s("killer")) return <><b className={team(e.vteam)}>{s("victim")}</b> <span className="quiet">{tr("players:killFeed.died")}</span></>;
     return (
       <>
         <b className={team(e.kteam)}>{s("killer")}</b> <span className="wpn">{s("weapon")}</span> <b className={team(e.vteam)}>{s("victim")}</b>
-        {Number(e.hs) ? <span className="hs">headshot</span> : null}
+        {Number(e.hs) ? <span className="hs">{tr("players:killFeed.headshot")}</span> : null}
       </>
     );
   }
@@ -417,12 +421,12 @@ function line(e: Record<string, unknown>) {
     return (
       <>
         <b className={team(e.team)}>{s("name")}</b>
-        {Number(e.teamonly) ? <span className="quiet"> (team)</span> : null}: {s("text")}
+        {Number(e.teamonly) ? <span className="quiet"> {tr("players:killFeed.team")}</span> : null}: {s("text")}
       </>
     );
   return <span className="quiet">{s("text")}</span>;
 }
 
 function timeOf(t: number) {
-  return t ? new Date(t * 1000).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "";
+  return t ? fmtDate(t * 1000, { hour: "2-digit", minute: "2-digit" }) : "";
 }

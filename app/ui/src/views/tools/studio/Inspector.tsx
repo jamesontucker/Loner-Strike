@@ -1,7 +1,8 @@
 // The side panel: the selected node's settings and help (or the mode's name and the problem
 // list when nothing is selected).
 
-import type { ReactNode } from "react";
+import { categoryLabel } from "./nodeLang";
+import { useEffect, useState, type ReactNode } from "react";
 import { ColorField } from "./ColorField";
 import { addTable } from "./tables";
 import { openTableEditor } from "./TableEditor";
@@ -10,12 +11,14 @@ import { ENT_NAME_CHARS, KEYS_CHARS, KVPATH_CHARS, NAME_CHARS, PATH_CHARS, nodeD
 import { addEnum, addFunction, addStruct, freshMember, mapName, removeGraphPart, updateCustomEvent, removeMarker, updateMarker, removeType, setParam, clearParam, toggleBreakpoint, updateEnum, updateFunction, updateMacro, updateStruct, updateVariable } from "./graphOps";
 import { allEnums, allStructs, isAssetType, LABEL_CHARS, type GMarker, type GMarkerKey, type GMember, type GNode, type GVariable, type Graph } from "./schema";
 import { allVariables, itemTypeOk, nodeTitle, orphanValues, typeLabel } from "./pins";
+import { shownVarName } from "./limits";
 import { TypePicker } from "./TypePicker";
 import { Requirements } from "./Requirements";
 import { insertItem, newerInLibrary } from "./library";
 import { useConfirm } from "../../../ui";
 import { askDelete } from "./DeleteDialog";
 import { useFreshFocus } from "./freshFocus";
+import { splitList, tr, Trans } from "../../../i18n";
 import { CreaturePicker } from "../common/CreaturePicker"; // shared creatures (CP-ui)
 import { AssetField, assetKindOf } from "../common/AssetField"; // T1fix: asset pickers
 import { AssetDefaultField } from "./AssetDefaultField"; // assets (X-fx)
@@ -61,6 +64,31 @@ function TextField({ value, max, allowed, onChange, fresh }: { value: string; ma
   );
 }
 
+/** A list typed as text (splitList: ASCII or full-width/CJK commas and semicolons). Keeps what's
+ *  typed while editing, so a separator just typed doesn't vanish; follows the value when it
+ *  changes from outside (undo, another selection). */
+const LIST_CHARS = /^[\p{L}\p{N} .,!?'()\-:;+&%#@=<>[\]_~$，、；]*$/u;
+function ListField({ value, max, onChange }: { value: string[]; max: number; onChange: (v: string[]) => void }) {
+  const joined = value.join(", ");
+  const [text, setText] = useState(joined);
+  useEffect(() => {
+    setText((t) => (splitList(t).join(", ") === joined ? t : joined));
+  }, [joined]);
+  return (
+    <input
+      className="st-field"
+      value={text}
+      maxLength={max}
+      onChange={(e) => {
+        const v = e.target.value;
+        if (!LIST_CHARS.test(v) || v.length > max) return;
+        setText(v);
+        onChange(splitList(v));
+      }}
+    />
+  );
+}
+
 /** A value for a variable of this type. */
 function ValueField({ type, value, onChange, graph }: { type: GVariable["type"]; value: PV | undefined; onChange: (v: PV) => void; graph?: Graph }) {
   if (type === "number") return <NumberField value={typeof value === "number" ? value : 0} onChange={onChange} />;
@@ -78,13 +106,13 @@ function ValueField({ type, value, onChange, graph }: { type: GVariable["type"];
   }
   // assets (X-fx): a file variable starts as the file picked (or none)
   if (isAssetType(type) || type === "decal") return <AssetDefaultField kind={type} value={typeof value === "string" ? value : ""} onChange={onChange} />;
-  if (type === "color") return <ColorField value={value} onChange={onChange} label="Start value" />;
-  if (type !== "bool" && type !== "text") return <em className="st-muted">{/^(array|map)</.test(type) ? "Starts empty" : type === "vector" ? "Starts at 0 0 0" : type.startsWith("struct:") ? "Starts with every field empty" : "Starts as nothing"}</em>;
+  if (type === "color") return <ColorField value={value} onChange={onChange} label={tr("studio:inspector.startValue")} />;
+  if (type !== "bool" && type !== "text") return <em className="st-muted">{/^(array|map)</.test(type) ? tr("studio:inspector.startsEmpty") : type === "vector" ? tr("studio:inspector.startsAt00") : type.startsWith("struct:") ? tr("studio:inspector.startsWithEveryFieldEmpty") : tr("studio:inspector.startsAsNothing")}</em>;
   if (type === "bool")
     return (
       <select className="st-field" value={value === true ? "1" : "0"} onChange={(e) => onChange(e.target.value === "1")}>
-        <option value="1">Yes</option>
-        <option value="0">No</option>
+        <option value="1">{tr("studio:inspector.yes")}</option>
+        <option value="0">{tr("studio:inspector.no")}</option>
       </select>
     );
   return <TextField value={typeof value === "string" ? value : ""} max={60} allowed={LABEL_CHARS} onChange={onChange} />;
@@ -93,7 +121,7 @@ function ValueField({ type, value, onChange, graph }: { type: GVariable["type"];
 function ParamField({ p, value, vars, nodeVar, nodes, onChange, graph, node }: { p: ParamDef; value: PV; vars: GVariable[]; nodeVar?: GVariable; nodes: GNode[]; onChange: (v: PV) => void; graph: Graph; node: GNode }) {
   const pick = (list: [string, string][], empty: string) => (
     <select className="st-field" value={String(value)} onChange={(e) => onChange(e.target.value)}>
-      {!list.some(([k]) => k === String(value)) && <option value={String(value)}>{list.length ? "Pick one…" : empty}</option>}
+      {!list.some(([k]) => k === String(value)) && <option value={String(value)}>{list.length ? tr("studio:inspector.pickOne") : empty}</option>}
       {list.map(([k, l]) => (
         <option key={k} value={k}>
           {l}
@@ -104,7 +132,7 @@ function ParamField({ p, value, vars, nodeVar, nodes, onChange, graph, node }: {
   // (a picker of the mode's own parts gets a New button: it makes one, picks it on this node and
   // opens it to fill in; the same + is next to its section in the My mode panel on the left)
   const withNew = (select: ReactNode, what: "struct" | "enum" | "table" | "function") => {
-    const label = { struct: "New struct…", enum: "New enum…", table: "New data table…", function: "New Function…" }[what];
+    const label = { get struct() { return tr("studio:inspector.newStruct"); }, get enum() { return tr("studio:inspector.newEnum"); }, get table() { return tr("studio:inspector.newDataTable"); }, get function() { return tr("studio:inspector.newFunction"); } }[what];
     const make = () => {
       const { edit, selectPart, setRenameNew, openTab } = useStudio.getState();
       let id = "";
@@ -121,28 +149,28 @@ function ParamField({ p, value, vars, nodeVar, nodes, onChange, graph, node }: {
     return (
       <span className="st-pick-new">
         {select}
-        <button type="button" className="btn small" onClick={make} title={`Make a new one and use it here (also: + next to ${{ struct: "Structs", enum: "Enums", table: "Data tables", function: "Functions" }[what]} in the My mode panel on the left)`}>
+        <button type="button" className="btn small" onClick={make} title={tr(`studio:inspector.makeANewOne.${what}`)}>
           {label}
         </button>
       </span>
     );
   };
-  if (p.kind === "fn") return withNew(pick((graph.functions ?? []).filter((f) => !!f.pure === (node.type === "fn.call_pure") && f.id !== node.graph).map((f) => [f.id, f.name]), "No Functions yet: New Function…, or + next to Functions on the left"), "function");
-  if (p.kind === "table") return withNew(pick((graph.dataTables ?? []).map((t) => [t.id, t.name]), "No data tables yet: New data table…, or + next to Data tables on the left"), "table");
+  if (p.kind === "fn") return withNew(pick((graph.functions ?? []).filter((f) => !!f.pure === (node.type === "fn.call_pure") && f.id !== node.graph).map((f) => [f.id, f.name]), tr("studio:inspector.noFunctionsYetNewFunction")), "function");
+  if (p.kind === "table") return withNew(pick((graph.dataTables ?? []).map((t) => [t.id, t.name]), tr("studio:inspector.noDataTablesYetNew")), "table");
   if (p.kind === "column") {
     const t = graph.dataTables?.find((x) => x.id === node.params.table);
-    return t ? pick(t.columns.map((c) => [c.id, c.name]), "This table has no columns") : <em className="st-muted">Pick a table first</em>;
+    return t ? pick(t.columns.map((c) => [c.id, c.name]), tr("studio:inspector.thisTableHasNoColumns")) : <em className="st-muted">{tr("studio:inspector.pickATableFirst")}</em>;
   }
-  if (p.kind === "tline") return pick((graph.timelines ?? []).map((t) => [t.id, t.name]), "No Timelines yet: the + next to Timelines, in the My mode panel on the left");
-  if (p.kind === "cevent") return pick((graph.customEvents ?? []).filter((c) => node.type !== "timer.by_event" || c.inputs.length === 0).map((c) => [c.id, c.name]), node.type === "timer.by_event" ? "No Custom Event without inputs yet: the + next to Custom events, in the My mode panel on the left" : "No Custom Events yet: the + next to Custom events, in the My mode panel on the left");
-  if (p.kind === "macro") return pick((graph.macros ?? []).filter((m) => m.id !== node.graph).map((m) => [m.id, m.name]), "No Macros yet: the + next to Macros, in the My mode panel on the left");
-  if (p.kind === "struct") return withNew(pick(allStructs(graph).map((x) => [x.id, x.name]), "No structs yet: New struct…, or + next to Structs on the left"), "struct");
-  if (p.kind === "enum") return withNew(pick(allEnums(graph).map((x) => [x.id, x.name]), "No enums yet: New enum…, or + next to Enums on the left"), "enum");
-  if (p.kind === "marker") return pick((graph.markers ?? []).map((x) => [x.id, x.label]), "No map markers yet: the + next to Map markers, in the My mode panel on the left");
+  if (p.kind === "tline") return pick((graph.timelines ?? []).map((t) => [t.id, t.name]), tr("studio:inspector.noTimelinesYetTheNext"));
+  if (p.kind === "cevent") return pick((graph.customEvents ?? []).filter((c) => node.type !== "timer.by_event" || c.inputs.length === 0).map((c) => [c.id, c.name]), node.type === "timer.by_event" ? tr("studio:inspector.noCustomEventWithoutInputs") : tr("studio:inspector.noCustomEventsYet"));
+  if (p.kind === "macro") return pick((graph.macros ?? []).filter((m) => m.id !== node.graph).map((m) => [m.id, m.name]), tr("studio:inspector.noMacrosYetTheNext"));
+  if (p.kind === "struct") return withNew(pick(allStructs(graph).map((x) => [x.id, x.name]), tr("studio:inspector.noStructsYetNewStruct")), "struct");
+  if (p.kind === "enum") return withNew(pick(allEnums(graph).map((x) => [x.id, x.name]), tr("studio:inspector.noEnumsYetNewEnum")), "enum");
+  if (p.kind === "marker") return pick((graph.markers ?? []).map((x) => [x.id, x.label]), tr("studio:inspector.noMapMarkersYet"));
   if (p.kind === "type") return <TypePicker graph={graph} value={itemTypeOk(graph, String(value), true) ? String(value) : "number"} onChange={onChange} containers={false} structs={!node.type.startsWith("map.")} label={p.label} />;
   if (p.kind === "field") {
     const st = allStructs(graph).find((x) => `struct:${x.id}` === nodeVar?.type);
-    return st ? pick(st.fields.map((f) => [f.id, `${f.name} (${typeLabel(graph, f.type)})`]), "") : <em className="st-muted">Pick a struct variable first</em>;
+    return st ? pick(st.fields.map((f) => [f.id, `${f.name} (${typeLabel(graph, f.type)})`]), "") : <em className="st-muted">{tr("studio:inspector.pickAStructVariableFirst")}</em>;
   }
   if (p.kind === "enumvalue") {
     const en = allEnums(graph).find((x) => x.id === node.params.enum);
@@ -155,14 +183,14 @@ function ParamField({ p, value, vars, nodeVar, nodes, onChange, graph, node }: {
         ))}
       </select>
     ) : (
-      <em className="st-muted">Pick an enum first</em>
+      <em className="st-muted">{tr("studio:inspector.pickAnEnumFirst")}</em>
     );
   }
   if (p.kind === "func" || p.kind === "timer") {
     const list = nodes.filter((n) => (p.kind === "func" ? n.type === "func.define" : ["timer.delay", "timer.repeat", "timer.countdown"].includes(n.type)));
     return (
       <select className="st-field" value={String(value)} onChange={(e) => onChange(e.target.value)}>
-        <option value="">{list.length ? "Pick one…" : p.kind === "func" ? "Add a Function node first" : "Add a timer first"}</option>
+        <option value="">{list.length ? tr("studio:inspector.pickOne") : p.kind === "func" ? tr("studio:inspector.addAFunctionNodeFirst") : tr("studio:inspector.addATimerFirst")}</option>
         {list.map((n) => (
           <option key={n.id} value={n.id}>
             {p.kind === "func" ? String(n.params.name ?? n.id) : `${nodeDef(n.type)?.title ?? n.type} (${n.id})`}
@@ -187,8 +215,8 @@ function ParamField({ p, value, vars, nodeVar, nodes, onChange, graph, node }: {
   if (p.kind === "bool")
     return (
       <select className="st-field" value={value ? "1" : "0"} onChange={(e) => onChange(e.target.value === "1")}>
-        <option value="1">Yes</option>
-        <option value="0">No</option>
+        <option value="1">{tr("studio:inspector.yes")}</option>
+        <option value="0">{tr("studio:inspector.no")}</option>
       </select>
     );
   // assets (X-fx): the typed file settings (Model / Sprite / Sound / Model or sprite)
@@ -207,17 +235,17 @@ function ParamField({ p, value, vars, nodeVar, nodes, onChange, graph, node }: {
     const list = vars.filter((v) => !p.varType || v.type === p.varType || (p.varType === "struct" && v.type.startsWith("struct:")) || (p.varType === "array" && v.type.startsWith("array<")));
     return (
       <select className="st-field" value={String(value)} onChange={(e) => onChange(e.target.value)}>
-        <option value="">{list.length ? "Pick one…" : "Add one under My mode > Variables first"}</option>
+        <option value="">{list.length ? tr("studio:inspector.pickOne") : tr("studio:inspector.addOneUnderMyMode")}</option>
         {list.map((v) => (
           <option key={v.id} value={v.id}>
-            {v.name} ({typeLabel(graph, v.type)}
-            {v.scope === "player" ? ", per player" : v.scope === "team" ? ", per team" : ""})
+            {shownVarName(v)} ({typeLabel(graph, v.type)}
+            {v.scope === "player" ? tr("studio:inspector.perPlayer") : v.scope === "team" ? tr("studio:inspector.perTeam") : ""})
           </option>
         ))}
       </select>
     );
   }
-  if (p.kind === "varvalue") return nodeVar ? <ValueField type={nodeVar.type} value={value === "" ? undefined : value} onChange={onChange} graph={graph} /> : <em className="st-muted">Pick a variable first</em>;
+  if (p.kind === "varvalue") return nodeVar ? <ValueField type={nodeVar.type} value={value === "" ? undefined : value} onChange={onChange} graph={graph} /> : <em className="st-muted">{tr("studio:inspector.pickAVariableFirst")}</em>;
   return <TextField value={String(value)} max={p.max ?? 100} allowed={LABEL_CHARS} onChange={onChange} />;
 }
 
@@ -230,8 +258,8 @@ function ModeSettings() {
   const put = (next: { cvar: string; value: number }[]) => edit((g) => ({ ...g, mode: { ...g.mode, settings: next } }));
   return (
     <>
-      <h4 className="st-side-sub">Game settings</h4>
-      <p className="st-side-help">Set every map, after the defaults (the mode's own cfg).</p>
+      <h4 className="st-side-sub">{tr("studio:inspector.gameSettings")}</h4>
+      <p className="st-side-help">{tr("studio:inspector.setEveryMapAfter")}</p>
       <ul className="st-vars-list">
         {list.map((st, k) => (
           <li key={k} className="st-var">
@@ -244,7 +272,7 @@ function ModeSettings() {
               const set = (value: number) => put(list.map((x, j) => (j === k ? { ...x, value } : x)));
               return (
                 <>
-                  <select className="st-field st-setting-pick" value={st.cvar} title={label} onChange={(e) => put(list.map((x, j) => (j === k ? { ...x, cvar: e.target.value } : x)))} aria-label="Setting">
+                  <select className="st-field st-setting-pick" value={st.cvar} title={label} onChange={(e) => put(list.map((x, j) => (j === k ? { ...x, cvar: e.target.value } : x)))} aria-label={tr("studio:inspector.setting")}>
                     {choices.map(([c, l]) => (
                       <option key={c} value={c}>
                         {l.replace(/ \(1 on\)$/, "")}
@@ -254,7 +282,7 @@ function ModeSettings() {
                   <div className="st-var-row">
                     {yesNo ? (
                       <label className="st-side-check">
-                        <input type="checkbox" role="switch" checked={st.value !== 0} onChange={(e) => set(e.target.checked ? 1 : 0)} aria-label={label.replace(/ \(.*\)$/, "")} /> {st.value !== 0 ? "On" : "Off"}
+                        <input type="checkbox" role="switch" checked={st.value !== 0} onChange={(e) => set(e.target.checked ? 1 : 0)} aria-label={label.replace(/ \(.*\)$/, "")} /> {st.value !== 0 ? tr("studio:inspector.on") : tr("studio:inspector.off")}
                       </label>
                     ) : (
                       <>
@@ -267,13 +295,13 @@ function ModeSettings() {
               );
             })()}
             <button type="button" className="btn small" onClick={() => put(list.filter((_, j) => j !== k))}>
-              Remove
+              {tr("studio:inspector.remove")}
             </button>
           </li>
         ))}
       </ul>
-      <button type="button" className="btn small" disabled={list.length >= 32 || !choices.length} title={list.length >= 32 ? "A mode has at most 32 game settings." : !choices.length ? "Every setting is already in the list." : undefined} onClick={() => put([...list, { cvar: choices[0][0], value: 1 }])}>
-        Add a setting
+      <button type="button" className="btn small" disabled={list.length >= 32 || !choices.length} title={list.length >= 32 ? tr("studio:inspector.aModeHasAtMost") : !choices.length ? tr("studio:inspector.everySettingIsAlready") : undefined} onClick={() => put([...list, { cvar: choices[0][0], value: 1 }])}>
+        {tr("studio:inspector.addASetting")}
       </button>
     </>
   );
@@ -290,44 +318,44 @@ function VariableDetails({ id }: { id: string }) {
   const complex = /^(array|map)<|^struct:/.test(v.type);
   const used = graph.nodes.filter((n) => n.params.var === id).length;
   return (
-    <aside className="st-side" aria-label="Details">
-      <p className="st-side-kicker">Details · {owner ? `Local variable of ${owner.name}` : "Variable"}</p>
+    <aside className="st-side" aria-label={tr("studio:inspector.details")}>
+      <p className="st-side-kicker">Details · {owner ? tr("studio:inspector.localVariable", { name: owner.name }) : tr("studio:inspector.variable")}</p>
       <div className="st-side-fields">
         <label className="st-side-field">
-          <span>Name</span>
+          <span>{tr("studio:inspector.name")}</span>
           <TextField value={v.name} max={30} allowed={LABEL_CHARS} fresh={v.id} onChange={(name) => edit((g) => updateVariable(g, v.id, { name }))} />
         </label>
         <label className="st-side-field">
-          <span>Type</span>
+          <span>{tr("studio:inspector.type")}</span>
           <TypePicker graph={graph} value={v.type} onChange={(type) => edit((g) => updateVariable(g, v.id, { type }))} />
         </label>
         {!owner && (
           <>
             <label className="st-side-field">
-              <span>One for</span>
-              <select className="st-field" value={v.scope} disabled={complex} title={complex ? "Arrays, maps and structs are kept for the whole mode" : undefined} onChange={(e) => edit((g) => updateVariable(g, v.id, { scope: e.target.value as GVariable["scope"] }))}>
-                <option value="mode">The whole mode</option>
-                <option value="player">Each player (reset when they join)</option>
-                <option value="team">Each team</option>
+              <span>{tr("studio:inspector.one")}</span>
+              <select className="st-field" value={v.scope} disabled={complex} title={complex ? tr("studio:inspector.arraysMapsAndStructs") : undefined} onChange={(e) => edit((g) => updateVariable(g, v.id, { scope: e.target.value as GVariable["scope"] }))}>
+                <option value="mode">{tr("studio:inspector.theWholeMode")}</option>
+                <option value="player">{tr("studio:inspector.eachPlayerReset")}</option>
+                <option value="team">{tr("studio:inspector.eachTeam")}</option>
               </select>
             </label>
             <label className="st-side-field">
-              <span>Kept</span>
+              <span>{tr("studio:inspector.kept")}</span>
               <select className="st-field" value={v.reset ?? "never"} onChange={(e) => edit((g) => updateVariable(g, v.id, { reset: e.target.value as "never" | "round" }))}>
-                <option value="never">For the map</option>
-                <option value="round">Starts again each round</option>
+                <option value="never">{tr("studio:inspector.forTheMap")}</option>
+                <option value="round">{tr("studio:inspector.startsAgainEachRound")}</option>
               </select>
             </label>
           </>
         )}
         <label className="st-side-field">
-          <span>Starts at</span>
+          <span>{tr("studio:inspector.starts")}</span>
           <ValueField type={v.type} value={v.default} graph={graph} onChange={(d) => edit((g) => updateVariable(g, v.id, { default: d }))} />
         </label>
       </div>
       {!owner && v.scope === "mode" && (v.type === "number" || v.type === "bool") && <SettingFields v={v} />}
       <p className="st-side-help">
-        Used by {used} node{used === 1 ? "" : "s"}. Drag it from the left onto the canvas for Get or Set.
+        {tr("studio:inspector.usedByGetSet", { count: used })}
       </p>
       <button
         type="button"
@@ -336,14 +364,14 @@ function VariableDetails({ id }: { id: string }) {
           if (await askDelete({ kind: "var", id: v.id })) selectVar(null);
         }}
       >
-        Remove this variable
+        {tr("studio:inspector.removeThisVariable")}
       </button>
     </aside>
   );
 }
 
 /** Inputs, outputs or fields: a name and a type each, added and removed here. */
-function Members({ graph, list, prefix, exec, containers = true, structs = true, max = 12, onChange, noun }: { graph: Graph; list: GMember[]; prefix: string; exec?: boolean; containers?: boolean; structs?: boolean; max?: number; onChange: (l: GMember[]) => void; noun: string }) {
+function Members({ graph, list, prefix, exec, containers = true, structs = true, max = 12, onChange, noun }: { graph: Graph; list: GMember[]; prefix: string; exec?: boolean; containers?: boolean; structs?: boolean; max?: number; onChange: (l: GMember[]) => void; noun: "input" | "output" | "field" }) {
   return (
     <>
       <ul className="st-vars-list">
@@ -351,10 +379,10 @@ function Members({ graph, list, prefix, exec, containers = true, structs = true,
           <li key={m.id} className="st-var">
             <div className="st-var-row">
               <TextField value={m.name} max={30} allowed={LABEL_CHARS} onChange={(name) => onChange(list.map((x, j) => (j === k ? { ...x, name } : x)))} />
-              <button type="button" className="btn small" aria-label={`Move ${m.name} up`} disabled={k === 0} onClick={() => onChange(list.map((x, j) => (j === k - 1 ? list[k] : j === k ? list[k - 1] : x)))}>
+              <button type="button" className="btn small" aria-label={tr("studio:inspector.moveUp", { name: m.name })} disabled={k === 0} onClick={() => onChange(list.map((x, j) => (j === k - 1 ? list[k] : j === k ? list[k - 1] : x)))}>
                 ↑
               </button>
-              <button type="button" className="btn small" aria-label={`Remove ${m.name}`} onClick={() => onChange(list.filter((_, j) => j !== k))}>
+              <button type="button" className="btn small" aria-label={tr("studio:a11y.removeName", { name: m.name })} onClick={() => onChange(list.filter((_, j) => j !== k))}>
                 ×
               </button>
             </div>
@@ -362,8 +390,8 @@ function Members({ graph, list, prefix, exec, containers = true, structs = true,
           </li>
         ))}
       </ul>
-      <button type="button" className="btn small" disabled={list.length >= max} title={list.length >= max ? `At most ${max}.` : undefined} onClick={() => onChange([...list, { id: freshMember(list, prefix), name: `${noun} ${list.length + 1}`, type: "number" }])}>
-        Add {noun.toLowerCase()}
+      <button type="button" className="btn small" disabled={list.length >= max} title={list.length >= max ? tr("studio:inspector.most", { max }) : undefined} onClick={() => onChange([...list, { id: freshMember(list, prefix), name: tr(`studio:inspector.member.${noun}`, { number: list.length + 1 }), type: "number" }])}>
+        {tr(`studio:inspector.addMember.${noun}`)}
       </button>
     </>
   );
@@ -385,7 +413,7 @@ function PartDetails({ id, embedded = false }: { id: string; embedded?: boolean 
   const newer = newerInLibrary(library, from);
   const update = async () => {
     if (!newer || !from) return;
-    if (!(await ask(`Update “${name}” to version ${newer.itemVersion} from your library? Its graph and pins are replaced by the library's (it keeps its name); calls to it stay.`, { ok: "Update" }))) return;
+    if (!(await ask(tr("studio:inspector.updateToVersion", { name, version: newer.itemVersion }), { ok: tr("studio:inspector.update") }))) return;
     edit((g) => insertItem(g, newer, id).graph);
   };
   const name = f?.name ?? m?.name ?? st?.name ?? en?.name ?? "";
@@ -395,80 +423,80 @@ function PartDetails({ id, embedded = false }: { id: string; embedded?: boolean 
       if (await askDelete({ kind: "fn", id })) selectPart(null);
       return;
     }
-    if (!(await ask(`Remove “${name}”${m ? " and its graph" : ""}? Nodes using it show a problem until changed.`, { ok: "Remove", danger: true }))) return;
+    if (!(await ask(tr(m ? "studio:inspector.removeWithGraph" : "studio:inspector.removePart", { name }), { ok: tr("studio:inspector.remove"), danger: true }))) return;
     edit((g) => (m ? removeGraphPart(g, id) : removeType(g, id)));
     selectPart(null);
   };
   const Box = embedded ? "div" : "aside";
   return (
-    <Box className={embedded ? "st-side-embed" : "st-side"} aria-label={embedded ? undefined : "Details"}>
-      <p className="st-side-kicker">{embedded ? "" : "Details · "}{f ? (f.pure ? "Pure Function" : "Function") : m ? "Macro" : st ? "Struct" : "Enum"}</p>
+    <Box className={embedded ? "st-side-embed" : "st-side"} aria-label={embedded ? undefined : tr("studio:inspector.details")}>
+      <p className="st-side-kicker">{((kind: string) => (embedded ? kind : tr("studio:inspector.detailsKind", { kind })))(f ? (f.pure ? tr("studio:inspector.pureFunction") : tr("studio:inspector.function")) : m ? tr("studio:inspector.macro") : st ? tr("studio:inspector.struct") : tr("studio:inspector.enum"))}</p>
       {from && (
         <div className={newer ? "st-update" : "st-side-help"}>
           {newer ? (
             <>
               <p className="st-side-help">
-                Your library has a newer “{newer.name}” (version {newer.itemVersion}; this copy is version {from.version}).
+                {tr("studio:inspector.libraryNewer", { name: newer.name, version: newer.itemVersion, current: from.version })}
               </p>
               <button type="button" className="btn small" onClick={() => void update()}>
-                Update from library
+                {tr("studio:inspector.updateFromLibrary")}
               </button>
             </>
           ) : (
-            <span className="st-muted">From your library{library.some((x) => x.id === from.lib) ? `, version ${from.version} (up to date)` : " (no longer there)"}.</span>
+            <span className="st-muted">{tr("studio:inspector.yourLibrary")}{library.some((x) => x.id === from.lib) ? tr("studio:inspector.versionUpToDate", { version: from.version }) : tr("studio:inspector.noLonger")}.</span>
           )}
         </div>
       )}
       <div className="st-side-fields">
         <label className="st-side-field">
-          <span>Name</span>
+          <span>{tr("studio:inspector.name")}</span>
           <TextField value={name} max={30} allowed={LABEL_CHARS} fresh={id} onChange={rename} />
         </label>
         {f && (
           <label className="st-side-check">
             <input type="checkbox" checked={!!f.pure} onChange={() => edit((g) => ({ ...updateFunction(g, id, { pure: !f.pure || undefined }), nodes: g.nodes.map((n) => (n.params.func === id && (n.type === "fn.call" || n.type === "fn.call_pure") ? { ...n, type: f.pure ? "fn.call" : "fn.call_pure" } : n)) }))} />
-            <span>Pure: no flow pins where it's called; worked out where its outputs are used (no Delays)</span>
+            <span>{tr("studio:inspector.pureNoFlowPins")}</span>
           </label>
         )}
       </div>
       {(f || m) && (
         <>
-          <h4 className="st-side-sub">Inputs</h4>
-          <Members graph={graph} list={(f ?? m)!.inputs} prefix="a" exec={!!m} noun="Input" onChange={(inputs) => edit((g) => (f ? updateFunction(g, id, { inputs }) : updateMacro(g, id, { inputs })))} />
-          <h4 className="st-side-sub">Outputs</h4>
-          <Members graph={graph} list={(f ?? m)!.outputs} prefix="r" exec={!!m} noun="Output" onChange={(outputs) => edit((g) => (f ? updateFunction(g, id, { outputs }) : updateMacro(g, id, { outputs })))} />
+          <h4 className="st-side-sub">{tr("studio:inspector.inputs")}</h4>
+          <Members graph={graph} list={(f ?? m)!.inputs} prefix="a" exec={!!m} noun="input" onChange={(inputs) => edit((g) => (f ? updateFunction(g, id, { inputs }) : updateMacro(g, id, { inputs })))} />
+          <h4 className="st-side-sub">{tr("studio:inspector.outputs")}</h4>
+          <Members graph={graph} list={(f ?? m)!.outputs} prefix="r" exec={!!m} noun="output" onChange={(outputs) => edit((g) => (f ? updateFunction(g, id, { outputs }) : updateMacro(g, id, { outputs })))} />
           <p className="st-side-help">
-            Called from {calls} place{calls === 1 ? "" : "s"}.{" "}
+            {tr("studio:inspector.calledFromPlaces", { count: calls })}{" "}
             <button type="button" className="btn small" onClick={() => openTab(id)}>
-              Open its graph
+              {tr("studio:inspector.openItsGraph")}
             </button>
           </p>
         </>
       )}
       {st && (
         <>
-          <h4 className="st-side-sub">Fields</h4>
-          <Members graph={graph} list={st.fields} prefix="f" containers={false} structs={false} noun="Field" onChange={(fields) => edit((g) => updateStruct(g, id, { fields }))} />
-          <p className="st-side-help">Drag it from the left onto the canvas for Make; Break, Set Field and arrays of it are in the node search.</p>
+          <h4 className="st-side-sub">{tr("studio:inspector.fields")}</h4>
+          <Members graph={graph} list={st.fields} prefix="f" containers={false} structs={false} noun="field" onChange={(fields) => edit((g) => updateStruct(g, id, { fields }))} />
+          <p className="st-side-help">{tr("studio:inspector.drag")}</p>
         </>
       )}
       {en && (
         <>
-          <h4 className="st-side-sub">Values</h4>
+          <h4 className="st-side-sub">{tr("studio:inspector.values")}</h4>
           <ul className="st-vars-list">
             {en.values.map((v, k) => (
               <li key={k} className="st-var">
                 <div className="st-var-row">
                   <TextField value={v} max={30} allowed={LABEL_CHARS} onChange={(x) => edit((g) => updateEnum(g, id, { values: en.values.map((y, j) => (j === k ? x : y)) }))} />
-                  <button type="button" className="btn small" aria-label={`Remove ${v}`} disabled={en.values.length <= 1} title={en.values.length <= 1 ? "An enum needs at least one value." : undefined} onClick={() => edit((g) => updateEnum(g, id, { values: en.values.filter((_, j) => j !== k) }))}>
+                  <button type="button" className="btn small" aria-label={tr("studio:a11y.removeName", { name: v })} disabled={en.values.length <= 1} title={en.values.length <= 1 ? tr("studio:inspector.anEnumNeedsAtLeast") : undefined} onClick={() => edit((g) => updateEnum(g, id, { values: en.values.filter((_, j) => j !== k) }))}>
                     ×
                   </button>
                 </div>
               </li>
             ))}
           </ul>
-          <button type="button" className="btn small" disabled={en.values.length >= 32} title={en.values.length >= 32 ? "An enum has at most 32 values." : undefined} onClick={() => edit((g) => updateEnum(g, id, { values: [...en.values, `Value ${en.values.length + 1}`] }))}>
-            Add value
+          <button type="button" className="btn small" disabled={en.values.length >= 32} title={en.values.length >= 32 ? tr("studio:inspector.anEnumHasAtMost") : undefined} onClick={() => edit((g) => updateEnum(g, id, { values: [...en.values, `Value ${en.values.length + 1}`] }))}>
+            {tr("studio:inspector.addValue")}
           </button>
         </>
       )}
@@ -496,26 +524,26 @@ function MarkerKeyRow({ k, onChange, onRemove }: { k: GMarkerKey; onChange: (k: 
     <li className="st-var">
       <div className="st-mk-key-row">
         <TextField value={k.name} max={24} allowed={MARKER_ID} onChange={(name) => onChange({ ...k, name })} />
-        <select className="st-field" value={k.type} aria-label="Key type" onChange={(e) => {
+        <select className="st-field" value={k.type} aria-label={tr("studio:inspector.keyType")} onChange={(e) => {
           const type = e.target.value as GMarkerKey["type"];
           onChange({ ...k, type, default: type === "number" ? 0 : type === "bool" ? false : type === "choice" ? k.choices?.[0]?.[0] ?? "" : "", choices: type === "choice" ? k.choices ?? [] : undefined });
         }}>
-          <option value="number">Number</option>
-          <option value="text">Text</option>
-          <option value="bool">Yes/no</option>
-          <option value="choice">Choice</option>
+          <option value="number">{tr("studio:inspector.number")}</option>
+          <option value="text">{tr("studio:inspector.text")}</option>
+          <option value="bool">{tr("studio:inspector.yesNo")}</option>
+          <option value="choice">{tr("studio:inspector.choice")}</option>
         </select>
-        <button type="button" className="btn small" aria-label={`Remove the key ${k.name}`} onClick={onRemove}>×</button>
+        <button type="button" className="btn small" aria-label={tr("studio:inspector.removeTheKey", { name: k.name })} onClick={onRemove}>×</button>
       </div>
-      {RESERVED.includes(k.name) && <p className="st-side-help bad">Maps use “{k.name}” themselves: pick another name.</p>}
+      {RESERVED.includes(k.name) && <p className="st-side-help bad">{tr("studio:inspector.mapsUseThemselvesPickAnother", { name: k.name })}</p>}
       <label className="st-side-field">
-        <span>Default</span>
+        <span>{tr("studio:inspector.default")}</span>
         {k.type === "number" ? (
           <NumberField value={Number(k.default ?? 0)} onChange={(v) => onChange({ ...k, default: v })} />
         ) : k.type === "bool" ? (
           <select className="st-field" value={k.default ? "1" : "0"} onChange={(e) => onChange({ ...k, default: e.target.value === "1" })}>
-            <option value="1">Yes</option>
-            <option value="0">No</option>
+            <option value="1">{tr("studio:inspector.yes")}</option>
+            <option value="0">{tr("studio:inspector.no")}</option>
           </select>
         ) : k.type === "choice" ? (
           <select className="st-field" value={String(k.default ?? "")} onChange={(e) => onChange({ ...k, default: e.target.value })}>
@@ -529,10 +557,10 @@ function MarkerKeyRow({ k, onChange, onRemove }: { k: GMarkerKey; onChange: (k: 
       </label>
       {k.type === "choice" && (
         <label className="st-side-field">
-          <span>Choices (value=Label, …)</span>
-          <input className="st-field" defaultValue={choicesText} placeholder="north=North, south=South" onBlur={(e) => {
-            const choices = e.target.value.split(",").map((x) => x.trim()).filter(Boolean).slice(0, 16).map((x) => {
-              const [v, l] = x.split("=").map((y) => y.trim());
+          <span>{tr("studio:inspector.choicesValueLabel")}</span>
+          <input className="st-field" defaultValue={choicesText} placeholder={tr("studio:inspector.northNorthSouthSouth")} onBlur={(e) => {
+            const choices = splitList(e.target.value).slice(0, 16).map((x) => {
+              const [v, l] = x.split(/[=＝]/).map((y) => y.trim());
               return [v.toLowerCase().replace(/[^a-z0-9_]/g, "_").slice(0, 24), (l || v).slice(0, 30)] as [string, string];
             });
             onChange({ ...k, choices, default: choices.some(([v]) => v === k.default) ? k.default : choices[0]?.[0] ?? "" });
@@ -540,7 +568,7 @@ function MarkerKeyRow({ k, onChange, onRemove }: { k: GMarkerKey; onChange: (k: 
         </label>
       )}
       <label className="st-side-field">
-        <span>Help</span>
+        <span>{tr("studio:inspector.help")}</span>
         <TextField value={k.help ?? ""} max={120} allowed={LABEL_CHARS} onChange={(help) => onChange({ ...k, help })} />
       </label>
     </li>
@@ -562,35 +590,35 @@ function MarkerDetails({ id }: { id: string }) {
   const keys = m.keys ?? [];
   const setKey = (i: number, k: GMarkerKey) => set({ keys: keys.map((x, j) => (j === i ? k : x)) });
   return (
-    <aside className="st-side" aria-label="Details">
-      <p className="st-side-kicker">Details · Map marker</p>
+    <aside className="st-side" aria-label={tr("studio:inspector.details")}>
+      <p className="st-side-kicker">{tr("studio:inspector.detailsMapMarker")}</p>
       <div className="st-side-fields">
         <label className="st-side-field">
-          <span>Name</span>
+          <span>{tr("studio:inspector.name")}</span>
           <TextField value={m.label} max={30} allowed={LABEL_CHARS} onChange={(label) => set({ label })} />
         </label>
         <label className="st-side-field">
-          <span>Id in the map (kind)</span>
+          <span>{tr("studio:inspector.idInTheMapKind")}</span>
           <TextField value={m.id} max={24} allowed={MARKER_ID} onChange={(v) => v && !(graph.markers ?? []).some((x) => x.id === v && x.id !== id) && set({ id: v })} />
         </label>
         <label className="st-side-field">
-          <span>What it's for (map makers read this)</span>
+          <span>{tr("studio:inspector.whatItsForMapMakers")}</span>
           <TextField value={m.description} max={200} allowed={LABEL_CHARS} onChange={(description) => set({ description })} />
         </label>
         <label className="st-side-field">
-          <span>Shape</span>
+          <span>{tr("studio:inspector.shape")}</span>
           <select className="st-field" value={m.type} onChange={(e) => {
             const type = e.target.value as GMarker["type"];
             set({ type, size: type === "area" ? m.size ?? [256, 256, 128] : undefined, radius: type === "area" ? m.radius : undefined });
           }}>
-            <option value="point">A point (one spot)</option>
-            <option value="area">An area (a box or circle round a spot)</option>
-            <option value="path">A path (spots in order)</option>
+            <option value="point">{tr("studio:inspector.aPointOneSpot")}</option>
+            <option value="area">{tr("studio:inspector.anAreaABox")}</option>
+            <option value="path">{tr("studio:inspector.aPathSpotsInOrder")}</option>
           </select>
         </label>
         {m.type === "area" && (
           <label className="st-side-field">
-            <span>{m.radius != null ? "Radius" : "Box (x y z)"}</span>
+            <span>{m.radius != null ? tr("studio:inspector.radius") : tr("studio:inspector.boxXYZ")}</span>
             {m.radius != null ? (
               <NumberField value={m.radius} min={1} max={16384} onChange={(radius) => set({ radius })} />
             ) : (
@@ -601,27 +629,27 @@ function MarkerDetails({ id }: { id: string }) {
               </span>
             )}
             <button type="button" className="btn small" onClick={() => set(m.radius != null ? { radius: undefined, size: [256, 256, 128] } : { radius: 256, size: undefined })}>
-              {m.radius != null ? "Use a box" : "Use a circle"}
+              {m.radius != null ? tr("studio:inspector.useABox") : tr("studio:inspector.useACircle")}
             </button>
           </label>
         )}
         <label className="st-side-field">
-          <span>{m.type === "path" ? "Paths: at least" : "At least"}</span>
+          <span>{m.type === "path" ? tr("studio:inspector.pathsAtLeast") : tr("studio:inspector.least")}</span>
           <NumberField value={m.min} min={0} max={64} onChange={(min) => set({ min: Math.round(min), max: m.max != null && m.max < min ? Math.round(min) || 1 : m.max })} />
         </label>
         <label className="st-side-field">
-          <span>At most (empty: no limit)</span>
+          <span>{tr("studio:inspector.atMostEmptyNoLimit")}</span>
           <input className="st-field st-field-num" type="number" min={1} max={64} value={m.max ?? ""} onChange={(e) => {
             const v = e.target.value === "" ? undefined : Math.max(1, Math.min(64, Math.round(Number(e.target.value))));
             if (v === undefined || Number.isFinite(v)) set({ max: v });
           }} />
         </label>
         <label className="st-side-field">
-          <span>Color in the editor</span>
+          <span>{tr("studio:inspector.colorInTheEditor")}</span>
           <input className="st-field" type="color" value={m.colour || "#d9c27a"} onChange={(e) => set({ colour: e.target.value })} />
         </label>
         <label className="st-side-field">
-          <span>Icon</span>
+          <span>{tr("studio:inspector.icon")}</span>
           <select className="st-field" value={m.icon || "flag"} onChange={(e) => set({ icon: e.target.value })}>
             {ICONS.map((i) => (
               <option key={i} value={i}>{i[0].toUpperCase() + i.slice(1)}</option>
@@ -629,25 +657,25 @@ function MarkerDetails({ id }: { id: string }) {
           </select>
         </label>
       </div>
-      <h4 className="st-side-sub">Keys map makers set</h4>
+      <h4 className="st-side-sub">{tr("studio:inspector.keysMapMakersSet")}</h4>
       <ul className="st-vars-list">
         {keys.map((k, i) => (
           <MarkerKeyRow key={i} k={k} onChange={(x) => setKey(i, x)} onRemove={() => set({ keys: keys.filter((_, j) => j !== i) })} />
         ))}
       </ul>
-      <button type="button" className="btn small" disabled={keys.length >= 8} title={keys.length >= 8 ? "At most 8 keys." : undefined} onClick={() => {
+      <button type="button" className="btn small" disabled={keys.length >= 8} title={keys.length >= 8 ? tr("studio:inspector.atMost8Keys") : undefined} onClick={() => {
         let n = keys.length + 1;
         while (keys.some((k) => k.name === `key_${n}`)) n++;
         set({ keys: [...keys, { name: `key_${n}`, type: "number", default: 0, help: "" }] });
       }}>
-        Add key
+        {tr("studio:inspector.addKey")}
       </button>
       <p className="st-side-help">
-        In the map: an <code>ls_marker</code> with <code>kind</code> “{m.id}”{m.type === "path" ? ", one per spot with order 1, 2, 3…" : ""}. Used by {used} node{used === 1 ? "" : "s"}; drag it onto the canvas for Find Marker.
+        <Trans t={tr} k={m.type === "path" ? "studio:inspector.markerHelpPath" : "studio:inspector.markerHelp"} vars={{ id: m.id, count: used }} components={{ code: <code /> }} />
       </p>
       <p className="st-side-help">
         <button type="button" className="btn small" onClick={async () => {
-          if (!(await ask(`Remove the map marker “${m.label}”? Nodes using it show a problem until changed.`, { ok: "Remove", danger: true }))) return;
+          if (!(await ask(tr("studio:inspector.removeTheMapMarkerNodes", { label: m.label }), { ok: tr("studio:inspector.remove"), danger: true }))) return;
           edit((g) => removeMarker(g, id));
           selectPart(null);
         }}>
@@ -665,29 +693,29 @@ function MapAdvice() {
   const k = graph.mapKit ?? { size: "" as const, notes: "" };
   const set = (patch: Partial<NonNullable<Graph["mapKit"]>>) => edit((g) => ({ ...g, mapKit: { ...(g.mapKit ?? { size: "", notes: "" }), ...patch } }));
   return (
-    <aside className="st-side" aria-label="Details">
-      <p className="st-side-kicker">Details · Map advice</p>
-      <p className="st-side-help">Goes in the mode's map kit with the markers, the components its nodes use and the creatures it spawns.</p>
+    <aside className="st-side" aria-label={tr("studio:inspector.details")}>
+      <p className="st-side-kicker">{tr("studio:inspector.detailsMapAdvice")}</p>
+      <p className="st-side-help">{tr("studio:inspector.goesInTheModesMap")}</p>
       <div className="st-side-fields">
         <label className="st-side-field">
-          <span>Map size</span>
+          <span>{tr("studio:inspector.mapSize")}</span>
           <select className="st-field" value={k.size} onChange={(e) => set({ size: e.target.value as "" })}>
-            <option value="">Any</option>
-            <option value="small">Small (up to 2048 across)</option>
-            <option value="medium">Medium (up to 4096)</option>
-            <option value="large">Large</option>
+            <option value="">{tr("studio:inspector.any")}</option>
+            <option value="small">{tr("studio:inspector.smallUpTo2048Across")}</option>
+            <option value="medium">{tr("studio:inspector.mediumUpTo4096")}</option>
+            <option value="large">{tr("studio:inspector.large")}</option>
           </select>
         </label>
         <label className="st-side-field">
-          <span>Players, from</span>
+          <span>{tr("studio:inspector.players")}</span>
           <NumberField value={k.playersMin ?? 1} min={1} max={32} onChange={(v) => set({ playersMin: Math.round(v) })} />
         </label>
         <label className="st-side-field">
-          <span>to</span>
+          <span>{tr("studio:inspector.playersTo")}</span>
           <NumberField value={k.playersMax ?? 32} min={1} max={32} onChange={(v) => set({ playersMax: Math.round(v) })} />
         </label>
         <label className="st-side-field">
-          <span>Notes for map makers</span>
+          <span>{tr("studio:inspector.notesForMapMakers")}</span>
           <textarea className="st-field" maxLength={600} rows={5} value={k.notes} onChange={(e) => set({ notes: [...e.target.value].filter((c) => LABEL_CHARS.test(c) || c === "\n").join("").replace(/\n/g, " ") })} />
         </label>
       </div>
@@ -703,26 +731,26 @@ function TimelineDetails({ id }: { id: string }) {
   const plays = graph.nodes.filter((n) => n.type === "timeline.play" && n.params.timeline === id).length;
   const kinds: Record<string, string> = { float: "number", vector: "position", color: "color", event: "events" };
   return (
-    <aside className="st-side" aria-label="Details">
-      <p className="st-side-kicker">Details · Timeline</p>
+    <aside className="st-side" aria-label={tr("studio:inspector.details")}>
+      <p className="st-side-kicker">{tr("studio:inspector.detailsTimeline")}</p>
       <h3 className="st-side-title">{tl.name}</h3>
       <p className="st-side-help">
-        {tl.length} s{tl.loop ? ", looping" : ""}
-        {tl.autoplay ? ", plays at each round's start" : ""}. {plays ? `${plays} Timeline node${plays === 1 ? "" : "s"} play${plays === 1 ? "s" : ""} it.` : "No Timeline node plays it yet: find Timeline: " + tl.name + " in the node search."}
+        {[tr("studio:inspector.seconds", { seconds: tl.length }), tl.loop ? tr("studio:inspector.looping") : "", tl.autoplay ? tr("studio:inspector.autoplays") : ""].filter(Boolean).join(", ")}.{" "}
+        {plays ? tr("studio:inspector.timelinePlays", { count: plays }) : tr("studio:inspector.noTimelinePlays", { name: tl.name })}
       </p>
-      <h4 className="st-side-sub">Tracks</h4>
+      <h4 className="st-side-sub">{tr("studio:inspector.tracks")}</h4>
       {tl.tracks.length ? (
         <ul className="st-side-list">
           {tl.tracks.map((t) => (
             <li key={t.id}>
-              {t.name} <span className="st-muted">({kinds[t.kind] ?? t.kind}, {t.keys.length} key{t.keys.length === 1 ? "" : "s"})</span>
+              {t.name} <span className="st-muted">({kinds[t.kind] ?? t.kind}, {tr("studio:count.keys", { count: t.keys.length })})</span>
             </li>
           ))}
         </ul>
       ) : (
-        <p className="st-muted">None yet: add one in the editor.</p>
+        <p className="st-muted">{tr("studio:inspector.noneYetAddOne")}</p>
       )}
-      <p className="st-side-help">Change its name, length, tracks and keys in its tab.</p>
+      <p className="st-side-help">{tr("studio:inspector.changeItsNameLengthTracks")}</p>
     </aside>
   );
 }
@@ -758,17 +786,17 @@ export function Inspector() {
     const mine = problems.filter((p) => p.node === node.id);
     const run = runs[node.id];
     return (
-      <aside className="st-side" aria-label="Details">
-        <p className="st-side-kicker">Details · {def.category}</p>
+      <aside className="st-side" aria-label={tr("studio:inspector.details")}>
+        <p className="st-side-kicker">Details · {categoryLabel(def.category)}</p>
         <h3 className="st-side-title">{nodeTitle(graph, node)}</h3>
         <p className="st-side-help">{def.help}</p>
-        {def.needs && <p className="st-side-help st-needs">{def.needs === "components" ? "Needs the game mode components (gm_components) on the server; without them this does nothing and Playtest says so." : "Needs Loner-Strike's bot brain with creatures; without it this does nothing and Playtest says so."}</p>}
+        {def.needs && <p className="st-side-help st-needs">{def.needs === "components" ? tr("studio:inspector.needsTheGameModeComponents") : tr("studio:inspector.needsLonerStrikesBotBrain")}</p>}
         {orphanValues(node).length > 0 && (
-          <div className="st-side-fields" aria-label="Removed settings">
+          <div className="st-side-fields" aria-label={tr("studio:inspector.removedSettings")}>
             {orphanValues(node).map((k) => (
-              <div key={k} className="st-orphan-value" title="This setting was removed in an update. Clear it or delete the node.">
+              <div key={k} className="st-orphan-value" title={tr("studio:inspector.thisSettingWasRemoved")}>
                 <span>Orphaned: {k} = {String(node.params?.[k])}</span>
-                <button type="button" className="btn small" onClick={() => edit((g) => clearParam(g, node.id, k))}>Clear</button>
+                <button type="button" className="btn small" onClick={() => edit((g) => clearParam(g, node.id, k))}>{tr("studio:inspector.clear")}</button>
               </div>
             ))}
           </div>
@@ -781,7 +809,7 @@ export function Inspector() {
                 <label key={p.id} className="st-side-field">
                   <span>{p.label}</span>
                   {wiredInstead ? (
-                    <em className="st-muted">From its wire</em>
+                    <em className="st-muted">{tr("studio:inspector.fromItsWire")}</em>
                   ) : (
                     <ParamField
                       p={p}
@@ -803,7 +831,7 @@ export function Inspector() {
         {!def.reroute && (
           <label className="st-side-check">
             <input type="checkbox" checked={!!node.breakpoint} onChange={() => edit((g) => toggleBreakpoint(g, node.id))} />
-            <span>Breakpoint: pause the world when this runs (F9)</span>
+            <span>{tr("studio:inspector.breakpointPauseTheWorld")}</span>
           </label>
         )}
         {mine.length > 0 && (
@@ -817,7 +845,7 @@ export function Inspector() {
         )}
         {run && (
           <div className="st-side-run">
-            <h4>Last time it ran</h4>
+            <h4>{tr("studio:inspector.lastTimeItRan")}</h4>
             <div>
               {run.count}× · {run.error ? <span className="st-bad-text">{run.error}</span> : run.result ?? "ran"}
             </div>
@@ -831,15 +859,15 @@ export function Inspector() {
   const comment = selected.length === 1 ? graph.comments.find((c) => c.id === selected[0]) : undefined;
   if (comment)
     return (
-      <aside className="st-side" aria-label="Details">
-        <p className="st-side-kicker">Details · Comment</p>
-        <p className="st-side-help">Double-click its title bar to change the text. Dragging the title bar moves the box and the nodes inside; inside it, the canvas works as anywhere.</p>
+      <aside className="st-side" aria-label={tr("studio:inspector.details")}>
+        <p className="st-side-kicker">{tr("studio:inspector.detailsComment")}</p>
+        <p className="st-side-help">{tr("studio:inspector.doubleClickItsTitleBar")}</p>
         <div className="st-side-fields">
           <div className="st-side-field">
-            <span id="st-comment-colour">Color</span>
+            <span id="st-comment-colour">{tr("studio:inspector.color")}</span>
             <div className="st-swatches" role="radiogroup" aria-labelledby="st-comment-colour">
               {COMMENT_COLOURS.map((c) => (
-                <button key={c} type="button" role="radio" aria-checked={(comment.color ?? "#5b6a4b") === c} className={`st-swatch${(comment.color ?? "#5b6a4b") === c ? " on" : ""}`} style={{ background: c }} aria-label={`Color ${c}`} onClick={() => edit((g) => ({ ...g, comments: g.comments.map((x) => (x.id === comment.id ? { ...x, color: c } : x)) }))} />
+                <button key={c} type="button" role="radio" aria-checked={(comment.color ?? "#5b6a4b") === c} className={`st-swatch${(comment.color ?? "#5b6a4b") === c ? " on" : ""}`} style={{ background: c }} aria-label={tr("studio:a11y.colorName", { name: c })} onClick={() => edit((g) => ({ ...g, comments: g.comments.map((x) => (x.id === comment.id ? { ...x, color: c } : x)) }))} />
               ))}
             </div>
           </div>
@@ -848,29 +876,28 @@ export function Inspector() {
     );
 
   return (
-    <aside className="st-side" aria-label="Details">
-      <p className="st-side-kicker">Details · Mode</p>
-      <h3 className="st-side-title">This mode</h3>
+    <aside className="st-side" aria-label={tr("studio:inspector.details")}>
+      <p className="st-side-kicker">{tr("studio:inspector.detailsMode")}</p>
+      <h3 className="st-side-title">{tr("studio:inspector.thisMode")}</h3>
       <div className="st-side-fields">
         <label className="st-side-field">
-          <span>Name</span>
+          <span>{tr("studio:inspector.name")}</span>
           <input className="st-field" value={graph.mode.name} maxLength={40} onChange={(e) => edit((g) => ({ ...g, mode: { ...g.mode, name: cleanLabel(e.target.value, 40) } }))} />
         </label>
         <label className="st-side-field">
-          <span>Description</span>
+          <span>{tr("studio:inspector.description")}</span>
           <input className="st-field" value={graph.mode.description} maxLength={60} onChange={(e) => edit((g) => ({ ...g, mode: { ...g.mode, description: cleanLabel(e.target.value, 60) } }))} />
         </label>
         <div className="st-side-field">
-          <span>Id</span>
+          <span>{tr("studio:inspector.id")}</span>
           <code className="st-muted">{graph.mode.id}</code>
         </div>
       </div>
       <ModeSettings />
-      <h4 className="st-side-sub">Requirements</h4>
+      <h4 className="st-side-sub">{tr("studio:inspector.requirements")}</h4>
       <Requirements id={graph.mode.id} />
       <p className="st-side-help st-keys">
-        Right-click or Space: add a node · drag from a pin to empty space: nodes for that wire · double-click a wire: reroute point · C: comment · F9:
-        breakpoint · ⌘Z / ⇧⌘Z: undo / redo · ⌘C / ⌘V: copy / paste · ?: every shortcut
+        {tr("studio:inspector.rightClickOrSpaceAdd")}
       </p>
     </aside>
   );
@@ -891,10 +918,14 @@ export function Values({ values }: { values: Record<string, unknown> }) {
 }
 
 export function showValue(v: unknown): string {
-  if (v == null) return "nobody";
+  if (v == null) return tr("studio:debugValue.nobody");
   if (typeof v === "object") {
     const p = v as { name?: string; team?: string; hp?: number; alive?: boolean; weapon?: string };
-    if (typeof p.name === "string") return `${p.name} (${p.team ?? "?"}, ${p.alive ? `${p.hp} hp${p.weapon ? `, ${p.weapon}` : ""}` : "dead"})`;
+    if (typeof p.name === "string") {
+      const team = p.team ?? "?";
+      if (!p.alive) return tr("studio:debugValue.dead", { name: p.name, team });
+      return p.weapon ? tr("studio:debugValue.aliveWeapon", { name: p.name, team, hp: p.hp, weapon: p.weapon }) : tr("studio:debugValue.alive", { name: p.name, team, hp: p.hp });
+    }
     return JSON.stringify(v);
   }
   return String(v);
@@ -912,26 +943,26 @@ function CustomEventDetails({ id }: { id: string }) {
     if (await askDelete({ kind: "cevent", id })) selectPart(null);
   };
   return (
-    <aside className="st-side" aria-label="Details">
-      <p className="st-side-kicker">Details · Custom Event</p>
+    <aside className="st-side" aria-label={tr("studio:inspector.details")}>
+      <p className="st-side-kicker">{tr("studio:inspector.detailsCustomEvent")}</p>
       <label className="st-side-label">
-        Name
+        {tr("studio:inspector.name")}
         <TextField value={c.name} max={26} allowed={LABEL_CHARS} fresh={id} onChange={(name) => edit((g) => updateCustomEvent(g, id, { name }))} />
       </label>
-      <p className="st-side-help">Add a Custom Event node for it on any event graph (what runs), and Call {c.name} or Set Timer by {c.name} where it should run. Find them in the node search.</p>
-      <h4 className="st-side-sub">Inputs</h4>
-      <Members graph={graph} list={c.inputs} prefix="i" max={8} noun="Input" onChange={(inputs) => edit((g) => updateCustomEvent(g, id, { inputs }))} />
+      <p className="st-side-help">{tr("studio:inspector.addACustomEventNode", { name: c.name })}</p>
+      <h4 className="st-side-sub">{tr("studio:inspector.inputs")}</h4>
+      <Members graph={graph} list={c.inputs} prefix="i" max={8} noun="input" onChange={(inputs) => edit((g) => updateCustomEvent(g, id, { inputs }))} />
       <label className="st-check-auto">
-        <input type="checkbox" checked={!!c.map} onChange={(e) => edit((g) => updateCustomEvent(g, id, { map: e.target.checked }))} /> The map can fire it
+        <input type="checkbox" checked={!!c.map} onChange={(e) => edit((g) => updateCustomEvent(g, id, { map: e.target.checked }))} /> {tr("studio:inspector.theMapCanFire")}
       </label>
       {c.map && (
         <p className="st-side-help">
-          In the map: an <code>ls_event</code> entity with event <code>{mapName(c.name)}</code>, or an <code>info_target</code> named <code>lsev_{mapName(c.name)}</code>; trigger it (a trigger_multiple or button targeting it). Player is who set it off; numbers and texts come from the entity's keys a and b.
+          {tr("studio:inspector.inTheMap")} <code>{tr("studio:inspector.lsEvent")}</code> {tr("studio:inspector.entityWithEvent")} <code>{mapName(c.name)}</code>{tr("studio:inspector.or")} <code>{tr("studio:inspector.infoTarget")}</code> {tr("studio:inspector.named")}{" "}<code>lsev_{mapName(c.name)}</code>{tr("studio:inspector.triggerItATriggerMultiple")}
         </p>
       )}
-      <p className="st-muted">{uses.length ? `Used by ${uses.length} node${uses.length === 1 ? "" : "s"}.` : "Not used yet."}</p>
+      <p className="st-muted">{uses.length ? tr("studio:inspector.usedByNodes", { count: uses.length }) : tr("studio:inspector.notUsedYet")}</p>
       <button type="button" className="btn danger small" onClick={() => void drop()}>
-        Remove this Custom Event
+        {tr("studio:inspector.removeThisCustomEvent")}
       </button>
     </aside>
   );
@@ -948,51 +979,50 @@ function SettingFields({ v }: { v: GVariable }) {
   const num = (label: string, key: "min" | "max" | "step", help?: string) => (
     <label className="st-side-field" title={help}>
       <span>{label}</span>
-      <input className="st-field" type="number" value={st?.[key] ?? 0} onChange={(e) => set({ [key]: Number(e.target.value) || 0 })} aria-label={`Setting ${label}`} />
+      <input className="st-field" type="number" value={st?.[key] ?? 0} onChange={(e) => set({ [key]: Number(e.target.value) || 0 })} aria-label={tr("studio:a11y.settingName", { name: label })} />
     </label>
   );
   return (
     <div className="st-side-fields">
-      <label className="st-check-auto" title="Hosts set its start value on the Play page, the server page and the in-game admin menu, without editing or compiling the mode">
-        <input type="checkbox" checked={!!st} onChange={(e) => set(e.target.checked ? {} : null)} /> Setting (hosts can change it)
+      <label className="st-check-auto" title={tr("studio:inspector.hostsSetItsStartValue")}>
+        <input type="checkbox" checked={!!st} onChange={(e) => set(e.target.checked ? {} : null)} /> {tr("studio:inspector.settingHostsCanChange")}
       </label>
       {st && (
         <>
           <label className="st-side-field">
-            <span>Label</span>
+            <span>{tr("studio:inspector.label")}</span>
             <TextField value={st.label} max={30} allowed={LABEL_CHARS} onChange={(label) => set({ label })} />
           </label>
           <label className="st-side-field">
-            <span>Help</span>
+            <span>{tr("studio:inspector.help")}</span>
             <TextField value={st.help ?? ""} max={120} allowed={LABEL_CHARS} onChange={(help) => set({ help })} />
           </label>
           <label className="st-side-field">
-            <span>Group</span>
+            <span>{tr("studio:inspector.group")}</span>
             <TextField value={st.group ?? ""} max={20} allowed={LABEL_CHARS} onChange={(group) => set({ group })} />
           </label>
           {v.type === "number" && !st.choices?.length && (
             <>
-              {num("Smallest", "min")}
-              {num("Largest", "max")}
-              {num("Step", "step", "How much the admin menu's Less/More changes it (0: a tenth of the range)")}
+              {num(tr("studio:inspector.smallest"), "min")}
+              {num(tr("studio:inspector.largest"), "max")}
+              {num(tr("studio:inspector.step"), "step", tr("studio:inspector.stepHelp"))}
             </>
           )}
           {v.type === "number" && (
-            <label className="st-side-field" title="Named choices instead of a number: the value is the choice's place (0, 1, 2...)">
-              <span>Choices</span>
-              <TextField
-                value={(st.choices ?? []).join(", ")}
+            <label className="st-side-field" title={tr("studio:inspector.namedChoicesInstead")}>
+              <span>{tr("studio:inspector.choices")}</span>
+              <ListField
+                value={st.choices ?? []}
                 max={300}
-                allowed={LABEL_CHARS}
-                onChange={(t) => {
-                  const choices = t.split(",").map((c) => c.trim()).filter(Boolean).slice(0, 12);
+                onChange={(l) => {
+                  const choices = l.slice(0, 12);
                   set({ choices: choices.length ? choices : undefined });
                 }}
               />
             </label>
           )}
           <p className="st-side-help">
-            Its name on servers: <code>{`lsm_${graph.mode.id}_${v.id}`.toLowerCase()}</code>. Each server keeps its own value; the mode reads it as a map starts and at each new round.
+            {tr("studio:inspector.itsNameOnServers")} <code>{`lsm_${graph.mode.id}_${v.id}`.toLowerCase()}</code>{tr("studio:inspector.eachServerKeepsItsOwn")}
           </p>
         </>
       )}

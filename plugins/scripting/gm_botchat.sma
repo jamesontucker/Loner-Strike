@@ -93,6 +93,7 @@
 */
 
 #include <amxmodx>
+#include <ls_lang>
 #include <amxmisc>
 #include <nvault>
 #include <cstrike>
@@ -646,6 +647,7 @@ choose(text[], len)
 
 public plugin_init()
 {
+	ls_register_dictionaries()
 	register_plugin(PLUGIN, VERSION, AUTHOR)
 	g_pLevel  = register_cvar("gm_botchat", "2")
 	g_pHumans = register_cvar("gm_botchat_humans", "1")
@@ -1458,7 +1460,7 @@ public task_nav_hint()
 	new map[32]
 	get_mapname(map, charsmax(map))
 	if (!file_exists(fmt("maps/%s.nav", map)))
-		client_print(0, print_chat, "* The bots are learning this map, so they may wander for a few minutes.")
+		client_print(0, print_chat, "%L", LANG_PLAYER, "BC_LEARNING")
 }
 
 // A person shooting a teammate bot (friendly fire on): it says something, more each time
@@ -10912,7 +10914,7 @@ public task_votekick(tid)
 			players++
 	new bool:passes = random_num(1, 100) <= (hk >= 13 ? 90 : hk == 12 ? 75 : 55)
 	new yes = passes ? players * random_num(60, 90) / 100 : players * random_num(20, 45) / 100
-	client_print(0, print_chat, "Vote to kick %s: %s (%d of %d voted yes)", name, passes ? "passed" : "failed", yes, players)
+	client_print(0, print_chat, "%L", LANG_PLAYER, passes ? "BC_KICKVOTE_PASSED" : "BC_KICKVOTE_FAILED", name, yes, players)
 	if (passes)
 		server_cmd("kick #%d ^"Kicked by vote^"", get_user_userid(id))
 	else

@@ -1,0 +1,62 @@
+{
+  "aiAgents": "Agentes de IA",
+  "changeFailed": "Não foi possível alterar essa configuração.",
+  "changes": {
+    "ask": "Deixar os agentes de IA mudarem coisas? Eles vão poder editar mapas e navs nas ferramentas e iniciar, parar e alterar seus servidores. Você é consultado aqui antes de qualquer coisa que sobrescreva um arquivo ou interrompa quem está jogando.",
+    "label": "Permitir que agentes de IA mudem coisas",
+    "note": "Editar mapas e navs, iniciar e parar servidores. Você é consultado antes de qualquer coisa que sobrescreva um arquivo ou interrompa quem está jogando.",
+    "title": "Permitir alterações"
+  },
+  "clear": "Limpar",
+  "clearing": "Limpando…",
+  "connect": {
+    "note": "Desligado, a não ser que você ligue. Os agentes só podem olhar até você também permitir alterações.",
+    "title": "Deixar agentes de IA conectarem"
+  },
+  "copiedInto": "Copiado. Cole em {{where}}.",
+  "copiedTerminal": "Copiado. Cole num terminal.",
+  "copy": "Copiar",
+  "copyFailed": "Não foi possível copiar. Selecione o texto e copie na mão.",
+  "didnTWork": "Não funcionou",
+  "done": "Feito",
+  "intro": "Deixe agentes de programação como o Claude Code usarem as Ferramentas (Beta) do Loner-Strike: ler mapas, conferir se servem para bots, construir no editor de mapas, corrigir navs, rodar seus servidores. Só programas neste computador com o token podem conectar.",
+  "limits": {
+    "secrets": "Senhas, tokens e chaves nunca são mostrados aos agentes.",
+    "text": "Os agentes podem fazer o que você faz no app, seguindo as mesmas regras das páginas. Você é consultado aqui antes de qualquer coisa que exclua, remova, kicke ou bana, pare um servidor com gente jogando, feche o seu jogo, ou torne algo público ou online. Isto continua só com você:",
+    "title": "O que os agentes não podem fazer"
+  },
+  "loadFailed": "Não foi possível carregar esta configuração.",
+  "log": {
+    "note": "Desde que o Loner-Strike iniciou, os mais novos primeiro.",
+    "title": "O que os agentes fizeram"
+  },
+  "making": "Gerando…",
+  "notAllowed": "Não permitido",
+  "nothingYet": "Nada ainda.",
+  "saving": "Salvando a configuração…",
+  "setup": {
+    "agent": "Seu agente",
+    "http": "Para agentes que não conseguem iniciar programas, ou se você preferir HTTP. O endereço e o token estão na configuração: mantenha o mesmo token entre reinícios abaixo, ou copie de novo depois de cada reinício.",
+    "movingPort": "Mudando para a nova porta…",
+    "note": "Configure uma vez. A configuração comum inicia a bridge do Loner-Strike, que encontra o app sozinha, então continua funcionando depois de reiniciar.",
+    "port": "Porta para agentes de IA",
+    "portRange": "Escolha uma porta de 1024 a 65535.",
+    "title": "Conectar um agente",
+    "httpInstead": "Conectar por HTTP com o token"
+  },
+  "token": {
+    "keep": "Manter o mesmo token entre reinícios",
+    "keepNote": "Para configurações HTTP. Desligado: um token novo a cada vez que o Loner-Strike inicia, então um antigo para de funcionar sozinho.",
+    "made": "Novo token gerado.",
+    "makingLong": "Gerando um novo token…",
+    "new": "Novo token",
+    "newAsk": "Gerar um novo token? Configurações HTTP com o antigo param de funcionar até você copiar a configuração de novo. A bridge stdio pega o novo sozinha.",
+    "portLabel": "Porta",
+    "tokenLabel": "Token:",
+    "hide": "Ocultar",
+    "show": "Mostrar"
+  },
+  "turningOff": "Desligando os agentes de IA…",
+  "turningOn": "Ligando os agentes de IA…",
+  "unreachable": "Não foi possível falar com o app."
+}

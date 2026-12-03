@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { create } from "zustand";
+import { tr } from "./i18n";
 
 // ---- where you are in the app ------------------------------------------------------
 
@@ -197,9 +198,9 @@ export const hasUnsavedEdits = () => Object.values(useDirtyStore.getState().dirt
 export const forgetUnsavedEdits = () => useDirtyStore.setState({ dirty: {} });
 /** Asks before leaving unsaved edits; true when it's fine to go (then, once the question's sheet
  *  has taken its history step back, nothing will ask again). */
-export async function confirmLeave(ask: (q: string, o: { ok: string; danger?: boolean }) => Promise<boolean>, q = "Leave without saving your changes?"): Promise<boolean> {
+export async function confirmLeave(ask: (q: string, o: { ok: string; danger?: boolean }) => Promise<boolean>, q = tr("common:shared.leaveAsk")): Promise<boolean> {
   if (!hasUnsavedEdits()) return true;
-  if (!(await ask(q, { ok: "Leave", danger: true }))) return false;
+  if (!(await ask(q, { ok: tr("common:shared.leave"), danger: true }))) return false;
   forgetUnsavedEdits();
   await new Promise((r) => setTimeout(r, 50));
   return true;

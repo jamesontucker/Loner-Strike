@@ -195,7 +195,7 @@ pub fn import_into(root: &Path, game: &str, files: Vec<Incoming>, place: &dyn Fn
         }
     }
     let n = imported.len();
-    let mut msg = vec![format!("Imported {n} file{}.", if n == 1 { "" } else { "s" })];
+    let mut msg = vec![crate::i18n::Msg::plural("tools.editor.importexport.importedFiles", "Imported {{count}} file.", "Imported {{count}} files.").count(n).en()];
     if !renamed.is_empty() {
         msg.push(format!("{} under a new name.", renamed.len()));
     }
@@ -315,10 +315,10 @@ async fn api_import(State(st): State<Shared>, Extension(ed): Extension<Ed>, h: H
     blocking(move || {
         let (project, game) = project_and_game(&st, &ed)?;
         let Some(project) = project else {
-            return Ok(json!({"needProject": true, "error": "Save the project first: imported files go in its folder. Or put them in the game with Tools › Add your own."}));
+            return Ok(json!({"needProject": true, "error": crate::i18n::Msg::new("tools.editor.importexport.saveTheProjectFirstImported", "Save the project first: imported files go in its folder. Or put them in the game with Tools › Add your own.").en()}));
         };
         if req.files.len() > MAX_FILES {
-            return Err(format!("Import at most {MAX_FILES} files at once."));
+            return Err(crate::i18n::Msg::new("tools.editor.importexport.importMostFilesOnce", "Import at most {{max}} files at once.").arg("max", &MAX_FILES).en());
         }
         let mut total = 0usize;
         let mut files = Vec::new();
@@ -328,7 +328,7 @@ async fn api_import(State(st): State<Shared>, Extension(ed): Extension<Ed>, h: H
             let bytes = base64::engine::general_purpose::STANDARD.decode(f.data.as_bytes()).map_err(|_| format!("{} couldn't be read.", f.name))?;
             total += bytes.len();
             if total > MAX_TOTAL {
-                return Err(format!("That's more than {} MB in one go. Import fewer files at once.", MAX_TOTAL >> 20));
+                return Err(crate::i18n::Msg::new("tools.editor.importexport.thatsMoreMbOne", "That's more than {{maxMb}} MB in one go. Import fewer files at once.").arg("maxMb", &(MAX_TOTAL >> 20)).en());
             }
             // a sound in another format (or a WAV the engine doesn't play well) becomes a WAV
             match crate::tools::soundconv::prepare(&f.name, bytes, req.sound) {
@@ -357,7 +357,7 @@ fn resolve(st: &Shared, ed: &Ed, folder: &str, rel: &str) -> Result<PathBuf, Str
     let g = st.local_game().ok_or("Set up the game on this computer first.")?;
     let game = if g.is_czero() { "czero" } else { "cstrike" };
     let (project, _) = project_and_game(st, ed)?;
-    super::browser::resolve_file(&g.hl, game, project.as_deref(), folder, rel).ok_or_else(|| "That file isn't there any more.".to_string())
+    super::browser::resolve_file(&g.hl, game, project.as_deref(), folder, rel).ok_or_else(|| crate::i18n::Msg::new("tools.assetimport.fileIsntMore", "That file isn't there any more.").en())
 }
 
 async fn api_reveal(State(st): State<Shared>, Extension(ed): Extension<Ed>, h: HeaderMap, Json(req): Json<FileReq>) -> Response {

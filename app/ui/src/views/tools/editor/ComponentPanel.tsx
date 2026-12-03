@@ -12,6 +12,7 @@ import { dragging, loadComponents, useP4 } from "./extras";
 import { COMPONENT_MIME } from "./P4Scene";
 import { useEditor } from "./store";
 import "./p4.css";
+import { tr } from "../../../i18n";
 
 const norm = (s: string) => s.toLowerCase().replace(/[_-]+/g, " ");
 
@@ -45,8 +46,8 @@ export function ComponentPanel() {
     setBusy(null);
     if (r.error) return toast(r.error, true);
     // P5: the file had these already: nothing written
-    if ((r as { unchanged?: boolean }).unchanged) return toast(`${r.file} already has these ${r.count} component${r.count === 1 ? "" : "s"}; nothing to save.`);
-    toast(`Saved ${r.count} component${r.count === 1 ? "" : "s"} to ${r.file}. Start ${map} with gm_components on to try them.${r.skipped?.length ? ` Left out: ${r.skipped.join("; ")}.` : ""}`);
+    if ((r as { unchanged?: boolean }).unchanged) return toast(tr("editor:componentPanel.unchanged", { file: r.file, count: r.count }));
+    toast([tr("editor:componentPanel.saved", { count: r.count, file: r.file, map }), r.skipped?.length ? tr("editor:componentPanel.leftOut", { list: r.skipped.join("; ") }) : ""].filter(Boolean).join(" "));
   };
   const load = async () => {
     setBusy("load");
@@ -57,16 +58,16 @@ export function ComponentPanel() {
     await s.syncMeshes();
     await s.refreshDoc();
     s.refreshChecks();
-    toast(`Loaded ${r.count} component${r.count === 1 ? "" : "s"} from ${r.file}.${r.bad?.length ? ` ${r.bad.length} line${r.bad.length === 1 ? "" : "s"} couldn't be read.` : ""}`);
+    toast([tr("editor:componentPanel.loaded", { count: r.count, file: r.file }), r.bad?.length ? tr("editor:componentPanel.badLines", { count: r.bad.length }) : ""].filter(Boolean).join(" "));
   };
 
   return (
     <div className="p4-prefabs">
-      <input className="p4-search" type="search" placeholder="Search components" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search components" />
+      <input className="p4-search" type="search" placeholder={tr("editor:componentPanel.searchComponents")} value={q} onChange={(e) => setQ(e.target.value)} aria-label={tr("editor:componentPanel.searchComponents")} />
       {!lib && (
         <p className="small-note muted">
           <span className="spinner" aria-hidden="true" />
-          Loading components…
+          {tr("editor:componentPanel.loadingComponents")}
         </p>
       )}
       {groups.map((g) => (
@@ -87,15 +88,15 @@ export function ComponentPanel() {
                     dragging.current = { id: c.class, size: [32, 32, 32], component: true };
                   }}
                   onDragEnd={() => (dragging.current = null)}
-                  title={`${c.class}: ${c.blurb}${c.brush ? " Made of brushes: drops as a box." : ""}${c.needs_nav ? " Bots need a nav area under it." : ""}\nDrag onto the map.`}
+                  title={`${c.class}: ${[c.blurb, c.brush ? tr("editor:componentPanel.madeOfBrushes") : "", c.needs_nav ? tr("editor:componentPanel.needsNav") : ""].filter(Boolean).join(" ")}\n${tr("editor:componentPanel.dragOntoMap")}`}
                 >
                   <span className="p4-comp-dot" style={{ background: `rgb(${c.colour.join(",")})` }} aria-hidden="true" />
                   <span className="p4-comp-text">
                     <strong>{c.title}</strong>
                     <span className="muted">{c.blurb}</span>
                   </span>
-                  <button type="button" className="btn small" title="Then click on the map" onClick={() => useP4.getState().set({ placing: { id: c.class, name: c.title, component: true }, turn: 0 })}>
-                    Place
+                  <button type="button" className="btn small" title={tr("editor:componentPanel.thenClickOnTheMap")} onClick={() => useP4.getState().set({ placing: { id: c.class, name: c.title, component: true }, turn: 0 })}>
+                    {tr("editor:componentPanel.place")}
                   </button>
                 </div>
               ))}
@@ -103,26 +104,26 @@ export function ComponentPanel() {
         </div>
       ))}
       <fieldset className="p4-cordon p4-pack">
-        <legend>Component file (try a mode on any map)</legend>
+        <legend>{tr("editor:componentPanel.componentFileTryAMode")}</legend>
         <p className="small-note muted">
-          {count ? `${count} component${count === 1 ? "" : "s"} in this map.` : "No components in this map yet."} A component file adds them to a map when it loads, no compile needed, stock maps too (needs gm_components on).
+          {count ? tr("editor:componentPanel.inThisMap", { count }) : tr("editor:componentPanel.noComponentsInThisMap")} {tr("editor:componentPanel.aComponentFileAdds")}
         </p>
         <div className="editor-row wrap">
           <label className="editor-field compile-inline">
-            Map
+            {tr("editor:componentPanel.map")}
             <input value={map} maxLength={31} spellCheck={false} onChange={(e) => setMap(e.target.value.replace(/\s/g, "_"))} />
           </label>
-          <label className="editor-field compile-inline" title="Only for this game mode (its id), or leave empty for every mode">
-            Mode
+          <label className="editor-field compile-inline" title={tr("editor:componentPanel.onlyForThisGameMode")}>
+            {tr("editor:componentPanel.mode")}
             <input value={mode} maxLength={32} placeholder="any" spellCheck={false} onChange={(e) => setMode(e.target.value.replace(/\s/g, ""))} />
           </label>
         </div>
         <div className="p4-actions">
-          <BusyButton className="btn small primary" busy={busy === "save"} label="Save as component file" busyLabel="Saving…" disabled={!count || !map.trim() || !!busy} onClick={() => void save()} />
-          <BusyButton className="btn small" busy={busy === "load"} label="Load component file" busyLabel="Loading…" disabled={!map.trim() || !!busy} onClick={() => void load()} />
+          <BusyButton className="btn small primary" busy={busy === "save"} label={tr("editor:componentPanel.saveAsComponentFile")} busyLabel={tr("editor:componentPanel.saving")} disabled={!count || !map.trim() || !!busy} onClick={() => void save()} />
+          <BusyButton className="btn small" busy={busy === "load"} label={tr("editor:componentPanel.loadComponentFile")} busyLabel={tr("editor:componentPanel.loading")} disabled={!map.trim() || !!busy} onClick={() => void load()} />
         </div>
         <p className="small-note muted">
-          Saved to <span className="p4-mono-path">addons/amxmodx/configs/components/{map || "<map>"}{mode ? `.${mode}` : ""}.ini</span> in your game (the old one kept as .bak). Barricades are brushes, so they only work compiled into the map.
+          {tr("editor:componentPanel.saved2")} <span className="p4-mono-path">{tr("editor:componentPanel.addonsAmxmodxConfigsComponents")}{map || "<map>"}{mode ? `.${mode}` : ""}.ini</span> {tr("editor:componentPanel.inYourGameTheOld")}
         </p>
       </fieldset>
     </div>

@@ -6,6 +6,8 @@
 // painted over it. Drawn 1:1 over a sandy, dust-like scene at the resolution picked.
 
 import { useEffect, useRef } from "react";
+import { tr, type Vars } from "../../../i18n";
+const tx = (k: string, v?: Vars) => tr(k, v, "playercfg");
 
 export type Motion = "still" | "run" | "jump" | "shoot";
 
@@ -115,7 +117,7 @@ export function CrosshairPreview({ colour, size, translucent, dynamic, show, mot
     g.fillRect(x, y + dist, 1, bar);
     g.globalCompositeOperation = "source-over";
   }, [colour, size, translucent, dynamic, show, motion, width]);
-  return <canvas ref={ref} className="pc-canvas" width={W} height={H} style={{ width: W * zoom }} role="img" aria-label="Your crosshair on a dust-like wall, as the game draws it" />;
+  return <canvas ref={ref} className="pc-canvas" width={W} height={H} style={{ width: W * zoom }} role="img" aria-label={tx("crosshairDustLikeWall")} />;
 }
 
 /** A preset's crosshair, small: the middle of the screen at 1024 wide, a few times bigger. */

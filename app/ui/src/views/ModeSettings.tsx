@@ -4,6 +4,7 @@
 // a map starts and at each new round. Hosts are trusted: a value outside the author's range is
 // kept, with a warning. Nothing here edits or compiles the mode.
 
+import { serverText, tr } from "../i18n";
 import { useEffect, useState } from "react";
 import { getJson, postJson } from "../api";
 import { Info, useToast } from "../ui";
@@ -45,13 +46,13 @@ export function ModeSettings({ mode, live }: { mode: string; live?: boolean }) {
     setSaving(key);
     try {
       const r = await postJson<Reply>("/api/tools/studio/mode-settings", { mode, ...body });
-      if (r.error) toast(r.error, true);
+      if (r.error) toast(serverText(r), true);
       else {
         if (r.settings) setList(r.settings);
         for (const w of r.warnings ?? []) toast(w);
       }
     } catch {
-      toast("Couldn't save that setting.", true);
+      toast(tr("misc:modeSettings.saveFailed"), true);
     } finally {
       setSaving(null);
     }
@@ -60,18 +61,18 @@ export function ModeSettings({ mode, live }: { mode: string; live?: boolean }) {
   const changed = list.filter((s) => s.changed).length;
   const groups = [...new Set(list.map((s) => s.group ?? ""))];
   return (
-    <section className="mode-settings" aria-label="Mode settings" data-testid="mode-settings">
+    <section className="mode-settings" aria-label={tr("misc:modeSettings.title")} data-testid="mode-settings">
       <h3>
-        Mode settings <DocsLink to="mode-settings" what="mode settings" />
-        <Info text={`Set by the mode's maker for hosts to change. This ${live ? "server" : "game"} keeps its own values; the mode uses them from the next map${live ? " or the next round" : ""}. Admins also find them in the game's mode menu (options).`} />
+        {tr("misc:modeSettings.title")} <DocsLink to="mode-settings" what={tr("misc:modeSettings.what")} />
+        <Info text={live ? tr("misc:modeSettings.infoServer") : tr("misc:modeSettings.infoGame")} />
         {changed > 0 && (
           <button type="button" className="link mode-settings-reset" disabled={!!saving} onClick={() => void send("all", { reset_all: true })}>
             {saving === "all" ? (
               <>
-                <span className="spinner" aria-hidden="true" /> Saving…
+                <span className="spinner" aria-hidden="true" /> {tr("misc:modeSettings.saving")}
               </>
             ) : (
-              `Reset all to the mode's defaults (${changed} changed)`
+              tr("misc:modeSettings.resetAll", { count: changed })
             )}
           </button>
         )}
@@ -85,11 +86,11 @@ export function ModeSettings({ mode, live }: { mode: string; live?: boolean }) {
               <div key={s.cvar} className={`mode-setting${s.changed ? " changed" : ""}`} title={s.help || undefined}>
                 <label className="mode-setting-label" htmlFor={`ms-${s.cvar}`}>
                   {s.label}
-                  {s.changed && <span className="mode-setting-mark" title={`Not the mode's default (${defaultText(s)})`}> •</span>}
+                  {s.changed && <span className="mode-setting-mark" title={tr("misc:modeSettings.notDefault", { value: defaultText(s) })}> •</span>}
                   {saving === s.cvar && (
                     <span className="muted small-note">
                       {" "}
-                      <span className="spinner" aria-hidden="true" /> Saving…
+                      <span className="spinner" aria-hidden="true" /> {tr("misc:modeSettings.saving")}
                     </span>
                   )}
                 </label>
@@ -109,8 +110,8 @@ export function ModeSettings({ mode, live }: { mode: string; live?: boolean }) {
                     <NumberBox id={`ms-${s.cvar}`} s={s} disabled={!!saving} onSave={(v) => void save(s, v)} />
                   )}
                   {s.changed && (
-                    <button type="button" className="link small" style={{ whiteSpace: "nowrap" }} disabled={!!saving} onClick={() => void send(s.cvar, { reset: [s.cvar] })} title={`Back to ${defaultText(s)}`}>
-                      Reset
+                    <button type="button" className="link small" style={{ whiteSpace: "nowrap" }} disabled={!!saving} onClick={() => void send(s.cvar, { reset: [s.cvar] })} title={tr("misc:modeSettings.backTo", { value: defaultText(s) })}>
+                      {tr("misc:modeSettings.reset")}
                     </button>
                   )}
                 </span>
@@ -125,7 +126,7 @@ export function ModeSettings({ mode, live }: { mode: string; live?: boolean }) {
 }
 
 function defaultText(s: Setting) {
-  if (s.type === "bool") return s.default ? "yes" : "no";
+  if (s.type === "bool") return s.default ? tr("misc:modeSettings.yes") : tr("misc:modeSettings.no");
   if (s.type === "choice") return s.choices?.[s.default] ?? String(s.default);
   return String(s.default);
 }
@@ -148,7 +149,7 @@ function NumberBox({ id, s, disabled, onSave }: { id: string; s: Setting; disabl
       value={text}
       disabled={disabled}
       aria-invalid={outside || undefined}
-      title={`The mode's author suggests ${s.min}-${s.max}`}
+      title={tr("misc:modeSettings.suggests", { min: s.min, max: s.max })}
       onChange={(e) => setText(e.target.value)}
       onBlur={commit}
       onKeyDown={(e) => e.key === "Enter" && commit()}

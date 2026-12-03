@@ -4,7 +4,7 @@
 // its .res, optionally teach bots the map, and start the game on it with bots.
 // Mounted by the editor as a side tab (`<CompilePanel />`); the leak line is drawn by LeakLine.tsx.
 
-import { mapNameProblem } from "./mapName"; // P5
+import { mapNameProblem, mapNameProblemText } from "./mapName"; // P5
 import { goToLeak } from "./LeakTools"; // P5
 import { useCallback, useEffect, useRef, useState } from "react";
 import { BusyButton, SteamProgress, useConfirm, useToast } from "../../../ui";
@@ -19,35 +19,35 @@ import "./compile.css";
 import { useNav } from "../../../store";
 import { CordonPanel } from "./CordonPanel";
 import { cameraPos, cordonOf } from "./extras";
+import { fmtDate, fmtNumber, tr, Trans } from "../../../i18n";
 import { madeForOf } from "./kits"; // P5: the modes the map is made for come first
 import { useP5 } from "./p5store"; // P5: Playtest from anywhere
 import { budgetWarnings } from "./BudgetPanel"; // P5
 
 const PRESETS: { id: Preset; label: string; hint: string }[] = [
-  { id: "fast", label: "Fast", hint: "Quick lighting and no visibility pass: for trying things out." },
-  { id: "normal", label: "Normal", hint: "Visibility and normal lighting: how most maps are tested." },
-  { id: "final", label: "Final", hint: "Full visibility and extra-quality lighting: for release. Slow on big maps." },
+  { id: "fast", get label() { return tr("editor:compilePanel.fast"); }, get hint() { return tr("editor:compilePanel.quickLightingAndNoVisibility"); } },
+  { id: "normal", get label() { return tr("editor:compilePanel.normal"); }, get hint() { return tr("editor:compilePanel.visibilityAndNormalLightingHow"); } },
+  { id: "final", get label() { return tr("editor:compilePanel.final"); }, get hint() { return tr("editor:compilePanel.fullVisibilityAndExtraQuality"); } },
 ];
 
 const KEEP_LINES = 3000;
-const mb = (b: number) => `${(b / 1_048_576).toFixed(1)} MB`;
-const secs = (s: number) => (s < 60 ? `${s} s` : s < 3600 ? `${Math.floor(s / 60)} min ${s % 60} s` : `${Math.floor(s / 3600)} h ${Math.floor((s % 3600) / 60)} min`);
+const mb = (b: number) => tr("common:units.mb", { n: fmtNumber(b / 1_048_576, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) });
+const secs = (s: number) => (s < 60 ? tr("common:units.sec", { n: s }) : s < 3600 ? tr("common:units.minSec", { min: Math.floor(s / 60), sec: s % 60 }) : tr("common:units.hMin", { h: Math.floor(s / 3600), min: Math.floor((s % 3600) / 60) }));
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 /** 1.0.1: "just now", "5 min ago", "3 h ago", else the date. */
 function ago(when: number) {
   const s = Math.max(0, Math.round(Date.now() / 1000 - when));
-  if (s < 60) return "just now";
-  if (s < 3600) return `${Math.floor(s / 60)} min ago`;
-  if (s < 86400) return `${Math.floor(s / 3600)} h ago`;
-  return new Date(when * 1000).toLocaleDateString();
+  if (s < 60) return tr("editor:compilePanel.justNow");
+  if (s < 3600) return tr("editor:compilePanel.minAgo", { minutes: Math.floor(s / 60) });
+  if (s < 86400) return tr("common:units.hAgo", { n: Math.floor(s / 3600) });
+  return fmtDate(when * 1000);
 }
 
 // 1.0.1: a playtest's steps, each timed, with what happened
 type StepId = "compile" | "res" | "teach" | "game";
 type StepState = "waiting" | "running" | "done" | "skipped" | "failed" | "stopped";
 type PtStep = { id: StepId; label: string; state: StepState; started?: number; seconds?: number; note?: string };
-const STEP_WORDS: Record<StepState, string> = { waiting: "Waiting", running: "Running", done: "Done", skipped: "Skipped", failed: "Didn't work", stopped: "Stopped" };
-const STAGE_WORDS: Record<api.StageRow["state"], string> = { waiting: "Waiting", running: "Running", done: "Done", failed: "Failed", stopped: "Stopped" };
+const stepWord = (s: StepState) => tr(`editor:compilePanel.step.${s}`);
 /** Maps this many brushes or more count as big when bots learn them (br_valley, 5,426 brushes, took 25 minutes). */
 const BIG_MAP = 2000;
 
@@ -262,7 +262,7 @@ export function CompilePanel() {
     const j = await follow(true);
     await loadStatus();
     if (j?.error) toast(j.error, true);
-    else if (j && !j.stopped) toast("SDHLT is ready. You can compile now.");
+    else if (j && !j.stopped) toast(tr("editor:compilePanel.sdhltIsReadyYouCan"));
   };
 
   /** Starts a compile and follows it; the finished job when it compiled. */
@@ -271,7 +271,7 @@ export function CompilePanel() {
     const n = (as ?? name).trim();
     const why = mapNameProblem(n);
     if (why) {
-      toast(why, true);
+      toast(mapNameProblemText(why), true);
       return null;
     }
     api.useLeak.getState().set(null);
@@ -302,11 +302,11 @@ export function CompilePanel() {
     const j = await follow(true);
     void refreshLast(r.map || n);
     if (!j) {
-      toast("Lost touch with the compiler. Try again.", true);
+      toast(tr("editor:compilePanel.lostTouchWithTheCompiler"), true);
       return null;
     }
     if (j.stopped) {
-      toast("Compile stopped.");
+      toast(tr("editor:compilePanel.compileStopped"));
       return null;
     }
     if (j.error) {
@@ -318,21 +318,21 @@ export function CompilePanel() {
 
   const onCompile = async () => {
     const j = await compile(false);
-    if (j?.result?.map) toast(`Compiled ${j.result.map} in ${secs(j.seconds)}.`);
+    if (j?.result?.map) toast(tr("editor:compilePanel.mapInTime", { map: j.result.map, time: secs(j.seconds) }));
   };
 
   /** 1.0.1: bots taught the map, following the app's job; Stop and Skip end it early. */
   const teachBots = async (map: string, hadNav: boolean): Promise<{ state: StepState; note: string }> => {
     const lr = await api.learnNav(map);
-    if (lr.error) return { state: "failed", note: `Bots didn't learn ${map}: ${lr.error} They'll find their way as they play.` };
+    if (lr.error) return { state: "failed", note: tr("editor:compilePanel.botsDidntLearnTheyllFind", { map, error: lr.error }) };
     let seen = false;
     let asked = -1;
     let idle = 0;
     let misses = 0;
     const early = (want: "stop" | "skip") =>
       want === "skip"
-        ? { state: "skipped" as const, note: hadNav ? "Skipped: bots use what they knew of the map before, so they may get lost where you changed it." : "Skipped: bots will wander until they learn the map." }
-        : { state: "stopped" as const, note: "Stopped while bots were learning the map." };
+        ? { state: "skipped" as const, note: hadNav ? tr("editor:compilePanel.skippedBotsUse") : tr("editor:compilePanel.skippedBotsWillWanderUntil") }
+        : { state: "stopped" as const, get note() { return tr("editor:compilePanel.stoppedWhileBotsWereLearning"); } };
     for (let i = 0; ; i++) {
       await sleep(800);
       const want = ptStop.current;
@@ -344,7 +344,7 @@ export function CompilePanel() {
       if (want && i - asked > 15) return early(want);
       const j = await api.setupJob();
       if (!j.state) {
-        if (++misses >= 10) return { state: "failed", note: `Bots didn't learn ${map} before the playtest: the app stopped answering while they learned. They'll find their way as they play.` };
+        if (++misses >= 10) return { state: "failed", note: tr("editor:compilePanel.botsDidntLearnBefore", { map }) };
         continue;
       }
       misses = 0;
@@ -356,14 +356,14 @@ export function CompilePanel() {
       }
       if (j.state === "done" || j.state === "error") {
         if (want) return early(want);
-        if (j.state === "done") return { state: "done", note: "Bots learned the map." };
+        if (j.state === "done") return { state: "done", get note() { return tr("editor:compilePanel.botsLearnedTheMap"); } };
         const said = await api.learnResult();
         // P5: say why (the run's own summary, else the job's error), never a bare "couldn't"
-        return { state: "failed", note: `Bots didn't learn ${map}. ${said.result?.message || j.error || "The hidden server stopped without saying why."} They'll find their way as they play.` };
+        return { state: "failed", note: tr("editor:compilePanel.botsDidntLearn", { map, reason: said.result?.message || j.error || tr("editor:compilePanel.theHiddenServerStoppedWithout") }) };
       }
       if (j.state === "idle" && (seen || ++idle > 10)) {
         if (want) return early(want);
-        return { state: "failed", note: `Bots didn't learn ${map} before the playtest: the app stopped answering while they learned. They'll find their way as they play.` };
+        return { state: "failed", note: tr("editor:compilePanel.botsDidntLearnBefore", { map }) };
       }
     }
   };
@@ -371,15 +371,15 @@ export function CompilePanel() {
   const onPlaytest = async () => {
     // P5: a limit over 90% (Budget panel) is said first, never a silent block
     const over = await budgetWarnings();
-    if (over.length && !(await ask(`Near the engine's limits: ${over.join("; ")}. The map may not load or may crash. Playtest anyway? (The Budget panel shows what uses most.)`, { ok: "Playtest anyway" }))) return;
+    if (over.length && !(await ask(tr("editor:compilePanel.nearTheEnginesLimits", { over: over.join("; ") }), { ok: tr("editor:compilePanel.playtestAnyway") }))) return;
     ptStop.current = null;
     setPtAsked(null);
     setTeachDetail("");
     stepsRef.current = [
-      { id: "compile", label: "Compile", state: "waiting" },
-      { id: "res", label: "Write the map's .res file", state: "waiting" },
-      { id: "teach", label: "Teach bots the map", state: "waiting" },
-      { id: "game", label: "Start the game", state: "waiting" },
+      { id: "compile", get label() { return tr("editor:compilePanel.compile"); }, state: "waiting" },
+      { id: "res", get label() { return tr("editor:compilePanel.writeTheMapsResFile"); }, state: "waiting" },
+      { id: "teach", get label() { return tr("editor:compilePanel.teachBotsTheMap"); }, state: "waiting" },
+      { id: "game", get label() { return tr("editor:compilePanel.startTheGame"); }, state: "waiting" },
     ];
     setSteps(stepsRef.current);
     setPlaying(true);
@@ -402,7 +402,7 @@ export function CompilePanel() {
         if (stopNow()) {
           outcome = "stopped";
           endStep("compile", "stopped");
-        } else endStep("compile", "failed", "The compile didn't finish. Its problems are listed below.");
+        } else endStep("compile", "failed", tr("editor:compilePanel.theCompileDidntFinish"));
         return;
       }
       map = j.result.map;
@@ -410,11 +410,11 @@ export function CompilePanel() {
       if (stopNow()) return void (outcome = "stopped");
 
       startStep("res");
-      setPhase("Writing the map's .res file…");
+      setPhase(tr("editor:compilePanel.writingTheMapsResFile"));
       const rr = await api.writeRes(map);
       if (rr.error) {
-        endStep("res", "failed", `The .res file wasn't written: ${rr.error}`);
-        toast(`The .res file wasn't written: ${rr.error}`, true);
+        endStep("res", "failed", tr("editor:compilePanel.theResFileWasntWritten", { error: rr.error }));
+        toast(tr("editor:compilePanel.theResFileWasntWritten", { error: rr.error }), true);
       } else endStep("res", "done");
 
       // bots' knowledge: taught when asked for, unless they know this version already; offered when
@@ -425,27 +425,27 @@ export function CompilePanel() {
       let skipNote = "";
       if (teach && nav === "current") {
         doTeach = false;
-        skipNote = "Bots already know this version of the map.";
+        skipNote = tr("editor:compilePanel.botsAlreadyKnowThisVersion");
       } else if (!teach && nav === "changed") {
-        setPhase("Waiting for your answer…");
+        setPhase(tr("editor:compilePanel.waitingForYourAnswer"));
         doTeach = await new Promise<boolean>((done) =>
           setChoice({
-            text: "You changed the map's layout since bots last learned it, so they may get lost. Teach them again first? On big maps it can take 20 minutes or more.",
-            yes: "Teach bots",
-            no: "Play now",
+            get text() { return tr("editor:compilePanel.youChangedTheMapsLayout"); },
+            yes: tr("editor:compilePanel.teachBots"),
+            no: tr("editor:compilePanel.playNow"),
             done,
           }),
         );
         setChoice(null);
         if (stopNow()) return void (outcome = "stopped");
-        if (!doTeach) skipNote = "Skipped: bots use what they knew of the map before, so they may get lost where you changed it.";
+        if (!doTeach) skipNote = tr("editor:compilePanel.skippedBotsUse");
       } else if (!teach) {
-        skipNote = nav === "none" || !hadNav ? "Skipped (Teach bots is off): bots will wander until they learn the map." : "Skipped (Teach bots is off).";
+        skipNote = nav === "none" || !hadNav ? tr("editor:compilePanel.skippedTeachBotsIsOff") : tr("editor:compilePanel.skippedTeachBots");
       }
       if (doTeach) {
         learner = true;
         startStep("teach");
-        setPhase("Teaching bots the map…");
+        setPhase(tr("editor:compilePanel.teachingBotsTheMap"));
         const t = await teachBots(map, hadNav);
         endStep("teach", t.state, t.note);
         setTeachDetail("");
@@ -455,11 +455,11 @@ export function CompilePanel() {
       if (stopNow()) return void (outcome = "stopped");
 
       startStep("game");
-      setPhase("Starting the game…");
+      setPhase(tr("editor:compilePanel.startingTheGame"));
       const st = await api.gameState();
       const open = !!st.online || !!st.game_open;
-      if (open && !(await ask(`The game is open. Close it and start a playtest on ${map}?`, { ok: "Restart and playtest" }))) {
-        endStep("game", "stopped", "The game was left open.");
+      if (open && !(await ask(tr("editor:compilePanel.theGameIsOpenClose", { map }), { get ok() { return tr("editor:compilePanel.restartAndPlaytest"); } }))) {
+        endStep("game", "stopped", tr("editor:compilePanel.theGameWasLeftOpen"));
         return void (outcome = "stopped");
       }
       if (stopNow()) {
@@ -471,10 +471,10 @@ export function CompilePanel() {
         endStep("game", "failed", lr.error);
         return toast(lr.error, true);
       }
-      setPhase("Joining…");
-      endStep("game", "done", `With ${bots} bot${bots === 1 ? "" : "s"}. It joins by itself once the map loads.`);
+      setPhase(tr("editor:compilePanel.joining"));
+      endStep("game", "done", tr("editor:compilePanel.withBots", { count: bots }));
       outcome = "ok";
-      toast(`Starting the game on ${map} with ${bots} bot${bots === 1 ? "" : "s"}. It joins by itself once the map loads.`);
+      toast(tr("editor:compilePanel.startingWithBots", { map, count: bots }));
       await sleep(2500);
     } finally {
       setPhase(null);
@@ -483,7 +483,7 @@ export function CompilePanel() {
       setPtAsked(null);
       ptStop.current = null;
       if (keepLog && map && !mapNameProblem(map)) {
-        const lines = stepsRef.current.map((x) => `${x.label}: ${x.state === "waiting" ? "not run" : STEP_WORDS[x.state].toLowerCase()}${x.seconds != null ? ` (${secs(x.seconds)})` : ""}${x.note ? `. ${x.note}` : ""}`);
+        const lines = stepsRef.current.map((x) => `${x.label}: ${x.state === "waiting" ? tr("editor:compilePanel.notRunLower") : stepWord(x.state).toLowerCase()}${x.seconds != null ? ` (${secs(x.seconds)})` : ""}${x.note ? `. ${x.note}` : ""}`);
         void api.keepPlaytestLog({ map, outcome, lines, learner, seconds: Math.round((Date.now() - began) / 1000) }).then(() => refreshLast(map));
       }
     }
@@ -526,11 +526,11 @@ export function CompilePanel() {
     const sr = await saveSettings({ mapName: c.editName });
     if (sr.error) toast(sr.error, true);
     else if (useEditor.getState().doc?.saved) await useEditor.getState().file("save");
-    toast(`Your version is ${c.editName}. ${c.map} stays as Community has it.`);
+    toast(tr("editor:compilePanel.yourVersionIsStays", { editName: c.editName, map: c.map }));
     setPlaying(true);
     try {
       const j = await compile(true, c.editName);
-      if (j?.result?.map) toast(`Compiled ${j.result.map} into the game. Playtest it, or compile again any time.`);
+      if (j?.result?.map) toast(tr("editor:compilePanel.compiledIntoTheGamePlaytest", { map: j.result.map }));
     } finally {
       setPlaying(false);
     }
@@ -541,7 +541,7 @@ export function CompilePanel() {
     const r = await remixMap(c.model, c.gb);
     if (r.error) return toast(r.error, true);
     setClash(null);
-    toast(`${r.name} is yours to change: a remix of ${c.name}. Publishing it credits the original.`);
+    toast(tr("editor:compilePanel.isYoursToChange", { name: r.name, original: c.name }));
   };
 
   // Parity A: after a Final compile: the map in the game, bots taught, then onto every server
@@ -554,7 +554,7 @@ export function CompilePanel() {
     const stopped = () => outStop.current;
     try {
       if (!job?.result?.installed) {
-        setOutStep("Putting the map in the game…");
+        setOutStep(tr("editor:compilePanel.puttingTheMap"));
         const ir = await api.installLast();
         if (ir.error) {
           if (/came from Community/.test(ir.error)) return void (await compile(true));
@@ -563,26 +563,26 @@ export function CompilePanel() {
         }
         await api.writeRes(map);
       }
-      if (stopped()) return void said.push("Stopped before teaching bots.");
-      setOutStep("Teaching bots…");
+      if (stopped()) return void said.push(tr("editor:compilePanel.stoppedBeforeTeachingBots"));
+      setOutStep(tr("editor:compilePanel.teachingBots"));
       const lr = await api.learnNav(map);
-      if (lr.error) said.push(`Bots weren't taught ${map}: ${lr.error}`);
+      if (lr.error) said.push(tr("editor:compilePanel.botsWerentTaught", { map, error: lr.error }));
       else {
         const end = await followJob();
         const r = await api.learnResult();
-        if (stopped()) said.push("Teaching bots was stopped.");
-        else if (!end || end.state === "error") said.push(`Bots weren't taught ${map}. ${r.result?.message || end?.error || "The hidden server stopped without saying why."}`);
-        else said.push(`Bots learned ${map}.`);
+        if (stopped()) said.push(tr("editor:compilePanel.teachingBotsWasStopped"));
+        else if (!end || end.state === "error") said.push(tr("editor:compilePanel.botsNotTaught", { map, reason: r.result?.message || end?.error || tr("editor:compilePanel.theHiddenServerStoppedWithout") }));
+        else said.push(tr("editor:compilePanel.botsLearned", { map }));
       }
-      said.push("Map knowledge: the bots build it on each server the first time the map runs (a minute or two). No simulator run was started.");
+      said.push(tr("editor:compilePanel.mapKnowledgeTheBotsBuild"));
       if (stopped()) return;
       const list = await api.copyServers(map);
       const to = (list.servers ?? []).filter((x) => !x.missing);
-      if (list.error) return void said.push(`Not sent to servers: ${list.error}`);
-      if (!to.length) return void said.push("You have no servers set up, so nothing was sent.");
-      setOutStep(`Sending to ${to.length} server${to.length === 1 ? "" : "s"}…`);
+      if (list.error) return void said.push(tr("editor:compilePanel.notSentToServers", { error: list.error }));
+      if (!to.length) return void said.push(tr("editor:compilePanel.youHaveNoServersSet"));
+      setOutStep(tr("editor:compilePanel.sendingToServers", { count: to.length }));
       const cr = await api.copyToServers(map, to.map((x) => x.id));
-      if (cr.error) return void said.push(`Not sent to servers: ${cr.error}`);
+      if (cr.error) return void said.push(tr("editor:compilePanel.notSentToServers", { error: cr.error }));
       await followJob();
       const out = (await api.copyResult()).result;
       if (out?.message) said.push(out.message);
@@ -619,7 +619,7 @@ export function CompilePanel() {
     const p = useP5.getState();
     if (!status || status.error || asked <= p.playtestDone) return;
     p.set({ playtestDone: asked });
-    if (running) return toast("A compile is running already.", true);
+    if (running) return toast(tr("editor:compilePanel.aCompileIsRunningAlready"), true);
     void onPlaytest();
     // (its progress shows in the Playtest box: bring it into sight)
     requestAnimationFrame(() => document.querySelector(".compile-playtest")?.scrollIntoView({ block: "nearest" }));
@@ -630,7 +630,7 @@ export function CompilePanel() {
       <section className="tools-panel">
         <p className="small-note muted">
           <span className="spinner" aria-hidden="true" />
-          Checking the map compiler…
+          {tr("editor:compilePanel.checkingTheMapCompiler")}
         </p>
       </section>
     );
@@ -639,7 +639,7 @@ export function CompilePanel() {
     return (
       <section className="tools-panel">
         <p className="small-note">{status.error}</p>
-        <button type="button" className="btn small" onClick={() => void loadStatus()}>Try again</button>
+        <button type="button" className="btn small" onClick={() => void loadStatus()}>{tr("editor:compilePanel.tryAgain")}</button>
         <CordonPanel />
       </section>
     );
@@ -650,15 +650,15 @@ export function CompilePanel() {
     return (
       <section className="tools-panel compile-panel">
         <p>
-          Compiling maps needs <strong>SDHLT</strong>, a free GoldSrc map compiler (about {mb(status.bytes)}). Download it?
+          <Trans t={tr} k="editor:compilePanel.needsSdhlt" vars={{ size: mb(status.bytes) }} components={{ b: <strong /> }} />
         </p>
         <p className="small-note muted">{status.licence}</p>
         {settingUp ? (
-          <SteamProgress value={job!.fraction} title="Getting the map compiler" text={job!.label} foot="Only this once." />
+          <SteamProgress value={job!.fraction} title={tr("editor:compilePanel.gettingTheMapCompiler")} text={job!.label} foot={tr("editor:compilePanel.onlyThisOnce")} />
         ) : (
           <div className="editor-row wrap">
-            <BusyButton className="btn" busy={starting} label={`Download SDHLT (${mb(status.bytes)})`} busyLabel="Starting…" disabled={!status.canRun} onClick={() => void download()} />
-            <a className="small-note" href="https://github.com/seedee/SDHLT" target="_blank" rel="noreferrer">About SDHLT</a>
+            <BusyButton className="btn" busy={starting} label={tr("editor:compilePanel.downloadSdhlt", { size: mb(status.bytes) })} busyLabel={tr("editor:compilePanel.starting")} disabled={!status.canRun} onClick={() => void download()} />
+            <a className="small-note" href="https://github.com/seedee/SDHLT" target="_blank" rel="noreferrer">{tr("editor:compilePanel.aboutSdhlt")}</a>
           </div>
         )}
         {!status.canRun && status.cantRun && <p className="small-note">{status.cantRun}</p>}
@@ -674,7 +674,7 @@ export function CompilePanel() {
   // 1.0.1: the sticky row's words: the running step (a playtest) or stage (a compile), and its time
   const runStep = playing ? steps?.find((x) => x.state === "running") : undefined;
   const runStage = stages.find((r) => r.state === "running");
-  const liveName = ptAsked === "stop" || stopping ? "Stopping…" : ptAsked === "skip" ? "Skipping…" : runStep && runStep.id !== "compile" ? runStep.label : runStage ? (playing ? `Compile: ${runStage.name}` : runStage.name) : playing ? phase ?? "Compile" : job?.label ?? "Compiling";
+  const liveName = ptAsked === "stop" || stopping ? tr("editor:compilePanel.stopping") : ptAsked === "skip" ? tr("editor:compilePanel.skipping") : runStep && runStep.id !== "compile" ? runStep.label : runStage ? (playing ? tr("editor:compilePanel.compileStage", { stage: runStage.name }) : runStage.name) : playing ? phase ?? tr("editor:compilePanel.compile") : job?.label ?? tr("editor:compilePanel.compiling");
   const liveSecs = runStep && runStep.id !== "compile" ? (runStep.started ? Math.max(0, Math.round((now - runStep.started) / 1000)) : null) : runStage?.seconds ?? (compiling ? job?.seconds ?? null : null);
   const nameWhy = mapNameProblem(name.trim());
   const nameBad = !!nameWhy;
@@ -687,7 +687,7 @@ export function CompilePanel() {
     <section className="tools-panel compile-panel">
       {(compiling || playing) && (
         // 1.0.1: what's running and its Stop (and Skip teaching) always in sight, however short the dock
-        <div className="compile-live" role="status" aria-label="Running now">
+        <div className="compile-live" role="status" aria-label={tr("editor:compilePanel.runningNow")}>
           <span className="compile-live-name">
             <span className="spinner" aria-hidden="true" />
             {liveName}
@@ -696,25 +696,25 @@ export function CompilePanel() {
           <span className="compile-live-actions">
             {playing ? (
               <>
-                {teaching && <BusyButton className="btn small" busy={ptAsked === "skip"} label="Skip teaching, play now" busyLabel="Skipping…" disabled={!!ptAsked} title="Starts the game now. Bots will wander until they learn the map." onClick={skipTeaching} />}
-                <BusyButton className="btn small" busy={ptAsked === "stop"} label="Stop" busyLabel="Stopping…" disabled={!!ptAsked} onClick={() => void stopPlaytest()} />
+                {teaching && <BusyButton className="btn small" busy={ptAsked === "skip"} label={tr("editor:compilePanel.skipTeachingPlayNow")} busyLabel={tr("editor:compilePanel.skipping")} disabled={!!ptAsked} title={tr("editor:compilePanel.startsTheGameNowBots")} onClick={skipTeaching} />}
+                <BusyButton className="btn small" busy={ptAsked === "stop"} label={tr("editor:compilePanel.stop")} busyLabel={tr("editor:compilePanel.stopping")} disabled={!!ptAsked} onClick={() => void stopPlaytest()} />
               </>
             ) : (
-              <BusyButton className="btn small" busy={stopping} label="Stop" busyLabel="Stopping…" onClick={() => void stop()} />
+              <BusyButton className="btn small" busy={stopping} label={tr("editor:compilePanel.stop")} busyLabel={tr("editor:compilePanel.stopping")} onClick={() => void stop()} />
             )}
           </span>
         </div>
       )}
       {!status.canRun && status.cantRun && <p className="small-note compile-bad">{status.cantRun}</p>}
 
-      <h4 className="compile-head">Compile</h4>
+      <h4 className="compile-head">{tr("editor:compilePanel.compile")}</h4>
       <label className={`editor-field${nameBad ? " compile-field-bad" : ""}`}>
-        Map name
+        {tr("editor:compilePanel.mapName")}
         <input value={name} maxLength={31} spellCheck={false} placeholder={status.suggestName ?? "my_map"} disabled={running} aria-invalid={nameBad} onChange={(e) => setName(e.target.value.replace(/\s/g, "_"))} />
-        {nameBad && <span className="compile-bad small-note" role="alert">{nameWhy}</span>}
+        {nameBad && <span className="compile-bad small-note" role="alert">{mapNameProblemText(nameWhy)}</span>}
       </label>
 
-      <div className="seg compile-presets" role="group" aria-label="Quality">
+      <div className="seg compile-presets" role="group" aria-label={tr("editor:compilePanel.quality")}>
         {PRESETS.map((p) => (
           <button
             key={p.id}
@@ -735,7 +735,7 @@ export function CompilePanel() {
 
       <CordonPanel disabled={running} />
 
-      <label className="editor-check compile-check" title="Off: the compiler leaves two cores free and runs at low priority, so the computer (and a running game) stays smooth.">
+      <label className="editor-check compile-check" title={tr("editor:compilePanel.offTheCompilerLeavesTwo")}>
         <input
           type="checkbox"
           checked={allCores}
@@ -745,24 +745,24 @@ export function CompilePanel() {
             keep("ls.compile.allCores", e.target.checked);
           }}
         />
-        Use all cores (faster, the computer may lag)
+        {tr("editor:compilePanel.useAllCoresFaster")}
       </label>
       {status.cores != null && (
         <p className="small-note muted">
-          {allCores ? `Uses all ${status.cores} cores` : `Uses ${status.threads ?? Math.max(1, status.cores - 2)} of ${status.cores} cores`}, at low priority.
+          {allCores ? tr("editor:compilePanel.usesAllCores", { count: status.cores }) : tr("editor:compilePanel.usesSomeCores", { threads: status.threads ?? Math.max(1, status.cores - 2), count: status.cores })}
         </p>
       )}
 
       <div className="editor-row wrap">
-        <BusyButton className="btn primary" busy={starting && !playing} label="Compile" busyLabel="Starting…" disabled={running || !status.canRun || nameBad} onClick={() => void onCompile()} />
+        <BusyButton className="btn primary" busy={starting && !playing} label={tr("editor:compilePanel.compile")} busyLabel={tr("editor:compilePanel.starting")} disabled={running || !status.canRun || nameBad} onClick={() => void onCompile()} />
       </div>
 
       <fieldset className="compile-playtest" disabled={running || !status.canRun}>
-        <legend>Playtest</legend>
+        <legend>{tr("editor:compilePanel.playtest")}</legend>
         <div className="editor-row wrap">
           {modes.length > 0 && (
             <label className="editor-field compile-inline">
-              Mode
+              {tr("editor:compilePanel.mode")}
               <select
                 value={modes.some((m) => m.id === mode) ? mode : shownModes[0].id}
                 onChange={(e) => {
@@ -773,14 +773,14 @@ export function CompilePanel() {
                 {shownModes.map((m) => (
                   <option key={m.id} value={m.id}>
                     {m.name}
-                    {made.includes(m.id) ? " (made for)" : ""}
+                    {made.includes(m.id) ? tr("editor:compilePanel.made") : ""}
                   </option>
                 ))}
               </select>
             </label>
           )}
           <label className="editor-field compile-inline">
-            Bots
+            {tr("editor:compilePanel.bots")}
             <input
               type="number"
               min={0}
@@ -794,7 +794,7 @@ export function CompilePanel() {
             />
           </label>
         </div>
-        <label className="editor-check compile-check" title="A hidden server loads the map and a bot walks it, so bots know their way from the first round.">
+        <label className="editor-check compile-check" title={tr("editor:compilePanel.aHiddenServerLoads")}>
           <input
             type="checkbox"
             checked={teach}
@@ -803,42 +803,42 @@ export function CompilePanel() {
               keep("ls.compile.teach", e.target.checked);
             }}
           />
-          Teach bots the map first
+          {tr("editor:compilePanel.teachBotsTheMapFirst")}
         </label>
-        <BusyButton className="btn launch" busy={playing} label="Playtest" busyLabel={phase ?? (compiling ? job!.label : "Starting…")} onClick={() => void onPlaytest()} />
-        <p className="small-note muted">Compiles, puts the map in your game (backing up one with the same name), and starts it with bots.</p>
+        <BusyButton className="btn launch" busy={playing} label={tr("editor:compilePanel.playtest")} busyLabel={phase ?? (compiling ? job!.label : tr("editor:compilePanel.starting"))} onClick={() => void onPlaytest()} />
+        <p className="small-note muted">{tr("editor:compilePanel.compilesPutsTheMap")}</p>
       </fieldset>
 
       {compiling && (
         <SteamProgress
           value={job?.fraction ?? 0}
-          title={playing ? `Playtest: ${name}` : `Compiling ${name}`}
-          text={stopping || ptAsked === "stop" ? "Stopping…" : job?.label}
-          foot={job ? `${secs(job.seconds)} so far` : ""}
+          title={playing ? tr("editor:compilePanel.playtestName", { name }) : tr("editor:compilePanel.compilingName", { name })}
+          text={stopping || ptAsked === "stop" ? tr("editor:compilePanel.stopping") : job?.label}
+          foot={job ? tr("editor:compilePanel.soFar", { time: secs(job.seconds) }) : ""}
         />
       )}
       {stages.length > 0 && (
         <div className="compile-stages-box">
-          <ol className="compile-stages" aria-label="Compile stages">
+          <ol className="compile-stages" aria-label={tr("editor:compilePanel.compileStages")}>
             {stages.map((r) => (
               <li key={r.id} className={`compile-stage is-${r.state}`}>
                 <span className="compile-stage-name">
                   {r.state === "running" && <span className="spinner" aria-hidden="true" />}
                   {r.name}
                 </span>
-                <span className="compile-stage-state">{STAGE_WORDS[r.state]}</span>
+                <span className="compile-stage-state">{stepWord(r.state)}</span>
                 <span className="compile-stage-time">{r.seconds != null ? secs(r.seconds) : ""}</span>
               </li>
             ))}
           </ol>
-          {compiling && <p className="small-note muted">Each stage can take from a few seconds to several minutes, depending on the map's size and detail. Visibility (VIS) is usually the slowest on big maps.</p>}
+          {compiling && <p className="small-note muted">{tr("editor:compilePanel.eachStageCanTake")}</p>}
         </div>
       )}
 
       {steps && (
         <div className="compile-steps-box" aria-live="polite">
-          <strong className="small-note">{playing ? `Playtest: ${name}` : "Playtest steps"}</strong>
-          <ol className="compile-steps" aria-label="Playtest steps">
+          <strong className="small-note">{playing ? `Playtest: ${name}` : tr("editor:compilePanel.playtestSteps")}</strong>
+          <ol className="compile-steps" aria-label={tr("editor:compilePanel.playtestSteps")}>
             {steps.map((x) => {
               const t = x.state === "running" && x.started ? Math.max(0, Math.round((now - x.started) / 1000)) : x.seconds;
               return (
@@ -848,14 +848,14 @@ export function CompilePanel() {
                       {x.state === "running" && <span className="spinner" aria-hidden="true" />}
                       {x.label}
                     </span>
-                    <span className="compile-step-state">{x.state === "waiting" && !playing ? "Not run" : STEP_WORDS[x.state]}</span>
+                    <span className="compile-step-state">{x.state === "waiting" && !playing ? tr("editor:compilePanel.notRun") : stepWord(x.state)}</span>
                     <span className="compile-step-time">{t != null ? secs(t) : ""}</span>
                   </div>
                   {x.id === "teach" && x.state === "running" && (
                     <div className="small-note muted compile-step-note">
-                      {ptAsked === "skip" ? "Skipping…" : ptAsked === "stop" ? "Stopping…" : teachDetail || "Getting a hidden server ready"}
+                      {ptAsked === "skip" ? tr("editor:compilePanel.skipping") : ptAsked === "stop" ? tr("editor:compilePanel.stopping") : teachDetail || tr("editor:compilePanel.gettingAHiddenServerReady")}
                       {". "}
-                      {brushCount >= BIG_MAP ? `Big maps like this one (${brushCount.toLocaleString("en-US")} brushes) can take 20 minutes or more.` : "Usually a few minutes; bigger maps take longer."}
+                      {brushCount >= BIG_MAP ? tr("editor:compilePanel.bigMapsLikeThisOne", { count: brushCount, brushes: fmtNumber(brushCount) }) : tr("editor:compilePanel.usuallyAFewMinutesBigger")}
                     </div>
                   )}
                   {x.note && x.state !== "running" && <div className="small-note muted compile-step-note">{x.note}</div>}
@@ -876,19 +876,20 @@ export function CompilePanel() {
               </div>
             </div>
           )}
-          {playing && teaching && !ptAsked && <p className="small-note muted">Skip starts the game now. Bots will wander until they learn the map.</p>}
+          {playing && teaching && !ptAsked && <p className="small-note muted">{tr("editor:compilePanel.skipStartsTheGameNow")}</p>}
         </div>
       )}
 
       {done && (
         <p className="small-note">
-          Compiled <strong>{done.map}</strong> ({mb(done.bytes ?? 0)}) in {secs(job!.seconds)}.{done.installed ? " It's in the game's maps folder." : ""}
-          {done.backup ? " The map that was there is backed up." : ""}
+          <Trans t={tr} k="editor:compilePanel.compiledIn" vars={{ map: done.map, size: mb(done.bytes ?? 0), time: secs(job!.seconds) }} components={{ b: <strong /> }} />
+          {done.installed ? tr("editor:compilePanel.inTheGamesMaps") : ""}
+          {done.backup ? tr("editor:compilePanel.theMap") : ""}
           {done.installed && (
             <>
               {" "}
-              <button type="button" className="linklike" title="Make a package to share it in Tools > Community" onClick={() => useNav.getState().go("tools", `community:publish:${done.map}`)}>
-                Publish it…
+              <button type="button" className="linklike" title={tr("editor:compilePanel.makeAPackageToShare")} onClick={() => useNav.getState().go("tools", `community:publish:${done.map}`)}>
+                {tr("editor:compilePanel.publish")}
               </button>
             </>
           )}
@@ -898,17 +899,17 @@ export function CompilePanel() {
       {clash && (
         <div className="compile-clash" role="alertdialog" aria-labelledby="compile-clash-text">
           <p id="compile-clash-text">
-            <strong>{clash.map} came from Community.</strong> Its updates would replace your changes.
+            <strong>{tr("editor:compilePanel.cameFromCommunity", { map: clash.map })}</strong> {tr("editor:compilePanel.itsUpdatesWouldReplace")}
           </p>
           <div className="editor-row wrap">
             <button type="button" className="btn small primary" onClick={() => void saveAsEdit()}>
-              Save as {clash.editName}
+              {tr("editor:compilePanel.save")}{" "}{clash.editName}
             </button>
-            <button type="button" className="btn small" onClick={() => void remixIt()} title={clash.remixable ? `A remix of ${clash.name}, credited to ${clash.author}` : `${clash.name} was shared without its editable source; Community says so if it can't be remixed`}>
-              Remix it
+            <button type="button" className="btn small" onClick={() => void remixIt()} title={clash.remixable ? tr("editor:compilePanel.aRemixOfCredited", { name: clash.name, author: clash.author }) : tr("editor:compilePanel.sharedWithoutItsEditable", { name: clash.name })}>
+              {tr("editor:compilePanel.remix")}
             </button>
             <button type="button" className="btn small" onClick={() => setClash(null)}>
-              Cancel
+              {tr("editor:compilePanel.cancel")}
             </button>
           </div>
         </div>
@@ -922,12 +923,12 @@ export function CompilePanel() {
                 <span className="spinner" aria-hidden="true" /> {outStep}
               </span>
               <button type="button" className="btn small" onClick={() => (outStop.current = true)}>
-                Cancel
+                {tr("editor:compilePanel.cancel")}
               </button>
             </div>
           ) : (
-            <button type="button" className="btn small" title="Teaches bots the map, then copies it with its bot files to every server you have (yours only; never the game's own maps)" onClick={() => void sendOut()}>
-              Teach bots and send to my servers
+            <button type="button" className="btn small" title={tr("editor:compilePanel.teachesBotsTheMapThen")} onClick={() => void sendOut()}>
+              {tr("editor:compilePanel.teachBotsAndSend")}
             </button>
           )}
           {outSummary && !outStep && (
@@ -956,17 +957,17 @@ export function CompilePanel() {
                 {p.help && <div className="small-note muted">{p.help}</div>}
                 {p.kind === "leak" && leak.points && (
                   <div className="editor-row wrap compile-leak">
-                    <button type="button" className="btn small primary" title="Fly along the line to the hole and pick the brush beside it" onClick={() => goToLeak()}>
-                      Go to leak
+                    <button type="button" className="btn small primary" title={tr("editor:compilePanel.flyAlongTheLine")} onClick={() => goToLeak()}>
+                      {tr("editor:compilePanel.goToLeak")}
                     </button>
                     <button type="button" className="btn small" onClick={() => leak.toggle()}>
-                      {leak.visible ? "Hide the leak line" : "Show the leak line"}
+                      {leak.visible ? tr("editor:compilePanel.hideTheLeakLine") : tr("editor:compilePanel.showTheLeakLine")}
                     </button>
                     <button type="button" className="btn small" onClick={() => useTools.getState().look(leak.points![0], 128)}>
-                      Go to its start
+                      {tr("editor:compilePanel.goToItsStart")}
                     </button>
                     <button type="button" className="btn small" onClick={() => useTools.getState().look(leak.points![leak.points!.length - 1], 128)}>
-                      Go to its end
+                      {tr("editor:compilePanel.goToItsEnd")}
                     </button>
                   </div>
                 )}
@@ -981,13 +982,13 @@ export function CompilePanel() {
           {last.compile && (
             <div className="compile-last-line">
               <span className="small-note">
-                <strong>Last compile</strong> of {last.compile.map}: {last.compile.outcome === "ok" ? "compiled" : last.compile.outcome === "stopped" ? "stopped" : "didn't finish"} {ago(last.compile.when)}
-                {last.compile.seconds ? `, took ${secs(last.compile.seconds)}` : ""}
-                {last.compile.errors ? `, ${last.compile.errors} problem${last.compile.errors === 1 ? "" : "s"}` : ""}
-                {last.compile.warnings ? `, ${last.compile.warnings} warning${last.compile.warnings === 1 ? "" : "s"}` : ""}.
+                <Trans t={tr} k={last.compile.outcome === "ok" ? "editor:compilePanel.lastCompileOk" : last.compile.outcome === "stopped" ? "editor:compilePanel.lastCompileStopped" : "editor:compilePanel.lastCompileFailed"} vars={{ map: last.compile.map, when: ago(last.compile.when) }} components={{ b: <strong /> }} />
+                {last.compile.seconds ? ` ${tr("editor:compilePanel.took", { time: secs(last.compile.seconds) })}` : ""}
+                {last.compile.errors ? ` ${tr("editor:compilePanel.problems", { count: last.compile.errors })}` : ""}
+                {last.compile.warnings ? ` ${tr("editor:compilePanel.warnings", { count: last.compile.warnings })}` : ""}
               </span>
               <button type="button" className="linklike small-note" onClick={() => void openLog(last.map, "compile")}>
-                Open the full log
+                {tr("editor:compilePanel.openTheFullLog")}
               </button>
             </div>
           )}
@@ -1007,10 +1008,10 @@ export function CompilePanel() {
           {last.playtest && (
             <div className="compile-last-line">
               <span className="small-note">
-                <strong>Last playtest</strong>: {last.playtest.outcome === "ok" ? "started the game" : last.playtest.outcome === "stopped" ? "stopped" : "didn't start the game"} {ago(last.playtest.when)}.
+                <Trans t={tr} k={last.playtest.outcome === "ok" ? "editor:compilePanel.lastPlaytestOk" : last.playtest.outcome === "stopped" ? "editor:compilePanel.lastPlaytestStopped" : "editor:compilePanel.lastPlaytestFailed"} vars={{ when: ago(last.playtest.when) }} components={{ b: <strong /> }} />
               </span>
               <button type="button" className="linklike small-note" onClick={() => void openLog(last.map, "playtest")}>
-                Open the playtest log
+                {tr("editor:compilePanel.openThePlaytestLog")}
               </button>
             </div>
           )}
@@ -1019,7 +1020,7 @@ export function CompilePanel() {
 
       {(lines.length > 0 || partial) && (
         <details className="compile-log" open={compiling || undefined}>
-          <summary>Compiler output</summary>
+          <summary>{tr("editor:compilePanel.compilerOutput")}</summary>
           <pre ref={logBox}>
             {lines.join("\n")}
             {partial ? `\n${partial}` : ""}
@@ -1030,7 +1031,7 @@ export function CompilePanel() {
       <p className="small-note muted compile-foot">
         SDHLT {status.version} ·{" "}
         <a href="https://github.com/seedee/SDHLT" target="_blank" rel="noreferrer">
-          its own license
+          {tr("editor:compilePanel.itsOwnLicense")}
         </a>
       </p>
     </section>

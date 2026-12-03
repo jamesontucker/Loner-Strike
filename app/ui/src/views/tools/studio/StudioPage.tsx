@@ -44,14 +44,16 @@ import { EXAMPLES } from "./examples";
 import * as api from "./studioApi";
 import { nodeDef } from "./registry";
 import "./studio.css";
+import { tr } from "../../../i18n";
+import { modPrefix } from "../../../i18n/keys";
 
 const PREFS = "ls.studio.playtest";
 
 /** Ready-made modes to start from (shipped laid out). */
 const TEMPLATES = [
-  { id: "rifle", label: "Rifle Reward", blurb: "Every kill earns the killer a rifle.", raw: rifleRaw },
-  { id: "laststand", label: "Last Stand", blurb: "Everyone defends against creature waves; between waves, money and a shop.", raw: lastStandRaw },
-  { id: "royale", label: "Battle Royale", blurb: "Everyone for themselves, a shrinking zone, loot; last one standing wins.", raw: royaleRaw },
+  { id: "rifle", get label() { return tr("studio:studioPage.rifleReward"); }, get blurb() { return tr("studio:studioPage.everyKillEarnsTheKiller"); }, raw: rifleRaw },
+  { id: "laststand", get label() { return tr("studio:studioPage.lastStand"); }, get blurb() { return tr("studio:studioPage.everyoneDefendsAgainstCreatureWaves"); }, raw: lastStandRaw },
+  { id: "royale", get label() { return tr("studio:studioPage.battleRoyale"); }, get blurb() { return tr("studio:studioPage.everyoneForThemselvesAShrinking"); }, raw: royaleRaw },
 ];
 
 type Prefs = { map: string; bots: number; compileOnSave: boolean };
@@ -107,8 +109,8 @@ function FindBox({ graph, onPick }: { graph: Graph; onPick: (id: string) => void
       <input
         className="st-field"
         type="search"
-        placeholder="Find…"
-        title="Find in this mode"
+        placeholder={tr("studio:studioPage.find")}
+        title={tr("studio:studioPage.findInThisMode")}
         value={find}
         role="combobox"
         aria-expanded={open && !!find.trim()}
@@ -132,7 +134,7 @@ function FindBox({ graph, onPick }: { graph: Graph; onPick: (id: string) => void
             pick(found[cur].id);
           }
         }}
-        aria-label="Find in this mode"
+        aria-label={tr("studio:studioPage.findInThisMode")}
       />
       {open && find.trim() && (
         <div className="st-find-list" role="listbox" id="st-find-list">
@@ -142,7 +144,7 @@ function FindBox({ graph, onPick }: { graph: Graph; onPick: (id: string) => void
               <span className="st-palette-help">{Object.values(n.params).filter((x) => typeof x === "string" && x).join(" · ") || n.id}</span>
             </button>
           ))}
-          {found.length === 0 && <div className="st-palette-none">Nothing matches.</div>}
+          {found.length === 0 && <div className="st-palette-none">{tr("studio:studioPage.nothingMatches")}</div>}
         </div>
       )}
     </div>
@@ -161,7 +163,8 @@ function findNodes(g: Graph, q: string) {
 }
 
 /** the shortcut key, as the shortcut list writes it (one notation: UX review M12) */
-const MODK = typeof navigator !== "undefined" && /Mac/.test(navigator.platform) ? "⌘" : "Ctrl+";
+// (Ctrl+ or ⌘ in the app's language: i18n/keys.ts)
+const MODK = () => modPrefix();
 
 function Studio({ maps }: ToolProps) {
   const graph = useStudio((s) => s.graph);
@@ -210,9 +213,9 @@ function Studio({ maps }: ToolProps) {
   const tab = useStudio((s) => s.tab);
   // (the open tab joins the crumbs: a Function's or Macro's graph, or an old Function node looked at)
   const tabName = tab ? graph?.functions?.find((f) => f.id === tab)?.name ?? graph?.macros?.find((m) => m.id === tab)?.name ?? "" : "";
-  const tabKind = tab && graph?.macros?.some((m) => m.id === tab) ? "Macro" : "Function";
+  const tabKind = tab && graph?.macros?.some((m) => m.id === tab) ? tr("studio:tabBar.macro") : tr("studio:tabBar.function");
   const funcName = tabName || (funcFocus ? String(graph?.nodes.find((n) => n.id === funcFocus)?.params.name ?? "") : "");
-  useToolCrumbs("studio", graph ? [{ label: graph.mode.name || graph.mode.id, address: funcName ? `studio:${graph.mode.id}` : undefined }, ...(funcName ? [{ label: `${tabName ? tabKind : "Function"}: ${funcName}` }] : [])] : null);
+  useToolCrumbs("studio", graph ? [{ label: graph.mode.name || graph.mode.id, address: funcName ? `studio:${graph.mode.id}` : undefined }, ...(funcName ? [{ label: tr("studio:studioPage.crumb", { kind: tabName ? tabKind : tr("studio:tabBar.function"), name: funcName }) }] : [])] : null);
 
   // the canvas's look: "a" (the restrained Loner-Strike touch); development can show the plain one
   const [skin, setSkin] = useState<"a" | "none">("a");
@@ -296,7 +299,7 @@ function Studio({ maps }: ToolProps) {
   }, [bpKey, bpsOff, playing]);
 
   const openId = async (id: string, fromAddress = false, tabId = "") => {
-    if (!fromAddress && dirty && !(await ask("This graph has changes that aren't saved. Open another one anyway?", { ok: "Open without saving", danger: true }))) return;
+    if (!fromAddress && dirty && !(await ask(tr("studio:studioPage.thisGraphHasChanges"), { get ok() { return tr("studio:studioPage.openWithoutSaving"); }, danger: true }))) return;
     try {
       const r = await api.openGraph(id);
       const p = parseGraph(r.graph);
@@ -313,10 +316,10 @@ function Studio({ maps }: ToolProps) {
 
   /** A new mode, from a template or example if given (`named`: no question, e.g. the tour's). */
   const newGraph = async (template?: { label: string; raw: string }, named?: string) => {
-    if (dirty && !(await ask("This graph has changes that aren't saved. Start a new one anyway?", { ok: "Start a new one", danger: true }))) return;
-    const name = named ?? (await askText("What's the mode called?", { label: "Name", placeholder: template?.label ?? "My mode", max: 40 }, { ok: "Create" }));
+    if (dirty && !(await ask(tr("studio:studioPage.graphHasChanges"), { get ok() { return tr("studio:studioPage.startANewOne"); }, danger: true }))) return;
+    const name = named ?? (await askText(tr("studio:studioPage.whatsTheModeCalled"), { get label() { return tr("studio:studioPage.name"); }, placeholder: template?.label ?? tr("studio:studioPage.myMode"), max: 40 }, { ok: tr("studio:studioPage.create") }));
     if (name == null) return;
-    const clean = [...name.trim()].filter((c) => /[\p{L}\p{N} .,!?'()\-:;+&%#@=<>[\]_~$]/u.test(c)).join("").slice(0, 40) || template?.label || "My mode";
+    const clean = [...name.trim()].filter((c) => /[\p{L}\p{N} .,!?'()\-:;+&%#@=<>[\]_~$]/u.test(c)).join("").slice(0, 40) || template?.label || tr("studio:studioPage.myMode");
     const id = idFrom(clean, new Set((list ?? []).map((g) => g.id)));
     let g: Graph;
     if (template) {
@@ -325,7 +328,7 @@ function Studio({ maps }: ToolProps) {
       g = { ...p.graph, mode: { ...p.graph.mode, id, uid: newUid(), name: clean } };
     } else g = emptyGraph(id, clean);
     // saved straight away: a new mode isn't "unsaved changes"
-    const r = await busy("studio-save", "Saving the graph…", () => api.saveGraph(g));
+    const r = await busy("studio-save", tr("studio:studioPage.savingTheGraph"), () => api.saveGraph(g));
     if (r.error) return toast(r.error, true);
     st.open(g, true);
     void refreshList();
@@ -335,30 +338,30 @@ function Studio({ maps }: ToolProps) {
   /** An example opened to look at: not saved (nothing is made in Your modes) until Make it mine
    *  (UX review M10). The tour opens Infection this way. */
   const openExample = async (ex: (typeof EXAMPLES)[number], label = "example") => {
-    if (dirty && !(await ask("This graph has changes that aren't saved. Open the example anyway?", { ok: "Open it", danger: true }))) return false;
+    if (dirty && !(await ask(tr("studio:studioPage.thisGraphHasChangesThatArent"), { ok: tr("studio:studioPage.open"), danger: true }))) return false;
     const p = parseGraph(JSON.parse(ex.raw));
     if ("error" in p) return toast(p.error, true), false;
     const id = idFrom(`${ex.label} ${label}`, new Set((list ?? []).map((g) => g.id)));
-    st.open({ ...p.graph, mode: { ...p.graph.mode, id, uid: newUid(), name: `${ex.label} (${label})` } }, true);
-    setExampleOpen(ex.label);
+    st.open({ ...p.graph, mode: { ...p.graph.mode, id, uid: newUid(), name: tr(label === "tour" ? "studio:examples.tourName" : "studio:examples.exampleName", { name: ex.name }) } }, true);
+    setExampleOpen(ex.name);
     return true;
   };
   /** Make it mine: name it and save it as a mode of your own. */
   const makeMine = async () => {
     const g = useStudio.getState().graph;
     if (!g) return;
-    const name = await askText("What's your copy called?", { label: "Name", placeholder: exampleOpen ?? "My mode", max: 40 }, { ok: "Make it mine" });
+    const name = await askText(tr("studio:studioPage.whatsYourCopyCalled"), { get label() { return tr("studio:studioPage.name"); }, placeholder: exampleOpen ?? tr("studio:studioPage.myMode"), max: 40 }, { get ok() { return tr("studio:studioPage.makeItMine"); } });
     if (name == null) return;
-    const clean = [...name.trim()].filter((c) => /[\p{L}\p{N} .,!?'()\-:;+&%#@=<>[\]_~$]/u.test(c)).join("").slice(0, 40) || exampleOpen || "My mode";
+    const clean = [...name.trim()].filter((c) => /[\p{L}\p{N} .,!?'()\-:;+&%#@=<>[\]_~$]/u.test(c)).join("").slice(0, 40) || exampleOpen || tr("studio:studioPage.myMode");
     const id = idFrom(clean, new Set((list ?? []).map((x) => x.id)));
     const mine = { ...g, mode: { ...g.mode, id, name: clean } };
-    const r = await busy("studio-save", "Saving your copy…", () => api.saveGraph(mine));
+    const r = await busy("studio-save", tr("studio:studioPage.savingYourCopy"), () => api.saveGraph(mine));
     if (r.error) return toast(r.error, true);
     st.edit(() => mine);
     useStudio.getState().markSaved();
     setExampleOpen(null);
     void refreshList();
-    toast(`"${clean}" is yours now: it's in Your modes.`);
+    toast(tr("studio:studioPage.isYoursNow", { name: clean }));
   };
   const tour = async () => {
     // the tour points at both side panels
@@ -389,7 +392,7 @@ function Studio({ maps }: ToolProps) {
   const save = async (checkAfter = true): Promise<boolean> => {
     const g = useStudio.getState().graph;
     if (!g) return false;
-    const r = await busy("studio-save", "Saving the graph…", () => api.saveGraph(g));
+    const r = await busy("studio-save", tr("studio:studioPage.savingTheGraph"), () => api.saveGraph(g));
     if (r.error) {
       toast(r.error, true);
       return false;
@@ -415,7 +418,7 @@ function Studio({ maps }: ToolProps) {
     if (run.phase !== "running" && was === "running") {
       s0.showResults("testrun");
       const verdict = run.result?.verdict;
-      if (run.phase === "done") toast(verdict === "pass" ? "Test run passed." : verdict === "warn" ? "Test run passed with warnings (Results, below)." : "Test run failed (Results, below).", verdict === "fail");
+      if (run.phase === "done") toast(verdict === "pass" ? tr("studio:studioPage.testRunPassed") : verdict === "warn" ? tr("studio:studioPage.testRunPassedWithWarnings") : tr("studio:studioPage.testRunFailedResultsBelow"), verdict === "fail");
     }
   }, [toast]);
   useEffect(() => {
@@ -438,14 +441,14 @@ function Studio({ maps }: ToolProps) {
     const g = useStudio.getState().graph;
     if (!g) return;
     if (useStudio.getState().problems.some((p) => p.level === "error")) {
-      toast("Fix the quick check's errors first (Problems, below).", true);
+      toast(tr("studio:studioPage.fixTheQuickChecksErrors"), true);
       useStudio.getState().showResults("problems");
       return;
     }
     const key = checkKey(g);
-    const r = await busy("studio-test", "Starting the test run…", () => api.startTestRun(g));
+    const r = await busy("studio-test", tr("studio:studioPage.startingTheTestRun"), () => api.startTestRun(g));
     if (r.error) return toast(r.error, true);
-    useStudio.getState().setTestRun({ mode: g.mode.id, phase: "running", steps: [{ label: "Getting ready", at: Date.now() }], started: Date.now() }, key);
+    useStudio.getState().setTestRun({ mode: g.mode.id, phase: "running", steps: [{ get label() { return tr("studio:studioPage.gettingReady"); }, at: Date.now() }], started: Date.now() }, key);
     useStudio.getState().showResults("testrun");
   };
 
@@ -458,7 +461,7 @@ function Studio({ maps }: ToolProps) {
     const key = checkKey(g);
     if (s0.problems.some((p) => p.level === "error")) {
       s0.setFull({ state: "none", key: "", problems: [] });
-      if (!quiet) (toast("Fix the quick check's errors first (Problems, below).", true), s0.showResults("problems"));
+      if (!quiet) (toast(tr("studio:studioPage.fixTheQuickChecksErrors"), true), s0.showResults("problems"));
       return;
     }
     s0.setFull({ ...s0.full, state: "running" });
@@ -467,7 +470,7 @@ function Studio({ maps }: ToolProps) {
     if (s1.graph?.mode.id !== g.mode.id) return;
     if (r.error) {
       s1.setFull({ state: "failed", key, problems: [], message: r.error });
-      if (!quiet) toast(`The compiler couldn't run: ${r.error}`, true);
+      if (!quiet) toast(tr("studio:studioPage.theCompilerCouldntRun", { error: r.error }), true);
       return;
     }
     if (r.problems) s1.setProblems(r.problems);
@@ -476,11 +479,11 @@ function Studio({ maps }: ToolProps) {
     const state = r.stopped ? "none" : found.some((p) => p.level === "error") ? "error" : found.length ? "warn" : "ok";
     s1.setFull({ state, key: r.stopped ? "" : key, problems: found });
     if (state === "error") {
-      toast("The compiler found errors (Problems, below).", true);
+      toast(tr("studio:studioPage.theCompilerFoundErrorsProblems"), true);
       s1.showResults("problems");
       const first = found.find((p) => p.level === "error" && p.node);
       if (first?.node && !quiet) focusRef.current(first.node);
-    } else if (!quiet) toast(state === "ok" ? `Compiled: no problems${r.secs ? ` (${r.secs} s)` : ""}.` : "Compiled with warnings (Problems, below).");
+    } else if (!quiet) toast(state === "ok" ? (r.secs ? tr("studio:studioPage.compiledOkSecs", { seconds: r.secs }) : tr("studio:studioPage.compiledOk")) : tr("studio:studioPage.compiledWithWarningsProblemsBelow"));
   };
 
   const run = async <T,>(label: string, f: () => Promise<T>) => {
@@ -501,7 +504,7 @@ function Studio({ maps }: ToolProps) {
     if (r.problems) st.setProblems(r.problems);
     if (!r.ok) {
       const first = r.problems?.find((p) => p.level === "error");
-      toast(first ? `Not compiled: ${first.message}` : "Not compiled: the compiler said no.", true);
+      toast(first ? tr("studio:studioPage.notCompiled", { message: first.message }) : tr("studio:studioPage.notCompiledTheCompilerSaid"), true);
       if (first?.node) focusRef.current(first.node);
       return false;
     }
@@ -509,12 +512,12 @@ function Studio({ maps }: ToolProps) {
   };
 
   const install = () =>
-    run("Compiling and installing…", async () => {
+    run(tr("studio:studioPage.compilingAndInstalling"), async () => {
       const g = useStudio.getState().graph;
       if (!g || !(await save(false))) return;
       const r = await api.compile(g, false);
       if (r.output) st.setOutput(r.output);
-      if (showCompile(r)) toast(`Installed “${g.mode.name}”: pick it on the Play page or in the game's mode menu.`);
+      if (showCompile(r)) toast(tr("studio:studioPage.installedPick", { name: g.mode.name }));
       void refreshList();
     });
 
@@ -522,43 +525,43 @@ function Studio({ maps }: ToolProps) {
   // and starting the game under CrossOver can take a while); Cancel stops before the next step
   const cancelled = useRef(false);
   const playtest = () =>
-    run("Starting the Playtest…", async () => {
+    run(tr("studio:studioPage.startingThePlaytest"), async () => {
       cancelled.current = false;
       const g = useStudio.getState().graph;
       if (!g) return;
-      setStep("Saving");
+      setStep(tr("studio:studioPage.saving"));
       if (!(await save(false)) || cancelled.current) return;
-      setStep("Compiling (the first time takes longer)");
+      setStep(tr("studio:studioPage.compilingTheFirstTimeTakes"));
       const r = await api.playtest(g, activeBreakpoints(g, useStudio.getState().bpsOff));
       if (r.output) st.setOutput(r.output);
       if (!showCompile(r) || cancelled.current) return;
       // (installed under another short id when another mode in the game has this one)
       const mode = r.installedAs ?? g.mode.id;
-      setStep("Checking the game");
+      setStep(tr("studio:studioPage.checkingTheGame"));
       const state = await api.gameState();
       if (cancelled.current) return;
       if (state.game_open) {
         // the open game switches to the mode with a map change: much quicker than a restart
-        if (await ask(`The game is open. Switch it to \u201c${g.mode.name}\u201d on ${prefs.map} now? (A map change; the bots stay as they are.)`, { ok: "Switch the open game" })) {
-          setStep("Switching the open game");
+        if (await ask(tr("studio:studioPage.gameIsOpenSwitch", { name: g.mode.name, map: prefs.map }), { get ok() { return tr("studio:studioPage.switchTheOpenGame"); } })) {
+          setStep(tr("studio:studioPage.switchingTheOpenGame"));
           const sw = await api.switchOpenGame(mode, prefs.map);
           if (!sw.error) {
             st.startPlaying(mode);
-            toast(`Switching to ${prefs.map}. Nodes light up as they run.`);
+            toast(tr("studio:studioPage.switchingToNodesLightUp", { map: prefs.map }));
             return;
           }
-          if (!(await ask(`${sw.error} Close the game and start it again in this mode?`, { ok: "Restart and playtest" }))) return;
+          if (!(await ask(tr("studio:studioPage.closeTheGameAndStart", { error: sw.error }), { get ok() { return tr("studio:studioPage.restartAndPlaytest"); } }))) return;
         } else return;
-        setStep("Restarting the game");
+        setStep(tr("studio:studioPage.restartingTheGame"));
         const l = await api.launchGame({ map: prefs.map, bots: prefs.bots, mode, restart: true });
         if (l.error) return void toast(l.error, true);
       } else {
-        setStep("Starting the game");
+        setStep(tr("studio:studioPage.startingTheGame"));
         const l = await api.launchGame({ map: prefs.map, bots: prefs.bots, mode });
         if (l.error) return void toast(l.error, true);
       }
       st.startPlaying(mode);
-      toast(`Starting the game on ${prefs.map}. Nodes light up as they run.`);
+      toast(tr("studio:studioPage.startingTheGameOnNodes", { map: prefs.map }));
     }).finally(() => setStep(null));
 
   const [step, setStepState] = useState<{ label: string; at: number } | null>(null);
@@ -571,21 +574,21 @@ function Studio({ maps }: ToolProps) {
   }, [step]);
 
   const showCode = () =>
-    run("Making the code…", async () => {
+    run(tr("studio:studioPage.makingTheCode"), async () => {
       const g = useStudio.getState().graph;
       if (!g) return;
       const r = await api.generate(g, false);
       if (r.error) toast(r.error, true);
-      else if (!r.source) toast("Fix the problems on the nodes first.", true);
+      else if (!r.source) toast(tr("studio:studioPage.fixTheProblems"), true);
       else setCode(r.source);
     });
 
   const openCode = () =>
-    run("Opening the code…", async () => {
+    run(tr("studio:studioPage.openingTheCode"), async () => {
       const g = useStudio.getState().graph;
       if (!g) return;
       const r = await api.openAsCode(g);
-      if (r.error || !r.name) return toast(r.error ?? "Fix the problems on the nodes first.", true);
+      if (r.error || !r.name) return toast(r.error ?? tr("studio:studioPage.fixTheProblems"), true);
       setCode(null);
       go("tools", `plugins:${r.folder}/${r.name}`);
     });
@@ -593,10 +596,10 @@ function Studio({ maps }: ToolProps) {
   const removeInstalled = async () => {
     const g = useStudio.getState().graph;
     if (!g) return;
-    if (!(await ask(`Remove the mode \u201c${g.mode.name}\u201d from the game? The graph is kept.`, { ok: "Remove", danger: true }))) return;
+    if (!(await ask(tr("studio:studioPage.removeTheMode", { name: g.mode.name }), { ok: tr("studio:studioPage.remove"), danger: true }))) return;
     const r = await api.uninstall(g.mode.id);
     if (r.error) toast(r.error, true);
-    else toast("Removed from the game.");
+    else toast(tr("studio:studioPage.removedFromTheGame"));
     void refreshList();
   };
 
@@ -609,17 +612,17 @@ function Studio({ maps }: ToolProps) {
   };
 
   const removeGraph = async (g: api.GraphInfo) => {
-    if (!(await ask(`Delete the graph “${g.name}”?${g.installed ? " The installed mode stays in the game until you remove it." : ""}`, { ok: "Delete", danger: true }))) return;
+    if (!(await ask(g.installed ? tr("studio:studioPage.deleteGraphInstalled", { name: g.name }) : tr("studio:studioPage.deleteGraph", { name: g.name }), { ok: tr("studio:studioPage.delete"), danger: true }))) return;
     const r = await api.deleteGraph(g.id);
     if (r.error) toast(r.error, true);
     void refreshList();
   };
 
   const uninstall = async (g: api.GraphInfo) => {
-    if (!(await ask(`Remove the mode “${g.name}” from the game? The graph is kept.`, { ok: "Remove", danger: true }))) return;
+    if (!(await ask(tr("studio:studioPage.removeTheMode", { name: g.name }), { ok: tr("studio:studioPage.remove"), danger: true }))) return;
     const r = await api.uninstall(g.id);
     if (r.error) toast(r.error, true);
-    else toast("Removed from the game.");
+    else toast(tr("studio:studioPage.removedFromTheGame"));
     void refreshList();
   };
 
@@ -684,13 +687,13 @@ function Studio({ maps }: ToolProps) {
     const returning = !list || list.length > 0;
     const yours = (
       <>
-        <h3 className="st-start-head">Your modes</h3>
+        <h3 className="st-start-head">{tr("studio:studioPage.yourModes")}</h3>
         {listError ? (
           <p className="st-bad-text">{listError}</p>
         ) : !list ? (
-          <Loading text="Reading your modes…" />
+          <Loading text={tr("studio:studioPage.readingYourModes")} />
         ) : list.length === 0 ? (
-          <p className="st-muted">None yet: start a Blank mode, or open an example and press Make it mine.</p>
+          <p className="st-muted">{tr("studio:studioPage.noneYetStartABlank")}</p>
         ) : (
           <YourModes list={list} onOpen={(g) => void openId(g.id)} onUninstall={(g) => void uninstall(g)} onDelete={(g) => void removeGraph(g)} />
         )}
@@ -703,40 +706,40 @@ function Studio({ maps }: ToolProps) {
             {/* (the page's own header already names the Studio) */}
             <span className="st-start-actions">
               <button type="button" className="btn primary" onClick={() => void newGraph()}>
-                Blank mode
+                {tr("studio:studioPage.blankMode")}
               </button>
               <button type="button" className="btn" onClick={() => void tour()}>
-                Take the tour
+                {tr("studio:studioPage.takeTheTour")}
               </button>
             </span>
           </div>
         ) : (
           <>
-            <Empty title="Game Mode Studio (Beta)" text="Make a game mode out of nodes: when something happens (a round starts, a player dies), check things and do things. The Studio turns it into a plugin and Playtest starts the game in your mode with bots.">
+            <Empty title={tr("studio:studioPage.gameModeStudioBeta")} text={tr("studio:studioPage.makeAGameModeOut")}>
               <button type="button" className="btn primary" onClick={() => void newGraph()}>
-                Blank mode
+                {tr("studio:studioPage.blankMode")}
               </button>
               <button type="button" className="btn" onClick={() => void tour()}>
-                Take the tour
+                {tr("studio:studioPage.takeTheTour")}
               </button>
             </Empty>
             <TourOffer onStart={() => void tour()} />
           </>
         )}
         {returning && yours}
-        <h3 className="st-start-head">Example modes</h3>
-        <p className="st-muted">Small, finished modes with notes on every part: open one to see how it's made and play it; Make it mine keeps a copy to change.</p>
+        <h3 className="st-start-head">{tr("studio:studioPage.exampleModes")}</h3>
+        <p className="st-muted">{tr("studio:studioPage.smallFinishedModesWithNotes")}</p>
         <ul className="st-examples" data-testid="studio-examples">
           {EXAMPLES.map((t) => (
             <li key={t.id}>
               <button type="button" className="st-graph-open" onClick={() => void openExample(t)}>
-                <strong>{t.label}</strong>
+                <strong>{t.name}</strong>
                 <span className="st-muted">{t.blurb}</span>
               </button>
             </li>
           ))}
         </ul>
-        <h3 className="st-start-head">Start from a template</h3>
+        <h3 className="st-start-head">{tr("studio:studioPage.startFromATemplate")}</h3>
         <ul className="st-examples" data-testid="studio-templates">
           {TEMPLATES.map((t) => (
             <li key={t.id}>
@@ -763,37 +766,37 @@ function Studio({ maps }: ToolProps) {
       className="btn"
       onClick={() => st.showMode()}
       aria-pressed={onMode}
-      title="The mode's name, description, game settings, mode settings and requirements, in Details (or click empty canvas, or Escape)"
+      title={tr("studio:studioPage.theModesNameDescriptionGame")}
       data-testid="studio-mode-settings"
     >
-      Mode settings
+      {tr("studio:studioPage.modeSettings")}
     </button>
   );
   const undoBtn = (
-    <button type="button" className="btn" onClick={st.undo} disabled={!history.past.length} title={`Undo (${MODK}Z)`}>
-      Undo
+    <button type="button" className="btn" onClick={st.undo} disabled={!history.past.length} title={tr("studio:studioPage.undoKey", { mod: MODK() })}>
+      {tr("studio:studioPage.undo")}
     </button>
   );
   const redoBtn = (
-    <button type="button" className="btn" onClick={st.redo} disabled={!history.future.length} title={`Redo (${MODK}Shift+Z)`}>
-      Redo
+    <button type="button" className="btn" onClick={st.redo} disabled={!history.future.length} title={tr("studio:studioPage.redoShiftZ", { mod: MODK() })}>
+      {tr("studio:studioPage.redo")}
     </button>
   );
   const viewMenu = <ViewMenu onTidy={layout} />;
   const versionsBtn = (
-    <button type="button" className="btn" aria-pressed={versions} onClick={() => setVersions(!versions)} title="The last 50 saves: compare and restore" data-testid="studio-versions-button">
-      Versions
+    <button type="button" className="btn" aria-pressed={versions} onClick={() => setVersions(!versions)} title={tr("studio:studioPage.theLast50SavesCompare")} data-testid="studio-versions-button">
+      {tr("studio:studioPage.versions")}
     </button>
   );
   const helpMenu = <HelpMenu onNodeHelp={() => setHelpFor("")} onTour={() => void tour()} />;
   const testRunBtn =
     testRun?.phase === "running" ? (
       <span className="st-step" role="status" aria-live="polite" data-testid="studio-testing">
-        <span className="spinner" /> Test run…
+        <span className="spinner" /> {tr("studio:studioPage.testRun")}
       </span>
     ) : (
-      <button type="button" className="btn" data-testid="studio-test" onClick={() => void startTest()} disabled={!!working} title="Play the mode on a hidden server with bots for about two minutes and report what happened (your game isn't touched)">
-        Test run
+      <button type="button" className="btn" data-testid="studio-test" onClick={() => void startTest()} disabled={!!working} title={tr("studio:studioPage.playTheMode")}>
+        {tr("studio:studioPage.testRun2")}
       </button>
     );
   const testStatusBtn = testRun && testRun.phase !== "running" && (
@@ -802,16 +805,16 @@ function Studio({ maps }: ToolProps) {
       className={`st-test-status ${testRun.phase === "done" && !testStale ? (testRun.result?.verdict ?? "") : ""}`}
       data-testid="studio-test-status"
       onClick={() => st.showResults("testrun")}
-      title="Open the test run's results"
+      title={tr("studio:studioPage.openTheTestRunsResults")}
     >
       {testText(testRun, testStale, testNow)}
     </button>
   );
   const onSaveBox = (
-    <label className="st-check-auto" title="Compile on save: compile in the background each time you save">
+    <label className="st-check-auto" title={tr("studio:studioPage.compileOnSaveCompile")}>
       <input
         type="checkbox"
-        aria-label="Compile on save"
+        aria-label={tr("studio:studioPage.compileOnSave")}
         checked={prefs.compileOnSave}
         onChange={(e) => {
           const p = { ...prefs, compileOnSave: e.target.checked };
@@ -819,32 +822,32 @@ function Studio({ maps }: ToolProps) {
           savePrefs(p);
         }}
       />
-      {narrow ? "Compile on save" : "on save"}
+      {narrow ? tr("studio:studioPage.compileOnSave") : tr("studio:studioPage.save")}
     </label>
   );
   const mapPick = (
-    <select className="st-field" value={prefs.map} onChange={(e) => (setPrefs({ ...prefs, map: e.target.value }), savePrefs({ ...prefs, map: e.target.value }))} aria-label="Map">
+    <select className="st-field" value={prefs.map} onChange={(e) => (setPrefs({ ...prefs, map: e.target.value }), savePrefs({ ...prefs, map: e.target.value }))} aria-label={tr("studio:studioPage.map")}>
       {(mapNames.includes(prefs.map) ? mapNames : [prefs.map, ...mapNames]).map((m) => (
         <option key={m}>{m}</option>
       ))}
     </select>
   );
   const botsPick = (
-    <label className="st-bots" title="How many bots join a Playtest">
+    <label className="st-bots" title={tr("studio:studioPage.howManyBotsJoin")}>
       <input
         className="st-field st-field-num"
         type="number"
         min={0}
         max={31}
         value={prefs.bots}
-        aria-label="Bots"
+        aria-label={tr("studio:studioPage.bots")}
         onChange={(e) => {
           const n = Math.max(0, Math.min(31, Math.round(Number(e.target.value) || 0)));
           setPrefs({ ...prefs, bots: n });
           savePrefs({ ...prefs, bots: n });
         }}
       />
-      bots
+      {tr("studio:studioPage.bots2")}
     </label>
   );
   return (
@@ -855,12 +858,12 @@ function Studio({ maps }: ToolProps) {
           type="button"
           className="btn"
           onClick={async () => {
-            if (dirty && !(await ask("This graph has changes that aren't saved. Close it anyway?", { ok: "Close without saving", danger: true }))) return;
+            if (dirty && !(await ask(tr("studio:studioPage.thisGraphHasChangesThat4"), { get ok() { return tr("studio:studioPage.closeWithoutSaving"); }, danger: true }))) return;
             st.close();
             void refreshList();
           }}
         >
-          ‹ Modes
+          {tr("studio:studioPage.modes")}
         </button>
         <strong className="st-name">
           {graph.mode.name}
@@ -880,17 +883,17 @@ function Studio({ maps }: ToolProps) {
         <span className="st-check">
           {full.state === "running" ? (
             <span className="st-step" role="status" aria-live="polite" data-testid="studio-compiling">
-              <span className="spinner" /> Compiling…
+              <span className="spinner" /> {tr("studio:studioPage.compiling")}
             </span>
           ) : (
-            <button type="button" className="btn" data-testid="studio-compile" onClick={() => void compileNow()} disabled={!!working} title={`Run the real compiler on this mode, without installing it or starting the game (${MODK}B or F7)`}>
-              Compile
+            <button type="button" className="btn" data-testid="studio-compile" onClick={() => void compileNow()} disabled={!!working} title={tr("studio:studioPage.runTheRealCompiler", { mod: MODK() })}>
+              {tr("studio:studioPage.compile")}
             </button>
           )}
           {(() => {
             const shown = full.state === "running" ? "running" : fullStale || full.state === "none" ? "none" : full.state;
             const icon = shown === "ok" ? "\u2713" : shown === "warn" ? "!" : shown === "error" || shown === "failed" ? "\u2715" : shown === "running" ? "\u2026" : "\u2013";
-            const text = withStop(fullText(full.state, fullStale) + (full.message ? `: ${full.message}` : "")) + " Click to see Problems.";
+            const text = withStop(fullText(full.state, fullStale) + (full.message ? `: ${full.message}` : "")) + " " + tr("studio:studioPage.clickForProblems");
             return (
               <button type="button" className={`st-check-icon ${shown}`} data-testid="studio-check-icon" data-state={shown} onClick={() => st.showResults("problems")} title={text} aria-label={text}>
                 {icon}
@@ -915,14 +918,14 @@ function Studio({ maps }: ToolProps) {
                 cancelled.current = true;
                 setStep(null);
               }}
-              title="Stop after this step"
+              title={tr("studio:studioPage.stopAfterThisStep")}
             >
-              Cancel
+              {tr("studio:studioPage.cancel")}
             </button>
           </>
         ) : (
-          <button type="button" className="btn primary st-playtest" data-testid="studio-playtest" onClick={() => void playtest()} disabled={!!working || errors > 0} title={errors > 0 ? "Fix the problems first (Results, below)" : "Compile with the debugger, then start the game in this mode with bots"}>
-            Playtest
+          <button type="button" className="btn primary st-playtest" data-testid="studio-playtest" onClick={() => void playtest()} disabled={!!working || errors > 0} title={errors > 0 ? tr("studio:studioPage.fixTheProblemsFirstResults") : tr("studio:studioPage.compileWithTheDebuggerThen")}>
+            {tr("studio:studioPage.playtest")}
           </button>
         )}
         {narrow && (
@@ -934,7 +937,7 @@ function Studio({ maps }: ToolProps) {
             </span>
             {versionsBtn}
             {viewMenu}
-            <HelpMenu onNodeHelp={() => setHelpFor("")} onTour={() => void tour()} label="Help" />
+            <HelpMenu onNodeHelp={() => setHelpFor("")} onTour={() => void tour()} label={tr("studio:studioPage.help")} />
             <span className="st-more-row">
               {testRunBtn}
               {testStatusBtn}
@@ -948,13 +951,13 @@ function Studio({ maps }: ToolProps) {
         )}
         </span>
       </div>
-      {exampleOpen && graph.mode.name.endsWith("(example)") && (
+      {exampleOpen && graph.mode.name === tr("studio:examples.exampleName", { name: exampleOpen }) && (
         <div className="banner st-example-bar" role="status" data-testid="studio-example-bar">
           <span>
-            <strong>{exampleOpen}</strong> is an example: look around, play it, change things to try them. It isn't saved until you make it yours.
+            <strong>{exampleOpen}</strong> {tr("studio:studioPage.isAnExampleLookAround")}
           </span>
           <button type="button" className="btn small primary" onClick={() => void makeMine()}>
-            Make it mine
+            {tr("studio:studioPage.makeItMine")}
           </button>
         </div>
       )}
@@ -962,16 +965,16 @@ function Studio({ maps }: ToolProps) {
         {panels.left ? (
           <div className="st-panel">
             <div className="st-panel-head">
-              <span>My mode</span>
-              <button type="button" className="st-panel-fold" onClick={() => panels.set({ left: false })} title="Fold My mode away (more room for the graph)" aria-label="Fold My mode">
+              <span>{tr("studio:studioPage.myMode")}</span>
+              <button type="button" className="st-panel-fold" onClick={() => panels.set({ left: false })} title={tr("studio:studioPage.foldMyModeAwayMore")} aria-label={tr("studio:studioPage.foldMyMode")}>
                 ‹
               </button>
             </div>
             <MyBlueprint api={canvas} snippets={snippets} reloadSnippets={reloadSnippets} toast={toast} />
           </div>
         ) : (
-          <button type="button" className="st-rail" onClick={() => panels.set({ left: true })} title="Show My mode" data-testid="studio-rail-left">
-            <span>My mode</span>
+          <button type="button" className="st-rail" onClick={() => panels.set({ left: true })} title={tr("studio:studioPage.showMyMode")} data-testid="studio-rail-left">
+            <span>{tr("studio:studioPage.myMode")}</span>
           </button>
         )}
         <div className="st-center">
@@ -981,15 +984,15 @@ function Studio({ maps }: ToolProps) {
         {panels.right ? (
           <div className="st-panel">
             <div className="st-panel-head">
-              <button type="button" className="st-panel-fold" onClick={() => panels.set({ right: false })} title="Fold Details away (more room for the graph)" aria-label="Fold Details">
+              <button type="button" className="st-panel-fold" onClick={() => panels.set({ right: false })} title={tr("studio:studioPage.foldDetailsAwayMoreRoom")} aria-label={tr("studio:studioPage.foldDetails")}>
                 ›
               </button>
             </div>
             <Inspector />
           </div>
         ) : (
-          <button type="button" className="st-rail" onClick={() => panels.set({ right: true })} title="Show Details" data-testid="studio-rail-right">
-            <span>Details</span>
+          <button type="button" className="st-rail" onClick={() => panels.set({ right: true })} title={tr("studio:studioPage.showDetails")} data-testid="studio-rail-right">
+            <span>{tr("studio:studioPage.details")}</span>
           </button>
         )}
       </div>
@@ -1014,15 +1017,15 @@ function Studio({ maps }: ToolProps) {
         dirty={dirty}
         errors={errors}
         working={working}
-        where="in your Game Mode Studio folder"
-        info="Saving keeps the graph. Install compiles it into a plugin and adds it to the game's modes (the Play page and the in-game menu list it); Playtest does that with the debugger and starts the game."
+        where={tr("studio:studioPage.inStudioFolder")}
+        info={tr("studio:studioPage.savingKeepsTheGraphInstall")}
         save={{ onClick: () => save() }}
         undo={saved ? () => st.edit(() => saved) : null}
-        actions={[{ label: "Install", busyLabel: "Compiling and installing…", onClick: () => install(), disabled: errors > 0, title: "Compile and add it to the game's modes" }]}
+        actions={[{ get label() { return tr("studio:studioPage.install"); }, get busyLabel() { return tr("studio:studioPage.compilingAndInstalling"); }, onClick: () => install(), disabled: errors > 0, get title() { return tr("studio:studioPage.compileAndAdd"); } }]}
         more={[
-          { label: "Show code", onClick: () => showCode(), note: "The plugin this graph becomes" },
-          { label: "Open in Plugin Studio", onClick: () => openCode(), note: "Read only; save a copy there to make it your own" },
-          { label: "Remove from the game", danger: true, onClick: () => removeInstalled(), note: "Takes the mode out of the game; the graph stays" },
+          { get label() { return tr("studio:studioPage.showCode"); }, onClick: () => showCode(), get note() { return tr("studio:studioPage.thePluginThisGraphBecomes"); } },
+          { get label() { return tr("studio:studioPage.openInPluginStudio"); }, onClick: () => openCode(), get note() { return tr("studio:studioPage.readOnlySaveACopy"); } },
+          { get label() { return tr("studio:studioPage.removeFromTheGame"); }, danger: true, onClick: () => removeInstalled(), get note() { return tr("studio:studioPage.takesTheModeOut"); } },
         ]}
         reset={false}
       />
@@ -1036,26 +1039,26 @@ function Studio({ maps }: ToolProps) {
         />
       )}
       {code != null && (
-        <Sheet label="Generated code" onClose={() => setCode(null)}>
+        <Sheet label={tr("studio:studioPage.generatedCode")} onClose={() => setCode(null)}>
           <div className="st-code">
-            <h3>The plugin this graph becomes</h3>
-            <p className="st-muted">Made from the graph each time it's compiled: change the graph rather than this.</p>
+            <h3>{tr("studio:studioPage.thePluginThisGraphBecomes")}</h3>
+            <p className="st-muted">{tr("studio:studioPage.madeFromTheGraphEach")}</p>
             <pre>{code}</pre>
             <div className="row">
-              <button type="button" className="btn" onClick={() => void navigator.clipboard.writeText(code).then(() => toast("Copied."), () => toast("Couldn't copy.", true))}>
-                Copy
+              <button type="button" className="btn" onClick={() => void navigator.clipboard.writeText(code).then(() => toast(tr("studio:studioPage.copied")), () => toast(tr("studio:studioPage.couldntCopy"), true))}>
+                {tr("studio:studioPage.copy")}
               </button>
               <button
                 type="button"
                 className="btn"
                 disabled={!!working}
-                title="Opens it read only in the Plugin Studio (Save a copy there to make it your own plugin)"
+                title={tr("studio:studioPage.opensItReadOnly")}
                 onClick={() => void openCode()}
               >
-                Open in Plugin Studio
+                {tr("studio:studioPage.openInPluginStudio")}
               </button>
               <button type="button" className="btn primary" onClick={() => setCode(null)}>
-                Close
+                {tr("studio:studioPage.close")}
               </button>
             </div>
           </div>
@@ -1107,14 +1110,14 @@ function MoreMenu({ children }: { children: ReactNode }) {
   }, [open]);
   return (
     <span className="st-more" ref={box}>
-      <button type="button" className="btn" data-testid="studio-more" aria-haspopup="true" aria-expanded={open} onClick={() => setOpen(!open)} title="The rest of the toolbar">
-        More ▾
+      <button type="button" className="btn" data-testid="studio-more" aria-haspopup="true" aria-expanded={open} onClick={() => setOpen(!open)} title={tr("studio:studioPage.theRestOfTheToolbar")}>
+        {tr("studio:studioPage.more2")}
       </button>
       {open && (
         <div
           className="st-more-list"
           role="group"
-          aria-label="More"
+          aria-label={tr("studio:studioPage.more")}
           onClickCapture={(e) => {
             // a pick that opens something else (a submenu's item, Mode settings, Versions, Test run)
             // closes More; Undo/Redo, the checkbox and the pickers keep it open

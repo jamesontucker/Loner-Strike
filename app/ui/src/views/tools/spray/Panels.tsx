@@ -6,6 +6,8 @@ import { Info, Switch } from "../../../ui";
 import { type Doc, type ImageLayer, type Layer, type ShapeLayer, type TextLayer } from "./doc";
 import { FontPicker } from "./FontPicker";
 import { STICKERS, type Sticker } from "./stickers";
+import { tr, type Vars } from "../../../i18n";
+const tx = (k: string, v?: Vars) => tr(k, v, "spray");
 
 /** A sticker drawn small, for its button. */
 export function StickerIcon({ s, size = 34 }: { s: Sticker; size?: number }) {
@@ -34,19 +36,19 @@ export function StickerIcon({ s, size = 34 }: { s: Sticker; size?: number }) {
 
 export function AddPanel({ onPicture, onWords, onSticker }: { onPicture: () => void; onWords: () => void; onSticker: (id: string) => void }) {
   return (
-    <section className="panel sc-add" aria-label="Add">
-      <h3>Add</h3>
+    <section className="panel sc-add" aria-label={tx("add")}>
+      <h3>{tx("add")}</h3>
       <div className="sc-add-row">
         <button type="button" className="btn" onClick={onPicture}>
-          Picture…
+          {tx("picture")}
         </button>
         <button type="button" className="btn" onClick={onWords}>
-          Words
+          {tx("words")}
         </button>
       </div>
-      <div className="sc-stickers" role="group" aria-label="Stickers">
-        {STICKERS.map((s) => (
-          <button key={s.id} type="button" className="sc-sticker" title={s.label} aria-label={`Add a ${s.label.toLowerCase()} sticker`} onClick={() => onSticker(s.id)}>
+      <div className="sc-stickers" role="group" aria-label={tx("stickers")}>
+        {STICKERS().map((s) => (
+          <button key={s.id} type="button" className="sc-sticker" title={s.label} aria-label={tx(`addSticker.${s.id}`)} onClick={() => onSticker(s.id)}>
             <StickerIcon s={s} size={30} />
           </button>
         ))}
@@ -55,7 +57,7 @@ export function AddPanel({ onPicture, onWords, onSticker }: { onPicture: () => v
   );
 }
 
-const KIND_WORD: Record<Layer["kind"], string> = { image: "Picture", text: "Words", shape: "Sticker" };
+const KIND_WORD = (): Record<Layer["kind"], string> => ({ image: tx("pictureAlt"), text: tx("words"), shape: tx("sticker") });
 
 function Icon({ d }: { d: string }) {
   return (
@@ -82,28 +84,28 @@ export function LayerList({ doc, selected, onSelect, onChange, onMove, onDuplica
   const sel = doc.layers.find((l) => l.id === selected);
   const at = sel ? doc.layers.indexOf(sel) : -1;
   return (
-    <section className="panel sc-layers" aria-label="Layers">
+    <section className="panel sc-layers" aria-label={tx("layers")}>
       <div className="sc-layers-head">
-        <h3>Layers</h3>
-        <Info text="The top of the list is drawn on top. Click a layer to pick it; the eye hides it, the lock stops it being picked on the canvas. Keys: Delete, Mod+D duplicate, [ and ] move down and up, arrows nudge (Shift: 10)." />
+        <h3>{tx("layers")}</h3>
+        <Info text={tx("topListDrawnTop")} />
       </div>
       {top.length === 0 ? (
-        <p className="muted sc-none">Nothing yet. Add a picture, words or a sticker, or start from a template.</p>
+        <p className="muted sc-none">{tx("nothingYetAddPicture")}</p>
       ) : (
-        <ul className="sc-layer-list" role="listbox" aria-label="Layers, top first">
+        <ul className="sc-layer-list" role="listbox" aria-label={tx("layersTopFirst")}>
           {top.map((l) => (
             <li key={l.id} role="option" aria-selected={l.id === selected} className={`sc-layer${l.id === selected ? " on" : ""}${l.hidden ? " hidden" : ""}`} onClick={() => onSelect(l.id)}>
               <span className={`sc-kind ${l.kind}`} aria-hidden="true">
-                {l.kind === "image" ? <img src={l.src} alt="" /> : l.kind === "text" ? "Aa" : <StickerIcon s={STICKERS.find((s) => s.id === (l as ShapeLayer).shape) ?? STICKERS[0]} size={18} />}
+                {l.kind === "image" ? <img src={l.src} alt="" /> : l.kind === "text" ? tx("aa") : <StickerIcon s={STICKERS().find((s) => s.id === (l as ShapeLayer).shape) ?? STICKERS()[0]} size={18} />}
               </span>
               <span className="sc-layer-name" title={l.name}>
                 {l.kind === "text" ? (l as TextLayer).text.split("\n")[0] || l.name : l.name}
-                <small className="muted">{KIND_WORD[l.kind]}</small>
+                <small className="muted">{KIND_WORD()[l.kind]}</small>
               </span>
-              <button type="button" className="sc-icon-btn" aria-pressed={l.hidden} aria-label={l.hidden ? `Show ${l.name}` : `Hide ${l.name}`} title={l.hidden ? "Show" : "Hide"} onClick={(e) => (e.stopPropagation(), onChange(l.id, { hidden: !l.hidden }))}>
+              <button type="button" className="sc-icon-btn" aria-pressed={l.hidden} aria-label={l.hidden ? tx("show", { name: l.name }) : tx("hide", { name: l.name })} title={l.hidden ? tx("showAlt") : tx("hideAlt")} onClick={(e) => (e.stopPropagation(), onChange(l.id, { hidden: !l.hidden }))}>
                 <Icon d={l.hidden ? EYE_OFF : EYE} />
               </button>
-              <button type="button" className="sc-icon-btn" aria-pressed={l.locked} aria-label={l.locked ? `Unlock ${l.name}` : `Lock ${l.name}`} title={l.locked ? "Unlock" : "Lock"} onClick={(e) => (e.stopPropagation(), onChange(l.id, { locked: !l.locked }))}>
+              <button type="button" className="sc-icon-btn" aria-pressed={l.locked} aria-label={l.locked ? tx("unlock", { name: l.name }) : tx("lock", { name: l.name })} title={l.locked ? tx("unlockAlt") : tx("lockAlt")} onClick={(e) => (e.stopPropagation(), onChange(l.id, { locked: !l.locked }))}>
                 <Icon d={l.locked ? LOCK : UNLOCK} />
               </button>
             </li>
@@ -111,17 +113,17 @@ export function LayerList({ doc, selected, onSelect, onChange, onMove, onDuplica
         </ul>
       )}
       <div className="sc-layer-actions">
-        <button type="button" className="btn small" disabled={!sel || at === doc.layers.length - 1} onClick={() => sel && onMove(sel.id, 1)} title="Move up (])">
-          Up
+        <button type="button" className="btn small" disabled={!sel || at === doc.layers.length - 1} onClick={() => sel && onMove(sel.id, 1)} title={tx("move")}>
+          {tx("up")}
         </button>
-        <button type="button" className="btn small" disabled={!sel || at === 0} onClick={() => sel && onMove(sel.id, -1)} title="Move down ([)">
-          Down
+        <button type="button" className="btn small" disabled={!sel || at === 0} onClick={() => sel && onMove(sel.id, -1)} title={tx("moveDown")}>
+          {tx("down")}
         </button>
-        <button type="button" className="btn small" disabled={!sel} onClick={() => sel && onDuplicate(sel.id)} title="Duplicate (Mod+D)">
-          Duplicate
+        <button type="button" className="btn small" disabled={!sel} onClick={() => sel && onDuplicate(sel.id)} title={tx("duplicateModD")}>
+          {tx("duplicate")}
         </button>
-        <button type="button" className="btn small danger" disabled={!sel} onClick={() => sel && onDelete(sel.id)} title="Delete (Delete)">
-          Delete
+        <button type="button" className="btn small danger" disabled={!sel} onClick={() => sel && onDelete(sel.id)} title={tx("deleteDelete")}>
+          {tx("delete")}
         </button>
       </div>
     </section>
@@ -158,7 +160,7 @@ function Slider({ value, min, max, step, onChange, label, unit = "", digits = 0,
         <input
           type="number"
           className="search"
-          aria-label={`${label} (number)`}
+          aria-label={tx("number", { label })}
           value={Number((value * scale).toFixed(digits))}
           step={step * scale}
           onChange={(e) => {
@@ -190,11 +192,10 @@ function IconButton({ d, label, pressed, onClick }: { d: string; label: string; 
 }
 
 /** What Opacity does in the game, for each color mode (checked in CS 1.6 and Condition Zero). */
-export const OPACITY_INFO = {
-  colour:
-    "In a full-color spray every pixel is either solid or clear: the game has no see-through for them. Below 100%, the layer still blends with the layers under it, but where nothing is under it, 50% or more comes out solid and under 50% disappears.",
-  mono: "One-color sprays are really see-through in game: the wall shows through as much as you let it. Lower opacity means a fainter coat of paint.",
-} as const;
+export const OPACITY_INFO = () => ({
+  colour: tx("opacityInfo.fullColor"),
+  mono: tx("opacityInfo.mono"),
+});
 
 export function Inspector({ layer, look = "colour", onChange, onReplacePicture, onCentre, onFit }: {
   layer: Layer | null;
@@ -208,61 +209,61 @@ export function Inspector({ layer, look = "colour", onChange, onReplacePicture, 
 }) {
   if (!layer)
     return (
-      <section className="panel sc-inspector" aria-label="Nothing picked">
-        <h3>Nothing picked</h3>
-        <p className="muted sc-hint">Click a layer on the canvas or in the list to change it: its size, turn, opacity and colors show here.</p>
+      <section className="panel sc-inspector" aria-label={tx("nothingPicked")}>
+        <h3>{tx("nothingPicked")}</h3>
+        <p className="muted sc-hint">{tx("clickLayerCanvasList")}</p>
         <ul className="sc-tips">
-          <li>Add a picture, words or a sticker from the left, or start from a template (Designs & templates).</li>
-          <li>The canvas bar sets the spray's shape and background.</li>
-          <li>Below the canvas: how it looks in the game, and Install.</li>
+          <li>{tx("addPictureWordsSticker")}</li>
+          <li>{tx("canvasBarSetsSprays")}</li>
+          <li>{tx("belowCanvasLooksGame")}</li>
         </ul>
       </section>
     );
 
   const set = (v: Partial<Layer>, key?: string) => onChange(v, key);
   return (
-    <section className="panel sc-inspector" aria-label={`${KIND_WORD[layer.kind]} settings`}>
+    <section className="panel sc-inspector" aria-label={tx("settings", { kindword: KIND_WORD()[layer.kind] })}>
       <div className="sc-insp-head">
-        <h3>{KIND_WORD[layer.kind]}</h3>
-        {layer.locked && <span className="tag">Locked</span>}
+        <h3>{KIND_WORD()[layer.kind]}</h3>
+        {layer.locked && <span className="tag">{tx("locked")}</span>}
       </div>
       {layer.kind === "text" ? (
-        <Field name="Words" wide>
-          <textarea className="search sc-text" rows={2} maxLength={80} value={layer.text} aria-label="Words" onChange={(e) => set({ text: e.target.value, name: e.target.value.split("\n")[0].slice(0, 40) || "Words" } as Partial<TextLayer>, "text")} />
+        <Field name={tx("words")} wide>
+          <textarea className="search sc-text" rows={2} maxLength={80} value={layer.text} aria-label={tx("words")} onChange={(e) => set({ text: e.target.value, name: e.target.value.split("\n")[0].slice(0, 40) || tx("words") } as Partial<TextLayer>, "text")} />
         </Field>
       ) : (
-        <Field name="Name">
-          <input className="search" value={layer.name} maxLength={40} aria-label="Layer name" onChange={(e) => set({ name: e.target.value }, "name")} />
+        <Field name={tx("name")}>
+          <input className="search" value={layer.name} maxLength={40} aria-label={tx("layerName")} onChange={(e) => set({ name: e.target.value }, "name")} />
         </Field>
       )}
 
-      <Section title="Place">
-        <Field name="Size">
-          <Slider label="Size" value={layer.scale} min={0.05} max={4} step={0.01} scale={100} unit="%" onChange={(v) => set({ scale: v }, "scale")} />
+      <Section title={tx("place")}>
+        <Field name={tx("size")}>
+          <Slider label={tx("size")} value={layer.scale} min={0.05} max={4} step={0.01} scale={100} unit="%" onChange={(v) => set({ scale: v }, "scale")} />
         </Field>
-        <Field name="Turn">
-          <Slider label="Turn" value={layer.rot} min={-180} max={180} step={1} unit="°" onChange={(v) => set({ rot: v }, "rot")} />
+        <Field name={tx("turn")}>
+          <Slider label={tx("turn")} value={layer.rot} min={-180} max={180} step={1} unit="°" onChange={(v) => set({ rot: v }, "rot")} />
         </Field>
-        <Field name="Opacity" info={OPACITY_INFO[look]}>
-          <Slider label="Opacity" value={layer.opacity} min={0} max={1} step={0.01} scale={100} unit="%" onChange={(v) => set({ opacity: v }, "opacity")} />
+        <Field name={tx("opacity")} info={OPACITY_INFO()[look]}>
+          <Slider label={tx("opacity")} value={layer.opacity} min={0} max={1} step={0.01} scale={100} unit="%" onChange={(v) => set({ opacity: v }, "opacity")} />
           {layer.opacity < 1 && (
             <small className="muted sc-opacity-note" data-look={look}>
-              {look === "mono" ? "In game: see-through, as shown." : "In game: solid where nothing is under it (50% or more), gone under 50%."}
+              {look === "mono" ? tx("gameSeeThroughShown") : tx("gameSolidNothingUnder")}
             </small>
           )}
         </Field>
-        <Field name="Arrange">
+        <Field name={tx("arrange")}>
           <span className="sc-inline">
-            <IconButton d={FLIP_X} label="Flip left–right" pressed={layer.flipX} onClick={() => set({ flipX: !layer.flipX })} />
-            <IconButton d={FLIP_Y} label="Flip upside down" pressed={layer.flipY} onClick={() => set({ flipY: !layer.flipY })} />
+            <IconButton d={FLIP_X} label={tx("flipLeftRight")} pressed={layer.flipX} onClick={() => set({ flipX: !layer.flipX })} />
+            <IconButton d={FLIP_Y} label={tx("flipUpsideDown")} pressed={layer.flipY} onClick={() => set({ flipY: !layer.flipY })} />
             <span className="sc-sep" aria-hidden="true" />
-            <IconButton d={CENTRE} label="Center on the canvas" onClick={onCentre} />
-            <IconButton d={FILL} label="Fill the canvas" onClick={onFit} />
+            <IconButton d={CENTRE} label={tx("centerCanvas")} onClick={onCentre} />
+            <IconButton d={FILL} label={tx("fillCanvas")} onClick={onFit} />
           </span>
         </Field>
       </Section>
 
-      <Section title={layer.kind === "text" ? "Lettering" : layer.kind === "shape" ? "Sticker" : "Picture"}>
+      <Section title={layer.kind === "text" ? tx("lettering") : layer.kind === "shape" ? tx("sticker") : tx("pictureAlt")}>
         {layer.kind === "text" && <TextFields l={layer} set={set} />}
         {layer.kind === "shape" && <ShapeFields l={layer} set={set} />}
         {layer.kind === "image" && <ImageFields l={layer} set={set} onReplace={onReplacePicture} />}
@@ -274,32 +275,32 @@ export function Inspector({ layer, look = "colour", onChange, onReplacePicture, 
 function TextFields({ l, set }: { l: TextLayer; set: (v: Partial<TextLayer>, key?: string) => void }) {
   return (
     <>
-      <Field name="Font">
+      <Field name={tx("fontAlt")}>
         <span className="sc-inline sc-grow">
           <FontPicker value={l.font} onPick={(font) => set({ font })} />
-          <Colour label="Words color" value={l.colour} onChange={(c) => set({ colour: c }, "colour")} />
+          <Colour label={tx("wordsColor")} value={l.colour} onChange={(c) => set({ colour: c }, "colour")} />
         </span>
       </Field>
-      <Field name="Style">
+      <Field name={tx("style")}>
         <span className="sc-inline">
           <button type="button" className="btn small" aria-pressed={l.bold} onClick={() => set({ bold: !l.bold })} style={{ fontWeight: 800 }}>
-            Bold
+            {tx("bold")}
           </button>
           <button type="button" className="btn small" aria-pressed={l.italic} onClick={() => set({ italic: !l.italic })} style={{ fontStyle: "italic" }}>
-            Italic
+            {tx("italic")}
           </button>
         </span>
       </Field>
-      <Field name="Outline">
+      <Field name={tx("outline")}>
         <span className="sc-inline sc-grow">
-          <Slider label="Outline" value={l.outline} min={0} max={24} step={1} onChange={(v) => set({ outline: v }, "outline")} />
-          <Colour label="Outline color" value={l.outlineColour} onChange={(c) => set({ outlineColour: c }, "ocolour")} />
+          <Slider label={tx("outline")} value={l.outline} min={0} max={24} step={1} onChange={(v) => set({ outline: v }, "outline")} />
+          <Colour label={tx("outlineColor")} value={l.outlineColour} onChange={(c) => set({ outlineColour: c }, "ocolour")} />
         </span>
       </Field>
-      <Field name="Shadow">
+      <Field name={tx("shadow")}>
         <span className="sc-inline">
-          <Switch on={l.shadow} onChange={(v) => set({ shadow: v })} label="Shadow" />
-          {l.shadow && <Colour label="Shadow color" value={l.shadowColour} onChange={(c) => set({ shadowColour: c }, "scolour")} />}
+          <Switch on={l.shadow} onChange={(v) => set({ shadow: v })} label={tx("shadow")} />
+          {l.shadow && <Colour label={tx("shadowColor")} value={l.shadowColour} onChange={(c) => set({ shadowColour: c }, "scolour")} />}
         </span>
       </Field>
     </>
@@ -307,32 +308,32 @@ function TextFields({ l, set }: { l: TextLayer; set: (v: Partial<TextLayer>, key
 }
 
 function ShapeFields({ l, set }: { l: ShapeLayer; set: (v: Partial<ShapeLayer>, key?: string) => void }) {
-  const current = STICKERS.find((s) => s.id === l.shape);
+  const current = STICKERS().find((s) => s.id === l.shape);
   return (
     <>
-      <Field name={<>Shape <span className="muted sc-current">{current?.label}</span></>} wide>
-        <div className="sc-stickers picker" role="group" aria-label="Sticker shape">
-          {STICKERS.map((s) => (
+      <Field name={<>{tx("shape")} <span className="muted sc-current">{current?.label}</span></>} wide>
+        <div className="sc-stickers picker" role="group" aria-label={tx("stickerShape")}>
+          {STICKERS().map((s) => (
             <button key={s.id} type="button" className="sc-sticker" aria-pressed={l.shape === s.id} title={s.label} aria-label={s.label} onClick={() => set({ shape: s.id, name: s.label, h: l.w * (s.aspect ?? 1) })}>
               <StickerIcon s={s} size={22} />
             </button>
           ))}
         </div>
       </Field>
-      <Field name="Color">
-        <Colour label="Sticker color" value={l.colour} onChange={(c) => set({ colour: c }, "colour")} />
+      <Field name={tx("color")}>
+        <Colour label={tx("stickerColor")} value={l.colour} onChange={(c) => set({ colour: c }, "colour")} />
       </Field>
-      <Field name="Outline">
+      <Field name={tx("outline")}>
         <span className="sc-inline sc-grow">
-          <Slider label="Outline" value={l.outline} min={0} max={24} step={1} onChange={(v) => set({ outline: v }, "outline")} />
-          <Colour label="Outline color" value={l.outlineColour} onChange={(c) => set({ outlineColour: c }, "ocolour")} />
+          <Slider label={tx("outline")} value={l.outline} min={0} max={24} step={1} onChange={(v) => set({ outline: v }, "outline")} />
+          <Colour label={tx("outlineColor")} value={l.outlineColour} onChange={(c) => set({ outlineColour: c }, "ocolour")} />
         </span>
       </Field>
-      <Field name="Width" info="Stretch the sticker before its size: make a circle an oval, a banner longer.">
-        <Slider label="Width" value={l.w} min={10} max={1024} step={1} onChange={(v) => set({ w: v }, "w")} />
+      <Field name={tx("width")} info={tx("stretchStickerBeforeSize")}>
+        <Slider label={tx("width")} value={l.w} min={10} max={1024} step={1} onChange={(v) => set({ w: v }, "w")} />
       </Field>
-      <Field name="Height">
-        <Slider label="Height" value={l.h} min={10} max={1024} step={1} onChange={(v) => set({ h: v }, "h")} />
+      <Field name={tx("height")}>
+        <Slider label={tx("height")} value={l.h} min={10} max={1024} step={1} onChange={(v) => set({ h: v }, "h")} />
       </Field>
     </>
   );
@@ -341,18 +342,18 @@ function ShapeFields({ l, set }: { l: ShapeLayer; set: (v: Partial<ShapeLayer>, 
 function ImageFields({ l, set, onReplace }: { l: ImageLayer; set: (v: Partial<ImageLayer>, key?: string) => void; onReplace: () => void }) {
   return (
     <>
-      <Field name="Picture">
+      <Field name={tx("pictureAlt")}>
         <button type="button" className="btn small" onClick={onReplace}>
-          Replace…
+          {tx("replace")}
         </button>
       </Field>
-      <Field name="Clear its background" info="Makes the color in the picture's top-left corner, and colors close to it, transparent. For a logo on a plain background.">
-        <Switch on={l.keyOut} onChange={(v) => set({ keyOut: v })} label="Clear its background" />
+      <Field name={tx("clearBackground")} info={tx("makesColorPicturesTop")}>
+        <Switch on={l.keyOut} onChange={(v) => set({ keyOut: v })} label={tx("clearBackground")} />
       </Field>
-      <Field name="Color it">
+      <Field name={tx("colorAlt")}>
         <span className="sc-inline sc-grow">
-          <Slider label="Color it" value={l.tintAmount} min={0} max={1} step={0.01} scale={100} unit="%" onChange={(v) => set({ tintAmount: v }, "tint")} />
-          <Colour label="Color" value={l.tint} onChange={(c) => set({ tint: c }, "tintc")} />
+          <Slider label={tx("colorAlt")} value={l.tintAmount} min={0} max={1} step={0.01} scale={100} unit="%" onChange={(v) => set({ tintAmount: v }, "tint")} />
+          <Colour label={tx("color")} value={l.tint} onChange={(c) => set({ tint: c }, "tintc")} />
         </span>
       </Field>
     </>

@@ -1,0 +1,70 @@
+{
+  "post": {
+    "couldntReachTheApp": "连接不上应用。"
+  },
+  "useCopy": {
+    "lostTrackOfTheCopy": "获取不到复制进度了。看看服务器上的地图，确认哪些已经复制过去。",
+    "copied": "已复制。",
+    "couldntCopyThoseMaps": "这些地图复制失败。",
+    "stopping": "停止中…"
+  },
+  "copyProgress": {
+    "copyingMaps": "正在复制地图…",
+    "stop": "停止",
+    "mapsAlreadyCopiedStayOn": "已经复制好的地图会留在服务器上。"
+  },
+  "copyToServers": {
+    "copyToAServer": "把 {{map}} 复制到服务器",
+    "theMapGoesWithWhat": "地图会连同它需要的文件一起复制（材质、天空、模型、声音、机器人的导航文件）。服务器上已有的文件保持不变。",
+    "lookingAtYourServers": "正在查看你的服务器…",
+    "youHaveNoServersThat": "你还没有装好的服务器。",
+    "servers": "服务器",
+    "hasIt": "已有",
+    "notInYourGame": "你的游戏里没有",
+    "conditionZero": "Condition Zero",
+    "cs16": "CS 1.6",
+    "isAConditionZeroMap": "{{map}} 是 Condition Zero 地图。通常在 CS 1.6 上也能用，但请确认能加载。",
+    "copy": "复制",
+    "close": "关闭",
+    "copyToServers_other": "复制到 {{count}} 台服务器"
+  },
+  "copyFromGame": {
+    "copyingMapsTo": "正在把地图复制到 {{name}}…",
+    "copyMapsFromYourGame": "从你的游戏复制地图",
+    "mapsInYourGameThat": "你游戏里有、{{name}} 还没有的地图。每张都会连同它需要的文件一起复制；服务器上已有的文件保持不变。",
+    "lookingAtYourMaps": "正在查看你的地图…",
+    "hasEveryMapYourGame": "你游戏里的地图 {{name}} 都有了。",
+    "searchYourMaps": "搜索你的地图",
+    "searchMaps": "搜索地图",
+    "mapType": "地图类型",
+    "selectAll": "全选",
+    "clear": "清空",
+    "noMapsPickedYet": "还没选地图",
+    "yourMaps": "你的地图",
+    "conditionZero": "Condition Zero · ",
+    "noMapsMatch": "没有匹配的地图。",
+    "conditionZeroMapsUsuallyWork": "Condition Zero 地图通常在 CS 1.6 上也能用，但请确认能加载。",
+    "copy": "复制",
+    "copying": "复制中…",
+    "close": "关闭",
+    "pickedSize_other": "{{count}} 张地图，{{size}}",
+    "copyMaps_other": "复制 {{count}} 张地图"
+  },
+  "copyNote": {
+    "playersDownloadEachMapThe": "每张地图第一次玩时玩家都要下载。地图很多时下载会很慢，除非服务器打开了快速下载（轮换和额外 > 快速下载）。"
+  },
+  "cats": {
+    "recentlyPlayed": "最近玩过",
+    "bombDefusal": "爆破",
+    "hostageRescue": "解救人质",
+    "arenaFun": "竞技场和娱乐",
+    "all": "全部",
+    "favorites": "收藏",
+    "objectives": "目标图",
+    "surf": "冲浪",
+    "other": "其他"
+  },
+  "busy": {
+    "copyingMap": "正在复制 {{map}}…"
+  }
+}

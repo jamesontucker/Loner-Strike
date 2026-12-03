@@ -1,0 +1,133 @@
+{
+  "modes": {
+    "show": "Show modes",
+    "playingNow": "Playing now",
+    "note": "Each mode remembers its own settings. Each card says how well bots <nowrap>play it.</nowrap>",
+    "getMore": "Get more modes",
+    "pick": "Pick a mode",
+    "community": "More modes from Community →"
+  },
+  "launch": {
+    "opening": "Opening {{game}}…",
+    "closeAsk": "{{game}} is open (at its menu or on another server). Close it and start the game?",
+    "closeAskMap": "{{game}} is open (at its menu or on another server). Close it and start on {{map}}?",
+    "restartAndStart": "Restart and start",
+    "starting": "Starting {{game}}…",
+    "startingOn": "Starting {{game}} on {{map}}…",
+    "restarting": "Restarting {{game}}…",
+    "restartingOn": "Restarting {{game}} on {{map}}…",
+    "startAgain": "Still not open? Start again",
+    "restartPlayMode": "Restart {{game}} and play {{mode}} on {{map}}",
+    "restartPlay": "Restart {{game}} and play {{map}}",
+    "playMode": "Play {{mode}} on {{map}}",
+    "play": "Play {{map}}",
+    "restartingShort": "Restarting…",
+    "startingShort": "Starting…"
+  },
+  "notSetUp": {
+    "title": "Not set up yet",
+    "text": "Loner-Strike adds the bots, the modes and the Game Mode Menu to {{game}}. Setup usually takes 2 to 8 minutes, depending on what you pick, and everything it changes is backed up.",
+    "setUp": "Set it up",
+    "stillNotOpen": "Still not open? <start>Start it again</start>.",
+    "startWithout": "Or <start>start {{game}} without it</start>.",
+    "starting": "Starting {{game}}…"
+  },
+  "noGame": {
+    "title": "No game yet",
+    "text": "Loner-Strike couldn't find Counter-Strike 1.6 or Condition Zero on this computer.",
+    "lookAgain": "Look again",
+    "looking": "Looking…",
+    "lookingFor": "Looking for the game…",
+    "chooseFolder": "Choose the game folder"
+  },
+  "start": {
+    "title": "Start a game",
+    "openOnComputer": "{{game}} is open on the computer. Start a game from its New Game menu there, or close it and start one here.",
+    "openNotHosting": "{{game}} is open, but not hosting a game. Pick everything here and Loner-Strike restarts it into your game, or start one from its New Game menu.",
+    "intro": "Pick a mode, a map and the bots. Loner-Strike starts the game and connects by itself.",
+    "openMods": "Open Mods",
+    "stuck": "Still not connecting? Repair it in Mods.",
+    "fineTune": "Fine-tune it in <bots>Bots</bots>, <rules>Rules</rules> or <addons>Add-ons</addons>, and change anything later, here or with F3 in the game.",
+    "or": "Or",
+    "openingLower": "opening {{game}}…",
+    "openMenu": "open {{game}} to its main menu"
+  },
+  "field": {
+    "mode": "Mode",
+    "modeFailedInfo": "Starting now uses the game's last mode and settings.",
+    "modesFailed": "Couldn't load modes",
+    "retry": "Retry",
+    "loadingModes": "Loading modes…",
+    "modeInfo": "The mode the game starts in. Each mode remembers its own settings, and you can switch once you're in.",
+    "map": "Map",
+    "mapInfo": "Recently played maps and favorites come first, then maps made for this mode. Open the list and type to search.",
+    "timeLimit": "Time limit",
+    "timeLimitInfo": "How long a map lasts before the next one. None plays until you change it.",
+    "asMode": "As the mode has it",
+    "none": "None",
+    "minutes": "{{n}} min",
+    "friendlyFire": "Friendly fire",
+    "friendlyFireInfo": "On: bullets and grenades hurt your own team.",
+    "off": "Off",
+    "on": "On",
+    "bots": "Bots",
+    "botsInfo": "How many bots play. Each one takes a player slot, so leave room for friends.",
+    "difficulty": "Bot difficulty",
+    "difficultyInfo": "How smart the bots are: how aware they are, their tactics, how they move as a team. Their aim and reactions come from the bot style. Hard suits most bot styles.",
+    "level": {
+      "easy": "Easy",
+      "normal": "Normal",
+      "hard": "Hard",
+      "expert": "Expert"
+    },
+    "style": "Bot style",
+    "styleInfo": "How the bots aim, react and behave: from new players to suspiciously good. Mixed lobby gives every bot its own level, like a real server."
+  },
+  "jump": {
+    "title": "Jump straight in",
+    "note": "Starts right away with the settings above."
+  },
+  "live": {
+    "changingMap": "Changing the map to {{map}}…",
+    "switching": "Switching to {{mode}}…",
+    "switchingOn": "Switching to {{mode}} on {{map}}…",
+    "presets": "Presets",
+    "presetsNote": "One click sets the mode, its settings and the bots.",
+    "presetAsk": "Play \"{{name}}\"? This resets that mode's settings to the preset.",
+    "playIt": "Play it",
+    "loadingPreset": "Loading the \"{{name}}\" preset…",
+    "gameMode": "Game mode",
+    "reloads": "Switching reloads the map.",
+    "changeMapAsk": "Change the map to {{map}}? Everyone playing moves to it.",
+    "changeMap": "Change map"
+  },
+  "maps": {
+    "recent": "Recently played",
+    "all": "All maps",
+    "favorites": "Favorites",
+    "forMode": "Maps for {{mode}}",
+    "forThisMode": "Maps for this mode",
+    "search": "Search maps",
+    "label": "Maps",
+    "noMatchGetMore": "No map matches. Find more in <link>Get more</link>.",
+    "favorite": "favorite",
+    "recentShort": "Recent"
+  },
+  "switch": {
+    "noFavorites": "No favorite maps yet. Star maps on the <link>Maps page</link>.",
+    "noRecent": "No maps played yet.",
+    "noMaps": "No maps yet. Get some from <link>Get more</link>.",
+    "label": "Play {{mode}}",
+    "same": "You're playing this mode. Pick a map to change to.",
+    "pick": "Pick the map to play it on. The mode remembers its own settings.",
+    "keep": "Keep {{map}}",
+    "keepOtherMode": "Keep {{map}} (built for another mode)",
+    "keepMayNotSuit": "Keep {{map}} (may not suit this mode)",
+    "whichMaps": "Which maps",
+    "finding": "Finding maps for this mode…",
+    "noneForMode": "No maps look made for this mode yet, so here's every map.",
+    "noMatch": "No map matches \"{{q}}\" here.",
+    "changeTo": "Change to {{map}}",
+    "changeToAny": "Change to a map"
+  }
+}

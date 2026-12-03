@@ -276,16 +276,16 @@ pub fn move_track(game: &Path, pool: &str, name: &str, off: bool, to_pool: &str,
         return Ok(());
     }
     if exists_ci(&dest_dir, name) {
-        return Err("There's already a track with that name there.".into());
+        return Err(crate::i18n::Msg::new("sounds.alreadyTrackName", "There's already a track with that name there.").en().into());
     }
     std::fs::create_dir_all(&dest_dir).map_err(|e| e.to_string())?;
-    std::fs::rename(&src, dest_dir.join(name)).map_err(|e| format!("Couldn't move it ({e})."))
+    std::fs::rename(&src, dest_dir.join(name)).map_err(|e| crate::i18n::Msg::new("sounds.couldntMoveWhy", "Couldn't move it ({{reason}}).").arg("reason", &e).en())
 }
 
 pub fn remove_track(game: &Path, pool: &str, name: &str, off: bool) -> Result<(), String> {
     let dir = pool_dir(game, pool, off).ok_or("Unknown list.")?;
     let p = find_in(&dir, name).ok_or("That track isn't there any more.")?;
-    std::fs::remove_file(&p).map_err(|e| format!("Couldn't remove it ({e})."))?;
+    std::fs::remove_file(&p).map_err(|e| crate::i18n::Msg::new("sounds.couldntRemoveWhy", "Couldn't remove it ({{reason}}).").arg("reason", &e).en())?;
     if off {
         let _ = std::fs::remove_dir(&dir); // only if empty
     }
@@ -325,7 +325,7 @@ pub fn add_tracks(game: &Path, pool: &str, files: &[PathBuf]) -> Result<(Vec<Str
         let stem = shown.rsplit_once('.').map(|(s, _)| s).unwrap_or(&shown);
         let name = unique_name(game, pool, &safe_track_name(stem, kind), &added);
         std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
-        crate::content::replace_with(f, &dir.join(&name)).map_err(|e| format!("Couldn't copy {shown} ({e})."))?;
+        crate::content::replace_with(f, &dir.join(&name)).map_err(|e| crate::i18n::Msg::new("sounds.couldntCopy", "Couldn't copy {{file}} ({{reason}}).").arg("file", &shown).arg("reason", &e).en())?;
         if meta.len() > GOOD_TRACK {
             notes.push(format!("{name} is {}. Under 1 MB a track keeps joining quick for friends.", mb(meta.len())));
         }
@@ -424,7 +424,7 @@ fn addon_state(f: &AddonFiles, id: &str) -> Value {
 pub fn write_addons_offline(ini: &str, on_now: &str, id: &str, on: bool) -> Result<(String, String), String> {
     let list = addon_list(ini);
     if !list.iter().any(|(i, _)| i.eq_ignore_ascii_case(id)) {
-        return Err("That add-on isn't installed.".into());
+        return Err(crate::i18n::Msg::new("sounds.thatAddOnIsntInstalled", "That add-on isn't installed.").en().into());
     }
     let was: Vec<String> = on_now.lines().map(|l| l.trim().to_lowercase()).filter(|l| !l.is_empty()).collect();
     let mut txt = String::new();
@@ -465,7 +465,7 @@ fn set_addon(g: &Game, id: &str, on: bool) -> Result<&'static str, String> {
             // On another machine, from what the machine has (add-ons switched from the Fun
             // page are only there); the change then goes up with the next sync
             if let Some(e) = &remote {
-                crate::servers::pull_files(e, ADDON_FILES).map_err(|err| format!("Couldn't reach the server's machine to switch it ({err})."))?;
+                crate::servers::pull_files(e, ADDON_FILES).map_err(|err| crate::i18n::Msg::new("sounds.couldntReachTheServersMachine", "Couldn't reach the server's machine to switch it ({{reason}}).").arg("reason", &err).en())?;
             }
             let f = addon_files(g);
             let (txt, plugins) = write_addons_offline(&read_text(&f.ini), &read_text(&f.on), id, on)?;
@@ -647,7 +647,7 @@ fn download(url: &str, out: &Path) -> Result<(), String> {
     let mut r = crate::sys::http().get(url).header("User-Agent", USER_AGENT).timeout(Duration::from_secs(600)).send().map_err(|_| net())?;
     let host = r.url().host_str().unwrap_or("").to_lowercase();
     if !DOWNLOAD_HOSTS.iter().any(|h| host == *h || host.ends_with(&format!(".{h}"))) {
-        return Err(format!("The download was redirected somewhere unexpected ({host})."));
+        return Err(crate::i18n::Msg::new("sounds.theDownloadWasRedirectedSomewhere", "The download was redirected somewhere unexpected ({{host}}).").arg("host", &host).en());
     }
     if !r.status().is_success() {
         return Err(net());
@@ -664,7 +664,7 @@ fn download(url: &str, out: &Path) -> Result<(), String> {
         }
         got += n as u64;
         if got > MAX_PACK_DOWNLOAD {
-            return Err("That download is bigger than expected, so it was stopped.".into());
+            return Err(crate::i18n::Msg::new("sounds.downloadBiggerExpectedStopped", "That download is bigger than expected, so it was stopped.").en().into());
         }
         f.write_all(&buf[..n]).map_err(|e| e.to_string())?;
         job_update(|j| j.got = got);
@@ -675,7 +675,7 @@ fn download(url: &str, out: &Path) -> Result<(), String> {
 fn install_music(g: &Game, p: &Pack) -> Result<String, String> {
     let key = music_key(p.id, &g.dir);
     if g.store.content.for_game(&g.dir).contains_key(&key) {
-        return Err("That pack is already in.".into());
+        return Err(crate::i18n::Msg::new("sounds.packAlready", "That pack is already in.").en().into());
     }
     let work = crate::localdata::join(&g.app, "cache").join("downloads");
     std::fs::create_dir_all(&work).map_err(|e| e.to_string())?;
@@ -692,7 +692,7 @@ fn install_music(g: &Game, p: &Pack) -> Result<String, String> {
         archive::extract(&dl, &x, 256 * 1024 * 1024)?;
         let (plan, _) = plan_music(&g.dir, p.slug, &x);
         if plan.is_empty() {
-            return Err("There were no tracks the game can play in that download.".into());
+            return Err(crate::i18n::Msg::new("sounds.noTracksGamePlay", "There were no tracks the game can play in that download.").en().into());
         }
         job_update(|j| j.message = "Copying tracks".into());
         let _g = crate::gamebanana::RECORDS.lock().unwrap_or_else(|e| e.into_inner());
@@ -720,7 +720,7 @@ fn install_music(g: &Game, p: &Pack) -> Result<String, String> {
 fn remove_music(g: &Game, p: &Pack) -> Result<(), String> {
     let key = music_key(p.id, &g.dir);
     if !g.store.content.for_game(&g.dir).contains_key(&key) {
-        return Err("That pack isn't in.".into());
+        return Err(crate::i18n::Msg::new("sounds.packIsnt", "That pack isn't in.").en().into());
     }
     let _g = crate::gamebanana::RECORDS.lock().unwrap_or_else(|e| e.into_inner());
     let r = g.store.content.uninstall(&key)?;
@@ -793,8 +793,8 @@ fn summary(g: &Game) -> Value {
 }
 
 async fn api_get(State(st): State<Shared>, helper: Option<axum::Extension<crate::control::Helper>>) -> Reply {
-    let Some(g) = st.game() else { return err("No game found.") };
-    let mut v = tokio::task::spawn_blocking(move || summary(&g)).await.unwrap_or_else(|_| json!({"error": "Loner-Strike hit an internal error. Try again, and copy the diagnostics from Settings if it keeps happening."}));
+    let Some(g) = st.game() else { return err(crate::i18n::Msg::new("admins.noGameFound", "No game found.").en()) };
+    let mut v = tokio::task::spawn_blocking(move || summary(&g)).await.unwrap_or_else(|_| json!({"error": crate::i18n::Msg::new("extras.lonerStrikeHitAnInternal", "Loner-Strike hit an internal error. Try again, and copy the diagnostics from Settings if it keeps happening.").en()}));
     // someone helping run it (control/) doesn't get this computer's folders
     if helper.is_some() {
         if let Some(o) = v.as_object_mut() {
@@ -820,9 +820,9 @@ async fn api_track(State(st): State<Shared>, headers: HeaderMap, Json(req): Json
         return forbidden();
     }
     if pool_sub(&req.pool).is_none() || !request_name_ok(&req.name) {
-        return (StatusCode::BAD_REQUEST, Json(json!({"error": "Unknown track."})));
+        return (StatusCode::BAD_REQUEST, Json(json!({"error": crate::i18n::Msg::new("sounds.unknownTrack", "Unknown track.").en()})));
     }
-    let Some(g) = st.game() else { return err("No game found.") };
+    let Some(g) = st.game() else { return err(crate::i18n::Msg::new("admins.noGameFound", "No game found.").en()) };
     let r = tokio::task::spawn_blocking(move || {
         let r = track_action(&g, &req);
         if r.is_ok() {
@@ -831,7 +831,7 @@ async fn api_track(State(st): State<Shared>, headers: HeaderMap, Json(req): Json
         r
     })
     .await
-    .unwrap_or_else(|_| Err("Loner-Strike hit an internal error. Try again, and copy the diagnostics from Settings if it keeps happening.".into()));
+    .unwrap_or_else(|_| Err(crate::i18n::Msg::new("extras.lonerStrikeHitAnInternal", "Loner-Strike hit an internal error. Try again, and copy the diagnostics from Settings if it keeps happening.").en().into()));
     match r {
         Ok(()) => ok(json!({"ok": true})),
         Err(e) => err(e),
@@ -844,10 +844,10 @@ fn track_action(g: &Game, req: &TrackReq) -> Result<(), String> {
         "off" => move_track(&g.dir, &req.pool, &req.name, req.off, &req.pool, true),
         "move" => match req.to.as_deref().filter(|t| pool_sub(t).is_some()) {
             Some(to) => move_track(&g.dir, &req.pool, &req.name, req.off, to, req.off),
-            None => Err("Unknown list.".into()),
+            None => Err(crate::i18n::Msg::new("lists.unknownList", "Unknown list.").en().into()),
         },
         "remove" => remove_track(&g.dir, &req.pool, &req.name, req.off),
-        _ => Err("Unknown action.".into()),
+        _ => Err(crate::i18n::Msg::new("community.unknownAction", "Unknown action.").en().into()),
     }
 }
 
@@ -914,10 +914,10 @@ async fn api_addon(State(st): State<Shared>, headers: HeaderMap, Json(req): Json
         return forbidden();
     }
     if !["quakesounds", "roundmusic"].contains(&req.id.as_str()) {
-        return (StatusCode::BAD_REQUEST, Json(json!({"error": "Unknown add-on."})));
+        return (StatusCode::BAD_REQUEST, Json(json!({"error": crate::i18n::Msg::new("sounds.unknownAdd", "Unknown add-on.").en()})));
     }
-    let Some(g) = st.game() else { return err("No game found.") };
-    match tokio::task::spawn_blocking(move || set_addon(&g, &req.id, req.on)).await.unwrap_or_else(|_| Err("Loner-Strike hit an internal error. Try again, and copy the diagnostics from Settings if it keeps happening.".into())) {
+    let Some(g) = st.game() else { return err(crate::i18n::Msg::new("admins.noGameFound", "No game found.").en()) };
+    match tokio::task::spawn_blocking(move || set_addon(&g, &req.id, req.on)).await.unwrap_or_else(|_| Err(crate::i18n::Msg::new("extras.lonerStrikeHitAnInternal", "Loner-Strike hit an internal error. Try again, and copy the diagnostics from Settings if it keeps happening.").en().into())) {
         Ok(how) => {
             if let Some(g) = st.game() {
                 let _ = tokio::task::spawn_blocking(move || sounds_changed(&g)).await;
@@ -939,7 +939,7 @@ async fn api_announcer(State(st): State<Shared>, headers: HeaderMap, Json(req): 
     if !from_panel(&headers) {
         return forbidden();
     }
-    let Some(g) = st.game() else { return err("No game found.") };
+    let Some(g) = st.game() else { return err(crate::i18n::Msg::new("admins.noGameFound", "No game found.").en()) };
     let res = match crate::setup_api::resources_for(&st) {
         Ok(r) => r,
         Err(e) => return err(e),
@@ -948,17 +948,17 @@ async fn api_announcer(State(st): State<Shared>, headers: HeaderMap, Json(req): 
         let ini = crate::setup::core::announcer_ini(&res, &req.which)?;
         let data = g.dir.join("addons/amxmodx/data/gamemodes");
         std::fs::create_dir_all(&data).map_err(|e| e.to_string())?;
-        crate::sys::write_atomic(&data.join("announcer.txt"), req.which.as_bytes()).map_err(|e| format!("Couldn't save it ({e})."))?;
+        crate::sys::write_atomic(&data.join("announcer.txt"), req.which.as_bytes()).map_err(|e| crate::i18n::Msg::new("browser.couldntSaveWhy", "Couldn't save it ({{reason}}).").arg("reason", &e).en())?;
         let cfg = g.dir.join("addons/amxmodx/configs/miscstats.ini");
         if cfg.is_file() {
-            crate::sys::write_latin1(&cfg, &ini).map_err(|e| format!("Couldn't write miscstats.ini ({e})."))?;
+            crate::sys::write_latin1(&cfg, &ini).map_err(|e| crate::i18n::Msg::new("sounds.couldntWriteMiscstatsIni", "Couldn't write miscstats.ini ({{reason}}).").arg("reason", &e).en())?;
         }
         crate::servers::mark_changed_dir(&g.dir);
         sounds_changed(&g);
         Ok(())
     })
     .await
-    .unwrap_or_else(|_| Err("Loner-Strike hit an internal error. Try again.".into()));
+    .unwrap_or_else(|_| Err(crate::i18n::Msg::new("browser.lonerStrikeHitAnInternal", "Loner-Strike hit an internal error. Try again.").en().into()));
     match r {
         Ok(()) => ok(json!({"ok": true})),
         Err(e) => err(e),
@@ -966,7 +966,7 @@ async fn api_announcer(State(st): State<Shared>, headers: HeaderMap, Json(req): 
 }
 
 async fn api_packs(State(st): State<Shared>) -> Reply {
-    let (Some(g), local) = (st.game(), st.local_game()) else { return err("No game found.") };
+    let (Some(g), local) = (st.game(), st.local_game()) else { return err(crate::i18n::Msg::new("admins.noGameFound", "No game found.").en()) };
     let v = tokio::task::spawn_blocking(move || {
         let mine = g.store.content.for_game(&g.dir);
         let theirs = local.as_ref().map(|l| l.store.content.for_game(&l.dir)).unwrap_or_default();
@@ -1000,7 +1000,7 @@ async fn api_packs(State(st): State<Shared>) -> Reply {
         json!({"packs": packs, "jobs": jobs})
     })
     .await
-    .unwrap_or_else(|_| json!({"error": "Loner-Strike hit an internal error. Try again, and copy the diagnostics from Settings if it keeps happening."}));
+    .unwrap_or_else(|_| json!({"error": crate::i18n::Msg::new("extras.lonerStrikeHitAnInternal", "Loner-Strike hit an internal error. Try again, and copy the diagnostics from Settings if it keeps happening.").en()}));
     ok(v)
 }
 
@@ -1016,29 +1016,29 @@ async fn api_pack(State(st): State<Shared>, headers: HeaderMap, on: Option<axum:
     if !from_panel(&headers) || !crate::server::owner(&on, &phone) || (on.is_none() && req.action != "install") {
         return forbidden();
     }
-    let Some(p) = pack(req.id) else { return (StatusCode::BAD_REQUEST, Json(json!({"error": "Unknown pack."}))) };
+    let Some(p) = pack(req.id) else { return (StatusCode::BAD_REQUEST, Json(json!({"error": crate::i18n::Msg::new("sounds.unknownPack", "Unknown pack.").en()}))) };
     if p.kind == "replace" {
         // these change what you hear, so they always go into your own game (like Get more)
-        let Some(l) = st.local_game() else { return err("No game found.") };
+        let Some(l) = st.local_game() else { return err(crate::i18n::Msg::new("admins.noGameFound", "No game found.").en()) };
         let r = tokio::task::spawn_blocking(move || match req.action.as_str() {
             "install" => l.store.start_section_install("sounds", p.id, p.file).map(|job| json!({"ok": true, "job": job})).map_err(|e| e.message()),
             "remove" => l.store.uninstall_section("sounds", p.id).map(|_| json!({"ok": true})).map_err(|e| e.message()),
-            _ => Err("Unknown action.".into()),
+            _ => Err(crate::i18n::Msg::new("community.unknownAction", "Unknown action.").en().into()),
         })
         .await
-        .unwrap_or_else(|_| Err("Loner-Strike hit an internal error. Try again, and copy the diagnostics from Settings if it keeps happening.".into()));
+        .unwrap_or_else(|_| Err(crate::i18n::Msg::new("extras.lonerStrikeHitAnInternal", "Loner-Strike hit an internal error. Try again, and copy the diagnostics from Settings if it keeps happening.").en().into()));
         return match r {
             Ok(v) => ok(v),
             Err(e) => err(e),
         };
     }
-    let Some(g) = st.game() else { return err("No game found.") };
+    let Some(g) = st.game() else { return err(crate::i18n::Msg::new("admins.noGameFound", "No game found.").en()) };
     match req.action.as_str() {
         "install" => {
             {
                 let mut j = MUSIC_JOB.lock().unwrap();
                 if j.as_ref().map(|j| j.ended.is_none()).unwrap_or(false) {
-                    return err("Another pack is still being added. Try again in a moment.");
+                    return err(crate::i18n::Msg::new("sounds.anotherPackIsStillBeing", "Another pack is still being added. Try again in a moment.").en());
                 }
                 *j = Some(MusicJob {
                     id: format!("roundsound-{}-{}", p.id, crate::sys::now() as i64),
@@ -1047,7 +1047,7 @@ async fn api_pack(State(st): State<Shared>, headers: HeaderMap, on: Option<axum:
             }
             let id = MUSIC_JOB.lock().unwrap().as_ref().map(|j| j.id.clone()).unwrap_or_default();
             std::thread::spawn(move || {
-                let r = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| install_music(&g, p))).unwrap_or_else(|_| Err("Something went wrong adding the pack.".into()));
+                let r = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| install_music(&g, p))).unwrap_or_else(|_| Err(crate::i18n::Msg::new("sounds.somethingWentWrongAdding", "Something went wrong adding the pack.").en().into()));
                 job_update(|j| {
                     j.ended = Some(crate::sys::now());
                     match r {
@@ -1065,11 +1065,11 @@ async fn api_pack(State(st): State<Shared>, headers: HeaderMap, on: Option<axum:
             });
             ok(json!({"ok": true, "job": id}))
         }
-        "remove" => match tokio::task::spawn_blocking(move || remove_music(&g, p).inspect(|_| sounds_changed(&g))).await.unwrap_or_else(|_| Err("Loner-Strike hit an internal error. Try again, and copy the diagnostics from Settings if it keeps happening.".into())) {
+        "remove" => match tokio::task::spawn_blocking(move || remove_music(&g, p).inspect(|_| sounds_changed(&g))).await.unwrap_or_else(|_| Err(crate::i18n::Msg::new("extras.lonerStrikeHitAnInternal", "Loner-Strike hit an internal error. Try again, and copy the diagnostics from Settings if it keeps happening.").en().into())) {
             Ok(()) => ok(json!({"ok": true})),
             Err(e) => err(e),
         },
-        _ => err("Unknown action."),
+        _ => err(crate::i18n::Msg::new("community.unknownAction", "Unknown action.").en()),
     }
 }
 
@@ -1079,7 +1079,7 @@ async fn target_game(st: &Shared, headers: &HeaderMap) -> Result<Option<Arc<Game
     let id = headers.get("x-target").and_then(|v| v.to_str().ok()).map(String::from).filter(|t| !t.is_empty() && t != "local");
     let Some(id) = id else { return Ok(st.game()) };
     if !id.chars().all(|c| c.is_ascii_alphanumeric() || c == '-') || id.len() > 48 {
-        return Err((StatusCode::BAD_REQUEST, Json(json!({"error": "Unknown server."}))));
+        return Err((StatusCode::BAD_REQUEST, Json(json!({"error": crate::i18n::Msg::new("fastdl.unknownServer", "Unknown server.").en()}))));
     }
     Ok(tokio::task::spawn_blocking(move || crate::servers::game_for(&id, || None)).await.ok().flatten())
 }
@@ -1096,14 +1096,14 @@ async fn api_add(State(st): State<Shared>, headers: HeaderMap, Json(req): Json<A
         return forbidden();
     }
     if pool_sub(&req.pool).is_none() {
-        return (StatusCode::BAD_REQUEST, Json(json!({"error": "Unknown list."})));
+        return (StatusCode::BAD_REQUEST, Json(json!({"error": crate::i18n::Msg::new("lists.unknownList", "Unknown list.").en()})));
     }
     let g = match target_game(&st, &headers).await {
         Ok(Some(g)) => g,
-        Ok(None) => return err("No game found."),
+        Ok(None) => return err(crate::i18n::Msg::new("admins.noGameFound", "No game found.").en()),
         Err(r) => return r,
     };
-    let Some(app) = st.app.get().cloned() else { return err("No window.") };
+    let Some(app) = st.app.get().cloned() else { return err(crate::i18n::Msg::new("sounds.noWindow", "No window.").en()) };
     let r = tokio::task::spawn_blocking(move || {
         let Some(picked) = app.dialog().file().set_title("Add round-end music").add_filter("Music (mp3, wav)", &["mp3", "wav", "MP3", "WAV"]).blocking_pick_files() else {
             return Ok(json!({"cancelled": true}));
@@ -1116,7 +1116,7 @@ async fn api_add(State(st): State<Shared>, headers: HeaderMap, Json(req): Json<A
         Ok::<Value, String>(json!({"ok": true, "added": added, "notes": notes}))
     })
     .await
-    .unwrap_or_else(|_| Err("Loner-Strike hit an internal error. Try again, and copy the diagnostics from Settings if it keeps happening.".into()));
+    .unwrap_or_else(|_| Err(crate::i18n::Msg::new("extras.lonerStrikeHitAnInternal", "Loner-Strike hit an internal error. Try again, and copy the diagnostics from Settings if it keeps happening.").en().into()));
     match r {
         Ok(v) => ok(v),
         Err(e) => err(e),

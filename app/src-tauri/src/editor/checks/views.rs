@@ -346,7 +346,7 @@ pub fn pvs_counts(b: &[u8]) -> Result<Vec<(Vec3, usize)>, String> {
     let lump = |i: usize| &b[l[i].offset as usize..(l[i].offset + l[i].length) as usize];
     let (vis, leaves, marks, models) = (lump(4), lump(10), lump(11), lump(bsp::LUMP_MODELS));
     if models.len() < 64 || leaves.len() % 28 != 0 || marks.len() % 2 != 0 {
-        return Err("The compiled map's leaves can't be read.".into());
+        return Err(crate::i18n::Msg::new("editor.checks.views.theCompiledMapsLeavesCant", "The compiled map's leaves can't be read.").en().into());
     }
     let u16_at = |s: &[u8], o: usize| u16::from_le_bytes([s[o], s[o + 1]]) as usize;
     let i16_at = |s: &[u8], o: usize| i16::from_le_bytes([s[o], s[o + 1]]) as f64;

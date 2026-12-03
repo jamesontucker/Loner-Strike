@@ -10,6 +10,8 @@ import { useTools } from "../../../stores/tools";
 import { stateAt, traceRow, type Replay, type Trace } from "../overlays";
 import { notAPick } from "./Cameras";
 import { gsToThree, type Vec3 } from "./coords";
+import { tr, type Vars } from "../../../i18n";
+const tx = (k: string, v?: Vars) => tr(k, v, "viewer");
 
 export const TEAM_COLOUR: Record<number, string> = { 1: "#d9a441", 2: "#8fb4d6" };
 const TRAIL = 15;
@@ -198,7 +200,7 @@ export function ReplayLayer({ replay, trace, top }: { replay: Replay; trace: Tra
     if (e.instanceId === undefined) return;
     e.stopPropagation();
     const who = now[e.instanceId];
-    if (who) useTools.getState().setHover(`${who.p.name} · ${who.s.hp} hp`, who.s.pos);
+    if (who) useTools.getState().setHover(tx("hp", { name: who.p.name, hp: who.s.hp }), who.s.pos);
   };
 
   return (

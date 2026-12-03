@@ -169,10 +169,10 @@ pub fn add_to_mode(server_game: &Path, mode: &str, types: &[String]) -> Result<V
     };
     crate::safety::before("Creature Studio", &format!("Add your creatures to {}'s list on a server", m["name"].as_str().unwrap_or(mode)), &path);
     if let Some(d) = path.parent() {
-        std::fs::create_dir_all(d).map_err(|e| format!("Couldn't save it ({e})."))?;
+        std::fs::create_dir_all(d).map_err(|e| crate::i18n::Msg::new("browser.couldntSaveWhy", "Couldn't save it ({{reason}}).").arg("reason", &e).en())?;
     }
     crate::sys::make_writable(&path);
-    crate::sys::write_latin1_atomic(&path, &new).map_err(|e| format!("Couldn't save it ({e})."))?;
+    crate::sys::write_latin1_atomic(&path, &new).map_err(|e| crate::i18n::Msg::new("browser.couldntSaveWhy", "Couldn't save it ({{reason}}).").arg("reason", &e).en())?;
     Ok(add)
 }
 
@@ -271,7 +271,7 @@ async fn api_send(State(st): State<Shared>, h: HeaderMap, Json(r): Json<SendReq>
             let mut results: Vec<Value> = Vec::new();
             for id in &r.servers {
                 let Some(e) = all.iter().find(|e| e.id == *id) else {
-                    results.push(json!({"id": id, "ok": false, "error": "That server isn't in your list any more."}));
+                    results.push(json!({"id": id, "ok": false, "error": crate::i18n::Msg::new("tools.creaturesend.serverIsntListMore", "That server isn't in your list any more.").en()}));
                     continue;
                 };
                 let game_dir = e.dir.join(&e.game);
@@ -309,7 +309,8 @@ async fn api_send(State(st): State<Shared>, h: HeaderMap, Json(r): Json<SendReq>
             let (done, none) = if only_removing { ("Removed from", "Nothing was removed.") } else { ("Sent to", "Nothing was sent.") };
             let message = match (good, results.len()) {
                 (0, _) => none.to_string(),
-                (n, t) if n == t => format!("{done} {} server{}. They use it from their next map.", n, if n == 1 { "" } else { "s" }),
+                (n, t) if n == t && only_removing => crate::i18n::Msg::plural("tools.creaturesend.removedFromServers", "Removed from {{count}} server. They use it from their next map.", "Removed from {{count}} servers. They use it from their next map.").count(n).en(),
+                (n, t) if n == t => crate::i18n::Msg::plural("tools.creaturesend.sentToServers", "Sent to {{count}} server. They use it from their next map.", "Sent to {{count}} servers. They use it from their next map.").count(n).en(),
                 (n, t) => format!("{done} {n} of {t} servers."),
             };
             Ok(json!({"ok": good > 0, "message": message, "results": results}))

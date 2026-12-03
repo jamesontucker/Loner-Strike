@@ -6,6 +6,7 @@
 
 import { soundOptions } from "../common/SoundOptions";
 import { create } from "zustand";
+import { tr } from "../../../i18n";
 
 export type AssetKind = "model" | "sprite" | "sound";
 export type AssetSource = "game" | "downloaded" | "community" | "mine" | "other";
@@ -32,7 +33,7 @@ export function assetList(kind: AssetKind, fresh = false): Promise<AssetList> {
   if (!p) {
     p = fetch(`${E}/list?kind=${kind}`, { headers: { "X-Panel": "1" } })
       .then((r) => r.json() as Promise<AssetList>)
-      .catch(() => ({ items: [], downloads: [], game: false, error: "The list couldn't be read." }) as AssetList);
+      .catch(() => ({ items: [], downloads: [], game: false, get error() { return tr("editor:contentApi.theListCouldntBeRead"); } }) as AssetList);
     lists.set(kind, p);
     void p.then((r) => r.error && lists.delete(kind));
   }
@@ -61,7 +62,7 @@ export type ImportSummary = {
 const postJson = <T,>(url: string, body: unknown) =>
   fetch(url, { method: "POST", headers: { "Content-Type": "application/json", "X-Panel": "1" }, body: JSON.stringify(body) })
     .then((r) => r.json() as Promise<T>)
-    .catch(() => ({ error: "Couldn't reach the app. Try again." }) as T);
+    .catch(() => ({ get error() { return tr("editor:contentApi.couldntReachTheAppTry"); } }) as T);
 // (sounds go with how to convert them: tools/soundconv.rs)
 export const importFiles = (files: { name: string; data: string; rename?: boolean }[]) => postJson<ImportSummary>(`${E}/import`, { files, sound: soundOptions() });
 export const showInFolder = (a: { folder: string; path: string }) => postJson<{ ok?: boolean; error?: string }>(`${E}/reveal`, { folder: a.folder, path: a.path });
@@ -109,15 +110,15 @@ export function assetCredits(a: { folder: string; path: string }): Promise<Credi
 export function verdictBadge(v: Verdict | null | undefined): { label: string; tone: "ok" | "ask" | "no" | "muted"; tip: string } {
   switch (v) {
     case "ok":
-      return { label: "OK to share", tone: "ok", tip: "Its page lets you use it in a map you share (credit the authors)." };
+      return { get label() { return tr("editor:contentApi.okToShare"); }, tone: "ok", get tip() { return tr("editor:contentApi.itsPageLetsYouUse"); } };
     case "ask":
-      return { label: "Ask the author", tone: "ask", tip: "Its page says to ask before using it in a map you share (often GameBanana's default terms)." };
+      return { get label() { return tr("editor:contentApi.askTheAuthor"); }, tone: "ask", get tip() { return tr("editor:contentApi.itsPageSaysToAsk"); } };
     case "no":
-      return { label: "Not allowed", tone: "no", tip: "Its page says no to using it in a map you share." };
+      return { get label() { return tr("editor:contentApi.notAllowed"); }, tone: "no", get tip() { return tr("editor:contentApi.itsPageSaysNo"); } };
     case "stock":
-      return { label: "Game's own", tone: "muted", tip: "Every player has it: it isn't shipped with your map." };
+      return { get label() { return tr("editor:contentApi.gamesOwn"); }, tone: "muted", get tip() { return tr("editor:contentApi.everyPlayer"); } };
     default:
-      return { label: "Not checked yet", tone: "muted", tip: "Where it came from and what it allows isn't known (yet)." };
+      return { get label() { return tr("editor:contentApi.notCheckedYet"); }, tone: "muted", get tip() { return tr("editor:contentApi.whereItCame"); } };
   }
 }
 

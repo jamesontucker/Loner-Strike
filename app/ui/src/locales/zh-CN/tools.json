@@ -1,0 +1,166 @@
+{
+  "mapGameDoesnt": "一张你游戏里没有的地图",
+  "recordingCsvFilePer": "每场比赛的录像是一个 .csv 文件，由模拟器运行时的 gm_simrec 插件写入。用“打开录像…”按钮打开一个。",
+  "recordingCsvFilePerFolder": "每场比赛的录像是一个 .csv 文件，由模拟器运行时的 gm_simrec 插件写入。用“打开录像…”按钮打开一个，或把它们放进 <folder>{{folder}}</folder>，就会显示在这里。",
+  "backRecordings": "返回录像列表",
+  "beta": "Beta",
+  "camera": "镜头",
+  "clickWatch": "{{file}}：点击观看",
+  "couldntListRecordings": "无法列出录像。",
+  "couldntOpen": "无法打开 {{map}}",
+  "couldntOpenFile": "无法打开那个文件。",
+  "couldntOpenRecording": "无法打开这段录像",
+  "facing": "{{xyz}} · 朝向 {{degrees}}°",
+  "getMap": "获取地图",
+  "groups": {
+    "create": {
+      "label": "创作",
+      "blurb": "做你自己的地图、游戏模式、生物和插件。"
+    },
+    "mapTools": {
+      "label": "地图工具",
+      "blurb": "让任何地图都适合机器人和玩家：补齐缺的东西、教机器人、给地点命名、做雷达图。"
+    },
+    "personalize": {
+      "label": "个性化",
+      "blurb": "按你的习惯来：准星和按键、机器人是谁、你的喷漆。"
+    },
+    "watch": {
+      "label": "观看和检查",
+      "blurb": "在地图里四处看看，观看机器人比赛和 demo，浏览纹理和模型。"
+    },
+    "share": {
+      "label": "分享",
+      "blurb": "找到别人用 Loner-Strike 做的东西，也分享你自己的。"
+    }
+  },
+  "lonerStrikeCantFind": "Loner-Strike 还没在你的游戏里找到任何地图。先从“获取更多”或“地图”页面加一些，再回来查看。",
+  "makeOwnMapsModes": "做你自己的地图和模式，让任何地图都适合机器人，打造属于你的游戏。地图编辑器和各个 Studio 还在 Beta 阶段。",
+  "min": "{{round}} 分钟",
+  "minS": "{{floor}} 分 {{sec}} 秒",
+  "sec": "{{sec}} 秒",
+  "botsCount_other": "{{n}} 个机器人",
+  "playersCount_other": "{{n}} 名玩家",
+  "killsPart_other": " · {{n}} 次击杀",
+  "noMapsMatch": "没有匹配“{{query}}”的地图。",
+  "noMapsYet": "还没有地图",
+  "noRecordingsYet": "还没有录像",
+  "notAvailable": "不可用。",
+  "nothingShow": "没有可显示的内容",
+  "computer": "仅限电脑",
+  "openRecording": "打开录像…",
+  "openMapSimulator": "打开地图模拟器",
+  "opening": "打开中…",
+  "openingRecording": "正在打开录像…",
+  "otherMap": "其他地图",
+  "otherRecording": "其他录像",
+  "pickMapLookInside": "选一张地图查看内部",
+  "readingMap": "正在读取地图…",
+  "readingRecording": "正在读取录像…",
+  "recordingNewestFirstClickOne_other": "{{count}} 段录像，最新的在前。点击一段观看。",
+  "registry": {
+    "editor": {
+      "label": "地图编辑器",
+      "blurb": "像 Hammer 一样用笔刷搭建你自己的地图，全在一个 3D 视图里。"
+    },
+    "studio": {
+      "label": "Game Mode Studio",
+      "blurb": "用节点和连线做一个游戏模式，然后带机器人试玩，看它运行。"
+    },
+    "creatures": {
+      "label": "Creature Studio",
+      "blurb": "做模式里冲你来的生物：僵尸、外星人、炮塔和 Boss，以及它们的波次。"
+    },
+    "plugins": {
+      "label": "Plugin Studio",
+      "blurb": "写 AMX Mod X 插件，带补全提示和文档，一键在游戏里试用。"
+    },
+    "doctor": {
+      "label": "地图诊断",
+      "blurb": "不用进游戏就能找出地图缺的纹理、模型、声音、下载列表或导航文件，并修好它们。"
+    },
+    "health": {
+      "label": "地图模拟器",
+      "blurb": "机器人在地图上打几分钟比赛；报告显示它们在哪里交火、摔落、卡住或从来不去。"
+    },
+    "navfix": {
+      "label": "导航修复器",
+      "blurb": "修正机器人能走的地方：补上它们漏掉的横梁和窄台，连接区域，标记落差。"
+    },
+    "callouts": {
+      "label": "报点",
+      "blurb": "给地图上的地点命名，让机器人报出自己的位置，也能听懂你说的是哪里。"
+    },
+    "radar": {
+      "label": "雷达图制作",
+      "blurb": "制作地图的俯视图：观察者和 HLTV 观众看到的那张俯视图，直接根据地图生成。"
+    },
+    "playercfg": {
+      "label": "准星和配置",
+      "blurb": "设置你的准星、按键、鼠标和网络参数，准星实时预览。"
+    },
+    "people": {
+      "label": "机器人玩家",
+      "blurb": "决定机器人是谁：玩家类型、怎么打、怎么说话，以及常客的名字。"
+    },
+    "spray": {
+      "label": "喷漆制作",
+      "blurb": "用图片、文字和贴纸做你的游戏喷漆，并按游戏里的效果预览。"
+    },
+    "map": {
+      "label": "地图查看器",
+      "blurb": "在地图里走一走：出生点、门、触发器、机器人的导航和它们学到的东西。"
+    },
+    "replay": {
+      "label": "回放",
+      "blurb": "观看录下来的机器人比赛：每个机器人去了哪里、为什么、在哪里摔落。"
+    },
+    "demos": {
+      "label": "Demo",
+      "blurb": "你录的 demo 和你服务器的 HLTV demo：里面有什么，重命名、删除、观看。"
+    },
+    "assets": {
+      "label": "纹理和模型",
+      "blurb": "浏览游戏里的每个纹理和模型，添加你自己的或获取更多。"
+    },
+    "community": {
+      "label": "社区",
+      "blurb": "找到用 Loner-Strike 做的地图、模式等内容，一键试玩；也发布你自己的。"
+    }
+  },
+  "replaysComeMapSimulator": "回放来自地图模拟器：机器人玩一张地图，你来看它们去了哪里。",
+  "searchMaps": "搜索地图",
+  "showMoreLeft": "显示更多（还剩 {{left}} 个）",
+  "somethingWentWrong": "出了点问题。",
+  "somethingWentWrongReading": "读取这张地图时出了点问题。",
+  "text": "{{players}} · {{mins}}{{thoughts}}",
+  "mapIsntGameMore": "那张地图已经不在你的游戏里了。",
+  "mapIsntComputer": "那张地图不在这台电脑上",
+  "n3dViewStopped": "3D 视图已停止",
+  "fileIsntGame": "文件 {{wads}} 不在你的游戏里。",
+  "texturesMissingList_other": "缺少 {{count}} 个纹理：{{list}}{{more}}。它们会显示为洋红色棋盘格。",
+  "testRoomNoNav": "测试房间没有导航文件。",
+  "testRoomNoKnowledge": "测试房间没有地图知识。",
+  "filesArentGame": "这些文件不在你的游戏里：{{list}}。",
+  "mapFileNoSurfaces": "这个地图文件没有可绘制的表面，可能还没做完或已损坏。",
+  "mapsEntitiesCouldntRead": "无法读取这张地图的实体，所以出生点和门不会显示。",
+  "recordingGetMapOpen": "这段录像是在 {{map}} 上录的。先获取这张地图，再重新打开录像。",
+  "tools": "工具",
+  "toolsWorkComputerRunning": "工具在运行 Loner-Strike 的电脑上使用。",
+  "wasdMoveShiftFaster": "WASD 移动 · Shift 加速 · 点击选中 · Esc 释放鼠标",
+  "cameraGameUnitsX": "镜头的位置（游戏单位 x y z）和朝向",
+  "botThoughts": " · 含机器人思路",
+  "computersGraphicsStoppedDrawing": "你电脑的显卡停止绘制地图了。睡眠唤醒或更新驱动后可能会这样。",
+  "systemCantShow3d": "你的系统无法显示 3D",
+  "lonerStrikeCouldntStart": "Loner-Strike 无法在这台电脑上启动 3D 绘制。更新系统或显卡驱动通常能解决。",
+  "dragTurnRightDrag": "拖动旋转 · 右键拖动移动 · 滚轮缩放 · 点击选中",
+  "clickViewLookAround": "点击视图开始四处看",
+  "dragMoveScrollZoom": "拖动移动 · 滚轮缩放 · 点击选中",
+  "unknownMap": "未知地图",
+  "cameraOrbit": "环绕",
+  "cameraFly": "飞行",
+  "cameraTop": "俯视",
+  "atPoint": "位于 {{point}}",
+  "damagedKnowledge": "无法读取这张地图的知识文件，可能已损坏；带机器人玩一次这张地图就会重建。",
+  "damagedRecording": "无法读取这段录像，可能不完整或已损坏。"
+}

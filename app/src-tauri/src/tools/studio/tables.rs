@@ -71,7 +71,7 @@ fn err(msg: String) -> Problem {
 pub fn validate(tables: &[DataTable], enums: &[(String, usize)]) -> Vec<Problem> {
     let mut p = Vec::new();
     if tables.len() > MAX_TABLES {
-        p.push(err(format!("A mode can have at most {MAX_TABLES} data tables.")));
+        p.push(err(crate::i18n::Msg::new("tools.studio.tables.modeMostDataTables", "A mode can have at most {{max}} data tables.").arg("max", &MAX_TABLES).en()));
     }
     let mut cells = 0usize;
     for t in tables {
@@ -119,7 +119,7 @@ pub fn validate(tables: &[DataTable], enums: &[(String, usize)]) -> Vec<Problem>
         p.extend(dialogue_links(t));
     }
     if cells > MAX_CELLS {
-        p.push(err(format!("The data tables have {cells} cells together; the most a mode can hold is {MAX_CELLS}. Split the data, or keep fewer rows.")));
+        p.push(err(crate::i18n::Msg::new("tools.studio.tables.theDataTablesHaveCells", "The data tables have {{cells}} cells together; the most a mode can hold is {{max}}. Split the data, or keep fewer rows.").arg("cells", &cells).arg("max", &MAX_CELLS).en()));
     }
     p
 }

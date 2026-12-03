@@ -53,7 +53,7 @@ fn forbidden() -> Reply {
 }
 
 async fn blocking(f: impl FnOnce() -> Result<Value, String> + Send + 'static) -> Reply {
-    answer(tokio::task::spawn_blocking(f).await.unwrap_or_else(|_| Err("Loner-Strike hit an internal error. Try again.".into())))
+    answer(tokio::task::spawn_blocking(f).await.unwrap_or_else(|_| Err(crate::i18n::Msg::new("browser.lonerStrikeHitAnInternal", "Loner-Strike hit an internal error. Try again.").en().into())))
 }
 
 // ---- the server token -------------------------------------------------------------------
@@ -69,9 +69,9 @@ fn token_path(id: &str) -> PathBuf {
 fn save_token(id: &str, token: &str) -> Result<(), String> {
     let p = token_path(id);
     if let Some(d) = p.parent() {
-        std::fs::create_dir_all(d).map_err(|e| format!("Couldn't save the claim ({e})."))?;
+        std::fs::create_dir_all(d).map_err(|e| crate::i18n::Msg::new("roles.couldntSaveTheClaim", "Couldn't save the claim ({{reason}}).").arg("reason", &e).en())?;
     }
-    std::fs::write(&p, token).map_err(|e| format!("Couldn't save the claim ({e})."))?;
+    std::fs::write(&p, token).map_err(|e| crate::i18n::Msg::new("roles.couldntSaveTheClaim", "Couldn't save the claim ({{reason}}).").arg("reason", &e).en())?;
     #[cfg(unix)]
     {
         use std::os::unix::fs::PermissionsExt;

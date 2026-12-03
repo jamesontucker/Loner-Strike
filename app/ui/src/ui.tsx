@@ -2,6 +2,7 @@ import { Component, createContext, lazy, useCallback, useContext, useEffect, use
 import { createPortal } from "react-dom";
 import { cmd, options, sameValue } from "./api";
 import { DocsLink } from "./views/DocsLink";
+import { tr, useT } from "./i18n";
 
 // ---- dialogs -------------------------------------------------------------------------
 
@@ -178,6 +179,7 @@ export function Sheet({
 /** A load that failed: what went wrong and a way to try again. */
 /** `action`: the way on when trying again can't help (shown first, as the main button). */
 export function LoadError({ text, onRetry, title, action }: { text: string; onRetry?: () => void; title?: string; action?: { label: string; run: () => void } }) {
+  useT(); // (re-renders on a language change)
   return (
     <div className="load-error" role="alert">
       {title && <h3>{title}</h3>}
@@ -185,7 +187,7 @@ export function LoadError({ text, onRetry, title, action }: { text: string; onRe
       {(action || onRetry) && (
         <div className="row">
           {action && <button className="btn primary" onClick={action.run}>{action.label}</button>}
-          {onRetry && <button className="btn" onClick={onRetry}>Try again</button>}
+          {onRetry && <button className="btn" onClick={onRetry}>{tr("common:retry")}</button>}
         </div>
       )}
     </div>
@@ -231,7 +233,7 @@ export class PageBoundary extends Component<{ children: ReactNode }, { failed: b
   }
   render() {
     if (!this.state.failed) return this.props.children;
-    return <LoadError title="This page didn't load" text="Loner-Strike may have been updated since this page was opened, or the connection dropped." onRetry={() => location.reload()} />;
+    return <LoadError title={tr("common:pageFailed.title")} text={tr("common:pageFailed.text")} onRetry={() => location.reload()} />;
   }
 }
 
@@ -254,6 +256,7 @@ export const useConfirm = () => useContext(AskCtx).ask;
 export const useAskText = () => useContext(AskCtx).askText;
 
 export function ConfirmProvider({ children }: { children: ReactNode }) {
+  useT(); // (re-renders on a language change)
   const [q, setQ] = useState<Ask | null>(null);
   const [typed, setTyped] = useState("");
   const [askError, setAskError] = useState<string | null>(null);
@@ -266,7 +269,7 @@ export function ConfirmProvider({ children }: { children: ReactNode }) {
         setChecking(false);
         setQ((old) => {
           old?.done(null);
-          return { text, ok: opts?.ok ?? "OK", danger: !!opts?.danger, input, check: opts?.check, busy: opts?.busy, done: resolve };
+          return { text, ok: opts?.ok ?? tr("common:actions.ok"), danger: !!opts?.danger, input, check: opts?.check, busy: opts?.busy, done: resolve };
         });
       }),
     [],
@@ -308,7 +311,7 @@ export function ConfirmProvider({ children }: { children: ReactNode }) {
                 try {
                   why = await q.check(typed.trim());
                 } catch {
-                  why = "Something went wrong. Try again.";
+                  why = tr("common:errors.somethingWrong");
                 }
                 setChecking(false);
                 if (why) return setAskError(why);
@@ -341,11 +344,11 @@ export function ConfirmProvider({ children }: { children: ReactNode }) {
               </label>
             )}
             <div className="row ask-buttons">
-              <button type="button" className="btn" autoFocus={q.danger && !q.input} onClick={() => close(false)}>Cancel</button>
+              <button type="button" className="btn" autoFocus={q.danger && !q.input} onClick={() => close(false)}>{tr("common:actions.cancel")}</button>
               <button type="submit" className={`btn ${q.danger ? "danger strong" : "primary"}`} autoFocus={!q.danger && !q.input} disabled={checking} aria-busy={checking || undefined}>
                 {checking ? (
                   <>
-                    <span className="spinner" aria-hidden="true" /> {q.busy ?? "Working…"}
+                    <span className="spinner" aria-hidden="true" /> {q.busy ?? tr("common:working")}
                   </>
                 ) : (
                   q.ok
@@ -366,7 +369,6 @@ type Toast = { id: number; text: string; error?: boolean; action?: ToastAction; 
 /** `ms`: how long a toast with a button stays (without: until dismissed) */
 type Push = (text: string, error?: boolean, action?: ToastAction, ms?: number) => void;
 const ToastCtx = createContext<Push>(() => {});
-const UNDO_SAVE = "Undo that save?";
 /** `toast("Saved")`, `toast("Couldn't save", true)`, or with a button:
  *  `toast("Couldn't load the maps.", true, { label: "Try again", run: reload })`. */
 export const useToast = () => useContext(ToastCtx);
@@ -385,7 +387,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
         const undo = !error && !action ? t.find((x) => x.undoAt && Date.now() - x.undoAt < 3000) : undefined;
         if (undo) return t.map((x) => (x === undo ? { ...x, text, undoAt: undefined } : x));
         // the same message twice in a row shows once
-        return [...t.filter((x) => x.text !== text), { id, text, error, action, undoAt: action && text === UNDO_SAVE ? Date.now() : undefined }];
+        return [...t.filter((x) => x.text !== text), { id, text, error, action, undoAt: action && text === tr("common:toast.undoSave") ? Date.now() : undefined }];
       });
       // errors stay long enough to read (and until dismissed when there's something to do)
       if (!action || ms) setTimeout(() => dismiss(id), ms ?? (error ? 9000 : 2600));
@@ -402,7 +404,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const on = (e: Event) => {
       const d = (e as CustomEvent<{ text: string; run: () => Promise<{ error?: string; message?: string }> }>).detail;
-      push(d.text, false, { label: "Undo", run: () => void d.run().then((r) => push(r.error ?? r.message ?? "Undone.", !!r.error)) }, 8000);
+      push(d.text, false, { label: tr("common:toast.undo"), run: () => void d.run().then((r) => push(r.error ?? r.message ?? tr("common:toast.undone"), !!r.error)) }, 8000);
     };
     window.addEventListener("ls-undoable", on);
     return () => window.removeEventListener("ls-undoable", on);
@@ -421,7 +423,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
                 </button>
               )}
               {(t.error || t.action) && (
-                <button className="toast-x" aria-label="Dismiss" onClick={() => dismiss(t.id)}>
+                <button className="toast-x" aria-label={tr("common:toast.dismiss")} onClick={() => dismiss(t.id)}>
                   ×
                 </button>
               )}
@@ -461,7 +463,7 @@ function choices(values: string | string[], labels?: string | string[]): [string
   if (!Array.isArray(values) && !commas) return options(values, Array.isArray(labels) ? labels.join("|") : (labels ?? values));
   const v = Array.isArray(values) ? values.map(String) : values.split(",");
   const l = Array.isArray(labels) ? labels.map(String) : labels ? (labels.includes("|") ? labels.split("|") : labels.split(",")) : [];
-  return v.map((x, i) => [x, l[i]?.trim() || x || "All"]);
+  return v.map((x, i) => [x, l[i]?.trim() || x || tr("common:all")]);
 }
 
 /** A choice of a few words, one pill each. `values`/`labels` take a string ("a b c" with labels
@@ -524,6 +526,7 @@ export function placePopup(anchor: DOMRect, pop: HTMLElement, side: "top" | "bot
  *  everything (menu bars, panels, sheets), and flips/shifts to stay on screen. */
 export function Info({ text }: { text: ReactNode }) {
   // shown while hovered, or pinned open by a click/tap
+  const { t } = useT();
   const [hover, setHover] = useState(false);
   const [pinned, setOpen] = useState(false);
   const open = hover || pinned;
@@ -560,7 +563,7 @@ export function Info({ text }: { text: ReactNode }) {
       <button
         type="button"
         className="info-btn"
-        aria-label="What's this?"
+        aria-label={t("whatsThis")}
         aria-expanded={open}
         onClick={(e) => {
           e.preventDefault();
@@ -621,7 +624,7 @@ export function Banner({ children, action }: { children: ReactNode; action?: Rea
 }
 
 /** The classic Steam loader: a sunken bar that fills up with blocks. */
-export function SteamProgress({ value, title, text, error, foot = "This may take a few minutes." }: { value: number; title: string; text?: string; error?: boolean; foot?: string }) {
+export function SteamProgress({ value, title, text, error, foot = tr("common:mayTakeMinutes") }: { value: number; title: string; text?: string; error?: boolean; foot?: string }) {
   const bar = useRef<HTMLDivElement>(null);
   const [slots, setSlots] = useState(40);
   useEffect(() => {
@@ -651,8 +654,9 @@ export function SteamProgress({ value, title, text, error, foot = "This may take
 
 /** Grey placeholder bars while something loads. */
 export function Skeleton({ rows = 3 }: { rows?: number }) {
+  useT(); // (re-renders on a language change)
   return (
-    <div className="skeleton" aria-busy="true" aria-label="Loading">
+    <div className="skeleton" aria-busy="true" aria-label={tr("common:loading")}>
       {Array.from({ length: rows }, (_, i) => <div key={i} className="skeleton-row" style={{ width: `${92 - ((i * 23) % 40)}%` }} />)}
     </div>
   );

@@ -31,6 +31,7 @@ import { Welcome } from "./Welcome";
 import { CrashBadge, CrashPanel } from "./CrashPanel"; // MCP: crash tracking
 import "./servers.css";
 import { capName, NameLeft } from "../serverName";
+import { tr, Trans, serverText } from "../i18n";
 
 // only servers that use it open this tab
 const Hltv = lazyPage(() => import("./Hltv").then((m) => ({ default: m.Hltv })));
@@ -39,45 +40,43 @@ const Addons = lazyPage(() => import("./Addons").then((m) => ({ default: m.Addon
 const WebStatus = lazyPage(() => import("./WebStatus").then((m) => ({ default: m.WebStatus })));
 const ServerContent = lazyPage(() => import("./tools/community/ServerContent")); // (community)
 
-const GAME = { cstrike: "Counter-Strike 1.6", czero: "Condition Zero" } as const;
-const VISIBILITY = [
-  { id: "lan", name: "This network", note: "Only people on your Wi-Fi or LAN" },
-  { id: "unlisted", name: "Anyone with the address", note: "Not in Steam's server list" },
-  { id: "listed", name: "Listed on Steam", note: "In the game's own server browser, for anyone on Steam" },
-] as const;
-const STATE = { running: "Running", stopped: "Stopped", crashed: "Stopped (crashed)", "setting-up": "Setting up", failed: "Setup didn't finish", checking: "Checking…" };
+const GAME = () => ({ cstrike: tr("servers:game.counterStrike16"), czero: tr("servers:game.conditionZero") } as const);
+const VISIBILITY = () => ([
+  { id: "lan", name: tr("servers:visibility.thisNetwork"), note: tr("servers:visibility.onlyPeopleOnYourWi") },
+  { id: "unlisted", name: tr("servers:visibility.anyoneWithTheAddress"), note: tr("servers:visibility.notInSteamsServerList") },
+  { id: "listed", name: tr("servers:visibility.listedOnSteam"), note: tr("servers:visibility.inTheGamesOwnServer") },
+] as const);
+const STATE = () => ({ running: tr("servers:state.running"), stopped: tr("servers:state.stopped"), crashed: tr("servers:state.stoppedCrashed"), "setting-up": tr("servers:state.settingUp"), failed: tr("servers:state.setupDidntFinish"), checking: tr("servers:state.checking") });
 
 /** "this computer" in the app window; on the phone, which computer that is. */
-const HERE = ON_THIS_COMPUTER ? "this computer" : "the computer running Loner-Strike";
 /** A failed setup on the phone: what's done at the computer. */
-const FAILED_ON_COMPUTER = "Trying again, rebuilding and deleting are done on the computer running Loner-Strike.";
+const FAILED_ON_COMPUTER = () => (tr("servers:failedOnComputer.tryingAgainRebuildingAndDeleting"));
 
 /** How long a server on this computer keeps running (the switch's name is in AppSettings). */
-const RUNS_WHILE = "A server on this computer runs while Loner-Strike is open, or after you quit if you switch on Keep running after I close Loner-Strike on its Overview tab.";
-const PUBLIC_ADDRESS_INFO =
-  "A domain name that points at this server. The app shows it in place of the IP: in invites, the HLTV address and the join links. Point the name at the server's IP with your DNS provider; with Cloudflare, set it to DNS only (gray cloud), since the game's traffic can't go through its proxy.";
-const WHO_CAN_JOIN = "This network: only people on your Wi-Fi. Anyone with the address: friends join with the address you send, strangers can't find it. Listed on Steam: anyone can find it in the Internet tab.";
+const RUNS_WHILE = () => (tr("servers:runsWhile.aServerOnThisComputer"));
+const PUBLIC_ADDRESS_INFO = () => (tr("servers:publicAddressInfo.aDomainNameThatPoints"));
+const WHO_CAN_JOIN = () => (tr("servers:whoCanJoin.thisNetworkOnlyPeopleOn"));
 
 type Reply = { ok?: boolean; error?: string; job?: string; id?: string; path?: string; note?: string | null; admins?: number; loner?: boolean; dir?: string | null; lines?: string[]; reply?: string; need_restart_game?: boolean; restart?: boolean; password?: string; public_address?: string | null; listing?: { ok: boolean; error?: string } | null };
 const post = (path: string, body: unknown = {}) =>
   postJson<Reply>(path, body)
     .then((r) => (r.error === "forbidden" ? { ...r, error: ON_COMPUTER_ONLY } : r))
-    .catch((): Reply => ({ error: "Couldn't reach the app." }));
+    .catch((): Reply => ({ error: tr("servers:post.couldntReachTheApp") }));
 
 function uptime(s: number) {
-  if (s < 60) return "just started";
-  if (s < 3600) return `up ${Math.floor(s / 60)} min`;
-  return `up ${Math.floor(s / 3600)} h ${Math.floor((s % 3600) / 60)} min`;
+  if (s < 60) return tr("servers:uptime.justStarted");
+  if (s < 3600) return tr("servers:upMin", { min: Math.floor(s / 60) });
+  return tr("servers:upHMin", { h: Math.floor(s / 3600), min: Math.floor((s % 3600) / 60) });
 }
 
 /** The one question before deleting (or removing) a server: [question, button]. */
 function deleteQuestion(s: ServerInfo): [string, string] {
-  if (s.imported) return [`Remove "${s.name}" from Loner-Strike? Its folder stays where it is.`, "Remove from Loner-Strike"];
-  if (s.host) return [`Delete "${s.name}"? Stops it and deletes its folder on ${s.host}. The machine itself keeps running (and costing money) at your provider until you delete it there.`, "Delete the server"];
-  return [`Delete "${s.name}"? Its folder, maps, settings and admins are deleted. Your own game isn't touched.`, "Delete the server"];
+  if (s.imported) return [tr("servers:deleteQuestion.removeFromLonerStrikeIts", { name: s.name }), tr("servers:maintenance.removeFromLonerStrike")];
+  if (s.host) return [tr("servers:deleteQuestion.deleteStopsItAndDeletes", { name: s.name, host: s.host }), tr("servers:maintenance.deleteTheServer")];
+  return [tr("servers:deleteQuestion.deleteItsFolderMapsSettings", { name: s.name }), tr("servers:maintenance.deleteTheServer")];
 }
 const wipeQuestion = (s: ServerInfo) =>
-  `Rebuild "${s.name}" from scratch? Everything in its folder on ${s.host} is deleted (its settings, admins, bans, stats and any maps added to it) and it's set up again like when you made it. Takes 5 to 15 minutes.`;
+  tr("servers:wipeQuestion.rebuildFromScratchEverythingIn", { name: s.name, host: s.host });
 
 // ---- start options saved while running: used after a restart -----------------------------
 
@@ -93,7 +92,11 @@ const useRestartNeeded = create<{ at: Record<string, number>; mark: (id: string,
   }),
 }));
 
-const ACTION_LABEL: Record<string, string> = { start: "Starting", stop: "Stopping", restart: "Restarting", join: "Joining", retry: "Setting up", rebuild: "Rebuilding", delete: "Deleting", update: "Updating" };
+const ACTION_LABEL: Record<string, string> = { start: "starting", stop: "stopping", restart: "restarting", join: "joining", retry: "settingUp", rebuild: "rebuilding", delete: "deleting", update: "updating" };
+/** What prints the machine's host key fingerprints (run on the machine). */
+const FINGERPRINT_COMMAND = "for f in /etc/ssh/ssh_host_*_key.pub; do ssh-keygen -lf $f; done";
+/** The busy label for an action on a server: "Starting Friday night frags…". */
+const actionLabel = (action: string, name: string) => tr(`servers:actionLabel.${ACTION_LABEL[action] ?? "working"}`, { name });
 
 /** An unlisted server can't be joined from a game that's already open (it doesn't answer
  *  the game's lookups), so the game is closed and started again with the address. */
@@ -103,10 +106,10 @@ function useJoinRestart() {
   return async (s: ServerInfo) => {
     // closing the game is for the person at the computer
     if (!ON_THIS_COMPUTER) {
-      toast(`${s.name} is unlisted, so the game has to start with its address. Close Counter-Strike on the computer, then press Join.`, true);
+      toast(tr("servers:useJoinRestart.isUnlistedSoTheGame", { name: s.name }), true);
       return null;
     }
-    if (!(await ask(`Counter-Strike is open. Restart it and join ${s.name}? Unlisted servers can only be joined as the game starts.`, { ok: "Restart and join" }))) return null;
+    if (!(await ask(tr("servers:useJoinRestart.counterStrikeIsOpenRestart", { name: s.name }), { ok: tr("servers:useJoinRestart.restartAndJoin") }))) return null;
     return post(joinPath(s), { restart: true });
   };
 }
@@ -117,10 +120,10 @@ const joinPath = (s: ServerInfo) => (s.shared ? `/api/control/shared/${s.id}/joi
 
 /** Running, Stopped... or that the machine it's on didn't answer. */
 function StateTag({ s, inline }: { s: ServerInfo; inline?: boolean }) {
-  if (s.unreachable) return <span className={`live off-line${inline ? " inline" : ""}`}>Can't reach {s.shared ? "it" : s.host}</span>;
+  if (s.unreachable) return <span className={`live off-line${inline ? " inline" : ""}`}>{tr("servers:stateTag.cantReach")} {s.shared ? "it" : s.host}</span>;
   return (
     <span className={`live${inline ? " inline" : ""}${s.state === "running" ? " on" : ""}`}>
-      {STATE[s.state]}
+      {STATE()[s.state]}
       {s.state === "running" ? ` · ${uptime(s.uptime)}` : ""}
     </span>
   );
@@ -129,19 +132,19 @@ function StateTag({ s, inline }: { s: ServerInfo; inline?: boolean }) {
 /** Loner-Strike's updates for a server: going in now, or waiting (what, and when they'll go in). */
 function UpdateNote({ s, busy, onUpdate }: { s: ServerInfo; busy: boolean; onUpdate: () => void }) {
   if (s.updating) return <UpdateProgress restarts={s.restarts_after} phase={s.update_phase} job={s.update_job} />;
-  if (s.update_queued) return <p className="muted small-note" role="status">Updates waiting their turn: another server's are going in now.</p>;
+  if (s.update_queued) return <p className="muted small-note" role="status">{tr("servers:updateNote.updatesWaitingTheirTurnAnother")}</p>;
   const parts = s.outdated ?? [];
   if (!parts.length || s.state === "setting-up" || s.state === "failed") return null;
-  const names = parts.map((p) => (p === "core" ? "plugins" : p === "foundation" ? "bot brain" : "mods"));
-  const what = [...new Set(names)].join(", ");
+  const names = parts.map((p) => (p === "core" ? tr("servers:updateNote.part.core") : p === "foundation" ? tr("servers:updateNote.botBrain") : tr("servers:updateNote.part.mods")));
+  const what = [...new Set(names)].join(tr("common:listSep"));
   return (
     <div className="row between update-note">
       <span className="muted small-note">
-        Updates waiting: {what}.{" "}
-        {s.auto_update === false ? "Automatic updates are off for this server." : s.auto_update_stopped ? "They didn't go in by themselves after 3 tries, so they wait for Update now." : "They go in by themselves once nobody's playing."}
-        {s.uploads_held && " Uploads (other than its settings) wait until its update goes in."}
+        {tr("servers:updateNote.updatesWaiting", { what })}
+        {s.auto_update === false ? tr("servers:updateNote.automaticUpdatesAreOffFor") : s.auto_update_stopped ? tr("servers:updateNote.theyDidntGoInBy") : tr("servers:updateNote.theyGoInByThemselves")}
+        {s.uploads_held && tr("servers:updateNote.uploadsOtherThanItsSettings")}
       </span>
-      <BusyButton className="btn small" busy={busy} label="Update now" busyLabel="Updating…" onClick={onUpdate} />
+      <BusyButton className="btn small" busy={busy} label={tr("servers:updateNote.updateNow")} busyLabel={tr("servers:servers.updating")} onClick={onUpdate} />
     </div>
   );
 }
@@ -152,18 +155,18 @@ function useApplyUpdates(onChanged: () => void) {
   const toast = useToast();
   const { run } = useActions();
   type Applied = Reply & { people?: number | null; queued?: boolean };
-  const apply = (id: string, body: unknown) => postJson<Applied>(`/api/servers/${id}/apply-updates`, body).catch((): Applied => ({ error: "Couldn't reach the app." }));
+  const apply = (id: string, body: unknown) => postJson<Applied>(`/api/servers/${id}/apply-updates`, body).catch((): Applied => ({ error: tr("servers:post.couldntReachTheApp") }));
   return (s: ServerInfo) => run(`${s.id}:apply-updates`, async () => {
     let r = await apply(s.id, {});
     if (r.ok === false) {
-      const who = r.people == null ? "Loner-Strike can't tell who's" : r.people === 1 ? "1 person is" : `${r.people} people are`;
-      if (!(await ask(`${who} playing on ${s.name}. Update it now anyway? It stops and starts again, so they're disconnected for a few minutes. Otherwise it updates by itself once they've left.`, { ok: "Update now", danger: true }))) return;
+      const question = r.people == null ? tr("servers:useApplyUpdates.playingUnknown", { name: s.name }) : tr("servers:useApplyUpdates.playing", { count: r.people, name: s.name });
+      if (!(await ask(question, { ok: tr("servers:useApplyUpdates.updateNow"), danger: true }))) return;
       r = await apply(s.id, { force: true });
     }
-    if (r.error) return toast(r.error, true);
-    toast(r.queued ? `${s.name} updates after the one going now` : `Updating ${s.name}`);
+    if (r.error) return toast(serverText({ ...r }), true);
+    toast(r.queued ? tr("servers:useApplyUpdates.updatesAfterTheOneGoing", { name: s.name }) : tr("servers:useApplyUpdates.updating", { name: s.name }));
     onChanged();
-  }, `Updating ${s.name}…`);
+  }, tr("servers:useApplyUpdates.updatingBusy", { name: s.name }));
 }
 
 /** A server on a machine that didn't answer: why, the fix if one fits, and asking again. */
@@ -175,11 +178,11 @@ function Unreachable({ s, onGuide }: { s: ServerInfo; onGuide?: () => void }) {
       <p className="err-text">{s.unreachable}</p>
       {tip && <p className="small-note"><b>{tip.q}.</b> <span className="muted">{tip.a}</span></p>}
       <div className="row">
-        <BusyButton className="btn small" busy={busy(`${s.id}:recheck`)} label="Try again" busyLabel="Checking…" onClick={() => run(`${s.id}:recheck`, () => reloadServers(), `Checking ${s.host}…`)} />
+        <BusyButton className="btn small" busy={busy(`${s.id}:recheck`)} label={tr("servers:unreachable.tryAgain")} busyLabel={tr("servers:state.checking")} onClick={() => run(`${s.id}:recheck`, () => reloadServers(), tr("servers:unreachable.checkingBusy", { host: s.host }))} />
         {onGuide ? (
-          <button className="btn small" onClick={onGuide}>Troubleshooting</button>
+          <button className="btn small" onClick={onGuide}>{tr("servers:unreachable.troubleshooting")}</button>
         ) : (
-          ON_THIS_COMPUTER && <span className="muted small-note">More fixes: in All servers, open Setting up a Linux server, then Troubleshooting.</span>
+          ON_THIS_COMPUTER && <span className="muted small-note">{tr("servers:unreachable.moreFixesInAllServers")}</span>
         )}
       </div>
     </div>
@@ -236,27 +239,27 @@ export function Servers({ scan, list, loadError, onOpen, onChanged }: { scan: Sc
       const [q, ok] = deleteQuestion(s);
       if (!(await ask(q, { ok, danger: true }))) return;
     }
-    if (action === "rebuild" && !(await ask(wipeQuestion(s), { ok: "Wipe and rebuild", danger: true }))) return;
+    if (action === "rebuild" && !(await ask(wipeQuestion(s), { ok: tr("servers:servers.wipeAndRebuild"), danger: true }))) return;
     // the list doesn't know who's on, so stopping always asks
-    if (action === "stop" && !(await ask(`Stop ${s.name}? Anyone playing is disconnected.`, { ok: "Stop the server", danger: true }))) return;
+    if (action === "stop" && !(await ask(tr("servers:sharedCard.stopAsk", { name: s.name }), { ok: tr("servers:servers.stopTheServer"), danger: true }))) return;
     return once(`${s.id}:${action}`, async () => {
     let r: Reply | null = await post(action === "join" ? joinPath(s) : `/api/servers/${s.id}/${action}`);
     if (r.need_restart_game) r = await joinRestart(s);
     if (!r) return;
-    if (r.error) return toast(r.error, true);
-    if (action === "retry") toast("Trying again. It carries on from where it got to.");
-    if (action === "rebuild") toast(`Rebuilding on ${s.host}. It takes 5 to 15 minutes.`);
-    if (action === "join") toast(`Joining ${s.name}…`);
-    if (action === "delete") toast(r.note || `${s.name} ${s.imported ? "removed" : "deleted"}`, !!r.note);
+    if (r.error) return toast(serverText({ ...r }), true);
+    if (action === "retry") toast(tr("servers:servers.tryingAgainItCarriesOn"));
+    if (action === "rebuild") toast(tr("servers:servers.rebuildingOnItTakes5", { host: s.host }));
+    if (action === "join") toast(tr("servers:servers.joining", { name: s.name }));
+    if (action === "delete") toast(r.note ? serverText(r, "note") : tr(s.imported ? "servers:servers.serverRemoved" : "servers:servers.serverDeleted", { name: s.name }), !!r.note);
     onChanged();
-  }, `${ACTION_LABEL[action] ?? "Working on"} ${s.name}…`);
+  }, actionLabel(action, s.name));
   };
   // Loner-Strike's updates for a server: now, or (people playing) after asking
   const updateNow = useApplyUpdates(onChanged);
   const waiting = (list?.servers ?? []).filter((s) => !s.shared && s.outdated?.length && !s.updating && !s.update_queued);
   const updateAll = () => once("servers:apply-updates", async () => {
     for (const s of waiting) await updateNow(s);
-  }, "Updating servers…");
+  }, tr("servers:servers.updatingServers"));
   const installed = (scan?.installs ?? []).flatMap((i) => i.games.filter((g) => g.installed).map((g) => g.id));
   // your own servers, and ones friends shared with you (control/)
   const own = (list?.servers ?? []).filter((s) => !s.shared);
@@ -264,25 +267,24 @@ export function Servers({ scan, list, loadError, onOpen, onChanged }: { scan: Sc
 
   return (
     <div className="stack">
-      <SectionHead docs="servers" title="Servers" note={`Optional: dedicated servers that run without your game open, for friends or anyone. Each has its own modes, maps, admins and password, separate from your game. ${RUNS_WHILE}`}>
-        {ON_THIS_COMPUTER && <button className="btn" onClick={() => setAddingShared("")} title="Paste a Moderator or Admin invite someone sent you">Join as moderator</button>}
-        {ON_THIS_COMPUTER && <button className="btn primary" onClick={() => setCreating(true)}>New server</button>}
+      <SectionHead docs="servers" title={tr("servers:servers.servers")} note={tr("servers:servers.optionalDedicatedServersThatRun", { RUNS_WHILE: RUNS_WHILE() })}>
+        {ON_THIS_COMPUTER && <button className="btn" onClick={() => setAddingShared("")} title={tr("servers:servers.pasteAModeratorOrAdmin")}>{tr("servers:servers.joinAsModerator")}</button>}
+        {ON_THIS_COMPUTER && <button className="btn primary" onClick={() => setCreating(true)}>{tr("servers:servers.newServer")}</button>}
       </SectionHead>
 
-      {!list && (loadError ? <LoadError text="Couldn't load your servers." onRetry={() => void reloadServers()} /> : <Skeleton rows={4} />)}
+      {!list && (loadError ? <LoadError text={tr("servers:servers.couldntLoadYourServers")} onRetry={() => void reloadServers()} /> : <Skeleton rows={4} />)}
 
       {list && own.length === 0 && (
         <div className="panel">
-          <h3>{shared.length ? "No servers of your own yet" : "No servers yet"}</h3>
+          <h3>{shared.length ? tr("servers:servers.noServersOfYourOwn") : tr("servers:servers.noServersYet")}</h3>
           <p className="muted measure">
-            Your own game already hosts matches for you and friends (see Play with friends). A dedicated server is for when you want one that keeps
-            running while you're not playing. Loner-Strike downloads Valve's free server (about 1 GB), sets it up and runs it for you.
-            {!ON_THIS_COMPUTER && " Make one from the computer running Loner-Strike."}
+            {tr("servers:servers.yourOwnGameAlreadyHosts")}
+            {!ON_THIS_COMPUTER && tr("servers:servers.makeOneFromTheComputer")}
           </p>
           {ON_THIS_COMPUTER && (
             <div className="row">
-              <button className="btn primary" onClick={() => setCreating(true)}>New server</button>
-              <button className="btn" onClick={() => setAddingShared("")}>Add a shared server</button>
+              <button className="btn primary" onClick={() => setCreating(true)}>{tr("servers:servers.newServer")}</button>
+              <button className="btn" onClick={() => setAddingShared("")}>{tr("servers:servers.addASharedServer")}</button>
             </div>
           )}
         </div>
@@ -290,8 +292,8 @@ export function Servers({ scan, list, loadError, onOpen, onChanged }: { scan: Sc
 
       {waiting.length > 1 && (
         <div className="panel row between">
-          <p className="muted">{waiting.length} servers have Loner-Strike updates waiting. Each gets them by itself once nobody's playing on it.</p>
-          <BusyButton className="btn primary" busy={busy("servers:apply-updates")} label="Update all now" busyLabel="Updating…" onClick={updateAll} />
+          <p className="muted">{tr("servers:servers.serversHaveLonerStrikeUpdates", { count: waiting.length })}</p>
+          <BusyButton className="btn primary" busy={busy("servers:apply-updates")} label={tr("servers:servers.updateAllNow")} busyLabel={tr("servers:servers.updating")} onClick={updateAll} />
         </div>
       )}
 
@@ -302,8 +304,8 @@ export function Servers({ scan, list, loadError, onOpen, onChanged }: { scan: Sc
               <div>
                 <h3>{s.name}</h3>
                 <p className="muted">
-                  {GAME[s.game]} · {s.host ? `on ${serverHost(s)}` : s.public_address ? `at ${serverAddress(s)}` : `port ${s.port}`} · {VISIBILITY.find((v) => v.id === s.visibility)?.name}
-                  {s.imported ? " · added from your own folder" : ""}
+                  {GAME()[s.game]} · {s.host ? tr("servers:servers.on", { serverHost: serverHost(s) }) : s.public_address ? tr("servers:servers.at", { serverAddress: serverAddress(s) }) : tr("servers:servers.port", { port: s.port })} · {VISIBILITY().find((v) => v.id === s.visibility)?.name}
+                  {s.imported ? tr("servers:servers.addedFromYourOwnFolder") : ""}
                 </p>
               </div>
               <StateTag s={s} />
@@ -311,36 +313,36 @@ export function Servers({ scan, list, loadError, onOpen, onChanged }: { scan: Sc
             </div>
             {s.error && <p className="err-text">{s.error}</p>}
             <UpdateNote s={s} busy={busy(`${s.id}:apply-updates`)} onUpdate={() => updateNow(s)} />
-            {s.restart_needs_app && <p className="muted small-note">The daily restart only happens while Loner-Strike is open on {HERE}.</p>}
+            {s.restart_needs_app && <p className="muted small-note">{tr(ON_THIS_COMPUTER ? "servers:servers.theDailyRestartOnlyHappens" : "servers:servers.theDailyRestartOnlyHappensRemote")}</p>}
             {s.unreachable && s.state !== "setting-up" && <Unreachable s={s} onGuide={ON_THIS_COMPUTER ? openGuide : undefined} />}
             {s.state === "setting-up" ? (
-              <JobProgress server={s.id} long={!!s.host} onEnd={(ok) => { toast(ok ? `${s.name} is ready` : `Setting up ${s.name} stopped. It says why below.`, !ok); onChanged(); }} />
+              <JobProgress server={s.id} long={!!s.host} onEnd={(ok) => { toast(ok ? tr("servers:servers.isReady", { name: s.name }) : tr("servers:servers.settingUpStoppedItSays", { name: s.name }), !ok); onChanged(); }} />
             ) : s.state === "failed" ? (
               ON_THIS_COMPUTER ? (
                 <div className="row">
-                  <BusyButton className="btn primary" busy={busy(`${s.id}:retry`)} label="Try again" busyLabel="Trying again…" onClick={() => act(s, "retry")} />
-                  <button className="btn" onClick={() => onOpen(s.id)}>Open</button>
-                  {s.host && <BusyButton busy={busy(`${s.id}:rebuild`)} label="Wipe and rebuild" busyLabel="Wiping…" onClick={() => act(s, "rebuild")} />}
-                  <BusyButton className="btn danger" busy={busy(`${s.id}:delete`)} label={s.imported ? "Remove" : "Delete"} busyLabel={s.imported ? "Removing…" : "Deleting…"} onClick={() => act(s, "delete")} />
+                  <BusyButton className="btn primary" busy={busy(`${s.id}:retry`)} label={tr("servers:servers.tryAgain")} busyLabel={tr("servers:servers.tryingAgain")} onClick={() => act(s, "retry")} />
+                  <button className="btn" onClick={() => onOpen(s.id)}>{tr("servers:servers.open")}</button>
+                  {s.host && <BusyButton busy={busy(`${s.id}:rebuild`)} label={tr("servers:servers.wipeAndRebuild")} busyLabel={tr("servers:servers.wiping")} onClick={() => act(s, "rebuild")} />}
+                  <BusyButton className="btn danger" busy={busy(`${s.id}:delete`)} label={s.imported ? tr("servers:servers.remove") : tr("servers:servers.delete")} busyLabel={s.imported ? tr("servers:servers.removing") : tr("servers:servers.deleting")} onClick={() => act(s, "delete")} />
                 </div>
               ) : (
                 <div className="row">
-                  <button className="btn" onClick={() => onOpen(s.id)}>Open</button>
-                  <span className="muted small-note">{FAILED_ON_COMPUTER}</span>
+                  <button className="btn" onClick={() => onOpen(s.id)}>{tr("servers:servers.open")}</button>
+                  <span className="muted small-note">{FAILED_ON_COMPUTER()}</span>
                 </div>
               )
             ) : (
               <div className="row">
-                <button className="btn primary" onClick={() => onOpen(s.id)}>Open</button>
+                <button className="btn primary" onClick={() => onOpen(s.id)}>{tr("servers:servers.open")}</button>
                 {s.state === "running" ? (
                   <>
-                    <BusyButton busy={busy(`${s.id}:join`)} label={ON_THIS_COMPUTER ? "Join" : "Join on the computer"} busyLabel="Joining…" onClick={() => act(s, "join")} />
-                    <BusyButton className="btn danger" busy={busy(`${s.id}:stop`)} disabled={!!s.updating} label="Stop" busyLabel="Stopping…" onClick={() => act(s, "stop")} />
+                    <BusyButton busy={busy(`${s.id}:join`)} label={ON_THIS_COMPUTER ? tr("servers:servers.join") : tr("servers:servers.joinOnTheComputer")} busyLabel={tr("servers:servers.joiningBusy")} onClick={() => act(s, "join")} />
+                    <BusyButton className="btn danger" busy={busy(`${s.id}:stop`)} disabled={!!s.updating} label={tr("servers:servers.stop")} busyLabel={tr("servers:servers.stopping")} onClick={() => act(s, "stop")} />
                   </>
                 ) : (
-                  <BusyButton busy={busy(`${s.id}:start`)} disabled={!!s.unreachable || !!s.updating} label="Start" busyLabel="Starting…" onClick={() => act(s, "start")} />
+                  <BusyButton busy={busy(`${s.id}:start`)} disabled={!!s.unreachable || !!s.updating} label={tr("servers:servers.start")} busyLabel={tr("servers:servers.starting")} onClick={() => act(s, "start")} />
                 )}
-                {ON_THIS_COMPUTER && <BusyButton className="btn danger push" busy={busy(`${s.id}:delete`)} disabled={!!s.updating} label={s.imported ? "Remove" : "Delete"} busyLabel={s.imported ? "Removing…" : "Deleting…"} onClick={() => act(s, "delete")} />}
+                {ON_THIS_COMPUTER && <BusyButton className="btn danger push" busy={busy(`${s.id}:delete`)} disabled={!!s.updating} label={s.imported ? tr("servers:servers.remove") : tr("servers:servers.delete")} busyLabel={s.imported ? tr("servers:servers.removing") : tr("servers:servers.deleting")} onClick={() => act(s, "delete")} />}
               </div>
             )}
           </div>
@@ -349,20 +351,20 @@ export function Servers({ scan, list, loadError, onOpen, onChanged }: { scan: Sc
 
       {shared.length > 0 && (
         <section className="stack-tight" aria-labelledby="shared-with-you">
-          <h2 id="shared-with-you">Shared with you</h2>
+          <h2 id="shared-with-you">{tr("servers:servers.sharedWithYou")}</h2>
           <div className="server-list">
             {shared.map((s) => <SharedCard key={s.id} s={s} onOpen={onOpen} onChanged={onChanged} />)}
           </div>
-          <p className="muted small-note measure">These run on their owners' computers or machines. You do what your role there allows; the owner sees what you change.</p>
+          <p className="muted small-note measure">{tr("servers:servers.theseRunOnTheirOwners")}</p>
         </section>
       )}
 
       {/* the less common ones, under the list rather than crowding the heading */}
       {ON_THIS_COMPUTER && (
         <div className="row server-more">
-          <button className="btn" onClick={() => setImporting(true)}>Add one you already run</button>
-          {list && list.servers.length > 0 && <button className="btn" onClick={() => setExporting(true)}>Back up servers</button>}
-          <button className="btn" onClick={() => setRestoring(true)}>Restore a backup</button>
+          <button className="btn" onClick={() => setImporting(true)}>{tr("servers:servers.addOneYouAlreadyRun")}</button>
+          {list && list.servers.length > 0 && <button className="btn" onClick={() => setExporting(true)}>{tr("servers:servers.backUpServers")}</button>}
+          <button className="btn" onClick={() => setRestoring(true)}>{tr("servers:servers.restoreABackup")}</button>
         </div>
       )}
 
@@ -370,7 +372,7 @@ export function Servers({ scan, list, loadError, onOpen, onChanged }: { scan: Sc
       <GoodPractice />
       {ON_THIS_COMPUTER && (
         <details className="where-to-host" ref={guide}>
-          <summary><h2>Setting up a Linux server</h2><span className="muted">Step by step, from renting a machine to the first game</span><DocsLink to="vps" what="setting up a Linux server" /></summary>
+          <summary><h2>{tr("servers:servers.settingUpALinuxServer")}</h2><span className="muted">{tr("servers:servers.stepByStepFromRenting")}</span><DocsLink to="vps" what={tr("servers:servers.settingUpALinuxServer2")} /></summary>
           <HostingGuide />
         </details>
       )}
@@ -398,34 +400,34 @@ type Tab =
   | "players" | "moderation" | "stats" | "admins" | "welcome" | "share"
   | "mods" | "maps" | "skins" | "sounds" | "more" | "creations";
 /** remote: only for servers on a Linux machine. Server comes first: a server's page opens on its Overview. */
-const TABS: { id: Tab; label: string; group: string; live?: boolean; remote?: boolean }[] = [
-  { id: "overview", label: "Overview", group: "Server" },
-  { id: "join", label: "Who can join", group: "Server" },
-  { id: "health", label: "Health", group: "Server" },
-  { id: "extras", label: "Rotation & extras", group: "Server" },
-  { id: "hltv", label: "Spectators & demos", group: "Server" },
-  { id: "webstatus", label: "Website, downloads & Discord", group: "Server", remote: true },
-  { id: "modes", label: "Modes", group: "Game", live: true },
-  { id: "bots", label: "Bots", group: "Game", live: true },
-  { id: "match", label: "Rules", group: "Game", live: true },
-  { id: "fun", label: "Fun", group: "Game", live: true },
-  { id: "addons", label: "Add-ons", group: "Game", live: true },
-  { id: "voice", label: "Bot voice commands", group: "Game" },
-  { id: "players", label: "Players", group: "People", live: true },
-  { id: "moderation", label: "Moderation", group: "People" },
-  { id: "stats", label: "Stats", group: "People" },
-  { id: "admins", label: "Admins", group: "People" },
-  { id: "welcome", label: "Welcome page", group: "People" },
-  { id: "share", label: "Shared control", group: "People" },
+const TABS = (): { id: Tab; label: string; group: string; live?: boolean; remote?: boolean }[] => ([
+  { id: "overview", label: tr("servers:tabs.overview"), group: tr("servers:tabs.server") },
+  { id: "join", label: tr("servers:tabs.whoCanJoin"), group: tr("servers:tabs.server") },
+  { id: "health", label: tr("servers:tabs.health"), group: tr("servers:tabs.server") },
+  { id: "extras", label: tr("servers:tabs.rotationExtras"), group: tr("servers:tabs.server") },
+  { id: "hltv", label: tr("servers:tabs.spectatorsDemos"), group: tr("servers:tabs.server") },
+  { id: "webstatus", label: tr("servers:tabs.websiteDownloadsDiscord"), group: tr("servers:tabs.server"), remote: true },
+  { id: "modes", label: tr("servers:tabs.modes"), group: tr("servers:tabs.game"), live: true },
+  { id: "bots", label: tr("servers:tabs.bots"), group: tr("servers:tabs.game"), live: true },
+  { id: "match", label: tr("servers:tabs.rules"), group: tr("servers:tabs.game"), live: true },
+  { id: "fun", label: tr("servers:tabs.fun"), group: tr("servers:tabs.game"), live: true },
+  { id: "addons", label: tr("servers:tabs.addOns"), group: tr("servers:tabs.game"), live: true },
+  { id: "voice", label: tr("servers:tabs.botVoiceCommands"), group: tr("servers:tabs.game") },
+  { id: "players", label: tr("servers:tabs.players"), group: tr("servers:tabs.people"), live: true },
+  { id: "moderation", label: tr("servers:tabs.moderation"), group: tr("servers:tabs.people") },
+  { id: "stats", label: tr("servers:tabs.stats"), group: tr("servers:tabs.people") },
+  { id: "admins", label: tr("servers:tabs.admins"), group: tr("servers:tabs.people") },
+  { id: "welcome", label: tr("servers:tabs.welcomePage"), group: tr("servers:tabs.people") },
+  { id: "share", label: tr("servers:tabs.sharedControl"), group: tr("servers:tabs.people") },
   // (the same order as your own game's My library)
-  { id: "maps", label: "Maps", group: "Library" },
-  { id: "mods", label: "Mods", group: "Library" },
-  { id: "skins", label: "Skins & models", group: "Library" },
-  { id: "sounds", label: "Sounds", group: "Library" },
-  { id: "more", label: "Get more", group: "Library" },
-  { id: "creations", label: "Community content", group: "Library" }, // (community: maps and Studio modes from Tools > Community)
-];
-const TAB_GROUPS = [...new Set(TABS.map((t) => t.group))];
+  { id: "maps", label: tr("servers:tabs.maps"), group: tr("servers:tabs.library") },
+  { id: "mods", label: tr("servers:tabs.mods"), group: tr("servers:tabs.library") },
+  { id: "skins", label: tr("servers:tabs.skinsModels"), group: tr("servers:tabs.library") },
+  { id: "sounds", label: tr("servers:tabs.sounds"), group: tr("servers:tabs.library") },
+  { id: "more", label: tr("servers:tabs.getMore"), group: tr("servers:tabs.library") },
+  { id: "creations", label: tr("servers:tabs.communityContent"), group: tr("servers:tabs.library") }, // (community: maps and Studio modes from Tools > Community)
+]);
+const TAB_GROUPS = () => [...new Set(TABS().map((t) => t.group))];
 /** Older names for a tab, as other pages may still ask for it (openServerTab). */
 const OLD_TAB: Record<string, Tab> = { community: "moderation", friends: "join" };
 
@@ -438,14 +440,14 @@ const SHARED_TABS: Record<"admin" | "moderator", Tab[]> = {
 };
 /** The tabs a server shows at all: Website, downloads & Discord only for a Linux server, Shared control only on this computer. */
 function tabsShown(s: ServerInfo): Tab[] {
-  return TABS.filter((t) => (!t.remote || !!s.host) && ((t.id !== "share" && t.id !== "creations") || ON_THIS_COMPUTER)).map((t) => t.id);
+  return TABS().filter((t) => (!t.remote || !!s.host) && ((t.id !== "share" && t.id !== "creations") || ON_THIS_COMPUTER)).map((t) => t.id);
 }
 /** The tabs you can use: all of yours, or your role's. */
 function tabsFor(s: ServerInfo): Tab[] {
   return s.shared ? SHARED_TABS[s.shared.role] : tabsShown(s);
 }
 /** Who a dimmed tab is for. */
-const lockedFor = (t: Tab) => (SHARED_TABS.admin.includes(t) ? "Admins only" : "Owner only");
+const lockedFor = (t: Tab) => (SHARED_TABS.admin.includes(t) ? tr("servers:lockedFor.adminsOnly") : tr("servers:lockedFor.ownerOnly"));
 
 // the tab last open, kept when you switch to another server
 let lastTab: Tab | null = null;
@@ -476,11 +478,11 @@ function TabStrip({ label, tab, shown, allowed, onPick }: { label: string; tab: 
   }, []);
   return (
     <div ref={box} className={`server-tabs${edges.left ? " more-left" : ""}${edges.right ? " more-right" : ""}`} role="tablist" aria-label={label}>
-      {TAB_GROUPS.filter((g) => TABS.some((t) => t.group === g && shown.includes(t.id))).map((g) => (
+      {TAB_GROUPS().filter((g) => TABS().some((t) => t.group === g && shown.includes(t.id))).map((g) => (
         <div key={g} className="tab-group">
           <span className="tab-group-name">{g}</span>
           <div className="chips">
-            {TABS.filter((t) => t.group === g && shown.includes(t.id)).map((t) =>
+            {TABS().filter((t) => t.group === g && shown.includes(t.id)).map((t) =>
               allowed.includes(t.id) ? (
                 <button key={t.id} role="tab" className="chip" aria-selected={tab === t.id} onClick={() => onPick(t.id)}>{t.label}</button>
               ) : (
@@ -507,28 +509,28 @@ function SharedCard({ s, onOpen, onChanged }: { s: ServerInfo; onOpen: (id: stri
   const role = s.shared!.role;
   const reachable = s.shared!.reachable;
   const act = async (action: "start" | "stop" | "restart") => {
-    if (action !== "start" && !(await ask(`${action === "stop" ? "Stop" : "Restart"} ${s.name}? Anyone playing is disconnected.`, { ok: action === "stop" ? "Stop the server" : "Restart the server", danger: true }))) return;
+    if (action !== "start" && !(await ask((action === "stop" ? tr("servers:sharedCard.stopAsk", { name: s.name }) : tr("servers:sharedCard.restartAsk", { name: s.name })), { ok: action === "stop" ? tr("servers:servers.stopTheServer") : tr("servers:serverPage.restartServer"), danger: true }))) return;
     return run(`${s.id}:${action}`, async () => {
     const r = await post(`/api/servers/${s.id}/${action}`);
-    if (r.error) return toast(r.error, true);
-    toast(action === "start" ? `Starting ${s.name}…` : action === "stop" ? `${s.name} stopped` : `Restarting ${s.name}…`);
+    if (r.error) return toast(serverText({ ...r }), true);
+    toast(action === "start" ? tr("servers:sharedCard.starting", { name: s.name }) : action === "stop" ? tr("servers:sharedCard.stopped", { name: s.name }) : tr("servers:sharedCard.restarting", { name: s.name }));
     onChanged();
-  }, `${ACTION_LABEL[action] ?? "Working on"} ${s.name}…`);
+  }, actionLabel(action, s.name));
   };
   const joinRestart = useJoinRestart();
   const join = () => run(`${s.id}:join`, async () => {
     let r: Reply | null = await post(joinPath(s));
     if (r.need_restart_game) r = await joinRestart(s);
     if (!r) return;
-    if (r.error) return toast(r.error, true);
-    toast(`Joining ${s.name}…`);
-  }, `Joining ${s.name}…`);
+    if (r.error) return toast(serverText({ ...r }), true);
+    toast(tr("servers:servers.joining", { name: s.name }));
+  }, tr("servers:servers.joining", { name: s.name }));
   const leave = async () => {
-    if (!(await ask(`Take ${s.name} off your list? To get it back you'd need a new invite from its owner.`, { ok: "Take it off", danger: true }))) return;
+    if (!(await ask(tr("servers:sharedCard.takeOffYourListTo", { name: s.name }), { ok: tr("servers:sharedCard.takeItOff"), danger: true }))) return;
     return run(`${s.id}:leave`, async () => {
     const r = await post(`/api/control/shared/${s.id}/leave`);
-    if (r.error) return toast(r.error, true);
-    toast(`${s.name} is off your list`);
+    if (r.error) return toast(serverText({ ...r }), true);
+    toast(tr("servers:sharedCard.isOffYourList", { name: s.name }));
     onChanged();
   });
   };
@@ -536,26 +538,26 @@ function SharedCard({ s, onOpen, onChanged }: { s: ServerInfo; onOpen: (id: stri
     <div className={`server shared-server role-${role}`}>
       <div className="server-head">
         <div>
-          <h3>{s.name} <span className={`tag role-${role}`}>{role === "admin" ? "Admin" : "Moderator"}</span></h3>
+          <h3>{s.name} <span className={`tag role-${role}`}>{role === "admin" ? tr("servers:sharedCard.admin") : tr("servers:sharedCard.moderator")}</span></h3>
           <p className="muted">
-            {GAME[s.game]} · shared with you{s.connect ? ` · ${s.connect}` : ""}{s.map ? ` · ${s.map}` : ""}
+            {GAME()[s.game]} {tr("servers:sharedCard.sharedWithYou")}{s.connect ? ` · ${s.connect}` : ""}{s.map ? ` · ${s.map}` : ""}
           </p>
         </div>
-        {reachable ? <StateTag s={s} /> : <span className="live off-line">Can't reach it</span>}
+        {reachable ? <StateTag s={s} /> : <span className="live off-line">{tr("servers:sharedCard.cantReachIt")}</span>}
       </div>
       {!reachable && <p className="muted small-note">{s.shared!.why}</p>}
       <div className="row">
-        <button className="btn primary" disabled={!reachable} onClick={() => onOpen(s.id)}>Open</button>
-        {reachable && s.state === "running" && <BusyButton busy={busy(`${s.id}:join`)} label="Join" busyLabel="Joining…" onClick={join} />}
+        <button className="btn primary" disabled={!reachable} onClick={() => onOpen(s.id)}>{tr("servers:sharedCard.open")}</button>
+        {reachable && s.state === "running" && <BusyButton busy={busy(`${s.id}:join`)} label={tr("servers:sharedCard.join")} busyLabel={tr("servers:servers.joiningBusy")} onClick={join} />}
         {reachable && role === "admin" && s.state !== "checking" && (s.state === "running" ? (
           <>
-            <BusyButton busy={busy(`${s.id}:restart`)} disabled={!!s.updating} label="Restart" busyLabel="Restarting…" onClick={() => act("restart")} />
-            <BusyButton className="btn danger" busy={busy(`${s.id}:stop`)} disabled={!!s.updating} label="Stop" busyLabel="Stopping…" onClick={() => act("stop")} />
+            <BusyButton busy={busy(`${s.id}:restart`)} disabled={!!s.updating} label={tr("servers:sharedCard.restart")} busyLabel={tr("servers:serverPage.restarting")} onClick={() => act("restart")} />
+            <BusyButton className="btn danger" busy={busy(`${s.id}:stop`)} disabled={!!s.updating} label={tr("servers:sharedCard.stop")} busyLabel={tr("servers:servers.stopping")} onClick={() => act("stop")} />
           </>
         ) : (
-          <BusyButton busy={busy(`${s.id}:start`)} disabled={!!s.updating} label="Start" busyLabel="Starting…" onClick={() => act("start")} />
+          <BusyButton busy={busy(`${s.id}:start`)} disabled={!!s.updating} label={tr("servers:sharedCard.start")} busyLabel={tr("servers:servers.starting")} onClick={() => act("start")} />
         ))}
-        <BusyButton className="btn push" busy={busy(`${s.id}:leave`)} label="Take off my list" busyLabel="Removing…" onClick={leave} />
+        <BusyButton className="btn push" busy={busy(`${s.id}:leave`)} label={tr("servers:sharedCard.takeOffMyList")} busyLabel={tr("servers:servers.removing")} onClick={leave} />
       </div>
     </div>
   );
@@ -603,7 +605,7 @@ export function ServerPage(props: {
 
   // unsaved edits on a tab: asked about before they're thrown away
   const dirty = useDirtyStore((st) => Object.values(st.dirty).some(Boolean));
-  const leaveOk = async () => !dirty || (await ask("Your changes here aren't saved. Leave without saving them?", { ok: "Leave without saving", danger: true }));
+  const leaveOk = async () => !dirty || (await ask(tr("servers:serverPage.yourChangesHereArentSaved"), { ok: tr("servers:serverPage.leaveWithoutSaving"), danger: true }));
   const pick = async (t: Tab) => {
     if (t !== tab && (await leaveOk())) {
       setTab(t);
@@ -653,33 +655,32 @@ export function ServerPage(props: {
       if (!(await ask(q, { ok, danger: true }))) return;
     }
     if (action === "stop" || action === "restart") {
-      const verb = action === "stop" ? "Stop" : "Restart";
       // who's on comes from the live connection; without one, stopping asks anyway
       const q = humans > 0
-        ? `${humans} ${humans === 1 ? "person is" : "people are"} playing on ${s.name}. ${verb} it? They're disconnected.`
-        : action === "stop" && !data ? `Stop ${s.name}? Anyone playing is disconnected.` : null;
-      if (q && !(await ask(q, { ok: `${verb} the server`, danger: true }))) return;
+        ? tr(action === "stop" ? "servers:serverPage.playingAskStop" : "servers:serverPage.playingAskRestart", { count: humans, name: s.name })
+        : action === "stop" && !data ? tr("servers:sharedCard.stopAsk", { name: s.name }) : null;
+      if (q && !(await ask(q, { ok: action === "stop" ? tr("servers:servers.stopTheServer") : tr("servers:serverPage.restartServer"), danger: true }))) return;
     }
     return once(`${s.id}:${action}`, async () => {
     const startIn = action === "start" && startMode && startMode !== startModes?.mode ? { mode: startMode } : {};
     let r: Reply | null = await post(action === "join" ? joinPath(s) : `/api/servers/${s.id}/${action}`, startIn);
     if (r.need_restart_game) r = await joinRestart(s);
     if (!r) return;
-    if (r.error) return toast(r.error, true);
-    if (action === "join") toast(`Joining ${s.name}…`);
-    if (action === "start") toast(`Starting ${s.name}${startIn.mode ? ` in ${startModes?.modes.find((m) => m.id === startIn.mode)?.name ?? startIn.mode}` : ""}…`);
+    if (r.error) return toast(serverText({ ...r }), true);
+    if (action === "join") toast(tr("servers:servers.joining", { name: s.name }));
+    if (action === "start") toast((startIn.mode ? tr("servers:serverPage.startingIn", { name: s.name, mode: startModes?.modes.find((m) => m.id === startIn.mode)?.name ?? startIn.mode }) : tr("servers:sharedCard.starting", { name: s.name })));
     if (action === "restart") clearRestart(s.id);
-    if (action === "update" && r.job) setJob({ title: "Updating Valve's server files…", done: "Valve's server files are up to date", retry: () => act("update") });
+    if (action === "update" && r.job) setJob({ title: tr("servers:serverPage.updatingValvesServerFiles"), done: tr("servers:serverPage.valvesServerFilesAreUp"), retry: () => act("update") });
     if (action === "delete") return onBack(), onChanged();
     onChanged();
     setTimeout(refresh, 1500);
-  }, `${ACTION_LABEL[action] ?? "Working on"} ${s.name}…`);
+  }, actionLabel(action, s.name));
   };
 
   const modePick = startModes && (
     <label className="start-mode">
-      <span className="muted">Start in</span>
-      <select value={startMode ?? startModes.mode} onChange={(e) => setStartMode(e.target.value)} aria-label="Mode the server starts in">
+      <span className="muted">{tr("servers:serverPage.startIn")}</span>
+      <select value={startMode ?? startModes.mode} onChange={(e) => setStartMode(e.target.value)} aria-label={tr("servers:serverPage.modeTheServerStartsIn")}>
         {startModes.modes.map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
       </select>
     </label>
@@ -687,30 +688,30 @@ export function ServerPage(props: {
 
   // reinstall everything that's on the server, keeping its settings
   const rebuild = async () => {
-    if (!(await ask(`Reinstall Loner-Strike and its mods on ${s.name}? Settings, admins and maps stay.`, { ok: "Reinstall" }))) return;
-    once(`${s.id}:reinstall`, reinstall, `Reinstalling Loner-Strike on ${s.name}…`);
+    if (!(await ask(tr("servers:serverPage.reinstallLonerStrikeAndIts", { name: s.name }), { ok: tr("servers:serverPage.reinstall") }))) return;
+    once(`${s.id}:reinstall`, reinstall, tr("servers:serverPage.reinstallingLonerStrikeOn", { name: s.name }));
   };
   const reinstall = async () => {
     const components = (app?.game?.installed ?? []).filter((c) => c !== "foundation" && c !== "core");
     const r = await post("/api/setup/install", { hl: s.dir, games: [s.game], components, repair: true });
-    if (r.error) return toast(r.error, true);
-    setJob({ title: "Reinstalling Loner-Strike and its mods…", done: `Loner-Strike and its mods are reinstalled on ${s.name}`, retry: reinstall });
+    if (r.error) return toast(serverText({ ...r }), true);
+    setJob({ title: tr("servers:serverPage.reinstallingLonerStrikeAndIts"), done: tr("servers:serverPage.lonerStrikeAndItsMods", { name: s.name }), retry: reinstall });
   };
   // a server on another machine: wipe it and set it up again with the same details
   // (same key as the server list's Rebuild, so either shows it's under way)
   const wipeRebuild = async () => {
-    if (!(await ask(wipeQuestion(s), { ok: "Wipe and rebuild", danger: true }))) return;
+    if (!(await ask(wipeQuestion(s), { ok: tr("servers:servers.wipeAndRebuild"), danger: true }))) return;
     await once(`${s.id}:rebuild`, async () => {
     const r = await post(`/api/servers/${s.id}/rebuild`);
-    if (r.error) return toast(r.error, true);
-    toast(`Rebuilding on ${s.host}. It takes 5 to 15 minutes.`);
+    if (r.error) return toast(serverText({ ...r }), true);
+    toast(tr("servers:servers.rebuildingOnItTakes5", { host: s.host }));
     onChanged();
     onBack();
-    }, `Wiping ${s.name}…`);
+    }, tr("servers:busy.wiping", { name: s.name }));
   };
 
   // a live tab waits for the server's answer; after a few seconds it says why it's waiting
-  const needsLive = !locked && TABS.find((t) => t.id === tab)?.live && !data;
+  const needsLive = !locked && TABS().find((t) => t.id === tab)?.live && !data;
   const [slow, setSlow] = useState(false);
   const [tries, setTries] = useState(0);
   useEffect(() => {
@@ -730,11 +731,11 @@ export function ServerPage(props: {
     return (
       <div className="stack">
         <div className="server-top">
-          <button className="link back" onClick={back}>All servers</button>
-          <h2 className="server-title">{s.name} <span className={`tag role-${s.shared.role}`}>{ROLE_NAME[s.shared.role]}</span></h2>
+          <button className="link back" onClick={back}>{tr("servers:serverPage.allServers")}</button>
+          <h2 className="server-title">{s.name} <span className={`tag role-${s.shared.role}`}>{ROLE_NAME()[s.shared.role]}</span></h2>
         </div>
         <div className="banner" role="status">
-          <span>Can't reach this shared server right now. {s.shared.why}</span>
+          <span>{tr("servers:serverPage.cantReachThisSharedServer", { why: s.shared.why })}</span>
         </div>
       </div>
     );
@@ -742,46 +743,46 @@ export function ServerPage(props: {
   return (
     <div className="stack">
       <div className="server-top">
-        <button className="link back" onClick={back}>All servers</button>
+        <button className="link back" onClick={back}>{tr("servers:serverPage.allServers")}</button>
         <div className="row between">
           <div>
-            <h2 className="server-title">{s.name}{role && <> <span className={`tag role-${role}`}>{ROLE_NAME[role]}</span></>}</h2>
+            <h2 className="server-title">{s.name}{role && <> <span className={`tag role-${role}`}>{ROLE_NAME()[role]}</span></>}</h2>
             <p className="muted">
               {/* each part keeps its " ·" after it, so a line never starts with a lone separator */}
-              {(role ? ["Shared with you", GAME[s.game], s.connect] : [s.host ? "Linux server" : "Dedicated server", GAME[s.game], s.host || s.public_address ? serverAddress(s) : `port ${s.port}`])
+              {(role ? [tr("servers:servers.sharedWithYou"), GAME()[s.game], s.connect] : [s.host ? tr("servers:serverPage.linuxServer") : tr("servers:serverPage.dedicatedServer"), GAME()[s.game], s.host || s.public_address ? serverAddress(s) : tr("servers:portNumber", { port: s.port })])
                 .filter(Boolean)
                 .map((part, i) => <span key={i} style={{ whiteSpace: "nowrap" }}>{part} · </span>)}
               <span style={{ whiteSpace: "nowrap" }}><StateTag s={s} inline /></span>{!role && <> <CrashBadge id={s.id} inline /></>}
             </p>
           </div>
           <div className="row">
-            {role && running && ON_THIS_COMPUTER && <BusyButton className="btn primary" busy={busy("join")} label="Join" busyLabel="Joining…" onClick={() => act("join")} />}
+            {role && running && ON_THIS_COMPUTER && <BusyButton className="btn primary" busy={busy("join")} label={tr("servers:serverPage.join")} busyLabel={tr("servers:servers.joiningBusy")} onClick={() => act("join")} />}
             {role === "moderator" || (role && s.state === "checking") ? null : role === "admin" ? (
               running ? (
                 <>
-                  <BusyButton busy={busy("restart")} label="Restart" busyLabel="Restarting…" onClick={() => act("restart")} />
-                  <BusyButton className="btn danger" busy={busy("stop")} label="Stop" busyLabel="Stopping…" onClick={() => act("stop")} />
+                  <BusyButton busy={busy("restart")} label={tr("servers:serverPage.restart")} busyLabel={tr("servers:serverPage.restarting")} onClick={() => act("restart")} />
+                  <BusyButton className="btn danger" busy={busy("stop")} label={tr("servers:serverPage.stop")} busyLabel={tr("servers:servers.stopping")} onClick={() => act("stop")} />
                 </>
               ) : (
-                <>{modePick}<BusyButton className="btn primary" busy={busy("start")} label="Start the server" busyLabel="Starting…" onClick={() => act("start")} /></>
+                <>{modePick}<BusyButton className="btn primary" busy={busy("start")} label={tr("servers:serverPage.startTheServer")} busyLabel={tr("servers:servers.starting")} onClick={() => act("start")} /></>
               )
             ) : running ? (
               <>
-                <BusyButton className="btn primary" busy={busy("join")} label={ON_THIS_COMPUTER ? "Join" : "Join on the computer"} busyLabel="Joining…" onClick={() => act("join")} />
-                <BusyButton busy={busy("restart")} disabled={!!s.updating} label="Restart" busyLabel="Restarting…" onClick={() => act("restart")} />
-                <BusyButton className="btn danger" busy={busy("stop")} disabled={!!s.updating} label="Stop" busyLabel="Stopping…" onClick={() => act("stop")} />
+                <BusyButton className="btn primary" busy={busy("join")} label={ON_THIS_COMPUTER ? tr("servers:serverPage.join") : tr("servers:servers.joinOnTheComputer")} busyLabel={tr("servers:servers.joiningBusy")} onClick={() => act("join")} />
+                <BusyButton busy={busy("restart")} disabled={!!s.updating} label={tr("servers:serverPage.restart")} busyLabel={tr("servers:serverPage.restarting")} onClick={() => act("restart")} />
+                <BusyButton className="btn danger" busy={busy("stop")} disabled={!!s.updating} label={tr("servers:serverPage.stop")} busyLabel={tr("servers:servers.stopping")} onClick={() => act("stop")} />
               </>
             ) : s.state === "setting-up" ? null : s.state === "failed" ? (
               // (setup didn't finish: carrying on is the way forward, not starting it; that's
               // done at the computer)
-              ON_THIS_COMPUTER ? <BusyButton className="btn primary" busy={busy("retry")} label="Try again" busyLabel="Trying again…" onClick={() => act("retry")} /> : <span className="muted small-note">{FAILED_ON_COMPUTER}</span>
+              ON_THIS_COMPUTER ? <BusyButton className="btn primary" busy={busy("retry")} label={tr("servers:serverPage.tryAgain")} busyLabel={tr("servers:servers.tryingAgain")} onClick={() => act("retry")} /> : <span className="muted small-note">{FAILED_ON_COMPUTER()}</span>
             ) : (
-              <>{modePick}<BusyButton className="btn primary" busy={busy("start")} disabled={off || !!s.updating} label="Start the server" busyLabel="Starting…" onClick={() => act("start")} /></>
+              <>{modePick}<BusyButton className="btn primary" busy={busy("start")} disabled={off || !!s.updating} label={tr("servers:serverPage.startTheServer")} busyLabel={tr("servers:servers.starting")} onClick={() => act("start")} /></>
             )}
-            <DocsLink to="server-tabs" what="your server" small={false} />
+            <DocsLink to="server-tabs" what={tr("servers:serverPage.yourServer")} small={false} />
           </div>
         </div>
-        <TabStrip label={`${s.name} sections`} tab={tab} shown={shown} allowed={allowed} onPick={pick} />
+        <TabStrip label={tr("servers:sectionsOf", { name: s.name })} tab={tab} shown={shown} allowed={allowed} onPick={pick} />
       </div>
       {!role && s.state === "setting-up" && (
         <div className="banner" role="status">
@@ -790,19 +791,19 @@ export function ServerPage(props: {
       )}
       {!role && data?.state.safemode && (
         <div className="banner" role="status">
-          <div>{data.state.safemode}. It's playing Classic now; picking a mode clears this.</div>
+          <div>{tr("servers:serverPage.itsPlayingClassicNowPicking", { safemode: data.state.safemode })}</div>
         </div>
       )}
       {!role && s.updating && <div className="banner" role="status"><UpdateProgress restarts={s.restarts_after} phase={s.update_phase} job={s.update_job} /></div>}
-      {!role && !s.updating && s.update_queued && <div className="banner" role="status"><div>Its Loner-Strike updates are waiting their turn: another server's are going in now.</div></div>}
+      {!role && !s.updating && s.update_queued && <div className="banner" role="status"><div>{tr("servers:serverPage.itsLonerStrikeUpdatesAre")}</div></div>}
       {role && (
         <div className="banner" role="status">
           <div>
-            <p>You're {role === "admin" ? "an Admin" : "a Moderator"} on this shared server. What you change happens on its owner's server, and they see it in its activity.</p>
+            <p>{role === "admin" ? tr("servers:serverPage.youreAdminShared") : tr("servers:serverPage.youreModeratorShared")}</p>
             <details className="role-can">
-              <summary>What you can do</summary>
+              <summary>{tr("servers:serverPage.whatYouCanDo")}</summary>
               <ul className="plain-list">
-                {ROLE_CAN[role].map((c) => <li key={c}>{c}</li>)}
+                {ROLE_CAN()[role].map((c) => <li key={c}>{c}</li>)}
               </ul>
             </details>
           </div>
@@ -813,24 +814,24 @@ export function ServerPage(props: {
         <div className="files-bar server-restart-bar" role="status">
           <span>
             {filesWait && optionsWait
-              ? "New files and start options are saved. They're used after a restart."
+              ? tr("servers:serverPage.newFilesAndStartOptions")
               : filesWait
-                ? "New files are on the server. They're used after a restart (or the next map)."
-                : "New start options are saved. They're used after a restart."}
+                ? tr("servers:serverPage.newFilesAreOnThe")
+                : tr("servers:serverPage.newStartOptionsAreSaved")}
           </span>
           <span className="files-bar-actions">
-            <BusyButton className="btn small primary" busy={busy("restart")} disabled={!!s.updating} label="Restart now" busyLabel="Restarting…" onClick={() => act("restart")} />
+            <BusyButton className="btn small primary" busy={busy("restart")} disabled={!!s.updating} label={tr("servers:serverPage.restartNow")} busyLabel={tr("servers:serverPage.restarting")} onClick={() => act("restart")} />
           </span>
         </div>
       )}
       {off && <Unreachable s={s} onGuide={ON_THIS_COMPUTER ? async () => { if (await leaveOk()) useNav.getState().go("servers", "guide"); } : undefined} />}
       {s.error && <p className="err-text">{s.error}</p>}
-      {s.service_stale && <p className="muted small-note">The server's settings will be applied on the machine before it next starts.</p>}
+      {s.service_stale && <p className="muted small-note">{tr("servers:serverPage.theServersSettingsWillBe")}</p>}
       {!s.loner && !role && <AddLoner server={s} onDone={() => { onChanged(); reloadApp(); }} />}
       {job && (
         <JobProgress
           title={job.title}
-          onEnd={(ok) => { if (ok) setJob(null); toast(ok ? job.done : "That stopped. The bar shows why.", !ok); reloadApp(); onChanged(); }}
+          onEnd={(ok) => { if (ok) setJob(null); toast(ok ? job.done : tr("servers:serverPage.thatStoppedTheBarShows"), !ok); reloadApp(); onChanged(); }}
           onClose={() => setJob(null)}
           onRetry={job.retry && (() => { const again = job.retry!; setJob(null); again(); })}
         />
@@ -838,20 +839,20 @@ export function ServerPage(props: {
 
       {needsLive ? (
         <div className="waiting">
-          <h2>{TABS.find((t) => t.id === tab)!.label}</h2>
+          <h2>{TABS().find((t) => t.id === tab)!.label}</h2>
           {!running ? (
             <>
-              <p className="muted">{s.state === "checking" ? "Checking whether the server is running…" : off ? `This needs the server running, and ${s.host ?? "its owner's Loner-Strike"} isn't answering.` : role === "moderator" ? "This needs the server running. The owner or an Admin starts it." : "This needs the server running."}</p>
-              {role !== "moderator" && s.state !== "checking" && <BusyButton className="btn primary" busy={busy("start")} disabled={off} label="Start the server" busyLabel="Starting…" onClick={() => act("start")} />}
+              <p className="muted">{s.state === "checking" ? tr("servers:serverPage.checkingWhetherTheServerIs") : off ? tr("servers:serverPage.thisNeedsTheServerRunning", { host: s.host ?? tr("servers:serverPage.itsOwnersLonerStrike") }) : role === "moderator" ? tr("servers:serverPage.thisNeedsTheServerRunning2") : tr("servers:serverPage.thisNeedsTheServerRunning3")}</p>
+              {role !== "moderator" && s.state !== "checking" && <BusyButton className="btn primary" busy={busy("start")} disabled={off} label={tr("servers:serverPage.startTheServer")} busyLabel={tr("servers:servers.starting")} onClick={() => act("start")} />}
             </>
           ) : !slow ? (
-            <p className="muted"><span className="spinner" aria-hidden="true" />Connecting to the server…</p>
+            <p className="muted"><span className="spinner" aria-hidden="true" />{tr("servers:serverPage.connectingToTheServer")}</p>
           ) : (
             <>
-              <p className="muted">{reason || "The server isn't answering yet."}</p>
+              <p className="muted">{reason || tr("servers:serverPage.theServerIsntAnsweringYet")}</p>
               <div className="row">
-                <button className="btn primary" onClick={() => { refresh(); setTries((n) => n + 1); }}>Try again</button>
-                <button className="btn" onClick={() => setTab("overview")}>Open the console</button>
+                <button className="btn primary" onClick={() => { refresh(); setTries((n) => n + 1); }}>{tr("servers:serverPage.tryAgain")}</button>
+                <button className="btn" onClick={() => setTab("overview")}>{tr("servers:serverPage.openTheConsole")}</button>
               </div>
             </>
           )}
@@ -860,15 +861,15 @@ export function ServerPage(props: {
         <>
           {locked ? (
             <div className="panel">
-              <h3>{TABS.find((t) => t.id === tab)!.label}</h3>
+              <h3>{TABS().find((t) => t.id === tab)!.label}</h3>
               <p className="muted">
-                {lockedFor(tab) === "Owner only" ? "Only the server's owner uses this." : "Only the server's owner and its Admins use this."} You're {role === "admin" ? "an Admin" : "a Moderator"} here.
+                {lockedFor(tab) === tr("servers:lockedFor.ownerOnly") ? tr("servers:serverPage.onlyTheServersOwnerUses") : tr("servers:serverPage.onlyTheServersOwnerAnd")} {role === "admin" ? tr("servers:serverPage.youreAdminHere") : tr("servers:serverPage.youreModeratorHere")}
               </p>
               {role && (
                 <>
-                  <p className="muted small-note">What you can do:</p>
+                  <p className="muted small-note">{tr("servers:serverPage.whatYouCanDo2")}</p>
                   <ul className="plain-list">
-                    {ROLE_CAN[role].map((c) => <li key={c}>{c}</li>)}
+                    {ROLE_CAN()[role].map((c) => <li key={c}>{c}</li>)}
                   </ul>
                 </>
               )}
@@ -876,7 +877,7 @@ export function ServerPage(props: {
           ) : (
           <>
           {tab === "overview" && !role && !s.updating && !s.update_queued && !!s.outdated?.length && (
-            <p className="muted small-note">Loner-Strike updates are waiting for this server. See <TabLink tab="health">Health</TabLink>.</p>
+            <p className="muted small-note"><Trans t={tr} k="servers:serverPage.lonerStrikeUpdatesAreWaiting" components={{ TabLink: <TabLink tab="health">{""}</TabLink> }} /></p>
           )}
           {tab === "overview" && (s.shared && s.maxplayers === undefined ? <Skeleton rows={3} /> : <ServerDetails key={s.shared ? "loaded" : s.id} server={s} maps={maps} onChanged={onChanged} />)}
           {tab === "join" && (
@@ -887,17 +888,17 @@ export function ServerPage(props: {
           )}
           {tab === "modes" && data && <PlayLive data={data} maps={maps} refresh={refresh} openMaps={() => setTab("maps")} />}
           {tab === "maps" && !getMaps && <Maps current={data?.state.map} live={!!data} maps={allMaps} reload={reloadMaps} refresh={refresh} getMore={() => setGetMaps(true)} />}
-          {tab === "maps" && getMaps && <GetMore server only={["maps"]} title="Get maps" back={{ label: "Back to maps", go: () => setGetMaps(false) }} onInstalled={reloadMaps} />}
+          {tab === "maps" && getMaps && <GetMore server only={["maps"]} title={tr("servers:serverPage.getMaps")} back={{ label: tr("servers:serverPage.backToMaps"), go: () => setGetMaps(false) }} onInstalled={reloadMaps} />}
           {tab === "skins" && <ServerSkins />}
           {/* what a server can send players: maps, weapon skins and player models */}
           {tab === "more" && <GetMore server onInstalled={reloadMaps} />}
           {tab === "bots" && data && <Bots data={data} refresh={refresh} />}
           {tab === "match" && data && (
-            <SettingsPage title="Rules" note={RULES_NOTE(data)} data={data} cat={2} refresh={refresh} pickMode>
+            <SettingsPage title={tr("servers:serverPage.rules")} note={RULES_NOTE(data)} data={data} cat={2} refresh={refresh} pickMode>
               <MatchButtons refresh={refresh} />
             </SettingsPage>
           )}
-          {tab === "fun" && data && <SettingsPage title="Fun & effects" note={FUN_NOTE(data)} data={data} cat={3} refresh={refresh} pickMode />}
+          {tab === "fun" && data && <SettingsPage title={tr("servers:serverPage.funEffects")} note={FUN_NOTE(data)} data={data} cat={3} refresh={refresh} pickMode />}
           {tab === "addons" && data && <Addons data={data} refresh={refresh} />}
           {tab === "players" && data && <Players data={data} refresh={refresh} />}
           {tab === "mods" && (
@@ -907,7 +908,7 @@ export function ServerPage(props: {
               running={!!data}
               onChanged={() => { reloadApp(); onChanged(); }}
               openSetup={() => {}}
-              top={!role && ON_THIS_COMPUTER && <CopyMods server={s} others={others} onStarted={(title) => setJob({ title, done: `Mods copied to ${s.name}` })} />}
+              top={!role && ON_THIS_COMPUTER && <CopyMods server={s} others={others} onStarted={(title) => setJob({ title, done: tr("servers:serverPage.modsCopiedTo", { name: s.name }) })} />}
             />
           )}
           {tab === "admins" && <Admins data={data} />}
@@ -944,27 +945,27 @@ function AddLoner({ server, onDone }: { server: ServerInfo; onDone: () => void }
   const localRunning = !server.host && server.state === "running";
   const install = () => run(`${server.id}:add-loner`, async () => {
     const r = await post("/api/setup/install", { hl: server.dir, games: [server.game], components: [] });
-    if (r.error) return toast(r.error, true);
+    if (r.error) return toast(serverText({ ...r }), true);
     setRunning(true);
-  }, `Adding Loner-Strike to ${server.name}…`);
+  }, tr("servers:addLoner.addingLonerStrikeTo", { name: server.name }));
   const start = async () => {
-    if (!(await ask("Add Loner-Strike to this server? It installs Metamod-P, AMX Mod X, ReGameDLL and the Game Mode Menu. Every file it replaces is backed up, and removing it in Mods puts them back.", { ok: "Add Loner-Strike" }))) return;
+    if (!(await ask(tr("servers:addLoner.addLonerStrikeToThis"), { ok: tr("servers:addLoner.addLonerStrike") }))) return;
     install();
   };
   if (!ON_THIS_COMPUTER) return null;
   return running ? (
     <JobProgress
-      title="Adding Loner-Strike…"
-      onEnd={(ok) => { if (ok) setRunning(false); toast(ok ? "Loner-Strike is on the server" : "Adding Loner-Strike stopped. The bar shows why.", !ok); onDone(); }}
+      title={tr("servers:addLoner.addingLonerStrike")}
+      onEnd={(ok) => { if (ok) setRunning(false); toast(ok ? tr("servers:addLoner.lonerStrikeIsOnThe") : tr("servers:addLoner.addingLonerStrikeStoppedThe"), !ok); onDone(); }}
       onClose={() => setRunning(false)}
       onRetry={() => { setRunning(false); install(); }}
     />
   ) : (
     <div className="banner">
-      <div>This server doesn't have Loner-Strike yet, so here you can only start it, stop it and manage admins. Add Loner-Strike to get modes, bots and the rest.</div>
+      <div>{tr("servers:addLoner.thisServerDoesntHaveLoner")}</div>
       <div className="row">
-        <BusyButton className="btn primary" busy={busy(`${server.id}:add-loner`)} disabled={localRunning} label="Add Loner-Strike" busyLabel="Adding…" onClick={start} />
-        {localRunning && <span className="muted small-note">Stop the server first.</span>}
+        <BusyButton className="btn primary" busy={busy(`${server.id}:add-loner`)} disabled={localRunning} label={tr("servers:addLoner.addLonerStrike")} busyLabel={tr("servers:addLoner.adding")} onClick={start} />
+        {localRunning && <span className="muted small-note">{tr("servers:addLoner.stopTheServerFirst")}</span>}
       </div>
     </div>
   );
@@ -977,7 +978,7 @@ function useNumber(initial: number) {
 }
 /** Why a number is out of its range, or "" when it's fine. */
 const numberProblem = (v: number, min: number, max: number, what: string) =>
-  !Number.isInteger(v) || v < min || v > max ? `${what}: a whole number from ${min} to ${max}.` : "";
+  !Number.isInteger(v) || v < min || v > max ? tr("servers:wholeNumber", { what, min, max }) : "";
 const clampText = (text: string, min: number, max: number) => {
   const v = Math.round(Number(text));
   return text.trim() === "" || isNaN(v) ? text : String(Math.min(max, Math.max(min, v)));
@@ -1024,9 +1025,9 @@ function ServerDetails({ server, maps, onChanged }: { server: ServerInfo; maps: 
   const saving = busy(`${server.id}:save`);
   const save = () => {
     const bad = {
-      name: name.trim() ? "" : "Give the server a name.",
-      slots: numberProblem(slots.value, 2, 32, "Player slots"),
-      port: portLocked ? "" : numberProblem(port.value, portMin, portMax, "Port"),
+      name: name.trim() ? "" : tr("servers:serverDetails.giveTheServerAName"),
+      slots: numberProblem(slots.value, 2, 32, tr("servers:serverDetails.playerSlots")),
+      port: portLocked ? "" : numberProblem(port.value, portMin, portMax, tr("servers:serverDetails.port")),
     };
     setProblem(bad);
     if (bad.name || bad.slots || bad.port) return;
@@ -1039,13 +1040,13 @@ function ServerDetails({ server, maps, onChanged }: { server: ServerInfo; maps: 
         : { name: name.trim(), map, maxplayers: slots.value, port: portLocked ? server.port : port.value, listen_ip: listenIp, ...(ON_THIS_COMPUTER ? { extra_args: extra } : {}), tick_rate: tick, // (the per-server switches only once changed here: until then they follow the app's setting)
           ...(server.host || keep === !!server.keep_running ? {} : { keep_running: keep }), ...(joins === (server.notify_joins !== false) ? {} : { notify_joins: joins }), ...bots };
       const r = await post(`/api/servers/${server.id}`, body);
-      if (r.error) return toast(r.error, true);
+      if (r.error) return toast(serverText({ ...r }), true);
       setBase(sent);
       // (an uptime of 0 means it's unknown: a restart couldn't be told apart, so no bar)
       if (r.restart && server.uptime > 0) mark(server.id, server.uptime);
-      toast(r.restart ? `${name} saved. Restart it to use the new start options.` : `${name} saved`);
+      toast(r.restart ? tr("servers:serverDetails.savedRestartItToUse", { name }) : tr("servers:serverDetails.saved", { name }));
       onChanged();
-    }, server.host ? `Saving and uploading to ${server.name}…` : `Saving ${server.name}…`);
+    }, server.host ? tr("servers:joinSettings.savingAndUploadingTo", { name: server.name }) : tr("servers:joinSettings.saving", { name: server.name }));
   };
 
   // the maps on the server, and the current one even if it isn't among them
@@ -1053,10 +1054,10 @@ function ServerDetails({ server, maps, onChanged }: { server: ServerInfo; maps: 
   return (
     <div className="server-details">
       <div className="panel">
-        <h3>Settings</h3>
-        {ro && <p className="muted small-note">Moderators see these; the owner or an Admin changes them.</p>}
+        <h3>{tr("servers:serverDetails.settings")}</h3>
+        {ro && <p className="muted small-note">{tr("servers:serverDetails.moderatorsSeeTheseTheOwner")}</p>}
         <label className="field">
-          <span>Name</span>
+          <span>{tr("servers:serverDetails.name")}</span>
           <input
             className="search" disabled={ro} value={name}
             onChange={(e) => { setName(capName(e.target.value)); setProblem((p) => ({ ...p, name: "" })); }}
@@ -1067,12 +1068,12 @@ function ServerDetails({ server, maps, onChanged }: { server: ServerInfo; maps: 
         </label>
         {!sharedRole && (
           <p className="muted small-note">
-            {VISIBILITY.find((v) => v.id === server.visibility)?.name}{server.password ? ", with a join password" : ""}. Change it, the password and the address under <TabLink tab="join">Who can join</TabLink>.
+            <Trans t={tr} k={server.password ? "servers:serverDetails.visibilityPasswordChange" : "servers:serverDetails.visibilityChange"} vars={{ visibility: VISIBILITY().find((v) => v.id === server.visibility)?.name ?? "" }} components={{ TabLink: <TabLink tab="join">{""}</TabLink> }} />
           </p>
         )}
         <div className="row">
           <label className="field">
-            <span>Starting map<Info text="The map the server loads when it starts. After that, the map rotation decides what comes next." /></span>
+            <span>{tr("servers:serverDetails.startingMap")}<Info text={tr("servers:serverDetails.theMapTheServerLoads")} /></span>
             {mapNames.length > 1 ? (
               <select disabled={ro} value={map} onChange={(e) => setMap(e.target.value)}>
                 {mapNames.map((m) => <option key={m} value={m}>{m}</option>)}
@@ -1082,7 +1083,7 @@ function ServerDetails({ server, maps, onChanged }: { server: ServerInfo; maps: 
             )}
           </label>
           <label className="field">
-            <span>Player slots<Info text="The most players the server holds at once, bots included. Each bot takes a slot, so leave room for people." /></span>
+            <span>{tr("servers:serverDetails.playerSlots")}<Info text={tr("servers:serverDetails.theMostPlayersTheServer")} /></span>
             <input
               className="search narrow" type="number" disabled={ro} min={2} max={32} value={slots.text}
               onChange={(e) => { slots.setText(e.target.value); setProblem((p) => ({ ...p, slots: "" })); }}
@@ -1093,23 +1094,23 @@ function ServerDetails({ server, maps, onChanged }: { server: ServerInfo; maps: 
         </div>
         {problem.slots && <p className="err-text small-note">{problem.slots}</p>}
         <div className="setting">
-          <span className="name">Bots play on an empty server<Info text="Keeps bots playing when nobody's on, so the server shows players in Steam's list. Uses the server's CPU around the clock." /></span>
-          <Switch on={botsShown} disabled={ro} label="Bots play on an empty server" onChange={setBotsEmpty} />
+          <span className="name">{tr("servers:serverDetails.botsPlayOnAnEmpty")}<Info text={tr("servers:serverDetails.keepsBotsPlayingWhenNobodys")} /></span>
+          <Switch on={botsShown} disabled={ro} label={tr("servers:serverDetails.botsPlayOnAnEmpty")} onChange={setBotsEmpty} />
         </div>
         {!sharedRole && <div className="setting">
-          <span className="name">Tell me when someone joins<span className="note">A notification on {HERE} when a person joins this server, while Loner-Strike is in the background</span></span>
-          <Switch on={joins} disabled={ro} label="Tell me when someone joins this server" onChange={setJoins} />
+          <span className="name">{tr("servers:serverDetails.tellMeWhenSomeoneJoins")}<span className="note">{tr(ON_THIS_COMPUTER ? "servers:serverDetails.aNotificationOnWhenA" : "servers:serverDetails.aNotificationOnWhenARemote")}</span></span>
+          <Switch on={joins} disabled={ro} label={tr("servers:serverDetails.tellMeWhenSomeoneJoins2")} onChange={setJoins} />
         </div>}
         {!sharedRole && !server.host && <div className="setting">
-          <span className="name">Keep running after I close Loner-Strike<span className="note">Off: closing the app stops it. On: it keeps going, and the app picks it up again next time</span></span>
-          <Switch on={keep} disabled={ro} label="Keep running after I close Loner-Strike" onChange={setKeep} />
+          <span className="name"><Trans t={tr} k="servers:serverDetails.keepRunningAfterIClose" components={{ span: <span className="note" /> }} /></span>
+          <Switch on={keep} disabled={ro} label={tr("servers:serverDetails.keepRunningAfterIClose2")} onChange={setKeep} />
         </div>}
         {!sharedRole && <details className="advanced">
-          <summary>Advanced</summary>
+          <summary>{tr("servers:serverDetails.advanced")}</summary>
           <div className="stack-tight">
             <div className="row">
               <label className="field">
-                <span>Port<Info text={server.host ? "The port players connect to: 27015 to 27019 on a Linux server (27020 is for HLTV). Open it in your provider's firewall too." : "Each server needs its own port, from 27016 up. Change it only if something else uses it, and open the new port on your router if friends connect directly."} /></span>
+                <span>{tr("servers:serverDetails.port")}<Info text={server.host ? tr("servers:serverDetails.thePortPlayersConnectTo") : tr("servers:serverDetails.eachServerNeedsItsOwn")} /></span>
                 <input
                   className="search narrow" type="number" disabled={ro || portLocked} min={portMin} max={portMax} value={portLocked ? String(server.port) : port.text}
                   aria-describedby={portLocked && !ro ? "serverPortLocked" : undefined}
@@ -1120,35 +1121,35 @@ function ServerDetails({ server, maps, onChanged }: { server: ServerInfo; maps: 
               </label>
               {!server.host && (
                 <label className="field">
-                  <span>Listen address<Info text={`Leave empty to answer on every network ${HERE} is on. Set it to one of its addresses to use only that network.`} /></span>
-                  <input className="search" disabled={ro} placeholder="All addresses" value={listenIp} onChange={(e) => setListenIp(e.target.value.trim())} spellCheck={false} />
+                  <span>{tr("servers:serverDetails.listenAddress")}<Info text={tr(ON_THIS_COMPUTER ? "servers:serverDetails.leaveEmptyToAnswerOn" : "servers:serverDetails.leaveEmptyToAnswerOnRemote")} /></span>
+                  <input className="search" disabled={ro} placeholder={tr("servers:serverDetails.allAddresses")} value={listenIp} onChange={(e) => setListenIp(e.target.value.trim())} spellCheck={false} />
                 </label>
               )}
             </div>
-            {portLocked && !ro && <p className="muted small-note" id="serverPortLocked">Stop the server to change its port</p>}
+            {portLocked && !ro && <p className="muted small-note" id="serverPortLocked">{tr("servers:serverDetails.stopTheServerToChange")}</p>}
             {problem.port && <p className="err-text small-note">{problem.port}</p>}
             <label className="field">
-              <span>Tick rate<Info text="How many times a second the server runs the game, bots' thinking included. Higher is a little smoother and costs more CPU, more so with many bots. 300 suits most servers." /></span>
+              <span>{tr("servers:serverDetails.tickRate")}<Info text={tr("servers:serverDetails.howManyTimesASecond")} /></span>
               <select disabled={ro || tickTyped} value={tick} onChange={(e) => setTick(Number(e.target.value))} aria-describedby={tickTyped ? "serverTickTyped" : undefined}>
                 <option value={100}>100</option>
-                <option value={300}>300 (recommended)</option>
+                <option value={300}>{tr("servers:serverDetails.n300Recommended")}</option>
                 <option value={500}>500</option>
                 <option value={1000}>1000</option>
               </select>
             </label>
-            {tickTyped && <p className="muted small-note" id="serverTickTyped">Set by the extra start options below</p>}
+            {tickTyped && <p className="muted small-note" id="serverTickTyped">{tr("servers:serverDetails.setByTheExtraStart")}</p>}
             <label className="field">
-              <span>Extra start options<Info text="Added to the server's command line, like -pingboost 2, from the next start. Port, map, player slots and passwords are set above instead." /></span>
-              <input className="search" disabled={ro || !ON_THIS_COMPUTER} placeholder={ON_THIS_COMPUTER ? "Like -pingboost 2 +sys_ticrate 1000" : "None"} value={extra} onChange={(e) => setExtra(e.target.value)} spellCheck={false} aria-describedby={ON_THIS_COMPUTER ? undefined : "serverExtraPhone"} />
-              {!ON_THIS_COMPUTER && <small id="serverExtraPhone">Change these on the computer running Loner-Strike.</small>}
+              <span>{tr("servers:serverDetails.extraStartOptions")}<Info text={tr("servers:serverDetails.addedToTheServersCommand")} /></span>
+              <input className="search" disabled={ro || !ON_THIS_COMPUTER} placeholder={ON_THIS_COMPUTER ? tr("servers:serverDetails.likePingboost2SysTicrate") : tr("servers:serverDetails.none")} value={extra} onChange={(e) => setExtra(e.target.value)} spellCheck={false} aria-describedby={ON_THIS_COMPUTER ? undefined : "serverExtraPhone"} />
+              {!ON_THIS_COMPUTER && <small id="serverExtraPhone">{tr("servers:serverDetails.changeTheseOnTheComputer")}</small>}
             </label>
             <ConsolePassword server={server} />
           </div>
         </details>}
         {!ro && (
           <div className="row">
-            <BusyButton className="btn primary" busy={saving} label="Save changes" busyLabel={server.host ? "Saving and uploading…" : "Saving…"} onClick={save} />
-            {dirty && !saving && <span className="muted small-note">Unsaved changes</span>}
+            <BusyButton className="btn primary" busy={saving} label={tr("servers:serverDetails.saveChanges")} busyLabel={server.host ? tr("servers:joinSettings.savingAndUploading") : tr("servers:updates.saving")} onClick={save} />
+            {dirty && !saving && <span className="muted small-note">{tr("servers:serverDetails.unsavedChanges")}</span>}
           </div>
         )}
       </div>
@@ -1177,7 +1178,7 @@ function JoinSettings({ server, onChanged }: { server: ServerInfo; onChanged: ()
     const sent = now;
     run(`${server.id}:save-join`, async () => {
       const r = await post(`/api/servers/${server.id}`, { visibility: vis, password, public_address: publicAddr, ls_listed: listed });
-      if (r.error) return toast(r.error, true);
+      if (r.error) return toast(serverText({ ...r }), true);
       // the address as saved (a trailing dot dropped, say)
       const saved = typeof r.public_address === "string" ? r.public_address : r.public_address === null ? "" : publicAddr;
       setPublicAddr(saved);
@@ -1185,11 +1186,11 @@ function JoinSettings({ server, onChanged }: { server: ServerInfo; onChanged: ()
       // (an uptime of 0 means it's unknown: a restart couldn't be told apart, so no bar)
       if (r.restart && server.uptime > 0) mark(server.id, server.uptime);
       // just put on the server list: what the list said after checking the server
-      if (r.listing && !r.listing.ok) toast(`Saved, but ${server.name} isn't on the server list yet: ${r.listing.error}`, true);
-      else if (r.listing?.ok) toast(`Saved. ${server.name} is on the Loner-Strike server list.`);
-      else toast(r.restart ? "Saved. Restart the server to use the new setting." : "Saved");
+      if (r.listing && !r.listing.ok) toast(tr("servers:joinSettings.savedButIsntOnThe", { server: server.name, error: r.listing.error }), true);
+      else if (r.listing?.ok) toast(tr("servers:joinSettings.savedIsOnTheLoner", { name: server.name }));
+      else toast(r.restart ? tr("servers:joinSettings.savedRestartTheServerTo") : tr("servers:joinSettings.saved"));
       onChanged();
-    }, server.host ? `Saving and uploading to ${server.name}…` : `Saving ${server.name}…`);
+    }, server.host ? tr("servers:joinSettings.savingAndUploadingTo", { name: server.name }) : tr("servers:joinSettings.saving", { name: server.name }));
   };
   const makePassword = () => {
     const w = ["alpha", "bravo", "delta", "echo", "foxtrot", "kilo", "lima", "oscar", "sierra", "tango", "victor", "zulu"];
@@ -1198,36 +1199,36 @@ function JoinSettings({ server, onChanged }: { server: ServerInfo; onChanged: ()
   return (
     <div className="panel">
       {/* (the tab's own heading already says Who can join) */}
-      <h3>Join settings</h3>
+      <h3>{tr("servers:joinSettings.joinSettings")}</h3>
       <div className="field">
-        <span>Who finds it<Info text={WHO_CAN_JOIN} /></span>
-        <div className="seg" role="group" aria-label="Who can join">
-          {VISIBILITY.filter((v) => v.id !== "lan" || !server.host || vis === "lan").map((v) => (
+        <span>{tr("servers:joinSettings.whoFindsIt")}<Info text={WHO_CAN_JOIN()} /></span>
+        <div className="seg" role="group" aria-label={tr("servers:tabs.whoCanJoin")}>
+          {VISIBILITY().filter((v) => v.id !== "lan" || !server.host || vis === "lan").map((v) => (
             <button key={v.id} type="button" aria-pressed={vis === v.id} onClick={() => setVis(v.id)}>{v.name}</button>
           ))}
         </div>
-        <small>{VISIBILITY.find((v) => v.id === vis)?.note}.</small>
+        <small>{VISIBILITY().find((v) => v.id === vis)?.note}.</small>
       </div>
       <label className="field">
-        <span>Join password<Info text="Players type this to get in. Leave it empty for no password. It takes effect as soon as you save, Join in this app uses it for you, and the invite below includes it." /></span>
+        <span>{tr("servers:joinSettings.joinPassword")}<Info text={tr("servers:joinSettings.playersTypeThisToGet")} /></span>
         <div className="row">
-          <input className="search" maxLength={24} placeholder="None" value={password} onChange={(e) => setPassword(e.target.value.replace(/[^A-Za-z0-9_-]/g, ""))} spellCheck={false} autoComplete="off" />
-          <button type="button" className="btn" onClick={makePassword}>Make one</button>
+          <input className="search" maxLength={24} placeholder={tr("servers:joinSettings.none")} value={password} onChange={(e) => setPassword(e.target.value.replace(/[^A-Za-z0-9_-]/g, ""))} spellCheck={false} autoComplete="off" />
+          <button type="button" className="btn" onClick={makePassword}>{tr("servers:joinSettings.makeOne")}</button>
         </div>
-        <small>Letters, numbers, - and _.</small>
+        <small>{tr("servers:joinSettings.lettersNumbersAnd")}</small>
       </label>
       <label className="field">
-        <span>Public address<Info text={PUBLIC_ADDRESS_INFO} /></span>
-        <input className="search" maxLength={253} placeholder="play.example.com" value={publicAddr} onChange={(e) => setPublicAddr(e.target.value.replace(/\s/g, "").toLowerCase())} spellCheck={false} autoComplete="off" />
-        <small>Optional.</small>
+        <span>{tr("servers:joinSettings.publicAddress")}<Info text={PUBLIC_ADDRESS_INFO()} /></span>
+        <input className="search" maxLength={253} placeholder={tr("servers:joinSettings.playExampleCom")} value={publicAddr} onChange={(e) => setPublicAddr(e.target.value.replace(/\s/g, "").toLowerCase())} spellCheck={false} autoComplete="off" />
+        <small>{tr("servers:joinSettings.optional")}</small>
       </label>
       <div className="setting">
-        <span className="name">On the Loner-Strike server list<span className="note">Shows in Find servers in Loner-Strike, so other players join with a click. It has to be reachable from the internet</span></span>
-        <Switch on={listed} label="On the Loner-Strike server list" onChange={setListed} />
+        <span className="name"><Trans t={tr} k="servers:joinSettings.onTheLonerStrikeServer" components={{ span: <span className="note" /> }} /></span>
+        <Switch on={listed} label={tr("servers:joinSettings.onTheLonerStrikeServer2")} onChange={setListed} />
       </div>
       <div className="row">
-        <BusyButton className="btn primary" busy={saving} label="Save" busyLabel={server.host ? "Saving and uploading…" : "Saving…"} onClick={save} />
-        {dirty && !saving && <span className="muted small-note">Unsaved changes</span>}
+        <BusyButton className="btn primary" busy={saving} label={tr("servers:joinSettings.save")} busyLabel={server.host ? tr("servers:joinSettings.savingAndUploading") : tr("servers:updates.saving")} onClick={save} />
+        {dirty && !saving && <span className="muted small-note">{tr("servers:joinSettings.unsavedChanges")}</span>}
       </div>
     </div>
   );
@@ -1240,7 +1241,7 @@ function HealthTab({ server, others, installed, act, rebuild, wipeRebuild, busy,
 }) {
   return (
     <div className="stack">
-      <SectionHead docs="server-upkeep" title="Health" note="Keeping the server up to date, safe and backed up, and repairing it when something's wrong." />
+      <SectionHead docs="server-upkeep" title={tr("servers:healthTab.health")} note={tr("servers:healthTab.keepingTheServerUpTo")} />
       {(server.loner || !server.imported) && <Updates server={server} act={act} busy={busy} onChanged={onChanged} />}
       {server.host && <SecurityPanel key={server.id} server={server} />}
       {!server.shared && <CrashPanel key={`crash-${server.id}`} server={server} />}
@@ -1249,7 +1250,7 @@ function HealthTab({ server, others, installed, act, rebuild, wipeRebuild, busy,
       {ON_THIS_COMPUTER ? (
         <Maintenance server={server} installed={installed} act={act} rebuild={rebuild} wipeRebuild={wipeRebuild} busy={busy} />
       ) : (
-        <p className="muted small-note">Backing up to a file, restoring a backup, repairs and deleting the server are done on the computer running Loner-Strike.</p>
+        <p className="muted small-note">{tr("servers:healthTab.backingUpToAFile")}</p>
       )}
     </div>
   );
@@ -1267,23 +1268,23 @@ function Updates({ server, act, busy, onChanged }: { server: ServerInfo; act: (a
     const r = await post(`/api/servers/${server.id}`, { auto_update: v });
     if (r.error) {
       setAuto(!v);
-      return toast(r.error, true);
+      return toast(serverText({ ...r }), true);
     }
-    toast(v ? "It updates by itself when nobody's playing" : "It updates only when you press Update now");
+    toast(v ? tr("servers:updates.itUpdatesByItselfWhen") : tr("servers:updates.itUpdatesOnlyWhenYou"));
     onChanged();
-  }, "Saving…");
+  }, tr("servers:updates.saving"));
   const running = server.state === "running";
   const upToDate = !server.updating && !server.update_queued && !server.outdated?.length;
   return (
     <div className="panel">
-      <h3>Updates</h3>
+      <h3>{tr("servers:updates.updates")}</h3>
       {server.loner && (
         <>
           <UpdateNote s={server} busy={busy("apply-updates")} onUpdate={() => applyUpdates(server)} />
-          {upToDate && <p className="muted small-note">Its Loner-Strike plugins and bot brain are up to date.</p>}
+          {upToDate && <p className="muted small-note">{tr("servers:updates.itsLonerStrikePluginsAnd")}</p>}
           <div className="setting">
-            <span className="name">Update by itself when nobody's playing<span className="note">After you update Loner-Strike, this server gets its new plugins and bot brain once it's empty (bots don't count). Off: only when you press Update now</span></span>
-            <Switch on={auto} disabled={busyKey(`${server.id}:auto-update`)} label="Update by itself when nobody's playing" onChange={setAutoUpdate} />
+            <span className="name"><Trans t={tr} k="servers:updates.updateByItselfWhenNobodys" components={{ span: <span className="note" /> }} /></span>
+            <Switch on={auto} disabled={busyKey(`${server.id}:auto-update`)} label={tr("servers:updates.updateByItselfWhenNobodys2")} onChange={setAutoUpdate} />
           </div>
         </>
       )}
@@ -1291,10 +1292,10 @@ function Updates({ server, act, busy, onChanged }: { server: ServerInfo; act: (a
         <ul className="upkeep">
           <li>
             <div>
-              <b>Update Valve's server files</b>
-              <p className="muted">Gets the latest version of the server from Valve. Your mods and settings stay.{running ? " Stop the server first." : ""}</p>
+              <b>{tr("servers:updates.updateValvesServerFiles")}</b>
+              <p className="muted">{tr("servers:updates.getsTheLatestVersionOf")}{running ? tr("servers:updates.stopTheServerFirst") : ""}</p>
             </div>
-            <BusyButton className="btn" busy={busy("update")} disabled={running || !!server.updating} label="Update" busyLabel="Updating…" onClick={() => act("update")} />
+            <BusyButton className="btn" busy={busy("update")} disabled={running || !!server.updating} label={tr("servers:updates.update")} busyLabel={tr("servers:servers.updating")} onClick={() => act("update")} />
           </li>
         </ul>
       )}
@@ -1311,43 +1312,43 @@ function ConsolePassword({ server }: { server: ServerInfo }) {
   const show = () => {
     if (shown !== null) return setShown(null);
     return run(`${server.id}:rcon:show`, async () => {
-      const r = await postJson<Reply>(`/api/servers/${server.id}/rcon-password/show`).catch((): Reply => ({ error: "Couldn't reach the app." }));
-      if (r.error) return toast(r.error, true);
+      const r = await postJson<Reply>(`/api/servers/${server.id}/rcon-password/show`).catch((): Reply => ({ error: tr("servers:post.couldntReachTheApp") }));
+      if (r.error) return toast(serverText({ ...r }), true);
       setShown(r.password ?? "");
-    }, `Getting ${server.name}'s console password…`);
+    }, tr("servers:consolePassword.gettingSConsolePassword", { name: server.name }));
   };
   const change = (password?: string) => run(`${server.id}:rcon`, async () => {
-    const r = await postJson<Reply>(`/api/servers/${server.id}/rcon-password`, password ? { password } : {}).catch((): Reply => ({ error: "Couldn't reach the app." }));
-    if (r.error) return toast(r.error, true);
+    const r = await postJson<Reply>(`/api/servers/${server.id}/rcon-password`, password ? { password } : {}).catch((): Reply => ({ error: tr("servers:post.couldntReachTheApp") }));
+    if (r.error) return toast(serverText({ ...r }), true);
     // (the phone never gets it back: it's shown on the computer)
     setShown(r.password ?? null);
     setTyped("");
-    toast("Console password changed");
-  }, `Changing ${server.name}'s console password…`);
+    toast(tr("servers:consolePassword.consolePasswordChanged"));
+  }, tr("servers:consolePassword.changingSConsolePassword", { name: server.name }));
   const changing = busy(`${server.id}:rcon`);
   // the phone makes a new random one; showing it or typing your own is done at the computer
   if (!ON_THIS_COMPUTER) {
     return (
       <div className="field">
-        <span>Console password<Info text="The RCON password, for running the server from tools like HLSW. The app sets a random one and uses it too; a change applies straight away." /></span>
+        <span>{tr("servers:consolePassword.consolePassword")}<Info text={tr("servers:consolePassword.theRconPasswordForRunning")} /></span>
         <div className="row">
-          <BusyButton className="btn small" busy={changing} label="Make a random one" busyLabel="Changing…" onClick={() => change()} />
+          <BusyButton className="btn small" busy={changing} label={tr("servers:consolePassword.makeARandomOne")} busyLabel={tr("servers:consolePassword.changing")} onClick={() => change()} />
         </div>
-        <small>To see it or type your own, use the computer running Loner-Strike.</small>
+        <small>{tr("servers:consolePassword.toSeeItOrType")}</small>
       </div>
     );
   }
   return (
     <div className="field">
-      <span>Console password<Info text="The RCON password, for running the server from tools like HLSW. The app sets a random one and uses it too; a change applies straight away." /></span>
+      <span>{tr("servers:consolePassword.consolePassword")}<Info text={tr("servers:consolePassword.theRconPasswordForRunning")} /></span>
       <div className="row">
         <code className="secret">{shown ?? "••••••••••••"}</code>
-        <BusyButton className="btn small" busy={busy(`${server.id}:rcon:show`)} label={shown === null ? "Show" : "Hide"} busyLabel="Showing…" onClick={show} />
-        <BusyButton className="btn small" busy={changing} label="Make a random one" busyLabel="Changing…" onClick={() => change()} />
+        <BusyButton className="btn small" busy={busy(`${server.id}:rcon:show`)} label={shown === null ? tr("servers:consolePassword.show") : tr("servers:consolePassword.hide")} busyLabel={tr("servers:consolePassword.showing")} onClick={show} />
+        <BusyButton className="btn small" busy={changing} label={tr("servers:consolePassword.makeARandomOne")} busyLabel={tr("servers:consolePassword.changing")} onClick={() => change()} />
       </div>
       <form className="row" onSubmit={(e) => { e.preventDefault(); if (typed.length >= 8) change(typed); }}>
-        <input className="search" placeholder="Or type your own (8 to 32 characters)" maxLength={32} value={typed} onChange={(e) => setTyped(e.target.value.replace(/[^A-Za-z0-9_-]/g, ""))} spellCheck={false} autoComplete="off" />
-        <BusyButton className="btn small" busy={changing} label="Set" busyLabel="Setting…" disabled={typed.length < 8} onClick={() => change(typed)} />
+        <input className="search" placeholder={tr("servers:consolePassword.orTypeYourOwn8")} maxLength={32} value={typed} onChange={(e) => setTyped(e.target.value.replace(/[^A-Za-z0-9_-]/g, ""))} spellCheck={false} autoComplete="off" />
+        <BusyButton className="btn small" busy={changing} label={tr("servers:consolePassword.set")} busyLabel={tr("servers:consolePassword.setting")} disabled={typed.length < 8} onClick={() => change(typed)} />
       </form>
     </div>
   );
@@ -1366,23 +1367,23 @@ function CopyMods({ server, others, onStarted }: { server: ServerInfo; others: S
   // a running server on this computer has its files open: the install is refused
   const localRunning = !server.host && server.state === "running";
   const copy = () => run(`${server.id}:copy-mods`, async () => {
-    if (!missing.length) return toast(`${server.name} already has everything ${source.name} has.`);
+    if (!missing.length) return toast(tr("servers:copyMods.alreadyHasEverythingHas", { server: server.name, source: source.name }));
     const r = await post("/api/setup/install", { hl: server.dir, games: [server.game], components: missing });
-    if (r.error) return toast(r.error, true);
-    onStarted(`Copying ${missing.length} mod${missing.length === 1 ? "" : "s"} from ${source.name}…`);
-  }, `Copying mods to ${server.name}…`);
+    if (r.error) return toast(serverText({ ...r }), true);
+    onStarted(tr("servers:copyMods.copying", { count: missing.length, server: source.name }));
+  }, tr("servers:copyMods.copyingModsTo", { name: server.name }));
   return (
     <div className="panel">
-      <h3>Copy mods from another server</h3>
-      <p className="muted measure">Installs the modes and add-ons another server has and this one doesn't. Nothing on this server is removed, and its settings stay.{server.host ? " New mods load after a restart." : ""}</p>
+      <h3>{tr("servers:copyMods.copyModsFromAnotherServer")}</h3>
+      <p className="muted measure">{tr("servers:copyMods.installsTheModesAndAdd")}{server.host ? tr("servers:copyMods.newModsLoadAfterA") : ""}</p>
       <div className="row">
-        <select value={source.id} onChange={(e) => setFrom(e.target.value)} aria-label="Copy from">
+        <select value={source.id} onChange={(e) => setFrom(e.target.value)} aria-label={tr("servers:copyMods.copyFrom")}>
           {sources.map((o) => <option key={o.id} value={o.id}>{o.name}</option>)}
         </select>
-        <span className="muted small-note">{missing.length ? `${missing.length} to add` : "Nothing to add"}</span>
-        <BusyButton className="btn" busy={busy(`${server.id}:copy-mods`)} label="Copy mods" busyLabel="Starting…" disabled={!missing.length || localRunning} onClick={copy} />
+        <span className="muted small-note">{missing.length ? tr("servers:copyMods.toAdd", { count: missing.length }) : tr("servers:copyMods.nothingToAdd")}</span>
+        <BusyButton className="btn" busy={busy(`${server.id}:copy-mods`)} label={tr("servers:copyMods.copyMods")} busyLabel={tr("servers:servers.starting")} disabled={!missing.length || localRunning} onClick={copy} />
       </div>
-      {localRunning && missing.length > 0 && <p className="muted small-note">Stop the server first.</p>}
+      {localRunning && missing.length > 0 && <p className="muted small-note">{tr("servers:addLoner.stopTheServerFirst")}</p>}
     </div>
   );
 }
@@ -1392,14 +1393,13 @@ function BackupPanel({ server, others, onChanged }: { server: ServerInfo; others
   const [open, setOpen] = useState<"backup" | "restore" | null>(null);
   return (
     <div className="panel">
-      <h3>Backup</h3>
+      <h3>{tr("servers:backupPanel.backup")}</h3>
       <p className="muted measure">
-        Saves this server's settings, admins, bans, map rotation, your own plugins and maps, and which mods it has to one file. Restore it after a reinstall, on another
-        computer, or onto a Linux server.
+        {tr("servers:backupPanel.savesThisServersSettingsAdmins")}
       </p>
       <div className="row">
-        <button className="btn" onClick={() => setOpen("backup")}>Back up this server</button>
-        <button className="btn" onClick={() => setOpen("restore")}>Restore a backup</button>
+        <button className="btn" onClick={() => setOpen("backup")}>{tr("servers:backupPanel.backUpThisServer")}</button>
+        <button className="btn" onClick={() => setOpen("restore")}>{tr("servers:servers.restoreABackup")}</button>
       </div>
       {open === "backup" && <BackupSheet only={[server.id]} onClose={() => setOpen(null)} />}
       {open === "restore" && <RestoreSheet to={{ where: "server", id: server.id }} servers={[server, ...others]} onClose={() => setOpen(null)} onChanged={onChanged} />}
@@ -1434,7 +1434,7 @@ function SecurityPanel({ server }: { server: ServerInfo }) {
     } catch (e) {
       // (refused or not there: an app older than this page, until it restarts)
       const status = (e as { status?: number })?.status;
-      setError(status === 404 || status === 403 ? "This copy of Loner-Strike can't check that yet. Restart it, then check again." : "Couldn't reach the app.");
+      setError(status === 404 || status === 403 ? tr("servers:securityPanel.thisCopyOfLonerStrike") : tr("servers:post.couldntReachTheApp"));
     } finally {
       setChecking(false);
     }
@@ -1443,17 +1443,17 @@ function SecurityPanel({ server }: { server: ServerInfo }) {
     void check();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [server.id]);
-  const fixLabel = (f: string) => (f === "reboot" ? "Restart the machine" : f === "logs" ? "Clean up logs now" : f === "passwords" ? "Turn off password logins" : "Fix it");
-  const fixDone = (f: string) => (f === "logs" ? "Logs cleaned up." : f === "passwords" ? "Password logins turned off." : "Fixed.");
+  const fixLabel = (f: string) => (f === "reboot" ? tr("servers:securityPanel.restartTheMachine") : f === "logs" ? tr("servers:securityPanel.cleanUpLogsNow") : f === "passwords" ? tr("servers:securityPanel.turnOffPasswordLogins") : tr("servers:securityPanel.fixIt"));
+  const fixDone = (f: string) => (f === "logs" ? tr("servers:securityPanel.logsCleanedUp") : f === "passwords" ? tr("servers:securityPanel.passwordLoginsTurnedOff") : tr("servers:securityPanel.fixed"));
   const fix = async (item: SecurityItem) => {
-    if (item.fix === "reboot" && !(await ask(`Restart the machine ${server.host} now? The server goes down for a minute or two and starts again by itself. Do it when nobody's playing.`, { ok: "Restart the machine", danger: true }))) return;
-    if (item.fix === "passwords" && !(await ask("Turn off SSH password logins? Loner-Strike and anyone with your key still get in. If you ever log in to this machine with a password yourself, set up a key first.", { ok: "Turn off password logins", danger: true }))) return;
+    if (item.fix === "reboot" && !(await ask(tr("servers:securityPanel.restartTheMachineNowThe", { host: server.host }), { ok: tr("servers:securityPanel.restartTheMachine"), danger: true }))) return;
+    if (item.fix === "passwords" && !(await ask(tr("servers:securityPanel.turnOffSshPasswordLogins"), { ok: tr("servers:securityPanel.turnOffPasswordLogins"), danger: true }))) return;
     run(`${server.id}:security:${item.id}`, async () => {
     type FixReply = { items?: SecurityItem[]; rebooting?: boolean; error?: string };
-    const r = await postJson<FixReply>(`/api/servers/${server.id}/security/fix`, { item: item.fix }).catch((): FixReply => ({ error: "Couldn't reach the app." }));
-    if (r.error) return toast(r.error, true);
+    const r = await postJson<FixReply>(`/api/servers/${server.id}/security/fix`, { item: item.fix }).catch((): FixReply => ({ error: tr("servers:post.couldntReachTheApp") }));
+    if (r.error) return toast(serverText({ ...r }), true);
     if (r.rebooting) {
-      toast(`${server.host} is restarting.`);
+      toast(tr("servers:securityPanel.isRestarting", { host: server.host }));
       setItems(null);
       setRestarting(true);
       recheck.current = window.setTimeout(() => void check(), 120000);
@@ -1461,30 +1461,30 @@ function SecurityPanel({ server }: { server: ServerInfo }) {
     }
     if (r.items) setItems(r.items);
     toast(fixDone(item.fix ?? ""));
-    }, item.fix === "reboot" ? "Restarting the machine…" : item.fix === "logs" ? "Cleaning up logs…" : "Fixing it on the machine…");
+    }, item.fix === "reboot" ? tr("servers:securityPanel.restartingTheMachine") : item.fix === "logs" ? tr("servers:securityPanel.cleaningUpLogs") : tr("servers:securityPanel.fixingItOnTheMachine"));
   };
   const bad = (items ?? []).filter((i) => !i.ok);
   return (
     <div className="panel">
       <div className="row between">
-        <h3>Security and health</h3>
-        <BusyButton className="btn small" busy={checking} label="Check again" busyLabel="Checking…" onClick={() => void check()} />
+        <h3>{tr("servers:securityPanel.securityAndHealth")}</h3>
+        <BusyButton className="btn small" busy={checking} label={tr("servers:securityPanel.checkAgain")} busyLabel={tr("servers:state.checking")} onClick={() => void check()} />
       </div>
       {error && <p className="err-text small-note">{error}</p>}
-      {restarting && !items && <p className="muted small-note">{server.host} is restarting. It's checked again in two minutes, or click Check again once it's back.</p>}
-      {!items && !error && !restarting && <p className="muted small-note"><span className="spinner" aria-hidden="true" />Checking the machine…</p>}
+      {restarting && !items && <p className="muted small-note">{tr("servers:securityPanel.isRestartingItsCheckedAgain", { host: server.host })}</p>}
+      {!items && !error && !restarting && <p className="muted small-note"><span className="spinner" aria-hidden="true" />{tr("servers:securityPanel.checkingTheMachine")}</p>}
       {items && (
         <>
-          <p className="muted small-note">{bad.length ? `${bad.length} ${bad.length === 1 ? "thing needs" : "things need"} a look.` : "Everything Loner-Strike checks looks right."}</p>
+          <p className="muted small-note">{bad.length ? tr("servers:securityPanel.needLook", { count: bad.length }) : tr("servers:securityPanel.everythingLonerStrikeChecksLooks")}</p>
           <ul className="upkeep security-list">
             {items.map((i) => (
               <li key={i.id}>
                 <div>
-                  <b>{i.label}</b> <span className={`live${i.ok ? " on" : ""} inline`}>{i.ok ? "Good" : "Needs a look"}</span>
+                  <b>{i.label}</b> <span className={`live${i.ok ? " on" : ""} inline`}>{i.ok ? tr("servers:securityPanel.good") : tr("servers:securityPanel.needsALook")}</span>
                   {!i.ok && <p className="muted">{i.why}</p>}
                 </div>
                 {!i.ok && i.fix && (
-                  <BusyButton className="btn small" busy={busy(`${server.id}:security:${i.id}`)} label={fixLabel(i.fix)} busyLabel={i.fix === "reboot" ? "Restarting…" : i.fix === "logs" ? "Cleaning up…" : "Fixing…"} onClick={() => fix(i)} />
+                  <BusyButton className="btn small" busy={busy(`${server.id}:security:${i.id}`)} label={fixLabel(i.fix)} busyLabel={i.fix === "reboot" ? tr("servers:serverPage.restarting") : i.fix === "logs" ? tr("servers:securityPanel.cleaningUp") : tr("servers:securityPanel.fixing")} onClick={() => fix(i)} />
                 )}
               </li>
             ))}
@@ -1500,33 +1500,33 @@ function Maintenance({ server, installed, act, rebuild, wipeRebuild, busy }: { s
   const running = server.state === "running";
   return (
     <div className="panel">
-      <h3>Repair or remove</h3>
-      {server.updating ? <p className="muted">Its Loner-Strike updates are going in now.</p> : running && (server.host || server.loner) && <p className="muted">Stop the server first to {server.host ? "rebuild" : "reinstall"} it.</p>}
+      <h3>{tr("servers:maintenance.repairOrRemove")}</h3>
+      {server.updating ? <p className="muted">{tr("servers:maintenance.itsLonerStrikeUpdatesAre")}</p> : running && (server.host || server.loner) && <p className="muted">{server.host ? tr("servers:maintenance.stopToRebuild") : tr("servers:maintenance.stopToReinstall")}</p>}
       <ul className="upkeep">
         {server.loner && !server.host && (
           <li>
-            <div><b>Reinstall Loner-Strike and its mods</b><p className="muted">Reinstalls Metamod-P, AMX Mod X, ReGameDLL{installed.length > 2 ? ` and the ${installed.length - 2} extra mode${installed.length === 3 ? "" : "s"} and add-ons on it` : " and the built-in modes"}. Fixes a server that won't start or lost its mods. Settings, admins and maps stay.</p></div>
-            <BusyButton className="btn" busy={busy("reinstall")} disabled={running || !!server.updating} label="Reinstall" busyLabel="Reinstalling…" onClick={rebuild} />
+            <div><b>{tr("servers:maintenance.reinstallLonerStrikeAndIts")}</b><p className="muted">{installed.length > 2 ? tr("servers:maintenance.reinstallsExtra", { count: installed.length - 2 }) : tr("servers:maintenance.reinstallsBuiltIn")}</p></div>
+            <BusyButton className="btn" busy={busy("reinstall")} disabled={running || !!server.updating} label={tr("servers:maintenance.reinstall")} busyLabel={tr("servers:maintenance.reinstalling")} onClick={rebuild} />
           </li>
         )}
         {server.host && (
           <li>
-            <div><b>Wipe and rebuild</b><p className="muted">Try Repair in the <TabLink tab="mods">Mods</TabLink> tab first. Deletes everything in its folder on {server.host} (settings, admins, bans, stats and added maps) and sets it up again like when you made it. For a server that won't start or is badly broken. Takes 5 to 15 minutes.</p></div>
-            <BusyButton className="btn danger" busy={busy("rebuild")} disabled={running || !!server.updating} label="Wipe and rebuild" busyLabel="Wiping…" onClick={wipeRebuild} />
+            <div><b>{tr("servers:servers.wipeAndRebuild")}</b><p className="muted"><Trans t={tr} k="servers:maintenance.tryRepairInTheMods" vars={{ host: server.host }} components={{ TabLink: <TabLink tab="mods">{""}</TabLink> }} /></p></div>
+            <BusyButton className="btn danger" busy={busy("rebuild")} disabled={running || !!server.updating} label={tr("servers:servers.wipeAndRebuild")} busyLabel={tr("servers:servers.wiping")} onClick={wipeRebuild} />
           </li>
         )}
         <li>
           <div>
-            <b>{server.imported ? "Remove from Loner-Strike" : "Delete the server"}</b>
+            <b>{server.imported ? tr("servers:maintenance.removeFromLonerStrike") : tr("servers:maintenance.deleteTheServer")}</b>
             <p className="muted">
               {server.imported
-                ? "Takes it off the list. Its folder stays where it is."
+                ? tr("servers:maintenance.takesItOffTheList")
                 : server.host
-                  ? `Stops it and deletes its folder on ${server.host}. The machine itself keeps running (and costing money) until you delete it at your provider.`
-                  : "Deletes its folder, maps, settings and admins. Your own game isn't touched."}
+                  ? tr("servers:maintenance.stopsItAndDeletesIts", { host: server.host })
+                  : tr("servers:maintenance.deletesItsFolderMapsSettings")}
             </p>
           </div>
-          <BusyButton className="btn danger" busy={busy("delete")} disabled={!!server.updating} label={server.imported ? "Remove" : "Delete"} busyLabel={server.imported ? "Removing…" : "Deleting…"} onClick={() => act("delete")} />
+          <BusyButton className="btn danger" busy={busy("delete")} disabled={!!server.updating} label={server.imported ? tr("servers:maintenance.remove") : tr("servers:maintenance.delete")} busyLabel={server.imported ? tr("servers:servers.removing") : tr("servers:servers.deleting")} onClick={() => act("delete")} />
         </li>
       </ul>
     </div>
@@ -1571,48 +1571,48 @@ function Console({ server }: { server: ServerInfo }) {
     const c = cmd.trim();
     if (!c || server.state !== "running") return;
     const r = await post(`/api/servers/${server.id}/console/send`, { command: c });
-    if (r.error) return toast(r.error, true);
+    if (r.error) return toast(serverText({ ...r }), true);
     setCmd("");
     setSent((l) => [...l, `] ${c}`, ...(r.reply?.trim() ? r.reply.trim().split("\n") : [])].slice(-200));
   });
-  const copy = async () => toast((await copyText(shown.filter((l) => l.trim()).join("\n"))) ? "Console copied." : "Couldn't copy it.", false);
+  const copy = async () => toast((await copyText(shown.filter((l) => l.trim()).join("\n"))) ? tr("servers:console.consoleCopied") : tr("servers:console.couldntCopyIt"), false);
   return (
     <div className="panel">
       <div className="row between">
-        <h3>Console</h3>
+        <h3>{tr("servers:console.console")}</h3>
         <div className="console-tools">
           <label className="follow-toggle small-note">
-            <input type="checkbox" checked={follow} onChange={(e) => setFollow(e.target.checked)} /> Follow new lines
+            <input type="checkbox" checked={follow} onChange={(e) => setFollow(e.target.checked)} /> {tr("servers:console.followNewLines")}
           </label>
-          <button type="button" className="btn small" disabled={!shown.length} onClick={() => void copy()}>Copy</button>
-          <button type="button" className="btn small" disabled={!shown.length} title="Clears what's shown here; the server's log stays" onClick={clear}>Clear</button>
+          <button type="button" className="btn small" disabled={!shown.length} onClick={() => void copy()}>{tr("servers:console.copy")}</button>
+          <button type="button" className="btn small" disabled={!shown.length} title={tr("servers:console.clearsWhatsShownHereThe")} onClick={clear}>{tr("servers:console.clear")}</button>
         </div>
       </div>
       <div className="console" ref={box} role="log" aria-live="off">
         {shown.length
           ? shown.filter((l) => l.trim()).map((l, i) => <ConsoleLine key={i} line={l} />)
           : failed
-            ? "Can't read the console right now."
+            ? tr("servers:console.cantReadTheConsoleRight")
             : clearedAfter !== null
-              ? <span className="cl cl-sys">Cleared. New lines show up here.</span>
+              ? <span className="cl cl-sys">{tr("servers:console.clearedNewLinesShowUp")}</span>
             : server.state === "running"
-              ? "Waiting for the server's console…"
-              : "Nothing yet. Start the server to see its console."}
+              ? tr("servers:console.waitingForTheServersConsole")
+              : tr("servers:console.nothingYetStartTheServer")}
       </div>
-      {failed && shown.length > 0 && <p className="muted small-note">Can't read the console right now. These are the last lines it showed.</p>}
-      {server.shared && <p className="muted small-note">{server.shared.role === "admin" ? "Most commands work, sent one at a time. Passwords, keys, running files, admins and plugins stay with the owner." : "A Moderator's commands: say, kick, ban for up to 7 days, change the map, status. Suggestions show only those."}</p>}
+      {failed && shown.length > 0 && <p className="muted small-note">{tr("servers:console.cantReadTheConsoleRight2")}</p>}
+      {server.shared && <p className="muted small-note">{server.shared.role === "admin" ? tr("servers:console.mostCommandsWorkSentOne") : tr("servers:console.aModeratorsCommandsSayKick")}</p>}
       <form className="row console-form" onSubmit={(e) => { e.preventDefault(); send(); }}>
         <ConsoleInput serverId={server.id} running={server.state === "running"} value={cmd} onChange={setCmd} />
         <button
           className="btn"
           type="submit"
           disabled={server.state !== "running"}
-          title={server.state !== "running" ? "Start the server first" : undefined}
+          title={server.state !== "running" ? tr("servers:console.startTheServerFirst") : undefined}
           aria-describedby={server.state !== "running" ? `console-why-${server.id}` : undefined}
         >
-          Send
+          {tr("servers:console.send")}
         </button>
-        {server.state !== "running" && <span id={`console-why-${server.id}`} className="muted small-note">Start the server first</span>}
+        {server.state !== "running" && <span id={`console-why-${server.id}`} className="muted small-note">{tr("servers:console.startTheServerFirst")}</span>}
       </form>
     </div>
   );
@@ -1640,15 +1640,15 @@ function ConsoleLine({ line }: { line: string }) {
     const team = m[2] ? (m[2].includes("Counter") ? "ct" : m[2].includes("Terrorist") ? "t" : "spec") : "";
     return (
       <div className="cl cl-chat">
-        {m[1] && <span className="cl-tag cl-tag-dead">dead</span>}
-        {team && <span className={`cl-tag cl-tag-${team}`}>{team === "ct" ? "CT" : team === "t" ? "T" : "Spec"}</span>}
+        {m[1] && <span className="cl-tag cl-tag-dead">{tr("servers:consoleLine.dead")}</span>}
+        {team && <span className={`cl-tag cl-tag-${team}`}>{team === "ct" ? tr("servers:consoleLine.ct") : team === "t" ? tr("servers:consoleLine.t") : tr("servers:consoleLine.spec")}</span>}
         <span className={`cl-who${team ? ` cl-who-${team}` : ""}`}>{m[3]}</span>
         <span className="cl-say">{m[4]}</span>
       </div>
     );
   }
   const k = KILL_LINE.exec(line);
-  if (k) return <div className="cl cl-kill"><b>{k[1]}</b> killed <b>{k[2]}</b>{k[3] && <span className="cl-weapon">{k[3]}</span>}</div>;
+  if (k) return <div className="cl cl-kill"><b>{k[1]}</b> {tr("servers:consoleLine.killed")} <b>{k[2]}</b>{k[3] && <span className="cl-weapon">{k[3]}</span>}</div>;
   if (/\b(error|failed|couldn't|can't|unknown command|bad rcon)\b/i.test(line)) return <div className="cl cl-err">{line}</div>;
   if (JOIN_LINE.test(line)) return <div className="cl cl-join">{line}</div>;
   if (LEAVE_LINE.test(line)) return <div className="cl cl-leave">{line}</div>;
@@ -1682,7 +1682,7 @@ function NewServer({ servers, games, onClose, onGuide, onCreated }: { servers: S
   const [user, setUser] = useState("");
   const [key, setKey] = useState("");
   // the machine as first seen: its fingerprint to confirm before anything is set up
-  const [probe, setProbe] = useState<{ fingerprint: string; known: boolean; arch: string; x86: boolean; used: { port: number; by: string }[] } | null>(null);
+  const [probe, setProbe] = useState<{ fingerprint: string; known: boolean; arch: string; x86: boolean; used: { port: number; by: string; hltv?: boolean }[] } | null>(null);
   // its game port on that machine: the first free one, or one the player picks
   const [port, setPort] = useState("");
   // machines the app's servers are on already: picked instead of typing it all again
@@ -1711,7 +1711,7 @@ function NewServer({ servers, games, onClose, onGuide, onCreated }: { servers: S
   const filled = !!(name.trim() || host || key || password);
   const close = async () => {
     if (sending) return;
-    if (!filled || (await ask("Close without making the server? What you typed here is lost.", { ok: "Close without making it", danger: true }))) onClose();
+    if (!filled || (await ask(tr("servers:newServer.closeWithoutMakingTheServer"), { ok: tr("servers:newServer.closeWithoutMakingIt"), danger: true }))) onClose();
   };
   const machineChanged = () => {
     setProbe(null);
@@ -1733,24 +1733,24 @@ function NewServer({ servers, games, onClose, onGuide, onCreated }: { servers: S
   const check = () => run("new-server:check", async () => {
     setProbe(null);
     setCheckErr("");
-    type Probe = { error?: string; fingerprint?: string; known?: boolean; arch?: string; x86?: boolean; port?: number | null; used?: { port: number; by: string }[] };
-    const r = await postJson<Probe>("/api/servers/remote/probe", { name, game, host, user, key }).catch((): Probe => ({ error: "Couldn't reach the app." }));
-    if (r.error || !r.fingerprint) return setCheckErr(r.error || "Couldn't check the server.");
+    type Probe = { error?: string; fingerprint?: string; known?: boolean; arch?: string; x86?: boolean; port?: number | null; used?: { port: number; by: string; hltv?: boolean }[] };
+    const r = await postJson<Probe>("/api/servers/remote/probe", { name, game, host, user, key }).catch((): Probe => ({ error: tr("servers:post.couldntReachTheApp") }));
+    if (r.error || !r.fingerprint) return setCheckErr(r.error || tr("servers:newServer.couldntCheckTheServer"));
     setProbe({ fingerprint: r.fingerprint, known: !!r.known, arch: r.arch ?? "", x86: !!r.x86, used: r.used ?? [] });
     setPort(r.port ? String(r.port) : "");
-  }, `Connecting to ${host}…`);
+  }, tr("servers:newServer.connectingTo", { host }));
   const pickKey = async () => {
     const r = await post("/api/servers/pick-key");
-    if (r.error) return toast(r.error, true);
+    if (r.error) return toast(serverText({ ...r }), true);
     if (r.path) {
       setKey(String(r.path));
       machineChanged();
     }
   };
   const templates = [
-    ...(games.includes(game) ? [{ id: "local", name: "My game", note: "Same modes, settings, admins and maps as your own game" }] : []),
-    ...servers.filter((s) => s.game === game && s.ready && !s.shared).map((s) => ({ id: s.id, name: s.name, note: "Copy this server's setup" })),
-    { id: "fresh", name: "Start fresh", note: "The basics: classic, deathmatch, knife, surf and the other built-in modes" },
+    ...(games.includes(game) ? [{ id: "local", name: tr("servers:newServer.myGame"), note: tr("servers:newServer.sameModesSettingsAdminsAnd") }] : []),
+    ...servers.filter((s) => s.game === game && s.ready && !s.shared).map((s) => ({ id: s.id, name: s.name, note: tr("servers:newServer.copyThisServersSetup") })),
+    { id: "fresh", name: tr("servers:newServer.startFresh"), note: tr("servers:newServer.theBasicsClassicDeathmatchKnife") },
   ];
   const create = () => run("new-server:make", async () => {
     setMakeErr("");
@@ -1760,38 +1760,37 @@ function NewServer({ servers, games, onClose, onGuide, onCreated }: { servers: S
     if (r.error) return setMakeErr(r.error);
     // the setup runs inside the app: closing this window is fine, quitting stops it
     toast(where === "vps"
-      ? `Setting up on ${host}. It takes 5 to 15 minutes. Keep Loner-Strike open until it's done.`
-      : "Setting up the server. It takes a few minutes. Keep Loner-Strike open until it's done.");
+      ? tr("servers:newServer.settingUpOnItTakes", { host })
+      : tr("servers:newServer.settingUpTheServerIt"));
     onCreated();
-  }, where === "vps" ? `Starting the setup on ${host}…` : "Starting the server setup…");
+  }, where === "vps" ? tr("servers:newServer.startingTheSetupOn", { host }) : tr("servers:newServer.startingTheServerSetup"));
 
   // why Make the server can't be pressed yet
   const portBad = where === "vps" && !!probe && (!/^\d+$/.test(port) || Number(port) < 27015 || Number(port) > 27019 || probe.used.some((u) => u.port === Number(port)));
-  const why = where === "vps" && !probe ? "Check the machine first." : where === "vps" && probe && !probe.x86 ? "This machine can't run the server." : portBad ? "Pick a free port." : !name.trim() ? "Give it a name." : "";
+  const why = where === "vps" && !probe ? tr("servers:newServer.checkTheMachineFirst") : where === "vps" && probe && !probe.x86 ? tr("servers:newServer.thisMachineCantRunThe") : portBad ? tr("servers:newServer.pickAFreePort") : !name.trim() ? tr("servers:newServer.giveItAName") : "";
   return (
-    <Sheet label="New server" onClose={close} className="sheet new-server">
+    <Sheet label={tr("servers:newServer.newServer")} onClose={close} className="sheet new-server">
       <div className="sheet-body">
-        <h2>New server</h2>
+        <h2>{tr("servers:newServer.newServer")}</h2>
         {ON_THIS_COMPUTER && (
           <div className="field">
-            <span>Where it runs<Info text={`This computer: ${RUNS_WHILE.replace("A server on this computer runs", "it runs")} A Linux server is a machine you rent (a VPS, like Oracle's free tier) that runs it all the time; the app sets it up over SSH with your key.`} /></span>
-            <div className="seg" role="group" aria-label="Where it runs">
-              <button type="button" aria-pressed={where === "here"} onClick={() => setWhere("here")}>This computer</button>
-              <button type="button" aria-pressed={where === "vps"} onClick={() => { setWhere("vps"); if (vis === "lan") setVis("unlisted"); }}>A Linux server (VPS)</button>
+            <span>{tr("servers:newServer.whereItRuns")}<Info text={tr("servers:newServer.thisComputerALinuxServer")} /></span>
+            <div className="seg" role="group" aria-label={tr("servers:newServer.whereItRuns")}>
+              <button type="button" aria-pressed={where === "here"} onClick={() => setWhere("here")}>{tr("servers:newServer.thisComputer")}</button>
+              <button type="button" aria-pressed={where === "vps"} onClick={() => { setWhere("vps"); if (vis === "lan") setVis("unlisted"); }}>{tr("servers:newServer.aLinuxServerVps")}</button>
             </div>
           </div>
         )}
         {where === "vps" && (
           <>
             <p className="muted small-note">
-              Don't have a machine or SSH key yet?{" "}
-              <button type="button" className="link inline" onClick={async () => { if (!filled || (await ask("Close this and open the guide? What you typed here is lost.", { ok: "Open the guide" }))) onGuide(); }}>See the guide</button>
+              <Trans t={tr} k="servers:newServer.dontHaveAMachineOr" components={{ button: <button type="button" className="link inline" onClick={async () => { if (!filled || (await ask(tr("servers:newServer.closeThisAndOpenThe"), { ok: tr("servers:newServer.openTheGuide") }))) onGuide(); }} /> }} />
             </p>
             {machines.length > 0 && (
               <label className="field">
-                <span>Use a machine you already have<Info text="Another server on the same machine: it gets its own port there. The address, user and key are filled in from the server that's on it." /></span>
-                <select value="" onChange={(e) => useMachine(e.target.value)} aria-label="Use a machine you already have">
-                  <option value="">Pick one, or type a new machine below</option>
+                <span>{tr("servers:newServer.useAMachineYouAlready")}<Info text={tr("servers:newServer.anotherServerOnTheSame")} /></span>
+                <select value="" onChange={(e) => useMachine(e.target.value)} aria-label={tr("servers:newServer.useAMachineYouAlready")}>
+                  <option value="">{tr("servers:newServer.pickOneOrTypeA")}</option>
                   {machines.map((m, i) => (
                     <option key={`${m.host}-${i}`} value={i}>{m.host} ({m.servers.map((x) => x.name).join(", ")})</option>
                   ))}
@@ -1799,28 +1798,28 @@ function NewServer({ servers, games, onClose, onGuide, onCreated }: { servers: S
               </label>
             )}
             <label className="field">
-              <span>Address<Info text="The machine's public IP address or host name, from your hosting provider's page." /></span>
-              <input ref={hostBox} className="search" placeholder="Like 146.235.20.10" value={host} onChange={(e) => { setHost(cleanHost(e.target.value)); machineChanged(); }} spellCheck={false} />
+              <span>{tr("servers:newServer.address")}<Info text={tr("servers:newServer.theMachinesPublicIpAddress")} /></span>
+              <input ref={hostBox} className="search" placeholder={tr("servers:newServer.like1462352010")} value={host} onChange={(e) => { setHost(cleanHost(e.target.value)); machineChanged(); }} spellCheck={false} />
             </label>
             <label className="field">
-              <span>User<Info text="The account you log in with over SSH: ubuntu on Oracle and AWS, root on Hetzner, DigitalOcean and Vultr. It needs to be root or able to use sudo." /></span>
-              <input className="search" placeholder="ubuntu or root" value={user} onChange={(e) => { setUser(e.target.value.trim()); machineChanged(); }} spellCheck={false} />
-              {user === "root" && <small>Works. The game server then runs as root too; the full guide on GitHub shows how to add a separate user if you'd rather it didn't.</small>}
+              <span>{tr("servers:newServer.user")}<Info text={tr("servers:newServer.theAccountYouLogIn")} /></span>
+              <input className="search" placeholder={tr("servers:newServer.ubuntuOrRoot")} value={user} onChange={(e) => { setUser(e.target.value.trim()); machineChanged(); }} spellCheck={false} />
+              {user === "root" && <small>{tr("servers:newServer.worksTheGameServerThen")}</small>}
             </label>
             <div className="field">
-              <span>SSH key<Info text="The private key you log in with (the file without .pub), usually in the .ssh folder in your home folder. It stays on this computer; the app uses it to connect." /></span>
+              <span>{tr("servers:newServer.sshKey")}<Info text={tr("servers:newServer.thePrivateKeyYouLog")} /></span>
               <div className="row">
-                <input className="search grow" placeholder="Pick your key file" value={key} onChange={(e) => { setKey(e.target.value); machineChanged(); }} spellCheck={false} />
-                <button className="btn" type="button" onClick={pickKey}>Browse</button>
+                <input className="search grow" placeholder={tr("servers:newServer.pickYourKeyFile")} value={key} onChange={(e) => { setKey(e.target.value); machineChanged(); }} spellCheck={false} />
+                <button className="btn" type="button" onClick={pickKey}>{tr("servers:newServer.browse")}</button>
               </div>
             </div>
             <div className="field">
-              <span>Machine's identity<Info text="Every SSH server has a fingerprint. Checking it once makes sure you're connected to your machine and not something pretending to be it; the app then refuses to connect if it ever changes." /></span>
+              <span>{tr("servers:newServer.machinesIdentity")}<Info text={tr("servers:newServer.everySshServerHasA")} /></span>
               {!probe ? (
                 <>
                   <div className="row">
-                    <BusyButton className="btn" busy={checking} disabled={!host || !key || !user} label="Check the machine" busyLabel="Connecting…" onClick={check} />
-                    {(!host || !key || !user) && <span className="muted small-note">Fill in the address, user and key first.</span>}
+                    <BusyButton className="btn" busy={checking} disabled={!host || !key || !user} label={tr("servers:newServer.checkTheMachine")} busyLabel={tr("servers:newServer.connecting")} onClick={check} />
+                    {(!host || !key || !user) && <span className="muted small-note">{tr("servers:newServer.fillInTheAddressUser")}</span>}
                   </div>
                   {checkErr && <ErrorWithFix error={checkErr} />}
                 </>
@@ -1828,45 +1827,45 @@ function NewServer({ servers, games, onClose, onGuide, onCreated }: { servers: S
                 <div className="probe">
                   <code>{probe.fingerprint}</code>
                   {!probe.x86 ? (
-                    <ErrorWithFix error={`This machine is ${probe.arch}. The Counter-Strike server only runs on x86 (AMD or Intel) machines.`} />
+                    <ErrorWithFix error={tr("servers:busy.wrongArch", { arch: probe.arch })} />
                   ) : probe.known ? (
-                    <p className="muted small-note">Matches what this computer's SSH has on record for {host}.</p>
+                    <p className="muted small-note">{tr("servers:newServer.matchesWhatThisComputersSsh", { host })}</p>
                   ) : (
-                    <p className="muted small-note">First time this computer sees {host}. To be sure it's yours, compare with what the machine shows for <code>{"for f in /etc/ssh/ssh_host_*_key.pub; do ssh-keygen -lf $f; done"}</code> (your provider's web console can run it): one of those lines should match.</p>
+                    <p className="muted small-note"><Trans t={tr} k="servers:newServer.firstTimeFingerprint" vars={{ host, command: FINGERPRINT_COMMAND }} components={{ code: <code /> }} /></p>
                   )}
                 </div>
               )}
             </div>
             {probe?.x86 && (
               <label className="field" data-testid="new-server-port">
-                <span>Port<Info text="The port players connect to. Each server on a machine needs its own, from 27015 to 27019 (27020 is for HLTV). Setup checks it's free on the machine before it changes anything." /></span>
-                <input className="search narrow" inputMode="numeric" value={port} onChange={(e) => setPort(e.target.value.replace(/\D/g, "").slice(0, 5))} aria-label="Port" />
+                <span>{tr("servers:newServer.port")}<Info text={tr("servers:newServer.thePortPlayersConnectTo")} /></span>
+                <input className="search narrow" inputMode="numeric" value={port} onChange={(e) => setPort(e.target.value.replace(/\D/g, "").slice(0, 5))} aria-label={tr("servers:newServer.port")} />
                 <small>
                   {probe.used.length
-                    ? `Used on this machine: ${probe.used.map((u) => `${u.port} by ${u.by}`).join(", ")}.`
-                    : "Nothing else of yours runs on this machine, so the usual 27015."}
-                  {portBad && port ? " Pick a free port from 27015 to 27019." : ""}
+                    ? tr("servers:newServer.usedOnThisMachine", { ports: probe.used.map((u) => tr(u.hltv ? "servers:newServer.portUsedByHltv" : "servers:newServer.portUsedBy", { port: u.port, server: u.by })).join(", ") })
+                    : tr("servers:newServer.nothingElseOfYoursRuns")}
+                  {portBad && port ? tr("servers:newServer.pickAFreePortFrom") : ""}
                 </small>
               </label>
             )}
           </>
         )}
         <label className="field">
-          <span>Name</span>
-          <input ref={nameBox} className="search" autoFocus placeholder="Like Friday night frags" value={name} onChange={(e) => setName(capName(e.target.value))} />
+          <span>{tr("servers:newServer.name")}</span>
+          <input ref={nameBox} className="search" autoFocus placeholder={tr("servers:newServer.likeFridayNightFrags")} value={name} onChange={(e) => setName(capName(e.target.value))} />
           <NameLeft name={name} />
-          <small>Shown in the server browser and on the welcome page.</small>
+          <small>{tr("servers:newServer.shownInTheServerBrowser")}</small>
         </label>
         <div className="field">
-          <span>Game</span>
-          <div className="seg" role="group" aria-label="Game">
+          <span>{tr("servers:newServer.game")}</span>
+          <div className="seg" role="group" aria-label={tr("servers:newServer.game")}>
             {(["cstrike", "czero"] as const).map((g) => (
-              <button key={g} type="button" aria-pressed={game === g} onClick={() => { setGame(g); setTemplate(games.includes(g) ? "local" : "fresh"); }}>{GAME[g]}</button>
+              <button key={g} type="button" aria-pressed={game === g} onClick={() => { setGame(g); setTemplate(games.includes(g) ? "local" : "fresh"); }}>{GAME()[g]}</button>
             ))}
           </div>
         </div>
         <div className="field">
-          <span>Set it up like<Info text="What the new server starts with. You can add or remove modes later in its Mods tab." /></span>
+          <span>{tr("servers:newServer.setItUpLike")}<Info text={tr("servers:newServer.whatTheNewServerStarts")} /></span>
           <div className="methods">
             {templates.map((t) => (
               <button key={t.id} type="button" className="method" role="radio" aria-checked={template === t.id} onClick={() => setTemplate(t.id)}>
@@ -1877,31 +1876,31 @@ function NewServer({ servers, games, onClose, onGuide, onCreated }: { servers: S
           </div>
         </div>
         <div className="field">
-          <span>Who can join<Info text={WHO_CAN_JOIN} /></span>
-          <div className="seg" role="group" aria-label="Who can join">
+          <span>{tr("servers:tabs.whoCanJoin")}<Info text={WHO_CAN_JOIN()} /></span>
+          <div className="seg" role="group" aria-label={tr("servers:tabs.whoCanJoin")}>
             {/* (a server on a VPS isn't on your network) */}
-            {VISIBILITY.filter((v) => v.id !== "lan" || where !== "vps").map((v) => (
+            {VISIBILITY().filter((v) => v.id !== "lan" || where !== "vps").map((v) => (
               <button key={v.id} type="button" aria-pressed={vis === v.id} onClick={() => setVis(v.id)}>{v.name}</button>
             ))}
           </div>
           <small>
-            {VISIBILITY.find((v) => v.id === vis)?.note}. You can change it later.
-            {where === "here" && vis !== "lan" && " Friends outside your home network need a way in: once it's made, turn on Direct in its Who can join tab, or open its port on your router."}
+            {tr("servers:newServer.youCanChangeItLater", { note: VISIBILITY().find((v) => v.id === vis)?.note })}
+            {where === "here" && vis !== "lan" && tr("servers:newServer.friendsOutsideYourHomeNetwork")}
           </small>
         </div>
         <label className="field">
-          <span>Join password<Info text="Players type this to get in. Leave it empty for no password. You can change it later on the server's page." /></span>
-          <input className="search" maxLength={24} placeholder="None" value={password} onChange={(e) => setPassword(e.target.value.replace(/[^A-Za-z0-9_-]/g, ""))} spellCheck={false} autoComplete="off" />
+          <span>{tr("servers:newServer.joinPassword")}<Info text={tr("servers:newServer.playersTypeThisToGet")} /></span>
+          <input className="search" maxLength={24} placeholder={tr("servers:newServer.none")} value={password} onChange={(e) => setPassword(e.target.value.replace(/[^A-Za-z0-9_-]/g, ""))} spellCheck={false} autoComplete="off" />
         </label>
         <p className="muted">
           {where === "vps"
-            ? "Connects to the machine, installs Valve's free server and Loner-Strike there, opens the game ports in its firewall and runs it as a service that keeps going on its own. Ubuntu or Debian on an x86 (AMD or Intel) machine. Open UDP ports 27015-27020 in your provider's firewall too."
-            : `Downloads Valve's free server with SteamCMD (about 1 GB the first time), then sets it up. Your game isn't touched. ${RUNS_WHILE}`}
+            ? tr("servers:newServer.connectsToTheMachineInstalls")
+            : tr("servers:newServer.downloadsValvesFreeServerWith", { runsWhileNote: RUNS_WHILE() })}
         </p>
         {makeErr && <ErrorWithFix error={makeErr} />}
         <div className="row">
-          <BusyButton className="btn primary" busy={sending} disabled={!!why} label="Make the server" busyLabel="Starting…" onClick={create} />
-          <button className="btn" type="button" onClick={close}>Cancel</button>
+          <BusyButton className="btn primary" busy={sending} disabled={!!why} label={tr("servers:newServer.makeTheServer")} busyLabel={tr("servers:servers.starting")} onClick={create} />
+          <button className="btn" type="button" onClick={close}>{tr("servers:newServer.cancel")}</button>
           {why && <span className="muted small-note">{why}</span>}
         </div>
       </div>
@@ -1917,117 +1916,117 @@ function ImportServer({ onClose, onDone }: { onClose: () => void; onDone: () => 
   // a typed-in folder isn't thrown away by a stray click or Escape
   const close = async () => {
     if (busy("server:import")) return;
-    if (!dir.trim() || (await ask("Close without adding the server?", { ok: "Close without adding it", danger: true }))) onClose();
+    if (!dir.trim() || (await ask(tr("servers:importServer.closeWithoutAddingTheServer"), { ok: tr("servers:importServer.closeWithoutAddingIt"), danger: true }))) onClose();
   };
   const pick = async () => {
     const r = await post("/api/servers/pick-folder");
     if (r.dir) setDir(r.dir);
-    else if (r.error) toast(r.error, true);
+    else if (r.error) toast(serverText({ ...r }), true);
   };
   const go = () => run("server:import", async () => {
     const r = await post("/api/servers/import", { dir });
-    if (r.error) return toast(r.error, true);
-    toast(r.admins ? `Added. ${r.admins} admin${r.admins === 1 ? "" : "s"} and VIP${r.admins === 1 ? "" : "s"} moved to the Admins page.` : "Added");
+    if (r.error) return toast(serverText({ ...r }), true);
+    toast(r.admins ? tr("servers:importServer.addedMoved", { count: r.admins }) : tr("servers:importServer.added"));
     onDone();
-  }, "Adding the server…");
+  }, tr("servers:importServer.addingTheServer"));
   return (
-    <Sheet label="Add a server you already run" onClose={close}>
+    <Sheet label={tr("servers:importServer.addAServerYouAlready")} onClose={close}>
       <div className="sheet-body">
-        <h2>Add a server you already run</h2>
-        <p className="muted measure">Pick the folder with hlds.exe in it. Nothing is moved or deleted. Loner-Strike brings over:</p>
+        <h2>{tr("servers:importServer.addAServerYouAlready")}</h2>
+        <p className="muted measure">{tr("servers:importServer.pickTheFolderWithHlds")}</p>
         <ul className="bring">
-          <li>The server's name and password from server.cfg</li>
-          <li>Admins and VIPs listed by SteamID in users.ini. They move to the Admins page; the old lines stay in the file as comments.</li>
-          <li>Bans, maps and your plugins stay as they are</li>
+          <li>{tr("servers:importServer.theServersNameAndPassword")}</li>
+          <li>{tr("servers:importServer.adminsAndVipsListedBy")}</li>
+          <li>{tr("servers:importServer.bansMapsAndYourPlugins")}</li>
         </ul>
         <div className="row">
-          <input className="search grow" placeholder="Server folder" value={dir} onChange={(e) => setDir(e.target.value)} spellCheck={false} />
-          <button className="btn" onClick={pick}>Browse</button>
+          <input className="search grow" placeholder={tr("servers:importServer.serverFolder")} value={dir} onChange={(e) => setDir(e.target.value)} spellCheck={false} />
+          <button className="btn" onClick={pick}>{tr("servers:importServer.browse")}</button>
         </div>
-        <p className="muted">On a Mac the folder has to be inside a CrossOver bottle, so it can run. For a server on a Linux VPS, use New server instead.</p>
+        <p className="muted">{tr("servers:importServer.onAMacTheFolder")}</p>
         <div className="row">
-          <BusyButton className="btn primary" busy={busy("server:import")} disabled={!dir.trim()} label="Add server" busyLabel="Adding…" onClick={go} />
-          <button className="btn" onClick={close}>Cancel</button>
+          <BusyButton className="btn primary" busy={busy("server:import")} disabled={!dir.trim()} label={tr("servers:importServer.addServer")} busyLabel={tr("servers:addLoner.adding")} onClick={go} />
+          <button className="btn" onClick={close}>{tr("servers:importServer.cancel")}</button>
         </div>
       </div>
     </Sheet>
   );
 }
 
-const HOSTS = [
+const HOSTS = () => ([
   {
-    name: "This computer",
-    cost: "Free",
-    body: `Make a server here. ${RUNS_WHILE.replace("A server on this computer runs", "It runs")} Friends outside your network get in with Direct, playit.gg or a virtual LAN (see Play with friends).`,
-    you: "Nothing extra.",
+    name: tr("servers:hosts.thisComputer"),
+    cost: tr("servers:hosts.free"),
+    body: tr("servers:hosts.makeAServerHereFriends"),
+    you: tr("servers:hosts.nothingExtra"),
   },
   {
-    name: "A spare PC at home",
-    cost: "Free",
-    body: "An old Windows PC or laptop that stays on. Install Loner-Strike and Steam with Counter-Strike on it, then make the server there.",
-    you: "Leave it on, and open the server's UDP port on your router (27016 for the first server), or use Direct.",
+    name: tr("servers:hosts.aSparePcAtHome"),
+    cost: tr("servers:hosts.free"),
+    body: tr("servers:hosts.anOldWindowsPcOr"),
+    you: tr("servers:hosts.leaveItOnAndOpen"),
   },
   {
-    name: "Free cloud servers",
-    cost: "Free",
-    body: "Oracle Cloud's Always Free tier includes two small AMD servers, enough for about 10 players with a few bots. Pick the AMD one: the free Arm servers can't run the game. AWS and Azure give a small server free for 12 months. Google's free tier allows too little traffic.",
-    you: "Sign up (a card is needed), make an AMD Ubuntu server with a public IP, open UDP ports 27015-27020 in its firewall, then add it here: New server, A Linux server (VPS).",
+    name: tr("servers:hosts.freeCloudServers"),
+    cost: tr("servers:hosts.free"),
+    body: tr("servers:hosts.oracleCloudsAlwaysFreeTier"),
+    you: tr("servers:hosts.signUpACardIs"),
   },
   {
-    name: "A rented server (VPS)",
-    cost: "Monthly",
-    body: "Hetzner, DigitalOcean, Vultr and OVH all work; OVH includes DDoS protection. Pick a plan with an IPv4 address and an x86 (AMD or Intel) CPU, not Arm.",
-    you: "Buy an Ubuntu plan, open UDP ports 27015-27020 in its firewall, then add it here: New server, A Linux server (VPS).",
+    name: tr("servers:hosts.rentedServer"),
+    cost: tr("servers:hosts.monthly"),
+    body: tr("servers:hosts.hetznerDigitaloceanVultrAndOvh"),
+    you: tr("servers:hosts.buyAnUbuntuPlanOpen"),
   },
-];
+]);
 
 /** Where to run a server, and how big; folded away until opened. */
 /** Running a server well: the practical things that keep it safe, reachable and smooth. */
-const GOOD_PRACTICE: { title: string; points: string[] }[] = [
+const GOOD_PRACTICE = (): { title: string; points: string[] }[] => ([
   {
-    title: "Keep it safe",
+    title: tr("servers:goodPractice.keepItSafe"),
     points: [
-      "Update Loner-Strike when it asks: fixes reach your servers too, and sharing needs the same version on both sides.",
-      "Never give out the console (RCON) password. Give people in-game admin with their SteamID in Admins, or Shared control, instead.",
-      "Use a join password for private games. Change it when someone shouldn't get in any more.",
-      "Only install mods, maps and plugins from places you trust: a plugin runs on your computer or machine.",
+      tr("servers:goodPractice.updateLonerStrikeWhenIt"),
+      tr("servers:goodPractice.neverGiveOutTheConsole"),
+      tr("servers:goodPractice.useAJoinPasswordFor"),
+      tr("servers:goodPractice.onlyInstallModsMapsAnd"),
     ],
   },
   {
-    title: "Let the right people in",
+    title: tr("servers:goodPractice.letTheRightPeopleIn"),
     points: [
-      "This network: only your Wi-Fi or LAN. Anyone with the address: friends you send it to. Listed on Steam: anyone, and it shows the server's address publicly (for a server on your PC, that's your home address).",
-      "Friends outside your network need a way in: forward the server's UDP port on your router, or all play over a virtual LAN (ZeroTier, Radmin VPN, Tailscale). See the server's Who can join tab.",
-      "On Windows, allow Loner-Strike and the server through the firewall when it asks, or people can't connect. Clicked Cancel? Windows Security › Allow an app through firewall › hlds.exe: tick Private and Public.",
+      tr("servers:goodPractice.thisNetworkOnlyYourWi"),
+      tr("servers:goodPractice.friendsOutsideYourNetworkNeed"),
+      tr("servers:goodPractice.onWindowsAllowLonerStrike"),
     ],
   },
   {
-    title: "Share the work (Shared control)",
+    title: tr("servers:goodPractice.shareTheWorkSharedControl"),
     points: [
-      "Invite only people you trust, and start them as Moderators: kicking, muting, short bans and changing the map cover most nights.",
-      "Make someone an Admin when they need to change settings, modes, maps and restarts. Who can join, passwords, the machine and deleting stay with you.",
-      "Look at What people changed now and then; Undo puts settings back and lifts bans. Remove access as soon as someone stops helping, and change the join password if they should stay out.",
-      "Friends reach your app on one TCP port (27030 unless you change it): open it on your router with the button, or use a virtual LAN. Your app has to be open for them. On a Linux server, helpers reach the server itself at its address (Website, downloads & Discord), so your computer can be off.",
+      tr("servers:goodPractice.inviteOnlyPeopleYouTrust"),
+      tr("servers:goodPractice.makeSomeoneAnAdminWhen"),
+      tr("servers:goodPractice.lookAtWhatPeopleChanged"),
+      tr("servers:goodPractice.friendsReachYourAppOn"),
     ],
   },
   {
-    title: "Keep it running smoothly",
+    title: tr("servers:goodPractice.keepItRunningSmoothly"),
     points: [
-      "Back up a server before big changes (Health, Back up this server), and keep a copy somewhere else. Settings, Backup & restore saves everything at once.",
-      "Bots cost CPU: on a small machine, fewer bots or none while nobody plays (Bots play on an empty server).",
-      "A daily restart keeps a long-running server fresh (Health, Daily restart).",
-      "Don't give everyone admin: a few trusted people with the right role beats a crowd with every power.",
+      tr("servers:goodPractice.backUpAServerBefore"),
+      tr("servers:goodPractice.botsCostCpuOnA"),
+      tr("servers:goodPractice.aDailyRestartKeepsA"),
+      tr("servers:goodPractice.dontGiveEveryoneAdminA"),
     ],
   },
-];
+]);
 
 function GoodPractice() {
   return (
     <details className="where-to-host">
-      <summary><h2>Running a server well</h2><span className="muted">Keeping it safe, letting the right people in, sharing the work</span><DocsLink to="running-a-server" what="running a server" /></summary>
+      <summary><h2>{tr("servers:goodPractice.runningAServerWell")}</h2><span className="muted">{tr("servers:goodPractice.keepingItSafeLettingThe")}</span><DocsLink to="running-a-server" what={tr("servers:goodPractice.runningAServer")} /></summary>
       <section className="stack-tight">
         <div className="host-grid">
-          {GOOD_PRACTICE.map((g) => (
+          {GOOD_PRACTICE().map((g) => (
             <div key={g.title} className="panel host">
               <h3>{g.title}</h3>
               <ul className="plain-list good-practice">
@@ -2044,30 +2043,28 @@ function GoodPractice() {
 function WhereToHost() {
   return (
     <details className="where-to-host">
-      <summary><h2>Where to host</h2><span className="muted">Free and paid places, and how big a server you need</span><DocsLink to="vps-size" what="where to host" /></summary>
+      <summary><h2>{tr("servers:whereToHost.whereToHost")}</h2><span className="muted">{tr("servers:whereToHost.freeAndPaidPlacesAnd")}</span><DocsLink to="vps-size" what={tr("servers:whereToHost.whereToHost2")} /></summary>
       <section className="stack-tight">
       <div className="host-grid">
-        {HOSTS.map((h) => (
+        {HOSTS().map((h) => (
           <div key={h.name} className="panel host">
             <div className="row between">
               <h3>{h.name}</h3>
               <span className="tag">{h.cost}</span>
             </div>
             <p>{h.body}</p>
-            <p className="muted"><b>What you do:</b> {h.you}</p>
+            <p className="muted"><b>{tr("servers:whereToHost.whatYouDo")}</b> {h.you}</p>
           </div>
         ))}
       </div>
       <div className="panel">
-        <h3>How big a server you need</h3>
+        <h3>{tr("servers:whereToHost.howBigAServerYou")}</h3>
         <SizingTable />
         <p className="muted measure">
-          The game uses one core, so a faster core beats more of them. Bots cost CPU; a full server of bots needs the bigger plan. Each player uses about 25 KB/s.
-          Disk: about 2 GB plus your maps. It needs a public IPv4 address (IPv6-only servers don't work). Shared web hosting can't run game servers.
+          {tr("servers:whereToHost.theGameUsesOneCore")}
         </p>
         <p className="muted measure">
-          Ports (UDP): servers on this computer or a PC at home use 27016 and up, since your own game has 27015. A Linux server (VPS) uses 27015 to 27019, one per
-          server, and 27020 for HLTV.
+          {tr("servers:whereToHost.portsUdpServersOnThis")}
         </p>
       </div>
       </section>

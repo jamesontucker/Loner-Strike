@@ -11,6 +11,8 @@ import { busy, checked, fetchOk as fetchOkShared, ToolsError } from "./common/ap
 import { decodeKnow, decodeReplay, toNav, toTrace, type Know, type Nav, type RecordingInfo } from "./overlays";
 import { decodeBundle, type MeshBundle } from "./viewer/bundle";
 import { parseVec, type Vec3 } from "./viewer/coords";
+import { tr, type Vars } from "../../i18n";
+const tx = (k: string, v?: Vars) => tr(k, v, "tools");
 
 export { ToolsError };
 
@@ -48,17 +50,17 @@ function forcedMock() {
   }
 }
 // (import.meta.env.DEV is false in a release build, so the mock file isn't even built)
-const loadMock = () => (mock ??= import.meta.env.DEV ? import("./mock") : Promise.reject(new ToolsError("Not available.")));
+const loadMock = () => (mock ??= import.meta.env.DEV ? import("./mock") : Promise.reject(new ToolsError(tx("notAvailable"))));
 /** In development: whether a failed answer means the Rust routes aren't there yet. */
 const noServer = (e: ToolsError) => import.meta.env.DEV && !e.json && [0, 404, 500, 502, 504].includes(e.status);
 
 // ---- requests ------------------------------------------------------------------------------
 
-const fetchOk = (path: string, signal?: AbortSignal) => fetchOkShared(path, { signal }, "That map isn't in your game any more.");
+const fetchOk = (path: string, signal?: AbortSignal) => fetchOkShared(path, { signal }, tx("mapIsntGameMore"));
 const withActivity = busy;
 
 async function getMesh(map: string, signal?: AbortSignal): Promise<MeshBundle> {
-  return withActivity(`tools:open:${map}`, "Reading the map…", async () => {
+  return withActivity(`tools:open:${map}`, tx("readingMap"), async () => {
     if (forcedMock() || mockOn) return (await loadMock()).mockBundle();
     let buf: ArrayBuffer;
     try {
@@ -150,13 +152,13 @@ export function useToolsInfo(map: string | null, ready = true) {
 // ---- the bots' data: nav, knowledge, recordings (agent C's routes) --------------------------
 
 async function getNav(map: string, signal?: AbortSignal): Promise<Nav> {
-  if (forcedMock() || mockOn) throw new ToolsError("The test room has no nav.", 200, true);
+  if (forcedMock() || mockOn) throw new ToolsError(tx("testRoomNoNav"), 200, true);
   const r = checked<Record<string, unknown>>(await (await fetchOk(`${base(map)}/nav`, signal)).json());
   return toNav(r);
 }
 
 async function getKnow(map: string, signal?: AbortSignal): Promise<Know> {
-  if (forcedMock() || mockOn) throw new ToolsError("The test room has no knowledge.", 200, true);
+  if (forcedMock() || mockOn) throw new ToolsError(tx("testRoomNoKnowledge"), 200, true);
   return decodeKnow(await (await fetchOk(`${base(map)}/know`, signal)).arrayBuffer());
 }
 
@@ -193,7 +195,7 @@ export function useReplay(id: string | null) {
   return useQuery({
     queryKey: ["tools", "recording", id],
     queryFn: ({ signal }) =>
-      withActivity(`tools:replay:${id}`, "Reading the recording…", async () => decodeReplay(await (await fetchOk(`/api/tools/recording/${encodeURIComponent(id!)}`, signal)).arrayBuffer())),
+      withActivity(`tools:replay:${id}`, tx("readingRecording"), async () => decodeReplay(await (await fetchOk(`/api/tools/recording/${encodeURIComponent(id!)}`, signal)).arrayBuffer())),
     enabled: !!id,
     retry: false,
     staleTime: Infinity,

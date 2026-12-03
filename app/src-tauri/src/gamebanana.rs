@@ -1264,8 +1264,8 @@ impl MapStore {
         }
         let msg = match (count, replaced.len()) {
             (0, _) => "Nothing new to install: you already have exactly these files.".to_string(),
-            (n, 0) => format!("Installed {} ({n} file{}).", s(&info["name"]), if n == 1 { "" } else { "s" }),
-            (n, r) => format!("Installed {} ({n} file{}, replacing {r}; the originals come back if you remove it).", s(&info["name"]), if n == 1 { "" } else { "s" }),
+            (n, 0) => crate::i18n::Msg::plural("gamebanana.installedFiles", "Installed {{name}} ({{count}} file).", "Installed {{name}} ({{count}} files).").count(n).arg("name", &s(&info["name"])).en(),
+            (n, r) => crate::i18n::Msg::plural("gamebanana.installedFilesReplacingOriginalsCome", "Installed {{name}} ({{count}} file, replacing {{replaced}}; the originals come back if you remove it).", "Installed {{name}} ({{count}} files, replacing {{replaced}}; the originals come back if you remove it).").count(n).arg("name", &s(&info["name"])).arg("replaced", &r).en(),
         };
         skipped.truncate(40);
         Ok((msg, vec![], vec![], skipped, replaced))

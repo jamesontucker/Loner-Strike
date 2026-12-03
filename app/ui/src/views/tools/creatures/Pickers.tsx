@@ -8,6 +8,8 @@ import { matches, searchWords } from "../common/search";
 import { CreditLine, EmptyImport, ImportBar, ImportZone, ProjectFilesGroup, useAssetImport, useFocusRefresh, type AssetCredit } from "../common/AssetImport";
 import { listModels, listSounds, soundUrl, type Checked, type ModelItem, type SoundReport } from "./creaturesApi";
 import { KIND_WORDS, SOUND_WORDS } from "./words";
+import { tr, type Vars } from "../../../i18n";
+const tx = (k: string, v?: Vars) => tr(k, v, "creatures");
 
 const STAND_IN = "models/hostage.mdl";
 
@@ -82,40 +84,40 @@ export function ModelPicker({ value, onChange, report }: { value: string; onChan
   return (
     <div className="cs-model" {...imp.dropProps}>
       <div className="cs-pop-anchor">
-        <button type="button" className="btn cs-model-btn" aria-expanded={open} onClick={() => setOpen(!open)} title="Pick another model">
-          <code>{first.replace(/^models\//, "") || "No model"}</code>
+        <button type="button" className="btn cs-model-btn" aria-expanded={open} onClick={() => setOpen(!open)} title={tx("pickAnotherModel")}>
+          <code>{first.replace(/^models\//, "") || tx("noModel")}</code>
           <span aria-hidden="true">▾</span>
         </button>
-        <Popover open={open} onClose={() => setOpen(false)} label="Pick a model">
+        <Popover open={open} onClose={() => setOpen(false)} label={tx("pickModel")}>
           <ImportZone imp={imp}>
-          <input className="search" type="search" autoFocus placeholder="Search models: zombie, garg, player/gign…" value={q} aria-label="Search models" onChange={(e) => setQ(e.target.value)} />
+          <input className="search" type="search" autoFocus placeholder={tx("searchModelsZombieGarg")} value={q} aria-label={tx("searchModels")} onChange={(e) => setQ(e.target.value)} />
           <ImportBar kind="model" imp={imp} onRefresh={rescan} refreshing={models.isFetching} />
-          {models.isPending && <p className="muted"><span className="spinner" aria-hidden="true" /> Finding models…</p>}
+          {models.isPending && <p className="muted"><span className="spinner" aria-hidden="true" /> {tx("findingModels")}</p>}
           <ul className="cs-pop-list">
             {shown.map((m) => (
               <li key={m.path}>
                 <button type="button" className={`cs-pick${m.path === first ? " on" : ""}`} onClick={() => pick(m)} title={m.note}>
                   <span>{m.path.replace(/^models\//, "")}</span>
-                  <span className={`cs-kind ${m.kind}`}>{KIND_WORDS[m.kind]}</span>
+                  <span className={`cs-kind ${m.kind}`}>{KIND_WORDS()[m.kind]}</span>
                 </button>
               </li>
             ))}
           </ul>
-          {models.data && shown.length === 0 && <EmptyImport kind="model" imp={imp} what="model" />}
+          {models.data && shown.length === 0 && <EmptyImport kind="model" imp={imp} />}
           <ProjectFilesGroup kind="model" q={q} imp={imp} />
           </ImportZone>
         </Popover>
       </div>
       {c && (
         <p className="cs-note">
-          <span className={`cs-kind ${c.kind}`}>{KIND_WORDS[c.kind]}</span> {c.note}
-          {report?.standIn && ` Your game doesn't have it, so ${report.candidates[report.picked ?? 0]?.path} stands in.`}
+          <span className={`cs-kind ${c.kind}`}>{KIND_WORDS()[c.kind]}</span> {c.note}
+          {report?.standIn && tx("gameDoesntStands", { path: report.candidates[report.picked ?? 0]?.path ?? "" })}
         </p>
       )}
       <CreditLine credit={credit} />
       <label className="tl-check cs-check">
-        <input type="checkbox" checked={standIn} disabled={!first || first === STAND_IN} title={!first ? "Pick a model first" : first === STAND_IN ? "The stand-in is the model already" : undefined} onChange={(e) => setStandIn(e.target.checked)} />
-        Stand-in where it's missing (the hostage, tinted)
+        <input type="checkbox" checked={standIn} disabled={!first || first === STAND_IN} title={!first ? tx("pickModelFirst") : first === STAND_IN ? tx("standModelAlready") : undefined} onChange={(e) => setStandIn(e.target.checked)} />
+        {tx("standMissingHostageTinted")}
       </label>
     </div>
   );
@@ -144,18 +146,18 @@ function SoundRow({ i, value, onChange, report }: { i: number; value: string; on
   const chip = (f: string, gi: number, fi: number) => {
     const found = report?.groups[gi]?.files.find((x) => x.file === f)?.found;
     return (
-      <span key={`${gi}-${f}-${fi}`} className={`cs-chip${found === false ? " missing" : ""}`} title={found === false ? `${f}: not in your game's folders` : f}>
-        <button type="button" className="cs-chip-btn" aria-label={`Play ${f}`} onClick={() => playSound(f)}>
+      <span key={`${gi}-${f}-${fi}`} className={`cs-chip${found === false ? " missing" : ""}`} title={found === false ? tx("notGamesFolders", { f }) : f}>
+        <button type="button" className="cs-chip-btn" aria-label={tx("playAlt", { f })} onClick={() => playSound(f)}>
           ▶
         </button>
         <span className="cs-chip-name">{f.replace(/\.wav$/i, "")}</span>
-        <button type="button" className="cs-chip-btn" aria-label={`Remove ${f}`} onClick={() => remove(gi, fi)}>
+        <button type="button" className="cs-chip-btn" aria-label={tx("removeAlt", { f })} onClick={() => remove(gi, fi)}>
           ×
         </button>
       </span>
     );
   };
-  const w = SOUND_WORDS[i];
+  const w = SOUND_WORDS()[i];
   return (
     <div className="cs-field cs-snd" role="row">
       <div className="cs-label" role="rowheader">
@@ -165,20 +167,20 @@ function SoundRow({ i, value, onChange, report }: { i: number; value: string; on
       <div className="cs-ctl" role="cell">
         <div className="cs-chips" {...imp.dropProps}>
           {groups[0].map((f, fi) => chip(f, 0, fi))}
-          {groups[0].length === 0 && <span className="muted cs-silent">Silent</span>}
+          {groups[0].length === 0 && <span className="muted cs-silent">{tx("silent")}</span>}
           <span className="cs-pop-anchor">
             <button type="button" className="btn small" aria-expanded={open} onClick={() => setOpen(!open)}>
-              + Add
+              {tx("add")}
             </button>
-            <Popover open={open} onClose={() => setOpen(false)} label={`Add a ${w.label.toLowerCase()} sound`}>
+            <Popover open={open} onClose={() => setOpen(false)} label={w.add}>
               <ImportZone imp={imp}>
-              <input className="search" type="search" autoFocus placeholder="Search sounds: zombie, garg, pain…" value={q} aria-label="Search sounds" onChange={(e) => setQ(e.target.value)} />
+              <input className="search" type="search" autoFocus placeholder={tx("searchSoundsZombieGarg")} value={q} aria-label={tx("searchSounds")} onChange={(e) => setQ(e.target.value)} />
               <ImportBar kind="sound" imp={imp} onRefresh={rescan} refreshing={sounds.isFetching} />
-              {sounds.isPending && <p className="muted"><span className="spinner" aria-hidden="true" /> Finding sounds…</p>}
+              {sounds.isPending && <p className="muted"><span className="spinner" aria-hidden="true" /> {tx("findingSounds")}</p>}
               <ul className="cs-pop-list">
                 {hits.map((s) => (
                   <li key={s.file} className="cs-pop-sound">
-                    <button type="button" className="cs-chip-btn" aria-label={`Play ${s.file}`} onClick={() => playSound(s.file)}>
+                    <button type="button" className="cs-chip-btn" aria-label={tx("playNote", { file: s.file })} onClick={() => playSound(s.file)}>
                       ▶
                     </button>
                     <button type="button" className={`cs-pick${groups[0].includes(s.file) ? " on" : ""}`} onClick={() => add(s.file)}>
@@ -188,15 +190,15 @@ function SoundRow({ i, value, onChange, report }: { i: number; value: string; on
                   </li>
                 ))}
               </ul>
-              {sounds.data && hits.length === 0 && <EmptyImport kind="sound" imp={imp} what="sound" />}
+              {sounds.data && hits.length === 0 && <EmptyImport kind="sound" imp={imp} />}
               <ProjectFilesGroup kind="sound" q={q} imp={imp} />
               </ImportZone>
             </Popover>
           </span>
         </div>
         {groups.slice(1).some((g) => g.length) && (
-          <div className="cs-chips cs-fallback" title="Played only when none of the files above are in the game">
-            <span className="muted cs-fallback-label">If those are missing:</span>
+          <div className="cs-chips cs-fallback" title={tx("playedNoneFilesAbove")}>
+            <span className="muted cs-fallback-label">{tx("missing")}</span>
             {groups.slice(1).map((g, k) => g.map((f, fi) => chip(f, k + 1, fi)))}
           </div>
         )}
@@ -207,7 +209,7 @@ function SoundRow({ i, value, onChange, report }: { i: number; value: string; on
 
 export function SoundTable({ snd, onChange, reports }: { snd: string[]; onChange: (snd: string[]) => void; reports?: SoundReport[] }) {
   return (
-    <div className="cs-fields" role="table" aria-label="Sounds">
+    <div className="cs-fields" role="table" aria-label={tx("sounds")}>
       {snd.map((v, i) => (
         <SoundRow key={i} i={i} value={v} report={reports?.[i]} onChange={(nv) => onChange(snd.map((x, j) => (j === i ? nv : x)))} />
       ))}

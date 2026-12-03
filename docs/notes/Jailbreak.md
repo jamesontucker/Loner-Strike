@@ -229,9 +229,9 @@ has a cvar to turn it off (jailbreak.cfg lists them).
   every prisoner gets a pistol and is KOS) and hide and
   seek day (60 s to hide, then the guards hunt till the round ends; found is KOS; the last one gets a
   last request).
-- **Text for the dictionaries:** every new player-facing sentence is in one table (`TX[]`, English,
-  with `TX_KEY[]` the key it gets) at the top of gm_jail.sma, for the i18n branch's %L move. The
-  menus' order names reuse ORDER_NAME / DUEL_NAME as before.
+- **Text:** every player-facing sentence is a `JB_` key in data/lang/loner_<lang>.txt (on i18n the
+  TX table became those keys; ORDER_KEY / DUEL_KEY name orders and duels). Reasons stay English in the
+  code and the log; `why_key()` maps them to keys. List: docs/notes/I18N-plugins.md, "Jailbreak round 3".
 - Tests: `gm_jb_test_game <order>` (6 race .. 11 hide), `gm_jb_test_lr <duel+1>`,
   `gm_jb_test_special 1|2`, `jb_lastone`, `jb_killwarden` (server commands).
 
