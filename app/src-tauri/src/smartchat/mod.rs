@@ -725,7 +725,7 @@ mod tests {
             ("bob", "o", "normal", "what's the best gun", &[]),
         ];
         for m in MODELS.iter().filter(|m| runtime::has_model(m)) {
-            let mut s = runtime::Server::start(&exe, m).expect("start");
+            let mut s = runtime::Server::start(&exe, m, 4).expect("start");
             let t = Instant::now();
             while !s.healthy() {
                 s.alive().expect("running");
