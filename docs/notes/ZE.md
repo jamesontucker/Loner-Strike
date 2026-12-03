@@ -626,3 +626,20 @@ Brain ls-ze2 `3ef7479`, `1ceb098`:
   (400 -2000 -400), so the flood is stopped by something they get past. Jump-to-grab ladders are already in the
   flood (a ladder counts once a standing body's top reaches its bottom, i.e. up to 72 above the floor), so that
   isn't it. Still to find.
+
+## Round 23: safe past the wall, nuke and HTC1 floods
+
+- safe_base4 at (800 -400): it's the climb, not zombies spawning there. The zombie spawns are at (-1344..-1599,
+  -2945..-3586). Humans take 28-75 s from the floor to the trigger platform's top. One spent a minute at
+  (1280 -54..-234), under the platform's 150-unit side, before going round by the crate in about 10 s. The
+  platform's areas sit inside the big floor area's own footprint, so the climb-cut test measured at a point under
+  the platform and kept the links. Fix: the test now takes its foot outside the higher area's nearest side
+  (ls-ze2 commit after `af9f9b4`).
+- v93 sim: humans spend time much further on, at (0 400 -400) and (800 800 -400), past the defense walls. Still
+  caught most at (800 -400), the queue for the crate climb. 0/3 (long rounds).
+- nuke: the cut-off northern hall and tunnel aren't joined to the lower world by anything the nav or the flood
+  sees. The tunnel's neighbours are only the vent grates; the hall isn't reached. Not found yet.
+- HTC_level1: new test `ls_mode ze floodgaps` lists nav links the walk takes and the body flood doesn't. On HTC1
+  they're inside the spawn room (floor -880): neighbouring areas at the same height that the flood never gets to.
+  The flood covers only 924 spots in 83 areas, and the hull traces show many solid pieces in the spawn room at
+  -800. Not found yet what stops the body; the flood itself may be failing where the room's floor is broken up.
