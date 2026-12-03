@@ -750,7 +750,7 @@
       "downloadIsntFileLoner": "La descarga de {{what}} no es el archivo que Loner-Strike espera (cambió en su origen), así que no se conservó.",
       "llamaCppDownloadMissing": "A la descarga de llama.cpp le falta llama-server."
     },
-    "smarterChatDoesntRun": "El chat más inteligente todavía no funciona en este tipo de computadora.",
+    "smarterChatDoesntRun": "La Conversación con IA todavía no funciona en este tipo de computadora.",
     "tooSlowSoAWritten": "Demasiado lento, así que se usaría una línea escrita.",
     "typeSomethingFirst": "Primero escribe algo."
   },

@@ -137,7 +137,7 @@ announcer lines (First blood, Headshot, Godlike), mode names players type.
 | Quake sounds | Quake-Sounds | |
 | Game Mode Menu | Spielmodus-Menü | F3 |
 | Quick bar | Schnellleiste | F4 quick menu: Schnellmenü |
-| Smarter chat | Smarter Chat | |
+| AI Conversation (was "Smarter chat") | KI-Gespräche | plural, like a feature name: „KI-Gespräche nutzen“; longer: „KI-gestützte Gespräche“ |
 
 ## App terms
 
@@ -337,7 +337,7 @@ Mausrad hoch/runter, Ziffernblock.
 | brush, face, entity, classname, key, prefab, visgroup, grid | Brush, Face, Entity (das), Classname, Key, Prefab, Visgroup, Grid | mappers keep English |
 | nav area / place name | Area / Ortsname | |
 | map knowledge | Map-Wissen | |
-| model (3D) / model (AI, speech) | Model / Modell | 3D: „Models“, „Model-Slots“; Smarter chat and voice keep „Modelle“ |
+| model (3D) / model (AI, speech) | Model / Modell | 3D: „Models“, „Model-Slots“; AI Conversation (KI-Gespräche) and voice keep „Modelle“ |
 | overview (radar) | Übersicht | never „Overview“ |
 | entity gender | das Entity everywhere (app, editor, server.json, Studio node catalog); genitive des Entitys, pronoun es/sein | settled 2026-12-02 |
 | voice (server voice program) | Voice | |

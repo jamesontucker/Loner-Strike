@@ -694,7 +694,7 @@
       "downloadIsntFileLoner": "İndirilen {{what}}, Loner-Strike'ın beklediği dosya değil (kaynağında değişmiş), bu yüzden saklanmadı.",
       "llamaCppDownloadMissing": "llama.cpp indirmesinde llama-server eksik."
     },
-    "smarterChatDoesntRun": "Akıllı sohbet bu tür bilgisayarlarda henüz çalışmıyor.",
+    "smarterChatDoesntRun": "AI sohbeti bu tür bilgisayarlarda henüz çalışmıyor.",
     "tooSlowSoAWritten": "Çok yavaş, bu yüzden hazır yazılmış bir cümle kullanılırdı.",
     "typeSomethingFirst": "Önce bir şey yaz."
   },

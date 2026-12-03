@@ -167,7 +167,7 @@ vilnis").
 |---|---|
 | Bot style names (`games:botStyle.*`) | Oriģināls, Iesācēju lobijs, Publiskais serveris, Jaukts lobijs, LAN ballīte, Mačmeikings, Vecie vilki, Veterāni, Pilnā fokusā, Dievi, Hakeri |
 | Personality (bots) | Raksturs (levels: Vienkāršs / Viegls / Normāls / Spēcīgs / Pārspīlēts) |
-| Smarter chat | Gudrāks čats |
+| AI Conversation (was "Smarter chat") | MI sarunas (plural: "Lietot MI sarunas"; longer: "sarunas ar MI") |
 | written lines (bot chat) | uzrakstītās frāzes |
 | learn / teach a map | iemācīties karti / mācīt botiem kartes |
 | Kill all / Kick all | Nogalināt visus / Izmest visus |

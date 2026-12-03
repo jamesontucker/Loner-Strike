@@ -750,7 +750,7 @@
       "downloadIsntFileLoner": "Lejupielādētais {{what}} nav tas fails, ko gaida Loner-Strike (avotā tas ir mainījies), tāpēc tas netika paturēts.",
       "llamaCppDownloadMissing": "llama.cpp lejupielādē trūkst llama-server."
     },
-    "smarterChatDoesntRun": "Gudrāks čats šāda veida datorā vēl nedarbojas.",
+    "smarterChatDoesntRun": "MI sarunas šāda veida datorā vēl nedarbojas.",
     "tooSlowSoAWritten": "Par lēnu, tāpēc tiktu izmantota uzrakstīta frāze.",
     "typeSomethingFirst": "Vispirms ieraksti kaut ko."
   },

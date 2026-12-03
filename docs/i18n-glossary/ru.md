@@ -170,7 +170,7 @@ cvars, file names, key names in `{{...}}`, MR12/MR15, HLTV, RCON, UPnP, SteamID.
 | AI agent | ИИ-агент | |
 | model (AI) | модель | |
 | track | трек | |
-| Smarter chat | Умный чат | |
+| AI Conversation (was "Smarter chat") | Разговоры с ИИ | in «» as a name, declined: «Включение «Разговоров с ИИ»»; longer: «общение на базе ИИ» |
 
 ## UI verbs
 

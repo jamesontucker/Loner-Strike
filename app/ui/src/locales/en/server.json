@@ -722,7 +722,7 @@
       "downloadIsntFileLoner": "The download of {{what}} isn't the file Loner-Strike expects (it changed upstream), so it wasn't kept.",
       "llamaCppDownloadMissing": "The llama.cpp download is missing llama-server."
     },
-    "smarterChatDoesntRun": "Smarter chat doesn't run on this kind of computer yet.",
+    "smarterChatDoesntRun": "AI Conversation doesn't run on this kind of computer yet.",
     "tooSlowSoAWritten": "Too slow, so a written line would be used.",
     "typeSomethingFirst": "Type something first."
   },

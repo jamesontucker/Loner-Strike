@@ -722,7 +722,7 @@
       "downloadIsntFileLoner": "Der Download von {{what}} ist nicht die Datei, die Loner-Strike erwartet (sie hat sich an der Quelle geändert), deshalb wurde er nicht behalten.",
       "llamaCppDownloadMissing": "Im Download von llama.cpp fehlt llama-server."
     },
-    "smarterChatDoesntRun": "Smarter Chat läuft auf diesem Computertyp noch nicht.",
+    "smarterChatDoesntRun": "KI-Gespräche laufen auf diesem Computertyp noch nicht.",
     "tooSlowSoAWritten": "Zu langsam, also würde eine vorgeschriebene Zeile genommen.",
     "typeSomethingFirst": "Gib zuerst etwas ein."
   },

@@ -151,7 +151,7 @@ what a dictionary says.
 | Sounds | Sons | |
 | My library | Minha biblioteca | |
 | AI agent | agente de IA | |
-| Smarter chat | Chat mais esperto | |
+| AI Conversation (was "Smarter chat") | Conversa com IA | |
 
 ## UI verbs
 
