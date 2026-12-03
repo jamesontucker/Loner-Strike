@@ -9,6 +9,9 @@ pub enum PromptMode {
     Continue,
     /// A chat model gets a short system prompt and a few example turns (/v1/chat/completions).
     Chat,
+    /// Loner-Strike's own model, trained on the game's prompt: the plugin builds the prompt
+    /// and asks llama-server itself (gm_ai_model), with one slot per bot (gm_ai_model_slots).
+    Trained,
 }
 
 impl PromptMode {
@@ -16,6 +19,7 @@ impl PromptMode {
         match self {
             PromptMode::Continue => "continue",
             PromptMode::Chat => "chat",
+            PromptMode::Trained => "trained",
         }
     }
 }
@@ -31,13 +35,25 @@ pub struct Model {
     pub credit: &'static str,
     /// The model's page, for the credit link
     pub page: &'static str,
-    /// .../resolve/<commit sha>/<file>.gguf
+    /// .../resolve/<commit sha>/<file>.gguf, or Loner-Strike's mirror (dl.lonerstrike.com/models/) for its own
     pub url: &'static str,
     pub sha256: &'static str,
     pub mode: PromptMode,
 }
 
 pub const MODELS: &[Model] = &[
+    Model {
+        id: "loner-chatty-8",
+        name: "Loner-Strike Chatty",
+        size: 547_308_064,
+        speed: "Fast",
+        good_at: "Made for this game: knows each bot's facts and takes odd-worded orders.",
+        credit: "Loner-Strike's fine-tune (run 8) of Qwen3.5 0.8B by Alibaba Cloud, Apache 2.0.",
+        page: "https://huggingface.co/Qwen/Qwen3.5-0.8B",
+        url: "https://dl.lonerstrike.com/models/loner-chatty-run8-dpo-Q4_K_M.gguf",
+        sha256: "08d7a643d1499bfa5856c92cdd0ab3098b024d0ca0becae6c2664708c6a47f61",
+        mode: PromptMode::Trained,
+    },
     Model {
         id: "llama32-1b",
         name: "Llama 3.2 1B",
@@ -81,7 +97,8 @@ pub fn model(id: &str) -> Option<&'static Model> {
 }
 
 /// llama.cpp's server, one build per platform, all from the same release.
-pub const LLAMA_CPP_TAG: &str = "b11722";
+/// (b12858: Qwen3.5's tensor names as the trained model was converted with, -ctxcp, post_sampling_probs)
+pub const LLAMA_CPP_TAG: &str = "b12858";
 
 pub struct Runtime {
     pub os: &'static str,
@@ -95,23 +112,23 @@ pub const RUNTIMES: &[Runtime] = &[
     Runtime {
         os: "macos",
         arch: "aarch64",
-        url: "https://github.com/ggml-org/llama.cpp/releases/download/b11722/llama-b11722-bin-macos-arm64.tar.gz",
-        sha256: "2c570f3ed66b84ee40cd7581a2258018dd4da0e3d78c41e9486c9dbab589778e",
-        size: 12_292_666,
+        url: "https://github.com/ggml-org/llama.cpp/releases/download/b12858/llama-b12858-bin-macos-arm64.tar.gz",
+        sha256: "dcbce69c616b9638b6bd0b2eb256567cce633d926497f96a790d6505e515f99c",
+        size: 16_968_191,
     },
     Runtime {
         os: "macos",
         arch: "x86_64",
-        url: "https://github.com/ggml-org/llama.cpp/releases/download/b11722/llama-b11722-bin-macos-x64.tar.gz",
-        sha256: "8c63af67b9981212a1371bcbaa47ee3fabc5a769267dc6ff5edb32967a99bb0c",
-        size: 11_781_401,
+        url: "https://github.com/ggml-org/llama.cpp/releases/download/b12858/llama-b12858-bin-macos-x64.tar.gz",
+        sha256: "06adcb26fd8addd4de9f1e107019edd00b1f75c3801a0ed4fc5418e1aa81e88e",
+        size: 12_700_231,
     },
     Runtime {
         os: "windows",
         arch: "x86_64",
-        url: "https://github.com/ggml-org/llama.cpp/releases/download/b11722/llama-b11722-bin-win-cpu-x64.zip",
-        sha256: "0449f7320b6019519974c3d02596edb84e7f18af9f04aaa6972ba0a960f4b8e5",
-        size: 19_666_948,
+        url: "https://github.com/ggml-org/llama.cpp/releases/download/b12858/llama-b12858-bin-win-cpu-x64.zip",
+        sha256: "6be1a0b1e55219299935126468fe50f5b9b74656bbb940492627574dc1c77f31",
+        size: 25_421_298,
     },
 ];
 
@@ -136,6 +153,17 @@ mod tests {
             assert!(m.id.chars().all(|c| c.is_ascii_alphanumeric() || c == '-'), "{}", m.id);
             assert!(is_hex(m.sha256, 64), "{} sha256", m.id);
             assert!(m.size > 100_000_000 && m.size < 4_000_000_000, "{} size", m.id);
+            if m.mode == PromptMode::Trained {
+                // our own models live on our mirror, one file name per version (never overwritten)
+                let file = m.url.strip_prefix("https://dl.lonerstrike.com/models/").expect("mirror URL");
+                assert!(file.ends_with(".gguf") && !file.contains('/'), "{}", m.url);
+                assert!(m.page.starts_with("https://huggingface.co/"), "{}", m.page);
+                assert!(["Fast", "Medium", "Slower"].contains(&m.speed));
+                for s in [m.name, m.good_at, m.credit] {
+                    assert!(!s.is_empty() && !s.contains('!') && !s.contains('\u{2014}'), "{s}");
+                }
+                continue;
+            }
             // a revision, never a branch, so the file can't change under the checksum
             let rest = m.url.strip_prefix("https://huggingface.co/").expect("Hugging Face URL");
             let parts: Vec<&str> = rest.split('/').collect();
@@ -150,6 +178,7 @@ mod tests {
             assert!(["Fast", "Medium", "Slower"].contains(&m.speed));
         }
         assert!(model("llama32-1b").is_some_and(|m| m.mode == PromptMode::Continue));
+        assert!(model("loner-chatty-8").is_some_and(|m| m.mode == PromptMode::Trained));
     }
 
     #[test]

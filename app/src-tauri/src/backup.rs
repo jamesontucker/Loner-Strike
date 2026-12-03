@@ -1593,6 +1593,8 @@ fn new_entry(st: &Shared, m: &Manifest, saved: Option<&Saved>, name: &str, remot
         hltv: Default::default(),
         // (voice stays off: the add-on may not be installed on this computer)
         voice: Default::default(),
+        // (and the chat model: it downloads on the machine when it's turned on)
+        chatty: Default::default(),
         restart: None,
         remote: remote.clone(),
         setup_with: None,

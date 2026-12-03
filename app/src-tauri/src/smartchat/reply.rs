@@ -430,6 +430,8 @@ pub fn request_body(mode: PromptMode, r: &ReplyReq) -> (&'static str, Value) {
     });
     let mut body = match mode {
         PromptMode::Continue => json!({"prompt": continue_prompt(r), "n_predict": 24, "stop": ["\n"]}),
+        // (in a game the plugin asks the trained model itself; this is for the Try it sheet)
+        PromptMode::Trained => json!({"prompt": trained_prompt(r), "n_predict": 32, "stop": ["\n"]}),
         PromptMode::Chat => json!({"messages": chat_messages(r), "max_tokens": if r.actions.is_empty() { 24 } else { 48 },
                                    "stop": if r.actions.is_empty() { json!(["\n"]) } else { json!(["\n\n"]) },
                                    "chat_template_kwargs": {"enable_thinking": false}}),
@@ -437,18 +439,48 @@ pub fn request_body(mode: PromptMode, r: &ReplyReq) -> (&'static str, Value) {
     if let (Value::Object(b), Value::Object(c)) = (&mut body, common) {
         b.extend(c);
     }
-    (if mode == PromptMode::Continue { "/completion" } else { "/v1/chat/completions" }, body)
+    (if mode == PromptMode::Chat { "/v1/chat/completions" } else { "/completion" }, body)
 }
 
 /// The generated text from llama-server's answer.
 pub fn answer_text(mode: PromptMode, v: &Value) -> Option<String> {
     match mode {
         PromptMode::Continue => v["content"].as_str().map(String::from),
+        // "<do:follow> on u": the order goes to the plugin in a game; the sheet shows the words
+        PromptMode::Trained => v["content"].as_str().map(|t| {
+            let t = t.trim();
+            match t.strip_prefix("<do:").and_then(|r| r.split_once('>')) {
+                Some((_, rest)) => rest.trim().to_string(),
+                None if t == "<silent>" => String::new(),
+                None => t.to_string(),
+            }
+        }),
         PromptMode::Chat => v["choices"][0]["message"]["content"].as_str().map(String::from),
     }
 }
 
 // ---- what to do ---------------------------------------------------------------------
+
+/// The trained model's prompt (fmt 8, as gm_botchat builds it) for a Try it moment: what the
+/// sheet knows (map, the score, the line), with plain facts for the rest.
+pub fn trained_prompt(r: &ReplyReq) -> String {
+    let map = r.context.get("map").and_then(|v| v.as_str()).unwrap_or("de_dust2");
+    let short = map.split_once('_').map(|(_, m)| m).unwrap_or(map);
+    let (us, them) = r.context.get("score").and_then(|v| v.as_str()).and_then(|s| s.split_once('-')).unwrap_or(("4", "6"));
+    let mood = if r.mood.is_empty() { "calm" } else { &r.mood };
+    let body = format!(
+        "[game] {short} classic\n[card] {bot}: {persona} · plain · us roamer · cz/music · plain · mood {mood}\n[round] round {round} · us {us} them {them} · live · 1:20 left\n\
+         [you] ct, alive, m4a1, 100 hp, armor, 5 kills 4 deaths, $2400\n[chat]\n{human}>{bot}: {msg}\n{bot}>{human}:",
+        bot = r.bot,
+        human = r.human,
+        persona = if r.persona.is_empty() { "regular" } else { &r.persona },
+        round = us.trim().parse::<u32>().unwrap_or(4) + them.trim().parse::<u32>().unwrap_or(6) + 1,
+        us = us.trim(),
+        them = them.trim(),
+        msg = r.message,
+    );
+    format!("<|im_start|>system\ncs 1.6 pub server, 2004. write the next chat line for the named player, in their voice, or <silent>.<|im_end|>\n<|im_start|>user\n{body}<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n")
+}
 
 /// The chat line and the action in the model's answer. Asked for JSON ({"say", "do"}) it
 /// may write that, JSON in a code fence, broken JSON, or just the line: anything that
@@ -796,5 +828,24 @@ mod tests {
         assert_eq!(body["max_tokens"], 24);
         assert_eq!(body["cache_prompt"], true);
         assert!(is_loud("k") && is_loud("a loud kid") && !is_loud("salty"));
+    }
+
+    #[test]
+    fn trained_prompt_and_answer() {
+        let r = ReplyReq {
+            bot: "Sven".into(),
+            human: "Player".into(),
+            message: "sven stick with me".into(),
+            context: serde_json::from_value(json!({"map": "de_inferno", "score": "4-6"})).unwrap(),
+            ..Default::default()
+        }
+        .tidy();
+        let p = trained_prompt(&r);
+        assert!(p.contains("[game] inferno classic\n[card] Sven: "), "{p}");
+        assert!(p.contains("[round] round 11 · us 4 them 6 · live"), "{p}");
+        assert!(p.ends_with("Player>Sven: sven stick with me\nSven>Player:<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n"), "{p}");
+        assert_eq!(answer_text(PromptMode::Trained, &json!({"content": "<do:follow> k on u"})).as_deref(), Some("k on u"));
+        assert_eq!(answer_text(PromptMode::Trained, &json!({"content": "<silent>"})).as_deref(), Some(""));
+        assert_eq!(request_body(PromptMode::Trained, &r).0, "/completion");
     }
 }

@@ -10,8 +10,11 @@
 //! map (or while the Try it sheet is open), and stops when that ends or the app quits.
 //! When it's ready, the game's cvar gm_ai_url says where to ask ("127.0.0.1:<app port>");
 //! the plugin POSTs to /api/botchat/reply there, and gets {"text"} or 204 (use a written line).
+//! Loner-Strike's own trained model is asked by the plugin itself: gm_ai_model says where its
+//! llama-server is, gm_ai_model_slots how many slots it has (one per bot), gm_ai_model_fmt 8.
 
 pub mod catalog;
+pub mod linux;
 pub mod reply;
 pub mod runtime;
 
@@ -51,6 +54,9 @@ struct Runner {
     cvar: std::collections::HashMap<String, (String, Instant)>,
     /// whether a game was being hosted at the last check
     game_on: bool,
+    /// games where this app set gm_ai_model (only those are cleared again: a server's own
+    /// llama-server setting is left alone)
+    model_set: std::collections::HashSet<String>,
 }
 
 static RUN: Mutex<Option<Runner>> = Mutex::new(None);
@@ -197,7 +203,8 @@ pub fn tick(st: &Shared) {
         }
         if let (None, Some(m)) = (&r.server, want) {
             if r.failed.is_none() {
-                match exe.as_ref().ok_or_else(|| "llama.cpp isn't downloaded. Download a model again.".to_string()).and_then(|e| runtime::Server::start(e, m)) {
+                let slots = runtime::trained_slots(bot_count(&games));
+                match exe.as_ref().ok_or_else(|| "llama.cpp isn't downloaded. Download a model again.".to_string()).and_then(|e| runtime::Server::start(e, m, slots)) {
                     Ok(s) => {
                         r.server = Some(s);
                         r.started = Some(Instant::now());
@@ -214,25 +221,71 @@ pub fn tick(st: &Shared) {
     }
 }
 
-/// gm_ai_url in the game: "127.0.0.1:<app port>" while replies can be written, else "".
-/// Asked every 10 s (a map change or a plugin reload may reset it) or when it should change.
+/// The bots the trained model's slots are sized for: the most any hosted game has or is set to
+/// (bot_quota), 10 when no game says.
+fn bot_count(games: &Hosted) -> usize {
+    games
+        .iter()
+        .filter_map(|(_, g)| {
+            let s = &g.state()["state"];
+            let n = s["bots"].as_u64().unwrap_or(0).max(s["quota"].as_u64().unwrap_or(0));
+            (n > 0).then_some(n as usize)
+        })
+        .max()
+        .unwrap_or(10)
+}
+
+/// What the game should be told: gm_ai_url (this app, for catalog models) and gm_ai_model
+/// (llama-server itself, for the trained model, with its slots).
+fn wanted_cvars(st: &Shared, on: bool) -> (String, String, usize) {
+    with_run(|r| match (&r.server, r.ready && on) {
+        (Some(s), true) if s.model.mode == catalog::PromptMode::Trained => (String::new(), format!("127.0.0.1:{}", s.port), s.slots),
+        (Some(_), true) => (app_addr(st).unwrap_or_default(), String::new(), 0),
+        _ => (String::new(), String::new(), 0),
+    })
+}
+
+/// A cvar's value from rcon ("name" is "value"), None when the plugin doesn't have it.
+fn read_cvar(g: &crate::game::Game, name: &str) -> Option<String> {
+    let reply = g.rcon.send(name).ok()?;
+    reply.split_once(&format!("\"{name}\" is \"")).and_then(|(_, r)| r.split('"').next()).map(String::from)
+}
+
+/// gm_ai_url / gm_ai_model in the game, as wanted_cvars says. Asked every 10 s (a map change
+/// or a plugin reload may reset them) or when they should change.
 fn sync_cvar(st: &Shared, id: &str, g: &crate::game::Game, on: bool) {
-    let ready = with_run(|r| r.ready);
-    let want = if on && ready { app_addr(st).unwrap_or_default() } else { String::new() };
-    let fresh = with_run(|r| r.cvar.get(id).is_some_and(|(v, at)| *v == want && at.elapsed() < Duration::from_secs(10)));
+    let (url, model, slots) = wanted_cvars(st, on);
+    let key = format!("{url}|{model}|{slots}");
+    let fresh = with_run(|r| r.cvar.get(id).is_some_and(|(v, at)| *v == key && at.elapsed() < Duration::from_secs(10)));
     if fresh {
         return;
     }
-    let Ok(reply) = g.rcon.send("gm_ai_url") else { return };
     // "gm_ai_url" is "127.0.0.1:8027"; an older plugin without it says Unknown command
-    let Some(now) = reply.split_once("\"gm_ai_url\" is \"").and_then(|(_, r)| r.split('"').next()).map(String::from) else {
-        with_run(|r| r.cvar.insert(id.to_string(), (want, Instant::now())));
-        return;
-    };
-    if now != want {
-        let _ = g.rcon.send(&format!("gm_ai_url \"{want}\""));
+    if read_cvar(g, "gm_ai_url").is_some_and(|now| now != url) {
+        let _ = g.rcon.send(&format!("gm_ai_url \"{url}\""));
     }
-    with_run(|r| r.cvar.insert(id.to_string(), (want, Instant::now())));
+    let ours = with_run(|r| r.model_set.contains(id));
+    if !model.is_empty() || ours {
+        if let Some(now) = read_cvar(g, "gm_ai_model") {
+            if !model.is_empty() {
+                // the layout run 8 was trained on, and one slot per bot (before the address, so the
+                // first ask already uses them)
+                let _ = g.rcon.send("gm_ai_model_fmt 8");
+                let _ = g.rcon.send(&format!("gm_ai_model_slots {slots}"));
+            }
+            if now != model {
+                let _ = g.rcon.send(&format!("gm_ai_model \"{model}\""));
+            }
+            with_run(|r| {
+                if model.is_empty() {
+                    r.model_set.remove(id);
+                } else {
+                    r.model_set.insert(id.to_string());
+                }
+            });
+        }
+    }
+    with_run(|r| r.cvar.insert(id.to_string(), (key, Instant::now())));
 }
 
 /// Every 2 seconds, from app start. Costs nothing while the feature is off and the Try
@@ -249,7 +302,9 @@ pub fn watch(st: Shared) {
 
 /// When the app quits: stop llama-server, and tell the game there's nothing to ask.
 pub fn shutdown(st: &Shared) {
-    let (server, told) = with_run(|r| (r.server.take(), r.cvar.iter().filter(|(_, (v, _))| !v.is_empty()).map(|(k, _)| k.clone()).collect::<Vec<_>>()));
+    let (server, told, models) = with_run(|r| {
+        (r.server.take(), r.cvar.iter().filter(|(_, (v, _))| v.split('|').next().is_some_and(|u| !u.is_empty())).map(|(k, _)| k.clone()).collect::<Vec<_>>(), r.model_set.drain().collect::<Vec<_>>())
+    });
     if let Some(s) = server {
         s.stop();
     }
@@ -257,6 +312,12 @@ pub fn shutdown(st: &Shared) {
         let g = if id == "local" { st.local_game() } else { crate::servers::game_for(&id, || None) };
         if let Some(g) = g.filter(|g| g.remote.is_none()) {
             let _ = g.rcon.send("gm_ai_url \"\"");
+        }
+    }
+    for id in models {
+        let g = if id == "local" { st.local_game() } else { crate::servers::game_for(&id, || None) };
+        if let Some(g) = g.filter(|g| g.remote.is_none()) {
+            let _ = g.rcon.send("gm_ai_model \"\"");
         }
     }
 }
@@ -296,6 +357,9 @@ pub struct Written {
 /// One reply from the running model (blocking: call from a worker thread).
 fn write_reply(req: &ReplyReq) -> Result<Written, String> {
     let (port, model) = with_run(|r| match (&r.server, r.ready) {
+        // (in a game the plugin asks the trained model itself, with the game's own prompt; the
+        // Try it sheet still comes here)
+        (Some(s), true) if s.model.mode == catalog::PromptMode::Trained && r.trial.is_none() => Err("asked by the game".to_string()),
         (Some(s), true) => Ok((s.port, s.model)),
         _ => Err("not ready".to_string()),
     })?;
@@ -662,7 +726,7 @@ mod tests {
             ("bob", "o", "normal", "what's the best gun", &[]),
         ];
         for m in MODELS.iter().filter(|m| runtime::has_model(m)) {
-            let mut s = runtime::Server::start(&exe, m).expect("start");
+            let mut s = runtime::Server::start(&exe, m, 4).expect("start");
             let t = Instant::now();
             while !s.healthy() {
                 s.alive().expect("running");

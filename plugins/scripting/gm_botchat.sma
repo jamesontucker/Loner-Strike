@@ -344,6 +344,9 @@ new bool:g_HistVoice[HIST], g_HistRound[HIST], g_HistId[HIST]
 // the prompt (for the logs), when it was asked (ms), the first answer
 new g_pAiModel, g_pAiModelWait, g_pAiModelWaitMax, g_pAiModelLog, bool:g_Regex
 new g_pAiOrderP                             // how sure the model must be of an order (its first tokens' probability)
+new g_pAiSlots                              // gm_ai_model_slots
+new g_pAiPostP                              // (fmt 8) gm_ai_model_post_p: cheaper order probabilities
+new g_pAiOrderChat                          // (fmt 8) chat lines on the order path (gm_ai_model_order_chat)
 new g_pAiModelFmt                            // the prompt layout the model was trained on (7: run 7 facts + orders, 6: run 6)
 // the adaptive wait: the last WAIT_SAMPLES answer times (seconds; a timeout counts as the wait it
 // had + 0.5, so a slow machine's waits grow), g_WaitN of them filled
@@ -357,7 +360,11 @@ new g_LastGun[33][12]               // the gun each bot last had (the dead still
 new g_GameStamp, g_GameLineStamp = -1, g_GameLine[400], g_WarmedLine[400], g_WarmSlot, g_WarmSock, g_WarmState, Float:g_WarmAt
 new g_WarmReq[2048], g_WarmSent
 new g_AiPromptN[33], g_AiCacheN[33]
-#define MODEL_SLOTS 2
+// (fmt 8) each bot's static start ([game] [card] [people]) as last warmed into its slot; "" = warm it
+new g_WarmedFor[33][400], g_WarmNext
+// llama-server's slots (its -np): gm_ai_model_slots. One per bot (fmt 8, e.g. -np 12 -ctxcp 2)
+// keeps each bot's warmed start in its own slot; 2 leans on llama-server's RAM cache (--cache-ram)
+#define MODEL_SLOTS clamp(get_pcvar_num(g_pAiSlots), 1, 32)
 #define TASK_WARM 2100000
 new g_HumanMsg[128]                 // what the person typed, as they typed it
 // (round 3) a line to a bot that was still answering someone: it waits for that bot (one per person)
@@ -686,13 +693,20 @@ public plugin_init()
 	g_pAiModelWait = register_cvar("gm_ai_model_wait", "3.5")
 	g_pAiModelWaitMax = register_cvar("gm_ai_model_wait_max", "6.0")
 	g_pAiModelLog = register_cvar("gm_ai_model_log", "0")
-	// the prompt layout: 7 (run 7 and later: hp, armor, what it's doing, the [team] and [can]
-	// lines, and the model may pick an order) or 6 (the run 6 model's layout, no orders)
-	g_pAiModelFmt = register_cvar("gm_ai_model_fmt", "7")
+	// the prompt layout: 8 (run 8: the same facts, the static part first so it stays cached and
+	// only the short rest is read per ask; the score from the bot's own side), 7 (run 7: hp, armor,
+	// what it's doing, the [team] and [can] lines, and the model may pick an order) or 6 (the run
+	// 6 model's layout, no orders)
+	g_pAiModelFmt = register_cvar("gm_ai_model_fmt", "8")
 	// an order the model writes counts only when it was that sure of it (the chance of "<" times
 	// the chance of the order's name; run 7b eval: 0.7 keeps 24 of 32 odd-worded orders and 4 of
 	// 190 false ones); 0 takes every listed order
 	g_pAiOrderP = register_cvar("gm_ai_model_order_p", "0.7")
+	// (fmt 8) chat lines shown when the bot is named and could take an order: 1 = only that line
+	// (what run 7b needed), up to 4 (run 8 was taught orders inside a busy chat)
+	g_pAiOrderChat = register_cvar("gm_ai_model_order_chat", "4")
+	g_pAiPostP = register_cvar("gm_ai_model_post_p", "0")
+	g_pAiSlots = register_cvar("gm_ai_model_slots", "2")
 	set_task(2.0, "task_last_gun", 0, "", 0, "b")
 	set_task(1.0, "task_model_warm", 0, "", 0, "b")
 
@@ -950,6 +964,13 @@ public plugin_cfg()
 {
 	personality_cvar()
 	ai_init()
+	// (a Linux server with the trained model: the app writes where its llama-server is and how many
+	// slots it has to data/gamemodes/chatty.cfg; gm_ai_model "" there when it's turned off)
+	new ccfg[128]
+	get_datadir(ccfg, charsmax(ccfg))
+	add(ccfg, charsmax(ccfg), "/gamemodes/chatty.cfg")
+	if (file_exists(ccfg))
+		server_cmd("exec ^"%s^"", ccfg)
 	for (new i = 0; i < sizeof g_ThemeAt; i++)
 		g_ThemeAt[i] = -10000.0
 	g_Vault = nvault_open("gm_botmemory")
@@ -10161,7 +10182,7 @@ model_you_line(bot, out[], len)
 // The prompt layout (gm_ai_model_fmt)
 model_fmt()
 {
-	return g_pAiModelFmt ? get_pcvar_num(g_pAiModelFmt) : 7
+	return g_pAiModelFmt ? get_pcvar_num(g_pAiModelFmt) : 8
 }
 
 // What it's doing for someone, as training wrote it ("following ryan", "holding for ryan",
@@ -10232,14 +10253,10 @@ bool:model_team_line(bot, out[], len)
 	new mode[24]
 	model_mode(mode, charsmax(mode))
 	// (round 3) the score from its side: the model got "ct 4 - t 5" the wrong way round
-	if (equal(mode, "classic") || equal(mode, "pistols") || equal(mode, "hns") || equal(mode, "deathrun"))
+	if (model_fmt() < 8 && (equal(mode, "classic") || equal(mode, "pistols") || equal(mode, "hns") || equal(mode, "deathrun")))
 		add(out, len, fmt(" ^xC2;^xB7; us %d them %d", g_Score[bt], g_Score[3 - bt]))
-	if (!g_Freeze && !g_RoundOver && g_RoundLiveAt > 0.0 && (equal(mode, "classic") || equal(mode, "pistols") || equal(mode, "hns")))
-	{
-		new left = floatround(get_cvar_float("mp_roundtime") * 60.0 - (get_gametime() - g_RoundLiveAt))
-		if (left > 0)
-			add(out, len, fmt(" ^xC2;^xB7; %d:%02d left", left / 60, left % 60))
-	}
+	if (model_fmt() < 8)
+		model_round_left(out, len)
 	// teammates: the living first, then the dead, 3 at most
 	new shown
 	for (new pass = 0; pass < 2 && shown < 3; pass++)
@@ -10272,6 +10289,115 @@ bool:model_team_line(bot, out[], len)
 			add(out, len, " ^xC2;^xB7; bomb dropped")
 	}
 	return true
+}
+
+// " · 1:05 left": what's left of a live round (Classic, Pistols, Hide and Seek)
+model_round_left(out[], len)
+{
+	new mode[24]
+	model_mode(mode, charsmax(mode))
+	if (!g_Freeze && !g_RoundOver && g_RoundLiveAt > 0.0 && (equal(mode, "classic") || equal(mode, "pistols") || equal(mode, "hns")))
+	{
+		new left = floatround(get_cvar_float("mp_roundtime") * 60.0 - (get_gametime() - g_RoundLiveAt))
+		if (left > 0)
+			add(out, len, fmt(" ^xC2;^xB7; %d:%02d left", left / 60, left % 60))
+	}
+}
+
+// (fmt 8) [game] dust2 classic | late night | lobby toxic, rude on: what stays the same all map
+// (the cached start of every prompt, with [card] and [people])
+model_game_static(out[], len)
+{
+	new map[32], m[24], mode[24]
+	get_mapname(map, charsmax(map))
+	new us = contain(map, "_")
+	copy(m, charsmax(m), map[us > 0 ? us + 1 : 0])
+	model_mode(mode, charsmax(mode))
+	formatex(out, len, "[game] %s %s", m, mode)
+	new h
+	time(h)
+	if (h >= 0 && h < 5)
+		add(out, len, " ^xC2;^xB7; late night")
+	new st[128]
+	model_settings(st, charsmax(st))
+	if (st[0])
+		add(out, len, fmt(" ^xC2;^xB7; %s", st))
+}
+
+// (fmt 8) [round] round 12 | us 4 them 7 | live | 1:05 left | map 10 min left | bomb planted b
+// the score from the bot's own side only ("ct 4 - t 7" read the wrong way round was run 7's
+// commonest mistake)
+model_round_line(bot, out[], len)
+{
+	new mode[24]
+	model_mode(mode, charsmax(mode))
+	new bt = get_user_team(bot)
+	copy(out, len, "[round]")
+	new bool:sep
+	if (model_zombie())
+	{
+		add(out, len, fmt(" humans %d - zombies %d ^xC2;^xB7; round %d", g_Score[2], g_Score[1], max(g_RoundNo, 1)))
+		sep = true
+	}
+	else if (equal(mode, "classic") || equal(mode, "pistols") || equal(mode, "hns") || equal(mode, "deathrun"))
+	{
+		add(out, len, fmt(" round %d", max(g_RoundNo, 1)))
+		if (bt == 1 || bt == 2)
+			add(out, len, fmt(" ^xC2;^xB7; us %d them %d", g_Score[bt], g_Score[3 - bt]))
+		sep = true
+	}
+	else if (equal(mode, "csdm") || equal(mode, "knife") || equal(mode, "awp"))
+	{
+		new top, best = -999
+		for (new i = 1; i <= MaxClients; i++)
+			if (is_user_connected(i) && get_user_frags(i) > best)
+			{
+				best = get_user_frags(i)
+				top = i
+			}
+		if (top)
+		{
+			new tn[32]
+			model_name(top, tn, charsmax(tn))
+			add(out, len, fmt(" top %s %d kills", tn, best))
+			sep = true
+		}
+	}
+	add(out, len, sep ? " ^xC2;^xB7; " : " ")
+	add(out, len, g_Freeze ? "freeze" : g_RoundOver ? "end" : "live")
+	if (!model_ffa() && (bt == 1 || bt == 2) && !model_zombie())
+		model_round_left(out, len)
+	// (the map's time only near its end: every token here is read on every ask)
+	new tl = get_timeleft()
+	if (tl > 0 && (tl + 30) / 60 <= 5)
+		add(out, len, fmt(" ^xC2;^xB7; map %d min left", (tl + 30) / 60))
+	if (tl > 0 && tl < 180)
+	{
+		new next[32]
+		next_map(next, charsmax(next))
+		if (next[0])
+			add(out, len, fmt(" ^xC2;^xB7; nextmap %s", next))
+	}
+	if (g_BombPlanted && !model_zombie())
+		add(out, len, g_BombPlace[0] ? fmt(" ^xC2;^xB7; bomb planted %s", g_BombPlace) : " ^xC2;^xB7; bomb planted")
+}
+
+// (fmt 8) The static start of `bot`'s prompt: [game], [card], [people] (each line ends in a newline)
+model_static(bot, out[], len)
+{
+	new line[400]
+	model_game_static(out, len)
+	model_card_line(bot, line, charsmax(line))
+	add(out, len, "^n")
+	add(out, len, line)
+	new idx[1]
+	model_memory_line(bot, idx, 0, 0, line, charsmax(line), 1)
+	if (line[0])
+	{
+		add(out, len, "^n")
+		add(out, len, line)
+	}
+	add(out, len, "^n")
 }
 
 // [can] follow hold come a b flank back drop jump crouch spray (run 7): the orders this bot can
@@ -10413,12 +10539,14 @@ bool:model_promise(const text[])
 }
 
 // [memory] with: Kat>you, you>team | you said: "..." | promised: ... | grudge: kRoN (killed you 3x this map) | friend: Tibo
-model_memory_line(bot, const idx[HIST], n, window, out[], len)
+model_memory_line(bot, const idx[], n, window, out[], len, what = 0)
 {
 	new me[32]
 	model_name(bot, me, charsmax(me))
-	copy(out, len, "[memory] ")
+	copy(out, len, what == 1 ? "[people] " : "[memory] ")
 	new parts
+	if (what == 1)
+		n = 0
 	// with: who talked to it, who it talked to (newest first, 3 at most)
 	new w[3][40], nw
 	for (new k = n - 1; k >= max(0, n - 8) && nw < 3; k--)
@@ -10438,7 +10566,7 @@ model_memory_line(bot, const idx[HIST], n, window, out[], len)
 		if (!dup)
 			copy(w[nw++], charsmax(w[]), item)
 	}
-	if (nw)
+	if (nw && what == 0)
 	{
 		add(out, len, "with: ")
 		for (new j = 0; j < nw; j++)
@@ -10487,7 +10615,7 @@ model_memory_line(bot, const idx[HIST], n, window, out[], len)
 	}
 	// grudges: who killed it twice or more this map, an old rival; a friend who's here
 	new g[96], ng, friend[32]
-	for (new o = 1; o <= MaxClients && ng < 2; o++)
+	for (new o = 1; o <= MaxClients && ng < 2 && what != 2; o++)
 	{
 		if (o == bot || !is_user_connected(o))
 			continue
@@ -10510,8 +10638,14 @@ model_memory_line(bot, const idx[HIST], n, window, out[], len)
 		add(out, len, fmt("%sgrudge: %s", parts++ ? " ^xC2;^xB7; " : "", g))
 	if (friend[0])
 		add(out, len, fmt("%sfriend: %s", parts++ ? " ^xC2;^xB7; " : "", friend))
+	// (fmt 8 leaves an empty [people] / [memory] line out)
 	if (!parts)
-		add(out, len, "-")
+	{
+		if (what)
+			out[0] = 0
+		else
+			add(out, len, "-")
+	}
 }
 
 // A trait's value as people.ini names it ("" when gm_people isn't there)
@@ -10663,7 +10797,10 @@ model_prompt(bot, human, out[], len)
 		asked = anyline
 	copy(g_AiAsked[bot], charsmax(g_AiAsked[]), asked >= 0 ? g_HistText[idx[asked]] : g_HumanMsg)
 	new sel[HIST], ns
-	if (asked >= 0 && hascan && equal(g_HistTo[idx[asked]], me))
+	// (run 8 was taught orders inside a busy 3-5 line chat: gm_ai_model_order_chat > 1 keeps that
+	// many lines on this path too, the asked line last)
+	new ow = clamp(get_pcvar_num(g_pAiOrderChat), 1, 4)
+	if (asked >= 0 && hascan && equal(g_HistTo[idx[asked]], me) && (model_fmt() < 8 || ow <= 1))
 	{
 		sel[ns++] = idx[asked]
 		window = 1
@@ -10690,6 +10827,11 @@ model_prompt(bot, human, out[], len)
 			sel[ns++] = idx[asked]
 	}
 	model_facts_now(bot, g_AiFact[bot])
+	if (model_fmt() >= 8)
+	{
+		model_prompt8(bot, human, me, hn, idx, n, window, sel, ns, hascan, can, out, len)
+		return
+	}
 	model_game_line(bot, line, charsmax(line))
 	copy(out, len, line)
 	model_you_line(bot, line, charsmax(line))
@@ -10726,6 +10868,51 @@ model_prompt(bot, human, out[], len)
 	add(out, len, fmt("^n%s>%s:", me, hn))
 }
 
+// (fmt 8) [game] [card] [people] | [round] [you] [team] [events] [memory] [chat] [can] Name>To:
+// as fmt.py build_prompt8 writes it; empty [people]/[events]/[memory] lines are left out
+model_prompt8(bot, human, const me[], const hn[], const idx[HIST], n, window, const sel[HIST], ns, bool:hascan, const can[], out[], len)
+{
+	new line[400]
+	model_static(bot, out, len)
+	model_round_line(bot, line, charsmax(line))
+	add(out, len, line)
+	model_you_line(bot, line, charsmax(line))
+	add(out, len, "^n")
+	add(out, len, line)
+	if (model_team_line(bot, line, charsmax(line)))
+	{
+		add(out, len, "^n")
+		add(out, len, line)
+	}
+	model_events_line(bot, human, line, charsmax(line))
+	if (!equal(line, "[events] -"))
+	{
+		add(out, len, "^n")
+		add(out, len, line)
+	}
+	model_memory_line(bot, idx, n, window, line, charsmax(line), 2)
+	if (line[0])
+	{
+		add(out, len, "^n")
+		add(out, len, line)
+	}
+	add(out, len, "^n[chat]")
+	if (!ns)
+		add(out, len, "^n-")
+	for (new k = 0; k < ns; k++)
+	{
+		new i = sel[k]
+		add(out, len, fmt("^n%s>%s%s: %s", g_HistWho[i], g_HistTo[i], g_HistVoice[i] ? " (voice)" : "", g_HistText[i]))
+	}
+	if (hascan)
+	{
+		add(out, len, "^n")
+		add(out, len, can)
+		copy(g_AiCan[bot], charsmax(g_AiCan[]), can[5])
+	}
+	add(out, len, fmt("^n%s>%s:", me, hn))
+}
+
 // Ask the model for `bot`'s line to `human` (the written line is the fallback)
 bool:model_ask(bot, human, const written[], const section[], bool:team, Float:extra)
 {
@@ -10741,10 +10928,14 @@ bool:model_ask(bot, human, const written[], const section[], bool:team, Float:ex
 	json_add(body, charsmax(body), MODEL_POST)
 	// (as the run 5 eval asked: up to 32 tokens, one line; the seed is 8 digits so a second
 	// try can change it in place)
-	add(body, charsmax(body), fmt("^", ^"n_predict^": 32, ^"temperature^": 0.7, ^"top_p^": 0.9, ^"stop^": [^"\n^"], ^"cache_prompt^": true, ^"id_slot^": %d, ", bot % MODEL_SLOTS))
+	add(body, charsmax(body), fmt("^", ^"n_predict^": 32, ^"temperature^": 0.7, ^"top_p^": 0.9, ^"stop^": [^"\n^"], ^"cache_prompt^": true, ^"id_slot^": %d, ", (bot - 1) % MODEL_SLOTS))
 	// (run 7: the first tokens' probabilities, for how sure an order is)
 	if (model_fmt() >= 7)
+	{
+		if (get_pcvar_num(g_pAiPostP))
+			add(body, charsmax(body), "^"post_sampling_probs^": true, ")
 		add(body, charsmax(body), "^"n_probs^": 1, ^"response_fields^": [^"content^", ^"timings/prompt_n^", ^"timings/cache_n^", ^"completion_probabilities^"], ^"seed^": ")
+	}
 	else
 		add(body, charsmax(body), "^"response_fields^": [^"content^", ^"timings/prompt_n^", ^"timings/cache_n^"], ^"seed^": ")
 	add(body, charsmax(body), fmt("%d}", random_num(10000000, 99999999)))
@@ -10821,6 +11012,9 @@ model_parse(bot)
 	new pn = contain(resp[body], "prompt_n^":"), cn = contain(resp[body], "cache_n^":")
 	g_AiPromptN[bot] = pn >= 0 ? str_to_num(resp[body + pn + 10]) : -1
 	g_AiCacheN[bot] = cn >= 0 ? str_to_num(resp[body + cn + 9]) : -1
+	// (fmt 8) nothing cached: its start wasn't in the slot or the RAM cache any more; warm it again
+	if (model_fmt() >= 8 && g_AiCacheN[bot] >= 0 && g_AiCacheN[bot] < 40)
+		g_WarmedFor[bot][0] = 0
 	if (!said[0] || equal(said, "...") || equal(said, "<silent>") || equal(said, "<silent"))
 	{
 		model_done(bot, "", "silent")
@@ -10921,25 +11115,60 @@ model_parse(bot)
 // How sure the model was of the order it wrote: the chance of its first token ("<") times the
 // chance of the order's name (the 4th: "<", "do", ":", name), from completion_probabilities
 // (n_probs 1: each token's own logprob, then its one alternative's). 0 when they aren't there
+// (gm_ai_model_post_p 1: post_sampling_probs - "prob" after top_p, read straight; ~85 ms less per
+// reply on 2 CPU threads than scoring the whole vocabulary for every token, but higher values:
+// gm_ai_model_order_p then wants ~0.95 for what 0.7 is with the full scores)
 Float:model_order_p(const body[])
 {
 	new at = contain(body, "completion_probabilities")
 	if (at < 0)
 		return 0.0
+	new bool:post = contain(body[at], "^"logprob^":") < 0
 	new Float:lp[7], n, i = at
 	while (n < 7)
 	{
-		new k = contain(body[i], "^"logprob^":")
+		new k = contain(body[i], post ? "^"prob^":" : "^"logprob^":")
 		if (k < 0)
 			break
-		i += k + 10
+		i += k + (post ? 7 : 10)
 		while (body[i] == ' ')
 			i++
-		lp[n++] = str_to_float(body[i])
+		lp[n++] = json_float(body[i])
 	}
 	if (n < 7)
 		return 0.0
-	return floatpower(2.718281828, lp[0] + lp[6])
+	return post ? lp[0] * lp[6] : floatpower(2.718281828, lp[0] + lp[6])
+}
+
+// A JSON number, exponent included: llama-server writes a near-certain token's logprob as
+// "-3.1e-06", and str_to_float alone stops at the "e" (-3.1: the surest orders came out ~0.0)
+// (and only 6 digits after the point: "-0.0006130428519099951" overflows str_to_float)
+Float:json_float(const s[])
+{
+	new num[32], k, j, frac = -1
+	while (k < charsmax(num) && s[j] && (isdigit(s[j]) || s[j] == '-' || s[j] == '+' || s[j] == '.' || s[j] == 'e' || s[j] == 'E'))
+	{
+		if (s[j] == '.')
+			frac = 0
+		else if (s[j] == 'e' || s[j] == 'E')
+			frac = -1
+		else if (frac >= 0 && isdigit(s[j]) && ++frac > 6)
+		{
+			j++
+			continue
+		}
+		num[k++] = s[j++]
+	}
+	num[k] = 0
+	new e = -1
+	for (new m = 0; m < k; m++)
+		if (num[m] == 'e' || num[m] == 'E')
+			e = m
+	if (e < 0)
+		return str_to_float(num)
+	new x = str_to_num(num[num[e + 1] == '+' ? e + 2 : e + 1])
+	num[e] = 0
+	return str_to_float(num) * floatpower(10.0, float(x))
 }
 
 // An order tag the model wrote: one of the fixed names, and on the [can] list it was given
@@ -11355,6 +11584,11 @@ public task_model_warm()
 {
 	if (!model_on() || g_WarmState)
 		return
+	if (model_fmt() >= 8)
+	{
+		model_warm8()
+		return
+	}
 	new line[400]
 	model_game_line(0, line, charsmax(line))
 	if (equal(line, g_WarmedLine) && g_WarmSlot >= MODEL_SLOTS)
@@ -11383,6 +11617,48 @@ public task_model_warm()
 	g_WarmSent = 0
 	g_WarmAt = get_gametime()
 	g_WarmSlot++
+	set_task(0.1, "task_warm_poll", TASK_WARM, _, _, "b")
+}
+
+// (fmt 8) The start of a prompt is the same for every ask of one bot on one map ([game] [card]
+// [people]), so each bot's start is sent to its slot once (nothing generated): llama-server keeps
+// a checkpoint there (and the slot in its RAM cache when another bot takes the slot), and each
+// ask then reads only the rest. One bot a second, round robin; again when its start changes (a
+// new grudge, its mood) or an ask found nothing cached (model_parse clears g_WarmedFor)
+model_warm8()
+{
+	static st[400]
+	new bot
+	for (new k = 1; k <= MaxClients && !bot; k++)
+	{
+		new b = (g_WarmNext + k - 1) % MaxClients + 1
+		if (!is_user_connected(b) || !is_user_bot(b) || g_AiState[b])
+			continue
+		model_static(b, st, charsmax(st))
+		if (!equal(st, g_WarmedFor[b]))
+			bot = b
+	}
+	if (!bot)
+		return
+	g_WarmNext = bot % MaxClients + 1
+	new host[48], port, err
+	if (!model_target(host, charsmax(host), port))
+		return
+	static body[1400]
+	body = "{^"prompt^": ^""
+	json_add(body, charsmax(body), MODEL_PRE)
+	json_add(body, charsmax(body), st)
+	add(body, charsmax(body), fmt("^", ^"n_predict^": 0, ^"cache_prompt^": true, ^"id_slot^": %d, ^"response_fields^": [^"content^"]}", (bot - 1) % MODEL_SLOTS))
+	new sock = socket_open(host, port, SOCKET_TCP, err, SOCK_NON_BLOCKING)
+	if (sock <= 0)
+		return
+	copy(g_WarmedFor[bot], charsmax(g_WarmedFor[]), st)
+	formatex(g_WarmReq, charsmax(g_WarmReq), "POST /completion HTTP/1.1^r^nHost: %s:%d^r^nContent-Type: application/json^r^nContent-Length: %d^r^nConnection: close^r^n^r^n%s",
+		host, port, strlen(body), body)
+	g_WarmSock = sock
+	g_WarmState = 1
+	g_WarmSent = 0
+	g_WarmAt = get_gametime()
 	set_task(0.1, "task_warm_poll", TASK_WARM, _, _, "b")
 }
 
