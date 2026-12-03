@@ -582,3 +582,24 @@ Brain ls-ze2 `3ef7479`, `1ceb098`:
   spots from the spawn: the body can't get out either. All five `impassable_door1` doors have glass func_walls in
   them (decoys). The way on looks like the ladder `*32` (696..744 -1182, z -223..-32), which starts 41 above the
   floor, and the breakables near it. To look at next: ladders that start above the floor (a jump to grab).
+
+## Round 21: flood links A/B, safe's crate, nuke relearn
+
+- Regression A/B, brain v87 on both, run side by side and swapped between servers, ~15-19 rounds a map:
+  - old navs: glacial_dp 4/17 (A), glacial_1 6/19 (B), together 10/36 (28%)
+  - flood-linked navs: glacial_dp 1/17 (B), glacial_1 1/15 (A), together 2/32 (6%)
+  The flood links cost wins. They were 260-290 shortcuts inside places the humans already walked to, sending them
+  new ways (fewer presses, "can't get to the switch", time in new places).
+  - Fix (ls-ze2 `270682b`): the pass now adds only links to places not walked to. Walked to means reached by
+    walkable links (up no more than a crouch-jump; boost ledges don't count), ladders, spawns and teleport landings.
+    Glacial: 2 links each now (259/284 shortcuts left out), so those navs are nearly the old ones.
+  - The zombie step-jump was on in both arms, so it isn't the cause.
+- safe_base4: the "crate" is already in the nav as walkable links (3724 z 22 -> 3725 z 69 is a 47 rise, a
+  crouch-jump), so the new pass adds nothing there. The step a plain jump (45) can't make is 47, and the
+  path-following only did plain jumps. Now a jump onto a step over 40 tucks in the air (a crouch-jump). v91 sim:
+  a few humans reach the trigger level (z 225 by (1200 -100)), most still stand at the boosts (13 climbs in 1098
+  tries, 177 give-ups). 0/8.
+- Nav learning now opens the gates the map opens first (named doors held open, wall-like breakables broken, wall
+  toggles off). Nuke relearned with it (`~/sim/ze2/nav13/`): 14 gates opened, 1276 areas. The train's part (125
+  areas) is still more than 200 units from anything walked to. So nuke's train side isn't behind a gate the
+  learner can open; the joining piece is still to find.
