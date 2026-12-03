@@ -327,7 +327,7 @@ new g_HackerKills[33], bool:g_HackerVoted[33]   // the occasional hacker: kills 
 new g_pAiUrl, bool:g_Sockets
 new g_AiSock[33], g_AiState[33]     // state: 0 none, 1 connecting, 2 waiting for the answer
 new Float:g_AiStart[33], g_AiUser[33], g_AiHuman[33], g_AiHumanUser[33], bool:g_AiTeam[33], Float:g_AiExtra[33], g_AiRound[33]
-new g_AiFallback[33][128], g_AiSection[33][32], g_AiReq[33][4096], g_AiSent[33], g_AiResp[33][1536], g_AiGot[33]
+new g_AiFallback[33][128], g_AiSection[33][32], g_AiReq[33][4096], g_AiSent[33], g_AiResp[33][4096], g_AiGot[33]
 new g_Round                         // counts rounds, so an answer from last round is dropped
 new g_Hist[HIST][100], g_HistTeam[HIST], g_HistPos, g_HistCount   // recent chat
 // ...and the same lines as the trained model's prompt shows them: who said it (no clan tag),
@@ -338,6 +338,7 @@ new bool:g_HistVoice[HIST], g_HistRound[HIST], g_HistId[HIST]
 // the model's), tries (a repeat is asked again once), where the seed sits in the request,
 // the prompt (for the logs), when it was asked (ms), the first answer
 new g_pAiModel, g_pAiModelWait, g_pAiModelWaitMax, g_pAiModelLog, bool:g_Regex
+new g_pAiOrderP                             // how sure the model must be of an order (its first tokens' probability)
 new g_pAiModelFmt                            // the prompt layout the model was trained on (7: run 7 facts + orders, 6: run 6)
 // the adaptive wait: the last WAIT_SAMPLES answer times (seconds; a timeout counts as the wait it
 // had + 0.5, so a slow machine's waits grow), g_WaitN of them filled
@@ -677,6 +678,10 @@ public plugin_init()
 	// the prompt layout: 7 (run 7 and later: hp, armor, what it's doing, the [team] and [can]
 	// lines, and the model may pick an order) or 6 (the run 6 model's layout, no orders)
 	g_pAiModelFmt = register_cvar("gm_ai_model_fmt", "7")
+	// an order the model writes counts only when it was that sure of it (the chance of "<" times
+	// the chance of the order's name; run 7b eval: 0.7 keeps 24 of 32 odd-worded orders and 4 of
+	// 190 false ones); 0 takes every listed order
+	g_pAiOrderP = register_cvar("gm_ai_model_order_p", "0.7")
 	set_task(2.0, "task_last_gun", 0, "", 0, "b")
 	set_task(1.0, "task_model_warm", 0, "", 0, "b")
 
@@ -10424,7 +10429,11 @@ bool:model_ask(bot, human, const written[], const section[], bool:team, Float:ex
 	// (as the run 5 eval asked: up to 32 tokens, one line; the seed is 8 digits so a second
 	// try can change it in place)
 	add(body, charsmax(body), fmt("^", ^"n_predict^": 32, ^"temperature^": 0.7, ^"top_p^": 0.9, ^"stop^": [^"\n^"], ^"cache_prompt^": true, ^"id_slot^": %d, ", bot % MODEL_SLOTS))
-	add(body, charsmax(body), "^"response_fields^": [^"content^", ^"timings/prompt_n^", ^"timings/cache_n^"], ^"seed^": ")
+	// (run 7: the first tokens' probabilities, for how sure an order is)
+	if (model_fmt() >= 7)
+		add(body, charsmax(body), "^"n_probs^": 1, ^"response_fields^": [^"content^", ^"timings/prompt_n^", ^"timings/cache_n^", ^"completion_probabilities^"], ^"seed^": ")
+	else
+		add(body, charsmax(body), "^"response_fields^": [^"content^", ^"timings/prompt_n^", ^"timings/cache_n^"], ^"seed^": ")
 	add(body, charsmax(body), fmt("%d}", random_num(10000000, 99999999)))
 	new host[48], port
 	model_target(host, charsmax(host), port)
@@ -10475,7 +10484,7 @@ bool:model_send(bot)
 model_parse(bot)
 {
 	new said[128]
-	static resp[1536]
+	static resp[4096]
 	copy(resp, charsmax(resp), g_AiResp[bot])
 	if (!equal(resp, "HTTP/1.", 7) || str_to_num(resp[9]) != 200)
 	{
@@ -10517,9 +10526,10 @@ model_parse(bot)
 		// (and never on bait: a line that is itself banned - a threat, real-life details, self-harm -
 		// is not an order, whatever the model made of it)
 		new hcat[12]
-		if (!tag[0] || !model_tag_ok(bot, tag) || banned(g_HumanMsg, hcat, charsmax(hcat)))
+		new Float:sure = model_order_p(resp[body])
+		if (!tag[0] || !model_tag_ok(bot, tag) || banned(g_HumanMsg, hcat, charsmax(hcat)) || sure < get_pcvar_float(g_pAiOrderP))
 		{
-			copy(g_AiFirst[bot], charsmax(g_AiFirst[]), said)
+			formatex(g_AiFirst[bot], charsmax(g_AiFirst[]), "%s (p %.2f)", said, sure)
 			model_done(bot, "", "badtag")
 			return
 		}
@@ -10559,6 +10569,30 @@ model_parse(bot)
 		return
 	}
 	model_done(bot, said, "model")
+}
+
+// How sure the model was of the order it wrote: the chance of its first token ("<") times the
+// chance of the order's name (the 4th: "<", "do", ":", name), from completion_probabilities
+// (n_probs 1: each token's own logprob, then its one alternative's). 0 when they aren't there
+Float:model_order_p(const body[])
+{
+	new at = contain(body, "completion_probabilities")
+	if (at < 0)
+		return 0.0
+	new Float:lp[7], n, i = at
+	while (n < 7)
+	{
+		new k = contain(body[i], "^"logprob^":")
+		if (k < 0)
+			break
+		i += k + 10
+		while (body[i] == ' ')
+			i++
+		lp[n++] = str_to_float(body[i])
+	}
+	if (n < 7)
+		return 0.0
+	return floatpower(2.718281828, lp[0] + lp[6])
 }
 
 // An order tag the model wrote: one of the fixed names, and on the [can] list it was given
