@@ -667,3 +667,22 @@ Brain ls-ze2 `3ef7479`, `1ceb098`:
   climb behind another human now turned round and covered for 2.5-4 s. v97 sim: worse - 21 of the infections there
   (12-16 before), more time stood at it, nobody past the wall. Switched off. Still to try: spreading the humans over
   other ways up (there are boost ledges by it, but boosts barely work).
+
+## Round 25: safe's climb speed, nuke's upper level, HTC1
+
+- safe_base4 climb: the trace of one human shows two things.
+  - It fell off the crate several times before getting up (z 46/80/36/68/66, about 10 s).
+  - Another sat crouched at the crate's foot for 20 s, jumping. The path-following crouches as it nears a crouch
+    area, and the area on the crate was one, so the bot was already ducked when it jumped and fell short.
+  - Fix: no crouching on the way to a jump up onto a crouch area; stand up before the jump (the duck comes in the
+    air) (ls-ze2 commit after `e101b38`).
+  - v100 sim: climbs 6-19 s (were 28-75). Humans spend time past the wall at (1600 -400 200) and further on at
+    (0 800 -200). Infections at the climb 12 (16-21 before). 0/5.
+- nuke: my offline reach checks didn't follow ladders (the nav's ladders are built at load, not stored), so they
+  were wrong. In play, what's unreached is a 581-area upper floor at z ~500, above the lower world. From the BSP the
+  likely way up is a chain: ladder `*58` (-798 -448, z 2..336), then by the touch-break floor plates `*83`/`*84`
+  (z 332..336), then ladder `*76` (-792 624, z 384..496) onto the upper floor. The walk stops at
+  (-812 300..562 336) beside areas at z 320 by (-738 375..612): neighbours 16 lower, not linked. To test that step
+  next (floodmove).
+- HTC_level1: the flood-link pass with the fixed flood added 1 link; walked to unchanged (224/839). Sim on that
+  nav: 0/11, same places as before (spawn room, (400 -2000)).
