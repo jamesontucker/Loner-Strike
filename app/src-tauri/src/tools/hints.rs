@@ -97,7 +97,8 @@ pub fn problem(h: &Hint) -> Option<String> {
         }
     }
     if let Some(y) = h.yaw {
-        if !y.is_finite() {
+        // (the brain drops a yaw past 100000 too: angle loops never end on one that big)
+        if !y.is_finite() || y.abs() > 100_000.0 {
             return Some("A hint's direction isn't a number.".into());
         }
     }
@@ -433,6 +434,15 @@ mod tests {
         let mut r = h("avoid", vec![[0.0, 0.0, 0.0]]);
         r.r = Some(2.0);
         assert!(problem(&r).is_some());
+        // a yaw the brain's angle loops would never finish on
+        for bad in [f32::INFINITY, 1e38, -2e5] {
+            let mut y = h("jump", vec![[0.0, 0.0, 0.0]]);
+            y.yaw = Some(bad);
+            assert!(problem(&y).is_some(), "{bad}");
+        }
+        let mut y = h("jump", vec![[0.0, 0.0, 0.0]]);
+        y.yaw = Some(-725.0);
+        assert!(problem(&y).is_none());
     }
 
     #[test]
