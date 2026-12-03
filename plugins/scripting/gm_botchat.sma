@@ -964,6 +964,13 @@ public plugin_cfg()
 {
 	personality_cvar()
 	ai_init()
+	// (a Linux server with the trained model: the app writes where its llama-server is and how many
+	// slots it has to data/gamemodes/chatty.cfg; gm_ai_model "" there when it's turned off)
+	new ccfg[128]
+	get_datadir(ccfg, charsmax(ccfg))
+	add(ccfg, charsmax(ccfg), "/gamemodes/chatty.cfg")
+	if (file_exists(ccfg))
+		server_cmd("exec ^"%s^"", ccfg)
 	for (new i = 0; i < sizeof g_ThemeAt; i++)
 		g_ThemeAt[i] = -10000.0
 	g_Vault = nvault_open("gm_botmemory")

@@ -1392,10 +1392,11 @@ pub fn remove(r: &RemoteInfo, id: &str, for_good: bool) -> Result<(), String> {
     let (code, out) = exec(
         r,
         &format!(
-            "{}{}{}{}rm -rf \"$HOME/{}\"",
+            "{}{}{}{}{}rm -rf \"$HOME/{}\"",
             if for_good { crate::webstatus::remove_sh(id) } else { crate::webstatus::off_sh(id) },
             crate::control::agent::remove_sh(id, for_good),
             crate::voice::remove_sh(id),
+            crate::smartchat::linux::remove_sh(id),
             remove_units_sh(id),
             server_dir(id)
         ),
@@ -1418,6 +1419,7 @@ fn server_units(id: &str) -> Vec<String> {
         crate::webstatus::unit(id),
         crate::webstatus::tunnel_unit(id),
         crate::voice::unit(id),
+        crate::smartchat::linux::unit(id),
     ]
 }
 

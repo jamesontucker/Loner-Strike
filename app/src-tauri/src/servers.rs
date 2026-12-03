@@ -154,6 +154,9 @@ pub struct Entry {
     /// Advanced Bot Interaction: the bots hear what people say on voice (voice.rs)
     #[serde(default)]
     pub voice: crate::voice::Settings,
+    /// The trained chatty model runs on a Linux server's machine for its bots (smartchat/linux.rs)
+    #[serde(default)]
+    pub chatty: crate::smartchat::linux::Settings,
     /// a daily restart at a set time (the Schedule tab of Server extras)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub restart: Option<DailyRestart>,

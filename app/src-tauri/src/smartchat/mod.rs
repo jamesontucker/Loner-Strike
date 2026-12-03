@@ -14,6 +14,7 @@
 //! llama-server is, gm_ai_model_slots how many slots it has (one per bot), gm_ai_model_fmt 8.
 
 pub mod catalog;
+pub mod linux;
 pub mod reply;
 pub mod runtime;
 
