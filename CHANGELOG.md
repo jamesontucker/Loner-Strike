@@ -2,6 +2,65 @@
 
 What changed in each version. The downloads are on the [Releases](https://github.com/jamesontucker/Loner-Strike/releases) page.
 
+## 1.1.1
+
+<!-- DRAFT for review: written from the git log since 1.1.0 (and the ui-gaps branch). Check
+the items, the order and the summary list before the version is bumped; delete this note then. -->
+
+Nine languages, seven new modes, AI Conversation, and bots for more modes:
+- Loner-Strike in nine more languages, with a language picker; the game follows the app's language
+- New modes: Jailbreak, Racing, Zombie Escape, Fun, Grenade War and Gun Game (Solo)
+- AI Conversation (experimental): bots talk back like real players, in your games and on your servers
+- Bots build in Base Builder, play Zombie Plague, SoccerJam and Hide and Seek properly, ride trains and drive karts
+- Map hints: show the bots where to camp, snipe, press buttons and jump
+- Battle Royale heals in slot 5, a third-person drop, and a Parachute add-on
+
+### Languages
+- The app, the in-game menus and messages, and the Game Mode Studio in German, Spanish, Latvian, Polish, Brazilian Portuguese, Russian, Turkish, Ukrainian and Simplified Chinese, besides English. Pick one on setup's first screen or in Settings, App.
+- The game follows the app's language: Play starts it in that language every time.
+- Dedicated servers have a server language (Rules, Players) for players whose game doesn't say which language it uses.
+- In-game menus fit long translations: lines wrap and 8, 9 and 0 stay Back, Next and Exit.
+- Bot chat stays in English for now.
+
+### New modes
+- Jailbreak (jail_ and jb_ maps): prisoners and guards on Loner-Strike's own rules. The warden gives orders and runs games (Simon Says, red light green light, last to react, hide and seek), rebels are kill on sight after a warning, the last prisoner gets a last request duel, and there are freedays and special days. Bots play every role: the warden opens the cells and leads, guards escort and keep posts, some prisoners rebel, grab guns and use vents. Its settings are on the Rules and Bots pages.
+- Racing (kart and race maps): to the finish or laps of a circuit, with the finish order on the HUD and /race for the standings. Laps, fights and the wait after the winner are on the Rules page.
+- Zombie Escape (ze_ maps, with Zombie Plague Advanced): humans run for the map's escape while the zombies hunt them. Zombie health, knockback and how many first zombies are on the Rules page. Bots can't finish most escapes yet.
+- Fun (fun_ maps): the map as it's built, with its own buttons, teleports, arenas and guns. The core fun maps install with setup.
+- Grenade War (he_ maps): HE grenades only, a new one after every throw.
+- Gun Game (Solo): two teams, every player levels up alone.
+- New map packs for Gun Game, Grenade War and Fun.
+
+### AI Conversation (experimental)
+- Bots can write their own chat replies with Loner-Strike's own conversation model, so they talk back like real players and understand what you ask them. Game events still use the written lines.
+- Each way to play has its own switch: your own game on the Bots page, and each server on its Bots tab. On a Linux server the model runs on the server's machine. It needs a 550 MB download, about 1 GB of free memory and some CPU while bots reply.
+
+### Bots
+- Base Builder: bots build bases from the map's blocks, hold the door and pick classes like players.
+- Zombie Plague: the bot brain plays both Zombie Plague modes, and human bots spend their ammo packs like good players.
+- SoccerJam: the bot brain plays it, with more goals and passes.
+- Hide and Seek: hiders flee by safe routes and sneak, seekers follow what they see.
+- Bots ride trains, lifts and track trains in Fun and Zombie Escape, and drive karts in Racing.
+- In Classic, bots use a map's teleports and keep out of one-way trap rooms.
+- Bots look around more cheaply, and our plugins run without the debug flag, so busy servers keep their frame rate.
+
+### Maps and the bots
+- Map hints: a Hints layer in the Nav fixer (H) and a Hint tool in the map editor (Y) for camp, sniper and hold spots, buttons, jump and duck spots and areas to avoid. Send to my servers takes them along.
+- Map downloads leave out files named like Half-Life's own, which would have replaced that sound or sprite on every map.
+- Mac: RAR map downloads unpack (the app brings 7-Zip).
+
+### Battle Royale and add-ons
+- Healing items have their own slot (5): bandages, medkits and energy drinks.
+- Dropping in is seen in third person, and bots steer their glide.
+- Parachute add-on: hold jump while falling.
+- Last Stand: lanes, falling back together and spreading waves.
+
+### For plugin makers
+- The Bot API (ls_bots.inc, docs/BOT-API.md): any plugin can drive Loner-Strike's bots.
+
+### Discord
+- The 'people are on' message names the server.
+
 ## 1.1.0
 
 Loner-Strike on Linux and the Steam Deck (beta), smarter bots, and Hackers:
