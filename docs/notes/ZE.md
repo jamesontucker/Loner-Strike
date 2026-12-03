@@ -557,3 +557,28 @@ Brain ls-ze2 `3ef7479`, `1ceb098`:
   it. The body flood stops at y 1600. A thin vertical blocker near (645 945) shows in the hull traces (start-solid)
   on a line where the floor is otherwise flat. The vents into the train tunnel are breakables (`*49`..`*57`,
   200 health, 64 tall, a crouch). Still to find: how a player gets past y 1600 at all.
+
+## Round 20: regression with flood links, safe's boosts, nuke's way down, HTC1
+
+- Regression set on flood-linked navs (`~/sim/ze2/navfl3/`) with v87 (step jumps, boost give-up):
+  - glacial_dp 4/20 (was 7/19)
+  - glacial_1 3/15 (was 5/20)
+  - keep 0/11 (was 1/12, 1/10, 2/10)
+  - Together 7/46 (15%) against 13/51 (25%) before. Lower, but inside the spread these maps show between runs.
+    Not proven either way; worth a second batch before the flood links ship.
+- safe_base4: a boost not happening within a few seconds is now given up (climber not on the base in 8 s, no
+  base in 6 s, a base with no climber in 10 s), and that ledge leaves that human's paths for 40 s (ls-ze2
+  `de0d...`, see log). Sim on the flood-linked nav: 560 give-ups, 11 climbs up out of 805 tries. The humans still
+  stand at the same two boost spots and die there. The crate way up at (1000 -250) is linked but not taken, so
+  giving up has no walk to fall back on. Next: why the path doesn't use the crate links (likely the step onto the
+  47 crate: a chained link 0 -> 69 that the path-following can't do in one go).
+- nuke_v1: the way down is the trigger-only breakable `door_nuke` (button `*68` at (-192 -480 44), 2 s): it opens
+  onto a shaft down to a pool (func_water `*2`, z -560..-504) that starts the lower world. The nav has no areas in
+  the shaft or the pool, so the walk never gets there. New: a gate with a drop beyond it (to water, or a floor
+  within 450) is linked down across. It finds nothing on nuke because there's no nav below to land on. The thin
+  thing at (645 945) has no entity (world geometry). So the lower world needs nav: a relearn with door_nuke broken
+  (the learner can fire the button), not a link rule.
+- HTC_level1: flood-link pass added 30 links; walked to unchanged (224/839). The body flood itself only covers 924
+  spots from the spawn: the body can't get out either. All five `impassable_door1` doors have glass func_walls in
+  them (decoys). The way on looks like the ladder `*32` (696..744 -1182, z -223..-32), which starts 41 above the
+  floor, and the breakables near it. To look at next: ladders that start above the floor (a jump to grab).
