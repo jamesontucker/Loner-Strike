@@ -102,7 +102,7 @@ if [ ! -x "$L/llama-server" ]; then
   echo "@@STEP llama"
   curl -fsSL --retry 3 -o "$D/llama.part" "$RT_URL" || fail "Couldn't download llama.cpp."
   [ "$(sha256sum "$D/llama.part" | cut -c1-64)" = "$RT_SHA" ] || {{ rm -f "$D/llama.part"; fail "llama.cpp didn't download whole."; }}
-  rm -rf "$L.tmp"; mkdir -p "$L.tmp"; tar xzf "$D/llama.part" -C "$L.tmp"; rm -f "$D/llama.part"
+  rm -rf "$L.tmp"; mkdir -p "$L.tmp"; tar xzf "$D/llama.part" -C "$L.tmp" --no-same-owner; rm -f "$D/llama.part"
   S="$(find "$L.tmp" -name llama-server -type f | head -1)"; [ -n "$S" ] || fail "llama.cpp's archive has no llama-server."
   rm -rf "$L"; mv "$(dirname "$S")" "$L"; rm -rf "$L.tmp"; chmod 755 "$L/llama-server"
   # (older builds of ours, now unused)
@@ -176,7 +176,7 @@ if [ -z "$UP" ]; then
   WHY="$(sudo -n journalctl _SYSTEMD_UNIT={u}.service --since "$T0" --no-pager -o cat 2>/dev/null | grep -iE 'error|fail|cannot|unable' | tail -1 | cut -c1-200 || true)"
   {off_now}
   ls /etc/systemd/system/lonerstrike-*-chatty.service >/dev/null 2>&1 || rm -rf "$D"
-  fail "llama-server didn't answer within {wait} s${{WHY:+ ($WHY)}}. The chat model is off again."
+  fail "llama-server didn't start${{WHY:+ ($WHY)}}. The chat model is off again."
 fi
 systemctl is-active --quiet {server} || sudo systemctl stop {u}
 # (the game reads it at every map start)
@@ -378,7 +378,7 @@ mod tests {
         assert!(fail.contains(&off_now_sh(&unit("a"), &cfg_path(&server("a", 27017, 11)))), "{fail}");
         assert!(fail.contains("disable --now lonerstrike-a-chatty") && fail.contains("rm -f /etc/systemd/system/lonerstrike-a-chatty.service"));
         assert!(fail.contains("printf 'gm_ai_model \"\"\\n'"));
-        assert!(fail.contains(&format!("fail \"llama-server didn't answer within {HEALTH_WAIT_S} s${{WHY:+ ($WHY)}}. The chat model is off again.\"")), "{fail}");
+        assert!(fail.contains("fail \"llama-server didn't start${WHY:+ ($WHY)}. The chat model is off again.\""), "{fail}");
         // a restart loop ends the wait early
         assert!(on.contains("-p NRestarts --value lonerstrike-a-chatty"));
     }
@@ -389,6 +389,8 @@ mod tests {
     fn on_step_libraries() {
         let on = remote_sh(&server("a", 27017, 11), true);
         assert!(on.contains(LIBS_SH));
+        // (as root, tar would keep the archive's owner, uid 1001)
+        assert!(on.contains("tar xzf \"$D/llama.part\" -C \"$L.tmp\" --no-same-owner"));
         assert!(LIBS_SH.contains("LD_LIBRARY_PATH=\"$L\" ldd \"$L/llama-server\""));
         assert!(LIBS_SH.contains("*\" libgomp.so.1 \"*)"));
         assert!(LIBS_SH.contains("DEBIAN_FRONTEND=noninteractive apt-get") && LIBS_SH.contains("install -y --no-install-recommends libgomp1"));
