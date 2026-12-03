@@ -246,10 +246,17 @@ Plan:
 
 - `ls_menu_fit(menu, title, back, next, exit, maxper, extra)` (ls_lang.inc) counts every page the
   way AMX Mod X's newmenus draw it (checked against the PC's cut ru/uk pages: same byte where it
-  stops) and lowers MPROP_PERPAGE until each page is at most 500 bytes, so the 8/9/0 lines always
-  show. `ls_menu_ready(menu, id, title, maxper, exitkey)` sets back/next/exit from GM_MENU_* and fits.
-  gamemodes: every menu goes through `gm_menu()` (remembers the title) and `menu_nav()` (fits;
-  handlers reopen at `item / g_MenuPer[id]`, not `/ 7`). Also fitted: gm_jail's warden, games,
+  stops) and shows fewer items a page until each page is at most 500 bytes. Fewer than 7: the menu
+  is made again (`ls_menu_repack`) with blank lines after each page's items, so back/next/exit
+  stay on 8/9/0 (PC recheck: players pressed 9 on a 5-a-page menu); the handle changes, so the
+  helpers take the menu by reference and need the handler's name, and a handler must read an
+  item's info, not count on its number (blank lines are items). It also wraps any run of text
+  past 76 bytes at a word (the HL client draws each run between color codes or line breaks
+  through an 80-byte buffer: JB_WM_REDLIGHT and GM_ADDONS_TITLE's second line were cut in ru/uk).
+  `ls_menu_ready(menu, id, title, handler, maxper, exitkey, exitmode)` sets back/next/exit from
+  GM_MENU_* and fits. gamemodes: every menu goes through `gm_menu()` (remembers title and
+  handler) and `menu_nav()`; handlers reopen at `item / 7`. A menu with menu_addtext lines
+  (presets) isn't made again. Not run on a server from the bench (compile only): check on the PC. Also fitted: gm_jail's warden, games,
   special-day and last-request menus, gm_components' shop, crate and NPC reply menus.
 - The mode list shortens a description to what a line may take at 4 modes a page
   (`ls_utf8_shorten`, at a word, with "…"); still under 4 a page: names only.
@@ -258,7 +265,8 @@ Plan:
   doesn't know, nothing when the config has none). Used in the mode list, the add-ons menu and
   the /welcome page. The app shows the same words from `locales/<lang>/gameText.json`, written by
   scripts/i18n-game-to-app.py, which also checks that loner_en.txt matches modes.ini/addons.ini.
-- gm_jail's top-left HUD steps aside (cleared) while the player has any menu open.
+- gm_jail's top-left HUD steps aside (cleared) while the player has any menu open. The warden,
+  games and special-day menus close with 0 (MEXIT_FORCE: they have no pages).
 - ru GM_MENU_PREV/NEXT are Предыдущая/Следующая (Back stays Назад); uk Попередня/Наступна;
   uk and tr now translate the Game Mode Menu (Меню режимів, Mod Menüsü), in the app too.
 - Not done: adverts.ini (host text), mode names (modes.ini names stay as written).
