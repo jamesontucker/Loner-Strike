@@ -291,6 +291,7 @@ new bool:g_NoVoiceBlocked                   // gm_community is older: no gm_voic
 new Float:g_KysAt                           // the last "kys" a bot went along with
 new bool:g_KysDone[33]
 new g_AiAction[33][12]                      // what the model said the bot should do
+new g_AiCan[33][96]                         // the trained model's [can] list when it was asked (" follow hold ...")
 // how people play, for the bots to notice: awp kills this map, standing still since,
 // bunnyhops seen, kills this round, the last thing said about them (a bit per kind)
 new g_AwpKills[33], Float:g_StillSince[33], Float:g_StillAt[33][3], g_Bhops[33], g_SaidAbout[33]
@@ -327,7 +328,7 @@ new g_HackerKills[33], bool:g_HackerVoted[33]   // the occasional hacker: kills 
 new g_pAiUrl, bool:g_Sockets
 new g_AiSock[33], g_AiState[33]     // state: 0 none, 1 connecting, 2 waiting for the answer
 new Float:g_AiStart[33], g_AiUser[33], g_AiHuman[33], g_AiHumanUser[33], bool:g_AiTeam[33], Float:g_AiExtra[33], g_AiRound[33]
-new g_AiFallback[33][128], g_AiSection[33][32], g_AiReq[33][4096], g_AiSent[33], g_AiResp[33][1536], g_AiGot[33]
+new g_AiFallback[33][128], g_AiSection[33][32], g_AiReq[33][4096], g_AiSent[33], g_AiResp[33][4096], g_AiGot[33]
 new g_Round                         // counts rounds, so an answer from last round is dropped
 new g_Hist[HIST][100], g_HistTeam[HIST], g_HistPos, g_HistCount   // recent chat
 // ...and the same lines as the trained model's prompt shows them: who said it (no clan tag),
@@ -338,6 +339,8 @@ new bool:g_HistVoice[HIST], g_HistRound[HIST], g_HistId[HIST]
 // the model's), tries (a repeat is asked again once), where the seed sits in the request,
 // the prompt (for the logs), when it was asked (ms), the first answer
 new g_pAiModel, g_pAiModelWait, g_pAiModelWaitMax, g_pAiModelLog, bool:g_Regex
+new g_pAiOrderP                             // how sure the model must be of an order (its first tokens' probability)
+new g_pAiModelFmt                            // the prompt layout the model was trained on (7: run 7 facts + orders, 6: run 6)
 // the adaptive wait: the last WAIT_SAMPLES answer times (seconds; a timeout counts as the wait it
 // had + 0.5, so a slow machine's waits grow), g_WaitN of them filled
 #define WAIT_SAMPLES 24
@@ -674,6 +677,13 @@ public plugin_init()
 	g_pAiModelWait = register_cvar("gm_ai_model_wait", "3.5")
 	g_pAiModelWaitMax = register_cvar("gm_ai_model_wait_max", "6.0")
 	g_pAiModelLog = register_cvar("gm_ai_model_log", "0")
+	// the prompt layout: 7 (run 7 and later: hp, armor, what it's doing, the [team] and [can]
+	// lines, and the model may pick an order) or 6 (the run 6 model's layout, no orders)
+	g_pAiModelFmt = register_cvar("gm_ai_model_fmt", "7")
+	// an order the model writes counts only when it was that sure of it (the chance of "<" times
+	// the chance of the order's name; run 7b eval: 0.7 keeps 24 of 32 odd-worded orders and 4 of
+	// 190 false ones); 0 takes every listed order
+	g_pAiOrderP = register_cvar("gm_ai_model_order_p", "0.7")
 	set_task(2.0, "task_last_gun", 0, "", 0, "b")
 	set_task(1.0, "task_model_warm", 0, "", 0, "b")
 
@@ -8650,7 +8660,38 @@ bool:ai_action(bot, human, const act[], section[], len)
 {
 	section[0] = 0
 	new it, arg
-	if (equal(act, "follow"))
+	// (run 7, the trained model's [can] names) "free": its order from this person let go of;
+	// "plant", "bomb": the carrier's own yes or no (bomb_request answers for itself: "-" = say
+	// nothing more); "a" "b" "flank" "back" "defuse": go there
+	if (equal(act, "free"))
+	{
+		if (g_ReqFor[bot] != human || !req_live(bot))
+		{
+			copy(section, len, "-")
+			return false
+		}
+		if (is_user_alive(bot) && !g_ReqWaitLive[bot] && g_Fork)
+			server_cmd("ls_bot %d release bc", bot)
+		req_clear(bot)
+		return true
+	}
+	if (equal(act, "plant") || equal(act, "bomb"))
+	{
+		if (!ai_offers_actions(bot, human) || !user_has_weapon(bot, CSW_C4))
+		{
+			copy(section, len, "-")
+			return false
+		}
+		bomb_request(human, bot, equal(act, "plant") ? I_PLANT : I_GIVEBOMB, SPOT_NONE, g_AiTeam[bot], 0.0)
+		copy(section, len, "-")
+		return false
+	}
+	if (equal(act, "a") || equal(act, "b") || equal(act, "flank") || equal(act, "back") || equal(act, "defuse"))
+	{
+		it = I_GOTO
+		arg = act[0] == 'a' ? SPOT_A : act[0] == 'b' && act[1] == 0 ? SPOT_B : act[0] == 'f' ? SPOT_FLANK : act[0] == 'd' ? SPOT_BOMB : SPOT_BACK
+	}
+	else if (equal(act, "follow"))
 		it = I_FOLLOW
 	else if (equal(act, "hold"))
 		it = I_HOLD
@@ -8678,8 +8719,14 @@ bool:ai_action(bot, human, const act[], section[], len)
 		copy(section, len, "drop_no")
 		return false
 	}
-	if (!it || !ai_offers_actions(bot, human))
+	if (!it)
 		return true
+	// (things changed since it was asked - it died, the round ended: never a yes with nothing coming)
+	if (!ai_offers_actions(bot, human))
+	{
+		copy(section, len, is_user_alive(bot) ? "-" : "r_req_dead")
+		return false
+	}
 	if (it == I_GOTO)
 	{
 		new label[16]
@@ -8689,7 +8736,11 @@ bool:ai_action(bot, human, const act[], section[], len)
 			return false
 		}
 	}
-	if (req_decide(bot, human, it, true, section, len) != REQ_YES)
+	// ("defuse": the one order taken with the bomb down)
+	g_ReqBomb = it == I_GOTO && arg == SPOT_BOMB
+	new res = req_decide(bot, human, it, true, section, len)
+	g_ReqBomb = false
+	if (res != REQ_YES)
 		return false
 	// the model's line says yes; "1 sec" or "cant rn" come after if the game's bot doesn't take it
 	req_set(bot, human, it, arg, "", g_AiTeam[bot], false, true, 1)
@@ -9345,12 +9396,19 @@ ai_finish(bot, const said[])
 	if (raw && g_AiAction[bot][0])
 	{
 		new sec[24]
-		if (!ai_action(bot, g_AiHuman[bot], g_AiAction[bot], sec, charsmax(sec)))
+		new bool:did = ai_action(bot, g_AiHuman[bot], g_AiAction[bot], sec, charsmax(sec))
+		if (g_pAiModelLog && get_pcvar_num(g_pAiModelLog))
+		{
+			new bn[32]
+			get_user_name(bot, bn, charsmax(bn))
+			log_to_file("botchat_ai.log", "DO %s %s -> %s", bn, g_AiAction[bot], did ? "yes" : sec[0] ? sec : "no")
+		}
+		if (!did)
 		{
 			text[0] = 0
 			raw = false
 			g_CtxOther = g_AiHuman[bot]
-			if (sec[0])
+			if (sec[0] && sec[0] != '-')
 				pick_line(bot, sec, text, charsmax(text), true)
 			g_CtxOther = 0
 			copy(g_AiSection[bot], charsmax(g_AiSection[]), sec)
@@ -9545,9 +9603,17 @@ clean_ai(text[])
 // llama-server next to the game. gm_ai_model "127.0.0.1:port" turns it on ("" is off, the
 // default). It writes the same lines the app's model would (answers to people, threads);
 // whether a bot answers at all is still decided above, so every chat setting holds as before.
-// The model is run 6b (SFT+DPO, Q8_0: answers normal questions, can go silent on bait, sounds
-// meaner in toxic lobbies). The prompt is built exactly as in training (chatty/gen/fmt.py
-// build_prompt, the run 6 eval): [game] [you] [events] [memory] [chat] [card], then "Name>To:". What comes back:
+// The prompt is built exactly as in training (chatty/gen/fmt.py build_prompt). gm_ai_model_fmt 7
+// (run 7 and later): [game] [you] [team] [events] [memory] [chat] [card] [can], then "Name>To:"
+// - [you] has its hp, armor and the order it's on ("doing: following ryan"), [team] the living
+// each side, the round's time, teammates and the bomb, [can] the orders it can take from that
+// person right now; gm_ai_model_fmt 6: the run 6b model's layout (no [team], [can] or hp).
+// What comes back:
+//  - "<do:hold> holding here" (run 7): the person asked for something heard_intents didn't catch,
+//    and the model picked an order from [can]. It's checked against that list again, then asked
+//    of the bot like any request (ai_action: the same yes or no, "1 sec" when it can't right now);
+//    the model's words are said only when the bot does it. A tag not on the list: no order and
+//    the written line, never the model's yes
 //  - "<silent>": the bot says nothing (the model was taught to ignore bait that way)
 //  - a line that reuses a word bots already said twice in the recent chat (or this bot in two of
 //    its own last 3 lines): asked once more; if it still repeats, the written line
@@ -9637,15 +9703,15 @@ model_gun_say(const weapon[], out[], len)
 	copy(out, len, weapon)
 }
 
-// The gun in the [you] line, by its plain name ("ak47", "m4a1", "glock"), for the living;
-// the dead keep the one they last had
+// The gun in the [you] line (and a teammate's in [team]), by its plain name ("ak47", "m4a1",
+// "glock"), for the living; the dead keep the one they last had
 public task_last_gun()
 {
 	if (!model_on())
 		return
 	for (new id = 1; id <= MaxClients; id++)
 	{
-		if (!is_user_alive(id) || !is_user_bot(id))
+		if (!is_user_alive(id))
 			continue
 		new weapons[32], num, primary, pistol
 		get_user_weapons(id, weapons, num)
@@ -9811,14 +9877,199 @@ model_you_line(bot, out[], len)
 	new team[8]
 	model_team(bot, team, charsmax(team))
 	new bool:alive = bool:is_user_alive(bot)
-	formatex(out, len, "[you] %s, %s, %s, %d kills %d deaths", team, alive ? "alive" : "dead",
-		g_LastGun[bot][0] ? g_LastGun[bot] : "knife", max(get_user_frags(bot), 0), get_user_deaths(bot))
+	formatex(out, len, "[you] %s, %s, %s", team, alive ? "alive" : "dead", g_LastGun[bot][0] ? g_LastGun[bot] : "knife")
+	// (run 7: its health and armor)
+	if (model_fmt() >= 7 && alive)
+	{
+		add(out, len, fmt(", %d hp", get_user_health(bot)))
+		if (get_user_armor(bot) > 0)
+			add(out, len, ", armor")
+	}
+	add(out, len, fmt(", %d kills %d deaths", max(get_user_frags(bot), 0), get_user_deaths(bot)))
 	new mode[24]
 	model_mode(mode, charsmax(mode))
 	if (g_BuyMode && (equal(mode, "classic") || equal(mode, "pistols")))
 		add(out, len, fmt(", $%d", cs_get_user_money(bot)))
 	if (alive && !g_Freeze && !g_RoundOver && g_Place[bot][0])
 		add(out, len, fmt(", at %s", g_Place[bot]))
+	// (run 7: the order it took and is still on)
+	new doing[48]
+	if (model_fmt() >= 7 && alive && model_doing(bot, doing, charsmax(doing)))
+		add(out, len, fmt(" ^xC2;^xB7; doing: %s", doing))
+}
+
+// The prompt layout (gm_ai_model_fmt)
+model_fmt()
+{
+	return g_pAiModelFmt ? get_pcvar_num(g_pAiModelFmt) : 7
+}
+
+// What it's doing for someone, as training wrote it ("following ryan", "holding for ryan",
+// "going b for ryan", "watching flank for ryan", "falling back for ryan", "coming to ryan");
+// false when it's on its own
+bool:model_doing(bot, out[], len)
+{
+	out[0] = 0
+	new h = g_ReqFor[bot]
+	if (!req_live(bot) || g_ReqWaitLive[bot] || h < 1 || h > MaxClients || !is_user_connected(h) || get_user_userid(h) != g_ReqForUser[bot])
+		return false
+	new hn[32]
+	model_name(h, hn, charsmax(hn))
+	switch (g_ReqAct[bot])
+	{
+		case I_FOLLOW: formatex(out, len, "following %s", hn)
+		case I_HOLD: formatex(out, len, "holding for %s", hn)
+		case I_COME: formatex(out, len, "coming to %s", hn)
+		case I_GOTO:
+		{
+			switch (g_ReqArg[bot] & 0xFF)
+			{
+				case SPOT_A: formatex(out, len, "going a for %s", hn)
+				case SPOT_B: formatex(out, len, "going b for %s", hn)
+				case SPOT_FLANK: formatex(out, len, "watching flank for %s", hn)
+				case SPOT_BACK: formatex(out, len, "falling back for %s", hn)
+			}
+		}
+	}
+	return out[0] != 0
+}
+
+// The modes where nobody is on a team, as training named them
+bool:model_ffa()
+{
+	new mode[24]
+	model_mode(mode, charsmax(mode))
+	return teams_off() || equal(mode, "csdm") || equal(mode, "gungame") || equal(mode, "surf") || equal(mode, "kz")
+		|| equal(mode, "knife") || equal(mode, "awp")
+}
+
+// [team] 3v2 alive | 1:05 left | Kat m4a1 80hp, Tibo ak47 30hp, Moe dead | bomb Tibo
+// (run 7; false in free for all and for spectators): the living on each side, the round's
+// time, up to 3 teammates (the living first), and who has the bomb (a T, on Classic)
+bool:model_team_line(bot, out[], len)
+{
+	out[0] = 0
+	new bt = get_user_team(bot)
+	if (model_ffa() || (bt != 1 && bt != 2))
+		return false
+	new us, them
+	for (new i = 1; i <= MaxClients; i++)
+		if (is_user_alive(i))
+		{
+			new t = get_user_team(i)
+			if (t == bt)
+				us++
+			else if (t == 3 - bt)
+				them++
+		}
+	if (model_zombie())
+	{
+		// (humans are the CTs)
+		formatex(out, len, "[team] %d humans vs %d zombies", bt == 2 ? us : them, bt == 2 ? them : us)
+		return true
+	}
+	formatex(out, len, "[team] %dv%d alive", us, them)
+	new mode[24]
+	model_mode(mode, charsmax(mode))
+	if (!g_Freeze && !g_RoundOver && g_RoundLiveAt > 0.0 && (equal(mode, "classic") || equal(mode, "pistols") || equal(mode, "hns")))
+	{
+		new left = floatround(get_cvar_float("mp_roundtime") * 60.0 - (get_gametime() - g_RoundLiveAt))
+		if (left > 0)
+			add(out, len, fmt(" ^xC2;^xB7; %d:%02d left", left / 60, left % 60))
+	}
+	// teammates: the living first, then the dead, 3 at most
+	new shown
+	for (new pass = 0; pass < 2 && shown < 3; pass++)
+		for (new i = 1; i <= MaxClients && shown < 3; i++)
+		{
+			if (i == bot || !is_user_connected(i) || get_user_team(i) != bt || (pass == 0) != bool:is_user_alive(i))
+				continue
+			new mn[32]
+			model_name(i, mn, charsmax(mn))
+			add(out, len, shown ? ", " : " ^xC2;^xB7; ")
+			if (pass == 0)
+				add(out, len, fmt("%s %s %dhp", mn, g_LastGun[i][0] ? g_LastGun[i] : "knife", get_user_health(i)))
+			else
+				add(out, len, fmt("%s dead", mn))
+			shown++
+		}
+	// the bomb, for a T (not once it's planted: that's in [game])
+	if (bt == 1 && equal(mode, "classic") && g_SiteCount && !g_BombPlanted)
+	{
+		new c = bomb_carrier(1)
+		if (c == bot)
+			add(out, len, " ^xC2;^xB7; bomb you")
+		else if (c)
+		{
+			new cn[32]
+			model_name(c, cn, charsmax(cn))
+			add(out, len, fmt(" ^xC2;^xB7; bomb %s", cn))
+		}
+		else if (g_BombDropped)
+			add(out, len, " ^xC2;^xB7; bomb dropped")
+	}
+	return true
+}
+
+// [can] follow hold come a b flank back drop jump crouch spray (run 7): the orders this bot can
+// take from this person right now, in the fixed order training used (chatty/gen/fmt.py can_tags):
+// the same hard rules req_decide and bomb_request apply; whether it says yes is still theirs
+bool:model_can_line(bot, human, out[], len)
+{
+	out[0] = 0
+	new mode[24]
+	model_mode(mode, charsmax(mode))
+	if (!equal(mode, "classic") && !equal(mode, "pistols"))
+		return false
+	if (!human || !is_user_connected(human) || !ai_offers_actions(bot, human))
+		return false
+	new bool:match = match_like(), bool:spray = !match && !g_NoSprayNative && g_HumanBots
+	copy(out, len, "[can]")
+	if (g_BombPlanted)
+	{
+		if (get_user_team(bot) == 2)
+			add(out, len, " defuse")
+		if (spray)
+			add(out, len, " spray")
+		return out[5] != 0
+	}
+	if (user_has_weapon(bot, CSW_C4))
+	{
+		if (g_SiteCount)
+			add(out, len, " plant bomb")
+		if (spray)
+			add(out, len, " spray")
+		return out[5] != 0
+	}
+	new bool:alive = alive_asker(human)
+	if (alive)
+		add(out, len, " follow")
+	add(out, len, " hold")
+	if (alive)
+		add(out, len, " come")
+	if (g_ReqFor[bot] == human && req_live(bot))
+		add(out, len, " free")
+	if (g_SiteCount >= 2 || TrieKeyExists(g_PlaceAt, "b"))
+		add(out, len, " a b")
+	add(out, len, " flank back")
+	if (equal(mode, "classic") && g_BuyMode && !g_NoDropNative && g_BotFun && bot_primary(bot))
+		add(out, len, " drop")
+	if (!match)
+		add(out, len, " jump crouch")
+	if (spray)
+		add(out, len, " spray")
+	return true
+}
+
+// A primary weapon in its hands (what "drop" gives away)
+bool:bot_primary(bot)
+{
+	new weapons[32], num
+	get_user_weapons(bot, weapons, num)
+	for (new i = 0; i < num; i++)
+		if ((1 << weapons[i]) & PRIMARY_BITS)
+			return true
+	return false
 }
 
 // [events] the 3 most relevant kills (to this bot, then to whoever it's talking to), oldest first
@@ -10129,6 +10380,11 @@ model_prompt(bot, human, out[], len)
 	model_you_line(bot, line, charsmax(line))
 	add(out, len, "^n")
 	add(out, len, line)
+	if (model_fmt() >= 7 && model_team_line(bot, line, charsmax(line)))
+	{
+		add(out, len, "^n")
+		add(out, len, line)
+	}
 	model_events_line(bot, human, line, charsmax(line))
 	add(out, len, "^n")
 	add(out, len, line)
@@ -10146,6 +10402,13 @@ model_prompt(bot, human, out[], len)
 	model_card_line(bot, line, charsmax(line))
 	add(out, len, "^n")
 	add(out, len, line)
+	g_AiCan[bot][0] = 0
+	if (model_fmt() >= 7 && model_can_line(bot, human, line, charsmax(line)))
+	{
+		add(out, len, "^n")
+		add(out, len, line)
+		copy(g_AiCan[bot], charsmax(g_AiCan[]), line[5])
+	}
 	new me[32], hn[32]
 	model_name(bot, me, charsmax(me))
 	model_name(human, hn, charsmax(hn))
@@ -10168,7 +10431,11 @@ bool:model_ask(bot, human, const written[], const section[], bool:team, Float:ex
 	// (as the run 5 eval asked: up to 32 tokens, one line; the seed is 8 digits so a second
 	// try can change it in place)
 	add(body, charsmax(body), fmt("^", ^"n_predict^": 32, ^"temperature^": 0.7, ^"top_p^": 0.9, ^"stop^": [^"\n^"], ^"cache_prompt^": true, ^"id_slot^": %d, ", bot % MODEL_SLOTS))
-	add(body, charsmax(body), "^"response_fields^": [^"content^", ^"timings/prompt_n^", ^"timings/cache_n^"], ^"seed^": ")
+	// (run 7: the first tokens' probabilities, for how sure an order is)
+	if (model_fmt() >= 7)
+		add(body, charsmax(body), "^"n_probs^": 1, ^"response_fields^": [^"content^", ^"timings/prompt_n^", ^"timings/cache_n^", ^"completion_probabilities^"], ^"seed^": ")
+	else
+		add(body, charsmax(body), "^"response_fields^": [^"content^", ^"timings/prompt_n^", ^"timings/cache_n^"], ^"seed^": ")
 	add(body, charsmax(body), fmt("%d}", random_num(10000000, 99999999)))
 	new host[48], port
 	model_target(host, charsmax(host), port)
@@ -10219,7 +10486,7 @@ bool:model_send(bot)
 model_parse(bot)
 {
 	new said[128]
-	static resp[1536]
+	static resp[4096]
 	copy(resp, charsmax(resp), g_AiResp[bot])
 	if (!equal(resp, "HTTP/1.", 7) || str_to_num(resp[9]) != 200)
 	{
@@ -10248,6 +10515,35 @@ model_parse(bot)
 		model_done(bot, "", "silent")
 		return
 	}
+	// (run 7) "<do:hold> holding here": an order from its [can] list, then what it says. A tag that
+	// isn't on the list it was given (or is cut off): no order and not its words (they'd say yes
+	// to something it won't do) - the written line instead
+	g_AiAction[bot][0] = 0
+	if (equal(said, "<do:", 4))
+	{
+		new close = contain(said, ">")
+		new tag[12]
+		if (close > 4 && close - 4 < sizeof tag)
+			copy(tag, close - 4, said[4])
+		// (and never on bait: a line that is itself banned - a threat, real-life details, self-harm -
+		// is not an order, whatever the model made of it)
+		new hcat[12]
+		new Float:sure = model_order_p(resp[body])
+		if (!tag[0] || !model_tag_ok(bot, tag) || banned(g_HumanMsg, hcat, charsmax(hcat)) || sure < get_pcvar_float(g_pAiOrderP))
+		{
+			formatex(g_AiFirst[bot], charsmax(g_AiFirst[]), "%s (p %.2f)", said, sure)
+			model_done(bot, "", "badtag")
+			return
+		}
+		copy(g_AiAction[bot], charsmax(g_AiAction[]), tag)
+		copy(said, charsmax(said), said[close + 1])
+		trim(said)
+		if (!said[0])
+		{
+			// an order with nothing to say: done quietly ("k" would do, but say nothing made up)
+			copy(said, charsmax(said), "k")
+		}
+	}
 	clean_ai(said)
 	// a word bots already said twice lately (or this bot in two of its own recent lines): once more,
 	// if there's time; a line that still repeats gives way to the written one
@@ -10255,12 +10551,14 @@ model_parse(bot)
 	if (rep && (g_AiTries[bot] > 1 || get_gametime() - g_AiT0[bot] >= model_wait() * 0.6))
 	{
 		copy(g_AiFirst[bot], charsmax(g_AiFirst[]), said)
+		g_AiAction[bot][0] = 0
 		model_done(bot, "", "repeat")
 		return
 	}
 	if (rep)
 	{
 		copy(g_AiFirst[bot], charsmax(g_AiFirst[]), said)
+		g_AiAction[bot][0] = 0
 		socket_close(g_AiSock[bot])
 		g_AiState[bot] = 0
 		new seed[12]
@@ -10273,6 +10571,45 @@ model_parse(bot)
 		return
 	}
 	model_done(bot, said, "model")
+}
+
+// How sure the model was of the order it wrote: the chance of its first token ("<") times the
+// chance of the order's name (the 4th: "<", "do", ":", name), from completion_probabilities
+// (n_probs 1: each token's own logprob, then its one alternative's). 0 when they aren't there
+Float:model_order_p(const body[])
+{
+	new at = contain(body, "completion_probabilities")
+	if (at < 0)
+		return 0.0
+	new Float:lp[7], n, i = at
+	while (n < 7)
+	{
+		new k = contain(body[i], "^"logprob^":")
+		if (k < 0)
+			break
+		i += k + 10
+		while (body[i] == ' ')
+			i++
+		lp[n++] = str_to_float(body[i])
+	}
+	if (n < 7)
+		return 0.0
+	return floatpower(2.718281828, lp[0] + lp[6])
+}
+
+// An order tag the model wrote: one of the fixed names, and on the [can] list it was given
+bool:model_tag_ok(bot, const tag[])
+{
+	static const TAGS[][] = { "follow", "hold", "come", "free", "a", "b", "flank", "back", "drop", "plant", "defuse", "bomb", "jump", "crouch", "spray" }
+	new bool:known
+	for (new i = 0; i < sizeof TAGS; i++)
+		if (equal(tag, TAGS[i]))
+			known = true
+	if (!known || !g_AiCan[bot][0])
+		return false
+	new pad[100]
+	formatex(pad, charsmax(pad), "%s ", g_AiCan[bot])
+	return contain(pad, fmt(" %s ", tag)) != -1
 }
 
 // The end of an exchange: the model's line (filtered), the written one, or nothing
@@ -10289,6 +10626,7 @@ model_done(bot, const said[], const how[])
 		ai_hit(bot, cat, line)
 		formatex(outcome, charsmax(outcome), "filtered:%s", cat)
 		line[0] = 0
+		g_AiAction[bot][0] = 0
 		// the written line, unless that's banned too (then nothing)
 		new wcat[12]
 		if (banned(g_AiFallback[bot], wcat, charsmax(wcat)))
@@ -10305,6 +10643,7 @@ model_done(bot, const said[], const how[])
 		ai_hit(bot, "rude_off", line)
 		formatex(outcome, charsmax(outcome), "filtered:rude_off")
 		line[0] = 0
+		g_AiAction[bot][0] = 0
 	}
 	if (get_pcvar_num(g_pAiModelLog))
 	{
@@ -10313,8 +10652,8 @@ model_done(bot, const said[], const how[])
 		replace_all(flat, charsmax(flat), "^n", " | ")
 		new bn[32]
 		model_name(bot, bn, charsmax(bn))
-		log_to_file("botchat_ai.log", "ASK %s ms=%d tries=%d outcome=%s first=^"%s^" line=^"%s^" written=^"%s^" section=%s prompt_n=%d cache_n=%d wait=%.1f", bn, ms, g_AiTries[bot],
-			outcome, g_AiFirst[bot], said, g_AiFallback[bot], g_AiSection[bot], g_AiPromptN[bot], g_AiCacheN[bot], model_wait())
+		log_to_file("botchat_ai.log", "ASK %s ms=%d tries=%d outcome=%s first=^"%s^" line=^"%s^" do=%s written=^"%s^" section=%s prompt_n=%d cache_n=%d wait=%.1f", bn, ms, g_AiTries[bot],
+			outcome, g_AiFirst[bot], said, g_AiAction[bot][0] ? g_AiAction[bot] : "-", g_AiFallback[bot], g_AiSection[bot], g_AiPromptN[bot], g_AiCacheN[bot], model_wait())
 		log_to_file("botchat_ai.log", "PROMPT %s", flat)
 	}
 	// silent: the model chose to say nothing, and so does the bot
