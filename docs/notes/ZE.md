@@ -758,3 +758,36 @@ Brain ls-ze2 `3ef7479`, `1ceb098`:
   - Regression arm: glacial_dp 2/19 on v105. Its one ladder reads the same in v104 and v105 (`ls_mode ze ladders`
     diff), so the change can't touch it; the low count is that map's spread (2/24 to 8/16 on the same brain).
 - mario: not looked at this round.
+
+## Round 29: ladder check on stock maps, button-called rides, boosts climbed alone
+
+- Ladder ends v104 vs v105 (`ls_mode ze ladders`). Same on de_nuke, de_aztec (no ladders), cs_militia, cs_office,
+  glacial_1 and keep. Changed: one ladder each on de_train, de_inferno, cs_assault and de_vertigo. Each change gives
+  the ladder a top area it lacked (vertigo's is now faced the right way). Classic sanity sims, 10 bots, 5 min a map,
+  v104 then v105: nobody stuck at those ladders (no bot still over 8 s within 120 units). Ladder use on v105:
+  train 8 s, vertigo 9 s (2 trips down), inferno and assault 0. One train bot stood 5 s at the bottom: it was
+  hiding (state Hide), not on the ladder.
+- Button-called rides on the ZE maps (`ls_ride`):
+  - jurassicpark4: car `rampa_0001` (button at 3256 3688) has a ride link (stop 0 to stop 3, toward the end).
+    The heli `rescate_jp` is the escape.
+  - nuke `train_nuke` (button `train_escape_2`), blackmesa `heli` (`mhe`), mario cloud `nube_escape_final`,
+    moon `tr_escape` (`finalseq`), atix `heli_y` (trigger): all escapes. Their far stop has no floor beside it,
+    so it can't be a path link. They're handled as escape rides already.
+  - keep `elevator` (trigger_once): boarded at its stop.
+  - safe, glacial x2, HTC1/2: no movers.
+  So jurassic's car is the only non-escape button-called ride. The "0 ride links" in round 28 was wrong: the link
+  is there and the planner uses it. Pressing the button on the way was already in the ride code (P_PRESS).
+- Ride time: a link's time now adds up each leg at the speed its path_track/path_corner sets. The car runs at
+  1000-1200, not the train's 200: link cost 4317, bot route to the heli's board 35,621 down to 26,689.
+- Boosts climbed alone: the bot route to the car went through a 96-unit "boost" at (1275 2180) onto the bridge.
+  The body flood goes up it in two 48-unit crouch-jumps (the nav learned one area below, one above). A boost link
+  is now kept as a plain link when the body gets from its foot to its landing alone in short walk or crouch-jump
+  moves (from the real floor). jurassic: 15 boosts to 11, and the walk to the car exists with no boost. Other maps:
+  moon 236 to 185, safe 173 to 157, blackmesa 236 to 225, nuke 14 to 13; the rest unchanged. Off with
+  `bot_ls_ze_off` 128.
+- jurassic sims: v105 0/4, v106 0/3, v109 0/5 and 0/2. Humans now reach the car area, but most stall at the rock
+  steps at (1300 1650-1800), from the -576 floor up to the -448 shelf. They jump and fail there. Next blocker.
+- Regression arm (v108 vs v110, boosts change): safe_base4 0/6 vs 0/4, human time past y 600 2.6% vs 9.9%,
+  climb-cell infections 4/round vs 4.8/round. moon_palace (two batches each): v108 `finalseq` pressed in 2 of 6
+  rounds, 1 escape went off; v110 1 of 6, 1 escape went off. Both stall at the spawn hall's boosts. No sign of
+  harm, kept (ls-ze2 `53eb16f`).
