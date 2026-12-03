@@ -30,9 +30,12 @@ Nine languages, seven new modes, AI Conversation, and bots for more modes:
 - Grenade War (he_ maps): HE grenades only, a new one after every throw.
 - Gun Game (Solo): two teams, every player levels up alone.
 - New map packs for Gun Game, Grenade War and Fun.
+- The Maps page sorts Jailbreak, Zombie and Racing maps into types of their own, Mods has a Zombie Escape card, and in Jailbreak the Players page shows Prisoners, Guards and the warden.
+- In-game help has a page for each mode (/help), and pages for the menu and voting (/help general) and the add-ons (/help addons), in every language.
 
 ### AI Conversation (experimental)
 - Bots can write their own chat replies with Loner-Strike's own conversation model, so they talk back like real players and understand what you ask them. Game events still use the written lines.
+- Loner-Strike's own model, made for this game, is the one model offered. The outside test models are gone; if you had one picked, ours is used instead.
 - Each way to play has its own switch: your own game on the Bots page, and each server on its Bots tab. On a Linux server the model runs on the server's machine. It needs a 550 MB download, about 1 GB of free memory and some CPU while bots reply.
 
 ### Bots
