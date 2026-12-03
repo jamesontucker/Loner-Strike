@@ -286,12 +286,15 @@ mod tests {
     }
 
     /// For a hands-on check on a Linux box: LS_CHATTY_SH=<file> cargo test print_linux_script -- --ignored
-    /// writes the setup script for server "t" (port 27230, 11 players) there.
+    /// writes the setup script for server "t" (port 27230, 11 players) there, and the one that turns it off to <file>.off.
     #[test]
     #[ignore]
     fn print_linux_script() {
         if let Some(p) = std::env::var_os("LS_CHATTY_SH") {
-            std::fs::write(p, remote_sh(&server("t", 27230, 11), true)).unwrap();
+            std::fs::write(&p, remote_sh(&server("t", 27230, 11), true)).unwrap();
+            let mut off = p.clone();
+            off.push(".off");
+            std::fs::write(off, remote_sh(&server("t", 27230, 11), false)).unwrap();
         }
     }
 }
