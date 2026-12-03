@@ -1,0 +1,7 @@
+KREEDZ (escalada)
+
+ Sube el mapa contra el reloj, con checkpoints y un top 15.
+
+ /menu   el menú de escalada: checkpoints, tiempo, top 15
+
+/help general  el menú y las votaciones   /help addons  add-ons

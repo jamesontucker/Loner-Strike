@@ -1,0 +1,23 @@
+SPIELMODUS-MENÜ - drück F3 oder sag /gm
+
+ Presets, Modus, Maps, Bots, Match-Regeln, Fun & Effekte,
+ Spieler, Add-ons und die Menüs von AMX Mod X.
+ F4: Schnellaktionen (Runde neu starten, Bots, Respawn, Position).
+
+CHAT
+ /help            Hilfe zu diesem Modus
+ /help addons     Add-ons     /help career   Tour of Duty
+ rtv              Abstimmung über eine neue Map (und Modus)
+ rtm              Abstimmung über einen anderen Modus
+ nominate <Map>, nominatemode <Modus>   für die Abstimmung vorschlagen
+ /rank /top15 /statsme   Statistiken     /hp   wer dich getötet hat
+ /welcome         die Willkommensseite des Servers
+
+ÜBEN
+ F4 > Position speichern / Zurück zur gespeicherten Position
+ Fun & Effekte > Mich sofort respawnen, Unendliches Geld
+ Bots > Friedliche Bots (sie bewegen sich nicht und schießen nicht)
+
+BOTS STEHEN NUR HERUM?
+ Die Map hat noch keine Bot-Navigation: Maps > Bot-Navigation >
+ Map jetzt lernen. Maps mit * in der Liste brauchen sie noch.

@@ -1,0 +1,15 @@
+JAILBREAK
+
+ Mahkumlar (T) komutanın dediğini yapar. Gardiyanlar (CT) sadece
+ isyancıları öldürebilir: gardiyana vuran, silah alan,
+ havalandırmayı kıran, oyunu kaybeden ya da uyarıdan sonra emre
+ uymayan mahkumu. Başka birini öldürmek freekill'dir.
+
+ /jb     kurallar
+ /w      komutan ol (gardiyanlar)   /uw  komutanlığı bırak
+ /menu   komutanın emirleri, oyunları ve özel günleri
+ /lr     son istek: son mahkum bir düello seçer
+
+ 1. gün freeday'dir. Hücreler bir süre sonra kendiliğinden açılır.
+
+/help general  menü ve oylamalar   /help addons  eklentiler

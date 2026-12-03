@@ -1,0 +1,7 @@
+KREEDZ (climb)
+
+ Climb the map against the clock, with checkpoints and a top 15.
+
+ /menu   the climb menu: checkpoints, timer, top 15
+
+/help general  the menu and voting   /help addons  add-ons

@@ -1,0 +1,10 @@
+ZOMBIE PLAGUE
+
+ Viens spēlētājs kļūst par zombiju un inficē pārējos. Cilvēki
+ izdzīvo līdz raunda beigām; zombiji inficē visus.
+ Īpašie raundi: Nemesis, Survivor un citi.
+
+ zpmenu  Zombie Plague izvēlne (ieroči, papildu priekšmeti, klases)
+ Par ammo packs pērk papildu priekšmetus; tos nopelni spēlējot.
+
+/help general  izvēlne un balsošana   /help addons  papildinājumi

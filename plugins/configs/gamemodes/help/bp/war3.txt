@@ -1,0 +1,10 @@
+WARCRAFT 3
+
+ Escolha uma raça, ganhe XP e evolua habilidades, itens e um
+ ultimate. Seu XP fica salvo.
+
+ /war3menu     o menu do Warcraft 3
+ /changerace   escolher outra raça
+ /shopmenu     comprar itens
+
+/help general  o menu e as votações   /help addons  add-ons

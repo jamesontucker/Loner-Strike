@@ -1,0 +1,8 @@
+BATTLE ROYALE
+
+ Glide in, walk over loot to pick it up, and outlast the storm
+ wall. Heals are in slot 5.
+
+ /br   the mode's own help
+
+/help general  the menu and voting   /help addons  add-ons

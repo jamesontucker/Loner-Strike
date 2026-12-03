@@ -1,0 +1,7 @@
+PAINTBALL
+
+ Jedno trafienie i odpadasz, dopóki nie odpadnie ten, kto cię trafił.
+
+ /pbgun   wybierz broń do paintballa
+
+/help general  menu i głosowania   /help addons  dodatki

@@ -1,0 +1,23 @@
+MENÚ DE MODOS - pulsa F3 o escribe /gm
+
+ Presets, modo, mapas, bots, reglas de partida, diversión y
+ efectos, jugadores, add-ons y los menús de AMX Mod X.
+ F4: acciones rápidas (reiniciar ronda, bots, reaparecer, punto).
+
+CHAT
+ /help            ayuda de este modo
+ /help addons     add-ons     /help career   Tour of Duty
+ rtv              votar un mapa nuevo (y modo)
+ rtm              votar otro modo
+ nominate <mapa>, nominatemode <modo>   proponer uno para la votación
+ /rank /top15 /statsme   estadísticas     /hp   quién te mató
+ /welcome         la página de bienvenida del servidor
+
+PRÁCTICA
+ F4 > Guardar mi punto / Volver a mi punto guardado
+ Diversión y efectos > Reaparecer al instante, Dinero infinito
+ Bots > Bots pacíficos (no se mueven ni disparan)
+
+¿LOS BOTS SE QUEDAN QUIETOS?
+ El mapa aún no tiene navegación de bots: Mapas > Navegación de
+ bots > Aprender este mapa ya. Los mapas con * en la lista aún no la tienen.

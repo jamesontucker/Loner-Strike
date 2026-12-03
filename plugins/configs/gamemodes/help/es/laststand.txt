@@ -1,0 +1,9 @@
+LAST STAND
+
+ Defiende el puesto contra oleadas de criaturas. Compra entre
+ oleadas, retrocedan juntos cuando cae una puerta y revivan a
+ los caídos.
+
+ /ls   la ayuda propia del modo
+
+/help general  el menú y las votaciones   /help addons  add-ons

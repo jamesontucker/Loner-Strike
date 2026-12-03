@@ -1,0 +1,8 @@
+BATTLE ROYALE
+
+ Süzülerek in, almak için ganimetin üstünden geç ve fırtına
+ duvarından sağ çık. İyileştiriciler 5. slotta.
+
+ /br   modun kendi yardımı
+
+/help general  menü ve oylamalar   /help addons  eklentiler

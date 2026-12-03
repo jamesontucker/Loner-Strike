@@ -1,0 +1,13 @@
+ZOMBIE ESCAPE
+
+ Humans run for the map's escape (a helicopter, a train, a door)
+ while the zombies hunt them. Fight back with knockback, hold
+ the doors, and keep moving. Once the escape goes off, nobody
+ comes back: get there or be left behind.
+
+ zpmenu  the Zombie Plague menu (guns, items)
+
+ Zombie health, knockback and how many first zombies there are
+ are in F3 > Match settings.
+
+/help general  the menu and voting   /help addons  add-ons

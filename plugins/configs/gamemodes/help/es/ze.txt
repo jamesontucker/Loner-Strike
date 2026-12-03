@@ -1,0 +1,13 @@
+ZOMBIE ESCAPE
+
+ Los humanos corren hacia la escapatoria del mapa (un helicóptero,
+ un tren, una puerta) mientras los zombis los cazan. Usa el
+ retroceso, aguanta las puertas y no te detengas. Cuando sale la
+ escapatoria nadie vuelve: llega o te quedas atrás.
+
+ zpmenu  el menú de Zombie Plague (armas, objetos)
+
+ La vida de los zombis, el retroceso y cuántos zombis iniciales hay
+ están en F3 > Opciones de partida.
+
+/help general  el menú y las votaciones   /help addons  add-ons

@@ -1,0 +1,10 @@
+MATCH (5v5)
+
+ Aufwärmen, dann sagen alle /ready. Eine Messerrunde entscheidet die Seiten.
+
+ /ready /notready   das Match startet, wenn alle bereit sind
+ /score /match      Stand und Zustand des Matches
+ /stay /switch      die Sieger der Messerrunde wählen die Seite
+ /pause /unpause    Captains und Admins, zur nächsten Freezetime
+
+/help general  Menü und Abstimmungen

@@ -1,0 +1,7 @@
+DEATHMATCH
+
+ You come back right after you die, at a random spot.
+
+ /guns   pick your weapons again
+
+/help general  the menu and voting   /help addons  add-ons

@@ -1,0 +1,7 @@
+BATTLE ROYALE
+
+ 滑翔降落，走过战利品即可拾取，撑过风暴墙。治疗道具在 5 号栏位。
+
+ /br   模式自带的帮助
+
+/help general  菜单和投票   /help addons  扩展

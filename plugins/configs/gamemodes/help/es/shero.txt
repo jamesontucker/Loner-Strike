@@ -1,0 +1,9 @@
+SUPERHERO
+
+ Sube de nivel y elige héroes, cada uno con su poder.
+
+ /herolist      todos los héroes
+ /myheroes      tus héroes
+ /drop <héroe>  dejar un héroe
+
+/help general  el menú y las votaciones   /help addons  add-ons

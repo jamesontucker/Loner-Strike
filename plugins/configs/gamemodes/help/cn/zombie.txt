@@ -1,0 +1,9 @@
+ZOMBIE PLAGUE
+
+ 一名玩家变成僵尸并感染其他人。人类要活到回合结束；
+ 僵尸要感染所有人。特殊回合：Nemesis、Survivor 等。
+
+ zpmenu  Zombie Plague 菜单（武器、额外道具、职业）
+ 弹药包（ammo packs）用来买额外道具，玩游戏就能赚到。
+
+/help general  菜单和投票   /help addons  扩展

@@ -1,0 +1,7 @@
+KREEDZ (wspinaczka)
+
+ Przejdź mapę na czas, z checkpointami i top 15.
+
+ /menu   menu wspinaczki: checkpointy, czas, top 15
+
+/help general  menu i głosowania   /help addons  dodatki

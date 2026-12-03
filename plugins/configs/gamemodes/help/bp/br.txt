@@ -1,0 +1,8 @@
+BATTLE ROYALE
+
+ Plane até o chão, passe por cima do loot para pegar e
+ sobreviva à parede da tempestade. As curas ficam no slot 5.
+
+ /br   a ajuda do próprio modo
+
+/help general  o menu e as votações   /help addons  add-ons

@@ -1,0 +1,15 @@
+JAILBREAK
+
+ Prisioneiros (TR) fazem o que o warden manda. Guardas (CT) só
+ podem matar rebeldes: o prisioneiro que bate num guarda, pega
+ uma arma, quebra um duto, perde um jogo ou desobedece depois de
+ um aviso. Matar qualquer outro é freekill.
+
+ /jb     as regras
+ /w      ser o warden (guardas)   /uw  deixar de ser o warden
+ /menu   ordens, jogos e dias especiais do warden
+ /lr     last request: o último prisioneiro escolhe um duelo
+
+ O dia 1 é freeday. As celas abrem sozinhas depois de um tempo.
+
+/help general  o menu e as votações   /help addons  add-ons

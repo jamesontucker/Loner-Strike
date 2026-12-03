@@ -1,0 +1,6 @@
+FUN
+
+ The map as it's built: its own buttons (press E), teleports,
+ arenas, rides and guns. No bomb or hostages.
+
+/help general  the menu and voting   /help addons  add-ons

@@ -1,0 +1,9 @@
+LAST STAND
+
+ Karakolu yaratık dalgalarına karşı savun. Dalgalar arasında
+ alışveriş yap, bir kapı düşünce birlikte geri çekilin ve
+ düşenleri canlandırın.
+
+ /ls   modun kendi yardımı
+
+/help general  menü ve oylamalar   /help addons  eklentiler

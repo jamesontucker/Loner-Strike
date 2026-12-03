@@ -1,0 +1,9 @@
+SUPERHERO
+
+ Celies līmeņos un izvēlies varoņus, katram sava spēja.
+
+ /herolist      visi varoņi
+ /myheroes      tavi varoņi
+ /drop <varonis>  atteikties no varoņa
+
+/help general  izvēlne un balsošana   /help addons  papildinājumi

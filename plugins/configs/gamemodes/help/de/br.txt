@@ -1,0 +1,8 @@
+BATTLE ROYALE
+
+ Gleite hinunter, lauf über Loot, um ihn aufzuheben, und überlebe
+ die Sturmwand. Heilung liegt in Slot 5.
+
+ /br   die eigene Hilfe des Modus
+
+/help general  Menü und Abstimmungen   /help addons  Add-ons

@@ -1,0 +1,8 @@
+BATTLE ROYALE
+
+ Slīdi lejā, uzkāp uz laupījuma, lai to paņemtu, un pārdzīvo
+ vētras sienu. Ārstēšana ir 5. slotā.
+
+ /br   paša režīma palīdzība
+
+/help general  izvēlne un balsošana   /help addons  papildinājumi

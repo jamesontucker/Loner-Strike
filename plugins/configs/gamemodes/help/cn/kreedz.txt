@@ -1,0 +1,7 @@
+KREEDZ（攀爬）
+
+ 计时爬完地图，有检查点和前 15 名榜单。
+
+ /menu   攀爬菜单：检查点、计时器、前 15 名
+
+/help general  菜单和投票   /help addons  扩展

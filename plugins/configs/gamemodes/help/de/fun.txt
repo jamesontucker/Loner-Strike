@@ -1,0 +1,6 @@
+FUN
+
+ Die Map, wie sie gebaut ist: ihre eigenen Knöpfe (drück E),
+ Teleporter, Arenen, Fahrgeschäfte und Waffen. Ohne Bombe und Geiseln.
+
+/help general  Menü und Abstimmungen   /help addons  Add-ons

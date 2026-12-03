@@ -1,0 +1,10 @@
+ADD-ONS - switched on in F3 > Add-ons
+
+ Grappling hook   bind a key to +hook (bind v +hook), hold it
+ Parachute        hold jump while falling
+ Roll the Dice    /rtd for a random buff or curse
+ Round-end music  /music turns it on or off for you
+ Quake sounds     first blood, multi kills and more
+ Ultimate gore    blood, gibs and splatter
+
+/help  this mode's help     /help general  the menu and voting

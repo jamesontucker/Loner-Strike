@@ -1,0 +1,9 @@
+SUPERHERO
+
+ 升级并选择英雄，每个英雄都有自己的能力。
+
+ /herolist      所有英雄
+ /myheroes      你的英雄
+ /drop <英雄>   放弃一个英雄
+
+/help general  菜单和投票   /help addons  扩展

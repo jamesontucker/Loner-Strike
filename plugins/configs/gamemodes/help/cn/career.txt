@@ -1,0 +1,7 @@
+TOUR OF DUTY（Condition Zero）
+
+ 任务包在 Condition Zero 的 Tour of Duty 界面里选择。
+ 任务期间游戏模式会自动暂停，再玩普通对局时恢复。
+ F3 里的机器人设置在任务中同样有效。
+
+/help general  菜单和投票

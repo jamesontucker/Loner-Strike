@@ -1,0 +1,12 @@
+CARRERAS
+
+ Conduce o corre hasta la meta, o da las vueltas de un circuito.
+ El orden de llegada sale en pantalla: el ganador suma 3 puntos,
+ el segundo 2 y los demás que terminan 1.
+
+ /race   la clasificación
+
+ Vueltas, peleas entre pilotos y la espera tras el ganador están
+ en F3 > Opciones de partida.
+
+/help general  el menú y las votaciones   /help addons  add-ons

@@ -1,0 +1,12 @@
+SACĪKSTES
+
+ Brauc vai skrien līdz finišam vai veic trases apļus. Finiša
+ secība ir ekrānā: uzvarētājam 3 punkti, otrajam 2, pārējiem,
+ kas finišēja, 1.
+
+ /race   kopvērtējums
+
+ Apļi, cīņas starp braucējiem un gaidīšana pēc uzvarētāja ir
+ F3 > Mača iestatījumi.
+
+/help general  izvēlne un balsošana   /help addons  papildinājumi

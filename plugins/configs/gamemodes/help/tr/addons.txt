@@ -1,0 +1,10 @@
+EKLENTİLER - F3 > Eklentiler'den açılır
+
+ Kanca            +hook'a tuş ata (bind v +hook) ve basılı tut
+ Paraşüt          düşerken zıplamayı basılı tut
+ Roll the Dice    /rtd: rastgele bir güçlendirme ya da lanet
+ Raunt müziği     /music senin için açar ya da kapatır
+ Quake sesleri    first blood, multi kill ve dahası
+ Ultimate gore    kan, parçalar ve sıçramalar
+
+/help  bu modun yardımı   /help general  menü ve oylamalar

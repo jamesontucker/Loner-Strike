@@ -1,0 +1,9 @@
+LAST STAND
+
+ Halte den Außenposten gegen Wellen von Kreaturen. Kauf zwischen
+ den Wellen, zieht euch zusammen zurück, wenn ein Tor fällt, und
+ belebt die Gefallenen wieder.
+
+ /ls   die eigene Hilfe des Modus
+
+/help general  Menü und Abstimmungen   /help addons  Add-ons

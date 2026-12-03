@@ -1,0 +1,9 @@
+WARCRAFT 3
+
+ 选一个种族，赚经验，升级技能、道具和终极技能。经验会保存。
+
+ /war3menu     Warcraft 3 菜单
+ /changerace   换种族
+ /shopmenu     买道具
+
+/help general  菜单和投票   /help addons  扩展

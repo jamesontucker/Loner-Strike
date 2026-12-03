@@ -1,0 +1,10 @@
+ZOMBIE PLAGUE
+
+ Jeden gracz zmienia się w zombie i zaraża resztę. Ludzie
+ przeżywają do końca rundy, zombie zarażają wszystkich.
+ Rundy specjalne: Nemesis, Survivor i inne.
+
+ zpmenu  menu Zombie Plague (broń, przedmioty, klasy)
+ Za ammo packi kupujesz przedmioty; dostajesz je za grę.
+
+/help general  menu i głosowania   /help addons  dodatki

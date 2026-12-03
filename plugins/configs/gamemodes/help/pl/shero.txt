@@ -1,0 +1,9 @@
+SUPERHERO
+
+ Zdobywaj poziomy i wybieraj bohaterów, każdy ma swoją moc.
+
+ /herolist         wszyscy bohaterowie
+ /myheroes         twoi bohaterowie
+ /drop <bohater>   porzuć bohatera
+
+/help general  menu i głosowania   /help addons  dodatki

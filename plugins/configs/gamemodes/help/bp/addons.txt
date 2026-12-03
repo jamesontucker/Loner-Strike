@@ -1,0 +1,10 @@
+ADD-ONS - ligados em F3 > Add-ons
+
+ Gancho           faça bind de +hook (bind v +hook) e segure
+ Paraquedas       segure pular enquanto cai
+ Roll the Dice    /rtd: um buff ou uma maldição aleatória
+ Música do round  /music liga ou desliga para você
+ Sons do Quake    first blood, multikills e mais
+ Ultimate gore    sangue, pedaços e respingos
+
+/help  ajuda deste modo   /help general  o menu e as votações

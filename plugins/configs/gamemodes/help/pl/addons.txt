@@ -1,0 +1,10 @@
+DODATKI - włączane w F3 > Dodatki
+
+ Linka z hakiem   zbinduj +hook (bind v +hook) i trzymaj
+ Spadochron       trzymaj skok podczas spadania
+ Roll the Dice    /rtd: losowy buff albo klątwa
+ Muzyka rundy     /music włącza lub wyłącza ją dla ciebie
+ Dźwięki Quake    first blood, multikille i więcej
+ Ultimate gore    krew, flaki i rozbryzgi
+
+/help  pomoc do trybu   /help general  menu i głosowania

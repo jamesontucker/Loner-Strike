@@ -1,0 +1,6 @@
+FUN
+
+ Karte, kāda tā uzbūvēta: savas pogas (spied E), teleporti,
+ arēnas, atrakcijas un ieroči. Bez bumbas un ķīlniekiem.
+
+/help general  izvēlne un balsošana   /help addons  papildinājumi

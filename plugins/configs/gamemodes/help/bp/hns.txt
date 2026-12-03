@@ -1,0 +1,9 @@
+HIDE AND SEEK
+
+ Os terroristas se escondem, depois os CTs os procuram com
+ facas. Quem se esconde ganha flashbangs; quem procura não vê
+ nada enquanto dura o tempo de esconder.
+
+ /hnshelp   a ajuda do próprio modo
+
+/help general  o menu e as votações   /help addons  add-ons

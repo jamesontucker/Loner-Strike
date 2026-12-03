@@ -1,0 +1,7 @@
+PAINTBALL
+
+ Un impacto y quedas fuera, hasta que eliminen al que te dio.
+
+ /pbgun   elegir tu marcadora de paintball
+
+/help general  el menú y las votaciones   /help addons  add-ons

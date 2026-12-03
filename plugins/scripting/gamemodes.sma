@@ -13,7 +13,8 @@
 	  configs/gamemodes/mappresets.ini       maps that automatically use a mode
 	  configs/gamemodes/maps/<id>.txt        optional map list for that mode
 	  configs/gamemodes/addons.ini           optional add-ons (+ addons/<id>.ini settings)
-	  configs/gamemodes/help.txt             text shown by Help
+	  configs/gamemodes/help/<lang>/<page>.txt  Help pages: general, addons, career and one per
+	                                         mode (HELP_PAGES), in the player's language or English
 	  configs/plugins-gamemode.ini           generated, do not edit
 	  configs/plugins-gmaddons.ini           generated, do not edit
 	  data/gamemodes/                        saved menu settings and state
@@ -50,6 +51,20 @@ native gm_chat_blocked(id, const text[])
 #define TASK_MONEY       4500
 #define TASK_EDICTS   4900
 #define TASK_PAUSE    5000
+
+// Help pages are shown as an HTML MOTD: the page's text, escaped, between these (kept in step
+// with scripts/help-pages-check.py, which checks every page fits the MOTD in every language)
+#define HELP_HEAD "<html><head><meta charset=^"utf-8^"><style>body{background:#2C3124;color:#E9E3CF;margin:12px 16px}pre{font:14px/1.35 Consolas,'Courier New',monospace;white-space:pre-wrap}</style></head><body><pre>"
+#define HELP_TAIL "</pre></body></html>"
+
+// The help page each mode shows (help/<lang>/<page>.txt); any other mode shows "general"
+new const HELP_PAGES[][][] =
+{
+	{ "csdm", "csdm" }, { "csdm_ffa", "csdm" }, { "zombie", "zombie" }, { "zp5", "zombie" }, { "ze", "ze" },
+	{ "jailbreak", "jailbreak" }, { "race", "race" }, { "fun", "fun" }, { "war3", "war3" }, { "shero", "shero" },
+	{ "hns", "hns" }, { "paintball", "paintball" }, { "kreedz", "kreedz" }, { "match", "match" },
+	{ "laststand", "laststand" }, { "br", "br" }, { "br_duo", "br" }, { "br_squads", "br" }
+}
 
 enum { CAT_HIDDEN, CAT_BOT, CAT_MATCH, CAT_FUN }
 enum { SC_NONE, SC_GLOBAL, SC_MODE }
@@ -3120,12 +3135,119 @@ public main_handler(id, menu, item)
 	else if (equal(info, "addons"))  show_addons(id, 0)
 	else if (equal(info, "admin"))   show_admin(id, 0)
 	else if (equal(info, "help"))
-	{
-		new path[192]
-		formatex(path, charsmax(path), "%s/gamemodes/help.txt", g_CfgDir)
-		show_motd(id, path, fmt("%L", id, "GM_HELP_TITLE"))
-	}
+		show_help_menu(id)
 	return PLUGIN_HANDLED
+}
+
+// ---------------------------------------------------------------------------
+// Help: a page per mode, and general, add-ons and Tour of Duty pages
+// ---------------------------------------------------------------------------
+
+// the running mode's page ("general" when it has none of its own)
+help_mode_page(page[], len)
+{
+	copy(page, len, "general")
+	if (g_Career)
+	{
+		copy(page, len, "career")
+		return
+	}
+	for (new i = 0; i < sizeof HELP_PAGES; i++)
+		if (equal(g_ModeId[g_Cur], HELP_PAGES[i][0]))
+		{
+			copy(page, len, HELP_PAGES[i][1])
+			return
+		}
+}
+
+// help/<the player's language>/<page>.txt, else English's, as an HTML MOTD
+show_help(id, const page[])
+{
+	static html[1536], line[256]
+	new lang[8], path[192]
+	ls_lang_of(id, lang, charsmax(lang))
+	formatex(path, charsmax(path), "%s/gamemodes/help/%s/%s.txt", g_CfgDir, lang, page)
+	if (!file_exists(path))
+		formatex(path, charsmax(path), "%s/gamemodes/help/en/%s.txt", g_CfgDir, page)
+	new f = fopen(path, "rt")
+	if (!f)
+		return
+	new len = copy(html, charsmax(html), HELP_HEAD)
+	new tail = strlen(HELP_TAIL)
+	while (fgets(f, line, charsmax(line)) && len < charsmax(html) - tail)
+	{
+		for (new i = 0; line[i] && len < charsmax(html) - tail - 5; i++)
+		{
+			switch (line[i])
+			{
+				case '&': len += copy(html[len], charsmax(html) - len, "&amp;")
+				case '<': len += copy(html[len], charsmax(html) - len, "&lt;")
+				case '>': len += copy(html[len], charsmax(html) - len, "&gt;")
+				case '^r': {}
+				default: html[len++] = line[i]
+			}
+		}
+	}
+	fclose(f)
+	html[len] = 0
+	add(html, charsmax(html), HELP_TAIL)
+	show_motd(id, html, fmt("%L", id, "GM_HELP_TITLE"))
+}
+
+// F3's Help: this mode's page, the general one, add-ons, and Tour of Duty in Condition Zero
+show_help_menu(id)
+{
+	new page[24]
+	help_mode_page(page, charsmax(page))
+	new menu = gm_menu(fmt("%L", id, "GM_HELP_MENU_TITLE"), "help_menu_handler")
+	if (!equal(page, "general") && !equal(page, "career"))
+		menu_additem(menu, fmt("%L", id, "GM_HELP_THIS_MODE", g_ModeName[g_Cur]), page)
+	menu_additem(menu, fmt("%L", id, "GM_HELP_GENERAL"), "general")
+	menu_additem(menu, fmt("%L", id, "GM_HELP_ADDONS"), "addons")
+	if (is_running("czero"))
+		menu_additem(menu, fmt("%L", id, "GM_HELP_CAREER"), "career")
+	menu_nav(menu, id)
+	menu_display(id, menu)
+}
+
+public help_menu_handler(id, menu, item)
+{
+	if (item == MENU_EXIT)
+	{
+		menu_destroy(menu)
+		if (is_user_connected(id))
+			show_main(id)
+		return PLUGIN_HANDLED
+	}
+	new page[24]
+	get_info(menu, item, page, charsmax(page))
+	menu_destroy(menu)
+	show_help(id, page)
+	show_help_menu(id)
+	return PLUGIN_HANDLED
+}
+
+// say /help (this mode's page), /help general, /help addons, /help career; true when it was one
+bool:help_say(id, const msg[])
+{
+	if (!equali(msg, "/help", 5) || (msg[5] && msg[5] != ' '))
+		return false
+	new arg[24]
+	copy(arg, charsmax(arg), msg[5])
+	trim(arg)
+	strtolower(arg)
+	if (equal(arg, "general") || equal(arg, "addons") || equal(arg, "career"))
+	{
+		show_help(id, arg)
+		return true
+	}
+	// (Base Builder answers /help itself)
+	if (equal(g_ModeId[g_Cur], "basebuilder"))
+		return false
+	new page[24]
+	help_mode_page(page, charsmax(page))
+	show_help(id, page)
+	return true
 }
 
 // ---------------------------------------------------------------------------
@@ -4432,7 +4554,7 @@ public admin_handler(id, menu, item)
 	get_info(menu, item, cmd, charsmax(cmd))
 	menu_destroy(menu)
 	if (equal(cmd, "help"))
-		show_motd(id, fmt("%s/gamemodes/help.txt", g_CfgDir), fmt("%L", id, "GM_HELP_TITLE"))
+		show_help_menu(id)
 	else
 		client_cmd(id, cmd)
 	return PLUGIN_HANDLED
@@ -5876,6 +5998,7 @@ public hook_say(id)
 	trim(msg)
 	if (!msg[0] || !is_user_connected(id))
 		return PLUGIN_CONTINUE
+	help_say(id, msg)
 	// a line nobody else saw stays out of the app's event feed too
 	if (LibraryExists("gm_community", LibType_Library) && gm_chat_blocked(id, msg))
 		return PLUGIN_CONTINUE

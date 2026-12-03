@@ -1,0 +1,8 @@
+LAST STAND
+
+ Defenda o posto contra ondas de criaturas. Compre entre as
+ ondas, recuem juntos quando um portão cair e revivam os caídos.
+
+ /ls   a ajuda do próprio modo
+
+/help general  o menu e as votações   /help addons  add-ons

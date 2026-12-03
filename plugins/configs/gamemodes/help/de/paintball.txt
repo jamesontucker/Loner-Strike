@@ -1,0 +1,7 @@
+PAINTBALL
+
+ Ein Treffer und du bist raus, bis der Spieler, der dich erwischt hat, auch raus ist.
+
+ /pbgun   deinen Paintball-Marker wählen
+
+/help general  Menü und Abstimmungen   /help addons  Add-ons

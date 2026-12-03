@@ -1,0 +1,8 @@
+TOUR OF DUTY (Condition Zero)
+
+ Pakiety misji wybiera się na ekranie Tour of Duty w Condition
+ Zero. Podczas misji tryby same się wstrzymują i wracają,
+ gdy znowu grasz zwykłą grę.
+ Ustawienia botów z F3 działają też w misjach.
+
+/help general  menu i głosowania

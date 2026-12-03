@@ -1,0 +1,9 @@
+LAST STAND
+
+ Aizstāvi priekšposteni pret radījumu viļņiem. Pērc starp
+ viļņiem, atkāpieties kopā, kad krīt vārti, un atdzīviniet
+ kritušos.
+
+ /ls   paša režīma palīdzība
+
+/help general  izvēlne un balsošana   /help addons  papildinājumi

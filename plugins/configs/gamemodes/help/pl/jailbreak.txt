@@ -1,0 +1,15 @@
+JAILBREAK
+
+ Więźniowie (TT) słuchają prowadzącego. Strażnicy (CT) mogą
+ zabijać tylko buntowników: więźnia, który uderzył strażnika,
+ podniósł broń, wyłamał wentylację, przegrał grę albo nie
+ posłuchał po ostrzeżeniu. Zabicie kogoś innego to freekill.
+
+ /jb     zasady
+ /w      zostań prowadzącym (strażnicy)   /uw  przestań nim być
+ /menu   rozkazy, gry i dni specjalne prowadzącego
+ /lr     ostatnie życzenie: ostatni więzień wybiera pojedynek
+
+ Dzień 1 to freeday. Cele po czasie otwierają się same.
+
+/help general  menu i głosowania   /help addons  dodatki

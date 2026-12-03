@@ -1,0 +1,10 @@
+MAČS (5v5)
+
+ Iesildīšanās, tad visi raksta /ready. Nažu raunds izlemj puses.
+
+ /ready /notready   mačs sākas, kad visi ir gatavi
+ /score /match      rezultāts un mača stāvoklis
+ /stay /switch      nažu raunda uzvarētāji izvēlas pusi
+ /pause /unpause    kapteiņi un admini, nākamajā freezetime
+
+/help general  izvēlne un balsošana

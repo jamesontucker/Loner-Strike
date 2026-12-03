@@ -1,0 +1,8 @@
+TOUR OF DUTY (Condition Zero)
+
+ Missionspakete wählst du im Tour-of-Duty-Bildschirm von
+ Condition Zero. Während der Missionen pausieren die Modi von
+ selbst und kommen zurück, wenn du wieder normal spielst.
+ Die Bot-Einstellungen aus F3 gelten auch in den Missionen.
+
+/help general  Menü und Abstimmungen

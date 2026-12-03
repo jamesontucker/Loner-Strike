@@ -1,0 +1,10 @@
+WARCRAFT 3
+
+ Bir ırk seç, XP kazan; yetenekleri, eşyaları ve bir ultimate'i
+ geliştir. XP'n kaydedilir.
+
+ /war3menu     Warcraft 3 menüsü
+ /changerace   başka bir ırk seç
+ /shopmenu     eşya satın al
+
+/help general  menü ve oylamalar   /help addons  eklentiler

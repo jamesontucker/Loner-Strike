@@ -1,0 +1,7 @@
+PAINTBALL
+
+ Viens trāpījums, un tu esi ārā, līdz ārā ir arī tas, kurš tev trāpīja.
+
+ /pbgun   izvēlēties peintbola ieroci
+
+/help general  izvēlne un balsošana   /help addons  papildinājumi

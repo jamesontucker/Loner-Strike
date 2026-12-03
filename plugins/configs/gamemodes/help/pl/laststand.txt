@@ -1,0 +1,8 @@
+LAST STAND
+
+ Broń placówki przed falami stworów. Kupuj między falami,
+ wycofujcie się razem, gdy brama padnie, i podnoście poległych.
+
+ /ls   pomoc samego trybu
+
+/help general  menu i głosowania   /help addons  dodatki

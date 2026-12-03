@@ -1,0 +1,10 @@
+ADD-ONS - eingeschaltet unter F3 > Add-ons
+
+ Enterhaken        binde +hook (bind v +hook) und halte die Taste
+ Fallschirm        halte Springen im Fallen
+ Roll the Dice     /rtd für einen zufälligen Buff oder Fluch
+ Rundenend-Musik   /music schaltet sie für dich an oder aus
+ Quake-Sounds      First Blood, Multikills und mehr
+ Ultimate Gore     Blut, Fetzen und Spritzer
+
+/help  Hilfe zum Modus   /help general  Menü und Abstimmungen

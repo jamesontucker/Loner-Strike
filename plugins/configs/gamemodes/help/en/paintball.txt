@@ -1,0 +1,7 @@
+PAINTBALL
+
+ One hit and you're out, until the player who got you is out too.
+
+ /pbgun   pick your paintball gun
+
+/help general  the menu and voting   /help addons  add-ons

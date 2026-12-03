@@ -1,0 +1,7 @@
+死亡竞赛
+
+ 死后立刻在随机位置复活。
+
+ /guns   重新选择武器
+
+/help general  菜单和投票   /help addons  扩展

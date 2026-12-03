@@ -1,0 +1,13 @@
+ZOMBIE ESCAPE
+
+ İnsanlar haritanın kaçış noktasına (bir helikopter, bir tren,
+ bir kapı) koşar, zombiler onları avlar. Geri itmeyle karşılık
+ ver, kapıları tut ve durma. Kaçış başladıktan sonra kimse geri
+ gelmez: zamanında yetiş ya da geride kal.
+
+ zpmenu  Zombie Plague menüsü (silahlar, eşyalar)
+
+ Zombi canı, geri itme ve ilk zombi sayısı F3 > Maç
+ ayarları'nda.
+
+/help general  menü ve oylamalar   /help addons  eklentiler
