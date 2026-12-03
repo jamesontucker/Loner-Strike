@@ -333,3 +333,131 @@ stock ls_pkey(id, const base[], n)
 		formatex(key, charsmax(key), "%s%s", base, n == 1 ? "_1" : "_N")
 	return key
 }
+
+/* ---- menus that fit -----------------------------------------------------------------------
+ * The client keeps 512 bytes of a menu page and drops the rest, so a long page loses its last
+ * lines: the 0 / back / next keys first. A Cyrillic or Chinese page takes about twice the
+ * bytes of the English one. AMX Mod X's newmenus draw a page as
+ *   "\y<title> 2/5\n\w\n"  then  "\r1.\w <item>\n" per item (a disabled one "\d1. <item>\n\w"),
+ *   "\n\r8.\w <back>\n\r9.\w <next>\n" when there are pages, then "\n\r0.\w <exit>".
+ * ls_menu_fit counts that for every page and lowers MPROP_PERPAGE until each one fits. */
+#define LS_MENU_MAX 500 /* (512 less a margin for the page number and colors) */
+
+/* The bytes of the busiest page with per items per page (0: one page, no back/next). */
+stock ls_menu_bytes(menu, const title[], const back[], const next[], const exitname[], per, extra = 0)
+{
+	new n = menu_items(menu)
+	new paged = per > 0 && n > per
+	new head = strlen(title) + 8 + (paged ? 6 : 0) + extra
+	new foot = 2 + strlen(exitname) + 8
+	if (paged)
+		foot += strlen(back) + 8 + strlen(next) + 8
+	new name[256], info[4], acc, cb, most, page
+	for (new i = 0; i < n; i++)
+	{
+		if (per > 0 && i % per == 0)
+			page = 0
+		menu_item_getinfo(menu, i, acc, info, charsmax(info), name, charsmax(name), cb)
+		page += strlen(name) + 8
+		if (page > most)
+			most = page
+	}
+	return head + most + foot
+}
+
+/* Sets the menu's items per page (at most maxper, 7 for the usual 1-7 + back/next/exit) so
+ * every page fits in the client's 512 bytes; returns it. extra: bytes the caller adds that
+ * aren't items (menu_addtext lines). A menu without pages (maxper 0) is left as it is
+ * unless it doesn't fit, then it gets pages. */
+stock ls_menu_fit(menu, const title[], const back[], const next[], const exitname[], maxper = 7, extra = 0)
+{
+	if (maxper <= 0)
+	{
+		if (ls_menu_bytes(menu, title, back, next, exitname, 0, extra) <= LS_MENU_MAX)
+			return 0
+		maxper = 7
+	}
+	new per = maxper
+	while (per > 1 && ls_menu_bytes(menu, title, back, next, exitname, per, extra) > LS_MENU_MAX)
+		per--
+	menu_setprop(menu, MPROP_PERPAGE, per)
+	return per
+}
+
+/* Shortens a string to at most maxbytes bytes with "…" at the end, at a word's end when there's
+ * one in the second half (never inside a letter; trailing , ; : - dropped). maxbytes under 8:
+ * the string is emptied. Returns the new length. */
+stock ls_utf8_shorten(s[], maxbytes)
+{
+	new n = strlen(s)
+	if (n <= maxbytes)
+		return n
+	if (maxbytes < 8)
+	{
+		s[0] = 0
+		return 0
+	}
+	new cut = maxbytes - 3
+	while (cut > 0 && (s[cut] & 0xC0) == 0x80)
+		cut--
+	new sp = cut
+	while (sp > 0 && s[sp] != ' ')
+		sp--
+	if (sp >= maxbytes / 2)
+		cut = sp
+	s[cut] = 0
+	while (cut > 0 && (s[cut - 1] == ' ' || s[cut - 1] == ',' || s[cut - 1] == ';' || s[cut - 1] == ':' || s[cut - 1] == '-'))
+		s[--cut] = 0
+	/* (an em dash at the end: E2 80 94) */
+	if (cut >= 3 && (s[cut - 3] & 0xFF) == 0xE2 && (s[cut - 2] & 0xFF) == 0x80 && (s[cut - 1] & 0xFF) == 0x94)
+	{
+		cut -= 3
+		s[cut] = 0
+		while (cut > 0 && s[cut - 1] == ' ')
+			s[--cut] = 0
+	}
+	s[cut++] = 0xE2
+	s[cut++] = 0x80
+	s[cut++] = 0xA6
+	s[cut] = 0
+	return cut
+}
+
+/* ---- text from modes.ini / addons.ini -------------------------------------------------------
+ * The built-in modes' descriptions and add-ons' names/descriptions have dictionary keys:
+ *   GM_MODE_DESC_<ID>   (classic -> GM_MODE_DESC_CLASSIC; br_duo -> GM_MODE_DESC_BR_DUO)
+ *   GM_ADDON_NAME_<ID>, GM_ADDON_DESC_<ID>
+ * A mode or add-on the dictionary doesn't know (the host's own, a Studio mode) keeps the
+ * config's own text (fallback). The app shows the same keys (scripts/i18n-game-to-app.py). */
+stock ls_cfg_text(id, const prefix[], const cfgid[], const fallback[], out[], len)
+{
+	new key[64]
+	out[0] = 0
+	if (!fallback[0])
+		return 0 /* (the config has no text there: none in any language) */
+	formatex(key, charsmax(key), "%s%s", prefix, cfgid)
+	strtoupper(key)
+	if (!cfgid[0] || !ls_lookup(out, len, key, id) || !out[0])
+		copy(out, len, fallback)
+	return strlen(out)
+}
+
+stock ls_mode_desc(id, const mode[], const fallback[], out[], len)
+{
+	return ls_cfg_text(id, "GM_MODE_DESC_", mode, fallback, out, len)
+}
+
+/* For a plugin's own menu: back/next/exit in the player's language (the Game Mode Menu's
+ * words; exitkey for another 0 line) and items per page fitted to 512 bytes (ls_menu_fit).
+ * maxper 0: a menu without pages (it gets pages only if it doesn't fit). */
+stock ls_menu_ready(menu, id, const title[], maxper = 7, const exitkey[] = "GM_MENU_CLOSE")
+{
+	new back[64], next[64], ex[64]
+	formatex(back, charsmax(back), "%L", id, "GM_MENU_PREV")
+	formatex(next, charsmax(next), "%L", id, "GM_MENU_NEXT")
+	formatex(ex, charsmax(ex), "%L", id, exitkey)
+	menu_setprop(menu, MPROP_BACKNAME, back)
+	menu_setprop(menu, MPROP_NEXTNAME, next)
+	menu_setprop(menu, MPROP_EXITNAME, ex)
+	return ls_menu_fit(menu, title, back, next, ex, maxper)
+}

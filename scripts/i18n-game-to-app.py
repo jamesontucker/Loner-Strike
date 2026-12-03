@@ -19,9 +19,19 @@ game does). The app shows these by cvar, with the text the game sends as the fal
   python3 scripts/i18n-game-to-app.py           # write the files
   python3 scripts/i18n-game-to-app.py --check   # exit 1 when a file is out of date
 
-Never edit modeSettings.json by hand: translate the GMS_* lines in loner_<amxx>.txt and run
-this again.
+It also writes locales/<lang>/gameText.json: the built-in modes' descriptions and add-ons'
+names and descriptions, which modes.ini / addons.ini hold in English and the dictionary as
+GM_MODE_DESC_<ID>, GM_ADDON_NAME_<ID> and GM_ADDON_DESC_<ID> (the game shows them per player):
+
+  { "modes": { "<id>": "description" }, "addons": { "<id>": { "name": ..., "desc": ... } } }
+
+The app (gameText.ts) shows a translation only while the config's English is still the
+dictionary's English, so a host's own wording stays as written.
+
+Never edit modeSettings.json or gameText.json by hand: translate the GMS_* / GM_MODE_DESC_* /
+GM_ADDON_NAME_* / GM_ADDON_DESC_* lines in loner_<amxx>.txt and run this again.
 """
+import shlex
 import json
 import os
 import re
@@ -32,6 +42,8 @@ APP = os.path.join(ROOT, "app", "ui", "src", "locales")
 GAME = os.path.join(ROOT, "plugins", "game", "addons", "amxmodx", "data", "lang")
 SMA = os.path.join(ROOT, "plugins", "scripting", "gamemodes.sma")
 OUT = "modeSettings.json"
+OUT_TEXT = "gameText.json"
+CFG = os.path.join(ROOT, "plugins", "configs", "gamemodes")
 
 
 def dictionary(path):
@@ -78,6 +90,31 @@ def catalog(words, english):
     return out
 
 
+def game_text(words, english):
+    """{modes: {id: desc}, addons: {id: {name, desc}}} for the keys English has."""
+    modes, addons = {}, {}
+    for key in english:
+        if not words.get(key):
+            continue
+        if key.startswith("GM_MODE_DESC_"):
+            modes[key[len("GM_MODE_DESC_"):].lower()] = words[key]
+        elif key.startswith("GM_ADDON_NAME_"):
+            addons.setdefault(key[len("GM_ADDON_NAME_"):].lower(), {})["name"] = words[key]
+        elif key.startswith("GM_ADDON_DESC_"):
+            addons.setdefault(key[len("GM_ADDON_DESC_"):].lower(), {})["desc"] = words[key]
+    return {"modes": modes, "addons": addons}
+
+
+def ini_rows(name):
+    """modes.ini / addons.ini rows as lists of fields."""
+    rows = []
+    for line in open(os.path.join(CFG, name), encoding="latin-1"):
+        line = line.strip()
+        if line and line[0] not in ";/":
+            rows.append(shlex.split(line))
+    return rows
+
+
 def sma_rows():
     """gamemodes.sma's SETTINGS rows: cvar -> (name, labels)."""
     src = open(SMA, encoding="latin-1").read()
@@ -106,8 +143,18 @@ def main(argv):
             problems.append(f"loner_en.txt {key} is {english.get(key)!r}, gamemodes.sma says {name!r}")
         if labels and f"{key}_V" in english and english[f"{key}_V"].split("|") != labels:
             problems.append(f"loner_en.txt {key}_V doesn't match gamemodes.sma's labels {labels}")
+    # the dictionary's English must be the configs' own (the app compares them)
+    for r in ini_rows("modes.ini"):
+        key = f"GM_MODE_DESC_{r[0].upper()}"
+        if len(r) > 2 and english.get(key) != r[2]:
+            problems.append(f"loner_en.txt {key} is {english.get(key)!r}, modes.ini says {r[2]!r}")
+    for r in ini_rows("addons.ini"):
+        for key, want in ((f"GM_ADDON_NAME_{r[0].upper()}", r[1]), (f"GM_ADDON_DESC_{r[0].upper()}", r[3] if len(r) > 3 else "")):
+            if want and english.get(key) != want:
+                problems.append(f"loner_en.txt {key} is {english.get(key)!r}, addons.ini says {want!r}")
     to_app = folders()
     expected = {}
+    texts = {}
     for f in sorted(os.listdir(GAME)):
         m = re.fullmatch(r"loner_(\w+)\.txt", f)
         if not m:
@@ -116,22 +163,26 @@ def main(argv):
         if not lang:
             print(f"  {f}: no app locale has \"amxx\": \"{m.group(1)}\" in its _meta.json, skipped")
             continue
-        expected[lang] = catalog(dictionary(os.path.join(GAME, f)), english)
+        words = dictionary(os.path.join(GAME, f))
+        expected[lang] = catalog(words, english)
+        texts[lang] = game_text(words, english)
     # a generated file whose dictionary is gone
     for lang in sorted(os.listdir(APP)):
         if os.path.exists(os.path.join(APP, lang, OUT)) and lang not in expected:
             problems.append(f"{lang}/{OUT} has no loner_*.txt behind it any more (delete it)")
-    for lang, cat in expected.items():
-        path = os.path.join(APP, lang, OUT)
+    files = [(lang, OUT, cat, f"{len(cat)} settings") for lang, cat in expected.items()]
+    files += [(lang, OUT_TEXT, t, f"{len(t['modes'])} modes, {len(t['addons'])} add-ons") for lang, t in texts.items()]
+    for lang, out, cat, what in files:
+        path = os.path.join(APP, lang, out)
         text = json.dumps(cat, indent=2, ensure_ascii=False) + "\n"
         old = open(path, encoding="utf-8").read() if os.path.exists(path) else None
         if old == text:
             continue
         if check:
-            problems.append(f"{lang}/{OUT} is out of date: run python3 scripts/i18n-game-to-app.py")
+            problems.append(f"{lang}/{out} is out of date: run python3 scripts/i18n-game-to-app.py")
         else:
             open(path, "w", encoding="utf-8").write(text)
-            print(f"  wrote {lang}/{OUT} ({len(cat)} settings)")
+            print(f"  wrote {lang}/{out} ({what})")
     for p in problems:
         print("PROBLEM", p, file=sys.stderr)
     return 1 if problems else 0

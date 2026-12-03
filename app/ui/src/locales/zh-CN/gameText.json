@@ -1,0 +1,62 @@
+{
+  "modes": {
+    "classic": "拆弹和救人质",
+    "csdm": "分队，立即复活，自选武器",
+    "csdm_ffa": "各自为战，立即复活",
+    "gungame": "杀敌升级换枪",
+    "gungame_team": "全队共享等级",
+    "gungame_solo": "两队对抗，各自升级",
+    "zombie": "在感染中活下来",
+    "match": "约战：/ready、刀局、MR15、半场换边",
+    "knife": "只用刀",
+    "pistols": "无主武器",
+    "deagle": "每次出生送沙鹰",
+    "awp": "每次出生送 AWP",
+    "scoutz": "鸟狙、低重力、空中控制",
+    "grenadewar": "只有手雷：扔完马上补一颗",
+    "surf": "空中控制、免费枪械、长回合",
+    "war3": "种族、技能、物品和终极技能；XP 会保存",
+    "hns": "T 躲藏，CT 拿刀搜捕",
+    "paintball": "一枪出局，击杀你的人出局后回归",
+    "kreedz": "单人攀爬：计时、存点、Top 15",
+    "deathrun": "一人开陷阱，其他人跑图",
+    "jailbreak": "囚犯和狱警：狱长的命令、叛乱者、最后请求",
+    "fun": "娱乐地图：地图自带的按钮、传送、竞技场和枪",
+    "basebuilder": "建造基地，抵御僵尸",
+    "soccerjam": "刀战足球：把球踢进对方球门",
+    "zp5": "Sniper、Assassin、Nemesis、Survivor 等",
+    "ze": "人类奔向逃生点，僵尸追杀",
+    "race": "卡丁车和竞速地图：冲线或跑圈，名次显示在 HUD",
+    "shero": "升级并挑选超级英雄；XP 会保存",
+    "laststand": "守住基地，抵抗一波波怪物",
+    "br": "搜装备、躲缩圈、活到最后",
+    "br_duo": "双人大逃杀：被击倒后由队友救起",
+    "br_squads": "四人小队大逃杀：在大厅里组队"
+  },
+  "addons": {
+    "hook": {
+      "name": "钩锁",
+      "desc": "给 +hook 绑一个键"
+    },
+    "quakesounds": {
+      "name": "Quake 音效",
+      "desc": "First blood、multi kill..."
+    },
+    "gore": {
+      "name": "Ultimate Gore",
+      "desc": "鲜血、碎尸和血溅"
+    },
+    "dice": {
+      "name": "Roll the Dice",
+      "desc": "输入 /rtd 随机获得增益或诅咒"
+    },
+    "parachute": {
+      "name": "降落伞",
+      "desc": "下落时按住跳跃"
+    },
+    "roundmusic": {
+      "name": "回合结束音乐",
+      "desc": "胜利音乐，mp3 放进 sound/roundsound"
+    }
+  }
+}

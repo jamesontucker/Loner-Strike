@@ -1,0 +1,62 @@
+{
+  "modes": {
+    "classic": "Rozbrajanie bomby i ratowanie zakładników",
+    "csdm": "Drużyny, natychmiastowy respawn, wybierasz bronie",
+    "csdm_ffa": "Każdy na każdego, natychmiastowy respawn",
+    "gungame": "Zabijaj i awansuj przez bronie",
+    "gungame_team": "Drużyna ma wspólny poziom",
+    "gungame_solo": "Dwie drużyny, każdy awansuje sam",
+    "zombie": "Przetrwaj infekcję",
+    "match": "Scrimy: /ready, runda nożowa, MR15, zmiana stron",
+    "knife": "Tylko noże",
+    "pistols": "Bez broni głównych",
+    "deagle": "Darmowy Deagle na każdym spawnie",
+    "awp": "Darmowe AWP na każdym spawnie",
+    "scoutz": "Scouty, niska grawitacja, sterowanie w powietrzu",
+    "grenadewar": "Tylko granaty HE: nowy po każdym rzucie",
+    "surf": "Sterowanie w powietrzu, darmowe bronie, długie rundy",
+    "war3": "Rasy, umiejętności, itemy i ulty; XP się zapisuje",
+    "hns": "TT chowają się, CT szukają z nożem",
+    "paintball": "Jedno trafienie i odpadasz, aż padnie twój zabójca",
+    "kreedz": "Solo wspinaczka: timer, checkpointy, Top 15",
+    "deathrun": "Jeden odpala pułapki, reszta biegnie trasę",
+    "jailbreak": "Więźniowie i strażnicy: rozkazy prowadzącego, buntownicy, ostatnie życzenia",
+    "fun": "Mapy fun: przyciski, teleporty, areny i bronie z mapy",
+    "basebuilder": "Zbuduj bazę, przetrwaj zombie",
+    "soccerjam": "Piłka na noże: wbij piłkę do bramki rywala",
+    "zp5": "Sniper, Assassin, Nemesis, Survivor i więcej",
+    "ze": "Ludzie uciekają do wyjścia, zombie ich gonią",
+    "race": "Mapy kartingowe i wyścigowe: do mety lub okrążenia, kolejność na HUD-zie",
+    "shero": "Awansuj i wybieraj superbohaterów; XP się zapisuje",
+    "laststand": "Broń bazy przed falami stworów",
+    "br": "Zbieraj loot, przetrwaj w strefie, zostań ostatni",
+    "br_duo": "Battle Royale w parach: gdy padniesz, partner cię podnosi",
+    "br_squads": "Battle Royale w czteroosobowych squadach zbieranych w lobby"
+  },
+  "addons": {
+    "hook": {
+      "name": "Hak z liną",
+      "desc": "Zbinduj +hook pod klawisz"
+    },
+    "quakesounds": {
+      "name": "Dźwięki Quake",
+      "desc": "First blood, multi kill..."
+    },
+    "gore": {
+      "name": "Ultimate Gore",
+      "desc": "Krew, flaki i rozbryzgi"
+    },
+    "dice": {
+      "name": "Roll the Dice",
+      "desc": "Wpisz /rtd po losowy buff albo klątwę"
+    },
+    "parachute": {
+      "name": "Spadochron",
+      "desc": "Trzymaj skok podczas spadania"
+    },
+    "roundmusic": {
+      "name": "Muzyka na koniec rundy",
+      "desc": "Muzyka dla zwycięzców, mp3 wrzuć do sound/roundsound"
+    }
+  }
+}
