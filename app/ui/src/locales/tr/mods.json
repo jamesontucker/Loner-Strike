@@ -32,7 +32,8 @@
     "quake": "Killing spree ve headshot anonsları",
     "race": "Kart ve yarış haritaları: bitişe kadar ya da pistte turlar, varış sırası HUD'da (kartları botlar da sürer)",
     "scoutzknivez": "Scout'lar, düşük yerçekimi, havada kontrol",
-    "surf": "Havada kontrol, bedava silahlar, uzun rauntlar"
+    "surf": "Havada kontrol, bedava silahlar, uzun rauntlar",
+    "ze": "İnsanlar ze_ haritasının kaçış noktasına koşar, zombiler onları avlar. Zombie Plague Advanced ile gelir: birini kurmak ya da kaldırmak ikisini birden etkiler."
   },
   "doneInstalled": "Kuruldu: {{what}}",
   "doneInstalledNext": "Kuruldu: {{what}}. Sonraki haritada yüklenir.",

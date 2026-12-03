@@ -32,7 +32,8 @@
     "quake": "Anúncios de killing spree e headshot",
     "race": "Mapas de kart e corrida: até a linha de chegada ou voltas num circuito, a ordem de chegada no HUD (os bots também pilotam os karts)",
     "scoutzknivez": "Scouts, gravidade baixa, controle no ar",
-    "surf": "Controle no ar, armas grátis, rounds longos"
+    "surf": "Controle no ar, armas grátis, rounds longos",
+    "ze": "Os humanos correm para a fuga do mapa ze_ enquanto os zumbis os caçam. Vem com o Zombie Plague Advanced: instalar ou remover um faz o mesmo com os dois."
   },
   "doneInstalled": "Instalado: {{what}}",
   "doneInstalledNext": "Instalado: {{what}}. Carrega no próximo mapa.",

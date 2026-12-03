@@ -32,7 +32,8 @@
     "quake": "连杀和爆头播报",
     "race": "卡丁车和竞速地图：冲向终点或绕赛道跑圈，名次显示在 HUD 上（机器人也会开卡丁车）",
     "scoutzknivez": "鸟狙、低重力、空中控制",
-    "surf": "空中控制、免费枪械、长回合"
+    "surf": "空中控制、免费枪械、长回合",
+    "ze": "人类奔向 ze_ 地图的撤离点，僵尸在后追杀。随 Zombie Plague Advanced 一起安装：安装或移除其中一个，两者都会一起安装或移除。"
   },
   "doneInstalled": "已安装 {{what}}",
   "doneInstalledNext": "已安装 {{what}}，下一张地图加载。",

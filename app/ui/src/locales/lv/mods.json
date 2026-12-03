@@ -32,7 +32,8 @@
     "quake": "Killing spree un hedšotu diktors",
     "race": "Kartingu un sacīkšu kartes: līdz finišam vai apļi trasē, finiša secība HUD (boti arī vada kartingus)",
     "scoutzknivez": "Scout, zema gravitācija, kontrole gaisā",
-    "surf": "Kontrole gaisā, bezmaksas ieroči, gari raundi"
+    "surf": "Kontrole gaisā, bezmaksas ieroči, gari raundi",
+    "ze": "Cilvēki skrien uz ze_ kartes glābiņu, kamēr zombiji viņus medī. Nāk kopā ar Zombie Plague Advanced: instalējot vai noņemot vienu, tas notiek ar abiem."
   },
   "doneInstalled": "Instalēts: {{what}}",
   "doneInstalledNext": "Instalēts: {{what}}. Ielādēsies nākamajā kartē.",
