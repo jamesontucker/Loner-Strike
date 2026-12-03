@@ -120,7 +120,7 @@ fn start_download(m: &'static Model) -> Result<(), String> {
         // the first model downloaded is the one used
         if result.is_ok() {
             edit_settings(|s| {
-                if s.smart_chat_model.as_deref().and_then(catalog::model).map_or(true, |x| !runtime::has_model(x)) {
+                if !runtime::has_model(catalog::picked(s.smart_chat_model.as_deref())) {
                     s.smart_chat_model = Some(m.id.into());
                 }
             });
@@ -133,7 +133,7 @@ fn start_download(m: &'static Model) -> Result<(), String> {
 
 /// The model the feature uses: the chosen one, if it's downloaded.
 pub(crate) fn chosen() -> Option<&'static Model> {
-    load_settings().smart_chat_model.as_deref().and_then(catalog::model).filter(|m| runtime::has_model(m))
+    Some(catalog::picked(load_settings().smart_chat_model.as_deref())).filter(|m| runtime::has_model(m))
 }
 
 type Hosted = Vec<(String, std::sync::Arc<crate::game::Game>)>;
@@ -315,6 +315,7 @@ fn sync_cvar(st: &Shared, id: &str, g: &crate::game::Game, on: bool) {
 /// Every 2 seconds, from app start. Costs nothing while the feature is off and the Try
 /// it sheet is closed (no server, no game queries).
 pub fn watch(st: Shared) {
+    std::thread::spawn(drop_unlisted_models);
     std::thread::spawn(move || loop {
         std::thread::sleep(Duration::from_secs(2));
         let idle = with_run(|r| r.server.is_none() && r.trial.is_none() && r.cvar.is_empty() && r.model_set.is_empty()) && !wanted_anywhere(load_settings().smart_chat);
@@ -322,6 +323,24 @@ pub fn watch(st: Shared) {
             tick(&st);
         }
     });
+}
+
+/// Models no longer in the catalog (the outside test models, removed in 1.1.1) can't be picked
+/// or run: their files are deleted, and a pick of one becomes Loner-Strike's own model.
+fn drop_unlisted_models() {
+    if let Ok(rd) = std::fs::read_dir(runtime::dir().join("models")) {
+        for e in rd.flatten() {
+            let p = e.path();
+            let listed = p.file_stem().and_then(|s| s.to_str()).is_some_and(|id| catalog::model(id).is_some());
+            // (a download in progress has another extension: only finished .gguf files)
+            if !listed && p.extension().is_some_and(|x| x == "gguf") {
+                let _ = std::fs::remove_file(&p);
+            }
+        }
+    }
+    if load_settings().smart_chat_model.as_deref().is_some_and(|id| catalog::model(id).is_none()) {
+        edit_settings(|s| s.smart_chat_model = Some(catalog::trained().id.to_string()));
+    }
 }
 
 /// When the app quits: stop llama-server, and tell the game there's nothing to ask.
@@ -461,7 +480,7 @@ async fn api_status() -> Json<Value> {
     Json(json!({
         "enabled": s.smart_chat,
         "servers": local_servers_on(),
-        "model": s.smart_chat_model,
+        "model": catalog::picked(s.smart_chat_model.as_deref()).id,
         "models": models,
         "supported": catalog::runtime().is_some(),
         "download": download_json(),
@@ -798,7 +817,7 @@ mod tests {
                 serde_json::from_slice::<serde_json::Value>(&b).unwrap_or_default()
             }
         };
-        println!("start: {}", call("/api/smartchat/try/start", r#"{"model":"llama32-1b"}"#).await);
+        println!("start: {}", call("/api/smartchat/try/start", r#"{"model":"loner-chatty-8"}"#).await);
         let t = std::time::Instant::now();
         loop {
             let st2 = st.clone();

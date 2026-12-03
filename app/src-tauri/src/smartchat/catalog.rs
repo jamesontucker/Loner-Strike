@@ -2,7 +2,9 @@
 //! checked by sha256) and llama.cpp's llama-server (pinned to one GitHub release).
 //! Edit here to add, swap or update a model; nothing else needs to change.
 
-/// How a model is asked for a reply.
+/// How a model is asked for a reply. (Only Loner-Strike's own model is offered since 1.1.1; the
+/// other ways stay for trying outside models, as Try it and reply.rs support them.)
+#[allow(dead_code)]
 #[derive(Clone, Copy, PartialEq, Debug)]
 pub enum PromptMode {
     /// A base model continues a fake chat log that ends in "<bot>:" (/completion).
@@ -54,46 +56,21 @@ pub const MODELS: &[Model] = &[
         sha256: "08d7a643d1499bfa5856c92cdd0ab3098b024d0ca0becae6c2664708c6a47f61",
         mode: PromptMode::Trained,
     },
-    Model {
-        id: "llama32-1b",
-        name: "Llama 3.2 1B",
-        size: 807_690_208,
-        speed: "Fast",
-        good_at: "Short, messy pub replies. The quickest and lightest.",
-        credit: "Llama 3.2 by Meta, Llama 3.2 Community License. GGUF by QuantFactory.",
-        page: "https://huggingface.co/QuantFactory/Llama-3.2-1B-GGUF",
-        url: "https://huggingface.co/QuantFactory/Llama-3.2-1B-GGUF/resolve/983f8cd1e4a8227322945f7f4a9aa97346ff1f65/Llama-3.2-1B.Q4_K_M.gguf",
-        sha256: "ac81ee4bf5b82d94f380a87fd48560254b970107a94b6f228b2a36991853af60",
-        mode: PromptMode::Continue,
-    },
-    Model {
-        id: "micae-3b",
-        name: "Discord Micae 3B",
-        size: 2_019_374_496,
-        speed: "Medium",
-        good_at: "Casual back-and-forth. Trained on Discord chats.",
-        credit: "Discord-Micae-Hermes-3-3B by mookiezi, on Hermes 3 (Nous Research) and Llama 3.2 by Meta, Llama 3 Community License. GGUF by mradermacher.",
-        page: "https://huggingface.co/mradermacher/Discord-Micae-Hermes-3-3B-GGUF",
-        url: "https://huggingface.co/mradermacher/Discord-Micae-Hermes-3-3B-GGUF/resolve/72b4f0da224c8b41544f2171b3f9b10d8e3ee054/Discord-Micae-Hermes-3-3B.Q4_K_M.gguf",
-        sha256: "e22badc866240ac51a44c40fdbb9c98a0c5e14b967e3752906f1b3c932a7aaeb",
-        mode: PromptMode::Chat,
-    },
-    Model {
-        id: "gemma4npc-e2b",
-        name: "Gemma4NPC E2B",
-        size: 3_427_863_872,
-        speed: "Slower",
-        good_at: "Staying in character. Made for game characters.",
-        credit: "Gemma4NPC-E2B by chimbiwide (npcLM), on Gemma 4 by Google, Apache 2.0.",
-        page: "https://huggingface.co/chimbiwide/Gemma4NPC-E2B-GGUF",
-        url: "https://huggingface.co/chimbiwide/Gemma4NPC-E2B-GGUF/resolve/b8e57bca1c8e5455178c16cd9554b2f75bb0c9fc/Gemma4NPC-E2B-Q4_K_M.gguf",
-        sha256: "d808fcac6160f69139cca6583e3d66470f2b21fb3b6a1895ee01bf47a29f721e",
-        mode: PromptMode::Chat,
-    },
 ];
 
 pub fn model(id: &str) -> Option<&'static Model> {
     MODELS.iter().find(|m| m.id == id)
+}
+
+/// Loner-Strike's own model: the one used when the saved pick isn't in the list any more
+/// (the outside test models, removed in 1.1.1).
+pub fn trained() -> &'static Model {
+    MODELS.iter().find(|m| m.mode == PromptMode::Trained).expect("a trained model in the catalog")
+}
+
+/// The model a saved pick means now: that one if it's still listed, else our own.
+pub fn picked(id: Option<&str>) -> &'static Model {
+    id.and_then(model).unwrap_or_else(trained)
 }
 
 /// llama.cpp's server, one build per platform, all from the same release.
@@ -177,7 +154,7 @@ mod tests {
             }
             assert!(["Fast", "Medium", "Slower"].contains(&m.speed));
         }
-        assert!(model("llama32-1b").is_some_and(|m| m.mode == PromptMode::Continue));
+        assert!(model("llama32-1b").is_none(), "the outside test models are gone (1.1.1)");
         assert!(model("loner-chatty-8").is_some_and(|m| m.mode == PromptMode::Trained));
     }
 

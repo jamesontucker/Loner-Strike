@@ -57,7 +57,7 @@ pub fn port(e: &Entry) -> u16 {
 
 /// The model it runs: the catalog's trained one.
 pub fn model() -> &'static Model {
-    catalog::MODELS.iter().find(|m| m.mode == PromptMode::Trained).expect("a trained model in the catalog")
+    catalog::trained()
 }
 
 /// One slot per bot: everyone but one person, 4 to 12.

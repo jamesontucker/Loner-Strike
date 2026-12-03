@@ -139,13 +139,10 @@ The app is built with these, among many smaller ones. Every Rust crate and npm p
 | [zustand](https://github.com/pmndrs/zustand) | MIT |
 | [Vite](https://vite.dev), [TypeScript](https://www.typescriptlang.org) (build only) | MIT; Apache-2.0 |
 
-## Not in this release: AI Conversation
-AI Conversation (a local model writing bots' replies) is in the code but hidden in this release, so nothing below is downloaded. When it returns, it will download these only when you pick a model.
+## AI Conversation
+AI Conversation (a local model writing bots' replies, experimental) downloads these only when you turn it on.
 
 | Project | Authors | License |
 |---|---|---|
 | [llama.cpp](https://github.com/ggml-org/llama.cpp) (llama-server, release b12858) | Georgi Gerganov and contributors | MIT |
-| [Llama 3.2 1B](https://huggingface.co/meta-llama/Llama-3.2-1B), GGUF by [QuantFactory](https://huggingface.co/QuantFactory/Llama-3.2-1B-GGUF) | Meta | Llama 3.2 Community License |
-| [Discord-Micae-Hermes-3-3B](https://huggingface.co/mookiezi/Discord-Micae-Hermes-3-3B), GGUF by [mradermacher](https://huggingface.co/mradermacher/Discord-Micae-Hermes-3-3B-GGUF) | mookiezi, on Hermes 3 (Nous Research) and Llama 3.2 (Meta) | Llama 3 Community License |
 | Loner-Strike Conversation (run 8), Loner-Strike's fine-tune of [Qwen3.5 0.8B](https://huggingface.co/Qwen/Qwen3.5-0.8B) | Loner-Strike, on Qwen3.5 (Alibaba Cloud) | Apache-2.0 |
-| [Gemma4NPC-E2B](https://huggingface.co/chimbiwide/Gemma4NPC-E2B-GGUF) | chimbiwide (npcLM), on Gemma 4 (Google) | Apache-2.0 |
