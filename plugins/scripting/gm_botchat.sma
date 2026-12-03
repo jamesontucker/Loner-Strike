@@ -344,6 +344,7 @@ new bool:g_HistVoice[HIST], g_HistRound[HIST], g_HistId[HIST]
 // the prompt (for the logs), when it was asked (ms), the first answer
 new g_pAiModel, g_pAiModelWait, g_pAiModelWaitMax, g_pAiModelLog, bool:g_Regex
 new g_pAiOrderP                             // how sure the model must be of an order (its first tokens' probability)
+new g_pAiPostP                              // (fmt 8) gm_ai_model_post_p: cheaper order probabilities
 new g_pAiOrderChat                          // (fmt 8) chat lines on the order path (gm_ai_model_order_chat)
 new g_pAiModelFmt                            // the prompt layout the model was trained on (7: run 7 facts + orders, 6: run 6)
 // the adaptive wait: the last WAIT_SAMPLES answer times (seconds; a timeout counts as the wait it
@@ -701,6 +702,7 @@ public plugin_init()
 	// (fmt 8) chat lines shown when the bot is named and could take an order: 1 = only that line
 	// (what run 7b needed), up to 4 (run 8 was taught orders inside a busy chat)
 	g_pAiOrderChat = register_cvar("gm_ai_model_order_chat", "4")
+	g_pAiPostP = register_cvar("gm_ai_model_post_p", "0")
 	set_task(2.0, "task_last_gun", 0, "", 0, "b")
 	set_task(1.0, "task_model_warm", 0, "", 0, "b")
 
@@ -10918,7 +10920,11 @@ bool:model_ask(bot, human, const written[], const section[], bool:team, Float:ex
 	add(body, charsmax(body), fmt("^", ^"n_predict^": 32, ^"temperature^": 0.7, ^"top_p^": 0.9, ^"stop^": [^"\n^"], ^"cache_prompt^": true, ^"id_slot^": %d, ", bot % MODEL_SLOTS))
 	// (run 7: the first tokens' probabilities, for how sure an order is)
 	if (model_fmt() >= 7)
+	{
+		if (get_pcvar_num(g_pAiPostP))
+			add(body, charsmax(body), "^"post_sampling_probs^": true, ")
 		add(body, charsmax(body), "^"n_probs^": 1, ^"response_fields^": [^"content^", ^"timings/prompt_n^", ^"timings/cache_n^", ^"completion_probabilities^"], ^"seed^": ")
+	}
 	else
 		add(body, charsmax(body), "^"response_fields^": [^"content^", ^"timings/prompt_n^", ^"timings/cache_n^"], ^"seed^": ")
 	add(body, charsmax(body), fmt("%d}", random_num(10000000, 99999999)))
@@ -11098,25 +11104,29 @@ model_parse(bot)
 // How sure the model was of the order it wrote: the chance of its first token ("<") times the
 // chance of the order's name (the 4th: "<", "do", ":", name), from completion_probabilities
 // (n_probs 1: each token's own logprob, then its one alternative's). 0 when they aren't there
+// (gm_ai_model_post_p 1: post_sampling_probs - "prob" after top_p, read straight; ~85 ms less per
+// reply on 2 CPU threads than scoring the whole vocabulary for every token, but higher values:
+// gm_ai_model_order_p then wants ~0.95 for what 0.7 is with the full scores)
 Float:model_order_p(const body[])
 {
 	new at = contain(body, "completion_probabilities")
 	if (at < 0)
 		return 0.0
+	new bool:post = contain(body[at], "^"logprob^":") < 0
 	new Float:lp[7], n, i = at
 	while (n < 7)
 	{
-		new k = contain(body[i], "^"logprob^":")
+		new k = contain(body[i], post ? "^"prob^":" : "^"logprob^":")
 		if (k < 0)
 			break
-		i += k + 10
+		i += k + (post ? 7 : 10)
 		while (body[i] == ' ')
 			i++
 		lp[n++] = str_to_float(body[i])
 	}
 	if (n < 7)
 		return 0.0
-	return floatpower(2.718281828, lp[0] + lp[6])
+	return post ? lp[0] * lp[6] : floatpower(2.718281828, lp[0] + lp[6])
 }
 
 // An order tag the model wrote: one of the fixed names, and on the [can] list it was given
