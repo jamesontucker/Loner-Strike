@@ -1266,8 +1266,8 @@ public task_change(const map[])
 // ---------------------------------------------------------------------------
 
 // Votable modes when neither votemodes.ini exists (zp5 shows as "Zombie Plague")
-new const DEFAULT_VOTE_MODES[][] = { "classic", "csdm", "csdm_ffa", "gungame", "gungame_team", "deathrun", "fun", "race", "jailbreak", "basebuilder",
-	"soccerjam", "zp5", "scoutz", "grenadewar", "war3", "hns", "paintball", "shero", "br", "br_duo", "br_squads" }
+new const DEFAULT_VOTE_MODES[][] = { "classic", "csdm", "csdm_ffa", "gungame", "gungame_team", "gungame_solo", "deathrun", "fun", "race", "jailbreak", "basebuilder",
+	"soccerjam", "zp5", "ze", "scoutz", "grenadewar", "war3", "hns", "paintball", "shero", "br", "br_duo", "br_squads" }
 
 new g_Phase                   // 1: voting on modes, 2: voting on a map for a mode
 
