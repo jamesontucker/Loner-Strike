@@ -9,7 +9,11 @@
 //!
 //! Same sizing as on this computer (runtime::server_args): one slot per bot (from the server's
 //! max players, 4 to 12), -ctxcp 2, no RAM prompt cache, 2 threads generating and 4 reading the
-//! prompt when the machine has 8 or more logical cores.
+//! prompt when the machine has 8 or more logical cores. Small machines, where game servers share
+//! the cores, get less (THREADS_SH), and the service a low CPUWeight.
+//!
+//! The on-step says ready only once llama-server answers /health; if it doesn't, it takes the
+//! service off again and says why.
 
 use super::catalog::{self, Model, PromptMode};
 use crate::panel_api::from_panel;
@@ -41,7 +45,7 @@ const DIR: &str = "loner-strike/chatty";
 /// llama-server listens this far above its server's port, on 127.0.0.1 (27016 -> 27716)
 const PORT_OFFSET: u16 = 700;
 /// Raised whenever the unit's text changes
-const UNIT_REV: &str = "loner-strike chatty unit 1";
+const UNIT_REV: &str = "loner-strike chatty unit 2";
 
 pub fn unit(id: &str) -> String {
     format!("lonerstrike-{id}-chatty")
@@ -73,19 +77,22 @@ pub fn remote_sh(e: &Entry, on: bool) -> String {
                 sudo -n true 2>/dev/null || fail \"The user $(whoami) can't use sudo without a password, which this needs. Give it passwordless sudo, or connect as root.\"\n";
     if !on {
         return format!(
-            "{head}sudo -n systemctl disable --now {u} >/dev/null 2>&1 || true; sudo -n rm -f /etc/systemd/system/{u}.service; sudo -n systemctl daemon-reload || true\n\
+            "{head}{off}\n\
              [ -e /etc/systemd/system/{u}.service ] && fail \"Its service couldn't be removed.\"\n\
-             [ -d \"$(dirname \"$HOME/{cfg}\")\" ] && printf 'gm_ai_model \"\"\\n' > \"$HOME/{cfg}\"\n\
              # (the model and llama.cpp go when no server on the machine uses them)\n\
-             ls /etc/systemd/system/lonerstrike-*-chatty.service >/dev/null 2>&1 || rm -rf \"$HOME/{DIR}\"\necho \"@@STEP off\"\n"
+             ls /etc/systemd/system/lonerstrike-*-chatty.service >/dev/null 2>&1 || rm -rf \"$HOME/{DIR}\"\necho \"@@STEP off\"\n",
+            off = off_now_sh(&u, &cfg)
         );
     }
     let m = model();
     let rt: String = LINUX_RUNTIMES.iter().map(|(arch, url, sha)| format!("  {arch}) RT_URL=\"{url}\"; RT_SHA=\"{sha}\" ;;\n")).collect();
     let server = remote::unit(&e.id);
     let slots = slots(e);
+    let port = port(e);
+    let off_now = off_now_sh(&u, &cfg);
     format!(
-        r#"{head}grep -qw avx2 /proc/cpuinfo || [ "$(uname -m)" = aarch64 ] || fail "This machine's processor is too old for the chat model: it needs AVX2."
+        r#"{head}umask 077
+grep -qw avx2 /proc/cpuinfo || [ "$(uname -m)" = aarch64 ] || fail "This machine's processor is too old for the chat model: it needs AVX2."
 case "$(uname -m)" in
 {rt}  *) fail "The chat model doesn't run on this kind of machine ($(uname -m))." ;;
 esac
@@ -101,15 +108,14 @@ if [ ! -x "$L/llama-server" ]; then
   # (older builds of ours, now unused)
   find "$D" -maxdepth 1 -name 'llama-*' -type d ! -name "llama-{tag}" -exec rm -rf {{}} +
 fi
-M="$D/{file}"
+{libs}M="$D/{file}"
 if [ "$(sha256sum "$M" 2>/dev/null | cut -c1-64)" != "{sha}" ]; then
   echo "@@STEP model"
   curl -fsSL --retry 3 -o "$M.part" "{url}" || fail "Couldn't download the chat model."
   [ "$(sha256sum "$M.part" | cut -c1-64)" = "{sha}" ] || {{ rm -f "$M.part"; fail "The chat model didn't download whole."; }}
   mv -f "$M.part" "$M"
 fi
-TB=2; [ "$(nproc)" -ge 8 ] && TB=4
-sudo tee /etc/systemd/system/{u}.service >/dev/null <<EOF
+{threads}sudo tee /etc/systemd/system/{u}.service >/dev/null <<EOF
 [Unit]
 # {rev}
 Description=Loner-Strike chatty bots model {id}
@@ -123,6 +129,7 @@ ExecStart=$L/llama-server -m $M --host 127.0.0.1 --port {port} {args} --no-webui
 Restart=always
 RestartSec=5
 Nice=10
+CPUWeight=20
 NoNewPrivileges=yes
 ProtectSystem=strict
 ProtectHome=read-only
@@ -151,24 +158,83 @@ MemoryMax={mem}M
 [Install]
 WantedBy={server}.service
 EOF
-mkdir -p "$(dirname "$HOME/{cfg}")"
-printf 'gm_ai_model_fmt 8\ngm_ai_model_slots {slots}\ngm_ai_model "127.0.0.1:{port}"\n' > "$HOME/{cfg}"
 sudo systemctl daemon-reload
 sudo systemctl enable {u} >/dev/null 2>&1
-# (with the server running, now, and the game told at once; otherwise both at its start)
-if systemctl is-active --quiet {server}; then sudo systemctl restart {u}; fi
+# (started now either way, to see that it answers; stopped again below if the server isn't running)
+echo "@@STEP start"
+T0="$(date '+%Y-%m-%d %H:%M:%S')"
+sudo systemctl restart {u} || true
+R0="$(systemctl show -p NRestarts --value {u} 2>/dev/null || echo 0)"
+UP=; i=0
+while [ "$i" -lt {wait} ]; do
+  curl -fs -m 2 -o /dev/null "http://127.0.0.1:{port}/health" && {{ UP=1; break; }}
+  # (it exited and systemd is starting it again: it won't come up)
+  [ "$(systemctl show -p NRestarts --value {u} 2>/dev/null || echo 0)" -gt "$R0" ] 2>/dev/null && break
+  i=$((i + 1)); sleep 1
+done
+if [ -z "$UP" ]; then
+  WHY="$(sudo -n journalctl _SYSTEMD_UNIT={u}.service --since "$T0" --no-pager -o cat 2>/dev/null | grep -iE 'error|fail|cannot|unable' | tail -1 | cut -c1-200 || true)"
+  {off_now}
+  ls /etc/systemd/system/lonerstrike-*-chatty.service >/dev/null 2>&1 || rm -rf "$D"
+  fail "llama-server didn't answer within {wait} s${{WHY:+ ($WHY)}}. The chat model is off again."
+fi
+systemctl is-active --quiet {server} || sudo systemctl stop {u}
+# (the game reads it at every map start)
+mkdir -p "$(dirname "$HOME/{cfg}")"
+printf 'gm_ai_model_fmt 8\ngm_ai_model_slots {slots}\ngm_ai_model_warm_gap %s\ngm_ai_model "127.0.0.1:{port}"\n' "$GAP" > "$HOME/{cfg}"
 echo "@@STEP ready"
 "#,
         dir = DIR,
         tag = catalog::LLAMA_CPP_TAG,
+        libs = LIBS_SH,
+        threads = THREADS_SH,
         file = format!("{}.gguf", m.id),
         sha = m.sha256,
         url = m.url,
         rev = UNIT_REV,
         id = e.id,
-        port = port(e),
-        args = super::runtime::server_args(PromptMode::Trained, slots, 2, 0).join(" ").replace("-tb 0", "-tb $TB"),
+        wait = HEALTH_WAIT_S,
+        args = super::runtime::server_args(PromptMode::Trained, slots, 2, 0).join(" ").replace("-t 2 -tb 0", "-t $T -tb $TB"),
         mem = 900 + 70 * slots,
+    )
+}
+
+/// How long the on-step waits for llama-server's /health (it loads in about 2 s on a small VPS;
+/// a slow disk reading the model the first time takes longer).
+const HEALTH_WAIT_S: u32 = 120;
+
+/// After llama.cpp is in place: the libraries it needs. b12858's Linux build links the system's
+/// OpenMP runtime (libgomp.so.1), which a bare Ubuntu server doesn't have: installed from the
+/// distribution's own package where apt is there (so it gets its security updates), otherwise a
+/// clear message. Anything else missing fails here, not later in a restart loop.
+const LIBS_SH: &str = r#"missing() { LD_LIBRARY_PATH="$L" ldd "$L/llama-server" 2>/dev/null | awk '/not found/ {print $1}' | tr '\n' ' ' | sed 's/ *$//'; }
+if command -v ldd >/dev/null; then
+  NF="$(missing)"
+  case " $NF " in *" libgomp.so.1 "*)
+    echo "@@STEP libs"
+    command -v apt-get >/dev/null || fail "llama.cpp needs the system library libgomp.so.1 (OpenMP), which this machine doesn't have. Install it with the system's package manager (the package is usually called libgomp or libgomp1), then turn it on again."
+    APT="sudo -n env DEBIAN_FRONTEND=noninteractive apt-get -q -o DPkg::Lock::Timeout=300"
+    $APT install -y --no-install-recommends libgomp1 >/dev/null 2>&1 || { $APT update >/dev/null 2>&1; $APT install -y --no-install-recommends libgomp1 >/dev/null 2>&1; } || fail "Couldn't install libgomp1, which llama.cpp needs (sudo apt-get install libgomp1)."
+    NF="$(missing)" ;;
+  esac
+  [ -z "$NF" ] || fail "llama.cpp can't run on this machine: it's missing $NF."
+fi
+"#;
+
+/// Threads by the machine's size: 2 generating (1 with 4 cores or fewer, where game servers
+/// share them), 2 reading the prompt (4 with 8 or more, 1 with 2 or fewer); and on 4 cores or
+/// fewer the plugin warms the bots' prompts every 4 s instead of every second (GAP, in chatty.cfg).
+const THREADS_SH: &str = r#"N="$(nproc)"; T=2; TB=2; GAP=1
+[ "$N" -ge 8 ] && TB=4
+[ "$N" -le 4 ] && { T=1; GAP=4; }
+[ "$N" -le 2 ] && TB=1
+"#;
+
+/// Takes the service off and tells the game (chatty.cfg) it's gone; one line.
+fn off_now_sh(u: &str, cfg: &str) -> String {
+    format!(
+        "sudo -n systemctl disable --now {u} >/dev/null 2>&1 || true; sudo -n rm -f /etc/systemd/system/{u}.service; sudo -n systemctl daemon-reload || true; \
+         [ -d \"$(dirname \"$HOME/{cfg}\")\" ] && printf 'gm_ai_model \"\"\\n' > \"$HOME/{cfg}\" || true"
     )
 }
 
@@ -271,11 +337,11 @@ mod tests {
         let on = remote_sh(&e, true);
         assert_eq!(slots(&e), 10);
         assert!(on.contains("lonerstrike-a-chatty.service") && on.contains("PartOf=lonerstrike-a.service"));
-        assert!(on.contains("--host 127.0.0.1 --port 27717 -c 5120 -np 10 --cache-ram 0 -ctxcp 2 -t 2 -tb $TB --no-webui"), "{on}");
-        assert!(on.contains("TB=2; [ \"$(nproc)\" -ge 8 ] && TB=4"));
+        assert!(on.contains("--host 127.0.0.1 --port 27717 -c 5120 -np 10 --cache-ram 0 -ctxcp 2 -t $T -tb $TB --no-webui"), "{on}");
+        assert!(on.contains(THREADS_SH) && on.contains("CPUWeight=20"));
         assert!(on.contains(model().sha256) && on.contains(model().url) && on.contains("llama-b12858-bin-ubuntu-x64.tar.gz"));
-        assert!(on.contains("IPAddressAllow=localhost") && on.contains("IPAddressDeny=any") && on.contains("# loner-strike chatty unit 1"));
-        assert!(on.contains("gm_ai_model_slots 10\\ngm_ai_model \"127.0.0.1:27717\""), "{on}");
+        assert!(on.contains("IPAddressAllow=localhost") && on.contains("IPAddressDeny=any") && on.contains("# loner-strike chatty unit 2"));
+        assert!(on.contains("gm_ai_model_slots 10\\ngm_ai_model_warm_gap %s\\ngm_ai_model \"127.0.0.1:27717\"\\n' \"$GAP\""), "{on}");
         assert!(on.contains("loner-strike/servers/a/cstrike/addons/amxmodx/data/gamemodes/chatty.cfg"), "{on}");
         let off = remote_sh(&e, false);
         assert!(off.contains("systemctl disable --now lonerstrike-a-chatty") && off.contains("printf 'gm_ai_model \"\"\\n'") && off.contains("lonerstrike-*-chatty.service"), "{off}");
@@ -283,6 +349,111 @@ mod tests {
         assert_eq!(slots(&server("b", 27015, 32)), 12);
         assert_eq!(slots(&server("c", 27015, 2)), 4);
         assert!(remove_sh("a").contains("lonerstrike-a-chatty"));
+    }
+
+    /// The on-step's order: llama.cpp, its libraries, the model, the unit, a start that has to
+    /// answer /health, and only then chatty.cfg and "ready".
+    #[test]
+    fn on_step_order() {
+        let on = remote_sh(&server("a", 27017, 11), true);
+        let at = |s: &str| on.find(s).unwrap_or_else(|| panic!("no {s:?} in\n{on}"));
+        assert!(at("umask 077") < at("@@STEP llama"));
+        assert!(at("@@STEP llama") < at("missing() {") && at("missing() {") < at("@@STEP model"));
+        assert!(at("@@STEP model") < at(THREADS_SH) && at(THREADS_SH) < at("sudo tee /etc/systemd/system/lonerstrike-a-chatty.service"));
+        assert!(at("sudo systemctl enable lonerstrike-a-chatty") < at("sudo systemctl restart lonerstrike-a-chatty || true"));
+        assert!(at("restart lonerstrike-a-chatty") < at("http://127.0.0.1:27717/health") && at("/health") < at("if [ -z \"$UP\" ]"));
+        assert!(at("if [ -z \"$UP\" ]") < at("gm_ai_model_fmt 8") && at("gm_ai_model_fmt 8") < at("@@STEP ready"));
+        // (the old ending started it and said ready whatever happened)
+        assert!(!on.contains("then sudo systemctl restart"));
+        assert!(on.contains("systemctl is-active --quiet lonerstrike-a || sudo systemctl stop lonerstrike-a-chatty"), "{on}");
+    }
+
+    /// No answer: it says why and takes the service and the game's setting off again.
+    #[test]
+    fn on_step_rolls_back() {
+        let on = remote_sh(&server("a", 27017, 11), true);
+        let fail = &on[on.find("if [ -z \"$UP\" ]").unwrap()..on.find("@@STEP ready").unwrap()];
+        assert!(on.contains(&format!("while [ \"$i\" -lt {HEALTH_WAIT_S} ]")));
+        assert!(fail.contains("journalctl _SYSTEMD_UNIT=lonerstrike-a-chatty.service --since \"$T0\""), "{fail}");
+        assert!(fail.contains(&off_now_sh(&unit("a"), &cfg_path(&server("a", 27017, 11)))), "{fail}");
+        assert!(fail.contains("disable --now lonerstrike-a-chatty") && fail.contains("rm -f /etc/systemd/system/lonerstrike-a-chatty.service"));
+        assert!(fail.contains("printf 'gm_ai_model \"\"\\n'"));
+        assert!(fail.contains(&format!("fail \"llama-server didn't answer within {HEALTH_WAIT_S} s${{WHY:+ ($WHY)}}. The chat model is off again.\"")), "{fail}");
+        // a restart loop ends the wait early
+        assert!(on.contains("-p NRestarts --value lonerstrike-a-chatty"));
+    }
+
+    /// libgomp: installed with apt where there is apt, a clear message elsewhere; anything still
+    /// missing fails before the service is written.
+    #[test]
+    fn on_step_libraries() {
+        let on = remote_sh(&server("a", 27017, 11), true);
+        assert!(on.contains(LIBS_SH));
+        assert!(LIBS_SH.contains("LD_LIBRARY_PATH=\"$L\" ldd \"$L/llama-server\""));
+        assert!(LIBS_SH.contains("*\" libgomp.so.1 \"*)"));
+        assert!(LIBS_SH.contains("DEBIAN_FRONTEND=noninteractive apt-get") && LIBS_SH.contains("install -y --no-install-recommends libgomp1"));
+        assert!(LIBS_SH.contains("$APT update"), "a server that never ran apt update has no package lists");
+        assert!(LIBS_SH.contains("command -v apt-get >/dev/null || fail \"llama.cpp needs the system library libgomp.so.1"));
+        assert!(LIBS_SH.contains("[ -z \"$NF\" ] || fail \"llama.cpp can't run on this machine: it's missing $NF.\""));
+    }
+
+    /// Runs `sh` in bash (Git's on Windows) and gives what it wrote; None when there's no bash.
+    fn bash_in(args: &[&str], stdin: &str) -> Option<String> {
+        use std::io::Write;
+        let exe = if cfg!(windows) { r"C:\Program Files\Git\bin\bash.exe" } else { "bash" };
+        if cfg!(windows) && !std::path::Path::new(exe).exists() {
+            return None;
+        }
+        let mut c = std::process::Command::new(exe).args(args).stdin(std::process::Stdio::piped()).stdout(std::process::Stdio::piped()).stderr(std::process::Stdio::piped()).spawn().ok()?;
+        c.stdin.take()?.write_all(stdin.as_bytes()).ok()?;
+        let out = c.wait_with_output().ok()?;
+        Some(String::from_utf8_lossy(&out.stdout).into_owned() + &String::from_utf8_lossy(&out.stderr))
+    }
+
+    fn bash(sh: &str) -> Option<String> {
+        bash_in(&["-s"], sh)
+    }
+
+    /// Threads and warm-up gap by core count, run through bash where there is one.
+    #[test]
+    fn threads_by_cores() {
+        for (n, want) in [(1, "1 1 4"), (2, "1 1 4"), (3, "1 2 4"), (4, "1 2 4"), (6, "2 2 1"), (8, "2 4 1"), (16, "2 4 1")] {
+            let Some(got) = bash(&format!("nproc() {{ echo {n}; }}\n{THREADS_SH}echo \"$T $TB $GAP\"")) else { return };
+            assert_eq!(got.trim(), want, "{n} cores");
+        }
+    }
+
+    /// The library check through bash with a fake ldd and apt-get: libgomp missing gets apt,
+    /// something else missing fails, all there goes on.
+    #[test]
+    fn libraries_through_bash() {
+        let run = |ldd: &str, apt: bool| {
+            bash(&format!(
+                "set -eu\nX=\"$(mktemp -d)\"; trap 'rm -rf \"$X\"' EXIT\nfail() {{ echo \"@@FAIL $*\"; exit 3; }}\nL=/x\nHAVE_APT={apt}\n\
+                 ldd() {{ if [ -e \"$X/installed\" ]; then echo 'libc.so.6 => /lib/libc.so.6'; else printf '{ldd}'; fi; }}\n\
+                 command() {{ case \"$2\" in ldd) return 0 ;; apt-get) [ \"$HAVE_APT\" = true ] ;; *) builtin command \"$@\" ;; esac; }}\n\
+                 sudo() {{ [ \"$1\" = -n ] && shift; echo \"RAN $*\" >> \"$X/ran\"; touch \"$X/installed\"; }}\n\
+                 {LIBS_SH}echo OK; cat \"$X/ran\" 2>/dev/null || true"
+            ))
+        };
+        let Some(gomp) = run("\\tlibgomp.so.1 => not found\\n\\tlibc.so.6 => /lib/libc.so.6\\n", true) else { return };
+        assert!(gomp.contains("@@STEP libs") && gomp.contains("OK\nRAN env DEBIAN_FRONTEND=noninteractive apt-get -q -o DPkg::Lock::Timeout=300 install -y --no-install-recommends libgomp1"), "{gomp}");
+        let other = run("\\tlibfoo.so.2 => not found\\n", true).unwrap();
+        assert!(other.contains("@@FAIL llama.cpp can't run on this machine: it's missing libfoo.so.2.") && !other.contains("OK"), "{other}");
+        let no_apt = run("\\tlibgomp.so.1 => not found\\n", false).unwrap();
+        assert!(no_apt.contains("@@FAIL llama.cpp needs the system library libgomp.so.1"), "{no_apt}");
+        let fine = run("\\tlibc.so.6 => /lib/libc.so.6\\n", true).unwrap();
+        assert!(!fine.contains("@@STEP libs") && !fine.contains("RAN") && fine.trim_end().ends_with("OK"), "{fine}");
+    }
+
+    /// Both steps are valid bash (where there is one).
+    #[test]
+    fn scripts_parse() {
+        let e = server("a", 27017, 11);
+        for on in [true, false] {
+            let Some(out) = bash_in(&["-n"], &remote_sh(&e, on)) else { return };
+            assert!(out.is_empty(), "on={on}: {out}");
+        }
     }
 
     /// For a hands-on check on a Linux box: LS_CHATTY_SH=<file> cargo test print_linux_script -- --ignored
