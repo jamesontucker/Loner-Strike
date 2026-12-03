@@ -773,6 +773,7 @@
     "modelIsntList": "Цієї моделі немає в списку.",
     "modelIsntReady": "Модель ще не готова.",
     "noAnswerFromTheModel": "Модель не відповіла.",
+    "noSuchServer": "Такого сервера немає.",
     "runtime": {
       "couldntMakeFolderWhy": "Не вдалося створити теку для {{what}} ({{reason}}).",
       "couldntStartLlamaServer": "Не вдалося запустити llama-server ({{reason}}).",

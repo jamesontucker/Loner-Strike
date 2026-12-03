@@ -6,8 +6,11 @@
 //! - runtime.rs: downloading, unpacking, running llama-server on 127.0.0.1
 //! - reply.rs: the prompt, and the filter that drops anything that reads like an assistant
 //!
-//! llama-server only runs while the feature is on and the player's own game is hosting a
-//! map (or while the Try it sheet is open), and stops when that ends or the app quits.
+//! It's switched on per way to play: the player's own game (Settings::smart_chat, the Bots
+//! page) and each dedicated server on this computer (its Entry::chatty, the server's Bots tab);
+//! a Linux server runs its own (linux.rs). llama-server only runs while a game that has it on
+//! is hosting a map (or while the Try it sheet is open), and stops when that ends or the app
+//! quits. One llama-server, with the model chosen on the Bots page, serves them all.
 //! When it's ready, the game's cvar gm_ai_url says where to ask ("127.0.0.1:<app port>");
 //! the plugin POSTs to /api/botchat/reply there, and gets {"text"} or 204 (use a written line).
 //! Loner-Strike's own trained model is asked by the plugin itself: gm_ai_model says where its
@@ -135,16 +138,27 @@ pub(crate) fn chosen() -> Option<&'static Model> {
 
 type Hosted = Vec<(String, std::sync::Arc<crate::game::Game>)>;
 
-/// Games on this computer hosting a map: the player's own game and dedicated servers
-/// running here. Never a server on another machine (127.0.0.1 there is that machine).
-fn hosting(st: &Shared) -> Hosted {
+/// Dedicated servers on this computer with AI Conversation switched on (their Bots tab).
+pub(crate) fn local_servers_on() -> Vec<String> {
+    crate::servers::load().into_iter().filter(|e| e.remote.is_none() && e.chatty.enabled).map(|e| e.id).collect()
+}
+
+/// Whether anything on this computer has AI Conversation on: Play, or a local server.
+fn wanted_anywhere(play: bool) -> bool {
+    play || !local_servers_on().is_empty()
+}
+
+/// Games on this computer hosting a map, and whether each has AI Conversation on: the
+/// player's own game (`play`, the Bots page's switch) and dedicated servers running here
+/// (each its own switch). Never a server on another machine (127.0.0.1 there is that machine).
+fn hosting(st: &Shared, play: bool) -> Vec<(String, std::sync::Arc<crate::game::Game>, bool)> {
     let mut out = Vec::new();
     if let Some(g) = st.local_game().filter(|g| !g.dedicated && g.remote.is_none() && g.state()["online"] == true) {
-        out.push(("local".to_string(), g));
+        out.push(("local".to_string(), g, play));
     }
     for e in crate::servers::load().into_iter().filter(|e| e.ready && e.remote.is_none() && crate::servers::running(&e.id)) {
         if let Some(g) = crate::servers::game_for(&e.id, || None).filter(|g| g.remote.is_none() && g.state()["online"] == true) {
-            out.push((e.id.clone(), g));
+            out.push((e.id.clone(), g, e.chatty.enabled));
         }
     }
     out
@@ -159,7 +173,11 @@ fn app_addr(st: &Shared) -> Option<String> {
 /// Called every couple of seconds and right after a change.
 pub fn tick(st: &Shared) {
     let settings = load_settings();
-    let games = if settings.smart_chat { hosting(st) } else { Vec::new() };
+    let told_any = with_run(|r| !r.cvar.is_empty() || !r.model_set.is_empty());
+    let all = if told_any || wanted_anywhere(settings.smart_chat) { hosting(st, settings.smart_chat) } else { Vec::new() };
+    // games hosting with it off: told there's nothing to ask, once, if this app told them before
+    let off: Hosted = all.iter().filter(|(_, _, on)| !on).map(|(id, g, _)| (id.clone(), g.clone())).collect();
+    let games: Hosted = all.into_iter().filter(|(_, _, on)| *on).map(|(id, g, _)| (id, g)).collect();
     let mut want: Option<&'static Model> = None;
     let exe = runtime::server_exe();
     with_run(|r| {
@@ -215,9 +233,15 @@ pub fn tick(st: &Shared) {
             }
         }
     });
+    for (id, g) in &off {
+        let told = with_run(|r| r.model_set.contains(id) || r.cvar.get(id).is_some_and(|(v, _)| v != "||0"));
+        if told {
+            sync_cvar(st, id, g, false);
+        }
+    }
     with_run(|r| r.cvar.retain(|k, _| games.iter().any(|(id, _)| id == k)));
     for (id, g) in &games {
-        sync_cvar(st, id, g, settings.smart_chat);
+        sync_cvar(st, id, g, true);
     }
 }
 
@@ -293,7 +317,7 @@ fn sync_cvar(st: &Shared, id: &str, g: &crate::game::Game, on: bool) {
 pub fn watch(st: Shared) {
     std::thread::spawn(move || loop {
         std::thread::sleep(Duration::from_secs(2));
-        let idle = !load_settings().smart_chat && with_run(|r| r.server.is_none() && r.trial.is_none());
+        let idle = with_run(|r| r.server.is_none() && r.trial.is_none() && r.cvar.is_empty() && r.model_set.is_empty()) && !wanted_anywhere(load_settings().smart_chat);
         if !idle {
             tick(&st);
         }
@@ -322,7 +346,7 @@ pub fn shutdown(st: &Shared) {
     }
 }
 
-fn status_json() -> Value {
+pub(crate) fn status_json() -> Value {
     let s = load_settings();
     with_run(|r| {
         let (state, reason) = if let Some((id, why)) = &r.failed {
@@ -331,7 +355,7 @@ fn status_json() -> Value {
             ("ready", None)
         } else if r.server.is_some() {
             ("starting", None)
-        } else if s.smart_chat && chosen().is_some() {
+        } else if wanted_anywhere(s.smart_chat) && chosen().is_some() {
             ("waiting", None)
         } else {
             ("off", None)
@@ -411,7 +435,7 @@ async fn api_reply(headers: HeaderMap, body: axum::body::Bytes) -> Response {
     let Ok(req) = serde_json::from_slice::<ReplyReq>(&body) else {
         return (StatusCode::BAD_REQUEST, Json(json!({"error": "expected the reply JSON"}))).into_response();
     };
-    if !load_settings().smart_chat {
+    if !wanted_anywhere(load_settings().smart_chat) {
         return StatusCode::NO_CONTENT.into_response();
     }
     let req = req.tidy();
@@ -436,6 +460,7 @@ async fn api_status() -> Json<Value> {
         .collect();
     Json(json!({
         "enabled": s.smart_chat,
+        "servers": local_servers_on(),
         "model": s.smart_chat_model,
         "models": models,
         "supported": catalog::runtime().is_some(),

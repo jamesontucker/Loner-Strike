@@ -773,6 +773,7 @@
     "modelIsntList": "Tego modelu nie ma na liście.",
     "modelIsntReady": "Model nie jest jeszcze gotowy.",
     "noAnswerFromTheModel": "Brak odpowiedzi od modelu.",
+    "noSuchServer": "Nie ma takiego serwera.",
     "runtime": {
       "couldntMakeFolderWhy": "Nie udało się utworzyć folderu dla {{what}} ({{reason}}).",
       "couldntStartLlamaServer": "Nie udało się uruchomić llama-server ({{reason}}).",

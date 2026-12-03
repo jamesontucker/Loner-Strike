@@ -689,6 +689,7 @@
     "modelIsntList": "这个模型不在列表里。",
     "modelIsntReady": "模型还没准备好。",
     "noAnswerFromTheModel": "模型没有回复。",
+    "noSuchServer": "没有这个服务器。",
     "runtime": {
       "couldntMakeFolderWhy": "无法为 {{what}} 创建文件夹（{{reason}}）。",
       "couldntStartLlamaServer": "无法启动 llama-server（{{reason}}）。",

@@ -8,7 +8,7 @@ const SLIDER_KEYS = ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", 
 import { Banner, BusyButton, Info, useCommand, useConfirm } from "../ui";
 import { BotCommands } from "./BotCommands";
 import { SettingsPage, usePending, WithSaved, type Saved } from "./Settings";
-import { SMARTER_CHAT, SmarterChat } from "./SmarterChat";
+import { SmarterChat } from "./SmarterChat";
 
 /** The Bots page: the game's bots live, or with no game the next game's bot settings. */
 export function Bots({ data, refresh }: { data: Online | null; refresh: () => void }) {
@@ -154,7 +154,8 @@ function BotsPage({ data, refresh, saved }: { data: Online; refresh: () => void;
       {personality?.visible ? <PersonalitySlider setting={personality} refresh={refresh} nextGame={saved} /> : null}
     </SettingsPage>
     <BotCommands />
-    {SMARTER_CHAT && <SmarterChat />}
+    {/* your own game's switch (a server's is on its Bots tab: ServerChatty) */}
+    {targetKey() === "local" && <SmarterChat />}
     {/* resetting goes last, as on Rules and Mods */}
     <div className="panel row between">
       <div>

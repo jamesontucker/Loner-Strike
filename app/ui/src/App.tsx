@@ -13,7 +13,7 @@ import { FilesUpdate } from "./views/FilesUpdate";
 import { Addons } from "./views/Addons";
 import { AppSettings, noteUpdateChecked } from "./views/AppSettings";
 import { Bots } from "./views/Bots";
-import { SMARTER_CHAT, SmarterChat } from "./views/SmarterChat";
+import { SmarterChat } from "./views/SmarterChat";
 import { Radio, RadioButton } from "./views/Radio";
 import { Friends } from "./views/Friends";
 import { Maps, NoPicture } from "./views/Maps";
@@ -500,7 +500,7 @@ function Shell() {
             <>
               <Waiting label={t(`section.${section}`)} game={gameName} gameOpen={gameOpen} reason={state.online || state.reason_key === "game.offline" ? "" : serverText(state, "reason")} onPlay={() => go("play")} setUp={!app?.game || !!app.game.installed?.includes("core")} openSetup={openSetup} />
               {/* set up and try AI Conversation before a game is running */}
-              {SMARTER_CHAT && section === "bots" && !openServer && (
+              {section === "bots" && !openServer && (
                 <SmarterChat />
               )}
             </>

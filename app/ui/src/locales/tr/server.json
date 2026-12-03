@@ -689,6 +689,7 @@
     "modelIsntList": "Bu model listede yok.",
     "modelIsntReady": "Model henüz hazır değil.",
     "noAnswerFromTheModel": "Modelden cevap gelmedi.",
+    "noSuchServer": "Böyle bir sunucu yok.",
     "runtime": {
       "couldntMakeFolderWhy": "{{what}} için klasör oluşturulamadı ({{reason}}).",
       "couldntStartLlamaServer": "llama-server başlatılamadı ({{reason}}).",

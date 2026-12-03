@@ -717,6 +717,7 @@
     "modelIsntList": "That model isn't in the list.",
     "modelIsntReady": "The model isn't ready yet.",
     "noAnswerFromTheModel": "No answer from the model.",
+    "noSuchServer": "No such server.",
     "runtime": {
       "couldntMakeFolderWhy": "Couldn't make the folder for {{what}} ({{reason}}).",
       "couldntStartLlamaServer": "Couldn't start llama-server ({{reason}}).",

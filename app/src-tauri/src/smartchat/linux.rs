@@ -266,8 +266,15 @@ fn apply(e: &Entry, on: bool) -> Result<(), String> {
 }
 
 fn status(e: &Entry) -> Value {
+    if e.remote.is_none() {
+        // on this computer: the app's own llama-server, with the model chosen on the Bots page
+        let chosen = super::chosen();
+        return json!({"enabled": e.chatty.enabled, "linux": false, "supported": catalog::runtime().is_some(),
+                      "model": chosen.map(|m| m.name), "model_size": chosen.map(|m| m.size),
+                      "status": super::status_json(), "running": crate::servers::running(&e.id)});
+    }
     let running = e.remote.as_ref().filter(|_| e.chatty.enabled).and_then(|r| remote::exec_quick(r, &format!("systemctl is-active {} 2>/dev/null", unit(&e.id))).ok()).is_some_and(|(_, o)| o.trim() == "active");
-    json!({"enabled": e.chatty.enabled, "linux": e.remote.is_some(), "running": running, "slots": slots(e), "port": port(e), "model": model().name})
+    json!({"enabled": e.chatty.enabled, "linux": true, "running": running, "slots": slots(e), "port": port(e), "model": model().name, "model_size": model().size})
 }
 
 #[derive(Deserialize)]
@@ -276,7 +283,7 @@ struct SaveReq {
 }
 
 fn entry(id: &str) -> Result<Entry, String> {
-    servers::load().into_iter().find(|e| e.id == id).ok_or_else(|| "No such server.".to_string())
+    servers::load().into_iter().find(|e| e.id == id).ok_or_else(|| crate::i18n::Msg::new("smartchat.noSuchServer", "No such server.").en())
 }
 
 async fn blocking(f: impl FnOnce() -> Result<Value, String> + Send + 'static) -> (StatusCode, Json<Value>) {
@@ -291,19 +298,25 @@ async fn api_status(UrlPath(id): UrlPath<String>) -> (StatusCode, Json<Value>) {
     blocking(move || entry(&id).map(|e| status(&e))).await
 }
 
-async fn api_save(State(_st): State<Shared>, UrlPath(id): UrlPath<String>, headers: HeaderMap, on: Option<axum::Extension<crate::server::OnComputer>>, phone: Option<axum::Extension<crate::server::OnPhone>>, Json(req): Json<SaveReq>) -> (StatusCode, Json<Value>) {
+async fn api_save(State(st): State<Shared>, UrlPath(id): UrlPath<String>, headers: HeaderMap, on: Option<axum::Extension<crate::server::OnComputer>>, phone: Option<axum::Extension<crate::server::OnPhone>>, Json(req): Json<SaveReq>) -> (StatusCode, Json<Value>) {
     if !from_panel(&headers) || !crate::server::owner(&on, &phone) {
         return (StatusCode::FORBIDDEN, Json(json!({"error": "forbidden"})));
     }
     blocking(move || {
         let e = entry(&id)?;
-        // (the machine first: if it can't be reached nothing changes, and trying again works)
-        apply(&e, req.enabled)?;
+        // (a Linux server's machine first: if it can't be reached nothing changes, and trying
+        // again works; a server on this computer uses the app's own llama-server)
+        if e.remote.is_some() {
+            apply(&e, req.enabled)?;
+        }
         servers::edit(|l| {
             if let Some(x) = l.iter_mut().find(|x| x.id == id) {
                 x.chatty.enabled = req.enabled;
             }
         })?;
+        if e.remote.is_none() {
+            super::tick(&st);
+        }
         Ok(status(&entry(&id)?))
     })
     .await

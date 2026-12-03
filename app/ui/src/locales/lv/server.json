@@ -745,6 +745,7 @@
     "modelIsntList": "Šī modeļa nav sarakstā.",
     "modelIsntReady": "Modelis vēl nav gatavs.",
     "noAnswerFromTheModel": "Modelis neatbildēja.",
+    "noSuchServer": "Tāda servera nav.",
     "runtime": {
       "couldntMakeFolderWhy": "Neizdevās izveidot mapi {{what}} ({{reason}}).",
       "couldntStartLlamaServer": "Neizdevās palaist llama-server ({{reason}}).",
