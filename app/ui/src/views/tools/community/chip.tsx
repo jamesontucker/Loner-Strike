@@ -161,7 +161,7 @@ export function modeSource(id: string, lib: CommunityLookup | undefined, origins
   if (o?.kind === "remix") return { kind: "mine", label: tx("madeAlt"), title: originText(o) };
   if (o?.kind === "mine") return { kind: "mine", label: tx("madeAlt"), title: tx("madeGameModeStudio") };
   if (o?.kind === "file") return { kind: "added", label: tx("added"), title: tx("addedFile") };
-  return { kind: "builtin", label: "Built-in", title: tx("comesLonerStrike") };
+  return { kind: "builtin", label: tx("builtIn"), title: tx("comesLonerStrike") };
 }
 
 /** The source as a small tag (not a link: safe inside a card's button). */

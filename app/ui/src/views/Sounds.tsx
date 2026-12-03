@@ -6,7 +6,7 @@ import { restartPending } from "../types";
 const MyContent = lazyPage(() => import("./GetMore").then((m) => ({ default: m.MyContent })));
 import { useNav } from "../store";
 import { Banner, BusyButton, lazyPage, LoadError, SectionHead, Segmented, Skeleton, SteamProgress, Switch, useCommand, useConfirm, useToast } from "../ui";
-import { tr, useT, serverText } from "../i18n";
+import { tr, useT, serverText, fmtFixed, fmtPercent } from "../i18n";
 
 type Track = { name: string; size: number; on: boolean; kind: "mp3" | "wav"; pack?: string | null; problem?: string | null };
 type Pool = { id: "t" | "ct" | "any"; label: string; tracks: Track[]; on: number; over: boolean };
@@ -22,7 +22,9 @@ const POOL_NOTE = (): Record<string, string> => ({
   ct: tr("sounds:music.forCT"),
   any: tr("sounds:music.forBoth"),
 });
-const size = (n: number) => (n >= 1048576 ? tr("common:units.mb", { n: (n / 1048576).toFixed(1) }) : tr("common:units.kb", { n: Math.max(1, Math.round(n / 1024)) }));
+/** A music pool's heading by its id (the backend's label, sounds.rs POOLS, is English). */
+const poolLabel = (p: Pool) => (["t", "ct", "any"].includes(p.id) ? tr(`sounds:pool.${p.id}`) : p.label);
+const size = (n: number) => (n >= 1048576 ? tr("common:units.mb", { n: fmtFixed(n / 1048576, 1) }) : tr("common:units.kb", { n: Math.max(1, Math.round(n / 1024)) }));
 const failed = (): Reply => ({ error: tr("sounds:unreachable") });
 const busyState = (s: string) => !["done", "error"].includes(s);
 
@@ -297,7 +299,7 @@ export function Sounds({ target }: { target: string }) {
           </div>
           {m.installed && (
             <label className="sounds-switch">
-              <span>{m.on ? "On" : "Off"}</span>
+              <span>{m.on ? tt("switch.on") : tt("switch.off")}</span>
               <Switch on={m.on} label={tt("roundEndMusic")} disabled={isBusy(key("addon:roundmusic"))} onChange={(v) => setAddon("roundmusic", v, tt("roundEndMusic"))} />
             </label>
           )}
@@ -344,7 +346,7 @@ export function Sounds({ target }: { target: string }) {
                 <div className="panel sound-pool" key={p.id}>
                   <div className="row between">
                     <div>
-                      <h3 className={`pool-${p.id}`}>{p.label}</h3>
+                      <h3 className={`pool-${p.id}`}>{poolLabel(p)}</h3>
                       <p className="muted small-note">{POOL_NOTE()[p.id]}</p>
                     </div>
                     {ON_THIS_COMPUTER && !isSharedId(target) && <BusyButton busy={isBusy(key(`add:${p.id}`))} label={tt("music.add")} busyLabel={tt("adding")} onClick={() => add(p.id)} />}
@@ -380,7 +382,7 @@ export function Sounds({ target }: { target: string }) {
                                 onChange={(e) => e.target.value && track({ action: "move", pool: p.id, name: t.name, off: !t.on, to: e.target.value }, tr("sounds:movingName", { name: t.name }), tr("sounds:moved"))}
                               >
                                 <option value="">{tt("moveTo")}</option>
-                                {m.pools.filter((o) => o.id !== p.id).map((o) => <option key={o.id} value={o.id}>{o.label}</option>)}
+                                {m.pools.filter((o) => o.id !== p.id).map((o) => <option key={o.id} value={o.id}>{poolLabel(o)}</option>)}
                               </select>
                               <Switch on={t.on} label={t.on ? tr("sounds:nameOn", { name: t.name }) : tr("sounds:nameOff", { name: t.name })} disabled={busy} onChange={(v) => track({ action: v ? "on" : "off", pool: p.id, name: t.name, off: !t.on }, v ? tr("sounds:turningOn", { name: t.name }) : tr("sounds:turningOff", { name: t.name }))} />
                               {ON_THIS_COMPUTER && <BusyButton className="btn danger" busy={isBusy(`sounds:${target}:track:${key}`)} disabled={busy} label={tt("remove")} busyLabel={tt("removing")} onClick={() => remove(p.id, t)} />}
@@ -413,7 +415,7 @@ export function Sounds({ target }: { target: string }) {
           </div>
           {d.quake.installed && (
             <label className="sounds-switch">
-              <span>{d.quake.on ? "On" : "Off"}</span>
+              <span>{d.quake.on ? tt("switch.on") : tt("switch.off")}</span>
               <Switch on={d.quake.on} label={tr("sounds:quakeSounds")} disabled={isBusy(key("addon:quakesounds"))} onChange={(v) => setAddon("quakesounds", v, tr("sounds:quakeSounds"))} />
             </label>
           )}
@@ -456,7 +458,7 @@ export function Sounds({ target }: { target: string }) {
                   {p.kind === "music" && !m.installed && !p.installed && <p className="muted small-note">{tr("sounds:needsMusicAddon")}</p>}
                   <div className="row pack-actions">
                     {job ? (
-                      <span className="muted">{job.message}{job.size ? ` ${Math.round((job.got / job.size) * 100)}%` : ""}</span>
+                      <span className="muted">{job.message}{job.size ? ` ${fmtPercent((job.got / job.size) * 100, 0)}` : ""}</span>
                     ) : p.installed ? (
                       ON_THIS_COMPUTER && <BusyButton className="btn danger" busy={isBusy(key(`pack:${p.id}`))} label={tr("sounds:remove")} busyLabel={tr("sounds:removing")} onClick={() => packAction(p, "remove")} />
                     ) : (

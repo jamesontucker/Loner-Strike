@@ -2941,12 +2941,33 @@ value_label(const values[], const labels[], const cur[], out[], len)
 	}
 }
 
-// Submenus: 8/9 page through the list, 0 goes back to the parent menu.
-menu_nav(menu, id)
+// The title and handler of the menu made last (gm_menu), for menu_nav's fitting.
+new g_MenuTitle[256]
+new g_MenuHandler[32]
+
+// menu_create that remembers the title and handler, so menu_nav can fit the menu.
+gm_menu(const title[], const handler[])
 {
-	menu_setprop(menu, MPROP_BACKNAME, fmt("%L", id, "GM_MENU_PREV"))
-	menu_setprop(menu, MPROP_NEXTNAME, fmt("%L", id, "GM_MENU_NEXT"))
-	menu_setprop(menu, MPROP_EXITNAME, fmt("%L", id, "GM_MENU_BACK"))
+	copy(g_MenuTitle, charsmax(g_MenuTitle), title)
+	copy(g_MenuHandler, charsmax(g_MenuHandler), handler)
+	return menu_create(title, handler)
+}
+
+// Submenus: 8/9 page through the list, 0 goes back to the parent menu. Long lines wrap, and a
+// page that would pass the client's 512 bytes (long translations) shows fewer items, padded
+// so back/next/0 stay on 8/9/0 (ls_menu_fit; the menu may be made again: menu is updated, and
+// a handler's item / 7 is still the page). extra: bytes of menu_addtext lines (such a menu
+// isn't made again). maxper 0: a menu without pages (it gets pages only if it doesn't fit).
+menu_nav(&menu, id, const nextkey[] = "GM_MENU_NEXT", const exitkey[] = "GM_MENU_BACK", extra = 0, maxper = 7)
+{
+	new back[64], next[64], ex[64]
+	formatex(back, charsmax(back), "%L", id, "GM_MENU_PREV")
+	formatex(next, charsmax(next), "%L", id, nextkey)
+	formatex(ex, charsmax(ex), "%L", id, exitkey)
+	menu_setprop(menu, MPROP_BACKNAME, back)
+	menu_setprop(menu, MPROP_NEXTNAME, next)
+	menu_setprop(menu, MPROP_EXITNAME, ex)
+	return ls_menu_fit(menu, g_MenuTitle, extra ? "" : g_MenuHandler, back, next, ex, maxper, extra)
 }
 
 get_info(menu, item, info[], len)
@@ -3003,7 +3024,7 @@ show_main(id)
 	else
 		formatex(title, charsmax(title), "%L", id, has_nav(map) ? "GM_MAIN_TITLE" : "GM_MAIN_TITLE_NONAV", g_ModeName[g_Cur], map)
 
-	new menu = menu_create(title, "main_handler")
+	new menu = gm_menu(title, "main_handler")
 	new bool:owner = is_owner(id)
 	if (g_CrashMap[0] && !g_Career && owner)
 		menu_additem(menu, fmt("%L", id, "GM_MAIN_CRASH", g_CrashMap), "crash")
@@ -3033,8 +3054,8 @@ show_main(id)
 		menu_additem(menu, fmt("%L", id, "GM_MAIN_ADMIN"), "admin")
 	if (g_Career)
 		menu_additem(menu, fmt("%L", id, "GM_MAIN_HELP"), "help")
-	menu_setprop(menu, MPROP_PERPAGE, 0)
-	menu_setprop(menu, MPROP_EXITNAME, fmt("%L", id, "GM_MENU_CLOSE"))
+	// (one page with 0 to close it; 10 items or too long: pages with 8/9/0)
+	menu_nav(menu, id, "GM_MENU_MORE", "GM_MENU_CLOSE", 0, 0)
 	menu_display(id, menu)
 }
 
@@ -3083,21 +3104,46 @@ public main_handler(id, menu, item)
 
 show_modes(id)
 {
-	new menu = menu_create(fmt("%L", id, "GM_MODES_TITLE"), "modes_handler")
-	new text[128], info[8]
+	new title[192]
+	formatex(title, charsmax(title), "%L", id, "GM_MODES_TITLE")
+	new menu = gm_menu(title, "modes_handler")
+	new text[192], desc[128], info[8], first = 0
+	// what one line may take for 4 modes a page in 512 bytes (ls_menu_fit's count): a longer
+	// description (a translation can take twice the bytes) is shortened, ending in an ellipsis.
+	// Shorter lines still get 5-7 a page.
+	new back[64], next[64], ex[64]
+	formatex(back, charsmax(back), "%L", id, "GM_MENU_PREV")
+	formatex(next, charsmax(next), "%L", id, "GM_MENU_NEXT")
+	formatex(ex, charsmax(ex), "%L", id, "GM_MENU_BACK")
+	new room = (LS_MENU_MAX - (strlen(title) + 21) - (strlen(back) + strlen(next) + strlen(ex) + 26)) / 4 - 8
 	if (g_ModeCmd[g_Cur][0])
+	{
 		menu_additem(menu, fmt("%L", id, "GM_MODES_OPTIONS", g_ModeName[g_Cur]), "opt")
+		first = 1
+	}
 	for (new i = 0; i < g_ModeCount; i++)
 	{
 		if (i == g_Cur)
 			formatex(text, charsmax(text), "%L", id, "GM_MODES_CURRENT", g_ModeName[i])
-		else if (g_ModeDesc[i][0])
-			formatex(text, charsmax(text), "%s \d- %s", g_ModeName[i], g_ModeDesc[i])
+		else if (ls_mode_desc(id, g_ModeId[i], g_ModeDesc[i], desc, charsmax(desc)))
+		{
+			formatex(text, charsmax(text), "%s \d- ", g_ModeName[i])
+			// (and what the client draws of one run of text: the description runs from the \d)
+			if (ls_utf8_shorten(desc, min(room - strlen(text), LS_MENU_RUN - 2)))
+				add(text, charsmax(text), desc)
+			else
+				copy(text, charsmax(text), g_ModeName[i])
+		}
 		else
 			copy(text, charsmax(text), g_ModeName[i])
 		num_to_str(i, info, charsmax(info))
 		menu_additem(menu, text, info)
 	}
+	// still fewer than 4 a page (long names, a long title): names only
+	if (ls_menu_per(menu, title, back, next, ex) < 4)
+		for (new i = 0; i < g_ModeCount; i++)
+			if (i != g_Cur)
+				menu_item_setname(menu, first + i, g_ModeName[i])
 	menu_nav(menu, id)
 	menu_display(id, menu)
 }
@@ -3214,7 +3260,7 @@ show_map_root(id)
 	else
 		formatex(title, charsmax(title), "%L", id, "GM_MAPS_TITLE", ArraySize(g_Maps))
 
-	new menu = menu_create(title, "maproot_handler")
+	new menu = gm_menu(title, "maproot_handler")
 	menu_additem(menu, fmt("%L", id, g_PickMode[id] >= 0 ? "GM_MAPS_CURRENT" : "GM_MAPS_RESTART", cur), "cur")
 	menu_additem(menu, fmt("%L", id, "GM_MAPS_RANDOM"), "rnd")
 	new favs = list_count("favorites.txt"), hidden = list_count("hidden_maps.txt")
@@ -3332,7 +3378,7 @@ show_map_list(id, page)
 	{
 		new const titles[][] = { "GM_LIST_FAVORITES", "GM_LIST_RECENT", "GM_LIST_HIDDEN" }
 		new const files[][] = { "favorites.txt", "recent.txt", "hidden_maps.txt" }
-		new menu = menu_create(fmt("%L", id, titles[-cat - 3]), "maplist_handler")
+		new menu = gm_menu(fmt("%L", id, titles[-cat - 3]), "maplist_handler")
 		new Array:list = ArrayCreate(32)
 		list_read(files[-cat - 3], list)
 		for (new i = 0; i < ArraySize(list); i++)
@@ -3352,7 +3398,7 @@ show_map_list(id, page)
 		formatex(title, charsmax(title), "%L", id, "GM_LIST_MODE", g_ModeName[mode])
 	else
 		formatex(title, charsmax(title), "%L", id, cat == MC_COUNT ? "GM_LIST_ALL" : "GM_LIST_CAT", cat == MC_COUNT ? "" : fmt("%L", id, MAPCAT_KEYS[cat]))
-	new menu = menu_create(title, "maplist_handler")
+	new menu = gm_menu(title, "maplist_handler")
 
 	if (cat == -1)
 	{
@@ -3469,7 +3515,7 @@ show_nav(id)
 			missing++
 
 	formatex(title, charsmax(title), "%L", id, has_nav(map) ? "GM_NAV_TITLE_READY" : "GM_NAV_TITLE_MISSING", missing, ArraySize(g_Maps))
-	new menu = menu_create(title, "nav_handler")
+	new menu = gm_menu(title, "nav_handler")
 	if (!has_nav(map))
 		menu_additem(menu, fmt("%L", id, "GM_NAV_LEARN"), "learn")
 	menu_additem(menu, fmt("%L", id, "GM_NAV_ANALYZE"), "analyze")
@@ -3546,7 +3592,7 @@ do_nav(id, const action[])
 
 show_missing_nav(id, page)
 {
-	new menu = menu_create(fmt("%L", id, "GM_NAV_MISSING_TITLE"), "missingnav_handler")
+	new menu = gm_menu(fmt("%L", id, "GM_NAV_MISSING_TITLE"), "missingnav_handler")
 	new map[32]
 	for (new i = 0; i < ArraySize(g_Maps); i++)
 	{
@@ -3656,7 +3702,7 @@ show_settings(id, cat, page)
 		formatex(title, charsmax(title), "%L", id, "GM_SET_SAVED_ALL", head)
 	else
 		formatex(title, charsmax(title), "%L", id, "GM_SET_SAVED_MODE", head, g_ModeName[g_Cur])
-	new menu = menu_create(title, "settings_handler")
+	new menu = gm_menu(title, "settings_handler")
 	new text[128], info[16], label[48], cur[40], svals[64], slabels[192]
 
 	if (cat == CAT_BOT)
@@ -3886,7 +3932,7 @@ public task_requota(q)
 
 show_botcount(id)
 {
-	new menu = menu_create(fmt("%L", id, "GM_BOTCOUNT_TITLE"), "botcount_handler")
+	new menu = gm_menu(fmt("%L", id, "GM_BOTCOUNT_TITLE"), "botcount_handler")
 	new info[4], limit = MaxClients - 1
 	for (new i = 0; i < sizeof BOT_COUNTS; i++)
 	{
@@ -3931,7 +3977,7 @@ public botcount_handler(id, menu, item)
 
 show_players(id)
 {
-	new menu = menu_create(fmt("%L", id, "GM_PLAYERS_TITLE"), "players_handler")
+	new menu = gm_menu(fmt("%L", id, "GM_PLAYERS_TITLE"), "players_handler")
 	new name[32], text[96], info[8]
 	new players[32], num
 	get_players(players, num)
@@ -4019,7 +4065,7 @@ show_player_actions(id)
 	new name[32], title[96]
 	get_user_name(p, name, charsmax(name))
 	formatex(title, charsmax(title), "%L", id, "GM_PACT_TITLE", name, is_user_alive(p) ? get_user_health(p) : 0, cs_get_user_money(p))
-	new menu = menu_create(title, "pactions_handler")
+	new menu = gm_menu(title, "pactions_handler")
 
 	menu_additem(menu, fmt("%L", id, "GM_PACT_GOD", lang_onoff(id, g_God[p])), "god")
 	menu_additem(menu, fmt("%L", id, "GM_PACT_NOCLIP", lang_onoff(id, g_Noclip[p])), "noclip")
@@ -4145,7 +4191,7 @@ public task_reshow_players(id)
 
 show_give(id)
 {
-	new menu = menu_create(fmt("%L", id, "GM_GIVE_TITLE"), "give_handler")
+	new menu = gm_menu(fmt("%L", id, "GM_GIVE_TITLE"), "give_handler")
 	for (new i = 0; i < sizeof GIVE_WEAPONS; i++)
 		menu_additem(menu, fmt("%L", id, GIVE_WEAPONS[i][1]), GIVE_WEAPONS[i][0])
 	menu_nav(menu, id)
@@ -4179,8 +4225,8 @@ public give_handler(id, menu, item)
 
 show_addons(id, page)
 {
-	new menu = menu_create(fmt("%L", id, "GM_ADDONS_TITLE"), "addons_handler")
-	new text[128], info[4]
+	new menu = gm_menu(fmt("%L", id, "GM_ADDONS_TITLE"), "addons_handler")
+	new text[192], info[4], name[64], desc[128]
 
 	if (addons_pending())
 		menu_additem(menu, fmt("%L", id, "GM_ADDONS_RESTART"), "r")
@@ -4188,8 +4234,10 @@ show_addons(id, page)
 	for (new i = 0; i < g_AddonCount; i++)
 	{
 		new bool:changed = g_AddonOn[i] != g_AddonLoaded[i]
-		formatex(text, charsmax(text), "%s: %s%L%s%s%s", g_AddonName[i], changed ? "\r" : (g_AddonOn[i] ? "\y" : "\d"), id, g_AddonOn[i] ? "GM_ON" : "GM_OFF",
-			changed ? "*" : "", g_AddonDesc[i][0] ? " \d- " : "", g_AddonDesc[i])
+		ls_cfg_text(id, "GM_ADDON_NAME_", g_AddonId[i], g_AddonName[i], name, charsmax(name))
+		ls_cfg_text(id, "GM_ADDON_DESC_", g_AddonId[i], g_AddonDesc[i], desc, charsmax(desc))
+		formatex(text, charsmax(text), "%s: %s%L%s%s%s", name, changed ? "\r" : (g_AddonOn[i] ? "\y" : "\d"), id, g_AddonOn[i] ? "GM_ON" : "GM_OFF",
+			changed ? "*" : "", desc[0] ? " \d- " : "", desc)
 		num_to_str(i, info, charsmax(info))
 		menu_additem(menu, text, info)
 	}
@@ -4236,8 +4284,9 @@ show_addon_options(id, a, page = 0)
 {
 	new title[96], info[16], text[128], label[48]
 	new cvar[32], name[32], values[96], labels[128], cur[64]
-	formatex(title, charsmax(title), "\y%s", g_AddonName[a])
-	new menu = menu_create(title, "addon_opt_handler")
+	ls_cfg_text(id, "GM_ADDON_NAME_", g_AddonId[a], g_AddonName[a], text, charsmax(text))
+	formatex(title, charsmax(title), "\y%s", text)
+	new menu = gm_menu(title, "addon_opt_handler")
 
 	for (new n = 0; read_addon_setting(a, n, cvar, charsmax(cvar), name, charsmax(name), values, charsmax(values), labels, charsmax(labels)); n++)
 	{
@@ -4307,7 +4356,7 @@ public addon_opt_handler(id, menu, item)
 
 show_admin(id, page)
 {
-	new menu = menu_create(fmt("%L", id, "GM_ADMIN_TITLE"), "admin_handler")
+	new menu = gm_menu(fmt("%L", id, "GM_ADMIN_TITLE"), "admin_handler")
 	menu_additem(menu, fmt("%L", id, "GM_ADMIN_HELP"), "help")
 	for (new i = 0; i < sizeof ADMIN_MENUS; i++)
 		menu_additem(menu, fmt("%L", id, ADMIN_MENUS[i][1]), ADMIN_MENUS[i][0])
@@ -5088,7 +5137,7 @@ delete_preset(p)
 
 show_presets(id)
 {
-	new menu = menu_create(fmt("%L", id, "GM_PRESETS_TITLE"), "presets_handler")
+	new menu = gm_menu(fmt("%L", id, "GM_PRESETS_TITLE"), "presets_handler")
 	new text[128], info[8]
 	for (new i = 0; i < g_PresetCount; i++)
 	{
@@ -5100,7 +5149,9 @@ show_presets(id)
 	}
 	if (is_owner(id))
 		menu_additem(menu, fmt("%L", id, "GM_PRESETS_SAVE"), "save")
-	menu_nav(menu, id)
+	new yours[96]
+	formatex(yours, charsmax(yours), "%L", id, "GM_PRESETS_YOURS")
+	menu_nav(menu, id, _, _, strlen(yours) + 2)
 	menu_display(id, menu)
 }
 
@@ -5130,7 +5181,7 @@ public presets_handler(id, menu, item)
 	if (g_PresetUser[p])
 	{
 		g_PickPreset[id] = p
-		new m = menu_create(fmt("\y%s^n\d%s", g_PresetName[p], g_PresetDesc[p]), "userpreset_handler")
+		new m = gm_menu(fmt("\y%s^n\d%s", g_PresetName[p], g_PresetDesc[p]), "userpreset_handler")
 		menu_additem(m, fmt("%L", id, "GM_PRESET_APPLY"), "a")
 		menu_additem(m, fmt("%L", id, "GM_PRESET_DELETE"), "d")
 		menu_nav(m, id)
@@ -5362,7 +5413,7 @@ do_crash(const action[])
 
 show_crash(id)
 {
-	new menu = menu_create(fmt("%L", id, "GM_CRASH_TITLE", g_CrashMap), "crash_handler")
+	new menu = gm_menu(fmt("%L", id, "GM_CRASH_TITLE", g_CrashMap), "crash_handler")
 	menu_additem(menu, fmt("%L", id, "GM_CRASH_REBUILD"), "rebuild")
 	menu_additem(menu, fmt("%L", id, "GM_CRASH_HIDE"), "hide")
 	menu_additem(menu, fmt("%L", id, "GM_CRASH_DISMISS"), "dismiss")
@@ -5534,7 +5585,7 @@ public cmd_quick(id)
 show_quick(id)
 {
 	new bool:owner = is_owner(id), bool:admin = can_match(id)
-	new menu = menu_create(admin ? fmt("%L", id, "GM_QUICK_TITLE_ADMIN") : fmt("%L", id, "GM_QUICK_TITLE"), "quick_handler")
+	new menu = gm_menu(admin ? fmt("%L", id, "GM_QUICK_TITLE_ADMIN") : fmt("%L", id, "GM_QUICK_TITLE"), "quick_handler")
 	if (!g_Career)
 	{
 		menu_additem(menu, fmt("%L", id, "GM_QUICK_RESTART"), "restart")
@@ -5565,9 +5616,7 @@ show_quick(id)
 		if (!g_Career)
 			menu_additem(menu, fmt("%L", id, "GM_QUICK_MONEY"), "money")
 	}
-	menu_setprop(menu, MPROP_BACKNAME, fmt("%L", id, "GM_MENU_PREV"))
-	menu_setprop(menu, MPROP_NEXTNAME, fmt("%L", id, "GM_MENU_MORE"))
-	menu_setprop(menu, MPROP_EXITNAME, fmt("%L", id, "GM_MENU_CLOSE"))
+	menu_nav(menu, id, "GM_MENU_MORE", "GM_MENU_CLOSE")
 	menu_display(id, menu)
 }
 

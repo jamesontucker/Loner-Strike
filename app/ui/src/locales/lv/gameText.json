@@ -1,0 +1,62 @@
+{
+  "modes": {
+    "classic": "Bumbas atmīnēšana un ķīlnieku glābšana",
+    "csdm": "Komandas, tūlītējs respawns, izvēlies ieročus",
+    "csdm_ffa": "Katrs par sevi, tūlītējs respawns",
+    "gungame": "Nogalini un tiec pie nākamā ieroča",
+    "gungame_team": "Komandai kopīgs līmenis",
+    "gungame_solo": "Divas komandas, katram savs līmenis",
+    "zombie": "Pārdzīvo infekciju",
+    "match": "Skrimi: /ready, nažu raunds, MR15, pušu maiņa",
+    "knife": "Tikai naži",
+    "pistols": "Bez primārajiem",
+    "deagle": "Bezmaksas Deagle katrā spawnā",
+    "awp": "Bezmaksas AWP katrā spawnā",
+    "scoutz": "Scout, zema gravitācija, kontrole gaisā",
+    "grenadewar": "Tikai HE granātas: jauna pēc katra metiena",
+    "surf": "Kontrole gaisā, bezmaksas ieroči, gari raundi",
+    "war3": "Rases, prasmes, priekšmeti un ultimate; XP saglabājas",
+    "hns": "T slēpjas, CT meklē ar nažiem",
+    "paintball": "Viens trāpījums un ārā, līdz izkrīt tavs slepkava",
+    "kreedz": "Solo kāpšana: taimeris, kontrolpunkti, Top 15",
+    "deathrun": "Viens aktivizē lamatas, pārējie skrien trasi",
+    "jailbreak": "Ieslodzītie un sargi: uzrauga pavēles, dumpinieki, pēdējās vēlēšanās",
+    "fun": "Fun kartes: kartes pogas, teleporti, arēnas un ieroči",
+    "basebuilder": "Uzbūvē bāzi un izturi zombijus",
+    "soccerjam": "Nažu futbols: iesit bumbu pretinieku vārtos",
+    "zp5": "Sniper, Assassin, Nemesis, Survivor un citi",
+    "ze": "Cilvēki bēg uz izeju, zombiji viņus medī",
+    "race": "Kartingu un sacīkšu kartes: līdz finišam vai apļi, secība HUD",
+    "shero": "Kāp līmeņos un izvēlies supervaroņus; XP saglabājas",
+    "laststand": "Noturi bāzi pret radību viļņiem",
+    "br": "Lūto, izturi sarūkošo zonu, paliec pēdējais",
+    "br_duo": "Battle Royale pāros: kad tevi nokautē, partneris pieceļ",
+    "br_squads": "Battle Royale vienībās pa 4: sastādiet komandu lobijā"
+  },
+  "addons": {
+    "hook": {
+      "name": "Āķis",
+      "desc": "Piesaisti taustiņu +hook"
+    },
+    "quakesounds": {
+      "name": "Quake skaņas",
+      "desc": "Killing spree un hedšotu diktors"
+    },
+    "gore": {
+      "name": "Ultimate Gore",
+      "desc": "Asinis, ķermeņa gabali un šļakatas"
+    },
+    "dice": {
+      "name": "Roll the Dice",
+      "desc": "Raksti /rtd: nejaušs bonuss vai lāsts"
+    },
+    "parachute": {
+      "name": "Izpletnis",
+      "desc": "Krītot turi lēcienu"
+    },
+    "roundmusic": {
+      "name": "Raunda beigu mūzika",
+      "desc": "Uzvaras mūzika; mp3 liec sound/roundsound"
+    }
+  }
+}

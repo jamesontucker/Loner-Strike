@@ -116,5 +116,14 @@
       "on": "Turning Quake sounds on…",
       "off": "Turning Quake sounds off…"
     }
+  },
+  "switch": {
+    "on": "On",
+    "off": "Off"
+  },
+  "pool": {
+    "t": "Terrorists win",
+    "ct": "Counter-Terrorists win",
+    "any": "Either team"
   }
 }

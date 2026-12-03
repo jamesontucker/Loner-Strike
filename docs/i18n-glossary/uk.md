@@ -113,7 +113,7 @@ file names, F-keys (F3).
 | Tools | Інструменти | |
 | map editor | редактор мап | |
 | Game Mode Studio / Studio | Game Mode Studio / Студія | product name stays English, short form "Студія" |
-| Game Mode Menu | Game Mode Menu (меню режимів) | in-game menu name stays English, F3 |
+| Game Mode Menu | меню режимів (F3); title: Меню режимів | translated since 2026-12-02 (PC check), in game and app; "меню" is indeclinable |
 | sprite | спрайт | |
 | spray | спрей | |
 | backup | резервна копія / бекап | buttons: "Резервна копія" |

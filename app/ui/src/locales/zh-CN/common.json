@@ -127,17 +127,17 @@
   "working": "处理中…",
   "yours": "你的",
   "units": {
-    "kb": "{{n}} KB",
-    "mb": "{{n}} MB",
-    "gb": "{{n}} GB",
-    "ms": "{{n}} 毫秒",
-    "sec": "{{n}} 秒",
-    "min": "{{n}} 分钟",
+    "kb": "{{n}} KB",
+    "mb": "{{n}} MB",
+    "gb": "{{n}} GB",
+    "ms": "{{n}} 毫秒",
+    "sec": "{{n}} 秒",
+    "min": "{{n}} 分钟",
     "minSec": "{{min}} 分 {{sec}} 秒",
     "hMin": "{{h}} 小时 {{min}} 分",
     "hAgo": "{{n}} 小时前",
     "dAgo": "{{n}} 天前",
-    "h": "{{n}} 小时"
+    "h": "{{n}} 小时"
   },
   "keyNames": {
     "ctrl": "Ctrl",

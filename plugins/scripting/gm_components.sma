@@ -7730,7 +7730,7 @@ stock w3_dc_menu(id, c)
 {
 	if (c < 0 || !g_w3Dc[c])
 		return;
-	new title[64], line[64], info[8];
+	new title[128], line[96], info[8];
 	formatex(title, charsmax(title), "%L", id, "CP_CRATE_OF", g_w3DcName[c]);
 	new m = menu_create(title, "menu_w3_crate");
 	for (new i = 0; i < g_w3DcN[c]; i++)
@@ -7741,6 +7741,7 @@ stock w3_dc_menu(id, c)
 	}
 	menu_additem(m, fmt("%L", id, "CP_TAKE_EVERYTHING_THAT_FITS"), "all");
 	g_w3MenuDc[id] = c + 1;
+	ls_menu_ready(m, id, title, "menu_w3_crate");
 	menu_display(id, m);
 }
 
@@ -13196,6 +13197,7 @@ stock shop_menu(s, id)
 		menu_additem(m, fmt("%L", id, "CP_OPEN_THE_GUN_MENU"), "99");
 	g_shopMenuUntil[id] = get_gametime() + 30.0;
 	g_shopMenuSlot[id] = s + 1;
+	ls_menu_ready(m, id, title, "menu_shop_pick");
 	menu_display(id, m);
 }
 
@@ -15929,8 +15931,7 @@ stock bool:npc_choose(npc, id, const text[], const replies[], Float:timeout)
 		menu_destroy(m);
 		return false;
 	}
-	menu_setprop(m, MPROP_EXIT, MEXIT_ALL);
-	menu_setprop(m, MPROP_EXITNAME, fmt("%L", id, "CP_WALK_AWAY"));
+	ls_menu_ready(m, id, title, "menu_npc_reply", 7, "CP_WALK_AWAY");
 	g_cvNpc[id] = npc;
 	g_cvOpen[id] = true;
 	if (s >= 0)

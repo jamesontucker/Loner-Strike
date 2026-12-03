@@ -1,4 +1,5 @@
 import { tr } from "../i18n";
+import { addonDesc, addonName } from "../gameText";
 import { targetKey, useActions } from "../api";
 import { useNav } from "../store";
 import type { Online } from "../types";
@@ -52,13 +53,14 @@ function AddonsPage({ data, refresh, saved }: { data: Online; refresh: () => voi
           const sets = data.addonsets.filter((s) => s.addon === a.id);
           const on = pending.value(`addon:${a.id}`, a.on ? "1" : "0") === "1";
           const onSounds = ON_SOUNDS.includes(a.id);
+          const name = addonName(a);
           return (
             <div className="addon" key={a.id}>
               <div className="addon-head">
                 <div>
-                  <h3>{a.name} <SourceBadge s={{ kind: "builtin", label: tr("misc:addons.builtIn"), title: tr("misc:addons.builtInTitle") }} /></h3>
+                  <h3>{name} <SourceBadge s={{ kind: "builtin", label: tr("misc:addons.builtIn"), title: tr("misc:addons.builtInTitle") }} /></h3>
                   <p>
-                    {a.desc}
+                    {addonDesc(a)}
                     {a.on !== a.loaded && <span className="muted"> · {tr("misc:addons.afterRestart")}</span>}
                     {/* (said with the description, so the button sits where the other cards' switches do) */}
                     {onSounds && <span className="muted"> · {a.on ? tr("misc:addons.onInSounds") : tr("misc:addons.offInSounds")}</span>}
@@ -67,7 +69,7 @@ function AddonsPage({ data, refresh, saved }: { data: Online; refresh: () => voi
                 {onSounds ? (
                   <button className="btn" onClick={() => go("sounds")}>{tr("misc:addons.openSounds")}</button>
                 ) : (
-                  <Switch on={on} label={a.name} disabled={busy(`addon:${a.id}`)} onChange={(v) => send(`addon:${a.id}`, v ? "1" : "0", "gm_addon", [a.id, v ? "1" : "0"], tr(v ? "misc:addons.turningOn" : "misc:addons.turningOff", { name: a.name }))} />
+                  <Switch on={on} label={name} disabled={busy(`addon:${a.id}`)} onChange={(v) => send(`addon:${a.id}`, v ? "1" : "0", "gm_addon", [a.id, v ? "1" : "0"], tr(v ? "misc:addons.turningOn" : "misc:addons.turningOff", { name }))} />
                 )}
               </div>
               {sets.length > 0 && (

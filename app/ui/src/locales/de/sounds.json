@@ -116,5 +116,14 @@
       "on": "Quake-Sounds werden eingeschaltet…",
       "off": "Quake-Sounds werden ausgeschaltet…"
     }
+  },
+  "switch": {
+    "on": "An",
+    "off": "Aus"
+  },
+  "pool": {
+    "t": "Terroristen gewinnen",
+    "ct": "Counter-Terroristen gewinnen",
+    "any": "Jedes Team"
   }
 }

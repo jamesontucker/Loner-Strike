@@ -124,5 +124,14 @@
       "on": "Włączanie dźwięków Quake…",
       "off": "Wyłączanie dźwięków Quake…"
     }
+  },
+  "switch": {
+    "on": "Wł.",
+    "off": "Wył."
+  },
+  "pool": {
+    "t": "Wygrywają Terroryści",
+    "ct": "Wygrywają Antyterroryści",
+    "any": "Dowolna drużyna"
   }
 }

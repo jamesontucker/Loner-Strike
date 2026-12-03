@@ -145,5 +145,23 @@
   "installedSuffix": " · instalēts",
   "builtInLabel": "Iebūvēts",
   "removedName": "Noņemts {{name}}",
-  "removingName": "Noņem {{name}}…"
+  "removingName": "Noņem {{name}}…",
+  "catalog": {
+    "addon-dice": "Raksti /rtd reizi raundā, lai saņemtu nejaušu bonusu vai lāstu; boti arī met kauliņu",
+    "addon-gore": "Ultimate Gore – vairāk asiņu, ķermeņa gabalu un šļakatu",
+    "addon-hook": "Āķis – piesaisti taustiņu +hook un šūpojies pa karti",
+    "addon-parachute": "Izpletnis – krītot turi lēcienu (vai taustiņu ar +parachute), lai lēnām nolaistos; boti atver savu garos kritienos",
+    "addon-roundmusic": "Klasiska publisko serveru mūzika uzvarētāju komandai raunda beigās (savus mp3 liec sound/roundsound)",
+    "mode-basebuilder": "Cilvēki būvē bāzi no blokiem, tad tiek palaisti zombiji (izvēlnes ir poļu valodā)",
+    "mode-deathrun": "Viens spēlētājs aktivizē lamatas, pārējie skrien trasi (boti arī spiež lamatas)",
+    "mode-gungame": "Gun Game – ej cauri visiem ieročiem, nogalinot pretiniekus; uzvar pirmais, kas sasniedz naža līmeni (katrs par sevi, komandas ar kopīgu līmeni vai divas komandas, kur katrs kāpj līmeņos viens)",
+    "mode-hns": "Hide and Seek: teroristi slēpjas ar granātām, CT medī viņus ar nažiem; kad uzvar meklētāji, komandas mainās",
+    "mode-kreedz": "Kreedz: solo kāpšanas kartes ar taimeri, kontrolpunktiem un lokāliem Top 15 rekordiem (bez botiem)",
+    "mode-paintball": "Paintball Elimination: peintbola ieroči; viens trāpījums – un esi ārā, līdz izkrīt tavs slepkava; sprints ar labo klikšķi",
+    "mode-shero": "Kāp līmeņos un izvēlies supervaroņus (40 varoņi); boti izvēlas varoņus un lieto spējas; XP saglabājas",
+    "mode-soccerjam": "Nažu futbols: iesit bumbu pretinieku vārtos (boti dzenā bumbu un sit pa vārtiem)",
+    "mode-war3": "Warcraft 3: Frozen Throne – rases, prasmes, priekšmeti un ultimate; XP saglabājas (SQLite)",
+    "mode-zombie": "Zombie Plague 4.3 – cilvēki turas pret infekciju; Nemesis, Survivor un Swarm raundi",
+    "mode-zp5": "Zombie Plague 5.0.8 ar Sniper, Assassin, Nemesis, Survivor, Swarm, Plague un Armageddon raundiem; arī Zombie Escape (izskrien ze_ karti līdz izejai)"
+  }
 }

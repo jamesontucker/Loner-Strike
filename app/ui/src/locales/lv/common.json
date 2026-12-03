@@ -127,17 +127,17 @@
   "working": "Strādā…",
   "yours": "Tavi",
   "units": {
-    "kb": "{{n}} KB",
-    "mb": "{{n}} MB",
-    "gb": "{{n}} GB",
-    "ms": "{{n}} ms",
-    "sec": "{{n}} s",
-    "min": "{{n}} min",
+    "kb": "{{n}} KB",
+    "mb": "{{n}} MB",
+    "gb": "{{n}} GB",
+    "ms": "{{n}} ms",
+    "sec": "{{n}} s",
+    "min": "{{n}} min",
     "minSec": "{{min}} min {{sec}} s",
     "hMin": "{{h}} st {{min}} min",
     "hAgo": "pirms {{n}} st",
     "dAgo": "pirms {{n}} d",
-    "h": "{{n}} st"
+    "h": "{{n}} st"
   },
   "keyNames": {
     "ctrl": "Ctrl",

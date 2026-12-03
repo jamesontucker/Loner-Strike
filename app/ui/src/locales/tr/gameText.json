@@ -1,0 +1,62 @@
+{
+  "modes": {
+    "classic": "Bomba imha ve rehine kurtarma",
+    "csdm": "Takımlar, anında respawn, silahını seç",
+    "csdm_ffa": "Herkes tek başına, anında respawn",
+    "gungame": "Öldürdükçe sonraki silaha geç",
+    "gungame_team": "Takım aynı seviyeyi paylaşır",
+    "gungame_solo": "İki takım, herkes kendi seviyesinde",
+    "zombie": "Enfeksiyondan sağ çık",
+    "match": "Scrim: /ready, bıçak raundu, MR15, devre arası taraf değişimi",
+    "knife": "Sadece bıçak",
+    "pistols": "Birincil silah yok",
+    "deagle": "Her spawn'da bedava Deagle",
+    "awp": "Her spawn'da bedava AWP",
+    "scoutz": "Scout'lar, düşük yerçekimi, havada kontrol",
+    "grenadewar": "Sadece HE bombası: her atıştan sonra yenisi",
+    "surf": "Havada kontrol, bedava silahlar, uzun rauntlar",
+    "war3": "Irklar, yetenekler, eşyalar ve ultimate'ler; XP kaydedilir",
+    "hns": "T'ler saklanır, CT'ler bıçakla arar",
+    "paintball": "Tek isabette elenirsin, seni vuran düşünce dönersin",
+    "kreedz": "Tek başına tırmanış: süre, checkpoint, Top 15",
+    "deathrun": "Biri tuzakları açar, diğerleri parkuru koşar",
+    "jailbreak": "Mahkumlar ve gardiyanlar: komutanın emirleri, isyancılar, son istekler",
+    "fun": "Eğlence haritaları: haritanın düğmeleri, ışınlayıcıları, arenaları, silahları",
+    "basebuilder": "Üs kur, zombilere karşı hayatta kal",
+    "soccerjam": "Bıçakla futbol: topu rakip kaleye sok",
+    "zp5": "Sniper, Assassin, Nemesis, Survivor ve dahası",
+    "ze": "İnsanlar kaçışa koşar, zombiler onları avlar",
+    "race": "Kart ve yarış haritaları: bitişe ya da turlarla, varış sırası HUD'da",
+    "shero": "Seviye atla, süper kahraman seç; XP kaydedilir",
+    "laststand": "Üssü yaratık dalgalarına karşı savun",
+    "br": "Loot topla, daralan bölgeye dayan, ayakta kalan son kişi ol",
+    "br_duo": "İkili Battle Royale: yere düşünce partnerin seni kaldırır",
+    "br_squads": "4 kişilik takımlarla Battle Royale: lobide takım kurun"
+  },
+  "addons": {
+    "hook": {
+      "name": "Kanca (hook)",
+      "desc": "Bir tuşa +hook bind'la"
+    },
+    "quakesounds": {
+      "name": "Quake sesleri",
+      "desc": "Killing spree ve headshot anonsları"
+    },
+    "gore": {
+      "name": "Ultimate Gore",
+      "desc": "Kan, parçalar ve sıçramalar"
+    },
+    "dice": {
+      "name": "Roll the Dice",
+      "desc": "Rastgele buff ya da lanet için /rtd yaz"
+    },
+    "parachute": {
+      "name": "Paraşüt",
+      "desc": "Düşerken zıplamayı basılı tut"
+    },
+    "roundmusic": {
+      "name": "Raunt sonu müziği",
+      "desc": "Zafer müziği, mp3'leri sound/roundsound'a at"
+    }
+  }
+}

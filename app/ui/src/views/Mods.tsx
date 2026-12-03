@@ -11,7 +11,7 @@ import type { Job, Scan } from "./Setup";
 import { BOT_NOTE, BOT_RATING, BOT_RATING_INFO } from "../games";
 import { CommunityModes, OwnModes } from "./tools/community/Hooks";
 import { SourceBadge } from "./tools/community/chip";
-import { tr, useT, serverText, serverList } from "../i18n";
+import { englishText, tr, useT, serverText, serverList } from "../i18n";
 
 /** Setup's notes about plugins that didn't build, picked by key (a note setup made for one
  *  game comes as setup.noteForGame, with the note's own key in its args), translated. */
@@ -45,6 +45,10 @@ const BUILT_IN = (): { id: string; name: string; kind: "mode" | "addon"; descrip
   { id: "match", name: tr("mods:match5v5"), kind: "mode", description: tr("mods:desc.match") },
   { id: "quakesounds", name: tr("mods:quakeSounds"), kind: "addon", description: tr("mods:desc.quake") },
 ];
+/** A catalog mod's description (catalog/parts/*.json, English) in the app's language: by its id
+ *  (mods:catalog.<id>), while the catalog still says what the English catalog key says. */
+const catalogDesc = (c: { id: string; description?: string }) =>
+  c.description && englishText(`mods:catalog.${c.id}`) === c.description ? tr(`mods:catalog.${c.id}`) : c.description;
 const SORTS = (): [string, string][] => [["name", tr("mods:aToZ")], ["installed", tr("mods:installedFirst")], ["kind", tr("mods:modesFirst")], ["bots", tr("mods:bestWithBots")]];
 const FILTERS = (): [string, string][] => [["all", tr("mods:all")], ["mode", tr("mods:gameModes")], ["addon", tr("mods:addons")], ["installed", tr("mods:installed")]];
 const RANK = { great: 0, ok: 1, weak: 2, none: 3 } as const;
@@ -121,7 +125,7 @@ export function Mods({ app, scan, running, onChanged: onChangedProp, openSetup, 
     ...BUILT_IN().map((b) => ({ ...b, builtin: true, on: setUp, rating: ratingFor(b.kind, b.id) })),
     ...scan.catalog
       .filter((c) => !c.games || c.games.includes(game.id))
-      .map((c) => ({ id: c.id, name: c.name, kind: c.kind, description: c.description, builtin: false, on: installed.has(c.id), rating: ratingFor(c.kind, c.id) })),
+      .map((c) => ({ id: c.id, name: c.name, kind: c.kind, description: catalogDesc(c), builtin: false, on: installed.has(c.id), rating: ratingFor(c.kind, c.id) })),
   ];
   const items = all
     .filter((i) => filter === "all" || (filter === "installed" ? i.on : i.kind === filter))

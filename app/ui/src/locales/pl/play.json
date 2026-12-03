@@ -65,6 +65,7 @@
     "timeLimitInfo": "Ile trwa mapa przed następną. „Brak”: mapa trwa, dopóki jej nie zmienisz.",
     "asMode": "Jak w trybie",
     "none": "Brak",
+    "noBots": "Brak",
     "minutes": "{{n}} min",
     "friendlyFire": "Friendly fire",
     "friendlyFireInfo": "Włączony: kule i granaty ranią twoją drużynę.",

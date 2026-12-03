@@ -7,7 +7,7 @@ import type { GbDetails, GbItem, GbJob, GbPage, GbSection } from "../types";
 import { BusyButton, LoadError, SectionHead, Sheet, Skeleton, Switch, useConfirm, useToast } from "../ui";
 import { CommunityLink } from "./tools/community/chip";
 import { LicenseTerms, type Licence } from "./tools/community/Terms";
-import { fmtDate, hasText, serverText, tr, useT } from "../i18n";
+import { fmtDate, hasText, serverText, tr, useT, fmtFixed } from "../i18n";
 /** (community) Get more sections → the Community browser's kinds */
 const COMMUNITY_KIND: Record<string, string> = { maps: "map", sprays: "spray", textures: "texture" };
 
@@ -37,7 +37,7 @@ const KINDS = ["maps", "skins", "players", "sprays", "sprites", "gui", "sounds"]
 /** Where what you have of each kind lives in My library (removing is there too): page, its
  *  focus (Sounds' own tab) and name. */
 const LIBRARY = (): [Section, string | undefined, string][] => [["maps", undefined, tr("getMore:maps")], ["skins", undefined, tr("getMore:skinsModels")], ["sounds", "yours", tr("getMore:sounds")]];
-const size = (n: number) => (n > 1048576 ? tr("common:units.mb", { n: (n / 1048576).toFixed(1) }) : tr("common:units.kb", { n: Math.max(1, Math.round(n / 1024)) }));
+const size = (n: number) => (n > 1048576 ? tr("common:units.mb", { n: fmtFixed(n / 1048576, 1) }) : tr("common:units.kb", { n: Math.max(1, Math.round(n / 1024)) }));
 
 /** GameBanana's Counter-Strike 1.6 section: maps, skins, models, sounds and more.
  *  server: for a dedicated server (maps, skins and player models it sends players).

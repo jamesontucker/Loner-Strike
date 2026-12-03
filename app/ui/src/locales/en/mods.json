@@ -145,5 +145,23 @@
   "installedSuffix": " · installed",
   "builtInLabel": "Built-in",
   "removedName": "Removed {{name}}",
-  "removingName": "Removing {{name}}…"
+  "removingName": "Removing {{name}}…",
+  "catalog": {
+    "addon-dice": "Type /rtd once per round for a random buff or curse; bots roll too",
+    "addon-gore": "Ultimate Gore - extra blood, gibs and splatter",
+    "addon-hook": "Grappling hook - bind a key to +hook and swing around the map",
+    "addon-parachute": "Parachute - hold jump while falling (or a key bound to +parachute) to float down; bots open theirs on long falls",
+    "addon-roundmusic": "Classic pub-style music for the winning team at round end (drop your own mp3s in sound/roundsound)",
+    "mode-basebuilder": "Humans build a base from blocks, then zombies are released (menus are in Polish)",
+    "mode-deathrun": "One player triggers the traps, everyone else runs the course (bots press traps too)",
+    "mode-gungame": "Gun Game - climb through every weapon by getting kills; first to the knife level wins (free-for-all, teams sharing a level, or two teams where everyone levels alone)",
+    "mode-hns": "Hide and Seek: Terrorists hide with grenades, CTs hunt them with knives; teams swap when the seekers win",
+    "mode-kreedz": "Kreedz: solo climbing maps with a timer, checkpoints and local Top 15 records (no bots)",
+    "mode-paintball": "Paintball Elimination: paint-ball guns, one hit and you're out until your killer is; sprint with right-click",
+    "mode-shero": "Level up and pick superheroes (40 heroes); bots pick heroes and use powers; XP is saved",
+    "mode-soccerjam": "Knife football: kick the ball into the enemy goal (bots chase and shoot the ball)",
+    "mode-war3": "Warcraft 3: Frozen Throne - races, skills, items and ultimates; XP is saved (SQLite)",
+    "mode-zombie": "Zombie Plague 4.3 - humans hold out against an infection; nemesis, survivor and swarm rounds",
+    "mode-zp5": "Zombie Plague 5.0.8 with Sniper, Assassin, Nemesis, Survivor, Swarm, Plague and Armageddon rounds; also Zombie Escape (run the ze_ map to its escape)"
+  }
 }

@@ -1,0 +1,62 @@
+{
+  "modes": {
+    "classic": "Bombe entschärfen & Geiseln retten",
+    "csdm": "Teams, Sofort-Respawn, Waffen nach Wahl",
+    "csdm_ffa": "Jeder gegen jeden, Sofort-Respawn",
+    "gungame": "Kills bringen die nächste Waffe",
+    "gungame_team": "Teams teilen ein Level",
+    "gungame_solo": "Zwei Teams, jeder levelt allein",
+    "zombie": "Überlebe die Infektion",
+    "match": "Scrims: /ready, Messerrunde, MR15, Seitenwechsel",
+    "knife": "Nur Messer",
+    "pistols": "Keine Primärwaffen",
+    "deagle": "Gratis-Deagle bei jedem Spawn",
+    "awp": "Gratis-AWP bei jedem Spawn",
+    "scoutz": "Scouts, niedrige Schwerkraft, Luftsteuerung",
+    "grenadewar": "Nur HE-Granaten: nach jedem Wurf eine neue",
+    "surf": "Luftsteuerung, Gratis-Waffen, lange Runden",
+    "war3": "Völker, Skills, Items & Ultimates; XP bleibt gespeichert",
+    "hns": "Ts verstecken sich, CTs suchen mit Messern",
+    "paintball": "Ein Treffer: raus, bis dein Killer auch fliegt",
+    "kreedz": "Solo-Klettern: Timer, Checkpoints, Top 15",
+    "deathrun": "Einer löst die Fallen aus, alle anderen rennen",
+    "jailbreak": "Gefangene und Wärter: Befehle des Wardens, Rebellen, Last Requests",
+    "fun": "Fun-Maps: eigene Knöpfe, Teleporter, Arenen und Waffen der Map",
+    "basebuilder": "Bau eine Basis, überlebe die Zombies",
+    "soccerjam": "Messerfußball: Schieß den Ball ins gegnerische Tor",
+    "zp5": "Sniper, Assassin, Nemesis, Survivor & mehr",
+    "ze": "Menschen flüchten, Zombies jagen sie",
+    "race": "Kart- und Rennmaps: ins Ziel oder Runden, Platzierung im HUD",
+    "shero": "Leveln und Superhelden wählen; XP bleibt gespeichert",
+    "laststand": "Halte die Basis gegen Wellen von Kreaturen",
+    "br": "Looten, die Zone überstehen, als Letzter übrig sein",
+    "br_duo": "Battle Royale zu zweit: am Boden hilft dir dein Partner hoch",
+    "br_squads": "Battle Royale in 4er-Squads: Teams in der Lobby bilden"
+  },
+  "addons": {
+    "hook": {
+      "name": "Enterhaken",
+      "desc": "Eine Taste auf +hook binden"
+    },
+    "quakesounds": {
+      "name": "Quake-Sounds",
+      "desc": "Ansagen für Killing Spree und Headshot"
+    },
+    "gore": {
+      "name": "Ultimate Gore",
+      "desc": "Blut, Gibs und Spritzer"
+    },
+    "dice": {
+      "name": "Roll the Dice",
+      "desc": "Schreib /rtd für einen zufälligen Buff oder Fluch"
+    },
+    "parachute": {
+      "name": "Fallschirm",
+      "desc": "Im Fall Sprung gedrückt halten"
+    },
+    "roundmusic": {
+      "name": "Rundenend-Musik",
+      "desc": "Siegermusik, MP3s in sound/roundsound legen"
+    }
+  }
+}

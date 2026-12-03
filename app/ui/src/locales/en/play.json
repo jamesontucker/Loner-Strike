@@ -65,6 +65,7 @@
     "timeLimitInfo": "How long a map lasts before the next one. None plays until you change it.",
     "asMode": "As the mode has it",
     "none": "None",
+    "noBots": "None",
     "minutes": "{{n}} min",
     "friendlyFire": "Friendly fire",
     "friendlyFireInfo": "On: bullets and grenades hurt your own team.",

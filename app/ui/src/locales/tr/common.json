@@ -127,17 +127,17 @@
   "working": "İşleniyor…",
   "yours": "Seninkiler",
   "units": {
-    "kb": "{{n}} KB",
-    "mb": "{{n}} MB",
-    "gb": "{{n}} GB",
-    "ms": "{{n}} ms",
-    "sec": "{{n}} sn",
-    "min": "{{n}} dk",
+    "kb": "{{n}} KB",
+    "mb": "{{n}} MB",
+    "gb": "{{n}} GB",
+    "ms": "{{n}} ms",
+    "sec": "{{n}} sn",
+    "min": "{{n}} dk",
     "minSec": "{{min}} dk {{sec}} sn",
     "hMin": "{{h}} sa {{min}} dk",
     "hAgo": "{{n}} sa önce",
     "dAgo": "{{n}} g önce",
-    "h": "{{n}} sa"
+    "h": "{{n}} sa"
   },
   "keyNames": {
     "ctrl": "Ctrl",

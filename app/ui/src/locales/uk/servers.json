@@ -197,7 +197,7 @@
   },
   "addLoner": {
     "addingLonerStrikeTo": "Додавання Loner-Strike на {{name}}…",
-    "addLonerStrikeToThis": "Додати Loner-Strike на цей сервер? Буде встановлено Metamod-P, AMX Mod X, ReGameDLL і Game Mode Menu. Кожен замінений файл зберігається в резервній копії, а вилучення в «Модах» повертає їх на місце.",
+    "addLonerStrikeToThis": "Додати Loner-Strike на цей сервер? Буде встановлено Metamod-P, AMX Mod X, ReGameDLL і меню режимів. Кожен замінений файл зберігається в резервній копії, а вилучення в «Модах» повертає їх на місце.",
     "addLonerStrike": "Додати Loner-Strike",
     "addingLonerStrike": "Додавання Loner-Strike…",
     "lonerStrikeIsOnThe": "Loner-Strike встановлено на сервері",

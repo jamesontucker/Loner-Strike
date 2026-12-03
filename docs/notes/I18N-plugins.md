@@ -29,7 +29,10 @@ Working notes for the in-game side of translation (the app side is docs/TRANSLAT
 - Keys are prefixed per plugin: `GM_` gamemodes, `GMS_<CVAR>` / `GMS_<CVAR>_V` the Game Mode
   Menu's settings (name; value labels with `|` between, one per value or the English ones stay).
   Keep `%s`/`%d` in order, `\y \r \d \w` menu colors and `^n` new lines.
-- Play passes `+setinfo lang <amxx code>` when a language was picked in the app (not Automatic).
+- Play passes `+setinfo lang <amxx code>` on every start: the app's language (Automatic: the
+  system's, or `en`). The engine writes the setinfo into config.cfg when the game quits, so
+  passing it only for a picked language kept the game in that language for good (PC check,
+  2026-12-02).
 - Color codes: `^1` `^3` `^4` (chat colors), `^n` and `^t` in a dictionary become the control
   characters, so colors can sit in the translated text (`GC_REPORT_SENT`). Menus' `\y \r \d \w`
   stay as typed and work as in code.
@@ -52,8 +55,9 @@ AMX Mod X builds, not on the wire).
   Chinese ones with the [tag]. `ls_chat_split()` (used by gamemodes' notices and `ls_tell()`) splits a
   long line at a space into two or three chat lines (checked: every piece valid UTF-8, <= 180 bytes).
 - Menus: the client keeps 512 bytes of a menu. A Cyrillic menu page takes about twice the
-  bytes of the English one, so long titles plus 7 items can get cut at the bottom: keep menu
-  items short in translations, and check full menus once a language is in.
+  bytes of the English one, so long titles plus 7 items can get cut at the bottom. Since
+  2026-12-02 (PC check: ru/uk mode list cut, and English pages 3-5 too) menus fit themselves:
+  see "Menus that fit" below.
 
 Needs a real client (the user): join a server with `setinfo lang ua` (and lv, cn), then check
 1. chat: `/menu` as a non-admin (GM_MENU_ADMINS_ONLY), a long notice split over two lines,
@@ -237,3 +241,33 @@ Plan:
 - Slang: each language needs its own (Russian "изи", Polish "ez"...); the `x` (not their first
   language) personality should write English with the bot's language's habits.
 - The chatty model (gm_ai_model) already has a `lang` field in its generator: pass the bot's.
+
+## Menus that fit, config text (2026-12-02, after the PC check)
+
+- `ls_menu_fit(menu, title, back, next, exit, maxper, extra)` (ls_lang.inc) counts every page the
+  way AMX Mod X's newmenus draw it (checked against the PC's cut ru/uk pages: same byte where it
+  stops) and shows fewer items a page until each page is at most 500 bytes. Fewer than 7: the menu
+  is made again (`ls_menu_repack`) with blank lines after each page's items, so back/next/exit
+  stay on 8/9/0 (PC recheck: players pressed 9 on a 5-a-page menu); the handle changes, so the
+  helpers take the menu by reference and need the handler's name, and a handler must read an
+  item's info, not count on its number (blank lines are items). It also wraps any run of text
+  past 76 bytes at a word (the HL client draws each run between color codes or line breaks
+  through an 80-byte buffer: JB_WM_REDLIGHT and GM_ADDONS_TITLE's second line were cut in ru/uk).
+  `ls_menu_ready(menu, id, title, handler, maxper, exitkey, exitmode)` sets back/next/exit from
+  GM_MENU_* and fits. gamemodes: every menu goes through `gm_menu()` (remembers title and
+  handler) and `menu_nav()`; handlers reopen at `item / 7`. A menu with menu_addtext lines
+  (presets) isn't made again. Not run on a server from the bench (compile only): check on the PC. Also fitted: gm_jail's warden, games,
+  special-day and last-request menus, gm_components' shop, crate and NPC reply menus.
+- The mode list shortens a description to what a line may take at 4 modes a page
+  (`ls_utf8_shorten`, at a word, with "…"); still under 4 a page: names only.
+- Mode descriptions and add-on names/descriptions: `GM_MODE_DESC_<ID>`, `GM_ADDON_NAME_<ID>`,
+  `GM_ADDON_DESC_<ID>` (ls_cfg_text / ls_mode_desc: the config's own text for ids the dictionary
+  doesn't know, nothing when the config has none). Used in the mode list, the add-ons menu and
+  the /welcome page. The app shows the same words from `locales/<lang>/gameText.json`, written by
+  scripts/i18n-game-to-app.py, which also checks that loner_en.txt matches modes.ini/addons.ini.
+- gm_jail's top-left HUD steps aside (cleared) while the player has any menu open. The warden,
+  games and special-day menus, and the Game Mode Menu's main page, close with 0: menus without
+  pages get blank lines up to 9 and MEXIT_FORCE (ls_menu_fit).
+- ru GM_MENU_PREV/NEXT are Предыдущая/Следующая (Back stays Назад); uk Попередня/Наступна;
+  uk and tr now translate the Game Mode Menu (Меню режимів, Mod Menüsü), in the app too.
+- Not done: adverts.ini (host text), mode names (modes.ini names stay as written).

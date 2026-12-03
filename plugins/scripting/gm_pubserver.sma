@@ -2363,7 +2363,8 @@ html_escape(const src[], dst[], len)
 }
 
 // The mode's name and description from modes.ini, for the current mode in current.txt
-current_mode(name[], nlen, desc[], dlen, opts[] = "", olen = 0)
+// (the description in the player's language: ls_mode_desc)
+current_mode(who, name[], nlen, desc[], dlen, opts[] = "", olen = 0)
 {
 	new id[32], line[256], f = fopen(fmt("%s/current.txt", g_DataDir), "rt")
 	if (f)
@@ -2386,7 +2387,7 @@ current_mode(name[], nlen, desc[], dlen, opts[] = "", olen = 0)
 		if (parse(line, key, charsmax(key), q1, charsmax(q1), q2, charsmax(q2), q3, charsmax(q3)) >= 2 && equali(key, id))
 		{
 			copy(name, nlen, q1)
-			copy(desc, dlen, q2)
+			ls_mode_desc(who, key, q2, desc, dlen)
 			if (olen)
 				copy(opts, olen, q3)
 			break
@@ -2494,12 +2495,12 @@ welcome_note(out[], len)
 
 show_welcome(id)
 {
-	static html[1536], host[64], hostesc[384], pname[32], pesc[64], mode[48], desc[96], map[32], opts[48], note[400]
+	static html[1536], host[64], hostesc[384], pname[32], pesc[64], mode[48], desc[192], map[32], opts[48], note[400]
 	get_cvar_string("hostname", host, charsmax(host))
 	html_escape(host, hostesc, charsmax(hostesc))
 	get_user_name(id, pname, charsmax(pname))
 	html_escape(pname, pesc, charsmax(pesc))
-	current_mode(mode, charsmax(mode), desc, charsmax(desc), opts, charsmax(opts))
+	current_mode(id, mode, charsmax(mode), desc, charsmax(desc), opts, charsmax(opts))
 	get_mapname(map, charsmax(map))
 	new players
 	for (new i = 1; i <= MaxClients; i++)

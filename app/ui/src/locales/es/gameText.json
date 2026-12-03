@@ -1,0 +1,62 @@
+{
+  "modes": {
+    "classic": "Desactivar la bomba y rescatar rehenes",
+    "csdm": "Por equipos, respawn instantáneo, elige armas",
+    "csdm_ffa": "Todos contra todos, respawn instantáneo",
+    "gungame": "Mata para subir de arma",
+    "gungame_team": "El equipo comparte nivel",
+    "gungame_solo": "Dos equipos, cada uno sube solo",
+    "zombie": "Sobrevive a la infección",
+    "match": "Scrims: /ready, ronda de cuchillos, MR15, cambio de lado",
+    "knife": "Solo cuchillos",
+    "pistols": "Sin armas primarias",
+    "deagle": "Deagle gratis en cada spawn",
+    "awp": "AWP gratis en cada spawn",
+    "scoutz": "Scouts, gravedad baja, control en el aire",
+    "grenadewar": "Solo granadas HE: una nueva tras cada tiro",
+    "surf": "Control en el aire, armas gratis, rondas largas",
+    "war3": "Razas, habilidades, ítems y ultimates; la XP se guarda",
+    "hns": "Los T se esconden, los CT buscan a cuchillo",
+    "paintball": "Un impacto y fuera; vuelves cuando cae tu asesino",
+    "kreedz": "Escalada en solitario: cronómetro, checkpoints, Top 15",
+    "deathrun": "Uno activa las trampas, el resto corre el recorrido",
+    "jailbreak": "Presos y guardias: órdenes del Simon, rebeldes, últimos deseos",
+    "fun": "Mapas fun: botones, teletransportes, arenas y armas del mapa",
+    "basebuilder": "Construye una base, sobrevive a los zombies",
+    "soccerjam": "Fútbol a cuchillo: métele gol al equipo rival",
+    "zp5": "Sniper, Assassin, Nemesis, Survivor y más",
+    "ze": "Los humanos huyen hacia la salida, los zombies los cazan",
+    "race": "Karts y carreras: a la meta o por vueltas, orden de llegada en el HUD",
+    "shero": "Sube de nivel y elige superhéroes; la XP se guarda",
+    "laststand": "Defiende la base contra oleadas de criaturas",
+    "br": "Lootea, aguanta la zona que se cierra, sé el último en pie",
+    "br_duo": "Battle Royale en parejas: si te derriban, tu compañero te levanta",
+    "br_squads": "Battle Royale en escuadrones de cuatro, armados en el lobby"
+  },
+  "addons": {
+    "hook": {
+      "name": "Gancho",
+      "desc": "Asigna una tecla a +hook"
+    },
+    "quakesounds": {
+      "name": "Sonidos de Quake",
+      "desc": "Locutor de rachas de kills y headshots"
+    },
+    "gore": {
+      "name": "Ultimate Gore",
+      "desc": "Sangre, vísceras y salpicaduras"
+    },
+    "dice": {
+      "name": "Roll the Dice",
+      "desc": "Escribe /rtd para un buff o una maldición al azar"
+    },
+    "parachute": {
+      "name": "Paracaídas",
+      "desc": "Mantén saltar mientras caes"
+    },
+    "roundmusic": {
+      "name": "Música de fin de ronda",
+      "desc": "Música de victoria; pon tus mp3 en sound/roundsound"
+    }
+  }
+}

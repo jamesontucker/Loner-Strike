@@ -1,4 +1,4 @@
-import { tr } from "../i18n";
+import { tr, fmtFixed } from "../i18n";
 import { useEffect, useRef, useState } from "react";
 import { clock, usePoll, useStable } from "../api";
 import { reloadServers, useSetupJob } from "../queries";
@@ -7,9 +7,9 @@ import type { Step, Transfer } from "./Setup";
 
 /** "184 MB", "1.2 GB", "640 KB" */
 function bytes(n: number) {
-  if (n >= 1e9) return tr("common:units.gb", { n: (n / 1e9).toFixed(1) });
+  if (n >= 1e9) return tr("common:units.gb", { n: fmtFixed(n / 1e9, 1) });
   if (n >= 1e7) return tr("common:units.mb", { n: Math.round(n / 1e6) });
-  if (n >= 1e6) return tr("common:units.mb", { n: (n / 1e6).toFixed(1) });
+  if (n >= 1e6) return tr("common:units.mb", { n: fmtFixed(n / 1e6, 1) });
   return tr("common:units.kb", { n: Math.max(1, Math.round(n / 1e3)) });
 }
 /** The bytes a step reports moving, if any (and sensible). */

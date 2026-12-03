@@ -6,7 +6,7 @@ import { BusyButton, Info, Sheet, useConfirm, useToast } from "../ui";
 import { JobProgress } from "./JobProgress";
 import type { Job } from "./Setup";
 import { capName, NameLeft } from "../serverName";
-import { serverText, tr, Trans, fmtDate } from "../i18n";
+import { serverText, tr, Trans, fmtDate, fmtFixed } from "../i18n";
 
 /** Backing up servers and this computer's own game to a .lsbackup file, and restoring
  *  one: onto a new server here or on a Linux machine, over a server, or onto the game. */
@@ -29,9 +29,9 @@ const chars = (s: string) => [...s].length;
 
 /** "184 MB", "1.2 GB", "640 KB" */
 export function bytes(n: number) {
-  if (n >= 1e9) return tr("common:units.gb", { n: (n / 1e9).toFixed(1) });
+  if (n >= 1e9) return tr("common:units.gb", { n: fmtFixed(n / 1e9, 1) });
   if (n >= 1e7) return tr("common:units.mb", { n: Math.round(n / 1e6) });
-  if (n >= 1e6) return tr("common:units.mb", { n: (n / 1e6).toFixed(1) });
+  if (n >= 1e6) return tr("common:units.mb", { n: fmtFixed(n / 1e6, 1) });
   return tr("common:units.kb", { n: Math.max(1, Math.round(n / 1e3)) });
 }
 
