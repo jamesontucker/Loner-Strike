@@ -538,3 +538,22 @@ Brain ls-ze2 `3ef7479`, `1ceb098`:
     over a lower level at z -226. To work out next.
 - Not yet done: HTC_level1, the stock-map check, regression set. The pass is for ZE maps only for now: on other
   modes no code jumps the step links it adds (ZeClimbJump is ZE-only).
+
+## Round 19: jurassic's pit, safe's deaths, nuke's way down
+
+- jurassicpark4: the "pit" is the floor of a pool, only 8 deep (func_water `*28`, z -1024..-1016), under the
+  bridges at -740. The nav's pool-floor areas link up 280-445 units to the bridges. My round 13 rule kept those
+  climbs as "out of water a player swims up", so they weren't cut, and the planner took the pool as a way through.
+  The rule now keeps a climb out of water only when the water comes up near the top (ls-ze2 commit after
+  `7bf9b7f`). That cuts 84 such links on jurassic, leaving the pool a dead end. No drop-cost change needed. v86
+  sim: humans now spend their time north at (1200 1600..2000 -600) instead of in the pool; some still fall in.
+  Nobody reaches the heli's button (-3176 -2976) yet. 0/4.
+- safe_base4: the deaths at (-800 -1200) and (1200 -400) are humans standing still, not running and caught. In the
+  last 30 s before infection most moved under 150 units at 0-40 u/s, on "dry with one close: the pistol" (clip
+  empty), "climbing off a boost", "someone running at it". These are the two boost spots. Even with the flood links
+  giving the crate way up at (1000 -250), the humans still queue at the boosts.
+- nuke_v1: the lower level isn't the problem; it is reached (a ramp down from z 0 at (-550 -1325)). What isn't
+  reached is a 125-area component round the train tunnel (2736 3300 -384), with no walked area within 80 units of
+  it. The body flood stops at y 1600. A thin vertical blocker near (645 945) shows in the hull traces (start-solid)
+  on a line where the floor is otherwise flat. The vents into the train tunnel are breakables (`*49`..`*57`,
+  200 health, 64 tall, a crouch). Still to find: how a player gets past y 1600 at all.
