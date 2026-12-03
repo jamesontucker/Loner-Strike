@@ -513,3 +513,28 @@ Brain ls-ze2 `3ef7479`, `1ceb098`:
   at every map start. To decide with the coordinator.
 - atix: not looked at yet.
 - Web search for a ze_safe_base4 walkthrough found nothing useful.
+
+## Round 18: flood links (nuke, jurassic, safe)
+
+- New offline step for the nav pack build, `ls_mode ze floodlink` (ls-ze2 `7bf9b7f`). It reads the nav afresh from
+  its file (bots kicked first), floods a player's body out from the spawns (steps, crouch-jumps, drops, doors
+  counted open), and adds a plain nav link wherever the body steps from one area to another the nav doesn't link.
+  - It also links across spots the nav has no area at (a crate a crouch-jump up), from the last on-nav spot a few
+    steps back.
+  - Left out: moves longer than 64 (160 across off-nav spots), climbs over 58 (132 across off-nav), and anything
+    through a wall only the map opens.
+  - Then it saves the nav. Bench script `~/sim/ze2/zflood.sh`; navs in `~/sim/ze2/navfl2/` (before/after).
+  - ZE zombies now also jump the steps on their paths.
+  - Nothing copied into raw/ yet.
+- Results:
+  - safe_base4: 90 links, including the intended way up to the wall trigger (0 -> 69 over the crate -> 98 -> 151 ->
+    208). Sim 0/7: humans still caught at (-800 -1200) and (1200 -400).
+  - jurassicpark4: 214 links. Sim 0/12: humans fall into a pit at (2800..3000 -600..0, z -1000) on the way to the
+    heli's stop and can't get out ("bad-area"). Next: why the path goes into the pit, and the pit's way out.
+  - nuke_v1: 27 links; walked to unchanged (673/1273). The body flood itself never gets below z 36 (box
+    -1225..3900, -1400..1600, z 36..412). So it isn't missing links: the way down to the train level isn't something
+    a body walks. Candidates from the BSP: the touch-break floor plates `*83`/`*84` at z 332 by the ladder `*58`,
+    the trigger-only `door_nuke` (button at (-192 -480 44)), and the `doormedio` door (button at (-1036 -106 -212))
+    over a lower level at z -226. To work out next.
+- Not yet done: HTC_level1, the stock-map check, regression set. The pass is for ZE maps only for now: on other
+  modes no code jumps the step links it adds (ZeClimbJump is ZE-only).
