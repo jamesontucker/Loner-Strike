@@ -10,7 +10,7 @@ const GROUPS: [string, string[]][] = [
   ["grenades", ["flash for me", "flash long", "smoke mid", "nade them"]],
   ["callouts", ["two long", "awp mid", "they're all b", "bomb b", "one short he's low"]],
   ["bomb", ["plant b", "plant here", "go defuse", "where's the bomb"]],
-  ["questions", ["money?", "what gun?", "hp?", "how many left?", "where are they?", "where are you?", "who has awp?", "are they eco?"]],
+  ["questions", ["money?", "what gun?", "hp?", "how many kills?", "got armor?", "how many left?", "where are they?", "where are you?", "who has awp?", "are they eco?"]],
   ["fun", ["jump", "crouch spam", "spray that wall"]],
 ];
 
