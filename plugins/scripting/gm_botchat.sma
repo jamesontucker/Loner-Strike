@@ -11122,11 +11122,33 @@ Float:model_order_p(const body[])
 		i += k + (post ? 7 : 10)
 		while (body[i] == ' ')
 			i++
-		lp[n++] = str_to_float(body[i])
+		lp[n++] = json_float(body[i])
 	}
 	if (n < 7)
 		return 0.0
 	return post ? lp[0] * lp[6] : floatpower(2.718281828, lp[0] + lp[6])
+}
+
+// A JSON number, exponent included: llama-server writes a near-certain token's logprob as
+// "-3.1e-06", and str_to_float alone stops at the "e" (-3.1: the surest orders came out ~0.0)
+Float:json_float(const s[])
+{
+	new num[32], k
+	while (k < charsmax(num) && s[k] && (isdigit(s[k]) || s[k] == '-' || s[k] == '+' || s[k] == '.' || s[k] == 'e' || s[k] == 'E'))
+	{
+		num[k] = s[k]
+		k++
+	}
+	num[k] = 0
+	new e = -1
+	for (new j = 0; j < k; j++)
+		if (num[j] == 'e' || num[j] == 'E')
+			e = j
+	if (e < 0)
+		return str_to_float(num)
+	new x = str_to_num(num[num[e + 1] == '+' ? e + 2 : e + 1])
+	num[e] = 0
+	return str_to_float(num) * floatpower(10.0, float(x))
 }
 
 // An order tag the model wrote: one of the fixed names, and on the [can] list it was given
