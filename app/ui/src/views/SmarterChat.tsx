@@ -153,8 +153,12 @@ export function SmarterChat() {
                   />
                   <span>
                     <b>{m.name}</b> <span className="muted">{size(m.size)} · {m.speed}</span>
-                    {m.mode === "trained" && <span className="tag sc-using">{tr("bots:smartChat.recommended")}</span>}
-                    {chosen && <span className="tag sc-using">{tr("bots:smartChat.inUse")}</span>}
+                    {(m.mode === "trained" || chosen) && (
+                      <span className="sc-tags">
+                        {m.mode === "trained" && <span className="tag">{tr("bots:smartChat.recommended")}</span>}
+                        {chosen && <span className="tag sc-using">{tr("bots:smartChat.inUse")}</span>}
+                      </span>
+                    )}
                     <span className="sc-good">{m.good_at}</span>
                     <small className="sc-credit">
                       {m.credit}{" "}
