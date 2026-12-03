@@ -61,6 +61,13 @@ pub fn map_category(name: &str) -> &'static str {
         "objective"
     } else if n.starts_with("surf") {
         "surf"
+    // the modes their names pick (Play's MODE_PREFIXES): Jailbreak, the zombie modes, Racing
+    } else if n.starts_with("jail") || n.starts_with("jb_") {
+        "jailbreak"
+    } else if ["zm_", "zp_", "ze_"].iter().any(|p| n.starts_with(p)) {
+        "zombie"
+    } else if ["race_", "kart_", "ka_kart", "he_kart"].iter().any(|p| n.starts_with(p)) {
+        "racing"
     } else if FUN_PREFIXES.iter().any(|p| n.starts_with(p)) {
         "arena"
     } else {
@@ -552,6 +559,12 @@ mod tests {
         assert_eq!(map_category("surf_ski"), "surf");
         assert_eq!(map_category("awp_india"), "arena");
         assert_eq!(map_category("random"), "other");
+        assert_eq!(map_category("jb_snow"), "jailbreak");
+        assert_eq!(map_category("jail_xmf"), "jailbreak");
+        assert_eq!(map_category("ze_glacial_facility_dp"), "zombie");
+        assert_eq!(map_category("zm_dust_world"), "zombie");
+        assert_eq!(map_category("ka_kart"), "racing");
+        assert_eq!(map_category("ka_soccer"), "arena");
     }
 
     #[test]
