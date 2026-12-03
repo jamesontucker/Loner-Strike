@@ -202,6 +202,8 @@ pub struct Server {
     child: Child,
     pub port: u16,
     pub model: &'static Model,
+    /// its slots (-np): one per bot for the trained model, so each keeps its bot's cached prompt start
+    pub slots: usize,
     /// its last lines of output, for saying why it stopped
     log: Arc<Mutex<VecDeque<String>>>,
 }
@@ -210,22 +212,53 @@ fn free_port() -> Option<u16> {
     std::net::TcpListener::bind(("127.0.0.1", 0)).ok()?.local_addr().ok().map(|a| a.port())
 }
 
-/// A few threads, leaving the rest for the game.
-fn threads() -> usize {
-    let n = std::thread::available_parallelism().map(|n| n.get()).unwrap_or(4);
-    (n / 2).clamp(2, 6)
+fn cores() -> usize {
+    std::thread::available_parallelism().map(|n| n.get()).unwrap_or(4)
+}
+
+/// Threads for (generating, reading the prompt), leaving the rest for the game. The trained
+/// model generates on 2 and reads its prompt (a short burst per reply) on 4 when the computer
+/// has 8 or more logical cores; the others use half the cores (2-6) for both.
+pub fn threads(mode: catalog::PromptMode, cores: usize) -> (usize, usize) {
+    if mode == catalog::PromptMode::Trained {
+        (2, if cores >= 8 { 4 } else { 2 })
+    } else {
+        let t = (cores / 2).clamp(2, 6);
+        (t, t)
+    }
+}
+
+/// The trained model's slots for a game with this many bots: one each, 4 to 12 (about 60 MB each).
+pub fn trained_slots(bots: usize) -> usize {
+    bots.clamp(4, 12)
+}
+
+/// llama-server's sizing arguments.
+/// - trained model: one slot per bot with 512 tokens each, no RAM prompt cache, and 2 context
+///   checkpoints per slot: the bot's warmed prompt start and the last ask (Qwen3.5 can only resume
+///   from a checkpoint; with 2 shared slots the RAM cache evicted the starts, soak run 8)
+/// - the others: two slots of 1024 tokens each; the shared start of every prompt stays cached
+pub fn server_args(mode: catalog::PromptMode, slots: usize, t: usize, tb: usize) -> Vec<String> {
+    let a: Vec<String> = if mode == catalog::PromptMode::Trained {
+        vec!["-c".into(), (slots * 512).to_string(), "-np".into(), slots.to_string(), "--cache-ram".into(), "0".into(), "-ctxcp".into(), "2".into()]
+    } else {
+        vec!["-c".into(), "2048".into(), "-np".into(), "2".into(), "--cache-ram".into(), "256".into()]
+    };
+    a.into_iter().chain(["-t".into(), t.to_string(), "-tb".into(), tb.to_string()]).collect()
 }
 
 impl Server {
-    pub fn start(exe: &Path, m: &'static Model) -> Result<Server, String> {
+    /// `slots` is used by the trained model only (see trained_slots); the others run two.
+    pub fn start(exe: &Path, m: &'static Model, slots: usize) -> Result<Server, String> {
         let port = free_port().ok_or("Couldn't find a free port on this computer.")?;
+        let (t, tb) = threads(m.mode, cores());
+        let slots = if m.mode == catalog::PromptMode::Trained { slots.clamp(1, 12) } else { 2 };
         let mut cmd = crate::sys::command(exe);
         cmd.args(["-m"])
             .arg(model_path(m))
-            .args(["--host", "127.0.0.1", "--port", &port.to_string()])
-            // two slots of 1024 tokens each; the shared start of every prompt stays cached
-            .args(["-c", "2048", "-np", "2", "--cache-ram", "256", "-t", &threads().to_string()])
-            .args(["--no-webui", "--reasoning", "off", "--offline", "--no-slots"])
+            .args(["--host", "127.0.0.1", "--port", &port.to_string()]);
+        cmd.args(server_args(m.mode, slots, t, tb));
+        cmd.args(["--no-webui", "--reasoning", "off", "--offline", "--no-slots"])
             .current_dir(exe.parent().unwrap_or(Path::new(".")))
             .stdin(Stdio::null())
             .stdout(Stdio::piped())
@@ -249,7 +282,7 @@ impl Server {
                 }
             });
         }
-        Ok(Server { child, port, model: m, log })
+        Ok(Server { child, port, model: m, slots, log })
     }
 
     /// Still running? Err(why) once it has stopped.
@@ -289,5 +322,34 @@ impl Server {
 
     pub fn stop(self) {
         crate::sys::stop_child(self.child, Duration::from_secs(2));
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use catalog::PromptMode;
+
+    #[test]
+    fn trained_model_threads() {
+        // generation stays on 2; the prompt burst gets 4 only with 8 or more logical cores
+        assert_eq!(threads(PromptMode::Trained, 4), (2, 2));
+        assert_eq!(threads(PromptMode::Trained, 6), (2, 2));
+        assert_eq!(threads(PromptMode::Trained, 8), (2, 4));
+        assert_eq!(threads(PromptMode::Trained, 32), (2, 4));
+        // the other models as before: half the cores, 2 to 6, for both
+        assert_eq!(threads(PromptMode::Chat, 4), (2, 2));
+        assert_eq!(threads(PromptMode::Continue, 16), (6, 6));
+    }
+
+    #[test]
+    fn trained_model_slots() {
+        assert_eq!(trained_slots(0), 4);
+        assert_eq!(trained_slots(10), 10);
+        assert_eq!(trained_slots(31), 12);
+        let a = server_args(PromptMode::Trained, 10, 2, 4).join(" ");
+        assert_eq!(a, "-c 5120 -np 10 --cache-ram 0 -ctxcp 2 -t 2 -tb 4");
+        let b = server_args(PromptMode::Chat, 10, 3, 3).join(" ");
+        assert_eq!(b, "-c 2048 -np 2 --cache-ram 256 -t 3 -tb 3");
     }
 }
