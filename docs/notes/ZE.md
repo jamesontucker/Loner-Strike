@@ -567,7 +567,7 @@ Brain ls-ze2 `3ef7479`, `1ceb098`:
   - Together 7/46 (15%) against 13/51 (25%) before. Lower, but inside the spread these maps show between runs.
     Not proven either way; worth a second batch before the flood links ship.
 - safe_base4: a boost not happening within a few seconds is now given up (climber not on the base in 8 s, no
-  base in 6 s, a base with no climber in 10 s), and that ledge leaves that human's paths for 40 s (ls-ze2
+  base in 6 s, a base with no climber in 10 s), and that ledge leaves that human's paths for 40 s 
   `de0d...`, see log). Sim on the flood-linked nav: 560 give-ups, 11 climbs up out of 805 tries. The humans still
   stand at the same two boost spots and die there. The crate way up at (1000 -250) is linked but not taken, so
   giving up has no walk to fall back on. Next: why the path doesn't use the crate links (likely the step onto the
