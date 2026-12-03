@@ -643,3 +643,27 @@ Brain ls-ze2 `3ef7479`, `1ceb098`:
   they're inside the spawn room (floor -880): neighbouring areas at the same height that the flood never gets to.
   The flood covers only 924 spots in 83 areas, and the hull traces show many solid pieces in the spawn room at
   -800. Not found yet what stops the body; the flood itself may be failing where the room's floor is broken up.
+
+## Round 24: the body flood's gaps, safe's climb queue
+
+- The body flood stopped at doorways narrower than its 25-unit grid lines up with. ze_HTC_level1's 48-wide
+  rotating door at (-816 -2568) let no grid spot through: the hull at x -800 or -825 touches a side. Now a step
+  that fails is tried slid sideways 8 or 12 units (ls-ze2 `31a1c56`). HTC1: 924 -> 1588 body spots, 83 -> 154 nav
+  areas; it now gets to (950 -1262), where the walk stops. Off a ladder's top the floor is now looked for 120 down,
+  not 60 (`e101b38`); that didn't add anything on HTC1.
+- New tests: `ls_mode ze floodgaps [x y z]` (nav links the walk takes and the body doesn't, near a point) and
+  `ls_mode ze floodmove` (one step, and what it hits).
+- Body spots with the fixed flood, by map:
+  - nuke 7434
+  - jurassic 29180
+  - mario 77307
+  - HTC_level2 11105
+  - atix 26525
+  - blackmesa 30774
+  - moon 2755
+  Nuke's flood still stops at y 1600: a wall at (-525 1600), solid beyond, so that isn't the way north. Most listed
+  gaps are pairs of areas meeting at the same spot (the cell-to-area lookup at area edges), not real walls.
+- safe_base4: the "queue" cell (800..1200 -400..0) is the crate climb and the platform's foot. Humans waiting at a
+  climb behind another human now turned round and covered for 2.5-4 s. v97 sim: worse - 21 of the infections there
+  (12-16 before), more time stood at it, nobody past the wall. Switched off. Still to try: spreading the humans over
+  other ways up (there are boost ledges by it, but boosts barely work).
