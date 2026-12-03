@@ -40,7 +40,7 @@
     },
     "quakesounds": {
       "name": "Quake 音效",
-      "desc": "First blood、multi kill..."
+      "desc": "连杀和爆头播报"
     },
     "gore": {
       "name": "Ultimate Gore",

@@ -578,6 +578,46 @@ fn with_cfg_values(old: &str, values: &[(String, String)]) -> String {
     lines.join("\n") + "\n"
 }
 
+/// The game saves `setinfo "lang" "xx"` in config.cfg when it quits and runs config.cfg after
+/// the command line's `+setinfo lang`, so the saved language would win on every later start.
+/// Play sets that line to the language it starts with; a config.cfg without one (or none at
+/// all: the game makes it) is left alone, the command line is enough then.
+fn set_saved_lang(path: &std::path::Path, lang: &str) {
+    let Ok(old) = std::fs::read(path) else { return };
+    if let Some(new) = with_saved_lang(&old, lang) {
+        let _ = crate::sys::write_atomic(path, &new);
+    }
+}
+
+/// config.cfg's bytes with every `setinfo lang ...` line set to `lang`, or None when nothing
+/// changes. Works on bytes: the rest of the file (a player name in any encoding, CRLF) stays.
+fn with_saved_lang(old: &[u8], lang: &str) -> Option<Vec<u8>> {
+    let is_lang = |line: &[u8]| {
+        let text = String::from_utf8_lossy(line);
+        let mut w = text.split_whitespace();
+        w.next().is_some_and(|c| c.eq_ignore_ascii_case("setinfo")) && w.next().is_some_and(|k| k.trim_matches('"').eq_ignore_ascii_case("lang"))
+    };
+    let want = format!("setinfo \"lang\" \"{lang}\"");
+    let mut out = Vec::with_capacity(old.len() + 16);
+    let mut changed = false;
+    for (i, part) in old.split(|&b| b == b'\n').enumerate() {
+        if i > 0 {
+            out.push(b'\n');
+        }
+        let (line, cr) = match part.strip_suffix(b"\r") { Some(l) => (l, true), None => (part, false) };
+        if is_lang(line) && line != want.as_bytes() {
+            out.extend_from_slice(want.as_bytes());
+            if cr {
+                out.push(b'\r');
+            }
+            changed = true;
+        } else {
+            out.extend_from_slice(part);
+        }
+    }
+    changed.then_some(out)
+}
+
 /// A server on another machine: its saved settings (global.cfg, mode_<id>.cfg) and the mode
 /// it's in, read there in one go (they're the game's own, written there).
 fn remote_mode_files(g: &crate::game::Game, mode: &str) -> Result<(String, String, String), String> {
@@ -818,6 +858,8 @@ async fn api_launch(State(st): State<Shared>, headers: HeaderMap, on: Option<axu
     let mut game_args: Vec<String> = vec!["-condebug".into()];
     if let Some(l) = req.lang.as_deref().filter(|l| (2..=3).contains(&l.len()) && l.bytes().all(|c| c.is_ascii_lowercase())) {
         game_args.extend(["+setinfo".into(), "lang".into(), l.to_string()]);
+        // the engine saved the last one in config.cfg, which runs after the command line
+        set_saved_lang(&g.dir.join("config.cfg"), l);
     }
     // The server starts from a one-shot file the Game Mode Menu empties once it's up, not
     // from +map: changing the resolution reloads the engine in the same process and runs the
@@ -1027,6 +1069,28 @@ mod start_tests {
         let v = cfg_values(&p);
         assert!(v.contains(&("bot_quota".into(), "9".into())));
         assert_eq!(v.iter().filter(|(k, _)| k == "bot_difficulty").collect::<Vec<_>>(), vec![&("bot_difficulty".to_string(), "3".to_string())]);
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn saved_lang_follows_play() {
+        // the engine's own config.cfg: CRLF, a name that isn't UTF-8, the lang setinfo
+        let old = b"unbind \"F3\"\r\nname \"J\xe4ger\"\r\nsetinfo \"lang\" \"de\"\r\nsetinfo \"_vgui_menus\" \"1\"\r\n".to_vec();
+        let new = with_saved_lang(&old, "en").unwrap();
+        assert_eq!(new, b"unbind \"F3\"\r\nname \"J\xe4ger\"\r\nsetinfo \"lang\" \"en\"\r\nsetinfo \"_vgui_menus\" \"1\"\r\n".to_vec());
+        // already right, or no lang line: nothing to write
+        assert_eq!(with_saved_lang(&new, "en"), None);
+        assert_eq!(with_saved_lang(b"name \"x\"\n", "ru"), None);
+        // unquoted and odd case too, every such line
+        assert_eq!(with_saved_lang(b"SetInfo lang ua\nsetinfo \"lang\" \"ru\"\n", "cn").unwrap(), b"setinfo \"lang\" \"cn\"\nsetinfo \"lang\" \"cn\"\n".to_vec());
+        // on disk; a missing config.cfg isn't made
+        let dir = crate::sys::make_temp_dir(&std::env::temp_dir().join("loner-strike-tests"), "lang-").unwrap();
+        let p = dir.join("config.cfg");
+        set_saved_lang(&p, "ru");
+        assert!(!p.exists());
+        std::fs::write(&p, &old).unwrap();
+        set_saved_lang(&p, "ru");
+        assert!(std::fs::read(&p).unwrap().windows(19).any(|w| w == b"setinfo \"lang\" \"ru\""));
         let _ = std::fs::remove_dir_all(&dir);
     }
 

@@ -2941,23 +2941,24 @@ value_label(const values[], const labels[], const cur[], out[], len)
 	}
 }
 
-// The title of the menu made last (gm_menu), for menu_nav's fitting; and how many items a
-// player's last menu shows per page (a handler's item / that = the page to reopen at).
+// The title and handler of the menu made last (gm_menu), for menu_nav's fitting.
 new g_MenuTitle[256]
-new g_MenuPer[33] = { 7, ... }
+new g_MenuHandler[32]
 
-// menu_create that remembers the title, so menu_nav can fit the pages in 512 bytes.
+// menu_create that remembers the title and handler, so menu_nav can fit the menu.
 gm_menu(const title[], const handler[])
 {
 	copy(g_MenuTitle, charsmax(g_MenuTitle), title)
+	copy(g_MenuHandler, charsmax(g_MenuHandler), handler)
 	return menu_create(title, handler)
 }
 
-// Submenus: 8/9 page through the list, 0 goes back to the parent menu. The items per page
-// drop below 7 when a page would pass the client's 512 bytes (long translations), so the
-// back/next/0 lines always show. extra: bytes of menu_addtext lines. maxper 0: a menu
-// without pages (it gets pages only if it doesn't fit).
-menu_nav(menu, id, const nextkey[] = "GM_MENU_NEXT", const exitkey[] = "GM_MENU_BACK", extra = 0, maxper = 7)
+// Submenus: 8/9 page through the list, 0 goes back to the parent menu. Long lines wrap, and a
+// page that would pass the client's 512 bytes (long translations) shows fewer items, padded
+// so back/next/0 stay on 8/9/0 (ls_menu_fit; the menu may be made again: menu is updated, and
+// a handler's item / 7 is still the page). extra: bytes of menu_addtext lines (such a menu
+// isn't made again). maxper 0: a menu without pages (it gets pages only if it doesn't fit).
+menu_nav(&menu, id, const nextkey[] = "GM_MENU_NEXT", const exitkey[] = "GM_MENU_BACK", extra = 0, maxper = 7)
 {
 	new back[64], next[64], ex[64]
 	formatex(back, charsmax(back), "%L", id, "GM_MENU_PREV")
@@ -2966,10 +2967,7 @@ menu_nav(menu, id, const nextkey[] = "GM_MENU_NEXT", const exitkey[] = "GM_MENU_
 	menu_setprop(menu, MPROP_BACKNAME, back)
 	menu_setprop(menu, MPROP_NEXTNAME, next)
 	menu_setprop(menu, MPROP_EXITNAME, ex)
-	new per = ls_menu_fit(menu, g_MenuTitle, back, next, ex, maxper, extra)
-	if (id >= 1 && id <= 32)
-		g_MenuPer[id] = per > 0 ? per : 7
-	return per
+	return ls_menu_fit(menu, g_MenuTitle, extra ? "" : g_MenuHandler, back, next, ex, maxper, extra)
 }
 
 get_info(menu, item, info[], len)
@@ -3117,7 +3115,7 @@ show_modes(id)
 	formatex(back, charsmax(back), "%L", id, "GM_MENU_PREV")
 	formatex(next, charsmax(next), "%L", id, "GM_MENU_NEXT")
 	formatex(ex, charsmax(ex), "%L", id, "GM_MENU_BACK")
-	new room = (LS_MENU_MAX - (strlen(title) + 14) - (strlen(back) + strlen(next) + strlen(ex) + 26)) / 4 - 8
+	new room = (LS_MENU_MAX - (strlen(title) + 21) - (strlen(back) + strlen(next) + strlen(ex) + 26)) / 4 - 8
 	if (g_ModeCmd[g_Cur][0])
 	{
 		menu_additem(menu, fmt("%L", id, "GM_MODES_OPTIONS", g_ModeName[g_Cur]), "opt")
@@ -3130,7 +3128,8 @@ show_modes(id)
 		else if (ls_mode_desc(id, g_ModeId[i], g_ModeDesc[i], desc, charsmax(desc)))
 		{
 			formatex(text, charsmax(text), "%s \d- ", g_ModeName[i])
-			if (ls_utf8_shorten(desc, room - strlen(text)))
+			// (and what the client draws of one run of text: the description runs from the \d)
+			if (ls_utf8_shorten(desc, min(room - strlen(text), LS_MENU_RUN - 2)))
 				add(text, charsmax(text), desc)
 			else
 				copy(text, charsmax(text), g_ModeName[i])
@@ -3141,13 +3140,11 @@ show_modes(id)
 		menu_additem(menu, text, info)
 	}
 	// still fewer than 4 a page (long names, a long title): names only
-	if (menu_nav(menu, id) < 4)
-	{
+	if (ls_menu_per(menu, title, back, next, ex) < 4)
 		for (new i = 0; i < g_ModeCount; i++)
 			if (i != g_Cur)
 				menu_item_setname(menu, first + i, g_ModeName[i])
-		menu_nav(menu, id)
-	}
+	menu_nav(menu, id)
 	menu_display(id, menu)
 }
 
@@ -3754,7 +3751,7 @@ public settings_handler(id, menu, item)
 	get_info(menu, item, info, charsmax(info))
 	menu_destroy(menu)
 
-	new page = item / g_MenuPer[id]
+	new page = item / 7
 
 	if (info[0] == 'a')
 	{
@@ -4279,7 +4276,7 @@ public addons_handler(id, menu, item)
 	}
 	g_AddonOn[i] = !g_AddonOn[i]
 	write_addons()
-	show_addons(id, item / g_MenuPer[id])
+	show_addons(id, item / 7)
 	return PLUGIN_HANDLED
 }
 
@@ -4348,7 +4345,7 @@ public addon_opt_handler(id, menu, item)
 			set_cvar_string(cvar, val)
 			save_addon_settings(a)
 		}
-		show_addon_options(id, a, item / g_MenuPer[id])
+		show_addon_options(id, a, item / 7)
 	}
 	return PLUGIN_HANDLED
 }

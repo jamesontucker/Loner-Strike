@@ -39,8 +39,8 @@
       "desc": "Признач клавішу на +hook"
     },
     "quakesounds": {
-      "name": "Quake sounds",
-      "desc": "First blood, multi kill..."
+      "name": "Звуки Quake",
+      "desc": "Оголошення серій вбивств і хедшотів"
     },
     "gore": {
       "name": "Ultimate Gore",

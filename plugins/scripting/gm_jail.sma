@@ -2106,14 +2106,22 @@ lr_menu(id)
 	new title[128]
 	formatex(title, charsmax(title), "%L", id, "JB_LR_PICK")
 	new m = menu_create(title, "lr_menu_h")
+	// (the info is the duel's number: a fitted menu can have blank lines between the items)
 	for (new k = 0; k < lr_kinds(); k++)
-		menu_additem(m, fmt("%L", id, DUEL_KEY[k]))
-	ls_menu_ready(m, id, title)
+		menu_additem(m, fmt("%L", id, DUEL_KEY[k]), fmt("%d", k))
+	ls_menu_ready(m, id, title, "lr_menu_h")
 	menu_display(id, m)
 }
 
-public lr_menu_h(id, m, item)
+public lr_menu_h(id, m, pick)
 {
+	new item = -1
+	if (pick >= 0)
+	{
+		new info[8], dummy
+		menu_item_getinfo(m, pick, dummy, info, charsmax(info), _, _, dummy)
+		item = info[0] ? str_to_num(info) : -1
+	}
 	menu_destroy(m)
 	if (item < 0 || item >= lr_kinds() || !obeying(id) || g_DuelOn || !g_Live)
 		return PLUGIN_HANDLED
@@ -2135,7 +2143,7 @@ public lr_menu_h(id, m, item)
 		formatex(info, charsmax(info), "%d %d", guards[i], item)
 		menu_additem(g, name, info)
 	}
-	ls_menu_ready(g, id, title)
+	ls_menu_ready(g, id, title, "lr_guard_h")
 	menu_display(id, g)
 	return PLUGIN_HANDLED
 }
@@ -5533,9 +5541,9 @@ warden_menu(id)
 	menu_additem(m, fmt("%L", id, "JB_WM_MARK"), "8")
 	if (get_pcvar_num(g_pSpecial))
 		menu_additem(m, fmt("%L", id, "JB_MENU_SPECIAL"), "s")
+	// (0 closes it: MEXIT_FORCE, as the menu has no pages)
 	menu_setprop(m, MPROP_PERPAGE, 0)
-	menu_setprop(m, MPROP_EXIT, MEXIT_ALL)
-	ls_menu_ready(m, id, title, 0)
+	ls_menu_ready(m, id, title, "warden_menu_h", 0, "GM_MENU_CLOSE", MEXIT_FORCE)
 	menu_display(id, m)
 }
 
@@ -5550,9 +5558,9 @@ games_menu(id)
 	menu_additem(m, fmt("%L", id, "JB_WM_REDLIGHT"), "10")
 	menu_additem(m, fmt("%L", id, ORDER_KEY[O_REACT]), "11")
 	menu_additem(m, fmt("%L", id, ORDER_KEY[O_HIDE]), "12")
+	// (0 closes it: MEXIT_FORCE, as the menu has no pages)
 	menu_setprop(m, MPROP_PERPAGE, 0)
-	menu_setprop(m, MPROP_EXIT, MEXIT_ALL)
-	ls_menu_ready(m, id, title, 0)
+	ls_menu_ready(m, id, title, "warden_menu_h", 0, "GM_MENU_CLOSE", MEXIT_FORCE)
 	menu_display(id, m)
 }
 
@@ -5563,9 +5571,9 @@ special_menu(id)
 	new m = menu_create(title, "warden_menu_h")
 	menu_additem(m, fmt("%L", id, "JB_MENU_WARDAY"), "13")
 	menu_additem(m, fmt("%L", id, "JB_MENU_HNSDAY"), "14")
+	// (0 closes it: MEXIT_FORCE, as the menu has no pages)
 	menu_setprop(m, MPROP_PERPAGE, 0)
-	menu_setprop(m, MPROP_EXIT, MEXIT_ALL)
-	ls_menu_ready(m, id, title, 0)
+	ls_menu_ready(m, id, title, "warden_menu_h", 0, "GM_MENU_CLOSE", MEXIT_FORCE)
 	menu_display(id, m)
 }
 

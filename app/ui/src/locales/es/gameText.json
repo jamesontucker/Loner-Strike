@@ -40,7 +40,7 @@
     },
     "quakesounds": {
       "name": "Sonidos de Quake",
-      "desc": "First blood, multi kill..."
+      "desc": "Locutor de rachas de kills y headshots"
     },
     "gore": {
       "name": "Ultimate Gore",
