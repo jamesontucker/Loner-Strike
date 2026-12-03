@@ -713,3 +713,26 @@ Brain ls-ze2 `3ef7479`, `1ceb098`:
     beside it: the rooftops are about 210 below the roof.
   - Ride floors now count with crouch room (38) instead of standing room (`v101`), for cabins; atix's heli still
     shows only the roof. Not solved.
+
+## Round 27: the brain dip, safe's holds; atix parked
+
+- New test cvar `bot_ls_ze_off` switches the newer moves off by bit:
+  - 1 zombies' step jumps
+  - 2 the tuck on jumps over 40
+  - 4 giving up a boost
+  - 8 the dear boost (2500, else 600)
+  - 16 no crouch before a jump up
+  - 32 the deep-water rule
+  - 64 humans' step jumps
+- Bisect, v102 on the old navs, side by side, ~15-17 rounds a map:
+  - all on: glacial_dp 8/16, glacial_1 5/15, together 13/31 (42%)
+  - all off (127): glacial_dp 5/17, glacial_1 4/15, together 9/32 (28%)
+  The newer moves don't cost wins on the glacial maps; if anything they help. All kept. The earlier dip looks like
+  run-to-run spread (this batch's on-arm is the best glacial result yet).
+- safe_base4: a hold at a shut way is now one spot for all the humans at that gate (the first one's, reused for
+  30 s within 700 units), and while not fighting they watch the way back (ls-ze2 `f8c8259`). Two 40-min batches
+  (v103): 0/10 and 0/12. Infections in the climb cell 2.5 a round (3.2 in the last long batch). Share of human time
+  past the wall 20% and 9% (11% before). A small gain at most.
+- atix_apocalyptic_dp: parked. Its escape needs a special heli boarding rule. The heli (`heli_y`) is a box whose
+  only floor is its roof (+105), about 210 above the rooftops it passes, so the ride system finds nowhere to board.
+  The way out: ride it to the end teleport `*43`, enabled by `*44` 4 s after arrival.
