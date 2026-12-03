@@ -65,6 +65,7 @@
     "timeLimitInfo": "一张地图玩多久后换下一张。选“无”会一直玩到你手动换图。",
     "asMode": "按模式默认",
     "none": "无",
+    "noBots": "无",
     "minutes": "{{n}} 分钟",
     "friendlyFire": "友军伤害",
     "friendlyFireInfo": "开启：子弹和手雷会伤到自己的队友。",

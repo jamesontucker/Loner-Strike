@@ -10,7 +10,7 @@ import { ck, failed, OFFLINE, STEAMID, MuteControl, type Data, type Err, type Fi
 import { ShareList } from "./ShareList";
 import { BanList, PlayerHistory } from "./Admins";
 import { takeSub, TabLink } from "./goto";
-import { tr, Trans, serverText, fmtDate, fmtNumber } from "../i18n";
+import { tr, Trans, serverText, fmtDate, fmtNumber, fmtFixed, fmtPercent } from "../i18n";
 
 type StatRow = {
   pos: number;
@@ -381,9 +381,9 @@ function StatsTab({ d, setD }: { d: Data; setD: SetData }) {
                       <span className="cm-name" title={p.name}>{p.name}</span>
                       <span data-label={tr("moderation:statsTab.kills")}>{p.k}</span>
                       <span data-label={tr("moderation:statsTab.deaths")}>{p.d}</span>
-                      <span data-label={tr("moderation:statsTab.kD")}>{p.kd.toFixed(2)}</span>
-                      <span data-label={tr("moderation:statsTab.hs")}>{p.hs_pct}%</span>
-                      <span data-label={tr("moderation:statsTab.acc")}>{p.shots ? `${p.acc}%` : "-"}</span>
+                      <span data-label={tr("moderation:statsTab.kD")}>{fmtFixed(p.kd, 2)}</span>
+                      <span data-label={tr("moderation:statsTab.hs")}>{fmtPercent(p.hs_pct)}</span>
+                      <span data-label={tr("moderation:statsTab.acc")}>{p.shots ? fmtPercent(p.acc) : "-"}</span>
                       <span data-label={tr("moderation:statsTab.played")}>{played(p.time)}</span>
                     </button>
                     {open === key && <StatDetail p={p} d={d} setD={setD} />}
@@ -443,7 +443,7 @@ function StatDetail({ p, d, setD }: { p: StatRow; d: Data; setD: SetData }) {
             <div key={label} className="cm-bar">
               <span>{label}</span>
               <span className="cm-bar-track"><i style={{ width: `${Math.round((n / hits) * 100)}%` }} /></span>
-              <span className="cm-bar-n">{Math.round((n / hits) * 100)}%</span>
+              <span className="cm-bar-n">{fmtPercent((n / hits) * 100, 0)}</span>
             </div>
           ))}
         </div>

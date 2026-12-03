@@ -145,5 +145,23 @@
   "installedSuffix": " · 已安装",
   "builtInLabel": "内置",
   "removedName": "已移除 {{name}}",
-  "removingName": "正在移除 {{name}}…"
+  "removingName": "正在移除 {{name}}…",
+  "catalog": {
+    "addon-dice": "每回合可输入一次 /rtd，随机获得增益或诅咒；机器人也会掷骰子",
+    "addon-gore": "Ultimate Gore：更多鲜血、碎尸和血溅效果",
+    "addon-hook": "钩锁：给 +hook 绑一个键，在地图里荡来荡去",
+    "addon-parachute": "降落伞：下落时按住跳跃（或绑定 +parachute 的键）缓缓飘落；机器人从高处落下时也会开伞",
+    "addon-roundmusic": "回合结束时为获胜队伍播放经典公共服风格的音乐（自己的 mp3 放进 sound/roundsound）",
+    "mode-basebuilder": "人类用方块建造基地，然后放出僵尸（菜单是波兰语）",
+    "mode-deathrun": "一名玩家开陷阱，其他人跑图（机器人也会开陷阱）",
+    "mode-gungame": "Gun Game：靠击杀把每把枪升一遍，最先升到刀的人获胜（个人混战、全队共享等级，或两队对抗但各自升级）",
+    "mode-hns": "Hide and Seek：恐怖分子带着手雷躲藏，CT 拿刀搜捕；搜捕方获胜后两队互换",
+    "mode-kreedz": "Kreedz：单人攀爬地图，带计时、存点和本地 Top 15 记录（没有机器人）",
+    "mode-paintball": "Paintball Elimination：彩弹枪，中一枪就出局，直到击杀你的人也出局；右键冲刺",
+    "mode-shero": "升级并挑选超级英雄（40 位英雄）；机器人也会选英雄、放技能；XP 会保存",
+    "mode-soccerjam": "刀战足球：把球踢进对方球门（机器人会追球、射门）",
+    "mode-war3": "Warcraft 3: Frozen Throne：种族、技能、物品和终极技能；XP 会保存（SQLite）",
+    "mode-zombie": "Zombie Plague 4.3：人类抵抗感染；有 Nemesis、Survivor 和 Swarm 回合",
+    "mode-zp5": "Zombie Plague 5.0.8，带 Sniper、Assassin、Nemesis、Survivor、Swarm、Plague 和 Armageddon 回合；还有 Zombie Escape（沿 ze_ 地图跑到逃生点）"
+  }
 }

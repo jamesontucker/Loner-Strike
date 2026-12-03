@@ -127,17 +127,17 @@
   "working": "Pracuję…",
   "yours": "Twoje",
   "units": {
-    "kb": "{{n}} KB",
-    "mb": "{{n}} MB",
-    "gb": "{{n}} GB",
-    "ms": "{{n}} ms",
-    "sec": "{{n}} s",
-    "min": "{{n}} min",
+    "kb": "{{n}} KB",
+    "mb": "{{n}} MB",
+    "gb": "{{n}} GB",
+    "ms": "{{n}} ms",
+    "sec": "{{n}} s",
+    "min": "{{n}} min",
     "minSec": "{{min}} min {{sec}} s",
     "hMin": "{{h}} h {{min}} min",
     "hAgo": "{{n}} godz. temu",
     "dAgo": "{{n}} d temu",
-    "h": "{{n}} godz."
+    "h": "{{n}} godz."
   },
   "keyNames": {
     "ctrl": "Ctrl",

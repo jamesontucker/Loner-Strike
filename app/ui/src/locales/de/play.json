@@ -65,6 +65,7 @@
     "timeLimitInfo": "Wie lange eine Map läuft, bevor die nächste kommt. Bei „Keins“ läuft sie, bis du wechselst.",
     "asMode": "Wie im Modus",
     "none": "Keins",
+    "noBots": "Keine",
     "minutes": "{{n}} Min.",
     "friendlyFire": "Friendly Fire",
     "friendlyFireInfo": "An: Kugeln und Granaten verletzen dein eigenes Team.",

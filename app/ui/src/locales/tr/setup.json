@@ -59,7 +59,7 @@
     "mods": "Modlar:",
     "modsText": "Metamod-P, AMX Mod X ve ReGameDLL (modların çalışmasını sağlayan parçalar)",
     "ls": "Loner-Strike:",
-    "lsText": "bot tarzları, müdavim botlar (gerçek bir sunucudaki gibi aynı isimler tekrar tekrar gelir), Game Mode Menu (oyunda F3) ve bu uygulama",
+    "lsText": "bot tarzları, müdavim botlar (gerçek bir sunucudaki gibi aynı isimler tekrar tekrar gelir), Mod Menüsü (oyunda F3) ve bu uygulama",
     "modes": "Modlar ve eklentiler:",
     "modesBasics": "temeller",
     "modesPlus": "temeller ve ek olarak {{list}}",

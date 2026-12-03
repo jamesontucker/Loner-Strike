@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { getJsonAt, ON_THIS_COMPUTER, postJson, useActions } from "../api";
 import { queryClient } from "../queries";
 import { BusyButton, Info, SectionHead, Sheet, Switch, useConfirm, useToast } from "../ui";
-import { serverText, tr } from "../i18n";
+import { serverText, tr, fmtFixed } from "../i18n";
 
 type Model = { id: string; name: string; size: number; speed: string; good_at: string; credit: string; page: string; mode: string; downloaded: boolean };
 type Download = { id: string; percent: number; done: boolean; error: string | null } | null;
@@ -25,7 +25,7 @@ function useSmartChat(fast: boolean) {
   });
 }
 
-const size = (b: number) => (b >= 1e9 ? tr("common:units.gb", { n: (b / 1e9).toFixed(1) }) : tr("common:units.mb", { n: Math.round(b / 1e6) }));
+const size = (b: number) => (b >= 1e9 ? tr("common:units.gb", { n: fmtFixed(b / 1e9, 1) }) : tr("common:units.mb", { n: Math.round(b / 1e6) }));
 
 function statusLine(s: Status, enabled: boolean): { text: string; tone: "" | "ok" | "err" } {
   if (s.state === "failed") return { text: tr("bots:smartChat.notWorking", { reason: s.reason ?? "" }), tone: "err" };
@@ -315,7 +315,7 @@ function TryIt({ info, onClose }: { info: ScInfo; onClose: () => void }) {
                     {r.rejected && <small className="sc-rejected">{tr("bots:smartChat.itWrote", { text: r.rejected })}</small>}
                   </p>
                 )}
-                {r.ms != null && <small className="muted">{(r.ms / 1000).toFixed(1)} s</small>}
+                {r.ms != null && <small className="muted">{tr("common:units.sec", { n: fmtFixed(r.ms / 1000, 1) })}</small>}
               </div>
             ))}
           </div>

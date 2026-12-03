@@ -120,5 +120,14 @@
       "on": "Ieslēdz Quake skaņas…",
       "off": "Izslēdz Quake skaņas…"
     }
+  },
+  "switch": {
+    "on": "Iesl.",
+    "off": "Izsl."
+  },
+  "pool": {
+    "t": "Uzvar teroristi",
+    "ct": "Uzvar pretteroristi",
+    "any": "Jebkura komanda"
   }
 }

@@ -14,6 +14,7 @@ import { DocsLink } from "./DocsLink";
 import { MatchMode } from "./MatchMode";
 import { ModeSettings } from "./ModeSettings";
 import { serverText, gameLanguage, tr, Trans, useT } from "../i18n";
+import { modeDesc } from "../gameText";
 
 /** What starting the game answers; `note` is a quiet line to show (e.g. the fixed Ham Sandwich put back). */
 type LaunchReply = { ok?: boolean; error?: string; note?: string | null };
@@ -49,7 +50,7 @@ function ModeCards({ modes, current, busy, onPick, live }: { modes: { id: string
             </span>
             {live && current === m.id && <span className="tag mode-now">{t("modes.playingNow")}</span>}
             <span className="mode-name">{busy === m.id && <span className="spinner" aria-hidden="true" />}{m.name}</span>
-            {m.desc && <span className="mode-desc">{m.desc}</span>}
+            {m.desc && <span className="mode-desc">{modeDesc(m)}</span>}
             {mixed && <span className="mode-src"><SourceBadge s={src} /></span>}
             <span className={`bots-note ${rating}`} title={BOT_RATING_INFO}>{BOT_NOTE[rating]}</span>
           </button>
@@ -304,7 +305,7 @@ export function PlayIdle({ app, reason, gameOpen, maps, openSetup }: { app: AppI
           <div className="field">
             <span>{t("field.bots")}<Info text={t("field.botsInfo")} /></span>
             <div className="seg" role="group" aria-label={t("field.bots")}>
-              {[...new Set([0, 5, 9, 15, botCount])].sort((a, b) => a - b).map((n) => <button key={n} aria-pressed={botCount === n} onClick={() => setBots(n)}>{n === 0 ? t("field.none") : n}</button>)}
+              {[...new Set([0, 5, 9, 15, botCount])].sort((a, b) => a - b).map((n) => <button key={n} aria-pressed={botCount === n} onClick={() => setBots(n)}>{n === 0 ? t("field.noBots") : n}</button>)}
             </div>
           </div>
           {mode && botCount > 0 && (
@@ -597,7 +598,7 @@ function SwitchMode({ mode, current, map, maps, onClose, onGo }: { mode: Mode; c
         <div className="sheet-body">
           <div className="row between">
             <h2>{mode.name}</h2>
-            <span className="muted">{mode.desc}</span>
+            <span className="muted">{modeDesc(mode)}</span>
           </div>
           <p className="muted">{same ? t("switch.same") : t("switch.pick")}</p>
           <div className="toolbar">

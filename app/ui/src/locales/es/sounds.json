@@ -120,5 +120,14 @@
       "on": "Activando los sonidos de Quake…",
       "off": "Desactivando los sonidos de Quake…"
     }
+  },
+  "switch": {
+    "on": "Activado",
+    "off": "Desactivado"
+  },
+  "pool": {
+    "t": "Ganan los Terroristas",
+    "ct": "Ganan los Antiterroristas",
+    "any": "Cualquier equipo"
   }
 }

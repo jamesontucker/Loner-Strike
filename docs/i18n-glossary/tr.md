@@ -137,7 +137,7 @@ takım, kampçı, tarama). Write what they type in chat and on forums, not a dic
 | bot −/+ buttons | Bir bot çıkar / Bir bot ekle | |
 | star it out / don't send (swear filter) | Yıldızla / Gönderme | "Gönderme" blocks the message ("mesajın tamamını engeller"), never "mesajı atar" |
 | revoke (access) | yetkiyi al | "Geri al" is Undo only |
-| Game Mode Menu | Game Mode Menu | name of in-game menu, keep; F3 |
+| Game Mode Menu | Mod Menüsü (F3) | translated since 2026-12-02 (PC check), in game and app; suffixes after an apostrophe: Mod Menüsü'nü / 'ne / 'nün |
 | nav / nav file | nav / .nav dosyası | |
 | learn (a map) | öğrenmek | Re-learn = Yeniden öğren |
 | waypoint | waypoint | |

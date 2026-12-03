@@ -185,7 +185,7 @@
   },
   "addLoner": {
     "addingLonerStrikeTo": "Loner-Strike ekleniyor: {{name}}…",
-    "addLonerStrikeToThis": "Bu sunucuya Loner-Strike eklensin mi? Metamod-P, AMX Mod X, ReGameDLL ve Game Mode Menu kurulur. Değiştirdiği her dosya yedeklenir; \"Modlar\"dan kaldırınca hepsi geri gelir.",
+    "addLonerStrikeToThis": "Bu sunucuya Loner-Strike eklensin mi? Metamod-P, AMX Mod X, ReGameDLL ve Mod Menüsü kurulur. Değiştirdiği her dosya yedeklenir; \"Modlar\"dan kaldırınca hepsi geri gelir.",
     "addLonerStrike": "Loner-Strike ekle",
     "addingLonerStrike": "Loner-Strike ekleniyor…",
     "lonerStrikeIsOnThe": "Loner-Strike sunucuda",

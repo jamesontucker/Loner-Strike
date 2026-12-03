@@ -112,5 +112,14 @@
       "on": "Quake sesleri açılıyor…",
       "off": "Quake sesleri kapatılıyor…"
     }
+  },
+  "switch": {
+    "on": "Açık",
+    "off": "Kapalı"
+  },
+  "pool": {
+    "t": "Teröristler kazanır",
+    "ct": "Anti-Teröristler kazanır",
+    "any": "Herhangi bir takım"
   }
 }

@@ -10,7 +10,7 @@ import { useNav, type Section } from "../store";
 import { applyScale, savedScale, BusyButton, Info, LoadError, SCALES, SectionHead, Sheet, Switch, useConfirm, useToast } from "../ui";
 import type { Scan } from "./Setup";
 import { BackupSheet, RestoreSheet } from "./Backup";
-import { serverText, tr, Trans, useT } from "../i18n";
+import { serverText, tr, Trans, useT, fmtFixed } from "../i18n";
 import { LanguagePicker } from "../i18n/LanguagePicker";
 // AI agents (MCP): its own chunk, loaded when Settings opens
 const AgentSettings = lazy(() => import("./AgentSettings"));
@@ -18,7 +18,7 @@ const BackupsDefaults = lazy(() => import("./BackupsDefaults"));
 
 type Prefs = { auto_update: boolean; keep_servers: boolean; game_folders: string[]; notify_joins: boolean; notify_helpers: boolean; auto_backups?: boolean };
 type Storage = { downloads: number; pictures: number; folder: string };
-const mb = (n: number) => (n < 1048576 ? tr("common:units.kb", { n: Math.max(0, Math.round(n / 1024)) }) : tr("common:units.mb", { n: (n / 1048576).toFixed(n < 104857600 ? 1 : 0) }));
+const mb = (n: number) => (n < 1048576 ? tr("common:units.kb", { n: Math.max(0, Math.round(n / 1024)) }) : tr("common:units.mb", { n: fmtFixed(n / 1048576, n < 104857600 ? 1 : 0) }));
 
 // The app's own settings (always this computer's, whichever server is open), cached so
 // Settings opens with the last values instead of loading them again each time.

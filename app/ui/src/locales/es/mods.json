@@ -145,5 +145,23 @@
   "installedSuffix": " · instalado",
   "builtInLabel": "Incluido",
   "removedName": "{{name}} quitado",
-  "removingName": "Quitando {{name}}…"
+  "removingName": "Quitando {{name}}…",
+  "catalog": {
+    "addon-dice": "Escribe /rtd una vez por ronda para un buff o una maldición al azar; los bots también tiran",
+    "addon-gore": "Ultimate Gore: más sangre, vísceras y salpicaduras",
+    "addon-hook": "Gancho: asigna una tecla a +hook y balancéate por el mapa",
+    "addon-parachute": "Paracaídas: mantén saltar mientras caes (o una tecla asignada a +parachute) para bajar flotando; los bots abren el suyo en caídas largas",
+    "addon-roundmusic": "Música clásica de servidor público para el equipo ganador al final de la ronda (pon tus propios mp3 en sound/roundsound)",
+    "mode-basebuilder": "Los humanos construyen una base con bloques y luego se liberan los zombies (los menús están en polaco)",
+    "mode-deathrun": "Un jugador activa las trampas y el resto corre el recorrido (los bots también activan trampas)",
+    "mode-gungame": "Gun Game: sube por todas las armas consiguiendo kills; gana el primero que llega al nivel del cuchillo (todos contra todos, equipos que comparten nivel o dos equipos donde cada uno sube solo)",
+    "mode-hns": "Hide and Seek: los terroristas se esconden con granadas y los CT los cazan a cuchillo; los equipos cambian cuando ganan los buscadores",
+    "mode-kreedz": "Kreedz: mapas de escalada en solitario con cronómetro, checkpoints y récords Top 15 locales (sin bots)",
+    "mode-paintball": "Paintball Elimination: armas de paintball; un impacto y quedas fuera hasta que caiga tu asesino; corre con clic derecho",
+    "mode-shero": "Sube de nivel y elige superhéroes (40 héroes); los bots eligen héroes y usan poderes; la XP se guarda",
+    "mode-soccerjam": "Fútbol a cuchillo: métele gol al equipo rival (los bots persiguen y patean la pelota)",
+    "mode-war3": "Warcraft 3: Frozen Throne – razas, habilidades, ítems y ultimates; la XP se guarda (SQLite)",
+    "mode-zombie": "Zombie Plague 4.3: los humanos resisten una infección; rondas de Nemesis, Survivor y Swarm",
+    "mode-zp5": "Zombie Plague 5.0.8 con rondas de Sniper, Assassin, Nemesis, Survivor, Swarm, Plague y Armageddon; también Zombie Escape (corre el mapa ze_ hasta la salida)"
+  }
 }

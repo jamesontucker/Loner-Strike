@@ -145,5 +145,23 @@
   "installedSuffix": " · installiert",
   "builtInLabel": "Eingebaut",
   "removedName": "{{name}} entfernt",
-  "removingName": "{{name}} wird entfernt…"
+  "removingName": "{{name}} wird entfernt…",
+  "catalog": {
+    "addon-dice": "Schreib einmal pro Runde /rtd für einen zufälligen Buff oder Fluch; Bots würfeln auch",
+    "addon-gore": "Ultimate Gore – mehr Blut, Gibs und Spritzer",
+    "addon-hook": "Enterhaken – binde eine Taste auf +hook und schwing dich über die Map",
+    "addon-parachute": "Fallschirm – halte im Fall Sprung gedrückt (oder eine Taste auf +parachute), um runterzuschweben; Bots öffnen ihren bei langen Stürzen",
+    "addon-roundmusic": "Klassische Pub-Musik für das Siegerteam am Rundenende (eigene MP3s in sound/roundsound legen)",
+    "mode-basebuilder": "Menschen bauen aus Blöcken eine Basis, dann werden die Zombies losgelassen (Menüs auf Polnisch)",
+    "mode-deathrun": "Ein Spieler löst die Fallen aus, alle anderen rennen den Kurs (auch Bots lösen Fallen aus)",
+    "mode-gungame": "Gun Game – steig mit Kills durch alle Waffen auf; wer zuerst das Messer-Level schafft, gewinnt (Jeder gegen jeden, Teams mit gemeinsamem Level oder zwei Teams, in denen jeder allein levelt)",
+    "mode-hns": "Hide and Seek: Terroristen verstecken sich mit Granaten, CTs jagen sie mit Messern; gewinnen die Sucher, werden die Teams getauscht",
+    "mode-kreedz": "Kreedz: Solo-Kletter-Maps mit Timer, Checkpoints und lokalen Top-15-Rekorden (keine Bots)",
+    "mode-paintball": "Paintball Elimination: Paintball-Waffen, ein Treffer und du bist raus, bis dein Killer auch raus ist; Rechtsklick zum Sprinten",
+    "mode-shero": "Leveln und Superhelden wählen (40 Helden); Bots wählen Helden und nutzen Kräfte; XP bleibt gespeichert",
+    "mode-soccerjam": "Messerfußball: Schieß den Ball ins gegnerische Tor (Bots jagen den Ball und schießen aufs Tor)",
+    "mode-war3": "Warcraft 3: Frozen Throne – Völker, Skills, Items und Ultimates; XP bleibt gespeichert (SQLite)",
+    "mode-zombie": "Zombie Plague 4.3 – Menschen halten gegen eine Infektion durch; Nemesis-, Survivor- und Swarm-Runden",
+    "mode-zp5": "Zombie Plague 5.0.8 mit Sniper-, Assassin-, Nemesis-, Survivor-, Swarm-, Plague- und Armageddon-Runden; dazu Zombie Escape (lauf die ze_-Map bis zum Ausgang)"
+  }
 }

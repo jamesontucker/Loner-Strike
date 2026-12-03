@@ -145,5 +145,23 @@
   "installedSuffix": " · zainstalowany",
   "builtInLabel": "Wbudowany",
   "removedName": "Usunięto: {{name}}",
-  "removingName": "Usuwanie: {{name}}…"
+  "removingName": "Usuwanie: {{name}}…",
+  "catalog": {
+    "addon-dice": "Wpisz /rtd raz na rundę po losowy buff albo klątwę; boty też losują",
+    "addon-gore": "Ultimate Gore – więcej krwi, flaków i rozbryzgów",
+    "addon-hook": "Hak z liną – zbinduj +hook pod klawisz i lataj po mapie",
+    "addon-parachute": "Spadochron – trzymaj skok podczas spadania (albo klawisz z +parachute), żeby powoli opadać; boty otwierają swój przy długich upadkach",
+    "addon-roundmusic": "Klasyczna muzyka jak z publicznych serwerów dla wygranej drużyny na koniec rundy (własne mp3 wrzuć do sound/roundsound)",
+    "mode-basebuilder": "Ludzie budują bazę z bloków, potem wypuszczane są zombie (menu są po polsku)",
+    "mode-deathrun": "Jeden gracz odpala pułapki, reszta biegnie trasę (boty też odpalają pułapki)",
+    "mode-gungame": "Gun Game – przejdź przez każdą broń, zdobywając fragi; wygrywa pierwszy, kto dojdzie do noża (każdy na każdego, drużyny ze wspólnym poziomem albo dwie drużyny, w których każdy awansuje sam)",
+    "mode-hns": "Hide and Seek: Terroryści chowają się z granatami, CT polują na nich z nożami; gdy szukający wygrają, drużyny się zamieniają",
+    "mode-kreedz": "Kreedz: mapy do solo wspinaczki z timerem, checkpointami i lokalnymi rekordami Top 15 (bez botów)",
+    "mode-paintball": "Paintball Elimination: bronie na kulki z farbą; jedno trafienie i odpadasz, aż padnie twój zabójca; sprint pod prawym przyciskiem myszy",
+    "mode-shero": "Awansuj i wybieraj superbohaterów (40 bohaterów); boty wybierają bohaterów i używają mocy; XP się zapisuje",
+    "mode-soccerjam": "Piłka na noże: wbij piłkę do bramki rywala (boty gonią piłkę i strzelają na bramkę)",
+    "mode-war3": "Warcraft 3: Frozen Throne – rasy, umiejętności, itemy i ulty; XP się zapisuje (SQLite)",
+    "mode-zombie": "Zombie Plague 4.3 – ludzie bronią się przed infekcją; rundy Nemesis, Survivor i Swarm",
+    "mode-zp5": "Zombie Plague 5.0.8 z rundami Sniper, Assassin, Nemesis, Survivor, Swarm, Plague i Armageddon; do tego Zombie Escape (przebiegnij mapę ze_ do wyjścia)"
+  }
 }

@@ -120,5 +120,14 @@
       "on": "Ligando os Quake sounds…",
       "off": "Desligando os Quake sounds…"
     }
+  },
+  "switch": {
+    "on": "Ligado",
+    "off": "Desligado"
+  },
+  "pool": {
+    "t": "Terroristas vencem",
+    "ct": "Contra-Terroristas vencem",
+    "any": "Qualquer time"
   }
 }

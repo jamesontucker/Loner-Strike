@@ -5517,7 +5517,7 @@
     },
     "game~mode_id": {
       "title": "Şu anki mod",
-      "help": "Bu modun id'si (Game Mode Menu ve modes.ini'nin bildiği gibi).",
+      "help": "Bu modun id'si (Mod Menüsü ve modes.ini'nin bildiği gibi).",
       "example": "Raunt başlayınca \"Şu anki mod\" okunur ve sunucu konsoluna yazılır.",
       "out": {
         "out": {

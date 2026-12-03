@@ -8,7 +8,7 @@ import { useSetupJob, waitForSetupJob } from "../queries";
 import type { MapInfo } from "../types";
 import { BusyButton, Sheet, useToast } from "../ui";
 import { JobProgress } from "./JobProgress";
-import { tr, serverText } from "../i18n";
+import { tr, serverText, fmtFixed } from "../i18n";
 
 const COPY_NOTE = () => (tr("mapCopy:copyNote.playersDownloadEachMapThe"));
 const KIND = "mapcopy";
@@ -35,9 +35,9 @@ async function post(path: string, body: unknown = {}): Promise<Reply> {
 
 /** "184 MB", "1.2 GB", "640 KB" */
 export function size(bytes: number) {
-  if (bytes >= 1e9) return tr("common:units.gb", { n: (bytes / 1e9).toFixed(1) });
+  if (bytes >= 1e9) return tr("common:units.gb", { n: fmtFixed(bytes / 1e9, 1) });
   if (bytes >= 1e7) return tr("common:units.mb", { n: Math.round(bytes / 1e6) });
-  if (bytes >= 1e6) return tr("common:units.mb", { n: (bytes / 1e6).toFixed(1) });
+  if (bytes >= 1e6) return tr("common:units.mb", { n: fmtFixed(bytes / 1e6, 1) });
   return tr("common:units.kb", { n: Math.max(1, Math.round(bytes / 1e3)) });
 }
 

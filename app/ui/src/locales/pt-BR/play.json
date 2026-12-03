@@ -65,6 +65,7 @@
     "timeLimitInfo": "Quanto tempo um mapa dura antes do próximo. Com \"Nenhum\", o mapa segue até você trocar.",
     "asMode": "Igual ao modo",
     "none": "Nenhum",
+    "noBots": "Nenhum",
     "minutes": "{{n}} min",
     "friendlyFire": "Fogo amigo",
     "friendlyFireInfo": "Ligado: balas e granadas ferem o seu próprio time.",

@@ -699,7 +699,7 @@
     "pickPortHltv": "Обери порт від 27015 до 27019 (27020 — для HLTV).",
     "portUsedByHltv": "Порт {{port}} на цій машині вже використовує HLTV на «{{server}}». Обери інший.",
     "portUsedByServer": "Порт {{port}} на цій машині вже використовує «{{server}}». Обери інший.",
-    "startOptionsBeginLike": "Параметри запуску починаються з - або +, наприклад -pingboost 2. Ігрові налаштування (гравітація, час раунду) задаються в Game Mode Menu: сервер виставляє їх знову на кожній мапі.",
+    "startOptionsBeginLike": "Параметри запуску починаються з - або +, наприклад -pingboost 2. Ігрові налаштування (гравітація, час раунду) задаються в меню режимів: сервер виставляє їх знову на кожній мапі.",
     "thatsTooManyStartOptions": "Забагато параметрів запуску."
   },
   "setup": {
@@ -958,7 +958,7 @@
       "theEarlierVersionsGraphIsnt": "Граф попередньої версії не збережено.",
       "theModeCouldntBeBuilt": "Не вдалося зібрати режим на цьому комп'ютері ({{reason}}).",
       "theresNoGameModeStudio": "У ньому немає графа Game Mode Studio.",
-      "thisServerHasNoGame": "На цьому сервері ще немає Game Mode Menu. Спершу налаштуй його («Моди»)."
+      "thisServerHasNoGame": "На цьому сервері ще немає меню режимів. Спершу налаштуй його («Моди»)."
     },
     "compile": {
       "compilingMapsWorksOnWindows": "Компіляція мап працює на Windows, а на Mac — із CrossOver.",

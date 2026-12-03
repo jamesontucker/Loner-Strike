@@ -621,7 +621,7 @@
     "pickPortHltv": "27015 ile 27019 arası bir port seç (27020 HLTV için).",
     "portUsedByHltv": "{{port}} portu bu makinede zaten \"{{server}}\" sunucusunun HLTV'si tarafından kullanılıyor. Başka bir port seç.",
     "portUsedByServer": "{{port}} portu bu makinede zaten \"{{server}}\" tarafından kullanılıyor. Başka bir port seç.",
-    "startOptionsBeginLike": "Başlatma seçenekleri - ya da + ile başlar, -pingboost 2 gibi. Oyun ayarları (yerçekimi, raunt süresi) Game Mode Menu'ye aittir: sunucu onları her haritada yeniden ayarlar.",
+    "startOptionsBeginLike": "Başlatma seçenekleri - ya da + ile başlar, -pingboost 2 gibi. Oyun ayarları (yerçekimi, raunt süresi) Mod Menüsü'ne aittir: sunucu onları her haritada yeniden ayarlar.",
     "thatsTooManyStartOptions": "Çok fazla başlatma seçeneği var."
   },
   "setup": {
@@ -856,7 +856,7 @@
       "theEarlierVersionsGraphIsnt": "Önceki sürümün grafiği saklanmıyor.",
       "theModeCouldntBeBuilt": "Mod bu bilgisayarda derlenemedi ({{reason}}).",
       "theresNoGameModeStudio": "İçinde Game Mode Studio grafiği yok.",
-      "thisServerHasNoGame": "Bu sunucuda henüz Game Mode Menu yok. Önce kur (Modlar)."
+      "thisServerHasNoGame": "Bu sunucuda henüz Mod Menüsü yok. Önce kur (Modlar)."
     },
     "compile": {
       "compilingMapsWorksOnWindows": "Harita derleme Windows'ta ve CrossOver ile Mac'te çalışır.",

@@ -110,12 +110,13 @@ export function systemLanguage(): string {
 }
 const resolve = (pick: string) => (pick !== "auto" && LANGUAGES[pick] ? pick : systemLanguage());
 
-/** The game's `lang` setting for Play, as AMX Mod X's code: only when the player picked a
- *  language here (Automatic leaves the game's own setting alone). */
-export function gameLanguage(): string | undefined {
-  const pick = savedLanguage();
-  if (pick === "auto" || isPseudo(pick) || !LANGUAGES[pick]) return undefined;
-  return (LANGUAGES[pick].amxx ?? pick.split("-")[0]).toLowerCase();
+/** The game's `lang` setting for Play, as AMX Mod X's code: the language the app shows, sent
+ *  on every start. The engine saves a `+setinfo` into config.cfg for good, so Automatic sends
+ *  the system's language too (English: "en"), or the game would stay in the last one picked. */
+export function gameLanguage(): string {
+  const lang = resolve(savedLanguage());
+  if (isPseudo(lang) || !LANGUAGES[lang]) return SOURCE;
+  return (LANGUAGES[lang].amxx ?? lang.split("-")[0]).toLowerCase();
 }
 
 /** rev: bumped when a part's own text (addLanguageLoader) arrives after the language was set */
@@ -240,6 +241,13 @@ export function tr(full: string, vars?: Vars, ns = "common"): string {
   return fill(lookup(useLang.getState().lang, k.ns, k.key, vars), vars);
 }
 
+/** A key's English text (the source), or undefined: for text that comes from elsewhere in
+ *  English and is translated only while it still reads as the catalog's (gameText.ts). */
+export function englishText(full: string, ns = "common"): string | undefined {
+  const k = split(full, ns);
+  return template(SOURCE, k.ns, k.key);
+}
+
 /** Whether a key has text in the current language or English. */
 export function hasText(full: string, ns = "common"): boolean {
   const k = split(full, ns);
@@ -257,6 +265,10 @@ export function useT(ns = "common"): { t: T; lang: string } {
 
 /** Numbers and dates in the current language's way. */
 export const fmtNumber = (n: number, o?: Intl.NumberFormatOptions) => new Intl.NumberFormat(locale(), o).format(n);
+/** A number with exactly `digits` decimals, in the language's way (16,3 in ru; toFixed's 16.3 only in English). */
+export const fmtFixed = (n: number, digits: number) => fmtNumber(n, { minimumFractionDigits: digits, maximumFractionDigits: digits });
+/** A percentage from 0-100 ("16.3%", "16,3 %"), up to `digits` decimals. */
+export const fmtPercent = (pct: number, digits = 1) => fmtNumber(pct / 100, { style: "percent", maximumFractionDigits: digits });
 /** A list in the current language's way: "a, b and c" (conjunction) or "a, b, c" (unit). */
 export function fmtList(items: string[], type: "conjunction" | "unit" = "conjunction"): string {
   const LF = (Intl as unknown as { ListFormat?: new (l: string, o: object) => { format(a: string[]): string } }).ListFormat;

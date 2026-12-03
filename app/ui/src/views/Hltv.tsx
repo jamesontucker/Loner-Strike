@@ -4,7 +4,7 @@ import { restartPending, type ServerInfo } from "../types";
 import { BusyButton, Info, LoadError, SectionHead, Skeleton, Switch, useConfirm, useToast } from "../ui";
 import { useDirty } from "../store";
 import { TabLink } from "./goto";
-import { tr, Trans, serverText, fmtDate } from "../i18n";
+import { tr, Trans, serverText, fmtDate, fmtFixed } from "../i18n";
 
 type Settings = { enabled: boolean; port: number; delay: number; max_spectators: number; name: string; password: string; record: boolean };
 type Demo = { name: string; size: number; modified: number };
@@ -36,7 +36,7 @@ const DELAYS = [0, 10, 30, 60, 90, 120];
 
 function size(b: number) {
   if (b < 1024 * 1024) return tr("common:units.kb", { n: Math.max(1, Math.round(b / 1024)) });
-  return tr("common:units.mb", { n: (b / 1024 / 1024).toFixed(b < 100 * 1024 * 1024 ? 1 : 0) });
+  return tr("common:units.mb", { n: fmtFixed(b / 1024 / 1024, b < 100 * 1024 * 1024 ? 1 : 0) });
 }
 function when(s: number) {
   return s ? fmtDate(s * 1000, { dateStyle: "medium", timeStyle: "short" }) : "";

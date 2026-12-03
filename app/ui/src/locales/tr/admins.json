@@ -158,8 +158,8 @@
     "justNow": "az önce"
   },
   "roles": {
-    "everythingIncludingServerSettingsConsole": "Her şey: sunucu ayarları, konsol komutları ve tüm Game Mode Menu (F3, F4) dahil. [OWNER] etiketi. Diğer adminler onu kickleyemez.",
-    "kickBanSlayChangeMaps": "Kick, ban, slay, harita değiştirme, oyuncuları takımlar arasında taşıma, oylamalar, admin sohbeti ve menüleri, Game Mode Menu'nün maç tarafı (mod, harita, botlar, maç ayarları; F4'te yeniden başlatma, botlar, respawn, oylamalar). Ayrılmış slot ve [ADMIN] etiketi. Artı aşağıda seçtiğin yetenekler.",
+    "everythingIncludingServerSettingsConsole": "Her şey: sunucu ayarları, konsol komutları ve tüm Mod Menüsü (F3, F4) dahil. [OWNER] etiketi. Diğer adminler onu kickleyemez.",
+    "kickBanSlayChangeMaps": "Kick, ban, slay, harita değiştirme, oyuncuları takımlar arasında taşıma, oylamalar, admin sohbeti ve menüleri, Mod Menüsü'nün maç tarafı (mod, harita, botlar, maç ayarları; F4'te yeniden başlatma, botlar, respawn, oylamalar). Ayrılmış slot ve [ADMIN] etiketi. Artı aşağıda seçtiğin yetenekler.",
     "kickSlayMovePlayersBetween": "Kick, slay, oyuncuları takımlar arasında taşıma, oylamalar, admin sohbeti ve menüleri, F4'ten de raunt yeniden başlatma, bot sayısı, barışçıl botlar ve harita ya da mod oylamaları. Ayrılmış slot ve [MOD] etiketi. Ban yok, zorla harita değiştirme yok.",
     "aReservedSlotTheVip": "Ayrılmış slot, VIP etiketleri ve aşağıda seçtiğin yetenekler. Admin yetkisi yok.",
     "owner": "Sahip",

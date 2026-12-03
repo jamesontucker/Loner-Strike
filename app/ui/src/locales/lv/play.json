@@ -65,6 +65,7 @@
     "timeLimitInfo": "Cik ilgi spēlē vienu karti līdz nākamajai. „Nav” – spēle turpinās, līdz to nomaini.",
     "asMode": "Kā režīmā",
     "none": "Nav",
+    "noBots": "Nav",
     "minutes": "{{n}} min",
     "friendlyFire": "Uguns pa savējiem",
     "friendlyFireInfo": "Ieslēgts: lodes un granātas ievaino arī tavu komandu.",

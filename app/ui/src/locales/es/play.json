@@ -65,6 +65,7 @@
     "timeLimitInfo": "Cuánto dura un mapa antes del siguiente. Ninguno: se juega hasta que lo cambies.",
     "asMode": "Lo que diga el modo",
     "none": "Ninguno",
+    "noBots": "Ninguno",
     "minutes": "{{n}} min",
     "friendlyFire": "Fuego amigo",
     "friendlyFireInfo": "Activado: las balas y granadas dañan a tu propio equipo.",
