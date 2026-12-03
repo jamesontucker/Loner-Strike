@@ -231,6 +231,7 @@ new g_Place[33][32]                  // where each player last was: the map's pl
 new g_KillerPlace[33][32]            // how each person last died: where the killer was,
 new g_KillWeapon[33][16], bool:g_KillHs[33], Float:g_DiedAt[33]   // with what, a headshot, when
 new g_SeenPlace[3][32], Float:g_SeenAt[3]  // where each team last saw an enemy (a teammate's killer)
+new g_SeenBy[3], g_SeenN[3]                // ...who saw it (0: nobody to name) and how many (for the model's [events])
 new g_BombPlace[32], bool:g_BombPlanted, bool:g_BombDropped
 new g_Score[3]                       // team scores: 1 T, 2 CT
 new Float:g_FightAt[33]              // last time a player hurt someone or got hurt
@@ -3571,6 +3572,8 @@ public ev_death()
 	{
 		copy(g_SeenPlace[vt], charsmax(g_SeenPlace[]), g_Place[killer])
 		g_SeenAt[vt] = now
+		g_SeenBy[vt] = victim
+		g_SeenN[vt] = 1
 	}
 	// the dead tell their team where the killer was, with what, how hurt; one that saw a group
 	// just before dying says that instead, more often than not ("3 b")
@@ -5504,6 +5507,10 @@ round_kind(id, out[], len)
 // Answers that are facts: the written line says them (a model might get the number wrong)
 bool:factual(const section[])
 {
+	// "where are they" with a place known: the written line has the place and how long ago; the
+	// model only guessed from the kill feed or took it for bait ("not telling", real-app test)
+	if (equal(section, "r_where"))
+		return true
 	static const FACTS[][] = { "r_money", "r_gun", "r_hp", "r_kills", "r_armor", "r_left", "r_whereme", "r_whohas", "r_req_", "r_kys", "r_dead", "r_sure", "r_where_unknown", "drop_no", "drop_broke", "r_whokilled",
 		"r_plant", "r_givebomb", "r_bomb_come", "r_bomb_almost", "r_bomb_notme", "r_bomb_none" }
 	for (new i = 0; i < sizeof FACTS; i++)
@@ -5652,6 +5659,8 @@ public task_watch()
 					{
 						copy(g_SeenPlace[t], charsmax(g_SeenPlace[]), place)
 						g_SeenAt[t] = now
+						g_SeenBy[t] = i
+						g_SeenN[t] = 1
 						saw_guns(t, e)
 					}
 					spot_seen(i, e, place, now)
@@ -6150,6 +6159,8 @@ Float:info_heard(id, spot, const place[], bool:team, Float:extra, count)
 	// (the team's "where are they" answers go by it too)
 	copy(g_SeenPlace[t], charsmax(g_SeenPlace[]), label)
 	g_SeenAt[t] = now
+	g_SeenBy[t] = id
+	g_SeenN[t] = max(count, 1)
 	trace_add(g_TrDecision, charsmax(g_TrDecision), "info")
 	new bool:site = spot == SPOT_A || spot == SPOT_B || spot == SPOT_C
 	new bool:many = count != 1
@@ -10498,6 +10509,10 @@ model_events_line(bot, to, out[], len)
 	}
 	copy(out, len, "[events] ")
 	new first = 1, bt = get_user_team(bot)
+	// what it or its team last saw of the other side, as training wrote it ("Tibo saw 2 t at long a
+	// (5s ago)"): what "where are they" and callouts go by
+	new sight[96]
+	model_sighting(bot, sight, charsmax(sight))
 	for (new i = 0; i < n; i++)
 	{
 		if (!keep[i])
@@ -10511,8 +10526,44 @@ model_events_line(bot, to, out[], len)
 		if (g_EvPlace[e][0] && (equal(g_EvKName[e], me) || equal(g_EvVName[e], me) || g_EvVTeam[e] == bt))
 			add(out, len, fmt(" at %s", g_EvPlace[e]))
 	}
+	if (sight[0])
+	{
+		if (!first)
+			add(out, len, " ^xC2;^xB7; ")
+		first = 0
+		add(out, len, sight)
+	}
 	if (first)
 		add(out, len, "-")
+}
+
+// "Tibo saw 1 ct at long a (5s ago)": this bot's own last sight of an enemy (30 s), else its
+// team's (25 s) and who saw it; "" when there's nothing that fresh
+model_sighting(bot, out[], len)
+{
+	out[0] = 0
+	new bt = get_user_team(bot)
+	if (bt != 1 && bt != 2)
+		return
+	new Float:now = get_gametime(), who, n = 1, place[32], Float:at
+	if (now - g_BotSawAt[bot] < 30.0 && g_BotSawPlace[bot][0])
+	{
+		who = bot
+		copy(place, charsmax(place), g_BotSawPlace[bot])
+		at = g_BotSawAt[bot]
+	}
+	else if (now - g_SeenAt[bt] < 25.0 && g_SeenPlace[bt][0] && g_SeenBy[bt] && is_user_connected(g_SeenBy[bt]) && get_user_team(g_SeenBy[bt]) == bt)
+	{
+		who = g_SeenBy[bt]
+		n = max(g_SeenN[bt], 1)
+		copy(place, charsmax(place), g_SeenPlace[bt])
+		at = g_SeenAt[bt]
+	}
+	if (!who)
+		return
+	new wn[32]
+	model_name(who, wn, charsmax(wn))
+	formatex(out, len, "%s saw %d %s at %s (%ds ago)", wn, n, bt == 1 ? "ct" : "t", place, floatround(now - at))
 }
 
 // The chat this bot could see, as indexes into the ring, oldest first
