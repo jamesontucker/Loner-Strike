@@ -91,7 +91,7 @@ const RULE_TABS: [string, string, string[]][] = [
   ["rounds", "rounds", ["mp_roundtime", "mp_freezetime", "mp_timelimit", "mp_maxrounds", "mp_round_infinite", "mp_c4timer", "gm_nobomb"]],
   ["teams", "teams", ["mp_friendlyfire", "mp_autoteambalance", "mp_limitteams"]],
   ["money", "money", ["mp_startmoney", "mp_buytime", "mp_buy_anywhere", "mp_free_armor", "mp_auto_reload_weapons", "mp_weapons_allow_map_placed"]],
-  ["players", "players", ["mp_forcerespawn", "mp_respawn_immunitytime", "mp_falldamage", "mp_footsteps", "mp_scoreboard_showhealth", "mp_scoreboard_showmoney", "gm_welcome"]],
+  ["players", "players", ["mp_forcerespawn", "mp_respawn_immunitytime", "mp_falldamage", "mp_footsteps", "mp_scoreboard_showhealth", "mp_scoreboard_showmoney", "gm_welcome", "amx_language"]],
   ["voting", "voting", ["gm_rtv", "gm_modevote", "gm_modevote_every", "gm_moderotate"]],
 ];
 const ruleTab = (cvar: string) => RULE_TABS.find(([, , cvars]) => cvars.includes(cvar))?.[0] ?? "mode";
@@ -110,7 +110,7 @@ const FAMILIES: [string, string[]][] = [
 /** Settings only for modes with a flag in modes.ini (the Game Mode Menu's SD_NeedFlag). */
 const NEEDS_FLAG: Record<string, string> = { gm_weapons: "w", gm_gg_order: "g", gm_zp_specials: "z", mp_forcerespawn: "w", gm_autorespawn: "w" };
 /** General settings a mode replaces with its own (gamemodes.sma's setting_visible). */
-const REPLACED_IN: Record<string, string[]> = { gm_nobomb: [...GG, ...DM], mp_respawn_immunitytime: [...GG, ...DM] };
+const REPLACED_IN: Record<string, string[]> = { gm_nobomb: [...GG, ...DM], mp_respawn_immunitytime: [...GG, ...DM], zp_deathmatch: ["ze"], zp_spawn_delay: ["ze"] };
 
 /** Per game or server: servers can have different mods. */
 const seenKey = (mode: string) => `ls.modeSettings.${targetKey()}.${mode}`;
@@ -175,6 +175,8 @@ const NEEDS_LS_DLL = ["gm_bf_salute", "gm_bf_look", "gm_bf_celebrate", "gm_botch
 /** Whether a setting shows for the next game: setting_visible's rules, without a game to ask. */
 function savedVisible(s: Setting, mode: Mode | undefined, all: Setting[], foundation: boolean): boolean {
   if (s.scope === SCOPE_MODE) return !mode || belongsTo(s, mode);
+  // the server language is for dedicated servers (your own game follows the app's language)
+  if (s.cvar === "amx_language") return !!currentTarget();
   if (NEEDS_LS_DLL.includes(s.cvar) && !foundation) return false;
   const style = Number(all.find((x) => x.cvar === "gm_botstyle")?.value || "1");
   // the style's own personalities replace the roster; its switches only matter with a style on

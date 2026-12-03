@@ -171,6 +171,36 @@ new const SETTINGS[][SettingData] =
 	{ "sh_minlevel",           "Starting level",      "0 1 3 5",                   "0|1|3|5",                               CAT_MATCH, SC_MODE, "" },
 	{ "sh_maxbinds",           "Power-key heroes",    "1 2 3",                     "1|2|3",                                 CAT_MATCH, SC_MODE, "" },
 	{ "sh_bot_powers",         "Bots use powers",     "1 0",                       "On Off",                                CAT_BOT, SC_MODE, "" },
+	// Jailbreak (gm_jail), Racing (gm_race), Zombie Escape (gm_ze)
+	{ "gm_jb_ratio", "Prisoners per guard", "2 3 4 5", "2|3|4|5", CAT_MATCH, SC_MODE, "" },
+	{ "gm_jb_warden_wait", "Warden picked after", "3 6 10 15", "3s|6s|10s|15s", CAT_MATCH, SC_MODE, "" },
+	{ "gm_jb_autoopen", "Auto-open cells", "30 60 90 0", "After 30s|After 60s|After 90s|Never", CAT_MATCH, SC_MODE, "" },
+	{ "gm_jb_first_freeday", "Day 1 is a freeday", "1 0", "Yes|No", CAT_MATCH, SC_MODE, "" },
+	{ "gm_jb_warn", "Warning before KOS", "1 0", "On|Off", CAT_MATCH, SC_MODE, "" },
+	{ "gm_jb_restricted", "Restricted areas", "1 0", "On|Off", CAT_MATCH, SC_MODE, "" },
+	{ "gm_jb_freekill_limit", "Freekills before swap", "2 3 5 0", "2|3|5|Never", CAT_MATCH, SC_MODE, "" },
+	{ "gm_jb_games", "Warden's games", "1 0", "On|Off", CAT_MATCH, SC_MODE, "" },
+	{ "gm_jb_game_streak", "Same game in a row", "1 2 3 5", "Up to 1|Up to 2|Up to 3|Up to 5", CAT_MATCH, SC_MODE, "" },
+	{ "gm_jb_auto_fd", "Automatic freedays", "1 0", "On|Off", CAT_MATCH, SC_MODE, "" },
+	{ "gm_jb_order_deadline", "First order within", "30 60 90 0", "30s|60s|90s|No limit", CAT_MATCH, SC_MODE, "" },
+	{ "gm_jb_takeover", "Warden takeover time", "5 10 20", "5s|10s|20s", CAT_MATCH, SC_MODE, "" },
+	{ "gm_jb_lr", "Last request", "1 0", "On|Off", CAT_MATCH, SC_MODE, "" },
+	{ "gm_jb_lr_max", "Last request duels", "1 3 5", "1|3|5", CAT_MATCH, SC_MODE, "" },
+	{ "gm_jb_lr_types", "Duel types", "1 0", "All|Classic only", CAT_MATCH, SC_MODE, "" },
+	{ "gm_jb_special", "Special days", "1 0", "On|Off", CAT_MATCH, SC_MODE, "" },
+	{ "gm_jb_special_chance", "Special day chance", "5 10 25", "Rare|Normal|Often", CAT_MATCH, SC_MODE, "" },
+	{ "gm_jb_special_max", "Special days per map", "1 2 4", "1|2|4", CAT_MATCH, SC_MODE, "" },
+	{ "gm_jb_rebels", "Prisoner bots rebel", "0 50 100 200", "Never|Less|Normal|More", CAT_BOT, SC_MODE, "" },
+	{ "gm_jb_escort", "Guard bots escort", "1 0", "On|Off", CAT_BOT, SC_MODE, "" },
+	{ "gm_jb_posts", "Guard bots keep posts", "1 0", "On|Off", CAT_BOT, SC_MODE, "" },
+	{ "gm_race_laps", "Laps", "1 3 5 10", "1|3|5|10", CAT_MATCH, SC_MODE, "" },
+	{ "gm_race_pvp", "Racers can fight", "0 1", "No|Yes", CAT_MATCH, SC_MODE, "" },
+	{ "gm_race_wait", "Wait after the winner", "15 30 60", "15s|30s|60s", CAT_MATCH, SC_MODE, "" },
+	{ "gm_ze_zombie_health", "Zombie health", "2500 5000 10000", "2500|5000|10000", CAT_MATCH, SC_MODE, "" },
+	{ "gm_ze_knockback", "Knockback", "1.5 2.5 4", "1.5x|2.5x|4x", CAT_MATCH, SC_MODE, "" },
+	{ "gm_ze_first_per", "First zombies", "6 8 12", "1 per 6 players|1 per 8 players|1 per 12 players", CAT_MATCH, SC_MODE, "" },
+	// players whose game doesn't say its language (setinfo lang) read this one: dedicated servers only
+	{ "amx_language", "Server language", "en ru ua pl de es bp tr lv cn", "English|Русский|Українська|Polski|Deutsch|Español|Português (BR)|Türkçe|Latviešu|简体中文", CAT_MATCH, SC_GLOBAL, "" },
 	{ "bot_allow_pistols",  "Bots use pistols", "1 0",                      "Yes No",                              CAT_BOT,    SC_MODE,   "" },
 	{ "bot_allow_shotguns", "Bots use shotguns", "1 0",                     "Yes No",                              CAT_BOT,    SC_MODE,   "" },
 	{ "bot_allow_sub_machine_guns", "Bots use SMGs", "1 0",                 "Yes No",                              CAT_BOT,    SC_MODE,   "" },
@@ -3690,6 +3720,30 @@ setting_visible(s, cat)
 		return false
 	if (SETTINGS[s][SD_NeedFlag][0] && !mode_has_flag(g_Cur, SETTINGS[s][SD_NeedFlag][0]))
 		return false
+	// Zombie Escape needs Zombie Plague's respawn as it is (zp_deathmatch 2, ze.cfg)
+	if ((equal(SETTINGS[s][SD_Cvar], "zp_deathmatch") || equal(SETTINGS[s][SD_Cvar], "zp_spawn_delay")) && get_cvar_pointer("gm_ze"))
+		return false
+	// the old ball helper only plays with the Original bots; the bot brain plays SoccerJam itself
+	if (equal(SETTINGS[s][SD_Cvar], "sj_bots") && get_cvar_pointer("gm_botstyle") && get_cvar_num("gm_botstyle") != 0)
+		return false
+	// a Jailbreak setting that only matters while the one above it is on
+	if (equal(SETTINGS[s][SD_Cvar], "gm_jb_", 6) && !jb_parent_on(SETTINGS[s][SD_Cvar]))
+		return false
+	if (equal(SETTINGS[s][SD_Cvar], "amx_language") && !is_dedicated_server())
+		return false
+	return true
+}
+
+bool:jb_parent_on(const cvar[])
+{
+	if (equal(cvar, "gm_jb_lr_max") || equal(cvar, "gm_jb_lr_types"))
+		return get_cvar_num("gm_jb_lr") != 0
+	if (equal(cvar, "gm_jb_special_chance") || equal(cvar, "gm_jb_special_max"))
+		return get_cvar_num("gm_jb_special") != 0
+	if (equal(cvar, "gm_jb_game_streak"))
+		return get_cvar_num("gm_jb_games") != 0
+	if (equal(cvar, "gm_jb_order_deadline"))
+		return get_cvar_num("gm_jb_auto_fd") != 0
 	return true
 }
 

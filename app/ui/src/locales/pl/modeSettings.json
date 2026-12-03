@@ -793,6 +793,234 @@
       "1": "Wył."
     }
   },
+  "gm_jb_ratio": {
+    "name": "Więźniów na strażnika",
+    "options": {
+      "0": "2",
+      "1": "3",
+      "2": "4",
+      "3": "5"
+    }
+  },
+  "gm_jb_warden_wait": {
+    "name": "Wybór prowadzącego",
+    "options": {
+      "0": "Po 3 s",
+      "1": "Po 6 s",
+      "2": "Po 10 s",
+      "3": "Po 15 s"
+    }
+  },
+  "gm_jb_autoopen": {
+    "name": "Cele otwierają się",
+    "options": {
+      "0": "Po 30 s",
+      "1": "Po 60 s",
+      "2": "Po 90 s",
+      "3": "Nigdy"
+    }
+  },
+  "gm_jb_first_freeday": {
+    "name": "1. dzień to freeday",
+    "options": {
+      "0": "Tak",
+      "1": "Nie"
+    }
+  },
+  "gm_jb_warn": {
+    "name": "Najpierw ostrzeżenie",
+    "options": {
+      "0": "Wł.",
+      "1": "Wył."
+    }
+  },
+  "gm_jb_restricted": {
+    "name": "Strefy zakazane",
+    "options": {
+      "0": "Wł.",
+      "1": "Wył."
+    }
+  },
+  "gm_jb_freekill_limit": {
+    "name": "Freekille do przeniesienia",
+    "options": {
+      "0": "2",
+      "1": "3",
+      "2": "5",
+      "3": "Nigdy"
+    }
+  },
+  "gm_jb_games": {
+    "name": "Gry prowadzącego",
+    "options": {
+      "0": "Wł.",
+      "1": "Wył."
+    }
+  },
+  "gm_jb_game_streak": {
+    "name": "Ta sama gra z rzędu",
+    "options": {
+      "0": "Maks. 1",
+      "1": "Maks. 2",
+      "2": "Maks. 3",
+      "3": "Maks. 5"
+    }
+  },
+  "gm_jb_auto_fd": {
+    "name": "Automatyczne freedaye",
+    "options": {
+      "0": "Wł.",
+      "1": "Wył."
+    }
+  },
+  "gm_jb_order_deadline": {
+    "name": "Czas na 1. rozkaz",
+    "options": {
+      "0": "30 s",
+      "1": "60 s",
+      "2": "90 s",
+      "3": "Bez limitu"
+    }
+  },
+  "gm_jb_takeover": {
+    "name": "Czas na przejęcie",
+    "options": {
+      "0": "5 s",
+      "1": "10 s",
+      "2": "20 s"
+    }
+  },
+  "gm_jb_lr": {
+    "name": "Ostatnie życzenie",
+    "options": {
+      "0": "Wł.",
+      "1": "Wył."
+    }
+  },
+  "gm_jb_lr_max": {
+    "name": "Pojedynków z rzędu",
+    "options": {
+      "0": "1",
+      "1": "3",
+      "2": "5"
+    }
+  },
+  "gm_jb_lr_types": {
+    "name": "Rodzaje pojedynków",
+    "options": {
+      "0": "Wszystkie",
+      "1": "Tylko klasyczne"
+    }
+  },
+  "gm_jb_special": {
+    "name": "Dni specjalne",
+    "options": {
+      "0": "Wł.",
+      "1": "Wył."
+    }
+  },
+  "gm_jb_special_chance": {
+    "name": "Szansa na dzień specjalny",
+    "options": {
+      "0": "Rzadko",
+      "1": "Normalnie",
+      "2": "Często"
+    }
+  },
+  "gm_jb_special_max": {
+    "name": "Dni specjalne na mapę",
+    "options": {
+      "0": "1",
+      "1": "2",
+      "2": "4"
+    }
+  },
+  "gm_jb_rebels": {
+    "name": "Boty-więźniowie buntują się",
+    "options": {
+      "0": "Nigdy",
+      "1": "Rzadziej",
+      "2": "Normalnie",
+      "3": "Częściej"
+    }
+  },
+  "gm_jb_escort": {
+    "name": "Boty-strażnicy eskortują",
+    "options": {
+      "0": "Wł.",
+      "1": "Wył."
+    }
+  },
+  "gm_jb_posts": {
+    "name": "Boty-strażnicy na posterunkach",
+    "options": {
+      "0": "Wł.",
+      "1": "Wył."
+    }
+  },
+  "gm_race_laps": {
+    "name": "Okrążenia",
+    "options": {
+      "0": "1",
+      "1": "3",
+      "2": "5",
+      "3": "10"
+    }
+  },
+  "gm_race_pvp": {
+    "name": "Kierowcy mogą walczyć",
+    "options": {
+      "0": "Nie",
+      "1": "Tak"
+    }
+  },
+  "gm_race_wait": {
+    "name": "Czekanie po zwycięzcy",
+    "options": {
+      "0": "15 s",
+      "1": "30 s",
+      "2": "60 s"
+    }
+  },
+  "gm_ze_zombie_health": {
+    "name": "Zdrowie zombie",
+    "options": {
+      "0": "2500",
+      "1": "5000",
+      "2": "10000"
+    }
+  },
+  "gm_ze_knockback": {
+    "name": "Odrzut",
+    "options": {
+      "0": "1,5x",
+      "1": "2,5x",
+      "2": "4x"
+    }
+  },
+  "gm_ze_first_per": {
+    "name": "Pierwsze zombie",
+    "options": {
+      "0": "1 na 6 graczy",
+      "1": "1 na 8 graczy",
+      "2": "1 na 12 graczy"
+    }
+  },
+  "amx_language": {
+    "name": "Język serwera",
+    "options": {
+      "0": "English",
+      "1": "Русский",
+      "2": "Українська",
+      "3": "Polski",
+      "4": "Deutsch",
+      "5": "Español",
+      "6": "Português (BR)",
+      "7": "Türkçe",
+      "8": "Latviešu",
+      "9": "简体中文"
+    }
+  },
   "bot_allow_pistols": {
     "name": "Boty używają pistoletów",
     "options": {
