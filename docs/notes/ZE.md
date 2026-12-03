@@ -603,3 +603,26 @@ Brain ls-ze2 `3ef7479`, `1ceb098`:
   toggles off). Nuke relearned with it (`~/sim/ze2/nav13/`): 14 gates opened, 1276 areas. The train's part (125
   areas) is still more than 200 units from anything walked to. So nuke's train side isn't behind a gate the
   learner can open; the joining piece is still to find.
+
+## Round 22: regression with the fixed pass, safe's boosts
+
+- Regression A/B, side by side, 16-20 rounds a glacial map, 8 on keep:
+  - new brain v91 + fixed flood pass (glacial: 2 links each; keep: 0, its nav unchanged): glacial_dp 5/19,
+    glacial_1 4/20, keep 1/8, together 10/47 (21%)
+  - v87 + old navs: glacial_dp 7/16, glacial_1 3/19, keep 1/8, together 11/43 (26%)
+  Within the spread; the fixed pass and the brain changes since v87 (crouch-jumps over 40, boost give-up) neither
+  clearly help nor hurt these maps.
+- safe_base4: a boost cost only 600 more than the walk, and on safe the walk round the crate came out 4 units
+  dearer (800 vs 796, centre to centre across a big floor area), so the planner picked the boost. Boosts now cost
+  2500 more, and a given-up boost stays out of that human's paths for 90 s (ls-ze2 `af9f9b4`). v92 sim: boost tries
+  1098 -> 26. The humans take the crate way up (time at z 50-200 on the platform). For the first time they spend
+  time on the far side, past the trigger-broken wall at (1600 -400 200). Still caught on the way, most at
+  (800 -400 0). 0/5.
+- nuke: what's cut off is all of the north lower world: the south hall at z -384 (x 1075..3350, y 2375..2825) and
+  the train tunnel (y 3125..3600), about 600 areas. The tunnel's only neighbours are the vent grates (`*49`..`*57`)
+  into a 64-high crouch duct the nav doesn't have; the hall itself isn't reached either. Still to find: the way
+  from the lower world by (-400 0 -384) to the hall.
+- HTC_level1: the body flood covers only x -1200..-350, y -3425..-2600 round the spawn. Yet humans in sims get to
+  (400 -2000 -400), so the flood is stopped by something they get past. Jump-to-grab ladders are already in the
+  flood (a ladder counts once a standing body's top reaches its bottom, i.e. up to 72 above the floor), so that
+  isn't it. Still to find.
