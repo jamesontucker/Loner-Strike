@@ -768,6 +768,8 @@
     "downloadAModelFirst": "Спершу завантаж модель.",
     "downloadThatModelFirst": "Спершу завантаж цю модель.",
     "itsStillDownloading": "Вона ще завантажується.",
+    "linuxSetUpFailed": "Не вдалося налаштувати «Розмови з ШІ» на сервері ({{reason}}). Спробуй ще раз.",
+    "linuxTurnOffFailed": "Не вдалося вимкнути «Розмови з ШІ» на сервері ({{reason}}). Спробуй ще раз.",
     "modelIsntList": "Цієї моделі немає в списку.",
     "modelIsntReady": "Модель ще не готова.",
     "noAnswerFromTheModel": "Модель не відповіла.",

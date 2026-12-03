@@ -768,6 +768,8 @@
     "downloadAModelFirst": "Сначала скачай модель.",
     "downloadThatModelFirst": "Сначала скачай эту модель.",
     "itsStillDownloading": "Ещё скачивается.",
+    "linuxSetUpFailed": "Не удалось настроить «Разговоры с ИИ» на сервере ({{reason}}). Попробуй ещё раз.",
+    "linuxTurnOffFailed": "Не удалось выключить «Разговоры с ИИ» на сервере ({{reason}}). Попробуй ещё раз.",
     "modelIsntList": "Этой модели нет в списке.",
     "modelIsntReady": "Модель ещё не готова.",
     "noAnswerFromTheModel": "Модель не ответила.",

@@ -257,9 +257,9 @@ fn apply(e: &Entry, on: bool) -> Result<(), String> {
     })?;
     if code != 0 {
         return Err(if on {
-            crate::i18n::Msg::new("smartchat.linuxSetUpFailed", "Couldn't set up the chat model on the server ({{reason}}). Try again.").arg("reason", &last).en()
+            crate::i18n::Msg::new("smartchat.linuxSetUpFailed", "Couldn't set up AI Conversation on the server ({{reason}}). Try again.").arg("reason", &last).en()
         } else {
-            crate::i18n::Msg::new("smartchat.linuxTurnOffFailed", "Couldn't turn off the chat model on the server ({{reason}}). Try again.").arg("reason", &last).en()
+            crate::i18n::Msg::new("smartchat.linuxTurnOffFailed", "Couldn't turn off AI Conversation on the server ({{reason}}). Try again.").arg("reason", &last).en()
         });
     }
     Ok(())

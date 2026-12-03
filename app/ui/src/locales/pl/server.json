@@ -768,6 +768,8 @@
     "downloadAModelFirst": "Najpierw pobierz model.",
     "downloadThatModelFirst": "Najpierw pobierz ten model.",
     "itsStillDownloading": "Wciąż się pobiera.",
+    "linuxSetUpFailed": "Nie udało się skonfigurować Rozmów z AI na serwerze ({{reason}}). Spróbuj ponownie.",
+    "linuxTurnOffFailed": "Nie udało się wyłączyć Rozmów z AI na serwerze ({{reason}}). Spróbuj ponownie.",
     "modelIsntList": "Tego modelu nie ma na liście.",
     "modelIsntReady": "Model nie jest jeszcze gotowy.",
     "noAnswerFromTheModel": "Brak odpowiedzi od modelu.",

@@ -684,6 +684,8 @@
     "downloadAModelFirst": "Önce bir model indir.",
     "downloadThatModelFirst": "Önce o modeli indir.",
     "itsStillDownloading": "Hâlâ indiriliyor.",
+    "linuxSetUpFailed": "Sunucuda AI sohbeti kurulamadı ({{reason}}). Tekrar dene.",
+    "linuxTurnOffFailed": "Sunucuda AI sohbeti kapatılamadı ({{reason}}). Tekrar dene.",
     "modelIsntList": "Bu model listede yok.",
     "modelIsntReady": "Model henüz hazır değil.",
     "noAnswerFromTheModel": "Modelden cevap gelmedi.",

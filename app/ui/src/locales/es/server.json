@@ -740,6 +740,8 @@
     "downloadAModelFirst": "Primero descarga un modelo.",
     "downloadThatModelFirst": "Primero descarga ese modelo.",
     "itsStillDownloading": "Todavía se está descargando.",
+    "linuxSetUpFailed": "No se pudo configurar la Conversación con IA en el servidor ({{reason}}). Intenta de nuevo.",
+    "linuxTurnOffFailed": "No se pudo desactivar la Conversación con IA en el servidor ({{reason}}). Intenta de nuevo.",
     "modelIsntList": "Ese modelo no está en la lista.",
     "modelIsntReady": "El modelo todavía no está listo.",
     "noAnswerFromTheModel": "El modelo no respondió.",

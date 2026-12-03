@@ -712,6 +712,8 @@
     "downloadAModelFirst": "Download a model first.",
     "downloadThatModelFirst": "Download that model first.",
     "itsStillDownloading": "It's still downloading.",
+    "linuxSetUpFailed": "Couldn't set up AI Conversation on the server ({{reason}}). Try again.",
+    "linuxTurnOffFailed": "Couldn't turn off AI Conversation on the server ({{reason}}). Try again.",
     "modelIsntList": "That model isn't in the list.",
     "modelIsntReady": "The model isn't ready yet.",
     "noAnswerFromTheModel": "No answer from the model.",

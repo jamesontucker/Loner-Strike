@@ -712,6 +712,8 @@
     "downloadAModelFirst": "Lade zuerst ein Modell herunter.",
     "downloadThatModelFirst": "Lade zuerst dieses Modell herunter.",
     "itsStillDownloading": "Es wird noch heruntergeladen.",
+    "linuxSetUpFailed": "KI-Gespräche konnten auf dem Server nicht eingerichtet werden ({{reason}}). Versuch es nochmal.",
+    "linuxTurnOffFailed": "KI-Gespräche konnten auf dem Server nicht ausgeschaltet werden ({{reason}}). Versuch es nochmal.",
     "modelIsntList": "Dieses Modell ist nicht in der Liste.",
     "modelIsntReady": "Das Modell ist noch nicht bereit.",
     "noAnswerFromTheModel": "Keine Antwort vom Modell.",

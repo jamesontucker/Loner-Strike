@@ -684,6 +684,8 @@
     "downloadAModelFirst": "请先下载一个模型。",
     "downloadThatModelFirst": "请先下载这个模型。",
     "itsStillDownloading": "还在下载中。",
+    "linuxSetUpFailed": "无法在服务器上设置 AI 对话（{{reason}}）。请重试。",
+    "linuxTurnOffFailed": "无法在服务器上关闭 AI 对话（{{reason}}）。请重试。",
     "modelIsntList": "这个模型不在列表里。",
     "modelIsntReady": "模型还没准备好。",
     "noAnswerFromTheModel": "模型没有回复。",
