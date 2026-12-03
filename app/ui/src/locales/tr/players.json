@@ -141,7 +141,9 @@
   "teamName": {
     "t": "Teröristler",
     "ct": "Anti-Teröristler",
-    "spec": "İzleyiciler"
+    "spec": "İzleyiciler",
+    "prisoners": "Mahkumlar",
+    "guards": "Gardiyanlar"
   },
   "swapping": "Değiştiriliyor…",
   "switching": "Değiştiriliyor…",
@@ -183,7 +185,8 @@
     "bot": "bot",
     "god": "god",
     "noclip": "noclip",
-    "frozen": "donmuş"
+    "frozen": "donmuş",
+    "warden": "komutan"
   },
   "killFeed": {
     "died": "öldü",

@@ -141,7 +141,9 @@
   "teamName": {
     "t": "恐怖分子",
     "ct": "反恐精英",
-    "spec": "观察者"
+    "spec": "观察者",
+    "prisoners": "囚犯",
+    "guards": "狱警"
   },
   "swapping": "交换中…",
   "switching": "切换中…",
@@ -183,7 +185,8 @@
     "bot": "机器人",
     "god": "无敌",
     "noclip": "穿墙",
-    "frozen": "已冻结"
+    "frozen": "已冻结",
+    "warden": "狱长"
   },
   "killFeed": {
     "died": "死亡",

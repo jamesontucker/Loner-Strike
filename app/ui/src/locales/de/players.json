@@ -143,7 +143,9 @@
   "teamName": {
     "t": "Terroristen",
     "ct": "Counter-Terroristen",
-    "spec": "Zuschauer"
+    "spec": "Zuschauer",
+    "prisoners": "Gefangene",
+    "guards": "Wärter"
   },
   "swapping": "Tauscht…",
   "switching": "Wechselt…",
@@ -186,7 +188,8 @@
     "bot": "Bot",
     "god": "God",
     "noclip": "Noclip",
-    "frozen": "eingefroren"
+    "frozen": "eingefroren",
+    "warden": "Warden"
   },
   "killFeed": {
     "died": "starb",

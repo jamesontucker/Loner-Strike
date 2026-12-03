@@ -147,7 +147,9 @@
   "teamName": {
     "t": "Terroryści",
     "ct": "Antyterroryści",
-    "spec": "Widzowie"
+    "spec": "Widzowie",
+    "prisoners": "Więźniowie",
+    "guards": "Strażnicy"
   },
   "swapping": "Zamienianie…",
   "switching": "Przełączanie…",
@@ -192,7 +194,8 @@
     "bot": "bot",
     "god": "god",
     "noclip": "noclip",
-    "frozen": "zamrożony"
+    "frozen": "zamrożony",
+    "warden": "prowadzący"
   },
   "killFeed": {
     "died": "zginął",

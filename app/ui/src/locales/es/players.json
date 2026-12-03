@@ -145,7 +145,9 @@
   "teamName": {
     "t": "Terroristas",
     "ct": "Antiterroristas",
-    "spec": "Espectadores"
+    "spec": "Espectadores",
+    "prisoners": "Presos",
+    "guards": "Guardias"
   },
   "swapping": "Cambiando…",
   "switching": "Cambiando…",
@@ -189,7 +191,8 @@
     "bot": "bot",
     "god": "dios",
     "noclip": "noclip",
-    "frozen": "congelado"
+    "frozen": "congelado",
+    "warden": "Simon"
   },
   "killFeed": {
     "died": "murió",

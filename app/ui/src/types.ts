@@ -64,6 +64,8 @@ export type Player = {
   noclip: number;
   frozen: number;
   host: number;
+  /** Jailbreak's warden (older plugins leave it out) */
+  warden?: number;
   /** SteamID (STEAM_0:1:123), or STEAM_ID_LAN / BOT / VALVE_ID_LAN when there isn't one */
   steamid?: string;
 };
