@@ -278,7 +278,7 @@ mod tests {
         assert!(on.contains("gm_ai_model_slots 10\\ngm_ai_model \"127.0.0.1:27717\""), "{on}");
         assert!(on.contains("loner-strike/servers/a/cstrike/addons/amxmodx/data/gamemodes/chatty.cfg"), "{on}");
         let off = remote_sh(&e, false);
-        assert!(off.contains("systemctl disable --now lonerstrike-a-chatty") && off.contains("gm_ai_model \\\"\\\"") && off.contains("lonerstrike-*-chatty.service"), "{off}");
+        assert!(off.contains("systemctl disable --now lonerstrike-a-chatty") && off.contains("printf 'gm_ai_model \"\"\\n'") && off.contains("lonerstrike-*-chatty.service"), "{off}");
         // a big server is capped; a tiny one still gets 4
         assert_eq!(slots(&server("b", 27015, 32)), 12);
         assert_eq!(slots(&server("c", 27015, 2)), 4);
