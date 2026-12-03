@@ -233,12 +233,15 @@ pub fn tick(st: &Shared) {
             }
         }
     });
+    // turned off (Play's switch, or a server's): gm_ai_model and gm_ai_url cleared where this app
+    // set them, then forgotten, so the watch loop can go idle
     for (id, g) in &off {
-        let told = with_run(|r| r.model_set.contains(id) || r.cvar.get(id).is_some_and(|(v, _)| v != "||0"));
-        if told {
+        if with_run(|r| told_by_us(r, id)) {
             sync_cvar(st, id, g, false);
         }
     }
+    // (a game that stopped hosting can't be told: its cvars go with it)
+    with_run(|r| r.model_set.retain(|k| off.iter().chain(games.iter()).any(|(id, _)| id == k)));
     with_run(|r| r.cvar.retain(|k, _| games.iter().any(|(id, _)| id == k)));
     for (id, g) in &games {
         sync_cvar(st, id, g, true);
@@ -290,26 +293,55 @@ fn sync_cvar(st: &Shared, id: &str, g: &crate::game::Game, on: bool) {
     }
     let ours = with_run(|r| r.model_set.contains(id));
     if !model.is_empty() || ours {
-        if let Some(now) = read_cvar(g, "gm_ai_model") {
-            if !model.is_empty() {
-                // the layout run 8 was trained on, and one slot per bot (before the address, so the
-                // first ask already uses them)
-                let _ = g.rcon.send("gm_ai_model_fmt 8");
-                let _ = g.rcon.send(&format!("gm_ai_model_slots {slots}"));
-            }
-            if now != model {
-                let _ = g.rcon.send(&format!("gm_ai_model \"{model}\""));
-            }
-            with_run(|r| {
-                if model.is_empty() {
-                    r.model_set.remove(id);
-                } else {
-                    r.model_set.insert(id.to_string());
+        match read_cvar(g, "gm_ai_model") {
+            Some(now) => {
+                // (the format and slots are read first: only what differs is sent, so the
+                // console isn't filled with the same lines every 10 s)
+                let (fmt, have_slots) = if model.is_empty() { (None, None) } else { (read_cvar(g, "gm_ai_model_fmt"), read_cvar(g, "gm_ai_model_slots")) };
+                for cmd in model_commands(&now, fmt.as_deref(), have_slots.as_deref(), &model, slots) {
+                    let _ = g.rcon.send(&cmd);
                 }
-            });
+                with_run(|r| {
+                    if model.is_empty() {
+                        r.model_set.remove(id);
+                    } else {
+                        r.model_set.insert(id.to_string());
+                    }
+                });
+            }
+            // (a plugin without the cvar: nothing of ours to clear there)
+            None if model.is_empty() => {
+                with_run(|r| r.model_set.remove(id));
+            }
+            None => {}
         }
     }
     with_run(|r| r.cvar.insert(id.to_string(), (key, Instant::now())));
+}
+
+/// The console commands that bring a game's trained-model cvars to what's wanted, given what
+/// they are now (None: the plugin doesn't have that cvar, so it isn't sent). The layout run 8
+/// was trained on (fmt 8) and one slot per bot go before the address, so the first ask already
+/// uses them; with no model wanted only the address is cleared.
+fn model_commands(now_model: &str, now_fmt: Option<&str>, now_slots: Option<&str>, model: &str, slots: usize) -> Vec<String> {
+    let mut out = Vec::new();
+    if !model.is_empty() {
+        if now_fmt.is_some_and(|v| v.trim().parse::<f64>().ok() != Some(8.0)) {
+            out.push("gm_ai_model_fmt 8".to_string());
+        }
+        if now_slots.is_some_and(|v| v.trim().parse::<f64>().ok() != Some(slots as f64)) {
+            out.push(format!("gm_ai_model_slots {slots}"));
+        }
+    }
+    if now_model != model {
+        out.push(format!("gm_ai_model \"{model}\""));
+    }
+    out
+}
+
+/// Whether this app told a game where to ask (so turning it off there has something to clear).
+fn told_by_us(r: &Runner, id: &str) -> bool {
+    r.model_set.contains(id) || r.cvar.get(id).is_some_and(|(v, _)| v != "||0")
 }
 
 /// Every 2 seconds, from app start. Costs nothing while the feature is off and the Try
@@ -701,6 +733,39 @@ pub fn owner_routes() -> Router<Shared> {
         .route("/api/smartchat/try/start", post(api_try_start))
         .route("/api/smartchat/try/stop", post(api_try_stop))
         .route("/api/smartchat/try", post(api_try))
+}
+
+#[cfg(test)]
+mod sync_tests {
+    use super::*;
+
+    #[test]
+    fn model_cvars_only_sent_when_they_differ() {
+        let m = "127.0.0.1:27716";
+        // all set already: nothing (it used to send fmt and slots every 10 s)
+        assert!(model_commands(m, Some("8"), Some("11"), m, 11).is_empty());
+        assert!(model_commands(m, Some("8.000000"), Some("11.000000"), m, 11).is_empty(), "the same numbers written another way");
+        // what differs, fmt and slots before the address
+        assert_eq!(model_commands("", Some("0"), Some("4"), m, 11), vec!["gm_ai_model_fmt 8".to_string(), "gm_ai_model_slots 11".into(), format!("gm_ai_model \"{m}\"")]);
+        assert_eq!(model_commands(m, Some("8"), Some("4"), m, 11), vec!["gm_ai_model_slots 11".to_string()]);
+        // a plugin without those cvars: not sent
+        assert_eq!(model_commands("", None, None, m, 6), vec![format!("gm_ai_model \"{m}\"")]);
+        // turned off: only the address is cleared
+        assert_eq!(model_commands(m, Some("8"), Some("11"), "", 0), vec!["gm_ai_model \"\"".to_string()]);
+        assert!(model_commands("", None, None, "", 0).is_empty());
+    }
+
+    #[test]
+    fn turning_off_clears_only_where_this_app_told() {
+        let mut r = Runner::default();
+        assert!(!told_by_us(&r, "local"));
+        r.cvar.insert("local".into(), ("127.0.0.1:8027||0".into(), Instant::now()));
+        assert!(told_by_us(&r, "local"), "gm_ai_url was set");
+        r.cvar.insert("s1".into(), ("||0".into(), Instant::now()));
+        assert!(!told_by_us(&r, "s1"), "told nothing");
+        r.model_set.insert("s2".into());
+        assert!(told_by_us(&r, "s2"), "gm_ai_model was set");
+    }
 }
 
 #[cfg(test)]
