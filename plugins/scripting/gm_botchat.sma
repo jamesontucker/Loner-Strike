@@ -10976,7 +10976,7 @@ model_check_init()
 		"^^\W*(how )?(\d{1,3})\b(?!\s*(hp|health|min|sec|s\b|k\b|-|\$|left|alive|v\d|on\b|vs))" }
 	for (new i = 0; i < 6; i++)
 		g_RxNum[i] = regex_compile(NUM[i], ret, err, charsmax(err), "i")
-	g_RxScore = regex_compile("\b(\d{1,2})\s?-\s?(\d{1,2})\b(?!\s*(hp|kills?|deaths?|min|sec))", ret, err, charsmax(err), "i")
+	g_RxScore = regex_compile("\b(\d{1,2})\s?-\s?(\d{1,2})\b(?!\s*(hp|kills?|deaths?|min|sec))(\s*(for|to)?\s*(us|them)\b)?", ret, err, charsmax(err), "i")
 	g_RxUp = regex_compile("\b(we'?re|we are|were|we r|we|us)\s+(up|ahead|winning|leading|lead|in the lead|on top|carrying)\b|\bwe got this easy\b", ret, err, charsmax(err), "i")
 	g_RxDown = regex_compile("\b(we'?re|we are|were|we r|we|us)\s+(down|behind|losing|getting (rolled|stomped|owned|smoked))\b", ret, err, charsmax(err), "i")
 	g_RxEven = regex_compile("\b(we'?re|we are|were|we|its|it'?s|score)\s+(even|tied|level)\b", ret, err, charsmax(err), "i")
@@ -11081,6 +11081,14 @@ bool:model_check_facts(bot, const said[], why[], len)
 			if (!((a == us && b == them) || (a == them && b == us) || (a == pus && b == pthem) || (a == pthem && b == pus)))
 			{
 				formatex(why, len, "score %d-%d vs %d-%d", a, b, us, them)
+				return true
+			}
+			// ("9-3 for us": the first number is ours)
+			new side[8]
+			regex_substr(g_RxScore, 6, side, charsmax(side))
+			if (side[0] && a != b && ((side[0] == 'u' && a != us && a != pus) || (side[0] == 't' && a != them && a != pthem)))
+			{
+				formatex(why, len, "score %d-%d %s vs %d-%d", a, b, side, us, them)
 				return true
 			}
 		}
