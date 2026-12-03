@@ -430,3 +430,27 @@ Brain ls-ze2 `981982b`, `883c65c`:
   on the train after 300 s. Next: the jump-up stair, and the spawn hall's boosts (45 tries vs 9 up in this run).
 - safe: a walk trigger is now walked into from a spot where a standing body reaches it. Its humans got up to
   (1800 -300, z 250), by the trigger-broken wall at (1904 -312). Not confirmed that the wall went.
+
+## Round 15: moon's stairs, safe's wall, regression set
+
+Brain ls-ze2 `3ef7479`, `1ceb098`:
+
+- moon's jump-step stair: the stock path-following only jumps at NAV_JUMP areas, and the hops linked after the nav
+  is read (the far side's 30-unit steps) were never jumped. ZE humans now jump when the path's next spot (its floor
+  found by a player's hull) is a jump-high step within 80 units. v79 sim: samples stuck at the stair 908 -> 201,
+  boosts 175 up in 834 tries. The next stall is a raised bowl at (2675 -1200, feet ~-90) above areas at -256/-288,
+  where the way on drops. Not looked into yet.
+- Boosts: the climber got onto the base and the base never stood. In this engine a player on its head blocks its
+  standing up. Capping boosts at 100 (a crouched base plus a crouch-jump) made both moon and safe worse, so it's
+  back to 132 and the base doesn't try to stand any more.
+- safe's trigger-broken wall does break. Fire log (bot_ls_fire_log) in the v80 run: `breakable` fired by trigger
+  `*30` 4 times, `def0` (the defense walls) twice. The humans still die past it around (1000..1250 -500..-250).
+  Boosts there: 0 up in 420 tries that run.
+- blackmesa (v81, 30 min, 8 rounds): most infections in the first 6,000 units (spawn to the balcony), only one
+  past 8,000. This run's losses were early, not the last third. Not worked on this round.
+- Regression set (about 10+ rounds per map, v80):
+  - glacial_dp 7/19
+  - glacial_1 5/20
+  - keep 1/12
+  No regression.
+- Servers restored. No new navs.
