@@ -4673,6 +4673,34 @@ name_score(const msg[], id)
 		best = max(best, typo_score(msg, parts[p]))
 		best = max(best, short_score(msg, parts[p]))
 	}
+	// a word of the name with digits in it, typed as it is ("br1ck", "p0k3r", "boris5"): the letter
+	// parts alone ("br", "ck") are too short to count
+	if (best < 3)
+	{
+		new name[32], w[24], k
+		base_name(id, name, charsmax(name))
+		strtolower(name)
+		for (new i = 0; ; i++)
+		{
+			new c = name[i]
+			if (c && isalnum(c))
+			{
+				if (k < charsmax(w))
+					w[k++] = c
+				continue
+			}
+			w[k] = 0
+			new bool:digit
+			for (new j = 0; j < k; j++)
+				if (isdigit(w[j]))
+					digit = true
+			if (k >= 3 && digit && word_in(msg, w))
+				best = max(best, 3)
+			k = 0
+			if (!c)
+				break
+		}
+	}
 	return best
 }
 
@@ -9143,7 +9171,15 @@ heard_line(id, const said[], bool:team, bool:typed)
 	if (heard_intents(id, msg, to, team, typed))
 		return
 	new section[24]
-	classify(msg, section, charsmax(section))
+	// (what it's about, without the name: "[eZ] Zeus! b is open" isn't an "ez")
+	if (to)
+	{
+		new body[128]
+		strip_names(id, msg, body, charsmax(body))
+		classify(body, section, charsmax(section))
+	}
+	else
+		classify(msg, section, charsmax(section))
 	// answering the bot that was just talking to them
 	if (continue_thread(id, msg, section, to, team))
 	{
@@ -10924,6 +10960,7 @@ bool:model_tag_ok(bot, const tag[])
 // ---- round 3: checking the model's words against the game ----------------------------------
 new Regex:g_RxAccept, Regex:g_RxRefuse, Regex:g_RxNum[6], Regex:g_RxScore, Regex:g_RxUp, Regex:g_RxDown, Regex:g_RxEven
 new Regex:g_RxSideUp, Regex:g_RxRound, Regex:g_RxAtSite, Regex:g_RxSayDead, Regex:g_RxSayAlive, Regex:g_RxLead
+new Regex:g_RxDeadDo, Regex:g_RxMyBomb
 new Regex:g_RxAsk[11], Regex:g_RxDo[11]
 // the orders a yes in words can stand for, in [can]'s names (asked: what the person's line asks for;
 // said: what the bot's words say it'll do)
@@ -10933,7 +10970,7 @@ model_check_init()
 {
 	new ret, err[128]
 	// (chatty/gen/cmdlike.py ACCEPT / REFUSE)
-	g_RxAccept = regex_compile("^^(ok+|okay|k+|kk|sure|ya+|yea+h?|yes+|yep|np|omw|on it|got it|will do|roger|fine|alright|aight|copy|coming)\b|\b(holding|following|on my way|omw|im coming|i'?m coming|coming|ill (hold|follow|cover|come|go|drop|plant|wait|watch|stay|defuse|jump|spray|crouch)|i (hold|follow|cover|wait|watch|stay|come) |waiting|on (ur|your) six|right behind|behind (u|you|ya|them)|got (ur|your) back|dropping|planting|defusing|going (to )?[ab]\b|on the way|here i come|be right there|sticking with|watching (ur|your|the) (back|flank|six))", ret, err, charsmax(err), "i")
+	g_RxAccept = regex_compile("^^(ok+|okay|k+|kk|sure|ya+|yea+h?|yes+|yep|np|omw|on it|got it|will do|roger|fine|alright|aight|copy|coming)\b|\b(holding|following|on my way|omw|im coming|i'?m coming|coming|ill (hold|follow|cover|come|go|drop|plant|wait|watch|stay|defuse|jump|spray|crouch)|i (hold|follow|cover|wait|watch|stay|come) |waiting|on (ur|your) six|right behind|behind (u|you|ya|them)|got (ur|your) back|dropping|planting|defusing|going (to )?[ab]\b|i go (to )?[ab]\b|on the way|here i come|be right there|sticking with|with (u|you|ya)\b|on (u|you)\b|watching (ur|your|the) (back|flank|six))", ret, err, charsmax(err), "i")
 	g_RxRefuse = regex_compile("\b(no+|nah+|nope|cant|can't|wont|won't|not now|later|busy|1 sec|one sec|do it (urself|yourself)|yourself|ur self|no way|dead)\b", ret, err, charsmax(err), "i")
 	static const ASK[11][] = {
 		"\b(follow me|cover me|come with me|stick with me|back me( up)?|backup|watch my back|cover my back|guard me|escort me|stay with me|group up|on me|with me|bodyguard|tag along|trade me|push with me|peek with me|next to me|by my side|dont leave me|alone here)\b",
@@ -10986,6 +11023,9 @@ model_check_init()
 	g_RxAtSite = regex_compile("\b(im|i'?m|i am)\s+(on|at|in)\s+(a|b)\b(?!\w)|^^(a|b)\s*,", ret, err, charsmax(err), "i")
 	g_RxSayDead = regex_compile("\b(im|i'?m|i am)\s+(already\s+)?dead\b(?! tired)", ret, err, charsmax(err), "i")
 	g_RxSayAlive = regex_compile("\b(im|i'?m|i am)\s+(still\s+)?alive\b", ret, err, charsmax(err), "i")
+	// dead, talking as if it's in the round ("i hold", "holding a", "i stay"); the bomb, as a CT
+	g_RxDeadDo = regex_compile("\b(i'?ll|ill|i|im|i'?m)\s+(hold|stay|cover|camp|follow|watch|wait|go|push|rush|holding|camping|staying|covering|watching|waiting|going)\b|^^(holding|camping|staying|covering|watching|waiting)\b|\b(holding|camping) (a|b|mid|long|short|here|it)\b|\b(camping|staying) (again|here|there)\b", ret, err, charsmax(err), "i")
+	g_RxMyBomb = regex_compile("\b(i|im|i'?m|just)\s+(planted|planting|holding (the )?(bomb|c4)|have (the )?(bomb|c4)|got (the )?(bomb|c4)|carry(ing)? (the )?(bomb|c4))\b|\b(holding|carrying) (the )?(bomb|c4)\b", ret, err, charsmax(err), "i")
 	if (g_RxAccept < REGEX_OK || g_RxRefuse < REGEX_OK || g_RxScore < REGEX_OK || g_RxAtSite < REGEX_OK || g_RxRound < REGEX_OK)
 		log_amx("gm_ai_model: fact check doesn't compile (%s)", err)
 }
@@ -11166,6 +11206,16 @@ bool:model_check_facts(bot, const said[], why[], len)
 	if (!alive && regex_match_c(low, g_RxSayAlive, ret) > 0)
 	{
 		copy(why, len, "says alive")
+		return true
+	}
+	if (!alive && g_RxDeadDo > REGEX_NO_MATCH && regex_match_c(low, g_RxDeadDo, ret) > 0)
+	{
+		copy(why, len, "acts while dead")
+		return true
+	}
+	if (get_user_team(bot) == 2 && g_RxMyBomb > REGEX_NO_MATCH && regex_match_c(low, g_RxMyBomb, ret) > 0)
+	{
+		copy(why, len, "bomb as a ct")
 		return true
 	}
 	return false
