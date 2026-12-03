@@ -46,7 +46,8 @@ fn packed_len(archive: &Path) -> u64 {
 /// Where each kind of file belongs inside cstrike/, and which extensions are allowed there.
 fn content_exts(dir: &str) -> Option<&'static [&'static str]> {
     Some(match dir {
-        "maps" => &[".bsp", ".nav", ".txt", ".res"],
+        // (.lsh: map hints for the bot brain, plain text; tools/hints.rs)
+        "maps" => &[".bsp", ".nav", ".txt", ".res", ".lsh"],
         "gfx" => &[".tga", ".bmp"],
         "models" => &[".mdl"],
         "sound" => &[".wav", ".mp3"],
