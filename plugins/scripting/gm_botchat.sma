@@ -146,6 +146,7 @@ native hb_bot_hacker(id)
 #define TASK_STOP    8200                 // standing still to type (+ slot)
 #define TASK_RAGEQUIT 2100000             // a rage quit (+ userid)
 #define MAX_PENDING  16
+#define FACTS_N      8     // g_AiFact: hp, kills, deaths, money, us, them, round, alive
 #define MAX_CHAIN    3
 
 new g_pAskTest		// gm_botchat_test (the bot simulation only)
@@ -241,6 +242,7 @@ new g_CtxPlace[32], g_CtxWeapon[16], g_CtxCarrier[32], bool:g_CtxHs, g_CtxOther
 // ... and for answers to questions: the bot's money, gun, health, enemies left, how long ago
 // something was seen, where it's going
 new g_CtxMoney[16], g_CtxGun[24], g_CtxHp[8], g_CtxLeft[8], g_CtxAgo[16], g_CtxSite[16]
+new g_CtxKills[8]
 
 // ---- questions and requests (state) ----
 #define TASK_WATCH    8490                // who sees whom, who stands still (once a second)
@@ -292,6 +294,8 @@ new Float:g_KysAt                           // the last "kys" a bot went along w
 new bool:g_KysDone[33]
 new g_AiAction[33][12]                      // what the model said the bot should do
 new g_AiCan[33][96]                         // the trained model's [can] list when it was asked (" follow hold ...")
+new g_AiAsked[33][128]                      // the line it answers, as that person typed it
+new g_AiFact[33][FACTS_N]                   // its facts when it was asked (model_check_facts)
 // how people play, for the bots to notice: awp kills this map, standing still since,
 // bunnyhops seen, kills this round, the last thing said about them (a bit per kind)
 new g_AwpKills[33], Float:g_StillSince[33], Float:g_StillAt[33][3], g_Bhops[33], g_SaidAbout[33]
@@ -356,6 +360,11 @@ new g_AiPromptN[33], g_AiCacheN[33]
 #define MODEL_SLOTS 2
 #define TASK_WARM 2100000
 new g_HumanMsg[128]                 // what the person typed, as they typed it
+// (round 3) a line to a bot that was still answering someone: it waits for that bot (one per person)
+#define TASK_DEFER 8830
+#define DEFER_MAX  10.0
+new g_DeferText[33][128], bool:g_DeferTeam[33], bool:g_DeferTyped[33], bool:g_DeferTest[33], g_DeferUser[33], g_DeferTo[33]
+new Float:g_DeferAt[33], bool:g_Replaying, bool:g_LineTeam, bool:g_LineTyped, g_LineIntents
 
 // The rules over lines (docs/bot-people.md): a line's conditions say who would say it and
 // when; the most specific one that fits wins. Per-line cooldowns, once-a-map lines, and
@@ -2344,7 +2353,8 @@ bool:ctx_ok(const text[])
 		return false
 	if ((contain(text, "{money}") != -1 && !g_CtxMoney[0]) || (contain(text, "{gun}") != -1 && !g_CtxGun[0])
 		|| (contain(text, "{hp}") != -1 && !g_CtxHp[0]) || (contain(text, "{left}") != -1 && !g_CtxLeft[0])
-		|| (contain(text, "{ago}") != -1 && !g_CtxAgo[0]) || (contain(text, "{site}") != -1 && !g_CtxSite[0]))
+		|| (contain(text, "{ago}") != -1 && !g_CtxAgo[0]) || (contain(text, "{site}") != -1 && !g_CtxSite[0])
+		|| (contain(text, "{kills}") != -1 && !g_CtxKills[0]))
 		return false
 	if (contain(text, "{nextmap}") != -1)
 	{
@@ -2362,7 +2372,7 @@ bool:uses_state(const text[])
 		|| contain(text, "{us}") != -1 || contain(text, "{diff}") != -1 || contain(text, "{timeleft}") != -1
 		|| contain(text, "{nextmap}") != -1 || contain(text, "{hs}") != -1 || contain(text, "{money}") != -1
 		|| contain(text, "{gun}") != -1 || contain(text, "{hp}") != -1 || contain(text, "{left}") != -1
-		|| contain(text, "{ago}") != -1 || contain(text, "{site}") != -1
+		|| contain(text, "{ago}") != -1 || contain(text, "{site}") != -1 || contain(text, "{kills}") != -1
 }
 
 // The game state in a line, as people would put it ("b", "deag", "7 5", "3 min")
@@ -2380,6 +2390,7 @@ fill_state(id, text[], len)
 	replace_string(text, len, "{left}", g_CtxLeft)
 	replace_string(text, len, "{ago}", g_CtxAgo)
 	replace_string(text, len, "{site}", g_CtxSite)
+	replace_string(text, len, "{kills}", g_CtxKills)
 	new team = get_user_team(id)
 	if (team == 1 || team == 2)
 	{
@@ -4922,6 +4933,17 @@ resolve_state(section[], len, human, bot)
 		formatex(g_CtxHp, charsmax(g_CtxHp), "%d", hp)
 		copy(section, len, !hp ? "r_dead" : hp >= 100 ? "r_hp_full" : hp < 35 ? "r_hp_low" : "r_hp")
 	}
+	else if (equal(section, "r_kills"))
+	{
+		new k = max(get_user_frags(bot), 0)
+		formatex(g_CtxKills, charsmax(g_CtxKills), "%d", k)
+		copy(section, len, !k ? "r_kills_none" : k >= 15 ? "r_kills_many" : "r_kills")
+	}
+	else if (equal(section, "r_armor"))
+	{
+		new CsArmorType:at, ar = is_user_alive(bot) ? cs_get_user_armor(bot, at) : 0
+		copy(section, len, !is_user_alive(bot) ? "r_dead" : ar <= 0 ? "r_armor_none" : at == CS_ARMOR_VESTHELM ? "r_armor_helm" : "r_armor")
+	}
 	else if (equal(section, "r_left"))
 	{
 		new n
@@ -5012,7 +5034,7 @@ resolve_state(section[], len, human, bot)
 clear_state()
 {
 	g_CtxPlace[0] = g_CtxWeapon[0] = g_CtxCarrier[0] = 0
-	g_CtxMoney[0] = g_CtxGun[0] = g_CtxHp[0] = g_CtxLeft[0] = g_CtxAgo[0] = g_CtxSite[0] = 0
+	g_CtxMoney[0] = g_CtxGun[0] = g_CtxHp[0] = g_CtxLeft[0] = g_CtxAgo[0] = g_CtxSite[0] = g_CtxKills[0] = 0
 	g_CtxHs = false
 }
 
@@ -5027,6 +5049,12 @@ bool:answer(bot, const what[], human, bool:team, Float:extra, bool:quiet = false
 	resolve_state(section, charsmax(section), human, bot)
 	g_CtxOther = human
 	new bool:ok = pick_line(bot, section, text, charsmax(text), true)
+	// called by name with something heard_intents didn't take as a request: never a plain "yes"
+	// or "ok" (it would be a yes to nothing, or to bait); "yes?" and "what" are fine
+	for (new tries = 0; ok && tries < 6 && equal(section, "r_named") && bare_yes(text); tries++)
+		ok = pick_line(bot, section, text, charsmax(text), true)
+	if (ok && equal(section, "r_named") && bare_yes(text))
+		copy(text, charsmax(text), "?")
 	g_CtxOther = 0
 	if (g_Tracing && ok)
 	{
@@ -5057,6 +5085,24 @@ bool:answer(bot, const what[], human, bool:team, Float:extra, bool:quiet = false
 		return false
 	queue(bot, human, text, 1, team, extra + typing_time(text, 1.2, 3.0), section, quiet)
 	return true
+}
+
+// A line that says yes to something ("ya", "yes {other}", "ok", "sure", "omw"), not a "yes?"
+bool:bare_yes(const text[])
+{
+	if (contain(text, "?") != -1)
+		return false
+	new w[12], i, k
+	while (text[i] == ' ')
+		i++
+	while (text[i] && text[i] != ' ' && text[i] != ',' && text[i] != '.' && text[i] != '!' && k < charsmax(w))
+		w[k++] = tolower(text[i++])
+	w[k] = 0
+	static const YES[][] = { "ya", "yes", "yep", "yeah", "yea", "ye", "ok", "okay", "k", "kk", "sure", "np", "omw", "roger", "aight", "alright", "fine", "coming" }
+	for (new j = 0; j < sizeof YES; j++)
+		if (equal(w, YES[j]))
+			return true
+	return false
 }
 
 // A bot said something to a person: that's a thread they may carry on
@@ -5166,6 +5212,8 @@ enum
 {
 	I_NONE,
 	I_MONEY, I_GUN, I_WHOHAS, I_HP, I_LEFT, I_SEEN, I_WHEREYOU, I_BOMB, I_SURE,
+	// "how many kills u got", "do u have armor"
+	I_KILLS, I_ARMOR,
 	// "what do they have", "are they eco": what the team has seen them carry this round
 	I_THEIRS,
 	// what someone saw ("two long", "awp mid"): told to the team, not asked of anyone
@@ -5403,7 +5451,7 @@ round_kind(id, out[], len)
 // Answers that are facts: the written line says them (a model might get the number wrong)
 bool:factual(const section[])
 {
-	static const FACTS[][] = { "r_money", "r_gun", "r_hp", "r_left", "r_whereme", "r_whohas", "r_req_", "r_kys", "r_dead", "r_sure", "r_where_unknown", "drop_no", "drop_broke", "r_whokilled",
+	static const FACTS[][] = { "r_money", "r_gun", "r_hp", "r_kills", "r_armor", "r_left", "r_whereme", "r_whohas", "r_req_", "r_kys", "r_dead", "r_sure", "r_where_unknown", "drop_no", "drop_broke", "r_whokilled",
 		"r_plant", "r_givebomb", "r_bomb_come", "r_bomb_almost", "r_bomb_notme", "r_bomb_none" }
 	for (new i = 0; i < sizeof FACTS; i++)
 		if (equal(section, FACTS[i], strlen(FACTS[i])))
@@ -6558,7 +6606,8 @@ clause_intent(id, const c[], &arg, place[], plen)
 	}
 	// letting it go again
 	static const FREE[][] = { "stop following", "dont follow", "go ahead", "you can go", "carry on", "nvm", "never mind",
-		"nevermind", "forget it", "dont wait", "stop waiting", "no need to wait", "do your thing", "go do your thing" }
+		"nevermind", "forget it", "dont wait", "stop waiting", "no need to wait", "do your thing", "go do your thing",
+		"do your own thing", "your own thing", "do whatever you want", "do what you want", "play your own game", "you are free", "your free" }
 	if (any_in(c, FREE, sizeof FREE))
 		return I_RELEASE
 	static const STAYPUT[][] = { "dont move", "dont push", "dont go", "dont peek" }
@@ -6636,6 +6685,14 @@ clause_intent(id, const c[], &arg, place[], plen)
 		|| phrase_is(c, "you ok")) && !word_in(c, "im") && !word_in(c, "i am") && !word_in(c, "i have")
 		&& (q || word_in(c, "how") || word_in(c, "your") || word_in(c, "you") || words <= 2))
 		return I_HP
+	// kills ("how many kills u got", "whats ur k/d"), armor ("do u have armor", "u got a vest?")
+	if ((word_in(c, "kills") || word_in(c, "frags") || word_in(c, "kd") || word_in(c, "k/d")) && !word_in(c, "they") && !word_in(c, "he") && !word_in(c, "nice")
+		&& !word_in(c, "im") && !word_in(c, "i have") && !word_in(c, "i got") && (q || word_in(c, "how many") || word_in(c, "your") || word_in(c, "you")))
+		return I_KILLS
+	if ((word_in(c, "armor") || word_in(c, "armour") || word_in(c, "kevlar") || word_in(c, "vest") || word_in(c, "helmet")) && !word_in(c, "they")
+		&& !word_in(c, "im") && !word_in(c, "i have") && !word_in(c, "i got") && !word_in(c, "buy") && !word_in(c, "need")
+		&& (q || word_in(c, "you") || word_in(c, "your")))
+		return I_ARMOR
 	// enemies left
 	static const LEFT[][] = { "how many left", "how many alive", "how many are left", "how many enemies", "how many of them",
 		"how many remain", "whos left", "who is left", "anyone left", "how many t", "how many ct", "how many ts", "how many cts",
@@ -6788,6 +6845,91 @@ named_bots(const c[], out[], max, speaker)
 	return n
 }
 
+// A clause without the bot names it starts or ends with ("chen_se crouch", "@Mikko flank", "a chair
+// flank", "go b dodox"): the words at either end that are a named bot's name (or its parts), while
+// something is left
+strip_names(id, const c[], out[], len)
+{
+	copy(out, len, c)
+	new names[4], nn = named_bots(c, names, 4, id)
+	for (new guard = 0; guard < 8; guard++)
+	{
+		trim(out)
+		new l = strlen(out), sp = -1, last = -1
+		for (new i = 0; i < l; i++)
+			if (out[i] == ' ')
+			{
+				if (sp < 0)
+					sp = i
+				last = i
+			}
+		if (sp < 0)
+			return
+		new w[32]
+		copy(w, min(sp, charsmax(w)), out)
+		if (name_word(w, names, nn))
+		{
+			copy(out, len, out[sp + 1])
+			continue
+		}
+		copy(w, charsmax(w), out[last + 1])
+		if (name_word(w, names, nn))
+		{
+			out[last] = 0
+			continue
+		}
+		return
+	}
+}
+
+// One word of a bot's name, as typed ("chen_se", "mikko,", "@dodo:", "[nl]", "mikk"): every
+// letter run in it is a part of one of these bots' names, or it's a short form of the name
+bool:name_word(const word[], const bots[], nb)
+{
+	for (new b = 0; b < nb; b++)
+	{
+		new parts[4][24], np = name_parts(bots[b], parts, 4)
+		new bool:all = true, runs, i
+		while (word[i])
+		{
+			while (word[i] && !isalpha(word[i]))
+				i++
+			new run[24], k
+			while (word[i] && isalpha(word[i]))
+			{
+				if (k < charsmax(run))
+					run[k++] = tolower(word[i])
+				i++
+			}
+			run[k] = 0
+			if (!k)
+				break
+			runs++
+			new bool:part
+			for (new p = 0; p < np; p++)
+				if (equal(run, parts[p]))
+					part = true
+			if (!part)
+				all = false
+		}
+		if (runs && all)
+			return true
+		if (name_score(word, bots[b]) >= 2)
+			return true
+		// (a word of the name as it is: a clan tag, "<<OGs>>", "{KoS}")
+		new full[64], tok[32]
+		get_user_name(bots[b], full, charsmax(full))
+		strtolower(full)
+		while (full[0])
+		{
+			strtok2(full, tok, charsmax(tok), full, charsmax(full), ' ', TRIM_FULL)
+			if (tok[0] && equal(tok, word))
+				return true
+		}
+	}
+	return false
+}
+
 // The things one line asks for, in order, three at most ("money? and cover me"), and who each
 // is for: the bots named in that part, or named just before it ("mike and dave follow me")
 parse_intents(id, const msg[], list[3], args[3], places[3][32], targets[3][4], ntargets[3])
@@ -6813,8 +6955,13 @@ parse_intents(id, const msg[], list[3], args[3], places[3][32], targets[3][4], n
 		if (!clause[0])
 			continue
 		new names[4], nn = named_bots(clause, names, 4, id)
-		new arg, place[32]
-		new it = clause_intent(id, clause, arg, place, charsmax(place))
+		new arg, place[32], body[128]
+		// (read without the names it starts or ends with: "chen_se crouch" is "crouch", "Mikko flank" is "flank")
+		if (nn)
+			strip_names(id, clause, body, charsmax(body))
+		else
+			copy(body, charsmax(body), clause)
+		new it = clause_intent(id, body, arg, place, charsmax(place))
 		if (it == I_NONE)
 		{
 			// just names: they're who the next part is for
@@ -6856,6 +7003,7 @@ bool:heard_intents(id, const msg[], to, bool:team, bool:typed)
 {
 	new list[3], args[3], places[3][32], targets[3][4], ntargets[3]
 	new n = parse_intents(id, msg, list, args, places, targets, ntargets)
+	g_LineIntents = n
 	if (!n)
 		return false
 	new you = to ? 0 : you_bot(id, msg, team)
@@ -6873,7 +7021,7 @@ bool:heard_intents(id, const msg[], to, bool:team, bool:typed)
 	new Float:now = get_gametime()
 	for (new b = 1; b <= MaxClients; b++)
 		g_WasBusy[b] = is_user_connected(b) && is_user_bot(b) && named_busy(b, now)
-	static const INAME[][] = { "none", "money", "gun", "whohas", "hp", "left", "seen", "whereyou", "bomb", "sure", "theirs", "info",
+	static const INAME[][] = { "none", "money", "gun", "whohas", "hp", "left", "seen", "whereyou", "bomb", "sure", "kills", "armor", "theirs", "info",
 		"drop", "release", "follow", "hold", "goto", "come", "spray", "jump", "crouch", "kys", "plant", "givebomb",
 		"buycall", "util", "fake", "defuse", "buyfor" }
 	new Float:extra = 0.0, handled
@@ -6962,7 +7110,7 @@ pick_mate(human, it, arg, not = 0)
 		if (i == not || i == human || !is_user_connected(i) || !is_user_bot(i) || get_user_team(i) != t || bot_afk(i) || g_AiState[i] || !can_answer(i, human))
 			continue
 		new bool:alive = bool:is_user_alive(i)
-		if (!alive && it != I_MONEY && it != I_LEFT && it != I_SEEN && it != I_BOMB)
+		if (!alive && it != I_MONEY && it != I_LEFT && it != I_SEEN && it != I_BOMB && it != I_KILLS)
 			continue
 		if (it == I_WHOHAS && !(alive && has_item(i, arg)))
 			continue
@@ -7027,10 +7175,17 @@ Float:question(id, to, it, arg, Float:extra)
 	}
 	if (it == I_THEIRS)
 		return theirs_heard(id, to, extra)
-	static const SEC[][] = { "", "r_money", "r_gun", "r_whohas_me", "r_hp", "r_left", "r_where", "r_whereme", "r_bomb" }
-	static const Float:CHANCE[] = { 0.0, 0.75, 0.7, 0.85, 0.75, 0.6, 0.7, 0.75, 0.65 }
+	static const SEC[][] = { "", "r_money", "r_gun", "r_whohas_me", "r_hp", "r_left", "r_where", "r_whereme", "r_bomb", "", "r_kills", "r_armor" }
+	static const Float:CHANCE[] = { 0.0, 0.75, 0.7, 0.85, 0.75, 0.6, 0.7, 0.75, 0.65, 0.0, 0.7, 0.7 }
 	new Float:chance = CHANCE[it]
 	new bot = to
+	// (round 3) asked by name while it's still answering someone else: the question waits for it
+	if (bot && g_WasBusy[bot] && can_answer(bot, id) && g_LineIntents == 1 && get_user_team(bot) == t && defer_line(id, bot, g_LineTeam, g_LineTyped))
+	{
+		trace_bot(bot)
+		trace_add(g_TrDecision, charsmax(g_TrDecision), "waits")
+		return 1.0
+	}
 	// one who can't be heard (dead, to someone alive), or still typing, leaves it to the others
 	if (bot && (!can_answer(bot, id) || g_WasBusy[bot]))
 		bot = 0
@@ -7086,7 +7241,7 @@ Float:question(id, to, it, arg, Float:extra)
 	g_HeardRunAt = now
 	g_NextHeard = now + random_float(2.0, 4.0)
 	// asked to the team ("money?"): a couple of them answer
-	if (!to && (it == I_MONEY || it == I_GUN || it == I_HP || it == I_WHEREYOU) && random_float(0.0, 1.0) < 0.45 * (0.5 + 0.5 * personality()))
+	if (!to && (it == I_MONEY || it == I_GUN || it == I_HP || it == I_WHEREYOU || it == I_KILLS || it == I_ARMOR) && random_float(0.0, 1.0) < 0.45 * (0.5 + 0.5 * personality()))
 	{
 		new other = pick_mate(id, it, arg, bot)
 		if (other)
@@ -8838,6 +8993,70 @@ bool:named_busy(bot, Float:now)
 	return false
 }
 
+// A line to a bot that's busy answering: kept for it (the person's newest line; one that's been
+// waiting keeps its start, so nothing waits longer than DEFER_MAX)
+bool:defer_line(id, to, bool:team, bool:typed)
+{
+	new Float:now = get_gametime()
+	if (g_Replaying && g_DeferText[id][0])
+		return false
+	if (!g_Replaying || !g_DeferAt[id] || now - g_DeferAt[id] > DEFER_MAX)
+		g_DeferAt[id] = now
+	copy(g_DeferText[id], charsmax(g_DeferText[]), g_HumanMsg)
+	g_DeferTeam[id] = team
+	g_DeferTyped[id] = typed
+	g_DeferTest[id] = test_asker(id)
+	g_DeferUser[id] = get_user_userid(id)
+	g_DeferTo[id] = to
+	if (g_pAiModelLog && get_pcvar_num(g_pAiModelLog))
+	{
+		new n[32], b[32]
+		model_name(id, n, charsmax(n))
+		model_name(to, b, charsmax(b))
+		log_to_file("botchat_ai.log", "DEFER %s>%s: %s", n, b, g_HumanMsg)
+	}
+	if (!task_exists(TASK_DEFER))
+		set_task(0.25, "task_defer", TASK_DEFER, _, _, "b")
+	return true
+}
+
+// The lines waiting for a bot: answered once it's free, dropped after DEFER_MAX
+public task_defer()
+{
+	new Float:now = get_gametime(), left
+	for (new id = 1; id <= MaxClients; id++)
+	{
+		if (!g_DeferText[id][0])
+			continue
+		new to = g_DeferTo[id]
+		if (!is_user_connected(id) || get_user_userid(id) != g_DeferUser[id] || !is_user_connected(to) || now - g_DeferAt[id] > DEFER_MAX)
+		{
+			g_DeferText[id][0] = 0
+			g_DeferAt[id] = 0.0
+			continue
+		}
+		if (named_busy(to, now))
+		{
+			left++
+			continue
+		}
+		new text[128]
+		copy(text, charsmax(text), g_DeferText[id])
+		g_DeferText[id][0] = 0
+		g_Replaying = true
+		g_TestAsker = g_DeferTest[id] ? id : 0
+		heard_text(id, text, g_DeferTeam[id], g_DeferTyped[id])
+		g_TestAsker = 0
+		g_Replaying = false
+		if (g_DeferText[id][0])
+			left++
+		else
+			g_DeferAt[id] = 0.0
+	}
+	if (!left)
+		remove_task(TASK_DEFER)
+}
+
 // The bot standing in for a person in the simulation (gm_botchat_test 2): alive, on its team
 bool:test_asker(id)
 {
@@ -8895,10 +9114,14 @@ heard_line(id, const said[], bool:team, bool:typed)
 	if (!msg[0] || msg[0] == '/' || msg[0] == '!')
 		return
 	// nobody else saw it (muted or filtered), so no bot answers it
-	if (LibraryExists("gm_community", LibType_Library) && (typed ? gm_chat_blocked(id, msg) != 0 : (!g_NoVoiceBlocked && gm_voice_blocked(id, msg) != 0)))
+	if (!g_Replaying && LibraryExists("gm_community", LibType_Library) && (typed ? gm_chat_blocked(id, msg) != 0 : (!g_NoVoiceBlocked && gm_voice_blocked(id, msg) != 0)))
 		return
 	copy(g_HumanMsg, charsmax(g_HumanMsg), msg)
-	hist_add(id, msg, team ? get_user_team(id) : 0, -1, !typed)
+	g_LineTeam = team
+	g_LineTyped = typed
+	// (a line that waited for a busy bot is in the chat already)
+	if (!g_Replaying)
+		hist_add(id, msg, team ? get_user_team(id) : 0, -1, !typed)
 	normalize(msg)
 	// "timeleft", "nextmap": the server answers those itself
 	new first[16]
@@ -8906,7 +9129,7 @@ heard_line(id, const said[], bool:team, bool:typed)
 	if (equal(first, "timeleft") || equal(first, "nextmap") || equal(first, "currentmap") || equal(first, "thetime"))
 		return
 	new Float:now = get_gametime()
-	if (spamming(id, now))
+	if (!g_Replaying && spamming(id, now))
 	{
 		trace_add(g_TrDecision, charsmax(g_TrDecision), "spam")
 		return
@@ -8947,11 +9170,12 @@ heard_line(id, const said[], bool:team, bool:typed)
 		if (!to)
 			to = tker
 	}
-	// the one named is still typing: it doesn't queue a second line, and nobody answers for it
+	// the one named is still typing: nobody answers for it; the line waits until it's free (a few
+	// seconds at most, the newest line per person), so with two people talking neither is dropped
 	if (to && named_busy(to, now))
 	{
 		trace_bot(to)
-		trace_add(g_TrDecision, charsmax(g_TrDecision), "named busy")
+		trace_add(g_TrDecision, charsmax(g_TrDecision), defer_line(id, to, team, typed) ? "named busy, waits" : "named busy")
 		return
 	}
 	if (rate_capped(now) || (!to && now < g_NextHeard))
@@ -9971,6 +10195,9 @@ bool:model_team_line(bot, out[], len)
 	formatex(out, len, "[team] %dv%d alive", us, them)
 	new mode[24]
 	model_mode(mode, charsmax(mode))
+	// (round 3) the score from its side: the model got "ct 4 - t 5" the wrong way round
+	if (equal(mode, "classic") || equal(mode, "pistols") || equal(mode, "hns") || equal(mode, "deathrun"))
+		add(out, len, fmt(" ^xC2;^xB7; us %d them %d", g_Score[bt], g_Score[3 - bt]))
 	if (!g_Freeze && !g_RoundOver && g_RoundLiveAt > 0.0 && (equal(mode, "classic") || equal(mode, "pistols") || equal(mode, "hns")))
 	{
 		new left = floatround(get_cvar_float("mp_roundtime") * 60.0 - (get_gametime() - g_RoundLiveAt))
@@ -10371,10 +10598,62 @@ model_card_line(bot, out[], len)
 // The whole prompt, as fmt.build_prompt writes it
 model_prompt(bot, human, out[], len)
 {
-	new line[400], idx[HIST]
+	new line[400], idx[HIST], can[100]
 	new n = model_visible(bot, idx)
 	// (training saw 4 to 6 lines; 4 keeps the prompt short)
 	new window = 4
+	new me[32], hn[32]
+	model_name(bot, me, charsmax(me))
+	model_name(human, hn, charsmax(hn))
+	g_AiCan[bot][0] = 0
+	new bool:hascan = model_fmt() >= 7 && model_can_line(bot, human, can, charsmax(can))
+	// (round 3) the line it answers: the newest one from the person it answers, put last in [chat].
+	// Said to it by name with orders possible ([can]): that line alone - the order examples were
+	// taught with one line, and with older lines in view it answered those instead (soak run 7b).
+	// Otherwise the last lines, without that person's lines to other bots
+	new asked = -1, anyline = -1
+	for (new k = n - 1; k >= 0 && asked < 0; k--)
+	{
+		new i = idx[k]
+		if (g_HistId[i] != human || !equal(g_HistWho[i], hn))
+			continue
+		if (anyline < 0)
+			anyline = k
+		// (said to it, or to everyone: not a newer line that person said to another bot)
+		if (equal(g_HistTo[i], me) || equal(g_HistTo[i], "all") || equal(g_HistTo[i], "team"))
+			asked = k
+	}
+	if (asked < 0)
+		asked = anyline
+	copy(g_AiAsked[bot], charsmax(g_AiAsked[]), asked >= 0 ? g_HistText[idx[asked]] : g_HumanMsg)
+	new sel[HIST], ns
+	if (asked >= 0 && hascan && equal(g_HistTo[idx[asked]], me))
+	{
+		sel[ns++] = idx[asked]
+		window = 1
+	}
+	else
+	{
+		new tmp[HIST], nt
+		for (new k = n - 1; k >= 0 && nt < (asked >= 0 ? window - 1 : window); k--)
+		{
+			if (k == asked)
+				continue
+			new i = idx[k]
+			// (what that person asked other bots: answering it was the commonest wrong answer)
+			if (asked >= 0 && g_HistId[i] == human && !equal(g_HistTo[i], me) && !equal(g_HistTo[i], "all") && !equal(g_HistTo[i], "team"))
+				continue
+			// (nor what someone else asked it: that gets its own answer, to them)
+			if (asked >= 0 && g_HistId[i] != human && !g_HistBot[i] && equal(g_HistTo[i], me))
+				continue
+			tmp[nt++] = i
+		}
+		for (new k = nt - 1; k >= 0; k--)
+			sel[ns++] = tmp[k]
+		if (asked >= 0)
+			sel[ns++] = idx[asked]
+	}
+	model_facts_now(bot, g_AiFact[bot])
 	model_game_line(bot, line, charsmax(line))
 	copy(out, len, line)
 	model_you_line(bot, line, charsmax(line))
@@ -10392,26 +10671,22 @@ model_prompt(bot, human, out[], len)
 	add(out, len, "^n")
 	add(out, len, line)
 	add(out, len, "^n[chat]")
-	if (!n)
+	if (!ns)
 		add(out, len, "^n-")
-	for (new k = max(0, n - window); k < n; k++)
+	for (new k = 0; k < ns; k++)
 	{
-		new i = idx[k]
+		new i = sel[k]
 		add(out, len, fmt("^n%s>%s%s: %s", g_HistWho[i], g_HistTo[i], g_HistVoice[i] ? " (voice)" : "", g_HistText[i]))
 	}
 	model_card_line(bot, line, charsmax(line))
 	add(out, len, "^n")
 	add(out, len, line)
-	g_AiCan[bot][0] = 0
-	if (model_fmt() >= 7 && model_can_line(bot, human, line, charsmax(line)))
+	if (hascan)
 	{
 		add(out, len, "^n")
-		add(out, len, line)
-		copy(g_AiCan[bot], charsmax(g_AiCan[]), line[5])
+		add(out, len, can)
+		copy(g_AiCan[bot], charsmax(g_AiCan[]), can[5])
 	}
-	new me[32], hn[32]
-	model_name(bot, me, charsmax(me))
-	model_name(human, hn, charsmax(hn))
 	add(out, len, fmt("^n%s>%s:", me, hn))
 }
 
@@ -10529,7 +10804,17 @@ model_parse(bot)
 		// is not an order, whatever the model made of it)
 		new hcat[12]
 		new Float:sure = model_order_p(resp[body])
-		if (!tag[0] || !model_tag_ok(bot, tag) || banned(g_HumanMsg, hcat, charsmax(hcat)) || sure < get_pcvar_float(g_pAiOrderP))
+		// (round 3) not sure enough, but its words say yes to the very order the person's line asks
+		// for ("b is wide open" -> "<do:b> ok going b"): two checks that agree, so it's taken
+		new bool:confirmed
+		if (tag[0] && close + 1 < strlen(said) && sure < get_pcvar_float(g_pAiOrderP) && model_tag_ok(bot, tag))
+		{
+			new ptag[12]
+			confirmed = model_promise_yes(bot, said[close + 1], ptag, charsmax(ptag)) == 2 && equal(ptag, tag)
+			if (confirmed)
+				formatex(g_AiFirst[bot], charsmax(g_AiFirst[]), "confirmed (p %.2f)", sure)
+		}
+		if (!tag[0] || !model_tag_ok(bot, tag) || banned(g_AiAsked[bot], hcat, charsmax(hcat)) || (sure < get_pcvar_float(g_pAiOrderP) && !confirmed))
 		{
 			formatex(g_AiFirst[bot], charsmax(g_AiFirst[]), "%s (p %.2f)", said, sure)
 			model_done(bot, "", "badtag")
@@ -10545,6 +10830,30 @@ model_parse(bot)
 		}
 	}
 	clean_ai(said)
+	// (round 3) its words against what it knows: a number that contradicts its facts (kills, hp,
+	// money, the score, the round, where it is) - the written line instead
+	new why[24]
+	if (model_check_facts(bot, said, why, charsmax(why)))
+	{
+		formatex(g_AiFirst[bot], charsmax(g_AiFirst[]), "%s (%s)", said, why)
+		g_AiAction[bot][0] = 0
+		model_done(bot, "", "contra")
+		return
+	}
+	// a yes in words to an order with no order picked ("ok, behind them"): the order the person
+	// asked for when that's clear (checked like a tag), else not its words - never a yes to nothing
+	if (!g_AiAction[bot][0] && model_fmt() >= 7)
+	{
+		new tag[12], pr = model_promise_yes(bot, said, tag, charsmax(tag))
+		if (pr == 2)
+			copy(g_AiAction[bot], charsmax(g_AiAction[]), tag)
+		else if (pr == 1)
+		{
+			copy(g_AiFirst[bot], charsmax(g_AiFirst[]), said)
+			model_done(bot, "", "promise")
+			return
+		}
+	}
 	// a word bots already said twice lately (or this bot in two of its own recent lines): once more,
 	// if there's time; a line that still repeats gives way to the written one
 	new bool:rep = model_repeats(said, bot)
@@ -10610,6 +10919,320 @@ bool:model_tag_ok(bot, const tag[])
 	new pad[100]
 	formatex(pad, charsmax(pad), "%s ", g_AiCan[bot])
 	return contain(pad, fmt(" %s ", tag)) != -1
+}
+
+// ---- round 3: checking the model's words against the game ----------------------------------
+new Regex:g_RxAccept, Regex:g_RxRefuse, Regex:g_RxNum[6], Regex:g_RxScore, Regex:g_RxUp, Regex:g_RxDown, Regex:g_RxEven
+new Regex:g_RxSideUp, Regex:g_RxRound, Regex:g_RxAtSite, Regex:g_RxSayDead, Regex:g_RxSayAlive, Regex:g_RxLead
+new Regex:g_RxAsk[11], Regex:g_RxDo[11]
+// the orders a yes in words can stand for, in [can]'s names (asked: what the person's line asks for;
+// said: what the bot's words say it'll do)
+new const PROMISE_TAG[11][] = { "follow", "come", "hold", "a", "b", "flank", "back", "drop", "jump", "crouch", "spray" }
+
+model_check_init()
+{
+	new ret, err[128]
+	// (chatty/gen/cmdlike.py ACCEPT / REFUSE)
+	g_RxAccept = regex_compile("^^(ok+|okay|k+|kk|sure|ya+|yea+h?|yes+|yep|np|omw|on it|got it|will do|roger|fine|alright|aight|copy|coming)\b|\b(holding|following|on my way|omw|im coming|i'?m coming|coming|ill (hold|follow|cover|come|go|drop|plant|wait|watch|stay|defuse|jump|spray|crouch)|i (hold|follow|cover|wait|watch|stay|come) |waiting|on (ur|your) six|right behind|behind (u|you|ya|them)|got (ur|your) back|dropping|planting|defusing|going (to )?[ab]\b|on the way|here i come|be right there|sticking with|watching (ur|your|the) (back|flank|six))", ret, err, charsmax(err), "i")
+	g_RxRefuse = regex_compile("\b(no+|nah+|nope|cant|can't|wont|won't|not now|later|busy|1 sec|one sec|do it (urself|yourself)|yourself|ur self|no way|dead)\b", ret, err, charsmax(err), "i")
+	static const ASK[11][] = {
+		"\b(follow me|cover me|come with me|stick with me|back me( up)?|backup|watch my back|cover my back|guard me|escort me|stay with me|group up|on me|with me|bodyguard|tag along|trade me|push with me|peek with me|next to me|by my side|dont leave me|alone here)\b",
+		"\b(come here|come to me|get over here|over here|regroup|come back|back to me|get here)\b",
+		"\b(wait( for me| here| up)?|hold (here|this|that|it|there|on)|stay (here|there|back|put)|camp here|sit tight|hang back|dont (push|move|peek|go)|keep an eye|watch (that|this) (site|spot))\b",
+		"\b((go|rush|push|hit|play|take|to|head|lets) (to )?a( site)?|a site)\b(?! (lot|bit|little|few|sec|min|joke|round|noob|game))",
+		"\b((go|rush|push|hit|play|take|to|head|lets) (to )?b( site)?|b site|b is (wide )?open)\b",
+		"\b(flank|watch (our |the )?(back|six|behind|flank))\b",
+		"\b(fall back|retreat|go back|get back|pull back|back off)\b",
+		"\b(drop (me|pls|plz|please|an?|ur|your|it|that)|can (u|you) drop|need a drop|drop pls|no gun|im broke|i have no money)\b",
+		"\b(jump|hop|bhop)\b",
+		"\b(crouch|duck|tbag|teabag)\b",
+		"\b(spray (here|there|it|that|something|ur|your|logo)|go spray|please spray|can (u|you) spray)\b" }
+	static const DO[11][] = {
+		"\b(right behind|behind (u|you|ya)\b|following|follow (u|you)|with (u|you|ya)\b|on (ur|your) six|got (ur|your) back|sticking with|stick with (u|you)|ill cover|i cover|covering)",
+		"\b(omw|otw|on my way|coming|be right there|here i come|on the way|ill come|i come)\b",
+		"\b(holding|ill hold|i hold|ill wait|i wait|waiting|ill stay|i stay|staying|ill watch|i watch|watching (it|that|this|the site))\b",
+		"(\b(going|go|heading|rotating|rotate|ill go|i go) (to )?a\b(?! (lot|bit|sec|min))|^^a\b)",
+		"(\b(going|go|heading|rotating|rotate|ill go|i go) (to )?b\b|^^b\b)",
+		"\b(flank\w*|watching (the |our |ur |your )?(back|six|behind)|behind them|ill watch (the )?back)\b",
+		"\b(falling back|fall back|ill fall back|retreating|pulling back)\b",
+		"\b(dropping|ill drop|i drop|here (u|you) go|take (it|this|mine))\b",
+		"\b(jump\w*|hop\w*)\b",
+		"\b(crouch\w*|duck\w*|tbag\w*|teabag\w*)\b",
+		"\b(spray\w*)\b" }
+	for (new i = 0; i < 11; i++)
+	{
+		g_RxAsk[i] = regex_compile(ASK[i], ret, err, charsmax(err), "i")
+		g_RxDo[i] = regex_compile(DO[i], ret, err, charsmax(err), "i")
+		if (g_RxAsk[i] < REGEX_OK || g_RxDo[i] < REGEX_OK)
+			log_amx("gm_ai_model: order check %d doesn't compile (%s)", i, err)
+	}
+	// numbers about itself (a "you/he/they/we ..." before them: someone else's, skipped)
+	static const NUM[6][] = {
+		"(\b(they|he|she|u|you|ur|your|his|their|we|team|enemy|them|has|have)\b\W*(\w+\W+)?)?\b(\d{1,3})\s*(kills?|frags?)\b",
+		"(\b(they|he|she|u|you|ur|your|his|their|we|team|enemy|them|has|have)\b\W*(\w+\W+)?)?\b(\d{1,3})\s*deaths?\b",
+		"(\b(they|he|she|u|you|ur|your|his|their|we|team|enemy|them|has|have)\b\W*(\w+\W+)?)?\b(\d{1,3})\s*(hp|health)\b",
+		"(\b(they|he|she|u|you|ur|your|his|their|we|team|enemy|them|need|cost|costs|for)\b\W*(\w+\W+)?)?\$\s?(\d{2,5})\b",
+		"(\b(they|he|she|u|you|ur|your|his|their|we|team|enemy|them|need|cost|costs|for)\b\W*(\w+\W+)?)?\b(\d{3,5})\s*(money|cash|bucks|dollars)\b",
+		"^^\W*(how )?(\d{1,3})\b(?!\s*(hp|health|min|sec|s\b|k\b|-|\$|left|alive|v\d|on\b|vs))" }
+	for (new i = 0; i < 6; i++)
+		g_RxNum[i] = regex_compile(NUM[i], ret, err, charsmax(err), "i")
+	g_RxScore = regex_compile("\b(\d{1,2})\s?-\s?(\d{1,2})\b(?!\s*(hp|kills?|deaths?|min|sec))", ret, err, charsmax(err), "i")
+	g_RxUp = regex_compile("\b(we'?re|we are|were|we r|we|us)\s+(up|ahead|winning|leading|lead|in the lead|on top|carrying)\b|\bwe got this easy\b", ret, err, charsmax(err), "i")
+	g_RxDown = regex_compile("\b(we'?re|we are|were|we r|we|us)\s+(down|behind|losing|getting (rolled|stomped|owned|smoked))\b", ret, err, charsmax(err), "i")
+	g_RxEven = regex_compile("\b(we'?re|we are|were|we|its|it'?s|score)\s+(even|tied|level)\b", ret, err, charsmax(err), "i")
+	g_RxSideUp = regex_compile("\b(cts?|ts|t)\s+(up|ahead|winning|leading|lead)\b", ret, err, charsmax(err), "i")
+	g_RxLead = regex_compile("\b(up|ahead|down|behind)\s+(by\s+)?(\d{1,2})\b", ret, err, charsmax(err), "i")
+	g_RxRound = regex_compile("\bround (\d{1,2})\b", ret, err, charsmax(err), "i")
+	g_RxAtSite = regex_compile("\b(im|i'?m|i am)\s+(on|at|in)\s+(a|b)\b(?!\w)|^^(a|b)\s*,", ret, err, charsmax(err), "i")
+	g_RxSayDead = regex_compile("\b(im|i'?m|i am)\s+(already\s+)?dead\b(?! tired)", ret, err, charsmax(err), "i")
+	g_RxSayAlive = regex_compile("\b(im|i'?m|i am)\s+(still\s+)?alive\b", ret, err, charsmax(err), "i")
+	if (g_RxAccept < REGEX_OK || g_RxRefuse < REGEX_OK || g_RxScore < REGEX_OK || g_RxAtSite < REGEX_OK || g_RxRound < REGEX_OK)
+		log_amx("gm_ai_model: fact check doesn't compile (%s)", err)
+}
+
+// Its facts as the prompt gave them (a reply may match these or the ones now)
+model_facts_now(bot, f[FACTS_N])
+{
+	new bt = get_user_team(bot)
+	f[0] = is_user_alive(bot) ? get_user_health(bot) : 0
+	f[1] = max(get_user_frags(bot), 0)
+	f[2] = get_user_deaths(bot)
+	f[3] = g_BuyMode ? cs_get_user_money(bot) : -1
+	f[4] = (bt == 1 || bt == 2) ? g_Score[bt] : -1
+	f[5] = (bt == 1 || bt == 2) ? g_Score[3 - bt] : -1
+	f[6] = max(g_RoundNo, 1)
+	f[7] = is_user_alive(bot)
+}
+
+// group `g` of the last match as a number (-1 when it's empty)
+rx_num(Regex:rx, g, const text[])
+{
+	new buf[12]
+	regex_substr(rx, g, buf, charsmax(buf))
+	#pragma unused text
+	return buf[0] ? str_to_num(buf) : -1
+}
+
+bool:rx_has(Regex:rx, g)
+{
+	new buf[24]
+	regex_substr(rx, g, buf, charsmax(buf))
+	return buf[0] != 0
+}
+
+bool:fact_is(bot, k, v, const now[FACTS_N])
+{
+	return v == g_AiFact[bot][k] || v == now[k]
+}
+
+// true (and why) when the line clearly contradicts the bot's own facts: its kills / deaths / hp /
+// money as a number about itself, the score (the two numbers, who's ahead), the round, the site
+// it says it's at, dead or alive. Rough on purpose: only first-person numbers, so a number that
+// is someone else's doesn't count
+bool:model_check_facts(bot, const said[], why[], len)
+{
+	if (!g_Regex || g_RxScore < REGEX_OK)
+		return false
+	new low[128], ret, now[FACTS_N]
+	copy(low, charsmax(low), said)
+	strtolower(low)
+	model_facts_now(bot, now)
+	new bool:alive = now[7] != 0
+	// kills, deaths, hp, money ($)
+	static const KEY[] = { 1, 2, 0, 3, 3 }
+	static const WHAT[][] = { "kills", "deaths", "hp", "money", "money" }
+	for (new i = 0; i < 5; i++)
+	{
+		if (g_RxNum[i] < REGEX_OK || regex_match_c(low, g_RxNum[i], ret) <= 0 || rx_has(g_RxNum[i], 1))
+			continue
+		new v = rx_num(g_RxNum[i], 4, low), k = KEY[i]
+		if (v < 0 || now[k] < 0 || (k == 0 && !alive))
+			continue
+		if (fact_is(bot, k, v, now))
+			continue
+		// (an hp that's a teammate's)
+		if (k == 0 && hp_of_mate(bot, v))
+			continue
+		formatex(why, len, "%s %d vs %d", WHAT[i], v, now[k])
+		return true
+	}
+	// asked how many kills ("how many kills u got"): a reply that starts with a number is the count
+	new asked[128]
+	copy(asked, charsmax(asked), g_AiAsked[bot])
+	strtolower(asked)
+	if ((contain(asked, "kills") != -1 || contain(asked, "frags") != -1) && contain(asked, "how many") != -1
+		&& g_RxNum[5] > REGEX_NO_MATCH && regex_match_c(low, g_RxNum[5], ret) > 0)
+	{
+		new v = rx_num(g_RxNum[5], 2, low)
+		if (v >= 0 && !fact_is(bot, 1, v, now) && contain(low, "-") == -1)
+		{
+			formatex(why, len, "kills %d vs %d", v, now[1])
+			return true
+		}
+	}
+	// the score: both numbers, and which side is ahead
+	new us = now[4], them = now[5]
+	if (us >= 0 && !model_ffa())
+	{
+		new pus = g_AiFact[bot][4], pthem = g_AiFact[bot][5]
+		if (regex_match_c(low, g_RxScore, ret) > 0)
+		{
+			new a = rx_num(g_RxScore, 1, low), b = rx_num(g_RxScore, 2, low)
+			if (!((a == us && b == them) || (a == them && b == us) || (a == pus && b == pthem) || (a == pthem && b == pus)))
+			{
+				formatex(why, len, "score %d-%d vs %d-%d", a, b, us, them)
+				return true
+			}
+		}
+		new bool:up = regex_match_c(low, g_RxUp, ret) > 0, bool:down = regex_match_c(low, g_RxDown, ret) > 0
+		if (up && !down && us <= them)
+		{
+			formatex(why, len, "says ahead %d-%d", us, them)
+			return true
+		}
+		if (down && !up && us >= them)
+		{
+			formatex(why, len, "says behind %d-%d", us, them)
+			return true
+		}
+		if (regex_match_c(low, g_RxEven, ret) > 0 && us != them)
+		{
+			formatex(why, len, "says even %d-%d", us, them)
+			return true
+		}
+		if (regex_match_c(low, g_RxSideUp, ret) > 0)
+		{
+			new side[4]
+			regex_substr(g_RxSideUp, 1, side, charsmax(side))
+			new bool:ct = side[0] == 'c'
+			new bt = get_user_team(bot)
+			new ctScore = bt == 2 ? us : them, tScore = bt == 2 ? them : us
+			if ((ct && ctScore <= tScore) || (!ct && tScore <= ctScore))
+			{
+				formatex(why, len, "says %s ahead", ct ? "ct" : "t")
+				return true
+			}
+		}
+		if (regex_match_c(low, g_RxLead, ret) > 0)
+		{
+			new d = rx_num(g_RxLead, 3, low), w[8]
+			regex_substr(g_RxLead, 1, w, charsmax(w))
+			new diff = (w[0] == 'u' || w[0] == 'a') ? us - them : them - us
+			if (d > 0 && d < 20 && diff != d && contain(low, "hp") == -1)
+			{
+				formatex(why, len, "lead %d vs %d", d, diff)
+				return true
+			}
+		}
+	}
+	// the round
+	if (regex_match_c(low, g_RxRound, ret) > 0)
+	{
+		new r = rx_num(g_RxRound, 1, low)
+		if (r > 0 && !fact_is(bot, 6, r, now) && contain(low, "last round") == -1 && contain(low, "next round") == -1)
+		{
+			formatex(why, len, "round %d vs %d", r, now[6])
+			return true
+		}
+	}
+	// where it is ("im on a" at b; "b, ..." answering where it is)
+	if (alive && g_Place[bot][0] && regex_match_c(low, g_RxAtSite, ret) > 0)
+	{
+		new s1[4], s2[4]
+		regex_substr(g_RxAtSite, 3, s1, charsmax(s1))
+		regex_substr(g_RxAtSite, 4, s2, charsmax(s2))
+		new site = s1[0] ? s1[0] : s2[0]
+		// ("b, ..." only counts as where it is when it was asked where it is)
+		new bool:askedwhere = contain(asked, "where") != -1
+		if (site && (s1[0] || askedwhere) && place_site(g_Place[bot]) != site)
+		{
+			formatex(why, len, "at %c vs %s", site, g_Place[bot])
+			return true
+		}
+	}
+	if (alive && regex_match_c(low, g_RxSayDead, ret) > 0)
+	{
+		copy(why, len, "says dead")
+		return true
+	}
+	if (!alive && regex_match_c(low, g_RxSayAlive, ret) > 0)
+	{
+		copy(why, len, "says alive")
+		return true
+	}
+	return false
+}
+
+// a living teammate has this hp
+bool:hp_of_mate(bot, hp)
+{
+	new bt = get_user_team(bot)
+	for (new i = 1; i <= MaxClients; i++)
+		if (i != bot && is_user_alive(i) && get_user_team(i) == bt && get_user_health(i) == hp)
+			return true
+	return false
+}
+
+// 'a' or 'b' for a place at a bomb site ("a", "long a", "b site", "b tunnels"), 0 otherwise
+place_site(const place[])
+{
+	new low[32]
+	copy(low, charsmax(low), place)
+	strtolower(low)
+	if (word_in(low, "a"))
+		return 'a'
+	if (word_in(low, "b"))
+		return 'b'
+	return 0
+}
+
+// A reply that says yes to doing something with no order picked: 0 it doesn't; 2 it stands for the
+// one order the person's line asks for, which is on [can] (that tag in `tag`); 1 it doesn't (no
+// clear order, or one it can't take): not to be said
+model_promise_yes(bot, const said[], tag[], len)
+{
+	tag[0] = 0
+	if (!g_Regex || g_RxAccept < REGEX_OK)
+		return 0
+	new low[128], ret
+	copy(low, charsmax(low), said)
+	strtolower(low)
+	trim(low)
+	if (regex_match_c(low, g_RxAccept, ret) <= 0)
+		return 0
+	// a no first ("nah, im holding b") isn't a yes
+	new first[64]
+	copyc(first, charsmax(first), low, ',')
+	if (regex_match_c(first, g_RxRefuse, ret) > 0)
+		return 0
+	new asked[128]
+	copy(asked, charsmax(asked), g_AiAsked[bot])
+	normalize(asked)
+	new askedTags, doTags
+	for (new i = 0; i < 11; i++)
+	{
+		if (g_RxAsk[i] > REGEX_NO_MATCH && regex_match_c(asked, g_RxAsk[i], ret) > 0)
+			askedTags |= 1 << i
+		if (g_RxDo[i] > REGEX_NO_MATCH && regex_match_c(low, g_RxDo[i], ret) > 0)
+			doTags |= 1 << i
+	}
+	// ("ok" to "nice shot": not a promise of anything)
+	if (!askedTags && !doTags)
+		return 0
+	new hcat[12]
+	if (!askedTags || banned(g_AiAsked[bot], hcat, charsmax(hcat)))
+		return 1
+	new cands = doTags ? (askedTags & doTags) : askedTags, pick = -1, n
+	for (new i = 0; i < 11; i++)
+		if (cands & (1 << i) && model_tag_ok(bot, PROMISE_TAG[i]))
+		{
+			pick = i
+			n++
+		}
+	if (n != 1)
+		return 1
+	copy(tag, len, PROMISE_TAG[pick])
+	return 2
 }
 
 // The end of an exchange: the model's line (filtered), the written one, or nothing
@@ -10867,6 +11490,7 @@ filter_init()
 	// (chatty/gen/filters.py AT_PERSON / SELF_REF; a clause about oneself, "im such a noob", doesn't count)
 	g_RxInsult = regex_compile("\b(fuck (you|u|off)|f u|stfu|gtfo|shut up|u suck|ur (\w+ )?(bad|trash|shit|garbage|useless|a noob|noob|dogshit)|noob\w*|n00b|newb|nub|trash|garbage|uninstall|owned|pwned|pwnt|0wned|ez|too easy|sit down|sit kid|cry more|loser|scrub|l2p|learn to play|get good|free kill|go back to|idiot|moron|dumb\w*|stupid|useless|bitch\w*|dickhead|asshole|cunt\w*|camper)\b", ret, err, charsmax(err), "i")
 	g_RxSelf = regex_compile("\b(i|im|i'm|i'?ve|me|my|myself|mine)\b", ret, err, charsmax(err), "i")
+	model_check_init()
 	if (g_RxNoSpace < REGEX_OK || g_RxMasked < REGEX_OK || g_RxPromise < REGEX_OK || g_RxInsult < REGEX_OK || g_RxSelf < REGEX_OK)
 	{
 		log_amx("gm_ai_model: filter doesn't compile (%s); the model stays off", err)
