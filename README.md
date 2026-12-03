@@ -19,7 +19,7 @@ A free desktop app that sets up Counter-Strike 1.6 and Condition Zero like an ol
 **Play**
 - Bots that play like people: our own bot brain studies every map once (sightlines, cover, wallbangs), sees only what you could, and plays as a team
 - Talk to them in team chat or, on a dedicated server, on your mic ("rush b", "money?", "flash for me")
-- 24 modes: 22 community classics patched for bots, plus Last Stand and Battle Royale, made here ([all modes](https://lonerstrike.com/docs#modes))
+- 32 modes: community classics patched for bots, plus Jailbreak, Racing, Last Stand and Battle Royale, made here ([all modes](https://lonerstrike.com/docs#modes))
 - 27 fun maps installed and thousands more from GameBanana, checked before they're installed
 
 **Make** (Beta)
