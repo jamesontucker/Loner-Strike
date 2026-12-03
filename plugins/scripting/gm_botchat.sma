@@ -344,6 +344,7 @@ new bool:g_HistVoice[HIST], g_HistRound[HIST], g_HistId[HIST]
 // the prompt (for the logs), when it was asked (ms), the first answer
 new g_pAiModel, g_pAiModelWait, g_pAiModelWaitMax, g_pAiModelLog, bool:g_Regex
 new g_pAiOrderP                             // how sure the model must be of an order (its first tokens' probability)
+new g_pAiSlots                              // gm_ai_model_slots
 new g_pAiPostP                              // (fmt 8) gm_ai_model_post_p: cheaper order probabilities
 new g_pAiOrderChat                          // (fmt 8) chat lines on the order path (gm_ai_model_order_chat)
 new g_pAiModelFmt                            // the prompt layout the model was trained on (7: run 7 facts + orders, 6: run 6)
@@ -361,7 +362,9 @@ new g_WarmReq[2048], g_WarmSent
 new g_AiPromptN[33], g_AiCacheN[33]
 // (fmt 8) each bot's static start ([game] [card] [people]) as last warmed into its slot; "" = warm it
 new g_WarmedFor[33][400], g_WarmNext
-#define MODEL_SLOTS 2
+// llama-server's slots (its -np): gm_ai_model_slots. One per bot (fmt 8, e.g. -np 12 -ctxcp 2)
+// keeps each bot's warmed start in its own slot; 2 leans on llama-server's RAM cache (--cache-ram)
+#define MODEL_SLOTS clamp(get_pcvar_num(g_pAiSlots), 1, 32)
 #define TASK_WARM 2100000
 new g_HumanMsg[128]                 // what the person typed, as they typed it
 // (round 3) a line to a bot that was still answering someone: it waits for that bot (one per person)
@@ -703,6 +706,7 @@ public plugin_init()
 	// (what run 7b needed), up to 4 (run 8 was taught orders inside a busy chat)
 	g_pAiOrderChat = register_cvar("gm_ai_model_order_chat", "4")
 	g_pAiPostP = register_cvar("gm_ai_model_post_p", "0")
+	g_pAiSlots = register_cvar("gm_ai_model_slots", "2")
 	set_task(2.0, "task_last_gun", 0, "", 0, "b")
 	set_task(1.0, "task_model_warm", 0, "", 0, "b")
 
@@ -10917,7 +10921,7 @@ bool:model_ask(bot, human, const written[], const section[], bool:team, Float:ex
 	json_add(body, charsmax(body), MODEL_POST)
 	// (as the run 5 eval asked: up to 32 tokens, one line; the seed is 8 digits so a second
 	// try can change it in place)
-	add(body, charsmax(body), fmt("^", ^"n_predict^": 32, ^"temperature^": 0.7, ^"top_p^": 0.9, ^"stop^": [^"\n^"], ^"cache_prompt^": true, ^"id_slot^": %d, ", bot % MODEL_SLOTS))
+	add(body, charsmax(body), fmt("^", ^"n_predict^": 32, ^"temperature^": 0.7, ^"top_p^": 0.9, ^"stop^": [^"\n^"], ^"cache_prompt^": true, ^"id_slot^": %d, ", (bot - 1) % MODEL_SLOTS))
 	// (run 7: the first tokens' probabilities, for how sure an order is)
 	if (model_fmt() >= 7)
 	{
@@ -11131,19 +11135,28 @@ Float:model_order_p(const body[])
 
 // A JSON number, exponent included: llama-server writes a near-certain token's logprob as
 // "-3.1e-06", and str_to_float alone stops at the "e" (-3.1: the surest orders came out ~0.0)
+// (and only 6 digits after the point: "-0.0006130428519099951" overflows str_to_float)
 Float:json_float(const s[])
 {
-	new num[32], k
-	while (k < charsmax(num) && s[k] && (isdigit(s[k]) || s[k] == '-' || s[k] == '+' || s[k] == '.' || s[k] == 'e' || s[k] == 'E'))
+	new num[32], k, j, frac = -1
+	while (k < charsmax(num) && s[j] && (isdigit(s[j]) || s[j] == '-' || s[j] == '+' || s[j] == '.' || s[j] == 'e' || s[j] == 'E'))
 	{
-		num[k] = s[k]
-		k++
+		if (s[j] == '.')
+			frac = 0
+		else if (s[j] == 'e' || s[j] == 'E')
+			frac = -1
+		else if (frac >= 0 && isdigit(s[j]) && ++frac > 6)
+		{
+			j++
+			continue
+		}
+		num[k++] = s[j++]
 	}
 	num[k] = 0
 	new e = -1
-	for (new j = 0; j < k; j++)
-		if (num[j] == 'e' || num[j] == 'E')
-			e = j
+	for (new m = 0; m < k; m++)
+		if (num[m] == 'e' || num[m] == 'E')
+			e = m
 	if (e < 0)
 		return str_to_float(num)
 	new x = str_to_num(num[num[e + 1] == '+' ? e + 2 : e + 1])
@@ -11628,7 +11641,7 @@ model_warm8()
 	body = "{^"prompt^": ^""
 	json_add(body, charsmax(body), MODEL_PRE)
 	json_add(body, charsmax(body), st)
-	add(body, charsmax(body), fmt("^", ^"n_predict^": 0, ^"cache_prompt^": true, ^"id_slot^": %d, ^"response_fields^": [^"content^"]}", bot % MODEL_SLOTS))
+	add(body, charsmax(body), fmt("^", ^"n_predict^": 0, ^"cache_prompt^": true, ^"id_slot^": %d, ^"response_fields^": [^"content^"]}", (bot - 1) % MODEL_SLOTS))
 	new sock = socket_open(host, port, SOCKET_TCP, err, SOCK_NON_BLOCKING)
 	if (sock <= 0)
 		return
