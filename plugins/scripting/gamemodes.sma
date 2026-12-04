@@ -6198,7 +6198,7 @@ new const MODE_PREFIXES[][][] =
 	{ "ze",          "ze_" },
 	{ "hns",         "hns_ hide_ hide" },
 	{ "deathrun",    "deathrun_ dr_" },
-	{ "fun",         "fun_" },
+	{ "fun",         "fun_ crazy supercrazy megacrazy" },
 	{ "race",        "race_ kart_ ka_kart he_kart" },
 	{ "jailbreak",   "jail_ jb_" },
 	{ "kreedz",      "kz_ bkz_ xc_ kzm_" },
