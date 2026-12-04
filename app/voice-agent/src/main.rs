@@ -258,6 +258,7 @@ fn hear(rx: mpsc::Receiver<Clip>, model: &str, threads: i32, console: game::Game
             continue;
         }
         let audio = steam::to_16k(&pcm, rate);
+        let dumped = dump_clip(&pcm, rate, &audio);
         if looked.elapsed() > Duration::from_secs(10) {
             let (bots, m) = console.status().unwrap_or_default();
             names = clean::name_parts(&bots);
@@ -312,8 +313,53 @@ fn hear(rx: mpsc::Receiver<Clip>, model: &str, threads: i32, console: game::Game
             eprintln!("ls-voice: ls-intent stopped answering; lines go to the bots as heard");
             understanding = None;
         }
+        let raw = line.clone();
         let line = clean::with_intent(&line, answer.as_deref(), &names);
         println!("ls-voice: #{} ({:.1}s of talk, heard in {} ms): {}", clip.userid, audio.len() as f32 / 16000.0, t0.elapsed().as_millis(), line);
+        // (LS_VOICE_DUMP set: Whisper's own words too, and where the sound went, when the
+        // understanding model changed them)
+        if let Some(d) = &dumped {
+            println!("ls-voice:   whisper heard: {:?} (before cleanup: {:?}) intent: {:?} sound: {}", raw, heard.trim(), answer, d);
+        } else if raw != line {
+            println!("ls-voice:   whisper heard: {:?}", raw);
+        }
         console.send(&format!("ask {} {}", clip.userid, line));
     }
+}
+
+/// With LS_VOICE_DUMP=<folder>: each line's sound as WAV files there, as it came (`-in.wav`, at
+/// its own rate) and as Whisper got it (`-16k.wav`), for checking what it really heard.
+fn dump_clip(pcm: &[i16], rate: u32, audio: &[f32]) -> Option<String> {
+    let dir = std::env::var_os("LS_VOICE_DUMP")?;
+    let dir = std::path::PathBuf::from(dir);
+    std::fs::create_dir_all(&dir).ok()?;
+    let stamp = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).ok()?.as_millis();
+    let a = dir.join(format!("{stamp}-in.wav"));
+    let b = dir.join(format!("{stamp}-16k.wav"));
+    write_wav(&a, pcm, rate).ok()?;
+    let s16: Vec<i16> = audio.iter().map(|x| (x.clamp(-1.0, 1.0) * 32767.0) as i16).collect();
+    write_wav(&b, &s16, 16000).ok()?;
+    Some(b.display().to_string())
+}
+
+fn write_wav(path: &std::path::Path, s: &[i16], rate: u32) -> std::io::Result<()> {
+    use std::io::Write;
+    let data = (s.len() * 2) as u32;
+    let mut f = std::io::BufWriter::new(std::fs::File::create(path)?);
+    f.write_all(b"RIFF")?;
+    f.write_all(&(36 + data).to_le_bytes())?;
+    f.write_all(b"WAVEfmt ")?;
+    f.write_all(&16u32.to_le_bytes())?;
+    f.write_all(&1u16.to_le_bytes())?;
+    f.write_all(&1u16.to_le_bytes())?;
+    f.write_all(&rate.to_le_bytes())?;
+    f.write_all(&(rate * 2).to_le_bytes())?;
+    f.write_all(&2u16.to_le_bytes())?;
+    f.write_all(&16u16.to_le_bytes())?;
+    f.write_all(b"data")?;
+    f.write_all(&data.to_le_bytes())?;
+    for x in s {
+        f.write_all(&x.to_le_bytes())?;
+    }
+    f.flush()
 }
