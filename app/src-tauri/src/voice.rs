@@ -841,7 +841,8 @@ mod tests {
         assert_eq!(feed_port(&e), 27617);
         let a = args(&e);
         assert_eq!(&a[..4], &["--feed", "27617", "--rcon-port", "27017"]);
-        assert!(a[5].ends_with("cstrike/addons/amxmodx/data/gamemodes/panel_rcon.txt"));
-        assert!(a[7].ends_with("voice/ggml-base.en.bin"));
+        // (as / on Windows too, where the joins put a \ in)
+        assert!(a[5].replace('\\', "/").ends_with("cstrike/addons/amxmodx/data/gamemodes/panel_rcon.txt"));
+        assert!(a[7].replace('\\', "/").ends_with("voice/ggml-base.en.bin"));
     }
 }
