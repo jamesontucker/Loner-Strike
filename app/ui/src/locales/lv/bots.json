@@ -96,7 +96,8 @@
     "downloadAndTurnOn": "Lejupielādēt un ieslēgt",
     "turnsOnAfter": "Lejupielādē modeli. Tas ieslēgsies, kad lejupielāde būs pabeigta.",
     "removeAskShared": "Noņemt {{name}} no šī datora? Tas atbrīvos {{size}}. Tava spēle un lokālie serveri zaudēs MI sarunas, līdz to lejupielādēsi vēlreiz.",
-    "playNote": "Spēlēm, ko spēlē šeit. Katram serverim ir savs slēdzis tā cilnē Boti."
+    "playNote": "Spēlēm, ko spēlē šeit. Katram serverim ir savs slēdzis tā cilnē Boti.",
+    "voiceNote": "Balss komandas botiem darbojas dedikētajos serveros (šeit vai uz Linux), nevis tavā spēlē."
   },
   "learningStep": "Boti mācās karti {{map}}: {{step}}, {{pct}}%. Tas notiek vienreiz katrai kartei, un lielai kartei tas var aizņemt laiku; spēle var nopauzēties, tad karte restartēsies.",
   "working": "strādā",
@@ -131,6 +132,7 @@
       "model": "Lejupielādē modeli serverī… {{pct}}% no {{size}}",
       "start": "Palaiž modeli serverī…",
       "off": "Noņem to no servera…"
-    }
+    },
+    "movedHint": "MI sarunas un botu balss komandas ir šī servera cilnē MI un balss."
   }
 }

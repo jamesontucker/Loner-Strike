@@ -872,8 +872,8 @@ input[type="search"]::-webkit-search-cancel-button:hover { background: #e8ecdf; 
   <h2 id="ai-conversation-setup">Turn it on</h2>
   <ul>
     <li><b>Your own game</b>: on the <b>Bots</b> page, turn on <b>Use AI Conversation</b>. The first time, it offers to download the model (Loner-Strike Conversation, 550 MB) right there and turns on when that's done. <b>Try it</b> shows three bots' answers without a game running.</li>
-    <li><b>A server on this computer</b>: the same switch on the server's <b>Bots</b> tab. The model is downloaded once for this computer and shared by your game and local servers, so it can be downloaded, tried or removed from either page.</li>
-    <li><b>A Linux server</b>: the switch on its <b>Bots</b> tab downloads the model onto the server's machine and sets it up as a service (about 570 MB, a few minutes), with its progress on the tab. Nothing downloads to this computer. It runs only while the server does.</li>
+    <li><b>A server on this computer</b>: the same switch on the server's <b>AI &amp; voice</b> tab. The model is downloaded once for this computer and shared by your game and local servers, so it can be downloaded, tried or removed from either page.</li>
+    <li><b>A Linux server</b>: the switch on its <b>AI &amp; voice</b> tab downloads the model onto the server's machine and sets it up as a service (about 570 MB, a few minutes), with its progress on the tab. Nothing downloads to this computer. It runs only while the server does.</li>
   </ul>
   <h2 id="ai-conversation-needs">What it needs</h2>
   <p>About 1 GB of free memory and some CPU while bots reply. On a slow computer that can cost a few frames; on a small VPS it can slow the game for everyone. On this computer nothing leaves it; on a Linux server it all stays on that machine. Bot chat is in English for now.</p>
@@ -885,7 +885,7 @@ input[type="search"]::-webkit-search-cancel-button:hover { background: #e8ecdf; 
   <p class="lead">On <a href="#servers">dedicated servers</a>, bots understand voice chat like team chat: hold your voice key and say "rush b" or "Derek, flash for me".</p>
   <h2 id="voice-setup">Set it up</h2>
   <ol>
-    <li>Open the server's <b>Bot voice commands</b> tab. On this computer, click <b>Install</b> first: about 500 MB, once for every server here.</li>
+    <li>Open the server's <b>AI &amp; voice</b> tab. On this computer, click <b>Install</b> first (about 500 MB, once for every server here), or just turn the switch on and it offers to install. On a Linux server the models download onto the server when you turn it on. Voice commands work on dedicated servers, not in your own game.</li>
     <li>Turn on <b>Bots understand voice chat</b>. On a Linux server this takes a few minutes.</li>
     <li>Join and talk on your team's voice chat.</li>
   </ol>
@@ -1835,7 +1835,7 @@ public on_spawn(id)
       <tr><td><b>Spectators &amp; demos</b></td><td><a href="#hltv">HLTV</a></td></tr>
       <tr><td><b>Website, downloads &amp; Discord</b></td><td><a href="#website-status">Site, Discord, fast downloads</a> (Linux)</td></tr>
       <tr><td><b>Modes</b>, <b>Bots</b>, <b>Rules</b>, <b>Effects</b>, <b>Add-ons</b></td><td>As for your game</td></tr>
-      <tr><td><b>Bot voice commands</b></td><td><a href="#voice">Voice commands</a></td></tr>
+      <tr><td><b>AI &amp; voice</b></td><td><a href="#ai-conversation">AI Conversation</a> and <a href="#voice">voice commands</a></td></tr>
       <tr><td><b>Players</b>, <b>Moderation</b>, <b>Stats</b>, <b>Admins</b>, <b>Welcome page</b></td><td><a href="#running-a-server">Its people</a></td></tr>
       <tr><td><b>Shared control</b></td><td><a href="#shared-control">Helpers</a></td></tr>
       <tr><td><b>Maps</b>, <b>Mods</b>, <b>Skins &amp; models</b>, <b>Sounds</b>, <b>Get more</b></td><td>Its content; changes go up as you make them</td></tr>

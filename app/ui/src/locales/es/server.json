@@ -1486,7 +1486,8 @@
     "theVoiceProgramDidntArrive": "El programa de voz no llegó completo al servidor ({{details}}). Intenta de nuevo.",
     "turnOffFailed": "No se pudo desactivar la voz en el servidor ({{reason}}). Intenta de nuevo; si sigue fallando, revisa el panel Seguridad y salud del servidor.",
     "voiceDidntStartTryTurning": "La voz no se inició ({{reason}}). Prueba a desactivarla y volver a activarla, o quítala e instálala de nuevo.",
-    "voiceOnALinuxServer": "La voz en un servidor Linux se configura desde su página."
+    "voiceOnALinuxServer": "La voz en un servidor Linux se configura desde su página.",
+    "stillSettingUp": "La voz todavía se está configurando en el servidor. Espera a que termine."
   },
   "webstatus": {
     "couldntSaveTheDiscordLink": "No se pudo guardar el vínculo con Discord ({{reason}}).",

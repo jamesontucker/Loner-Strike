@@ -70,7 +70,7 @@ export function AiConvPanel(p: { label: string; on: boolean; switchDisabled: boo
 
 /** One model: name, size and what it needs; `side` holds its button or tag, `children` the
  *  progress and notes under it. */
-export function ModelLine({ name, bytes, credit, page, side, children }: { name: string; bytes: number; credit?: string; page?: string; side?: ReactNode; children?: ReactNode }) {
+export function ModelLine({ name, bytes, needs, credit, page, side, children }: { name: string; bytes: number; needs?: string; credit?: string; page?: string; side?: ReactNode; children?: ReactNode }) {
   return (
     <div className="sc-model-block">
       <div className="sc-model">
@@ -78,7 +78,7 @@ export function ModelLine({ name, bytes, credit, page, side, children }: { name:
           <span>
             <b>{name}</b> <span className="muted">{size(bytes)}</span>
           </span>
-          <span className="sc-good">{tr("bots:smartChat.needsShort")}</span>
+          <span className="sc-good">{needs ?? tr("bots:smartChat.needsShort")}</span>
           {credit && (
             <small className="sc-credit">
               {credit}{" "}
@@ -253,7 +253,9 @@ export function SmarterChat() {
         model={<LocalModel d={d} />}
         footer={
           <div className="row between setting-line">
-            <p className="muted small-note">{tr("bots:smartChat.playNote")}</p>
+            <p className="muted small-note">
+              {tr("bots:smartChat.playNote")} {tr("bots:smartChat.voiceNote")}
+            </p>
             <button className="btn" disabled={!m.downloaded} onClick={() => setTrying(true)}>
               {tr("bots:smartChat.tryIt")}
             </button>

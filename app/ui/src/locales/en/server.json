@@ -1427,6 +1427,7 @@
     "serverDidntComeVoice": "The server didn't come up, so voice wasn't started.",
     "setUpFailed": "Couldn't set up voice on the server ({{reason}}). Try again; if it keeps failing, check the server's Security and health panel.",
     "somethingWentWrongInstalling": "Something went wrong installing it. Try again.",
+    "stillSettingUp": "Voice is still being set up on the server. Wait for that to finish.",
     "theVoiceProgramDidntArrive": "The voice program didn't arrive whole on the server ({{details}}). Try again.",
     "turnOffFailed": "Couldn't turn off voice on the server ({{reason}}). Try again; if it keeps failing, check the server's Security and health panel.",
     "voiceDidntStartTryTurning": "Voice didn't start ({{reason}}). Try turning it off and on again, or Remove and install it again.",

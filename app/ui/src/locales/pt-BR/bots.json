@@ -96,7 +96,8 @@
     "downloadAndTurnOn": "Baixar e ligar",
     "turnsOnAfter": "Baixando o modelo. Liga quando terminar.",
     "removeAskShared": "Remover {{name}} deste computador? Isso libera {{size}}. Seu jogo e os servidores locais ficam sem a Conversa com IA até você baixar de novo.",
-    "playNote": "Para as partidas que você joga aqui. Cada servidor tem seu próprio botão na aba Bots dele."
+    "playNote": "Para as partidas que você joga aqui. Cada servidor tem seu próprio botão na aba Bots dele.",
+    "voiceNote": "Comandos de voz para bots funcionam em servidores dedicados (aqui ou no Linux), não no seu próprio jogo."
   },
   "learningStep": "Os bots estão aprendendo {{map}}: {{step}}, {{pct}}%. É uma vez por mapa, e um mapa grande pode demorar; o jogo pode pausar, depois o mapa reinicia.",
   "working": "trabalhando",
@@ -131,6 +132,7 @@
       "model": "Baixando o modelo no servidor… {{pct}}% de {{size}}",
       "start": "Iniciando o modelo no servidor…",
       "off": "Removendo do servidor…"
-    }
+    },
+    "movedHint": "A Conversa com IA e os comandos de voz dos bots ficam na aba IA e voz deste servidor."
   }
 }

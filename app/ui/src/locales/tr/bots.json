@@ -96,7 +96,8 @@
     "downloadAndTurnOn": "İndir ve aç",
     "turnsOnAfter": "Model indiriliyor. Bitince açılacak.",
     "removeAskShared": "{{name}} bu bilgisayardan kaldırılsın mı? {{size}} yer açar. Tekrar indirene kadar oyunun ve yerel sunucular AI sohbetini kaybeder.",
-    "playNote": "Burada oynadığın oyunlar için. Her sunucunun kendi Botlar sekmesinde ayrı bir anahtarı var."
+    "playNote": "Burada oynadığın oyunlar için. Her sunucunun kendi Botlar sekmesinde ayrı bir anahtarı var.",
+    "voiceNote": "Botlara sesli komutlar dedicated sunucularda çalışır (burada veya Linux'ta), kendi oyununda değil."
   },
   "learningStep": "Botlar haritayı öğreniyor: {{map}} ({{step}}, %{{pct}}). Her harita için bir kez olur, büyük haritalar biraz sürebilir; oyun duraklayabilir, sonra harita yeniden başlar.",
   "working": "işleniyor",
@@ -127,6 +128,7 @@
       "model": "Model sunucuya indiriliyor… {{size}} içinden %{{pct}}",
       "start": "Model sunucuda başlatılıyor…",
       "off": "Sunucudan kaldırılıyor…"
-    }
+    },
+    "movedHint": "AI sohbeti ve bot sesli komutları bu sunucunun AI ve ses sekmesinde."
   }
 }

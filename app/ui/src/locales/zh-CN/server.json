@@ -1374,7 +1374,8 @@
     "theVoiceProgramDidntArrive": "语音程序没有完整传到服务器上（{{details}}）。请重试。",
     "turnOffFailed": "无法关闭服务器上的语音（{{reason}}）。请重试；如果一直失败，查看服务器的“安全和运行状况”面板。",
     "voiceDidntStartTryTurning": "语音没有启动（{{reason}}）。试试关掉再打开，或者移除后重新安装。",
-    "voiceOnALinuxServer": "Linux 服务器上的语音要在它的页面里设置。"
+    "voiceOnALinuxServer": "Linux 服务器上的语音要在它的页面里设置。",
+    "stillSettingUp": "服务器上的语音还在设置中，请等它完成。"
   },
   "webstatus": {
     "couldntSaveTheDiscordLink": "无法保存 Discord 关联（{{reason}}）。",

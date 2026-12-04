@@ -1542,7 +1542,8 @@
     "theVoiceProgramDidntArrive": "Program głosowy nie dotarł w całości na serwer ({{details}}). Spróbuj ponownie.",
     "turnOffFailed": "Nie udało się wyłączyć głosu na serwerze ({{reason}}). Spróbuj ponownie; jeśli dalej nie działa, sprawdź panel „Bezpieczeństwo i stan” tego serwera.",
     "voiceDidntStartTryTurning": "Głos się nie uruchomił ({{reason}}). Spróbuj go wyłączyć i włączyć albo usuń i zainstaluj ponownie.",
-    "voiceOnALinuxServer": "Głos na serwerze Linux konfiguruje się na jego stronie."
+    "voiceOnALinuxServer": "Głos na serwerze Linux konfiguruje się na jego stronie.",
+    "stillSettingUp": "Głos jest jeszcze konfigurowany na serwerze. Poczekaj, aż to się skończy."
   },
   "webstatus": {
     "couldntSaveTheDiscordLink": "Nie udało się zapisać linku do Discorda ({{reason}}).",

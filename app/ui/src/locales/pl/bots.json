@@ -96,7 +96,8 @@
     "downloadAndTurnOn": "Pobierz i włącz",
     "turnsOnAfter": "Pobieranie modelu. Włączy się po zakończeniu.",
     "removeAskShared": "Usunąć {{name}} z tego komputera? Zwolni to {{size}}. Twoja gra i lokalne serwery stracą Rozmowy z AI, dopóki nie pobierzesz go ponownie.",
-    "playNote": "Dla gier, które uruchamiasz tutaj. Każdy serwer ma własny przełącznik w swojej karcie Boty."
+    "playNote": "Dla gier, które uruchamiasz tutaj. Każdy serwer ma własny przełącznik w swojej karcie Boty.",
+    "voiceNote": "Komendy głosowe dla botów działają na serwerach dedykowanych (tutaj lub na Linuksie), nie w twojej własnej grze."
   },
   "learningStep": "Boty uczą się mapy {{map}}: {{step}}, {{pct}}%. To raz na mapę, a duża mapa może chwilę potrwać; gra może się zatrzymać, a potem mapa się zrestartuje.",
   "working": "w toku",
@@ -133,6 +134,7 @@
       "model": "Pobieranie modelu na serwer… {{pct}}% z {{size}}",
       "start": "Uruchamianie modelu na serwerze…",
       "off": "Usuwanie z serwera…"
-    }
+    },
+    "movedHint": "Rozmowy z AI i komendy głosowe botów są w karcie AI i głos tego serwera."
   }
 }
