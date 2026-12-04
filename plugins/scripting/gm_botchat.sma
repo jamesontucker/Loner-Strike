@@ -10059,6 +10059,7 @@ heard_line(id, const said[], bool:team, bool:typed)
 	g_RespSkip = 1 << (bot & 31)
 	g_GroupLine++
 	g_GroupLineAt = now
+	g_LastJoinBot = bot
 	// others join in ("gg", "hi", and at gm_botchat 3 most lines to everyone): each a moment after
 	// the one before (1.5-4 s), each its own line; none starts a thread
 	new more = (second > 0.0) ? group_more(second) : 0
