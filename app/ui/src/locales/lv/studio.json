@@ -152,7 +152,8 @@
     "newValue": "Jaunā vērtība: {{name}}",
     "waitingForTheGame": "Gaida spēli… {{seconds}} s",
     "nodesLightUp": "Mezgli iedegas, kad darbojas; vadi rāda ceļu, pa kuru gāja pēdējā plūsma. Pievieno pārtraukumpunktu (punkts uz mezgla vai F9), lai tur pauzētu pasauli. (Testēšanas būve ieraksta katru mezglu, ko izpilda: nevērtē režīma ātrumu pēc tās; „Instalēt” uztaisa ātro būvi.)",
-    "map": "Spēlē kartē {{map}}"
+    "map": "Spēlē kartē {{map}}",
+    "no": "nē"
   },
   "deleteDialog": {
     "findUses": "Atrast lietojumus",
@@ -183,8 +184,8 @@
         "heading": "Dzēst pielāgoto notikumu „{{name}}”?",
         "replaceWhich": "Ar kuru pielāgoto notikumu aizstāt",
         "noOther": "Neviens cits pielāgotais notikums neder (tāds pats tips un tvērums, tādi paši pini).",
-        "switch": "Tā Call mezgli, taimeri un Custom Event mezgli pāriet uz to, ko izvēlies, kopā ar vadiem.",
-        "goToo": "Tā Call mezgli, taimeri un Custom Event mezgli arī tiek dzēsti. Plūsma tiek savienota ap tiem; ievadi, ko tie padeva, rādīs problēmu, kas jāsalabo."
+        "switch": "Tā izsaukšanas mezgli, taimeri un pielāgotā notikuma mezgli pāriet uz to, ko izvēlies, kopā ar vadiem.",
+        "goToo": "Tā izsaukšanas mezgli, taimeri un pielāgotā notikuma mezgli arī tiek dzēsti. Plūsma tiek savienota ap tiem; ievadi, ko tie padeva, rādīs problēmu, kas jāsalabo."
       }
     },
     "whatHappens": "Kas ar tiem notiek",
@@ -281,7 +282,7 @@
     "removeTheKey": "Noņemt atslēgu {{name}}",
     "removeTheMapMarkerNodes": "Noņemt kartes marķieri „{{label}}”? Mezgli, kas to izmanto, rādīs problēmu, līdz tos nomainīs.",
     "mapsUseThemselvesPickAnother": "Kartes pašas izmanto „{{name}}”: izvēlies citu nosaukumu.",
-    "addACustomEventNode": "Pievieno tam Custom Event mezglu jebkurā notikumu grafā (kas izpildās) un Call {{name}} vai Set Timer by {{name}} tur, kur tam jāizpildās. Atrodi tos mezglu meklēšanā.",
+    "addACustomEventNode": "Pievieno tam mezglu „Pielāgotais notikums” jebkurā notikumu grafā (kas izpildās) un „Izsaukt {{name}}” vai „Iestatīt taimeri: {{name}}” tur, kur tam jāizpildās. Atrodi tos mezglu meklēšanā.",
     "startsWithEveryFieldEmpty": "Sākas ar visiem laukiem tukšiem",
     "startsAsNothing": "Sākumā tukšs",
     "newDataTable": "Jauna datu tabula…",
@@ -357,10 +358,10 @@
     "seconds": "{{seconds}} s",
     "looping": "cikliski",
     "autoplays": "atskaņojas katra raunda sākumā",
-    "timelinePlays_zero": "To atskaņo {{count}} Timeline mezgli.",
-    "timelinePlays_one": "To atskaņo {{count}} Timeline mezgls.",
-    "timelinePlays_other": "To atskaņo {{count}} Timeline mezgli.",
-    "noTimelinePlays": "Neviens Timeline mezgls to vēl neatskaņo: atrodi Timeline: {{name}} mezglu meklēšanā.",
+    "timelinePlays_zero": "To atskaņo {{count}} laika līnijas mezgli.",
+    "timelinePlays_one": "To atskaņo {{count}} laika līnijas mezgls.",
+    "timelinePlays_other": "To atskaņo {{count}} laika līnijas mezgli.",
+    "noTimelinePlays": "Neviens laika līnijas mezgls to vēl neatskaņo: atrodi „Laika līnija: {{name}}” mezglu meklēšanā.",
     "removePart": "Noņemt „{{name}}”? Mezgli, kas to izmanto, rādīs problēmu, līdz tos nomainīs.",
     "removeWithGraph": "Noņemt „{{name}}” un tā grafu? Mezgli, kas to izmanto, rādīs problēmu, līdz tos nomainīs.",
     "newStruct": "Jauna struktūra…",
@@ -484,7 +485,7 @@
     "builtInSnippetsStay": "Iebūvētie fragmenti paliek",
     "deleteFromYourLibraryModes": "Dzēst „{{name}}” no tavas bibliotēkas? Režīmi, kas to izmanto, patur savu kopiju.",
     "isntALibraryFile": "{{name}} nav bibliotēkas fails.",
-    "thatIsntAGameMode": "{{name}}: tas nav Game Mode Studio bibliotēkas vienums.",
+    "thatIsntAGameMode": "{{name}}: tas nav Spēles režīmu studijas bibliotēkas vienums.",
     "deleteYourSnippet": "Dzēst tavu fragmentu „{{name}}”?",
     "keptInYourSnippets": "„{{name}}” saglabāts tavos fragmentos.",
     "localVariables": "Lokālie mainīgie: {{name}}",
@@ -570,7 +571,8 @@
     "clickOrDrag": "{{description}} (noklikšķini vai ievelc to)",
     "addAnEventGraph": "Pievienot notikumu grafu (lai sakārtotu: Raundi, Veikals, Boti...)",
     "comesWithTheApp": "{{description}} · iekļauts lietotnē (dubultklikšķis vai ievelc to)",
-    "findMarker": "Velc uz audeklu, lai iegūtu mezglu „Atrast marķieri”"
+    "findMarker": "Velc uz audeklu, lai iegūtu mezglu „Atrast marķieri”",
+    "whereUsed": "{{name}}: {{where}}."
   },
   "nodeHelp": {
     "nodeHelp": "Mezglu palīdzība",
@@ -597,7 +599,9 @@
     "noNodeMatches": "Neviens mezgls neatbilst.",
     "pinRun": "Izpildīt",
     "pinThen": "Tad",
-    "addedName": "Pievienots: {{name}}."
+    "addedName": "Pievienots: {{name}}.",
+    "exampleName": "Piemērs: {{title}}",
+    "exampleMode": "Piemērs"
   },
   "nodes": {
     "aWholeNumber": "Vesels skaitlis",
@@ -616,7 +620,13 @@
     "addAPinUp": "Pievienot pinu (līdz {{max}})",
     "thisPinWasRemoved": "Šis pins tika noņemts atjauninājumā. Pievieno no jauna vai dzēs to.",
     "lastResult": "Pēdējais: {{result}}",
-    "ran": "Izpildīts"
+    "ran": "Izpildīts",
+    "pinInput": "Ievade: {{pin}}",
+    "pinOutput": "Izvade: {{pin}}",
+    "flow": "Plūsma",
+    "value": "Vērtība",
+    "watch": "{{pin}}: {{value}}",
+    "range": "{{min}} līdz {{max}}"
   },
   "palette": {
     "addANode": "Pievienot mezglu",
@@ -639,15 +649,15 @@
     "wire": " šim vadam",
     "callFunction": "Izsaukt šī režīma Funkciju.",
     "callFunctionPure": "Izsaukt šī režīma Funkciju (pure).",
-    "customEvent": "Custom Event: {{name}}",
-    "callEvent": "Call {{name}}",
+    "customEvent": "Pielāgotais notikums: {{name}}",
+    "callEvent": "Izsaukt {{name}}",
     "runsNow": "Izpilda {{name}} tagad.",
     "enumValue": "{{name}} vērtība {{value}}.",
     "recentlyUsed": "Nesen izmantotie",
     "theSelectedNodesBecome": "Atlasītie mezgli kļūst par atsevišķu Funkciju, ko izsauc no šejienes.",
     "runsWhenIsCalled": "Izpildās, kad {{name}} tiek izsaukts (vai karte to iedarbina).",
-    "setTimer": "Set Timer by {{name}}",
-    "switch": "Switch on {{name}}",
+    "setTimer": "Iestatīt taimeri: {{name}}",
+    "switch": "Pārslēgt pēc: {{name}}",
     "goesToTheOutput": "Iet uz izvadu vērtībai {{name}}.",
     "runsNowWithThese": "Izpilda {{name}} tagad ar šīm vērtībām.",
     "selectedNodesBecome": "Atlasītie mezgli kļūst par Makro (vairākas plūsmas iekšā un ārā, „Aizture” atļauta).",
@@ -815,7 +825,7 @@
     "find": "Meklēt…",
     "findInThisMode": "Meklēt šajā režīmā",
     "readingYourModes": "Nolasa tavus režīmus…",
-    "gameModeStudioBeta": "Game Mode Studio (beta)",
+    "gameModeStudioBeta": "Spēles režīmu studija (beta)",
     "makeAGameModeOut": "Uztaisi spēles režīmu no mezgliem: kad kaut kas notiek (sākas raunds, spēlētājs mirst), pārbaudi lietas un dari lietas. Studija to pārvērš spraudnī, un „Testēt” palaiž spēli tavā režīmā ar botiem.",
     "theModesNameDescriptionGame": "Režīma nosaukums, apraksts, spēles iestatījumi, režīma iestatījumi un prasības sadaļā „Īpašības” (vai noklikšķini tukšā audekla vietā, vai Escape)",
     "theLast50SavesCompare": "Pēdējās 50 saglabāšanas: salīdzini un atjauno",
@@ -869,7 +879,7 @@
     "copied": "Nokopēts.",
     "couldntCopy": "Neizdevās nokopēt.",
     "rifleReward": "Rifle Reward",
-    "lastStand": "Last Stand",
+    "lastStand": "Pēdējā aizstāvība",
     "battleRoyale": "Battle Royale",
     "name": "Nosaukums",
     "gettingReady": "Gatavojas",
@@ -928,7 +938,7 @@
     "deleteGraphInstalled": "Dzēst grafu „{{name}}”? Instalētais režīms paliek spēlē, līdz to noņemsi.",
     "undoKey": "Atsaukt ({{mod}}Z)",
     "clickForProblems": "Noklikšķini, lai redzētu problēmas.",
-    "inStudioFolder": "tavā Game Mode Studio mapē",
+    "inStudioFolder": "tavā Spēles režīmu studijas mapē",
     "playTheMode": "Spēlēt režīmu slēptā serverī ar botiem apmēram divas minūtes un pastāstīt, kas notika (tava spēle netiek aiztikta)",
     "compileOnSaveCompile": "Kompilēt saglabājot: kompilēt fonā katru reizi, kad saglabā",
     "howManyBotsJoin": "Cik botu pievienojas testēšanai",
@@ -971,7 +981,7 @@
     "import": "Importēt",
     "column": "+ Kolonna",
     "row2": "+ Rinda",
-    "rowsCountFrom0Get": "Rindas skaita no 0 (Get Cell rinda). Get Row atrod rindu pēc tās atslēgas.",
+    "rowsCountFrom0Get": "Rindas skaita no 0 („Nolasīt šūnu” rinda). „Nolasīt rindu” atrod rindu pēc tās atslēgas.",
     "deleteTable": "Dzēst tabulu",
     "done": "Gatavs",
     "copiedAsCsv": "Nokopēts kā CSV.",
@@ -1070,7 +1080,7 @@
     "notNow": "Ne tagad",
     "dontShowAgain": "Vairs nerādīt",
     "back": "Atpakaļ",
-    "welcomeToTheGameMode": "Laipni lūdzam Game Mode Studio",
+    "welcomeToTheGameMode": "Laipni lūdzam Spēles režīmu studijā",
     "theCanvas": "Audekls",
     "addingNodes": "Mezglu pievienošana",
     "myMode": "Mans režīms",
@@ -1137,7 +1147,9 @@
     "enumName": "{{name}} (uzskaitījums)",
     "structName": "{{name}} (struktūra)",
     "array": "Masīvs no",
-    "map": "Vārdnīca no"
+    "map": "Vārdnīca no",
+    "to": "uz",
+    "gone": "{{type}} (vairs nav)"
   },
   "versionHistory": {
     "versionHistory": "Versiju vēsture",
@@ -1196,7 +1208,11 @@
     "moreForName": "Vēl: {{name}}",
     "nodes_zero": "{{count}} mezgli",
     "nodes_one": "{{count}} mezgls",
-    "nodes_other": "{{count}} mezgli"
+    "nodes_other": "{{count}} mezgli",
+    "countAll_zero": "{{count}} režīmi",
+    "countAll_one": "{{count}} režīms",
+    "countAll_other": "{{count}} režīmi",
+    "countShown": "{{shown}} no {{count}}"
   },
   "count": {
     "warnings_zero": "{{count}} brīdinājumi",
@@ -1238,17 +1254,20 @@
   "pins": {
     "array": "Masīvs: {{type}}",
     "map": "Vārdnīca: {{key}} → {{type}}",
-    "switch": "Switch on {{name}}",
+    "switch": "Pārslēgt pēc: {{name}}",
     "thenN": "Tad {{n}}",
-    "outN": "Izeja {{n}}"
+    "outN": "Izeja {{n}}",
+    "enum": "Uzskaitījums",
+    "struct": "Struktūra",
+    "default": "Noklusējums"
   },
   "curves": {
     "ease": {
       "linear": "Lineāra",
       "constant": "Konstanta (pakāpe)",
-      "in": "Ease In",
-      "out": "Ease Out",
-      "ease": "Ease In-Out",
+      "in": "Lēns sākums",
+      "out": "Lēnas beigas",
+      "ease": "Lēns sākums un beigas",
       "custom": "Pielāgota (velc pieskares)"
     }
   },
@@ -1260,8 +1279,8 @@
     "macroIn": "{{name}}: ieeja",
     "macroOut": "{{name}}: izeja",
     "macroPick": "Makro (izvēlies)",
-    "callPick": "Call (izvēlies Funkciju)",
-    "timeline": "Timeline: {{name}}"
+    "callPick": "Izsaukt (izvēlies Funkciju)",
+    "timeline": "Laika līnija: {{name}}"
   },
   "drop": {
     "lead": "Velc uz audeklu: {{what}}",
@@ -1269,10 +1288,10 @@
     "toCall": "Velc uz audeklu, lai izsauktu",
     "what": {
       "var": "Ctrl (⌘): Nolasīt · Alt (⌥): Iestatīt · uz pina: pievienots „Nolasīt” · uz plūsmas vada: „Iestatīt” tajā",
-      "cevent": "Ctrl (⌘): Call · Alt (⌥): tā Custom Event mezgls · vai izvēlies Call vai Set Timer by Event",
+      "cevent": "Ctrl (⌘): Izsaukt · Alt (⌥): tā pielāgotā notikuma mezgls · vai izvēlies „Izsaukt” vai „Iestatīt taimeri ar notikumu”",
       "event": "tā notikuma mezgls šeit (vai tas, kas jau ir šajā grafā)",
-      "tline": "tās Timeline mezgls (vai jau novietotais)",
-      "table": "Get Row · Alt (⌥): Katrai rindai",
+      "tline": "tās laika līnijas mezgls (vai jau novietotais)",
+      "table": "Nolasīt rindu · Alt (⌥): Katrai rindai",
       "enum": "Switch pēc tā · Ctrl (⌘): viena no tā vērtībām",
       "struct": "Izveidot · Alt (⌥): Sadalīt"
     },
@@ -1283,7 +1302,7 @@
     "eventGone": "Šī notikuma vairs nav.",
     "eventsInFunction": "Notikumi liekami notikumu grafā, nevis Funkcijā.",
     "alreadyHere": "Jau ir šajā grafā",
-    "timelinePlaced": "Šī Timeline jau ir novietota: lūk, tā",
+    "timelinePlaced": "Šī laika līnija jau ir novietota: lūk, tā",
     "cantGoOnCanvas": "To nevar likt uz audekla."
   },
   "limits": {
@@ -1334,11 +1353,11 @@
       "blurb": "Katrs nogalinājums dod nākamo ieroci; nogalinājums ar nazi uzvar. Mainīgie katram spēlētājam un datu tabula."
     },
     "hill": {
-      "name": "King of the Hill",
+      "name": "Kalna karalis",
       "blurb": "Noturi kalnu, lai krātu punktus. Ieņemšanas punkts, kartes marķieris, taimeris un komandu punkti."
     },
     "chamber": {
-      "name": "One in the Chamber",
+      "name": "Viena lode aptverē",
       "blurb": "Viena lode, par katru nogalinājumu vēl viena, trīs dzīvības. Munīcija, bojājumi un dzīvības."
     },
     "juggernaut": {
@@ -1386,13 +1405,20 @@
     "olderNodes_other": "{{count}} novecojuši mezgli",
     "refreshed": "Mezgli atsvaidzināti: {{parts}}. Tie ir atzīmēti sarkanā krāsā uz audekla un uzskaitīti sadaļā „Problēmas”: {{list}}",
     "tooBigToSave": "Šis grafs ir par lielu, lai to saglabātu: mezgli: {{nodes}}, vadi: {{wires}}, bet grafā var būt ne vairāk kā {{maxNodes}} mezglu un {{maxWires}} vadu. Pārvieto daļu Funkcijā vai Makro vai noņem to, kas nav vajadzīgs.",
-    "notAGraph": "Tas nav Game Mode Studio grafs.",
+    "notAGraph": "Tas nav Spēles režīmu studijas grafs.",
     "newerGraph": "Šo grafu izveidoja jaunāka Loner-Strike versija (grafa versija {{version}}). Atjaunini lietotni, lai to atvērtu.",
     "tooBigToOpen": "Šis grafs ir par lielu, lai to atvērtu: mezgli: {{nodes}}, vadi: {{wires}} (ne vairāk kā {{maxNodes}} un {{maxWires}}).",
     "damagedFile": "Šis grafa fails ir bojāts ({{where}}: {{why}}).",
     "cantPromote": "Šo pinu nevar pārvērst par mainīgo (plūsmas pinus un jebkura tipa pinus nevar).",
     "localMade": "Lokālais mainīgais „{{name}}” izveidots un pievienots.",
-    "variableMade": "Mainīgais „{{name}}” izveidots un pievienots."
+    "variableMade": "Mainīgais „{{name}}” izveidots un pievienots.",
+    "wireSameNode": "Vads nevar iet atpakaļ tajā pašā mezglā.",
+    "wireOtherGraph": "Vads nevar iet no viena grafa uz citu.",
+    "wireCarriesNothing": "Vads tur vēl neko nenes (pārvirzes punkts, kurā nekā nav): vispirms pievieno tam vadu.",
+    "refreshNoNode": "{{type}}: šajā lietotnē tāda mezgla nav",
+    "refreshWire": "{{node}}: vads uz pinu {{pin}}, kas tika noņemts",
+    "refreshSetting": "{{node}}: vērtība iestatījumam {{setting}}, kas tika noņemts",
+    "refreshOlder": "{{node}} ir no vecākas versijas (tagad to dara {{newer}})"
   },
   "tables": {
     "addedRows_zero": "Pievienotas {{count}} rindas",
@@ -1405,7 +1431,7 @@
     "refused": "Noraidītas ({{count}}): {{list}}",
     "lineReason": "{{line}}. rinda, {{reason}}",
     "andMore": "; un vēl {{count}}",
-    "pickKey": "Izvēlies atslēgas kolonnu (Get Row pēc tās atrod rindas).",
+    "pickKey": "Izvēlies atslēgas kolonnu („Nolasīt rindu” pēc tās atrod rindas).",
     "sameKey": "{{row}}. rindai ir tāda pati atslēga kā citai rindai.",
     "tooManyCells": "Šūnu skaits visās tabulās kopā: {{cells}}; maksimums: {{max}}.",
     "cell": {
@@ -1426,5 +1452,38 @@
     "valuesNeeded_one": "{{count}} vērtība, vajag {{needed}} ({{columns}})",
     "valuesNeeded_other": "{{count}} vērtības, vajag {{needed}} ({{columns}})",
     "cellWhy": "{{name}}: {{why}}"
+  },
+  "defaults": {
+    "pureFunction": "Pure Funkcija",
+    "newFunction": "Jauna Funkcija",
+    "newMacro": "Jauns Makro",
+    "in": "Ieeja",
+    "out": "Izeja",
+    "inN": "Ieeja {{number}}",
+    "outN": "Izeja {{number}}",
+    "newStruct": "Jauna struktūra",
+    "value": "Vērtība",
+    "valueN": "Vērtība {{number}}",
+    "newEnum": "Jauns uzskaitījums",
+    "first": "Pirmais",
+    "second": "Otrais",
+    "graph": "Grafs",
+    "myEvent": "Mans notikums",
+    "timeline": "Laika līnija",
+    "marker": "Marķieris {{number}}",
+    "comment": "Komentārs",
+    "local": "Lokālais {{number}}",
+    "variable": "Mainīgais {{number}}",
+    "category": "Vispārīgi",
+    "newTable": "Jauna tabula",
+    "key": "Atslēga",
+    "column": "Kolonna",
+    "firstRow": "pirmā",
+    "track": {
+      "value": "Vērtība {{number}}",
+      "position": "Pozīcija {{number}}",
+      "color": "Krāsa {{number}}",
+      "event": "Notikums {{number}}"
+    }
   }
 }

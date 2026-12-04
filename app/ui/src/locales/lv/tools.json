@@ -72,7 +72,7 @@
       "blurb": "Būvē savas kartes no brašiem kā Hammer, vienā 3D skatā."
     },
     "studio": {
-      "label": "Game Mode Studio",
+      "label": "Režīmu studija",
       "blurb": "Uztaisi spēles režīmu no mezgliem un vadiem, tad testē to ar botiem un skaties, kā tas darbojas."
     },
     "creatures": {
@@ -124,7 +124,7 @@
       "blurb": "Skaties ierakstītu botu maču: kur katrs bots gāja, kāpēc un kur nokrita."
     },
     "demos": {
-      "label": "Demo",
+      "label": "Demo ieraksti",
       "blurb": "Tavi ierakstītie demo un tavu serveru HLTV demo: kas tajos ir, pārdēvēt, dzēst, skatīties."
     },
     "assets": {

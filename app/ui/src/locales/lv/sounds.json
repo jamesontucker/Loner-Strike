@@ -58,7 +58,18 @@
     "originalsBack": "Spēles oriģinālās skaņas tiks atjaunotas.",
     "replacesGame": "Aizstāj spēles skaņas",
     "title": "Klasiskās skaņu pakas",
-    "tracksDeleted": "Tās treki tiks izdzēsti."
+    "tracksDeleted": "Tās treki tiks izdzēsti.",
+    "about": {
+      "14773": "Seši Rammstein fragmenti, katrs ap 20 sekundēm (2010): trīs katras komandas uzvarai. Katrs ap 0,5 MB.",
+      "82836": "Seši 8 sekunžu mūzikas akcenti, trīs katrai komandai. Katrs ap 0,3 MB.",
+      "57946": "Piecas dziesmas, kas nav piesaistītas komandai, tāpēc skan abām pusēm. Katra ap 0,5 MB.",
+      "90672": "Unreal Tournament stila diktors. Aizstāj spēlē jau esošās Quake skaņas ar tādiem pašiem nosaukumiem: first blood, double kill, killing spree, rampage, monster kill, godlike un headshot.",
+      "36543": "Aizstāj radio frāzes „Counter-Terrorists win” un „Terrorists win” ar CS:GO raunda beigu mūziku.",
+      "21823": "Aizstāj radio frāzi „Counter-Terrorists win” ar „SWAT team wins”.",
+      "25095": "Jauna balss radio komandām (piemēram, Go go go, Enemy spotted un Fire in the hole).",
+      "31143": "CS:GO radio komandas un botu radio sarunas. Liela lejupielāde (ap 18 MB)."
+    },
+    "noQuakeFiles": "Tavā spēlē nav Quake skaņu failu, ko šis aizstāj, tāpēc tas var neatrast neko, ko instalēt."
   },
   "packsNote": "Dažas izvēles no GameBanana Counter-Strike 1.6 skaņām. Viss aizstātais tiek saglabāts rezerves kopijā, un, noņemot paku, tas atgriežas.",
   "packsNoteServer": "Dažas izvēles no GameBanana Counter-Strike 1.6 skaņām. Pakas, kas aizstāj spēles skaņas, maina to, ko dzirdi tu, tāpēc tās tiek liktas tavā spēlē; mūzikas pakas tiek liktas šajā serverī. Viss aizstātais tiek saglabāts rezerves kopijā, un, noņemot paku, tas atgriežas.",

@@ -180,7 +180,7 @@
   "userconfigOf": "userconfig.cfg ({{game}})",
   "savedInfo": "Saglabāts spēles failā userconfig.cfg, ko tā palaiž katru reizi, startējot, pēc sava config.cfg. Tiek ierakstīti tikai iestatījumi, kas atšķiras no spēles noklusējuma, tāpēc pārējie joprojām seko spēles opcijām (Options). Tavas rindas tajā failā paliek, un vispirms tiek saglabāta vecā faila kopija.",
   "reserved": {
-    "f3": "{{keyLabel}} atver Game Mode Menu: izvēlies citu taustiņu.",
+    "f3": "{{keyLabel}} atver Režīmu izvēlni: izvēlies citu taustiņu.",
     "f4": "{{keyLabel}} atver ātro izvēlni: izvēlies citu taustiņu."
   },
   "swatch": {
@@ -193,5 +193,6 @@
   "busy": {
     "saving": "Saglabā…"
   },
-  "saved": "Saglabāts."
+  "saved": "Saglabāts.",
+  "seeThrough": "Caurspīdīgs"
 }

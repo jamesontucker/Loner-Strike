@@ -94,5 +94,6 @@
   "writesFiles": "{{game}}/overviews/{{map}}.txt un .{{format}}",
   "wayAuto": "{{way}} (Auto)",
   "writes": "Raksta: {{what}}",
-  "writesZoom": "Raksta: {{what}} · tuvinājums {{zoom}}"
+  "writesZoom": "Raksta: {{what}} · tuvinājums {{zoom}}",
+  "installedDone": "Instalēts."
 }

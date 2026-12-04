@@ -46,7 +46,9 @@
     "yes": "jā",
     "no": "nē",
     "suggests": "Režīma autors iesaka {{min}}–{{max}}",
-    "reset": "Atiestatīt"
+    "reset": "Atiestatīt",
+    "limitsGroup": "Ierobežojumi",
+    "limitHelp": "Ērtības robeža (noklusējums {{value}}). Lielāka vērtība var radīt lagu serveros ar daudziem spēlētājiem."
   },
   "job": {
     "downloading": "Lejupielādē {{done}} no {{total}}",
@@ -118,6 +120,15 @@
       "bomb": "Bumba",
       "questions": "Jautājumi",
       "fun": "Prieka pēc"
+    },
+    "lines": {
+      "moving": "go b, rašs a, splits a, visi mid, lēnām uz b, feiks b, atkāpjamies, skaties flangu, nāc līdzi, treido mani, nāc šurp, gaidi te, nvm",
+      "buying": "eko, forss, full buy, kāds nopērc man awp, nomet man ak, iedod bumbu",
+      "grenades": "flešo man, flešs long, smoks mid, met granātu",
+      "callouts": "divi long, awp mid, visi uz b, bumba b, viens short low hp",
+      "bomb": "plantē b, plantē te, ej defjūzot, kur ir bumba",
+      "questions": "nauda?, kāds ierocis?, hp?, cik kili?, bruņas ir?, cik palika?, kur viņi?, kur tu esi?, kam ir awp?, viņiem eko?",
+      "fun": "lec, tupies-celies, uzsprejo to sienu"
     }
   },
   "docs": {
@@ -125,7 +136,7 @@
     "docs": "Atvērt dokumentāciju par {{what}} pārlūkā",
     "referenceLabel": "Rokasgrāmata",
     "docsLabel": "Dokumentācija",
-    "referenceStudio": "visi Game Mode Studio mezgli",
+    "referenceStudio": "visi Spēles režīmu studijas mezgli",
     "referenceEditor": "karšu redaktora rīki un taustiņi (un tā entītijas)"
   },
   "discord": {
@@ -190,7 +201,12 @@
     "size": "{{size}} no {{max}} baitiem.",
     "sizeTooLong": "{{size}} no {{max}} baitiem. Spēle garākas lapas nogriež, tāpēc saīsini to vai hostē kā tīmekļa lapu.",
     "previewTitle": "Priekšskatījums",
-    "sampleServer": "Piektdienas vakara fragi"
+    "sampleServer": "Piektdienas vakara fragi",
+    "starter": {
+      "greeting": "Čau, {player}! Režīms: {mode}, karte: {map}.",
+      "rule": "Nečitot, nekempot pie spawna",
+      "rtv": "Raksti <b>rtv</b>, lai balsotu par citu karti"
+    }
   },
   "voice": {
     "unreachable": "Neizdevās sasniegt lietotni.",

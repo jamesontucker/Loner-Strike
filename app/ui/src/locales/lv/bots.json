@@ -96,7 +96,8 @@
     "model": "Modelis",
     "done": "Gatavs",
     "needs": "Kas vajadzīgs: modeļa lejupielāde (550 MB modelim Loner-Strike Conversation), aptuveni 1 GB brīvas atmiņas un nedaudz procesora, kamēr boti atbild. Lēnā datorā tas var maksāt dažus kadrus.",
-    "recommended": "Ieteicams"
+    "recommended": "Ieteicams",
+    "messagePlaceholder": "tu esi bots?"
   },
   "learningStep": "Boti mācās karti {{map}}: {{step}}, {{pct}}%. Tas notiek vienreiz katrai kartei, un lielai kartei tas var aizņemt laiku; spēle var nopauzēties, tad karte restartēsies.",
   "working": "strādā",

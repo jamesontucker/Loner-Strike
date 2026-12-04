@@ -187,5 +187,9 @@
     "kills": "{{map}} no augšas: no kurienes nāca kili",
     "unvisited": "{{map}} no augšas: kur negāja neviens"
   },
-  "problems": "Problēmas"
+  "problems": "Problēmas",
+  "pluginErrorCount_zero": "({{count}} kļūdas):",
+  "pluginErrorCount_one": "({{count}} kļūda):",
+  "pluginErrorCount_other": "({{count}} kļūdas):",
+  "secs": "{{sec}} s"
 }

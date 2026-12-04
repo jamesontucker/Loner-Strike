@@ -152,7 +152,7 @@
     "startTheServer": "Palaist serveri",
     "tryAgain": "Mēģināt vēlreiz",
     "yourServer": "tavs serveris",
-    "itsPlayingClassicNowPicking": "{{safemode}}. Tagad serveris darbojas Classic režīmā; izvēloties režīmu, šī atzīme pazūd.",
+    "itsPlayingClassicNowPicking": "{{safemode}}. Tagad serveris darbojas Klasiskajā režīmā; izvēloties režīmu, šī atzīme pazūd.",
     "itsLonerStrikeUpdatesAre": "Tā Loner-Strike atjauninājumi gaida savu kārtu: pašlaik tiek atjaunināts cits serveris.",
     "whatYouCanDo": "Ko tu vari darīt",
     "newFilesAndStartOptions": "Jaunie faili un palaišanas opcijas ir saglabāti. Tos izmantos pēc restarta.",
@@ -193,7 +193,7 @@
   },
   "addLoner": {
     "addingLonerStrikeTo": "Pievieno Loner-Strike serverim {{name}}…",
-    "addLonerStrikeToThis": "Pievienot Loner-Strike šim serverim? Tiks instalēts Metamod-P, AMX Mod X, ReGameDLL un Game Mode Menu. Katram aizstātajam failam tiek saglabāta rezerves kopija, un, noņemot to sadaļā „Modi”, tie tiek atlikti atpakaļ.",
+    "addLonerStrikeToThis": "Pievienot Loner-Strike šim serverim? Tiks instalēts Metamod-P, AMX Mod X, ReGameDLL un Režīmu izvēlne. Katram aizstātajam failam tiek saglabāta rezerves kopija, un, noņemot to sadaļā „Modi”, tie tiek atlikti atpakaļ.",
     "addLonerStrike": "Pievienot Loner-Strike",
     "addingLonerStrike": "Pievieno Loner-Strike…",
     "lonerStrikeIsOnThe": "Loner-Strike ir serverī",
@@ -711,5 +711,46 @@
   "upMin": "darbojas {{min}} min",
   "upHMin": "darbojas {{h}} st {{min}} min",
   "sectionsOf": "{{name}} sadaļas",
-  "portNumber": "ports {{port}}"
+  "portNumber": "ports {{port}}",
+  "security": {
+    "passwords": {
+      "label": "SSH pieteikšanās tikai ar atslēgu",
+      "why": "Pieteikšanās ar paroli ir ieslēgta, tāpēc ikviens internetā var minēt bez apstājas. Loner-Strike izmanto tavu atslēgu, tāpēc paroles droši var izslēgt."
+    },
+    "user": {
+      "label": "Nedarbojas kā root",
+      "why": "Serveris darbojas kā root – visvarenākais konts. Tas joprojām strādā, bet kļūda spēlē varētu aizsniegt visu mašīnu. Atsevišķs lietotājs ir drošāks: pilnajā ceļvedī GitHub ir aprakstīts, kā to pievienot."
+    },
+    "rcon": {
+      "label": "RCON slēgts no interneta",
+      "why": "Ikviens no interneta var mēģināt uzminēt konsoles paroli. Tā vajadzīga tikai šai mašīnai (Loner-Strike to sasniedz caur SSH).",
+      "whyShared": "Atstāts atvērts, jo šajā mašīnā darbojas vēl kāds spēles serveris, un tā īpašnieks to var pārvaldīt ar attālo RCON (HLSW vai tīmekļa paneli). Aizvēršana attiecas uz visiem spēļu serveriem šeit (UDP 27015–27020): Loner-Strike serveriem tas atvērts nav vajadzīgs."
+    },
+    "updates": {
+      "label": "Automātiski drošības atjauninājumi",
+      "why": "Mašīnas drošības labojumi netiek instalēti paši."
+    },
+    "fail2ban": {
+      "label": "fail2ban bremzē paroļu minēšanu",
+      "why": "Boti visu dienu mēģina pieteikties caur SSH. fail2ban pēc dažām neveiksmēm bloķē adresi."
+    },
+    "reboot": {
+      "label": "Nav gaidoša restarta",
+      "why": "Atjauninājums (parasti jauns kodols) gaida mašīnas restartu. Restartē to, kad neviens nespēlē; serveris pēc tam palaižas pats."
+    },
+    "sandbox": {
+      "label": "Spēle savā smilškastē",
+      "why": "Spēles serviss ir no vecākas Loner-Strike versijas. Tas tiks atjaunināts nākamajā servera palaišanā."
+    },
+    "memory": {
+      "why": "Atmiņa gandrīz beigusies, tāpēc mašīna var palēnināties vai apturēt serveri. Palīdz mazāk botu vai serveru šajā mašīnā vai plāns ar vairāk atmiņas."
+    },
+    "cpu": {
+      "why": "Mašīna ir noslogotāka, nekā tās procesori spēj pavilkt, un spēlētāji to jūt kā lagu. Palīdz mazāk botu vai serveru tajā vai plāns ar jaudīgāku CPU."
+    },
+    "logs": {
+      "label": "Žurnāli nepāraug",
+      "why": "Nekas neapgriež servera žurnālus, tāpēc tie aug, līdz disks ir pilns. Loner-Strike var tos apgriezt reizi dienā."
+    }
+  }
 }
