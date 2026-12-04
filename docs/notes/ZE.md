@@ -951,3 +951,19 @@ Brain ls-ze2 `3ef7479`, `1ceb098`:
   infections a round; without it 0/9, 9.3%, 3.2. With moon's in-play climbs unchanged too, it's now a test
   (`bot_ls_ze_steps 1`), off by default (ls-ze3 `7ceb212`).
 - Merged ls-ze3 into ls24 at this point (origin/ls-24 `2131f71`).
+
+## Round 36: blackmesa's catwalk gap, a body-room learner (tried), mario and nuke
+
+- blackmesa, the catwalks by the heli pad: the way crosses a 100-unit gap (x 2555-2655 at y 1170, the floor 224
+  below) from a narrow north-south catwalk. The runner's gap jump wanted a 200-a-second run and backed up for it, off
+  the catwalk's far edge. Now (ZE only; deathrun unchanged) the run-up stops where the floor does, and a gap is jumped
+  at about need/0.6 a second (120-200) (ls-ze3 `d4377ec`). Put tests at the catwalk: falls 311 -> 160 rows;
+  crossings still few (8 -> 15 rows). Regression: glacial_1 4/10 vs 2/9 without it; dp 1/7.
+- A general cure for player-clip ways, at learn time: the learner (with bot_ls_nav_drop) also checked room for a
+  crouched body on each step. Relearned blackmesa came out with 808 of 1526 areas walked to from the spawn and no
+  way to the heli (the current nav: 1832 of 1942, a way); it cut good steps (rails, low ceilings over slopes). Taken
+  out. The in-play cure (round 35: links humans get stuck on shared as bad) stays.
+- mario (v145, 25 min): the brick at (-2912 462) still 28% of human time, then (-1225 3362) 17% and the top floor's
+  walkways round (-1725 3812).
+- nuke: no progress on the real way to the hall.
+- Merged ls-ze3 into ls24 (origin/ls-24 `cb0c4ec`).
