@@ -791,3 +791,34 @@ Brain ls-ze2 `3ef7479`, `1ceb098`:
   climb-cell infections 4/round vs 4.8/round. moon_palace (two batches each): v108 `finalseq` pressed in 2 of 6
   rounds, 1 escape went off; v110 1 of 6, 1 escape went off. Both stall at the spawn hall's boosts. No sign of
   harm, kept (ls-ze2 `53eb16f`).
+
+## Round 30: stairs of stacked steps, moon's escape, the next blockers (jurassic, mario, nuke)
+
+- jurassic's rock pile up to the bridge (-576 -> -528 -> -480 -> -448 -> -400 -> -352, 48-unit steps). The nav had
+  its steps as areas, but also straight links past them (-528 to -448, -448 to -352: 80 and 96 up). With the v109
+  boost change those became plain links, the path went straight at the face, and humans jumped at it for minutes.
+  The -400 step also had no link on up to the ledge.
+  - Fix (ls-ze2 `54daa85`, ZE nav load): beside a link too high for a jump, a neighbour a jump up whose way on up is
+    missing gets that link if a body climbs it; then a straight link too high for a jump with a way up in at most
+    three jumps nearby is cut. Off with `bot_ls_ze_off` 1024. Only beside too-high links: added everywhere, it put
+    ~140 short links on each glacial map (where shortcuts once cost most wins).
+  - Counts: jurassic 3 links added / 8 cut; moon 5 / 139; nuke 2 / 12; safe 1 / 9; blackmesa 1 / 16; keep 1 / 3;
+    atix 1 / 5; mario 0 / 4; glacial x2, HTC1/2 none.
+  - Put tests (humans put at the pile's foot, 40 s): the top ledge reached in 8 of 8 tries (v110: 1 of 8).
+- Tried and left off (`bot_ls_ze_steps 1`, default 0): stepping onto a lower step beside a too-high rise first,
+  crouching through low gaps, crouched-hull lip probes. Put tests showed no gain (the crouch one 1/4 crossings vs
+  3/4 without).
+- Batch (v118, 25 min each):
+  - moon_palace: `finalseq` pressed and the escape went off in 4 of 4 rounds (v110 1 of 6, v108 2 of 6). No win
+    yet.
+  - jurassic 0/10, but humans reach the car area now and pressed the car's button once (first time). The new
+    stall: the -352 ledge before the bridge rail at (1260 2300). Put there, some cross under the rail and go on
+    north (3 of 4 tries), the rest stand pressed at the rail.
+  - Regression arm: glacial_dp 4/11, glacial_1 3/12 (their navs have nothing cut or added).
+- mario (v118, 20 min): 0/3, no presses. Humans stall in two spots stuck at walls ("off the wall"): (-2900 500 1300)
+  by the brick block `*63` and walls `*64`/`*65`, and (-600 2900 500). Next: what blocks them there.
+- nuke: the hall north (z -384 at x 2400, y 1264-1392, then a ramp `*70` up to -192 at y 1712) isn't walked to,
+  and the body flood from the spawns never goes below z 0 (box y max 1603). A flood started in the hall does get up
+  to z 0 at (383 1355), next to spawn-side spots. So the way exists; likely the flood's grid misses a narrow
+  opening one way. The west -384 level (138 238) is walked to, but not joined to the hall.
+- New tests: `ls_mode ze links x y z`, climb-decision notes at `bot_ls_trace 2`.
