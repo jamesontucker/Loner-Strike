@@ -978,3 +978,21 @@ Brain ls-ze2 `3ef7479`, `1ceb098`:
   - Glacial arm: 3/12 vs 4/10.
 - Tried and dropped: keeping path points a half-body in from an opening's sides (no change at the brick).
 - Merged ls-ze3 into ls24 (origin/ls-24 `73a3df3`).
+
+## Round 38: moon's spawn-hall queue, mario's 2000-health wall
+
+- moon, where the pack is lost (per-round progress along the route): the first humans reach the train area in
+  160-240 s, but the median human stays at the spawn hall's 64-unit ledge (route point 11 of 78). It's a boost, and
+  the queue gave up: climbers waiting their turn behind another hit the 8 s give-up and skipped that ledge 90 s, one
+  by one; the base left after 10 s without a new climber.
+  - Fix (ls-ze3 `383fa95`): waiting one's turn doesn't run the give-up clock (45 s cap), and the base waits while
+    someone's queued (`bot_ls_ze_off` 524288 off).
+  - Two 25-min batches each: climbs up 29 -> 55, give-ups 413 -> 140. Wins 1/6 both builds; escapes 4 -> 2.
+- mario, the stall at (-1225 3362): a 2000-health func_breakable (`*184`, target `puertas_inicio`) whose brush
+  entity is 1056 x 624 x 320 across - "wider than tall", so taken for a slab and never a gate, and its box middle out
+  of sight. Now a body-high breakable is a gate whatever its shape, and breakables are aimed at the nearest point of
+  their box in sight (`bot_ls_ze_off` 1048576 off). Put there, the wall breaks every try (57-61 s; before: once in two,
+  68 s). In play (25 min x2) it still didn't break: three rounds ran out the clock at it each time; share there
+  35-43%. The humans fight zombies there more than they shoot the wall.
+- Regression arms: glacial_dp 3/11 (v150), 1/10 then 2/11 (v152) vs 2/12 (v150); glacial_1 4/11 (v151).
+- Merged ls-ze3 into ls24 (origin/ls-24 `d394a9f`).
