@@ -34,7 +34,7 @@ WORDS = {"phase": "dead freeze live end", "other": "human bot none", "team": "t 
          "time": "night morning day evening",
          # the round, for this bot (gm_botchat): its money at the start, or the map's last one
          "round": "pistol eco force full last"}
-NUMERIC = {"kills", "deaths", "frags", "kd", "alive", "diff", "vs", "vsby", "joined",
+NUMERIC = {"minor", "kills", "deaths", "frags", "kd", "alive", "diff", "vs", "vsby", "joined",
            # memory (gm_people, stage 3): how it feels about the other one, sessions together,
            # days since it last saw them, its rival
            "rel", "fam", "days", "rival",
@@ -49,6 +49,8 @@ MODES = [l.split()[0] for l in open(os.path.join(DIR, "modes.ini"), encoding="la
 OPTIONS = {"odds", "cd", "once", "set"}
 PLACEHOLDERS = {"name", "other", "map", "place", "weapon", "hs", "carrier", "us", "them", "diff",
                 "timeleft", "nextmap", "tag", "hobby",
+                # the bot's made-up life (gm_botchat persona())
+                "age", "city", "job",
                 # answers to questions and requests
                 "money", "gun", "hp", "left", "ago", "site"}
 LETTERS = set("ftsjqncokxhzpbiduwrmABCDEFGHLMNOPSTYIJKQRUVWXZ0123aeglvy456789")
