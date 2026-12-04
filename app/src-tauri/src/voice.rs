@@ -97,6 +97,13 @@ fn password_file(e: &Entry) -> PathBuf {
     e.dir.join(&e.game).join("addons/amxmodx/data/gamemodes/panel_rcon.txt")
 }
 
+/// Whisper's threads on this computer: a quarter of its cores, 2 to 8 (the game and its server
+/// share it; 2 on a big CPU made a short line take many seconds).
+fn threads() -> usize {
+    let n = std::thread::available_parallelism().map(|n| n.get()).unwrap_or(4);
+    (n / 4).clamp(2, 8)
+}
+
 fn args(e: &Entry) -> Vec<String> {
     vec![
         "--feed".into(),
@@ -108,7 +115,7 @@ fn args(e: &Entry) -> Vec<String> {
         "--model".into(),
         model().to_string_lossy().into_owned(),
         "--threads".into(),
-        "2".into(),
+        threads().to_string(),
     ]
     .into_iter()
     // (the understanding model, when both it and its program are here)
@@ -834,7 +841,8 @@ mod tests {
         assert_eq!(feed_port(&e), 27617);
         let a = args(&e);
         assert_eq!(&a[..4], &["--feed", "27617", "--rcon-port", "27017"]);
-        assert!(a[5].ends_with("cstrike/addons/amxmodx/data/gamemodes/panel_rcon.txt"));
-        assert!(a[7].ends_with("voice/ggml-base.en.bin"));
+        // (as / on Windows too, where the joins put a \ in)
+        assert!(a[5].replace('\\', "/").ends_with("cstrike/addons/amxmodx/data/gamemodes/panel_rcon.txt"));
+        assert!(a[7].replace('\\', "/").ends_with("voice/ggml-base.en.bin"));
     }
 }
