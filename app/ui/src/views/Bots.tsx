@@ -10,10 +10,29 @@ import { BotCommands } from "./BotCommands";
 import { SettingsPage, usePending, WithSaved, type Saved, type SettingsGroup } from "./Settings";
 import { SmarterChat } from "./SmarterChat";
 
-/** Everything about how bots talk, together under Talking near the top of the bot settings (the
- *  game's SETTINGS table lists them in this order too, after the core ones, for F3): spoken
- *  voice and radio callouts, then typed chat. AI Conversation (your own game) goes under them. */
-export const TALK_CVARS = ["bot_chatter", "gm_hb_radio", "gm_botchat", "gm_botchat_humans", "gm_botchat_obey", "gm_botchat_deadchat", "gm_botchat_stop"];
+/** The bot settings' sections, in this order, each setting in the order listed. Talking (how
+ *  bots talk: spoken voice and radio callouts, then typed chat; AI Conversation goes under it)
+ *  stays near the top. A setting no section names goes to the mode's own section when it's saved
+ *  per mode (Jailbreak's guards, War3's items...), else to Advanced. */
+const BOT_SECTIONS: { id: string; cvars: string[]; rest?: "mode" | "other" }[] = [
+  { id: "style", cvars: ["bot_difficulty", "gm_autodiff", "gm_botstyle", "gm_mood"] },
+  { id: "talking", cvars: ["bot_chatter", "gm_hb_radio", "gm_botchat", "gm_botchat_humans", "gm_botchat_deadchat", "gm_botchat_stop"] },
+  { id: "orders", cvars: ["gm_botchat_obey", "bot_defer_to_human", "gm_clans", "bot_allow_rogues"] },
+  { id: "skill", cvars: ["gm_hb_reaction", "gm_hb_aim", "gm_hb_mistakes", "gm_hb_hold", "gm_hb_bhop"] },
+  {
+    id: "hacks",
+    cvars: ["gm_hack_occasional", "gm_hack_level", "gm_hack_wall", "gm_hack_aim", "gm_hack_trigger", "gm_hack_spin", "gm_hack_recoil", "gm_hack_spread", "gm_hack_noflash", "gm_hack_wallbang", "gm_hack_bhop", "gm_hack_backtrack"],
+  },
+  { id: "weapons", cvars: ["gm_bot_weapons", "bot_allow_pistols", "bot_allow_shotguns", "bot_allow_sub_machine_guns", "bot_allow_rifles", "bot_allow_machine_guns", "bot_allow_snipers", "bot_allow_grenades"] },
+  { id: "mode", cvars: [], rest: "mode" },
+  {
+    id: "habits",
+    cvars: ["gm_hb_habits", "gm_hb_tilt", "gm_hb_showoff", "gm_hb_disrespect", "gm_hb_sprays", "gm_hb_afk", "gm_bf_bad", "gm_bf_cheeky", "gm_bf_weapons", "gm_bf_spawn", "gm_bf_flashlight", "gm_bf_salute", "gm_bf_look", "gm_bf_celebrate", "gm_bf_breakables", "gm_bf_drop"],
+  },
+  { id: "team", cvars: ["bot_join_team", "bot_quota_mode", "gm_botjoin", "gm_churn", "gm_atmo_spec", "gm_botping", "gm_regulars", "bot_profile_db"] },
+  { id: "voting", cvars: ["gm_botvotes"] },
+  { id: "advanced", cvars: ["bot_walk", "bot_stop", "bot_zombie"], rest: "other" },
+];
 
 /** The Bots page: the game's bots live, or with no game the next game's bot settings.
  *  `talkExtra`: what goes under Talking (a server's pointer to its AI & voice tab). */
@@ -94,17 +113,18 @@ function BotsPage({ data, refresh, saved, talkExtra }: { data: Online; refresh: 
     act(key("resetshared"), () => (saved ? saved.reset("shared") : run("gm_match", ["resetshared"])), tr("bots:resettingShared"));
   };
 
-  const talk: SettingsGroup = {
-    cvars: TALK_CVARS,
-    title: tr("bots:talking.title"),
-    note: tr("bots:talking.note"),
+  const sections: SettingsGroup[] = BOT_SECTIONS.map((g) => ({
+    ...g,
+    // (the mode's own section is headed by the mode's name)
+    title: g.id === "mode" ? undefined : g.id === "talking" ? tr("bots:talking.title") : tr(`bots:sections.${g.id}`),
+    note: g.id === "talking" ? tr("bots:talking.note") : undefined,
     // your own game's AI Conversation (a server's is on its AI & voice tab)
-    extra: targetKey() === "local" ? <SmarterChat embedded /> : talkExtra,
-  };
+    extra: g.id === "talking" ? (targetKey() === "local" ? <SmarterChat embedded /> : talkExtra) : undefined,
+  }));
 
   return (
     <div className="stack">
-    <SettingsPage docs="bot-settings" title={tr("bots:title")} note={saved ? "" : tr("bots:note")} data={data} cat={1} refresh={refresh} pickMode saved={saved} group={talk}>
+    <SettingsPage docs="bot-settings" title={tr("bots:title")} note={saved ? "" : tr("bots:note")} data={data} cat={1} refresh={refresh} pickMode saved={saved} groups={sections}>
       {!saved && !st.nav && !learning && !learnSent && (
         <Banner action={<BusyButton className="btn primary" busy={busy(key("learn"))} label={tr("bots:learn")} busyLabel={tr("bots:starting")} onClick={learn} />}>
           {tr("bots:unknownMap", { map: st.map })}

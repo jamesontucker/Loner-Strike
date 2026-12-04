@@ -137,5 +137,16 @@
   "talking": {
     "title": "Talking",
     "note": "Voice callouts are spoken out loud; typed chat is what bots write in the chat."
+  },
+  "sections": {
+    "style": "Difficulty & style",
+    "orders": "Orders & teamwork",
+    "skill": "Skill & aim",
+    "hacks": "Hacks",
+    "weapons": "Weapons",
+    "habits": "Habits & quirks",
+    "team": "Team & roster",
+    "voting": "Map voting",
+    "advanced": "Advanced"
   }
 }

@@ -139,5 +139,16 @@
   "talking": {
     "title": "Saziņa",
     "note": "Balss izsaucieni skan skaļi; rakstītais čats ir tas, ko boti raksta čatā."
+  },
+  "sections": {
+    "style": "Grūtība un stils",
+    "orders": "Pavēles un komandas darbs",
+    "skill": "Prasme un tēmēšana",
+    "hacks": "Haki",
+    "weapons": "Ieroči",
+    "habits": "Ieradumi un dīvainības",
+    "team": "Komanda un sastāvs",
+    "voting": "Balsošana par kartēm",
+    "advanced": "Papildu"
   }
 }

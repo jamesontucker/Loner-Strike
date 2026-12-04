@@ -139,5 +139,16 @@
   "talking": {
     "title": "Comunicación",
     "note": "Los avisos por voz se oyen en voz alta; el chat escrito es lo que los bots escriben en el chat."
+  },
+  "sections": {
+    "style": "Dificultad y estilo",
+    "orders": "Órdenes y trabajo en equipo",
+    "skill": "Habilidad y puntería",
+    "hacks": "Hacks",
+    "weapons": "Armas",
+    "habits": "Hábitos y manías",
+    "team": "Equipo y lista",
+    "voting": "Votación de mapas",
+    "advanced": "Avanzado"
   }
 }
