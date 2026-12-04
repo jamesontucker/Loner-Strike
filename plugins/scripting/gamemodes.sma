@@ -1041,6 +1041,72 @@ load_current()
 	// .amxx files keep failing to load on every map
 	if (id[0] && find_mode(id) < 0)
 		write_mode_plugins(g_Cur)
+	else if (!g_Career && !g_SafeFrom[0])
+		heal_mode_plugins()
+}
+
+// AMXX loads the mode's plugins from plugins-gamemode.ini before any plugin runs, and
+// current.txt can name a mode whose plugins aren't in it: a reinstall removes the list but
+// keeps current.txt, and a server copy gets current.txt only. The mode's settings then run
+// with none of its plugins (Last Stand: everyone CT in an endless round, no waves, the bots
+// dead and nothing happening). Write the list and load the map again, once per mode per
+// server start (a list that can't be written doesn't reload for ever).
+heal_mode_plugins()
+{
+	if (mode_plugins_listed(g_Cur))
+		return
+	new done[32]
+	get_localinfo("gm_healed", done, charsmax(done))
+	if (equali(done, g_ModeId[g_Cur]))
+	{
+		log_amx("%s's plugins are still missing from plugins-gamemode.ini (can't write it?)", g_ModeId[g_Cur])
+		return
+	}
+	set_localinfo("gm_healed", g_ModeId[g_Cur])
+	write_mode_plugins(g_Cur)
+	g_Reloading = true
+	log_amx("%s's plugins weren't in plugins-gamemode.ini: written, loading the map again", g_ModeId[g_Cur])
+}
+
+// every plugin the mode lists (configs/gamemodes/<id>.plugins.ini) is in plugins-gamemode.ini
+bool:mode_plugins_listed(mode)
+{
+	new src[192], dst[192], line[128], name[64]
+	formatex(src, charsmax(src), "%s/gamemodes/%s.plugins.ini", g_CfgDir, g_ModeId[mode])
+	formatex(dst, charsmax(dst), "%s/plugins-gamemode.ini", g_CfgDir)
+	new f = fopen(src, "rt")
+	if (!f)
+		return true
+	new bool:all = true
+	while (all && fgets(f, line, charsmax(line)))
+	{
+		trim(line)
+		if (!line[0] || line[0] == ';')
+			continue
+		parse(line, name, charsmax(name))
+		if (containi(name, ".amxx") != -1 && !ini_lists_plugin(dst, name))
+			all = false
+	}
+	fclose(f)
+	return all
+}
+
+bool:ini_lists_plugin(const path[], const plugin[])
+{
+	new f = fopen(path, "rt")
+	if (!f)
+		return false
+	new line[128], name[64], bool:found
+	while (!found && fgets(f, line, charsmax(line)))
+	{
+		trim(line)
+		if (!line[0] || line[0] == ';')
+			continue
+		parse(line, name, charsmax(name))
+		found = equali(name, plugin) != 0
+	}
+	fclose(f)
+	return found
 }
 
 mode_has_flag(mode, flag)
