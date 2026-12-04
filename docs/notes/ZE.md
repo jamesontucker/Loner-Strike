@@ -967,3 +967,14 @@ Brain ls-ze2 `3ef7479`, `1ceb098`:
   walkways round (-1725 3812).
 - nuke: no progress on the real way to the hall.
 - Merged ls-ze3 into ls24 (origin/ls-24 `cb0c4ec`).
+
+## Round 37: mario's brick, for real
+
+- mario's brick (`*63`, entity 81) gets shot out when someone sees it, but in play the humans held short of it behind
+  the wall beside it: gate notes (`bot_ls_trace 2`) showed "sees 0" for most of the tries. The hold point is now
+  walked on from, to just short of the barricade, when it's out of sight (ls-ze3 `0f50217`; `bot_ls_ze_off` 262144).
+  - Batch (25 min, A/B): share of human time at the brick 32% -> 17%. Next stalls: (-1225 3362 1280) 27% (both
+    arms) and (-2575 1125 1280) 10%.
+  - Glacial arm: 3/12 vs 4/10.
+- Tried and dropped: keeping path points a half-body in from an opening's sides (no change at the brick).
+- Merged ls-ze3 into ls24 (origin/ls-24 `73a3df3`).
