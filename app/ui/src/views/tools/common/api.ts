@@ -12,10 +12,11 @@
 import { useCallback, useRef, useState } from "react";
 import { isAbort } from "../../../api";
 import { useActivityStore } from "../../../store";
-import { tr, type Vars } from "../../../i18n";
+import { serverText, tr, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "toolsCommon");
 
-/** A request the app answered with an error (its own words when it gave some). */
+/** A request the app answered with an error (its own words when it gave some, translated by
+ *  their key: serverText). */
 export class ToolsError extends Error {
   /** status: the HTTP status (0: never arrived); json: the app answered in its own words */
   constructor(message: string, readonly status = 0, readonly json = false) {
@@ -43,7 +44,7 @@ export function deadEnd(e: unknown): boolean {
 
 /** JSON routes answer {error} with 200 (like the rest of the app): that's a failure too. */
 export function checked<T>(v: unknown): T {
-  if (v && typeof v === "object" && !Array.isArray(v) && typeof (v as Err).error === "string") throw new ToolsError((v as { error: string }).error, 200, true);
+  if (v && typeof v === "object" && !Array.isArray(v) && typeof (v as Err).error === "string") throw new ToolsError(serverText(v), 200, true);
   return v as T;
 }
 
@@ -62,7 +63,8 @@ export async function fetchOk(path: string, init: RequestInit = {}, notFound = t
   let msg = "";
   if (json) {
     try {
-      msg = String((await r.json()).error ?? "");
+      const v = await r.json();
+      msg = v && typeof v === "object" ? serverText(v) : "";
     } catch {
       /* no message */
     }
@@ -93,7 +95,7 @@ export async function tryGet<T>(path: string, signal?: AbortSignal): Promise<T &
     const r = await fetch(path, { credentials: "same-origin", headers: { "X-Panel": "1" }, signal });
     if (!r.ok && r.status !== 400) {
       const v = await r.json().catch(() => null);
-      return { error: (v && typeof v.error === "string" && v.error) || (r.status === 404 ? tx("isntMore") : WENT_WRONG()) } as T & Err;
+      return { error: (v && typeof v.error === "string" && serverText(v)) || (r.status === 404 ? tx("isntMore") : WENT_WRONG()) } as T & Err;
     }
     return (await r.json()) as T & Err;
   } catch (e) {
@@ -145,7 +147,7 @@ export function offerUndo(range: string) {
 /** POST that throws ToolsError on {error} (for code that already uses try/catch). */
 export async function postOrThrow<T>(path: string, body: unknown = {}): Promise<T> {
   const r = await post<T>(path, body);
-  if (r.error) throw new ToolsError(r.error, 200, true);
+  if (r.error) throw new ToolsError(serverText(r), 200, true);
   return r as T;
 }
 

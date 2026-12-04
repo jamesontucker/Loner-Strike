@@ -19,7 +19,7 @@ import { Empty, Loading } from "../common";
 import { MapBrowser, rememberMap, type MapBadge } from "../common/MapBrowser";
 import { ActionBar } from "../common/ActionBar";
 import "./doctor.css";
-import { fmtNumber, tr, Trans, type Vars } from "../../../i18n";
+import { fmtNumber, serverText, tr, Trans, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "doctor");
 
 export default function Doctor({ maps }: ToolProps) {
@@ -124,8 +124,8 @@ function Checkup({ map, onBack }: { map: string; onBack: () => void }) {
     setBusy(key);
     const r = await fn();
     setBusy(null);
-    if (r.error || !r.ok) toast(r.error || fail, true);
-    else if (!quiet) toast(r.message || tx("done"));
+    if (r.error || !r.ok) toast(serverText(r) || fail, true);
+    else if (!quiet) toast(serverText(r, "message") || tx("done"));
     reload();
     return !r.error && !!r.ok;
   };
@@ -135,7 +135,7 @@ function Checkup({ map, onBack }: { map: string; onBack: () => void }) {
     const r = await learnMap(map, relearn);
     if (r.error) {
       setBusy(null);
-      return toast(r.error, true);
+      return toast(serverText(r), true);
     }
     const j = await waitForSetupJob();
     const res = await learnResult();
@@ -143,7 +143,7 @@ function Checkup({ map, onBack }: { map: string; onBack: () => void }) {
     const msg = res?.result?.message;
     if (!j) toast(tx("lostTrackBotsLearning"), true);
     else if (j.state === "done") toast(msg || tx("botsLearnedMap"));
-    else toast(msg || j.error || tx("botsCouldntLearnMap"), true);
+    else toast(msg || serverText(j) || tx("botsCouldntLearnMap"), true);
     reload();
   };
 
@@ -197,7 +197,7 @@ function Checkup({ map, onBack }: { map: string; onBack: () => void }) {
       if (c.error || !c.ok) {
         setBusy(null);
         reload();
-        return toast(c.error || tx("couldntCopyFiles"), true);
+        return toast(serverText(c) || tx("couldntCopyFiles"), true);
       }
       copied = elsewhere.length;
     }
@@ -206,7 +206,7 @@ function Checkup({ map, onBack }: { map: string; onBack: () => void }) {
       if (w.error || !w.ok) {
         setBusy(null);
         reload();
-        return toast(w.error || tx("couldntSaveList"), true);
+        return toast(serverText(w) || tx("couldntSaveList"), true);
       }
       res = true;
     }

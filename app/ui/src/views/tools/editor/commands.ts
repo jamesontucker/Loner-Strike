@@ -25,7 +25,7 @@ import { toggleFrameTime } from "./FrameTime"; // MCP: frame-time readout
 import { budgetWarnings } from "./BudgetPanel";
 import { canPasteTransform, clipNow, copyProps, copyTransform, pasteProps, pasteTransform } from "./inspectClip"; // Inspector Copy / Paste
 import { dropToFloor } from "./dropToFloor";
-import { tr } from "../../../i18n";
+import { serverText, tr } from "../../../i18n";
 
 // 1.0.1: Brush (Hammer's Tools menu) holds what shapes brushes, so Edit fits a short window
 export type Menu = "File" | "Edit" | "Brush" | "View" | "Select" | "Tools" | "Map" | "Help";
@@ -202,7 +202,7 @@ export async function importOther() {
   s.set({ fileBusy: tr("editor:store.busy.import") });
   try {
     const r = await importRmf();
-    if (r.error) return s.notify(r.error, true);
+    if (r.error) return s.notify(serverText(r), true);
     if (r.cancelled) return;
     await S().load();
     const notes = r.notes ?? [];

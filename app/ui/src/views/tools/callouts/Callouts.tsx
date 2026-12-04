@@ -197,7 +197,7 @@ function Editor({ map, onBack }: { map: string; onBack: () => void }) {
     setSuggesting(from);
     const r = await suggest(map, from);
     setSuggesting(null);
-    if (r.error) return toast(r.error, true);
+    if (r.error) return toast(serverText(r), true);
     // (the server works from the saved names: a name given here since then stays as it is)
     const mine = (id: number) => edits[id] !== undefined && edits[id] !== (original[id] ?? "");
     const c = (r.changes ?? []).filter((x) => !mine(x.id));
@@ -216,8 +216,8 @@ function Editor({ map, onBack }: { map: string; onBack: () => void }) {
     setSaving(true);
     const r = await saveCallouts(map, stamp, changes);
     setSaving(false);
-    if (r.error || !r.ok) return toast(r.error || tx("couldntSaveNames"), true);
-    toast(r.message || tx("saved"));
+    if (r.error || !r.ok) return toast(serverText(r) || tx("couldntSaveNames"), true);
+    toast(serverText(r, "message") || tx("saved"));
     await qc.invalidateQueries({ queryKey: ["tools", "callouts", map] });
   };
 

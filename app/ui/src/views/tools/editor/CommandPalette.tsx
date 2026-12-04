@@ -167,7 +167,7 @@ export function CheatSheet({ onClose }: { onClose: () => void }) {
                     <dt>
                       {keysOf(c.id).map((k, i) => (
                         <span key={k}>
-                          {i > 0 && <span className="muted"> or </span>}
+                          {i > 0 && <span className="muted"> {tr("editor:commandPalette.or")} </span>}
                           <kbd>{showKey(k)}</kbd>
                         </span>
                       ))}

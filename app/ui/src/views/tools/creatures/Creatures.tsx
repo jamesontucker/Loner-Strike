@@ -17,9 +17,10 @@ import { applyLive, checkTypes, creatureStatus, LOOKS, liveStatus, lookModel, sa
 import { SendToServers } from "./SendToServers";
 import { TypeForm } from "./TypeForm";
 import { WavesTab } from "./WavesTab";
-import { CATEGORY_WORDS, KIND_WORDS, TEMPLATE_WORDS } from "./words";
+import { CATEGORY_WORDS, KIND_WORDS, TEMPLATE_WORDS, typeSummary } from "./words";
+import { shownAs } from "../../../gameText";
 import "./creatures.css";
-import { tr, Trans, type Vars } from "../../../i18n";
+import { serverText, tr, Trans, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "creatures");
 
 const CreaturePreview = lazy(() => import("./CreaturePreview"));
@@ -123,7 +124,6 @@ export default function Creatures() {
   const problems = [...blanks, ...(checked?.problems ?? st.problems).filter((p) => !blanks.some((b) => b.at === p.at && b.field === p.field))];
   const errors = problems.filter((p) => p.error);
   const rowOf = (name: string) => st.types.find((x) => x.name === name);
-  const summary = (name: string) => checked?.summaries.find((s) => s.name === name)?.summary ?? rowOf(name)?.summary ?? "";
   const isBuiltin = (name: string) => builtinNames.includes(name);
   const changedFromShipped = (c: Creature) => {
     const b = st.templates.find((x) => x.name === c.name);
@@ -169,8 +169,8 @@ export default function Creatures() {
   const remixInstalled = (name: string) =>
     run(tx("busy.remixing"), async () => {
       const r = await remixCreature(name);
-      if (r.error) return toast(r.error, true);
-      toast(r.message || tx("remixed"));
+      if (r.error) return toast(serverText(r), true);
+      toast(r.message ? serverText(r, "message") : tx("remixed"));
       const fresh = await qc.fetchQuery({ queryKey: ["tools", "creatures"], queryFn: ({ signal }) => creatureStatus(signal) });
       reset(fresh);
       setInstName(null);
@@ -192,8 +192,8 @@ export default function Creatures() {
   const save = () =>
     run(tx("busy.saving"), async () => {
       const r = await saveTypes(types);
-      if (r.error) return toast(r.error, true);
-      toast(r.message || tx("saved"));
+      if (r.error) return toast(serverText(r), true);
+      toast(r.message ? serverText(r, "message") : tx("saved"));
       if (r.status) {
         qc.setQueryData(["tools", "creatures"], r.status);
         reset(r.status);
@@ -203,23 +203,23 @@ export default function Creatures() {
     run(tx("applying"), async () => {
       if (dirty) {
         const r = await saveTypes(types);
-        if (r.error) return toast(r.error, true);
+        if (r.error) return toast(serverText(r), true);
         if (r.status) {
           qc.setQueryData(["tools", "creatures"], r.status);
           reset(r.status);
         }
       }
       const r = await applyLive();
-      if (r.error) toast(r.error, true);
-      else toast(r.message || tx("applied"));
+      if (r.error) toast(serverText(r), true);
+      else toast(r.message ? serverText(r, "message") : tx("applied"));
       void live.refetch();
     });
   const spawn = () =>
     run(tx("spawning"), async () => {
       if (!t) return;
       const r = await spawnOne(t.name, calm);
-      if (r.error) toast(r.error, true);
-      else toast(r.message || tx("spawned"));
+      if (r.error) toast(serverText(r), true);
+      else toast(r.message ? serverText(r, "message") : tx("spawned"));
       void live.refetch();
     });
 
@@ -396,11 +396,11 @@ export default function Creatures() {
             {inst ? (
               <InstalledView t={inst} onRemix={remixInstalled} />
             ) : placed ? (
-              <PlacedView p={placed} onEditType={placedType ? () => pick(types.indexOf(placedType)) : undefined} />
+              <PlacedView p={placed} tpl={st.templates.find((x) => x.name === placed.type)} onEditType={placedType ? () => pick(types.indexOf(placedType)) : undefined} />
             ) : t ? (
               <>
                 <h3>{t.display || t.name}</h3>
-                <p className="cs-summary">{summary(t.name)}</p>
+                <p className="cs-summary">{typeSummary(t)}</p>
                 <UsedBy name={t.name} />
                 <TypeForm
                   key={t.name + sel}
@@ -493,13 +493,13 @@ export default function Creatures() {
 }
 
 /** A placed creature: what it does, where to add it, and its map settings (from the FGD). */
-function PlacedView({ p, onEditType }: { p: Placed; onEditType?: () => void }) {
+function PlacedView({ p, tpl, onEditType }: { p: Placed; tpl?: Creature; onEditType?: () => void }) {
   return (
     <>
       <h3>{p.title}</h3>
-      <p className="cs-summary">{p.about}</p>
+      <p className="cs-summary">{tpl ? typeSummary(tpl) : shownAs("creatures:placed.barnacleAbout", p.about)}</p>
       <p className="banner cs-placed-how">
-        <strong>{tx("addedMapEditorNot")}</strong> {p.how}
+        <strong>{tx("addedMapEditorNot")}</strong> {p.entity === "ls_creature" && p.type ? tx("placed.creatureHow", { display: p.title, name: p.type }) : shownAs("creatures:placed.barnacleHow", p.how)}
       </p>
       {onEditType && (
         <p className="cs-note">

@@ -693,5 +693,46 @@
   "upMin": "up {{min}} min",
   "upHMin": "up {{h}} h {{min}} min",
   "sectionsOf": "{{name}} sections",
-  "portNumber": "port {{port}}"
+  "portNumber": "port {{port}}",
+  "security": {
+    "passwords": {
+      "label": "SSH logins with a key only",
+      "why": "Password logins are on, so anyone on the internet can keep guessing. Loner-Strike uses your key, so turning passwords off is safe."
+    },
+    "user": {
+      "label": "Not running as root",
+      "why": "The server runs as root, the most powerful account. It still works, but a bug in the game could reach the whole machine. A separate user is safer: the full guide on GitHub shows how to add one."
+    },
+    "rcon": {
+      "label": "RCON closed to the internet",
+      "why": "Anyone can try the console password from the internet. Only this machine needs it (Loner-Strike reaches it over SSH).",
+      "whyShared": "Left open because another game server runs on this machine, and its owner may manage it with remote RCON (HLSW or a web panel). Closing it covers every game server here (UDP 27015-27020): Loner-Strike's own servers don't need it open."
+    },
+    "updates": {
+      "label": "Automatic security updates",
+      "why": "Security fixes for the machine aren't installed by themselves."
+    },
+    "fail2ban": {
+      "label": "fail2ban slowing down login guessing",
+      "why": "Bots try SSH logins all day. fail2ban blocks an address after a few failures."
+    },
+    "reboot": {
+      "label": "No restart waiting",
+      "why": "An update (usually a new kernel) is waiting for the machine to restart. Restart it when nobody's playing; the server starts again by itself."
+    },
+    "sandbox": {
+      "label": "The game in its sandbox",
+      "why": "The game's service is from an older Loner-Strike. It's updated at the server's next start."
+    },
+    "memory": {
+      "why": "Memory is nearly used up, so the machine may slow down or stop the server. Fewer bots or servers on this machine help, or a plan with more memory."
+    },
+    "cpu": {
+      "why": "The machine is busier than its processors keep up with, which players feel as lag. Fewer bots or servers on it help, or a plan with more CPU."
+    },
+    "logs": {
+      "label": "Logs kept in check",
+      "why": "Nothing trims the server's logs, so they grow until the disk is full. Loner-Strike can trim them once a day."
+    }
+  }
 }

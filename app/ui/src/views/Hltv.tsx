@@ -229,7 +229,7 @@ export function Hltv({ server }: { server: ServerInfo }) {
             </span>
             <Switch on={form.enabled} disabled={saving} onChange={setEnabled} label={tr("hltv:hltv.hltv")} />
           </div>
-          {st.error && <p className="err-text">{st.error}</p>}
+          {st.error && <p className="err-text">{serverText(st)}</p>}
           {!saved.enabled ? (
             <p className="muted">{tr("hltv:hltv.hltvIsOffTurnIt")}</p>
           ) : running ? (
@@ -404,7 +404,7 @@ function Demos({ server, st, reload, ask }: { server: ServerInfo; st: Status; re
   }, tr("hltv:demos.copyingToYourGame", { name: d.name }));
   const show = async (name = "") => {
     const r = await post(`/api/servers/${server.id}/hltv-folder`, { name });
-    if (r.error) toast(r.error.includes("forbidden") ? ON_COMPUTER_ONLY : r.error, true);
+    if (r.error) toast(r.error.includes("forbidden") ? ON_COMPUTER_ONLY : serverText(r), true);
   };
   return (
     <div className="panel">

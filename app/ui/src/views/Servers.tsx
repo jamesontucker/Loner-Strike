@@ -31,7 +31,15 @@ import { Welcome } from "./Welcome";
 import { CrashBadge, CrashPanel } from "./CrashPanel"; // MCP: crash tracking
 import "./servers.css";
 import { capName, NameLeft } from "../serverName";
-import { tr, Trans, serverText } from "../i18n";
+import { englishText, tr, Trans, serverText } from "../i18n";
+import { modeName, shownAs } from "../gameText";
+
+/** A security check's reason (the backend sends English, by the item's id): the translation
+ *  while it's still the English of one of its keys (rcon has two). */
+const securityWhy = (i: { id: string; why: string }) => {
+  const shared = `servers:security.${i.id}.whyShared`;
+  return englishText(shared) === i.why ? tr(shared) : shownAs(`servers:security.${i.id}.why`, i.why);
+};
 
 // only servers that use it open this tab
 const Hltv = lazyPage(() => import("./Hltv").then((m) => ({ default: m.Hltv })));
@@ -312,7 +320,7 @@ export function Servers({ scan, list, loadError, onOpen, onChanged }: { scan: Sc
               <StateTag s={s} />
               {!s.shared && <CrashBadge id={s.id} />}
             </div>
-            {s.error && <p className="err-text">{s.error}</p>}
+            {s.error && <p className="err-text">{serverText(s)}</p>}
             <UpdateNote s={s} busy={busy(`${s.id}:apply-updates`)} onUpdate={() => updateNow(s)} />
             {s.restart_needs_app && <p className="muted small-note">{tr(ON_THIS_COMPUTER ? "servers:servers.theDailyRestartOnlyHappens" : "servers:servers.theDailyRestartOnlyHappensRemote")}</p>}
             {s.unreachable && s.state !== "setting-up" && <Unreachable s={s} onGuide={ON_THIS_COMPUTER ? openGuide : undefined} />}
@@ -644,7 +652,7 @@ export function ServerPage(props: {
     // (with the panel header: only the app's own pages can send it)
     fetch(`/api/servers/${s.id}/modes`, { credentials: "same-origin", headers: { "X-Panel": "1" } })
       .then((r) => r.json() as Promise<{ modes?: { id: string; name: string }[]; mode?: string }>)
-      .then((r) => setStartModes(r.modes?.length ? { modes: [...r.modes].sort((a, b) => a.name.localeCompare(b.name)), mode: r.mode ?? "classic" } : null))
+      .then((r) => setStartModes(r.modes?.length ? { modes: [...r.modes].sort((a, b) => modeName(a).localeCompare(modeName(b))), mode: r.mode ?? "classic" } : null))
       .catch(() => setStartModes(null));
   }, [s.id, running]);
   // same keys as the server list, so a spinner follows the server, not the page
@@ -669,7 +677,7 @@ export function ServerPage(props: {
     if (!r) return;
     if (r.error) return toast(serverText({ ...r }), true);
     if (action === "join") toast(tr("servers:servers.joining", { name: s.name }));
-    if (action === "start") toast((startIn.mode ? tr("servers:serverPage.startingIn", { name: s.name, mode: startModes?.modes.find((m) => m.id === startIn.mode)?.name ?? startIn.mode }) : tr("servers:sharedCard.starting", { name: s.name })));
+    if (action === "start") toast((startIn.mode ? tr("servers:serverPage.startingIn", { name: s.name, mode: ((m) => (m ? modeName(m) : startIn.mode))(startModes?.modes.find((m) => m.id === startIn.mode)) }) : tr("servers:sharedCard.starting", { name: s.name })));
     if (action === "restart") clearRestart(s.id);
     if (action === "update" && r.job) setJob({ title: tr("servers:serverPage.updatingValvesServerFiles"), done: tr("servers:serverPage.valvesServerFilesAreUp"), retry: () => act("update") });
     if (action === "delete") return onBack(), onChanged();
@@ -682,7 +690,7 @@ export function ServerPage(props: {
     <label className="start-mode">
       <span className="muted">{tr("servers:serverPage.startIn")}</span>
       <select value={startMode ?? startModes.mode} onChange={(e) => setStartMode(e.target.value)} aria-label={tr("servers:serverPage.modeTheServerStartsIn")}>
-        {startModes.modes.map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
+        {startModes.modes.map((m) => <option key={m.id} value={m.id}>{modeName(m)}</option>)}
       </select>
     </label>
   );
@@ -826,7 +834,7 @@ export function ServerPage(props: {
         </div>
       )}
       {off && <Unreachable s={s} onGuide={ON_THIS_COMPUTER ? async () => { if (await leaveOk()) useNav.getState().go("servers", "guide"); } : undefined} />}
-      {s.error && <p className="err-text">{s.error}</p>}
+      {s.error && <p className="err-text">{serverText(s)}</p>}
       {s.service_stale && <p className="muted small-note">{tr("servers:serverPage.theServersSettingsWillBe")}</p>}
       {!s.loner && !role && <AddLoner server={s} onDone={() => { onChanged(); reloadApp(); }} />}
       {job && (
@@ -1429,7 +1437,7 @@ function SecurityPanel({ server }: { server: ServerInfo }) {
     setRestarting(false);
     try {
       const r = await getJson<{ items?: SecurityItem[]; error?: string }>(`/api/servers/${server.id}/security`);
-      if (r.error) setError(r.error);
+      if (r.error) setError(serverText(r));
       else {
         setItems(r.items ?? []);
         setError("");
@@ -1483,8 +1491,8 @@ function SecurityPanel({ server }: { server: ServerInfo }) {
             {items.map((i) => (
               <li key={i.id}>
                 <div>
-                  <b>{i.label}</b> <span className={`live${i.ok ? " on" : ""} inline`}>{i.ok ? tr("servers:securityPanel.good") : tr("servers:securityPanel.needsALook")}</span>
-                  {!i.ok && <p className="muted">{i.why}</p>}
+                  <b>{shownAs(`servers:security.${i.id}.label`, i.label)}</b> <span className={`live${i.ok ? " on" : ""} inline`}>{i.ok ? tr("servers:securityPanel.good") : tr("servers:securityPanel.needsALook")}</span>
+                  {!i.ok && <p className="muted">{securityWhy(i)}</p>}
                 </div>
                 {!i.ok && i.fix && (
                   <BusyButton className="btn small" busy={busy(`${server.id}:security:${i.id}`)} label={fixLabel(i.fix)} busyLabel={i.fix === "reboot" ? tr("servers:serverPage.restarting") : i.fix === "logs" ? tr("servers:securityPanel.cleaningUp") : tr("servers:securityPanel.fixing")} onClick={() => fix(i)} />
@@ -1738,7 +1746,7 @@ function NewServer({ servers, games, onClose, onGuide, onCreated }: { servers: S
     setCheckErr("");
     type Probe = { error?: string; fingerprint?: string; known?: boolean; arch?: string; x86?: boolean; port?: number | null; used?: { port: number; by: string; hltv?: boolean }[] };
     const r = await postJson<Probe>("/api/servers/remote/probe", { name, game, host, user, key }).catch((): Probe => ({ error: tr("servers:post.couldntReachTheApp") }));
-    if (r.error || !r.fingerprint) return setCheckErr(r.error || tr("servers:newServer.couldntCheckTheServer"));
+    if (r.error || !r.fingerprint) return setCheckErr(r.error ? serverText(r) : tr("servers:newServer.couldntCheckTheServer"));
     setProbe({ fingerprint: r.fingerprint, known: !!r.known, arch: r.arch ?? "", x86: !!r.x86, used: r.used ?? [] });
     setPort(r.port ? String(r.port) : "");
   }, tr("servers:newServer.connectingTo", { host }));
@@ -1760,7 +1768,7 @@ function NewServer({ servers, games, onClose, onGuide, onCreated }: { servers: S
     const r = where === "vps"
       ? await post("/api/servers/remote", { name, game, template, visibility: vis, password, host, user, key, host_key: probe?.fingerprint ?? "", port: port ? Number(port) : null })
       : await post("/api/servers", { name, game, template, visibility: vis, password });
-    if (r.error) return setMakeErr(r.error);
+    if (r.error) return setMakeErr(serverText(r));
     // the setup runs inside the app: closing this window is fine, quitting stops it
     toast(where === "vps"
       ? tr("servers:newServer.settingUpOnItTakes", { host })

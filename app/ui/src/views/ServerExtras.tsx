@@ -9,11 +9,13 @@ import { ShareList } from "./ShareList";
 import { FastdlMirror } from "./FastdlMirror";
 import { openTab, takeSub, TabLink } from "./goto";
 import { tr, Trans, serverText } from "../i18n";
+import { modeName as shownMode } from "../gameText";
 
 type Color = "default" | "green" | "red" | "blue" | "grey";
 type Ad = { text: string; color: Color };
 /** Modes A to Z, for the pickers. */
-const byName = <T extends { name: string }>(l: T[]) => [...l].sort((a, b) => a.name.localeCompare(b.name));
+/** Modes sorted by the name shown (translated). */
+const byShownName = <T extends { id: string; name: string }>(l: T[]) => [...l].sort((a, b) => shownMode(a).localeCompare(shownMode(b)));
 
 type Settings = {
   rotation_random: boolean;
@@ -141,7 +143,7 @@ export function ServerExtras({ target }: { target: string }) {
     setD(null);
     setError("");
     getJson<Reply>("/api/extras")
-      .then((r) => (failed(r) ? setError(r.error) : setD(r)))
+      .then((r) => (failed(r) ? setError(serverText(r)) : setD(r)))
       .catch((e) => !isAbort(e) && setError(tr("serverExtras:serverExtras.couldntReachTheApp")));
     getJson<MapInfo[]>("/api/maps")
       // the server's own game's maps: a rotation never offers the other game's
@@ -234,7 +236,7 @@ function Rotation({ d, maps, send, saveSettings, onDirty }: { d: Data; maps: Map
   const list = draft ?? saved;
   const dirty = draft !== null && draft.join("\n") !== saved.join("\n");
   useReportDirty(dirty, onDirty);
-  const modeName = (id: string) => d.modes.find((m) => m.id === id)?.name ?? id;
+  const modeName = (id: string) => ((m) => (m ? shownMode(m) : id))(d.modes.find((m) => m.id === id));
   const installed = useMemo(() => new Set(maps.map((m) => m.name.toLowerCase())), [maps]);
   const inList = new Set(list.map((m) => m.toLowerCase()));
   const q = query.trim().toLowerCase();
@@ -299,9 +301,9 @@ function Rotation({ d, maps, send, saveSettings, onDirty }: { d: Data; maps: Map
           <span>{tr("serverExtras:rotation.whichRotation")}<Info text={tr("serverExtras:rotation.theMainRotationIsUsed")} /></span>
           <select value={scope} onChange={(e) => pickScope(e.target.value)} aria-label={tr("serverExtras:rotation.whichRotation")}>
             <option value="">{tr("serverExtras:rotation.mainRotationEveryMode", { file: d.rotation.file })}</option>
-            {byName(d.modes).map((m) => (
+            {byShownName(d.modes).map((m) => (
               <option key={m.id} value={m.id}>
-                {m.name}
+                {shownMode(m)}
                 {d.rotation.modes[m.id] ? tr("serverExtras:rotation.ownList") : ""}
                 {m.id === d.current_mode ? tr("serverExtras:rotation.playingNow") : ""}
               </option>
@@ -735,8 +737,8 @@ function Schedule({ d, maps, send, saveSettings }: { d: Data; maps: MapInfo[]; s
                   <span className="name"><Trans t={tr} k="serverExtras:schedule.modeKeepTheModeOr" components={{ span: <span className="note" /> }} /></span>
                   <select className="sched-select" aria-label={tr("serverExtras:schedule.modeToGoBackTo")} value={empty.mode} disabled={busy(xk("empty:mode"))} onChange={(e) => pickEmpty("mode", e.target.value)}>
                     <option value="">{tr("serverExtras:schedule.keepTheCurrentMode")}</option>
-                    {byName(d.modes).map((m) => (
-                      <option key={m.id} value={m.id}>{m.name}</option>
+                    {byShownName(d.modes).map((m) => (
+                      <option key={m.id} value={m.id}>{shownMode(m)}</option>
                     ))}
                   </select>
                 </div>
@@ -815,7 +817,7 @@ export function DailyRestart({ target }: { target: string }) {
   const load = useCallback(() => {
     setError("");
     getJson<Reply>("/api/extras")
-      .then((r) => (failed(r) ? setError(r.error) : setD(r)))
+      .then((r) => (failed(r) ? setError(serverText(r)) : setD(r)))
       .catch((e) => !isAbort(e) && setError(tr("serverExtras:serverExtras.couldntReachTheApp")));
   }, []);
   useEffect(() => {

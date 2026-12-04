@@ -213,7 +213,7 @@ export function Maps({ current: currentMap, live, maps, loading, reload: reloadP
     type Sent = { ok?: boolean; error?: string; message?: string; sent?: number };
     const r = await postJson<Sent>("/api/navs/send", { map: name }).catch((): Sent => ({ error: t("unreachable") }));
     if (r.error) return toast(serverText(r), true);
-    toast(r.message || t("sent"));
+    toast(r.message ? serverText(r, "message") : t("sent"));
   }, tr("maps:sendingNav", { name }));
 
   // the other game's maps (a Condition Zero map in CS 1.6, a CS 1.6 map in Condition
@@ -293,7 +293,7 @@ export function Maps({ current: currentMap, live, maps, loading, reload: reloadP
           {ON_THIS_COMPUTER && !shared && (
             <BusyButton busy={busy(key("add-file"))} label={t("addAMapFile")} busyLabel={t("adding")} onClick={() => once(key("add-file"), async () => {
               const r = await addFromFile("maps");
-              if (r) toast(r.message, !r.ok);
+              if (r) toast(serverText(r, "message"), !r.ok);
               if (r?.ok) reload();
             }, t("addingFile"))} />
           )}

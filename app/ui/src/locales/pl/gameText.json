@@ -33,6 +33,7 @@
     "br_duo": "Battle Royale w parach: gdy padniesz, partner cię podnosi",
     "br_squads": "Battle Royale w czteroosobowych squadach zbieranych w lobby"
   },
+  "modeNames": {},
   "addons": {
     "hook": {
       "name": "Hak z liną",
@@ -58,5 +59,6 @@
       "name": "Muzyka na koniec rundy",
       "desc": "Muzyka dla zwycięzców, mp3 wrzuć do sound/roundsound"
     }
-  }
+  },
+  "presets": {}
 }

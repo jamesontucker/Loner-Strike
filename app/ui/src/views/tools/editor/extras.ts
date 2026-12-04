@@ -14,7 +14,7 @@ import { gsToThree, threeToGs, type Vec3 } from "../viewer/coords";
 import * as api from "./editorApi";
 import type { Cordon, CordonBox, Doc, VisSet } from "./editorApi";
 import { localEditAt, mergeState, useEditor } from "./store";
-import { tr } from "../../../i18n";
+import { serverText, tr } from "../../../i18n";
 import { hangPlacement } from "./ceiling"; // Y: barnacles hang from the ceiling
 
 // ---- the views, from outside the canvas ---------------------------------------------------
@@ -347,7 +347,7 @@ async function saveSettings(body: { visSets?: VisSet[]; cordon?: Cordon }) {
   // shown at once; the app's answer settles it
   useEditor.setState({ doc: { ...d, editor: { fgd: d.editor?.fgd ?? null, visSets: d.editor?.visSets ?? [], cordon: cordonOf(d), ...body } } });
   const r = await api.saveSettings(body);
-  if (r.error) return s.notify(r.error, true);
+  if (r.error) return s.notify(serverText(r), true);
   const now = useEditor.getState().doc;
   if (now) useEditor.setState({ doc: { ...now, dirty: r.dirty, revision: r.revision, editor: r.editor } });
 }

@@ -26,7 +26,7 @@ export function AssetDefaultField({ kind, value, onChange, disabled, label }: { 
   if (kind === "decal") {
     const kinds = (nodeDef("fx.decal")?.params.find((p) => p.id === "decal")?.choices ?? []) as [string, string][];
     return (
-      <select className="st-field" aria-label={label ?? "Decal"} value={value} disabled={disabled} onChange={(e) => onChange(e.target.value)}>
+      <select className="st-field" aria-label={label ?? tr("studio:typePicker.type.decal")} value={value} disabled={disabled} onChange={(e) => onChange(e.target.value)}>
         <option value="">{tr("studio:assetDefaultField.none")}</option>
         {kinds.map(([k, l]) => (
           <option key={k} value={k}>

@@ -33,6 +33,7 @@
     "br_duo": "İkili Battle Royale: yere düşünce partnerin seni kaldırır",
     "br_squads": "4 kişilik takımlarla Battle Royale: lobide takım kurun"
   },
+  "modeNames": {},
   "addons": {
     "hook": {
       "name": "Kanca (hook)",
@@ -58,5 +59,6 @@
       "name": "Raunt sonu müziği",
       "desc": "Zafer müziği, mp3'leri sound/roundsound'a at"
     }
-  }
+  },
+  "presets": {}
 }

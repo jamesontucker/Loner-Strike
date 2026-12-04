@@ -15,7 +15,7 @@ import { useToolArg } from "../../../stores/tools";
 import { Sheet, useConfirm, useToast } from "../../../ui";
 import { get, post, useBusy } from "./api";
 import "./history.css";
-import { fmtDate, fmtNumber, fmtList, tr, Trans, type Vars } from "../../../i18n";
+import { fmtDate, fmtList, fmtNumber, serverText, tr, Trans, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "toolsCommon");
 
 export type SafetyVersion = {
@@ -251,8 +251,8 @@ function useSafetyActions(refresh: () => void) {
   const qc = useQueryClient();
   const { working, run } = useBusy();
   const done = (r: { error?: string; message?: string }) => {
-    if (r.error) toast(r.error, true);
-    else if (r.message) toast(r.message);
+    if (r.error) toast(serverText(r), true);
+    else if (r.message) toast(serverText(r, "message"));
     refresh();
     // pages showing these files read them again
     qc.invalidateQueries();
@@ -305,7 +305,7 @@ function FileHistory({ f, actions, open }: { f: SafetyFile; actions: ReturnType<
               <div className="hist-what">
                 <span className="hist-when">{whenText(v.time)}</span>
                 <span>
-                  <b>{toolName(v.tool)}</b>: {v.reason}
+                  <b>{toolName(v.tool)}</b>: {serverText(v, "reason")}
                 </span>
                 <span className="muted">{changeText(v, afterSize)}</span>
                 {v.original && <span className="tag" title={tx("fileBeforeLonerStrikes")}>{tx("original")}</span>}

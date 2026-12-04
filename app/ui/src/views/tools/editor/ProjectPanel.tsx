@@ -10,7 +10,7 @@ import type { RecentFile } from "./editorApi";
 import { fileHooks } from "./commands";
 import { afterJump, copyAssets, findAssets, getProject, projectAction, type ProjectFile, type ProjectInfo } from "./p5store";
 import { useEditor } from "./store";
-import { fmtDate, tr } from "../../../i18n";
+import { fmtDate, serverText, tr } from "../../../i18n";
 import { remixUpdates, type RemixUpdate } from "./compileApi"; // Parity A
 
 function size(n: number | null) {
@@ -56,7 +56,7 @@ export function ProjectPanel() {
     let live = true;
     void getProject().then((r) => {
       if (!live) return;
-      if (r.error) setErr(r.error);
+      if (r.error) setErr(serverText(r));
       else {
         setErr(null);
         setFiles(r.files);
@@ -86,7 +86,7 @@ export function ProjectPanel() {
     setBusy(f.path + action);
     try {
       const r = await projectAction(action, f.path, newName);
-      if (r.error) return notify(r.error, true);
+      if (r.error) return notify(serverText(r), true);
       if (r.opened) {
         await useEditor.getState().load();
         return;
@@ -107,7 +107,7 @@ export function ProjectPanel() {
     setBusy(`copy-${to}`);
     try {
       const r = await copyAssets(to);
-      notify(r.error ?? r.message, !!r.error);
+      notify(r.error ? serverText(r) : serverText(r, "message"), !!r.error);
       setN((x) => x + 1);
     } finally {
       setBusy(null);
@@ -182,8 +182,8 @@ export function ProjectPanel() {
                   setBusy("find");
                   try {
                     const r = await findAssets();
-                    if (r.error) notify(r.error, true);
-                    else if (!r.cancelled) notify(r.message, r.missing.length > 0);
+                    if (r.error) notify(serverText(r), true);
+                    else if (!r.cancelled) notify(serverText(r, "message"), r.missing.length > 0);
                     setN((x) => x + 1);
                   } finally {
                     setBusy(null);

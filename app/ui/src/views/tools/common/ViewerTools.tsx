@@ -14,7 +14,7 @@ import { gsToThree, threeToGs, type Vec3 } from "../viewer/coords";
 import { parseAddress, parsePoint, spotAddress } from "./address";
 import { post } from "./api";
 import "./qol.css";
-import { tr, type Vars } from "../../../i18n";
+import { serverText, tr, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "toolsCommon");
 
 type Pose = { pos: Vec3; target: Vec3 };
@@ -153,7 +153,7 @@ export function ViewerTools({ map }: { map: string }) {
       const name = `${map}-${new Date().toISOString().slice(0, 19).replace(/[T:]/g, "-")}.png`;
       // the app saves it where you choose; a browser (development) downloads it
       const r = await post<{ ok?: boolean; cancelled?: boolean; message?: string }>(`/api/tools/screenshot?name=${encodeURIComponent(name)}`, await blobToBase64(blob));
-      if (r.ok) toast(r.message ?? tx("savedAlt"));
+      if (r.ok) toast(serverText(r, "message") || tx("savedAlt"));
       else if (!r.cancelled) {
         const a = document.createElement("a");
         a.href = URL.createObjectURL(blob);

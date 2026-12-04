@@ -8,7 +8,7 @@ import { matches, searchWords } from "../common/search";
 import { CreditLine, EmptyImport, ImportBar, ImportZone, ProjectFilesGroup, useAssetImport, useFocusRefresh, type AssetCredit } from "../common/AssetImport";
 import { listModels, listSounds, soundUrl, type Checked, type ModelItem, type SoundReport } from "./creaturesApi";
 import { KIND_WORDS, SOUND_WORDS } from "./words";
-import { tr, type Vars } from "../../../i18n";
+import { serverText, tr, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "creatures");
 
 const STAND_IN = "models/hostage.mdl";
@@ -96,7 +96,7 @@ export function ModelPicker({ value, onChange, report }: { value: string; onChan
           <ul className="cs-pop-list">
             {shown.map((m) => (
               <li key={m.path}>
-                <button type="button" className={`cs-pick${m.path === first ? " on" : ""}`} onClick={() => pick(m)} title={m.note}>
+                <button type="button" className={`cs-pick${m.path === first ? " on" : ""}`} onClick={() => pick(m)} title={serverText(m, "note")}>
                   <span>{m.path.replace(/^models\//, "")}</span>
                   <span className={`cs-kind ${m.kind}`}>{KIND_WORDS()[m.kind]}</span>
                 </button>
@@ -110,7 +110,7 @@ export function ModelPicker({ value, onChange, report }: { value: string; onChan
       </div>
       {c && (
         <p className="cs-note">
-          <span className={`cs-kind ${c.kind}`}>{KIND_WORDS()[c.kind]}</span> {c.note}
+          <span className={`cs-kind ${c.kind}`}>{KIND_WORDS()[c.kind]}</span> {serverText(c, "note")}
           {report?.standIn && tx("gameDoesntStands", { path: report.candidates[report.picked ?? 0]?.path ?? "" })}
         </p>
       )}

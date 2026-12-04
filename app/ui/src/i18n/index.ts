@@ -345,6 +345,12 @@ export function serverText(reply: object | null | undefined, field = "error"): s
   return s === `server:${key}` ? en : fill(s, args);
 }
 
+/** A job step from the app ("label" and "detail", each translated when the reply has its key). */
+export function stepText(step: { label: string; detail?: string | null }): string {
+  const label = serverText(step, "label");
+  return step.detail ? `${label} · ${serverText(step, "detail")}` : label;
+}
+
 /** A list of messages from the app (`notes`, `warnings`, `errors`), each in the current
  *  language when the reply has its key (`notes_keys` / `notes_args`, one per item). */
 export function serverList(reply: object | null | undefined, field = "notes"): string[] {

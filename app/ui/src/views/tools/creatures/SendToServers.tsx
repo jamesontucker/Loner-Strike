@@ -7,7 +7,8 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { BusyButton, Sheet, useToast } from "../../../ui";
 import { addToServerModes, creatureServers, sendCreatures, type SendResult, type ServerCreatures } from "./creaturesApi";
-import { tr, Trans, type Vars } from "../../../i18n";
+import { fmtList, serverText, tr, Trans, type Vars } from "../../../i18n";
+import { modeName } from "../../../gameText";
 const tx = (k: string, v?: Vars) => tr(k, v, "creatures");
 
 const STATE_WORDS = (): Record<string, string> => ({
@@ -33,9 +34,9 @@ export function SendToServers({ own, start, onClose }: { own: string[]; start?: 
     setBusy(label);
     try {
       const r = modes ? await addToServerModes(ids, modes, add) : await sendCreatures(ids, add, remove);
-      if (r.error) return toast(r.error, true);
+      if (r.error) return toast(serverText(r), true);
       setSummary(r);
-      toast(r.message || tx("sent"), !r.ok);
+      toast(r.message ? serverText(r, "message") : tx("sent"), !r.ok);
       await qc.invalidateQueries({ queryKey: ["tools", "creatures", "servers"] });
     } finally {
       setBusy(null);
@@ -45,7 +46,7 @@ export function SendToServers({ own, start, onClose }: { own: string[]; start?: 
   const unlisted = (srv: ServerCreatures | undefined, names: string[]) => (srv?.limits ?? []).filter((m) => names.some((n) => !m.types.includes(n)));
   const lsNote = (id: string, sentNames: string[]) => {
     const modes = unlisted(servers.find((x) => x.id === id), sentNames);
-    return modes.length ? tx("loadTypesListAdd", { join: modes.map((m) => m.name).join(", "), join2: sentNames.join(", ") }) : "";
+    return modes.length ? tx("loadTypesListAdd", { join: fmtList(modes.map(modeName)), join2: sentNames.join(", ") }) : "";
   };
   const sending = tx("sendingServer", { count: picked.length });
 
@@ -59,7 +60,7 @@ export function SendToServers({ own, start, onClose }: { own: string[]; start?: 
             <span className="spinner" aria-hidden="true" /> {tx("lookingServers")}
           </p>
         ) : q.data?.error ? (
-          <p className="cs-error">{q.data.error}</p>
+          <p className="cs-error">{serverText(q.data)}</p>
         ) : servers.length === 0 ? (
           <p className="muted">{tx("noServersYetMake")}</p>
         ) : (
@@ -99,7 +100,7 @@ export function SendToServers({ own, start, onClose }: { own: string[]; start?: 
             {summary.results.map((r) => (
               <li key={r.id} className={r.ok ? "" : "cs-error"}>
                 <strong>{r.name ?? r.id}</strong>:{" "}
-                {r.error ?? [r.types?.length ? ((r.sent ?? []).length ? tx("result.sent", { types: (r.sent ?? []).join(", ") }) : tx("result.sentNothingNew")) : tx("result.nothingToSend"), r.skipped?.length ? tx("result.keptServers", { types: r.skipped.join(", ") }) : "", r.kept?.length ? tx("result.keptOwn", { types: r.kept.join(", ") }) : "", lsNote(r.id, r.sent ?? [])].filter(Boolean).join("; ")}
+                {r.error ? serverText(r) : [r.types?.length ? ((r.sent ?? []).length ? tx("result.sent", { types: (r.sent ?? []).join(", ") }) : tx("result.sentNothingNew")) : tx("result.nothingToSend"), r.skipped?.length ? tx("result.keptServers", { types: r.skipped.join(", ") }) : "", r.kept?.length ? tx("result.keptOwn", { types: r.kept.join(", ") }) : "", lsNote(r.id, r.sent ?? [])].filter(Boolean).join("; ")}
               </li>
             ))}
           </ul>
@@ -139,11 +140,11 @@ export function SendToServers({ own, start, onClose }: { own: string[]; start?: 
               return (
                 <div className="cs-send-waves" role="note">
                   <p>
-                    <Trans t={tx} k="theseModesOnOnlyLoad" vars={{ name: s.name, join: modes.map((m) => m.name).join(", "), join2: names.join(", "), count: names.length }} />
+                    <Trans t={tx} k="theseModesOnOnlyLoad" vars={{ name: s.name, join: fmtList(modes.map(modeName)), join2: names.join(", "), count: names.length }} />
                   </p>
                   <div className="row">
                     {modes.map((m) => (
-                      <BusyButton key={m.id} className="btn small" busy={busy === `mode:${s.id}:${m.id}`} disabled={!!busy} label={tx("addSCreatures", { name: m.name })} busyLabel={tx("adding")} onClick={() => void run(`mode:${s.id}:${m.id}`, [s.id], m.missing, [], [m.id])} />
+                      <BusyButton key={m.id} className="btn small" busy={busy === `mode:${s.id}:${m.id}`} disabled={!!busy} label={tx("addSCreatures", { name: modeName(m) })} busyLabel={tx("adding")} onClick={() => void run(`mode:${s.id}:${m.id}`, [s.id], m.missing, [], [m.id])} />
                     ))}
                     {modes.length > 1 && (
                       <BusyButton className="btn small" busy={busy === `modes:${s.id}`} disabled={!!busy} label={tx("addAll")} busyLabel={tx("adding")} onClick={() => void run(`modes:${s.id}`, [s.id], names, [], [])} />

@@ -44,7 +44,7 @@ import { EXAMPLES } from "./examples";
 import * as api from "./studioApi";
 import { nodeDef } from "./registry";
 import "./studio.css";
-import { tr } from "../../../i18n";
+import { serverText, tr } from "../../../i18n";
 import { modPrefix } from "../../../i18n/keys";
 
 const PREFS = "ls.studio.playtest";
@@ -303,7 +303,7 @@ function Studio({ maps }: ToolProps) {
     try {
       const r = await api.openGraph(id);
       const p = parseGraph(r.graph);
-      if ("error" in p) toast(p.error, true);
+      if ("error" in p) toast(serverText(p), true);
       else {
         st.open(p.graph, true);
         // an address with a tab ("studio:<id>/<tab>") opens that Function's or Macro's graph too
@@ -324,12 +324,12 @@ function Studio({ maps }: ToolProps) {
     let g: Graph;
     if (template) {
       const p = parseGraph(JSON.parse(template.raw));
-      if ("error" in p) return toast(p.error, true);
+      if ("error" in p) return toast(serverText(p), true);
       g = { ...p.graph, mode: { ...p.graph.mode, id, uid: newUid(), name: clean } };
     } else g = emptyGraph(id, clean);
     // saved straight away: a new mode isn't "unsaved changes"
     const r = await busy("studio-save", tr("studio:studioPage.savingTheGraph"), () => api.saveGraph(g));
-    if (r.error) return toast(r.error, true);
+    if (r.error) return toast(serverText(r), true);
     st.open(g, true);
     void refreshList();
   };
@@ -340,7 +340,7 @@ function Studio({ maps }: ToolProps) {
   const openExample = async (ex: (typeof EXAMPLES)[number], label = "example") => {
     if (dirty && !(await ask(tr("studio:studioPage.thisGraphHasChangesThatArent"), { ok: tr("studio:studioPage.open"), danger: true }))) return false;
     const p = parseGraph(JSON.parse(ex.raw));
-    if ("error" in p) return toast(p.error, true), false;
+    if ("error" in p) return toast(serverText(p), true), false;
     const id = idFrom(`${ex.label} ${label}`, new Set((list ?? []).map((g) => g.id)));
     st.open({ ...p.graph, mode: { ...p.graph.mode, id, uid: newUid(), name: tr(label === "tour" ? "studio:examples.tourName" : "studio:examples.exampleName", { name: ex.name }) } }, true);
     setExampleOpen(ex.name);
@@ -356,7 +356,7 @@ function Studio({ maps }: ToolProps) {
     const id = idFrom(clean, new Set((list ?? []).map((x) => x.id)));
     const mine = { ...g, mode: { ...g.mode, id, name: clean } };
     const r = await busy("studio-save", tr("studio:studioPage.savingYourCopy"), () => api.saveGraph(mine));
-    if (r.error) return toast(r.error, true);
+    if (r.error) return toast(serverText(r), true);
     st.edit(() => mine);
     useStudio.getState().markSaved();
     setExampleOpen(null);
@@ -394,7 +394,7 @@ function Studio({ maps }: ToolProps) {
     if (!g) return false;
     const r = await busy("studio-save", tr("studio:studioPage.savingTheGraph"), () => api.saveGraph(g));
     if (r.error) {
-      toast(r.error, true);
+      toast(serverText(r), true);
       return false;
     }
     useStudio.getState().markSaved();
@@ -447,7 +447,7 @@ function Studio({ maps }: ToolProps) {
     }
     const key = checkKey(g);
     const r = await busy("studio-test", tr("studio:studioPage.startingTheTestRun"), () => api.startTestRun(g));
-    if (r.error) return toast(r.error, true);
+    if (r.error) return toast(serverText(r), true);
     useStudio.getState().setTestRun({ mode: g.mode.id, phase: "running", steps: [{ get label() { return tr("studio:studioPage.gettingReady"); }, at: Date.now() }], started: Date.now() }, key);
     useStudio.getState().showResults("testrun");
   };
@@ -469,8 +469,8 @@ function Studio({ maps }: ToolProps) {
     const s1 = useStudio.getState();
     if (s1.graph?.mode.id !== g.mode.id) return;
     if (r.error) {
-      s1.setFull({ state: "failed", key, problems: [], message: r.error });
-      if (!quiet) toast(tr("studio:studioPage.theCompilerCouldntRun", { error: r.error }), true);
+      s1.setFull({ state: "failed", key, problems: [], message: serverText(r) });
+      if (!quiet) toast(tr("studio:studioPage.theCompilerCouldntRun", { error: serverText(r) }), true);
       return;
     }
     if (r.problems) s1.setProblems(r.problems);
@@ -498,7 +498,7 @@ function Studio({ maps }: ToolProps) {
 
   const showCompile = (r: api.CompileResult): boolean => {
     if (r.error) {
-      toast(r.error, true);
+      toast(serverText(r), true);
       return false;
     }
     if (r.problems) st.setProblems(r.problems);
@@ -554,11 +554,11 @@ function Studio({ maps }: ToolProps) {
         } else return;
         setStep(tr("studio:studioPage.restartingTheGame"));
         const l = await api.launchGame({ map: prefs.map, bots: prefs.bots, mode, restart: true });
-        if (l.error) return void toast(l.error, true);
+        if (l.error) return void toast(serverText(l), true);
       } else {
         setStep(tr("studio:studioPage.startingTheGame"));
         const l = await api.launchGame({ map: prefs.map, bots: prefs.bots, mode });
-        if (l.error) return void toast(l.error, true);
+        if (l.error) return void toast(serverText(l), true);
       }
       st.startPlaying(mode);
       toast(tr("studio:studioPage.startingTheGameOnNodes", { map: prefs.map }));
@@ -578,7 +578,7 @@ function Studio({ maps }: ToolProps) {
       const g = useStudio.getState().graph;
       if (!g) return;
       const r = await api.generate(g, false);
-      if (r.error) toast(r.error, true);
+      if (r.error) toast(serverText(r), true);
       else if (!r.source) toast(tr("studio:studioPage.fixTheProblems"), true);
       else setCode(r.source);
     });
@@ -588,7 +588,7 @@ function Studio({ maps }: ToolProps) {
       const g = useStudio.getState().graph;
       if (!g) return;
       const r = await api.openAsCode(g);
-      if (r.error || !r.name) return toast(r.error ?? tr("studio:studioPage.fixTheProblems"), true);
+      if (r.error || !r.name) return toast(r.error ? serverText(r) : tr("studio:studioPage.fixTheProblems"), true);
       setCode(null);
       go("tools", `plugins:${r.folder}/${r.name}`);
     });
@@ -598,7 +598,7 @@ function Studio({ maps }: ToolProps) {
     if (!g) return;
     if (!(await ask(tr("studio:studioPage.removeTheMode", { name: g.mode.name }), { ok: tr("studio:studioPage.remove"), danger: true }))) return;
     const r = await api.uninstall(g.mode.id);
-    if (r.error) toast(r.error, true);
+    if (r.error) toast(serverText(r), true);
     else toast(tr("studio:studioPage.removedFromTheGame"));
     void refreshList();
   };
@@ -614,14 +614,14 @@ function Studio({ maps }: ToolProps) {
   const removeGraph = async (g: api.GraphInfo) => {
     if (!(await ask(g.installed ? tr("studio:studioPage.deleteGraphInstalled", { name: g.name }) : tr("studio:studioPage.deleteGraph", { name: g.name }), { ok: tr("studio:studioPage.delete"), danger: true }))) return;
     const r = await api.deleteGraph(g.id);
-    if (r.error) toast(r.error, true);
+    if (r.error) toast(serverText(r), true);
     void refreshList();
   };
 
   const uninstall = async (g: api.GraphInfo) => {
     if (!(await ask(tr("studio:studioPage.removeTheMode", { name: g.name }), { ok: tr("studio:studioPage.remove"), danger: true }))) return;
     const r = await api.uninstall(g.id);
-    if (r.error) toast(r.error, true);
+    if (r.error) toast(serverText(r), true);
     else toast(tr("studio:studioPage.removedFromTheGame"));
     void refreshList();
   };

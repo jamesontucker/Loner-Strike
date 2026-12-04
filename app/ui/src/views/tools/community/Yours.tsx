@@ -8,7 +8,7 @@ import { BusyButton, LoadError, useToast } from "../../../ui";
 import { errorText, post } from "../common/api";
 import { Empty, Loading } from "../common";
 import { KIND_LABEL, ago, mine, reveal, sizeText, type Mine } from "./communityApi";
-import { tr, Trans, type Vars } from "../../../i18n";
+import { serverText, tr, Trans, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "community");
 
 function MineState({ m }: { m: Mine }) {
@@ -37,7 +37,7 @@ function UnlistControl({ m }: { m: Mine }) {
         // (the list knows better than this computer which way it is)
         if (/already unlisted/i.test(r.error)) setListed(false);
         else if (/already on the list/i.test(r.error)) setListed(true);
-        toast(r.error, true);
+        toast(serverText(r), true);
         return;
       }
       if (r.state === "needs-proof") return setProof(r);
@@ -78,7 +78,7 @@ export default function Yours({ onPublish }: { onPublish: () => void }) {
     );
   const show = async (file: string) => {
     const r = await reveal(file);
-    if (r.error) toast(r.error, true);
+    if (r.error) toast(serverText(r), true);
   };
   return (
     <div className="stack-tight">

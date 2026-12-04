@@ -12,7 +12,7 @@ import { errorText, useBusy } from "../common/api";
 import { Empty, Loading } from "../common";
 import { serverContent, setServerContent, type ServerItem } from "./communityApi";
 import "./community.css";
-import { tr, Trans, type Vars } from "../../../i18n";
+import { serverText, tr, Trans, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "community");
 
 export default function ServerContent({ server }: { server: { id: string; name: string } }) {
@@ -53,7 +53,7 @@ export default function ServerContent({ server }: { server: { id: string; name: 
   const save = () =>
     run(tx("applying"), async () => {
       const r = await setServerContent(server.id, { maps: [...maps], modes: [...modes] });
-      if (r.error) return toast(r.error, true);
+      if (r.error) return toast(serverText(r), true);
       setProblems(r.problems ?? []);
       setModesNote(r.modes === "next_map" ? (r.modesNote ?? tx("availableAfterNextMap")) : null);
       if (r.uploaded === false) toast(tx("savedButCouldntReached", { name: server.name }), true);

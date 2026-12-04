@@ -8,7 +8,7 @@ import { getJson, usePoll } from "../../../api";
 import type { GbJob } from "../../../types";
 import { BusyButton, lazyPage, Skeleton, useToast } from "../../../ui";
 import { addOwnFile } from "./assetsApi";
-import { tr, type Vars } from "../../../i18n";
+import { serverText, tr, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "assets");
 
 const GetMore = lazyPage(() => import("../../GetMore").then((m) => ({ default: m.GetMore })));
@@ -31,7 +31,7 @@ export function GetAssets() {
     const j = Array.isArray(jobs) ? jobs.find((x) => x.id === job.id) : undefined;
     if (!j || (j.state !== "done" && j.state !== "error")) return;
     setJob(null);
-    toast(j.message || (j.state === "done" ? tx("added") : tx("couldntAdd")), j.state === "error");
+    toast(serverText(j, "message") || (j.state === "done" ? tx("added") : tx("couldntAdd")), j.state === "error");
     refresh();
   }, 1000, [job?.id], !!job);
 
@@ -40,10 +40,10 @@ export function GetAssets() {
     const r = await addOwnFile(kind);
     setBusy(null);
     if (r.cancelled) return;
-    if (r.error || !r.ok) return toast(r.error || tx("couldntAddFile"), true);
-    if (r.job) setJob({ id: r.job, label: r.message || tx("adding") });
+    if (r.error || !r.ok) return toast(serverText(r) || tx("couldntAddFile"), true);
+    if (r.job) setJob({ id: r.job, label: serverText(r, "message") || tx("adding") });
     else {
-      toast(r.message || tx("added"));
+      toast(serverText(r, "message") || tx("added"));
       refresh();
     }
   };

@@ -33,6 +33,7 @@
     "br_duo": "Battle Royale em dupla: caiu, o parceiro te levanta",
     "br_squads": "Battle Royale em squads de quatro: formem o time no lobby"
   },
+  "modeNames": {},
   "addons": {
     "hook": {
       "name": "Gancho (hook)",
@@ -58,5 +59,6 @@
       "name": "Música de fim de round",
       "desc": "Música da vitória, mp3 em sound/roundsound"
     }
-  }
+  },
+  "presets": {}
 }

@@ -33,6 +33,7 @@
     "br_duo": "Battle Royale парами: сбили с ног — напарник поднимет",
     "br_squads": "Battle Royale отрядами по четыре: собирайтесь в лобби"
   },
+  "modeNames": {},
   "addons": {
     "hook": {
       "name": "Крюк-кошка",
@@ -58,5 +59,6 @@
       "name": "Музыка в конце раунда",
       "desc": "Музыка победы, mp3 клади в sound/roundsound"
     }
-  }
+  },
+  "presets": {}
 }

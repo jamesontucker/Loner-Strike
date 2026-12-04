@@ -319,7 +319,7 @@ function VariableDetails({ id }: { id: string }) {
   const used = graph.nodes.filter((n) => n.params.var === id).length;
   return (
     <aside className="st-side" aria-label={tr("studio:inspector.details")}>
-      <p className="st-side-kicker">Details · {owner ? tr("studio:inspector.localVariable", { name: owner.name }) : tr("studio:inspector.variable")}</p>
+      <p className="st-side-kicker">{tr("studio:inspector.detailsKind", { kind: owner ? tr("studio:inspector.localVariable", { name: owner.name }) : tr("studio:inspector.variable") })}</p>
       <div className="st-side-fields">
         <label className="st-side-field">
           <span>{tr("studio:inspector.name")}</span>
@@ -495,7 +495,7 @@ function PartDetails({ id, embedded = false }: { id: string; embedded?: boolean 
               </li>
             ))}
           </ul>
-          <button type="button" className="btn small" disabled={en.values.length >= 32} title={en.values.length >= 32 ? tr("studio:inspector.anEnumHasAtMost") : undefined} onClick={() => edit((g) => updateEnum(g, id, { values: [...en.values, `Value ${en.values.length + 1}`] }))}>
+          <button type="button" className="btn small" disabled={en.values.length >= 32} title={en.values.length >= 32 ? tr("studio:inspector.anEnumHasAtMost") : undefined} onClick={() => edit((g) => updateEnum(g, id, { values: [...en.values, tr("studio:defaults.valueN", { number: en.values.length + 1 })] }))}>
             {tr("studio:inspector.addValue")}
           </button>
         </>
@@ -787,7 +787,7 @@ export function Inspector() {
     const run = runs[node.id];
     return (
       <aside className="st-side" aria-label={tr("studio:inspector.details")}>
-        <p className="st-side-kicker">Details · {categoryLabel(def.category)}</p>
+        <p className="st-side-kicker">{tr("studio:inspector.detailsKind", { kind: categoryLabel(def.category) })}</p>
         <h3 className="st-side-title">{nodeTitle(graph, node)}</h3>
         <p className="st-side-help">{def.help}</p>
         {def.needs && <p className="st-side-help st-needs">{def.needs === "components" ? tr("studio:inspector.needsTheGameModeComponents") : tr("studio:inspector.needsLonerStrikesBotBrain")}</p>}

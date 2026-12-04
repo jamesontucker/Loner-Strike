@@ -203,7 +203,7 @@ export function ChecksPanel() {
                         <span className="ck-msg">
                           <strong>{tr("editor:checksPanel.levelColon", { level: levelLabel(i.level) })}</strong> {i.message}
                         </span>
-                        {i.at && <span className="ck-at muted">at {fmtAt(i.at)}</span>}
+                        {i.at && <span className="ck-at muted">{tr("editor:checksPanel.at", { where: fmtAt(i.at) })}</span>}
                         {i.hint && <span className="ck-hint">{i.hint}</span>}
                         <span className="ck-actions">
                           {where && (

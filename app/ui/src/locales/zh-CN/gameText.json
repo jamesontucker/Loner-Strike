@@ -33,6 +33,7 @@
     "br_duo": "双人大逃杀：被击倒后由队友救起",
     "br_squads": "四人小队大逃杀：在大厅里组队"
   },
+  "modeNames": {},
   "addons": {
     "hook": {
       "name": "钩锁",
@@ -58,5 +59,6 @@
       "name": "回合结束音乐",
       "desc": "胜利音乐，mp3 放进 sound/roundsound"
     }
-  }
+  },
+  "presets": {}
 }

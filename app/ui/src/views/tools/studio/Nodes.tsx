@@ -13,7 +13,7 @@ import type { GNode, GVariable, Graph } from "./schema";
 import { pinsFor, problemsFor, structureOf, watchKey, wiringOf } from "./nodeView";
 import { useMarks } from "./versionOps";
 import { addPin, countOf, countedOf, removePin } from "./pinCountOps";
-import { useLang, tr } from "../../../i18n";
+import { serverText, tr, useLang } from "../../../i18n";
 
 const CAT_CLASS: Record<string, string> = { Events: "ev", Conditions: "cond", Numbers: "num", Text: "num", Variables: "var", Timers: "timer", Players: "player", Messages: "msg", Scoring: "score", Components: "comp", "Map markers": "comp", Creatures: "creature", Flow: "flow", Arrays: "var", Maps: "var", Structs: "var", Enums: "var", Vectors: "num" };
 
@@ -111,7 +111,7 @@ function PinValue({ node, p, value }: { node: string; p: ParamDef; value: string
       step="any"
       value={draft}
       aria-label={p.label}
-      title={num && (p.min !== undefined || p.max !== undefined) ? `${p.min ?? ""} to ${p.max ?? ""}` : undefined}
+      title={num && (p.min !== undefined || p.max !== undefined) ? tr("studio:nodes.range", { min: p.min ?? "", max: p.max ?? "" }) : undefined}
       onFocus={() => setTyping(true)}
       onChange={(e) => setDraft(e.target.value)}
       onBlur={keep}
@@ -137,7 +137,7 @@ function Pin({ pin, side, color, wired, problem, watch, value }: { pin: PinDef; 
         type={side === "in" ? "target" : "source"}
         position={side === "in" ? Position.Left : Position.Right}
         id={pin.id}
-        aria-label={`${pin.label || (pin.type === "exec" ? "Flow" : "Value")} ${side === "in" ? "input" : "output"}`}
+        aria-label={tr(side === "in" ? "studio:nodes.pinInput" : "studio:nodes.pinOutput", { pin: pin.label || tr(pin.type === "exec" ? "studio:nodes.flow" : "studio:nodes.value") })}
         className={`st-handle ${exec ? "st-handle-exec" : "st-handle-data"}${shape ? ` st-handle-${shape}` : !exec && pinMeta(pin.type)?.mark === "file" ? " st-handle-file" : ""}${wired ? " wired" : ""}`}
         style={exec ? undefined : { borderColor: color, background: wired ? color : undefined }}
       />
@@ -198,11 +198,11 @@ export const LogicNode = memo(function LogicNode({ id, selected }: NodeProps) {
   // nodes it feeds saw it)
   const watchIn = (p: PinDef) => {
     const v = run?.inputs?.[p.label];
-    return v === undefined ? undefined : `${p.label || "Value"}: ${showValue(v)}`;
+    return v === undefined ? undefined : tr("studio:nodes.watch", { pin: p.label || tr("studio:nodes.value"), value: showValue(v) });
   };
   const watchOut = (p: PinDef) => {
     if (!watchOuts.has(p.id)) return undefined;
-    return `${p.label || "Value"}: ${showValue(watchOuts.get(p.id))}`;
+    return tr("studio:nodes.watch", { pin: p.label || tr("studio:nodes.value"), value: showValue(watchOuts.get(p.id)) });
   };
   const failed = run?.result === "false";
   // an unwired input with its own setting: typed right there (UX review H6)
@@ -306,7 +306,7 @@ function AddPin({ id }: { id: string }) {
     const g = useStudio.getState().graph;
     if (!g) return;
     const r = f(g, id);
-    if ("error" in r) setWhy(r.error);
+    if ("error" in r) setWhy(serverText(r));
     else edit(() => r.graph);
   };
   if (!count) return null;
@@ -386,7 +386,7 @@ export const CommentNode = memo(function CommentNode({ id, selected }: NodeProps
             }}
           />
         ) : (
-          <span>{c.text || "Comment"}</span>
+          <span>{c.text || tr("studio:defaults.comment")}</span>
         )}
       </div>
     </div>

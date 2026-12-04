@@ -158,7 +158,7 @@ export function GetMore({ onInstalled: onInstalledProp, server, only, title = tr
     for (const j of list) {
       if ((j.state === "done" || j.state === "error") && !seenDone.current.has(j.id)) {
         seenDone.current.add(j.id);
-        toast(j.message || (j.state === "done" ? tr("getMore:installed") : tr("getMore:installFailed")), j.state === "error");
+        toast(j.message ? serverText(j, "message") : (j.state === "done" ? tr("getMore:installed") : tr("getMore:installFailed")), j.state === "error");
         if (j.state === "done") {
           onInstalled();
           setItems((old) => old.map((m) => (m.id === j.mod ? { ...m, installed: true } : m)));

@@ -130,7 +130,7 @@ function Picked({ i, h }: { i: number; h: Hint }) {
         {info.faces && (
           <label>
             {tx("facing")}
-            <input type="number" min={0} max={359} step={15} value={h.yaw ?? ""} placeholder="any" onChange={(e) => s.update(i, { yaw: num(e.target.value) })} />
+            <input type="number" min={0} max={359} step={15} value={h.yaw ?? ""} placeholder={tx("hintFacingAny")} onChange={(e) => s.update(i, { yaw: num(e.target.value) })} />
           </label>
         )}
         {h.kind !== "use" && h.kind !== "jump" && h.kind !== "duck" && h.kind !== "avoid" ? (
@@ -146,7 +146,7 @@ function Picked({ i, h }: { i: number; h: Hint }) {
         {h.kind === "use" && (
           <label title={tx("leaveEmptyButtonNearest")}>
             {tx("button")}
-            <input value={h.ent ?? ""} placeholder="nearest" maxLength={64} spellCheck={false} onChange={(e) => s.update(i, { ent: e.target.value.replace(/[^A-Za-z0-9*_.-]/g, "") || undefined })} />
+            <input value={h.ent ?? ""} placeholder={tx("hintButtonNearest")} maxLength={64} spellCheck={false} onChange={(e) => s.update(i, { ent: e.target.value.replace(/[^A-Za-z0-9*_.-]/g, "") || undefined })} />
           </label>
         )}
         <label className="hints-note-field">

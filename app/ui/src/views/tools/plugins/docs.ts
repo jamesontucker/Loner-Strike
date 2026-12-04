@@ -18,19 +18,20 @@ export function docsUrl(s: Pick<Word, "name" | "kind" | "file">): string | null 
   return fn ? `https://www.amxmodx.org/api/${inc}/${encodeURIComponent(s.name)}` : `https://www.amxmodx.org/api/${inc}`;
 }
 
-export type Guide = { title: string; url: string; what: string };
+/** what: the English; shown as plugins:guideWhat.<id> (the titles are the pages' own names). */
+export type Guide = { id: string; title: string; url: string; what: string };
 
 /** The guides worth reading, best first. */
 export const GUIDES: Guide[] = [
-  { title: "AMX Mod X API reference", url: "https://www.amxmodx.org/api/", what: "Every native and forward of AMX Mod X and its modules, with examples. The words in the editor link here." },
-  { title: "Intro to AMX Mod X scripting", url: "https://wiki.alliedmods.net/Intro_to_AMX_Mod_X_Scripting", what: "Your first plugin: registering it, commands, cvars, events." },
-  { title: "Pawn tutorial", url: "https://wiki.alliedmods.net/Pawn_Tutorial", what: "The language itself: variables, arrays, strings, tags (Float:), functions." },
-  { title: "Advanced scripting", url: "https://wiki.alliedmods.net/Advanced_Scripting_(AMX_Mod_X)", what: "Tasks, menus, forwards between plugins, natives, dynamic arrays." },
-  { title: "AMX Mod X scripting articles", url: "https://wiki.alliedmods.net/Category:Scripting_(AMX_Mod_X)", what: "The AlliedModders wiki's scripting pages: optimizing, translations, SQL, more." },
-  { title: "Half-Life game events", url: "https://wiki.alliedmods.net/Half-Life_1_Game_Events", what: "The messages and events you can hook (DeathMsg, ResetHUD, …) and what they carry." },
-  { title: "AMX Mod X documentation", url: "https://wiki.alliedmods.net/Category:Documentation_(AMX_Mod_X)", what: "Installing, configuring, plugins.ini, the compiler and its options." },
-  { title: "AlliedModders forums", url: "https://forums.alliedmods.net/", what: "Ask in AMX Mod X ▸ Scripting Help; Code Snippets/Tutorials has worked examples." },
-  { title: "The Pawn language (CompuPhase)", url: "https://www.compuphase.com/pawn/pawn.htm", what: "Pawn's own manual. AMX Mod X uses an older Pawn (3.x) with ^ as the escape character." },
-  { title: "ReGameDLL_CS", url: "https://github.com/rehlds/ReGameDLL_CS", what: "The game library Loner-Strike runs: its cvars and commands. Use RegisterHamPlayer, not RegisterHam(…, \"player\"), so bots are hooked too." },
-  { title: "ReAPI", url: "https://github.com/rehlds/ReAPI", what: "Hooks and members of ReGameDLL from plugins (not installed by Loner-Strike yet)." },
+  { id: "apiReference", title: "AMX Mod X API reference", url: "https://www.amxmodx.org/api/", what: "Every native and forward of AMX Mod X and its modules, with examples. The words in the editor link here." },
+  { id: "intro", title: "Intro to AMX Mod X scripting", url: "https://wiki.alliedmods.net/Intro_to_AMX_Mod_X_Scripting", what: "Your first plugin: registering it, commands, cvars, events." },
+  { id: "pawnTutorial", title: "Pawn tutorial", url: "https://wiki.alliedmods.net/Pawn_Tutorial", what: "The language itself: variables, arrays, strings, tags (Float:), functions." },
+  { id: "advanced", title: "Advanced scripting", url: "https://wiki.alliedmods.net/Advanced_Scripting_(AMX_Mod_X)", what: "Tasks, menus, forwards between plugins, natives, dynamic arrays." },
+  { id: "articles", title: "AMX Mod X scripting articles", url: "https://wiki.alliedmods.net/Category:Scripting_(AMX_Mod_X)", what: "The AlliedModders wiki's scripting pages: optimizing, translations, SQL, more." },
+  { id: "gameEvents", title: "Half-Life game events", url: "https://wiki.alliedmods.net/Half-Life_1_Game_Events", what: "The messages and events you can hook (DeathMsg, ResetHUD, …) and what they carry." },
+  { id: "amxxDocs", title: "AMX Mod X documentation", url: "https://wiki.alliedmods.net/Category:Documentation_(AMX_Mod_X)", what: "Installing, configuring, plugins.ini, the compiler and its options." },
+  { id: "forums", title: "AlliedModders forums", url: "https://forums.alliedmods.net/", what: "Ask in AMX Mod X ▸ Scripting Help; Code Snippets/Tutorials has worked examples." },
+  { id: "pawnManual", title: "The Pawn language (CompuPhase)", url: "https://www.compuphase.com/pawn/pawn.htm", what: "Pawn's own manual. AMX Mod X uses an older Pawn (3.x) with ^ as the escape character." },
+  { id: "regamedll", title: "ReGameDLL_CS", url: "https://github.com/rehlds/ReGameDLL_CS", what: "The game library Loner-Strike runs: its cvars and commands. Use RegisterHamPlayer, not RegisterHam(…, \"player\"), so bots are hooked too." },
+  { id: "reapi", title: "ReAPI", url: "https://github.com/rehlds/ReAPI", what: "Hooks and members of ReGameDLL from plugins (not installed by Loner-Strike yet)." },
 ];

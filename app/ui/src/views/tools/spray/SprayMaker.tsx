@@ -7,7 +7,7 @@
 // preview, the same install, backups and "put back". Designs are kept as JSON in the app's
 // folder (sprays/designs) and open again for changing.
 
-import { fmtList, quoted, tr, Trans, type Vars } from "../../../i18n";
+import { fmtList, quoted, serverText, tr, Trans, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "spray");
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -248,7 +248,7 @@ export function SprayMaker() {
     run(tx("saving"), async () => {
       await imagesReady(doc);
       const r = await saveDesign(asNew ? null : design.id, design.name, strip(doc), thumb());
-      if (r.error || !r.id) return toast(r.error || tx("couldntSaveDesign"), true);
+      if (r.error || !r.id) return toast(serverText(r) || tx("couldntSaveDesign"), true);
       setDesign({ id: r.id, name: r.name ?? design.name, saved: doc });
       qc.invalidateQueries({ queryKey: ["tools", "spray", "designs"] });
       toast(tx("saved", { name: r.name ?? design.name }));
@@ -266,7 +266,7 @@ export function SprayMaker() {
     setOpening(false);
     await run(tx("busy.opening"), async () => {
       const r = await openDesign(d.id).catch((e) => ({ error: errorText(e) }) as { error: string });
-      if ("error" in r && r.error) return toast(r.error, true);
+      if ("error" in r && r.error) return toast(serverText(r), true);
       const doc = cleanDoc((r as { doc: unknown }).doc);
       h.reset(doc);
       // fonts it was made with that this computer doesn't have: say so once
@@ -279,7 +279,7 @@ export function SprayMaker() {
   const removeDesign = async (d: DesignInfo) => {
     if (!(await ask(tx("deleteDesignCantBrought", { name: d.name }), { ok: tx("delete"), danger: true }))) return;
     const r = await deleteDesign(d.id);
-    if (r.error) return toast(r.error, true);
+    if (r.error) return toast(serverText(r), true);
     if (design.id === d.id) setDesign((x) => ({ ...x, id: null, saved: null }));
     qc.invalidateQueries({ queryKey: ["tools", "spray", "designs"] });
   };
@@ -300,7 +300,7 @@ export function SprayMaker() {
       const u = await sendDrawn(design.name, toPng(doc));
       if (u.error) return toast(u.error, true);
       const r = await installSpray(choice, targets, lock);
-      if (r.error || !r.ok) return toast(r.error || tx("couldntInstallSpray"), true);
+      if (r.error || !r.ok) return toast(serverText(r) || tx("couldntInstallSpray"), true);
       const msg = r.message || tx("sprayInstalledPressT");
       setDone(msg);
       toast(msg);
@@ -310,8 +310,8 @@ export function SprayMaker() {
     setRestoring(g.game);
     const r = await restoreSpray(g.game);
     setRestoring(null);
-    if (r.error || !r.ok) return toast(r.error || tx("couldntPutOldSpray"), true);
-    toast(r.message || tx("previousSprayBack"));
+    if (r.error || !r.ok) return toast(serverText(r) || tx("couldntPutOldSpray"), true);
+    toast(serverText(r, "message") || tx("previousSprayBack"));
     setDone(null);
     qc.invalidateQueries({ queryKey: ["tools", "spray"] });
   };

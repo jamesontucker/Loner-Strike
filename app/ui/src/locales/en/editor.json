@@ -140,7 +140,8 @@
       "problems": "Problems {{n}}",
       "warnings": "Warnings {{n}}",
       "notes": "Notes {{n}}"
-    }
+    },
+    "at": "at {{where}}"
   },
   "commandPalette": {
     "findACommand": "Find a command",
@@ -173,7 +174,8 @@
     "typeACommand": "Type a command or an entity's name…",
     "start": "Start from",
     "entityNumber": "Entity {{id}}",
-    "removeKey": "Remove {{key}}"
+    "removeKey": "Remove {{key}}",
+    "or": "or"
   },
   "compilePanel": {
     "gettingTheMapCompiler": "Getting the map compiler",
@@ -357,7 +359,8 @@
     "inThisMap_one": "{{count}} component in this map.",
     "inThisMap_other": "{{count}} components in this map.",
     "saved2": "Saved to",
-    "aComponentFileAdds": "A component file adds them to a map when it loads, no compile needed, stock maps too (needs gm_components on)."
+    "aComponentFileAdds": "A component file adds them to a map when it loads, no compile needed, stock maps too (needs gm_components on).",
+    "modeAny": "any"
   },
   "contentBrowser": {
     "drawingTheModel": "Drawing the model",
@@ -556,7 +559,9 @@
     "skyLetsTheSun": "Sky lets the sun in (outdoor areas). Black keeps the light as it is in the whole map (indoors).",
     "openAView": "Open a view of the map first.",
     "compileOnlyWhatsInside": "Compile only what's inside the boxes (faster). Everything outside is dimmed in the view.",
-    "compileOnlyPart": "Compile only part of the map: what's inside the boxes, sealed off. Kept with the project."
+    "compileOnlyPart": "Compile only part of the map: what's inside the boxes, sealed off. Kept with the project.",
+    "boxesOf": "{{count}} of {{max}}",
+    "range": "{{min}} to {{max}}"
   },
   "dialogs": {
     "pasteSpecial": "Paste special",
@@ -957,7 +962,12 @@
     "up": "up to {{max}}",
     "creaturesItSpawnsGive": "Creatures it spawns: {{creatures}}. Give them room and bot paths.",
     "whichIsntInstalledHere": "”, which isn't installed here, so what it needs can't be checked. Install it (Game Mode Studio or Community) to see it.",
-    "placeName": "Place {{name}}"
+    "placeName": "Place {{name}}",
+    "markerType": {
+      "path": "Path",
+      "area": "Area",
+      "spot": "Spot"
+    }
   },
   "layout": {
     "whatTheColorsMean": "What the colors mean",
@@ -1330,7 +1340,8 @@
       "move": "Move",
       "turn": "Turn",
       "stretch": "Stretch"
-    }
+    },
+    "replaced": "Done."
   },
   "prefabPanel": {
     "searchPrefabs": "Search prefabs",

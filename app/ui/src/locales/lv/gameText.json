@@ -33,6 +33,7 @@
     "br_duo": "Battle Royale pāros: kad tevi nokautē, partneris pieceļ",
     "br_squads": "Battle Royale vienībās pa 4: sastādiet komandu lobijā"
   },
+  "modeNames": {},
   "addons": {
     "hook": {
       "name": "Āķis",
@@ -58,5 +59,6 @@
       "name": "Raunda beigu mūzika",
       "desc": "Uzvaras mūzika; mp3 liec sound/roundsound"
     }
-  }
+  },
+  "presets": {}
 }

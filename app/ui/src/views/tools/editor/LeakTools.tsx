@@ -16,7 +16,7 @@ import { clearLeak, loadPointfile, useLeak } from "./compileApi";
 import { frameFlat, usePaneActive } from "./panes";
 import { useEditor } from "./store";
 import { BusyLabel } from "./Panels";
-import { tr } from "../../../i18n";
+import { serverText, tr } from "../../../i18n";
 
 /** Fly to the leak: the 3D view travels the line, the flat views zoom to the hole, the brush at the hole is picked. */
 export function goToLeak() {
@@ -42,7 +42,7 @@ export async function loadLeakFile() {
   const r = await loadPointfile();
   const s = useEditor.getState();
   if (r.cancelled) return;
-  if (r.error) return s.notify(r.error, true);
+  if (r.error) return s.notify(serverText(r), true);
   await useLeak.getState().refresh();
   s.notify(tr("editor:leakTools.loaded", { file: r.pointfile, count: r.points?.length ?? 0 }));
 }

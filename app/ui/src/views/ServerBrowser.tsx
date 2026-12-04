@@ -292,7 +292,7 @@ function ServerInfo({ address, row, onClose, onConnect, joining, onFresh }: { ad
     <Sheet label={tr("serverBrowser:serverInfo.serverInfo", { server: info?.name ?? address })} onClose={onClose} className="sheet wide">
       <div className="sheet-body stack">
         <h2>{info?.name ?? address}</h2>
-        {d?.error && <p className="err-text">{d.error}</p>}
+        {d?.error && <p className="err-text">{serverText(d)}</p>}
         <dl className="browser-facts">
           <div className="wide"><dt>{tr("serverBrowser:serverInfo.address")}</dt><dd className="scroll-x">{address}</dd></div>
           {info && <div><dt>{tr("serverBrowser:serverInfo.game")}</dt><dd>{GAMES()[info.game] ?? info.game}</dd></div>}

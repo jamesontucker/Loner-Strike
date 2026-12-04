@@ -55,7 +55,18 @@
     "originalsBack": "The game's original sounds are put back.",
     "replacesGame": "Replaces game sounds",
     "title": "Classic sound packs",
-    "tracksDeleted": "Its tracks are deleted."
+    "tracksDeleted": "Its tracks are deleted.",
+    "about": {
+      "14773": "Six Rammstein clips of about 20 seconds (2010): three for each team's win. About 0.5 MB each.",
+      "82836": "Six 8-second music stings, three for each team. About 0.3 MB each.",
+      "57946": "Five songs not tied to a team, so they play for either side. About 0.5 MB each.",
+      "90672": "Unreal Tournament style announcer. Replaces the Quake sounds the game already has with the same names: first blood, double kill, killing spree, rampage, monster kill, godlike and headshot.",
+      "36543": "Replaces the radio's \"Counter-Terrorists win\" and \"Terrorists win\" lines with CS:GO's round-end music.",
+      "21823": "Replaces the radio's \"Counter-Terrorists win\" line with \"SWAT team wins\".",
+      "25095": "A new voice for the radio commands (like Go go go, Enemy spotted and Fire in the hole).",
+      "31143": "CS:GO's radio commands and bot chatter. A large download (about 18 MB)."
+    },
+    "noQuakeFiles": "Your game doesn't have the Quake sound files this replaces, so it may find nothing to install."
   },
   "packsNote": "A few picks from GameBanana's Counter-Strike 1.6 sounds. Anything replaced is backed up, and removing a pack puts it back.",
   "packsNoteServer": "A few picks from GameBanana's Counter-Strike 1.6 sounds. Packs that replace game sounds change what you hear, so they go into your own game; music packs go onto this server. Anything replaced is backed up, and removing a pack puts it back.",

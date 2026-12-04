@@ -4,7 +4,7 @@
 // they're re-wired, cleared or deleted, and older nodes that still work but have a replacement.
 
 import { nodeDef } from "./registry";
-import { fmtList, tr } from "../../../i18n";
+import { fmtList, quoted, tr } from "../../../i18n";
 import { orphanValues, pinsOf } from "./pins";
 import type { Graph } from "./schema";
 
@@ -15,14 +15,14 @@ export function refreshReport(g: Graph): RefreshItem[] {
   for (const n of g.nodes) {
     const def = nodeDef(n.type);
     if (!def) {
-      out.push({ node: n.id, what: "deprecated", text: `${n.type}: this app doesn't have that node` });
+      out.push({ node: n.id, what: "deprecated", text: tr("studio:ops.refreshNoNode", { type: n.type }) });
       continue;
     }
     const p = pinsOf(g, n);
-    for (const pin of [...p.inputs, ...p.outputs].filter((x) => x.orphan)) out.push({ node: n.id, what: "wire", text: `${def.title}: a wire to "${pin.id}", which was removed` });
-    for (const k of orphanValues(n)) out.push({ node: n.id, what: "setting", text: `${def.title}: a value for "${k}", which was removed` });
+    for (const pin of [...p.inputs, ...p.outputs].filter((x) => x.orphan)) out.push({ node: n.id, what: "wire", text: tr("studio:ops.refreshWire", { node: def.title, pin: quoted(pin.id) }) });
+    for (const k of orphanValues(n)) out.push({ node: n.id, what: "setting", text: tr("studio:ops.refreshSetting", { node: def.title, setting: quoted(k) }) });
     const dep = (def as { deprecated?: string }).deprecated;
-    if (dep) out.push({ node: n.id, what: "deprecated", text: `${def.title} is from an older version (${dep} does it now)` });
+    if (dep) out.push({ node: n.id, what: "deprecated", text: tr("studio:ops.refreshOlder", { node: def.title, newer: dep }) });
   }
   return out;
 }

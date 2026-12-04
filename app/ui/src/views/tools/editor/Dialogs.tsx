@@ -13,7 +13,7 @@ import { selectionIds } from "./EditorScene";
 import { rgbToHex, hexToRgb } from "./EntityForm";
 import { reloadFgd, useFgd } from "./fgd";
 import { keyOf, originOf, selectionBounds, useEditor } from "./store";
-import { tr } from "../../../i18n";
+import { serverText, tr } from "../../../i18n";
 
 export function Dialogs() {
   const dialog = useEditor((s) => s.dialog);
@@ -84,7 +84,7 @@ function PasteSpecial({ onClose }: { onClose: () => void }) {
     const s = useEditor.getState();
     const r = await s.cmd({ op: "array", ...ids, copies: n, offset: vecNum(offset), rotate: vecNum(turn), lock: s.textureLock }, { quiet: true });
     setBusy(false);
-    if (r.error) return setError(r.error);
+    if (r.error) return setError(serverText(r));
     onClose();
     if (r.created) {
       const owned = new Set(r.created.entities);
@@ -166,7 +166,7 @@ function MapProperties({ onClose }: { onClose: () => void }) {
       const keys = doc.world.keys.filter(([k]) => !["skyname", "message", "light", "MaxRange"].includes(k));
       for (const [k, v] of [["skyname", sky], ["message", title], ["light", light], ["MaxRange", range]] as const) if (v.trim()) keys.push([k, v.trim()]);
       const r = await s.cmd({ op: "set_world", keys, wads }, { quiet: true });
-      if (r.error) return setError(r.error);
+      if (r.error) return setError(serverText(r));
       const sunValue = `${hexToRgb(sunColour)} ${sunBright || "200"}`;
       if (sun) {
         for (const [k, v] of [["_light", sunValue], ["pitch", sunPitch], ["angle", sunAngle]] as const) if ((keyOf(sun.keys, k) ?? "") !== v) await s.cmd({ op: "set_key", entity: sun.id, key: k, value: v });
@@ -391,7 +391,7 @@ function FgdChoice() {
   }, [file]);
   const done = async (r: { error?: string; editor?: EditorSettings; cancelled?: boolean; classes?: number; dirty?: boolean; revision?: number }) => {
     setBusy(false);
-    if (r.error) return setMsg({ text: r.error, bad: true });
+    if (r.error) return setMsg({ text: serverText(r), bad: true });
     if (r.cancelled) return;
     const d = useEditor.getState().doc;
     if (d && r.editor) useEditor.setState({ doc: { ...d, editor: r.editor, dirty: r.dirty ?? d.dirty, revision: r.revision ?? d.revision } });

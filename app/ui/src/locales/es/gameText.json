@@ -33,6 +33,7 @@
     "br_duo": "Battle Royale en parejas: si te derriban, tu compañero te levanta",
     "br_squads": "Battle Royale en escuadrones de cuatro, armados en el lobby"
   },
+  "modeNames": {},
   "addons": {
     "hook": {
       "name": "Gancho",
@@ -58,5 +59,6 @@
       "name": "Música de fin de ronda",
       "desc": "Música de victoria; pon tus mp3 en sound/roundsound"
     }
-  }
+  },
+  "presets": {}
 }

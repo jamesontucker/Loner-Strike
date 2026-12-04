@@ -6,7 +6,7 @@ import { create } from "zustand";
 import type { Vec3 } from "../viewer/coords";
 import * as api from "./editorApi";
 import type { Checks, CmdResult, Doc, DocChanges, DocState, MeshBrush, MeshFace, MeshUpdate } from "./editorApi";
-import { serverList, tr } from "../../../i18n";
+import { serverList, serverText, tr } from "../../../i18n";
 
 export type ToolId = "select" | "move" | "rotate" | "scale" | "vertex" | "box" | "shape" | "clip" | "entity" | "texture" | "measure" | "hint";
 export type ShapeKind = "cylinder" | "wedge" | "spike" | "sphere" | "arch" | "cone" | "torus"; // Parity A: cone, torus
@@ -343,7 +343,7 @@ export const useEditor = create<EditorState>((set, get) => ({
 
   refreshDoc: async () => {
     const d = await api.getDoc();
-    if (d.error) return get().notify(d.error, true);
+    if (d.error) return get().notify(serverText(d), true);
     const ids = new Set(d.entities.map((e) => e.id));
     const { sel } = get();
     const entities = sel.entities.filter((id) => ids.has(id));
@@ -378,7 +378,7 @@ export const useEditor = create<EditorState>((set, get) => ({
     const d = get().doc;
     if (!d) return get().refreshDoc();
     const r = await api.getDocSince(d.docId, d.revision);
-    if (r.error) return get().notify(r.error, true);
+    if (r.error) return get().notify(serverText(r), true);
     if ("changes" in r && r.changes === true) {
       if (!get().applyChanges(r as DocChanges)) await get().refreshDoc();
       return;
@@ -445,14 +445,14 @@ export const useEditor = create<EditorState>((set, get) => ({
       const r: CmdResult = await api.sendCmd(body);
       if (r.error) {
         if (r.state) mergeState(r.state);
-        if (!opts.quiet) get().notify(r.error, true);
+        if (!opts.quiet) get().notify(serverText(r), true);
         set({ preview: null });
         return r;
       }
       let catchUp = false;
       const apply = () => {
         if (r.state) mergeState(r.state);
-        if (r.note && body.op !== "group") get().notify(r.note);
+        if (r.note && body.op !== "group") get().notify(serverText(r, "note"));
         // P5 (perf): the command's own changes; the whole document only when they don't fit
         if (opts.doc !== false && (r.changed || r.docChanged) && !get().applyChanges(r.changes)) catchUp = true;
         if (!catchUp) settle();
@@ -480,7 +480,7 @@ export const useEditor = create<EditorState>((set, get) => ({
     };
     try {
       const r = await api.undo();
-      if (r.error) return get().notify(r.error, true);
+      if (r.error) return get().notify(serverText(r), true);
       if (!r.changed) {
         if (r.state) mergeState(r.state);
         return;
@@ -509,7 +509,7 @@ export const useEditor = create<EditorState>((set, get) => ({
     };
     try {
       const r = await api.redo();
-      if (r.error) return get().notify(r.error, true);
+      if (r.error) return get().notify(serverText(r), true);
       if (!r.changed) {
         if (r.state) mergeState(r.state);
         return;
@@ -545,7 +545,7 @@ export const useEditor = create<EditorState>((set, get) => ({
     try {
       if (what === "save" || what === "saveAs") {
         const r = await api.saveProject(what === "saveAs");
-        if (r.error) return get().notify(r.error, true);
+        if (r.error) return get().notify(serverText(r), true);
         if (r.cancelled) return;
         if (r.state) mergeState(r.state);
         get().notify(r.file ? tr("editor:store.saved", { file: r.file }) : tr("editor:store.savedNoName"));
@@ -553,13 +553,13 @@ export const useEditor = create<EditorState>((set, get) => ({
       }
       if (what === "export") {
         const r = await api.exportMap();
-        if (r.error) return get().notify(r.error, true);
+        if (r.error) return get().notify(serverText(r), true);
         if (!r.cancelled) get().notify(tr("editor:store.exported", { file: r.file ?? tr("editor:store.theMap") }));
         return;
       }
       const r =
         typeof what === "number" ? await api.openRecent(what) : what === "recover" ? await api.recover() : what === "new" ? await api.newMap() : what === "open" ? await api.openProject() : await api.importMap();
-      if (r.error) return get().notify(r.error, true);
+      if (r.error) return get().notify(serverText(r), true);
       if ("cancelled" in r && r.cancelled) return;
       await get().load();
       // P5: what an imported map is missing (models, sprites, sounds), said at once

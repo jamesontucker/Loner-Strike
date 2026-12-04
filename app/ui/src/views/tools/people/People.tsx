@@ -10,9 +10,9 @@ import { ActionBar } from "../common/ActionBar";
 import { Empty, Loading, Row, Rows } from "../common";
 import { errorText, useBusy } from "../common/api";
 import { checkPeople, exportPeople, importPeople, peopleStatus, restorePeople, savePeople, shippedPeople, type Arch, type Catalog, type NameEdits, type People as PeopleModel, type Problem, type Status, type Who } from "./peopleApi";
-import { archLabel, groupLabel, HACKER_LEVEL, STYLE_NOTES, TRAIT_WORDS, word } from "./words";
+import { archLabel, cheatWord, groupLabel, HACKER_LEVEL, letterDesc, STYLE_NOTES, TRAIT_WORDS, word } from "./words";
 import "./people.css";
-import { fmtList, fmtNumber, tr, Trans, type Vars } from "../../../i18n";
+import { fmtList, fmtNumber, fmtPercent, serverText, tr, Trans, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "people");
 
 type Tab = "kinds" | "weights" | "never" | "names";
@@ -39,8 +39,7 @@ function ProblemList({ list }: { list: Problem[] }) {
     <ul className="pp-problems">
       {list.map((p, i) => (
         <li key={i} className={p.error ? "pp-error" : "pp-warning"}>
-          {p.error ? "Fix: " : "Note: "}
-          {p.text}
+          {tx(p.error ? "problemFix" : "problemNote", { text: p.text })}
         </li>
       ))}
     </ul>
@@ -77,7 +76,7 @@ function KindForm({ arch, index, people, catalog, groups, problems, who, onChang
             {!catalog.letters.some((l) => l.letter === arch.letter) && <option value={arch.letter}>{tx("pickOne")}</option>}
             {catalog.letters.map((l) => (
               <option key={l.letter} value={l.letter}>
-                {l.desc[0].toUpperCase() + l.desc.slice(1)}
+                {letterDesc(l)}
               </option>
             ))}
           </select>
@@ -184,7 +183,7 @@ function WeightsTab({ people, catalog, problems, onChange }: { people: PeopleMod
             <ProblemList list={problems.filter((p) => p.where === `weight:${t.key}`)} />
             <div className="pp-bar" aria-hidden="true">
               {vals.map((v, i) => (
-                <span key={i} style={{ flexGrow: v }} title={`${word(t.values[i])}: ${Math.round((v / sum) * 100)}%`} />
+                <span key={i} style={{ flexGrow: v }} title={tx("valueShare", { word: word(t.values[i]), percent: fmtPercent((v / sum) * 100, 0) })} />
               ))}
             </div>
             <div className="pp-weight-rows">
@@ -369,15 +368,15 @@ export default function People() {
   };
 
   const after = (r: { error?: string; message?: string; status?: Status }, fallback: string) => {
-    if (r.error) return toast(r.error, true);
-    toast(r.message || fallback);
+    if (r.error) return toast(serverText(r), true);
+    toast(r.message ? serverText(r, "message") : fallback);
     if (r.status) qc.setQueryData(["tools", "people"], r.status);
     else qc.invalidateQueries({ queryKey: ["tools", "people"] });
   };
   const save = () => run(tx("busy.saving"), async () => after(await savePeople(peopleDirty ? people : null, edits, forget), tx("saved")));
   const loadInto = (r: { error?: string; people?: PeopleModel; cancelled?: boolean }, words: string) => {
     if (r.cancelled) return;
-    if (r.error || !r.people) return toast(r.error || tx("couldntRead"), true);
+    if (r.error || !r.people) return toast(r.error ? serverText(r) : tx("couldntRead"), true);
     setPeople(r.people);
     setSel(0);
     toast(words);
@@ -391,8 +390,8 @@ export default function People() {
     run(tx("exporting"), async () => {
       const r = await exportPeople(people);
       if (r.cancelled) return;
-      if (r.error) toast(r.error, true);
-      else toast(r.message || tx("saved"));
+      if (r.error) toast(serverText(r), true);
+      else toast(r.message ? serverText(r, "message") : tx("saved"));
     });
   const putBack = async () => {
     if (!(await ask(tx("putBackPeopleIni"), { ok: tx("putBack") }))) return;
@@ -502,7 +501,7 @@ export default function People() {
                           {w?.traits && tx("traitsLine", { skill: word(w.traits.skill), style: word(w.traits.style), talk: word(w.traits.talk), region: word(w.traits.region) })}
                           {w?.hacker && (
                             <span className="pp-hack" title={tx("hackersBlatantSetMixed")}>
-                              <Trans t={tx} k="asAHacker" vars={{ level: HACKER_LEVEL()[w.hacker.level] ?? w.hacker.level, join: fmtList(w.hacker.cheats, "unit") }} />
+                              <Trans t={tx} k="asAHacker" vars={{ level: HACKER_LEVEL()[w.hacker.level] ?? w.hacker.level, join: fmtList(w.hacker.cheats.map(cheatWord), "unit") }} />
                             </span>
                           )}
                         </span>

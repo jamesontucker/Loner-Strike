@@ -27,7 +27,8 @@ export function castFor(g: Graph, from: Ref, to: Ref): [string, string] | undefi
   const b = inType(g, to);
   if (!a || !b || a === b) return undefined;
   const fromEntity = a === "entity" || (a in CASTS && a !== b);
-  return fromEntity ? CASTS[b] : undefined;
+  // (the label shown: the node's title in the app's language)
+  return fromEntity && CASTS[b] ? [CASTS[b][0], nodeDef(CASTS[b][0])?.title ?? CASTS[b][1]] : undefined;
 }
 
 /** As Player between them: the entity into it, its Player into the pin; in the flow before the

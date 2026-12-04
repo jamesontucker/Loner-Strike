@@ -152,7 +152,7 @@ export function Voice({ server }: { server: ServerInfo }) {
                 <Switch on={st.enabled} label={tr("misc:voice.understand")} disabled={busy(key("save"))} onChange={toggle} />
               </div>
             )}
-            {st.error && <p className="err-text">{st.error}</p>}
+            {st.error && <p className="err-text">{serverText(st)}</p>}
             {failed && <p className="muted">{tr("misc:voice.checkFailed")}</p>}
             {(st.enabled || st.error) && st.log.length > 0 && (
               <details className="advanced">

@@ -11,7 +11,8 @@ import type { Job, Scan } from "./Setup";
 import { BOT_NOTE, BOT_RATING, BOT_RATING_INFO } from "../games";
 import { CommunityModes, OwnModes } from "./tools/community/Hooks";
 import { SourceBadge } from "./tools/community/chip";
-import { englishText, tr, useT, serverText, serverList } from "../i18n";
+import { tr, useT, serverText, serverList, stepText } from "../i18n";
+import { addonName, catalogDesc, catalogName, modeName } from "../gameText";
 
 /** Setup's notes about plugins that didn't build, picked by key (a note setup made for one
  *  game comes as setup.noteForGame, with the note's own key in its args), translated. */
@@ -25,30 +26,26 @@ function buildNotes(j: Job): string[] {
 
 // Part of Loner-Strike's own plugin: always there once the basics are installed
 const BUILT_IN = (): { id: string; name: string; kind: "mode" | "addon"; description: string }[] => [
-  { id: "classic", name: "Classic", kind: "mode", description: tr("mods:desc.classic") },
-  { id: "csdm", name: "Deathmatch", kind: "mode", description: tr("mods:desc.deathmatch") },
-  { id: "csdm_ffa", name: tr("mods:freeForAll"), kind: "mode", description: tr("mods:desc.ffa") },
-  { id: "knife", name: tr("mods:knifeArena"), kind: "mode", description: tr("mods:knivesOnly") },
-  { id: "pistols", name: tr("mods:pistolsOnly"), kind: "mode", description: tr("mods:noPrimaries") },
-  { id: "deagle", name: tr("mods:deagleOnly"), kind: "mode", description: tr("mods:desc.deagle") },
-  { id: "awp", name: tr("mods:awpOnly"), kind: "mode", description: tr("mods:desc.awp") },
-  { id: "scoutz", name: tr("mods:scoutzKnivez"), kind: "mode", description: tr("mods:desc.scoutzknivez") },
-  { id: "grenadewar", name: tr("mods:grenadeWar"), kind: "mode", description: tr("mods:desc.grenade") },
-  { id: "fun", name: "Fun", kind: "mode", description: tr("mods:desc.fun") },
-  { id: "race", name: "Racing", kind: "mode", description: tr("mods:desc.race") },
-  { id: "jailbreak", name: "Jailbreak", kind: "mode", description: tr("mods:desc.jail") },
-  { id: "surf", name: "Surf", kind: "mode", description: tr("mods:desc.surf") },
-  { id: "br", name: tr("mods:battleRoyale"), kind: "mode", description: tr("mods:desc.br") },
-  { id: "br_duo", name: tr("mods:battleRoyaleDuos"), kind: "mode", description: tr("mods:desc.brDuos") },
-  { id: "br_squads", name: tr("mods:battleRoyaleSquads"), kind: "mode", description: tr("mods:desc.brSquads") },
-  { id: "laststand", name: tr("mods:lastStand"), kind: "mode", description: tr("mods:desc.laststand") },
-  { id: "match", name: tr("mods:match5v5"), kind: "mode", description: tr("mods:desc.match") },
-  { id: "quakesounds", name: tr("mods:quakeSounds"), kind: "addon", description: tr("mods:desc.quake") },
+  { id: "classic", name: modeName({ id: "classic", name: "Classic" }), kind: "mode", description: tr("mods:desc.classic") },
+  { id: "csdm", name: modeName({ id: "csdm", name: "Deathmatch" }), kind: "mode", description: tr("mods:desc.deathmatch") },
+  { id: "csdm_ffa", name: modeName({ id: "csdm_ffa", name: "Free for all" }), kind: "mode", description: tr("mods:desc.ffa") },
+  { id: "knife", name: modeName({ id: "knife", name: "Knife Arena" }), kind: "mode", description: tr("mods:knivesOnly") },
+  { id: "pistols", name: modeName({ id: "pistols", name: "Pistols Only" }), kind: "mode", description: tr("mods:noPrimaries") },
+  { id: "deagle", name: modeName({ id: "deagle", name: "Deagle Only" }), kind: "mode", description: tr("mods:desc.deagle") },
+  { id: "awp", name: modeName({ id: "awp", name: "AWP Only" }), kind: "mode", description: tr("mods:desc.awp") },
+  { id: "scoutz", name: modeName({ id: "scoutz", name: "Scoutz & Knivez" }), kind: "mode", description: tr("mods:desc.scoutzknivez") },
+  { id: "grenadewar", name: modeName({ id: "grenadewar", name: "Grenade War" }), kind: "mode", description: tr("mods:desc.grenade") },
+  { id: "fun", name: modeName({ id: "fun", name: "Fun" }), kind: "mode", description: tr("mods:desc.fun") },
+  { id: "race", name: modeName({ id: "race", name: "Racing" }), kind: "mode", description: tr("mods:desc.race") },
+  { id: "jailbreak", name: modeName({ id: "jailbreak", name: "Jailbreak" }), kind: "mode", description: tr("mods:desc.jail") },
+  { id: "surf", name: modeName({ id: "surf", name: "Surf" }), kind: "mode", description: tr("mods:desc.surf") },
+  { id: "br", name: modeName({ id: "br", name: "Battle Royale" }), kind: "mode", description: tr("mods:desc.br") },
+  { id: "br_duo", name: modeName({ id: "br_duo", name: "Battle Royale: Duos" }), kind: "mode", description: tr("mods:desc.brDuos") },
+  { id: "br_squads", name: modeName({ id: "br_squads", name: "Battle Royale: Squads" }), kind: "mode", description: tr("mods:desc.brSquads") },
+  { id: "laststand", name: modeName({ id: "laststand", name: "Last Stand" }), kind: "mode", description: tr("mods:desc.laststand") },
+  { id: "match", name: modeName({ id: "match", name: "Match (5v5)" }), kind: "mode", description: tr("mods:desc.match") },
+  { id: "quakesounds", name: addonName({ id: "quakesounds", name: "Quake sounds" }), kind: "addon", description: tr("mods:desc.quake") },
 ];
-/** A catalog mod's description (catalog/parts/*.json, English) in the app's language: by its id
- *  (mods:catalog.<id>), while the catalog still says what the English catalog key says. */
-const catalogDesc = (c: { id: string; description?: string }) =>
-  c.description && englishText(`mods:catalog.${c.id}`) === c.description ? tr(`mods:catalog.${c.id}`) : c.description;
 const SORTS = (): [string, string][] => [["name", tr("mods:aToZ")], ["installed", tr("mods:installedFirst")], ["kind", tr("mods:modesFirst")], ["bots", tr("mods:bestWithBots")]];
 const FILTERS = (): [string, string][] => [["all", tr("mods:all")], ["mode", tr("mods:gameModes")], ["addon", tr("mods:addons")], ["installed", tr("mods:installed")]];
 const RANK = { great: 0, ok: 1, weak: 2, none: 3 } as const;
@@ -126,11 +123,11 @@ export function Mods({ app, scan, running, onChanged: onChangedProp, openSetup, 
     ...BUILT_IN().map((b) => ({ ...b, builtin: true, on: setUp, rating: ratingFor(b.kind, b.id) })),
     ...scan.catalog
       .filter((c) => !c.games || c.games.includes(game.id))
-      .map((c) => ({ id: c.id, name: c.name, kind: c.kind, description: catalogDesc(c), builtin: false, on: installed.has(c.id), rating: ratingFor(c.kind, c.id) })),
+      .map((c) => ({ id: c.id, name: catalogName(c), kind: c.kind, description: catalogDesc(c), builtin: false, on: installed.has(c.id), rating: ratingFor(c.kind, c.id) })),
     // modes another mod brings, as cards of their own
     ...scan.catalog
       .filter((c) => (!c.games || c.games.includes(game.id)) && c.id === "mode-zp5")
-      .map((c) => ({ id: "mode-ze", name: "Zombie Escape", kind: "mode" as const, description: tr("mods:desc.ze"), builtin: false, on: installed.has(c.id), rating: ratingFor("mode", "ze"), part: c.id })),
+      .map((c) => ({ id: "mode-ze", name: modeName({ id: "ze", name: "Zombie Escape" }), kind: "mode" as const, description: tr("mods:desc.ze"), builtin: false, on: installed.has(c.id), rating: ratingFor("mode", "ze"), part: c.id })),
   ];
   const items = all
     .filter((i) => filter === "all" || (filter === "installed" ? i.on : i.kind === filter))
@@ -208,7 +205,7 @@ export function Mods({ app, scan, running, onChanged: onChangedProp, openSetup, 
         <SteamProgress
           value={job?.progress ?? 0}
           title={busy.endsWith(":remove") ? t("removing") : busy === "core:repair" ? t("repairing") : busy.endsWith(":repair") ? t("reinstalling") : t("installing")}
-          text={now ? `${now.label}${now.detail ? ` · ${now.detail}` : ""}` : t("gettingReady")}
+          text={now ? stepText(now) : t("gettingReady")}
         />
       )}
       {running && !game.dedicated && !busy && <div className="banner"><div>{t("gameRunning")}</div></div>}

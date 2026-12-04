@@ -147,7 +147,7 @@ export function Admins({ data, installed }: { data: Online | null; installed?: s
           setD(r);
           setFailed("");
         } else if (loaded.current) toast(serverText({ ...r }), true);
-        else setFailed(r.error);
+        else setFailed(serverText(r));
       })
       .catch((e) => {
         if (isAbort(e)) return;
@@ -166,7 +166,7 @@ export function Admins({ data, installed }: { data: Online | null; installed?: s
   const send = async (path: string, body: unknown, done?: string) => {
     const r = await postJson<Reply>(path, body).catch(() => null);
     if (!r) return toast(tr("admins:admins.couldntReachTheApp"), true), false;
-    if (!("people" in r)) return toast(r.error || tr("admins:admins.couldntSaveThatTryAgain"), true), false;
+    if (!("people" in r)) return toast(r.error ? serverText(r) : tr("admins:admins.couldntSaveThatTryAgain"), true), false;
     setD(r);
     // the Players page's menus read the same list
     setAdminList(r);
@@ -478,7 +478,7 @@ function useModList() {
       setD({ bans: r.bans, seen: r.seen, people: r.people, today: r.today });
       setAdminList(r);
     } else if (r.ok && !r.error) void load();
-    else return toast(r.error || tr("admins:admins.couldntSaveThatTryAgain"), true), false;
+    else return toast(r.error ? serverText(r) : tr("admins:admins.couldntSaveThatTryAgain"), true), false;
     if (done) toast(done);
     return true;
   };

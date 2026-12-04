@@ -85,7 +85,8 @@
     "playersToStart": "Players to start",
     "saving": "Saving match settings…",
     "title": "Match settings",
-    "mr15": "MR15, 30 rounds"
+    "mr15": "MR15, 30 rounds",
+    "pausesNone": "None"
   },
   "startNow": "Start now",
   "starting": "Starting…",

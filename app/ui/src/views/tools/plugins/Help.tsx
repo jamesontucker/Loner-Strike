@@ -128,7 +128,7 @@ export function HelpPanel({ words, query, setQuery, onOpen, onInsert }: {
           {GUIDES.map((g) => (
             <li key={g.url}>
               <a href={g.url} target="_blank" rel="noreferrer">{g.title} ↗</a>
-              <span className="muted"> {g.what}</span>
+              <span className="muted"> {tx(`guideWhat.${g.id}`)}</span>
             </li>
           ))}
         </ul>

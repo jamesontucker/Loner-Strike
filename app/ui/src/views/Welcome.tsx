@@ -4,6 +4,7 @@ import { useDirty, useNav } from "../store";
 import { BusyButton, Info, LoadError, SectionHead, Skeleton, useToast } from "../ui";
 import { ShareList } from "./ShareList";
 import { serverText, tr } from "../i18n";
+import { modeName } from "../gameText";
 
 type Data = { style: "builtin" | "custom" | "url"; note: string; html: string | null; url: string | null; max: number; error?: string };
 
@@ -13,19 +14,20 @@ const STYLES = [{ id: "builtin" }, { id: "custom" }, { id: "url" }] as const;
 // the live details a page can use (what each fills in: misc:welcome.placeholder.<name>)
 const PLACEHOLDERS = ["{server}", "{player}", "{map}", "{mode}", "{players}"];
 
-const STARTER = `<html><head><style>
+/** The example page, in the app's language (the host edits it from there). */
+const STARTER = () => `<html><head><style>
 body{background:#3e4637;color:#dedfd6;font:15px Verdana,sans-serif;padding:20px}
 h1{color:#c4b550;margin:0 0 6px}
 </style></head><body>
 <h1>{server}</h1>
-<p>Welcome, {player}. Now playing {mode} on {map}.</p>
+<p>${tr("misc:welcome.starter.greeting")}</p>
 <ul>
-<li>No cheating, no spawn camping</li>
-<li>Say <b>rtv</b> to vote for a new map</li>
+<li>${tr("misc:welcome.starter.rule")}</li>
+<li>${tr("misc:welcome.starter.rtv")}</li>
 </ul>
 </body></html>`;
 
-const SAMPLE = (): Record<string, string> => ({ "{server}": tr("misc:welcome.sampleServer"), "{player}": "Loner", "{map}": "de_dust2", "{mode}": "Classic", "{players}": "9" });
+const SAMPLE = (): Record<string, string> => ({ "{server}": tr("misc:welcome.sampleServer"), "{player}": "Loner", "{map}": "de_dust2", "{mode}": modeName({ id: "classic", name: "Classic" }), "{players}": "9" });
 
 /** The page players see when they join (the game's MOTD window), for the game or server being managed. */
 export function Welcome({ target }: { target: string }) {
@@ -47,10 +49,10 @@ export function Welcome({ target }: { target: string }) {
     setError("");
     getJson<Data>("/api/welcome")
       .then((r) => {
-        if (r.error) return setError(r.error);
+        if (r.error) return setError(serverText(r));
         setD(r);
         setStyle(r.style);
-        setNote(r.note);
+        setNote(r.note ? serverText(r, "note") : r.note);
         setHtml(r.html ?? "");
         setUrl(r.url ?? "");
       })
@@ -134,7 +136,7 @@ export function Welcome({ target }: { target: string }) {
           <div className="panel">
             <div className="row between">
               <h3>{tr("misc:welcome.page")}<Info text={tr("misc:welcome.pageInfo")} /></h3>
-              {!html && <button className="btn small" onClick={() => setHtml(STARTER)}>{tr("misc:welcome.example")}</button>}
+              {!html && <button className="btn small" onClick={() => setHtml(STARTER())}>{tr("misc:welcome.example")}</button>}
             </div>
             <textarea ref={code} className="invite code" spellCheck={false} aria-label={tr("misc:welcome.pageHtml")} value={html} onChange={(e) => setHtml(e.target.value)} placeholder="<h1>{server}</h1>" />
             <p className={tooLong ? "err-text" : "muted"}>

@@ -4,7 +4,7 @@ import { useGameState } from "../queries";
 import { useNav } from "../store";
 import { openTab } from "./goto";
 import { BusyButton, Info, LoadError, SectionHead, Skeleton, Switch, useConfirm, useToast } from "../ui";
-import { tr, useT, serverText } from "../i18n";
+import { fmtNumber, tr, useT, serverText } from "../i18n";
 
 type Settings = {
   max_rounds: number;
@@ -103,7 +103,7 @@ export function MatchMode({ target = "local" }: { target?: string } = {}) {
     loading.current = true;
     try {
       const r = await getJson<Reply>("/api/scrim");
-      if (failed(r)) setError(r.error);
+      if (failed(r)) setError(serverText(r));
       else {
         setError("");
         setD(r);
@@ -360,7 +360,7 @@ function MatchSettings({ s, save: send, target }: { s: Settings; save: (s: Parti
           busy={saving("bots")}
           set={(v) => save({ bots: v })}
         />
-        <Choice label={t("settings.pauses")} note={t("settings.pausesNote")} values={PAUSES} current={s.pauses} busy={saving("pauses")} show={(v) => (v ? `${v}` : "None")} pick={(v) => save({ pauses: v })} />
+        <Choice label={t("settings.pauses")} note={t("settings.pausesNote")} values={PAUSES} current={s.pauses} busy={saving("pauses")} show={(v) => (v ? fmtNumber(v) : t("settings.pausesNone"))} pick={(v) => save({ pauses: v })} />
         <Choice
           label={t("settings.pauseLength")}
           note={t("settings.pauseLengthNote")}

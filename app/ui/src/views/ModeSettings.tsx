@@ -4,7 +4,8 @@
 // a map starts and at each new round. Hosts are trusted: a value outside the author's range is
 // kept, with a warning. Nothing here edits or compiles the mode.
 
-import { serverText, tr } from "../i18n";
+import { serverList, serverText, tr } from "../i18n";
+import { shownAs } from "../gameText";
 import { useEffect, useState } from "react";
 import { getJson, postJson } from "../api";
 import { Info, useToast } from "../ui";
@@ -12,6 +13,7 @@ import { DocsLink } from "./DocsLink"; // P5
 
 type Setting = {
   cvar: string;
+  var?: string;
   label: string;
   help?: string;
   group?: string;
@@ -26,6 +28,20 @@ type Setting = {
   warning?: string;
 };
 type Reply = { settings?: Setting[]; warnings?: string[]; error?: string };
+
+// A Studio limit's setting (variable lim_<id>, added by the Studio with English text, limits.rs):
+// shown by its id while it still has the Studio's English; the maker's own wording as written.
+const LIMIT_HELP = /^A comfort limit \(default (\d+)\)\. Higher may lag servers with many players\.$/;
+const limitId = (s: Setting) => (s.var?.startsWith("lim_") ? s.var.slice(4) : null);
+const labelOf = (s: Setting) => {
+  const id = limitId(s);
+  return id ? shownAs(`studio:limits.${id}`, s.label) : s.label;
+};
+const helpOf = (s: Setting) => {
+  const m = limitId(s) && s.help ? LIMIT_HELP.exec(s.help) : null;
+  return m ? tr("misc:modeSettings.limitHelp", { value: m[1] }) : s.help;
+};
+const groupName = (g: string) => (g === "Limits" ? tr("misc:modeSettings.limitsGroup") : g);
 
 export function ModeSettings({ mode, live }: { mode: string; live?: boolean }) {
   const toast = useToast();
@@ -49,7 +65,7 @@ export function ModeSettings({ mode, live }: { mode: string; live?: boolean }) {
       if (r.error) toast(serverText(r), true);
       else {
         if (r.settings) setList(r.settings);
-        for (const w of r.warnings ?? []) toast(w);
+        for (const w of serverList(r, "warnings")) toast(w);
       }
     } catch {
       toast(tr("misc:modeSettings.saveFailed"), true);
@@ -79,13 +95,13 @@ export function ModeSettings({ mode, live }: { mode: string; live?: boolean }) {
       </h3>
       {groups.map((g) => (
         <div key={g} className="mode-settings-group">
-          {g && <h4>{g}</h4>}
+          {g && <h4>{groupName(g)}</h4>}
           {list
             .filter((s) => (s.group ?? "") === g)
             .map((s) => (
-              <div key={s.cvar} className={`mode-setting${s.changed ? " changed" : ""}`} title={s.help || undefined}>
+              <div key={s.cvar} className={`mode-setting${s.changed ? " changed" : ""}`} title={helpOf(s) || undefined}>
                 <label className="mode-setting-label" htmlFor={`ms-${s.cvar}`}>
-                  {s.label}
+                  {labelOf(s)}
                   {s.changed && <span className="mode-setting-mark" title={tr("misc:modeSettings.notDefault", { value: defaultText(s) })}> •</span>}
                   {saving === s.cvar && (
                     <span className="muted small-note">
@@ -115,8 +131,8 @@ export function ModeSettings({ mode, live }: { mode: string; live?: boolean }) {
                     </button>
                   )}
                 </span>
-                {s.warning && <span className="small-note mode-setting-warn">{s.warning}</span>}
-                {s.help && <span className="muted small-note">{s.help}</span>}
+                {s.warning && <span className="small-note mode-setting-warn">{serverText(s, "warning")}</span>}
+                {s.help && <span className="muted small-note">{helpOf(s)}</span>}
               </div>
             ))}
         </div>

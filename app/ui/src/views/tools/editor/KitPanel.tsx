@@ -86,7 +86,7 @@ function KitGroup({ kit, chosen, needs }: { kit: Kit; chosen: boolean; needs: Is
                 id={`kit:${kit.mode.id}:${m.id}`}
                 colour={m.draw.colour || "#e8c547"}
                 title={m.label}
-                sub={`${m.type === "path" ? "Path" : m.type === "area" ? "Area" : "Spot"} · ${needText(m.required.min, m.required.max)}${m.description ? ` · ${m.description}` : ""}`}
+                sub={`${tr(`editor:kitPanel.markerType.${m.type === "path" ? "path" : m.type === "area" ? "area" : "spot"}`)} · ${needText(m.required.min, m.required.max)}${m.description ? ` · ${m.description}` : ""}`}
                 note={m.description}
               />
             ))}

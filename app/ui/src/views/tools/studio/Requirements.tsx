@@ -7,7 +7,7 @@
 import { useEffect, useState } from "react";
 import { get, post } from "../common/api";
 import { BusyButton } from "../../../ui";
-import { tr } from "../../../i18n";
+import { serverText, tr } from "../../../i18n";
 
 type Link = { model: "Mod" | "Spray"; id: number; name: string };
 type MapReq = { name: string; source: "base" | "loner" | "community" | "local"; key?: string; have: boolean; warning?: string };
@@ -95,7 +95,7 @@ export function Requirements({ id }: { id: string }) {
   useEffect(() => {
     let gone = false;
     get<Report>(`/api/tools/requirements/${encodeURIComponent(id)}`)
-      .then((v) => !gone && (v.error ? setError(v.error) : setR(v)))
+      .then((v) => !gone && (v.error ? setError(serverText(v)) : setR(v)))
       .catch(() => !gone && setError(tr("studio:requirements.couldntReadTheRequirementsSave")));
     return () => {
       gone = true;
@@ -110,7 +110,7 @@ export function Requirements({ id }: { id: string }) {
     const body = { defaultMap: change.defaultMap ?? r.defaultMap?.name ?? "", maps: change.maps ?? r.maps.map((m) => m.name), links };
     try {
       const v = await post<Report>(`/api/tools/requirements/${encodeURIComponent(id)}`, body);
-      if (v.error) setError(v.error);
+      if (v.error) setError(serverText(v));
       else {
         setR(v);
         setError("");

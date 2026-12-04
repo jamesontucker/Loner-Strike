@@ -19,17 +19,20 @@ game does). The app shows these by cvar, with the text the game sends as the fal
   python3 scripts/i18n-game-to-app.py           # write the files
   python3 scripts/i18n-game-to-app.py --check   # exit 1 when a file is out of date
 
-It also writes locales/<lang>/gameText.json: the built-in modes' descriptions and add-ons'
-names and descriptions, which modes.ini / addons.ini hold in English and the dictionary as
-GM_MODE_DESC_<ID>, GM_ADDON_NAME_<ID> and GM_ADDON_DESC_<ID> (the game shows them per player):
+It also writes locales/<lang>/gameText.json: the built-in modes' names and descriptions and
+add-ons' names and descriptions, which modes.ini / addons.ini hold in English and the
+dictionary as GM_MODE_NAME_<ID>, GM_MODE_DESC_<ID>, GM_ADDON_NAME_<ID> and GM_ADDON_DESC_<ID>
+(the game shows the descriptions and add-ons per player), and the built-in presets' names and
+descriptions (presets.ini; GM_PRESET_NAME_<ID>, GM_PRESET_DESC_<ID>):
 
-  { "modes": { "<id>": "description" }, "addons": { "<id>": { "name": ..., "desc": ... } } }
+  { "modes": { "<id>": "description" }, "modeNames": { "<id>": "name" },
+    "addons": { "<id>": { "name": ..., "desc": ... } }, "presets": { "<id>": { "name": ..., "desc": ... } } }
 
 The app (gameText.ts) shows a translation only while the config's English is still the
 dictionary's English, so a host's own wording stays as written.
 
-Never edit modeSettings.json or gameText.json by hand: translate the GMS_* / GM_MODE_DESC_* /
-GM_ADDON_NAME_* / GM_ADDON_DESC_* lines in loner_<amxx>.txt and run this again.
+Never edit modeSettings.json or gameText.json by hand: translate the GMS_* / GM_MODE_NAME_* /
+GM_MODE_DESC_* / GM_ADDON_NAME_* / GM_ADDON_DESC_* / GM_PRESET_NAME_* / GM_PRESET_DESC_* lines in loner_<amxx>.txt and run this again.
 """
 import shlex
 import json
@@ -91,22 +94,29 @@ def catalog(words, english):
 
 
 def game_text(words, english):
-    """{modes: {id: desc}, addons: {id: {name, desc}}} for the keys English has."""
-    modes, addons = {}, {}
+    """{modes: {id: desc}, modeNames: {id: name}, addons: {id: {name, desc}}, presets: {id: {name, desc}}}
+    for the keys English has."""
+    modes, names, addons, presets = {}, {}, {}, {}
     for key in english:
         if not words.get(key):
             continue
         if key.startswith("GM_MODE_DESC_"):
             modes[key[len("GM_MODE_DESC_"):].lower()] = words[key]
+        elif key.startswith("GM_MODE_NAME_"):
+            names[key[len("GM_MODE_NAME_"):].lower()] = words[key]
         elif key.startswith("GM_ADDON_NAME_"):
             addons.setdefault(key[len("GM_ADDON_NAME_"):].lower(), {})["name"] = words[key]
         elif key.startswith("GM_ADDON_DESC_"):
             addons.setdefault(key[len("GM_ADDON_DESC_"):].lower(), {})["desc"] = words[key]
-    return {"modes": modes, "addons": addons}
+        elif key.startswith("GM_PRESET_NAME_"):
+            presets.setdefault(key[len("GM_PRESET_NAME_"):].lower(), {})["name"] = words[key]
+        elif key.startswith("GM_PRESET_DESC_"):
+            presets.setdefault(key[len("GM_PRESET_DESC_"):].lower(), {})["desc"] = words[key]
+    return {"modes": modes, "modeNames": names, "addons": addons, "presets": presets}
 
 
 def ini_rows(name):
-    """modes.ini / addons.ini rows as lists of fields."""
+    """modes.ini / addons.ini / presets.ini rows as lists of fields."""
     rows = []
     for line in open(os.path.join(CFG, name), encoding="latin-1"):
         line = line.strip()
@@ -117,7 +127,7 @@ def ini_rows(name):
 
 def sma_rows():
     """gamemodes.sma's SETTINGS rows: cvar -> (name, labels)."""
-    src = open(SMA, encoding="latin-1").read()
+    src = open(SMA, encoding="utf-8", errors="replace").read()
     start = src.find("new const SETTINGS[][SettingData] =")
     rows = {}
     for line in src[start:].splitlines()[2:]:
@@ -148,10 +158,17 @@ def main(argv):
         key = f"GM_MODE_DESC_{r[0].upper()}"
         if len(r) > 2 and english.get(key) != r[2]:
             problems.append(f"loner_en.txt {key} is {english.get(key)!r}, modes.ini says {r[2]!r}")
+        key = f"GM_MODE_NAME_{r[0].upper()}"
+        if len(r) > 1 and english.get(key) != r[1]:
+            problems.append(f"loner_en.txt {key} is {english.get(key)!r}, modes.ini says {r[1]!r}")
     for r in ini_rows("addons.ini"):
         for key, want in ((f"GM_ADDON_NAME_{r[0].upper()}", r[1]), (f"GM_ADDON_DESC_{r[0].upper()}", r[3] if len(r) > 3 else "")):
             if want and english.get(key) != want:
                 problems.append(f"loner_en.txt {key} is {english.get(key)!r}, addons.ini says {want!r}")
+    for r in ini_rows("presets.ini"):
+        for key, want in ((f"GM_PRESET_NAME_{r[0].upper()}", r[1]), (f"GM_PRESET_DESC_{r[0].upper()}", r[2] if len(r) > 2 else "")):
+            if want and english.get(key) != want:
+                problems.append(f"loner_en.txt {key} is {english.get(key)!r}, presets.ini says {want!r}")
     to_app = folders()
     expected = {}
     texts = {}
@@ -171,7 +188,7 @@ def main(argv):
         if os.path.exists(os.path.join(APP, lang, OUT)) and lang not in expected:
             problems.append(f"{lang}/{OUT} has no loner_*.txt behind it any more (delete it)")
     files = [(lang, OUT, cat, f"{len(cat)} settings") for lang, cat in expected.items()]
-    files += [(lang, OUT_TEXT, t, f"{len(t['modes'])} modes, {len(t['addons'])} add-ons") for lang, t in texts.items()]
+    files += [(lang, OUT_TEXT, t, f"{len(t['modes'])} modes, {len(t['modeNames'])} mode names, {len(t['addons'])} add-ons, {len(t['presets'])} presets") for lang, t in texts.items()]
     for lang, out, cat, what in files:
         path = os.path.join(APP, lang, out)
         text = json.dumps(cat, indent=2, ensure_ascii=False) + "\n"

@@ -30,6 +30,7 @@ import { anySetUp, Setup } from "./views/Setup";
 import { TOOL_GROUPS, toolGroupLabel, TOOLS } from "./views/tools/registry";
 import { CountBadge, useCommunityUpdateNotice, useCommunityUpdates } from "./views/tools/community/chip";
 import { serverText, tr, Trans, useT } from "./i18n";
+import { modeName } from "./gameText";
 
 // The bigger pages load the first time they're opened, so the app starts on a smaller bundle
 const Servers = lazyPage(() => import("./views/Servers").then((m) => ({ default: m.Servers })));
@@ -933,7 +934,8 @@ function Strip({ data, reconnecting, lost, reason, app, server, srv, gameOpen }:
   }
   const st = data.state;
   const score = (team: string) => data.players.filter((p) => p.team === team).reduce((n, p) => n + p.frags, 0);
-  const mode = data.modes.find((m) => m.id === st.mode)?.name ?? st.mode;
+  const playingMode = data.modes.find((m) => m.id === st.mode);
+  const mode = playingMode ? modeName(playingMode) : st.mode;
   // modes with rounds show rounds won from 0:0 (so it doesn't flip from kills after the first round)
   const byRounds = !NO_ROUNDS.has(st.mode) || (st.rounds_t ?? 0) + (st.rounds_ct ?? 0) > 0;
   const tScore = (byRounds ? st.rounds_t : score("T")) ?? 0;

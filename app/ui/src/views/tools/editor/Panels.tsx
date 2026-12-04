@@ -20,7 +20,7 @@ import { MultiEntityKeys } from "./MultiEntityKeys"; // P5
 import { BrushFacts, TransformSection } from "./InspectParts"; // P5
 import { openInspectMenu } from "./InspectMenu"; // right-click Copy / Paste (the menu itself is mounted by the menu bar)
 import { propItems } from "./inspectMenus";
-import { tr } from "../../../i18n";
+import { serverText, tr } from "../../../i18n";
 import { ArchStart } from "./P5Dialogs"; // P5
 import { TEXTURE_MIME } from "./P4Scene"; // P5: textures drag onto faces
 import { useP5 } from "./p5store"; // P5
@@ -766,7 +766,7 @@ export function TextureBrowser() {
     setList(null);
     void getTextures().then((r) => {
       if (!live) return;
-      if (r.error) setErr(r.error);
+      if (r.error) setErr(serverText(r));
       else if (r.noGame) setErr(tr("editor:panels.setUpTheGame"));
       else {
         setErr(null);

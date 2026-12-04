@@ -90,7 +90,7 @@ export function CopyToServers({ map, onClose }: { map: string; onClose: () => vo
   const working = busy(key);
   const load = () =>
     getJsonAt<{ servers?: ServerChoice[]; error?: string }>(`/api/mapcopy/servers?map=${encodeURIComponent(map)}`, null)
-      .then((r) => (r.error ? setError(r.error) : setList(r.servers ?? [])))
+      .then((r) => (r.error ? setError(serverText(r)) : setList(r.servers ?? [])))
       .catch(() => setError(tr("mapCopy:post.couldntReachTheApp")));
   useEffect(() => {
     void load();
@@ -156,7 +156,7 @@ export function CopyFromGame({ server, name, onClose, onDone }: { server: string
   const working = busy(key);
   const load = () =>
     getJsonAt<{ maps?: LocalMap[]; error?: string }>(`/api/mapcopy/local?server=${encodeURIComponent(server)}`, null)
-      .then((r) => (r.error ? setError(r.error) : setMaps(r.maps ?? [])))
+      .then((r) => (r.error ? setError(serverText(r)) : setMaps(r.maps ?? [])))
       .catch(() => setError(tr("mapCopy:post.couldntReachTheApp")));
   useEffect(() => {
     void load();

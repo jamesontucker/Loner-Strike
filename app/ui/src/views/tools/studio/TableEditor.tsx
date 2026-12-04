@@ -9,7 +9,7 @@ import { COLUMN_TYPES, LIMITS, WEAPONS, addColumn, blank, importCsv, readCell, r
 import { LABEL_CHARS, isAssetType } from "./schema";
 import { AssetDefaultField } from "./AssetDefaultField"; // assets (X-fx)
 import { useFreshFocus } from "./freshFocus";
-import { tr } from "../../../i18n";
+import { serverText, tr } from "../../../i18n";
 
 const useOpen = create<{ id: string | null; set: (id: string | null) => void }>((set) => ({ id: null, set: (id) => set({ id }) }));
 export const openTableEditor = (id: string) => useOpen.getState().set(id);
@@ -186,7 +186,7 @@ export function TableEditorHost({ toast }: { toast: (m: string, bad?: boolean) =
                 onClick={() => {
                   const r = importCsv(t, csv, replace, useStudio.getState().graph?.enums);
                   up(() => r.table);
-                  toast(r.message, r.refused.length > 0);
+                  toast(serverText(r, "message"), r.refused.length > 0);
                   // refused rows stay in the box, with why, to fix and import again
                   setRefused(r.refused);
                   setCsv(r.refused.length ? refusedCsv(t, r.refused) : null);

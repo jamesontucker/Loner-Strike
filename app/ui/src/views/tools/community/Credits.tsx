@@ -6,7 +6,7 @@ import { useState } from "react";
 import { BusyButton, useToast } from "../../../ui";
 import { useBusy } from "../common/api";
 import { notePermission, type CreditAsset } from "./communityApi";
-import { tr, type Vars } from "../../../i18n";
+import { serverText, tr, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "community");
 
 const SOURCE = (): Record<string, string> => ({
@@ -32,14 +32,14 @@ function Row({ a, onChanged }: { a: CreditAsset; onChanged: () => void }) {
         a.source === "unknown"
           ? await notePermission({ key: `sha:${a.sha256}`, granted: false, note: "", authors: [{ name: who.trim(), role: "", url: "" }], page: page.trim() })
           : await notePermission({ key: a.page, granted: true, note: note.trim() });
-      if (r.error) return toast(r.error, true);
+      if (r.error) return toast(serverText(r), true);
       setOpen(false);
       onChanged();
     });
   const clear = () =>
     run(tx("saving"), async () => {
       const r = await notePermission({ key: a.page, granted: false, note: "" });
-      if (r.error) return toast(r.error, true);
+      if (r.error) return toast(serverText(r), true);
       onChanged();
     });
   const canNote = a.source === "unknown" || (a.page && (a.verdict === "ask" || a.verdict === "no" || granted));

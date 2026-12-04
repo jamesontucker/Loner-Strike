@@ -11,7 +11,7 @@ import { exportPng, mapTextureUrl, pickPicture, previewTexture, saveTexture, use
 import { matches, searchWords } from "../common/search";
 import { useAssetImport } from "../common/AssetImport";
 import { MakeSpriteButton } from "../common/SpriteMaker";
-import { tr, Trans, useLang, type Vars } from "../../../i18n";
+import { serverText, tr, Trans, useLang, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "assets");
 
 /** "all", "maps" (textures inside maps) or "folder/name.wad" */
@@ -177,8 +177,8 @@ function TextureDetail({ item }: { item: Item | null }) {
     const r = await exportPng(item.source);
     setSaving(false);
     if (r.cancelled) return;
-    if (r.error || !r.ok) return toast(r.error || tx("couldntSavePicture"), true);
-    toast(r.message || tx("saved"));
+    if (r.error || !r.ok) return toast(serverText(r) || tx("couldntSavePicture"), true);
+    toast(serverText(r, "message") || tx("saved"));
   };
   return (
     <div className="panel assets-detail">
@@ -275,7 +275,7 @@ function MakeTexture({ onDone }: { onDone: (wad: string | null) => void }) {
     const r = await pickPicture();
     setBusy(null);
     if (r.cancelled) return;
-    if (r.error || !r.name) return toast(r.error || tx("couldntOpenPicture"), true);
+    if (r.error || !r.name) return toast(serverText(r) || tx("couldntOpenPicture"), true);
     setPicture({ name: r.name, width: r.width ?? 0, height: r.height ?? 0 });
     if (r.suggested) setName(r.suggested);
   };
@@ -283,8 +283,8 @@ function MakeTexture({ onDone }: { onDone: (wad: string | null) => void }) {
     setBusy("save");
     const r = await saveTexture({ name, size: Number(size), wad });
     setBusy(null);
-    if (r.error || !r.ok) return toast(r.error || tx("couldntSaveTexture"), true);
-    toast(r.message || tx("textureSaved"));
+    if (r.error || !r.ok) return toast(serverText(r) || tx("couldntSaveTexture"), true);
+    toast(serverText(r, "message") || tx("textureSaved"));
     await qc.invalidateQueries({ queryKey: ["tools", "assets", "wads"] });
     await qc.invalidateQueries({ queryKey: ["tools", "assets", "wad"] });
     onDone(r.wad ?? null);

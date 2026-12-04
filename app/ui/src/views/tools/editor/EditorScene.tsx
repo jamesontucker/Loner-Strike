@@ -55,7 +55,7 @@ import { NavCamera, navTookPress } from "./NavCamera";
 import { Bookmarks, MeasureLine, sameP, SelectRect, TexHandles, VertexHandles } from "./SceneExtras";
 import { HintMarkers } from "../common/HintMarkers";
 import { useHints } from "../common/hints";
-import { tr } from "../../../i18n";
+import { serverText, tr } from "../../../i18n";
 
 // ---- small helpers ---------------------------------------------------------------------
 
@@ -448,7 +448,7 @@ function faceDragger(brush: number, face: number) {
       const d = want;
       const r = await useEditor.getState().cmd({ op: "move_face", brush, face, distance: d, drag, lock: useEditor.getState().textureLock }, { doc: false, quiet: true });
       sent = d;
-      if (r.error) useTools.getState().setHover(r.error);
+      if (r.error) useTools.getState().setHover(serverText(r));
     }
     busy = false;
     done?.();
@@ -485,7 +485,7 @@ function pump<T>(send: (v: T, drag: string) => Promise<{ error?: string }>, same
       const r = await send(v, drag);
       sent = v;
       error = r.error ?? null;
-      if (r.error) useTools.getState().setHover(r.error);
+      if (r.error) useTools.getState().setHover(serverText(r));
     }
     busy = false;
     done?.();
@@ -691,7 +691,7 @@ function ToolLayer({ bounds }: { bounds: [Vec3, Vec3] }) {
           useEditor.setState({ verts: picks.map((v) => ({ brush: v.brush, p: add(v.p, last) })) });
           await useEditor.getState().refreshDoc();
           useEditor.getState().refreshChecks();
-        } else if (r.error) useEditor.getState().notify(r.error, true);
+        } else if (r.error) useEditor.getState().notify(serverText(r), true);
       };
       window.addEventListener("pointermove", move);
       window.addEventListener("pointerup", up);

@@ -27,7 +27,7 @@ export default function BackupsDefaults() {
 
   const done = (r: { error?: string; message?: string }) => {
     if (r.error) toast(serverText(r), true);
-    else if (r.message) toast(r.message);
+    else if (r.message) toast(serverText(r, "message"));
     qc.invalidateQueries();
   };
   const restore = async (list: SafetyFile[], label: string) => {

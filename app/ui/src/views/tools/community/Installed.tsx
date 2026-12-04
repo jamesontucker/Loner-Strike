@@ -10,7 +10,7 @@ import { errorText, useBusy } from "../common/api";
 import { Empty, Loading } from "../common";
 import { useOrigins } from "./chip";
 import { KIND_LABEL, ago, goBack, library, remix, uninstall, update, updateAll, updateNotes, type Details, type Installed, type Model } from "./communityApi";
-import { tr, Trans, type Vars } from "../../../i18n";
+import { serverText, tr, Trans, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "community");
 
 const keyOf = (model: Model, id: number) => `${model === "Spray" ? "spray" : "mod"}-${id}`;
@@ -49,7 +49,7 @@ export function InstalledActions({ d, it: given, onChanged }: { d?: Details; it?
     run(tx("removing"), async () => {
       const r = await uninstall(it.key);
       setSure(false);
-      if (r.error) return toast(r.error, true);
+      if (r.error) return toast(serverText(r), true);
       // a map that comes with Loner-Strike: only Community's record went, the map stays
       toast(r.kept?.length ? tx("comesLonerStrikeStays", { join: r.kept.join(", ") }) : tx("removed", { name: it.name }));
       refresh();
@@ -59,21 +59,21 @@ export function InstalledActions({ d, it: given, onChanged }: { d?: Details; it?
     run(tx("updating"), async () => {
       const r = await update(it.key);
       setNotes(false);
-      if (r.error) return toast(r.error, true);
+      if (r.error) return toast(serverText(r), true);
       toast(r.state === "waiting" ? r.message ?? tx("useNewVersionGoes", { name: it.name }) : r.job ? tx("downloadingNewVersion", { name: it.name }) : tx("updated", { name: it.name }));
       setTimeout(refresh, r.job ? 4000 : 0);
     });
   const back = () =>
     run(tx("goingBack"), async () => {
       const r = await goBack(it.key);
-      if (r.error) return toast(r.error, true);
+      if (r.error) return toast(serverText(r), true);
       toast(tx("earlierVersionBack", { name: it.name }));
       setTimeout(refresh, r.job ? 4000 : 0);
     });
   const rmx = () =>
     run(tx("makingCopy"), async () => {
       const r = await remix(it.key);
-      if (r.error) return toast(r.error, true);
+      if (r.error) return toast(serverText(r), true);
       toast(tx("gameModeStudioModes", { name: r.name, author: it.author || tx("maker") }));
       useNav.getState().go("tools", `studio:${r.id}`);
     });
@@ -154,7 +154,7 @@ export default function InstalledList({ onOpen, onBrowse }: { onOpen: (model: Mo
   const all = () =>
     run(tx("busy.updatingEverything"), async () => {
       const r = await updateAll();
-      if (r.error) return toast(r.error, true);
+      if (r.error) return toast(serverText(r), true);
       const bad = r.updates.filter((u) => u.error);
       const waiting = r.updates.filter((u) => u.result?.state === "waiting").length;
       toast(bad.length ? tx("couldntUpdated", { count: bad.length, name: bad[0].name, error: bad[0].error }) : (waiting ? tx("updatingWaiting", { count: r.updates.length - waiting, waiting }) : tx("updatingCount", { count: r.updates.length - waiting })), bad.length > 0);

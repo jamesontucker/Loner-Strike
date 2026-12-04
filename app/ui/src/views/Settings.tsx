@@ -8,6 +8,7 @@ import { usePlayDrafts } from "../stores/playDraft";
 import type { Addon, AddonSet, LiveState, Mode, Online, Setting } from "../types";
 import { ModeVoteList } from "./ModeVote";
 import { BusyButton, Info, LoadError, SectionHead, Segmented, Skeleton, useCommand, useConfirm, useToast } from "../ui";
+import { modeName } from "../gameText";
 
 /** Text by cvar from rules:<group>.<cvar>, in the current language; undefined when there is none. */
 function textFor(group: string): Record<string, string | undefined> {
@@ -38,7 +39,10 @@ const listed = (s: Setting) => s.visible && !SLIDER_SETTINGS.includes(s.cvar);
 /** The game's scope for a setting saved per mode (0: not saved, 1: every mode, 2: this mode). */
 const SCOPE_MODE = 2;
 const SCOPE_EVERY = 1;
-const modeName = (data: Online) => data.modes.find((m) => m.id === data.state.mode)?.name ?? tr("rules:thisMode");
+const playingName = (data: Online) => {
+  const m = data.modes.find((x) => x.id === data.state.mode);
+  return m ? modeName(m) : tr("rules:thisMode");
+};
 /** Whether every listed setting of a section is saved per mode, some are, or none. */
 function scopeOf(data: Online, cat: number): "all" | "some" | "none" {
   const all = data.settings.filter((s) => s.cat === cat && listed(s));
@@ -48,7 +52,7 @@ function scopeOf(data: Online, cat: number): "all" | "some" | "none" {
 /** The page note's first part, the same on your game and on a server: where changes are saved. */
 export function savedNote(data: Online, cat: number) {
   const scope = scopeOf(data, cat);
-  const mode = modeName(data);
+  const mode = playingName(data);
   return scope === "all" ? tr("rules:savedFor", { mode }) : scope === "some" ? tr("rules:savedSome", { mode }) : "";
 }
 /** Rules and Fun & effects: the same words on your game and on servers. */
@@ -309,7 +313,7 @@ export function SettingsList({ data, cat, refresh, q = "", tab, editing, saved }
     // file; settings shared by every mode change live
     const ok = saved ? await saved.save(s.cvar, v) : editing && s.scope === SCOPE_MODE ? await editing.save(s.cvar, v) : await run("gm_set", [s.cvar, v], true);
     if (!ok) pending.clear(s.cvar);
-  }, editing ? tr("rules:changingFor", { name: settingName(s), mode: editing.mode.name }) : tr("rules:changing", { name: settingName(s) }));
+  }, editing ? tr("rules:changingFor", { name: settingName(s), mode: modeName(editing.mode) }) : tr("rules:changing", { name: settingName(s) }));
   const all = editing
     ? // another mode: its own saved settings, and the ones every mode shares (as they are now)
       data.settings.filter((s) => s.cat === cat && !SLIDER_SETTINGS.includes(s.cvar) && (s.scope === SCOPE_MODE ? belongsTo(s, editing.mode) : s.scope === SCOPE_EVERY && listed(s)))
@@ -322,7 +326,7 @@ export function SettingsList({ data, cat, refresh, q = "", tab, editing, saved }
   });
   // with some settings per mode and some not, the per-mode ones carry the mode's name
   const markMode = !editing && scopeOf(data, cat) === "some";
-  const mode = modeName(data);
+  const mode = playingName(data);
   if (!all.length) return <p className="muted">{tr("rules:nothingHere")}</p>;
   // a tab whose only content is below the list (Voting's mode list)
   if (tab && !words.length && !list.length) return null;
@@ -425,7 +429,7 @@ export function SettingsPage({
   // Rules: tabs by subject, the mode's own settings first; tabs with nothing to set are left out
   const tabs: [string, string][] =
     cat === 2
-      ? ([["mode", other ? other.name : modeName(data)], ...RULE_TABS.map(([id, label]) => [id, tr(`rules:tabs.${label}`)])] as [string, string][]).filter(
+      ? ([["mode", other ? modeName(other) : playingName(data)], ...RULE_TABS.map(([id, label]) => [id, tr(`rules:tabs.${label}`)])] as [string, string][]).filter(
           ([id]) => (id === "voting" && !editing) || shown.some((s) => ruleTab(s.cvar) === id),
         )
       : [];
@@ -434,7 +438,7 @@ export function SettingsPage({
   return (
     <div className="stack">
       <div>
-        <SectionHead docs={docs} title={title} note={editing ? tr("rules:editingNote", { mode: editing.mode.name }) : saved ? `${SAVED_NOTE} ${note}`.trim() : note} />
+        <SectionHead docs={docs} title={title} note={editing ? tr("rules:editingNote", { mode: modeName(editing.mode) }) : saved ? `${SAVED_NOTE} ${note}`.trim() : note} />
         {children}
       </div>
       <div className="stack-tight">
@@ -449,8 +453,8 @@ export function SettingsPage({
                 setPicked(null);
               }}
             >
-              {[...data.modes].sort((a, b) => a.name.localeCompare(b.name)).map((m) => (
-                <option key={m.id} value={m.id}>{m.id === playing && !saved ? tr("rules:playingNow", { mode: m.name }) : m.name}</option>
+              {[...data.modes].sort((a, b) => modeName(a).localeCompare(modeName(b))).map((m) => (
+                <option key={m.id} value={m.id}>{m.id === playing && !saved ? tr("rules:playingNow", { mode: modeName(m) }) : modeName(m)}</option>
               ))}
             </select>
           </label>
@@ -470,7 +474,7 @@ export function SettingsPage({
         {editing && savedQ.data?.error ? (
           <p className="muted">{savedQ.data.error}</p>
         ) : editing && savedQ.isLoading ? (
-          <p className="muted"><span className="spinner" aria-hidden="true" />{tr("rules:loadingMode", { mode: editing.mode.name })}</p>
+          <p className="muted"><span className="spinner" aria-hidden="true" />{tr("rules:loadingMode", { mode: modeName(editing.mode) })}</p>
         ) : (
           <SettingsList data={data} cat={cat} refresh={refresh} q={q} tab={tab} editing={editing} saved={saved} />
         )}
@@ -504,7 +508,7 @@ export function SavedSettingsPage({ cat }: { cat: 2 | 3 }) {
 
 /** Restart / end the round / more time, for the Rules page. Without a game, only the reset (a panel at the page's foot). */
 export function MatchButtons({ refresh, data, saved }: { refresh: () => void; data?: Online; saved?: Saved }) {
-  const mode = data ? modeName(data) : "this mode";
+  const mode = data ? playingName(data) : tr("rules:thisMode");
   const ask = useConfirm();
   const run = useCommand(refresh);
   const { run: act, busy } = useActions();

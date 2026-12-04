@@ -26,7 +26,7 @@ import { ATTRS, DIRS, editNav, openFix, rebuildKnowledge, redoNav, reloadNav, sa
 import { HintsPanel } from "../common/HintsPanel";
 import { isDirty, useHints } from "../common/hints";
 import "./navfix.css";
-import { tr, Trans, type Vars } from "../../../i18n";
+import { serverList, serverText, tr, Trans, type Vars } from "../../../i18n";
 import { ClipText } from "../common/ClipText";
 const tx = (k: string, v?: Vars) => tr(k, v, "navfix");
 
@@ -76,7 +76,7 @@ const KINDS = (): [string, string][] => ([
   ["duplicate", tx("damagedAreas")],
   ["flat", tx("damagedAreas")],
 ]);
-const kindLabel = (k: string) => KINDS().find((x) => x[0] === k)?.[1] ?? "Other";
+const kindLabel = (k: string) => KINDS().find((x) => x[0] === k)?.[1] ?? tx("otherProblems");
 
 const HINTS = (): Record<Mode, string> => ({
   select: tx("clickAreaPickShift"),
@@ -166,7 +166,7 @@ function Fixer({ map, onBack }: { map: string; onBack: () => void }) {
       try {
         const s = await fn();
         qc.setQueryData(key, s);
-        if (s.notes?.length) toast(s.notes.join(" "));
+        if (s.notes?.length) toast(serverList(s, "notes").join(" "));
         after?.(s);
       } catch (e) {
         toast(e instanceof Error ? e.message : String(e), true);
@@ -186,7 +186,7 @@ function Fixer({ map, onBack }: { map: string; onBack: () => void }) {
   const redo = () => st?.redo && act(tx("busy.redoing"), () => redoNav(map));
   const save = () =>
     act(tx("busy.saving"), () => saveNav(map), (s) => {
-      setSaved(s.message ?? tx("saved"));
+      setSaved(serverText(s, "message") || tx("saved"));
       // the map viewer's nav layer reads the file again
       void qc.invalidateQueries({ queryKey: ["tools", "nav", map] });
       void qc.invalidateQueries({ queryKey: ["tools", "know", map] });

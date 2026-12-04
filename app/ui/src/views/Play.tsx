@@ -14,7 +14,7 @@ import { DocsLink } from "./DocsLink";
 import { MatchMode } from "./MatchMode";
 import { ModeSettings } from "./ModeSettings";
 import { serverText, gameLanguage, tr, Trans, useT } from "../i18n";
-import { modeDesc } from "../gameText";
+import { modeDesc, modeName, presetDesc, presetName } from "../gameText";
 
 /** What starting the game answers; `note` is a quiet line to show (e.g. the fixed Ham Sandwich put back). */
 type LaunchReply = { ok?: boolean; error?: string; note?: string | null };
@@ -33,7 +33,7 @@ function ModeCards({ modes, current, busy, onPick, live }: { modes: { id: string
   const origins = useOrigins(); // (origin: your own and remixed Studio modes)
   // where each came from (Built-in, Made by you, Community), with a filter on a long list
   const [only, setOnly] = useState<SourceKind | "all">("all");
-  const listed = [...modes].sort((a, b) => a.name.localeCompare(b.name)).map((m) => ({ m, src: modeSource(m.id, community, origins) }));
+  const listed = [...modes].sort((a, b) => modeName(a).localeCompare(modeName(b))).map((m) => ({ m, src: modeSource(m.id, community, origins) }));
   const shown = listed.filter((x) => only === "all" || x.src.kind === only || x.m.id === current);
   // (where a mode came from only says something when they don't all come from the same place)
   const mixed = new Set(listed.map((x) => x.src.kind)).size > 1;
@@ -49,7 +49,7 @@ function ModeCards({ modes, current, busy, onPick, live }: { modes: { id: string
               <Icon name={m.id} size={26} />
             </span>
             {live && current === m.id && <span className="tag mode-now">{t("modes.playingNow")}</span>}
-            <span className="mode-name">{busy === m.id && <span className="spinner" aria-hidden="true" />}{m.name}</span>
+            <span className="mode-name">{busy === m.id && <span className="spinner" aria-hidden="true" />}{modeName(m)}</span>
             {m.desc && <span className="mode-desc">{modeDesc(m)}</span>}
             {mixed && <span className="mode-src"><SourceBadge s={src} /></span>}
             <span className={`bots-note ${rating}`} title={BOT_RATING_INFO}>{BOT_NOTE[rating]}</span>
@@ -116,7 +116,7 @@ export function PlayIdle({ app, reason, gameOpen, maps, openSetup }: { app: AppI
     if (r.error) toast(serverText(r), true);
     else {
       toast(tr("play:launch.opening", { game }));
-      if (r.note) toast(r.note);
+      if (r.note) toast(serverText(r, "note"));
     }
   }, tr("play:launch.opening", { game }));
   // an open game ignores a new launch, so starting means closing it first (asked here; a
@@ -137,13 +137,13 @@ export function PlayIdle({ app, reason, gameOpen, maps, openSetup }: { app: AppI
       } else {
         toast(tr("play:launch.starting", { game }));
         // (quiet: the app put the fixed Ham Sandwich back before starting, hamguard.rs)
-        if (r.note) toast(r.note);
+        if (r.note) toast(serverText(r, "note"));
         startLaunch(tk);
       }
     }, tr(`play:launch.${closeHere ? "restarting" : "starting"}${map ? "On" : ""}`, { game, map }));
   };
   const bots = app?.bots ?? null;
-  const modes = opts ? [...opts.modes].sort((a, b) => a.name.localeCompare(b.name)) : [];
+  const modes = opts ? [...opts.modes].sort((a, b) => modeName(a).localeCompare(modeName(b))) : [];
   const mode = modes.find((m) => m.id === (draft.mode ?? opts?.mode)) ?? modes.find((m) => m.id === "classic") ?? modes[0];
   const value = (cvar: string) => changed[cvar] ?? mode?.settings[cvar] ?? DEFAULTS[cvar] ?? null;
   // saved for the next game straight away too, so the Bots and Rules pages show the same
@@ -258,7 +258,7 @@ export function PlayIdle({ app, reason, gameOpen, maps, openSetup }: { app: AppI
             <div className="field">
               <span id="start-mode">{t("field.mode")}<Info text={t("field.modeInfo")} /></span>
               <button type="button" className="map-picker-button" aria-haspopup="dialog" aria-labelledby="start-mode start-mode-name" onClick={() => setPickingMode(true)}>
-                <span id="start-mode-name">{mode.name}</span>
+                <span id="start-mode-name">{modeName(mode)}</span>
                 <span className="caret" aria-hidden="true">▾</span>
               </button>
             </div>
@@ -278,7 +278,7 @@ export function PlayIdle({ app, reason, gameOpen, maps, openSetup }: { app: AppI
           )}
           <div className="field">
             <span id="start-map">{t("field.map")}<Info text={t("field.mapInfo")} /></span>
-            <MapPicker value={map} maps={maps} mode={mode?.id} modeName={mode?.name} recent={recent} favs={favs} onPick={(m) => setDraft({ map: m })} labelledBy="start-map" />
+            <MapPicker value={map} maps={maps} mode={mode?.id} modeName={mode ? modeName(mode) : undefined} recent={recent} favs={favs} onPick={(m) => setDraft({ map: m })} labelledBy="start-map" />
           </div>
         </div>
         <div className="start-box start-settings">
@@ -329,7 +329,7 @@ export function PlayIdle({ app, reason, gameOpen, maps, openSetup }: { app: AppI
         <BusyButton
           className="btn launch"
           busy={starting}
-          label={<><Icon name="play" size={22} />{overdue ? t("launch.startAgain") : closeHere ? (mode ? t("launch.restartPlayMode", { game, mode: mode.name, map }) : t("launch.restartPlay", { game, map })) : mode ? t("launch.playMode", { mode: mode.name, map }) : t("launch.play", { map })}</>}
+          label={<><Icon name="play" size={22} />{overdue ? t("launch.startAgain") : closeHere ? (mode ? t("launch.restartPlayMode", { game, mode: modeName(mode), map }) : t("launch.restartPlay", { game, map })) : mode ? t("launch.playMode", { mode: modeName(mode), map }) : t("launch.play", { map })}</>}
           busyLabel={closeHere ? t("launch.restartingShort") : t("launch.startingShort")}
           onClick={() => launch(map, botCount)}
         />
@@ -377,7 +377,7 @@ export function PlayLive({ data, maps, refresh, openMaps }: { data: Online; maps
   const changeMap = (map: string) => once(`maps:${tk}:change`, () => run("gm_map", [map]), tr("play:live.changingMap", { map }));
   const switchMode = (m: Mode, map: string | null) => {
     if (modeBusy) return;
-    once(`play:${tk}:mode:${m.id}`, () => run("gm_mode", map ? [m.id, map] : [m.id]), map ? tr("play:live.switchingOn", { mode: m.name, map }) : tr("play:live.switching", { mode: m.name }));
+    once(`play:${tk}:mode:${m.id}`, () => run("gm_mode", map ? [m.id, map] : [m.id]), map ? tr("play:live.switchingOn", { mode: modeName(m), map }) : tr("play:live.switching", { mode: modeName(m) }));
   };
 
   return (
@@ -396,10 +396,10 @@ export function PlayLive({ data, maps, refresh, openMaps }: { data: Online; maps
                 aria-pressed={st.preset === p.id}
                 disabled={!!presetBusy}
                 aria-busy={presetBusy === p.id}
-                onClick={async () => (await ask(t("live.presetAsk", { name: p.name }), { ok: t("live.playIt") })) && once(`play:${tk}:preset:${p.id}`, () => run("gm_preset", [p.id]), t("live.loadingPreset", { name: p.name }))}
+                onClick={async () => (await ask(t("live.presetAsk", { name: presetName(p) }), { ok: t("live.playIt") })) && once(`play:${tk}:preset:${p.id}`, () => run("gm_preset", [p.id]), t("live.loadingPreset", { name: presetName(p) }))}
               >
-                <span className="preset-name">{presetBusy === p.id && <span className="spinner" aria-hidden="true" />}{p.name}</span>
-                <span className="preset-desc">{p.desc}</span>
+                <span className="preset-name">{presetBusy === p.id && <span className="spinner" aria-hidden="true" />}{presetName(p)}</span>
+                <span className="preset-desc">{presetDesc(p)}</span>
               </button>
             ))}
           </div>
@@ -564,7 +564,7 @@ function SwitchMode({ mode, current, map, maps, onClose, onGo }: { mode: Mode; c
   // the search narrows whichever is picked
   const [show, setShow] = useState<"mode" | "all" | "fav" | "recent" | null>(null);
   const filters: ["mode" | "all" | "fav" | "recent", string][] = [
-    ...(suggested.length ? [["mode", t("maps.forMode", { mode: mode.name })] as ["mode", string]] : []),
+    ...(suggested.length ? [["mode", t("maps.forMode", { mode: modeName(mode) })] as ["mode", string]] : []),
     ["all", tr("common:all")],
     ["fav", t("maps.favorites")],
     ["recent", t("maps.recentShort")],
@@ -594,10 +594,10 @@ function SwitchMode({ mode, current, map, maps, onClose, onGo }: { mode: Mode; c
   const same = mode.id === current;
   const chosen = pick === "" ? null : pick ?? (same || fits ? null : suggested[0]?.name ?? null);
   return (
-    <Sheet label={t("switch.label", { mode: mode.name })} onClose={onClose} className="sheet wide switch-mode">
+    <Sheet label={t("switch.label", { mode: modeName(mode) })} onClose={onClose} className="sheet wide switch-mode">
         <div className="sheet-body">
           <div className="row between">
-            <h2>{mode.name}</h2>
+            <h2>{modeName(mode)}</h2>
             <span className="muted">{modeDesc(mode)}</span>
           </div>
           <p className="muted">{same ? t("switch.same") : t("switch.pick")}</p>
@@ -626,7 +626,7 @@ function SwitchMode({ mode, current, map, maps, onClose, onGo }: { mode: Mode; c
           </div>
           <div className="row">
             <button className="btn primary" disabled={same && !chosen} onClick={() => onGo(chosen)}>
-              {same ? (chosen ? t("switch.changeTo", { map: chosen }) : t("switch.changeToAny")) : t("launch.playMode", { mode: mode.name, map: chosen ?? map })}
+              {same ? (chosen ? t("switch.changeTo", { map: chosen }) : t("switch.changeToAny")) : t("launch.playMode", { mode: modeName(mode), map: chosen ?? map })}
             </button>
             <button className="btn" onClick={onClose}>{tr("common:actions.cancel")}</button>
           </div>

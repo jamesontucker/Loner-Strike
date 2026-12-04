@@ -33,6 +33,7 @@
     "br_duo": "Battle Royale zu zweit: am Boden hilft dir dein Partner hoch",
     "br_squads": "Battle Royale in 4er-Squads: Teams in der Lobby bilden"
   },
+  "modeNames": {},
   "addons": {
     "hook": {
       "name": "Enterhaken",
@@ -58,5 +59,6 @@
       "name": "Rundenend-Musik",
       "desc": "Siegermusik, MP3s in sound/roundsound legen"
     }
-  }
+  },
+  "presets": {}
 }

@@ -1,4 +1,4 @@
-import { tr, fmtFixed } from "../i18n";
+import { tr, fmtFixed, serverText, stepText } from "../i18n";
 import { useEffect, useRef, useState } from "react";
 import { clock, usePoll, useStable } from "../api";
 import { reloadServers, useSetupJob } from "../queries";
@@ -121,7 +121,7 @@ export function JobProgress({ onEnd: onEndProp, onClose, onRetry, title, long, s
       <SteamProgress
         value={value}
         title={unbuilt ? tr("misc:job.unbuiltTitle", { name: name.replace(/…$/, "") }) : failed ? tr("misc:job.stopped", { name: name.replace(/…$/, "") }) : name}
-        text={unbuilt ? `${tr("misc:job.unbuilt", { names: job!.failed_compiles!.join(", ") })}${why ? ` ${why}` : ""} ${tr("misc:job.unbuiltRetry")}` : lost ? tr("misc:job.lost") : job?.state === "error" ? job.error : now ? `${now.label}${now.detail ? ` · ${now.detail}` : ""}` : tr("misc:job.gettingReady")}
+        text={unbuilt ? `${tr("misc:job.unbuilt", { names: job!.failed_compiles!.join(", ") })}${why ? ` ${why}` : ""} ${tr("misc:job.unbuiltRetry")}` : lost ? tr("misc:job.lost") : job?.state === "error" ? serverText(job) : now ? stepText(now) : tr("misc:job.gettingReady")}
         error={failed}
         foot={foot}
       />
@@ -175,7 +175,7 @@ export function UpdateProgress({ restarts, phase, job: jobId }: { restarts?: boo
     value = Math.max(base, base + (Math.max(base, end) - base) * Math.min(1, transfer.sent / transfer.total));
   }
   const n = now ? steps.indexOf(now) + 1 : 0;
-  const what = now ? `${now.label}${steps.length > 1 ? ` ${tr("misc:job.stepParen", { n, total: steps.length })}` : ""}` : (phase && phase in PHASE ? tr(`misc:job.phase.${phase}`) : tr("misc:job.phase.working"));
+  const what = now ? `${serverText(now, "label")}${steps.length > 1 ? ` ${tr("misc:job.stepParen", { n, total: steps.length })}` : ""}` : (phase && phase in PHASE ? tr(`misc:job.phase.${phase}`) : tr("misc:job.phase.working"));
   return (
     <p className="muted small-note update-progress" role="status">
       <span className="spinner" aria-hidden="true" />

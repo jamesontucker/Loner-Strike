@@ -88,9 +88,9 @@ export function exampleSnippet(type: string, h: HelpEntry): Snippet | null {
   if (!h.example) return null;
   return {
     id: `help_${type}`,
-    name: `${h.title} example`,
+    name: tr("studio:nodeHelp.exampleName", { title: h.title }),
     description: h.example.caption,
-    part: { schema: "loner-strike/graph", version: 3, mode: { id: "help_example", name: "Example" }, variables: [], nodes: h.example.nodes, edges: h.example.edges, comments: [] } as unknown as Graph,
+    part: { schema: "loner-strike/graph", version: 3, mode: { id: "help_example", name: tr("studio:nodeHelp.exampleMode") }, variables: [], nodes: h.example.nodes, edges: h.example.edges, comments: [] } as unknown as Graph,
   };
 }
 

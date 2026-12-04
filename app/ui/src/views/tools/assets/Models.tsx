@@ -10,7 +10,7 @@ import { exportPng, getAnimation, getModel, modelTextureUrl, removeModel, useMod
 import { Row, Rows } from "../common";
 import { ModelView } from "./ModelView";
 import { matches, searchWords } from "../common/search";
-import { fmtNumber, tr, Trans, type Vars } from "../../../i18n";
+import { fmtNumber, serverText, tr, Trans, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "assets");
 
 const KINDS = (): [ModelKind | "all", string][] => ([
@@ -128,15 +128,15 @@ function ModelPanel({ item, onRemoved }: { item: ModelItem; onRemoved: () => voi
     const r = await exportPng({ kind: "model", folder: item.folder, path: item.path, i });
     setBusy(null);
     if (r.cancelled) return;
-    if (r.error || !r.ok) return toast(r.error || tx("couldntSavePicture"), true);
-    toast(r.message || tx("saved"));
+    if (r.error || !r.ok) return toast(serverText(r) || tx("couldntSavePicture"), true);
+    toast(serverText(r, "message") || tx("saved"));
   };
   const remove = async () => {
     if (!(await ask(tx("removeAddedBrowserFile", { name: item.name }), { ok: tx("remove"), danger: true }))) return;
     setBusy("remove");
     const r = await removeModel(item);
     setBusy(null);
-    if (r.error || !r.ok) return toast(r.error || tx("couldntRemove"), true);
+    if (r.error || !r.ok) return toast(serverText(r) || tx("couldntRemove"), true);
     toast(tx("removed", { name: item.name }));
     await qc.invalidateQueries({ queryKey: ["tools", "assets", "models"] });
     onRemoved();

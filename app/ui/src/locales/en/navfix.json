@@ -219,5 +219,6 @@
     "link": "Click an area, then the one it leads to · Shift-click for a one-way drop · Esc stops · Hold right mouse + WASD to fly",
     "hints": "Click the map to place a hint · click a hint to pick it · Del deletes it · Esc stops · Hold right mouse + WASD to fly"
   },
-  "saved": "Saved."
+  "saved": "Saved.",
+  "otherProblems": "Other"
 }

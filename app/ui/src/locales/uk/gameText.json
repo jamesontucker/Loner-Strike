@@ -33,6 +33,7 @@
     "br_duo": "Battle Royale у парах: збили з ніг — напарник підніме",
     "br_squads": "Battle Royale загонами по четверо: збирайтеся в лобі"
   },
+  "modeNames": {},
   "addons": {
     "hook": {
       "name": "Гак-кішка",
@@ -58,5 +59,6 @@
       "name": "Музика кінця раунду",
       "desc": "Музика перемоги, mp3 клади в sound/roundsound"
     }
-  }
+  },
+  "presets": {}
 }
