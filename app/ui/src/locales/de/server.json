@@ -741,7 +741,8 @@
     },
     "smarterChatDoesntRun": "KI-Gespräche laufen auf diesem Computertyp noch nicht.",
     "tooSlowSoAWritten": "Zu langsam, also würde eine vorgeschriebene Zeile genommen.",
-    "typeSomethingFirst": "Gib zuerst etwas ein."
+    "typeSomethingFirst": "Gib zuerst etwas ein.",
+    "linuxBusy": "Es wird noch auf dem Server eingerichtet. Warte, bis das fertig ist."
   },
   "sounds": {
     "alreadyTrackName": "Dort gibt es schon einen Track mit diesem Namen.",

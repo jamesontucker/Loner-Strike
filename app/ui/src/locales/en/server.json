@@ -712,6 +712,7 @@
     "downloadAModelFirst": "Download a model first.",
     "downloadThatModelFirst": "Download that model first.",
     "itsStillDownloading": "It's still downloading.",
+    "linuxBusy": "It's still being set up on the server. Wait for that to finish.",
     "linuxDidntStart": "llama-server didn't start. The chat model is off again.",
     "linuxDidntStartWhy": "llama-server didn't start ({{reason}}). The chat model is off again.",
     "linuxLibgompInstallFailed": "Couldn't install libgomp1, which llama.cpp needs (sudo apt-get install libgomp1).",

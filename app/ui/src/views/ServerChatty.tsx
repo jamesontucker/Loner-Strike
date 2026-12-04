@@ -1,16 +1,18 @@
-// AI Conversation on one server (its Bots tab): its own switch and status.
-// A Linux server runs Loner-Strike's conversation model on its own machine (smartchat/linux.rs,
-// set up as a service when it's turned on). A server on this computer shares the app's model,
-// the one chosen on your game's Bots page (smartchat/mod.rs).
+// AI Conversation on one server (its Bots tab): the same block as your own game's, set up here.
+// A server on this computer shares this computer's model (one download, smartchat/mod.rs): it
+// can be downloaded, removed and tried right here. A Linux server gets its own copy, downloaded
+// onto its machine when it's turned on (smartchat/linux.rs), with that setup's progress here.
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { getJson, postJson, useActions } from "../api";
-import { useNav } from "../store";
 import type { ServerInfo } from "../types";
-import { Info, LoadError, SectionHead, Skeleton, Switch, useToast } from "../ui";
-import { fmtFixed, serverText, tr } from "../i18n";
+import { Info, LoadError, SectionHead, Skeleton, useToast } from "../ui";
+import { serverText, tr } from "../i18n";
+import { AiConvPanel, LocalModel, ModelLine, Progress, TryIt, modelInUse, size, useDownloadDone, useDownloadThenOn, useSmartChat, waitsForDownload, type Line, type ScInfo } from "./SmarterChat";
 
 type LocalState = { state: "off" | "waiting" | "starting" | "ready" | "failed"; reason: string | null };
+/** A Linux server's setup while it runs: the script's step and the model download's percent. */
+type Setup = { on: boolean; step: string; percent: number | null };
 type Status = {
   enabled: boolean;
   /** on a Linux machine (the model runs there) or on this computer (the app runs it) */
@@ -19,21 +21,33 @@ type Status = {
   running: boolean;
   model: string | null;
   model_size?: number | null;
+  credit?: string;
+  page?: string;
   /** Linux: one slot per bot */
   slots?: number;
+  /** Linux: being set up (or taken off) right now */
+  setup?: Setup | null;
+  /** Linux: why the last setup failed ({error}, with its translation key) */
+  setup_failed?: { error: string } | null;
   /** this computer: whether the model runs here at all, and the app's model's state */
   supported?: boolean;
   status?: LocalState;
 };
 type Reply = Partial<Status> & { error?: string };
 
-const size = (b: number) => (b >= 1e9 ? tr("common:units.gb", { n: fmtFixed(b / 1e9, 1) }) : tr("common:units.mb", { n: Math.round(b / 1e6) }));
-
-/** What the switch's note says right now, and its tone. */
-function statusLine(st: Status): { text: string; tone: "" | "ok" | "err"; spin?: boolean } {
+/** A Linux server's status: off, being set up, running or waiting for its server, or failed. */
+function linuxLine(st: Status, saving: boolean): Line {
+  if (saving || st.setup) return { text: (st.setup?.on ?? !st.enabled) ? tr("bots:serverChat.settingUp") : tr("bots:smartChat.turningOff"), tone: "", spin: true };
+  if (st.setup_failed) return { text: serverText(st.setup_failed), tone: "err" };
   if (!st.enabled) return { text: tr("bots:serverChat.off"), tone: "" };
-  if (st.linux) return st.running ? { text: tr("bots:serverChat.linuxRunning", { count: st.slots ?? 0 }), tone: "ok" } : { text: tr("bots:serverChat.linuxStopped"), tone: "" };
-  if (!st.model) return { text: tr("bots:serverChat.noModel"), tone: "err" };
+  return st.running ? { text: tr("bots:serverChat.linuxRunning", { count: st.slots ?? 0 }), tone: "ok" } : { text: tr("bots:serverChat.linuxStopped"), tone: "" };
+}
+
+/** A server on this computer: off, waiting for the download, no model, or the shared model's state. */
+function localLine(st: Status, d: ScInfo, pending: boolean): Line {
+  if (pending) return { text: tr("bots:smartChat.turnsOnAfter"), tone: "", spin: true };
+  if (!st.enabled) return { text: tr("bots:serverChat.off"), tone: "" };
+  if (!modelInUse(d).downloaded) return { text: tr("bots:serverChat.onNoModel"), tone: "err" };
   const s = st.status;
   if (s?.state === "failed") return { text: tr("bots:smartChat.notWorking", { reason: s.reason ?? "" }), tone: "err" };
   if (!st.running) return { text: tr("bots:serverChat.localStopped"), tone: "" };
@@ -42,14 +56,43 @@ function statusLine(st: Status): { text: string; tone: "" | "ok" | "err"; spin?:
   return { text: tr("bots:serverChat.localWaiting"), tone: "" };
 }
 
+/** What the Linux setup is doing, for under the model. */
+function stepText(s: Setup, bytes: number): string {
+  switch (s.step) {
+    case "llama":
+      return tr("bots:serverChat.step.llama");
+    case "libs":
+      return tr("bots:serverChat.step.libs");
+    case "model":
+      return tr("bots:serverChat.step.model", { pct: s.percent ?? 0, size: size(bytes) });
+    case "start":
+    case "ready":
+      return tr("bots:serverChat.step.start");
+    case "off":
+      return tr("bots:serverChat.step.off");
+    default:
+      return s.on ? tr("bots:serverChat.step.connect") : tr("bots:serverChat.step.off");
+  }
+}
+
 export function ServerChatty({ server }: { server: ServerInfo }) {
   const toast = useToast();
-  const go = useNav((n) => n.go);
   const { run, busy } = useActions();
   const [st, setSt] = useState<Status | null>(null);
   const [failed, setFailed] = useState("");
+  const [trying, setTrying] = useState(false);
   const key = `chatty:${server.id}`;
+  const saving = busy(key);
+  // (a server on this computer: the model and its download are this computer's)
+  const local = !server.host;
+  const sc = useSmartChat(trying, local);
+  const d = local ? sc.data : undefined;
+  useDownloadDone(d);
+  const downloadThenOn = useDownloadThenOn();
 
+  // polled faster while a Linux setup runs, so its progress moves
+  const fast = useRef(false);
+  fast.current = saving || !!st?.setup;
   const load = async () => {
     const r = await getJson<Reply>(`/api/servers/${server.id}/chatty`).catch((): Reply => ({ error: tr("bots:smartChat.unreachable") }));
     if (r.enabled === undefined) return setFailed(r.error ? serverText(r) : tr("bots:smartChat.unreachable"));
@@ -62,8 +105,8 @@ export function ServerChatty({ server }: { server: ServerInfo }) {
     let live = true;
     const tick = async () => {
       if (!document.hidden) await load();
-      // (a Linux server's state comes over SSH: less often)
-      if (live) t = window.setTimeout(tick, server.host ? 15000 : 3000);
+      // (a Linux server's state comes over SSH: less often, unless it's being set up)
+      if (live) t = window.setTimeout(tick, fast.current ? 1000 : server.host ? 15000 : 3000);
     };
     tick();
     return () => {
@@ -72,6 +115,14 @@ export function ServerChatty({ server }: { server: ServerInfo }) {
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [server.id]);
+  // a Linux setup started: check its progress now, not at the next 15 s tick
+  useEffect(() => {
+    if (saving && !local) {
+      const t = window.setTimeout(load, 800);
+      return () => window.clearTimeout(t);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [saving]);
 
   const head = (
     <SectionHead
@@ -85,11 +136,10 @@ export function ServerChatty({ server }: { server: ServerInfo }) {
     />
   );
   if (failed && !st) return <section>{head}<LoadError text={failed} onRetry={load} /></section>;
-  if (!st) return <section>{head}<Skeleton rows={2} /></section>;
+  if (!st || (local && !d)) return <section>{head}<Skeleton rows={2} /></section>;
   if (!st.linux && st.supported === false) return <section>{head}<p className="muted">{tr("bots:smartChat.unsupported")}</p></section>;
 
-  const saving = busy(key);
-  const toggle = (on: boolean) =>
+  const save = (on: boolean) =>
     run(key, async () => {
       const r = await postJson<Reply>(`/api/servers/${server.id}/chatty`, { enabled: on }).catch((): Reply => ({ error: tr("bots:smartChat.unreachable") }));
       if (r.error) toast(serverText(r), true);
@@ -99,46 +149,62 @@ export function ServerChatty({ server }: { server: ServerInfo }) {
       }
       await load();
     }, on ? (st.linux ? tr("bots:serverChat.settingUp") : tr("bots:smartChat.turningOn")) : tr("bots:smartChat.turningOff"));
-  const line = statusLine(st);
-  const mb = st.model_size ? size(st.model_size) : "";
+  const checkFailed = failed && <p className="muted small-note">{tr("bots:serverChat.checkFailed")}</p>;
 
+  if (st.linux) {
+    const bytes = st.model_size ?? 0;
+    const setup = st.setup ?? (saving ? { on: !st.enabled, step: "connect", percent: null } : null);
+    const here = st.enabled && !setup;
+    return (
+      <section>
+        {head}
+        <AiConvPanel
+          label={tr("bots:serverChat.use")}
+          on={setup ? setup.on : st.enabled}
+          switchDisabled={!!setup}
+          onSwitch={save}
+          status={linuxLine(st, saving)}
+          model={
+            <ModelLine name={st.model ?? ""} bytes={bytes} credit={st.credit} page={st.page} side={here ? <span className="tag ok">{tr("bots:serverChat.onServer")}</span> : null}>
+              {setup && <Progress percent={setup.step === "model" ? setup.percent ?? 0 : null} text={stepText(setup, bytes)} />}
+              <p className="muted small-note">
+                {tr("bots:serverChat.linuxWhere")} <Info text={tr("bots:serverChat.linuxInfo")} />
+              </p>
+            </ModelLine>
+          }
+          footer={checkFailed}
+        />
+      </section>
+    );
+  }
+
+  const info = d!;
+  const m = modelInUse(info);
+  const pending = waitsForDownload(info, server.id);
+  const toggle = (on: boolean) => (on && !m.downloaded ? downloadThenOn(info, server.id) : save(on));
   return (
     <section>
       {head}
-      <div className="panel stack-tight">
-        <p className="muted">{st.linux ? tr("bots:serverChat.linuxHelp", { size: mb }) : tr("bots:serverChat.localHelp")}</p>
-        <div className="row between setting-line toggle">
-          <div>
-            <b>{tr("bots:serverChat.use")}</b>
-            <p className={`sc-status ${saving ? "" : line.tone}`} aria-live="polite">
-              {saving ? (
-                <>
-                  <span className="spinner" aria-hidden="true" /> {st.linux ? tr("bots:serverChat.settingUpLong") : tr("bots:serverChat.saving")}
-                </>
-              ) : (
-                <>
-                  {line.spin && <span className="spinner" aria-hidden="true" />}
-                  {line.text}
-                </>
-              )}
-            </p>
-          </div>
-          <Switch on={st.enabled} label={tr("bots:serverChat.use")} disabled={saving} onChange={toggle} />
-        </div>
-        {st.linux ? (
-          <p className="muted small-note">
-            {tr("bots:serverChat.linuxModel", { name: st.model ?? "", size: mb })} <Info text={tr("bots:serverChat.linuxInfo")} />
-          </p>
-        ) : (
-          <div className="row between setting-line">
-            <p className="muted small-note">{st.model ? tr("bots:serverChat.localModel", { name: st.model }) : tr("bots:serverChat.localNoModel")}</p>
-            <button className="btn small" onClick={() => go("bots", "aiConversation")}>
-              {st.model ? tr("bots:serverChat.changeModel") : tr("bots:serverChat.getModel")}
-            </button>
-          </div>
-        )}
-        {failed && <p className="muted small-note">{tr("bots:serverChat.checkFailed")}</p>}
-      </div>
+      <AiConvPanel
+        label={tr("bots:serverChat.use")}
+        on={st.enabled || pending}
+        switchDisabled={pending || saving || busy(`smartchat:dl:${server.id}`)}
+        onSwitch={toggle}
+        status={localLine(st, info, pending)}
+        model={<LocalModel d={info} />}
+        footer={
+          <>
+            <div className="row between setting-line">
+              <p className="muted small-note">{tr("bots:serverChat.localNote")}</p>
+              <button className="btn" disabled={!m.downloaded} onClick={() => setTrying(true)}>
+                {tr("bots:smartChat.tryIt")}
+              </button>
+            </div>
+            {checkFailed}
+          </>
+        }
+      />
+      {trying && <TryIt info={info} onClose={() => setTrying(false)} />}
     </section>
   );
 }

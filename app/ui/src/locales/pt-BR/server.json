@@ -769,7 +769,8 @@
     },
     "smarterChatDoesntRun": "A Conversa com IA ainda não roda neste tipo de computador.",
     "tooSlowSoAWritten": "Lento demais, então seria usada uma fala pronta.",
-    "typeSomethingFirst": "Digite algo primeiro."
+    "typeSomethingFirst": "Digite algo primeiro.",
+    "linuxBusy": "Ainda está sendo configurado no servidor. Espere terminar."
   },
   "sounds": {
     "alreadyTrackName": "Já existe uma faixa com esse nome aí.",

@@ -871,9 +871,9 @@ input[type="search"]::-webkit-search-cancel-button:hover { background: #e8ecdf; 
   <p class="lead">Experimental: bots write their own chat replies with a small model, so they talk back like real players and understand what you ask them. Kills, round wins and other game events still use the written lines, and a bot uses one whenever the model is slow or writes something odd.</p>
   <h2 id="ai-conversation-setup">Turn it on</h2>
   <ul>
-    <li><b>Your own game</b>: on the <b>Bots</b> page, download a model (Loner-Strike Conversation, 550 MB, is made for this game) and turn on <b>Use AI Conversation</b>. <b>Try it</b> shows three bots' answers without a game running.</li>
-    <li><b>A server on this computer</b>: its own switch on the server's <b>Bots</b> tab. It uses the model chosen on your game's Bots page.</li>
-    <li><b>A Linux server</b>: the switch on its <b>Bots</b> tab sets the model up on the server's machine as a service (a download of about 570 MB, a few minutes). It runs only while the server does.</li>
+    <li><b>Your own game</b>: on the <b>Bots</b> page, turn on <b>Use AI Conversation</b>. The first time, it offers to download the model (Loner-Strike Conversation, 550 MB) right there and turns on when that's done. <b>Try it</b> shows three bots' answers without a game running.</li>
+    <li><b>A server on this computer</b>: the same switch on the server's <b>Bots</b> tab. The model is downloaded once for this computer and shared by your game and local servers, so it can be downloaded, tried or removed from either page.</li>
+    <li><b>A Linux server</b>: the switch on its <b>Bots</b> tab downloads the model onto the server's machine and sets it up as a service (about 570 MB, a few minutes), with its progress on the tab. Nothing downloads to this computer. It runs only while the server does.</li>
   </ul>
   <h2 id="ai-conversation-needs">What it needs</h2>
   <p>About 1 GB of free memory and some CPU while bots reply. On a slow computer that can cost a few frames; on a small VPS it can slow the game for everyone. On this computer nothing leaves it; on a Linux server it all stays on that machine. Bot chat is in English for now.</p>

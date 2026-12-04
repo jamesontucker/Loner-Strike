@@ -713,7 +713,8 @@
     },
     "smarterChatDoesntRun": "AI sohbeti bu tür bilgisayarlarda henüz çalışmıyor.",
     "tooSlowSoAWritten": "Çok yavaş, bu yüzden hazır yazılmış bir cümle kullanılırdı.",
-    "typeSomethingFirst": "Önce bir şey yaz."
+    "typeSomethingFirst": "Önce bir şey yaz.",
+    "linuxBusy": "Sunucuda kurulum hâlâ sürüyor. Bitmesini bekle."
   },
   "sounds": {
     "alreadyTrackName": "Orada zaten bu adda bir parça var.",

@@ -769,7 +769,8 @@
     },
     "smarterChatDoesntRun": "MI sarunas šāda veida datorā vēl nedarbojas.",
     "tooSlowSoAWritten": "Par lēnu, tāpēc tiktu izmantota uzrakstīta frāze.",
-    "typeSomethingFirst": "Vispirms ieraksti kaut ko."
+    "typeSomethingFirst": "Vispirms ieraksti kaut ko.",
+    "linuxBusy": "Serverī to vēl iestata. Pagaidi, līdz tas beigsies."
   },
   "sounds": {
     "alreadyTrackName": "Tur jau ir treks ar tādu nosaukumu.",

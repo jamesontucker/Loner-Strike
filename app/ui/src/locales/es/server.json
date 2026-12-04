@@ -769,7 +769,8 @@
     },
     "smarterChatDoesntRun": "La Conversación con IA todavía no funciona en este tipo de computadora.",
     "tooSlowSoAWritten": "Demasiado lento, así que se usaría una línea escrita.",
-    "typeSomethingFirst": "Primero escribe algo."
+    "typeSomethingFirst": "Primero escribe algo.",
+    "linuxBusy": "Todavía se está configurando en el servidor. Espera a que termine."
   },
   "sounds": {
     "alreadyTrackName": "Ya hay un tema con ese nombre ahí.",
