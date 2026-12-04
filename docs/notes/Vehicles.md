@@ -226,7 +226,8 @@ Still open after round 2:
   the path is right. Bots failed because a fight drops the MoveTo path and LsModeMove then thinks it's still on its way
   (now re-pathed every 2 s after a fight) and because the test sends hand guns to bots mid-fight. Give-ups now say why:
   20 of 21 on de_crazytank were "out of time" (17) or "someone close" (3). The "gun"/"gun2" pair (z -282) is reached in
-  the nav by a 190 u straight-up link (#38 -> #3255) no one can climb - a learner link, not a hand fix; left alone.
+  the nav by a link #38 -> #3255 whose area centers are 190 u apart in height - which I first read as a link no one
+  could climb (round 4 corrects this).
   No nav was hand-edited.
 - Get-ins: the controls box (func_vehiclecontrols, in the vehicle's frame) has no headroom; a bot over a low seat but
   too tall for it now crouches. The "on it, not on its controls" failures are gone: every failure left is "not on it"
@@ -245,3 +246,19 @@ Still open after round 2:
 | ride along: tries / on | 11 / 8 -> 3 / 1 | 0 / 0 -> 0 / 0 |
 | teammates rammed | 3 -> 1 | 1 -> 2 |
 Logs: ~/loner-strike-sim/vc/runs-round3.tgz.
+
+### Round 4: how a player gets up to gun/gun2 on de_crazytank
+- Traced the floor with `ls_ride probe x1 y1 x2 y2 z` (a player-hull trace down every 16 u): the way up is a wide ramp,
+  not a climb. From x 772 (z -512) it rises evenly to x 516 (z -331), floor normal 0.82 (35 deg, walkable - the limit is
+  0.7), about 240 u wide (y -868 to -628); at the top a flat walkway at z -320 runs to the bunker at the guns' controls
+  (x 134, z -322..-230). That's what a human walks.
+- The link #38 -> #3255 is the learner's two areas at the foot and the top of that ramp, each reaching onto it: their
+  centers are 190 u apart in height over 275 u, but the floor between is continuous. It is not an impossible link, and
+  the learner did nothing wrong there, so I didn't change the learner (no off switch needed, nothing relearned).
+- Bots do reach and man them: `ls_ride gun 1 3` / `ls_ride gun 1 4` (new: send to one gun) on de_crazytank put a bot on
+  "gun" 14 s after being sent from 336 u away, up the ramp; it let go after 15 s with no one in its arc. The earlier
+  give-ups were the walk being long (bots sent from the far side, 3000-4000 u, timed out), fights dropping the path
+  (fixed in round 3) and the test re-sending guns to other bots ("taken").
+- Not run: the comparison relearns of other maps (nothing in the learner changed) and a long Fun sim - the user started
+  the tester and the game on jameson_pc during this round, so I stopped at the one short low-priority check.
+- Logs: ~/loner-strike-sim/vc/runs-round4.tgz.
