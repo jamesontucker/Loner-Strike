@@ -405,7 +405,7 @@ export function Servers({ scan, list, loadError, onOpen, onChanged }: { scan: Sc
 
 type Tab =
   | "overview" | "join" | "health" | "extras" | "hltv" | "webstatus"
-  | "modes" | "bots" | "match" | "fun" | "addons" | "voice"
+  | "modes" | "bots" | "ai" | "match" | "fun" | "addons"
   | "players" | "moderation" | "stats" | "admins" | "welcome" | "share"
   | "mods" | "maps" | "skins" | "sounds" | "more" | "creations";
 /** remote: only for servers on a Linux machine. Server comes first: a server's page opens on its Overview. */
@@ -418,10 +418,11 @@ const TABS = (): { id: Tab; label: string; group: string; live?: boolean; remote
   { id: "webstatus", label: tr("servers:tabs.websiteDownloadsDiscord"), group: tr("servers:tabs.server"), remote: true },
   { id: "modes", label: tr("servers:tabs.modes"), group: tr("servers:tabs.game"), live: true },
   { id: "bots", label: tr("servers:tabs.bots"), group: tr("servers:tabs.game"), live: true },
+  // AI Conversation and bot voice commands, both set up here (each has its own block)
+  { id: "ai", label: tr("servers:tabs.aiVoice"), group: tr("servers:tabs.game") },
   { id: "match", label: tr("servers:tabs.rules"), group: tr("servers:tabs.game"), live: true },
   { id: "fun", label: tr("servers:tabs.fun"), group: tr("servers:tabs.game"), live: true },
   { id: "addons", label: tr("servers:tabs.addOns"), group: tr("servers:tabs.game"), live: true },
-  { id: "voice", label: tr("servers:tabs.botVoiceCommands"), group: tr("servers:tabs.game") },
   { id: "players", label: tr("servers:tabs.players"), group: tr("servers:tabs.people"), live: true },
   { id: "moderation", label: tr("servers:tabs.moderation"), group: tr("servers:tabs.people") },
   { id: "stats", label: tr("servers:tabs.stats"), group: tr("servers:tabs.people") },
@@ -438,7 +439,7 @@ const TABS = (): { id: Tab; label: string; group: string; live?: boolean; remote
 ]);
 const TAB_GROUPS = () => [...new Set(TABS().map((t) => t.group))];
 /** Older names for a tab, as other pages may still ask for it (openServerTab). */
-const OLD_TAB: Record<string, Tab> = { community: "moderation", friends: "join" };
+const OLD_TAB: Record<string, Tab> = { community: "moderation", friends: "join", voice: "ai", chatty: "ai", aiConversation: "ai" };
 
 /** The tabs a server shared with you opens, by your role there (the owner's app decides
  *  what actually goes through; these are the pages that role uses). Mods need setup on
@@ -901,9 +902,8 @@ export function ServerPage(props: {
           {tab === "skins" && <ServerSkins />}
           {/* what a server can send players: maps, weapon skins and player models */}
           {tab === "more" && <GetMore server onInstalled={reloadMaps} />}
-          {tab === "bots" && data && <Bots data={data} refresh={refresh} />}
+          {tab === "bots" && data && <Bots data={data} refresh={refresh} talkExtra={!role && !s.shared ? <p className="muted small-note">{tr("bots:serverChat.movedHint")}</p> : undefined} />}
           {/* AI Conversation: each server its own switch (the owner's) */}
-          {tab === "bots" && !role && !s.shared && <PageBoundary><Suspense fallback={<Skeleton rows={2} />}><ServerChatty server={s} /></Suspense></PageBoundary>}
           {tab === "match" && data && (
             <SettingsPage title={tr("servers:serverPage.rules")} note={RULES_NOTE(data)} data={data} cat={2} refresh={refresh} pickMode>
               <MatchButtons refresh={refresh} />
@@ -928,7 +928,16 @@ export function ServerPage(props: {
           {tab === "extras" && <ServerExtras target={s.id} />}
           {tab === "creations" && !role && ON_THIS_COMPUTER && <PageBoundary><Suspense fallback={<Skeleton rows={4} />}><ServerContent server={s} /></Suspense></PageBoundary>}
           {tab === "webstatus" && s.host && <PageBoundary><Suspense fallback={<Skeleton rows={4} />}><WebStatus server={s} /></Suspense></PageBoundary>}
-          {tab === "voice" && <PageBoundary><Suspense fallback={<Skeleton rows={3} />}><Voice server={s} /></Suspense></PageBoundary>}
+          {tab === "ai" && (
+            <PageBoundary>
+              <Suspense fallback={<Skeleton rows={3} />}>
+                <div className="stack">
+                  <ServerChatty server={s} />
+                  <Voice server={s} />
+                </div>
+              </Suspense>
+            </PageBoundary>
+          )}
           {tab === "hltv" && <PageBoundary><Suspense fallback={<Skeleton rows={4} />}><Hltv server={s} /></Suspense></PageBoundary>}
           {tab === "moderation" && <Community key="moderation" target={s.id} part="moderation" />}
           {tab === "stats" && <Community key="stats" target={s.id} part="stats" />}

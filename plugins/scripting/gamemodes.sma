@@ -99,10 +99,17 @@ new const SETTINGS[][SettingData] =
 	{ "gm_mappresets",      "Map presets",      "0 1",                      "Off On",                              CAT_HIDDEN, SC_GLOBAL, "" },
 	{ "bot_difficulty",     "Difficulty",       "0 1 2 3",                  "Easy Normal Hard Expert",             CAT_BOT,    SC_GLOBAL, "" },
 	{ "gm_bot_weapons",     "Bot weapons",      "0 1 2 3",                  "Any Pistols Snipers Knives",          CAT_BOT,    SC_MODE,   "" },
-	{ "bot_chatter",        "Bot chatter",      "normal minimal radio off", "Normal Minimal Radio Off",            CAT_BOT,    SC_GLOBAL, "" },
 	{ "bot_join_team",      "Bots join",        "any T CT",                 "Any Terrorists CTs",                  CAT_BOT,    SC_GLOBAL, "" },
 	{ "gm_botstyle",        "Bot style",        "0 4 1 8 9 2 3 10 5 7 6",   "Original|Newbie lobby|Pub server|Mixed lobby|LAN party|Matchmaking|Veterans|Old-timers|Locked In|Gods|Hackers", CAT_BOT, SC_GLOBAL, "" },
 	{ "gm_mood",            "Lobby mood",       "0 1 2",                    "Friendly|Normal|Toxic",               CAT_BOT,    SC_GLOBAL, "" },
+	// Talking, together after the core bot settings (the app's Bots page shows them under one heading)
+	{ "bot_chatter",        "Voice callouts",   "normal minimal radio off", "Normal|Minimal|Radio only|Off",       CAT_BOT,    SC_GLOBAL, "" },
+	{ "gm_hb_radio",        "Extra radio calls", "1 0",                    "On Off",                              CAT_BOT,    SC_GLOBAL, "" },
+	{ "gm_botchat",         "Typed chat",       "0 1 2 3",                  "Off|Now and then|Normal|Chatty",      CAT_BOT,    SC_GLOBAL, "" },
+	{ "gm_botchat_humans",  "Bots answer your chat", "1 0",                      "On Off",                              CAT_BOT,    SC_GLOBAL, "" },
+	{ "gm_botchat_obey",    "Bots follow orders", "0 1 2 3",                "Rarely|Their own way|Mostly|Always",  CAT_BOT,    SC_GLOBAL, "" },
+	{ "gm_botchat_deadchat", "Dead bots' chat", "1 0",                      "Everyone sees it|Only the dead",      CAT_BOT,    SC_GLOBAL, "" },
+	{ "gm_botchat_stop",    "Bots stop to type", "1 0",                     "On Off",                              CAT_BOT,    SC_GLOBAL, "" },
 	{ "gm_hb_reaction",     "Human reaction times", "1 0",                  "On Off",                              CAT_BOT,    SC_GLOBAL, "" },
 	{ "gm_hb_aim",          "Human aim & bursts", "1 0",                    "On Off",                              CAT_BOT,    SC_GLOBAL, "" },
 	{ "gm_hb_mistakes",     "Bot mistakes",     "1 0",                      "On Off",                              CAT_BOT,    SC_GLOBAL, "" },
@@ -131,7 +138,6 @@ new const SETTINGS[][SettingData] =
 	{ "gm_hb_showoff",      "Bots show off",    "1 0",                      "On Off",                              CAT_BOT,    SC_GLOBAL, "" },
 	{ "gm_hb_afk",          "Bots go AFK",      "1 0",                      "On Off",                              CAT_BOT,    SC_GLOBAL, "" },
 	{ "gm_hb_sprays",       "Bots spray",       "1 0",                      "On Off",                              CAT_BOT,    SC_GLOBAL, "" },
-	{ "gm_hb_radio",        "Bots use the radio", "1 0",                    "On Off",                              CAT_BOT,    SC_GLOBAL, "" },
 	{ "gm_hb_disrespect",   "Bots can be rude", "1 0",                      "On Off",                              CAT_BOT,    SC_GLOBAL, "" },
 	{ "gm_bf_weapons",      "Bots fidget with guns", "1 0",                      "On Off",                              CAT_BOT,    SC_GLOBAL, "" },
 	{ "gm_bf_spawn",        "Bots goof off in spawn", "1 0",                      "On Off",                              CAT_BOT,    SC_GLOBAL, "" },
@@ -143,11 +149,6 @@ new const SETTINGS[][SettingData] =
 	{ "gm_bf_drop",         "Bots drop guns",   "1 0",                      "On Off",                              CAT_BOT,    SC_GLOBAL, "" },
 	{ "gm_bf_bad",          "Newbie bad habits", "1 0",                     "On Off",                              CAT_BOT,    SC_GLOBAL, "" },
 	{ "gm_bf_cheeky",       "Cheeky bots",      "1 0",                      "On Off",                              CAT_BOT,    SC_GLOBAL, "" },
-	{ "gm_botchat",         "Bot chat",         "0 1 2 3",                  "Off|Now and then|Normal|Chatty",      CAT_BOT,    SC_GLOBAL, "" },
-	{ "gm_botchat_humans",  "Bots answer you",  "1 0",                      "On Off",                              CAT_BOT,    SC_GLOBAL, "" },
-	{ "gm_botchat_deadchat", "Dead bots' chat", "1 0",                      "Everyone sees it|Only the dead",      CAT_BOT,    SC_GLOBAL, "" },
-	{ "gm_botchat_stop",    "Bots stop to type", "1 0",                     "On Off",                              CAT_BOT,    SC_GLOBAL, "" },
-	{ "gm_botchat_obey",    "Bots follow orders", "0 1 2 3",                "Rarely|Their own way|Mostly|Always",  CAT_BOT,    SC_GLOBAL, "" },
 	{ "gm_clans",           "Clans stick together", "1 0",                  "On Off",                              CAT_BOT,    SC_GLOBAL, "" },
 	{ "gm_botjoin",         "Bots trickle in",  "1 0",                      "On Off",                              CAT_BOT,    SC_GLOBAL, "" },
 	{ "gm_botvotes",        "Bots vote for maps", "1 0",                    "On Off",                              CAT_BOT,    SC_GLOBAL, "" },
@@ -1041,6 +1042,72 @@ load_current()
 	// .amxx files keep failing to load on every map
 	if (id[0] && find_mode(id) < 0)
 		write_mode_plugins(g_Cur)
+	else if (!g_Career && !g_SafeFrom[0])
+		heal_mode_plugins()
+}
+
+// AMXX loads the mode's plugins from plugins-gamemode.ini before any plugin runs, and
+// current.txt can name a mode whose plugins aren't in it: a reinstall removes the list but
+// keeps current.txt, and a server copy gets current.txt only. The mode's settings then run
+// with none of its plugins (Last Stand: everyone CT in an endless round, no waves, the bots
+// dead and nothing happening). Write the list and load the map again, once per mode per
+// server start (a list that can't be written doesn't reload for ever).
+heal_mode_plugins()
+{
+	if (mode_plugins_listed(g_Cur))
+		return
+	new done[32]
+	get_localinfo("gm_healed", done, charsmax(done))
+	if (equali(done, g_ModeId[g_Cur]))
+	{
+		log_amx("%s's plugins are still missing from plugins-gamemode.ini (can't write it?)", g_ModeId[g_Cur])
+		return
+	}
+	set_localinfo("gm_healed", g_ModeId[g_Cur])
+	write_mode_plugins(g_Cur)
+	g_Reloading = true
+	log_amx("%s's plugins weren't in plugins-gamemode.ini: written, loading the map again", g_ModeId[g_Cur])
+}
+
+// every plugin the mode lists (configs/gamemodes/<id>.plugins.ini) is in plugins-gamemode.ini
+bool:mode_plugins_listed(mode)
+{
+	new src[192], dst[192], line[128], name[64]
+	formatex(src, charsmax(src), "%s/gamemodes/%s.plugins.ini", g_CfgDir, g_ModeId[mode])
+	formatex(dst, charsmax(dst), "%s/plugins-gamemode.ini", g_CfgDir)
+	new f = fopen(src, "rt")
+	if (!f)
+		return true
+	new bool:all = true
+	while (all && fgets(f, line, charsmax(line)))
+	{
+		trim(line)
+		if (!line[0] || line[0] == ';')
+			continue
+		parse(line, name, charsmax(name))
+		if (containi(name, ".amxx") != -1 && !ini_lists_plugin(dst, name))
+			all = false
+	}
+	fclose(f)
+	return all
+}
+
+bool:ini_lists_plugin(const path[], const plugin[])
+{
+	new f = fopen(path, "rt")
+	if (!f)
+		return false
+	new line[128], name[64], bool:found
+	while (!found && fgets(f, line, charsmax(line)))
+	{
+		trim(line)
+		if (!line[0] || line[0] == ';')
+			continue
+		parse(line, name, charsmax(name))
+		found = equali(name, plugin) != 0
+	}
+	fclose(f)
+	return found
 }
 
 mode_has_flag(mode, flag)

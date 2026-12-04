@@ -649,7 +649,6 @@
     "rules": "Rules",
     "fun": "Effects",
     "addOns": "Add-ons",
-    "botVoiceCommands": "Bot voice commands",
     "players": "Players",
     "moderation": "Moderation",
     "stats": "Stats",
@@ -665,7 +664,8 @@
     "server": "Server",
     "game": "Game",
     "people": "People",
-    "library": "Library"
+    "library": "Library",
+    "aiVoice": "AI & voice"
   },
   "hosts": {
     "makeAServerHereFriends": "Make a server here. It runs while Loner-Strike is open, or after you quit if you switch on Keep running after I close Loner-Strike on its Overview tab. Friends outside your network get in with Direct, playit.gg or a virtual LAN (see Play with friends).",

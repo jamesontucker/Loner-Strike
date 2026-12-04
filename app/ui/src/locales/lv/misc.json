@@ -111,7 +111,7 @@
   },
   "botCommands": {
     "title": "Ko vari teikt botiem",
-    "note": "Der jebkurš līdzīgs formulējums komandas čatā, ja ieslēgts „Boti atbild tev”. Sāc ar bota vārdu, lai jautātu tikai tam. Katrs bots izlemj pēc sava rakstura: lurkers var ignorēt saucienu, bagāts var tev nopirkt to AWP, un lielākoties kāds atbild. Boti saprot angliski.",
+    "note": "Der jebkurš līdzīgs formulējums komandas čatā, ja ieslēgts „Boti atbild tavā čatā”. Sāc ar bota vārdu, lai jautātu tikai tam. Katrs bots izlemj pēc sava rakstura: lurkers var ignorēt saucienu, bagāts var tev nopirkt to AWP, un lielākoties kāds atbild. Boti saprot angliski.",
     "group": {
       "moving": "Kustība",
       "buying": "Pirkšana",
@@ -210,8 +210,6 @@
   },
   "voice": {
     "unreachable": "Neizdevās sasniegt lietotni.",
-    "lost": "Vairs nevar izsekot lejupielādes progresam. Pārbaudi pēc minūtes.",
-    "installed": "Instalēts. Ieslēdz to šim serverim zemāk.",
     "stopped": "Instalēšana apstājās. Mēģini vēlreiz.",
     "downloadingModels": "Lejupielādē modeļus…",
     "removeAsk": "Noņemt botu balss komandas? Balss izslēgsies visos serveros, un modeļi tiks izdzēsti no šī datora. To var instalēt vēlreiz jebkurā laikā.",
@@ -223,14 +221,10 @@
     "turningOff": "Izslēdz balsi…",
     "title": "Botu balss komandas",
     "note": "Boti dzird, ko cilvēki saka balss čatā, un atbild tāpat kā uz rakstītu komandas čatu (angliski): „rush b”, „two long”, „flash for me”, „someone buy me an AWP”.",
-    "docs": "<how>Kā darbojas balss komandas</how> un <check>ko pārbaudīt</check>, ja boti nereaģē.",
     "privacy": "Runa šajā datorā tiek pārvērsta tekstā un nodota botiem. Audio netiek glabāts vai kaut kur sūtīts; dzirdētās frāzes nonāk servera žurnālā. Botus sasniedz tikai komandas biedru balss, tāpat kā spēlē.",
     "privacyRemote": "Runa servera mašīnā tiek pārvērsta tekstā un nodota botiem. Audio netiek glabāts vai kaut kur sūtīts; dzirdētās frāzes nonāk servera žurnālā. Botus sasniedz tikai komandas biedru balss, tāpat kā spēlē.",
-    "install": "Instalēt",
-    "downloadingPct": "Lejupielādē {{pct}}%…",
     "downloading": "Lejupielādē…",
     "understand": "Boti saprot balss čatu",
-    "settingUpLong": "Uzstāda serverī. Tas var aizņemt dažas minūtes…",
     "saving": "Saglabā…",
     "listening": "Ieslēgts un klausās",
     "onRemote": "Ieslēgts. Darbojas, kamēr darbojas serveris",
@@ -238,10 +232,23 @@
     "off": "Izslēgts",
     "checkFailed": "Šobrīd neizdevās pārbaudīt. Rāda pēdējo ziņoto.",
     "heard": "Ko tas dzirdēja (žurnāls)",
-    "removeInfo": "Izslēdz balsi visos serveros un izdzēš modeļus ({{size}}).",
     "removeOnComputer": "Lai to noņemtu, izmanto datoru, kurā darbojas Loner-Strike.",
-    "installNote": "Vienreiz lejupielādē runas un saprašanas modeļus ({{size}}) visiem šī datora serveriem.",
-    "remoteNote": "Ieslēdzot to, balss programmas tiek ieliktas serverī, un modeļi tiek lejupielādēti tur ({{size}}). Tas darbojas kopā ar serveri un var sazināties tikai ar pašu serveri."
+    "models": "Runas un izpratnes modeļi",
+    "limits": "Pagaidām tikai angliski. Botus sasniedz tikai komandas biedru balss.",
+    "installSize": "Instalēt ({{size}})",
+    "installingPct": "Instalē… {{pct}}% no {{size}}",
+    "installedShort": "Botu balss komandas instalētas.",
+    "installedTag": "Instalēts",
+    "sharedNote": "Instalē vienreiz šim datoram, un to kopīgi izmanto visi šeit esošie serveri.",
+    "askInstall": "Botu balss komandām vispirms vajag modeļus ({{size}}), kurus instalē vienreiz šim datoram. Kad tas būs pabeigts, balss šajā serverī ieslēgsies.",
+    "installAndTurnOn": "Instalēt un ieslēgt",
+    "turnsOnAfter": "Instalē modeļus. Tas ieslēgsies, kad instalēšana būs pabeigta.",
+    "step": {
+      "program": "Kopē balss programmas uz serveri…",
+      "models": "Lejupielādē modeļus serverī… {{pct}}% no {{size}}",
+      "start": "Palaiž balsi serverī…",
+      "off": "Noņem balsi no servera…"
+    }
   },
   "files": {
     "parts_zero": "{{count}} daļas",

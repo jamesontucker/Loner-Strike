@@ -1744,14 +1744,22 @@ h2.server-title, h2.map-title { white-space: normal; overflow-wrap: anywhere; }
 .sc-status { margin: 0; display: flex; align-items: center; gap: 8px; color: var(--bone-dim); }
 .sc-status.ok { color: var(--ok); }
 .sc-status.err { color: var(--weak); }
-.sc-models { list-style: none; margin: 4px 0 0; padding: 0; }
-.sc-model { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 10px 0; border-top: 1px solid var(--bevel-lo); }
-.sc-pick { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; min-width: 0; }
-.sc-pick input { margin-top: 5px; accent-color: var(--signal); }
-.sc-pick input:disabled { cursor: default; }
-.sc-pick > span { display: grid; gap: 2px; min-width: 0; }
-.sc-using { justify-self: start; }
-.sc-tags { display: flex; flex-wrap: wrap; gap: 6px; justify-self: start; }
+/* the Bots page's Talking group: a heading over its settings, AI Conversation under them */
+.settings-group { margin-top: 18px; }
+.settings-group > h3 { margin: 0 0 2px; }
+.settings-group > .small-note { margin: 0 0 8px; }
+.settings + .settings-group, .settings-group + .settings { margin-top: 18px; }
+.sc-embedded { margin-top: 14px; }
+.sc-sub-head h4 { margin: 0; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.sc-sub-head p { margin: 2px 0 8px; }
+.sc-model-block { border-top: 1px solid var(--bevel-lo); padding-top: 10px; }
+.sc-model { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.sc-model-info { display: grid; gap: 2px; min-width: 0; }
+.sc-model .tag.ok { color: var(--ok); }
+.sc-progress { display: grid; gap: 4px; margin-top: 10px; }
+.sc-progress progress { width: 100%; height: 10px; accent-color: var(--signal); }
+.sc-progress .sc-status { font-size: 15px; }
+.sc-model-block > p.sc-status { margin-top: 8px; }
 .sc-good { color: var(--bone-dim); font-size: 15px; }
 .sc-credit { color: var(--bone-faint); font-size: 13px; }
 .sc-credit a { color: var(--bone-dim); }
@@ -1763,7 +1771,7 @@ h2.server-title, h2.map-title { white-space: normal; overflow-wrap: anywhere; }
 .sc-rejected { display: block; margin-top: 4px; color: var(--bone-faint); overflow-wrap: anywhere; }
 @media (max-width: 640px) {
   .sc-replies { grid-template-columns: 1fr; }
-  .sc-model { flex-direction: column; }
+  .sc-model { flex-direction: column; gap: 8px; }
 }
 
 /* ---- each player's actions: Kick, Ban and the … menu at the end of the row ---------------- */

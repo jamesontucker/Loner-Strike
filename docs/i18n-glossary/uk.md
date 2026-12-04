@@ -196,6 +196,7 @@ Ordinals in Ukrainian have no suffix forms: write `key_ordinal_other` only ("к�
 | Bot style names | Оригінал, Лобі новачків, Паблік, Змішане лобі, LAN-паті, Матчмейкінг, Олди, Ветерани, У зоні, Боги, Читери | `games:botStyle.*` |
 | Personality (bots) | Характер | levels: Нейтральний / М'який / Звичайний / Сильний / Перебільшений |
 | AI Conversation (was "Smarter chat") | Розмови з ШІ | in «» as a name, declined: «Увімкнення «Розмов з ШІ»»; longer: «спілкування на основі ШІ» |
+| AI & voice (server tab) | ШІ та голос | |
 | written lines (bot chat) | написані фрази | |
 | learn / teach a map | вивчити мапу / навчити ботів мапам | |
 | round-end music | музика кінця раунду | |

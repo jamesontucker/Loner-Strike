@@ -111,7 +111,7 @@
   },
   "botCommands": {
     "title": "Lo que les puedes decir a los bots",
-    "note": "Funciona cualquier frase parecida a estas, en el chat de equipo, con \"Los bots te responden\" activado. Empieza con el nombre de un bot para pedírselo solo a él. Cada bot decide según su personalidad: un lurker puede ignorar una call, uno con dinero puede comprarte esa AWP, y casi siempre alguien responde.",
+    "note": "Funciona cualquier frase parecida a estas, en el chat de equipo, con \"Los bots responden a tu chat\" activado. Empieza con el nombre de un bot para pedírselo solo a él. Cada bot decide según su personalidad: un lurker puede ignorar una call, uno con dinero puede comprarte esa AWP, y casi siempre alguien responde.",
     "group": {
       "moving": "Moverse",
       "buying": "Comprar",
@@ -210,8 +210,6 @@
   },
   "voice": {
     "unreachable": "No se pudo conectar con la app.",
-    "lost": "Se perdió el seguimiento de la descarga. Vuelve a revisar en un minuto.",
-    "installed": "Instalado. Actívalo para este servidor aquí abajo.",
     "stopped": "La instalación se detuvo. Intenta de nuevo.",
     "downloadingModels": "Descargando los modelos…",
     "removeAsk": "¿Quitar los comandos de voz para bots? La voz se desactiva en todos los servidores y los modelos se borran de esta computadora. Puedes volver a instalarlo cuando quieras.",
@@ -223,14 +221,10 @@
     "turningOff": "Desactivando la voz…",
     "title": "Comandos de voz para bots",
     "note": "Los bots escuchan lo que la gente dice por el chat de voz y responden, igual que con el chat de equipo escrito: \"rush b\", \"two long\", \"flash for me\", \"someone buy me an AWP\".",
-    "docs": "<how>Cómo funcionan los comandos de voz</how>, y <check>qué revisar</check> si los bots no reaccionan.",
     "privacy": "La voz se convierte en texto en esta computadora y se les pasa a los bots. No se guarda ni se envía audio a ningún lado; las frases que escuchó quedan en el log del servidor. Solo la voz de tus compañeros de equipo llega a los bots, como en el juego.",
     "privacyRemote": "La voz se convierte en texto en la máquina del servidor y se les pasa a los bots. No se guarda ni se envía audio a ningún lado; las frases que escuchó quedan en el log del servidor. Solo la voz de tus compañeros de equipo llega a los bots, como en el juego.",
-    "install": "Instalar",
-    "downloadingPct": "Descargando {{pct}}%…",
     "downloading": "Descargando…",
     "understand": "Los bots entienden el chat de voz",
-    "settingUpLong": "Configurando en el servidor. Puede tardar unos minutos…",
     "saving": "Guardando…",
     "listening": "Activado y escuchando",
     "onRemote": "Activado. Funciona mientras el servidor está corriendo",
@@ -238,10 +232,23 @@
     "off": "Desactivado",
     "checkFailed": "No se pudo revisar ahora. Se muestra lo último que reportó.",
     "heard": "Lo que escuchó (su log)",
-    "removeInfo": "Desactiva la voz en todos los servidores y borra los modelos ({{size}}).",
     "removeOnComputer": "Para quitarlo, usa la computadora donde corre Loner-Strike.",
-    "installNote": "Descarga una sola vez los modelos de voz y de comprensión ({{size}}), para todos los servidores de esta computadora.",
-    "remoteNote": "Al activarlo se ponen los programas de voz en el servidor y se descargan ahí los modelos ({{size}}). Corre con el servidor y solo puede hablar con el propio servidor."
+    "models": "Modelos de voz y comprensión",
+    "limits": "Solo en inglés por ahora. Solo la voz de tus compañeros llega a los bots.",
+    "installSize": "Instalar ({{size}})",
+    "installingPct": "Instalando… {{pct}}% de {{size}}",
+    "installedShort": "Comandos de voz de bots instalados.",
+    "installedTag": "Instalado",
+    "sharedNote": "Se instala una vez para este equipo y lo comparten todos los servidores de aquí.",
+    "askInstall": "Los comandos de voz de bots necesitan primero sus modelos ({{size}}), que se instalan una vez para este equipo. La voz se activa en este servidor al terminar.",
+    "installAndTurnOn": "Instalar y activar",
+    "turnsOnAfter": "Instalando los modelos. Se activa al terminar.",
+    "step": {
+      "program": "Copiando los programas de voz al servidor…",
+      "models": "Descargando los modelos en el servidor… {{pct}}% de {{size}}",
+      "start": "Iniciando la voz en el servidor…",
+      "off": "Quitando la voz del servidor…"
+    }
   },
   "files": {
     "parts_one": "{{count}} parte",

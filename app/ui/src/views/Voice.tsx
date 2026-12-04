@@ -1,16 +1,23 @@
-import { useEffect, useState } from "react";
+// Bot voice commands on one server (voice.rs): the bots hear what people say on voice chat.
+// The second block on a server's AI & voice tab, in the same style as AI Conversation's: the
+// switch with its status, the models (installed once for this computer, with the progress
+// right there; a Linux server downloads its own copy when it's turned on), and what it heard.
+
+import { useEffect, useRef, useState } from "react";
 import { getJson, ON_THIS_COMPUTER, postJson, useActions } from "../api";
 import type { ServerInfo } from "../types";
-import { BusyButton, Info, LoadError, SectionHead, Skeleton, Switch, useConfirm, useToast } from "../ui";
-import { tr, Trans, serverText } from "../i18n";
+import { BusyButton, Info, LoadError, SectionHead, Skeleton, useConfirm, useToast } from "../ui";
+import { tr, serverText } from "../i18n";
+import { AiConvPanel, ModelLine, Progress, size, type Line } from "./SmarterChat";
 
-/** Advanced Bot Interaction (voice.rs): the bots hear what people say on voice. */
+/** A Linux server's voice setup while it runs: its step and how far the downloads are. */
+type Setup = { on: boolean; step: string; percent: number | null };
 type Status = {
   installed: boolean;
   installing: boolean;
   progress: number;
   model_bytes: number;
-  /** a server on a Linux machine: the model goes there when voice is turned on */
+  /** a server on a Linux machine: the models go there when voice is turned on */
   remote: boolean;
   enabled: boolean;
   supported: boolean;
@@ -18,11 +25,42 @@ type Status = {
   error: string | null;
   /** what it heard and gave the bots, newest last */
   log: string[];
+  /** Linux: being set up (or taken off) right now, and why the last setup failed */
+  setup?: Setup | null;
+  setup_failed?: { error: string } | null;
+  /** this computer: servers that turn on when the install is done */
+  turn_on?: string[];
 };
 type Reply = Partial<Status> & { ok?: boolean; error?: string };
 
 const post = (path: string, body: unknown = {}) => postJson<Reply>(path, body).catch((): Reply => ({ error: tr("misc:voice.unreachable") }));
-const mb = (b: number) => tr("common:units.mb", { n: Math.round(b / 1024 / 1024) });
+
+function statusLine(st: Status, id: string, saving: boolean, setup: Setup | null): Line {
+  if (setup) return { text: setup.on ? tr("misc:voice.settingUp") : tr("misc:voice.turningOff"), tone: "", spin: true };
+  if (saving) return { text: tr("misc:voice.saving"), tone: "", spin: true };
+  if (st.setup_failed) return { text: serverText(st.setup_failed), tone: "err" };
+  if (st.installing && st.turn_on?.includes(id)) return { text: tr("misc:voice.turnsOnAfter"), tone: "", spin: true };
+  if (st.error) return { text: serverText(st), tone: "err" };
+  if (!st.enabled) return { text: tr("misc:voice.off"), tone: "" };
+  if (st.running) return { text: tr("misc:voice.listening"), tone: "ok" };
+  return { text: st.remote ? tr("misc:voice.onRemote") : tr("misc:voice.onLocal"), tone: "" };
+}
+
+function stepText(s: Setup, bytes: number): string {
+  switch (s.step) {
+    case "program":
+      return tr("misc:voice.step.program");
+    case "model":
+    case "intent":
+      return tr("misc:voice.step.models", { pct: s.percent ?? 0, size: size(bytes) });
+    case "ready":
+      return tr("misc:voice.step.start");
+    case "off":
+      return tr("misc:voice.step.off");
+    default:
+      return s.on ? tr("bots:serverChat.step.connect") : tr("misc:voice.step.off");
+  }
+}
 
 export function Voice({ server }: { server: ServerInfo }) {
   const toast = useToast();
@@ -31,7 +69,11 @@ export function Voice({ server }: { server: ServerInfo }) {
   const [st, setSt] = useState<Status | null>(null);
   const [failed, setFailed] = useState("");
   const key = (what: string) => `voice:${server.id}:${what}`;
+  const saving = busy(key("save"));
 
+  // polled faster while something moves: an install here, or a Linux setup
+  const fast = useRef(false);
+  fast.current = saving || !!st?.setup || !!st?.installing;
   const load = async () => {
     const r = await getJson<Status & { error?: string }>(`/api/servers/${server.id}/voice`).catch(() => null);
     if (!r || r.installed === undefined) return setFailed(r?.error || tr("misc:voice.unreachable"));
@@ -44,8 +86,8 @@ export function Voice({ server }: { server: ServerInfo }) {
     let live = true;
     const tick = async () => {
       if (!document.hidden) await load();
-      // (a Linux server's state comes over SSH: less often)
-      if (live) t = window.setTimeout(tick, server.host ? 10000 : 3000);
+      // (a Linux server's state comes over SSH: less often, unless it's being set up)
+      if (live) t = window.setTimeout(tick, fast.current ? 1000 : server.host ? 10000 : 3000);
     };
     tick();
     return () => {
@@ -54,31 +96,35 @@ export function Voice({ server }: { server: ServerInfo }) {
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [server.id]);
+  // the install ending (watched here): said once
+  const was = useRef(false);
+  const installing = !!st?.installing;
+  useEffect(() => {
+    if (was.current && !installing && st) {
+      if (st.installed) toast(tr("misc:voice.installedShort"));
+      else toast(serverText(st) || tr("misc:voice.stopped"), true);
+    }
+    was.current = installing;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [installing]);
+  // a Linux setup started: check its progress now, not at the next 10 s tick
+  useEffect(() => {
+    if (saving && server.host) {
+      const t = window.setTimeout(load, 800);
+      return () => window.clearTimeout(t);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [saving]);
 
-  if (failed && !st) return <LoadError text={failed} onRetry={load} />;
-  if (!st) return <Skeleton rows={3} />;
+  const head = <SectionHead docs="voice" title={tr("misc:voice.title")} note={tr("misc:voice.note")} />;
+  if (failed && !st) return <section>{head}<LoadError text={failed} onRetry={load} /></section>;
+  if (!st) return <section>{head}<Skeleton rows={3} /></section>;
 
-  // the download runs in the app: this follows it until it's in or stopped (the page may
-  // close meanwhile, or a phone's screen lock; the download carries on)
-  const install = () =>
-    run(key("install"), async () => {
-      const r = await post("/api/voice/install");
-      if (r.error) return toast(serverText(r), true);
-      let misses = 0;
-      for (;;) {
-        await new Promise((res) => setTimeout(res, 1500));
-        const now = await getJson<Status & { error?: string }>(`/api/servers/${server.id}/voice`).catch(() => null);
-        if (!now || now.installed === undefined) {
-          if (++misses >= 20) return toast(tr("misc:voice.lost"), true);
-          continue;
-        }
-        misses = 0;
-        setSt(now);
-        if (now.installing) continue;
-        if (now.installed) toast(tr("misc:voice.installed"));
-        else toast(serverText(now) || tr("misc:voice.stopped"), true);
-        return;
-      }
+  const install = (turnOn?: string) =>
+    run(key(turnOn ? "installOn" : "install"), async () => {
+      const r = await post("/api/voice/install", turnOn ? { turn_on: turnOn } : {});
+      if (r.error) toast(serverText(r), true);
+      await load();
     }, tr("misc:voice.downloadingModels"));
 
   const uninstall = async () => {
@@ -91,85 +137,61 @@ export function Voice({ server }: { server: ServerInfo }) {
     }, tr("misc:voice.removing"));
   };
 
-  const toggle = (on: boolean) =>
+  const save = (on: boolean) =>
     run(key("save"), async () => {
       const r = await post(`/api/servers/${server.id}/voice`, { enabled: on });
       if (r.error) toast(serverText(r), true);
       await load();
-    }, on ? (st?.remote ? tr("misc:voice.settingUp") : tr("misc:voice.turningOn")) : tr("misc:voice.turningOff"));
+    }, on ? (st.remote ? tr("misc:voice.settingUp") : tr("misc:voice.turningOn")) : tr("misc:voice.turningOff"));
+
+  const bytes = st.model_bytes;
+  const pending = st.installing && !!st.turn_on?.includes(server.id);
+  const toggle = async (on: boolean) => {
+    if (on && !st.remote && !st.installed) {
+      // (already installing: it only adds this server to what turns on after)
+      if (!st.installing && !(await ask(tr("misc:voice.askInstall", { size: size(bytes) }), { ok: tr("misc:voice.installAndTurnOn") }))) return;
+      return install(server.id);
+    }
+    save(on);
+  };
+
+  const setup = st.setup ?? (saving && st.remote ? { on: !st.enabled, step: "connect", percent: null } : null);
+  let side = null;
+  if (st.remote) side = st.enabled && !setup ? <span className="tag ok">{tr("bots:serverChat.onServer")}</span> : null;
+  else if (st.installed) side = ON_THIS_COMPUTER ? <BusyButton className="btn danger small" busy={busy(key("uninstall"))} label={tr("misc:voice.remove")} busyLabel={tr("misc:voice.removing")} onClick={uninstall} /> : <span className="tag ok">{tr("misc:voice.installedTag")}</span>;
+  else if (!st.installing) side = <BusyButton className="btn primary small" busy={busy(key("install"))} label={tr("misc:voice.installSize", { size: size(bytes) })} busyLabel={tr("misc:voice.downloading")} onClick={() => install()} />;
 
   return (
-    <div className="voice-addon">
-      <SectionHead
-        docs="voice"
-        title={tr("misc:voice.title")}
-        note={tr("misc:voice.note")}
-      />
-      <p className="muted small-note">
-        <Trans t={tr} k="misc:voice.docs" components={{ how: <a href="https://lonerstrike.com/docs#voice" target="_blank" rel="noreferrer" />, check: <a href="https://lonerstrike.com/docs#voice-not-working" target="_blank" rel="noreferrer" /> }} />
-      </p>
-      <div className="panel">
-        <p className="muted">
-          {tr(st.remote ? "misc:voice.privacyRemote" : "misc:voice.privacy")}
-        </p>
-        {!st.installed ? (
-          <div className="row between">
-            <div>
-              <b>{tr("misc:voice.install")}</b>
-              <p className="muted">{tr("misc:voice.installNote", { size: mb(st.model_bytes) })}</p>
-            </div>
-            <BusyButton
-              className="btn primary"
-              busy={busy(key("install")) || st.installing}
-              label={tr("misc:voice.install")}
-              busyLabel={st.progress > 0 ? tr("misc:voice.downloadingPct", { pct: Math.round(st.progress * 100) }) : tr("misc:voice.downloading")}
-              onClick={install}
-            />
-          </div>
-        ) : null}
-        {!st.installed && st.error ? <p className="err-text">{serverText(st)}</p> : null}
-        {st.installed && (
+    <section className="voice-addon">
+      {head}
+      <AiConvPanel
+        label={tr("misc:voice.understand")}
+        on={setup ? setup.on : st.enabled || pending}
+        switchDisabled={!!setup || saving || pending || busy(key("installOn"))}
+        onSwitch={toggle}
+        status={statusLine(st, server.id, saving && !st.remote, setup)}
+        model={
+          <ModelLine name={tr("misc:voice.models")} bytes={bytes} needs={tr("misc:voice.limits")} side={side}>
+            {!st.remote && st.installing && <Progress percent={Math.round(st.progress * 100)} text={tr("misc:voice.installingPct", { pct: Math.round(st.progress * 100), size: size(bytes) })} />}
+            {setup && <Progress percent={setup.step === "model" || setup.step === "intent" ? setup.percent ?? 0 : null} text={stepText(setup, bytes)} />}
+            <p className="muted small-note">
+              {st.remote ? tr("bots:serverChat.linuxWhere") : tr("misc:voice.sharedNote")}
+              {!st.remote && st.installed && !ON_THIS_COMPUTER && <> {tr("misc:voice.removeOnComputer")}</>} <Info text={tr(st.remote ? "misc:voice.privacyRemote" : "misc:voice.privacy")} />
+            </p>
+          </ModelLine>
+        }
+        footer={
           <>
-            {st.remote && !st.enabled && (
-              <p className="muted">{tr("misc:voice.remoteNote", { size: mb(st.model_bytes) })}</p>
-            )}
-            {(
-              <div className="setting">
-                <div className="name">
-                  {tr("misc:voice.understand")}
-                  <span className="note">
-                    {busy(key("save")) ? (
-                      <>
-                        <span className="spinner" aria-hidden="true" /> {st.remote ? tr("misc:voice.settingUpLong") : tr("misc:voice.saving")}
-                      </>
-                    ) : st.enabled
-                      ? st.running
-                        ? tr("misc:voice.listening")
-                        : st.remote ? tr("misc:voice.onRemote") : tr("misc:voice.onLocal")
-                      : tr("misc:voice.off")}
-                  </span>
-                </div>
-                <Switch on={st.enabled} label={tr("misc:voice.understand")} disabled={busy(key("save"))} onChange={toggle} />
-              </div>
-            )}
-            {st.error && <p className="err-text">{serverText(st)}</p>}
-            {failed && <p className="muted">{tr("misc:voice.checkFailed")}</p>}
             {(st.enabled || st.error) && st.log.length > 0 && (
               <details className="advanced">
                 <summary>{tr("misc:voice.heard")}</summary>
                 <pre className="console small">{st.log.join("\n")}</pre>
               </details>
             )}
-            {ON_THIS_COMPUTER && !st.remote && (
-              <div className="row">
-                <BusyButton className="btn danger" busy={busy(key("uninstall"))} label={tr("misc:voice.remove")} busyLabel={tr("misc:voice.removing")} onClick={uninstall} />
-                <Info text={tr("misc:voice.removeInfo", { size: mb(st.model_bytes) })} />
-              </div>
-            )}
-            {!ON_THIS_COMPUTER && !st.remote && <p className="muted small-note">{tr("misc:voice.removeOnComputer")}</p>}
+            {failed && <p className="muted small-note">{tr("misc:voice.checkFailed")}</p>}
           </>
-        )}
-      </div>
-    </div>
+        }
+      />
+    </section>
   );
 }

@@ -138,6 +138,7 @@ announcer lines (First blood, Headshot, Godlike), mode names players type.
 | Game Mode Menu | Spielmodus-Menü | F3 |
 | Quick bar | Schnellleiste | F4 quick menu: Schnellmenü |
 | AI Conversation (was "Smarter chat") | KI-Gespräche | plural, like a feature name: „KI-Gespräche nutzen“; longer: „KI-gestützte Gespräche“ |
+| AI & voice (server tab) | KI & Sprache | |
 
 ## App terms
 

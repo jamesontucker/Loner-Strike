@@ -685,7 +685,6 @@
     "rules": "Zasady",
     "fun": "Efekty",
     "addOns": "Dodatki",
-    "botVoiceCommands": "Komendy głosowe botów",
     "players": "Gracze",
     "moderation": "Moderacja",
     "stats": "Statystyki",
@@ -701,7 +700,8 @@
     "server": "Serwer",
     "game": "Gra",
     "people": "Ludzie",
-    "library": "Biblioteka"
+    "library": "Biblioteka",
+    "aiVoice": "AI i głos"
   },
   "hosts": {
     "makeAServerHereFriends": "Utwórz serwer tutaj. Działa, gdy Loner-Strike jest otwarte, albo też po wyjściu, jeśli włączysz „Działaj dalej po zamknięciu Loner-Strike” w jego zakładce Przegląd. Znajomi spoza twojej sieci wchodzą przez „Bezpośrednio”, playit.gg albo wirtualny LAN (zobacz „Graj ze znajomymi”).",

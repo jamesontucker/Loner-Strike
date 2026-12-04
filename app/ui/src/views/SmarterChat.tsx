@@ -1,60 +1,218 @@
 // AI Conversation (experimental): a small model on this computer writes bots' replies.
-// The Bots page's section: models to download, the switch, and a Try it sheet.
+// One block, the same everywhere it's switched on: your own game (the Bots page, here) and each
+// server's Bots tab (ServerChatty.tsx). The block holds the switch, the model (with its download
+// and progress right there), the status, and Try it. Nothing sends you to another page.
 
 import { useQuery } from "@tanstack/react-query";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { getJsonAt, ON_THIS_COMPUTER, postJson, useActions } from "../api";
 import { queryClient } from "../queries";
 import { BusyButton, Info, SectionHead, Sheet, Switch, useConfirm, useToast } from "../ui";
 import { serverText, tr, fmtFixed } from "../i18n";
-import { useNav } from "../store";
 
-type Model = { id: string; name: string; size: number; speed: string; good_at: string; credit: string; page: string; mode: string; downloaded: boolean };
-type Download = { id: string; percent: number; done: boolean; error: string | null } | null;
-type Status = { state: "off" | "waiting" | "starting" | "ready" | "failed"; reason: string | null; running: string | null; trial: boolean };
-type ScInfo = { enabled: boolean; model: string | null; models: Model[]; supported: boolean; download: Download; status: Status; error?: string };
+export type Model = { id: string; name: string; size: number; speed: string; good_at: string; credit: string; page: string; mode: string; downloaded: boolean };
+export type Download = { id: string; percent: number; got?: number; total?: number; done: boolean; error: string | null; turn_on?: string[] } | null;
+export type Status = { state: "off" | "waiting" | "starting" | "ready" | "failed"; reason: string | null; running: string | null; trial: boolean };
+export type ScInfo = { enabled: boolean; model: string | null; models: Model[]; servers?: string[]; supported: boolean; download: Download; status: Status; error?: string };
 type Reply = { bot: string; persona: string; mood: string; text?: string | null; rejected?: string | null; ms?: number; error?: string };
+export type Line = { text: string; tone: "" | "ok" | "err"; spin?: boolean };
 
 const KEY = ["smartchat"];
 const reload = () => queryClient.invalidateQueries({ queryKey: KEY });
+const downloading = (d: ScInfo | undefined) => !!d?.download && !d.download.done;
 
-function useSmartChat(fast: boolean) {
+/** This computer's AI Conversation: the model, its download and the shared llama-server.
+ *  Faster while a download runs, so its progress moves. */
+export function useSmartChat(fast = false, enabled = true) {
   return useQuery({
     queryKey: KEY,
+    enabled,
     queryFn: ({ signal }) => getJsonAt<ScInfo>("/api/smartchat", null, signal),
-    refetchInterval: fast ? 800 : 4000,
+    refetchInterval: (q) => (fast || downloading(q.state.data) ? 800 : 4000),
   });
 }
 
-const size = (b: number) => (b >= 1e9 ? tr("common:units.gb", { n: fmtFixed(b / 1e9, 1) }) : tr("common:units.mb", { n: Math.round(b / 1e6) }));
+export const size = (b: number) => (b >= 1e9 ? tr("common:units.gb", { n: fmtFixed(b / 1e9, 1) }) : tr("common:units.mb", { n: Math.round(b / 1e6) }));
 
-function statusLine(s: Status, enabled: boolean): { text: string; tone: "" | "ok" | "err" } {
+/** The model this computer uses (one is offered; the list can hold more). */
+export const modelInUse = (d: ScInfo) => d.models.find((m) => m.id === d.model) ?? d.models[0];
+
+/** Whether `target` ("play" or a server's id) is waiting for the download to switch it on. */
+export const waitsForDownload = (d: ScInfo | undefined, target: string) => downloading(d) && !!d?.download?.turn_on?.includes(target);
+
+function statusLine(s: Status, enabled: boolean): Line {
   if (s.state === "failed") return { text: tr("bots:smartChat.notWorking", { reason: s.reason ?? "" }), tone: "err" };
   if (s.state === "ready") return { text: s.trial && !enabled ? tr("bots:smartChat.readyTrial") : tr("bots:smartChat.ready"), tone: "ok" };
-  if (s.state === "starting") return { text: tr("bots:smartChat.starting"), tone: "" };
+  if (s.state === "starting") return { text: tr("bots:smartChat.starting"), tone: "", spin: true };
   if (s.state === "waiting") return { text: tr("bots:smartChat.waiting"), tone: "" };
   return { text: tr("bots:smartChat.off"), tone: "" };
 }
 
-export function SmarterChat() {
+/** The block's frame: the switch with its status, the model, and what goes under it. */
+export function AiConvPanel(p: { label: string; on: boolean; switchDisabled: boolean; onSwitch: (v: boolean) => void; status: Line; model: ReactNode; footer?: ReactNode }) {
+  return (
+    <div className="panel stack-tight ai-conv">
+      <div className="row between setting-line toggle">
+        <div>
+          <b>{p.label}</b>
+          <p className={`sc-status ${p.status.tone}`} aria-live="polite">
+            {p.status.spin && <span className="spinner" aria-hidden="true" />}
+            {p.status.text}
+          </p>
+        </div>
+        <Switch on={p.on} label={p.label} disabled={p.switchDisabled} onChange={p.onSwitch} />
+      </div>
+      {p.model}
+      {p.footer}
+    </div>
+  );
+}
+
+/** One model: name, size and what it needs; `side` holds its button or tag, `children` the
+ *  progress and notes under it. */
+export function ModelLine({ name, bytes, needs, credit, page, side, children }: { name: string; bytes: number; needs?: string; credit?: string; page?: string; side?: ReactNode; children?: ReactNode }) {
+  return (
+    <div className="sc-model-block">
+      <div className="sc-model">
+        <div className="sc-model-info">
+          <span>
+            <b>{name}</b> <span className="muted">{size(bytes)}</span>
+          </span>
+          <span className="sc-good">{needs ?? tr("bots:smartChat.needsShort")}</span>
+          {credit && (
+            <small className="sc-credit">
+              {credit}{" "}
+              {page && (
+                <a href={page} target="_blank" rel="noreferrer">
+                  {tr("bots:smartChat.modelPage")}
+                </a>
+              )}
+            </small>
+          )}
+        </div>
+        {side && <div className="row sc-actions">{side}</div>}
+      </div>
+      {children}
+    </div>
+  );
+}
+
+/** A progress bar with its words under it. */
+export function Progress({ percent, text }: { percent: number | null; text: string }) {
+  return (
+    <div className="sc-progress" aria-live="polite">
+      {percent != null ? <progress max={100} value={percent} aria-label={text} /> : null}
+      <span className="sc-status">
+        {percent == null && <span className="spinner" aria-hidden="true" />}
+        {text}
+      </span>
+    </div>
+  );
+}
+
+/** The model on this computer, for your game and local servers alike: Download with its
+ *  progress when it isn't here yet, Remove (at the computer) when it is. */
+export function LocalModel({ d }: { d: ScInfo }) {
   const toast = useToast();
   const ask = useConfirm();
   const { run: act, busy } = useActions();
-  const [trying, setTrying] = useState(false);
-  const anyBusy = busy("smartchat:dl");
-  const q = useSmartChat(anyBusy || trying);
-  const d = q.data;
-  // opened from a server's "Get the model" button: this section comes into view
-  const focus = useNav((s) => s.focus);
-  const sectionRef = useRef<HTMLElement>(null);
-  useEffect(() => {
-    if (focus !== "aiConversation" || !sectionRef.current) return;
-    useNav.getState().clearFocus();
-    sectionRef.current.scrollIntoView({ block: "start", behavior: "smooth" });
-  }, [focus, d]);
+  const m = modelInUse(d);
+  const dl = d.download && d.download.id === m.id ? d.download : null;
+  const going = !!dl && !dl.done;
+  const download = () =>
+    act("smartchat:dl", async () => {
+      const r = await postJson<{ ok?: boolean; error?: string }>("/api/smartchat/download", { id: m.id });
+      if (r.error) toast(serverText(r), true);
+      await reload();
+    }, tr("bots:smartChat.downloading", { name: m.name }));
+  const remove = async () => {
+    if (!(await ask(tr("bots:smartChat.removeAskShared", { name: m.name, size: size(m.size) }), { ok: tr("bots:smartChat.remove"), danger: true }))) return;
+    act(`smartchat:rm:${m.id}`, async () => {
+      const r = await postJson<{ ok?: boolean; error?: string }>("/api/smartchat/remove", { id: m.id });
+      if (r.error) toast(serverText(r), true);
+      else toast(tr("bots:smartChat.removed", { name: m.name }));
+      await reload();
+    }, tr("bots:smartChat.removing", { name: m.name }));
+  };
+  const side = m.downloaded ? (
+    // (removing it is done at the computer)
+    ON_THIS_COMPUTER ? (
+      <BusyButton className="btn danger small" busy={busy(`smartchat:rm:${m.id}`)} label={tr("bots:smartChat.remove")} busyLabel={tr("bots:smartChat.removingShort")} onClick={remove} />
+    ) : (
+      <span className="tag ok">{tr("bots:smartChat.downloadedTag")}</span>
+    )
+  ) : going ? null : (
+    <BusyButton className="btn primary small" busy={busy("smartchat:dl")} label={tr("bots:smartChat.downloadSize", { size: size(m.size) })} busyLabel={tr("bots:smartChat.starting")} onClick={download} />
+  );
+  return (
+    <ModelLine name={m.name} bytes={m.size} credit={m.credit} page={m.page} side={side}>
+      {going && <Progress percent={dl!.percent} text={tr("bots:smartChat.downloadingOf", { pct: dl!.percent, size: size(m.size) })} />}
+      {dl?.done && dl.error && !m.downloaded && <p className="sc-status err">{tr("bots:smartChat.downloadFailed", { reason: serverText(dl) })}</p>}
+      <p className="muted small-note">
+        {tr("bots:smartChat.sharedNote")}
+        {m.downloaded && !ON_THIS_COMPUTER && <> {tr("bots:smartChat.removeOnComputer")}</>}
+      </p>
+    </ModelLine>
+  );
+}
 
-  const head = (
+/** Toasts once when a download this page watched ends. */
+export function useDownloadDone(d: ScInfo | undefined) {
+  const toast = useToast();
+  const was = useRef(false);
+  const going = downloading(d);
+  useEffect(() => {
+    if (was.current && !going && d?.download?.done) {
+      const m = d.models.find((x) => x.id === d.download!.id);
+      if (d.download.error) toast(serverText(d.download), true);
+      else toast(tr("bots:smartChat.downloaded", { name: m?.name ?? "" }));
+    }
+    was.current = going;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [going]);
+}
+
+/** Switching on without the model: asks to download it, then switches `target` on when it's
+ *  done (the app does that, even if this page closes). False when it wasn't asked for. */
+export function useDownloadThenOn() {
+  const toast = useToast();
+  const ask = useConfirm();
+  const { run: act } = useActions();
+  return async (d: ScInfo, target: string) => {
+    const m = modelInUse(d);
+    // (already downloading: it only adds this one to what turns on after)
+    if (!downloading(d) && !(await ask(tr("bots:smartChat.askDownload", { name: m.name, size: size(m.size) }), { ok: tr("bots:smartChat.downloadAndTurnOn") }))) return;
+    await act(`smartchat:dl:${target}`, async () => {
+      const r = await postJson<{ ok?: boolean; error?: string }>("/api/smartchat/download", { id: m.id, turn_on: target });
+      if (r.error) toast(serverText(r), true);
+      await reload();
+    }, tr("bots:smartChat.downloading", { name: m.name }));
+  };
+}
+
+/** Your own game's AI Conversation. `embedded`: inside the Bots page's Talking group, with a
+ *  smaller heading (on its own, before a game runs, it has the section's). */
+export function SmarterChat({ embedded = false }: { embedded?: boolean }) {
+  const toast = useToast();
+  const { run: act, busy } = useActions();
+  const [trying, setTrying] = useState(false);
+  const q = useSmartChat(trying);
+  const d = q.data;
+  useDownloadDone(d);
+  const downloadThenOn = useDownloadThenOn();
+
+  const head = embedded ? (
+    <div className="sc-sub-head">
+      <h4>
+        {tr("bots:smartChat.title")} <span className="tag">{tr("bots:smartChat.experimental")}</span>
+      </h4>
+      <p className="muted small-note">
+        {tr("bots:smartChat.note")} <Info text={tr("bots:smartChat.info")} />
+      </p>
+    </div>
+  ) : (
     <SectionHead
+      docs="ai-conversation"
       title={tr("bots:smartChat.title")}
       note={
         <>
@@ -66,7 +224,7 @@ export function SmarterChat() {
   );
   if (!d) {
     return (
-      <section ref={sectionRef}>
+      <section className={embedded ? "sc-embedded" : undefined}>
         {head}
         <p className="muted">{q.isError ? tr("bots:smartChat.loadFailed") : tr("bots:smartChat.loading")}</p>
       </section>
@@ -74,137 +232,54 @@ export function SmarterChat() {
   }
   if (!d.supported) {
     return (
-      <section ref={sectionRef}>
+      <section className={embedded ? "sc-embedded" : undefined}>
         {head}
         <p className="muted">{tr("bots:smartChat.unsupported")}</p>
       </section>
     );
   }
 
-  const have = d.models.filter((m) => m.downloaded);
-  const dl = d.download;
-  const status = statusLine(d.status, d.enabled);
+  const m = modelInUse(d);
+  const pending = waitsForDownload(d, "play");
+  const status: Line = pending ? { text: tr("bots:smartChat.turnsOnAfter"), tone: "", spin: true } : statusLine(d.status, d.enabled);
 
-  const set = (body: { enabled?: boolean; model?: string }, key: string, label: string) =>
-    act(key, async () => {
-      const r = await postJson<ScInfo>("/api/smartchat/set", body);
+  const toggle = (v: boolean) => {
+    if (v && !m.downloaded) return downloadThenOn(d, "play");
+    act("smartchat:on", async () => {
+      const r = await postJson<ScInfo>("/api/smartchat/set", { enabled: v });
       if (r.error) toast(serverText(r), true);
       else queryClient.setQueryData(KEY, r);
-    }, label);
-
-  const download = (m: Model) =>
-    act("smartchat:dl", async () => {
-      const r = await postJson<{ ok?: boolean; error?: string }>("/api/smartchat/download", { id: m.id });
-      if (r.error) return toast(serverText(r), true);
-      // follow it to the end (the page may close meanwhile; the download carries on)
-      let misses = 0;
-      for (;;) {
-        await new Promise((res) => setTimeout(res, 800));
-        let info: ScInfo;
-        try {
-          info = await getJsonAt<ScInfo>("/api/smartchat", null);
-          misses = 0;
-        } catch {
-          if (++misses >= 10) return toast(tr("bots:smartChat.lostDownload"), true);
-          continue;
-        }
-        queryClient.setQueryData(KEY, info);
-        const x = info.download;
-        if (!x || x.id !== m.id) return;
-        if (x.done) return x.error ? toast(serverText(x), true) : toast(tr("bots:smartChat.downloaded", { name: m.name }));
-      }
-    }, tr("bots:smartChat.downloading", { name: m.name }));
-
-  const remove = async (m: Model) => {
-    if (!(await ask(tr("bots:smartChat.removeAsk", { name: m.name, size: size(m.size) }), { ok: tr("bots:smartChat.remove"), danger: true }))) return;
-    act(`smartchat:rm:${m.id}`, async () => {
-      const r = await postJson<{ ok?: boolean; error?: string }>("/api/smartchat/remove", { id: m.id });
-      if (r.error) toast(serverText(r), true);
-      else toast(tr("bots:smartChat.removed", { name: m.name }));
-      await reload();
-    }, tr("bots:smartChat.removing", { name: m.name }));
+    }, v ? tr("bots:smartChat.turningOn") : tr("bots:smartChat.turningOff"));
   };
 
   return (
-    <section ref={sectionRef}>
+    <section className={embedded ? "sc-embedded" : undefined}>
       {head}
-      <div className="panel stack-tight">
-        <div className="row between setting-line toggle">
-          <div>
-            <b>{tr("bots:smartChat.use")}</b>
-            <p className="muted">{have.length ? tr("bots:smartChat.useNote") : tr("bots:smartChat.downloadFirst")}</p>
+      <AiConvPanel
+        label={tr("bots:smartChat.use")}
+        on={d.enabled || pending}
+        switchDisabled={pending || busy("smartchat:on") || busy("smartchat:dl:play")}
+        onSwitch={toggle}
+        status={status}
+        model={<LocalModel d={d} />}
+        footer={
+          <div className="row between setting-line">
+            <p className="muted small-note">
+              {tr("bots:smartChat.playNote")} {tr("bots:smartChat.voiceNote")}
+            </p>
+            <button className="btn" disabled={!m.downloaded} onClick={() => setTrying(true)}>
+              {tr("bots:smartChat.tryIt")}
+            </button>
           </div>
-          <Switch on={d.enabled} label={tr("bots:smartChat.use")} disabled={!have.length || busy("smartchat:on")} onChange={(v) => set({ enabled: v }, "smartchat:on", v ? tr("bots:smartChat.turningOn") : tr("bots:smartChat.turningOff"))} />
-        </div>
-        <div className="row between setting-line">
-          <p className={`sc-status ${status.tone}`} aria-live="polite">
-            {d.status.state === "starting" && <span className="spinner" aria-hidden="true" />}
-            {status.text}
-          </p>
-          <button className="btn" disabled={!have.length} onClick={() => setTrying(true)}>
-            {tr("bots:smartChat.tryIt")}
-          </button>
-        </div>
-        <p className="muted small-note">{tr("bots:smartChat.needs")}</p>
-        <ul className="sc-models" aria-label={tr("bots:smartChat.models")}>
-          {d.models.map((m) => {
-            const mine = dl && dl.id === m.id && !dl.done;
-            const chosen = d.model === m.id && m.downloaded;
-            return (
-              <li key={m.id} className={`sc-model${chosen ? " chosen" : ""}`}>
-                <label className="sc-pick">
-                  <input
-                    type="radio"
-                    name="smartchat-model"
-                    checked={chosen}
-                    disabled={!m.downloaded || busy("smartchat:model")}
-                    onChange={() => set({ model: m.id }, "smartchat:model", tr("bots:smartChat.switching", { name: m.name }))}
-                  />
-                  <span>
-                    <b>{m.name}</b> <span className="muted">{size(m.size)} · {m.speed}</span>
-                    {(m.mode === "trained" || chosen) && (
-                      <span className="sc-tags">
-                        {m.mode === "trained" && <span className="tag">{tr("bots:smartChat.recommended")}</span>}
-                        {chosen && <span className="tag sc-using">{tr("bots:smartChat.inUse")}</span>}
-                      </span>
-                    )}
-                    <span className="sc-good">{m.good_at}</span>
-                    <small className="sc-credit">
-                      {m.credit}{" "}
-                      <a href={m.page} target="_blank" rel="noreferrer">
-                        {tr("bots:smartChat.modelPage")}
-                      </a>
-                    </small>
-                  </span>
-                </label>
-                <div className="row sc-actions">
-                  {m.downloaded ? (
-                    // (removing a model is done at the computer)
-                    ON_THIS_COMPUTER && <BusyButton className="btn danger small" busy={busy(`smartchat:rm:${m.id}`)} label={tr("bots:smartChat.remove")} busyLabel={tr("bots:smartChat.removingShort")} onClick={() => remove(m)} />
-                  ) : (
-                    <BusyButton
-                      className="btn small"
-                      busy={!!mine}
-                      disabled={anyBusy}
-                      label={tr("bots:smartChat.download")}
-                      busyLabel={tr("bots:smartChat.downloadingPct", { pct: mine ? dl!.percent : 0 })}
-                      onClick={() => download(m)}
-                    />
-                  )}
-                </div>
-              </li>
-            );
-          })}
-        </ul>
-        {!ON_THIS_COMPUTER && have.length > 0 && <p className="muted small-note">{tr("bots:smartChat.removeOnComputer")}</p>}
-      </div>
+        }
+      />
       {trying && <TryIt info={d} onClose={() => setTrying(false)} />}
     </section>
   );
 }
 
 /** Type a message, see what three sample bots would say, without a game running. */
-function TryIt({ info, onClose }: { info: ScInfo; onClose: () => void }) {
+export function TryIt({ info, onClose }: { info: ScInfo; onClose: () => void }) {
   const toast = useToast();
   const have = info.models.filter((m) => m.downloaded);
   const [model, setModel] = useState(have.find((m) => m.id === info.model)?.id ?? have[0]?.id ?? "");

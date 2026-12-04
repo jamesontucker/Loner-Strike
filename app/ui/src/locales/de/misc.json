@@ -110,7 +110,7 @@
   },
   "botCommands": {
     "title": "Was du den Bots sagen kannst",
-    "note": "Jede ähnliche Formulierung klappt, im Teamchat, wenn „Bots antworten dir“ an ist. Fang mit dem Namen eines Bots an, um nur diesen zu fragen. Jeder Bot entscheidet nach seiner Persönlichkeit: Ein Lurker ignoriert vielleicht einen Call, ein reicher kauft dir vielleicht die AWP, und meistens antwortet irgendwer. Die Bots verstehen Englisch.",
+    "note": "Jede ähnliche Formulierung klappt, im Teamchat, wenn „Bots antworten im Chat“ an ist. Fang mit dem Namen eines Bots an, um nur diesen zu fragen. Jeder Bot entscheidet nach seiner Persönlichkeit: Ein Lurker ignoriert vielleicht einen Call, ein reicher kauft dir vielleicht die AWP, und meistens antwortet irgendwer. Die Bots verstehen Englisch.",
     "group": {
       "moving": "Bewegung",
       "buying": "Kaufen",
@@ -208,8 +208,6 @@
   },
   "voice": {
     "unreachable": "Die App ist nicht erreichbar.",
-    "lost": "Der Download lässt sich nicht mehr verfolgen. Schau in einer Minute nochmal nach.",
-    "installed": "Installiert. Schalte es unten für diesen Server ein.",
     "stopped": "Die Installation wurde angehalten. Versuch es nochmal.",
     "downloadingModels": "Modelle werden heruntergeladen…",
     "removeAsk": "Bot-Sprachbefehle entfernen? Voice wird auf jedem Server ausgeschaltet und die Modelle werden von diesem Computer gelöscht. Du kannst es jederzeit wieder installieren.",
@@ -221,14 +219,10 @@
     "turningOff": "Voice wird ausgeschaltet…",
     "title": "Bot-Sprachbefehle",
     "note": "Die Bots hören, was Leute im Voice-Chat sagen, und antworten, genau wie im getippten Teamchat: „rush b“, „two long“, „flash for me“, „someone buy me an AWP“. Sie verstehen Englisch.",
-    "docs": "<how>So funktionieren Sprachbefehle</how>, und <check>was du prüfen kannst</check>, wenn die Bots nicht reagieren.",
     "privacy": "Sprache wird auf diesem Computer in Text umgewandelt und an die Bots gegeben. Kein Audio wird gespeichert oder irgendwohin gesendet; die erkannten Sätze landen im Log des Servers. Nur die Stimmen von Teammates erreichen die Bots, wie im Spiel.",
     "privacyRemote": "Sprache wird auf der Maschine des Servers in Text umgewandelt und an die Bots gegeben. Kein Audio wird gespeichert oder irgendwohin gesendet; die erkannten Sätze landen im Log des Servers. Nur die Stimmen von Teammates erreichen die Bots, wie im Spiel.",
-    "install": "Installieren",
-    "downloadingPct": "Lädt herunter: {{pct}} %…",
     "downloading": "Lädt herunter…",
     "understand": "Bots verstehen Voice-Chat",
-    "settingUpLong": "Wird auf dem Server eingerichtet. Das kann ein paar Minuten dauern…",
     "saving": "Speichert…",
     "listening": "An und hört zu",
     "onRemote": "An. Läuft, solange der Server läuft",
@@ -236,10 +230,23 @@
     "off": "Aus",
     "checkFailed": "Konnte gerade nicht nachsehen. Zeige den letzten bekannten Stand.",
     "heard": "Was es gehört hat (sein Log)",
-    "removeInfo": "Schaltet Voice auf jedem Server aus und löscht die Modelle ({{size}}).",
     "removeOnComputer": "Zum Entfernen nutze den Computer, auf dem Loner-Strike läuft.",
-    "installNote": "Lädt die Sprach- und Verständnismodelle ({{size}}) einmal herunter, für jeden Server auf diesem Computer.",
-    "remoteNote": "Beim Einschalten kommen die Voice-Programme auf den Server und die Modelle werden dort heruntergeladen ({{size}}). Es läuft mit dem Server und kann nur mit dem Server selbst sprechen."
+    "models": "Sprach- und Verständnismodelle",
+    "limits": "Vorerst nur Englisch. Nur die Stimmen deines Teams erreichen die Bots.",
+    "installSize": "Installieren ({{size}})",
+    "installingPct": "Wird installiert… {{pct}} % von {{size}}",
+    "installedShort": "Bot-Sprachbefehle installiert.",
+    "installedTag": "Installiert",
+    "sharedNote": "Wird einmal für diesen Computer installiert und von allen Servern hier geteilt.",
+    "askInstall": "Bot-Sprachbefehle brauchen zuerst ihre Modelle ({{size}}), einmal für diesen Computer installiert. Danach wird Sprache für diesen Server eingeschaltet.",
+    "installAndTurnOn": "Installieren und einschalten",
+    "turnsOnAfter": "Die Modelle werden installiert. Danach schaltet es sich ein.",
+    "step": {
+      "program": "Kopiere die Sprachprogramme auf den Server…",
+      "models": "Lade die Modelle auf den Server… {{pct}} % von {{size}}",
+      "start": "Starte Sprache auf dem Server…",
+      "off": "Entferne Sprache vom Server…"
+    }
   },
   "files": {
     "parts_one": "{{count}} Teil",

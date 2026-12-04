@@ -109,7 +109,7 @@
   },
   "botCommands": {
     "title": "Botlara neler söyleyebilirsin",
-    "note": "\"Botlar sana cevap verir\" ayarı açıkken takım sohbetinde bunlara yakın her ifade işe yarar. Sadece bir bota sormak için mesaja onun adıyla başla. Her bot kişiliğine göre karar verir: bir lurker çağrıyı duymazdan gelebilir, parası bol olan sana o AWP'yi alabilir ve çoğu zaman biri cevap verir.",
+    "note": "\"Botlar sohbette cevap verir\" ayarı açıkken takım sohbetinde bunlara yakın her ifade işe yarar. Sadece bir bota sormak için mesaja onun adıyla başla. Her bot kişiliğine göre karar verir: bir lurker çağrıyı duymazdan gelebilir, parası bol olan sana o AWP'yi alabilir ve çoğu zaman biri cevap verir.",
     "group": {
       "moving": "Hareket",
       "buying": "Satın alma",
@@ -206,8 +206,6 @@
   },
   "voice": {
     "unreachable": "Uygulamaya ulaşılamadı.",
-    "lost": "İndirmenin izini kaybettik. Bir dakika sonra tekrar bak.",
-    "installed": "Kuruldu. Aşağıdan bu sunucu için aç.",
     "stopped": "Kurulum durdu. Tekrar dene.",
     "downloadingModels": "Modeller indiriliyor…",
     "removeAsk": "Bot sesli komutları kaldırılsın mı? Ses her sunucuda kapanır ve modeller bu bilgisayardan silinir. İstediğin zaman tekrar kurabilirsin.",
@@ -219,14 +217,10 @@
     "turningOff": "Ses kapatılıyor…",
     "title": "Bot sesli komutları",
     "note": "Botlar sesli sohbette söylenenleri duyar ve yazılı takım sohbetindeki gibi cevap verir: \"rush b\", \"two long\", \"flash for me\", \"someone buy me an AWP\".",
-    "docs": "<how>Sesli komutlar nasıl çalışır</how> ve botlar tepki vermezse <check>neleri kontrol etmeli</check>.",
     "privacy": "Konuşma bu bilgisayarda yazıya çevrilir ve botlara verilir. Hiçbir ses kaydı tutulmaz ya da bir yere gönderilmez; duyduğu satırlar sunucunun loguna yazılır. Oyundaki gibi, botlara sadece takım arkadaşlarının sesi ulaşır.",
     "privacyRemote": "Konuşma sunucunun makinesinde yazıya çevrilir ve botlara verilir. Hiçbir ses kaydı tutulmaz ya da bir yere gönderilmez; duyduğu satırlar sunucunun loguna yazılır. Oyundaki gibi, botlara sadece takım arkadaşlarının sesi ulaşır.",
-    "install": "Kur",
-    "downloadingPct": "İndiriliyor %{{pct}}…",
     "downloading": "İndiriliyor…",
     "understand": "Botlar sesli sohbeti anlar",
-    "settingUpLong": "Sunucuda kuruluyor. Bu birkaç dakika sürebilir…",
     "saving": "Kaydediliyor…",
     "listening": "Açık ve dinliyor",
     "onRemote": "Açık. Sunucu çalıştıkça çalışır",
@@ -234,10 +228,23 @@
     "off": "Kapalı",
     "checkFailed": "Şu an kontrol edilemedi. En son bildirdiği gösteriliyor.",
     "heard": "Duydukları (logu)",
-    "removeInfo": "Sesi her sunucuda kapatır ve modelleri siler ({{size}}).",
     "removeOnComputer": "Kaldırmak için Loner-Strike'ın çalıştığı bilgisayarı kullan.",
-    "installNote": "Konuşma ve anlama modellerini ({{size}}) bir kez, bu bilgisayardaki tüm sunucular için indirir.",
-    "remoteNote": "Açınca ses programları sunucuya konur ve modeller orada indirilir ({{size}}). Sunucuyla birlikte çalışır ve sadece o sunucuyla konuşabilir."
+    "models": "Konuşma ve anlama modelleri",
+    "limits": "Şimdilik sadece İngilizce. Botlara sadece takım arkadaşlarının sesi ulaşır.",
+    "installSize": "Kur ({{size}})",
+    "installingPct": "Kuruluyor… {{size}} içinden %{{pct}}",
+    "installedShort": "Bot sesli komutları kuruldu.",
+    "installedTag": "Kurulu",
+    "sharedNote": "Bu bilgisayar için bir kez kurulur; buradaki tüm sunucular ortak kullanır.",
+    "askInstall": "Bot sesli komutları için önce modeller lazım ({{size}}), bu bilgisayar için bir kez kurulur. Bitince bu sunucuda ses açılır.",
+    "installAndTurnOn": "Kur ve aç",
+    "turnsOnAfter": "Modeller kuruluyor. Bitince açılacak.",
+    "step": {
+      "program": "Ses programları sunucuya kopyalanıyor…",
+      "models": "Modeller sunucuya indiriliyor… {{size}} içinden %{{pct}}",
+      "start": "Ses sunucuda başlatılıyor…",
+      "off": "Ses sunucudan kaldırılıyor…"
+    }
   },
   "files": {
     "parts_other": "{{count}} parça",

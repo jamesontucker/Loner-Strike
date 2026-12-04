@@ -667,7 +667,6 @@
     "rules": "Noteikumi",
     "fun": "Efekti",
     "addOns": "Papildinājumi",
-    "botVoiceCommands": "Botu balss komandas",
     "players": "Spēlētāji",
     "moderation": "Moderācija",
     "stats": "Statistika",
@@ -683,7 +682,8 @@
     "server": "Serveris",
     "game": "Spēle",
     "people": "Cilvēki",
-    "library": "Bibliotēka"
+    "library": "Bibliotēka",
+    "aiVoice": "MI un balss"
   },
   "hosts": {
     "makeAServerHereFriends": "Izveido serveri šeit. Tas darbojas, kamēr Loner-Strike ir atvērts, vai arī pēc iziešanas, ja tā cilnē „Pārskats” ieslēdz „Turpināt darboties pēc Loner-Strike aizvēršanas”. Draugi ārpus tava tīkla tiek iekšā ar „Tieši”, playit.gg vai virtuālo LAN (skat. „Spēlēt ar draugiem”).",

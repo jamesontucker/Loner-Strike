@@ -28,11 +28,11 @@
     }
   },
   "bot_chatter": {
-    "name": "Bot-Funk",
+    "name": "Sprach-Callouts",
     "options": {
       "0": "Normal",
       "1": "Minimal",
-      "2": "Funk",
+      "2": "Nur Funk",
       "3": "Aus"
     }
   },
@@ -270,7 +270,7 @@
     }
   },
   "gm_hb_radio": {
-    "name": "Bots nutzen den Funk",
+    "name": "Zusätzliche Funksprüche",
     "options": {
       "0": "An",
       "1": "Aus"
@@ -354,7 +354,7 @@
     }
   },
   "gm_botchat": {
-    "name": "Bot-Chat",
+    "name": "Getippter Chat",
     "options": {
       "0": "Aus",
       "1": "Ab und zu",
@@ -363,7 +363,7 @@
     }
   },
   "gm_botchat_humans": {
-    "name": "Bots antworten dir",
+    "name": "Bots antworten im Chat",
     "options": {
       "0": "An",
       "1": "Aus"

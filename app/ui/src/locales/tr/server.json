@@ -880,7 +880,8 @@
     },
     "smarterChatDoesntRun": "AI sohbeti bu tür bilgisayarlarda henüz çalışmıyor.",
     "tooSlowSoAWritten": "Çok yavaş, bu yüzden hazır yazılmış bir cümle kullanılırdı.",
-    "typeSomethingFirst": "Önce bir şey yaz."
+    "typeSomethingFirst": "Önce bir şey yaz.",
+    "linuxBusy": "Sunucuda kurulum hâlâ sürüyor. Bitmesini bekle."
   },
   "sounds": {
     "alreadyTrackName": "Orada zaten bu adda bir parça var.",
@@ -1723,7 +1724,8 @@
     "theVoiceProgramDidntArrive": "Ses programı sunucuya eksiksiz ulaşmadı ({{details}}). Tekrar dene.",
     "turnOffFailed": "Ses sunucuda kapatılamadı ({{reason}}). Tekrar dene; hata sürerse sunucunun Güvenlik ve sağlık paneline bak.",
     "voiceDidntStartTryTurning": "Ses başlamadı ({{reason}}). Kapatıp tekrar açmayı dene ya da \"Kaldır\" ile kaldırıp yeniden kur.",
-    "voiceOnALinuxServer": "Linux sunucuda ses, sunucunun kendi sayfasından kurulur."
+    "voiceOnALinuxServer": "Linux sunucuda ses, sunucunun kendi sayfasından kurulur.",
+    "stillSettingUp": "Ses sunucuda hâlâ kuruluyor. Bitmesini bekle."
   },
   "webstatus": {
     "couldntSaveTheDiscordLink": "Discord linki kaydedilemedi ({{reason}}).",

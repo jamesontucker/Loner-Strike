@@ -110,7 +110,7 @@
   },
   "botCommands": {
     "title": "What you can tell the bots",
-    "note": "Any wording close to these works, in team chat, with Bots answer you on. Start with a bot's name to ask just that one. Each bot decides by its personality: a lurker may ignore a call, a rich one may buy you that AWP, and most of the time somebody answers.",
+    "note": "Any wording close to these works, in team chat, with Bots answer your chat on. Start with a bot's name to ask just that one. Each bot decides by its personality: a lurker may ignore a call, a rich one may buy you that AWP, and most of the time somebody answers.",
     "group": {
       "moving": "Moving",
       "buying": "Buying",
@@ -208,8 +208,6 @@
   },
   "voice": {
     "unreachable": "Couldn't reach the app.",
-    "lost": "Lost track of the download. Check back in a minute.",
-    "installed": "Installed. Turn it on for this server below.",
     "stopped": "The install stopped. Try again.",
     "downloadingModels": "Downloading the models…",
     "removeAsk": "Remove bot voice commands? Voice turns off on every server and the models are deleted from this computer. You can install it again any time.",
@@ -221,14 +219,10 @@
     "turningOff": "Turning voice off…",
     "title": "Bot voice commands",
     "note": "The bots hear what people say on voice chat and answer, the same way as typed team chat: \"rush b\", \"two long\", \"flash for me\", \"someone buy me an AWP\".",
-    "docs": "<how>How voice commands work</how>, and <check>what to check</check> if the bots don't react.",
     "privacy": "Speech is turned into text on this computer and given to the bots. No audio is kept or sent anywhere; the lines it heard go in the server's log. Only teammates' voice reaches the bots, as in the game.",
     "privacyRemote": "Speech is turned into text on the server's machine and given to the bots. No audio is kept or sent anywhere; the lines it heard go in the server's log. Only teammates' voice reaches the bots, as in the game.",
-    "install": "Install",
-    "downloadingPct": "Downloading {{pct}}%…",
     "downloading": "Downloading…",
     "understand": "Bots understand voice chat",
-    "settingUpLong": "Setting up on the server. This can take a few minutes…",
     "saving": "Saving…",
     "listening": "On, and listening",
     "onRemote": "On. It runs while the server does",
@@ -236,10 +230,23 @@
     "off": "Off",
     "checkFailed": "Couldn't check on it just now. Showing what it last reported.",
     "heard": "What it heard (its log)",
-    "removeInfo": "Turns voice off on every server and deletes the models ({{size}}).",
     "removeOnComputer": "To remove it, use the computer running Loner-Strike.",
-    "installNote": "Downloads the speech and understanding models ({{size}}) once, for every server on this computer.",
-    "remoteNote": "Turning it on puts the voice programs on the server and downloads the models there ({{size}}). It runs with the server and can only talk to the server itself."
+    "models": "Speech and understanding models",
+    "limits": "English only for now. Only teammates' voice reaches the bots.",
+    "installSize": "Install ({{size}})",
+    "installingPct": "Installing… {{pct}}% of {{size}}",
+    "installedShort": "Bot voice commands installed.",
+    "installedTag": "Installed",
+    "sharedNote": "Installed once for this computer, shared by all servers here.",
+    "askInstall": "Bot voice commands need their models first ({{size}}), installed once for this computer. Voice turns on for this server when that's done.",
+    "installAndTurnOn": "Install and turn on",
+    "turnsOnAfter": "Installing the models. It turns on when that's done.",
+    "step": {
+      "program": "Copying the voice programs to the server…",
+      "models": "Downloading the models to the server… {{pct}}% of {{size}}",
+      "start": "Starting voice on the server…",
+      "off": "Removing voice from the server…"
+    }
   },
   "files": {
     "parts_one": "{{count}} part",

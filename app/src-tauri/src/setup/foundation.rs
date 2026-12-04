@@ -40,8 +40,8 @@ pub const REGAMEDLL: Pinned = Pinned {
 /// Loner-Strike's fork of ReHLDS (github.com/jamesontucker/ReHLDS, branch loner-strike): the
 /// engine for dedicated servers
 pub const REHLDS: Pinned = Pinned {
-    url: "https://github.com/jamesontucker/ReHLDS/releases/download/3.15.0.896-ls9/rehlds-bin-3.15.0.896-ls9.zip",
-    sha256: "04fb257b6b800e62b73b72c5210891a3a2c8ebe023bf91bb70bec5bcf1648d75",
+    url: "https://github.com/jamesontucker/ReHLDS/releases/download/3.15.0.896-ls10/rehlds-bin-3.15.0.896-ls10.zip",
+    sha256: "6f32eae7ae26ebb4c25f74b36de454f16b0aa47d2d3cd56b0b1f38d93f48e7c5",
     what: "ReHLDS",
 };
 pub const REAPI: Pinned = Pinned {

@@ -112,7 +112,7 @@
   },
   "botCommands": {
     "title": "Co możesz mówić botom",
-    "note": "Działa każde podobne sformułowanie, na czacie drużyny, z włączonym „Boty ci odpowiadają”. Zacznij od nicku bota, żeby zapytać tylko jego. Każdy bot decyduje po swojemu, zgodnie z osobowością: lurker może olać callout, bogaty może kupić ci AWP, a zwykle ktoś odpowie.",
+    "note": "Działa każde podobne sformułowanie, na czacie drużyny, z włączonym „Boty odpowiadają na czacie”. Zacznij od nicku bota, żeby zapytać tylko jego. Każdy bot decyduje po swojemu, zgodnie z osobowością: lurker może olać callout, bogaty może kupić ci AWP, a zwykle ktoś odpowie.",
     "group": {
       "moving": "Ruch",
       "buying": "Kupowanie",
@@ -212,8 +212,6 @@
   },
   "voice": {
     "unreachable": "Brak połączenia z aplikacją.",
-    "lost": "Nie wiadomo, jak idzie pobieranie. Sprawdź za minutę.",
-    "installed": "Zainstalowano. Włącz to dla tego serwera poniżej.",
     "stopped": "Instalacja się zatrzymała. Spróbuj ponownie.",
     "downloadingModels": "Pobieranie modeli…",
     "removeAsk": "Usunąć komendy głosowe dla botów? Głos wyłączy się na każdym serwerze, a modele zostaną skasowane z tego komputera. Możesz to zainstalować ponownie w każdej chwili.",
@@ -225,14 +223,10 @@
     "turningOff": "Wyłączanie głosu…",
     "title": "Komendy głosowe dla botów",
     "note": "Boty słyszą, co ludzie mówią na czacie głosowym, i odpowiadają tak samo jak na pisany czat drużyny: „rush b”, „two long”, „flash for me”, „someone buy me an AWP”.",
-    "docs": "<how>Jak działają komendy głosowe</how> i <check>co sprawdzić</check>, jeśli boty nie reagują.",
     "privacy": "Mowa jest zamieniana na tekst na tym komputerze i przekazywana botom. Żadne audio nie jest zapisywane ani nigdzie wysyłane; usłyszane kwestie trafiają do logu serwera. Do botów dociera tylko głos członków drużyny, tak jak w grze.",
     "privacyRemote": "Mowa jest zamieniana na tekst na maszynie serwera i przekazywana botom. Żadne audio nie jest zapisywane ani nigdzie wysyłane; usłyszane kwestie trafiają do logu serwera. Do botów dociera tylko głos członków drużyny, tak jak w grze.",
-    "install": "Zainstaluj",
-    "downloadingPct": "Pobieranie {{pct}}%…",
     "downloading": "Pobieranie…",
     "understand": "Boty rozumieją czat głosowy",
-    "settingUpLong": "Konfigurowanie na serwerze. To może potrwać kilka minut…",
     "saving": "Zapisywanie…",
     "listening": "Włączone i słucha",
     "onRemote": "Włączone. Działa razem z serwerem",
@@ -240,10 +234,23 @@
     "off": "Wyłączone",
     "checkFailed": "Nie udało się teraz tego sprawdzić. Pokazuję ostatni raport.",
     "heard": "Co usłyszało (log)",
-    "removeInfo": "Wyłącza głos na każdym serwerze i kasuje modele ({{size}}).",
     "removeOnComputer": "Żeby to usunąć, użyj komputera, na którym działa Loner-Strike.",
-    "installNote": "Raz pobiera modele mowy i rozumienia ({{size}}), dla wszystkich serwerów na tym komputerze.",
-    "remoteNote": "Włączenie wgrywa programy głosowe na serwer i pobiera tam modele ({{size}}). Działa razem z serwerem i może rozmawiać tylko z nim."
+    "models": "Modele mowy i rozumienia",
+    "limits": "Na razie tylko po angielsku. Do botów dociera tylko głos twojej drużyny.",
+    "installSize": "Zainstaluj ({{size}})",
+    "installingPct": "Instalowanie… {{pct}}% z {{size}}",
+    "installedShort": "Komendy głosowe botów zainstalowane.",
+    "installedTag": "Zainstalowane",
+    "sharedNote": "Instalowane raz na ten komputer i wspólne dla wszystkich serwerów tutaj.",
+    "askInstall": "Komendy głosowe botów potrzebują najpierw swoich modeli ({{size}}), instalowanych raz na ten komputer. Po zakończeniu głos włączy się na tym serwerze.",
+    "installAndTurnOn": "Zainstaluj i włącz",
+    "turnsOnAfter": "Instalowanie modeli. Włączy się po zakończeniu.",
+    "step": {
+      "program": "Kopiowanie programów głosowych na serwer…",
+      "models": "Pobieranie modeli na serwer… {{pct}}% z {{size}}",
+      "start": "Uruchamianie głosu na serwerze…",
+      "off": "Usuwanie głosu z serwera…"
+    }
   },
   "files": {
     "parts_one": "{{count}} część",

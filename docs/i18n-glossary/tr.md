@@ -174,6 +174,7 @@ takım, kampçı, tarama). Write what they type in chat and on forums, not a dic
 | My library | Kütüphanem | |
 | AI agent | AI ajanı | |
 | AI Conversation (was "Smarter chat") | AI sohbeti | "AI sohbetini kullan"; longer: "AI destekli sohbet" |
+| AI & voice (server tab) | AI ve ses | |
 | console | konsol | |
 | cvar | cvar | |
 | log | log / kayıt | |

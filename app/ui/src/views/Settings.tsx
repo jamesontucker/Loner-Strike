@@ -302,7 +302,11 @@ export function WithSaved({ title, children }: { title: string; children: (data:
   );
 }
 
-export function SettingsList({ data, cat, refresh, q = "", tab, editing, saved }: { data: Online; cat: number; refresh: () => void; q?: string; tab?: string; editing?: Editing; saved?: Saved }) {
+/** Settings shown together under their own heading, where the first of them falls in the list
+ *  (the Bots page's Talking: voice callouts, typed chat, and AI Conversation as `extra`). */
+export type SettingsGroup = { cvars: string[]; title: string; note?: string; extra?: ReactNode };
+
+export function SettingsList({ data, cat, refresh, q = "", tab, editing, saved, group }: { data: Online; cat: number; refresh: () => void; q?: string; tab?: string; editing?: Editing; saved?: Saved; group?: SettingsGroup }) {
   const run = useCommand(refresh);
   const { run: act, busy } = useActions();
   const key = (cvar: string) => `settings:${targetKey()}:${saved ? `saved:${saved.mode}` : editing ? editing.mode.id : "live"}:${cvar}`;
@@ -331,9 +335,7 @@ export function SettingsList({ data, cat, refresh, q = "", tab, editing, saved }
   // a tab whose only content is below the list (Voting's mode list)
   if (tab && !words.length && !list.length) return null;
   if (!list.length) return <p className="muted">{tr("rules:noMatch", { q: q.trim() })}</p>;
-  return (
-    <div className="settings">
-      {list.map((s: Setting) => {
+  const row = (s: Setting) => {
         const value = pending.value(s.cvar, editing && s.scope === SCOPE_MODE ? (editing.values[s.cvar] ?? "") : s.value);
         const style = s.cvar === "gm_botstyle";
         // with Personality at Plain the bots hardly talk, so the lobby's mood has nothing to show in
@@ -365,8 +367,26 @@ export function SettingsList({ data, cat, refresh, q = "", tab, editing, saved }
             )}
           </div>
         );
-      })}
-    </div>
+  };
+  const inGroup = (s: Setting) => !!group?.cvars.includes(s.cvar);
+  const grouped = group ? list.filter(inGroup) : [];
+  // (a search that finds none of the group leaves its heading out)
+  if (!group || (!grouped.length && (words.length > 0 || !group.extra))) return <div className="settings">{list.map(row)}</div>;
+  const first = grouped.length ? list.indexOf(grouped[0]) : 0;
+  const rest = list.filter((s) => !inGroup(s));
+  const before = rest.filter((s) => list.indexOf(s) < first);
+  const after = rest.filter((s) => list.indexOf(s) > first);
+  return (
+    <>
+      {before.length > 0 && <div className="settings">{before.map(row)}</div>}
+      <section className="settings-group" aria-label={group.title}>
+        <h3>{group.title}</h3>
+        {group.note && <p className="muted small-note">{group.note}</p>}
+        {grouped.length > 0 && <div className="settings">{grouped.map(row)}</div>}
+        {group.extra}
+      </section>
+      {after.length > 0 && <div className="settings">{after.map(row)}</div>}
+    </>
   );
 }
 
@@ -380,6 +400,7 @@ export function SettingsPage({
   pickMode = false,
   saved,
   docs,
+  group,
 }: {
   title: string;
   note: string;
@@ -393,6 +414,8 @@ export function SettingsPage({
   saved?: Saved;
   /** the docs.html section for the Docs button */
   docs?: string;
+  /** settings shown together under a heading (SettingsList) */
+  group?: SettingsGroup;
 }) {
   const [q, setQ] = useState("");
   const [picked, setPicked] = useState<string | null>(null);
@@ -476,7 +499,7 @@ export function SettingsPage({
         ) : editing && savedQ.isLoading ? (
           <p className="muted"><span className="spinner" aria-hidden="true" />{tr("rules:loadingMode", { mode: modeName(editing.mode) })}</p>
         ) : (
-          <SettingsList data={data} cat={cat} refresh={refresh} q={q} tab={tab} editing={editing} saved={saved} />
+          <SettingsList data={data} cat={cat} refresh={refresh} q={q} tab={tab} editing={editing} saved={saved} group={group} />
         )}
         {cat === 2 && !editing && (tab === "voting" || searching) && <ModeVoteList data={data} />}
       </div>
