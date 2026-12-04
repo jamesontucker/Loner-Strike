@@ -26,8 +26,8 @@ fn fixes() -> &'static Fixes {
                 (r(r"(?i)\bbon ?sight\b"), "bombsite"),
             ],
             filler: r(r"(?i)\b(?:uh+|um+|erm+|uhm+|hmm+)\b,?\s*|\b(?:like|you know|i mean),\s*"),
-            lead: r(r"(?i)^(?:(?:yo|bro|dude|ok so|okay so|so|hey|guys|man)\b[\s,]*)+"),
-            tail: r(r"(?i)(?:[\s,]+(?:bro|dude|man|guys|yo))+$"),
+            lead: r(r"(?i)^(?:(?:yo|bro|dude|ok so|okay so|so|hey|man)\b[\s,]*)+"),
+            tail: r(r"(?i)(?:[\s,]+(?:bro|dude|man|yo))+$"),
         }
     })
 }
@@ -156,6 +156,8 @@ fn fix_names(text: &str, parts: &[String]) -> String {
 }
 
 fn key(c: &str) -> String {
+    // ("come to b, guys" and "come to b" are the same thing said twice)
+    let c = Regex::new(r"(?i)[\s,]*\bguys\b").unwrap().replace_all(c, "");
     c.chars().filter(|c| c.is_alphanumeric()).collect::<String>().to_lowercase()
 }
 
@@ -348,7 +350,7 @@ mod tests {
         for (heard, want) in [
             ("Derrick, how much money do you have?", "Derek, how much money do you have?"),
             ("Uh, rush be, rush be, rush be.", "Rush B."),
-            ("Come to be, guys. Come to be.", "Come to B."),
+            ("Come to be, guys. Come to be.", "Come to B, guys."),
             ("Yo bro, two coming long.", "Two coming long."),
             ("Um, Rushay, rushay.", "Rush A."),
             ("Gil, follow me, man.", "Gill, follow me."),
@@ -370,6 +372,8 @@ mod tests {
         assert_eq!(with_intent("Money and HP?", Some("money? and hp?"), &n), "money? and hp?");
         assert_eq!(with_intent("Two long", Some("2 long"), &n), "2 long");
         assert_eq!(with_intent("Rush B", None, &n), "Rush B");
+        // ("guys" says it's for everyone: kept, so more than one answers)
+        assert_eq!(clean("Yo, what's up guys?", &n), "What's up guys?");
         // (small talk the model took for an order stays as it was said)
         assert_eq!(with_intent("Don't be shy, Kale, tell me.", Some("kale, drop me your gun"), &n), "Don't be shy, Kale, tell me.");
         assert_eq!(with_intent("What time is it where you guys are", Some("where are you?"), &n), "What time is it where you guys are");
