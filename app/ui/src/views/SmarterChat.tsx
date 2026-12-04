@@ -7,6 +7,7 @@ import { getJsonAt, ON_THIS_COMPUTER, postJson, useActions } from "../api";
 import { queryClient } from "../queries";
 import { BusyButton, Info, SectionHead, Sheet, Switch, useConfirm, useToast } from "../ui";
 import { serverText, tr, fmtFixed } from "../i18n";
+import { useNav } from "../store";
 
 type Model = { id: string; name: string; size: number; speed: string; good_at: string; credit: string; page: string; mode: string; downloaded: boolean };
 type Download = { id: string; percent: number; done: boolean; error: string | null } | null;
@@ -43,6 +44,14 @@ export function SmarterChat() {
   const anyBusy = busy("smartchat:dl");
   const q = useSmartChat(anyBusy || trying);
   const d = q.data;
+  // opened from a server's "Get the model" button: this section comes into view
+  const focus = useNav((s) => s.focus);
+  const sectionRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (focus !== "aiConversation" || !sectionRef.current) return;
+    useNav.getState().clearFocus();
+    sectionRef.current.scrollIntoView({ block: "start", behavior: "smooth" });
+  }, [focus, d]);
 
   const head = (
     <SectionHead
@@ -57,7 +66,7 @@ export function SmarterChat() {
   );
   if (!d) {
     return (
-      <section>
+      <section ref={sectionRef}>
         {head}
         <p className="muted">{q.isError ? tr("bots:smartChat.loadFailed") : tr("bots:smartChat.loading")}</p>
       </section>
@@ -65,7 +74,7 @@ export function SmarterChat() {
   }
   if (!d.supported) {
     return (
-      <section>
+      <section ref={sectionRef}>
         {head}
         <p className="muted">{tr("bots:smartChat.unsupported")}</p>
       </section>
@@ -117,7 +126,7 @@ export function SmarterChat() {
   };
 
   return (
-    <section>
+    <section ref={sectionRef}>
       {head}
       <div className="panel stack-tight">
         <div className="row between setting-line toggle">

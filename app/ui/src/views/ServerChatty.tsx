@@ -132,7 +132,7 @@ export function ServerChatty({ server }: { server: ServerInfo }) {
         ) : (
           <div className="row between setting-line">
             <p className="muted small-note">{st.model ? tr("bots:serverChat.localModel", { name: st.model }) : tr("bots:serverChat.localNoModel")}</p>
-            <button className="btn small" onClick={() => go("bots")}>
+            <button className="btn small" onClick={() => go("bots", "aiConversation")}>
               {st.model ? tr("bots:serverChat.changeModel") : tr("bots:serverChat.getModel")}
             </button>
           </div>
