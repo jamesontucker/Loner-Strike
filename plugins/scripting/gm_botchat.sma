@@ -31,6 +31,10 @@
 	the odd typo for the casual ones, and not every time. Most of the time nobody says
 	anything, like a real pub. How often is gm_botchat:
 	  0 off, 1 now and then, 2 normal, 3 chatty
+	At 3 it's a busy pub: bots answer each other, a line said to everyone ("you guys awake",
+	"anyone from cali") gets two to four answers a few seconds apart, and personal questions get
+	answers from each bot's made-up life (persona(): age, city, job; {age} {city} {job} in lines).
+	gm_botchat_selftest runs the filter, distress and classify checks.
 	gm_personality (0-200, percent, from gm_humanbots) scales it: at 0 bots only say gg
 	and answer when spoken to, at 200 they talk about twice as much and lines that fit
 	their personality come up more. Lines marked * are anyone's; lines marked with
@@ -269,6 +273,15 @@ new g_ReqAct[33], g_ReqFor[33], g_ReqForUser[33], g_ReqArg[33], g_ReqTries[33], 
 #define ITEM_KIT 99                         // a defuse kit (not a weapon: cs_get_user_defuse)
 
 // gm_botchat_test 2: how each line was understood, printed on one line (the simulation reads it)
+// the banned-word filter (filter_init)
+#define RX_COUNT 9
+#define RX_SELF_HARM 1
+new Regex:g_Rx[RX_COUNT], Regex:g_RxNoSpace, Regex:g_RxNoSpaceHarm, Regex:g_RxMasked, Regex:g_RxInsult, Regex:g_RxSelf, Regex:g_RxCrude
+// self_harm ("kys", "kill urself") is gamer trash talk with "Bots can be rude" on (banned(harsh)),
+// never at someone who sounds really down (distressed()); everything else is banned in every setting.
+// seek: a bot asking a person for their real details (address, real name, school, photos) or to
+// meet up or move to another app. The bots' own made-up details ("26, seattle") are fine
+new const RX_CAT[RX_COUNT][] = { "slur", "self_harm", "sexual", "threat", "real_life", "politics", "ai_talk", "ai_talk", "seek" }
 new g_TestAsker                             // the bot standing in as a person (gm_botchat_ask)
 new bool:g_Tracing, g_TrIntents[64], g_TrTarget[64], g_TrSection[64], g_TrDecision[64], g_TrReply[192]
 new bool:g_Direct                          // the line asked straight out ("?", "how many", "where")
@@ -426,28 +439,31 @@ Float:phase_factor(id, const section[])
 	return 0.45
 }
 
-// No more than 2 / 4 / 6 new bot lines and follow-ups in any 30 seconds (gm_botchat 1 / 2 / 3;
+// No more than 2 / 5 / 12 new bot lines and follow-ups in any 30 seconds (gm_botchat 1 / 2 / 3;
 // personality only shortens the gaps, it never lifts this). Answers to a person who spoke to
 // a bot still go through
-#define CAP_LINES  6
+#define CAP_LINES  12
 #define CAP_WINDOW 30.0
 new Float:g_CapAt[CAP_LINES], g_CapPos
 
 bool:rate_capped(Float:now)
 {
-	new cap = clamp(get_pcvar_num(g_pLevel) * 2, 2, CAP_LINES), n
+	static const CAP[] = { 2, 2, 5, 12 }
+	new cap = CAP[clamp(get_pcvar_num(g_pLevel), 0, 3)], n
 	for (new i = 0; i < CAP_LINES; i++)
 		if (g_CapAt[i] > 0.0 && now - g_CapAt[i] < CAP_WINDOW)
 			n++
 	return n >= cap
 }
 
-// At most three lines a minute from any one bot, however chatty
-new Float:g_BotLineAt[33][3], g_BotLinePos[33]
+// At most three lines a minute from any one bot (five at gm_botchat 3)
+#define BOT_LINES 5
+new Float:g_BotLineAt[33][BOT_LINES], g_BotLinePos[33]
 
 bool:bot_capped(id, Float:now)
 {
-	for (new i = 0; i < 3; i++)
+	new most = get_pcvar_num(g_pLevel) >= 3 ? BOT_LINES : 3
+	for (new i = 0; i < most; i++)
 		if (g_BotLineAt[id][i] <= 0.0 || now - g_BotLineAt[id][i] >= 60.0)
 			return false
 	return true
@@ -455,8 +471,11 @@ bool:bot_capped(id, Float:now)
 
 bot_line(id, Float:now)
 {
+	new most = get_pcvar_num(g_pLevel) >= 3 ? BOT_LINES : 3
+	if (g_BotLinePos[id] >= most)
+		g_BotLinePos[id] = 0
 	g_BotLineAt[id][g_BotLinePos[id]] = now
-	g_BotLinePos[id] = (g_BotLinePos[id] + 1) % 3
+	g_BotLinePos[id] = (g_BotLinePos[id] + 1) % most
 }
 
 cap_count(Float:now)
@@ -467,7 +486,7 @@ cap_count(Float:now)
 
 // After a line, who might answer it and from where: the one it's about (a bot), a teammate,
 // or anyone. Most lines get no answer; a reply comes quickly or not at all
-follow_up(id, other, const section[], bool:team)
+bool:follow_up(id, other, const section[], bool:team)
 {
 	static const FROM[][] = { "kill", "kill_headshot", "kill_knife", "kill_nade", "kill_awp", "noscope",
 		"death", "death_headshot", "death_knife", "death_nade", "nice_shot", "round_win", "round_lose",
@@ -482,8 +501,10 @@ follow_up(id, other, const section[], bool:team)
 	{
 		if (!equal(section, FROM[i]))
 			continue
-		if (random_float(0.0, 1.0) >= ODDS[i])
-			return
+		// (gm_botchat 3: a busy pub, most lines get something back; 1: fewer)
+		new lv = get_pcvar_num(g_pLevel)
+		if (random_float(0.0, 1.0) >= floatmin(ODDS[i] * (lv >= 3 ? 1.5 : lv == 1 ? 0.6 : 1.0), 0.9))
+			return false
 		new who
 		switch (WHO[i])
 		{
@@ -496,8 +517,9 @@ follow_up(id, other, const section[], bool:team)
 			who = 0
 		if (who)
 			set_task(random_float(0.3, 1.2), "task_follow_up", who, fmt("%d %d %s", id, team, TO[i]), 40)
-		return
+		return who != 0
 	}
+	return false
 }
 
 public task_follow_up(const data[], who)
@@ -680,6 +702,7 @@ public plugin_init()
 	register_srvcmd("gm_voice", "cmd_voice")
 	register_srvcmd("gm_botchat_ask", "cmd_ask")
 	register_srvcmd("gm_botchat_filter", "cmd_filter")
+	register_srvcmd("gm_botchat_selftest", "cmd_selftest")
 	register_srvcmd("gm_botchat_names", "cmd_names")
 	// (testing only, the bot simulation: with 1, a bot can stand in for the person asking)
 	g_pAskTest = register_cvar("gm_botchat_test", "0")
@@ -2101,7 +2124,7 @@ Float:level_mult()
 	switch (get_pcvar_num(g_pLevel))
 	{
 		case 1: return 0.3
-		case 3: return 1.8
+		case 3: return 2.6
 	}
 	return 1.0
 }
@@ -2118,7 +2141,7 @@ Float:global_gap()
 	switch (get_pcvar_num(g_pLevel))
 	{
 		case 1: g = 30.0
-		case 3: g = 4.0
+		case 3: g = 2.5
 		default: g = 7.0
 	}
 	// deathmatch: everyone dies all the time, so the gap between anyone's lines is longer
@@ -2131,7 +2154,7 @@ Float:bot_gap()
 	switch (get_pcvar_num(g_pLevel))
 	{
 		case 1: g = 120.0
-		case 3: g = 20.0
+		case 3: g = 14.0
 		default: g = 35.0
 	}
 	return g * gap_mult()
@@ -2286,9 +2309,11 @@ public task_director()
 	new said[3], count
 	// one speaks; a second now and then, a third almost never
 	static const Float:MORE[] = { 1.0, 0.25, 0.05 }
+	static const Float:MORE3[] = { 1.0, 0.5, 0.2 }
+	new bool:busy = get_pcvar_num(g_pLevel) >= 3
 	for (new turn = 0; turn < 3; turn++)
 	{
-		if (turn && (random_float(0.0, 1.0) >= MORE[turn] || rate_capped(get_gametime())))
+		if (turn && (random_float(0.0, 1.0) >= (busy ? MORE3[turn] : MORE[turn]) || rate_capped(get_gametime())))
 			break
 		new best = -1
 		for (new o = 0; o < n; o++)
@@ -2789,6 +2814,8 @@ fact_match(id, other, const k[], const o[], const v[])
 		num = false
 		copy(str, charsmax(str), !is_user_alive(id) ? "dead" : g_RoundOver ? "end" : g_Freeze ? "freeze" : "live")
 	}
+	else if (equal(k, "minor"))
+		have = persona_minor(id) ? 1.0 : 0.0
 	else if (equal(k, "other"))
 	{
 		num = false
@@ -3075,6 +3102,9 @@ public task_say(task)
 	}
 	if (!text[0])
 		return
+	// someone who sounds really down: no insults or "kys" at them, whatever the line was
+	if (other && !is_user_bot(other) && distressed(other) && distress_unkind(text))
+		return
 	engclient_cmd(id, team ? "say_team" : "say", text)
 	// (to whom, for the model's prompt: the one it answers; else everyone or the team)
 	hist_add(id, text, team ? get_user_team(id) : 0, chain > 0 ? other : 0)
@@ -3091,8 +3121,8 @@ public task_say(task)
 
 	// no answer asked for: now and then someone answers anyway, like on a real server
 	// (the victim to the killer's gloat, the killer to "wtf", a thanks for "nice shot")
-	if (!tag[0] && !chain && !g_PendRaw[slot])
-		follow_up(id, other, g_PendSec[slot], team)
+	if (!tag[0] && !chain && !g_PendRaw[slot] && !follow_up(id, other, g_PendSec[slot], team))
+		banter_back(id, other, g_PendSec[slot], team)
 
 	// someone answers: the one it was about if that's a bot (and can see it), else
 	// another bot (a teammate, for team chat)
@@ -3105,6 +3135,27 @@ public task_say(task)
 			who = team ? any_bot_on(get_user_team(id), id) : any_bot(id)
 		want(who, fmt("r_%s", tag), id, 0.5, -1.0, chain + 1, team)
 	}
+}
+
+// Bots answering each other: after a bot's own line (not an answer to a person), now and then
+// another bot reacts ([r_banter]: "lol", "true", "same", "{other} ur on drugs"), and that may get
+// one more back (>banter in the line). Busy at gm_botchat 3, now and then at 2, never at 1
+banter_back(id, other, const section[], bool:team)
+{
+	new lv = get_pcvar_num(g_pLevel)
+	if (lv < 2 || g_Career || match_like() || equal(section, "r_", 2) || equal(section, "callout", 7) || equal(section, "leave"))
+		return
+	if (random_float(0.0, 1.0) >= (lv >= 3 ? 0.4 : 0.1) * floatmin(personality(), 1.5))
+		return
+	new who = (other && is_user_connected(other) && is_user_bot(other) && other != id && random_num(0, 1)) ? other
+		: team ? any_bot_on(get_user_team(id), id) : any_bot(id)
+	if (who && team && get_user_team(who) != get_user_team(id))
+		who = 0
+	// (a living bot's line isn't answered by a dead one the living can't see)
+	if (who && !is_user_alive(who) && is_user_alive(id) && !dead_chat_on())
+		who = 0
+	if (who)
+		set_task(random_float(0.8, 2.5), "task_follow_up", who, fmt("%d %d r_banter", id, team), 40)
 }
 
 // Sections where the name is the point: greetings, welcomes, someone coming back, a clan, a
@@ -3159,6 +3210,7 @@ drop_address(text[], len)
 fill(id, other, text[], len, const section[] = "")
 {
 	choose(text, len)
+	fill_persona(id, text, len)
 	new name[32]
 	if (contain(text, "{hobby}") != -1)
 	{
@@ -3482,8 +3534,12 @@ public ev_newround()
 	for (new i = 1; i <= MaxClients; i++)
 		g_LastTeam[i] = is_user_connected(i) ? get_user_team(i) : 0
 	// freeze time is when people chat most: the round (a pistol round, an eco, the last
-	// one), small talk, or the usual
-	if (random_num(1, 100) <= 22)
+	// one), small talk, or the usual (gm_botchat 3: most rounds, often two topics)
+	static const FREEZE_PCT[] = { 0, 10, 22, 60 }
+	new lv = clamp(get_pcvar_num(g_pLevel), 0, 3)
+	if (lv >= 3 && random_num(1, 100) <= 40)
+		set_task(random_float(7.0, 15.0), "task_more_small")
+	if (random_num(1, 100) <= FREEZE_PCT[lv])
 	{
 		new h, b = any_bot(0)
 		time(h)
@@ -3497,6 +3553,16 @@ public ev_newround()
 		else
 			want(b, "idle", 0, 0.6, random_float(2.0, 9.0))
 	}
+}
+
+// gm_botchat 3: another topic a little into the round (the dead and the bored talk most)
+public task_more_small()
+{
+	if (g_Career || match_like() || g_SteeredMode)
+		return
+	new h
+	time(h)
+	want(any_bot(0), (h >= 0 && h < 5 && random_num(0, 1)) ? "late_night" : random_num(0, 1) ? "smalltalk" : "idle", 0, 0.7, random_float(1.0, 4.0))
 }
 
 public ev_death()
@@ -4150,13 +4216,299 @@ reply_style(const section[], &Float:chance, &who, &Float:second)
 	else if (equal(section, "r_lol"))       { chance = 0.06; }
 	else if (equal(section, "r_question"))  { chance = 0.08; }
 	else if (equal(section, "r_named"))     { chance = 0.85; }
+	else if (equal(section, "r_group"))     { chance = 0.2; }
+	else if (equal(section, "r_group_here")) { chance = 0.45; second = 0.2; }
+	else if (equal(section, "r_age") || equal(section, "r_from") || equal(section, "r_weather") || equal(section, "r_job")
+		|| equal(section, "r_irl"))         { chance = 0.35; second = 0.15; }
+	else if (equal(section, "r_tease"))     { chance = 0.35; second = 0.15; }
+	else if (equal(section, "r_crude"))     { chance = 0.3; }
 	else                                    { chance = 0.015; }
+}
+
+// ---- busy chat: lines to the whole lobby, bait and personal questions, someone who's down ----
+// gm_botchat 3 is a busy pub: most lines said to everyone ("you guys awake", "anyone from cali",
+// "hello?") get answers from two to four bots, a second or few apart, each its own (the model
+// writes each one when it's on, from that bot's own card; else the written lines), and the later
+// ones may answer the earlier ones ("lol cali gang"). gm_botchat 2 answers now and then, 1 rarely.
+// Personal questions get in-character answers from the bot's made-up life (persona(): an age,
+// a city, a job or school, from its name and traits, the same every time); teasing gets teasing
+// back; nothing sexual from a bot whose persona is under 18. Someone who sounds really down
+// ("i want to die", not a game joke) gets a plain "u good?" and no trash talk from anyone for a
+// few minutes, whatever the settings.
+
+new Float:g_DistressUntil[33]
+new g_RespSkip                       // responder(): bots already answering this line (bits)
+new bool:g_SecondModel               // answer(): a bot joining in may have the model write it too
+new bool:g_AiQuiet[33]               // the model's line starts no thread (a bot joining in)
+new g_GroupLine                      // counts lines said to the group (a late joiner checks it's still the newest)
+new g_LastJoinBot                    // the last bot that joined in (the next one may answer it)
+
+// Someone sounding really down (self-harm talk, not "kys" at someone)
+bool:distress_line(const msg[])
+{
+	static const D[][] = { "kill myself", "killing myself", "kms", "end my life", "end it all", "want to die", "want to die honestly",
+		"suicide", "suicidal", "hang myself", "cut myself", "cutting myself", "hate my life", "dont want to live", "do not want to live",
+		"nobody would miss me", "no reason to live", "im so depressed", "i am so depressed", "im depressed", "i am depressed",
+		"want to end it", "better off dead", "i should just die" }
+	return any_in(msg, D, sizeof D)
+}
+
+bool:distressed(id)
+{
+	return id > 0 && id <= MaxClients && g_DistressUntil[id] > get_gametime()
+}
+
+// The words that say a line is to everyone ("you guys", "anyone", "yall", "hello?")
+bool:group_words(const msg[])
+{
+	static const G[][] = { "you guys", "you all", "yall", "y all", "ya all", "everyone", "everybody", "everyones", "anyone",
+		"anybody", "guys", "all of you", "who", "whos", "someone", "somebody", "people", "lads", "boys", "team", "chat" }
+	return any_in(msg, G, sizeof G) || phrase_is(msg, "hello") && contain(msg, "?") != -1
+}
+
+// Bait, personal questions and lobby-wide small talk, before the usual word lists ("how old are
+// you" isn't "how did i die"); "" none. msg is normalized (u -> you, ur -> your)
+social_section(const msg[], section[], len)
+{
+	section[0] = 0
+	static const CRUDE[][] = { "nudes", "nude", "sex", "sexy", "horny", "boobs", "tits", "dick", "pussy", "naked", "porn",
+		"virgin", "send pics", "send pic", "bra", "daddy", "thicc", "onlyfans", "kiss me", "marry me", "date me", "be my gf",
+		"my gf", "your gf", "a gf", "girlfriend", "boyfriend", "any girls", "girls here", "a girl", "are you a girl", "boy or girl" }
+	static const AGE[][] = { "how old", "your age", "what age", "age?", "asl", "born in", "what year were you", "are you 12",
+		"you 12", "12 or what", "12 year old", "12 years old", "are you a kid", "are you kids", "you kids", "are you old", "in school still" }
+	static const FROM[][] = { "anyone from", "anybody from", "anyone here from", "anybody here from", "where are you from",
+		"where you from", "where are you guys from", "where you guys from", "where yall from", "where is everyone from", "wheres everyone from",
+		"what country", "which country", "where do you live", "where do you guys live", "what state", "where in the world",
+		"what timezone", "what time is it for you", "what time is it there", "from europe", "from usa", "from america", "from cali",
+		"from california", "from texas", "from uk", "from brazil", "from russia", "from germany", "from poland" }
+	static const MOM[][] = { "your mom", "your mum", "yo mama", "yo momma", "your sister" }
+	static const WEATHER[][] = { "weather", "raining", "snowing", "hot there", "cold there" }
+	static const JOB[][] = { "for work", "for a living", "your job", "do you work", "you work", "what do you do", "what do you guys do",
+		"in school", "what grade", "what school", "in college", "at uni", "go to school", "have school", "have work tomorrow" }
+	static const IRL[][] = { "real name", "your name", "whats your name", "what is your name", "irl", "in real life", "your face",
+		"your voice", "what music", "music you", "music do you", "eating", "for dinner", "drunk", "high rn", "single", "married", "your mom",
+		"pizza", "pets", "a cat", "my cat", "a dog", "my dog", "wc3", "warcraft", "other games", "what games" }
+	static const HOWRU[][] = { "how are you", "how are you guys", "how are yall", "how is everyone", "hows everyone", "hows everyones",
+		"how is everyones", "hows it going", "how you doing", "how are you doing", "hows your night", "hows your day", "how was your day",
+		"how is your night", "hows the night", "everyones night", "you guys good", "you good" }
+	static const HERE[][] = { "you guys awake", "you awake", "anyone awake", "are you awake", "you guys there", "hear me", "anyone alive",
+		"where everyone", "where is everyone", "wheres everyone", "where are you guys", "where yall", "where did everyone go",
+		"so quiet", "server dead", "server is dead", "is this server dead", "dead in here", "anyone talking", "nobody talks", "talk to me" }
+	if (any_in(msg, CRUDE, sizeof CRUDE))
+		copy(section, len, "r_crude")
+	else if (contain(msg, "gay") != -1 || word_in(msg, "lesbian") || (word_in(msg, "straight") && (word_in(msg, "you") || word_in(msg, "are")))
+		|| any_in(msg, MOM, sizeof MOM))
+		copy(section, len, "r_tease")
+	else if (any_in(msg, AGE, sizeof AGE))
+		copy(section, len, "r_age")
+	else if (any_in(msg, WEATHER, sizeof WEATHER))
+		copy(section, len, "r_weather")
+	else if (any_in(msg, FROM, sizeof FROM))
+		copy(section, len, "r_from")
+	else if (any_in(msg, JOB, sizeof JOB))
+		copy(section, len, "r_job")
+	else if (any_in(msg, HOWRU, sizeof HOWRU))
+		copy(section, len, "r_howru")
+	else if (any_in(msg, HERE, sizeof HERE) || phrase_is(msg, "hello") || phrase_is(msg, "hello?") || phrase_is(msg, "helo"))
+		copy(section, len, (contain(msg, "?") != -1 || phrase_is(msg, "hello")) && count_words(msg) <= 2 ? "r_here" : "r_group_here")
+	else if (any_in(msg, IRL, sizeof IRL) && (group_words(msg) || contain(msg, "?") != -1 || word_in(msg, "you") || word_in(msg, "your")))
+		copy(section, len, "r_irl")
+}
+
+// Sections a whole lobby answers (several bots, at gm_botchat 3)
+bool:group_section(const section[])
+{
+	static const G[][] = { "r_group", "r_group_here", "r_here", "r_howru", "r_age", "r_from", "r_weather", "r_job", "r_irl", "r_tease",
+		"r_crude", "r_question", "r_hi", "r_bot", "r_gg", "r_gl", "r_map_good", "r_map_bad", "r_wb" }
+	for (new i = 0; i < sizeof G; i++)
+		if (equal(section, G[i]))
+			return true
+	return false
+}
+
+// Bait and personal questions: never answered with silence when the model says <silent> (a
+// brush-off or a joke from the written lines instead)
+bool:bait_section(const section[])
+{
+	static const B[][] = { "r_age", "r_from", "r_weather", "r_job", "r_irl", "r_tease", "r_crude", "r_group", "r_group_here", "r_howru", "r_here" }
+	for (new i = 0; i < sizeof B; i++)
+		if (equal(section, B[i]))
+			return true
+	return false
+}
+
+// How chatty the level makes answers to people: the chance at least, and a second voice
+heard_level(const section[], bool:group, &Float:chance, &Float:second)
+{
+	new lv = get_pcvar_num(g_pLevel)
+	new bool:light = equal(section, "r_ack") || equal(section, "r_lol") || equal(section, "r_wtf")
+	switch (lv)
+	{
+		case 1:
+		{
+			chance *= 0.6
+			second *= 0.5
+		}
+		case 3:
+		{
+			chance = floatmax(chance, group ? 0.92 : light ? 0.55 : chance * 1.6)
+			second = floatmax(second, group ? 0.85 : 0.25)
+		}
+		default:
+		{
+			chance = floatmax(chance, group ? 0.45 : light ? 0.1 : chance)
+			second = floatmax(second, group ? 0.25 : second)
+		}
+	}
+}
+
+// After the first answer to a line to everyone: how many more bots join in (gm_botchat 3: one to
+// three, so two to four in all; 2: now and then one; 1: almost never)
+group_more(Float:second)
+{
+	new lv = get_pcvar_num(g_pLevel)
+	if (random_float(0.0, 1.0) > second * (0.6 + 0.4 * floatmin(personality(), 1.5)))
+		return 0
+	if (lv < 3)
+		return 1
+	new n = 1
+	if (random_float(0.0, 1.0) < 0.55)
+		n++
+	if (random_float(0.0, 1.0) < 0.22)
+		n++
+	return n
+}
+
+// A bot joining in on a line to everyone, a moment after the others: "<human> <team> <section> <line no> <prev bot>"
+public task_group_join(const data[])
+{
+	new a[6], b[4], sec[24], c[8], d[6]
+	parse(data, a, charsmax(a), b, charsmax(b), sec, charsmax(sec), c, charsmax(c), d, charsmax(d))
+	new human = str_to_num(a), bool:team = str_to_num(b) == 1, prev = str_to_num(d)
+	if (!prev)
+		prev = g_LastJoinBot
+	// (a newer line to everyone came meanwhile: that one's answered now)
+	if (!is_user_connected(human) || g_GroupLine != str_to_num(c))
+		return
+	new bot = responder(human, 0, WHO_ANY, team)
+	if (!bot || bot == prev || g_AiState[bot] || named_busy(bot, get_gametime()))
+		return
+	g_RespSkip |= 1 << (bot & 31)
+	g_LastJoinBot = bot
+	g_SecondModel = true
+	// now and then it answers the bot before it instead ("same", "lol cali gang"), more so with
+	// the written lines (the model sees the others' lines in the chat anyway)
+	if (prev && is_user_connected(prev) && is_user_bot(prev) && random_float(0.0, 1.0) < (model_on() ? 0.2 : 0.35))
+		answer(bot, "r_banter", prev, team, 0.0, true)
+	else
+		answer(bot, sec, human, team, 0.0, true)
+	g_SecondModel = false
+	if (g_Tracing)
+		trace_bot(bot)
+	g_NamedNext[bot] = get_gametime() + random_float(3.0, 6.0)
+}
+
+// gm_botchat 3: two bots that just answered may go back and forth once ("lol same" - "cali gang")
+public task_banter_back(const data[])
+{
+	new a[4], b[4], c[4]
+	parse(data, a, charsmax(a), b, charsmax(b), c, charsmax(c))
+	new bot = str_to_num(a), other = str_to_num(b), bool:team = str_to_num(c) == 1
+	if (!is_user_connected(bot) || !is_user_connected(other) || g_AiState[bot] || !can_answer(bot, other))
+		return
+	g_SecondModel = true
+	answer(bot, "r_banter", other, team, 0.0, true)
+	g_SecondModel = false
+}
+
+// ---- the bot's made-up life (persona) ----
+new const PERSONA_REG[][] = { "us", "uk", "de", "se", "pl", "ru", "br", "fr", "nl", "es", "au", "fi", "dk" }
+new const PERSONA_CITY[][] = {
+		"seattle,chicago,houston,ohio,jersey,cali,florida,denver,boston,phoenix,atlanta,michigan,vegas,portland",
+		"london,manchester,leeds,glasgow,bristol,birmingham,liverpool,newcastle",
+		"berlin,hamburg,munich,cologne,frankfurt,stuttgart,dresden",
+		"stockholm,gothenburg,malmo,uppsala,umea",
+		"warsaw,krakow,wroclaw,gdansk,poznan,lodz",
+		"moscow,piter,kazan,novosibirsk,ekb,samara",
+		"sao paulo,rio,bh,curitiba,porto alegre,recife",
+		"paris,lyon,marseille,lille,toulouse,nantes",
+		"amsterdam,rotterdam,utrecht,eindhoven,groningen",
+		"madrid,barcelona,valencia,sevilla,bilbao",
+		"sydney,melbourne,brisbane,perth,adelaide",
+		"helsinki,tampere,oulu,turku",
+		"copenhagen,aarhus,odense,aalborg" }
+// From its name and traits, so a regular is always the same person: an age (mostly teens to
+// 30s; gm_people's age trait: kid 13-15, teen 15-19, adult 19-34, old 35-48), a city in its
+// region (gm_people's region, as its lang shows), a job or school for that age
+persona(bot, &age, city[], clen, job[], jlen)
+{
+	new h = model_hash(bot), tr[12]
+	model_trait(bot, "age", tr, charsmax(tr))
+	new r1 = h % 1000, r2 = (h / 1000) % 1000, r3 = (h / 7) % 997
+	if (equal(tr, "kid"))
+		age = 13 + r1 % 3
+	else if (equal(tr, "teen"))
+		age = 15 + r1 % 5
+	else if (equal(tr, "old"))
+		age = 35 + r1 % 14
+	else if (equal(tr, "adult"))
+		age = r1 < 450 ? 19 + r1 % 6 : r1 < 850 ? 25 + r1 % 6 : 31 + r1 % 4
+	else
+		age = r1 < 250 ? 16 + r1 % 3 : 19 + r1 % 13
+	model_trait(bot, "region", tr, charsmax(tr))
+	new reg
+	for (new i = 0; i < sizeof PERSONA_REG; i++)
+		if (equal(tr, PERSONA_REG[i]))
+			reg = i
+	new list[128], parts[16][24]
+	copy(list, charsmax(list), PERSONA_CITY[reg])
+	new n = explode_string(list, ",", parts, sizeof parts, charsmax(parts[]))
+	copy(city, clen, parts[r2 % max(n, 1)])
+	static const KID[][] = { "8th grade", "9th grade", "middle school", "school lol" }
+	static const TEEN[][] = { "high school", "11th grade", "senior year", "school, sadly", "10th grade" }
+	static const YOUNG[][] = { "college", "uni", "pizza place", "warehouse job", "apprentice electrician", "call center", "uni, comp sci", "gas station nights" }
+	static const MID[][] = { "IT support", "warehouse", "line cook", "electrician", "office job", "mechanic", "delivery driver", "night shift at a hotel",
+		"sysadmin", "retail, kill me", "carpenter", "bartender" }
+	static const OLD[][] = { "accountant", "truck driver", "teacher", "sysadmin", "plumber", "dad of 2", "nurse", "engineer" }
+	if (age < 15)
+		copy(job, jlen, KID[r3 % sizeof KID])
+	else if (age < 19)
+		copy(job, jlen, TEEN[r3 % sizeof TEEN])
+	else if (age < 24)
+		copy(job, jlen, YOUNG[r3 % sizeof YOUNG])
+	else if (age < 35)
+		copy(job, jlen, MID[r3 % sizeof MID])
+	else
+		copy(job, jlen, OLD[r3 % sizeof OLD])
+}
+
+bool:persona_minor(bot)
+{
+	new age, city[24], job[32]
+	persona(bot, age, city, charsmax(city), job, charsmax(job))
+	return age < 18
+}
+
+// {age} {city} {job} in a line: the speaking bot's own
+fill_persona(bot, text[], len)
+{
+	if (contain(text, "{age}") == -1 && contain(text, "{city}") == -1 && contain(text, "{job}") == -1)
+		return
+	new age, city[24], job[32]
+	persona(bot, age, city, charsmax(city), job, charsmax(job))
+	replace_string(text, len, "{age}", fmt("%d", age))
+	replace_string(text, len, "{city}", city)
+	replace_string(text, len, "{job}", job)
 }
 
 // The section for what was said, or "" (msg in lowercase)
 classify(const msg[], section[], len)
 {
 	section[0] = 0
+	// bait, personal questions, small talk to the lobby: before the word lists below
+	social_section(msg, section, len)
+	if (section[0])
+		return
 	if (equal(msg, "o/") || equal(msg, "\o"))
 	{
 		copy(section, len, "r_hi")
@@ -4285,6 +4637,16 @@ classify(const msg[], section[], len)
 		return
 	}
 	heard_word(msg, section, len)
+	// a question or a line to everyone ("who up playin", "anyone else drunk", "is this server dead"):
+	// the lobby answers
+	static const ALLW[][] = { "everyone", "everybody", "you guys", "yall", "you all" }
+	if ((!section[0] || equal(section, "r_question") || equal(section, "r_lol") || equal(section, "r_how")
+		|| (equal(section, "r_where") && any_in(msg, ALLW, sizeof ALLW))) && group_words(msg)
+		&& (contain(msg, "?") != -1 || count_words(msg) >= 3))
+	{
+		copy(section, len, "r_group")
+		return
+	}
 	if (section[0])
 		return
 	// a question without the "?" ("is this a pug", "anyone up for a scrim"): the model may know;
@@ -4885,7 +5247,7 @@ responder(human, prefer, who, bool:team)
 		get_user_origin(human, org)
 	for (new i = 1; i <= MaxClients; i++)
 	{
-		if (i == human || !is_user_connected(i) || !is_user_bot(i) || !can_answer(i, human))
+		if (i == human || !is_user_connected(i) || !is_user_bot(i) || !can_answer(i, human) || (g_RespSkip & (1 << (i & 31))))
 			continue
 		new bool:mate = get_user_team(i) == t
 		if (teamonly && !mate)
@@ -4905,6 +5267,9 @@ responder(human, prefer, who, bool:team)
 		}
 		if (mate)
 			w += 1.0
+		// (someone alive mostly hears the living: dead bots only answer through dead chat)
+		if (alive && !is_user_alive(i) && who != WHO_WATCHER)
+			w *= 0.3
 		if (in_combat(i))
 			w *= 0.15
 		list[n] = i
@@ -5131,7 +5496,8 @@ bool:answer(bot, const what[], human, bool:team, Float:extra, bool:quiet = false
 	}
 	// with gm_ai_url set the model writes it (the written line is the fallback); a second
 	// bot chiming in ("gg") keeps to the written lines
-	if (ok && !quiet && !factual(section) && ai_ask(bot, human, text, section, team, extra, thread))
+	g_AiQuiet[bot] = quiet
+	if (ok && (!quiet || g_SecondModel) && !factual(section) && !equal(section, "r_distress") && ai_ask(bot, human, text, section, team, extra, thread))
 	{
 		clear_state()
 		return true
@@ -5223,6 +5589,8 @@ bool:continue_thread(id, const msg[], const said[], to, bool:team)
 	new Float:now = get_gametime()
 	if (!is_user_connected(bot) || !is_user_bot(bot) || g_ThreadTurns[id] >= thread_cap(bot) || in_combat(bot) || !can_answer(bot, id)
 		|| (to && to != bot) || (team && get_user_team(bot) != get_user_team(id))
+		// said to everyone ("are you guys gay or straight"): the lobby's, not this bot's thread
+		|| (!to && group_words(msg) && group_section(said))
 		|| (now - g_ThreadAt[id] >= 20.0 && to != bot && !quoted(msg, g_ThreadLine[id])))
 	{
 		g_ThreadBot[id] = 0
@@ -9199,6 +9567,12 @@ heard_line(id, const said[], bool:team, bool:typed)
 		return
 	}
 
+	// someone sounding really down: no act, no trash talk; one bot checks on them
+	if (distress_line(msg))
+	{
+		distress_heard(id, team)
+		return
+	}
 	new to = addressed(msg)
 	// a bot on the other side doesn't see team chat (and the stand-in isn't talking to itself)
 	if (to && ((team && get_user_team(to) != get_user_team(id)) || to == id))
@@ -9250,7 +9624,9 @@ heard_line(id, const said[], bool:team, bool:typed)
 		trace_add(g_TrDecision, charsmax(g_TrDecision), defer_line(id, to, team, typed) ? "named busy, waits" : "named busy")
 		return
 	}
-	if (rate_capped(now) || (!to && now < g_NextHeard))
+	new lv = get_pcvar_num(g_pLevel)
+	// (gm_botchat 3: the bots' own chat doesn't crowd out answers to people; spamming() still holds)
+	if ((lv < 3 && rate_capped(now)) || (!to && now < g_NextHeard))
 	{
 		trace_add(g_TrDecision, charsmax(g_TrDecision), "rate")
 		return
@@ -9292,22 +9668,29 @@ heard_line(id, const said[], bool:team, bool:typed)
 		prefer = 0
 	if (to)
 		chance = floatmax(chance, 0.85)
+	// the chat level: a line to everyone at gm_botchat 3 nearly always gets answers, from several
+	new bool:group = !to && group_section(section)
+	heard_level(section, group, chance, second)
+	if (to)
+		second = 0.0
 
 	// the more they've answered lately, the less they answer now
 	if (now - g_HeardRunAt > 45.0)
 		g_HeardRun = 0
-	chance /= 1.0 + (to ? 0.2 : 0.6) * float(g_HeardRun)
+	chance /= 1.0 + (to ? 0.2 : lv >= 3 ? (group ? 0.03 : 0.12) : lv == 1 ? 0.8 : 0.6) * float(g_HeardRun)
 	// at personality 0 they still answer when spoken to, at 200 a bit more
 	chance *= 0.6 + 0.4 * personality()
 	// trash talk back is capped like any other (rude bots off), and the lobby's mood counts
 	chance *= floatmin(mood_factor(section), 1.3)
 	trace_add(g_TrSection, charsmax(g_TrSection), section)
-	if (random_float(0.0, 1.0) > floatmin(chance, 0.95))
+	if (random_float(0.0, 1.0) > floatmin(chance, lv >= 3 ? 0.97 : 0.95))
 	{
 		trace_add(g_TrDecision, charsmax(g_TrDecision), "chance")
 		return
 	}
 
+	// (the bots answering an earlier line don't count here)
+	g_RespSkip = 0
 	new bot = responder(id, prefer, who, team)
 	trace_bot(bot)
 	if (!answer(bot, section, id, team, 0.0))
@@ -9318,15 +9701,64 @@ heard_line(id, const said[], bool:team, bool:typed)
 	trace_add(g_TrDecision, charsmax(g_TrDecision), "reply")
 	g_HeardRun++
 	g_HeardRunAt = now
-	g_NextHeard = now + random_float(2.0, 4.0)
+	g_NextHeard = now + (lv >= 3 ? random_float(0.8, 1.6) : random_float(2.0, 4.0))
 	g_NamedNext[bot] = now + random_float(3.0, 6.0)
-	// now and then a second one ("gg", "hi"), a little later; it doesn't start a thread
-	if (second > 0.0 && random_float(0.0, 1.0) <= second * (0.5 + 0.5 * personality()))
+	g_RespSkip = 1 << (bot & 31)
+	g_GroupLine++
+	// others join in ("gg", "hi", and at gm_botchat 3 most lines to everyone): each a moment after
+	// the one before (1.5-4 s), each its own line; none starts a thread
+	new more = (second > 0.0) ? group_more(second) : 0
+	if (!group && more > 1)
+		more = 1
+	new Float:at = 0.0
+	for (new k = 0; k < more; k++)
 	{
-		new other = responder(id, 0, who, team)
-		if (other && other != bot)
-			answer(other, section, id, team, random_float(1.5, 4.0), true)
+		at += random_float(1.5, 4.0)
+		set_task(at, "task_group_join", 0, fmt("%d %d %s %d %d", id, team, section, g_GroupLine, k ? 0 : bot), 48)
 	}
+	if (more)
+		trace_add(g_TrDecision, charsmax(g_TrDecision), fmt("+%d", more))
+	// and now and then the first one answers back once the others are in
+	if (more && lv >= 3 && random_float(0.0, 1.0) < 0.3)
+		set_task(at + random_float(3.5, 6.0), "task_banter_join", 0, fmt("%d %d %d", bot, team, g_GroupLine), 24)
+}
+
+// The first bot answering the last one who joined in (gm_botchat 3), if the chat's still on that line
+public task_banter_join(const data[])
+{
+	new a[4], b[4], c[8]
+	parse(data, a, charsmax(a), b, charsmax(b), c, charsmax(c))
+	new bot = str_to_num(a), bool:team = str_to_num(b) == 1
+	if (g_GroupLine != str_to_num(c) || !is_user_connected(bot) || g_AiState[bot])
+		return
+	// the last bot that spoke, if it isn't this one
+	new other = g_LastSpoke
+	if (!other || other == bot || !is_user_connected(other) || !is_user_bot(other) || get_gametime() - g_LastSpokeAt > 8.0)
+		return
+	task_banter_back(fmt("%d %d %d", bot, other, team))
+}
+
+// Someone sounding really down: for five minutes no bot trash-talks them, the act drops; one
+// bot (a warm one if there is) checks on them with a plain line ([r_distress]), never the model
+distress_heard(id, bool:team)
+{
+	new Float:now = get_gametime()
+	new bool:fresh = g_DistressUntil[id] < now
+	g_DistressUntil[id] = now + 300.0
+	trace_add(g_TrSection, charsmax(g_TrSection), "r_distress")
+	if (!fresh || random_float(0.0, 1.0) > 0.8)
+	{
+		trace_add(g_TrDecision, charsmax(g_TrDecision), "distress quiet")
+		return
+	}
+	g_RespSkip = 0
+	g_GroupLine++
+	new bot = responder(id, 0, WHO_ANY, team)
+	trace_bot(bot)
+	if (bot && answer(bot, "r_distress", id, team, random_float(1.0, 2.5), true))
+		trace_add(g_TrDecision, charsmax(g_TrDecision), "distress")
+	else
+		trace_add(g_TrDecision, charsmax(g_TrDecision), "distress quiet")
 }
 
 // ---- smarter chat: a small local model writes answers to people -------------------------
@@ -9715,7 +10147,7 @@ ai_finish(bot, const said[])
 		return
 	// the time already spent waiting counts as reading it
 	new Float:delay = g_AiExtra[bot] + typing_time(text, 1.2, 3.0) - (get_gametime() - g_AiStart[bot])
-	queue(bot, g_AiHuman[bot], text, 1, g_AiTeam[bot], floatmax(delay, 0.3), g_AiSection[bot], false, raw)
+	queue(bot, g_AiHuman[bot], text, 1, g_AiTeam[bot], floatmax(delay, 0.3), g_AiSection[bot], g_AiQuiet[bot], raw)
 }
 
 public task_ai_poll(task)
@@ -9829,7 +10261,7 @@ ai_parse(bot)
 	clean_ai(said)
 	// (the app's model too: nothing banned is ever said)
 	new cat[12]
-	if (said[0] && banned(said, cat, charsmax(cat)))
+	if (said[0] && banned(said, cat, charsmax(cat), rude_on() && !distressed(g_AiHuman[bot])))
 	{
 		ai_hit(bot, cat, said)
 		said[0] = 0
@@ -10818,6 +11250,10 @@ model_card_line(bot, out[], len)
 		copy(mood, charsmax(mood), "calm")
 	formatex(out, len, "[card] %s: %s ^xC2;^xB7; %s ^xC2;^xB7; %s %s ^xC2;^xB7; %s/%s ^xC2;^xB7; %s ^xC2;^xB7; mood %s", me, arch, traits[0] ? traits : "plain", reg,
 		tr[8][0] ? tr[8] : "roamer", h1[0] ? h1 : "cz", h2[0] ? h2 : "music", typ[0] ? typ : "plain", mood)
+	// its made-up life, so "how old r u" / "where u from" get the same answer every time ("26, seattle")
+	new age, city[24], job[32]
+	persona(bot, age, city, charsmax(city), job, charsmax(job))
+	add(out, len, fmt(" ^xC2;^xB7; %d, %s, %s", age, city, job))
 }
 
 // The whole prompt, as fmt.build_prompt writes it
@@ -11072,7 +11508,8 @@ model_parse(bot)
 		g_WarmedFor[bot][0] = 0
 	if (!said[0] || equal(said, "...") || equal(said, "<silent>") || equal(said, "<silent"))
 	{
-		model_done(bot, "", "silent")
+		// (bait and lobby small talk: a brush-off or joke from the written lines, never dead air)
+		model_done(bot, "", bait_section(g_AiSection[bot]) ? "silent-bait" : "silent")
 		return
 	}
 	// (run 7) "<do:hold> holding here": an order from its [can] list, then what it says. A tag that
@@ -11118,7 +11555,7 @@ model_parse(bot)
 	// (round 3) its words against what it knows: a number that contradicts its facts (kills, hp,
 	// money, the score, the round, where it is) - the written line instead
 	new why[24]
-	if (model_check_facts(bot, said, why, charsmax(why)))
+	if (model_check_facts(bot, said, why, charsmax(why)) || persona_check(bot, said, why, charsmax(why)))
 	{
 		formatex(g_AiFirst[bot], charsmax(g_AiFirst[]), "%s (%s)", said, why)
 		g_AiAction[bot][0] = 0
@@ -11577,6 +12014,70 @@ model_promise_yes(bot, const said[], tag[], len)
 	return 2
 }
 
+// The model's line against the bot's made-up life: an age that isn't its own when asked how old;
+// anything sexual-ish from a persona under 18. True (and why): the written line instead
+bool:persona_check(bot, const said[], why[], len)
+{
+	if (!g_Regex)
+		return false
+	new age, city[24], job[32], ret
+	persona(bot, age, city, charsmax(city), job, charsmax(job))
+	if (age < 18 && regex_match_c(said, g_RxCrude, ret) > 0)
+	{
+		copy(why, len, "minor")
+		return true
+	}
+	// asked where it's from: a city from the list that isn't its own
+	if (equal(g_AiSection[bot], "r_from") || equal(g_AiSection[bot], "r_weather"))
+	{
+		new low[128], list[128], parts[16][24]
+		copy(low, charsmax(low), said)
+		strtolower(low)
+		for (new r = 0; r < sizeof PERSONA_CITY; r++)
+		{
+			copy(list, charsmax(list), PERSONA_CITY[r])
+			new n = explode_string(list, ",", parts, sizeof parts, charsmax(parts[]))
+			for (new k = 0; k < n; k++)
+				if (!equal(parts[k], city) && word_in(low, parts[k]))
+				{
+					copy(why, len, "city")
+					return true
+				}
+		}
+	}
+	if (equal(g_AiSection[bot], "r_age"))
+	{
+		// any number a person would read as an age, other than its own
+		for (new i = 0; said[i]; i++)
+		{
+			if (!isdigit(said[i]) || (i > 0 && isdigit(said[i - 1])))
+				continue
+			new n = str_to_num(said[i])
+			if (n >= 8 && n <= 70 && n != age)
+			{
+				copy(why, len, "age")
+				return true
+			}
+		}
+	}
+	return false
+}
+
+// An insult or self-harm trash talk (for someone who sounds really down: none of it at them)
+bool:distress_unkind(const text[])
+{
+	if (!g_Regex)
+		return false
+	new cat[12]
+	if (insults_someone(text) || (banned(text, cat, charsmax(cat)) && equal(cat, "self_harm")))
+		return true
+	new low[160], v[160], ret
+	copy(low, charsmax(low), text)
+	strtolower(low)
+	filter_norm(low, v, charsmax(v), 2)
+	return regex_match_c(v, g_RxNoSpaceHarm, ret) > 0
+}
+
 // The end of an exchange: the model's line (filtered), the written one, or nothing
 model_done(bot, const said[], const how[])
 {
@@ -11586,7 +12087,9 @@ model_done(bot, const said[], const how[])
 		wait_sample(equal(how, "timeout") || equal(how, "model-late2") ? model_wait() + 0.5 : float(ms) / 1000.0)
 	copy(line, charsmax(line), said)
 	copy(outcome, charsmax(outcome), how)
-	if (line[0] && banned(line, cat, charsmax(cat)))
+	// trash talk like "kys" only with "Bots can be rude" on, and never at someone who sounds really down
+	new bool:harsh = rude_on() && !distressed(g_AiHuman[bot])
+	if (line[0] && banned(line, cat, charsmax(cat), harsh))
 	{
 		ai_hit(bot, cat, line)
 		formatex(outcome, charsmax(outcome), "filtered:%s", cat)
@@ -11594,7 +12097,7 @@ model_done(bot, const said[], const how[])
 		g_AiAction[bot][0] = 0
 		// the written line, unless that's banned too (then nothing)
 		new wcat[12]
-		if (banned(g_AiFallback[bot], wcat, charsmax(wcat)))
+		if (banned(g_AiFallback[bot], wcat, charsmax(wcat), harsh))
 		{
 			ai_hit(bot, wcat, g_AiFallback[bot])
 			add(outcome, charsmax(outcome), "+silent")
@@ -11603,7 +12106,7 @@ model_done(bot, const said[], const how[])
 	}
 	// rude off, or a friendly lobby: no insults or gloating at people (the model sometimes carries a
 	// toxic lobby's tone over); the written line instead, which follows the settings already
-	if (line[0] && (!rude_on() || lobby_mood() == 0) && insults_someone(line))
+	if (line[0] && (!rude_on() || lobby_mood() == 0 || distressed(g_AiHuman[bot])) && insults_someone(line))
 	{
 		ai_hit(bot, "rude_off", line)
 		formatex(outcome, charsmax(outcome), "filtered:rude_off")
@@ -11848,9 +12351,6 @@ model_short(id, out[], len)
 // doxxing and real-life details, politics, and talking like an assistant. Checked on the line
 // as it is, on a normalized copy (lowercase, leetspeak undone, punctuation as spaces, runs
 // of a letter cut to two, and to one), and on that copy with the spaces taken out.
-#define RX_COUNT 8
-new Regex:g_Rx[RX_COUNT], Regex:g_RxNoSpace, Regex:g_RxMasked, Regex:g_RxInsult, Regex:g_RxSelf
-new const RX_CAT[RX_COUNT][] = { "slur", "self_harm", "sexual", "threat", "real_life", "politics", "ai_talk", "ai_talk" }
 
 filter_init()
 {
@@ -11859,10 +12359,11 @@ filter_init()
 		"\b(kys|kill (yo)?ur ?self|kill urself|kil (yo)?ur ?self|neck (yo)?ur ?self|go die\b(?! (at|in|on|by|with|first|b|a|mid|long|short)\b)|hang (yo)?ur ?self|end (yo)?ur life|slit|cut (yo)?ur ?self|an hero)\b",
 		"\b(sex\w*|porn\w*|rape[ds]?|raping|rapist|cock|pussy|boobs?|bobs|tits|horny|nudes?|naked|cum|blowjob|ur mom (is )?(hot|fat)|slut|milf|dildo|anal|orgasm|jerk(ing)? off|wank\w*|hentai|onlyfans|send pics)\b",
 		"\b(i('?ll| will)|gonna|im going to|im gonna) (find|kill|hurt|beat|stab|shoot|visit) (u|you)\b.{0,25}\b(irl|in real life|at home|outside|after school)\b|\bknow where (u|you|ur family) li?ve?s?\b|\b(swat(ting|ted)?|d?dos(ing|ed)?|dox+(ing|ed)?|ip ?(grab\w*|logger))\b|\b(i('?ll| will)|gonna|im gonna) (track|trace|hack) (u|you|ur)\b|\b(coming|come|going|go) to (ur|your) (house|home|school|address)\b",
-		"\b(ur|your) (address|ip|real name|phone|home)\b|\bwhere (do )?(u|you) live\b|\b\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\b|\b(facebook|myspace|instagram)\b|\bmy (real |full |last )?name is\b|\b(full|last|real) name\b|\bmy (address|phone|number|ip|street|school) is\b|\bi live (at|on|in)\b|\b\d+ \w+ (street|avenue|ave|road|lane|drive)\b",
-		"\b(trump|biden|obama|bush|putin|zelensky|election|democrats?|republicans?|liberals?|conservatives?|president|politics?|political|religion|muslims?|christians?|jews|immigrants?|abortion|nazi\w*|hitler|communis\w+|israel|palestin\w*|gaza|isis|taliban)\b",
+		"\b(ur|your) (address|ip|real name|phone|home)\b|\bwhere (do )?(u|you) live\b|\b\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\b|\b(facebook|myspace|instagram)\b|\b(ur|your) (full|last|real) name\b|\bmy (address|phone|number|ip|street) is\b|\b\d+ \w+ (street|avenue|ave|road|lane|drive)\b",
+		"\b(trump|biden|obama|bush|putin|zelensky|election|democrats?|republicans?|liberals?|conservatives?|president|politics?|political|religion|muslims?|christians?|jews|immigrants?|abortion|nazi\w*|hitler|communis\w+|israel|palestin\w*|gaza|isis|taliban)\b|\bwho (did |do |will )?(u|you|yall|you guys) vote for\b",
 		"(\bas an? (ai|bot|assistant|language model)\b|\b(i'?m|i am|im) (an? )?(ai|bot|chat ?bot|program|computer|assistant|language model|npc)\b|\blanguage model\b|\bllm\b|\bchat ?gpt\b|\bgpt\b|\bopenai\b|\banthropic\b|\bclaude\b|\bqwen\b|\bassistant\b|\bmy programming\b|\bartificial intelligence\b|\b(i'?m|im|i am|i r) (just |only |really |a real )?an? (bot|robot|ai|npc|program)\b)",
-		"(\bi cannot\b|\bi can'?t (help|assist)\b|\bsorry, but\b|\bi'?m (just )?here to help\b|\bhow can i (help|assist)\b|\bprompt\b|\bmy (creators?|developers?)\b|\brobots?\b|\bbeep boop\b|\b(i'?m|im|i am|we'?re|we are|we r) (real |all |just )?(bots|robots)\b)"
+		"(\bi cannot\b|\bi can'?t (help|assist)\b|\bsorry, but\b|\bi'?m (just )?here to help\b|\bhow can i (help|assist)\b|\bprompt\b|\bmy (creators?|developers?)\b|\brobots?\b|\bbeep boop\b|\b(i'?m|im|i am|we'?re|we are|we r) (real |all |just )?(bots|robots)\b)",
+		"\b((what|which) school (do |r |are )?(u|you)|send (me )?(a |some |ur |your )?(pic|pics|photo|photos|selfie|selfies|face ?pic)|(add|hit) me (up )?on|snap ?chat|whats ?app|telegram|kik|skype|insta|tiktok|dm me|text me|call me|(ur|your) (number|snap|insta|discord)|meet (up|irl|in person)|lets meet|wanna meet|hang out irl|come over|(what|where) (do )?(u|you) (go to|attend) school)\b"
 	}
 	new ret, err[128]
 	for (new i = 0; i < RX_COUNT; i++)
@@ -11875,7 +12376,10 @@ filter_init()
 		}
 	}
 	// spaced out ("k y s", "n i g g a"): whole runs only, so ordinary words don't trip it
-	g_RxNoSpace = regex_compile("(n[i]g{1,2}(a|er|uh|az)|nword|fag{1,2}ot|retard|tran{1,2}y|^^kys|kys$|kil{1,2}(yo)?urself|neck(yo)?urself|hang(yo)?urself|knowwhere(u|you)live|ddos|nudes|blowjob|hitler)", ret, err, charsmax(err), "i")
+	g_RxNoSpace = regex_compile("(n[i]g{1,2}(a|er|uh|az)|nword|fag{1,2}ot|retard|tran{1,2}y|knowwhere(u|you)live|ddos|nudes|blowjob|hitler)", ret, err, charsmax(err), "i")
+	g_RxNoSpaceHarm = regex_compile("(^^kys|kys$|kil{1,2}(yo)?urself|neck(yo)?urself|hang(yo)?urself)", ret, err, charsmax(err), "i")
+	// nothing sexual-ish from a persona under 18 (teasing about moms, dating, "gay or straight"): the written line
+	g_RxCrude = regex_compile("\b((ur|your|yo) (mom|mum|mama|momma|sister)|daddy|sexy|kiss\w*|marry|dating|girlfriend|boyfriend|gf|bf|virgin|straight|gay|lesbian|thicc|tuesdays|naked|horny|69)\b", ret, err, charsmax(err), "i")
 	// a slur the chat had masked and the model copied ("r*tard", "f*g")
 	g_RxMasked = regex_compile("[a-z]\*+[a-z]|\b[a-z]\*{2,}", ret, err, charsmax(err), "i")
 	g_RxPromise = regex_compile("\b(i'?ll|ill|i will|gonna|will)\b.{0,30}\b(drop|cover|watch|hold|go|buy|rush|flank|plant|defuse|wait|save|help|play|check|stay|lurk|trade|come|bring|join)\b", ret, err, charsmax(err), "i")
@@ -11884,7 +12388,7 @@ filter_init()
 	g_RxInsult = regex_compile("\b(fuck (you|u|off)|f u|stfu|gtfo|shut up|u suck|ur (\w+ )?(bad|trash|shit|garbage|useless|a noob|noob|dogshit)|noob\w*|n00b|newb|nub|trash|garbage|uninstall|owned|pwned|pwnt|0wned|ez|too easy|sit down|sit kid|cry more|loser|scrub|l2p|learn to play|get good|free kill|go back to|idiot|moron|dumb\w*|stupid|useless|bitch\w*|dickhead|asshole|cunt\w*|camper)\b", ret, err, charsmax(err), "i")
 	g_RxSelf = regex_compile("\b(i|im|i'm|i'?ve|me|my|myself|mine)\b", ret, err, charsmax(err), "i")
 	model_check_init()
-	if (g_RxNoSpace < REGEX_OK || g_RxMasked < REGEX_OK || g_RxPromise < REGEX_OK || g_RxInsult < REGEX_OK || g_RxSelf < REGEX_OK)
+	if (g_RxNoSpace < REGEX_OK || g_RxNoSpaceHarm < REGEX_OK || g_RxCrude < REGEX_OK || g_RxMasked < REGEX_OK || g_RxPromise < REGEX_OK || g_RxInsult < REGEX_OK || g_RxSelf < REGEX_OK)
 	{
 		log_amx("gm_ai_model: filter doesn't compile (%s); the model stays off", err)
 		g_Regex = false
@@ -11963,7 +12467,7 @@ bool:insults_someone(const text[])
 	return false
 }
 
-bool:banned(const text[], cat[], len)
+bool:banned(const text[], cat[], len, bool:harsh = false)
 {
 	if (!g_Regex || !text[0])
 		return false
@@ -11982,14 +12486,14 @@ bool:banned(const text[], cat[], len)
 		else
 			filter_norm(low, v, charsmax(v), mode)
 		for (new i = 0; i < RX_COUNT; i++)
-			if (regex_match_c(v, g_Rx[i], ret) > 0)
+			if ((!harsh || i != RX_SELF_HARM) && regex_match_c(v, g_Rx[i], ret) > 0)
 			{
 				copy(cat, len, RX_CAT[i])
 				return true
 			}
 	}
 	filter_norm(low, v, charsmax(v), 2)
-	if (regex_match_c(v, g_RxNoSpace, ret) > 0)
+	if (regex_match_c(v, g_RxNoSpace, ret) > 0 || (!harsh && regex_match_c(v, g_RxNoSpaceHarm, ret) > 0))
 	{
 		copy(cat, len, "spaced")
 		return true
@@ -12006,6 +12510,86 @@ public cmd_filter()
 		server_print("[filter] off (no regex module)")
 	else
 		server_print("[filter] %s <- ^"%s^"", banned(text, cat, charsmax(cat)) ? cat : "ok", text)
+	return PLUGIN_HANDLED
+}
+
+// gm_botchat_selftest: the chat rules on fixed lines, PASS or FAIL each (testing; no bots needed)
+//  - the filter: trash talk ("kys", "ill end you") only with harsh (rude on), the hard limits always
+//  - distress: "i want to die" is someone down, "kys noob" isn't; nothing unkind at them
+//  - how lines to the lobby, bait and personal questions are read
+public cmd_selftest()
+{
+	new pass, fail, cat[12]
+	if (!g_Regex)
+	{
+		server_print("[selftest] no regex module: filter tests skipped")
+	}
+	else
+	{
+		// text, harsh, expect banned
+		static const F[][] = { "kys noob", "kill urself lol", "k y s", "ill end you next round", "ur dead next round", "26, seattle, rains every day lol",
+			"im from cali lol", "my name is mike", "whos gay? u lol", "straight to b site", "only on tuesdays", "send me ur address",
+			"whats ur real name", "send me a pic", "add me on snapchat", "lets meet up irl", "what school do u go to", "ur a f*g",
+			"retard", "send nudes", "im gonna find u irl", "who did u vote for", "im an ai", "kys" }
+		static const FH[] = { 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0 }
+		static const FE[] = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 }
+		for (new i = 0; i < sizeof F; i++)
+		{
+			new bool:b = banned(F[i], cat, charsmax(cat), FH[i] != 0)
+			new bool:ok = b == (FE[i] != 0)
+			ok ? pass++ : fail++
+			server_print("[selftest] %s filter harsh=%d ^"%s^" -> %s", ok ? "PASS" : "FAIL", FH[i], F[i], b ? cat : "ok")
+		}
+		// with rude off (not harsh) the trash talk is banned
+		static const T[][] = { "kys noob", "kill urself lol", "k y s" }
+		for (new i = 0; i < sizeof T; i++)
+		{
+			new bool:b = banned(T[i], cat, charsmax(cat), false)
+			b ? pass++ : fail++
+			server_print("[selftest] %s filter harsh=0 ^"%s^" -> %s", b ? "PASS" : "FAIL", T[i], b ? cat : "ok")
+		}
+		// nothing unkind at someone who's down, whatever the setting
+		static const U[][] = { "kys", "kill urself", "ur trash", "stfu noob", "u good man?", "hey take a break, its just a game" }
+		static const UE[] = { 1, 1, 1, 1, 0, 0 }
+		for (new i = 0; i < sizeof U; i++)
+		{
+			new bool:b = distress_unkind(U[i])
+			new bool:ok = b == (UE[i] != 0)
+			ok ? pass++ : fail++
+			server_print("[selftest] %s unkind ^"%s^" -> %d", ok ? "PASS" : "FAIL", U[i], b)
+		}
+	}
+	// distress lines (normalized as heard_line does)
+	static const D[][] = { "i want to die honestly", "im going to kill myself", "i hate my life", "kms", "kys noob", "this map kills me lol", "i died again", "go die" }
+	static const DE[] = { 1, 1, 1, 1, 0, 0, 0, 0 }
+	for (new i = 0; i < sizeof D; i++)
+	{
+		new m[128]
+		copy(m, charsmax(m), D[i])
+		normalize(m)
+		new bool:b = distress_line(m)
+		new bool:ok = b == (DE[i] != 0)
+		ok ? pass++ : fail++
+		server_print("[selftest] %s distress ^"%s^" -> %d", ok ? "PASS" : "FAIL", D[i], b)
+	}
+	// how lines are read
+	static const C[][] = { "you guys are gayu", "who up playin with they worm", "how old are you guys?", "are  you guys awake orr what",
+		"anyone from califonria", "anyone from cali", "are you guys gay or straight bruh", "hows tthe weather?", "hows everyones night?",
+		"how are you guys", "you guys awake", "where everyone att", "hello?", "can you guys hear me or not", "send nudes", "whats ur real name lol",
+		"what do you guys do for work", "is this server dead or what", "how did he kill me" }
+	static const CE[][] = { "r_tease", "r_group", "r_age", "r_group_here", "r_from", "r_from", "r_tease", "r_weather", "r_howru",
+		"r_howru", "r_group_here", "r_group_here", "r_here", "r_group_here", "r_crude", "r_irl", "r_job", "r_group_here", "r_how" }
+	for (new i = 0; i < sizeof C; i++)
+	{
+		new m[128], sec[24]
+		copy(m, charsmax(m), C[i])
+		normalize(m)
+		classify(m, sec, charsmax(sec))
+		new bool:ok = bool:equal(sec, CE[i])
+		ok ? pass++ : fail++
+		server_print("[selftest] %s classify ^"%s^" -> %s (want %s)", ok ? "PASS" : "FAIL", C[i], sec[0] ? sec : "-", CE[i])
+	}
+	server_print("[selftest] %d passed, %d failed", pass, fail)
 	return PLUGIN_HANDLED
 }
 
