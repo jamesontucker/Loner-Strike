@@ -917,3 +917,18 @@ Brain ls-ze2 `3ef7479`, `1ceb098`:
   height is the gate (ls-ze3 `6d821a3`, `bot_ls_ze_off` 32768 off).
   - mario batch (20 min): share of human time at the brick 45% (v129) -> 23% (v131). 0/4 vs 0/2.
   - Regression arm glacial: dp 1/8 then 3/10 (v131) vs 4/8 then 2/10 (v129); glacial_1 5/10 vs 4/11. No harm.
+
+## Round 34: moon's pack timing, merges, nuke's way west
+
+- moon: the escape ride's button is now pressed once the humans that can get there (alive, walk left under 6000 - not
+  stuck far back behind a ledge or the portal) are mostly by the ride, or once the clock is short. No more press for
+  one human waiting alone (ls-ze3 `57d4024`; `bot_ls_ze_off` 65536 keeps the old rule). Batches (2 x 25 min):
+  1/3 (one human rode the train out) and 0/3; 3 escapes in 6 rounds (v129: 0/6, 2).
+- Merged at a stable point (glacial arm from round 33: no harm): ls-ze3 into ls24, built, pushed (origin/ls-24
+  `ce75541`, on top of the Windows float() fix `2970b37`); ze-escape2 (notes) into main (`bb9efa9c`).
+- nuke, the grid fix: not the grid. The hall and its corridor (z 0, y 1100-1308, x 458-2236) are closed off from the
+  spawn side by walls; the spawn side's body flood stops at (-1213 ~840), where the nav's way west goes through a low
+  passage south to a corridor (x -1240..-1200, y 612-804) and on to (-2000 1025 -48) and the -384 level. Standing
+  hulls start solid there (ceiling under ~96); the flood's crouch pass doesn't get through either. Finer side slides
+  (every 4 units) and in-between jump heights (32, 44) were tried, changed nothing, and were taken out. Next: what
+  the low passage is (a vent, a crouch-jump up into it) and why the crouched move fails.
