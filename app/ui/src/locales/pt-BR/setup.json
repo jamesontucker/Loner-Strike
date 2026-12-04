@@ -1,6 +1,6 @@
 {
   "language": "Idioma",
-  "basics": "Classic, Deathmatch, Free for all, modos de faca/pistola/deagle/AWP/scout/granada, Fun, Racing, Jailbreak, Surf, Match (5v5), Last Stand e Battle Royale",
+  "basics": "Clássico, Deathmatch, Todos contra todos, modos de faca/pistola/deagle/AWP/scout/granada, Diversão, Corrida, Jailbreak, Surf, Partida (5v5), Última resistência e Battle Royale",
   "startFailed": "A instalação não conseguiu começar.",
   "starting": "Iniciando a instalação…",
   "opening": "Abrindo o Loner-Strike…",
@@ -16,7 +16,7 @@
   },
   "welcome": {
     "tagline": "Jogue Counter-Strike como se fosse 2004,<br/>sozinho ou com os amigos que você não tem.",
-    "intro": "A instalação adiciona bots que jogam como gente, 22 modos clássicos da comunidade, Last Stand e Battle Royale. Este app também cria mapas e modos de jogo. Tudo o que ele altera ganha backup e pode ser removido depois.",
+    "intro": "A instalação adiciona bots que jogam como gente, 22 modos clássicos da comunidade, Última resistência e Battle Royale. Este app também cria mapas e modos de jogo. Tudo o que ele altera ganha backup e pode ser removido depois.",
     "closeGame": "Feche o Counter-Strike antes de começar.",
     "start": "Configurar",
     "close": "Fechar",
@@ -49,7 +49,7 @@
     "selected": "<b>{{count}}</b> de {{total}} selecionados",
     "selectAll": "Selecionar tudo",
     "clear": "Limpar",
-    "addon": "Add-on",
+    "addon": "Complemento",
     "mode": "Modo de jogo"
   },
   "review": {
@@ -62,8 +62,8 @@
     "mods": "Mods:",
     "modsText": "Metamod-P, AMX Mod X e ReGameDLL (as peças que fazem os mods rodarem)",
     "ls": "Loner-Strike:",
-    "lsText": "estilos de bots, bots regulares (os mesmos nomes sempre voltam, como num servidor de verdade), o Game Mode Menu (F3 no jogo) e este app",
-    "modes": "Modos e add-ons:",
+    "lsText": "estilos de bots, bots regulares (os mesmos nomes sempre voltam, como num servidor de verdade), o Menu de modos (F3 no jogo) e este app",
+    "modes": "Modos e complementos:",
     "modesBasics": "o básico",
     "modesPlus": "o básico mais {{list}}",
     "how": "Ele baixa dos projetos originais (GameBanana para os mapas), compila os plugins e faz backup de cada arquivo que substitui.",

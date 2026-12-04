@@ -96,7 +96,8 @@
     "model": "Modelo",
     "done": "Pronto",
     "needs": "O que precisa: baixar o modelo (550 MB para Loner-Strike Conversation), cerca de 1 GB de memória livre e um pouco de CPU enquanto os bots respondem. Num computador lento isso pode custar alguns FPS.",
-    "recommended": "Recomendado"
+    "recommended": "Recomendado",
+    "messagePlaceholder": "vc é bot?"
   },
   "learningStep": "Os bots estão aprendendo {{map}}: {{step}}, {{pct}}%. É uma vez por mapa, e um mapa grande pode demorar; o jogo pode pausar, depois o mapa reinicia.",
   "working": "trabalhando",

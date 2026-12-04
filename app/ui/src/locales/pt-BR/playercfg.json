@@ -1,6 +1,6 @@
 {
   "aLineOfYourOwn": "Uma linha sua depois das do criador no userconfig.cfg define {{join}} de novo, então a sua vale nesse caso.",
-  "presetSetsCrosshairConnection": "Um preset define a mira, a conexão e a troca de arma. Suas teclas, sensibilidade e som ficam como estão.",
+  "presetSetsCrosshairConnection": "Uma predefinição define a mira, a conexão e a troca de arma. Suas teclas, sensibilidade e som ficam como estão.",
   "solidRadarInsteadSee": "Um radar sólido em vez de um transparente",
   "autoPicksScreenSize": "Auto escolhe pelo tamanho da sua tela: quanto maior a tela, maior a mira.",
   "blendsPictureOffSolid": "Se mistura com a imagem. Desligado: sólida, mais fácil de ver em paredes claras",
@@ -37,7 +37,7 @@
   "onePlayerModelPer": "Um modelo de jogador por time: mais fácil de distinguir os lados, um pouco mais leve",
   "opensWhileRunJump": "Abre enquanto você corre, pula e atira, mostrando o quanto você está preciso",
   "pingFrameRateLoss": "Ping, FPS e perda na parte de baixo da tela. 1 é o resumido, 3 o mais detalhado.",
-  "presets": "Presets",
+  "presets": "Predefinições",
   "pressKey": "Aperte uma tecla…",
   "pressKeysButtonKey": "Clique no botão de uma ação e depois aperte a tecla, o botão do mouse ou a rolagem. Esc cancela. F3 e F4 continuam sendo os menus do Loner-Strike.",
   "pressChooseKey": "{{label}}: {{key}}. Aperte para escolher uma tecla",
@@ -180,7 +180,7 @@
   "userconfigOf": "userconfig.cfg do {{game}}",
   "savedInfo": "Salvo no userconfig.cfg do jogo, que ele roda toda vez que inicia, depois do próprio config.cfg. Só entram as configurações diferentes das do jogo, então o resto continua seguindo as Opções do jogo. Suas próprias linhas nesse arquivo ficam, e uma cópia do arquivo antigo é guardada antes.",
   "reserved": {
-    "f3": "{{keyLabel}} abre o Game Mode Menu: escolha outra tecla.",
+    "f3": "{{keyLabel}} abre o Menu de modos: escolha outra tecla.",
     "f4": "{{keyLabel}} abre o menu rápido: escolha outra tecla."
   },
   "swatch": {
@@ -193,5 +193,6 @@
   "busy": {
     "saving": "Salvando…"
   },
-  "saved": "Salvo."
+  "saved": "Salvo.",
+  "seeThrough": "Transparente"
 }

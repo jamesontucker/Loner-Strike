@@ -1,12 +1,12 @@
 {
   "part": {
-    "settings": "Configurações do servidor, modos, presets, a página de boas-vindas e o resto do Game Mode Menu",
+    "settings": "Configurações do servidor, modos, predefinições, a página de boas-vindas e o resto do Menu de modos",
     "admins": "Admins, VIPs e regulares",
     "bans": "Jogadores e IPs banidos, e mutes",
     "rotation": "O ciclo de mapas, a rotação de cada modo e os mapas favoritos",
     "plugins": "Plugins que você mesmo adicionou na página Mods",
     "content": "Mapas, modelos e sons que você adicionou, música de round e skins, e os downloads do GameBanana. No seu jogo, os mapas que você copiou sozinho só são diferenciados dos da Valve quando há um servidor aqui com os arquivos da Valve para comparar",
-    "mods": "Os modos e add-ons instalados"
+    "mods": "Os modos e complementos instalados"
   },
   "prefsNote": "Verificar atualizações ao abrir o app, manter os servidores rodando quando o app fecha, e as notificações de entrada e de ajudantes. Não o acesso pelo celular, qual jogo está escolhido nem as pastas: isso é deste computador.",
   "passwordsNote": "A senha do console (RCON), a senha de entrada, a senha de espectador do HLTV, os webhooks do Discord, o token do túnel de status do site, e senhas em arquivos de configuração (rcon_password e sv_password no server.cfg, senhas de admins no users.ini). Elas ficam protegidas pela senha que você escolher aqui, que é pedida na restauração.",

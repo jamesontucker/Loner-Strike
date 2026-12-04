@@ -79,7 +79,7 @@
   "couldntBringFile": "Não foi possível trazer esse arquivo.",
   "couldntCopy": "Não foi possível copiar.",
   "couldntTakePictureView": "Não foi possível tirar uma foto da vista.",
-  "creatureStudio": "Creature Studio",
+  "creatureStudio": "Estúdio de criaturas",
   "crop": "Cortar: {{side}}",
   "cropFrame": "Cortar (todos os frames)",
   "crosshairConfig": "Mira e config",
@@ -154,7 +154,7 @@
   "topAlt": "de cima",
   "mapProjects": "Dos seus projetos de mapa",
   "gClick": "G + clique",
-  "gameModeStudio": "Game Mode Studio",
+  "gameModeStudio": "Estúdio de modos",
   "gb": "{{n}} GB",
   "gbAlt": "{{n}} GB",
   "glowAdditive": "Brilho (aditivo)",
@@ -213,7 +213,7 @@
   "makeColorClear": "Deixar uma cor transparente",
   "makeSpriteAlt": "Criar um sprite",
   "makeSpritePictures": "Criar um sprite a partir de imagens",
-  "makeItInTheCreature": "{{missing}} Crie no Creature Studio ou escolha um.",
+  "makeItInTheCreature": "{{missing}} Crie no Estúdio de criaturas ou escolha um.",
   "makeSprite": "Criar sprite",
   "makeSpriteNote": "Criar sprite…",
   "makingPreview": "Gerando uma prévia…",
@@ -303,7 +303,7 @@
   "placeEntity": "Colocar uma entidade",
   "playPause": "Reproduzir ou pausar",
   "playedLately": "Jogados recentemente",
-  "pluginStudio": "Plugin Studio",
+  "pluginStudio": "Estúdio de plugins",
   "preview": "Prévia",
   "previewSpeedFramesSecond": "Velocidade da prévia (frames por segundo)",
   "problemsFound": "Problemas encontrados",
@@ -524,7 +524,7 @@
   "sniperSpot": "Ponto de sniper",
   "botsScopedRifleLike": "De onde os bots com rifle de mira gostam de snipar, olhando para onde você definiu.",
   "holdPoint": "Ponto de defesa",
-  "defendingBotsStandModes": "Onde os bots defensores ficam em modos de segurar posição (portões do Last Stand, portas do Base Builder, pontos de resistência no Zombie).",
+  "defendingBotsStandModes": "Onde os bots defensores ficam em modos de segurar posição (portões da Última resistência, portas do Base Builder, pontos de resistência no Zombie).",
   "buttonBotsPressPass": "Um botão que os bots apertam quando passam (o mais perto da marca ou o que você nomear).",
   "jump": "Pulo",
   "botsJumpMovingWay": "Os bots pulam aqui quando andam na direção que você definiu. Só onde o nav ainda não marca um pulo.",
@@ -634,5 +634,7 @@
     "restoring": "Restaurando…",
     "restoringDefaults": "Restaurando padrões…",
     "checking": "Verificando…"
-  }
+  },
+  "hintFacingAny": "qualquer",
+  "hintButtonNearest": "mais próximo"
 }

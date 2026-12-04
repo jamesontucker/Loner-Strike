@@ -187,5 +187,9 @@
     "kills": "{{map}} visto de cima: de onde vieram as kills",
     "unvisited": "{{map}} visto de cima: aonde ninguém foi"
   },
-  "problems": "Problemas"
+  "problems": "Problemas",
+  "pluginErrorCount_one": "({{count}} erro):",
+  "pluginErrorCount_many": "({{count}} erros):",
+  "pluginErrorCount_other": "({{count}} erros):",
+  "secs": "{{sec}} s"
 }

@@ -5517,7 +5517,7 @@
     },
     "game~mode_id": {
       "title": "Modo atual",
-      "help": "O id deste modo (como o Game Mode Menu e o modes.ini conhecem).",
+      "help": "O id deste modo (como o Menu de modos e o modes.ini o conhecem).",
       "example": "Quando um round começa, \"Modo atual\" é lido e mostrado no console do servidor.",
       "out": {
         "out": {
@@ -5592,7 +5592,7 @@
     },
     "game~change_map": {
       "title": "Trocar mapa",
-      "help": "Troca o mapa (se o servidor o tiver). O modo só muda junto se o preset do próximo mapa mandar. Pergunta antes quando é um agente que faz.",
+      "help": "Troca o mapa (se o servidor o tiver). O modo só muda junto se a predefinição do próximo mapa mandar. Pergunta antes quando é um agente que faz.",
       "risk": "Encerra o jogo neste mapa para todos. Só são permitidos mapas que o servidor tem.",
       "example": "Quando um round começa, \"Trocar mapa\" roda.",
       "in": {
@@ -8679,7 +8679,7 @@
     },
     "amx~fire": {
       "title": "Disparar evento personalizado",
-      "help": "Envia um evento com um nome e dois números que outros plugins (e outros modos do Studio, com \"Evento personalizado recebido\") podem escutar (forward ls_studio_event(name[], a, b)).",
+      "help": "Envia um evento com um nome e dois números que outros plugins (e outros modos do Estúdio, com \"Evento personalizado recebido\") podem escutar (forward ls_studio_event(name[], a, b)).",
       "example": "Quando um round começa, \"Disparar evento personalizado\" roda.",
       "in": {
         "exec": {
@@ -9858,7 +9858,7 @@
     },
     "comp~revive_pay": {
       "title": "Pagamento por reviver",
-      "help": "Dinheiro por levantar um colega de time (os jogadores caídos dos componentes: Last Stand, Battle Royale), uma vez por queda, nunca por levantar a si mesmo; os bots também recebem. 0: desligado.",
+      "help": "Dinheiro por levantar um colega de time (os jogadores caídos dos componentes: Última resistência, Battle Royale), uma vez por queda, nunca por levantar a si mesmo; os bots também recebem. 0: desligado.",
       "example": "Quando um round começa, \"Pagamento por reviver\" roda.",
       "in": {
         "exec": {
@@ -11486,10 +11486,10 @@
       }
     },
     "timeline~play": {
-      "title": "Timeline",
-      "help": "Reproduz uma Timeline (Meu modo, Timelines): valores que mudam com o tempo (um número, uma posição, uma cor) e eventos em momentos definidos. \"Atualizar\" roda a cada tick enquanto ela é reproduzida; \"Terminou\" no fim. Numa Função com uma entrada de Jogador, cada jogador tem a sua. Clique duas vezes para editar as trilhas.",
+      "title": "Linha do tempo",
+      "help": "Reproduz uma Linha do tempo (Meu modo, Linhas do tempo): valores que mudam com o tempo (um número, uma posição, uma cor) e eventos em momentos definidos. \"Atualizar\" roda a cada tick enquanto ela é reproduzida; \"Terminou\" no fim. Numa Função com uma entrada de Jogador, cada jogador tem a sua. Clique duas vezes para editar as trilhas.",
       "more": "Cada key diz como a trilha vai até a próxima: Linear, Constante (um degrau), Ease In, Ease Out, Ease In-Out, ou Personalizada, em que você arrasta as alças de tangente da key para moldar a curva (Alt arrasta um lado só; Tangentes automáticas as põe de volta). O plugin calcula as curvas com poucas multiplicações por tick, sem tabelas.",
-      "cost": "Uma Timeline numa Função com uma entrada de Jogador roda uma vez por jogador: até 32 cópias, cada uma com 20 ticks por segundo no Tick padrão.",
+      "cost": "Uma Linha do tempo numa Função com uma entrada de Jogador roda uma vez por jogador: até 32 cópias, cada uma com 20 ticks por segundo no Tick padrão.",
       "in": {
         "exec": {
           "label": "Reproduzir",
@@ -11540,7 +11540,7 @@
       },
       "params": {
         "timeline": {
-          "label": "Timeline",
+          "label": "Linha do tempo",
           "help": "Escolhido entre as peças deste modo."
         }
       }
@@ -11581,7 +11581,7 @@
     },
     "debug~print": {
       "title": "Print String",
-      "help": "Mostra um texto (e um valor ligado) no console do servidor e na saída do Studio, e no chat se você quiser.",
+      "help": "Mostra um texto (e um valor ligado) no console do servidor e na saída do Estúdio, e no chat se você quiser.",
       "more": "Escreve uma linha no console do servidor (e no chat, a não ser que \"Também no chat\" esteja desligado). Útil enquanto você monta: o log do teste mostra essas linhas.",
       "example": "Quando um round começa, \"Print String\" roda.",
       "in": {
@@ -17617,7 +17617,7 @@
             "ambient_generic": "Som (ambient_generic: message=ambience/x.wav)",
             "info_target": "Ponto alvo (info_target)",
             "path_corner": "Parada de caminho (path_corner)",
-            "trigger_relay": "Relay (trigger_relay)",
+            "trigger_relay": "Relé (trigger_relay)",
             "multi_manager": "Multi manager (multi_manager)",
             "armoury_entity": "Arma no chão (armoury_entity: item=0..29)",
             "item_healthkit": "Kit médico (item_healthkit)",

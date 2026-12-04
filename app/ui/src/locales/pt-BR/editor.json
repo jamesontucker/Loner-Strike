@@ -142,7 +142,8 @@
       "problems": "Problemas {{n}}",
       "warnings": "Avisos {{n}}",
       "notes": "Notas {{n}}"
-    }
+    },
+    "at": "em {{where}}"
   },
   "commandPalette": {
     "findACommand": "Buscar um comando",
@@ -176,7 +177,8 @@
     "typeACommand": "Digite um comando ou o nome de uma entidade…",
     "start": "Começar de",
     "entityNumber": "Entidade {{id}}",
-    "removeKey": "Remover {{key}}"
+    "removeKey": "Remover {{key}}",
+    "or": "ou"
   },
   "compilePanel": {
     "gettingTheMapCompiler": "Baixando o compilador de mapas",
@@ -375,7 +377,8 @@
     "inThisMap_many": "{{count}} componentes neste mapa.",
     "inThisMap_other": "{{count}} componentes neste mapa.",
     "saved2": "Salvo em",
-    "aComponentFileAdds": "Um arquivo de componentes os adiciona a um mapa quando ele carrega, sem compilar, inclusive em mapas originais (precisa do gm_components ligado)."
+    "aComponentFileAdds": "Um arquivo de componentes os adiciona a um mapa quando ele carrega, sem compilar, inclusive em mapas originais (precisa do gm_components ligado).",
+    "modeAny": "qualquer"
   },
   "contentBrowser": {
     "drawingTheModel": "Desenhando o modelo",
@@ -590,7 +593,9 @@
     "skyLetsTheSun": "Céu deixa o sol entrar (áreas externas). Preto mantém a luz como no mapa inteiro (áreas internas).",
     "openAView": "Abra uma vista do mapa primeiro.",
     "compileOnlyWhatsInside": "Compilar só o que está dentro das caixas (mais rápido). Tudo fora fica escurecido na vista.",
-    "compileOnlyPart": "Compilar só parte do mapa: o que está dentro das caixas, isolado. Fica salvo com o projeto."
+    "compileOnlyPart": "Compilar só parte do mapa: o que está dentro das caixas, isolado. Fica salvo com o projeto.",
+    "boxesOf": "{{count}} de {{max}}",
+    "range": "{{min}} a {{max}}"
   },
   "dialogs": {
     "pasteSpecial": "Colar especial",
@@ -985,7 +990,7 @@
     "thatModesKitIsntInstalled": "O kit desse modo não está instalado.",
     "orMore": "{{min}} ou mais",
     "whatStillNeeds": "O que {{name}} ainda precisa",
-    "noModeKitsAreInstalled": "Nenhum kit de modo instalado. Instalar um modo de jogo (Game Mode Studio, Comunidade) adiciona o kit dele em {{folder}}.",
+    "noModeKitsAreInstalled": "Nenhum kit de modo instalado. Instalar um modo de jogo (Estúdio de modos, Comunidade) adiciona o kit dele em {{folder}}.",
     "mapIsAlsoMade": "Este mapa também é feito para o modo \"",
     "dragOntoMap": "Arraste para o mapa.",
     "badFiles_one": "{{count}} arquivo de kit não pôde ser lido: {{list}}",
@@ -996,8 +1001,13 @@
     "savedWithTheMap": "Salvo com o mapa. As verificações listam o que cada um desses modos ainda precisa, o Playtest os oferece primeiro e o Publicar diz que o mapa tem suporte a eles.",
     "up": "até {{max}}",
     "creaturesItSpawnsGive": "Criaturas que ele gera: {{creatures}}. Dê espaço e caminhos para os bots.",
-    "whichIsntInstalledHere": "\", que não está instalado aqui, então não dá para verificar o que ele precisa. Instale (Game Mode Studio ou Comunidade) para ver.",
-    "placeName": "Colocar {{name}}"
+    "whichIsntInstalledHere": ", que não está instalado aqui, então não dá para verificar o que ele precisa. Instale (Estúdio de modos ou Comunidade) para ver.",
+    "placeName": "Colocar {{name}}",
+    "markerType": {
+      "path": "Caminho",
+      "area": "Área",
+      "spot": "Ponto"
+    }
   },
   "layout": {
     "whatTheColorsMean": "O que as cores significam",
@@ -1381,7 +1391,8 @@
       "move": "Mover",
       "turn": "Girar",
       "stretch": "Esticar"
-    }
+    },
+    "replaced": "Pronto."
   },
   "prefabPanel": {
     "searchPrefabs": "Buscar prefabs",

@@ -75,15 +75,15 @@
       "blurb": "Crie seus próprios mapas com brushes, como no Hammer, numa única vista 3D."
     },
     "studio": {
-      "label": "Game Mode Studio",
+      "label": "Estúdio de modos",
       "blurb": "Monte um modo de jogo com nodes e fios, teste com bots e veja-o rodando."
     },
     "creatures": {
-      "label": "Creature Studio",
+      "label": "Estúdio de criaturas",
       "blurb": "Crie as criaturas que os modos jogam em você: zumbis, aliens, torretas e bosses, com suas ondas."
     },
     "plugins": {
-      "label": "Plugin Studio",
+      "label": "Estúdio de plugins",
       "blurb": "Escreva plugins de AMX Mod X com sugestões e documentação e teste no seu jogo com um clique."
     },
     "doctor": {

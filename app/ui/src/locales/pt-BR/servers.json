@@ -152,7 +152,7 @@
     "startTheServer": "Iniciar o servidor",
     "tryAgain": "Tentar de novo",
     "yourServer": "seu servidor",
-    "itsPlayingClassicNowPicking": "{{safemode}}. Ele está rodando o Classic agora; escolher um modo limpa este aviso.",
+    "itsPlayingClassicNowPicking": "{{safemode}}. Ele está rodando o Clássico agora; escolher um modo limpa este aviso.",
     "itsLonerStrikeUpdatesAre": "As atualizações do Loner-Strike dele estão esperando a vez: as de outro servidor estão sendo instaladas agora.",
     "whatYouCanDo": "O que você pode fazer",
     "newFilesAndStartOptions": "Os novos arquivos e as opções de início foram salvos. Valem depois de reiniciar.",
@@ -193,7 +193,7 @@
   },
   "addLoner": {
     "addingLonerStrikeTo": "Adicionando o Loner-Strike a {{name}}…",
-    "addLonerStrikeToThis": "Adicionar o Loner-Strike a este servidor? Ele instala o Metamod-P, o AMX Mod X, o ReGameDLL e o Game Mode Menu. Todo arquivo substituído ganha um backup, e remover em Mods coloca todos de volta.",
+    "addLonerStrikeToThis": "Adicionar o Loner-Strike a este servidor? Ele instala o Metamod-P, o AMX Mod X, o ReGameDLL e o Menu de modos. Todo arquivo substituído ganha um backup, e remover em Mods coloca todos de volta.",
     "addLonerStrike": "Adicionar o Loner-Strike",
     "addingLonerStrike": "Adicionando o Loner-Strike…",
     "lonerStrikeIsOnThe": "O Loner-Strike está no servidor",
@@ -305,7 +305,7 @@
     "alreadyHasEverythingHas": "{{server}} já tem tudo o que {{source}} tem.",
     "copyingModsTo": "Copiando mods para {{name}}…",
     "copyModsFromAnotherServer": "Copiar mods de outro servidor",
-    "installsTheModesAndAdd": "Instala os modos e add-ons que outro servidor tem e este não. Nada deste servidor é removido, e as configurações dele ficam.",
+    "installsTheModesAndAdd": "Instala os modos e complementos que outro servidor tem e este não. Nada deste servidor é removido, e as configurações dele ficam.",
     "newModsLoadAfterA": " Os mods novos carregam depois de reiniciar.",
     "copyFrom": "Copiar de",
     "toAdd_one": "{{count}} para adicionar",
@@ -366,10 +366,10 @@
     "delete": "Excluir",
     "stopToRebuild": "Pare o servidor primeiro para recriá-lo.",
     "stopToReinstall": "Pare o servidor primeiro para reinstalá-lo.",
-    "reinstallsExtra_zero": "Reinstala o Metamod-P, o AMX Mod X, o ReGameDLL e os {{count}} modos e add-ons extras dele. Conserta um servidor que não inicia ou perdeu os mods. Configurações, admins e mapas ficam.",
-    "reinstallsExtra_one": "Reinstala o Metamod-P, o AMX Mod X, o ReGameDLL e o modo extra com os add-ons dele. Conserta um servidor que não inicia ou perdeu os mods. Configurações, admins e mapas ficam.",
-    "reinstallsExtra_other": "Reinstala o Metamod-P, o AMX Mod X, o ReGameDLL e os {{count}} modos e add-ons extras dele. Conserta um servidor que não inicia ou perdeu os mods. Configurações, admins e mapas ficam.",
-    "reinstallsExtra_many": "Reinstala o Metamod-P, o AMX Mod X, o ReGameDLL e os {{count}} modos e add-ons extras dele. Conserta um servidor que não inicia ou perdeu os mods. Configurações, admins e mapas ficam.",
+    "reinstallsExtra_zero": "Reinstala o Metamod-P, o AMX Mod X, o ReGameDLL e os {{count}} modos e complementos extras dele. Conserta um servidor que não inicia ou perdeu os mods. Configurações, admins e mapas ficam.",
+    "reinstallsExtra_one": "Reinstala o Metamod-P, o AMX Mod X, o ReGameDLL e o modo extra com os complementos dele. Conserta um servidor que não inicia ou perdeu os mods. Configurações, admins e mapas ficam.",
+    "reinstallsExtra_other": "Reinstala o Metamod-P, o AMX Mod X, o ReGameDLL e os {{count}} modos e complementos extras dele. Conserta um servidor que não inicia ou perdeu os mods. Configurações, admins e mapas ficam.",
+    "reinstallsExtra_many": "Reinstala o Metamod-P, o AMX Mod X, o ReGameDLL e os {{count}} modos e complementos extras dele. Conserta um servidor que não inicia ou perdeu os mods. Configurações, admins e mapas ficam.",
     "reinstallsBuiltIn": "Reinstala o Metamod-P, o AMX Mod X, o ReGameDLL e os modos que já vêm com ele. Conserta um servidor que não inicia ou perdeu os mods. Configurações, admins e mapas ficam."
   },
   "console": {
@@ -669,7 +669,7 @@
     "bots": "Bots",
     "rules": "Regras",
     "fun": "Efeitos",
-    "addOns": "Add-ons",
+    "addOns": "Complementos",
     "botVoiceCommands": "Comandos de voz dos bots",
     "players": "Jogadores",
     "moderation": "Moderação",
@@ -714,5 +714,46 @@
   "upMin": "no ar há {{min}} min",
   "upHMin": "no ar há {{h}} h {{min}} min",
   "sectionsOf": "Seções de {{name}}",
-  "portNumber": "porta {{port}}"
+  "portNumber": "porta {{port}}",
+  "security": {
+    "passwords": {
+      "label": "Login SSH só com chave",
+      "why": "O login com senha está ligado, então qualquer um na internet pode ficar tentando adivinhar. O Loner-Strike usa a sua chave, então desligar as senhas é seguro."
+    },
+    "user": {
+      "label": "Não roda como root",
+      "why": "O servidor roda como root, a conta mais poderosa. Funciona, mas um bug no jogo poderia alcançar a máquina inteira. Um usuário separado é mais seguro: o guia completo no GitHub mostra como criar um."
+    },
+    "rcon": {
+      "label": "RCON fechado para a internet",
+      "why": "Qualquer um pode tentar a senha do console pela internet. Só esta máquina precisa dela (o Loner-Strike chega nela por SSH).",
+      "whyShared": "Deixado aberto porque outro servidor de jogo roda nesta máquina, e o dono dele pode gerenciá-lo com RCON remoto (HLSW ou um painel web). Fechar vale para todos os servidores de jogo aqui (UDP 27015-27020): os servidores do próprio Loner-Strike não precisam dele aberto."
+    },
+    "updates": {
+      "label": "Atualizações de segurança automáticas",
+      "why": "As correções de segurança da máquina não se instalam sozinhas."
+    },
+    "fail2ban": {
+      "label": "fail2ban freando tentativas de login",
+      "why": "Bots tentam logar por SSH o dia todo. O fail2ban bloqueia um endereço depois de algumas falhas."
+    },
+    "reboot": {
+      "label": "Nenhum reinício pendente",
+      "why": "Uma atualização (geralmente um kernel novo) está esperando a máquina reiniciar. Reinicie quando ninguém estiver jogando; o servidor volta sozinho."
+    },
+    "sandbox": {
+      "label": "O jogo na sandbox dele",
+      "why": "O serviço do jogo é de um Loner-Strike mais antigo. Ele é atualizado no próximo início do servidor."
+    },
+    "memory": {
+      "why": "A memória está quase no fim, então a máquina pode ficar lenta ou parar o servidor. Menos bots ou servidores nesta máquina ajudam, ou um plano com mais memória."
+    },
+    "cpu": {
+      "why": "A máquina está mais ocupada do que os processadores dão conta, e os jogadores sentem isso como lag. Menos bots ou servidores nela ajudam, ou um plano com mais CPU."
+    },
+    "logs": {
+      "label": "Logs sob controle",
+      "why": "Nada apara os logs do servidor, então eles crescem até encher o disco. O Loner-Strike pode apará-los uma vez por dia."
+    }
+  }
 }

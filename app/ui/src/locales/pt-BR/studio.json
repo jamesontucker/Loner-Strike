@@ -152,7 +152,8 @@
     "newValue": "Novo valor para {{name}}",
     "waitingForTheGame": "Esperando o jogo… {{seconds}} s",
     "nodesLightUp": "Os nodes acendem quando rodam; os fios mostram o caminho que o último fluxo fez. Adicione um breakpoint (o ponto num node, ou F9) para pausar o mundo ali. (Um build de Playtest registra cada node que roda: não julgue a velocidade do modo por ele; Instalar faz o build rápido.)",
-    "map": "Jogando em {{map}}"
+    "map": "Jogando em {{map}}",
+    "no": "não"
   },
   "deleteDialog": {
     "findUses": "Procurar usos",
@@ -197,8 +198,8 @@
     "help": "Ajuda",
     "nodeHelp": "Ajuda dos nodes",
     "keyboardShortcuts": "Atalhos de teclado",
-    "studioGuideOnline": "Guia do Studio (online)",
-    "takeTheStudioTour": "Fazer o tour do Studio",
+    "studioGuideOnline": "Guia do Estúdio (online)",
+    "takeTheStudioTour": "Fazer o tour do Estúdio",
     "whyWontItCompile": "Por que não compila?"
   },
   "inspector": {
@@ -256,7 +257,7 @@
     "mediumUpTo4096": "Médio (até 4096)",
     "large": "Grande",
     "notesForMapMakers": "Notas para quem faz mapas",
-    "detailsTimeline": "Detalhes · Timeline",
+    "detailsTimeline": "Detalhes · Linha do tempo",
     "tracks": "Trilhas",
     "changeItsNameLengthTracks": "Mude o nome, a duração, as trilhas e as keys na aba dela.",
     "clear": "Limpar",
@@ -288,7 +289,7 @@
     "noFunctionsYetNewFunction": "Nenhuma Função ainda: Nova Função…, ou o + ao lado de Funções à esquerda",
     "noDataTablesYetNew": "Nenhuma tabela de dados ainda: Nova tabela de dados…, ou o + ao lado de Tabelas de dados à esquerda",
     "thisTableHasNoColumns": "Esta tabela não tem colunas",
-    "noTimelinesYetTheNext": "Nenhuma Timeline ainda: o + ao lado de Timelines, no painel Meu modo à esquerda",
+    "noTimelinesYetTheNext": "Nenhuma Linha do tempo ainda: o + ao lado de Linhas do tempo, no painel Meu modo à esquerda",
     "noCustomEventWithoutInputs": "Nenhum Evento personalizado sem entradas ainda: o + ao lado de Eventos personalizados, no painel Meu modo à esquerda",
     "noMacrosYetTheNext": "Nenhuma Macro ainda: o + ao lado de Macros, no painel Meu modo à esquerda",
     "noStructsYetNewStruct": "Nenhum struct ainda: Novo struct…, ou o + ao lado de Structs à esquerda",
@@ -357,10 +358,10 @@
     "seconds": "{{seconds}} s",
     "looping": "em loop",
     "autoplays": "toca no início de cada round",
-    "timelinePlays_one": "{{count}} node de Timeline a reproduz.",
-    "timelinePlays_many": "{{count}} nodes de Timeline a reproduzem.",
-    "timelinePlays_other": "{{count}} nodes de Timeline a reproduzem.",
-    "noTimelinePlays": "Nenhum node de Timeline a reproduz ainda: procure \"Timeline: {{name}}\" na busca de nodes.",
+    "timelinePlays_one": "{{count}} node de Linha do tempo a reproduz.",
+    "timelinePlays_many": "{{count}} nodes de Linha do tempo a reproduzem.",
+    "timelinePlays_other": "{{count}} nodes de Linha do tempo a reproduzem.",
+    "noTimelinePlays": "Nenhum node de Linha do tempo a reproduz ainda: procure \"Linha do tempo: {{name}}\" na busca de nodes.",
     "removePart": "Remover \"{{name}}\"? Os nodes que o usam mostram um problema até serem alterados.",
     "removeWithGraph": "Remover \"{{name}}\" e o grafo dele? Os nodes que o usam mostram um problema até serem alterados.",
     "newStruct": "Novo struct…",
@@ -440,7 +441,7 @@
     "customEvents": "Eventos personalizados",
     "events": "Eventos",
     "macros": "Macros",
-    "timelines": "Timelines",
+    "timelines": "Linhas do tempo",
     "dataTables": "Tabelas de dados",
     "structs": "Structs",
     "enums": "Enums",
@@ -484,7 +485,7 @@
     "builtInSnippetsStay": "Snippets de fábrica ficam",
     "deleteFromYourLibraryModes": "Excluir \"{{name}}\" da sua biblioteca? Os modos que o usam mantêm a cópia deles.",
     "isntALibraryFile": "{{name}} não é um arquivo de biblioteca.",
-    "thatIsntAGameMode": "{{name}}: isso não é um item de biblioteca do Game Mode Studio.",
+    "thatIsntAGameMode": "{{name}}: isso não é um item de biblioteca do Estúdio de modos.",
     "deleteYourSnippet": "Excluir seu snippet \"{{name}}\"?",
     "keptInYourSnippets": "\"{{name}}\" guardado nos seus snippets.",
     "localVariables": "Variáveis locais: {{name}}",
@@ -499,7 +500,7 @@
     "addACustomEventCall": "Adicionar um Evento personalizado (chame de qualquer lugar, de um timer ou do mapa)",
     "addAnEvent": "Adicionar um evento",
     "addAMacro": "Adicionar uma Macro",
-    "addATimelineValuesOver": "Adicionar uma Timeline (valores ao longo do tempo, eventos em momentos definidos)",
+    "addATimelineValuesOver": "Adicionar uma Linha do tempo (valores ao longo do tempo, eventos em momentos definidos)",
     "addADataTableRows": "Adicionar uma tabela de dados (linhas de valores: uma lista de armas, preços, ondas)",
     "addAStruct": "Adicionar um struct",
     "addAnEnum": "Adicionar um enum",
@@ -570,7 +571,8 @@
     "clickOrDrag": "{{description}} (clique ou arraste para dentro)",
     "addAnEventGraph": "Adicionar um event graph (para organizar: Rounds, Loja, Bots...)",
     "comesWithTheApp": "{{description}} · vem com o app (clique duplo ou arraste para dentro)",
-    "findMarker": "Arraste para o canvas para \"Encontrar marcador\""
+    "findMarker": "Arraste para o canvas para \"Encontrar marcador\"",
+    "whereUsed": "{{name}}: {{where}}."
   },
   "nodeHelp": {
     "nodeHelp": "Ajuda dos nodes",
@@ -597,7 +599,9 @@
     "noNodeMatches": "Nenhum node encontrado.",
     "pinRun": "Rodar",
     "pinThen": "Então",
-    "addedName": "{{name}} adicionado."
+    "addedName": "{{name}} adicionado.",
+    "exampleName": "Exemplo de {{title}}",
+    "exampleMode": "Exemplo"
   },
   "nodes": {
     "aWholeNumber": "Um número inteiro",
@@ -616,7 +620,13 @@
     "addAPinUp": "Adicionar um pin (até {{max}})",
     "thisPinWasRemoved": "Este pin foi removido numa atualização. Religue ou exclua.",
     "lastResult": "Último: {{result}}",
-    "ran": "Rodou"
+    "ran": "Rodou",
+    "pinInput": "Entrada {{pin}}",
+    "pinOutput": "Saída {{pin}}",
+    "flow": "Fluxo",
+    "value": "Valor",
+    "watch": "{{pin}}: {{value}}",
+    "range": "{{min}} a {{max}}"
   },
   "palette": {
     "addANode": "Adicionar um node",
@@ -701,7 +711,7 @@
       "projectiles": "Projéteis",
       "hudView": "HUD e vista",
       "collision": "Colisão",
-      "timelines": "Timelines",
+      "timelines": "Linhas do tempo",
       "customEvents": "Eventos personalizados",
       "starterLibrary": "Biblioteca inicial",
       "myLibrary": "Minha biblioteca",
@@ -815,8 +825,8 @@
     "find": "Procurar…",
     "findInThisMode": "Procurar neste modo",
     "readingYourModes": "Lendo seus modos…",
-    "gameModeStudioBeta": "Game Mode Studio (Beta)",
-    "makeAGameModeOut": "Monte um modo de jogo com nodes: quando algo acontece (um round começa, um jogador morre), verifique coisas e faça coisas. O Studio transforma isso num plugin, e o Playtest inicia o jogo no seu modo com bots.",
+    "gameModeStudioBeta": "Estúdio de modos (Beta)",
+    "makeAGameModeOut": "Monte um modo de jogo com nodes: quando algo acontece (um round começa, um jogador morre), verifique coisas e faça coisas. O Estúdio transforma isso num plugin, e o Playtest inicia o jogo no seu modo com bots.",
     "theModesNameDescriptionGame": "O nome, a descrição, as configurações do jogo, as configurações do modo e os requisitos do modo, em Detalhes (ou clique num espaço vazio do canvas, ou Esc)",
     "theLast50SavesCompare": "Os últimos 50 salvamentos: comparar e restaurar",
     "openTheTestRunsResults": "Abrir os resultados do teste",
@@ -859,7 +869,7 @@
     "thePluginThisGraphBecomes": "O plugin gerado por este grafo",
     "madeFromTheGraphEach": "Gerado a partir do grafo a cada compilação: mude o grafo, não isto.",
     "copy": "Copiar",
-    "openInPluginStudio": "Abrir no Plugin Studio",
+    "openInPluginStudio": "Abrir no Estúdio de plugins",
     "close": "Fechar",
     "more2": "Mais ▾",
     "fixTheQuickChecksErrors": "Corrija primeiro os erros da verificação rápida (Problemas, abaixo).",
@@ -869,7 +879,7 @@
     "copied": "Copiado.",
     "couldntCopy": "Não foi possível copiar.",
     "rifleReward": "Rifle Reward",
-    "lastStand": "Last Stand",
+    "lastStand": "Última resistência",
     "battleRoyale": "Battle Royale",
     "name": "Nome",
     "gettingReady": "Preparando",
@@ -928,11 +938,11 @@
     "deleteGraphInstalled": "Excluir o grafo \"{{name}}\"? O modo instalado continua no jogo até você remover.",
     "undoKey": "Desfazer ({{mod}}Z)",
     "clickForProblems": "Clique para ver os Problemas.",
-    "inStudioFolder": "na sua pasta do Game Mode Studio",
+    "inStudioFolder": "na sua pasta do Estúdio de modos",
     "playTheMode": "Jogar o modo num servidor oculto com bots por cerca de dois minutos e relatar o que aconteceu (seu jogo não é afetado)",
     "compileOnSaveCompile": "Compilar ao salvar: compila em segundo plano toda vez que você salva",
     "howManyBotsJoin": "Quantos bots entram num Playtest",
-    "opensItReadOnly": "Abre em somente leitura no Plugin Studio (Salve uma cópia lá para virar seu próprio plugin)",
+    "opensItReadOnly": "Abre em somente leitura no Estúdio de plugins (salve uma cópia lá para virar seu próprio plugin)",
     "thisGraphHasChanges": "Este grafo tem alterações não salvas. Abrir outro mesmo assim?",
     "fixTheProblems": "Corrija os problemas nos nodes primeiro.",
     "compileAndAdd": "Compilar e adicionar aos modos do jogo",
@@ -952,7 +962,7 @@
     "closeTheOthers": "Fechar as outras",
     "closeAll": "Fechar todas",
     "macro": "Macro",
-    "timeline": "Timeline",
+    "timeline": "Linha do tempo",
     "function": "Função",
     "anEventGraphCompiled": "Um event graph (compilado junto com os outros como um só)"
   },
@@ -1014,13 +1024,13 @@
     }
   },
   "timelineEditor": {
-    "timelineName": "Nome da Timeline",
+    "timelineName": "Nome da Linha do tempo",
     "length": "Duração",
     "itEndsAtItsLast": "Termina na última key, não na duração",
     "howOftenTheServerWorks": "Com que frequência o servidor calcula os valores: menor é mais suave e pesa mais no servidor. 0,1 s é o mais rápido que o AMX Mod X roda",
     "tick": "Tick",
     "fitTheWholeLengthF": "Ajustar a duração inteira (F)",
-    "deleteThisTimelineTheNodes": "Excluir esta Timeline (os nodes que a reproduzem mostram um problema até serem alterados)",
+    "deleteThisTimelineTheNodes": "Excluir esta Linha do tempo (os nodes que a reproduzem mostram um problema até serem alterados)",
     "keyTime": "Tempo da key",
     "keyValue": "Valor da key",
     "keyColor": "Cor da key",
@@ -1028,17 +1038,17 @@
     "theLanesTop": "O topo da faixa",
     "theLanesBottom": "A base da faixa",
     "dragToMakeTheLane": "Arraste para deixar a faixa mais alta ou mais baixa",
-    "thatTimelineIsntThereAny": "Essa Timeline não existe mais.",
+    "thatTimelineIsntThereAny": "Essa Linha do tempo não existe mais.",
     "loop": "Loop",
     "useLastKeyframe": "Usar último keyframe",
     "fit": "Ajustar",
-    "deleteTimeline": "Excluir timeline",
+    "deleteTimeline": "Excluir linha do tempo",
     "value": "Valor",
     "autoTangents": "Tangentes automáticas",
     "deleteKey": "Excluir key",
     "addATrackANumber": "Adicione uma trilha: um número (uma velocidade, uma altura), uma posição, uma cor ou eventos em momentos definidos.",
     "trackName": "Nome da trilha {{name}}",
-    "aTimelineHasAtMost": "Uma Timeline tem no máximo 8 trilhas.",
+    "aTimelineHasAtMost": "Uma Linha do tempo tem no máximo 8 trilhas.",
     "name": "Nome",
     "defaultTheFastest": " (padrão, o mais rápido)",
     "remove": "Remover",
@@ -1048,10 +1058,10 @@
     "theNext": "Até a próxima",
     "removeTrack": "Remover a trilha {{name}}",
     "removeTheTrackUndoBrings": "Remover a trilha \"{{name}}\" (Desfazer traz de volta)",
-    "removeAsk": "Remover a Timeline \"{{name}}\"?",
-    "removeUsed_one": "Remover a Timeline \"{{name}}\"? {{count}} node a reproduz e mostra um problema até ser alterado.",
-    "removeUsed_many": "Remover a Timeline \"{{name}}\"? {{count}} nodes a reproduzem e mostram um problema até serem alterados.",
-    "removeUsed_other": "Remover a Timeline \"{{name}}\"? {{count}} nodes a reproduzem e mostram um problema até serem alterados.",
+    "removeAsk": "Remover a Linha do tempo \"{{name}}\"?",
+    "removeUsed_one": "Remover a Linha do tempo \"{{name}}\"? {{count}} node a reproduz e mostra um problema até ser alterado.",
+    "removeUsed_many": "Remover a Linha do tempo \"{{name}}\"? {{count}} nodes a reproduzem e mostram um problema até serem alterados.",
+    "removeUsed_other": "Remover a Linha do tempo \"{{name}}\"? {{count}} nodes a reproduzem e mostram um problema até serem alterados.",
     "kind": {
       "float": "Número",
       "vector": "Posição",
@@ -1064,13 +1074,13 @@
     "keyAxis": "Key {{axis}}"
   },
   "tour": {
-    "studioTour": "Tour do Studio",
-    "newToTheStudio": "Primeira vez no Studio?",
+    "studioTour": "Tour do Estúdio",
+    "newToTheStudio": "Primeira vez no Estúdio?",
     "takeTheTour": "Fazer o tour",
     "notNow": "Agora não",
     "dontShowAgain": "Não mostrar de novo",
     "back": "Voltar",
-    "welcomeToTheGameMode": "Bem-vindo ao Game Mode Studio",
+    "welcomeToTheGameMode": "Bem-vindo ao Estúdio de modos",
     "theCanvas": "O canvas",
     "addingNodes": "Adicionando nodes",
     "myMode": "Meu modo",
@@ -1137,7 +1147,9 @@
     "enumName": "{{name}} (enum)",
     "structName": "{{name}} (struct)",
     "array": "Array de",
-    "map": "Map de"
+    "map": "Map de",
+    "to": "para",
+    "gone": "{{type}} (removido)"
   },
   "versionHistory": {
     "versionHistory": "Histórico de versões",
@@ -1196,7 +1208,11 @@
     "moreForName": "Mais para {{name}}",
     "nodes_one": "{{count}} node",
     "nodes_many": "{{count}} nodes",
-    "nodes_other": "{{count}} nodes"
+    "nodes_other": "{{count}} nodes",
+    "countAll_one": "{{count}} modo",
+    "countAll_many": "{{count}} modos",
+    "countAll_other": "{{count}} modos",
+    "countShown": "{{shown}} de {{count}}"
   },
   "count": {
     "warnings_one": "{{count}} aviso",
@@ -1240,7 +1256,10 @@
     "map": "Map de {{key}} para {{type}}",
     "switch": "Switch por {{name}}",
     "thenN": "Então {{n}}",
-    "outN": "Saída {{n}}"
+    "outN": "Saída {{n}}",
+    "enum": "Enum",
+    "struct": "Struct",
+    "default": "Padrão"
   },
   "curves": {
     "ease": {
@@ -1261,7 +1280,7 @@
     "macroOut": "{{name}}: saída",
     "macroPick": "Macro (escolha uma)",
     "callPick": "Chamar (escolha uma Função)",
-    "timeline": "Timeline: {{name}}"
+    "timeline": "Linha do tempo: {{name}}"
   },
   "drop": {
     "lead": "Arraste para o canvas: {{what}}",
@@ -1271,7 +1290,7 @@
       "var": "Ctrl (⌘): Obter · Alt (⌥): Definir · num pin: um Obter ligado · num fio de fluxo: um Definir nele",
       "cevent": "Ctrl (⌘): Chamar · Alt (⌥): o node Evento personalizado dele · ou escolha Chamar ou Timer por evento",
       "event": "o node do evento aqui (ou o que já está neste grafo)",
-      "tline": "o node da Timeline (ou o que já está colocado)",
+      "tline": "o node da Linha do tempo (ou o que já está colocado)",
       "table": "Obter linha · Alt (⌥): Para cada linha",
       "enum": "Switch por ele · Ctrl (⌘): um dos valores dele",
       "struct": "Criar · Alt (⌥): Separar"
@@ -1283,7 +1302,7 @@
     "eventGone": "Esse evento não existe mais.",
     "eventsInFunction": "Eventos vão num event graph, não numa Função.",
     "alreadyHere": "Já está neste grafo",
-    "timelinePlaced": "Essa Timeline já está colocada: aqui está ela",
+    "timelinePlaced": "Essa Linha do tempo já está colocada: aqui está ela",
     "cantGoOnCanvas": "Isso não pode ir para o canvas."
   },
   "limits": {
@@ -1386,13 +1405,20 @@
     "olderNodes_other": "{{count}} nodes antigos",
     "refreshed": "Nodes atualizados: {{parts}}. Eles estão marcados em vermelho no canvas e listados em Problemas: {{list}}",
     "tooBigToSave": "Esse grafo é grande demais para salvar: tem {{nodes}} nodes e {{wires}} fios, e um grafo pode ter no máximo {{maxNodes}} nodes e {{maxWires}} fios. Mova parte dele para uma Função ou Macro, ou remova o que você não precisa.",
-    "notAGraph": "Isso não é um grafo do Game Mode Studio.",
+    "notAGraph": "Isso não é um grafo do Estúdio de modos.",
     "newerGraph": "Esse grafo foi feito por um Loner-Strike mais novo (versão do grafo {{version}}). Atualize o app para abri-lo.",
     "tooBigToOpen": "Esse grafo é grande demais para abrir: tem {{nodes}} nodes e {{wires}} fios (no máximo {{maxNodes}} e {{maxWires}}).",
     "damagedFile": "Esse arquivo de grafo está danificado ({{where}}: {{why}}).",
     "cantPromote": "Esse pin não pode virar variável (pins de fluxo e pins do tipo Qualquer não podem).",
     "localMade": "Variável local \"{{name}}\" criada e ligada.",
-    "variableMade": "Variável \"{{name}}\" criada e ligada."
+    "variableMade": "Variável \"{{name}}\" criada e ligada.",
+    "wireSameNode": "Um fio não pode voltar para o mesmo node.",
+    "wireOtherGraph": "Um fio não pode ir de um grafo para outro.",
+    "wireCarriesNothing": "Um fio ali ainda não leva nada (um reroute sem nada dentro): ligue-o primeiro.",
+    "refreshNoNode": "{{type}}: este app não tem esse node",
+    "refreshWire": "{{node}}: um fio para {{pin}}, que foi removido",
+    "refreshSetting": "{{node}}: um valor para {{setting}}, que foi removido",
+    "refreshOlder": "{{node}} é de uma versão mais antiga (agora quem faz isso é {{newer}})"
   },
   "tables": {
     "addedRows_one": "{{count}} linha adicionada",
@@ -1426,5 +1452,38 @@
     "valuesNeeded_many": "{{count}} valores, precisa de {{needed}} ({{columns}})",
     "valuesNeeded_other": "{{count}} valores, precisa de {{needed}} ({{columns}})",
     "cellWhy": "{{name}}: {{why}}"
+  },
+  "defaults": {
+    "pureFunction": "Função pura",
+    "newFunction": "Nova Função",
+    "newMacro": "Nova Macro",
+    "in": "Entrada",
+    "out": "Saída",
+    "inN": "Entrada {{number}}",
+    "outN": "Saída {{number}}",
+    "newStruct": "Novo Struct",
+    "value": "Valor",
+    "valueN": "Valor {{number}}",
+    "newEnum": "Novo Enum",
+    "first": "Primeiro",
+    "second": "Segundo",
+    "graph": "Grafo",
+    "myEvent": "Meu evento",
+    "timeline": "Linha do tempo",
+    "marker": "Marcador {{number}}",
+    "comment": "Comentário",
+    "local": "Local {{number}}",
+    "variable": "Variável {{number}}",
+    "category": "Geral",
+    "newTable": "Nova tabela",
+    "key": "Chave",
+    "column": "Coluna",
+    "firstRow": "primeira",
+    "track": {
+      "value": "Valor {{number}}",
+      "position": "Posição {{number}}",
+      "color": "Cor {{number}}",
+      "event": "Evento {{number}}"
+    }
   }
 }
