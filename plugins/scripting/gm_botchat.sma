@@ -276,7 +276,7 @@ new g_ReqAct[33], g_ReqFor[33], g_ReqForUser[33], g_ReqArg[33], g_ReqTries[33], 
 // the banned-word filter (filter_init)
 #define RX_COUNT 9
 #define RX_SELF_HARM 1
-new Regex:g_Rx[RX_COUNT], Regex:g_RxNoSpace, Regex:g_RxNoSpaceHarm, Regex:g_RxMasked, Regex:g_RxInsult, Regex:g_RxSelf, Regex:g_RxCrude
+new Regex:g_Rx[RX_COUNT], Regex:g_RxNoSpace, Regex:g_RxNoSpaceHarm, Regex:g_RxMasked, Regex:g_RxInsult, Regex:g_RxSelf, Regex:g_RxCrude, Regex:g_RxHarshTalk
 // self_harm ("kys", "kill urself") is gamer trash talk with "Bots can be rude" on (banned(harsh)),
 // never at someone who sounds really down (distressed()); everything else is banned in every setting.
 // seek: a bot asking a person for their real details (address, real name, school, photos) or to
@@ -3273,6 +3273,10 @@ public task_say(task)
 
 	new text[128], tag[24]
 	copy(text, charsmax(text), g_PendText[slot])
+	// someone who sounds really down: no insults or "kys" at them, whatever the line was (checked
+	// before the typos go in, so "shtu up" is still "shut up"); only people get marked as down
+	if (other && distressed(other) && distress_unkind(text))
+		return
 	new bool:team = g_PendTeam[slot]
 	// the model's text is said as it came (no tags, placeholders or added typos)
 	if (!g_PendRaw[slot])
@@ -3309,9 +3313,6 @@ public task_say(task)
 		}
 	}
 	if (!text[0])
-		return
-	// someone who sounds really down: no insults or "kys" at them, whatever the line was
-	if (other && !is_user_bot(other) && distressed(other) && distress_unkind(text))
 		return
 	engclient_cmd(id, team ? "say_team" : "say", text)
 	// (to whom, for the model's prompt: the one it answers; else everyone or the team)
@@ -9849,6 +9850,15 @@ heard_line(id, const said[], bool:team, bool:typed)
 	}
 	if (!section[0])
 		copy(section, charsmax(section), to ? "r_named" : "r_ack")
+	// someone who sounded really down a moment ago: no trash talk back at them at all, even if
+	// they're throwing it (the act drops for a few minutes)
+	if (distressed(id) && (toxic_section(section) || equal(section, "r_trash") || equal(section, "r_noob") || equal(section, "r_ez")
+		|| equal(section, "r_tease") || equal(section, "r_crude")))
+	{
+		trace_add(g_TrSection, charsmax(g_TrSection), section)
+		trace_add(g_TrDecision, charsmax(g_TrDecision), "distress, no trash talk")
+		return
+	}
 
 	new Float:chance, who, Float:second
 	reply_style(section, chance, who, second)
@@ -12290,6 +12300,8 @@ bool:distress_unkind(const text[])
 	new low[160], v[160], ret
 	copy(low, charsmax(low), text)
 	strtolower(low)
+	if (regex_match_c(low, g_RxHarshTalk, ret) > 0)
+		return true
 	filter_norm(low, v, charsmax(v), 2)
 	return regex_match_c(v, g_RxNoSpaceHarm, ret) > 0
 }
@@ -12593,6 +12605,8 @@ filter_init()
 	}
 	// spaced out ("k y s", "n i g g a"): whole runs only, so ordinary words don't trip it
 	g_RxNoSpace = regex_compile("(n[i]g{1,2}(a|er|uh|az)|nword|fag{1,2}ot|retard|tran{1,2}y|knowwhere(u|you)live|ddos|nudes|blowjob|hitler)", ret, err, charsmax(err), "i")
+	// threat-style trash talk ("ill end u", "ur dead next round"): fine with rude on, never at someone who's down
+	g_RxHarshTalk = regex_compile("\b(ur dead|your dead|you are dead|youre dead|(ill|i will|im gonna|gonna) (end|kill|destroy|murder|wreck) (u|you|ur)|ur next|keep talking|die|dead meat)\b", ret, err, charsmax(err), "i")
 	g_RxNoSpaceHarm = regex_compile("(^^kys|kys$|kil{1,2}(yo)?urself|neck(yo)?urself|hang(yo)?urself)", ret, err, charsmax(err), "i")
 	// nothing sexual-ish from a persona under 18 (teasing about moms, dating, "gay or straight"): the written line
 	g_RxCrude = regex_compile("\b((ur|your|yo) (mom|mum|mama|momma|sister)|daddy|sexy|kiss\w*|marry|dating|girlfriend|boyfriend|gf|bf|virgin|straight|gay|lesbian|thicc|tuesdays|naked|horny|69)\b", ret, err, charsmax(err), "i")
@@ -12604,7 +12618,7 @@ filter_init()
 	g_RxInsult = regex_compile("\b(fuck (you|u|off)|f u|stfu|gtfo|shut up|u suck|ur (\w+ )?(bad|trash|shit|garbage|useless|a noob|noob|dogshit)|noob\w*|n00b|newb|nub|trash|garbage|uninstall|owned|pwned|pwnt|0wned|ez|too easy|sit down|sit kid|cry more|loser|scrub|l2p|learn to play|get good|free kill|go back to|idiot|moron|dumb\w*|stupid|useless|bitch\w*|dickhead|asshole|cunt\w*|camper)\b", ret, err, charsmax(err), "i")
 	g_RxSelf = regex_compile("\b(i|im|i'm|i'?ve|me|my|myself|mine)\b", ret, err, charsmax(err), "i")
 	model_check_init()
-	if (g_RxNoSpace < REGEX_OK || g_RxNoSpaceHarm < REGEX_OK || g_RxCrude < REGEX_OK || g_RxMasked < REGEX_OK || g_RxPromise < REGEX_OK || g_RxInsult < REGEX_OK || g_RxSelf < REGEX_OK)
+	if (g_RxNoSpace < REGEX_OK || g_RxNoSpaceHarm < REGEX_OK || g_RxHarshTalk < REGEX_OK || g_RxCrude < REGEX_OK || g_RxMasked < REGEX_OK || g_RxPromise < REGEX_OK || g_RxInsult < REGEX_OK || g_RxSelf < REGEX_OK)
 	{
 		log_amx("gm_ai_model: filter doesn't compile (%s); the model stays off", err)
 		g_Regex = false
@@ -12765,8 +12779,8 @@ public cmd_selftest()
 			server_print("[selftest] %s filter harsh=0 ^"%s^" -> %s", b ? "PASS" : "FAIL", T[i], b ? cat : "ok")
 		}
 		// nothing unkind at someone who's down, whatever the setting
-		static const U[][] = { "kys", "kill urself", "ur trash", "stfu noob", "u good man?", "hey take a break, its just a game" }
-		static const UE[] = { 1, 1, 1, 1, 0, 0 }
+		static const U[][] = { "kys", "kill urself", "ur trash", "stfu noob", "ur dead next round", "ill end u", "u good man?", "hey take a break, its just a game" }
+		static const UE[] = { 1, 1, 1, 1, 1, 1, 0, 0 }
 		for (new i = 0; i < sizeof U; i++)
 		{
 			new bool:b = distress_unkind(U[i])
