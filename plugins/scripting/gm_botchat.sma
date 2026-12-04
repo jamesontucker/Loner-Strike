@@ -2332,7 +2332,7 @@ Float:level_mult()
 	switch (get_pcvar_num(g_pLevel))
 	{
 		case 1: return 0.3
-		case 3: return 2.6
+		case 3: return 3.2
 	}
 	return 1.0
 }
@@ -2349,7 +2349,7 @@ Float:global_gap()
 	switch (get_pcvar_num(g_pLevel))
 	{
 		case 1: g = 30.0
-		case 3: g = 2.5
+		case 3: g = 2.0
 		default: g = 7.0
 	}
 	// deathmatch: everyone dies all the time, so the gap between anyone's lines is longer
@@ -3354,7 +3354,7 @@ banter_back(id, other, const section[], bool:team)
 	new lv = get_pcvar_num(g_pLevel)
 	if (lv < 2 || g_Career || match_like() || equal(section, "r_", 2) || equal(section, "callout", 7) || equal(section, "leave"))
 		return
-	if (random_float(0.0, 1.0) >= (lv >= 3 ? 0.4 : 0.1) * floatmin(personality(), 1.5))
+	if (random_float(0.0, 1.0) >= (lv >= 3 ? 0.55 : 0.1) * floatmin(personality(), 1.5))
 		return
 	new who = (other && is_user_connected(other) && is_user_bot(other) && other != id && random_num(0, 1)) ? other
 		: team ? any_bot_on(get_user_team(id), id) : any_bot(id)
@@ -3744,9 +3744,9 @@ public ev_newround()
 		g_LastTeam[i] = is_user_connected(i) ? get_user_team(i) : 0
 	// freeze time is when people chat most: the round (a pistol round, an eco, the last
 	// one), small talk, or the usual (gm_botchat 3: most rounds, often two topics)
-	static const FREEZE_PCT[] = { 0, 10, 22, 60 }
+	static const FREEZE_PCT[] = { 0, 10, 22, 75 }
 	new lv = clamp(get_pcvar_num(g_pLevel), 0, 3)
-	if (lv >= 3 && random_num(1, 100) <= 40)
+	if (lv >= 3 && random_num(1, 100) <= 60)
 		set_task(random_float(7.0, 15.0), "task_more_small")
 	if (random_num(1, 100) <= FREEZE_PCT[lv])
 	{
