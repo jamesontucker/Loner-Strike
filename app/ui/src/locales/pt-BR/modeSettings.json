@@ -28,11 +28,11 @@
     }
   },
   "bot_chatter": {
-    "name": "Voz dos bots",
+    "name": "Falas por voz",
     "options": {
       "0": "Normal",
       "1": "Mínimo",
-      "2": "Rádio",
+      "2": "Só rádio",
       "3": "Desligado"
     }
   },
@@ -270,7 +270,7 @@
     }
   },
   "gm_hb_radio": {
-    "name": "Bots usam o rádio",
+    "name": "Rádio extra",
     "options": {
       "0": "Ligado",
       "1": "Desligado"
@@ -354,7 +354,7 @@
     }
   },
   "gm_botchat": {
-    "name": "Chat dos bots",
+    "name": "Chat escrito",
     "options": {
       "0": "Desligado",
       "1": "De vez em quando",
@@ -363,7 +363,7 @@
     }
   },
   "gm_botchat_humans": {
-    "name": "Bots respondem você",
+    "name": "Bots respondem seu chat",
     "options": {
       "0": "Ligado",
       "1": "Desligado"

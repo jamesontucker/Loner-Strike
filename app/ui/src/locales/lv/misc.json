@@ -109,7 +109,7 @@
   },
   "botCommands": {
     "title": "Ko vari teikt botiem",
-    "note": "Der jebkurš līdzīgs formulējums komandas čatā, ja ieslēgts „Boti atbild tev”. Sāc ar bota vārdu, lai jautātu tikai tam. Katrs bots izlemj pēc sava rakstura: lurkers var ignorēt saucienu, bagāts var tev nopirkt to AWP, un lielākoties kāds atbild. Boti saprot angliski.",
+    "note": "Der jebkurš līdzīgs formulējums komandas čatā, ja ieslēgts „Boti atbild tavā čatā”. Sāc ar bota vārdu, lai jautātu tikai tam. Katrs bots izlemj pēc sava rakstura: lurkers var ignorēt saucienu, bagāts var tev nopirkt to AWP, un lielākoties kāds atbild. Boti saprot angliski.",
     "group": {
       "moving": "Kustība",
       "buying": "Pirkšana",

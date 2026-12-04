@@ -28,11 +28,11 @@
     }
   },
   "bot_chatter": {
-    "name": "Gadanie botów",
+    "name": "Callouty głosowe",
     "options": {
       "0": "Normalne",
       "1": "Minimalne",
-      "2": "Radio",
+      "2": "Tylko radio",
       "3": "Wył."
     }
   },
@@ -270,7 +270,7 @@
     }
   },
   "gm_hb_radio": {
-    "name": "Boty używają radia",
+    "name": "Dodatkowe komunikaty radiowe",
     "options": {
       "0": "Wł.",
       "1": "Wył."
@@ -354,7 +354,7 @@
     }
   },
   "gm_botchat": {
-    "name": "Czat botów",
+    "name": "Czat pisany",
     "options": {
       "0": "Wył.",
       "1": "Od czasu do czasu",
@@ -363,7 +363,7 @@
     }
   },
   "gm_botchat_humans": {
-    "name": "Boty ci odpowiadają",
+    "name": "Boty odpowiadają na czacie",
     "options": {
       "0": "Wł.",
       "1": "Wył."

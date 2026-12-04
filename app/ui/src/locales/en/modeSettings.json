@@ -28,11 +28,11 @@
     }
   },
   "bot_chatter": {
-    "name": "Bot chatter",
+    "name": "Voice callouts",
     "options": {
       "0": "Normal",
       "1": "Minimal",
-      "2": "Radio",
+      "2": "Radio only",
       "3": "Off"
     }
   },
@@ -270,7 +270,7 @@
     }
   },
   "gm_hb_radio": {
-    "name": "Bots use the radio",
+    "name": "Extra radio calls",
     "options": {
       "0": "On",
       "1": "Off"
@@ -354,7 +354,7 @@
     }
   },
   "gm_botchat": {
-    "name": "Bot chat",
+    "name": "Typed chat",
     "options": {
       "0": "Off",
       "1": "Now and then",
@@ -363,7 +363,7 @@
     }
   },
   "gm_botchat_humans": {
-    "name": "Bots answer you",
+    "name": "Bots answer your chat",
     "options": {
       "0": "On",
       "1": "Off"

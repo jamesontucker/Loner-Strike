@@ -41,7 +41,7 @@
     "gm_bf_cheeky": "On public games a few jokers slash a teammate on the way out of spawn (only with friendly fire off) and jump about after the round (and teabag a kill, with Bots can be rude on)",
     "gm_hb_radio": "The odd radio call that fits the moment: enemy spotted, enemy down, the team's caller says go",
     "gm_hb_hold": "Careful players and lurkers stop now and then and hold an angle for a few seconds (not in deathmatch)",
-    "gm_botchat": "How often bots talk: kills, deaths, rage, callouts like rush b, encouraging teammates, answering you",
+    "gm_botchat": "How often bots type in chat: kills, deaths, rage, calls like rush b, cheering teammates, answering you",
     "gm_botchat_humans": "Bots answer what people type in chat and do what they're asked, each by its personality",
     "gm_botchat_stop": "Now and then a bot typing a long line stands still for the last few seconds of it",
     "gm_botchat_obey": "Whether bots do what you ask in chat or by voice. Their own way: each bot decides by its personality, and some rarely listen. Mostly: nearly everyone goes along. Always: every bot that can, does",

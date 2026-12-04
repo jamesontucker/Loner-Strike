@@ -109,7 +109,7 @@
   },
   "botCommands": {
     "title": "O que você pode dizer aos bots",
-    "note": "Qualquer frase parecida com estas funciona, no chat do time, com Bots respondem você ligado. Comece com o nome de um bot para pedir só a ele. Cada bot decide pela personalidade: um lurker pode ignorar um pedido, um rico pode comprar aquela AWP para você, e quase sempre alguém responde.",
+    "note": "Qualquer frase parecida com estas funciona, no chat do time, com Bots respondem seu chat ligado. Comece com o nome de um bot para pedir só a ele. Cada bot decide pela personalidade: um lurker pode ignorar um pedido, um rico pode comprar aquela AWP para você, e quase sempre alguém responde.",
     "group": {
       "moving": "Movimento",
       "buying": "Compras",

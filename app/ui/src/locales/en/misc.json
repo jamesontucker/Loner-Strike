@@ -108,7 +108,7 @@
   },
   "botCommands": {
     "title": "What you can tell the bots",
-    "note": "Any wording close to these works, in team chat, with Bots answer you on. Start with a bot's name to ask just that one. Each bot decides by its personality: a lurker may ignore a call, a rich one may buy you that AWP, and most of the time somebody answers.",
+    "note": "Any wording close to these works, in team chat, with Bots answer your chat on. Start with a bot's name to ask just that one. Each bot decides by its personality: a lurker may ignore a call, a rich one may buy you that AWP, and most of the time somebody answers.",
     "group": {
       "moving": "Moving",
       "buying": "Buying",

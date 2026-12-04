@@ -1,5 +1,5 @@
 import { tr } from "../i18n";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { targetKey, useActions } from "../api";
 import { botsNote, botTarget, type Online, type Setting } from "../types";
 
@@ -7,16 +7,22 @@ import { botsNote, botTarget, type Online, type Setting } from "../types";
 const SLIDER_KEYS = ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End", "PageUp", "PageDown"];
 import { Banner, BusyButton, Info, useCommand, useConfirm } from "../ui";
 import { BotCommands } from "./BotCommands";
-import { SettingsPage, usePending, WithSaved, type Saved } from "./Settings";
+import { SettingsPage, usePending, WithSaved, type Saved, type SettingsGroup } from "./Settings";
 import { SmarterChat } from "./SmarterChat";
 
-/** The Bots page: the game's bots live, or with no game the next game's bot settings. */
-export function Bots({ data, refresh }: { data: Online | null; refresh: () => void }) {
-  if (data) return <BotsPage data={data} refresh={refresh} />;
-  return <WithSaved title={tr("bots:title")}>{(d, saved) => <BotsPage data={d} refresh={refresh} saved={saved} />}</WithSaved>;
+/** Everything about how bots talk, together under Talking near the top of the bot settings (the
+ *  game's SETTINGS table lists them in this order too, after the core ones, for F3): spoken
+ *  voice and radio callouts, then typed chat. AI Conversation (your own game) goes under them. */
+export const TALK_CVARS = ["bot_chatter", "gm_hb_radio", "gm_botchat", "gm_botchat_humans", "gm_botchat_obey", "gm_botchat_deadchat", "gm_botchat_stop"];
+
+/** The Bots page: the game's bots live, or with no game the next game's bot settings.
+ *  `talkExtra`: what goes under Talking (a server's pointer to its AI & voice tab). */
+export function Bots({ data, refresh, talkExtra }: { data: Online | null; refresh: () => void; talkExtra?: ReactNode }) {
+  if (data) return <BotsPage data={data} refresh={refresh} talkExtra={talkExtra} />;
+  return <WithSaved title={tr("bots:title")}>{(d, saved) => <BotsPage data={d} refresh={refresh} saved={saved} talkExtra={talkExtra} />}</WithSaved>;
 }
 
-function BotsPage({ data, refresh, saved }: { data: Online; refresh: () => void; saved?: Saved }) {
+function BotsPage({ data, refresh, saved, talkExtra }: { data: Online; refresh: () => void; saved?: Saved; talkExtra?: ReactNode }) {
   const ask = useConfirm();
   const run = useCommand(refresh);
   const { run: act, busy } = useActions();
@@ -88,9 +94,17 @@ function BotsPage({ data, refresh, saved }: { data: Online; refresh: () => void;
     act(key("resetshared"), () => (saved ? saved.reset("shared") : run("gm_match", ["resetshared"])), tr("bots:resettingShared"));
   };
 
+  const talk: SettingsGroup = {
+    cvars: TALK_CVARS,
+    title: tr("bots:talking.title"),
+    note: tr("bots:talking.note"),
+    // your own game's AI Conversation (a server's is on its AI & voice tab)
+    extra: targetKey() === "local" ? <SmarterChat embedded /> : talkExtra,
+  };
+
   return (
     <div className="stack">
-    <SettingsPage docs="bot-settings" title={tr("bots:title")} note={saved ? "" : tr("bots:note")} data={data} cat={1} refresh={refresh} pickMode saved={saved}>
+    <SettingsPage docs="bot-settings" title={tr("bots:title")} note={saved ? "" : tr("bots:note")} data={data} cat={1} refresh={refresh} pickMode saved={saved} group={talk}>
       {!saved && !st.nav && !learning && !learnSent && (
         <Banner action={<BusyButton className="btn primary" busy={busy(key("learn"))} label={tr("bots:learn")} busyLabel={tr("bots:starting")} onClick={learn} />}>
           {tr("bots:unknownMap", { map: st.map })}
@@ -154,8 +168,6 @@ function BotsPage({ data, refresh, saved }: { data: Online; refresh: () => void;
       {personality?.visible ? <PersonalitySlider setting={personality} refresh={refresh} nextGame={saved} /> : null}
     </SettingsPage>
     <BotCommands />
-    {/* your own game's switch (a server's is on its Bots tab: ServerChatty) */}
-    {targetKey() === "local" && <SmarterChat />}
     {/* resetting goes last, as on Rules and Mods */}
     <div className="panel row between">
       <div>

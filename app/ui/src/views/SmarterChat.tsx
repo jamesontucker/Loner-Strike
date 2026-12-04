@@ -190,7 +190,9 @@ export function useDownloadThenOn() {
   };
 }
 
-export function SmarterChat() {
+/** Your own game's AI Conversation. `embedded`: inside the Bots page's Talking group, with a
+ *  smaller heading (on its own, before a game runs, it has the section's). */
+export function SmarterChat({ embedded = false }: { embedded?: boolean }) {
   const toast = useToast();
   const { run: act, busy } = useActions();
   const [trying, setTrying] = useState(false);
@@ -199,7 +201,16 @@ export function SmarterChat() {
   useDownloadDone(d);
   const downloadThenOn = useDownloadThenOn();
 
-  const head = (
+  const head = embedded ? (
+    <div className="sc-sub-head">
+      <h4>
+        {tr("bots:smartChat.title")} <span className="tag">{tr("bots:smartChat.experimental")}</span>
+      </h4>
+      <p className="muted small-note">
+        {tr("bots:smartChat.note")} <Info text={tr("bots:smartChat.info")} />
+      </p>
+    </div>
+  ) : (
     <SectionHead
       docs="ai-conversation"
       title={tr("bots:smartChat.title")}
@@ -213,7 +224,7 @@ export function SmarterChat() {
   );
   if (!d) {
     return (
-      <section>
+      <section className={embedded ? "sc-embedded" : undefined}>
         {head}
         <p className="muted">{q.isError ? tr("bots:smartChat.loadFailed") : tr("bots:smartChat.loading")}</p>
       </section>
@@ -221,7 +232,7 @@ export function SmarterChat() {
   }
   if (!d.supported) {
     return (
-      <section>
+      <section className={embedded ? "sc-embedded" : undefined}>
         {head}
         <p className="muted">{tr("bots:smartChat.unsupported")}</p>
       </section>
@@ -242,7 +253,7 @@ export function SmarterChat() {
   };
 
   return (
-    <section>
+    <section className={embedded ? "sc-embedded" : undefined}>
       {head}
       <AiConvPanel
         label={tr("bots:smartChat.use")}

@@ -110,7 +110,7 @@
   },
   "botCommands": {
     "title": "Co możesz mówić botom",
-    "note": "Działa każde podobne sformułowanie, na czacie drużyny, z włączonym „Boty ci odpowiadają”. Zacznij od nicku bota, żeby zapytać tylko jego. Każdy bot decyduje po swojemu, zgodnie z osobowością: lurker może olać callout, bogaty może kupić ci AWP, a zwykle ktoś odpowie.",
+    "note": "Działa każde podobne sformułowanie, na czacie drużyny, z włączonym „Boty odpowiadają na czacie”. Zacznij od nicku bota, żeby zapytać tylko jego. Każdy bot decyduje po swojemu, zgodnie z osobowością: lurker może olać callout, bogaty może kupić ci AWP, a zwykle ktoś odpowie.",
     "group": {
       "moving": "Ruch",
       "buying": "Kupowanie",

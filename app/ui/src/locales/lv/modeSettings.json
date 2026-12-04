@@ -28,11 +28,11 @@
     }
   },
   "bot_chatter": {
-    "name": "Botu runāšana",
+    "name": "Balss izsaucieni",
     "options": {
       "0": "Normāli",
       "1": "Minimāli",
-      "2": "Radio",
+      "2": "Tikai radio",
       "3": "Izsl."
     }
   },
@@ -270,7 +270,7 @@
     }
   },
   "gm_hb_radio": {
-    "name": "Boti lieto radio",
+    "name": "Papildu radio ziņas",
     "options": {
       "0": "Iesl.",
       "1": "Izsl."
@@ -354,7 +354,7 @@
     }
   },
   "gm_botchat": {
-    "name": "Botu čats",
+    "name": "Rakstītais čats",
     "options": {
       "0": "Izsl.",
       "1": "Pa laikam",
@@ -363,7 +363,7 @@
     }
   },
   "gm_botchat_humans": {
-    "name": "Boti atbild tev",
+    "name": "Boti atbild tavā čatā",
     "options": {
       "0": "Iesl.",
       "1": "Izsl."

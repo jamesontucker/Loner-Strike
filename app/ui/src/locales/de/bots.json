@@ -96,7 +96,7 @@
     "downloadAndTurnOn": "Herunterladen und einschalten",
     "turnsOnAfter": "Das Modell wird heruntergeladen. Danach schaltet es sich ein.",
     "removeAskShared": "{{name}} von diesem Computer entfernen? Das gibt {{size}} frei. Dein Spiel und lokale Server haben dann keine KI-Gespräche, bis du es wieder herunterlädst.",
-    "playNote": "Für Spiele, die du hier spielst. Jeder Server hat seinen eigenen Schalter in seinem Tab „Bots“.",
+    "playNote": "Für Spiele, die du hier spielst. Jeder Server hat seinen eigenen Schalter in seinem Tab „KI & Sprache“.",
     "voiceNote": "Sprachbefehle an Bots gibt es auf dedizierten Servern (hier oder unter Linux), nicht in deinem eigenen Spiel."
   },
   "learningStep": "Bots lernen {{map}}: {{step}}, {{pct}} %. Das passiert einmal pro Map, und eine große kann dauern; das Spiel hängt vielleicht kurz, dann startet die Map neu.",
@@ -132,5 +132,9 @@
       "off": "Entferne es vom Server…"
     },
     "movedHint": "KI-Gespräche und Bot-Sprachbefehle findest du im Tab „KI & Sprache“ dieses Servers."
+  },
+  "talking": {
+    "title": "Kommunikation",
+    "note": "Sprach-Callouts hört man laut; getippter Chat ist, was Bots in den Chat schreiben."
   }
 }

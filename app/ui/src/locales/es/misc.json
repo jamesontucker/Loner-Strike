@@ -109,7 +109,7 @@
   },
   "botCommands": {
     "title": "Lo que les puedes decir a los bots",
-    "note": "Funciona cualquier frase parecida a estas, en el chat de equipo, con \"Los bots te responden\" activado. Empieza con el nombre de un bot para pedírselo solo a él. Cada bot decide según su personalidad: un lurker puede ignorar una call, uno con dinero puede comprarte esa AWP, y casi siempre alguien responde.",
+    "note": "Funciona cualquier frase parecida a estas, en el chat de equipo, con \"Los bots responden a tu chat\" activado. Empieza con el nombre de un bot para pedírselo solo a él. Cada bot decide según su personalidad: un lurker puede ignorar una call, uno con dinero puede comprarte esa AWP, y casi siempre alguien responde.",
     "group": {
       "moving": "Moverse",
       "buying": "Comprar",

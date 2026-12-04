@@ -107,7 +107,7 @@
   },
   "botCommands": {
     "title": "Botlara neler söyleyebilirsin",
-    "note": "\"Botlar sana cevap verir\" ayarı açıkken takım sohbetinde bunlara yakın her ifade işe yarar. Sadece bir bota sormak için mesaja onun adıyla başla. Her bot kişiliğine göre karar verir: bir lurker çağrıyı duymazdan gelebilir, parası bol olan sana o AWP'yi alabilir ve çoğu zaman biri cevap verir.",
+    "note": "\"Botlar sohbette cevap verir\" ayarı açıkken takım sohbetinde bunlara yakın her ifade işe yarar. Sadece bir bota sormak için mesaja onun adıyla başla. Her bot kişiliğine göre karar verir: bir lurker çağrıyı duymazdan gelebilir, parası bol olan sana o AWP'yi alabilir ve çoğu zaman biri cevap verir.",
     "group": {
       "moving": "Hareket",
       "buying": "Satın alma",

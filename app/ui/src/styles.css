@@ -1744,6 +1744,14 @@ h2.server-title, h2.map-title { white-space: normal; overflow-wrap: anywhere; }
 .sc-status { margin: 0; display: flex; align-items: center; gap: 8px; color: var(--bone-dim); }
 .sc-status.ok { color: var(--ok); }
 .sc-status.err { color: var(--weak); }
+/* the Bots page's Talking group: a heading over its settings, AI Conversation under them */
+.settings-group { margin-top: 18px; }
+.settings-group > h3 { margin: 0 0 2px; }
+.settings-group > .small-note { margin: 0 0 8px; }
+.settings + .settings-group, .settings-group + .settings { margin-top: 18px; }
+.sc-embedded { margin-top: 14px; }
+.sc-sub-head h4 { margin: 0; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.sc-sub-head p { margin: 2px 0 8px; }
 .sc-model-block { border-top: 1px solid var(--bevel-lo); padding-top: 10px; }
 .sc-model { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
 .sc-model-info { display: grid; gap: 2px; min-width: 0; }

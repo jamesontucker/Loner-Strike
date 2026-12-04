@@ -108,7 +108,7 @@
   },
   "botCommands": {
     "title": "Was du den Bots sagen kannst",
-    "note": "Jede ähnliche Formulierung klappt, im Teamchat, wenn „Bots antworten dir“ an ist. Fang mit dem Namen eines Bots an, um nur diesen zu fragen. Jeder Bot entscheidet nach seiner Persönlichkeit: Ein Lurker ignoriert vielleicht einen Call, ein reicher kauft dir vielleicht die AWP, und meistens antwortet irgendwer. Die Bots verstehen Englisch.",
+    "note": "Jede ähnliche Formulierung klappt, im Teamchat, wenn „Bots antworten im Chat“ an ist. Fang mit dem Namen eines Bots an, um nur diesen zu fragen. Jeder Bot entscheidet nach seiner Persönlichkeit: Ein Lurker ignoriert vielleicht einen Call, ein reicher kauft dir vielleicht die AWP, und meistens antwortet irgendwer. Die Bots verstehen Englisch.",
     "group": {
       "moving": "Bewegung",
       "buying": "Kaufen",

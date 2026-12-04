@@ -894,10 +894,8 @@ export function ServerPage(props: {
           {tab === "skins" && <ServerSkins />}
           {/* what a server can send players: maps, weapon skins and player models */}
           {tab === "more" && <GetMore server onInstalled={reloadMaps} />}
-          {tab === "bots" && data && <Bots data={data} refresh={refresh} />}
+          {tab === "bots" && data && <Bots data={data} refresh={refresh} talkExtra={!role && !s.shared ? <p className="muted small-note">{tr("bots:serverChat.movedHint")}</p> : undefined} />}
           {/* AI Conversation: each server its own switch (the owner's) */}
-          {/* (AI Conversation moved to the AI & voice tab: said here, where people looked for it) */}
-          {tab === "bots" && data && !role && !s.shared && <p className="muted small-note">{tr("bots:serverChat.movedHint")}</p>}
           {tab === "match" && data && (
             <SettingsPage title={tr("servers:serverPage.rules")} note={RULES_NOTE(data)} data={data} cat={2} refresh={refresh} pickMode>
               <MatchButtons refresh={refresh} />
