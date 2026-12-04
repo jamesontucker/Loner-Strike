@@ -996,3 +996,34 @@ Brain ls-ze2 `3ef7479`, `1ceb098`:
   35-43%. The humans fight zombies there more than they shoot the wall.
 - Regression arms: glacial_dp 3/11 (v150), 1/10 then 2/11 (v152) vs 2/12 (v150); glacial_1 4/11 (v151).
 - Merged ls-ze3 into ls24 (origin/ls-24 `d394a9f`).
+
+## Round 39: moon's train, mario's wall and the bridge behind it
+
+- moon, why the humans at the train don't escape. In the v149/v150 batches (12 rounds), 7 escape starts: 2 escaped,
+  5 lost. Boarding isn't the problem (everyone near the train gets on), and no rider is caught on the ride. They're
+  late: the press waits for 70% of the "coming" humans, so the two or three at the train sat there until the clock
+  pressed it for them (395-448 s in). By then most of the pack was still stuck at two spots: a ledge in front of the
+  darkness door (-2800 1700) and the walk to the train hall. The train left with the rest still walking.
+  - Fix (ls-ze3 `6e483ce`): two or more humans waiting at the starter for a minute press it, even with the rest not
+    there (`bot_ls_ze_off` 2097152 off). First presses now come at 260-390 s.
+  - Wins: 2/6 (v153) and 2/6 (v155), vs 1/6, 1/6 (v150) and 1/6 (v149).
+- mario, the wall. Only one human at a time stands at it, for minutes. The real bug: the wall's box takes in the floor
+  in front of it, so the shooter's eye was inside the box. "The nearest point of the box" was the eye itself, so the
+  bot aimed at nothing. The wall lost 300 health in six minutes.
+  - Now from inside the box the bot looks around for the brush itself (`bot_ls_ze_off` 8388608 off). The wall goes from
+    2000 to 0 in about 30 s once someone's at it. In play it broke in 1 of 4 rounds (v155), 2 of 3 (v156) and 1 of 3 (v158). Before, it never broke.
+  - Big barricades (500+ health) are also kept shot at while the nearest zombie is over 450 units away
+    (`bot_ls_ze_off` 4194304 off).
+- mario's next block, right behind the wall: the nav's only way on is a bridge (`*67`, x -1024..-640, y 2944..3456,
+  z 1280). It's a func_breakable "breakable by touch" with health 1: it breaks when touched at 100+ speed, or when hit by
+  any damage at all. Stray shots or someone running break it, and everyone on it falls 700 units into a pit whose
+  teleporter sends them back to the start.
+  - Added: humans crouch across a floor like that (`bot_ls_ze_off` 16777216 off; the path code no longer stands them
+    back up). Also, a breakable the way runs on is never a gate (33554432 off).
+  - In play the bridge still breaks before anyone crosses (at 111 s in one round, while the wall still had 2000 health).
+    That points to stray shots (or zombies). Next: don't fire near a fragile floor on the way, and cross it before
+    the fighting starts.
+- Regression arms, glacial_dp: 2/11 (v153), 2/13 (v155), 2/15 (v158), vs 3/11 (v150).
+- Not merged yet: origin/ls-24 now has `orders-brain` in it (8ff3649), which also touches cs_bot_ls_ze.cpp. The merge
+  with ls-ze3 is clean (tree f223cce) but needs a build check first, and brain builds now go on testbench_ubuntu,
+  which has no compiler yet.
