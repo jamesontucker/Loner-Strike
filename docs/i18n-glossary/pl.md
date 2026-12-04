@@ -562,7 +562,7 @@ HE · dwóch long, awp mid, wszyscy na b, paka b, jeden short na strzała · pla
 paka · kasa?, jaka broń?, hp?, ile fragów?, masz kevlar?, ilu zostało?, gdzie oni są?, gdzie jesteś?, kto ma
 awp?, mają eco? · skacz, kucaj, sprayuj ścianę.
 
-Bot people archetypes: natural nicknames, sentence case (Awkoholik, Gracz mixów — PUG = mix in Polish scene,
+Bot people archetypes: natural nicknames, sentence case (Dziwka od AWP, Gracz mixów — PUG = mix in Polish scene,
 Mądrala z ławki for backseat gamer, Ragequiter, Przeciętny Kowalski, Stary wyjadacz, Nocny marek). Nationalities as
 nouns (Polak, Szwed). Creature summary line uses the colon form „Typ: {{what}}, duża wytrzymałość, porusza się
 szybko, …” so any noun's gender fits.
