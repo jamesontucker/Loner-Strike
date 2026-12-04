@@ -2527,7 +2527,10 @@ apply_ls_cvars()
 	{
 		for (new id = 1; id <= MaxClients; id++)
 			if (is_user_connected(id) && is_user_bot(id))
+			{
 				server_cmd("ls_bot %d persona -1 -1 -1 1 1 -1", id)
+				server_cmd("ls_bot %d chatter -1", id)
+			}
 	}
 	new bool:classic = g_Cur >= 0 && equal(g_ModeId[g_Cur], "classic")
 	new bool:mm = classic && st == BOTSTYLE_MATCHMAKING

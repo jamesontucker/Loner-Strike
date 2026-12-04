@@ -6025,6 +6025,7 @@ new g_LineNext                              // "everybody line up": the last spo
 new bool:g_ReqLead                          // deciding for the one an order went to first (not the rest of the team)
 new bool:g_BombHand[33]                     // the carrier said yes to coming along: it hands the bomb over first
 new g_BombNoFor[33], Float:g_BombNoAt[33]   // who the carrier last said "cant, i have the bomb" to, and when
+new bool:g_ReqForce[33]                     // asked a third time: done now, mid-fight too (the brain's bot_ls_force_orders)
 new Float:g_ReqSayDelay[33]                 // its "ok" waits this long (several answering one order: one after another)
 #define TASK_UTIL 8740
 #define TASK_ACT 8980                     // a dance or a look: the next move (+ bot)
@@ -7226,6 +7227,22 @@ Float:drop_heard(id, to, want, bool:typed, Float:extra)
 		if (random_float(0.0, 1.0) < say_no_odds(0.7, true))
 			answer_soon(to, random_num(0, 2) ? "drop_broke" : "r_money_broke", id, true, extra)
 		return 1.5
+	}
+	// asked by name a third time: it drops the gun right here, mid-fight or not ("ok ok")
+	if (to && is_user_alive(to) && alive_asker(id) && asked_count(to, id, I_DROP) >= 3)
+	{
+		new gun = want ? (user_has_weapon(to, want) ? want : 0) : primary_csw(to)
+		if (gun && (!is_user_alive(id) || !user_has_weapon(id, gun)))
+		{
+			new name[24]
+			get_weaponname(gun, name, charsmax(name))
+			engclient_cmd(to, name)
+			engclient_cmd(to, "drop", name)
+			trace_bot(to)
+			trace_add(g_TrDecision, charsmax(g_TrDecision), "dropped (third ask)")
+			answer_soon(to, "r_req_okok", id, true, extra)
+			return 1.5
+		}
 	}
 	if (!g_NoDropNative && g_BotFun)
 	{
@@ -8937,6 +8954,38 @@ asked_count(bot, human, it)
 	return g_RepN[bot]
 }
 
+// A brain setting that's there and on (an older brain without it: off)
+bool:brain_cvar(const name[])
+{
+	return cvar_exists(name) && get_cvar_num(name) > 0
+}
+
+// The brain lets the bomb carrier take a person's follow / come, the bomb kept (bot_ls_carrier_follow;
+// under 35 s left it turns it down, and "cant rn" says so)
+bool:carrier_follows(it)
+{
+	return (it == I_FOLLOW || it == I_COME) && !g_Freeze && brain_cvar("bot_ls_carrier_follow")
+}
+
+// " force" on an order asked a third time (bot_ls_force_orders): done now, mid-fight too
+force_arg(bot)
+{
+	new out[8]
+	if (g_ReqForce[bot] && brain_cvar("bot_ls_force_orders"))
+		copy(out, charsmax(out), " force")
+	return out
+}
+
+// Asked a third time (and the brain can): kept and done right away, the fight broken off
+bool:req_force_now(bot, rep)
+{
+	if (rep < 3 || !brain_cvar("bot_ls_force_orders"))
+		return false
+	g_ReqForce[bot] = true
+	req_attempt(bot)
+	return true
+}
+
 // Asked while in a fight, and it will do it: kept, and tried again every few seconds until the
 // fight's over (about 20 s at most); "1 sec" / "after this guy" now ("ok ok" when it's been
 // asked again), "ok now" once it's on it
@@ -9019,11 +9068,12 @@ req_decide(bot, human, it, bool:named, section[], len)
 		copy(section, len, "r_req_planted")
 		return REQ_NOPE
 	}
-	if (user_has_weapon(bot, CSW_C4) && it != I_SPRAY && (!g_Freeze || it == I_HOLD || it == I_GOTO || it == I_FOLLOW || it == I_COME))
+	if (user_has_weapon(bot, CSW_C4) && it != I_SPRAY && (!g_Freeze || it == I_HOLD || it == I_GOTO || it == I_FOLLOW || it == I_COME)
+		&& !carrier_follows(it))
 	{
 		// "follow me" again after "cant, i have the bomb" (or by name, with gm_botchat_obey 3):
 		// it hands the bomb over and comes (the game's bot won't leave the bomb job carrying it)
-		if (g_ReqLead && !g_Freeze && (it == I_FOLLOW || it == I_COME) && alive_asker(human) && get_pcvar_num(g_pObey) >= 1
+		if (g_ReqLead && !g_Freeze && (it == I_FOLLOW || it == I_COME) && alive_asker(human) && get_pcvar_num(g_pObey) >= 1 && !brain_cvar("bot_ls_carrier_follow")
 			&& get_user_team(human) == 1 && ((named && obey_always())
 			|| (g_BombNoFor[bot] == human && get_gametime() - g_BombNoAt[bot] < 60.0)))
 		{
@@ -9083,9 +9133,9 @@ req_section(it, out[], len)
 // or crouch also wants it calm (no enemy just seen, no danger around)
 bool:req_ready(bot, it)
 {
-	if (!is_user_alive(bot) || bot_target(bot) || in_combat(bot) || (g_BombPlanted && !(it == I_GOTO && g_ReqArg[bot] == SPOT_BOMB)))
+	if (!is_user_alive(bot) || (!g_ReqForce[bot] && (bot_target(bot) || in_combat(bot))) || (g_BombPlanted && !(it == I_GOTO && g_ReqArg[bot] == SPOT_BOMB)))
 		return false
-	if (user_has_weapon(bot, CSW_C4) && !g_Freeze && it != I_PLANT && it != I_GIVEBOMB)
+	if (user_has_weapon(bot, CSW_C4) && !g_Freeze && it != I_PLANT && it != I_GIVEBOMB && !carrier_follows(it))
 		return false
 	if ((it == I_PLANT || it == I_GIVEBOMB) && !user_has_weapon(bot, CSW_C4))
 		return false
@@ -9118,6 +9168,7 @@ req_set(bot, human, it, arg, const place[], bool:team, bool:sayyes, bool:sayfail
 	g_ReqFirst[bot] = true
 	g_ReqWaitLive[bot] = false
 	g_ReqSayDelay[bot] = 0.0
+	g_ReqForce[bot] = false
 	g_ReqRound[bot] = g_Round
 	g_ReqSetAt[bot] = get_gametime()
 	copy(g_ReqPlace[bot], charsmax(g_ReqPlace[]), place)
@@ -9156,6 +9207,7 @@ req_clear(bot)
 	g_ReqHoldEnd[bot] = 0.0
 	g_ReqAct[bot] = g_ReqFor[bot] = g_ReqPrevFor[bot] = 0
 	g_ReqWaitLive[bot] = false
+	g_ReqForce[bot] = false
 	g_ReqWalk[bot] = false
 	g_ReqFakeTo[bot] = 0
 	g_ReqPush[bot] = 0
@@ -9177,15 +9229,15 @@ req_do(bot, human, it, arg)
 		hb_release(bot)
 	switch (it)
 	{
-		case I_FOLLOW: server_cmd("ls_bot %d follow %d %d", bot, human, match_like() ? 45 : random_num(20, 40))
+		case I_FOLLOW: server_cmd("ls_bot %d follow %d %d%s", bot, human, match_like() ? 45 : random_num(20, 40), force_arg(bot))
 		// plant: at the site nearest a point (a site asked for, or the person), else the one
 		// nearest the bot
 		case I_PLANT:
 		{
 			if (arg)
-				server_cmd("ls_bot %d plant -1 %.0f %.0f %.0f", bot, g_ReqTo[bot][0], g_ReqTo[bot][1], g_ReqTo[bot][2])
+				server_cmd("ls_bot %d plant -1 %.0f %.0f %.0f%s", bot, g_ReqTo[bot][0], g_ReqTo[bot][1], g_ReqTo[bot][2], force_arg(bot))
 			else
-				server_cmd("ls_bot %d plant -1", bot)
+				server_cmd("ls_bot %d plant -1%s", bot, force_arg(bot))
 		}
 		case I_GIVEBOMB: bomb_gift(bot, human)
 		case I_HOLD:
@@ -9200,9 +9252,9 @@ req_do(bot, human, it, arg)
 		// (at the bomb it doesn't hold: its own brain defuses; walking when asked to)
 		// (a team call for a site: the push, rushed or gathered)
 		case I_GOTO: if (g_ReqPush[bot]) server_cmd("ls_bot %d push %.0f %.0f %.0f %d bc", bot, g_ReqTo[bot][0], g_ReqTo[bot][1], g_ReqTo[bot][2],
-			g_ReqPush[bot] == 2 ? 1 : 0); else server_cmd("ls_bot %d goto %.0f %.0f %.0f %d %d bc", bot, g_ReqTo[bot][0], g_ReqTo[bot][1], g_ReqTo[bot][2],
-			g_ReqWalk[bot] ? 1 : 0, g_ReqArg[bot] == SPOT_BOMB ? 0 : match_like() ? random_num(20, 30) : random_num(8, 15))
-		case I_COME: server_cmd("ls_bot %d goto %.0f %.0f %.0f 0 0 bc", bot, g_ReqTo[bot][0], g_ReqTo[bot][1], g_ReqTo[bot][2])
+			g_ReqPush[bot] == 2 ? 1 : 0); else server_cmd("ls_bot %d goto %.0f %.0f %.0f %d %d bc%s", bot, g_ReqTo[bot][0], g_ReqTo[bot][1], g_ReqTo[bot][2],
+			g_ReqWalk[bot] ? 1 : 0, g_ReqArg[bot] == SPOT_BOMB ? 0 : match_like() ? random_num(20, 30) : random_num(8, 15), force_arg(bot))
+		case I_COME: server_cmd("ls_bot %d goto %.0f %.0f %.0f 0 0 bc%s", bot, g_ReqTo[bot][0], g_ReqTo[bot][1], g_ReqTo[bot][2], force_arg(bot))
 		case I_JUMP: server_cmd("ls_bot %d jump %d %.2f", bot, max(1, floatround(float(arg) * fun_effort(bot))), random_float(0.65, 0.95))
 		case I_CROUCH:
 		{
@@ -9334,7 +9386,7 @@ new g_GiftFor, g_GiftUser, Float:g_GiftUntil
 
 bomb_gift(bot, human)
 {
-	server_cmd("ls_bot %d dropbomb %d", bot, human)
+	server_cmd("ls_bot %d dropbomb %d%s", bot, human, force_arg(bot))
 	g_GiftFor = human
 	g_GiftUser = get_user_userid(human)
 	// (the walk over is 25 s at most)
@@ -9602,7 +9654,7 @@ req_took(bot, bool:ok)
 		return
 	}
 	if (g_ReqSayFail[bot] && is_user_connected(human))
-		answer_soon(bot, user_has_weapon(bot, CSW_C4) && it != I_PLANT && it != I_GIVEBOMB ? "r_req_bomb" : "r_req_cant", human, team, 0.0)
+		answer_soon(bot, user_has_weapon(bot, CSW_C4) && it != I_PLANT && it != I_GIVEBOMB && !carrier_follows(it) ? "r_req_bomb" : "r_req_cant", human, team, 0.0)
 	// (and so it really doesn't: nothing half-taken stays)
 	if (is_user_alive(bot) && g_Fork)
 		server_cmd("ls_bot %d release bc", bot)
@@ -9759,6 +9811,9 @@ Float:bomb_request(id, to, it, arg, bool:team, Float:extra)
 		}
 		trace_add(g_TrDecision, charsmax(g_TrDecision), "after the fight")
 		req_after_fight(bot, id, it, spot, "", team, random_float(0.0, 1.0) < say_no_odds(0.75, true), rep >= 2, extra)
+		// (the third time: now, the fight broken off)
+		if (req_force_now(bot, rep))
+			trace_add(g_TrDecision, charsmax(g_TrDecision), "forced")
 		g_CtxSite[0] = 0
 		return 1.5
 	}
@@ -10022,6 +10077,9 @@ Float:request(id, to, it, arg, const place[], bool:team, bool:typed, Float:extra
 			trace_add(g_TrDecision, charsmax(g_TrDecision), "after the fight")
 			req_after_fight(bot, id, it, arg, place, team, speak || rep >= 2, rep >= 2, extra)
 			req_extras(bot, walk, fakeTo)
+			// (the third time: now, the fight broken off)
+			if (req_force_now(bot, rep))
+				trace_add(g_TrDecision, charsmax(g_TrDecision), "forced")
 		}
 		else if (speak)
 		{

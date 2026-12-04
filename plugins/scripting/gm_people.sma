@@ -176,6 +176,7 @@ send_persona(id)
 	if (get_cvar_num("gm_botstyle") == 0)
 	{
 		server_cmd("ls_bot %d persona -1 -1 -1 1 1 -1", id)
+		server_cmd("ls_bot %d chatter -1", id)
 		return
 	}
 	if (!person(id))
@@ -207,6 +208,10 @@ send_persona(id)
 	replace_all(real, charsmax(real), ";", ":")
 	server_cmd("ls_bot %d persona %.2f %.2f %d %d %d %d ^"%s^"", id, floatclamp(aggr, 0.0, 1.0), floatclamp(team, 0.0, 1.0),
 		style, g_Trait[id][T_TEMPER], g_Trait[id][T_HUMOR], g_Trait[id][T_SKILL], real)
+	// how it talks on the voice chatter: talk 0-4, temper 0-2, warmth 0-2, humor 0-3, a try-hard
+	// (a pro or an objective player) 0|1; an older brain ignores it
+	server_cmd("ls_bot %d chatter %d %d %d %d %d", id, clamp(g_Trait[id][T_TALK], 0, 4), clamp(g_Trait[id][T_TEMPER], 0, 2),
+		clamp(g_Trait[id][T_WARMTH], 0, 2), clamp(g_Trait[id][T_HUMOR], 0, 3), (g_Trait[id][T_SKILL] == 3 || g_Trait[id][T_STYLE] == 9) ? 1 : 0)
 }
 
 public client_disconnected(id)
