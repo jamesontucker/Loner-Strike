@@ -131,7 +131,7 @@ takım, kampçı, tarama). Write what they type in chat and on forums, not a dic
 | map rotation | harita döngüsü | |
 | Tools | Araçlar | page name |
 | editor | editör | |
-| Studio / Game Mode Studio | Studio / Game Mode Studio | name, keep |
+| Studio / Game Mode Studio | Stüdyo / Oyun Modu Stüdyosu | translated 2026-12-03 (feature-names.md); proper name, suffix after an apostrophe: Oyun Modu Stüdyosu'nda / 'nu / 'na, Stüdyo'da; Creature Studio = Yaratık Stüdyosu, Plugin Studio = Plugin Stüdyosu |
 | built in | yerleşik | never "dahili" or "hazır" |
 | docs | dokümanlar | |
 | bot −/+ buttons | Bir bot çıkar / Bir bot ekle | |
@@ -280,9 +280,9 @@ Eski toprak (Old-timers), Veteranlar, Tam odak (Locked in), Tanrılar, Hileciler
 | map knowledge | harita bilgisi | |
 | area (nav) / place name | alan / bölge adı | |
 | hints (bot) | ipuçları | |
-| creature / creature type | yaratık / yaratık türü | Creature Studio kept |
+| creature / creature type | yaratık / yaratık türü | Creature Studio = Yaratık Stüdyosu |
 | kinds of people (people.ini) | insan tipleri | |
-| graph (Studio) | grafik | Timeline, Tick, Update, node kept |
+| graph (Studio) | grafik | Tick, Update, node kept; Timeline = zaman çizelgesi |
 | data table | veri tablosu | |
 | brush, entity, texture, classname, prefab, visgroup, WAD, grid | same, apostrophe for suffixes (brush'ı, entity'nin, texture'ı) | |
 | face (brush) | yüzey | |
@@ -341,7 +341,7 @@ Eski toprak (Old-timers), Veteranlar, Tam odak (Locked in), Tanrılar, Hileciler
 | node / pin | node / pin | node'u, pin'ler |
 | wire | kablo | "Kabloyu kopar" (break the wire); link = bağlantı |
 | flow | akış | flow pins = akış pin'leri |
-| event / Custom Event / Event Graph | event / Custom Event / Event Graph | event'ler; "event grafiği" in sentences |
+| event / Custom Event / Event Graph | event / özel olay (Özel olay in labels) / Event Graph | event'ler; "event grafiği" in sentences; Custom events (panel) = Özel olaylar; default name My Event = Olayım |
 | Function / Pure Function / Macro | fonksiyon (Fonksiyon in labels) / Pure Fonksiyon / makro (Makro) | as Turkish UE users say |
 | variable / local variable | değişken / yerel değişken | Promote to Variable = Değişkene dönüştür |
 | struct, enum, array, map (collection) | struct, enum, array, map | typePicker "Array:", "Map:" |
@@ -353,12 +353,13 @@ Eski toprak (Old-timers), Veteranlar, Tam odak (Locked in), Tanrılar, Hileciler
 | Quick check / Full check | Hızlı kontrol / Tam kontrol | |
 | Test run | Deneme turu | automatic run on a hidden server, distinct from Playtest (Test et) |
 | debugger / debugging | debugger / debug | Stop debugging = Debug'ı durdur |
+| Timeline (Studio) | zaman çizelgesi (Zaman çizelgesi in labels) | plural zaman çizelgeleri; node title "Zaman çizelgesi: {{name}}" |
 | track / key (Timeline) / tangent | track / key / tanjant | keyframe kept |
 | map marker / map advice | harita işareti / harita önerisi | |
 | Context Sensitive | Bağlama duyarlı | |
-| Tool names | Harita editörü, Harita doktoru, Harita simülatörü, Nav düzeltici, Callout'lar, Radar yapıcı, Nişangâh ve config, Bot insanları, Spray yapıcı, Harita görüntüleyici, Replay, Demolar, Texture ve modeller, Topluluk | Studio names kept |
+| Tool names | Harita editörü, Harita doktoru, Harita simülatörü, Nav düzeltici, Callout'lar, Radar yapıcı, Nişangâh ve config, Bot insanları, Spray yapıcı, Harita görüntüleyici, Tekrar izleme, Demolar, Texture ve modeller, Topluluk, Oyun Modu Stüdyosu, Yaratık Stüdyosu, Plugin Stüdyosu | see "Feature names (2026-12-03)" |
 | crosshair | nişangâh | |
-| recording (Replay) | kayıt | |
+| recording (Tekrar izleme) | kayıt | in sentences "Tekrar izleme aracında" |
 | History & restore / version | Geçmiş ve geri yükleme / sürüm | |
 | focus mode | odak modu; button "Odak" | |
 | frame (camera verb) / frame (sprite) | odakla / kare | |
@@ -417,8 +418,8 @@ put it after the closing quote ("Raunt başladı"da, "Sonra"yı).
 - **Part 2 (nodes 222-442), titles to keep apart**: Gate "Geçit" (Door is "Kapı"), Is Valid?
   (flow branch) "Geçerliyse" vs Is Valid "Geçerli mi?", Is Downed "Yerde yatıyor mu?" vs Is
   Knocked Down "Yerde mi?", Zone Stage (getter) "Bölgenin aşaması" vs the event "Bölge
-  aşaması", Fire / On Custom Event (plugins) "Custom Event gönder / Custom Event gelince" vs
-  Custom Event / Call Custom Event "Custom Event / Custom Event çağır", Append "Metin
+  aşaması", Fire / On Custom Event (plugins) "Özel olay gönder / Özel olay gelince" vs
+  Custom Event / Call Custom Event "Özel olay / Özel olay çağır", Append "Metin
   birleştir" (array Add stays free), As Player / As Creature "Oyuncu olarak / Yaratık olarak"
   (cast; part 3's As NPC, As Projectile... follow: "NPC olarak"), help says "Cast:" for
   "Casting:". Other part-2 patterns: Bots: X "Botlar: X" (Evre, Etiket, Hedef, Teklif), Bot
@@ -426,7 +427,7 @@ put it after the closing quote ("Raunt başladı"da, "Sonra"yı).
   Creature Go To / Hold / Flee To "Yaratığı gönder / beklet / kaçır", Set Kills "Frag
   ayarla", Mute Voice / Gag Chat "Mikrofonu sustur / Yazıyı sustur (gag)", For Loop / While
   Loop "For döngüsü / While döngüsü", Sequence "Sıra", Do Once / Do N "Bir kez / N kez",
-  Print String "Metin yazdır", Timeline "Timeline". Old Play Sound At "Konumda ses çal".
+  Print String "Metin yazdır", Timeline "Zaman çizelgesi". Old Play Sound At "Konumda ses çal".
 - **Named in part 2's help, use as titles in part 3**: Play Sound at Location "Konumda 3D
   ses çal" (part 3's Play Sound on Entity then "Entity'de ses çal").
 - **Part 3 (nodes 443-662)**: grenade "el bombası" (C4 stays "bomba"): Grenade Thrown /
@@ -599,7 +600,7 @@ put it after the closing quote ("Raunt başladı"da, "Sonra"yı).
 | warday / hide and seek day / special day | warday (kept) / saklambaç günü / özel gün | |
 | duels: shot for shot / gun toss / no-scope / dodgeball / Russian roulette / race | atış atışa / silah fırlatma / no-scope / yakar top (HE) / Rus ruleti / yarış | names before a verb with no suffix ("tetiği ^3%n^1 çekiyor") |
 | control room / vent / restricted area (Jailbreak) | kontrol odası / havalandırma / yasak bölge | |
-| wave held / overrun (Last Stand) | dalga tamam / üs düştü | |
+| wave held / overrun (Last Stand = Son Direniş) | dalga tamam / üs düştü | |
 | armory / shopkeeper / shop | cephanelik / dükkâncı / dükkân | |
 | down / out (revivable / gone) | yerde / elendi | |
 | zone / safe zone / supply drop | bölge / güvenli bölge / destek paketi | "Bölge daralıyor" |
@@ -624,3 +625,50 @@ Delta review (2026-12):
 | the guards hunt | gardiyanlar ava çıkar | "avlanır" also reads as passive |
 | game calls to all prisoners | plural imperative: eğilin, kalkın, zıplayın, yapın | Simon / plain / react lines |
 | %d vs %d units | %d birime karşı %d birim | "%d / %d" reads as "x of y" |
+
+## Feature names (2026-12-03)
+
+Follows docs/i18n-glossary/feature-names.md (tr column), everywhere: sidebar, Tools, page
+titles, sentences, Studio nodes, server.json and loner_tr.txt.
+
+| English | Turkish |
+|---|---|
+| Game Mode Studio / Studio | Oyun Modu Stüdyosu / Stüdyo |
+| Creature Studio / Plugin Studio | Yaratık Stüdyosu / Plugin Stüdyosu |
+| Game Mode Menu | Mod Menüsü |
+| Tools | Araçlar |
+| Map viewer / Radar maker / Spray maker / Nav fixer | Harita görüntüleyici / Radar yapıcı / Spray yapıcı / Nav düzeltici |
+| Crosshair & config | Nişangâh ve config |
+| Replay | Tekrar izleme ("Tekrar izleme aracında göster"; button Watch in Replay = "Tekrar izle") |
+| Timeline / Custom Event | Zaman çizelgesi / Özel olay |
+| Community / Add-ons / Presets / Badges | Topluluk / Eklentiler / Hazır ayarlar / Rozetler |
+| Kit | kit (defuse kiti, mod kiti) |
+
+Kept in English, with Turkish suffixes:
+- **Demo / Demolar**: what Turkish players and Steam's Turkish say.
+- **Callout'lar**: Turkish CS players say "callout"; "bölge isimleri" only as an explanation.
+- **Beta**: Steam's Turkish and Turkish players use it.
+- Also kept: Ease In / Ease Out / Ease In-Out (curve names as Turkish UE users say), Enum,
+  Struct (Studio types), the game's own English radio lines and soundtrack titles (CS has no
+  Turkish audio or UI), "Sin / Cos / Tan".
+
+Mode names: kept Deathmatch, Gun Game (Takımlı / Solo), Zombie Plague (Advanced), Zombie
+Escape, Surf, Warcraft 3, Paintball, Kreedz (tırmanış), Deathrun, Jailbreak, Base Builder,
+SoccerJam, SuperHero, Battle Royale (İkili / Takımlar), Scoutz & Knivez, Gun Game Lite.
+Translated: Klasik, Herkes herkese karşı (Free for all), Maç (5v5), Bıçak Arenası, Sadece
+Tabanca, Sadece Deagle, Sadece AWP, El Bombası Savaşı, Eğlence, Yarış, Son Direniş (Last
+Stand; Son Direniş'te), Saklambaç (Hide and Seek), Tepenin Kralı, Namludaki Tek Kurşun.
+Presets: Rekabetçi 5v5, Arcade kaosu, Sniper düellosu, Ayda bıçak kavgası, Zombi gecesi,
+Surf seansı, Rahat antrenman. Add-on Roll the Dice = Zar At.
+
+Bot orders (misc.json botCommands.lines), what Turkish players type in team chat, English
+callouts mixed in: "b'ye gidin, a rush, herkes orta, b fake, geri çekilin, beni takip et,
+burada bekle, boşver"; "eko, force, full buy, biri bana awp alsın, ak at bana"; "bana flaş
+at, long'a flaş, ortaya sis"; "long'da iki, ortada awp, hepsi b'de, bomba b'de"; "b'ye kur,
+git çöz, bomba nerede"; "para?, ne silah?, can?, kaç kişi kaldı?, awp kimde?"; "zıpla, eğil
+kalk, duvara spray at".
+
+Bot People archetypes: player-type nicknames (Sessiz müdavim, Kampçı, Tuzlu veteran, Lag'ı
+suçlayan, Akıl veren, Velet, Eski toprak, Gece kuşu, İmla polisi, WH paranoyağı...);
+Lurker, Ninja, Tryhard, Troll (Trol), Leetspeak stay as players say them. Cheat names stay
+English (wallhack, aimbot, no recoil...).

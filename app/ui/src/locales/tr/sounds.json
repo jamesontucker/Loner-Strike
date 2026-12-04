@@ -52,7 +52,18 @@
     "originalsBack": "Oyunun orijinal sesleri geri konur.",
     "replacesGame": "Oyun seslerinin yerine geçer",
     "title": "Klasik ses paketleri",
-    "tracksDeleted": "Parçaları silinir."
+    "tracksDeleted": "Parçaları silinir.",
+    "about": {
+      "14773": "Yaklaşık 20 saniyelik altı Rammstein klibi (2010): her takımın galibiyeti için üç tane. Her biri yaklaşık 0,5 MB.",
+      "82836": "8 saniyelik altı müzik kesiti, her takım için üç tane. Her biri yaklaşık 0,3 MB.",
+      "57946": "Bir takıma bağlı olmayan beş şarkı, yani iki taraf için de çalar. Her biri yaklaşık 0,5 MB.",
+      "90672": "Unreal Tournament tarzı spiker. Oyunda zaten aynı adlarla olan Quake seslerinin yerine geçer: first blood, double kill, killing spree, rampage, monster kill, godlike ve headshot.",
+      "36543": "Telsizin \"Counter-Terrorists win\" ve \"Terrorists win\" repliklerini CS:GO'nun raunt sonu müziğiyle değiştirir.",
+      "21823": "Telsizin \"Counter-Terrorists win\" repliğini \"SWAT team wins\" ile değiştirir.",
+      "25095": "Telsiz komutları için yeni bir ses (Go go go, Enemy spotted ve Fire in the hole gibi).",
+      "31143": "CS:GO'nun telsiz komutları ve bot konuşmaları. Büyük bir indirme (yaklaşık 18 MB)."
+    },
+    "noQuakeFiles": "Oyununda bunun yerine geçtiği Quake ses dosyaları yok, bu yüzden kuracak bir şey bulamayabilir."
   },
   "packsNote": "GameBanana'nın Counter-Strike 1.6 seslerinden birkaç seçme. Değiştirilen her şeyin yedeği alınır, bir paketi kaldırınca geri konur.",
   "packsNoteServer": "GameBanana'nın Counter-Strike 1.6 seslerinden birkaç seçme. Oyun seslerini değiştiren paketler senin duyduğunu değiştirir, o yüzden kendi oyununa gider; müzik paketleri bu sunucuya gider. Değiştirilen her şeyin yedeği alınır, bir paketi kaldırınca geri konur.",

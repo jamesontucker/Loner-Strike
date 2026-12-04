@@ -47,7 +47,7 @@
   "puttingBack": "Geri konuluyor…",
   "rate": "Rate",
   "rateS": "{{rate}} rate · {{cl_updaterate}}/sn",
-  "rawMouseInput": "Raw mouse input",
+  "rawMouseInput": "Ham fare girişi (raw input)",
   "readingGamesSettings": "Oyunun ayarları okunuyor…",
   "readsMouseDirectlyWithout": "Fareyi sistemin ivmelenmesi olmadan doğrudan okur",
   "replaces": "{{keyLabel}} tuşunun eski görevi gider: {{commandWords}}.",
@@ -118,7 +118,7 @@
   "weapons": "Silahlar",
   "lastWeapon": "Son silah",
   "swapsWeaponBeforeQuick": "Önceki silahına geçer (quick switch).",
-  "awpQuickSwitch": "AWP quick switch",
+  "awpQuickSwitch": "AWP hızlı geçiş (quick switch)",
   "knifeStraightBackSkip": "Bıçağa geçip hemen geri döner, AWP'nin yavaş mekanizmasını atlar. \"Hızlı silah değiştirme\" açıkken en iyi çalışır.",
   "dropWeapon": "Silahı at",
   "use": "Kullan",
@@ -193,5 +193,6 @@
   "busy": {
     "saving": "Kaydediliyor…"
   },
-  "saved": "Kaydedildi."
+  "saved": "Kaydedildi.",
+  "seeThrough": "Saydam"
 }

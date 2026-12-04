@@ -96,7 +96,8 @@
     "model": "Model",
     "done": "Tamam",
     "needs": "Gerekenler: modeli indirmek (Loner-Strike Conversation için 550 MB), yaklaşık 1 GB boş bellek ve botlar cevap verirken biraz işlemci. Yavaş bir bilgisayarda birkaç kareye mal olabilir.",
-    "recommended": "Önerilen"
+    "recommended": "Önerilen",
+    "messagePlaceholder": "bot musun sen"
   },
   "learningStep": "Botlar haritayı öğreniyor: {{map}} ({{step}}, %{{pct}}). Her harita için bir kez olur, büyük haritalar biraz sürebilir; oyun duraklayabilir, sonra harita yeniden başlar.",
   "working": "işleniyor",

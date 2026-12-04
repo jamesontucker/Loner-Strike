@@ -1,6 +1,6 @@
 {
   "fewThingsWorthLook": "bakmaya değer birkaç şey",
-  "gameModeStudioMode": "Bir Game Mode Studio modu: sadece ayarlar, kurallar ve grafikler, kod çalıştıran hiçbir şey yok.",
+  "gameModeStudioMode": "Bir Oyun Modu Stüdyosu modu: sadece ayarlar, kurallar ve grafikler, kod çalıştıran hiçbir şey yok.",
   "lonerStrikeMapSimulation": "Bir Loner-Strike harita simülasyonu gerçek bir sorun bulmadı (botlar düşmedi, takılmadı, hata almadı).",
   "newerLonerStrikeBrings": "Daha yeni bir Loner-Strike bunu getiriyor: uygulamayı güncelle, sonra önerdiği oyun dosyalarını da",
   "prefabLibrarySharedPackage": "Kütüphanendeki bir prefab: diğer haritacıların kendi prefab kütüphanelerine ekleyeceği bir paket olarak paylaşılır, kullandığı model ve texture'ların emeği geçenleriyle birlikte.",
@@ -180,7 +180,7 @@
   "installing": "Kuruluyor…",
   "useNewVersionGoes": "{{name}} kullanımda: yeni sürüm sonraki harita değişiminde devreye girer.",
   "gameAlt": "{{map}} haritası artık oyununda.",
-  "gameModeStudioModes": "\"{{name}}\" artık Game Mode Studio modlarında, emeği geçen: {{author}}.",
+  "gameModeStudioModes": "\"{{name}}\" artık Oyun Modu Stüdyosu modlarında, emeği geçen: {{author}}.",
   "listAgainAlt": "{{name}} yeniden listede. {{note}}",
   "over8Mb": "{{name}} 8 MB'tan büyük.",
   "unlisted": "{{name}} listeden kaldırıldı. {{note}}",
@@ -234,16 +234,16 @@
   "madeFor": "Şunun için yapıldı: {{join}}.",
   "madeOtherGameMay": "Diğer oyun için yapılmış: seninkinde çalışmayabilir. Kurulmadan önce sorulur.",
   "madeForTooAddIn_other": "{{join}} için de yapılmış; oynamak için \"Modlar\"dan {{modes}} ekle.",
-  "madeGameModeStudio": "Game Mode Studio'da yapıldı",
+  "madeGameModeStudio": "Oyun Modu Stüdyosu'nda yapıldı",
   "madeLonerStrike": "Loner-Strike ile yapıldı",
   "makePackageMapBuilt": "Yaptığın bir haritanın paketini hazırla, GameBanana'ya koy, burada listelensin.",
-  "makeOneToolsGame": "\"Araçlar › Game Mode Studio\" bölümünde bir tane yap ya da topluluktan kurduğun birini remix'le.",
+  "makeOneToolsGame": "\"Araçlar › Oyun Modu Stüdyosu\" bölümünde bir tane yap ya da topluluktan kurduğun birini remix'le.",
   "makePackage": "Paketi hazırla",
   "makingCopy": "Kopyan hazırlanıyor…",
   "maps": "Haritalar",
-  "mapsGameModeStudio": "\"Araçlar › Topluluk\" bölümünden kurduğun haritaları ve Game Mode Studio modlarını buradan sunucularına koyabilirsin.",
-  "mapsGameModeStudioAlt": "Topluluktan kurduğun ve {{name}} sunucusunun taşıdığı haritalar ve Game Mode Studio modları. Haritalar kopyalanır{{uploaded}}, giren oyuncular onları indirir (açıksa FastDL ile). Modlar önce bu bilgisayarda derlenir. Birini yeniden çıkarmak için işaretini kaldır.",
-  "mapsGameModesMore": "Loner-Strike ile yapılmış haritalar, oyun modları ve daha fazlası. Birini dene; tek tıkla kurulur ve botlarla oynamaya hazır olur. Sadece içerik ve Game Mode Studio modları paylaşılır: kod çalıştıran hiçbir şey yok.",
+  "mapsGameModeStudio": "\"Araçlar › Topluluk\" bölümünden kurduğun haritaları ve Oyun Modu Stüdyosu modlarını buradan sunucularına koyabilirsin.",
+  "mapsGameModeStudioAlt": "Topluluktan kurduğun ve {{name}} sunucusunun taşıdığı haritalar ve Oyun Modu Stüdyosu modları. Haritalar kopyalanır{{uploaded}}, giren oyuncular onları indirir (açıksa FastDL ile). Modlar önce bu bilgisayarda derlenir. Birini yeniden çıkarmak için işaretini kaldır.",
+  "mapsGameModesMore": "Loner-Strike ile yapılmış haritalar, oyun modları ve daha fazlası. Birini dene; tek tıkla kurulur ve botlarla oynamaya hazır olur. Sadece içerik ve Oyun Modu Stüdyosu modları paylaşılır: kod çalıştıran hiçbir şey yok.",
   "mapsMade": "Yapıldığı haritalar",
   "markedPortedAnotherGame": "Başka bir oyundan port edilmiş olarak işaretli: GameBanana'da sadece ticari olmayan şekilde ve emeği belirtilerek izinli.",
   "mb": "{{n}} MB",
@@ -266,7 +266,7 @@
   "nextUploadGamebananasPrefabs": "Sırada: GameBanana'nın Prefabs bölümüne yükle ve Topluluğa ekle.",
   "nextUploadGamebananasSkins": "Sırada: GameBanana'nın Skins bölümüne yükle ve Topluluğa ekle.",
   "noBotNavBots": "Bot nav yok: botlar haritayı ilk yüklendiğinde öğrenir.",
-  "noGameModeStudio": "Henüz Game Mode Studio modu yok",
+  "noGameModeStudio": "Henüz Oyun Modu Stüdyosu modu yok",
   "noMapProjectsEditors": "Editörün son açılanlar listesinde harita projesi yok. Haritanın projesini harita editöründe bir kez aç, sonra \"Tekrar kontrol et\"e bas.",
   "noNavFitsMap": "Henüz bu haritaya uyan bir nav yok, bu yüzden \"Botlarla çalışır\" rozetini almaz.",
   "noOverviewRadarPicture": "Bu haritanın overview (radar) resmi yok.",
@@ -280,7 +280,7 @@
   "none": "Yok",
   "noneModelsGameTheres": "Modellerinden hiçbiri oyununda yok, bu yüzden gösterilecek bir şey yok.",
   "noneThese": "Bunların hiçbiri",
-  "noneYetOtherPlayers": "Henüz yok. Diğer oyuncuların Game Mode Studio modları tek tıkla kurulur ve bu bilgisayarda derlenir: kod çalıştıran hiçbir şey indirilmez.",
+  "noneYetOtherPlayers": "Henüz yok. Diğer oyuncuların Oyun Modu Stüdyosu modları tek tıkla kurulur ve bu bilgisayarda derlenir: kod çalıştıran hiçbir şey indirilmez.",
   "notAdded": "Eklenmedi: {{why}}",
   "notNow": "Şimdi değil",
   "notSaying": "Belirtmek istemiyorum",
@@ -299,12 +299,12 @@
   "modesGraphSharedPlayers": "Sadece modun grafiği paylaşılır: her oyuncunun Loner-Strike'ı onu kendi bilgisayarında derler, böylece kod çalıştıran hiçbir şey indirilmez.",
   "pageReasonNoteSent": "Sadece bu sayfa, sebep ve notun gönderilir: sen veya bilgisayarın hakkında hiçbir şey gitmez.",
   "openCallouts": "Callout'ları aç",
-  "openCreatureStudio": "Creature Studio'yu aç",
-  "openGameModeStudio": "Game Mode Studio'yu aç",
+  "openCreatureStudio": "Yaratık Stüdyosu'nu aç",
+  "openGameModeStudio": "Oyun Modu Stüdyosu'nu aç",
   "openGamebananasSubmitPage": "GameBanana'nın yükleme sayfasını aç",
-  "openGameModeStudioAlt": "Game Mode Studio'da aç",
-  "openStudio": "Studio'da aç",
-  "openStudioAlt": "Studio'da aç",
+  "openGameModeStudioAlt": "Oyun Modu Stüdyosu'nda aç",
+  "openStudio": "Stüdyo'da aç",
+  "openStudioAlt": "Stüdyo'da aç",
   "openPageAlt": "Sayfasını aç",
   "openGamebanana": "GameBanana'da aç",
   "openPage": "Sayfayı aç",
@@ -320,7 +320,7 @@
   "orBetter": "{{ok}} veya daha iyisi",
   "packages": "Paketler",
   "packing": "Paketleniyor…",
-  "passesStudiosChecksNodes_other": "Studio'nun kontrollerinden geçiyor ({{count}} node).",
+  "passesStudiosChecksNodes_other": "Stüdyo'nun kontrollerinden geçiyor ({{count}} node).",
   "pasteTheAuthorsCreditsCopy": "<b>Authors</b> kısmına emeği geçenleri yapıştır (aşağıdan kopyala).",
   "pastePagesLinkOnce": "GameBanana dosyayı kontrol edince sayfanın linkini yapıştır.",
   "pasteProfileLinkNumber": "Profil linkini veya numarasını yapıştır.",
@@ -346,7 +346,7 @@
   "playBots": "Botlarla oyna",
   "plays": "Oynandığı haritalar",
   "playtestScreenshot": "{{map}} test ekran görüntüsü",
-  "pluginModesCantShared": "Plugin modlar henüz paylaşılamıyor. Game Mode Studio'da yapılan bir mod paylaşılabilir: uygulama kodunu her oyuncunun bilgisayarında derler.",
+  "pluginModesCantShared": "Plugin modlar henüz paylaşılamıyor. Oyun Modu Stüdyosu'nda yapılan bir mod paylaşılabilir: uygulama kodunu her oyuncunun bilgisayarında derler.",
   "pngJpegUpMb": "PNG veya JPEG, her biri en fazla 8 MB, en fazla 6 tane. GameBanana'ya resim yüklemek için paketin yanına kaydedilir.",
   "publish": "Yayınla: {{title}}",
   "publishAlt": "Yayınla",
@@ -360,7 +360,7 @@
   "refusedFixItAndAdd": "Reddedildi: {{reason}} Düzelt ve linki \"Yayınla\" bölümünde yeniden ekle.",
   "remix": "Remix",
   "remixCredit": "Remix emeği",
-  "remixGameModeStudio": "Game Mode Studio'da remix'le",
+  "remixGameModeStudio": "Oyun Modu Stüdyosu'nda remix'le",
   "remixMap": "Bu haritayı remix'le",
   "remixing": "Remix'leniyor…",
   "remove": "Kaldır",
@@ -387,7 +387,7 @@
   "sendReport": "Şikâyeti gönder",
   "sending": "Gönderiliyor…",
   "settings": "Sadece ayarlar",
-  "sharedCreationsCantCarry": "Paylaşılan eserler plugin veya program taşıyamaz. Modu Game Mode Studio'da yap ya da o dosyaları dışarıda bırak.",
+  "sharedCreationsCantCarry": "Paylaşılan eserler plugin veya program taşıyamaz. Modu Oyun Modu Stüdyosu'nda yap ya da o dosyaları dışarıda bırak.",
   "sharedUnderGamebananaAccount": "{{names}}. GameBanana hesabınla paylaşılır, böylece oyuncuların kendi türleriyle asla çakışmaz.",
   "shipsBotNavFinished": "Bot nav'ı ve bitmiş harita bilgisiyle geliyor: botlar daha ilk rauntta iyi oynar.",
   "shipsBotNavBots": "Bot nav'ıyla geliyor. Botların harita bilgisi sen oynadıkça dolar.",
@@ -467,13 +467,13 @@
   "youHaveIt": "Sende var",
   "youRemixedThis": "Bunu remix'ledin: {{remixedFrom}}",
   "creaturesNamedAccountNever": "Yaratıkların hesabının adıyla adlandırılır, böylece kimsenin yaratıklarıyla asla çakışmaz.",
-  "gameModeStudioModesAlt": "Game Mode Studio modların",
+  "gameModeStudioModesAlt": "Oyun Modu Stüdyosu modların",
   "gamebananaName": "GameBanana adın",
   "gamebananaProfile": "GameBanana profilin",
   "sprayGame": "Oyundaki sprayin",
   "yours": "Seninkiler",
   "shared": "Paylaşılabilir",
-  "madeOthersGameMode": "Başkalarının Game Mode Studio'da yaptığı ve bu bilgisayarda derlenen modlar. Mod listende yer alırlar; birini kendine almak için \"Araçlar › Topluluk\" bölümünde remix'le.",
+  "madeOthersGameMode": "Başkalarının Oyun Modu Stüdyosu'nda yaptığı ve bu bilgisayarda derlenen modlar. Mod listende yer alırlar; birini kendine almak için \"Araçlar › Topluluk\" bölümünde remix'le.",
   "putOneDedicatedServer": "Bir dedicated sunucuya koymak için sunucunun Topluluk içeriği sekmesini aç.",
   "removingOnePutsBack": "Birini kaldırmak, ondan önceki sprayini geri getirir.",
   "noneYetSpraysOther": "Henüz yok. Diğer Loner-Strike oyuncularının yaptığı sprayler tek tıkla kurulur; birini kaldırınca seninki geri gelir.",
@@ -490,7 +490,7 @@
   "noModesFoundGame": "Oyununda mod bulunamadı; her zamanki mod için listeleniyor.",
   "needsPackageReadmePage": "Gerekenler: {{parts}}. Paket, README'si ve sayfası bunu belirtir; eski Loner-Strike'ı olan oyunculara güncellemeleri söylenir.",
   "remixPackagePageCredit": "{{name}}{{part}} remix'i: paket ve sayfası onların emeğini belirtir.",
-  "studioSuggestedOneGraph": " Studio grafikten bir tane önerdi.",
+  "studioSuggestedOneGraph": " Stüdyo grafikten bir tane önerdi.",
   "pngJpeg8Mb": "PNG veya JPEG, her biri en fazla 8 MB, en fazla 6 tane. Kapak kartı önce gelir; GameBanana'ya resim yüklemek için paketin yanına kaydedilir.",
   "picked2": " (seçili)",
   "entities_other": ", {{count}} entity",
@@ -589,7 +589,7 @@
   "needsCreatures": "yaratıklar ({{types}})",
   "needsBrain": "bot beyni, {{brain}} veya daha yenisi ({{features}})",
   "aboutMode": "Nasıl oynandığı, bir iki cümleyle",
-  "botRatingSuggested": "{{info}} Studio grafikten bir tane önerdi.",
+  "botRatingSuggested": "{{info}} Stüdyo grafikten bir tane önerdi.",
   "aboutPrefab": "Ne olduğu, bir cümleyle",
   "aboutThing": "Ne yaptığı, bir cümleyle",
   "listGaveNoReason": "Loner-Strike listesi bir sebep belirtmedi.",
@@ -605,8 +605,8 @@
       "pluginCalls": "başka pluginleri çağırır",
       "kicksPlayers": "oyuncu kickleyebilir"
     },
-    "question": "Bu mod sadece kendi oyununu değiştirmekle kalmıyor: {{list}}. Bir Game Mode Studio modu sadece kontrollerinin izin verdiği komutları çalıştırabilir, ama çalıştığı sürece sunucunu etkiler. Kurulsun mu?",
-    "questionDiffers": "Bu mod, listedeki kaydının söylediğinden fazlasını yapıyor: {{list}}. Bir Game Mode Studio modu sadece kontrollerinin izin verdiği komutları çalıştırabilir, ama çalıştığı sürece sunucunu etkiler. Kurulsun mu?"
+    "question": "Bu mod sadece kendi oyununu değiştirmekle kalmıyor: {{list}}. Bir Oyun Modu Stüdyosu modu sadece kontrollerinin izin verdiği komutları çalıştırabilir, ama çalıştığı sürece sunucunu etkiler. Kurulsun mu?",
+    "questionDiffers": "Bu mod, listedeki kaydının söylediğinden fazlasını yapıyor: {{list}}. Bir Oyun Modu Stüdyosu modu sadece kontrollerinin izin verdiği komutları çalıştırabilir, ama çalıştığı sürece sunucunu etkiler. Kurulsun mu?"
   },
   "trust": {
     "pulled": {
@@ -627,11 +627,11 @@
     },
     "settingsRisky": {
       "label": "Sadece ayarlar",
-      "note": "Bir Game Mode Studio modu: kendi plugini yok, ama sadece kendi oyununu değiştirmekle kalmıyor (rozetlere bak)."
+      "note": "Bir Oyun Modu Stüdyosu modu: kendi plugini yok, ama sadece kendi oyununu değiştirmekle kalmıyor (rozetlere bak)."
     },
     "plugins": {
       "label": "Pluginler",
-      "note": "Plugin çalıştırıyor ve plugin modları henüz topluluktan kurulamıyor. Game Mode Studio'da yapılan modlar kurulabilir."
+      "note": "Plugin çalıştırıyor ve plugin modları henüz topluluktan kurulamıyor. Oyun Modu Stüdyosu'nda yapılan modlar kurulabilir."
     }
   },
   "inPrefabLibrary": "Harita editörünün prefab kütüphanesinde",
@@ -639,5 +639,8 @@
   "busy": {
     "updatingEverything": "Her şey güncelleniyor…",
     "checkingThePage": "Sayfa kontrol ediliyor…"
+  },
+  "headKind": {
+    "studioMode": "Oyun Modu Stüdyosu modu"
   }
 }

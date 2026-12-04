@@ -138,7 +138,8 @@
       "problems": "Sorunlar {{n}}",
       "warnings": "Uyarılar {{n}}",
       "notes": "Notlar {{n}}"
-    }
+    },
+    "at": "konum: {{where}}"
   },
   "commandPalette": {
     "findACommand": "Komut bul",
@@ -170,7 +171,8 @@
     "typeACommand": "Bir komut ya da entity adı yaz…",
     "start": "Şuradan başla:",
     "entityNumber": "Entity {{id}}",
-    "removeKey": "Kaldır: {{key}}"
+    "removeKey": "Kaldır: {{key}}",
+    "or": "veya"
   },
   "compilePanel": {
     "gettingTheMapCompiler": "Harita derleyicisi indiriliyor",
@@ -341,7 +343,8 @@
     "dragOntoMap": "Haritaya sürükle.",
     "inThisMap_other": "Bu haritada {{count}} bileşen var.",
     "saved2": "Kaydedildiği yer",
-    "aComponentFileAdds": "Bileşen dosyası, harita yüklenince bileşenleri haritaya ekler; derleme gerekmez, orijinal haritalarda da çalışır (gm_components açık olmalı)."
+    "aComponentFileAdds": "Bileşen dosyası, harita yüklenince bileşenleri haritaya ekler; derleme gerekmez, orijinal haritalarda da çalışır (gm_components açık olmalı).",
+    "modeAny": "herhangi"
   },
   "contentBrowser": {
     "drawingTheModel": "Model çiziliyor",
@@ -526,7 +529,9 @@
     "skyLetsTheSun": "Gökyüzü güneşi içeri alır (dış mekânlar). Siyah, ışığı tüm haritadaki gibi tutar (iç mekânlar).",
     "openAView": "Önce haritanın bir görünümünü aç.",
     "compileOnlyWhatsInside": "Sadece kutuların içindekileri derle (daha hızlı). Dışarıdaki her şey görünümde soluk görünür.",
-    "compileOnlyPart": "Haritanın sadece bir kısmını derle: kutuların içindekileri, dışarısı kapatılarak. Projeyle birlikte saklanır."
+    "compileOnlyPart": "Haritanın sadece bir kısmını derle: kutuların içindekileri, dışarısı kapatılarak. Projeyle birlikte saklanır.",
+    "boxesOf": "{{count}} / {{max}}",
+    "range": "{{min}} - {{max}}"
   },
   "dialogs": {
     "pasteSpecial": "Özel yapıştır",
@@ -911,7 +916,7 @@
     "thatModesKitIsntInstalled": "Bu modun kiti kurulu değil.",
     "orMore": "{{min}} ya da daha fazla",
     "whatStillNeeds": "{{name}} için hâlâ gerekenler",
-    "noModeKitsAreInstalled": "Kurulu mod kiti yok. Bir oyun modu kurmak (Game Mode Studio, Topluluk) kitini {{folder}} klasörüne ekler.",
+    "noModeKitsAreInstalled": "Kurulu mod kiti yok. Bir oyun modu kurmak (Oyun Modu Stüdyosu, Topluluk) kitini {{folder}} klasörüne ekler.",
     "mapIsAlsoMade": "Bu harita şu mod için de yapıldı: “",
     "dragOntoMap": "Haritaya sürükle.",
     "badFiles_other": "{{count}} kit dosyası okunamadı: {{list}}",
@@ -920,8 +925,13 @@
     "savedWithTheMap": "Haritayla birlikte kaydedilir. Kontroller bu modların her birinin hâlâ neye ihtiyacı olduğunu listeler, \"Test et\" bunları önce önerir, \"Yayınla\" da haritanın bunları desteklediğini belirtir.",
     "up": "en fazla {{max}}",
     "creaturesItSpawnsGive": "Oluşturduğu yaratıklar: {{creatures}}. Onlara yer ve bot yolları bırak.",
-    "whichIsntInstalledHere": "”; bu mod burada kurulu değil, bu yüzden ihtiyaçları kontrol edilemiyor. Görmek için kur (Game Mode Studio ya da Topluluk).",
-    "placeName": "Yerleştir: {{name}}"
+    "whichIsntInstalledHere": "”; bu mod burada kurulu değil, bu yüzden ihtiyaçları kontrol edilemiyor. Görmek için kur (Oyun Modu Stüdyosu ya da Topluluk).",
+    "placeName": "Yerleştir: {{name}}",
+    "markerType": {
+      "path": "Yol",
+      "area": "Alan",
+      "spot": "Nokta"
+    }
   },
   "layout": {
     "whatTheColorsMean": "Renkler ne anlama geliyor",
@@ -1283,7 +1293,8 @@
       "move": "Taşı",
       "turn": "Döndür",
       "stretch": "Uzat"
-    }
+    },
+    "replaced": "Bitti."
   },
   "prefabPanel": {
     "searchPrefabs": "Prefab ara",

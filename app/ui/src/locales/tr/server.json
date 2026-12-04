@@ -15,7 +15,8 @@
     "supportersOnALinuxServer": "Linux sunucudaki destekçiler, sunucunun kendi ortak kontrol servisinden gelir.",
     "thatEndDateIsntA": "Bu bitiş tarihi geçerli bir tarih değil.",
     "thatHasCharactersTheGames": "Bunda oyun konsolunun kabul etmediği karakterler var.",
-    "theGameDidntAcceptLoner": "Oyun, Loner-Strike'ın konsol şifresini kabul etmedi. Haritayı bir kez yeniden başlat."
+    "theGameDidntAcceptLoner": "Oyun, Loner-Strike'ın konsol şifresini kabul etmedi. Haritayı bir kez yeniden başlat.",
+    "noGameRunning": "Çalışan bir oyun yok."
   },
   "appApi": {
     "checkForUpdatesFirst": "Önce güncellemeleri kontrol et.",
@@ -106,7 +107,13 @@
     "thePasswordsInThisBackup": "Bu yedekteki şifreler daha yeni bir Loner-Strike ile kilitlenmiş. Uygulamayı güncelle ya da onlarsız geri yükle.",
     "thereIsntEnoughFreeSpace": "Bu geri yükleme için yeterli boş alan yok: yaklaşık {{want}} gerekiyor, diskte {{free}} boş. Biraz yer aç, sonra tekrar dene.",
     "updatedVersionBackupOlder": "Yedekte eski sürümleri olduğu için bu sürüme güncellendi: {{names}}.",
-    "websiteDownloadsDiscordIsntSet": "Site, indirmeler ve Discord bu makinede henüz kurulmadı: {{reason}}"
+    "websiteDownloadsDiscordIsntSet": "Site, indirmeler ve Discord bu makinede henüz kurulmadı: {{reason}}",
+    "backupHasNoApp": "Bu yedekte uygulama tercihleri yok.",
+    "gameIsntInstalledComputer": "Bu oyun bu bilgisayarda kurulu değil.",
+    "isntBackup": "Bu, yedekte yok.",
+    "openBackupAgainLoner": "Yedeği yeniden aç: Loner-Strike onun izini kaybetti.",
+    "pickOneYourLinux": "Linux makinelerinden birini seç.",
+    "setUpGameComputer": "Önce oyunu bu bilgisayarda kur: sunucular ondan yapılır, pluginleri de onunla derlenir."
   },
   "browser": {
     "couldntReachLonerStrike": "Loner-Strike sunucu listesine ulaşılamadı.",
@@ -119,7 +126,9 @@
     "theServerDidntAnswer": "Sunucu cevap vermedi.",
     "thisServerRunsWhichIsnt": "Bu sunucu {{game}} çalıştırıyor, ama bu oyun burada kurulu değil.",
     "typeAnAddressLikePlay": "play.example.com ya da 1.2.3.4:27015 gibi bir adres yaz.",
-    "unknownTab": "Bilinmeyen sekme."
+    "unknownTab": "Bilinmeyen sekme.",
+    "serverListSentSomething": "Sunucu listesi beklenmedik bir şey gönderdi. Bir dakika sonra tekrar dene.",
+    "serverListSentSomething2": "Sunucu listesi beklenmedik bir şey gönderdi."
   },
   "caps": {
     "answerTooBig": "{{what}} çok büyüktü; en fazla {{max}} olabilir.",
@@ -186,7 +195,8 @@
   },
   "content": {
     "couldntBackWhy": "{{file}} yedeklenemedi ({{reason}}).",
-    "couldntWrite": "{{file}} yazılamadı ({{reason}})."
+    "couldntWrite": "{{file}} yazılamadı ({{reason}}).",
+    "downloadIsntInstalledApp": "Bu indirme uygulamadan kurulmamış."
   },
   "control": {
     "agent": {
@@ -196,7 +206,9 @@
       "couldntSaveSharedControlsSettings": "Ortak kontrol ayarları sunucuya kaydedilemedi ({{details}}).",
       "couldntSetUpSharedControl": "Ortak kontrol sunucuda kurulamadı ({{reason}}).",
       "thatIsntAClaimToken": "Bu bir sahiplenme token'ı değil.",
-      "theAppsCopyOfLs": "Uygulamadaki ls-control kopyası checksum ile eşleşmiyor. Uygulamayı yeniden kurmak düzeltir."
+      "theAppsCopyOfLs": "Uygulamadaki ls-control kopyası checksum ile eşleşmiyor. Uygulamayı yeniden kurmak düzeltir.",
+      "serverIsntLinuxMachine": "Bu sunucu bir Linux makinede değil.",
+      "sharedControlServerServers": "Sunucudaki ortak kontrol, Linux makinedeki sunucular içindir."
     },
     "client": {
       "couldntReadListShared": "Paylaşılan sunucu listen okunamadı ({{reason}}).",
@@ -211,7 +223,8 @@
       "thatInviteHasAnAddress": "Bu davetteki adres bir bilgisayar adı ya da IP değil.",
       "thatsTooBigToSend": "Bu, göndermek için çok büyük.",
       "theOwnersLonerStrikeAnswered": "Sahibin Loner-Strike'ı tuhaf bir cevap verdi. Tekrar dene.",
-      "yourListOfSharedServers": "Paylaşılan sunucu listen bozuk."
+      "yourListOfSharedServers": "Paylaşılan sunucu listen bozuk.",
+      "isntLonerStrikeInvite": "Bu bir Loner-Strike daveti değil. Sahibinin gönderdiğinin tamamını kopyala (LS1. ile başlar)."
     },
     "rules": {
       "moderatorsBanMinuteDays": "Moderatörler 1 dakika ile 7 gün (10080 dakika) arası ban atabilir.",
@@ -223,7 +236,36 @@
       "plainLettersNumbersSymbols": "Yalnızca düz harf, rakam ve sembol gönderilebilir.",
       "startWithTheCommandsPlain": "Komutun düz adıyla başla (tırnaksız).",
       "thatCommandCantBeSent": "Bu komut gönderilemez."
-    }
+    },
+    "applicantsSteamIDIsntOne": "Başvuranın SteamID'si bir davetin taşıyabileceği türden değil.",
+    "bothYouNeedSame": "Bir sunucuyu paylaşmak için ikinizin de aynı Loner-Strike sürümüne (ilk iki sayı) ihtiyacı var. Sahibinde {{version}} var.",
+    "changeCantUndone": "Bu değişiklik geri alınamaz.",
+    "changeIsntLogAny": "Bu değişiklik artık kayıtta yok.",
+    "couldntMakeSharingCertificate": "Paylaşım sertifikası oluşturulamadı ({{reason}}).",
+    "couldntReadSharingCertificate": "Paylaşım sertifikası okunamadı ({{reason}}).",
+    "couldntReadSharingSettings": "Paylaşım ayarları okunamadı ({{reason}}).",
+    "couldntSaveSharingCertificate": "Paylaşım sertifikası kaydedilemedi ({{reason}}).",
+    "couldntSaveSharingSettings": "Paylaşım ayarları kaydedilemedi ({{reason}}).",
+    "couldntUndo": "Geri alınamadı ({{reason}}).",
+    "inviteDoesntWorkAny": "Bu davet artık çalışmıyor. Yenisini iste.",
+    "inviteWasAlreadyUsed": "Bu davet zaten kullanıldı, iptal edildi ya da süresi doldu.",
+    "ipv6AddressesCantUsed": "IPv6 adresleri henüz paylaşım için kullanılamıyor. Bir IPv4 adresi, bir host adı ya da bir tünelin https:// adresini kullan.",
+    "isntSteamIDLooksLike": "Bu bir SteamID değil. SteamID şuna benzer: STEAM_0:1:12345.",
+    "lonerStrikeIsntListening": "Loner-Strike dinlemiyor.",
+    "ownersLonerStrikeRefused": "Sahibin Loner-Strike'ı reddetti.",
+    "ownersLonerStrikeSent": "Sahibin Loner-Strike'ı geçerli olmayan bir adres gönderdi.",
+    "ownersLonerStrikeSent2": "Sahibin Loner-Strike'ı oyunun kullanamayacağı bir şifre gönderdi.",
+    "pickAdminModerator": "Admin ya da Moderatör seç.",
+    "pickPort102465535": "1024 ile 65535 arasında, oyun portu (27015 - 27020) olmayan bir port seç.",
+    "sayWhereFriendsReach": "Önce arkadaşların bu bilgisayara nereden ulaşacağını belirt.",
+    "sharingCertificateDamaged": "Paylaşım sertifikası bozuk ({{reason}}).",
+    "sharingCertificateFileDamaged": "Paylaşım sertifikası dosyası bozuk.",
+    "sharingSettingsFileDamaged": "Paylaşım ayarları dosyası bozuk.",
+    "thatsAlreadyUndone": "Bu zaten geri alındı.",
+    "thereAreAlreadyUnused": "Bu sunucu için zaten kullanılmamış {{max}} davet var. Kullanılmalarını ya da sürelerinin dolmasını (bir gün) bekle.",
+    "theresNothingUndo": "Geri alınacak bir şey yok.",
+    "theyDontHaveAccess": "Artık erişimleri yok.",
+    "yourRoutersInternetAddress": "Modeminin internet adresi ({{ip}}) internet sağlayıcın tarafından başkalarıyla paylaşılıyor (CGNAT), bu yüzden arkadaşların dışarıdan ona ulaşamaz. Bunun yerine sanal LAN ya da tünel kullan."
   },
   "crashes": {
     "couldntReadTheServersCrash": "Sunucunun çökme dosyaları okunamadı ({{details}}).",
@@ -490,13 +532,15 @@
     "serversFolderDoesntHltv": "Bu sunucunun klasöründe HLTV yok. Almak için sunucunun Sağlık sekmesinde Valve'ın sunucu dosyalarını güncelle.",
     "startTheServerFirstHltv": "Önce sunucuyu başlat. HLTV onunla birlikte başlar.",
     "turnHltvOnFirst": "Önce HLTV'yi aç.",
-    "useUpToLettersNumbers": "İzleyici şifresi için en fazla 32 harf, rakam, nokta, tire ya da alt çizgi kullan."
+    "useUpToLettersNumbers": "İzleyici şifresi için en fazla 32 harf, rakam, nokta, tire ya da alt çizgi kullan.",
+    "serverHasInsideCrossOver": "Sunucunun bir CrossOver bottle'ının C: sürücüsünde olması gerekiyor."
   },
   "lists": {
     "couldntCopy": "Şunlara kopyalanamadı: {{servers}}.",
     "oneOfThoseServersIsnt": "Bu sunuculardan biri artık yok ya da henüz kurulmadı.",
     "pickWhichListToShare": "Hangi listenin paylaşılacağını seç.",
-    "unknownList": "Bilinmeyen liste."
+    "unknownList": "Bilinmeyen liste.",
+    "serverIsntSetUp": "Bu sunucu henüz kurulmadı."
   },
   "mapcopy": {
     "noMapsAreBeingCopied": "Şu an kopyalanan harita yok.",
@@ -547,7 +591,9 @@
     "pickAnAmxModX": "Bir AMX Mod X plugini seç: bir .amxx dosyası ya da .sma kaynağı.",
     "pluginIsntOneAdded": "Bu plugin senin eklediğin bir plugin değil.",
     "renameTheFileToUse": "Önce dosyayı yalnızca harf, rakam, - ve _ kullanacak şekilde yeniden adlandır.",
-    "theresAlreadyAPluginCalled": "Burada senin eklemediğin {{name}}.amxx adlı bir plugin zaten var. Eklemek için kendininkini yeniden adlandır."
+    "theresAlreadyAPluginCalled": "Burada senin eklemediğin {{name}}.amxx adlı bir plugin zaten var. Eklemek için kendininkini yeniden adlandır.",
+    "compilerDidntRun": "Derleyici çalışmadı.",
+    "couldntFindGamesInstall": "Derlemek için bu oyunun kurulumu bulunamadı."
   },
   "prefs": {
     "badAddress": "Bu adres açılamıyor.",
@@ -582,10 +628,25 @@
     "sshDidntStart": "SSH başlamadı ({{reason}}).",
     "thatsAPuttyKeyPpk": "Bu bir PuTTY anahtarı (.ppk). PuTTYgen'de OpenSSH anahtarı olarak dışa aktar (Conversions, sonra Export OpenSSH key) ve onu seç.",
     "theConnectionToKeptStalling": "Dosyalar gönderilirken {{host}} bağlantısı sürekli takıldı ({{reason}}). İnternetin ile sunucu arasındaki yolda sorun olabilir: daha sonra tekrar dene.",
-    "theLogUpkeepDidntRun": "Log bakımı çalışmadı ({{details}})."
+    "theLogUpkeepDidntRun": "Log bakımı çalışmadı ({{details}}).",
+    "appsSetupScriptMissing": "Uygulamanın kurulum betiğinin bir parçası eksik.",
+    "serverDidntIdentifyItself": "Sunucu kendini tanıtmadı.",
+    "serversIdentityHasntBeen": "Sunucunun kimliği henüz doğrulanmadı."
   },
   "roles": {
-    "couldntSaveTheClaim": "Sahiplenme kaydedilemedi ({{reason}})."
+    "couldntSaveTheClaim": "Sahiplenme kaydedilemedi ({{reason}}).",
+    "applicationIsntServerAny": "Bu başvuru artık bu sunucu için değil.",
+    "claimServerFirstShared": "Önce bu sunucuyu sahiplen (Ortak kontrol › Loner-Strike rolleri), sonra destekçiler burada onurlandırılabilir.",
+    "couldntReachLonerStrikes": "Loner-Strike'ın liste servisine ulaşılamadı. İnternet bağlantısını kontrol et.",
+    "helpersReachLinuxServer": "Yardımcılar bir Linux sunucuya onun durum servisi üzerinden ulaşır. Önce sunucunun \"Site, indirmeler ve Discord\" sekmesinde kur.",
+    "isntApplication": "Bu bir başvuru değil.",
+    "isntOneYourServers": "Bu senin sunucularından biri değil.",
+    "listServiceSentSomething": "Liste servisi beklenmedik bir şey gönderdi. Tekrar dene.",
+    "serverDidntAnswerConsole": "Sunucu konsolundan cevap vermedi. Çalışıyor mu?",
+    "serverIsntSetUp": "Bu sunucu kurulmamış.",
+    "serversConsolePasswordIsnt": "Sunucunun konsol şifresi henüz yok. Sunucuyu bir kez başlat.",
+    "sharedControlServerMade": "Sunucudaki ortak kontrol çalışmayan bir davet oluşturdu. Tekrar dene.",
+    "startServerFirstList": "Önce sunucuyu başlat: liste servisi sunucunun senin olduğunu ona sorarak kontrol eder."
   },
   "saved": {
     "couldntFindTheGame": "Oyun bulunamadı.",
@@ -596,7 +657,8 @@
     "nothingToChange": "Değiştirilecek bir şey yok.",
     "nothingToReset": "Sıfırlanacak bir şey yok.",
     "thatModeIsntInstalled": "Bu mod kurulu değil.",
-    "thatSettingIsntSaved": "Bu ayar kayıtlı değil."
+    "thatSettingIsntSaved": "Bu ayar kayıtlı değil.",
+    "isntSettingHere": "Bu burada bir ayar değil."
   },
   "scrim": {
     "couldntWriteScrimCfg": "scrim.cfg yazılamadı ({{reason}}).",
@@ -613,7 +675,8 @@
     "thatDownloadHasNoPlayer": "Bu indirmede oyuncu modeli (.mdl) yok.",
     "thatDownloadHasNoWeapon": "Bu indirmede sunucuda kullanılacak silah modeli (v_, p_ ya da w_ dosyaları) yok.",
     "thatsAlreadyOnThisServer": "Bu zaten bu sunucuda var. Başka bir sürüm eklemek için önce onu kaldır.",
-    "unknownChoice": "Bilinmeyen seçim."
+    "unknownChoice": "Bilinmeyen seçim.",
+    "isntServer": "Bu, bu sunucuda yok."
   },
   "servers": {
     "couldntReadTheServerList": "Sunucu listesi okunamadı ({{reason}}). Birazdan tekrar dene.",
@@ -622,7 +685,82 @@
     "portUsedByHltv": "{{port}} portu bu makinede zaten \"{{server}}\" sunucusunun HLTV'si tarafından kullanılıyor. Başka bir port seç.",
     "portUsedByServer": "{{port}} portu bu makinede zaten \"{{server}}\" tarafından kullanılıyor. Başka bir port seç.",
     "startOptionsBeginLike": "Başlatma seçenekleri - ya da + ile başlar, -pingboost 2 gibi. Oyun ayarları (yerçekimi, raunt süresi) Mod Menüsü'ne aittir: sunucu onları her haritada yeniden ayarlar.",
-    "thatsTooManyStartOptions": "Çok fazla başlatma seçeneği var."
+    "thatsTooManyStartOptions": "Çok fazla başlatma seçeneği var.",
+    "checkServerFirst": "Önce sunucuyu kontrol et.",
+    "closeGameComputerFirst": "Önce bilgisayardaki oyunu kapat, sonra \"Katıl\"a bas.",
+    "commandCanOnlySent": "Bu komut yalnızca Loner-Strike'ın çalıştığı bilgisayardan gönderilebilir.",
+    "consolePasswordsAre8": "Konsol şifreleri 8 ile 32 karakter arasıdır: harf, rakam, - ve _.",
+    "couldntClearComputersCopy": "Bu bilgisayardaki kopya temizlenemedi ({{reason}}).",
+    "couldntCopy": "{{rel}} kopyalanamadı ({{reason}}).",
+    "couldntCopyIfServer": "{{file}} kopyalanamadı ({{reason}}). Sunucu çalışıyorsa durdur ve tekrar dene.",
+    "couldntDeleteServersFolder": "Sunucunun klasörü silinemedi ({{reason}}).",
+    "couldntFindAppData": "Uygulama veri klasörü bulunamadı.",
+    "couldntFindGameJoin": "Katılmak için oyun bulunamadı.",
+    "couldntMake": "{{folder}} oluşturulamadı ({{reason}}).",
+    "couldntMakeServersFolder": "Sunucunun klasörü oluşturulamadı ({{reason}}).",
+    "couldntNoteUpdateServers": "Güncelleme sunucunun klasörüne not edilemedi ({{reason}}).",
+    "couldntReadServersModes": "Sunucunun modları okunamadı.",
+    "couldntSave": "{{file}} kaydedilemedi ({{reason}}).",
+    "couldntSetUpService": "Servis kurulamadı ({{failed}}).",
+    "couldntSwapFreshServer": "Yeni sunucu indirmesi yerine konulamadı ({{reason}}).",
+    "crossoverIsntInstalledApplications": "CrossOver, Uygulamalar klasöründe kurulu değil. Sunucu da oyun gibi onun üzerinden çalışır.",
+    "crossoverIsntInstalledApplications2": "CrossOver, Uygulamalar klasöründe kurulu değil. Burada sunucunun pluginlerini derlemek için gerekiyor.",
+    "didntFinish": "Bitmedi.",
+    "didntWorkMachine": "Makinede çalışmadı ({{last}}).",
+    "enterMachinesAddressLike": "Makinenin adresini gir, örneğin 146.235.20.10 ya da myserver.example.com.",
+    "everyGamePortMachine": "Bu makinedeki tüm oyun portları (27015 - 27019) zaten başka sunucular tarafından kullanılıyor.",
+    "folderHasNoPick": "Bu klasörde {{file}} yok. Dedicated sunucunun bulunduğu klasörü seç.",
+    "folderIsntThere": "Bu klasör yok.",
+    "gameIsntCrossOverBottle": "Oyun bir CrossOver bottle'ında değil.",
+    "gameIsntInstalled": "Bu oyun kurulu değil.",
+    "gameServerCantUse": "Oyun sunucusu, yolunda Türkçe karakter ya da başka özel harf olan bir klasörü kullanamaz. Sade harfli bir klasör seç, örneğin C:\\Loner-Strike.",
+    "gamesOwnFilesCouldnt": "Oyunun kendi dosyaları okunamadı.",
+    "giveServerName": "Sunucuya bir isim ver.",
+    "isntServerFolderLoner": "Bu, Loner-Strike'ın kullanabileceği bir sunucu klasörü değil.",
+    "isntSomethingAppCan": "Bu, uygulamanın düzeltebileceği bir şey değil.",
+    "listenAddressIPAddress": "Dinleme adresi 192.168.1.20 gibi bir IP adresidir, hepsi için boş bırak.",
+    "lonerStrikesModFiles": "Loner-Strike'ın mod dosyaları uygulamada yok. Uygulamayı yeniden kurmak sorunu çözmeli.",
+    "macServerHasInside": "Mac'te sunucunun çalışabilmesi için bir CrossOver bottle'ının içinde (drive_c'sinde) olması gerekir.",
+    "macServersHaveInside": "Mac'te sunucuların oyunla aynı CrossOver bottle'ının içinde (drive_c klasöründe) olması gerekir.",
+    "machineCounterStrikeServer": "Bu makine {{arch}}. Counter-Strike sunucusu yalnızca x86 (AMD ya da Intel) makinelerde çalışır.",
+    "noCounterStrike1": "İçinde Counter-Strike 1.6 ya da Condition Zero klasörü yok.",
+    "onlyServerWhoseSetup": "Yalnızca kurulumu bitmemiş bir sunucu tekrar denenebilir.",
+    "peopleArePlayingRestart": "Üzerinde oynayanlar var. Onlar çıkınca makineyi yeniden başlat.",
+    "pickCS16": "CS 1.6 ya da Condition Zero seç.",
+    "pickCounterStrike1": "Counter-Strike 1.6 ya da Condition Zero seç.",
+    "pickFolderNotRelative": "Göreli bir yol değil, bir klasör seç.",
+    "pickPort65000No": "{{lowest}} ile 65000 arasında, başka hiçbir sunucunun kullanmadığı bir port seç.",
+    "portUseAnotherProgram": "{{port}} portu bu bilgisayarda başka bir program tarafından kullanılıyor. O programı kapat ya da bu sunucunun portunu değiştir.",
+    "portUsedHLTVPick": "{{port}} portu HLTV tarafından kullanılıyor. Başka bir tane seç.",
+    "rebuildScratchServersAnother": "Sıfırdan yeniden kurma, başka bir makinedeki sunucular içindir.",
+    "rehldsDownloadMissingEngine": "ReHLDS indirmesinde motor eksik. Tekrar dene.",
+    "savedHereButServers": "Burada kaydedildi, ama sunucunun servisi güncellenemedi. Sunucu bir sonraki açılışından önce tekrar denenir.",
+    "savedHereButServers2": "Burada kaydedildi, ama servisini güncellemek için sunucunun makinesine ulaşılamadı ({{reason}}). Sunucu bir sonraki açılışından önce tekrar denenir.",
+    "securityCheckServersLinux": "Güvenlik kontrolü Linux makinedeki sunucular içindir.",
+    "serverComputer": "Bu sunucu bu bilgisayarda.",
+    "serverDidntStart": "Sunucu başlamadı ({{reason}}).",
+    "serverDidntTakeNew": "Sunucu yeni şifreyi almadı, bu yüzden değiştirilmedi. Tekrar dene ya da sunucuyu durdurup öyle değiştir.",
+    "serverHasInsideGames": "Sunucunun oyunun CrossOver bottle'ının içinde olması gerekir.",
+    "serverHasNoConsole": "Bu sunucunun henüz konsol şifresi yok.",
+    "serverIsntFinishedSetting": "Bu sunucunun kurulumu bitmedi.",
+    "serverLinuxMachineListens": "Linux makinedeki bir sunucu tüm adreslerinde dinler. Dinleme adresini boş bırak.",
+    "serverListAlready": "Bu sunucu zaten listede.",
+    "serverWasMadeRestore": "Bu sunucu yarım kalan bir geri yüklemeyle oluşturuldu. Listeden sil, sonra yedeği tekrar geri yükle.",
+    "serversFilesAreMissing": "Sunucunun dosyaları eksik. Sil ve yeniden oluştur.",
+    "somethingElseBeingSet": "Başka bir şey kuruluyor. Bitmesini bekle, sonra yeniden kur.",
+    "steamcmdDidntStart": "SteamCMD başlamadı ({{reason}}).",
+    "steamcmdDidntUnpackProperly": "SteamCMD düzgün açılmadı. Tekrar dene.",
+    "stopServerChangePort": "Portunu değiştirmek için sunucuyu durdur.",
+    "stopServerFirst": "Önce sunucuyu durdur.",
+    "templateIsntThereAny": "Bu şablon artık yok ya da diğer oyun için.",
+    "thatsFileNotFolder": "Bu bir dosya, klasör değil.",
+    "thatsPublicHalfPub": "Bu public yarısı (.pub). Aynı adlı, .pub olmayan dosyayı seç.",
+    "tickRate100300": "Tick rate 100, 300, 500 ya da 1000 olur.",
+    "typeYourOwnConsole": "Kendi konsol şifreni Loner-Strike'ın çalıştığı bilgisayarda yaz. Burada rastgele bir tane oluşturabilirsin.",
+    "unknownVisibility": "Bilinmeyen görünürlük.",
+    "updatesAreGoingStarts": "Güncellemeleri kuruluyor. Çalışıyorduysa kendiliğinden yeniden başlar; değilse güncellemeler bitince başlat.",
+    "updatesAreGoingStarts2": "Güncellemeleri kuruluyor. Bitince kendiliğinden yeniden başlar.",
+    "userNameHasCharacters": "Bu kullanıcı adında olamayacak karakterler var."
   },
   "setup": {
     "components": {
@@ -630,7 +768,11 @@
       "lonerStrikesCatalogDamaged": "Loner-Strike'ın kataloğu bozuk ({{name}}: {{reason}}).",
       "lonerStrikesCatalogIsDamaged": "Loner-Strike'ın kataloğu bozuk ({{reason}}).",
       "lonerStrikesCatalogIsMissing": "Loner-Strike'ın kataloğu eksik ({{reason}}).",
-      "lonerStrikesFilesAreIncomplete": "Loner-Strike'ın dosyaları eksik ({{vendor}} yok). Uygulamayı yeniden kurmak düzeltir."
+      "lonerStrikesFilesAreIncomplete": "Loner-Strike'ın dosyaları eksik ({{vendor}} yok). Uygulamayı yeniden kurmak düzeltir.",
+      "catalogNamesFolderOutside": "Katalog, Loner-Strike'ın dosyaları dışında bir klasör gösteriyor.",
+      "catalogNamesPatchOutside": "Katalog, Loner-Strike'ın dosyaları dışında bir yama gösteriyor.",
+      "lonerStrikesBotFixes": "Loner-Strike'ın {{rel}} için bot düzeltmeleri indirilen dosyaya uymuyor ({{reason}}).",
+      "lonerStrikesFilesAre": "Loner-Strike'ın dosyaları eksik ({{file}}: {{reason}})."
     },
     "core": {
       "compilerCrashed": "{{path}} derlenemedi: derleyici çöktü. Bir kez daha denemek için tam kurulumu yeniden çalıştır.",
@@ -646,7 +788,8 @@
       "lonerStrikesFilesAreIncomplete": "Loner-Strike'ın dosyaları eksik ({{file}}: {{reason}}).",
       "lonerStrikesFilesIncomplete": "Loner-Strike'ın dosyaları eksik (quake sesleri: {{reason}}).",
       "theCompilerStoppedPartWay": "Derleyici {{path}} dosyasının ortasında durdu; bir kez daha deneniyor.",
-      "yourChangesToWereReplaced": "{{path}} dosyasındaki değişikliklerin bu sürümünkiyle değiştirildi; seninki Ayarlar, Yedekler ve varsayılanlar altında saklanıyor."
+      "yourChangesToWereReplaced": "{{path}} dosyasındaki değişikliklerin bu sürümünkiyle değiştirildi; seninki Ayarlar, Yedekler ve varsayılanlar altında saklanıyor.",
+      "unknownAnnouncer": "Bilinmeyen spiker."
     },
     "fetch": {
       "couldntMakeTheDownloadFolder": "{{cache}} indirme klasörü oluşturulamadı ({{reason}}).",
@@ -666,7 +809,12 @@
       "filesCouldntPutBack_other": "{{count}} dosya geri konamadı (oyun açık mı?): {{files}}",
       "refusedWriteOutsideGame": "Oyun klasörünün dışına yazma reddedildi ({{path}})."
     },
-    "removedMapDownloads_other": "{{count}} harita indirmesi kaldırıldı"
+    "removedMapDownloads_other": "{{count}} harita indirmesi kaldırıldı",
+    "couldntMakeWorkFolder": "Çalışma klasörü oluşturulamadı ({{reason}}).",
+    "gameIsntHalfLife": "Bu oyun bu Half-Life klasöründe değil.",
+    "pickGameRemoveLoner": "Loner-Strike'ı kaldırmak için bir oyun seç.",
+    "pickGameSetUp": "Kurmak için bir oyun seç.",
+    "setupAlreadyWorkingSomething": "Kurulum zaten bir şey üzerinde çalışıyor. Bitmesini bekle."
   },
   "setupApi": {
     "couldntLookForTheGame": "Oyun aranamadı.",
@@ -676,7 +824,8 @@
     "thatGameFolderWasntFound": "Bu oyun klasörü artık bulunamadı. Yeniden tara."
   },
   "sharing": {
-    "theSetupLinkExpiredStart": "Kurulum linkinin süresi doldu. Baştan başla."
+    "theSetupLinkExpiredStart": "Kurulum linkinin süresi doldu. Baştan başla.",
+    "setUpPlayitGg": "Önce playit.gg'yi kur."
   },
   "smartchat": {
     "anotherDownloadIsStillGoing": "Başka bir indirme hâlâ sürüyor. Bitince tekrar dene.",
@@ -709,7 +858,8 @@
       "couldntStartLlamaServer": "llama-server başlatılamadı ({{reason}}).",
       "couldntUnpackLlamaCpp": "llama.cpp açılamadı ({{reason}}).",
       "downloadIsntFileLoner": "İndirilen {{what}}, Loner-Strike'ın beklediği dosya değil (kaynağında değişmiş), bu yüzden saklanmadı.",
-      "llamaCppDownloadMissing": "llama.cpp indirmesinde llama-server eksik."
+      "llamaCppDownloadMissing": "llama.cpp indirmesinde llama-server eksik.",
+      "couldntFindFreePort": "Bu bilgisayarda boş bir port bulunamadı."
     },
     "smarterChatDoesntRun": "AI sohbeti bu tür bilgisayarlarda henüz çalışmıyor.",
     "tooSlowSoAWritten": "Çok yavaş, bu yüzden hazır yazılmış bir cümle kullanılırdı.",
@@ -733,7 +883,8 @@
     "theDownloadWasRedirectedSomewhere": "İndirme beklenmedik bir yere yönlendirildi ({{host}}).",
     "unknownAdd": "Bilinmeyen eklenti.",
     "unknownPack": "Bilinmeyen paket.",
-    "unknownTrack": "Bilinmeyen parça."
+    "unknownTrack": "Bilinmeyen parça.",
+    "trackIsntThereAny": "Bu parça artık yok."
   },
   "tools": {
     "assetimport": {
@@ -750,7 +901,9 @@
       "theFilePickerIsntAvailable": "Dosya seçici kullanılamıyor.",
       "theGameHasItsOwn": "Oyunun {{file}} adlı kendi dosyası var. Başka bir ad seç.",
       "thisServerIsOnAnother": "Bu sunucu başka bir bilgisayarda: dosyaları ona oradan ekle.",
-      "tooManyFilesAtOnce": "Tek seferde çok fazla dosya."
+      "tooManyFilesAtOnce": "Tek seferde çok fazla dosya.",
+      "projectIsntYourRecent": "Bu proje artık son harita projelerinde yok.",
+      "projectsFolderCantRead": "Bu projenin klasörü okunamıyor."
     },
     "assets": {
       "added": "Eklendi: {{path}}.",
@@ -769,7 +922,8 @@
       "thatFilesNameHasCharacters": "Bu dosyanın adında oyunun kullanamadığı karakterler var. Yeniden adlandır (harf, rakam, - ve _) ve tekrar dene.",
       "thatIsntAFile": "Bu bir .{{ext}} dosyası değil.",
       "thatWadHasNoTextures": "Bu WAD'da hiç texture yok.",
-      "thisModelKeepsItsTextures": "Bu model texture'larını {{file}}T.mdl dosyasında tutuyor, o da yanında değil. İki dosyayı aynı klasöre koy ve tekrar dene."
+      "thisModelKeepsItsTextures": "Bu model texture'larını {{file}}T.mdl dosyasında tutuyor, o da yanında değil. İki dosyayı aynı klasöre koy ve tekrar dene.",
+      "wadNamesAreLetters": "WAD adları harf, rakam, - ve _ içerir (ve oyunun kendi WAD'larından biri olamaz)."
     },
     "buildlog": {
       "couldntKeepTheLog": "Log saklanamadı ({{reason}}).",
@@ -813,7 +967,7 @@
       "giveItAName": "Bir ad ver.",
       "giveNameSayMade": "Bir ad ver ve kimin yaptığını yaz (GameBanana adın).",
       "isntOneCreations": "Bu senin eserlerinden biri değil.",
-      "isntOneGameMode": "Bu senin Game Mode Studio modlarından biri değil.",
+      "isntOneGameMode": "Bu senin Oyun Modu Stüdyosu modlarından biri değil.",
       "itBringsYourOwnCreatures": "Bu, kendi yaratıklarını getiriyor: senin adınla anılmaları için GameBanana profil linkini ekle.",
       "keepTheNoteUnderCharacters": "Not {{max}} karakterden kısa olmalı.",
       "makeThePackageFirstPublish": "Önce paketi oluştur (Yayınla), yükle, sonra linki yapıştır.",
@@ -841,10 +995,12 @@
       "theCommunityListIsToo": "Topluluk listesi çok büyük.",
       "theDownloadWasCutOff": "İndirme yarıda kesildi. Tekrar dene.",
       "theFileIsntOnGamebanana": "Dosya artık GameBanana'da yok (yapımcı kaldırmış olabilir).",
-      "theGraphHasProblemsFix": "Grafikte sorunlar var. Önce Game Mode Studio'da düzelt.",
+      "theGraphHasProblemsFix": "Grafikte sorunlar var. Önce Oyun Modu Stüdyosu'nda düzelt.",
       "thePackageHasTheSame": "Pakette aynı dosya birden fazla kez var ({{clashed}}). Yapımcısından yeniden paketlemesini iste.",
       "thePackageWouldBeOver": "Paket 1 GB'ı geçer.",
-      "thisMapWasSharedWithout": "Bu harita düzenlenebilir kaynağı olmadan paylaşılmış, bu yüzden remix yapılamaz."
+      "thisMapWasSharedWithout": "Bu harita düzenlenebilir kaynağı olmadan paylaşılmış, bu yüzden remix yapılamaz.",
+      "mapIsntLonerStrike": "Bu harita Loner-Strike listesinde değil, bu yüzden remix'lenecek kaynağı yok.",
+      "remixFolderCouldntFound": "Remix klasörü bulunamadı."
     },
     "communitylib": {
       "couldntCopyToTheServer": "{{name}} sunucuya kopyalanamadı ({{reason}}).",
@@ -860,20 +1016,23 @@
       "earlierVersionCouldntBuilt": "Önceki sürüm yeniden derlenemedi.",
       "gamebananaSentSomethingTheApp": "GameBanana uygulamanın okuyamadığı bir şey gönderdi.",
       "gamebananasAnswerWasCutOff": "GameBanana'nın cevabı yarıda kesildi.",
-      "graphProblemsStudioWont": "Grafiğinde Studio'nun derlemeyeceği sorunlar var ({{problem}}).",
-      "itHasMoreThanOne": "İçinde birden fazla Game Mode Studio grafiği var; bir mod paketi tek grafik taşır.",
+      "graphProblemsStudioWont": "Grafiğinde Stüdyo'nun derlemeyeceği sorunlar var ({{problem}}).",
+      "itHasMoreThanOne": "İçinde birden fazla Oyun Modu Stüdyosu grafiği var; bir mod paketi tek grafik taşır.",
       "itsGraphCouldntBeRead": "Grafiği okunamadı.",
       "itsGraphIsTooBig": "Grafiği, grafik olamayacak kadar büyük.",
       "modesGraphCouldntRead": "Bu modun grafiği okunamadı.",
       "newVersionCouldntInstalled": "Yeni sürüm kurulamadı ({{reason}}); sendeki sürüm duruyor.",
       "noEarlierVersionGo": "Geri dönülecek önceki bir sürüm yok.",
-      "onlyGameModeStudioModes": "Yalnızca Game Mode Studio modları remix yapılabilir.",
+      "onlyGameModeStudioModes": "Yalnızca Oyun Modu Stüdyosu modları remix yapılabilir.",
       "serverIsntSetMore": "Bu sunucu (artık) kurulu değil.",
       "thatIsntInstalledFromCommunity": "Bu (artık) topluluktan kurulu değil.",
       "theEarlierVersionsGraphIsnt": "Önceki sürümün grafiği saklanmıyor.",
       "theModeCouldntBeBuilt": "Mod bu bilgisayarda derlenemedi ({{reason}}).",
-      "theresNoGameModeStudio": "İçinde Game Mode Studio grafiği yok.",
-      "thisServerHasNoGame": "Bu sunucuda henüz Mod Menüsü yok. Önce kur (Modlar)."
+      "theresNoGameModeStudio": "İçinde Oyun Modu Stüdyosu grafiği yok.",
+      "thisServerHasNoGame": "Bu sunucuda henüz Mod Menüsü yok. Önce kur (Modlar).",
+      "gameFolderIsntThere": "Oyun klasörü yok.",
+      "isntCommunityCreation": "Bu bir topluluk eseri değil.",
+      "theresNoEarlierVersion": "Saklanan daha eski bir sürüm yok."
     },
     "compile": {
       "compilingMapsWorksOnWindows": "Harita derleme Windows'ta ve CrossOver ile Mac'te çalışır.",
@@ -883,14 +1042,36 @@
       "sdhltDownloadIsntFile": "İndirilen SDHLT, Loner-Strike'ın test edildiği dosya değil, bu yüzden kullanılmadı. Daha sonra tekrar dene.",
       "thatAreaIsTooSmall": "Bu alan derlemek için çok küçük ya da çok uzakta.",
       "theMapCompilerNeedsA": "Harita derleyicisi bundan daha yeni bir Linux istiyor (glibc 2.29 gerekiyor; bu sistemde {{version}} var): Ubuntu 20.04, Debian 11, Linux Mint 20 ya da daha yenisi.",
-      "theSdhltDownloadIsMissing": "SDHLT indirmesinde bazı programlar eksik, bu yüzden kullanılmadı."
+      "theSdhltDownloadIsMissing": "SDHLT indirmesinde bazı programlar eksik, bu yüzden kullanılmadı.",
+      "addCordonBoxFirst": "Önce bir cordon kutusu ekle.",
+      "compileMapFirst": "Önce haritayı derle.",
+      "compiledMapIsntThere": "Derlenen harita artık yok. Tekrar derle.",
+      "compilerDidntMakeBsp": "Derleyici bir .bsp oluşturmadı. Ne bulduğunu log söylüyor.",
+      "compilerIsntRunning": "Derleyici çalışmıyor.",
+      "couldntBackUpMap": "Oradaki harita yedeklenemedi ({{reason}}).",
+      "couldntCopyCompiler": "{{file}} derleyici için kopyalanamadı ({{reason}}).",
+      "couldntMakeBackupsFolder": "Yedek klasörü oluşturulamadı ({{reason}}).",
+      "couldntMakeCompileFolder": "Derleme klasörü oluşturulamadı ({{reason}}).",
+      "couldntMakeCompilersFolder": "Derleyicinin klasörü oluşturulamadı ({{reason}}).",
+      "couldntOpenLog": "Log açılamadı.",
+      "couldntPutMapGames": "Harita oyunun maps klasörüne konulamadı ({{reason}}).",
+      "couldntPutSDHLTsLinux": "SDHLT'nin Linux programları yerine konulamadı ({{reason}}).",
+      "couldntReadCompiledMap": "Derlenen harita okunamadı ({{reason}}).",
+      "couldntWriteMapCompiler": "Harita derleyici için yazılamadı ({{reason}}).",
+      "mapHasNoBrushes": "Haritada henüz brush yok. Önce bir oda çiz.",
+      "mapLeaksSoCant": "Haritada leak var, bu yüzden bitirilemez. Kırmızı çizginin geçtiği boşluğu kapat, sonra tekrar derle.",
+      "sdhltsLinuxDownloadMissing": "SDHLT'nin Linux indirmesinde bazı programlar eksik, bu yüzden kullanılmadı.",
+      "sdhltsLinuxProgramsDidnt": "SDHLT'nin Linux programları Loner-Strike'ın test edildiği dosyayla eşleşmedi, bu yüzden kullanılmadı. Daha sonra tekrar dene.",
+      "theresNoFreeFloor": "Cordon içinde oyuncunun spawn olabileceği boş zemin yok."
     },
     "creaturekind": {
       "addPreviewPictureD": "Bir önizleme resmi ekle (3D görünüm).",
       "couldntNoteWhereItCame": "Nereden geldiği not edilemedi ({{reason}}).",
       "couldntSaveThePreview": "Önizleme kaydedilemedi ({{reason}}).",
       "madeOwnCopyShare": "{{name}} oluşturuldu: {{name2}} yaratığının kendi kopyan. Kendine göre değiştirince paylaş.",
-      "noTypeCalledCreatures": "Yaratıklarında {{name}} adlı bir tür yok. Önce Creature Studio'da kaydet."
+      "noTypeCalledCreatures": "Yaratıklarında {{name}} adlı bir tür yok. Önce Yaratık Stüdyosu'nda kaydet.",
+      "addYourGameBananaProfile": "GameBanana profil linkini ekle: yaratıkların GameBanana hesabının adıyla adlandırılır.",
+      "downloadHasNoCreature": "Bu indirmede yaratık yok (creatures/creatures.ini)."
     },
     "creaturepack": {
       "aCreatureInTheDownload": "İndirmedeki bir yaratık kullanamayacağı bir dosyanın adını veriyor ({{file}}).",
@@ -922,18 +1103,18 @@
       "theKeptCreatureListCouldnt": "Saklanan yaratık listesi okunamadı.",
       "theresAlreadyACreatureType": "Orada zaten {{name}} adlı bir yaratık türü var, bu yüzden eklenmedi.",
       "theresAlreadyATypeCalled": "Zaten {{new_name}} adlı bir tür var.",
-      "youAlreadyHaveACreature": "Zaten {{name}} adlı bir yaratık türün var, bu yüzden bu indirmedeki eklenmedi. Bunu kullanmak için seninkini Creature Studio'da yeniden adlandır."
+      "youAlreadyHaveACreature": "Zaten {{name}} adlı bir yaratık türün var, bu yüzden bu indirmedeki eklenmedi. Bunu kullanmak için seninkini Yaratık Stüdyosu'nda yeniden adlandır."
     },
     "creatures": {
       "couldntFindSpawnPut": "{{map}} haritasında koyulacak bir spawn noktası bulunamadı.",
       "couldntRead": "{{path}} okunamadı: {{reason}}",
       "couldntSave": "{{file}} kaydedilemedi: {{reason}}",
       "gameDoesntKnowSave": "Oyun henüz {{kind}} türünü tanımıyor: önce kaydet, sonra \"Oyuna uygula\"ya bas.",
-      "lastStandReadsLaststand": "Last Stand, harita başında [laststand] bölümünü okur (orada adı geçen türler o harita için yüklenir).",
+      "lastStandReadsLaststand": "Son Direniş, harita başında [laststand] bölümünü okur (orada adı geçen türler o harita için yüklenir).",
       "notAModelPath": "Bu bir model yolu değil.",
       "notInYourGamesFolders": "Oyununun klasörlerinde değil.",
       "notSaved": "Kaydedilmedi: {{text}}",
-      "notSavedWouldCome": "Kaydedilmedi: {{name}} oyunda farklı çıkardı ({{setting}}: {{wanted}} yerine {{got}}). Dosyada Studio'nun anlamadığı bir şey olabilir.",
+      "notSavedWouldCome": "Kaydedilmedi: {{name}} oyunda farklı çıkardı ({{setting}}: {{wanted}} yerine {{got}}). Dosyada Stüdyo'nun anlamadığı bir şey olabilir.",
       "notSavedWouldntGame": "Kaydedilmedi: {{name}} oyunda olmazdı (çok mu fazla tür var?).",
       "spawnedAtSpawn": "{{kind}} oyuna kondu: bir Terörist spawn noktasına.",
       "spawnedWhereLooking": "{{kind}} oyuna kondu: baktığın yere.",
@@ -941,15 +1122,18 @@
       "thatIsntAModeId": "Bu bir mod id'si değil.",
       "theGameReadYourCreature": "Oyun yaratık türlerini yeniden okudu. Yeni modeller ve sesler sonraki haritayı bekler.",
       "thisServerIsOnAnother": "Bu sunucu başka bir bilgisayarda: yaratıklarını orada düzenle.",
-      "tooManyModels": "Çok fazla model var."
+      "tooManyModels": "Çok fazla model var.",
+      "couldntTellWhichMap": "Oyunun hangi haritada olduğu anlaşılamadı."
     },
     "creaturesend": {
       "removedFromServers_other": "{{count}} sunucudan kaldırıldı. Sonraki haritalarından itibaren kullanmazlar.",
       "sentToServers_other": "{{count}} sunucuya gönderildi. Sonraki haritalarından itibaren kullanırlar.",
-      "serverIsntListMore": "Bu sunucu artık listende yok."
+      "serverIsntListMore": "Bu sunucu artık listende yok.",
+      "modeServerLoadsEvery": "Sunucudaki bu mod zaten tüm türleri yüklüyor."
     },
     "credits": {
-      "sayHowYouGotPermission": "İzni nasıl aldığını yaz (kim evet dedi, nerede, ne zaman)."
+      "sayHowYouGotPermission": "İzni nasıl aldığını yaz (kim evet dedi, nerede, ne zaman).",
+      "isntPageFileNote": "Bu, not edilecek bir sayfa ya da dosya değil."
     },
     "demos": {
       "couldntCopyDemoGame": "Demo oyununa kopyalanamadı ({{reason}}).",
@@ -965,7 +1149,7 @@
       "itIsntAHalfLife": "Bu bir Half-Life demosu değil.",
       "listPartsCutShort": "Parça listesi yarım kalmış.",
       "listPartsDamaged": "Parça listesi bozuk.",
-      "openingThePathInReplay": "Yol Replay'de açılıyor…",
+      "openingThePathInReplay": "Yol Tekrar izleme aracında açılıyor…",
       "renamed": "Yeni adı: {{name}}.",
       "startingGameDemo": "Oyun demonla başlatılıyor…",
       "switchedGameDemo": "Oyun demona geçirildi.",
@@ -974,7 +1158,8 @@
       "theresAlreadyADemoCalled": "Zaten {{name}} adlı bir demo var.",
       "thisDemoHasNoPlayer": "Bu demoda dolaşan bir oyuncu yok (HLTV demosu bir oyuncuyu değil, bir kamerayı takip eder).",
       "thisDemoIsTooBig": "Bu demo içine bakmak için çok büyük.",
-      "tooShortDemo": "Demo olamayacak kadar kısa."
+      "tooShortDemo": "Demo olamayacak kadar kısa.",
+      "demosNameMapCant": "Bu demonun adı ya da haritası bir dosya için kullanılamaz."
     },
     "doctor": {
       "couldntCopy": "{{path}} kopyalanamadı: {{reason}}",
@@ -993,7 +1178,11 @@
         "couldntMake": "{{parent}} oluşturulamadı ({{reason}}).",
         "foundAllIntoGame_other": "Eksik {{count}} dosyanın hepsi bulundu ve oyuna kopyalandı.",
         "foundAllNextToProject_other": "Eksik {{count}} dosyanın hepsi bulundu ve projenin yanına kopyalandı.",
-        "soundsMissing_other": "Kullandığı {{count}} ses eksik (çalmayacaklar)."
+        "soundsMissing_other": "Kullandığı {{count}} ses eksik (çalmayacaklar).",
+        "copyThemWhere": "Nereye kopyalansın?",
+        "filesNameIsntModel": "Bu dosyanın adı bir model, sprite, ses ya da gökyüzü yolu değil.",
+        "gameIsntSetUp": "Oyun kurulu değil, bu yüzden kopyalanacak bir oyun klasörü yok.",
+        "noFolderCopy": "Kopyalanacak klasör yok."
       },
       "browser": {
         "fileIsntCantRead": "Bu dosya orada değil ya da okunamıyor.",
@@ -1044,13 +1233,15 @@
         "thatOneIsYoursAlready": "O zaten senin.",
         "thatsWhereItIsAlready": "Zaten orada duruyor.",
         "theGameHasItsOwn": "Oyunun kendi {{file}} dosyası var: başka bir ad seç.",
-        "theresAAlreadyPickAnother": "Zaten {{name}} var. Başka bir ad seç."
+        "theresAAlreadyPickAnother": "Zaten {{name}} var. Başka bir ad seç.",
+        "whichKindModelSprite": "Hangi tür: model, sprite ya da ses?"
       },
       "importexport": {
         "importMostFilesOnce": "Tek seferde en fazla {{max}} dosya içe aktar.",
         "importedFiles_other": "{{count}} dosya içe aktarıldı.",
         "saveTheProjectFirstImported": "Önce projeyi kaydet: içe aktarılan dosyalar onun klasörüne gider. Ya da \"Araçlar › Kendi dosyanı ekle\" ile oyuna koy.",
-        "thatsMoreMbOne": "Tek seferde {{maxMb}} MB'tan fazla. Daha az dosya içe aktar."
+        "thatsMoreMbOne": "Tek seferde {{maxMb}} MB'tan fazla. Daha az dosya içe aktar.",
+        "fileCantCopied": "Bu dosya kopyalanamaz."
       },
       "keyValueTooLong": "Bu key ya da değer çok uzun.",
       "keysValuesCantEmpty": "Key'ler ve değerler boş, çok uzun ya da tırnaklı olamaz.",
@@ -1086,7 +1277,15 @@
         "thatUpdateCantBeChecked": "Bu güncelleme kontrol edilemiyor.",
         "thatUpdateCouldntBeRead": "Bu güncelleme okunamadı.",
         "updateIsntMore": "Bu güncelleme artık yok.",
-        "yourPrefabLibraryIsFull": "Prefab kütüphanen dolu (2000). Önce birkaçını sil."
+        "yourPrefabLibraryIsFull": "Prefab kütüphanen dolu (2000). Önce birkaçını sil.",
+        "givePrefabName": "Prefab'a bir isim ver.",
+        "pickPrefabPackageZip": "Bir prefab paketi (.zip) ya da bir .map dosyası seç.",
+        "pickWhatGoesPrefab": "Önce prefab'a neyin gireceğini seç.",
+        "prefabIsntYourLibrary": "Bu prefab artık kütüphanende yok.",
+        "prefabReplaceIsntThere": "Değiştirilecek prefab artık yok.",
+        "prefabUpdatesIsntYour": "Güncellediği prefab artık kütüphanende yok.",
+        "thosePiecesArentMap": "Bu parçalar artık haritada yok.",
+        "thumbnailCouldntRead": "Küçük resim okunamadı."
       },
       "scaleWouldSquashFlat": "Bu ölçek onu dümdüz ezer.",
       "selection": {
@@ -1122,8 +1321,39 @@
         "wallThickness": "duvar kalınlığı"
       },
       "workspace": {
-        "replacedPlaces_other": "{{count}} yerde değiştirildi."
-      }
+        "replacedPlaces_other": "{{count}} yerde değiştirildi.",
+        "couldntDelete": "Silinemedi.",
+        "couldntDeleteOpenSomewhere": "Silinemedi. Başka bir yerde açık mı?",
+        "couldntOpenFile": "Dosya açılamadı.",
+        "couldntRenameOpenSomewhere": "Yeniden adlandırılamadı. Başka bir yerde açık mı?",
+        "couldntShowFile": "Dosya gösterilemedi.",
+        "fileCantDeletedHere": "Bu dosya buradan silinemez.",
+        "fileCantRenamed": "Bu dosya yeniden adlandırılamaz.",
+        "fileIsntThere": "Bu dosya yok.",
+        "fileTooBigMap": "Bu dosya bir harita olamayacak kadar büyük (64 MB'tan fazla).",
+        "isntHammerRmfJ": "Bu bir Hammer .rmf ya da J.A.C.K. .jmf dosyası değil.",
+        "onlyFilesProjectsFolder": "Burada yalnızca projenin klasöründeki dosyalar yeniden adlandırılabilir.",
+        "theresAlreadyFileName": "Bu isimde bir dosya zaten var.",
+        "usePlainNameLetters": "Sade bir isim kullan: harf, rakam, boşluk, - ve _ (eğik çizgi yok)."
+      },
+      "cordonBoxTooSmall": "Bir cordon kutusu çok küçük ya da çok uzakta.",
+      "couldntMakeAutosaveFolder": "Otomatik kayıt klasörü oluşturulamadı.",
+      "couldntWriteAutosave": "Otomatik kayıt yazılamadı.",
+      "fgdFileCouldntRead": "Bu FGD dosyası okunamadı: {{reason}}",
+      "fileCantUsed": "Bu dosya kullanılamaz.",
+      "fileIsntThereAny": "Bu dosya artık yok. Taşınmış ya da silinmiş olabilir.",
+      "folderCantUsed": "Bu klasör kullanılamaz.",
+      "leak": {
+        "fileCantRead": "Bu dosya okunamıyor ({{reason}}).",
+        "pickLeakLineCompilers": "Bir leak çizgisi seç: derleyicinin, derlediği haritanın yanındaki .lin ya da .pts dosyası.",
+        "pointfileTooBigLeak": "Bu pointfile bir leak çizgisi olamayacak kadar büyük.",
+        "theresNoLeakLine": "Bu dosyada leak çizgisi yok."
+      },
+      "soundIsntGamesFolders": "Bu ses oyunun klasörlerinde değil.",
+      "thatsTooManyVisibility": "Bu kadar çok görünürlük seti olmaz.",
+      "theresNothingRecover": "Kurtarılacak bir şey yok.",
+      "thoseClipPointsAre": "Bu clip noktaları bir çizgi üzerinde: birbirinden daha uzak noktalar seç.",
+      "useMost32Cordon": "En fazla 32 cordon kutusu kullan."
     },
     "health": {
       "aSimulationIsAlreadyRunning": "Zaten bir simülasyon çalışıyor. Bitmesini bekle ya da önce durdur.",
@@ -1144,7 +1374,10 @@
       "thatIsntAReport": "Bu bir rapor değil.",
       "thatReportCouldntBeRead": "Bu rapor okunamadı.",
       "theMapCouldntBeCopied": "Harita kopyalanamadı ({{reason}}).",
-      "theresNoSimulationRunning": "Çalışan bir simülasyon yok."
+      "theresNoSimulationRunning": "Çalışan bir simülasyon yok.",
+      "pickOneServersGame": "Sunucunun oyun modlarından birini seç.",
+      "recorderCouldntBuiltCompiler": "Kaydedici derlenemedi: derleyici çalışmadı.",
+      "serverIsntComputerAny": "Bu sunucu artık bu bilgisayarda değil."
     },
     "hints": {
       "couldntMakeTheMapsFolder": "maps klasörü oluşturulamadı ({{reason}}).",
@@ -1188,7 +1421,9 @@
       "theKnowledgeCouldntBeBuilt": "Harita bilgisi oluşturulamadı: {{reason}}",
       "theNavCouldntBeCopied": "Nav kopyalanamadı ({{reason}}).",
       "thisNavHasTooMany": "Bu nav'da çok fazla bölge adı var.",
-      "yourGameHasADifferent": "Oyununda Loner-Strike'ın bot beyninden farklı bir sunucu DLL'i var, bu yüzden harita bilgisi oluşturulamıyor. Modlar sayfasını aç, \"Onar\"a tıkla, sonra tekrar dene."
+      "yourGameHasADifferent": "Oyununda Loner-Strike'ın bot beyninden farklı bir sunucu DLL'i var, bu yüzden harita bilgisi oluşturulamıyor. Modlar sayfasını aç, \"Onar\"a tıkla, sonra tekrar dene.",
+      "botBrainIsntInstalled": "Bot beyni oyununda kurulu değil. Modlar sayfasını açıp \"Onar\" düğmesine tıkla, sonra tekrar dene.",
+      "navsAreaNumbersHave": "Bu nav'ın alan numaraları tükendi."
     },
     "overview": {
       "couldntMakeTheOverviewsFolder": "overviews klasörü oluşturulamadı ({{reason}}).",
@@ -1248,8 +1483,8 @@
       "didntCompileErrorsFix_other": "Derlenmedi: düzeltilecek {{count}} hata var.",
       "fileIsntGameNothing": "Bu dosya oyununda değil, bu yüzden sıfırlanacak bir şey yok: Loner-Strike'ın kendi kopyası kullanılıyor.",
       "filesMyPluginsRenamed": "Burada yalnızca \"Pluginlerim\"deki dosyalar yeniden adlandırılabilir.",
-      "folderIsntOnePlugin": "Bu klasör Plugin Studio'nun kullandığı bir klasör değil.",
-      "gameAlreadyPluginCalled": "Oyununda Plugin Studio'nun koymadığı {{name}}.amxx adlı bir plugin zaten var. Denemek için seninkini başka bir adla kaydet.",
+      "folderIsntOnePlugin": "Bu klasör Plugin Stüdyosu'nun kullandığı bir klasör değil.",
+      "gameAlreadyPluginCalled": "Oyununda Plugin Stüdyosu'nun koymadığı {{name}}.amxx adlı bir plugin zaten var. Denemek için seninkini başka bir adla kaydet.",
       "includeFileIsnt": "Bu include dosyası orada yok.",
       "includeNotSaved": "{{inc}} oraya kaydedilemedi ({{reason}}).",
       "keepTheSameEndingSma": "Aynı uzantıyı koru (.sma ya da .inc).",
@@ -1260,10 +1495,13 @@
       "thatIsntAPluginSource": "Bu bir plugin kaynak dosyası değil.",
       "thatPluginIsntOneYoure": "Bu plugin denediğin bir plugin değil.",
       "thatsTooBigToSave": "Kaydetmek için çok büyük (2 MB'tan fazla).",
-      "thePluginStudioOnlyTries": "Plugin Studio, pluginleri yalnızca bu bilgisayardaki kendi oyununda dener.",
+      "thePluginStudioOnlyTries": "Plugin Stüdyosu, pluginleri yalnızca bu bilgisayardaki kendi oyununda dener.",
       "theSaveDialogIsntAvailable": "Kaydetme penceresi kullanılamıyor.",
       "theresAlreadyAFileCalled": "Zaten {{name}} adlı bir dosya var. Başka bir ad seç.",
-      "yourGameHasNoAmx": "Oyununda henüz AMX Mod X derleyicisi yok. Önce temelleri kur (Modlar sayfası)."
+      "yourGameHasNoAmx": "Oyununda henüz AMX Mod X derleyicisi yok. Önce temelleri kur (Modlar sayfası).",
+      "compilerDidntRunTook": "Derleyici çalışmadı ya da çok uzun sürdü.",
+      "couldntFindYourGames": "Derleyiciyi çalıştırmak için oyununun kurulumu bulunamadı. Önce Kurulum sayfasında oyununu kur.",
+      "lonerStrikeDoesntShip": "Loner-Strike'ta bu dosyanın geri dönülecek bir sürümü yok."
     },
     "replay": {
       "couldntReadTheFile": "Dosya okunamadı: {{reason}}",
@@ -1275,7 +1513,8 @@
       "atMostRecommendedMaps": "En fazla {{max}} önerilen harita.",
       "couldntSaveTheRequirements": "Gereksinimler kaydedilemedi ({{reason}}).",
       "noGraphId": "Bu id'ye sahip bir grafik yok.",
-      "thatsTooManyLinks": "Çok fazla link var."
+      "thatsTooManyLinks": "Çok fazla link var.",
+      "linkNeedsPagesNumber": "Bir link için sayfanın numarası gerekir."
     },
     "spray": {
       "couldntFindCounterStrike": "Bu bilgisayarda Counter-Strike 1.6 ya da Condition Zero bulunamadı.",
@@ -1294,7 +1533,8 @@
       "theDrawnSprayWasDamaged": "Çizilen spray bozuldu.",
       "theresNoEarlierSprayKept": "{{label}} için saklanan eski bir spray yok.",
       "thisDesignIsTooBig": "Bu tasarım kaydetmek için çok büyük ({{body}} MB). Daha küçük resimler kullan.",
-      "yourPreviousSprayIsBack": "Önceki sprayin {{label}} için geri geldi."
+      "yourPreviousSprayIsBack": "Önceki sprayin {{label}} için geri geldi.",
+      "drawnSprayWasntPNG": "Çizilen spray bir PNG değildi."
     },
     "sprayFonts": {
       "couldntReadThatFont": "Bu font okunamadı.",
@@ -1307,7 +1547,10 @@
       "pickHowFaces": "Nasıl döneceğini seç: 0 ile 4 arası.",
       "pickHowPicturesFitContain": "Resimlerin nasıl sığacağını seç: contain, cover ya da stretch.",
       "theSpriteCameOutWrong": "Sprite hatalı çıktı ({{reason}}).",
-      "theSpriteCouldntBeMade": "Sprite oluşturulamadı."
+      "theSpriteCouldntBeMade": "Sprite oluşturulamadı.",
+      "clearColorIsntColor": "Saydam renk bir renk değil (#rrggbb).",
+      "colorIsntColorRrggbb": "Renk bir renk değil (#rrggbb).",
+      "spriteCameOutWrong": "Sprite yanlış çıktı."
     },
     "studio": {
       "debug": {
@@ -1318,8 +1561,28 @@
         "yesNo": "Yalnızca evet ya da hayır."
       },
       "graph": {
-        "timelinePerPlayerTooBusy_other": "Bu Timeline her oyuncu için ayrı çalışıyor (en fazla 32 kopya), her biri saniyede {{rate}} kez. Saniyede en fazla {{updates}} güncelleme, her biri {{count}} node çalıştırıyor. Tick değerini yükselt (0,2 sn hâlâ akıcı görünür), Update'i kısa tut ya da herkes için tek bir Timeline oynat.",
-        "timelineTooBusy_other": "Bu Timeline saniyede {{updates}} güncelleme yapıyor, her biri {{count}} node çalıştırıyor. Tick değerini yükselt (0,2 sn hâlâ akıcı görünür), Update'i kısa tut ya da herkes için tek bir Timeline oynat."
+        "timelinePerPlayerTooBusy_other": "Bu zaman çizelgesi her oyuncu için ayrı çalışıyor (en fazla 32 kopya), her biri saniyede {{rate}} kez. Saniyede en fazla {{updates}} güncelleme, her biri {{count}} node çalıştırıyor. Tick değerini yükselt (0,2 sn hâlâ akıcı görünür), Update'i kısa tut ya da herkes için tek bir zaman çizelgesi oynat.",
+        "timelineTooBusy_other": "Bu zaman çizelgesi saniyede {{updates}} güncelleme yapıyor, her biri {{count}} node çalıştırıyor. Tick değerini yükselt (0,2 sn hâlâ akıcı görünür), Update'i kısa tut ya da herkes için tek bir zaman çizelgesi oynat.",
+        "graphFileDamaged": "Bu grafik dosyası bozuk ({{reason}}).",
+        "graphWasMadeNewer": "Bu grafik daha yeni bir Loner-Strike ile yapılmış (grafik sürümü {{version}}). Açmak için uygulamayı güncelle.",
+        "graphsVersionIsntOne": "Bu grafiğin sürümü bu uygulamanın bildiği bir sürüm değil.",
+        "isntGameModeStudio": "Bu bir Oyun Modu Stüdyosu grafiği değil.",
+        "isntGraphFile": "Bu bir grafik dosyası değil ({{reason}}).",
+        "pickColumn": "{{title}} için bir sütun seç.",
+        "pickCustomEventDetails": "{{title}} için \"Detaylar\" bölümünde bir özel olay seç (henüz özel olay yok mu? soldaki \"Modum\" panelinde \"Özel olaylar\" başlığının yanındaki +).",
+        "pickDataTableDetails": "{{title}} için \"Detaylar\" bölümünde bir veri tablosu seç: \"Yeni veri tablosu…\" ya da soldaki \"Modum\" panelinde \"Veri tabloları\" başlığının yanındaki +.",
+        "pickEnumDetailsNew": "{{title}} için \"Detaylar\" bölümünde bir enum seç: \"Yeni enum…\" ya da soldaki \"Modum\" panelinde \"Enum'lar\" başlığının yanındaki +.",
+        "pickMapMarkerAdd": "{{title}} için bir harita işareti seç (\"Harita işaretleri\" altından bir tane ekle).",
+        "pickOneChoices": "{{label}} için seçeneklerden birini seç.",
+        "pickOneEnumsValues": "{{title}} için enum'un değerlerinden birini seç.",
+        "pickStructDetailsNew": "{{title}} için \"Detaylar\" bölümünde bir struct seç: \"Yeni struct…\" ya da soldaki \"Modum\" panelinde \"Struct'lar\" başlığının yanındaki +.",
+        "pickTimelineDetailsNo": "{{title}} için \"Detaylar\" bölümünde bir zaman çizelgesi seç (henüz zaman çizelgesi yok mu? soldaki \"Modum\" panelinde \"Zaman çizelgeleri\" başlığının yanındaki +).",
+        "pickVariableDetailsNo": "{{title}} için \"Detaylar\" bölümünde bir değişken seç (henüz değişken yok mu? soldaki \"Modum\" panelinde \"Değişkenler\" başlığının yanındaki +).",
+        "pickWhichFieldSets": "{{title}} hangi alanı ayarlayacak, seç.",
+        "pickWhichFunctionCall": "Hangi fonksiyonun çağrılacağını seç (önce bir Fonksiyon node'u ekle).",
+        "pickWhichFunctionCall2": "Hangi fonksiyonun çağrılacağını seç.",
+        "pickWhichMacroUse": "Hangi makronun kullanılacağını seç.",
+        "pickWhichTimerStop": "Hangi zamanlayıcının durdurulacağını seç."
       },
       "history": {
         "couldntKeepTheVersionHistory": "Sürüm geçmişi saklanamadı ({{reason}})."
@@ -1336,7 +1599,8 @@
       "settings": {
         "setGameComputerFirst": "Önce oyunu bu bilgisayarda kur.",
         "thisModeHasNoSetting": "Bu modda {{take}} adlı bir ayar yok.",
-        "tooManySettingsAtOnce": "Tek seferde çok fazla ayar."
+        "tooManySettingsAtOnce": "Tek seferde çok fazla ayar.",
+        "modeHasNoSettings": "Bu modun burada ayarı yok (önce derle ya da kur)."
       },
       "tables": {
         "modeMostDataTables": "Bir modda en fazla {{max}} veri tablosu olabilir.",
@@ -1357,6 +1621,9 @@
       "theEBotWaypointFile": "E-Bot waypoint dosyası yarım kalmış ya da bozuk.",
       "theWaypointFileIsCut": "Waypoint dosyası yarım kalmış.",
       "theYapbGraphIsDamaged": "YaPB graph'ı bozuk ya da okunamayan bir sürümden."
+    },
+    "spray_fonts": {
+      "fontFileHasChanged": "Bu font dosyası değişmiş. Fontları yeniden listelemek için Loner-Strike'ı yeniden başlat."
     }
   },
   "voice": {
@@ -1394,7 +1661,8 @@
     "useHttps": "{{host}} için https:// kullan.",
     "useHttpsSiteOwn": "{{host}} için https:// kullan. Yalnızca kendi bilgisayarındaki bir site (localhost) http:// kullanabilir.",
     "waitForTheServersSetup": "Önce sunucunun kurulumunun bitmesini bekle.",
-    "websiteDownloadsDiscordServers": "Site, indirmeler ve Discord, Linux makinedeki sunucular içindir."
+    "websiteDownloadsDiscordServers": "Site, indirmeler ve Discord, Linux makinedeki sunucular içindir.",
+    "pasteTunnelsTokenFirst": "Önce tünelin token'ını yapıştır."
   },
   "welcome": {
     "enterWebAddressStarts": "https:// ile başlayan bir web adresi gir.",
@@ -1403,5 +1671,21 @@
     "thatWebAddressDoesntLook": "Bu web adresi doğru görünmüyor.",
     "unknownStyle": "Bilinmeyen stil.",
     "writePageFirstPick": "Önce sayfayı yaz ya da yerleşik olanı seç."
+  },
+  "hamguard": {
+    "couldntKeepCopyHam": "Oradaki Ham Sandwich modülünün bir kopyası saklanamadı ({{reason}}).",
+    "couldntPutFixedHam": "Düzeltilmiş Ham Sandwich geri konulamadı ({{reason}}). Oyun açık mı?",
+    "couldntReadFixedHam": "Düzeltilmiş Ham Sandwich okunamadı ({{reason}}).",
+    "lonerStrikesFixedHam": "Loner-Strike'ın düzeltilmiş Ham Sandwich'i uygulamada yok. Uygulamayı yeniden kurmak sorunu çözmeli."
+  },
+  "safety": {
+    "couldntKeepCopy": "Kopya saklanamadı ({{reason}}).",
+    "isntSettingsFile": "Bu bir ayar dosyası değil.",
+    "keptCopyDamagedSo": "Saklanan kopya bozuk, bu yüzden geri konulamaz.",
+    "lonerStrikeDoesntShip": "Loner-Strike {{rel}} dosyasını içermiyor.",
+    "lonerStrikeHitInternal": "Loner-Strike yedekleriyle ilgili iç bir hataya takıldı. Tekrar dene.",
+    "saveTooOldUndo": "Bu kayıt buradan geri almak için çok eski. Bir sürümü geri koymak için \"Geçmiş\"i kullan.",
+    "theresNothingUndoAny": "Artık geri alınacak bir şey yok.",
+    "versionWasTooBig": "Bu sürüm kopyası saklanamayacak kadar büyüktü."
   }
 }

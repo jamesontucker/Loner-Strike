@@ -94,5 +94,6 @@
   "writesFiles": "{{game}}/overviews/{{map}}.txt ve .{{format}}",
   "wayAuto": "{{way}} (Otomatik)",
   "writes": "Yazılacak: {{what}}",
-  "writesZoom": "Yazılacak: {{what}} · zoom {{zoom}}"
+  "writesZoom": "Yazılacak: {{what}} · zoom {{zoom}}",
+  "installedDone": "Kuruldu."
 }

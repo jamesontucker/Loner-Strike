@@ -1,6 +1,6 @@
 {
   "language": "Dil",
-  "basics": "Classic, Deathmatch, Free for all, bıçak/tabanca/deagle/AWP/scout/HE modları, Fun, Racing, Jailbreak, Surf, Maç (5v5), Last Stand ve Battle Royale",
+  "basics": "Klasik, Deathmatch, Herkes herkese karşı, bıçak/tabanca/deagle/AWP/scout/HE modları, Eğlence, Yarış, Jailbreak, Surf, Maç (5v5), Son Direniş ve Battle Royale",
   "startFailed": "Kurulum başlatılamadı.",
   "starting": "Kurulum başlatılıyor…",
   "opening": "Loner-Strike açılıyor…",
@@ -16,7 +16,7 @@
   },
   "welcome": {
     "tagline": "Counter-Strike'ı 2004'teymiş gibi oyna,<br/>tek başına ya da hiç olmayan arkadaşlarınla.",
-    "intro": "Kurulum; insan gibi oynayan botlar, 22 klasik topluluk modu, Last Stand ve Battle Royale ekler. Bu uygulama harita ve oyun modu da yapar. Değiştirdiği her şeyin yedeği alınır ve tekrar kaldırılabilir.",
+    "intro": "Kurulum; insan gibi oynayan botlar, 22 klasik topluluk modu, Son Direniş ve Battle Royale ekler. Bu uygulama harita ve oyun modu da yapar. Değiştirdiği her şeyin yedeği alınır ve tekrar kaldırılabilir.",
     "closeGame": "Başlamadan önce Counter-Strike'ı kapat.",
     "start": "Kur",
     "close": "Kapat",

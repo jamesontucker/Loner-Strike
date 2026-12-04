@@ -84,7 +84,8 @@
     "playersToStart": "Başlamak için gereken oyuncu",
     "saving": "Maç ayarları kaydediliyor…",
     "title": "Maç ayarları",
-    "mr15": "MR15, 30 raunt"
+    "mr15": "MR15, 30 raunt",
+    "pausesNone": "Yok"
   },
   "startNow": "Şimdi başlat",
   "starting": "Başlatılıyor…",

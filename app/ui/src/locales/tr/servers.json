@@ -148,7 +148,7 @@
     "startTheServer": "Sunucuyu başlat",
     "tryAgain": "Tekrar dene",
     "yourServer": "sunucun",
-    "itsPlayingClassicNowPicking": "{{safemode}}. Şu an Classic oynuyor; bir mod seçmek bunu kaldırır.",
+    "itsPlayingClassicNowPicking": "{{safemode}}. Şu an Klasik oynuyor; bir mod seçmek bunu kaldırır.",
     "itsLonerStrikeUpdatesAre": "Loner-Strike güncellemeleri sırasını bekliyor: şu an başka bir sunucununkiler kuruluyor.",
     "whatYouCanDo": "Neler yapabilirsin",
     "newFilesAndStartOptions": "Yeni dosyalar ve başlatma seçenekleri kaydedildi. Yeniden başlatmadan sonra kullanılır.",
@@ -675,5 +675,46 @@
   "upMin": "{{min}} dk açık",
   "upHMin": "{{h}} sa {{min}} dk açık",
   "sectionsOf": "Bölümler: {{name}}",
-  "portNumber": "port {{port}}"
+  "portNumber": "port {{port}}",
+  "security": {
+    "passwords": {
+      "label": "SSH girişleri yalnızca anahtarla",
+      "why": "Şifreyle giriş açık, yani internetteki herkes tahmin etmeye devam edebilir. Loner-Strike senin anahtarını kullanıyor, bu yüzden şifreleri kapatmak güvenli."
+    },
+    "user": {
+      "label": "Root olarak çalışmıyor",
+      "why": "Sunucu en yetkili hesap olan root olarak çalışıyor. Yine de çalışır, ama oyundaki bir hata tüm makineye ulaşabilir. Ayrı bir kullanıcı daha güvenli: GitHub'daki tam rehber nasıl ekleneceğini gösteriyor."
+    },
+    "rcon": {
+      "label": "RCON internete kapalı",
+      "why": "İnternetten herkes konsol şifresini deneyebilir. Ona yalnızca bu makine ihtiyaç duyuyor (Loner-Strike ona SSH üzerinden ulaşıyor).",
+      "whyShared": "Açık bırakıldı, çünkü bu makinede başka bir oyun sunucusu da çalışıyor ve sahibi onu uzaktan RCON ile (HLSW ya da bir web paneli) yönetiyor olabilir. Kapatmak buradaki tüm oyun sunucularını kapsar (UDP 27015-27020): Loner-Strike'ın kendi sunucularının açık olmasına ihtiyacı yok."
+    },
+    "updates": {
+      "label": "Otomatik güvenlik güncellemeleri",
+      "why": "Makinenin güvenlik düzeltmeleri kendiliğinden kurulmuyor."
+    },
+    "fail2ban": {
+      "label": "fail2ban giriş tahminlerini yavaşlatıyor",
+      "why": "Botlar bütün gün SSH girişi deniyor. fail2ban birkaç başarısız denemeden sonra adresi engeller."
+    },
+    "reboot": {
+      "label": "Bekleyen yeniden başlatma yok",
+      "why": "Bir güncelleme (genelde yeni bir kernel) makinenin yeniden başlamasını bekliyor. Kimse oynamıyorken yeniden başlat; sunucu kendiliğinden yeniden açılır."
+    },
+    "sandbox": {
+      "label": "Oyun kendi sandbox'ında",
+      "why": "Oyunun servisi eski bir Loner-Strike sürümünden kalma. Sunucunun bir sonraki açılışında güncellenir."
+    },
+    "memory": {
+      "why": "Bellek neredeyse dolu, bu yüzden makine yavaşlayabilir ya da sunucuyu durdurabilir. Bu makinede daha az bot ya da sunucu işe yarar, ya da daha fazla belleği olan bir paket."
+    },
+    "cpu": {
+      "why": "Makine, işlemcilerinin yetişebileceğinden daha meşgul; oyuncular bunu lag olarak hisseder. Üzerinde daha az bot ya da sunucu işe yarar, ya da daha fazla CPU'su olan bir paket."
+    },
+    "logs": {
+      "label": "Loglar kontrol altında",
+      "why": "Sunucunun loglarını hiçbir şey kırpmıyor, bu yüzden disk dolana kadar büyürler. Loner-Strike onları günde bir kez kırpabilir."
+    }
+  }
 }

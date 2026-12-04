@@ -8678,9 +8678,9 @@
       }
     },
     "amx~fire": {
-      "title": "Custom Event gönder",
-      "help": "Diğer plugin'lerin (ve \"Custom Event gelince\" ile diğer Studio modlarının) dinleyebileceği, bir adı ve iki sayısı olan bir event gönderir (forward ls_studio_event(name[], a, b)).",
-      "example": "Raunt başlayınca \"Custom Event gönder\" çalışır.",
+      "title": "Özel olay gönder",
+      "help": "Diğer plugin'lerin (ve \"Özel olay gelince\" ile diğer Stüdyo modlarının) dinleyebileceği, bir adı ve iki sayısı olan bir olay gönderir (forward ls_studio_event(name[], a, b)).",
+      "example": "Raunt başlayınca \"Özel olay gönder\" çalışır.",
       "in": {
         "exec": {
           "help": "Bu node'u çalıştırır."
@@ -8715,9 +8715,9 @@
       }
     },
     "amx~on_event": {
-      "title": "Custom Event gelince",
-      "help": "Bu mod ya da başka bir plugin bu adla bir custom event gönderince çalışır.",
-      "example": "\"Custom Event gelince\" verdiği her şeyi sunucu konsoluna yazar.",
+      "title": "Özel olay gelince",
+      "help": "Bu mod ya da başka bir plugin bu adla bir özel olay gönderince çalışır.",
+      "example": "\"Özel olay gelince\" verdiği her şeyi sunucu konsoluna yazar.",
       "out": {
         "then": {
           "help": "Bitince devam eder."
@@ -9858,7 +9858,7 @@
     },
     "comp~revive_pay": {
       "title": "Kaldırma ödülü",
-      "help": "Bir takım arkadaşını ayağa kaldırmanın parası (bileşenlerin yere düşen oyuncuları: Last Stand, Battle Royale); her yere düşüşte bir kez, kendini kaldırmaya asla; botlar da alır. 0: kapalı.",
+      "help": "Bir takım arkadaşını ayağa kaldırmanın parası (bileşenlerin yere düşen oyuncuları: Son Direniş, Battle Royale); her yere düşüşte bir kez, kendini kaldırmaya asla; botlar da alır. 0: kapalı.",
       "example": "Raunt başlayınca \"Kaldırma ödülü\" çalışır.",
       "in": {
         "exec": {
@@ -10819,7 +10819,7 @@
     },
     "timer~by_event": {
       "title": "Event ile zamanlayıcı kur",
-      "help": "Birkaç saniye sonra bir Custom Event'i (girişsiz) çalıştırır, Tekrarlı ise tekrar tekrar.",
+      "help": "Birkaç saniye sonra bir özel olayı (girişsiz) çalıştırır, Tekrarlı ise tekrar tekrar.",
       "in": {
         "exec": {
           "help": "Bu node'u çalıştırır."
@@ -10840,7 +10840,7 @@
       },
       "params": {
         "event": {
-          "label": "Custom event",
+          "label": "Özel olay",
           "help": "Bu modun kendi parçalarından seçilir."
         },
         "secs": {
@@ -10854,8 +10854,8 @@
       }
     },
     "event~custom": {
-      "title": "Custom Event",
-      "help": "Bir şey bu Custom Event'i çağırınca çalışır (\"Custom Event çağır\", \"Event ile zamanlayıcı kur\" ya da harita: tetiklenince bir ls_event entity'si ya da adı lsev_ ile başlayıp harita adıyla devam eden bir info_target). Girişleri kendisine aittir (Modum, Custom event'ler).",
+      "title": "Özel olay",
+      "help": "Bir şey bu özel olayı çağırınca çalışır (\"Özel olay çağır\", \"Event ile zamanlayıcı kur\" ya da harita: tetiklenince bir ls_event entity'si ya da adı lsev_ ile başlayıp harita adıyla devam eden bir info_target). Girişleri kendisine aittir (Modum, Özel olaylar).",
       "out": {
         "then": {
           "help": "Bitince devam eder."
@@ -10863,14 +10863,14 @@
       },
       "params": {
         "event": {
-          "label": "Custom event",
+          "label": "Özel olay",
           "help": "Bu modun kendi parçalarından seçilir."
         }
       }
     },
     "event~call": {
-      "title": "Custom Event çağır",
-      "help": "Bir Custom Event'i şimdi bu değerlerle çalıştırır (onun her Custom Event node'unu, grafiklerin sırasıyla).",
+      "title": "Özel olay çağır",
+      "help": "Bir özel olayı şimdi bu değerlerle çalıştırır (onun her özel olay node'unu, grafiklerin sırasıyla).",
       "in": {
         "exec": {
           "help": "Bu node'u çalıştırır."
@@ -10883,7 +10883,7 @@
       },
       "params": {
         "event": {
-          "label": "Custom event",
+          "label": "Özel olay",
           "help": "Bu modun kendi parçalarından seçilir."
         }
       }
@@ -11486,10 +11486,10 @@
       }
     },
     "timeline~play": {
-      "title": "Timeline",
-      "help": "Bir Timeline'ı oynatır (Modum, Timeline'lar): zamanla değişen değerler (sayı, konum, renk) ve belirli anlardaki event'ler. Güncelleme, oynarken her tick'te çalışır; Bitti sonunda. Oyuncu girişi olan bir fonksiyonda her oyuncunun kendi Timeline'ı olur. Track'lerini düzenlemek için çift tıkla.",
+      "title": "Zaman çizelgesi",
+      "help": "Bir zaman çizelgesini oynatır (Modum, Zaman çizelgeleri): zamanla değişen değerler (sayı, konum, renk) ve belirli anlardaki event'ler. Güncelleme, oynarken her tick'te çalışır; Bitti sonunda. Oyuncu girişi olan bir fonksiyonda her oyuncunun kendi zaman çizelgesi olur. Track'lerini düzenlemek için çift tıkla.",
       "more": "Her key, track'in bir sonrakine nasıl gittiğini söyler: Linear, Constant (bir basamak), Ease In, Ease Out, Ease In-Out ya da Custom; Custom'da eğriyi şekillendirmek için key'in tanjant tutamaçlarını sürüklersin (Alt tek tarafı sürükler; Otomatik tanjantlar onları geri getirir). Plugin eğrileri her tick'te birkaç çarpmayla hesaplar, tablo yok.",
-      "cost": "Oyuncu girişi olan bir fonksiyondaki Timeline her oyuncu için bir kez çalışır: en fazla 32 kopya, varsayılan Tick'te her biri saniyede 20 kez.",
+      "cost": "Oyuncu girişi olan bir fonksiyondaki zaman çizelgesi her oyuncu için bir kez çalışır: en fazla 32 kopya, varsayılan Tick'te her biri saniyede 20 kez.",
       "in": {
         "exec": {
           "label": "Oynat",
@@ -11540,7 +11540,7 @@
       },
       "params": {
         "timeline": {
-          "label": "Timeline",
+          "label": "Zaman çizelgesi",
           "help": "Bu modun kendi parçalarından seçilir."
         }
       }
@@ -11581,7 +11581,7 @@
     },
     "debug~print": {
       "title": "Metin yazdır",
-      "help": "Metni (ve kablolanan bir değeri) sunucu konsoluna ve Studio'nun çıktısına, istersen sohbete de yazar.",
+      "help": "Metni (ve kablolanan bir değeri) sunucu konsoluna ve Stüdyo'nun çıktısına, istersen sohbete de yazar.",
       "more": "Sunucu konsoluna bir satır yazar (\"Sohbete de\" açıksa sohbete de). Yaparken işe yarar: \"Deneme turu\" logunda bu satırlar görünür.",
       "example": "Raunt başlayınca \"Metin yazdır\" çalışır.",
       "in": {
@@ -17617,8 +17617,8 @@
             "ambient_generic": "Ses (ambient_generic: message=ambience/x.wav)",
             "info_target": "Hedef noktası (info_target)",
             "path_corner": "Yol durağı (path_corner)",
-            "trigger_relay": "Relay (trigger_relay)",
-            "multi_manager": "Multi manager (multi_manager)",
+            "trigger_relay": "Röle (trigger_relay)",
+            "multi_manager": "Çoklu tetikleyici (multi_manager)",
             "armoury_entity": "Yerdeki silah (armoury_entity: item=0..29)",
             "item_healthkit": "Sağlık kiti (item_healthkit)",
             "item_battery": "Pil (item_battery)"
