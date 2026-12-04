@@ -1625,6 +1625,21 @@
       "theSpriteCouldntBeMade": "The sprite couldn't be made."
     },
     "studio": {
+      "couldntDeleteGraph": "Couldn't delete the graph ({{reason}}).",
+      "couldntDeleteLibraryItem": "Couldn't delete the library item ({{reason}}).",
+      "couldntDeleteSnippet": "Couldn't delete the snippet ({{reason}}).",
+      "couldntGetDebuggerReady": "Couldn't get the debugger ready ({{reason}}).",
+      "couldntInstallMode": "Couldn't install the mode ({{reason}}).",
+      "couldntInstallPlugin": "Couldn't install the plugin ({{reason}}).",
+      "couldntReachPlugin": "Couldn't reach the plugin ({{reason}}).",
+      "couldntReadDebuggersEvents": "Couldn't read the debugger's events ({{reason}}).",
+      "couldntReadGraph": "Couldn't read that graph ({{reason}}).",
+      "couldntRemoveMode": "Couldn't remove the mode ({{reason}}).",
+      "couldntSaveGraph": "Couldn't save the graph ({{reason}}).",
+      "couldntSaveLibrary": "Couldn't save to the library ({{reason}}).",
+      "couldntSaveSnippet": "Couldn't save the snippet ({{reason}}).",
+      "couldntWriteCode": "Couldn't write the code ({{reason}}).",
+      "couldntWritePlugin": "Couldn't write the plugin ({{reason}}).",
       "debug": {
         "isntNumber": "That isn't a number (up to 100000).",
         "onlyNumbersYesNoText": "Only numbers, yes/no, text and enum values can be changed while playing.",
@@ -1632,6 +1647,9 @@
         "textUpToLettersDigits": "Text: up to 60 letters, digits, spaces and plain punctuation.",
         "yesNo": "Yes or no only."
       },
+      "gameHasNoAMX": "The game has no AMX Mod X compiler. Run setup again (Settings), then compile.",
+      "gameModeMenuHolds": "The Game Mode Menu holds {{max}} modes and this game has that many. Remove one first.",
+      "gameModeMenuIsnt": "The Game Mode Menu isn't set up in this game (no modes.ini). Run setup again first.",
       "graph": {
         "graphFileDamaged": "That graph file is damaged ({{reason}}).",
         "graphWasMadeNewer": "That graph was made by a newer Loner-Strike (graph version {{version}}). Update the app to open it.",
@@ -1658,24 +1676,47 @@
         "timelineTooBusy_one": "This Timeline runs {{updates}} updates a second, each running {{count}} node. Raise its Tick (0.2 s still looks smooth), keep Update short, or play one Timeline for everyone.",
         "timelineTooBusy_other": "This Timeline runs {{updates}} updates a second, each running {{count}} nodes. Raise its Tick (0.2 s still looks smooth), keep Update short, or play one Timeline for everyone."
       },
+      "graphFileTooBig": "That graph file is too big to be a graph.",
+      "graphIsntThereAny": "That graph isn't there any more.",
+      "graphTooBigSave": "That graph is too big to save.",
       "history": {
         "couldntKeepTheVersionHistory": "Couldn't keep the version history ({{reason}})."
       },
+      "isntGameModeStudio": "That isn't a Game Mode Studio snippet.",
+      "isntGameModeStudio2": "That isn't a Game Mode Studio library item (or it's from a newer app).",
+      "isntLibraryItem": "That isn't a library item.",
+      "isntSnippet": "That isn't a snippet.",
       "kit": {
         "couldntKeepTheModesMap": "Couldn't keep the mode's map kit ({{reason}}).",
         "modeMapKitIsnt": "That mode map kit isn't one this app can use: a marker's fields can't be read.",
         "thatModeMapKitIsnt": "That mode map kit isn't one this app can use: {{reason}}."
       },
+      "libraryItemDoesntHold": "That library item doesn't hold the part it's named after.",
+      "libraryItemFunctionMacro": "A library item is a Function, a Macro, a struct or an enum.",
+      "libraryItemHasProblem": "That library item has a problem: {{reason}}",
+      "libraryItemNeedsName": "A library item needs a name (up to 40 letters, digits, spaces or plain punctuation), a short description and a category.",
+      "libraryItemOnlyHolds": "A library item only holds Functions, Macros, structs and enums (no events).",
+      "libraryItemTooBig": "That library item is too big.",
+      "libraryItemsId2": "A library item's id is 2 to 24 small letters, digits or _.",
+      "modeIsntInstalledWasnt": "That mode isn't installed (or wasn't made in the Studio).",
+      "modeIsntInstalledYet": "That mode isn't installed yet.",
       "modelpoints": {
         "pickAModelFileModels": "Pick a model file: models/...mdl.",
         "theModelFileIsDamaged": "The model file is damaged."
       },
+      "openGameDidntTake": "The open game didn't take the change ({{reason}}). Restart it instead.",
+      "partSaysCameMode": "That part says it came from a mode, but not with a uid this app knows.",
+      "playerTeamIsntRight": "That player or team isn't right for this variable.",
       "settings": {
         "modeHasNoSettings": "That mode has no settings here (compile or install it first).",
         "setGameComputerFirst": "Set up the game on this computer first.",
         "thisModeHasNoSetting": "This mode has no setting called {{take}}.",
         "tooManySettingsAtOnce": "Too many settings at once."
       },
+      "snippetHasProblem": "That snippet has a problem: {{reason}}",
+      "snippetNeedsNameUp": "A snippet needs a name (up to 40 letters, digits, spaces or plain punctuation) and a short description.",
+      "snippetTooBig": "That snippet is too big.",
+      "snippetsId224": "A snippet's id is 2 to 24 small letters, digits or _.",
       "tables": {
         "modeMostDataTables": "A mode can have at most {{max}} data tables.",
         "theDataTablesHaveCells": "The data tables have {{cells}} cells together; the most a mode can hold is {{max}}. Split the data, or keep fewer rows."
@@ -1684,7 +1725,10 @@
         "runTimeErrorsMode_one": "{{count}} run-time error in the mode.",
         "runTimeErrorsMode_other": "{{count}} run-time errors in the mode.",
         "theHiddenServerDidntCome": "The hidden server didn't come up in time."
-      }
+      },
+      "theresNoMapKit": "There's no map kit for that mode.",
+      "underTestGameMode": "Under test the Game Mode Studio doesn't install into your real game. Point LS_TEST_GAME at a copy (a sim server) for that.",
+      "versionIsntKeptAny": "That version isn't kept any more."
     },
     "waypoints": {
       "thatFileIsTooSmall": "That file is too small to be a waypoint file.",
