@@ -1,0 +1,9 @@
+SUPERHERO
+
+ Level up and pick heroes, each with its own power.
+
+ /herolist      every hero
+ /myheroes      your heroes
+ /drop <hero>   give a hero up
+
+/help general  the menu and voting   /help addons  add-ons

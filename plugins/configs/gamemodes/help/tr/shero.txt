@@ -1,0 +1,9 @@
+SUPERHERO
+
+ Seviye atla ve kahramanlar seç, her birinin kendi gücü var.
+
+ /herolist         bütün kahramanlar
+ /myheroes         senin kahramanların
+ /drop <kahraman>  bir kahramanı bırak
+
+/help general  menü ve oylamalar   /help addons  eklentiler

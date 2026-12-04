@@ -1,0 +1,9 @@
+HIDE AND SEEK
+
+ Teröristler saklanır, sonra CT'ler onları bıçakla arar.
+ Saklananlara flashbang verilir; arayanlar saklanma süresi
+ boyunca hiçbir şey göremez.
+
+ /hnshelp   modun kendi yardımı
+
+/help general  menü ve oylamalar   /help addons  eklentiler

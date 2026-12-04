@@ -1,0 +1,10 @@
+WARCRAFT 3
+
+ Wähl eine Rasse, sammle XP und steigere Fähigkeiten, Items und
+ eine Ultimate. Deine XP werden gespeichert.
+
+ /war3menu     das Warcraft-3-Menü
+ /changerace   eine andere Rasse wählen
+ /shopmenu     Items kaufen
+
+/help general  Menü und Abstimmungen   /help addons  Add-ons

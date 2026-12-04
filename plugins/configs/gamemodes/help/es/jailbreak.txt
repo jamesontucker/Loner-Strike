@@ -1,0 +1,15 @@
+JAILBREAK
+
+ Los presos (T) hacen lo que dice el Simon. Los guardias (CT)
+ solo pueden matar rebeldes: un preso que golpea a un guardia,
+ agarra un arma, rompe una rejilla, pierde un juego o desobedece
+ tras un aviso. Matar a cualquier otro es freekill.
+
+ /jb     las reglas
+ /w      ser el Simon (guardias)   /uw  dejar de serlo
+ /menu   órdenes, juegos y días especiales del Simon
+ /lr     último deseo: el último preso elige un duelo
+
+ El día 1 es freeday. Las celdas se abren solas al rato.
+
+/help general  el menú y las votaciones   /help addons  add-ons

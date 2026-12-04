@@ -1,0 +1,6 @@
+FUN
+
+ Harita yapıldığı gibi: kendi düğmeleri (E'ye bas), ışınlayıcılar,
+ arenalar, oyuncaklar ve silahlar. Bomba ve rehine yok.
+
+/help general  menü ve oylamalar   /help addons  eklentiler

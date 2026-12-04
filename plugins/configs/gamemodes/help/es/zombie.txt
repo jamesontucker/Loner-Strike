@@ -1,0 +1,10 @@
+ZOMBIE PLAGUE
+
+ Un jugador se convierte en zombi e infecta a los demás. Los
+ humanos sobreviven hasta el final de la ronda; los zombis
+ infectan a todos. Rondas especiales: Nemesis, Survivor y más.
+
+ zpmenu  el menú de Zombie Plague (armas, objetos extra, clases)
+ Los ammo packs compran objetos extra; los ganas jugando.
+
+/help general  el menú y las votaciones   /help addons  add-ons

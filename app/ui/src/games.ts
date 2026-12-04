@@ -13,7 +13,11 @@ export type BotRating = "great" | "ok" | "weak" | "none";
 
 /** How well bots handle each mode (by mode id, without "mode-"); unlisted modes are "great". */
 export const BOT_RATING: Record<string, BotRating> = {
-  hns: "ok", deathrun: "ok", jailbreak: "ok", match: "great", surf: "ok", soccerjam: "great", basebuilder: "weak", kreedz: "none",
+  hns: "ok", deathrun: "ok", jailbreak: "ok", match: "great", surf: "ok", soccerjam: "great", basebuilder: "ok", kreedz: "none",
+  // race: karts finish most races; fun: buttons, teleports and rides, with open problems left
+  // (the chooser laser, sniper tower falls); ze: bots rarely escape yet (the ze-escape work
+  // isn't merged: "ok" once escape rates justify it)
+  race: "ok", fun: "ok", ze: "weak",
 };
 
 // The text below is in the current language: these are live bindings, rebuilt when the

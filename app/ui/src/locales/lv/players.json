@@ -75,7 +75,11 @@
     "joiningCT": "Pievienojas pretteroristiem…",
     "joiningT": "Pievienojas teroristiem…",
     "spectating": "Pārvieto tevi pie skatītājiem…",
-    "t": "Pievienoties teroristiem"
+    "t": "Pievienoties teroristiem",
+    "prisoners": "Pievienoties ieslodzītajiem",
+    "guards": "Pievienoties sargiem",
+    "joiningPrisoners": "Pievienojas ieslodzītajiem…",
+    "joiningGuards": "Pievienojas sargiem…"
   },
   "joining": "Pievienojas…",
   "kick": "Izmest",
@@ -145,7 +149,9 @@
   "teamName": {
     "t": "Teroristi",
     "ct": "Pretteroristi",
-    "spec": "Skatītāji"
+    "spec": "Skatītāji",
+    "prisoners": "Ieslodzītie",
+    "guards": "Sargi"
   },
   "swapping": "Maina…",
   "switching": "Pārslēdz…",
@@ -189,7 +195,8 @@
     "bot": "bots",
     "god": "dievs",
     "noclip": "noclip",
-    "frozen": "sasaldēts"
+    "frozen": "sasaldēts",
+    "warden": "uzraugs"
   },
   "killFeed": {
     "died": "nomira",

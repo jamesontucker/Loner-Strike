@@ -1,0 +1,8 @@
+LAST STAND
+
+ Hold the outpost against waves of creatures. Buy between waves,
+ fall back together when a gate breaks, and revive the fallen.
+
+ /ls   the mode's own help
+
+/help general  the menu and voting   /help addons  add-ons

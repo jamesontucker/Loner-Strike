@@ -35,10 +35,6 @@ function statusLine(s: Status, enabled: boolean): { text: string; tone: "" | "ok
   return { text: tr("bots:smartChat.off"), tone: "" };
 }
 
-/** AI Conversation is hidden for the first release; true brings it back (Bots page, and the
- *  bots waiting screen). The backend stays, and only runs when it's switched on. */
-export const SMARTER_CHAT = false;
-
 export function SmarterChat() {
   const toast = useToast();
   const ask = useConfirm();
@@ -140,6 +136,7 @@ export function SmarterChat() {
             {tr("bots:smartChat.tryIt")}
           </button>
         </div>
+        <p className="muted small-note">{tr("bots:smartChat.needs")}</p>
         <ul className="sc-models" aria-label={tr("bots:smartChat.models")}>
           {d.models.map((m) => {
             const mine = dl && dl.id === m.id && !dl.done;
@@ -156,7 +153,12 @@ export function SmarterChat() {
                   />
                   <span>
                     <b>{m.name}</b> <span className="muted">{size(m.size)} · {m.speed}</span>
-                    {chosen && <span className="tag sc-using">{tr("bots:smartChat.inUse")}</span>}
+                    {(m.mode === "trained" || chosen) && (
+                      <span className="sc-tags">
+                        {m.mode === "trained" && <span className="tag">{tr("bots:smartChat.recommended")}</span>}
+                        {chosen && <span className="tag sc-using">{tr("bots:smartChat.inUse")}</span>}
+                      </span>
+                    )}
                     <span className="sc-good">{m.good_at}</span>
                     <small className="sc-credit">
                       {m.credit}{" "}

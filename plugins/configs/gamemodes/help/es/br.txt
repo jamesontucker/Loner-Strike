@@ -1,0 +1,8 @@
+BATTLE ROYALE
+
+ Planea hacia abajo, pisa el botín para recogerlo y aguanta el
+ muro de la tormenta. Las curas están en el slot 5.
+
+ /br   la ayuda propia del modo
+
+/help general  el menú y las votaciones   /help addons  add-ons

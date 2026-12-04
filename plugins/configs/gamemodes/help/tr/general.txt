@@ -1,0 +1,23 @@
+OYUN MODU MENÜSÜ - F3'e bas ya da /gm yaz
+
+ Hazır ayarlar, mod, haritalar, botlar, maç kuralları, eğlence ve
+ efektler, oyuncular, eklentiler ve AMX Mod X menüleri.
+ F4: hızlı işlemler (raundu yeniden başlat, botlar, respawn, yer).
+
+SOHBET
+ /help            bu modun yardımı
+ /help addons     eklentiler     /help career   Tour of Duty
+ rtv              yeni harita (ve mod) oylaması
+ rtm              başka mod oylaması
+ nominate <harita>, nominatemode <mod>   oylamaya öner
+ /rank /top15 /statsme   istatistikler     /hp   seni kim öldürdü
+ /welcome         sunucunun karşılama sayfası
+
+ANTRENMAN
+ F4 > Yerimi kaydet / Kayıtlı yerime dön
+ Eğlence ve efektler > Anında respawn ol, Sınırsız para
+ Botlar > Barışçıl botlar (hareket etmez, ateş etmezler)
+
+BOTLAR YERİNDEN KIPIRDAMIYOR MU?
+ Haritanın henüz bot navigasyonu yok: Haritalar > Bot navigasyon
+ araçları > Haritayı şimdi öğren. Listede * olan haritalarda da yok.

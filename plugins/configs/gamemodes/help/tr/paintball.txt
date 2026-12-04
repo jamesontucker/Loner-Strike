@@ -1,0 +1,7 @@
+PAINTBALL
+
+ Tek isabetle oyun dışısın, seni vuran da oyun dışı kalana kadar.
+
+ /pbgun   paintball silahını seç
+
+/help general  menü ve oylamalar   /help addons  eklentiler

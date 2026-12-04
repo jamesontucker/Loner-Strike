@@ -6,8 +6,11 @@
 //! - runtime.rs: downloading, unpacking, running llama-server on 127.0.0.1
 //! - reply.rs: the prompt, and the filter that drops anything that reads like an assistant
 //!
-//! llama-server only runs while the feature is on and the player's own game is hosting a
-//! map (or while the Try it sheet is open), and stops when that ends or the app quits.
+//! It's switched on per way to play: the player's own game (Settings::smart_chat, the Bots
+//! page) and each dedicated server on this computer (its Entry::chatty, the server's Bots tab);
+//! a Linux server runs its own (linux.rs). llama-server only runs while a game that has it on
+//! is hosting a map (or while the Try it sheet is open), and stops when that ends or the app
+//! quits. One llama-server, with the model chosen on the Bots page, serves them all.
 //! When it's ready, the game's cvar gm_ai_url says where to ask ("127.0.0.1:<app port>");
 //! the plugin POSTs to /api/botchat/reply there, and gets {"text"} or 204 (use a written line).
 //! Loner-Strike's own trained model is asked by the plugin itself: gm_ai_model says where its
@@ -117,7 +120,7 @@ fn start_download(m: &'static Model) -> Result<(), String> {
         // the first model downloaded is the one used
         if result.is_ok() {
             edit_settings(|s| {
-                if s.smart_chat_model.as_deref().and_then(catalog::model).map_or(true, |x| !runtime::has_model(x)) {
+                if !runtime::has_model(catalog::picked(s.smart_chat_model.as_deref())) {
                     s.smart_chat_model = Some(m.id.into());
                 }
             });
@@ -130,21 +133,32 @@ fn start_download(m: &'static Model) -> Result<(), String> {
 
 /// The model the feature uses: the chosen one, if it's downloaded.
 pub(crate) fn chosen() -> Option<&'static Model> {
-    load_settings().smart_chat_model.as_deref().and_then(catalog::model).filter(|m| runtime::has_model(m))
+    Some(catalog::picked(load_settings().smart_chat_model.as_deref())).filter(|m| runtime::has_model(m))
 }
 
 type Hosted = Vec<(String, std::sync::Arc<crate::game::Game>)>;
 
-/// Games on this computer hosting a map: the player's own game and dedicated servers
-/// running here. Never a server on another machine (127.0.0.1 there is that machine).
-fn hosting(st: &Shared) -> Hosted {
+/// Dedicated servers on this computer with AI Conversation switched on (their Bots tab).
+pub(crate) fn local_servers_on() -> Vec<String> {
+    crate::servers::load().into_iter().filter(|e| e.remote.is_none() && e.chatty.enabled).map(|e| e.id).collect()
+}
+
+/// Whether anything on this computer has AI Conversation on: Play, or a local server.
+fn wanted_anywhere(play: bool) -> bool {
+    play || !local_servers_on().is_empty()
+}
+
+/// Games on this computer hosting a map, and whether each has AI Conversation on: the
+/// player's own game (`play`, the Bots page's switch) and dedicated servers running here
+/// (each its own switch). Never a server on another machine (127.0.0.1 there is that machine).
+fn hosting(st: &Shared, play: bool) -> Vec<(String, std::sync::Arc<crate::game::Game>, bool)> {
     let mut out = Vec::new();
     if let Some(g) = st.local_game().filter(|g| !g.dedicated && g.remote.is_none() && g.state()["online"] == true) {
-        out.push(("local".to_string(), g));
+        out.push(("local".to_string(), g, play));
     }
     for e in crate::servers::load().into_iter().filter(|e| e.ready && e.remote.is_none() && crate::servers::running(&e.id)) {
         if let Some(g) = crate::servers::game_for(&e.id, || None).filter(|g| g.remote.is_none() && g.state()["online"] == true) {
-            out.push((e.id.clone(), g));
+            out.push((e.id.clone(), g, e.chatty.enabled));
         }
     }
     out
@@ -159,7 +173,11 @@ fn app_addr(st: &Shared) -> Option<String> {
 /// Called every couple of seconds and right after a change.
 pub fn tick(st: &Shared) {
     let settings = load_settings();
-    let games = if settings.smart_chat { hosting(st) } else { Vec::new() };
+    let told_any = with_run(|r| !r.cvar.is_empty() || !r.model_set.is_empty());
+    let all = if told_any || wanted_anywhere(settings.smart_chat) { hosting(st, settings.smart_chat) } else { Vec::new() };
+    // games hosting with it off: told there's nothing to ask, once, if this app told them before
+    let off: Hosted = all.iter().filter(|(_, _, on)| !on).map(|(id, g, _)| (id.clone(), g.clone())).collect();
+    let games: Hosted = all.into_iter().filter(|(_, _, on)| *on).map(|(id, g, _)| (id, g)).collect();
     let mut want: Option<&'static Model> = None;
     let exe = runtime::server_exe();
     with_run(|r| {
@@ -215,9 +233,18 @@ pub fn tick(st: &Shared) {
             }
         }
     });
+    // turned off (Play's switch, or a server's): gm_ai_model and gm_ai_url cleared where this app
+    // set them, then forgotten, so the watch loop can go idle
+    for (id, g) in &off {
+        if with_run(|r| told_by_us(r, id)) {
+            sync_cvar(st, id, g, false);
+        }
+    }
+    // (a game that stopped hosting can't be told: its cvars go with it)
+    with_run(|r| r.model_set.retain(|k| off.iter().chain(games.iter()).any(|(id, _)| id == k)));
     with_run(|r| r.cvar.retain(|k, _| games.iter().any(|(id, _)| id == k)));
     for (id, g) in &games {
-        sync_cvar(st, id, g, settings.smart_chat);
+        sync_cvar(st, id, g, true);
     }
 }
 
@@ -266,38 +293,86 @@ fn sync_cvar(st: &Shared, id: &str, g: &crate::game::Game, on: bool) {
     }
     let ours = with_run(|r| r.model_set.contains(id));
     if !model.is_empty() || ours {
-        if let Some(now) = read_cvar(g, "gm_ai_model") {
-            if !model.is_empty() {
-                // the layout run 8 was trained on, and one slot per bot (before the address, so the
-                // first ask already uses them)
-                let _ = g.rcon.send("gm_ai_model_fmt 8");
-                let _ = g.rcon.send(&format!("gm_ai_model_slots {slots}"));
-            }
-            if now != model {
-                let _ = g.rcon.send(&format!("gm_ai_model \"{model}\""));
-            }
-            with_run(|r| {
-                if model.is_empty() {
-                    r.model_set.remove(id);
-                } else {
-                    r.model_set.insert(id.to_string());
+        match read_cvar(g, "gm_ai_model") {
+            Some(now) => {
+                // (the format and slots are read first: only what differs is sent, so the
+                // console isn't filled with the same lines every 10 s)
+                let (fmt, have_slots) = if model.is_empty() { (None, None) } else { (read_cvar(g, "gm_ai_model_fmt"), read_cvar(g, "gm_ai_model_slots")) };
+                for cmd in model_commands(&now, fmt.as_deref(), have_slots.as_deref(), &model, slots) {
+                    let _ = g.rcon.send(&cmd);
                 }
-            });
+                with_run(|r| {
+                    if model.is_empty() {
+                        r.model_set.remove(id);
+                    } else {
+                        r.model_set.insert(id.to_string());
+                    }
+                });
+            }
+            // (a plugin without the cvar: nothing of ours to clear there)
+            None if model.is_empty() => {
+                with_run(|r| r.model_set.remove(id));
+            }
+            None => {}
         }
     }
     with_run(|r| r.cvar.insert(id.to_string(), (key, Instant::now())));
 }
 
+/// The console commands that bring a game's trained-model cvars to what's wanted, given what
+/// they are now (None: the plugin doesn't have that cvar, so it isn't sent). The layout run 8
+/// was trained on (fmt 8) and one slot per bot go before the address, so the first ask already
+/// uses them; with no model wanted only the address is cleared.
+fn model_commands(now_model: &str, now_fmt: Option<&str>, now_slots: Option<&str>, model: &str, slots: usize) -> Vec<String> {
+    let mut out = Vec::new();
+    if !model.is_empty() {
+        if now_fmt.is_some_and(|v| v.trim().parse::<f64>().ok() != Some(8.0)) {
+            out.push("gm_ai_model_fmt 8".to_string());
+        }
+        if now_slots.is_some_and(|v| v.trim().parse::<f64>().ok() != Some(slots as f64)) {
+            out.push(format!("gm_ai_model_slots {slots}"));
+        }
+    }
+    if now_model != model {
+        out.push(format!("gm_ai_model \"{model}\""));
+    }
+    out
+}
+
+/// Whether this app told a game where to ask (so turning it off there has something to clear).
+fn told_by_us(r: &Runner, id: &str) -> bool {
+    r.model_set.contains(id) || r.cvar.get(id).is_some_and(|(v, _)| v != "||0")
+}
+
 /// Every 2 seconds, from app start. Costs nothing while the feature is off and the Try
 /// it sheet is closed (no server, no game queries).
 pub fn watch(st: Shared) {
+    std::thread::spawn(drop_unlisted_models);
     std::thread::spawn(move || loop {
         std::thread::sleep(Duration::from_secs(2));
-        let idle = !load_settings().smart_chat && with_run(|r| r.server.is_none() && r.trial.is_none());
+        let idle = with_run(|r| r.server.is_none() && r.trial.is_none() && r.cvar.is_empty() && r.model_set.is_empty()) && !wanted_anywhere(load_settings().smart_chat);
         if !idle {
             tick(&st);
         }
     });
+}
+
+/// Models no longer in the catalog (the outside test models, removed in 1.1.1) can't be picked
+/// or run: their files are deleted, and a pick of one becomes Loner-Strike's own model.
+fn drop_unlisted_models() {
+    if let Ok(rd) = std::fs::read_dir(runtime::dir().join("models")) {
+        for e in rd.flatten() {
+            let p = e.path();
+            let listed = p.file_stem().and_then(|s| s.to_str()).is_some_and(|id| catalog::model(id).is_some());
+            // (a download in progress has another extension: only finished .gguf files)
+            if !listed && p.extension().is_some_and(|x| x == "gguf") {
+                let _ = std::fs::remove_file(&p);
+            }
+        }
+    }
+    if load_settings().smart_chat_model.as_deref().is_some_and(|id| catalog::model(id).is_none()) {
+        edit_settings(|s| s.smart_chat_model = Some(catalog::trained().id.to_string()));
+    }
 }
 
 /// When the app quits: stop llama-server, and tell the game there's nothing to ask.
@@ -322,7 +397,7 @@ pub fn shutdown(st: &Shared) {
     }
 }
 
-fn status_json() -> Value {
+pub(crate) fn status_json() -> Value {
     let s = load_settings();
     with_run(|r| {
         let (state, reason) = if let Some((id, why)) = &r.failed {
@@ -331,7 +406,7 @@ fn status_json() -> Value {
             ("ready", None)
         } else if r.server.is_some() {
             ("starting", None)
-        } else if s.smart_chat && chosen().is_some() {
+        } else if wanted_anywhere(s.smart_chat) && chosen().is_some() {
             ("waiting", None)
         } else {
             ("off", None)
@@ -411,7 +486,7 @@ async fn api_reply(headers: HeaderMap, body: axum::body::Bytes) -> Response {
     let Ok(req) = serde_json::from_slice::<ReplyReq>(&body) else {
         return (StatusCode::BAD_REQUEST, Json(json!({"error": "expected the reply JSON"}))).into_response();
     };
-    if !load_settings().smart_chat {
+    if !wanted_anywhere(load_settings().smart_chat) {
         return StatusCode::NO_CONTENT.into_response();
     }
     let req = req.tidy();
@@ -436,7 +511,8 @@ async fn api_status() -> Json<Value> {
         .collect();
     Json(json!({
         "enabled": s.smart_chat,
-        "model": s.smart_chat_model,
+        "servers": local_servers_on(),
+        "model": catalog::picked(s.smart_chat_model.as_deref()).id,
         "models": models,
         "supported": catalog::runtime().is_some(),
         "download": download_json(),
@@ -660,6 +736,39 @@ pub fn owner_routes() -> Router<Shared> {
 }
 
 #[cfg(test)]
+mod sync_tests {
+    use super::*;
+
+    #[test]
+    fn model_cvars_only_sent_when_they_differ() {
+        let m = "127.0.0.1:27716";
+        // all set already: nothing (it used to send fmt and slots every 10 s)
+        assert!(model_commands(m, Some("8"), Some("11"), m, 11).is_empty());
+        assert!(model_commands(m, Some("8.000000"), Some("11.000000"), m, 11).is_empty(), "the same numbers written another way");
+        // what differs, fmt and slots before the address
+        assert_eq!(model_commands("", Some("0"), Some("4"), m, 11), vec!["gm_ai_model_fmt 8".to_string(), "gm_ai_model_slots 11".into(), format!("gm_ai_model \"{m}\"")]);
+        assert_eq!(model_commands(m, Some("8"), Some("4"), m, 11), vec!["gm_ai_model_slots 11".to_string()]);
+        // a plugin without those cvars: not sent
+        assert_eq!(model_commands("", None, None, m, 6), vec![format!("gm_ai_model \"{m}\"")]);
+        // turned off: only the address is cleared
+        assert_eq!(model_commands(m, Some("8"), Some("11"), "", 0), vec!["gm_ai_model \"\"".to_string()]);
+        assert!(model_commands("", None, None, "", 0).is_empty());
+    }
+
+    #[test]
+    fn turning_off_clears_only_where_this_app_told() {
+        let mut r = Runner::default();
+        assert!(!told_by_us(&r, "local"));
+        r.cvar.insert("local".into(), ("127.0.0.1:8027||0".into(), Instant::now()));
+        assert!(told_by_us(&r, "local"), "gm_ai_url was set");
+        r.cvar.insert("s1".into(), ("||0".into(), Instant::now()));
+        assert!(!told_by_us(&r, "s1"), "told nothing");
+        r.model_set.insert("s2".into());
+        assert!(told_by_us(&r, "s2"), "gm_ai_model was set");
+    }
+}
+
+#[cfg(test)]
 mod tests {
     use crate::server::{self, AppState, Listener};
     use axum::body::Body;
@@ -773,7 +882,7 @@ mod tests {
                 serde_json::from_slice::<serde_json::Value>(&b).unwrap_or_default()
             }
         };
-        println!("start: {}", call("/api/smartchat/try/start", r#"{"model":"llama32-1b"}"#).await);
+        println!("start: {}", call("/api/smartchat/try/start", r#"{"model":"loner-chatty-8"}"#).await);
         let t = std::time::Instant::now();
         loop {
             let st2 = st.clone();

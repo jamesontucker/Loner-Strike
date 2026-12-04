@@ -91,7 +91,7 @@ const RULE_TABS: [string, string, string[]][] = [
   ["rounds", "rounds", ["mp_roundtime", "mp_freezetime", "mp_timelimit", "mp_maxrounds", "mp_round_infinite", "mp_c4timer", "gm_nobomb"]],
   ["teams", "teams", ["mp_friendlyfire", "mp_autoteambalance", "mp_limitteams"]],
   ["money", "money", ["mp_startmoney", "mp_buytime", "mp_buy_anywhere", "mp_free_armor", "mp_auto_reload_weapons", "mp_weapons_allow_map_placed"]],
-  ["players", "players", ["mp_forcerespawn", "mp_respawn_immunitytime", "mp_falldamage", "mp_footsteps", "mp_scoreboard_showhealth", "mp_scoreboard_showmoney", "gm_welcome"]],
+  ["players", "players", ["mp_forcerespawn", "mp_respawn_immunitytime", "mp_falldamage", "mp_footsteps", "mp_scoreboard_showhealth", "mp_scoreboard_showmoney", "gm_welcome", "amx_language"]],
   ["voting", "voting", ["gm_rtv", "gm_modevote", "gm_modevote_every", "gm_moderotate"]],
 ];
 const ruleTab = (cvar: string) => RULE_TABS.find(([, , cvars]) => cvars.includes(cvar))?.[0] ?? "mode";
@@ -107,10 +107,12 @@ const FAMILIES: [string, string[]][] = [
   ["wc3_", ["war3"]], ["sh_", ["shero"]], ["hns_", ["hns"]], ["pbmoves_", ["paintball"]], ["kz_", ["kreedz"]],
   ["deathrun_", ["deathrun"]], ["lst_", ["laststand"]], ["br_", ["br", "br_duo", "br_squads"]], ["dr_", ["deathrun"]], ["PBR_", ["paintball"]], ["bb_", ["basebuilder"]], ["sj_", ["soccerjam"]],
 ];
+// (gamemodes.sma's MODE_FAMILIES is the same table: the game hides a row of another mode's
+// family even while that mode's cvar is still registered from an earlier map)
 /** Settings only for modes with a flag in modes.ini (the Game Mode Menu's SD_NeedFlag). */
 const NEEDS_FLAG: Record<string, string> = { gm_weapons: "w", gm_gg_order: "g", gm_zp_specials: "z", mp_forcerespawn: "w", gm_autorespawn: "w" };
 /** General settings a mode replaces with its own (gamemodes.sma's setting_visible). */
-const REPLACED_IN: Record<string, string[]> = { gm_nobomb: [...GG, ...DM], mp_respawn_immunitytime: [...GG, ...DM] };
+const REPLACED_IN: Record<string, string[]> = { gm_nobomb: [...GG, ...DM], mp_respawn_immunitytime: [...GG, ...DM], zp_deathmatch: ["ze"], zp_spawn_delay: ["ze"] };
 
 /** Per game or server: servers can have different mods. */
 const seenKey = (mode: string) => `ls.modeSettings.${targetKey()}.${mode}`;
@@ -170,11 +172,23 @@ const relabel = () => {
 relabel();
 useLang.subscribe(relabel);
 
+/** Jailbreak rows and the row they follow (gamemodes.sma's jb_parent_on). */
+const JB_PARENT: Record<string, string> = {
+  gm_jb_lr_max: "gm_jb_lr", gm_jb_lr_types: "gm_jb_lr", gm_jb_special_chance: "gm_jb_special", gm_jb_special_max: "gm_jb_special",
+  gm_jb_game_streak: "gm_jb_games", gm_jb_order_deadline: "gm_jb_auto_fd",
+};
 /** Settings that need Loner-Strike's game DLL (its ls_bot), as gamemodes.sma's setting_visible. */
 const NEEDS_LS_DLL = ["gm_bf_salute", "gm_bf_look", "gm_bf_celebrate", "gm_botchat_stop"];
 /** Whether a setting shows for the next game: setting_visible's rules, without a game to ask. */
 function savedVisible(s: Setting, mode: Mode | undefined, all: Setting[], foundation: boolean): boolean {
+  // a Jailbreak row that only matters while the one above it is on (gamemodes.sma's jb_parent_on)
+  const parent = JB_PARENT[s.cvar];
+  if (parent && Number(all.find((x) => x.cvar === parent)?.value || "1") === 0) return false;
+  // the old SoccerJam ball helper only plays with the Original bots
+  if (s.cvar === "sj_bots" && Number(all.find((x) => x.cvar === "gm_botstyle")?.value || "1") !== 0) return false;
   if (s.scope === SCOPE_MODE) return !mode || belongsTo(s, mode);
+  // the server language is for dedicated servers (your own game follows the app's language)
+  if (s.cvar === "amx_language") return !!currentTarget();
   if (NEEDS_LS_DLL.includes(s.cvar) && !foundation) return false;
   const style = Number(all.find((x) => x.cvar === "gm_botstyle")?.value || "1");
   // the style's own personalities replace the roster; its switches only matter with a style on

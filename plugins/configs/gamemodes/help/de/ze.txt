@@ -1,0 +1,14 @@
+ZOMBIE ESCAPE
+
+ Menschen rennen zur Flucht der Map (ein Hubschrauber, ein Zug,
+ eine Tür), während die Zombies sie jagen. Wehr dich mit
+ Rückstoß, halt die Türen und bleib in Bewegung. Sobald die
+ Flucht losgeht, kommt niemand mehr zurück: schaff es hin oder
+ bleib zurück.
+
+ zpmenu  das Zombie-Plague-Menü (Waffen, Items)
+
+ Zombie-Leben, Rückstoß und wie viele erste Zombies es gibt,
+ stehen unter F3 > Match-Einstellungen.
+
+/help general  Menü und Abstimmungen   /help addons  Add-ons

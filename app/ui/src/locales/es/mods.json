@@ -32,7 +32,8 @@
     "quake": "Locutor de rachas de kills y headshots",
     "race": "Mapas de karts y carreras: hasta la meta o vueltas a un circuito, el orden de llegada en el HUD (los bots también manejan los karts)",
     "scoutzknivez": "Scouts, gravedad baja, control en el aire",
-    "surf": "Control en el aire, armas gratis, rondas largas"
+    "surf": "Control en el aire, armas gratis, rondas largas",
+    "ze": "Los humanos corren hacia la escapatoria del mapa ze_ mientras los zombis los cazan. Viene con Zombie Plague Advanced: instalar o quitar uno hace lo mismo con ambos."
   },
   "doneInstalled": "{{what}}: instalado",
   "doneInstalledNext": "{{what}}: instalado. Carga en el siguiente mapa.",

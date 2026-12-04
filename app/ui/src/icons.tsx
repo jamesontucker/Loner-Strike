@@ -80,6 +80,8 @@ const P: Record<string, string> = {
   "tool-people": '<rect x="2.5" y="5" width="19" height="14" rx="1.5"/><circle cx="8.5" cy="10.5" r="2.2"/><path d="M5 16.5c.7-1.8 2-2.8 3.5-2.8s2.8 1 3.5 2.8"/><path d="M14.5 10h4M14.5 13.5h3"/>',
   "tool-community": '<circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4.1M8.2 13.2l7.6 4.1"/>',
 };
+// a mode's variants share its icon
+for (const [alias, base] of [["gungame_team", "gungame"], ["gungame_solo", "gungame"], ["br_duo", "br"], ["br_squads", "br"]]) P[alias] = P[base];
 
 export function Icon({ name, size = 20 }: { name: string; size?: number }) {
   return (

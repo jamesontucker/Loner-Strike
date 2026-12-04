@@ -13,7 +13,8 @@
 	  configs/gamemodes/mappresets.ini       maps that automatically use a mode
 	  configs/gamemodes/maps/<id>.txt        optional map list for that mode
 	  configs/gamemodes/addons.ini           optional add-ons (+ addons/<id>.ini settings)
-	  configs/gamemodes/help.txt             text shown by Help
+	  configs/gamemodes/help/<lang>/<page>.txt  Help pages: general, addons, career and one per
+	                                         mode (HELP_PAGES), in the player's language or English
 	  configs/plugins-gamemode.ini           generated, do not edit
 	  configs/plugins-gmaddons.ini           generated, do not edit
 	  data/gamemodes/                        saved menu settings and state
@@ -50,6 +51,33 @@ native gm_chat_blocked(id, const text[])
 #define TASK_MONEY       4500
 #define TASK_EDICTS   4900
 #define TASK_PAUSE    5000
+
+// Help pages are shown as an HTML MOTD: the page's text, escaped, between these (kept in step
+// with scripts/help-pages-check.py, which checks every page fits the MOTD in every language)
+#define HELP_HEAD "<html><head><meta charset=^"utf-8^"><style>body{background:#2C3124;color:#E9E3CF;margin:12px 16px}pre{font:14px/1.35 Consolas,'Courier New',monospace;white-space:pre-wrap}</style></head><body><pre>"
+#define HELP_TAIL "</pre></body></html>"
+
+// The help page each mode shows (help/<lang>/<page>.txt); any other mode shows "general"
+new const HELP_PAGES[][][] =
+{
+	{ "csdm", "csdm" }, { "csdm_ffa", "csdm" }, { "zombie", "zombie" }, { "zp5", "zombie" }, { "ze", "ze" },
+	{ "jailbreak", "jailbreak" }, { "race", "race" }, { "fun", "fun" }, { "war3", "war3" }, { "shero", "shero" },
+	{ "hns", "hns" }, { "paintball", "paintball" }, { "kreedz", "kreedz" }, { "match", "match" },
+	{ "laststand", "laststand" }, { "br", "br" }, { "br_duo", "br" }, { "br_squads", "br" }
+}
+
+// Settings rows that belong to a family of modes, by cvar prefix: shown only while one of those
+// modes runs (a mode plugin's cvars stay registered after its map, so the cvar existing isn't
+// enough). The same table as the app's FAMILIES (app/ui/src/views/Settings.tsx); checked by
+// scripts/help-pages-check.py.
+new const MODE_FAMILIES[][][] =
+{
+	{ "gm_gg_", "gungame gungame_team gungame_solo" }, { "gg_", "gungame gungame_team gungame_solo" }, { "gmdm_", "csdm csdm_ffa" },
+	{ "gm_zp_", "zombie zp5 ze" }, { "zp_", "zombie zp5 ze" }, { "gm_ze_", "ze" }, { "gm_race_", "race" }, { "gm_jb_", "jailbreak" },
+	{ "wc3_", "war3" }, { "sh_", "shero" }, { "hns_", "hns" }, { "pbmoves_", "paintball" }, { "kz_", "kreedz" },
+	{ "deathrun_", "deathrun" }, { "lst_", "laststand" }, { "br_", "br br_duo br_squads" }, { "dr_", "deathrun" }, { "PBR_", "paintball" },
+	{ "bb_", "basebuilder" }, { "sj_", "soccerjam" }
+}
 
 enum { CAT_HIDDEN, CAT_BOT, CAT_MATCH, CAT_FUN }
 enum { SC_NONE, SC_GLOBAL, SC_MODE }
@@ -171,6 +199,36 @@ new const SETTINGS[][SettingData] =
 	{ "sh_minlevel",           "Starting level",      "0 1 3 5",                   "0|1|3|5",                               CAT_MATCH, SC_MODE, "" },
 	{ "sh_maxbinds",           "Power-key heroes",    "1 2 3",                     "1|2|3",                                 CAT_MATCH, SC_MODE, "" },
 	{ "sh_bot_powers",         "Bots use powers",     "1 0",                       "On Off",                                CAT_BOT, SC_MODE, "" },
+	// Jailbreak (gm_jail), Racing (gm_race), Zombie Escape (gm_ze)
+	{ "gm_jb_ratio", "Prisoners per guard", "2 3 4 5", "2|3|4|5", CAT_MATCH, SC_MODE, "" },
+	{ "gm_jb_warden_wait", "Warden picked after", "3 6 10 15", "3s|6s|10s|15s", CAT_MATCH, SC_MODE, "" },
+	{ "gm_jb_autoopen", "Auto-open cells", "30 60 90 0", "After 30s|After 60s|After 90s|Never", CAT_MATCH, SC_MODE, "" },
+	{ "gm_jb_first_freeday", "Day 1 is a freeday", "1 0", "Yes|No", CAT_MATCH, SC_MODE, "" },
+	{ "gm_jb_warn", "Warning before KOS", "1 0", "On|Off", CAT_MATCH, SC_MODE, "" },
+	{ "gm_jb_restricted", "Restricted areas", "1 0", "On|Off", CAT_MATCH, SC_MODE, "" },
+	{ "gm_jb_freekill_limit", "Freekills before swap", "2 3 5 0", "2|3|5|Never", CAT_MATCH, SC_MODE, "" },
+	{ "gm_jb_games", "Warden's games", "1 0", "On|Off", CAT_MATCH, SC_MODE, "" },
+	{ "gm_jb_game_streak", "Same game in a row", "1 2 3 5", "Up to 1|Up to 2|Up to 3|Up to 5", CAT_MATCH, SC_MODE, "" },
+	{ "gm_jb_auto_fd", "Automatic freedays", "1 0", "On|Off", CAT_MATCH, SC_MODE, "" },
+	{ "gm_jb_order_deadline", "First order within", "30 60 90 0", "30s|60s|90s|No limit", CAT_MATCH, SC_MODE, "" },
+	{ "gm_jb_takeover", "Warden takeover time", "5 10 20", "5s|10s|20s", CAT_MATCH, SC_MODE, "" },
+	{ "gm_jb_lr", "Last request", "1 0", "On|Off", CAT_MATCH, SC_MODE, "" },
+	{ "gm_jb_lr_max", "Last request duels", "1 3 5", "1|3|5", CAT_MATCH, SC_MODE, "" },
+	{ "gm_jb_lr_types", "Duel types", "1 0", "All|Classic only", CAT_MATCH, SC_MODE, "" },
+	{ "gm_jb_special", "Special days", "1 0", "On|Off", CAT_MATCH, SC_MODE, "" },
+	{ "gm_jb_special_chance", "Special day chance", "5 10 25", "Rare|Normal|Often", CAT_MATCH, SC_MODE, "" },
+	{ "gm_jb_special_max", "Special days per map", "1 2 4", "1|2|4", CAT_MATCH, SC_MODE, "" },
+	{ "gm_jb_rebels", "Prisoner bots rebel", "0 50 100 200", "Never|Less|Normal|More", CAT_BOT, SC_MODE, "" },
+	{ "gm_jb_escort", "Guard bots escort", "1 0", "On|Off", CAT_BOT, SC_MODE, "" },
+	{ "gm_jb_posts", "Guard bots keep posts", "1 0", "On|Off", CAT_BOT, SC_MODE, "" },
+	{ "gm_race_laps", "Laps", "1 3 5 10", "1|3|5|10", CAT_MATCH, SC_MODE, "" },
+	{ "gm_race_pvp", "Racers can fight", "0 1", "No|Yes", CAT_MATCH, SC_MODE, "" },
+	{ "gm_race_wait", "Wait after the winner", "15 30 60", "15s|30s|60s", CAT_MATCH, SC_MODE, "" },
+	{ "gm_ze_zombie_health", "Zombie health", "2500 5000 10000", "2500|5000|10000", CAT_MATCH, SC_MODE, "" },
+	{ "gm_ze_knockback", "Knockback", "1.5 2.5 4", "1.5x|2.5x|4x", CAT_MATCH, SC_MODE, "" },
+	{ "gm_ze_first_per", "First zombies", "6 8 12", "1 per 6 players|1 per 8 players|1 per 12 players", CAT_MATCH, SC_MODE, "" },
+	// players whose game doesn't say its language (setinfo lang) read this one: dedicated servers only
+	{ "amx_language", "Server language", "en ru ua pl de es bp tr lv cn", "English|Русский|Українська|Polski|Deutsch|Español|Português (BR)|Türkçe|Latviešu|简体中文", CAT_MATCH, SC_GLOBAL, "" },
 	{ "bot_allow_pistols",  "Bots use pistols", "1 0",                      "Yes No",                              CAT_BOT,    SC_MODE,   "" },
 	{ "bot_allow_shotguns", "Bots use shotguns", "1 0",                     "Yes No",                              CAT_BOT,    SC_MODE,   "" },
 	{ "bot_allow_sub_machine_guns", "Bots use SMGs", "1 0",                 "Yes No",                              CAT_BOT,    SC_MODE,   "" },
@@ -3090,12 +3148,119 @@ public main_handler(id, menu, item)
 	else if (equal(info, "addons"))  show_addons(id, 0)
 	else if (equal(info, "admin"))   show_admin(id, 0)
 	else if (equal(info, "help"))
-	{
-		new path[192]
-		formatex(path, charsmax(path), "%s/gamemodes/help.txt", g_CfgDir)
-		show_motd(id, path, fmt("%L", id, "GM_HELP_TITLE"))
-	}
+		show_help_menu(id)
 	return PLUGIN_HANDLED
+}
+
+// ---------------------------------------------------------------------------
+// Help: a page per mode, and general, add-ons and Tour of Duty pages
+// ---------------------------------------------------------------------------
+
+// the running mode's page ("general" when it has none of its own)
+help_mode_page(page[], len)
+{
+	copy(page, len, "general")
+	if (g_Career)
+	{
+		copy(page, len, "career")
+		return
+	}
+	for (new i = 0; i < sizeof HELP_PAGES; i++)
+		if (equal(g_ModeId[g_Cur], HELP_PAGES[i][0]))
+		{
+			copy(page, len, HELP_PAGES[i][1])
+			return
+		}
+}
+
+// help/<the player's language>/<page>.txt, else English's, as an HTML MOTD
+show_help(id, const page[])
+{
+	static html[1536], line[256]
+	new lang[8], path[192]
+	ls_lang_of(id, lang, charsmax(lang))
+	formatex(path, charsmax(path), "%s/gamemodes/help/%s/%s.txt", g_CfgDir, lang, page)
+	if (!file_exists(path))
+		formatex(path, charsmax(path), "%s/gamemodes/help/en/%s.txt", g_CfgDir, page)
+	new f = fopen(path, "rt")
+	if (!f)
+		return
+	new len = copy(html, charsmax(html), HELP_HEAD)
+	new tail = strlen(HELP_TAIL)
+	while (fgets(f, line, charsmax(line)) && len < charsmax(html) - tail)
+	{
+		for (new i = 0; line[i] && len < charsmax(html) - tail - 5; i++)
+		{
+			switch (line[i])
+			{
+				case '&': len += copy(html[len], charsmax(html) - len, "&amp;")
+				case '<': len += copy(html[len], charsmax(html) - len, "&lt;")
+				case '>': len += copy(html[len], charsmax(html) - len, "&gt;")
+				case '^r': {}
+				default: html[len++] = line[i]
+			}
+		}
+	}
+	fclose(f)
+	html[len] = 0
+	add(html, charsmax(html), HELP_TAIL)
+	show_motd(id, html, fmt("%L", id, "GM_HELP_TITLE"))
+}
+
+// F3's Help: this mode's page, the general one, add-ons, and Tour of Duty in Condition Zero
+show_help_menu(id)
+{
+	new page[24]
+	help_mode_page(page, charsmax(page))
+	new menu = gm_menu(fmt("%L", id, "GM_HELP_MENU_TITLE"), "help_menu_handler")
+	if (!equal(page, "general") && !equal(page, "career"))
+		menu_additem(menu, fmt("%L", id, "GM_HELP_THIS_MODE", g_ModeName[g_Cur]), page)
+	menu_additem(menu, fmt("%L", id, "GM_HELP_GENERAL"), "general")
+	menu_additem(menu, fmt("%L", id, "GM_HELP_ADDONS"), "addons")
+	if (is_running("czero"))
+		menu_additem(menu, fmt("%L", id, "GM_HELP_CAREER"), "career")
+	menu_nav(menu, id)
+	menu_display(id, menu)
+}
+
+public help_menu_handler(id, menu, item)
+{
+	if (item == MENU_EXIT)
+	{
+		menu_destroy(menu)
+		if (is_user_connected(id))
+			show_main(id)
+		return PLUGIN_HANDLED
+	}
+	new page[24]
+	get_info(menu, item, page, charsmax(page))
+	menu_destroy(menu)
+	show_help(id, page)
+	show_help_menu(id)
+	return PLUGIN_HANDLED
+}
+
+// say /help (this mode's page), /help general, /help addons, /help career; true when it was one
+bool:help_say(id, const msg[])
+{
+	if (!equali(msg, "/help", 5) || (msg[5] && msg[5] != ' '))
+		return false
+	new arg[24]
+	copy(arg, charsmax(arg), msg[5])
+	trim(arg)
+	strtolower(arg)
+	if (equal(arg, "general") || equal(arg, "addons") || equal(arg, "career"))
+	{
+		show_help(id, arg)
+		return true
+	}
+	// (Base Builder answers /help itself)
+	if (equal(g_ModeId[g_Cur], "basebuilder"))
+		return false
+	new page[24]
+	help_mode_page(page, charsmax(page))
+	show_help(id, page)
+	return true
 }
 
 // ---------------------------------------------------------------------------
@@ -3653,8 +3818,8 @@ setting_visible(s, cat)
 {
 	if (SETTINGS[s][SD_Cat] != cat)
 		return false
-	// settings that belong to a mode's plugin only show while it is loaded
-	if (!get_cvar_pointer(SETTINGS[s][SD_Cvar]))
+	// settings that belong to a mode's plugin only show while it is loaded, and only in its modes
+	if (!get_cvar_pointer(SETTINGS[s][SD_Cvar]) || !family_ok(SETTINGS[s][SD_Cvar]))
 		return false
 	if (g_Career && SETTINGS[s][SD_Scope] != SC_GLOBAL)
 		return false
@@ -3690,6 +3855,45 @@ setting_visible(s, cat)
 		return false
 	if (SETTINGS[s][SD_NeedFlag][0] && !mode_has_flag(g_Cur, SETTINGS[s][SD_NeedFlag][0]))
 		return false
+	// Zombie Escape needs Zombie Plague's respawn as it is (zp_deathmatch 2, ze.cfg)
+	if ((equal(SETTINGS[s][SD_Cvar], "zp_deathmatch") || equal(SETTINGS[s][SD_Cvar], "zp_spawn_delay")) && get_cvar_pointer("gm_ze"))
+		return false
+	// the old ball helper only plays with the Original bots; the bot brain plays SoccerJam itself
+	if (equal(SETTINGS[s][SD_Cvar], "sj_bots") && get_cvar_pointer("gm_botstyle") && get_cvar_num("gm_botstyle") != 0)
+		return false
+	// a Jailbreak setting that only matters while the one above it is on
+	if (equal(SETTINGS[s][SD_Cvar], "gm_jb_", 6) && !jb_parent_on(SETTINGS[s][SD_Cvar]))
+		return false
+	if (equal(SETTINGS[s][SD_Cvar], "amx_language") && !is_dedicated_server())
+		return false
+	return true
+}
+
+// a row of a mode family (MODE_FAMILIES) only in those modes; any other row always
+bool:family_ok(const cvar[])
+{
+	for (new i = 0; i < sizeof MODE_FAMILIES; i++)
+	{
+		if (!equal(cvar, MODE_FAMILIES[i][0], strlen(MODE_FAMILIES[i][0])))
+			continue
+		new list[64], me[40]
+		formatex(list, charsmax(list), " %s ", MODE_FAMILIES[i][1])
+		formatex(me, charsmax(me), " %s ", g_ModeId[g_Cur])
+		return contain(list, me) != -1
+	}
+	return true
+}
+
+bool:jb_parent_on(const cvar[])
+{
+	if (equal(cvar, "gm_jb_lr_max") || equal(cvar, "gm_jb_lr_types"))
+		return get_cvar_num("gm_jb_lr") != 0
+	if (equal(cvar, "gm_jb_special_chance") || equal(cvar, "gm_jb_special_max"))
+		return get_cvar_num("gm_jb_special") != 0
+	if (equal(cvar, "gm_jb_game_streak"))
+		return get_cvar_num("gm_jb_games") != 0
+	if (equal(cvar, "gm_jb_order_deadline"))
+		return get_cvar_num("gm_jb_auto_fd") != 0
 	return true
 }
 
@@ -4378,7 +4582,7 @@ public admin_handler(id, menu, item)
 	get_info(menu, item, cmd, charsmax(cmd))
 	menu_destroy(menu)
 	if (equal(cmd, "help"))
-		show_motd(id, fmt("%s/gamemodes/help.txt", g_CfgDir), fmt("%L", id, "GM_HELP_TITLE"))
+		show_help_menu(id)
 	else
 		client_cmd(id, cmd)
 	return PLUGIN_HANDLED
@@ -4505,6 +4709,8 @@ public srv_status()
 	}
 
 	new pname[32], team[8], auth[40], authesc[80]
+	// Jailbreak's warden (gm_jail), marked on the app's Players page
+	new wuid = get_cvar_pointer("jb_warden_uid") ? get_cvar_num("jb_warden_uid") : 0
 	for (new p = 1; p <= MaxClients; p++)
 	{
 		if (!is_user_connected(p) || is_user_hltv(p))
@@ -4520,10 +4726,10 @@ public srv_status()
 			default:         copy(team, charsmax(team), "SPEC")
 		}
 		new bool:alive = bool:is_user_alive(p)
-		fprintf(f, "{^"t^":^"player^",^"uid^":%d,^"name^":^"%s^",^"team^":^"%s^",^"bot^":%d,^"alive^":%d,^"hp^":%d,^"armor^":%d,^"money^":%d,^"frags^":%d,^"deaths^":%d,^"god^":%d,^"noclip^":%d,^"frozen^":%d,^"host^":%d,^"steamid^":^"%s^"}^n",
+		fprintf(f, "{^"t^":^"player^",^"uid^":%d,^"name^":^"%s^",^"team^":^"%s^",^"bot^":%d,^"alive^":%d,^"hp^":%d,^"armor^":%d,^"money^":%d,^"frags^":%d,^"deaths^":%d,^"god^":%d,^"noclip^":%d,^"frozen^":%d,^"host^":%d,^"warden^":%d,^"steamid^":^"%s^"}^n",
 			get_user_userid(p), esc, team, is_user_bot(p), alive, alive ? get_user_health(p) : 0, alive ? get_user_armor(p) : 0,
 			cs_get_user_money(p), get_user_frags(p), cs_get_user_deaths(p), g_God[p], g_Noclip[p],
-			(pev(p, pev_flags) & FL_FROZEN) != 0, p == host_player(), authesc)
+			(pev(p, pev_flags) & FL_FROZEN) != 0, p == host_player(), wuid && get_user_userid(p) == wuid, authesc)
 	}
 	write_preset_status(f)
 	write_event_status(f)
@@ -5820,6 +6026,7 @@ public hook_say(id)
 	trim(msg)
 	if (!msg[0] || !is_user_connected(id))
 		return PLUGIN_CONTINUE
+	help_say(id, msg)
 	// a line nobody else saw stays out of the app's event feed too
 	if (LibraryExists("gm_community", LibType_Library) && gm_chat_blocked(id, msg))
 		return PLUGIN_CONTINUE

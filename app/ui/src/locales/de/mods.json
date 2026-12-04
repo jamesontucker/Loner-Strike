@@ -32,7 +32,8 @@
     "quake": "Ansagen für Killing Spree und Headshot",
     "race": "Kart- und Rennmaps: bis ins Ziel oder Runden auf einem Kurs, die Platzierung im HUD (Bots fahren die Karts auch)",
     "scoutzknivez": "Scouts, niedrige Schwerkraft, Luftsteuerung",
-    "surf": "Luftsteuerung, Gratis-Waffen, lange Runden"
+    "surf": "Luftsteuerung, Gratis-Waffen, lange Runden",
+    "ze": "Menschen rennen zur Flucht der ze_-Map, während Zombies sie jagen. Kommt mit Zombie Plague Advanced: Installieren oder Entfernen des einen gilt für beide."
   },
   "doneInstalled": "{{what}} installiert",
   "doneInstalledNext": "{{what}} installiert. Wird ab der nächsten Map geladen.",

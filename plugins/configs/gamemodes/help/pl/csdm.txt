@@ -1,0 +1,7 @@
+DEATHMATCH
+
+ Po śmierci od razu wracasz w losowym miejscu.
+
+ /guns   wybierz broń jeszcze raz
+
+/help general  menu i głosowania   /help addons  dodatki

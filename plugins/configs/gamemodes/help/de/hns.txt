@@ -1,0 +1,9 @@
+HIDE AND SEEK
+
+ Die Terroristen verstecken sich, dann suchen die CTs sie mit
+ Messern. Verstecker bekommen Flashbangs; Sucher sehen nichts,
+ solange die Versteckzeit läuft.
+
+ /hnshelp   die eigene Hilfe des Modus
+
+/help general  Menü und Abstimmungen   /help addons  Add-ons

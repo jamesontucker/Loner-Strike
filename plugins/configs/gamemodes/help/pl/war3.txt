@@ -1,0 +1,10 @@
+WARCRAFT 3
+
+ Wybierz rasę, zdobywaj doświadczenie i rozwijaj umiejętności,
+ przedmioty i ulta. Doświadczenie się zapisuje.
+
+ /war3menu     menu Warcraft 3
+ /changerace   zmień rasę
+ /shopmenu     kup przedmioty
+
+/help general  menu i głosowania   /help addons  dodatki

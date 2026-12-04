@@ -1,0 +1,12 @@
+RACING
+
+ Drive or run to the finish, or the laps of a circuit. The finish
+ order is on the screen; the winner gets 3 points, second 2,
+ everyone else who finishes 1.
+
+ /race   the standings
+
+ Laps, fights between racers and the wait after the winner are
+ in F3 > Match settings.
+
+/help general  the menu and voting   /help addons  add-ons

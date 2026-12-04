@@ -1,0 +1,10 @@
+ZOMBIE PLAGUE
+
+ Ein Spieler wird zum Zombie und steckt die anderen an. Menschen
+ überleben bis zum Rundenende, Zombies stecken alle an.
+ Spezialrunden: Nemesis, Survivor und mehr.
+
+ zpmenu  das Zombie-Plague-Menü (Waffen, Extra-Items, Klassen)
+ Mit Ammo Packs kaufst du Extra-Items; du verdienst sie beim Spielen.
+
+/help general  Menü und Abstimmungen   /help addons  Add-ons

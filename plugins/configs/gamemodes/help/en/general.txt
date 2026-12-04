@@ -1,0 +1,23 @@
+GAME MODE MENU - press F3, or say /gm
+
+ Presets, game mode, maps, bots, match rules, fun effects,
+ players, add-ons and the AMX Mod X menus.
+ F4: quick actions (restart the round, bots, respawn, save a spot).
+
+CHAT
+ /help            this mode's help
+ /help addons     add-ons     /help career   Tour of Duty
+ rtv              vote for a new map (and mode)
+ rtm              vote for another mode
+ nominate <map>, nominatemode <mode>   suggest one for the vote
+ /rank /top15 /statsme   stats     /hp   who killed you
+ /welcome         the server's welcome page
+
+PRACTICE
+ F4 > Save my spot / Back to my saved spot
+ Fun & effects > Respawn me instantly, Unlimited money
+ Bots > Peaceful bots (they don't move or shoot)
+
+BOTS STAND STILL ON A MAP?
+ The map has no bot navigation yet: Maps > Bot navigation tools >
+ Learn this map now. Maps marked * in the browser still need it.

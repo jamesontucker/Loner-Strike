@@ -1,0 +1,6 @@
+FUN
+
+ Mapa taka, jak ją zrobiono: jej przyciski (wciśnij E),
+ teleporty, areny, przejażdżki i broń. Bez bomby i zakładników.
+
+/help general  menu i głosowania   /help addons  dodatki

@@ -1,0 +1,10 @@
+PAPILDINĀJUMI - ieslēdz F3 > Papildinājumi
+
+ Āķis            piesaisti taustiņu +hook (bind v +hook) un turi
+ Izpletnis       krītot turi lēcienu
+ Roll the Dice   /rtd: nejaušs bonuss vai lāsts
+ Raunda mūzika   /music to tev ieslēdz vai izslēdz
+ Quake skaņas    first blood, multikili un vēl
+ Ultimate gore   asinis, gabali un šļakatas
+
+/help  šī režīma palīdzība   /help general  izvēlne un balsošana

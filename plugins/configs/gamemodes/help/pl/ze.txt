@@ -1,0 +1,13 @@
+ZOMBIE ESCAPE
+
+ Ludzie biegną do ucieczki z mapy (helikopter, pociąg, drzwi),
+ a zombie na nich polują. Odpychaj je, trzymaj drzwi i nie
+ stój w miejscu. Gdy ucieczka ruszy, nikt już nie wraca:
+ zdąż albo zostaniesz.
+
+ zpmenu  menu Zombie Plague (broń, przedmioty)
+
+ Zdrowie zombie, odrzut i liczba pierwszych zombie
+ są w F3 > Ustawienia meczu.
+
+/help general  menu i głosowania   /help addons  dodatki

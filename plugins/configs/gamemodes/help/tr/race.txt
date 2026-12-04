@@ -1,0 +1,12 @@
+YARIŞ
+
+ Bitişe kadar sür ya da koş, ya da pistin turlarını tamamla.
+ Bitiş sırası ekranda: kazanana 3 puan, ikinciye 2, bitiren
+ diğer herkese 1.
+
+ /race   sıralama
+
+ Tur sayısı, yarışçılar arası dövüş ve kazanandan sonraki
+ bekleme F3 > Maç ayarları'nda.
+
+/help general  menü ve oylamalar   /help addons  eklentiler

@@ -1,0 +1,10 @@
+MECZ (5v5)
+
+ Rozgrzewka, potem wszyscy piszą /ready. Runda nożowa wybiera strony.
+
+ /ready /notready   mecz rusza, gdy wszyscy są gotowi
+ /score /match      wynik i stan meczu
+ /stay /switch      zwycięzcy noży wybierają stronę
+ /pause /unpause    kapitanowie i admini, w następnym freezetime
+
+/help general  menu i głosowania

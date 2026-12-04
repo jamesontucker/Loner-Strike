@@ -408,7 +408,7 @@ input[type="search"]::-webkit-search-cancel-button:hover { background: #e8ecdf; 
   <table>
     <thead><tr><th>Group</th><th>Pages</th></tr></thead>
     <tbody>
-      <tr><td><b>Game</b></td><td><b>Play</b> (mode, map, bots, presets), <b>Bots</b>, <b>Rules</b> (round time, money, friendly fire), <b>Fun</b> (gravity, unlimited ammo, auto bunnyhop), <b>Add-ons</b>, <b>Rotation &amp; extras</b></td></tr>
+      <tr><td><b>Game</b></td><td><b>Play</b> (mode, map, bots, presets), <b>Bots</b>, <b>Rules</b> (round time, money, friendly fire), <b>Effects</b> (gravity, unlimited ammo, auto bunnyhop), <b>Add-ons</b>, <b>Rotation &amp; extras</b></td></tr>
       <tr><td><b>People</b></td><td><b>Players</b> (heal, give, kick, ban, swap teams), <b>Moderation</b>, <b>Stats</b>, <b>Admins</b>, <b>Welcome page</b></td></tr>
       <tr><td><b>Online</b></td><td><b>Play with friends</b>, <b>Find servers</b></td></tr>
       <tr><td><b>My library</b></td><td><b>Maps</b>, <b>Mods</b>, <b>Skins &amp; models</b>, <b>Sounds</b>, <b>Get more</b></td></tr>
@@ -419,7 +419,9 @@ input[type="search"]::-webkit-search-cancel-button:hover { background: #e8ecdf; 
   </table>
   </div>
   <h2 id="live-pages">Before and during a game</h2>
-  <p>Bots, Rules, Fun and Add-ons can be set before a game; kicking bots or restarting the round need one running. The top bar says what you're changing: <b>Your game</b>, or <b>Server:</b> and its name, with <b>Back to my game</b>.</p>
+  <p>Bots, Rules, Effects and Add-ons can be set before a game; kicking bots or restarting the round need one running. The top bar says what you're changing: <b>Your game</b>, or <b>Server:</b> and its name, with <b>Back to my game</b>.</p>
+  <h2 id="language" data-keywords="language translation russian german spanish polish turkish ukrainian chinese latvian portuguese">Language</h2>
+  <p>Loner-Strike speaks English, German, Spanish, Latvian, Polish, Brazilian Portuguese, Russian, Turkish, Ukrainian and Simplified Chinese. Pick one on setup's first screen or in <b>Settings</b>, <b>App</b>; <b>Automatic</b> follows your computer. The game's menus and messages follow it: Play starts the game in the app's language. A dedicated server has a <b>Server language</b> (Rules, Players) for players whose game doesn't say which language it uses. Bot chat stays in English for now.</p>
   <h2 id="shortcuts">Shortcuts</h2>
   <p><span class="kbd">Ctrl</span> <span class="kbd">1</span> to <span class="kbd">9</span> jumps to the first nine pages; <span class="kbd">Ctrl</span> <span class="kbd">,</span> opens Settings (<span class="kbd">Cmd</span> on a Mac).</p>
   <h2 id="phone">On your phone</h2>
@@ -446,12 +448,22 @@ input[type="search"]::-webkit-search-cancel-button:hover { background: #e8ecdf; 
   <h2 id="in-game-menu">In the game</h2>
   <ul>
     <li><span class="kbd">F3</span> (or <code>/menu</code> in chat): the Game Mode Menu, with modes, maps, bots and settings.</li>
+    <li><code>/help</code>: help for the mode being played, in your language; <code>/help general</code> for the menu, voting and chat, <code>/help addons</code> for the add-ons. <span class="kbd">F3</span> › Help has the same pages.</li>
     <li><span class="kbd">F4</span> (or <code>/q</code>): quick actions like restart the round, add or remove a bot, god mode, noclip, respawn, heal and $16000.</li>
   </ul>
   <p>In your own game you have both. On a server they follow the person's role (Admins page): an Owner gets everything; an Admin gets the match side of <span class="kbd">F3</span> (modes, maps, bots, match settings) and <span class="kbd">F4</span>'s restart, bots, peaceful bots, map and mode votes and respawn; a Moderator gets <span class="kbd">F4</span>'s restart, bots, peaceful bots and votes. God mode, noclip and saved spots in <span class="kbd">F4</span> follow the abilities set on the Admins page. Healing, money, add-ons and the server's setup stay the Owner's. If <span class="kbd">F3</span> does nothing, type <code>bind F3 gamemenu</code> in the console.</p>
   <p>The app's quick-action bar: <b>Pause</b>, <b>Round</b> (with <b>Start a mode vote</b>), <b>Map</b>, bots (<b>Difficulty</b>, <b>Bot style</b>), <b>You</b>, <b>Announce</b> and <b>Record demo</b>.</p>
   <h2 id="modes">Game modes</h2>
   <p><a href="#last-stand">Last Stand</a> and <a href="#battle-royale">Battle Royale</a> come with their own maps. Zombie Plague, Warcraft 3, SuperHero, Gun Game, Deathrun, Surf, Paintball and the rest install from <b>Mods</b>; each is patched for bots, with a note on how well they play it. Switch modes from Play or <span class="kbd">F3</span> (the map reloads). Mode chat commands are under <a href="#commands-modes">In-game commands</a>.</p>
+  <p id="new-modes" data-keywords="jailbreak racing race kart zombie escape ze fun grenade war gun game solo">Built in, and picked by the map's name:</p>
+  <ul>
+    <li><b>Jailbreak</b> (<code>jail_</code>, <code>jb_</code> maps): prisoners and guards on Loner-Strike's own rules. The warden gives orders and runs games, rebels are kill on sight after a warning, and the last prisoner gets a last request duel. Bots play every role. Its settings are on the Rules and Bots pages.</li>
+    <li><b>Racing</b> (kart and race maps): to the finish or laps of a circuit, with the finish order on the HUD.</li>
+    <li><b>Fun</b> (<code>fun_</code> maps): the map as it's built, with its own buttons, teleports, arenas and guns.</li>
+    <li><b>Grenade War</b> (<code>he_</code> maps): HE grenades only, a new one after every throw.</li>
+    <li><b>Gun Game (Solo)</b>: two teams, every player levels up alone.</li>
+    <li><b>Zombie Escape</b> (<code>ze_</code> maps, installed with Zombie Plague Advanced): humans run for the map's escape while zombies hunt them. Bots can't finish most escapes yet.</li>
+  </ul>
   <p id="map-fit" data-keywords="too many models map skipped refused crash mapfit">The game can load only so many models at once. A map with more models than a mode leaves room for is skipped by that mode's map list, rotation and votes, and refused with a message if you pick it; if it loads anyway, the server switches to a mode that fits instead of crashing. To see the numbers, type <code>gm_mapfit &lt;mode&gt; &lt;map&gt;</code> in the server console (for example <code>gm_mapfit basebuilder bb_aztec</code>).</p>
   <p id="mode-settings">A <a href="#game-mode-studio">Game Mode Studio</a> mode can have <b>settings</b> its maker lets hosts change (points to win, round time and the like). They show under the mode on Play and on a server's <b>Modes</b> tab; each server keeps its own, and they apply from the next map or round. A value outside the maker's range is kept, with a warning.</p>
   <figure class="shot">
@@ -490,6 +502,8 @@ input[type="search"]::-webkit-search-cancel-button:hover { background: #e8ecdf; 
     <li><b>Do it ahead of time.</b> <b>Teach bots maps</b> on the Maps page learns several at once, and can <b>Re-learn maps bots already know</b> if they play one badly.</li>
   </ul>
   <p>What bots know about your maps is shared with your servers.</p>
+  <h3 id="map-hints" data-keywords="hints lsh camp sniper spot button jump duck avoid">Map hints</h3>
+  <p>Hints show the bots what a map's nav can't: camp, sniper and hold spots, buttons to press, jump and duck spots, and areas to avoid. Place them in the <a href="#nav-fixer">Nav fixer</a>'s Hints layer (<span class="kbd">H</span>) or with the map editor's Hint tool (<span class="kbd">Y</span>). They're saved next to the map (<code>maps/&lt;map&gt;.lsh</code>), and <b>Send to my servers</b> takes them along.</p>
   <h2 id="map-downloads">When a download fails</h2>
   <ul>
     <li><b>GameBanana is busy</b>: try again in a minute.</li>
@@ -849,6 +863,20 @@ input[type="search"]::-webkit-search-cancel-button:hover { background: #e8ecdf; 
     <li>Lots of lines in a few seconds make them stop listening for a bit.</li>
     <li>A dead bot can't go anywhere, though it may answer.</li>
   </ul>
+</section>
+
+<section class="topic" id="ai-conversation" data-group="The bots">
+  <p class="crumb">The bots</p>
+  <h1>AI Conversation</h1>
+  <p class="lead">Experimental: bots write their own chat replies with a small model, so they talk back like real players and understand what you ask them. Kills, round wins and other game events still use the written lines, and a bot uses one whenever the model is slow or writes something odd.</p>
+  <h2 id="ai-conversation-setup">Turn it on</h2>
+  <ul>
+    <li><b>Your own game</b>: on the <b>Bots</b> page, download a model (Loner-Strike Conversation, 550 MB, is made for this game) and turn on <b>Use AI Conversation</b>. <b>Try it</b> shows three bots' answers without a game running.</li>
+    <li><b>A server on this computer</b>: its own switch on the server's <b>Bots</b> tab. It uses the model chosen on your game's Bots page.</li>
+    <li><b>A Linux server</b>: the switch on its <b>Bots</b> tab sets the model up on the server's machine as a service (a download of about 570 MB, a few minutes). It runs only while the server does.</li>
+  </ul>
+  <h2 id="ai-conversation-needs">What it needs</h2>
+  <p>About 1 GB of free memory and some CPU while bots reply. On a slow computer that can cost a few frames; on a small VPS it can slow the game for everyone. On this computer nothing leaves it; on a Linux server it all stays on that machine. Bot chat is in English for now.</p>
 </section>
 
 <section class="topic" id="voice" data-group="The bots">
@@ -1773,7 +1801,9 @@ public on_spawn(id)
   <h2 id="commands-modes">In some modes</h2>
   <ul>
     <li>Deathmatch: <code>/guns</code> to pick your weapons again.</li>
-    <li>Zombie Plague: <code>zpmenu</code>.</li>
+    <li>Zombie Plague and Zombie Escape: <code>zpmenu</code>.</li>
+    <li>Jailbreak: <code>/jb</code> for the rules, <code>/w</code> to be the warden (<code>/uw</code> to step down), <code>/menu</code> for the warden's orders and games, <code>/lr</code> for a last request.</li>
+    <li>Racing: <code>/race</code> for the standings.</li>
     <li>Warcraft 3: <code>/war3menu</code>, <code>/changerace</code>, <code>/shopmenu</code>.</li>
     <li>SuperHero: <code>/herolist</code>, <code>/myheroes</code>, <code>/drop &lt;hero&gt;</code>.</li>
   </ul>
@@ -1804,7 +1834,7 @@ public on_spawn(id)
       <tr><td><b>Rotation &amp; extras</b></td><td><a href="#rotation">Rotation, adverts, kicks, votes</a></td></tr>
       <tr><td><b>Spectators &amp; demos</b></td><td><a href="#hltv">HLTV</a></td></tr>
       <tr><td><b>Website, downloads &amp; Discord</b></td><td><a href="#website-status">Site, Discord, fast downloads</a> (Linux)</td></tr>
-      <tr><td><b>Modes</b>, <b>Bots</b>, <b>Rules</b>, <b>Fun</b>, <b>Add-ons</b></td><td>As for your game</td></tr>
+      <tr><td><b>Modes</b>, <b>Bots</b>, <b>Rules</b>, <b>Effects</b>, <b>Add-ons</b></td><td>As for your game</td></tr>
       <tr><td><b>Bot voice commands</b></td><td><a href="#voice">Voice commands</a></td></tr>
       <tr><td><b>Players</b>, <b>Moderation</b>, <b>Stats</b>, <b>Admins</b>, <b>Welcome page</b></td><td><a href="#running-a-server">Its people</a></td></tr>
       <tr><td><b>Shared control</b></td><td><a href="#shared-control">Helpers</a></td></tr>

@@ -266,6 +266,12 @@ pub fn needed_files(f: &Finder, hl: &Path, m: &LocalMap) -> (Vec<(String, PathBu
     if let Some(p) = find_nav(f, hl, m) {
         have.push((format!("maps/{}.nav", m.name), p));
     }
+    // hand-placed map hints for the bot brain (tools/hints.rs: next to the .bsp, or in the
+    // game's own maps folder for a map that isn't compiled there)
+    let rel = format!("{}.lsh", m.name);
+    if let Some(p) = f.find(&maps_dir, &rel).or_else(|| f.find(&hl.join(&m.game).join("maps"), &rel)) {
+        have.push((format!("maps/{}.lsh", m.name), p));
+    }
     // the game's folder and what it downloaded (a downloaded map's files are there)
     let mut dirs: Vec<PathBuf> = vec![hl.join(&m.game), hl.join(format!("{}_downloads", m.game))];
     if m.game != "cstrike" {
@@ -396,7 +402,7 @@ pub fn plan(f: &Finder, hl: &Path, map: &str, t: &Target) -> Result<Plan, Skip> 
 }
 
 /// `replace`: the map is your own and was copied there by Loner-Strike before, so its own files
-/// (maps/<map>.*: the .bsp, the bots' .nav and .lsv, its .res and .txt) go in over the server's
+/// (maps/<map>.*: the .bsp, the bots' .nav, .lsv and .lsh hints, its .res and .txt) go in over the server's
 /// older ones (Parity A: "Teach bots and send to my servers" after a compile). Nothing else is.
 pub fn plan_with(f: &Finder, hl: &Path, map: &str, t: &Target, replace: bool) -> Result<Plan, Skip> {
     let m = find_local(f, hl, map, &t.game).ok_or_else(|| Skip::Why("it isn't in your game any more".into()))?;
@@ -1027,6 +1033,21 @@ mod tests {
         }
         assert!(missing.contains(&"gfx/env/myskydn.tga".to_string()) && missing.contains(&"evil.wad".to_string()));
         assert!(!missing.contains(&"sound/doors/doormove1.wav".to_string()));
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    /// Hand-placed map hints (maps/<map>.lsh) go with the map, so bots on the server use them.
+    #[test]
+    fn map_hints_go_with_the_map() {
+        let root = temp("mapcopy-hints-");
+        let hl = game_with_map(&root);
+        let f = Finder::default();
+        let m = find_local(&f, &hl, "de_test", "cstrike").unwrap();
+        assert!(!needed_files(&f, &hl, &m).0.iter().any(|(r, _)| r.ends_with(".lsh")), "none yet");
+        put(&hl, "cstrike/maps/de_test.lsh", b"lsh 1\ncamp 1 2 3\n");
+        let f = Finder::default();
+        let (files, _) = needed_files(&f, &hl, &m);
+        assert!(files.iter().any(|(r, p)| r == "maps/de_test.lsh" && p.ends_with("de_test.lsh")), "{files:?}");
         let _ = std::fs::remove_dir_all(&root);
     }
 

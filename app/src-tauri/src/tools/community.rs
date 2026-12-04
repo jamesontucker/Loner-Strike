@@ -2012,6 +2012,10 @@ pub fn build_package(m: &MapFile, r: &Readiness, req: &PublishReq, out_dir: &Pat
         if let (true, Some(p)) = (item.map.as_ref().is_some_and(|x| x.lsv), m.sibling("lsv")) {
             files.push((format!("maps/{}.lsv", m.name), p));
         }
+        // hand-placed map hints go with the nav they were placed on
+        if let Some(p) = m.sibling("lsh") {
+            files.push((format!("maps/{}.lsh", m.name), p));
+        }
     }
     for rel in &r.files {
         if let Some(p) = path.iter().find_map(|d| f.find(d, rel)) {
@@ -4005,6 +4009,7 @@ mod tests {
         assert!(files.contains(&"test.wad".to_string()) && files.contains(&"overviews/de_lonely.bmp".to_string()), "{files:?}");
         assert!(!files.iter().any(|f| f.starts_with("gfx/env/desert")), "Half-Life's desert sky is on Valve's list: every player has it");
 
+        put(m.bsp.with_extension("lsh"), b"lsh 1\ncamp 1 2 3\n");
         let out = root.join("packages");
         let req = PublishReq { title: "De Lonely".into(), summary: "Quiet".into(), author: "jam".into(), modes: vec!["Classic".into(), "bad mode!".into()], screenshots: vec![Shot { name: "a".into(), data: png() }], ..Default::default() };
         let pkg = build_package(&m, &r, &req, &out).unwrap();
@@ -4019,14 +4024,14 @@ mod tests {
         // what's inside, and where the app's own installer would put it
         let mut z = zip::ZipArchive::new(std::io::Cursor::new(&bytes)).unwrap();
         let names: Vec<String> = (0..z.len()).map(|i| z.by_index(i).unwrap().name().unwrap().to_string()).collect();
-        for want in ["maps/de_lonely.bsp", "maps/de_lonely.nav", "maps/de_lonely.res", "test.wad", "overviews/de_lonely.bmp", "README.txt", "loner-strike.json"] {
+        for want in ["maps/de_lonely.bsp", "maps/de_lonely.nav", "maps/de_lonely.lsh", "maps/de_lonely.res", "test.wad", "overviews/de_lonely.bmp", "README.txt", "loner-strike.json"] {
             assert!(names.iter().any(|n| n == want), "{want} in {names:?}");
         }
         assert!(!names.iter().any(|n| n.ends_with(".lsv")), "unfinished knowledge stays out");
         let rels: Vec<Vec<String>> = names.iter().map(|n| crate::archive::listed_parts(n)).collect();
         let (plan, skipped) = crate::archive::plan_rels(&rels);
         let dests: Vec<&str> = plan.iter().map(|(_, d)| d.as_str()).collect();
-        assert!(dests.contains(&"maps/de_lonely.bsp") && dests.contains(&"maps/de_lonely.nav") && dests.contains(&"test.wad") && dests.contains(&"overviews/de_lonely.bmp"), "{dests:?}");
+        assert!(dests.contains(&"maps/de_lonely.bsp") && dests.contains(&"maps/de_lonely.nav") && dests.contains(&"maps/de_lonely.lsh") && dests.contains(&"test.wad") && dests.contains(&"overviews/de_lonely.bmp"), "{dests:?}");
         assert!(skipped.iter().all(|s| s == "README.txt" || s == "loner-strike.json"), "{skipped:?}");
         let mut res = String::new();
         z.by_name("maps/de_lonely.res").unwrap().read_to_string(&mut res).unwrap();

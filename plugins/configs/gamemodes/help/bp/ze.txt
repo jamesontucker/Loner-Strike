@@ -1,0 +1,13 @@
+ZOMBIE ESCAPE
+
+ Os humanos correm para a fuga do mapa (um helicóptero, um trem,
+ uma porta) enquanto os zumbis os caçam. Use a repulsão, segure
+ as portas e não pare. Quando a fuga sai, ninguém mais volta:
+ chegue a tempo ou fique para trás.
+
+ zpmenu  o menu do Zombie Plague (armas, itens)
+
+ Vida dos zumbis, repulsão e quantos primeiros zumbis há ficam em
+ F3 > Partida.
+
+/help general  o menu e as votações   /help addons  add-ons

@@ -1,0 +1,10 @@
+WARCRAFT 3
+
+ Pick a race, earn XP and level up skills, items and an ultimate.
+ Your XP is saved.
+
+ /war3menu     the Warcraft 3 menu
+ /changerace   pick another race
+ /shopmenu     buy items
+
+/help general  the menu and voting   /help addons  add-ons

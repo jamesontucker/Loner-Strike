@@ -1,0 +1,15 @@
+JAILBREAK
+
+ Ieslodzītie (T) dara, ko saka uzraugs. Sargi (CT) drīkst
+ nogalināt tikai dumpiniekus: ieslodzīto, kas sit sargu, paceļ
+ ieroci, izlauž ventilāciju, zaudē spēlē vai neklausa pēc
+ brīdinājuma. Jebkura cita nogalināšana ir freekill.
+
+ /jb     noteikumi
+ /w      kļūt par uzraugu (sargi)   /uw  vairs nebūt uzraugs
+ /menu   uzrauga pavēles, spēles un īpašās dienas
+ /lr     pēdējā vēlēšanās: pēdējais ieslodzītais izvēlas dueli
+
+ 1. diena ir freeday. Kameras pēc laika atveras pašas.
+
+/help general  izvēlne un balsošana   /help addons  papildinājumi

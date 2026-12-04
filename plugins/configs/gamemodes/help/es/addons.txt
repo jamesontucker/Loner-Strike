@@ -1,0 +1,10 @@
+ADD-ONS - se activan en F3 > Add-ons
+
+ Gancho           bindea +hook (bind v +hook) y mantenlo
+ Paracaídas       mantén saltar mientras caes
+ Roll the Dice    /rtd: un buff o una maldición al azar
+ Música de ronda  /music la activa o desactiva para ti
+ Sonidos Quake    first blood, multikills y más
+ Ultimate gore    sangre, vísceras y salpicaduras
+
+/help  ayuda de este modo   /help general  el menú y las votaciones

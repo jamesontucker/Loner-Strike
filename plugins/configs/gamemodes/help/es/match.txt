@@ -1,0 +1,11 @@
+PARTIDA (5v5)
+
+ Calentamiento y luego todos escriben /ready. Una ronda de
+ cuchillos decide los lados.
+
+ /ready /notready   la partida empieza cuando todos están listos
+ /score /match      el marcador y el estado de la partida
+ /stay /switch      los ganadores de cuchillos eligen lado
+ /pause /unpause    capitanes y admins, en el siguiente freezetime
+
+/help general  el menú y las votaciones

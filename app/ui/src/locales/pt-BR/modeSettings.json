@@ -793,6 +793,234 @@
       "1": "Desligado"
     }
   },
+  "gm_jb_ratio": {
+    "name": "Prisioneiros por guarda",
+    "options": {
+      "0": "2",
+      "1": "3",
+      "2": "4",
+      "3": "5"
+    }
+  },
+  "gm_jb_warden_wait": {
+    "name": "Warden escolhido após",
+    "options": {
+      "0": "3s",
+      "1": "6s",
+      "2": "10s",
+      "3": "15s"
+    }
+  },
+  "gm_jb_autoopen": {
+    "name": "Celas abrem sozinhas",
+    "options": {
+      "0": "Após 30s",
+      "1": "Após 60s",
+      "2": "Após 90s",
+      "3": "Nunca"
+    }
+  },
+  "gm_jb_first_freeday": {
+    "name": "Dia 1 é freeday",
+    "options": {
+      "0": "Sim",
+      "1": "Não"
+    }
+  },
+  "gm_jb_warn": {
+    "name": "Aviso antes de marcar",
+    "options": {
+      "0": "Ligado",
+      "1": "Desligado"
+    }
+  },
+  "gm_jb_restricted": {
+    "name": "Áreas proibidas",
+    "options": {
+      "0": "Ligado",
+      "1": "Desligado"
+    }
+  },
+  "gm_jb_freekill_limit": {
+    "name": "Freekills até trocar",
+    "options": {
+      "0": "2",
+      "1": "3",
+      "2": "5",
+      "3": "Nunca"
+    }
+  },
+  "gm_jb_games": {
+    "name": "Jogos do warden",
+    "options": {
+      "0": "Ligado",
+      "1": "Desligado"
+    }
+  },
+  "gm_jb_game_streak": {
+    "name": "Mesmo jogo seguido",
+    "options": {
+      "0": "No máx. 1",
+      "1": "No máx. 2",
+      "2": "No máx. 3",
+      "3": "No máx. 5"
+    }
+  },
+  "gm_jb_auto_fd": {
+    "name": "Freedays automáticos",
+    "options": {
+      "0": "Ligado",
+      "1": "Desligado"
+    }
+  },
+  "gm_jb_order_deadline": {
+    "name": "Primeira ordem em",
+    "options": {
+      "0": "30s",
+      "1": "60s",
+      "2": "90s",
+      "3": "Sem limite"
+    }
+  },
+  "gm_jb_takeover": {
+    "name": "Tempo para assumir",
+    "options": {
+      "0": "5s",
+      "1": "10s",
+      "2": "20s"
+    }
+  },
+  "gm_jb_lr": {
+    "name": "Last request",
+    "options": {
+      "0": "Ligado",
+      "1": "Desligado"
+    }
+  },
+  "gm_jb_lr_max": {
+    "name": "Duelos seguidos",
+    "options": {
+      "0": "1",
+      "1": "3",
+      "2": "5"
+    }
+  },
+  "gm_jb_lr_types": {
+    "name": "Tipos de duelo",
+    "options": {
+      "0": "Todos",
+      "1": "Só clássicos"
+    }
+  },
+  "gm_jb_special": {
+    "name": "Dias especiais",
+    "options": {
+      "0": "Ligado",
+      "1": "Desligado"
+    }
+  },
+  "gm_jb_special_chance": {
+    "name": "Chance de dia especial",
+    "options": {
+      "0": "Rara",
+      "1": "Normal",
+      "2": "Alta"
+    }
+  },
+  "gm_jb_special_max": {
+    "name": "Dias especiais por mapa",
+    "options": {
+      "0": "1",
+      "1": "2",
+      "2": "4"
+    }
+  },
+  "gm_jb_rebels": {
+    "name": "Bots prisioneiros se rebelam",
+    "options": {
+      "0": "Nunca",
+      "1": "Menos",
+      "2": "Normal",
+      "3": "Mais"
+    }
+  },
+  "gm_jb_escort": {
+    "name": "Bots guardas escoltam",
+    "options": {
+      "0": "Ligado",
+      "1": "Desligado"
+    }
+  },
+  "gm_jb_posts": {
+    "name": "Bots guardas nos postos",
+    "options": {
+      "0": "Ligado",
+      "1": "Desligado"
+    }
+  },
+  "gm_race_laps": {
+    "name": "Voltas",
+    "options": {
+      "0": "1",
+      "1": "3",
+      "2": "5",
+      "3": "10"
+    }
+  },
+  "gm_race_pvp": {
+    "name": "Pilotos podem lutar",
+    "options": {
+      "0": "Não",
+      "1": "Sim"
+    }
+  },
+  "gm_race_wait": {
+    "name": "Espera após o vencedor",
+    "options": {
+      "0": "15s",
+      "1": "30s",
+      "2": "60s"
+    }
+  },
+  "gm_ze_zombie_health": {
+    "name": "Vida dos zumbis",
+    "options": {
+      "0": "2500",
+      "1": "5000",
+      "2": "10000"
+    }
+  },
+  "gm_ze_knockback": {
+    "name": "Repulsão",
+    "options": {
+      "0": "1,5x",
+      "1": "2,5x",
+      "2": "4x"
+    }
+  },
+  "gm_ze_first_per": {
+    "name": "Primeiros zumbis",
+    "options": {
+      "0": "1 a cada 6 jogadores",
+      "1": "1 a cada 8 jogadores",
+      "2": "1 a cada 12 jogadores"
+    }
+  },
+  "amx_language": {
+    "name": "Idioma do servidor",
+    "options": {
+      "0": "English",
+      "1": "Русский",
+      "2": "Українська",
+      "3": "Polski",
+      "4": "Deutsch",
+      "5": "Español",
+      "6": "Português (BR)",
+      "7": "Türkçe",
+      "8": "Latviešu",
+      "9": "简体中文"
+    }
+  },
   "bot_allow_pistols": {
     "name": "Bots usam pistolas",
     "options": {

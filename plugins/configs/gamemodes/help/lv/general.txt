@@ -1,0 +1,23 @@
+SPĒLES REŽĪMU IZVĒLNE - nospied F3 vai raksti /gm
+
+ Sagataves, režīms, kartes, boti, mača noteikumi, izklaide un
+ efekti, spēlētāji, papildinājumi un AMX Mod X izvēlnes.
+ F4: ātrās darbības (raunda restarts, boti, respawn, vieta).
+
+ČATS
+ /help            šī režīma palīdzība
+ /help addons     papildinājumi     /help career   Tour of Duty
+ rtv              balsot par jaunu karti (un režīmu)
+ rtm              balsot par citu režīmu
+ nominate <karte>, nominatemode <režīms>   ieteikt balsošanai
+ /rank /top15 /statsme   statistika     /hp   kurš tevi nogalināja
+ /welcome         servera sveiciena lapa
+
+TRENIŅŠ
+ F4 > Saglabāt vietu / Atpakaļ uz saglabāto vietu
+ Izklaide un efekti > Respawnot mani uzreiz, Neierobežota nauda
+ Boti > Mierīgi boti (nekustas un nešauj)
+
+BOTI STĀV UZ VIETAS?
+ Kartei vēl nav botu navigācijas: Kartes > Botu navigācijas rīki >
+ Iemācīties karti tagad. Kartēm ar * sarakstā tās vēl nav.

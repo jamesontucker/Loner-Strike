@@ -1,0 +1,7 @@
+DEATHMATCH
+
+ Pēc nāves tu uzreiz atgriezies nejaušā vietā.
+
+ /guns   izvēlēties ieročus no jauna
+
+/help general  izvēlne un balsošana   /help addons  papildinājumi

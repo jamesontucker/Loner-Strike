@@ -52,7 +52,9 @@ export function Players({ data, refresh }: { data: Online; refresh: () => void }
   const [who, setWho] = useState<"all" | "people" | "bots">("all");
   const counted = data.players.filter((p) => p.team === "T" || p.team === "CT" || p.team === "SPEC");
   const nBots = counted.filter((p) => p.bot).length;
-  const teams: [string, string, string][] = [["T", t("teamName.t"), "t"], ["CT", t("teamName.ct"), "ct"], ["SPEC", t("teamName.spec"), "spec"]];
+  // (Jailbreak's teams are the prisoners and the guards)
+  const jail = data.state.mode === "jailbreak";
+  const teams: [string, string, string][] = [["T", t(jail ? "teamName.prisoners" : "teamName.t"), "t"], ["CT", t(jail ? "teamName.guards" : "teamName.ct"), "ct"], ["SPEC", t("teamName.spec"), "spec"]];
 
   const admins = useAdminList();
   const roster = admins.data;
@@ -281,8 +283,8 @@ export function Players({ data, refresh }: { data: Online; refresh: () => void }
           {!currentTarget() && (
             <div className="row" role="group" aria-labelledby="pa-you">
               <span className="pa-label" id="pa-you">{t("you")}</span>
-              <BusyButton busy={busy(key("team:t"))} label={t("join.t")} busyLabel={t("joining")} onClick={() => all("team:t", "gm_team", ["t"], t("join.joiningT"))} />
-              <BusyButton busy={busy(key("team:ct"))} label={t("join.ct")} busyLabel={t("joining")} onClick={() => all("team:ct", "gm_team", ["ct"], t("join.joiningCT"))} />
+              <BusyButton busy={busy(key("team:t"))} label={t(jail ? "join.prisoners" : "join.t")} busyLabel={t("joining")} onClick={() => all("team:t", "gm_team", ["t"], t(jail ? "join.joiningPrisoners" : "join.joiningT"))} />
+              <BusyButton busy={busy(key("team:ct"))} label={t(jail ? "join.guards" : "join.ct")} busyLabel={t("joining")} onClick={() => all("team:ct", "gm_team", ["ct"], t(jail ? "join.joiningGuards" : "join.joiningCT"))} />
               <BusyButton busy={busy(key("team:spec"))} label={t("spectate")} busyLabel={t("moving")} onClick={() => all("team:spec", "gm_team", ["spec"], t("join.spectating"))} />
             </div>
           )}
@@ -327,6 +329,7 @@ export function Players({ data, refresh }: { data: Online; refresh: () => void }
                           {p.name}
                           {p.host ? <small>{t("tag.you")}</small> : null}
                           {p.bot ? <i className="flag bot" title={t("aBot")}>{t("tag.bot")}</i> : null}
+                          {p.warden ? <i className="flag">{t("tag.warden")}</i> : null}
                           {p.god ? <i className="flag">{t("tag.god")}</i> : null}
                           {p.noclip ? <i className="flag">{t("tag.noclip")}</i> : null}
                           {p.frozen ? <i className="flag">{t("tag.frozen")}</i> : null}

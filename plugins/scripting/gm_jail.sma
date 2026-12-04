@@ -198,6 +198,7 @@ new const DUEL_WEIGHT[3][D_KINDS] = {
 
 new g_pOn, g_pRatio, g_pWardenWait, g_pAutoOpen, g_pFkLimit, g_pFirstFd, g_pRebels, g_pLr, g_pLrMax, g_pLog
 new g_pPersonality, g_pMood, g_pBuyTime, g_pFF, g_pPosts, g_pTestPlan
+new g_pWardenUid
 new g_pEscort, g_pGames, g_pStreak, g_pWarn, g_pRestricted, g_pAutoFd, g_pTakeover, g_pDeadline, g_pSpecial
 new g_pSpecialMax, g_pSpecialChance, g_pLrTypes, g_pTestGame, g_pTestLr, g_pTestSpecial, g_pRoundTime
 new g_MsgFade
@@ -415,6 +416,8 @@ public plugin_init()
 	g_pTestLr = register_cvar("gm_jb_test_lr", "0")
 	g_pTestSpecial = register_cvar("gm_jb_test_special", "0")
 	register_cvar("gm_jb_version", VERSION, FCVAR_SERVER | FCVAR_SPONLY)
+	// the warden's userid (0: none), for the app's Players page (gamemodes' gm_state)
+	g_pWardenUid = register_cvar("jb_warden_uid", "0")
 	g_MaxPlayers = get_maxplayers()
 
 	register_event("HLTV", "ev_new_round", "a", "1=0", "2=0")
@@ -3647,6 +3650,9 @@ public fw_break_post(ent, inflictor, attacker, Float:damage, bits)
 
 public task_tick()
 {
+	new wuid = g_Live && g_Warden && is_user_connected(g_Warden) ? get_user_userid(g_Warden) : 0
+	if (get_pcvar_num(g_pWardenUid) != wuid)
+		set_pcvar_num(g_pWardenUid, wuid)
 	if (!get_pcvar_num(g_pOn) || !g_Live)
 		return
 	new Float:now = get_gametime()

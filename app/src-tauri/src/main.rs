@@ -384,7 +384,7 @@ fn mac_menu(app: &tauri::AppHandle) -> tauri::Result<tauri::menu::Menu<tauri::Wr
     // ⌘1-⌘9 go to the first nine sections, the same as the keys in the window
     // (the sidebar's order: Game, then People)
     let sections = [
-        ("play", "Play"), ("bots", "Bots"), ("match", "Rules"), ("fun", "Fun"), ("addons", "Add-ons"), ("extras", "Rotation & extras"),
+        ("play", "Play"), ("bots", "Bots"), ("match", "Rules"), ("fun", "Effects"), ("addons", "Add-ons"), ("extras", "Rotation & extras"),
         ("players", "Players"), ("community", "Moderation"), ("stats", "Stats"),
     ];
     let mut view = SubmenuBuilder::new(app, "Go");

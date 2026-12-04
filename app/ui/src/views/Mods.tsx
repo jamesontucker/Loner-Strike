@@ -119,13 +119,18 @@ export function Mods({ app, scan, running, onChanged: onChangedProp, openSetup, 
     );
   const installed = new Set(game.installed ?? []);
   const setUp = installed.has("core");
-  type Item = { id: string; name: string; kind: "mode" | "addon"; description?: string; builtin: boolean; on: boolean; rating: "great" | "ok" | "weak" | "none" | null };
+  /** part: the catalog mod that installs it, when that's another one's (Zombie Escape comes with Zombie Plague Advanced) */
+  type Item = { id: string; name: string; kind: "mode" | "addon"; description?: string; builtin: boolean; on: boolean; rating: "great" | "ok" | "weak" | "none" | null; part?: string };
   const ratingFor = (kind: string, id: string) => (kind === "mode" ? BOT_RATING[id.replace(/^mode-/, "")] ?? "great" : null);
   const all: Item[] = [
     ...BUILT_IN().map((b) => ({ ...b, builtin: true, on: setUp, rating: ratingFor(b.kind, b.id) })),
     ...scan.catalog
       .filter((c) => !c.games || c.games.includes(game.id))
       .map((c) => ({ id: c.id, name: c.name, kind: c.kind, description: catalogDesc(c), builtin: false, on: installed.has(c.id), rating: ratingFor(c.kind, c.id) })),
+    // modes another mod brings, as cards of their own
+    ...scan.catalog
+      .filter((c) => (!c.games || c.games.includes(game.id)) && c.id === "mode-zp5")
+      .map((c) => ({ id: "mode-ze", name: "Zombie Escape", kind: "mode" as const, description: tr("mods:desc.ze"), builtin: false, on: installed.has(c.id), rating: ratingFor("mode", "ze"), part: c.id })),
   ];
   const items = all
     .filter((i) => filter === "all" || (filter === "installed" ? i.on : i.kind === filter))
@@ -236,6 +241,7 @@ export function Mods({ app, scan, running, onChanged: onChangedProp, openSetup, 
         <div className="mod-list">
           {items.map((c) => {
             const { on, rating } = c;
+            const pid = c.part ?? c.id;
             return (
               <div key={c.id} className={`mod${on ? " on" : ""}`}>
                 <Icon name={c.id.replace(/^(mode|addon)-/, "")} size={22} />
@@ -250,18 +256,18 @@ export function Mods({ app, scan, running, onChanged: onChangedProp, openSetup, 
                     <span className="muted small-note">{t("builtIn")}</span>
                   ) : !ON_THIS_COMPUTER ? (
                     on && <span className="muted small-note">{t("installed")}</span>
-                  ) : on && unbuilt.includes(c.id) ? (
+                  ) : on && unbuilt.includes(pid) ? (
                     <span className="err-text small-note">{t("notBuilt")}</span>
                   ) : null}
                   {switchAt(c)}
                   {own && !running && on && c.kind === "mode" && <button className="btn" onClick={() => playIt(c.id)}>{t("playIt")}</button>}
                   {c.builtin || !ON_THIS_COMPUTER ? null : on ? (
                     <>
-                      <BusyButton className={`btn${unbuilt.includes(c.id) ? " primary" : ""}`} busy={busy === `${c.id}:repair`} disabled={!!busy} label={unbuilt.includes(c.id) ? t("tryAgain") : t("reinstall")} busyLabel={unbuilt.includes(c.id) ? t("tryingAgain") : t("reinstalling")} onClick={() => change(c.id, false, c.name, true)} />
-                      <BusyButton className="btn danger" busy={busy === `${c.id}:remove`} disabled={!!busy} label={t("remove")} busyLabel={t("removing")} onClick={() => change(c.id, true, c.name)} />
+                      <BusyButton className={`btn${unbuilt.includes(pid) ? " primary" : ""}`} busy={busy === `${pid}:repair`} disabled={!!busy} label={unbuilt.includes(pid) ? t("tryAgain") : t("reinstall")} busyLabel={unbuilt.includes(pid) ? t("tryingAgain") : t("reinstalling")} onClick={() => change(pid, false, c.name, true)} />
+                      <BusyButton className="btn danger" busy={busy === `${pid}:remove`} disabled={!!busy} label={t("remove")} busyLabel={t("removing")} onClick={() => change(pid, true, c.name)} />
                     </>
                   ) : (
-                    <BusyButton className="btn primary" busy={busy === `${c.id}:install`} disabled={!!busy} label={t("install")} busyLabel={t("installing")} onClick={() => change(c.id, false, c.name)} />
+                    <BusyButton className="btn primary" busy={busy === `${pid}:install`} disabled={!!busy} label={t("install")} busyLabel={t("installing")} onClick={() => change(pid, false, c.name)} />
                   )}
                 </div>
               </div>

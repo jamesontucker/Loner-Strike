@@ -1,0 +1,7 @@
+PAINTBALL
+
+ 被打中一下就出局，直到打中你的人也出局。
+
+ /pbgun   选择你的彩弹枪
+
+/help general  菜单和投票   /help addons  扩展

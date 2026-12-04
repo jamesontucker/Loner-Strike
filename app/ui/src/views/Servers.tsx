@@ -36,6 +36,7 @@ import { tr, Trans, serverText } from "../i18n";
 // only servers that use it open this tab
 const Hltv = lazyPage(() => import("./Hltv").then((m) => ({ default: m.Hltv })));
 const Voice = lazyPage(() => import("./Voice").then((m) => ({ default: m.Voice })));
+const ServerChatty = lazyPage(() => import("./ServerChatty").then((m) => ({ default: m.ServerChatty })));
 const Addons = lazyPage(() => import("./Addons").then((m) => ({ default: m.Addons })));
 const WebStatus = lazyPage(() => import("./WebStatus").then((m) => ({ default: m.WebStatus })));
 const ServerContent = lazyPage(() => import("./tools/community/ServerContent")); // (community)
@@ -893,6 +894,8 @@ export function ServerPage(props: {
           {/* what a server can send players: maps, weapon skins and player models */}
           {tab === "more" && <GetMore server onInstalled={reloadMaps} />}
           {tab === "bots" && data && <Bots data={data} refresh={refresh} />}
+          {/* AI Conversation: each server its own switch (the owner's) */}
+          {tab === "bots" && !role && !s.shared && <PageBoundary><Suspense fallback={<Skeleton rows={2} />}><ServerChatty server={s} /></Suspense></PageBoundary>}
           {tab === "match" && data && (
             <SettingsPage title={tr("servers:serverPage.rules")} note={RULES_NOTE(data)} data={data} cat={2} refresh={refresh} pickMode>
               <MatchButtons refresh={refresh} />

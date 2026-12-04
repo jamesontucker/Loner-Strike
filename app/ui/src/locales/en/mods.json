@@ -32,7 +32,8 @@
     "quake": "Killing spree and headshot announcers",
     "race": "Kart and race maps: to the finish or laps of a circuit, the finish order on the HUD (bots drive the karts too)",
     "scoutzknivez": "Scouts, low gravity, air control",
-    "surf": "Air control, free guns, long rounds"
+    "surf": "Air control, free guns, long rounds",
+    "ze": "Humans run for the ze_ map's escape while zombies hunt them. It comes with Zombie Plague Advanced: installing or removing one does both."
   },
   "doneInstalled": "Installed {{what}}",
   "doneInstalledNext": "Installed {{what}}. It loads on the next map.",

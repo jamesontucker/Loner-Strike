@@ -1,0 +1,8 @@
+HIDE AND SEEK
+
+ Teroristi slēpjas, tad CT viņus meklē ar nažiem. Slēpējiem ir
+ flashbang granātas; meklētāji neko neredz, kamēr ilgst slēpšanās.
+
+ /hnshelp   paša režīma palīdzība
+
+/help general  izvēlne un balsošana   /help addons  papildinājumi

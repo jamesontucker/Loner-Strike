@@ -1,0 +1,12 @@
+RENNEN
+
+ Fahr oder lauf ins Ziel oder die Runden eines Kurses. Die
+ Zielreihenfolge steht auf dem Bildschirm: der Sieger bekommt
+ 3 Punkte, der Zweite 2, alle anderen im Ziel 1.
+
+ /race   der Zwischenstand
+
+ Runden, Kämpfe zwischen Fahrern und die Wartezeit nach dem
+ Sieger stehen unter F3 > Match-Einstellungen.
+
+/help general  Menü und Abstimmungen   /help addons  Add-ons

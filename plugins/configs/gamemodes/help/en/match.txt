@@ -1,0 +1,10 @@
+MATCH (5v5)
+
+ Warmup, then everyone says /ready. A knife round picks sides.
+
+ /ready /notready   the match starts when all are ready
+ /score /match      the score and the match's state
+ /stay /switch      the knife round's winners pick a side
+ /pause /unpause    captains and admins, at the next freeze time
+
+/help general  the menu and voting

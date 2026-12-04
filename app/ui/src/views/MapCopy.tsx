@@ -14,7 +14,7 @@ const COPY_NOTE = () => (tr("mapCopy:copyNote.playersDownloadEachMapThe"));
 const KIND = "mapcopy";
 export const CATS = (): [string, string][] => ([
   ["all", tr("mapCopy:cats.all")], ["fav", tr("mapCopy:cats.favorites")], ["recent", tr("mapCopy:cats.recentlyPlayed")], ["defuse", tr("mapCopy:cats.bombDefusal")],
-  ["hostage", tr("mapCopy:cats.hostageRescue")], ["objective", tr("mapCopy:cats.objectives")], ["surf", tr("mapCopy:cats.surf")], ["arena", tr("mapCopy:cats.arenaFun")],
+  ["hostage", tr("mapCopy:cats.hostageRescue")], ["objective", tr("mapCopy:cats.objectives")], ["surf", tr("mapCopy:cats.surf")], ["jailbreak", tr("mapCopy:cats.jailbreak")], ["zombie", tr("mapCopy:cats.zombie")], ["racing", tr("mapCopy:cats.racing")], ["arena", tr("mapCopy:cats.arenaFun")],
   ["other", tr("mapCopy:cats.other")],
 ]);
 

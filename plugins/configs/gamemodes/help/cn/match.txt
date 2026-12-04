@@ -1,0 +1,10 @@
+比赛（5v5）
+
+ 先热身，然后所有人输入 /ready。刀局决定阵营。
+
+ /ready /notready   所有人准备好后比赛开始
+ /score /match      比分和比赛状态
+ /stay /switch      刀局胜方选择阵营
+ /pause /unpause    队长和管理员，在下一个冻结时间暂停
+
+/help general  菜单和投票

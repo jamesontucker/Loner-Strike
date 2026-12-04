@@ -1,0 +1,12 @@
+WYŚCIGI
+
+ Jedź albo biegnij do mety lub przejedź okrążenia toru.
+ Kolejność na mecie jest na ekranie: zwycięzca dostaje 3 punkty,
+ drugi 2, reszta, która dojechała, 1.
+
+ /race   klasyfikacja
+
+ Okrążenia, walki między kierowcami i czekanie po zwycięzcy
+ są w F3 > Ustawienia meczu.
+
+/help general  menu i głosowania   /help addons  dodatki

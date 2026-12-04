@@ -1,0 +1,7 @@
+DEATHMATCH
+
+ Ölünce hemen rastgele bir yerde geri gelirsin.
+
+ /guns   silahlarını yeniden seç
+
+/help general  menü ve oylamalar   /help addons  eklentiler

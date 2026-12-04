@@ -1,0 +1,8 @@
+HIDE AND SEEK
+
+ 恐怖分子先躲，然后反恐精英拿刀去找。躲的一方有闪光弹；
+ 躲藏时间内找的一方什么都看不见。
+
+ /hnshelp   模式自带的帮助
+
+/help general  菜单和投票   /help addons  扩展

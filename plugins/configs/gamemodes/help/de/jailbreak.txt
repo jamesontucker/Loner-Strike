@@ -1,0 +1,16 @@
+JAILBREAK
+
+ Gefangene (T) tun, was der Warden sagt. Wärter (CT) dürfen nur
+ Rebellen töten: einen Gefangenen, der einen Wärter trifft, eine
+ Waffe aufhebt, einen Lüftungsschacht aufbricht, ein Spiel
+ verliert oder nach einer Verwarnung nicht gehorcht.
+ Jeder andere Kill ist ein Freekill.
+
+ /jb     die Regeln
+ /w      Warden werden (Wärter)   /uw  nicht mehr Warden sein
+ /menu   Befehle, Spiele und Spezialtage des Wardens
+ /lr     Last Request: der letzte Gefangene wählt ein Duell
+
+ Tag 1 ist ein Freeday. Die Zellen gehen nach einer Weile von selbst auf.
+
+/help general  Menü und Abstimmungen   /help addons  Add-ons

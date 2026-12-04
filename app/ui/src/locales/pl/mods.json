@@ -32,7 +32,8 @@
     "quake": "Spikerzy od killing spree i headshotów",
     "race": "Mapy kartingowe i wyścigowe: do mety albo okrążenia toru, kolejność na mecie na HUD-zie (boty też jeżdżą gokartami)",
     "scoutzknivez": "Scouty, niska grawitacja, sterowanie w powietrzu",
-    "surf": "Sterowanie w powietrzu, darmowe bronie, długie rundy"
+    "surf": "Sterowanie w powietrzu, darmowe bronie, długie rundy",
+    "ze": "Ludzie biegną do ucieczki na mapie ze_, a zombie na nich polują. Instaluje się razem z Zombie Plague Advanced: instalacja lub usunięcie jednego dotyczy obu."
   },
   "doneInstalled": "Zainstalowano: {{what}}",
   "doneInstalledNext": "Zainstalowano: {{what}}. Wczyta się na następnej mapie.",

@@ -57,7 +57,7 @@ pub fn port(e: &Entry) -> u16 {
 
 /// The model it runs: the catalog's trained one.
 pub fn model() -> &'static Model {
-    catalog::MODELS.iter().find(|m| m.mode == PromptMode::Trained).expect("a trained model in the catalog")
+    catalog::trained()
 }
 
 /// One slot per bot: everyone but one person, 4 to 12.
@@ -246,7 +246,7 @@ pub fn remove_sh(id: &str) -> String {
 }
 
 fn apply(e: &Entry, on: bool) -> Result<(), String> {
-    let r = e.remote.as_ref().ok_or("That server is on this computer: AI Conversation on the Bots page covers it.")?;
+    let r = e.remote.as_ref().ok_or_else(|| crate::i18n::Msg::new("smartchat.linuxOnlyRemote", "That server is on this computer: it uses this computer's AI Conversation.").en())?;
     let mut last = String::new();
     let code = remote::exec_stream(r, "bash -s", remote_sh(e, on).as_bytes(), |l| {
         if let Some(why) = l.strip_prefix("@@FAIL ") {
@@ -256,6 +256,9 @@ fn apply(e: &Entry, on: bool) -> Result<(), String> {
         }
     })?;
     if code != 0 {
+        if let Some(why) = known_failure(&last) {
+            return Err(why);
+        }
         return Err(if on {
             crate::i18n::Msg::new("smartchat.linuxSetUpFailed", "Couldn't set up AI Conversation on the server ({{reason}}). Try again.").arg("reason", &last).en()
         } else {
@@ -265,9 +268,51 @@ fn apply(e: &Entry, on: bool) -> Result<(), String> {
     Ok(())
 }
 
+/// The script's own failure reasons (`fail "..."` in remote_sh) as translatable messages: the
+/// English text is the same, so the panel finds the key by it (i18n::annotate). None for any
+/// other line (a command's own output), which goes into linuxSetUpFailed as it is.
+fn known_failure(why: &str) -> Option<String> {
+    use crate::i18n::Msg;
+    let fixed = [
+        Msg::new("smartchat.linuxNoAvx2", "This machine's processor is too old for the chat model: it needs AVX2."),
+        Msg::new("smartchat.linuxRuntimeDownloadFailed", "Couldn't download llama.cpp."),
+        Msg::new("smartchat.linuxRuntimeNotWhole", "llama.cpp didn't download whole."),
+        Msg::new("smartchat.linuxRuntimeNoServer", "llama.cpp's archive has no llama-server."),
+        Msg::new("smartchat.linuxModelDownloadFailed", "Couldn't download the chat model."),
+        Msg::new("smartchat.linuxModelNotWhole", "The chat model didn't download whole."),
+        Msg::new("smartchat.linuxDidntStart", "llama-server didn't start. The chat model is off again."),
+        Msg::new("smartchat.linuxNoLibgomp", "llama.cpp needs the system library libgomp.so.1 (OpenMP), which this machine doesn't have. Install it with the system's package manager (the package is usually called libgomp or libgomp1), then turn it on again."),
+        Msg::new("smartchat.linuxLibgompInstallFailed", "Couldn't install libgomp1, which llama.cpp needs (sudo apt-get install libgomp1)."),
+    ];
+    if let Some(m) = fixed.iter().find(|m| m.en() == why) {
+        return Some(m.en());
+    }
+    let between = |pre: &str, post: &str| why.strip_prefix(pre).and_then(|r| r.strip_suffix(post)).filter(|v| !v.is_empty()).map(str::to_string);
+    if let Some(v) = between("The chat model doesn't run on this kind of machine (", ").") {
+        return Some(Msg::new("smartchat.linuxWrongMachine", "The chat model doesn't run on this kind of machine ({{arch}}).").arg("arch", v).en());
+    }
+    if let Some(v) = between("llama-server didn't start (", "). The chat model is off again.") {
+        return Some(Msg::new("smartchat.linuxDidntStartWhy", "llama-server didn't start ({{reason}}). The chat model is off again.").arg("reason", v).en());
+    }
+    if let Some(v) = between("llama.cpp can't run on this machine: it's missing ", ".") {
+        return Some(Msg::new("smartchat.linuxMissingLibs", "llama.cpp can't run on this machine: it's missing {{libs}}.").arg("libs", v).en());
+    }
+    if let Some(v) = between("The user ", " can't use sudo without a password, which this needs. Give it passwordless sudo, or connect as root.") {
+        return Some(Msg::new("smartchat.linuxNoSudo", "The user {{user}} can't use sudo without a password, which this needs. Give it passwordless sudo, or connect as root.").arg("user", v).en());
+    }
+    None
+}
+
 fn status(e: &Entry) -> Value {
+    if e.remote.is_none() {
+        // on this computer: the app's own llama-server, with the model chosen on the Bots page
+        let chosen = super::chosen();
+        return json!({"enabled": e.chatty.enabled, "linux": false, "supported": catalog::runtime().is_some(),
+                      "model": chosen.map(|m| m.name), "model_size": chosen.map(|m| m.size),
+                      "status": super::status_json(), "running": crate::servers::running(&e.id)});
+    }
     let running = e.remote.as_ref().filter(|_| e.chatty.enabled).and_then(|r| remote::exec_quick(r, &format!("systemctl is-active {} 2>/dev/null", unit(&e.id))).ok()).is_some_and(|(_, o)| o.trim() == "active");
-    json!({"enabled": e.chatty.enabled, "linux": e.remote.is_some(), "running": running, "slots": slots(e), "port": port(e), "model": model().name})
+    json!({"enabled": e.chatty.enabled, "linux": true, "running": running, "slots": slots(e), "port": port(e), "model": model().name, "model_size": model().size})
 }
 
 #[derive(Deserialize)]
@@ -276,7 +321,7 @@ struct SaveReq {
 }
 
 fn entry(id: &str) -> Result<Entry, String> {
-    servers::load().into_iter().find(|e| e.id == id).ok_or_else(|| "No such server.".to_string())
+    servers::load().into_iter().find(|e| e.id == id).ok_or_else(|| crate::i18n::Msg::new("smartchat.noSuchServer", "No such server.").en())
 }
 
 async fn blocking(f: impl FnOnce() -> Result<Value, String> + Send + 'static) -> (StatusCode, Json<Value>) {
@@ -291,19 +336,25 @@ async fn api_status(UrlPath(id): UrlPath<String>) -> (StatusCode, Json<Value>) {
     blocking(move || entry(&id).map(|e| status(&e))).await
 }
 
-async fn api_save(State(_st): State<Shared>, UrlPath(id): UrlPath<String>, headers: HeaderMap, on: Option<axum::Extension<crate::server::OnComputer>>, phone: Option<axum::Extension<crate::server::OnPhone>>, Json(req): Json<SaveReq>) -> (StatusCode, Json<Value>) {
+async fn api_save(State(st): State<Shared>, UrlPath(id): UrlPath<String>, headers: HeaderMap, on: Option<axum::Extension<crate::server::OnComputer>>, phone: Option<axum::Extension<crate::server::OnPhone>>, Json(req): Json<SaveReq>) -> (StatusCode, Json<Value>) {
     if !from_panel(&headers) || !crate::server::owner(&on, &phone) {
         return (StatusCode::FORBIDDEN, Json(json!({"error": "forbidden"})));
     }
     blocking(move || {
         let e = entry(&id)?;
-        // (the machine first: if it can't be reached nothing changes, and trying again works)
-        apply(&e, req.enabled)?;
+        // (a Linux server's machine first: if it can't be reached nothing changes, and trying
+        // again works; a server on this computer uses the app's own llama-server)
+        if e.remote.is_some() {
+            apply(&e, req.enabled)?;
+        }
         servers::edit(|l| {
             if let Some(x) = l.iter_mut().find(|x| x.id == id) {
                 x.chatty.enabled = req.enabled;
             }
         })?;
+        if e.remote.is_none() {
+            super::tick(&st);
+        }
         Ok(status(&entry(&id)?))
     })
     .await
@@ -323,6 +374,21 @@ mod tests {
         .unwrap();
         e.remote = serde_json::from_value(json!({"host": "203.0.113.5", "key": "/k"})).unwrap();
         e
+    }
+
+    #[test]
+    fn failure_reasons_are_messages() {
+        assert_eq!(known_failure("Couldn't download the chat model.").as_deref(), Some("Couldn't download the chat model."));
+        assert_eq!(known_failure("The chat model doesn't run on this kind of machine (riscv64).").as_deref(), Some("The chat model doesn't run on this kind of machine (riscv64)."));
+        assert_eq!(known_failure("llama.cpp can't run on this machine: it's missing libfoo.so.2.").as_deref(), Some("llama.cpp can't run on this machine: it's missing libfoo.so.2."));
+        assert!(known_failure("tar: something odd").is_none());
+        // every fail "..." in the script is one of them
+        let sh = remote_sh(&server("a", 27016, 12), true);
+        for line in sh.lines().filter(|l| l.contains("fail \"")) {
+            let text = line.split("fail \"").nth(1).and_then(|r| r.split('"').next()).unwrap_or("");
+            let sample = text.replace("$(uname -m)", "x86_64").replace("$NF", "libx.so").replace("${WHY:+ ($WHY)}", "").replace("$(whoami)", "bob");
+            assert!(known_failure(&sample).is_some(), "{text}");
+        }
     }
 
     #[test]

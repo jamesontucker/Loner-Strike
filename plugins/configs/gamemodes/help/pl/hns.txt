@@ -1,0 +1,9 @@
+HIDE AND SEEK
+
+ Terroryści się chowają, potem antyterroryści szukają ich
+ z nożami. Chowający mają flashe; szukający nic nie widzą,
+ dopóki tamci się chowają.
+
+ /hnshelp   pomoc samego trybu
+
+/help general  menu i głosowania   /help addons  dodatki

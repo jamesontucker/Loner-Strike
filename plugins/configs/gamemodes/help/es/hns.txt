@@ -1,0 +1,9 @@
+HIDE AND SEEK
+
+ Los terroristas se esconden y luego los antiterroristas los
+ buscan con cuchillos. Los que se esconden tienen flashbangs;
+ los que buscan no ven nada mientras dura el escondite.
+
+ /hnshelp   la ayuda propia del modo
+
+/help general  el menú y las votaciones   /help addons  add-ons

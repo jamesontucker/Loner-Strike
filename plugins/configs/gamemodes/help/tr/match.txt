@@ -1,0 +1,10 @@
+MAÇ (5v5)
+
+ Isınma, sonra herkes /ready yazar. Bıçak raundu tarafları belirler.
+
+ /ready /notready   herkes hazır olunca maç başlar
+ /score /match      skor ve maçın durumu
+ /stay /switch      bıçak raundunu kazananlar tarafı seçer
+ /pause /unpause    kaptanlar ve adminler, sonraki freeze time'da
+
+/help general  menü ve oylamalar

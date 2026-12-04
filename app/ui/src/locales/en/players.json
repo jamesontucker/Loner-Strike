@@ -74,7 +74,11 @@
     "joiningCT": "Joining the Counter-Terrorists…",
     "joiningT": "Joining the Terrorists…",
     "spectating": "Moving you to spectators…",
-    "t": "Join Terrorists"
+    "t": "Join Terrorists",
+    "prisoners": "Join Prisoners",
+    "guards": "Join Guards",
+    "joiningPrisoners": "Joining the prisoners…",
+    "joiningGuards": "Joining the guards…"
   },
   "joining": "Joining…",
   "kick": "Kick",
@@ -143,7 +147,9 @@
   "teamName": {
     "t": "Terrorists",
     "ct": "Counter-Terrorists",
-    "spec": "Spectators"
+    "spec": "Spectators",
+    "prisoners": "Prisoners",
+    "guards": "Guards"
   },
   "swapping": "Swapping…",
   "switching": "Switching…",
@@ -186,7 +192,8 @@
     "bot": "bot",
     "god": "god",
     "noclip": "noclip",
-    "frozen": "frozen"
+    "frozen": "frozen",
+    "warden": "warden"
   },
   "killFeed": {
     "died": "died",

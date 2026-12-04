@@ -1,0 +1,8 @@
+TOUR OF DUTY (Condition Zero)
+
+ Mission packs are picked on Condition Zero's Tour of Duty
+ screen. Game modes pause by themselves during missions, and
+ come back when you play a normal game again.
+ Bot settings in F3 still apply to the missions.
+
+/help general  the menu and voting

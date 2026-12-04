@@ -31,7 +31,7 @@ People who still play CS 1.6 or Condition Zero, mostly against bots, and want th
 
 ## Modes and content
 
-- 22 game modes: Classic, Match (5v5), Deathmatch, Free for all, Gun Game (solo and teams), Zombie Plague (two versions), Warcraft 3, SuperHero, Hide and Seek, Paintball, Deathrun, Base Builder, SoccerJam, Surf, Kreedz, plus knife, pistol, deagle, AWP and scout modes.
+- 32 game modes: Classic, Match (5v5), Deathmatch, Free for all, Gun Game (free for all, teams, and Solo: two teams where everyone levels alone), Zombie Plague (two versions), Zombie Escape, Warcraft 3, SuperHero, Hide and Seek, Paintball, Deathrun, Base Builder, SoccerJam, Surf, Kreedz, Fun (fun_ maps as they're built), Grenade War, plus knife, pistol, deagle, AWP and scout modes; Loner-Strike's own Jailbreak and Racing; and Last Stand and Battle Royale (solo, duos, squads), made here.
 - The mods are community classics, patched so they notice CZ bots. Some got bot logic they never had: SuperHero bots pick heroes, SoccerJam bots chase the ball, Roll the Dice bots roll.
 - Thousands of maps from GameBanana with screenshots, favorites and search; weapon skins, player models, sprays, effects and HUD; round-end music, Quake sounds (off on a new setup) and classic sound packs. Every Get button opens the GameBanana browser (Get more) on that kind.
 - Maps for the game you play: Counter-Strike 1.6 leaves Condition Zero only maps out of its lists, rotations and votes; Condition Zero shows everything.

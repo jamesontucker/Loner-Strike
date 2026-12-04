@@ -1,0 +1,8 @@
+TOUR OF DUTY (Condition Zero)
+
+ Görev paketleri Condition Zero'nun Tour of Duty ekranında
+ seçilir. Görevler sırasında modlar kendiliğinden durur ve
+ yeniden normal oyun oynadığında geri gelir.
+ F3'teki bot ayarları görevlerde de geçerlidir.
+
+/help general  menü ve oylamalar

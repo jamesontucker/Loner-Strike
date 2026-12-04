@@ -1,0 +1,8 @@
+HIDE AND SEEK
+
+ Terrorists hide, then the counter-terrorists seek them with
+ knives. Hiders get flashbangs; seekers can't see during hide time.
+
+ /hnshelp   the mode's own help
+
+/help general  the menu and voting   /help addons  add-ons

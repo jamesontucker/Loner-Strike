@@ -1,0 +1,15 @@
+JAILBREAK
+
+ Prisoners (T) do what the warden says. Guards (CT) may only
+ kill rebels: a prisoner who hits a guard, picks up a gun, breaks
+ a vent, loses a game or disobeys after a warning.
+ Killing anyone else is a freekill.
+
+ /jb     the rules
+ /w      be the warden (guards)    /uw  stop being the warden
+ /menu   the warden's orders, games and special days
+ /lr     last request: the last prisoner picks a duel
+
+ Day 1 is a freeday. The cells open by themselves after a while.
+
+/help general  the menu and voting   /help addons  add-ons

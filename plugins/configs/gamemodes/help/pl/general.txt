@@ -1,0 +1,23 @@
+MENU TRYBÓW - wciśnij F3 albo napisz /gm
+
+ Presety, tryb, mapy, boty, zasady meczu, zabawa i efekty,
+ gracze, dodatki i menu AMX Mod X.
+ F4: szybkie akcje (restart rundy, boty, respawn, zapis miejsca).
+
+CZAT
+ /help            pomoc do tego trybu
+ /help addons     dodatki     /help career   Tour of Duty
+ rtv              głosowanie na nową mapę (i tryb)
+ rtm              głosowanie na inny tryb
+ nominate <mapa>, nominatemode <tryb>   zgłoś do głosowania
+ /rank /top15 /statsme   statystyki     /hp   kto cię zabił
+ /welcome         strona powitalna serwera
+
+TRENING
+ F4 > Zapisz moje miejsce / Wróć do zapisanego miejsca
+ Zabawa i efekty > Natychmiastowy respawn, Nieskończona kasa
+ Boty > Pokojowe boty (nie ruszają się i nie strzelają)
+
+BOTY STOJĄ W MIEJSCU?
+ Mapa nie ma jeszcze nawigacji botów: Mapy > Narzędzia nawigacji
+ botów > Naucz boty tej mapy. Mapy z * na liście jej nie mają.

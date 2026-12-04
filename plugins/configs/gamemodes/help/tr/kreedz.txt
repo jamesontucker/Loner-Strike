@@ -1,0 +1,7 @@
+KREEDZ (tırmanış)
+
+ Haritaya zamana karşı tırman; checkpoint'ler ve ilk 15 listesi var.
+
+ /menu   tırmanış menüsü: checkpoint'ler, süre, ilk 15
+
+/help general  menü ve oylamalar   /help addons  eklentiler

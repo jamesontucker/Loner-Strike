@@ -75,7 +75,11 @@
     "joiningCT": "Uniéndote a los Antiterroristas…",
     "joiningT": "Uniéndote a los Terroristas…",
     "spectating": "Pasándote a espectadores…",
-    "t": "Unirse a los Terroristas"
+    "t": "Unirse a los Terroristas",
+    "prisoners": "Unirse a los presos",
+    "guards": "Unirse a los guardias",
+    "joiningPrisoners": "Uniéndote a los presos…",
+    "joiningGuards": "Uniéndote a los guardias…"
   },
   "joining": "Uniéndote…",
   "kick": "Kickear",
@@ -145,7 +149,9 @@
   "teamName": {
     "t": "Terroristas",
     "ct": "Antiterroristas",
-    "spec": "Espectadores"
+    "spec": "Espectadores",
+    "prisoners": "Presos",
+    "guards": "Guardias"
   },
   "swapping": "Cambiando…",
   "switching": "Cambiando…",
@@ -189,7 +195,8 @@
     "bot": "bot",
     "god": "dios",
     "noclip": "noclip",
-    "frozen": "congelado"
+    "frozen": "congelado",
+    "warden": "Simon"
   },
   "killFeed": {
     "died": "murió",

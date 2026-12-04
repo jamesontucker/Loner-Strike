@@ -1,0 +1,10 @@
+ZOMBIE PLAGUE
+
+ Bir oyuncu zombiye dönüşür ve diğerlerine bulaştırır. İnsanlar
+ raunt bitene kadar hayatta kalmaya çalışır; zombiler herkese
+ bulaştırır. Özel rauntlar: Nemesis, Survivor ve dahası.
+
+ zpmenu  Zombie Plague menüsü (silahlar, ekstra eşyalar, sınıflar)
+ Ammo pack'lerle ekstra eşya alırsın; onları oynayarak kazanırsın.
+
+/help general  menü ve oylamalar   /help addons  eklentiler

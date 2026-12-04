@@ -1,0 +1,13 @@
+ZOMBIE ESCAPE
+
+ Cilvēki skrien uz kartes glābiņu (helikopteru, vilcienu,
+ durvīm), kamēr zombiji viņus medī. Atsit tos, turi durvis un
+ nestāvi uz vietas. Kad glābiņš ir aizgājis, neviens vairs
+ neatgriežas: paspēj vai paliec.
+
+ zpmenu  Zombie Plague izvēlne (ieroči, priekšmeti)
+
+ Zombiju dzīvība, atsitiens un pirmo zombiju skaits ir
+ F3 > Mača iestatījumi.
+
+/help general  izvēlne un balsošana   /help addons  papildinājumi

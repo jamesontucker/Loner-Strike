@@ -1,0 +1,8 @@
+TOUR OF DUTY (Condition Zero)
+
+ Misiju pakas izvēlas Condition Zero ekrānā Tour of Duty.
+ Misiju laikā režīmi paši apstājas un atgriežas, kad atkal
+ spēlē parastu spēli.
+ Botu iestatījumi no F3 darbojas arī misijās.
+
+/help general  izvēlne un balsošana

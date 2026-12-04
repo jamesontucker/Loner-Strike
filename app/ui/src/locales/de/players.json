@@ -74,7 +74,11 @@
     "joiningCT": "Du wechselst zu den Counter-Terroristen…",
     "joiningT": "Du wechselst zu den Terroristen…",
     "spectating": "Du wirst zu den Zuschauern verschoben…",
-    "t": "Zu den Terroristen"
+    "t": "Zu den Terroristen",
+    "prisoners": "Zu den Gefangenen",
+    "guards": "Zu den Wärtern",
+    "joiningPrisoners": "Du wechselst zu den Gefangenen…",
+    "joiningGuards": "Du wechselst zu den Wärtern…"
   },
   "joining": "Wechselt…",
   "kick": "Kicken",
@@ -143,7 +147,9 @@
   "teamName": {
     "t": "Terroristen",
     "ct": "Counter-Terroristen",
-    "spec": "Zuschauer"
+    "spec": "Zuschauer",
+    "prisoners": "Gefangene",
+    "guards": "Wärter"
   },
   "swapping": "Tauscht…",
   "switching": "Wechselt…",
@@ -186,7 +192,8 @@
     "bot": "Bot",
     "god": "God",
     "noclip": "Noclip",
-    "frozen": "eingefroren"
+    "frozen": "eingefroren",
+    "warden": "Warden"
   },
   "killFeed": {
     "died": "starb",

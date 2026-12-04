@@ -1,0 +1,7 @@
+KREEDZ (kāpšana)
+
+ Kāp pa karti uz laiku, ar kontrolpunktiem un top 15.
+
+ /menu   kāpšanas izvēlne: kontrolpunkti, taimeris, top 15
+
+/help general  izvēlne un balsošana   /help addons  papildinājumi

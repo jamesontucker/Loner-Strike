@@ -1,0 +1,10 @@
+扩展 - 在 F3 > 扩展 里开启
+
+ 钩爪             给 +hook 绑定按键（bind v +hook）并按住
+ 降落伞           下落时按住跳跃
+ Roll the Dice    /rtd：随机获得增益或诅咒
+ 回合结束音乐     /music 为你开启或关闭
+ Quake 音效       first blood、多杀等
+ Ultimate gore    血液、碎块和飞溅
+
+/help  本模式的帮助   /help general  菜单和投票

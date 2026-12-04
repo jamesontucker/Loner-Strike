@@ -1,0 +1,9 @@
+SUPERHERO
+
+ Steig im Level auf und wähl Helden, jeder mit eigener Kraft.
+
+ /herolist      alle Helden
+ /myheroes      deine Helden
+ /drop <Held>   einen Helden abgeben
+
+/help general  Menü und Abstimmungen   /help addons  Add-ons

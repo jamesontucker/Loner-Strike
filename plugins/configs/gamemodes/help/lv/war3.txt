@@ -1,0 +1,10 @@
+WARCRAFT 3
+
+ Izvēlies rasi, krāj XP un uzlabo prasmes, priekšmetus un
+ ultimate. Tavs XP tiek saglabāts.
+
+ /war3menu     Warcraft 3 izvēlne
+ /changerace   izvēlēties citu rasi
+ /shopmenu     pirkt priekšmetus
+
+/help general  izvēlne un balsošana   /help addons  papildinājumi

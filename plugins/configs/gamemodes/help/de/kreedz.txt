@@ -1,0 +1,7 @@
+KREEDZ (Klettern)
+
+ Kletter die Map gegen die Uhr, mit Checkpoints und Top 15.
+
+ /menu   das Klettermenü: Checkpoints, Timer, Top 15
+
+/help general  Menü und Abstimmungen   /help addons  Add-ons

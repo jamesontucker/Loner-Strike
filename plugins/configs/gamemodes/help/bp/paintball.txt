@@ -1,0 +1,7 @@
+PAINTBALL
+
+ Um tiro e você está fora, até quem te acertou sair também.
+
+ /pbgun   escolher sua arma de paintball
+
+/help general  o menu e as votações   /help addons  add-ons
