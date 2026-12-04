@@ -1154,6 +1154,8 @@ fn carry_start_mode(entry: &Entry, game_dir: &Path) {
     let modes = crate::extras::parse_modes(&sys::read_latin1(&game_dir.join("addons/amxmodx/configs/gamemodes/modes.ini")).unwrap_or_default());
     let mode = start_mode_for(&playing, &modes);
     let _ = std::fs::write(game_dir.join("addons/amxmodx/data/gamemodes/current.txt"), format!("{mode}\n"));
+    // and its plugin list, or the copy starts with the mode's settings but none of its plugins
+    let _ = crate::app_api::write_mode_plugins(&game_dir.join("addons/amxmodx/configs"), &mode);
 }
 
 /// The mode a copy starts in: the template's, if the copy has it, else Classic.
