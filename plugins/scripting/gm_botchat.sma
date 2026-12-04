@@ -12557,7 +12557,9 @@ bool:persona_check(bot, const said[], why[], len)
 		return false
 	new age, city[24], job[32], ret
 	persona(bot, age, city, charsmax(city), job, charsmax(job))
-	if (age < 18 && regex_match_c(said, g_RxCrude, ret) > 0)
+	// (and to a crude line, a persona under 18 always gets the written brush-off: those are
+	// picked with minor=1, nothing sexual-ish; the model can slip innuendo past the word list)
+	if (age < 18 && (regex_match_c(said, g_RxCrude, ret) > 0 || equal(g_AiSection[bot], "r_crude")))
 	{
 		copy(why, len, "minor")
 		return true
