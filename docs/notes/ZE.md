@@ -917,3 +917,37 @@ Brain ls-ze2 `3ef7479`, `1ceb098`:
   height is the gate (ls-ze3 `6d821a3`, `bot_ls_ze_off` 32768 off).
   - mario batch (20 min): share of human time at the brick 45% (v129) -> 23% (v131). 0/4 vs 0/2.
   - Regression arm glacial: dp 1/8 then 3/10 (v131) vs 4/8 then 2/10 (v129); glacial_1 5/10 vs 4/11. No harm.
+
+## Round 34: moon's pack timing, merges, nuke's way west
+
+- moon: the escape ride's button is now pressed once the humans that can get there (alive, walk left under 6000 - not
+  stuck far back behind a ledge or the portal) are mostly by the ride, or once the clock is short. No more press for
+  one human waiting alone (ls-ze3 `57d4024`; `bot_ls_ze_off` 65536 keeps the old rule). Batches (2 x 25 min):
+  1/3 (one human rode the train out) and 0/3; 3 escapes in 6 rounds (v129: 0/6, 2).
+- Merged at a stable point (glacial arm from round 33: no harm): ls-ze3 into ls24, built, pushed (origin/ls-24
+  `ce75541`, on top of the Windows float() fix `2970b37`); ze-escape2 (notes) into main (`bb9efa9c`).
+- nuke, the grid fix: not the grid. The hall and its corridor (z 0, y 1100-1308, x 458-2236) are closed off from the
+  spawn side by walls; the spawn side's body flood stops at (-1213 ~840), where the nav's way west goes through a low
+  passage south to a corridor (x -1240..-1200, y 612-804) and on to (-2000 1025 -48) and the -384 level. Standing
+  hulls start solid there (ceiling under ~96); the flood's crouch pass doesn't get through either. Finer side slides
+  (every 4 units) and in-between jump heights (32, 44) were tried, changed nothing, and were taken out. Next: what
+  the low passage is (a vent, a crouch-jump up into it) and why the crouched move fails.
+
+## Round 35: player clips in the navs (nuke, blackmesa), safe's long batch
+
+- New test `ls_mode ze clear x y z`: floor and ceiling by line traces, and whether a body fits standing or crouched.
+- nuke's "low passage" at (-1213 810..840) is a player clip: floor 0 to ceiling 320 by line, no room for a body
+  standing or crouched. The nav's learner (line traces) went across it, so the nav's way west - to (-2000 1025) and
+  the -384 level - is one no player has. The real way to the hall is still to be found (door_nuke's shaft, the vents).
+- blackmesa had the same at (2540 -3550): 35% of human time there, still in MoveTo, till the clock ran out.
+  - Fix (ls-ze3 `12f2c91`): a level link into an area a human couldn't get into twice is a bad link for everyone
+    (LsZeBadLink, as a failed climb already was), so the pack's paths go round. `bot_ls_ze_off` 131072 off.
+  - Put test at the clip: humans past it 314 rows vs 195 (two tries each). Batch (20 min): share at that stall 35% ->
+    7%; the pack now gets to the catwalks near the heli pad ((2500 1000), func_wall walkways over a 960 floor, gaps
+    jumped at: the next blocker). Regression arm glacial_dp 2/8.
+  - Tried and dropped: cutting such links at nav load by checking a body's room where two areas meet - it cut
+    hundreds of links per map (moon 1571, jurassic 1219) without catching these two.
+- safe, the boost running jump in 40-min batches: with it 0/10, 5.8% of human time past the wall, 2.6 climb-cell
+  infections a round; without it 0/9, 9.3%, 3.2. With moon's in-play climbs unchanged too, it's now a test
+  (`bot_ls_ze_steps 1`), off by default (ls-ze3 `7ceb212`).
+- Merged ls-ze3 into ls24 at this point (origin/ls-24 `2131f71`).
