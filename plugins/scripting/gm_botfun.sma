@@ -266,6 +266,7 @@ public plugin_natives()
 	register_library("gm_botfun")
 	register_native("bf_danger", "n_danger")
 	register_native("bf_ask_drop", "n_ask_drop")
+	register_native("bf_drop_coming", "n_drop_coming")
 	set_native_filter("native_filter")
 }
 
@@ -306,7 +307,29 @@ public n_ask_drop(plugin, params)
 		want = 0
 	if (prefer < 1 || prefer > MaxClients)
 		prefer = 0
-	return ask_drop(asker, want, 0.6, prefer) ? 1 : 0
+	return ask_drop(asker, want, 0.6, prefer, true) ? 1 : 0
+}
+
+// bf_drop_coming(asker): 1 when a bot is on its way to drop someone a gun (gm_botchat asks
+// after a typed "drop pls", which this plugin read too, to say why not when nobody is)
+public n_drop_coming(plugin, params)
+{
+	new asker = get_param(1)
+	if (asker < 1 || asker > MaxClients)
+		return 0
+	for (new i = 1; i <= MaxClients; i++)
+		if (g_DropFor[i] == asker && is_user_alive(i))
+			return 1
+	return 0
+}
+
+// gm_botchat_obey 3 ("always"): a person's ask for a gun is done by any bot that can
+bool:obey_always()
+{
+	static p
+	if (!p)
+		p = get_cvar_pointer("gm_botchat_obey")
+	return p && get_pcvar_num(p) >= 3
 }
 
 // The current mode's id (gamemodes keeps it in data/gamemodes/current.txt)
@@ -2630,7 +2653,7 @@ public cmd_say(id)
 		return PLUGIN_CONTINUE
 	new want = word_in(msg, "awp") ? CSW_AWP : (word_in(msg, "ak") || word_in(msg, "ak47")) ? CSW_AK47
 		: (word_in(msg, "m4") || word_in(msg, "m4a1")) ? CSW_M4A1 : 0
-	ask_drop(id, want, 0.6)
+	ask_drop(id, want, 0.6, 0, true)
 	return PLUGIN_CONTINUE
 }
 
@@ -2795,28 +2818,42 @@ public task_ask_drop(tid)
 
 // Maybe a well-off teammate with a generous streak drops a gun for `asker` (rare: most of
 // the time nobody does). want: a gun they asked for by name; prefer: a bot asked by name,
-// which gives if it can and isn't cold. True when a drop is on its way
-bool:ask_drop(asker, want, Float:odds, prefer = 0)
+// which gives if it can and isn't cold. True when a drop is on its way. order: a person asked
+// (with gm_botchat_obey 3 the nearest bot that can gives, cold or not, more than one a round)
+bool:ask_drop(asker, want, Float:odds, prefer = 0, bool:order = false)
 {
 	new team = get_user_team(asker)
-	if (g_DropDone || (team != 1 && team != 2))
+	new bool:always = order && !is_user_bot(asker) && obey_always()
+	if ((g_DropDone && !always) || (team != 1 && team != 2))
 		return false
 	// someone who has a gun only asks for something in particular
 	if ((want && user_has_weapon(asker, want)) || (!want && primary_of(asker)))
 		return false
-	new Float:me[3], Float:o[3], list[32], guns[32], n, cold, picked, pickedGun
+	new Float:me[3], Float:o[3], list[32], guns[32], n, cold, picked, pickedGun, Float:nearest = 999999.0
 	pev(asker, pev_origin, me)
 	for (new i = 1; i <= MaxClients; i++)
 	{
 		if (i == asker || !is_user_alive(i) || !is_user_bot(i) || get_user_team(i) != team || !cs_get_user_buyzone(i))
 			continue
 		new gun = want ? (user_has_weapon(i, want) ? want : 0) : primary_of(i)
-		// rich: it can buy the same again and still have some left
-		if (!gun || cs_get_user_money(i) < gun_price(gun) + 1500)
+		// rich: it can buy the same again and still have some left (always: the same again)
+		if (!gun || cs_get_user_money(i) < gun_price(gun) + (always ? 0 : 1500))
 			continue
 		pev(i, pev_origin, o)
-		if (get_distance_f(me, o) > 1200.0 || !free_bot(i, false))
+		new Float:d = get_distance_f(me, o)
+		if (d > 1200.0 || !free_bot(i, false) || g_DropFor[i])
 			continue
+		// gm_botchat_obey 3: the nearest one that can
+		if (always)
+		{
+			if (d < nearest)
+			{
+				nearest = d
+				picked = i
+				pickedGun = gun
+			}
+			continue
+		}
 		// asked by name: it gives (a cold one still says no)
 		if (i == prefer && warmth(i) != 0)
 		{
