@@ -801,12 +801,19 @@ public plugin_init()
 
 new Float:g_RoundLiveAt      // freeze time ended then (everyone's still in spawn just after)
 
+public task_rules_round()
+{
+	rules_round()
+}
+
 public ev_round_live()
 {
 	g_Freeze = false
 	g_GameStamp++
 	g_RoundLiveAt = get_gametime()
 	start_waiting_requests()
+	rules_round()
+	favors_round()
 }
 
 new Float:g_DefuseAt[33], Float:g_PlantAt[33]
@@ -3746,6 +3753,8 @@ public ev_newround()
 	g_LastRound = get_gametime()
 	g_Round++
 	arrayset(g_RoundKills, 0, sizeof g_RoundKills)
+	// (the rules agreed for this round: "pistols only next round")
+	set_task(0.5, "task_rules_round")
 	arrayset(g_Streaked, false, sizeof g_Streaked)
 	g_BombPlanted = g_BombDropped = false
 	g_BombPlace[0] = g_SeenPlace[1][0] = g_SeenPlace[2][0] = 0
@@ -3839,6 +3848,7 @@ public ev_death()
 	note_event(killer, victim, weapon, hs != 0)
 	if (is_user_bot(victim))
 		req_clear(victim)
+	death_orders(killer, victim)
 
 	if (killer < 1 || killer > MaxClients || killer == victim)
 	{
@@ -5665,7 +5675,23 @@ resolve_state(section[], len, human, bot)
 		if (!g_CtxPlace[0])
 			copy(section, len, "r_where_unknown")
 		else
+		{
 			ago_text(now - at, g_CtxAgo, charsmax(g_CtxAgo))
+			// the last one: where, and roughly how hurt ("b, hes low")
+			new last, alive
+			for (new i = 1; i <= MaxClients; i++)
+				if (is_user_alive(i) && (t == 1 || t == 2) && get_user_team(i) == 3 - t)
+				{
+					alive++
+					last = i
+				}
+			if (alive == 1 && last)
+			{
+				new hp = get_user_health(last)
+				copy(g_CtxHp, charsmax(g_CtxHp), hp <= 35 ? "low" : hp < 85 ? "hurt" : "full")
+				copy(section, len, "r_where_last")
+			}
+		}
 	}
 	else if (equal(section, "r_whokilled"))
 	{
@@ -6003,8 +6029,18 @@ enum
 	I_CIRCLE, I_DANCE, I_LOOK, I_LINEUP, I_SAYHI,
 	// "shoot each other", "do something crazy", "conga line" (arg: who it follows), "shoot that"
 	// (where the person aims, or someone named), "you two stick together" (arg: the one it sticks with)
-	I_SHOOTEACH, I_CRAZY, I_CONGA, I_SHOOT, I_PAIR
+	I_SHOOTEACH, I_CRAZY, I_CONGA, I_SHOOT, I_PAIR,
+	// "trade me", "boost me", "cover me while i plant", "knife fight me", "pistols only next round"
+	// (arg: the rule), "hide and seek", "bow to the mvp", "guns on the floor", "teach me a spot",
+	// "race me to b" (arg: where), "roast lamb", "say something nice about lamb"
+	I_TRADE, I_BOOST, I_GUARD, I_DUEL, I_RULE, I_HIDESEEK, I_BOW, I_GUNPILE, I_TEACH, I_RACE, I_ROAST, I_PRAISE
 }
+#define RULE_PISTOL 1
+#define RULE_AWP 2
+#define RULE_DEAGLE 3
+#define RULE_KNIFE 4
+#define RULE_SCOUT 5
+#define RULE_SHOTGUN 6
 
 // where a request is about: a bomb site, mid, where the person aims, the hostages, a place
 // someone has stood in, the person
@@ -6030,6 +6066,27 @@ new bool:g_BombHand[33]                     // the carrier said yes to coming al
 new g_BombNoFor[33], Float:g_BombNoAt[33]   // who the carrier last said "cant, i have the bomb" to, and when
 new Float:g_ReqUntil[33], bool:g_ReqTillPlant[33], g_ReqKeep[33]   // a timed order: till when (0 none), "till the plant", kept up every 20 s
 new Float:g_LineSecs                        // the time asked on the line being read ("for 2 minutes"), 0 none
+#define TASK_BOOST 9220
+#define TASK_GUARD 9260
+#define TASK_DUEL 9300                    // the duel's tick (one at a time)
+#define TASK_SEEK 9301                    // hide and seek's tick (one at a time)
+#define TASK_RACE 9302                    // the race's tick (one at a time)
+#define TASK_SWING 9310                   // "wait for me, dont peek": watching the person swing (+ person)
+#define TASK_TEACH 9350
+#define TASK_PILE 9390
+#define TASK_FAKENADE 9430
+#define TASK_CLAN 9470
+
+new g_Grudge[33][33]                      // [bot][person]: the round its grudge lasts till ("not after what you said")
+new bool:g_Owe[33][33]                    // [bot][person]: it did them a favor, they owe it one
+new g_CockyRound[33]                      // the round it last went off (4+ kills): cocky into the next
+new bool:g_Swing[33]                      // holding for someone till they swing ("dont peek, wait for me")
+new Float:g_SwingFrom[33][3], Float:g_SwingUntil[33]
+new g_DuelBot, g_DuelHuman, Float:g_DuelUntil, g_DuelFans[4], g_DuelNFans
+new g_Seeker, g_SeekBy, Float:g_SeekUntil, Float:g_SeekGoAt, bool:g_SeekTeam
+new g_RaceBot, g_RaceHuman, Float:g_RaceTo[3], Float:g_RaceUntil
+new g_Rule[33], g_RuleRound[33]
+new g_TeachLines[33][2][96]
 #define ORDER_ROUND -1.0
 #define ORDER_STOP -2.0
 #define ORDER_PLANT -3.0
@@ -7074,6 +7131,9 @@ Float:buyfor_heard(id, to, csw, Float:extra)
 		trace_add(g_TrDecision, charsmax(g_TrDecision), "already")
 		return 0.5
 	}
+	// ("buy me this", "gift me a skin": the gun in their hands)
+	if (!csw)
+		csw = get_user_weapon(id)
 	new price = gun_price(csw)
 	new Float:bt = get_cvar_float("mp_buytime") * 60.0
 	new bool:buytime = g_Freeze || get_gametime() - g_RoundLiveAt < bt
@@ -7121,9 +7181,12 @@ Float:buyfor_heard(id, to, csw, Float:extra)
 		// (gm_botchat_obey 3: the first one that can, does)
 		if (obey_always())
 			p = 1.0
+		if (grudge(b, id))
+			p = 0.0
 		if (random_float(0.0, 1.0) < p)
 		{
 			g_BuyForRound[id] = g_Round
+			g_Owe[b][id] = true
 			server_cmd("ls_bot %d buyfor %d %d", b, id, csw)
 			trace_bot(b)
 			if (!g_WasBusy[b] && random_float(0.0, 1.0) < say_yes_odds(0.8 * floatmax(talk_rate(b), 0.5), to != 0))
@@ -7517,6 +7580,7 @@ Float:util_heard(id, to, packed, const place[], Float:extra)
 	data[3] = floatround(at[2])
 	remove_task(TASK_UTIL + bot)
 	set_task(extra + (kind == 1 ? random_float(0.9, 1.4) : random_float(0.3, 0.8)), "task_util_throw", TASK_UTIL + bot, data, 4)
+	g_Owe[bot][id] = true
 	trace_add(g_TrDecision, charsmax(g_TrDecision), "throw")
 	return 2.0
 }
@@ -7629,6 +7693,18 @@ clause_intent(id, const c[], &arg, place[], plen)
 			|| word_in(c, "near them") || word_in(c, "near us")) ? SPOT_HUMAN : SPOT_NONE
 		return I_PLANT
 	}
+	// "throw your guns on the floor, party": a gun pile
+	static const PILE[][] = { "guns on the floor", "throw your guns", "drop your guns", "weapon pile", "gun pile", "drop all your guns",
+		"guns on the ground", "throw your weapons" }
+	if (any_in(c, PILE, sizeof PILE))
+		return I_GUNPILE
+	// "gift me a skin", "buy me this": the gun they hold, bought for them
+	static const GIFT[][] = { "buy me this", "gift me", "get me this", "buy me one of these", "buy me a skin", "buy me that" }
+	if (any_in(c, GIFT, sizeof GIFT))
+	{
+		arg = 0
+		return I_BUYFOR
+	}
 	// "drop pls", "drop me an ak", "can u drop" (not "did they drop the awp?")
 	static const DROPS[][] = { "drop me", "can you drop", "could you drop", "someone drop", "anyone drop", "pls drop", "please drop",
 		"drop please", "drop pls", "need a drop", "drop plz" }
@@ -7719,6 +7795,54 @@ clause_intent(id, const c[], &arg, place[], plen)
 	}
 	if (phrase_is(c, "your position") || phrase_is(c, "your pos") || phrase_is(c, "position"))
 		return I_WHEREYOU
+	// teamwork and the rest of the social ones
+	static const TRADES[][] = { "trade me", "trade frag me", "trade for me", "refrag me", "trade kill me", "trade my death" }
+	if (any_in(c, TRADES, sizeof TRADES))
+		return I_TRADE
+	static const BOOSTS[][] = { "boost me", "give me a boost", "can you boost", "need a boost", "be my boost", "boost me up" }
+	if (any_in(c, BOOSTS, sizeof BOOSTS))
+		return I_BOOST
+	static const GUARDS[][] = { "cover me while", "cover me i plant", "cover me im planting", "cover me im defusing", "cover the plant",
+		"cover the defuse", "guard me while", "watch me plant", "cover me i defuse", "protect me while", "cover me when i" }
+	if (any_in(c, GUARDS, sizeof GUARDS))
+		return I_GUARD
+	static const DUELS[][] = { "knife fight", "knife me", "knife duel", "knife 1v1", "duel me", "1v1 me knife", "1v1 knife" }
+	if (any_in(c, DUELS, sizeof DUELS))
+		return I_DUEL
+	static const RULES[][] = { "pistols only", "pistol only", "awp only", "on the awp", "deagle only", "deags only", "knives only",
+		"knife only", "scouts only", "scout only", "shotguns only", "shotgun only" }
+	static const RULEV[] = { RULE_PISTOL, RULE_PISTOL, RULE_AWP, RULE_AWP, RULE_DEAGLE, RULE_DEAGLE, RULE_KNIFE, RULE_KNIFE, RULE_SCOUT,
+		RULE_SCOUT, RULE_SHOTGUN, RULE_SHOTGUN }
+	for (new i = 0; i < sizeof RULES; i++)
+		if (word_in(c, RULES[i]))
+		{
+			arg = RULEV[i]
+			return I_RULE
+		}
+	static const SEEK[][] = { "hide and seek", "hide n seek", "hide seek", "hide an seek", "hideandseek" }
+	if (any_in(c, SEEK, sizeof SEEK))
+		return I_HIDESEEK
+	static const BOWS[][] = { "bow to", "bow down", "worship the", "praise the mvp", "salute the", "bow for" }
+	if (any_in(c, BOWS, sizeof BOWS))
+		return I_BOW
+	static const TEACH[][] = { "teach me a spot", "show me a spot", "show me a nade", "teach me a nade", "show me a smoke", "teach me a smoke",
+		"show me a boost", "teach me something", "show me a lineup", "teach me a lineup", "any good spots", "teach me a trick" }
+	if (any_in(c, TEACH, sizeof TEACH))
+		return I_TEACH
+	static const RACES[][] = { "race me", "race to", "lets race", "race you" }
+	if (any_in(c, RACES, sizeof RACES))
+	{
+		new probe[160], spot
+		formatex(probe, charsmax(probe), "go %s", c)
+		arg = goto_target(probe, spot, place, plen) ? spot : 0
+		return I_RACE
+	}
+	static const ROASTS[][] = { "roast", "say something mean", "make fun of", "diss", "trash talk" }
+	if (any_in(c, ROASTS, sizeof ROASTS))
+		return I_ROAST
+	static const NICE[][] = { "say something nice", "compliment", "hype up", "say something good", "be nice to" }
+	if (any_in(c, NICE, sizeof NICE))
+		return I_PRAISE
 	// "shoot each other", "do something crazy", "conga line", "get in a line behind me", "shoot
 	// that", "you two stick together"
 	static const EACH[][] = { "shoot each other", "shoot eachother", "kill each other", "shoot one another", "shoot at each other" }
@@ -7740,7 +7864,7 @@ clause_intent(id, const c[], &arg, place[], plen)
 	if (any_in(c, PAIRS, sizeof PAIRS))
 		return I_PAIR
 	// the silly ones: a dance, a look, a line, a hello
-	static const DANCES[][] = { "dance", "do a dance", "show me your moves", "show your moves", "bust a move", "party time", "twerk", "boogie" }
+	static const DANCES[][] = { "dance", "do a dance", "celebrate", "show me your moves", "show your moves", "bust a move", "party time", "twerk", "boogie" }
 	if (any_in(c, DANCES, sizeof DANCES) && !word_in(c, "nice") && !word_in(c, "dancing"))
 		return I_DANCE
 	static const LOOKS[][] = { "look at me", "look here", "face me", "look this way", "look my way", "look over here", "eyes on me" }
@@ -7976,6 +8100,8 @@ parse_intents(id, const msg[], list[3], args[3], places[3][32], targets[3][4], n
 	copy(rest, charsmax(rest), msg)
 	strip_duration(rest, charsmax(rest))
 	replace_string(rest, charsmax(rest), " up and down", " updown")
+	replace_string(rest, charsmax(rest), "hide and seek", "hideandseek")
+	replace_string(rest, charsmax(rest), "hide & seek", "hideandseek")
 	replace_string(rest, charsmax(rest), " and ", ",")
 	replace_string(rest, charsmax(rest), " then ", ",")
 	replace_string(rest, charsmax(rest), "&", ",")
@@ -8094,7 +8220,8 @@ bool:heard_intents(id, const msg[], to, bool:team, bool:typed)
 		g_WasBusy[b] = is_user_connected(b) && is_user_bot(b) && named_busy(b, now)
 	static const INAME[][] = { "none", "money", "gun", "whohas", "hp", "left", "seen", "whereyou", "bomb", "sure", "kills", "armor", "theirs", "info",
 		"drop", "release", "follow", "hold", "goto", "come", "spray", "jump", "crouch", "kys", "plant", "givebomb",
-		"buycall", "util", "fake", "defuse", "buyfor", "circle", "dance", "look", "lineup", "sayhi", "shooteach", "crazy", "conga", "shoot", "pair" }
+		"buycall", "util", "fake", "defuse", "buyfor", "circle", "dance", "look", "lineup", "sayhi", "shooteach", "crazy", "conga", "shoot", "pair",
+		"trade", "boost", "guard", "duel", "rule", "hideseek", "bow", "gunpile", "teach", "race", "roast", "praise" }
 	new Float:extra = 0.0, handled
 	for (new k = 0; k < n; k++)
 	{
@@ -8807,7 +8934,8 @@ bool:req_target(human, spot, const place[], Float:out[3], label[], len)
 bool:fun_request(it)
 {
 	return it == I_SPRAY || it == I_JUMP || it == I_CROUCH || it == I_KYS || it == I_CIRCLE || it == I_DANCE || it == I_LOOK
-		|| it == I_LINEUP || it == I_SAYHI || it == I_SHOOTEACH || it == I_CRAZY || it == I_CONGA
+		|| it == I_LINEUP || it == I_SAYHI || it == I_SHOOTEACH || it == I_CRAZY || it == I_CONGA || it == I_DUEL || it == I_RULE
+		|| it == I_HIDESEEK || it == I_BOW || it == I_GUNPILE || it == I_RACE
 }
 
 // How a bot does a silly thing it was asked: a goofy one, a kid or a troll overdoes it (1.6),
@@ -8896,6 +9024,13 @@ Float:req_odds(bot, human, it, bool:named)
 		p += 0.2
 	new m = lobby_mood()
 	p += m == 2 ? -0.1 : m == 0 ? 0.05 : 0.0
+	// moods carried over: a team on a losing streak listens less; one that just went off is cocky
+	// (up for the silly stuff, a bit less for orders)
+	new bt = get_user_team(bot)
+	if ((bt == 1 || bt == 2) && g_LoseRun[bt] >= 3)
+		p -= 0.08
+	if (g_CockyRound[bot] && g_Round - g_CockyRound[bot] <= 1)
+		p += fun ? 0.15 : -0.05
 	// its job in the round right now: the AWPer holding an angle, the lurker off on its own, the
 	// one in the team's push won't drop it for a dance or a "come here"; in freeze time or with
 	// the round over, anyone's up for it
@@ -9121,6 +9256,12 @@ req_decide(bot, human, it, bool:named, section[], len)
 	}
 	if (bot_afk(bot))
 		return REQ_NOPE
+	// still sore at them ("not after what you said")
+	if (grudge(bot, human) && it != I_RELEASE)
+	{
+		copy(section, len, "r_req_grudge")
+		return REQ_NO
+	}
 	if (in_combat(bot) || bot_target(bot))
 	{
 		copy(section, len, "r_req_busy")
@@ -9128,7 +9269,8 @@ req_decide(bot, human, it, bool:named, section[], len)
 	}
 	// nothing with the bomb down (but going to defuse it), or in its hands (a hold in freeze
 	// time too: it'd stand there with the bomb once the round starts)
-	if (g_BombPlanted && it != I_SPRAY && !(it == I_GOTO && g_ReqBomb && get_user_team(bot) == 2))
+	// (a rule for next round isn't about now)
+	if (g_BombPlanted && it != I_SPRAY && it != I_RULE && !(it == I_GOTO && g_ReqBomb && get_user_team(bot) == 2))
 	{
 		copy(section, len, "r_req_planted")
 		return REQ_NOPE
@@ -9194,6 +9336,16 @@ req_section(it, out[], len)
 		case I_CONGA: copy(out, len, "r_req_conga")
 		case I_SHOOT: copy(out, len, "r_req_shoot")
 		case I_PAIR: copy(out, len, "r_req_pair")
+		case I_TRADE: copy(out, len, "r_req_trade")
+		case I_BOOST: copy(out, len, "r_req_boost")
+		case I_GUARD: copy(out, len, "r_req_guard")
+		case I_DUEL: copy(out, len, "r_req_duel")
+		case I_RULE: copy(out, len, "r_req_rule")
+		case I_HIDESEEK: copy(out, len, "r_req_hideseek")
+		case I_BOW: copy(out, len, "r_req_bow")
+		case I_GUNPILE: copy(out, len, "r_req_gunpile")
+		case I_TEACH: copy(out, len, "r_req_teach")
+		case I_RACE: copy(out, len, "r_req_race")
 		case I_PLANT: copy(out, len, "r_plant_ok")
 		case I_GIVEBOMB: copy(out, len, "r_givebomb_ok")
 		default: copy(out, len, "r_req_ok")
@@ -9303,6 +9455,11 @@ req_clear(bot)
 	remove_task(TASK_FIRE + bot)
 	remove_task(TASK_FOLLOWON + bot)
 	remove_task(TASK_CRAZY + bot)
+	remove_task(TASK_BOOST + bot)
+	remove_task(TASK_GUARD + bot)
+	remove_task(TASK_TEACH + bot)
+	remove_task(TASK_PILE + bot)
+	g_Swing[bot] = false
 }
 
 // Does it (the target, if any, is in g_ReqTo[bot] already)
@@ -9362,6 +9519,12 @@ req_do(bot, human, it, arg)
 		case I_SHOOT: shoot_fire(bot, g_ShootAtEnt[bot], g_ShootAtPt[bot], 0.6, false)
 		case I_CRAZY: crazy_do(bot, human)
 		case I_CONGA, I_PAIR: follow_on(bot)
+		case I_TRADE: trade_go(bot, human)
+		case I_BOOST: boost_go(bot, human)
+		case I_GUARD: guard_go(bot, human, arg)
+		case I_BOW: bow_go(bot, human)
+		case I_GUNPILE: pile_go(bot, human)
+		case I_TEACH: teach_go(bot, human)
 	}
 }
 
@@ -10388,6 +10551,786 @@ public task_req_timer(tid)
 	}
 }
 
+// ---- teamwork, social and fun asks (batch 3): trade me, boost me, cover me while i plant,
+// knife fight, rules for a round, hide and seek, bow to the MVP, gun pile, teach me a spot,
+// race me, roast / say something nice; grudges, favors owed, cocky and tilted moods, clans ----
+
+
+// Holds a grudge against this person still (and it isn't "always" obey)
+bool:grudge(bot, human)
+{
+	return human >= 1 && human <= MaxClients && g_Grudge[bot][human] >= g_Round && get_pcvar_num(g_pObey) < 3
+}
+
+// A person's line to a bot: an insult starts a grudge for a few rounds (and a clanmate sticks
+// up for it); "sorry raj" ends it
+note_grudge(id, to, const msg[], const section[])
+{
+	if (!to || !is_user_bot(to) || is_user_bot(id))
+		return
+	if (word_in(msg, "sorry") || word_in(msg, "my bad") || word_in(msg, "apologies") || word_in(msg, "sry"))
+	{
+		if (g_Grudge[to][id] >= g_Round)
+		{
+			g_Grudge[to][id] = 0
+			answer_soon(to, "r_grudge_ok", id, false, 0.5)
+		}
+		return
+	}
+	if (!(toxic_section(section) || equal(section, "r_trash") || equal(section, "r_noob") || equal(section, "r_ez") || equal(section, "r_crude")
+		|| equal(section, "r_tease")))
+		return
+	g_Grudge[to][id] = g_Round + random_num(2, 4)
+	// a clanmate sticks up for it
+	for (new b = 1; b <= MaxClients; b++)
+		if (b != to && is_user_connected(b) && is_user_bot(b) && clanmates(b, to) && !g_AiState[b] && random_num(0, 1))
+		{
+			short_name(to, g_CtxCarrier, charsmax(g_CtxCarrier))
+			answer(b, "r_clan_defend", id, false, random_float(1.5, 3.0))
+			g_CtxCarrier[0] = 0
+			break
+		}
+}
+
+// Round start: one it did a favor asks for one back now and then ("u owe me one, drop?"); a
+// clanmate pair sticks together some rounds
+favors_round()
+{
+	for (new b = 1; b <= MaxClients; b++)
+	{
+		if (!is_user_alive(b) || !is_user_bot(b))
+			continue
+		for (new h = 1; h <= MaxClients; h++)
+		{
+			if (!g_Owe[b][h] || !is_user_alive(h) || is_user_bot(h) || get_user_team(h) != get_user_team(b))
+				continue
+			if (cs_get_user_money(b) < 2000 && cs_get_user_money(h) >= 4000 && random_num(0, 1))
+			{
+				g_Owe[b][h] = false
+				answer_soon(b, "r_favor_drop", h, true, random_float(2.0, 5.0))
+			}
+			else if (random_num(1, 100) <= 12)
+			{
+				g_Owe[b][h] = false
+				answer_soon(b, "r_favor_cover", h, true, random_float(8.0, 20.0))
+			}
+		}
+	}
+	if (puppets_ok() && !match_like() && !teams_off())
+		set_task(4.0, "task_clan_pairs", TASK_CLAN)
+}
+
+public task_clan_pairs()
+{
+	for (new b = 1; b <= MaxClients; b++)
+	{
+		if (!is_user_alive(b) || !is_user_bot(b) || g_ReqAct[b] || random_num(1, 100) > 25)
+			continue
+		for (new m = 1; m <= MaxClients; m++)
+			if (m != b && is_user_alive(m) && is_user_bot(m) && get_user_team(m) == get_user_team(b) && clanmates(b, m))
+			{
+				server_cmd("ls_bot %d follow %d 30", b, m)
+				break
+			}
+	}
+}
+
+// The player named after a word ("roast lamb", "something nice about raj"), 0 none
+named_after(id, const word[], not = 0)
+{
+	new m[128]
+	copy(m, charsmax(m), g_HumanMsg)
+	strtolower(m)
+	new at = contain(m, word)
+	if (at < 0)
+		return 0
+	new best, score
+	for (new i = 1; i <= MaxClients; i++)
+	{
+		if (i == not || i == id || !is_user_connected(i))
+			continue
+		new sc = name_score(m[at + strlen(word)], i)
+		if (sc > score)
+		{
+			score = sc
+			best = i
+		}
+	}
+	return score >= 2 ? best : 0
+}
+
+// "roast lamb", "raj say something nice about lamb": banter about someone, on demand (the
+// written line; with the model on it writes it, as any other answer)
+Float:roast_heard(id, to, it, bool:team, Float:extra)
+{
+	new target = named_after(id, it == I_ROAST ? "roast" : "about", to)
+	if (!target)
+		target = named_after(id, it == I_ROAST ? "of" : "nice", to)
+	new low[128]
+	copy(low, charsmax(low), g_HumanMsg)
+	strtolower(low)
+	if (!target && (word_in(low, "me") || word_in(low, "myself")))
+		target = id
+	new speaker = to && is_user_connected(to) && can_answer(to, id) ? to : 0
+	if (!speaker)
+		speaker = talker_mate(id)
+	if (!speaker || speaker == target)
+		return 0.0
+	trace_bot(speaker)
+	if (!target)
+	{
+		answer_soon(speaker, "r_req_where", id, team, extra)
+		return 1.5
+	}
+	short_name(target, g_CtxCarrier, charsmax(g_CtxCarrier))
+	// (one with a grudge against them, or a clanmate asked to roast its own: in character)
+	new sec[24]
+	if (it == I_ROAST && clanmates(speaker, target))
+		copy(sec, charsmax(sec), "r_roast_clan")
+	else if (it == I_PRAISE && target >= 1 && target <= MaxClients && g_Grudge[speaker][target] >= g_Round)
+		copy(sec, charsmax(sec), "r_req_grudge")
+	else
+		copy(sec, charsmax(sec), it == I_ROAST ? "r_roast" : "r_praise")
+	answer(speaker, sec, target == id ? id : target, team, extra + 0.4)
+	g_CtxCarrier[0] = 0
+	trace_add(g_TrDecision, charsmax(g_TrDecision), sec)
+	return 2.0
+}
+
+// "trade me": shadows them (the brain's shadow, else a follow) and goes for whoever kills them
+trade_go(bot, human)
+{
+	if (brain_cvar("bot_ls_shadow"))
+		server_cmd("ls_bot %d shadow %d 60", bot, human)
+	else
+		server_cmd("ls_bot %d follow %d 30", bot, human)
+}
+
+// Someone died: the bots trading them go for the killer; a duel or a race may be over
+death_orders(killer, victim)
+{
+	if (killer >= 1 && killer <= MaxClients && killer != victim)
+		for (new b = 1; b <= MaxClients; b++)
+			if (is_user_alive(b) && is_user_bot(b) && g_ReqAct[b] == I_TRADE && g_ReqFor[b] == victim && get_user_team(killer) != get_user_team(b))
+			{
+				server_cmd("ls_bot %d release bc", b)
+				server_cmd("ls_bot %d enemy %d 8", b, killer)
+				answer_soon(b, "r_trade_go", victim, true, 0.3)
+				req_clear(b)
+			}
+	if (g_DuelBot && (victim == g_DuelBot || victim == g_DuelHuman))
+		duel_end(victim == g_DuelBot ? g_DuelHuman : g_DuelBot)
+	if (killer >= 1 && killer <= MaxClients && is_user_bot(killer) && g_RoundKills[killer] >= 4)
+		g_CockyRound[killer] = g_Round
+}
+
+// "boost me": over to them, then crouched still so they can jump on its head (the brain's
+// boost, else a crouch and a freeze once it's there); 25 s, or till "stop"
+boost_go(bot, human)
+{
+	if (brain_cvar("bot_ls_boost"))
+	{
+		server_cmd("ls_bot %d boost %d 25", bot, human)
+		return
+	}
+	new Float:o[3]
+	pev(human, pev_origin, o)
+	server_cmd("ls_bot %d goto %.0f %.0f %.0f 0 0 bc", bot, o[0], o[1], o[2])
+	g_FollowLeft[bot] = 40
+	remove_task(TASK_BOOST + bot)
+	set_task(0.5, "task_boost", TASK_BOOST + bot, _, _, "b")
+}
+
+public task_boost(tid)
+{
+	new bot = tid - TASK_BOOST, human = g_ReqFor[bot]
+	if (!is_user_alive(bot) || g_ReqAct[bot] != I_BOOST || human < 1 || human > MaxClients || !is_user_alive(human) || --g_FollowLeft[bot] < 0)
+	{
+		remove_task(tid)
+		return
+	}
+	if (entity_dist(bot, human) < 80.0)
+	{
+		remove_task(tid)
+		server_cmd("ls_bot %d crouch 25", bot)
+		server_cmd("ls_bot %d freeze 25", bot)
+	}
+}
+
+Float:entity_dist(a, b)
+{
+	new Float:x[3], Float:y[3]
+	pev(a, pev_origin, x)
+	pev(b, pev_origin, y)
+	return get_distance_f(x, y)
+}
+
+// "cover me while i plant": round them, each facing out (slot: its spot on the ring)
+guard_go(bot, human, slot)
+{
+	new Float:them[3], Float:p[3], Float:out[3]
+	pev(human, pev_origin, them)
+	new Float:a = float(max(slot, 1) - 1) * 1.5708 + random_float(-0.3, 0.3)
+	p[0] = them[0] + floatcos(a, radian) * 140.0
+	p[1] = them[1] + floatsin(a, radian) * 140.0
+	p[2] = them[2] + 16.0
+	if (!walkable_near(p, them, out))
+		out = them
+	g_ReqTo[bot] = out
+	server_cmd("ls_bot %d goto %.0f %.0f %.0f 0 15 bc", bot, out[0], out[1], out[2])
+	remove_task(TASK_GUARD + bot)
+	set_task(2.5, "task_guard_face", TASK_GUARD + bot)
+}
+
+public task_guard_face(tid)
+{
+	new bot = tid - TASK_GUARD, human = g_ReqFor[bot]
+	if (!is_user_alive(bot) || g_ReqAct[bot] != I_GUARD || human < 1 || human > MaxClients || !is_user_alive(human))
+		return
+	new Float:me[3], Float:them[3], Float:at[3]
+	pev(bot, pev_origin, me)
+	pev(human, pev_origin, them)
+	for (new i = 0; i < 2; i++)
+		at[i] = me[i] + (me[i] - them[i]) * 4.0
+	at[2] = me[2] + 40.0
+	server_cmd("ls_bot %d lookat %.0f %.0f %.0f 12", bot, at[0], at[1], at[2])
+}
+
+// "fake b with the nades": the ones faking throw what they have at the site on the way
+public task_fake_nades(tid)
+{
+	new bot = tid - TASK_FAKENADE
+	if (!is_user_alive(bot) || g_ReqAct[bot] != I_GOTO || fighting(bot))
+		return
+	new Float:p[3]
+	p = g_ReqTo[bot]
+	static const KIND[][] = { "smoke", "flash", "he" }
+	static const CSW[] = { CSW_SMOKEGRENADE, CSW_FLASHBANG, CSW_HEGRENADE }
+	for (new i = 0; i < 3; i++)
+		if (user_has_weapon(bot, CSW[i]))
+		{
+			server_cmd("ls_bot %d throw %s %.0f %.0f %.0f", bot, KIND[i], p[0], p[1], p[2])
+			break
+		}
+}
+
+// "dont peek, wait for me": held till they swing (move off, or shoot), then it swings with them
+swing_watch(human)
+{
+	pev(human, pev_origin, g_SwingFrom[human])
+	g_SwingUntil[human] = get_gametime() + 40.0
+	remove_task(TASK_SWING + human)
+	set_task(0.3, "task_swing", TASK_SWING + human, _, _, "b")
+}
+
+public task_swing(tid)
+{
+	new human = tid - TASK_SWING
+	if (!is_user_alive(human) || get_gametime() > g_SwingUntil[human])
+	{
+		remove_task(tid)
+		return
+	}
+	new Float:o[3]
+	pev(human, pev_origin, o)
+	if (get_distance_f(o, g_SwingFrom[human]) < 180.0 && !(pev(human, pev_button) & IN_ATTACK))
+		return
+	remove_task(tid)
+	new said
+	for (new b = 1; b <= MaxClients; b++)
+		if (g_Swing[b] && is_user_alive(b) && g_ReqFor[b] == human && g_ReqAct[b] == I_HOLD)
+		{
+			g_Swing[b] = false
+			req_clear(b)
+			server_cmd("ls_bot %d release bc", b)
+			server_cmd("ls_bot %d goto %.0f %.0f %.0f 0 0 bc", b, o[0], o[1], o[2])
+			if (!said++)
+				answer_soon(b, "r_req_swing", human, true, 0.2)
+		}
+}
+
+// "knife fight me": one bot, knife only, after them (the brain's duel, else a knife and its own
+// chase); the rest gather round and cheer or heckle; over when one dies, at 60 s, or "stop"
+Float:duel_heard(id, to, bool:team, Float:extra)
+{
+	if (g_DuelBot || !alive_asker(id) || !puppets_ok())
+	{
+		trace_add(g_TrDecision, charsmax(g_TrDecision), "duel on already")
+		return g_DuelBot ? 1.0 : -1.0
+	}
+	new list[2]
+	if (!team_poll(id, to, I_DUEL, list, 1, team, extra, false))
+		return 1.5
+	new bot = list[0]
+	g_DuelBot = bot
+	g_DuelHuman = id
+	g_DuelUntil = get_gametime() + 60.0
+	req_set(bot, id, I_DUEL, 0, "", team, false, false, 1)
+	if (brain_cvar("bot_ls_duel"))
+		server_cmd("ls_bot %d duel %d 60", bot, id)
+	else
+		server_cmd("ls_bot %d knifeonly 60", bot)
+	// the crowd: up to four round them
+	new done[33], nd
+	done[nd++] = bot
+	g_DuelNFans = 0
+	new Float:c[3]
+	pev(id, pev_origin, c)
+	for (new k = 0; k < 4; k++)
+	{
+		new f = nearest_mate(id, done, nd)
+		if (!f || entity_dist(f, id) > 1500.0 || fighting(f))
+			break
+		done[nd++] = f
+		g_DuelFans[g_DuelNFans++] = f
+		new Float:p[3], Float:out[3], Float:a = float(k) * 1.57 + 0.8
+		p[0] = c[0] + floatcos(a, radian) * 280.0
+		p[1] = c[1] + floatsin(a, radian) * 280.0
+		p[2] = c[2] + 16.0
+		if (walkable_near(p, c, out))
+			server_cmd("ls_bot %d goto %.0f %.0f %.0f 0 30 bc", f, out[0], out[1], out[2])
+	}
+	remove_task(TASK_DUEL)
+	set_task(0.4, "task_duel", TASK_DUEL, _, _, "b")
+	return 2.0
+}
+
+public task_duel()
+{
+	new bot = g_DuelBot, human = g_DuelHuman
+	if (!bot || !is_user_alive(bot) || !is_user_alive(human) || g_ReqAct[bot] != I_DUEL || get_gametime() > g_DuelUntil || g_RoundOver)
+	{
+		duel_end(0)
+		return
+	}
+	if (!brain_cvar("bot_ls_duel"))
+	{
+		new Float:o[3]
+		pev(human, pev_origin, o)
+		if (entity_dist(bot, human) < 75.0)
+		{
+			server_cmd("ls_bot %d lookent %d 0.6", bot, human)
+			server_cmd("ls_bot %d fire 0.3", bot)
+		}
+		else
+			server_cmd("ls_bot %d goto %.0f %.0f %.0f 0 0 bc", bot, o[0], o[1], o[2])
+	}
+	// the crowd now and then
+	if (g_DuelNFans && random_num(1, 100) <= 4)
+	{
+		new f = g_DuelFans[random(g_DuelNFans)]
+		if (is_user_alive(f))
+			answer_soon(f, random_num(0, 1) ? "r_duel_cheer" : "r_duel_heckle", human, false, 0.0)
+	}
+}
+
+// The duel's over: the winner (0: nobody) says so, or a fan does
+duel_end(winner)
+{
+	remove_task(TASK_DUEL)
+	new bot = g_DuelBot, human = g_DuelHuman
+	g_DuelBot = g_DuelHuman = 0
+	if (!bot)
+		return
+	if (is_user_connected(bot) && g_ReqAct[bot] == I_DUEL)
+	{
+		if (is_user_alive(bot) && g_Fork)
+			server_cmd("ls_bot %d knifeonly 0", bot)
+		req_clear(bot)
+	}
+	if (winner == bot && is_user_connected(bot))
+		answer_soon(bot, "r_duel_won", human, false, 0.6)
+	else if (winner == human && g_DuelNFans)
+	{
+		new f = g_DuelFans[random(g_DuelNFans)]
+		if (is_user_connected(f))
+			answer_soon(f, "r_duel_human_won", human, false, 0.8)
+	}
+	g_DuelNFans = 0
+}
+
+// "pistols only next round", "1v1 me on the awp", "knives only": the ones that agree keep to
+// it for that round (the brain's weaponlock, else what can be done: no rifles bought and the
+// one it has dropped, the knife out, the gun picked if it has it)
+Float:rule_heard(id, to, rule, bool:team, Float:extra)
+{
+	if (teams_off() && !to)
+		return -1.0
+	new low[128]
+	copy(low, charsmax(low), g_HumanMsg)
+	normalize(low)
+	new bool:next = word_in(low, "next round") || word_in(low, "next")
+	new bool:one = rule == RULE_AWP && (word_in(low, "1v1") || word_in(low, "me"))
+	new list[32]
+	new n = team_poll(id, to, I_RULE, list, one ? 1 : 16, team, extra, !one && !to)
+	for (new i = 0; i < n; i++)
+	{
+		g_Rule[list[i]] = rule
+		g_RuleRound[list[i]] = next ? g_Round + 1 : g_Round
+		if (!next)
+			rule_apply(list[i])
+	}
+	return n ? 2.0 : 1.5
+}
+
+// The rule it agreed to, now (and at the start of the round it was for)
+rule_apply(bot)
+{
+	if (!is_user_alive(bot) || g_RuleRound[bot] != g_Round || !g_Rule[bot])
+		return
+	static const WEAPON[][] = { "", "weapon_usp", "weapon_awp", "weapon_deagle", "weapon_knife", "weapon_scout", "weapon_m3" }
+	new rule = g_Rule[bot]
+	new secs = max(10, floatround(get_cvar_float("mp_roundtime") * 60.0 + get_cvar_float("mp_freezetime")))
+	if (brain_cvar("bot_ls_weaponlock"))
+	{
+		server_cmd("ls_bot %d weaponlock %s %d", bot, rule == RULE_PISTOL ? "pistol" : WEAPON[rule], secs)
+		return
+	}
+	switch (rule)
+	{
+		case RULE_PISTOL:
+		{
+			server_cmd("ls_bot %d buyplan 1", bot)
+			if (primary_csw(bot))
+			{
+				engclient_cmd(bot, "drop")
+			}
+		}
+		case RULE_KNIFE: server_cmd("ls_bot %d knifeonly %d", bot, secs)
+		default:
+		{
+			new name[16]
+			copy(name, charsmax(name), WEAPON[rule])
+			engclient_cmd(bot, name)
+		}
+	}
+}
+
+// Freeze time / the round going live: the rules agreed for this round
+rules_round()
+{
+	for (new b = 1; b <= MaxClients; b++)
+		if (is_user_alive(b) && is_user_bot(b) && g_Rule[b] && g_RuleRound[b] == g_Round)
+			rule_apply(b)
+}
+
+// "lets play hide and seek" (", raj seeks"): the ones that play hide (the brain's hide spots,
+// else somewhere off on their own, crouched); the seeker (the bot named, else the person) - a
+// bot counts down in chat, then looks (the brain's search, else round the hiders' spots). One
+// found says so; over when all are found, the time's up, or the round ends
+Float:hideseek_heard(id, to, bool:team, Float:extra)
+{
+	if (g_Seeker || !puppets_ok() || teams_off())
+		return g_Seeker ? 1.0 : -1.0
+	new seeker = to && is_user_alive(to) ? to : id
+	new list[32]
+	new n = team_poll(id, 0, I_HIDESEEK, list, 10, team, extra, true, seeker)
+	if (!n)
+		return 1.5
+	g_Seeker = seeker
+	g_SeekBy = id
+	g_SeekTeam = team
+	new Float:now = get_gametime()
+	g_SeekUntil = g_LineSecs != 0.0 ? order_until(g_LineSecs, now) : order_until(ORDER_ROUND, now)
+	g_SeekGoAt = now + 12.0
+	for (new i = 0; i < n; i++)
+	{
+		new b = list[i]
+		req_set(b, id, I_HIDESEEK, 0, "", team, false, false, 1)
+		if (brain_cvar("bot_ls_hidespot"))
+			server_cmd("ls_bot %d hide 120", b)
+		else
+		{
+			new Float:p[3]
+			if (spot_off(b, random_float(700.0, 1200.0), p))
+				server_cmd("ls_bot %d goto %.0f %.0f %.0f 0 30 bc", b, p[0], p[1], p[2])
+		}
+	}
+	// a bot seeker counts ("10.. 9.."), frozen meanwhile
+	if (is_user_bot(seeker))
+	{
+		req_set(seeker, id, I_HIDESEEK, 1, "", team, false, false, 1)
+		server_cmd("ls_bot %d freeze 11", seeker)
+		for (new c = 10; c >= 1; c -= (c > 4 ? 3 : 1))
+			queue(seeker, id, fmt("%d..", c), 1, team, float(10 - c) + 0.5, "", true, true)
+		queue(seeker, id, "ready or not here i come", 1, team, 11.0, "", true, true)
+	}
+	remove_task(TASK_SEEK)
+	set_task(0.5, "task_seek", TASK_SEEK, _, _, "b")
+	return 2.0
+}
+
+public task_seek()
+{
+	new seeker = g_Seeker
+	new Float:now = get_gametime()
+	new left
+	for (new b = 1; b <= MaxClients; b++)
+		if (is_user_alive(b) && g_ReqAct[b] == I_HIDESEEK && b != seeker)
+			left++
+	if (!seeker || !is_user_alive(seeker) || now > g_SeekUntil || g_RoundOver || !left)
+	{
+		remove_task(TASK_SEEK)
+		if (seeker && is_user_connected(seeker) && is_user_bot(seeker))
+		{
+			answer_soon(seeker, left ? "r_seek_giveup" : "r_seek_done", g_SeekBy, g_SeekTeam, 0.3)
+			req_clear(seeker)
+		}
+		for (new b = 1; b <= MaxClients; b++)
+			if (is_user_connected(b) && g_ReqAct[b] == I_HIDESEEK)
+			{
+				if (is_user_alive(b) && g_Fork)
+					server_cmd("ls_bot %d release bc", b)
+				req_clear(b)
+			}
+		g_Seeker = 0
+		return
+	}
+	if (now < g_SeekGoAt)
+		return
+	// found: the seeker close by
+	new Float:so[3]
+	pev(seeker, pev_origin, so)
+	new nearest, Float:nd = 99999.0
+	for (new b = 1; b <= MaxClients; b++)
+	{
+		if (b == seeker || !is_user_alive(b) || g_ReqAct[b] != I_HIDESEEK)
+			continue
+		new Float:d = entity_dist(b, seeker)
+		if (d < 150.0)
+		{
+			answer_soon(b, "r_seek_found", seeker, g_SeekTeam, 0.2)
+			if (g_Fork)
+				server_cmd("ls_bot %d release bc", b)
+			req_clear(b)
+			continue
+		}
+		if (d < nd)
+		{
+			nd = d
+			nearest = b
+		}
+	}
+	// a bot seeker looks (the brain's search, else to the nearest one's spot, every few seconds)
+	if (is_user_bot(seeker) && random_num(1, 100) <= 12)
+	{
+		if (brain_cvar("bot_ls_seek"))
+			server_cmd("ls_bot %d seek 20", seeker)
+		else if (nearest)
+		{
+			new Float:o[3]
+			pev(nearest, pev_origin, o)
+			server_cmd("ls_bot %d goto %.0f %.0f %.0f 0 0 bc", seeker, o[0] + random_float(-150.0, 150.0), o[1] + random_float(-150.0, 150.0), o[2])
+		}
+	}
+}
+
+// "bow to the mvp": the round's best (most kills), else whoever asked; a nod down and a crouch
+bow_go(bot, human)
+{
+	new mvp = human, most
+	for (new i = 1; i <= MaxClients; i++)
+		if (i != bot && is_user_connected(i) && g_RoundKills[i] > most)
+		{
+			most = g_RoundKills[i]
+			mvp = i
+		}
+	new Float:at[3]
+	if (!eye_of(mvp, at))
+		return
+	server_cmd("ls_bot %d nod %.0f %.0f %.0f 2.5 0.6", bot, at[0], at[1], at[2])
+	server_cmd("ls_bot %d crouch 2", bot)
+}
+
+// "throw your guns on the floor, party": over to them, the gun dropped on the pile, then a walk
+// over it (whatever it touches it picks up)
+pile_go(bot, human)
+{
+	new Float:c[3], Float:p[3], Float:out[3]
+	pev(human, pev_origin, c)
+	p[0] = c[0] + random_float(-50.0, 50.0)
+	p[1] = c[1] + random_float(-50.0, 50.0)
+	p[2] = c[2] + 16.0
+	if (!walkable_near(p, c, out))
+		out = c
+	g_ReqTo[bot] = out
+	server_cmd("ls_bot %d goto %.0f %.0f %.0f 0 6 bc", bot, out[0], out[1], out[2])
+	g_FollowLeft[bot] = 30
+	remove_task(TASK_PILE + bot)
+	set_task(0.5, "task_pile", TASK_PILE + bot, _, _, "b")
+}
+
+public task_pile(tid)
+{
+	new bot = tid - TASK_PILE
+	if (!is_user_alive(bot) || g_ReqAct[bot] != I_GUNPILE || --g_FollowLeft[bot] < 0)
+	{
+		remove_task(tid)
+		return
+	}
+	new Float:me[3]
+	pev(bot, pev_origin, me)
+	if (get_distance_f(me, g_ReqTo[bot]) > 90.0)
+		return
+	remove_task(tid)
+	if (primary_csw(bot))
+		engclient_cmd(bot, "drop")
+	set_task(random_float(3.5, 5.0), "task_pile_pick", TASK_PILE + bot)
+}
+
+public task_pile_pick(tid)
+{
+	new bot = tid - TASK_PILE
+	if (!is_user_alive(bot) || g_ReqAct[bot] != I_GUNPILE)
+		return
+	new Float:p[3]
+	p = g_ReqTo[bot]
+	server_cmd("ls_bot %d goto %.0f %.0f %.0f 1 2 bc", bot, p[0] + random_float(-60.0, 60.0), p[1] + random_float(-60.0, 60.0), p[2])
+	set_task(4.0, "task_pile_done", TASK_PILE + bot)
+}
+
+public task_pile_done(tid)
+{
+	new bot = tid - TASK_PILE
+	if (is_user_connected(bot) && g_ReqAct[bot] == I_GUNPILE)
+	{
+		answer_soon(bot, "r_pile_got", g_ReqFor[bot], true, 0.3)
+		req_clear(bot)
+	}
+}
+
+// "teach me a spot": one from spots.ini for this map (a place and what to do there): it walks
+// them over and says how; "dont know any here" when the map has none
+teach_go(bot, human)
+{
+	new map[32], path[160], line[256], want[40], n, pick
+	get_mapname(map, charsmax(map))
+	strtolower(map)
+	get_configsdir(path, charsmax(path))
+	add(path, charsmax(path), "/gamemodes/spots.ini")
+	formatex(want, charsmax(want), "[%s]", map)
+	new f = fopen(path, "rt"), bool:in
+	static places[12][32], texts[12][2][96]
+	if (f)
+	{
+		while (!feof(f) && n < sizeof places)
+		{
+			fgets(f, line, charsmax(line))
+			trim(line)
+			if (!line[0] || line[0] == ';')
+				continue
+			if (line[0] == '[')
+			{
+				in = bool:equali(line, want)
+				continue
+			}
+			if (!in)
+				continue
+			new a[32], b[96], c[96], rest[256]
+			strtok2(line, a, charsmax(a), rest, charsmax(rest), '|', TRIM_FULL)
+			strtok2(rest, b, charsmax(b), c, charsmax(c), '|', TRIM_FULL)
+			copy(places[n], 31, a)
+			copy(texts[n][0], 95, b)
+			copy(texts[n][1], 95, c)
+			n++
+		}
+		fclose(f)
+	}
+	new label[32]
+	for (new tries = 0; tries < n; tries++)
+	{
+		pick = random(n)
+		if (req_target(human, SPOT_PLACE, places[pick], g_ReqTo[bot], label, charsmax(label)))
+		{
+			copy(g_TeachLines[bot][0], 95, texts[pick][0])
+			copy(g_TeachLines[bot][1], 95, texts[pick][1])
+			server_cmd("ls_bot %d goto %.0f %.0f %.0f 1 25 bc", bot, g_ReqTo[bot][0], g_ReqTo[bot][1], g_ReqTo[bot][2])
+			answer_soon(bot, "r_teach_go", human, true, 0.3)
+			g_FollowLeft[bot] = 120
+			remove_task(TASK_TEACH + bot)
+			set_task(0.5, "task_teach", TASK_TEACH + bot, _, _, "b")
+			return
+		}
+	}
+	answer_soon(bot, "r_teach_none", human, true, 0.3)
+	req_clear(bot)
+}
+
+public task_teach(tid)
+{
+	new bot = tid - TASK_TEACH, human = g_ReqFor[bot]
+	if (!is_user_alive(bot) || g_ReqAct[bot] != I_TEACH || --g_FollowLeft[bot] < 0)
+	{
+		remove_task(tid)
+		return
+	}
+	new Float:me[3]
+	pev(bot, pev_origin, me)
+	if (get_distance_f(me, g_ReqTo[bot]) > 130.0)
+		return
+	remove_task(tid)
+	queue(bot, human, g_TeachLines[bot][0], 1, true, 0.5 + typing_time(g_TeachLines[bot][0], 1.0, 3.0), "", true, true)
+	if (g_TeachLines[bot][1][0])
+		queue(bot, human, g_TeachLines[bot][1], 1, true, 4.0 + typing_time(g_TeachLines[bot][1], 1.0, 3.0), "", true, true)
+	req_clear(bot)
+}
+
+// "race me to b": the bot sprints there (the brain's sprint, else a run); first within reach
+// wins, and the loser gets it in chat
+Float:race_heard(id, to, arg, const place[], bool:team, Float:extra)
+{
+	if (g_RaceBot || !alive_asker(id) || !puppets_ok())
+		return g_RaceBot ? 1.0 : -1.0
+	new Float:at[3], label[32]
+	if (!arg || !req_target(id, arg, place, at, label, charsmax(label)))
+	{
+		new b = to ? to : nearest_mate(id, "", 0)
+		if (b)
+			answer_soon(b, "r_req_where", id, team, extra)
+		return 1.5
+	}
+	new list[2]
+	if (!team_poll(id, to, I_RACE, list, 1, team, extra, false))
+		return 1.5
+	new bot = list[0]
+	g_RaceBot = bot
+	g_RaceHuman = id
+	g_RaceTo = at
+	g_RaceUntil = get_gametime() + 60.0
+	req_set(bot, id, I_RACE, 0, "", team, false, false, 1)
+	if (brain_cvar("bot_ls_sprint"))
+		server_cmd("ls_bot %d sprint %.0f %.0f %.0f", bot, at[0], at[1], at[2])
+	else
+		server_cmd("ls_bot %d goto %.0f %.0f %.0f 0 5 bc", bot, at[0], at[1], at[2])
+	remove_task(TASK_RACE)
+	set_task(0.3, "task_race", TASK_RACE, _, _, "b")
+	return 2.0
+}
+
+public task_race()
+{
+	new bot = g_RaceBot, human = g_RaceHuman
+	new Float:b[3], Float:h[3]
+	new bool:gone = !bot || !is_user_alive(bot) || !is_user_alive(human) || get_gametime() > g_RaceUntil || g_ReqAct[bot] != I_RACE
+	if (!gone)
+	{
+		pev(bot, pev_origin, b)
+		pev(human, pev_origin, h)
+	}
+	new winner = gone ? 0 : get_distance_f(b, g_RaceTo) < 150.0 ? bot : get_distance_f(h, g_RaceTo) < 150.0 ? human : -1
+	if (winner < 0)
+		return
+	remove_task(TASK_RACE)
+	g_RaceBot = g_RaceHuman = 0
+	if (bot && is_user_connected(bot))
+	{
+		if (winner)
+			answer_soon(bot, winner == bot ? "r_race_won" : "r_race_lost", human, true, 0.3)
+		if (g_ReqAct[bot] == I_RACE)
+			req_clear(bot)
+	}
+}
+
 // "circle around me": over to the person, then a lap or two round them (a run of short gotos
 // on a circle; it stops for a fight, or when they're gone)
 
@@ -10896,6 +11839,16 @@ Float:request(id, to, it, arg, const place[], bool:team, bool:typed, Float:extra
 		return shooteach_heard(id, to, team, extra)
 	if (it == I_PAIR)
 		return pair_heard(id, to, team, typed, extra)
+	if (it == I_DUEL)
+		return duel_heard(id, to, team, extra)
+	if (it == I_RULE)
+		return rule_heard(id, to, arg, team, extra)
+	if (it == I_HIDESEEK)
+		return hideseek_heard(id, to, team, extra)
+	if (it == I_RACE)
+		return race_heard(id, to, arg, place, team, extra)
+	if (it == I_ROAST || it == I_PRAISE)
+		return roast_heard(id, to, it, team, extra)
 	// "raj shoot lamb": lamb is who's shot, not someone told to
 	if (it == I_SHOOT && to && to == shoot_named(id, 0))
 		return 0.0
@@ -11054,7 +12007,7 @@ Float:request(id, to, it, arg, const place[], bool:team, bool:typed, Float:extra
 		req_set(bot, id, it, arg, place, team, say, !g_WasBusy[bot] || get_pcvar_num(g_pLevel) >= 3, 1)
 		req_extras(bot, walk, fakeTo)
 		g_ReqPush[bot] = push
-		if (it == I_LINEUP || it == I_CIRCLE)
+		if (it == I_LINEUP || it == I_CIRCLE || it == I_GUARD)
 			g_ReqArg[bot] = g_LineNext = 1
 		if (it == I_SHOOT)
 		{
@@ -11126,11 +12079,11 @@ Float:request(id, to, it, arg, const place[], bool:team, bool:typed, Float:extra
 	// ones close by; "follow me", "come here" maybe one more. The first one being busy doesn't
 	// stop the rest, and if it didn't take it, the first that does may say so
 	// (the silly ones to the whole team, "everybody dance", "everyone line up": every one may)
-	new bool:teamfun = fun && it != I_KYS && it != I_SPRAY && (it == I_LINEUP || team_asked(g_HumanMsg))
-	if (!to && (it == I_GOTO || it == I_HOLD || it == I_FOLLOW || it == I_COME || teamfun))
+	new bool:teamfun = fun && it != I_KYS && it != I_SPRAY && (it == I_LINEUP || it == I_GUNPILE || team_asked(g_HumanMsg))
+	if (!to && (it == I_GOTO || it == I_HOLD || it == I_FOLLOW || it == I_COME || it == I_GUARD || teamfun))
 	{
 		// (a call to the team: every teammate hears it and decides for itself)
-		new more = (it == I_GOTO || it == I_HOLD || teamfun) ? 31 : (random_float(0.0, 1.0) < 0.35 ? 1 : 0)
+		new more = (it == I_GOTO || it == I_HOLD || teamfun) ? 31 : it == I_GUARD ? 3 : (random_float(0.0, 1.0) < 0.35 ? 1 : 0)
 		// ("can you guys follow me", "everyone come here": the whole team, not one or two)
 		if ((it == I_FOLLOW || it == I_COME) && team_asked(g_HumanMsg))
 			more = 31
@@ -11205,7 +12158,7 @@ Float:request(id, to, it, arg, const place[], bool:team, bool:typed, Float:extra
 			}
 			new bool:sayit = acks < most && (!g_WasBusy[other] || most > 1) && random_float(0.0, 1.0) < (acks ? 0.8 : 0.6)
 			req_set(other, id, it, arg, place, team, sayit, false, 1)
-			if (it == I_LINEUP || it == I_CIRCLE)
+			if (it == I_LINEUP || it == I_CIRCLE || it == I_GUARD)
 				g_ReqArg[other] = ++g_LineNext
 			if (sayit)
 				g_ReqSayDelay[other] = float(acks++) * random_float(1.2, 2.4)
@@ -11223,6 +12176,28 @@ Float:request(id, to, it, arg, const place[], bool:team, bool:typed, Float:extra
 			else
 				req_attempt(other)
 		}
+	}
+	// "fake b with the nades": the ones faking throw what they have at it on the way; "dont peek,
+	// wait for me": held till they swing, then they swing with them
+	new low[128]
+	copy(low, charsmax(low), g_HumanMsg)
+	normalize(low)
+	new bool:nades = fakeTo && (word_in(low, "nade") || word_in(low, "nades") || word_in(low, "util") || word_in(low, "utility")
+		|| word_in(low, "smokes") || word_in(low, "flashes"))
+	new bool:swing = it == I_HOLD && (contain(low, "peek") != -1 || word_in(low, "wait for me") || word_in(low, "swing"))
+	if (nades || swing)
+	{
+		for (new b = 1; b <= MaxClients; b++)
+		{
+			if (!is_user_connected(b) || !is_user_bot(b) || g_ReqFor[b] != id || now - g_ReqSetAt[b] > 1.0)
+				continue
+			if (nades && g_ReqFakeTo[b])
+				set_task(random_float(4.0, 7.0), "task_fake_nades", TASK_FAKENADE + b)
+			if (swing && g_ReqAct[b] == I_HOLD)
+				g_Swing[b] = true
+		}
+		if (swing && alive_asker(id))
+			swing_watch(id)
 	}
 	g_ReqBomb = false
 	return 2.0
@@ -11861,6 +12836,7 @@ heard_line(id, const said[], bool:team, bool:typed)
 	// how it lands (gm_people remembers): praise, thanks, a greeting, a laugh, an insult, an
 	// accusation; said to everyone, a greeting or a gg warms everyone a little
 	note_feeling(id, prefer, section)
+	note_grudge(id, to, msg, section)
 	// busy fighting: someone else answers
 	if (prefer && prefer != to && in_combat(prefer))
 		prefer = 0
@@ -14869,13 +15845,23 @@ public cmd_selftest()
 		"wheres the bomb?", "where are you?", "Flash for me.", "everybody come to me", "do a dance", "look at me", "everybody line up",
 		"say hi", "stop moving", "dont move", "everyone jump around", "all of you jump", "shoot each other", "everyone shoot each other",
 		"do something crazy", "conga line", "everyone get in a line behind me", "shoot that", "shoot the box", "shoot the door", "shoot the wall",
-		"you two stick together", "circle around me for 2 minutes", "ok done", "everyone circle around me" }
+		"you two stick together", "circle around me for 2 minutes", "ok done", "everyone circle around me",
+		"drop me a gun im broke", "save", "eco this round", "trade me", "boost me", "smoke cross for me", "flash over this wall",
+		"cover me while i plant", "fake b with the nades", "wheres the last guy?", "dont peek, wait for me", "spray your logo here",
+		"gift me a skin", "buy me this", "knife fight me", "1v1 me on the awp", "pistols only next round", "lets play hide and seek",
+		"everybody crouch spam", "celebrate", "bow to the mvp", "throw your guns on the floor, party", "teach me a spot",
+		"show me a nade spot", "race me to b", "say something nice about lamb", "roast lamb" }
 	static const RE[][3] = { {I_UTIL, 0, 0}, {I_UTIL, 0, 0}, {I_UTIL, 0, 0}, {I_UTIL, 0, 0}, {I_UTIL, 0, 0}, {I_UTIL, I_FOLLOW, 0},
 		{I_CIRCLE, 0, 0}, {I_CIRCLE, I_JUMP, 0}, {I_FOLLOW, 0, 0}, {I_BUYFOR, 0, 0}, {I_DROP, 0, 0}, {I_COME, 0, 0},
 		{I_BOMB, 0, 0}, {I_WHEREYOU, 0, 0}, {I_UTIL, 0, 0}, {I_COME, 0, 0}, {I_DANCE, 0, 0}, {I_LOOK, 0, 0}, {I_LINEUP, 0, 0},
 		{I_SAYHI, 0, 0}, {I_HOLD, 0, 0}, {I_HOLD, 0, 0}, {I_JUMP, 0, 0}, {I_JUMP, 0, 0}, {I_SHOOTEACH, 0, 0}, {I_SHOOTEACH, 0, 0},
 		{I_CRAZY, 0, 0}, {I_CONGA, 0, 0}, {I_CONGA, 0, 0}, {I_SHOOT, 0, 0}, {I_SHOOT, 0, 0}, {I_SHOOT, 0, 0}, {I_SHOOT, 0, 0},
-		{I_PAIR, 0, 0}, {I_CIRCLE, 0, 0}, {I_RELEASE, 0, 0}, {I_CIRCLE, 0, 0} }
+		{I_PAIR, 0, 0}, {I_CIRCLE, 0, 0}, {I_RELEASE, 0, 0}, {I_CIRCLE, 0, 0},
+		{I_DROP, 0, 0}, {I_BUYCALL, 0, 0}, {I_BUYCALL, 0, 0}, {I_TRADE, 0, 0}, {I_BOOST, 0, 0}, {I_UTIL, 0, 0}, {I_UTIL, 0, 0},
+		{I_GUARD, 0, 0}, {I_FAKE, 0, 0}, {I_SEEN, 0, 0}, {I_HOLD, 0, 0}, {I_SPRAY, 0, 0},
+		{I_BUYFOR, 0, 0}, {I_BUYFOR, 0, 0}, {I_DUEL, 0, 0}, {I_RULE, 0, 0}, {I_RULE, 0, 0}, {I_HIDESEEK, 0, 0},
+		{I_CROUCH, 0, 0}, {I_DANCE, 0, 0}, {I_BOW, 0, 0}, {I_GUNPILE, 0, 0}, {I_TEACH, 0, 0},
+		{I_TEACH, 0, 0}, {I_RACE, 0, 0}, {I_PRAISE, 0, 0}, {I_ROAST, 0, 0} }
 	for (new i = 0; i < sizeof R; i++)
 	{
 		new m[128], social[24], list[3], args[3], places[3][32], targets[3][4], ntargets[3]
@@ -14929,6 +15915,22 @@ public cmd_selftest()
 			ok ? pass++ : fail++
 			server_print("[selftest] %s team order ^"%s^"", ok ? "PASS" : "FAIL", TA[i])
 		}
+	}
+	// grudges: held at obey 0-2 for a few rounds, not at 3 (everyone who can does it)
+	{
+		new ob = get_pcvar_num(g_pObey), keep = g_Grudge[1][2]
+		g_Grudge[1][2] = g_Round + 2
+		set_pcvar_num(g_pObey, 2)
+		new bool:ok = grudge(1, 2)
+		set_pcvar_num(g_pObey, 3)
+		ok = ok && !grudge(1, 2)
+		g_Grudge[1][2] = g_Round - 1
+		set_pcvar_num(g_pObey, 1)
+		ok = ok && !grudge(1, 2)
+		g_Grudge[1][2] = keep
+		set_pcvar_num(g_pObey, ob)
+		ok ? pass++ : fail++
+		server_print("[selftest] %s grudge held at obey 0-2 for a few rounds, not at 3", ok ? "PASS" : "FAIL")
 	}
 	// a time on an order: seconds asked (-1 the rest of the round, -2 till stop, -3 till the plant)
 	{
