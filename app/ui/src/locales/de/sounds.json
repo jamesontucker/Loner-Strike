@@ -55,7 +55,18 @@
     "originalsBack": "Die Originalsounds des Spiels kommen zurück.",
     "replacesGame": "Ersetzt Spielsounds",
     "title": "Klassische Sound-Packs",
-    "tracksDeleted": "Seine Tracks werden gelöscht."
+    "tracksDeleted": "Seine Tracks werden gelöscht.",
+    "about": {
+      "14773": "Sechs Rammstein-Clips von je etwa 20 Sekunden (2010): drei für den Sieg jedes Teams. Je etwa 0,5 MB.",
+      "82836": "Sechs 8-Sekunden-Musik-Stings, drei für jedes Team. Je etwa 0,3 MB.",
+      "57946": "Fünf Songs, die an kein Team gebunden sind und daher für beide Seiten laufen. Je etwa 0,5 MB.",
+      "90672": "Ansager im Stil von Unreal Tournament. Ersetzt die Quake-Sounds, die das Spiel schon hat, mit denselben Namen: First Blood, Double Kill, Killing Spree, Rampage, Monster Kill, Godlike und Headshot.",
+      "36543": "Ersetzt die Funksprüche „Counter-Terrorists win“ und „Terrorists win“ durch die Rundenend-Musik aus CS:GO.",
+      "21823": "Ersetzt den Funkspruch „Counter-Terrorists win“ durch „SWAT team wins“.",
+      "25095": "Eine neue Stimme für die Funkbefehle (wie „Go go go“, „Enemy spotted“ und „Fire in the hole“).",
+      "31143": "Die Funkbefehle und das Bot-Gequatsche aus CS:GO. Ein großer Download (etwa 18 MB)."
+    },
+    "noQuakeFiles": "Deinem Spiel fehlen die Quake-Sound-Dateien, die das hier ersetzt, daher findet es vielleicht nichts zum Installieren."
   },
   "packsNote": "Eine kleine Auswahl der Counter-Strike-1.6-Sounds von GameBanana. Alles Ersetzte wird gesichert, und Entfernen eines Pakets bringt es zurück.",
   "packsNoteServer": "Eine kleine Auswahl der Counter-Strike-1.6-Sounds von GameBanana. Pakete, die Spielsounds ersetzen, ändern, was du hörst, und kommen deshalb in dein eigenes Spiel; Musikpakete kommen auf diesen Server. Alles Ersetzte wird gesichert, und Entfernen eines Pakets bringt es zurück.",

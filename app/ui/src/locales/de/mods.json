@@ -48,7 +48,7 @@
   "doneRemovedAllNext": "Loner-Strike aus {{game}} entfernt. Das greift mit der nächsten Map.",
   "doneRemovedAllServer": "Loner-Strike von diesem Server entfernt",
   "doneRemovedAllServerNext": "Loner-Strike von diesem Server entfernt. Das greift mit der nächsten Map.",
-  "freeForAll": "Free for all",
+  "freeForAll": "Jeder gegen jeden",
   "fullSetupInfo": "Ein anderes Spiel einrichten oder viele Modi auf einmal hinzufügen oder entfernen. Was schon eingerichtet ist, bleibt erhalten.",
   "gameMode": "Spielmodus",
   "gameModes": "Spielmodi",
@@ -96,7 +96,7 @@
     "loadFailed": "Deine Plugins konnten nicht geladen werden.",
     "madeByYou": "Von dir gemacht",
     "note": "AMX-Mod-X-Plugins, die du als Datei hast. Sie laden in jedem Modus. Eine .sma-Quelldatei wird für dich kompiliert.",
-    "studioSource": "Der Quellcode liegt im Plugin Studio unter Meine Plugins",
+    "studioSource": "Der Quellcode liegt im Plugin-Studio unter Meine Plugins",
     "title": "Deine eigenen Plugins"
   },
   "pageNote": "Spielmodi und Add-ons in {{game}}. Alles ist gesichert, also bringt Entfernen die Originaldateien zurück.",

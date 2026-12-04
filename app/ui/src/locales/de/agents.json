@@ -2,7 +2,7 @@
   "aiAgents": "KI-Agenten",
   "changeFailed": "Diese Einstellung konnte nicht geändert werden.",
   "changes": {
-    "ask": "KI-Agenten Änderungen erlauben? Sie können dann Maps und Navs in den Tools bearbeiten und deine Server starten, stoppen und ändern. Vor allem, was eine Datei überschreibt oder Leute beim Spielen unterbricht, wirst du hier gefragt.",
+    "ask": "KI-Agenten Änderungen erlauben? Sie können dann Maps und Navs in den Werkzeugen bearbeiten und deine Server starten, stoppen und ändern. Vor allem, was eine Datei überschreibt oder Leute beim Spielen unterbricht, wirst du hier gefragt.",
     "label": "KI-Agenten Änderungen erlauben",
     "note": "Maps und Navs bearbeiten, Server starten und stoppen. Vor allem, was eine Datei überschreibt oder Leute beim Spielen unterbricht, wirst du gefragt.",
     "title": "Änderungen erlauben"
@@ -19,7 +19,7 @@
   "copyFailed": "Kopieren fehlgeschlagen. Markiere den Text und kopiere ihn von Hand.",
   "didnTWork": "Fehlgeschlagen",
   "done": "Erledigt",
-  "intro": "Lass Coding-Agenten wie Claude Code die Tools (Beta) von Loner-Strike nutzen: Maps lesen, sie auf Bot-Tauglichkeit prüfen, im Map-Editor bauen, Navs reparieren, deine Server betreiben. Nur Programme auf diesem Computer mit dem Token können sich verbinden.",
+  "intro": "Lass Coding-Agenten wie Claude Code die Werkzeuge (Beta) von Loner-Strike nutzen: Maps lesen, sie auf Bot-Tauglichkeit prüfen, im Map-Editor bauen, Navs reparieren, deine Server betreiben. Nur Programme auf diesem Computer mit dem Token können sich verbinden.",
   "limits": {
     "secrets": "Passwörter, Tokens und Schlüssel werden Agenten nie gezeigt.",
     "text": "Agenten können alles, was du in der App kannst, nach denselben Regeln wie auf den Seiten. Du wirst hier zuerst gefragt, bevor etwas gelöscht, entfernt, gekickt oder gebannt wird, ein Server mit Spielern gestoppt wird, dein Spiel geschlossen wird oder etwas öffentlich oder online geht. Das bleibt allein dir vorbehalten:",

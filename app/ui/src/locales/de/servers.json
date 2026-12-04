@@ -286,7 +286,7 @@
     "consolePasswordChanged": "Konsolenpasswort geändert",
     "changingSConsolePassword": "Konsolenpasswort von {{name}} wird geändert…",
     "consolePassword": "Konsolenpasswort",
-    "theRconPasswordForRunning": "Das RCON-Passwort, um den Server mit Tools wie HLSW zu steuern. Die App setzt ein zufälliges und nutzt es selbst; eine Änderung gilt sofort.",
+    "theRconPasswordForRunning": "Das RCON-Passwort, um den Server mit Programmen wie HLSW zu steuern. Die App setzt ein zufälliges und nutzt es selbst; eine Änderung gilt sofort.",
     "makeARandomOne": "Zufälliges erzeugen",
     "changing": "Ändert…",
     "toSeeItOrType": "Um es zu sehen oder ein eigenes einzugeben, nutz den Computer, auf dem Loner-Strike läuft.",
@@ -693,5 +693,46 @@
   "upMin": "läuft seit {{min}} Min.",
   "upHMin": "läuft seit {{h}} h {{min}} Min.",
   "sectionsOf": "Bereiche von {{name}}",
-  "portNumber": "Port {{port}}"
+  "portNumber": "Port {{port}}",
+  "security": {
+    "passwords": {
+      "label": "SSH-Logins nur mit Schlüssel",
+      "why": "Passwort-Logins sind an, also kann jeder im Internet immer weiter raten. Loner-Strike nutzt deinen Schlüssel, Passwörter abzuschalten ist also sicher."
+    },
+    "user": {
+      "label": "Läuft nicht als root",
+      "why": "Der Server läuft als root, dem mächtigsten Konto. Das funktioniert, aber ein Bug im Spiel könnte die ganze Maschine erreichen. Ein eigener Benutzer ist sicherer: Die vollständige Anleitung auf GitHub zeigt, wie du einen anlegst."
+    },
+    "rcon": {
+      "label": "RCON fürs Internet geschlossen",
+      "why": "Jeder kann das Konsolenpasswort aus dem Internet ausprobieren. Nur diese Maschine braucht es (Loner-Strike erreicht es über SSH).",
+      "whyShared": "Offen gelassen, weil auf dieser Maschine ein anderer Gameserver läuft, den sein Besitzer vielleicht per Remote-RCON verwaltet (HLSW oder ein Webpanel). Schließen gilt für jeden Gameserver hier (UDP 27015-27020): Die Server von Loner-Strike brauchen es nicht offen."
+    },
+    "updates": {
+      "label": "Automatische Sicherheitsupdates",
+      "why": "Sicherheitsfixes für die Maschine werden nicht von selbst installiert."
+    },
+    "fail2ban": {
+      "label": "fail2ban bremst Login-Raten",
+      "why": "Bots probieren den ganzen Tag SSH-Logins. fail2ban sperrt eine Adresse nach ein paar Fehlversuchen."
+    },
+    "reboot": {
+      "label": "Kein Neustart ausstehend",
+      "why": "Ein Update (meist ein neuer Kernel) wartet darauf, dass die Maschine neu startet. Starte sie neu, wenn niemand spielt; der Server startet danach von selbst wieder."
+    },
+    "sandbox": {
+      "label": "Das Spiel in seiner Sandbox",
+      "why": "Der Dienst des Spiels stammt aus einem älteren Loner-Strike. Er wird beim nächsten Start des Servers aktualisiert."
+    },
+    "memory": {
+      "why": "Der Arbeitsspeicher ist fast voll, die Maschine wird vielleicht langsam oder stoppt den Server. Weniger Bots oder Server auf dieser Maschine helfen, oder ein Tarif mit mehr Arbeitsspeicher."
+    },
+    "cpu": {
+      "why": "Die Maschine hat mehr zu tun, als ihre Prozessoren schaffen, und das spüren Spieler als Lag. Weniger Bots oder Server darauf helfen, oder ein Tarif mit mehr CPU."
+    },
+    "logs": {
+      "label": "Logs unter Kontrolle",
+      "why": "Nichts kürzt die Logs des Servers, also wachsen sie, bis die Platte voll ist. Loner-Strike kann sie einmal am Tag kürzen."
+    }
+  }
 }

@@ -8678,9 +8678,9 @@
       }
     },
     "amx~fire": {
-      "title": "Custom Event senden",
-      "help": "Sendet ein Event mit einem Namen und zwei Zahlen, auf das andere Plugins (und andere Studio-Modi, mit „Bei Custom Event“) hören können (forward ls_studio_event(name[], a, b)).",
-      "example": "Wenn eine Runde startet, läuft „Custom Event senden“.",
+      "title": "Eigenes Event senden",
+      "help": "Sendet ein Event mit einem Namen und zwei Zahlen, auf das andere Plugins (und andere Studio-Modi, mit „Bei eigenem Event“) hören können (forward ls_studio_event(name[], a, b)).",
+      "example": "Wenn eine Runde startet, läuft „Eigenes Event senden“.",
       "in": {
         "exec": {
           "help": "Führt diesen Node aus."
@@ -8715,9 +8715,9 @@
       }
     },
     "amx~on_event": {
-      "title": "Bei Custom Event",
-      "help": "Läuft, wenn dieser Modus oder ein anderes Plugin ein Custom Event mit diesem Namen sendet.",
-      "example": "„Bei Custom Event“ schreibt, was er liefert, in die Server-Konsole.",
+      "title": "Bei eigenem Event",
+      "help": "Läuft, wenn dieser Modus oder ein anderes Plugin ein eigenes Event mit diesem Namen sendet.",
+      "example": "„Bei eigenem Event“ schreibt, was er liefert, in die Server-Konsole.",
       "out": {
         "then": {
           "help": "Geht weiter, wenn er fertig ist."
@@ -10819,7 +10819,7 @@
     },
     "timer~by_event": {
       "title": "Timer per Event setzen",
-      "help": "Führt ein Custom Event (ohne Eingänge) nach einigen Sekunden aus, bei „Wiederholend“ immer wieder.",
+      "help": "Führt ein eigenes Event (ohne Eingänge) nach einigen Sekunden aus, bei „Wiederholend“ immer wieder.",
       "in": {
         "exec": {
           "help": "Führt diesen Node aus."
@@ -10840,7 +10840,7 @@
       },
       "params": {
         "event": {
-          "label": "Custom Event",
+          "label": "Eigenes Event",
           "help": "Aus den eigenen Teilen dieses Modus gewählt."
         },
         "secs": {
@@ -10854,8 +10854,8 @@
       }
     },
     "event~custom": {
-      "title": "Custom Event",
-      "help": "Läuft, wenn etwas dieses Custom Event aufruft („Custom Event aufrufen“, „Timer per Event setzen“ oder die Map: ein ls_event-Entity oder ein info_target namens lsev_ gefolgt von seinem Map-Namen, wenn ausgelöst). Seine Eingänge legt es selbst fest (Mein Modus, Custom Events).",
+      "title": "Eigenes Event",
+      "help": "Läuft, wenn etwas dieses eigene Event aufruft („Eigenes Event aufrufen“, „Timer per Event setzen“ oder die Map: ein ls_event-Entity oder ein info_target namens lsev_ gefolgt von seinem Map-Namen, wenn ausgelöst). Seine Eingänge legt es selbst fest (Mein Modus, Eigene Events).",
       "out": {
         "then": {
           "help": "Geht weiter, wenn er fertig ist."
@@ -10863,14 +10863,14 @@
       },
       "params": {
         "event": {
-          "label": "Custom Event",
+          "label": "Eigenes Event",
           "help": "Aus den eigenen Teilen dieses Modus gewählt."
         }
       }
     },
     "event~call": {
-      "title": "Custom Event aufrufen",
-      "help": "Führt jetzt ein Custom Event mit diesen Werten aus (jeden „Custom Event“-Node dafür, in der Reihenfolge der Graphs).",
+      "title": "Eigenes Event aufrufen",
+      "help": "Führt jetzt ein eigenes Event mit diesen Werten aus (jeden „Eigenes Event“-Node dafür, in der Reihenfolge der Graphs).",
       "in": {
         "exec": {
           "help": "Führt diesen Node aus."
@@ -10883,7 +10883,7 @@
       },
       "params": {
         "event": {
-          "label": "Custom Event",
+          "label": "Eigenes Event",
           "help": "Aus den eigenen Teilen dieses Modus gewählt."
         }
       }
@@ -11486,10 +11486,10 @@
       }
     },
     "timeline~play": {
-      "title": "Timeline",
-      "help": "Spielt eine Timeline ab (Mein Modus, Timelines): Werte, die sich über die Zeit ändern (eine Zahl, eine Position, eine Farbe), und Events zu festen Zeitpunkten. „Update“ läuft jeden Tick, solange sie abspielt; „Fertig“ am Ende. In einer Funktion mit einem Spieler-Eingang hat jeder Spieler seine eigene. Doppelklick, um ihre Spuren zu bearbeiten.",
+      "title": "Zeitleiste",
+      "help": "Spielt eine Zeitleiste ab (Mein Modus, Zeitleisten): Werte, die sich über die Zeit ändern (eine Zahl, eine Position, eine Farbe), und Events zu festen Zeitpunkten. „Update“ läuft jeden Tick, solange sie abspielt; „Fertig“ am Ende. In einer Funktion mit einem Spieler-Eingang hat jeder Spieler seine eigene. Doppelklick, um ihre Spuren zu bearbeiten.",
       "more": "Jeder Key sagt, wie die Spur zum nächsten geht: Linear, Konstant (ein Sprung), Ease In, Ease Out, Ease In-Out oder Eigene, wobei du die Tangenten-Griffe des Keys ziehst, um die Kurve zu formen (Alt zieht eine Seite; „Auto-Tangenten“ setzt sie zurück). Das Plugin berechnet die Kurven mit ein paar Multiplikationen pro Tick, ohne Tabellen.",
-      "cost": "Eine Timeline in einer Funktion mit einem Spieler-Eingang läuft einmal pro Spieler: bis zu 32 Kopien, die beim Standard-Tick je 20-mal pro Sekunde ticken.",
+      "cost": "Eine Zeitleiste in einer Funktion mit einem Spieler-Eingang läuft einmal pro Spieler: bis zu 32 Kopien, die beim Standard-Tick je 20-mal pro Sekunde ticken.",
       "in": {
         "exec": {
           "label": "Abspielen",
@@ -11540,7 +11540,7 @@
       },
       "params": {
         "timeline": {
-          "label": "Timeline",
+          "label": "Zeitleiste",
           "help": "Aus den eigenen Teilen dieses Modus gewählt."
         }
       }

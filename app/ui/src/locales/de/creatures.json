@@ -160,7 +160,7 @@
   "make": "Erstellen",
   "makeOneTemplate": "Erstell einen aus einer Vorlage.",
   "makeLineEndWave": "Diese Zeile bei einer Welle enden lassen",
-  "npcHint": "Du willst einen sprechenden Charakter oder etwas zum Benutzen bauen? Platziere einen NPC oder ein interaktives Objekt im <editor>Map-Editor</editor> oder im <studio>Game Mode Studio</studio>.",
+  "npcHint": "Du willst einen sprechenden Charakter oder etwas zum Benutzen bauen? Platziere einen NPC oder ein interaktives Objekt im <editor>Map-Editor</editor> oder im <studio>Spielmodus-Studio</studio>.",
   "miniTurretSmallFast": "Mini-Geschütz: kleine, schnell feuernde Wache",
   "misses": "Verfehlt",
   "mix": "Mix",
@@ -484,5 +484,57 @@
   "busy": {
     "remixing": "Remix wird erstellt…",
     "saving": "Speichert…"
+  },
+  "summary": {
+    "line": "{{who}}{{speed}}, {{mood}}{{attack}}; {{home}}{{flee}}{{respawn}}.",
+    "who": {
+      "boss": "Eine Kreatur, zäh wie ein Boss ({{what}})",
+      "tough": "Eine zähe Kreatur ({{what}})",
+      "fragile": "Eine zerbrechliche Kreatur ({{what}})",
+      "average": "Eine durchschnittliche Kreatur ({{what}})"
+    },
+    "friendly": "{{what}}, verbündet",
+    "what": {
+      "infected": "Infiziert",
+      "alien": "Alien",
+      "wildlife": "Wildtier",
+      "mechanical": "Maschine",
+      "boss": "Boss",
+      "special": "Spezial",
+      "turret": "Geschütz"
+    },
+    "speed": {
+      "fast": ", sehr flink",
+      "quick": ", flink",
+      "slow": ", langsam",
+      "verySlow": ", sehr langsam"
+    },
+    "mood": {
+      "friendly": "auf der Seite der Spieler: schießt auf die Kreaturen, die sie bemerkt",
+      "anyone": "greift jeden an, den sie bemerkt",
+      "close": "greift an, wer ihr zu nahe kommt",
+      "never": "fängt nie einen Kampf an und flieht vor Menschen",
+      "back": "wehrt sich nur"
+    },
+    "melee": " (macht {{damage}} Schaden, {{rate}})",
+    "ranged": " (schießt für {{damage}} Schaden, {{rate}}, bis zu {{range}} Units weit)",
+    "rateOnce": "einmal pro Sekunde",
+    "rateEvery": "alle {{seconds}} s",
+    "rateTimes": "{{times}}-mal pro Sekunde",
+    "home": {
+      "chase": "jagt den nächsten Gegner",
+      "guard": "bewacht ihre Stelle ({{radius}} Units)",
+      "patrol": "patrouilliert eine Route",
+      "wander": "streift umher, bis sie jemanden bemerkt",
+      "flee": "hält Abstand zu Menschen",
+      "idle": "steht still, bis sie jemanden bemerkt"
+    },
+    "flee": ", flieht unter {{percent}} Leben",
+    "respawn": ", kommt {{seconds}} s nach dem Tod zurück"
+  },
+  "placed": {
+    "barnacleAbout": "Hängt unter einer Decke, die Zunge bis zum Boden. Wer in die Zunge läuft, wird hochgezogen und gebissen, bis jemand den Barnacle abschießt. Er kommt jede Runde wieder.",
+    "barnacleHow": "Map-Editor: Gameplay > Komponenten > Kreaturen > Barnacle, oder ein ls_barnacle-Entity. Platziere ihn direkt unter der Decke.",
+    "creatureHow": "Map-Editor: Gameplay > Komponenten > Kreaturen > Kreatur mit Typ „{{display}}“, oder ein ls_creature-Entity mit type {{name}}. Leere Einstellungen nutzen die des Typs (bearbeite den Typ oben)."
   }
 }
