@@ -1,13 +1,13 @@
 {
   "addons": {
-    "title": "Add-ons",
-    "everyMode": "Los add-ons funcionan en todos los modos.",
-    "note": "Los add-ons funcionan en todos los modos. Activar o desactivar uno necesita reiniciar el mapa.",
+    "title": "Complementos",
+    "everyMode": "Los complementos funcionan en todos los modos.",
+    "note": "Los complementos funcionan en todos los modos. Activar o desactivar uno necesita reiniciar el mapa.",
     "restartMap": "Reiniciar mapa",
     "restarting": "Reiniciando…",
     "restartingMap": "Reiniciando el mapa…",
-    "restartToApply": "Reinicia el mapa para aplicar los cambios de add-ons.",
-    "none": "No hay add-ons instalados. Consíguelos en Mods.",
+    "restartToApply": "Reinicia el mapa para aplicar los cambios de complementos.",
+    "none": "No hay complementos instalados. Consíguelos en Mods.",
     "openMods": "Abrir Mods",
     "builtIn": "Incluido",
     "builtInTitle": "Viene con Loner-Strike",
@@ -46,7 +46,9 @@
     "yes": "sí",
     "no": "no",
     "suggests": "El autor del modo sugiere {{min}}-{{max}}",
-    "reset": "Restablecer"
+    "reset": "Restablecer",
+    "limitsGroup": "Límites",
+    "limitHelp": "Un límite cómodo (predeterminado {{value}}). Más alto puede dar lag en servidores con muchos jugadores."
   },
   "job": {
     "downloading": "Descargando {{done}} de {{total}}",
@@ -118,6 +120,15 @@
       "bomb": "La bomba",
       "questions": "Preguntas",
       "fun": "Por diversión"
+    },
+    "lines": {
+      "moving": "vamos b, rush a, split a, todos mid, b lento, fake b, retrocedan, cuiden el flanco, síganme, tradeame, ven, espera aquí, olvídalo",
+      "buying": "eco, force, full buy, alguien cómpreme una awp, tírame una ak, pásame la bomba",
+      "grenades": "flashéame, flash long, smoke mid, tírales una granada",
+      "callouts": "dos long, awp mid, están todos en b, bomba en b, uno short está low",
+      "bomb": "planta b, planta aquí, ve a desactivar, dónde está la bomba",
+      "questions": "dinero?, qué arma?, hp?, cuántas kills?, tienes chaleco?, cuántos quedan?, dónde están?, dónde estás?, quién tiene awp?, están en eco?",
+      "fun": "salta, spam de agacharse, sprayea esa pared"
     }
   },
   "docs": {
@@ -125,7 +136,7 @@
     "docs": "Abrir la documentación sobre {{what}} en tu navegador",
     "referenceLabel": "Referencia",
     "docsLabel": "Docs",
-    "referenceStudio": "todos los nodos de Game Mode Studio",
+    "referenceStudio": "todos los nodos del Estudio de modos",
     "referenceEditor": "las herramientas y teclas del editor de mapas (y sus entidades)"
   },
   "discord": {
@@ -190,7 +201,12 @@
     "size": "{{size}} de {{max}} bytes.",
     "sizeTooLong": "{{size}} de {{max}} bytes. El juego corta las páginas más largas, así que acórtala, o alójala como página web.",
     "previewTitle": "Vista previa",
-    "sampleServer": "Frags del viernes por la noche"
+    "sampleServer": "Frags del viernes por la noche",
+    "starter": {
+      "greeting": "Bienvenido, {player}. Ahora se juega {mode} en {map}.",
+      "rule": "Nada de cheats, nada de spawn camping",
+      "rtv": "Escribe <b>rtv</b> para votar un mapa nuevo"
+    }
   },
   "voice": {
     "unreachable": "No se pudo conectar con la app.",

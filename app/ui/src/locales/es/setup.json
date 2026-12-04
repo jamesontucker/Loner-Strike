@@ -1,6 +1,6 @@
 {
   "language": "Idioma",
-  "basics": "Clásico, Deathmatch, Free for all, modos de cuchillo/pistola/deagle/AWP/scout/granadas, Diversión, Carreras, Jailbreak, Surf, Match (5v5), Last Stand y Battle Royale",
+  "basics": "Clásico, Deathmatch, Todos contra todos, modos de cuchillo/pistola/deagle/AWP/scout/granadas, Diversión, Carreras, Jailbreak, Surf, Competitivo (5v5), Última resistencia y Battle Royale",
   "startFailed": "No se pudo iniciar la instalación.",
   "starting": "Iniciando la instalación…",
   "opening": "Abriendo Loner-Strike…",
@@ -16,7 +16,7 @@
   },
   "welcome": {
     "tagline": "Juega Counter-Strike como en 2004,<br/>solo o con los amigos que no tienes.",
-    "intro": "La instalación agrega bots que juegan como personas, 22 modos clásicos de la comunidad, Last Stand y Battle Royale. Esta app también crea mapas y modos de juego. Todo lo que cambia queda respaldado y se puede volver a quitar.",
+    "intro": "La instalación agrega bots que juegan como personas, 22 modos clásicos de la comunidad, Última resistencia y Battle Royale. Esta app también crea mapas y modos de juego. Todo lo que cambia queda respaldado y se puede volver a quitar.",
     "closeGame": "Cierra Counter-Strike antes de empezar.",
     "start": "Instalarlo",
     "close": "Cerrar",
@@ -49,7 +49,7 @@
     "selected": "<b>{{count}}</b> de {{total}} seleccionados",
     "selectAll": "Seleccionar todo",
     "clear": "Borrar selección",
-    "addon": "Add-on",
+    "addon": "Complemento",
     "mode": "Modo de juego"
   },
   "review": {
@@ -61,8 +61,8 @@
     "mods": "Mods:",
     "modsText": "Metamod-P, AMX Mod X y ReGameDLL (las piezas que hacen funcionar los mods)",
     "ls": "Loner-Strike:",
-    "lsText": "estilos de bots, bots habituales (los mismos nombres vuelven una y otra vez, como en un servidor real), el Game Mode Menu (F3 en el juego) y esta app",
-    "modes": "Modos y add-ons:",
+    "lsText": "estilos de bots, bots habituales (los mismos nombres vuelven una y otra vez, como en un servidor real), el Menú de modos (F3 en el juego) y esta app",
+    "modes": "Modos y complementos:",
     "modesBasics": "lo básico",
     "modesPlus": "lo básico más {{list}}",
     "how": "Descarga desde los proyectos originales (GameBanana para los mapas), compila los plugins y respalda cada archivo que reemplaza.",

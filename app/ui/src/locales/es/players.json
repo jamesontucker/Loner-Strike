@@ -98,7 +98,13 @@
     "heal": "Vida y chaleco",
     "help": "Ayuda y diversión",
     "money": "Dar $16,000",
-    "team": "Cambiar de equipo"
+    "team": "Cambiar de equipo",
+    "slay": "Matar",
+    "slap": "Abofetear",
+    "respawn": "Reaparecer",
+    "freeze": "Congelar",
+    "unfreeze": "Descongelar",
+    "noclip": "Noclip"
   },
   "moderation": "Moderación",
   "money": "Dinero",

@@ -78,7 +78,7 @@
   "couldntBringFile": "No se pudo traer ese archivo.",
   "couldntCopy": "No se pudo copiar.",
   "couldntTakePictureView": "No se pudo sacar una imagen de la vista.",
-  "creatureStudio": "Creature Studio",
+  "creatureStudio": "Estudio de criaturas",
   "crop": "Recortar: {{side}}",
   "cropFrame": "Recortar (cada cuadro)",
   "crosshairConfig": "Mira y config",
@@ -152,7 +152,7 @@
   "topAlt": "desde arriba",
   "mapProjects": "De tus proyectos de mapas",
   "gClick": "G + clic",
-  "gameModeStudio": "Game Mode Studio",
+  "gameModeStudio": "Estudio de modos",
   "gb": "{{n}} GB",
   "gbAlt": "{{n}} GB",
   "glowAdditive": "Brillo (aditivo)",
@@ -209,7 +209,7 @@
   "makeColorClear": "Volver transparente un color",
   "makeSpriteAlt": "Hacer un sprite",
   "makeSpritePictures": "Hacer un sprite con imágenes",
-  "makeItInTheCreature": "{{missing}} Créalo en Creature Studio, o elige uno.",
+  "makeItInTheCreature": "{{missing}} Créalo en el Estudio de criaturas, o elige uno.",
   "makeSprite": "Hacer sprite",
   "makeSpriteNote": "Hacer sprite…",
   "makingPreview": "Haciendo una vista previa…",
@@ -299,7 +299,7 @@
   "placeEntity": "Colocar una entidad",
   "playPause": "Reproducir o pausar",
   "playedLately": "Jugados hace poco",
-  "pluginStudio": "Plugin Studio",
+  "pluginStudio": "Estudio de plugins",
   "preview": "Vista previa",
   "previewSpeedFramesSecond": "Velocidad de la vista previa (cuadros por segundo)",
   "problemsFound": "Problemas encontrados",
@@ -516,7 +516,7 @@
   "sniperSpot": "Punto de sniper",
   "botsScopedRifleLike": "Desde dónde les gusta snipear a los bots con un rifle con mira, mirando hacia donde lo configuraste.",
   "holdPoint": "Punto de defensa",
-  "defendingBotsStandModes": "Donde se ubican los bots defensores en los modos en que hay que defender un lugar (puertas de Last Stand, puertas de Base Builder, refugios contra zombis).",
+  "defendingBotsStandModes": "Donde se ubican los bots defensores en los modos en que hay que defender un lugar (puertas de Última resistencia, puertas de Base Builder, refugios contra zombis).",
   "buttonBotsPressPass": "Un botón que los bots presionan cuando pasan (el más cercano a la marca, o el que nombres).",
   "jump": "Salto",
   "botsJumpMovingWay": "Los bots saltan aquí cuando se mueven en la dirección que configuraste. Solo donde el nav no marca ya un salto.",
@@ -626,5 +626,7 @@
     "restoring": "Restaurando…",
     "restoringDefaults": "Restaurando predeterminados…",
     "checking": "Revisando…"
-  }
+  },
+  "hintFacingAny": "cualquiera",
+  "hintButtonNearest": "el más cercano"
 }

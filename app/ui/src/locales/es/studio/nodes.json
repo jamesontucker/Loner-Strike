@@ -3134,9 +3134,9 @@
       "params": {
         "cvar": {
           "label": "Opción",
-          "help": "Elige uno: Free for all (1 activado), Fuego amigo (1 activado), Gravedad (800 normal), Tiempo de compra (minutos), Dinero inicial, Control en el aire (10 normal), Tiempo de ronda (minutos, desde la próxima ronda), Freeze time (segundos, desde la próxima ronda), Las rondas solo terminan cuando el modo lo dice (1 activado), Balance de equipos (1 activado), Máx. jugadores de más sobre el otro equipo (0 sin límite), Bomba para los Terroristas (1 activado) y 2 más.",
+          "help": "Elige uno: Todos contra todos (1 activado), Fuego amigo (1 activado), Gravedad (800 normal), Tiempo de compra (minutos), Dinero inicial, Control en el aire (10 normal), Tiempo de ronda (minutos, desde la próxima ronda), Freeze time (segundos, desde la próxima ronda), Las rondas solo terminan cuando el modo lo dice (1 activado), Balance de equipos (1 activado), Máx. jugadores de más sobre el otro equipo (0 sin límite), Bomba para los Terroristas (1 activado) y 2 más.",
           "choices": {
-            "mp_freeforall": "Free for all (1 activado)",
+            "mp_freeforall": "Todos contra todos (1 activado)",
             "mp_friendlyfire": "Fuego amigo (1 activado)",
             "sv_gravity": "Gravedad (800 normal)",
             "mp_buytime": "Tiempo de compra (minutos)",
@@ -5517,7 +5517,7 @@
     },
     "game~mode_id": {
       "title": "Modo actual",
-      "help": "El id de este modo (como lo conocen el Game Mode Menu y modes.ini).",
+      "help": "El id de este modo (como lo conocen el Menú de modos y modes.ini).",
       "example": "Cuando empieza una ronda, se lee \"Modo actual\" y se muestra en la consola del servidor.",
       "out": {
         "out": {
@@ -5592,7 +5592,7 @@
     },
     "game~change_map": {
       "title": "Cambiar mapa",
-      "help": "Cambia el mapa (si el servidor lo tiene). El modo también cambia solo si el preset del siguiente mapa lo dice. Si lo hace un agente, pregunta antes.",
+      "help": "Cambia el mapa (si el servidor lo tiene). El modo también cambia solo si el preajuste del siguiente mapa lo dice. Si lo hace un agente, pregunta antes.",
       "risk": "Termina la partida en este mapa para todos. Solo se permiten mapas que el servidor tiene.",
       "example": "Cuando empieza una ronda, se ejecuta \"Cambiar mapa\".",
       "in": {
@@ -8679,7 +8679,7 @@
     },
     "amx~fire": {
       "title": "Lanzar evento personalizado",
-      "help": "Envía un evento con un nombre y dos números que otros plugins (y otros modos del Studio, con \"Evento personalizado recibido\") pueden escuchar (forward ls_studio_event(name[], a, b)).",
+      "help": "Envía un evento con un nombre y dos números que otros plugins (y otros modos del Estudio, con \"Evento personalizado recibido\") pueden escuchar (forward ls_studio_event(name[], a, b)).",
       "example": "Cuando empieza una ronda, se ejecuta \"Lanzar evento personalizado\".",
       "in": {
         "exec": {
@@ -9858,7 +9858,7 @@
     },
     "comp~revive_pay": {
       "title": "Pago por revivir",
-      "help": "Dinero por revivir a un compañero (los jugadores caídos de los componentes: Last Stand, Battle Royale), una vez por cada caída, nunca por revivirte a ti mismo; los bots también lo cobran. 0: desactivado.",
+      "help": "Dinero por revivir a un compañero (los jugadores caídos de los componentes: Última resistencia, Battle Royale), una vez por cada caída, nunca por revivirte a ti mismo; los bots también lo cobran. 0: desactivado.",
       "example": "Cuando empieza una ronda, se ejecuta \"Pago por revivir\".",
       "in": {
         "exec": {
@@ -11486,10 +11486,10 @@
       }
     },
     "timeline~play": {
-      "title": "Timeline",
-      "help": "Reproduce un Timeline (Mi modo, Timelines): valores que cambian con el tiempo (un número, una posición, un color) y eventos en momentos fijos. \"Actualizar\" se ejecuta en cada tick mientras se reproduce; \"Terminado\" al final. En una Función con una entrada Jugador, cada jugador tiene el suyo. Haz doble clic para editar sus pistas.",
+      "title": "Línea de tiempo",
+      "help": "Reproduce una Línea de tiempo (Mi modo, Líneas de tiempo): valores que cambian con el tiempo (un número, una posición, un color) y eventos en momentos fijos. \"Actualizar\" se ejecuta en cada tick mientras se reproduce; \"Terminado\" al final. En una Función con una entrada Jugador, cada jugador tiene la suya. Haz doble clic para editar sus pistas.",
       "more": "Cada clave dice cómo pasa la pista a la siguiente: Linear, Constant (un escalón), Ease In, Ease Out, Ease In-Out, o Custom, donde arrastras los manejadores de tangente de la clave para dar forma a la curva (Alt arrastra un solo lado; Auto tangents los devuelve a su lugar). El plugin calcula las curvas con unas pocas multiplicaciones por tick, sin tablas.",
-      "cost": "Un Timeline en una Función con una entrada Jugador se ejecuta una vez por jugador: hasta 32 copias, cada una con 20 ticks por segundo con el Tick por defecto.",
+      "cost": "Una Línea de tiempo en una Función con una entrada Jugador se ejecuta una vez por jugador: hasta 32 copias, cada una con 20 ticks por segundo con el Tick por defecto.",
       "in": {
         "exec": {
           "label": "Reproducir",
@@ -11540,7 +11540,7 @@
       },
       "params": {
         "timeline": {
-          "label": "Timeline",
+          "label": "Línea de tiempo",
           "help": "Se elige entre las piezas de este modo."
         }
       }
@@ -11581,7 +11581,7 @@
     },
     "debug~print": {
       "title": "Imprimir texto",
-      "help": "Imprime texto (y un valor conectado) en la consola del servidor y en la salida del Studio, y en el chat si quieres.",
+      "help": "Imprime texto (y un valor conectado) en la consola del servidor y en la salida del Estudio, y en el chat si quieres.",
       "more": "Escribe una línea en la consola del servidor (y en el chat, si \"También en el chat\" está activado). Útil mientras armas el modo: el log del Ensayo muestra estas líneas.",
       "example": "Cuando empieza una ronda, se ejecuta \"Imprimir texto\".",
       "in": {

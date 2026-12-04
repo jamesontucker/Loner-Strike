@@ -1,6 +1,6 @@
 {
   "aLineOfYourOwn": "Una línea tuya después de las del creador en userconfig.cfg vuelve a fijar {{join}}, así que la tuya gana ahí.",
-  "presetSetsCrosshairConnection": "Un preset fija la mira, la conexión y el cambio de arma. Tus teclas, sensibilidad y sonido quedan como están.",
+  "presetSetsCrosshairConnection": "Un preajuste fija la mira, la conexión y el cambio de arma. Tus teclas, sensibilidad y sonido quedan como están.",
   "solidRadarInsteadSee": "Un radar sólido en vez de uno transparente",
   "autoPicksScreenSize": "Auto elige según el tamaño de tu pantalla: cuanto más grande la pantalla, más grande la mira.",
   "blendsPictureOffSolid": "Se mezcla con la imagen. Desactivado: sólida, más fácil de ver en paredes claras",
@@ -37,7 +37,7 @@
   "onePlayerModelPer": "Un modelo de jugador por equipo: más fácil distinguir los bandos, un poco más rápido",
   "opensWhileRunJump": "Se abre al correr, saltar y disparar, mostrando qué tan preciso eres",
   "pingFrameRateLoss": "Ping, FPS y pérdida en la parte de abajo de la pantalla. 1 es la versión corta, 3 la más detallada.",
-  "presets": "Presets",
+  "presets": "Preajustes",
   "pressKey": "Presiona una tecla…",
   "pressKeysButtonKey": "Presiona el botón de una acción y luego la tecla, el botón del mouse o la rueda. Esc cancela. F3 y F4 siguen siendo los menús de Loner-Strike.",
   "pressChooseKey": "{{label}}: {{key}}. Presiona para elegir una tecla",
@@ -180,7 +180,7 @@
   "userconfigOf": "userconfig.cfg de {{game}}",
   "savedInfo": "Se guarda en el userconfig.cfg del juego, que este ejecuta cada vez que inicia, después de su propio config.cfg. Solo entran las opciones que difieren de las del juego, así que el resto sigue las Opciones del juego. Tus propias líneas en ese archivo se quedan, y antes se guarda una copia del archivo anterior.",
   "reserved": {
-    "f3": "{{keyLabel}} abre el Game Mode Menu: elige otra tecla.",
+    "f3": "{{keyLabel}} abre el Menú de modos: elige otra tecla.",
     "f4": "{{keyLabel}} abre el menú rápido: elige otra tecla."
   },
   "swatch": {
@@ -193,5 +193,6 @@
   "busy": {
     "saving": "Guardando…"
   },
-  "saved": "Guardado."
+  "saved": "Guardado.",
+  "seeThrough": "Transparente"
 }

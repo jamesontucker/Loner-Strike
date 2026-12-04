@@ -108,7 +108,7 @@
   },
   "setup": {
     "title": "Instalación",
-    "note": "Agrega o quita modos de juego y add-ons, o instala otro juego.",
+    "note": "Agrega o quita modos de juego y complementos, o instala otro juego.",
     "backedUp": "Todo lo que cambió Loner-Strike está respaldado, así que al quitarlo tu juego queda como estaba.",
     "runFull": "Ejecutar instalación completa",
     "runFullInfo": "Instala otro juego, o agrega o quita muchos modos de una vez. No se pierde nada de lo que ya está instalado.",
@@ -125,7 +125,7 @@
   },
   "backup": {
     "title": "Copia de seguridad y restauración",
-    "note": "Todo en un archivo: la configuración de modos de tu juego, presets, admins, bans, rotación de mapas, tus propios plugins y mapas, y qué mods tiene; cada servidor; y las preferencias de la app. Para después de reinstalar, o para pasar a otra computadora. Un servidor suelto se respalda desde su propia página.",
+    "note": "Todo en un archivo: la configuración de modos de tu juego, preajustes, admins, bans, rotación de mapas, tus propios plugins y mapas, y qué mods tiene; cada servidor; y las preferencias de la app. Para después de reinstalar, o para pasar a otra computadora. Un servidor suelto se respalda desde su propia página.",
     "toFile": "Respaldar en un archivo",
     "passwords": "Las contraseñas solo se incluyen si proteges la copia con una contraseña propia.",
     "everything": "Respaldar todo",
