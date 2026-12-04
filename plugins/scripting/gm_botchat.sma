@@ -4428,7 +4428,7 @@ reply_style(const section[], &Float:chance, &who, &Float:second)
 	else if (equal(section, "r_group"))     { chance = 0.2; }
 	else if (equal(section, "r_group_here")) { chance = 0.45; second = 0.2; }
 	else if (equal(section, "r_age") || equal(section, "r_from") || equal(section, "r_weather") || equal(section, "r_job")
-		|| equal(section, "r_irl"))         { chance = 0.35; second = 0.15; }
+		|| equal(section, "r_irl", 5))      { chance = 0.35; second = 0.15; }
 	else if (equal(section, "r_tease"))     { chance = 0.35; second = 0.15; }
 	else if (equal(section, "r_crude"))     { chance = 0.3; }
 	else                                    { chance = 0.015; }
@@ -4521,12 +4521,25 @@ social_section(const msg[], section[], len)
 	else if (any_in(msg, HERE, sizeof HERE) || phrase_is(msg, "hello") || phrase_is(msg, "hello?") || phrase_is(msg, "helo"))
 		copy(section, len, (contain(msg, "?") != -1 || phrase_is(msg, "hello")) && count_words(msg) <= 2 ? "r_here" : "r_group_here")
 	else if (any_in(msg, IRL, sizeof IRL) && (group_words(msg) || contain(msg, "?") != -1 || word_in(msg, "you") || word_in(msg, "your")))
-		copy(section, len, "r_irl")
+	{
+		// the topic, so the written answer fits ("what music" isn't answered "pizza")
+		static const NAMEW[][] = { "real name", "your name", "whats your name", "what is your name" }
+		static const MUSICW[][] = { "music", "listen to", "listening to", "song", "songs", "band" }
+		static const FOODW[][] = { "eating", "eat", "dinner", "food", "pizza", "lunch", "hungry" }
+		static const DRINKW[][] = { "drunk", "drinking", "high rn", "beer", "drink" }
+		static const PETW[][] = { "cat", "dog", "pets", "pet" }
+		static const GAMEW[][] = { "wc3", "warcraft", "other games", "what games", "play other" }
+		copy(section, len, any_in(msg, NAMEW, sizeof NAMEW) ? "r_irl_name" : any_in(msg, MUSICW, sizeof MUSICW) ? "r_irl_music"
+			: any_in(msg, FOODW, sizeof FOODW) ? "r_irl_food" : any_in(msg, DRINKW, sizeof DRINKW) ? "r_irl_drink"
+			: any_in(msg, PETW, sizeof PETW) ? "r_irl_pet" : any_in(msg, GAMEW, sizeof GAMEW) ? "r_irl_games" : "r_irl")
+	}
 }
 
 // Sections a whole lobby answers (several bots, at gm_botchat 3)
 bool:group_section(const section[])
 {
+	if (equal(section, "r_irl_", 6))
+		return true
 	static const G[][] = { "r_group", "r_group_here", "r_here", "r_howru", "r_age", "r_from", "r_weather", "r_job", "r_irl", "r_tease",
 		"r_crude", "r_question", "r_hi", "r_bot", "r_gg", "r_gl", "r_map_good", "r_map_bad", "r_wb" }
 	for (new i = 0; i < sizeof G; i++)
@@ -4539,6 +4552,8 @@ bool:group_section(const section[])
 // brush-off or a joke from the written lines instead)
 bool:bait_section(const section[])
 {
+	if (equal(section, "r_irl_", 6))
+		return true
 	static const B[][] = { "r_age", "r_from", "r_weather", "r_job", "r_irl", "r_tease", "r_crude", "r_group", "r_group_here", "r_howru", "r_here" }
 	for (new i = 0; i < sizeof B; i++)
 		if (equal(section, B[i]))
@@ -12809,7 +12824,7 @@ public cmd_selftest()
 		"how are you guys", "you guys awake", "where everyone att", "hello?", "can you guys hear me or not", "send nudes", "whats ur real name lol",
 		"what do you guys do for work", "is this server dead or what", "how did he kill me" }
 	static const CE[][] = { "r_tease", "r_group", "r_age", "r_group_here", "r_from", "r_from", "r_tease", "r_weather", "r_howru",
-		"r_howru", "r_group_here", "r_group_here", "r_here", "r_group_here", "r_crude", "r_irl", "r_job", "r_group_here", "r_how" }
+		"r_howru", "r_group_here", "r_group_here", "r_here", "r_group_here", "r_crude", "r_irl_name", "r_job", "r_group_here", "r_how" }
 	for (new i = 0; i < sizeof C; i++)
 	{
 		new m[128], sec[24]
