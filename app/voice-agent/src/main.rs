@@ -15,7 +15,7 @@ mod clean;
 mod game;
 mod steam;
 
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::net::UdpSocket;
 use std::sync::mpsc;
 use std::thread;
@@ -107,6 +107,8 @@ fn main() {
     // (its server gone for a few minutes, and no app to stop it: a crash, or the server ended by hand)
     let mut unanswered = 0;
     let mut talking: HashMap<u32, Talk> = HashMap::new();
+    // (who has been heard at all: said once each, so the log shows voice is arriving)
+    let mut heard_from: HashSet<u32> = HashSet::new();
     let mut buf = [0u8; 8192];
     println!("ls-voice: listening on 127.0.0.1:{} for the server on port {}", a.feed, a.rcon_port);
     loop {
@@ -134,9 +136,15 @@ fn main() {
             told = Instant::now();
         }
         if let Ok((n, from)) = feed.recv_from(&mut buf) {
-            // "LSV1", slot, userid (4, little-endian), the packet
-            if from.ip().is_loopback() && n > 9 && &buf[..4] == b"LSV1" {
+            // "LSV1", slot, userid (4, little-endian), the packet. (Any sender: the socket is on
+            // 127.0.0.1, so only this machine reaches it, and a server bound to its LAN address
+            // sends from that address on Linux.)
+            let _ = from;
+            if n > 9 && &buf[..4] == b"LSV1" {
                 let userid = u32::from_le_bytes([buf[5], buf[6], buf[7], buf[8]]);
+                if heard_from.insert(userid) {
+                    println!("ls-voice: voice coming in from #{userid}");
+                }
                 let now = Instant::now();
                 let t = talking.entry(userid).or_insert_with(|| Talk { packets: Vec::new(), first: now, last: now });
                 t.packets.push(buf[9..n].to_vec());
@@ -158,6 +166,12 @@ fn main() {
             }
         }
     }
+}
+
+/// Whisper's audio context for a line `samples` long at 16 kHz: 50 steps a second, a margin, at
+/// least 384 (much less and it starts making things up), at most the full 1500 (30 s).
+fn audio_ctx(samples: usize) -> i32 {
+    ((samples / 320) as i32 + 128).clamp(384, 1500)
 }
 
 /// ls-intent, running: a line in, its answer out.
@@ -230,11 +244,17 @@ fn hear(rx: mpsc::Receiver<Clip>, model: &str, threads: i32, console: game::Game
     let mut names: Vec<String> = Vec::new();
     let mut map = String::new();
     let mut looked = Instant::now() - Duration::from_secs(3600);
+    let mut undecoded = 0;
     for clip in rx {
         let t0 = Instant::now();
         let pcm = steam::decode(&clip.packets);
         let rate = steam::rate(&clip.packets);
         if pcm.len() < rate as usize / 4 {
+            // (said the first few times: voice arriving that never turns into sound is a format problem)
+            if undecoded < 3 && pcm.len() < rate as usize / 50 {
+                undecoded += 1;
+                eprintln!("ls-voice: #{}: {} voice packets that didn't decode (not the Steam/Opus voice it knows?)", clip.userid, clip.packets.len());
+            }
             continue;
         }
         let audio = steam::to_16k(&pcm, rate);
@@ -262,6 +282,10 @@ fn hear(rx: mpsc::Receiver<Clip>, model: &str, threads: i32, console: game::Game
         p.set_print_realtime(false);
         p.set_print_timestamps(false);
         p.set_initial_prompt(&hint);
+        // Whisper hears 30 s at a time, padding a short line with silence, and that padding is
+        // most of the work: told how long the line really is (in its 20 ms steps, with room to
+        // spare), a 2 s line takes a fraction of the time.
+        p.set_audio_ctx(audio_ctx(audio.len()));
         if let Err(e) = state.full(p, &audio) {
             eprintln!("ls-voice: couldn't hear a line: {e:?}");
             continue;
