@@ -9903,7 +9903,8 @@ heard_line(id, const said[], bool:team, bool:typed)
 	// the more they've answered lately, the less they answer now
 	if (now - g_HeardRunAt > 45.0)
 		g_HeardRun = 0
-	chance /= 1.0 + (to ? 0.2 : lv >= 3 ? (group ? 0.03 : 0.12) : lv == 1 ? 0.8 : 0.6) * float(g_HeardRun)
+	// (gm_botchat 3: a line to everyone isn't damped; spamming() above still stops a flood)
+	chance /= 1.0 + (to ? 0.2 : lv >= 3 ? (group ? 0.0 : 0.08) : lv == 1 ? 0.8 : 0.6) * float(g_HeardRun)
 	// at personality 0 they still answer when spoken to, at 200 a bit more
 	chance *= 0.6 + 0.4 * personality()
 	// trash talk back is capped like any other (rude bots off), and the lobby's mood counts
