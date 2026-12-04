@@ -875,3 +875,45 @@ Brain ls-ze2 `3ef7479`, `1ceb098`:
   - Test-only, off by default: `bot_ls_ze_off` 0, `bot_ls_ze_steps` 0, `bot_ls_fire_log` 0, `bot_ls_learn_dbg` "",
     `bot_ls_nav_boost` 0; climb notes at `bot_ls_trace 2`; the `ls_mode ze` test commands (route, links, ladders,
     flood, floodgaps, floodmove, gap, put, fire, ground, hop, pack, reach). `floodlink` is the nav-pack build step.
+
+## Round 32: moon's spawn hall and escape door (after the merge: ls-24 8b04faa, main 81f1b9a6)
+
+- Work branches now: brain `ls-ze3` off ls-24, app `ze-escape2` off main.
+- Post-merge checks: all 26 plugins in plugins/scripting plus zp50_items/knockback compile from main 81f1b9a6.
+  The ZE navs are in navpack/raw/ (backups in raw.before-ze-20261203/), package.py built out/, `r2-navs.sh
+  --dry-run` lists 12 files; not uploaded (waits for 1.1.1 with the ZE brain on players' machines). The new nuke nav
+  (relearned + 1 flood link) played like the old one (0/4 vs 0/5, 93 vs 99 stuck spells).
+- moon, where the time goes (route progress over four batches): 20% of human time at the spawn hall's way up
+  ((-1338 -2062) to (-1312 -1988), a 64-unit ledge, one more than a crouch-jump: a boost), 10% at (2688 -1212) and
+  9% at (2625 325) near the end.
+  - Boosts there worked about 1 time in 12 ("up" 7-17 per batch vs 150-180 tries). The climber walked into the base,
+    two hulls touching, and jumped straight up. Now it steps back and makes a running jump onto the base's head,
+    upright (ls-ze3 `28f2364`, `bot_ls_ze_off` 16384 for the old jump). Put tests: twice the time up on the ledge.
+    In play no change: moon 0/4 both arms, "up" 23 vs 24; safe 0/7 vs 0/4, time past y 600 8.2% vs 5.2%.
+  - The escape itself, put test (humans at the escape door, `finalseq` fired): the door opens 15 s after
+    (floodmove passes the doorway everywhere from then), yet the boarders stand still at the door's line (y 1792)
+    till the train leaves, then "can't get on". Their eye line to the train hits `darklight`, a see-through
+    func_door volume (`*75`, zhlt_noclip) they stand inside. Next: why the boarding moves stop there (the gate check
+    or the drive), the likely cause of most lost escapes.
+
+## Round 33: moon's escape boarding, mario's brick (ls-ze3)
+
+- moon, the boarders at the escape door. Two causes, both general ride fixes (ls-ze3 `c438ab7`):
+  - The door check traced a line to the mover, which a see-through volume stops: `darklight` (`*75`, `*96`) is a
+    func_door with no player clipping (zhlt_noclip) used as a light effect, and was taken for a shut door to open.
+    It now traces a crouched body's hull, which passes such volumes as a player does.
+  - Between the platform's edge and the train is the trench it runs in (a 30-unit gap at y ~1860). Riders walked
+    off the edge into it and stood under the train till it left (`bot_ls_trace 2` drive notes showed them at
+    z -348, below the train). Now, beside a mover whose floor is level with theirs and with no floor a stride ahead,
+    they jump across.
+  - Put test (humans at the door, `finalseq` fired): riding when the train left, 2-3 per try (v125 1-2). Boarding at a
+    run instead of a walk was worse (0 of 6 tries) and was dropped.
+  - Batches (v129, 25 min x2): 0/3 and 0/3, one escape each, both lost to a lone presser late back to the door
+    (pressed at 428 s with 52 s left; back 15 s after the press, 2.5 s before the train went). Moon still needs the
+    pack at the train in time; the presser and the boarding are now the smaller part.
+- mario, the stall at (-2912 462 1280) (30% of human time): a brick (`*63`, func_breakable, 250 health) between two
+  walls across the path. The path's line from the humans met the wall beside it first, so the brick was never the
+  way's gate and nobody shot it; they pressed into the corner. Now any live breakable a path segment crosses at body
+  height is the gate (ls-ze3 `6d821a3`, `bot_ls_ze_off` 32768 off).
+  - mario batch (20 min): share of human time at the brick 45% (v129) -> 23% (v131). 0/4 vs 0/2.
+  - Regression arm glacial: dp 1/8 then 3/10 (v131) vs 4/8 then 2/10 (v129); glacial_1 5/10 vs 4/11. No harm.
