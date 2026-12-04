@@ -1,6 +1,6 @@
 {
   "fewThingsWorthLook": "有几处值得一看",
-  "gameModeStudioMode": "Game Mode Studio 模式：只有设置、规则和节点图，没有任何会运行代码的东西。",
+  "gameModeStudioMode": "游戏模式工作室模式：只有设置、规则和节点图，没有任何会运行代码的东西。",
   "lonerStrikeMapSimulation": "Loner-Strike 地图模拟没有发现实际问题（机器人没有摔落、卡住或出错）。",
   "newerLonerStrikeBrings": "新版 Loner-Strike 才有：先更新应用，再更新它提供的游戏文件",
   "prefabLibrarySharedPackage": "你库里的一个预制件：作为包分享，其他地图作者可以把它加进自己的预制件库，并带上它所用模型和纹理的署名。",
@@ -180,7 +180,7 @@
   "installing": "安装中…",
   "useNewVersionGoes": "{{name}} 正在使用中：新版本会在下次换图时生效。",
   "gameAlt": "{{map}} 已在你的游戏中。",
-  "gameModeStudioModes": "“{{name}}”已在你的 Game Mode Studio 模式中，并给 {{author}} 署名。",
+  "gameModeStudioModes": "“{{name}}”已在你的游戏模式工作室模式中，并给 {{author}} 署名。",
   "listAgainAlt": "{{name}} 已重新上架。{{note}}",
   "over8Mb": "{{name}} 超过 8 MB。",
   "unlisted": "{{name}} 已下架。{{note}}",
@@ -234,16 +234,16 @@
   "madeFor": "适用于：{{join}}。",
   "madeOtherGameMay": "为另一款游戏制作：在你的游戏里可能用不了。安装前会先问你。",
   "madeForTooAddIn_other": "也适用于 {{join}}；在“模组”里添加 {{modes}} 就能玩。",
-  "madeGameModeStudio": "用 Game Mode Studio 制作",
+  "madeGameModeStudio": "用游戏模式工作室制作",
   "madeLonerStrike": "用 Loner-Strike 制作",
   "makePackageMapBuilt": "把你做的地图打包，传到 GameBanana，它就会出现在这里。",
-  "makeOneToolsGame": "在“工具 > Game Mode Studio”里做一个，或改编一个你从社区安装的。",
+  "makeOneToolsGame": "在“工具 > 游戏模式工作室”里做一个，或改编一个你从社区安装的。",
   "makePackage": "打包",
   "makingCopy": "正在制作你的副本…",
   "maps": "地图",
-  "mapsGameModeStudio": "你从“工具 > 社区”安装的地图和 Game Mode Studio 模式可以在这里放到你的服务器上。",
-  "mapsGameModeStudioAlt": "{{name}} 上带着的、你从社区安装的地图和 Game Mode Studio 模式。地图会复制过去{{uploaded}}，加入的玩家会下载它们（开启 FastDL 时走 FastDL）。模式会先在这台电脑上构建。取消勾选即可再移除。",
-  "mapsGameModesMore": "用 Loner-Strike 做的地图、游戏模式等等。点一下试试，就会安装好，直接和机器人开玩。只分享内容和 Game Mode Studio 模式：没有任何会运行代码的东西。",
+  "mapsGameModeStudio": "你从“工具 > 社区”安装的地图和游戏模式工作室模式可以在这里放到你的服务器上。",
+  "mapsGameModeStudioAlt": "{{name}} 上带着的、你从社区安装的地图和游戏模式工作室模式。地图会复制过去{{uploaded}}，加入的玩家会下载它们（开启 FastDL 时走 FastDL）。模式会先在这台电脑上构建。取消勾选即可再移除。",
+  "mapsGameModesMore": "用 Loner-Strike 做的地图、游戏模式等等。点一下试试，就会安装好，直接和机器人开玩。只分享内容和游戏模式工作室模式：没有任何会运行代码的东西。",
   "mapsMade": "适用的地图",
   "markedPortedAnotherGame": "标记为从其他游戏移植：在 GameBanana 上只允许非营利并注明出处。",
   "mb": "{{n}} MB",
@@ -266,7 +266,7 @@
   "nextUploadGamebananasPrefabs": "下一步：上传到 GameBanana 的 Prefabs 并添加到社区。",
   "nextUploadGamebananasSkins": "下一步：上传到 GameBanana 的 Skins 并添加到社区。",
   "noBotNavBots": "没有机器人导航：机器人会在第一次加载地图时学习它。",
-  "noGameModeStudio": "还没有 Game Mode Studio 模式",
+  "noGameModeStudio": "还没有游戏模式工作室模式",
   "noMapProjectsEditors": "编辑器的最近列表里没有地图项目。在地图编辑器里打开一次这张地图的项目，然后重新检查。",
   "noNavFitsMap": "还没有适合这张地图的导航，所以拿不到“支持机器人”徽章。",
   "noOverviewRadarPicture": "这张地图没有俯视图（雷达图）。",
@@ -280,7 +280,7 @@
   "none": "无",
   "noneModelsGameTheres": "它的模型都不在你的游戏里，所以没什么可显示的。",
   "noneThese": "都不是",
-  "noneYetOtherPlayers": "还没有。其他玩家的 Game Mode Studio 模式一键安装，并在这台电脑上构建：不会下载任何会运行代码的东西。",
+  "noneYetOtherPlayers": "还没有。其他玩家的游戏模式工作室模式一键安装，并在这台电脑上构建：不会下载任何会运行代码的东西。",
   "notAdded": "未添加：{{why}}",
   "notNow": "以后再说",
   "notSaying": "不便透露",
@@ -299,12 +299,12 @@
   "modesGraphSharedPlayers": "只分享模式的节点图：每个玩家的 Loner-Strike 会在自己电脑上构建它，所以不会下载任何会运行代码的东西。",
   "pageReasonNoteSent": "只发送这个页面、原因和你的备注：不含任何关于你或你电脑的信息。",
   "openCallouts": "打开报点",
-  "openCreatureStudio": "打开 Creature Studio",
-  "openGameModeStudio": "打开 Game Mode Studio",
+  "openCreatureStudio": "打开生物工作室",
+  "openGameModeStudio": "打开游戏模式工作室",
   "openGamebananasSubmitPage": "打开 GameBanana 的提交页面",
-  "openGameModeStudioAlt": "在 Game Mode Studio 中打开",
-  "openStudio": "在 Studio 中打开",
-  "openStudioAlt": "在 Studio 中打开",
+  "openGameModeStudioAlt": "在游戏模式工作室中打开",
+  "openStudio": "在工作室中打开",
+  "openStudioAlt": "在工作室中打开",
   "openPageAlt": "打开它的页面",
   "openGamebanana": "在 GameBanana 上打开",
   "openPage": "打开页面",
@@ -320,7 +320,7 @@
   "orBetter": "{{ok}} 或更好",
   "packages": "包",
   "packing": "打包中…",
-  "passesStudiosChecksNodes_other": "通过 Studio 的检查（{{count}} 个节点）。",
+  "passesStudiosChecksNodes_other": "通过工作室的检查（{{count}} 个节点）。",
   "pasteTheAuthorsCreditsCopy": "粘贴 <b>Authors</b> 署名（下面可复制）。",
   "pastePagesLinkOnce": "等 GameBanana 检查完文件后，粘贴页面链接。",
   "pasteProfileLinkNumber": "粘贴你的主页链接，或它的编号。",
@@ -346,7 +346,7 @@
   "playBots": "和机器人一起玩",
   "plays": "可玩地图",
   "playtestScreenshot": "{{map}} 试玩截图",
-  "pluginModesCantShared": "插件模式暂时无法分享。用 Game Mode Studio 做的模式可以：应用会在每个玩家的电脑上构建它的代码。",
+  "pluginModesCantShared": "插件模式暂时无法分享。用游戏模式工作室做的模式可以：应用会在每个玩家的电脑上构建它的代码。",
   "pngJpegUpMb": "PNG 或 JPEG，每张最大 8 MB，最多 6 张。保存在包旁边，方便上传到 GameBanana。",
   "publish": "发布 {{title}}",
   "publishAlt": "发布",
@@ -360,7 +360,7 @@
   "refusedFixItAndAdd": "被拒绝：{{reason}} 修复后在“发布”里重新添加链接。",
   "remix": "改编",
   "remixCredit": "改编署名",
-  "remixGameModeStudio": "在 Game Mode Studio 中改编",
+  "remixGameModeStudio": "在游戏模式工作室中改编",
   "remixMap": "改编这张地图",
   "remixing": "改编中…",
   "remove": "移除",
@@ -387,7 +387,7 @@
   "sendReport": "发送举报",
   "sending": "发送中…",
   "settings": "只有设置",
-  "sharedCreationsCantCarry": "分享的作品不能带插件或程序。请用 Game Mode Studio 做模式，或者别放那些文件。",
+  "sharedCreationsCantCarry": "分享的作品不能带插件或程序。请用游戏模式工作室做模式，或者别放那些文件。",
   "sharedUnderGamebananaAccount": "{{names}}。以你的 GameBanana 账号分享，不会和玩家自己的类型冲突。",
   "shipsBotNavFinished": "附带机器人导航和完整的地图知识：机器人从第一回合起就能玩好。",
   "shipsBotNavBots": "附带机器人导航。机器人的地图知识会随着你玩逐渐补全。",
@@ -467,13 +467,13 @@
   "youHaveIt": "你已拥有",
   "youRemixedThis": "你改编了这个：{{remixedFrom}}",
   "creaturesNamedAccountNever": "你的生物按你的账号命名，所以不会和别人的冲突。",
-  "gameModeStudioModesAlt": "你的 Game Mode Studio 模式",
+  "gameModeStudioModesAlt": "你的游戏模式工作室模式",
   "gamebananaName": "你的 GameBanana 名字",
   "gamebananaProfile": "你的 GameBanana 主页",
   "sprayGame": "你在游戏里的喷漆",
   "yours": "我的",
   "shared": "可以分享",
-  "madeOthersGameMode": "其他人用 Game Mode Studio 做的、在这台电脑上构建的模式。它们在你的模式列表里；在“工具 > 社区”里改编一个就能变成你自己的。",
+  "madeOthersGameMode": "其他人用游戏模式工作室做的、在这台电脑上构建的模式。它们在你的模式列表里；在“工具 > 社区”里改编一个就能变成你自己的。",
   "putOneDedicatedServer": "要放到独立服务器上，打开服务器的“社区内容”标签页。",
   "removingOnePutsBack": "移除一个会还原你之前的喷漆。",
   "noneYetSpraysOther": "还没有。其他 Loner-Strike 玩家做的喷漆一键安装；移除后会还原你自己的。",
@@ -490,7 +490,7 @@
   "noModesFoundGame": "你的游戏里没找到模式；它会列在常用模式下。",
   "needsPackageReadmePage": "需要{{parts}}。包、它的 README 和页面都会写明；用旧版 Loner-Strike 的玩家会被提示更新。",
   "remixPackagePageCredit": "{{name}}{{part}} 的改编：包和它的页面都会给他们署名。",
-  "studioSuggestedOneGraph": " Studio 根据节点图建议了一个。",
+  "studioSuggestedOneGraph": " 工作室根据节点图建议了一个。",
   "pngJpeg8Mb": "PNG 或 JPEG，每张最大 8 MB，最多 6 张。封面卡片排第一；保存在包旁边，方便上传到 GameBanana。",
   "picked2": "（已选）",
   "entities_other": "，{{count}} 个实体",
@@ -589,7 +589,7 @@
   "needsCreatures": "生物（{{types}}）",
   "needsBrain": "机器人大脑 {{brain}} 或更新（{{features}}）",
   "aboutMode": "怎么玩，一两句话",
-  "botRatingSuggested": "{{info}} Studio 根据节点图建议了一个。",
+  "botRatingSuggested": "{{info}} 工作室根据节点图建议了一个。",
   "aboutPrefab": "它是什么，一句话",
   "aboutThing": "它做什么，一句话",
   "listGaveNoReason": "Loner-Strike 列表没有给出原因。",
@@ -605,8 +605,8 @@
       "pluginCalls": "会调用其他插件",
       "kicksPlayers": "可以踢出玩家"
     },
-    "question": "这个模式做的不只是自己的玩法：它{{list}}。Game Mode Studio 模式只能运行检查允许的命令，但运行时会作用于你的服务器。要安装吗？",
-    "questionDiffers": "这个模式做的比列表里写的更多：它{{list}}。Game Mode Studio 模式只能运行检查允许的命令，但运行时会作用于你的服务器。要安装吗？"
+    "question": "这个模式做的不只是自己的玩法：它{{list}}。游戏模式工作室模式只能运行检查允许的命令，但运行时会作用于你的服务器。要安装吗？",
+    "questionDiffers": "这个模式做的比列表里写的更多：它{{list}}。游戏模式工作室模式只能运行检查允许的命令，但运行时会作用于你的服务器。要安装吗？"
   },
   "trust": {
     "pulled": {
@@ -627,11 +627,11 @@
     },
     "settingsRisky": {
       "label": "只有设置",
-      "note": "Game Mode Studio 模式：没有自己的插件，但做的不只是自己的玩法（见徽章）。"
+      "note": "游戏模式工作室模式：没有自己的插件，但做的不只是自己的玩法（见徽章）。"
     },
     "plugins": {
       "label": "插件",
-      "note": "它会运行插件，而带插件的模式暂时不能从社区安装。用 Game Mode Studio 做的模式可以。"
+      "note": "它会运行插件，而带插件的模式暂时不能从社区安装。用游戏模式工作室做的模式可以。"
     }
   },
   "inPrefabLibrary": "在地图编辑器的预制件库里",
@@ -639,5 +639,8 @@
   "busy": {
     "updatingEverything": "全部更新中…",
     "checkingThePage": "正在检查页面…"
+  },
+  "headKind": {
+    "studioMode": "游戏模式工作室模式"
   }
 }

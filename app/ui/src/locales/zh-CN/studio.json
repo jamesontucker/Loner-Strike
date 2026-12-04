@@ -144,7 +144,8 @@
     "newValue": "{{name}} 的新值",
     "waitingForTheGame": "等待游戏… {{seconds}} 秒",
     "nodesLightUp": "节点运行时会亮起；连线显示最后一次执行流走过的路径。加个断点（节点上的圆点，或 F9）就能让世界在那里暂停。（试玩版本会记录它运行的每个节点：别拿它判断模式的速度；“安装”会生成快速版本。）",
-    "map": "正在 {{map}} 上进行"
+    "map": "正在 {{map}} 上进行",
+    "no": "否"
   },
   "deleteDialog": {
     "findUses": "查找引用",
@@ -189,8 +190,8 @@
     "help": "帮助",
     "nodeHelp": "节点帮助",
     "keyboardShortcuts": "快捷键",
-    "studioGuideOnline": "Studio 指南（在线）",
-    "takeTheStudioTour": "参观 Studio 导览",
+    "studioGuideOnline": "工作室指南（在线）",
+    "takeTheStudioTour": "参观工作室导览",
     "whyWontItCompile": "为什么编译不过？"
   },
   "inspector": {
@@ -248,7 +249,7 @@
     "mediumUpTo4096": "中（不超过 4096）",
     "large": "大",
     "notesForMapMakers": "给地图作者的说明",
-    "detailsTimeline": "详情 · Timeline",
+    "detailsTimeline": "详情 · 时间轴",
     "tracks": "轨道",
     "changeItsNameLengthTracks": "在它的标签页里修改名称、长度、轨道和关键帧。",
     "clear": "清除",
@@ -280,7 +281,7 @@
     "noFunctionsYetNewFunction": "还没有函数：新建函数…，或点左侧“函数”旁边的 +",
     "noDataTablesYetNew": "还没有数据表：新建数据表…，或点左侧“数据表”旁边的 +",
     "thisTableHasNoColumns": "这个表没有列",
-    "noTimelinesYetTheNext": "还没有 Timeline：点左侧“我的模式”面板里“Timeline”旁边的 +",
+    "noTimelinesYetTheNext": "还没有时间轴：点左侧“我的模式”面板里“时间轴”旁边的 +",
     "noCustomEventWithoutInputs": "还没有不带输入的自定义事件：点左侧“我的模式”面板里“自定义事件”旁边的 +",
     "noMacrosYetTheNext": "还没有宏：点左侧“我的模式”面板里“宏”旁边的 +",
     "noStructsYetNewStruct": "还没有结构体：新建结构体…，或点左侧“结构体”旁边的 +",
@@ -343,8 +344,8 @@
     "seconds": "{{seconds}} 秒",
     "looping": "循环",
     "autoplays": "每回合开始时播放",
-    "timelinePlays_other": "有 {{count}} 个 Timeline 节点播放它。",
-    "noTimelinePlays": "还没有 Timeline 节点播放它：在节点搜索里找 Timeline: {{name}}。",
+    "timelinePlays_other": "有 {{count}} 个时间轴节点播放它。",
+    "noTimelinePlays": "还没有时间轴节点播放它：在节点搜索里找“时间轴：{{name}}”。",
     "removePart": "移除“{{name}}”？用到它的节点会显示问题，直到你改掉。",
     "removeWithGraph": "移除“{{name}}”和它的节点图？用到它的节点会显示问题，直到你改掉。",
     "newStruct": "新建结构体…",
@@ -420,7 +421,7 @@
     "customEvents": "自定义事件",
     "events": "事件",
     "macros": "宏",
-    "timelines": "Timeline",
+    "timelines": "时间轴",
     "dataTables": "数据表",
     "structs": "结构体",
     "enums": "枚举",
@@ -464,7 +465,7 @@
     "builtInSnippetsStay": "内置片段会保留",
     "deleteFromYourLibraryModes": "从你的库中删除“{{name}}”？用到它的模式会保留自己的副本。",
     "isntALibraryFile": "{{name}} 不是库文件。",
-    "thatIsntAGameMode": "{{name}}：这不是 Game Mode Studio 的库项目。",
+    "thatIsntAGameMode": "{{name}}：这不是游戏模式工作室的库项目。",
     "deleteYourSnippet": "删除你的片段“{{name}}”？",
     "keptInYourSnippets": "已把“{{name}}”保存到你的片段。",
     "localVariables": "局部变量：{{name}}",
@@ -479,7 +480,7 @@
     "addACustomEventCall": "添加自定义事件（可从任何地方、计时器或地图调用）",
     "addAnEvent": "添加事件",
     "addAMacro": "添加宏",
-    "addATimelineValuesOver": "添加 Timeline（随时间变化的值，在设定时刻触发的事件）",
+    "addATimelineValuesOver": "添加时间轴（随时间变化的值，在设定时刻触发的事件）",
     "addADataTableRows": "添加数据表（一行行数值：枪械列表、价格、波次）",
     "addAStruct": "添加结构体",
     "addAnEnum": "添加枚举",
@@ -544,7 +545,8 @@
     "clickOrDrag": "{{description}}（点击或拖进来）",
     "addAnEventGraph": "添加事件图表（用来整理：回合、商店、机器人……）",
     "comesWithTheApp": "{{description}} · 应用自带（双击或拖进来）",
-    "findMarker": "拖到画布上得到“查找标记”"
+    "findMarker": "拖到画布上得到“查找标记”",
+    "whereUsed": "{{name}}：{{where}}。"
   },
   "nodeHelp": {
     "nodeHelp": "节点帮助",
@@ -571,7 +573,9 @@
     "noNodeMatches": "没有匹配的节点。",
     "pinRun": "运行",
     "pinThen": "然后",
-    "addedName": "已添加 {{name}}。"
+    "addedName": "已添加 {{name}}。",
+    "exampleName": "{{title}}示例",
+    "exampleMode": "示例"
   },
   "nodes": {
     "aWholeNumber": "整数",
@@ -590,7 +594,13 @@
     "addAPinUp": "添加引脚（最多 {{max}} 个）",
     "thisPinWasRemoved": "这个引脚在更新中被移除了。重新连线或删除它。",
     "lastResult": "上次：{{result}}",
-    "ran": "已运行"
+    "ran": "已运行",
+    "pinInput": "{{pin}}输入",
+    "pinOutput": "{{pin}}输出",
+    "flow": "执行流",
+    "value": "值",
+    "watch": "{{pin}}：{{value}}",
+    "range": "{{min}} 到 {{max}}"
   },
   "palette": {
     "addANode": "添加节点",
@@ -675,7 +685,7 @@
       "projectiles": "投射物",
       "hudView": "HUD 和视角",
       "collision": "碰撞",
-      "timelines": "Timeline",
+      "timelines": "时间轴",
       "customEvents": "自定义事件",
       "starterLibrary": "入门库",
       "myLibrary": "我的库",
@@ -783,8 +793,8 @@
     "find": "查找…",
     "findInThisMode": "在这个模式中查找",
     "readingYourModes": "正在读取你的模式…",
-    "gameModeStudioBeta": "Game Mode Studio（Beta）",
-    "makeAGameModeOut": "用节点做一个游戏模式：当某件事发生时（回合开始、玩家死亡），检查条件、执行动作。Studio 会把它变成插件，“试玩”会带机器人用你的模式启动游戏。",
+    "gameModeStudioBeta": "游戏模式工作室（测试版）",
+    "makeAGameModeOut": "用节点做一个游戏模式：当某件事发生时（回合开始、玩家死亡），检查条件、执行动作。工作室会把它变成插件，“试玩”会带机器人用你的模式启动游戏。",
     "theModesNameDescriptionGame": "模式的名称、描述、游戏设置、模式设置和依赖都在“详情”里（也可以点击画布空白处，或按 Esc）",
     "theLast50SavesCompare": "最近 50 次保存：比较和恢复",
     "openTheTestRunsResults": "打开测试运行的结果",
@@ -827,7 +837,7 @@
     "thePluginThisGraphBecomes": "这个节点图生成的插件",
     "madeFromTheGraphEach": "每次编译时由节点图生成：请改节点图，而不是改这里。",
     "copy": "复制",
-    "openInPluginStudio": "在 Plugin Studio 中打开",
+    "openInPluginStudio": "在插件工作室中打开",
     "close": "关闭",
     "more2": "更多 ▾",
     "fixTheQuickChecksErrors": "先修正快速检查发现的错误（见下方“问题”）。",
@@ -836,9 +846,9 @@
     "thisGraphHasChangesThat4": "这个节点图有未保存的修改。仍然关闭？",
     "copied": "已复制。",
     "couldntCopy": "无法复制。",
-    "rifleReward": "Rifle Reward",
-    "lastStand": "Last Stand",
-    "battleRoyale": "Battle Royale",
+    "rifleReward": "步枪奖励",
+    "lastStand": "坚守到底",
+    "battleRoyale": "大逃杀",
     "name": "名称",
     "gettingReady": "准备中",
     "install": "安装",
@@ -896,11 +906,11 @@
     "deleteGraphInstalled": "删除节点图“{{name}}”？已安装的模式会留在游戏里，直到你移除它。",
     "undoKey": "撤销（{{mod}}Z）",
     "clickForProblems": "点击查看问题。",
-    "inStudioFolder": "在你的 Game Mode Studio 文件夹里",
+    "inStudioFolder": "在你的游戏模式工作室文件夹里",
     "playTheMode": "在隐藏服务器上带机器人把模式玩大约两分钟，并报告发生了什么（不会动你的游戏）",
     "compileOnSaveCompile": "保存时编译：每次保存都在后台编译",
     "howManyBotsJoin": "试玩时加入多少个机器人",
-    "opensItReadOnly": "在 Plugin Studio 中以只读方式打开（在那里另存一份就成了你自己的插件）",
+    "opensItReadOnly": "在插件工作室中以只读方式打开（在那里另存一份就成了你自己的插件）",
     "thisGraphHasChanges": "这个节点图有未保存的修改。仍然打开另一个？",
     "fixTheProblems": "先修正节点上的问题。",
     "compileAndAdd": "编译并加入游戏的模式",
@@ -920,7 +930,7 @@
     "closeTheOthers": "关闭其他",
     "closeAll": "全部关闭",
     "macro": "宏",
-    "timeline": "Timeline",
+    "timeline": "时间轴",
     "function": "函数",
     "anEventGraphCompiled": "一个事件图表（和其他的一起编译成一个）"
   },
@@ -974,13 +984,13 @@
     }
   },
   "timelineEditor": {
-    "timelineName": "Timeline 名称",
+    "timelineName": "时间轴名称",
     "length": "长度",
     "itEndsAtItsLast": "在最后一个关键帧结束，而不是在设定长度结束",
     "howOftenTheServerWorks": "服务器多久计算一次值：越小越平滑，服务器开销也越大。0.1 秒是 AMX Mod X 能跑的最快频率",
     "tick": "Tick",
     "fitTheWholeLengthF": "显示整个长度（F）",
-    "deleteThisTimelineTheNodes": "删除这个 Timeline（播放它的节点在改掉之前会显示问题）",
+    "deleteThisTimelineTheNodes": "删除这个时间轴（播放它的节点在改掉之前会显示问题）",
     "keyTime": "关键帧时间",
     "keyValue": "关键帧值",
     "keyColor": "关键帧颜色",
@@ -988,17 +998,17 @@
     "theLanesTop": "轨道顶部",
     "theLanesBottom": "轨道底部",
     "dragToMakeTheLane": "拖动调整轨道高度",
-    "thatTimelineIsntThereAny": "那个 Timeline 已经不在了。",
+    "thatTimelineIsntThereAny": "那个时间轴已经不在了。",
     "loop": "循环",
     "useLastKeyframe": "使用最后关键帧",
     "fit": "适应窗口",
-    "deleteTimeline": "删除 Timeline",
+    "deleteTimeline": "删除时间轴",
     "value": "值",
     "autoTangents": "自动切线",
     "deleteKey": "删除关键帧",
     "addATrackANumber": "添加轨道：数字（速度、高度）、位置、颜色，或在设定时刻触发的事件。",
     "trackName": "轨道名称 {{name}}",
-    "aTimelineHasAtMost": "一个 Timeline 最多 8 条轨道。",
+    "aTimelineHasAtMost": "一个时间轴最多 8 条轨道。",
     "name": "名称",
     "defaultTheFastest": "（默认，最快）",
     "remove": "移除",
@@ -1008,8 +1018,8 @@
     "theNext": "到下一个",
     "removeTrack": "移除轨道 {{name}}",
     "removeTheTrackUndoBrings": "移除轨道“{{name}}”（撤销可以恢复）",
-    "removeAsk": "移除 Timeline“{{name}}”？",
-    "removeUsed_other": "移除 Timeline“{{name}}”？有 {{count}} 个节点播放它，改掉之前会显示问题。",
+    "removeAsk": "移除时间轴“{{name}}”？",
+    "removeUsed_other": "移除时间轴“{{name}}”？有 {{count}} 个节点播放它，改掉之前会显示问题。",
     "kind": {
       "float": "数字",
       "vector": "位置",
@@ -1022,13 +1032,13 @@
     "keyAxis": "关键帧 {{axis}}"
   },
   "tour": {
-    "studioTour": "Studio 导览",
-    "newToTheStudio": "第一次用 Studio？",
+    "studioTour": "工作室导览",
+    "newToTheStudio": "第一次用工作室？",
     "takeTheTour": "参观导览",
     "notNow": "以后再说",
     "dontShowAgain": "不再显示",
     "back": "上一步",
-    "welcomeToTheGameMode": "欢迎来到 Game Mode Studio",
+    "welcomeToTheGameMode": "欢迎来到游戏模式工作室",
     "theCanvas": "画布",
     "addingNodes": "添加节点",
     "myMode": "我的模式",
@@ -1047,7 +1057,7 @@
     "skipTheTour": "跳过导览",
     "inHelpMenu": "随时可以在 ? 菜单里找到它。",
     "aOneMinuteTour": "用一个示例模式做一分钟导览：画布、添加节点、检查、试玩和安装。",
-    "thisIsInfectionOne": "这是 Infection，示例模式之一。模式由节点组成：当某件事发生时（回合开始、玩家死亡），检查条件、执行动作。我们来看看吧，大约一分钟。",
+    "thisIsInfectionOne": "这是“感染”，示例模式之一。模式由节点组成：当某件事发生时（回合开始、玩家死亡），检查条件、执行动作。我们来看看吧，大约一分钟。",
     "theModesOwnPieces": "模式自己的部件：变量（这里是 Infection Started）、函数（Infect：把人变成僵尸）、节点图和片段。把它们拖到画布上即可：按住 Ctrl（⌘）拖变量会放下“获取变量”，按住 Alt（⌥）会放下“设置变量”。双击函数打开它的节点图。",
     "theQuickCheckRuns": "快速检查会在你编辑时运行，列出所有不能正常工作的东西，比如没有被执行的节点或缺少的连线。点击问题可以跳到对应节点。",
     "runsTheRealCompiler": "对模式运行真正的编译器，不安装也不启动游戏。通过时旁边的图标会变绿。",
@@ -1095,7 +1105,9 @@
     "enumName": "{{name}}（枚举）",
     "structName": "{{name}}（结构体）",
     "array": "数组",
-    "map": "映射"
+    "map": "映射",
+    "to": "到",
+    "gone": "{{type}}（已不存在）"
   },
   "versionHistory": {
     "versionHistory": "版本历史",
@@ -1138,7 +1150,9 @@
     "editedDaysAgo_other": "{{count}} 天前编辑",
     "edited": "编辑于 {{date}}",
     "moreForName": "{{name}} 的更多操作",
-    "nodes_other": "{{count}} 个节点"
+    "nodes_other": "{{count}} 个节点",
+    "countAll_other": "{{count}} 个模式",
+    "countShown": "{{shown}} / {{count}}"
   },
   "count": {
     "warnings_other": "{{count}} 个警告",
@@ -1172,7 +1186,10 @@
     "map": "{{key}} 到 {{type}} 的映射",
     "switch": "按 {{name}} 切换",
     "thenN": "然后 {{n}}",
-    "outN": "输出 {{n}}"
+    "outN": "输出 {{n}}",
+    "enum": "枚举",
+    "struct": "结构体",
+    "default": "默认"
   },
   "curves": {
     "ease": {
@@ -1193,7 +1210,7 @@
     "macroOut": "{{name}}：出口",
     "macroPick": "宏（选一个）",
     "callPick": "调用（选一个函数）",
-    "timeline": "Timeline：{{name}}"
+    "timeline": "时间轴：{{name}}"
   },
   "drop": {
     "lead": "拖到画布上：{{what}}",
@@ -1203,7 +1220,7 @@
       "var": "Ctrl（⌘）：获取变量 · Alt（⌥）：设置变量 · 拖到引脚上：接好线的“获取变量” · 拖到执行流连线上：插入“设置变量”",
       "cevent": "Ctrl（⌘）：调用 · Alt（⌥）：它的“自定义事件”节点 · 或选择“调用”或“按事件设置计时器”",
       "event": "这里放它的事件节点（或这个节点图里已有的那个）",
-      "tline": "它的 Timeline 节点（或已放好的那个）",
+      "tline": "它的时间轴节点（或已放好的那个）",
       "table": "获取行 · Alt (⌥)：遍历行",
       "enum": "按它切换 · Ctrl (⌘)：它的一个值",
       "struct": "创建结构体 · Alt（⌥）：拆分结构体"
@@ -1215,7 +1232,7 @@
     "eventGone": "这个事件已经不存在了。",
     "eventsInFunction": "事件要放在事件图表里，不能放进函数。",
     "alreadyHere": "这个节点图里已经有了",
-    "timelinePlaced": "这个 Timeline 已经放好了：在这里",
+    "timelinePlaced": "这个时间轴已经放好了：在这里",
     "cantGoOnCanvas": "这个不能放到画布上。"
   },
   "limits": {
@@ -1258,27 +1275,27 @@
   },
   "examples": {
     "infection": {
-      "name": "Infection",
+      "name": "感染",
       "blurb": "一只僵尸，被它杀死的人也会变成僵尸。演示队伍、回合计时和函数。"
     },
     "gungame": {
-      "name": "Gun Game Lite",
+      "name": "Gun Game 简化版",
       "blurb": "每次击杀换下一把枪，刀杀直接获胜。演示每个玩家各自的变量和数据表。"
     },
     "hill": {
-      "name": "King of the Hill",
+      "name": "山丘之王",
       "blurb": "守住山丘来得分。演示占领据点、地图标记、计时器和队伍得分。"
     },
     "chamber": {
-      "name": "One in the Chamber",
+      "name": "一发入魂",
       "blurb": "只有一发子弹，每次击杀再给一发，三条命。演示弹药、伤害和生命数。"
     },
     "juggernaut": {
-      "name": "Juggernaut",
+      "name": "主宰者",
       "blurb": "干掉大块头，你就成为它。演示玩家外观、加成，以及让机器人去追杀。"
     },
     "quest": {
-      "name": "The Quest Giver",
+      "name": "任务发布者",
       "blurb": "一个 NPC 请你帮他找回纸条，带回来他就付钱。演示每个玩家的标记、对话和可互动物。"
     },
     "exampleName": "{{name}}（示例）",
@@ -1312,13 +1329,20 @@
     "olderNodes_other": "{{count}} 个旧节点",
     "refreshed": "节点已刷新：{{parts}}。它们在画布上标为红色，并列在“问题”中：{{list}}",
     "tooBigToSave": "这个节点图太大，无法保存：它有 {{nodes}} 个节点和 {{wires}} 条连线，而一个节点图最多只能有 {{maxNodes}} 个节点和 {{maxWires}} 条连线。把一部分移进函数或宏，或者删掉不需要的部分。",
-    "notAGraph": "这不是 Game Mode Studio 的节点图。",
+    "notAGraph": "这不是游戏模式工作室的节点图。",
     "newerGraph": "这个节点图是用更新版本的 Loner-Strike 做的（节点图版本 {{version}}）。请更新应用后再打开。",
     "tooBigToOpen": "这个节点图太大，无法打开：它有 {{nodes}} 个节点和 {{wires}} 条连线（最多 {{maxNodes}} 个和 {{maxWires}} 条）。",
     "damagedFile": "这个节点图文件已损坏（{{where}}：{{why}}）。",
     "cantPromote": "这个引脚不能提升为变量（执行引脚和任意类型的引脚都不行）。",
     "localMade": "已创建局部变量“{{name}}”并接好连线。",
-    "variableMade": "已创建变量“{{name}}”并接好连线。"
+    "variableMade": "已创建变量“{{name}}”并接好连线。",
+    "wireSameNode": "连线不能回到同一个节点。",
+    "wireOtherGraph": "连线不能从一个节点图连到另一个。",
+    "wireCarriesNothing": "那里的连线还没有传递任何东西（转向点里是空的）：先把它连好。",
+    "refreshNoNode": "{{type}}：这个应用里没有这个节点",
+    "refreshWire": "{{node}}：连到 {{pin}} 的连线，这个引脚已被移除",
+    "refreshSetting": "{{node}}：{{setting}} 的值，这个设置已被移除",
+    "refreshOlder": "{{node}} 来自旧版本（现在由 {{newer}} 来做）"
   },
   "tables": {
     "addedRows_other": "已添加 {{count}} 行",
@@ -1346,5 +1370,38 @@
     },
     "valuesNeeded_other": "{{count}} 个值，需要 {{needed}} 个（{{columns}}）",
     "cellWhy": "{{name}}：{{why}}"
+  },
+  "defaults": {
+    "pureFunction": "纯函数",
+    "newFunction": "新函数",
+    "newMacro": "新宏",
+    "in": "输入",
+    "out": "输出",
+    "inN": "输入 {{number}}",
+    "outN": "输出 {{number}}",
+    "newStruct": "新结构体",
+    "value": "值",
+    "valueN": "值 {{number}}",
+    "newEnum": "新枚举",
+    "first": "第一",
+    "second": "第二",
+    "graph": "节点图",
+    "myEvent": "我的事件",
+    "timeline": "时间轴",
+    "marker": "标记 {{number}}",
+    "comment": "注释",
+    "local": "局部 {{number}}",
+    "variable": "变量 {{number}}",
+    "category": "常规",
+    "newTable": "新表",
+    "key": "键",
+    "column": "列",
+    "firstRow": "第一行",
+    "track": {
+      "value": "值 {{number}}",
+      "position": "位置 {{number}}",
+      "color": "颜色 {{number}}",
+      "event": "事件 {{number}}"
+    }
   }
 }

@@ -185,7 +185,7 @@
   },
   "addLoner": {
     "addingLonerStrikeTo": "正在给 {{name}} 装上 Loner-Strike…",
-    "addLonerStrikeToThis": "给这台服务器装上 Loner-Strike？会安装 Metamod-P、AMX Mod X、ReGameDLL 和 Game Mode Menu。被替换的文件都会先备份，在“模组”里移除它就会还原。",
+    "addLonerStrikeToThis": "给这台服务器装上 Loner-Strike？会安装 Metamod-P、AMX Mod X、ReGameDLL 和模式菜单。被替换的文件都会先备份，在“模组”里移除它就会还原。",
     "addLonerStrike": "装上 Loner-Strike",
     "addingLonerStrike": "正在装 Loner-Strike…",
     "lonerStrikeIsOnThe": "Loner-Strike 已装到服务器上",
@@ -624,7 +624,7 @@
     "whoCanJoin": "谁能加入",
     "health": "运行状况",
     "rotationExtras": "轮换和额外",
-    "spectatorsDemos": "观战和 demo",
+    "spectatorsDemos": "观战和录像",
     "websiteDownloadsDiscord": "网站、下载和 Discord",
     "modes": "模式",
     "bots": "机器人",
@@ -675,5 +675,46 @@
   "upMin": "已运行 {{min}} 分钟",
   "upHMin": "已运行 {{h}} 小时 {{min}} 分钟",
   "sectionsOf": "{{name}} 的分区",
-  "portNumber": "端口 {{port}}"
+  "portNumber": "端口 {{port}}",
+  "security": {
+    "passwords": {
+      "label": "SSH 只允许密钥登录",
+      "why": "密码登录开着，互联网上谁都可以一直猜下去。Loner-Strike 用的是你的密钥，所以关掉密码登录很安全。"
+    },
+    "user": {
+      "label": "不以 root 运行",
+      "why": "服务器以 root（权限最高的账户）运行。这样也能用，但游戏里的一个漏洞就可能波及整台机器。单独的用户更安全：GitHub 上的完整指南讲了怎么添加。"
+    },
+    "rcon": {
+      "label": "RCON 不对互联网开放",
+      "why": "互联网上任何人都可以试控制台密码。其实只有这台机器需要它（Loner-Strike 通过 SSH 访问）。",
+      "whyShared": "保持开放，因为这台机器上还运行着另一个游戏服务器，它的服主可能用远程 RCON（HLSW 或网页面板）管理它。关闭会影响这里的所有游戏服务器（UDP 27015-27020）：Loner-Strike 自己的服务器不需要开放。"
+    },
+    "updates": {
+      "label": "自动安全更新",
+      "why": "机器的安全补丁不会自动安装。"
+    },
+    "fail2ban": {
+      "label": "fail2ban 拖慢密码猜测",
+      "why": "机器人整天都在尝试 SSH 登录。fail2ban 会在几次失败后封锁对方地址。"
+    },
+    "reboot": {
+      "label": "没有待处理的重启",
+      "why": "有个更新（通常是新内核）在等机器重启。趁没人玩的时候重启；服务器会自己重新启动。"
+    },
+    "sandbox": {
+      "label": "游戏在沙盒里运行",
+      "why": "游戏的服务来自旧版 Loner-Strike。服务器下次启动时会更新。"
+    },
+    "memory": {
+      "why": "内存快用完了，机器可能变慢，甚至停掉服务器。减少这台机器上的机器人或服务器会有帮助，或者换内存更大的套餐。"
+    },
+    "cpu": {
+      "why": "机器忙得处理器跟不上，玩家会觉得卡。减少这台机器上的机器人或服务器会有帮助，或者换 CPU 更强的套餐。"
+    },
+    "logs": {
+      "label": "日志有人清理",
+      "why": "没有东西清理服务器日志，它们会一直变大直到磁盘写满。Loner-Strike 可以每天清理一次。"
+    }
+  }
 }

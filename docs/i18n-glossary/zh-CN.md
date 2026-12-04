@@ -86,7 +86,7 @@ private-server hosts). Write what they say in game and on forums, not textbook C
 | next map | 下一张地图 | |
 | map restart | 重启地图 | |
 | zombie modes | 僵尸模式 | Zombie Plague kept |
-| demo | demo（录像） | |
+| demo | 录像 | the Demos tool too; record demos 录制录像 |
 
 ## The app
 
@@ -114,7 +114,7 @@ private-server hosts). Write what they say in game and on forums, not textbook C
 | rotation | 地图轮换 | Rotation & extras = 轮换和额外 |
 | Tools | 工具 | |
 | editor / map editor | 编辑器 / 地图编辑器 | |
-| Game Mode Studio / Studio | Game Mode Studio / Studio | name kept |
+| Game Mode Studio / Studio | 游戏模式工作室 / 工作室 | Creature Studio 生物工作室, Plugin Studio 插件工作室 (2026-12-03) |
 | Game Mode Menu | 模式菜单 | F3 |
 | Quick bar | 快捷栏 | |
 | nav (file) | 导航文件（.nav） | |
@@ -158,8 +158,9 @@ private-server hosts). Write what they say in game and on forums, not textbook C
 Classic 经典 · Deathmatch 死亡竞赛 · Free for all 个人混战 · Jailbreak 越狱 · Surf 冲浪 ·
 Racing 竞速 · Fun 娱乐 · Last Stand 坚守到底 · Battle Royale 大逃杀 (Duos 双人, Squads 四人小队) ·
 Match (5v5) 比赛（5v5） · Knife arena 刀战 · Grenade War 手雷大战 · Quake sounds Quake 音效 ·
-kept in English: Scoutz & Knivez, Zombie Plague, Deathrun, Base Builder, Paintball, Hide and Seek,
-Superhero, Warcraft 3, Nemesis, Survivor, Chameleon.
+Hide and Seek 躲猫猫 · Pistols Only 只用手枪 · Deagle Only 只用沙鹰 · AWP Only 只用 AWP · Kreedz (climb) Kreedz（攀岩） ·
+kept in English: Scoutz & Knivez, Zombie Plague (Advanced), Zombie Escape, Gun Game, Deathrun, Base Builder, Paintball,
+SoccerJam, SuperHero, Warcraft 3, Nemesis, Survivor, Chameleon.
 
 ## Bot styles (games:botStyle)
 
@@ -202,7 +203,7 @@ unban 解封 · for good 永久 · stats & ranks 统计和排名 · team kills �
 claim (a server) 认领 · Discord moderators 版主 · supporter 支持者 · link code 关联验证码 · VIP perks VIP 特权 ·
 abilities 能力 · spawn gear 出生装备 · defuse kit 拆弹器 · grappling hook 钩锁 · double jump 二段跳 ·
 save and teleport 存点和传送 · donate link 捐助链接 · HLTV broadcast 直播 · delay 延迟 · spectator password 观战密码 ·
-record demos 录制 demo · automatic camera 自动导播镜头 · Favorites / History / Internet (Find servers tabs) 收藏 / 历史 / 互联网.
+record demos 录制录像 · automatic camera 自动导播镜头 · Favorites / History / Internet (Find servers tabs) 收藏 / 历史 / 互联网.
 Cloudflare and provider console names (published application, public hostname, Zero Trust, security list,
 Networking, Firewalls) stay in English, since they are often shown untranslated.
 
@@ -212,7 +213,7 @@ Networking, Firewalls) stay in English, since they are often shown untranslated.
 setup (the installer) 安装程序 · mode map kit 模式地图套件 · knowledge (map knowledge) 地图知识 · nav fixer 导航修复器 ·
 place name 地点名 · area (nav) 区域 · simulation 模拟 · recorder 记录器 · report 报告 · hints 提示 · overview (map) 俯视图 ·
 remix 改编 · editable source 可编辑源文件 · package 包 · creation 作品 · creature 生物 · kinds of people 玩家类型 ·
-graph (Studio) 节点图 · data table 数据表 · enum 枚举 · Timeline/Tick/Update kept · claim token 认领令牌 ·
+graph (Studio) 节点图 · data table 数据表 · enum 枚举 · Timeline 时间轴 · Tick kept · Update (pin) 更新 · claim token 认领令牌 ·
 CrossOver bottle CrossOver 容器（bottle） · "Applications" folder “应用程序” · checksum 校验和 · manifest 清单 ·
 Map editor: brush 笔刷 · face 面 · entity 实体 · classname kept · texture 纹理 (sprite stays sprite) · WAD kept ·
 prefab 预制件 · visgroup 可见组 · grid 网格 · vertex/corner 顶点 · shear 切变 · extrude 拉出 · hollow 镂空 ·
@@ -239,9 +240,9 @@ Entity 实体 · Texture 纹理 · Measure 测量 · Hint 提示 · shapes: wedg
 
 ## Tools, Game Mode Studio, viewer (added with tools/toolsCommon/studio/panels/viewer)
 
-Tool names: Map editor 地图编辑器 · Game Mode Studio / Creature Studio / Plugin Studio kept · Map doctor 地图诊断 ·
+Tool names: Map editor 地图编辑器 · Game Mode Studio 游戏模式工作室 · Creature Studio 生物工作室 · Plugin Studio 插件工作室 · Map doctor 地图诊断 ·
 Map simulator 地图模拟器 · Nav fixer 导航修复器 · Callouts 报点 · Radar maker 雷达图制作 · Crosshair & config 准星和配置 ·
-Bot people 机器人玩家 · Spray maker 喷漆制作 · Map viewer 地图查看器 · Replay 回放 · Demos Demo · Textures & models 纹理和模型.
+Bot people 机器人玩家 · Spray maker 喷漆制作 · Map viewer 地图查看器 · Replay 回放 · Demos 录像 · Textures & models 纹理和模型.
 Tools groups: Create 创作 · Map tools 地图工具 · Personalize 个性化 · Watch & inspect 观看和检查 · Share 分享 · "On the computer only" 仅限电脑.
 Shared tool parts: History & restore 历史和恢复 · version 版本 · Loner-Strike's default Loner-Strike 的默认 · original 原始 ·
 focus mode 专注模式 · Go to 转到 · spot 位置 · bookmark / view 书签 / 视角 · frame (camera, verb) 聚焦 · sprite kept (sprite frame 帧) ·
@@ -254,15 +255,17 @@ Shortcut sheet: "B + click" B + 点击 · right-drag 右键拖动 · tap 轻按 
 Studio (Blueprint terms, as the Chinese Unreal community says them): node 节点 · pin 引脚 · wire 连线 · flow 执行流
 (flow pins 执行引脚) · Event Graph 事件图表 · Function 函数 · Pure Function 纯函数 · Macro 宏 · Custom Event 自定义事件 ·
 variable / local variable 变量 / 局部变量 · struct 结构体 · enum 枚举 · array 数组 · map (collection) 映射 · data table 数据表 ·
-Timeline kept · key (Timeline) 关键帧 · track 轨道 · tangent 切线 · Ease In/Out 缓入/缓出 · Promote to Variable 提升为变量 ·
+Timeline 时间轴 · key (Timeline) 关键帧 · track 轨道 · tangent 切线 · Ease In/Out 缓入/缓出 · Promote to Variable 提升为变量 ·
 Collapse to Function/Macro 折叠为函数/宏 · Context Sensitive 情境关联 · reroute point 转向点 · comment 注释 · snippet 片段 ·
 My library / Starter library 我的库 / 入门库 · My mode 我的模式 · Details 详情 · map marker 地图标记 · map kit 地图套件 ·
 map advice 地图建议 · setting (host-changeable) 设置项 · scope 作用域 · Quick check / Full check 快速检查 / 完整检查 ·
 Compile 编译 · Test run 测试运行 · Playtest 试玩 · Install 安装 · breakpoint 断点 · debugger 调试器 · Make it mine 归我所有 ·
 cast 类型转换 · component 组件 · creature 生物 · Requirements 依赖. Node titles are translated
 (studio/nodes.json; the catalog shows them once that file exists), short, and quoted “…” when named in running text; pin and
-choice labels named in help text are written as translated (“真”/“假”, “每次”, “然后”). Example mode names (Infection, Rifle
-Reward, Last Stand, Battle Royale) stay English in the Studio.
+choice labels named in help text are written as translated (“真”/“假”, “每次”, “然后”). Example mode names are translated
+(Infection 感染 · Rifle Reward 步枪奖励 · Last Stand 坚守到底 · Battle Royale 大逃杀 · Gun Game Lite Gun Game 简化版 ·
+King of the Hill 山丘之王 · One in the Chamber 一发入魂 · Juggernaut 主宰者 · The Quest Giver 任务发布者); variable and
+function names inside the example graphs (Infection Started, Infect) are graph data and stay as written.
 
 ### Studio node titles and pins (added with studio/nodes.json)
 
@@ -287,7 +290,7 @@ Part 2 (ids 222-442): Sequence 序列 · Do Once 执行一次 · Do N 执行 N �
 While Loop For 循环 / 带中断的 For 循环 / While 循环 · Switch on Number / Text / Enum 按数字切换 / 按文本切换 / 按枚举切换 · Is Valid?
 是否有效？ · Retriggerable Delay 可重触发延迟 · Set Timer by Function / Event 按函数设置计时器 / 按事件设置计时器 · Clear Timer 清除计时器 ·
 Function Entry / Return Node / Call / Call Pure 函数入口 / 返回节点 / 调用 / 调用纯函数 · Macro Entry / Exit 宏入口 / 宏出口 · Print String
-打印字符串 · Equal 等于 · Clamp 限制范围 · Lerp, Alpha, Timeline, Update kept · Make Vector 创建向量 · casting (As Player…) 类型转换
+打印字符串 · Equal 等于 · Clamp 限制范围 · Lerp, Alpha kept · Timeline 时间轴 · Update 更新 · Make Vector 创建向量 · casting (As Player…) 类型转换
 (As Player 转换为玩家) · Bots: X 机器人：X · Creature X 生物X (Creature Go To 生物前往) · Objective Marker 目标标记 · Mute Voice / Gag
 Chat 语音禁言 / 打字禁言 · Get Row / Get Cell / Find Rows 获取行 / 获取单元格 / 查找行 · Saved Value 存档数值 · personality influence 个性影响 ·
 tier 阶. Pins: Completed / Finished 已完成 · Loop Body 循环体 · Item (array) 项 · Holds 容纳 · Default 默认 · Cases 分支值 · Selection 选择项 ·
@@ -420,3 +423,37 @@ Delta review (2026-12):
 - “does more than its own game” (community risk badges): 做的不只是自己的玩法.
 - Deagle in game chat is 沙鹰 too (gun toss lines). AMX command names in node help stay Latin (slap、slay、
   kick、say). Simon Says addresses everyone: 大家都原地别动.
+
+## Feature names (2026-12-03)
+
+Follows docs/i18n-glossary/feature-names.md exactly; nothing is kept in Latin letters.
+
+Game Mode Studio 游戏模式工作室 · Studio (short) 工作室 · Creature Studio 生物工作室 · Plugin Studio 插件工作室 ·
+Game Mode Menu 模式菜单 · Tools 工具 · Map viewer 地图查看器 · Radar maker 雷达图制作 · Spray maker 喷漆制作 ·
+Nav fixer 导航修复器 · Callouts 报点 · Crosshair & config 准星和配置 · Replay 回放 · Demo(s) 录像 (record 录制录像;
+HLTV demo HLTV 录像; console commands viewdemo / record stay) · Timeline 时间轴 (node title “时间轴：{{name}}”) ·
+Custom Event 自定义事件 · Community 社区 · Add-ons 扩展 · Presets 预设 · Kit 套件 (defuse kit 拆弹器) · Badges 徽章 ·
+Beta 测试版 (the CS beta era too: “测试版老兵”). Next to Chinese these take no space (“在游戏模式工作室里”).
+
+Kept in English (real names or what the text points at): Loner-Strike, Counter-Strike, Condition Zero, Tour of Duty,
+Steam, AMX Mod X, ReGameDLL, Ham Sandwich, GameBanana UI words (Technical, Tags, Custom Tag) and cloud consoles'
+menu names, Unreal setting names in parentheses, Studio pins Alpha / Lerp / Min / Max / Delta and bitwise And / Or /
+Xor / Not, Half-Life soundtrack titles, keyboard shortcuts (Mod+Z), Tick, the game's own English radio and error
+lines quoted as they appear (“Counter-Terrorists win”, “Failed to contact game server”).
+
+Mode names (game dictionary GM_MODE_NAME_*): 经典 · 死亡竞赛 · 个人混战 · Gun Game（团队 / 单人） · 比赛（5v5） · 刀战 ·
+只用手枪 · 只用沙鹰 · 只用 AWP · 手雷大战 · 冲浪 · 躲猫猫 · Kreedz（攀岩） · 越狱 · 娱乐 · 竞速 · 坚守到底 · 大逃杀（：双人 /
+：四人小队）. Kept: Gun Game, Zombie Plague (Advanced), Zombie Escape, Scoutz & Knivez, Warcraft 3, Paintball, Deathrun,
+Base Builder, SoccerJam, SuperHero. Deathmatch, Surf, Jailbreak and Battle Royale use the names Chinese players already
+use (死亡竞赛, 冲浪, 越狱, 大逃杀). Presets: 竞技 5v5 · 街机混战 · 狙击对决 · 月球刀战 · 僵尸之夜 · 冲浪时光 · 轻松练习.
+Add-on Roll the Dice 掷骰子.
+
+Bot orders (misc:botCommands.lines, team chat, what Chinese players type, short, B-site letters and “rush a” / “eco” as
+typed): 去B · rush a · 分A · 全体中路 · 慢摸B · 假打B · 撤 · 看后路 · 跟我 · 补我枪 · 过来 · 在这等 · 算了 · eco · 强起 ·
+起全甲 · 谁给我起把大狙 · 扔把AK给我 · 包给我 · 给我闪 · 闪A大 · 中路封烟 · 雷他们 · A大两个 · 中路有狙 · 全在B · 包在B ·
+小道一个残血 · 下B · 这里下包 · 去拆包 · 包在哪 · 多少钱？ · 什么枪？ · 多少血？ · 杀了几个？ · 有甲吗？ · 还剩几个？ ·
+人在哪？ · 你在哪？ · 谁有狙？ · 他们eco吗？ · 跳 · 狂蹲 · 往墙上喷漆.
+
+Bot people archetypes are player-type nicknames as Chinese players say them (绕后老六, 墙角蹲坑王, 较真党, 逢人说挂,
+怪网卡的, 暴躁毛子, 网吧常客, 奶爸玩家, 火星文小子…). Cheats: 透视 · 自瞄 · 自动扳机 · 陀螺挂 · 无后座 · 防闪 · 穿墙 · 连跳 ·
+无扩散 · 回溯.

@@ -96,7 +96,7 @@
     "loadFailed": "无法加载你的插件。",
     "madeByYou": "你制作的",
     "note": "你以文件形式添加的 AMX Mod X 插件。它们在所有模式中都会加载。.sma 源码会自动编译。",
-    "studioSource": "它的源码在 Plugin Studio 的“我的插件”里",
+    "studioSource": "它的源码在插件工作室的“我的插件”里",
     "title": "你自己的插件"
   },
   "pageNote": "{{game}} 上的游戏模式和扩展。所有内容都有备份，移除后会恢复原始文件。",
@@ -156,7 +156,7 @@
     "mode-basebuilder": "人类用方块建造基地，然后放出僵尸（菜单是波兰语）",
     "mode-deathrun": "一名玩家开陷阱，其他人跑图（机器人也会开陷阱）",
     "mode-gungame": "Gun Game：靠击杀把每把枪升一遍，最先升到刀的人获胜（个人混战、全队共享等级，或两队对抗但各自升级）",
-    "mode-hns": "Hide and Seek：恐怖分子带着手雷躲藏，CT 拿刀搜捕；搜捕方获胜后两队互换",
+    "mode-hns": "躲猫猫：恐怖分子带着手雷躲藏，CT 拿刀搜捕；搜捕方获胜后两队互换",
     "mode-kreedz": "Kreedz：单人攀爬地图，带计时、存点和本地 Top 15 记录（没有机器人）",
     "mode-paintball": "Paintball Elimination：彩弹枪，中一枪就出局，直到击杀你的人也出局；右键冲刺",
     "mode-shero": "升级并挑选超级英雄（40 位英雄）；机器人也会选英雄、放技能；XP 会保存",

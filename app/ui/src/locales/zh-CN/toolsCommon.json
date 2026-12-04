@@ -72,7 +72,7 @@
   "couldntBringFile": "无法导入那个文件。",
   "couldntCopy": "无法复制。",
   "couldntTakePictureView": "无法截取视图的图片。",
-  "creatureStudio": "Creature Studio",
+  "creatureStudio": "生物工作室",
   "crop": "裁剪：{{side}}",
   "cropFrame": "裁剪（每一帧）",
   "crosshairConfig": "准星和配置",
@@ -142,7 +142,7 @@
   "topAlt": "从上",
   "mapProjects": "来自你的地图项目",
   "gClick": "G + 点击",
-  "gameModeStudio": "Game Mode Studio",
+  "gameModeStudio": "游戏模式工作室",
   "gb": "{{n}} GB",
   "gbAlt": "{{n}} GB",
   "glowAdditive": "发光（叠加）",
@@ -195,7 +195,7 @@
   "makeColorClear": "让一种颜色透明",
   "makeSpriteAlt": "制作 sprite",
   "makeSpritePictures": "用图片制作 sprite",
-  "makeItInTheCreature": "{{missing}}在 Creature Studio 里做一个，或选一个现有的。",
+  "makeItInTheCreature": "{{missing}}在生物工作室里做一个，或选一个现有的。",
   "makeSprite": "制作 sprite",
   "makeSpriteNote": "制作 sprite…",
   "makingPreview": "正在生成预览…",
@@ -279,7 +279,7 @@
   "placeEntity": "放置实体",
   "playPause": "播放或暂停",
   "playedLately": "最近玩过",
-  "pluginStudio": "Plugin Studio",
+  "pluginStudio": "插件工作室",
   "preview": "预览",
   "previewSpeedFramesSecond": "预览速度（每秒帧数）",
   "problemsFound": "发现的问题",
@@ -562,5 +562,7 @@
     "restoring": "恢复中…",
     "restoringDefaults": "正在恢复默认…",
     "checking": "检查中…"
-  }
+  },
+  "hintFacingAny": "任意",
+  "hintButtonNearest": "最近的"
 }

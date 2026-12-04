@@ -15,7 +15,8 @@
     "supportersOnALinuxServer": "Linux 服务器上的支持者来自它自己的共享控制服务。",
     "thatEndDateIsntA": "这个结束日期不是有效日期。",
     "thatHasCharactersTheGames": "里面有游戏控制台无法接受的字符。",
-    "theGameDidntAcceptLoner": "游戏没有接受 Loner-Strike 的控制台密码。重启一次地图。"
+    "theGameDidntAcceptLoner": "游戏没有接受 Loner-Strike 的控制台密码。重启一次地图。",
+    "noGameRunning": "没有在运行的游戏。"
   },
   "appApi": {
     "checkForUpdatesFirst": "请先检查更新。",
@@ -106,7 +107,13 @@
     "thePasswordsInThisBackup": "这个备份里的密码是用更新版本的 Loner-Strike 锁住的。请更新应用，或者不带密码恢复。",
     "thereIsntEnoughFreeSpace": "空间不足，无法恢复：大约需要 {{want}}，磁盘只剩 {{free}}。腾出空间后再试。",
     "updatedVersionBackupOlder": "备份里的版本较旧，已更新到当前版本：{{names}}。",
-    "websiteDownloadsDiscordIsntSet": "机器上还没有设置好“网站、下载和 Discord”：{{reason}}"
+    "websiteDownloadsDiscordIsntSet": "机器上还没有设置好“网站、下载和 Discord”：{{reason}}",
+    "backupHasNoApp": "这个备份里没有应用偏好设置。",
+    "gameIsntInstalledComputer": "这台电脑上没有安装这个游戏。",
+    "isntBackup": "备份里没有这个。",
+    "openBackupAgainLoner": "请重新打开备份：Loner-Strike 找不到它了。",
+    "pickOneYourLinux": "选择你的一台 Linux 机器。",
+    "setUpGameComputer": "先在这台电脑上安装游戏：服务器是用它创建的，服务器的插件也用它来编译。"
   },
   "browser": {
     "couldntReachLonerStrike": "无法连接 Loner-Strike 服务器列表。",
@@ -119,7 +126,9 @@
     "theServerDidntAnswer": "服务器没有响应。",
     "thisServerRunsWhichIsnt": "这个服务器运行的是 {{game}}，这里没有安装。",
     "typeAnAddressLikePlay": "输入地址，例如 play.example.com 或 1.2.3.4:27015。",
-    "unknownTab": "未知的标签页。"
+    "unknownTab": "未知的标签页。",
+    "serverListSentSomething": "服务器列表返回了意外的内容。过一分钟再试。",
+    "serverListSentSomething2": "服务器列表返回了意外的内容。"
   },
   "caps": {
     "answerTooBig": "{{what}}太大了——最多 {{max}}。",
@@ -134,7 +143,7 @@
     "theCouldntBeRead": "无法读取{{what}}。",
     "what": {
       "answer": "回复",
-      "demo": "demo",
+      "demo": "录像",
       "design": "设计",
       "fastDownloadManifest": "快速下载清单",
       "file": "文件",
@@ -186,7 +195,8 @@
   },
   "content": {
     "couldntBackWhy": "无法备份 {{file}}（{{reason}}）。",
-    "couldntWrite": "无法写入 {{file}}（{{reason}}）。"
+    "couldntWrite": "无法写入 {{file}}（{{reason}}）。",
+    "downloadIsntInstalledApp": "这个下载不是从应用里安装的。"
   },
   "control": {
     "agent": {
@@ -196,7 +206,9 @@
       "couldntSaveSharedControlsSettings": "无法在服务器上保存共享控制的设置（{{details}}）。",
       "couldntSetUpSharedControl": "无法在服务器上设置共享控制（{{reason}}）。",
       "thatIsntAClaimToken": "这不是认领令牌。",
-      "theAppsCopyOfLs": "应用自带的 ls-control 校验和不匹配。重新安装应用应该就能解决。"
+      "theAppsCopyOfLs": "应用自带的 ls-control 校验和不匹配。重新安装应用应该就能解决。",
+      "serverIsntLinuxMachine": "这个服务器不在 Linux 机器上。",
+      "sharedControlServerServers": "服务器上的共享控制只适用于 Linux 机器上的服务器。"
     },
     "client": {
       "couldntReadListShared": "无法读取你的共享服务器列表（{{reason}}）。",
@@ -211,7 +223,8 @@
       "thatInviteHasAnAddress": "这个邀请里的地址不是电脑名或 IP。",
       "thatsTooBigToSend": "内容太大，无法发送。",
       "theOwnersLonerStrikeAnswered": "服主的 Loner-Strike 回复异常。请重试。",
-      "yourListOfSharedServers": "你的共享服务器列表已损坏。"
+      "yourListOfSharedServers": "你的共享服务器列表已损坏。",
+      "isntLonerStrikeInvite": "这不是 Loner-Strike 邀请。请把服主发来的整段内容复制过来（以 LS1. 开头）。"
     },
     "rules": {
       "moderatorsBanMinuteDays": "协管封禁时长为 1 分钟到 7 天（10080 分钟）。",
@@ -223,7 +236,36 @@
       "plainLettersNumbersSymbols": "只能发送普通字母、数字和符号。",
       "startWithTheCommandsPlain": "以命令本身的名字开头（不带引号）。",
       "thatCommandCantBeSent": "这条命令不能发送。"
-    }
+    },
+    "applicantsSteamIDIsntOne": "申请人的 SteamID 无法放进邀请里。",
+    "bothYouNeedSame": "你们俩需要相同的 Loner-Strike 版本（前两位数字）才能共享服务器。服主用的是 {{version}}。",
+    "changeCantUndone": "这个修改无法撤销。",
+    "changeIsntLogAny": "这个修改已经不在记录里了。",
+    "couldntMakeSharingCertificate": "无法创建共享证书（{{reason}}）。",
+    "couldntReadSharingCertificate": "无法读取共享证书（{{reason}}）。",
+    "couldntReadSharingSettings": "无法读取共享设置（{{reason}}）。",
+    "couldntSaveSharingCertificate": "无法保存共享证书（{{reason}}）。",
+    "couldntSaveSharingSettings": "无法保存共享设置（{{reason}}）。",
+    "couldntUndo": "无法撤销（{{reason}}）。",
+    "inviteDoesntWorkAny": "这个邀请已经失效了。请要一个新的。",
+    "inviteWasAlreadyUsed": "这个邀请已被使用、作废或过期。",
+    "ipv6AddressesCantUsed": "暂时不能用 IPv6 地址共享。请用 IPv4 地址、主机名或隧道的 https:// 地址。",
+    "isntSteamIDLooksLike": "这不是 SteamID。SteamID 长这样：STEAM_0:1:12345。",
+    "lonerStrikeIsntListening": "Loner-Strike 没有在监听。",
+    "ownersLonerStrikeRefused": "服主的 Loner-Strike 拒绝了。",
+    "ownersLonerStrikeSent": "服主的 Loner-Strike 发来的地址无效。",
+    "ownersLonerStrikeSent2": "服主的 Loner-Strike 发来的密码游戏用不了。",
+    "pickAdminModerator": "选择管理员或协管。",
+    "pickPort102465535": "选择 1024 到 65535 之间、不是游戏端口（27015 到 27020）的端口。",
+    "sayWhereFriendsReach": "先说明朋友从哪里连到这台电脑。",
+    "sharingCertificateDamaged": "共享证书已损坏（{{reason}}）。",
+    "sharingCertificateFileDamaged": "共享证书文件已损坏。",
+    "sharingSettingsFileDamaged": "共享设置文件已损坏。",
+    "thatsAlreadyUndone": "这个已经撤销过了。",
+    "thereAreAlreadyUnused": "这个服务器已经有 {{max}} 个未使用的邀请。请等它们被使用或过期（一天）。",
+    "theresNothingUndo": "没有可以撤销的。",
+    "theyDontHaveAccess": "对方已经没有权限了。",
+    "yourRoutersInternetAddress": "你路由器的公网地址（{{ip}}）是网络运营商和别人共用的（CGNAT），所以朋友无法从外面连进来。请改用虚拟局域网或隧道。"
   },
   "crashes": {
     "couldntReadTheServersCrash": "无法读取服务器的崩溃文件（{{details}}）。",
@@ -472,13 +514,13 @@
     "couldntOpenTheFolder": "无法打开文件夹（{{reason}}）。",
     "couldntSetHltvServer": "无法在服务器上设置 HLTV。",
     "couldntWriteHltvsSettings": "无法写入 HLTV 的设置（{{reason}}）。",
-    "demosServerUseCopy": "demo 在服务器上。用“复制到我的游戏”把一个 demo 复制到你的游戏里。",
+    "demosServerUseCopy": "录像在服务器上。用“复制到我的游戏”把一个录像复制到你的游戏里。",
     "hltvDidntStart": "HLTV 没有启动（{{reason}}）。",
     "hltvIsntInThisServers": "这个服务器的文件里没有 HLTV。停止服务器，在“概览”的“维护”里点“更新”，然后再试。",
     "hltvNeedsPortOwn": "HLTV 需要自己的端口，不能和服务器共用。",
     "hltvOnUsesPortPick": "“{{name}}”上的 HLTV 用的是端口 {{port}}。请换一个。",
     "hltvSetServerBut": "HLTV 已在服务器上设置好，但它的设置无法保存到这里（{{reason}}）。",
-    "hltvStillRecordingDemo": "HLTV 还在录制这个 demo。先停止 HLTV。",
+    "hltvStillRecordingDemo": "HLTV 还在录制这个录像。先停止 HLTV。",
     "hltvTakesAtMostSpectators": "HLTV 最多容纳 255 个观察者。",
     "onALinuxServerHltv": "在 Linux 服务器上，HLTV 使用 27015 到 27020 之间服务器没占用的端口（服务器在 {{port}} 时用 27020）。",
     "pickDelaySeconds": "延迟请选 0 到 600 秒。",
@@ -490,13 +532,15 @@
     "serversFolderDoesntHltv": "这个服务器的文件夹里没有 HLTV。在服务器的“运行状况”标签里更新 Valve 的服务器文件即可获得。",
     "startTheServerFirstHltv": "先启动服务器。HLTV 会跟着它一起启动。",
     "turnHltvOnFirst": "先打开 HLTV。",
-    "useUpToLettersNumbers": "观战密码最多 32 个字母、数字、点、短横线或下划线。"
+    "useUpToLettersNumbers": "观战密码最多 32 个字母、数字、点、短横线或下划线。",
+    "serverHasInsideCrossOver": "服务器必须放在 CrossOver 容器（bottle）的 C: 盘里。"
   },
   "lists": {
     "couldntCopy": "无法复制到 {{servers}}。",
     "oneOfThoseServersIsnt": "其中一个服务器已经不在了，或者还没设置好。",
     "pickWhichListToShare": "选择要共享的列表。",
-    "unknownList": "未知的列表。"
+    "unknownList": "未知的列表。",
+    "serverIsntSetUp": "这个服务器还没设置好。"
   },
   "mapcopy": {
     "noMapsAreBeingCopied": "现在没有正在复制的地图。",
@@ -547,7 +591,9 @@
     "pickAnAmxModX": "请选一个 AMX Mod X 插件：.amxx 文件，或者它的 .sma 源码。",
     "pluginIsntOneAdded": "这个插件不是你添加的。",
     "renameTheFileToUse": "先把文件名改成只含字母、数字、- 和 _。",
-    "theresAlreadyAPluginCalled": "已经有一个不是你在这里添加的 {{name}}.amxx 插件。把你的改个名再添加。"
+    "theresAlreadyAPluginCalled": "已经有一个不是你在这里添加的 {{name}}.amxx 插件。把你的改个名再添加。",
+    "compilerDidntRun": "编译器没有运行。",
+    "couldntFindGamesInstall": "找不到这个游戏的安装位置来编译。"
   },
   "prefs": {
     "badAddress": "这个地址打不开。",
@@ -582,10 +628,25 @@
     "sshDidntStart": "SSH 没有启动（{{reason}}）。",
     "thatsAPuttyKeyPpk": "这是 PuTTY 密钥（.ppk）。在 PuTTYgen 里把它导出为 OpenSSH 密钥（Conversions > Export OpenSSH key），然后选那个文件。",
     "theConnectionToKeptStalling": "发送文件时，到 {{host}} 的连接一直卡住（{{reason}}）。你的网络和服务器之间的线路可能有问题：请稍后再试。",
-    "theLogUpkeepDidntRun": "日志维护没有运行（{{details}}）。"
+    "theLogUpkeepDidntRun": "日志维护没有运行（{{details}}）。",
+    "appsSetupScriptMissing": "应用的安装脚本缺了一部分。",
+    "serverDidntIdentifyItself": "服务器没有表明自己的身份。",
+    "serversIdentityHasntBeen": "服务器的身份还没有确认。"
   },
   "roles": {
-    "couldntSaveTheClaim": "无法保存认领（{{reason}}）。"
+    "couldntSaveTheClaim": "无法保存认领（{{reason}}）。",
+    "applicationIsntServerAny": "这个申请已经不是针对这个服务器的了。",
+    "claimServerFirstShared": "先认领这个服务器（“共享控制 > Loner-Strike 角色”），然后才能在这里表彰支持者。",
+    "couldntReachLonerStrikes": "无法连接 Loner-Strike 的列表服务。请检查网络连接。",
+    "helpersReachLinuxServer": "帮手通过状态服务访问 Linux 服务器。请先在服务器的“网站、下载和 Discord”标签页设置好。",
+    "isntApplication": "这不是一个申请。",
+    "isntOneYourServers": "这不是你的服务器。",
+    "listServiceSentSomething": "列表服务返回了意外的内容。请重试。",
+    "serverDidntAnswerConsole": "服务器的控制台没有响应。它在运行吗？",
+    "serverIsntSetUp": "这个服务器还没设置好。",
+    "serversConsolePasswordIsnt": "服务器的控制台密码还没有生成。先启动一次服务器。",
+    "sharedControlServerMade": "服务器上的共享控制生成了一个无效的邀请。请重试。",
+    "startServerFirstList": "先启动服务器：列表服务要通过询问它来确认它是你的。"
   },
   "saved": {
     "couldntFindTheGame": "找不到游戏。",
@@ -596,7 +657,8 @@
     "nothingToChange": "没有要改的。",
     "nothingToReset": "没有要重置的。",
     "thatModeIsntInstalled": "这个模式没有安装。",
-    "thatSettingIsntSaved": "这个设置没有保存过。"
+    "thatSettingIsntSaved": "这个设置没有保存过。",
+    "isntSettingHere": "这里没有这个设置。"
   },
   "scrim": {
     "couldntWriteScrimCfg": "无法写入 scrim.cfg（{{reason}}）。",
@@ -613,7 +675,8 @@
     "thatDownloadHasNoPlayer": "这个下载里没有人物模型（.mdl）。",
     "thatDownloadHasNoWeapon": "这个下载里没有能在服务器上用的武器模型（v_、p_ 或 w_ 文件）。",
     "thatsAlreadyOnThisServer": "这个服务器上已经有了。要加别的版本，请先移除它。",
-    "unknownChoice": "未知的选项。"
+    "unknownChoice": "未知的选项。",
+    "isntServer": "这个服务器上没有它。"
   },
   "servers": {
     "couldntReadTheServerList": "无法读取服务器列表（{{reason}}）。稍后再试。",
@@ -622,7 +685,82 @@
     "portUsedByHltv": "端口 {{port}} 已被这台机器上“{{server}}”的 HLTV 占用。请换一个。",
     "portUsedByServer": "端口 {{port}} 已被这台机器上的“{{server}}”占用。请换一个。",
     "startOptionsBeginLike": "启动参数以 - 或 + 开头，例如 -pingboost 2。游戏设置（重力、回合时间）应该放在模式菜单里：服务器每张地图都会重新设置它们。",
-    "thatsTooManyStartOptions": "启动参数太多了。"
+    "thatsTooManyStartOptions": "启动参数太多了。",
+    "checkServerFirst": "先检查服务器。",
+    "closeGameComputerFirst": "先关闭电脑上的游戏，然后点“加入”。",
+    "commandCanOnlySent": "这个命令只能从运行 Loner-Strike 的电脑上发送。",
+    "consolePasswordsAre8": "控制台密码为 8 到 32 个字母、数字、- 和 _。",
+    "couldntClearComputersCopy": "无法清除这台电脑上的副本（{{reason}}）。",
+    "couldntCopy": "无法复制 {{rel}}（{{reason}}）。",
+    "couldntCopyIfServer": "无法复制 {{file}}（{{reason}}）。如果服务器在运行，请先停止再重试。",
+    "couldntDeleteServersFolder": "无法删除服务器的文件夹（{{reason}}）。",
+    "couldntFindAppData": "找不到应用数据文件夹。",
+    "couldntFindGameJoin": "找不到用来加入的游戏。",
+    "couldntMake": "无法创建 {{folder}}（{{reason}}）。",
+    "couldntMakeServersFolder": "无法创建服务器的文件夹（{{reason}}）。",
+    "couldntNoteUpdateServers": "无法在服务器的文件夹里记录这次更新（{{reason}}）。",
+    "couldntReadServersModes": "无法读取服务器的模式。",
+    "couldntSave": "无法保存 {{file}}（{{reason}}）。",
+    "couldntSetUpService": "无法设置服务（{{failed}}）。",
+    "couldntSwapFreshServer": "无法换上新下载的服务器（{{reason}}）。",
+    "crossoverIsntInstalledApplications": "“应用程序”文件夹里没有安装 CrossOver。服务器和游戏一样要通过它运行。",
+    "crossoverIsntInstalledApplications2": "“应用程序”文件夹里没有安装 CrossOver。这里需要它来编译服务器的插件。",
+    "didntFinish": "没有完成。",
+    "didntWorkMachine": "在机器上没有成功（{{last}}）。",
+    "enterMachinesAddressLike": "输入机器的地址，例如 146.235.20.10 或 myserver.example.com。",
+    "everyGamePortMachine": "这台机器上的所有游戏端口（27015 到 27019）都已被其他服务器占用。",
+    "folderHasNoPick": "这个文件夹里没有 {{file}}。请选择独立服务器所在的文件夹。",
+    "folderIsntThere": "这个文件夹不存在。",
+    "gameIsntCrossOverBottle": "游戏不在 CrossOver 容器（bottle）里。",
+    "gameIsntInstalled": "这个游戏没有安装。",
+    "gameServerCantUse": "游戏服务器不能使用路径里有重音符号或其他特殊字母的文件夹。请选一个只有普通字母的，例如 C:\\Loner-Strike。",
+    "gamesOwnFilesCouldnt": "无法读取游戏自己的文件。",
+    "giveServerName": "给服务器起个名字。",
+    "isntServerFolderLoner": "这不是 Loner-Strike 能用的服务器文件夹。",
+    "isntSomethingAppCan": "这不是应用能修复的问题。",
+    "listenAddressIPAddress": "监听地址是一个 IP 地址，例如 192.168.1.20，留空则监听全部地址。",
+    "lonerStrikesModFiles": "应用里缺少 Loner-Strike 的模组文件。重新安装应用应该能解决。",
+    "macServerHasInside": "在 Mac 上，服务器必须放在 CrossOver 容器（bottle）里（它的 drive_c）才能运行。",
+    "macServersHaveInside": "在 Mac 上，服务器必须和游戏放在同一个 CrossOver 容器（bottle）里（它的 drive_c 文件夹）。",
+    "machineCounterStrikeServer": "这台机器是 {{arch}}。Counter-Strike 服务器只能在 x86（AMD 或 Intel）机器上运行。",
+    "noCounterStrike1": "里面没有 Counter-Strike 1.6 或 Condition Zero 的文件夹。",
+    "onlyServerWhoseSetup": "只有没装完的服务器才能重试。",
+    "peopleArePlayingRestart": "有人在上面玩。等他们离开后再重启机器。",
+    "pickCS16": "选择 CS 1.6 或 Condition Zero。",
+    "pickCounterStrike1": "选择 Counter-Strike 1.6 或 Condition Zero。",
+    "pickFolderNotRelative": "请选择一个文件夹，不要用相对路径。",
+    "pickPort65000No": "选择 {{lowest}} 到 65000 之间、没有其他服务器在用的端口。",
+    "portUseAnotherProgram": "端口 {{port}} 被这台电脑上的另一个程序占用了。关掉它，或者改这个服务器的端口。",
+    "portUsedHLTVPick": "端口 {{port}} 被 HLTV 占用了。请换一个。",
+    "rebuildScratchServersAnother": "“从头重建”只适用于其他机器上的服务器。",
+    "rehldsDownloadMissingEngine": "ReHLDS 下载里缺少引擎。请重试。",
+    "savedHereButServers": "已在这里保存，但无法更新服务器的服务。服务器下次启动前会再试一次。",
+    "savedHereButServers2": "已在这里保存，但连不上服务器所在的机器来更新服务（{{reason}}）。服务器下次启动前会再试一次。",
+    "securityCheckServersLinux": "安全检查只适用于 Linux 机器上的服务器。",
+    "serverComputer": "这个服务器就在这台电脑上。",
+    "serverDidntStart": "服务器没有启动（{{reason}}）。",
+    "serverDidntTakeNew": "服务器没有接受新密码，所以密码没有改。请重试，或者先停止服务器再改。",
+    "serverHasInsideGames": "服务器必须放在游戏的 CrossOver 容器（bottle）里。",
+    "serverHasNoConsole": "这个服务器还没有控制台密码。",
+    "serverIsntFinishedSetting": "这个服务器还没设置完。",
+    "serverLinuxMachineListens": "Linux 机器上的服务器会监听它的所有地址。请把监听地址留空。",
+    "serverListAlready": "这个服务器已经在列表里了。",
+    "serverWasMadeRestore": "这个服务器是由一次没完成的恢复创建的。请在列表里删除它，然后重新恢复备份。",
+    "serversFilesAreMissing": "服务器的文件不见了。请删除它再重新创建。",
+    "somethingElseBeingSet": "有别的东西正在安装。等它完成后再重建。",
+    "steamcmdDidntStart": "SteamCMD 没有启动（{{reason}}）。",
+    "steamcmdDidntUnpackProperly": "SteamCMD 没有正确解压。请重试。",
+    "stopServerChangePort": "停止服务器才能修改端口。",
+    "stopServerFirst": "先停止服务器。",
+    "templateIsntThereAny": "这个模板已经不在了，或者它是另一个游戏的。",
+    "thatsFileNotFolder": "这是一个文件，不是文件夹。",
+    "thatsPublicHalfPub": "这是公钥部分（.pub）。请选同名但没有 .pub 的那个文件。",
+    "tickRate100300": "Tick 率只能是 100、300、500 或 1000。",
+    "typeYourOwnConsole": "要自己输入控制台密码，请在运行 Loner-Strike 的电脑上操作。这里可以生成一个随机的。",
+    "unknownVisibility": "未知的可见性。",
+    "updatesAreGoingStarts": "正在装入更新。如果它原来在运行，装完会自己重新启动；否则装完后再启动它。",
+    "updatesAreGoingStarts2": "正在装入更新。装完会自己重新启动。",
+    "userNameHasCharacters": "这个用户名里有不允许的字符。"
   },
   "setup": {
     "components": {
@@ -630,7 +768,11 @@
       "lonerStrikesCatalogDamaged": "Loner-Strike 的目录已损坏（{{name}}: {{reason}}）。",
       "lonerStrikesCatalogIsDamaged": "Loner-Strike 的目录已损坏（{{reason}}）。",
       "lonerStrikesCatalogIsMissing": "Loner-Strike 的目录不见了（{{reason}}）。",
-      "lonerStrikesFilesAreIncomplete": "Loner-Strike 的文件不完整（缺少 {{vendor}}）。重新安装应用应该就能解决。"
+      "lonerStrikesFilesAreIncomplete": "Loner-Strike 的文件不完整（缺少 {{vendor}}）。重新安装应用应该就能解决。",
+      "catalogNamesFolderOutside": "目录指向了 Loner-Strike 文件之外的文件夹。",
+      "catalogNamesPatchOutside": "目录指向了 Loner-Strike 文件之外的补丁。",
+      "lonerStrikesBotFixes": "Loner-Strike 针对 {{rel}} 的机器人修复与下载的文件不匹配（{{reason}}）。",
+      "lonerStrikesFilesAre": "Loner-Strike 的文件不完整（{{file}}：{{reason}}）。"
     },
     "core": {
       "compilerCrashed": "无法编译 {{path}}：编译器崩溃了。再运行一次完整安装重试。",
@@ -646,7 +788,8 @@
       "lonerStrikesFilesAreIncomplete": "Loner-Strike 的文件不完整（{{file}}: {{reason}}）。",
       "lonerStrikesFilesIncomplete": "Loner-Strike 的文件不完整（Quake 音效：{{reason}}）。",
       "theCompilerStoppedPartWay": "编译器在 {{path}} 中途停下了；再试一次。",
-      "yourChangesToWereReplaced": "你对 {{path}} 的修改已被这个版本替换；你的版本保存在“设置 > 备份和默认”里。"
+      "yourChangesToWereReplaced": "你对 {{path}} 的修改已被这个版本替换；你的版本保存在“设置 > 备份和默认”里。",
+      "unknownAnnouncer": "未知的播报员。"
     },
     "fetch": {
       "couldntMakeTheDownloadFolder": "无法创建下载文件夹 {{cache}}（{{reason}}）。",
@@ -666,7 +809,12 @@
       "filesCouldntPutBack_other": "{{count}} 个文件无法放回（游戏是不是在运行？）：{{files}}",
       "refusedWriteOutsideGame": "拒绝写入游戏文件夹以外的位置（{{path}}）。"
     },
-    "removedMapDownloads_other": "已移除 {{count}} 个地图下载"
+    "removedMapDownloads_other": "已移除 {{count}} 个地图下载",
+    "couldntMakeWorkFolder": "无法创建工作文件夹（{{reason}}）。",
+    "gameIsntHalfLife": "这个 Half-Life 文件夹里没有这个游戏。",
+    "pickGameRemoveLoner": "选择要移除 Loner-Strike 的游戏。",
+    "pickGameSetUp": "选择要安装的游戏。",
+    "setupAlreadyWorkingSomething": "安装程序正在处理别的事。请等它完成。"
   },
   "setupApi": {
     "couldntLookForTheGame": "无法查找游戏。",
@@ -676,7 +824,8 @@
     "thatGameFolderWasntFound": "那个游戏文件夹已经找不到了。请重新扫描。"
   },
   "sharing": {
-    "theSetupLinkExpiredStart": "设置链接已过期。请重新开始。"
+    "theSetupLinkExpiredStart": "设置链接已过期。请重新开始。",
+    "setUpPlayitGg": "先设置好 playit.gg。"
   },
   "smartchat": {
     "anotherDownloadIsStillGoing": "另一个下载还在进行。完成后再试。",
@@ -709,7 +858,8 @@
       "couldntStartLlamaServer": "无法启动 llama-server（{{reason}}）。",
       "couldntUnpackLlamaCpp": "无法解压 llama.cpp（{{reason}}）。",
       "downloadIsntFileLoner": "下载的 {{what}} 不是 Loner-Strike 预期的文件（上游改过了），所以没有保留。",
-      "llamaCppDownloadMissing": "下载的 llama.cpp 里缺少 llama-server。"
+      "llamaCppDownloadMissing": "下载的 llama.cpp 里缺少 llama-server。",
+      "couldntFindFreePort": "这台电脑上找不到空闲端口。"
     },
     "smarterChatDoesntRun": "“AI 对话”暂时还不能在这类电脑上运行。",
     "tooSlowSoAWritten": "太慢了，所以会改用预设的台词。",
@@ -733,7 +883,8 @@
     "theDownloadWasRedirectedSomewhere": "下载被重定向到了意外的地方（{{host}}）。",
     "unknownAdd": "未知的扩展。",
     "unknownPack": "未知的音效包。",
-    "unknownTrack": "未知的曲目。"
+    "unknownTrack": "未知的曲目。",
+    "trackIsntThereAny": "这首曲目已经不在了。"
   },
   "tools": {
     "assetimport": {
@@ -750,7 +901,9 @@
       "theFilePickerIsntAvailable": "文件选择器不可用。",
       "theGameHasItsOwn": "游戏自己有一个叫 {{file}} 的文件。请换个名字。",
       "thisServerIsOnAnother": "这个服务器在另一台电脑上：请在那边给它添加文件。",
-      "tooManyFilesAtOnce": "一次选的文件太多了。"
+      "tooManyFilesAtOnce": "一次选的文件太多了。",
+      "projectIsntYourRecent": "这个项目已经不在你最近的地图项目里了。",
+      "projectsFolderCantRead": "无法读取这个项目的文件夹。"
     },
     "assets": {
       "added": "已添加 {{path}}。",
@@ -769,7 +922,8 @@
       "thatFilesNameHasCharacters": "文件名里有游戏不能用的字符。改名（字母、数字、- 和 _）后再试。",
       "thatIsntAFile": "这不是 .{{ext}} 文件。",
       "thatWadHasNoTextures": "这个 WAD 里没有纹理。",
-      "thisModelKeepsItsTextures": "这个模型的纹理放在 {{file}}T.mdl 里，但它不在旁边。把两个文件放到同一个文件夹后再试。"
+      "thisModelKeepsItsTextures": "这个模型的纹理放在 {{file}}T.mdl 里，但它不在旁边。把两个文件放到同一个文件夹后再试。",
+      "wadNamesAreLetters": "WAD 名称只能用字母、数字、- 和 _（且不能和游戏自带的重名）。"
     },
     "buildlog": {
       "couldntKeepTheLog": "无法保留日志（{{reason}}）。",
@@ -813,7 +967,7 @@
       "giveItAName": "给它起个名字。",
       "giveNameSayMade": "给它起个名字，并写上作者（你的 GameBanana 名字）。",
       "isntOneCreations": "这不是你的作品。",
-      "isntOneGameMode": "这不是你在 Game Mode Studio 里做的模式。",
+      "isntOneGameMode": "这不是你在游戏模式工作室里做的模式。",
       "itBringsYourOwnCreatures": "它带有你自己的生物：加上你的 GameBanana 个人主页链接，这样它们会署你的名。",
       "keepTheNoteUnderCharacters": "说明请少于 {{max}} 个字符。",
       "makeThePackageFirstPublish": "先在“发布”里打包，上传后再粘贴链接。",
@@ -841,10 +995,12 @@
       "theCommunityListIsToo": "社区列表太大了。",
       "theDownloadWasCutOff": "下载中断了。请重试。",
       "theFileIsntOnGamebanana": "文件已经不在 GameBanana 上了（作者可能删掉了）。",
-      "theGraphHasProblemsFix": "节点图有问题。先在 Game Mode Studio 里修好。",
+      "theGraphHasProblemsFix": "节点图有问题。先在游戏模式工作室里修好。",
       "thePackageHasTheSame": "包里同一个文件出现了不止一次（{{clashed}}）。请作者重新打包。",
       "thePackageWouldBeOver": "包会超过 1 GB。",
-      "thisMapWasSharedWithout": "这张地图分享时没有附带可编辑源文件，所以无法改编。"
+      "thisMapWasSharedWithout": "这张地图分享时没有附带可编辑源文件，所以无法改编。",
+      "mapIsntLonerStrike": "这张地图不在 Loner-Strike 列表里，所以没有可以改编的源文件。",
+      "remixFolderCouldntFound": "找不到改编文件夹。"
     },
     "communitylib": {
       "couldntCopyToTheServer": "无法把 {{name}} 复制到服务器（{{reason}}）。",
@@ -860,20 +1016,23 @@
       "earlierVersionCouldntBuilt": "无法重新构建之前的版本。",
       "gamebananaSentSomethingTheApp": "GameBanana 发来了应用读不懂的东西。",
       "gamebananasAnswerWasCutOff": "GameBanana 的回复被截断了。",
-      "graphProblemsStudioWont": "它的节点图有 Studio 无法构建的问题（{{problem}}）。",
-      "itHasMoreThanOne": "它包含不止一个 Game Mode Studio 节点图；一个模式包只能带一个。",
+      "graphProblemsStudioWont": "它的节点图有工作室无法构建的问题（{{problem}}）。",
+      "itHasMoreThanOne": "它包含不止一个游戏模式工作室节点图；一个模式包只能带一个。",
       "itsGraphCouldntBeRead": "无法读取它的节点图。",
       "itsGraphIsTooBig": "它的节点图太大，不可能是正常的节点图。",
       "modesGraphCouldntRead": "无法读取这个模式的节点图。",
       "newVersionCouldntInstalled": "新版本无法安装（{{reason}}）；你原来的版本还在。",
       "noEarlierVersionGo": "没有可以回退的旧版本。",
-      "onlyGameModeStudioModes": "只有 Game Mode Studio 模式可以改编。",
+      "onlyGameModeStudioModes": "只有游戏模式工作室模式可以改编。",
       "serverIsntSetMore": "这个服务器没有设置好（或者已经不在了）。",
       "thatIsntInstalledFromCommunity": "这不是从社区安装的（或者已经不是了）。",
       "theEarlierVersionsGraphIsnt": "之前版本的节点图没有保留。",
       "theModeCouldntBeBuilt": "无法在这台电脑上构建这个模式（{{reason}}）。",
-      "theresNoGameModeStudio": "里面没有 Game Mode Studio 节点图。",
-      "thisServerHasNoGame": "这个服务器还没有模式菜单。先在“模组”里设置好。"
+      "theresNoGameModeStudio": "里面没有游戏模式工作室节点图。",
+      "thisServerHasNoGame": "这个服务器还没有模式菜单。先在“模组”里设置好。",
+      "gameFolderIsntThere": "游戏文件夹不存在。",
+      "isntCommunityCreation": "这不是社区作品。",
+      "theresNoEarlierVersion": "没有保留更早的版本。"
     },
     "compile": {
       "compilingMapsWorksOnWindows": "编译地图支持 Windows，以及装有 CrossOver 的 Mac。",
@@ -883,14 +1042,36 @@
       "sdhltDownloadIsntFile": "下载的 SDHLT 不是 Loner-Strike 测试过的文件，所以没有使用。请稍后再试。",
       "thatAreaIsTooSmall": "这个区域太小或者太远，无法编译。",
       "theMapCompilerNeedsA": "地图编译器需要更新的 Linux（需要 glibc 2.29；这个系统是 {{version}}）：Ubuntu 20.04、Debian 11、Linux Mint 20 或更新版本。",
-      "theSdhltDownloadIsMissing": "下载的 SDHLT 缺少一些程序，所以没有使用。"
+      "theSdhltDownloadIsMissing": "下载的 SDHLT 缺少一些程序，所以没有使用。",
+      "addCordonBoxFirst": "先添加一个隔离区方块。",
+      "compileMapFirst": "先编译地图。",
+      "compiledMapIsntThere": "编译好的地图已经不在了。请重新编译。",
+      "compilerDidntMakeBsp": "编译器没有生成 .bsp。日志里写了它发现的问题。",
+      "compilerIsntRunning": "编译器没有在运行。",
+      "couldntBackUpMap": "无法备份原来的地图（{{reason}}）。",
+      "couldntCopyCompiler": "无法为编译器复制 {{file}}（{{reason}}）。",
+      "couldntMakeBackupsFolder": "无法创建备份文件夹（{{reason}}）。",
+      "couldntMakeCompileFolder": "无法创建编译文件夹（{{reason}}）。",
+      "couldntMakeCompilersFolder": "无法创建编译器的文件夹（{{reason}}）。",
+      "couldntOpenLog": "无法打开日志。",
+      "couldntPutMapGames": "无法把地图放进游戏的 maps 文件夹（{{reason}}）。",
+      "couldntPutSDHLTsLinux": "无法放好 SDHLT 的 Linux 程序（{{reason}}）。",
+      "couldntReadCompiledMap": "无法读取编译好的地图（{{reason}}）。",
+      "couldntWriteMapCompiler": "无法为编译器写出地图（{{reason}}）。",
+      "mapHasNoBrushes": "地图里还没有笔刷。先画一个房间。",
+      "mapLeaksSoCant": "地图有漏洞，所以无法完成。把红线穿过的缺口堵上，然后重新编译。",
+      "sdhltsLinuxDownloadMissing": "SDHLT 的 Linux 下载缺少部分程序，所以没有使用。",
+      "sdhltsLinuxProgramsDidnt": "SDHLT 的 Linux 程序与 Loner-Strike 测试过的文件不一致，所以没有使用。请稍后再试。",
+      "theresNoFreeFloor": "隔离区里没有空地可以让玩家出生。"
     },
     "creaturekind": {
       "addPreviewPictureD": "添加一张预览图（3D 视图）。",
       "couldntNoteWhereItCame": "无法记录它的来源（{{reason}}）。",
       "couldntSaveThePreview": "无法保存预览图（{{reason}}）。",
       "madeOwnCopyShare": "已创建 {{name}}，这是你自己的 {{name2}} 副本。改成你自己的风格后再分享。",
-      "noTypeCalledCreatures": "你的生物里没有叫 {{name}} 的类型。先在 Creature Studio 里保存它。"
+      "noTypeCalledCreatures": "你的生物里没有叫 {{name}} 的类型。先在生物工作室里保存它。",
+      "addYourGameBananaProfile": "添加你的 GameBanana 个人主页链接：你的生物会以你的 GameBanana 账号命名。",
+      "downloadHasNoCreature": "这个下载里没有生物（creatures/creatures.ini）。"
     },
     "creaturepack": {
       "aCreatureInTheDownload": "下载里有一个生物指定了它不能用的文件（{{file}}）。",
@@ -922,7 +1103,7 @@
       "theKeptCreatureListCouldnt": "无法读取保留的生物列表。",
       "theresAlreadyACreatureType": "那里已经有叫 {{name}} 的生物类型了，所以没有添加。",
       "theresAlreadyATypeCalled": "已经有叫 {{new_name}} 的类型了。",
-      "youAlreadyHaveACreature": "你已经有叫 {{name}} 的生物类型了，所以没有添加这个下载里的。要用它，请在 Creature Studio 里把你的改个名。"
+      "youAlreadyHaveACreature": "你已经有叫 {{name}} 的生物类型了，所以没有添加这个下载里的。要用它，请在生物工作室里把你的改个名。"
     },
     "creatures": {
       "couldntFindSpawnPut": "在 {{map}} 上找不到可以放它的出生点。",
@@ -933,7 +1114,7 @@
       "notAModelPath": "不是模型路径。",
       "notInYourGamesFolders": "不在你的游戏文件夹里。",
       "notSaved": "没有保存：{{text}}",
-      "notSavedWouldCome": "没有保存：{{name}} 在游戏里会变样（{{setting}}：会是 {{got}} 而不是 {{wanted}}）。文件那里可能有 Studio 看不懂的内容。",
+      "notSavedWouldCome": "没有保存：{{name}} 在游戏里会变样（{{setting}}：会是 {{got}} 而不是 {{wanted}}）。文件那里可能有工作室看不懂的内容。",
       "notSavedWouldntGame": "没有保存：{{name}} 不会出现在游戏里（类型太多了？）。",
       "spawnedAtSpawn": "{{kind}} 已出现在游戏里的一个 T 出生点。",
       "spawnedWhereLooking": "{{kind}} 已出现在游戏里你看着的地方。",
@@ -941,40 +1122,44 @@
       "thatIsntAModeId": "这不是模式 ID。",
       "theGameReadYourCreature": "游戏已重新读取你的生物类型。新的模型和声音要等下一张地图。",
       "thisServerIsOnAnother": "这个服务器在另一台电脑上：请在那边编辑它的生物。",
-      "tooManyModels": "模型太多了。"
+      "tooManyModels": "模型太多了。",
+      "couldntTellWhichMap": "无法判断游戏当前在哪张地图上。"
     },
     "creaturesend": {
       "removedFromServers_other": "已从 {{count}} 个服务器移除。它们从下一张地图起生效。",
       "sentToServers_other": "已发送到 {{count}} 个服务器。它们从下一张地图起使用。",
-      "serverIsntListMore": "这个服务器已经不在你的列表里了。"
+      "serverIsntListMore": "这个服务器已经不在你的列表里了。",
+      "modeServerLoadsEvery": "服务器上的这个模式已经会加载所有类型。"
     },
     "credits": {
-      "sayHowYouGotPermission": "说明你是怎么获得许可的（谁同意的、在哪里、什么时候）。"
+      "sayHowYouGotPermission": "说明你是怎么获得许可的（谁同意的、在哪里、什么时候）。",
+      "isntPageFileNote": "这不是可以署名的页面或文件。"
     },
     "demos": {
-      "couldntCopyDemoGame": "无法把 demo 复制到你的游戏里（{{reason}}）。",
+      "couldntCopyDemoGame": "无法把录像复制到你的游戏里（{{reason}}）。",
       "couldntMakeTheRecordingsFolder": "无法创建录像文件夹（{{reason}}）。",
       "couldntPrepareTheGame": "无法准备游戏（{{reason}}）。",
       "couldntRenameWhy": "无法重命名（{{reason}}）。",
       "couldntShowTheFolder": "无法显示文件夹（{{reason}}）。",
       "deleted": "已删除 {{name}}。",
-      "demoRecordedIsntGame": "这个 demo 是在 {{map}} 上录的，你的游戏里没有这张地图。先获取那张地图（“地图”或“获取更多”），再观看。",
-      "gameAlreadyDifferentDemo": "你的游戏里已经有另一个叫 {{name}} 的 demo。先给其中一个改名。",
-      "hltvMayStillBeRecording": "HLTV 可能还在录制这个 demo。先停止服务器的 HLTV。",
-      "hltvStillRecordingDemo": "HLTV 还在录制这个 demo。先停止服务器的 HLTV，或者看之前的 demo。",
-      "itIsntAHalfLife": "这不是 Half-Life 的 demo。",
+      "demoRecordedIsntGame": "这个录像是在 {{map}} 上录的，你的游戏里没有这张地图。先获取那张地图（“地图”或“获取更多”），再观看。",
+      "gameAlreadyDifferentDemo": "你的游戏里已经有另一个叫 {{name}} 的录像。先给其中一个改名。",
+      "hltvMayStillBeRecording": "HLTV 可能还在录制这个录像。先停止服务器的 HLTV。",
+      "hltvStillRecordingDemo": "HLTV 还在录制这个录像。先停止服务器的 HLTV，或者看之前的录像。",
+      "itIsntAHalfLife": "这不是 Half-Life 的录像。",
       "listPartsCutShort": "它的分段列表不完整。",
       "listPartsDamaged": "它的分段列表已损坏。",
       "openingThePathInReplay": "正在回放中打开路径…",
       "renamed": "已重命名为 {{name}}。",
-      "startingGameDemo": "正在用你的 demo 启动游戏…",
-      "switchedGameDemo": "已把游戏切换到你的 demo。",
-      "theGameCantBeTold": "名字里有这类字符的 demo 没法让游戏播放。先改个名（例如 {{name}}）。",
+      "startingGameDemo": "正在用你的录像启动游戏…",
+      "switchedGameDemo": "已把游戏切换到你的录像。",
+      "theGameCantBeTold": "名字里有这类字符的录像没法让游戏播放。先改个名（例如 {{name}}）。",
       "theGameIsOpenAlready": "游戏已经打开了。打开控制台（~ 键）并输入：{{command}}",
-      "theresAlreadyADemoCalled": "已经有一个叫 {{name}} 的 demo 了。",
-      "thisDemoHasNoPlayer": "这个 demo 里没有走动的玩家（HLTV demo 跟随的是镜头，不是玩家）。",
-      "thisDemoIsTooBig": "这个 demo 太大，无法查看内容。",
-      "tooShortDemo": "太短了，不可能是 demo。"
+      "theresAlreadyADemoCalled": "已经有一个叫 {{name}} 的录像了。",
+      "thisDemoHasNoPlayer": "这个录像里没有走动的玩家（HLTV 录像跟随的是镜头，不是玩家）。",
+      "thisDemoIsTooBig": "这个录像太大，无法查看内容。",
+      "tooShortDemo": "太短了，不可能是录像。",
+      "demosNameMapCant": "这个录像的名字或地图不能用作文件名。"
     },
     "doctor": {
       "couldntCopy": "无法复制 {{path}}：{{reason}}",
@@ -993,7 +1178,11 @@
         "couldntMake": "无法创建 {{parent}}（{{reason}}）。",
         "foundAllIntoGame_other": "找到了全部 {{count}} 个缺失文件，并复制到了游戏里。",
         "foundAllNextToProject_other": "找到了全部 {{count}} 个缺失文件，并复制到了项目旁边。",
-        "soundsMissing_other": "它用到的 {{count}} 个声音缺失（不会播放）。"
+        "soundsMissing_other": "它用到的 {{count}} 个声音缺失（不会播放）。",
+        "copyThemWhere": "复制到哪里？",
+        "filesNameIsntModel": "这个文件名不是模型、sprite、声音或天空的路径。",
+        "gameIsntSetUp": "游戏还没安装，所以没有可以复制到的游戏文件夹。",
+        "noFolderCopy": "没有可以复制到的文件夹。"
       },
       "browser": {
         "fileIsntCantRead": "这个文件不存在，或者无法读取。",
@@ -1044,13 +1233,15 @@
         "thatOneIsYoursAlready": "这个已经是你的了。",
         "thatsWhereItIsAlready": "它已经在那里了。",
         "theGameHasItsOwn": "游戏自己有 {{file}}：请换个名字。",
-        "theresAAlreadyPickAnother": "已经有 {{name}} 了。请换个名字。"
+        "theresAAlreadyPickAnother": "已经有 {{name}} 了。请换个名字。",
+        "whichKindModelSprite": "哪一种：模型、sprite 还是声音？"
       },
       "importexport": {
         "importMostFilesOnce": "一次最多导入 {{max}} 个文件。",
         "importedFiles_other": "已导入 {{count}} 个文件。",
         "saveTheProjectFirstImported": "先保存项目：导入的文件会放进它的文件夹。或者用“工具 > 添加你自己的”把它们放进游戏。",
-        "thatsMoreMbOne": "一次超过了 {{maxMb}} MB。每次少导入一些文件。"
+        "thatsMoreMbOne": "一次超过了 {{maxMb}} MB。每次少导入一些文件。",
+        "fileCantCopied": "这个文件无法复制。"
       },
       "keyValueTooLong": "键或值太长了。",
       "keysValuesCantEmpty": "键和值不能为空、不能太长，也不能包含引号。",
@@ -1086,7 +1277,15 @@
         "thatUpdateCantBeChecked": "无法检查这个更新。",
         "thatUpdateCouldntBeRead": "无法读取这个更新。",
         "updateIsntMore": "这个更新已经不在了。",
-        "yourPrefabLibraryIsFull": "你的预制件库满了（2000 个）。先删掉一些。"
+        "yourPrefabLibraryIsFull": "你的预制件库满了（2000 个）。先删掉一些。",
+        "givePrefabName": "给预制件起个名字。",
+        "pickPrefabPackageZip": "选择一个预制件包（.zip）或 .map 文件。",
+        "pickWhatGoesPrefab": "先选好要放进预制件的东西。",
+        "prefabIsntYourLibrary": "这个预制件已经不在你的库里了。",
+        "prefabReplaceIsntThere": "要替换的预制件已经不在了。",
+        "prefabUpdatesIsntYour": "它要更新的预制件已经不在你的库里了。",
+        "thosePiecesArentMap": "这些部件已经不在地图里了。",
+        "thumbnailCouldntRead": "无法读取缩略图。"
       },
       "scaleWouldSquashFlat": "这个缩放会把它压扁。",
       "selection": {
@@ -1122,8 +1321,39 @@
         "wallThickness": "墙厚"
       },
       "workspace": {
-        "replacedPlaces_other": "已替换 {{count}} 处。"
-      }
+        "replacedPlaces_other": "已替换 {{count}} 处。",
+        "couldntDelete": "无法删除。",
+        "couldntDeleteOpenSomewhere": "无法删除。它是不是在别处打开着？",
+        "couldntOpenFile": "无法打开这个文件。",
+        "couldntRenameOpenSomewhere": "无法重命名。它是不是在别处打开着？",
+        "couldntShowFile": "无法显示这个文件。",
+        "fileCantDeletedHere": "这个文件不能在这里删除。",
+        "fileCantRenamed": "这个文件不能重命名。",
+        "fileIsntThere": "这个文件不存在。",
+        "fileTooBigMap": "这个文件太大，不像是地图（超过 64 MB）。",
+        "isntHammerRmfJ": "这不是 Hammer 的 .rmf 或 J.A.C.K. 的 .jmf 文件。",
+        "onlyFilesProjectsFolder": "这里只能重命名项目文件夹里的文件。",
+        "theresAlreadyFileName": "已经有同名的文件了。",
+        "usePlainNameLetters": "请用简单的名字：字母、数字、空格、- 和 _（不能有斜杠）。"
+      },
+      "cordonBoxTooSmall": "有个隔离区方块太小或太远了。",
+      "couldntMakeAutosaveFolder": "无法创建自动保存文件夹。",
+      "couldntWriteAutosave": "无法写入自动保存。",
+      "fgdFileCouldntRead": "无法读取这个 FGD 文件：{{reason}}",
+      "fileCantUsed": "这个文件不能用。",
+      "fileIsntThereAny": "这个文件已经不在了。它可能被移动或删除了。",
+      "folderCantUsed": "这个文件夹不能用。",
+      "leak": {
+        "fileCantRead": "无法读取这个文件（{{reason}}）。",
+        "pickLeakLineCompilers": "选择一条漏洞线：编译器生成的 .lin 或 .pts 文件，就在它编译的地图旁边。",
+        "pointfileTooBigLeak": "这个 pointfile 太大了，不像是漏洞线。",
+        "theresNoLeakLine": "这个文件里没有漏洞线。"
+      },
+      "soundIsntGamesFolders": "这个声音不在游戏的文件夹里。",
+      "thatsTooManyVisibility": "可见组太多了。",
+      "theresNothingRecover": "没有可以恢复的。",
+      "thoseClipPointsAre": "这些裁剪点在一条直线上：请选得更分散一些。",
+      "useMost32Cordon": "隔离区方块最多 32 个。"
     },
     "health": {
       "aSimulationIsAlreadyRunning": "已经有一场模拟在运行。等它结束，或者先停止它。",
@@ -1144,7 +1374,10 @@
       "thatIsntAReport": "这不是报告。",
       "thatReportCouldntBeRead": "无法读取这份报告。",
       "theMapCouldntBeCopied": "无法复制地图（{{reason}}）。",
-      "theresNoSimulationRunning": "没有正在运行的模拟。"
+      "theresNoSimulationRunning": "没有正在运行的模拟。",
+      "pickOneServersGame": "选择服务器的一个游戏模式。",
+      "recorderCouldntBuiltCompiler": "无法生成记录器：编译器没有运行。",
+      "serverIsntComputerAny": "这个服务器已经不在这台电脑上了。"
     },
     "hints": {
       "couldntMakeTheMapsFolder": "无法创建 maps 文件夹（{{reason}}）。",
@@ -1188,7 +1421,9 @@
       "theKnowledgeCouldntBeBuilt": "无法生成地图知识：{{reason}}",
       "theNavCouldntBeCopied": "无法复制导航文件（{{reason}}）。",
       "thisNavHasTooMany": "这个导航文件的地点名太多了。",
-      "yourGameHasADifferent": "你游戏的服务器 DLL 和 Loner-Strike 的机器人大脑不一样，所以无法生成地图知识。打开“模组”并点“修复”，然后再试。"
+      "yourGameHasADifferent": "你游戏的服务器 DLL 和 Loner-Strike 的机器人大脑不一样，所以无法生成地图知识。打开“模组”并点“修复”，然后再试。",
+      "botBrainIsntInstalled": "你的游戏里没有安装机器人大脑。打开“模组”，点“修复”，然后再试。",
+      "navsAreaNumbersHave": "这个 nav 的区域编号已经用完了。"
     },
     "overview": {
       "couldntMakeTheOverviewsFolder": "无法创建 overviews 文件夹（{{reason}}）。",
@@ -1248,8 +1483,8 @@
       "didntCompileErrorsFix_other": "编译失败：有 {{count}} 个错误要修。",
       "fileIsntGameNothing": "这个文件不在你的游戏里，所以没有可重置的：用的是 Loner-Strike 自己的副本。",
       "filesMyPluginsRenamed": "这里只能重命名“我的插件”里的文件。",
-      "folderIsntOnePlugin": "这个文件夹不是 Plugin Studio 使用的文件夹。",
-      "gameAlreadyPluginCalled": "你的游戏里已经有一个不是 Plugin Studio 放进去的 {{name}}.amxx 插件。把你的换个名字保存再试。",
+      "folderIsntOnePlugin": "这个文件夹不是插件工作室使用的文件夹。",
+      "gameAlreadyPluginCalled": "你的游戏里已经有一个不是插件工作室放进去的 {{name}}.amxx 插件。把你的换个名字保存再试。",
       "includeFileIsnt": "这个 include 文件不存在。",
       "includeNotSaved": "无法把 {{inc}} 保存到那里（{{reason}}）。",
       "keepTheSameEndingSma": "保持相同的扩展名（.sma 或 .inc）。",
@@ -1260,10 +1495,13 @@
       "thatIsntAPluginSource": "这不是插件源码文件。",
       "thatPluginIsntOneYoure": "这个插件不是你正在试用的插件。",
       "thatsTooBigToSave": "太大了，无法保存（超过 2 MB）。",
-      "thePluginStudioOnlyTries": "Plugin Studio 只能在这台电脑上你自己的游戏里试用插件。",
+      "thePluginStudioOnlyTries": "插件工作室只能在这台电脑上你自己的游戏里试用插件。",
       "theSaveDialogIsntAvailable": "保存对话框不可用。",
       "theresAlreadyAFileCalled": "已经有一个叫 {{name}} 的文件了。请换个名字。",
-      "yourGameHasNoAmx": "你的游戏里还没有 AMX Mod X 编译器。请先安装基础内容（“模组”页）。"
+      "yourGameHasNoAmx": "你的游戏里还没有 AMX Mod X 编译器。请先安装基础内容（“模组”页）。",
+      "compilerDidntRunTook": "编译器没有运行，或者运行太久了。",
+      "couldntFindYourGames": "找不到你的游戏安装位置来运行编译器。请先在“安装”页面安装游戏。",
+      "lonerStrikeDoesntShip": "Loner-Strike 没有附带这个文件可以还原的版本。"
     },
     "replay": {
       "couldntReadTheFile": "无法读取文件：{{reason}}",
@@ -1275,7 +1513,8 @@
       "atMostRecommendedMaps": "最多 {{max}} 张推荐地图。",
       "couldntSaveTheRequirements": "无法保存需求（{{reason}}）。",
       "noGraphId": "没有这个 ID 的节点图。",
-      "thatsTooManyLinks": "链接太多了。"
+      "thatsTooManyLinks": "链接太多了。",
+      "linkNeedsPagesNumber": "链接需要页面的编号。"
     },
     "spray": {
       "couldntFindCounterStrike": "在这台电脑上找不到 Counter-Strike 1.6 或 Condition Zero。",
@@ -1294,7 +1533,8 @@
       "theDrawnSprayWasDamaged": "画出来的喷漆已损坏。",
       "theresNoEarlierSprayKept": "没有为 {{label}} 保留之前的喷漆。",
       "thisDesignIsTooBig": "这个设计太大，无法保存（{{body}} MB）。请用小一点的图片。",
-      "yourPreviousSprayIsBack": "{{label}} 里已恢复你之前的喷漆。"
+      "yourPreviousSprayIsBack": "{{label}} 里已恢复你之前的喷漆。",
+      "drawnSprayWasntPNG": "画出的喷漆不是 PNG。"
     },
     "sprayFonts": {
       "couldntReadThatFont": "无法读取这个字体。",
@@ -1307,7 +1547,10 @@
       "pickHowFaces": "请选择朝向方式：0 到 4。",
       "pickHowPicturesFitContain": "请选择图片适配方式：contain、cover 或 stretch。",
       "theSpriteCameOutWrong": "生成的 sprite 不对（{{reason}}）。",
-      "theSpriteCouldntBeMade": "无法生成 sprite。"
+      "theSpriteCouldntBeMade": "无法生成 sprite。",
+      "clearColorIsntColor": "透明色不是有效的颜色（#rrggbb）。",
+      "colorIsntColorRrggbb": "这个颜色无效（#rrggbb）。",
+      "spriteCameOutWrong": "生成的 sprite 不对。"
     },
     "studio": {
       "debug": {
@@ -1318,8 +1561,28 @@
         "yesNo": "只能是“是”或“否”。"
       },
       "graph": {
-        "timelinePerPlayerTooBusy_other": "这个 Timeline 每个玩家各运行一份（最多 32 份），每份每秒 {{rate}} 次：每秒最多 {{updates}} 次更新，每次运行 {{count}} 个节点。调高它的 Tick（0.2 秒看起来仍然流畅），让 Update 保持简短，或者为所有人只播放一个 Timeline。",
-        "timelineTooBusy_other": "这个 Timeline 每秒运行 {{updates}} 次更新，每次运行 {{count}} 个节点。调高它的 Tick（0.2 秒看起来仍然流畅），让 Update 保持简短，或者为所有人只播放一个 Timeline。"
+        "timelinePerPlayerTooBusy_other": "这个时间轴每个玩家各运行一份（最多 32 份），每份每秒 {{rate}} 次：每秒最多 {{updates}} 次更新，每次运行 {{count}} 个节点。调高它的 Tick（0.2 秒看起来仍然流畅），让“更新”引脚后面的部分保持简短，或者为所有人只播放一个时间轴。",
+        "timelineTooBusy_other": "这个时间轴每秒运行 {{updates}} 次更新，每次运行 {{count}} 个节点。调高它的 Tick（0.2 秒看起来仍然流畅），让“更新”引脚后面的部分保持简短，或者为所有人只播放一个时间轴。",
+        "graphFileDamaged": "这个节点图文件已损坏（{{reason}}）。",
+        "graphWasMadeNewer": "这个节点图是由更新版的 Loner-Strike 创建的（节点图版本 {{version}}）。请更新应用后再打开。",
+        "graphsVersionIsntOne": "这个应用不认识这个节点图的版本。",
+        "isntGameModeStudio": "这不是游戏模式工作室的节点图。",
+        "isntGraphFile": "这不是节点图文件（{{reason}}）。",
+        "pickColumn": "为“{{title}}”选择一列。",
+        "pickCustomEventDetails": "在“{{title}}”的详情里选择一个自定义事件（还没有？在左侧“我的模式”面板里，点“自定义事件”旁边的 +）。",
+        "pickDataTableDetails": "在“{{title}}”的详情里选择一个数据表：新建数据表…，或点左侧“我的模式”面板里“数据表”旁边的 +。",
+        "pickEnumDetailsNew": "在“{{title}}”的详情里选择一个枚举：新建枚举…，或点左侧“我的模式”面板里“枚举”旁边的 +。",
+        "pickMapMarkerAdd": "为“{{title}}”选择一个地图标记（在“地图标记”下添加）。",
+        "pickOneChoices": "为“{{label}}”选择一个选项。",
+        "pickOneEnumsValues": "为“{{title}}”选择枚举的一个值。",
+        "pickStructDetailsNew": "在“{{title}}”的详情里选择一个结构体：新建结构体…，或点左侧“我的模式”面板里“结构体”旁边的 +。",
+        "pickTimelineDetailsNo": "在“{{title}}”的详情里选择一个时间轴（还没有？在左侧“我的模式”面板里，点“时间轴”旁边的 +）。",
+        "pickVariableDetailsNo": "在“{{title}}”的详情里选择一个变量（还没有？在左侧“我的模式”面板里，点“变量”旁边的 +）。",
+        "pickWhichFieldSets": "选择“{{title}}”要设置哪个字段。",
+        "pickWhichFunctionCall": "选择要调用哪个函数（先添加一个函数节点）。",
+        "pickWhichFunctionCall2": "选择要调用哪个函数。",
+        "pickWhichMacroUse": "选择要使用哪个宏。",
+        "pickWhichTimerStop": "选择要停止哪个计时器。"
       },
       "history": {
         "couldntKeepTheVersionHistory": "无法保留版本历史（{{reason}}）。"
@@ -1336,7 +1599,8 @@
       "settings": {
         "setGameComputerFirst": "先在这台电脑上设置好游戏。",
         "thisModeHasNoSetting": "这个模式没有叫 {{take}} 的设置。",
-        "tooManySettingsAtOnce": "一次改的设置太多了。"
+        "tooManySettingsAtOnce": "一次改的设置太多了。",
+        "modeHasNoSettings": "这个模式在这里没有设置（先编译或安装它）。"
       },
       "tables": {
         "modeMostDataTables": "一个模式最多可以有 {{max}} 个数据表。",
@@ -1357,6 +1621,9 @@
       "theEBotWaypointFile": "E-Bot 路点文件不完整或已损坏。",
       "theWaypointFileIsCut": "路点文件不完整。",
       "theYapbGraphIsDamaged": "YaPB graph 已损坏，或者来自这里读不了的版本。"
+    },
+    "spray_fonts": {
+      "fontFileHasChanged": "这个字体文件已经变了。重启 Loner-Strike 以重新列出字体。"
     }
   },
   "voice": {
@@ -1394,7 +1661,8 @@
     "useHttps": "{{host}} 请使用 https://。",
     "useHttpsSiteOwn": "{{host}} 请使用 https://。只有你自己电脑上的网站（localhost）可以用 http://。",
     "waitForTheServersSetup": "请先等服务器设置完成。",
-    "websiteDownloadsDiscordServers": "“网站、下载和 Discord”只适用于 Linux 机器上的服务器。"
+    "websiteDownloadsDiscordServers": "“网站、下载和 Discord”只适用于 Linux 机器上的服务器。",
+    "pasteTunnelsTokenFirst": "先粘贴隧道的令牌。"
   },
   "welcome": {
     "enterWebAddressStarts": "请输入以 https:// 开头的网址。",
@@ -1403,5 +1671,21 @@
     "thatWebAddressDoesntLook": "这个网址看起来不对。",
     "unknownStyle": "未知的样式。",
     "writePageFirstPick": "先写好页面，或者选内置的那个。"
+  },
+  "hamguard": {
+    "couldntKeepCopyHam": "无法备份原来的 Ham Sandwich 模块（{{reason}}）。",
+    "couldntPutFixedHam": "无法放回修复版 Ham Sandwich（{{reason}}）。游戏是不是在运行？",
+    "couldntReadFixedHam": "无法读取修复版 Ham Sandwich（{{reason}}）。",
+    "lonerStrikesFixedHam": "应用里缺少 Loner-Strike 的修复版 Ham Sandwich。重新安装应用应该能解决。"
+  },
+  "safety": {
+    "couldntKeepCopy": "无法保留副本（{{reason}}）。",
+    "isntSettingsFile": "这不是设置文件。",
+    "keptCopyDamagedSo": "保留的副本已损坏，无法还原。",
+    "lonerStrikeDoesntShip": "Loner-Strike 不附带 {{rel}}。",
+    "lonerStrikeHitInternal": "Loner-Strike 的备份出现内部错误。请重试。",
+    "saveTooOldUndo": "这次保存太久了，无法在这里撤销。请用“历史”还原某个版本。",
+    "theresNothingUndoAny": "已经没有可以撤销的了。",
+    "versionWasTooBig": "这个版本太大，无法保留副本。"
   }
 }

@@ -96,7 +96,8 @@
     "model": "模型",
     "done": "完成",
     "needs": "需要：下载模型（Loner-Strike Conversation 为 550 MB）、约 1 GB 空闲内存，以及机器人回复时占用一些 CPU。电脑较慢时可能会掉几帧。",
-    "recommended": "推荐"
+    "recommended": "推荐",
+    "messagePlaceholder": "你是机器人吗"
   },
   "learningStep": "机器人正在学习 {{map}}：{{step}}，{{pct}}%。每张地图只需一次，大地图可能要一会儿；游戏可能会卡住一会儿，然后地图会重启。",
   "working": "处理中",

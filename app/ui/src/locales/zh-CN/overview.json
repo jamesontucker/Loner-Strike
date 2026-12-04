@@ -72,7 +72,7 @@
   "putOldOverviewBackAlt": "要还原旧的俯视图：见下方“更多”。",
   "turn": "旋转",
   "vipEscape": "VIP 逃脱点",
-  "whoSeesItSpectatorsOverview": "<strong>谁能看到：</strong>观察者（俯视模式和角落里的小地图）以及观看这张地图 HLTV demo 的人。不是玩家活着时看到的回合雷达：在 CS 1.6 和 Condition Zero 里那只是个普通圆圈。加入你服务器的玩家只有在还没有这张图的俯视图时，才会随地图一起下载它。",
+  "whoSeesItSpectatorsOverview": "<strong>谁能看到：</strong>观察者（俯视模式和角落里的小地图）以及观看这张地图 HLTV 录像的人。不是玩家活着时看到的回合雷达：在 CS 1.6 和 Condition Zero 里那只是个普通圆圈。加入你服务器的玩家只有在还没有这张图的俯视图时，才会随地图一起下载它。",
   "zoom": "缩放",
   "zoomAlt": "放大",
   "zoomNote": "放大（+）",
@@ -94,5 +94,6 @@
   "writesFiles": "{{game}}/overviews/{{map}}.txt 和 .{{format}}",
   "wayAuto": "{{way}}（自动）",
   "writes": "写入：{{what}}",
-  "writesZoom": "写入：{{what}} · 缩放 {{zoom}}"
+  "writesZoom": "写入：{{what}} · 缩放 {{zoom}}",
+  "installedDone": "已安装。"
 }

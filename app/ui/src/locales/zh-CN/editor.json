@@ -138,7 +138,8 @@
       "problems": "问题 {{n}}",
       "warnings": "警告 {{n}}",
       "notes": "提示 {{n}}"
-    }
+    },
+    "at": "位于 {{where}}"
   },
   "commandPalette": {
     "findACommand": "查找命令",
@@ -170,7 +171,8 @@
     "typeACommand": "输入命令或实体名称…",
     "start": "起始方案",
     "entityNumber": "实体 {{id}}",
-    "removeKey": "移除 {{key}}"
+    "removeKey": "移除 {{key}}",
+    "or": "或"
   },
   "compilePanel": {
     "gettingTheMapCompiler": "正在获取地图编译器",
@@ -341,7 +343,8 @@
     "dragOntoMap": "拖到地图上。",
     "inThisMap_other": "这张地图里有 {{count}} 个组件。",
     "saved2": "保存到",
-    "aComponentFileAdds": "组件文件会在地图加载时把组件加进去，不用编译，原版地图也行（需要打开 gm_components）。"
+    "aComponentFileAdds": "组件文件会在地图加载时把组件加进去，不用编译，原版地图也行（需要打开 gm_components）。",
+    "modeAny": "任意"
   },
   "contentBrowser": {
     "drawingTheModel": "正在绘制模型",
@@ -526,7 +529,9 @@
     "skyLetsTheSun": "天空会让阳光照进来（室外区域）。黑色会保持整张地图中的光照（室内）。",
     "openAView": "请先打开一个地图视图。",
     "compileOnlyWhatsInside": "只编译方框内的东西（更快）。外面的一切在视图中会变暗。",
-    "compileOnlyPart": "只编译地图的一部分：方框内的东西，四周封住。随项目保存。"
+    "compileOnlyPart": "只编译地图的一部分：方框内的东西，四周封住。随项目保存。",
+    "boxesOf": "{{count}} / {{max}}",
+    "range": "{{min}} 到 {{max}}"
   },
   "dialogs": {
     "pasteSpecial": "特殊粘贴",
@@ -911,7 +916,7 @@
     "thatModesKitIsntInstalled": "那个模式的套件没有安装。",
     "orMore": "{{min}} 个或更多",
     "whatStillNeeds": "{{name}} 还需要什么",
-    "noModeKitsAreInstalled": "没有安装任何模式套件。安装游戏模式（Game Mode Studio、社区）会把它的套件加到 {{folder}}。",
+    "noModeKitsAreInstalled": "没有安装任何模式套件。安装游戏模式（游戏模式工作室、社区）会把它的套件加到 {{folder}}。",
     "mapIsAlsoMade": "这张地图也适用于模式“",
     "dragOntoMap": "拖到地图上。",
     "badFiles_other": "{{count}} 个套件文件无法读取：{{list}}",
@@ -920,8 +925,13 @@
     "savedWithTheMap": "随地图保存。检查会列出这些模式各自还需要什么，试玩时优先提供它们，发布时会注明地图支持它们。",
     "up": "最多 {{max}} 个",
     "creaturesItSpawnsGive": "它刷出的生物：{{creatures}}。给它们留出空间和机器人路线。",
-    "whichIsntInstalledHere": "”，但这里没有安装它，所以无法检查它需要什么。安装它（Game Mode Studio 或社区）后即可查看。",
-    "placeName": "放置 {{name}}"
+    "whichIsntInstalledHere": "”，但这里没有安装它，所以无法检查它需要什么。安装它（游戏模式工作室或社区）后即可查看。",
+    "placeName": "放置 {{name}}",
+    "markerType": {
+      "path": "路径",
+      "area": "区域",
+      "spot": "位置"
+    }
   },
   "layout": {
     "whatTheColorsMean": "颜色含义",
@@ -986,7 +996,7 @@
     "working": "处理中…",
     "openingTheEditor": "正在打开编辑器…",
     "mapEditor": "地图编辑器",
-    "beta": "Beta",
+    "beta": "测试版",
     "throwItAway": "丢弃",
     "newMap": "新建地图",
     "openAProject": "打开项目",
@@ -1047,7 +1057,7 @@
     "saveTheProject": "保存项目",
     "widthXDepthYHeight": "所选内容的宽（x）× 深（y）× 高（z）",
     "cameraNavigation": "镜头操作",
-    "beta": "Beta",
+    "beta": "测试版",
     "findACommand": "查找命令",
     "find": "查找",
     "save": "保存",
@@ -1283,7 +1293,8 @@
       "move": "移动",
       "turn": "旋转",
       "stretch": "拉伸"
-    }
+    },
+    "replaced": "完成。"
   },
   "prefabPanel": {
     "searchPrefabs": "搜索预制件",

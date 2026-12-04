@@ -209,5 +209,6 @@
     "link": "点一个区域，再点它通向的区域 · Shift+点击设为单向落差 · Esc 停止 · 按住右键 + WASD 飞行",
     "hints": "点击地图放置提示 · 点击提示选中 · Del 删除 · Esc 停止 · 按住右键 + WASD 飞行"
   },
-  "saved": "已保存。"
+  "saved": "已保存。",
+  "otherProblems": "其他"
 }
