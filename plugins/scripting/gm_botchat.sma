@@ -3298,7 +3298,7 @@ public task_say(task)
 		decorate(id, text, charsmax(text))
 		// killed while typing: it hits enter on what it had ("nice sh")
 		new l = strlen(text)
-		if (g_PendAlive[slot] && !is_user_alive(id) && l > 8 && random_num(1, 3) == 1)
+		if (g_PendAlive[slot] && !is_user_alive(id) && l > 8 && random_num(1, 3) == 1 && !equal(g_PendSec[slot], "r_distress"))
 			text[random_num(l * 2 / 5, l * 3 / 4)] = 0
 		// the chat key's letter in front, now and then ("ygo b", "uok"): typing as the key's pressed
 		else if (g_Typos[id] >= 8 && random_num(1, 150) == 1)
