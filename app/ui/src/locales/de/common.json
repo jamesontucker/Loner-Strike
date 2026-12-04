@@ -177,5 +177,9 @@
   "quoted": "„{{text}}“",
   "sentenceSep": ". ",
   "charsLeft_one": "noch {{count}} Byte",
-  "charsLeft_other": "noch {{count}} Byte"
+  "charsLeft_other": "noch {{count}} Byte",
+  "optionsInfo": {
+    "label": "{{name}}: was jede Option bedeutet",
+    "current": "Ausgewählt"
+  }
 }

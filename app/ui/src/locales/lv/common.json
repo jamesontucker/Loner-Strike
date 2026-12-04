@@ -178,5 +178,9 @@
   "sentenceSep": ". ",
   "charsLeft_zero": "Atlikuši {{count}} baiti",
   "charsLeft_one": "Atlicis {{count}} baits",
-  "charsLeft_other": "Atlikuši {{count}} baiti"
+  "charsLeft_other": "Atlikuši {{count}} baiti",
+  "optionsInfo": {
+    "label": "{{name}}: ko nozīmē katra izvēle",
+    "current": "Izvēlēts"
+  }
 }

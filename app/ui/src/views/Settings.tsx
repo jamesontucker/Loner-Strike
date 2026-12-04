@@ -7,8 +7,8 @@ import { reloadAppInfo, useAppInfo } from "../queries";
 import { usePlayDrafts } from "../stores/playDraft";
 import type { Addon, AddonSet, LiveState, Mode, Online, Setting } from "../types";
 import { ModeVoteList } from "./ModeVote";
-import { BusyButton, Info, LoadError, SectionHead, Segmented, Skeleton, useCommand, useConfirm, useToast } from "../ui";
-import { modeName } from "../gameText";
+import { BusyButton, Info, LoadError, OptionsInfo, SectionHead, Segmented, Skeleton, useCommand, useConfirm, useToast } from "../ui";
+import { modeDesc, modeDescOf, modeName } from "../gameText";
 
 /** Text by cvar from rules:<group>.<cvar>, in the current language; undefined when there is none. */
 function textFor(group: string): Record<string, string | undefined> {
@@ -363,6 +363,7 @@ export function SettingsList({ data, cat, refresh, q = "", tab, editing, saved, 
                     <option key={v} value={v}>{l}</option>
                   ))}
                 </select>
+                <OptionsInfo name={settingName(s)} current={value} options={BOT_STYLES.filter(([v]) => options(s.values, s.labels).some(([id]) => id === v)).map(([v, l]) => ({ value: v, label: l, note: BOT_STYLE_NOTE[v] }))} />
               </label>
             ) : (
               <Segmented label={settingName(s)} values={s.values} labels={labels} current={value} disabled={busy(key(s.cvar)) || moodOff} onPick={(v) => pick(s, v)} />
@@ -486,6 +487,7 @@ export function SettingsPage({
                 <option key={m.id} value={m.id}>{m.id === playing && !saved ? tr("rules:playingNow", { mode: modeName(m) }) : modeName(m)}</option>
               ))}
             </select>
+            <OptionsInfo name={tr("mods:gameMode")} current={other ? other.id : playing} options={[...data.modes].sort((a, b) => modeName(a).localeCompare(modeName(b))).map((m) => ({ value: m.id, label: modeName(m), note: modeDesc(m) || modeDescOf(m.id) }))} />
           </label>
         )}
         {count > 6 && (

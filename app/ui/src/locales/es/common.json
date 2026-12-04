@@ -178,5 +178,9 @@
   "sentenceSep": ". ",
   "charsLeft_one": "Queda {{count}} byte",
   "charsLeft_other": "Quedan {{count}} bytes",
-  "charsLeft_many": "Quedan {{count}} bytes"
+  "charsLeft_many": "Quedan {{count}} bytes",
+  "optionsInfo": {
+    "label": "{{name}}: qué significa cada opción",
+    "current": "Seleccionado"
+  }
 }

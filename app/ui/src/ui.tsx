@@ -521,6 +521,53 @@ export function placePopup(anchor: DOMRect, pop: HTMLElement, side: "top" | "bot
   pop.style.visibility = "visible";
 }
 
+/** One choice of a dropdown, with the line that says what it does (OptionsInfo). */
+export type OptionNote = { value: string; label: string; note?: string };
+
+/** An (i) button beside a dropdown whose choices each have a description: it opens a list of
+ *  every choice with its line, so nobody has to pick one to learn what it means (Bot style, the
+ *  mode pickers, a member's role). `name` is the dropdown's name; `current` is marked. */
+export function OptionsInfo({ name, options, current }: { name: string; options: OptionNote[]; current?: string }) {
+  useT(); // (re-renders on a language change)
+  const [open, setOpen] = useState(false);
+  const label = tr("common:optionsInfo.label", { name });
+  // (nothing to explain: no button)
+  if (!options.some((o) => o.note)) return null;
+  return (
+    <>
+      <button type="button" className="info-btn options-info-btn" aria-label={label} title={label} aria-haspopup="dialog" onClick={(e) => {
+        // (inside a <label>: the click would also open the dropdown)
+        e.preventDefault();
+        e.stopPropagation();
+        setOpen(true);
+      }}>
+        i
+      </button>
+      {open && (
+        <Sheet label={label} onClose={() => setOpen(false)} className="sheet options-info">
+          <div className="sheet-body">
+            <div className="options-info-head">
+              <h2>{name}</h2>
+              <button type="button" className="btn small" onClick={() => setOpen(false)}>{tr("common:close")}</button>
+            </div>
+            <dl className="options-info-list">
+              {options.map((o) => (
+                <div key={o.value} className={o.value === current ? "on" : undefined}>
+                  <dt>
+                    {o.label}
+                    {o.value === current && <span className="tag">{tr("common:optionsInfo.current")}</span>}
+                  </dt>
+                  {o.note && <dd>{o.note}</dd>}
+                </div>
+              ))}
+            </dl>
+          </div>
+        </Sheet>
+      )}
+    </>
+  );
+}
+
 /** A small "?" that explains a field: shown on hover, or on click/tap (phones). Safe
  *  inside a <label>: clicking it doesn't open the field. The tip goes in document.body, above
  *  everything (menu bars, panels, sheets), and flips/shifts to stay on screen. */

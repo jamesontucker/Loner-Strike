@@ -176,5 +176,9 @@
   "listLastSep": " ve ",
   "quoted": "“{{text}}”",
   "sentenceSep": ". ",
-  "charsLeft_other": "{{count}} bayt kaldı"
+  "charsLeft_other": "{{count}} bayt kaldı",
+  "optionsInfo": {
+    "label": "{{name}}: her seçenek ne anlama geliyor",
+    "current": "Seçili"
+  }
 }

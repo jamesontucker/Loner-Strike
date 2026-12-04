@@ -21,6 +21,8 @@ export const modeName = (m: { id: string; name?: string }) => shown(`modeNames.$
 export const modeNameOf = (id: string) => (hasText(`gameText:modeNames.${id}`) ? tr(`gameText:modeNames.${id}`) : id);
 /** A mode's description (Play's mode cards, the mode in play). */
 export const modeDesc = (m: { id: string; desc?: string }) => shown(`modes.${m.id}`, m.desc);
+/** A built-in mode's description from its id alone (lists that only carry ids and names), else "". */
+export const modeDescOf = (id: string) => (hasText(`gameText:modes.${id}`) ? tr(`gameText:modes.${id}`) : "");
 /** An add-on's name and description (Add-ons). */
 export const addonName = (a: { id: string; name: string }) => shown(`addons.${a.id}.name`, a.name);
 export const addonDesc = (a: { id: string; desc?: string }) => shown(`addons.${a.id}.desc`, a.desc);
