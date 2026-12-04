@@ -13,6 +13,7 @@
     "noGameFound": "Kein Spiel gefunden.",
     "noGameRunning": "Es läuft kein Spiel.",
     "someoneSteamidAlreadyList": "Jemand mit dieser SteamID ist schon auf der Liste.",
+    "supportersCanHonoredYour": "Supporter lassen sich auf deinen Servern ehren, nachdem du sie beansprucht hast („Geteilte Kontrolle“ › „Loner-Strike-Rollen“).",
     "supportersOnALinuxServer": "Supporter auf einem Linux-Server kommen von dessen eigenem Dienst für geteilte Kontrolle.",
     "thatEndDateIsntA": "Dieses Enddatum ist kein gültiges Datum.",
     "thatHasCharactersTheGames": "Das enthält Zeichen, die die Konsole des Spiels nicht verträgt.",
@@ -251,11 +252,15 @@
     "ipv6AddressesCantUsed": "IPv6-Adressen lassen sich fürs Teilen noch nicht nutzen. Nimm eine IPv4-Adresse, einen Hostnamen oder die https://-Adresse eines Tunnels.",
     "isntSteamIDLooksLike": "Das ist keine SteamID. Sie sieht so aus: STEAM_0:1:12345.",
     "lonerStrikeIsntListening": "Loner-Strike hört nicht zu.",
+    "moderatorsCantKickUnknown": "Moderatoren können keinen Spieler kicken, dessen SteamID noch nicht bekannt ist. Versuch es gleich nochmal oder frag einen Admin.",
+    "ownerHasntSetPublic": "Der Besitzer hat keine öffentliche Adresse für das Spiel eingestellt. Bitte ihn, eine einzustellen („Übersicht“, „Öffentliche Adresse“).",
+    "ownersLonerStrikeAnswered": "Das Loner-Strike des Besitzers hat seltsam geantwortet.",
     "ownersLonerStrikeRefused": "Das Loner-Strike des Besitzers hat abgelehnt.",
     "ownersLonerStrikeSent": "Das Loner-Strike des Besitzers hat eine ungültige Adresse geschickt.",
     "ownersLonerStrikeSent2": "Das Loner-Strike des Besitzers hat ein Passwort geschickt, das das Spiel nicht nutzen kann.",
     "pickAdminModerator": "Wähl Admin oder Moderator.",
     "pickPort102465535": "Wähl einen Port von 1024 bis 65535, der kein Spielport ist (27015 bis 27020).",
+    "playerIsntInGameAnyMore": "Dieser Spieler ist nicht mehr im Spiel.",
     "rules": {
       "moderatorsBanMinuteDays": "Moderatoren bannen für 1 Minute bis 7 Tage (10080 Minuten).",
       "moderatorsBanMuteSteamid": "Moderatoren bannen und muten hier per SteamID (STEAM_0:1:12345). Für einen Spieler im Spiel nimm die Seite „Spieler“.",
@@ -268,6 +273,8 @@
       "thatCommandCantBeSent": "Dieser Befehl kann nicht gesendet werden."
     },
     "sayWhereFriendsReach": "Gib zuerst an, wo Freunde diesen Computer erreichen.",
+    "serverDidntAnswerRunning": "Der Server hat nicht geantwortet. Prüf, ob er läuft.",
+    "serverIsntSetUp": "Der Server ist noch nicht eingerichtet.",
     "sharingCertificateDamaged": "Das Freigabe-Zertifikat ist beschädigt ({{reason}}).",
     "sharingCertificateFileDamaged": "Die Datei des Freigabe-Zertifikats ist beschädigt.",
     "sharingSettingsFileDamaged": "Die Datei der Freigabe-Einstellungen ist beschädigt.",
@@ -302,6 +309,7 @@
       "pickSomethingToDuplicateFirst": "Wähl zuerst etwas zum Duplizieren aus.",
       "pickThreeOrMoreThings": "Wähl drei oder mehr Objekte zum Verteilen aus.",
       "pickTwoOrMoreThings": "Wähl zwei oder mehr Objekte zum Ausrichten aus.",
+      "somethingPickedHasNo": "Etwas Ausgewähltes hat keinen Platz in der Map.",
       "textureNameLettersDigits": "Ein Texturname hat 1 bis 15 Buchstaben, Ziffern oder Zeichen, ohne Leerzeichen.",
       "thatEditWasntUnderstood": "Diese Änderung wurde nicht verstanden.",
       "thatGroupNoLongerExists": "Diese Gruppe gibt es nicht mehr.",
@@ -349,6 +357,8 @@
     },
     "extrude": {
       "dragOutwardsFromTheFace": "Zieh vom Face nach außen, um einen neuen Brush herauszuziehen.",
+      "faceBroken": "Dieses Face ist kaputt.",
+      "faceDoesntExist": "Dieses Face gibt es nicht.",
       "faceDoesntTouchBrush": "Dieses Face berührt den Brush nicht.",
       "thatDistanceIsntANumber": "Diese Entfernung ist keine Zahl.",
       "thatFaceIsTooSmall": "Dieses Face ist zu klein zum Herausziehen."
@@ -384,6 +394,7 @@
       "theresNothingToPaste": "Es gibt nichts zum Einfügen."
     },
     "mapfile": {
+      "expectedEntityStart": "Zeile {{line}}: '{' für den Anfang eines Entity erwartet, aber {{found}} gefunden.",
       "fileEndsMiddleBrush": "Die Datei endet mitten in einem Brush.",
       "fileEndsMiddleEntity": "Die Datei endet mitten in einem Entity.",
       "lineAQuoteIsNever": "Zeile {{line}}: ein Anführungszeichen wird nie geschlossen.",
@@ -478,6 +489,7 @@
       "thatsTooSteepToShear": "Das ist zu steil zum Scheren (mehr als {{max}} Units entlang pro Unit quer). Scher weniger oder dreh stattdessen den Brush."
     },
     "vertex": {
+      "cornerIsntBrushAny": "Diese Ecke ist nicht mehr am Brush.",
       "pickSomeCornersFirst": "Wähl zuerst ein paar Ecken aus.",
       "pickTwoOrMoreCorners": "Wähl zwei oder mehr Ecken zum Verschmelzen aus.",
       "thatMoveIsntANumber": "Diese Verschiebung ist keine Zahl.",
@@ -544,6 +556,8 @@
     "couldntOpenTheFolder": "Konnte den Ordner nicht öffnen ({{reason}}).",
     "couldntSetHltvServer": "Konnte HLTV auf dem Server nicht einrichten.",
     "couldntWriteHltvsSettings": "Konnte die Einstellungen von HLTV nicht schreiben ({{reason}}).",
+    "demoComputerAlready": "Diese Demo ist schon auf diesem Computer.",
+    "demoIsntThereAny": "Diese Demo gibt es nicht mehr.",
     "demosServerUseCopy": "Die Demos liegen auf dem Server. Mit „In mein Spiel kopieren“ holst du eine in dein Spiel.",
     "hltvDidntStart": "HLTV ist nicht gestartet ({{reason}}).",
     "hltvIsntInThisServers": "HLTV ist nicht in den Dateien dieses Servers. Stopp den Server, drück unter „Übersicht“, „Wartung“ auf „Aktualisieren“ und versuch es dann nochmal.",
@@ -696,6 +710,7 @@
     "couldntResetWhy": "Konnte sie nicht zurücksetzen ({{reason}}).",
     "couldntSave": "Konnte es nicht speichern.",
     "couldntSaveTheBotCount": "Konnte die Bot-Anzahl nicht speichern ({{reason}}).",
+    "isntOneSettings": "Das ist keine seiner Einstellungen.",
     "isntSettingHere": "Das ist hier keine Einstellung.",
     "nothingToChange": "Nichts zu ändern.",
     "nothingToReset": "Nichts zurückzusetzen.",
@@ -787,6 +802,8 @@
     "serverListAlready": "Dieser Server ist schon in der Liste.",
     "serverWasMadeRestore": "Dieser Server stammt aus einer Wiederherstellung, die nicht fertig wurde. Lösch ihn in der Liste und stell das Backup dann erneut wieder her.",
     "serversFilesAreMissing": "Die Dateien des Servers fehlen. Lösch ihn und erstell ihn neu.",
+    "setUpGameComputer": "Richte zuerst das Spiel auf diesem Computer ein: Die Plugins des Servers werden damit kompiliert.",
+    "setUpGameFirst": "Richte zuerst das Spiel ein: Server werden daraus gemacht.",
     "somethingElseBeingSet": "Gerade wird etwas anderes eingerichtet. Warte, bis es fertig ist, und setz dann neu auf.",
     "startOptionsBeginLike": "Startoptionen beginnen mit - oder +, etwa -pingboost 2. Spieleinstellungen (Schwerkraft, Rundenzeit) gehören ins Spielmodus-Menü: der Server setzt sie auf jeder Map neu.",
     "steamcmdDidntStart": "SteamCMD ist nicht gestartet ({{reason}}).",
@@ -1011,6 +1028,7 @@
       "editableSourceUsesTexturesAren_one": "Der bearbeitbare Quellcode nutzt {{count}} Textur, die in keiner Texturdatei hier ist ({{textures}}): ein Remix zeigt sie als Schachbrett.",
       "editableSourceUsesTexturesAren_other": "Der bearbeitbare Quellcode nutzt {{count}} Texturen, die in keiner Texturdatei hier sind ({{textures}}): ein Remix zeigt sie als Schachbrett.",
       "fileIsntSomethingApp": "Diese Datei kann die App hier nicht installieren (sie erwartet eine Zip).",
+      "fileListedIsntOnPage": "Die Datei, die diese Kreation angibt, ist nicht mehr auf ihrer GameBanana-Seite (der Autor hat sie entfernt oder ersetzt), oder GameBanana hat sie markiert.",
       "gamebananaDidntSendTheFile": "GameBanana hat die Datei nicht geschickt. Versuch es in einer Minute nochmal.",
       "gamebananaSentSomethingTheApp": "GameBanana hat etwas geschickt, das die App nicht lesen konnte. Versuch es in einer Minute nochmal.",
       "gamebananaStillCheckingPages": "GameBanana prüft die Datei der Seite noch. Versuch es in ein paar Minuten nochmal.",
@@ -1022,6 +1040,7 @@
       "keepTheNoteUnderCharacters": "Die Notiz muss unter {{max}} Zeichen bleiben.",
       "makeThePackageFirstPublish": "Erstell zuerst das Paket (Veröffentlichen), lad es hoch und füg dann den Link ein.",
       "mapIsntLonerStrike": "Diese Map ist nicht in der Loner-Strike-Liste, daher hat sie keinen Quellcode zum Remixen.",
+      "noFileAppCanInstall": "Auf der Seite ist keine Datei, die die App installieren kann.",
       "noneOfThePagesFiles": "Keine der Dateien auf der Seite ist das Paket, das die App erstellt hat. Lad diese Zip (unverändert) hoch, warte, bis GameBanana sie geprüft hat, und versuch es dann nochmal.",
       "onGamebananasTechnicalTabUnder": "Füg auf GameBanana im Tab „Technical“ unter „Tags“ einen Custom Tag mit dem Wert {{tag}} hinzu (der Titel kann leer bleiben), drück dann + und speichere. Versuch es danach nochmal.",
       "onlyOwnPrefabs": "Nur Prefabs, die du gemacht (oder hinzugefügt) hast, können veröffentlicht werden.",
@@ -1082,6 +1101,7 @@
       "theModeCouldntBeBuilt": "Der Modus ließ sich auf diesem Computer nicht kompilieren ({{reason}}).",
       "theresNoEarlierVersion": "Es ist keine frühere Version aufbewahrt.",
       "theresNoGameModeStudio": "Darin ist kein Game-Mode-Studio-Graph.",
+      "theresNoNewerVersion": "Es ist keine neuere Version gelistet.",
       "thisServerHasNoGame": "Dieser Server hat noch kein Spielmodus-Menü. Richte es zuerst ein („Mods“)."
     },
     "compile": {
@@ -1184,7 +1204,10 @@
       "serverIsntListMore": "Dieser Server ist nicht mehr in deiner Liste."
     },
     "credits": {
+      "isntFilePath": "Das ist kein Dateipfad.",
+      "isntGameFolder": "Das ist kein Spielordner.",
       "isntPageFileNote": "Das ist keine Seite und keine Datei, die sich vermerken lässt.",
+      "mapIsntComputer": "Diese Map ist nicht auf diesem Computer.",
       "sayHowYouGotPermission": "Sag, wie du die Erlaubnis bekommen hast (wer zugestimmt hat, wo, wann)."
     },
     "demos": {
@@ -1227,6 +1250,7 @@
     },
     "editor": {
       "assets": {
+        "appIsntReady": "Die App ist noch nicht bereit.",
         "copiedFilesIntoGameS_one": "{{count}} Datei in den Download-Ordner des Spiels kopiert.",
         "copiedFilesIntoGameS_other": "{{count}} Dateien in den Download-Ordner des Spiels kopiert.",
         "copiedFilesNextProject_one": "{{count}} Datei neben das Projekt kopiert.",
@@ -1240,12 +1264,15 @@
         "foundAllNextToProject_other": "Alle {{count}} fehlenden Dateien gefunden und neben das Projekt kopiert.",
         "gameIsntSetUp": "Das Spiel ist nicht eingerichtet, daher gibt es keinen Spielordner zum Kopieren.",
         "noFolderCopy": "Kein Ordner zum Kopieren.",
+        "saveMapFirstFiles": "Speichere zuerst die Map: Die Dateien kommen in den Ordner des Projekts.",
         "soundsMissing_one": "{{count}} genutzter Sound fehlt (er wird nicht abgespielt).",
         "soundsMissing_other": "{{count}} genutzte Sounds fehlen (sie werden nicht abgespielt)."
       },
       "browser": {
         "fileIsntCantRead": "Diese Datei ist nicht da oder lässt sich nicht lesen.",
         "mpSPlayOnlyThrough": "MP3s laufen nur über die Musikbefehle (mp3 play), nicht über ambient_generic oder Entity-Sounds.",
+        "soundIsntThereCant": "Dieser Sound ist nicht da oder lässt sich nicht lesen.",
+        "spriteIsntThereCant": "Dieses Sprite ist nicht da oder lässt sich nicht lesen.",
         "thatSpriteCantBeRead": "Dieses Sprite lässt sich nicht lesen ({{reason}})."
       },
       "budget": {
@@ -1281,9 +1308,11 @@
         "couldntMakeTheComponentsFolder": "Konnte den Komponenten-Ordner nicht anlegen ({{reason}}).",
         "couldntReadWhy": "Konnte es nicht lesen ({{reason}}).",
         "couldntWriteTheComponentFile": "Konnte die Komponentendatei nicht schreiben ({{reason}}).",
+        "setUpGameFirst": "Richte zuerst das Spiel ein: Komponentendateien kommen in seinen Ordner.",
         "thatComponentFileIsToo": "Diese Komponentendatei ist zu groß.",
         "thatFileHasNoComponents": "Diese Datei hat keine Komponenten, die der Editor lesen kann.",
-        "thereAreNoComponentsLs": "In der Map gibt es keine Komponenten (ls_-Entities) zum Speichern. Zieh welche aus „Komponenten“ hinein."
+        "thereAreNoComponentsLs": "In der Map gibt es keine Komponenten (ls_-Entities) zum Speichern. Zieh welche aus „Komponenten“ hinein.",
+        "theresNoComponentFile": "Für diese Map gibt es noch keine Komponentendatei."
       },
       "cordonBoxTooSmall": "Eine Cordon-Box ist zu klein oder zu weit draußen.",
       "couldntMakeAutosaveFolder": "Konnte den Autosave-Ordner nicht erstellen.",
@@ -1291,6 +1320,7 @@
       "couldntWriteFilePick": "Konnte die Datei dort nicht schreiben. Wähl einen anderen Ordner.",
       "fgdFileCouldntRead": "Diese FGD-Datei ließ sich nicht lesen: {{reason}}",
       "fileCantUsed": "Diese Datei lässt sich nicht nutzen.",
+      "fileIsntRecentList": "Diese Datei ist nicht mehr in der Liste der letzten Dateien.",
       "fileIsntThereAny": "Diese Datei ist nicht mehr da. Vielleicht wurde sie verschoben oder gelöscht.",
       "filemgr": {
         "couldntMake": "Konnte {{path}} nicht anlegen ({{reason}}).",
@@ -1352,12 +1382,15 @@
         "givePrefabName": "Gib dem Prefab einen Namen.",
         "noneUsable": "Darin ist kein Prefab (.map), das der Editor nutzen kann.",
         "noneUsableWhy": "Darin ist kein Prefab (.map), das der Editor nutzen kann ({{reason}}).",
+        "onlyYourOwnPrefabs": "Nur deine eigenen Prefabs lassen sich ersetzen.",
+        "onlyYourOwnPrefabs2": "Nur deine eigenen Prefabs lassen sich ändern. Speichere zuerst eine Kopie.",
         "pickPrefabPackageZip": "Wähl ein Prefab-Paket (.zip) oder eine .map-Datei.",
         "pickWhatGoesPrefab": "Wähl zuerst aus, was ins Prefab kommt.",
         "prefabIsntMore": "Dieses Prefab ist nicht mehr da.",
         "prefabIsntYourLibrary": "Dieses Prefab ist nicht mehr in deiner Bibliothek.",
         "prefabReplaceIsntThere": "Das zu ersetzende Prefab ist nicht mehr da.",
         "prefabUpdatesIsntYour": "Das Prefab, das es aktualisiert, ist nicht mehr in deiner Bibliothek.",
+        "starterPrefabsCantDeleted": "Die mitgelieferten Prefabs lassen sich nicht löschen.",
         "thatUpdateCantBeChecked": "Dieses Update lässt sich nicht prüfen.",
         "thatUpdateCouldntBeRead": "Dieses Update ließ sich nicht lesen.",
         "thosePiecesArentMap": "Diese Teile sind nicht mehr in der Map.",
@@ -1411,6 +1444,7 @@
         "couldntShowFile": "Konnte die Datei nicht anzeigen.",
         "fileCantDeletedHere": "Diese Datei lässt sich hier nicht löschen.",
         "fileCantRenamed": "Diese Datei lässt sich nicht umbenennen.",
+        "fileIsntOneMaps": "Diese Datei gehört nicht zu den Dateien dieser Map.",
         "fileIsntThere": "Diese Datei gibt es nicht.",
         "fileTooBigMap": "Diese Datei ist zu groß für eine Map (über 64 MB).",
         "isntHammerRmfJ": "Das ist keine .rmf-Datei von Hammer und keine .jmf-Datei von J.A.C.K.",
@@ -1501,7 +1535,9 @@
       "putTheOldOverviewBack": "Die alte Übersicht wurde zurückgespielt."
     },
     "people": {
+      "couldntFindLonerStrikes": "Konnte die eigene people.ini von Loner-Strike nicht finden.",
       "couldntKeepCopyWhy": "Konnte keine Kopie von {{file}} behalten: {{reason}}",
+      "couldntOpenFile": "Konnte diese Datei nicht öffnen.",
       "couldntReadTheKeptCopy": "Konnte die aufbewahrte Kopie nicht lesen: {{reason}}",
       "couldntSaveTheFile": "Konnte die Datei nicht speichern: {{reason}}",
       "nameControl": "Der Name {{name}} enthält ein Steuerzeichen.",
@@ -1562,6 +1598,7 @@
       "lonerStrikeDoesntShip": "Loner-Strike liefert keine Version dieser Datei mit, zu der es zurückgehen könnte.",
       "onlyFilesInMyPlugins": "Hier lassen sich nur Dateien in „Meine Plugins“ löschen.",
       "onlyPluginSourcesSmaCompile": "Nur Plugin-Quellcode (.sma) wird kompiliert; Include-Dateien werden mit den Plugins kompiliert, die sie nutzen.",
+      "pickFilesAgain": "Wähl die Dateien nochmal aus.",
       "saveTheFileFirst": "Speichere zuerst die Datei.",
       "thatFileCantBeOpened": "Diese Datei lässt sich nicht öffnen.",
       "thatIsntAPluginSource": "Das ist keine Plugin-Quelldatei.",
@@ -1647,6 +1684,7 @@
         "textUpToLettersDigits": "Text: bis zu 60 Buchstaben, Ziffern, Leerzeichen und einfache Satzzeichen.",
         "yesNo": "Nur Ja oder Nein."
       },
+      "gameAlreadyHasModeId": "Das Spiel hat schon einen Modus namens „{{id}}“, der nicht im Studio gemacht wurde. Gib diesem Modus eine andere ID.",
       "gameHasNoAMX": "Das Spiel hat keinen Compiler für AMX Mod X. Starte das Setup nochmal (Einstellungen) und kompilier dann.",
       "gameModeMenuHolds": "Das Spielmodus-Menü fasst {{max}} Modi, und dieses Spiel hat schon so viele. Entferne zuerst einen.",
       "gameModeMenuIsnt": "Das Spielmodus-Menü ist in diesem Spiel nicht eingerichtet (keine modes.ini). Starte zuerst das Setup nochmal.",
@@ -1728,6 +1766,7 @@
       },
       "theresNoMapKit": "Für diesen Modus gibt es kein Map-Kit.",
       "underTestGameMode": "Im Testbetrieb installiert das Spielmodus-Studio nicht in dein echtes Spiel. Richte LS_TEST_GAME dafür auf eine Kopie (einen Sim-Server).",
+      "variableIsntMode": "Diese Variable ist nicht im Modus.",
       "versionIsntKeptAny": "Diese Version wird nicht mehr aufbewahrt."
     },
     "waypoints": {
@@ -1765,6 +1804,7 @@
     "discordAnsweredHttpDiscordMay": "Discord hat mit HTTP {{status}} geantwortet. Discord hat vielleicht Probleme: prüf es in ein paar Minuten nochmal.",
     "discordSaysWebhookDeleted": "Laut Discord wurde dieser Webhook gelöscht. Erstell einen neuen und füg ihn hier ein.",
     "enterAtMostSites": "Gib höchstens {{max}} Websites ein.",
+    "everyPortStatusService": "Jeder Port, den der Statusdienst auf dieser Maschine nutzen kann, ist belegt.",
     "fastDownloadsNeedAnAddress": "Schnelle Downloads brauchen eine Adresse wie files.example.com. Die Spiele der Spieler laden von dort herunter.",
     "nothingSetPasteDiscord": "Noch nichts einzurichten. Füg einen Discord-Webhook ein oder gib eine Adresse für schnelle Downloads oder deine Website ein.",
     "pasteTunnelsTokenFirst": "Füg zuerst das Token des Tunnels ein.",

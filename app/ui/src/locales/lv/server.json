@@ -12,6 +12,7 @@
     "isntSteamidLooksLikeSteam": "Tas nav SteamID. Tas izskatās šādi: STEAM_0:1:12345. LAN un botu ID nevar nobanot.",
     "noGameFound": "Spēle nav atrasta.",
     "someoneSteamidAlreadyList": "Kāds ar šo SteamID jau ir sarakstā.",
+    "supportersCanHonoredYour": "Atbalstītājus var godināt tavos serveros, kad būsi tos pieteicis („Kopīga vadība” › „Loner-Strike lomas”).",
     "supportersOnALinuxServer": "Atbalstītāji Linux serverī nāk no paša servera kopīgās vadības servisa.",
     "thatEndDateIsntA": "Šis beigu datums nav īsts datums.",
     "thatHasCharactersTheGames": "Tajā ir rakstzīmes, ko spēles konsole nevar pieņemt.",
@@ -272,12 +273,18 @@
     "ipv6AddressesCantUsed": "IPv6 adreses koplietošanai vēl nevar izmantot. Izmanto IPv4 adresi, hosta nosaukumu vai tuneļa https:// adresi.",
     "isntSteamIDLooksLike": "Tas nav SteamID. Tas izskatās šādi: STEAM_0:1:12345.",
     "lonerStrikeIsntListening": "Loner-Strike neklausās.",
+    "moderatorsCantKickUnknown": "Moderatori nevar izmest spēlētāju, kura SteamID vēl nav zināms. Mēģini vēlreiz pēc brīža vai palūdz adminu.",
+    "ownerHasntSetPublic": "Īpašnieks nav iestatījis spēlei publisko adresi. Palūdz viņam to iestatīt („Pārskats”, „Publiskā adrese”).",
+    "ownersLonerStrikeAnswered": "Īpašnieka Loner-Strike atbildēja dīvaini.",
     "ownersLonerStrikeRefused": "Īpašnieka Loner-Strike atteica.",
     "ownersLonerStrikeSent": "Īpašnieka Loner-Strike atsūtīja adresi, kas nav derīga.",
     "ownersLonerStrikeSent2": "Īpašnieka Loner-Strike atsūtīja paroli, ko spēle nevar izmantot.",
     "pickAdminModerator": "Izvēlies „Admins” vai „Moderators”.",
     "pickPort102465535": "Izvēlies portu no 1024 līdz 65535, kas nav spēles ports (27015 līdz 27020).",
+    "playerIsntInGameAnyMore": "Šis spēlētājs vairs nav spēlē.",
     "sayWhereFriendsReach": "Vispirms norādi, kur draugi var sasniegt šo datoru.",
+    "serverDidntAnswerRunning": "Serveris neatbildēja. Pārbaudi, vai tas darbojas.",
+    "serverIsntSetUp": "Serveris vēl nav uzstādīts.",
     "sharingCertificateDamaged": "Koplietošanas sertifikāts ir bojāts ({{reason}}).",
     "sharingCertificateFileDamaged": "Koplietošanas sertifikāta fails ir bojāts.",
     "sharingSettingsFileDamaged": "Koplietošanas iestatījumu fails ir bojāts.",
@@ -312,6 +319,7 @@
       "pickSomethingToDuplicateFirst": "Vispirms izvēlies, ko dublēt.",
       "pickThreeOrMoreThings": "Izvēlies trīs vai vairāk objektus, ko izkliedēt.",
       "pickTwoOrMoreThings": "Izvēlies divus vai vairāk objektus, ko izlīdzināt.",
+      "somethingPickedHasNo": "Kaut kam no izvēlētā kartē nav vietas.",
       "textureNameLettersDigits": "Tekstūras nosaukums ir 1 līdz 15 burti, cipari vai simboli, bez atstarpēm.",
       "thatEditWasntUnderstood": "Šo labojumu neizdevās saprast.",
       "thatGroupNoLongerExists": "Šī grupa vairs nepastāv.",
@@ -368,6 +376,8 @@
     },
     "extrude": {
       "dragOutwardsFromTheFace": "Velc uz āru no virsmas, lai izvilktu jaunu brašu.",
+      "faceBroken": "Šī virsma ir bojāta.",
+      "faceDoesntExist": "Šādas virsmas nav.",
       "faceDoesntTouchBrush": "Šī virsma nepieskaras brašam.",
       "thatDistanceIsntANumber": "Šis attālums nav skaitlis.",
       "thatFaceIsTooSmall": "Šī virsma ir par mazu, lai to izvilktu."
@@ -403,6 +413,7 @@
       "theresNothingToPaste": "Nav ko ielīmēt."
     },
     "mapfile": {
+      "expectedEntityStart": "{{line}}. rinda: gaidīja '{' entītijas sākumā, bet atrada {{found}}.",
       "fileEndsMiddleBrush": "Fails beidzas braša vidū.",
       "fileEndsMiddleEntity": "Fails beidzas entītijas vidū.",
       "lineAQuoteIsNever": "{{line}}. rinda: pēdiņas netiek aizvērtas.",
@@ -500,6 +511,7 @@
       "thatsTooSteepToShear": "Tas ir par stāvu, lai nobīdītu (vairāk nekā {{max}} vienības garumā uz katru vienību platumā). Nobīdi mazāk vai pagriez brašu."
     },
     "vertex": {
+      "cornerIsntBrushAny": "Šis stūris vairs nav uz braša.",
       "pickSomeCornersFirst": "Vispirms izvēlies dažus stūrus.",
       "pickTwoOrMoreCorners": "Izvēlies divus vai vairāk stūrus, ko apvienot.",
       "thatMoveIsntANumber": "Pārvietojuma vērtība nav skaitlis.",
@@ -562,6 +574,8 @@
     "couldntOpenTheFolder": "Neizdevās atvērt mapi ({{reason}}).",
     "couldntSetHltvServer": "Neizdevās uzstādīt HLTV serverī.",
     "couldntWriteHltvsSettings": "Neizdevās ierakstīt HLTV iestatījumus ({{reason}}).",
+    "demoComputerAlready": "Šis demo ieraksts jau ir šajā datorā.",
+    "demoIsntThereAny": "Šī demo ieraksta vairs nav.",
     "demosServerUseCopy": "Demo ir serverī. Izmanto „Kopēt uz manu spēli”, lai nokopētu kādu uz savu spēli.",
     "hltvDidntStart": "HLTV nepalaidās ({{reason}}).",
     "hltvIsntInThisServers": "HLTV nav šī servera failos. Aptur serveri un nospied „Atjaunināt” sadaļā „Pārskats” › „Apkope”, tad mēģini vēlreiz.",
@@ -706,6 +720,7 @@
     "couldntResetWhy": "Neizdevās tos atiestatīt ({{reason}}).",
     "couldntSave": "Neizdevās to saglabāt.",
     "couldntSaveTheBotCount": "Neizdevās saglabāt botu skaitu ({{reason}}).",
+    "isntOneSettings": "Tas nav viens no tā iestatījumiem.",
     "nothingToChange": "Nav ko mainīt.",
     "nothingToReset": "Nav ko atiestatīt.",
     "thatModeIsntInstalled": "Šis režīms nav instalēts.",
@@ -799,6 +814,8 @@
     "serverListAlready": "Šis serveris jau ir sarakstā.",
     "serverWasMadeRestore": "Šis serveris tika izveidots ar atjaunošanu, kas netika pabeigta. Dzēs to sarakstā, tad atjauno rezerves kopiju vēlreiz.",
     "serversFilesAreMissing": "Servera faili trūkst. Dzēs to un izveido no jauna.",
+    "setUpGameComputer": "Vispirms uzstādi spēli šajā datorā: servera spraudņi tiek būvēti ar to.",
+    "setUpGameFirst": "Vispirms uzstādi spēli: serveri tiek veidoti no tās.",
     "somethingElseBeingSet": "Pašlaik tiek uzstādīts kaut kas cits. Pagaidi, līdz tas beidzas, tad uzbūvē no jauna.",
     "steamcmdDidntStart": "SteamCMD nepalaidās ({{reason}}).",
     "steamcmdDidntUnpackProperly": "SteamCMD netika pareizi atarhivēts. Mēģini vēlreiz.",
@@ -1029,6 +1046,7 @@
       "editableSourceUsesTexturesAren_one": "Rediģējamais avots izmanto {{count}} tekstūru, kas nav nevienā šejienes tekstūru failā ({{textures}}): remiksā tā būs redzama kā šaha galdiņš.",
       "editableSourceUsesTexturesAren_other": "Rediģējamais avots izmanto {{count}} tekstūras, kas nav nevienā šejienes tekstūru failā ({{textures}}): remiksā tās būs redzamas kā šaha galdiņš.",
       "fileIsntSomethingApp": "Šo failu lietotne šeit nevar instalēt (vajag zip).",
+      "fileListedIsntOnPage": "Faila, ko norāda šis darbs, vairs nav tā GameBanana lapā (autors to noņēma vai aizstāja), vai arī GameBanana to atzīmēja.",
       "gamebananaDidntSendTheFile": "GameBanana neatsūtīja failu. Pēc minūtes mēģini vēlreiz.",
       "gamebananaSentSomethingTheApp": "GameBanana atsūtīja kaut ko, ko lietotne nevarēja nolasīt. Pēc minūtes mēģini vēlreiz.",
       "gamebananaStillCheckingPages": "GameBanana vēl pārbauda lapas failu. Pēc dažām minūtēm mēģini vēlreiz.",
@@ -1068,6 +1086,7 @@
       "thePackageWouldBeOver": "Pakotne būtu lielāka par 1 GB.",
       "thisMapWasSharedWithout": "Šī karte tika kopīgota bez tās rediģējamā avota, tāpēc to nevar remiksēt.",
       "mapIsntLonerStrike": "Šī karte nav Loner-Strike sarakstā, tāpēc tai nav avota, ko remiksēt.",
+      "noFileAppCanInstall": "Lapā nav neviena faila, ko lietotne var instalēt.",
       "remixFolderCouldntFound": "Neizdevās atrast remiksa mapi."
     },
     "communitylib": {
@@ -1097,6 +1116,7 @@
       "theEarlierVersionsGraphIsnt": "Iepriekšējās versijas grafs nav saglabāts.",
       "theModeCouldntBeBuilt": "Režīmu neizdevās uzbūvēt šajā datorā ({{reason}}).",
       "theresNoGameModeStudio": "Tajā nav Spēles režīmu studijas grafa.",
+      "theresNoNewerVersion": "Jaunāka versija nav norādīta.",
       "thisServerHasNoGame": "Šajā serverī vēl nav Režīmu izvēlnes. Vispirms uzstādi to (Modi).",
       "gameFolderIsntThere": "Spēles mapes nav.",
       "isntCommunityCreation": "Tas nav kopienas darbs.",
@@ -1204,8 +1224,11 @@
       "modeServerLoadsEvery": "Šis režīms serverī jau ielādē visus tipus."
     },
     "credits": {
+      "isntFilePath": "Tas nav faila ceļš.",
+      "isntGameFolder": "Tā nav spēles mape.",
       "sayHowYouGotPermission": "Norādi, kā saņēmi atļauju (kas piekrita, kur, kad).",
-      "isntPageFileNote": "Tā nav lapa vai fails, ko atzīmēt."
+      "isntPageFileNote": "Tā nav lapa vai fails, ko atzīmēt.",
+      "mapIsntComputer": "Šīs kartes nav šajā datorā."
     },
     "demos": {
       "couldntCopyDemoGame": "Neizdevās nokopēt demo tavā spēlē ({{reason}}).",
@@ -1249,6 +1272,7 @@
     },
     "editor": {
       "assets": {
+        "appIsntReady": "Lietotne vēl nav gatava.",
         "copiedFilesIntoGameS_zero": "Nokopēti {{count}} faili spēles lejupielāžu mapē.",
         "copiedFilesIntoGameS_one": "Nokopēts {{count}} fails spēles lejupielāžu mapē.",
         "copiedFilesIntoGameS_other": "Nokopēti {{count}} faili spēles lejupielāžu mapē.",
@@ -1268,11 +1292,14 @@
         "copyThemWhere": "Kur tos nokopēt?",
         "filesNameIsntModel": "Šī faila nosaukums nav modeļa, spraita, skaņas vai debesu ceļš.",
         "gameIsntSetUp": "Spēle nav uzstādīta, tāpēc nav spēles mapes, kur kopēt.",
-        "noFolderCopy": "Nav mapes, kur kopēt."
+        "noFolderCopy": "Nav mapes, kur kopēt.",
+        "saveMapFirstFiles": "Vispirms saglabā karti: faili tiek likti projekta mapē."
       },
       "browser": {
         "fileIsntCantRead": "Šī faila tur nav, vai to nevar nolasīt.",
         "mpSPlayOnlyThrough": "MP3 skan tikai caur mūzikas komandām (mp3 play), nevis ambient_generic vai entītiju skaņām.",
+        "soundIsntThereCant": "Šīs skaņas nav, vai to nevar nolasīt.",
+        "spriteIsntThereCant": "Šī spraita nav, vai to nevar nolasīt.",
         "thatSpriteCantBeRead": "Šo spraitu nevar nolasīt ({{reason}})."
       },
       "budget": {
@@ -1311,9 +1338,11 @@
         "couldntMakeTheComponentsFolder": "Neizdevās izveidot komponentu mapi ({{reason}}).",
         "couldntReadWhy": "Neizdevās to nolasīt ({{reason}}).",
         "couldntWriteTheComponentFile": "Neizdevās ierakstīt komponenta failu ({{reason}}).",
+        "setUpGameFirst": "Vispirms uzstādi spēli: komponentu faili tiek likti tās mapē.",
         "thatComponentFileIsToo": "Šis komponenta fails ir par lielu.",
         "thatFileHasNoComponents": "Šajā failā nav komponentu, ko redaktors var nolasīt.",
-        "thereAreNoComponentsLs": "Kartē nav komponentu (ls_ entītiju), ko saglabāt. Ievelc dažus no Komponentiem."
+        "thereAreNoComponentsLs": "Kartē nav komponentu (ls_ entītiju), ko saglabāt. Ievelc dažus no Komponentiem.",
+        "theresNoComponentFile": "Šai kartei vēl nav komponenta faila."
       },
       "couldntWriteFilePick": "Neizdevās tur ierakstīt failu. Izvēlies citu mapi.",
       "filemgr": {
@@ -1371,6 +1400,8 @@
         "couldntMakeThePrefabFolder": "Neizdevās izveidot prefabu mapi ({{reason}}).",
         "noneUsable": "Tajā nav prefaba (.map), ko redaktors var izmantot.",
         "noneUsableWhy": "Tajā nav prefaba (.map), ko redaktors var izmantot ({{reason}}).",
+        "onlyYourOwnPrefabs": "Aizstāt var tikai savus prefabus.",
+        "onlyYourOwnPrefabs2": "Mainīt var tikai savus prefabus. Vispirms saglabā kopiju.",
         "prefabIsntMore": "Šī prefaba tur vairs nav.",
         "thatUpdateCantBeChecked": "Šo atjauninājumu nevar pārbaudīt.",
         "thatUpdateCouldntBeRead": "Šo atjauninājumu neizdevās nolasīt.",
@@ -1382,6 +1413,7 @@
         "prefabIsntYourLibrary": "Šī prefaba vairs nav tavā bibliotēkā.",
         "prefabReplaceIsntThere": "Aizstājamā prefaba vairs nav.",
         "prefabUpdatesIsntYour": "Prefaba, ko tas atjaunina, vairs nav tavā bibliotēkā.",
+        "starterPrefabsCantDeleted": "Sākuma prefabus nevar dzēst.",
         "thosePiecesArentMap": "Šo daļu kartē vairs nav.",
         "thumbnailCouldntRead": "Sīktēlu neizdevās nolasīt."
       },
@@ -1429,6 +1461,7 @@
         "couldntShowFile": "Neizdevās parādīt failu.",
         "fileCantDeletedHere": "Šo failu nevar dzēst no šejienes.",
         "fileCantRenamed": "Šo failu nevar pārdēvēt.",
+        "fileIsntOneMaps": "Šis fails nav viens no šīs kartes failiem.",
         "fileIsntThere": "Šī faila nav.",
         "fileTooBigMap": "Šis fails ir par lielu, lai būtu karte (virs 64 MB).",
         "isntHammerRmfJ": "Tas nav Hammer .rmf vai J.A.C.K. .jmf fails.",
@@ -1441,6 +1474,7 @@
       "couldntWriteAutosave": "Neizdevās ierakstīt automātisko saglabājumu.",
       "fgdFileCouldntRead": "Šo FGD failu neizdevās nolasīt: {{reason}}",
       "fileCantUsed": "Šo failu nevar izmantot.",
+      "fileIsntRecentList": "Šis fails vairs nav neseno failu sarakstā.",
       "fileIsntThereAny": "Šī faila vairs nav. Iespējams, tas ir pārvietots vai dzēsts.",
       "folderCantUsed": "Šo mapi nevar izmantot.",
       "leak": {
@@ -1536,7 +1570,9 @@
       "putTheOldOverviewBack": "Vecais pārskats atlikts atpakaļ."
     },
     "people": {
+      "couldntFindLonerStrikes": "Neizdevās atrast paša Loner-Strike people.ini.",
       "couldntKeepCopyWhy": "Neizdevās saglabāt {{file}} kopiju: {{reason}}",
+      "couldntOpenFile": "Neizdevās atvērt šo failu.",
       "couldntReadTheKeptCopy": "Neizdevās nolasīt saglabāto kopiju: {{reason}}",
       "couldntSaveTheFile": "Neizdevās saglabāt failu: {{reason}}",
       "nameControl": "Vārdā {{name}} ir vadības rakstzīme.",
@@ -1596,6 +1632,7 @@
       "keepTheSameEndingSma": "Saglabā to pašu paplašinājumu (.sma vai .inc).",
       "onlyFilesInMyPlugins": "Šeit var dzēst tikai failus no „Mani spraudņi”.",
       "onlyPluginSourcesSmaCompile": "Kompilējas tikai spraudņu pirmkodi (.sma); include faili tiek kompilēti kopā ar spraudņiem, kas tos izmanto.",
+      "pickFilesAgain": "Izvēlies failus vēlreiz.",
       "saveTheFileFirst": "Vispirms saglabā failu.",
       "thatFileCantBeOpened": "Šo failu nevar atvērt.",
       "thatIsntAPluginSource": "Tas nav spraudņa pirmkoda fails.",
@@ -1681,6 +1718,7 @@
         "textUpToLettersDigits": "Teksts: līdz 60 burtiem, cipariem, atstarpēm un vienkāršām pieturzīmēm.",
         "yesNo": "Tikai jā vai nē."
       },
+      "gameAlreadyHasModeId": "Spēlē jau ir režīms „{{id}}”, kas nav veidots Studijā. Dod šim režīmam citu ID.",
       "gameHasNoAMX": "Spēlei nav AMX Mod X kompilatora. Palaid uzstādīšanu vēlreiz (Iestatījumi), tad kompilē.",
       "gameModeMenuHolds": "Režīmu izvēlnē var būt ne vairāk kā {{max}} režīmu, un šajā spēlē jau ir tik daudz. Vispirms noņem vienu.",
       "gameModeMenuIsnt": "Režīmu izvēlne šajā spēlē nav uzstādīta (nav modes.ini). Vispirms palaid uzstādīšanu vēlreiz.",
@@ -1765,6 +1803,7 @@
       },
       "theresNoMapKit": "Šim režīmam nav karšu komplekta.",
       "underTestGameMode": "Testa režīmā Spēles režīmu studija neinstalē neko tavā īstajā spēlē. Lai to darītu, norādi LS_TEST_GAME uz kopiju (simulācijas serveri).",
+      "variableIsntMode": "Šī mainīgā režīmā nav.",
       "versionIsntKeptAny": "Šī versija vairs netiek glabāta."
     },
     "waypoints": {
@@ -1805,6 +1844,7 @@
     "discordAnsweredHttpDiscordMay": "Discord atbildēja ar HTTP {{status}}. Discord var būt problēmas: pārbaudi vēlreiz pēc dažām minūtēm.",
     "discordSaysWebhookDeleted": "Discord saka, ka šis webhook ir izdzēsts. Izveido jaunu un ielīmē to šeit.",
     "enterAtMostSites": "Ievadi ne vairāk kā {{max}} vietnes.",
+    "everyPortStatusService": "Visi porti, ko statusa serviss var izmantot šajā mašīnā, ir aizņemti.",
     "fastDownloadsNeedAnAddress": "Ātrajām lejupielādēm vajag adresi, piemēram, files.example.com. Spēlētāju spēles lejupielādē no tās.",
     "nothingSetPasteDiscord": "Vēl nav ko uzstādīt. Ielīmē Discord webhook vai ievadi adresi ātrajām lejupielādēm vai savai mājaslapai.",
     "setUpFailed": "Neizdevās uzstādīt statusa lapu serverī.",

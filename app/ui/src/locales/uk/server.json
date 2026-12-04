@@ -12,6 +12,7 @@
     "isntSteamidLooksLikeSteam": "Це не SteamID. Він має вигляд STEAM_0:1:12345. LAN-гравців і ботів забанити не можна.",
     "noGameFound": "Гру не знайдено.",
     "someoneSteamidAlreadyList": "Гравець із цим SteamID уже є в списку.",
+    "supportersCanHonoredYour": "Підтримувачів можна відзначати на твоїх серверах, коли закріпиш їх («Спільне керування › Ролі Loner-Strike»).",
     "supportersOnALinuxServer": "Підтримувачі на Linux-сервері беруться з його власної служби спільного керування.",
     "thatEndDateIsntA": "Такої дати завершення не існує.",
     "thatHasCharactersTheGames": "Тут є символи, яких не приймає консоль гри.",
@@ -282,12 +283,18 @@
     "ipv6AddressesCantUsed": "IPv6-адреси поки не можна використовувати для доступу. Вкажи IPv4-адресу, ім'я хоста або https://-адресу тунелю.",
     "isntSteamIDLooksLike": "Це не SteamID. Він має такий вигляд: STEAM_0:1:12345.",
     "lonerStrikeIsntListening": "Loner-Strike не приймає з'єднань.",
+    "moderatorsCantKickUnknown": "Модератори не можуть кікнути гравця, чий SteamID ще невідомий. Спробуй ще раз трохи згодом або попроси адміна.",
+    "ownerHasntSetPublic": "Власник не вказав публічну адресу гри. Попроси його вказати її («Огляд», «Публічна адреса»).",
+    "ownersLonerStrikeAnswered": "Loner-Strike власника відповів якось дивно.",
     "ownersLonerStrikeRefused": "Loner-Strike власника відмовив.",
     "ownersLonerStrikeSent": "Loner-Strike власника надіслав щось, що не є адресою.",
     "ownersLonerStrikeSent2": "Loner-Strike власника надіслав пароль, який гра не може використати.",
     "pickAdminModerator": "Обери «Адмін» або «Модератор».",
     "pickPort102465535": "Обери порт від 1024 до 65535, який не є ігровим портом (27015–27020).",
+    "playerIsntInGameAnyMore": "Цього гравця вже немає в грі.",
     "sayWhereFriendsReach": "Спершу вкажи, як друзі дістануться до цього комп'ютера.",
+    "serverDidntAnswerRunning": "Сервер не відповів. Перевір, чи він запущений.",
+    "serverIsntSetUp": "Сервер ще не налаштовано.",
     "sharingCertificateDamaged": "Сертифікат доступу пошкоджено ({{reason}}).",
     "sharingCertificateFileDamaged": "Файл сертифіката доступу пошкоджено.",
     "sharingSettingsFileDamaged": "Файл налаштувань доступу пошкоджено.",
@@ -322,6 +329,7 @@
       "pickSomethingToDuplicateFirst": "Спершу виділи, що дублювати.",
       "pickThreeOrMoreThings": "Виділи три або більше об'єктів, щоб розподілити їх.",
       "pickTwoOrMoreThings": "Виділи два або більше об'єктів, щоб вирівняти їх.",
+      "somethingPickedHasNo": "Чомусь із виділеного немає місця на мапі.",
       "textureNameLettersDigits": "Назва текстури — від 1 до 15 літер, цифр чи символів, без пробілів.",
       "thatEditWasntUnderstood": "Цю зміну не вдалося розібрати.",
       "thatGroupNoLongerExists": "Цієї групи більше не існує.",
@@ -387,6 +395,8 @@
     },
     "extrude": {
       "dragOutwardsFromTheFace": "Тягни назовні від грані, щоб витягнути новий браш.",
+      "faceBroken": "Ця грань зламана.",
+      "faceDoesntExist": "Такої грані немає.",
       "faceDoesntTouchBrush": "Ця грань не торкається браша.",
       "thatDistanceIsntANumber": "Відстань — не число.",
       "thatFaceIsTooSmall": "Грань замала, щоб її витягнути."
@@ -422,6 +432,7 @@
       "theresNothingToPaste": "Нема чого вставляти."
     },
     "mapfile": {
+      "expectedEntityStart": "Рядок {{line}}: очікувалася '{' на початку ентіті, а знайдено {{found}}.",
       "fileEndsMiddleBrush": "Файл обривається посеред браша.",
       "fileEndsMiddleEntity": "Файл обривається посеред ентіті.",
       "lineAQuoteIsNever": "Рядок {{line}}: лапки так і не закрито.",
@@ -522,6 +533,7 @@
       "thatsTooSteepToShear": "Зсув зарізкий (більше {{max}} юнітів уздовж на кожен юніт упоперек). Зменш зсув або поверни браш."
     },
     "vertex": {
+      "cornerIsntBrushAny": "Цієї вершини вже немає на браші.",
       "pickSomeCornersFirst": "Спершу виділи вершини.",
       "pickTwoOrMoreCorners": "Виділи дві або більше вершин, щоб злити.",
       "thatMoveIsntANumber": "Переміщення — не число.",
@@ -586,6 +598,8 @@
     "couldntOpenTheFolder": "Не вдалося відкрити теку ({{reason}}).",
     "couldntSetHltvServer": "Не вдалося налаштувати HLTV на сервері.",
     "couldntWriteHltvsSettings": "Не вдалося записати налаштування HLTV ({{reason}}).",
+    "demoComputerAlready": "Це демо вже є на цьому комп'ютері.",
+    "demoIsntThereAny": "Цього демо вже немає.",
     "demosServerUseCopy": "Демо лежать на сервері. Натисни «Копіювати в мою гру», щоб скопіювати одне у свою гру.",
     "hltvDidntStart": "HLTV не запустився ({{reason}}).",
     "hltvIsntInThisServers": "HLTV немає у файлах цього сервера. Зупини сервер і натисни «Оновити» на вкладці «Огляд» у розділі «Обслуговування», потім спробуй ще раз.",
@@ -732,6 +746,7 @@
     "couldntResetWhy": "Не вдалося скинути їх ({{reason}}).",
     "couldntSave": "Не вдалося зберегти.",
     "couldntSaveTheBotCount": "Не вдалося зберегти кількість ботів ({{reason}}).",
+    "isntOneSettings": "Це не одне з його налаштувань.",
     "nothingToChange": "Нема чого змінювати.",
     "nothingToReset": "Нема чого скидати.",
     "thatModeIsntInstalled": "Цей режим не встановлено.",
@@ -825,6 +840,8 @@
     "serverListAlready": "Цей сервер уже є в списку.",
     "serverWasMadeRestore": "Цей сервер створено відновленням, яке не завершилося. Видали його зі списку, потім віднови резервну копію ще раз.",
     "serversFilesAreMissing": "Файлів сервера немає. Видали його й створи знову.",
+    "setUpGameComputer": "Спершу налаштуй гру на цьому комп'ютері: плагіни сервера збираються з нею.",
+    "setUpGameFirst": "Спершу налаштуй гру: сервери робляться з неї.",
     "somethingElseBeingSet": "Зараз налаштовується щось інше. Зачекай, поки воно завершиться, потім перебудуй.",
     "steamcmdDidntStart": "SteamCMD не запустився ({{reason}}).",
     "steamcmdDidntUnpackProperly": "SteamCMD не розпакувався як слід. Спробуй ще раз.",
@@ -1063,6 +1080,7 @@
       "editableSourceUsesTexturesAren_many": "Редагований вихідник використовує {{count}} текстур, яких немає в жодному файлі текстур тут ({{textures}}): у реміксі замість них буде шахівниця.",
       "editableSourceUsesTexturesAren_other": "Редагований вихідник використовує {{count}} текстури, яких немає в жодному файлі текстур тут ({{textures}}): у реміксі замість них буде шахівниця.",
       "fileIsntSomethingApp": "Цей файл застосунок не може тут встановити (потрібен zip).",
+      "fileListedIsntOnPage": "Файлу, вказаного в цьому творінні, вже немає на його сторінці GameBanana (автор вилучив або замінив його), або GameBanana його позначила.",
       "gamebananaDidntSendTheFile": "GameBanana не надіслав файл. Спробуй ще раз за хвилину.",
       "gamebananaSentSomethingTheApp": "GameBanana надіслав щось, чого застосунок не зміг прочитати. Спробуй ще раз за хвилину.",
       "gamebananaStillCheckingPages": "GameBanana ще перевіряє файл сторінки. Спробуй за кілька хвилин.",
@@ -1102,6 +1120,7 @@
       "thePackageWouldBeOver": "Пакет вийшов би більшим за 1 ГБ.",
       "thisMapWasSharedWithout": "Цю мапу поширено без редагованого вихідника, тому зробити ремікс не можна.",
       "mapIsntLonerStrike": "Цієї мапи немає в списку Loner-Strike, тож у неї немає вихідника для реміксу.",
+      "noFileAppCanInstall": "На сторінці немає файлу, який застосунок може встановити.",
       "remixFolderCouldntFound": "Не вдалося знайти теку реміксу."
     },
     "communitylib": {
@@ -1131,6 +1150,7 @@
       "theEarlierVersionsGraphIsnt": "Граф попередньої версії не збережено.",
       "theModeCouldntBeBuilt": "Не вдалося зібрати режим на цьому комп'ютері ({{reason}}).",
       "theresNoGameModeStudio": "У ньому немає графа Студії режимів.",
+      "theresNoNewerVersion": "Новішої версії в списку немає.",
       "thisServerHasNoGame": "На цьому сервері ще немає меню режимів. Спершу налаштуй його («Моди»).",
       "gameFolderIsntThere": "Теки гри немає.",
       "isntCommunityCreation": "Це не творіння зі Спільноти.",
@@ -1240,8 +1260,11 @@
       "modeServerLoadsEvery": "Цей режим на сервері вже завантажує всі типи."
     },
     "credits": {
+      "isntFilePath": "Це не шлях до файлу.",
+      "isntGameFolder": "Це не тека гри.",
       "sayHowYouGotPermission": "Вкажи, як ти отримав дозвіл (хто погодився, де й коли).",
-      "isntPageFileNote": "Це не сторінка й не файл, які можна вказати."
+      "isntPageFileNote": "Це не сторінка й не файл, які можна вказати.",
+      "mapIsntComputer": "Цієї мапи немає на цьому комп'ютері."
     },
     "demos": {
       "couldntCopyDemoGame": "Не вдалося скопіювати демо у твою гру ({{reason}}).",
@@ -1287,6 +1310,7 @@
     },
     "editor": {
       "assets": {
+        "appIsntReady": "Застосунок ще не готовий.",
         "copiedFilesIntoGameS_one": "Скопійовано {{count}} файл у теку завантажень гри.",
         "copiedFilesIntoGameS_few": "Скопійовано {{count}} файли в теку завантажень гри.",
         "copiedFilesIntoGameS_many": "Скопійовано {{count}} файлів у теку завантажень гри.",
@@ -1311,11 +1335,14 @@
         "copyThemWhere": "Куди їх скопіювати?",
         "filesNameIsntModel": "Назва цього файлу — не шлях до моделі, спрайта, звуку чи неба.",
         "gameIsntSetUp": "Гру не налаштовано, тож немає теки гри, куди копіювати.",
-        "noFolderCopy": "Немає теки, куди копіювати."
+        "noFolderCopy": "Немає теки, куди копіювати.",
+        "saveMapFirstFiles": "Спершу збережи мапу: файли кладуться в теку проєкту."
       },
       "browser": {
         "fileIsntCantRead": "Цього файлу немає або його не вдається прочитати.",
         "mpSPlayOnlyThrough": "MP3 грають лише через музичні команди (mp3 play), а не через ambient_generic чи звуки ентіті.",
+        "soundIsntThereCant": "Цього звуку немає, або його не вдається прочитати.",
+        "spriteIsntThereCant": "Цього спрайта немає, або його не вдається прочитати.",
         "thatSpriteCantBeRead": "Не вдалося прочитати спрайт ({{reason}})."
       },
       "budget": {
@@ -1357,9 +1384,11 @@
         "couldntMakeTheComponentsFolder": "Не вдалося створити теку компонентів ({{reason}}).",
         "couldntReadWhy": "Не вдалося прочитати ({{reason}}).",
         "couldntWriteTheComponentFile": "Не вдалося записати файл компонента ({{reason}}).",
+        "setUpGameFirst": "Спершу налаштуй гру: файли компонентів кладуться в її теку.",
         "thatComponentFileIsToo": "Файл компонента завеликий.",
         "thatFileHasNoComponents": "У цьому файлі немає компонентів, які може прочитати редактор.",
-        "thereAreNoComponentsLs": "На мапі немає компонентів (ентіті ls_), які можна зберегти. Перетягни кілька з «Компонентів»."
+        "thereAreNoComponentsLs": "На мапі немає компонентів (ентіті ls_), які можна зберегти. Перетягни кілька з «Компонентів».",
+        "theresNoComponentFile": "Для цієї мапи ще немає файлу компонентів."
       },
       "couldntWriteFilePick": "Не вдалося записати файл туди. Обери іншу теку.",
       "filemgr": {
@@ -1420,6 +1449,8 @@
         "couldntMakeThePrefabFolder": "Не вдалося створити теку префабів ({{reason}}).",
         "noneUsable": "У ньому немає префаба (.map), який може використати редактор.",
         "noneUsableWhy": "У ньому немає префаба (.map), який може використати редактор ({{reason}}).",
+        "onlyYourOwnPrefabs": "Замінювати можна лише власні префаби.",
+        "onlyYourOwnPrefabs2": "Змінювати можна лише власні префаби. Спершу збережи копію.",
         "prefabIsntMore": "Цього префаба вже немає.",
         "thatUpdateCantBeChecked": "Це оновлення не вдається перевірити.",
         "thatUpdateCouldntBeRead": "Не вдалося прочитати це оновлення.",
@@ -1431,6 +1462,7 @@
         "prefabIsntYourLibrary": "Цього префаба вже немає в твоїй бібліотеці.",
         "prefabReplaceIsntThere": "Префаба, який треба замінити, вже немає.",
         "prefabUpdatesIsntYour": "Префаба, який він оновлює, вже немає в твоїй бібліотеці.",
+        "starterPrefabsCantDeleted": "Стартові префаби не можна видалити.",
         "thosePiecesArentMap": "Цих частин уже немає в мапі.",
         "thumbnailCouldntRead": "Не вдалося прочитати мініатюру."
       },
@@ -1479,6 +1511,7 @@
         "couldntShowFile": "Не вдалося показати файл.",
         "fileCantDeletedHere": "Цей файл не можна видалити звідси.",
         "fileCantRenamed": "Цей файл не можна перейменувати.",
+        "fileIsntOneMaps": "Цей файл не належить до файлів цієї мапи.",
         "fileIsntThere": "Цього файлу немає.",
         "fileTooBigMap": "Цей файл завеликий для мапи (понад 64 МБ).",
         "isntHammerRmfJ": "Це не файл Hammer .rmf чи J.A.C.K. .jmf.",
@@ -1491,6 +1524,7 @@
       "couldntWriteAutosave": "Не вдалося записати автозбереження.",
       "fgdFileCouldntRead": "Не вдалося прочитати цей FGD-файл: {{reason}}",
       "fileCantUsed": "Цей файл не можна використати.",
+      "fileIsntRecentList": "Цього файлу вже немає в списку недавніх.",
       "fileIsntThereAny": "Цього файлу вже немає. Можливо, його перемістили чи видалили.",
       "folderCantUsed": "Цю теку не можна використати.",
       "leak": {
@@ -1587,7 +1621,9 @@
       "putTheOldOverviewBack": "Старий огляд мапи повернуто."
     },
     "people": {
+      "couldntFindLonerStrikes": "Не вдалося знайти власний people.ini Loner-Strike.",
       "couldntKeepCopyWhy": "Не вдалося зберегти копію {{file}}: {{reason}}",
+      "couldntOpenFile": "Не вдалося відкрити цей файл.",
       "couldntReadTheKeptCopy": "Не вдалося прочитати збережену копію: {{reason}}",
       "couldntSaveTheFile": "Не вдалося зберегти файл: {{reason}}",
       "nameControl": "Ім'я {{name}} містить керувальний символ.",
@@ -1649,6 +1685,7 @@
       "keepTheSameEndingSma": "Залиш те саме розширення (.sma або .inc).",
       "onlyFilesInMyPlugins": "Тут можна видаляти лише файли з «Моїх плагінів».",
       "onlyPluginSourcesSmaCompile": "Компілюються лише вихідники плагінів (.sma); include-файли компілюються разом із плагінами, що їх використовують.",
+      "pickFilesAgain": "Обери файли ще раз.",
       "saveTheFileFirst": "Спершу збережи файл.",
       "thatFileCantBeOpened": "Цей файл не вдається відкрити.",
       "thatIsntAPluginSource": "Це не вихідний файл плагіна.",
@@ -1734,6 +1771,7 @@
         "textUpToLettersDigits": "Текст: до 60 літер, цифр, пробілів і простих розділових знаків.",
         "yesNo": "Лише так або ні."
       },
+      "gameAlreadyHasModeId": "У грі вже є режим «{{id}}», створений не в Студії. Дай цьому режиму інший id.",
       "gameHasNoAMX": "У грі немає компілятора AMX Mod X. Запусти налаштування ще раз (у «Налаштуваннях»), а тоді компілюй.",
       "gameModeMenuHolds": "У меню режимів вміщається щонайбільше {{max}} режимів, і в цій грі їх уже стільки. Спершу прибери один.",
       "gameModeMenuIsnt": "Меню режимів у цій грі не налаштоване (немає modes.ini). Спершу запусти налаштування ще раз.",
@@ -1821,6 +1859,7 @@
       },
       "theresNoMapKit": "Для цього режиму немає набору мап.",
       "underTestGameMode": "У тестовому режимі Студія режимів нічого не встановлює у твою справжню гру. Для цього вкажи в LS_TEST_GAME копію (сим-сервер).",
+      "variableIsntMode": "Цієї змінної немає в режимі.",
       "versionIsntKeptAny": "Ця версія більше не зберігається."
     },
     "waypoints": {
@@ -1861,6 +1900,7 @@
     "discordAnsweredHttpDiscordMay": "Discord відповів HTTP {{status}}. Можливо, у Discord проблеми: перевір ще раз за кілька хвилин.",
     "discordSaysWebhookDeleted": "Discord каже, що цей вебхук видалено. Створи новий і встав його сюди.",
     "enterAtMostSites": "Вкажи щонайбільше {{max}} сайтів.",
+    "everyPortStatusService": "Усі порти, які служба статусу може використовувати на цій машині, зайняті.",
     "fastDownloadsNeedAnAddress": "Для швидкого завантаження потрібна адреса, наприклад files.example.com. Ігри гравців завантажують із неї.",
     "nothingSetPasteDiscord": "Поки нема чого налаштовувати. Встав вебхук Discord або вкажи адресу для швидкого завантаження чи свого сайту.",
     "setUpFailed": "Не вдалося налаштувати сторінку статусу на сервері.",

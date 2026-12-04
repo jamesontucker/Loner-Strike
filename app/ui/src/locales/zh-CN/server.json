@@ -12,6 +12,7 @@
     "isntSteamidLooksLikeSteam": "这不是 SteamID。SteamID 的样子是 STEAM_0:1:12345。局域网和机器人的 ID 不能封禁。",
     "noGameFound": "没有找到游戏。",
     "someoneSteamidAlreadyList": "列表里已经有这个 SteamID 的人了。",
+    "supportersCanHonoredYour": "认领服务器后，就能在你的服务器上表彰支持者（“共享控制 > Loner-Strike 角色”）。",
     "supportersOnALinuxServer": "Linux 服务器上的支持者来自它自己的共享控制服务。",
     "thatEndDateIsntA": "这个结束日期不是有效日期。",
     "thatHasCharactersTheGames": "里面有游戏控制台无法接受的字符。",
@@ -252,12 +253,18 @@
     "ipv6AddressesCantUsed": "暂时不能用 IPv6 地址共享。请用 IPv4 地址、主机名或隧道的 https:// 地址。",
     "isntSteamIDLooksLike": "这不是 SteamID。SteamID 长这样：STEAM_0:1:12345。",
     "lonerStrikeIsntListening": "Loner-Strike 没有在监听。",
+    "moderatorsCantKickUnknown": "协管不能踢出还不知道 SteamID 的玩家。稍后再试，或者找管理员。",
+    "ownerHasntSetPublic": "服主还没有给游戏设置公网地址。请让他设置一个（“概览”里的“公网地址”）。",
+    "ownersLonerStrikeAnswered": "服主的 Loner-Strike 回复异常。",
     "ownersLonerStrikeRefused": "服主的 Loner-Strike 拒绝了。",
     "ownersLonerStrikeSent": "服主的 Loner-Strike 发来的地址无效。",
     "ownersLonerStrikeSent2": "服主的 Loner-Strike 发来的密码游戏用不了。",
     "pickAdminModerator": "选择管理员或协管。",
     "pickPort102465535": "选择 1024 到 65535 之间、不是游戏端口（27015 到 27020）的端口。",
+    "playerIsntInGameAnyMore": "那个玩家已经不在游戏里了。",
     "sayWhereFriendsReach": "先说明朋友从哪里连到这台电脑。",
+    "serverDidntAnswerRunning": "服务器没有响应。检查一下它是否在运行。",
+    "serverIsntSetUp": "服务器还没有设置好。",
     "sharingCertificateDamaged": "共享证书已损坏（{{reason}}）。",
     "sharingCertificateFileDamaged": "共享证书文件已损坏。",
     "sharingSettingsFileDamaged": "共享设置文件已损坏。",
@@ -292,6 +299,7 @@
       "pickSomethingToDuplicateFirst": "先选要复制的东西。",
       "pickThreeOrMoreThings": "至少选三个东西才能均匀分布。",
       "pickTwoOrMoreThings": "至少选两个东西才能对齐。",
+      "somethingPickedHasNo": "选中的东西里有的在地图中没有位置。",
       "textureNameLettersDigits": "纹理名为 1 到 15 个字母、数字或符号，不能有空格。",
       "thatEditWasntUnderstood": "无法理解这个修改。",
       "thatGroupNoLongerExists": "这个组已经不存在了。",
@@ -330,6 +338,8 @@
     },
     "extrude": {
       "dragOutwardsFromTheFace": "从面上向外拖动，拉出一个新笔刷。",
+      "faceBroken": "这个面坏了。",
+      "faceDoesntExist": "这个面不存在。",
       "faceDoesntTouchBrush": "这个面没有贴着笔刷。",
       "thatDistanceIsntANumber": "距离不是数字。",
       "thatFaceIsTooSmall": "这个面太小，拉不出来。"
@@ -365,6 +375,7 @@
       "theresNothingToPaste": "没有可粘贴的内容。"
     },
     "mapfile": {
+      "expectedEntityStart": "第 {{line}} 行：实体开头应为“{”，但遇到了 {{found}}。",
       "fileEndsMiddleBrush": "文件在一个笔刷中间就结束了。",
       "fileEndsMiddleEntity": "文件在一个实体中间就结束了。",
       "lineAQuoteIsNever": "第 {{line}} 行：有引号没有闭合。",
@@ -456,6 +467,7 @@
       "thatsTooSteepToShear": "太陡了，无法切变（每横向 1 单位，偏移超过 {{max}} 单位）。切变少一点，或者改为旋转笔刷。"
     },
     "vertex": {
+      "cornerIsntBrushAny": "这个顶点已经不在笔刷上了。",
       "pickSomeCornersFirst": "先选一些顶点。",
       "pickTwoOrMoreCorners": "至少选两个顶点才能合并。",
       "thatMoveIsntANumber": "移动值不是数字。",
@@ -514,6 +526,8 @@
     "couldntOpenTheFolder": "无法打开文件夹（{{reason}}）。",
     "couldntSetHltvServer": "无法在服务器上设置 HLTV。",
     "couldntWriteHltvsSettings": "无法写入 HLTV 的设置（{{reason}}）。",
+    "demoComputerAlready": "这个录像已经在这台电脑上了。",
+    "demoIsntThereAny": "这个录像已经不在了。",
     "demosServerUseCopy": "录像在服务器上。用“复制到我的游戏”把一个录像复制到你的游戏里。",
     "hltvDidntStart": "HLTV 没有启动（{{reason}}）。",
     "hltvIsntInThisServers": "这个服务器的文件里没有 HLTV。停止服务器，在“概览”的“维护”里点“更新”，然后再试。",
@@ -654,6 +668,7 @@
     "couldntResetWhy": "无法重置（{{reason}}）。",
     "couldntSave": "无法保存。",
     "couldntSaveTheBotCount": "无法保存机器人数量（{{reason}}）。",
+    "isntOneSettings": "这不是它的设置项。",
     "nothingToChange": "没有要改的。",
     "nothingToReset": "没有要重置的。",
     "thatModeIsntInstalled": "这个模式没有安装。",
@@ -747,6 +762,8 @@
     "serverListAlready": "这个服务器已经在列表里了。",
     "serverWasMadeRestore": "这个服务器是由一次没完成的恢复创建的。请在列表里删除它，然后重新恢复备份。",
     "serversFilesAreMissing": "服务器的文件不见了。请删除它再重新创建。",
+    "setUpGameComputer": "先在这台电脑上安装游戏：服务器的插件要用它来编译。",
+    "setUpGameFirst": "先安装游戏：服务器是用它创建的。",
     "somethingElseBeingSet": "有别的东西正在安装。等它完成后再重建。",
     "steamcmdDidntStart": "SteamCMD 没有启动（{{reason}}）。",
     "steamcmdDidntUnpackProperly": "SteamCMD 没有正确解压。请重试。",
@@ -961,6 +978,7 @@
       "downloadDoesntMatchFile": "下载的文件和 GameBanana 上列出的不一致。请重试。",
       "editableSourceUsesTexturesAren_other": "可编辑源文件用到了 {{count}} 个这里任何纹理文件里都没有的纹理（{{textures}}）：改编版里会显示成棋盘格。",
       "fileIsntSomethingApp": "应用无法在这里安装这个文件（需要 zip）。",
+      "fileListedIsntOnPage": "这个作品列出的文件已经不在它的 GameBanana 页面上了（作者删除或替换了它），或者被 GameBanana 标记了。",
       "gamebananaDidntSendTheFile": "GameBanana 没有发来文件。过一分钟再试。",
       "gamebananaSentSomethingTheApp": "GameBanana 发来了应用读不懂的东西。过一分钟再试。",
       "gamebananaStillCheckingPages": "GameBanana 还在检查页面上的文件。过几分钟再试。",
@@ -1000,6 +1018,7 @@
       "thePackageWouldBeOver": "包会超过 1 GB。",
       "thisMapWasSharedWithout": "这张地图分享时没有附带可编辑源文件，所以无法改编。",
       "mapIsntLonerStrike": "这张地图不在 Loner-Strike 列表里，所以没有可以改编的源文件。",
+      "noFileAppCanInstall": "页面上没有应用能安装的文件。",
       "remixFolderCouldntFound": "找不到改编文件夹。"
     },
     "communitylib": {
@@ -1029,6 +1048,7 @@
       "theEarlierVersionsGraphIsnt": "之前版本的节点图没有保留。",
       "theModeCouldntBeBuilt": "无法在这台电脑上构建这个模式（{{reason}}）。",
       "theresNoGameModeStudio": "里面没有游戏模式工作室节点图。",
+      "theresNoNewerVersion": "没有列出更新的版本。",
       "thisServerHasNoGame": "这个服务器还没有模式菜单。先在“模组”里设置好。",
       "gameFolderIsntThere": "游戏文件夹不存在。",
       "isntCommunityCreation": "这不是社区作品。",
@@ -1132,8 +1152,11 @@
       "modeServerLoadsEvery": "服务器上的这个模式已经会加载所有类型。"
     },
     "credits": {
+      "isntFilePath": "这不是文件路径。",
+      "isntGameFolder": "这不是游戏文件夹。",
       "sayHowYouGotPermission": "说明你是怎么获得许可的（谁同意的、在哪里、什么时候）。",
-      "isntPageFileNote": "这不是可以署名的页面或文件。"
+      "isntPageFileNote": "这不是可以署名的页面或文件。",
+      "mapIsntComputer": "这张地图不在这台电脑上。"
     },
     "demos": {
       "couldntCopyDemoGame": "无法把录像复制到你的游戏里（{{reason}}）。",
@@ -1173,6 +1196,7 @@
     },
     "editor": {
       "assets": {
+        "appIsntReady": "应用还没准备好。",
         "copiedFilesIntoGameS_other": "已把 {{count}} 个文件复制到游戏的下载文件夹。",
         "copiedFilesNextProject_other": "已把 {{count}} 个文件复制到项目旁边。",
         "couldntMake": "无法创建 {{parent}}（{{reason}}）。",
@@ -1182,11 +1206,14 @@
         "copyThemWhere": "复制到哪里？",
         "filesNameIsntModel": "这个文件名不是模型、sprite、声音或天空的路径。",
         "gameIsntSetUp": "游戏还没安装，所以没有可以复制到的游戏文件夹。",
-        "noFolderCopy": "没有可以复制到的文件夹。"
+        "noFolderCopy": "没有可以复制到的文件夹。",
+        "saveMapFirstFiles": "先保存地图：文件会放进项目的文件夹。"
       },
       "browser": {
         "fileIsntCantRead": "这个文件不存在，或者无法读取。",
         "mpSPlayOnlyThrough": "MP3 只能通过音乐命令（mp3 play）播放，不能用 ambient_generic 或实体声音播放。",
+        "soundIsntThereCant": "这个声音不存在，或者无法读取。",
+        "spriteIsntThereCant": "这个 Sprite 不存在，或者无法读取。",
         "thatSpriteCantBeRead": "无法读取这个 sprite（{{reason}}）。"
       },
       "budget": {
@@ -1219,9 +1246,11 @@
         "couldntMakeTheComponentsFolder": "无法创建组件文件夹（{{reason}}）。",
         "couldntReadWhy": "无法读取（{{reason}}）。",
         "couldntWriteTheComponentFile": "无法写入组件文件（{{reason}}）。",
+        "setUpGameFirst": "先安装游戏：组件文件会放进它的文件夹。",
         "thatComponentFileIsToo": "这个组件文件太大了。",
         "thatFileHasNoComponents": "这个文件里没有编辑器能读取的组件。",
-        "thereAreNoComponentsLs": "地图里没有可保存的组件（ls_ 实体）。从“组件”里拖一些进来。"
+        "thereAreNoComponentsLs": "地图里没有可保存的组件（ls_ 实体）。从“组件”里拖一些进来。",
+        "theresNoComponentFile": "这张地图还没有组件文件。"
       },
       "couldntWriteFilePick": "无法把文件写到那里。请换个文件夹。",
       "filemgr": {
@@ -1273,6 +1302,8 @@
         "couldntMakeThePrefabFolder": "无法创建预制件文件夹（{{reason}}）。",
         "noneUsable": "里面没有编辑器能用的预制件（.map）。",
         "noneUsableWhy": "里面没有编辑器能用的预制件（.map）（{{reason}}）。",
+        "onlyYourOwnPrefabs": "只能替换你自己的预制件。",
+        "onlyYourOwnPrefabs2": "只能修改你自己的预制件。请先另存一份副本。",
         "prefabIsntMore": "这个预制件已经不在了。",
         "thatUpdateCantBeChecked": "无法检查这个更新。",
         "thatUpdateCouldntBeRead": "无法读取这个更新。",
@@ -1284,6 +1315,7 @@
         "prefabIsntYourLibrary": "这个预制件已经不在你的库里了。",
         "prefabReplaceIsntThere": "要替换的预制件已经不在了。",
         "prefabUpdatesIsntYour": "它要更新的预制件已经不在你的库里了。",
+        "starterPrefabsCantDeleted": "自带的入门预制件不能删除。",
         "thosePiecesArentMap": "这些部件已经不在地图里了。",
         "thumbnailCouldntRead": "无法读取缩略图。"
       },
@@ -1329,6 +1361,7 @@
         "couldntShowFile": "无法显示这个文件。",
         "fileCantDeletedHere": "这个文件不能在这里删除。",
         "fileCantRenamed": "这个文件不能重命名。",
+        "fileIsntOneMaps": "这个文件不是这张地图的文件。",
         "fileIsntThere": "这个文件不存在。",
         "fileTooBigMap": "这个文件太大，不像是地图（超过 64 MB）。",
         "isntHammerRmfJ": "这不是 Hammer 的 .rmf 或 J.A.C.K. 的 .jmf 文件。",
@@ -1341,6 +1374,7 @@
       "couldntWriteAutosave": "无法写入自动保存。",
       "fgdFileCouldntRead": "无法读取这个 FGD 文件：{{reason}}",
       "fileCantUsed": "这个文件不能用。",
+      "fileIsntRecentList": "这个文件已经不在最近列表里了。",
       "fileIsntThereAny": "这个文件已经不在了。它可能被移动或删除了。",
       "folderCantUsed": "这个文件夹不能用。",
       "leak": {
@@ -1434,7 +1468,9 @@
       "putTheOldOverviewBack": "已放回旧俯视图。"
     },
     "people": {
+      "couldntFindLonerStrikes": "找不到 Loner-Strike 自己的 people.ini。",
       "couldntKeepCopyWhy": "无法保留 {{file}} 的副本：{{reason}}",
+      "couldntOpenFile": "无法打开那个文件。",
       "couldntReadTheKeptCopy": "无法读取保留的副本：{{reason}}",
       "couldntSaveTheFile": "无法保存文件：{{reason}}",
       "nameControl": "名字 {{name}} 里有控制字符。",
@@ -1490,6 +1526,7 @@
       "keepTheSameEndingSma": "保持相同的扩展名（.sma 或 .inc）。",
       "onlyFilesInMyPlugins": "这里只能删除“我的插件”里的文件。",
       "onlyPluginSourcesSmaCompile": "只有插件源码（.sma）能编译；include 文件会和用到它们的插件一起编译。",
+      "pickFilesAgain": "请重新选择文件。",
       "saveTheFileFirst": "先保存文件。",
       "thatFileCantBeOpened": "这个文件打不开。",
       "thatIsntAPluginSource": "这不是插件源码文件。",
@@ -1575,6 +1612,7 @@
         "textUpToLettersDigits": "文本：最多 60 个字母、数字、空格和普通标点。",
         "yesNo": "只能是“是”或“否”。"
       },
+      "gameAlreadyHasModeId": "游戏里已经有一个叫“{{id}}”的模式，而且不是在工作室里做的。请给这个模式换一个 ID。",
       "gameHasNoAMX": "游戏里没有 AMX Mod X 编译器。重新运行一次安装（设置），然后再编译。",
       "gameModeMenuHolds": "模式菜单最多容纳 {{max}} 个模式，这个游戏已经有这么多了。先移除一个。",
       "gameModeMenuIsnt": "这个游戏里没有装好模式菜单（没有 modes.ini）。先重新运行一次安装。",
@@ -1653,6 +1691,7 @@
       },
       "theresNoMapKit": "这个模式没有地图套件。",
       "underTestGameMode": "测试时，游戏模式工作室不会安装到你真正的游戏里。要安装，请把 LS_TEST_GAME 指向一份副本（模拟服务器）。",
+      "variableIsntMode": "这个变量不在模式里。",
       "versionIsntKeptAny": "这个版本已经不再保留了。"
     },
     "waypoints": {
@@ -1693,6 +1732,7 @@
     "discordAnsweredHttpDiscordMay": "Discord 返回了 HTTP {{status}}。Discord 可能出了问题：过几分钟再检查。",
     "discordSaysWebhookDeleted": "Discord 说这个 Webhook 已被删除。新建一个并粘贴到这里。",
     "enterAtMostSites": "最多输入 {{max}} 个网站。",
+    "everyPortStatusService": "状态服务在这台机器上能用的端口都被占用了。",
     "fastDownloadsNeedAnAddress": "快速下载需要一个地址，例如 files.example.com。玩家的游戏会从那里下载。",
     "nothingSetPasteDiscord": "还没有要设置的。粘贴一个 Discord Webhook，或者输入快速下载或你网站的地址。",
     "setUpFailed": "无法在服务器上设置状态页。",

@@ -12,6 +12,7 @@
     "isntSteamidLooksLikeSteam": "Isso não é um SteamID. Ele tem este formato: STEAM_0:1:12345. IDs de LAN e de bots não podem ser banidos.",
     "noGameFound": "Nenhum jogo encontrado.",
     "someoneSteamidAlreadyList": "Alguém com esse SteamID já está na lista.",
+    "supportersCanHonoredYour": "Os apoiadores podem ser homenageados nos seus servidores depois que você os reivindicar (Controle compartilhado › Cargos do Loner-Strike).",
     "supportersOnALinuxServer": "Os apoiadores de um servidor Linux vêm do próprio serviço de controle compartilhado dele.",
     "thatEndDateIsntA": "Essa data final não é uma data válida.",
     "thatHasCharactersTheGames": "Isso tem caracteres que o console do jogo não aceita.",
@@ -272,12 +273,18 @@
     "ipv6AddressesCantUsed": "Endereços IPv6 ainda não servem para compartilhar. Use um endereço IPv4, um nome de host ou o endereço https:// de um túnel.",
     "isntSteamIDLooksLike": "Isso não é um SteamID. Ele é assim: STEAM_0:1:12345.",
     "lonerStrikeIsntListening": "O Loner-Strike não está escutando.",
+    "moderatorsCantKickUnknown": "Moderadores não podem dar kick em um jogador cujo SteamID ainda não é conhecido. Tente de novo daqui a pouco ou peça a um Admin.",
+    "ownerHasntSetPublic": "O dono não definiu um endereço público para o jogo. Peça para ele definir um (Visão geral, Endereço público).",
+    "ownersLonerStrikeAnswered": "O Loner-Strike do dono respondeu de um jeito estranho.",
     "ownersLonerStrikeRefused": "O Loner-Strike do dono recusou.",
     "ownersLonerStrikeSent": "O Loner-Strike do dono mandou um endereço que não é válido.",
     "ownersLonerStrikeSent2": "O Loner-Strike do dono mandou uma senha que o jogo não consegue usar.",
     "pickAdminModerator": "Escolha Admin ou Moderador.",
     "pickPort102465535": "Escolha uma porta de 1024 a 65535 que não seja porta de jogo (27015 a 27020).",
+    "playerIsntInGameAnyMore": "Esse jogador não está mais no jogo.",
     "sayWhereFriendsReach": "Diga primeiro por onde os amigos chegam a este computador.",
+    "serverDidntAnswerRunning": "O servidor não respondeu. Veja se ele está rodando.",
+    "serverIsntSetUp": "O servidor ainda não está configurado.",
     "sharingCertificateDamaged": "O certificado de compartilhamento está danificado ({{reason}}).",
     "sharingCertificateFileDamaged": "O arquivo do certificado de compartilhamento está danificado.",
     "sharingSettingsFileDamaged": "O arquivo de configurações de compartilhamento está danificado.",
@@ -312,6 +319,7 @@
       "pickSomethingToDuplicateFirst": "Selecione algo para duplicar primeiro.",
       "pickThreeOrMoreThings": "Selecione três ou mais coisas para espaçar.",
       "pickTwoOrMoreThings": "Selecione duas ou mais coisas para alinhar.",
+      "somethingPickedHasNo": "Algo selecionado não tem lugar no mapa.",
       "textureNameLettersDigits": "Um nome de textura tem de 1 a 15 letras, dígitos ou símbolos, sem espaços.",
       "thatEditWasntUnderstood": "Essa edição não foi entendida.",
       "thatGroupNoLongerExists": "Esse grupo não existe mais.",
@@ -368,6 +376,8 @@
     },
     "extrude": {
       "dragOutwardsFromTheFace": "Arraste para fora a partir da face para puxar um novo brush.",
+      "faceBroken": "Essa face está quebrada.",
+      "faceDoesntExist": "Essa face não existe.",
       "faceDoesntTouchBrush": "Essa face não encosta no brush.",
       "thatDistanceIsntANumber": "Essa distância não é um número.",
       "thatFaceIsTooSmall": "Essa face é pequena demais para puxar."
@@ -403,6 +413,7 @@
       "theresNothingToPaste": "Não há nada para colar."
     },
     "mapfile": {
+      "expectedEntityStart": "Linha {{line}}: era esperado '{' para começar uma entidade, mas veio {{found}}.",
       "fileEndsMiddleBrush": "O arquivo termina no meio de um brush.",
       "fileEndsMiddleEntity": "O arquivo termina no meio de uma entidade.",
       "lineAQuoteIsNever": "Linha {{line}}: aspas abertas e nunca fechadas.",
@@ -500,6 +511,7 @@
       "thatsTooSteepToShear": "Inclinado demais para o shear (mais de {{max}} unidades de deslocamento para cada unidade de largura). Use um shear menor ou gire o brush."
     },
     "vertex": {
+      "cornerIsntBrushAny": "Esse vértice não está mais no brush.",
       "pickSomeCornersFirst": "Selecione alguns vértices primeiro.",
       "pickTwoOrMoreCorners": "Selecione dois ou mais vértices para mesclar.",
       "thatMoveIsntANumber": "Esse deslocamento não é um número.",
@@ -562,6 +574,8 @@
     "couldntOpenTheFolder": "Não foi possível abrir a pasta ({{reason}}).",
     "couldntSetHltvServer": "Não foi possível configurar o HLTV no servidor.",
     "couldntWriteHltvsSettings": "Não foi possível gravar as configurações do HLTV ({{reason}}).",
+    "demoComputerAlready": "Essa demo já está neste computador.",
+    "demoIsntThereAny": "Essa demo não existe mais.",
     "demosServerUseCopy": "As demos estão no servidor. Use \"Copiar para o meu jogo\" para copiar uma para o seu jogo.",
     "hltvDidntStart": "O HLTV não iniciou ({{reason}}).",
     "hltvIsntInThisServers": "O HLTV não está nos arquivos deste servidor. Pare o servidor e clique em Atualizar em Visão geral, Manutenção, depois tente de novo.",
@@ -706,6 +720,7 @@
     "couldntResetWhy": "Não foi possível redefinir ({{reason}}).",
     "couldntSave": "Não foi possível salvar.",
     "couldntSaveTheBotCount": "Não foi possível salvar a quantidade de bots ({{reason}}).",
+    "isntOneSettings": "Isso não é uma das configurações dele.",
     "nothingToChange": "Nada para mudar.",
     "nothingToReset": "Nada para redefinir.",
     "thatModeIsntInstalled": "Esse modo não está instalado.",
@@ -799,6 +814,8 @@
     "serverListAlready": "Esse servidor já está na lista.",
     "serverWasMadeRestore": "Este servidor foi criado por uma restauração que não terminou. Exclua-o na lista e restaure o backup de novo.",
     "serversFilesAreMissing": "Os arquivos do servidor sumiram. Exclua-o e crie de novo.",
+    "setUpGameComputer": "Configure o jogo neste computador primeiro: os plugins do servidor são compilados com ele.",
+    "setUpGameFirst": "Configure o jogo primeiro: os servidores são feitos a partir dele.",
     "somethingElseBeingSet": "Outra coisa está sendo configurada. Espere terminar e depois recrie.",
     "steamcmdDidntStart": "O SteamCMD não iniciou ({{reason}}).",
     "steamcmdDidntUnpackProperly": "O SteamCMD não descompactou direito. Tente de novo.",
@@ -1029,6 +1046,7 @@
       "editableSourceUsesTexturesAren_other": "O arquivo-fonte editável usa {{count}} texturas que não estão em nenhum arquivo de texturas daqui ({{textures}}): num remix elas aparecem xadrez.",
       "editableSourceUsesTexturesAren_many": "O arquivo-fonte editável usa {{count}} texturas que não estão em nenhum arquivo de texturas daqui ({{textures}}): num remix elas aparecem xadrez.",
       "fileIsntSomethingApp": "Esse arquivo não é algo que o app consiga instalar aqui (ele espera um zip).",
+      "fileListedIsntOnPage": "O arquivo que esta criação indica não está mais na página dela no GameBanana (o autor removeu ou trocou), ou o GameBanana o marcou.",
       "gamebananaDidntSendTheFile": "O GameBanana não enviou o arquivo. Tente de novo daqui a um minuto.",
       "gamebananaSentSomethingTheApp": "O GameBanana enviou algo que o app não conseguiu ler. Tente de novo daqui a um minuto.",
       "gamebananaStillCheckingPages": "O GameBanana ainda está verificando o arquivo da página. Tente de novo daqui a alguns minutos.",
@@ -1068,6 +1086,7 @@
       "thePackageWouldBeOver": "O pacote passaria de 1 GB.",
       "thisMapWasSharedWithout": "Este mapa foi compartilhado sem o arquivo-fonte editável, então não dá para fazer remix.",
       "mapIsntLonerStrike": "Este mapa não está na lista do Loner-Strike, então não tem arquivo-fonte para fazer remix.",
+      "noFileAppCanInstall": "Não há nenhum arquivo na página que o app consiga instalar.",
       "remixFolderCouldntFound": "Não foi possível achar a pasta do remix."
     },
     "communitylib": {
@@ -1097,6 +1116,7 @@
       "theEarlierVersionsGraphIsnt": "O grafo da versão anterior não ficou guardado.",
       "theModeCouldntBeBuilt": "Não foi possível montar o modo neste computador ({{reason}}).",
       "theresNoGameModeStudio": "Não há nenhum grafo do Estúdio de modos nele.",
+      "theresNoNewerVersion": "Não há nenhuma versão mais nova listada.",
       "thisServerHasNoGame": "Este servidor ainda não tem o Menu de modos. Configure primeiro (Mods).",
       "gameFolderIsntThere": "A pasta do jogo não existe.",
       "isntCommunityCreation": "Isso não é uma criação da comunidade.",
@@ -1204,8 +1224,11 @@
       "modeServerLoadsEvery": "Esse modo no servidor já carrega todos os tipos."
     },
     "credits": {
+      "isntFilePath": "Isso não é um caminho de arquivo.",
+      "isntGameFolder": "Isso não é uma pasta do jogo.",
       "sayHowYouGotPermission": "Diga como você conseguiu a permissão (quem autorizou, onde, quando).",
-      "isntPageFileNote": "Isso não é uma página nem um arquivo para anotar."
+      "isntPageFileNote": "Isso não é uma página nem um arquivo para anotar.",
+      "mapIsntComputer": "Esse mapa não está neste computador."
     },
     "demos": {
       "couldntCopyDemoGame": "Não foi possível copiar a demo para o seu jogo ({{reason}}).",
@@ -1249,6 +1272,7 @@
     },
     "editor": {
       "assets": {
+        "appIsntReady": "O app ainda não está pronto.",
         "copiedFilesIntoGameS_one": "{{count}} arquivo copiado para a pasta de downloads do jogo.",
         "copiedFilesIntoGameS_other": "{{count}} arquivos copiados para a pasta de downloads do jogo.",
         "copiedFilesIntoGameS_many": "{{count}} arquivos copiados para a pasta de downloads do jogo.",
@@ -1268,11 +1292,14 @@
         "copyThemWhere": "Copiar para onde?",
         "filesNameIsntModel": "O nome desse arquivo não é um caminho de modelo, sprite, som ou céu.",
         "gameIsntSetUp": "O jogo não está configurado, então não há pasta do jogo para onde copiar.",
-        "noFolderCopy": "Nenhuma pasta para onde copiar."
+        "noFolderCopy": "Nenhuma pasta para onde copiar.",
+        "saveMapFirstFiles": "Salve o mapa primeiro: os arquivos vão para a pasta do projeto."
       },
       "browser": {
         "fileIsntCantRead": "Esse arquivo não está lá ou não pode ser lido.",
         "mpSPlayOnlyThrough": "MP3s só tocam pelos comandos de música (mp3 play), não por ambient_generic nem por sons de entidades.",
+        "soundIsntThereCant": "Esse som não está lá ou não pode ser lido.",
+        "spriteIsntThereCant": "Esse sprite não está lá ou não pode ser lido.",
         "thatSpriteCantBeRead": "Não foi possível ler esse sprite ({{reason}})."
       },
       "budget": {
@@ -1311,9 +1338,11 @@
         "couldntMakeTheComponentsFolder": "Não foi possível criar a pasta de componentes ({{reason}}).",
         "couldntReadWhy": "Não foi possível ler ({{reason}}).",
         "couldntWriteTheComponentFile": "Não foi possível gravar o arquivo de componentes ({{reason}}).",
+        "setUpGameFirst": "Configure o jogo primeiro: os arquivos de componentes vão para a pasta dele.",
         "thatComponentFileIsToo": "Esse arquivo de componentes é grande demais.",
         "thatFileHasNoComponents": "Esse arquivo não tem nenhum componente que o editor consiga ler.",
-        "thereAreNoComponentsLs": "Não há componentes (entidades ls_) no mapa para salvar. Arraste alguns de Componentes."
+        "thereAreNoComponentsLs": "Não há componentes (entidades ls_) no mapa para salvar. Arraste alguns de Componentes.",
+        "theresNoComponentFile": "Ainda não há arquivo de componentes para esse mapa."
       },
       "couldntWriteFilePick": "Não foi possível gravar o arquivo aí. Escolha outra pasta.",
       "filemgr": {
@@ -1371,6 +1400,8 @@
         "couldntMakeThePrefabFolder": "Não foi possível criar a pasta de prefabs ({{reason}}).",
         "noneUsable": "Não há nenhum prefab (.map) nele que o editor consiga usar.",
         "noneUsableWhy": "Não há nenhum prefab (.map) nele que o editor consiga usar ({{reason}}).",
+        "onlyYourOwnPrefabs": "Só os seus próprios prefabs podem ser substituídos.",
+        "onlyYourOwnPrefabs2": "Só os seus próprios prefabs podem ser alterados. Salve uma cópia primeiro.",
         "prefabIsntMore": "Esse prefab não existe mais.",
         "thatUpdateCantBeChecked": "Não dá para verificar essa atualização.",
         "thatUpdateCouldntBeRead": "Não foi possível ler essa atualização.",
@@ -1382,6 +1413,7 @@
         "prefabIsntYourLibrary": "Esse prefab não está mais na sua biblioteca.",
         "prefabReplaceIsntThere": "O prefab a substituir não existe mais.",
         "prefabUpdatesIsntYour": "O prefab que ele atualiza não está mais na sua biblioteca.",
+        "starterPrefabsCantDeleted": "Os prefabs que vêm de início não podem ser excluídos.",
         "thosePiecesArentMap": "Essas peças não estão mais no mapa.",
         "thumbnailCouldntRead": "Não foi possível ler a miniatura."
       },
@@ -1429,6 +1461,7 @@
         "couldntShowFile": "Não foi possível mostrar o arquivo.",
         "fileCantDeletedHere": "Esse arquivo não pode ser excluído daqui.",
         "fileCantRenamed": "Esse arquivo não pode ser renomeado.",
+        "fileIsntOneMaps": "Esse arquivo não é um dos arquivos deste mapa.",
         "fileIsntThere": "Esse arquivo não existe.",
         "fileTooBigMap": "Esse arquivo é grande demais para ser um mapa (mais de 64 MB).",
         "isntHammerRmfJ": "Isso não é um arquivo .rmf do Hammer nem .jmf do J.A.C.K.",
@@ -1441,6 +1474,7 @@
       "couldntWriteAutosave": "Não foi possível gravar o autosave.",
       "fgdFileCouldntRead": "Não foi possível ler esse arquivo FGD: {{reason}}",
       "fileCantUsed": "Esse arquivo não pode ser usado.",
+      "fileIsntRecentList": "Esse arquivo não está mais na lista de recentes.",
       "fileIsntThereAny": "Esse arquivo não existe mais. Pode ter sido movido ou excluído.",
       "folderCantUsed": "Essa pasta não pode ser usada.",
       "leak": {
@@ -1536,7 +1570,9 @@
       "putTheOldOverviewBack": "O overview antigo foi recolocado."
     },
     "people": {
+      "couldntFindLonerStrikes": "Não foi possível encontrar o people.ini do próprio Loner-Strike.",
       "couldntKeepCopyWhy": "Não foi possível guardar uma cópia de {{file}}: {{reason}}",
+      "couldntOpenFile": "Não foi possível abrir esse arquivo.",
       "couldntReadTheKeptCopy": "Não foi possível ler a cópia guardada: {{reason}}",
       "couldntSaveTheFile": "Não foi possível salvar o arquivo: {{reason}}",
       "nameControl": "O nome {{name}} tem um caractere de controle.",
@@ -1596,6 +1632,7 @@
       "keepTheSameEndingSma": "Mantenha a mesma extensão (.sma ou .inc).",
       "onlyFilesInMyPlugins": "Só arquivos em Meus plugins podem ser excluídos aqui.",
       "onlyPluginSourcesSmaCompile": "Só códigos-fonte de plugin (.sma) compilam; arquivos de include são compilados junto com os plugins que os usam.",
+      "pickFilesAgain": "Escolha os arquivos de novo.",
       "saveTheFileFirst": "Salve o arquivo primeiro.",
       "thatFileCantBeOpened": "Esse arquivo não pode ser aberto.",
       "thatIsntAPluginSource": "Isso não é um arquivo de código-fonte de plugin.",
@@ -1681,6 +1718,7 @@
         "textUpToLettersDigits": "Texto: até 60 letras, dígitos, espaços e pontuação simples.",
         "yesNo": "Só sim ou não."
       },
+      "gameAlreadyHasModeId": "O jogo já tem um modo chamado \"{{id}}\" que não foi feito no Estúdio. Dê outro id a este modo.",
       "gameHasNoAMX": "O jogo não tem o compilador do AMX Mod X. Rode a instalação de novo (Configurações) e depois compile.",
       "gameModeMenuHolds": "O Menu de modos comporta {{max}} modos e este jogo já tem essa quantidade. Remova um primeiro.",
       "gameModeMenuIsnt": "O Menu de modos não está configurado neste jogo (sem modes.ini). Rode a instalação de novo primeiro.",
@@ -1765,6 +1803,7 @@
       },
       "theresNoMapKit": "Não há kit de mapa para esse modo.",
       "underTestGameMode": "Em teste, o Estúdio de modos não instala nada no seu jogo de verdade. Para isso, aponte LS_TEST_GAME para uma cópia (um servidor de simulação).",
+      "variableIsntMode": "Essa variável não está no modo.",
       "versionIsntKeptAny": "Essa versão não é mais guardada."
     },
     "waypoints": {
@@ -1805,6 +1844,7 @@
     "discordAnsweredHttpDiscordMay": "O Discord respondeu HTTP {{status}}. O Discord pode estar com problemas: confira de novo daqui a alguns minutos.",
     "discordSaysWebhookDeleted": "O Discord diz que este webhook foi excluído. Crie um novo e cole aqui.",
     "enterAtMostSites": "Informe no máximo {{max}} sites.",
+    "everyPortStatusService": "Todas as portas que o serviço de status pode usar nesta máquina estão ocupadas.",
     "fastDownloadsNeedAnAddress": "Downloads rápidos precisam de um endereço, como files.example.com. Os jogos dos jogadores baixam dele.",
     "nothingSetPasteDiscord": "Ainda não há nada para configurar. Cole um webhook do Discord ou informe um endereço para downloads rápidos ou para o seu site.",
     "setUpFailed": "Não foi possível configurar a página de status no servidor.",
