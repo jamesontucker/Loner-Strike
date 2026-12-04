@@ -201,14 +201,19 @@ M="$HOME/{model}"
 mkdir -p "$(dirname "$M")"
 if [ "$(sha256sum "$M" 2>/dev/null | cut -c1-64)" != "{sha}" ]; then
   echo "@@STEP model"
-  curl -fsSL --retry 3 -o "$M.part" "{url}" || fail "Couldn't download the speech model."
+  # (in the background, so the app can show how far it got: @@PCT every second)
+  rm -f "$M.part"; curl -fsSL --retry 3 -o "$M.part" "{url}" & CP=$!
+  while kill -0 "$CP" 2>/dev/null; do echo "@@PCT $(( $(stat -c %s "$M.part" 2>/dev/null || echo 0) * 100 / {mbytes} ))"; sleep 1; done
+  wait "$CP" || fail "Couldn't download the speech model."
   [ "$(sha256sum "$M.part" | cut -c1-64)" = "{sha}" ] || {{ rm -f "$M.part"; fail "The speech model didn't download whole."; }}
   mv -f "$M.part" "$M"
 fi
 I="$HOME/{intent}"
 if [ "$(sha256sum "$I" 2>/dev/null | cut -c1-64)" != "{isha}" ]; then
   echo "@@STEP intent"
-  curl -fsSL --retry 3 -o "$I.part" "{iurl}" || fail "Couldn't download the understanding model."
+  rm -f "$I.part"; curl -fsSL --retry 3 -o "$I.part" "{iurl}" & CP=$!
+  while kill -0 "$CP" 2>/dev/null; do echo "@@PCT $(( $(stat -c %s "$I.part" 2>/dev/null || echo 0) * 100 / {ibytes} ))"; sleep 1; done
+  wait "$CP" || fail "Couldn't download the understanding model."
   [ "$(sha256sum "$I.part" | cut -c1-64)" = "{isha}" ] || {{ rm -f "$I.part"; fail "The understanding model didn't download whole."; }}
   mv -f "$I.part" "$I"
 fi
@@ -276,6 +281,8 @@ echo "@@STEP ready"
         isha = INTENT_SHA,
         iurl = INTENT_URL,
         ibin = INTENT_BIN,
+        mbytes = MODEL_BYTES,
+        ibytes = INTENT_BYTES,
     )
 }
 
@@ -286,10 +293,49 @@ pub fn remove_sh(id: &str) -> String {
     format!("sudo systemctl disable --now {u} >/dev/null 2>&1; sudo rm -f /etc/systemd/system/{u}.service; ")
 }
 
+/// A Linux server's voice setup while it runs, for its AI & voice tab: the step ("connect",
+/// "program", "model", "intent", "ready", "off") and how far the two downloads are together
+/// (0..100). When it failed, why (until the next try). Kept apart from the SSH status check,
+/// which would wait for the setup's connection.
+#[derive(Clone, Default)]
+struct Setup {
+    on: bool,
+    step: String,
+    percent: Option<u8>,
+    done: bool,
+    error: Option<String>,
+}
+
+static SETUP: Mutex<Option<std::collections::HashMap<String, Setup>>> = Mutex::new(None);
+
+fn with_setup<T>(f: impl FnOnce(&mut std::collections::HashMap<String, Setup>) -> T) -> T {
+    let mut g = SETUP.lock().unwrap_or_else(|e| e.into_inner());
+    f(g.get_or_insert_with(Default::default))
+}
+
+fn set_step(id: &str, step: &str) {
+    with_setup(|m| {
+        if let Some(s) = m.get_mut(id) {
+            s.step = step.to_string();
+            s.percent = None;
+        }
+    });
+}
+
+/// One file's percent as the percent of both downloads (the speech model comes first).
+fn overall_percent(step: &str, pct: u64) -> u8 {
+    let (m, i) = (MODEL_BYTES as f64, INTENT_BYTES as f64);
+    let f = pct.min(100) as f64 / 100.0;
+    let v = if step == "intent" { (m + f * i) / (m + i) } else { f * m / (m + i) };
+    (v * 100.0).round().min(100.0) as u8
+}
+
 /// Voice on or off for a server on a Linux machine.
 fn remote_apply(e: &Entry, on: bool, res: &std::path::Path) -> Result<(), String> {
     let r = e.remote.as_ref().ok_or("That server is on this computer.")?;
+    let id = e.id.clone();
     if on {
+        set_step(&id, "program");
         let (sha, bytes) = shipped(res, RES)?;
         send_program(r, BIN, &sha, &bytes)?;
         let (sha, bytes) = shipped(res, INTENT_RES)?;
@@ -299,6 +345,14 @@ fn remote_apply(e: &Entry, on: bool, res: &std::path::Path) -> Result<(), String
     let code = remote::exec_stream(r, "bash -s", remote_sh(e, on).as_bytes(), |l| {
         if let Some(why) = l.strip_prefix("@@FAIL ") {
             last = why.to_string();
+        } else if let Some(step) = l.strip_prefix("@@STEP ") {
+            set_step(&id, step.trim());
+        } else if let Some(pct) = l.strip_prefix("@@PCT ").and_then(|v| v.trim().parse::<u64>().ok()) {
+            with_setup(|m| {
+                if let Some(s) = m.get_mut(&id) {
+                    s.percent = Some(overall_percent(&s.step, pct));
+                }
+            });
         } else if !l.starts_with("@@") && !l.trim().is_empty() {
             last = l.trim().to_string();
         }
@@ -581,7 +635,13 @@ fn status(e: &Entry) -> Value {
         error = INSTALL_ERROR.lock().unwrap().clone();
     }
     let mut log = if e.remote.is_none() { log_tail(e) } else { vec![] };
-    if e.remote.is_some() && e.voice.enabled {
+    // a Linux server being set up: its step, without asking the machine (the setup holds its connection)
+    let setup = with_setup(|m| match m.get(&e.id) {
+        Some(s) if !s.done => json!({"on": s.on, "step": s.step, "percent": s.percent}),
+        _ => Value::Null,
+    });
+    let setup_failed = with_setup(|m| m.get(&e.id).and_then(|s| s.error.clone()));
+    if e.remote.is_some() && e.voice.enabled && setup.is_null() {
         (running, log) = remote_state(e);
     }
     json!({
@@ -596,6 +656,11 @@ fn status(e: &Entry) -> Value {
         "running": running,
         "error": error,
         "log": log,
+        "setup": setup,
+        // (an object, so its "error" gets its translation key like any reply's)
+        "setup_failed": setup_failed.map(|why| json!({"error": why})),
+        // servers that turn on when the install on this computer is done
+        "turn_on": TURN_ON.lock().unwrap_or_else(|e| e.into_inner()).clone(),
     })
 }
 
@@ -606,6 +671,9 @@ static INSTALLING: Mutex<Option<Instant>> = Mutex::new(None);
 static INSTALL_ERROR: Mutex<Option<String>> = Mutex::new(None);
 /// How far the download is (0..1), for the page
 static PROGRESS: Mutex<f64> = Mutex::new(0.0);
+/// Servers on this computer whose switch was turned on before voice was installed: turned on
+/// (and started, if running) once the install is done
+static TURN_ON: Mutex<Vec<String>> = Mutex::new(Vec::new());
 
 /// One download's progress, as part of the whole (it starts at `from` and is `share` of it)
 struct Download {
@@ -622,22 +690,47 @@ impl crate::setup::Progress for Download {
 
 /// Starts the install in the background and returns at once (the page follows it in the
 /// status), so a phone whose screen locks part way doesn't report a failure that isn't one.
-fn start_install() -> Result<(), String> {
+/// `turn_on`: a server on this computer switched on when it's done (asked again while it's
+/// installing, it's only added to those).
+fn start_install(turn_on: Option<String>) -> Result<(), String> {
     if let Some(why) = cpu_too_old() {
         return Err(why.into());
     }
+    let add = |t: Option<String>| {
+        let mut l = TURN_ON.lock().unwrap_or_else(|e| e.into_inner());
+        if let Some(t) = t.filter(|t| !l.contains(t)) {
+            l.push(t);
+        }
+    };
     {
         let mut busy = INSTALLING.lock().unwrap();
         if busy.is_some() {
+            if turn_on.is_some() {
+                add(turn_on);
+                return Ok(());
+            }
             return Err(crate::i18n::Msg::new("voice.itsBeingInstalledAlready", "It's being installed already.").en().into());
         }
         *busy = Some(Instant::now());
     }
+    add(turn_on);
     *INSTALL_ERROR.lock().unwrap() = None;
     *PROGRESS.lock().unwrap() = 0.0;
     std::thread::spawn(|| {
         let r = std::panic::catch_unwind(install).unwrap_or_else(|_| Err(crate::i18n::Msg::new("voice.somethingWentWrongInstalling", "Something went wrong installing it. Try again.").en().into()));
+        let ok = r.is_ok();
         *INSTALL_ERROR.lock().unwrap() = r.err();
+        let waiting = std::mem::take(&mut *TURN_ON.lock().unwrap_or_else(|e| e.into_inner()));
+        if ok && !waiting.is_empty() {
+            let _ = servers::edit(|l| {
+                for x in l.iter_mut().filter(|x| x.remote.is_none() && waiting.contains(&x.id)) {
+                    x.voice.enabled = true;
+                }
+            });
+            for e in servers::load().into_iter().filter(|e| e.remote.is_none() && waiting.contains(&e.id) && servers::running(&e.id)) {
+                let _ = start(&e);
+            }
+        }
         *INSTALLING.lock().unwrap() = None;
     });
     Ok(())
@@ -721,8 +814,24 @@ async fn api_save(State(st): State<Shared>, UrlPath(id): UrlPath<String>, header
         let e = entry(&id)?;
         if e.remote.is_some() {
             // (the machine first: if it can't be reached nothing changes, and trying again works)
-            let res = crate::setup_api::resources_for(&st)?;
-            remote_apply(&e, req.enabled, &res)?;
+            let busy = with_setup(|m| {
+                if m.get(&id).is_some_and(|s| !s.done) {
+                    return true;
+                }
+                m.insert(id.clone(), Setup { on: req.enabled, step: "connect".into(), ..Default::default() });
+                false
+            });
+            if busy {
+                return Err(crate::i18n::Msg::new("voice.stillSettingUp", "Voice is still being set up on the server. Wait for that to finish.").en());
+            }
+            let res = crate::setup_api::resources_for(&st).and_then(|res| remote_apply(&e, req.enabled, &res));
+            with_setup(|m| {
+                if let Some(s) = m.get_mut(&id) {
+                    s.done = true;
+                    s.error = res.as_ref().err().cloned();
+                }
+            });
+            res?;
             servers::edit(|l| {
                 if let Some(x) = l.iter_mut().find(|x| x.id == id) {
                     x.voice.enabled = req.enabled;
@@ -751,13 +860,29 @@ async fn api_save(State(st): State<Shared>, UrlPath(id): UrlPath<String>, header
 
 /// Install (started in the background) or remove the add-on on this computer: installing
 /// from the owner's phone too, removing only at the computer.
-async fn api_addon(UrlPath(action): UrlPath<String>, headers: HeaderMap, on: Option<axum::Extension<crate::server::OnComputer>>, phone: Option<axum::Extension<crate::server::OnPhone>>) -> (StatusCode, Json<Value>) {
+#[derive(Deserialize, Default)]
+struct AddonReq {
+    /// install: a server on this computer to switch on when it's done
+    #[serde(default)]
+    turn_on: Option<String>,
+}
+
+async fn api_addon(UrlPath(action): UrlPath<String>, headers: HeaderMap, on: Option<axum::Extension<crate::server::OnComputer>>, phone: Option<axum::Extension<crate::server::OnPhone>>, body: axum::body::Bytes) -> (StatusCode, Json<Value>) {
+    // (an empty body, as older pages send, is no server to switch on)
+    let req: AddonReq = serde_json::from_slice(&body).unwrap_or_default();
     if !from_panel(&headers) || !crate::server::owner(&on, &phone) || (on.is_none() && action != "install") {
         return forbidden();
     }
     blocking(move || {
         match action.as_str() {
-            "install" => start_install()?,
+            "install" => {
+                if let Some(t) = req.turn_on.as_deref() {
+                    if !servers::load().iter().any(|e| e.id == t && e.remote.is_none()) {
+                        return Err(crate::i18n::Msg::new("crashes.serverIsntMore", "That server isn't there any more.").en());
+                    }
+                }
+                start_install(req.turn_on)?
+            }
             "uninstall" => uninstall()?,
             _ => return Err(crate::i18n::Msg::new("community.unknownAction", "Unknown action.").en().into()),
         }
@@ -803,6 +928,11 @@ mod tests {
         assert!(on.contains("--feed 27617 --rcon-port 27017") && on.contains("IPAddressAllow=localhost") && on.contains("IPAddressDeny=any"));
         assert!(on.contains(MODEL_SHA) && on.contains(INTENT_SHA) && on.contains("# loner-strike voice unit 3") && on.contains("ReadWritePaths=$HOME/loner-strike/servers/") && on.contains("/lsvoice"));
         assert!(on.contains("--intent $HOME/loner-strike/bin/ls-intent --intent-model $I"));
+        // both downloads say how far they got, for the AI & voice tab
+        assert!(on.contains(&format!("* 100 / {MODEL_BYTES} ))")) && on.contains(&format!("* 100 / {INTENT_BYTES} ))")), "{on}");
+        assert_eq!(overall_percent("model", 0), 0);
+        assert_eq!(overall_percent("intent", 100), 100);
+        assert!(overall_percent("intent", 0) > 20 && overall_percent("intent", 0) < 35);
         let off = remote_sh(&e, false);
         assert!(off.contains("disable --now lonerstrike-a-voice") && off.contains("rm -f /etc/systemd/system/lonerstrike-a-voice.service"));
     }
