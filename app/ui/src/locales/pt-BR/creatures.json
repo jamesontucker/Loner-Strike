@@ -544,5 +544,6 @@
     "barnacleAbout": "Fica pendurado no teto com a língua até o chão. Um jogador que encosta na língua é puxado para cima e mordido até alguém atirar no barnacle. Ele volta a cada round.",
     "barnacleHow": "Editor de mapas: Gameplay > Componentes > Criaturas > Barnacle, ou uma entidade ls_barnacle. Coloque logo abaixo do teto.",
     "creatureHow": "Editor de mapas: Gameplay > Componentes > Criaturas > Criatura com Tipo \"{{display}}\", ou uma entidade ls_creature com type {{name}}. Configurações vazias usam as do próprio tipo (edite o tipo acima)."
-  }
+  },
+  "windUp": "Preparação"
 }

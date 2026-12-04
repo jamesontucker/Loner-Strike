@@ -218,8 +218,8 @@ export function TypeForm({ t, isNew, builtin, limits, problems, checked, look, o
               <Field name={tx("attacksSecond")} problems={p("attack_rate")}>
                 {n("attack_rate", tx("attacksSecond"), { step: 0.1, sliderMax: 6 })}
               </Field>
-              <Field name="Wind-up" note={tx("timeDodgeBeforeLands")} problems={p("attack_delay")}>
-                {n("attack_delay", "Wind-up", { step: 0.05, unit: "s" })}
+              <Field name={tx("windUp")} note={tx("timeDodgeBeforeLands")} problems={p("attack_delay")}>
+                {n("attack_delay", tx("windUp"), { step: 0.05, unit: "s" })}
               </Field>
               {ranged && (
                 <Field name={tx("spread")} note={tx("n0NeverMisses")} problems={p("spread")}>

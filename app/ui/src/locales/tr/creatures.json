@@ -530,5 +530,6 @@
     "barnacleAbout": "Tavanın altında asılı durur, dili yere kadar sarkar. Dile yürüyen oyuncu yukarı çekilir ve biri onu vurana kadar ısırılır. Her raunt geri gelir.",
     "barnacleHow": "Harita editörü: Oynanış › Bileşenler › Yaratıklar › Barnacle ya da bir ls_barnacle entity'si. Tam tavanın altına yerleştir.",
     "creatureHow": "Harita editörü: Oynanış › Bileşenler › Yaratıklar › Yaratık (Tür: \"{{display}}\") ya da type değeri {{name}} olan bir ls_creature entity'si. Boş ayarlar türün kendi ayarlarını kullanır (türü yukarıda düzenle)."
-  }
+  },
+  "windUp": "Hazırlık"
 }

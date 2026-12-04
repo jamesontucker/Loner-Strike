@@ -539,5 +539,6 @@
     "barnacleAbout": "Hangs under a ceiling with its tongue down to the floor. A player who walks into the tongue is hauled up and bitten until someone shoots it. It comes back every round.",
     "barnacleHow": "Map editor: Gameplay > Components > Creatures > Barnacle, or an ls_barnacle entity. Place it right under the ceiling.",
     "creatureHow": "Map editor: Gameplay > Components > Creatures > Creature with Type \"{{display}}\", or an ls_creature entity with type {{name}}. Empty settings use the type's own (edit the type above)."
-  }
+  },
+  "windUp": "Wind-up"
 }

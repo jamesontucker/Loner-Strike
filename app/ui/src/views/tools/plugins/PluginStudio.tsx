@@ -20,7 +20,7 @@ import { RESERVED_NAME, windowsReserved } from "../common/fileNames";
 import { compile, deleteFile, exportFile, importFiles, importPick, overview, revealFile, pluginLog, readFile, renameFile, resetFile, saveFile, stopTrying, tryIt, words, type CompileResult, type Diag, type FolderId, type LogLine, type OpenedFile, type SourceFile } from "./pluginsApi";
 import { TEMPLATES } from "./templates";
 import "./plugins.css";
-import { fmtNumber, serverText, tr, Trans, type Vars } from "../../../i18n";
+import { fmtNumber, hasText, serverText, tr, Trans, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "plugins");
 
 type Open = Pick<OpenedFile, "folder" | "name" | "encoding" | "readOnly" | "reset" | "resetHint" | "history">;
@@ -446,7 +446,7 @@ export default function PluginStudio(_: ToolProps) {
           {data.folders.map((f) => (
             <FolderList
               key={f.id}
-              label={f.label}
+              label={hasText(`plugins:folder.${f.id}`) ? tx(`folder.${f.id}`) : f.label}
               path={f.path}
               start={f.id !== "include"}
               files={f.files}

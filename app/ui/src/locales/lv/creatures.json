@@ -542,5 +542,6 @@
     "barnacleAbout": "Karājas pie griestiem, mēli nolaidis līdz grīdai. Spēlētāju, kas ieiet mēlē, tas uzrauj augšā un kož, līdz kāds to nošauj. Tas atgriežas katrā raundā.",
     "barnacleHow": "Karšu redaktorā: Spēlēšana > Komponenti > Radības > Barnacle vai entītija ls_barnacle. Novieto to tieši zem griestiem.",
     "creatureHow": "Karšu redaktorā: Spēlēšana > Komponenti > Radības > Radība ar tipu „{{display}}” vai entītija ls_creature ar type {{name}}. Tukšie iestatījumi ņem tipa paša vērtības (rediģē tipu augstāk)."
-  }
+  },
+  "windUp": "Atvēziens"
 }

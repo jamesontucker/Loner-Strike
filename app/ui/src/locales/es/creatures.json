@@ -542,5 +542,6 @@
     "barnacleAbout": "Cuelga del techo con la lengua hasta el piso. Un jugador que toca la lengua es subido y mordido hasta que alguien le dispara. Vuelve cada ronda.",
     "barnacleHow": "Editor de mapas: Gameplay > Componentes > Criaturas > Barnacle, o una entidad ls_barnacle. Colócala justo debajo del techo.",
     "creatureHow": "Editor de mapas: Gameplay > Componentes > Criaturas > Criatura con Tipo \"{{display}}\", o una entidad ls_creature con type {{name}}. Las opciones vacías usan las del tipo (edita el tipo de arriba)."
-  }
+  },
+  "windUp": "Preparación"
 }
