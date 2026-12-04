@@ -1253,7 +1253,7 @@ async fn api_import(State(st): State<Shared>, h: HeaderMap, Json(r): Json<Import
         Err(e) => return answer(Err(e)),
     };
     blocking(move || {
-        let files = PICKED.lock().unwrap_or_else(|e| e.into_inner()).iter().find(|(id, _)| *id == r.id).map(|(_, f)| f.clone()).ok_or("Pick the files again.")?;
+        let files = PICKED.lock().unwrap_or_else(|e| e.into_inner()).iter().find(|(id, _)| *id == r.id).map(|(_, f)| f.clone()).ok_or_else(|| crate::i18n::Msg::new("tools.plugins.pickFilesAgain", "Pick the files again.").en())?;
         keep_mine(&g);
         let v = import_into(&folder_dir(&g, Folder::Mine), &files, &r.renames)?;
         PICKED.lock().unwrap_or_else(|e| e.into_inner()).retain(|(id, _)| *id != r.id);

@@ -220,7 +220,7 @@ fn context(st: &Shared, ed: &Ed) -> Option<(PathBuf, String, PathBuf, Option<Pat
 
 async fn api_list(State(st): State<Shared>, Extension(ed): Extension<Ed>, Query(q): Query<ListQ>) -> Response {
     blocking(move || {
-        let kind = Kind::parse(&q.kind).ok_or("Which kind: model, sprite or sound?")?;
+        let kind = Kind::parse(&q.kind).ok_or_else(|| crate::i18n::Msg::new("tools.editor.filemgr.whichKindModelSprite", "Which kind: model, sprite or sound?").en())?;
         let Some((hl, game, app, project)) = context(&st, &ed) else { return Ok(json!({"items": [], "downloads": [], "game": false})) };
         let mut v = list(&hl, &game, &app, project.as_deref(), kind);
         v["game"] = json!(true);
@@ -253,8 +253,8 @@ async fn api_sprite_png(State(st): State<Shared>, Extension(ed): Extension<Ed>, 
 
 async fn api_sprite_info(State(st): State<Shared>, Extension(ed): Extension<Ed>, Query(q): Query<FileQ>) -> Response {
     blocking(move || {
-        let (hl, game, _, project) = context(&st, &ed).ok_or("Set up the game first.")?;
-        let p = resolve(&hl, &game, project.as_deref(), &q.folder, &q.path).ok_or("That sprite isn't there, or it can't be read.")?;
+        let (hl, game, _, project) = context(&st, &ed).ok_or_else(|| crate::i18n::Msg::new("navs.setUpTheGameFirst", "Set up the game first.").en())?;
+        let p = resolve(&hl, &game, project.as_deref(), &q.folder, &q.path).ok_or_else(|| crate::i18n::Msg::new("tools.editor.browser.spriteIsntThereCant", "That sprite isn't there, or it can't be read.").en())?;
         let bytes = crate::caps::read_file(&p, "sprite", 8 << 20)?;
         let s = spr::parse(&bytes, false).map_err(|e| crate::i18n::Msg::new("tools.editor.browser.thatSpriteCantBeRead", "That sprite can't be read ({{reason}}).").arg("reason", &e).en())?;
         Ok(json!({"frames": s.frames.len(), "width": s.width, "height": s.height, "format": s.format.name(), "orientation": spr::orientation_name(s.orientation), "size": bytes.len()}))
@@ -310,8 +310,8 @@ pub fn sound_info(bytes: &[u8], mp3: bool) -> Value {
 
 async fn api_sound_info(State(st): State<Shared>, Extension(ed): Extension<Ed>, Query(q): Query<FileQ>) -> Response {
     blocking(move || {
-        let (hl, game, _, project) = context(&st, &ed).ok_or("Set up the game first.")?;
-        let p = resolve(&hl, &game, project.as_deref(), &q.folder, &q.path).ok_or("That sound isn't there, or it can't be read.")?;
+        let (hl, game, _, project) = context(&st, &ed).ok_or_else(|| crate::i18n::Msg::new("navs.setUpTheGameFirst", "Set up the game first.").en())?;
+        let p = resolve(&hl, &game, project.as_deref(), &q.folder, &q.path).ok_or_else(|| crate::i18n::Msg::new("tools.editor.browser.soundIsntThereCant", "That sound isn't there, or it can't be read.").en())?;
         let bytes = crate::caps::read_file(&p, "sound", 32 << 20)?;
         let mut v = sound_info(&bytes, q.path.to_ascii_lowercase().ends_with(".mp3"));
         v["size"] = json!(bytes.len());

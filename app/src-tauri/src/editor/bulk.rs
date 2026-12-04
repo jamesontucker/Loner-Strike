@@ -119,7 +119,7 @@ pub fn cmd_duplicate_as(doc: &mut MapDocument, h: &mut History, brushes: &[Brush
     }
     let mut copies: Vec<(EntityId, Entity)> = Vec::new();
     for id in entities {
-        let e = doc.entities.get(id).cloned().ok_or("That entity no longer exists.")?;
+        let e = doc.entities.get(id).cloned().ok_or_else(|| crate::i18n::Msg::new("tools.editor.thatEntityNoLongerExists", "That entity no longer exists.").en())?;
         if e.classname() == "worldspawn" {
             continue;
         }
@@ -156,7 +156,7 @@ pub fn cmd_duplicate_as(doc: &mut MapDocument, h: &mut History, brushes: &[Brush
         out.entities.push(nid);
     }
     for id in bs {
-        let b = src.brushes.get(&id).ok_or("That brush no longer exists.")?;
+        let b = src.brushes.get(&id).ok_or_else(|| crate::i18n::Msg::new("editor.history.thatBrushNoLongerExists", "That brush no longer exists.").en())?;
         let mut nb = ops::translate(b, offset, true)?;
         nb.entity = b.entity.map(|e| new_entity.get(&e).copied().unwrap_or(e));
         nb.group = None;
@@ -567,7 +567,7 @@ fn move_obj(tx: &mut Tx, o: Obj, d: Vec3, lock: bool) -> OpResult<()> {
     }
     match o {
         Obj::Brush(id) => {
-            let b = tx.doc().brushes.get(&id).cloned().ok_or("That brush no longer exists.")?;
+            let b = tx.doc().brushes.get(&id).cloned().ok_or_else(|| crate::i18n::Msg::new("editor.history.thatBrushNoLongerExists", "That brush no longer exists.").en())?;
             tx.set_brush(id, ops::translate(&b, d, lock)?);
         }
         Obj::Entity(id) => {
@@ -577,7 +577,7 @@ fn move_obj(tx: &mut Tx, o: Obj, d: Vec3, lock: bool) -> OpResult<()> {
                 tx.set_brush(*bid, ops::translate(&b, d, lock)?);
             }
             if ids.is_empty() {
-                let mut e = tx.doc().entities.get(&id).cloned().ok_or("That entity no longer exists.")?;
+                let mut e = tx.doc().entities.get(&id).cloned().ok_or_else(|| crate::i18n::Msg::new("tools.editor.thatEntityNoLongerExists", "That entity no longer exists.").en())?;
                 move_origin(&mut e, d);
                 tx.set_entity(id, e);
             }
@@ -596,7 +596,7 @@ pub fn cmd_align_objects(doc: &mut MapDocument, h: &mut History, brushes: &[Brus
     if objs.len() < 2 {
         return Err(crate::i18n::Msg::new("editor.bulk.pickTwoOrMoreThings", "Pick two or more things to line up.").en().into());
     }
-    let sb = sel_bounds(doc, &objs).ok_or("Something picked has no place in the map.")?;
+    let sb = sel_bounds(doc, &objs).ok_or_else(|| crate::i18n::Msg::new("editor.bulk.somethingPickedHasNo", "Something picked has no place in the map.").en())?;
     let target = match edge {
         Edge::Min => axis(sb.min, ax),
         Edge::Max => axis(sb.max, ax),
@@ -691,7 +691,7 @@ pub fn cmd_set_key_many(doc: &mut MapDocument, h: &mut History, entities: &[Enti
     }
     let mut changed = Vec::new();
     for id in entities {
-        let mut e = doc.entities.get(id).cloned().ok_or("That entity no longer exists.")?;
+        let mut e = doc.entities.get(id).cloned().ok_or_else(|| crate::i18n::Msg::new("tools.editor.thatEntityNoLongerExists", "That entity no longer exists.").en())?;
         let before = e.get(key).map(str::to_string);
         if value.is_empty() {
             e.remove(key);
@@ -739,7 +739,7 @@ pub fn cmd_set_keys(doc: &mut MapDocument, h: &mut History, sets: &[(EntityId, S
         let e = match work.get_mut(id) {
             Some(e) => e,
             None => {
-                let e = doc.entities.get(id).cloned().ok_or("That entity no longer exists.")?;
+                let e = doc.entities.get(id).cloned().ok_or_else(|| crate::i18n::Msg::new("tools.editor.thatEntityNoLongerExists", "That entity no longer exists.").en())?;
                 work.entry(*id).or_insert(e)
             }
         };
@@ -772,7 +772,7 @@ pub fn cmd_rename_group(doc: &mut MapDocument, h: &mut History, id: GroupId, nam
     if name.is_empty() || name.len() > 64 || name.contains(['"', '\n', '\r']) {
         return Err(crate::i18n::Msg::new("editor.bulk.groupNameCharactersWithout", "A group name is 1 to 64 characters, without quotes.").en().into());
     }
-    let mut g = doc.groups.get(&id).cloned().ok_or("That group no longer exists.")?;
+    let mut g = doc.groups.get(&id).cloned().ok_or_else(|| crate::i18n::Msg::new("editor.bulk.thatGroupNoLongerExists", "That group no longer exists.").en())?;
     if g.name == name {
         return Ok(());
     }
@@ -807,7 +807,7 @@ pub fn cmd_move_to_group(doc: &mut MapDocument, h: &mut History, group: Option<G
     let mut n = 0;
     let mut ents: BTreeSet<EntityId> = entities.iter().copied().collect();
     for b in brushes {
-        let br = src.brushes.get(b).ok_or("That brush no longer exists.")?;
+        let br = src.brushes.get(b).ok_or_else(|| crate::i18n::Msg::new("editor.history.thatBrushNoLongerExists", "That brush no longer exists.").en())?;
         match br.entity {
             Some(e) => {
                 ents.insert(e);
@@ -822,7 +822,7 @@ pub fn cmd_move_to_group(doc: &mut MapDocument, h: &mut History, group: Option<G
         }
     }
     for e in ents {
-        let en = src.entities.get(&e).ok_or("That entity no longer exists.")?;
+        let en = src.entities.get(&e).ok_or_else(|| crate::i18n::Msg::new("tools.editor.thatEntityNoLongerExists", "That entity no longer exists.").en())?;
         if en.group != group {
             let mut ne = en.clone();
             ne.group = group;
@@ -831,7 +831,7 @@ pub fn cmd_move_to_group(doc: &mut MapDocument, h: &mut History, group: Option<G
         }
     }
     for gid in groups {
-        let g = src.groups.get(gid).ok_or("That group no longer exists.")?;
+        let g = src.groups.get(gid).ok_or_else(|| crate::i18n::Msg::new("editor.bulk.thatGroupNoLongerExists", "That group no longer exists.").en())?;
         if g.parent != group && Some(*gid) != group {
             let mut ng = g.clone();
             ng.parent = group;

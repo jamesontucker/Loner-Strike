@@ -1067,7 +1067,7 @@ async fn api_shipped(State(st): State<Shared>, h: HeaderMap) -> Response {
     let res = crate::setup_api::resources_for(&st);
     blocking(move || {
         let p = res?.join("plugins/configs/gamemodes/people.ini");
-        let text = read_text(&p)?.ok_or("Couldn't find Loner-Strike's own people.ini.")?;
+        let text = read_text(&p)?.ok_or_else(|| crate::i18n::Msg::new("tools.people.couldntFindLonerStrikes", "Couldn't find Loner-Strike's own people.ini.").en())?;
         let people = parse(&text).people;
         Ok(json!({"problems": check(&people), "people": people}))
     })
@@ -1105,7 +1105,7 @@ async fn api_import(State(st): State<Shared>, h: HeaderMap) -> Response {
             return Ok(json!({"cancelled": true}));
         };
         let path = path.into_path().map_err(|e| e.to_string())?;
-        let text = read_text(&path)?.ok_or("Couldn't open that file.")?;
+        let text = read_text(&path)?.ok_or_else(|| crate::i18n::Msg::new("tools.people.couldntOpenFile", "Couldn't open that file.").en())?;
         let people = parse(&text).people;
         if people.archetypes.is_empty() {
             return Err(crate::i18n::Msg::new("tools.people.thatFileHasNoKinds", "That file has no kinds of people in it (an [archetypes] section). Is it a people.ini?").en().into());

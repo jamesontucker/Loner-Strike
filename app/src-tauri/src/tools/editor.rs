@@ -2360,7 +2360,7 @@ async fn api_open_recent(State(st): State<Shared>, Extension(ed): Extension<Ed>,
     }
     let dirs = wad_dirs(&st);
     blocking(move || {
-        let mut r = recent_list(&ed.dir).get(req.index).cloned().ok_or("That file isn't in the recent list any more.")?;
+        let mut r = recent_list(&ed.dir).get(req.index).cloned().ok_or_else(|| crate::i18n::Msg::new("tools.editor.fileIsntRecentList", "That file isn't in the recent list any more.").en())?;
         // P5: a project renamed or moved outside the app: found by its uid
         if !r.path.is_file() || (r.uid.is_some() && file_uid(&r.path) != r.uid) {
             match r.uid.as_deref().and_then(|u| find_project(&ed.dir, u, Some(&r.path))) {

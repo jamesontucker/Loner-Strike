@@ -28,7 +28,7 @@ pub fn move_vertices(b: &Brush, picks: &[Vec3], delta: Vec3) -> OpResult<Brush> 
     let verts = brush_vertices(b);
     let mut moved = vec![false; verts.len()];
     for p in picks {
-        let i = verts.iter().position(|v| (*v - *p).len() <= PICK_EPS).ok_or("That corner isn't on the brush any more.")?;
+        let i = verts.iter().position(|v| (*v - *p).len() <= PICK_EPS).ok_or_else(|| crate::i18n::Msg::new("editor.vertex.cornerIsntBrushAny", "That corner isn't on the brush any more.").en())?;
         moved[i] = true;
     }
     let pts: Vec<Vec3> = verts.iter().zip(&moved).map(|(v, m)| if *m { tidy(*v + delta) } else { *v }).collect();
@@ -104,7 +104,7 @@ pub fn merge_vertices(b: &Brush, picks: &[Vec3]) -> OpResult<Brush> {
     let verts = brush_vertices(b);
     let mut merged = vec![false; verts.len()];
     for p in picks {
-        let i = verts.iter().position(|v| (*v - *p).len() <= PICK_EPS).ok_or("That corner isn't on the brush any more.")?;
+        let i = verts.iter().position(|v| (*v - *p).len() <= PICK_EPS).ok_or_else(|| crate::i18n::Msg::new("editor.vertex.cornerIsntBrushAny", "That corner isn't on the brush any more.").en())?;
         merged[i] = true;
     }
     let n = merged.iter().filter(|m| **m).count() as f64;

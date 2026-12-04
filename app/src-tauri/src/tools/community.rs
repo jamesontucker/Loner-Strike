@@ -1344,13 +1344,13 @@ struct TryReq {
 }
 
 /// The file to install: the one asked for, else the index's, else the newest clean supported one.
-pub fn pick_file(files: &[Value], asked: Option<i64>, listed: i64) -> Result<i64, &'static str> {
+pub fn pick_file(files: &[Value], asked: Option<i64>, listed: i64) -> Result<i64, String> {
     let ok = |f: &&Value| f["clean"] == json!(true) && f["supported"] == json!(true);
     let want = asked.filter(|a| *a > 0).or((listed > 0).then_some(listed));
     if let Some(w) = want {
-        return files.iter().filter(ok).find(|f| f["id"].as_i64() == Some(w)).and_then(|f| f["id"].as_i64()).ok_or("The file this creation lists isn't on its GameBanana page any more (the author removed or replaced it), or GameBanana flagged it.");
+        return files.iter().filter(ok).find(|f| f["id"].as_i64() == Some(w)).and_then(|f| f["id"].as_i64()).ok_or_else(|| crate::i18n::Msg::new("tools.community.fileListedIsntOnPage", "The file this creation lists isn't on its GameBanana page any more (the author removed or replaced it), or GameBanana flagged it.").en());
     }
-    files.iter().find(ok).and_then(|f| f["id"].as_i64()).ok_or("There's no file on the page the app can install.")
+    files.iter().find(ok).and_then(|f| f["id"].as_i64()).ok_or_else(|| crate::i18n::Msg::new("tools.community.noFileAppCanInstall", "There's no file on the page the app can install.").en())
 }
 
 async fn api_try(State(st): State<Shared>, h: HeaderMap, Json(req): Json<TryReq>) -> Response {

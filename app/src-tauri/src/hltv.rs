@@ -804,7 +804,7 @@ async fn api_action(State(st): State<Shared>, UrlPath((id, action)): UrlPath<(St
             }
             "delete-demo" if e.remote.is_some() => {
                 let r = e.remote.as_ref().unwrap();
-                let path = (safe_demo(&req.name)).then(|| crate::remote::find_demo(r, &e.id, &e.game, &req.name)).flatten().ok_or("That demo isn't there any more.")?;
+                let path = (safe_demo(&req.name)).then(|| crate::remote::find_demo(r, &e.id, &e.game, &req.name)).flatten().ok_or_else(|| crate::i18n::Msg::new("hltv.demoIsntThereAny", "That demo isn't there any more.").en())?;
                 let busy = admin(&e).and_then(|a| a.send("status").ok()).map(|t| parse_status(&t).recording.as_deref() == Some(req.name.as_str())).unwrap_or(false);
                 if busy {
                     return Err(crate::i18n::Msg::new("hltv.hltvStillRecordingDemo", "HLTV is still recording that demo. Stop HLTV first.").en().into());
@@ -817,8 +817,8 @@ async fn api_action(State(st): State<Shared>, UrlPath((id, action)): UrlPath<(St
             }
             "fetch-demo" if e.remote.is_none() => {
                 // from a server on this computer into the player's game folder, ready for viewdemo
-                let from = find_demo(&e, &req.name).ok_or("That demo isn't there any more.")?;
-                let game = st.local_game().ok_or("Set up the game on this computer first.")?;
+                let from = find_demo(&e, &req.name).ok_or_else(|| crate::i18n::Msg::new("hltv.demoIsntThereAny", "That demo isn't there any more.").en())?;
+                let game = st.local_game().ok_or_else(|| crate::i18n::Msg::new("tools.studio.settings.setGameComputerFirst", "Set up the game on this computer first.").en())?;
                 let to = game.hl.join(&e.game).join(&req.name);
                 // (a server running from the game's own folder: it's there already)
                 let same = std::fs::canonicalize(&from).ok().zip(std::fs::canonicalize(&to).ok()).is_some_and(|(a, b)| a == b);
@@ -829,16 +829,16 @@ async fn api_action(State(st): State<Shared>, UrlPath((id, action)): UrlPath<(St
             }
             "fetch-demo" => {
                 // from the Linux server into the player's game folder, ready for viewdemo
-                let r = e.remote.as_ref().ok_or("That demo is on this computer already.")?;
-                let path = (safe_demo(&req.name)).then(|| crate::remote::find_demo(r, &e.id, &e.game, &req.name)).flatten().ok_or("That demo isn't there any more.")?;
-                let game = st.local_game().ok_or("Set up the game on this computer first.")?;
+                let r = e.remote.as_ref().ok_or_else(|| crate::i18n::Msg::new("hltv.demoComputerAlready", "That demo is on this computer already.").en())?;
+                let path = (safe_demo(&req.name)).then(|| crate::remote::find_demo(r, &e.id, &e.game, &req.name)).flatten().ok_or_else(|| crate::i18n::Msg::new("hltv.demoIsntThereAny", "That demo isn't there any more.").en())?;
+                let game = st.local_game().ok_or_else(|| crate::i18n::Msg::new("tools.studio.settings.setGameComputerFirst", "Set up the game on this computer first.").en())?;
                 let data = crate::remote::read_file(r, &path)?;
                 let to = game.hl.join(&e.game).join(&req.name);
                 std::fs::write(&to, data).map_err(|err| crate::i18n::Msg::new("browser.couldntSaveWhy", "Couldn't save it ({{reason}}).").arg("reason", &err).en())?;
                 Ok(json!({"ok": true}))
             }
             "delete-demo" => {
-                let path = find_demo(&e, &req.name).ok_or("That demo isn't there any more.")?;
+                let path = find_demo(&e, &req.name).ok_or_else(|| crate::i18n::Msg::new("hltv.demoIsntThereAny", "That demo isn't there any more.").en())?;
                 let busy = with_runs(|r| alive(r, &id))
                     && admin(&e).and_then(|r| r.send("status").ok()).map(|t| parse_status(&t).recording.as_deref() == Some(req.name.as_str())).unwrap_or(false);
                 if busy {

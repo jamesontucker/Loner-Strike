@@ -529,7 +529,7 @@ async fn api_find(State(st): State<Shared>, Extension(ed): Extension<Ed>, h: Hea
             Some(p) => p,
             None => {
                 use tauri_plugin_dialog::DialogExt;
-                let app = st.app.get().cloned().ok_or("The app isn't ready.")?;
+                let app = st.app.get().cloned().ok_or_else(|| crate::i18n::Msg::new("tools.editor.assets.appIsntReady", "The app isn't ready.").en())?;
                 let Some(p) = app.dialog().file().set_title("Find the map's missing files in…").blocking_pick_folder() else { return Ok(json!({"cancelled": true})) };
                 p.into_path().map_err(|_| crate::i18n::Msg::new("tools.editor.folderCantUsed", "That folder can't be used.").en())?
             }
@@ -647,7 +647,7 @@ async fn api_copy(State(st): State<Shared>, Extension(ed): Extension<Ed>, h: Hea
         let (assets, places, dir) = current(&st, &ed)?;
         let done = match req.to.as_str() {
             "game" => copy_to_game(&assets, &places)?,
-            "project" => copy_to_project(&assets, &places, dir.as_deref().ok_or("Save the map first: the files go in the project's folder.")?)?,
+            "project" => copy_to_project(&assets, &places, dir.as_deref().ok_or_else(|| crate::i18n::Msg::new("tools.editor.assets.saveMapFirstFiles", "Save the map first: the files go in the project's folder.").en())?)?,
             _ => return Err(crate::i18n::Msg::new("tools.editor.assets.copyThemWhere", "Copy them where?").en().into()),
         };
         let (assets, places, dir) = current(&st, &ed)?;

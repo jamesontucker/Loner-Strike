@@ -1067,7 +1067,7 @@ async fn api_learn(State(st): State<Shared>, headers: HeaderMap, on: Option<axum
         return forbidden();
     }
     let r = tokio::task::spawn_blocking(move || {
-        let client = servers::client(&st).ok_or("Set up the game on this computer first.")?;
+        let client = servers::client(&st).ok_or_else(|| crate::i18n::Msg::new("tools.studio.settings.setGameComputerFirst", "Set up the game on this computer first.").en())?;
         start_learning(client, req.maps, req.relearn).map(|job| json!({"ok": true, "job": job}))
     })
     .await

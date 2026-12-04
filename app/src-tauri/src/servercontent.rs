@@ -239,7 +239,7 @@ async fn api_set(State(st): State<Shared>, headers: HeaderMap, Json(req): Json<S
     }
     let r = tokio::task::spawn_blocking(move || {
         let mut items = load(&g.dir);
-        let it = items.iter_mut().find(|i| i["mod"].as_i64() == Some(req.mod_id) && i["section"] == req.section.as_str()).ok_or("That isn't on this server.")?;
+        let it = items.iter_mut().find(|i| i["mod"].as_i64() == Some(req.mod_id) && i["section"] == req.section.as_str()).ok_or_else(|| crate::i18n::Msg::new("servercontent.isntServer", "That isn't on this server.").en())?;
         if let Some(w) = req.who {
             it["who"] = json!(w);
         }

@@ -676,22 +676,22 @@ pub async fn guard(State(st): State<Shared>, req: Request, next: Next) -> Respon
     if m.role == Role::Moderator && path == "/api/admins/kick" {
         let uid = json_body.as_ref().and_then(|b| b["uid"].as_u64()).filter(|u| *u > 0 && *u < u32::MAX as u64).unwrap_or(0) as u32;
         let server = m.server.clone();
-        let verdict = tokio::task::spawn_blocking(move || -> Result<(), &'static str> {
-            let status = crate::servers::get(&server).and_then(|e| e.rcon()).and_then(|rc| rc.send("status").ok()).ok_or("The server didn't answer. Check that it's running.")?;
-            let who = common::steamid_for_uid(&status, uid).ok_or("That player isn't in the game any more.")?;
+        let verdict = tokio::task::spawn_blocking(move || -> Result<(), String> {
+            let status = crate::servers::get(&server).and_then(|e| e.rcon()).and_then(|rc| rc.send("status").ok()).ok_or_else(|| crate::i18n::Msg::new("control.serverDidntAnswerRunning", "The server didn't answer. Check that it's running.").en())?;
+            let who = common::steamid_for_uid(&status, uid).ok_or_else(|| crate::i18n::Msg::new("control.playerIsntInGameAnyMore", "That player isn't in the game any more.").en())?;
             // (an ID still pending, or a LAN one, can't be told apart from staff: not kicked)
             if !crate::admins::valid_steamid(&who.to_uppercase()) && who != "BOT" && who != "HLTV" {
-                return Err("Moderators can't kick a player whose SteamID isn't known yet. Try again in a moment, or ask an Admin.");
+                return Err(crate::i18n::Msg::new("control.moderatorsCantKickUnknown", "Moderators can't kick a player whose SteamID isn't known yet. Try again in a moment, or ask an Admin.").en());
             }
             if outranks_moderator(&server, &who.to_uppercase()) {
-                return Err(common::OUTRANKED);
+                return Err(common::OUTRANKED.into());
             }
             Ok(())
         })
         .await
-        .unwrap_or(Err(common::OUTRANKED));
+        .unwrap_or(Err(common::OUTRANKED.into()));
         if let Err(why) = verdict {
-            return refuse(StatusCode::FORBIDDEN, why);
+            return refuse(StatusCode::FORBIDDEN, &why);
         }
     }
     // their server, whatever the request said; their key and anything else of theirs stays here
@@ -982,7 +982,7 @@ async fn api_member(UrlPath(mid): UrlPath<String>, headers: HeaderMap, on: Optio
             return Ok(json!({"ok": true}));
         }
         edit(|s| {
-            let m = s.members.iter_mut().find(|m| m.id == mid).ok_or("They don't have access any more.")?;
+            let m = s.members.iter_mut().find(|m| m.id == mid).ok_or_else(|| crate::i18n::Msg::new("control.theyDontHaveAccess", "They don't have access any more.").en())?;
             m.role = role;
             Ok(m.clone())
         })
@@ -1065,7 +1065,7 @@ async fn api_redeem(Json(req): Json<RedeemReq>) -> Reply {
     }
     blocking(move || {
         let (m, key) = redeem(&req.invite, &req.name)?;
-        let e = crate::servers::get(&m.server).ok_or("That server isn't there any more.")?;
+        let e = crate::servers::get(&m.server).ok_or_else(|| crate::i18n::Msg::new("crashes.serverIsntMore", "That server isn't there any more.").en())?;
         let m2 = m.clone();
         std::thread::spawn(move || {
             game_admin(&m2, Some(m2.role));
@@ -1100,7 +1100,7 @@ pub fn helper_view(full: &Value) -> Value {
 async fn api_me(helper: Option<Extension<Helper>>) -> Reply {
     let Some(Extension(Helper(m))) = helper else { return forbidden() };
     blocking(move || {
-        let e = crate::servers::get(&m.server).ok_or("That server isn't there any more.")?;
+        let e = crate::servers::get(&m.server).ok_or_else(|| crate::i18n::Msg::new("crashes.serverIsntMore", "That server isn't there any more.").en())?;
         Ok(json!({"role": m.role, "role_name": m.role.name(), "name": m.name, "server": helper_view(&crate::servers::view(&e)), "version": VERSION}))
     })
     .await
@@ -1166,8 +1166,8 @@ async fn api_helper_console(helper: Option<Extension<Helper>>, Json(req): Json<C
                 }
             }
         }
-        let e = crate::servers::get(&m.server).ok_or("That server isn't there any more.")?;
-        let rcon = e.rcon().ok_or("The server isn't set up yet.")?;
+        let e = crate::servers::get(&m.server).ok_or_else(|| crate::i18n::Msg::new("crashes.serverIsntMore", "That server isn't there any more.").en())?;
+        let rcon = e.rcon().ok_or_else(|| crate::i18n::Msg::new("control.serverIsntSetUp", "The server isn't set up yet.").en())?;
         rcon.send(req.command.trim()).map(|out| json!({"reply": out})).map_err(|_| crate::i18n::Msg::new("consolehints.theServerDidntAnswerCheck", "The server didn't answer. Check that it's running.").en())
     })
     .await
@@ -1186,8 +1186,8 @@ async fn api_helper_hints(helper: Option<Extension<Helper>>, req: Option<Json<Hi
     let Some(Extension(Helper(m))) = helper else { return forbidden() };
     let req = req.map(|Json(r)| r).unwrap_or_default();
     blocking(move || {
-        let e = crate::servers::get(&m.server).ok_or("That server isn't there any more.")?;
-        let rcon = e.rcon().ok_or("The server isn't set up yet.")?;
+        let e = crate::servers::get(&m.server).ok_or_else(|| crate::i18n::Msg::new("crashes.serverIsntMore", "That server isn't there any more.").en())?;
+        let rcon = e.rcon().ok_or_else(|| crate::i18n::Msg::new("control.serverIsntSetUp", "The server isn't set up yet.").en())?;
         if let Some(name) = req.value {
             let name = name.trim().to_string();
             let v = if rules::console_line(m.role, &name).is_ok() { crate::consolehints::value(&m.server, &rcon, &name) } else { None };
@@ -1231,7 +1231,7 @@ fn game_admin(m: &Member, role: Option<Role>) {
 async fn api_join_info(helper: Option<Extension<Helper>>) -> Reply {
     let Some(Extension(Helper(m))) = helper else { return forbidden() };
     blocking(move || {
-        let e = crate::servers::get(&m.server).ok_or("That server isn't there any more.")?;
+        let e = crate::servers::get(&m.server).ok_or_else(|| crate::i18n::Msg::new("crashes.serverIsntMore", "That server isn't there any more.").en())?;
         // the address the game is reached at from elsewhere: a Linux server's, or the public
         // address the owner set; otherwise the helper's app uses the one it reached this app at
         let public = (e.remote.is_some() || e.public_address.is_some()).then(|| e.connect());
@@ -1253,9 +1253,9 @@ async fn api_shared_join(State(st): State<Shared>, UrlPath(id): UrlPath<String>,
     }
     let restart = req.map(|Json(r)| r.restart).unwrap_or(false);
     blocking(move || {
-        let s = client::get(&id).ok_or("That shared server isn't in your list any more.")?;
+        let s = client::get(&id).ok_or_else(|| crate::i18n::Msg::new("control.client.sharedServerIsntListMore", "That shared server isn't in your list any more.").en())?;
         let (status, _, bytes) = client::call(&s, "POST", "/api/control/join", Some("application/json"), Bytes::from_static(b"{}"))?;
-        let v: Value = serde_json::from_slice(&bytes).map_err(|_| "The owner's Loner-Strike answered strangely.")?;
+        let v: Value = serde_json::from_slice(&bytes).map_err(|_| crate::i18n::Msg::new("control.ownersLonerStrikeAnswered", "The owner's Loner-Strike answered strangely.").en())?;
         if let Some(e) = v["error"].as_str() {
             return Err(e.to_string());
         }
@@ -1270,7 +1270,7 @@ async fn api_shared_join(State(st): State<Shared>, UrlPath(id): UrlPath<String>,
         } else {
             Some(format!("{}:{}", reached.split(':').next().unwrap_or(reached), v["port"].as_u64().unwrap_or(27015)))
         };
-        let address = v["address"].as_str().filter(|a| !a.is_empty() && a.len() < 300).map(String::from).or(fallback).ok_or("The owner hasn't set a public address for the game. Ask them to set one (Overview, Public address).")?;
+        let address = v["address"].as_str().filter(|a| !a.is_empty() && a.len() < 300).map(String::from).or(fallback).ok_or_else(|| crate::i18n::Msg::new("control.ownerHasntSetPublic", "The owner hasn't set a public address for the game. Ask them to set one (Overview, Public address).").en())?;
         let address = address.as_str();
         // only an address and a plain password reach the game's command line
         if address.starts_with('-') || !address.chars().all(|c| c.is_ascii_alphanumeric() || ".:-".contains(c)) {

@@ -192,7 +192,7 @@ fn parse_entities(text: &str) -> Result<Vec<RawEntity>, String> {
     let mut out = Vec::new();
     while let Some((tok, line)) = lx.next()? {
         if tok != Tok::Sym('{') {
-            return Err(format!("Line {line}: expected '{{' to start an entity but found {}.", describe(&tok)));
+            return Err(crate::i18n::Msg::new("editor.mapfile.expectedEntityStart", "Line {{line}}: expected '{' to start an entity but found {{found}}.").arg("line", &line).arg("found", &describe(&tok)).en());
         }
         let mut ent = RawEntity { keys: Vec::new(), brushes: Vec::new() };
         loop {

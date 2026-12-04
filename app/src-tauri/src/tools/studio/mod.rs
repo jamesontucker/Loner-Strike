@@ -413,7 +413,7 @@ pub fn register_mode(cfg: &Path, g: &Graph, plugin: &str) -> Result<(), String> 
     let modes = crate::extras::parse_modes(&ini);
     let listed = modes.iter().any(|(m, _)| m == id);
     if listed && !ours(&gm) {
-        return Err(format!("The game already has a mode called \u{201c}{id}\u{201d} that wasn't made in the Studio. Give this mode another id."));
+        return Err(crate::i18n::Msg::new("tools.studio.gameAlreadyHasModeId", "The game already has a mode called “{{id}}” that wasn't made in the Studio. Give this mode another id.").arg("id", &id).en());
     }
     if !listed && modes.len() >= MAX_MODES {
         return Err(crate::i18n::Msg::new("tools.studio.gameModeMenuHolds", "The Game Mode Menu holds {{max}} modes and this game has that many. Remove one first.").arg("max", &MAX_MODES).en());
@@ -1067,7 +1067,7 @@ async fn api_command(State(st): State<Shared>, h: HeaderMap, Json(req): Json<Com
         }
         if let Some(set) = req.set {
             let g = graph_of(set.graph)?;
-            let v = g.variables.iter().chain(g.functions.iter().flat_map(|f| f.locals.iter())).find(|x| x.id == set.var).ok_or("That variable isn't in the mode.")?;
+            let v = g.variables.iter().chain(g.functions.iter().flat_map(|f| f.locals.iter())).find(|x| x.id == set.var).ok_or_else(|| crate::i18n::Msg::new("tools.studio.variableIsntMode", "That variable isn't in the mode.").en())?;
             if set.who > 32 || (v.scope == "team" && !(1..=2).contains(&set.who)) || (v.scope == "player" && set.who == 0) {
                 return Err(crate::i18n::Msg::new("tools.studio.playerTeamIsntRight", "That player or team isn't right for this variable.").en().into());
             }

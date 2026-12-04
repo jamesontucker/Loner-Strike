@@ -182,7 +182,7 @@ async fn api_save_pack(State(st): State<Shared>, Extension(ed): Extension<Ed>, h
     }
     let game = st.local_game().map(|g| g.dir.clone());
     blocking(move || {
-        let game = game.ok_or("Set up the game first: component files go in its folder.")?;
+        let game = game.ok_or_else(|| crate::i18n::Msg::new("tools.editor.components.setUpGameFirst", "Set up the game first: component files go in its folder.").en())?;
         let path = pack_path(&game, req.map.trim(), req.mode.as_deref().map(str::trim))?;
         let (text, n, skipped) = {
             let g = ed.lock();
@@ -192,7 +192,7 @@ async fn api_save_pack(State(st): State<Shared>, Extension(ed): Extension<Ed>, h
         if n == 0 {
             return Err(crate::i18n::Msg::new("tools.editor.components.thereAreNoComponentsLs", "There are no components (ls_ entities) in the map to save. Drag some in from Components.").en().into());
         }
-        let dir = path.parent().ok_or("That folder can't be used.")?;
+        let dir = path.parent().ok_or_else(|| crate::i18n::Msg::new("tools.editor.folderCantUsed", "That folder can't be used.").en())?;
         std::fs::create_dir_all(dir).map_err(|e| crate::i18n::Msg::new("tools.editor.components.couldntMakeTheComponentsFolder", "Couldn't make the components folder ({{reason}}).").arg("reason", &e).en())?;
         let rel = path.strip_prefix(&game).map(|p| p.to_string_lossy().replace('\\', "/")).unwrap_or_else(|_| path.to_string_lossy().to_string());
         // P5 (QA round 3): the same as the file there: nothing to save, no History entry, no .bak
@@ -216,11 +216,11 @@ async fn api_load_pack(State(st): State<Shared>, Extension(ed): Extension<Ed>, h
     }
     let game = st.local_game().map(|g| g.dir.clone());
     blocking(move || {
-        let game = game.ok_or("Set up the game first.")?;
+        let game = game.ok_or_else(|| crate::i18n::Msg::new("navs.setUpTheGameFirst", "Set up the game first.").en())?;
         let mine = pack_path(&game, req.map.trim(), req.mode.as_deref().map(str::trim))?;
         // the player's own file, else the shipped one
         let shipped = mine.parent().and_then(Path::parent).map(|c| c.join("gamemodes").join("components").join(mine.file_name().unwrap_or_default()));
-        let path = [Some(mine.clone()), shipped].into_iter().flatten().find(|p| p.is_file()).ok_or("There's no component file for that map yet.")?;
+        let path = [Some(mine.clone()), shipped].into_iter().flatten().find(|p| p.is_file()).ok_or_else(|| crate::i18n::Msg::new("tools.editor.components.theresNoComponentFile", "There's no component file for that map yet.").en())?;
         if std::fs::metadata(&path).map(|m| m.len()).unwrap_or(u64::MAX) > MAX_PACK {
             return Err(crate::i18n::Msg::new("tools.editor.components.thatComponentFileIsToo", "That component file is too big.").en().into());
         }

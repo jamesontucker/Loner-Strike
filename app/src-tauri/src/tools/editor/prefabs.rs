@@ -594,7 +594,7 @@ async fn api_save(Extension(ed): Extension<Ed>, h: HeaderMap, Json(req): Json<Sa
         meta.origin = Some(prefab::Origin::local());
         // Replace it (asked in the Save dialog): the same prefab, new pieces
         let id = match &req.replace {
-            Some(r) => save_over(&dir, r.strip_prefix(MINE).filter(|x| prefab::valid_id(x)).ok_or("Only your own prefabs can be replaced.")?, &frag, &meta, thumb.as_deref())?,
+            Some(r) => save_over(&dir, r.strip_prefix(MINE).filter(|x| prefab::valid_id(x)).ok_or_else(|| crate::i18n::Msg::new("tools.editor.prefabs.onlyYourOwnPrefabs", "Only your own prefabs can be replaced.").en())?, &frag, &meta, thumb.as_deref())?,
             None => save(&dir, &frag, &meta, thumb.as_deref())?,
         };
         Ok(json!({"ok": true, "id": id, "name": meta.name}))
@@ -616,9 +616,9 @@ async fn api_edit(Extension(ed): Extension<Ed>, h: HeaderMap, Json(req): Json<Ed
     }
     blocking(move || {
         let dir = lib_dir(&ed.dir);
-        let own = req.id.strip_prefix(MINE).filter(|x| prefab::valid_id(x)).ok_or("Only your own prefabs can be changed. Save a copy first.")?.to_string();
+        let own = req.id.strip_prefix(MINE).filter(|x| prefab::valid_id(x)).ok_or_else(|| crate::i18n::Msg::new("tools.editor.prefabs.onlyYourOwnPrefabs2", "Only your own prefabs can be changed. Save a copy first.").en())?.to_string();
         let path = dir.join(format!("{own}.json"));
-        let mut m: PrefabMeta = std::fs::read_to_string(&path).ok().and_then(|t| serde_json::from_str(&t).ok()).ok_or("That prefab isn't there any more.")?;
+        let mut m: PrefabMeta = std::fs::read_to_string(&path).ok().and_then(|t| serde_json::from_str(&t).ok()).ok_or_else(|| crate::i18n::Msg::new("tools.editor.prefabs.prefabIsntMore", "That prefab isn't there any more.").en())?;
         if let Some(n) = req.name {
             let n = prefab::clean_text(&n, 64);
             if n.is_empty() {
@@ -664,7 +664,7 @@ async fn api_delete(Extension(ed): Extension<Ed>, h: HeaderMap, Json(req): Json<
     }
     blocking(move || {
         let dir = lib_dir(&ed.dir);
-        let own = req.id.strip_prefix(MINE).filter(|x| prefab::valid_id(x)).ok_or("The starter prefabs can't be deleted.")?;
+        let own = req.id.strip_prefix(MINE).filter(|x| prefab::valid_id(x)).ok_or_else(|| crate::i18n::Msg::new("tools.editor.prefabs.starterPrefabsCantDeleted", "The starter prefabs can't be deleted.").en())?;
         delete(&dir, own)?; // P5: and its waiting update
         Ok(json!({"ok": true}))
     })

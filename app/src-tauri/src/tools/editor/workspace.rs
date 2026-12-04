@@ -531,8 +531,8 @@ async fn api_project_action(State(st): State<Shared>, Extension(ed): Extension<E
     blocking(move || {
         let (rows, _) = collect(&st2, &ed)?;
         let want = PathBuf::from(&req.path);
-        let r = rows.iter().find(|r| r.path.as_ref() == Some(&want)).cloned().ok_or("That file isn't one of this map's files.")?;
-        let path = r.path.clone().ok_or("That file isn't one of this map's files.")?;
+        let r = rows.iter().find(|r| r.path.as_ref() == Some(&want)).cloned().ok_or_else(|| crate::i18n::Msg::new("tools.editor.workspace.fileIsntOneMaps", "That file isn't one of this map's files.").en())?;
+        let path = r.path.clone().ok_or_else(|| crate::i18n::Msg::new("tools.editor.workspace.fileIsntOneMaps", "That file isn't one of this map's files.").en())?;
         match req.action.as_str() {
             "reveal" => {
                 if !path.exists() {

@@ -3369,7 +3369,7 @@ async fn api_create_remote(State(st): State<Shared>, headers: HeaderMap, Json(re
     let res = crate::setup_api::resources_for(&st);
     let st2 = st.clone();
     let r = tokio::task::spawn_blocking(move || {
-        let client = client(&st2).ok_or("Set up the game on this computer first: the server's plugins are built with it.")?;
+        let client = client(&st2).ok_or_else(|| crate::i18n::Msg::new("servers.setUpGameComputer", "Set up the game on this computer first: the server's plugins are built with it.").en())?;
         create_remote(req, client, res?).map(|(id, job)| json!({"ok": true, "id": id, "job": job}))
     })
     .await
@@ -3455,7 +3455,7 @@ async fn api_create(State(st): State<Shared>, headers: HeaderMap, on: Option<axu
     let res = crate::setup_api::resources_for(&st);
     let st2 = st.clone();
     let r = tokio::task::spawn_blocking(move || {
-        let client = client(&st2).ok_or("Set up the game first: servers are made from it.")?;
+        let client = client(&st2).ok_or_else(|| crate::i18n::Msg::new("servers.setUpGameFirst", "Set up the game first: servers are made from it.").en())?;
         create(req, client, res?).map(|(id, job)| json!({"ok": true, "id": id, "job": job}))
     })
     .await
@@ -4149,8 +4149,8 @@ async fn api_console_hints(UrlPath(id): UrlPath<String>, headers: HeaderMap, on:
     let on_phone = on.is_none();
     let req = req.map(|Json(r)| r).unwrap_or_default();
     let r = tokio::task::spawn_blocking(move || {
-        let e = get(&id).ok_or("That server isn't there any more.")?;
-        let rcon = e.rcon().ok_or("The server isn't set up yet.")?;
+        let e = get(&id).ok_or_else(|| crate::i18n::Msg::new("crashes.serverIsntMore", "That server isn't there any more.").en())?;
+        let rcon = e.rcon().ok_or_else(|| crate::i18n::Msg::new("control.serverIsntSetUp", "The server isn't set up yet.").en())?;
         let fits = |n: &str| !on_phone || crate::control::rules::console_line(crate::control::Role::Admin, n).is_ok();
         if let Some(name) = req.value {
             let name = name.trim();
@@ -4204,8 +4204,8 @@ async fn api_console_cmd(UrlPath(id): UrlPath<String>, headers: HeaderMap, on: O
         return answer(Err(why));
     }
     let r = tokio::task::spawn_blocking(move || {
-        let e = get(&id).ok_or("That server isn't there any more.")?;
-        let rcon = e.rcon().ok_or("The server isn't set up yet.")?;
+        let e = get(&id).ok_or_else(|| crate::i18n::Msg::new("crashes.serverIsntMore", "That server isn't there any more.").en())?;
+        let rcon = e.rcon().ok_or_else(|| crate::i18n::Msg::new("control.serverIsntSetUp", "The server isn't set up yet.").en())?;
         // (keys and passwords blanked, as in the console: cvarlist prints them all)
         rcon.send(&cmd).map(|out| json!({"reply": out.lines().map(hide_passwords).collect::<Vec<_>>().join("\n")})).map_err(|_| crate::i18n::Msg::new("consolehints.theServerDidntAnswerCheck", "The server didn't answer. Check that it's running.").en())
     })

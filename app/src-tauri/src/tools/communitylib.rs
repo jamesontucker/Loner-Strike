@@ -1213,7 +1213,7 @@ async fn api_update(State(st): State<Shared>, h: HeaderMap, Json(req): Json<KeyR
     run(move || {
         let it = entry(&req.key)?;
         let idx = super::community::index_cached();
-        let file = newer(&it, &idx).ok_or("There's no newer version listed.")?;
+        let file = newer(&it, &idx).ok_or_else(|| crate::i18n::Msg::new("tools.communitylib.theresNoNewerVersion", "There's no newer version listed.").en())?;
         apply_update(&st, &it, file)
     })
     .await
@@ -1250,7 +1250,7 @@ async fn api_go_back(State(st): State<Shared>, h: HeaderMap, Json(req): Json<Key
 
 async fn api_notes(axum::extract::Path((model, id)): axum::extract::Path<(String, i64)>) -> Response {
     run(move || {
-        let model = Model::parse(&model).filter(|_| id > 0 && id < 100_000_000).ok_or("That isn't a GameBanana page.")?;
+        let model = Model::parse(&model).filter(|_| id > 0 && id < 100_000_000).ok_or_else(|| crate::i18n::Msg::new("tools.community.thatIsntAGamebananaPage", "That isn't a GameBanana page.").en())?;
         let url = format!("https://gamebanana.com/apiv11/{}/{id}/Updates?_nPage=1&_nPerpage=5", if model == Model::Spray { "Spray" } else { "Mod" });
         let r = crate::sys::http().get(url).header("User-Agent", "LonerStrike/1.0 (community browser)").timeout(Duration::from_secs(15)).send().map_err(|_| crate::i18n::Msg::new("tools.communitylib.couldntReachGamebanana", "Couldn't reach GameBanana.").en())?;
         let mut b = Vec::new();
