@@ -66,6 +66,19 @@ new const HELP_PAGES[][][] =
 	{ "laststand", "laststand" }, { "br", "br" }, { "br_duo", "br" }, { "br_squads", "br" }
 }
 
+// Settings rows that belong to a family of modes, by cvar prefix: shown only while one of those
+// modes runs (a mode plugin's cvars stay registered after its map, so the cvar existing isn't
+// enough). The same table as the app's FAMILIES (app/ui/src/views/Settings.tsx); checked by
+// scripts/help-pages-check.py.
+new const MODE_FAMILIES[][][] =
+{
+	{ "gm_gg_", "gungame gungame_team gungame_solo" }, { "gg_", "gungame gungame_team gungame_solo" }, { "gmdm_", "csdm csdm_ffa" },
+	{ "gm_zp_", "zombie zp5 ze" }, { "zp_", "zombie zp5 ze" }, { "gm_ze_", "ze" }, { "gm_race_", "race" }, { "gm_jb_", "jailbreak" },
+	{ "wc3_", "war3" }, { "sh_", "shero" }, { "hns_", "hns" }, { "pbmoves_", "paintball" }, { "kz_", "kreedz" },
+	{ "deathrun_", "deathrun" }, { "lst_", "laststand" }, { "br_", "br br_duo br_squads" }, { "dr_", "deathrun" }, { "PBR_", "paintball" },
+	{ "bb_", "basebuilder" }, { "sj_", "soccerjam" }
+}
+
 enum { CAT_HIDDEN, CAT_BOT, CAT_MATCH, CAT_FUN }
 enum { SC_NONE, SC_GLOBAL, SC_MODE }
 
@@ -3805,8 +3818,8 @@ setting_visible(s, cat)
 {
 	if (SETTINGS[s][SD_Cat] != cat)
 		return false
-	// settings that belong to a mode's plugin only show while it is loaded
-	if (!get_cvar_pointer(SETTINGS[s][SD_Cvar]))
+	// settings that belong to a mode's plugin only show while it is loaded, and only in its modes
+	if (!get_cvar_pointer(SETTINGS[s][SD_Cvar]) || !family_ok(SETTINGS[s][SD_Cvar]))
 		return false
 	if (g_Career && SETTINGS[s][SD_Scope] != SC_GLOBAL)
 		return false
@@ -3853,6 +3866,21 @@ setting_visible(s, cat)
 		return false
 	if (equal(SETTINGS[s][SD_Cvar], "amx_language") && !is_dedicated_server())
 		return false
+	return true
+}
+
+// a row of a mode family (MODE_FAMILIES) only in those modes; any other row always
+bool:family_ok(const cvar[])
+{
+	for (new i = 0; i < sizeof MODE_FAMILIES; i++)
+	{
+		if (!equal(cvar, MODE_FAMILIES[i][0], strlen(MODE_FAMILIES[i][0])))
+			continue
+		new list[64], me[40]
+		formatex(list, charsmax(list), " %s ", MODE_FAMILIES[i][1])
+		formatex(me, charsmax(me), " %s ", g_ModeId[g_Cur])
+		return contain(list, me) != -1
+	}
 	return true
 }
 
