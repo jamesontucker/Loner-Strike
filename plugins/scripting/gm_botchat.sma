@@ -180,7 +180,9 @@ new const WORDS[][] = { "", "", "", "", "", "", "", "", "man", "dude", "mate", "
 new const EMOTES[][] = { "", "", "", "", "", ":)", ":D", "^^", ":P", ";)", ":/", ":(", "=)" }
 new g_Laugh[33], g_Word[33], g_Emote[33], bool:g_TextSpeak[33], g_Typos[33], g_Shouty[33], Float:g_Chatty[33]
 
-new g_pLevel, g_pHumans, g_pDeadChat, g_pStop, g_pObey
+new g_pLevel, g_pHumans, g_pDeadChat, g_pStop, g_pObey, g_pGlance
+new Float:g_GlanceAt[33]                    // a bot last glanced at someone talking then
+#define TASK_GLANCE 9500                    // a glance a moment after the line starts (+ bot)
 new bool:g_BotFun                   // gm_botfun is running (bf_danger)
 new bool:g_Fork                     // Loner-Strike's game DLL (ls_bot)
 new bool:g_MatchMode, bool:g_ClassicMode, bool:g_SteeredMode   // from the mode's id
@@ -562,6 +564,8 @@ public cmd_voice()
 	if (equal(what, "start"))
 	{
 		g_VoiceLongSaid[id] = false
+		// (heads turn while they're still talking)
+		glance(id, 0, false)
 		return PLUGIN_HANDLED
 	}
 	if (equal(what, "still"))
@@ -703,6 +707,8 @@ public plugin_init()
 	g_pDeadChat = register_cvar("gm_botchat_deadchat", "-1")
 	g_pStop = register_cvar("gm_botchat_stop", "1")
 	g_pObey = register_cvar("gm_botchat_obey", "2")
+	// bots near someone talking glance at them now and then (0 off)
+	g_pGlance = register_cvar("gm_botchat_glance", "1")
 	register_srvcmd("gm_botchat_reload", "cmd_reload")
 	// Loner-Strike's engine (ReHLDS fork) runs this when a person starts and stops talking
 	register_srvcmd("gm_voice", "cmd_voice")
@@ -9666,6 +9672,94 @@ public fw_box_touch(box, toucher)
 	return HAM_SUPERCEDE
 }
 
+// ---- glances: someone talks, and bots near them look over for a second or two, the way people
+// do (the one named nearly always; a few for a line to everyone; the rest now and then, the
+// friendly and curious ones more, the quiet try-hard less), staggered, a little off-centre
+
+// How likely one bot glances: named, a line to everyone, anyone else (its own way on top)
+Float:glance_chance(bool:named, bool:group, Float:own)
+{
+	new Float:p = named ? 0.92 : group ? 0.5 : 0.22
+	return floatclamp(p * own, 0.0, 0.97)
+}
+
+Float:glance_own(bot)
+{
+	new Float:f = 1.0
+	if (trait(bot, "warmth", "warm") || trait(bot, "humor", "goofy") || trait(bot, "age", "kid") || trait(bot, "talk", "chatty"))
+		f += 0.35
+	if (fun_tryhard(bot) || trait(bot, "talk", "silent") || trait(bot, "talk", "quiet") || trait(bot, "warmth", "cold"))
+		f -= 0.4
+	return f
+}
+
+glance(id, named, bool:group)
+{
+	if (!g_pGlance || !get_pcvar_num(g_pGlance) || !puppets_ok() || !is_user_alive(id) || g_Career)
+		return
+	new Float:ho[3], Float:now = get_gametime(), n
+	pev(id, pev_origin, ho)
+	for (new b = 1; b <= MaxClients; b++)
+	{
+		if (b == id || !is_user_alive(b) || !is_user_bot(b) || now - g_GlanceAt[b] < 3.0 || fighting(b) || bot_afk(b))
+			continue
+		// (not mid-order, nor planting or defusing)
+		if ((g_ReqAct[b] && req_live(b)) || g_ReqWaitLive[b])
+			continue
+		new Float:v[3]
+		pev(b, pev_vuser1, v)
+		if (floatround(v[1]) & 3)
+			continue
+		new Float:o[3]
+		pev(b, pev_origin, o)
+		if (get_distance_f(o, ho) > 600.0 || !can_see(b, id))
+			continue
+		new bool:isnamed = b == named
+		if (!isnamed && group && n >= 3)
+			continue
+		if (random_float(0.0, 1.0) >= glance_chance(isnamed, group, glance_own(b)))
+			continue
+		g_GlanceAt[b] = now
+		n++
+		new data[2]
+		data[0] = id
+		data[1] = get_user_userid(id)
+		remove_task(TASK_GLANCE + b)
+		set_task(random_float(0.2, 0.8), "task_glance", TASK_GLANCE + b, data, 2)
+	}
+}
+
+// One bot can see another (eyes to eyes, nothing in the way)
+bool:can_see(a, b)
+{
+	new Float:x[3], Float:y[3]
+	if (!eye_of(a, x) || !eye_of(b, y))
+		return false
+	new tr = create_tr2(), Float:f
+	engfunc(EngFunc_TraceLine, x, y, IGNORE_MONSTERS, a, tr)
+	get_tr2(tr, TR_flFraction, f)
+	free_tr2(tr)
+	return f >= 0.99
+}
+
+public task_glance(const data[], tid)
+{
+	new bot = tid - TASK_GLANCE, id = data[0]
+	if (!is_user_alive(bot) || !is_user_alive(id) || get_user_userid(id) != data[1] || fighting(bot))
+		return
+	new Float:secs = random_float(1.0, 2.0)
+	if (brain_cvar("bot_ls_face"))
+	{
+		server_cmd("ls_bot %d face %d %.1f", bot, id, secs)
+		return
+	}
+	new Float:at[3]
+	eye_of(id, at)
+	for (new i = 0; i < 3; i++)
+		at[i] += random_float(-12.0, 12.0)
+	server_cmd("ls_bot %d look %.0f %.0f %.0f %.1f", bot, at[0], at[1], at[2], secs)
+}
+
 // ---- the newer silly and social ones: shoot each other, something crazy, conga, shoot
 // that, stick together; and orders with a time on them ----------------------------------
 
@@ -12736,6 +12830,7 @@ heard_line(id, const said[], bool:team, bool:typed)
 	// a bot on the other side doesn't see team chat (and the stand-in isn't talking to itself)
 	if (to && ((team && get_user_team(to) != get_user_team(id)) || to == id))
 		to = 0
+	glance(id, to, crowd_words(msg))
 	// questions with real answers and things to do ("money?", "cover me", "go b"); not small talk
 	// that only sounds like one ("where are you guys from" isn't "where are you", "where
 	// everyone at" isn't "where are they")
@@ -15915,6 +16010,17 @@ public cmd_selftest()
 			ok ? pass++ : fail++
 			server_print("[selftest] %s team order ^"%s^"", ok ? "PASS" : "FAIL", TA[i])
 		}
+	}
+	// glances: the one named nearly always, a line to everyone often, anyone else now and then; off switch
+	{
+		new bool:ok = glance_chance(true, false, 1.0) >= 0.9 && glance_chance(false, true, 1.0) >= 0.45 && glance_chance(false, false, 1.0) <= 0.3
+			&& glance_chance(false, false, 0.6) < glance_chance(false, false, 1.35) && g_pGlance != 0
+		new keep = get_pcvar_num(g_pGlance)
+		set_pcvar_num(g_pGlance, 0)
+		ok = ok && !get_pcvar_num(g_pGlance)
+		set_pcvar_num(g_pGlance, keep)
+		ok ? pass++ : fail++
+		server_print("[selftest] %s glances: named nearly always, group often, others now and then, gm_botchat_glance off", ok ? "PASS" : "FAIL")
 	}
 	// grudges: held at obey 0-2 for a few rounds, not at 3 (everyone who can does it)
 	{
