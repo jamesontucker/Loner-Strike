@@ -219,3 +219,29 @@ Still open after round 2:
 - Failed get-ins stay high on crazytank/crazytank_x (bikes and mini tanks): the hop-on helps (10 a run) but many fail
   standing on it "not on its controls" - the controls spot for some vehicles is off (round 1's ControlsSpot).
 - Riders had no fights (0 s in 36 s riding); passengers mostly hop on in quiet moments by design.
+
+### Round 3
+- de_crazytank's gun towers (`ls_ride guns` dumps each gun's controls, stand point, nav and ladders round it): there are
+  no ladders. The 30 cals in the static tank are reached by a ramp/stair area (#1331, -520 to -408) that the nav has;
+  the path is right. Bots failed because a fight drops the MoveTo path and LsModeMove then thinks it's still on its way
+  (now re-pathed every 2 s after a fight) and because the test sends hand guns to bots mid-fight. Give-ups now say why:
+  20 of 21 on de_crazytank were "out of time" (17) or "someone close" (3). The "gun"/"gun2" pair (z -282) is reached in
+  the nav by a 190 u straight-up link (#38 -> #3255) no one can climb - a learner link, not a hand fix; left alone.
+  No nav was hand-edited.
+- Get-ins: the controls box (func_vehiclecontrols, in the vehicle's frame) has no headroom; a bot over a low seat but
+  too tall for it now crouches. The "on it, not on its controls" failures are gone: every failure left is "not on it"
+  (the vehicle on another level, -60 to -470 u away in height).
+- Rams: drivers make planned runs at someone on foot at the vehicle's level (drive at where they were, the ram once in
+  sight); chases from further and with the enemy in view when it's over 700 u off.
+- Riders may board with a fight near (not within 900 u in view).
+
+| round 2 -> round 3 | de_crazytank | crazytank |
+|---|---|---|
+| ram attempts / rams started | 1 / 0 -> 3 / 2 | 1 / 1 -> 0 / 0 |
+| in a fight at the wheel (trigger down) | 8 s (2) -> 20 s (4) | 6 s (1) -> 5 s (1) |
+| chases / drove off | 5 / 1 -> 7 / 4 | 3 / 1 -> 3 / 1 |
+| drives / failed get-ins | 11 / 7 -> 10 / 8 | 13 / 23 -> 25 / 16 |
+| guns manned / gave up / shots | 0 / 24 / 0 -> 2 / 21 / 103 | 3 / 9 / 0 -> 0 / 16 / 0 |
+| ride along: tries / on | 11 / 8 -> 3 / 1 | 0 / 0 -> 0 / 0 |
+| teammates rammed | 3 -> 1 | 1 -> 2 |
+Logs: ~/loner-strike-sim/vc/runs-round3.tgz.
