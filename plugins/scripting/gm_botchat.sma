@@ -670,7 +670,7 @@ public plugin_init()
 {
 	ls_register_dictionaries()
 	register_plugin(PLUGIN, VERSION, AUTHOR)
-	g_pLevel  = register_cvar("gm_botchat", "2")
+	g_pLevel  = register_cvar("gm_botchat", "3")
 	g_pHumans = register_cvar("gm_botchat_humans", "1")
 	g_pDeadChat = register_cvar("gm_botchat_deadchat", "-1")
 	g_pStop = register_cvar("gm_botchat_stop", "1")
