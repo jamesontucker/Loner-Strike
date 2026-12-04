@@ -27,6 +27,7 @@
 #define _ls_lang_included
 
 #include <amxmodx>
+#include <ls_modenames>
 
 /* Registers every addons/amxmodx/data/lang/loner_*.txt (once per plugin; AMX Mod X keeps
  * one copy of the words however many plugins register the same file). */
@@ -599,6 +600,25 @@ stock ls_cfg_text(id, const prefix[], const cfgid[], const fallback[], out[], le
 stock ls_mode_desc(id, const mode[], const fallback[], out[], len)
 {
 	return ls_cfg_text(id, "GM_MODE_DESC_", mode, fallback, out, len)
+}
+
+/* A mode's name in the player's language (GM_MODE_NAME_<ID>), only while modes.ini still has
+ * the built-in English (ls_modenames.inc, written from loner_en.txt): a host's own name, or a
+ * mode the dictionary doesn't know, shows as written. id may be LANG_SERVER. */
+stock ls_mode_name(id, const mode[], const fallback[], out[], len)
+{
+	copy(out, len, fallback)
+	if (!mode[0] || !fallback[0])
+		return strlen(out)
+	for (new i = 0; i < sizeof LS_MODE_EN_ID; i++)
+	{
+		if (!equali(mode, LS_MODE_EN_ID[i]))
+			continue
+		if (equal(fallback, LS_MODE_EN_NAME[i]))
+			ls_cfg_text(id, "GM_MODE_NAME_", mode, fallback, out, len)
+		break
+	}
+	return strlen(out)
 }
 
 /* For a plugin's own menu: back/next/exit in the player's language (the Game Mode Menu's

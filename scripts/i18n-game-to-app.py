@@ -46,6 +46,7 @@ GAME = os.path.join(ROOT, "plugins", "game", "addons", "amxmodx", "data", "lang"
 SMA = os.path.join(ROOT, "plugins", "scripting", "gamemodes.sma")
 OUT = "modeSettings.json"
 OUT_TEXT = "gameText.json"
+MODE_INC = os.path.join(ROOT, "plugins", "scripting", "include", "ls_modenames.inc")
 CFG = os.path.join(ROOT, "plugins", "configs", "gamemodes")
 
 
@@ -200,6 +201,24 @@ def main(argv):
         else:
             open(path, "w", encoding="utf-8").write(text)
             print(f"  wrote {lang}/{out} ({what})")
+    # the plugins' copy of the built-in modes' English names (ls_mode_name translates a name only
+    # while modes.ini still has it, so a host's own name stays as written)
+    ids = [r[0] for r in ini_rows("modes.ini") if len(r) > 1 and english.get(f"GM_MODE_NAME_{r[0].upper()}") == r[1]]
+    text = (
+        "/* The built-in modes' English names, as modes.ini and loner_en.txt (GM_MODE_NAME_<ID>) have\n"
+        " * them. Written by scripts/i18n-game-to-app.py: don't edit. ls_mode_name (ls_lang.inc) shows\n"
+        " * a mode's name in the player's language only while modes.ini still has this English. */\n"
+        "#if defined _ls_modenames_included\n  #endinput\n#endif\n#define _ls_modenames_included\n\n"
+        "stock const LS_MODE_EN_ID[][] = {\n" + ",\n".join(f'\t"{i}"' for i in ids) + "\n};\n"
+        "stock const LS_MODE_EN_NAME[][] = {\n" + ",\n".join(f'\t"{english[f"GM_MODE_NAME_{i.upper()}"]}"' for i in ids) + "\n};\n"
+    )
+    old = open(MODE_INC, encoding="utf-8").read() if os.path.exists(MODE_INC) else None
+    if old != text:
+        if check:
+            problems.append("plugins/scripting/include/ls_modenames.inc is out of date: run python3 scripts/i18n-game-to-app.py")
+        else:
+            open(MODE_INC, "w", encoding="utf-8").write(text)
+            print(f"  wrote ls_modenames.inc ({len(ids)} modes)")
     for p in problems:
         print("PROBLEM", p, file=sys.stderr)
     return 1 if problems else 0

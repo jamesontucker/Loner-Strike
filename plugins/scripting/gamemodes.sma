@@ -1313,7 +1313,7 @@ check_map_presets()
 		}
 		if (!premode[0])
 			write_data_line("premode.txt", g_ModeId[g_Cur])
-		set_reload_note("GM_NOTE_MAP_PRESET", g_ModeName[target])
+		set_reload_note("GM_NOTE_MAP_PRESET", mode_mark(target))
 	}
 	else
 	{
@@ -1323,7 +1323,7 @@ check_map_presets()
 		target = find_mode(premode)
 		if (target < 0 || target == g_Cur)
 			return
-		set_reload_note("GM_NOTE_BACK_TO", g_ModeName[target])
+		set_reload_note("GM_NOTE_BACK_TO", mode_mark(target))
 	}
 
 	write_mode_plugins(target)
@@ -1600,7 +1600,7 @@ fall_back_safe()
 	copy(wasname, charsmax(wasname), was >= 0 ? g_ModeName[was] : g_SafeFrom)
 	formatex(note, charsmax(note), "%s was turned off after it stopped the server twice while starting; fix it or switch back to it", wasname)
 	write_data_line("safemode.txt", note)
-	set_reload_note("GM_NOTE_SAFE_MODE", wasname)
+	set_reload_note("GM_NOTE_SAFE_MODE", was >= 0 ? mode_mark(was) : wasname)
 	write_data_line("reloadnote.txt", g_ReloadNoteFile)
 	g_SafeWriting = true
 	write_mode_plugins(target)
@@ -1626,7 +1626,7 @@ fall_back_from_nofit()
 		return
 	new was = find_mode(g_NoFitMode), wasname[48]
 	copy(wasname, charsmax(wasname), was >= 0 ? g_ModeName[was] : "that mode")
-	set_reload_note("GM_NOTE_TOO_MANY_MODELS", map, wasname, g_ModeName[target])
+	set_reload_note("GM_NOTE_TOO_MANY_MODELS", map, was >= 0 ? mode_mark(was) : wasname, mode_mark(target))
 	write_mode_plugins(target)
 	g_Cur = target
 	g_Reloading = true
@@ -2750,11 +2750,11 @@ public task_hint(taskid)
 	if (g_CrashMap[0] && is_owner(id))
 		gm_print(id, "GM_HINT_CRASH", g_CrashMap)
 	if (can_match(id))
-		gm_print(id, "GM_HINT_ADMIN", g_ModeName[g_Cur])
+		gm_print(id, "GM_HINT_ADMIN", mode_shown(id, g_Cur))
 	else if (can_quick(id))
-		gm_print(id, "GM_HINT_QUICK", g_ModeName[g_Cur])
+		gm_print(id, "GM_HINT_QUICK", mode_shown(id, g_Cur))
 	else
-		gm_print(id, "GM_HINT_PLAYER", g_ModeName[g_Cur])
+		gm_print(id, "GM_HINT_PLAYER", mode_shown(id, g_Cur))
 }
 
 // Green "[Game Mode]" prefix in chat. Also echoed to the server console so the
@@ -2785,6 +2785,40 @@ gm_print(id, const key[], any:...)
 	lang_tmpl(LANG_SERVER, key, tmpl, charsmax(tmpl))
 	vformat(text, charsmax(text), tmpl, 3)
 	gm_echo(text)
+}
+
+// a mode's name in a player's language (LANG_SERVER: the server's), as a %s value: the
+// dictionary's GM_MODE_NAME_<ID> while modes.ini still has the built-in English (ls_mode_name)
+mode_shown(id, m)
+{
+	new out[64]
+	if (m >= 0 && m <= MAX_MODES)
+		ls_mode_name(id, g_ModeId[m], g_ModeName[m], out, charsmax(out))
+	return out
+}
+
+// gm_print to everyone with a mode's name in each one's language. shape: 0 (the name),
+// 1 (name, map), 2 (map, name, n1, n2)
+gm_print_mode(const key[], m, shape, const map[] = "", n1 = 0, n2 = 0)
+{
+	new tmpl[384], text[384]
+	for (new p = 1; p <= MaxClients + 1; p++)
+	{
+		new who = p > MaxClients ? LANG_SERVER : p
+		if (who != LANG_SERVER && (!is_user_connected(p) || is_user_bot(p)))
+			continue
+		lang_tmpl(who, key, tmpl, charsmax(tmpl))
+		switch (shape)
+		{
+			case 0: formatex(text, charsmax(text), tmpl, mode_shown(who, m))
+			case 1: formatex(text, charsmax(text), tmpl, mode_shown(who, m), map)
+			default: formatex(text, charsmax(text), tmpl, map, mode_shown(who, m), n1, n2)
+		}
+		if (who == LANG_SERVER)
+			gm_echo(text)
+		else
+			gm_chat(p, text)
+	}
 }
 
 // gm_print with a setting's name (translated for each player) as its one value
@@ -2891,12 +2925,38 @@ setting_lang(id, s, const values[], name[], nlen, labels[], llen)
 		copy(labels, llen, t)
 }
 
+// a mode as a reload note's value: "@mode:<id>", shown as its name in the reader's language
+mode_mark(m)
+{
+	new out[48]
+	formatex(out, charsmax(out), "@mode:%s", g_ModeId[m])
+	return out
+}
+
+// a reload note's value as shown to id (LANG_SERVER: the server): "@mode:<id>" is the mode's name
+note_value(id, const v[])
+{
+	new out[64]
+	if (equal(v, "@mode:", 6))
+	{
+		new m = find_mode(v[6])
+		if (m >= 0)
+			copy(out, charsmax(out), mode_shown(id, m))
+		else
+			copy(out, charsmax(out), v[6])
+	}
+	else
+		copy(out, charsmax(out), v)
+	return out
+}
+
 // reloadnote.txt: the key and up to three values, tab-separated; g_ReloadNote: the server's text
+// (a value "@mode:<id>" is a mode's name, shown in each reader's language: mode_mark)
 set_reload_note(const key[], const a[] = "", const b[] = "", const c[] = "")
 {
 	new tmpl[128]
 	lang_tmpl(LANG_SERVER, key, tmpl, charsmax(tmpl))
-	formatex(g_ReloadNote, charsmax(g_ReloadNote), tmpl, a, b, c)
+	formatex(g_ReloadNote, charsmax(g_ReloadNote), tmpl, note_value(LANG_SERVER, a), note_value(LANG_SERVER, b), note_value(LANG_SERVER, c))
 	formatex(g_ReloadNoteFile, charsmax(g_ReloadNoteFile), "%s^t%s^t%s^t%s", key, a, b, c)
 }
 
@@ -2918,7 +2978,7 @@ print_reload_note(id, const note[])
 	strtok2(rest2, b, charsmax(b), c, charsmax(c), '^t')
 	new tmpl[384], text[384]
 	lang_tmpl(id, key, tmpl, charsmax(tmpl))
-	formatex(text, charsmax(text), tmpl, a, b, c)
+	formatex(text, charsmax(text), tmpl, note_value(id, a), note_value(id, b), note_value(id, c))
 	new tmpl2[384], text2[384]
 	lang_tmpl(id, "GM_NOTE_PLAIN", tmpl2, charsmax(tmpl2))
 	formatex(text2, charsmax(text2), tmpl2, text)
@@ -3080,7 +3140,7 @@ show_main(id)
 	if (g_Career)
 		formatex(title, charsmax(title), "%L", id, "GM_MAIN_TITLE_CAREER", map)
 	else
-		formatex(title, charsmax(title), "%L", id, has_nav(map) ? "GM_MAIN_TITLE" : "GM_MAIN_TITLE_NONAV", g_ModeName[g_Cur], map)
+		formatex(title, charsmax(title), "%L", id, has_nav(map) ? "GM_MAIN_TITLE" : "GM_MAIN_TITLE_NONAV", mode_shown(id, g_Cur), map)
 
 	new menu = gm_menu(title, "main_handler")
 	new bool:owner = is_owner(id)
@@ -3090,7 +3150,7 @@ show_main(id)
 	{
 		if (g_PresetCount)
 			menu_additem(menu, fmt("%L", id, "GM_MAIN_PRESETS"), "presets")
-		menu_additem(menu, fmt("%L", id, "GM_MAIN_MODE", g_ModeName[g_Cur]), "mode")
+		menu_additem(menu, fmt("%L", id, "GM_MAIN_MODE", mode_shown(id, g_Cur)), "mode")
 		menu_additem(menu, navbatch_active() ? fmt("%L", id, "GM_MAIN_MAPS_BATCH", navqueue_count()) : fmt("%L", id, "GM_MAIN_MAPS"), "maps")
 		menu_additem(menu, fmt("%L", id, "GM_MAIN_BOTS", get_playersnum_ex(GetPlayers_ExcludeHuman), diff_name(id, get_cvar_num("bot_difficulty"))), "bots")
 		menu_additem(menu, fmt("%L", id, "GM_MAIN_MATCH"), "match")
@@ -3214,7 +3274,7 @@ show_help_menu(id)
 	help_mode_page(page, charsmax(page))
 	new menu = gm_menu(fmt("%L", id, "GM_HELP_MENU_TITLE"), "help_menu_handler")
 	if (!equal(page, "general") && !equal(page, "career"))
-		menu_additem(menu, fmt("%L", id, "GM_HELP_THIS_MODE", g_ModeName[g_Cur]), page)
+		menu_additem(menu, fmt("%L", id, "GM_HELP_THIS_MODE", mode_shown(id, g_Cur)), page)
 	menu_additem(menu, fmt("%L", id, "GM_HELP_GENERAL"), "general")
 	menu_additem(menu, fmt("%L", id, "GM_HELP_ADDONS"), "addons")
 	if (is_running("czero"))
@@ -3283,24 +3343,24 @@ show_modes(id)
 	new room = (LS_MENU_MAX - (strlen(title) + 21) - (strlen(back) + strlen(next) + strlen(ex) + 26)) / 4 - 8
 	if (g_ModeCmd[g_Cur][0])
 	{
-		menu_additem(menu, fmt("%L", id, "GM_MODES_OPTIONS", g_ModeName[g_Cur]), "opt")
+		menu_additem(menu, fmt("%L", id, "GM_MODES_OPTIONS", mode_shown(id, g_Cur)), "opt")
 		first = 1
 	}
 	for (new i = 0; i < g_ModeCount; i++)
 	{
 		if (i == g_Cur)
-			formatex(text, charsmax(text), "%L", id, "GM_MODES_CURRENT", g_ModeName[i])
+			formatex(text, charsmax(text), "%L", id, "GM_MODES_CURRENT", mode_shown(id, i))
 		else if (ls_mode_desc(id, g_ModeId[i], g_ModeDesc[i], desc, charsmax(desc)))
 		{
-			formatex(text, charsmax(text), "%s \d- ", g_ModeName[i])
+			formatex(text, charsmax(text), "%s \d- ", mode_shown(id, i))
 			// (and what the client draws of one run of text: the description runs from the \d)
 			if (ls_utf8_shorten(desc, min(room - strlen(text), LS_MENU_RUN - 2)))
 				add(text, charsmax(text), desc)
 			else
-				copy(text, charsmax(text), g_ModeName[i])
+				copy(text, charsmax(text), mode_shown(id, i))
 		}
 		else
-			copy(text, charsmax(text), g_ModeName[i])
+			copy(text, charsmax(text), mode_shown(id, i))
 		num_to_str(i, info, charsmax(info))
 		menu_additem(menu, text, info)
 	}
@@ -3308,7 +3368,7 @@ show_modes(id)
 	if (ls_menu_per(menu, title, back, next, ex) < 4)
 		for (new i = 0; i < g_ModeCount; i++)
 			if (i != g_Cur)
-				menu_item_setname(menu, first + i, g_ModeName[i])
+				menu_item_setname(menu, first + i, mode_shown(id, i))
 	menu_nav(menu, id)
 	menu_display(id, menu)
 }
@@ -3421,7 +3481,7 @@ show_map_root(id)
 	new title[128], cur[32], path[192]
 	get_mapname(cur, charsmax(cur))
 	if (g_PickMode[id] >= 0)
-		formatex(title, charsmax(title), "%L", id, "GM_MAPS_PICK_TITLE", g_ModeName[mode])
+		formatex(title, charsmax(title), "%L", id, "GM_MAPS_PICK_TITLE", mode_shown(id, mode))
 	else
 		formatex(title, charsmax(title), "%L", id, "GM_MAPS_TITLE", ArraySize(g_Maps))
 
@@ -3436,7 +3496,7 @@ show_map_root(id)
 
 	formatex(path, charsmax(path), "%s/gamemodes/maps/%s.txt", g_CfgDir, g_ModeId[mode])
 	if (file_exists(path))
-		menu_additem(menu, fmt("%L", id, "GM_MAPS_MODE", g_ModeName[mode]), "list")
+		menu_additem(menu, fmt("%L", id, "GM_MAPS_MODE", mode_shown(id, mode)), "list")
 
 	new counts[MC_COUNT], map[32]
 	for (new i = 0; i < ArraySize(g_Maps); i++)
@@ -3560,7 +3620,7 @@ show_map_list(id, page)
 		return
 	}
 	if (cat == -1)
-		formatex(title, charsmax(title), "%L", id, "GM_LIST_MODE", g_ModeName[mode])
+		formatex(title, charsmax(title), "%L", id, "GM_LIST_MODE", mode_shown(id, mode))
 	else
 		formatex(title, charsmax(title), "%L", id, cat == MC_COUNT ? "GM_LIST_ALL" : "GM_LIST_CAT", cat == MC_COUNT ? "" : fmt("%L", id, MAPCAT_KEYS[cat]))
 	new menu = gm_menu(title, "maplist_handler")
@@ -3637,7 +3697,7 @@ do_go(mode, const map[])
 	if (!mode_fits_map(mode >= 0 ? mode : g_Cur, map))
 	{
 		new m = mode >= 0 ? mode : g_Cur
-		gm_print(0, "GM_MAP_TOO_MANY_MODELS", map, g_ModeName[m], map_models_needed(m, map), MODEL_SLOTS)
+		gm_print_mode("GM_MAP_TOO_MANY_MODELS", m, 2, map, map_models_needed(m, map), MODEL_SLOTS)
 		log_amx("Not switching: %s has too many models for %s (%d of %d slots)", map, g_ModeName[m], map_models_needed(m, map), MODEL_SLOTS)
 		return
 	}
@@ -3648,7 +3708,7 @@ do_go(mode, const map[])
 		write_mode_plugins(mode)
 		write_data_line("lastmap.txt", map)
 		write_data_line("premode.txt", "")
-		gm_print(0, "GM_SWITCHING_MODE", g_ModeName[mode], map)
+		gm_print_mode("GM_SWITCHING_MODE", mode, 1, map)
 	}
 	else
 		gm_print(0, "GM_CHANGING_MAP", map)
@@ -3905,7 +3965,7 @@ show_settings(id, cat, page)
 	if (g_Career)
 		formatex(title, charsmax(title), "%L", id, "GM_SET_SAVED_ALL", head)
 	else
-		formatex(title, charsmax(title), "%L", id, "GM_SET_SAVED_MODE", head, g_ModeName[g_Cur])
+		formatex(title, charsmax(title), "%L", id, "GM_SET_SAVED_MODE", head, mode_shown(id, g_Cur))
 	new menu = gm_menu(title, "settings_handler")
 	new text[128], info[16], label[48], cur[40], svals[64], slabels[192]
 
@@ -4001,7 +4061,7 @@ do_match(const action[])
 			if (SETTINGS[s][SD_Scope] == SC_MODE)
 				g_SavedHas[s] = false
 		apply_all(true)
-		gm_print(0, "GM_MODE_RESET", g_ModeName[g_Cur])
+		gm_print_mode("GM_MODE_RESET", g_Cur, 0)
 	}
 	else if (equal(action, "resetshared"))
 	{
@@ -5970,7 +6030,7 @@ public task_summary()
 			copy(keys, charsmax(keys), "GM_HUD_SUMMARY_F3")
 		else if (can_quick(id))
 			copy(keys, charsmax(keys), "GM_HUD_SUMMARY_F4")
-		show_hudmessage(id, "%L", id, keys, g_ModeName[g_Cur], preset[0] ? "  -  " : "", preset, bots, diff_name(id, d))
+		show_hudmessage(id, "%L", id, keys, mode_shown(id, g_Cur), preset[0] ? "  -  " : "", preset, bots, diff_name(id, d))
 	}
 }
 
@@ -6420,7 +6480,7 @@ apply_next_mode()
 		// an explicit choice wins over map presets
 		write_data_line("lastmap.txt", g_NextMap)
 		write_data_line("premode.txt", "")
-		set_reload_note(g_NextByRotation ? "GM_NOTE_ROTATION" : "GM_NOTE_VOTED", g_ModeName[g_NextMode])
+		set_reload_note(g_NextByRotation ? "GM_NOTE_ROTATION" : "GM_NOTE_VOTED", mode_mark(g_NextMode))
 		write_data_line("reloadnote.txt", g_ReloadNoteFile)
 	}
 	g_NextMode = -1

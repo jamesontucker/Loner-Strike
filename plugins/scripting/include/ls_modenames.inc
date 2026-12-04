@@ -1,0 +1,76 @@
+/* The built-in modes' English names, as modes.ini and loner_en.txt (GM_MODE_NAME_<ID>) have
+ * them. Written by scripts/i18n-game-to-app.py: don't edit. ls_mode_name (ls_lang.inc) shows
+ * a mode's name in the player's language only while modes.ini still has this English. */
+#if defined _ls_modenames_included
+  #endinput
+#endif
+#define _ls_modenames_included
+
+stock const LS_MODE_EN_ID[][] = {
+	"classic",
+	"csdm",
+	"csdm_ffa",
+	"gungame",
+	"gungame_team",
+	"gungame_solo",
+	"zombie",
+	"match",
+	"knife",
+	"pistols",
+	"deagle",
+	"awp",
+	"scoutz",
+	"grenadewar",
+	"surf",
+	"war3",
+	"hns",
+	"paintball",
+	"kreedz",
+	"deathrun",
+	"jailbreak",
+	"fun",
+	"basebuilder",
+	"soccerjam",
+	"zp5",
+	"ze",
+	"race",
+	"shero",
+	"laststand",
+	"br",
+	"br_duo",
+	"br_squads"
+};
+stock const LS_MODE_EN_NAME[][] = {
+	"Classic",
+	"Deathmatch",
+	"Free for all",
+	"Gun Game",
+	"Gun Game (Teams)",
+	"Gun Game (Solo)",
+	"Zombie Plague",
+	"Match (5v5)",
+	"Knife Arena",
+	"Pistols Only",
+	"Deagle Only",
+	"AWP Only",
+	"Scoutz & Knivez",
+	"Grenade War",
+	"Surf",
+	"Warcraft 3",
+	"Hide and Seek",
+	"Paintball",
+	"Kreedz (climb)",
+	"Deathrun",
+	"Jailbreak",
+	"Fun",
+	"Base Builder",
+	"SoccerJam",
+	"Zombie Plague Advanced",
+	"Zombie Escape",
+	"Racing",
+	"SuperHero",
+	"Last Stand",
+	"Battle Royale",
+	"Battle Royale: Duos",
+	"Battle Royale: Squads"
+};

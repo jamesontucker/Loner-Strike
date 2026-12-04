@@ -1408,14 +1408,36 @@ allowed_modes(Array:out)
 	ArrayDestroy(ids)
 }
 
-// The name in the vote: Zombie Plague Advanced is just "Zombie Plague" unless both are in it
-vote_name(mode, out[], len)
+// The name in the vote, in who's language (LANG_SERVER: the server's; ls_mode_name keeps a host's
+// own name): Zombie Plague Advanced is just "Zombie Plague" unless both are in it
+vote_name(who, mode, out[], len)
 {
-	new id[32]
+	new id[32], name[48]
 	out[0] = 0
-	gm_modes_info(mode, id, charsmax(id), out, len)
-	if (equali(id, "zp5") && !g_BothZombies)
-		copy(out, len, "Zombie Plague")
+	gm_modes_info(mode, id, charsmax(id), name, charsmax(name))
+	if (equali(id, "zp5") && !g_BothZombies && equal(name, "Zombie Plague Advanced"))
+		ls_mode_name(who, "zombie", "Zombie Plague", out, len)
+	else
+		ls_mode_name(who, id, name, out, len)
+}
+
+// A chat line to everyone with a mode's name in each player's language: (name), or with
+// s before the name (who did it: "^4[tag]%L"), or after it (a map)
+mode_say(const key[], mode, const s[] = "", bool:sFirst = false)
+{
+	new name[64]
+	for (new p = 1; p <= MaxClients; p++)
+	{
+		if (!is_user_connected(p) || is_user_bot(p))
+			continue
+		vote_name(p, mode, name, charsmax(name))
+		if (!s[0])
+			client_print_color(p, print_team_default, "^4[%L]^1 %L", p, "PB_TAG", p, key, name)
+		else if (sFirst)
+			client_print_color(p, print_team_default, "^4[%L]%L", p, "PB_TAG", p, key, s, name)
+		else
+			client_print_color(p, print_team_default, "^4[%L]^1 %L", p, "PB_TAG", p, key, name, s)
+	}
 }
 
 // How much bots like a mode, roughly how busy those servers were
@@ -1442,13 +1464,14 @@ nominate_mode(id, const query[])
 	new Array:allowed = ArrayCreate(1)
 	allowed_modes(allowed)
 	new menu = menu_create(query[0] ? fmt("%L", id, "PB_NOMINATE_MODE_MATCHING", query) : fmt("%L", id, "PB_NOMINATE_MODE"), "nominate_mode_handler")
-	new name[48], mid[32], skip[2], found, only = -1
+	new name[48], mid[32], skip[2], en[48], found, only = -1
 	for (new i = 0; i < ArraySize(allowed); i++)
 	{
 		new m = ArrayGetCell(allowed, i)
-		vote_name(m, name, charsmax(name))
-		gm_modes_info(m, mid, charsmax(mid), skip, charsmax(skip))
-		if (query[0] && containi(name, query) < 0 && containi(mid, query) < 0)
+		vote_name(id, m, name, charsmax(name))
+		vote_name(LANG_SERVER, m, skip, charsmax(skip))
+		gm_modes_info(m, mid, charsmax(mid), en, charsmax(en))
+		if (query[0] && containi(name, query) < 0 && containi(en, query) < 0 && containi(mid, query) < 0)
 			continue
 		menu_additem(menu, name, fmt("%d", m))
 		only = m
@@ -1486,7 +1509,7 @@ public nominate_mode_handler(id, menu, item)
 add_mode_nomination(id, mode)
 {
 	new name[48]
-	vote_name(mode, name, charsmax(name))
+	vote_name(id, mode, name, charsmax(name))
 	for (new i = 0; i < g_MNomCount; i++)
 		if (g_MNoms[i] == mode)
 			return client_print_color(id, print_team_default, "^4[%L]^1 %L", id, "PB_TAG", id, "PB_IS_ALREADY_NOMINATED", name)
@@ -1504,7 +1527,7 @@ add_mode_nomination(id, mode)
 	g_MNoms[slot] = mode
 	new who[32]
 	get_user_name(id, who, charsmax(who))
-	client_print_color(0, print_team_default, "^4[%L]%L", LANG_PLAYER, "PB_TAG", LANG_PLAYER, "PB_NOMINATED", who, name)
+	mode_say("PB_NOMINATED", mode, who, true)
 	return PLUGIN_HANDLED
 }
 
@@ -1566,7 +1589,7 @@ begin_mode_vote(bool:end)
 		new menu = menu_create(fmt("%L", p, "PB_VOTE_MODE_TITLE", VOTE_TIME), "mode_vote_handler")
 		for (new i = 0; i < g_MVOptions; i++)
 		{
-			vote_name(g_MVMode[i], label, charsmax(label))
+			vote_name(p, g_MVMode[i], label, charsmax(label))
 			menu_additem(menu, i ? label : fmt("%L", p, "PB_VOTE_KEEP_MODE", label))
 		}
 		menu_setprop(menu, MPROP_EXIT, MEXIT_NEVER)
@@ -1602,13 +1625,12 @@ bool:mode_nominated(mode)
 
 say_mode_vote(id, item)
 {
-	new who[32], name[48]
+	new who[32]
 	get_user_name(id, who, charsmax(who))
-	vote_name(g_MVMode[item], name, charsmax(name))
 	if (item == 0)
-		client_print_color(0, print_team_default, "^4[%L]%L", LANG_PLAYER, "PB_TAG", LANG_PLAYER, "PB_WANTS_TO_KEEP", who, name)
+		mode_say("PB_WANTS_TO_KEEP", g_MVMode[item], who, true)
 	else
-		client_print_color(0, print_team_default, "^4[%L]%L", LANG_PLAYER, "PB_TAG", LANG_PLAYER, "PB_VOTED_FOR", who, name)
+		mode_say("PB_VOTED_FOR", g_MVMode[item], who, true)
 }
 
 // A bot leans toward the modes people are voting for and the busy ones; its vote only
@@ -1678,16 +1700,18 @@ public end_mode_vote()
 	new name[48]
 	if (best <= 0)
 	{
-		vote_name(g_MVMode[0], name, charsmax(name))
-		client_print_color(0, print_team_default, "^4[%L]^1 %L", LANG_PLAYER, "PB_TAG", LANG_PLAYER, "PB_KEEPING_NOW_VOTE_FOR", name)
+		mode_say("PB_KEEPING_NOW_VOTE_FOR", g_MVMode[0])
 		set_task(2.0, "task_keep_stage", TASK_VOTE)
 		return
 	}
 	new votes = g_MVCount[best] + g_MVBot[best]
-	vote_name(g_MVMode[best], name, charsmax(name))
+	vote_name(LANG_SERVER, g_MVMode[best], name, charsmax(name))
 	for (new p = 1; p <= MaxClients; p++)	// (per person: the count's plural form is per language)
 		if (is_user_connected(p) && !is_user_bot(p))
+		{
+			vote_name(p, g_MVMode[best], name, charsmax(name))
 			client_print_color(p, print_team_default, "^4[%L]^1 %L", p, "PB_TAG", p, ls_pkey(p, "PB_NEXT_MODE_VOTES", votes), name, votes)
+		}
 	g_StageMode = g_MVMode[best]
 	set_task(2.0, "task_mode_stage", TASK_VOTE)
 }
@@ -1782,7 +1806,7 @@ start_map_stage(mode, bool:usual)
 	arrayset(g_BotVote, 0, sizeof g_BotVote)
 	g_Phase = 2
 	new name[48]
-	vote_name(mode, name, charsmax(name))
+	vote_name(LANG_SERVER, mode, name, charsmax(name))
 	// (the server log says what was offered: P5)
 	new offered[256], olen
 	for (new i = 0; i < g_VoteOptions; i++)
@@ -1792,6 +1816,7 @@ start_map_stage(mode, bool:usual)
 	{
 		if (!is_user_connected(p) || is_user_bot(p) || is_user_hltv(p))
 			continue
+		vote_name(p, mode, name, charsmax(name))
 		new menu = menu_create(usual ? fmt("%L", p, "PB_VOTE_MAP_TITLE", VOTE_TIME) : fmt("%L", p, "PB_VOTE_MAP_FOR_TITLE", name, VOTE_TIME), "stage_handler")
 		for (new i = 0; i < g_VoteOptions; i++)
 			menu_additem(menu, (curFits && i == 0) ? fmt("%L", p, "PB_VOTE_THIS_MAP", cur) : g_VoteMaps[i])
@@ -1864,8 +1889,7 @@ public end_stage()
 // The map is picked (-1: nobody voted, or there was nothing to pick)
 finish_stage(best)
 {
-	new mode = g_StageMode, cur = gm_modes_current(), name[48]
-	vote_name(mode, name, charsmax(name))
+	new mode = g_StageMode, cur = gm_modes_current()
 	g_Voting = false
 	// P5: the mode kept now, on this map (it won, or nobody voted): nothing changes
 	if (!g_EndVote && mode == cur && (best < 0 || (best == 0 && g_StageHere)))
@@ -1889,16 +1913,18 @@ finish_stage(best)
 		set_localinfo("gm_nextset", here)
 		if (mode == cur)
 			return client_print_color(0, print_team_default, "^4[%L]^1 %L", LANG_PLAYER, "PB_TAG", LANG_PLAYER, "PB_NEXT_MAP", g_VoteMaps[best])
-		return client_print_color(0, print_team_default, "^4[%L]^1 %L", LANG_PLAYER, "PB_TAG", LANG_PLAYER, "PB_NEXT_ON_WHEN_THIS", name, g_VoteMaps[best])
+		mode_say("PB_NEXT_ON_WHEN_THIS", mode, g_VoteMaps[best])
+		return PLUGIN_HANDLED
 	}
 	if (best < 0)
 	{
 		vote_settled(false)
-		return client_print_color(0, print_team_default, "^4[%L]^1 %L", LANG_PLAYER, "PB_TAG", LANG_PLAYER, "PB_THERE_S_NO_MAP", name)
+		mode_say("PB_THERE_S_NO_MAP", mode)
+		return PLUGIN_HANDLED
 	}
 	vote_settled(true)
 	g_Changing = true
-	client_print_color(0, print_team_default, "^4[%L]^1 %L", LANG_PLAYER, "PB_TAG", LANG_PLAYER, "PB_SWITCHING_TO_ON_IN", name, g_VoteMaps[best])
+	mode_say("PB_SWITCHING_TO_ON_IN", mode, g_VoteMaps[best])
 	new data[33]
 	data[0] = mode
 	copy(data[1], charsmax(data) - 1, g_VoteMaps[best])
@@ -2056,9 +2082,7 @@ bool:rotate_mode(bool:random_pick)
 	new cur2[32]
 	get_mapname(cur2, charsmax(cur2))
 	set_localinfo("gm_nextset", cur2)
-	new name[48]
-	vote_name(pick, name, charsmax(name))
-	client_print_color(0, print_team_default, "^4[%L]^1 %L", LANG_PLAYER, "PB_TAG", LANG_PLAYER, "PB_NEXT_ON_WHEN_THIS", name, chosen)
+	mode_say("PB_NEXT_ON_WHEN_THIS", pick, chosen)
 	return true
 }
 
@@ -2363,7 +2387,7 @@ html_escape(const src[], dst[], len)
 }
 
 // The mode's name and description from modes.ini, for the current mode in current.txt
-// (the description in the player's language: ls_mode_desc)
+// (in the player's language: ls_mode_name, ls_mode_desc)
 current_mode(who, name[], nlen, desc[], dlen, opts[] = "", olen = 0)
 {
 	new id[32], line[256], f = fopen(fmt("%s/current.txt", g_DataDir), "rt")
@@ -2373,7 +2397,7 @@ current_mode(who, name[], nlen, desc[], dlen, opts[] = "", olen = 0)
 		trim(id)
 		fclose(f)
 	}
-	copy(name, nlen, "Classic")
+	ls_mode_name(who, "classic", "Classic", name, nlen)
 	desc[0] = 0
 	f = fopen(fmt("%s/gamemodes/modes.ini", g_CfgDir), "rt")
 	if (!f)
@@ -2386,7 +2410,7 @@ current_mode(who, name[], nlen, desc[], dlen, opts[] = "", olen = 0)
 			continue
 		if (parse(line, key, charsmax(key), q1, charsmax(q1), q2, charsmax(q2), q3, charsmax(q3)) >= 2 && equali(key, id))
 		{
-			copy(name, nlen, q1)
+			ls_mode_name(who, key, q1, name, nlen)
 			ls_mode_desc(who, key, q2, desc, dlen)
 			if (olen)
 				copy(opts, olen, q3)
