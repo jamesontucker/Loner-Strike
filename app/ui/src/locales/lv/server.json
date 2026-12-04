@@ -1659,6 +1659,21 @@
       "spriteCameOutWrong": "Spraits sanāca nepareizs."
     },
     "studio": {
+      "couldntDeleteGraph": "Neizdevās izdzēst grafu ({{reason}}).",
+      "couldntDeleteLibraryItem": "Neizdevās izdzēst bibliotēkas vienumu ({{reason}}).",
+      "couldntDeleteSnippet": "Neizdevās izdzēst fragmentu ({{reason}}).",
+      "couldntGetDebuggerReady": "Neizdevās sagatavot atkļūdotāju ({{reason}}).",
+      "couldntInstallMode": "Neizdevās instalēt režīmu ({{reason}}).",
+      "couldntInstallPlugin": "Neizdevās instalēt spraudni ({{reason}}).",
+      "couldntReachPlugin": "Neizdevās sazināties ar spraudni ({{reason}}).",
+      "couldntReadDebuggersEvents": "Neizdevās nolasīt atkļūdotāja notikumus ({{reason}}).",
+      "couldntReadGraph": "Neizdevās nolasīt šo grafu ({{reason}}).",
+      "couldntRemoveMode": "Neizdevās noņemt režīmu ({{reason}}).",
+      "couldntSaveGraph": "Neizdevās saglabāt grafu ({{reason}}).",
+      "couldntSaveLibrary": "Neizdevās saglabāt bibliotēkā ({{reason}}).",
+      "couldntSaveSnippet": "Neizdevās saglabāt fragmentu ({{reason}}).",
+      "couldntWriteCode": "Neizdevās uzrakstīt kodu ({{reason}}).",
+      "couldntWritePlugin": "Neizdevās uzrakstīt spraudni ({{reason}}).",
       "debug": {
         "isntNumber": "Tas nav skaitlis (līdz 100000).",
         "onlyNumbersYesNoText": "Spēles laikā var mainīt tikai skaitļus, jā/nē, tekstu un enum vērtības.",
@@ -1666,6 +1681,9 @@
         "textUpToLettersDigits": "Teksts: līdz 60 burtiem, cipariem, atstarpēm un vienkāršām pieturzīmēm.",
         "yesNo": "Tikai jā vai nē."
       },
+      "gameHasNoAMX": "Spēlei nav AMX Mod X kompilatora. Palaid uzstādīšanu vēlreiz (Iestatījumi), tad kompilē.",
+      "gameModeMenuHolds": "Režīmu izvēlnē var būt ne vairāk kā {{max}} režīmu, un šajā spēlē jau ir tik daudz. Vispirms noņem vienu.",
+      "gameModeMenuIsnt": "Režīmu izvēlne šajā spēlē nav uzstādīta (nav modes.ini). Vispirms palaid uzstādīšanu vēlreiz.",
       "graph": {
         "timelinePerPlayerTooBusy_zero": "Šī laika līnija darbojas katram spēlētājam atsevišķi (līdz 32 kopijām), katra {{rate}} reizes sekundē. Līdz {{updates}} atjauninājumiem sekundē, katrā izpildot {{count}} mezglus. Palielini tās tika intervālu (0,2 s joprojām izskatās plūstoši), saīsini to, kas pie „Atjaunināt”, vai atskaņo vienu laika līniju visiem.",
         "timelinePerPlayerTooBusy_one": "Šī laika līnija darbojas katram spēlētājam atsevišķi (līdz 32 kopijām), katra {{rate}} reizes sekundē. Līdz {{updates}} atjauninājumiem sekundē, katrā izpildot {{count}} mezglu. Palielini tās tika intervālu (0,2 s joprojām izskatās plūstoši), saīsini to, kas pie „Atjaunināt”, vai atskaņo vienu laika līniju visiem.",
@@ -1694,24 +1712,47 @@
         "pickWhichMacroUse": "Izvēlies, kuru Makro izmantot.",
         "pickWhichTimerStop": "Izvēlies, kuru taimeri apturēt."
       },
+      "graphFileTooBig": "Šis fails ir par lielu, lai būtu grafs.",
+      "graphIsntThereAny": "Šī grafa vairs nav.",
+      "graphTooBigSave": "Šis grafs ir par lielu, lai to saglabātu.",
       "history": {
         "couldntKeepTheVersionHistory": "Neizdevās saglabāt versiju vēsturi ({{reason}})."
       },
+      "isntGameModeStudio": "Tas nav Spēles režīmu studijas fragments.",
+      "isntGameModeStudio2": "Tas nav Spēles režīmu studijas bibliotēkas vienums (vai arī tas ir no jaunākas lietotnes).",
+      "isntLibraryItem": "Tas nav bibliotēkas vienums.",
+      "isntSnippet": "Tas nav fragments.",
       "kit": {
         "couldntKeepTheModesMap": "Neizdevās saglabāt režīma karšu komplektu ({{reason}}).",
         "modeMapKitIsnt": "Šo režīma karšu komplektu lietotne nevar izmantot: marķiera laukus nevar nolasīt.",
         "thatModeMapKitIsnt": "Šo režīma karšu komplektu lietotne nevar izmantot: {{reason}}."
       },
+      "libraryItemDoesntHold": "Šajā bibliotēkas vienumā nav daļas, pēc kuras tas nosaukts.",
+      "libraryItemFunctionMacro": "Bibliotēkas vienums ir Funkcija, Makro, struktūra vai uzskaitījums.",
+      "libraryItemHasProblem": "Šim bibliotēkas vienumam ir problēma: {{reason}}",
+      "libraryItemNeedsName": "Bibliotēkas vienumam vajag nosaukumu (līdz 40 burtiem, cipariem, atstarpēm vai vienkāršām pieturzīmēm), īsu aprakstu un kategoriju.",
+      "libraryItemOnlyHolds": "Bibliotēkas vienumā var būt tikai Funkcijas, Makro, struktūras un uzskaitījumi (bez notikumiem).",
+      "libraryItemTooBig": "Šis bibliotēkas vienums ir par lielu.",
+      "libraryItemsId2": "Bibliotēkas vienuma id ir 2 līdz 24 mazie burti, cipari vai _.",
+      "modeIsntInstalledWasnt": "Šis režīms nav instalēts (vai nav veidots Studijā).",
+      "modeIsntInstalledYet": "Šis režīms vēl nav instalēts.",
       "modelpoints": {
         "pickAModelFileModels": "Izvēlies modeļa failu: models/...mdl.",
         "theModelFileIsDamaged": "Modeļa fails ir bojāts."
       },
+      "openGameDidntTake": "Atvērtā spēle nepieņēma izmaiņas ({{reason}}). Labāk restartē to.",
+      "partSaysCameMode": "Šī daļa saka, ka nāk no režīma, bet ar uid, ko šī lietotne nepazīst.",
+      "playerTeamIsntRight": "Šis spēlētājs vai komanda neder šim mainīgajam.",
       "settings": {
         "setGameComputerFirst": "Vispirms uzstādi spēli šajā datorā.",
         "thisModeHasNoSetting": "Šim režīmam nav iestatījuma {{take}}.",
         "tooManySettingsAtOnce": "Par daudz iestatījumu vienlaikus.",
         "modeHasNoSettings": "Šim režīmam šeit nav iestatījumu (vispirms nokompilē vai instalē to)."
       },
+      "snippetHasProblem": "Šim fragmentam ir problēma: {{reason}}",
+      "snippetNeedsNameUp": "Fragmentam vajag nosaukumu (līdz 40 burtiem, cipariem, atstarpēm vai vienkāršām pieturzīmēm) un īsu aprakstu.",
+      "snippetTooBig": "Šis fragments ir par lielu.",
+      "snippetsId224": "Fragmenta id ir 2 līdz 24 mazie burti, cipari vai _.",
       "tables": {
         "modeMostDataTables": "Režīmam var būt ne vairāk kā {{max}} datu tabulas.",
         "theDataTablesHaveCells": "Datu tabulās kopā ir {{cells}} šūnas; režīmā var būt ne vairāk kā {{max}}. Sadali datus vai atstāj mazāk rindu."
@@ -1721,7 +1762,10 @@
         "runTimeErrorsMode_one": "Režīmā ir {{count}} izpildes kļūda.",
         "runTimeErrorsMode_other": "Režīmā ir {{count}} izpildes kļūdas.",
         "theHiddenServerDidntCome": "Slēptais serveris laikus nepalaidās."
-      }
+      },
+      "theresNoMapKit": "Šim režīmam nav karšu komplekta.",
+      "underTestGameMode": "Testa režīmā Spēles režīmu studija neinstalē neko tavā īstajā spēlē. Lai to darītu, norādi LS_TEST_GAME uz kopiju (simulācijas serveri).",
+      "versionIsntKeptAny": "Šī versija vairs netiek glabāta."
     },
     "waypoints": {
       "thatFileIsTooSmall": "Šis fails ir par mazu, lai būtu waypointu fails.",

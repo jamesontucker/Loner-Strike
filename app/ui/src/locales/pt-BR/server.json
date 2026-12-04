@@ -1659,6 +1659,21 @@
       "spriteCameOutWrong": "O sprite saiu errado."
     },
     "studio": {
+      "couldntDeleteGraph": "Não foi possível excluir o grafo ({{reason}}).",
+      "couldntDeleteLibraryItem": "Não foi possível excluir o item da biblioteca ({{reason}}).",
+      "couldntDeleteSnippet": "Não foi possível excluir o snippet ({{reason}}).",
+      "couldntGetDebuggerReady": "Não foi possível preparar o debugger ({{reason}}).",
+      "couldntInstallMode": "Não foi possível instalar o modo ({{reason}}).",
+      "couldntInstallPlugin": "Não foi possível instalar o plugin ({{reason}}).",
+      "couldntReachPlugin": "Não foi possível falar com o plugin ({{reason}}).",
+      "couldntReadDebuggersEvents": "Não foi possível ler os eventos do debugger ({{reason}}).",
+      "couldntReadGraph": "Não foi possível ler esse grafo ({{reason}}).",
+      "couldntRemoveMode": "Não foi possível remover o modo ({{reason}}).",
+      "couldntSaveGraph": "Não foi possível salvar o grafo ({{reason}}).",
+      "couldntSaveLibrary": "Não foi possível salvar na biblioteca ({{reason}}).",
+      "couldntSaveSnippet": "Não foi possível salvar o snippet ({{reason}}).",
+      "couldntWriteCode": "Não foi possível escrever o código ({{reason}}).",
+      "couldntWritePlugin": "Não foi possível escrever o plugin ({{reason}}).",
       "debug": {
         "isntNumber": "Isso não é um número (até 100000).",
         "onlyNumbersYesNoText": "Só números, sim/não, texto e valores de enum podem ser alterados durante o jogo.",
@@ -1666,6 +1681,9 @@
         "textUpToLettersDigits": "Texto: até 60 letras, dígitos, espaços e pontuação simples.",
         "yesNo": "Só sim ou não."
       },
+      "gameHasNoAMX": "O jogo não tem o compilador do AMX Mod X. Rode a instalação de novo (Configurações) e depois compile.",
+      "gameModeMenuHolds": "O Menu de modos comporta {{max}} modos e este jogo já tem essa quantidade. Remova um primeiro.",
+      "gameModeMenuIsnt": "O Menu de modos não está configurado neste jogo (sem modes.ini). Rode a instalação de novo primeiro.",
       "graph": {
         "timelinePerPlayerTooBusy_one": "Esta Linha do tempo roda uma vez por jogador (até 32 cópias), {{rate}} atualizações por segundo cada: até {{updates}} atualizações por segundo, cada uma rodando {{count}} node. Aumente o Tick dela (0,2 s ainda fica suave), deixe o Update curto ou rode uma Linha do tempo só para todo mundo.",
         "timelinePerPlayerTooBusy_other": "Esta Linha do tempo roda uma vez por jogador (até 32 cópias), {{rate}} atualizações por segundo cada: até {{updates}} atualizações por segundo, cada uma rodando {{count}} nodes. Aumente o Tick dela (0,2 s ainda fica suave), deixe o Update curto ou rode uma Linha do tempo só para todo mundo.",
@@ -1694,24 +1712,47 @@
         "pickWhichMacroUse": "Escolha qual Macro usar.",
         "pickWhichTimerStop": "Escolha qual timer parar."
       },
+      "graphFileTooBig": "Esse arquivo é grande demais para ser um grafo.",
+      "graphIsntThereAny": "Esse grafo não existe mais.",
+      "graphTooBigSave": "Esse grafo é grande demais para salvar.",
       "history": {
         "couldntKeepTheVersionHistory": "Não foi possível guardar o histórico de versões ({{reason}})."
       },
+      "isntGameModeStudio": "Isso não é um snippet do Estúdio de modos.",
+      "isntGameModeStudio2": "Isso não é um item de biblioteca do Estúdio de modos (ou é de uma versão mais nova do app).",
+      "isntLibraryItem": "Isso não é um item de biblioteca.",
+      "isntSnippet": "Isso não é um snippet.",
       "kit": {
         "couldntKeepTheModesMap": "Não foi possível guardar o kit de mapa do modo ({{reason}}).",
         "modeMapKitIsnt": "Esse kit de mapa de modo não é um que este app consiga usar: os campos de um marcador não podem ser lidos.",
         "thatModeMapKitIsnt": "Esse kit de mapa de modo não é um que este app consiga usar: {{reason}}."
       },
+      "libraryItemDoesntHold": "Esse item de biblioteca não tem a parte que dá nome a ele.",
+      "libraryItemFunctionMacro": "Um item de biblioteca é uma Função, uma Macro, um struct ou um enum.",
+      "libraryItemHasProblem": "Esse item de biblioteca tem um problema: {{reason}}",
+      "libraryItemNeedsName": "Um item de biblioteca precisa de um nome (até 40 letras, dígitos, espaços ou pontuação simples), uma descrição curta e uma categoria.",
+      "libraryItemOnlyHolds": "Um item de biblioteca só guarda Funções, Macros, structs e enums (sem eventos).",
+      "libraryItemTooBig": "Esse item de biblioteca é grande demais.",
+      "libraryItemsId2": "O id de um item de biblioteca tem de 2 a 24 letras minúsculas, dígitos ou _.",
+      "modeIsntInstalledWasnt": "Esse modo não está instalado (ou não foi feito no Estúdio).",
+      "modeIsntInstalledYet": "Esse modo ainda não está instalado.",
       "modelpoints": {
         "pickAModelFileModels": "Escolha um arquivo de modelo: models/...mdl.",
         "theModelFileIsDamaged": "O arquivo do modelo está danificado."
       },
+      "openGameDidntTake": "O jogo aberto não aceitou a mudança ({{reason}}). Reinicie o jogo.",
+      "partSaysCameMode": "Essa parte diz que veio de um modo, mas não com um uid que este app conhece.",
+      "playerTeamIsntRight": "Esse jogador ou time não serve para esta variável.",
       "settings": {
         "setGameComputerFirst": "Configure o jogo neste computador primeiro.",
         "thisModeHasNoSetting": "Este modo não tem nenhuma configuração chamada {{take}}.",
         "tooManySettingsAtOnce": "Configurações demais de uma vez.",
         "modeHasNoSettings": "Esse modo não tem configurações aqui (compile ou instale-o primeiro)."
       },
+      "snippetHasProblem": "Esse snippet tem um problema: {{reason}}",
+      "snippetNeedsNameUp": "Um snippet precisa de um nome (até 40 letras, dígitos, espaços ou pontuação simples) e uma descrição curta.",
+      "snippetTooBig": "Esse snippet é grande demais.",
+      "snippetsId224": "O id de um snippet tem de 2 a 24 letras minúsculas, dígitos ou _.",
       "tables": {
         "modeMostDataTables": "Um modo pode ter no máximo {{max}} tabelas de dados.",
         "theDataTablesHaveCells": "As tabelas de dados têm {{cells}} células juntas; o máximo que um modo comporta é {{max}}. Divida os dados ou use menos linhas."
@@ -1721,7 +1762,10 @@
         "runTimeErrorsMode_other": "{{count}} erros de execução no modo.",
         "runTimeErrorsMode_many": "{{count}} erros de execução no modo.",
         "theHiddenServerDidntCome": "O servidor oculto não subiu a tempo."
-      }
+      },
+      "theresNoMapKit": "Não há kit de mapa para esse modo.",
+      "underTestGameMode": "Em teste, o Estúdio de modos não instala nada no seu jogo de verdade. Para isso, aponte LS_TEST_GAME para uma cópia (um servidor de simulação).",
+      "versionIsntKeptAny": "Essa versão não é mais guardada."
     },
     "waypoints": {
       "thatFileIsTooSmall": "Esse arquivo é pequeno demais para ser um arquivo de waypoints.",

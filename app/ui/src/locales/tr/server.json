@@ -1553,6 +1553,21 @@
       "spriteCameOutWrong": "Sprite yanlış çıktı."
     },
     "studio": {
+      "couldntDeleteGraph": "Grafik silinemedi ({{reason}}).",
+      "couldntDeleteLibraryItem": "Kütüphane öğesi silinemedi ({{reason}}).",
+      "couldntDeleteSnippet": "Snippet silinemedi ({{reason}}).",
+      "couldntGetDebuggerReady": "Debugger hazırlanamadı ({{reason}}).",
+      "couldntInstallMode": "Mod kurulamadı ({{reason}}).",
+      "couldntInstallPlugin": "Plugin kurulamadı ({{reason}}).",
+      "couldntReachPlugin": "Plugine ulaşılamadı ({{reason}}).",
+      "couldntReadDebuggersEvents": "Debugger'ın event'leri okunamadı ({{reason}}).",
+      "couldntReadGraph": "Bu grafik okunamadı ({{reason}}).",
+      "couldntRemoveMode": "Mod kaldırılamadı ({{reason}}).",
+      "couldntSaveGraph": "Grafik kaydedilemedi ({{reason}}).",
+      "couldntSaveLibrary": "Kütüphaneye kaydedilemedi ({{reason}}).",
+      "couldntSaveSnippet": "Snippet kaydedilemedi ({{reason}}).",
+      "couldntWriteCode": "Kod yazılamadı ({{reason}}).",
+      "couldntWritePlugin": "Plugin yazılamadı ({{reason}}).",
       "debug": {
         "isntNumber": "Bu bir sayı değil (en fazla 100000).",
         "onlyNumbersYesNoText": "Oyun sırasında yalnızca sayılar, evet/hayır, metin ve enum değerleri değiştirilebilir.",
@@ -1560,6 +1575,9 @@
         "textUpToLettersDigits": "Metin: en fazla 60 harf, rakam, boşluk ve sade noktalama işareti.",
         "yesNo": "Yalnızca evet ya da hayır."
       },
+      "gameHasNoAMX": "Oyunda AMX Mod X derleyicisi yok. Kurulumu yeniden çalıştır (Ayarlar), sonra derle.",
+      "gameModeMenuHolds": "Mod Menüsü en fazla {{max}} mod alır ve bu oyunda zaten o kadar var. Önce birini kaldır.",
+      "gameModeMenuIsnt": "Mod Menüsü bu oyunda kurulu değil (modes.ini yok). Önce kurulumu yeniden çalıştır.",
       "graph": {
         "timelinePerPlayerTooBusy_other": "Bu zaman çizelgesi her oyuncu için ayrı çalışıyor (en fazla 32 kopya), her biri saniyede {{rate}} kez. Saniyede en fazla {{updates}} güncelleme, her biri {{count}} node çalıştırıyor. Tick değerini yükselt (0,2 sn hâlâ akıcı görünür), Update'i kısa tut ya da herkes için tek bir zaman çizelgesi oynat.",
         "timelineTooBusy_other": "Bu zaman çizelgesi saniyede {{updates}} güncelleme yapıyor, her biri {{count}} node çalıştırıyor. Tick değerini yükselt (0,2 sn hâlâ akıcı görünür), Update'i kısa tut ya da herkes için tek bir zaman çizelgesi oynat.",
@@ -1584,24 +1602,47 @@
         "pickWhichMacroUse": "Hangi makronun kullanılacağını seç.",
         "pickWhichTimerStop": "Hangi zamanlayıcının durdurulacağını seç."
       },
+      "graphFileTooBig": "Bu dosya bir grafik olamayacak kadar büyük.",
+      "graphIsntThereAny": "Bu grafik artık yok.",
+      "graphTooBigSave": "Bu grafik kaydedilemeyecek kadar büyük.",
       "history": {
         "couldntKeepTheVersionHistory": "Sürüm geçmişi saklanamadı ({{reason}})."
       },
+      "isntGameModeStudio": "Bu bir Oyun Modu Stüdyosu snippet'i değil.",
+      "isntGameModeStudio2": "Bu bir Oyun Modu Stüdyosu kütüphane öğesi değil (ya da daha yeni bir uygulamadan geliyor).",
+      "isntLibraryItem": "Bu bir kütüphane öğesi değil.",
+      "isntSnippet": "Bu bir snippet değil.",
       "kit": {
         "couldntKeepTheModesMap": "Modun harita kiti saklanamadı ({{reason}}).",
         "modeMapKitIsnt": "Bu mod harita kiti bu uygulamanın kullanabileceği bir kit değil: bir işaretin alanları okunamıyor.",
         "thatModeMapKitIsnt": "Bu mod harita kiti bu uygulamanın kullanabileceği bir kit değil: {{reason}}."
       },
+      "libraryItemDoesntHold": "Bu kütüphane öğesi, adını aldığı parçayı içermiyor.",
+      "libraryItemFunctionMacro": "Bir kütüphane öğesi bir fonksiyon, makro, struct ya da enum'dur.",
+      "libraryItemHasProblem": "Bu kütüphane öğesinde bir sorun var: {{reason}}",
+      "libraryItemNeedsName": "Bir kütüphane öğesinin bir adı (en fazla 40 harf, rakam, boşluk ya da basit noktalama), kısa bir açıklaması ve bir kategorisi olmalı.",
+      "libraryItemOnlyHolds": "Bir kütüphane öğesi yalnızca fonksiyon, makro, struct ve enum içerir (event yok).",
+      "libraryItemTooBig": "Bu kütüphane öğesi çok büyük.",
+      "libraryItemsId2": "Bir kütüphane öğesinin id'si 2 ile 24 arası küçük harf, rakam ya da _ olur.",
+      "modeIsntInstalledWasnt": "Bu mod kurulu değil (ya da Stüdyo'da yapılmadı).",
+      "modeIsntInstalledYet": "Bu mod henüz kurulu değil.",
       "modelpoints": {
         "pickAModelFileModels": "Bir model dosyası seç: models/...mdl.",
         "theModelFileIsDamaged": "Model dosyası bozuk."
       },
+      "openGameDidntTake": "Açık oyun değişikliği almadı ({{reason}}). Bunun yerine oyunu yeniden başlat.",
+      "partSaysCameMode": "Bu parça bir moddan geldiğini söylüyor ama bu uygulamanın tanıdığı bir uid ile değil.",
+      "playerTeamIsntRight": "Bu oyuncu ya da takım bu değişkene uygun değil.",
       "settings": {
         "setGameComputerFirst": "Önce oyunu bu bilgisayarda kur.",
         "thisModeHasNoSetting": "Bu modda {{take}} adlı bir ayar yok.",
         "tooManySettingsAtOnce": "Tek seferde çok fazla ayar.",
         "modeHasNoSettings": "Bu modun burada ayarı yok (önce derle ya da kur)."
       },
+      "snippetHasProblem": "Bu snippet'te bir sorun var: {{reason}}",
+      "snippetNeedsNameUp": "Bir snippet'in bir adı (en fazla 40 harf, rakam, boşluk ya da basit noktalama) ve kısa bir açıklaması olmalı.",
+      "snippetTooBig": "Bu snippet çok büyük.",
+      "snippetsId224": "Bir snippet'in id'si 2 ile 24 arası küçük harf, rakam ya da _ olur.",
       "tables": {
         "modeMostDataTables": "Bir modda en fazla {{max}} veri tablosu olabilir.",
         "theDataTablesHaveCells": "Veri tablolarında toplam {{cells}} hücre var; bir modun tutabileceği en fazla sayı {{max}}. Veriyi böl ya da daha az satır tut."
@@ -1609,7 +1650,10 @@
       "testrun": {
         "runTimeErrorsMode_other": "Modda {{count}} çalışma zamanı hatası var.",
         "theHiddenServerDidntCome": "Gizli sunucu zamanında açılmadı."
-      }
+      },
+      "theresNoMapKit": "Bu mod için harita kiti yok.",
+      "underTestGameMode": "Test sırasında Oyun Modu Stüdyosu gerçek oyununa kurulum yapmaz. Bunun için LS_TEST_GAME'i bir kopyaya (bir simülasyon sunucusuna) yönlendir.",
+      "versionIsntKeptAny": "Bu sürüm artık saklanmıyor."
     },
     "waypoints": {
       "thatFileIsTooSmall": "Bu dosya waypoint dosyası olamayacak kadar küçük.",

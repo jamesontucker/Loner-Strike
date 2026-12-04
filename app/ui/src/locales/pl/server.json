@@ -1712,6 +1712,21 @@
       "spriteCameOutWrong": "Sprite wyszedł źle."
     },
     "studio": {
+      "couldntDeleteGraph": "Nie udało się usunąć grafu ({{reason}}).",
+      "couldntDeleteLibraryItem": "Nie udało się usunąć elementu biblioteki ({{reason}}).",
+      "couldntDeleteSnippet": "Nie udało się usunąć snippetu ({{reason}}).",
+      "couldntGetDebuggerReady": "Nie udało się przygotować debuggera ({{reason}}).",
+      "couldntInstallMode": "Nie udało się zainstalować trybu ({{reason}}).",
+      "couldntInstallPlugin": "Nie udało się zainstalować pluginu ({{reason}}).",
+      "couldntReachPlugin": "Nie udało się połączyć z pluginem ({{reason}}).",
+      "couldntReadDebuggersEvents": "Nie udało się odczytać zdarzeń debuggera ({{reason}}).",
+      "couldntReadGraph": "Nie udało się odczytać tego grafu ({{reason}}).",
+      "couldntRemoveMode": "Nie udało się usunąć trybu ({{reason}}).",
+      "couldntSaveGraph": "Nie udało się zapisać grafu ({{reason}}).",
+      "couldntSaveLibrary": "Nie udało się zapisać w bibliotece ({{reason}}).",
+      "couldntSaveSnippet": "Nie udało się zapisać snippetu ({{reason}}).",
+      "couldntWriteCode": "Nie udało się zapisać kodu ({{reason}}).",
+      "couldntWritePlugin": "Nie udało się zapisać pluginu ({{reason}}).",
       "debug": {
         "isntNumber": "To nie jest liczba (do 100000).",
         "onlyNumbersYesNoText": "W trakcie gry można zmieniać tylko liczby, tak/nie, tekst i wartości enum.",
@@ -1719,6 +1734,9 @@
         "textUpToLettersDigits": "Tekst: do 60 liter, cyfr, spacji i zwykłej interpunkcji.",
         "yesNo": "Tylko tak lub nie."
       },
+      "gameHasNoAMX": "Gra nie ma kompilatora AMX Mod X. Uruchom ponownie instalację (Ustawienia), a potem skompiluj.",
+      "gameModeMenuHolds": "Menu trybów mieści najwyżej {{max}} trybów, a ta gra ma już tyle. Najpierw usuń jeden.",
+      "gameModeMenuIsnt": "Menu trybów nie jest skonfigurowane w tej grze (brak modes.ini). Najpierw uruchom ponownie instalację.",
       "graph": {
         "timelinePerPlayerTooBusy_one": "Ta oś czasu działa osobno dla każdego gracza (do 32 kopii), {{rate}} aktualizacji na sekundę każda: do {{updates}} aktualizacji na sekundę, każda uruchamia {{count}} node. Podnieś jej Tick (0,2 s nadal wygląda płynnie), skróć Update albo puść jedną oś czasu dla wszystkich.",
         "timelinePerPlayerTooBusy_few": "Ta oś czasu działa osobno dla każdego gracza (do 32 kopii), {{rate}} aktualizacji na sekundę każda: do {{updates}} aktualizacji na sekundę, każda uruchamia {{count}} node'y. Podnieś jej Tick (0,2 s nadal wygląda płynnie), skróć Update albo puść jedną oś czasu dla wszystkich.",
@@ -1749,24 +1767,47 @@
         "pickWhichMacroUse": "Wybierz, którego Makra użyć.",
         "pickWhichTimerStop": "Wybierz, który timer zatrzymać."
       },
+      "graphFileTooBig": "Ten plik jest za duży, żeby był grafem.",
+      "graphIsntThereAny": "Tego grafu już nie ma.",
+      "graphTooBigSave": "Ten graf jest za duży, żeby go zapisać.",
       "history": {
         "couldntKeepTheVersionHistory": "Nie udało się zachować historii wersji ({{reason}})."
       },
+      "isntGameModeStudio": "To nie jest snippet ze Studia trybów gry.",
+      "isntGameModeStudio2": "To nie jest element biblioteki Studia trybów gry (albo pochodzi z nowszej wersji aplikacji).",
+      "isntLibraryItem": "To nie jest element biblioteki.",
+      "isntSnippet": "To nie jest snippet.",
       "kit": {
         "couldntKeepTheModesMap": "Nie udało się zachować zestawu map trybu ({{reason}}).",
         "modeMapKitIsnt": "Ta aplikacja nie może użyć tego zestawu map trybu: nie da się odczytać pól znacznika.",
         "thatModeMapKitIsnt": "Ta aplikacja nie może użyć tego zestawu map trybu: {{reason}}."
       },
+      "libraryItemDoesntHold": "Ten element biblioteki nie zawiera części, od której wziął nazwę.",
+      "libraryItemFunctionMacro": "Element biblioteki to Funkcja, Makro, struktura albo enum.",
+      "libraryItemHasProblem": "Ten element biblioteki ma problem: {{reason}}",
+      "libraryItemNeedsName": "Element biblioteki potrzebuje nazwy (do 40 liter, cyfr, spacji lub zwykłych znaków interpunkcyjnych), krótkiego opisu i kategorii.",
+      "libraryItemOnlyHolds": "Element biblioteki zawiera tylko Funkcje, Makra, struktury i enumy (bez zdarzeń).",
+      "libraryItemTooBig": "Ten element biblioteki jest za duży.",
+      "libraryItemsId2": "Id elementu biblioteki to od 2 do 24 małych liter, cyfr lub _.",
+      "modeIsntInstalledWasnt": "Ten tryb nie jest zainstalowany (albo nie powstał w Studiu).",
+      "modeIsntInstalledYet": "Ten tryb nie jest jeszcze zainstalowany.",
       "modelpoints": {
         "pickAModelFileModels": "Wybierz plik modelu: models/...mdl.",
         "theModelFileIsDamaged": "Plik modelu jest uszkodzony."
       },
+      "openGameDidntTake": "Otwarta gra nie przyjęła zmiany ({{reason}}). Lepiej uruchom ją ponownie.",
+      "partSaysCameMode": "Ta część twierdzi, że pochodzi z trybu, ale nie ma uid, który zna ta aplikacja.",
+      "playerTeamIsntRight": "Ten gracz lub drużyna nie pasuje do tej zmiennej.",
       "settings": {
         "setGameComputerFirst": "Najpierw skonfiguruj grę na tym komputerze.",
         "thisModeHasNoSetting": "Ten tryb nie ma ustawienia {{take}}.",
         "tooManySettingsAtOnce": "Za dużo ustawień naraz.",
         "modeHasNoSettings": "Ten tryb nie ma tu ustawień (najpierw go skompiluj albo zainstaluj)."
       },
+      "snippetHasProblem": "Ten snippet ma problem: {{reason}}",
+      "snippetNeedsNameUp": "Snippet potrzebuje nazwy (do 40 liter, cyfr, spacji lub zwykłych znaków interpunkcyjnych) i krótkiego opisu.",
+      "snippetTooBig": "Ten snippet jest za duży.",
+      "snippetsId224": "Id snippetu to od 2 do 24 małych liter, cyfr lub _.",
       "tables": {
         "modeMostDataTables": "Tryb może mieć najwyżej {{max}} tabel danych.",
         "theDataTablesHaveCells": "Tabele danych mają razem {{cells}} komórek; tryb pomieści najwyżej {{max}}. Podziel dane albo zostaw mniej wierszy."
@@ -1777,7 +1818,10 @@
         "runTimeErrorsMode_many": "{{count}} błędów w trakcie działania trybu.",
         "runTimeErrorsMode_other": "{{count}} błędu w trakcie działania trybu.",
         "theHiddenServerDidntCome": "Ukryty serwer nie wstał na czas."
-      }
+      },
+      "theresNoMapKit": "Nie ma zestawu map dla tego trybu.",
+      "underTestGameMode": "W trybie testowym Studio trybów gry nie instaluje niczego w twojej prawdziwej grze. Do tego ustaw LS_TEST_GAME na kopię (serwer symulacji).",
+      "versionIsntKeptAny": "Ta wersja nie jest już przechowywana."
     },
     "waypoints": {
       "thatFileIsTooSmall": "Ten plik jest za mały, żeby być plikiem waypointów.",

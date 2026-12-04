@@ -1625,6 +1625,21 @@
       "theSpriteCouldntBeMade": "Das Sprite ließ sich nicht erstellen."
     },
     "studio": {
+      "couldntDeleteGraph": "Konnte den Graphen nicht löschen ({{reason}}).",
+      "couldntDeleteLibraryItem": "Konnte den Bibliothekseintrag nicht löschen ({{reason}}).",
+      "couldntDeleteSnippet": "Konnte das Snippet nicht löschen ({{reason}}).",
+      "couldntGetDebuggerReady": "Konnte den Debugger nicht bereit machen ({{reason}}).",
+      "couldntInstallMode": "Konnte den Modus nicht installieren ({{reason}}).",
+      "couldntInstallPlugin": "Konnte das Plugin nicht installieren ({{reason}}).",
+      "couldntReachPlugin": "Konnte das Plugin nicht erreichen ({{reason}}).",
+      "couldntReadDebuggersEvents": "Konnte die Events des Debuggers nicht lesen ({{reason}}).",
+      "couldntReadGraph": "Konnte diesen Graphen nicht lesen ({{reason}}).",
+      "couldntRemoveMode": "Konnte den Modus nicht entfernen ({{reason}}).",
+      "couldntSaveGraph": "Konnte den Graphen nicht speichern ({{reason}}).",
+      "couldntSaveLibrary": "Konnte nicht in der Bibliothek speichern ({{reason}}).",
+      "couldntSaveSnippet": "Konnte das Snippet nicht speichern ({{reason}}).",
+      "couldntWriteCode": "Konnte den Code nicht schreiben ({{reason}}).",
+      "couldntWritePlugin": "Konnte das Plugin nicht schreiben ({{reason}}).",
       "debug": {
         "isntNumber": "Das ist keine Zahl (bis 100000).",
         "onlyNumbersYesNoText": "Während des Spiels lassen sich nur Zahlen, Ja/Nein, Text und Enum-Werte ändern.",
@@ -1632,6 +1647,9 @@
         "textUpToLettersDigits": "Text: bis zu 60 Buchstaben, Ziffern, Leerzeichen und einfache Satzzeichen.",
         "yesNo": "Nur Ja oder Nein."
       },
+      "gameHasNoAMX": "Das Spiel hat keinen Compiler für AMX Mod X. Starte das Setup nochmal (Einstellungen) und kompilier dann.",
+      "gameModeMenuHolds": "Das Spielmodus-Menü fasst {{max}} Modi, und dieses Spiel hat schon so viele. Entferne zuerst einen.",
+      "gameModeMenuIsnt": "Das Spielmodus-Menü ist in diesem Spiel nicht eingerichtet (keine modes.ini). Starte zuerst das Setup nochmal.",
       "graph": {
         "graphFileDamaged": "Diese Graph-Datei ist beschädigt ({{reason}}).",
         "graphWasMadeNewer": "Dieser Graph stammt aus einem neueren Loner-Strike (Graph-Version {{version}}). Aktualisiere die App, um ihn zu öffnen.",
@@ -1658,24 +1676,47 @@
         "timelineTooBusy_one": "Diese Zeitleiste läuft mit {{updates}} Updates pro Sekunde, die jeweils {{count}} Node ausführen. Erhöhe ihren Tick (0,2 s sieht noch flüssig aus), halte Update kurz oder spiel eine Zeitleiste für alle ab.",
         "timelineTooBusy_other": "Diese Zeitleiste läuft mit {{updates}} Updates pro Sekunde, die jeweils {{count}} Nodes ausführen. Erhöhe ihren Tick (0,2 s sieht noch flüssig aus), halte Update kurz oder spiel eine Zeitleiste für alle ab."
       },
+      "graphFileTooBig": "Diese Datei ist zu groß für einen Graphen.",
+      "graphIsntThereAny": "Diesen Graphen gibt es nicht mehr.",
+      "graphTooBigSave": "Der Graph ist zu groß zum Speichern.",
       "history": {
         "couldntKeepTheVersionHistory": "Konnte den Versionsverlauf nicht behalten ({{reason}})."
       },
+      "isntGameModeStudio": "Das ist kein Snippet aus dem Spielmodus-Studio.",
+      "isntGameModeStudio2": "Das ist kein Bibliothekseintrag des Spielmodus-Studios (oder er stammt aus einer neueren App).",
+      "isntLibraryItem": "Das ist kein Bibliothekseintrag.",
+      "isntSnippet": "Das ist kein Snippet.",
       "kit": {
         "couldntKeepTheModesMap": "Konnte das Map-Kit des Modus nicht behalten ({{reason}}).",
         "modeMapKitIsnt": "Dieses Map-Kit für einen Modus kann diese App nicht nutzen: Die Felder eines Markers lassen sich nicht lesen.",
         "thatModeMapKitIsnt": "Dieses Map-Kit für einen Modus kann diese App nicht nutzen: {{reason}}."
       },
+      "libraryItemDoesntHold": "Dieser Bibliothekseintrag enthält nicht den Teil, nach dem er benannt ist.",
+      "libraryItemFunctionMacro": "Ein Bibliothekseintrag ist eine Funktion, ein Makro, ein Struct oder ein Enum.",
+      "libraryItemHasProblem": "Dieser Bibliothekseintrag hat ein Problem: {{reason}}",
+      "libraryItemNeedsName": "Ein Bibliothekseintrag braucht einen Namen (bis zu 40 Buchstaben, Ziffern, Leerzeichen oder einfache Satzzeichen), eine kurze Beschreibung und eine Kategorie.",
+      "libraryItemOnlyHolds": "Ein Bibliothekseintrag enthält nur Funktionen, Makros, Structs und Enums (keine Events).",
+      "libraryItemTooBig": "Dieser Bibliothekseintrag ist zu groß.",
+      "libraryItemsId2": "Die ID eines Bibliothekseintrags besteht aus 2 bis 24 Kleinbuchstaben, Ziffern oder _.",
+      "modeIsntInstalledWasnt": "Dieser Modus ist nicht installiert (oder wurde nicht im Studio erstellt).",
+      "modeIsntInstalledYet": "Dieser Modus ist noch nicht installiert.",
       "modelpoints": {
         "pickAModelFileModels": "Wähl eine Model-Datei: models/...mdl.",
         "theModelFileIsDamaged": "Die Model-Datei ist beschädigt."
       },
+      "openGameDidntTake": "Das offene Spiel hat die Änderung nicht übernommen ({{reason}}). Starte es stattdessen neu.",
+      "partSaysCameMode": "Dieser Teil gibt an, aus einem Modus zu stammen, aber nicht mit einer UID, die diese App kennt.",
+      "playerTeamIsntRight": "Dieser Spieler oder dieses Team passt nicht zu dieser Variable.",
       "settings": {
         "modeHasNoSettings": "Dieser Modus hat hier keine Einstellungen (kompilier oder installier ihn zuerst).",
         "setGameComputerFirst": "Richte zuerst das Spiel auf diesem Computer ein.",
         "thisModeHasNoSetting": "Dieser Modus hat keine Einstellung namens {{take}}.",
         "tooManySettingsAtOnce": "Zu viele Einstellungen auf einmal."
       },
+      "snippetHasProblem": "Dieses Snippet hat ein Problem: {{reason}}",
+      "snippetNeedsNameUp": "Ein Snippet braucht einen Namen (bis zu 40 Buchstaben, Ziffern, Leerzeichen oder einfache Satzzeichen) und eine kurze Beschreibung.",
+      "snippetTooBig": "Dieses Snippet ist zu groß.",
+      "snippetsId224": "Die ID eines Snippets besteht aus 2 bis 24 Kleinbuchstaben, Ziffern oder _.",
       "tables": {
         "modeMostDataTables": "Ein Modus kann höchstens {{max}} Datentabellen haben.",
         "theDataTablesHaveCells": "Die Datentabellen haben zusammen {{cells}} Zellen; ein Modus fasst höchstens {{max}}. Teile die Daten auf oder nutze weniger Zeilen."
@@ -1684,7 +1725,10 @@
         "runTimeErrorsMode_one": "{{count}} Laufzeitfehler im Modus.",
         "runTimeErrorsMode_other": "{{count}} Laufzeitfehler im Modus.",
         "theHiddenServerDidntCome": "Der versteckte Server ist nicht rechtzeitig hochgefahren."
-      }
+      },
+      "theresNoMapKit": "Für diesen Modus gibt es kein Map-Kit.",
+      "underTestGameMode": "Im Testbetrieb installiert das Spielmodus-Studio nicht in dein echtes Spiel. Richte LS_TEST_GAME dafür auf eine Kopie (einen Sim-Server).",
+      "versionIsntKeptAny": "Diese Version wird nicht mehr aufbewahrt."
     },
     "waypoints": {
       "thatFileIsTooSmall": "Diese Datei ist zu klein für eine Waypoint-Datei.",

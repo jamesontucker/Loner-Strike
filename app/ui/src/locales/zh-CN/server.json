@@ -1553,6 +1553,21 @@
       "spriteCameOutWrong": "生成的 sprite 不对。"
     },
     "studio": {
+      "couldntDeleteGraph": "无法删除节点图（{{reason}}）。",
+      "couldntDeleteLibraryItem": "无法删除库项目（{{reason}}）。",
+      "couldntDeleteSnippet": "无法删除片段（{{reason}}）。",
+      "couldntGetDebuggerReady": "无法准备好调试器（{{reason}}）。",
+      "couldntInstallMode": "无法安装模式（{{reason}}）。",
+      "couldntInstallPlugin": "无法安装插件（{{reason}}）。",
+      "couldntReachPlugin": "无法连接到插件（{{reason}}）。",
+      "couldntReadDebuggersEvents": "无法读取调试器的事件（{{reason}}）。",
+      "couldntReadGraph": "无法读取这个节点图（{{reason}}）。",
+      "couldntRemoveMode": "无法移除模式（{{reason}}）。",
+      "couldntSaveGraph": "无法保存节点图（{{reason}}）。",
+      "couldntSaveLibrary": "无法保存到库（{{reason}}）。",
+      "couldntSaveSnippet": "无法保存片段（{{reason}}）。",
+      "couldntWriteCode": "无法写入代码（{{reason}}）。",
+      "couldntWritePlugin": "无法写入插件（{{reason}}）。",
       "debug": {
         "isntNumber": "这不是数字（最大 100000）。",
         "onlyNumbersYesNoText": "游戏进行中只能修改数字、是/否、文本和枚举值。",
@@ -1560,6 +1575,9 @@
         "textUpToLettersDigits": "文本：最多 60 个字母、数字、空格和普通标点。",
         "yesNo": "只能是“是”或“否”。"
       },
+      "gameHasNoAMX": "游戏里没有 AMX Mod X 编译器。重新运行一次安装（设置），然后再编译。",
+      "gameModeMenuHolds": "模式菜单最多容纳 {{max}} 个模式，这个游戏已经有这么多了。先移除一个。",
+      "gameModeMenuIsnt": "这个游戏里没有装好模式菜单（没有 modes.ini）。先重新运行一次安装。",
       "graph": {
         "timelinePerPlayerTooBusy_other": "这个时间轴每个玩家各运行一份（最多 32 份），每份每秒 {{rate}} 次：每秒最多 {{updates}} 次更新，每次运行 {{count}} 个节点。调高它的 Tick（0.2 秒看起来仍然流畅），让“更新”引脚后面的部分保持简短，或者为所有人只播放一个时间轴。",
         "timelineTooBusy_other": "这个时间轴每秒运行 {{updates}} 次更新，每次运行 {{count}} 个节点。调高它的 Tick（0.2 秒看起来仍然流畅），让“更新”引脚后面的部分保持简短，或者为所有人只播放一个时间轴。",
@@ -1584,24 +1602,47 @@
         "pickWhichMacroUse": "选择要使用哪个宏。",
         "pickWhichTimerStop": "选择要停止哪个计时器。"
       },
+      "graphFileTooBig": "这个文件太大，不可能是节点图。",
+      "graphIsntThereAny": "这个节点图已经不在了。",
+      "graphTooBigSave": "这个节点图太大，无法保存。",
       "history": {
         "couldntKeepTheVersionHistory": "无法保留版本历史（{{reason}}）。"
       },
+      "isntGameModeStudio": "这不是游戏模式工作室的片段。",
+      "isntGameModeStudio2": "这不是游戏模式工作室的库项目（或者来自更新版的应用）。",
+      "isntLibraryItem": "这不是库项目。",
+      "isntSnippet": "这不是片段。",
       "kit": {
         "couldntKeepTheModesMap": "无法保留模式的地图套件（{{reason}}）。",
         "modeMapKitIsnt": "这个应用用不了这个模式地图套件：有标记的字段读不出来。",
         "thatModeMapKitIsnt": "这个应用用不了这个模式地图套件：{{reason}}。"
       },
+      "libraryItemDoesntHold": "这个库项目里没有它名字对应的那个部件。",
+      "libraryItemFunctionMacro": "库项目是一个函数、宏、结构体或枚举。",
+      "libraryItemHasProblem": "这个库项目有问题：{{reason}}",
+      "libraryItemNeedsName": "库项目需要一个名字（最多 40 个字母、数字、空格或普通标点）、一段简短描述和一个分类。",
+      "libraryItemOnlyHolds": "库项目只能包含函数、宏、结构体和枚举（不能有事件）。",
+      "libraryItemTooBig": "这个库项目太大了。",
+      "libraryItemsId2": "库项目的 id 由 2 到 24 个小写字母、数字或 _ 组成。",
+      "modeIsntInstalledWasnt": "这个模式没有安装（或者不是在工作室里做的）。",
+      "modeIsntInstalledYet": "这个模式还没有安装。",
       "modelpoints": {
         "pickAModelFileModels": "请选一个模型文件：models/...mdl。",
         "theModelFileIsDamaged": "模型文件已损坏。"
       },
+      "openGameDidntTake": "打开的游戏没有接受这次修改（{{reason}}）。请改为重启游戏。",
+      "partSaysCameMode": "这个部件说它来自某个模式，但它的 uid 这个应用不认识。",
+      "playerTeamIsntRight": "这个玩家或队伍不适用于这个变量。",
       "settings": {
         "setGameComputerFirst": "先在这台电脑上设置好游戏。",
         "thisModeHasNoSetting": "这个模式没有叫 {{take}} 的设置。",
         "tooManySettingsAtOnce": "一次改的设置太多了。",
         "modeHasNoSettings": "这个模式在这里没有设置（先编译或安装它）。"
       },
+      "snippetHasProblem": "这个片段有问题：{{reason}}",
+      "snippetNeedsNameUp": "片段需要一个名字（最多 40 个字母、数字、空格或普通标点）和一段简短描述。",
+      "snippetTooBig": "这个片段太大了。",
+      "snippetsId224": "片段的 id 由 2 到 24 个小写字母、数字或 _ 组成。",
       "tables": {
         "modeMostDataTables": "一个模式最多可以有 {{max}} 个数据表。",
         "theDataTablesHaveCells": "数据表一共有 {{cells}} 个单元格；一个模式最多 {{max}} 个。把数据拆开，或者少留几行。"
@@ -1609,7 +1650,10 @@
       "testrun": {
         "runTimeErrorsMode_other": "模式里有 {{count}} 个运行时错误。",
         "theHiddenServerDidntCome": "隐藏服务器没有及时启动起来。"
-      }
+      },
+      "theresNoMapKit": "这个模式没有地图套件。",
+      "underTestGameMode": "测试时，游戏模式工作室不会安装到你真正的游戏里。要安装，请把 LS_TEST_GAME 指向一份副本（模拟服务器）。",
+      "versionIsntKeptAny": "这个版本已经不再保留了。"
     },
     "waypoints": {
       "thatFileIsTooSmall": "文件太小，不可能是路点文件。",
