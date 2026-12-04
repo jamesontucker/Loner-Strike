@@ -13,7 +13,11 @@
 	    have escaped and win; all zombies dead at any time with none to come back also wins;
 	  - the zombies win once every human is infected, or when the round time runs out (the humans
 	    still out are lost);
-	  - zombies don't buy extra items (ZP's menu shows them none).
+	  - zombies don't buy extra items (ZP's menu shows them none);
+	  - a map whose end is known to kill everywhere (made for a server plugin that rescues the humans
+	    there: ze_glacial_facility_dp's "copter" isn't in the map), listed in gm_ze_rescue_maps: the
+	    humans within gm_ze_rescue units of whoever set the end off are rescued - the end's hurt
+	    passes them by. Any other map plays by its own end, as it always did.
 	Rounds are ended here, by ReGameDLL's endround: ze.cfg turns off the game's own team
 	extermination check (mp_round_infinite f), which would end the round the moment a lone
 	zombie fell, before it came back.
@@ -22,6 +26,7 @@
 	(gm_zpbots tells it who is a zombie).
 
 	Cvars: gm_ze 1, gm_ze_first_per 8, gm_ze_zombie_health 5000, gm_ze_knockback 2.0 (ze.cfg 2.5),
+	gm_ze_rescue 900, gm_ze_rescue_maps "" (map names, space-separated; ze.cfg lists the confirmed ones),
 	gm_ze_debug 0
 */
 
@@ -59,6 +64,8 @@ new Float:g_spawn[33][3], Float:g_spawnAng[33][3], bool:g_hasSpawn[33]
 new bool:g_brain
 new g_hud
 new g_train[64], Float:g_trainSpeed[64], g_trains
+new bool:g_saved[33]
+new g_pRescue, g_pRescueMaps, bool:g_rescue, Float:g_endAt[3], Float:g_pressAt[3], Float:g_pressTime = -999.0
 
 // ZP cvars ze.cfg changes that ZP's own config doesn't set: back to ZP's defaults when the mode
 // ends, so the next Zombie Plague mode plays as it always did
@@ -93,6 +100,8 @@ public plugin_init()
 	g_pHealth = register_cvar("gm_ze_zombie_health", "5000")
 	register_cvar("gm_ze_knockback", "2.0")	// (read by zp50_knockback)
 	g_pDebug = register_cvar("gm_ze_debug", "0")
+	g_pRescue = register_cvar("gm_ze_rescue", "900")
+	g_pRescueMaps = register_cvar("gm_ze_rescue_maps", "")
 	register_cvar("gm_ze_version", VERSION, FCVAR_SERVER | FCVAR_SPONLY)
 
 	register_event("HLTV", "ev_new_round", "a", "1=0", "2=0")
@@ -104,6 +113,8 @@ public plugin_init()
 	RegisterHam(Ham_Use, "trigger_hurt", "fw_hurt_use_post", 1)
 	RegisterHam(Ham_Use, "func_button", "fw_button_use_post", 1)
 	RegisterHam(Ham_Use, "func_rot_button", "fw_button_use_post", 1)
+	RegisterHam(Ham_Touch, "trigger_once", "fw_trigger_touch_post", 1)
+	RegisterHam(Ham_Touch, "trigger_multiple", "fw_trigger_touch_post", 1)
 	g_hud = CreateHudSyncObj()
 }
 
@@ -154,13 +165,44 @@ dbg(const fmt[], any:...)
 	log_amx("%s", line)
 }
 
+// this map is one whose end is confirmed to kill everywhere (gm_ze_rescue_maps)
+bool:rescue_map()
+{
+	new list[256], map[64], word[64], pos = 0
+	get_pcvar_string(g_pRescueMaps, list, charsmax(list))
+	get_mapname(map, charsmax(map))
+	while (pos < strlen(list))
+	{
+		pos = argparse(list, pos, word, charsmax(word))
+		if (pos < 0)
+			break
+		if (equali(word, map))
+			return true
+	}
+	return false
+}
+
 /* ---- the round ---- */
+
+// the rescued take damage again
+unsave()
+{
+	for (new id = 1; id <= MaxClients; id++)
+		if (g_saved[id])
+		{
+			g_saved[id] = false
+			if (is_user_alive(id))
+				set_pev(id, pev_takedamage, DAMAGE_AIM)
+		}
+}
 
 public ev_new_round()
 {
 	g_started = false
 	g_escape = false
+	g_rescue = false
 	g_ended = false
+	unsave()
 	remove_task(TASK_COUNT)
 	if (!get_pcvar_num(g_pOn))
 		return
@@ -205,6 +247,7 @@ public ev_round_start()
 
 public ev_round_end()
 {
+	unsave()
 	g_ended = true
 	g_started = false
 	remove_task(TASK_COUNT)
@@ -231,6 +274,7 @@ public fw_spawn_post(id)
 
 public client_disconnected(id)
 {
+	g_saved[id] = false
 	g_hasSpawn[id] = false
 }
 
@@ -310,7 +354,41 @@ public fw_hurt_use_post(ent, caller, activator, use_type, Float:value)
 	g_escape = true
 	new name[32]
 	pev(ent, pev_targetname, name, charsmax(name))
-	dbg("ze: the escape went off (%s, %.0f damage)", name, dmg)
+	// (an end that kills everywhere: the humans by whoever set it off are rescued)
+	g_rescue = false
+	if (rescue_map() && get_pcvar_float(g_pRescue) > 0.0)
+	{
+		// (whoever set it off: the activator the map's chain passed along, else the last press or trigger walked
+		// into - a minute or two before, the end's countdown)
+		if (is_user_connected(activator))
+		{
+			g_rescue = true
+			pev(activator, pev_origin, g_endAt)
+		}
+		else if (get_gametime() - g_pressTime < 150.0)
+		{
+			g_rescue = true
+			g_endAt = g_pressAt
+		}
+	}
+	new saved = 0
+	if (g_rescue)
+	{
+		// (out of harm's way: the hurt doesn't take them, nor anything else, till the round is over)
+		new Float:o[3], Float:r = get_pcvar_float(g_pRescue)
+		for (new id = 1; id <= MaxClients; id++)
+		{
+			if (!is_user_alive(id) || zp_core_is_zombie(id))
+				continue
+			pev(id, pev_origin, o)
+			if (get_distance_f(o, g_endAt) > r)
+				continue
+			set_pev(id, pev_takedamage, DAMAGE_NO)
+			g_saved[id] = true
+			saved++
+		}
+	}
+	dbg("ze: the escape went off (%s, %.0f damage)%s %d", name, dmg, g_rescue ? ", humans rescued by it:" : "", saved)
 	brain("ze end")
 }
 
@@ -343,12 +421,32 @@ public zp_fw_core_infect(id, attacker)
 // (gm_ze_debug: who pressed what, for the sims)
 public fw_button_use_post(ent, caller, activator, use_type, Float:value)
 {
-	if (!get_pcvar_num(g_pDebug) || !is_user_connected(activator) || !pev_valid(ent))
+	if (!is_user_connected(activator) || !pev_valid(ent))
+		return
+	if (is_user_alive(activator) && !zp_core_is_zombie(activator))
+	{
+		pev(activator, pev_origin, g_pressAt)
+		g_pressTime = get_gametime()
+	}
+	if (!get_pcvar_num(g_pDebug))
 		return
 	new tgt[32], name[32]
 	pev(ent, pev_target, tgt, charsmax(tgt))
 	get_user_name(activator, name, charsmax(name))
 	dbg("ze: %s pressed %d (%s) %.0f s in", name, ent, tgt, get_gametime() - g_roundStart)
+}
+
+// a human walking into a trigger that sets something off (an end that goes off on arrival)
+public fw_trigger_touch_post(ent, toucher)
+{
+	if (!g_started || toucher < 1 || toucher > MaxClients || !is_user_alive(toucher) || zp_core_is_zombie(toucher) || !pev_valid(ent))
+		return
+	new tgt[2]
+	pev(ent, pev_target, tgt, charsmax(tgt))
+	if (!tgt[0])
+		return
+	pev(toucher, pev_origin, g_pressAt)
+	g_pressTime = get_gametime()
 }
 
 /* ---- who won ---- */

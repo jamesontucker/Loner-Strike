@@ -95,3 +95,6 @@ Sims on the test bench, server B only, files in ~/sim/vehsnap (B backed up there
     about 30 after (keep 0/4, cardinal 0/1, HTC1 0/11, blackmesa 0/5, atix 0/10). keep_surviving with jump-downs
     to 480 learned: no change (the stall at 1661 u isn't that drop).
 
+## Round 3: Zombie Escape escapes
+Moved to docs/notes/ZE.md (branch ze-escape, brain ls-ze2): the shipped ZE maps one by one, what was fixed, the
+win counts before and after, what each map still runs into and the relearned navs.

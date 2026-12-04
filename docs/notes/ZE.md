@@ -1,0 +1,877 @@
+# Zombie Escape bots (1.1.1): getting the humans out
+
+Brain branch `ls-ze2` (worktree ~/regamedll-ze2, off ls24), app branch `ze-escape` (worktree ~/loner-strike-ze2,
+off main). Sims on testbench_ubuntu, servers A and B only (backed up first to ~/sim/ze2/A-pre.tgz, B-pre.tgz with
+file lists; tools and results in ~/sim/ze2).
+
+## What changed
+
+Brain (`cs_bot_ls_ze.cpp`, `cs_bot_learn.cpp`, `cs_bot_ls_deathrun.cpp`, `cs_bot_ls_mapio.cpp`, the attack state):
+- Nav learning with `bot_ls_nav_drop` set now follows drops that deep in the learner's walk too (before, only the
+  jump-down links went deeper; the walk itself still stopped at 200, so nothing below was ever learned), and a
+  landing in water counts as no fall at any depth.
+- Each new nav in Zombie Escape gets the deathrun course repairs (ledges a jump climbs, walkable seams, gaps a
+  running jump clears), floors either side of a door, a wall the map breaks or a toggled wall joined across it
+  (ze_blackmesa_cave's wall that a trigger blows open), and drops a crouch-jump climbs linked back up.
+- The escape read right: floor the end spares beats the end trigger's own floor (ze_keep_surviving: the trigger
+  is in the kill, the room beside it isn't); no "escape" in a void under the kill box (a deeper-learned nav has a
+  floor there) or on scraps of floor.
+- Presses kept to: a human on its way to a button or trigger no longer flips between the run and the switch each
+  think (ze_glacial_facility's humans turned on the spot by its first trigger); a door a trigger at it opens is
+  walked into, not held 140-320 units back from (it shut again before they got there).
+- Crates the path steps onto aren't shot (any mode: a stack of crates is the way up).
+- Zombie Escape humans never stop dead to shoot, and back away from a zombie inside 750 units while firing,
+  wherever there's floor behind (`LsMayBackOff(..., true)`: everyone, not only the bots whose nature backs off).
+  On the run for the escape (no hold, press or ride) a human in a fight keeps running its path with the zombie
+  behind or beside it, shooting as it goes (`LsZeRunWhileFighting`); one in the way close ahead is fought.
+- `ze.cfg`: `bot_ls_mapio 2` (teleports in the paths), and in Zombie Escape the teleports-only map I/O keeps
+  players out of deadly floors (ze_atix_apocalyptic_dp's fire by the spawn killed about half the humans in the
+  first 10 s of every round).
+- `bot_ls_ze_safe` (read only): 1 when the end spares floor on the nav, 0 when it kills everywhere the nav goes.
+- Tests (server console): `ls_mode ze reach <x y z>` (how much of the nav a human walks to from its spawn and where
+  that walk stops, nearest that point first), `hurtat`, `ground` (traces along a line), `fire <name>`,
+  `put <x y z>` (every live human there). Each round's reading prints the reach and the walk's stopping points.
+
+gm_ze:
+- A map whose end kills everywhere (`bot_ls_ze_safe 0`) rescues the humans within `gm_ze_rescue` units (900) of
+  whoever set the end off (the activator, else the last human press or trigger in the 150 s before): they take
+  no damage till the round is over, the zombies die, the humans win. ze_glacial_facility_dp and _1_dp fire a
+  "copter" at their end that isn't in the map: their kill covers every point of the map (checked with
+  `ls_mode ze hurtat`), so before this nobody could ever escape on them, people included.
+
+## Sim numbers (12 bots, ZE, testbench_ubuntu)
+
+Before (ls24 brain, shipped navs, 15 min a map): 0 human wins in 42 rounds - atix 0/8, keep 0/3, blackmesa 0/6,
+HTC_level1 0/5, HTC_level2 0/6, glacial 0/6, glacial_1 0/8.
+
+After (ls-ze2 brain, relearned navs, gm_ze with the rescue; 10-15 min runs):
+
+| Map | Before | After | Notes |
+|---|---|---|---|
+| ze_glacial_facility_dp | 0/6 | 2/23 (by build: 1/5, 1/7, then 0/11 on the final one) | end pressed in about a third of the rounds now (was never); the rescue does the rest |
+| ze_glacial_facility_1_dp | 0/8 | 2/14 (final build) | its end room really is spared: a win there is the map's own |
+| ze_keep_surviving_dp_v2 | 0/3 | 0/2 | the escape room is read right now; the way to it isn't on the nav (below) |
+| ze_atix_apocalyptic_dp | 0/8 | 0/5 | nobody burns at the spawn now; the heli can't be boarded (below) |
+| ze_blackmesa_cave | 0/6 | 0/5 | half the nav walked to (was 170 areas offline); the pool section cuts it (below) |
+| ze_HTC_level1 | 0/5 | 0/6 | 68 of 787 areas walked to from the spawn (below) |
+| ze_HTC_level2 | 0/6 | 0/3 | the nav stops at x -900; the end is at x 1468 (below) |
+| ze_jurassicpark4 (new) | - | 0/4 | 65 of 1575 areas walked to |
+| ze_mario_tower_lg (new) | - | 0/6 | the escape is the cloud ride; not read as a ride |
+| ze_nuke_v1 (new) | - | 0/3 | 650 of 1254 areas walked to |
+| ze_moon_palace_b3 (new) | - | 0/6 | 247 of 2228 areas walked to |
+| ze_safe_base4 (new) | - | 0/4 | 400 of 1036 areas walked to |
+
+Before these changes the humans never pressed glacial's end; now a bot presses it in about half the rounds
+(42-191 s in), and how many make it is mostly how many the zombies catch on the way (the human bots used to stop
+to fight; now they run on with a zombie behind them, which got them about twice as far by 50 s).
+
+## What each map still runs into (traced with `ls_mode ze reach` and the nav tools)
+
+- ze_glacial_facility_dp / _1_dp: playable. Weak spot: the humans still bunch at the doorway triggers (a toggled
+  door in a trigger: each walk-in flips it) and at the generator wall (`wall_human_g`, opened by shooting
+  `multi_amelmap_ns`'s breakable); most rounds are lost there to the first two zombies, 30-90 s in.
+- ze_keep_surviving_dp_v2: the escape is the room past the water curtains (spared floor, read right now). The way
+  there is down to the vents level (z -1950: the button at -1183 1286 opens dr1, dr1_1 and the vents) and into
+  the pool whose water teleports you to -2780 1377 -1186. Neither is on any nav: from the spawn side the nav stops
+  at the ledge at x -1050 (a solid wall from x -1128 to -1370 below the curtains), and the 800-unit drop to the
+  vents level isn't learned. Needs: a hand nav edit (vents level, pool floor) or a map hint - user decision.
+- ze_atix_apocalyptic_dp: the route is button (624 -371) -> teleport -> teleport to the rooftop (-891 1341 1799)
+  -> the heli call trigger (511..2834, -563..1493, z 837..1353). The relearned nav has the teleport destinations
+  (1396 of 1510 areas walked to). The heli is a track train that never stops where people are: it passes the roof
+  at 45 u/s between path_tracks heli_move_3 and _4 and is boarded on the move, then a ladder (break_ladder_heli)
+  breaks 90 s after the call. The ride code only boards at stops. Needs: boarding a moving ride where it passes
+  slowest over a floor - brain work not done in this round.
+- ze_blackmesa_cave: the spawn side walks to 931 of 1942 areas. The way on crosses a pool (water 928-1088) on a
+  grate floor (func_wall *3 at z 1104, alpha texture) between two bridges (z 1152-1187, x 1250-1400 and 1800-1950):
+  the learner only put scraps of nav on the grate, each linked down into the water, and the far bridge isn't linked
+  from it. Then a lab with doors and buttons to the heli (stop 0 at 2608 2208), ridden to x 1536, the end trigger at
+  x 1276. Needs: a hand nav edit on the grate - user decision (or learner work on alpha-tested brush floors).
+- ze_HTC_level1: the way out of the spawn is up a stack of crates (func_breakable *7/*6, 48 and 64 units) onto a
+  spiral stair; the generation walks through crates (breakables are walk-through for it) and leaves the stair in
+  25-unit fragments with no links between them (it climbs 77 units at one point). Learning crate tops as floors
+  (tried: a trace started inside a crate no longer ignores it) lost the stair entirely, so it was reverted.
+  Needs: a hand nav edit on the stair - user decision.
+- ze_HTC_level2: the nav covers x -3850..-900 only (265 areas); the map goes on to x 2560. The elevator buttons
+  at (-1075 -1266) and (-913 -1296) have no target (the lift isn't in the map) and the door by them is one nothing
+  opens (`impassable_door1`). How people get down past it couldn't be traced from the entities. Needs a look in
+  game - user decision.
+- ze_jurassicpark4: the spawn sits in a func_wall box (2176..3840, -3968..-2160, z 30..258, rendermode 4); nav
+  inside it doesn't join the rest (65 areas). Needs a look in game.
+- ze_mario_tower_lg: the escape is the cloud (track train `nube_escape_final`, called by the button that fires
+  `mario_escape_final_001`); its stops aren't within 900 of the end, so it isn't read as the escape ride.
+- ze_nuke_v1, ze_moon_palace_b3, ze_safe_base4: the walk from the spawn stops early (650/1254, 247/2228,
+  400/1036). moon_palace: the spawn hall's way out is a 64-unit step then a 144-unit sill with a func_wall over it
+  (y -1940); safe_base4 stops at (-888 -888) beside unlinked floor at the same height. Not traced further.
+- Zombie play: unchanged (the run-while-fighting, kiting and holds are human-only; zombies keep out of deadly
+  floors now, like the humans).
+
+## Relearned navs (not uploaded)
+
+On testbench_ubuntu: `~/sim/ze2/nav3/` (the 7 shipped ZE maps) and `~/sim/ze2/nav4/` (the 5 new ones), each
+`.nav` + `.lsv`, learned with the ls-ze2 brain, `bot_ls_nav_course 2`, `bot_ls_nav_drop 450`, `bot_ls_mapio 1`
+(script `~/sim/ze2/zelearn.sh`). Copies on the Mac: `~/loner-strike-sim/navpack/ze-relearn-20261201/` (24 files). Worth uploading where they walk further than
+the shipped ones: ze_atix_apocalyptic_dp (teleport destinations), ze_blackmesa_cave, ze_glacial_facility_dp and _1_dp,
+ze_keep_surviving_dp_v2 (a few more areas); HTC_level1/2 learn the same as shipped. The 5 new maps have no shipped navs.
+
+## Round 2 (user decisions: opt-in rescue, general fixes only)
+
+- The rescue is opt-in per map: `gm_ze_rescue_maps` (ze.cfg lists only ze_glacial_facility_dp, whose end is
+  confirmed to kill everywhere). glacial_1 isn't on it: its end room really is spared. Every other map plays by its
+  own end; the brain's `bot_ls_ze_safe` is only a reading now, gm_ze doesn't use it.
+- Learning: the zelearn script set `bot_ls_mapio 1` only in friends.cfg, which ran after the generation started, so
+  the Round 1 navs were learned with teleports-only map I/O (no trains or toggled walls walked through). Fixed
+  (the cvars go into the learning mode's cfg too); every map relearned.
+- (a) spawns not joined: ze_jurassicpark4's spawn is left down a canyon side too steep to stand on, into water. The
+  learner now slides down such slopes to where they level out (floor or water) and links it one way (course
+  learning), and a drop into water costs no fall damage in the paths. Walked to from the spawn: 65 -> 129 areas
+  (the canyon). Beyond the canyon: a func_wall beam (*16, 2720..3296, z -544..-512) across it, 64 above the floor
+  and 32 off it - not passable for a player as far as the traces tell; the rest of the map's nav sits beyond.
+  Also: "hops" out from the spawn (a sill, kerb, low wall or a step-wide gap a jump clears, floor under the way);
+  ze_nuke_v1 +4, ze_safe_base4 400 -> 435. moon_palace: the spawn hall's only ways on are three stair gaps in a
+  barrier at y -1940 whose steps are sheer 64 and 80 units (0 -> 64 -> 144); no player gets up those - something
+  else must open the hall (not found from the entities). safe_base4/nuke: their other parts are 1300+ units away,
+  walled off at every slice traced; how a player gets on wasn't found. These four need a look in game.
+- (b) stairs in scraps: the learner's ground search takes the lowest floor unless the next is half a player
+  higher, so under a tread that floats (a spiral stair) it took the floor beneath and never walked onto the stair.
+  Now (with `bot_ls_nav_drop` set) the floor within a jump of the node's height comes first. ze_HTC_level1:
+  walked to from the spawn 68 -> 228 of 840 areas; the walk now stops at (962 -1262 -267), by a ladder (*32, up to
+  a vent behind a breakable grate, *31) and impassable_door1.
+- `bot_ls_learn_dbg "x1 y1 x2 y2"`: the learner prints why each step out of a node in that box failed (how (b) was
+  found).
+- Not done yet: (c) the grate floor in blackmesa, (d) keep's teleporting pool and vents, (e) boarding atix's moving
+  heli, (f) mario's cloud ride, (g) HTC_level2.
+
+Walked to from the human spawn with the relearned navs (areas, Round 1 -> Round 2): HTC_level1 68 -> 228,
+jurassicpark4 65 -> 129, safe_base4 400 -> 435, nuke 650 -> 653, blackmesa 931 -> 943; unchanged: HTC_level2 246,
+moon_palace 247, keep 1622, atix 1396, mario 1045, glacial 852 of 855, glacial_1 964 of 991. No new sims for wins
+this round (the maps that changed are still cut off before their ends).
+
+Relearned navs, Round 2: `~/loner-strike-sim/navpack/ze-relearn-20261201b/` (all 12; bench `~/sim/ze2/nav6`).
+
+## Round 3: (c)-(g) and the "how do players get through" questions
+
+New tools (brain): `bot_ls_fire_log 1` (every name the map fires, by what, when), `ls_mode ze flood <x y z> [max]`
+(where a player's body gets from the spawns: player hull, steps, crouch-jumps to 56, drops to 250 and into water at
+any depth, crouching, ladders, teleports, every door/breakable/toggled wall counted open; and which of it has no
+nav), `ls_mode ze groundh` (the ground under a player's hull: player clips count).
+
+- (c) and the general fix behind it: the nav learner (ZE learning, `bot_ls_nav_drop` set) now seeds where that body
+  flood reaches and its own walk didn't, linked from the spot it was reached from (both ways when the way back is a
+  move too). Walked to from the human spawn, Round 2 -> Round 3: blackmesa 943 -> 1902 of 1934 (the grate and the
+  pool section are on the nav now), jurassicpark4 129 -> 1292 of 1673, safe_base4 435 -> 942 of 1604, nuke 653 ->
+  673. Sims on the new navs (12 bots): blackmesa 0/7 then 0/6 (the humans now press its doors and lab doors and get
+  to about (-100 1000 964), most caught ~90 s in), jurassicpark4 0/6 (they get to about (2320 150 -988)).
+- (d) keep_surviving: the body flood from the spawn stays on the spawn level (box z -1132..-1076, x >= -1100): the
+  vents level (z -1950), the teleporting pool (z -1600) and the escape room (z -1320) are not reachable by walking,
+  jumping or a drop a player survives from anywhere on it, every door and breakable counted open. Nothing fires on
+  its own in the first 90 s (fire log).
+- (g) HTC_level2: the body flood stops where the nav does (x -900, the elevator shaft). The shaft's lift isn't in
+  the map; its call buttons (-1075 -1266 -527) and (-913 -1296 -863) have no target; the door at the shaft's top
+  floor is `impassable_door1`, which nothing opens. Nothing fires on its own.
+- moon_palace: the body flood stays in the spawn hall too (box x -1519..-535, y -3804..-2052): the barrier's three
+  stair gaps are sheer 64 and 80-unit steps, beyond a crouch-jump (56); no clip ramp over them (hull trace); nothing
+  fires in the first 90 s (no timed opening: the hall's only chain, `seqstart`, is set off by a trigger *past* the
+  barrier).
+- safe_base4: the body gets further than the old nav (to y 1775, z -268; the relearned nav follows it: 942 areas)
+  but not to the end region (y 3138); nuke_v1: the body stops at y 1600 like the nav (the end at y 3488 is past the
+  escape train, `train_nuke`, button *39). jurassicpark4's canyon beam: the body gets past it (the whole map is
+  reached) - it was the learner, fixed by the body seeds.
+- (e) atix's moving heli, (f) mario's cloud ride (and nuke's train as the way to the end): not done yet.
+- Merged ls24 (Jailbreak door/ladder/vent changes) into ls-ze2: builds, glacial on it 1 win in 4 rounds (nav6),
+  door holds and presses behave as before.
+
+Relearned navs, Round 3: `~/loner-strike-sim/navpack/ze-relearn-20261202/` - 10 maps relearned with the body seeds
+(the two glacial files are the 20261201b ones, unchanged).
+
+## Round 4: rides (e, f), boosts, the jump executor
+
+- ZP 5.0's human class (ze.plugins.ini loads only zp50_class_human_classic): gravity 1.0, no jump bonus - ZE humans
+  jump like anyone.
+- Boosts: `ls_mode ze floodboost` (the body flood allowed onto a crouched teammate, +92, or a standing one, +128).
+  moon_palace: with boosts a body reaches the whole map and the escape (36 units off); without, never out of the
+  spawn hall - moon_palace is a boost map. safe_base4: boosts take a body on to y 4000 (the end region's edge,
+  1727 from its middle; the rest is the "last train"). keep_surviving and HTC_level2: boosts don't help.
+  Feasibility of a boost skill: the learner can mark boost links from the boosted flood (cells reached only by a
+  boost), and two bots work it through the bot API - one goes to the ledge foot and crouches, the next walks on
+  (a jump onto 36 units) and crouch-jumps up; the base follows by the same link with the next one, the last one
+  stays or goes round. Moderate work; it unlocks moon_palace (and helps safe_base4). Not built yet.
+- (e) moving rides: every stop gets its boarding spots (not only the ones it rests at); a bot waiting for a ride
+  gets on as it passes within reach (slow, its floor a jump up or a drop down) and doesn't count it missed while
+  it's still in reach. atix's heli: the brain reads only its roof as a floor (+105) and no nav is within a jump of
+  it anywhere along its path (its cabin isn't a floor a player stands in by the traces), so it still can't be
+  boarded - needs a look at how players get into it.
+- (f) ride escapes: when the escape's floor isn't walked to from the spawn, the ride with a stop near the escape,
+  the end's switch, or a teleport into the escape is the escape (nuke's train and mario's cloud are read as such
+  now; blackmesa's heli was already), got off once it stands still at the far end, and what sets it going (mario's
+  cloud button, nuke's train button) is pressed by the nearest human while it stands elsewhere.
+- The body flood also jumps gaps on the run (2-8 steps, a little up at most): mario_tower is a platformer - with it
+  the body reaches the base and the cloud's button; the relearn seeds there (walked to from the spawn: 1045 ->
+  1471 of 1549 areas; the cloud button's spot within 33 units). The deathrun runner's timed gap jumps now run for
+  Zombie Escape humans on the repaired nav too (course tables sized, bounds-checked, only on the nav they were
+  built for).
+- Sims (12 bots, 15 min, latest build): mario 0/5 (one round ran the clock out with humans alive: they survive
+  longer, but no human got down to the cloud's button in time), blackmesa 0/8 (humans head for the heli, die on
+  the way), nuke 0/4 (they head for the train's stop; "it isn't coming" - the train's button wasn't pressed),
+  glacial 0/6 on this build (earlier builds 2/23).
+- Weakest link now on every map whose way is learned: the humans die on the way (zombies catch them 30-150 s in).
+
+Relearned navs, Round 4: `~/loner-strike-sim/navpack/ze-relearn-20261202b/` (8 maps, with the gap-jump flood).
+
+## Round 5: survival, balance, nuke, keep/HTC2 opened
+
+- Balance against Zombie:Reloaded norms (mother zombie ratio 1 per 5-7 players, mother 5000 HP plus gain on
+  infections, class knockback ~6 with weapon multipliers): ours is 1 per 8 (gm_ze_first_per), 5000 HP (first ones
+  x2), ZP's damage x weapon-power knockback x gm_ze_knockback 2.5 (an M4 hit pushes ~400 u/s), zombies at 0.74 of a
+  human's speed, 20 s head start, unlimited ammo, a vest. Not short of real ZE. Tested: knockback 6 vs 2.5 on
+  blackmesa (5 rounds each): same result, the same deaths. Config isn't the gap.
+- How humans die (12 bots, blackmesa and glacial): 80-90% while shooting, at ~80 u/s (nearly standing), half with
+  no other human within 400, 2-4 zombies within 400 (the infected rise where they fall, in the middle of the pack).
+- Pack cohesion: a human far ahead of the middle of the pack (700 toward the escape), no zombie near, waits a few
+  seconds at a time. No measurable change yet (glacial 0/7, blackmesa 0/7; 46-54% still caught alone).
+- Body flood drops raised to 450 (a fall a player lives through): ze_keep_surviving's way down to the vents level
+  is a 440 drop, ze_HTC_level2's way on past the empty lift shaft too. Relearned: keep 1866 of 1868 areas walked to,
+  the escape reached on the nav; HTC_level2 651 of 772, the escape reached. Sims: keep 0/2 (long rounds, the vents
+  button pressed in both, at 174 and 193 s), HTC_level2 0/7, mario 0/2, blackmesa 0/6.
+- nuke_v1: the train's button and start (2736 3488 -344) are on a side of the map no body gets to from the spawns
+  (`ls_mode ze gap`: the two sides only come close across walls); not solved - its way on is still unknown.
+- `ls_mode ze gap <x y z>`: floods from the spawns and from a point, where they come closest.
+- Boost skill: not built yet.
+
+Relearned navs, Round 5: `~/loner-strike-sim/navpack/ze-relearn-20261202c/` (9 maps; keep and HTC_level2 are the
+ones that changed the most).
+
+## Round 6: humans keep moving
+
+- What the deaths showed (a, b): humans were caught standing (moved under 100 units in their last 5 s in about
+  half the cases, ~70 u/s), shooting, often alone, and some running off to "reload-hide" (the Hide state) or
+  stepping aside ("spacing out"). Not stuck on geometry, not waiting at holds or for rides (under 10% had a hold or
+  ride in their last 8 s). The cause: the run goal is refreshed only between fights, so 1.5 s into a fight it
+  lapsed and the human stood and traded.
+- Now (ls-ze2 `f5bad66`, `34dc92e`): a human keeps the run it was on through a fight; it stands and fights only with
+  two or more others within reach (a crowd) when the zombie is in the way, or at a hold with others; otherwise it
+  keeps moving and shoots as it goes - on along its way with the zombie behind or beside it, back toward the others
+  with one in the way or after someone turned near it. It reloads on the move (no hiding) and doesn't step out of
+  the pack.
+- Also seen: humans land few hits (about 1.2 a second of fighting per human on glacial), so knockback rarely shows
+  (zombies over 300 u/s in under 1% of samples); not worked on yet.
+- Sims (12 bots, 15 min, navs 20261202c): glacial_facility_dp 2/3, glacial_facility_1_dp 1/4 (a real escape, no
+  rescue), keep_surviving 0/4 (the vents button pressed 3 times, the end set off once, nobody in the escape room
+  when it went), blackmesa 0/6.
+
+## Round 7: hits
+
+- ZE humans' shooting traced (bot_ls_trace `zpdbg h`, as the Zombie Plague holdouts'): with a zombie in view within
+  500 they were engaged 98% of the time but had the trigger down only 35-48%. Why not: reloading (the biggest
+  share, the "no fire" code 6), then the fire-rate gate and aim off the body. Hit rate 14-17% whatever the speed
+  (standing 17%, walking 17%, running 15%): moving isn't what costs hits. Fights are at 400-800 units; the aim was
+  2-4 degrees off the zombie's middle, bullets high (recoil climbing: ZP humans hold the trigger to 1100 units).
+- ZE humans now fire bursts past 350 units (ls-ze2 `bd18c73`): hits 16% -> 26% on glacial, 14% -> 20% on blackmesa.
+- Unlimited clip (`zp_human_unlimited_ammo 2`, a config choice) tested: reloads gone, glacial 1/4, blackmesa 0/5 -
+  no better than the reloads; not changed.
+- Sims (v44, 15 min): glacial_facility_dp 2/4, glacial_facility_1_dp 2/6, keep_surviving 0/4 (the vents opened 2
+  times; the end went off twice but no human was in the escape room - once with the last human across the map: a
+  zombie walked into the end trigger), blackmesa 0/6.
+- Wins so far on glacial_dp across this round's builds: 2/3, 1/3, 2/4; glacial_1: 1/4, 2/6.
+
+## Round 8: keep_surviving, blackmesa's route
+
+- keep_surviving (v44, no new change): 3 human wins in 8 rounds over three runs (2/3, 0/3, 1/2). The humans take
+  the map's long loop (south, east, up, round to the north side, down past the water) in about 150 s and get into
+  the escape room. Was 0 in every run before.
+- blackmesa: the shortest walk from the spawn to the heli's stop is 22,400 units (`ls_mode ze route`): west down,
+  south to y -3550, east along the labs, north to the pad. The humans' best this round was about (-130 1000 964),
+  a third of the way, with the doors there opened (~35 s); they're caught on the way (0/5). Nothing blocks the
+  route on the nav (1910 of 1942 areas walked to) - it's distance and survival.
+- Boost skill: not started.
+
+## Round 9: boosts
+
+- Learning with `bot_ls_nav_boost 1` adds the floors a player's body reaches off a teammate's head (crouched +92,
+  standing +128). In play a nav link up more than a crouch-jump is a boost link (counted on load): dear in the
+  paths, no way for zombies or a lone human. At its foot the first human crouches as the base; the next walks on,
+  jumps onto its head and crouch-jumps up; the base stays (ls-ze2 `c8fdaec`).
+- moon_palace: 232 boost links; walked to from the spawn 247 -> 1510 of 2179 areas. safe_base4: 164 boost links,
+  1891 of 1999, the escape reached. Sims (15 min): boosts done in play (moon 10 climbs up, safe 4), humans across
+  moon's barrier (2909 samples past it, as far as y 1728); wins moon 0/2, safe 0/5 - the rest of each route
+  (moon's escape train, safe's last train) not worked on yet.
+- Navs: `~/loner-strike-sim/navpack/ze-relearn-20261202d/` (moon_palace, safe_base4), copied into raw/ (the old ones
+  in raw.before-ze-20261202d), package.py dry run fine (134 maps). These navs carry boost links: with a brain
+  without the boost skill, bots path up ledges they can't climb - ship them with the ls-ze2 brain, not before.
+
+## Round 10: long runs (blackmesa), moon and safe
+
+Brain ls-ze2 `db28a4f`, `7a1785c` (sims on v58/v59, 12 bots, 15 min a run):
+
+- Barricades: a breakable across the way (wall-like, not a slab or glass floor, not trigger-only) is shot by every
+  human with it in sight, every frame. Before, nobody ever "saw" one (the visibility test stopped on the brush's own
+  face), so it waited for the stock stuck handler. blackmesa's 1000-health boards: 10-20 s -> about 4. Trigger-only
+  breakables are no longer switches to shoot (blackmesa's humans stood at its blast wall).
+- Covering (leapfrog): with a zombie coming up behind in sight and another human by it, a human at the back holds
+  3-5 s, then runs on and the next at the back covers (`bot_ls_ze_cover`, default 1). `ls_mode ze pack` shows each
+  player's walk left to the goal. A/B on glacial_dp: on 2/7, off 2/6 - no clear gain or loss.
+- The walk to a far escape ride (blackmesa's heli) is now a run: kept to in fights, the pack waits and covers on the
+  way, and the walk gives up after 300 s, not 90. Humans caught alone on blackmesa: 50-64% -> 28-44%.
+- A climb a human gave up on twice (mid-fight too) takes that link and the rest onto the same ledge out of every
+  path for two minutes.
+- Boosts: one climber at a time, the rest a step back; one base shared along a ledge; a ledge on a raised block in a
+  big floor area gets its foot outside the block.
+- Results:
+  - blackmesa 0 (8 rounds a run, several runs). The pack is now at the balcony in 40-50 s (was 80+), but it stops
+    there: the nav has bogus links up the 350-unit wall under the balcony, and once they're out of the paths there's
+    no walkable way up from that side. The ladder at (-660 -670) is in a pit reached only from above. Best progress
+    is about 6,250 of the 17,500-unit route. The next step is the nav (where the map's real way up is), not survival.
+  - keep_surviving 3/3 (was 3/8). glacial_dp 2/7 and 2/6. glacial_1 2/5 (was 1/4, 2/6). No regressions.
+  - moon 0 (time runs out, 167 boosts climbed in a run). The humans stop at (1100 1700 0): what's walked to ends
+    there (1510 of 2179 areas), a ledge 134 up (past a standing boost). The escape button and train lie beyond, so
+    the train isn't the blocker yet.
+  - safe 0: the boosts on its route still fail (400 tries, 1 climb), humans caught at (-500 -1100) and (1200 -300).
+    Its last "train" is a gate that drops 64 units 20 s after the call button, and the end's hurt comes at 25 s.
+- No new navs this round. Servers A and B restored (0 extra files).
+
+## Round 11: the ways on, read from the map
+
+Brain ls-ze2 `b1fdf23` (sims on v64-v66, 15 min a run):
+
+- blackmesa: the BSP has no lift, push or teleport near the balcony. The map's way up is the stairs at x -2000
+  (y -300 to -550), then the walkway at y -1150 (z 1120-1152) and a short stair onto the balcony's south end. The nav
+  already had all of it. But it also had about two dozen links straight up the 350-unit wall under the balcony
+  (290 such links on the map), and the paths took those. The ladder at (-660 -670) only serves the channel below.
+  The blast wall `wbw` (trigger-only) goes off from a trigger on the balcony. General fixes: links up more than a
+  boost, where a player's hull still has more than 132 to climb, are cut at load. Links through a trigger-only
+  breakable or func_wall_toggle count as no way while it stands. Result: the humans take the stairs and the
+  balcony, then go south and east. Best progress went from about 6,250 to 14,200 of the 17,500-unit route.
+  Next blocker: the 8x8 ladder at (3126 -1066), z 720-1188; a human sat on it, at its foot and halfway up.
+- moon_palace: the 134-unit ledge isn't the way. A standing base plus a crouch-jump gives about 130 (72 + 58), so
+  +128 is right. The way on is the portal at (-1024 3264), a trigger_teleport 84 units above the floor (you jump
+  into it). It lands at (2688 -2688), the far side, and the walk goes north from there to the escape. Map I/O read
+  the portal as a trap, because the far side's stair of 30-unit steps wasn't linked. General fixes: hops are now
+  looked for from teleport landings too, with a player's hull setting the floor heights, and teleports are worked
+  out again after. Result: 2173 of 2179 areas walked to; in a sim the humans teleport, reach the escape and press
+  `finalseq` (356 s, 364 s). They still lose: `corruption` is a 99999-damage box over the whole map. It goes off
+  37 s after the press, when the escape train is only about 900 units along its 1,472-unit run, still inside the
+  box. So, like glacial_dp, the end kills everyone. That makes it a candidate for `gm_ze_rescue_maps` (a decision
+  for the user).
+- safe_base4: the boosts were failing in the climb itself. The base crouched the whole way to the foot, crawling
+  at about 40 u/s, and the blocks are 128 up, which needs the base standing. Fix: the base runs upright and crouches
+  at the foot. For a ledge above 94 it stands up under the climber once the climber is on, and the climber waits
+  for that before jumping. Climbs went from 1 in 400 tries to 13 in 196. The humans now die further on, around
+  (-690 -110). 0 wins.
+- No hand edits needed. No new navs (a blackmesa relearn came out the same as the shipped one). Servers restored.
+
+## Round 12: moon's end, blackmesa's ladder and heli, safe
+
+- moon_palace's end can be survived without a rescue. Only `finalseq` (the one button) starts the end; nothing the
+  humans do speeds the train or delays the zone. Its timings: `tr_escape` starts at 22.5 s and `corruption` comes
+  on at 37 s (a second key, "corruption " with a trailing space, matches no entity). But the `corruption` brush has
+  a hole along the train's run from about y 2700 on (`ls_mode ze hurtat`: in its brush at y 2200 and 2600, not at
+  2900-3600, z -250/-200). At 37 s the train spans y 2848-3360, inside the hole. A team on the train lives, so
+  moon does not need `gm_ze_rescue_maps`. The bots' read of the escape is a 3-area patch on the pit floor
+  (z -400, where `*91` kills); their real escape is the ride (read as one), and they have to be on the train before
+  22.5 s. In the v66 sim only a lone human was left when it pressed.
+- blackmesa's ladder at (3126 -1066) is a free-standing 8x8 post in a pool shaft. The nav's ladder facing was
+  decided by the brush's shape, so a square one always got east or west; the bots climbed its east face, and at the
+  top their hull caught the lip of the floor to the north. Square ladders are now faced by looking all four ways:
+  away from a wall, else the face with a clear climb and floor beyond the top (ls-ze2 `26b2e9f`, game_shared
+  nav_area.cpp, all modes). Sim: a human climbed it and reached the heli pad (progress 17,563 of 17,563 at 390 s)
+  and stayed there till time ran out. Next: the heli. "ride: it's here, on" then "can't get on" at (2644 2122);
+  the heli's button `mhe` (2806 2022) was never pressed. 0 wins.
+- safe_base4: humans now stall at (-1000..-750, -250..-150), off the nav, west of a dead-end strip (area 3720), and
+  are caught there. The in-game shortest route spawn -> end is 50,000 units (east, north, west), and doesn't pass
+  there. Not resolved yet. Boosts: 30 tries, 0 up this run (13 last run).
+
+## Round 13: rides with a call button, safe's pocket, a keep regression to settle
+
+Brain ls-ze2 `981982b`, `883c65c`:
+
+- blackmesa heli: its cabin is 38 units high, so the bots couldn't board it standing ("can't get on"). Boarding a
+  ride with no room to stand is now done crouched, and the bot stays crouched on board. The heli's button `mhe`
+  calls it 40 s later (read from its multi_manager). The ride's button was never pressed because a switch given up
+  on for now read as already pressed; it is now judged by the button's state. New rule for any escape ride with a
+  call button: press it once most humans are within reach of the ride in its delay, or one has waited 20 s by it, or
+  the clock is short. The human nearest the button presses it, stepping off the ride for a moment if it's on it.
+  Not yet seen working in a sim: in the last run no human got to the pad.
+- moon: the escape it read was the train's pit (z -400), which another hurt (`*91`) kills. Spared floor now leaves
+  out areas inside a hurt that already kills, and a ride the end's own switch sets going is the escape, boarded where
+  it stands. So moon's escape is now the train at its first stop. The press can be the end switch itself. In play,
+  the `finalseq` button is on the button side of `doorescape`, a door that opens 15 s after the press; the train is
+  past it, and the run from the button to the train takes about 3.5 s of the 7.5 s left. In the v72 sim the humans
+  that teleported across kept stopping for "waiting for the others" (most were still at the spawn hall's boosts),
+  then gave up on the ride after 300 s. No press. Next: the pack wait shouldn't hold for humans left behind a
+  teleport, and enough of them have to get through the spawn hall.
+- safe_base4: the boost "regression" was fewer tries (30), not fewer climbs. A later run made 13 climbs in 168
+  tries. The off-nav pocket was mine: making walls only the map opens impassable (round 11) cut safe's only ways
+  on, so the paths went to a dead end. They are now 6000 dearer, not shut. The humans now get to (1150 -300). The
+  wall `breakable` (1904 -312) is broken by trigger `*30` (1272 -168), which hangs at z 208-400 over a z 0 floor;
+  the floor beside it at z 151-208 is reached by boosts. Next blocker.
+- Possible regression on keep_surviving: 2 wins in 12 rounds on v73-v75, against 5 of 7 on v58 in the same weeks.
+  A/B in one window: v58 2/4, v61 1/3, v68 0/3, v75 1/3. Too few rounds to pin down. Suspects: v61 (hops from
+  teleport landings and map I/O worked out again; keep has a teleport) and v62 (14 links cut on keep, all up out of
+  a pit at z -1864 near (-300 2650)). Settle this before the next ride work.
+- Servers restored. No new navs.
+
+## Round 14: keep settled, heli boarded, pack wait
+
+- keep_surviving: no regression. In 45-minute runs side by side, v58 won 1/10 and v75 2/10. The earlier 5/7 was
+  luck; keep wins about 10-20% of rounds with 12 bots. Regression set per change from now on: glacial_dp,
+  glacial_1, keep.
+  - v76: glacial_dp 2/7, glacial_1 0/5, keep 0/2.
+  - v78: glacial_dp 0/10, glacial_1 2/8, keep 0/4.
+  These maps swing a lot between runs (glacial_dp has ranged 0/10 to 2/4 on the same builds), so a run or two
+  doesn't tell a change apart.
+- blackmesa heli (ls-ze2 `b172690`). With humans put on its pad: `mhe` is pressed by the starter rule (15 s in),
+  the bots now board, and they ride in the cabin. Two causes found:
+  - The crouch test used the roof as the floor, so the bots never crouched. It now uses the floor got onto from
+    where the bot stands (the cabin floor).
+  - The cabin has a door lip about 53 units up. A bot held at a ride's side now crouch-jumps over it.
+  In full runs no human has reached the pad since (best 10,900 of 17,500); v68 and v69 had one there each.
+- moon: the pack wait now uses walk distance to the goal and leaves out humans more than 3000 behind, or with no
+  walk there at all (behind the portal). It never waits with under 150 s left. In the v76 sim the humans across the
+  portal stalled at (2500 0), the stair of 30-unit steps (hop links, needs jumps), and at (2500 -1500). They gave up
+  on the train after 300 s. Next: the jump-up stair, and the spawn hall's boosts (45 tries vs 9 up in this run).
+- safe: a walk trigger is now walked into from a spot where a standing body reaches it. Its humans got up to
+  (1800 -300, z 250), by the trigger-broken wall at (1904 -312). Not confirmed that the wall went.
+
+## Round 15: moon's stairs, safe's wall, regression set
+
+Brain ls-ze2 `3ef7479`, `1ceb098`:
+
+- moon's jump-step stair: the stock path-following only jumps at NAV_JUMP areas, and the hops linked after the nav
+  is read (the far side's 30-unit steps) were never jumped. ZE humans now jump when the path's next spot (its floor
+  found by a player's hull) is a jump-high step within 80 units. v79 sim: samples stuck at the stair 908 -> 201,
+  boosts 175 up in 834 tries. The next stall is a raised bowl at (2675 -1200, feet ~-90) above areas at -256/-288,
+  where the way on drops. Not looked into yet.
+- Boosts: the climber got onto the base and the base never stood. In this engine a player on its head blocks its
+  standing up. Capping boosts at 100 (a crouched base plus a crouch-jump) made both moon and safe worse, so it's
+  back to 132 and the base doesn't try to stand any more.
+- safe's trigger-broken wall does break. Fire log (bot_ls_fire_log) in the v80 run: `breakable` fired by trigger
+  `*30` 4 times, `def0` (the defense walls) twice. The humans still die past it around (1000..1250 -500..-250).
+  Boosts there: 0 up in 420 tries that run.
+- blackmesa (v81, 30 min, 8 rounds): most infections in the first 6,000 units (spawn to the balcony), only one
+  past 8,000. This run's losses were early, not the last third. Not worked on this round.
+- Regression set (about 10+ rounds per map, v80):
+  - glacial_dp 7/19
+  - glacial_1 5/20
+  - keep 1/12
+  No regression.
+- Servers restored. No new navs.
+
+## Round 16: moon's bowl, safe's boosts, baseline on the other maps
+
+- moon's bowl at (2675 -1200): its floor is at -96, its rim 32 up at -64, then the drop to -224/-288. The drop link
+  is in the nav; the rim needs a jump. ZE humans now also jump a jump-high lip just ahead on the way to the path's
+  next spot (ls-ze2 `d457df9`). Put in the bowl, the humans walked off west and south (another way round), not over
+  the rim. Not confirmed in a full run.
+- safe's boosts there (0/420): the climb trace shows the climber gets onto the crouched base (z 68) and then can't
+  make the ledge. The link is 98 up. A crouched base gives 36, and a crouch-jump about 63 at best, so 99: 1 unit to
+  spare, and in practice it misses. A standing base can't be got onto (72 is more than a jump), and a base can't
+  stand up under a climber in this engine. So that ledge is a three-player stack or another way up (not found yet).
+- Baseline (v82, 30 min each, 12 bots), wins and first blocker:
+  - mario_tower_lg 0/5. Escape is a cloud ride (mover 1). Nobody presses what calls the cloud; the riders give
+    up waiting ("ride: it isn't coming"). The humans spend most of their time at (-3200 400 1200). Walked to
+    1471/1549; the nearest walk stop is 4578 from the escape (ledges at +80 near (-2900 600)).
+  - nuke_v1 0/11. Only 673 of 1273 areas walked to. Humans pile up at (2400..3200 0 0); the escape train is out of
+    reach (the question already open for the user).
+  - jurassicpark4 0/16. No escape read: the end hurt spares nothing and there's no ride. Humans sit at
+    (2800 0 -1000); walked 1295/1661, nearest 982 from the end switch.
+  - atix_apocalyptic_dp 0/29, rounds about 60 s long. The escape is 1555 from anything walked to (the heli cabin,
+    question open). Humans are caught fast around (-1600 -800).
+  - HTC_level1 0/17. Only 224 of 839 areas walked to; humans are caught at (400 -2000) and (-800 -2800). The way
+    on past the vent/ladder isn't on the nav.
+  - HTC_level2 0/11. The escape is reached on the nav (651/772, 0 away). Humans are caught on the way at
+    (-1200 -1600 -600) and (-3200 -800), holding at shut ways and shooting things open; a survival/route problem.
+- Servers restored. No new navs.
+
+## Round 17: mario, HTC2, jurassic, nuke/atix/HTC1/safe from the BSP
+
+- mario_tower_lg: the climb is broken up by Mario brick blocks (func_breakable, 250 health). Humans put by them
+  shoot them open and go on (up a lift at (-1727 3499)). The way to the bottom is the star room at the tower top
+  (z 2416-2608 round (0 -1450)). Its trigger_teleports send you to info_targets at (0 -2944 -2672). Map I/O does
+  link those (20 of 22 destinations), but the reach count and the escape choice are worked out before it does. The
+  end: the button at (-80 -1664 -2396) calls the cloud (nube_escape_final) from (0 848) to that side and back; the
+  flag button at (-544 1440) starts the end 9.5 s later; the hurt spares the flag's area. The brain reads it right
+  (cloud = escape ride, starter found). In the 20-min run the humans didn't reach the star room: caught on the way
+  at (-800 -2400), (-800 -1600), (800 -3200).
+- HTC_level2: no presses. Humans mill at (-1100 -1225 -550), at the top of a 2-wide ladder (x -853, z -896 to
+  -584) down to a pool; the route goes down it. Put there, they don't take it. Next: going down that ladder, or the
+  drop into the pool beside it (no damage into water).
+- jurassicpark4: the escape is the heli `rescate_jp`. The button at (-3176 -2976 -860) calls it; it comes down
+  slowly at (-2912 -2304 -712), then flies north through the trigger at (368..768 880 -80..160). That fires the end
+  5 s later, and the end hurt is holed along the heli's way (not in its brush at y 1400 and 2000, z 48). New rule:
+  a ride that passes through the end's own trigger is the escape (ls-ze2 `f8def4e`). jurassic now reads it, with
+  its starter. In the run the humans never got near the button: the walk stops at x 2112-2212 (y -2900..-3750),
+  areas at the same height not linked.
+- nuke_v1 (BSP): the train `train_nuke` is called by the button at (2958 3232 -340) (multi_manager train_escape_2,
+  train at 0.5 s). The walk stops at y 800-1200, z 0: areas at the same height, unlinked, with no entity between,
+  so the nav is missing walkable floor or a jump. Not a user question.
+- safe_base4: the body flood (no boosts) finds a way up to the trigger level without a boost: from the floor up a
+  crouch-jump to something at z 47 near (1000 -250), then on up to 208. The nav has no area at 47 there, and its
+  links skip it (0 -> 69 is too high to walk). So the 98-unit boost isn't the intended way, and there's no need for
+  a three-player stack.
+- A pattern across nuke, jurassic, HTC1 and safe: the body flood (a player's hull, steps, crouch-jumps, drops,
+  ladders, teleports) gets places the nav doesn't link. Proposed general fix: links made from the body flood's own
+  moves between nav areas that aren't linked, worked out once per nav (cached) since a full flood is too slow to run
+  at every map start. To decide with the coordinator.
+- atix: not looked at yet.
+- Web search for a ze_safe_base4 walkthrough found nothing useful.
+
+## Round 18: flood links (nuke, jurassic, safe)
+
+- New offline step for the nav pack build, `ls_mode ze floodlink` (ls-ze2 `7bf9b7f`). It reads the nav afresh from
+  its file (bots kicked first), floods a player's body out from the spawns (steps, crouch-jumps, drops, doors
+  counted open), and adds a plain nav link wherever the body steps from one area to another the nav doesn't link.
+  - It also links across spots the nav has no area at (a crate a crouch-jump up), from the last on-nav spot a few
+    steps back.
+  - Left out: moves longer than 64 (160 across off-nav spots), climbs over 58 (132 across off-nav), and anything
+    through a wall only the map opens.
+  - Then it saves the nav. Bench script `~/sim/ze2/zflood.sh`; navs in `~/sim/ze2/navfl2/` (before/after).
+  - ZE zombies now also jump the steps on their paths.
+  - Nothing copied into raw/ yet.
+- Results:
+  - safe_base4: 90 links, including the intended way up to the wall trigger (0 -> 69 over the crate -> 98 -> 151 ->
+    208). Sim 0/7: humans still caught at (-800 -1200) and (1200 -400).
+  - jurassicpark4: 214 links. Sim 0/12: humans fall into a pit at (2800..3000 -600..0, z -1000) on the way to the
+    heli's stop and can't get out ("bad-area"). Next: why the path goes into the pit, and the pit's way out.
+  - nuke_v1: 27 links; walked to unchanged (673/1273). The body flood itself never gets below z 36 (box
+    -1225..3900, -1400..1600, z 36..412). So it isn't missing links: the way down to the train level isn't something
+    a body walks. Candidates from the BSP: the touch-break floor plates `*83`/`*84` at z 332 by the ladder `*58`,
+    the trigger-only `door_nuke` (button at (-192 -480 44)), and the `doormedio` door (button at (-1036 -106 -212))
+    over a lower level at z -226. To work out next.
+- Not yet done: HTC_level1, the stock-map check, regression set. The pass is for ZE maps only for now: on other
+  modes no code jumps the step links it adds (ZeClimbJump is ZE-only).
+
+## Round 19: jurassic's pit, safe's deaths, nuke's way down
+
+- jurassicpark4: the "pit" is the floor of a pool, only 8 deep (func_water `*28`, z -1024..-1016), under the
+  bridges at -740. The nav's pool-floor areas link up 280-445 units to the bridges. My round 13 rule kept those
+  climbs as "out of water a player swims up", so they weren't cut, and the planner took the pool as a way through.
+  The rule now keeps a climb out of water only when the water comes up near the top (ls-ze2 commit after
+  `7bf9b7f`). That cuts 84 such links on jurassic, leaving the pool a dead end. No drop-cost change needed. v86
+  sim: humans now spend their time north at (1200 1600..2000 -600) instead of in the pool; some still fall in.
+  Nobody reaches the heli's button (-3176 -2976) yet. 0/4.
+- safe_base4: the deaths at (-800 -1200) and (1200 -400) are humans standing still, not running and caught. In the
+  last 30 s before infection most moved under 150 units at 0-40 u/s, on "dry with one close: the pistol" (clip
+  empty), "climbing off a boost", "someone running at it". These are the two boost spots. Even with the flood links
+  giving the crate way up at (1000 -250), the humans still queue at the boosts.
+- nuke_v1: the lower level isn't the problem; it is reached (a ramp down from z 0 at (-550 -1325)). What isn't
+  reached is a 125-area component round the train tunnel (2736 3300 -384), with no walked area within 80 units of
+  it. The body flood stops at y 1600. A thin vertical blocker near (645 945) shows in the hull traces (start-solid)
+  on a line where the floor is otherwise flat. The vents into the train tunnel are breakables (`*49`..`*57`,
+  200 health, 64 tall, a crouch). Still to find: how a player gets past y 1600 at all.
+
+## Round 20: regression with flood links, safe's boosts, nuke's way down, HTC1
+
+- Regression set on flood-linked navs (`~/sim/ze2/navfl3/`) with v87 (step jumps, boost give-up):
+  - glacial_dp 4/20 (was 7/19)
+  - glacial_1 3/15 (was 5/20)
+  - keep 0/11 (was 1/12, 1/10, 2/10)
+  - Together 7/46 (15%) against 13/51 (25%) before. Lower, but inside the spread these maps show between runs.
+    Not proven either way; worth a second batch before the flood links ship.
+- safe_base4: a boost not happening within a few seconds is now given up (climber not on the base in 8 s, no
+  base in 6 s, a base with no climber in 10 s), and that ledge leaves that human's paths for 40 s (ls-ze2
+  `ce3ba1b`). Sim on the flood-linked nav: 560 give-ups, 11 climbs up out of 805 tries. The humans still
+  stand at the same two boost spots and die there. The crate way up at (1000 -250) is linked but not taken, so
+  giving up has no walk to fall back on. Next: why the path doesn't use the crate links (likely the step onto the
+  47 crate: a chained link 0 -> 69 that the path-following can't do in one go).
+- nuke_v1: the way down is the trigger-only breakable `door_nuke` (button `*68` at (-192 -480 44), 2 s): it opens
+  onto a shaft down to a pool (func_water `*2`, z -560..-504) that starts the lower world. The nav has no areas in
+  the shaft or the pool, so the walk never gets there. New: a gate with a drop beyond it (to water, or a floor
+  within 450) is linked down across. It finds nothing on nuke because there's no nav below to land on. The thin
+  thing at (645 945) has no entity (world geometry). So the lower world needs nav: a relearn with door_nuke broken
+  (the learner can fire the button), not a link rule.
+- HTC_level1: flood-link pass added 30 links; walked to unchanged (224/839). The body flood itself only covers 924
+  spots from the spawn: the body can't get out either. All five `impassable_door1` doors have glass func_walls in
+  them (decoys). The way on looks like the ladder `*32` (696..744 -1182, z -223..-32), which starts 41 above the
+  floor, and the breakables near it. To look at next: ladders that start above the floor (a jump to grab).
+
+## Round 21: flood links A/B, safe's crate, nuke relearn
+
+- Regression A/B, brain v87 on both, run side by side and swapped between servers, ~15-19 rounds a map:
+  - old navs: glacial_dp 4/17 (A), glacial_1 6/19 (B), together 10/36 (28%)
+  - flood-linked navs: glacial_dp 1/17 (B), glacial_1 1/15 (A), together 2/32 (6%)
+  The flood links cost wins. They were 260-290 shortcuts inside places the humans already walked to, sending them
+  new ways (fewer presses, "can't get to the switch", time in new places).
+  - Fix (ls-ze2 `270682b`): the pass now adds only links to places not walked to. Walked to means reached by
+    walkable links (up no more than a crouch-jump; boost ledges don't count), ladders, spawns and teleport landings.
+    Glacial: 2 links each now (259/284 shortcuts left out), so those navs are nearly the old ones.
+  - The zombie step-jump was on in both arms, so it isn't the cause.
+- safe_base4: the "crate" is already in the nav as walkable links (3724 z 22 -> 3725 z 69 is a 47 rise, a
+  crouch-jump), so the new pass adds nothing there. The step a plain jump (45) can't make is 47, and the
+  path-following only did plain jumps. Now a jump onto a step over 40 tucks in the air (a crouch-jump). v91 sim:
+  a few humans reach the trigger level (z 225 by (1200 -100)), most still stand at the boosts (13 climbs in 1098
+  tries, 177 give-ups). 0/8.
+- Nav learning now opens the gates the map opens first (named doors held open, wall-like breakables broken, wall
+  toggles off). Nuke relearned with it (`~/sim/ze2/nav13/`): 14 gates opened, 1276 areas. The train's part (125
+  areas) is still more than 200 units from anything walked to. So nuke's train side isn't behind a gate the
+  learner can open; the joining piece is still to find.
+
+## Round 22: regression with the fixed pass, safe's boosts
+
+- Regression A/B, side by side, 16-20 rounds a glacial map, 8 on keep:
+  - new brain v91 + fixed flood pass (glacial: 2 links each; keep: 0, its nav unchanged): glacial_dp 5/19,
+    glacial_1 4/20, keep 1/8, together 10/47 (21%)
+  - v87 + old navs: glacial_dp 7/16, glacial_1 3/19, keep 1/8, together 11/43 (26%)
+  Within the spread; the fixed pass and the brain changes since v87 (crouch-jumps over 40, boost give-up) neither
+  clearly help nor hurt these maps.
+- safe_base4: a boost cost only 600 more than the walk, and on safe the walk round the crate came out 4 units
+  dearer (800 vs 796, centre to centre across a big floor area), so the planner picked the boost. Boosts now cost
+  2500 more, and a given-up boost stays out of that human's paths for 90 s (ls-ze2 `af9f9b4`). v92 sim: boost tries
+  1098 -> 26. The humans take the crate way up (time at z 50-200 on the platform). For the first time they spend
+  time on the far side, past the trigger-broken wall at (1600 -400 200). Still caught on the way, most at
+  (800 -400 0). 0/5.
+- nuke: what's cut off is all of the north lower world: the south hall at z -384 (x 1075..3350, y 2375..2825) and
+  the train tunnel (y 3125..3600), about 600 areas. The tunnel's only neighbours are the vent grates (`*49`..`*57`)
+  into a 64-high crouch duct the nav doesn't have; the hall itself isn't reached either. Still to find: the way
+  from the lower world by (-400 0 -384) to the hall.
+- HTC_level1: the body flood covers only x -1200..-350, y -3425..-2600 round the spawn. Yet humans in sims get to
+  (400 -2000 -400), so the flood is stopped by something they get past. Jump-to-grab ladders are already in the
+  flood (a ladder counts once a standing body's top reaches its bottom, i.e. up to 72 above the floor), so that
+  isn't it. Still to find.
+
+## Round 23: safe past the wall, nuke and HTC1 floods
+
+- safe_base4 at (800 -400): it's the climb, not zombies spawning there. The zombie spawns are at (-1344..-1599,
+  -2945..-3586). Humans take 28-75 s from the floor to the trigger platform's top. One spent a minute at
+  (1280 -54..-234), under the platform's 150-unit side, before going round by the crate in about 10 s. The
+  platform's areas sit inside the big floor area's own footprint, so the climb-cut test measured at a point under
+  the platform and kept the links. Fix: the test now takes its foot outside the higher area's nearest side
+  (ls-ze2 commit after `af9f9b4`).
+- v93 sim: humans spend time much further on, at (0 400 -400) and (800 800 -400), past the defense walls. Still
+  caught most at (800 -400), the queue for the crate climb. 0/3 (long rounds).
+- nuke: the cut-off northern hall and tunnel aren't joined to the lower world by anything the nav or the flood
+  sees. The tunnel's neighbours are only the vent grates; the hall isn't reached. Not found yet.
+- HTC_level1: new test `ls_mode ze floodgaps` lists nav links the walk takes and the body flood doesn't. On HTC1
+  they're inside the spawn room (floor -880): neighbouring areas at the same height that the flood never gets to.
+  The flood covers only 924 spots in 83 areas, and the hull traces show many solid pieces in the spawn room at
+  -800. Not found yet what stops the body; the flood itself may be failing where the room's floor is broken up.
+
+## Round 24: the body flood's gaps, safe's climb queue
+
+- The body flood stopped at doorways narrower than its 25-unit grid lines up with. ze_HTC_level1's 48-wide
+  rotating door at (-816 -2568) let no grid spot through: the hull at x -800 or -825 touches a side. Now a step
+  that fails is tried slid sideways 8 or 12 units (ls-ze2 `31a1c56`). HTC1: 924 -> 1588 body spots, 83 -> 154 nav
+  areas; it now gets to (950 -1262), where the walk stops. Off a ladder's top the floor is now looked for 120 down,
+  not 60 (`e101b38`); that didn't add anything on HTC1.
+- New tests: `ls_mode ze floodgaps [x y z]` (nav links the walk takes and the body doesn't, near a point) and
+  `ls_mode ze floodmove` (one step, and what it hits).
+- Body spots with the fixed flood, by map:
+  - nuke 7434
+  - jurassic 29180
+  - mario 77307
+  - HTC_level2 11105
+  - atix 26525
+  - blackmesa 30774
+  - moon 2755
+  Nuke's flood still stops at y 1600: a wall at (-525 1600), solid beyond, so that isn't the way north. Most listed
+  gaps are pairs of areas meeting at the same spot (the cell-to-area lookup at area edges), not real walls.
+- safe_base4: the "queue" cell (800..1200 -400..0) is the crate climb and the platform's foot. Humans waiting at a
+  climb behind another human now turned round and covered for 2.5-4 s. v97 sim: worse - 21 of the infections there
+  (12-16 before), more time stood at it, nobody past the wall. Switched off. Still to try: spreading the humans over
+  other ways up (there are boost ledges by it, but boosts barely work).
+
+## Round 25: safe's climb speed, nuke's upper level, HTC1
+
+- safe_base4 climb: the trace of one human shows two things.
+  - It fell off the crate several times before getting up (z 46/80/36/68/66, about 10 s).
+  - Another sat crouched at the crate's foot for 20 s, jumping. The path-following crouches as it nears a crouch
+    area, and the area on the crate was one, so the bot was already ducked when it jumped and fell short.
+  - Fix: no crouching on the way to a jump up onto a crouch area; stand up before the jump (the duck comes in the
+    air) (ls-ze2 commit after `e101b38`).
+  - v100 sim: climbs 6-19 s (were 28-75). Humans spend time past the wall at (1600 -400 200) and further on at
+    (0 800 -200). Infections at the climb 12 (16-21 before). 0/5.
+- nuke: my offline reach checks didn't follow ladders (the nav's ladders are built at load, not stored), so they
+  were wrong. In play, what's unreached is a 581-area upper floor at z ~500, above the lower world. From the BSP the
+  likely way up is a chain: ladder `*58` (-798 -448, z 2..336), then by the touch-break floor plates `*83`/`*84`
+  (z 332..336), then ladder `*76` (-792 624, z 384..496) onto the upper floor. The walk stops at
+  (-812 300..562 336) beside areas at z 320 by (-738 375..612): neighbours 16 lower, not linked. To test that step
+  next (floodmove).
+- HTC_level1: the flood-link pass with the fixed flood added 1 link; walked to unchanged (224/839). Sim on that
+  nav: 0/11, same places as before (spawn room, (400 -2000)).
+
+## Round 26: nuke's ladder step, regression, safe's long batch, atix
+
+- nuke: the "16 lower, not linked" spot by the first ladder's top isn't a step. At (-850..-722 450) the z 336 floor
+  is a func_wall walkway, and there's a wall (x -786..-754, up past z 450) between it and the z 320 area. Still
+  not found how the walkway leads on to the second ladder (`*76`, z 384..496) and the upper floor.
+- Offline reach checks: the nav file has no ladders (they're built at load), so from now on reach is checked in
+  game (`ls_mode ze reach`, which follows ladders), not with the offline scripts.
+- Flood-link rerun with the fixed flood: glacial_dp 1 link, glacial_1 1 link, keep 0.
+- Regression (v100 = crouch handling and climb fix, on those navs, vs v87 on the old navs, ~17-24 rounds a glacial
+  map, 8-9 on keep):
+  - v100: glacial_dp 2/24, glacial_1 3/19, keep 2/9, together 7/52 (13%)
+  - v87: glacial_dp 3/18, glacial_1 5/17, keep 0/8, together 8/43 (19%)
+  - Both arms are lower than last batch. Over both batches v91/v100 is 17/99 (17%) against v87 19/86 (22%):
+    slightly lower, not significant. Worth watching.
+- safe_base4 long batch (v100, 45 min): 0/11. 118 humans caught: 67 moving, 51 standing. Most in the climb cell
+  (800..1200 -400..0): 35 of the infections. "holding, the way's shut" (187) is the wait at the trigger-broken
+  wall before it goes.
+- atix (BSP): the escape is ride-then-teleport.
+  - Touching the rooftop trigger `*79` calls the heli `heli_y` (60 s later). It flies to (-2805 -571 1051), inside
+    the end teleport `*43`.
+  - The trigger_once `*44` beside it enables that teleport 4 s later. It sends riders to (-3073 -499 -804), the
+    floor the end's hurt spares (the escape the brain reads).
+  - The brain doesn't take the heli as the ride. The heli's only floor is its roof (+105), and no stop has areas
+    beside it: the rooftops are about 210 below the roof.
+  - Ride floors now count with crouch room (38) instead of standing room (`v101`), for cabins; atix's heli still
+    shows only the roof. Not solved.
+
+## Round 27: the brain dip, safe's holds; atix parked
+
+- New test cvar `bot_ls_ze_off` switches the newer moves off by bit:
+  - 1 zombies' step jumps
+  - 2 the tuck on jumps over 40
+  - 4 giving up a boost
+  - 8 the dear boost (2500, else 600)
+  - 16 no crouch before a jump up
+  - 32 the deep-water rule
+  - 64 humans' step jumps
+- Bisect, v102 on the old navs, side by side, ~15-17 rounds a map:
+  - all on: glacial_dp 8/16, glacial_1 5/15, together 13/31 (42%)
+  - all off (127): glacial_dp 5/17, glacial_1 4/15, together 9/32 (28%)
+  The newer moves don't cost wins on the glacial maps; if anything they help. All kept. The earlier dip looks like
+  run-to-run spread (this batch's on-arm is the best glacial result yet).
+- safe_base4: a hold at a shut way is now one spot for all the humans at that gate (the first one's, reused for
+  30 s within 700 units), and while not fighting they watch the way back (ls-ze2 `f8c8259`). Two 40-min batches
+  (v103): 0/10 and 0/12. Infections in the climb cell 2.5 a round (3.2 in the last long batch). Share of human time
+  past the wall 20% and 9% (11% before). A small gain at most.
+- atix_apocalyptic_dp: parked. Its escape needs a special heli boarding rule. The heli (`heli_y`) is a box whose
+  only floor is its roof (+105), about 210 above the rooftops it passes, so the ride system finds nowhere to board.
+  The way out: ride it to the end teleport `*43`, enabled by `*44` 4 s after arrival.
+
+## Round 28: nuke's upper floor, jurassic's route, HTC2's first win
+
+- New test `ls_mode ze ladders`: each nav ladder's ends, facing and the areas at each end.
+- nuke: in game the upper floor at z ~500 is reached. The walkway at x -812 (z 336, a func_wall) ends at ladder
+  `*76`, whose bottom (382) is 46 above it. The nav ladder joins walkway area 3076 to upper-floor area 3, and
+  `ls_mode ze route` finds the way to (-88 -1188 496) up it. The offline "unreached" was the missing ladders.
+  What's really cut off is the northern hall at z -384 and the train tunnel: no route to either. Still to find
+  how they're entered (from the upper floor down, likely).
+- jurassicpark4: the walk from the spawn to the heli's button is 26,224 units (`ls_mode ze route`): north to the
+  NE corner, back south, down. The map's shortcut is the car ride `rampa_0001`: its button `*45` at (3256 3688)
+  calls it, and it runs fast (1000-1200) from (3136 3648) round to (0 -1048), near the end. The ride system makes
+  no path links of rides that wait for a button ("0 ride links"), so the planner never takes it. General fix to
+  do: a ride with a starter button as a path link, with the press on the way.
+- HTC_level2: its nav ladder (`-853 -1184`, -888..-578, 2 wide), the way down to the pool, had no area at its top,
+  so nobody could take it down: humans milled at its top. BuildLadders found nothing ahead, to the sides or behind.
+  Now a top with nothing ahead or to the sides takes the floor behind, else the nearest floor in sight within 110
+  across and 70 up or down, and the ladder is faced from it (ls-ze2 `76b8cb1`, game_shared, all modes).
+  - HTC2 sims: 1/8, then 0/14. The first human win on HTC_level2 (end button `mmf` pressed, the escape went off).
+  - Regression arm: glacial_dp 2/19 on v105. Its one ladder reads the same in v104 and v105 (`ls_mode ze ladders`
+    diff), so the change can't touch it; the low count is that map's spread (2/24 to 8/16 on the same brain).
+- mario: not looked at this round.
+
+## Round 29: ladder check on stock maps, button-called rides, boosts climbed alone
+
+- Ladder ends v104 vs v105 (`ls_mode ze ladders`). Same on de_nuke, de_aztec (no ladders), cs_militia, cs_office,
+  glacial_1 and keep. Changed: one ladder each on de_train, de_inferno, cs_assault and de_vertigo. Each change gives
+  the ladder a top area it lacked (vertigo's is now faced the right way). Classic sanity sims, 10 bots, 5 min a map,
+  v104 then v105: nobody stuck at those ladders (no bot still over 8 s within 120 units). Ladder use on v105:
+  train 8 s, vertigo 9 s (2 trips down), inferno and assault 0. One train bot stood 5 s at the bottom: it was
+  hiding (state Hide), not on the ladder.
+- Button-called rides on the ZE maps (`ls_ride`):
+  - jurassicpark4: car `rampa_0001` (button at 3256 3688) has a ride link (stop 0 to stop 3, toward the end).
+    The heli `rescate_jp` is the escape.
+  - nuke `train_nuke` (button `train_escape_2`), blackmesa `heli` (`mhe`), mario cloud `nube_escape_final`,
+    moon `tr_escape` (`finalseq`), atix `heli_y` (trigger): all escapes. Their far stop has no floor beside it,
+    so it can't be a path link. They're handled as escape rides already.
+  - keep `elevator` (trigger_once): boarded at its stop.
+  - safe, glacial x2, HTC1/2: no movers.
+  So jurassic's car is the only non-escape button-called ride. The "0 ride links" in round 28 was wrong: the link
+  is there and the planner uses it. Pressing the button on the way was already in the ride code (P_PRESS).
+- Ride time: a link's time now adds up each leg at the speed its path_track/path_corner sets. The car runs at
+  1000-1200, not the train's 200: link cost 4317, bot route to the heli's board 35,621 down to 26,689.
+- Boosts climbed alone: the bot route to the car went through a 96-unit "boost" at (1275 2180) onto the bridge.
+  The body flood goes up it in two 48-unit crouch-jumps (the nav learned one area below, one above). A boost link
+  is now kept as a plain link when the body gets from its foot to its landing alone in short walk or crouch-jump
+  moves (from the real floor). jurassic: 15 boosts to 11, and the walk to the car exists with no boost. Other maps:
+  moon 236 to 185, safe 173 to 157, blackmesa 236 to 225, nuke 14 to 13; the rest unchanged. Off with
+  `bot_ls_ze_off` 128.
+- jurassic sims: v105 0/4, v106 0/3, v109 0/5 and 0/2. Humans now reach the car area, but most stall at the rock
+  steps at (1300 1650-1800), from the -576 floor up to the -448 shelf. They jump and fail there. Next blocker.
+- Regression arm (v108 vs v110, boosts change): safe_base4 0/6 vs 0/4, human time past y 600 2.6% vs 9.9%,
+  climb-cell infections 4/round vs 4.8/round. moon_palace (two batches each): v108 `finalseq` pressed in 2 of 6
+  rounds, 1 escape went off; v110 1 of 6, 1 escape went off. Both stall at the spawn hall's boosts. No sign of
+  harm, kept (ls-ze2 `53eb16f`).
+
+## Round 30: stairs of stacked steps, moon's escape, the next blockers (jurassic, mario, nuke)
+
+- jurassic's rock pile up to the bridge (-576 -> -528 -> -480 -> -448 -> -400 -> -352, 48-unit steps). The nav had
+  its steps as areas, but also straight links past them (-528 to -448, -448 to -352: 80 and 96 up). With the v109
+  boost change those became plain links, the path went straight at the face, and humans jumped at it for minutes.
+  The -400 step also had no link on up to the ledge.
+  - Fix (ls-ze2 `54daa85`, ZE nav load): beside a link too high for a jump, a neighbour a jump up whose way on up is
+    missing gets that link if a body climbs it; then a straight link too high for a jump with a way up in at most
+    three jumps nearby is cut. Off with `bot_ls_ze_off` 1024. Only beside too-high links: added everywhere, it put
+    ~140 short links on each glacial map (where shortcuts once cost most wins).
+  - Counts: jurassic 3 links added / 8 cut; moon 5 / 139; nuke 2 / 12; safe 1 / 9; blackmesa 1 / 16; keep 1 / 3;
+    atix 1 / 5; mario 0 / 4; glacial x2, HTC1/2 none.
+  - Put tests (humans put at the pile's foot, 40 s): the top ledge reached in 8 of 8 tries (v110: 1 of 8).
+- Tried and left off (`bot_ls_ze_steps 1`, default 0): stepping onto a lower step beside a too-high rise first,
+  crouching through low gaps, crouched-hull lip probes. Put tests showed no gain (the crouch one 1/4 crossings vs
+  3/4 without).
+- Batch (v118, 25 min each):
+  - moon_palace: `finalseq` pressed and the escape went off in 4 of 4 rounds (v110 1 of 6, v108 2 of 6). No win
+    yet.
+  - jurassic 0/10, but humans reach the car area now and pressed the car's button once (first time). The new
+    stall: the -352 ledge before the bridge rail at (1260 2300). Put there, some cross under the rail and go on
+    north (3 of 4 tries), the rest stand pressed at the rail.
+  - Regression arm: glacial_dp 4/11, glacial_1 3/12 (their navs have nothing cut or added).
+- mario (v118, 20 min): 0/3, no presses. Humans stall in two spots stuck at walls ("off the wall"): (-2900 500 1300)
+  by the brick block `*63` and walls `*64`/`*65`, and (-600 2900 500). Next: what blocks them there.
+- nuke: the hall north (z -384 at x 2400, y 1264-1392, then a ramp `*70` up to -192 at y 1712) isn't walked to,
+  and the body flood from the spawns never goes below z 0 (box y max 1603). A flood started in the hall does get up
+  to z 0 at (383 1355), next to spawn-side spots. So the way exists; likely the flood's grid misses a narrow
+  opening one way. The west -384 level (138 238) is walked to, but not joined to the hall.
+- New tests: `ls_mode ze links x y z`, climb-decision notes at `bot_ls_trace 2`.
+
+## Round 31: moon's first win, jurassic's rail, classic regression, merge readiness
+
+- moon_palace, why the escape went off with nobody saved: nobody was on the train when it left. The end hurt then
+  killed everyone (gm_ze logged 0 saved each time). The counting was fine.
+  - The escape door (`doorescape`) opens 15 s after `finalseq` and the train goes at 22.5 s, a 7.5 s window.
+  - A rider pressed the escape button itself to open the door, with the rest of the pack far off. The ride code's
+    "door shut, press its opener" did it, bypassing the pack's timing. Now that press is left to ZeRideGoTime.
+  - A lone waiter pressed after 20 s. Now 90 s (20 s once the clock is short).
+  - Riders at a door whose button was already pressed ran back to the button. Now they wait at the door.
+  - The presser sat out the rest of its 8 s off the ride, then got back as the train left. Now everyone is back on
+    rides at once after the press (LsRideBack).
+  - The front human waited three minutes for the pack 1,900 units from the train. A round's pack waiting is now
+    capped at 45 s.
+  - An escape ride gone slowly off and still close is chased. On moon the chasers fall into the trench behind it
+    and die on its hurt (`*91`), so this doesn't help there.
+  - Batches (25 min): v119 0/4 and 0/3 (3 escapes, 0 saved); v121 0/4 (no press, 2 clock-outs); v122 0/3
+    (1 escape); v123 0/4 (2 escapes, presser late twice); v124 **1/3, the first moon win** (one human rode the
+    train out). ls-ze2 `4beb2a8`, `0957498`. Off bits: `bot_ls_ze_off` 4096 (wait cap), 8192 (rush back).
+  - Still open: two of three rounds ran out the clock with the pack spread over the map (spawn hall ledges).
+- jurassic, the rail onto the bridge: at ZE nav load, a short link only a crouched body fits through gets its small
+  area marked crouch (`bot_ls_ze_off` 2048 off). Put at the ledge, humans crossed in 6 of 6 tries (3 of 4 before).
+  Marks: jurassic 3, moon 22, glacial_dp 2. In play (v123, 25 min) 0/3: humans stalled earlier, at the shelf and the
+  -576 floor below the steps, and none reached the bridge's east end. Needs more rounds.
+- Regression arm, glacial_dp (crouch marks and wait cap, v122): 2/15. Earlier v118 4/11; the map's spread is 2/24
+  to 8/16.
+- Classic regression, ls24 (main's brain) vs ls-ze2 (v122), 10 bots, 10 min a map:
+
+  | map | ls24 | ls-ze2 |
+  |---|---|---|
+  | de_dust2 | 8 rounds, 45 kills, moving 63%, 1 stuck spell | 8 rounds, 47 kills, 62%, 1 |
+  | de_inferno | 7, 44, 65%, 2 | 6, 37, 56%, 3 |
+  | de_train | 8, 45, 58%, 4 | 9, 53, 63%, 4 |
+  | cs_assault | 7, 41, 63%, 1 | 10, 56, 60%, 6 |
+
+  The stuck spells (still over 10 s in MoveTo) are all "stepping out" holds or bomb-site waits, none at the changed
+  ladders or a crate. ls24's own inferno run has a 79 s one. No shared-code side effect seen.
+- Merge readiness:
+  - ZE-only: `cs_bot_ls_ze.cpp` (escape reading, boosts, stair links and cuts, crouch marks, climbs, holds, presses,
+    pack), `cs_bot_ls_zombie.cpp`, and the LsZeOn-gated parts of attack, weapon, pathfind, moves, mapio and the ride
+    code (escape chase, door wait, ZE hold check).
+  - Shared: nav ladders (`nav_area.cpp`: square-ladder facing, top fallback; all modes, checked on stock maps);
+    `BotTouch` doesn't shoot a crate its path steps onto (all modes); rides on any mover (leg times at path speeds,
+    crouch boarding, sill hop, crouch-room floors); course learning opens the map's gates (DR/ZE learning); nav
+    learning changes only with `bot_ls_nav_drop`.
+  - Navs to ship (the bench versions tested): glacial_dp and glacial_1 (navfl6), HTC1 (navfl5), jurassic and safe
+    (navfl2), all flood-linked; blackmesa (nav12) and nuke (nav13) relearned, nuke still to get the flood-link pass;
+    atix, HTC2, keep, mario and moon as in raw/ (moon's is the boost nav under the todo.txt hold, which lifts when
+    ls-ze2 ships). Steps: files into raw/, sweep_list, `package.py`, `r2-navs.sh --dry-run`; upload only once the
+    brain ships.
+  - Test-only, off by default: `bot_ls_ze_off` 0, `bot_ls_ze_steps` 0, `bot_ls_fire_log` 0, `bot_ls_learn_dbg` "",
+    `bot_ls_nav_boost` 0; climb notes at `bot_ls_trace 2`; the `ls_mode ze` test commands (route, links, ladders,
+    flood, floodgaps, floodmove, gap, put, fire, ground, hop, pack, reach). `floodlink` is the nav-pack build step.
