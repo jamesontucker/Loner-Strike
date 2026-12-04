@@ -3134,9 +3134,9 @@
       "params": {
         "cvar": {
           "label": "Ustawienie",
-          "help": "Wybierz: Free for all (1 wł.), Friendly fire (1 wł.), Grawitacja (800 normalnie), Czas zakupów (min), Kasa na start, Kontrola w powietrzu (10 normalnie), Czas rundy (min, od następnej rundy), Freezetime (s, od następnej rundy), Rundy kończą się tylko, gdy tryb tak zdecyduje (1 wł.), Balans drużyn (1 wł.), O ilu graczy więcej niż druga drużyna (0 dowolnie), Bomba dla Terrorystów (1 wł.) i 2 inne.",
+          "help": "Wybierz: Każdy na każdego (1 wł.), Friendly fire (1 wł.), Grawitacja (800 normalnie), Czas zakupów (min), Kasa na start, Kontrola w powietrzu (10 normalnie), Czas rundy (min, od następnej rundy), Freezetime (s, od następnej rundy), Rundy kończą się tylko, gdy tryb tak zdecyduje (1 wł.), Balans drużyn (1 wł.), O ilu graczy więcej niż druga drużyna (0 dowolnie), Bomba dla Terrorystów (1 wł.) i 2 inne.",
           "choices": {
-            "mp_freeforall": "Free for all (1 wł.)",
+            "mp_freeforall": "Każdy na każdego (1 wł.)",
             "mp_friendlyfire": "Friendly fire (1 wł.)",
             "sv_gravity": "Grawitacja (800 normalnie)",
             "mp_buytime": "Czas zakupów (min)",
@@ -8678,9 +8678,9 @@
       }
     },
     "amx~fire": {
-      "title": "Wyślij Custom Event",
-      "help": "Wysyła zdarzenie z nazwą i dwiema liczbami, którego mogą nasłuchiwać inne pluginy (i inne tryby ze Studia, przez „Custom Event odebrany”) (forward ls_studio_event(name[], a, b)).",
-      "example": "Gdy runda się zaczyna, uruchamia się „Wyślij Custom Event”.",
+      "title": "Wyślij własne zdarzenie",
+      "help": "Wysyła zdarzenie z nazwą i dwiema liczbami, którego mogą nasłuchiwać inne pluginy (i inne tryby ze Studia, przez „Własne zdarzenie odebrane”) (forward ls_studio_event(name[], a, b)).",
+      "example": "Gdy runda się zaczyna, uruchamia się „Wyślij własne zdarzenie”.",
       "in": {
         "exec": {
           "help": "Uruchamia ten node."
@@ -8715,9 +8715,9 @@
       }
     },
     "amx~on_event": {
-      "title": "Custom Event odebrany",
-      "help": "Uruchamia się, gdy ten tryb albo inny plugin wyśle Custom Event o tej nazwie.",
-      "example": "„Custom Event odebrany” wypisuje w konsoli serwera to, co zwraca.",
+      "title": "Własne zdarzenie odebrane",
+      "help": "Uruchamia się, gdy ten tryb albo inny plugin wyśle własne zdarzenie o tej nazwie.",
+      "example": "„Własne zdarzenie odebrane” wypisuje w konsoli serwera to, co zwraca.",
       "out": {
         "then": {
           "help": "Idzie dalej, gdy skończy."
@@ -9858,7 +9858,7 @@
     },
     "comp~revive_pay": {
       "title": "Nagroda za podniesienie",
-      "help": "Kasa za podniesienie kolegi z drużyny (powaleni gracze z komponentów: Last Stand, Battle Royale), raz na powalenie, nigdy za podniesienie się samemu; boty też ją dostają. 0: wył.",
+      "help": "Kasa za podniesienie kolegi z drużyny (powaleni gracze z komponentów: Ostatni bastion, Battle Royale), raz na powalenie, nigdy za podniesienie się samemu; boty też ją dostają. 0: wył.",
       "example": "Gdy runda się zaczyna, uruchamia się „Nagroda za podniesienie”.",
       "in": {
         "exec": {
@@ -10819,7 +10819,7 @@
     },
     "timer~by_event": {
       "title": "Ustaw timer przez zdarzenie",
-      "help": "Uruchamia Custom Event (bez wejść) po kilku sekundach, w kółko, jeśli Zapętlony.",
+      "help": "Uruchamia własne zdarzenie (bez wejść) po kilku sekundach, w kółko, jeśli Zapętlony.",
       "in": {
         "exec": {
           "help": "Uruchamia ten node."
@@ -10840,7 +10840,7 @@
       },
       "params": {
         "event": {
-          "label": "Custom Event",
+          "label": "Własne zdarzenie",
           "help": "Wybierane z elementów tego trybu."
         },
         "secs": {
@@ -10854,8 +10854,8 @@
       }
     },
     "event~custom": {
-      "title": "Custom Event",
-      "help": "Uruchamia się, gdy coś wywoła ten Custom Event („Wywołaj Custom Event”, „Ustaw timer przez zdarzenie” albo mapa: encja ls_event albo info_target o nazwie lsev_ i dalej jego nazwa na mapie, gdy zostanie odpalona). Jego wejścia są jego własne (Mój tryb, Custom Eventy).",
+      "title": "Własne zdarzenie",
+      "help": "Uruchamia się, gdy coś wywoła to własne zdarzenie („Wywołaj własne zdarzenie”, „Ustaw timer przez zdarzenie” albo mapa: encja ls_event albo info_target o nazwie lsev_ i dalej jego nazwa na mapie, gdy zostanie odpalona). Jego wejścia są jego własne (Mój tryb, Własne zdarzenia).",
       "out": {
         "then": {
           "help": "Idzie dalej, gdy skończy."
@@ -10863,14 +10863,14 @@
       },
       "params": {
         "event": {
-          "label": "Custom Event",
+          "label": "Własne zdarzenie",
           "help": "Wybierane z elementów tego trybu."
         }
       }
     },
     "event~call": {
-      "title": "Wywołaj Custom Event",
-      "help": "Uruchamia Custom Event teraz, z tymi wartościami (każdy jego node Custom Event, w kolejności grafów).",
+      "title": "Wywołaj własne zdarzenie",
+      "help": "Uruchamia własne zdarzenie teraz, z tymi wartościami (każdy jego node „Własne zdarzenie”, w kolejności grafów).",
       "in": {
         "exec": {
           "help": "Uruchamia ten node."
@@ -10883,7 +10883,7 @@
       },
       "params": {
         "event": {
-          "label": "Custom Event",
+          "label": "Własne zdarzenie",
           "help": "Wybierane z elementów tego trybu."
         }
       }
@@ -11486,10 +11486,10 @@
       }
     },
     "timeline~play": {
-      "title": "Timeline",
-      "help": "Odtwarza Timeline (Mój tryb, Timeline'y): wartości, które zmieniają się w czasie (liczba, pozycja, kolor) i zdarzenia w ustalonych momentach. Aktualizacja uruchamia się co tick, gdy gra; Zakończony na końcu. W Funkcji z wejściem Gracz każdy gracz ma własny. Kliknij dwukrotnie, żeby edytować jego ścieżki.",
-      "more": "Każdy klucz mówi, jak ścieżka przechodzi do następnego: Liniowo, Stała (skok), Ease In, Ease Out, Ease In-Out albo Własna, gdzie przeciągasz uchwyty stycznych klucza, żeby ukształtować krzywą (Alt przeciąga jedną stronę; Automatyczne styczne je przywracają). Plugin wylicza krzywe kilkoma mnożeniami na tick, bez tabel.",
-      "cost": "Timeline w Funkcji z wejściem Gracz działa raz na gracza: do 32 kopii, każda tyka 20 razy na sekundę przy domyślnym Ticku.",
+      "title": "Oś czasu",
+      "help": "Odtwarza oś czasu (Mój tryb, Osie czasu): wartości, które zmieniają się w czasie (liczba, pozycja, kolor) i zdarzenia w ustalonych momentach. Aktualizacja uruchamia się co tick, gdy gra; Zakończony na końcu. W Funkcji z wejściem Gracz każdy gracz ma własną. Kliknij dwukrotnie, żeby edytować jej ścieżki.",
+      "more": "Każdy klucz mówi, jak ścieżka przechodzi do następnego: Liniowa, Stała (skok), Łagodny start, Łagodny koniec, Łagodny start i koniec albo Własna, gdzie przeciągasz uchwyty stycznych klucza, żeby ukształtować krzywą (Alt przeciąga jedną stronę; Automatyczne styczne je przywracają). Plugin wylicza krzywe kilkoma mnożeniami na tick, bez tabel.",
+      "cost": "Oś czasu w Funkcji z wejściem Gracz działa raz na gracza: do 32 kopii, każda tyka 20 razy na sekundę przy domyślnym Ticku.",
       "in": {
         "exec": {
           "label": "Odtwórz",
@@ -11540,7 +11540,7 @@
       },
       "params": {
         "timeline": {
-          "label": "Timeline",
+          "label": "Oś czasu",
           "help": "Wybierane z elementów tego trybu."
         }
       }

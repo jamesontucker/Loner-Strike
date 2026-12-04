@@ -99,7 +99,13 @@
     "heal": "Ulecz i daj kamizelkę",
     "help": "Pomoc i zabawa",
     "money": "Daj $16,000",
-    "team": "Zmień drużynę"
+    "team": "Zmień drużynę",
+    "slay": "Zabij",
+    "slap": "Uderz",
+    "respawn": "Respawnij",
+    "freeze": "Zamroź",
+    "unfreeze": "Odmroź",
+    "noclip": "Noclip"
   },
   "moderation": "Moderacja",
   "money": "Kasa",

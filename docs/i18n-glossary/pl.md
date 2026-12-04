@@ -141,7 +141,7 @@ lots of English loanwords, Polish grammar on top (boty, mapy, kampić, zbanować
 | rotation | rotacja | Rotation & extras = Rotacja i dodatki |
 | Tools | Narzędzia | |
 | editor / map editor | edytor / edytor map | |
-| Game Mode Studio / Studio | Game Mode Studio / Studio | name kept |
+| Game Mode Studio / Studio | Studio trybów gry / Studio | translated 2026-12-03: w Studiu trybów gry, ze Studia trybów gry |
 | Game Mode Menu | Menu trybów | F3 |
 | Quick bar | Szybki pasek | |
 | nav (file) | plik nav (.nav) | |
@@ -184,11 +184,13 @@ lots of English loanwords, Polish grammar on top (boty, mapy, kampić, zbanować
 
 ## Mode names
 
-Classic Klasyczny · Deathmatch · Free for all (FFA) · Jailbreak · Surf · Racing Wyścigi ·
-Fun Zabawa · Last Stand · Battle Royale (Duos Duo, Squads Squady) · Match (5v5) Mecz (5v5) ·
-Knife arena Arena noży · Grenade War Wojna granatów · Quake sounds Dźwięki Quake ·
-kept in English: Scoutz & Knivez, Zombie Plague, Deathrun, Base Builder, Paintball, Hide and Seek,
-Superhero, Warcraft 3, Nemesis, Survivor, Chameleon.
+Classic Klasyczny · Deathmatch · Free for all Każdy na każdego · Jailbreak · Surf · Racing Wyścigi ·
+Fun Zabawa · Last Stand Ostatni bastion (in sentences „tryb Ostatni bastion”) · Battle Royale (Duos Duo,
+Squads Squady) · Match (5v5) Mecz (5v5) · Knife arena Arena noży · Grenade War Wojna granatów · Pistols Only
+Tylko pistolety · Deagle Only Tylko Deagle · AWP Only Tylko AWP · Hide and Seek Chowany · Kreedz (climb)
+Kreedz (wspinaczka) · Gun Game (Teams/Solo) Gun Game (drużynowy/solo) · Quake sounds Dźwięki Quake ·
+Roll the Dice Rzut kością · kept in English: Gun Game, Scoutz & Knivez, Zombie Plague (Advanced), Zombie
+Escape, Deathrun, Base Builder, Paintball, SoccerJam, SuperHero, Warcraft 3, Kreedz, Nemesis, Survivor, Chameleon.
 
 ## Bot styles (games:botStyle)
 
@@ -298,7 +300,7 @@ Shapes: walec, klin, kolec, kula, łuk, stożek, torus · Render: Z teksturami, 
 
 ## Tools and Game Mode Studio (studio, tools, toolsCommon, panels, viewer; settled)
 
-Tool names: Map editor Edytor map · Game Mode Studio / Creature Studio / Plugin Studio kept · Map doctor Doktor
+Tool names: Map editor Edytor map · Game Mode Studio Studio trybów gry · Creature Studio Studio stworów · Plugin Studio Studio pluginów (declined: w Studiu…, ze Studia…) · Map doctor Doktor
 map · Map simulator Symulator map · Nav fixer Naprawiacz nava · Callouts Callouty · Radar maker Kreator radaru ·
 Crosshair & config Celownik i config · Bot people Ludzie-boty · Spray maker Kreator sprayów · Map viewer Podgląd
 map · Replay Powtórka · Demos Dema · Textures & models Tekstury i modele · Community Społeczność. Tool groups:
@@ -318,11 +320,11 @@ click klik (B + klik), Space Spacja, Arrows Strzałki, Scroll Kółko myszy · G
 Fill / Stretch Całość / Wypełnij / Rozciągnij · sizes as "{{n}} KB". Dates in history use parentheses:
 "Przywróć wersję ({{whenText}})" (avoids declining "Dzisiaj 14:30").
 Studio: node node (node'a, node'y, node'ów, na nodzie) · pin pin · wire kabel · flow przepływ (flow pins piny
-przepływu) · event zdarzenie · Custom Event Custom Event (Custom Eventy) · Event Graph kept (na Event Graphie), event
+przepływu) · event zdarzenie · Custom Event własne zdarzenie (własne zdarzenia, własnego zdarzenia; node title „Własne zdarzenie”) · Event Graph kept (na Event Graphie), event
 graph in prose graf zdarzeń · graph graf · canvas płótno · Function Funkcja · Pure Function Funkcja Pure · Macro
 Makro · variable zmienna, local variable zmienna lokalna · struct struktura · enum enum (enumy) · array tablica ·
-map (collection) mapa (category „Mapy (kolekcje)”), Map from Mapa z · data table tabela danych · Timeline Timeline
-(Timeline'y), track ścieżka, key klucz, tangent styczna, Loop Pętla, Tick Tick · map marker znacznik mapy · map kit
+map (collection) mapa (category „Mapy (kolekcje)”), Map from Mapa z · data table tabela danych · Timeline oś czasu
+(osie czasu, osi czasu; node title „Oś czasu”), track ścieżka, key klucz, tangent styczna, Loop Pętla, Tick Tick · map marker znacznik mapy · map kit
 zestaw trybu dla map · Map advice Zalecenia dla map · game setting ustawienie gry · snippet snippet · My library Moja
 biblioteka · Starter library Biblioteka startowa · My mode (panel) Mój tryb · Details Szczegóły · reroute point punkt
 przekierowania · comment komentarz · minimap minimapa · Tidy up Uporządkuj · Promote to Variable Zamień na zmienną ·
@@ -478,7 +480,7 @@ orders „Stwór: idź do / atakuj / stój / wróć do AI / uciekaj do”; Bluep
 raz”, Do N „Zrób N razy”, Gate „Bramka”, Flip Flop kept, For Loop „Pętla For” (with Break „z przerwaniem”), While Loop
 „Pętla While”, For Each „Dla każdego”, Switch on Number/Text/Enum „Switch wg liczby / tekstu / enuma”, Retriggerable
 Delay „Opóźnienie z restartem”, Set Timer by Function/Event „Ustaw timer przez Funkcję / zdarzenie”, Call Custom Event
-„Wywołaj Custom Event”, Fire Custom Event „Wyślij Custom Event”, On Custom Event „Custom Event odebrany”, Function Entry
+„Wywołaj własne zdarzenie”, Fire Custom Event „Wyślij własne zdarzenie”, On Custom Event „Własne zdarzenie odebrane”, Function Entry
 „Wejście Funkcji”, Return Node „Node zwrotu”, Call / Call Pure „Wywołaj / Wywołaj Pure”, Macro Entry/Exit „Wejście /
 Wyjście Makra”, Print String „Wypisz tekst”, Equal „Równe”, Clamp „Ogranicz”, Lerp kept, Make Vector „Utwórz wektor”.
 Casting nodes: help starts „Rzutowanie: …”; As Player / As Creature „Jako gracz / Jako stwór”. Objective Marker
@@ -529,3 +531,38 @@ button = przeciąganie lewym / prawym / środkowym (przyciskiem), never a bare �
   «maks. jedn. …: {{max}}» (not «ponad {{max}} znaków»).
 - Loner-Strike's defaults: «do domyślnego stanu Loner-Strike».
 - demos: "the folder" in «Pokaż w {{FOLDER}}» is «folderze» (Mac shows «Finder»).
+
+## Feature names (2026-12-03)
+
+Table row (docs/i18n-glossary/feature-names.md), applied everywhere (app, server.json, Studio nodes, game file):
+Game Mode Studio Studio trybów gry (w Studiu trybów gry, ze Studia trybów gry) · Studio Studio · Creature Studio
+Studio stworów · Plugin Studio Studio pluginów · Game Mode Menu Menu trybów · Tools Narzędzia · Map viewer Podgląd
+map · Radar maker Kreator radaru · Spray maker Kreator sprayów · Nav fixer Naprawiacz nava · Callouts Callouty ·
+Crosshair & config Celownik i config · Replay Powtórka · Demo / Demos demo / dema (tool: Dema) · Timeline Oś czasu
+(fem.: „Ta oś czasu”, „odtwarza ją”; panel „Osie czasu”) · Custom Event Własne zdarzenie (neuter; panel „Własne
+zdarzenia”; in prose lower case „własne zdarzenie”) · Community Społeczność · Add-ons Dodatki · Presets presety ·
+Kit zestaw · Badges Odznaki · Beta Beta.
+
+Kept in English: **Beta** (Polish software and players say „beta”); **config** inside „Celownik i config” (players
+say config, „cfg”); **Event Graph** (Unreal term, not in the table; prose: graf zdarzeń); CS slang used as Polish
+nouns: tryhard, lurker, rusher, ninja, troll, AWP; cheat names (wallhack, aimbot, triggerbot, spinbot, no recoil,
+no flash, no spread, backtrack); Radio line names (Go go go, Lock and load), Half-Life soundtrack titles, entity
+names (Multi manager, env_sprite), Sin / Cos / Tan, Gun Game Lite (Gun Game is a known mode name).
+
+Studio examples: King of the Hill Król wzgórza · One in the Chamber Jedna w komorze · The Quest Giver
+Zleceniodawca. Curves: Ease In / Ease Out / Ease In-Out = Łagodny start / Łagodny koniec / Łagodny start i koniec.
+
+Built-in presets: Rywalizacja 5v5 · Arkadowy chaos · Pojedynek snajperów · Noże na Księżycu · Noc zombie · Sesja
+surfa · Luźny trening.
+
+Bot orders (misc botCommands.lines, what Polish players type in team chat): idziemy b, rush a, split a, wszyscy
+mid, b powoli, fake b, cofamy się, pilnuj flanki, za mną, tradeuj mnie, chodź tu, czekaj tu, nvm · eco, force,
+full buy, niech ktoś kupi mi awp, rzuć mi aka, daj pakę · flashnij mi, flash na long, smoke na mid, rzuć w nich
+HE · dwóch long, awp mid, wszyscy na b, paka b, jeden short na strzała · plant b, plantuj tu, idź defuse, gdzie
+paka · kasa?, jaka broń?, hp?, ile fragów?, masz kevlar?, ilu zostało?, gdzie oni są?, gdzie jesteś?, kto ma
+awp?, mają eco? · skacz, kucaj, sprayuj ścianę.
+
+Bot people archetypes: natural nicknames, sentence case (Awkoholik, Gracz mixów — PUG = mix in Polish scene,
+Mądrala z ławki for backseat gamer, Ragequiter, Przeciętny Kowalski, Stary wyjadacz, Nocny marek). Nationalities as
+nouns (Polak, Szwed). Creature summary line uses the colon form „Typ: {{what}}, duża wytrzymałość, porusza się
+szybko, …” so any noun's gender fits.

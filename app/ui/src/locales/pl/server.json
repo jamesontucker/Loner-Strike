@@ -15,7 +15,8 @@
     "supportersOnALinuxServer": "Wspierający na serwerze Linux pochodzą z jego własnej usługi wspólnego zarządzania.",
     "thatEndDateIsntA": "Ta data końcowa nie jest prawdziwą datą.",
     "thatHasCharactersTheGames": "Są tu znaki, których konsola gry nie przyjmie.",
-    "theGameDidntAcceptLoner": "Gra nie przyjęła hasła konsoli Loner-Strike. Zrestartuj raz mapę."
+    "theGameDidntAcceptLoner": "Gra nie przyjęła hasła konsoli Loner-Strike. Zrestartuj raz mapę.",
+    "noGameRunning": "Gra nie jest uruchomiona."
   },
   "appApi": {
     "checkForUpdatesFirst": "Najpierw sprawdź aktualizacje.",
@@ -136,7 +137,13 @@
     "thePasswordsInThisBackup": "Hasła w tej kopii zablokował nowszy Loner-Strike. Zaktualizuj aplikację albo przywróć bez nich.",
     "thereIsntEnoughFreeSpace": "Za mało wolnego miejsca na to przywracanie: potrzeba około {{want}}, a na dysku jest {{free}} wolnego. Zrób trochę miejsca i spróbuj ponownie.",
     "updatedVersionBackupOlder": "Zaktualizowano do tej wersji, bo kopia miała starsze: {{names}}.",
-    "websiteDownloadsDiscordIsntSet": "Strona, pobieranie i Discord nie są jeszcze skonfigurowane na maszynie: {{reason}}"
+    "websiteDownloadsDiscordIsntSet": "Strona, pobieranie i Discord nie są jeszcze skonfigurowane na maszynie: {{reason}}",
+    "backupHasNoApp": "Ta kopia nie ma ustawień aplikacji.",
+    "gameIsntInstalledComputer": "Ta gra nie jest zainstalowana na tym komputerze.",
+    "isntBackup": "Tego nie ma w kopii.",
+    "openBackupAgainLoner": "Otwórz kopię ponownie: Loner-Strike straciło ją z oczu.",
+    "pickOneYourLinux": "Wybierz jedną ze swoich maszyn z Linuksem.",
+    "setUpGameComputer": "Najpierw zainstaluj grę na tym komputerze: serwery powstają z niej i to nią budowane są ich pluginy."
   },
   "browser": {
     "couldntReachLonerStrike": "Brak połączenia z listą serwerów Loner-Strike.",
@@ -149,7 +156,9 @@
     "theServerDidntAnswer": "Serwer nie odpowiedział.",
     "thisServerRunsWhichIsnt": "Ten serwer używa gry {{game}}, której tu nie zainstalowano.",
     "typeAnAddressLikePlay": "Wpisz adres, np. play.example.com albo 1.2.3.4:27015.",
-    "unknownTab": "Nieznana zakładka."
+    "unknownTab": "Nieznana zakładka.",
+    "serverListSentSomething": "Lista serwerów odesłała coś nieoczekiwanego. Spróbuj ponownie za minutę.",
+    "serverListSentSomething2": "Lista serwerów odesłała coś nieoczekiwanego."
   },
   "caps": {
     "answerTooBig": "Za duże: {{what}} — maksimum to {{max}}.",
@@ -216,7 +225,8 @@
   },
   "content": {
     "couldntBackWhy": "Nie udało się zrobić kopii {{file}} ({{reason}}).",
-    "couldntWrite": "Nie udało się zapisać {{file}} ({{reason}})."
+    "couldntWrite": "Nie udało się zapisać {{file}} ({{reason}}).",
+    "downloadIsntInstalledApp": "To pobranie nie zostało zainstalowane z aplikacji."
   },
   "control": {
     "agent": {
@@ -226,7 +236,9 @@
       "couldntSaveSharedControlsSettings": "Nie udało się zapisać ustawień wspólnego zarządzania na serwerze ({{details}}).",
       "couldntSetUpSharedControl": "Nie udało się skonfigurować wspólnego zarządzania na serwerze ({{reason}}).",
       "thatIsntAClaimToken": "To nie jest token przejęcia.",
-      "theAppsCopyOfLs": "Kopia ls-control w aplikacji nie zgadza się z sumą kontrolną. Ponowna instalacja aplikacji powinna to naprawić."
+      "theAppsCopyOfLs": "Kopia ls-control w aplikacji nie zgadza się z sumą kontrolną. Ponowna instalacja aplikacji powinna to naprawić.",
+      "serverIsntLinuxMachine": "Ten serwer nie stoi na maszynie z Linuksem.",
+      "sharedControlServerServers": "Wspólne zarządzanie na serwerze jest dla serwerów na maszynie z Linuksem."
     },
     "client": {
       "couldntReadListShared": "Nie udało się odczytać twojej listy udostępnionych serwerów ({{reason}}).",
@@ -241,7 +253,8 @@
       "thatInviteHasAnAddress": "To zaproszenie ma adres, który nie jest nazwą komputera ani IP.",
       "thatsTooBigToSend": "To za dużo, żeby wysłać.",
       "theOwnersLonerStrikeAnswered": "Loner-Strike właściciela odpowiedział dziwnie. Spróbuj ponownie.",
-      "yourListOfSharedServers": "Twoja lista udostępnionych serwerów jest uszkodzona."
+      "yourListOfSharedServers": "Twoja lista udostępnionych serwerów jest uszkodzona.",
+      "isntLonerStrikeInvite": "To nie jest zaproszenie Loner-Strike. Skopiuj całość, którą wysłał właściciel (zaczyna się od LS1.)."
     },
     "rules": {
       "moderatorsBanMinuteDays": "Moderatorzy banują od 1 minuty do 7 dni (10080 minut).",
@@ -253,7 +266,36 @@
       "plainLettersNumbersSymbols": "Można wysłać tylko zwykłe litery, cyfry i symbole.",
       "startWithTheCommandsPlain": "Zacznij od samej nazwy komendy (bez cudzysłowów).",
       "thatCommandCantBeSent": "Tej komendy nie można wysłać."
-    }
+    },
+    "applicantsSteamIDIsntOne": "SteamID zgłaszającego nie nadaje się do zaproszenia.",
+    "bothYouNeedSame": "Żeby wspólnie zarządzać serwerem, oboje potrzebujecie tej samej wersji Loner-Strike (pierwsze dwie liczby). Właściciel ma {{version}}.",
+    "changeCantUndone": "Tej zmiany nie da się cofnąć.",
+    "changeIsntLogAny": "Tej zmiany nie ma już w dzienniku.",
+    "couldntMakeSharingCertificate": "Nie udało się utworzyć certyfikatu udostępniania ({{reason}}).",
+    "couldntReadSharingCertificate": "Nie udało się odczytać certyfikatu udostępniania ({{reason}}).",
+    "couldntReadSharingSettings": "Nie udało się odczytać ustawień udostępniania ({{reason}}).",
+    "couldntSaveSharingCertificate": "Nie udało się zapisać certyfikatu udostępniania ({{reason}}).",
+    "couldntSaveSharingSettings": "Nie udało się zapisać ustawień udostępniania ({{reason}}).",
+    "couldntUndo": "Nie udało się tego cofnąć ({{reason}}).",
+    "inviteDoesntWorkAny": "To zaproszenie już nie działa. Poproś o nowe.",
+    "inviteWasAlreadyUsed": "To zaproszenie zostało już użyte, anulowane albo wygasło.",
+    "ipv6AddressesCantUsed": "Adresów IPv6 nie da się jeszcze używać do udostępniania. Użyj adresu IPv4, nazwy hosta albo adresu https:// tunelu.",
+    "isntSteamIDLooksLike": "To nie jest SteamID. SteamID wygląda tak: STEAM_0:1:12345.",
+    "lonerStrikeIsntListening": "Loner-Strike nie nasłuchuje.",
+    "ownersLonerStrikeRefused": "Loner-Strike właściciela odmówiło.",
+    "ownersLonerStrikeSent": "Loner-Strike właściciela przysłało coś, co nie jest adresem.",
+    "ownersLonerStrikeSent2": "Loner-Strike właściciela przysłało hasło, którego gra nie może użyć.",
+    "pickAdminModerator": "Wybierz Admina albo Moderatora.",
+    "pickPort102465535": "Wybierz port od 1024 do 65535, który nie jest portem gry (27015–27020).",
+    "sayWhereFriendsReach": "Najpierw podaj, pod jakim adresem znajomi znajdą ten komputer.",
+    "sharingCertificateDamaged": "Certyfikat udostępniania jest uszkodzony ({{reason}}).",
+    "sharingCertificateFileDamaged": "Plik certyfikatu udostępniania jest uszkodzony.",
+    "sharingSettingsFileDamaged": "Plik ustawień udostępniania jest uszkodzony.",
+    "thatsAlreadyUndone": "To już zostało cofnięte.",
+    "thereAreAlreadyUnused": "Ten serwer ma już maks. liczbę nieużytych zaproszeń ({{max}}). Poczekaj, aż zostaną użyte albo wygasną (po dobie).",
+    "theresNothingUndo": "Nie ma czego cofnąć.",
+    "theyDontHaveAccess": "Ta osoba nie ma już dostępu.",
+    "yourRoutersInternetAddress": "Internetowy adres twojego routera ({{ip}}) jest współdzielony z innymi przez dostawcę internetu (CGNAT), więc znajomi nie połączą się z nim z zewnątrz. Użyj wirtualnego LAN-u albo tunelu."
   },
   "crashes": {
     "couldntReadTheServersCrash": "Nie udało się odczytać plików crashy serwera ({{details}}).",
@@ -562,13 +604,15 @@
     "serversFolderDoesntHltv": "W folderze tego serwera nie ma HLTV. Żeby je dostać, zaktualizuj pliki serwera Valve w zakładce Stan serwera.",
     "startTheServerFirstHltv": "Najpierw uruchom serwer. HLTV startuje razem z nim.",
     "turnHltvOnFirst": "Najpierw włącz HLTV.",
-    "useUpToLettersNumbers": "Hasło dla widzów może mieć do 32 liter, cyfr, kropek, myślników lub podkreśleń."
+    "useUpToLettersNumbers": "Hasło dla widzów może mieć do 32 liter, cyfr, kropek, myślników lub podkreśleń.",
+    "serverHasInsideCrossOver": "Serwer musi być na dysku C: butelki CrossOver."
   },
   "lists": {
     "couldntCopy": "Nie udało się skopiować do: {{servers}}.",
     "oneOfThoseServersIsnt": "Jednego z tych serwerów już nie ma albo nie jest jeszcze skonfigurowany.",
     "pickWhichListToShare": "Wybierz, którą listę udostępnić.",
-    "unknownList": "Nieznana lista."
+    "unknownList": "Nieznana lista.",
+    "serverIsntSetUp": "Ten serwer nie jest jeszcze skonfigurowany."
   },
   "mapcopy": {
     "noMapsAreBeingCopied": "Teraz nie są kopiowane żadne mapy.",
@@ -625,7 +669,9 @@
     "pickAnAmxModX": "Wybierz plugin AMX Mod X: plik .amxx albo jego źródło .sma.",
     "pluginIsntOneAdded": "To nie jest plugin dodany przez ciebie.",
     "renameTheFileToUse": "Najpierw zmień nazwę pliku, żeby miała tylko litery, cyfry, - i _.",
-    "theresAlreadyAPluginCalled": "Jest już plugin {{name}}.amxx, którego nie dodano tutaj. Zmień nazwę swojego, żeby go dodać."
+    "theresAlreadyAPluginCalled": "Jest już plugin {{name}}.amxx, którego nie dodano tutaj. Zmień nazwę swojego, żeby go dodać.",
+    "compilerDidntRun": "Kompilator się nie uruchomił.",
+    "couldntFindGamesInstall": "Nie znaleziono instalacji tej gry, którą można by kompilować."
   },
   "prefs": {
     "badAddress": "Nie da się otworzyć tego adresu.",
@@ -660,10 +706,25 @@
     "sshDidntStart": "SSH się nie uruchomiło ({{reason}}).",
     "thatsAPuttyKeyPpk": "To klucz PuTTY (.ppk). Wyeksportuj go jako klucz OpenSSH w PuTTYgen (Conversions, potem Export OpenSSH key) i wybierz ten plik.",
     "theConnectionToKeptStalling": "Połączenie z {{host}} ciągle się zacinało przy wysyłaniu plików ({{reason}}). Trasa między twoim internetem a serwerem może mieć problemy: spróbuj później.",
-    "theLogUpkeepDidntRun": "Porządkowanie logów się nie uruchomiło ({{details}})."
+    "theLogUpkeepDidntRun": "Porządkowanie logów się nie uruchomiło ({{details}}).",
+    "appsSetupScriptMissing": "W skrypcie instalacyjnym aplikacji brakuje części.",
+    "serverDidntIdentifyItself": "Serwer się nie przedstawił.",
+    "serversIdentityHasntBeen": "Tożsamość serwera nie została potwierdzona."
   },
   "roles": {
-    "couldntSaveTheClaim": "Nie udało się zapisać przejęcia ({{reason}})."
+    "couldntSaveTheClaim": "Nie udało się zapisać przejęcia ({{reason}}).",
+    "applicationIsntServerAny": "To zgłoszenie nie dotyczy już tego serwera.",
+    "claimServerFirstShared": "Najpierw przejmij ten serwer („Wspólne zarządzanie › Role Loner-Strike”), wtedy wspierający mogą tu dostać swoje wyróżnienie.",
+    "couldntReachLonerStrikes": "Brak połączenia z usługą list Loner-Strike. Sprawdź połączenie z internetem.",
+    "helpersReachLinuxServer": "Pomocnicy łączą się z serwerem na Linuksie przez jego usługę statusu. Najpierw skonfiguruj ją w zakładce „Strona, pobieranie i Discord” serwera.",
+    "isntApplication": "To nie jest zgłoszenie.",
+    "isntOneYourServers": "To nie jest żaden z twoich serwerów.",
+    "listServiceSentSomething": "Usługa list odesłała coś nieoczekiwanego. Spróbuj ponownie.",
+    "serverDidntAnswerConsole": "Serwer nie odpowiedział na konsoli. Czy jest uruchomiony?",
+    "serverIsntSetUp": "Ten serwer nie jest skonfigurowany.",
+    "serversConsolePasswordIsnt": "Serwer nie ma jeszcze hasła konsoli. Uruchom go raz.",
+    "sharedControlServerMade": "Wspólne zarządzanie na serwerze utworzyło zaproszenie, które nie działa. Spróbuj ponownie.",
+    "startServerFirstList": "Najpierw uruchom serwer: usługa list sprawdza, czy jest twój, pytając go o to."
   },
   "saved": {
     "couldntFindTheGame": "Nie znaleziono gry.",
@@ -674,7 +735,8 @@
     "nothingToChange": "Nie ma czego zmieniać.",
     "nothingToReset": "Nie ma czego resetować.",
     "thatModeIsntInstalled": "Ten tryb nie jest zainstalowany.",
-    "thatSettingIsntSaved": "To ustawienie nie jest zapisane."
+    "thatSettingIsntSaved": "To ustawienie nie jest zapisane.",
+    "isntSettingHere": "Tu nie ma takiego ustawienia."
   },
   "scrim": {
     "couldntWriteScrimCfg": "Nie udało się zapisać scrim.cfg ({{reason}}).",
@@ -691,7 +753,8 @@
     "thatDownloadHasNoPlayer": "W tym pobraniu nie ma modelu gracza (.mdl).",
     "thatDownloadHasNoWeapon": "W tym pobraniu nie ma modeli broni (plików v_, p_ lub w_) do użycia na serwerze.",
     "thatsAlreadyOnThisServer": "To już jest na tym serwerze. Najpierw to usuń, żeby dodać inną wersję.",
-    "unknownChoice": "Nieznany wybór."
+    "unknownChoice": "Nieznany wybór.",
+    "isntServer": "Tego nie ma na tym serwerze."
   },
   "servers": {
     "couldntReadTheServerList": "Nie udało się odczytać listy serwerów ({{reason}}). Spróbuj ponownie za chwilę.",
@@ -700,7 +763,82 @@
     "portUsedByHltv": "Port {{port}} jest już zajęty na tej maszynie (używa go HLTV serwera „{{server}}”). Wybierz inny.",
     "portUsedByServer": "Port {{port}} jest już zajęty na tej maszynie (używa go „{{server}}”). Wybierz inny.",
     "startOptionsBeginLike": "Opcje startowe zaczynają się od - lub +, np. -pingboost 2. Ustawienia gry (grawitacja, czas rundy) należą do Menu trybów: serwer ustawia je ponownie na każdej mapie.",
-    "thatsTooManyStartOptions": "Za dużo opcji startowych."
+    "thatsTooManyStartOptions": "Za dużo opcji startowych.",
+    "checkServerFirst": "Najpierw sprawdź serwer.",
+    "closeGameComputerFirst": "Najpierw zamknij grę na komputerze, potem kliknij „Dołącz”.",
+    "commandCanOnlySent": "Tę komendę można wysłać tylko z komputera, na którym działa Loner-Strike.",
+    "consolePasswordsAre8": "Hasło konsoli to od 8 do 32 liter, cyfr, - i _.",
+    "couldntClearComputersCopy": "Nie udało się wyczyścić kopii na tym komputerze ({{reason}}).",
+    "couldntCopy": "Nie udało się skopiować {{rel}} ({{reason}}).",
+    "couldntCopyIfServer": "Nie udało się skopiować {{file}} ({{reason}}). Jeśli serwer działa, zatrzymaj go i spróbuj ponownie.",
+    "couldntDeleteServersFolder": "Nie udało się skasować folderu serwera ({{reason}}).",
+    "couldntFindAppData": "Nie znaleziono folderu danych aplikacji.",
+    "couldntFindGameJoin": "Nie znaleziono gry, z której można dołączyć.",
+    "couldntMake": "Nie udało się utworzyć {{folder}} ({{reason}}).",
+    "couldntMakeServersFolder": "Nie udało się utworzyć folderu serwera ({{reason}}).",
+    "couldntNoteUpdateServers": "Nie udało się zapisać informacji o aktualizacji w folderze serwera ({{reason}}).",
+    "couldntReadServersModes": "Nie udało się odczytać trybów serwera.",
+    "couldntSave": "Nie udało się zapisać {{file}} ({{reason}}).",
+    "couldntSetUpService": "Nie udało się skonfigurować usługi ({{failed}}).",
+    "couldntSwapFreshServer": "Nie udało się podmienić serwera na świeżo pobrany ({{reason}}).",
+    "crossoverIsntInstalledApplications": "CrossOver nie jest zainstalowany w Aplikacjach. Serwer działa przez niego, tak jak gra.",
+    "crossoverIsntInstalledApplications2": "CrossOver nie jest zainstalowany w Aplikacjach. Jest tu potrzebny do zbudowania pluginów serwera.",
+    "didntFinish": "Nie skończyło się.",
+    "didntWorkMachine": "Nie zadziałało na maszynie ({{last}}).",
+    "enterMachinesAddressLike": "Wpisz adres maszyny, np. 146.235.20.10 albo myserver.example.com.",
+    "everyGamePortMachine": "Wszystkie porty gry na tej maszynie (27015–27019) zajmują już inne serwery.",
+    "folderHasNoPick": "W tym folderze nie ma {{file}}. Wybierz folder, w którym jest serwer dedykowany.",
+    "folderIsntThere": "Tego folderu nie ma.",
+    "gameIsntCrossOverBottle": "Gra nie jest w butelce CrossOver.",
+    "gameIsntInstalled": "Ta gra nie jest zainstalowana.",
+    "gameServerCantUse": "Serwer gry nie może używać folderu, którego ścieżka zawiera polskie znaki albo inne nietypowe litery. Wybierz taki ze zwykłymi literami, np. C:\\Loner-Strike.",
+    "gamesOwnFilesCouldnt": "Nie udało się odczytać własnych plików gry.",
+    "giveServerName": "Nadaj serwerowi nazwę.",
+    "isntServerFolderLoner": "Tego folderu serwera Loner-Strike nie może użyć.",
+    "isntSomethingAppCan": "Tego aplikacja nie potrafi naprawić.",
+    "listenAddressIPAddress": "Adres nasłuchu to adres IP, np. 192.168.1.20, albo puste pole dla wszystkich adresów.",
+    "lonerStrikesModFiles": "W aplikacji brakuje plików modów Loner-Strike. Ponowna instalacja aplikacji powinna to naprawić.",
+    "macServerHasInside": "Na Macu serwer musi być w butelce CrossOver (w jej drive_c), żeby mógł działać.",
+    "macServersHaveInside": "Na Macu serwery muszą być w tej samej butelce CrossOver co gra (w jej folderze drive_c).",
+    "machineCounterStrikeServer": "Ta maszyna to {{arch}}. Serwer Counter-Strike działa tylko na maszynach x86 (AMD albo Intel).",
+    "noCounterStrike1": "Nie ma tam folderu Counter-Strike 1.6 ani Condition Zero.",
+    "onlyServerWhoseSetup": "Ponowić można tylko serwer, którego instalacja się nie skończyła.",
+    "peopleArePlayingRestart": "Ludzie na nim grają. Zrestartuj maszynę, gdy wyjdą.",
+    "pickCS16": "Wybierz CS 1.6 albo Condition Zero.",
+    "pickCounterStrike1": "Wybierz Counter-Strike 1.6 albo Condition Zero.",
+    "pickFolderNotRelative": "Wybierz folder, a nie ścieżkę względną.",
+    "pickPort65000No": "Wybierz port od {{lowest}} do 65000, którego nie używa żaden inny serwer.",
+    "portUseAnotherProgram": "Port {{port}} zajmuje inny program na tym komputerze. Zamknij go albo zmień port tego serwera.",
+    "portUsedHLTVPick": "Port {{port}} zajmuje HLTV. Wybierz inny.",
+    "rebuildScratchServersAnother": "Budowanie od nowa jest dla serwerów na innej maszynie.",
+    "rehldsDownloadMissingEngine": "W pobranym ReHLDS brakuje silnika. Spróbuj ponownie.",
+    "savedHereButServers": "Zapisano tutaj, ale nie udało się zaktualizować usługi serwera. Nastąpi kolejna próba przed następnym startem serwera.",
+    "savedHereButServers2": "Zapisano tutaj, ale nie udało się połączyć z maszyną serwera, żeby zaktualizować jego usługę ({{reason}}). Nastąpi kolejna próba przed następnym startem serwera.",
+    "securityCheckServersLinux": "Kontrola bezpieczeństwa jest dla serwerów na maszynie z Linuksem.",
+    "serverComputer": "Ten serwer jest na tym komputerze.",
+    "serverDidntStart": "Serwer się nie uruchomił ({{reason}}).",
+    "serverDidntTakeNew": "Serwer nie przyjął nowego hasła, więc nie zostało zmienione. Spróbuj ponownie albo zatrzymaj serwer i wtedy je zmień.",
+    "serverHasInsideGames": "Serwer musi być w butelce CrossOver gry.",
+    "serverHasNoConsole": "Ten serwer nie ma jeszcze hasła konsoli.",
+    "serverIsntFinishedSetting": "Instalacja tego serwera jeszcze się nie skończyła.",
+    "serverLinuxMachineListens": "Serwer na maszynie z Linuksem nasłuchuje na wszystkich jej adresach. Zostaw adres nasłuchu pusty.",
+    "serverListAlready": "Ten serwer już jest na liście.",
+    "serverWasMadeRestore": "Ten serwer powstał z przywracania, które się nie skończyło. Usuń go z listy, a potem przywróć kopię jeszcze raz.",
+    "serversFilesAreMissing": "Brakuje plików serwera. Usuń go i utwórz od nowa.",
+    "somethingElseBeingSet": "Trwa instalacja czegoś innego. Poczekaj, aż się skończy, i wtedy zbuduj od nowa.",
+    "steamcmdDidntStart": "SteamCMD się nie uruchomił ({{reason}}).",
+    "steamcmdDidntUnpackProperly": "SteamCMD nie rozpakował się poprawnie. Spróbuj ponownie.",
+    "stopServerChangePort": "Zatrzymaj serwer, żeby zmienić jego port.",
+    "stopServerFirst": "Najpierw zatrzymaj serwer.",
+    "templateIsntThereAny": "Tego szablonu już nie ma albo jest dla drugiej gry.",
+    "thatsFileNotFolder": "To plik, a nie folder.",
+    "thatsPublicHalfPub": "To jest publiczna połowa klucza (.pub). Wybierz plik o tej samej nazwie bez .pub.",
+    "tickRate100300": "Tickrate to 100, 300, 500 albo 1000.",
+    "typeYourOwnConsole": "Własne hasło konsoli wpisz na komputerze, na którym działa Loner-Strike. Tutaj możesz wygenerować losowe.",
+    "unknownVisibility": "Nieznana widoczność.",
+    "updatesAreGoingStarts": "Wgrywanie aktualizacji. Jeśli serwer działał, sam uruchomi się ponownie; jeśli nie, uruchom go, gdy się wgrają.",
+    "updatesAreGoingStarts2": "Wgrywanie aktualizacji. Serwer sam uruchomi się ponownie, gdy się wgrają.",
+    "userNameHasCharacters": "Ta nazwa użytkownika zawiera niedozwolone znaki."
   },
   "setup": {
     "components": {
@@ -708,7 +846,11 @@
       "lonerStrikesCatalogDamaged": "Katalog Loner-Strike jest uszkodzony ({{name}}: {{reason}}).",
       "lonerStrikesCatalogIsDamaged": "Katalog Loner-Strike jest uszkodzony ({{reason}}).",
       "lonerStrikesCatalogIsMissing": "Brakuje katalogu Loner-Strike ({{reason}}).",
-      "lonerStrikesFilesAreIncomplete": "Pliki Loner-Strike są niekompletne (brakuje {{vendor}}). Ponowna instalacja aplikacji powinna to naprawić."
+      "lonerStrikesFilesAreIncomplete": "Pliki Loner-Strike są niekompletne (brakuje {{vendor}}). Ponowna instalacja aplikacji powinna to naprawić.",
+      "catalogNamesFolderOutside": "Katalog wskazuje folder poza plikami Loner-Strike.",
+      "catalogNamesPatchOutside": "Katalog wskazuje łatkę poza plikami Loner-Strike.",
+      "lonerStrikesBotFixes": "Poprawki botów od Loner-Strike dla {{rel}} nie pasują do pobranego pliku ({{reason}}).",
+      "lonerStrikesFilesAre": "Pliki Loner-Strike są niekompletne ({{file}}: {{reason}})."
     },
     "core": {
       "compilerCrashed": "Nie udało się skompilować {{path}}: kompilator się wysypał. Uruchom ponownie pełną instalację, żeby spróbować jeszcze raz.",
@@ -724,7 +866,8 @@
       "lonerStrikesFilesAreIncomplete": "Pliki Loner-Strike są niekompletne ({{file}}: {{reason}}).",
       "lonerStrikesFilesIncomplete": "Pliki Loner-Strike są niekompletne (dźwięki Quake: {{reason}}).",
       "theCompilerStoppedPartWay": "Kompilator zatrzymał się w połowie {{path}}; próbuję jeszcze raz.",
-      "yourChangesToWereReplaced": "Twoje zmiany w {{path}} zastąpiła wersja z tego wydania; twoja jest zachowana w „Ustawienia > Kopie i domyślne”."
+      "yourChangesToWereReplaced": "Twoje zmiany w {{path}} zastąpiła wersja z tego wydania; twoja jest zachowana w „Ustawienia > Kopie i domyślne”.",
+      "unknownAnnouncer": "Nieznany spiker."
     },
     "fetch": {
       "couldntMakeTheDownloadFolder": "Nie udało się utworzyć folderu pobierania {{cache}} ({{reason}}).",
@@ -750,7 +893,12 @@
     "removedMapDownloads_one": "Usunięto {{count}} pobraną mapę",
     "removedMapDownloads_few": "Usunięto {{count}} pobrane mapy",
     "removedMapDownloads_many": "Usunięto {{count}} pobranych map",
-    "removedMapDownloads_other": "Usunięto {{count}} pobranej mapy"
+    "removedMapDownloads_other": "Usunięto {{count}} pobranej mapy",
+    "couldntMakeWorkFolder": "Nie udało się utworzyć folderu roboczego ({{reason}}).",
+    "gameIsntHalfLife": "Tej gry nie ma w tym folderze Half-Life.",
+    "pickGameRemoveLoner": "Wybierz grę, z której usunąć Loner-Strike.",
+    "pickGameSetUp": "Wybierz grę do instalacji.",
+    "setupAlreadyWorkingSomething": "Instalacja już nad czymś pracuje. Poczekaj, aż skończy."
   },
   "setupApi": {
     "couldntLookForTheGame": "Nie udało się wyszukać gry.",
@@ -760,7 +908,8 @@
     "thatGameFolderWasntFound": "Tego folderu gry już nie ma. Przeskanuj ponownie."
   },
   "sharing": {
-    "theSetupLinkExpiredStart": "Link konfiguracyjny wygasł. Zacznij od nowa."
+    "theSetupLinkExpiredStart": "Link konfiguracyjny wygasł. Zacznij od nowa.",
+    "setUpPlayitGg": "Najpierw skonfiguruj playit.gg."
   },
   "smartchat": {
     "anotherDownloadIsStillGoing": "Inne pobieranie wciąż trwa. Spróbuj ponownie, gdy się skończy.",
@@ -793,7 +942,8 @@
       "couldntStartLlamaServer": "Nie udało się uruchomić llama-server ({{reason}}).",
       "couldntUnpackLlamaCpp": "Nie udało się rozpakować llama.cpp ({{reason}}).",
       "downloadIsntFileLoner": "Pobrany plik {{what}} nie jest tym, którego oczekuje Loner-Strike (zmienił się u źródła), więc go nie zachowano.",
-      "llamaCppDownloadMissing": "W pobranym llama.cpp brakuje llama-server."
+      "llamaCppDownloadMissing": "W pobranym llama.cpp brakuje llama-server.",
+      "couldntFindFreePort": "Nie znaleziono wolnego portu na tym komputerze."
     },
     "smarterChatDoesntRun": "Rozmowy z AI nie działają jeszcze na tego typu komputerze.",
     "tooSlowSoAWritten": "Za wolno, więc użyto by gotowej linijki.",
@@ -817,7 +967,8 @@
     "theDownloadWasRedirectedSomewhere": "Pobieranie zostało przekierowane w nieoczekiwane miejsce ({{host}}).",
     "unknownAdd": "Nieznany dodatek.",
     "unknownPack": "Nieznana paczka.",
-    "unknownTrack": "Nieznany utwór."
+    "unknownTrack": "Nieznany utwór.",
+    "trackIsntThereAny": "Tego utworu już nie ma."
   },
   "tools": {
     "assetimport": {
@@ -834,7 +985,9 @@
       "theFilePickerIsntAvailable": "Wybór plików jest niedostępny.",
       "theGameHasItsOwn": "Gra ma własny plik o nazwie {{file}}. Wybierz inną nazwę.",
       "thisServerIsOnAnother": "Ten serwer jest na innym komputerze: dodawaj do niego pliki tam.",
-      "tooManyFilesAtOnce": "Za dużo plików naraz."
+      "tooManyFilesAtOnce": "Za dużo plików naraz.",
+      "projectIsntYourRecent": "Tego projektu nie ma już wśród ostatnich projektów map.",
+      "projectsFolderCantRead": "Nie da się odczytać folderu tego projektu."
     },
     "assets": {
       "added": "Dodano {{path}}.",
@@ -853,7 +1006,8 @@
       "thatFilesNameHasCharacters": "Nazwa pliku ma znaki, których gra nie obsłuży. Zmień ją (litery, cyfry, - i _) i spróbuj ponownie.",
       "thatIsntAFile": "To nie jest plik .{{ext}}.",
       "thatWadHasNoTextures": "Ten WAD nie ma żadnych tekstur.",
-      "thisModelKeepsItsTextures": "Ten model trzyma tekstury w {{file}}T.mdl, którego nie ma obok. Wrzuć oba pliki do tego samego folderu i spróbuj ponownie."
+      "thisModelKeepsItsTextures": "Ten model trzyma tekstury w {{file}}T.mdl, którego nie ma obok. Wrzuć oba pliki do tego samego folderu i spróbuj ponownie.",
+      "wadNamesAreLetters": "Nazwa WAD-u to litery, cyfry, - i _ (i nie może to być nazwa jednego z WAD-ów gry)."
     },
     "buildlog": {
       "couldntKeepTheLog": "Nie udało się zachować logu ({{reason}}).",
@@ -915,7 +1069,7 @@
       "giveItAName": "Nadaj nazwę.",
       "giveNameSayMade": "Nadaj nazwę i podaj autora (twoja nazwa na GameBanana).",
       "isntOneCreations": "To nie jest twoje dzieło.",
-      "isntOneGameMode": "To nie jest żaden z twoich trybów z Game Mode Studio.",
+      "isntOneGameMode": "To nie jest żaden z twoich trybów ze Studia trybów gry.",
       "itBringsYourOwnCreatures": "Zawiera twoje własne stwory: dodaj link do profilu na GameBanana, żeby były podpisane twoim nickiem.",
       "keepTheNoteUnderCharacters": "Notka może mieć najwyżej {{max}} znaków.",
       "makeThePackageFirstPublish": "Najpierw zrób paczkę (Opublikuj), wrzuć ją, a potem wklej link.",
@@ -943,10 +1097,12 @@
       "theCommunityListIsToo": "Lista społeczności jest za duża.",
       "theDownloadWasCutOff": "Pobieranie zostało przerwane. Spróbuj ponownie.",
       "theFileIsntOnGamebanana": "Tego pliku nie ma już na GameBanana (autor mógł go usunąć).",
-      "theGraphHasProblemsFix": "Graf ma problemy. Najpierw popraw je w Game Mode Studio.",
+      "theGraphHasProblemsFix": "Graf ma problemy. Najpierw popraw je w Studiu trybów gry.",
       "thePackageHasTheSame": "Paczka ma ten sam plik więcej niż raz ({{clashed}}). Poproś autora, żeby spakował ją ponownie.",
       "thePackageWouldBeOver": "Paczka miałaby ponad 1 GB.",
-      "thisMapWasSharedWithout": "Ta mapa została udostępniona bez edytowalnego źródła, więc nie da się zrobić remiksu."
+      "thisMapWasSharedWithout": "Ta mapa została udostępniona bez edytowalnego źródła, więc nie da się zrobić remiksu.",
+      "mapIsntLonerStrike": "Tej mapy nie ma na liście Loner-Strike, więc nie ma źródła do remiksu.",
+      "remixFolderCouldntFound": "Nie znaleziono folderu remiksu."
     },
     "communitylib": {
       "couldntCopyToTheServer": "Nie udało się skopiować {{name}} na serwer ({{reason}}).",
@@ -963,19 +1119,22 @@
       "gamebananaSentSomethingTheApp": "GameBanana wysłało coś, czego aplikacja nie umie odczytać.",
       "gamebananasAnswerWasCutOff": "Odpowiedź GameBanana została ucięta.",
       "graphProblemsStudioWont": "Jego graf ma problemy, przez które Studio go nie zbuduje ({{problem}}).",
-      "itHasMoreThanOne": "Ma więcej niż jeden graf Game Mode Studio; paczka trybu zawiera jeden.",
+      "itHasMoreThanOne": "Ma więcej niż jeden graf ze Studia trybów gry; paczka trybu zawiera jeden.",
       "itsGraphCouldntBeRead": "Nie udało się odczytać jego grafu.",
       "itsGraphIsTooBig": "Jego graf jest za duży, żeby był prawdziwym grafem.",
       "modesGraphCouldntRead": "Nie udało się odczytać grafu tego trybu.",
       "newVersionCouldntInstalled": "Nie udało się zainstalować nowej wersji ({{reason}}); nadal masz poprzednią.",
       "noEarlierVersionGo": "Nie ma wcześniejszej wersji, do której można wrócić.",
-      "onlyGameModeStudioModes": "Remiksować można tylko tryby z Game Mode Studio.",
+      "onlyGameModeStudioModes": "Remiksować można tylko tryby ze Studia trybów gry.",
       "serverIsntSetMore": "Ten serwer nie jest (już) skonfigurowany.",
       "thatIsntInstalledFromCommunity": "To nie jest (już) zainstalowane ze Społeczności.",
       "theEarlierVersionsGraphIsnt": "Graf wcześniejszej wersji nie jest zachowany.",
       "theModeCouldntBeBuilt": "Nie udało się zbudować trybu na tym komputerze ({{reason}}).",
-      "theresNoGameModeStudio": "Nie ma w nim grafu Game Mode Studio.",
-      "thisServerHasNoGame": "Ten serwer nie ma jeszcze Menu trybów. Najpierw je skonfiguruj (Mody)."
+      "theresNoGameModeStudio": "Nie ma w nim grafu ze Studia trybów gry.",
+      "thisServerHasNoGame": "Ten serwer nie ma jeszcze Menu trybów. Najpierw je skonfiguruj (Mody).",
+      "gameFolderIsntThere": "Nie ma folderu gry.",
+      "isntCommunityCreation": "To nie jest dzieło ze Społeczności.",
+      "theresNoEarlierVersion": "Nie zachowano wcześniejszej wersji."
     },
     "compile": {
       "compilingMapsWorksOnWindows": "Kompilowanie map działa na Windowsie i na Macu z CrossOverem.",
@@ -985,14 +1144,36 @@
       "sdhltDownloadIsntFile": "Pobrane SDHLT nie jest plikiem, z którym testowano Loner-Strike, więc go nie użyto. Spróbuj później.",
       "thatAreaIsTooSmall": "Ten obszar jest za mały albo za daleko, żeby go skompilować.",
       "theMapCompilerNeedsA": "Kompilator map potrzebuje nowszego Linuksa niż ten (wymaga glibc 2.29; ten system ma {{version}}): Ubuntu 20.04, Debian 11, Linux Mint 20 lub nowszego.",
-      "theSdhltDownloadIsMissing": "W pobranym SDHLT brakuje niektórych programów, więc go nie użyto."
+      "theSdhltDownloadIsMissing": "W pobranym SDHLT brakuje niektórych programów, więc go nie użyto.",
+      "addCordonBoxFirst": "Najpierw dodaj ramkę kordonu.",
+      "compileMapFirst": "Najpierw skompiluj mapę.",
+      "compiledMapIsntThere": "Skompilowanej mapy już nie ma. Skompiluj ją ponownie.",
+      "compilerDidntMakeBsp": "Kompilator nie utworzył pliku .bsp. W logu jest to, co znalazł.",
+      "compilerIsntRunning": "Kompilator nie działa.",
+      "couldntBackUpMap": "Nie udało się zrobić kopii mapy, która tam była ({{reason}}).",
+      "couldntCopyCompiler": "Nie udało się skopiować {{file}} dla kompilatora ({{reason}}).",
+      "couldntMakeBackupsFolder": "Nie udało się utworzyć folderu kopii ({{reason}}).",
+      "couldntMakeCompileFolder": "Nie udało się utworzyć folderu kompilacji ({{reason}}).",
+      "couldntMakeCompilersFolder": "Nie udało się utworzyć folderu kompilatora ({{reason}}).",
+      "couldntOpenLog": "Nie udało się otworzyć logu.",
+      "couldntPutMapGames": "Nie udało się wrzucić mapy do folderu maps gry ({{reason}}).",
+      "couldntPutSDHLTsLinux": "Nie udało się umieścić linuksowych programów SDHLT na miejscu ({{reason}}).",
+      "couldntReadCompiledMap": "Nie udało się odczytać skompilowanej mapy ({{reason}}).",
+      "couldntWriteMapCompiler": "Nie udało się zapisać mapy dla kompilatora ({{reason}}).",
+      "mapHasNoBrushes": "Mapa nie ma jeszcze żadnych brushy. Najpierw narysuj pokój.",
+      "mapLeaksSoCant": "Mapa ma leaka, więc nie da się jej dokończyć. Zamknij szparę, przez którą przechodzi czerwona linia, i skompiluj ponownie.",
+      "sdhltsLinuxDownloadMissing": "W linuksowym pobraniu SDHLT brakuje części programów, więc nie zostało użyte.",
+      "sdhltsLinuxProgramsDidnt": "Linuksowe programy SDHLT nie zgadzały się z plikiem, na którym testowano Loner-Strike, więc nie zostały użyte. Spróbuj ponownie później.",
+      "theresNoFreeFloor": "W kordonie nie ma wolnej podłogi, na której gracz mógłby się zespawnować."
     },
     "creaturekind": {
       "addPreviewPictureD": "Dodaj obrazek podglądu (widok 3D).",
       "couldntNoteWhereItCame": "Nie udało się zapisać, skąd to pochodzi ({{reason}}).",
       "couldntSaveThePreview": "Nie udało się zapisać podglądu ({{reason}}).",
       "madeOwnCopyShare": "Utworzono {{name}}, twoją własną kopię {{name2}}. Udostępnij ją, gdy zrobisz z niej coś swojego.",
-      "noTypeCalledCreatures": "W twoich stworach nie ma typu {{name}}. Najpierw zapisz go w Creature Studio."
+      "noTypeCalledCreatures": "W twoich stworach nie ma typu {{name}}. Najpierw zapisz go w Studiu stworów.",
+      "addYourGameBananaProfile": "Dodaj link do swojego profilu GameBanana: nazwy twoich stworów pochodzą od twojego konta GameBanana.",
+      "downloadHasNoCreature": "W tym pobraniu nie ma żadnego stwora (creatures/creatures.ini)."
     },
     "creaturepack": {
       "aCreatureInTheDownload": "Stwór w pobraniu wskazuje plik, którego nie może użyć ({{file}}).",
@@ -1024,14 +1205,14 @@
       "theKeptCreatureListCouldnt": "Nie udało się odczytać zachowanej listy stworów.",
       "theresAlreadyACreatureType": "Jest tam już typ stwora o nazwie {{name}}, więc nie został dodany.",
       "theresAlreadyATypeCalled": "Jest już typ o nazwie {{new_name}}.",
-      "youAlreadyHaveACreature": "Masz już typ stwora o nazwie {{name}}, więc ten z pobrania nie został dodany. Zmień nazwę swojego w Creature Studio, żeby go użyć."
+      "youAlreadyHaveACreature": "Masz już typ stwora o nazwie {{name}}, więc ten z pobrania nie został dodany. Zmień nazwę swojego w Studiu stworów, żeby go użyć."
     },
     "creatures": {
       "couldntFindSpawnPut": "Nie znaleziono spawnu na {{map}}, żeby go tam postawić.",
       "couldntRead": "Nie udało się odczytać {{path}}: {{reason}}",
       "couldntSave": "Nie udało się zapisać {{file}}: {{reason}}",
       "gameDoesntKnowSave": "Gra jeszcze nie zna {{kind}}: najpierw zapisz, a potem kliknij „Zastosuj w grze”.",
-      "lastStandReadsLaststand": "Last Stand czyta [laststand] na starcie mapy (wymienione tam typy są wczytywane dla tej mapy).",
+      "lastStandReadsLaststand": "Tryb Ostatni bastion czyta [laststand] na starcie mapy (wymienione tam typy są wczytywane dla tej mapy).",
       "notAModelPath": "To nie jest ścieżka modelu.",
       "notInYourGamesFolders": "Nie ma w folderach twojej gry.",
       "notSaved": "Nie zapisano: {{text}}",
@@ -1043,7 +1224,8 @@
       "thatIsntAModeId": "To nie jest id trybu.",
       "theGameReadYourCreature": "Gra ponownie wczytała twoje typy stworów. Nowe modele i dźwięki czekają na następną mapę.",
       "thisServerIsOnAnother": "Ten serwer jest na innym komputerze: edytuj jego stwory tam.",
-      "tooManyModels": "Za dużo modeli."
+      "tooManyModels": "Za dużo modeli.",
+      "couldntTellWhichMap": "Nie udało się ustalić, na jakiej mapie jest gra."
     },
     "creaturesend": {
       "removedFromServers_one": "Usunięto z {{count}} serwera. Zmiana zadziała od następnej mapy.",
@@ -1054,10 +1236,12 @@
       "sentToServers_few": "Wysłano na {{count}} serwery. Używają go od następnej mapy.",
       "sentToServers_many": "Wysłano na {{count}} serwerów. Używają go od następnej mapy.",
       "sentToServers_other": "Wysłano na {{count}} serwera. Używają go od następnej mapy.",
-      "serverIsntListMore": "Tego serwera nie ma już na twojej liście."
+      "serverIsntListMore": "Tego serwera nie ma już na twojej liście.",
+      "modeServerLoadsEvery": "Ten tryb na serwerze już wczytuje każdy typ."
     },
     "credits": {
-      "sayHowYouGotPermission": "Napisz, skąd masz zgodę (kto się zgodził, gdzie, kiedy)."
+      "sayHowYouGotPermission": "Napisz, skąd masz zgodę (kto się zgodził, gdzie, kiedy).",
+      "isntPageFileNote": "To nie jest strona ani plik do odnotowania."
     },
     "demos": {
       "couldntCopyDemoGame": "Nie udało się skopiować dema do twojej gry ({{reason}}).",
@@ -1082,7 +1266,8 @@
       "theresAlreadyADemoCalled": "Jest już demo o nazwie {{name}}.",
       "thisDemoHasNoPlayer": "W tym demie nie ma chodzącego gracza (demo HLTV śledzi kamerę, nie gracza).",
       "thisDemoIsTooBig": "To demo jest za duże, żeby zajrzeć do środka.",
-      "tooShortDemo": "Za krótkie jak na demo."
+      "tooShortDemo": "Za krótkie jak na demo.",
+      "demosNameMapCant": "Nazwy albo mapy tego dema nie da się użyć w nazwie pliku."
     },
     "doctor": {
       "couldntCopy": "Nie udało się skopiować {{path}}: {{reason}}",
@@ -1122,7 +1307,11 @@
         "soundsMissing_one": "Brakuje {{count}} używanego dźwięku (nie zagra).",
         "soundsMissing_few": "Brakuje {{count}} używanych dźwięków (nie zagrają).",
         "soundsMissing_many": "Brakuje {{count}} używanych dźwięków (nie zagrają).",
-        "soundsMissing_other": "Brakuje {{count}} używanego dźwięku (nie zagrają)."
+        "soundsMissing_other": "Brakuje {{count}} używanego dźwięku (nie zagrają).",
+        "copyThemWhere": "Gdzie je skopiować?",
+        "filesNameIsntModel": "Nazwa tego pliku nie jest ścieżką modelu, sprite'a, dźwięku ani nieba.",
+        "gameIsntSetUp": "Gra nie jest zainstalowana, więc nie ma folderu gry, do którego można kopiować.",
+        "noFolderCopy": "Brak folderu, do którego można kopiować."
       },
       "browser": {
         "fileIsntCantRead": "Tego pliku nie ma albo nie da się go odczytać.",
@@ -1188,7 +1377,8 @@
         "thatOneIsYoursAlready": "Ten już jest twój.",
         "thatsWhereItIsAlready": "Już tam jest.",
         "theGameHasItsOwn": "Gra ma własny {{file}}: wybierz inną nazwę.",
-        "theresAAlreadyPickAnother": "{{name}} już istnieje. Wybierz inną nazwę."
+        "theresAAlreadyPickAnother": "{{name}} już istnieje. Wybierz inną nazwę.",
+        "whichKindModelSprite": "Jaki rodzaj: model, sprite czy dźwięk?"
       },
       "importexport": {
         "importMostFilesOnce": "Importuj najwyżej {{max}} plików naraz.",
@@ -1197,7 +1387,8 @@
         "importedFiles_many": "Zaimportowano {{count}} plików.",
         "importedFiles_other": "Zaimportowano {{count}} pliku.",
         "saveTheProjectFirstImported": "Najpierw zapisz projekt: importowane pliki trafiają do jego folderu. Albo dodaj je do gry przez „Narzędzia › Dodaj własne”.",
-        "thatsMoreMbOne": "To ponad {{maxMb}} MB naraz. Importuj mniej plików jednocześnie."
+        "thatsMoreMbOne": "To ponad {{maxMb}} MB naraz. Importuj mniej plików jednocześnie.",
+        "fileCantCopied": "Tego pliku nie da się skopiować."
       },
       "keyValueTooLong": "Ten klucz albo ta wartość są za długie.",
       "keysValuesCantEmpty": "Klucze i wartości nie mogą być puste, bardzo długie ani zawierać cudzysłowów.",
@@ -1233,7 +1424,15 @@
         "thatUpdateCantBeChecked": "Nie da się sprawdzić tej aktualizacji.",
         "thatUpdateCouldntBeRead": "Nie udało się odczytać tej aktualizacji.",
         "updateIsntMore": "Tej aktualizacji już nie ma.",
-        "yourPrefabLibraryIsFull": "Twoja biblioteka prefabów jest pełna (2000). Najpierw usuń kilka."
+        "yourPrefabLibraryIsFull": "Twoja biblioteka prefabów jest pełna (2000). Najpierw usuń kilka.",
+        "givePrefabName": "Nadaj prefabowi nazwę.",
+        "pickPrefabPackageZip": "Wybierz paczkę prefabów (.zip) albo plik .map.",
+        "pickWhatGoesPrefab": "Najpierw zaznacz, co ma wejść do prefabu.",
+        "prefabIsntYourLibrary": "Tego prefabu nie ma już w twojej bibliotece.",
+        "prefabReplaceIsntThere": "Prefabu do zastąpienia już nie ma.",
+        "prefabUpdatesIsntYour": "Prefabu, który aktualizuje, nie ma już w twojej bibliotece.",
+        "thosePiecesArentMap": "Tych elementów nie ma już na mapie.",
+        "thumbnailCouldntRead": "Nie udało się odczytać miniatury."
       },
       "scaleWouldSquashFlat": "Ta skala zgniotłaby to na płasko.",
       "selection": {
@@ -1272,8 +1471,39 @@
         "replacedPlaces_one": "Zastąpiono w {{count}} miejscu.",
         "replacedPlaces_few": "Zastąpiono w {{count}} miejscach.",
         "replacedPlaces_many": "Zastąpiono w {{count}} miejscach.",
-        "replacedPlaces_other": "Zastąpiono w {{count}} miejsca."
-      }
+        "replacedPlaces_other": "Zastąpiono w {{count}} miejsca.",
+        "couldntDelete": "Nie udało się tego skasować.",
+        "couldntDeleteOpenSomewhere": "Nie udało się tego skasować. Czy jest otwarte gdzieś indziej?",
+        "couldntOpenFile": "Nie udało się otworzyć pliku.",
+        "couldntRenameOpenSomewhere": "Nie udało się zmienić nazwy. Czy jest otwarte gdzieś indziej?",
+        "couldntShowFile": "Nie udało się pokazać pliku.",
+        "fileCantDeletedHere": "Tego pliku nie da się skasować stąd.",
+        "fileCantRenamed": "Nazwy tego pliku nie da się zmienić.",
+        "fileIsntThere": "Tego pliku nie ma.",
+        "fileTooBigMap": "Ten plik jest za duży jak na mapę (ponad 64 MB).",
+        "isntHammerRmfJ": "To nie jest plik .rmf z Hammera ani .jmf z J.A.C.K.",
+        "onlyFilesProjectsFolder": "Tutaj można zmieniać nazwy tylko plików z folderu projektu.",
+        "theresAlreadyFileName": "Plik o tej nazwie już istnieje.",
+        "usePlainNameLetters": "Użyj prostej nazwy: litery, cyfry, spacje, - i _ (bez ukośników)."
+      },
+      "cordonBoxTooSmall": "Ramka kordonu jest za mała albo za daleko.",
+      "couldntMakeAutosaveFolder": "Nie udało się utworzyć folderu autozapisu.",
+      "couldntWriteAutosave": "Nie udało się zapisać autozapisu.",
+      "fgdFileCouldntRead": "Nie udało się odczytać tego pliku FGD: {{reason}}",
+      "fileCantUsed": "Tego pliku nie da się użyć.",
+      "fileIsntThereAny": "Tego pliku już nie ma. Mógł zostać przeniesiony albo skasowany.",
+      "folderCantUsed": "Tego folderu nie da się użyć.",
+      "leak": {
+        "fileCantRead": "Nie da się odczytać tego pliku ({{reason}}).",
+        "pickLeakLineCompilers": "Wybierz linię leaka: plik .lin albo .pts kompilatora, obok mapy, którą skompilował.",
+        "pointfileTooBigLeak": "Ten pointfile jest za duży jak na linię leaka.",
+        "theresNoLeakLine": "W tym pliku nie ma linii leaka."
+      },
+      "soundIsntGamesFolders": "Tego dźwięku nie ma w folderach gry.",
+      "thatsTooManyVisibility": "Za dużo zestawów widoczności.",
+      "theresNothingRecover": "Nie ma czego odzyskać.",
+      "thoseClipPointsAre": "Te punkty cięcia leżą na jednej linii: wybierz punkty dalej od siebie.",
+      "useMost32Cordon": "Użyj najwyżej 32 ramek kordonu."
     },
     "health": {
       "aSimulationIsAlreadyRunning": "Symulacja już trwa. Poczekaj na nią albo najpierw ją zatrzymaj.",
@@ -1294,7 +1524,10 @@
       "thatIsntAReport": "To nie jest raport.",
       "thatReportCouldntBeRead": "Nie udało się odczytać tego raportu.",
       "theMapCouldntBeCopied": "Nie udało się skopiować mapy ({{reason}}).",
-      "theresNoSimulationRunning": "Żadna symulacja nie trwa."
+      "theresNoSimulationRunning": "Żadna symulacja nie trwa.",
+      "pickOneServersGame": "Wybierz jeden z trybów gry serwera.",
+      "recorderCouldntBuiltCompiler": "Nie udało się zbudować rejestratora: kompilator się nie uruchomił.",
+      "serverIsntComputerAny": "Tego serwera nie ma już na tym komputerze."
     },
     "hints": {
       "couldntMakeTheMapsFolder": "Nie udało się utworzyć folderu map ({{reason}}).",
@@ -1341,7 +1574,9 @@
       "theKnowledgeCouldntBeBuilt": "Nie udało się zbudować wiedzy: {{reason}}",
       "theNavCouldntBeCopied": "Nie udało się skopiować nava ({{reason}}).",
       "thisNavHasTooMany": "Ten nav ma za dużo nazw miejsc.",
-      "yourGameHasADifferent": "Twoja gra ma inny DLL serwera niż mózg botów Loner-Strike, więc nie da się zbudować wiedzy o mapie. Otwórz stronę Mody i kliknij „Napraw”, a potem spróbuj ponownie."
+      "yourGameHasADifferent": "Twoja gra ma inny DLL serwera niż mózg botów Loner-Strike, więc nie da się zbudować wiedzy o mapie. Otwórz stronę Mody i kliknij „Napraw”, a potem spróbuj ponownie.",
+      "botBrainIsntInstalled": "Mózg botów nie jest zainstalowany w twojej grze. Otwórz stronę Mody i kliknij „Napraw”, potem spróbuj ponownie.",
+      "navsAreaNumbersHave": "W tym navie skończyły się numery obszarów."
     },
     "overview": {
       "couldntMakeTheOverviewsFolder": "Nie udało się utworzyć folderu overviewów ({{reason}}).",
@@ -1407,8 +1642,8 @@
       "didntCompileErrorsFix_other": "Nie skompilowało się: {{count}} błędu do poprawienia.",
       "fileIsntGameNothing": "Tego pliku nie ma w twojej grze, więc nie ma czego resetować: używana jest własna kopia Loner-Strike.",
       "filesMyPluginsRenamed": "Tu można zmieniać nazwy tylko plików w Moich pluginach.",
-      "folderIsntOnePlugin": "Tego folderu Plugin Studio nie używa.",
-      "gameAlreadyPluginCalled": "Twoja gra ma już plugin {{name}}.amxx, którego nie wrzuciło tam Plugin Studio. Zapisz swój pod inną nazwą, żeby go wypróbować.",
+      "folderIsntOnePlugin": "Tego folderu Studio pluginów nie używa.",
+      "gameAlreadyPluginCalled": "Twoja gra ma już plugin {{name}}.amxx, którego nie wrzuciło tam Studio pluginów. Zapisz swój pod inną nazwą, żeby go wypróbować.",
       "includeFileIsnt": "Tego pliku include tam nie ma.",
       "includeNotSaved": "Nie udało się tam zapisać {{inc}} ({{reason}}).",
       "keepTheSameEndingSma": "Zachowaj to samo rozszerzenie (.sma lub .inc).",
@@ -1419,10 +1654,13 @@
       "thatIsntAPluginSource": "To nie jest plik źródłowy pluginu.",
       "thatPluginIsntOneYoure": "Tego pluginu nie testujesz.",
       "thatsTooBigToSave": "Za duże, żeby zapisać (ponad 2 MB).",
-      "thePluginStudioOnlyTries": "Plugin Studio testuje pluginy tylko w twojej własnej grze na tym komputerze.",
+      "thePluginStudioOnlyTries": "Studio pluginów testuje pluginy tylko w twojej własnej grze na tym komputerze.",
       "theSaveDialogIsntAvailable": "Okno zapisu jest niedostępne.",
       "theresAlreadyAFileCalled": "Jest już plik {{name}}. Wybierz inną nazwę.",
-      "yourGameHasNoAmx": "Twoja gra nie ma jeszcze kompilatora AMX Mod X. Najpierw zainstaluj podstawy (strona Mody)."
+      "yourGameHasNoAmx": "Twoja gra nie ma jeszcze kompilatora AMX Mod X. Najpierw zainstaluj podstawy (strona Mody).",
+      "compilerDidntRunTook": "Kompilator się nie uruchomił albo trwało to za długo.",
+      "couldntFindYourGames": "Nie znaleziono instalacji twojej gry, w której można uruchomić kompilator. Najpierw zainstaluj grę na stronie Instalacja.",
+      "lonerStrikeDoesntShip": "Loner-Strike nie dostarcza wersji tego pliku, do której można wrócić."
     },
     "replay": {
       "couldntReadTheFile": "Nie udało się odczytać pliku: {{reason}}",
@@ -1434,7 +1672,8 @@
       "atMostRecommendedMaps": "Polecane mapy: najwyżej {{max}}.",
       "couldntSaveTheRequirements": "Nie udało się zapisać wymagań ({{reason}}).",
       "noGraphId": "Nie ma grafu o tym id.",
-      "thatsTooManyLinks": "Za dużo linków."
+      "thatsTooManyLinks": "Za dużo linków.",
+      "linkNeedsPagesNumber": "Link potrzebuje numeru strony."
     },
     "spray": {
       "couldntFindCounterStrike": "Nie znaleziono Counter-Strike 1.6 ani Condition Zero na tym komputerze.",
@@ -1453,7 +1692,8 @@
       "theDrawnSprayWasDamaged": "Narysowany spray jest uszkodzony.",
       "theresNoEarlierSprayKept": "Nie ma zachowanego wcześniejszego spraya dla {{label}}.",
       "thisDesignIsTooBig": "Ten projekt jest za duży, żeby go zapisać ({{body}} MB). Użyj mniejszych obrazów.",
-      "yourPreviousSprayIsBack": "Przywrócono poprzedni spray ({{label}})."
+      "yourPreviousSprayIsBack": "Przywrócono poprzedni spray ({{label}}).",
+      "drawnSprayWasntPNG": "Narysowany spray nie był plikiem PNG."
     },
     "sprayFonts": {
       "couldntReadThatFont": "Nie udało się odczytać tej czcionki.",
@@ -1466,7 +1706,10 @@
       "pickHowFaces": "Wybierz orientację: od 0 do 4.",
       "pickHowPicturesFitContain": "Wybierz dopasowanie obrazów: contain, cover albo stretch.",
       "theSpriteCameOutWrong": "Sprite wyszedł źle ({{reason}}).",
-      "theSpriteCouldntBeMade": "Nie udało się zrobić sprite'a."
+      "theSpriteCouldntBeMade": "Nie udało się zrobić sprite'a.",
+      "clearColorIsntColor": "Kolor przezroczystości nie jest kolorem (#rrggbb).",
+      "colorIsntColorRrggbb": "To nie jest kolor (#rrggbb).",
+      "spriteCameOutWrong": "Sprite wyszedł źle."
     },
     "studio": {
       "debug": {
@@ -1477,14 +1720,34 @@
         "yesNo": "Tylko tak lub nie."
       },
       "graph": {
-        "timelinePerPlayerTooBusy_one": "Ten Timeline działa osobno dla każdego gracza (do 32 kopii), {{rate}} aktualizacji na sekundę każda: do {{updates}} aktualizacji na sekundę, każda uruchamia {{count}} node. Podnieś jego Tick (0,2 s nadal wygląda płynnie), skróć Update albo puść jeden Timeline dla wszystkich.",
-        "timelinePerPlayerTooBusy_few": "Ten Timeline działa osobno dla każdego gracza (do 32 kopii), {{rate}} aktualizacji na sekundę każda: do {{updates}} aktualizacji na sekundę, każda uruchamia {{count}} node'y. Podnieś jego Tick (0,2 s nadal wygląda płynnie), skróć Update albo puść jeden Timeline dla wszystkich.",
-        "timelinePerPlayerTooBusy_many": "Ten Timeline działa osobno dla każdego gracza (do 32 kopii), {{rate}} aktualizacji na sekundę każda: do {{updates}} aktualizacji na sekundę, każda uruchamia {{count}} node'ów. Podnieś jego Tick (0,2 s nadal wygląda płynnie), skróć Update albo puść jeden Timeline dla wszystkich.",
-        "timelinePerPlayerTooBusy_other": "Ten Timeline działa osobno dla każdego gracza (do 32 kopii), {{rate}} aktualizacji na sekundę każda: do {{updates}} aktualizacji na sekundę, każda uruchamia {{count}} node'a. Podnieś jego Tick (0,2 s nadal wygląda płynnie), skróć Update albo puść jeden Timeline dla wszystkich.",
-        "timelineTooBusy_one": "Ten Timeline robi {{updates}} aktualizacji na sekundę, każda uruchamia {{count}} node. Podnieś jego Tick (0,2 s nadal wygląda płynnie), skróć Update albo puść jeden Timeline dla wszystkich.",
-        "timelineTooBusy_few": "Ten Timeline robi {{updates}} aktualizacji na sekundę, każda uruchamia {{count}} node'y. Podnieś jego Tick (0,2 s nadal wygląda płynnie), skróć Update albo puść jeden Timeline dla wszystkich.",
-        "timelineTooBusy_many": "Ten Timeline robi {{updates}} aktualizacji na sekundę, każda uruchamia {{count}} node'ów. Podnieś jego Tick (0,2 s nadal wygląda płynnie), skróć Update albo puść jeden Timeline dla wszystkich.",
-        "timelineTooBusy_other": "Ten Timeline robi {{updates}} aktualizacji na sekundę, każda uruchamia {{count}} node'a. Podnieś jego Tick (0,2 s nadal wygląda płynnie), skróć Update albo puść jeden Timeline dla wszystkich."
+        "timelinePerPlayerTooBusy_one": "Ta oś czasu działa osobno dla każdego gracza (do 32 kopii), {{rate}} aktualizacji na sekundę każda: do {{updates}} aktualizacji na sekundę, każda uruchamia {{count}} node. Podnieś jej Tick (0,2 s nadal wygląda płynnie), skróć Update albo puść jedną oś czasu dla wszystkich.",
+        "timelinePerPlayerTooBusy_few": "Ta oś czasu działa osobno dla każdego gracza (do 32 kopii), {{rate}} aktualizacji na sekundę każda: do {{updates}} aktualizacji na sekundę, każda uruchamia {{count}} node'y. Podnieś jej Tick (0,2 s nadal wygląda płynnie), skróć Update albo puść jedną oś czasu dla wszystkich.",
+        "timelinePerPlayerTooBusy_many": "Ta oś czasu działa osobno dla każdego gracza (do 32 kopii), {{rate}} aktualizacji na sekundę każda: do {{updates}} aktualizacji na sekundę, każda uruchamia {{count}} node'ów. Podnieś jej Tick (0,2 s nadal wygląda płynnie), skróć Update albo puść jedną oś czasu dla wszystkich.",
+        "timelinePerPlayerTooBusy_other": "Ta oś czasu działa osobno dla każdego gracza (do 32 kopii), {{rate}} aktualizacji na sekundę każda: do {{updates}} aktualizacji na sekundę, każda uruchamia {{count}} node'a. Podnieś jej Tick (0,2 s nadal wygląda płynnie), skróć Update albo puść jedną oś czasu dla wszystkich.",
+        "timelineTooBusy_one": "Ta oś czasu robi {{updates}} aktualizacji na sekundę, każda uruchamia {{count}} node. Podnieś jej Tick (0,2 s nadal wygląda płynnie), skróć Update albo puść jedną oś czasu dla wszystkich.",
+        "timelineTooBusy_few": "Ta oś czasu robi {{updates}} aktualizacji na sekundę, każda uruchamia {{count}} node'y. Podnieś jej Tick (0,2 s nadal wygląda płynnie), skróć Update albo puść jedną oś czasu dla wszystkich.",
+        "timelineTooBusy_many": "Ta oś czasu robi {{updates}} aktualizacji na sekundę, każda uruchamia {{count}} node'ów. Podnieś jej Tick (0,2 s nadal wygląda płynnie), skróć Update albo puść jedną oś czasu dla wszystkich.",
+        "timelineTooBusy_other": "Ta oś czasu robi {{updates}} aktualizacji na sekundę, każda uruchamia {{count}} node'a. Podnieś jej Tick (0,2 s nadal wygląda płynnie), skróć Update albo puść jedną oś czasu dla wszystkich.",
+        "graphFileDamaged": "Ten plik grafu jest uszkodzony ({{reason}}).",
+        "graphWasMadeNewer": "Ten graf powstał w nowszym Loner-Strike (wersja grafu {{version}}). Zaktualizuj aplikację, żeby go otworzyć.",
+        "graphsVersionIsntOne": "Ta aplikacja nie zna wersji tego grafu.",
+        "isntGameModeStudio": "To nie jest graf ze Studia trybów gry.",
+        "isntGraphFile": "To nie jest plik grafu ({{reason}}).",
+        "pickColumn": "Wybierz kolumnę dla node'a {{title}}.",
+        "pickCustomEventDetails": "Wybierz własne zdarzenie dla node'a {{title}} w jego Szczegółach (nie ma jeszcze żadnego? + obok „Własne zdarzenia” w panelu Mój tryb po lewej).",
+        "pickDataTableDetails": "Wybierz tabelę danych dla node'a {{title}} w jego Szczegółach: „Nowa tabela danych…” albo + obok „Tabele danych” w panelu Mój tryb po lewej.",
+        "pickEnumDetailsNew": "Wybierz enum dla node'a {{title}} w jego Szczegółach: „Nowy enum…” albo + obok „Enumy” w panelu Mój tryb po lewej.",
+        "pickMapMarkerAdd": "Wybierz znacznik mapy dla node'a {{title}} (dodaj go w sekcji „Znaczniki mapy”).",
+        "pickOneChoices": "Wybierz jedną z opcji: {{label}}.",
+        "pickOneEnumsValues": "Wybierz jedną z wartości enuma dla node'a {{title}}.",
+        "pickStructDetailsNew": "Wybierz strukturę dla node'a {{title}} w jego Szczegółach: „Nowa struktura…” albo + obok „Struktury” w panelu Mój tryb po lewej.",
+        "pickTimelineDetailsNo": "Wybierz oś czasu dla node'a {{title}} w jego Szczegółach (nie ma jeszcze żadnej? + obok „Osie czasu” w panelu Mój tryb po lewej).",
+        "pickVariableDetailsNo": "Wybierz zmienną dla node'a {{title}} w jego Szczegółach (nie ma jeszcze żadnej? + obok „Zmienne” w panelu Mój tryb po lewej).",
+        "pickWhichFieldSets": "Wybierz, które pole ustawia node {{title}}.",
+        "pickWhichFunctionCall": "Wybierz, którą Funkcję wywołać (najpierw dodaj node Funkcji).",
+        "pickWhichFunctionCall2": "Wybierz, którą Funkcję wywołać.",
+        "pickWhichMacroUse": "Wybierz, którego Makra użyć.",
+        "pickWhichTimerStop": "Wybierz, który timer zatrzymać."
       },
       "history": {
         "couldntKeepTheVersionHistory": "Nie udało się zachować historii wersji ({{reason}})."
@@ -1501,7 +1764,8 @@
       "settings": {
         "setGameComputerFirst": "Najpierw skonfiguruj grę na tym komputerze.",
         "thisModeHasNoSetting": "Ten tryb nie ma ustawienia {{take}}.",
-        "tooManySettingsAtOnce": "Za dużo ustawień naraz."
+        "tooManySettingsAtOnce": "Za dużo ustawień naraz.",
+        "modeHasNoSettings": "Ten tryb nie ma tu ustawień (najpierw go skompiluj albo zainstaluj)."
       },
       "tables": {
         "modeMostDataTables": "Tryb może mieć najwyżej {{max}} tabel danych.",
@@ -1525,6 +1789,9 @@
       "theEBotWaypointFile": "Plik waypointów E-Bot jest ucięty lub uszkodzony.",
       "theWaypointFileIsCut": "Plik waypointów jest ucięty.",
       "theYapbGraphIsDamaged": "Graf YaPB jest uszkodzony albo pochodzi z wersji, której to narzędzie nie czyta."
+    },
+    "spray_fonts": {
+      "fontFileHasChanged": "Ten plik czcionki się zmienił. Uruchom Loner-Strike ponownie, żeby odświeżyć listę czcionek."
     }
   },
   "voice": {
@@ -1562,7 +1829,8 @@
     "useHttps": "Użyj https:// dla {{host}}.",
     "useHttpsSiteOwn": "Użyj https:// dla {{host}}. Tylko strona na twoim własnym komputerze (localhost) może używać http://.",
     "waitForTheServersSetup": "Najpierw poczekaj, aż skończy się konfiguracja serwera.",
-    "websiteDownloadsDiscordServers": "„Strona, pobieranie i Discord” działa tylko dla serwerów na maszynie z Linuksem."
+    "websiteDownloadsDiscordServers": "„Strona, pobieranie i Discord” działa tylko dla serwerów na maszynie z Linuksem.",
+    "pasteTunnelsTokenFirst": "Najpierw wklej token tunelu."
   },
   "welcome": {
     "enterWebAddressStarts": "Wpisz adres strony zaczynający się od https://.",
@@ -1571,5 +1839,21 @@
     "thatWebAddressDoesntLook": "Ten adres strony nie wygląda poprawnie.",
     "unknownStyle": "Nieznany styl.",
     "writePageFirstPick": "Najpierw napisz stronę albo wybierz wbudowaną."
+  },
+  "hamguard": {
+    "couldntKeepCopyHam": "Nie udało się zachować kopii modułu Ham Sandwich, który tam był ({{reason}}).",
+    "couldntPutFixedHam": "Nie udało się przywrócić poprawionego Ham Sandwich ({{reason}}). Czy gra jest uruchomiona?",
+    "couldntReadFixedHam": "Nie udało się odczytać poprawionego Ham Sandwich ({{reason}}).",
+    "lonerStrikesFixedHam": "W aplikacji brakuje poprawionego Ham Sandwich od Loner-Strike. Ponowna instalacja aplikacji powinna to naprawić."
+  },
+  "safety": {
+    "couldntKeepCopy": "Nie udało się zachować kopii ({{reason}}).",
+    "isntSettingsFile": "To nie jest plik ustawień.",
+    "keptCopyDamagedSo": "Ta zachowana kopia jest uszkodzona, więc nie da się jej przywrócić.",
+    "lonerStrikeDoesntShip": "Loner-Strike nie dostarcza pliku {{rel}}.",
+    "lonerStrikeHitInternal": "Loner-Strike trafiło na wewnętrzny błąd kopii. Spróbuj ponownie.",
+    "saveTooOldUndo": "Ten zapis jest za stary, żeby cofnąć go stąd. Przywróć wersję w Historii.",
+    "theresNothingUndoAny": "Nie ma już czego cofnąć.",
+    "versionWasTooBig": "Ta wersja była za duża, żeby zachować jej kopię."
   }
 }

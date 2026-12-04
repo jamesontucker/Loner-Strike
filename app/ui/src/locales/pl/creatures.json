@@ -101,7 +101,7 @@
   "fleeWhenBadlyHurt": "{{rowLabel}}: uciekaj, gdy mocno ranny",
   "modelsMoreOne": "Dla modeli, które mają więcej niż jeden",
   "modelsPartsChoose": "Dla modeli z częściami do wyboru",
-  "whoeverKillsLastStand": "Dla tego, kto go zabije (Last Stand płaci też swoje)",
+  "whoeverKillsLastStand": "Dla tego, kto go zabije (tryb Ostatni bastion płaci też swoje)",
   "friendly": "Przyjazny",
   "community": "Ze Społeczności",
   "communityAlt": "ze Społeczności",
@@ -141,7 +141,7 @@
   "hurt": "Ranny",
   "idle": "Bezczynny",
   "missing": "Jeśli ich brakuje:",
-  "studioModesGameItself": "W Studio i dla trybów (sama gra jeszcze tego nie wypisuje)",
+  "studioModesGameItself": "W Studiu i dla trybów (sama gra jeszcze tego nie wypisuje)",
   "lists": "Na ich listach",
   "playsAsType": "Działa jako typ <b>{{type}}</b> — zdrowie, atak, model i dźwięki bierze z tego typu.",
   "cameAppNothingPut": "Jest taki, jak przyszedł z aplikacją: nie ma czego przywracać",
@@ -150,7 +150,7 @@
   "keepAway": "Trzymaj dystans",
   "kind": "Rodzaj",
   "lastAttacker": "Ostatni atakujący",
-  "lastStandGivesEnemies": "Last Stand daje swoim wrogom własną tabelę zdrowia (zombie 100, runner 60, brute 450, spitter 120, boss 3000), rosnącą z każdą falą. Zaznacz pole, żeby zamiast tego użyć zdrowia typów z tego Studio.",
+  "lastStandGivesEnemies": "Tryb Ostatni bastion daje swoim wrogom własną tabelę zdrowia (zombie 100, runner 60, brute 450, spitter 120, boss 3000), rosnącą z każdą falą. Zaznacz pole, żeby zamiast tego użyć zdrowia typów z tego Studia.",
   "loading3dView": "Wczytywanie widoku 3D…",
   "looking": "Sprawdzanie…",
   "lookingServers": "Sprawdzanie serwerów…",
@@ -160,7 +160,7 @@
   "make": "Zrób",
   "makeOneTemplate": "Zrób jeden z szablonu.",
   "makeLineEndWave": "Niech ten wiersz kończy się na fali",
-  "npcHint": "Robisz gadającą postać albo coś do użycia? Postaw NPC albo obiekt interaktywny w <editor>edytorze map</editor> albo w <studio>Game Mode Studio</studio>.",
+  "npcHint": "Robisz gadającą postać albo coś do użycia? Postaw NPC albo obiekt interaktywny w <editor>edytorze map</editor> albo w <studio>Studiu trybów gry</studio>.",
   "miniTurretSmallFast": "Mini turret: mały, szybkostrzelny strażnik",
   "misses": "Pudłuje",
   "mix": "Mieszanka",
@@ -335,7 +335,7 @@
   "keepComing": "Ciągle nadchodzą",
   "gamesUsesListBelow": "{{modeName}} w tej grze używa twojej listy poniżej (od następnej mapy).",
   "lineGoesWaveAfter": "Ten wiersz obowiązuje dla każdej kolejnej fali",
-  "mapDidntLoadType": "Ta mapa nie wczytała tego typu. W Last Stand dodaj go do fal, potem zmień mapę.",
+  "mapDidntLoadType": "Ta mapa nie wczytała tego typu. W trybie Ostatni bastion dodaj go do fal, potem zmień mapę.",
   "modelNoRunOwn": "Ten model nie ma własnego biegu: gra odtwarza szybciej jego chód",
   "modelNothingGameWould": "Ten model nie ma nic, co gra by tu odtworzyła",
   "tier": "Tier {{tier}}",
@@ -412,7 +412,7 @@
   "modeReadsWavesIni": "Tryb, który czyta waves.ini po swoim id",
   "sOwnBabyGarg": "Domyślnie w {{modeName}}: baby garg na 7. fali, potem boss albo gonarch co 5 fal od 10.; stada houndów i snarków co 6 fal; ciężkie od 11. fali",
   "huntFleeWavesDefault": "Polowanie i ucieczka tylko dla tych fal; Domyślnie używa ustawień powyżej.",
-  "wavesComeWaveSpawners": "Fale wychodzą ze spawnerów fal postawionych na mapie. Last Stand stawia własne na oryginalnych mapach gry, które zna (i jeden na spawnie TT na każdej innej); postaw własne w edytorze map, żeby wybrać, skąd, w jakich odstępach i jak szybko przychodzą.",
+  "wavesComeWaveSpawners": "Fale wychodzą ze spawnerów fal postawionych na mapie. Tryb Ostatni bastion stawia własne na oryginalnych mapach gry, które zna (i jeden na spawnie TT na każdej innej); postaw własne w edytorze map, żeby wybrać, skąd, w jakich odstępach i jak szybko przychodzą.",
   "infected": "Zarażeni",
   "alien": "Obcy",
   "wildlife": "Dzikie zwierzęta",
@@ -496,5 +496,57 @@
   "busy": {
     "remixing": "Remiksowanie…",
     "saving": "Zapisywanie…"
+  },
+  "summary": {
+    "line": "{{who}}{{speed}}, {{mood}}{{attack}}; {{home}}{{flee}}{{respawn}}.",
+    "who": {
+      "boss": "Typ: {{what}}, wytrzymałość bossa",
+      "tough": "Typ: {{what}}, duża wytrzymałość",
+      "fragile": "Typ: {{what}}, mała wytrzymałość",
+      "average": "Typ: {{what}}, średnia wytrzymałość"
+    },
+    "friendly": "{{what}} (sojusznik)",
+    "what": {
+      "infected": "zarażony",
+      "alien": "obcy",
+      "wildlife": "dzikie zwierzę",
+      "mechanical": "maszyna",
+      "boss": "boss",
+      "special": "specjalny",
+      "turret": "działko"
+    },
+    "speed": {
+      "fast": ", porusza się szybko",
+      "quick": ", porusza się żwawo",
+      "slow": ", porusza się wolno",
+      "verySlow": ", porusza się bardzo wolno"
+    },
+    "mood": {
+      "friendly": "jest po stronie graczy: strzela do stworów, które zauważy",
+      "anyone": "atakuje każdego, kogo zauważy",
+      "close": "atakuje każdego, kto podejdzie blisko",
+      "never": "nigdy nie zaczyna walki i ucieka przed ludźmi",
+      "back": "tylko się broni"
+    },
+    "melee": " (bije, obrażenia: {{damage}}, {{rate}})",
+    "ranged": " (strzela, obrażenia: {{damage}}, {{rate}}, zasięg do {{range}} jedn.)",
+    "rateOnce": "raz na sekundę",
+    "rateEvery": "co {{seconds}} s",
+    "rateTimes": "{{times}} razy na sekundę",
+    "home": {
+      "chase": "poluje na najbliższego wroga",
+      "guard": "pilnuje swojego miejsca ({{radius}} jedn.)",
+      "patrol": "patroluje trasę",
+      "wander": "wałęsa się, dopóki kogoś nie zauważy",
+      "flee": "trzyma się z dala od ludzi",
+      "idle": "stoi w miejscu, dopóki kogoś nie zauważy"
+    },
+    "flee": ", ucieka, gdy HP spadnie poniżej {{percent}}",
+    "respawn": ", wraca {{seconds}} s po śmierci"
+  },
+  "placed": {
+    "barnacleAbout": "Wisi pod sufitem z językiem opuszczonym do podłogi. Gracz, który wejdzie w język, zostaje wciągnięty i gryziony, dopóki ktoś go nie zestrzeli. Wraca co rundę.",
+    "barnacleHow": "Edytor map: „Rozgrywka > Komponenty > Stwory > Barnacle” albo encja ls_barnacle. Postaw go tuż pod sufitem.",
+    "creatureHow": "Edytor map: „Rozgrywka > Komponenty > Stwory > Stwór” z typem „{{display}}” albo encja ls_creature z typem {{name}}. Puste ustawienia biorą wartości z typu (edytuj typ powyżej)."
   }
 }

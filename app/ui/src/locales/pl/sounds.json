@@ -61,7 +61,18 @@
     "originalsBack": "Oryginalne dźwięki gry wrócą na miejsce.",
     "replacesGame": "Zastępuje dźwięki gry",
     "title": "Klasyczne paczki dźwięków",
-    "tracksDeleted": "Jej utwory zostaną skasowane."
+    "tracksDeleted": "Jej utwory zostaną skasowane.",
+    "about": {
+      "14773": "Sześć klipów Rammsteina po ok. 20 sekund (2010): po trzy na wygraną każdej drużyny. Ok. 0,5 MB każdy.",
+      "82836": "Sześć 8-sekundowych muzycznych akcentów, po trzy dla każdej drużyny. Ok. 0,3 MB każdy.",
+      "57946": "Pięć utworów niezwiązanych z drużyną, więc grają dla obu stron. Ok. 0,5 MB każdy.",
+      "90672": "Spiker w stylu Unreal Tournament. Zastępuje dźwięki Quake, które gra już ma, pod tymi samymi nazwami: first blood, double kill, killing spree, rampage, monster kill, godlike i headshot.",
+      "36543": "Zastępuje kwestie radia „Counter-Terrorists win” i „Terrorists win” muzyką końca rundy z CS:GO.",
+      "21823": "Zastępuje kwestię radia „Counter-Terrorists win” kwestią „SWAT team wins”.",
+      "25095": "Nowy głos dla komend radiowych (np. Go go go, Enemy spotted i Fire in the hole).",
+      "31143": "Komendy radiowe i gadanie botów z CS:GO. Duże pobranie (ok. 18 MB)."
+    },
+    "noQuakeFiles": "Twoja gra nie ma plików dźwięków Quake, które to zastępuje, więc może nie znaleźć nic do zainstalowania."
   },
   "packsNote": "Kilka wybranych dźwięków do Counter-Strike 1.6 z GameBanana. Wszystko, co zostanie zastąpione, trafia do kopii zapasowej, a usunięcie paczki to przywraca.",
   "packsNoteServer": "Kilka wybranych dźwięków do Counter-Strike 1.6 z GameBanana. Paczki, które zastępują dźwięki gry, zmieniają to, co słyszysz, więc trafiają do twojej gry; paczki z muzyką trafiają na ten serwer. Wszystko, co zostanie zastąpione, trafia do kopii zapasowej, a usunięcie paczki to przywraca.",

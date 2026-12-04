@@ -46,7 +46,9 @@
     "yes": "tak",
     "no": "nie",
     "suggests": "Autor trybu sugeruje {{min}}–{{max}}",
-    "reset": "Resetuj"
+    "reset": "Resetuj",
+    "limitsGroup": "Limity",
+    "limitHelp": "Limit dla wygody (domyślnie {{value}}). Wyższy może powodować lagi na serwerach z dużą liczbą graczy."
   },
   "job": {
     "downloading": "Pobieranie {{done}} z {{total}}",
@@ -119,6 +121,15 @@
       "bomb": "Paka",
       "questions": "Pytania",
       "fun": "Dla zabawy"
+    },
+    "lines": {
+      "moving": "idziemy b, rush a, split a, wszyscy mid, b powoli, fake b, cofamy się, pilnuj flanki, za mną, tradeuj mnie, chodź tu, czekaj tu, nvm",
+      "buying": "eco, force, full buy, niech ktoś kupi mi awp, rzuć mi aka, daj pakę",
+      "grenades": "flashnij mi, flash na long, smoke na mid, rzuć w nich HE",
+      "callouts": "dwóch long, awp mid, wszyscy na b, paka b, jeden short na strzała",
+      "bomb": "plant b, plantuj tu, idź defuse, gdzie paka",
+      "questions": "kasa?, jaka broń?, hp?, ile fragów?, masz kevlar?, ilu zostało?, gdzie oni są?, gdzie jesteś?, kto ma awp?, mają eco?",
+      "fun": "skacz, kucaj, sprayuj ścianę"
     }
   },
   "docs": {
@@ -126,7 +137,7 @@
     "docs": "Otwórz dokumentację w przeglądarce: {{what}}",
     "referenceLabel": "Opis",
     "docsLabel": "Dokumentacja",
-    "referenceStudio": "każdy node Game Mode Studio",
+    "referenceStudio": "każdy node Studia trybów gry",
     "referenceEditor": "narzędzia i klawisze edytora map (oraz jego encje)"
   },
   "discord": {
@@ -192,7 +203,12 @@
     "size": "{{size}} z {{max}} bajtów.",
     "sizeTooLong": "{{size}} z {{max}} bajtów. Gra ucina dłuższe strony, więc ją skróć albo hostuj jako stronę internetową.",
     "previewTitle": "Podgląd",
-    "sampleServer": "Piątkowe fragowanie"
+    "sampleServer": "Piątkowe fragowanie",
+    "starter": {
+      "greeting": "Witaj, {player}. Gramy: {mode} na mapie {map}.",
+      "rule": "Zakaz czitów i kampienia na spawnie",
+      "rtv": "Napisz <b>rtv</b>, żeby zagłosować na nową mapę"
+    }
   },
   "voice": {
     "unreachable": "Brak połączenia z aplikacją.",

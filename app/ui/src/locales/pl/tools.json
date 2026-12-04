@@ -76,15 +76,15 @@
       "blurb": "Buduj własne mapy z brushy, jak w Hammerze, w jednym widoku 3D."
     },
     "studio": {
-      "label": "Game Mode Studio",
+      "label": "Studio trybów gry",
       "blurb": "Zrób tryb gry z node'ów i kabli, potem przetestuj go z botami i patrz, jak działa."
     },
     "creatures": {
-      "label": "Creature Studio",
+      "label": "Studio stworów",
       "blurb": "Rób stwory, które tryby na ciebie napuszczają: zombie, obcych, działka i bossów, razem z ich falami."
     },
     "plugins": {
-      "label": "Plugin Studio",
+      "label": "Studio pluginów",
       "blurb": "Pisz pluginy AMX Mod X z podpowiedziami i dokumentacją, potem sprawdź je w grze jednym kliknięciem."
     },
     "doctor": {

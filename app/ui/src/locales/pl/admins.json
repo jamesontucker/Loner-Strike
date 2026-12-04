@@ -36,7 +36,7 @@
     "adminPowers": "Uprawnienia admina",
     "kickBanChangeMapsAnd": "Kick, ban, zmiana map i tak dalej. Zależą od samej roli; admini otwierają menu, wpisując amxmodmenu w konsoli.",
     "allowInEveryMode": "Pozwól w każdym trybie",
-    "doubleJumpRespawnNoclipAnd": "Podwójny skok, respawn, noclip i God mode są normalnie wyłączone w Zombie, Hide and Seek, Deathrun, Kreedz, Arenie noży, Base Builder, Soccer Jam, Paintball i Tour of Duty, gdzie psułyby grę.",
+    "doubleJumpRespawnNoclipAnd": "Podwójny skok, respawn, noclip i God mode są normalnie wyłączone w trybach: Zombie, Chowany, Deathrun, Kreedz, Arena noży, Base Builder, Soccer Jam, Paintball i Tour of Duty, gdzie psułyby grę.",
     "aPlayerCountsAsTheir": "Liczy się najwyższa rola gracza. Boty nigdy nie dostają umiejętności. Ty, host, liczysz się jako właściciel tylko wtedy, gdy w zakładce „VIP i wsparcie” włączysz „Ty też dostajesz bonusy”. Gracze mogą napisać <b>/vip</b> w grze, żeby zobaczyć, czego mogą używać.",
     "vip": "/vip",
     "whatSpawnGearGivesAnd": "Co daje sprzęt na spawnie i gdzie ludzie mogą wesprzeć twój serwer.",
@@ -62,7 +62,7 @@
     "aGreenTagInFront": "Zielony tag przed nickiem na czacie: [VIP], a dla ekipy ich rola ([MOD], [ADMIN], [OWNER]).",
     "youGetThePerksToo": "Ty też dostajesz bonusy",
     "asTheHostYoureCounted": "Jako host liczysz się jako właściciel, jeśli chodzi o sprzęt na spawnie i umiejętności wyżej.",
-    "toKeepThingsFairModes": "Dla uczciwej gry tryby takie jak Zombie, Hide and Seek, Deathrun, Kreedz i Arena noży pomijają bonusy na spawnie, a deathmatch i tryby z jedną bronią dają tylko kamizelkę i zestaw. Zmiany trafiają do działającej gry od razu; sprawdzenie trybu następuje na następnej mapie.",
+    "toKeepThingsFairModes": "Dla uczciwej gry tryby takie jak Zombie, Chowany, Deathrun, Kreedz i Arena noży pomijają bonusy na spawnie, a deathmatch i tryby z jedną bronią dają tylko kamizelkę i zestaw. Zmiany trafiają do działającej gry od razu; sprawdzenie trybu następuje na następnej mapie.",
     "removed": "Usunięto",
     "saved": "Zapisano"
   },

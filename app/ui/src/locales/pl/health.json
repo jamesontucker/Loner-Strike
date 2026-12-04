@@ -202,5 +202,10 @@
     "kills": "{{map}} z góry: skąd padały fragi",
     "unvisited": "{{map}} z góry: gdzie nikt nie chodził"
   },
-  "problems": "Problemy"
+  "problems": "Problemy",
+  "pluginErrorCount_one": "({{count}} błąd):",
+  "pluginErrorCount_few": "({{count}} błędy):",
+  "pluginErrorCount_many": "({{count}} błędów):",
+  "pluginErrorCount_other": "({{count}} błędu):",
+  "secs": "{{sec}} s"
 }
