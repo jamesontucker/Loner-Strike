@@ -15,6 +15,11 @@ whisper-rs = "0.16"
 opus = "0.4"
 regex = "1"
 
+# Play voice (ls-voice --mic): the host's microphone, in the Windows and Mac apps only (a Linux
+# server has none, and its build has no sound libraries)
+[target.'cfg(any(windows, target_os = "macos"))'.dependencies]
+cpal = "0.15"
+
 [profile.release]
 opt-level = 3
 lto = true

@@ -597,6 +597,14 @@
     "noNetwork": "这台电脑现在没有连接网络。",
     "portBusy": "另一个程序在用端口 {{port}}，可能是第二个 Loner-Strike。退出它，然后把“手机访问”关掉再打开。"
   },
+  "playvoice": {
+    "couldntSaveKey": "无法把按键说话的键保存到 userconfig.cfg（{{reason}}）。",
+    "didntStart": "语音没有启动（{{reason}}）。",
+    "keyCantBeBound": "游戏没法把这个键用来按键说话。换一个吧。",
+    "keyTaken": "这个键已被占用（开火，或 Loner-Strike 自己的菜单）。换一个吧。",
+    "noProgram": "这份 Loner-Strike 缺少语音程序。重新安装应用应该能解决。",
+    "stopped": "语音已停止（{{reason}}）。"
+  },
   "plugins": {
     "amxModXIsntInstalled": "这里还没有安装 AMX Mod X。请先安装基础内容。",
     "crossoverIsntInstalledInApplications": "“应用程序”里没有安装 CrossOver，所以无法编译插件。请改为添加它的 .amxx。",

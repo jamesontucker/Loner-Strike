@@ -70,6 +70,9 @@ pub struct Settings {
     /// the port AI agents connect to (None: 8029)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub mcp_port: Option<u16>,
+    /// Play voice: voice commands to the bots from the host's microphone (playvoice.rs)
+    #[serde(default)]
+    pub play_voice: crate::playvoice::Prefs,
 }
 
 /// A new phone access key.
@@ -877,6 +880,8 @@ async fn api_launch(State(st): State<Shared>, headers: HeaderMap, on: Option<axu
             return (StatusCode::OK, Json(json!({"error": e})));
         }
     }
+    // Play voice's push-to-talk key, in userconfig.cfg for this start
+    crate::playvoice::before_play(&g.dir);
     let appid = if g.name == "cstrike" { "10" } else { "80" };
     // the game's console goes to qconsole.log, so a crash can be looked into afterwards
     let mut game_args: Vec<String> = vec!["-condebug".into()];

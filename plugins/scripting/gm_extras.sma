@@ -171,6 +171,8 @@ public plugin_init()
 	set_task(10.0, "task_lslink_files", TASK_LINK_POLL + 1, _, _, "b")
 	// the bots' voice helper (ls-voice): its requests come as files too (no RCON echoed into the console log)
 	set_task(0.2, "task_lsvoice", TASK_LINK_POLL + 2, _, _, "b")
+	// Play voice's push to talk: the host's voice key says when it's held (cmd_ls_ptt)
+	register_clcmd("ls_ptt", "cmd_ls_ptt")
 	register_event("30", "ev_intermission", "a")
 	register_forward(FM_CmdStart, "fw_cmdstart")
 	// the game's own disconnect: not called on a map change (AMX Mod X's client_disconnected is)
@@ -847,9 +849,48 @@ voice_request(line[])
 		// plain words only: nothing that could end the command or start another
 		replace_all(words, charsmax(words), "^"", "")
 		replace_all(words, charsmax(words), ";", " ")
-		if (str_to_num(uid) > 0 && words[0])
-			server_cmd("gm_botchat_ask %d ^"%s^" team", str_to_num(uid), words)
+		// ("host": Play voice, the host's own microphone)
+		new who = equal(uid, "host") ? voice_host_userid() : str_to_num(uid)
+		if (who > 0 && words[0])
+			server_cmd("gm_botchat_ask %d ^"%s^" team", who, words)
 	}
+}
+
+// ---- Play voice (the app's microphone, playvoice.rs) -------------------------------------
+// In a game hosted from Play the engine has no voice feed, so the app listens to the host's
+// microphone itself (ls-voice --mic) and its lines come as "ask host <words>". With push to
+// talk, the host's voice key runs "ls_ptt 1" when pressed and "ls_ptt 0" when let go (an alias
+// the app writes into userconfig.cfg); that goes to lsvoice/ptt.txt for ls-voice. Only on a
+// listen server, only from the host, only while the folder is there (voice on).
+
+// the listen server's host, by userid (0: a dedicated server, or nobody in slot 1)
+voice_host_userid()
+{
+	if (is_dedicated_server() || !is_user_connected(1) || is_user_bot(1))
+		return 0
+	return get_user_userid(1)
+}
+
+public cmd_ls_ptt(id)
+{
+	if (id != 1 || is_dedicated_server())
+		return PLUGIN_HANDLED
+	new dir[160], path[180], tmp[180], arg[4]
+	formatex(dir, charsmax(dir), "%s/lsvoice", g_DataDir)
+	if (!dir_exists(dir))
+		return PLUGIN_HANDLED
+	read_argv(1, arg, charsmax(arg))
+	formatex(path, charsmax(path), "%s/ptt.txt", dir)
+	formatex(tmp, charsmax(tmp), "%s/ptt.txt.new", dir)
+	new f = fopen(tmp, "wt")
+	if (!f)
+		return PLUGIN_HANDLED
+	fprintf(f, "%d^n", str_to_num(arg) ? 1 : 0)
+	fclose(f)
+	if (file_exists(path))
+		delete_file(path)
+	rename_file(tmp, path, 1)
+	return PLUGIN_HANDLED
 }
 
 voice_status(const dir[])

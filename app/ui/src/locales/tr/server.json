@@ -597,6 +597,14 @@
     "noNetwork": "Bu bilgisayar şu an bir ağa bağlı değil.",
     "portBusy": "{{port}} portunu başka bir program kullanıyor, belki Loner-Strike'ın ikinci bir kopyası. Onu kapat, sonra Telefon erişimini kapatıp tekrar aç."
   },
+  "playvoice": {
+    "couldntSaveKey": "Bas konuş tuşu userconfig.cfg dosyasına kaydedilemedi ({{reason}}).",
+    "didntStart": "Ses başlamadı ({{reason}}).",
+    "keyCantBeBound": "Oyun bu tuşu bas konuş için kullanamaz. Başka bir tuş seç.",
+    "keyTaken": "Bu tuş dolu (ateş etme ya da Loner-Strike'ın menüleri). Başka bir tuş seç.",
+    "noProgram": "Bu Loner-Strike kopyasında ses programı yok. Uygulamayı yeniden kurmak bunu düzeltmeli.",
+    "stopped": "Ses durdu ({{reason}})."
+  },
   "plugins": {
     "amxModXIsntInstalled": "AMX Mod X burada henüz kurulu değil. Önce temelleri kur.",
     "crossoverIsntInstalledInApplications": "CrossOver, Uygulamalar klasöründe kurulu değil, bu yüzden plugin derlenemiyor. Onun yerine .amxx dosyasını ekle.",

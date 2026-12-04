@@ -1,0 +1,28 @@
+/* Bot voice commands in your own game (PlayVoice.tsx) */
+.play-voice { margin-top: 12px; }
+.play-voice .setting-line.toggle { gap: 12px; flex-wrap: wrap; }
+.pv-row { gap: 12px; flex-wrap: wrap; align-items: center; }
+.pv-row > div:first-child { flex: 1 1 260px; min-width: 0; }
+.pv-row .small-note { margin: 2px 0 0; }
+
+/* the listening light: steady while listening, bright and pulsing while it hears you */
+.pv-light { width: 10px; height: 10px; border-radius: 50%; flex: none; background: var(--ok); opacity: .55; box-shadow: 0 0 0 2px rgba(0, 0, 0, .25); }
+.pv-light.talk { opacity: 1; background: var(--signal); animation: pv-pulse 1s ease-in-out infinite; }
+@keyframes pv-pulse { 50% { box-shadow: 0 0 0 5px rgba(217, 207, 141, .25); } }
+@media (prefers-reduced-motion: reduce) { .pv-light.talk { animation: none; } }
+
+.pv-key { min-width: 112px; white-space: nowrap; }
+.pv-key.waiting { box-shadow: inset 0 0 0 2px var(--signal); }
+
+.pv-mic { display: flex; flex-direction: column; gap: 4px; flex: 1 1 260px; min-width: 0; }
+.pv-mic select { max-width: 100%; }
+.pv-level-box { gap: 8px; align-items: center; }
+
+/* the input level */
+.pv-meter { width: 140px; height: 10px; background: var(--bg); box-shadow: var(--sunken); border-radius: 2px; overflow: hidden; }
+.pv-meter > span { display: block; height: 100%; background: var(--ok); transition: width .12s linear; }
+.pv-meter.idle { opacity: .5; }
+
+.pv-heard { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; font-size: 15px; }
+.pv-heard ul { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.pv-heard li:first-child { color: var(--ok); }

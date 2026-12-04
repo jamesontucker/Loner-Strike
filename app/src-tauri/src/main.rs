@@ -35,6 +35,7 @@ mod mapcopy;
 mod modevote;
 mod notify;
 mod panel_api;
+mod playvoice; // voice commands to bots from the host's microphone in Play
 mod plugins;
 mod prefs;
 mod rcon;
@@ -160,6 +161,8 @@ fn main() {
             }
             // AI Conversation's llama-server: only while it's on and a game is hosted here
             smartchat::watch(state.clone());
+            // Play voice: the host's microphone, only while it's on and the game hosts a map
+            playvoice::watch(state.clone());
             // AI agents (MCP), if turned on in Settings
             mcp::start(&state);
             #[cfg(target_os = "macos")]
@@ -242,6 +245,7 @@ fn main() {
             // stop dedicated servers and close the router port when the app quits
             if let tauri::RunEvent::Exit = event {
                 smartchat::shutdown(&state_at_exit);
+                playvoice::stop_all();
                 // except the ones set to keep running (each server's own setting)
                 servers::stop_on_exit();
                 if connect::DIRECT.lock().map(|d| d.on).unwrap_or(false) {
@@ -307,6 +311,7 @@ fn fit_on_screen(window: &tauri::WebviewWindow) {
 /// On Windows the updater ends the app itself to run the installer, so the usual clean-up on
 /// quitting never runs: the same, first.
 pub fn before_update_exit() {
+    playvoice::stop_all();
     servers::stop_on_exit();
     if connect::DIRECT.lock().map(|d| d.on).unwrap_or(false) {
         connect::close_direct();

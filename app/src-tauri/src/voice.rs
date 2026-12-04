@@ -11,8 +11,9 @@
 //! each player's talking into text on this computer, and gives that to the bots as team chat
 //! through the server's console. Nothing is recorded or sent anywhere.
 //!
-//! Only dedicated servers: the engine's voice feed is in Loner-Strike's server engine, not in
-//! the game itself (playing from the game's own Play page).
+//! Dedicated servers here: the engine's voice feed is in Loner-Strike's server engine, not in
+//! the game itself. A game hosted from Play hears the host's microphone instead (playvoice.rs),
+//! with the same models and program.
 //!
 //! On a Linux server (a VPS) the app puts its Linux ls-voice there (shipped in the app, like
 //! ls-control) and the machine downloads the model itself; a systemd service runs it with the
@@ -63,11 +64,11 @@ fn dir() -> PathBuf {
     crate::localdata::dir("voice")
 }
 
-fn model() -> PathBuf {
+pub(crate) fn model() -> PathBuf {
     dir().join(MODEL_FILE)
 }
 
-fn intent_model() -> PathBuf {
+pub(crate) fn intent_model() -> PathBuf {
     dir().join(INTENT_FILE)
 }
 
@@ -79,7 +80,7 @@ pub fn installed() -> bool {
 
 /// A helper program for this computer: next to the app (bundled like playit's agent), or the
 /// repo's build in dev ("voice": ls-voice, "intent": ls-intent).
-fn program(base: &str, crate_dir: &str) -> Option<PathBuf> {
+pub(crate) fn program(base: &str, crate_dir: &str) -> Option<PathBuf> {
     let name = if cfg!(windows) { format!("{base}.exe") } else { base.to_string() };
     let mut places = sys::bundled_places(&name);
     if cfg!(debug_assertions) {
@@ -99,7 +100,7 @@ fn password_file(e: &Entry) -> PathBuf {
 
 /// Whisper's threads on this computer: a quarter of its cores, 2 to 8 (the game and its server
 /// share it; 2 on a big CPU made a short line take many seconds).
-fn threads() -> usize {
+pub(crate) fn threads() -> usize {
     let n = std::thread::available_parallelism().map(|n| n.get()).unwrap_or(4);
     (n / 4).clamp(2, 8)
 }
@@ -766,8 +767,15 @@ fn install() -> Result<(), String> {
     result
 }
 
+/// Installing now, how far (0..1), and why the last install stopped (Play voice's page).
+pub(crate) fn install_state() -> (bool, f64, Option<String>) {
+    (INSTALLING.lock().unwrap().is_some(), *PROGRESS.lock().unwrap(), INSTALL_ERROR.lock().unwrap().clone())
+}
+
 /// Removes the add-on: voice off on every server (stopped where it runs), the model deleted.
 fn uninstall() -> Result<(), String> {
+    // (Play voice too: it holds the model open on Windows)
+    crate::playvoice::stop_all();
     // (every server on this computer: a leftover holds the model files open on Windows)
     for e in servers::load().into_iter().filter(|e| e.remote.is_none()) {
         stop(&e);

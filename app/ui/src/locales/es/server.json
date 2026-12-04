@@ -649,6 +649,14 @@
     "noNetwork": "Esta computadora no está conectada a ninguna red ahora mismo.",
     "portBusy": "Otro programa está usando el puerto {{port}}, quizás una segunda copia de Loner-Strike. Ciérralo y luego desactiva y vuelve a activar el acceso desde el teléfono."
   },
+  "playvoice": {
+    "couldntSaveKey": "No se pudo guardar la tecla para hablar en userconfig.cfg ({{reason}}).",
+    "didntStart": "La voz no arrancó ({{reason}}).",
+    "keyCantBeBound": "El juego no puede usar esa tecla para pulsar para hablar. Elige otra.",
+    "keyTaken": "Esa tecla ya está ocupada (disparar, o los menús de Loner-Strike). Elige otra.",
+    "noProgram": "Esta copia de Loner-Strike no incluye el programa de voz. Reinstalar la app debería arreglarlo.",
+    "stopped": "La voz se detuvo ({{reason}})."
+  },
   "plugins": {
     "amxModXIsntInstalled": "AMX Mod X todavía no está instalado aquí. Primero instala lo básico.",
     "crossoverIsntInstalledInApplications": "CrossOver no está instalado en Aplicaciones, así que el plugin no se puede compilar. Agrega su .amxx en su lugar.",

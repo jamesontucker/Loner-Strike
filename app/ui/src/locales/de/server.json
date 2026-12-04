@@ -629,6 +629,14 @@
     "noNetwork": "Dieser Computer ist gerade in keinem Netzwerk.",
     "portBusy": "Ein anderes Programm nutzt Port {{port}}, vielleicht ein zweites Loner-Strike. Beende es und schalte dann den Handy-Zugriff aus und wieder ein."
   },
+  "playvoice": {
+    "couldntSaveKey": "Die Push-to-Talk-Taste konnte nicht in der userconfig.cfg gespeichert werden ({{reason}}).",
+    "didntStart": "Voice ist nicht gestartet ({{reason}}).",
+    "keyCantBeBound": "Diese Taste kann das Spiel nicht für Push-to-Talk nutzen. Nimm eine andere.",
+    "keyTaken": "Diese Taste ist schon belegt (Schießen oder die Menüs von Loner-Strike). Nimm eine andere.",
+    "noProgram": "In dieser Loner-Strike-Kopie fehlt das Sprachprogramm. Die App neu zu installieren sollte helfen.",
+    "stopped": "Voice wurde beendet ({{reason}})."
+  },
   "plugins": {
     "amxModXIsntInstalled": "AMX Mod X ist hier noch nicht installiert. Installier zuerst die Grundlagen.",
     "compilerDidntRun": "Der Compiler ist nicht gelaufen.",
