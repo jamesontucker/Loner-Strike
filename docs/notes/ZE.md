@@ -822,3 +822,56 @@ Brain ls-ze2 `3ef7479`, `1ceb098`:
   to z 0 at (383 1355), next to spawn-side spots. So the way exists; likely the flood's grid misses a narrow
   opening one way. The west -384 level (138 238) is walked to, but not joined to the hall.
 - New tests: `ls_mode ze links x y z`, climb-decision notes at `bot_ls_trace 2`.
+
+## Round 31: moon's first win, jurassic's rail, classic regression, merge readiness
+
+- moon_palace, why the escape went off with nobody saved: nobody was on the train when it left. The end hurt then
+  killed everyone (gm_ze logged 0 saved each time). The counting was fine.
+  - The escape door (`doorescape`) opens 15 s after `finalseq` and the train goes at 22.5 s, a 7.5 s window.
+  - A rider pressed the escape button itself to open the door, with the rest of the pack far off. The ride code's
+    "door shut, press its opener" did it, bypassing the pack's timing. Now that press is left to ZeRideGoTime.
+  - A lone waiter pressed after 20 s. Now 90 s (20 s once the clock is short).
+  - Riders at a door whose button was already pressed ran back to the button. Now they wait at the door.
+  - The presser sat out the rest of its 8 s off the ride, then got back as the train left. Now everyone is back on
+    rides at once after the press (LsRideBack).
+  - The front human waited three minutes for the pack 1,900 units from the train. A round's pack waiting is now
+    capped at 45 s.
+  - An escape ride gone slowly off and still close is chased. On moon the chasers fall into the trench behind it
+    and die on its hurt (`*91`), so this doesn't help there.
+  - Batches (25 min): v119 0/4 and 0/3 (3 escapes, 0 saved); v121 0/4 (no press, 2 clock-outs); v122 0/3
+    (1 escape); v123 0/4 (2 escapes, presser late twice); v124 **1/3, the first moon win** (one human rode the
+    train out). ls-ze2 `4beb2a8`, `0957498`. Off bits: `bot_ls_ze_off` 4096 (wait cap), 8192 (rush back).
+  - Still open: two of three rounds ran out the clock with the pack spread over the map (spawn hall ledges).
+- jurassic, the rail onto the bridge: at ZE nav load, a short link only a crouched body fits through gets its small
+  area marked crouch (`bot_ls_ze_off` 2048 off). Put at the ledge, humans crossed in 6 of 6 tries (3 of 4 before).
+  Marks: jurassic 3, moon 22, glacial_dp 2. In play (v123, 25 min) 0/3: humans stalled earlier, at the shelf and the
+  -576 floor below the steps, and none reached the bridge's east end. Needs more rounds.
+- Regression arm, glacial_dp (crouch marks and wait cap, v122): 2/15. Earlier v118 4/11; the map's spread is 2/24
+  to 8/16.
+- Classic regression, ls24 (main's brain) vs ls-ze2 (v122), 10 bots, 10 min a map:
+
+  | map | ls24 | ls-ze2 |
+  |---|---|---|
+  | de_dust2 | 8 rounds, 45 kills, moving 63%, 1 stuck spell | 8 rounds, 47 kills, 62%, 1 |
+  | de_inferno | 7, 44, 65%, 2 | 6, 37, 56%, 3 |
+  | de_train | 8, 45, 58%, 4 | 9, 53, 63%, 4 |
+  | cs_assault | 7, 41, 63%, 1 | 10, 56, 60%, 6 |
+
+  The stuck spells (still over 10 s in MoveTo) are all "stepping out" holds or bomb-site waits, none at the changed
+  ladders or a crate. ls24's own inferno run has a 79 s one. No shared-code side effect seen.
+- Merge readiness:
+  - ZE-only: `cs_bot_ls_ze.cpp` (escape reading, boosts, stair links and cuts, crouch marks, climbs, holds, presses,
+    pack), `cs_bot_ls_zombie.cpp`, and the LsZeOn-gated parts of attack, weapon, pathfind, moves, mapio and the ride
+    code (escape chase, door wait, ZE hold check).
+  - Shared: nav ladders (`nav_area.cpp`: square-ladder facing, top fallback; all modes, checked on stock maps);
+    `BotTouch` doesn't shoot a crate its path steps onto (all modes); rides on any mover (leg times at path speeds,
+    crouch boarding, sill hop, crouch-room floors); course learning opens the map's gates (DR/ZE learning); nav
+    learning changes only with `bot_ls_nav_drop`.
+  - Navs to ship (the bench versions tested): glacial_dp and glacial_1 (navfl6), HTC1 (navfl5), jurassic and safe
+    (navfl2), all flood-linked; blackmesa (nav12) and nuke (nav13) relearned, nuke still to get the flood-link pass;
+    atix, HTC2, keep, mario and moon as in raw/ (moon's is the boost nav under the todo.txt hold, which lifts when
+    ls-ze2 ships). Steps: files into raw/, sweep_list, `package.py`, `r2-navs.sh --dry-run`; upload only once the
+    brain ships.
+  - Test-only, off by default: `bot_ls_ze_off` 0, `bot_ls_ze_steps` 0, `bot_ls_fire_log` 0, `bot_ls_learn_dbg` "",
+    `bot_ls_nav_boost` 0; climb notes at `bot_ls_trace 2`; the `ls_mode ze` test commands (route, links, ladders,
+    flood, floodgaps, floodmove, gap, put, fire, ground, hop, pack, reach). `floodlink` is the nav-pack build step.
