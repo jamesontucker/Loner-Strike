@@ -12287,6 +12287,42 @@ bool:persona_check(bot, const said[], why[], len)
 				}
 		}
 	}
+	// asked its age, where it's from, its job or name: run 8 never saw the persona on its card, so it
+	// mostly answers with the game or the old "not telling"; only a line with the fact itself is kept
+	// (the written lines have it), until a model trained on personas (run 9)
+	new low[128]
+	copy(low, charsmax(low), said)
+	strtolower(low)
+	new sec[24]
+	copy(sec, charsmax(sec), g_AiSection[bot])
+	new bool:fact
+	if (equal(sec, "r_age"))
+		fact = contain(low, fmt("%d", age)) != -1
+	else if (equal(sec, "r_from") || equal(sec, "r_weather"))
+		fact = contain(low, city) != -1
+	else if (equal(sec, "r_job"))
+	{
+		new jl[32]
+		copy(jl, charsmax(jl), job)
+		strtolower(jl)
+		new w[16]
+		copyc(w, charsmax(w), jl, ' ')
+		fact = contain(low, w) != -1 || contain(low, "school") != -1 || contain(low, "work") != -1
+	}
+	else if (equal(sec, "r_irl_name"))
+	{
+		new nm[32]
+		model_name(bot, nm, charsmax(nm))
+		strtolower(nm)
+		fact = contain(low, nm) != -1
+	}
+	else
+		fact = true
+	if (!fact || (contain(low, "not telling") != -1 && bait_section(sec)))
+	{
+		copy(why, len, "offtopic")
+		return true
+	}
 	if (equal(g_AiSection[bot], "r_age"))
 	{
 		// any number a person would read as an age, other than its own
