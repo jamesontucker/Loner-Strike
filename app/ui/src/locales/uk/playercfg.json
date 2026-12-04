@@ -135,7 +135,7 @@
   "buyAwp": "Купити AWP",
   "buyDesertEagle": "Купити Desert Eagle",
   "buyArmorHelmet": "Купити броню й шолом",
-  "buyDefuseKit": "Купити дефьюз-кіт",
+  "buyDefuseKit": "Купити набір сапера",
   "counterTerrorists": "Лише для контртерористів.",
   "buyGrenades": "Купити гранати",
   "oneHeTwoFlashbangs": "Одна HE, дві флешки й смок.",
@@ -193,5 +193,6 @@
   "busy": {
     "saving": "Збереження…"
   },
-  "saved": "Збережено."
+  "saved": "Збережено.",
+  "seeThrough": "Напівпрозорий"
 }

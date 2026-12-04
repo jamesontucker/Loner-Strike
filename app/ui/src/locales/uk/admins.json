@@ -36,7 +36,7 @@
     "adminPowers": "Адмінські права",
     "kickBanChangeMapsAnd": "Кік, бан, зміна мап тощо. Визначається самою роллю; адміни відкривають меню командою amxmodmenu у консолі.",
     "allowInEveryMode": "Дозволити в усіх режимах",
-    "doubleJumpRespawnNoclipAnd": "Подвійний стрибок, відродження, noclip і режим бога зазвичай вимкнені в Zombie, Hide and Seek, Deathrun, Kreedz, Knife arena, Base Builder, Soccer Jam, Paintball і Tour of Duty, де вони зіпсували б гру.",
+    "doubleJumpRespawnNoclipAnd": "Подвійний стрибок, відродження, noclip і режим бога зазвичай вимкнені в Zombie, Хованках, Deathrun, Kreedz, Ножовій арені, Base Builder, SoccerJam, Paintball і Tour of Duty, де вони зіпсували б гру.",
     "aPlayerCountsAsTheir": "Гравець має можливості своєї найвищої ролі. Боти ніколи не отримують здібностей. Ти, хост, вважаєшся власником, лише якщо ввімкнено «Ти теж отримуєш привілеї» в «VIP і донати». Гравці можуть написати <b>/vip</b> у грі, щоб побачити, що їм доступно.",
     "vip": "/vip",
     "whatSpawnGearGivesAnd": "Що дає спорядження на спавні і де люди можуть підтримати твій сервер.",
@@ -48,7 +48,7 @@
     "save": "Зберегти",
     "freeArmorAndHelmet": "Безкоштовні броня й шолом",
     "everySpawn": "На кожному спавні.",
-    "defuseKit": "Дефьюз-кіт",
+    "defuseKit": "Набір сапера",
     "forVipsOnTheCt": "Для VIP за CT.",
     "freeGrenades": "Безкоштовні гранати",
     "heFlashAndSmokeEach": "HE, флешка й смок на кожному спавні.",
@@ -62,7 +62,7 @@
     "aGreenTagInFront": "Зелений тег перед іменем у чаті: [VIP], а для команди сервера — роль ([MOD], [ADMIN], [OWNER]).",
     "youGetThePerksToo": "Ти теж отримуєш привілеї",
     "asTheHostYoureCounted": "Як хост ти вважаєшся власником щодо спорядження на спавні й здібностей вище.",
-    "toKeepThingsFairModes": "Заради чесності режими на кшталт Zombie, Hide and Seek, Deathrun, Kreedz і Knife arena пропускають привілеї на спавні, а deathmatch і режими з однією зброєю дають лише броню й кіт. Зміни одразу доходять до запущеної гри; перевірка режиму відбувається з наступною мапою.",
+    "toKeepThingsFairModes": "Заради чесності режими на кшталт Zombie, Хованки, Deathrun, Kreedz і Ножова арена пропускають привілеї на спавні, а Deathmatch і режими з однією зброєю дають лише броню й набір сапера. Зміни одразу доходять до запущеної гри; перевірка режиму відбувається з наступною мапою.",
     "removed": "Вилучено",
     "saved": "Збережено"
   },
@@ -191,7 +191,7 @@
     "moderator": "Модератор"
   },
   "abilities": {
-    "theArmorDefuseKitGrenades": "Броня, дефьюз-кіт, гранати й гроші, налаштовані в «VIP і донати».",
+    "theArmorDefuseKitGrenades": "Броня, набір сапера, гранати й гроші, налаштовані в «VIP і донати».",
     "givenAutomatically": "Видається автоматично",
     "shootsARopeAndPulls": "Вистрілює мотузку й підтягує гравця туди, куди він цілиться.",
     "bindAKeyToHook": "Признач клавішу на +hook",

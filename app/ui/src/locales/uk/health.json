@@ -202,5 +202,10 @@
     "kills": "{{map}} згори: звідки вбивали",
     "unvisited": "{{map}} згори: куди ніхто не ходив"
   },
-  "problems": "Проблеми"
+  "problems": "Проблеми",
+  "pluginErrorCount_one": "({{count}} помилка):",
+  "pluginErrorCount_few": "({{count}} помилки):",
+  "pluginErrorCount_many": "({{count}} помилок):",
+  "pluginErrorCount_other": "({{count}} помилки):",
+  "secs": "{{sec}} с"
 }
