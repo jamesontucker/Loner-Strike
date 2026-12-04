@@ -98,3 +98,85 @@ Sims on the test bench, server B only, files in ~/sim/vehsnap (B backed up there
 ## Round 3: Zombie Escape escapes
 Moved to docs/notes/ZE.md (branch ze-escape, brain ls-ze2): the shipped ZE maps one by one, what was fixed, the
 win counts before and after, what each map still runs into and the relearned navs.
+
+## Round 4: vehicle combat and mounted guns (1.1.1)
+Brain branch `veh-combat` (worktree ~/regamedll-vc, off ls24), app branch `veh-combat` (worktree ~/loner-strike-vc, off main).
+Sims on jameson_pc, WSL `ls-train`, in a private copy of the soak server (~/vc/srv, run.sh / rungdb.sh, port 27125).
+
+### What "Crazy Tank" is
+NIPPER's Crazy Vehicle Pack maps (crazytank, crazytank_x, supercrazytank, as_crazytank*, de_crazytank, xmas_crazytank,
+ow_cc_crazytank; on the user's servers, not in the repo). The drivable tanks are plain func_vehicles with no gun; the
+"mounted guns" are the maps' func_tank (.30 cal machine guns, 20 dmg, 8 rounds/s, +-90 deg) and func_tankmortar (the
+cannon, 200 dmg, one shot every ~3 s) used through func_tankcontrols. crazytank_x, de_crazytank and xmas_crazytank have
+the cannon; crazytank and supercrazytank only machine guns. crazy*/supercrazy*/megacrazy* names now suggest Fun.
+
+### Game side (`dlls/ls_vehicles.cpp`, mp_ls_vehicles 1; 0 plays as stock)
+- Rams: each think of a moving func_vehicle, anyone in its sweep ahead (behind when backing up) closing faster than 120 u/s
+  takes (closing - 100) x 0.3 x mass (kart 0.5, car 1, tank 1.5; max 200) and is thrown; the driver is the attacker, so
+  team damage follows mp_friendlyfire. Into another vehicle: both vehicles hurt, the people in the one hit jolted (max 60).
+  Pinned (the stock Blocked, a flat 150 before): speed x 0.25 x mass every 0.3 s, at least 5.
+- Vehicles have health by footprint (kart 250, car ~800, tank ~1800); bullets do a quarter to a big armored one, blasts and
+  rams 1.5x; at 0 a blast (hurts who's on or beside it), the driver thrown out, smoke, can't be driven till the round restarts.
+- Mounted guns: a machine gun has a belt (mp_ls_mounted_belt 60) and a reload (mp_ls_mounted_reload 3.5 s, R reloads early);
+  a cannon reloads between shots (at least 2.5 s). The gunner sees "Gun: 47 / 60" / "reloading 2.1" / "Cannon: ready".
+- Shooting from vehicles needed nothing: the stock game lets drivers and riders fire (only func_tank control blocks weapons).
+  Drivers have standing accuracy (their velocity is zeroed); left as is.
+- `ls_veh`: every vehicle's health and the counts (rams, teammates rammed, ram kills, vehicle rams, pins, wrecks, gun shots).
+
+### Brain side (`cs_bot_ls_ride.cpp`, bot_ls_vcombat 1)
+- At the wheel (every 0.3 s): drives off when hurt (hp under 30-55 by aggression) or outnumbered (foes >= friends + 2-4);
+  a run at someone on foot when the way is open (traced at the vehicle's width), level, within 1100 u, nobody of its own
+  near the line (35-95% by aggression), flat out once lined up, called off if a teammate steps in; out to fight when
+  someone's close (350-650 u by aggression) and it's slow, or it's stuck/falling apart under fire; back in once the
+  fight's over (5 s without seeing anyone, vehicle free, within 1500 u).
+- On foot (every 0.5 s): into a free vehicle within 450 u to get away when hurt; within 500 u (and under 40% of the
+  distance) to chase someone gone out of sight 1-6 s and over 700 u off; onto a free mounted gun within 900 u whose arc
+  covers where the enemy was (the patient more often); off it after 12-22 s with nothing in its arc, someone close outside
+  it, or shot from outside it. On the gun: aim led a little (a cannon at the feet), bursts, fires only lined up, nobody
+  of its own in the line, not while reloading.
+- Driving: its own team on foot ahead are obstacles (round them, else brake); wrecked vehicles are never taken.
+- Aim (SetAimOffset): error x (1 + own vehicle speed / 300, +0.5 at the wheel, + target's vehicle speed / 450), max x4.
+- Tests: `ls_ride gun [n]` sends n bots to the nearest free guns (`ls_ride drive [n]` as before); `ls_ride stats` has the
+  fight and gun counts.
+- Modes: Fun turns both on; Racing has bot_ls_vcombat 1 and gm_race sets mp_ls_vehicles from gm_race_pvp (a plain race
+  keeps bumps harmless and karts whole); base.cfg sets both 0, so classic and every other mode play as before.
+
+### Sim numbers (jameson_pc WSL, Fun rules, 12 bots, 10 min a run; `ls_ride drive 4` and `ls_ride gun 2` sent every
+minute so there's driving to measure; logs in ~/loner-strike-sim/vc/runs.tgz)
+| | crazytank (t9) | de_crazytank (t10) |
+|---|---|---|
+| drives / failed get-ins | 16 / 27 | 8 / 7 |
+| in a fight at the wheel | 5 s (trigger down 2 s) | 3 s (0 s) |
+| out to fight / back in | 3 (all "falling apart") / 0 | 1 (stuck) / 1 |
+| drove off hurt or outnumbered | 1 | 3 |
+| chases (on foot into a vehicle, or a driver going after someone) | 1 | 6 |
+| escapes into a vehicle | 0 | 0 |
+| deliberate rams | 0 | 0 |
+| rams on people (game side) | 0 | 4, all teammates, 0 hp (friendly fire off) |
+| vehicle into vehicle / wrecks | 19 / 3 | 0 / 1 |
+| mounted guns manned / gave up getting there / time on them | 2 / 9 / 10 s | 3 / 28 / 25 s |
+| gun shots (bot thinks with the trigger down) / gun kills | 1 / 0 | 118 / 1 ("tank") |
+| crashes, server hangs | 0 | 0 |
+Earlier runs: de_crazytank t6 had 4 kills with the guns in 10 min (one bot on the cannon side); the crazytank runs
+before the "tall vehicle" fix had no tank drives at all (FreeVehicle measured from a vehicle's top: a 210 u tank was
+never "near").
+
+### What the sims showed, and what's left
+- Fixed on the way: the gun phases ran into the ride code's mover lookup with no mover (a crash on -1, found with gdb in
+  WSL); bots lost the gun by drifting 30 u (now held on the spot); the use key didn't let go (DetachTank now); guns with
+  no nav at their controls are skipped, a gun two bots fail to reach is left 90 s; func_vehicles under 40 u wide (the
+  motorbikes) weren't read as vehicles at all; tall vehicles were never "near"; a person running into a slow vehicle
+  counted as a ram (now the vehicle's own speed, at least 150 u/s).
+- Fights at the wheel are rare: bots drive to random far spots, and on these maps fights mostly happen elsewhere. The
+  "going after them" chase helps a little (6 on de_crazytank). Deliberate rams: none in 40 min of sims - RamWorth (open
+  ground traced at the vehicle's width, level, 180-1100 u) almost never holds on these cluttered maps. Next: a looser
+  check (the nav path's straightness instead of three traces), and rams from chases.
+- Teammates still get rammed from behind by a driver catching them up (jeep, 150-180 closing). Harmless with friendly
+  fire off, a real mistake with it on: the team-avoidance in LsRideDrive needs a look (likely the reach is too short at
+  jeep speed, 550).
+- Getting to mounted guns fails most of the time (28 of 31 on de_crazytank): most of the controls stand on towers reached
+  by ladders, and the path stops short. Test sends from up to 4000 u inflate this (the real pick is within 900 u).
+- Getting in fails often too (27 of 43 on crazytank, mostly the motorbikes: "on its controls 0"), as in round 1.
+- crazytank_x (the cannon map) has no nav here; not simmed. Escapes into a vehicle (hurt, a free one within 450 u) never
+  came up.
+- Not done: bots as passengers (riding a teammate's vehicle to shoot from it); humans already can.
