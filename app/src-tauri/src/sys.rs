@@ -223,6 +223,35 @@ pub fn quiet_crash_dialogs() {
     }
 }
 
+/// Windows: the app's own standard handles (its output and error, when it was started with them
+/// sent to a file or a pipe: a script, `tauri dev`) aren't handed down to the programs it starts.
+/// Windows gives a child every handle that can be inherited, and a server kept running after the
+/// app closes held them for as long as it ran: the file stayed locked, so the next start of the
+/// app with the same output file failed before the app even ran, and a pipe never reached its
+/// end (Windows 10, 2026-12-03). A child that's meant to share them still gets them: Rust passes
+/// it copies made for it.
+pub fn keep_std_handles() {
+    #[cfg(windows)]
+    {
+        use windows_sys::Win32::Foundation::{SetHandleInformation, HANDLE_FLAG_INHERIT};
+        #[link(name = "kernel32")]
+        extern "system" {
+            fn GetStdHandle(which: u32) -> *mut std::ffi::c_void;
+        }
+        // STD_INPUT_HANDLE, STD_OUTPUT_HANDLE, STD_ERROR_HANDLE
+        for which in [-10i32 as u32, -11i32 as u32, -12i32 as u32] {
+            // (SAFETY: GetStdHandle returns this process's own handle or null/-1; only the
+            // inherit flag of a real one is changed)
+            unsafe {
+                let h = GetStdHandle(which);
+                if !h.is_null() && h as isize != -1 {
+                    SetHandleInformation(h as _, HANDLE_FLAG_INHERIT, 0);
+                }
+            }
+        }
+    }
+}
+
 /// A UDP port nothing holds: tried on every address and, when the server binds one, on that
 /// address too (on Windows a bind to all addresses can succeed while another program holds the
 /// port on one of them).

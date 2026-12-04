@@ -44,6 +44,7 @@ pub(crate) const HLDS: &str = if crate::gamebin::LINUX { "hlds_linux" } else { "
 /// (LD_LIBRARY_PATH, as hlds_run sets it) and Steam's steamclient.so in ~/.steam/sdk32.
 pub(crate) fn hlds_command(kind: &str, bottle: Option<&str>, dir: &Path, game: &str, quiet_wine: bool) -> Result<std::process::Command, String> {
     let hlds = hlds_in(dir);
+    steam_appid_file(dir, game);
     if kind == "crossover" {
         let mut c = sys::command(CROSSOVER_WINE);
         let win = windows_path(&hlds).ok_or("The server has to be inside the game's CrossOver bottle.")?;
@@ -62,7 +63,6 @@ pub(crate) fn hlds_command(kind: &str, bottle: Option<&str>, dir: &Path, game: &
             }
         }
         linux_steamclient();
-        steam_appid_file(dir, game);
         let mut c = sys::command(&hlds);
         let mut libs = vec![dir.to_path_buf()];
         if let Some(old) = std::env::var_os("LD_LIBRARY_PATH") {
@@ -74,17 +74,15 @@ pub(crate) fn hlds_command(kind: &str, bottle: Option<&str>, dir: &Path, game: &
         return Ok(c);
     }
     #[allow(unreachable_code)]
-    {
-        let _ = game;
-        Ok(sys::command(&hlds))
-    }
+    Ok(sys::command(&hlds))
 }
 
-/// The game's Steam app id in steam_appid.txt next to the Linux server, before it starts. The
-/// engine writes it itself, but only once Steam has already been asked: without one there the
-/// first start of every new server folder ends "Unable to initialize Steam." and crashes (the
-/// next start works). Seen on Ubuntu 22.04 and SteamOS 3.9, 2026-11-24.
-#[cfg(target_os = "linux")]
+/// The game's Steam app id in steam_appid.txt next to the server, before it starts. The engine
+/// writes it itself, but only once Steam has already been asked: without one there the first
+/// start of every new server folder ends "Unable to initialize Steam." and the next start works.
+/// On Linux it crashes (Ubuntu 22.04 and SteamOS 3.9, 2026-11-24); Windows' hlds.exe (and the
+/// Mac's, under CrossOver) shows a "Fatal error - Dedicated server" box and sits behind it until
+/// it's ended, which the freeze watcher only did two minutes later (Windows 10, 2026-12-03).
 fn steam_appid_file(dir: &Path, game: &str) {
     let id = if game == "czero" { "80" } else { "10" };
     let p = dir.join("steam_appid.txt");
@@ -2700,14 +2698,8 @@ fn spawn(e: &Entry) -> Result<Child, String> {
     // it may come up with other plugins: its console suggestions are asked for again
     crate::consolehints::forget(&e.id);
     let log = std::fs::File::create(e.dir.join("loner-strike-server.log")).map_err(|err| err.to_string())?;
-    let mut cmd = if e.kind == "crossover" {
-        let mut c = sys::command(CROSSOVER_WINE);
-        let win = windows_path(&e.hlds()).ok_or("The server has to be inside a CrossOver bottle's C: drive.")?;
-        c.arg("--bottle").arg(e.bottle.as_deref().unwrap_or("Steam")).arg(win);
-        c
-    } else {
-        hlds_command(&e.kind, None, &e.dir, &e.game, false)?
-    };
+    // (steam_appid.txt is written here too, before the first start)
+    let mut cmd = hlds_command(&e.kind, e.bottle.as_deref(), &e.dir, &e.game, false)?;
     cmd.args(launch_args(e))
         .current_dir(&e.dir)
         .stdin(Stdio::null())
