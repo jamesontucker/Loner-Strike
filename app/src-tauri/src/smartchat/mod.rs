@@ -78,25 +78,37 @@ struct Download {
     total: u64,
     done: bool,
     error: Option<String>,
+    /// what to switch on once it's downloaded: "play" (your own game) or a local server's id
+    /// (the switch turned on before the model was there)
+    turn_on: Vec<String>,
 }
 
 static DOWNLOAD: Mutex<Option<Download>> = Mutex::new(None);
 
 fn download_json() -> Value {
     match DOWNLOAD.lock().unwrap_or_else(|e| e.into_inner()).as_ref() {
-        Some(d) => json!({"id": d.id, "percent": if d.total > 0 { (d.got * 100 / d.total).min(100) } else { 0 }, "done": d.done, "error": d.error}),
+        Some(d) => json!({"id": d.id, "percent": if d.total > 0 { (d.got * 100 / d.total).min(100) } else { 0 }, "got": d.got, "total": d.total,
+                          "done": d.done, "error": d.error, "turn_on": d.turn_on}),
         None => Value::Null,
     }
 }
 
-fn start_download(m: &'static Model) -> Result<(), String> {
+/// Downloads `m` (and llama.cpp) in the background; `turn_on` is switched on when it's done.
+/// Asked again while the same model is downloading, it only adds `turn_on` to that download.
+fn start_download(m: &'static Model, turn_on: Option<String>) -> Result<(), String> {
     {
         let mut d = DOWNLOAD.lock().unwrap_or_else(|e| e.into_inner());
-        if d.as_ref().is_some_and(|d| !d.done) {
-            return Err(crate::i18n::Msg::new("smartchat.anotherDownloadIsStillGoing", "Another download is still going. Try again when it's done.").en().into());
+        if let Some(x) = d.as_mut().filter(|d| !d.done) {
+            if x.id != m.id {
+                return Err(crate::i18n::Msg::new("smartchat.anotherDownloadIsStillGoing", "Another download is still going. Try again when it's done.").en().into());
+            }
+            if let Some(t) = turn_on.filter(|t| !x.turn_on.contains(t)) {
+                x.turn_on.push(t);
+            }
+            return Ok(());
         }
         let rt = if runtime::server_exe().is_some() { 0 } else { catalog::runtime().map(|r| r.size).unwrap_or(0) };
-        *d = Some(Download { id: m.id.into(), got: 0, total: m.size + rt, done: false, error: None });
+        *d = Some(Download { id: m.id.into(), got: 0, total: m.size + rt, done: false, error: None, turn_on: turn_on.into_iter().collect() });
     }
     std::thread::spawn(move || {
         let set = |f: &dyn Fn(&mut Download)| {
@@ -117,13 +129,27 @@ fn start_download(m: &'static Model) -> Result<(), String> {
             d.got = if result.is_ok() { d.total } else { d.got };
             d.error = result.clone().err();
         });
-        // the first model downloaded is the one used
+        // the first model downloaded is the one used, and what waited for it is switched on
+        // (the watch loop starts it from there)
         if result.is_ok() {
+            let turn_on = DOWNLOAD.lock().unwrap_or_else(|e| e.into_inner()).as_ref().map(|d| d.turn_on.clone()).unwrap_or_default();
             edit_settings(|s| {
                 if !runtime::has_model(catalog::picked(s.smart_chat_model.as_deref())) {
                     s.smart_chat_model = Some(m.id.into());
                 }
+                if turn_on.iter().any(|t| t == "play") {
+                    s.smart_chat = true;
+                }
             });
+            let servers: Vec<String> = turn_on.into_iter().filter(|t| t != "play").collect();
+            if !servers.is_empty() {
+                let _ = crate::servers::edit(|l| {
+                    for x in l.iter_mut().filter(|x| x.remote.is_none() && servers.contains(&x.id)) {
+                        x.chatty.enabled = true;
+                    }
+                });
+            }
+            with_run(|r| r.failed = None);
         }
     });
     Ok(())
@@ -131,9 +157,14 @@ fn start_download(m: &'static Model) -> Result<(), String> {
 
 // ---- running llama-server -----------------------------------------------------------
 
+/// The model the feature uses, downloaded or not (only Loner-Strike's own one is offered).
+pub(crate) fn picked_model() -> &'static Model {
+    catalog::picked(load_settings().smart_chat_model.as_deref())
+}
+
 /// The model the feature uses: the chosen one, if it's downloaded.
 pub(crate) fn chosen() -> Option<&'static Model> {
-    Some(catalog::picked(load_settings().smart_chat_model.as_deref())).filter(|m| runtime::has_model(m))
+    Some(picked_model()).filter(|m| runtime::has_model(m))
 }
 
 type Hosted = Vec<(String, std::sync::Arc<crate::game::Game>)>;
@@ -212,7 +243,7 @@ pub fn tick(st: &Shared) {
                 if s.healthy() {
                     r.ready = true;
                 } else if r.started.is_some_and(|t| t.elapsed() > LOAD_TIMEOUT) {
-                    r.failed = Some((s.model.id.into(), "The model took too long to load. Try a smaller one.".into()));
+                    r.failed = Some((s.model.id.into(), "The model took too long to load.".into()));
                     if let Some(s) = r.server.take() {
                         s.stop();
                     }
@@ -222,7 +253,7 @@ pub fn tick(st: &Shared) {
         if let (None, Some(m)) = (&r.server, want) {
             if r.failed.is_none() {
                 let slots = runtime::trained_slots(bot_count(&games));
-                match exe.as_ref().ok_or_else(|| "llama.cpp isn't downloaded. Download a model again.".to_string()).and_then(|e| runtime::Server::start(e, m, slots)) {
+                match exe.as_ref().ok_or_else(|| "llama.cpp isn't downloaded. Download the model again.".to_string()).and_then(|e| runtime::Server::start(e, m, slots)) {
                     Ok(s) => {
                         r.server = Some(s);
                         r.started = Some(Instant::now());
@@ -560,15 +591,35 @@ struct IdReq {
     id: String,
 }
 
-async fn api_download(headers: HeaderMap, on: Option<axum::Extension<crate::server::OnComputer>>, phone: Option<axum::Extension<crate::server::OnPhone>>, Json(req): Json<IdReq>) -> (StatusCode, Json<Value>) {
+#[derive(Deserialize)]
+struct DownloadReq {
+    /// the model (the one in use when left out)
+    #[serde(default)]
+    id: Option<String>,
+    /// switched on once it's downloaded: "play" or a server on this computer
+    #[serde(default)]
+    turn_on: Option<String>,
+}
+
+async fn api_download(headers: HeaderMap, on: Option<axum::Extension<crate::server::OnComputer>>, phone: Option<axum::Extension<crate::server::OnPhone>>, Json(req): Json<DownloadReq>) -> (StatusCode, Json<Value>) {
     if !from_panel(&headers) || !crate::server::owner(&on, &phone) {
         return forbidden();
     }
-    let Some(m) = catalog::model(&req.id) else { return (StatusCode::OK, Json(json!({"error": crate::i18n::Msg::new("smartchat.modelIsntList", "That model isn't in the list.").en()}))) };
+    let m = match req.id.as_deref() {
+        Some(id) => catalog::model(id),
+        None => Some(picked_model()),
+    };
+    let Some(m) = m else { return (StatusCode::OK, Json(json!({"error": crate::i18n::Msg::new("smartchat.modelIsntList", "That model isn't in the list.").en()}))) };
     if catalog::runtime().is_none() {
         return (StatusCode::OK, Json(json!({"error": crate::i18n::Msg::new("smartchat.smarterChatDoesntRun", "AI Conversation doesn't run on this kind of computer yet.").en()})));
     }
-    match start_download(m) {
+    // (only your own game or a dedicated server on this computer: a Linux server gets its own copy)
+    if let Some(t) = req.turn_on.as_deref().filter(|t| *t != "play") {
+        if !crate::servers::load().iter().any(|e| e.id == t && e.remote.is_none()) {
+            return (StatusCode::OK, Json(json!({"error": crate::i18n::Msg::new("smartchat.noSuchServer", "No such server.").en()})));
+        }
+    }
+    match start_download(m, req.turn_on) {
         Ok(()) => (StatusCode::OK, Json(json!({"ok": true}))),
         Err(e) => (StatusCode::OK, Json(json!({"error": e}))),
     }

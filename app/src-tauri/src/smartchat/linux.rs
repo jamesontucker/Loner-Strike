@@ -111,7 +111,10 @@ fi
 {libs}M="$D/{file}"
 if [ "$(sha256sum "$M" 2>/dev/null | cut -c1-64)" != "{sha}" ]; then
   echo "@@STEP model"
-  curl -fsSL --retry 3 -o "$M.part" "{url}" || fail "Couldn't download the chat model."
+  # (in the background, so the app can show how far it got: @@PCT every second)
+  rm -f "$M.part"; curl -fsSL --retry 3 -o "$M.part" "{url}" & CP=$!
+  while kill -0 "$CP" 2>/dev/null; do echo "@@PCT $(( $(stat -c %s "$M.part" 2>/dev/null || echo 0) * 100 / {size} ))"; sleep 1; done
+  wait "$CP" || fail "Couldn't download the chat model."
   [ "$(sha256sum "$M.part" | cut -c1-64)" = "{sha}" ] || {{ rm -f "$M.part"; fail "The chat model didn't download whole."; }}
   mv -f "$M.part" "$M"
 fi
@@ -191,6 +194,7 @@ echo "@@STEP ready"
         file = format!("{}.gguf", m.id),
         sha = m.sha256,
         url = m.url,
+        size = m.size.max(1),
         rev = UNIT_REV,
         id = e.id,
         wait = HEALTH_WAIT_S,
@@ -245,12 +249,58 @@ pub fn remove_sh(id: &str) -> String {
     format!("sudo systemctl disable --now {u} >/dev/null 2>&1; sudo rm -f /etc/systemd/system/{u}.service; ")
 }
 
+/// A Linux server's setup while it runs (the on- or off-step), for its Bots tab: the step the
+/// script is on ("connect", "llama", "libs", "model", "start", "off") and the model download's
+/// percent. When it failed, why (until the next try). Kept apart from the SSH status check,
+/// which would wait for the setup's connection.
+#[derive(Clone, Default)]
+struct Setup {
+    on: bool,
+    step: String,
+    percent: Option<u8>,
+    done: bool,
+    error: Option<String>,
+}
+
+static SETUP: std::sync::Mutex<Option<std::collections::HashMap<String, Setup>>> = std::sync::Mutex::new(None);
+
+fn with_setup<T>(f: impl FnOnce(&mut std::collections::HashMap<String, Setup>) -> T) -> T {
+    let mut g = SETUP.lock().unwrap_or_else(|e| e.into_inner());
+    f(g.get_or_insert_with(Default::default))
+}
+
+fn setup_json(id: &str) -> Value {
+    with_setup(|m| match m.get(id) {
+        Some(s) if !s.done => json!({"on": s.on, "step": s.step, "percent": s.percent}),
+        _ => Value::Null,
+    })
+}
+
+fn setup_error(id: &str) -> Option<String> {
+    with_setup(|m| m.get(id).and_then(|s| s.error.clone()))
+}
+
 fn apply(e: &Entry, on: bool) -> Result<(), String> {
     let r = e.remote.as_ref().ok_or_else(|| crate::i18n::Msg::new("smartchat.linuxOnlyRemote", "That server is on this computer: it uses this computer's AI Conversation.").en())?;
     let mut last = String::new();
+    let id = e.id.clone();
     let code = remote::exec_stream(r, "bash -s", remote_sh(e, on).as_bytes(), |l| {
         if let Some(why) = l.strip_prefix("@@FAIL ") {
             last = why.to_string();
+        } else if let Some(step) = l.strip_prefix("@@STEP ") {
+            let step = step.trim().to_string();
+            with_setup(|m| {
+                if let Some(s) = m.get_mut(&id) {
+                    s.step = step;
+                    s.percent = None;
+                }
+            });
+        } else if let Some(pct) = l.strip_prefix("@@PCT ").and_then(|v| v.trim().parse::<u64>().ok()) {
+            with_setup(|m| {
+                if let Some(s) = m.get_mut(&id) {
+                    s.percent = Some(pct.min(100) as u8);
+                }
+            });
         } else if !l.starts_with("@@") && !l.trim().is_empty() {
             last = l.trim().to_string();
         }
@@ -306,13 +356,25 @@ fn known_failure(why: &str) -> Option<String> {
 fn status(e: &Entry) -> Value {
     if e.remote.is_none() {
         // on this computer: the app's own llama-server, with the model chosen on the Bots page
+        // (the model and its download are /api/smartchat's: one copy on this computer, shared
+        // with your game and the other local servers)
         let chosen = super::chosen();
         return json!({"enabled": e.chatty.enabled, "linux": false, "supported": catalog::runtime().is_some(),
                       "model": chosen.map(|m| m.name), "model_size": chosen.map(|m| m.size),
                       "status": super::status_json(), "running": crate::servers::running(&e.id)});
     }
-    let running = e.remote.as_ref().filter(|_| e.chatty.enabled).and_then(|r| remote::exec_quick(r, &format!("systemctl is-active {} 2>/dev/null", unit(&e.id))).ok()).is_some_and(|(_, o)| o.trim() == "active");
-    json!({"enabled": e.chatty.enabled, "linux": true, "running": running, "slots": slots(e), "port": port(e), "model": model().name, "model_size": model().size})
+    let base = json!({"enabled": e.chatty.enabled, "linux": true, "slots": slots(e), "port": port(e), "model": model().name, "model_size": model().size,
+                      "credit": model().credit, "page": model().page,
+                      // (an object, so its "error" gets its translation key like any reply's)
+                      "setup_failed": setup_error(&e.id).map(|why| json!({"error": why}))});
+    // being set up: its step, without asking the machine (the setup holds its connection)
+    let setup = setup_json(&e.id);
+    let running = setup.is_null()
+        && e.remote.as_ref().filter(|_| e.chatty.enabled).and_then(|r| remote::exec_quick(r, &format!("systemctl is-active {} 2>/dev/null", unit(&e.id))).ok()).is_some_and(|(_, o)| o.trim() == "active");
+    let mut v = base;
+    v["running"] = json!(running);
+    v["setup"] = setup;
+    v
 }
 
 #[derive(Deserialize)]
@@ -345,7 +407,24 @@ async fn api_save(State(st): State<Shared>, UrlPath(id): UrlPath<String>, header
         // (a Linux server's machine first: if it can't be reached nothing changes, and trying
         // again works; a server on this computer uses the app's own llama-server)
         if e.remote.is_some() {
-            apply(&e, req.enabled)?;
+            let busy = with_setup(|m| {
+                if m.get(&id).is_some_and(|s| !s.done) {
+                    return true;
+                }
+                m.insert(id.clone(), Setup { on: req.enabled, step: "connect".into(), ..Default::default() });
+                false
+            });
+            if busy {
+                return Err(crate::i18n::Msg::new("smartchat.linuxBusy", "It's still being set up on the server. Wait for that to finish.").en());
+            }
+            let res = apply(&e, req.enabled);
+            with_setup(|m| {
+                if let Some(s) = m.get_mut(&id) {
+                    s.done = true;
+                    s.error = res.as_ref().err().cloned();
+                }
+            });
+            res?;
         }
         servers::edit(|l| {
             if let Some(x) = l.iter_mut().find(|x| x.id == id) {
@@ -406,6 +485,8 @@ mod tests {
         assert!(on.contains("--host 127.0.0.1 --port 27717 -c 5120 -np 10 --cache-ram 0 -ctxcp 2 -t $T -tb $TB --no-webui"), "{on}");
         assert!(on.contains(THREADS_SH) && on.contains("CPUWeight=20"));
         assert!(on.contains(model().sha256) && on.contains(model().url) && on.contains("llama-b12858-bin-ubuntu-x64.tar.gz"));
+        // the model download says how far it got, for the server's Bots tab
+        assert!(on.contains(&format!("* 100 / {} ))\"; sleep 1; done", model().size)) && on.contains("wait \"$CP\" || fail"), "{on}");
         assert!(on.contains("IPAddressAllow=localhost") && on.contains("IPAddressDeny=any") && on.contains("# loner-strike chatty unit 2"));
         assert!(on.contains("gm_ai_model_slots 10\\ngm_ai_model_warm_gap %s\\ngm_ai_model \"127.0.0.1:27717\"\\n' \"$GAP\""), "{on}");
         assert!(on.contains("loner-strike/servers/a/cstrike/addons/amxmodx/data/gamemodes/chatty.cfg"), "{on}");

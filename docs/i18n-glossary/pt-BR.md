@@ -152,6 +152,7 @@ what a dictionary says.
 | My library | Minha biblioteca | |
 | AI agent | agente de IA | |
 | AI Conversation (was "Smarter chat") | Conversa com IA | |
+| AI & voice (server tab) | IA e voz | |
 
 ## UI verbs
 

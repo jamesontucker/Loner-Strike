@@ -109,7 +109,7 @@
   },
   "botCommands": {
     "title": "O que você pode dizer aos bots",
-    "note": "Qualquer frase parecida com estas funciona, no chat do time, com Bots respondem você ligado. Comece com o nome de um bot para pedir só a ele. Cada bot decide pela personalidade: um lurker pode ignorar um pedido, um rico pode comprar aquela AWP para você, e quase sempre alguém responde.",
+    "note": "Qualquer frase parecida com estas funciona, no chat do time, com Bots respondem seu chat ligado. Comece com o nome de um bot para pedir só a ele. Cada bot decide pela personalidade: um lurker pode ignorar um pedido, um rico pode comprar aquela AWP para você, e quase sempre alguém responde.",
     "group": {
       "moving": "Movimento",
       "buying": "Compras",
@@ -194,8 +194,6 @@
   },
   "voice": {
     "unreachable": "Não foi possível falar com o app.",
-    "lost": "Não deu para acompanhar o download. Volte daqui a um minuto.",
-    "installed": "Instalado. Ligue para este servidor abaixo.",
     "stopped": "A instalação parou. Tente de novo.",
     "downloadingModels": "Baixando os modelos…",
     "removeAsk": "Remover os comandos de voz dos bots? A voz desliga em todos os servidores e os modelos são excluídos deste computador. Você pode instalar de novo quando quiser.",
@@ -207,14 +205,10 @@
     "turningOff": "Desligando a voz…",
     "title": "Comandos de voz dos bots",
     "note": "Os bots ouvem o que as pessoas falam no chat de voz e respondem, igual ao chat de time digitado: \"rush b\", \"two long\", \"flash for me\", \"someone buy me an AWP\".",
-    "docs": "<how>Como os comandos de voz funcionam</how>, e <check>o que conferir</check> se os bots não reagirem.",
     "privacy": "A fala vira texto neste computador e é passada aos bots. Nenhum áudio é guardado nem enviado para lugar nenhum; as falas que ele ouviu ficam no log do servidor. Só a voz dos companheiros de time chega aos bots, como no jogo.",
     "privacyRemote": "A fala vira texto na máquina do servidor e é passada aos bots. Nenhum áudio é guardado nem enviado para lugar nenhum; as falas que ele ouviu ficam no log do servidor. Só a voz dos companheiros de time chega aos bots, como no jogo.",
-    "install": "Instalar",
-    "downloadingPct": "Baixando {{pct}}%…",
     "downloading": "Baixando…",
     "understand": "Bots entendem o chat de voz",
-    "settingUpLong": "Configurando no servidor. Isso pode levar alguns minutos…",
     "saving": "Salvando…",
     "listening": "Ligado e ouvindo",
     "onRemote": "Ligado. Roda enquanto o servidor roda",
@@ -222,10 +216,23 @@
     "off": "Desligado",
     "checkFailed": "Não foi possível conferir agora. Mostrando o último status.",
     "heard": "O que ele ouviu (log)",
-    "removeInfo": "Desliga a voz em todos os servidores e exclui os modelos ({{size}}).",
     "removeOnComputer": "Para remover, use o computador onde o Loner-Strike está rodando.",
-    "installNote": "Baixa os modelos de fala e de compreensão ({{size}}) uma vez, para todos os servidores deste computador.",
-    "remoteNote": "Ligar coloca os programas de voz no servidor e baixa os modelos lá ({{size}}). Ele roda com o servidor e só conversa com o próprio servidor."
+    "models": "Modelos de fala e compreensão",
+    "limits": "Só em inglês por enquanto. Só a voz dos seus colegas de time chega aos bots.",
+    "installSize": "Instalar ({{size}})",
+    "installingPct": "Instalando… {{pct}}% de {{size}}",
+    "installedShort": "Comandos de voz dos bots instalados.",
+    "installedTag": "Instalado",
+    "sharedNote": "Instalado uma vez para este computador e compartilhado por todos os servidores daqui.",
+    "askInstall": "Os comandos de voz dos bots precisam primeiro dos modelos ({{size}}), instalados uma vez para este computador. A voz liga neste servidor quando terminar.",
+    "installAndTurnOn": "Instalar e ligar",
+    "turnsOnAfter": "Instalando os modelos. Liga quando terminar.",
+    "step": {
+      "program": "Copiando os programas de voz para o servidor…",
+      "models": "Baixando os modelos no servidor… {{pct}}% de {{size}}",
+      "start": "Iniciando a voz no servidor…",
+      "off": "Removendo a voz do servidor…"
+    }
   },
   "files": {
     "parts_one": "{{count}} parte",

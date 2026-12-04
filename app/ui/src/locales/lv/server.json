@@ -769,7 +769,8 @@
     },
     "smarterChatDoesntRun": "MI sarunas šāda veida datorā vēl nedarbojas.",
     "tooSlowSoAWritten": "Par lēnu, tāpēc tiktu izmantota uzrakstīta frāze.",
-    "typeSomethingFirst": "Vispirms ieraksti kaut ko."
+    "typeSomethingFirst": "Vispirms ieraksti kaut ko.",
+    "linuxBusy": "Serverī to vēl iestata. Pagaidi, līdz tas beigsies."
   },
   "sounds": {
     "alreadyTrackName": "Tur jau ir treks ar tādu nosaukumu.",
@@ -1485,7 +1486,8 @@
     "theVoiceProgramDidntArrive": "Balss programma nenonāca serverī pilnībā ({{details}}). Mēģini vēlreiz.",
     "turnOffFailed": "Neizdevās izslēgt balsi serverī ({{reason}}). Mēģini vēlreiz; ja tas atkārtojas, pārbaudi servera paneli „Drošība un stāvoklis”.",
     "voiceDidntStartTryTurning": "Balss nepalaidās ({{reason}}). Pamēģini to izslēgt un atkal ieslēgt vai noņemt un instalēt no jauna.",
-    "voiceOnALinuxServer": "Balss Linux serverī tiek uzstādīta tā lapā."
+    "voiceOnALinuxServer": "Balss Linux serverī tiek uzstādīta tā lapā.",
+    "stillSettingUp": "Balsi serverī vēl iestata. Pagaidi, līdz tas beigsies."
   },
   "webstatus": {
     "couldntSaveTheDiscordLink": "Neizdevās saglabāt Discord saiti ({{reason}}).",

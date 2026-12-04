@@ -164,6 +164,7 @@ lots of English loanwords, Polish grammar on top (boty, mapy, kampić, zbanować
 | update | aktualizacja / zaktualizuj | |
 | personality | osobowość | |
 | AI Conversation (was "Smarter chat") | Rozmowy z AI | plural, capitalized as a name: "Używaj Rozmów z AI"; longer: "rozmowy napędzane przez AI" |
+| AI & voice (server tab) | AI i głos | |
 | model (AI) | model | |
 | AI agent | agent AI | |
 | token | token | |

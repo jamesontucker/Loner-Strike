@@ -631,7 +631,6 @@
     "rules": "规则",
     "fun": "特效",
     "addOns": "扩展",
-    "botVoiceCommands": "机器人语音命令",
     "players": "玩家",
     "moderation": "管理",
     "stats": "统计",
@@ -647,7 +646,8 @@
     "server": "服务器",
     "game": "游戏",
     "people": "人员",
-    "library": "库"
+    "library": "库",
+    "aiVoice": "AI 和语音"
   },
   "hosts": {
     "makeAServerHereFriends": "在这里创建服务器。Loner-Strike 开着时运行；如果在它的“概览”标签里打开“关闭 Loner-Strike 后继续运行”，退出后也会继续运行。你网络外的朋友通过直连、playit.gg 或虚拟局域网进来（见“和朋友一起玩”）。",

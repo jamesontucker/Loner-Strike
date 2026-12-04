@@ -28,11 +28,11 @@
     }
   },
   "bot_chatter": {
-    "name": "Bot telsiz konuşması",
+    "name": "Sesli konuşmalar",
     "options": {
       "0": "Normal",
       "1": "Minimum",
-      "2": "Telsiz",
+      "2": "Sadece telsiz",
       "3": "Kapalı"
     }
   },
@@ -270,7 +270,7 @@
     }
   },
   "gm_hb_radio": {
-    "name": "Botlar telsiz kullanır",
+    "name": "Ek telsiz çağrıları",
     "options": {
       "0": "Açık",
       "1": "Kapalı"
@@ -354,7 +354,7 @@
     }
   },
   "gm_botchat": {
-    "name": "Bot sohbeti",
+    "name": "Yazılı sohbet",
     "options": {
       "0": "Kapalı",
       "1": "Arada bir",
@@ -363,7 +363,7 @@
     }
   },
   "gm_botchat_humans": {
-    "name": "Botlar sana cevap verir",
+    "name": "Botlar sohbette cevap verir",
     "options": {
       "0": "Açık",
       "1": "Kapalı"

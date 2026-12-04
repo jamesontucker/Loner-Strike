@@ -171,6 +171,7 @@ cvars, file names, key names in `{{...}}`, MR12/MR15, HLTV, RCON, UPnP, SteamID.
 | model (AI) | модель | |
 | track | трек | |
 | AI Conversation (was "Smarter chat") | Разговоры с ИИ | in «» as a name, declined: «Включение «Разговоров с ИИ»»; longer: «общение на базе ИИ» |
+| AI & voice (server tab) | ИИ и голос | |
 
 ## UI verbs
 

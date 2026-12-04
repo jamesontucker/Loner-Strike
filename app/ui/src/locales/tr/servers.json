@@ -631,7 +631,6 @@
     "rules": "Kurallar",
     "fun": "Efektler",
     "addOns": "Eklentiler",
-    "botVoiceCommands": "Bot sesli komutları",
     "players": "Oyuncular",
     "moderation": "Moderasyon",
     "stats": "İstatistikler",
@@ -647,7 +646,8 @@
     "server": "Sunucu",
     "game": "Oyun",
     "people": "Kişiler",
-    "library": "Kütüphane"
+    "library": "Kütüphane",
+    "aiVoice": "AI ve ses"
   },
   "hosts": {
     "makeAServerHereFriends": "Sunucuyu burada oluştur. Loner-Strike açıkken çalışır; \"Genel bakış\" sekmesinde \"Loner-Strike'ı kapatınca çalışmaya devam etsin\" ayarını açarsan sen çıktıktan sonra da çalışır. Ağının dışındaki arkadaşlar \"Doğrudan\", playit.gg ya da sanal LAN ile girer (bkz. \"Arkadaşlarla oyna\").",

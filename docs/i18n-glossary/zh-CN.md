@@ -136,6 +136,7 @@ private-server hosts). Write what they say in game and on forums, not textbook C
 | update | 更新 | |
 | personality | 个性 | |
 | AI Conversation (was "Smarter chat") | AI 对话 | longer: “AI 驱动的对话” |
+| AI & voice (server tab) | AI 和语音 | |
 | model (AI) | 模型 | |
 | AI agent | AI 智能体 | |
 | token | 令牌 | |

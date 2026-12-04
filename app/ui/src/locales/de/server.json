@@ -741,7 +741,8 @@
     },
     "smarterChatDoesntRun": "KI-Gespräche laufen auf diesem Computertyp noch nicht.",
     "tooSlowSoAWritten": "Zu langsam, also würde eine vorgeschriebene Zeile genommen.",
-    "typeSomethingFirst": "Gib zuerst etwas ein."
+    "typeSomethingFirst": "Gib zuerst etwas ein.",
+    "linuxBusy": "Es wird noch auf dem Server eingerichtet. Warte, bis das fertig ist."
   },
   "sounds": {
     "alreadyTrackName": "Dort gibt es schon einen Track mit diesem Namen.",
@@ -1429,7 +1430,8 @@
     "theVoiceProgramDidntArrive": "Das Voice-Programm ist nicht vollständig auf dem Server angekommen ({{details}}). Versuch es nochmal.",
     "turnOffFailed": "Konnte Voice auf dem Server nicht ausschalten ({{reason}}). Versuch es nochmal; klappt es weiterhin nicht, schau dir das Panel „Sicherheit und Zustand“ des Servers an.",
     "voiceDidntStartTryTurning": "Voice ist nicht gestartet ({{reason}}). Schalte es aus und wieder ein oder entferne es und installier es neu.",
-    "voiceOnALinuxServer": "Voice auf einem Linux-Server wird auf seiner Seite eingerichtet."
+    "voiceOnALinuxServer": "Voice auf einem Linux-Server wird auf seiner Seite eingerichtet.",
+    "stillSettingUp": "Sprache wird auf dem Server noch eingerichtet. Warte, bis das fertig ist."
   },
   "webstatus": {
     "couldntSaveTheDiscordLink": "Konnte die Discord-Verknüpfung nicht speichern ({{reason}}).",

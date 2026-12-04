@@ -797,7 +797,8 @@
     },
     "smarterChatDoesntRun": "Rozmowy z AI nie działają jeszcze na tego typu komputerze.",
     "tooSlowSoAWritten": "Za wolno, więc użyto by gotowej linijki.",
-    "typeSomethingFirst": "Najpierw coś wpisz."
+    "typeSomethingFirst": "Najpierw coś wpisz.",
+    "linuxBusy": "Konfiguracja na serwerze jeszcze trwa. Poczekaj, aż się skończy."
   },
   "sounds": {
     "alreadyTrackName": "Jest już tam utwór o tej nazwie.",
@@ -1541,7 +1542,8 @@
     "theVoiceProgramDidntArrive": "Program głosowy nie dotarł w całości na serwer ({{details}}). Spróbuj ponownie.",
     "turnOffFailed": "Nie udało się wyłączyć głosu na serwerze ({{reason}}). Spróbuj ponownie; jeśli dalej nie działa, sprawdź panel „Bezpieczeństwo i stan” tego serwera.",
     "voiceDidntStartTryTurning": "Głos się nie uruchomił ({{reason}}). Spróbuj go wyłączyć i włączyć albo usuń i zainstaluj ponownie.",
-    "voiceOnALinuxServer": "Głos na serwerze Linux konfiguruje się na jego stronie."
+    "voiceOnALinuxServer": "Głos na serwerze Linux konfiguruje się na jego stronie.",
+    "stillSettingUp": "Głos jest jeszcze konfigurowany na serwerze. Poczekaj, aż to się skończy."
   },
   "webstatus": {
     "couldntSaveTheDiscordLink": "Nie udało się zapisać linku do Discorda ({{reason}}).",
