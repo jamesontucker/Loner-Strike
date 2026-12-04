@@ -1044,6 +1044,213 @@ public plugin_cfg()
 	g_Career = pass[0] && (equali(team, "CT") || equali(team, "T"))
 }
 
+// ---- orders in other languages (configs/gamemodes/orders/<lang>.ini) ------------------------
+// Each file maps what players type in that language to the English the rest of this plugin reads:
+//   folg mir = follow me
+//   去b = go b
+// A line is lowercased (UTF-8: Latin with accents, Polish, Latvian, Turkish, Cyrillic) and every
+// phrase found is put in English before anything else reads it; the longest phrases go first.
+// Phrases are whole words (a Latin or Cyrillic phrase isn't matched inside a longer word); Chinese
+// has no spaces, so a Chinese phrase matches anywhere. Bytes of one character are never split.
+// Add a language by adding a file; gm_botchat_reload re-reads them.
+
+#define ORDER_LEN 64
+new Array:g_OrderFrom = Invalid_Array, Array:g_OrderTo = Invalid_Array
+
+orders_load()
+{
+	if (g_OrderFrom == Invalid_Array)
+	{
+		g_OrderFrom = ArrayCreate(ORDER_LEN)
+		g_OrderTo = ArrayCreate(ORDER_LEN)
+	}
+	ArrayClear(g_OrderFrom)
+	ArrayClear(g_OrderTo)
+	new dir[160], file[64]
+	formatex(dir, charsmax(dir), "%s/gamemodes/orders", g_CfgDir)
+	new h = open_dir(dir, file, charsmax(file))
+	if (!h)
+		return
+	do
+	{
+		new l = strlen(file)
+		if (l > 4 && equali(file[l - 4], ".ini"))
+			orders_load_from(fmt("%s/%s", dir, file))
+	}
+	while (next_file(h, file, charsmax(file)))
+	close_dir(h)
+	// longest first, so "go b slow" wins over "go b" (insertion sort on byte length)
+	new n = ArraySize(g_OrderFrom), a[ORDER_LEN], b[ORDER_LEN], c[ORDER_LEN], d[ORDER_LEN]
+	for (new i = 1; i < n; i++)
+	{
+		ArrayGetString(g_OrderFrom, i, a, charsmax(a))
+		ArrayGetString(g_OrderTo, i, b, charsmax(b))
+		new j = i - 1
+		for (; j >= 0; j--)
+		{
+			ArrayGetString(g_OrderFrom, j, c, charsmax(c))
+			if (strlen(c) >= strlen(a))
+				break
+			ArrayGetString(g_OrderTo, j, d, charsmax(d))
+			ArraySetString(g_OrderFrom, j + 1, c)
+			ArraySetString(g_OrderTo, j + 1, d)
+		}
+		ArraySetString(g_OrderFrom, j + 1, a)
+		ArraySetString(g_OrderTo, j + 1, b)
+	}
+}
+
+orders_load_from(const path[])
+{
+	new f = fopen(path, "rt")
+	if (!f)
+		return
+	new line[192], from[ORDER_LEN], to[ORDER_LEN]
+	while (!feof(f))
+	{
+		fgets(f, line, charsmax(line))
+		trim(line)
+		// (a UTF-8 BOM at the start of the file)
+		if ((line[0] & 0xFF) == 0xEF && (line[1] & 0xFF) == 0xBB && (line[2] & 0xFF) == 0xBF)
+			copy(line, charsmax(line), line[3])
+		if (!line[0] || line[0] == ';' || line[0] == '#')
+			continue
+		new eq = contain(line, " = ")
+		if (eq <= 0)
+			continue
+		line[eq] = 0
+		copy(from, charsmax(from), line)
+		copy(to, charsmax(to), line[eq + 3])
+		trim(from)
+		trim(to)
+		utf8_lower(from, charsmax(from))
+		if (from[0] && to[0])
+		{
+			ArrayPushString(g_OrderFrom, from)
+			ArrayPushString(g_OrderTo, to)
+		}
+	}
+	fclose(f)
+}
+
+// Lowercase in place, UTF-8 aware: ASCII, Latin-1 (À-Þ), Latin Extended-A (Polish, Latvian,
+// Turkish İ -> i), Cyrillic (А-Я, Ё, Ukrainian Є І Ї Ґ). Anything else is copied as it is, whole
+utf8_lower(s[], len)
+{
+	new out[256], k, i
+	while (s[i] && k < charsmax(out) - 4 && k < len)
+	{
+		new c = s[i] & 0xFF
+		if (c < 0x80)
+		{
+			out[k++] = (c >= 'A' && c <= 'Z') ? c + 32 : c
+			i++
+			continue
+		}
+		new n = c >= 0xF0 ? 4 : c >= 0xE0 ? 3 : c >= 0xC0 ? 2 : 1
+		// (a broken sequence: copy the byte and go on)
+		new bool:ok = true
+		for (new j = 1; j < n; j++)
+			if ((s[i + j] & 0xC0) != 0x80)
+				ok = false
+		if (!ok || n == 1)
+		{
+			out[k++] = c
+			i++
+			continue
+		}
+		if (n == 2)
+		{
+			new cp = ((c & 0x1F) << 6) | (s[i + 1] & 0x3F)
+			if ((cp >= 0xC0 && cp <= 0xDE && cp != 0xD7) || (cp >= 0x410 && cp <= 0x42F))
+				cp += 32
+			else if (cp >= 0x400 && cp <= 0x40F)
+				cp += 80
+			else if (cp == 0x130)
+			{
+				// Turkish İ: plain i
+				out[k++] = 'i'
+				i += 2
+				continue
+			}
+			else if (cp >= 0x100 && cp <= 0x17F && cp != 0x131 && cp != 0x138 && cp != 0x149)
+			{
+				// Latin Extended-A: pairs, the capital even, except 0139-0148 and 0179-017E (capital odd)
+				new bool:oddcap = (cp >= 0x139 && cp <= 0x148) || (cp >= 0x179 && cp <= 0x17E)
+				if (oddcap ? (cp & 1) == 1 : (cp & 1) == 0)
+					cp++
+			}
+			else if (cp == 0x490)
+				cp = 0x491
+			out[k++] = 0xC0 | (cp >> 6)
+			out[k++] = 0x80 | (cp & 0x3F)
+			i += 2
+			continue
+		}
+		for (new j = 0; j < n; j++)
+			out[k++] = s[i + j] & 0xFF
+		i += n
+	}
+	out[k] = 0
+	copy(s, len, out)
+}
+
+// A byte that's part of a word for phrase edges: ASCII letters and digits, and the bytes of
+// non-ASCII letters (Cyrillic, accented Latin), but not of Chinese (no spaces there) or CJK punctuation
+bool:order_wordy(const s[], at)
+{
+	if (at < 0 || !s[at])
+		return false
+	new c = s[at] & 0xFF
+	if (c < 0x80)
+		return bool:isalnum(c)
+	// find the lead byte of this character
+	new p = at
+	while (p > 0 && (s[p] & 0xC0) == 0x80)
+		p--
+	return (s[p] & 0xFF) < 0xE0
+}
+
+// msg (lowercase already) with every known phrase put in English
+orders_translate(msg[], len)
+{
+	if (g_OrderFrom == Invalid_Array)
+		return
+	new n = ArraySize(g_OrderFrom)
+	if (!n)
+		return
+	new from[ORDER_LEN], to[ORDER_LEN], out[256]
+	for (new e = 0; e < n; e++)
+	{
+		ArrayGetString(g_OrderFrom, e, from, charsmax(from))
+		new fl = strlen(from), pos = 0, at
+		if (!fl)
+			continue
+		new bool:cjk_start = (from[0] & 0xFF) >= 0xE0
+		new lastlead = fl - 1
+		while (lastlead > 0 && (from[lastlead] & 0xC0) == 0x80)
+			lastlead--
+		new bool:cjk_end = (from[lastlead] & 0xFF) >= 0xE0
+		while ((at = contain(msg[pos], from)) != -1)
+		{
+			new s = pos + at, eend = s + fl
+			// never inside a character, and whole words for Latin and Cyrillic
+			if ((msg[s] & 0xC0) == 0x80 || (!cjk_start && order_wordy(msg, s - 1)) || (!cjk_end && order_wordy(msg, eend)))
+			{
+				pos = s + 1
+				continue
+			}
+			ArrayGetString(g_OrderTo, e, to, charsmax(to))
+			// " to " in place of the phrase (spaces keep it apart from Chinese around it)
+			new head[256]
+			copy(head, min(s, charsmax(head)), msg)
+			formatex(out, charsmax(out), "%s%s%s%s%s", head, (s > 0 && msg[s - 1] != ' ') ? " " : "", to, (msg[eend] && msg[eend] != ' ') ? " " : "", msg[eend])
+			copy(msg, len, out)
+			pos = s + strlen(to)
+		}
+	}
+}
+
 public cmd_reload()
 {
 	TrieClear(g_Sections)
@@ -1059,6 +1266,7 @@ public cmd_reload()
 load_lines()
 {
 	load_lines_from("botchat.ini")
+	orders_load()
 	new dir[160], file[64]
 	formatex(dir, charsmax(dir), "%s/gamemodes", g_CfgDir)
 	new h = open_dir(dir, file, charsmax(file))
@@ -9554,6 +9762,9 @@ heard_line(id, const said[], bool:team, bool:typed)
 	// (a line that waited for a busy bot is in the chat already)
 	if (!g_Replaying)
 		hist_add(id, msg, team ? get_user_team(id) : 0, -1, !typed)
+	// other languages: lowercase (UTF-8) and the phrases the order files know, in English
+	utf8_lower(msg, charsmax(msg))
+	orders_translate(msg, charsmax(msg))
 	normalize(msg)
 	// "timeleft", "nextmap": the server answers those itself
 	new first[16]
@@ -12593,6 +12804,29 @@ public cmd_selftest()
 		new bool:ok = bool:equal(sec, CE[i])
 		ok ? pass++ : fail++
 		server_print("[selftest] %s classify ^"%s^" -> %s (want %s)", ok ? "PASS" : "FAIL", C[i], sec[0] ? sec : "-", CE[i])
+	}
+	// orders typed in other languages (configs/gamemodes/orders/*.ini): what the rest reads
+	static const O[][] = { "Folg mir", "alle mid", "GEH B", "deck mich bitte", "Cúbreme", "vamos b", "síganme", "NĀC LĪDZI", "rašs a",
+		"nomet man ieroci", "ZA MNĄ", "wszyscy mid", "rzuć mi broń", "me segue", "vamo b", "me cobre", "ЗА МНОЙ", "го б", "раш а",
+		"прикрой меня", "дай ствол", "все на мид", "BENİ TAKİP ET", "herkes orta", "b'ye gidin", "За мною", "Всі на мід", "Тримай",
+		"跟我", "去B", "全体中路", "掩护我", "扔把枪给我", "can you cover me", "жду тебя", "ivan go b" }
+	static const OE[][] = { "follow me", "everyone mid", "go b", "cover me", "cover me", "go b", "follow me", "follow me", "rush a",
+		"drop me a gun", "follow me", "everyone mid", "drop me a gun", "follow me", "go b", "cover me", "follow me", "go b", "rush a",
+		"cover me", "drop me a gun", "everyone mid", "follow me", "everyone mid", "go b", "follow me", "everyone mid", "hold",
+		"follow me", "go b", "everyone mid", "cover me", "drop me a gun", "can you cover me", "жду тебя", "ivan go b" }
+	for (new i = 0; i < sizeof O; i++)
+	{
+		new m[128]
+		copy(m, charsmax(m), O[i])
+		utf8_lower(m, charsmax(m))
+		orders_translate(m, charsmax(m))
+		normalize(m)
+		new want[64]
+		copy(want, charsmax(want), OE[i])
+		normalize(want)
+		new bool:ok = contain(m, want) != -1
+		ok ? pass++ : fail++
+		server_print("[selftest] %s orders ^"%s^" -> ^"%s^" (want %s)", ok ? "PASS" : "FAIL", O[i], m, want)
 	}
 	server_print("[selftest] %d passed, %d failed", pass, fail)
 	return PLUGIN_HANDLED
