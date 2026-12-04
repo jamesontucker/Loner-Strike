@@ -47,7 +47,7 @@ pub(crate) fn hlds_command(kind: &str, bottle: Option<&str>, dir: &Path, game: &
     steam_appid_file(dir, game);
     if kind == "crossover" {
         let mut c = sys::command(CROSSOVER_WINE);
-        let win = windows_path(&hlds).ok_or("The server has to be inside the game's CrossOver bottle.")?;
+        let win = windows_path(&hlds).ok_or_else(|| crate::i18n::Msg::new("servers.serverHasInsideGames", "The server has to be inside the game's CrossOver bottle.").en())?;
         c.arg("--bottle").arg(bottle.unwrap_or("Steam")).arg(win);
         if quiet_wine {
             c.env("WINEDEBUG", "-all");
@@ -718,7 +718,7 @@ pub fn default_root(client: &Install) -> Result<PathBuf, String> {
     if client.kind == "crossover" {
         Ok(drive_c(client)?.join("Loner-Strike").join("Servers"))
     } else {
-        let local = dirs::data_local_dir().ok_or("Couldn't find the app data folder.")?;
+        let local = dirs::data_local_dir().ok_or_else(|| crate::i18n::Msg::new("servers.couldntFindAppData", "Couldn't find the app data folder.").en())?;
         // the game server can't open paths with letters outside ASCII (a user name like
         // José), so those computers keep servers at the top of the system drive instead
         let base = if local.to_string_lossy().is_ascii() { local } else { PathBuf::from(std::env::var("SystemDrive").unwrap_or_else(|_| "C:".into()) + "\\") };
@@ -729,7 +729,7 @@ pub fn default_root(client: &Install) -> Result<PathBuf, String> {
 /// The C: drive of the bottle the game is in.
 fn drive_c(client: &Install) -> Result<PathBuf, String> {
     let s = client.hl.to_string_lossy().to_string();
-    let i = s.find("/drive_c/").ok_or("The game isn't in a CrossOver bottle.")?;
+    let i = s.find("/drive_c/").ok_or_else(|| crate::i18n::Msg::new("servers.gameIsntCrossOverBottle", "The game isn't in a CrossOver bottle.").en())?;
     Ok(PathBuf::from(&s[..i + 8]))
 }
 
@@ -737,18 +737,18 @@ fn drive_c(client: &Install) -> Result<PathBuf, String> {
 /// inside the same CrossOver bottle as the game (servers run through it).
 pub fn servers_dir_ok(dir: &Path, client: &Install) -> Result<(), String> {
     if !dir.is_absolute() {
-        return Err("Pick a folder, not a relative path.".into());
+        return Err(crate::i18n::Msg::new("servers.pickFolderNotRelative", "Pick a folder, not a relative path.").en().into());
     }
     if client.kind == "crossover" && !dir.starts_with(drive_c(client)?) {
-        return Err("On a Mac the servers have to be inside the same CrossOver bottle as the game (its drive_c folder).".into());
+        return Err(crate::i18n::Msg::new("servers.macServersHaveInside", "On a Mac the servers have to be inside the same CrossOver bottle as the game (its drive_c folder).").en().into());
     }
     if dir.exists() && !dir.is_dir() {
-        return Err("That's a file, not a folder.".into());
+        return Err(crate::i18n::Msg::new("servers.thatsFileNotFolder", "That's a file, not a folder.").en().into());
     }
     // what the server sees: on a Mac only the part inside the bottle's C: drive
     let seen = if client.kind == "crossover" { dir.strip_prefix(drive_c(client)?).unwrap_or(dir) } else { dir };
     if !seen.to_string_lossy().is_ascii() {
-        return Err("The game server can't use a folder whose path has accents or other special letters in it. Pick one with plain letters, like C:\\Loner-Strike.".into());
+        return Err(crate::i18n::Msg::new("servers.gameServerCantUse", "The game server can't use a folder whose path has accents or other special letters in it. Pick one with plain letters, like C:\\Loner-Strike.").en().into());
     }
     Ok(())
 }
@@ -821,8 +821,8 @@ const MARKER: &str = ".loner-strike-server";
 
 /// Makes a new server's folder and marks it as ours.
 pub(crate) fn make_server_dir(e: &Entry) -> Result<(), String> {
-    std::fs::create_dir_all(&e.dir).map_err(|err| format!("Couldn't make the server's folder ({err})."))?;
-    std::fs::write(e.dir.join(MARKER), &e.id).map_err(|err| format!("Couldn't make the server's folder ({err})."))
+    std::fs::create_dir_all(&e.dir).map_err(|err| crate::i18n::Msg::new("servers.couldntMakeServersFolder", "Couldn't make the server's folder ({{reason}}).").arg("reason", &err).en())?;
+    std::fs::write(e.dir.join(MARKER), &e.id).map_err(|err| crate::i18n::Msg::new("servers.couldntMakeServersFolder", "Couldn't make the server's folder ({{reason}}).").arg("reason", &err).en())
 }
 
 pub(crate) fn free_port(taken: &[Entry]) -> u16 {
@@ -875,7 +875,7 @@ pub(crate) fn ensure_steamcmd(job: &Job) -> Result<(), String> {
     if steamcmd_exe().is_file() {
         Ok(())
     } else {
-        Err("SteamCMD didn't unpack properly. Try again.".into())
+        Err(crate::i18n::Msg::new("servers.steamcmdDidntUnpackProperly", "SteamCMD didn't unpack properly. Try again.").en().into())
     }
 }
 
@@ -981,10 +981,10 @@ pub(crate) fn update_base(dir: &Path, game: &str, run: &dyn Fn(&Path) -> Result<
     }
     let old = sibling(dir, "old");
     let _ = std::fs::remove_dir_all(&old);
-    std::fs::rename(dir, &old).map_err(|e| format!("Couldn't swap in the fresh server download ({e})."))?;
+    std::fs::rename(dir, &old).map_err(|e| crate::i18n::Msg::new("servers.couldntSwapFreshServer", "Couldn't swap in the fresh server download ({{reason}}).").arg("reason", &e).en())?;
     if let Err(e) = std::fs::rename(&fresh, dir) {
         let _ = std::fs::rename(&old, dir);
-        return Err(format!("Couldn't swap in the fresh server download ({e})."));
+        return Err(crate::i18n::Msg::new("servers.couldntSwapFreshServer", "Couldn't swap in the fresh server download ({{reason}}).").arg("reason", &e).en());
     }
     let _ = std::fs::remove_dir_all(&old);
     Ok(())
@@ -1040,7 +1040,7 @@ fn steamcmd_app_90(job: &Job, dir: &Path, game: &str) -> Result<(), String> {
             .stdin(Stdio::null())
             .stdout(Stdio::piped())
             .stderr(Stdio::null());
-        let mut child = cmd.spawn().map_err(|e| format!("SteamCMD didn't start ({e})."))?;
+        let mut child = cmd.spawn().map_err(|e| crate::i18n::Msg::new("servers.steamcmdDidntStart", "SteamCMD didn't start ({{reason}}).").arg("reason", &e).en())?;
         sys::tie_to_app(&child);
         let mut ok = false;
         if let Some(out) = child.stdout.take() {
@@ -1088,9 +1088,9 @@ pub(crate) fn copy_tree(from: &Path, to: &Path, overwrite: bool, filter: &dyn Fn
             continue;
         }
         if let Some(d) = dest.parent() {
-            std::fs::create_dir_all(d).map_err(|e| format!("Couldn't make {} ({e}).", d.display()))?;
+            std::fs::create_dir_all(d).map_err(|e| crate::i18n::Msg::new("servers.couldntMake", "Couldn't make {{folder}} ({{reason}}).").arg("folder", &d.display()).arg("reason", &e).en())?;
         }
-        std::fs::copy(&f, &dest).map_err(|e| format!("Couldn't copy {} ({e}).", rel.display()))?;
+        std::fs::copy(&f, &dest).map_err(|e| crate::i18n::Msg::new("servers.couldntCopy", "Couldn't copy {{rel}} ({{reason}}).").arg("rel", &rel.display()).arg("reason", &e).en())?;
         n += 1;
     }
     Ok(n)
@@ -1202,23 +1202,23 @@ pub(crate) fn content_filter(rel: &Path) -> bool {
 pub fn create(req: NewServer, client: Install, res: PathBuf) -> Result<(String, String), String> {
     let name = crate::sharing::clean_name(&req.name);
     if name.is_empty() {
-        return Err("Give the server a name.".into());
+        return Err(crate::i18n::Msg::new("servers.giveServerName", "Give the server a name.").en().into());
     }
     if !["cstrike", "czero"].contains(&req.game.as_str()) {
-        return Err("Pick Counter-Strike 1.6 or Condition Zero.".into());
+        return Err(crate::i18n::Msg::new("servers.pickCounterStrike1", "Pick Counter-Strike 1.6 or Condition Zero.").en().into());
     }
     let join_pw = req.password.trim().to_string();
     if !crate::sharing::password_ok(&join_pw) {
-        return Err("Passwords can use letters, numbers, - and _ (up to 24).".into());
+        return Err(crate::i18n::Msg::new("browser.passwordsCanUseLettersNumbers", "Passwords can use letters, numbers, - and _ (up to 24).").en().into());
     }
     if client.kind == "crossover" && !Path::new(CROSSOVER_WINE).is_file() {
-        return Err("CrossOver isn't installed in Applications. The server runs through it, like the game.".into());
+        return Err(crate::i18n::Msg::new("servers.crossoverIsntInstalledApplications", "CrossOver isn't installed in Applications. The server runs through it, like the game.").en().into());
     }
     let catalog = setup::components::load_catalog(&res)?;
     let (source, components) = match template_source(&req.template, &req.game, &client, &catalog) {
         Some((dir, comps)) => (Some(dir), comps),
         None if req.template == "fresh" => (None, req.components.clone()),
-        None => return Err("That template isn't there any more, or it's for the other game.".into()),
+        None => return Err(crate::i18n::Msg::new("servers.templateIsntThereAny", "That template isn't there any more, or it's for the other game.").en().into()),
     };
     let root = root_for(&client)?;
     let list = load();
@@ -1330,10 +1330,10 @@ fn local_setup(entry: Entry, base: PathBuf, source: Option<PathBuf>, components:
 /// `dir` when it's done. Runs as the setup job; returns its id.
 pub(crate) fn start_hidden_server(client: Install, dir: PathBuf, game: String, res: PathBuf) -> Result<String, String> {
     if !["cstrike", "czero"].contains(&game.as_str()) {
-        return Err("Pick Counter-Strike 1.6 or Condition Zero.".into());
+        return Err(crate::i18n::Msg::new("servers.pickCounterStrike1", "Pick Counter-Strike 1.6 or Condition Zero.").en().into());
     }
     let catalog = setup::components::load_catalog(&res)?;
-    let (source, components) = template_source("local", &game, &client, &catalog).ok_or("The game's own files couldn't be read.")?;
+    let (source, components) = template_source("local", &game, &client, &catalog).ok_or_else(|| crate::i18n::Msg::new("servers.gamesOwnFilesCouldnt", "The game's own files couldn't be read.").en())?;
     let base = root_for(&client)?.join(".base");
     let g = game.clone();
     let steps = vec![
@@ -1413,11 +1413,11 @@ fn clean_host(h: &str) -> String {
 fn remote_of(req: &NewRemote) -> Result<crate::remote::RemoteInfo, String> {
     let host = clean_host(&req.host);
     if host.is_empty() || !host.chars().all(|c| c.is_ascii_alphanumeric() || ".-:".contains(c)) {
-        return Err("Enter the machine's address, like 146.235.20.10 or myserver.example.com.".into());
+        return Err(crate::i18n::Msg::new("servers.enterMachinesAddressLike", "Enter the machine's address, like 146.235.20.10 or myserver.example.com.").en().into());
     }
     let user = if req.user.trim().is_empty() { "ubuntu".to_string() } else { req.user.trim().to_string() };
     if !user.chars().all(|c| c.is_ascii_alphanumeric() || "-_.".contains(c)) {
-        return Err("That user name has characters it can't have.".into());
+        return Err(crate::i18n::Msg::new("servers.userNameHasCharacters", "That user name has characters it can't have.").en().into());
     }
     Ok(crate::remote::RemoteInfo { host, user, key: PathBuf::from(crate::sys::clean_path(&req.key)), ssh_port: req.ssh_port.unwrap_or(22), host_key: None })
 }
@@ -1499,7 +1499,7 @@ pub fn engine_update_pending(e: &Entry) -> bool {
 }
 
 fn hold_engine_update(e: &Entry) -> Result<(), String> {
-    sys::write_atomic(&engine_pending_path(e), b"1\n").map_err(|err| format!("Couldn't note the update in the server's folder ({err})."))
+    sys::write_atomic(&engine_pending_path(e), b"1\n").map_err(|err| crate::i18n::Msg::new("servers.couldntNoteUpdateServers", "Couldn't note the update in the server's folder ({{reason}}).").arg("reason", &err).en())
 }
 
 /// hold_engine_update around `start`, which starts the job that changes the copy here: noted
@@ -1768,7 +1768,7 @@ fn sync_as(e: &Entry, mode: Send, progress: &dyn Fn(u64, u64)) -> Result<(usize,
 fn sync_files(e: &Entry, mode: Send, progress: &dyn Fn(u64, u64)) -> Result<(usize, usize), String> {
     let everything = mode == Send::Everything;
     let _g = sync_guard();
-    let r = e.remote.as_ref().ok_or("That server is on this computer.")?;
+    let r = e.remote.as_ref().ok_or_else(|| crate::i18n::Msg::new("servers.serverComputer", "That server is on this computer.").en())?;
     // deleted or being rebuilt since the caller looked: nothing to send (and nothing to
     // make again on either side)
     match get(&e.id) {
@@ -1851,7 +1851,7 @@ pub fn entry_for(g: &Game) -> Option<Entry> {
 /// doesn't send the old copy back over them. A file that isn't on the machine is
 /// removed here too.
 pub fn pull_files(e: &Entry, keys: &[&str]) -> Result<(), String> {
-    let r = e.remote.as_ref().ok_or("That server is on this computer.")?;
+    let r = e.remote.as_ref().ok_or_else(|| crate::i18n::Msg::new("servers.serverComputer", "That server is on this computer.").en())?;
     let _g = sync_guard();
     let gdir = e.dir.join(&e.game);
     let got = crate::remote::cat_files(r, &format!("{}/{}", crate::remote::server_dir(&e.id), e.game), keys)?;
@@ -1865,7 +1865,7 @@ pub fn pull_files(e: &Entry, keys: &[&str]) -> Result<(), String> {
                 if let Some(d) = p.parent() {
                     let _ = std::fs::create_dir_all(d);
                 }
-                sys::write_atomic(&p, &bytes).map_err(|err| format!("Couldn't save {k} ({err})."))?;
+                sys::write_atomic(&p, &bytes).map_err(|err| crate::i18n::Msg::new("servers.couldntSave", "Couldn't save {{file}} ({{reason}}).").arg("file", &k).arg("reason", &err).en())?;
             }
             None => {
                 let _ = std::fs::remove_file(&p);
@@ -1972,7 +1972,7 @@ fn copy_navs(e: &Entry) {
 /// whether that worked: if not, it's tried again before the next start and by the
 /// background sync, so a change made while the machine was away isn't lost.
 pub fn write_service(e: &Entry) -> Result<(), String> {
-    let r = e.remote.as_ref().ok_or("That server is on this computer.")?;
+    let r = e.remote.as_ref().ok_or_else(|| crate::i18n::Msg::new("servers.serverComputer", "That server is on this computer.").en())?;
     let set = |stale: bool| {
         if get(&e.id).is_some_and(|x| x.service_stale != stale) {
             let _ = edit(|l| l.iter_mut().filter(|x| x.id == e.id).for_each(|x| x.service_stale = stale));
@@ -1988,11 +1988,11 @@ pub fn write_service(e: &Entry) -> Result<(), String> {
         }
         Ok(_) => {
             set(true);
-            Err("Saved here, but the server's service couldn't be updated. It's tried again before the server next starts.".into())
+            Err(crate::i18n::Msg::new("servers.savedHereButServers", "Saved here, but the server's service couldn't be updated. It's tried again before the server next starts.").en().into())
         }
         Err(err) => {
             set(true);
-            Err(format!("Saved here, but the server's machine couldn't be reached to update its service ({err}). It's tried again before the server next starts."))
+            Err(crate::i18n::Msg::new("servers.savedHereButServers2", "Saved here, but the server's machine couldn't be reached to update its service ({{reason}}). It's tried again before the server next starts.").arg("reason", &err).en())
         }
     }
 }
@@ -2008,35 +2008,35 @@ pub fn upload(e: &Entry) -> Result<u64, String> {
 pub fn create_remote(req: NewRemote, client: Install, res: PathBuf) -> Result<(String, String), String> {
     let name = crate::sharing::clean_name(&req.name);
     if name.is_empty() {
-        return Err("Give the server a name.".into());
+        return Err(crate::i18n::Msg::new("servers.giveServerName", "Give the server a name.").en().into());
     }
     if !["cstrike", "czero"].contains(&req.game.as_str()) {
-        return Err("Pick Counter-Strike 1.6 or Condition Zero.".into());
+        return Err(crate::i18n::Msg::new("servers.pickCounterStrike1", "Pick Counter-Strike 1.6 or Condition Zero.").en().into());
     }
     let join_pw = req.password.trim().to_string();
     if !crate::sharing::password_ok(&join_pw) {
-        return Err("Passwords can use letters, numbers, - and _ (up to 24).".into());
+        return Err(crate::i18n::Msg::new("browser.passwordsCanUseLettersNumbers", "Passwords can use letters, numbers, - and _ (up to 24).").en().into());
     }
     let mut info = remote_of(&req)?;
     // the machine the player confirmed, and no other: connecting checks its identity
     // against this fingerprint, now and every time after
     if !req.host_key.starts_with("SHA256:") {
-        return Err("Check the server first.".into());
+        return Err(crate::i18n::Msg::new("servers.checkServerFirst", "Check the server first.").en().into());
     }
     info.host_key = Some(req.host_key.clone());
     let (_, arch) = crate::remote::exec(&info, "uname -m")
         .map_err(|e| if e.contains("identity") { "The server's fingerprint isn't the one you confirmed. Check the server again.".to_string() } else { e })?;
     if arch.trim() != "x86_64" {
-        return Err(format!("That machine is {}. The Counter-Strike server only runs on x86 (AMD or Intel) machines.", arch.trim()));
+        return Err(crate::i18n::Msg::new("servers.machineCounterStrikeServer", "That machine is {{arch}}. The Counter-Strike server only runs on x86 (AMD or Intel) machines.").arg("arch", &arch.trim()).en());
     }
     if client.kind == "crossover" && !Path::new(CROSSOVER_WINE).is_file() {
-        return Err("CrossOver isn't installed in Applications. It's needed here to build the server's plugins.".into());
+        return Err(crate::i18n::Msg::new("servers.crossoverIsntInstalledApplications2", "CrossOver isn't installed in Applications. It's needed here to build the server's plugins.").en().into());
     }
     let catalog = setup::components::load_catalog(&res)?;
     let (source, components) = match template_source(&req.template, &req.game, &client, &catalog) {
         Some((dir, comps)) => (Some(dir), comps),
         None if req.template == "fresh" || req.template.is_empty() => (None, req.components.clone()),
-        None => return Err("That template isn't there any more, or it's for the other game.".into()),
+        None => return Err(crate::i18n::Msg::new("servers.templateIsntThereAny", "That template isn't there any more, or it's for the other game.").en().into()),
     };
     let root = root_for(&client)?;
     let list = load();
@@ -2044,7 +2044,7 @@ pub fn create_remote(req: NewRemote, client: Install, res: PathBuf) -> Result<(S
     // against the app's list and what listens on the machine now, before anything changes
     let port = match req.port {
         Some(p) => p,
-        None => suggest_remote_port(&info, &list, "").ok_or("Every game port on this machine (27015 to 27019) is used by another server already.")?,
+        None => suggest_remote_port(&info, &list, "").ok_or_else(|| crate::i18n::Msg::new("servers.everyGamePortMachine", "Every game port on this machine (27015 to 27019) is used by another server already.").en())?,
     };
     let live = crate::remote::listening(&info).map(|(udp, _)| udp)?;
     remote_port_free(port, &info, &list, "", Some(&live))?;
@@ -2177,7 +2177,7 @@ fn remote_setup(entry: Entry, source: Option<PathBuf>, components: Vec<String>, 
                 }
             })?;
             if code != 0 {
-                return Err(format!("Couldn't set up the service ({failed})."));
+                return Err(crate::i18n::Msg::new("servers.couldntSetUpService", "Couldn't set up the service ({{failed}}).").arg("failed", &failed).en());
             }
             crate::remote::systemctl(&r, &entry.id, "start")?;
             // shared control on the server itself (helpers don't need this computer on);
@@ -2205,7 +2205,7 @@ fn remote_setup(entry: Entry, source: Option<PathBuf>, components: Vec<String>, 
 /// Re-downloads Valve's files into the base copy and refreshes the server's engine files.
 pub fn update_files(e: Entry, res: Option<PathBuf>) -> Result<String, String> {
     if running(&e.id) {
-        return Err("Stop the server first.".into());
+        return Err(crate::i18n::Msg::new("servers.stopServerFirst", "Stop the server first.").en().into());
     }
     let g = e.game.clone();
     if let Some(r) = e.remote.clone() {
@@ -2217,7 +2217,7 @@ pub fn update_files(e: Entry, res: Option<PathBuf>) -> Result<String, String> {
             setup::server_step(&g, "srv-upload", "Sending Loner-Strike's files again (this can take a few minutes)", 1.5),
             setup::server_step(&g, "srv-control", "Updating the service and shared control", 0.2),
         ];
-        let res = res.ok_or("Loner-Strike's mod files are missing from the app. Reinstalling the app should fix it.")?;
+        let res = res.ok_or_else(|| crate::i18n::Msg::new("servers.lonerStrikesModFiles", "Loner-Strike's mod files are missing from the app. Reinstalling the app should fix it.").en())?;
         let id = e.id.clone();
         return setup::start_job_for("server", Some(&id), steps, move |job| {
             job.run(&format!("{g}/srv-machine"), || machine_setup(job, &r, &e.id, &g))?;
@@ -2242,7 +2242,7 @@ pub fn update_files(e: Entry, res: Option<PathBuf>) -> Result<String, String> {
             })
         });
     }
-    let base = e.dir.parent().ok_or("That isn't a server folder Loner-Strike can use.")?.join(".base");
+    let base = e.dir.parent().ok_or_else(|| crate::i18n::Msg::new("servers.isntServerFolderLoner", "That isn't a server folder Loner-Strike can use.").en())?.join(".base");
     let steps = vec![
         setup::server_step(&g, "srv-steamcmd", "Getting SteamCMD", 0.5),
         setup::server_step(&g, "srv-download", "Checking Valve's server files", 8.0),
@@ -2283,13 +2283,13 @@ fn install_engine(job: &dyn setup::Progress, dir: &Path, game: &str) -> Result<(
         if let Some(parent) = to.parent() {
             std::fs::create_dir_all(parent).map_err(|e| e.to_string())?;
         }
-        std::fs::copy(from, to).map(|_| ()).map_err(|e| format!("Couldn't copy {} ({e}). If the server is running, stop it and try again.", to.display()))
+        std::fs::copy(from, to).map(|_| ()).map_err(|e| crate::i18n::Msg::new("servers.couldntCopyIfServer", "Couldn't copy {{file}} ({{reason}}). If the server is running, stop it and try again.").arg("file", &to.display()).arg("reason", &e).en())
     };
 
     let rh = get(&REHLDS, "rh")?;
     let (bin, engine) = if crate::gamebin::LINUX { (rh.join("bin").join("linux32"), "engine_i486.so") } else { (rh.join("bin").join("win32"), "swds.dll") };
     if !bin.join(engine).is_file() {
-        return Err("The ReHLDS download is missing its engine. Try again.".into());
+        return Err(crate::i18n::Msg::new("servers.rehldsDownloadMissingEngine", "The ReHLDS download is missing its engine. Try again.").en().into());
     }
     let keep = dir.join(".valve-engine");
     for (full, rel) in setup::foundation::tree(&bin) {
@@ -2415,25 +2415,25 @@ fn import_motd(game_dir: &Path, cfg: &str, data: &Path) -> &'static str {
 }
 
 pub fn import(dir: &Path) -> Result<Value, String> {
-    let dir = sys::canonical(dir).map_err(|_| "That folder isn't there.".to_string())?;
+    let dir = sys::canonical(dir).map_err(|_| crate::i18n::Msg::new("servers.folderIsntThere", "That folder isn't there.").en())?;
     if !hlds_in(&dir).is_file() {
-        return Err(format!("That folder has no {HLDS}. Pick the folder the dedicated server is in."));
+        return Err(crate::i18n::Msg::new("servers.folderHasNoPick", "That folder has no {{file}}. Pick the folder the dedicated server is in.").arg("file", &HLDS).en());
     }
     let game = ["cstrike", "czero"]
         .into_iter()
         .find(|g| dir.join(g).join("liblist.gam").is_file() && (g == &"cstrike" || !dir.join("cstrike/addons").is_dir()))
-        .ok_or("No Counter-Strike 1.6 or Condition Zero folder in there.")?;
+        .ok_or_else(|| crate::i18n::Msg::new("servers.noCounterStrike1", "No Counter-Strike 1.6 or Condition Zero folder in there.").en())?;
     let (kind, bottle) = if cfg!(windows) {
         ("windows".to_string(), None)
     } else if crate::gamebin::LINUX {
         ("linux".to_string(), None)
     } else {
-        let b = bottle_of(&dir).ok_or("On a Mac the server has to be inside a CrossOver bottle (its drive_c), so it can run.")?;
+        let b = bottle_of(&dir).ok_or_else(|| crate::i18n::Msg::new("servers.macServerHasInside", "On a Mac the server has to be inside a CrossOver bottle (its drive_c), so it can run.").en())?;
         ("crossover".to_string(), Some(b))
     };
     let list = load();
     if list.iter().any(|e| e.dir == dir) {
-        return Err("That server is in the list already.".into());
+        return Err(crate::i18n::Msg::new("servers.serverListAlready", "That server is in the list already.").en().into());
     }
     let cfg = sys::read_latin1(&dir.join(game).join("server.cfg")).unwrap_or_default();
     let name = cfg_value(&cfg, "hostname").filter(|n| !n.is_empty()).unwrap_or_else(|| "Imported server".into());
@@ -2694,7 +2694,7 @@ fn bottle_of(p: &Path) -> Option<String> {
 
 fn spawn(e: &Entry) -> Result<Child, String> {
     if !e.hlds().is_file() {
-        return Err("The server's files are missing. Delete it and make it again.".into());
+        return Err(crate::i18n::Msg::new("servers.serversFilesAreMissing", "The server's files are missing. Delete it and make it again.").en().into());
     }
     e.pin_address();
     // it may come up with other plugins: its console suggestions are asked for again
@@ -2707,7 +2707,7 @@ fn spawn(e: &Entry) -> Result<Child, String> {
         .stdin(Stdio::null())
         .stdout(log.try_clone().map_err(|err| err.to_string())?)
         .stderr(log);
-    let child = cmd.spawn().map_err(|err| format!("The server didn't start ({err})."))?;
+    let child = cmd.spawn().map_err(|err| crate::i18n::Msg::new("servers.serverDidntStart", "The server didn't start ({{reason}}).").arg("reason", &err).en())?;
     // not tied to the app: whether servers stop with it is decided when it quits
     // (main.rs), so turning "Keep servers running" on also keeps the ones already going.
     // Its pid is kept, so one the app lost track of (a crash) can still be ended.
@@ -2796,12 +2796,12 @@ pub(crate) fn remote_starting(id: &str) -> bool {
 }
 
 pub fn start(id: &str) -> Result<(), String> {
-    let e = get(id).ok_or("That server isn't there any more.")?;
+    let e = get(id).ok_or_else(|| crate::i18n::Msg::new("crashes.serverIsntMore", "That server isn't there any more.").en())?;
     if crate::backup::restoring_server(id) {
         return Err(crate::backup::RESTORING_SERVER.into());
     }
     if !e.ready {
-        return Err("This server isn't finished setting up.".into());
+        return Err(crate::i18n::Msg::new("servers.serverIsntFinishedSetting", "This server isn't finished setting up.").en().into());
     }
     // whoever runs Loner-Strike is Owner on their own server (their Steam account here)
     if let Some(steam) = crate::steam::own_steamid(None) {
@@ -2888,7 +2888,7 @@ pub fn start(id: &str) -> Result<(), String> {
         std::thread::sleep(Duration::from_millis(300));
         free()
     }) {
-        return Err(format!("Port {} is in use by another program on this computer. Close it, or change this server's port.", e.port));
+        return Err(crate::i18n::Msg::new("servers.portUseAnotherProgram", "Port {{port}} is in use by another program on this computer. Close it, or change this server's port.").arg("port", &e.port).en());
     }
     let child = spawn(&e)?;
     with_runs(|r| {
@@ -3359,9 +3359,9 @@ async fn api_select(State(st): State<Shared>, headers: HeaderMap, Json(req): Jso
         })
         .await
         .unwrap_or(false);
-        return answer(if ok { Ok(json!({"ok": true})) } else { Err("That game isn't installed.".into()) });
+        return answer(if ok { Ok(json!({"ok": true})) } else { Err(crate::i18n::Msg::new("servers.gameIsntInstalled", "That game isn't installed.").en().into()) });
     }
-    answer(Err("Pick CS 1.6 or Condition Zero.".into()))
+    answer(Err(crate::i18n::Msg::new("servers.pickCS16", "Pick CS 1.6 or Condition Zero.").en().into()))
 }
 
 async fn api_create_remote(State(st): State<Shared>, headers: HeaderMap, Json(req): Json<NewRemote>) -> (StatusCode, Json<Value>) {
@@ -3371,11 +3371,11 @@ async fn api_create_remote(State(st): State<Shared>, headers: HeaderMap, Json(re
     let res = crate::setup_api::resources_for(&st);
     let st2 = st.clone();
     let r = tokio::task::spawn_blocking(move || {
-        let client = client(&st2).ok_or("Set up the game on this computer first: the server's plugins are built with it.")?;
+        let client = client(&st2).ok_or_else(|| crate::i18n::Msg::new("servers.setUpGameComputer", "Set up the game on this computer first: the server's plugins are built with it.").en())?;
         create_remote(req, client, res?).map(|(id, job)| json!({"ok": true, "id": id, "job": job}))
     })
     .await
-    .unwrap_or_else(|_| Err("Loner-Strike hit an internal error. Try again, and copy the diagnostics from Settings if it keeps happening.".into()));
+    .unwrap_or_else(|_| Err(crate::i18n::Msg::new("extras.lonerStrikeHitAnInternal", "Loner-Strike hit an internal error. Try again, and copy the diagnostics from Settings if it keeps happening.").en().into()));
     answer(r)
 }
 
@@ -3397,7 +3397,7 @@ async fn api_probe_remote(headers: HeaderMap, Json(req): Json<NewRemote>) -> (St
                   "port": suggest_remote_port(&me, &all, ""), "used": used}))
     })
     .await
-    .unwrap_or_else(|_| Err("Loner-Strike hit an internal error. Try again, and copy the diagnostics from Settings if it keeps happening.".into()));
+    .unwrap_or_else(|_| Err(crate::i18n::Msg::new("extras.lonerStrikeHitAnInternal", "Loner-Strike hit an internal error. Try again, and copy the diagnostics from Settings if it keeps happening.").en().into()));
     answer(r)
 }
 
@@ -3432,7 +3432,7 @@ async fn api_pick_key(State(st): State<Shared>, headers: HeaderMap) -> (StatusCo
     if !from_panel(&headers) {
         return forbidden();
     }
-    let Some(app) = st.app.get().cloned() else { return answer(Err("Not available.".into())) };
+    let Some(app) = st.app.get().cloned() else { return answer(Err(crate::i18n::Msg::new("backup.notAvailable", "Not available.").en().into())) };
     let r = tokio::task::spawn_blocking(move || {
         let start = dirs::home_dir().map(|h| h.join(".ssh")).filter(|p| p.is_dir());
         let mut d = app.dialog().file().set_title("Pick the SSH key you log in to the server with (the file without .pub)");
@@ -3440,13 +3440,13 @@ async fn api_pick_key(State(st): State<Shared>, headers: HeaderMap) -> (StatusCo
             d = d.set_directory(s);
         }
         match d.blocking_pick_file().and_then(|p| p.into_path().ok()) {
-            Some(p) if p.extension().map(|e| e == "pub").unwrap_or(false) => Err("That's the public half (.pub). Pick the file with the same name without .pub.".to_string()),
+            Some(p) if p.extension().map(|e| e == "pub").unwrap_or(false) => Err(crate::i18n::Msg::new("servers.thatsPublicHalfPub", "That's the public half (.pub). Pick the file with the same name without .pub.").en()),
             Some(p) => Ok(json!({"ok": true, "path": p})),
             None => Ok(json!({"cancelled": true})),
         }
     })
     .await
-    .unwrap_or_else(|_| Err("Loner-Strike hit an internal error. Try again, and copy the diagnostics from Settings if it keeps happening.".into()));
+    .unwrap_or_else(|_| Err(crate::i18n::Msg::new("extras.lonerStrikeHitAnInternal", "Loner-Strike hit an internal error. Try again, and copy the diagnostics from Settings if it keeps happening.").en().into()));
     answer(r)
 }
 
@@ -3457,11 +3457,11 @@ async fn api_create(State(st): State<Shared>, headers: HeaderMap, on: Option<axu
     let res = crate::setup_api::resources_for(&st);
     let st2 = st.clone();
     let r = tokio::task::spawn_blocking(move || {
-        let client = client(&st2).ok_or("Set up the game first: servers are made from it.")?;
+        let client = client(&st2).ok_or_else(|| crate::i18n::Msg::new("servers.setUpGameFirst", "Set up the game first: servers are made from it.").en())?;
         create(req, client, res?).map(|(id, job)| json!({"ok": true, "id": id, "job": job}))
     })
     .await
-    .unwrap_or_else(|_| Err("Loner-Strike hit an internal error. Try again, and copy the diagnostics from Settings if it keeps happening.".into()));
+    .unwrap_or_else(|_| Err(crate::i18n::Msg::new("extras.lonerStrikeHitAnInternal", "Loner-Strike hit an internal error. Try again, and copy the diagnostics from Settings if it keeps happening.").en().into()));
     answer(r)
 }
 
@@ -3509,10 +3509,10 @@ async fn api_change(UrlPath(id): UrlPath<String>, headers: HeaderMap, on: Option
         phone_change(&mut req);
     }
     let r = tokio::task::spawn_blocking(move || -> Result<Value, String> {
-        let e = get(&id).ok_or("That server isn't there any more.")?;
+        let e = get(&id).ok_or_else(|| crate::i18n::Msg::new("crashes.serverIsntMore", "That server isn't there any more.").en())?;
         if let Some(v) = &req.visibility {
             if !["lan", "unlisted", "listed"].contains(&v.as_str()) {
-                return Err("Unknown visibility.".to_string());
+                return Err(crate::i18n::Msg::new("servers.unknownVisibility", "Unknown visibility.").en());
             }
         }
         if let Some(m) = &req.map {
@@ -3535,7 +3535,7 @@ async fn api_change(UrlPath(id): UrlPath<String>, headers: HeaderMap, on: Option
             // HLTV's ports count too, this server's own included
             let hltv = all.iter().any(|o| same(o) && o.hltv.enabled && (if o.id == id { o.hltv.port == Some(p) } else { crate::hltv::port_of(o) == p }));
             if hltv {
-                return Err(format!("Port {p} is used by HLTV. Pick another one."));
+                return Err(crate::i18n::Msg::new("servers.portUsedHLTVPick", "Port {{port}} is used by HLTV. Pick another one.").arg("port", &p).en());
             }
             if let Some(r) = e.remote.as_ref().filter(|_| p != e.port) {
                 // and what listens on the machine now (another program, or a server the app doesn't know)
@@ -3545,19 +3545,19 @@ async fn api_change(UrlPath(id): UrlPath<String>, headers: HeaderMap, on: Option
             // (servers this app made start at 27016: 27015 is your own game's)
             let lowest = if e.imported { 1024 } else { FIRST_PORT };
             if e.remote.is_none() && (!(lowest..=65000).contains(&p) || taken) {
-                return Err(format!("Pick a port from {lowest} to 65000 that no other server uses."));
+                return Err(crate::i18n::Msg::new("servers.pickPort65000No", "Pick a port from {{lowest}} to 65000 that no other server uses.").arg("lowest", &lowest).en());
             }
             if running(&id) && p != e.port {
-                return Err("Stop the server to change its port.".into());
+                return Err(crate::i18n::Msg::new("servers.stopServerChangePort", "Stop the server to change its port.").en().into());
             }
         }
         let listen_ip = req.listen_ip.as_ref().map(|t| t.trim().to_string());
         if let Some(ip) = listen_ip.as_ref().filter(|t| !t.is_empty()) {
             if e.remote.is_some() {
-                return Err("A server on a Linux machine listens on all of its addresses. Leave the listen address empty.".into());
+                return Err(crate::i18n::Msg::new("servers.serverLinuxMachineListens", "A server on a Linux machine listens on all of its addresses. Leave the listen address empty.").en().into());
             }
             if ip.parse::<std::net::Ipv4Addr>().is_err() {
-                return Err("The listen address is an IP address like 192.168.1.20, or empty for all of them.".into());
+                return Err(crate::i18n::Msg::new("servers.listenAddressIPAddress", "The listen address is an IP address like 192.168.1.20, or empty for all of them.").en().into());
             }
         }
         let public_address = req.public_address.as_deref().map(clean_public_address).transpose()?;
@@ -3566,16 +3566,16 @@ async fn api_change(UrlPath(id): UrlPath<String>, headers: HeaderMap, on: Option
             extra_args(t)?;
         }
         if req.tick_rate.is_some_and(|t| !TICK_RATES.contains(&t)) {
-            return Err("The tick rate is 100, 300, 500 or 1000.".into());
+            return Err(crate::i18n::Msg::new("servers.tickRate100300", "The tick rate is 100, 300, 500 or 1000.").en().into());
         }
         let password = req.password.as_ref().map(|p| p.trim().to_string());
         if password.as_ref().is_some_and(|p| !crate::sharing::password_ok(p)) {
-            return Err("Passwords can use letters, numbers, - and _ (up to 24).".into());
+            return Err(crate::i18n::Msg::new("browser.passwordsCanUseLettersNumbers", "Passwords can use letters, numbers, - and _ (up to 24).").en().into());
         }
         let restart_needed = |old: &Entry, new: &Entry| old.port != new.port || old.visibility != new.visibility || old.maxplayers != new.maxplayers || old.listen_ip != new.listen_ip || old.extra_args != new.extra_args || old.tick_rate.unwrap_or(300) != new.tick_rate.unwrap_or(300);
         let name = req.name.as_ref().map(|n| crate::sharing::clean_name(n));
         if name.as_ref().is_some_and(|n| n.is_empty()) {
-            return Err("Give the server a name.".into());
+            return Err(crate::i18n::Msg::new("servers.giveServerName", "Give the server a name.").en().into());
         }
         edit(|l| {
             if let Some(e) = l.iter_mut().find(|e| e.id == id) {
@@ -3626,7 +3626,7 @@ async fn api_change(UrlPath(id): UrlPath<String>, headers: HeaderMap, on: Option
                 }
             }
         })?;
-        let now = get(&id).ok_or("That server isn't there any more.")?;
+        let now = get(&id).ok_or_else(|| crate::i18n::Msg::new("crashes.serverIsntMore", "That server isn't there any more.").en())?;
         // bots on an empty server: a cvar, so a running server takes it now (and the start
         // options carry it from the next start); only if it can't be told, a restart
         let bots_live = if bots_when_empty(&e) != bots_when_empty(&now) && running(&id) {
@@ -3694,7 +3694,7 @@ async fn api_change(UrlPath(id): UrlPath<String>, headers: HeaderMap, on: Option
         Ok(json!({"ok": true, "restart": restart, "public_address": now.public_address, "connect": now.connect(), "listing": listing}))
     })
     .await
-    .unwrap_or_else(|_| Err("Loner-Strike hit an internal error. Try again, and copy the diagnostics from Settings if it keeps happening.".into()));
+    .unwrap_or_else(|_| Err(crate::i18n::Msg::new("extras.lonerStrikeHitAnInternal", "Loner-Strike hit an internal error. Try again, and copy the diagnostics from Settings if it keeps happening.").en().into()));
     answer(r)
 }
 
@@ -3702,7 +3702,7 @@ async fn api_change(UrlPath(id): UrlPath<String>, headers: HeaderMap, on: Option
 /// (closed and started again for an unlisted server once `restart` says so), else started
 /// with the address. Your own servers' Join and a shared server's (control::client::join).
 pub(crate) fn launch_join(st: &Shared, game: &str, address: &str, password: Option<String>, unlisted: bool, restart: bool, on_computer: bool) -> Result<Value, String> {
-    let client = client(st).ok_or("Couldn't find the game to join with.")?;
+    let client = client(st).ok_or_else(|| crate::i18n::Msg::new("servers.couldntFindGameJoin", "Couldn't find the game to join with.").en())?;
     // the game already open: Steam tells it to join; otherwise it starts joining
     if sys::game_running() && unlisted {
         // an unlisted server doesn't answer the game's lookups, so the open game
@@ -3712,7 +3712,7 @@ pub(crate) fn launch_join(st: &Shared, game: &str, address: &str, password: Opti
         }
         // closing the game is for the person at the computer, not a phone
         if !on_computer {
-            return Err("Close the game on the computer first, then press Join.".into());
+            return Err(crate::i18n::Msg::new("servers.closeGameComputerFirst", "Close the game on the computer first, then press Join.").en().into());
         }
         sys::close_game()?;
     } else if sys::game_running() {
@@ -3738,7 +3738,7 @@ async fn api_modes(UrlPath(id): UrlPath<String>, headers: HeaderMap) -> (StatusC
         return forbidden();
     }
     let r = tokio::task::spawn_blocking(move || -> Result<Value, String> {
-        let e = get(&id).ok_or("That server isn't there any more.")?;
+        let e = get(&id).ok_or_else(|| crate::i18n::Msg::new("crashes.serverIsntMore", "That server isn't there any more.").en())?;
         let am = e.dir.join(&e.game).join("addons/amxmodx");
         let modes = crate::extras::parse_modes(&sys::read_latin1(&am.join("configs/gamemodes/modes.ini")).unwrap_or_default());
         // the mode it was last in, as the server has it (a VPS server's copy here can be old)
@@ -3750,7 +3750,7 @@ async fn api_modes(UrlPath(id): UrlPath<String>, headers: HeaderMap) -> (StatusC
         Ok(json!({"modes": modes.iter().map(|(id, name)| json!({"id": id, "name": name})).collect::<Vec<_>>(), "mode": current}))
     })
     .await
-    .unwrap_or_else(|_| Err("Couldn't read the server's modes.".into()));
+    .unwrap_or_else(|_| Err(crate::i18n::Msg::new("servers.couldntReadServersModes", "Couldn't read the server's modes.").en().into()));
     answer(r)
 }
 
@@ -3760,7 +3760,7 @@ async fn api_action(State(st): State<Shared>, UrlPath((id, action)): UrlPath<(St
     }
     let body = body.map(|Json(b)| b).unwrap_or_default();
     if !action_allowed(&action, on.is_some(), phone.is_some()) {
-        return answer(Err("Do that from the computer running Loner-Strike.".into()));
+        return answer(Err(crate::i18n::Msg::new("appApi.doThatFromTheComputer", "Do that from the computer running Loner-Strike.").en().into()));
     }
     if matches!(action.as_str(), "delete" | "rebuild" | "retry") && crate::backup::restoring_server(&id) {
         return answer(Err(crate::backup::RESTORING_SERVER_BUSY.into()));
@@ -3772,7 +3772,7 @@ async fn api_action(State(st): State<Shared>, UrlPath((id, action)): UrlPath<(St
             "start" => {
                 // (its files are being changed: it's started again when they're in if it was running)
                 if crate::setup_api::updating(&id).is_some() {
-                    return Err("Its updates are going in. It starts again by itself if it was running; otherwise start it when they're in.".into());
+                    return Err(crate::i18n::Msg::new("servers.updatesAreGoingStarts", "Its updates are going in. It starts again by itself if it was running; otherwise start it when they're in.").en().into());
                 }
                 start(&id)?;
                 // started in a mode picked beforehand: switched to it once it's up
@@ -3787,7 +3787,7 @@ async fn api_action(State(st): State<Shared>, UrlPath((id, action)): UrlPath<(St
             }
             "restart" => {
                 if crate::setup_api::updating(&id).is_some() {
-                    return Err("Its updates are going in. It starts again by itself when they're in.".into());
+                    return Err(crate::i18n::Msg::new("servers.updatesAreGoingStarts2", "Its updates are going in. It starts again by itself when they're in.").en().into());
                 }
                 stop(&id);
                 start(&id).map(|_| json!({"ok": true}))
@@ -3796,25 +3796,25 @@ async fn api_action(State(st): State<Shared>, UrlPath((id, action)): UrlPath<(St
             // again around it if it's running; asks first when people are playing
             "apply-updates" => crate::setup_api::apply_updates(&st2, &id, body["force"].as_bool() == Some(true)),
             "update" => {
-                let e = get(&id).ok_or("That server isn't there any more.")?;
+                let e = get(&id).ok_or_else(|| crate::i18n::Msg::new("crashes.serverIsntMore", "That server isn't there any more.").en())?;
                 // (a Linux server's shared control program comes from the app's resources)
                 let res = e.remote.as_ref().map(|_| crate::setup_api::resources_for(&st2)).transpose()?;
                 update_files(e, res).map(|job| json!({"ok": true, "job": job}))
             }
             "join" => {
-                let e = get(&id).ok_or("That server isn't there any more.")?;
+                let e = get(&id).ok_or_else(|| crate::i18n::Msg::new("crashes.serverIsntMore", "That server isn't there any more.").en())?;
                 let pw = Some(join_password(&e)).filter(|p| !p.is_empty());
                 launch_join(&st2, &e.game, &e.join_address(), pw, e.visibility == "unlisted", body["restart"].as_bool().unwrap_or(false), on_computer)
             }
             "rebuild" => {
                 // a server on another machine, wiped and set up again with the same details
-                let e = get(&id).ok_or("That server isn't there any more.")?;
-                let r = e.remote.clone().ok_or("Rebuild from scratch is for servers on another machine.")?;
-                let client = client(&st2).ok_or("Set up the game on this computer first.")?;
+                let e = get(&id).ok_or_else(|| crate::i18n::Msg::new("crashes.serverIsntMore", "That server isn't there any more.").en())?;
+                let r = e.remote.clone().ok_or_else(|| crate::i18n::Msg::new("servers.rebuildScratchServersAnother", "Rebuild from scratch is for servers on another machine.").en())?;
+                let client = client(&st2).ok_or_else(|| crate::i18n::Msg::new("tools.studio.settings.setGameComputerFirst", "Set up the game on this computer first.").en())?;
                 let res = crate::setup_api::resources_for(&st2)?;
                 // everything that can say no goes first, so a refusal leaves the server as it was
                 if setup::current().state == "running" {
-                    return Err("Something else is being set up. Wait for it to finish, then rebuild.".into());
+                    return Err(crate::i18n::Msg::new("servers.somethingElseBeingSet", "Something else is being set up. Wait for it to finish, then rebuild.").en().into());
                 }
                 let mut with = e.setup_with.clone().unwrap_or(SetupWith { template: "local".into(), components: vec![], password: String::new() });
                 // the join password lives in this computer's copy, which is about to go
@@ -3838,7 +3838,7 @@ async fn api_action(State(st): State<Shared>, UrlPath((id, action)): UrlPath<(St
                 // this computer's copy too (only ever a folder we made: <servers root>/<id>)
                 let ok_dir = made_here(&e);
                 if ok_dir && e.dir.is_dir() {
-                    std::fs::remove_dir_all(&e.dir).map_err(|err| format!("Couldn't clear this computer's copy ({err})."))?;
+                    std::fs::remove_dir_all(&e.dir).map_err(|err| crate::i18n::Msg::new("servers.couldntClearComputersCopy", "Couldn't clear this computer's copy ({{reason}}).").arg("reason", &err).en())?;
                 }
                 drop(guard);
                 // (after the sync lock: shared lists take theirs first, then sync)
@@ -3852,15 +3852,15 @@ async fn api_action(State(st): State<Shared>, UrlPath((id, action)): UrlPath<(St
             }
             "retry" => {
                 // a setup that stopped part way, again with the same details
-                let e = get(&id).ok_or("That server isn't there any more.")?;
+                let e = get(&id).ok_or_else(|| crate::i18n::Msg::new("crashes.serverIsntMore", "That server isn't there any more.").en())?;
                 // a fresh setup wouldn't bring the backup's settings, admins or passwords
                 if crate::backup::restore_unfinished(&id) {
-                    return Err("This server was made by a restore that didn't finish. Delete it in the list, then restore the backup again.".into());
+                    return Err(crate::i18n::Msg::new("servers.serverWasMadeRestore", "This server was made by a restore that didn't finish. Delete it in the list, then restore the backup again.").en().into());
                 }
                 if e.ready {
-                    return Err("Only a server whose setup didn't finish can be tried again.".into());
+                    return Err(crate::i18n::Msg::new("servers.onlyServerWhoseSetup", "Only a server whose setup didn't finish can be tried again.").en().into());
                 }
-                let client = client(&st2).ok_or("Set up the game on this computer first.")?;
+                let client = client(&st2).ok_or_else(|| crate::i18n::Msg::new("tools.studio.settings.setGameComputerFirst", "Set up the game on this computer first.").en())?;
                 let res = crate::setup_api::resources_for(&st2)?;
                 // on this computer: the same steps again, in the folder it has
                 if e.remote.is_none() {
@@ -3885,7 +3885,7 @@ async fn api_action(State(st): State<Shared>, UrlPath((id, action)): UrlPath<(St
                 Ok(json!({"ok": true, "job": job}))
             }
             "delete" => {
-                let e = get(&id).ok_or("That server isn't there any more.")?;
+                let e = get(&id).ok_or_else(|| crate::i18n::Msg::new("crashes.serverIsntMore", "That server isn't there any more.").en())?;
                 // no upload starts while it goes (one would make its folders again)
                 let guard = sync_guard();
                 // on another machine: its service and folder there go too (if it can be reached)
@@ -3899,7 +3899,7 @@ async fn api_action(State(st): State<Shared>, UrlPath((id, action)): UrlPath<(St
                 // only ever a folder we made: <servers root>/<id>
                 let ok_dir = made_here(&e);
                 if ok_dir && e.dir.is_dir() {
-                    std::fs::remove_dir_all(&e.dir).map_err(|err| format!("Couldn't delete the server's folder ({err})."))?;
+                    std::fs::remove_dir_all(&e.dir).map_err(|err| crate::i18n::Msg::new("servers.couldntDeleteServersFolder", "Couldn't delete the server's folder ({{reason}}).").arg("reason", &err).en())?;
                 }
                 edit(|l| l.retain(|x| x.id != id))?;
                 drop(guard);
@@ -3912,11 +3912,11 @@ async fn api_action(State(st): State<Shared>, UrlPath((id, action)): UrlPath<(St
                 crate::backup::forget_server(&id);
                 Ok(json!({"ok": true, "note": note}))
             }
-            _ => Err("Unknown action.".into()),
+            _ => Err(crate::i18n::Msg::new("community.unknownAction", "Unknown action.").en().into()),
         }
     })
     .await
-    .unwrap_or_else(|_| Err("Loner-Strike hit an internal error. Try again, and copy the diagnostics from Settings if it keeps happening.".into()));
+    .unwrap_or_else(|_| Err(crate::i18n::Msg::new("extras.lonerStrikeHitAnInternal", "Loner-Strike hit an internal error. Try again, and copy the diagnostics from Settings if it keeps happening.").en().into()));
     answer(r)
 }
 
@@ -3933,7 +3933,7 @@ fn action_allowed(action: &str, on_computer: bool, on_phone: bool) -> bool {
 /// What's checked on the machine, each with whether it's right and, if not, what the app can
 /// do about it ("fix": the item to send back) or what the person can.
 fn security_items(e: &Entry) -> Result<Value, String> {
-    let r = e.remote.as_ref().ok_or("The security check is for servers on a Linux machine.")?;
+    let r = e.remote.as_ref().ok_or_else(|| crate::i18n::Msg::new("servers.securityCheckServersLinux", "The security check is for servers on a Linux machine.").en())?;
     let (_, out) = crate::remote::exec_quick(r, &crate::remote::security_check_sh(&e.id))?;
     let kv: HashMap<&str, &str> = out.lines().filter_map(|l| l.split_once('=')).map(|(k, v)| (k.trim(), v.trim())).collect();
     let get = |k: &str| kv.get(k).copied().unwrap_or("");
@@ -3989,7 +3989,7 @@ async fn api_security(UrlPath(id): UrlPath<String>, on: Option<axum::Extension<c
     if !crate::server::owner(&on, &phone) {
         return forbidden();
     }
-    answer(tokio::task::spawn_blocking(move || get(&id).ok_or("That server isn't there any more.".to_string()).and_then(|e| security_items(&e))).await.unwrap_or_else(|_| Err("The check didn't finish.".into())))
+    answer(tokio::task::spawn_blocking(move || get(&id).ok_or("That server isn't there any more.".to_string()).and_then(|e| security_items(&e))).await.unwrap_or_else(|_| Err(crate::i18n::Msg::new("crashes.theCheckDidntFinish", "The check didn't finish.").en().into())))
 }
 
 #[derive(Deserialize)]
@@ -4003,8 +4003,8 @@ async fn api_security_fix(UrlPath(id): UrlPath<String>, headers: HeaderMap, on: 
     }
     answer(
         tokio::task::spawn_blocking(move || -> Result<Value, String> {
-            let e = get(&id).ok_or("That server isn't there any more.")?;
-            let r = e.remote.clone().ok_or("The security check is for servers on a Linux machine.")?;
+            let e = get(&id).ok_or_else(|| crate::i18n::Msg::new("crashes.serverIsntMore", "That server isn't there any more.").en())?;
+            let r = e.remote.clone().ok_or_else(|| crate::i18n::Msg::new("servers.securityCheckServersLinux", "The security check is for servers on a Linux machine.").en())?;
             let mut last = String::new();
             let run = |script: String, last: &mut String| -> Result<(), String> {
                 let code = crate::remote::exec_stream(&r, &format!("{} bash -s", crate::remote::setup_env(&e.id, &e.game)), script.as_bytes(), |l| {
@@ -4013,7 +4013,7 @@ async fn api_security_fix(UrlPath(id): UrlPath<String>, headers: HeaderMap, on: 
                     }
                 })?;
                 if code != 0 {
-                    return Err(format!("It didn't work on the machine ({last})."));
+                    return Err(crate::i18n::Msg::new("servers.didntWorkMachine", "It didn't work on the machine ({{last}}).").arg("last", &last).en());
                 }
                 Ok(())
             };
@@ -4023,28 +4023,28 @@ async fn api_security_fix(UrlPath(id): UrlPath<String>, headers: HeaderMap, on: 
                 "firewall" => {
                     // (chosen here: closed for every game server on the machine, and remembered)
                     let pre = "sudo -n rm -f /etc/lonerstrike/rcon-open; sudo -n mkdir -p /etc/lonerstrike; sudo -n touch /etc/lonerstrike/rcon-asked\n";
-                    let stage = crate::remote::setup_stage("firewall").ok_or("That isn't something the app can fix.")?;
+                    let stage = crate::remote::setup_stage("firewall").ok_or_else(|| crate::i18n::Msg::new("servers.isntSomethingAppCan", "That isn't something the app can fix.").en())?;
                     run(stage.replacen("sudo tee /usr/local/sbin/lonerstrike-firewall", &format!("{pre}sudo tee /usr/local/sbin/lonerstrike-firewall"), 1), &mut last)?
                 }
-                "security" => run(crate::remote::setup_stage("security").ok_or("That isn't something the app can fix.")?, &mut last)?,
+                "security" => run(crate::remote::setup_stage("security").ok_or_else(|| crate::i18n::Msg::new("servers.isntSomethingAppCan", "That isn't something the app can fix.").en())?, &mut last)?,
                 "reboot" => {
                     // (never with people on; the game starts again by itself after)
                     if view(&e)["state"] == "running" {
                         if let Some((info, _)) = crate::browser::info(&e.join_address()) {
                             if info.players.saturating_sub(info.bots) > 0 {
-                                return Err("People are playing on it. Restart the machine when they've left.".into());
+                                return Err(crate::i18n::Msg::new("servers.peopleArePlayingRestart", "People are playing on it. Restart the machine when they've left.").en().into());
                             }
                         }
                     }
                     let _ = crate::remote::exec_quick(&r, "sudo -n systemctl reboot");
                     return Ok(json!({"ok": true, "rebooting": true}));
                 }
-                _ => return Err("That isn't something the app can fix.".into()),
+                _ => return Err(crate::i18n::Msg::new("servers.isntSomethingAppCan", "That isn't something the app can fix.").en().into()),
             }
             security_items(&e)
         })
         .await
-        .unwrap_or_else(|_| Err("It didn't finish.".into())),
+        .unwrap_or_else(|_| Err(crate::i18n::Msg::new("servers.didntFinish", "It didn't finish.").en().into())),
     )
 }
 
@@ -4055,7 +4055,7 @@ async fn api_rcon_password(UrlPath(id): UrlPath<String>, headers: HeaderMap, on:
         return forbidden();
     }
     let pw = get(&id).and_then(|e| std::fs::read_to_string(e.dir.join(&e.game).join("addons/amxmodx/data/gamemodes/panel_rcon.txt")).ok());
-    answer(pw.map(|p| json!({"ok": true, "password": p.trim()})).ok_or_else(|| "This server has no console password yet.".to_string()))
+    answer(pw.map(|p| json!({"ok": true, "password": p.trim()})).ok_or_else(|| crate::i18n::Msg::new("servers.serverHasNoConsole", "This server has no console password yet.").en()))
 }
 
 #[derive(Deserialize)]
@@ -4074,14 +4074,14 @@ async fn api_set_rcon_password(UrlPath(id): UrlPath<String>, headers: HeaderMap,
     }
     let on_phone = on.is_none();
     if on_phone && req.password.is_some() {
-        return answer(Err("Type your own console password on the computer running Loner-Strike. Here you can make a random one.".into()));
+        return answer(Err(crate::i18n::Msg::new("servers.typeYourOwnConsole", "Type your own console password on the computer running Loner-Strike. Here you can make a random one.").en().into()));
     }
     let r = tokio::task::spawn_blocking(move || -> Result<Value, String> {
-        let e = get(&id).ok_or("That server isn't there any more.")?;
+        let e = get(&id).ok_or_else(|| crate::i18n::Msg::new("crashes.serverIsntMore", "That server isn't there any more.").en())?;
         let pw = match req.password.map(|p| p.trim().to_string()) {
             Some(p) => {
                 if !(8..=32).contains(&p.len()) || !p.bytes().all(|c| c.is_ascii_alphanumeric() || c == b'-' || c == b'_') {
-                    return Err("Console passwords are 8 to 32 letters, numbers, - and _.".into());
+                    return Err(crate::i18n::Msg::new("servers.consolePasswordsAre8", "Console passwords are 8 to 32 letters, numbers, - and _.").en().into());
                 }
                 p
             }
@@ -4097,7 +4097,7 @@ async fn api_set_rcon_password(UrlPath(id): UrlPath<String>, headers: HeaderMap,
         if running(&id) {
             let told = e.rcon().map(|rc| rc.send(&format!("rcon_password \"{pw}\"")).is_ok()).unwrap_or(false);
             if !told {
-                return Err("The server didn't take the new password, so it wasn't changed. Try again, or stop the server and change it then.".into());
+                return Err(crate::i18n::Msg::new("servers.serverDidntTakeNew", "The server didn't take the new password, so it wasn't changed. Try again, or stop the server and change it then.").en().into());
             }
         }
         let data = e.dir.join(&e.game).join("addons/amxmodx/data/gamemodes");
@@ -4115,7 +4115,7 @@ async fn api_set_rcon_password(UrlPath(id): UrlPath<String>, headers: HeaderMap,
         Ok(if on_phone { json!({"ok": true}) } else { json!({"ok": true, "password": pw}) })
     })
     .await
-    .unwrap_or_else(|_| Err("Loner-Strike hit an internal error. Try again, and copy the diagnostics from Settings if it keeps happening.".into()));
+    .unwrap_or_else(|_| Err(crate::i18n::Msg::new("extras.lonerStrikeHitAnInternal", "Loner-Strike hit an internal error. Try again, and copy the diagnostics from Settings if it keeps happening.").en().into()));
     answer(r)
 }
 
@@ -4151,8 +4151,8 @@ async fn api_console_hints(UrlPath(id): UrlPath<String>, headers: HeaderMap, on:
     let on_phone = on.is_none();
     let req = req.map(|Json(r)| r).unwrap_or_default();
     let r = tokio::task::spawn_blocking(move || {
-        let e = get(&id).ok_or("That server isn't there any more.")?;
-        let rcon = e.rcon().ok_or("The server isn't set up yet.")?;
+        let e = get(&id).ok_or_else(|| crate::i18n::Msg::new("crashes.serverIsntMore", "That server isn't there any more.").en())?;
+        let rcon = e.rcon().ok_or_else(|| crate::i18n::Msg::new("control.serverIsntSetUp", "The server isn't set up yet.").en())?;
         let fits = |n: &str| !on_phone || crate::control::rules::console_line(crate::control::Role::Admin, n).is_ok();
         if let Some(name) = req.value {
             let name = name.trim();
@@ -4163,7 +4163,7 @@ async fn api_console_hints(UrlPath(id): UrlPath<String>, headers: HeaderMap, on:
         crate::consolehints::for_server(&id, &rcon, refresh).map(|items| json!({"ok": true, "items": items.into_iter().filter(|i| fits(&i.n)).collect::<Vec<_>>()}))
     })
     .await
-    .unwrap_or_else(|_| Err("Loner-Strike hit an internal error. Try again, and copy the diagnostics from Settings if it keeps happening.".into()));
+    .unwrap_or_else(|_| Err(crate::i18n::Msg::new("extras.lonerStrikeHitAnInternal", "Loner-Strike hit an internal error. Try again, and copy the diagnostics from Settings if it keeps happening.").en().into()));
     answer(r)
 }
 
@@ -4173,23 +4173,23 @@ async fn api_console_hints(UrlPath(id): UrlPath<String>, headers: HeaderMap, on:
 fn console_check(cmd: &str, on_phone: bool) -> Result<(), String> {
     let cmd = cmd.trim();
     if cmd.is_empty() || cmd.len() > 200 || cmd.chars().any(|c| c.is_control()) {
-        return Err("That command can't be sent.".into());
+        return Err(crate::i18n::Msg::new("control.rules.thatCommandCantBeSent", "That command can't be sent.").en().into());
     }
     // (several commands joined with ; are fine at the computer, each one checked: none may set
     // the console password, which would cut the app off from the server; the phone sends one
     // at a time, within the helpers' rules below)
     if on_phone && cmd.contains(';') {
-        return Err("One command at a time (no ;).".into());
+        return Err(crate::i18n::Msg::new("control.rules.oneCommandAtATime", "One command at a time (no ;).").en().into());
     }
     for part in cmd.split(';') {
         // the game reads a quoted name as the command itself, in any case
         let word = part.trim_start_matches(|c: char| c == '"' || c.is_whitespace()).split(|c: char| c == '"' || c.is_whitespace()).next().unwrap_or("").to_ascii_lowercase();
         if word.starts_with("rcon_password") {
-            return Err("That command can't be sent.".into());
+            return Err(crate::i18n::Msg::new("control.rules.thatCommandCantBeSent", "That command can't be sent.").en().into());
         }
     }
     if on_phone {
-        crate::control::rules::console_line(crate::control::Role::Admin, cmd).map_err(|_| "That command can only be sent from the computer running Loner-Strike.".to_string())?;
+        crate::control::rules::console_line(crate::control::Role::Admin, cmd).map_err(|_| crate::i18n::Msg::new("servers.commandCanOnlySent", "That command can only be sent from the computer running Loner-Strike.").en())?;
     }
     Ok(())
 }
@@ -4206,13 +4206,13 @@ async fn api_console_cmd(UrlPath(id): UrlPath<String>, headers: HeaderMap, on: O
         return answer(Err(why));
     }
     let r = tokio::task::spawn_blocking(move || {
-        let e = get(&id).ok_or("That server isn't there any more.")?;
-        let rcon = e.rcon().ok_or("The server isn't set up yet.")?;
+        let e = get(&id).ok_or_else(|| crate::i18n::Msg::new("crashes.serverIsntMore", "That server isn't there any more.").en())?;
+        let rcon = e.rcon().ok_or_else(|| crate::i18n::Msg::new("control.serverIsntSetUp", "The server isn't set up yet.").en())?;
         // (keys and passwords blanked, as in the console: cvarlist prints them all)
-        rcon.send(&cmd).map(|out| json!({"reply": out.lines().map(hide_passwords).collect::<Vec<_>>().join("\n")})).map_err(|_| "The server didn't answer. Check that it's running.".to_string())
+        rcon.send(&cmd).map(|out| json!({"reply": out.lines().map(hide_passwords).collect::<Vec<_>>().join("\n")})).map_err(|_| crate::i18n::Msg::new("consolehints.theServerDidntAnswerCheck", "The server didn't answer. Check that it's running.").en())
     })
     .await
-    .unwrap_or_else(|_| Err("Loner-Strike hit an internal error. Try again, and copy the diagnostics from Settings if it keeps happening.".into()));
+    .unwrap_or_else(|_| Err(crate::i18n::Msg::new("extras.lonerStrikeHitAnInternal", "Loner-Strike hit an internal error. Try again, and copy the diagnostics from Settings if it keeps happening.").en().into()));
     answer(r)
 }
 
@@ -4225,7 +4225,7 @@ async fn api_import(headers: HeaderMap, Json(req): Json<ImportReq>) -> (StatusCo
     if !from_panel(&headers) {
         return forbidden();
     }
-    let r = tokio::task::spawn_blocking(move || import(Path::new(&crate::sys::clean_path(&req.dir)))).await.unwrap_or_else(|_| Err("Loner-Strike hit an internal error. Try again, and copy the diagnostics from Settings if it keeps happening.".into()));
+    let r = tokio::task::spawn_blocking(move || import(Path::new(&crate::sys::clean_path(&req.dir)))).await.unwrap_or_else(|_| Err(crate::i18n::Msg::new("extras.lonerStrikeHitAnInternal", "Loner-Strike hit an internal error. Try again, and copy the diagnostics from Settings if it keeps happening.").en().into()));
     answer(r)
 }
 
@@ -4235,7 +4235,7 @@ async fn api_pick_folder(State(st): State<Shared>, headers: HeaderMap, body: Opt
     if !from_panel(&headers) {
         return forbidden();
     }
-    let Some(app) = st.app.get().cloned() else { return answer(Err("No window.".into())) };
+    let Some(app) = st.app.get().cloned() else { return answer(Err(crate::i18n::Msg::new("sounds.noWindow", "No window.").en().into())) };
     // the same picker for a server you already run, a game folder, or where servers go
     let title = match body.as_ref().and_then(|Json(b)| b["purpose"].as_str()) {
         Some("servers") => "Pick the folder new servers go in",
@@ -4334,7 +4334,7 @@ pub fn restart_of(dir: &Path, game: &str) -> Option<DailyRestart> {
 
 pub fn set_restart(dir: &Path, game: &str, r: DailyRestart) -> Result<(), String> {
     if get_by_dir(dir, game).is_none() {
-        return Err("That server isn't there any more.".into());
+        return Err(crate::i18n::Msg::new("crashes.serverIsntMore", "That server isn't there any more.").en().into());
     }
     edit(|l| l.iter_mut().filter(|e| e.dir == dir && e.game == game).for_each(|e| e.restart = Some(r.clone())))?;
     schedule_restarts();

@@ -36,7 +36,7 @@
     "adminPowers": "Админские права",
     "kickBanChangeMapsAnd": "Кик, бан, смена карт и так далее. Зависят от самой роли; админы открывают меню командой amxmodmenu в консоли.",
     "allowInEveryMode": "Разрешить во всех режимах",
-    "doubleJumpRespawnNoclipAnd": "Двойной прыжок, возрождение, noclip и god mode обычно выключены в Zombie, Hide and Seek, Deathrun, Kreedz, Knife arena, Base Builder, Soccer Jam, Paintball и Tour of Duty, где они испортят игру.",
+    "doubleJumpRespawnNoclipAnd": "Двойной прыжок, возрождение, noclip и годмод обычно выключены в Zombie, Прятках, Deathrun, Kreedz, Ножевой арене, Base Builder, Soccer Jam, Paintball и Tour of Duty, где они испортят игру.",
     "aPlayerCountsAsTheir": "Игрок считается по своей высшей роли. Боты никогда не получают способностей. Ты, хост, считаешься владельцем, только если включено «Привилегии и мне» в разделе «VIP и донаты». Игроки могут написать <b>/vip</b> в игре, чтобы увидеть, что им доступно.",
     "vip": "/vip",
     "whatSpawnGearGivesAnd": "Что даёт снаряжение при возрождении и где люди могут поддержать твой сервер.",
@@ -62,7 +62,7 @@
     "aGreenTagInFront": "Зелёный тег перед ником в чате: [VIP], а для персонала — роль ([MOD], [ADMIN], [OWNER]).",
     "youGetThePerksToo": "Привилегии и мне",
     "asTheHostYoureCounted": "Как хост ты считаешься владельцем — для снаряжения при возрождении и способностей выше.",
-    "toKeepThingsFairModes": "Для честной игры режимы вроде Zombie, Hide and Seek, Deathrun, Kreedz и Knife arena пропускают бонусы при возрождении, а deathmatch и режимы с одним оружием дают только броню и набор сапёра. Изменения сразу доходят до запущенной игры; проверка режима — на следующей карте.",
+    "toKeepThingsFairModes": "Для честной игры режимы вроде Zombie, Пряток, Deathrun, Kreedz и Ножевой арены пропускают бонусы при возрождении, а deathmatch и режимы с одним оружием дают только броню и набор сапёра. Изменения сразу доходят до запущенной игры; проверка режима — на следующей карте.",
     "removed": "Убран",
     "saved": "Сохранено"
   },

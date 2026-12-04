@@ -101,7 +101,7 @@
   "fleeWhenBadlyHurt": "{{rowLabel}}: bēgt, kad smagi ievainots",
   "modelsMoreOne": "Modeļiem, kuriem ir vairāk nekā viens",
   "modelsPartsChoose": "Modeļiem ar izvēlamām daļām",
-  "whoeverKillsLastStand": "Tam, kurš to nogalina (Last Stand maksā arī savu)",
+  "whoeverKillsLastStand": "Tam, kurš to nogalina („Pēdējā aizstāvība” maksā arī savu)",
   "friendly": "Draudzīgs",
   "community": "No Kopienas",
   "communityAlt": "no Kopienas",
@@ -150,7 +150,7 @@
   "keepAway": "Turēties pa gabalu",
   "kind": "Veids",
   "lastAttacker": "Pēdējais uzbrucējs",
-  "lastStandGivesEnemies": "Last Stand saviem ienaidniekiem dod savu veselības tabulu (zombijs 100, skrējējs 60, brutālis 450, spļāvējs 120, bosis 3000), kas aug ar katru vilni. Atzīmē, lai tā vietā izmantotu tipu veselību no šīs studijas.",
+  "lastStandGivesEnemies": "„Pēdējā aizstāvība” saviem ienaidniekiem dod savu veselības tabulu (zombijs 100, skrējējs 60, brutālis 450, spļāvējs 120, bosis 3000), kas aug ar katru vilni. Atzīmē, lai tā vietā izmantotu tipu veselību no šīs studijas.",
   "loading3dView": "Ielādē 3D skatu…",
   "looking": "Meklē…",
   "lookingServers": "Pārbauda tavus serverus…",
@@ -160,7 +160,7 @@
   "make": "Izveidot",
   "makeOneTemplate": "Izveido to no veidnes.",
   "makeLineEndWave": "Lai šī rinda beidzas pie kāda viļņa",
-  "npcHint": "Taisi runājošu tēlu vai kaut ko, ko var lietot? Novieto NPC vai interaktīvu objektu <editor>karšu redaktorā</editor> vai <studio>Game Mode Studio</studio>.",
+  "npcHint": "Taisi runājošu tēlu vai kaut ko, ko var lietot? Novieto NPC vai interaktīvu objektu <editor>karšu redaktorā</editor> vai <studio>Spēles režīmu studijā</studio>.",
   "miniTurretSmallFast": "Mini sargtornis: mazs, ātri šaujošs sargs",
   "misses": "Netrāpa",
   "mix": "Sastāvs",
@@ -332,7 +332,7 @@
   "keepComing": "Tās nāk un nāk",
   "gamesUsesListBelow": "Šīs spēles režīms {{modeName}} izmanto tavu sarakstu zemāk (no nākamās kartes).",
   "lineGoesWaveAfter": "Šī rinda turpinās visiem nākamajiem viļņiem",
-  "mapDidntLoadType": "Šī karte neielādēja šo tipu. Režīmā Last Stand pievieno to viļņiem, tad nomaini karti.",
+  "mapDidntLoadType": "Šī karte neielādēja šo tipu. Režīmā „Pēdējā aizstāvība” pievieno to viļņiem, tad nomaini karti.",
   "modelNoRunOwn": "Šim modelim nav savas skriešanas: spēle ātrāk atskaņo iešanu",
   "modelNothingGameWould": "Šajā modelī nav nekā, ko spēle šim atskaņotu",
   "tier": "{{tier}}. pakāpe",
@@ -409,7 +409,7 @@
   "modeReadsWavesIni": "Režīms, kas lasa waves.ini pēc sava id",
   "sOwnBabyGarg": "Režīma {{modeName}} paša: baby garg 7. vilnī, tad bosis vai gonarch katru 5. vilni no 10.; hound un snark bari katru 6. vilni; smagie no 11.",
   "huntFleeWavesDefault": "Medīt un bēgt tikai šajos viļņos; Noklusējums izmanto iestatījumus augstāk.",
-  "wavesComeWaveSpawners": "Viļņi nāk no kartē novietotiem viļņu spawneriem. Last Stand novieto savus standarta kartēs, ko pazīst (un vienu teroristu spawnā jebkurā citā); novieto savus karšu redaktorā, lai izvēlētos, kur, cik tālu viens no otra un cik ātri tās nāk.",
+  "wavesComeWaveSpawners": "Viļņi nāk no kartē novietotiem viļņu spawneriem. „Pēdējā aizstāvība” novieto savus standarta kartēs, ko pazīst (un vienu teroristu spawnā jebkurā citā); novieto savus karšu redaktorā, lai izvēlētos, kur, cik tālu viens no otra un cik ātri tie nāk.",
   "infected": "Inficētie",
   "alien": "Citplanētieši",
   "wildlife": "Savvaļa",
@@ -490,5 +490,58 @@
   "busy": {
     "remixing": "Remiksē…",
     "saving": "Saglabā…"
-  }
+  },
+  "summary": {
+    "line": "{{who}}{{speed}}, {{mood}}{{attack}}; {{home}}{{flee}}{{respawn}}.",
+    "who": {
+      "boss": "Bosa izturības {{what}}",
+      "tough": "Izturīgs {{what}}",
+      "fragile": "Trausls {{what}}",
+      "average": "Vidēji izturīgs {{what}}"
+    },
+    "friendly": "draudzīgs {{what}}",
+    "what": {
+      "infected": "inficētais",
+      "alien": "citplanētietis",
+      "wildlife": "dzīvnieks",
+      "mechanical": "mehānisms",
+      "boss": "bosis",
+      "special": "īpašais tips",
+      "turret": "sargtornis"
+    },
+    "speed": {
+      "fast": ", ļoti žigls",
+      "quick": ", žigls",
+      "slow": ", lēns",
+      "verySlow": ", ļoti lēns"
+    },
+    "mood": {
+      "friendly": "spēlētāju pusē: šauj uz radībām, ko pamana",
+      "anyone": "uzbrūk ikvienam, ko pamana",
+      "close": "uzbrūk tam, kas pienāk tuvu",
+      "never": "nekad nesāk cīņu un bēg no cilvēkiem",
+      "back": "tikai atbild uzbrucējiem"
+    },
+    "melee": " (sitiens: {{damage}} bojājumi, {{rate}})",
+    "ranged": " (šāviens: {{damage}} bojājumi, {{rate}}, līdz {{range}} vienību attālumā)",
+    "rateOnce": "reizi sekundē",
+    "rateEvery": "ik pēc {{seconds}} s",
+    "rateTimes": "{{times}} reizes sekundē",
+    "home": {
+      "chase": "medī tuvāko ienaidnieku",
+      "guard": "sargā savu vietu (rādiuss: {{radius}} vienības)",
+      "patrol": "patrulē maršrutu",
+      "wander": "klejo apkārt, līdz kādu pamana",
+      "flee": "turas pa gabalu no cilvēkiem",
+      "idle": "stāv uz vietas, līdz kādu pamana"
+    },
+    "flee": ", bēg, kad veselība zem {{percent}}",
+    "respawn": ", atgriežas {{seconds}} s pēc nāves"
+  },
+  "placed": {
+    "barnacleAbout": "Karājas pie griestiem, mēli nolaidis līdz grīdai. Spēlētāju, kas ieiet mēlē, tas uzrauj augšā un kož, līdz kāds to nošauj. Tas atgriežas katrā raundā.",
+    "barnacleHow": "Karšu redaktorā: Spēlēšana > Komponenti > Radības > Barnacle vai entītija ls_barnacle. Novieto to tieši zem griestiem.",
+    "creatureHow": "Karšu redaktorā: Spēlēšana > Komponenti > Radības > Radība ar tipu „{{display}}” vai entītija ls_creature ar type {{name}}. Tukšie iestatījumi ņem tipa paša vērtības (rediģē tipu augstāk)."
+  },
+  "windUp": "Atvēziens"
 }

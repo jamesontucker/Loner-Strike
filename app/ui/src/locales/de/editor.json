@@ -140,7 +140,8 @@
       "problems": "Probleme {{n}}",
       "warnings": "Warnungen {{n}}",
       "notes": "Infos {{n}}"
-    }
+    },
+    "at": "bei {{where}}"
   },
   "commandPalette": {
     "findACommand": "Befehl suchen",
@@ -173,7 +174,8 @@
     "typeACommand": "Befehl oder Namen eines Entitys eingeben…",
     "start": "Basis:",
     "entityNumber": "Entity {{id}}",
-    "removeKey": "{{key}} entfernen"
+    "removeKey": "{{key}} entfernen",
+    "or": "oder"
   },
   "compilePanel": {
     "gettingTheMapCompiler": "Lädt den Map-Compiler",
@@ -262,7 +264,7 @@
     "made": " (gemacht für)",
     "notRun": "Nicht gelaufen",
     "inTheGamesMaps": " Sie liegt im maps-Ordner des Spiels.",
-    "makeAPackageToShare": "Ein Paket erstellen, um sie unter Tools > Community zu teilen",
+    "makeAPackageToShare": "Ein Paket erstellen, um sie unter Werkzeuge > Community zu teilen",
     "save": "Speichern als",
     "sharedWithoutItsEditable": "{{name}} wurde ohne bearbeitbaren Quellcode geteilt; die Community zeigt an, wenn kein Remix möglich ist",
     "justNow": "gerade eben",
@@ -357,7 +359,8 @@
     "inThisMap_one": "{{count}} Komponente in dieser Map.",
     "inThisMap_other": "{{count}} Komponenten in dieser Map.",
     "saved2": "Gespeichert in",
-    "aComponentFileAdds": "Eine Komponentendatei fügt sie beim Laden zu einer Map hinzu, ohne Kompilieren, auch bei Standard-Maps (gm_components muss an sein)."
+    "aComponentFileAdds": "Eine Komponentendatei fügt sie beim Laden zu einer Map hinzu, ohne Kompilieren, auch bei Standard-Maps (gm_components muss an sein).",
+    "modeAny": "beliebig"
   },
   "contentBrowser": {
     "drawingTheModel": "Zeichnet das Model",
@@ -377,7 +380,7 @@
     "refresh": "Aktualisieren",
     "importing": "Wird importiert…",
     "saveTheProject": "Projekt speichern…",
-    "toolsAddYourOwn": "Tools › Eigene hinzufügen",
+    "toolsAddYourOwn": "Werkzeuge › Eigene hinzufügen",
     "theyreUnderMineAndGo": "Sie liegen unter Eigene und kommen bei Playtest und Veröffentlichen mit. Beim Veröffentlichen wirst du bei jeder Datei gefragt, wer sie gemacht hat, außer du markierst sie als deine.",
     "newFolder": "+ Neuer Ordner",
     "favorites": "★ Favoriten",
@@ -556,7 +559,9 @@
     "skyLetsTheSun": "Himmel lässt die Sonne herein (Außenbereiche). Schwarz lässt das Licht so, wie es in der ganzen Map ist (Innenräume).",
     "openAView": "Öffne zuerst eine Ansicht der Map.",
     "compileOnlyWhatsInside": "Nur kompilieren, was in den Boxen ist (schneller). Alles außerhalb wird in der Ansicht abgedunkelt.",
-    "compileOnlyPart": "Nur einen Teil der Map kompilieren: was in den Boxen ist, abgeschlossen. Wird mit dem Projekt gespeichert."
+    "compileOnlyPart": "Nur einen Teil der Map kompilieren: was in den Boxen ist, abgeschlossen. Wird mit dem Projekt gespeichert.",
+    "boxesOf": "{{count}} von {{max}}",
+    "range": "{{min}} bis {{max}}"
   },
   "dialogs": {
     "pasteSpecial": "Mehrfach einfügen",
@@ -815,7 +820,7 @@
     "texturesStayPut": "Texturen bleiben auf der Fläche, wenn du einen Brush verschiebst, drehst oder streckst",
     "lookAtTheFace": "Sieh dir das Face erst in einer Ansicht an.",
     "unitsPerTexturePixel": "Units pro Texturpixel (1 ist normal, 0,5 doppelt so dicht)",
-    "mouseHelp": "In der 3D-Ansicht mit dem Textur-Tool: <b>Rechtsklick</b> auf ein Face malt es mit „{{texture}}“; <b>Alt+Rechtsklick</b> malt es und überträgt die Ausrichtung dieses Face darauf (die Textur läuft um die Ecke weiter, wie in Hammer); <b>Alt+Klick</b> nimmt die Textur eines Face auf.",
+    "mouseHelp": "In der 3D-Ansicht mit dem Textur-Werkzeug: <b>Rechtsklick</b> auf ein Face malt es mit „{{texture}}“; <b>Alt+Rechtsklick</b> malt es und überträgt die Ausrichtung dieses Face darauf (die Textur läuft um die Ecke weiter, wie in Hammer); <b>Alt+Klick</b> nimmt die Textur eines Face auf.",
     "justifyLeft": "Links",
     "justifyRight": "Rechts",
     "justifyTop": "Oben",
@@ -830,7 +835,7 @@
   },
   "hintsDock": {
     "mapHints": "Map-Hinweise",
-    "forPickTheHintTool": "Für {{map}}. Wähle das Hinweis-Tool (Y) und klick dann in einer Ansicht auf einen Boden.",
+    "forPickTheHintTool": "Für {{map}}. Wähle das Hinweis-Werkzeug (Y) und klick dann in einer Ansicht auf einen Boden.",
     "giveTheMapAName": "Gib der Map erst unter Kompilieren einen Namen: Ihre Hinweise liegen neben der Map, als maps/<name>.lsh."
   },
   "historyPanel": {
@@ -946,7 +951,7 @@
     "thatModesKitIsntInstalled": "Das Kit dieses Modus ist nicht installiert.",
     "orMore": "{{min}} oder mehr",
     "whatStillNeeds": "Was {{name}} noch braucht",
-    "noModeKitsAreInstalled": "Keine Mode-Kits installiert. Wenn du einen Spielmodus installierst (Game Mode Studio, Community), kommt sein Kit nach {{folder}}.",
+    "noModeKitsAreInstalled": "Keine Mode-Kits installiert. Wenn du einen Spielmodus installierst (Spielmodus-Studio, Community), kommt sein Kit nach {{folder}}.",
     "mapIsAlsoMade": "Diese Map ist auch für den Modus „",
     "dragOntoMap": "Auf die Map ziehen.",
     "badFiles_one": "{{count}} Kit-Datei ließ sich nicht lesen: {{list}}",
@@ -956,8 +961,13 @@
     "savedWithTheMap": "Wird mit der Map gespeichert. Die Prüfungen listen, was jeder dieser Modi noch braucht, der Playtest bietet sie zuerst an und Veröffentlichen gibt an, dass die Map sie unterstützt.",
     "up": "bis zu {{max}}",
     "creaturesItSpawnsGive": "Kreaturen, die er spawnt: {{creatures}}. Gib ihnen Platz und Bot-Pfade.",
-    "whichIsntInstalledHere": "“ gemacht, der hier nicht installiert ist, daher lässt sich nicht prüfen, was er braucht. Installiere ihn (Game Mode Studio oder Community), um es zu sehen.",
-    "placeName": "{{name}} platzieren"
+    "whichIsntInstalledHere": "“ gemacht, der hier nicht installiert ist, daher lässt sich nicht prüfen, was er braucht. Installiere ihn (Spielmodus-Studio oder Community), um es zu sehen.",
+    "placeName": "{{name}} platzieren",
+    "markerType": {
+      "path": "Pfad",
+      "area": "Bereich",
+      "spot": "Stelle"
+    }
   },
   "layout": {
     "whatTheColorsMean": "Was die Farben bedeuten",
@@ -1099,7 +1109,7 @@
     "recentFiles": "Letzte Dateien",
     "savedAsAProject": "Als Projekt gespeichert",
     "notSavedYet": "Noch nicht gespeichert",
-    "makeAPackageToShare": "Ein Paket erstellen, um diese Map unter Tools > Community zu teilen (erst ins Spiel kompilieren)",
+    "makeAPackageToShare": "Ein Paket erstellen, um diese Map unter Werkzeuge > Community zu teilen (erst ins Spiel kompilieren)",
     "holdRightMouseWasd": " (rechte Maustaste + WASD halten)",
     "dragToOrbit": " (ziehen zum Orbiten)",
     "holdLeftMouseWasd": " (linke Maustaste + WASD halten)",
@@ -1330,7 +1340,8 @@
       "move": "Verschieben",
       "turn": "Drehen",
       "stretch": "Strecken"
-    }
+    },
+    "replaced": "Fertig."
   },
   "prefabPanel": {
     "searchPrefabs": "Prefabs suchen",
@@ -1370,11 +1381,11 @@
     "renameAndTags": "Umbenennen und Tags…",
     "giveItAName": "Gib ihm einen Namen.",
     "keptInYourPrefabLibrary": "Liegt in deiner Prefab-Bibliothek, für jede Map.",
-    "savedUploadItToGamebananas": "{{file}} gespeichert. Lade es bei GameBanana unter Prefabs hoch. Füge auf GameBananas Tab „Technical“ unter „Tags“ einen „Custom Tag“ mit dem Wert LonerStrike hinzu (der Titel kann leer bleiben), drück dann + und speichere. Füge es danach unter Tools > Community zur Community hinzu.",
+    "savedUploadItToGamebananas": "{{file}} gespeichert. Lade es bei GameBanana unter Prefabs hoch. Füge auf GameBananas Tab „Technical“ unter „Tags“ einen „Custom Tag“ mit dem Wert LonerStrike hinzu (der Titel kann leer bleiben), drück dann + und speichere. Füge es danach unter Werkzeuge > Community zur Community hinzu.",
     "delete": "Löschen",
     "update": "Aktualisieren",
     "yours": "Deins",
-    "pickSomeBrushesAndEntities": "Wähle Brushes und Entities aus, dann Auswahl speichern. Prefabs aus Tools > Community landen auch hier.",
+    "pickSomeBrushesAndEntities": "Wähle Brushes und Entities aus, dann Auswahl speichern. Prefabs aus Werkzeuge > Community landen auch hier.",
     "dragOneOntoTheMap": "Zieh eins auf die Map oder klick „Platzieren“ und dann in die Map: Es steht auf Böden, hängt an Decken und zeigt aus Wänden heraus, Ecke am Grid (Alt: ohne Grid). R dreht es beim Platzieren. Es wird als eine Gruppe eingefügt; heb die Gruppierung auf, um die Teile zu ändern.",
     "replacePrefab": "Prefab ersetzen",
     "savePrefab": "Prefab speichern",
@@ -1447,7 +1458,7 @@
     "assetsToGame_one": "{{count}} Datei, die die Map nutzt, liegt neben der Map, aber noch nicht im Spiel. Der Playtest kopiert sie in den Download-Ordner des Spiels.",
     "assetsToGame_other": "{{count}} Dateien, die die Map nutzt, liegen neben der Map, aber noch nicht im Spiel. Der Playtest kopiert sie in den Download-Ordner des Spiels.",
     "sectionTip": {
-      "inGame": "Was der Playtest und die anderen Tools in den Spielordner legen",
+      "inGame": "Was der Playtest und die anderen Werkzeuge in den Spielordner legen",
       "textureFiles": "Die WADs, die diese Map nennt",
       "assets": "Dateien, die die Entities und der Himmel der Map nutzen"
     },
@@ -1490,9 +1501,9 @@
     "startTheTour": "Tour starten",
     "notNow": "Nicht jetzt",
     "dontShowAgain": "Nicht mehr zeigen",
-    "drawARoomTheBox": "Zeichne einen Raum: Box-Tool{{keys}}, dann in der 3D-Ansicht oder in der Ansicht „Oben“ auf dem Boden ziehen",
+    "drawARoomTheBox": "Zeichne einen Raum: Box-Werkzeug{{keys}}, dann in der 3D-Ansicht oder in der Ansicht „Oben“ auf dem Boden ziehen",
     "hollowItWithTheBox": "Aushöhlen{{keys}}: Ist die Box ausgewählt, macht „Aushöhlen“ im Inspektor daraus Wände um einen leeren Raum",
-    "addALightTheEntity": "Füge ein Licht hinzu: das Entity-Tool{{entity}}, light wählen, in den Raum klicken",
+    "addALightTheEntity": "Füge ein Licht hinzu: das Entity-Werkzeug{{entity}}, light wählen, in den Raum klicken",
     "showTheNextStep": "Nächsten Schritt zeigen",
     "hideTheNextStep": "Nächsten Schritt ausblenden",
     "showWhatToDoNext": "Zeigen, was als Nächstes kommt",
@@ -1678,7 +1689,7 @@
     "onePaneAlreadyFills": "Eine Ansicht füllt schon alles: Wähle zuerst ein Layout mit mehr Ansichten (Ansicht > Layout).",
     "flyCameraIsPart": "Die Flugkamera gehört zu den Blender-Tasten (Ansicht > Bewegen wie Blender). Unreal und Hammer fliegen mit Maus und WASD.",
     "panelLayout": "Panel-Layout: {{label}}",
-    "aPackageToShare": "Ein Paket, um diese Map unter Tools > Community zu teilen (erst ins Spiel kompilieren)",
+    "aPackageToShare": "Ein Paket, um diese Map unter Werkzeuge > Community zu teilen (erst ins Spiel kompilieren)",
     "pickedThings_one": "{{count}} Ding ausgewählt.",
     "pickedThings_other": "{{count}} Dinge ausgewählt.",
     "lineUp": {
@@ -1807,12 +1818,12 @@
     "quotedFrom": "„{{value}}“ (aus {{key}})"
   },
   "shortcuts": {
-    "oneLetterPerToolCtrl": "Ein Buchstabe pro Tool, Strg für Bearbeitung",
+    "oneLetterPerToolCtrl": "Ein Buchstabe pro Werkzeug, Strg für Bearbeitung",
     "hammerStyle": "Hammer-Stil",
     "trenchbroomStyle": "TrenchBroom-Stil",
-    "shiftLetterToolsCtrlT": "Tools mit Umschalt+Buchstabe, Strg+T binden, Strg+M transformieren, F9 kompilieren, vier Ansichten",
-    "letterToolsCtrlIIsolate": "Tools per Buchstabe, Strg+I isolieren, Strg+Leertaste maximieren",
-    "holdRightMouseToFly": "Rechte Maustaste halten zum Fliegen – W/E/R wählen Tools."
+    "shiftLetterToolsCtrlT": "Werkzeuge mit Umschalt+Buchstabe, Strg+T binden, Strg+M transformieren, F9 kompilieren, vier Ansichten",
+    "letterToolsCtrlIIsolate": "Werkzeuge per Buchstabe, Strg+I isolieren, Strg+Leertaste maximieren",
+    "holdRightMouseToFly": "Rechte Maustaste halten zum Fliegen – W/E/R wählen Werkzeuge."
   },
   "inspectClip": {
     "pickAnEntityToCopy": "Wähle ein Entity aus, um seine Eigenschaften zu kopieren.",
@@ -1849,7 +1860,7 @@
     "pasteKey": "{{key}} einfügen"
   },
   "panels": {
-    "editingTools": "Bearbeitungs-Tools",
+    "editingTools": "Bearbeitungswerkzeuge",
     "clickToTurnGridSnapping": "Klick, um das Einrasten am Grid ein- oder auszuschalten. Alt halten kehrt es kurz um.",
     "whatAClickPicks": "Was ein Klick auswählt",
     "shape": "Form",
@@ -2069,14 +2080,14 @@
   "cheatSheet": {
     "fixed": {
       "arrowsPageUpDown": "Pfeiltasten, Bild auf/ab",
-      "nudgeWhatsPickedOne": "Auswahl um einen Grid-Schritt schieben (Ecken im Vertex-Tool, Texturen im Textur-Tool)",
+      "nudgeWhatsPickedOne": "Auswahl um einen Grid-Schritt schieben (Ecken im Vertex-Werkzeug, Texturen im Textur-Werkzeug)",
       "altHold": "Alt (halten)",
       "ignoreTheGridWhile": "Grid beim Ziehen ignorieren",
       "esc": "Esc",
       "clearWhatsPicked": "Auswahl aufheben oder halbfertige Clip-Punkte verwerfen",
       "goToKeep": "Zu Kamera-Marke springen / sie speichern (3D-Ansicht)",
       "tabEnter": "Tab / Eingabe",
-      "clipToolWhichSide": "Clip-Tool: welche Seite bleibt / schneiden",
+      "clipToolWhichSide": "Clip-Werkzeug: welche Seite bleibt / schneiden",
       "shiftDragTheGizmo": "Gizmo mit Umschalt ziehen",
       "dragCopiesLeave": "Zieht Kopien, Originale bleiben",
       "doubleClickAPanes": "Doppelklick auf Kopf einer Ansicht",
@@ -2087,13 +2098,13 @@
       "addToTakeAway": "Zur Auswahl hinzufügen / abwählen",
       "escWhileBoxing": "Esc beim Aufziehen",
       "cancelTheBox": "Box abbrechen",
-      "textureToolBox": "Textur-Tool, Box",
+      "textureToolBox": "Textur-Werkzeug, Box",
       "pickFaces": "Faces auswählen",
       "dragAContent": "Content- oder Gameplay-Kachel ziehen",
       "placeAModelSprite": "Model, Sprite, Sound, Prefab oder Komponente platzieren (Alt: ohne Grid)",
       "shiftClickPlace": "Umschalt+Klick (Platzieren)",
       "keepPlacingEscStops": "Weiter platzieren; Esc beendet",
-      "vertexTool": "Vertex-Tool",
+      "vertexTool": "Vertex-Werkzeug",
       "dragCornersYellowEdges": "Ecken (gelb), Kanten (blau), Faces (lila) ziehen",
       "cameraMarkKeys": "1-9 / Strg+1-9"
     }

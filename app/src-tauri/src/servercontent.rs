@@ -172,7 +172,7 @@ pub fn add(game_dir: &Path, section: &str, mod_id: i64, info: &Value, files: &[P
 /// Takes an item off the server: its files and its line.
 pub fn remove(game_dir: &Path, section: &str, mod_id: i64) -> Result<Vec<String>, String> {
     let mut items = load(game_dir);
-    let at = items.iter().position(|i| i["mod"].as_i64() == Some(mod_id) && i["section"] == section).ok_or("That isn't on this server.")?;
+    let at = items.iter().position(|i| i["mod"].as_i64() == Some(mod_id) && i["section"] == section).ok_or_else(|| crate::i18n::Msg::new("servercontent.isntServer", "That isn't on this server.").en())?;
     let item = items.remove(at);
     let files: Vec<String> = item["files"].as_array().into_iter().flatten().filter_map(|f| f.as_str().map(String::from)).collect();
     for rel in &files {
@@ -239,7 +239,7 @@ async fn api_set(State(st): State<Shared>, headers: HeaderMap, Json(req): Json<S
     }
     let r = tokio::task::spawn_blocking(move || {
         let mut items = load(&g.dir);
-        let it = items.iter_mut().find(|i| i["mod"].as_i64() == Some(req.mod_id) && i["section"] == req.section.as_str()).ok_or("That isn't on this server.")?;
+        let it = items.iter_mut().find(|i| i["mod"].as_i64() == Some(req.mod_id) && i["section"] == req.section.as_str()).ok_or_else(|| crate::i18n::Msg::new("servercontent.isntServer", "That isn't on this server.").en())?;
         if let Some(w) = req.who {
             it["who"] = json!(w);
         }

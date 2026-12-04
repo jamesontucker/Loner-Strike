@@ -52,7 +52,18 @@
     "originalsBack": "游戏的原始声音会恢复。",
     "replacesGame": "替换游戏声音",
     "title": "经典音效包",
-    "tracksDeleted": "它的曲目会被删除。"
+    "tracksDeleted": "它的曲目会被删除。",
+    "about": {
+      "14773": "六段约 20 秒的 Rammstein 片段（2010）：每个阵营获胜各三段。每段约 0.5 MB。",
+      "82836": "六段 8 秒的音乐短句，每个阵营三段。每段约 0.3 MB。",
+      "57946": "五首不分阵营的歌，哪一方赢都会播放。每首约 0.5 MB。",
+      "90672": "虚幻竞技场风格的播报。替换游戏里同名的 Quake 音效：first blood、double kill、killing spree、rampage、monster kill、godlike 和 headshot。",
+      "36543": "把无线电的“Counter-Terrorists win”和“Terrorists win”换成 CS:GO 的回合结束音乐。",
+      "21823": "把无线电的“Counter-Terrorists win”换成“SWAT team wins”。",
+      "25095": "给无线电命令换一个新声音（比如 Go go go、Enemy spotted 和 Fire in the hole）。",
+      "31143": "CS:GO 的无线电命令和机器人语音。下载较大（约 18 MB）。"
+    },
+    "noQuakeFiles": "你的游戏里没有这个包要替换的 Quake 音效文件，所以可能没有东西可装。"
   },
   "packsNote": "从 GameBanana 的 Counter-Strike 1.6 声音里精选的几个。被替换的都有备份，移除音效包后会恢复。",
   "packsNoteServer": "从 GameBanana 的 Counter-Strike 1.6 声音里精选的几个。替换游戏声音的音效包改变的是你听到的，所以装到你自己的游戏里；音乐包装到这个服务器上。被替换的都有备份，移除音效包后会恢复。",

@@ -36,7 +36,7 @@
     "adminPowers": "Admin yetkileri",
     "kickBanChangeMapsAnd": "Kick, ban, harita değiştirme ve benzeri. Rolün kendisi belirler; adminler menüyü konsolda amxmodmenu ile açar.",
     "allowInEveryMode": "Her modda izin ver",
-    "doubleJumpRespawnNoclipAnd": "Çift zıplama, respawn, noclip ve god mode normalde Zombie, Hide and Seek, Deathrun, Kreedz, Bıçak arenası, Base Builder, Soccer Jam, Paintball ve Tour of Duty'de kapalıdır, çünkü oyunu bozarlar.",
+    "doubleJumpRespawnNoclipAnd": "Çift zıplama, respawn, noclip ve god mode normalde Zombie, Saklambaç, Deathrun, Kreedz, Bıçak arenası, Base Builder, Soccer Jam, Paintball ve Tour of Duty'de kapalıdır, çünkü oyunu bozarlar.",
     "aPlayerCountsAsTheir": "Bir oyuncu en yüksek rolüne göre sayılır. Botlar asla yetenek almaz. Host olarak sen, sadece \"VIP ve bağışlar\" altındaki \"Ayrıcalıklar sana da\" açıksa sahip sayılırsın. Oyuncular neleri kullanabileceklerini görmek için oyunda <b>/vip</b> yazabilir.",
     "vip": "/vip",
     "whatSpawnGearGivesAnd": "Spawn ekipmanının ne verdiği ve insanların sunucunu nereden destekleyebileceği.",
@@ -62,7 +62,7 @@
     "aGreenTagInFront": "Sohbette adının önünde yeşil bir etiket: [VIP], yetkililer için de rolleri ([MOD], [ADMIN], [OWNER]).",
     "youGetThePerksToo": "Ayrıcalıklar sana da",
     "asTheHostYoureCounted": "Host olarak spawn ekipmanı ve yukarıdaki yetenekler için sahip sayılırsın.",
-    "toKeepThingsFairModes": "Adil olsun diye Zombie, Hide and Seek, Deathrun, Kreedz ve Bıçak arenası gibi modlar spawn ayrıcalıklarını atlar; deathmatch ve tek silah modları sadece zırh ve kit verir. Değişiklikler çalışan oyuna hemen ulaşır; mod kontrolü sonraki haritada yapılır.",
+    "toKeepThingsFairModes": "Adil olsun diye Zombie, Saklambaç, Deathrun, Kreedz ve Bıçak arenası gibi modlar spawn ayrıcalıklarını atlar; deathmatch ve tek silah modları sadece zırh ve kit verir. Değişiklikler çalışan oyuna hemen ulaşır; mod kontrolü sonraki haritada yapılır.",
     "removed": "Kaldırıldı",
     "saved": "Kaydedildi"
   },

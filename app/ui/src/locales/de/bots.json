@@ -97,7 +97,8 @@
     "turnsOnAfter": "Das Modell wird heruntergeladen. Danach schaltet es sich ein.",
     "removeAskShared": "{{name}} von diesem Computer entfernen? Das gibt {{size}} frei. Dein Spiel und lokale Server haben dann keine KI-Gespräche, bis du es wieder herunterlädst.",
     "playNote": "Für Spiele, die du hier spielst. Jeder Server hat seinen eigenen Schalter in seinem Tab „KI & Sprache“.",
-    "voiceNote": "Sprachbefehle an Bots gibt es auf dedizierten Servern (hier oder unter Linux), nicht in deinem eigenen Spiel."
+    "voiceNote": "Sprachbefehle an Bots gibt es auf dedizierten Servern (hier oder unter Linux), nicht in deinem eigenen Spiel.",
+    "messagePlaceholder": "bist du ein bot"
   },
   "learningStep": "Bots lernen {{map}}: {{step}}, {{pct}} %. Das passiert einmal pro Map, und eine große kann dauern; das Spiel hängt vielleicht kurz, dann startet die Map neu.",
   "working": "läuft",

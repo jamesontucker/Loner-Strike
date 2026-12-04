@@ -41,7 +41,7 @@ file names, F-keys (F3).
 | map | мапа | community word; "карта" sounds Russian-ish for levels |
 | map rotation / map cycle | ротація мап | |
 | next map | наступна мапа | |
-| mode, game mode | режим, режим гри | mode names (Classic, Deathmatch, Zombie Plague) stay English |
+| mode, game mode | режим, режим гри | mode names: see "Feature names (2026-12-03)" (Класика, Deathmatch, Zombie Plague) |
 | bot / bots | бот / боти | |
 | bot difficulty | складність ботів | Easy/Normal/Hard/Expert = Легка/Звичайна/Складна/Експерт |
 | bot style | стиль ботів | style names (Pub server, Gods) per `games` |
@@ -112,7 +112,7 @@ file names, F-keys (F3).
 | hint (bot hint) | підказка | |
 | Tools | Інструменти | |
 | map editor | редактор мап | |
-| Game Mode Studio / Studio | Game Mode Studio / Студія | product name stays English, short form "Студія" |
+| Game Mode Studio / Studio | Студія режимів / Студія | translated 2026-12-03 (feature-names.md); declined: у Студії режимів, Відкрити Студію режимів |
 | Game Mode Menu | меню режимів (F3); title: Меню режимів | translated since 2026-12-02 (PC check), in game and app; "меню" is indeclinable |
 | sprite | спрайт | |
 | spray | спрей | |
@@ -183,7 +183,7 @@ Ordinals in Ukrainian have no suffix forms: write `key_ordinal_other` only ("к�
 | Overview (tab) | Огляд | |
 | Shared control | Спільне керування | |
 | Match mode | режим матчу | the mode name in lists stays "Match (5v5)" |
-| Classic, Deathmatch, Free for all, Surf, Jailbreak, Last Stand, Battle Royale, Duos, Squads, Knife arena, Grenade War, Scoutz & Knivez, Quake sounds | unchanged | mode names stay English |
+| Deathmatch, Surf, Jailbreak, Battle Royale, Scoutz & Knivez | unchanged | real mode names; Classic, Free for all, Last Stand, Knife arena, Grenade War, Duos, Squads are translated (see Feature names 2026-12-03); Quake sounds = звуки Quake |
 | AWP only / Deagle only / Knives only / Pistols only | Лише AWP / Лише Deagle / Лише ножі / Лише пістолети | descriptive, translated |
 | knife round | ножовий раунд | |
 | half-time | половина (зміна сторін) | |
@@ -286,7 +286,7 @@ Ordinals in Ukrainian have no suffix forms: write `key_ordinal_other` only ("к�
 | reserved slot | зарезервований слот | |
 | spawn gear | спорядження на спавні | |
 | grappling hook / double jump | гак-кішка / подвійний стрибок | |
-| defuse kit | дефьюз-кіт | |
+| defuse kit | набір сапера | Kit = набір (feature-names.md, 2026-12-03) |
 | firewall / router / forward a port | фаєрвол / роутер / прокинути порт | |
 | upload speed | вихідна швидкість | |
 | passphrase (SSH) | passphrase | provider UI names (Shape, security list, droplet) stay English |
@@ -308,13 +308,13 @@ Ordinals in Ukrainian have no suffix forms: write `key_ordinal_other` only ("к�
 | remix | ремікс | |
 | creation (community) / package | творіння / пакет | |
 | credit (authorship) | авторство | |
-| creature / creature type / NPC | істота / тип істоти / NPC | Creature Studio stays English |
+| creature / creature type / NPC | істота / тип істоти / NPC | Creature Studio = Студія істот |
 | kinds of people (people.ini) | типи людей | |
-| graph (Studio) / node | граф / вузол | Timeline, Tick, Update stay English |
+| graph (Studio) / node | граф / вузол | Timeline = таймлайн (m.), Tick = тік, Update = оновлення |
 | data table / cell | таблиця даних / клітинка | |
 | mode map kit | набір мап режиму | |
 | nav area / place name | зона / назва місця | callouts like BombsiteA stay |
-| nav fixer | nav-фіксер | |
+| nav fixer | «Виправлення nav» | the tool's name, neuter: у «Виправленні nav» |
 | map knowledge (file) | знання про мапу / файл знань | |
 | simulation | симуляція | |
 | recorder (gm_simrec) | рекордер | |
@@ -356,7 +356,7 @@ Ordinals in Ukrainian have no suffix forms: write `key_ordinal_other` only ("к�
 | leak / leak line / pointfile | лік / лінія ліку / pointfile | the hole = дірка, gap = щілина |
 | cordon / seal | кордон / заглушка | |
 | texture lock / scale lock | блокування текстур / блокування масштабу | tight: Блок. текстур |
-| Hollow / Carve (commands) | Hollow / Carve | Hammer names kept on buttons; in sentences "зробити порожнистим", "вирізати" |
+| Hollow / Carve (commands) | Порожнина / Вирізати | translated 2026-12-03; in sentences "зробити порожнистим", "вирізати" |
 | clip (tool) / cut | Розріз / розрізати | |
 | merge / tie to entity / move to world | об'єднати / прив'язати до ентіті / перенести у світ | |
 | group / ungroup | згрупувати / розгрупувати | |
@@ -377,7 +377,7 @@ Ordinals in Ukrainian have no suffix forms: write `key_ordinal_other` only ("к�
 
 | English | Ukrainian | Notes |
 |---|---|---|
-| Tool names | Редактор мап, Game Mode Studio, Creature Studio, Plugin Studio, Лікар мап, Симулятор мап, Nav-фіксер, Колаути, Конструктор радара, Приціл і конфіг, Особистості ботів, Конструктор спреїв, Переглядач мап, Реплей, Демо, Текстури й моделі, Спільнота | `tools:registry.*.label`; studios stay English |
+| Tool names | Редактор мап, Студія режимів, Студія істот, Студія плагінів, Лікар мап, Симулятор мап, Виправлення nav, Колаути, Конструктор радара, Приціл і конфіг, Особистості ботів, Конструктор спреїв, Переглядач мап, Реплей, Демо, Текстури й моделі, Спільнота | `tools:registry.*.label` |
 | Tools groups | Створення, Інструменти для мап, Під себе, Перегляд і аналіз, Поділитися | |
 | On the computer only | Лише на комп'ютері | badge |
 | recording (Replay) / bot thoughts / trace | запис / думки ботів / трасування | |
@@ -389,11 +389,11 @@ Ordinals in Ukrainian have no suffix forms: write `key_ordinal_other` only ("к�
 | hint kinds | Кемп-позиція, Снайперська позиція, Точка утримання, Кнопка, Стрибок, Присід, Зона уникнення, Бажаний маршрут | |
 | Mod (Cmd/Ctrl), click, drag | Mod, клац, тягни / перетягнути | "B + click" = B + клац |
 | node / pin / wire / flow | вузол / пін / зв'язок / потік | |
-| event / Custom Event / Event Graph | подія / власна подія / Event Graph | node names in studio/toolsCommon text follow the titles in studio/nodes.json («Викликати», «Отримати», «Задати») |
+| event / Custom Event / Event Graph | подія / власна подія / Граф подій | node names in studio/toolsCommon text follow the titles in studio/nodes.json («Викликати», «Отримати», «Задати») |
 | Function / Pure Function / Macro | функція / чиста функція / макрос | |
 | variable / local variable | змінна / локальна змінна | |
 | struct / enum / array / map (collection) | структура / перелік / масив / словник | |
-| data table / Timeline / track / key (keyframe) | таблиця даних / Timeline / доріжка / ключ | Tick, Loop, Use Last Keyframe, Ease In/Out stay |
+| data table / Timeline / track / key (keyframe) | таблиця даних / таймлайн (Таймлайни) / доріжка / ключ | Tick «Тік», Loop «Цикл», Use Last Keyframe «До останнього ключа», Ease In / Out / In-Out «Плавний вхід / Плавний вихід / Плавний вхід і вихід» |
 | snippet / library / My library / Starter library | фрагмент / бібліотека / Моя бібліотека / Стартова бібліотека | |
 | reroute point / comment / breakpoint | точка перенаправлення / коментар / точка зупинки | |
 | canvas / minimap | полотно / мінімапа | |
@@ -497,7 +497,7 @@ Part 2 (nodes 222-442) settled:
 | flow pins: Completed, Loop Body, First / Last, Exit, Counter, Enter, Toggle, Is A, Selection, Cases, Default, Then 0 | Завершено, Тіло циклу, Перше / Останнє, Вихід, Лічильник, Вхід, Перемкнути, Це A, Вибір, Варіанти, За замовчуванням, Далі 0 | out-pin help "Runs on X." = «Виконується через «X».» |
 | Function Entry / Return Node / Call / Call Pure; Macro Entry / Exit | Вхід функції / Вузол повернення / Викликати / Викликати чисту; Вхід / Вихід макросу | |
 | Custom Event / Call Custom Event / Set Timer by Function / by Event | Власна подія / Викликати власну подію / Таймер на функцію / Таймер на подію | Fire Custom Event «Запустити власну подію», On Custom Event «Власна подія надійшла» |
-| Timeline node pins: Play, Play from Start, Stop, Reverse (from End), Set New Time, Update, Finished, Forward | Відтворити, Відтворити з початку, Зупинити, Назад (з кінця), Задати новий час, Update, Скінчився, Уперед | |
+| Timeline node pins: Play, Play from Start, Stop, Reverse (from End), Set New Time, Update, Finished, Forward | Відтворити, Відтворити з початку, Зупинити, Назад (з кінця), Задати новий час, Оновлення, Скінчився, Уперед | node title «Таймлайн», «Таймлайн: {{name}}» |
 | Bots: Phase / Don't Buy / Friends / Tag / Prefer Layer / Fight Creatures / Goal / Clear Goals / Offer / Clear Offer | Боти: фаза / не купувати / друзі / тег / бажаний рівень / битися з істотами / ціль / скинути цілі / пропозиція / скинути пропозицію | |
 | Bot Go To / Hold / Follow / Free; Bot Nature / Trait | Бот: іти до / тримати позицію / слідувати / вільно; Вдача бота / Риса бота | Personality influence «Вплив характеру»; Skill, Aggression, Teamwork, Greed «Вміння, Агресія, Командність, Жадібність» |
 | Creature Go To / Attack / Hold / Flee To / Resume AI | Істота: іти до / атакувати / тримати місце / тікати до / власний AI | |
@@ -519,7 +519,7 @@ Part 3 (nodes 443-662) settled:
 | array nodes: Add, Insert, Remove Item, Remove Index, Set Array Item, Clear, Shuffle, Sort, Get, Contains, Random Item, Slice, Sum, Average, Reverse, Array Min / Max, Join Array | Додати, Вставити, Вилучити елемент, Вилучити за індексом, Задати елемент масиву, Очистити, Перемішати, Сортувати, Отримати, Містить?, Випадковий елемент, Зріз, Сума, Середнє, Обернути, Мінімум / Максимум масиву, Об'єднати масив | array item = елемент (Item «Елемент»; a picked-up item = предмет) |
 | map (collection) nodes: Map Add / Remove / Clear / Find / Contains / Length / Keys / Values | Словник: додати / вилучити / очистити / знайти / містить?; Розмір словника, Ключі словника, Значення словника | pin "Map" here = «Словник» |
 | Reroute | Точка перенаправлення | |
-| vectors: Vector Math, Scale Vector, Vector Length, Normalize, Distance Between, Direction To, Rotate Vector, Lerp Vector, Dot / Cross Product, Direction To Angles, Angles To Forward Vector, To Local / World Space, Relative Position Of, Angle To, Is In Front / Is Behind | Математика векторів, Масштабувати вектор, Довжина вектора, Нормалізувати, Відстань між, Напрямок до, Повернути вектор, Lerp вектора, Скалярний / Векторний добуток, Напрямок у кути, Кути у вектор уперед, У локальні / світові координати, Відносна позиція, Кут до, Попереду? / Позаду? | pitch, yaw, roll stay Latin |
+| vectors: Vector Math, Scale Vector, Vector Length, Normalize, Distance Between, Direction To, Rotate Vector, Lerp Vector, Dot / Cross Product, Direction To Angles, Angles To Forward Vector, To Local / World Space, Relative Position Of, Angle To, Is In Front / Is Behind | Математика векторів, Масштабувати вектор, Довжина вектора, Нормалізувати, Відстань між, Напрямок до, Повернути вектор, Lerp вектора, Скалярний / Векторний добуток, Напрямок у кути, Кути у вектор уперед, У локальні / світові координати, Відносна позиція, Кут до, Попереду? / Позаду? | pitch, yaw, roll stay Latin in help text; pin labels Yaw / Pitch «Рискання» / «Тангаж», «Поворот (тангаж, рискання, крен)» |
 | Position Of Player / Entity, Get Entity Position / Rotation, Eye Position, Aim Direction / Point | Позиція гравця / ентіті, Отримати позицію / поворот ентіті, Позиція очей, Напрямок / Точка прицілу | |
 | trigger volume: Spawn / Remove Trigger Volume, Is Overlapping, Begin / End Overlap | Заспавнити / Вилучити зону-тригер, Перекривається?, Початок / Кінець перекриття | volume (sound) = гучність; Box shape «Коробка» |
 | cooldowns: Start / Reset Cooldown, Is Ready, Cooldown Time Left | Почати / Скинути кулдаун, Готово?, Залишок кулдауну | ability = вміння |
@@ -661,3 +661,59 @@ Two reviewers read every string; these decisions came out of it (see `docs/notes
 | GO! (race start) | ВПЕРЕД! | |
 | Marks (kit field) | Маркер | the map-marker noun |
 | `_one` follow-up sentences | no pronoun back to the counted noun («Переглянь, потім збережи», «такі грані») and no «усі/цей» before {{count}} | 21 зона ≠ «вона» |
+
+## Feature names (2026-12-03)
+
+From `feature-names.md` (uk column); nothing of Loner-Strike's own stays in Latin letters.
+
+| English | Ukrainian | Notes |
+|---|---|---|
+| Game Mode Studio / Studio | Студія режимів / Студія | gen./loc. Студії режимів, acc. Студію режимів; "a Game Mode Studio mode" = режим зі Студії режимів |
+| Creature Studio / Plugin Studio | Студія істот / Студія плагінів | |
+| Game Mode Menu | меню режимів; title Меню режимів | in game `\yМеню режимів \d> …` |
+| Tools | Інструменти | |
+| Map viewer / Radar maker / Spray maker / Nav fixer | Переглядач мап / Конструктор радара / Конструктор спреїв / Виправлення nav | nav stays Latin (file type) |
+| Callouts | Колаути | |
+| Crosshair & config | Приціл і конфіг | |
+| Replay / Demo(s) | Реплей / демо | |
+| Timeline / Custom Event / Event Graph | Таймлайн (m.) / Власна подія / Граф подій | |
+| Community / Add-ons / Presets | Спільнота / Доповнення / Пресети | |
+| Kit | набір; defuse kit = набір сапера | |
+| Badges / Beta | Значки / Бета | |
+
+Kept in Latin letters, and why:
+
+- Real names: Loner-Strike, Counter-Strike, Condition Zero, Tour of Duty, Steam, AMX Mod X,
+  ReGameDLL, GameBanana, Discord, Quake (in «звуки Quake»), map, file, cvar and command names.
+- Mode names players know worldwide: Deathmatch, Gun Game, Zombie Plague (Advanced), Zombie
+  Escape, Surf, Warcraft 3, Paintball, Kreedz, Deathrun, Jailbreak, Base Builder, SoccerJam,
+  SuperHero, Battle Royale, Scoutz & Knivez, Zombie.
+- Commands and code words: Noclip (the console command, as `/noclip`), bind, native / forward /
+  stock, the Studio's «Цикл For / While» and «Switch за …» (programming keywords), Lerp, Atan2.
+- Game audio the player hears in English: radio lines (Go go go!, Fire in the hole!), Quake
+  announcer words, Half-Life soundtrack titles.
+- GameBanana's own UI words (Technical, Tags, Custom Tag) and hosting providers' UI names.
+
+Mode names translated: Класика, Кожен сам за себе, Gun Game (команди) / (соло), Матч (5 на 5),
+Ножова арена, Лише пістолети, Лише Deagle, Лише AWP, Гранатна війна, Хованки, Kreedz (климб),
+Фан, Перегони, Останній рубіж (in sentences in «…»: в «Останньому рубежі»), Battle Royale: дуо /
+загони. Presets: Змагальний 5 на 5, Аркадний хаос, Снайперська дуель, Ножовий бій на Місяці, Ніч
+зомбі, Серф-сесія, Спокійне тренування. Studio examples: Зараження, Легкий Gun Game, Цар гори,
+Одна в патроннику, Джаггернаут, Квестодавець. Add-on Roll the Dice = Кинь кубик; Rock the vote =
+Голосування RTV; LIVE (match start) = СТАРТ.
+
+Cheats (Bot people, mode settings): волхак, аїмбот, тригербот, спінбот, без віддачі, антифлеш
+(і антисмок), прострели, бхоп, без розкиду, бектрек.
+
+Bot orders (`misc:botCommands.lines.*`, what Ukrainian players type in team chat; gm_botchat
+doesn't understand them yet):
+
+- Рух: го б, раш а, сплітимо а, всі на мід, го б повільно, фейк б, відходимо, пасіть фланг, за
+  мною, розмінюй мене, йди сюди, чекай тут, забий
+- Купівля: еко, форс, фул бай, хтось купіть мені авп, скинь акаху, дай бомбу
+- Гранати: флешни мені, флешку на лонг, смок на мід, кинь гранату
+- Колаути: двоє лонг, авп мід, всі на б, бомба на б, один шорт, він лоу
+- Бомба: плент б, став тут, йди дефьюз, де бомба
+- Питання: скільки грошей?, що за ствол?, скільки хп?, скільки фрагів?, броня є?, скільки
+  лишилось?, де вони?, ти де?, в кого авп?, вони на еко?
+- Для розваги: стрибни, присядь кілька разів, спрей на стіну

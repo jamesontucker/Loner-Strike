@@ -33,6 +33,40 @@
     "br_duo": "Battle Royale em dupla: caiu, o parceiro te levanta",
     "br_squads": "Battle Royale em squads de quatro: formem o time no lobby"
   },
+  "modeNames": {
+    "classic": "Clássico",
+    "csdm": "Deathmatch",
+    "csdm_ffa": "Todos contra todos",
+    "gungame": "Gun Game",
+    "gungame_team": "Gun Game (Times)",
+    "gungame_solo": "Gun Game (Solo)",
+    "zombie": "Zombie Plague",
+    "match": "Partida (5v5)",
+    "knife": "Arena de faca",
+    "pistols": "Só pistola",
+    "deagle": "Só Deagle",
+    "awp": "Só AWP",
+    "scoutz": "Scoutz & Knivez",
+    "grenadewar": "Guerra de granadas",
+    "surf": "Surf",
+    "war3": "Warcraft 3",
+    "hns": "Esconde-esconde",
+    "paintball": "Paintball",
+    "kreedz": "Kreedz (escalada)",
+    "deathrun": "Deathrun",
+    "jailbreak": "Jailbreak",
+    "fun": "Diversão",
+    "basebuilder": "Base Builder",
+    "soccerjam": "SoccerJam",
+    "zp5": "Zombie Plague Advanced",
+    "ze": "Zombie Escape",
+    "race": "Corrida",
+    "shero": "SuperHero",
+    "laststand": "Última resistência",
+    "br": "Battle Royale",
+    "br_duo": "Battle Royale: Duplas",
+    "br_squads": "Battle Royale: Esquadrões"
+  },
   "addons": {
     "hook": {
       "name": "Gancho (hook)",
@@ -47,7 +81,7 @@
       "desc": "Sangue, pedaços e respingos"
     },
     "dice": {
-      "name": "Roll the Dice",
+      "name": "Role o dado (rtd)",
       "desc": "Digite /rtd para um buff ou maldição aleatória"
     },
     "parachute": {
@@ -57,6 +91,36 @@
     "roundmusic": {
       "name": "Música de fim de round",
       "desc": "Música da vitória, mp3 em sound/roundsound"
+    }
+  },
+  "presets": {
+    "competitive": {
+      "name": "Competitivo 5v5",
+      "desc": "Bots expert, $800 no início, rounds curtos"
+    },
+    "arcade": {
+      "name": "Caos arcade",
+      "desc": "Deathmatch, lasers, números de dano, bhop"
+    },
+    "sniperduel": {
+      "name": "Duelo de sniper",
+      "desc": "AWPs, só headshot, três bots expert"
+    },
+    "moonknife": {
+      "name": "Faca na Lua",
+      "desc": "Facas, gravidade do scoutzknivez, bhop"
+    },
+    "zombienight": {
+      "name": "Noite zumbi",
+      "desc": "Zombie Plague no escuro, servidor cheio"
+    },
+    "surf": {
+      "name": "Sessão de surf",
+      "desc": "surf_ski_2 com controle no ar e armas grátis"
+    },
+    "practice": {
+      "name": "Treino tranquilo",
+      "desc": "Bots fáceis, $16000, munição infinita"
     }
   }
 }

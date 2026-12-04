@@ -1,6 +1,6 @@
 {
   "language": "Valoda",
-  "basics": "Classic, Deathmatch, Free for all, nažu/pistoļu/deagle/AWP/scout/granātu režīmi, Fun, Racing, Jailbreak, Surf, Match (5v5), Last Stand un Battle Royale",
+  "basics": "Klasiskais, Deathmatch, Visi pret visiem, nažu/pistoļu/deagle/AWP/scout/granātu režīmi, Izklaide, Sacīkstes, Jailbreak, Surf, Mačs (5v5), Pēdējā aizstāvība un Battle Royale",
   "startFailed": "Uzstādīšanu neizdevās sākt.",
   "starting": "Sāk uzstādīšanu…",
   "opening": "Atver Loner-Strike…",
@@ -16,7 +16,7 @@
   },
   "welcome": {
     "tagline": "Spēlē Counter-Strike kā 2004. gadā –<br/>vienatnē vai ar draugiem, kuru tev nav.",
-    "intro": "Uzstādīšana pievieno botus, kas spēlē kā cilvēki, 22 klasiskus kopienas režīmus, Last Stand un Battle Royale. Šī lietotne arī veido kartes un spēles režīmus. Viss, ko tā maina, tiek saglabāts rezerves kopijā un ir atkal noņemams.",
+    "intro": "Uzstādīšana pievieno botus, kas spēlē kā cilvēki, 22 klasiskus kopienas režīmus, „Pēdējo aizstāvību” un Battle Royale. Šī lietotne arī veido kartes un spēles režīmus. Viss, ko tā maina, tiek saglabāts rezerves kopijā un ir atkal noņemams.",
     "closeGame": "Pirms sāc, aizver Counter-Strike.",
     "start": "Uzstādīt",
     "close": "Aizvērt",
@@ -61,7 +61,7 @@
     "mods": "Modi:",
     "modsText": "Metamod-P, AMX Mod X un ReGameDLL (daļas, kas ļauj modiem darboties)",
     "ls": "Loner-Strike:",
-    "lsText": "botu stili, pastāvīgie boti (tie paši vārdi atgriežas atkal un atkal, kā īstā serverī), Game Mode Menu (spēlē F3) un šī lietotne",
+    "lsText": "botu stili, pastāvīgie boti (tie paši vārdi atgriežas atkal un atkal, kā īstā serverī), Režīmu izvēlne (spēlē F3) un šī lietotne",
     "modes": "Režīmi un papildinājumi:",
     "modesBasics": "pamati",
     "modesPlus": "pamati un {{list}}",

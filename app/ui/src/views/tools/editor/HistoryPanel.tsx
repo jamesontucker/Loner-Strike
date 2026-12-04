@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { afterJump, getHistory, jumpHistory } from "./p5store";
 import { useEditor } from "./store";
-import { tr } from "../../../i18n";
+import { serverText, tr } from "../../../i18n";
 
 export function HistoryPanel() {
   const rev = useEditor((s) => s.doc?.revision);
@@ -26,7 +26,7 @@ export function HistoryPanel() {
     setBusy(true);
     try {
       const r = await jumpHistory(steps);
-      if (r.error) return useEditor.getState().notify(r.error, true);
+      if (r.error) return useEditor.getState().notify(serverText(r), true);
       if (r.changed) await afterJump(r.state, r.changes);
     } finally {
       setBusy(false);

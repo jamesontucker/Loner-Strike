@@ -193,5 +193,6 @@
   "busy": {
     "saving": "保存中…"
   },
-  "saved": "已保存。"
+  "saved": "已保存。",
+  "seeThrough": "透明"
 }

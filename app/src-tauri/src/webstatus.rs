@@ -756,11 +756,11 @@ pub fn remove_sh(id: &str) -> String {
 
 /// Writes the status service on the machine and turns it on, or takes it away.
 pub fn apply(e: &Entry, on: bool) -> Result<(), String> {
-    let r = e.remote.as_ref().ok_or("Website, downloads & Discord is for servers on a Linux machine.")?;
+    let r = e.remote.as_ref().ok_or_else(|| crate::i18n::Msg::new("webstatus.websiteDownloadsDiscordServers", "Website, downloads & Discord is for servers on a Linux machine.").en())?;
     let script = if on {
         let s = &e.web_status;
         let listen = s.port.unwrap_or(FIRST_PORT);
-        let token = if s.own_tunnel() { Some(read_token(&e.id).ok_or("Paste the tunnel's token first.")?) } else { None };
+        let token = if s.own_tunnel() { Some(read_token(&e.id).ok_or_else(|| crate::i18n::Msg::new("webstatus.pasteTunnelsTokenFirst", "Paste the tunnel's token first.").en())?) } else { None };
         let hooks = HOOKS.map(|k| read_hook(k, &e.id));
         // the address people join with, when it's one others can reach
         let address = if e.public_address.is_some() { e.connect() } else { String::new() };
@@ -1061,7 +1061,7 @@ async fn api_save(UrlPath(id): UrlPath<String>, headers: HeaderMap, on: Option<a
             if let Some(r) = &e.remote {
                 let (_, tcp) = crate::remote::listening(r)?;
                 let probe = Entry { web_status: s.clone(), ..e.clone() };
-                s.port = Some(pick_port(&probe, &all, &tcp).ok_or("Every port the status service can use on this machine is taken.")?);
+                s.port = Some(pick_port(&probe, &all, &tcp).ok_or_else(|| crate::i18n::Msg::new("webstatus.everyPortStatusService", "Every port the status service can use on this machine is taken.").en())?);
             }
         }
         let token = (!req.token.trim().is_empty()).then(|| clean_token(&req.token)).transpose()?;
@@ -1069,7 +1069,7 @@ async fn api_save(UrlPath(id): UrlPath<String>, headers: HeaderMap, on: Option<a
             // a new token: the app's own tunnel. Otherwise the one it has, or the machine's own
             s.own_tunnel = token.is_some() || (e.web_status.own_tunnel && read_token(&id).is_some());
             if s.enabled && s.public() && !s.own_tunnel {
-                let r = e.remote.as_ref().ok_or("Website, downloads & Discord is for servers on a Linux machine.")?;
+                let r = e.remote.as_ref().ok_or_else(|| crate::i18n::Msg::new("webstatus.websiteDownloadsDiscordServers", "Website, downloads & Discord is for servers on a Linux machine.").en())?;
                 if existing_tunnel(r)? != Some("running") {
                     return Err(crate::i18n::Msg::new("webstatus.theresNoCloudflareTunnelRunning", "There's no Cloudflare Tunnel running on this machine. Paste the tunnel's token from Cloudflare.").en().into());
                 }

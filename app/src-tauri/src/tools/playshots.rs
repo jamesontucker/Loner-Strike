@@ -62,7 +62,7 @@ pub fn to_png(bytes: &[u8]) -> Result<Vec<u8>, String> {
 
 fn shots(st: &Shared) -> Result<Value, String> {
     use base64::Engine;
-    let game = st.local_game().ok_or("Set up the game on this computer first.")?;
+    let game = st.local_game().ok_or_else(|| crate::i18n::Msg::new("tools.studio.settings.setGameComputerFirst", "Set up the game on this computer first.").en())?;
     let mut list = vec![];
     for (p, map, at) in recent(&game.dir, SystemTime::now()) {
         let Ok(bytes) = std::fs::read(&p) else { continue };

@@ -101,7 +101,7 @@
   "fleeWhenBadlyHurt": "{{rowLabel}}: ağır yaralanınca kaç",
   "modelsMoreOne": "Birden fazlası olan modeller için",
   "modelsPartsChoose": "Seçilebilir parçaları olan modeller için",
-  "whoeverKillsLastStand": "Onu kim öldürürse (Last Stand ayrıca kendi ödülünü de verir)",
+  "whoeverKillsLastStand": "Onu kim öldürürse (Son Direniş ayrıca kendi ödülünü de verir)",
   "friendly": "Dost",
   "community": "Topluluktan",
   "communityAlt": "Topluluktan",
@@ -141,7 +141,7 @@
   "hurt": "Yaralanır",
   "idle": "Boşta",
   "missing": "Bunlar yoksa:",
-  "studioModesGameItself": "Studio'da ve modlar için (oyunun kendisi henüz yazdırmıyor)",
+  "studioModesGameItself": "Stüdyo'da ve modlar için (oyunun kendisi henüz yazdırmıyor)",
   "lists": "Listelerinde",
   "playsAsType": "Oyunda <b>{{type}}</b> türü olarak oynar — canı, saldırısı, modeli ve sesleri bu türünkiler.",
   "cameAppNothingPut": "Uygulamayla geldiği gibi: geri getirilecek bir şey yok",
@@ -150,7 +150,7 @@
   "keepAway": "Uzak dur",
   "kind": "Tür",
   "lastAttacker": "Son saldıran",
-  "lastStandGivesEnemies": "Last Stand düşmanlarına kendi can tablosunu verir (zombi 100, koşucu 60, dev 450, tükürücü 120, boss 3000), her dalgada artar. Bunun yerine bu Studio'daki türlerin canını kullanmak için kutuyu işaretle.",
+  "lastStandGivesEnemies": "Son Direniş düşmanlarına kendi can tablosunu verir (zombi 100, koşucu 60, dev 450, tükürücü 120, boss 3000), her dalgada artar. Bunun yerine bu Stüdyo'daki türlerin canını kullanmak için kutuyu işaretle.",
   "loading3dView": "3D görünüm yükleniyor…",
   "looking": "Bakılıyor…",
   "lookingServers": "Sunucularına bakılıyor…",
@@ -160,7 +160,7 @@
   "make": "Yap",
   "makeOneTemplate": "Bir şablondan yap.",
   "makeLineEndWave": "Bu satırı bir dalgada bitir",
-  "npcHint": "Konuşan bir karakter ya da kullanılacak bir şey mi yapıyorsun? <editor>Harita editöründe</editor> veya <studio>Game Mode Studio</studio>'da bir NPC veya etkileşimli nesne yerleştir.",
+  "npcHint": "Konuşan bir karakter ya da kullanılacak bir şey mi yapıyorsun? <editor>Harita editöründe</editor> veya <studio>Oyun Modu Stüdyosu</studio>'nda bir NPC veya etkileşimli nesne yerleştir.",
   "miniTurretSmallFast": "Mini taret: küçük, hızlı ateş eden bekçi",
   "misses": "Iskalar",
   "mix": "Karışım",
@@ -326,7 +326,7 @@
   "keepComing": "Gelmeye devam ederler",
   "gamesUsesListBelow": "Bu oyundaki {{modeName}}, aşağıdaki listeni kullanıyor (sonraki haritadan itibaren).",
   "lineGoesWaveAfter": "Bu satır sonraki her dalga için devam eder",
-  "mapDidntLoadType": "Bu harita bu türü yüklemedi. Last Stand'de onu dalgalara ekle, sonra haritayı değiştir.",
+  "mapDidntLoadType": "Bu harita bu türü yüklemedi. Son Direniş'te onu dalgalara ekle, sonra haritayı değiştir.",
   "modelNoRunOwn": "Bu modelin kendi koşusu yok: oyun yürümesini hızlı oynatır",
   "modelNothingGameWould": "Bu modelde oyunun bunun için oynatacağı bir şey yok",
   "tier": "Kademe {{tier}}",
@@ -403,7 +403,7 @@
   "modeReadsWavesIni": "waves.ini'yi id'siyle okuyan bir mod",
   "sOwnBabyGarg": "{{modeName}} modunun kendi listesi: 7. dalgada bir yavru garg, sonra 10'dan itibaren her 5. dalgada bir boss veya gonarch; her 6. dalgada hound ve snark sürüleri; 11'den itibaren ağırlar",
   "huntFleeWavesDefault": "Avlanma ve kaçma sadece bu dalgalar için; \"Varsayılan\" yukarıdaki ayarları kullanır.",
-  "wavesComeWaveSpawners": "Dalgalar haritaya yerleştirilmiş dalga spawner'larından çıkar. Last Stand bildiği stok haritalara kendi spawner'larını koyar (diğer haritalarda da Terörist spawn'ına bir tane); nereden, ne kadar aralıklı ve ne kadar hızlı geleceklerini seçmek için harita editöründe kendininkileri yerleştir.",
+  "wavesComeWaveSpawners": "Dalgalar haritaya yerleştirilmiş dalga spawner'larından çıkar. Son Direniş bildiği stok haritalara kendi spawner'larını koyar (diğer haritalarda da Terörist spawn'ına bir tane); nereden, ne kadar aralıklı ve ne kadar hızlı geleceklerini seçmek için harita editöründe kendininkileri yerleştir.",
   "infected": "Enfekte",
   "alien": "Uzaylı",
   "wildlife": "Vahşi hayvan",
@@ -478,5 +478,58 @@
   "busy": {
     "remixing": "Remix yapılıyor…",
     "saving": "Kaydediliyor…"
-  }
+  },
+  "summary": {
+    "line": "{{who}}{{speed}}, {{mood}}{{attack}}; {{home}}{{flee}}{{respawn}}.",
+    "who": {
+      "boss": "Boss kadar sağlam bir {{what}}",
+      "tough": "Dayanıklı bir {{what}}",
+      "fragile": "Kırılgan bir {{what}}",
+      "average": "Sıradan bir {{what}}"
+    },
+    "friendly": "dost {{what}}",
+    "what": {
+      "infected": "enfekte",
+      "alien": "uzaylı",
+      "wildlife": "vahşi hayvan",
+      "mechanical": "makine",
+      "boss": "boss",
+      "special": "özel yaratık",
+      "turret": "taret"
+    },
+    "speed": {
+      "fast": ", çok hızlı hareket eder",
+      "quick": ", çevik hareket eder",
+      "slow": ", yavaş hareket eder",
+      "verySlow": ", çok yavaş hareket eder"
+    },
+    "mood": {
+      "friendly": "oyuncuların tarafında: fark ettiği yaratıklara ateş eder",
+      "anyone": "fark ettiği herkese saldırır",
+      "close": "yaklaşan herkese saldırır",
+      "never": "asla kavga başlatmaz, insanlardan kaçar",
+      "back": "yalnızca karşılık verir"
+    },
+    "melee": " ({{rate}} {{damage}} hasar vurur)",
+    "ranged": " (en fazla {{range}} birim uzaktan {{rate}} {{damage}} hasarla ateş eder)",
+    "rateOnce": "saniyede bir",
+    "rateEvery": "{{seconds}} saniyede bir",
+    "rateTimes": "saniyede {{times}} kez",
+    "home": {
+      "chase": "en yakın düşmanın peşine düşer",
+      "guard": "yerini korur ({{radius}} birim)",
+      "patrol": "bir rotada devriye gezer",
+      "wander": "birini fark edene kadar etrafta dolaşır",
+      "flee": "insanlardan uzak durur",
+      "idle": "birini fark edene kadar yerinde durur"
+    },
+    "flee": ", canı {{percent}} altına inince kaçar",
+    "respawn": ", öldükten {{seconds}} sn sonra geri gelir"
+  },
+  "placed": {
+    "barnacleAbout": "Tavanın altında asılı durur, dili yere kadar sarkar. Dile yürüyen oyuncu yukarı çekilir ve biri onu vurana kadar ısırılır. Her raunt geri gelir.",
+    "barnacleHow": "Harita editörü: Oynanış › Bileşenler › Yaratıklar › Barnacle ya da bir ls_barnacle entity'si. Tam tavanın altına yerleştir.",
+    "creatureHow": "Harita editörü: Oynanış › Bileşenler › Yaratıklar › Yaratık (Tür: \"{{display}}\") ya da type değeri {{name}} olan bir ls_creature entity'si. Boş ayarlar türün kendi ayarlarını kullanır (türü yukarıda düzenle)."
+  },
+  "windUp": "Hazırlık"
 }

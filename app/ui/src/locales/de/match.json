@@ -85,7 +85,8 @@
     "playersToStart": "Spieler zum Start",
     "saving": "Match-Einstellungen werden gespeichert…",
     "title": "Match-Einstellungen",
-    "mr15": "MR15, 30 Runden"
+    "mr15": "MR15, 30 Runden",
+    "pausesNone": "Keine"
   },
   "startNow": "Jetzt starten",
   "starting": "Startet…",

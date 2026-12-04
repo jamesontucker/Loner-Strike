@@ -66,7 +66,7 @@ pub fn games_of(c: &Value) -> Vec<String> {
 }
 
 fn copy_vendor(rec: &mut Record, ctx: &Ctx, vendor: &str) -> Result<(), String> {
-    let root = inside(ctx.res, vendor).ok_or("The catalog names a folder outside Loner-Strike's files.")?;
+    let root = inside(ctx.res, vendor).ok_or_else(|| crate::i18n::Msg::new("setup.components.catalogNamesFolderOutside", "The catalog names a folder outside Loner-Strike's files.").en())?;
     if !root.is_dir() {
         return Err(crate::i18n::Msg::new("setup.components.lonerStrikesFilesAreIncomplete", "Loner-Strike's files are incomplete ({{vendor}} is missing). Reinstalling the app should fix it.").arg("vendor", &vendor).en());
     }
@@ -138,14 +138,14 @@ pub(crate) fn fetch_all(rec: &mut Record, ctx: &Ctx, comp: &Value, tmp: &TempDir
 
 fn apply_patches(rec: &mut Record, ctx: &Ctx, comp: &Value) -> Result<(), String> {
     for p in strs(&comp["patches"]) {
-        let path = inside(ctx.res, &p).ok_or("The catalog names a patch outside Loner-Strike's files.")?;
-        let text = crate::sys::read_latin1(&path).map_err(|e| format!("Loner-Strike's files are incomplete ({p}: {e})."))?;
+        let path = inside(ctx.res, &p).ok_or_else(|| crate::i18n::Msg::new("setup.components.catalogNamesPatchOutside", "The catalog names a patch outside Loner-Strike's files.").en())?;
+        let text = crate::sys::read_latin1(&path).map_err(|e| crate::i18n::Msg::new("setup.components.lonerStrikesFilesAre", "Loner-Strike's files are incomplete ({{file}}: {{reason}}).").arg("file", &p).arg("reason", &e).en())?;
         let files = patch::parse(&text).map_err(|e| format!("{p}: {e}"))?;
         for (rel, hunks) in files {
             let Some(text) = rec.read(&rel) else {
                 return Err(format!("{p} needs {rel}, which wasn't downloaded."));
             };
-            let new = patch::apply(&text, &hunks).map_err(|e| format!("Loner-Strike's bot fixes for {rel} don't fit the downloaded file ({e})."))?;
+            let new = patch::apply(&text, &hunks).map_err(|e| crate::i18n::Msg::new("setup.components.lonerStrikesBotFixes", "Loner-Strike's bot fixes for {{rel}} don't fit the downloaded file ({{reason}}).").arg("rel", &rel).arg("reason", &e).en())?;
             rec.write(&rel, &new)?;
         }
     }

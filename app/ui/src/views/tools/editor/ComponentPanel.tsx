@@ -12,7 +12,7 @@ import { dragging, loadComponents, useP4 } from "./extras";
 import { COMPONENT_MIME } from "./P4Scene";
 import { useEditor } from "./store";
 import "./p4.css";
-import { tr } from "../../../i18n";
+import { serverText, tr } from "../../../i18n";
 
 const norm = (s: string) => s.toLowerCase().replace(/[_-]+/g, " ");
 
@@ -44,7 +44,7 @@ export function ComponentPanel() {
     setBusy("save");
     const r = await api.savePack(map.trim(), mode.trim());
     setBusy(null);
-    if (r.error) return toast(r.error, true);
+    if (r.error) return toast(serverText(r), true);
     // P5: the file had these already: nothing written
     if ((r as { unchanged?: boolean }).unchanged) return toast(tr("editor:componentPanel.unchanged", { file: r.file, count: r.count }));
     toast([tr("editor:componentPanel.saved", { count: r.count, file: r.file, map }), r.skipped?.length ? tr("editor:componentPanel.leftOut", { list: r.skipped.join("; ") }) : ""].filter(Boolean).join(" "));
@@ -53,7 +53,7 @@ export function ComponentPanel() {
     setBusy("load");
     const r = await api.loadPack(map.trim(), mode.trim());
     setBusy(null);
-    if (r.error) return toast(r.error, true);
+    if (r.error) return toast(serverText(r), true);
     const s = useEditor.getState();
     await s.syncMeshes();
     await s.refreshDoc();
@@ -115,7 +115,7 @@ export function ComponentPanel() {
           </label>
           <label className="editor-field compile-inline" title={tr("editor:componentPanel.onlyForThisGameMode")}>
             {tr("editor:componentPanel.mode")}
-            <input value={mode} maxLength={32} placeholder="any" spellCheck={false} onChange={(e) => setMode(e.target.value.replace(/\s/g, ""))} />
+            <input value={mode} maxLength={32} placeholder={tr("editor:componentPanel.modeAny")} spellCheck={false} onChange={(e) => setMode(e.target.value.replace(/\s/g, ""))} />
           </label>
         </div>
         <div className="p4-actions">

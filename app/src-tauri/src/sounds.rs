@@ -269,9 +269,9 @@ pub fn tracks(game: &Path, owners: &HashMap<String, (String, String)>) -> Value 
 
 /// Turns a track on or off (moves it in or out of the `off` folder), or moves it to another pool.
 pub fn move_track(game: &Path, pool: &str, name: &str, off: bool, to_pool: &str, to_off: bool) -> Result<(), String> {
-    let from = pool_dir(game, pool, off).ok_or("Unknown list.")?;
-    let src = find_in(&from, name).ok_or("That track isn't there any more.")?;
-    let dest_dir = pool_dir(game, to_pool, to_off).ok_or("Unknown list.")?;
+    let from = pool_dir(game, pool, off).ok_or_else(|| crate::i18n::Msg::new("lists.unknownList", "Unknown list.").en())?;
+    let src = find_in(&from, name).ok_or_else(|| crate::i18n::Msg::new("sounds.trackIsntThereAny", "That track isn't there any more.").en())?;
+    let dest_dir = pool_dir(game, to_pool, to_off).ok_or_else(|| crate::i18n::Msg::new("lists.unknownList", "Unknown list.").en())?;
     if dest_dir == from {
         return Ok(());
     }
@@ -283,8 +283,8 @@ pub fn move_track(game: &Path, pool: &str, name: &str, off: bool, to_pool: &str,
 }
 
 pub fn remove_track(game: &Path, pool: &str, name: &str, off: bool) -> Result<(), String> {
-    let dir = pool_dir(game, pool, off).ok_or("Unknown list.")?;
-    let p = find_in(&dir, name).ok_or("That track isn't there any more.")?;
+    let dir = pool_dir(game, pool, off).ok_or_else(|| crate::i18n::Msg::new("lists.unknownList", "Unknown list.").en())?;
+    let p = find_in(&dir, name).ok_or_else(|| crate::i18n::Msg::new("sounds.trackIsntThereAny", "That track isn't there any more.").en())?;
     std::fs::remove_file(&p).map_err(|e| crate::i18n::Msg::new("sounds.couldntRemoveWhy", "Couldn't remove it ({{reason}}).").arg("reason", &e).en())?;
     if off {
         let _ = std::fs::remove_dir(&dir); // only if empty
@@ -294,7 +294,7 @@ pub fn remove_track(game: &Path, pool: &str, name: &str, off: bool) -> Result<()
 
 /// Copies files the player picked into a pool. Returns (added names, notes).
 pub fn add_tracks(game: &Path, pool: &str, files: &[PathBuf]) -> Result<(Vec<String>, Vec<String>), String> {
-    let dir = pool_dir(game, pool, false).ok_or("Unknown list.")?;
+    let dir = pool_dir(game, pool, false).ok_or_else(|| crate::i18n::Msg::new("lists.unknownList", "Unknown list.").en())?;
     let mut added = Vec::new();
     let mut notes = Vec::new();
     for f in files {

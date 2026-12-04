@@ -339,7 +339,7 @@ fn overall_percent(step: &str, pct: u64) -> u8 {
 
 /// Voice on or off for a server on a Linux machine.
 fn remote_apply(e: &Entry, on: bool, res: &std::path::Path) -> Result<(), String> {
-    let r = e.remote.as_ref().ok_or("That server is on this computer.")?;
+    let r = e.remote.as_ref().ok_or_else(|| crate::i18n::Msg::new("servers.serverComputer", "That server is on this computer.").en())?;
     let id = e.id.clone();
     if on {
         set_step(&id, "program");

@@ -96,7 +96,13 @@
     "heal": "回血和护甲",
     "help": "辅助和娱乐",
     "money": "给 $16,000",
-    "team": "换队"
+    "team": "换队",
+    "slay": "处死",
+    "slap": "掌掴",
+    "respawn": "复活",
+    "freeze": "冻结",
+    "unfreeze": "解冻",
+    "noclip": "穿墙（noclip）"
   },
   "moderation": "管理",
   "money": "金钱",

@@ -23,7 +23,7 @@
     "bookmarkN": "Закладка {{number}}",
     "clearBookmark": "Очистити закладку {{number}}",
     "aGraph": "граф",
-    "eventGraph": "Event Graph",
+    "eventGraph": "Граф подій",
     "clear": "Очистити",
     "tidyUpTheMinimap": "Упорядкування, мінімапа й закладки ({{mod}}Shift+1-9 зберігає вид, {{mod}}1-9 повертає до нього)",
     "bookmark": "Зберегти цей вид як закладку…"
@@ -97,7 +97,7 @@
     },
     "thatCantGo": "Це не можна поставити на полотно.",
     "selectWhatFeeds": "Виділити те, звідки він отримує дані",
-    "startsWithAnEvent": "«{{name}}» починається з події, тому його додано на Event Graph.",
+    "startsWithAnEvent": "«{{name}}» починається з події, тому його додано на «Граф подій».",
     "aNewVariableRead": "Нова змінна, що читається в цей пін",
     "aNewVariableSet": "Нова змінна, що задається з цього піна",
     "flowPinsAndPins": "Піни потоку й піни типу «Будь-що» не можуть бути змінними",
@@ -156,7 +156,8 @@
     "newValue": "Нове значення для {{name}}",
     "waitingForTheGame": "Очікування гри… {{seconds}} с",
     "nodesLightUp": "Вузли світяться, коли виконуються; зв'язки показують шлях останнього потоку. Додай точку зупинки (крапка на вузлі або F9), щоб поставити світ на паузу там. (Збірка для плейтесту записує кожен виконаний вузол: не суди за нею про швидкість режиму; «Встановити» робить швидку збірку.)",
-    "map": "Гра на {{map}}"
+    "map": "Гра на {{map}}",
+    "no": "ні"
   },
   "deleteDialog": {
     "findUses": "Знайти використання",
@@ -260,7 +261,7 @@
     "mediumUpTo4096": "Середній (до 4096)",
     "large": "Великий",
     "notesForMapMakers": "Нотатки для мапмейкерів",
-    "detailsTimeline": "Деталі · Timeline",
+    "detailsTimeline": "Деталі · Таймлайн",
     "tracks": "Доріжки",
     "changeItsNameLengthTracks": "Назву, тривалість, доріжки й ключі змінюй у його вкладці.",
     "clear": "Очистити",
@@ -292,7 +293,7 @@
     "noFunctionsYetNewFunction": "Функцій ще немає: «Нова функція…» або + біля «Функції» ліворуч",
     "noDataTablesYetNew": "Таблиць даних ще немає: «Нова таблиця даних…» або + біля «Таблиці даних» ліворуч",
     "thisTableHasNoColumns": "У цій таблиці немає стовпців",
-    "noTimelinesYetTheNext": "Timeline ще немає: + біля «Timelines» на панелі «Мій режим» ліворуч",
+    "noTimelinesYetTheNext": "Таймлайнів ще немає: «+» біля «Таймлайни» на панелі «Мій режим» ліворуч",
     "noCustomEventWithoutInputs": "Ще немає власної події без входів: + біля «Власні події» на панелі «Мій режим» ліворуч",
     "noMacrosYetTheNext": "Макросів ще немає: + біля «Макроси» на панелі «Мій режим» ліворуч",
     "noStructsYetNewStruct": "Структур ще немає: «Нова структура…» або + біля «Структури» ліворуч",
@@ -364,11 +365,11 @@
     "seconds": "{{seconds}} с",
     "looping": "по колу",
     "autoplays": "грає на початку кожного раунду",
-    "timelinePlays_one": "Її відтворює {{count}} вузол Timeline.",
-    "timelinePlays_few": "Її відтворюють {{count}} вузли Timeline.",
-    "timelinePlays_many": "Її відтворюють {{count}} вузлів Timeline.",
-    "timelinePlays_other": "Її відтворюють {{count}} вузла Timeline.",
-    "noTimelinePlays": "Її ще не відтворює жоден вузол Timeline: знайди Timeline: {{name}} у пошуку вузлів.",
+    "timelinePlays_one": "Його відтворює {{count}} вузол «Таймлайн».",
+    "timelinePlays_few": "Його відтворюють {{count}} вузли «Таймлайн».",
+    "timelinePlays_many": "Його відтворюють {{count}} вузлів «Таймлайн».",
+    "timelinePlays_other": "Його відтворюють {{count}} вузла «Таймлайн».",
+    "noTimelinePlays": "Його ще не відтворює жоден вузол «Таймлайн»: знайди «Таймлайн: {{name}}» у пошуку вузлів.",
     "removePart": "Вилучити «{{name}}»? Вузли, що це використовують, показуватимуть проблему, доки їх не змінять.",
     "removeWithGraph": "Вилучити «{{name}}» разом із графом? Вузли, що це використовують, показуватимуть проблему, доки їх не змінять.",
     "newStruct": "Нова структура…",
@@ -450,7 +451,7 @@
     "customEvents": "Власні події",
     "events": "Події",
     "macros": "Макроси",
-    "timelines": "Timelines",
+    "timelines": "Таймлайни",
     "dataTables": "Таблиці даних",
     "structs": "Структури",
     "enums": "Переліки",
@@ -466,7 +467,7 @@
     "rightClickAFunctionMacro": "Правий клац по функції, макросу, структурі чи переліку: «Зберегти в мою бібліотеку». Тоді використовуй у будь-якому режимі.",
     "import": "Імпорт",
     "exportAll": "Експортувати все",
-    "eventGraph": "Event Graph",
+    "eventGraph": "Граф подій",
     "piecesYouCallFromSeveral": "Частини, які викликаєш із кількох місць, кожна на власному графі.",
     "valuesOnlyThisFunctionSees": "Значення, які бачить лише ця функція, нові щоразу, коли вона виконується.",
     "valuesTheModeKeeps": "Значення, які зберігає режим.",
@@ -494,7 +495,7 @@
     "builtInSnippetsStay": "Вбудовані фрагменти лишаються",
     "deleteFromYourLibraryModes": "Видалити «{{name}}» з твоєї бібліотеки? Режими, що його використовують, зберігають свою копію.",
     "isntALibraryFile": "{{name}} — не файл бібліотеки.",
-    "thatIsntAGameMode": "{{name}}: це не елемент бібліотеки Game Mode Studio.",
+    "thatIsntAGameMode": "{{name}}: це не елемент бібліотеки Студії режимів.",
     "deleteYourSnippet": "Видалити твій фрагмент «{{name}}»?",
     "keptInYourSnippets": "«{{name}}» збережено в твоїх фрагментах.",
     "localVariables": "Локальні змінні: {{name}}",
@@ -509,7 +510,7 @@
     "addACustomEventCall": "Додати власну подію (викликай звідусіль, таймером або з мапи)",
     "addAnEvent": "Додати подію",
     "addAMacro": "Додати макрос",
-    "addATimelineValuesOver": "Додати Timeline (значення з часом, події в задані моменти)",
+    "addATimelineValuesOver": "Додати таймлайн (значення з часом, події в задані моменти)",
     "addADataTableRows": "Додати таблицю даних (рядки значень: список зброї, ціни, хвилі)",
     "addAStruct": "Додати структуру",
     "addAnEnum": "Додати перелік",
@@ -568,10 +569,10 @@
     "imported_many": "Імпортовано {{count}} елементів у твою бібліотеку.",
     "imported_other": "Імпортовано {{count}} елемента у твою бібліотеку.",
     "itemTip": "{{description}} · версія {{version}} (двічі клацни або перетягни)",
-    "deleteGraphAsk_one": "Видалити граф «{{name}}»? Його {{count}} вузол переїде на Event Graph.",
-    "deleteGraphAsk_few": "Видалити граф «{{name}}»? Його {{count}} вузли переїдуть на Event Graph.",
-    "deleteGraphAsk_many": "Видалити граф «{{name}}»? Його {{count}} вузлів переїдуть на Event Graph.",
-    "deleteGraphAsk_other": "Видалити граф «{{name}}»? Його {{count}} вузла переїдуть на Event Graph.",
+    "deleteGraphAsk_one": "Видалити граф «{{name}}»? Його {{count}} вузол переїде на «Граф подій».",
+    "deleteGraphAsk_few": "Видалити граф «{{name}}»? Його {{count}} вузли переїдуть на «Граф подій».",
+    "deleteGraphAsk_many": "Видалити граф «{{name}}»? Його {{count}} вузлів переїдуть на «Граф подій».",
+    "deleteGraphAsk_other": "Видалити граф «{{name}}»? Його {{count}} вузла переїдуть на «Граф подій».",
     "typeLocal": "{{type}}, власна змінна цієї функції",
     "rightClickToRename": "Правий клац — перейменувати чи видалити",
     "yourOwnEventsCall": "Твої власні події: викликай їх звідусіль, таймером або з мапи.",
@@ -583,7 +584,8 @@
     "clickOrDrag": "{{description}} (клацни або перетягни)",
     "addAnEventGraph": "Додати граф подій (для порядку: Раунди, Магазин, Боти…)",
     "comesWithTheApp": "{{description}} · входить у застосунок (двічі клацни або перетягни)",
-    "findMarker": "Перетягни на полотно, щоб отримати «Знайти маркер»"
+    "findMarker": "Перетягни на полотно, щоб отримати «Знайти маркер»",
+    "whereUsed": "{{name}}: {{where}}."
   },
   "nodeHelp": {
     "nodeHelp": "Довідка про вузли",
@@ -610,7 +612,9 @@
     "noNodeMatches": "Жоден вузол не підходить.",
     "pinRun": "Запуск",
     "pinThen": "Далі",
-    "addedName": "Додано {{name}}."
+    "addedName": "Додано {{name}}.",
+    "exampleName": "Приклад: {{title}}",
+    "exampleMode": "Приклад"
   },
   "nodes": {
     "aWholeNumber": "Ціле число",
@@ -629,7 +633,13 @@
     "addAPinUp": "Додати пін (до {{max}})",
     "thisPinWasRemoved": "Цей пін вилучено в оновленні. Перепід'єднай або видали його.",
     "lastResult": "Останнє: {{result}}",
-    "ran": "Виконано"
+    "ran": "Виконано",
+    "pinInput": "Вхід «{{pin}}»",
+    "pinOutput": "Вихід «{{pin}}»",
+    "flow": "Потік",
+    "value": "Значення",
+    "watch": "{{pin}}: {{value}}",
+    "range": "від {{min}} до {{max}}"
   },
   "palette": {
     "addANode": "Додати вузол",
@@ -714,7 +724,7 @@
       "projectiles": "Снаряди",
       "hudView": "HUD і вид",
       "collision": "Колізія",
-      "timelines": "Timelines",
+      "timelines": "Таймлайни",
       "customEvents": "Власні події",
       "starterLibrary": "Стартова бібліотека",
       "myLibrary": "Моя бібліотека",
@@ -831,7 +841,7 @@
     "find": "Знайти…",
     "findInThisMode": "Знайти в цьому режимі",
     "readingYourModes": "Читання твоїх режимів…",
-    "gameModeStudioBeta": "Game Mode Studio (бета)",
+    "gameModeStudioBeta": "Студія режимів (бета)",
     "makeAGameModeOut": "Збери режим гри з вузлів: коли щось стається (починається раунд, гине гравець), перевіряй умови й виконуй дії. Студія перетворить це на плагін, а «Плейтест» запустить гру в твоєму режимі з ботами.",
     "theModesNameDescriptionGame": "Назва, опис, параметри гри, налаштування режиму й вимоги — у «Деталях» (або клацни по порожньому полотну, або Escape)",
     "theLast50SavesCompare": "Останні 50 збережень: порівняти й відновити",
@@ -875,7 +885,7 @@
     "thePluginThisGraphBecomes": "Плагін, яким стає цей граф",
     "madeFromTheGraphEach": "Генерується з графа під час кожної компіляції: змінюй граф, а не це.",
     "copy": "Копіювати",
-    "openInPluginStudio": "Відкрити в Plugin Studio",
+    "openInPluginStudio": "Відкрити в Студії плагінів",
     "close": "Закрити",
     "more2": "Ще ▾",
     "fixTheQuickChecksErrors": "Спершу виправ помилки швидкої перевірки («Проблеми» нижче).",
@@ -884,8 +894,8 @@
     "thisGraphHasChangesThat4": "У цьому графі є незбережені зміни. Усе одно закрити?",
     "copied": "Скопійовано.",
     "couldntCopy": "Не вдалося скопіювати.",
-    "rifleReward": "Rifle Reward",
-    "lastStand": "Last Stand",
+    "rifleReward": "Гвинтівка в нагороду",
+    "lastStand": "Останній рубіж",
     "battleRoyale": "Battle Royale",
     "name": "Назва",
     "gettingReady": "Підготовка",
@@ -944,11 +954,11 @@
     "deleteGraphInstalled": "Видалити граф «{{name}}»? Встановлений режим лишиться в грі, доки ти його не вилучиш.",
     "undoKey": "Скасувати ({{mod}}Z)",
     "clickForProblems": "Клацни, щоб побачити проблеми.",
-    "inStudioFolder": "у твоїй теці Game Mode Studio",
+    "inStudioFolder": "у твоїй теці Студії режимів",
     "playTheMode": "Зіграти режим на прихованому сервері з ботами близько двох хвилин і розповісти, що сталося (твою гру не зачіпає)",
     "compileOnSaveCompile": "Компілювати при збереженні: фонова компіляція щоразу, коли зберігаєш",
     "howManyBotsJoin": "Скільки ботів заходить у плейтест",
-    "opensItReadOnly": "Відкриває лише для читання в Plugin Studio (збережи там копію, щоб зробити плагін своїм)",
+    "opensItReadOnly": "Відкриває лише для читання в Студії плагінів (збережи там копію, щоб зробити плагін своїм)",
     "thisGraphHasChanges": "У цьому графі є незбережені зміни. Усе одно відкрити інший?",
     "fixTheProblems": "Спершу виправ проблеми на вузлах.",
     "compileAndAdd": "Скомпілювати й додати до режимів гри",
@@ -963,12 +973,12 @@
   },
   "tabBar": {
     "graphs": "Графи",
-    "eventGraph": "Event Graph",
+    "eventGraph": "Граф подій",
     "close": "Закрити",
     "closeTheOthers": "Закрити інші",
     "closeAll": "Закрити всі",
     "macro": "Макрос",
-    "timeline": "Timeline",
+    "timeline": "Таймлайн",
     "function": "Функція",
     "anEventGraphCompiled": "Граф подій (компілюється разом з іншими як один)"
   },
@@ -1034,13 +1044,13 @@
     }
   },
   "timelineEditor": {
-    "timelineName": "Назва Timeline",
+    "timelineName": "Назва таймлайну",
     "length": "Тривалість",
     "itEndsAtItsLast": "Закінчується на останньому ключі, а не за тривалістю",
     "howOftenTheServerWorks": "Як часто сервер обчислює значення: менше — плавніше, але дорожче для сервера. 0,1 с — найшвидше, що вміє AMX Mod X",
-    "tick": "Tick",
+    "tick": "Тік",
     "fitTheWholeLengthF": "Вписати всю тривалість (F)",
-    "deleteThisTimelineTheNodes": "Видалити цю Timeline (вузли, що її відтворюють, показуватимуть проблему, доки їх не змінять)",
+    "deleteThisTimelineTheNodes": "Видалити цей таймлайн (вузли, що його відтворюють, показуватимуть проблему, доки їх не змінять)",
     "keyTime": "Час ключа",
     "keyValue": "Значення ключа",
     "keyColor": "Колір ключа",
@@ -1048,17 +1058,17 @@
     "theLanesTop": "Верх доріжки",
     "theLanesBottom": "Низ доріжки",
     "dragToMakeTheLane": "Тягни, щоб зробити доріжку вищою чи нижчою",
-    "thatTimelineIsntThereAny": "Цієї Timeline більше немає.",
-    "loop": "Loop",
-    "useLastKeyframe": "Use Last Keyframe",
+    "thatTimelineIsntThereAny": "Цього таймлайну більше немає.",
+    "loop": "Цикл",
+    "useLastKeyframe": "До останнього ключа",
     "fit": "Вписати",
-    "deleteTimeline": "Видалити Timeline",
+    "deleteTimeline": "Видалити таймлайн",
     "value": "Значення",
     "autoTangents": "Автотангенти",
     "deleteKey": "Видалити ключ",
     "addATrackANumber": "Додай доріжку: число (швидкість, висота), позицію, колір або події в задані моменти.",
     "trackName": "Назва доріжки {{name}}",
-    "aTimelineHasAtMost": "У Timeline може бути не більше 8 доріжок.",
+    "aTimelineHasAtMost": "У таймлайні може бути не більше 8 доріжок.",
     "name": "Назва",
     "defaultTheFastest": " (за замовчуванням, найшвидше)",
     "remove": "Вилучити",
@@ -1068,11 +1078,11 @@
     "theNext": "До наступного",
     "removeTrack": "Вилучити доріжку {{name}}",
     "removeTheTrackUndoBrings": "Вилучити доріжку «{{name}}» («Скасувати дію» поверне її)",
-    "removeAsk": "Вилучити Timeline «{{name}}»?",
-    "removeUsed_one": "Вилучити Timeline «{{name}}»? Її відтворює {{count}} вузол, і там буде проблема, доки вузли не змінять.",
-    "removeUsed_few": "Вилучити Timeline «{{name}}»? Її відтворюють {{count}} вузли, і вони показуватимуть проблему, доки їх не змінять.",
-    "removeUsed_many": "Вилучити Timeline «{{name}}»? Її відтворюють {{count}} вузлів, і вони показуватимуть проблему, доки їх не змінять.",
-    "removeUsed_other": "Вилучити Timeline «{{name}}»? Її відтворюють {{count}} вузла, і вони показуватимуть проблему, доки їх не змінять.",
+    "removeAsk": "Вилучити таймлайн «{{name}}»?",
+    "removeUsed_one": "Вилучити таймлайн «{{name}}»? Його відтворює {{count}} вузол, і там буде проблема, доки вузли не змінять.",
+    "removeUsed_few": "Вилучити таймлайн «{{name}}»? Його відтворюють {{count}} вузли, і вони показуватимуть проблему, доки їх не змінять.",
+    "removeUsed_many": "Вилучити таймлайн «{{name}}»? Його відтворюють {{count}} вузлів, і вони показуватимуть проблему, доки їх не змінять.",
+    "removeUsed_other": "Вилучити таймлайн «{{name}}»? Його відтворюють {{count}} вузла, і вони показуватимуть проблему, доки їх не змінять.",
     "kind": {
       "float": "Число",
       "vector": "Позиція",
@@ -1091,7 +1101,7 @@
     "notNow": "Не зараз",
     "dontShowAgain": "Більше не показувати",
     "back": "Назад",
-    "welcomeToTheGameMode": "Вітаємо в Game Mode Studio",
+    "welcomeToTheGameMode": "Вітаємо в Студії режимів",
     "theCanvas": "Полотно",
     "addingNodes": "Додавання вузлів",
     "myMode": "Мій режим",
@@ -1158,7 +1168,9 @@
     "enumName": "{{name}} (перелік)",
     "structName": "{{name}} (структура)",
     "array": "Масив",
-    "map": "Словник з"
+    "map": "Словник з",
+    "to": "до",
+    "gone": "{{type}} (немає)"
   },
   "versionHistory": {
     "versionHistory": "Історія версій",
@@ -1225,7 +1237,12 @@
     "nodes_one": "{{count}} вузол",
     "nodes_few": "{{count}} вузли",
     "nodes_many": "{{count}} вузлів",
-    "nodes_other": "{{count}} вузла"
+    "nodes_other": "{{count}} вузла",
+    "countAll_one": "{{count}} режим",
+    "countAll_few": "{{count}} режими",
+    "countAll_many": "{{count}} режимів",
+    "countAll_other": "{{count}} режиму",
+    "countShown": "{{shown}} з {{count}}"
   },
   "count": {
     "warnings_one": "{{count}} попередження",
@@ -1249,11 +1266,11 @@
     },
     "aFunction": "функції",
     "where": {
-      "eventNodes_one": "{{count}} вузол на Event Graph",
-      "eventNodes_few": "{{count}} вузли на Event Graph",
-      "eventNodes_many": "{{count}} вузлів на Event Graph",
-      "eventNodes_other": "{{count}} вузла на Event Graph",
-      "event": "{{count}} на Event Graph",
+      "eventNodes_one": "{{count}} вузол на «Графі подій»",
+      "eventNodes_few": "{{count}} вузли на «Графі подій»",
+      "eventNodes_many": "{{count}} вузлів на «Графі подій»",
+      "eventNodes_other": "{{count}} вузла на «Графі подій»",
+      "event": "{{count}} на «Графі подій»",
       "graphNodes_one": "{{count}} вузол на графі {{name}}",
       "graphNodes_few": "{{count}} вузли на графі {{name}}",
       "graphNodes_many": "{{count}} вузлів на графі {{name}}",
@@ -1274,15 +1291,18 @@
     "map": "Словник {{key}} → {{type}}",
     "switch": "Switch за {{name}}",
     "thenN": "Далі {{n}}",
-    "outN": "Вихід {{n}}"
+    "outN": "Вихід {{n}}",
+    "enum": "Перелік",
+    "struct": "Структура",
+    "default": "За замовчуванням"
   },
   "curves": {
     "ease": {
       "linear": "Лінійна",
       "constant": "Стала (сходинка)",
-      "in": "Ease In",
-      "out": "Ease Out",
-      "ease": "Ease In-Out",
+      "in": "Плавний вхід",
+      "out": "Плавний вихід",
+      "ease": "Плавний вхід і вихід",
       "custom": "Власна (тягни тангенти)"
     }
   },
@@ -1295,7 +1315,7 @@
     "macroOut": "{{name}}: вихід",
     "macroPick": "Макрос (обери)",
     "callPick": "Викликати (обери функцію)",
-    "timeline": "Timeline: {{name}}"
+    "timeline": "Таймлайн: {{name}}"
   },
   "drop": {
     "lead": "Перетягни на полотно: {{what}}",
@@ -1305,7 +1325,7 @@
       "var": "Ctrl (⌘): Отримати · Alt (⌥): Задати · на пін: під'єднане «Отримати» · на зв'язок потоку: «Задати» в ньому",
       "cevent": "Ctrl (⌘): Викликати · Alt (⌥): її вузол «Власна подія» · або обери «Викликати» чи «Таймер на подію»",
       "event": "її вузол події тут (або той, що вже є на цьому графі)",
-      "tline": "її вузол Timeline (або вже розміщений)",
+      "tline": "його вузол «Таймлайн» (або вже розміщений)",
       "table": "Отримати рядок · Alt (⌥): Для кожного рядка",
       "enum": "Switch за ним · Ctrl (⌘): одне з його значень",
       "struct": "Створити · Alt (⌥): Розібрати"
@@ -1317,7 +1337,7 @@
     "eventGone": "Цієї події вже немає.",
     "eventsInFunction": "Події ставлять на граф подій, а не у функцію.",
     "alreadyHere": "Уже є на цьому графі",
-    "timelinePlaced": "Цю Timeline уже розміщено: ось вона",
+    "timelinePlaced": "Цей таймлайн уже розміщено: ось він",
     "cantGoOnCanvas": "Це не можна поставити на полотно."
   },
   "limits": {
@@ -1360,27 +1380,27 @@
   },
   "examples": {
     "infection": {
-      "name": "Infection",
+      "name": "Зараження",
       "blurb": "Один зомбі; кого він уб'є, той теж стає зомбі. Команди, годинник раунду й функція."
     },
     "gungame": {
-      "name": "Gun Game Lite",
+      "name": "Легкий Gun Game",
       "blurb": "Кожен фраг дає наступну зброю; фраг ножем — перемога. Змінні для кожного гравця й таблиця даних."
     },
     "hill": {
-      "name": "King of the Hill",
+      "name": "Цар гори",
       "blurb": "Утримуй пагорб, щоб набирати очки. Точка захоплення, маркер мапи, таймер і рахунок команд."
     },
     "chamber": {
-      "name": "One in the Chamber",
+      "name": "Одна в патроннику",
       "blurb": "Одна куля, фраг дає ще одну, три життя. Набої, шкода й життя."
     },
     "juggernaut": {
-      "name": "Juggernaut",
+      "name": "Джаггернаут",
       "blurb": "Убий здорованя, щоб ним стати. Вигляд гравця, бонус і боти з наказом полювати."
     },
     "quest": {
-      "name": "The Quest Giver",
+      "name": "Квестодавець",
       "blurb": "NPC просить знайти свою записку; принеси її — і він заплатить. Прапорці для кожного гравця, розмова й інтерактивний об'єкт."
     },
     "exampleName": "{{name}} (приклад)",
@@ -1423,13 +1443,20 @@
     "olderNodes_other": "{{count}} застарілого вузла",
     "refreshed": "Вузли оновлено: {{parts}}. Вони позначені червоним на полотні й перелічені в «Проблемах»: {{list}}",
     "tooBigToSave": "Цей граф завеликий, щоб його зберегти: вузлів — {{nodes}}, зв'язків — {{wires}}, а граф може мати щонайбільше {{maxNodes}} вузлів і {{maxWires}} зв'язків. Перенеси частину у функцію чи макрос або вилучи те, що не потрібно.",
-    "notAGraph": "Це не граф Game Mode Studio.",
+    "notAGraph": "Це не граф Студії режимів.",
     "newerGraph": "Цей граф створено в новішій версії Loner-Strike (версія графа {{version}}). Онови застосунок, щоб відкрити його.",
     "tooBigToOpen": "Цей граф завеликий, щоб його відкрити: вузлів — {{nodes}}, зв'язків — {{wires}} (максимум — {{maxNodes}} і {{maxWires}}).",
     "damagedFile": "Файл графа пошкоджено ({{where}}: {{why}}).",
     "cantPromote": "Цей пін не можна перетворити на змінну (піни потоку й піни типу «Будь-що» не можна).",
     "localMade": "Локальну змінну «{{name}}» створено й під'єднано.",
-    "variableMade": "Змінну «{{name}}» створено й під'єднано."
+    "variableMade": "Змінну «{{name}}» створено й під'єднано.",
+    "wireSameNode": "Зв'язок не може повертатися в той самий вузол.",
+    "wireOtherGraph": "Зв'язок не може йти з одного графа в інший.",
+    "wireCarriesNothing": "Зв'язок там поки нічого не передає (точка перенаправлення, до якої нічого не під'єднано): спершу під'єднай її.",
+    "refreshNoNode": "{{type}}: у цьому застосунку немає такого вузла",
+    "refreshWire": "{{node}}: зв'язок до {{pin}}, який вилучено",
+    "refreshSetting": "{{node}}: значення для {{setting}}, яке вилучено",
+    "refreshOlder": "{{node}} — зі старішої версії (тепер це робить {{newer}})"
   },
   "tables": {
     "addedRows_one": "Додано {{count}} рядок",
@@ -1466,5 +1493,38 @@
     "valuesNeeded_many": "{{count}} значень, а потрібно {{needed}} ({{columns}})",
     "valuesNeeded_other": "{{count}} значення, а потрібно {{needed}} ({{columns}})",
     "cellWhy": "{{name}}: {{why}}"
+  },
+  "defaults": {
+    "pureFunction": "Чиста функція",
+    "newFunction": "Нова функція",
+    "newMacro": "Новий макрос",
+    "in": "Вхід",
+    "out": "Вихід",
+    "inN": "Вхід {{number}}",
+    "outN": "Вихід {{number}}",
+    "newStruct": "Нова структура",
+    "value": "Значення",
+    "valueN": "Значення {{number}}",
+    "newEnum": "Новий перелік",
+    "first": "Перше",
+    "second": "Друге",
+    "graph": "Граф",
+    "myEvent": "Моя подія",
+    "timeline": "Таймлайн",
+    "marker": "Маркер {{number}}",
+    "comment": "Коментар",
+    "local": "Локальна {{number}}",
+    "variable": "Змінна {{number}}",
+    "category": "Загальне",
+    "newTable": "Нова таблиця",
+    "key": "Ключ",
+    "column": "Стовпець",
+    "firstRow": "перший",
+    "track": {
+      "value": "Значення {{number}}",
+      "position": "Позиція {{number}}",
+      "color": "Колір {{number}}",
+      "event": "Подія {{number}}"
+    }
   }
 }

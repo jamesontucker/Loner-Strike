@@ -33,6 +33,40 @@
     "br_duo": "Battle Royale in pairs: knocked down, a partner gets you up",
     "br_squads": "Battle Royale in squads of four: team up in the lobby"
   },
+  "modeNames": {
+    "classic": "Classic",
+    "csdm": "Deathmatch",
+    "csdm_ffa": "Free for all",
+    "gungame": "Gun Game",
+    "gungame_team": "Gun Game (Teams)",
+    "gungame_solo": "Gun Game (Solo)",
+    "zombie": "Zombie Plague",
+    "match": "Match (5v5)",
+    "knife": "Knife Arena",
+    "pistols": "Pistols Only",
+    "deagle": "Deagle Only",
+    "awp": "AWP Only",
+    "scoutz": "Scoutz & Knivez",
+    "grenadewar": "Grenade War",
+    "surf": "Surf",
+    "war3": "Warcraft 3",
+    "hns": "Hide and Seek",
+    "paintball": "Paintball",
+    "kreedz": "Kreedz (climb)",
+    "deathrun": "Deathrun",
+    "jailbreak": "Jailbreak",
+    "fun": "Fun",
+    "basebuilder": "Base Builder",
+    "soccerjam": "SoccerJam",
+    "zp5": "Zombie Plague Advanced",
+    "ze": "Zombie Escape",
+    "race": "Racing",
+    "shero": "SuperHero",
+    "laststand": "Last Stand",
+    "br": "Battle Royale",
+    "br_duo": "Battle Royale: Duos",
+    "br_squads": "Battle Royale: Squads"
+  },
   "addons": {
     "hook": {
       "name": "Grappling hook",
@@ -57,6 +91,36 @@
     "roundmusic": {
       "name": "Round-end music",
       "desc": "Win music, drop mp3s in sound/roundsound"
+    }
+  },
+  "presets": {
+    "competitive": {
+      "name": "Competitive 5v5",
+      "desc": "Expert bots, $800 starts, short rounds"
+    },
+    "arcade": {
+      "name": "Arcade chaos",
+      "desc": "Deathmatch, lasers, damage numbers, bunnyhop"
+    },
+    "sniperduel": {
+      "name": "Sniper duel",
+      "desc": "AWPs, headshots only, three expert bots"
+    },
+    "moonknife": {
+      "name": "Moon knife fight",
+      "desc": "Knives, scoutzknivez gravity, bunnyhop"
+    },
+    "zombienight": {
+      "name": "Zombie night",
+      "desc": "Zombie Plague in the dark, a full server"
+    },
+    "surf": {
+      "name": "Surf session",
+      "desc": "surf_ski_2 with air control and free guns"
+    },
+    "practice": {
+      "name": "Chill practice",
+      "desc": "Easy bots, $16000, unlimited ammo"
     }
   }
 }

@@ -172,5 +172,8 @@
     "kills": "{{map}} from above: where kills came from",
     "unvisited": "{{map}} from above: where nobody went"
   },
-  "problems": "Problems"
+  "problems": "Problems",
+  "pluginErrorCount_one": "({{count}} error):",
+  "pluginErrorCount_other": "({{count}} errors):",
+  "secs": "{{sec}} s"
 }

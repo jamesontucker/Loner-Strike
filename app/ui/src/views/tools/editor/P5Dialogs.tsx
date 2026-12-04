@@ -12,7 +12,7 @@ import { useFgd } from "./fgd";
 import { cmd2, useP5, type FindSpec, type Found } from "./p5store";
 import { originOf, selectionBounds, useEditor } from "./store";
 import { AXES } from "./AxisTriad";
-import { tr, Trans } from "../../../i18n";
+import { serverText, tr, Trans } from "../../../i18n";
 
 export function P5Dialogs() {
   const dialog = useP5((s) => s.dialog);
@@ -73,7 +73,7 @@ function FindReplace({ onClose }: { onClose: () => void }) {
     try {
       const r = await cmd2({ op: "replace", spec: spec() });
       if (!r.error) {
-        useEditor.getState().notify(r.note ?? "Done.");
+        useEditor.getState().notify(r.note ? serverText(r, "note") : tr("editor:p5Dialogs.replaced"));
         setFound(null);
       }
     } finally {

@@ -18,7 +18,7 @@ import { selectionBounds, useEditor } from "./store";
 import "./p4.css";
 import "./p5.css";
 import { CommunityChip, CommunityLink, communityPrefab, OriginTag, useCommunity, useOrigins } from "../community/chip";
-import { splitList, tr } from "../../../i18n";
+import { serverText, splitList, tr } from "../../../i18n";
 
 const AUTHOR_KEY = "ls.editor.prefabAuthor";
 
@@ -54,7 +54,7 @@ export function PrefabPanel() {
 
   const load = useCallback(async () => {
     const r = await api.getPrefabs();
-    if (r.error) return setError(r.error);
+    if (r.error) return setError(serverText(r));
     setError(null);
     setList(r.prefabs);
     setUpdates(r.pending ?? []);
@@ -76,7 +76,7 @@ export function PrefabPanel() {
     setBusy("Adding…");
     const r = await api.importPrefab();
     setBusy(null);
-    if (r.error) return toast(r.error, true);
+    if (r.error) return toast(serverText(r), true);
     if (r.cancelled) return;
     // P5: an update of one you have (same source) waits below for a yes; one with a borrowed id is a copy
     if (r.prefabs?.length) toast(r.wads?.length ? tr("editor:prefabPanel.addedWithWads", { names: r.prefabs.join(", "), wads: r.wads.join(", ") }) : tr("editor:prefabPanel.added", { names: r.prefabs.join(", ") }));
@@ -89,14 +89,14 @@ export function PrefabPanel() {
     setBusy(tr("editor:prefabPanel.packingName", { name: p.name }));
     const r = await api.exportPrefab(p.id);
     setBusy(null);
-    if (r.error) return toast(r.error, true);
+    if (r.error) return toast(serverText(r), true);
     if (!r.cancelled) toast(tr("editor:prefabPanel.savedUploadItToGamebananas", { file: r.file }));
   };
 
   const remove = async (p: Prefab) => {
     if (!(await ask(tr("editor:prefabPanel.deleteThePrefabMaps", { name: p.name }), { ok: tr("editor:prefabPanel.delete"), danger: true }))) return;
     const r = await api.deletePrefab(p.id);
-    if (r.error) return toast(r.error, true);
+    if (r.error) return toast(serverText(r), true);
     void load();
   };
 
@@ -129,7 +129,7 @@ export function PrefabPanel() {
               onClick={async () => {
                 if (!(await ask(tr("editor:prefabPanel.updateYourItChangesMaps", { name: u.name, changes: u.changes.join("; ") }), { ok: tr("editor:prefabPanel.updateName", { name: u.name }) }))) return;
                 const r = await api.settlePrefabUpdate(u.uid, true);
-                if (r.error) return toast(r.error, true);
+                if (r.error) return toast(serverText(r), true);
                 toast(tr("editor:prefabPanel.updatedName", { name: r.name ?? u.name }));
                 bump();
               }}
@@ -141,7 +141,7 @@ export function PrefabPanel() {
               className="btn small"
               onClick={async () => {
                 const r = await api.settlePrefabUpdate(u.uid, false);
-                if (r.error) return toast(r.error, true);
+                if (r.error) return toast(serverText(r), true);
                 bump();
               }}
             >
@@ -283,7 +283,7 @@ function EditDialog({ p, onSaved, onClose }: { p: Prefab; onSaved: () => void; o
     setBusy(true);
     const r = await api.editPrefab({ id: p.id, name, tags: splitList(tags), description: desc });
     setBusy(false);
-    if (r.error) return setError(r.error);
+    if (r.error) return setError(serverText(r));
     onSaved();
     onClose();
   };
@@ -354,7 +354,7 @@ function SaveDialog({ taken, onClose, onSaved }: { taken: Prefab[]; onClose: () 
     const replace = same && clash === "replace" ? same.id : undefined;
     const r = await api.savePrefab({ name: saveAs, tags: splitList(tags), author, description: desc, brushes: ids.brushes, entities: ids.entities, thumb, replace });
     setBusy(false);
-    if (r.error) return setError(r.error);
+    if (r.error) return setError(serverText(r));
     toast(tr(same && clash === "replace" ? "editor:prefabPanel.replacedPrefab" : "editor:prefabPanel.savedPrefab", { name: r.name }));
     useP4.getState().set({ prefabRev: useP4.getState().prefabRev + 1 });
     onSaved();

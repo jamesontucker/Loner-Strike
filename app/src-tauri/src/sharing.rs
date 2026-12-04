@@ -488,7 +488,7 @@ impl Sharing {
 
     // ---- sharing --------------------------------------------------------
     pub fn start(self: &Arc<Self>) -> Result<(), String> {
-        let key = self.key().ok_or("Set up playit.gg first.")?;
+        let key = self.key().ok_or_else(|| crate::i18n::Msg::new("sharing.setUpPlayitGg", "Set up playit.gg first.").en())?;
         let Some(binary) = self.binary() else {
             return Err("playit isn't installed with the app.".into());
         };

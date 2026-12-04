@@ -21,8 +21,8 @@ pub fn extrude_face(b: &Brush, face: usize, distance: f64) -> OpResult<Brush> {
     if distance < MIN_EXTRUDE {
         return Err(crate::i18n::Msg::new("editor.extrude.dragOutwardsFromTheFace", "Drag outwards from the face to pull out a new brush.").en().into());
     }
-    let f = b.faces.get(face).ok_or("That face doesn't exist.")?;
-    let plane = f.plane().ok_or("That face is broken.")?;
+    let f = b.faces.get(face).ok_or_else(|| crate::i18n::Msg::new("editor.extrude.faceDoesntExist", "That face doesn't exist.").en())?;
+    let plane = f.plane().ok_or_else(|| crate::i18n::Msg::new("editor.extrude.faceBroken", "That face is broken.").en())?;
     let poly = brush_polygons(b).into_iter().nth(face).unwrap_or_default();
     if poly.len() < 3 {
         return Err(crate::i18n::Msg::new("editor.extrude.faceDoesntTouchBrush", "That face doesn't touch the brush.").en().into());

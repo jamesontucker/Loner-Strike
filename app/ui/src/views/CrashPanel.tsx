@@ -127,7 +127,7 @@ export function CrashPanel({ server }: { server: ServerInfo }) {
     setLoading(true);
     try {
       const v = await getJson<Report>(`/api/servers/${server.id}/crashes${fresh ? "?fresh=1" : ""}`);
-      if (v.error) setError(v.error);
+      if (v.error) setError(serverText(v));
       else {
         setR(v);
         setError("");
@@ -192,7 +192,7 @@ export function CrashPanel({ server }: { server: ServerInfo }) {
           {r.warnings.map((w) => (
             <div key={w.id} className="banner" role="alert" style={{ borderLeftColor: "#d9826b" }}>
               <div>
-                <b>{w.module}</b>: {w.message} <span className="muted">{w.fix}</span>
+                <b>{w.module}</b>: {serverText(w, "message")} <span className="muted">{w.fix}</span>
               </div>
             </div>
           ))}

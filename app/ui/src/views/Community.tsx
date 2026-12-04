@@ -139,7 +139,7 @@ export function Community({ target, part = "all" }: { target: string; part?: Com
 
   const reload = useCallback(() => {
     getJson<Data | Err>("/api/community")
-      .then((r) => (failed(r) ? setError(r.error) : (setD(r), setError(""))))
+      .then((r) => (failed(r) ? setError(serverText(r)) : (setD(r), setError(""))))
       .catch((e) => !isAbort(e) && setError(tr("moderation:get.couldntReachTheApp")));
   }, []);
 
@@ -294,7 +294,7 @@ function StatsTab({ d, setD }: { d: Data; setD: SetData }) {
       setBusy(false);
     }
     // before the first answer the error takes the list's place; after it, the old list stays
-    if (failed(r)) return loaded.current ? toast(serverText({ ...r }), true) : setError(r.error);
+    if (failed(r)) return loaded.current ? toast(serverText({ ...r }), true) : setError(serverText(r));
     loaded.current = true;
     setError("");
     setS(r);
@@ -327,7 +327,7 @@ function StatsTab({ d, setD }: { d: Data; setD: SetData }) {
     await run(ck("stats:reset"), async () => {
       const r = await postJson<{ ok?: boolean; message?: string; error?: string }>("/api/community/stats/reset").catch(() => OFFLINE);
       if (failed(r)) return toast(serverText({ ...r }), true);
-      toast(r.message || tr("moderation:statsTab.statsReset"));
+      toast(r.message ? serverText(r, "message") : tr("moderation:statsTab.statsReset"));
       load(false);
     }, tr("moderation:statsTab.resettingStats"));
   };
@@ -489,9 +489,9 @@ function ChatTab({ d, setD, initial }: { d: Data; setD: SetData; initial: string
     if (failed(r) && "lines" in r) {
       got.current = true;
       setLines(null);
-      return setError(r.error);
+      return setError(serverText(r));
     }
-    if (failed(r)) return got.current ? pollError(r.error) : setError(r.error);
+    if (failed(r)) return got.current ? pollError(serverText(r)) : setError(serverText(r));
     got.current = true;
     pollError(null);
     setError("");
@@ -595,7 +595,7 @@ function ReportsTab({ d, setD, reload, showChat }: { d: Data; setD: SetData; rel
   const load = useCallback(async () => {
     const r = await getJson<{ reports: Report[] } | Err>("/api/community/reports").catch((e) => (isAbort(e) ? null : OFFLINE));
     if (!r) return;
-    if (failed(r)) return got.current ? pollError(r.error) : setError(r.error);
+    if (failed(r)) return got.current ? pollError(serverText(r)) : setError(serverText(r));
     got.current = true;
     pollError(null);
     setError("");

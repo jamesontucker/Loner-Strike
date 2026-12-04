@@ -265,9 +265,14 @@ Plan:
   doesn't know, nothing when the config has none). Used in the mode list, the add-ons menu and
   the /welcome page. The app shows the same words from `locales/<lang>/gameText.json`, written by
   scripts/i18n-game-to-app.py, which also checks that loner_en.txt matches modes.ini/addons.ini.
+- Mode names and the built-in presets: `GM_MODE_NAME_<ID>`, `GM_PRESET_NAME_<ID>`, `GM_PRESET_DESC_<ID>`
+  (2026-12-03). The app shows them (gameText.json `modeNames`, `presets`; checked against
+  modes.ini / presets.ini); the plugins don't use them yet (they print g_ModeName / the preset's
+  name as written). Per-player menus could use ls_cfg_text; messages to everyone (gm_print(0, ...),
+  set_reload_note) would need the name looked up per player.
 - gm_jail's top-left HUD steps aside (cleared) while the player has any menu open. The warden,
   games and special-day menus, and the Game Mode Menu's main page, close with 0: menus without
   pages get blank lines up to 9 and MEXIT_FORCE (ls_menu_fit).
 - ru GM_MENU_PREV/NEXT are Предыдущая/Следующая (Back stays Назад); uk Попередня/Наступна;
   uk and tr now translate the Game Mode Menu (Меню режимів, Mod Menüsü), in the app too.
-- Not done: adverts.ini (host text), mode names (modes.ini names stay as written).
+- Not done: adverts.ini (host text); in game, mode and preset names still show as modes.ini / presets.ini write them.

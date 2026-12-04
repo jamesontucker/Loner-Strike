@@ -97,7 +97,13 @@
     "heal": "Heilen und Rüstung",
     "help": "Hilfe und Fun",
     "money": "$16,000 geben",
-    "team": "Team wechseln"
+    "team": "Team wechseln",
+    "slay": "Slayen",
+    "slap": "Slappen",
+    "respawn": "Respawnen",
+    "freeze": "Einfrieren",
+    "unfreeze": "Auftauen",
+    "noclip": "Noclip"
   },
   "moderation": "Moderation",
   "money": "Geld",

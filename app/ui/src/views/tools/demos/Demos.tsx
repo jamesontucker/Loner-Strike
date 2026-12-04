@@ -15,7 +15,7 @@ import { matches, searchWords } from "../common/search";
 import type { ToolProps } from "../registry";
 import { deleteDemo, demoDetail, demoToReplay, listDemos, playDemo, renameDemo, revealDemo, type Demo } from "./demosApi";
 import "./demos.css";
-import { fmtNumber, tr, Trans, type Vars } from "../../../i18n";
+import { fmtNumber, serverText, tr, Trans, type Vars } from "../../../i18n";
 import { agoText, fullDateTime } from "../common/when";
 const tx = (k: string, v?: Vars) => tr(k, v, "demos");
 
@@ -68,16 +68,16 @@ function useActions(onRenamed: (d: Demo, to: string) => void, onGone: (d: Demo) 
   const play = (d: Demo) =>
     doing(d, "play", async () => {
       const r = await playDemo(d);
-      if (r.error) return toast(r.error, true);
+      if (r.error) return toast(serverText(r), true);
       if (r.gameOpen && r.command) return onCommand(d, r.command);
-      toast(r.message || tx("startingGame"));
+      toast(serverText(r, "message") || tx("startingGame"));
       if (r.copied) reload();
     });
   /** The error in words, or null when renamed. */
   const renameNow = async (d: Demo, to: string): Promise<string | null> => {
     const r = await renameDemo(d, to);
     if (r.error) return r.error;
-    toast(r.message || tx("renamed"));
+    toast(serverText(r, "message") || tx("renamed"));
     onRenamed(d, r.name ?? (/\.dem$/i.test(to) ? to : `${to}.dem`));
     reload();
     return null;
@@ -98,8 +98,8 @@ function useActions(onRenamed: (d: Demo, to: string) => void, onGone: (d: Demo) 
     if (!(await confirm(tx("deleteCantBroughtBack", { name: d.name }), { ok: tx("deleteAlt"), danger: true }))) return;
     await doing(d, "delete", async () => {
       const r = await deleteDemo(d);
-      if (r.error) return toast(r.error, true);
-      toast(r.message || tx("deleted"));
+      if (r.error) return toast(serverText(r), true);
+      toast(serverText(r, "message") || tx("deleted"));
       onGone(d);
       reload();
     });
@@ -107,12 +107,12 @@ function useActions(onRenamed: (d: Demo, to: string) => void, onGone: (d: Demo) 
   const reveal = (d: Demo) =>
     doing(d, "reveal", async () => {
       const r = await revealDemo(d);
-      if (r.error) toast(r.error, true);
+      if (r.error) toast(serverText(r), true);
     });
   const replay = (d: Demo) =>
     doing(d, "replay", async () => {
       const r = await demoToReplay(d);
-      if (r.error || !r.id) return toast(r.error || tx("couldntReadDemo"), true);
+      if (r.error || !r.id) return toast(serverText(r) || tx("couldntReadDemo"), true);
       // the Replay tool knows recordings once it has listed them
       await get("/api/tools/recordings").catch(() => null);
       await qc.invalidateQueries({ queryKey: ["tools", "recordings"] });
@@ -443,7 +443,7 @@ function Details({ demo, map, gameOpen, acts, command, onClose }: { demo: Demo; 
         {(demo.error || demo.problem) && (
           <>
             <dt>{tx("problem")}</dt>
-            <dd className="dm-bad">{demo.error || demo.problem}</dd>
+            <dd className="dm-bad">{serverText(demo) || demo.problem}</dd>
           </>
         )}
       </dl>

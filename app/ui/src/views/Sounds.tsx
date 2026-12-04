@@ -6,7 +6,8 @@ import { restartPending } from "../types";
 const MyContent = lazyPage(() => import("./GetMore").then((m) => ({ default: m.MyContent })));
 import { useNav } from "../store";
 import { Banner, BusyButton, lazyPage, LoadError, SectionHead, Segmented, Skeleton, SteamProgress, Switch, useCommand, useConfirm, useToast } from "../ui";
-import { tr, useT, serverText, fmtFixed, fmtPercent } from "../i18n";
+import { tr, useT, serverText, stepText, fmtFixed, fmtPercent } from "../i18n";
+import { shownAs } from "../gameText";
 
 type Track = { name: string; size: number; on: boolean; kind: "mp3" | "wav"; pack?: string | null; problem?: string | null };
 type Pool = { id: "t" | "ct" | "any"; label: string; tracks: Track[]; on: number; over: boolean };
@@ -137,7 +138,7 @@ export function Sounds({ target }: { target: string }) {
     for (const j of p.jobs) {
       if (!busyState(j.state) && !seen.current.has(j.id)) {
         seen.current.add(j.id);
-        toast(j.message || (j.state === "done" ? "Installed" : tt("packs.installFailed")), j.state === "error");
+        toast(j.message ? serverText(j, "message") : j.state === "done" ? tt("installed") : tt("packs.installFailed"), j.state === "error");
         if (j.id.startsWith("roundsound-") && j.state === "done") music = true;
       }
     }
@@ -248,7 +249,7 @@ export function Sounds({ target }: { target: string }) {
     return (
       <div className="stack sounds">
         <SectionHead title={tt("sounds")} />
-        {d?.error ? <LoadError text={d.error} onRetry={() => { setD(null); load(); }} /> : <Skeleton />}
+        {d?.error ? <LoadError text={serverText(d)} onRetry={() => { setD(null); load(); }} /> : <Skeleton />}
       </div>
     );
   const m = d.music;
@@ -305,7 +306,7 @@ export function Sounds({ target }: { target: string }) {
           )}
         </div>
 
-        {installing && <SteamProgress value={setupJob?.progress ?? 0} title={tt("music.installingLong")} text={now ? `${now.label}${now.detail ? ` · ${now.detail}` : ""}` : tt("gettingReady")} />}
+        {installing && <SteamProgress value={setupJob?.progress ?? 0} title={tt("music.installingLong")} text={now ? stepText(now) : tt("gettingReady")} />}
 
         {!m.installed && !installing && (
           <div className="panel">
@@ -453,12 +454,12 @@ export function Sounds({ target }: { target: string }) {
                   </div>
                   <h3>{p.name}</h3>
                   <p className="muted small-note">{tr("sounds:byAuthor", { author: p.author })}</p>
-                  <p className="pack-about">{p.about}</p>
-                  {p.note && !p.installed && <p className="err-text small-note">{p.note}</p>}
+                  <p className="pack-about">{shownAs(`sounds:packs.about.${p.id}`, p.about)}</p>
+                  {p.note && !p.installed && <p className="err-text small-note">{shownAs("sounds:packs.noQuakeFiles", p.note)}</p>}
                   {p.kind === "music" && !m.installed && !p.installed && <p className="muted small-note">{tr("sounds:needsMusicAddon")}</p>}
                   <div className="row pack-actions">
                     {job ? (
-                      <span className="muted">{job.message}{job.size ? ` ${fmtPercent((job.got / job.size) * 100, 0)}` : ""}</span>
+                      <span className="muted">{serverText(job, "message")}{job.size ? ` ${fmtPercent((job.got / job.size) * 100, 0)}` : ""}</span>
                     ) : p.installed ? (
                       ON_THIS_COMPUTER && <BusyButton className="btn danger" busy={isBusy(key(`pack:${p.id}`))} label={tr("sounds:remove")} busyLabel={tr("sounds:removing")} onClick={() => packAction(p, "remove")} />
                     ) : (

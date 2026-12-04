@@ -110,18 +110,18 @@ fn from_mode_ok(v: &Value) -> Result<(), String> {
     match v.get("fromMode") {
         None | Some(Value::Null) => Ok(()),
         Some(Value::String(u)) if graph::valid_uid(u) => Ok(()),
-        _ => Err("That part says it came from a mode, but not with a uid this app knows.".into()),
+        _ => Err(crate::i18n::Msg::new("tools.studio.partSaysCameMode", "That part says it came from a mode, but not with a uid this app knows.").en().into()),
     }
 }
 
 pub fn check_snippet(v: &Value) -> Result<(), String> {
     if v.get("schema").and_then(Value::as_str) != Some(SNIPPET_SCHEMA) {
-        return Err("That isn't a Game Mode Studio snippet.".into());
+        return Err(crate::i18n::Msg::new("tools.studio.isntGameModeStudio", "That isn't a Game Mode Studio snippet.").en().into());
     }
     let name = v.get("name").and_then(Value::as_str).unwrap_or("");
     let desc = v.get("description").and_then(Value::as_str).unwrap_or("");
     if name.trim().is_empty() || !graph::valid_label(name, 40) || !graph::valid_label(desc, 160) {
-        return Err("A snippet needs a name (up to 40 letters, digits, spaces or plain punctuation) and a short description.".into());
+        return Err(crate::i18n::Msg::new("tools.studio.snippetNeedsNameUp", "A snippet needs a name (up to 40 letters, digits, spaces or plain punctuation) and a short description.").en().into());
     }
     from_mode_ok(v)?;
     let mut g = v.clone();
@@ -138,7 +138,7 @@ pub fn check_snippet(v: &Value) -> Result<(), String> {
         .map(|p| p.message)
         .collect();
     match bad.first() {
-        Some(m) => Err(format!("That snippet has a problem: {m}")),
+        Some(m) => Err(crate::i18n::Msg::new("tools.studio.snippetHasProblem", "That snippet has a problem: {{reason}}").arg("reason", &m).en()),
         None => Ok(()),
     }
 }
@@ -157,16 +157,16 @@ const LIBRARY_KINDS: [&str; 4] = ["function", "macro", "struct", "enum"];
 /// (an item never brings events), and its root is there.
 pub fn check_library_item(v: &Value) -> Result<(), String> {
     if v.get("schema").and_then(Value::as_str) != Some(LIBRARY_SCHEMA) || v.get("version").and_then(Value::as_u64) != Some(1) {
-        return Err("That isn't a Game Mode Studio library item (or it's from a newer app).".into());
+        return Err(crate::i18n::Msg::new("tools.studio.isntGameModeStudio2", "That isn't a Game Mode Studio library item (or it's from a newer app).").en().into());
     }
     let s = |k: &str| v.get(k).and_then(Value::as_str).unwrap_or("");
     if s("name").trim().is_empty() || !graph::valid_label(s("name"), 40) || !graph::valid_label(s("description"), 160) || !graph::valid_label(s("category"), 30) {
-        return Err("A library item needs a name (up to 40 letters, digits, spaces or plain punctuation), a short description and a category.".into());
+        return Err(crate::i18n::Msg::new("tools.studio.libraryItemNeedsName", "A library item needs a name (up to 40 letters, digits, spaces or plain punctuation), a short description and a category.").en().into());
     }
     from_mode_ok(v)?;
     let kind = s("kind");
     if !LIBRARY_KINDS.contains(&kind) {
-        return Err("A library item is a Function, a Macro, a struct or an enum.".into());
+        return Err(crate::i18n::Msg::new("tools.studio.libraryItemFunctionMacro", "A library item is a Function, a Macro, a struct or an enum.").en().into());
     }
     let mut g = v.clone();
     let root = s("root").to_string();
@@ -186,14 +186,14 @@ pub fn check_library_item(v: &Value) -> Result<(), String> {
         _ => g.enums.iter().any(|x| x.id == root),
     };
     if !has_root {
-        return Err("That library item doesn't hold the part it's named after.".into());
+        return Err(crate::i18n::Msg::new("tools.studio.libraryItemDoesntHold", "That library item doesn't hold the part it's named after.").en().into());
     }
     if g.nodes.iter().any(|n| n.graph.is_none()) || !g.comments.iter().all(|c| c.graph.is_some()) {
-        return Err("A library item only holds Functions, Macros, structs and enums (no events).".into());
+        return Err(crate::i18n::Msg::new("tools.studio.libraryItemOnlyHolds", "A library item only holds Functions, Macros, structs and enums (no events).").en().into());
     }
     let bad: Vec<String> = graph::validate(&g).into_iter().filter(|p| p.level == "error").map(|p| p.message).collect();
     match bad.first() {
-        Some(m) => Err(format!("That library item has a problem: {m}")),
+        Some(m) => Err(crate::i18n::Msg::new("tools.studio.libraryItemHasProblem", "That library item has a problem: {{reason}}").arg("reason", &m).en()),
         None => Ok(()),
     }
 }
@@ -244,11 +244,11 @@ fn read_graph(dir: &Path, id: &str) -> Result<Graph, String> {
     }
     let p = dir.join(format!("{id}.graph.json"));
     match std::fs::metadata(&p) {
-        Err(_) => return Err("That graph isn't there any more.".into()),
-        Ok(m) if m.len() > MAX_GRAPH_BYTES => return Err("That graph file is too big to be a graph.".into()),
+        Err(_) => return Err(crate::i18n::Msg::new("tools.studio.graphIsntThereAny", "That graph isn't there any more.").en().into()),
+        Ok(m) if m.len() > MAX_GRAPH_BYTES => return Err(crate::i18n::Msg::new("tools.studio.graphFileTooBig", "That graph file is too big to be a graph.").en().into()),
         _ => {}
     }
-    let text = std::fs::read_to_string(&p).map_err(|e| format!("Couldn't read that graph ({e})."))?;
+    let text = std::fs::read_to_string(&p).map_err(|e| crate::i18n::Msg::new("tools.studio.couldntReadGraph", "Couldn't read that graph ({{reason}}).").arg("reason", &e).en())?;
     graph::parse(&text)
 }
 
@@ -261,13 +261,13 @@ fn save_graph(dir: &Path, id: &str, g: &Graph) -> Result<(), String> {
     }
     let text = serde_json::to_string_pretty(g).map_err(|_| INTERNAL.to_string())?;
     if text.len() as u64 > MAX_GRAPH_BYTES {
-        return Err("That graph is too big to save.".into());
+        return Err(crate::i18n::Msg::new("tools.studio.graphTooBigSave", "That graph is too big to save.").en().into());
     }
-    std::fs::create_dir_all(dir).map_err(|e| format!("Couldn't save the graph ({e})."))?;
+    std::fs::create_dir_all(dir).map_err(|e| crate::i18n::Msg::new("tools.studio.couldntSaveGraph", "Couldn't save the graph ({{reason}}).").arg("reason", &e).en())?;
     let path = dir.join(format!("{id}.graph.json"));
     // (graphs live in the app's own folder; the safety net keeps a copy where it looks after files)
     crate::safety::before("Game Mode Studio", "save a graph", &path);
-    crate::sys::write_atomic(&path, text.as_bytes()).map_err(|e| format!("Couldn't save the graph ({e})."))?;
+    crate::sys::write_atomic(&path, text.as_bytes()).map_err(|e| crate::i18n::Msg::new("tools.studio.couldntSaveGraph", "Couldn't save the graph ({{reason}}).").arg("reason", &e).en())?;
     // the version history (the History panel): only what changed since the last save
     if let Ok(v) = serde_json::to_value(g) {
         let _ = history::record(dir, id, &v);
@@ -361,10 +361,10 @@ pub fn compiler_install(st: &Shared, game_dir: &Path) -> Option<crate::steam::In
 pub fn run_amxxpc(install: &crate::steam::Install, scripting: &Path, src: &Path, inc: &Path, out: &Path) -> Result<(bool, String), String> {
     let exe = scripting.join(crate::gamebin::AMXXPC);
     if !exe.is_file() {
-        return Err("The game has no AMX Mod X compiler. Run setup again (Settings), then compile.".into());
+        return Err(crate::i18n::Msg::new("tools.studio.gameHasNoAMX", "The game has no AMX Mod X compiler. Run setup again (Settings), then compile.").en().into());
     }
     if install.kind == "crossover" && !Path::new(crate::servers::CROSSOVER_WINE).is_file() {
-        return Err("CrossOver isn't installed in Applications. The compiler runs through it, like the game.".into());
+        return Err(crate::i18n::Msg::new("tools.compile.crossoverIsntInstalledInApplications", "CrossOver isn't installed in Applications. The compiler runs through it, like the game.").en().into());
     }
     let _ = std::fs::remove_file(out);
     let run = || {
@@ -381,7 +381,7 @@ pub fn run_amxxpc(install: &crate::steam::Install, scripting: &Path, src: &Path,
     if crashed(&ran) {
         ran = run();
     }
-    let (_, o, e) = ran.ok_or("The compiler didn't run, or took too long.")?;
+    let (_, o, e) = ran.ok_or_else(|| crate::i18n::Msg::new("tools.plugins.compilerDidntRunTook", "The compiler didn't run, or took too long.").en())?;
     if crate::setup::core::missing_library(&format!("{o}{e}")) {
         return Err(crate::setup::core::LINUX_32BIT_LIBS.into());
     }
@@ -408,15 +408,15 @@ pub fn register_mode(cfg: &Path, g: &Graph, plugin: &str) -> Result<(), String> 
     let id = &g.mode.id;
     let gm = cfg.join("gamemodes");
     let ini_path = gm.join("modes.ini");
-    let ini = crate::sys::read_latin1(&ini_path).map_err(|_| "The Game Mode Menu isn't set up in this game (no modes.ini). Run setup again first.".to_string())?;
+    let ini = crate::sys::read_latin1(&ini_path).map_err(|_| crate::i18n::Msg::new("tools.studio.gameModeMenuIsnt", "The Game Mode Menu isn't set up in this game (no modes.ini). Run setup again first.").en())?;
     let ours = |gm: &Path| crate::sys::read_latin1(&gm.join(format!("{id}.plugins.ini"))).is_ok_and(|t| t.lines().any(|l| l.trim() == format!("{plugin}.amxx")));
     let modes = crate::extras::parse_modes(&ini);
     let listed = modes.iter().any(|(m, _)| m == id);
     if listed && !ours(&gm) {
-        return Err(format!("The game already has a mode called \u{201c}{id}\u{201d} that wasn't made in the Studio. Give this mode another id."));
+        return Err(crate::i18n::Msg::new("tools.studio.gameAlreadyHasModeId", "The game already has a mode called “{{id}}” that wasn't made in the Studio. Give this mode another id.").arg("id", &id).en());
     }
     if !listed && modes.len() >= MAX_MODES {
-        return Err(format!("The Game Mode Menu holds {MAX_MODES} modes and this game has that many. Remove one first."));
+        return Err(crate::i18n::Msg::new("tools.studio.gameModeMenuHolds", "The Game Mode Menu holds {{max}} modes and this game has that many. Remove one first.").arg("max", &MAX_MODES).en());
     }
     let nl = if ini.contains("\r\n") { "\r\n" } else { "\n" };
     // (mode settings: the Game Mode Menu's "options" opens their admin menu)
@@ -430,7 +430,7 @@ pub fn register_mode(cfg: &Path, g: &Graph, plugin: &str) -> Result<(), String> 
     let text = lines.join(nl) + nl;
     let write = |p: PathBuf, t: &str| {
         crate::safety::before("Game Mode Studio", "install a mode", &p);
-        crate::sys::write_atomic(&p, t.as_bytes()).map_err(|e| format!("Couldn't install the mode ({e})."))
+        crate::sys::write_atomic(&p, t.as_bytes()).map_err(|e| crate::i18n::Msg::new("tools.studio.couldntInstallMode", "Couldn't install the mode ({{reason}}).").arg("reason", &e).en())
     };
     // gm_components first when a node needs it (as the shipped modes list it)
     let comps = if gen::needs(g).components { format!("gm_components.amxx{nl}") } else { String::new() };
@@ -522,7 +522,7 @@ pub fn guard_real_game(game_dir: &Path) -> Result<(), String> {
     // (the Half-Life folder or anything in it: game.dir is its mod folder, cstrike or czero)
     if real.iter().any(|r| me.starts_with(canon(r))) {
         eprintln!("studio: refused to write into the real game under test ({})", game_dir.display());
-        return Err("Under test the Game Mode Studio doesn't install into your real game. Point LS_TEST_GAME at a copy (a sim server) for that.".into());
+        return Err(crate::i18n::Msg::new("tools.studio.underTestGameMode", "Under test the Game Mode Studio doesn't install into your real game. Point LS_TEST_GAME at a copy (a sim server) for that.").en().into());
     }
     Ok(())
 }
@@ -544,15 +544,15 @@ pub fn installed(game_dir: &Path, id: &str) -> bool {
 pub fn uninstall(game_dir: &Path, id: &str) -> Result<(), String> {
     guard_real_game(game_dir)?;
     if !installed(game_dir, id) {
-        return Err("That mode isn't installed (or wasn't made in the Studio).".into());
+        return Err(crate::i18n::Msg::new("tools.studio.modeIsntInstalledWasnt", "That mode isn't installed (or wasn't made in the Studio).").en().into());
     }
     let am = game_dir.join("addons/amxmodx");
     let gm = am.join("configs/gamemodes");
-    let ini = crate::sys::read_latin1(&gm.join("modes.ini")).map_err(|e| format!("Couldn't remove the mode ({e})."))?;
+    let ini = crate::sys::read_latin1(&gm.join("modes.ini")).map_err(|e| crate::i18n::Msg::new("tools.studio.couldntRemoveMode", "Couldn't remove the mode ({{reason}}).").arg("reason", &e).en())?;
     let nl = if ini.contains("\r\n") { "\r\n" } else { "\n" };
     let kept: Vec<&str> = ini.lines().map(|l| l.trim_end_matches('\r')).filter(|l| l.split_whitespace().next() != Some(id)).collect();
     crate::safety::before("Game Mode Studio", "remove a mode", &gm.join("modes.ini"));
-    crate::sys::write_atomic(&gm.join("modes.ini"), (kept.join(nl) + nl).as_bytes()).map_err(|e| format!("Couldn't remove the mode ({e})."))?;
+    crate::sys::write_atomic(&gm.join("modes.ini"), (kept.join(nl) + nl).as_bytes()).map_err(|e| crate::i18n::Msg::new("tools.studio.couldntRemoveMode", "Couldn't remove the mode ({{reason}}).").arg("reason", &e).en())?;
     let plugin = gen::plugin_name(id);
     // (with its Mode settings: what they are and this server's values for them)
     for p in [gm.join(format!("{id}.plugins.ini")), gm.join(format!("{id}.cfg")), am.join("plugins").join(format!("{plugin}.amxx")), game_dir.join(settings::manifest_rel(id)), game_dir.join(settings::values_rel(id))] {
@@ -606,10 +606,10 @@ pub fn compile(st: &Shared, mut g: Graph, debug: bool) -> Result<Value, String> 
     let scripting = am.join("scripting");
     let work = scripting.join("studio");
     let inc = work.join("include");
-    write_includes(&inc).map_err(|e| format!("Couldn't write the plugin ({e})."))?;
+    write_includes(&inc).map_err(|e| crate::i18n::Msg::new("tools.studio.couldntWritePlugin", "Couldn't write the plugin ({{reason}}).").arg("reason", &e).en())?;
     let src = scripting.join(format!("{plugin}.sma"));
     crate::safety::before("Game Mode Studio", "install a mode", &src);
-    crate::sys::write_atomic(&src, out.source.as_bytes()).map_err(|e| format!("Couldn't write the plugin ({e})."))?;
+    crate::sys::write_atomic(&src, out.source.as_bytes()).map_err(|e| crate::i18n::Msg::new("tools.studio.couldntWritePlugin", "Couldn't write the plugin ({{reason}}).").arg("reason", &e).en())?;
     let built = work.join(format!("{plugin}.amxx"));
     let dest = am.join("plugins").join(format!("{plugin}.amxx"));
     // an unchanged graph isn't compiled again (amxxpc under CrossOver takes seconds): the same
@@ -633,7 +633,7 @@ pub fn compile(st: &Shared, mut g: Graph, debug: bool) -> Result<Value, String> 
         return Ok(json!({"ok": false, "problems": problems, "output": output}));
     }
     crate::safety::before("Game Mode Studio", "install a mode", &dest);
-    std::fs::copy(&built, &dest).map_err(|e| format!("Couldn't install the plugin ({e})."))?;
+    std::fs::copy(&built, &dest).map_err(|e| crate::i18n::Msg::new("tools.studio.couldntInstallPlugin", "Couldn't install the plugin ({{reason}}).").arg("reason", &e).en())?;
     let _ = std::fs::write(&stamp_path, &stamp);
     register_mode(&am.join("configs"), &g, &plugin)?;
     Ok(reload(json!({"ok": true, "problems": problems, "output": output, "plugin": plugin, "installedAs": installed_as, "debug": debug, "secs": (started.elapsed().as_secs_f64() * 10.0).round() / 10.0})))
@@ -666,10 +666,10 @@ pub fn check_compile(st: &Shared, mut g: Graph) -> Result<Value, String> {
         return Ok(json!({"ok": v["ok"], "problems": problems, "compiler": v["compiler"], "output": v["output"], "cached": true, "secs": 0.0}));
     }
     let _one = COMPILING.lock().unwrap_or_else(|e| e.into_inner());
-    std::fs::create_dir_all(&check).map_err(|e| format!("Couldn't write the plugin ({e})."))?;
-    write_includes(&inc).map_err(|e| format!("Couldn't write the plugin ({e})."))?;
+    std::fs::create_dir_all(&check).map_err(|e| crate::i18n::Msg::new("tools.studio.couldntWritePlugin", "Couldn't write the plugin ({{reason}}).").arg("reason", &e).en())?;
+    write_includes(&inc).map_err(|e| crate::i18n::Msg::new("tools.studio.couldntWritePlugin", "Couldn't write the plugin ({{reason}}).").arg("reason", &e).en())?;
     let src = check.join(format!("{plugin}.sma"));
-    crate::sys::write_atomic(&src, out.source.as_bytes()).map_err(|e| format!("Couldn't write the plugin ({e})."))?;
+    crate::sys::write_atomic(&src, out.source.as_bytes()).map_err(|e| crate::i18n::Msg::new("tools.studio.couldntWritePlugin", "Couldn't write the plugin ({{reason}}).").arg("reason", &e).en())?;
     let built = check.join(format!("{plugin}.amxx"));
     let (ran, output) = run_amxxpc(&install, &scripting, &src, &inc, &built)?;
     let _ = std::fs::remove_file(&built);
@@ -702,20 +702,20 @@ fn switch_open_game(st: &Shared, mode: &str, map: &str) -> Result<Value, String>
     let g = local_game(st)?;
     guard_real_game(&g.dir)?;
     if !installed(&g.dir, mode) {
-        return Err("That mode isn't installed yet.".into());
+        return Err(crate::i18n::Msg::new("tools.studio.modeIsntInstalledYet", "That mode isn't installed yet.").en().into());
     }
     if !crate::maps::safe_arg(map) {
-        return Err("That isn't a map name.".into());
+        return Err(crate::i18n::Msg::new("extras.thatIsntAMapName", "That isn't a map name.").en().into());
     }
     let cfg = g.dir.join("addons/amxmodx/configs");
     let list = std::fs::read(cfg.join(format!("gamemodes/{mode}.plugins.ini"))).unwrap_or_default();
     let mut text = format!("; Generated by gamemodes.amxx - edit configs/gamemodes/{mode}.plugins.ini instead\n").into_bytes();
     text.extend(list);
-    crate::sys::write_atomic(&cfg.join("plugins-gamemode.ini"), &text).map_err(|e| format!("Couldn't switch the mode ({e})."))?;
-    crate::sys::write_atomic(&g.data.join("current.txt"), format!("{mode}\n").as_bytes()).map_err(|e| format!("Couldn't switch the mode ({e})."))?;
+    crate::sys::write_atomic(&cfg.join("plugins-gamemode.ini"), &text).map_err(|e| crate::i18n::Msg::new("appApi.couldntSwitchTheMode", "Couldn't switch the mode ({{reason}}).").arg("reason", &e).en())?;
+    crate::sys::write_atomic(&g.data.join("current.txt"), format!("{mode}\n").as_bytes()).map_err(|e| crate::i18n::Msg::new("appApi.couldntSwitchTheMode", "Couldn't switch the mode ({{reason}}).").arg("reason", &e).en())?;
     match g.command("gm_map", &[map.to_string()]) {
         Ok(_) => Ok(json!({"ok": true})),
-        Err(crate::game::CmdError::Bad(e)) | Err(crate::game::CmdError::Game(e)) => Err(format!("The open game didn't take the change ({e}). Restart it instead.")),
+        Err(crate::game::CmdError::Bad(e)) | Err(crate::game::CmdError::Game(e)) => Err(crate::i18n::Msg::new("tools.studio.openGameDidntTake", "The open game didn't take the change ({{reason}}). Restart it instead.").arg("reason", &e).en()),
     }
 }
 
@@ -798,7 +798,7 @@ async fn api_kit(UrlPath(id): UrlPath<String>) -> Response {
         if let Ok(g) = read_graph(&graphs_dir(), &id) {
             return Ok(json!({"kit": kit::kit_of(&g)}));
         }
-        kit::list_kits_in(&kit::kits_dir()).into_iter().find(|k| k["mode"]["id"] == id.as_str()).map(|k| json!({"kit": k})).ok_or_else(|| "There's no map kit for that mode.".to_string())
+        kit::list_kits_in(&kit::kits_dir()).into_iter().find(|k| k["mode"]["id"] == id.as_str()).map(|k| json!({"kit": k})).ok_or_else(|| crate::i18n::Msg::new("tools.studio.theresNoMapKit", "There's no map kit for that mode.").en())
     })
     .await
 }
@@ -820,7 +820,7 @@ async fn api_history_version(UrlPath((id, n)): UrlPath<(String, usize)>) -> Resp
         if !graph::valid_mode_id(&id) {
             return Err(BAD_ID.into());
         }
-        history::get(&graphs_dir(), &id, n).map(|g| json!({"graph": g})).ok_or_else(|| "That version isn't kept any more.".to_string())
+        history::get(&graphs_dir(), &id, n).map(|g| json!({"graph": g})).ok_or_else(|| crate::i18n::Msg::new("tools.studio.versionIsntKeptAny", "That version isn't kept any more.").en())
     })
     .await
 }
@@ -837,7 +837,7 @@ async fn api_delete(UrlPath(id): UrlPath<String>, h: HeaderMap) -> Response {
         let _ = std::fs::remove_file(graphs_dir().join(format!("{id}.kit.json")));
         history::delete(&graphs_dir(), &id);
         match std::fs::remove_file(graph_path(&id)) {
-            Err(e) if e.kind() != std::io::ErrorKind::NotFound => Err(format!("Couldn't delete the graph ({e}).")),
+            Err(e) if e.kind() != std::io::ErrorKind::NotFound => Err(crate::i18n::Msg::new("tools.studio.couldntDeleteGraph", "Couldn't delete the graph ({{reason}}).").arg("reason", &e).en()),
             _ => Ok(json!({"ok": true})),
         }
     })
@@ -921,12 +921,12 @@ fn write_source(st: &Shared, g: Graph) -> Result<Value, String> {
     guard_real_game(&game.dir)?;
     let scripting = game.dir.join("addons/amxmodx/scripting");
     if !scripting.is_dir() {
-        return Err("AMX Mod X isn't installed in your game yet. Install the basics first.".into());
+        return Err(crate::i18n::Msg::new("tools.plugins.amxModXIsntInstalled", "AMX Mod X isn't installed in your game yet. Install the basics first.").en().into());
     }
     let name = format!("{}.sma", gen::plugin_name(&g.mode.id));
     let path = scripting.join(&name);
     crate::safety::before("Game Mode Studio", "open as code", &path);
-    crate::sys::write_atomic(&path, gen::generate(&g, false).source.as_bytes()).map_err(|e| format!("Couldn't write the code ({e})."))?;
+    crate::sys::write_atomic(&path, gen::generate(&g, false).source.as_bytes()).map_err(|e| crate::i18n::Msg::new("tools.studio.couldntWriteCode", "Couldn't write the code ({{reason}}).").arg("reason", &e).en())?;
     Ok(json!({"ok": true, "folder": "game", "name": name}))
 }
 
@@ -956,7 +956,7 @@ async fn api_playtest(State(st): State<Shared>, h: HeaderMap, Json(req): Json<Pl
         if r["ok"] == true {
             let game = local_game(&st)?;
             let id = r["installedAs"].as_str().unwrap_or_default().to_string();
-            debug::start(&game.dir, &id, req.breakpoints).map_err(|e| format!("Couldn't get the debugger ready ({e})."))?;
+            debug::start(&game.dir, &id, req.breakpoints).map_err(|e| crate::i18n::Msg::new("tools.studio.couldntGetDebuggerReady", "Couldn't get the debugger ready ({{reason}}).").arg("reason", &e).en())?;
         }
         Ok(r)
     })
@@ -1011,7 +1011,7 @@ async fn api_events(State(st): State<Shared>, Query(q): Query<EventsQuery>) -> R
             return Err(BAD_ID.into());
         }
         let game = local_game(&st)?;
-        let b = debug::read_events(&debug::events_file(&game.dir, &q.mode), q.from).map_err(|e| format!("Couldn't read the debugger's events ({e})."))?;
+        let b = debug::read_events(&debug::events_file(&game.dir, &q.mode), q.from).map_err(|e| crate::i18n::Msg::new("tools.studio.couldntReadDebuggersEvents", "Couldn't read the debugger's events ({{reason}}).").arg("reason", &e).en())?;
         // (only for a Playtest that's running: the plugin made the folder)
         if debug::dir(&game.dir).is_dir() {
             debug::mark_seen(&game.dir, &q.mode, b.next);
@@ -1057,7 +1057,7 @@ async fn api_command(State(st): State<Shared>, h: HeaderMap, Json(req): Json<Com
         let mut cmds = Vec::new();
         // breakpoints first: Resume with them all off doesn't stop again at the next one
         if let Some(b) = req.breakpoints {
-            debug::set_breakpoints(&game.dir, &req.mode, b).map_err(|e| format!("Couldn't reach the plugin ({e})."))?;
+            debug::set_breakpoints(&game.dir, &req.mode, b).map_err(|e| crate::i18n::Msg::new("tools.studio.couldntReachPlugin", "Couldn't reach the plugin ({{reason}}).").arg("reason", &e).en())?;
         }
         if req.vars {
             cmds.push(debug::Command::Vars);
@@ -1067,9 +1067,9 @@ async fn api_command(State(st): State<Shared>, h: HeaderMap, Json(req): Json<Com
         }
         if let Some(set) = req.set {
             let g = graph_of(set.graph)?;
-            let v = g.variables.iter().chain(g.functions.iter().flat_map(|f| f.locals.iter())).find(|x| x.id == set.var).ok_or("That variable isn't in the mode.")?;
+            let v = g.variables.iter().chain(g.functions.iter().flat_map(|f| f.locals.iter())).find(|x| x.id == set.var).ok_or_else(|| crate::i18n::Msg::new("tools.studio.variableIsntMode", "That variable isn't in the mode.").en())?;
             if set.who > 32 || (v.scope == "team" && !(1..=2).contains(&set.who)) || (v.scope == "player" && set.who == 0) {
-                return Err("That player or team isn't right for this variable.".into());
+                return Err(crate::i18n::Msg::new("tools.studio.playerTeamIsntRight", "That player or team isn't right for this variable.").en().into());
             }
             let raw = match &set.value {
                 Value::String(s) => s.clone(),
@@ -1078,7 +1078,7 @@ async fn api_command(State(st): State<Shared>, h: HeaderMap, Json(req): Json<Com
             };
             cmds.push(debug::Command::Set { var: v.id.clone(), who: if v.scope == "mode" { 0 } else { set.who }, value: debug::set_value(&v.ty, &raw)? });
         }
-        debug::send(&debug::cmd_file(&game.dir, &req.mode), &cmds).map_err(|e| format!("Couldn't reach the plugin ({e})."))?;
+        debug::send(&debug::cmd_file(&game.dir, &req.mode), &cmds).map_err(|e| crate::i18n::Msg::new("tools.studio.couldntReachPlugin", "Couldn't reach the plugin ({{reason}}).").arg("reason", &e).en())?;
         Ok(json!({"ok": true}))
     })
     .await
@@ -1113,19 +1113,19 @@ async fn api_snippet_save(UrlPath(id): UrlPath<String>, h: HeaderMap, Json(body)
     }
     blocking(move || {
         if !graph::valid_mode_id(&id) {
-            return Err("A snippet's id is 2 to 24 small letters, digits or _.".into());
+            return Err(crate::i18n::Msg::new("tools.studio.snippetsId224", "A snippet's id is 2 to 24 small letters, digits or _.").en().into());
         }
         let v = body.get("snippet").cloned().unwrap_or(Value::Null);
         check_snippet(&v)?;
         let text = serde_json::to_string_pretty(&v).map_err(|_| INTERNAL.to_string())?;
         if text.len() as u64 > MAX_GRAPH_BYTES {
-            return Err("That snippet is too big.".into());
+            return Err(crate::i18n::Msg::new("tools.studio.snippetTooBig", "That snippet is too big.").en().into());
         }
         let dir = snippets_dir();
-        std::fs::create_dir_all(&dir).map_err(|e| format!("Couldn't save the snippet ({e})."))?;
+        std::fs::create_dir_all(&dir).map_err(|e| crate::i18n::Msg::new("tools.studio.couldntSaveSnippet", "Couldn't save the snippet ({{reason}}).").arg("reason", &e).en())?;
         let path = dir.join(format!("{id}.snippet.json"));
         crate::safety::before("Game Mode Studio", "save a snippet", &path);
-        crate::sys::write_atomic(&path, text.as_bytes()).map_err(|e| format!("Couldn't save the snippet ({e})."))?;
+        crate::sys::write_atomic(&path, text.as_bytes()).map_err(|e| crate::i18n::Msg::new("tools.studio.couldntSaveSnippet", "Couldn't save the snippet ({{reason}}).").arg("reason", &e).en())?;
         Ok(json!({"ok": true}))
     })
     .await
@@ -1137,12 +1137,12 @@ async fn api_snippet_delete(UrlPath(id): UrlPath<String>, h: HeaderMap) -> Respo
     }
     blocking(move || {
         if !graph::valid_mode_id(&id) {
-            return Err("That isn't a snippet.".into());
+            return Err(crate::i18n::Msg::new("tools.studio.isntSnippet", "That isn't a snippet.").en().into());
         }
         let path = snippets_dir().join(format!("{id}.snippet.json"));
         crate::safety::before("Game Mode Studio", "delete a snippet", &path);
         match std::fs::remove_file(path) {
-            Err(e) if e.kind() != std::io::ErrorKind::NotFound => Err(format!("Couldn't delete the snippet ({e}).")),
+            Err(e) if e.kind() != std::io::ErrorKind::NotFound => Err(crate::i18n::Msg::new("tools.studio.couldntDeleteSnippet", "Couldn't delete the snippet ({{reason}}).").arg("reason", &e).en()),
             _ => Ok(json!({"ok": true})),
         }
     })
@@ -1187,10 +1187,10 @@ pub fn save_library_item(id: &str, item: &Value) -> Result<u64, String> {
 
 pub fn save_library_item_in(dir: &Path, id: &str, item: &Value) -> Result<u64, String> {
     if !graph::valid_mode_id(id) {
-        return Err("A library item's id is 2 to 24 small letters, digits or _.".into());
+        return Err(crate::i18n::Msg::new("tools.studio.libraryItemsId2", "A library item's id is 2 to 24 small letters, digits or _.").en().into());
     }
     check_library_item(item)?;
-    std::fs::create_dir_all(dir).map_err(|e| format!("Couldn't save to the library ({e})."))?;
+    std::fs::create_dir_all(dir).map_err(|e| crate::i18n::Msg::new("tools.studio.couldntSaveLibrary", "Couldn't save to the library ({{reason}}).").arg("reason", &e).en())?;
     let path = dir.join(format!("{id}.lib.json"));
     let old: Option<Value> = std::fs::read_to_string(&path).ok().and_then(|t| serde_json::from_str(&t).ok());
     let version = match &old {
@@ -1202,10 +1202,10 @@ pub fn save_library_item_in(dir: &Path, id: &str, item: &Value) -> Result<u64, S
     v["itemVersion"] = json!(version);
     let text = serde_json::to_string_pretty(&v).map_err(|_| INTERNAL.to_string())?;
     if text.len() as u64 > MAX_GRAPH_BYTES {
-        return Err("That library item is too big.".into());
+        return Err(crate::i18n::Msg::new("tools.studio.libraryItemTooBig", "That library item is too big.").en().into());
     }
     crate::safety::before("Game Mode Studio", "save to the library", &path);
-    crate::sys::write_atomic(&path, text.as_bytes()).map_err(|e| format!("Couldn't save to the library ({e})."))?;
+    crate::sys::write_atomic(&path, text.as_bytes()).map_err(|e| crate::i18n::Msg::new("tools.studio.couldntSaveLibrary", "Couldn't save to the library ({{reason}}).").arg("reason", &e).en())?;
     Ok(version)
 }
 
@@ -1227,12 +1227,12 @@ async fn api_library_delete(UrlPath(id): UrlPath<String>, h: HeaderMap) -> Respo
     }
     blocking(move || {
         if !graph::valid_mode_id(&id) {
-            return Err("That isn't a library item.".into());
+            return Err(crate::i18n::Msg::new("tools.studio.isntLibraryItem", "That isn't a library item.").en().into());
         }
         let path = library_dir().join(format!("{id}.lib.json"));
         crate::safety::before("Game Mode Studio", "delete from the library", &path);
         match std::fs::remove_file(path) {
-            Err(e) if e.kind() != std::io::ErrorKind::NotFound => Err(format!("Couldn't delete the library item ({e}).")),
+            Err(e) if e.kind() != std::io::ErrorKind::NotFound => Err(crate::i18n::Msg::new("tools.studio.couldntDeleteLibraryItem", "Couldn't delete the library item ({{reason}}).").arg("reason", &e).en()),
             _ => Ok(json!({"ok": true})),
         }
     })

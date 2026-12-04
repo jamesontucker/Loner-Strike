@@ -8,8 +8,9 @@ import { useNav } from "../store";
 import { BusyButton, Info, SteamProgress, useToast } from "../ui";
 import logo from "../assets/logo.svg";
 import { openRadio, pinRadio, RadioButton, useRadioOn, useRadioOpen } from "./Radio";
-import { serverList, serverText, Trans, useT } from "../i18n";
+import { fmtList, serverList, serverText, Trans, useT } from "../i18n";
 import { LanguagePicker } from "../i18n/LanguagePicker";
+import { catalogDesc, catalogName } from "../gameText";
 
 // ---- what the setup API returns -------------------------------------------------
 export type SetupGame = { id: "cstrike" | "czero"; name: string; installed: boolean; components: string[]; foreign: boolean; unbuilt?: string[] };
@@ -242,8 +243,8 @@ export function Setup({ scan, fromSettings, onClose, onDone, onRescan }: { scan:
                       onClick={() => setPicked((p) => { const n = new Set(p); if (n.has(c.id)) n.delete(c.id); else n.add(c.id); return n; })}
                     >
                       <Icon name={c.id.replace(/^(mode|addon)-/, "")} size={22} />
-                      <span className="pick-name">{c.name}<small>{c.kind === "addon" ? t("content.addon") : t("content.mode")}</small></span>
-                      {c.description && <span className="pick-desc">{c.description}</span>}
+                      <span className="pick-name">{catalogName(c)}<small>{c.kind === "addon" ? t("content.addon") : t("content.mode")}</small></span>
+                      {c.description && <span className="pick-desc">{catalogDesc(c)}</span>}
                       {ratingOf(c) && <span className={`bots-note ${ratingOf(c)}`} title={BOT_RATING_INFO}>{BOT_NOTE[ratingOf(c)!]}</span>}
                     </button>
                   );
@@ -261,7 +262,7 @@ export function Setup({ scan, fromSettings, onClose, onDone, onRescan }: { scan:
               <li><b>{t("review.game", { count: games.length })}</b> {games.length > 1 ? t("review.gamesJoin", { first: gameTitle(games[0]), second: gameTitle(games[1]) }) : games.map(gameTitle).join("")}</li>
               <li><b>{t("review.mods")}</b> {t("review.modsText")}</li>
               <li><b>{t("review.ls")}</b> {t("review.lsText")}</li>
-              <li><b>{t("review.modes")}</b> {chosen.length ? t("review.modesPlus", { list: chosen.map((c) => c.name).join(", ") }) : t("review.modesBasics")}</li>
+              <li><b>{t("review.modes")}</b> {chosen.length ? t("review.modesPlus", { list: fmtList(chosen.map(catalogName)) }) : t("review.modesBasics")}</li>
             </ul>
             <p className="muted">{t("review.how")}</p>
             <p className="estimate">

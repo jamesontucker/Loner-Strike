@@ -1,6 +1,6 @@
 {
   "fewThingsWorthLook": "kilka rzeczy wartych uwagi",
-  "gameModeStudioMode": "Tryb z Game Mode Studio: tylko ustawienia, zasady i grafy, nic, co uruchamia kod.",
+  "gameModeStudioMode": "Tryb ze Studia trybów gry: tylko ustawienia, zasady i grafy, nic, co uruchamia kod.",
   "lonerStrikeMapSimulation": "Symulacja mapy w Loner-Strike nie znalazła prawdziwych problemów (boty nie spadały, nie utykały i nie było błędów).",
   "newerLonerStrikeBrings": "Przynosi to nowszy Loner-Strike: zaktualizuj aplikację, a potem pliki gry, które zaproponuje",
   "prefabLibrarySharedPackage": "Prefab z twojej biblioteki: udostępniany jako paczka, którą inni maperzy dodają do swojej biblioteki prefabów, z autorami modeli i tekstur, których używa.",
@@ -210,7 +210,7 @@
   "installing": "Instalowanie…",
   "useNewVersionGoes": "{{name}} jest w użyciu: nowa wersja wejdzie przy następnej zmianie mapy.",
   "gameAlt": "{{map}} jest w twojej grze.",
-  "gameModeStudioModes": "„{{name}}” jest w twoich trybach Game Mode Studio, z podanym autorem: {{author}}.",
+  "gameModeStudioModes": "„{{name}}” jest w twoich trybach ze Studia trybów gry, z podanym autorem: {{author}}.",
   "listAgainAlt": "{{name}} jest znowu na liście. {{note}}",
   "over8Mb": "{{name}} ma ponad 8 MB.",
   "unlisted": "{{name}} zdjęto z listy. {{note}}",
@@ -273,16 +273,16 @@
   "madeForTooAddIn_few": "Zrobione też dla: {{join}}; dodaj {{modes}} w Modach, żeby w nie zagrać.",
   "madeForTooAddIn_many": "Zrobione też dla: {{join}}; dodaj {{modes}} w Modach, żeby w nie zagrać.",
   "madeForTooAddIn_other": "Zrobione też dla: {{join}}; dodaj {{modes}} w Modach, żeby w nie zagrać.",
-  "madeGameModeStudio": "Zrobione w Game Mode Studio",
+  "madeGameModeStudio": "Zrobione w Studiu trybów gry",
   "madeLonerStrike": "Zrobione w Loner-Strike",
   "makePackageMapBuilt": "Spakuj zbudowaną przez siebie mapę, wrzuć ją na GameBanana, a pojawi się tutaj.",
-  "makeOneToolsGame": "Zrób jeden w „Narzędzia > Game Mode Studio” albo zremiksuj taki zainstalowany ze Społeczności.",
+  "makeOneToolsGame": "Zrób jeden w „Narzędzia > Studio trybów gry” albo zremiksuj taki zainstalowany ze Społeczności.",
   "makePackage": "Zrób paczkę",
   "makingCopy": "Tworzenie twojej kopii…",
   "maps": "Mapy",
-  "mapsGameModeStudio": "Mapy i tryby z Game Mode Studio zainstalowane z „Narzędzia > Społeczność” możesz stąd wrzucić na swoje serwery.",
-  "mapsGameModeStudioAlt": "Mapy i tryby z Game Mode Studio zainstalowane ze Społeczności, które ma {{name}}. Mapy są kopiowane{{uploaded}}, a dołączający gracze je pobierają (FastDL, gdy jest włączony). Tryby najpierw budują się na tym komputerze. Odznacz, żeby znów któryś zdjąć.",
-  "mapsGameModesMore": "Mapy, tryby gry i więcej, zrobione w Loner-Strike. Wypróbuj coś, a w jednym kliknięciu zostanie zainstalowane i będzie gotowe do gry z botami. Udostępniana jest tylko zawartość i tryby z Game Mode Studio: nic, co uruchamia kod.",
+  "mapsGameModeStudio": "Mapy i tryby ze Studia trybów gry zainstalowane z „Narzędzia > Społeczność” możesz stąd wrzucić na swoje serwery.",
+  "mapsGameModeStudioAlt": "Mapy i tryby ze Studia trybów gry zainstalowane ze Społeczności, które ma {{name}}. Mapy są kopiowane{{uploaded}}, a dołączający gracze je pobierają (FastDL, gdy jest włączony). Tryby najpierw budują się na tym komputerze. Odznacz, żeby znów któryś zdjąć.",
+  "mapsGameModesMore": "Mapy, tryby gry i więcej, zrobione w Loner-Strike. Wypróbuj coś, a w jednym kliknięciu zostanie zainstalowane i będzie gotowe do gry z botami. Udostępniana jest tylko zawartość i tryby ze Studia trybów gry: nic, co uruchamia kod.",
   "mapsMade": "Mapy, do których jest zrobione",
   "markedPortedAnotherGame": "Oznaczone jako port z innej gry: na GameBanana dozwolone tylko niekomercyjnie i z podaniem autora.",
   "mb": "{{n}} MB",
@@ -305,7 +305,7 @@
   "nextUploadGamebananasPrefabs": "Dalej: wyślij to do działu Prefabs na GameBanana i dodaj do Społeczności.",
   "nextUploadGamebananasSkins": "Dalej: wyślij to do działu Skins na GameBanana i dodaj do Społeczności.",
   "noBotNavBots": "Brak nava dla botów: boty uczą się mapy przy pierwszym wczytaniu.",
-  "noGameModeStudio": "Brak trybów z Game Mode Studio",
+  "noGameModeStudio": "Brak trybów ze Studia trybów gry",
   "noMapProjectsEditors": "Brak projektów map na liście ostatnich w edytorze. Otwórz raz projekt mapy w edytorze map, a potem kliknij „Sprawdź ponownie”.",
   "noNavFitsMap": "Nie ma jeszcze nava pasującego do tej mapy, więc nie dostanie odznaki Działa z botami.",
   "noOverviewRadarPicture": "Brak obrazka overview (radaru) dla tej mapy.",
@@ -322,7 +322,7 @@
   "none": "Brak",
   "noneModelsGameTheres": "Żadnego z jego modeli nie ma w twojej grze, więc nie ma czego pokazać.",
   "noneThese": "Żadne z tych",
-  "noneYetOtherPlayers": "Jeszcze nic. Tryby Game Mode Studio innych graczy instalują się w jednym kliknięciu i budują na tym komputerze: nic, co uruchamia kod, nie jest pobierane.",
+  "noneYetOtherPlayers": "Jeszcze nic. Tryby innych graczy ze Studia trybów gry instalują się w jednym kliknięciu i budują na tym komputerze: nic, co uruchamia kod, nie jest pobierane.",
   "notAdded": "Nie dodano: {{why}}",
   "notNow": "Nie teraz",
   "notSaying": "Wolę nie mówić",
@@ -341,12 +341,12 @@
   "modesGraphSharedPlayers": "Udostępniany jest tylko graf trybu: Loner-Strike każdego gracza buduje go na jego komputerze, więc nic, co uruchamia kod, nie jest pobierane.",
   "pageReasonNoteSent": "Wysyłana jest tylko ta strona, powód i twoja notatka: nic o tobie ani o twoim komputerze.",
   "openCallouts": "Otwórz Callouty",
-  "openCreatureStudio": "Otwórz Creature Studio",
-  "openGameModeStudio": "Otwórz Game Mode Studio",
+  "openCreatureStudio": "Otwórz Studio stworów",
+  "openGameModeStudio": "Otwórz Studio trybów gry",
   "openGamebananasSubmitPage": "Otwórz stronę wysyłania na GameBanana",
-  "openGameModeStudioAlt": "Otwórz w Game Mode Studio",
-  "openStudio": "Otwórz w Studio",
-  "openStudioAlt": "Otwórz w Studio",
+  "openGameModeStudioAlt": "Otwórz w Studiu trybów gry",
+  "openStudio": "Otwórz w Studiu",
+  "openStudioAlt": "Otwórz w Studiu",
   "openPageAlt": "Otwórz stronę",
   "openGamebanana": "Otwórz na GameBanana",
   "openPage": "Otwórz stronę",
@@ -362,10 +362,10 @@
   "orBetter": "{{ok}} lub lepiej",
   "packages": "Paczki",
   "packing": "Pakowanie…",
-  "passesStudiosChecksNodes_one": "Przechodzi kontrole Studio ({{count}} node).",
-  "passesStudiosChecksNodes_few": "Przechodzi kontrole Studio ({{count}} node'y).",
-  "passesStudiosChecksNodes_many": "Przechodzi kontrole Studio ({{count}} node'ów).",
-  "passesStudiosChecksNodes_other": "Przechodzi kontrole Studio (node'y: {{count}}).",
+  "passesStudiosChecksNodes_one": "Przechodzi kontrole Studia ({{count}} node).",
+  "passesStudiosChecksNodes_few": "Przechodzi kontrole Studia ({{count}} node'y).",
+  "passesStudiosChecksNodes_many": "Przechodzi kontrole Studia ({{count}} node'ów).",
+  "passesStudiosChecksNodes_other": "Przechodzi kontrole Studia (node'y: {{count}}).",
   "pasteTheAuthorsCreditsCopy": "Wklej autorów do <b>Authors</b> (kopia poniżej).",
   "pastePagesLinkOnce": "Wklej link do strony, gdy GameBanana sprawdzi plik.",
   "pasteProfileLinkNumber": "Wklej link do profilu albo jego numer.",
@@ -391,7 +391,7 @@
   "playBots": "Graj z botami",
   "plays": "Działa na mapach",
   "playtestScreenshot": "Screenshot z playtestu: {{map}}",
-  "pluginModesCantShared": "Trybów-pluginów nie można jeszcze udostępniać. Tryb zrobiony w Game Mode Studio można: aplikacja buduje jego kod na komputerze każdego gracza.",
+  "pluginModesCantShared": "Trybów-pluginów nie można jeszcze udostępniać. Tryb zrobiony w Studiu trybów gry można: aplikacja buduje jego kod na komputerze każdego gracza.",
   "pngJpegUpMb": "PNG lub JPEG, do 8 MB każdy, najwyżej 6. Zapisywane obok paczki do wysłania obrazków na GameBanana.",
   "publish": "Opublikuj {{title}}",
   "publishAlt": "Opublikuj",
@@ -405,7 +405,7 @@
   "refusedFixItAndAdd": "Odrzucono: {{reason}} Popraw to i dodaj link ponownie w Publikacji.",
   "remix": "Remiks",
   "remixCredit": "Autor oryginału remiksu",
-  "remixGameModeStudio": "Zremiksuj w Game Mode Studio",
+  "remixGameModeStudio": "Zremiksuj w Studiu trybów gry",
   "remixMap": "Zremiksuj tę mapę",
   "remixing": "Remiksowanie…",
   "remove": "Usuń",
@@ -432,7 +432,7 @@
   "sendReport": "Wyślij zgłoszenie",
   "sending": "Wysyłanie…",
   "settings": "Tylko ustawienia",
-  "sharedCreationsCantCarry": "Udostępniane dzieła nie mogą zawierać pluginów ani programów. Zrób tryb w Game Mode Studio albo pomiń te pliki.",
+  "sharedCreationsCantCarry": "Udostępniane dzieła nie mogą zawierać pluginów ani programów. Zrób tryb w Studiu trybów gry albo pomiń te pliki.",
   "sharedUnderGamebananaAccount": "{{names}}. Udostępniane pod twoim kontem GameBanana, więc nigdy nie koliduje z własnymi typami graczy.",
   "shipsBotNavFinished": "Ma w zestawie nav dla botów i gotową wiedzę o mapie: boty grają na niej dobrze od pierwszej rundy.",
   "shipsBotNavBots": "Ma w zestawie nav dla botów. Wiedza botów o mapie uzupełnia się w trakcie gry.",
@@ -512,13 +512,13 @@
   "youHaveIt": "Masz to",
   "youRemixedThis": "Twój remiks: {{remixedFrom}}",
   "creaturesNamedAccountNever": "Twoje stwory są nazwane pod twoje konto, więc nigdy nie kolidują z cudzymi.",
-  "gameModeStudioModesAlt": "Twoje tryby z Game Mode Studio",
+  "gameModeStudioModesAlt": "Twoje tryby ze Studia trybów gry",
   "gamebananaName": "Twoja nazwa na GameBanana",
   "gamebananaProfile": "Twój profil GameBanana",
   "sprayGame": "Twój spray w grze",
   "yours": "Twoje",
   "shared": "Można udostępniać",
-  "madeOthersGameMode": "Zrobione przez innych w Game Mode Studio i zbudowane na tym komputerze. Są na twojej liście trybów; zremiksuj któryś w „Narzędzia › Społeczność”, żeby zrobić go swoim.",
+  "madeOthersGameMode": "Zrobione przez innych w Studiu trybów gry i zbudowane na tym komputerze. Są na twojej liście trybów; zremiksuj któryś w „Narzędzia › Społeczność”, żeby zrobić go swoim.",
   "putOneDedicatedServer": "Żeby wrzucić coś na serwer dedykowany, otwórz w tym serwerze zakładkę „Zawartość ze Społeczności”.",
   "removingOnePutsBack": "Usunięcie przywraca poprzedni spray.",
   "noneYetSpraysOther": "Jeszcze nic. Spraye zrobione przez innych graczy Loner-Strike instalują się w jednym kliknięciu; usunięcie przywraca twój.",
@@ -692,8 +692,8 @@
       "pluginCalls": "wywołuje inne pluginy",
       "kicksPlayers": "może wyrzucać graczy"
     },
-    "question": "Ten tryb wykracza poza własną grę: {{list}}. Tryb z Game Mode Studio może uruchamiać tylko komendy, na które pozwalają jego kontrole, ale działa na twoim serwerze, dopóki jest włączony. Zainstalować?",
-    "questionDiffers": "Ten tryb robi więcej, niż podaje jego opis: {{list}}. Tryb z Game Mode Studio może uruchamiać tylko komendy, na które pozwalają jego kontrole, ale działa na twoim serwerze, dopóki jest włączony. Zainstalować?"
+    "question": "Ten tryb wykracza poza własną grę: {{list}}. Tryb ze Studia trybów gry może uruchamiać tylko komendy, na które pozwalają jego kontrole, ale działa na twoim serwerze, dopóki jest włączony. Zainstalować?",
+    "questionDiffers": "Ten tryb robi więcej, niż podaje jego opis: {{list}}. Tryb ze Studia trybów gry może uruchamiać tylko komendy, na które pozwalają jego kontrole, ale działa na twoim serwerze, dopóki jest włączony. Zainstalować?"
   },
   "trust": {
     "pulled": {
@@ -714,11 +714,11 @@
     },
     "settingsRisky": {
       "label": "Tylko ustawienia",
-      "note": "Tryb z Game Mode Studio: bez własnych pluginów, ale wykracza poza własną grę (zobacz odznaki)."
+      "note": "Tryb ze Studia trybów gry: bez własnych pluginów, ale wykracza poza własną grę (zobacz odznaki)."
     },
     "plugins": {
       "label": "Pluginy",
-      "note": "Uruchamia pluginy, a trybów z pluginami nie da się jeszcze instalować ze społeczności. Tryby z Game Mode Studio – tak."
+      "note": "Uruchamia pluginy, a trybów z pluginami nie da się jeszcze instalować ze Społeczności. Tryby ze Studia trybów gry – tak."
     }
   },
   "inPrefabLibrary": "W bibliotece prefabów edytora map",
@@ -729,5 +729,8 @@
   "busy": {
     "updatingEverything": "Aktualizowanie wszystkiego…",
     "checkingThePage": "Sprawdzanie strony…"
+  },
+  "headKind": {
+    "studioMode": "Tryb ze Studia trybów gry"
   }
 }

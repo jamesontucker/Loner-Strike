@@ -82,7 +82,7 @@ function CordonDialog({ onClose }: { onClose: () => void }) {
         </label>
       }
     >
-      <DialogSection title={tr("editor:cordonPanel.boxes")} aside={<span className="small-note muted">{c.boxes.length} of 32</span>}>
+      <DialogSection title={tr("editor:cordonPanel.boxes")} aside={<span className="small-note muted">{tr("editor:cordonPanel.boxesOf", { count: c.boxes.length, max: 32 })}</span>}>
         <div className="ed-inline">
           <button type="button" className="btn small" disabled={!hasSel} title={tr("editor:cordonPanel.oneBoxRoundWhatsPicked")} onClick={() => add(fromSelection(), true)}>
             {tr("editor:cordonPanel.roundWhatsPicked")}
@@ -98,7 +98,7 @@ function CordonDialog({ onClose }: { onClose: () => void }) {
           <ul className="ed-list">
             {c.boxes.map((b, i) => (
               <li key={i}>
-                <span className="mono" title={`${fmt(b.min)} to ${fmt(b.max)}`}>
+                <span className="mono" title={tr("editor:cordonPanel.range", { min: fmt(b.min), max: fmt(b.max) })}>
                   {i + 1}. {fmt(b.min)} → {fmt(b.max)}
                 </span>
                 <button type="button" className="btn small icon" aria-label={tr("editor:cordonPanel.removeBox", { number: i + 1 })} title={tr("editor:cordonPanel.removeThisBox")} onClick={() => void setCordon({ boxes: c.boxes.filter((_, j) => j !== i), on: c.boxes.length > 1 && c.on })}>

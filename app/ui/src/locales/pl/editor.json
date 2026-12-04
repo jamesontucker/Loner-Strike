@@ -144,7 +144,8 @@
       "problems": "Problemy {{n}}",
       "warnings": "Ostrzeżenia {{n}}",
       "notes": "Info {{n}}"
-    }
+    },
+    "at": "miejsce: {{where}}"
   },
   "commandPalette": {
     "findACommand": "Znajdź polecenie",
@@ -179,7 +180,8 @@
     "typeACommand": "Wpisz polecenie lub nazwę encji…",
     "start": "Zacznij od",
     "entityNumber": "Encja {{id}}",
-    "removeKey": "Usuń {{key}}"
+    "removeKey": "Usuń {{key}}",
+    "or": "lub"
   },
   "compilePanel": {
     "gettingTheMapCompiler": "Pobieranie kompilatora map",
@@ -389,7 +391,8 @@
     "inThisMap_many": "{{count}} komponentów na tej mapie.",
     "inThisMap_other": "{{count}} komponentu na tej mapie.",
     "saved2": "Zapisano do",
-    "aComponentFileAdds": "Plik komponentów dodaje je do mapy przy wczytaniu, bez kompilacji, także na oryginalnych mapach gry (wymaga włączonego gm_components)."
+    "aComponentFileAdds": "Plik komponentów dodaje je do mapy przy wczytaniu, bez kompilacji, także na oryginalnych mapach gry (wymaga włączonego gm_components).",
+    "modeAny": "dowolny"
   },
   "contentBrowser": {
     "drawingTheModel": "Rysowanie modelu",
@@ -616,7 +619,9 @@
     "skyLetsTheSun": "Niebo wpuszcza słońce (obszary otwarte). Czarne zostawia światło takie jak na całej mapie (wnętrza).",
     "openAView": "Najpierw otwórz widok mapy.",
     "compileOnlyWhatsInside": "Kompiluj tylko to, co jest w ramkach (szybciej). Wszystko poza nimi jest przyciemnione w widoku.",
-    "compileOnlyPart": "Kompiluj tylko część mapy: to, co jest w ramkach, odcięte od reszty. Zapisywane z projektem."
+    "compileOnlyPart": "Kompiluj tylko część mapy: to, co jest w ramkach, odcięte od reszty. Zapisywane z projektem.",
+    "boxesOf": "{{count}} z {{max}}",
+    "range": "od {{min}} do {{max}}"
   },
   "dialogs": {
     "pasteSpecial": "Wklej specjalnie",
@@ -1016,7 +1021,7 @@
     "thatModesKitIsntInstalled": "Zestaw tego trybu nie jest zainstalowany.",
     "orMore": "{{min}} lub więcej",
     "whatStillNeeds": "Czego jeszcze potrzebuje {{name}}",
-    "noModeKitsAreInstalled": "Brak zainstalowanych zestawów trybów. Instalacja trybu gry (Game Mode Studio, Społeczność) dodaje jego zestaw do {{folder}}.",
+    "noModeKitsAreInstalled": "Brak zainstalowanych zestawów trybów. Instalacja trybu gry (Studio trybów gry, Społeczność) dodaje jego zestaw do {{folder}}.",
     "mapIsAlsoMade": "Ta mapa jest też zrobiona dla trybu „",
     "dragOntoMap": "Przeciągnij na mapę.",
     "badFiles_one": "Nie udało się odczytać {{count}} pliku zestawu: {{list}}",
@@ -1028,8 +1033,13 @@
     "savedWithTheMap": "Zapisywane z mapą. Kontrola pokazuje, czego każdy z tych trybów jeszcze potrzebuje, Playtest proponuje je jako pierwsze, a Publikacja podaje, że mapa je obsługuje.",
     "up": "do {{max}}",
     "creaturesItSpawnsGive": "Stwory, które spawnuje: {{creatures}}. Daj im miejsce i ścieżki dla botów.",
-    "whichIsntInstalledHere": "”, który nie jest tu zainstalowany, więc nie da się sprawdzić, czego potrzebuje. Zainstaluj go (Game Mode Studio lub Społeczność), aby to zobaczyć.",
-    "placeName": "Postaw {{name}}"
+    "whichIsntInstalledHere": "”, który nie jest tu zainstalowany, więc nie da się sprawdzić, czego potrzebuje. Zainstaluj go (Studio trybów gry lub Społeczność), aby to zobaczyć.",
+    "placeName": "Postaw {{name}}",
+    "markerType": {
+      "path": "Ścieżka",
+      "area": "Obszar",
+      "spot": "Miejsce"
+    }
   },
   "layout": {
     "whatTheColorsMean": "Co znaczą kolory",
@@ -1424,7 +1434,8 @@
       "move": "Przesunięcie",
       "turn": "Obrót",
       "stretch": "Rozciąganie"
-    }
+    },
+    "replaced": "Gotowe."
   },
   "prefabPanel": {
     "searchPrefabs": "Szukaj prefabów",

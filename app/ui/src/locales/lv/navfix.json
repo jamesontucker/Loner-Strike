@@ -229,5 +229,6 @@
     "link": "Klikšķini uz zonas, tad uz tās, uz kuru tā ved · Shift+klikšķis – vienvirziena kritiens · Esc beidz · Turi labo peles pogu + WASD, lai lidotu",
     "hints": "Klikšķini uz kartes, lai noliktu norādi · klikšķis uz norādes to atlasa · Del to dzēš · Esc beidz · Turi labo peles pogu + WASD, lai lidotu"
   },
-  "saved": "Saglabāts."
+  "saved": "Saglabāts.",
+  "otherProblems": "Citas"
 }

@@ -9,7 +9,7 @@ import { useNav } from "../../../store";
 import { useToast } from "../../../ui";
 import { post } from "../common/api";
 import { CommunityLink, originText, useOrigins } from "./chip";
-import { tr, Trans, type Vars } from "../../../i18n";
+import { serverText, tr, Trans, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "community");
 
 type Row = { key: string; kind: string; name: string; author: string; url: string; mode: string; update: number | null; pulled: boolean };
@@ -33,7 +33,7 @@ function Rows({ rows, what }: { rows: Row[]; what: string }) {
     setBusy(r.key);
     const res = await post<{ ok: boolean }>("/api/tools/community/uninstall", { key: r.key });
     setBusy(null);
-    if (res.error) return toast(res.error, true);
+    if (res.error) return toast(serverText(res), true);
     toast(tx("removed", { name: r.name }));
     qc.invalidateQueries({ queryKey: ["tools", "community"] });
   };

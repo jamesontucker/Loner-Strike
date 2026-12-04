@@ -289,7 +289,7 @@ async fn api_servers_dir_set(State(st): State<Shared>, headers: HeaderMap, Json(
     let r = tokio::task::spawn_blocking(move || -> Result<Value, String> {
         let dir = crate::sys::clean_path(&req.dir);
         if !dir.is_empty() {
-            let client = crate::servers::client(&st).ok_or("Set up the game on this computer first.")?;
+            let client = crate::servers::client(&st).ok_or_else(|| crate::i18n::Msg::new("tools.studio.settings.setGameComputerFirst", "Set up the game on this computer first.").en())?;
             crate::servers::servers_dir_ok(Path::new(&dir), &client)?;
         }
         edit_settings(|s| s.servers_dir = (!dir.is_empty()).then_some(dir));

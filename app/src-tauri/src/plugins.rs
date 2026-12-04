@@ -87,13 +87,13 @@ pub fn add(g: &crate::game::Game, file: &Path) -> Result<String, String> {
         "sma" => {
             let src = am.join("scripting").join(format!("{stem}.sma"));
             std::fs::copy(file, &src).map_err(|e| crate::i18n::Msg::new("hltv.couldntCopyWhy", "Couldn't copy it ({{reason}}).").arg("reason", &e).en())?;
-            let install = install_of(g).ok_or("Couldn't find this game's install to compile with.")?;
+            let install = install_of(g).ok_or_else(|| crate::i18n::Msg::new("plugins.couldntFindGamesInstall", "Couldn't find this game's install to compile with.").en())?;
             if install.kind == "crossover" && !Path::new("/Applications/CrossOver.app/Contents/SharedSupport/CrossOver/bin/wine").is_file() {
                 return Err(crate::i18n::Msg::new("plugins.crossoverIsntInstalledInApplications", "CrossOver isn't installed in Applications, so the plugin can't be compiled. Add its .amxx instead.").en().into());
             }
             let mut cmd = crate::setup::core::windows_command(&install, &am.join("scripting").join(crate::gamebin::AMXXPC));
             cmd.arg(&src).arg(format!("-o{}", out.display()));
-            let (_, o, e) = crate::sys::run_output(cmd, Duration::from_secs(120)).ok_or("The compiler didn't run.")?;
+            let (_, o, e) = crate::sys::run_output(cmd, Duration::from_secs(120)).ok_or_else(|| crate::i18n::Msg::new("plugins.compilerDidntRun", "The compiler didn't run.").en())?;
             let all = format!("{o}{e}");
             if crate::setup::core::missing_library(&all) {
                 return Err(crate::setup::core::LINUX_32BIT_LIBS.into());

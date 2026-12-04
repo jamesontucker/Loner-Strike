@@ -54,7 +54,7 @@ export function blank(c: TableColumn): Cell {
 
 export function addTable(g: Graph, name?: string): { graph: Graph; id: string } {
   const id = freshPartId(g, "dt");
-  const t: DataTable = { id, name: uniqueName((g.dataTables ?? []).map((x) => x.name), name ?? "New Table"), key: "c1", columns: [{ id: "c1", name: "Key", type: "text" }, { id: "c2", name: "Value", type: "number" }], rows: [["first", 0]] };
+  const t: DataTable = { id, name: uniqueName((g.dataTables ?? []).map((x) => x.name), name ?? tr("studio:defaults.newTable")), key: "c1", columns: [{ id: "c1", name: tr("studio:defaults.key"), type: "text" }, { id: "c2", name: tr("studio:defaults.value"), type: "number" }], rows: [[tr("studio:defaults.firstRow"), 0]] };
   return { graph: { ...g, dataTables: [...(g.dataTables ?? []), t] }, id };
 }
 
@@ -74,7 +74,7 @@ export function freshColumn(t: DataTable): string {
 
 export function addColumn(t: DataTable, type = "number"): DataTable {
   if (t.columns.length >= LIMITS.columns) return t;
-  const c: TableColumn = { id: freshColumn(t), name: uniqueName(t.columns.map((x) => x.name), "Column"), type };
+  const c: TableColumn = { id: freshColumn(t), name: uniqueName(t.columns.map((x) => x.name), tr("studio:defaults.column")), type };
   return { ...t, columns: [...t.columns, c], rows: t.rows.map((r) => [...r, blank(c)]) };
 }
 

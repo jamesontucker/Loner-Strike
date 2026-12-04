@@ -27,7 +27,8 @@ in-game Quick bar (quick actions while playing), and the built-in Radio.
 - `job.*`: progress bar texts. `job.phase.*`: lowercase pieces after "Updating:"; `job.minutesLeft_*`: about how many minutes are left (a plural). `job.updates`: `{{what}}` lists parts.
 - `mute.time.<minutes>`: keys are durations in minutes (0 = until removed). `mute.kind.*`: what to mute.
 - `botCommands.group.*`: short group headings.
-- `botCommands.note`: bots understand English chat commands only (the example commands under the headings come from the game and stay English); "Bots answer you" is a Rules setting, write it as the Rules page names it.
+- `botCommands.note`: bots understand English chat commands only; "Bots answer you" is a Rules setting, write it as the Rules page names it.
+- `botCommands.lines.*`: the example commands under each heading, comma separated: write what players of your language really type to bots in team chat (the same kinds of orders; keep callouts and slang your players use, like "rush b" or "eco"). Today gm_botchat only understands English; teaching it each language's phrases is queued (notes/I18N.md), so list every phrase in your glossary.
 - `docs.referenceLabel` / `docsLabel`: tiny link buttons; `docs.reference` / `docs.docs` are their tooltips with `{{what}}` = topic name.
 - `console.placeholder`: keep the commands in it. `console.setting`: tiny tag on a suggestion meaning "cvar".
 - `welcome.placeholder.*`: the tooltip of each `{server}`-style chip, saying what it fills in. `welcome.pageInfo`: keep `{map}` with single braces (game-side placeholder, not i18n).

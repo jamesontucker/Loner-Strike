@@ -4,7 +4,7 @@
 
 import { BundleError, readLsmb } from "./viewer/bundle";
 import type { Vec3 } from "./viewer/coords";
-import { tr } from "../../i18n";
+import { serverText, tr } from "../../i18n";
 
 // ---- nav ------------------------------------------------------------------------------------
 
@@ -128,7 +128,7 @@ export function toNav(raw: Record<string, unknown>): Nav {
     danglingLinks: Array.isArray(raw.danglingLinks) ? raw.danglingLinks : [],
     attrBits: { crouch: num(bits.crouch, 1), jump: num(bits.jump, 2), precise: num(bits.precise, 4), noJump: num(bits.noJump, 8) },
     spotFlags: { inCover: num(spots.inCover, 1), goodSniper: num(spots.goodSniper, 2), idealSniper: num(spots.idealSniper, 4) },
-    warning: typeof raw.warning === "string" ? raw.warning : null,
+    warning: typeof raw.warning === "string" ? serverText(raw, "warning") : null,
     index,
     centres,
     island,
@@ -185,7 +185,7 @@ export function decodeKnow(buf: ArrayBuffer): Know {
     stageName: String(h.stageName ?? ""),
     done: !!h.done,
     keyMatches: typeof h.keyMatches === "boolean" ? h.keyMatches : null,
-    warning: typeof h.warning === "string" ? h.warning : null,
+    warning: typeof h.warning === "string" ? serverText(h, "warning") : null,
     traces: num(h.traces),
     materials: (h.materials && typeof h.materials === "object" ? h.materials : {}) as Record<string, string>,
     objectTypes: Array.isArray(h.objectTypes) ? h.objectTypes.map(String) : [],

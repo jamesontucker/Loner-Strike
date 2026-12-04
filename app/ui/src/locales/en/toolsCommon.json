@@ -594,5 +594,7 @@
     "restoring": "Restoring…",
     "restoringDefaults": "Restoring defaults…",
     "checking": "Checking…"
-  }
+  },
+  "hintFacingAny": "any",
+  "hintButtonNearest": "nearest"
 }

@@ -1189,7 +1189,7 @@ fn ensure_recorder(install: &crate::steam::Install, am: &Path, server: &str) -> 
     let _ = std::fs::remove_file(&out);
     let mut cmd = crate::setup::core::windows_command(install, &exe);
     cmd.arg(&src).arg(format!("-o{}", out.display())).current_dir(am.join("scripting"));
-    let (_, o, e) = crate::sys::run_output(cmd, Duration::from_secs(180)).ok_or("The recorder couldn't be built: the compiler didn't run.")?;
+    let (_, o, e) = crate::sys::run_output(cmd, Duration::from_secs(180)).ok_or_else(|| crate::i18n::Msg::new("tools.health.recorderCouldntBuiltCompiler", "The recorder couldn't be built: the compiler didn't run.").en())?;
     let all = format!("{o}{e}");
     if !all.contains("Done.") || !out.is_file() {
         crate::diagnostics::log_error("health check: compile gm_simrec", &cut(&all, 3000));
@@ -1717,7 +1717,7 @@ fn plan(st: &Shared, req: StartReq) -> Result<Plan, String> {
     let gf = game_folder(&game);
     let list = sources(gf);
     let entry = match req.server.as_deref().filter(|s| !s.is_empty()) {
-        Some(id) => Some(list.into_iter().find(|e| e.id == id).ok_or("That server isn't on this computer any more.")?),
+        Some(id) => Some(list.into_iter().find(|e| e.id == id).ok_or_else(|| crate::i18n::Msg::new("tools.health.serverIsntComputerAny", "That server isn't on this computer any more.").en())?),
         None => list.into_iter().next(),
     };
     let (src, res) = match entry {
@@ -1729,7 +1729,7 @@ fn plan(st: &Shared, req: StartReq) -> Result<Plan, String> {
     };
     let modes = modes_from(&src, &game.hl);
     let mode = if req.mode.is_empty() { "classic".to_string() } else { req.mode.clone() };
-    let mode_name = modes.iter().find(|(id, _)| *id == mode).map(|(_, n)| n.clone()).ok_or("Pick one of the server's game modes.")?;
+    let mode_name = modes.iter().find(|(id, _)| *id == mode).map(|(_, n)| n.clone()).ok_or_else(|| crate::i18n::Msg::new("tools.health.pickOneServersGame", "Pick one of the server's game modes.").en())?;
     let root = crate::servers::root_for(&client)?;
     let when = now_ms() / 1000;
     Ok(Plan {

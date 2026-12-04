@@ -49,7 +49,7 @@ import { useContextMenu, type MenuItem } from "./ContextMenu";
 import { createPortal } from "react-dom";
 import { usePanels } from "./panels";
 import type { Graph } from "./schema";
-import { tr } from "../../../i18n";
+import { serverText, tr } from "../../../i18n";
 import { modPrefix, shortcut } from "../../../i18n/keys";
 
 /** The real ends of a wire (through reroutes), for lighting up the path the flow took. */
@@ -389,7 +389,7 @@ export function Canvas({ toast, onApi, snippets }: { toast: (text: string, error
       const g = useStudio.getState().graph;
       if (!g || !c.sourceHandle || !c.targetHandle) return;
       const r = connect(g, { node: c.source, pin: c.sourceHandle }, { node: c.target, pin: c.targetHandle });
-      if ("error" in r) toast(r.error, true);
+      if ("error" in r) toast(serverText(r), true);
       else edit(() => r.graph);
     },
     [edit, toast],
@@ -483,7 +483,7 @@ export function Canvas({ toast, onApi, snippets }: { toast: (text: string, error
       const g = useStudio.getState().graph;
       if (!g) return;
       const r = collapse(g, useStudio.getState().selected, kind, useStudio.getState().tab);
-      if ("error" in r) return toast(r.error, true);
+      if ("error" in r) return toast(serverText(r), true);
       edit(() => r.graph);
       toast(kind === "function" ? tr("studio:canvas.madeAFunctionItsGraph") : tr("studio:canvas.madeAMacroItsGraph"));
       openTab(r.id);
@@ -509,7 +509,7 @@ export function Canvas({ toast, onApi, snippets }: { toast: (text: string, error
       const p = palette?.flow ?? rf.screenToFlowPosition(mouse.current);
       box = { x: p.x, y: p.y, w: 320, h: 180 };
     }
-    edit((g2) => addComment(g2, box, "Comment", home).graph);
+    edit((g2) => addComment(g2, box, tr("studio:defaults.comment"), home).graph);
   }, [rf, edit, palette, home]);
 
   const removeSelected = useCallback(() => {
@@ -714,7 +714,7 @@ export function Canvas({ toast, onApi, snippets }: { toast: (text: string, error
           if (it) {
             const r = addFromLibrary(useStudio.getState().graph!, it, flow, home);
             edit(() => r.graph);
-            toast(r.message);
+            toast(serverText(r, "message"));
           }
           return;
         }
@@ -734,7 +734,7 @@ export function Canvas({ toast, onApi, snippets }: { toast: (text: string, error
           if (nodeId && pinId) {
             const r = addNode(g, "var.get", { x: flow.x - 220, y: flow.y - 20 }, home, { var: v });
             const c = connect(r.graph, { node: r.id, pin: "out" }, { node: nodeId, pin: pinId });
-            if ("error" in c) return toast(c.error, true);
+            if ("error" in c) return toast(serverText(c), true);
             edit(() => c.graph);
             return;
           }
@@ -744,19 +744,19 @@ export function Canvas({ toast, onApi, snippets }: { toast: (text: string, error
             const r = addNode(remove(g, [edge.id]), "var.set", { x: flow.x - 20, y: flow.y - 20 }, home, { var: v });
             const a = connect(r.graph, edge.from, { node: r.id, pin: "exec" });
             const b = "error" in a ? a : connect(a.graph, { node: r.id, pin: "then" }, edge.to);
-            if ("error" in b) return toast(b.error, true);
+            if ("error" in b) return toast(serverText(b), true);
             edit(() => b.graph);
             return;
           }
         }
         const plan = dropPlan(g, v ? `var:${v}` : part, mods, tab);
-        if (plan.kind === "error") return toast(plan.message, true);
+        if (plan.kind === "error") return toast(serverText(plan, "message"), true);
         if (plan.kind === "jump") {
           useStudio.getState().select([plan.node]);
           const n = g.nodes.find((x) => x.id === plan.node);
           if (n && (n.graph ?? "") !== tab) openTab(n.graph ?? "");
           if (n) setTimeout(() => void rf.setCenter(n.pos.x + 110, n.pos.y + 50, { zoom: Math.max(rf.getZoom(), 1), duration: 300 }), 60);
-          return toast(plan.message);
+          return toast(serverText(plan, "message"));
         }
         if (plan.kind === "add") {
           if (!knownMake(plan.make)) return toast(tr("studio:canvas.thatCantGo"), true);
@@ -835,10 +835,10 @@ export function Canvas({ toast, onApi, snippets }: { toast: (text: string, error
                 help: ok ? (dir === "in" ? tr("studio:canvas.aNewVariableRead") : tr("studio:canvas.aNewVariableSet")) : tr("studio:canvas.flowPinsAndPins"),
                 run: () => {
                   const r = promoteToVariable(useStudio.getState().graph!, ref, dir);
-                  if ("error" in r) return toast(r.error, true);
+                  if ("error" in r) return toast(serverText(r), true);
                   edit(() => r.graph);
                   useStudio.getState().selectVar(r.id);
-                  toast(r.message);
+                  toast(serverText(r, "message"));
                 },
               },
               "-",

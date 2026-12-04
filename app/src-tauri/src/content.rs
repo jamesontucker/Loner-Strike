@@ -421,7 +421,7 @@ impl Records {
     /// (the disk is left alone); otherwise this download's backup is put back.
     pub fn uninstall(&self, key: &str) -> Result<Value, String> {
         let mut rec = self.load();
-        let r = rec.remove(key).ok_or("That download isn't installed from the app.")?;
+        let r = rec.remove(key).ok_or_else(|| crate::i18n::Msg::new("content.downloadIsntInstalledApp", "That download isn't installed from the app.").en())?;
         let game = PathBuf::from(r["game"].as_str().unwrap_or(""));
         let seq = r["seq"].as_i64().unwrap_or(0);
         for f in r["files"].as_array().into_iter().flatten() {

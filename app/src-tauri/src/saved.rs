@@ -271,7 +271,7 @@ struct SetReq {
 
 /// Where one setting goes, checked against the plugin's table: (file, cvar, value).
 fn place(g: &Game, req: &SetReq) -> Result<std::path::PathBuf, String> {
-    let d = defs().iter().find(|d| d.cvar.eq_ignore_ascii_case(&req.cvar) && d.cat != CAT_HIDDEN).ok_or("That isn't a setting here.")?;
+    let d = defs().iter().find(|d| d.cvar.eq_ignore_ascii_case(&req.cvar) && d.cat != CAT_HIDDEN).ok_or_else(|| crate::i18n::Msg::new("saved.isntSettingHere", "That isn't a setting here.").en())?;
     if !choices(g, d).0.split_whitespace().any(|v| v == req.value) {
         return Err(format!("{} isn't a choice for {}.", req.value, d.name));
     }
@@ -331,8 +331,8 @@ async fn api_saved_addon(State(st): State<Shared>, headers: HeaderMap, Json(req)
             return Ok(());
         }
         let (Some(cvar), Some(value)) = (req.cvar, req.value) else { return Err(crate::i18n::Msg::new("saved.nothingToChange", "Nothing to change.").en().into()) };
-        let id = addon_rows(g).into_iter().map(|w| w[0].clone()).find(|i| i.eq_ignore_ascii_case(&req.id)).ok_or("That add-on isn't installed.")?;
-        let set = addon_sets(g, &id).into_iter().find(|s| s[0].eq_ignore_ascii_case(&cvar)).ok_or("That isn't one of its settings.")?;
+        let id = addon_rows(g).into_iter().map(|w| w[0].clone()).find(|i| i.eq_ignore_ascii_case(&req.id)).ok_or_else(|| crate::i18n::Msg::new("sounds.thatAddOnIsntInstalled", "That add-on isn't installed.").en())?;
+        let set = addon_sets(g, &id).into_iter().find(|s| s[0].eq_ignore_ascii_case(&cvar)).ok_or_else(|| crate::i18n::Msg::new("saved.isntOneSettings", "That isn't one of its settings.").en())?;
         if !set[2].split_whitespace().any(|v| v == value) || !crate::maps::safe_arg(&value) {
             return Err(format!("{value} isn't a choice for {}.", set[1]));
         }

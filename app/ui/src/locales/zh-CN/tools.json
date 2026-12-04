@@ -3,7 +3,7 @@
   "recordingCsvFilePer": "每场比赛的录像是一个 .csv 文件，由模拟器运行时的 gm_simrec 插件写入。用“打开录像…”按钮打开一个。",
   "recordingCsvFilePerFolder": "每场比赛的录像是一个 .csv 文件，由模拟器运行时的 gm_simrec 插件写入。用“打开录像…”按钮打开一个，或把它们放进 <folder>{{folder}}</folder>，就会显示在这里。",
   "backRecordings": "返回录像列表",
-  "beta": "Beta",
+  "beta": "测试版",
   "camera": "镜头",
   "clickWatch": "{{file}}：点击观看",
   "couldntListRecordings": "无法列出录像。",
@@ -27,7 +27,7 @@
     },
     "watch": {
       "label": "观看和检查",
-      "blurb": "在地图里四处看看，观看机器人比赛和 demo，浏览纹理和模型。"
+      "blurb": "在地图里四处看看，观看机器人比赛和录像，浏览纹理和模型。"
     },
     "share": {
       "label": "分享",
@@ -35,7 +35,7 @@
     }
   },
   "lonerStrikeCantFind": "Loner-Strike 还没在你的游戏里找到任何地图。先从“获取更多”或“地图”页面加一些，再回来查看。",
-  "makeOwnMapsModes": "做你自己的地图和模式，让任何地图都适合机器人，打造属于你的游戏。地图编辑器和各个 Studio 还在 Beta 阶段。",
+  "makeOwnMapsModes": "做你自己的地图和模式，让任何地图都适合机器人，打造属于你的游戏。地图编辑器和各个工作室还在测试阶段。",
   "min": "{{round}} 分钟",
   "minS": "{{floor}} 分 {{sec}} 秒",
   "sec": "{{sec}} 秒",
@@ -64,15 +64,15 @@
       "blurb": "像 Hammer 一样用笔刷搭建你自己的地图，全在一个 3D 视图里。"
     },
     "studio": {
-      "label": "Game Mode Studio",
+      "label": "游戏模式工作室",
       "blurb": "用节点和连线做一个游戏模式，然后带机器人试玩，看它运行。"
     },
     "creatures": {
-      "label": "Creature Studio",
+      "label": "生物工作室",
       "blurb": "做模式里冲你来的生物：僵尸、外星人、炮塔和 Boss，以及它们的波次。"
     },
     "plugins": {
-      "label": "Plugin Studio",
+      "label": "插件工作室",
       "blurb": "写 AMX Mod X 插件，带补全提示和文档，一键在游戏里试用。"
     },
     "doctor": {
@@ -116,8 +116,8 @@
       "blurb": "观看录下来的机器人比赛：每个机器人去了哪里、为什么、在哪里摔落。"
     },
     "demos": {
-      "label": "Demo",
-      "blurb": "你录的 demo 和你服务器的 HLTV demo：里面有什么，重命名、删除、观看。"
+      "label": "录像",
+      "blurb": "你录的录像和你服务器的 HLTV 录像：里面有什么，重命名、删除、观看。"
     },
     "assets": {
       "label": "纹理和模型",

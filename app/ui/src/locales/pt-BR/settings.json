@@ -108,7 +108,7 @@
   },
   "setup": {
     "title": "Instalação",
-    "note": "Adicione ou remova modos de jogo e add-ons, ou configure outro jogo.",
+    "note": "Adicione ou remova modos de jogo e complementos, ou configure outro jogo.",
     "backedUp": "Tudo o que o Loner-Strike alterou tem backup, então removê-lo deixa seu jogo como era antes.",
     "runFull": "Rodar instalação completa",
     "runFullInfo": "Configure outro jogo, ou adicione ou remova vários modos de uma vez. Nada do que já está configurado se perde.",
@@ -125,7 +125,7 @@
   },
   "backup": {
     "title": "Backup e restauração",
-    "note": "Tudo num arquivo só: as configurações de modo do seu jogo, presets, admins, bans, rotação de mapas, seus próprios plugins e mapas, e quais mods ele tem; todos os servidores; e as preferências do app. Para depois de reinstalar, ou para mudar de computador. Um servidor sozinho tem backup na própria página dele.",
+    "note": "Tudo num arquivo só: as configurações de modo do seu jogo, predefinições, admins, bans, rotação de mapas, seus próprios plugins e mapas, e quais mods ele tem; todos os servidores; e as preferências do app. Para depois de reinstalar, ou para mudar de computador. Um servidor sozinho tem backup na própria página dele.",
     "toFile": "Fazer backup num arquivo",
     "passwords": "As senhas só entram se você proteger o backup com uma senha sua.",
     "everything": "Fazer backup de tudo",

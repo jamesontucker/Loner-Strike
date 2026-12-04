@@ -16,7 +16,7 @@
     "remove": "Remover",
     "removingSOwnRotation": "Removendo a rotação própria de {{modeName}}…",
     "mapRotation": "Rotação de mapas",
-    "aMapVoteStillWins": "Uma votação de mapa ainda tem prioridade, e os presets de mapa ainda escolhem o modo (um mapa surf_ roda Surf). Os jogadores podem digitar <b>nextmap</b> para ver o que vem a seguir.",
+    "aMapVoteStillWins": "Uma votação de mapa ainda tem prioridade, e as predefinições de mapa ainda escolhem o modo (um mapa surf_ roda Surf). Os jogadores podem digitar <b>nextmap</b> para ver o que vem a seguir.",
     "whenAMapsTimeRuns": "Quando o tempo de um mapa acaba, o próximo é sorteado desta lista (Ordem aleatória está ligada).",
     "whenAMapsTimeRuns2": "Quando o tempo de um mapa acaba, o próximo vem desta lista, em ordem.",
     "whichRotation": "Qual rotação",

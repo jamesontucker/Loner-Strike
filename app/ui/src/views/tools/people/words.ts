@@ -1,4 +1,4 @@
-import { tr, type Vars } from "../../../i18n";
+import { englishText, hasText, tr, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "people");
 // Plain words for gm_people's traits, values and play styles (plugins/scripting/gm_people.sma,
 // docs/bot-people.md).
@@ -26,8 +26,8 @@ export const VALUE_WORDS = (): Record<string, string> => ({
   newbie: tx("newbie"), average: tx("average"), good: tx("good"), pro: tx("exClanPro"),
   regular: tx("regular"), drifter: tx("passingThrough"), admin: tx("adminWannabe"), clan: tx("clanMember"), afk: tx("oftenAway"),
   us: tx("usa"), uk: tx("unitedKingdom"), de: tx("germany"), se: tx("sweden"), pl: tx("poland"), ru: tx("russia"), br: tx("brazil"), fr: tx("france"), nl: tx("netherlands"), es: tx("spain"), au: tx("australia"), fi: tx("finland"), dk: tx("denmark"),
-  rusher: tx("rusher"), roamer: tx("roamer"), lurker: tx("lurker"), careful: tx("careful"), camper: tx("camper"), awper: "AWPer", knifer: tx("knifer"), nader: tx("nadeThrower"), ninja: tx("ninja"), objective: tx("objectivePlayer"), weirdgun: tx("oddGuns"),
-  wc3: tx("warcraftIii"), wow: tx("worldWarcraft"), halo: tx("halo"), school: "school", work: "work", cars: "cars", music: "music", lan: tx("lanParties"), cz: tx("conditionZero"), source: tx("csSource"), awp: tx("awp"), sleep: "sleep", food: "food", girlfriend: tx("hisGirlfriend"), footy: "football", metal: "metal",
+  rusher: tx("rusher"), roamer: tx("roamer"), lurker: tx("lurker"), careful: tx("careful"), camper: tx("camper"), awper: tx("styleAwper"), knifer: tx("knifer"), nader: tx("nadeThrower"), ninja: tx("ninja"), objective: tx("objectivePlayer"), weirdgun: tx("oddGuns"),
+  wc3: tx("warcraftIii"), wow: tx("worldWarcraft"), halo: tx("halo"), school: tx("hobbyWord.school"), work: tx("hobbyWord.work"), cars: tx("hobbyWord.cars"), music: tx("hobbyWord.music"), lan: tx("lanParties"), cz: tx("conditionZero"), source: tx("csSource"), awp: tx("awp"), sleep: tx("hobbyWord.sleep"), food: tx("hobbyWord.food"), girlfriend: tx("hisGirlfriend"), footy: tx("hobbyWord.footy"), metal: tx("hobbyWord.metal"),
 });
 
 export const STYLE_NOTES = (): Record<string, string> => ({
@@ -48,14 +48,36 @@ export const word = (v: string) => VALUE_WORDS()[v] ?? v;
 /** A hacker's level (people.rs: closet, mixed, rage). */
 export const HACKER_LEVEL = (): Record<string, string> => ({ closet: tx("hackerCloset"), mixed: tx("hackerMixed"), rage: tx("hackerRage") });
 
-/** "just_plays" -> "Just plays" */
+const firstUp = (s: string) => (s ? s[0].toUpperCase() + s.slice(1) : s);
+
+/** "just_plays" -> "Just plays"; one of Loner-Strike's kinds by its name (people:archetype.<name>),
+ *  a host's own kind from its name. */
 export const archLabel = (n: string) => {
+  if (n && hasText(`people:archetype.${n}`)) return tx(`archetype.${n}`);
   const s = n.replace(/_/g, " ").trim();
-  return s ? s[0].toUpperCase() + s.slice(1) : tx("noName");
+  return s ? firstUp(s) : tx("noName");
 };
 
-/** "; ---- jokers and trolls" -> "Jokers and trolls" */
+/** Loner-Strike's group headings (people.ini's "; ---- ..." lines), by their English. */
+const GROUPS = ["theEverydayMajority", "quietOnesAndLurkers", "tryhardsAndGoodPlayers", "saltyAndTilty", "jokersAndTrolls", "kidsAndTeens", "adultsAndOldTimers", "theTeamsPeople", "ruleEnforcersAndAdminWannabes", "mapPeople", "fromSomewhere", "hobbiesTheyBringUp", "grammarAndOtherSmallTypes"];
+
+/** "; ---- jokers and trolls" -> "Jokers and trolls" (translated while it's still Loner-Strike's heading) */
 export const groupLabel = (g: string) => {
-  const s = g.replace(/^;\s*/, "").replace(/^-+\s*/, "").replace(/\s*-+$/, "").trim();
-  return s ? s[0].toUpperCase() + s.slice(1) : tx("noHeading");
+  const s = firstUp(g.replace(/^;\s*/, "").replace(/^-+\s*/, "").replace(/\s*-+$/, "").trim());
+  if (!s) return tx("noHeading");
+  const id = GROUPS.find((k) => englishText(`people:archGroup.${k}`) === s);
+  return id ? tx(`archGroup.${id}`) : s;
+};
+
+/** A personality letter's description (people.rs LETTER_DESC, English): translated by letter while
+ *  it's still that English. */
+export const letterDesc = (l: { letter: string; desc: string }) => {
+  const s = firstUp(l.desc);
+  return englishText(`people:letterDesc.${l.letter}`) === s ? tx(`letterDesc.${l.letter}`) : s;
+};
+
+/** A hacker's cheat (people.rs CHEATS: "wallhack", "no recoil"...), by its English. */
+export const cheatWord = (c: string) => {
+  const id = c.replace(/ (\w)/g, (_, x: string) => x.toUpperCase());
+  return hasText(`people:cheat.${id}`) ? tx(`cheat.${id}`) : c;
 };

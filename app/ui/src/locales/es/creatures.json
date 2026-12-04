@@ -101,7 +101,7 @@
   "fleeWhenBadlyHurt": "{{rowLabel}}: huir cuando está muy herido",
   "modelsMoreOne": "Para modelos con más de uno",
   "modelsPartsChoose": "Para modelos con partes para elegir",
-  "whoeverKillsLastStand": "Para quien lo mate (Last Stand también paga lo suyo)",
+  "whoeverKillsLastStand": "Para quien lo mate (Última resistencia también paga lo suyo)",
   "friendly": "Aliado",
   "community": "De la Comunidad",
   "communityAlt": "de la Comunidad",
@@ -141,7 +141,7 @@
   "hurt": "Herido",
   "idle": "Reposo",
   "missing": "Si esos faltan:",
-  "studioModesGameItself": "En el Studio y para los modos (el juego todavía no lo muestra)",
+  "studioModesGameItself": "En el Estudio y para los modos (el juego todavía no lo muestra)",
   "lists": "En sus listas",
   "playsAsType": "Juega con el tipo <b>{{type}}</b>: su vida, ataque, modelo y sonidos son los del tipo.",
   "cameAppNothingPut": "Está como vino con la app: no hay nada que restaurar",
@@ -150,7 +150,7 @@
   "keepAway": "Mantenerse lejos",
   "kind": "Clase",
   "lastAttacker": "Último atacante",
-  "lastStandGivesEnemies": "Last Stand les da a sus enemigos su propia tabla de vida (zombie 100, runner 60, brute 450, spitter 120, boss 3000), que crece en cada oleada. Marca la casilla para usar en su lugar la vida de los tipos de este Studio.",
+  "lastStandGivesEnemies": "Última resistencia les da a sus enemigos su propia tabla de vida (zombie 100, runner 60, brute 450, spitter 120, boss 3000), que crece en cada oleada. Marca la casilla para usar en su lugar la vida de los tipos de este Estudio.",
   "loading3dView": "Cargando la vista 3D…",
   "looking": "Buscando…",
   "lookingServers": "Revisando tus servidores…",
@@ -160,7 +160,7 @@
   "make": "Crearlo",
   "makeOneTemplate": "Crea uno desde una plantilla.",
   "makeLineEndWave": "Hacer que esta línea termine en una oleada",
-  "npcHint": "¿Haces un personaje que habla o algo para usar? Coloca un NPC o un objeto interactivo en el <editor>editor de mapas</editor> o en el <studio>Game Mode Studio</studio>.",
+  "npcHint": "¿Haces un personaje que habla o algo para usar? Coloca un NPC o un objeto interactivo en el <editor>editor de mapas</editor> o en el <studio>Estudio de modos</studio>.",
   "miniTurretSmallFast": "Mini torreta: pequeña, guardia de disparo rápido",
   "misses": "Falla",
   "mix": "Mezcla",
@@ -332,7 +332,7 @@
   "keepComing": "Siguen llegando",
   "gamesUsesListBelow": "El {{modeName}} de este juego usa tu lista de abajo (desde el siguiente mapa).",
   "lineGoesWaveAfter": "Esta línea sigue en todas las oleadas siguientes",
-  "mapDidntLoadType": "Este mapa no cargó este tipo. En Last Stand, agrégalo a las oleadas y luego cambia de mapa.",
+  "mapDidntLoadType": "Este mapa no cargó este tipo. En Última resistencia, agrégalo a las oleadas y luego cambia de mapa.",
   "modelNoRunOwn": "Este modelo no tiene animación de correr: el juego reproduce su caminata más rápido",
   "modelNothingGameWould": "Este modelo no tiene nada que el juego reproduciría para esto",
   "tier": "Nivel {{tier}}",
@@ -409,7 +409,7 @@
   "modeReadsWavesIni": "Un modo que lee waves.ini por su id",
   "sOwnBabyGarg": "Lo propio de {{modeName}}: un baby garg en la oleada 7, luego un jefe o gonarch cada 5 desde la 10; manadas de hounds y snarks cada 6; pesados desde la 11",
   "huntFleeWavesDefault": "Cazar y huir solo en estas oleadas; Predeterminado usa las opciones de arriba.",
-  "wavesComeWaveSpawners": "Las oleadas salen de spawners de oleadas colocados en el mapa. Last Stand pone los suyos en los mapas oficiales que conoce (y uno en el spawn Terrorista en cualquier otro); coloca los tuyos en el editor de mapas para elegir dónde, a qué distancia entre sí y qué tan rápido salen.",
+  "wavesComeWaveSpawners": "Las oleadas salen de spawners de oleadas colocados en el mapa. Última resistencia pone los suyos en los mapas oficiales que conoce (y uno en el spawn Terrorista en cualquier otro); coloca los tuyos en el editor de mapas para elegir dónde, a qué distancia entre sí y qué tan rápido salen.",
   "infected": "Infectado",
   "alien": "Alien",
   "wildlife": "Fauna",
@@ -490,5 +490,58 @@
   "busy": {
     "remixing": "Remixando…",
     "saving": "Guardando…"
-  }
+  },
+  "summary": {
+    "line": "{{who}}{{speed}}, {{mood}}{{attack}}; {{home}}{{flee}}{{respawn}}.",
+    "who": {
+      "boss": "Una criatura {{what}} dura como un jefe",
+      "tough": "Una criatura {{what}} dura",
+      "fragile": "Una criatura {{what}} frágil",
+      "average": "Una criatura {{what}} normal"
+    },
+    "friendly": "{{what}} amistosa",
+    "what": {
+      "infected": "infectada",
+      "alien": "alienígena",
+      "wildlife": "salvaje",
+      "mechanical": "mecánica",
+      "boss": "jefe",
+      "special": "especial",
+      "turret": "torreta"
+    },
+    "speed": {
+      "fast": ", muy rápida",
+      "quick": ", rápida",
+      "slow": ", lenta",
+      "verySlow": ", muy lenta"
+    },
+    "mood": {
+      "friendly": "del lado de los jugadores: dispara a las criaturas que ve",
+      "anyone": "ataca a cualquiera que ve",
+      "close": "ataca a quien se le acerca",
+      "never": "nunca empieza una pelea y huye de la gente",
+      "back": "solo se defiende"
+    },
+    "melee": " (pega {{damage}} de daño {{rate}})",
+    "ranged": " (dispara {{damage}} de daño {{rate}} hasta a {{range}} unidades)",
+    "rateOnce": "una vez por segundo",
+    "rateEvery": "cada {{seconds}} s",
+    "rateTimes": "{{times}} veces por segundo",
+    "home": {
+      "chase": "persigue al enemigo más cercano",
+      "guard": "vigila su lugar ({{radius}} unidades)",
+      "patrol": "patrulla una ruta",
+      "wander": "deambula hasta que ve a alguien",
+      "flee": "se mantiene lejos de la gente",
+      "idle": "se queda quieta hasta que ve a alguien"
+    },
+    "flee": ", huye con menos de {{percent}} de vida",
+    "respawn": ", vuelve {{seconds}} s después de morir"
+  },
+  "placed": {
+    "barnacleAbout": "Cuelga del techo con la lengua hasta el piso. Un jugador que toca la lengua es subido y mordido hasta que alguien le dispara. Vuelve cada ronda.",
+    "barnacleHow": "Editor de mapas: Gameplay > Componentes > Criaturas > Barnacle, o una entidad ls_barnacle. Colócala justo debajo del techo.",
+    "creatureHow": "Editor de mapas: Gameplay > Componentes > Criaturas > Criatura con Tipo \"{{display}}\", o una entidad ls_creature con type {{name}}. Las opciones vacías usan las del tipo (edita el tipo de arriba)."
+  },
+  "windUp": "Preparación"
 }

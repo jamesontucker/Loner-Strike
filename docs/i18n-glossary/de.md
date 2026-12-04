@@ -162,9 +162,9 @@ announcer lines (First blood, Headshot, Godlike), mode names players type.
 | Moderation | Moderation | |
 | backup / restore | Backup / wiederherstellen | |
 | defaults / original | Standard / Original | |
-| Tools | Tools | Tools (Beta) |
+| Tools | Werkzeuge | Werkzeuge (Beta); one tool: das Werkzeug |
 | editor | Editor | |
-| Studio / Game Mode Studio | Studio / Game Mode Studio | |
+| Studio / Game Mode Studio | Studio / Spielmodus-Studio | des Spielmodus-Studios |
 | update | Update, aktualisieren | |
 | token | Token | |
 | AI agent | KI-Agent | |
@@ -205,7 +205,7 @@ announcer lines (First blood, Headshot, Godlike), mode names players type.
 | Sounds | Sounds |
 | Get more | Mehr holen |
 | Servers | Server |
-| Tools | Tools |
+| Tools | Werkzeuge |
 | Settings | Einstellungen |
 | Health (server tab) | Zustand |
 | Overview (server tab) | Übersicht |
@@ -331,7 +331,7 @@ Mausrad hoch/runter, Ziffernblock.
 | Applications (Mac folder) | „Programme“ | |
 | CrossOver bottle | CrossOver-Bottle | |
 | Maintenance (Overview section) | Wartung | |
-| My plugins / Plugin Studio / Creature Studio | „Meine Plugins“ / Plugin Studio / Creature Studio | |
+| My plugins / Plugin Studio / Creature Studio | „Meine Plugins“ / Plugin-Studio / Kreaturen-Studio | |
 | creature / NPC | Kreatur / NPC | |
 | editable source (shared map) | bearbeitbarer Quellcode | |
 | mode map kit | Map-Kit (des Modus) | |
@@ -387,11 +387,12 @@ Mausrad hoch/runter, Ziffernblock.
 
 | English | German | Note |
 |---|---|---|
-| Map editor / Map doctor / Map simulator / Map viewer | Map-Editor / Map-Doktor / Map-Simulator / Map-Viewer | tool names |
-| Nav fixer / Radar maker / Spray maker | Nav-Fixer / Radar-Maker / Spray-Maker | |
+| Map editor / Map doctor / Map simulator / Map viewer | Map-Editor / Map-Doktor / Map-Simulator / Map-Betrachter | tool names |
+| Nav fixer / Radar maker / Spray maker | Nav-Reparatur (die) / Radar-Ersteller / Spray-Ersteller | „in der Nav-Reparatur öffnen“ |
 | Bot people / Crosshair & config / Textures & models | Bot-Leute / Crosshair & Config / Texturen & Models | |
-| Game Mode Studio, Creature Studio, Plugin Studio, Replay, Demos, Callouts | stay | |
-| Watch & inspect / Personalize / Map tools / Create / Share | Ansehen & prüfen / Personalisieren / Map-Tools / Erstellen / Teilen | tool groups |
+| Game Mode Studio, Creature Studio, Plugin Studio | Spielmodus-Studio, Kreaturen-Studio, Plugin-Studio | see Feature names below |
+| Replay, Demos, Callouts | stay | |
+| Watch & inspect / Personalize / Map tools / Create / Share | Ansehen & prüfen / Personalisieren / Map-Werkzeuge / Erstellen / Teilen | tool groups |
 | recording (Replay) / bot thoughts / trace | Aufnahme / Bot-Gedanken / Trace | |
 | History & restore / version | Verlauf & Wiederherstellen / Version | „die aktuelle Fassung“ = the file as it is now |
 | focus mode | Fokusmodus | |
@@ -403,13 +404,13 @@ Mausrad hoch/runter, Ziffernblock.
 | Out {{n}} (Multi Gate, pins.outN) | Ausgang {{n}} | „Aus“ reads as Off |
 | graph | der Graph, den/dem Graphen | weak noun |
 | choices (enum, setting) | Optionen | not „Auswahlen“ |
-| key (data table, Map collection) | Schlüssel; Key type „Schlüsseltyp“ | marker keyvalues and Timeline keys stay „Key“ |
+| key (data table, Map collection) | Schlüssel; Key type „Schlüsseltyp“ | marker keyvalues and Zeitleisten keys stay „Key“ |
 | flow (pins) | Ablauf (Ablauf-Pins) | |
 | reroute point / comment / canvas / minimap | Umleitungspunkt / Kommentar / Canvas (die) / Minimap | |
-| event / Custom Event / Event Graph | Event / Custom Event / Event Graph | Blueprint names stay |
+| event / Custom Event / Event Graph | Event / Eigenes Event / Event Graph | Event Graph stays; inflect: ein eigenes Event, eines eigenen Events, „Eigene Events“ (panel) |
 | Function / Pure Function / Macro | Funktion / Pure Funktion / Makro | |
 | variable / local variable / struct / enum / array / map (collection) | Variable / lokale Variable / Struct / Enum / Array / Map | |
-| data table / Timeline / track / key (keyframe) | Datentabelle / Timeline / Spur / Key | |
+| data table / Timeline / track / key (keyframe) | Datentabelle / Zeitleiste / Spur / Key | |
 | Promote to Variable / Collapse to Function | Zu Variable hochstufen / Zu Funktion zusammenfassen | |
 | snippet / library / Starter library | Snippet / Bibliothek / Starter-Bibliothek | |
 | My mode (panel) / Your modes / Make it mine | Mein Modus / Deine Modi / Übernehmen | |
@@ -602,8 +603,8 @@ Part 2 (world~alltalk … vec~make) settled:
   While Loop „While-Schleife“, Gate / Flip Flop stay, Do Once „Einmal ausführen“, Do N
   „N-mal ausführen“, Switch on Number/Text/Enum „Switch nach Zahl/Text/Enum“, Is Valid? „Ist
   gültig?“, Retriggerable Delay „Neu auslösbare Verzögerung“, Set Timer by Function/Event
-  „Timer per Funktion/Event setzen“, Call Custom Event „Custom Event aufrufen“, Fire Custom
-  Event (to other plugins) „Custom Event senden“, Print String „String ausgeben“.
+  „Timer per Funktion/Event setzen“, Call Custom Event „Eigenes Event aufrufen“, Fire Custom
+  Event (to other plugins) „Eigenes Event senden“, On Custom Event „Bei eigenem Event“, Print String „String ausgeben“.
 - Pins: Loop Body „Schleifenkörper“, Completed „Abgeschlossen“, Holds (array type) „Inhalt“
   („der unter „Inhalt“ gewählte Typ“), Default „Standard“, Cases „Fälle“, Selection „Auswahl“,
   table Key/Keys „Schlüssel“ (a marker's keyvalue stays „Key“: „Marker-Key“).
@@ -639,4 +640,47 @@ Part 3 (vec~break … asset~decal) settled:
   bomb site „Bombenplatz“.
 - Pattern names in studio.json: Call {{name}} „{{name}} aufrufen“, Set Timer by {{name}}
   „Timer per {{name}} setzen“, Switch on {{name}} „Switch nach {{name}}“, Custom Event:
-  {{name}} stays.
+  {{name}} „Eigenes Event: {{name}}“, Timeline: {{name}} „Zeitleiste: {{name}}“.
+
+## Feature names (2026-12-03)
+
+Follows docs/i18n-glossary/feature-names.md (de column) everywhere: sidebar, Werkzeuge page,
+sentences, Studio node catalog, server.json and loner_de.txt.
+
+| English | German |
+|---|---|
+| Game Mode Studio / Studio | Spielmodus-Studio (das; des Spielmodus-Studios) / Studio |
+| Creature Studio / Plugin Studio | Kreaturen-Studio / Plugin-Studio |
+| Game Mode Menu (in game) | Spielmodus-Menü |
+| Tools | Werkzeuge (one: das Werkzeug; also the map editor's tools: Textur-Werkzeug, Clip-Werkzeug; in game Spieler-/Admin-Werkzeuge) |
+| Map viewer / Radar maker / Spray maker / Nav fixer | Map-Betrachter / Radar-Ersteller / Spray-Ersteller / Nav-Reparatur (die) |
+| Timeline / Custom Event | Zeitleiste / Eigenes Event (lowercase adjective inside a sentence: „ein eigenes Event“) |
+| Badges | Abzeichen |
+
+Kept in English, and why:
+- Replay, Demo/Demos, Callouts: what German players say (Duden has Replay and Demo; „Callouts“ on every German CS forum).
+- Crosshair & Config: German players never say „Fadenkreuz“ or „Konfiguration“ for their cfg.
+- Community, Add-ons, Presets, Kit, Beta: established German nouns in software and gaming.
+- Event Graph, Gate, Flip Flop: Blueprint terms Studio users know from Unreal.
+
+Mode names (GM_MODE_NAME_*): translated Klassisch, Jeder gegen jeden, Messer-Arena, Nur Pistolen,
+Nur Deagle, Nur AWP, Granatenkrieg, Verstecken, Kreedz (Klettern), Rennen, Letztes Gefecht.
+Kept: Deathmatch, Gun Game (Teams/Solo: the same words in German), Zombie Plague (Advanced),
+Match (5v5), Scoutz & Knivez, Surf, Warcraft 3, Paintball, Deathrun, Jailbreak, Fun (page name),
+Base Builder, SoccerJam, Zombie Escape, SuperHero, Battle Royale (Duos, Squads: German players
+say both). Presets: Kompetitiv 5v5, Arcade-Chaos, Sniper-Duell, Messerkampf auf dem Mond,
+Zombie-Nacht, Surf-Session, Entspanntes Training.
+
+Bot orders (misc.json botCommands.lines.*): German players type English calls mixed with
+German, lowercase: „go b, rush a, alle mid, b langsam, fake b, zurück, flanke checken, folg mir,
+komm her, warte hier, egal“; „eco, force, full buy, kauf mir mal ne awp, drop mir ne ak, gib mir
+die bombe“; „flash für mich, smoke mid, nade die“; „zwei long, awp mid, alle b, einer short, der
+ist low“; „plant b, geh defusen, wo ist die bombe“; „geld?, welche waffe?, hp?, wo sind die?, wer
+hat die awp?“; „spring, duck spam, spray die wand an“.
+
+Bot people (people.json): archetypes as German player nicknames (Otto Normalspieler, Alter
+Hase, Labertasche, Heulsuse, Großmaul, Besserwisser, Grammatik-Polizei, Möchtegern-Pro);
+play styles and cheat names stay English (Lurker, Camper, Wallhack, No Recoil).
+Creature summary (creatures.json summary.*): built around „Eine … Kreatur ({{what}})“ so
+every piece agrees with the feminine Kreatur (pronoun sie/ihr).
+

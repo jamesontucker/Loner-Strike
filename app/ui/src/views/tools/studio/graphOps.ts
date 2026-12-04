@@ -98,11 +98,11 @@ const withParams = (g: Graph, node: string, patch: Record<string, string>): Grap
  *  replaces the old one, as in Unreal's Blueprints: `replaces` lists those. A generic node
  *  (array, map, Equal...) takes the wire's type: `adapt` says how. */
 export function canConnect(g: Graph, from: PinRef, to: PinRef): Check & { adapt?: { node: string; patch: Record<string, string> } } {
-  if (from.node === to.node) return { ok: false, error: "A wire can't go back into the same node." };
+  if (from.node === to.node) return { ok: false, error: tr("studio:ops.wireSameNode") };
   const op = outPin(g, from);
   const ip = inPin(g, to);
   if (!op || !ip) return { ok: false, error: tr("studio:ops.wireDirection") };
-  if ((findNode(g, from.node)?.graph ?? "") !== (findNode(g, to.node)?.graph ?? "")) return { ok: false, error: "A wire can't go from one graph to another." };
+  if ((findNode(g, from.node)?.graph ?? "") !== (findNode(g, to.node)?.graph ?? "")) return { ok: false, error: tr("studio:ops.wireOtherGraph") };
   let ft = outType(g, from)!;
   let tt = inType(g, to)!;
   let adapt: { node: string; patch: Record<string, string> } | undefined;
@@ -148,7 +148,7 @@ export function addNode(g: Graph, type: string, pos: { x: number; y: number }, h
   return { graph: withLimitVars({ ...g, nodes: [...g.nodes, node] }, type), id };
 }
 
-export function addComment(g: Graph, around: { x: number; y: number; w: number; h: number }, text = "Comment", home?: string): { graph: Graph; id: string } {
+export function addComment(g: Graph, around: { x: number; y: number; w: number; h: number }, text = tr("studio:defaults.comment"), home?: string): { graph: Graph; id: string } {
   const id = freshId(g, "c");
   const c: GComment = { id, text, pos: { x: Math.round(around.x), y: Math.round(around.y) }, size: { w: Math.max(160, Math.round(around.w)), h: Math.max(80, Math.round(around.h)) }, ...(home ? { graph: home } : {}) };
   return { graph: { ...g, comments: [...g.comments, c] }, id };
@@ -254,7 +254,7 @@ export const uniqueName = (taken: string[], base: string) => {
 export function addFunction(g: Graph, pure = false, name?: string): { graph: Graph; id: string } {
   const id = freshPartId(g, "f");
   const taken = [...(g.functions ?? []), ...(g.macros ?? [])].map((x) => x.name);
-  const f: GFunction = { id, name: uniqueName(taken, name ?? (pure ? "Pure Function" : "New Function")), ...(pure ? { pure: true } : {}), inputs: [], outputs: [] };
+  const f: GFunction = { id, name: uniqueName(taken, name ?? (pure ? tr("studio:defaults.pureFunction") : tr("studio:defaults.newFunction"))), ...(pure ? { pure: true } : {}), inputs: [], outputs: [] };
   let g2: Graph = { ...g, functions: [...(g.functions ?? []), f] };
   const e = addNode(g2, "fn.entry", { x: 0, y: 0 }, id);
   const r = addNode(e.graph, "fn.return", { x: 420, y: 0 }, id);
@@ -266,7 +266,7 @@ export function addFunction(g: Graph, pure = false, name?: string): { graph: Gra
 export function addMacro(g: Graph, name?: string): { graph: Graph; id: string } {
   const id = freshPartId(g, "m");
   const taken = [...(g.functions ?? []), ...(g.macros ?? [])].map((x) => x.name);
-  const m: GMacro = { id, name: uniqueName(taken, name ?? "New Macro"), inputs: [{ id: "a1", name: "In", type: "exec" }], outputs: [{ id: "r1", name: "Out", type: "exec" }] };
+  const m: GMacro = { id, name: uniqueName(taken, name ?? tr("studio:defaults.newMacro")), inputs: [{ id: "a1", name: tr("studio:defaults.in"), type: "exec" }], outputs: [{ id: "r1", name: tr("studio:defaults.out"), type: "exec" }] };
   const g1: Graph = { ...g, macros: [...(g.macros ?? []), m] };
   const e = addNode(g1, "macro.entry", { x: 0, y: 0 }, id);
   const x = addNode(e.graph, "macro.exit", { x: 420, y: 0 }, id);
@@ -296,8 +296,8 @@ export function freshMember(list: GMember[], prefix: string): string {
 
 export function addStruct(g: Graph): { graph: Graph; id: string } {
   const id = freshPartId(g, "s");
-  const name = uniqueName((g.structs ?? []).map((x) => x.name), "New Struct");
-  return { graph: { ...g, structs: [...(g.structs ?? []), { id, name, fields: [{ id: "f1", name: "Value", type: "number" }] }] }, id };
+  const name = uniqueName((g.structs ?? []).map((x) => x.name), tr("studio:defaults.newStruct"));
+  return { graph: { ...g, structs: [...(g.structs ?? []), { id, name, fields: [{ id: "f1", name: tr("studio:defaults.value"), type: "number" }] }] }, id };
 }
 
 export function updateStruct(g: Graph, id: string, patch: Partial<{ name: string; fields: GMember[] }>): Graph {
@@ -306,8 +306,8 @@ export function updateStruct(g: Graph, id: string, patch: Partial<{ name: string
 
 export function addEnum(g: Graph): { graph: Graph; id: string } {
   const id = freshPartId(g, "e");
-  const name = uniqueName((g.enums ?? []).map((x) => x.name), "New Enum");
-  return { graph: { ...g, enums: [...(g.enums ?? []), { id, name, values: ["First", "Second"] }] }, id };
+  const name = uniqueName((g.enums ?? []).map((x) => x.name), tr("studio:defaults.newEnum"));
+  return { graph: { ...g, enums: [...(g.enums ?? []), { id, name, values: [tr("studio:defaults.first"), tr("studio:defaults.second")] }] }, id };
 }
 
 export function updateEnum(g: Graph, id: string, patch: Partial<{ name: string; values: string[] }>): Graph {
@@ -367,7 +367,7 @@ export function collapse(g: Graph, ids: Iterable<string>, kind: "function" | "ma
   if (kind === "function" && inside.some((n) => ["timer.delay", "timer.retrigger", "timer.repeat", "timer.countdown", "msg.menu"].includes(n.type))) return { error: tr("studio:ops.collapseWait") };
   const memberName = (r: PinRef, dir: "in" | "out") => {
     const p = dir === "in" ? outPin(g, r) : outPin(g, r);
-    return cleanName(p?.label || typeLabel(g, outType(g, r) ?? "any"), dir === "in" ? "In" : "Out");
+    return cleanName(p?.label || typeLabel(g, outType(g, r) ?? "any"), dir === "in" ? tr("studio:defaults.in") : tr("studio:defaults.out"));
   };
   const inputs: GMember[] = [];
   const outputs: GMember[] = [];
@@ -376,7 +376,7 @@ export function collapse(g: Graph, ids: Iterable<string>, kind: "function" | "ma
   if (kind === "macro") {
     flowIns.forEach((r, i) => {
       const id = `a${inputs.length + 1}`;
-      inputs.push({ id, name: flowIns.length > 1 ? `In ${i + 1}` : "In", type: "exec" });
+      inputs.push({ id, name: flowIns.length > 1 ? tr("studio:defaults.inN", { number: i + 1 }) : tr("studio:defaults.in"), type: "exec" });
       inMember.set(key(r), id);
     });
   }
@@ -388,7 +388,7 @@ export function collapse(g: Graph, ids: Iterable<string>, kind: "function" | "ma
   if (kind === "macro") {
     flowOuts.forEach((r, i) => {
       const id = `r${outputs.length + 1}`;
-      outputs.push({ id, name: flowOuts.length > 1 ? `Out ${i + 1}` : "Out", type: "exec" });
+      outputs.push({ id, name: flowOuts.length > 1 ? tr("studio:defaults.outN", { number: i + 1 }) : tr("studio:defaults.out"), type: "exec" });
       outMember.set(key(r), id);
     });
   }
@@ -397,7 +397,7 @@ export function collapse(g: Graph, ids: Iterable<string>, kind: "function" | "ma
     outputs.push({ id, name: memberName(r, "out"), type: outType(g, r) ?? "number" });
     outMember.set(key(r), id);
   });
-  if (inputs.some((m) => m.type === "any") || outputs.some((m) => m.type === "any")) return { error: "A wire there carries nothing yet (a reroute with nothing in it): wire it up first." };
+  if (inputs.some((m) => m.type === "any") || outputs.some((m) => m.type === "any")) return { error: tr("studio:ops.wireCarriesNothing") };
   // the new part and its graph
   const made = kind === "function" ? addFunction(g, pure) : addMacro(g);
   let g2 = made.graph;
@@ -634,7 +634,7 @@ export function addMarker(g: Graph, type: GMarker["type"] = "point"): { graph: G
   let n = (g.markers?.length ?? 0) + 1;
   while (taken.has(`marker_${n}`)) n++;
   const id = `marker_${n}`;
-  const m: GMarker = { id, label: `Marker ${n}`, description: "", type, min: 1, colour: "", icon: "", ...(type === "area" ? { size: [256, 256, 128] as [number, number, number] } : {}) };
+  const m: GMarker = { id, label: tr("studio:defaults.marker", { number: n }), description: "", type, min: 1, colour: "", icon: "", ...(type === "area" ? { size: [256, 256, 128] as [number, number, number] } : {}) };
   return { graph: { ...g, markers: [...(g.markers ?? []), m] }, id };
 }
 
@@ -661,8 +661,8 @@ export function isEventGraph(g: Graph, tab: string): boolean {
 /** Another event graph (a tab of its own; events can go on it). */
 export function addEventGraph(g: Graph, name?: string): { graph: Graph; id: string } {
   const id = freshPartId(g, "eg");
-  const taken = ["Event Graph", ...(g.eventGraphs ?? []).map((e) => e.name)];
-  return { graph: { ...g, eventGraphs: [...(g.eventGraphs ?? []), { id, name: uniqueName(taken, name ?? "Graph") }] }, id };
+  const taken = ["Event Graph", tr("studio:tabBar.eventGraph"), ...(g.eventGraphs ?? []).map((e) => e.name)];
+  return { graph: { ...g, eventGraphs: [...(g.eventGraphs ?? []), { id, name: uniqueName(taken, name ?? tr("studio:defaults.graph")) }] }, id };
 }
 
 export function renameEventGraph(g: Graph, id: string, name: string): Graph {
@@ -680,11 +680,17 @@ export function removeEventGraph(g: Graph, id: string): Graph {
   return { ...g, eventGraphs: left.length ? left : undefined, nodes: g.nodes.map(strip), comments: g.comments.map(strip) };
 }
 
+/** A new Custom Event's name: the language's, unless a map couldn't call it by that (mapName keeps a-z and 0-9). */
+const eventDefault = () => {
+  const name = tr("studio:defaults.myEvent");
+  return /[a-z0-9]/i.test(name) ? name : "My Event";
+};
+
 /** A Custom Event (the mode's own event: Custom Event nodes run when it's called). */
 export function addCustomEvent(g: Graph, name?: string): { graph: Graph; id: string } {
   const id = freshPartId(g, "ce");
   const taken = (g.customEvents ?? []).map((c) => c.name);
-  return { graph: { ...g, customEvents: [...(g.customEvents ?? []), { id, name: uniqueName(taken, name ?? "My Event"), inputs: [] }] }, id };
+  return { graph: { ...g, customEvents: [...(g.customEvents ?? []), { id, name: uniqueName(taken, name ?? eventDefault()), inputs: [] }] }, id };
 }
 
 export function updateCustomEvent(g: Graph, id: string, patch: Partial<{ name: string; inputs: GMember[]; map: boolean }>): Graph {
@@ -707,7 +713,7 @@ export type GKey = GTrack["keys"][number];
 export function addTimeline(g: Graph, name?: string): { graph: Graph; id: string } {
   const id = freshPartId(g, "tl");
   const taken = (g.timelines ?? []).map((t) => t.name);
-  return { graph: { ...g, timelines: [...(g.timelines ?? []), { id, name: uniqueName(taken, name ?? "Timeline"), length: 3, tick: 0.1, tracks: [] }] }, id };
+  return { graph: { ...g, timelines: [...(g.timelines ?? []), { id, name: uniqueName(taken, name ?? tr("studio:defaults.timeline")), length: 3, tick: 0.1, tracks: [] }] }, id };
 }
 
 export function updateTimeline(g: Graph, id: string, f: (t: GTimeline) => GTimeline): Graph {
@@ -725,6 +731,6 @@ export function newTrack(t: GTimeline, kind: GTrack["kind"]): GTrack {
   const base = { float: "value", vector: "position", color: "color", event: "event" }[kind];
   let n = 1;
   while (t.tracks.some((x) => x.id === `${base}${n}`) || TRACK_IDS.has(`${base}${n}`)) n++;
-  const label = { float: "Value", vector: "Position", color: "Color", event: "Event" }[kind];
-  return { id: `${base}${n}`, name: `${label} ${n}`, kind, keys: [] };
+  const label = ({ float: "value", vector: "position", color: "color", event: "event" } as const)[kind];
+  return { id: `${base}${n}`, name: tr(`studio:defaults.track.${label}`, { number: n }), kind, keys: [] };
 }

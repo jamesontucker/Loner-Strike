@@ -141,7 +141,7 @@
   "hurt": "受伤",
   "idle": "待机",
   "missing": "如果这些都缺失：",
-  "studioModesGameItself": "在 Studio 和模式中（游戏本身暂时还不显示）",
+  "studioModesGameItself": "在工作室和模式中（游戏本身暂时还不显示）",
   "lists": "在它们的列表中",
   "playsAsType": "它作为 <b>{{type}}</b> 类型出场：它的生命值、攻击、模型和声音都来自该类型。",
   "cameAppNothingPut": "和应用自带的一样：没有可还原的",
@@ -150,7 +150,7 @@
   "keepAway": "保持距离",
   "kind": "种类",
   "lastAttacker": "最后攻击者",
-  "lastStandGivesEnemies": "坚守到底会给敌人用它自己的生命值表（僵尸 100、疾跑者 60、蛮兵 450、喷吐者 120、Boss 3000），每波递增。勾选后改用这个 Studio 里各类型的生命值。",
+  "lastStandGivesEnemies": "坚守到底会给敌人用它自己的生命值表（僵尸 100、疾跑者 60、蛮兵 450、喷吐者 120、Boss 3000），每波递增。勾选后改用这个工作室里各类型的生命值。",
   "loading3dView": "正在加载 3D 视图…",
   "looking": "查找中…",
   "lookingServers": "正在查看你的服务器…",
@@ -160,7 +160,7 @@
   "make": "创建",
   "makeOneTemplate": "从模板做一个。",
   "makeLineEndWave": "让这一行在某一波结束",
-  "npcHint": "想做会说话的角色或可以使用的东西？请在<editor>地图编辑器</editor>或 <studio>Game Mode Studio</studio> 里放一个 NPC 或可互动物。",
+  "npcHint": "想做会说话的角色或可以使用的东西？请在<editor>地图编辑器</editor>或 <studio>游戏模式工作室</studio>里放一个 NPC 或可互动物。",
   "miniTurretSmallFast": "迷你炮塔：小巧、射速快的守卫",
   "misses": "落空",
   "mix": "配比",
@@ -478,5 +478,58 @@
   "busy": {
     "remixing": "改编中…",
     "saving": "保存中…"
-  }
+  },
+  "summary": {
+    "line": "{{who}}{{speed}}，{{mood}}{{attack}}；{{home}}{{flee}}{{respawn}}。",
+    "who": {
+      "boss": "Boss 级耐打的{{what}}",
+      "tough": "耐打的{{what}}",
+      "fragile": "脆弱的{{what}}",
+      "average": "普通的{{what}}"
+    },
+    "friendly": "友方{{what}}",
+    "what": {
+      "infected": "感染体",
+      "alien": "外星生物",
+      "wildlife": "野生动物",
+      "mechanical": "机器",
+      "boss": "Boss",
+      "special": "特殊生物",
+      "turret": "炮塔"
+    },
+    "speed": {
+      "fast": "，跑得很快",
+      "quick": "，跑得挺快",
+      "slow": "，跑得慢",
+      "verySlow": "，跑得很慢"
+    },
+    "mood": {
+      "friendly": "站在玩家一边：射击它发现的生物",
+      "anyone": "攻击它发现的任何人",
+      "close": "攻击靠近它的人",
+      "never": "从不主动开打，见人就跑",
+      "back": "只会还手"
+    },
+    "melee": "（{{rate}}，每下 {{damage}} 伤害）",
+    "ranged": "（{{rate}}射击，每发 {{damage}} 伤害，射程最远 {{range}} 单位）",
+    "rateOnce": "每秒一次",
+    "rateEvery": "每 {{seconds}} 秒一次",
+    "rateTimes": "每秒 {{times}} 次",
+    "home": {
+      "chase": "追杀最近的敌人",
+      "guard": "守卫自己的位置（{{radius}} 单位）",
+      "patrol": "沿路线巡逻",
+      "wander": "四处游荡，直到发现有人",
+      "flee": "和人保持距离",
+      "idle": "原地不动，直到发现有人"
+    },
+    "flee": "，生命值低于 {{percent}} 时逃跑",
+    "respawn": "，死后 {{seconds}} 秒复活"
+  },
+  "placed": {
+    "barnacleAbout": "倒挂在天花板下，舌头一直垂到地面。走进舌头的玩家会被拉上去咬，直到有人把它打死。每回合都会重新出现。",
+    "barnacleHow": "地图编辑器：“玩法 > 组件 > 生物 > 藤壶”，或一个 ls_barnacle 实体。把它放在紧贴天花板的下方。",
+    "creatureHow": "地图编辑器：“玩法 > 组件 > 生物 > 生物”，类型选“{{display}}”，或一个 type 为 {{name}} 的 ls_creature 实体。留空的设置使用该类型自己的（在上面编辑类型）。"
+  },
+  "windUp": "蓄力"
 }

@@ -94,5 +94,6 @@
   "writesFiles": "{{game}}/overviews/{{map}}.txt e .{{format}}",
   "wayAuto": "{{way}} (Auto)",
   "writes": "Grava {{what}}",
-  "writesZoom": "Grava {{what}} · zoom {{zoom}}"
+  "writesZoom": "Grava {{what}} · zoom {{zoom}}",
+  "installedDone": "Instalado."
 }

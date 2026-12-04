@@ -29,7 +29,8 @@ import {
 } from "./healthApi";
 import { SimMap } from "./SimMap";
 import "./health.css";
-import { fmtDate, fmtNumber, tr, Trans, type Vars } from "../../../i18n";
+import { fmtDate, fmtNumber, serverText, tr, Trans, type Vars } from "../../../i18n";
+import { modeName } from "../../../gameText";
 const tx = (k: string, v?: Vars) => tr(k, v, "health");
 
 const MINUTES = ["2", "5", "10", "15"];
@@ -40,7 +41,7 @@ const BOTS = ["6", "12", "20"];
 /** "4 min", "1 min 20 s", "45 s" */
 function duration(secs: number) {
   const s = Math.max(0, Math.round(secs));
-  if (s < 60) return `${s} s`;
+  if (s < 60) return tx("secs", { sec: s });
   return s % 60 ? tx("minS", { floor: Math.floor(s / 60), sec: s % 60 }) : tx("min", { min: s / 60 });
 }
 
@@ -89,7 +90,7 @@ export default function HealthCheck({ maps }: ToolProps) {
       {!active && run && (run.phase === "failed" || run.phase === "stopped") && (
         <div className={`panel health-ended ${run.phase}`} role="status">
           <strong>{run.phase === "failed" ? tx("simulationDidntFinish", { map: run.map }) : tx("simulationStopped", { map: run.map })}</strong>
-          {run.error && <p>{run.error}</p>}
+          {run.error && <p>{serverText(run)}</p>}
         </div>
       )}
       <div className="panel">
@@ -124,7 +125,7 @@ function SummaryRow({ r, onOpen }: { r: ReportSummary; onOpen: () => void }) {
         <span className="health-row-map">
           <strong>{r.map}</strong>
           <span className="muted">
-            <Trans t={tx} k="botsMin" vars={{ mode: r.modeName || r.mode, count: r.bots, minutes: r.minutes, when: when(r.when) }} />
+            <Trans t={tx} k="botsMin" vars={{ mode: modeName({ id: r.mode, name: r.modeName }), count: r.bots, minutes: r.minutes, when: when(r.when) }} />
           </span>
         </span>
         <span className="health-row-head">{r.headline}</span>
@@ -178,7 +179,7 @@ function Setup({ maps, onStarted }: { maps: MapInfo[]; onStarted: () => void }) 
     setStarting(true);
     const r = await startHealth({ map: o.map, mode: pickedMode, minutes: Number(minutes), bots: Number(bots), server: pickedServer ?? o.server });
     setStarting(false);
-    if (r.error || !r.ok) return toast(r.error || tx("couldntStartSimulation"), true);
+    if (r.error || !r.ok) return toast(serverText(r) || tx("couldntStartSimulation"), true);
     onStarted();
   };
 
@@ -212,7 +213,7 @@ function Setup({ maps, onStarted }: { maps: MapInfo[]; onStarted: () => void }) 
                 <select value={pickedMode} onChange={(e) => setMode(e.target.value)} aria-label={tx("gameMode")}>
                   {o.modes.map((m) => (
                     <option key={m.id} value={m.id}>
-                      {m.name}
+                      {modeName(m)}
                     </option>
                   ))}
                 </select>
@@ -268,15 +269,15 @@ function Running({ p }: { p: Progress }) {
     const r = await stopHealth();
     if (r.error) {
       setStopping(false);
-      toast(r.error, true);
+      toast(serverText(r), true);
     }
   };
   return (
     <div className="panel health-running" aria-live="polite">
       <SteamProgress
         value={p.fraction ?? 0}
-        title={tx("simulating", { map: run.map, modeName: run.modeName || run.mode })}
-        text={run.detail || PHASE()[run.phase] || tx("working")}
+        title={tx("simulating", { map: run.map, modeName: modeName({ id: run.mode, name: run.modeName }) })}
+        text={serverText(run, "detail") || PHASE()[run.phase] || tx("working")}
         foot={p.left ? tx("aboutLeft", { duration: duration(p.left) }) : tx("almostDone")}
       />
       <div className="row between health-running-foot">
@@ -423,7 +424,7 @@ function ReportView({ id, onBack }: { id: string; onBack: () => void }) {
               {r.map} <Verdict v={r.verdict} />
             </h3>
             <p className="muted">
-              <Trans t={tx} k="botsRecorded" vars={{ mode: r.modeName || r.mode, count: r.botsWanted, duration: duration(r.seconds), when: when(r.when), plugins: r.server ? (r.server === FROM_GAME_NAME ? tx("pluginsModesGame") : tx("pluginsModesAlt", { server: r.server })) : "" }} />
+              <Trans t={tx} k="botsRecorded" vars={{ mode: modeName({ id: r.mode, name: r.modeName }), count: r.botsWanted, duration: duration(r.seconds), when: when(r.when), plugins: r.server ? (r.server === FROM_GAME_NAME ? tx("pluginsModesGame") : tx("pluginsModesAlt", { server: r.server })) : "" }} />
             </p>
           </div>
           <div className="row">
@@ -463,7 +464,7 @@ function ReportView({ id, onBack }: { id: string; onBack: () => void }) {
           <Stat label={tx("mapKnowledge")} value={KNOWLEDGE()[r.knowledge] ?? r.knowledge} help={tx("botsLearnedAboutMaps")} />
           <Stat label={tx("pluginErrors")} value={String(r.pluginErrors)} />
         </div>
-        {r.compared.length > 0 && <p className="muted health-compared"><Trans t={tx} k="comparedWithOtherMapsSimulated" vars={{ mode: r.modeName || r.mode }} /></p>}
+        {r.compared.length > 0 && <p className="muted health-compared"><Trans t={tx} k="comparedWithOtherMapsSimulated" vars={{ mode: modeName({ id: r.mode, name: r.modeName }) }} /></p>}
       </div>
 
       <SpotList title={tx("botsFell")} recording={r.recording} spots={r.fallSpots} map={r.map} what={(s) => (s.drop > 0 ? tx("fellTimesDrop", { count: s.count, drop: Math.round(s.drop) }) : tx("fellTimes", { count: s.count }))} />
@@ -481,7 +482,7 @@ function ReportView({ id, onBack }: { id: string; onBack: () => void }) {
             ))}
             {r.pluginErrorList.map((p) => (
               <li key={p.plugin}>
-                <strong>{p.plugin}</strong> ({p.count} {p.count === 1 ? "error" : "errors"}): <code>{p.first}</code>
+                <strong>{p.plugin}</strong> {tx("pluginErrorCount", { count: p.count })} <code>{p.first}</code>
               </li>
             ))}
           </ul>

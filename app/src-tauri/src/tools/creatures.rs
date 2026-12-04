@@ -2370,7 +2370,7 @@ pub fn spawn(g: &crate::game::Game, req: &SpawnReq) -> Result<Value, String> {
         Some((o, yaw)) => (o, yaw + 180.0, true),
         None => {
             let st = g.rcon.send("status").map_err(live_error)?;
-            let map = current_map(&st).ok_or("Couldn't tell which map the game is on.")?;
+            let map = current_map(&st).ok_or_else(|| crate::i18n::Msg::new("tools.creatures.couldntTellWhichMap", "Couldn't tell which map the game is on.").en())?;
             let (o, yaw) = spawn_point(g, &map).ok_or_else(|| crate::i18n::Msg::new("tools.creatures.couldntFindSpawnPut", "Couldn't find a spawn on {{map}} to put it at.").arg("map", &map).en())?;
             (o, yaw, false)
         }

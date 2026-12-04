@@ -32,23 +32,23 @@
   },
   "knifeRound": "Ronda de cuchillos",
   "length": "Duración",
-  "matchMode": "Modo Match",
+  "matchMode": "Modo Competitivo",
   "matchOver": "Partida terminada",
   "missing": {
     "askOwner": "Pídele al dueño del servidor que lo agregue (su pestaña Mods, Reparar).",
     "repairServer": "Para agregarlo, abre la pestaña Mods de este servidor y haz clic en Reparar. Su configuración, admins y mapas se quedan.",
     "runSetup": "Para agregarlo, usa Ejecutar instalación completa en Mods."
   },
-  "noMatchGame": "Este juego todavía no tiene el modo Match.",
-  "noMatchServer": "Este servidor todavía no tiene el modo Match.",
+  "noMatchGame": "Este juego todavía no tiene el modo Competitivo.",
+  "noMatchServer": "Este servidor todavía no tiene el modo Competitivo.",
   "noNames": "Sin nombres",
   "nobodyYet": "Nadie todavía",
   "notReady": "No listo",
-  "notRunningGame": "El juego no está corriendo, o el modo Match todavía no respondió.",
-  "notRunningServer": "El servidor no está corriendo, o el modo Match todavía no respondió.",
+  "notRunningGame": "El juego no está corriendo, o el modo Competitivo todavía no respondió.",
+  "notRunningServer": "El servidor no está corriendo, o el modo Competitivo todavía no respondió.",
   "now": "Ahora",
   "off": {
-    "text": "El modo Match no está activado. Cambia a este modo cuando tus jugadores estén en el servidor; todos juegan el calentamiento hasta que escriban /ready."
+    "text": "El modo Competitivo no está activado. Cambia a este modo cuando tus jugadores estén en el servidor; todos juegan el calentamiento hasta que escriban /ready."
   },
   "openMods": "Abrir Mods",
   "overtime": "Tiempo extra",
@@ -84,9 +84,10 @@
     "pausesNote": "Pausas tácticas que un capitán puede pedir en una partida. Los admins siempre pueden pausar.",
     "playersNote": "Los dos equipos juntos. Con bots activados, la partida empieza cuando todos los que juegan están listos (los bots siempre lo están), hasta esta cantidad.",
     "playersToStart": "Jugadores para empezar",
-    "saving": "Guardando la configuración de Match…",
-    "title": "Configuración de Match",
-    "mr15": "MR15, 30 rondas"
+    "saving": "Guardando la configuración del modo Competitivo…",
+    "title": "Configuración del modo Competitivo",
+    "mr15": "MR15, 30 rondas",
+    "pausesNone": "Ninguna"
   },
   "startNow": "Empezar ya",
   "starting": "Iniciando…",
@@ -99,15 +100,15 @@
   "stopMatch": "Detener partida",
   "stopping": "Deteniendo…",
   "switch": {
-    "ask": "¿Cambiar al modo Match? El mapa se reinicia.",
-    "busy": "Cambiando al modo Match…",
-    "button": "Cambiar al modo Match",
+    "ask": "¿Cambiar al modo Competitivo? El mapa se reinicia.",
+    "busy": "Cambiando al modo Competitivo…",
+    "button": "Cambiar al modo Competitivo",
     "confirm": "Cambiar y reiniciar",
-    "done": "Cambiando al modo Match. El mapa se recarga."
+    "done": "Cambiando al modo Competitivo. El mapa se recarga."
   },
-  "switchAskPlayers_one": "¿Cambiar al modo Match? El mapa se reinicia para {{count}} jugador que está en él.",
-  "switchAskPlayers_other": "¿Cambiar al modo Match? El mapa se reinicia para los {{count}} jugadores que están en él.",
-  "switchAskPlayers_many": "¿Cambiar al modo Match? El mapa se reinicia para los {{count}} jugadores que están en él.",
+  "switchAskPlayers_one": "¿Cambiar al modo Competitivo? El mapa se reinicia para {{count}} jugador que está en él.",
+  "switchAskPlayers_other": "¿Cambiar al modo Competitivo? El mapa se reinicia para los {{count}} jugadores que están en él.",
+  "switchAskPlayers_many": "¿Cambiar al modo Competitivo? El mapa se reinicia para los {{count}} jugadores que están en él.",
   "switching": "Cambiando…",
   "terrorists": "Terroristas",
   "tsPicking": "Los Terroristas ganaron la ronda de cuchillos y están eligiendo lado",

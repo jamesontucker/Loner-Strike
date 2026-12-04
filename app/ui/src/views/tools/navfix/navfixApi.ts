@@ -4,7 +4,7 @@
 import { post as postJson, ToolsError } from "../common/api";
 import { toNav, type Nav } from "../overlays";
 import type { Vec3 } from "../viewer/coords";
-import { tr, type Vars } from "../../../i18n";
+import { serverText, tr, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "navfix");
 
 /** One edit, as the app takes it. */
@@ -61,7 +61,7 @@ class FixError extends ToolsError {
 }
 
 function toState(raw: Record<string, unknown>): FixState {
-  if (typeof raw.error === "string") throw new FixError(raw.error, true);
+  if (typeof raw.error === "string") throw new FixError(serverText(raw), true);
   const nav = toNav((raw.nav ?? {}) as Record<string, unknown>);
   return { ...(raw as unknown as FixState), nav, reach: Array.isArray(raw.reach) ? (raw.reach as number[]) : [], problems: Array.isArray(raw.problems) ? (raw.problems as Problem[]) : [] };
 }
@@ -98,7 +98,7 @@ export const reloadNav = (map: string) => post(map, "reload");
 /** Starts rebuilding the bots' map knowledge for the saved nav (a setup job). */
 export async function rebuildKnowledge(map: string): Promise<string> {
   const r = await postJson<{ ok?: boolean; job?: string }>(`${base(map)}/rebuild`);
-  if (r.error || !r.job) throw new FixError(r.error ?? tx("rebuildDidntStart"));
+  if (r.error || !r.job) throw new FixError(serverText(r) || tx("rebuildDidntStart"));
   return r.job;
 }
 

@@ -148,7 +148,8 @@
     "newValue": "New value for {{name}}",
     "waitingForTheGame": "Waiting for the game… {{seconds}} s",
     "nodesLightUp": "Nodes light up as they run; the wires show the path the last flow took. Add a breakpoint (the dot on a node, or F9) to pause the world there. (A Playtest build records every node it runs: don't judge the mode's speed by it; Install makes the fast build.)",
-    "map": "Playing on {{map}}"
+    "map": "Playing on {{map}}",
+    "no": "no"
   },
   "deleteDialog": {
     "findUses": "Find uses",
@@ -557,7 +558,8 @@
     "clickOrDrag": "{{description}} (click or drag it in)",
     "addAnEventGraph": "Add an event graph (to organize: Rounds, Shop, Bots...)",
     "comesWithTheApp": "{{description}} · comes with the app (double-click or drag it in)",
-    "findMarker": "Drag onto the canvas for Find Marker"
+    "findMarker": "Drag onto the canvas for Find Marker",
+    "whereUsed": "{{name}}: {{where}}."
   },
   "nodeHelp": {
     "nodeHelp": "Node help",
@@ -584,7 +586,9 @@
     "noNodeMatches": "No node matches that.",
     "pinRun": "Run",
     "pinThen": "Then",
-    "addedName": "Added {{name}}."
+    "addedName": "Added {{name}}.",
+    "exampleName": "{{title}} example",
+    "exampleMode": "Example"
   },
   "nodes": {
     "aWholeNumber": "A whole number",
@@ -603,7 +607,13 @@
     "addAPinUp": "Add a pin (up to {{max}})",
     "thisPinWasRemoved": "This pin was removed in an update. Re-wire or delete it.",
     "lastResult": "Last: {{result}}",
-    "ran": "Ran"
+    "ran": "Ran",
+    "pinInput": "{{pin}} input",
+    "pinOutput": "{{pin}} output",
+    "flow": "Flow",
+    "value": "Value",
+    "watch": "{{pin}}: {{value}}",
+    "range": "{{min}} to {{max}}"
   },
   "palette": {
     "addANode": "Add a node",
@@ -1116,7 +1126,9 @@
     "enumName": "{{name}} (enum)",
     "structName": "{{name}} (struct)",
     "array": "Array of",
-    "map": "Map from"
+    "map": "Map from",
+    "to": "to",
+    "gone": "{{type}} (gone)"
   },
   "versionHistory": {
     "versionHistory": "Version history",
@@ -1167,7 +1179,10 @@
     "edited": "Edited {{date}}",
     "moreForName": "More for {{name}}",
     "nodes_one": "{{count}} node",
-    "nodes_other": "{{count}} nodes"
+    "nodes_other": "{{count}} nodes",
+    "countAll_one": "{{count}} mode",
+    "countAll_other": "{{count}} modes",
+    "countShown": "{{shown}} of {{count}}"
   },
   "count": {
     "warnings_one": "{{count}} warning",
@@ -1206,7 +1221,10 @@
     "map": "Map of {{key}} to {{type}}",
     "switch": "Switch on {{name}}",
     "thenN": "Then {{n}}",
-    "outN": "Out {{n}}"
+    "outN": "Out {{n}}",
+    "enum": "Enum",
+    "struct": "Struct",
+    "default": "Default"
   },
   "curves": {
     "ease": {
@@ -1355,7 +1373,14 @@
     "damagedFile": "That graph file is damaged ({{where}}: {{why}}).",
     "cantPromote": "That pin can't be a variable (flow pins and pins of any type can't).",
     "localMade": "Local variable “{{name}}” made and wired in.",
-    "variableMade": "Variable “{{name}}” made and wired in."
+    "variableMade": "Variable “{{name}}” made and wired in.",
+    "wireSameNode": "A wire can't go back into the same node.",
+    "wireOtherGraph": "A wire can't go from one graph to another.",
+    "wireCarriesNothing": "A wire there carries nothing yet (a reroute with nothing in it): wire it up first.",
+    "refreshNoNode": "{{type}}: this app doesn't have that node",
+    "refreshWire": "{{node}}: a wire to {{pin}}, which was removed",
+    "refreshSetting": "{{node}}: a value for {{setting}}, which was removed",
+    "refreshOlder": "{{node}} is from an older version ({{newer}} does it now)"
   },
   "tables": {
     "addedRows_one": "Added {{count}} row",
@@ -1386,5 +1411,38 @@
     "valuesNeeded_one": "{{count}} value, {{needed}} needed ({{columns}})",
     "valuesNeeded_other": "{{count}} values, {{needed}} needed ({{columns}})",
     "cellWhy": "{{name}} {{why}}"
+  },
+  "defaults": {
+    "pureFunction": "Pure Function",
+    "newFunction": "New Function",
+    "newMacro": "New Macro",
+    "in": "In",
+    "out": "Out",
+    "inN": "In {{number}}",
+    "outN": "Out {{number}}",
+    "newStruct": "New Struct",
+    "value": "Value",
+    "valueN": "Value {{number}}",
+    "newEnum": "New Enum",
+    "first": "First",
+    "second": "Second",
+    "graph": "Graph",
+    "myEvent": "My Event",
+    "timeline": "Timeline",
+    "marker": "Marker {{number}}",
+    "comment": "Comment",
+    "local": "Local {{number}}",
+    "variable": "Variable {{number}}",
+    "category": "General",
+    "newTable": "New Table",
+    "key": "Key",
+    "column": "Column",
+    "firstRow": "first",
+    "track": {
+      "value": "Value {{number}}",
+      "position": "Position {{number}}",
+      "color": "Color {{number}}",
+      "event": "Event {{number}}"
+    }
   }
 }

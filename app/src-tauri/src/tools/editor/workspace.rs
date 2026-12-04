@@ -493,7 +493,7 @@ fn reveal(p: &Path) -> Result<(), String> {
     let r = std::process::Command::new("explorer").arg(format!("/select,{}", p.display())).spawn().map(crate::sys::reap);
     #[cfg(not(any(target_os = "macos", windows)))]
     let r = std::process::Command::new("xdg-open").arg(p.parent().unwrap_or(p)).spawn().map(crate::sys::reap);
-    r.map_err(|_| "Couldn't show the file.".to_string())
+    r.map_err(|_| crate::i18n::Msg::new("tools.editor.workspace.couldntShowFile", "Couldn't show the file.").en())
 }
 
 fn open_with_system(p: &Path) -> Result<(), String> {
@@ -503,7 +503,7 @@ fn open_with_system(p: &Path) -> Result<(), String> {
     let r = std::process::Command::new("explorer").arg(p).spawn().map(crate::sys::reap);
     #[cfg(not(any(target_os = "macos", windows)))]
     let r = std::process::Command::new("xdg-open").arg(p).spawn().map(crate::sys::reap);
-    r.map_err(|_| "Couldn't open the file.".to_string())
+    r.map_err(|_| crate::i18n::Msg::new("tools.editor.workspace.couldntOpenFile", "Couldn't open the file.").en())
 }
 
 /// A new file name: same extension, no folders, nothing odd.
@@ -512,12 +512,12 @@ pub fn safe_rename(old: &Path, name: &str) -> Result<PathBuf, String> {
     let ext = old.extension().map(|e| e.to_string_lossy().to_string()).unwrap_or_default();
     let base = name.strip_suffix(&format!(".{ext}")).unwrap_or(name);
     if base.is_empty() || base.len() > 64 || base.starts_with('.') || base.chars().any(|c| matches!(c, '/' | '\\' | ':' | '*' | '?' | '"' | '<' | '>' | '|') || c.is_control()) {
-        return Err("Use a plain name: letters, digits, spaces, - and _ (no slashes).".into());
+        return Err(crate::i18n::Msg::new("tools.editor.workspace.usePlainNameLetters", "Use a plain name: letters, digits, spaces, - and _ (no slashes).").en().into());
     }
-    let dir = old.parent().ok_or("That file can't be renamed.")?;
+    let dir = old.parent().ok_or_else(|| crate::i18n::Msg::new("tools.editor.workspace.fileCantRenamed", "That file can't be renamed.").en())?;
     let new = if ext.is_empty() { dir.join(base) } else { dir.join(format!("{base}.{ext}")) };
     if new.exists() {
-        return Err("There's already a file with that name.".into());
+        return Err(crate::i18n::Msg::new("tools.editor.workspace.theresAlreadyFileName", "There's already a file with that name.").en().into());
     }
     Ok(new)
 }
@@ -531,19 +531,19 @@ async fn api_project_action(State(st): State<Shared>, Extension(ed): Extension<E
     blocking(move || {
         let (rows, _) = collect(&st2, &ed)?;
         let want = PathBuf::from(&req.path);
-        let r = rows.iter().find(|r| r.path.as_ref() == Some(&want)).cloned().ok_or("That file isn't one of this map's files.")?;
-        let path = r.path.clone().ok_or("That file isn't one of this map's files.")?;
+        let r = rows.iter().find(|r| r.path.as_ref() == Some(&want)).cloned().ok_or_else(|| crate::i18n::Msg::new("tools.editor.workspace.fileIsntOneMaps", "That file isn't one of this map's files.").en())?;
+        let path = r.path.clone().ok_or_else(|| crate::i18n::Msg::new("tools.editor.workspace.fileIsntOneMaps", "That file isn't one of this map's files.").en())?;
         match req.action.as_str() {
             "reveal" => {
                 if !path.exists() {
-                    return Err("That file isn't there.".into());
+                    return Err(crate::i18n::Msg::new("tools.editor.workspace.fileIsntThere", "That file isn't there.").en().into());
                 }
                 reveal(&path)?;
                 Ok(json!({"done": true}))
             }
             "open" => {
                 if !path.is_file() {
-                    return Err("That file isn't there.".into());
+                    return Err(crate::i18n::Msg::new("tools.editor.workspace.fileIsntThere", "That file isn't there.").en().into());
                 }
                 let ext = path.extension().map(|e| e.to_string_lossy().to_ascii_lowercase()).unwrap_or_default();
                 if (ext == "rmf" || ext == "jmf") && r.kind != Kind::Project {
@@ -563,10 +563,10 @@ async fn api_project_action(State(st): State<Shared>, Extension(ed): Extension<E
             }
             "rename" => {
                 if !matches!(r.kind, Kind::Project | Kind::Mine) {
-                    return Err("Only files in the project's folder can be renamed here.".into());
+                    return Err(crate::i18n::Msg::new("tools.editor.workspace.onlyFilesProjectsFolder", "Only files in the project's folder can be renamed here.").en().into());
                 }
                 let new = safe_rename(&path, &req.name)?;
-                std::fs::rename(&path, &new).map_err(|_| "Couldn't rename it. Is it open somewhere else?".to_string())?;
+                std::fs::rename(&path, &new).map_err(|_| crate::i18n::Msg::new("tools.editor.workspace.couldntRenameOpenSomewhere", "Couldn't rename it. Is it open somewhere else?").en())?;
                 // renaming the open project: keep saving to the new name
                 let mut g = ed.lock();
                 let mut state = Value::Null;
@@ -582,16 +582,16 @@ async fn api_project_action(State(st): State<Shared>, Extension(ed): Extension<E
             }
             "delete" => {
                 if !matches!(r.kind, Kind::Mine | Kind::Output) {
-                    return Err("That file can't be deleted from here.".into());
+                    return Err(crate::i18n::Msg::new("tools.editor.workspace.fileCantDeletedHere", "That file can't be deleted from here.").en().into());
                 }
                 // not gone for good: moved into the editor's "deleted" folder
                 let bin = ed.dir.join("deleted");
-                std::fs::create_dir_all(&bin).map_err(|_| "Couldn't delete it.".to_string())?;
+                std::fs::create_dir_all(&bin).map_err(|_| crate::i18n::Msg::new("tools.editor.workspace.couldntDelete", "Couldn't delete it.").en())?;
                 let secs = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0);
                 let dest = bin.join(format!("{secs}-{}", path.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default()));
                 if std::fs::rename(&path, &dest).is_err() {
-                    std::fs::copy(&path, &dest).map_err(|_| "Couldn't delete it.".to_string())?;
-                    std::fs::remove_file(&path).map_err(|_| "Couldn't delete it. Is it open somewhere else?".to_string())?;
+                    std::fs::copy(&path, &dest).map_err(|_| crate::i18n::Msg::new("tools.editor.workspace.couldntDelete", "Couldn't delete it.").en())?;
+                    std::fs::remove_file(&path).map_err(|_| crate::i18n::Msg::new("tools.editor.workspace.couldntDeleteOpenSomewhere", "Couldn't delete it. Is it open somewhere else?").en())?;
                 }
                 Ok(json!({"deleted": true, "keptIn": bin.to_string_lossy()}))
             }
@@ -684,17 +684,17 @@ pub fn find_wads(doc: &mut MapDocument, dirs: &[PathBuf]) -> String {
 }
 
 fn read_other(path: &Path) -> Result<crate::editor::rmf::Imported, String> {
-    let len = std::fs::metadata(path).map_err(|_| "That file couldn't be opened.".to_string())?.len();
+    let len = std::fs::metadata(path).map_err(|_| crate::i18n::Msg::new("tools.editor.thatFileCouldntBeOpened", "That file couldn't be opened.").en())?.len();
     if len > super::MAX_FILE {
-        return Err("That file is too big to be a map (over 64 MB).".into());
+        return Err(crate::i18n::Msg::new("tools.editor.workspace.fileTooBigMap", "That file is too big to be a map (over 64 MB).").en().into());
     }
-    let bytes = std::fs::read(path).map_err(|_| "That file couldn't be read.".to_string())?;
+    let bytes = std::fs::read(path).map_err(|_| crate::i18n::Msg::new("tools.editor.thatFileCouldntBeRead", "That file couldn't be read.").en())?;
     if bytes.starts_with(b"JHMF") {
         crate::editor::rmf::read_jmf(&bytes)
     } else if bytes.len() > 7 && &bytes[4..7] == b"RMF" {
         crate::editor::rmf::read_rmf(&bytes)
     } else {
-        Err("That isn't a Hammer .rmf or J.A.C.K. .jmf file.".into())
+        Err(crate::i18n::Msg::new("tools.editor.workspace.isntHammerRmfJ", "That isn't a Hammer .rmf or J.A.C.K. .jmf file.").en().into())
     }
 }
 
@@ -717,7 +717,7 @@ async fn api_import_other(State(st): State<Shared>, Extension(ed): Extension<Ed>
                 let Some(picked) = app.dialog().file().set_title("Import a Hammer or J.A.C.K. map").add_filter("Hammer / J.A.C.K. map", &["rmf", "jmf"]).blocking_pick_file() else {
                     return Ok(json!({"cancelled": true}));
                 };
-                picked.into_path().map_err(|_| "That file can't be used.".to_string())?
+                picked.into_path().map_err(|_| crate::i18n::Msg::new("tools.editor.fileCantUsed", "That file can't be used.").en())?
             }
         };
         let im = import_other(&path, &dirs)?;

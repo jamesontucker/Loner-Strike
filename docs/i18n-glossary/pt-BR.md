@@ -94,11 +94,11 @@ what a dictionary says.
 | host / hosting | hospedar / hospedagem; "criar o servidor" | "a game you host" = um jogo hospedado por você |
 | setup / set up | instalação / configurar | "Run full setup" = Rodar instalação completa |
 | mods | mods | page name "Mods" |
-| add-ons | add-ons | page name "Add-ons" |
+| add-ons | complementos | page name "Complementos" (2026-12-03) |
 | Rules (page) | Regras | match settings |
 | Fun & effects | Diversão e efeitos; sidebar "Diversão" | |
 | settings | configurações | page name "Configurações" |
-| preset | preset | |
+| preset | predefinição (a) | "Predefinições"; map presets = predefinições de mapa; files keep their names (mappresets.ini) |
 | admin | admin | roles: Dono, Admin, Moderador, VIP |
 | moderation | moderação | |
 | ban / kick / mute | banir / kickar / mutar; noun ban, kick, mute | "kickar" is what BR admins say |
@@ -106,8 +106,8 @@ what a dictionary says.
 | rotation | rotação (de mapas) | |
 | Tools | Ferramentas | page name |
 | editor | editor | |
-| Studio / Game Mode Studio | Studio / Game Mode Studio | name, keep |
-| Game Mode Menu | Game Mode Menu (menu do jogo) | name of in-game menu, keep; F3 |
+| Studio / Game Mode Studio | Estúdio / Estúdio de modos | translated 2026-12-03 (feature-names.md) |
+| Game Mode Menu | Menu de modos | in-game menu (F3); translated 2026-12-03 |
 | nav / nav file | nav / arquivo .nav | "ensinar o mapa aos bots" = learn a map |
 | learn (a map) | aprender | Re-learn = Reaprender |
 | waypoint | waypoint | |
@@ -262,8 +262,8 @@ Das antigas (Old-timers), Veteranos, Concentrados (Locked in), Deuses, Hackers.
 | remix | remix | "fazer remix" / "ganhar remix" |
 | screenshot | captura de tela | |
 | file picker | seletor de arquivos | save dialog = janela de salvar |
-| creature / Creature Studio | criatura / Creature Studio | |
-| graph (Studio) / node | grafo / node | Timeline, Tick, Update stay |
+| creature / Creature Studio | criatura / Estúdio de criaturas | |
+| graph (Studio) / node | grafo / node | Tick, Update stay; Timeline = Linha do tempo |
 | brush, face, entity, key, classname | brush, face, entidade, key, classname | mapping terms |
 | texture, grid, prefab, visgroup, WAD | textura, grid, prefab, visgroup, WAD | |
 | corner / vertex | vértice | |
@@ -271,7 +271,7 @@ Das antigas (Old-timers), Veteranos, Concentrados (Locked in), Deuses, Hackers.
 | area (nav) / place name | área / nome de lugar | |
 | nav fixer / map knowledge | corretor de nav / conhecimento do mapa | |
 | status page / visit counter | página de status / contador de visitas | |
-| My plugins | Meus plugins | Plugin Studio folder |
+| My plugins | Meus plugins | Estúdio de plugins folder |
 | Backups & defaults | Backups e padrões | settings section |
 
 ## Map editor (editor namespace)
@@ -318,7 +318,7 @@ Das antigas (Old-timers), Veteranos, Concentrados (Locked in), Deuses, Hackers.
 
 | English | pt-BR | Notes |
 |---|---|---|
-| tool names | Editor de mapas, Game Mode Studio, Creature Studio, Plugin Studio, Doutor de mapas, Simulador de mapas, Corretor de nav, Callouts, Criador de radar, Mira e config, Perfis dos bots, Criador de spray, Visualizador de mapas, Replay, Demos, Texturas e modelos, Comunidade | registry.*.label; same words everywhere |
+| tool names | Editor de mapas, Estúdio de modos, Estúdio de criaturas, Estúdio de plugins, Doutor de mapas, Simulador de mapas, Corretor de nav, Callouts, Criador de radar, Mira e config, Perfis dos bots, Criador de spray, Visualizador de mapas, Replay, Demos, Texturas e modelos, Comunidade | registry.*.label; same words everywhere |
 | Tool groups | Criar, Ferramentas de mapa, Personalizar, Assistir e inspecionar, Compartilhar | |
 | node / pin / wire / flow | node / pin / fio / fluxo | flow pins = pins de fluxo |
 | Event Graph / graph | Event Graph / grafo | event graph lowercase = event graph |
@@ -327,7 +327,7 @@ Das antigas (Old-timers), Veteranos, Concentrados (Locked in), Deuses, Hackers.
 | variable / local variable / scope | variável / variável local / escopo | |
 | struct / enum / array / map (collection) | struct / enum / array / map | "Array de", "Map de {{key}} para {{type}}" |
 | data table / key column | tabela de dados / coluna-chave | |
-| Timeline / track / lane / key (keyframe) | Timeline / trilha / faixa / key | tangent = tangente; Ease In/Out stay |
+| Timeline / track / lane / key (keyframe) | Linha do tempo (a) / trilha / faixa / key | tangent = tangente; Ease In/Out stay |
 | Promote to Variable / Collapse to Function | Promover para variável / Recolher em Função | |
 | Context Sensitive | Sensível ao contexto | |
 | snippet / reroute / breakpoint / comment | snippet / reroute / breakpoint / comentário | |
@@ -521,7 +521,7 @@ text a node, pin, setting or choice is named in straight double quotes as transl
   entity slots…) stay English (runtime text).
 - **Subject + action titles** (Bot Go To, Creature Hold, NPC Move To, Hostage Follow): "X: verbo" ("Bot: ir
   para", "Criatura: segurar posição", "NPC: parar", "Refém: seguir"), quoted the same way in help.
-- Animations and Timelines aren't sounds: an animation "roda", a Timeline "é reproduzida" (pin "Reproduzir");
+- Animations and Timelines aren't sounds: an animation "roda", a Linha do tempo "é reproduzida" (pin "Reproduzir");
   "tocar" only for sounds and music. Demos "rodam". Loop Sound / sound loop = "Som em loop"; Trigger Volume =
   "Trigger volume"; Reset on death = "Voltar ao normal na morte"; Clear Timer = "Cancelar timer".
 - **Mode words**: role (in a mode: traitor, medic) "papel" (not "cargo", which is server
@@ -582,3 +582,47 @@ text a node, pin, setting or choice is named in straight double quotes as transl
 - "does more than its own game" (risky modes) = "vai além do próprio modo de jogo".
 - "a random N of them" = "sorteia N delas"; the Studio type Any = "Qualquer" (not "Qualquer
   coisa"); kits.marks = "Marcador".
+
+## Feature names (2026-12-03)
+
+Follows docs/i18n-glossary/feature-names.md; it replaces every older line above that kept these in English.
+
+| English | pt-BR |
+|---|---|
+| Game Mode Studio / Studio | Estúdio de modos / Estúdio |
+| Creature Studio / Plugin Studio | Estúdio de criaturas / Estúdio de plugins |
+| Game Mode Menu (in game) | Menu de modos (`\yMenu de modos \d> ...`) |
+| Tools | Ferramentas |
+| Map viewer / Radar maker / Spray maker / Nav fixer | Visualizador de mapas / Criador de radar / Criador de spray / Corretor de nav |
+| Crosshair & config | Mira e config |
+| Timeline (Studio) | Linha do tempo (pl. Linhas do tempo; node title "Linha do tempo: {{name}}") |
+| Custom Event | Evento personalizado |
+| Community | Comunidade |
+| Add-ons | Complementos (sing. complemento) |
+| Presets | Predefinições (a predefinição) |
+| Badges | Selos |
+
+Kept in English, and why:
+
+- **Replay**: what Brazilian players call it; the old "Rever" read like a verb.
+- **demo / demos**: the word BR players use (a demo, feminine).
+- **kit**: a Portuguese word already (kit de desarme, kit de modo).
+- **Callouts**: guides say "callouts da Mirage".
+- **Beta**: universal.
+
+Mode names: kept Deathmatch, Gun Game (Solo), Zombie Plague (Advanced), Zombie Escape, Surf, Warcraft 3,
+Paintball, Kreedz, Deathrun, Jailbreak, Base Builder, SoccerJam, SuperHero, Battle Royale, Scoutz & Knivez.
+Translated: Clássico, Todos contra todos, Gun Game (Times), Partida (5v5), Arena de faca, Só pistola, Só Deagle,
+Só AWP, Guerra de granadas, Esconde-esconde, Kreedz (escalada), Diversão, Corrida, Última resistência (a),
+Battle Royale: Duplas / Esquadrões (Free Fire / Fortnite BR words; the in-game mechanics keep "squad", "/squad").
+Built-in presets: Competitivo 5v5, Caos arcade, Duelo de sniper, Faca na Lua, Noite zumbi, Sessão de surf, Treino
+tranquilo. Add-on "Roll the Dice" = Role o dado (rtd).
+
+Bot-order examples (misc botCommands.lines): "vamo b, rush a, split a, todo mundo mid, fake b, recua, olha o
+flanco, me segue, me troca, vem cá, espera aqui"; "eco, force, full buy, alguém me compra uma awp, dropa uma ak,
+me passa a bomba"; "flash pra mim, smoke no meio, taca HE neles"; "dois no long, awp no meio, tão todos no b";
+"planta no b, vai desarmar, cadê a bomba"; "grana?, qual arma?, hp?, quem tá de awp?, tão de eco?"; "pula, spam
+de agachar, spraya aquela parede".
+
+Creature summary (creatures:summary.*): built on "Criatura" so every adjective is feminine: "Criatura resistente
+(máquina), rápida, ataca quem chega perto (bate 20 uma vez por segundo); guarda o seu ponto (300 unidades)…".

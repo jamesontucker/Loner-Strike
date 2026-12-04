@@ -48,7 +48,7 @@ one country.
 | English | es | Notes |
 |---|---|---|
 | round | ronda | "ronda" is what both regions say; "round" also heard, but use ronda |
-| match | partida | a game/match; "Match mode" = modo Match (the 5v5 mode's name) |
+| match | partida | a game/match; the 5v5 mode is "Competitivo (5v5)", "Match mode" = modo Competitivo (2026-12-03) |
 | game (the running session) | partida | "start a game" = empezar una partida; the program is "el juego" |
 | map | mapa | map names never translated |
 | game mode / mode | modo de juego / modo | |
@@ -134,17 +134,17 @@ one country.
 | host / hosting | hostear / hosting | "a game you host" = una partida que hosteas |
 | set up / setup | instalar / instalación | "Set it up" = Instalarlo; "Run full setup" = Ejecutar instalación completa |
 | Mods (page) | Mods | |
-| Add-ons (page) | Add-ons | |
+| Add-ons (page) | Complementos | add-on = complemento (2026-12-03) |
 | Rules (page) | Reglas | |
 | Fun & effects | Diversión y efectos; sidebar "Diversión" | |
 | Settings (page) | Configuración | also "setting" = opción; "settings" (of a mode) = configuración |
-| preset | preset | |
+| preset | preajuste | Presets = Preajustes, also in game (2026-12-03) |
 | Moderation | Moderación | |
 | Stats | Estadísticas | |
 | Tools | Herramientas | |
 | editor | editor | |
-| Studio / Game Mode Studio | Studio / Game Mode Studio | keep |
-| Game Mode Menu | Game Mode Menu | keep (F3) |
+| Studio / Game Mode Studio | Estudio / Estudio de modos | translated 2026-12-03: "el Estudio de modos", "del Estudio de modos" |
+| Game Mode Menu | Menú de modos | F3; "el Menú de modos"; in-game titles `\yMenú de modos \d> ...` (2026-12-03) |
 | nav | nav / archivo .nav | |
 | learn / teach (a map) | aprender / enseñar | Re-learn = Volver a aprender |
 | hint, waypoint, sprite | hint, waypoint, sprite | |
@@ -235,11 +235,14 @@ Hackers.
 
 ## Mode names
 
-Kept as the community says them: Clásico, Deathmatch, Free for all (FFA), Jailbreak, Surf,
-Match (5v5), Last Stand, Battle Royale (Dúos, Escuadrones), Scoutz & Knivez, Grenade War,
-Zombie Plague, Deathrun, Base Builder. Translated: Diversión (Fun), Carreras (Racing),
-Arena de cuchillos (Knife arena), Solo AWP / Solo Deagle / Solo pistolas / Solo cuchillos,
-Sonidos de Quake (Quake sounds; the announcer lines stay English).
+Updated 2026-12-03 (feature-names.md rule: worldwide names stay, descriptive names are
+translated). Kept: Deathmatch, Gun Game, Zombie Plague (Advanced), Zombie Escape, Surf,
+Warcraft 3, Paintball, Kreedz, Deathrun, Jailbreak, Base Builder, SoccerJam, SuperHero,
+Battle Royale, Scoutz & Knivez. Translated: Clásico, Todos contra todos (Free for all),
+Gun Game (Equipos) / Gun Game (Solo), Competitivo (5v5) (Match; "modo Competitivo"),
+Arena de cuchillos, Solo pistolas, Solo Deagle, Solo AWP, Guerra de granadas, Escondidas
+(Hide and Seek), Kreedz (escalada), Diversión, Carreras, Última resistencia (Last Stand),
+Battle Royale: Dúos / Escuadrones, Sonidos de Quake (the announcer lines stay English).
 
 ## Servers, sharing and moderation
 
@@ -311,8 +314,8 @@ Sonidos de Quake (Quake sounds; the announcer lines stay English).
 | unpack / unpacker | descomprimir / descompresor | |
 | package (community) | paquete | |
 | remix | remix / remixar | |
-| creature / NPC | criatura / NPC | Creature Studio, Plugin Studio kept |
-| graph (Studio) | grafo | Timeline, Tick, Update node names kept |
+| creature / NPC | criatura / NPC | Estudio de criaturas, Estudio de plugins |
+| graph (Studio) | grafo | Timeline = Línea de tiempo (feminine); Tick, Update stay |
 | map kit | kit de mapas | |
 | screenshot | captura | |
 | source (.sma / editable) | código fuente | |
@@ -371,8 +374,8 @@ Sonidos de Quake (Quake sounds; the announcer lines stay English).
 | Nav fixer / Radar maker / Spray maker | Reparador de nav / Creador de radar / Creador de sprays | tool names |
 | Callouts (tool) | Calls | "Has callouts" = Tiene calls |
 | Crosshair & config / Bot people | Mira y config / Personas de los bots | tool names |
-| Textures & models / Replay / Demos / Community | Texturas y modelos / Replay / Demos / Comunidad | |
-| Game Mode Studio, Creature Studio, Plugin Studio | kept | "studios" lowercase in running text |
+| Textures & models / Replay / Demos / Community | Texturas y modelos / Repetición / Demos / Comunidad | "ver en Repetición"; replays = repeticiones |
+| Game Mode Studio, Creature Studio, Plugin Studio | Estudio de modos, Estudio de criaturas, Estudio de plugins | short: el Estudio |
 | recording (Replay) | grabación | |
 | bot thoughts / trace | pensamientos de los bots / traza | |
 | History & restore / version | Historial y restauración / versión | "Loner-Strike's default" = lo predeterminado de Loner-Strike |
@@ -397,7 +400,7 @@ Sonidos de Quake (Quake sounds; the announcer lines stay English).
 | Function / Pure Function / Macro | Función / Función pura / Macro | capitalized as Blueprint names |
 | Custom Event | Evento personalizado | node titles are translated in studio/nodes.json (see "Studio node titles"); studio.json text that names a node uses that title |
 | variable / local variable / struct / enum / array / map (collection) | variable / variable local / struct / enum / array / map | "Map de {{key}} a {{type}}" keeps "map" apart from game maps |
-| data table / Timeline / track / key (keyframe) | tabla de datos / Timeline / pista / clave | |
+| data table / Timeline / track / key (keyframe) | tabla de datos / Línea de tiempo / pista / clave | "Línea de tiempo: {{name}}" |
 | snippet / library / My library / Starter library | snippet / biblioteca / Mi biblioteca / Biblioteca inicial | |
 | My mode (panel) / Details | Mi modo / Detalles | |
 | reroute point / comment | punto de desvío / comentario | |
@@ -656,3 +659,32 @@ choice is named in straight double quotes exactly as translated: "Para cada juga
 - "does more than its own game" (risky modes) = "va más allá de su propio modo de juego".
 - Studio checks = "revisiones" (also in risk.question); "a la vez", never "por vez".
 - kit marker kind (kits.marks) = "Marcador".
+
+## Feature names (2026-12-03)
+
+Row from feature-names.md, used everywhere (sidebar, Tools, sentences, server.json, Studio
+nodes, in game): Estudio de modos · Estudio (short) · Estudio de criaturas · Estudio de
+plugins · Menú de modos (in game) · Herramientas · Visor de mapas · Creador de radar ·
+Creador de sprays · Reparador de nav · Calls · Mira y config · Repetición · demo / demos ·
+Línea de tiempo · Evento personalizado · Comunidad · Complementos · Preajustes · kit ·
+Insignias · Beta.
+
+Kept in English, and why:
+- **Calls**: what Spanish-speaking CS players say ("dar las calls").
+- **demo / demos**, **kit**, **Beta**: Spanish words already (RAE); "la demo", "el kit".
+- **Roll the Dice**: the add-on's well-known plugin name (RTD), like other plugin names.
+- **Tick, Update** (Studio pin/setting names), key names, cvars, commands, map files.
+
+Bot orders (misc.json botCommands.lines): what Spanish players type in team chat, with the
+English callouts they keep: "vamos b, rush a, todos mid, b lento, fake b, retrocedan, cuiden
+el flanco, síganme, tradeame, espera aquí"; buying "eco, force, full buy, alguien cómpreme
+una awp, tírame una ak, pásame la bomba"; grenades "flashéame, smoke mid, tírales una
+granada"; calls "dos long, awp mid, están todos en b, uno short está low"; bomb "planta b,
+ve a desactivar, dónde está la bomba"; questions "dinero?, qué arma?, hp?, cuántas kills?,
+tienes chaleco?, quién tiene awp?"; fun "salta, spam de agacharse, sprayea esa pared".
+Chat lines have no opening ¿ (as players type).
+
+Bot people archetypes are short masculine nicknames as players say them: Habitual
+callado, Uno del montón, Picado (salty), Copiloto molesto (backseat gamer), Adicto a la AWP,
+Clutchero, Rata de LAN; CS slang kept: Lurker, Camper, Tryhard, Rager, Rage quitter, Coach,
+Leetspeak. Cheat names stay English (wallhack, aimbot, no recoil...).

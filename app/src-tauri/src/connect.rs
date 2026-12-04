@@ -56,7 +56,7 @@ fn open_unless_closed(port: u16, since: Option<u64>) -> Value {
         close_direct();
     }
     let result = (|| -> Result<(Ipv4Addr, bool), String> {
-        let local = local_ipv4().ok_or("This computer isn't on a network right now.")?;
+        let local = local_ipv4().ok_or_else(|| crate::i18n::Msg::new("phone.noNetwork", "This computer isn't on a network right now.").en())?;
         let mut opts = igd_next::SearchOptions::default();
         opts.timeout = Some(Duration::from_secs(4));
         let gw = igd_next::search_gateway(opts)
@@ -100,7 +100,7 @@ fn open_unless_closed(port: u16, since: Option<u64>) -> Value {
 /// can't be reached from the internet anyway (shared/CGNAT). Leases run out: call again
 /// within LEASE to keep it. Blocking.
 pub fn open_tcp(port: u16) -> Result<(Ipv4Addr, bool), String> {
-    let local = local_ipv4().ok_or("This computer isn't on a network right now.")?;
+    let local = local_ipv4().ok_or_else(|| crate::i18n::Msg::new("phone.noNetwork", "This computer isn't on a network right now.").en())?;
     let mut opts = igd_next::SearchOptions::default();
     opts.timeout = Some(Duration::from_secs(4));
     let gw = igd_next::search_gateway(opts).map_err(|_| crate::i18n::Msg::new("connect.routerDidntAnswerUpnp", "Your router didn't answer. UPnP may be turned off in its settings: forward the port yourself, or use a virtual LAN.").en())?;

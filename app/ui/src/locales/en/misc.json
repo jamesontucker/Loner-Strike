@@ -46,7 +46,9 @@
     "yes": "yes",
     "no": "no",
     "suggests": "The mode's author suggests {{min}}-{{max}}",
-    "reset": "Reset"
+    "reset": "Reset",
+    "limitsGroup": "Limits",
+    "limitHelp": "A comfort limit (default {{value}}). Higher may lag servers with many players."
   },
   "job": {
     "downloading": "Downloading {{done}} of {{total}}",
@@ -117,6 +119,15 @@
       "bomb": "The bomb",
       "questions": "Questions",
       "fun": "Just for fun"
+    },
+    "lines": {
+      "moving": "go b, rush a, split a, everyone mid, go b slow, fake b, fall back, watch flank, follow me, trade me, come here, wait here, nvm",
+      "buying": "eco, force, full buy, someone buy me an awp, drop me an ak, give me the bomb",
+      "grenades": "flash for me, flash long, smoke mid, nade them",
+      "callouts": "two long, awp mid, they're all b, bomb b, one short he's low",
+      "bomb": "plant b, plant here, go defuse, where's the bomb",
+      "questions": "money?, what gun?, hp?, how many kills?, got armor?, how many left?, where are they?, where are you?, who has awp?, are they eco?",
+      "fun": "jump, crouch spam, spray that wall"
     }
   },
   "docs": {
@@ -188,7 +199,12 @@
     "size": "{{size}} of {{max}} bytes.",
     "sizeTooLong": "{{size}} of {{max}} bytes. The game cuts off longer pages, so trim it, or host it as a web page instead.",
     "previewTitle": "Preview",
-    "sampleServer": "Friday night frags"
+    "sampleServer": "Friday night frags",
+    "starter": {
+      "greeting": "Welcome, {player}. Now playing {mode} on {map}.",
+      "rule": "No cheating, no spawn camping",
+      "rtv": "Say <b>rtv</b> to vote for a new map"
+    }
   },
   "voice": {
     "unreachable": "Couldn't reach the app.",

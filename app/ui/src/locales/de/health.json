@@ -71,7 +71,7 @@
   "botTime": "der Bot-Zeit",
   "hiddenCopy": "auf einer versteckten Kopie von „{{server}}“",
   "hiddenTemporaryServerMade": "auf einem versteckten, temporären Server aus deinem Spiel",
-  "openMapViewer": "Im Map-Viewer öffnen",
+  "openMapViewer": "Im Map-Betrachter öffnen",
   "opening": "Öffnet…",
   "pluginErrors": "Plugin-Fehler",
   "pluginsModes": "Plugins und Modi von",
@@ -172,5 +172,8 @@
     "kills": "{{map}} von oben: woher die Kills kamen",
     "unvisited": "{{map}} von oben: wo niemand hinging"
   },
-  "problems": "Probleme"
+  "problems": "Probleme",
+  "pluginErrorCount_one": "({{count}} Fehler):",
+  "pluginErrorCount_other": "({{count}} Fehler):",
+  "secs": "{{sec}} s"
 }

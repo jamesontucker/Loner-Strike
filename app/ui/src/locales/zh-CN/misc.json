@@ -46,7 +46,9 @@
     "yes": "是",
     "no": "否",
     "suggests": "模式作者建议 {{min}}-{{max}}",
-    "reset": "重置"
+    "reset": "重置",
+    "limitsGroup": "上限",
+    "limitHelp": "舒适上限（默认 {{value}}）。调高后，人多的服务器可能会卡。"
   },
   "job": {
     "downloading": "正在下载 {{done}}/{{total}}",
@@ -116,6 +118,15 @@
       "bomb": "C4",
       "questions": "提问",
       "fun": "纯属娱乐"
+    },
+    "lines": {
+      "moving": "去B，rush a，分A，全体中路，慢摸B，假打B，撤，看后路，跟我，补我枪，过来，在这等，算了",
+      "buying": "eco，强起，起全甲，谁给我起把大狙，扔把AK给我，包给我",
+      "grenades": "给我闪，闪A大，中路封烟，雷他们",
+      "callouts": "A大两个，中路有狙，全在B，包在B，小道一个残血",
+      "bomb": "下B，这里下包，去拆包，包在哪",
+      "questions": "多少钱？，什么枪？，多少血？，杀了几个？，有甲吗？，还剩几个？，人在哪？，你在哪？，谁有狙？，他们eco吗？",
+      "fun": "跳，狂蹲，往墙上喷漆"
     }
   },
   "docs": {
@@ -123,7 +134,7 @@
     "docs": "在浏览器里打开关于{{what}}的文档",
     "referenceLabel": "参考",
     "docsLabel": "文档",
-    "referenceStudio": "Game Mode Studio 的所有节点",
+    "referenceStudio": "游戏模式工作室的所有节点",
     "referenceEditor": "地图编辑器的工具和按键（以及实体）"
   },
   "discord": {
@@ -186,7 +197,12 @@
     "size": "{{size}} / {{max}} 字节。",
     "sizeTooLong": "{{size}} / {{max}} 字节。游戏会截断更长的页面，请删减一些，或者改成托管网页。",
     "previewTitle": "预览",
-    "sampleServer": "周五夜战"
+    "sampleServer": "周五夜战",
+    "starter": {
+      "greeting": "欢迎你，{player}。正在 {map} 上玩 {mode}。",
+      "rule": "禁止开挂，禁止堵出生点",
+      "rtv": "输入 <b>rtv</b> 投票换图"
+    }
   },
   "voice": {
     "unreachable": "无法连接到应用。",
@@ -315,13 +331,13 @@
     "difficultyTitle": "难度",
     "styleTitle": "机器人风格",
     "you": "你",
-    "recordInfo": "把你看到的画面录成 demo 文件，保存在游戏文件夹里。要观看，打开游戏控制台，输入 viewdemo 加文件名。",
+    "recordInfo": "把你看到的画面录成录像文件，保存在游戏文件夹里。要观看，打开游戏控制台，输入 viewdemo 加文件名。",
     "stoppingRec": "正在停止录制…",
     "startingRec": "正在开始录制…",
     "announce": "公告",
     "stopRec": "● 停止录制",
     "stopRecPlain": "停止录制",
-    "record": "录制 demo",
+    "record": "录制录像",
     "more2": "更多",
     "chooseMap": "选择地图",
     "changeMapBtn": "换图",

@@ -163,7 +163,7 @@ pub fn probe(r: &RemoteInfo) -> Result<(String, bool, String), String> {
     let s = connect(&first)?;
     // it answers now: the next real connection tries straight away
     forget_down(r);
-    let fp = fingerprint(&s).ok_or("The server didn't identify itself.")?;
+    let fp = fingerprint(&s).ok_or_else(|| crate::i18n::Msg::new("remote.serverDidntIdentifyItself", "The server didn't identify itself.").en())?;
     let known = in_known_hosts(&s, r);
     let mut arch = String::new();
     let mut ch = s.channel_session().map_err(|e| e.to_string())?;
@@ -177,7 +177,7 @@ pub fn probe(r: &RemoteInfo) -> Result<(String, bool, String), String> {
 /// record for it (~/.ssh/known_hosts) and what the app saved the first time.
 fn check_identity(s: &Session, r: &RemoteInfo) -> Result<(), String> {
     const CHANGED: &str = "The server's identity has changed since this computer last connected, so the app won't connect. If you rebuilt the machine, run ssh-keygen -R with its address, then delete this server in Loner-Strike and make it again with New server. Otherwise don't connect: someone may be intercepting the connection.";
-    let (key, _) = s.host_key().ok_or("The server didn't identify itself.")?;
+    let (key, _) = s.host_key().ok_or_else(|| crate::i18n::Msg::new("remote.serverDidntIdentifyItself", "The server didn't identify itself.").en())?;
     if let Some(kh) = dirs::home_dir().and_then(|home| known_hosts(s, &home)) {
         if let ssh2::CheckResult::Mismatch = kh.check_port(&r.host, r.ssh_port, key) {
             return Err(CHANGED.into());
@@ -197,7 +197,7 @@ fn check_identity(s: &Session, r: &RemoteInfo) -> Result<(), String> {
 /// Only for a machine whose identity was confirmed (r.host_key): the probe before
 /// setup uses its own connection that's never kept. `quick`: the quick checks' session.
 fn session(r: &RemoteInfo, quick: bool) -> Result<Arc<Mutex<Session>>, String> {
-    let expected = r.host_key.clone().ok_or("The server's identity hasn't been confirmed.")?;
+    let expected = r.host_key.clone().ok_or_else(|| crate::i18n::Msg::new("remote.serversIdentityHasntBeen", "The server's identity hasn't been confirmed.").en())?;
     let key = session_key(r, quick);
     if let Some((s, fp)) = SESSIONS.lock().unwrap().as_ref().and_then(|m| m.get(&key).cloned()) {
         if fp == expected {
@@ -220,7 +220,7 @@ fn session(r: &RemoteInfo, quick: bool) -> Result<Arc<Mutex<Session>>, String> {
         }
     };
     forget_down(r);
-    let fp = fingerprint(&s).ok_or("The server didn't identify itself.")?;
+    let fp = fingerprint(&s).ok_or_else(|| crate::i18n::Msg::new("remote.serverDidntIdentifyItself", "The server didn't identify itself.").en())?;
     let mut all = SESSIONS.lock().unwrap();
     let all = all.get_or_insert_with(HashMap::new);
     // another thread may have connected meanwhile: use one session per machine
@@ -1720,7 +1720,7 @@ du -sm "$HOME/loner-strike/servers/{id}" 2>/dev/null | awk '{{print "server_mb="
 pub fn logs_now(r: &RemoteInfo, id: &str, game: &str) -> Result<(), String> {
     let (have, _) = exec_quick(r, "[ -x /usr/local/sbin/lonerstrike-logs ]")?;
     if have != 0 {
-        let sh = setup_stage("security").ok_or("The app's setup script is missing a part.")?;
+        let sh = setup_stage("security").ok_or_else(|| crate::i18n::Msg::new("remote.appsSetupScriptMissing", "The app's setup script is missing a part.").en())?;
         exec_stream(r, &format!("{} bash -s", setup_env(id, game)), sh.as_bytes(), |_| {})?;
     }
     // (as the servers' own user, the one the app logs in as: never root)

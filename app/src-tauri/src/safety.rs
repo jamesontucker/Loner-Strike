@@ -243,7 +243,7 @@ impl Store {
     }
 
     fn write_index(&self, key: &str, ix: &Index) -> Result<(), String> {
-        crate::sys::write_atomic(&self.dir(key).join("index.json"), serde_json::to_string_pretty(ix).unwrap_or_default().as_bytes()).map_err(|e| format!("Couldn't keep a copy ({e})."))
+        crate::sys::write_atomic(&self.dir(key).join("index.json"), serde_json::to_string_pretty(ix).unwrap_or_default().as_bytes()).map_err(|e| crate::i18n::Msg::new("safety.couldntKeepCopy", "Couldn't keep a copy ({{reason}}).").arg("reason", &e).en())
     }
 
     fn next_seq(last: &mut u64) -> u64 {
@@ -272,7 +272,7 @@ impl Store {
                 let h = sha(&bytes);
                 let blob = self.dir(&key).join("blobs").join(&h);
                 if !blob.is_file() {
-                    crate::sys::write_atomic(&blob, &bytes).map_err(|e| format!("Couldn't keep a copy ({e})."))?;
+                    crate::sys::write_atomic(&blob, &bytes).map_err(|e| crate::i18n::Msg::new("safety.couldntKeepCopy", "Couldn't keep a copy ({{reason}}).").arg("reason", &e).en())?;
                 }
                 v.size = bytes.len() as u64;
                 v.sha = Some(h);
@@ -337,10 +337,10 @@ impl Store {
         if !v.existed {
             return Ok(None);
         }
-        let h = v.sha.as_deref().ok_or("That version was too big to keep a copy of.")?;
+        let h = v.sha.as_deref().ok_or_else(|| crate::i18n::Msg::new("safety.versionWasTooBig", "That version was too big to keep a copy of.").en())?;
         let b = std::fs::read(self.dir(key).join("blobs").join(h)).map_err(|_| GONE.to_string())?;
         if sha(&b) != h {
-            return Err("That kept copy is damaged, so it can't be put back.".into());
+            return Err(crate::i18n::Msg::new("safety.keptCopyDamagedSo", "That kept copy is damaged, so it can't be put back.").en().into());
         }
         Ok(Some(b))
     }
@@ -373,7 +373,7 @@ impl Store {
             done.push(ix.rel.clone());
         }
         if done.is_empty() {
-            return Err("There's nothing to undo any more.".into());
+            return Err(crate::i18n::Msg::new("safety.theresNothingUndoAny", "There's nothing to undo any more.").en().into());
         }
         Ok(done)
     }
@@ -682,7 +682,7 @@ fn forbidden() -> Response {
 }
 
 async fn blocking(f: impl FnOnce() -> Result<Value, String> + Send + 'static) -> Response {
-    answer(tokio::task::spawn_blocking(f).await.unwrap_or_else(|_| Err("Loner-Strike hit an internal error with its backups. Try again.".into())))
+    answer(tokio::task::spawn_blocking(f).await.unwrap_or_else(|_| Err(crate::i18n::Msg::new("safety.lonerStrikeHitInternal", "Loner-Strike hit an internal error with its backups. Try again.").en().into())))
 }
 
 /// The store, with the player's game registered (the dev server sets the game without set_game).
@@ -853,9 +853,9 @@ async fn api_defaults(State(st): State<Shared>, h: HeaderMap, Json(r): Json<Defa
                 match crate::setup::record::inside(&g.dir, &format!("{GM}{rel}")) {
                     Some(p) => match shipped(res, &p) {
                         Some(b) => s.save("Defaults", "Restored Loner-Strike's default", &p, &b).map(|_| rel.to_string()),
-                        None => Err(format!("Loner-Strike doesn't ship {rel}.")),
+                        None => Err(crate::i18n::Msg::new("safety.lonerStrikeDoesntShip", "Loner-Strike doesn't ship {{rel}}.").arg("rel", &rel).en()),
                     },
-                    None => Err("That isn't a settings file.".into()),
+                    None => Err(crate::i18n::Msg::new("safety.isntSettingsFile", "That isn't a settings file.").en().into()),
                 }
             } else {
                 Err(GONE.to_string())
@@ -927,7 +927,7 @@ async fn api_undo(State(st): State<Shared>, h: HeaderMap, Json(r): Json<UndoReq>
     let s = ready(&st);
     blocking(move || {
         if r.to < r.from || r.to - r.from > 600_000_000 {
-            return Err("That save is too old to undo from here. Use History to put back a version.".into());
+            return Err(crate::i18n::Msg::new("safety.saveTooOldUndo", "That save is too old to undo from here. Use History to put back a version.").en().into());
         }
         let done = s.undo(r.from, r.to)?;
         Ok(json!({"ok": true, "restored": done, "message": if done.len() == 1 { format!("Undone: {} is back the way it was.", done[0]) } else { format!("Undone: {} files are back the way they were.", done.len()) }}))

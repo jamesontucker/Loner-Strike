@@ -905,7 +905,7 @@ async fn api_local(State(st): State<Shared>, Query(q): Query<HashMap<String, Str
     let Some(game) = st.local_game() else { return answer(Err(NO_GAME.into())) };
     let id = q.get("server").cloned().unwrap_or_default();
     let r = tokio::task::spawn_blocking(move || {
-        let e = servers::get(&id).filter(|e| e.ready).ok_or("That server isn't there any more, or isn't set up yet.")?;
+        let e = servers::get(&id).filter(|e| e.ready).ok_or_else(|| crate::i18n::Msg::new("server.serverIsntMoreIsnt", "That server isn't there any more, or isn't set up yet.").en())?;
         Ok(local_for_server(&game, &e))
     })
     .await

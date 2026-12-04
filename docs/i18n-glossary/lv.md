@@ -40,7 +40,7 @@ Latvian UI).
 | map | karte | pl. kartes |
 | map rotation / cycle | karšu rotācija | |
 | next map | nākamā karte | |
-| mode, game mode | režīms, spēles režīms | mode names stay English |
+| mode, game mode | režīms, spēles režīms | worldwide mode names stay (Deathmatch, Gun Game, Surf…); descriptive ones are translated (see Feature names below) |
 | bot / bots | bots / boti | gen. pl. botu |
 | bot difficulty | botu grūtība | Easy/Normal/Hard/Expert = Viegla/Normāla/Grūta/Eksperts |
 | bot style | botu stils | style names below |
@@ -105,8 +105,8 @@ Latvian UI).
 | hint (bot) | norāde | |
 | Tools | Rīki | |
 | map editor | karšu redaktors | |
-| Game Mode Studio / Studio | Game Mode Studio / Studija | |
-| Game Mode Menu | Game Mode Menu | in-game menu name, F3 |
+| Game Mode Studio / Studio | Spēles režīmu studija / Studija | gen. Spēles režīmu studijas, loc. studijā; sidebar and Tools card: Režīmu studija |
+| Game Mode Menu | Režīmu izvēlne | in-game menu name, F3 (acc. Režīmu izvēlni, loc. izvēlnē) |
 | sprite / spray | spraits / sprejs | |
 | skin / player model | skins / spēlētāja modelis | |
 | backup / restore | rezerves kopija / atjaunot | |
@@ -116,7 +116,7 @@ Latvian UI).
 | download / upload | lejupielādēt / augšupielādēt | |
 | folder / file | mape / fails | |
 | beta / preview | beta / priekšskatījums | |
-| demo | demo (ieraksts) | |
+| demo | demo (ieraksts) | the Demos tool: Demo ieraksti |
 | sound pack / texture pack | skaņu paka / tekstūru paka | |
 | favorite / hidden | izlase / paslēptās | |
 | token / bridge / port | žetons (tokens) / tilts / ports | |
@@ -334,7 +334,7 @@ parentheses ("Kopīgot: {{label}}", "Nobanoja uz 5 minūtēm: {{who}}") rather t
 | canvas / wire / pin / flow | audekls / vads / pins (pl. pini) / plūsma |
 | Function / Pure Function / Macro | Funkcija / Pure Funkcija / Makro (capitalized as Blueprint names) |
 | Event Graph | Event Graph (graph name stays); "an event graph" = notikumu grafs |
-| Custom Event | pielāgotais notikums (text naming a node uses its title from studio/nodes.json: Custom Event, Call, Get Row stay English there; Get/Set variable „Nolasīt”/„Iestatīt”, Make/Break struct „Izveidot struktūru”/„Sadalīt struktūru”) |
+| Custom Event | pielāgotais notikums (node title „Pielāgotais notikums”; text naming a node uses its title from studio/nodes.json: „Izsaukt”, „Nolasīt rindu”; Get/Set variable „Nolasīt”/„Iestatīt”, Make/Break struct „Izveidot struktūru”/„Sadalīt struktūru”) |
 | variable / local variable / scope | mainīgais / lokālais mainīgais / tvērums |
 | struct / enum / array / map (collection) | struktūra / uzskaitījums / masīvs / vārdnīca |
 | data table / snippet / library | datu tabula / fragments / bibliotēka (My library = Mana bibliotēka) |
@@ -349,7 +349,7 @@ parentheses ("Kopīgot: {{label}}", "Nobanoja uz 5 minūtēm: {{who}}") rather t
 | Make it mine / Your modes | Padarīt par savu / Tavi režīmi |
 | map marker / map advice | kartes marķieris / ieteikumi kartēm |
 | server cost | servera slodze |
-| tool names | Karšu redaktors, Game Mode Studio, Radību studija, Spraudņu studija, Karšu ārsts, Karšu simulators, Nav failu labotājs, Kolauti, Radaru veidotājs, Tēmēklis un konfigs, Botu personas, Spreju veidotājs, Karšu skatītājs, Atkārtojums, Demo, Tekstūras un modeļi, Kopiena |
+| tool names | Karšu redaktors, Spēles režīmu studija (card: Režīmu studija), Radību studija, Spraudņu studija, Karšu ārsts, Karšu simulators, Nav failu labotājs, Kolauti, Radaru veidotājs, Tēmēklis un konfigs, Botu personas, Spreju veidotājs, Karšu skatītājs, Atkārtojums, Demo ieraksti, Tekstūras un modeļi, Kopiena |
 | Tools groups | Radīt, Karšu rīki, Personalizēt, Skatīties un pētīt, Kopīgot |
 | History & restore / focus mode | Vēsture un atjaunošana / fokusa režīms |
 | frame (sprite) / frame (camera, verb) | kadrs / fokusēt |
@@ -536,11 +536,15 @@ starts at world~alltalk.
 
 Part 2 (world~alltalk … marker~for_each, vec~make):
 
-- Kept English (Blueprint names the studio catalog already shows in English: palette
-  „Custom Event: {{name}}”, „Set Timer by {{name}}”, „Switch on {{name}}”, „Timeline mezgls”,
-  tableEditor Get Row/Get Cell): Custom Event, Call Custom Event, Call, Call Pure, Set Timer by
-  Function / Event, Switch on Number / Text / Enum, Timeline, Get Row, Get Cell, Lerp.
-  Built-in enum names Entity Kind, Component Kind stay too (like Who).
+- Blueprint names (translated 2026-12-03, were English): Custom Event „Pielāgotais notikums”,
+  Call Custom Event „Izsaukt pielāgoto notikumu”, Call „Izsaukt”, Call Pure „Izsaukt Pure”, Set
+  Timer by Function / Event „Iestatīt taimeri ar Funkciju / ar notikumu”, Switch on Number / Text
+  / Enum „Pārslēgt pēc skaitļa / teksta / uzskaitījuma”, Timeline „Laika līnija”, Get Row „Nolasīt
+  rindu”, Get Cell „Nolasīt šūnu”; palette „Pielāgotais notikums: {{name}}”, „Izsaukt {{name}}”,
+  „Iestatīt taimeri: {{name}}”, „Pārslēgt pēc: {{name}}”, „Laika līnija: {{name}}”. Enum names
+  Entity Kind „Entītijas veids”, Component Kind „Komponenta veids”. Lerp stays (a math function
+  name, like Sin / Cos). Curves: Lineāra, Konstanta, Lēns sākums, Lēnas beigas, Lēns sākums un
+  beigas, Pielāgota.
 - Blueprint flow: Sequence „Secība”, Do Once „Izpildīt vienreiz”, Do N „Izpildīt N reizes”,
   Gate „Vārti”, Flip Flop „Pārmaiņus”, For Loop „For cikls”, For Loop with Break „For cikls ar
   pārtraukšanu”, While Loop „While cikls”, Is Valid? „Ir derīgs?”, Retriggerable Delay
@@ -642,3 +646,45 @@ Two validators read every string; these are the rules their fixes settled (detai
   singular (notupies, piecelies, lec) and always keep the verb („Kas notupjas pēdējais, izstājas”).
 - `_one` (1, 21, 31…) never says „visus {{count}} …”: „Izmanto savu {{count}} kodolu”.
 - Demos "Show in Finder / the folder": „Rādīt {{name}} ({{FOLDER}})”, FOLDER = „mape” or Finder.
+
+## Feature names (2026-12-03)
+
+Follows docs/i18n-glossary/feature-names.md. Replaces every older line that kept these English.
+
+| English | Latvian |
+|---|---|
+| Game Mode Studio / Studio | Spēles režīmu studija / Studija (sidebar, Tools card: Režīmu studija) |
+| Creature Studio / Plugin Studio | Radību studija / Spraudņu studija |
+| Game Mode Menu (in game) | Režīmu izvēlne (titles `\yRežīmu izvēlne \d> …`) |
+| Tools | Rīki |
+| Map viewer / Radar maker / Spray maker / Nav fixer | Karšu skatītājs / Radaru veidotājs / Spreju veidotājs / Nav failu labotājs |
+| Callouts / Crosshair & config / Replay | Kolauti / Tēmēklis un konfigs / Atkārtojums |
+| Demos (tool) | Demo ieraksti |
+| Timeline / Custom Event | Laika līnija / Pielāgotais notikums |
+| Community / Add-ons / Presets / Kit / Badges | Kopiena / Papildinājumi / Sagataves / komplekts / Nozīmītes |
+
+Kept English, and why:
+
+- **demo**: Latvian CS players say „demo” (the tool is still „Demo ieraksti”).
+- **Beta**: the word Latvian software and players use.
+- **Lerp** (Studio node): a math function name like Sin / Cos / Tan.
+- **rock the vote**, **AWP quick switch**, net graph, rate: what players type and see in the
+  console (settled earlier).
+
+Mode names: kept Deathmatch, Gun Game, Zombie Plague (Advanced), Zombie Escape, Surf, Warcraft 3,
+Paintball, Kreedz, Deathrun, Jailbreak, Base Builder, SoccerJam, SuperHero, Battle Royale,
+Scoutz & Knivez, Gun Game Lite. Translated: Classic „Klasiskais”, Free for all „Visi pret
+visiem”, Gun Game (Teams) / (Solo) „Gun Game (komandas) / (solo)”, Match (5v5) „Mačs (5v5)”,
+Knife Arena „Nažu arēna”, Pistols / Deagle / AWP Only „Tikai pistoles / Deagle / AWP”, Grenade
+War „Granātu karš”, Hide and Seek „Paslēpes”, Kreedz (climb) „Kreedz (kāpšana)”, Fun
+„Izklaide”, Racing „Sacīkstes”, Last Stand „Pēdējā aizstāvība” (in a sentence quoted or with
+„režīmā”), Battle Royale: Duos / Squads „Battle Royale: pa divi / vienības”, King of the Hill
+„Kalna karalis”, One in the Chamber „Viena lode aptverē”. Presets: Sacensību 5v5, Arkādes haoss,
+Snaiperu duelis, Nažu cīņa uz Mēness, Zombiju nakts, Surfa sesija, Mierīgs treniņš.
+
+Bot orders (misc `botCommands.lines.*`), what Latvian players type in team chat, English
+callouts mixed in: „go b, rašs a, splits a, visi mid, lēnām uz b, feiks b, atkāpjamies, skaties
+flangu, nāc līdzi, treido mani, nāc šurp, gaidi te, nvm”; „eko, forss, full buy, kāds nopērc man
+awp, nomet man ak, iedod bumbu”; „flešo man, flešs long, smoks mid, met granātu”; „divi long, awp
+mid, visi uz b, bumba b, viens short low hp”; „plantē b, plantē te, ej defjūzot, kur ir bumba”;
+questions „nauda?, kāds ierocis?, hp?, cik kili?…”; fun „lec, tupies-celies, uzsprejo to sienu”.

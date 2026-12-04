@@ -55,7 +55,7 @@ import { useNav } from "../../../store";
 import type { Vec3 } from "../viewer/coords";
 import { MakeSpriteButton } from "../common/SpriteMaker"; // T1fix
 import "./p5.css";
-import { fmtNumber, useLang, tr } from "../../../i18n";
+import { fmtNumber, serverText, tr, useLang } from "../../../i18n";
 
 const GetMore = lazy(() => import("../../GetMore").then((m) => ({ default: m.GetMore })));
 const ModelPreview = lazy(() => import("./ModelPreview"));
@@ -294,7 +294,7 @@ function ContentBrowserView({ drawer }: { drawer?: boolean }) {
   const doMove = async (a: AssetItem, to: string) => {
     if (to.toLowerCase() === a.path.toLowerCase()) return;
     const r = await moveFile(a.path, to);
-    if (r.error) return setSummary({ error: r.error });
+    if (r.error) return setSummary({ error: serverText(r) });
     movedAsset(a.kind, a.path, r.path ?? to);
     afterFileOp(r.references ? tr("editor:contentBrowser.movedToUpdated", { path: r.path, count: r.references }) : tr("editor:contentBrowser.moved", { path: r.path }), r.others);
   };
@@ -315,7 +315,7 @@ function ContentBrowserView({ drawer }: { drawer?: boolean }) {
   };
   const remove = async (a: AssetItem, confirm = false) => {
     const r = await deleteFile(a.path, confirm);
-    if (r.error) return setSummary({ error: r.error });
+    if (r.error) return setSummary({ error: serverText(r) });
     // (one floating box at a time: the question replaces Find uses)
     if (r.ask) return (setUses(null), setExporting(null), setDelAsk({ a, text: r.ask }));
     setDelAsk(null);
@@ -328,7 +328,7 @@ function ContentBrowserView({ drawer }: { drawer?: boolean }) {
     const v = await askText(tr("editor:contentBrowser.newFolder2", { folder: mineDir ?? root }), { get label() { return tr("editor:contentBrowser.folderName"); }, placeholder: "props", max: 40 }, { ok: tr("editor:contentBrowser.make") });
     if (!v?.trim()) return;
     const r = await newFolder(kind, `${mineDir ?? root}/${v.trim()}`);
-    if (r.error) return setSummary({ error: r.error });
+    if (r.error) return setSummary({ error: serverText(r) });
     setFolders(r.folders ?? {});
     setMineDir(r.path ?? null);
   };
@@ -627,7 +627,7 @@ function ContentBrowserView({ drawer }: { drawer?: boolean }) {
             </li>
           )}
           <li role="none">
-            <button type="button" role="menuitem" onClick={() => { const a = menu.a; setMenu(null); void showInFolder(a).then((r) => r.error && setSummary({ error: r.error })); }}>
+            <button type="button" role="menuitem" onClick={() => { const a = menu.a; setMenu(null); void showInFolder(a).then((r) => r.error && setSummary({ error: serverText(r) })); }}>
               {/Win/i.test(navigator.platform) ? tr("editor:contentBrowser.showInExplorer") : tr("editor:contentBrowser.showInFinder")}
             </button>
           </li>
@@ -673,7 +673,7 @@ function ExportBox({ a, onClose, onDone }: { a: AssetItem; onClose: () => void; 
     setErr(null);
     const r = await exportAsset(a);
     setBusy(false);
-    if (r.error) return setErr(r.error);
+    if (r.error) return setErr(serverText(r));
     if (r.cancelled) return;
     onDone(tr("editor:contentBrowser.exported", { files: r.files?.join(", "), folder: r.folder }));
     onClose();

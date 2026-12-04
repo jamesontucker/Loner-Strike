@@ -30,7 +30,7 @@ export function promoteToVariable(g: Graph, ref: PinRef, dir: "in" | "out"): { g
   const fn = n.graph && (g.functions ?? []).some((f) => f.id === n.graph) ? n.graph : undefined;
   const name = uniqueName(
     allVariables(g).map((v) => v.name),
-    (pin?.label || "Value").replace(/[^\p{L}\p{N} .,!?'()\-:;+&%#@=<>[\]_~$]/gu, "").slice(0, 26) || "Value",
+    (pin?.label || tr("studio:defaults.value")).replace(/[^\p{L}\p{N} .,!?'()\-:;+&%#@=<>[\]_~$]/gu, "").slice(0, 26) || tr("studio:defaults.value"),
   );
   // an input with a setting of the same name starts the variable at that value
   let start = startValue(p.type);

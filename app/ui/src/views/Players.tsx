@@ -174,8 +174,8 @@ export function Players({ data, refresh }: { data: Online; refresh: () => void }
           // a Moderator bans for up to a week
           ...BANS.filter(([m]) => m > 0 || !mod).map(([m, how]): MenuItem => ({ label: t(`banFor.${how}`), on: () => ban(p, m), disabled: busy(adminKey(`ban:${id}`)), danger: true, show: !!id })),
           { label: mapMinutes ? t("mute.map") : t("mute.hour"), on: () => muteChat(p), busy: busy(ck(`mute:${id}`)), busyLabel: t("muting"), show: !!id },
-          item("slay", "Slay", { danger: true, show: !!p.alive && !mod }),
-          item("slap", "Slap", { show: !!p.alive && !mod }),
+          item("slay", t("menu.slay"), { danger: true, show: !!p.alive && !mod }),
+          item("slap", t("menu.slap"), { show: !!p.alive && !mod }),
         ],
         note: id ? undefined : why,
       },
@@ -204,11 +204,11 @@ export function Players({ data, refresh }: { data: Online; refresh: () => void }
     if (!mod) groups.push({
       title: t("menu.help"),
       items: [
-        item("respawn", "Respawn"),
+        item("respawn", t("menu.respawn")),
         item("heal", t("menu.heal"), { show: !!p.alive }),
         item("money", t("menu.money")),
         item("team", t("menu.team")),
-        item("freeze", p.frozen ? "Unfreeze" : "Freeze", { show: !!p.alive }),
+        item("freeze", p.frozen ? t("menu.unfreeze") : t("menu.freeze"), { show: !!p.alive }),
         // on a server there's no "you" to bring them to
         item("bring", t("menu.bring"), { show: local && !!p.alive }),
         item("goto", t("menu.goTo"), { show: local && !!p.alive }),
@@ -349,10 +349,10 @@ export function Players({ data, refresh }: { data: Online; refresh: () => void }
                         {sharedRole() !== "moderator" && <>
                         <div className="row">
                           {pb(p, "god", p.god ? t("godModeOff") : t("godMode"))}
-                          {pb(p, "noclip", p.noclip ? t("noclipOff") : "Noclip")}
+                          {pb(p, "noclip", p.noclip ? t("noclipOff") : t("menu.noclip"))}
                           {pb(p, "heal", t("menu.heal"))}
                           {pb(p, "money", t("menu.money"))}
-                          {pb(p, "respawn", "Respawn")}
+                          {pb(p, "respawn", t("menu.respawn"))}
                           {pb(p, "team", t("menu.team"))}
                         </div>
                         <div className="row">
@@ -366,9 +366,9 @@ export function Players({ data, refresh }: { data: Online; refresh: () => void }
                             {/* on a server there's no "you" to bring them to */}
                             {!currentTarget() && pb(p, "bring", t("menu.bring"))}
                             {!currentTarget() && pb(p, "goto", t("menu.goTo"))}
-                            {pb(p, "freeze", p.frozen ? "Unfreeze" : "Freeze")}
-                            {pb(p, "slap", "Slap")}
-                            {pb(p, "slay", "Slay", "btn danger")}
+                            {pb(p, "freeze", p.frozen ? t("menu.unfreeze") : t("menu.freeze"))}
+                            {pb(p, "slap", t("menu.slap"))}
+                            {pb(p, "slay", t("menu.slay"), "btn danger")}
                           </div>
                         )}
                         </>}

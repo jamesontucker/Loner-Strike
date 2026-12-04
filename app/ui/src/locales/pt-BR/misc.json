@@ -1,13 +1,13 @@
 {
   "addons": {
-    "title": "Add-ons",
-    "everyMode": "Add-ons funcionam em todos os modos.",
-    "note": "Add-ons funcionam em todos os modos. Ligar ou desligar um precisa reiniciar o mapa.",
+    "title": "Complementos",
+    "everyMode": "Complementos funcionam em todos os modos.",
+    "note": "Complementos funcionam em todos os modos. Ligar ou desligar um precisa reiniciar o mapa.",
     "restartMap": "Reiniciar mapa",
     "restarting": "Reiniciando…",
     "restartingMap": "Reiniciando o mapa…",
-    "restartToApply": "Reinicie o mapa para aplicar as mudanças nos add-ons.",
-    "none": "Nenhum add-on instalado. Pegue alguns em Mods.",
+    "restartToApply": "Reinicie o mapa para aplicar as mudanças nos complementos.",
+    "none": "Nenhum complemento instalado. Pegue alguns em Mods.",
     "openMods": "Abrir Mods",
     "builtIn": "De fábrica",
     "builtInTitle": "Vem com o Loner-Strike",
@@ -46,7 +46,9 @@
     "yes": "sim",
     "no": "não",
     "suggests": "O autor do modo sugere {{min}}-{{max}}",
-    "reset": "Redefinir"
+    "reset": "Redefinir",
+    "limitsGroup": "Limites",
+    "limitHelp": "Um limite de conforto (padrão {{value}}). Mais alto pode dar lag em servidores com muitos jogadores."
   },
   "job": {
     "downloading": "Baixando {{done}} de {{total}}",
@@ -118,6 +120,15 @@
       "bomb": "A bomba",
       "questions": "Perguntas",
       "fun": "Só zoeira"
+    },
+    "lines": {
+      "moving": "vamo b, rush a, split a, todo mundo mid, b devagar, fake b, recua, olha o flanco, me segue, me troca, vem cá, espera aqui, deixa",
+      "buying": "eco, force, full buy, alguém me compra uma awp, dropa uma ak, me passa a bomba",
+      "grenades": "flash pra mim, flash no long, smoke no meio, taca HE neles",
+      "callouts": "dois no long, awp no meio, tão todos no b, bomba no b, um no short tá baixo",
+      "bomb": "planta no b, planta aqui, vai desarmar, cadê a bomba",
+      "questions": "grana?, qual arma?, hp?, quantas kills?, tem colete?, quantos faltam?, cadê eles?, cadê você?, quem tá de awp?, tão de eco?",
+      "fun": "pula, spam de agachar, spraya aquela parede"
     }
   },
   "docs": {
@@ -125,7 +136,7 @@
     "docs": "Abrir a documentação sobre {{what}} no navegador",
     "referenceLabel": "Referência",
     "docsLabel": "Docs",
-    "referenceStudio": "todos os nodes do Game Mode Studio",
+    "referenceStudio": "todos os nodes do Estúdio de modos",
     "referenceEditor": "as ferramentas e teclas do editor de mapas (e suas entidades)"
   },
   "discord": {
@@ -190,7 +201,12 @@
     "size": "{{size}} de {{max}} bytes.",
     "sizeTooLong": "{{size}} de {{max}} bytes. O jogo corta páginas maiores, então encurte, ou hospede como página da web.",
     "previewTitle": "Prévia",
-    "sampleServer": "Fragzada de sexta"
+    "sampleServer": "Fragzada de sexta",
+    "starter": {
+      "greeting": "Bem-vindo, {player}. Rolando {mode} em {map}.",
+      "rule": "Sem cheat, sem camperar spawn",
+      "rtv": "Digite <b>rtv</b> para votar num novo mapa"
+    }
   },
   "voice": {
     "unreachable": "Não foi possível falar com o app.",

@@ -9,7 +9,7 @@ import { useEffect, useRef, useState } from "react";
 import { BusyButton, Segmented, Sheet, useToast } from "../../../ui";
 import { post } from "./api";
 import "./spriteMaker.css";
-import { tr, Trans, type Vars } from "../../../i18n";
+import { serverText, tr, Trans, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "toolsCommon");
 
 export type SpriteBuild = { ok?: boolean; error?: string; data?: string; size?: number; colors?: number; frames?: number; width?: number; height?: number; preview?: string[] };
@@ -126,7 +126,7 @@ export function SpriteMaker({ onClose, onMade, saveLabel = tx("makeSprite") }: {
     setSaving(true);
     try {
       const r = await buildSprite(body());
-      if (r.error || !r.data) return void toast(r.error || tx("spriteCouldntMade"), true);
+      if (r.error || !r.data) return void toast(serverText(r) || tx("spriteCouldntMade"), true);
       const bytes = Uint8Array.from(atob(r.data), (c) => c.charCodeAt(0));
       if (await onMade(new File([bytes], `${name}.spr`, { type: "application/octet-stream" }))) onClose();
     } finally {

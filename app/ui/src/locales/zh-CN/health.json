@@ -157,5 +157,7 @@
     "kills": "{{map}} 俯视：击杀来自哪里",
     "unvisited": "{{map}} 俯视：没人去过的地方"
   },
-  "problems": "问题"
+  "problems": "问题",
+  "pluginErrorCount_other": "（{{count}} 个错误）：",
+  "secs": "{{sec}} 秒"
 }

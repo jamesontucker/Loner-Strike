@@ -50,7 +50,7 @@ export function RolesCard({ server }: { server: ServerInfo }) {
   const base = `/api/roles/server/${encodeURIComponent(server.id)}`;
   const load = useCallback(async () => {
     const r = await get<RolesServer & Answer>(base);
-    if (r.error && r.claimed === undefined) setProblem(r.error);
+    if (r.error && r.claimed === undefined) setProblem(serverText(r));
     else {
       setProblem("");
       setS(r);
@@ -64,7 +64,7 @@ export function RolesCard({ server }: { server: ServerInfo }) {
     run(`roles:${server.id}:claim`, async () => {
       setProblem("");
       const r = await post<Answer & { owner_code?: string; expires?: number }>(`${base}/claim`);
-      if (r.error) return setProblem(r.error);
+      if (r.error) return setProblem(serverText(r));
       toast(tr("moderation:rolesCard.claimedFinishItInThe"));
       await load();
       if (r.owner_code) setS((x) => (x ? { ...x, owner_code: r.owner_code, owner_code_expires: r.expires ?? x.owner_code_expires } : x));
@@ -209,7 +209,7 @@ export function Applications({ server }: { server: ServerInfo }) {
   const base = `/api/roles/server/${encodeURIComponent(server.id)}/applications`;
   const load = useCallback(async () => {
     const r = await get<Answer & { applications?: Application[] }>(base);
-    if (r.error) return setProblem(r.error);
+    if (r.error) return setProblem(serverText(r));
     setProblem("");
     setList(sortApplications((r.applications ?? []).filter((a) => a && typeof a.id === "string" && isState(a.state))));
   }, [base]);

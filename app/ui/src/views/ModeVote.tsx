@@ -4,6 +4,7 @@ import { getJsonAt, postJson, targetKey, useActions } from "../api";
 import { useTarget } from "../queries";
 import type { Online } from "../types";
 import { BusyButton, Info, useToast } from "../ui";
+import { modeName } from "../gameText";
 
 type ModeVoteData = { modes: { id: string; name: string }[]; chosen: string[]; custom: boolean; error?: string };
 
@@ -62,7 +63,7 @@ export function ModeVoteList({ data }: { data: Online }) {
           <div className="share-with">
             {d.modes.map((m) => (
               <label key={m.id} className="follow-toggle small-note">
-                <input type="checkbox" checked={chosen.includes(m.id)} disabled={working} onChange={(e) => tick(m.id, e.target.checked)} /> {m.name}
+                <input type="checkbox" checked={chosen.includes(m.id)} disabled={working} onChange={(e) => tick(m.id, e.target.checked)} /> {modeName(m)}
                 {m.id === "zp5" && !zombieToo && <span className="muted"> {tr("misc:modeVote.asZp")}</span>}
               </label>
             ))}

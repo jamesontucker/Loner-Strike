@@ -429,7 +429,7 @@ function Health({ id }: { id: string }) {
   if (!checking && h && !h.error && !rows.length) return null;
   return (
     <div className="health">
-      {h?.error && <p className="err-text small-note">{h.error}</p>}
+      {h?.error && <p className="err-text small-note">{serverText(h)}</p>}
       {!h && checking && <p className="muted small-note"><span className="spinner" aria-hidden="true" />{tr("webStatus:health.checkingTheRestFromOutside")}</p>}
       {rows.length > 0 && (
         <dl className="hltv-facts">

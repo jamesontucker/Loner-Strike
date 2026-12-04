@@ -1344,13 +1344,13 @@ struct TryReq {
 }
 
 /// The file to install: the one asked for, else the index's, else the newest clean supported one.
-pub fn pick_file(files: &[Value], asked: Option<i64>, listed: i64) -> Result<i64, &'static str> {
+pub fn pick_file(files: &[Value], asked: Option<i64>, listed: i64) -> Result<i64, String> {
     let ok = |f: &&Value| f["clean"] == json!(true) && f["supported"] == json!(true);
     let want = asked.filter(|a| *a > 0).or((listed > 0).then_some(listed));
     if let Some(w) = want {
-        return files.iter().filter(ok).find(|f| f["id"].as_i64() == Some(w)).and_then(|f| f["id"].as_i64()).ok_or("The file this creation lists isn't on its GameBanana page any more (the author removed or replaced it), or GameBanana flagged it.");
+        return files.iter().filter(ok).find(|f| f["id"].as_i64() == Some(w)).and_then(|f| f["id"].as_i64()).ok_or_else(|| crate::i18n::Msg::new("tools.community.fileListedIsntOnPage", "The file this creation lists isn't on its GameBanana page any more (the author removed or replaced it), or GameBanana flagged it.").en());
     }
-    files.iter().find(ok).and_then(|f| f["id"].as_i64()).ok_or("There's no file on the page the app can install.")
+    files.iter().find(ok).and_then(|f| f["id"].as_i64()).ok_or_else(|| crate::i18n::Msg::new("tools.community.noFileAppCanInstall", "There's no file on the page the app can install.").en())
 }
 
 async fn api_try(State(st): State<Shared>, h: HeaderMap, Json(req): Json<TryReq>) -> Response {
@@ -2940,7 +2940,7 @@ async fn api_remix_updates() -> Response {
 /// project (`<map>_remix`, with the credit) and opened in the editor.
 pub fn remix(st: &Shared, model: Model, id: i64) -> Result<Value, String> {
     let (idx, _) = index(false);
-    let it = idx.items.iter().find(|i| i.model == model && i.gb == id).cloned().ok_or("This map isn't in the Loner-Strike list, so it has no source to remix.")?;
+    let it = idx.items.iter().find(|i| i.model == model && i.gb == id).cloned().ok_or_else(|| crate::i18n::Msg::new("tools.community.mapIsntLonerStrike", "This map isn't in the Loner-Strike list, so it has no source to remix.").en())?;
     if let Some(why) = try_refusal(it.status) {
         return Err(why.into());
     }
@@ -2963,7 +2963,7 @@ pub fn remix(st: &Shared, model: Model, id: i64) -> Result<Value, String> {
         let path = super::mapsource::save_remix(&super::editor::remix_dir(), &map, doc, wad, credit)?;
         // Parity A: its own models, sprites and sounds in the remix's own folder, beside its .lsmap
         let game = if it.games.iter().any(|g| g == "czero") && !it.games.iter().any(|g| g == "cstrike") { "czero" } else { "cstrike" };
-        let own = path.parent().ok_or("The remix folder couldn't be found.")?;
+        let own = path.parent().ok_or_else(|| crate::i18n::Msg::new("tools.community.remixFolderCouldntFound", "The remix folder couldn't be found.").en())?;
         let (_, clashed) = super::mapsource::copy_package_assets(&src, own, game);
         if !clashed.is_empty() {
             return Err(crate::i18n::Msg::new("tools.community.thePackageHasTheSame", "The package has the same file more than once ({{clashed}}). Ask its maker to package it again.").arg("clashed", &(clashed.join(", "))).en());
@@ -3123,7 +3123,7 @@ struct ReportReq {
 /// The report the list service is sent: the page, a reason, an optional note and the app's
 /// version; nothing about the player.
 pub fn report_body(model: &str, id: i64, reason: &str, note: &str) -> Result<Value, String> {
-    let model = Model::parse(model).filter(|_| id > 0 && id < 100_000_000).ok_or("That isn't a GameBanana page.")?;
+    let model = Model::parse(model).filter(|_| id > 0 && id < 100_000_000).ok_or_else(|| crate::i18n::Msg::new("tools.community.thatIsntAGamebananaPage", "That isn't a GameBanana page.").en())?;
     if !REPORT_REASONS.contains(&reason) {
         return Err(crate::i18n::Msg::new("tools.community.pickWhatsWrong", "Pick what's wrong with it.").en().into());
     }

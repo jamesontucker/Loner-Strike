@@ -6,7 +6,7 @@
 import { create } from "zustand";
 import type { Vec3 } from "../viewer/coords";
 import { post, tryGet } from "./api";
-import { tr, type Vars } from "../../../i18n";
+import { serverText, tr, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "toolsCommon");
 
 export type HintKind = "camp" | "sniper" | "hold" | "use" | "jump" | "duck" | "avoid" | "route";
@@ -214,7 +214,7 @@ export const useHints = create<HintsState>((set, get) => ({
     try {
       const r = await saveHints(map, hints);
       if (get().map === map) set({ file: r.file, savedJson: JSON.stringify(hints), busy: null });
-      return r.message ?? tx("savedAlt");
+      return serverText(r, "message") || tx("savedAlt");
     } catch (e) {
       set({ busy: null });
       throw e;

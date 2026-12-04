@@ -20,7 +20,7 @@ import { RESERVED_NAME, windowsReserved } from "../common/fileNames";
 import { compile, deleteFile, exportFile, importFiles, importPick, overview, revealFile, pluginLog, readFile, renameFile, resetFile, saveFile, stopTrying, tryIt, words, type CompileResult, type Diag, type FolderId, type LogLine, type OpenedFile, type SourceFile } from "./pluginsApi";
 import { TEMPLATES } from "./templates";
 import "./plugins.css";
-import { fmtNumber, tr, Trans, type Vars } from "../../../i18n";
+import { fmtNumber, hasText, serverText, tr, Trans, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "plugins");
 
 type Open = Pick<OpenedFile, "folder" | "name" | "encoding" | "readOnly" | "reset" | "resetHint" | "history">;
@@ -180,8 +180,8 @@ export default function PluginStudio(_: ToolProps) {
     setIo("export");
     try {
       const r = await exportFile(open.folder, open.name);
-      if (r.error) toast(r.error, true);
-      else if (!r.cancelled) toast(r.message || tx("exported"));
+      if (r.error) toast(serverText(r), true);
+      else if (!r.cancelled) toast(serverText(r, "message") || tx("exported"));
     } finally {
       setIo(null);
     }
@@ -220,8 +220,8 @@ export default function PluginStudio(_: ToolProps) {
         have.add(n.toLowerCase());
       }
       const r = await importFiles(p.id, renames);
-      if (r.error) return toast(r.error, true);
-      toast(r.message || tx("imported"), !r.ok);
+      if (r.error) return toast(serverText(r), true);
+      toast(serverText(r, "message") || tx("imported"), !r.ok);
       await refresh();
       if (r.first) await openFile("mine", r.first);
     } finally {
@@ -255,7 +255,7 @@ export default function PluginStudio(_: ToolProps) {
     const text = ed.current.value();
     const r = await saveFile(o.folder, o.name, text, o.encoding);
     if (r.error) {
-      toast(r.error, true);
+      toast(serverText(r), true);
       return false;
     }
     savedText.set(k, text);
@@ -287,7 +287,7 @@ export default function PluginStudio(_: ToolProps) {
           if (why) return why;
           file = `${stem}.${ext}`;
           const r = await saveFile("mine", file, text, "utf8", true);
-          return r.error ?? null;
+          return r.error ? serverText(r) : null;
         },
       },
     );
@@ -305,7 +305,7 @@ export default function PluginStudio(_: ToolProps) {
     try {
       if (!o.readOnly && !(await saveNow(true))) return;
       const r = kind === "try" ? await tryIt(o.folder, o.name) : await compile(o.folder, o.name);
-      if (r.error) return toast(r.error, true);
+      if (r.error) return toast(serverText(r), true);
       const k = keyOf(o.folder, o.name);
       lastResult.set(k, r);
       if (openRef.current && keyOf(openRef.current.folder, openRef.current.name) === k) {
@@ -314,11 +314,11 @@ export default function PluginStudio(_: ToolProps) {
       }
       if (r.diagnostics.length) setTab("problems");
       if (r.tried) {
-        toast(r.message);
+        toast(serverText(r, "message"));
         setTab("log");
         refresh();
-      } else if (r.ok) toast(r.message);
-      else toast(r.message, true);
+      } else if (r.ok) toast(serverText(r, "message"));
+      else toast(serverText(r, "message"), true);
     } finally {
       setBusy(null);
     }
@@ -338,8 +338,8 @@ export default function PluginStudio(_: ToolProps) {
     setBusy("reset");
     const r = await resetFile(o.folder, o.name);
     setBusy(null);
-    if (r.error) return toast(r.error, true);
-    toast(r.message ?? tx("reset"));
+    if (r.error) return toast(serverText(r), true);
+    toast(serverText(r, "message") || tx("reset"));
     const k = keyOf(o.folder, o.name);
     setDirty((d) => {
       const n = new Set(d);
@@ -391,8 +391,8 @@ export default function PluginStudio(_: ToolProps) {
     setBusy("stop");
     const r = await stopTrying(stemOf(open.name), true);
     setBusy(null);
-    if (r.error) return toast(r.error, true);
-    toast(r.message ?? tx("taken"));
+    if (r.error) return toast(serverText(r), true);
+    toast(serverText(r, "message") || tx("taken"));
     refresh();
   };
 
@@ -414,7 +414,7 @@ export default function PluginStudio(_: ToolProps) {
   const remove = async (name: string) => {
     if (!(await confirm(tx("deleteMyPluginsCant", { name }), { ok: tx("deleteNote"), danger: true }))) return;
     const r = await deleteFile("mine", name);
-    if (r.error) return toast(r.error, true);
+    if (r.error) return toast(serverText(r), true);
     const k = keyOf("mine", name);
     mod.current?.dropModel(k);
     savedText.delete(k);
@@ -446,7 +446,7 @@ export default function PluginStudio(_: ToolProps) {
           {data.folders.map((f) => (
             <FolderList
               key={f.id}
-              label={f.label}
+              label={hasText(`plugins:folder.${f.id}`) ? tx(`folder.${f.id}`) : f.label}
               path={f.path}
               start={f.id !== "include"}
               files={f.files}
@@ -588,7 +588,7 @@ export default function PluginStudio(_: ToolProps) {
           reset,
           reveal: () => {
             if (!open) return;
-            void revealFile(open.folder, open.name).then((r) => r.error && toast(r.error, true));
+            void revealFile(open.folder, open.name).then((r) => r.error && toast(serverText(r), true));
           },
         })}
         reset={false}

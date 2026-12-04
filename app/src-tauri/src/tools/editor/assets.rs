@@ -344,7 +344,7 @@ pub fn assets_json(assets: &[Asset], places: &Places, project_dir: Option<&Path>
 /// copied. `rel` must be a clean asset path, `src` a real file of its type, and the folder it
 /// lands in must really be inside `base` (no linked folders leading elsewhere).
 fn copy_into(base: &Path, rel: &str, src: &Path) -> Result<bool, String> {
-    let rel = clean_rel(rel).ok_or("That file's name isn't a model, sprite, sound or sky path.")?;
+    let rel = clean_rel(rel).ok_or_else(|| crate::i18n::Msg::new("tools.editor.assets.filesNameIsntModel", "That file's name isn't a model, sprite, sound or sky path.").en())?;
     let ext = rel.rsplit_once('.').map(|x| x.1.to_ascii_lowercase()).unwrap_or_default();
     let md = std::fs::symlink_metadata(src).map_err(|_| format!("{rel} isn't there any more."))?;
     if !md.file_type().is_file() || md.len() > size_cap(&ext) || !looks_right(src, &ext) {
@@ -354,7 +354,7 @@ fn copy_into(base: &Path, rel: &str, src: &Path) -> Result<bool, String> {
     if std::fs::symlink_metadata(&dest).is_ok() {
         return Ok(false);
     }
-    let parent = dest.parent().ok_or("No folder to copy to.")?;
+    let parent = dest.parent().ok_or_else(|| crate::i18n::Msg::new("tools.editor.assets.noFolderCopy", "No folder to copy to.").en())?;
     std::fs::create_dir_all(parent).map_err(|e| crate::i18n::Msg::new("tools.editor.assets.couldntMake", "Couldn't make {{parent}} ({{reason}}).").arg("parent", &parent.display()).arg("reason", &e).en())?;
     let (real_parent, real_base) = (std::fs::canonicalize(parent).map_err(|e| e.to_string())?, std::fs::canonicalize(base).map_err(|e| e.to_string())?);
     if !real_parent.starts_with(&real_base) {
@@ -371,7 +371,7 @@ fn downloads(hl: &Path, game: &str) -> PathBuf {
 
 /// Copies the found files that aren't in the game into its _downloads folder.
 pub fn copy_to_game(assets: &[Asset], places: &Places) -> Result<Vec<String>, String> {
-    let hl = places.hl.as_ref().ok_or("The game isn't set up, so there's no game folder to copy to.")?;
+    let hl = places.hl.as_ref().ok_or_else(|| crate::i18n::Msg::new("tools.editor.assets.gameIsntSetUp", "The game isn't set up, so there's no game folder to copy to.").en())?;
     let to = downloads(hl, &places.game);
     let mut done = Vec::new();
     for a in assets {
@@ -529,13 +529,13 @@ async fn api_find(State(st): State<Shared>, Extension(ed): Extension<Ed>, h: Hea
             Some(p) => p,
             None => {
                 use tauri_plugin_dialog::DialogExt;
-                let app = st.app.get().cloned().ok_or("The app isn't ready.")?;
+                let app = st.app.get().cloned().ok_or_else(|| crate::i18n::Msg::new("tools.editor.assets.appIsntReady", "The app isn't ready.").en())?;
                 let Some(p) = app.dialog().file().set_title("Find the map's missing files in…").blocking_pick_folder() else { return Ok(json!({"cancelled": true})) };
-                p.into_path().map_err(|_| "That folder can't be used.".to_string())?
+                p.into_path().map_err(|_| crate::i18n::Msg::new("tools.editor.folderCantUsed", "That folder can't be used.").en())?
             }
         };
         if !folder.is_dir() {
-            return Err("That folder isn't there.".into());
+            return Err(crate::i18n::Msg::new("servers.folderIsntThere", "That folder isn't there.").en().into());
         }
         let (assets, places, dir) = current(&st, &ed)?;
         let mut v = find_in(&assets, &places, &folder, dir.as_deref())?;
@@ -647,8 +647,8 @@ async fn api_copy(State(st): State<Shared>, Extension(ed): Extension<Ed>, h: Hea
         let (assets, places, dir) = current(&st, &ed)?;
         let done = match req.to.as_str() {
             "game" => copy_to_game(&assets, &places)?,
-            "project" => copy_to_project(&assets, &places, dir.as_deref().ok_or("Save the map first: the files go in the project's folder.")?)?,
-            _ => return Err("Copy them where?".into()),
+            "project" => copy_to_project(&assets, &places, dir.as_deref().ok_or_else(|| crate::i18n::Msg::new("tools.editor.assets.saveMapFirstFiles", "Save the map first: the files go in the project's folder.").en())?)?,
+            _ => return Err(crate::i18n::Msg::new("tools.editor.assets.copyThemWhere", "Copy them where?").en().into()),
         };
         let (assets, places, dir) = current(&st, &ed)?;
         let mut v = assets_json(&assets, &places, dir.as_deref());

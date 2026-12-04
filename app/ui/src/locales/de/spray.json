@@ -58,7 +58,7 @@
   "couldntFindCounterStrike": "Konnte Counter-Strike 1.6 oder Condition Zero auf diesem Computer nicht finden. Richte zuerst das Spiel ein und komm dann zurück, um ein Spray zu machen.",
   "couldntInstallSpray": "Konnte das Spray nicht installieren.",
   "couldntListComputersFonts": "Konnte die Schriftarten dieses Computers nicht auflisten.",
-  "couldntLoadSprayMaker": "Konnte den Spray-Maker nicht laden.",
+  "couldntLoadSprayMaker": "Konnte den Spray-Ersteller nicht laden.",
   "couldntMakeSpray": "Konnte das Spray nicht erstellen.",
   "couldntOpenPicture": "Konnte dieses Bild nicht öffnen.",
   "couldntPutOldSpray": "Konnte dein altes Spray nicht zurückspielen.",
@@ -289,11 +289,12 @@
     "fullColor": "In einem Vollfarb-Spray ist jeder Pixel entweder deckend oder leer: Das Spiel kennt dafür keine Durchsichtigkeit. Unter 100 % mischt sich die Ebene noch mit den Ebenen darunter, aber wo nichts darunter liegt, ist sie ab 50 % deckend und verschwindet unter 50 %.",
     "mono": "Einfarbige Sprays sind im Spiel wirklich durchsichtig: Die Wand scheint so weit durch, wie du es zulässt. Weniger Deckkraft heißt eine dünnere Farbschicht."
   },
+  "busy": {
+    "opening": "Öffnet…"
+  },
   "defaultLayer": {
     "picture": "Bild",
     "layer": "Ebene"
   },
-  "busy": {
-    "opening": "Öffnet…"
-  }
+  "counterTerrorist": "Counter-Terrorist"
 }

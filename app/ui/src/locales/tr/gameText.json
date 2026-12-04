@@ -33,6 +33,40 @@
     "br_duo": "İkili Battle Royale: yere düşünce partnerin seni kaldırır",
     "br_squads": "4 kişilik takımlarla Battle Royale: lobide takım kurun"
   },
+  "modeNames": {
+    "classic": "Klasik",
+    "csdm": "Deathmatch",
+    "csdm_ffa": "Herkes herkese karşı",
+    "gungame": "Gun Game",
+    "gungame_team": "Gun Game (Takımlı)",
+    "gungame_solo": "Gun Game (Solo)",
+    "zombie": "Zombie Plague",
+    "match": "Maç (5v5)",
+    "knife": "Bıçak Arenası",
+    "pistols": "Sadece Tabanca",
+    "deagle": "Sadece Deagle",
+    "awp": "Sadece AWP",
+    "scoutz": "Scoutz & Knivez",
+    "grenadewar": "El Bombası Savaşı",
+    "surf": "Surf",
+    "war3": "Warcraft 3",
+    "hns": "Saklambaç",
+    "paintball": "Paintball",
+    "kreedz": "Kreedz (tırmanış)",
+    "deathrun": "Deathrun",
+    "jailbreak": "Jailbreak",
+    "fun": "Eğlence",
+    "basebuilder": "Base Builder",
+    "soccerjam": "SoccerJam",
+    "zp5": "Zombie Plague Advanced",
+    "ze": "Zombie Escape",
+    "race": "Yarış",
+    "shero": "SuperHero",
+    "laststand": "Son Direniş",
+    "br": "Battle Royale",
+    "br_duo": "Battle Royale: İkili",
+    "br_squads": "Battle Royale: Takımlar"
+  },
   "addons": {
     "hook": {
       "name": "Kanca (hook)",
@@ -47,7 +81,7 @@
       "desc": "Kan, parçalar ve sıçramalar"
     },
     "dice": {
-      "name": "Roll the Dice",
+      "name": "Zar At",
       "desc": "Rastgele buff ya da lanet için /rtd yaz"
     },
     "parachute": {
@@ -57,6 +91,36 @@
     "roundmusic": {
       "name": "Raunt sonu müziği",
       "desc": "Zafer müziği, mp3'leri sound/roundsound'a at"
+    }
+  },
+  "presets": {
+    "competitive": {
+      "name": "Rekabetçi 5v5",
+      "desc": "Uzman botlar, $800 başlangıç, kısa rauntlar"
+    },
+    "arcade": {
+      "name": "Arcade kaosu",
+      "desc": "Deathmatch, lazerler, hasar sayıları, bhop"
+    },
+    "sniperduel": {
+      "name": "Sniper düellosu",
+      "desc": "AWP'ler, sadece headshot, üç uzman bot"
+    },
+    "moonknife": {
+      "name": "Ayda bıçak kavgası",
+      "desc": "Bıçaklar, scoutzknivez yerçekimi, bhop"
+    },
+    "zombienight": {
+      "name": "Zombi gecesi",
+      "desc": "Karanlıkta Zombie Plague, dolu sunucu"
+    },
+    "surf": {
+      "name": "Surf seansı",
+      "desc": "surf_ski_2, hava kontrolü, bedava silahlar"
+    },
+    "practice": {
+      "name": "Rahat antrenman",
+      "desc": "Kolay botlar, $16000, sınırsız mermi"
     }
   }
 }

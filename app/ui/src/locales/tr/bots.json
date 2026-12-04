@@ -97,7 +97,8 @@
     "turnsOnAfter": "Model indiriliyor. Bitince açılacak.",
     "removeAskShared": "{{name}} bu bilgisayardan kaldırılsın mı? {{size}} yer açar. Tekrar indirene kadar oyunun ve yerel sunucular AI sohbetini kaybeder.",
     "playNote": "Burada oynadığın oyunlar için. Her sunucunun kendi AI ve ses sekmesinde ayrı bir anahtarı var.",
-    "voiceNote": "Botlara sesli komutlar dedicated sunucularda çalışır (burada veya Linux'ta), kendi oyununda değil."
+    "voiceNote": "Botlara sesli komutlar dedicated sunucularda çalışır (burada veya Linux'ta), kendi oyununda değil.",
+    "messagePlaceholder": "bot musun sen"
   },
   "learningStep": "Botlar haritayı öğreniyor: {{map}} ({{step}}, %{{pct}}). Her harita için bir kez olur, büyük haritalar biraz sürebilir; oyun duraklayabilir, sonra harita yeniden başlar.",
   "working": "işleniyor",

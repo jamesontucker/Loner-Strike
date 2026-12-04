@@ -155,7 +155,7 @@ fn ensure_at(game_dir: &Path, rel: &str, fixed: &Path) -> Result<Outcome, String
         return Ok(Outcome::Ours);
     }
     if sha256(fixed).as_deref() != Some(want) {
-        return Err("Loner-Strike's fixed Ham Sandwich is missing from the app. Reinstalling the app should fix it.".into());
+        return Err(crate::i18n::Msg::new("hamguard.lonerStrikesFixedHam", "Loner-Strike's fixed Ham Sandwich is missing from the app. Reinstalling the app should fix it.").en().into());
     }
     // the one found, kept once (the same file kept before isn't kept again)
     let dir = p.parent().unwrap_or(game_dir);
@@ -172,11 +172,11 @@ fn ensure_at(game_dir: &Path, rel: &str, fixed: &Path) -> Result<Outcome, String
             }
             b = dir.join(format!("{}.replaced-{}-{n}", file_name(), today()));
         }
-        std::fs::copy(&p, &b).map_err(|e| format!("Couldn't keep a copy of the Ham Sandwich module that was there ({e})."))?;
+        std::fs::copy(&p, &b).map_err(|e| crate::i18n::Msg::new("hamguard.couldntKeepCopyHam", "Couldn't keep a copy of the Ham Sandwich module that was there ({{reason}}).").arg("reason", &e).en())?;
         backup = Some(b);
     }
-    let bytes = std::fs::read(fixed).map_err(|e| format!("Couldn't read the fixed Ham Sandwich ({e})."))?;
-    crate::sys::write_atomic(&p, &bytes).map_err(|e| format!("Couldn't put the fixed Ham Sandwich back ({e}). Is the game running?"))?;
+    let bytes = std::fs::read(fixed).map_err(|e| crate::i18n::Msg::new("hamguard.couldntReadFixedHam", "Couldn't read the fixed Ham Sandwich ({{reason}}).").arg("reason", &e).en())?;
+    crate::sys::write_atomic(&p, &bytes).map_err(|e| crate::i18n::Msg::new("hamguard.couldntPutFixedHam", "Couldn't put the fixed Ham Sandwich back ({{reason}}). Is the game running?").arg("reason", &e).en())?;
     Ok(Outcome::Restored(backup))
 }
 

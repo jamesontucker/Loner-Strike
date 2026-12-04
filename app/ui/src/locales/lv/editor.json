@@ -142,7 +142,8 @@
       "problems": "Problēmas {{n}}",
       "warnings": "Brīdinājumi {{n}}",
       "notes": "Piezīmes {{n}}"
-    }
+    },
+    "at": "pie {{where}}"
   },
   "commandPalette": {
     "findACommand": "Meklēt komandu",
@@ -176,7 +177,8 @@
     "typeACommand": "Ieraksti komandu vai entītijas nosaukumu…",
     "start": "Sākt no",
     "entityNumber": "Entītija {{id}}",
-    "removeKey": "Noņemt {{key}}"
+    "removeKey": "Noņemt {{key}}",
+    "or": "vai"
   },
   "compilePanel": {
     "gettingTheMapCompiler": "Iegūst karšu kompilatoru",
@@ -373,7 +375,8 @@
     "inThisMap_one": "Šajā kartē {{count}} komponents.",
     "inThisMap_other": "Šajā kartē {{count}} komponenti.",
     "saved2": "Saglabāts:",
-    "aComponentFileAdds": "Komponentu fails tos pievieno kartei, kad tā ielādējas, bez kompilēšanas, arī standarta kartēm (vajag ieslēgtu gm_components)."
+    "aComponentFileAdds": "Komponentu fails tos pievieno kartei, kad tā ielādējas, bez kompilēšanas, arī standarta kartēm (vajag ieslēgtu gm_components).",
+    "modeAny": "jebkurš"
   },
   "contentBrowser": {
     "drawingTheModel": "Zīmē modeli",
@@ -586,7 +589,9 @@
     "skyLetsTheSun": "Debesis ielaiž sauli (āra zonas). Melns saglabā gaismu tādu, kāda tā ir visā kartē (iekštelpas).",
     "openAView": "Vispirms atver kartes skatu.",
     "compileOnlyWhatsInside": "Kompilēt tikai to, kas ir kastēs (ātrāk). Viss ārpusē skatā ir aptumšots.",
-    "compileOnlyPart": "Kompilēt tikai daļu kartes: to, kas ir kastēs, noslēgtu. Tiek saglabāts ar projektu."
+    "compileOnlyPart": "Kompilēt tikai daļu kartes: to, kas ir kastēs, noslēgtu. Tiek saglabāts ar projektu.",
+    "boxesOf": "{{count}} no {{max}}",
+    "range": "{{min}} līdz {{max}}"
   },
   "dialogs": {
     "pasteSpecial": "Īpašā ielīmēšana",
@@ -981,7 +986,7 @@
     "thatModesKitIsntInstalled": "Šī režīma komplekts nav instalēts.",
     "orMore": "{{min}} vai vairāk",
     "whatStillNeeds": "Kas vēl vajadzīgs: {{name}}",
-    "noModeKitsAreInstalled": "Nav instalētu režīmu komplektu. Instalējot spēles režīmu (Game Mode Studio, kopiena), tā komplekts tiek pievienots mapē {{folder}}.",
+    "noModeKitsAreInstalled": "Nav instalētu režīmu komplektu. Instalējot spēles režīmu (Spēles režīmu studija, kopiena), tā komplekts tiek pievienots mapē {{folder}}.",
     "mapIsAlsoMade": "Šī karte ir veidota arī režīmam „",
     "dragOntoMap": "Velc uz karti.",
     "badFiles_zero": "{{count}} komplekta failus neizdevās nolasīt: {{list}}",
@@ -992,8 +997,13 @@
     "savedWithTheMap": "Saglabāts ar karti. Pārbaudes uzskaita, kas katram no šiem režīmiem vēl vajadzīgs, testēšana tos piedāvā pirmos, un publicējot norāda, ka karte tos atbalsta.",
     "up": "līdz {{max}}",
     "creaturesItSpawnsGive": "Radības, ko tas rada: {{creatures}}. Dod tām vietu un botu ceļus.",
-    "whichIsntInstalledHere": "”, kas šeit nav instalēts, tāpēc nevar pārbaudīt, kas tam vajadzīgs. Instalē to (Game Mode Studio vai kopiena), lai to redzētu.",
-    "placeName": "Novietot {{name}}"
+    "whichIsntInstalledHere": "”, kas šeit nav instalēts, tāpēc nevar pārbaudīt, kas tam vajadzīgs. Instalē to (Spēles režīmu studijā vai no kopienas), lai to redzētu.",
+    "placeName": "Novietot {{name}}",
+    "markerType": {
+      "path": "Ceļš",
+      "area": "Zona",
+      "spot": "Vieta"
+    }
   },
   "layout": {
     "whatTheColorsMean": "Ko nozīmē krāsas",
@@ -1377,7 +1387,8 @@
       "move": "Pārvietot",
       "turn": "Pagriezt",
       "stretch": "Izstiept"
-    }
+    },
+    "replaced": "Izdarīts."
   },
   "prefabPanel": {
     "searchPrefabs": "Meklēt prefabus",

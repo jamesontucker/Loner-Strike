@@ -11,7 +11,7 @@ import { updateVariable } from "./graphOps";
 import * as api from "./studioApi";
 import type { VarValue } from "./debugState";
 import type { Graph } from "./schema";
-import { tr } from "../../../i18n";
+import { serverText, tr } from "../../../i18n";
 
 /** Who a live value belongs to, for a live tweak: 0 the mode's, a player's index, 1 / 2 a team's. */
 const whoOf = (x: VarValue) => (x.v.endsWith(":T") ? 1 : x.v.endsWith(":CT") ? 2 : x.p);
@@ -39,7 +39,7 @@ function LiveValue({ x, graph, playerName }: { x: VarValue; graph: Graph | null;
     setBusy(true);
     const r = await api.debugCommand({ mode: playing, set: { var: v.id, who: whoOf(x), value: draft, graph } }).catch((e: Error) => ({ error: e.message }));
     setBusy(false);
-    if (r && "error" in r && r.error) setErr(r.error);
+    if (r && "error" in r && r.error) setErr(serverText(r));
     else setDraft(null);
   };
   const asStart = () => {
@@ -81,7 +81,7 @@ function LiveValue({ x, graph, playerName }: { x: VarValue; graph: Graph | null;
             {v?.type === "bool" ? (
               <select className="st-field" value={draft} onChange={(e) => setDraft(e.target.value)} aria-label={tr("studio:debugPanel.newValue", { name: v.name })}>
                 <option value="1">{tr("studio:debugPanel.yes")}</option>
-                <option value="0">no</option>
+                <option value="0">{tr("studio:debugPanel.no")}</option>
               </select>
             ) : en ? (
               <select className="st-field" value={draft} onChange={(e) => setDraft(e.target.value)} aria-label={tr("studio:debugPanel.newValue", { name: v?.name })}>

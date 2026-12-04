@@ -124,11 +124,11 @@ pub fn build(req: &BuildReq) -> Result<Value, String> {
         _ => return Err(crate::i18n::Msg::new("tools.spritemaker.pickHowPicturesFitContain", "Pick how pictures fit: contain, cover or stretch.").en().into()),
     };
     let key = match req.key.as_deref().filter(|k| !k.is_empty()) {
-        Some(k) => Some(hex(k).ok_or("The clear color isn't a color (#rrggbb).")?),
+        Some(k) => Some(hex(k).ok_or_else(|| crate::i18n::Msg::new("tools.spritemaker.clearColorIsntColor", "The clear color isn't a color (#rrggbb).").en())?),
         None => None,
     };
     let tint = match req.tint.as_deref().filter(|k| !k.is_empty()) {
-        Some(k) => hex(k).ok_or("The color isn't a color (#rrggbb).")?,
+        Some(k) => hex(k).ok_or_else(|| crate::i18n::Msg::new("tools.spritemaker.colorIsntColorRrggbb", "The color isn't a color (#rrggbb).").en())?,
         None => [0, 0, 255],
     };
     let pictures: Vec<RgbaImage> = req.frames.iter().map(|f| picture(f).map(|p| cropped(p, req.crop))).collect::<Result<_, _>>()?;
@@ -138,8 +138,8 @@ pub fn build(req: &BuildReq) -> Result<Value, String> {
     let s = spr::parse(&made.bytes, false).map_err(|e| crate::i18n::Msg::new("tools.spritemaker.theSpriteCameOutWrong", "The sprite came out wrong ({{reason}}).").arg("reason", &e).en())?;
     let mut preview = Vec::new();
     for i in 0..s.frames.len() {
-        let (w, h, px) = s.rgba(i).ok_or("The sprite came out wrong.")?;
-        let img = RgbaImage::from_raw(w, h, px).ok_or("The sprite came out wrong.")?;
+        let (w, h, px) = s.rgba(i).ok_or_else(|| crate::i18n::Msg::new("tools.spritemaker.spriteCameOutWrong", "The sprite came out wrong.").en())?;
+        let img = RgbaImage::from_raw(w, h, px).ok_or_else(|| crate::i18n::Msg::new("tools.spritemaker.spriteCameOutWrong", "The sprite came out wrong.").en())?;
         let mut png = Vec::new();
         img.write_to(&mut std::io::Cursor::new(&mut png), image::ImageFormat::Png).map_err(|e| e.to_string())?;
         preview.push(format!("data:image/png;base64,{}", base64::engine::general_purpose::STANDARD.encode(&png)));

@@ -36,7 +36,7 @@
     "adminPowers": "Admina tiesības",
     "kickBanChangeMapsAnd": "Kiks, bans, karšu maiņa un tā tālāk. Nosaka pati loma; admini atver izvēlni ar amxmodmenu konsolē.",
     "allowInEveryMode": "Atļaut visos režīmos",
-    "doubleJumpRespawnNoclipAnd": "Dubultlēciens, respawns, noclip un dieva režīms parasti ir izslēgti režīmos Zombie, Hide and Seek, Deathrun, Kreedz, Knife arena, Base Builder, Soccer Jam, Paintball un Tour of Duty, kur tie sabojātu spēli.",
+    "doubleJumpRespawnNoclipAnd": "Dubultlēciens, respawns, noclip un dieva režīms parasti ir izslēgti režīmos Zombie, Paslēpes, Deathrun, Kreedz, Nažu arēna, Base Builder, Soccer Jam, Paintball un Tour of Duty, kur tie sabojātu spēli.",
     "aPlayerCountsAsTheir": "Spēlētājs skaitās pēc savas augstākās lomas. Boti nekad nesaņem spējas. Tu kā hosts skaities īpašnieks tikai tad, ja sadaļā „VIP un ziedojumi” ieslēgts „Arī tu saņem priekšrocības”. Spēlētāji spēlē var rakstīt <b>/vip</b>, lai redzētu, ko var izmantot.",
     "vip": "/vip",
     "whatSpawnGearGivesAnd": "Ko dod spawna ekipējums un kur cilvēki var atbalstīt tavu serveri.",
@@ -62,7 +62,7 @@
     "aGreenTagInFront": "Zaļa birka čatā pirms vārda: [VIP], bet adminiem un moderatoriem – viņu loma ([MOD], [ADMIN], [OWNER]).",
     "youGetThePerksToo": "Arī tu saņem priekšrocības",
     "asTheHostYoureCounted": "Kā hosts tu skaities īpašnieks spawna ekipējumam un augstāk minētajām spējām.",
-    "toKeepThingsFairModes": "Lai būtu godīgi, tādos režīmos kā Zombie, Hide and Seek, Deathrun, Kreedz un Knife arena spawna priekšrocības tiek izlaistas, bet deathmatch un viena ieroča režīmi dod tikai bruņas un komplektu. Izmaiņas uzreiz nonāk notiekošā spēlē; režīma pārbaude notiek nākamajā kartē.",
+    "toKeepThingsFairModes": "Lai būtu godīgi, tādos režīmos kā Zombie, Paslēpes, Deathrun, Kreedz un Nažu arēna spawna priekšrocības tiek izlaistas, bet deathmatch un viena ieroča režīmi dod tikai bruņas un komplektu. Izmaiņas uzreiz nonāk notiekošā spēlē; režīma pārbaude notiek nākamajā kartē.",
     "removed": "Noņemts",
     "saved": "Saglabāts"
   },
@@ -174,8 +174,8 @@
     "justNow": "tikko"
   },
   "roles": {
-    "everythingIncludingServerSettingsConsole": "Viss, ieskaitot servera iestatījumus, konsoles komandas un visu Game Mode Menu (F3, F4). Birka [OWNER]. Citi admini viņu nevar izmest.",
-    "kickBanSlayChangeMaps": "Kiks, bans, nogalināšana, karšu maiņa, spēlētāju pārcelšana starp komandām, balsojumi, adminu čats un izvēlnes, kā arī Game Mode Menu mača daļa (režīms, karte, boti, mača iestatījumi; F4 – restarti, boti, respawns, balsojumi). Rezervēta vieta un birka [ADMIN]. Plus spējas, ko izvēlies zemāk.",
+    "everythingIncludingServerSettingsConsole": "Viss, ieskaitot servera iestatījumus, konsoles komandas un visu Režīmu izvēlni (F3, F4). Birka [OWNER]. Citi admini viņu nevar izmest.",
+    "kickBanSlayChangeMaps": "Kiks, bans, nogalināšana, karšu maiņa, spēlētāju pārcelšana starp komandām, balsojumi, adminu čats un izvēlnes, kā arī Režīmu izvēlnes mača daļa (režīms, karte, boti, mača iestatījumi; F4 – restarti, boti, respawns, balsojumi). Rezervēta vieta un birka [ADMIN]. Plus spējas, ko izvēlies zemāk.",
     "kickSlayMovePlayersBetween": "Kiks, nogalināšana, spēlētāju pārcelšana starp komandām, balsojumi, adminu čats un izvēlnes, bet no F4 – raunda restarts, botu skaits, mierīgi boti un karšu vai režīmu balsojumi. Rezervēta vieta un birka [MOD]. Bez baniem, bez piespiedu karšu maiņas.",
     "aReservedSlotTheVip": "Rezervēta vieta, VIP birkas un spējas, ko izvēlies zemāk. Bez admina tiesībām.",
     "owner": "Īpašnieks",

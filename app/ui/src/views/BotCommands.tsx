@@ -1,18 +1,11 @@
 import { tr } from "../i18n";
 import { SectionHead } from "../ui";
 
-// What people can say to the bots (gm_botchat), its own section on the Bots page: [group
-// (misc:botCommands.group.<id>), the lines (English: what the bots understand)]. Kept in
-// step with clause_intent in plugins/scripting/gm_botchat.sma.
-const GROUPS: [string, string[]][] = [
-  ["moving", ["go b", "rush a", "split a", "everyone mid", "go b slow", "fake b", "fall back", "watch flank", "follow me", "trade me", "come here", "wait here", "nvm"]],
-  ["buying", ["eco", "force", "full buy", "someone buy me an awp", "drop me an ak", "give me the bomb"]],
-  ["grenades", ["flash for me", "flash long", "smoke mid", "nade them"]],
-  ["callouts", ["two long", "awp mid", "they're all b", "bomb b", "one short he's low"]],
-  ["bomb", ["plant b", "plant here", "go defuse", "where's the bomb"]],
-  ["questions", ["money?", "what gun?", "hp?", "how many kills?", "got armor?", "how many left?", "where are they?", "where are you?", "who has awp?", "are they eco?"]],
-  ["fun", ["jump", "crouch spam", "spray that wall"]],
-];
+// What people can say to the bots (gm_botchat), its own section on the Bots page: a group's
+// heading (misc:botCommands.group.<id>) and its examples (misc:botCommands.lines.<id>, comma
+// separated; English is what the bots understand). Kept in step with clause_intent in
+// plugins/scripting/gm_botchat.sma.
+const GROUPS = ["moving",  "buying",  "grenades",  "callouts",  "bomb",  "questions",  "fun"];
 
 export function BotCommands() {
   return (
@@ -23,10 +16,10 @@ export function BotCommands() {
         note={tr("misc:botCommands.note")}
       />
       <dl>
-        {GROUPS.map(([group, lines]) => (
+        {GROUPS.map((group) => (
           <div key={group}>
             <dt>{tr(`misc:botCommands.group.${group}`)}</dt>
-            <dd>{lines.join(", ")}</dd>
+            <dd>{tr(`misc:botCommands.lines.${group}`)}</dd>
           </div>
         ))}
       </dl>

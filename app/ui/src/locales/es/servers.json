@@ -193,7 +193,7 @@
   },
   "addLoner": {
     "addingLonerStrikeTo": "Agregando Loner-Strike a {{name}}…",
-    "addLonerStrikeToThis": "¿Agregar Loner-Strike a este servidor? Instala Metamod-P, AMX Mod X, ReGameDLL y el Game Mode Menu. Cada archivo que reemplaza se respalda, y al quitarlo en Mods vuelven a su lugar.",
+    "addLonerStrikeToThis": "¿Agregar Loner-Strike a este servidor? Instala Metamod-P, AMX Mod X, ReGameDLL y el Menú de modos. Cada archivo que reemplaza se respalda, y al quitarlo en Mods vuelven a su lugar.",
     "addLonerStrike": "Agregar Loner-Strike",
     "addingLonerStrike": "Agregando Loner-Strike…",
     "lonerStrikeIsOnThe": "Loner-Strike está en el servidor",
@@ -305,7 +305,7 @@
     "alreadyHasEverythingHas": "{{server}} ya tiene todo lo que tiene {{source}}.",
     "copyingModsTo": "Copiando mods a {{name}}…",
     "copyModsFromAnotherServer": "Copiar mods de otro servidor",
-    "installsTheModesAndAdd": "Instala los modos y add-ons que tiene otro servidor y este no. No se quita nada de este servidor y su configuración se mantiene.",
+    "installsTheModesAndAdd": "Instala los modos y complementos que tiene otro servidor y este no. No se quita nada de este servidor y su configuración se mantiene.",
     "newModsLoadAfterA": " Los mods nuevos se cargan después de un reinicio.",
     "copyFrom": "Copiar de",
     "toAdd_one": "{{count}} para agregar",
@@ -366,9 +366,9 @@
     "delete": "Borrar",
     "stopToRebuild": "Detén el servidor primero para reconstruirlo.",
     "stopToReinstall": "Detén el servidor primero para reinstalarlo.",
-    "reinstallsExtra_one": "Reinstala Metamod-P, AMX Mod X, ReGameDLL y el modo extra con sus add-ons. Arregla un servidor que no inicia o perdió sus mods. La configuración, los admins y los mapas se mantienen.",
-    "reinstallsExtra_other": "Reinstala Metamod-P, AMX Mod X, ReGameDLL y los {{count}} modos extra y add-ons que tiene. Arregla un servidor que no inicia o perdió sus mods. La configuración, los admins y los mapas se mantienen.",
-    "reinstallsExtra_many": "Reinstala Metamod-P, AMX Mod X, ReGameDLL y los {{count}} modos extra y add-ons que tiene. Arregla un servidor que no inicia o perdió sus mods. La configuración, los admins y los mapas se mantienen.",
+    "reinstallsExtra_one": "Reinstala Metamod-P, AMX Mod X, ReGameDLL y el modo extra con sus complementos. Arregla un servidor que no inicia o perdió sus mods. La configuración, los admins y los mapas se mantienen.",
+    "reinstallsExtra_other": "Reinstala Metamod-P, AMX Mod X, ReGameDLL y los {{count}} modos extra y complementos que tiene. Arregla un servidor que no inicia o perdió sus mods. La configuración, los admins y los mapas se mantienen.",
+    "reinstallsExtra_many": "Reinstala Metamod-P, AMX Mod X, ReGameDLL y los {{count}} modos extra y complementos que tiene. Arregla un servidor que no inicia o perdió sus mods. La configuración, los admins y los mapas se mantienen.",
     "reinstallsBuiltIn": "Reinstala Metamod-P, AMX Mod X, ReGameDLL y los modos incluidos. Arregla un servidor que no inicia o perdió sus mods. La configuración, los admins y los mapas se mantienen."
   },
   "console": {
@@ -666,7 +666,7 @@
     "bots": "Bots",
     "rules": "Reglas",
     "fun": "Efectos",
-    "addOns": "Add-ons",
+    "addOns": "Complementos",
     "players": "Jugadores",
     "moderation": "Moderación",
     "stats": "Estadísticas",
@@ -711,5 +711,46 @@
   "upMin": "activo {{min}} min",
   "upHMin": "activo {{h}} h {{min}} min",
   "sectionsOf": "Secciones de {{name}}",
-  "portNumber": "puerto {{port}}"
+  "portNumber": "puerto {{port}}",
+  "security": {
+    "passwords": {
+      "label": "Inicio de sesión SSH solo con clave",
+      "why": "El inicio de sesión con contraseña está activado, así que cualquiera en internet puede seguir adivinando. Loner-Strike usa tu clave, así que desactivar las contraseñas es seguro."
+    },
+    "user": {
+      "label": "No corre como root",
+      "why": "El servidor corre como root, la cuenta con más poder. Funciona igual, pero un bug del juego podría llegar a toda la máquina. Un usuario aparte es más seguro: la guía completa en GitHub explica cómo agregar uno."
+    },
+    "rcon": {
+      "label": "RCON cerrado a internet",
+      "why": "Cualquiera puede probar la contraseña de consola desde internet. Solo esta máquina la necesita (Loner-Strike llega a ella por SSH).",
+      "whyShared": "Se deja abierto porque en esta máquina corre otro servidor de juego, y su dueño puede manejarlo con RCON remoto (HLSW o un panel web). Cerrarlo afecta a todos los servidores de juego de aquí (UDP 27015-27020): los servidores de Loner-Strike no lo necesitan abierto."
+    },
+    "updates": {
+      "label": "Actualizaciones de seguridad automáticas",
+      "why": "Los arreglos de seguridad de la máquina no se instalan solos."
+    },
+    "fail2ban": {
+      "label": "fail2ban frena los intentos de adivinar",
+      "why": "Hay bots probando inicios de sesión SSH todo el día. fail2ban bloquea una dirección tras unos pocos fallos."
+    },
+    "reboot": {
+      "label": "Ningún reinicio pendiente",
+      "why": "Una actualización (casi siempre un kernel nuevo) espera que la máquina se reinicie. Reiníciala cuando nadie esté jugando; el servidor vuelve a iniciar solo."
+    },
+    "sandbox": {
+      "label": "El juego en su sandbox",
+      "why": "El servicio del juego es de un Loner-Strike más viejo. Se actualiza la próxima vez que inicie el servidor."
+    },
+    "memory": {
+      "why": "La memoria está casi llena, así que la máquina puede ponerse lenta o detener el servidor. Ayuda tener menos bots o servidores en esta máquina, o un plan con más memoria."
+    },
+    "cpu": {
+      "why": "La máquina tiene más trabajo del que sus procesadores pueden seguir, y los jugadores lo sienten como lag. Ayuda tener menos bots o servidores en ella, o un plan con más CPU."
+    },
+    "logs": {
+      "label": "Logs bajo control",
+      "why": "Nada recorta los logs del servidor, así que crecen hasta llenar el disco. Loner-Strike puede recortarlos una vez al día."
+    }
+  }
 }

@@ -135,7 +135,7 @@ export const TEMPLATES = (): Template[] => ([
   },
   {
     id: "ct",
-    label: "Counter-Terrorist",
+    label: tx("counterTerrorist"),
     note: tx("blueCtBadgePairs"),
     make: () => {
       const d = blankDoc("square");

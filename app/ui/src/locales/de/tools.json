@@ -18,7 +18,7 @@
       "blurb": "Bau deine eigenen Maps, Spielmodi, Kreaturen und Plugins."
     },
     "mapTools": {
-      "label": "Map-Tools",
+      "label": "Map-Werkzeuge",
       "blurb": "Mach jede Map fit für Bots und Spieler: Fehlendes beheben, Bots anlernen, Orte benennen, Radar erstellen."
     },
     "personalize": {
@@ -68,15 +68,15 @@
       "blurb": "Bau deine eigenen Maps aus Brushes, wie in Hammer, in einer 3D-Ansicht."
     },
     "studio": {
-      "label": "Game Mode Studio",
+      "label": "Spielmodus-Studio",
       "blurb": "Bau einen Spielmodus aus Nodes und Verbindungen, dann teste ihn mit Bots und sieh ihm beim Laufen zu."
     },
     "creatures": {
-      "label": "Creature Studio",
+      "label": "Kreaturen-Studio",
       "blurb": "Bau die Kreaturen, die Modi auf dich hetzen: Zombies, Aliens, Geschütze und Bosse, samt ihren Wellen."
     },
     "plugins": {
-      "label": "Plugin Studio",
+      "label": "Plugin-Studio",
       "blurb": "Schreib AMX-Mod-X-Plugins mit Vorschlägen und Doku und probier sie mit einem Klick in deinem Spiel aus."
     },
     "doctor": {
@@ -88,7 +88,7 @@
       "blurb": "Bots spielen ein paar Minuten ein Match auf einer Map; ein Bericht zeigt, wo sie kämpfen, fallen, hängen bleiben oder nie hingehen."
     },
     "navfix": {
-      "label": "Nav-Fixer",
+      "label": "Nav-Reparatur",
       "blurb": "Korrigiere, wo Bots laufen können: verpasste Balken und Kanten ergänzen, Areas verbinden, Drops markieren."
     },
     "callouts": {
@@ -96,7 +96,7 @@
       "blurb": "Benenne Orte auf einer Map, damit Bots sagen, wo sie sind, und verstehen, welchen Ort du meinst."
     },
     "radar": {
-      "label": "Radar-Maker",
+      "label": "Radar-Ersteller",
       "blurb": "Erstell die Übersicht einer Map: das Bild von oben, das Zuschauer und HLTV-Zuschauer sehen, aus der Map gezeichnet."
     },
     "playercfg": {
@@ -108,11 +108,11 @@
       "blurb": "Bestimme, wer die Bots sind: Arten von Leuten, wie sie spielen und reden, und die Namen der Stammspieler."
     },
     "spray": {
-      "label": "Spray-Maker",
+      "label": "Spray-Ersteller",
       "blurb": "Mach dein Spray aus Bildern, Text und Stickern und sieh es so, wie das Spiel es zeichnet."
     },
     "map": {
-      "label": "Map-Viewer",
+      "label": "Map-Betrachter",
       "blurb": "Lauf durch eine Map: Spawns, Türen, Trigger, die Nav der Bots und was sie gelernt haben."
     },
     "replay": {
@@ -150,8 +150,8 @@
   "mapFileNoSurfaces": "Diese Map-Datei hat keine Flächen zum Zeichnen. Vielleicht ist sie unfertig oder beschädigt.",
   "mapsEntitiesCouldntRead": "Die Entities dieser Map ließen sich nicht lesen, daher werden Spawns und Türen nicht angezeigt.",
   "recordingGetMapOpen": "Diese Aufnahme ist von {{map}}. Hol dir die Map und öffne die Aufnahme dann erneut.",
-  "tools": "Tools",
-  "toolsWorkComputerRunning": "Tools laufen auf dem Computer, auf dem Loner-Strike läuft.",
+  "tools": "Werkzeuge",
+  "toolsWorkComputerRunning": "Die Werkzeuge laufen auf dem Computer, auf dem Loner-Strike läuft.",
   "wasdMoveShiftFaster": "WASD bewegen · Umschalt schneller · Klick wählt aus · Esc gibt die Maus frei",
   "cameraGameUnitsX": "Wo die Kamera ist, in Spiel-Units (x y z), und wohin sie blickt",
   "botThoughts": " · mit Bot-Gedanken",

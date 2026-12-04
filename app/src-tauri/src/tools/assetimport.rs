@@ -51,7 +51,7 @@ fn kind_words(kind: &str) -> &'static str {
 /// Where a file of this kind goes in the game folder (`models/custom/x.mdl`...), or why it can't:
 /// the Content Browser's name rules, then the kind's own folder.
 pub fn game_place(kind: &str, name: &str) -> Result<(String, &'static str), String> {
-    let (want_ext, dir) = kind_spec(kind).ok_or("That isn't a kind of file the pickers take.")?;
+    let (want_ext, dir) = kind_spec(kind).ok_or_else(|| crate::i18n::Msg::new("tools.assetimport.isntKindFilePickers", "That isn't a kind of file the pickers take.").en())?;
     let (rel, ext) = place_for(name)?;
     if ext != want_ext {
         return Err(match kind {
@@ -227,8 +227,8 @@ pub fn project_files(projects: &[PathBuf], kind: &str) -> Vec<Value> {
 /// A project file (and a model's companions) into the game, the same checked way. The project
 /// must be one of `projects` (the editor's recent list) and the file inside its folder.
 pub fn adopt(hl: &Path, game: &str, projects: &[PathBuf], kind: &str, project: &str, rel: &str, rename: Option<&str>) -> Result<Value, String> {
-    let proj = projects.iter().find(|p| p.to_string_lossy() == project).ok_or("That project isn't in your recent map projects any more.")?;
-    let folder = proj.parent().ok_or("That project's folder can't be read.")?;
+    let proj = projects.iter().find(|p| p.to_string_lossy() == project).ok_or_else(|| crate::i18n::Msg::new("tools.assetimport.projectIsntYourRecent", "That project isn't in your recent map projects any more.").en())?;
+    let folder = proj.parent().ok_or_else(|| crate::i18n::Msg::new("tools.assetimport.projectsFolderCantRead", "That project's folder can't be read.").en())?;
     let rel = rel.replace('\\', "/");
     if rel.is_empty() || rel.starts_with('/') || rel.split('/').any(|p| p == ".." || p.is_empty() || p.contains(':')) {
         return Err(crate::i18n::Msg::new("tools.assetimport.fileIsntProjectsFolder", "That file isn't in the project's folder.").en().into());
@@ -273,7 +273,7 @@ fn forbidden() -> Response {
 /// The game the pickers put files in: the selected one, on this computer, never the real game
 /// in a test build.
 fn target(st: &Shared) -> Result<(PathBuf, String), String> {
-    let g = st.local_game().ok_or("Set up the game on this computer first.")?;
+    let g = st.local_game().ok_or_else(|| crate::i18n::Msg::new("tools.studio.settings.setGameComputerFirst", "Set up the game on this computer first.").en())?;
     if g.remote.is_some() {
         return Err(crate::i18n::Msg::new("tools.assetimport.thisServerIsOnAnother", "This server is on another computer: add files to it there.").en().into());
     }

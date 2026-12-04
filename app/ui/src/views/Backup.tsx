@@ -111,7 +111,7 @@ export function BackupSheet({ only, scope = "all", onClose }: { only?: string[];
       // `on`: an answer for what was picked before is ignored
       post("/api/backup/estimate", { sources: ids.split(","), content: full ? "full" : "light", parts: partIds.split(",") }).then((r) => {
         if (!on) return;
-        if (r.error) setSizeError(r.error);
+        if (r.error) setSizeError(serverText(r));
         else setSize(Number(r.bytes) || 0);
       });
     }, 300);
@@ -141,7 +141,7 @@ export function BackupSheet({ only, scope = "all", onClose }: { only?: string[];
         {!info ? (
           <p className="muted"><span className="spinner" aria-hidden="true" />{tr("backup:looking")}</p>
         ) : info.error ? (
-          <p className="err-text">{info.error}</p>
+          <p className="err-text">{serverText(info)}</p>
         ) : only && !sources.length ? (
           <>
             <p className="muted measure">{only.some((id) => id.startsWith("local:")) ? tr("backup:gameNotSetUp") : tr("backup:serverNotSetUp")}</p>
@@ -374,8 +374,8 @@ export function RestoreSheet({ to, scope = "all", servers, onClose, onChanged }:
     await run("restore:start", async () => {
       setProblem("");
       const r = await post("/api/backup/restore", { file: opened!.file, index, target: where, machine, server, name, parts: [...partSet], password: pw, skip_secrets: skipSecrets, plugin_code: pluginCode && partSet.has("plugins"), update_mods: updateMods });
-      if (r.wrong_password || r.need_password) return setProblem(r.error ?? "");
-      if (r.error) return setProblem(r.error);
+      if (r.wrong_password || r.need_password) return setProblem(serverText(r));
+      if (r.error) return setProblem(serverText(r));
       setRunning(true);
       onChanged();
     }, tr("backup:starting"));
@@ -397,7 +397,7 @@ export function RestoreSheet({ to, scope = "all", servers, onClose, onChanged }:
         ) : ended ? (
           <>
             <p>{ended.ok ? tr("backup:doneDot") : tr("backup:stoppedPart")}</p>
-            {!ended.ok && ended.error && <p className="err-text" role="alert">{ended.error}</p>}
+            {!ended.ok && ended.error && <p className="err-text" role="alert">{serverText(ended)}</p>}
             {ended.notes.length > 0 && <ul className="plain-list">{ended.notes.map((n) => <li key={n}>{n}</li>)}</ul>}
             {!ended.ok && where.startsWith("new") && <p className="muted small-note">{tr("backup:newNotFinished")}</p>}
             <div className="row">

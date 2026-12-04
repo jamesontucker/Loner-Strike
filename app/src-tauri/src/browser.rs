@@ -311,7 +311,7 @@ fn rows(addresses: Vec<(String, Option<Value>)>) -> Vec<Value> {
 
 fn internet() -> Result<Vec<Value>, String> {
     let r = crate::sys::http().get(format!("{LIST_URL}/servers")).timeout(Duration::from_secs(8)).send().map_err(|_| crate::i18n::Msg::new("browser.couldntReachTheLonerStrike", "Couldn't reach the Loner-Strike server list. Check your internet connection.").en())?;
-    let v: Value = r.text().ok().and_then(|t| serde_json::from_str(&t).ok()).ok_or("The server list sent something unexpected. Try again in a minute.")?;
+    let v: Value = r.text().ok().and_then(|t| serde_json::from_str(&t).ok()).ok_or_else(|| crate::i18n::Msg::new("browser.serverListSentSomething", "The server list sent something unexpected. Try again in a minute.").en())?;
     let list = v["servers"].as_array().cloned().unwrap_or_default();
     let addresses = list
         .into_iter()
@@ -419,12 +419,12 @@ async fn api_connect(State(st): State<Shared>, headers: HeaderMap, Json(req): Js
         return (StatusCode::FORBIDDEN, Json(json!({"error": "forbidden"})));
     }
     let r = tokio::task::spawn_blocking(move || -> Result<Value, String> {
-        let address = clean_address(&req.address).ok_or("That isn't a server address.")?;
+        let address = clean_address(&req.address).ok_or_else(|| crate::i18n::Msg::new("browser.thatIsntAServerAddress", "That isn't a server address.").en())?;
         let password = req.password.trim().to_string();
         if !password.is_empty() && !crate::sharing::password_ok(&password) {
             return Err(crate::i18n::Msg::new("browser.passwordsCanUseLettersNumbers", "Passwords can use letters, numbers, - and _ (up to 24).").en().into());
         }
-        let install = crate::servers::client(&st).ok_or("Couldn't find the game to join with.")?;
+        let install = crate::servers::client(&st).ok_or_else(|| crate::i18n::Msg::new("servers.couldntFindGameJoin", "Couldn't find the game to join with.").en())?;
         let game = if req.game == "czero" { "czero" } else { "cstrike" };
         if !install.games.iter().any(|g| g == game) {
             return Err(crate::i18n::Msg::new("browser.thisServerRunsWhichIsnt", "This server runs {{game}}, which isn't installed here.").arg("game", &(if game == "czero" { "Condition Zero" } else { "Counter-Strike 1.6" })).en());
@@ -463,7 +463,7 @@ pub fn register(address: &str) -> Result<(), String> {
         .body(json!({"address": address}).to_string())
         .send()
         .map_err(|_| crate::i18n::Msg::new("browser.couldntReachLonerStrike", "Couldn't reach the Loner-Strike server list.").en())?;
-    let v: Value = r.text().ok().and_then(|t| serde_json::from_str(&t).ok()).ok_or("The server list sent something unexpected.")?;
+    let v: Value = r.text().ok().and_then(|t| serde_json::from_str(&t).ok()).ok_or_else(|| crate::i18n::Msg::new("browser.serverListSentSomething2", "The server list sent something unexpected.").en())?;
     if v["ok"].as_bool() == Some(true) {
         Ok(())
     } else {

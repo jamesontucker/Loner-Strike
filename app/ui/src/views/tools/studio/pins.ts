@@ -36,8 +36,8 @@ export function typeOk(g: Graph, t: string): boolean {
 export function typeLabel(g: Graph | null, t: string): string {
   const c = container(t);
   if (c) return c.kind === "array" ? tr("studio:pins.array", { type: typeLabel(g, c.item) }) : tr("studio:pins.map", { key: typeLabel(g, c.key ?? "text"), type: typeLabel(g, c.item) });
-  if (t.startsWith("enum:")) return allEnums(g).find((e) => `enum:${e.id}` === t)?.name ?? "Enum";
-  if (t.startsWith("struct:")) return allStructs(g).find((s) => `struct:${s.id}` === t)?.name ?? "Struct";
+  if (t.startsWith("enum:")) return allEnums(g).find((e) => `enum:${e.id}` === t)?.name ?? tr("studio:pins.enum");
+  if (t.startsWith("struct:")) return allStructs(g).find((s) => `struct:${s.id}` === t)?.name ?? tr("studio:pins.struct");
   return PIN_TYPES[t]?.label ?? t;
 }
 
@@ -182,7 +182,7 @@ export function pinsOf(g: Graph, n: GNode): Pins {
     }
     case "flow.switch_num":
     case "flow.switch_text":
-      outputs = [...switchCases(n, def).map((c, i) => execPin(`c${i}`, c)), execPin("default", def.outputs.find((p) => p.id === "default")?.label || "Default")];
+      outputs = [...switchCases(n, def).map((c, i) => execPin(`c${i}`, c)), execPin("default", def.outputs.find((p) => p.id === "default")?.label || tr("studio:pins.default"))];
       break;
     case "flow.sequence":
       outputs = Array.from({ length: Math.max(1, countParam(n, def, "count", 32)) }, (_, i) => execPin(`then${i}`, tr("studio:pins.thenN", { n: i })));

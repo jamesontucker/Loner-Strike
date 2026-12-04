@@ -73,7 +73,7 @@ export function TypePicker({
               </option>
             ))}
           </select>
-          <span className="st-muted">to</span>
+          <span className="st-muted">{tr("studio:typePicker.to")}</span>
         </>
       )}
       {shape !== "exec" && (
@@ -87,7 +87,7 @@ export function TypePicker({
               ))}
             </optgroup>
           ))}
-          {!items.some(([k]) => k === item) && <option value={item}>{typeLabel(graph, item)} (gone)</option>}
+          {!items.some(([k]) => k === item) && <option value={item}>{tr("studio:typePicker.gone", { type: typeLabel(graph, item) })}</option>}
         </select>
       )}
     </span>

@@ -9,7 +9,8 @@ import { Loading, Row, Rows } from "../common";
 import { ActionBar } from "../common/ActionBar";
 import { errorText, useBusy } from "../common/api";
 import { resetWaves, saveWaves, wavesStatus, type WaveRow, type WaveSet } from "./creaturesApi";
-import { tr, Trans, type Vars } from "../../../i18n";
+import { serverText, tr, Trans, type Vars } from "../../../i18n";
+import { modeName as shownMode } from "../../../gameText";
 const tx = (k: string, v?: Vars) => tr(k, v, "creatures");
 
 const COLOURS = ["#c9b458", "#8c9a6a", "#d9774b", "#7aa6c2", "#b07cc6", "#6fbf8e", "#e0a85a", "#a0a0a0", "#c46a6a", "#5f8fd6", "#9fbf4a", "#d68fb8", "#4fb3b3", "#b89a6a", "#8a7ad6", "#d6c24f"];
@@ -88,26 +89,26 @@ export function WavesTab() {
     setW({ ...w, rows: [...rows, { from, to: null, mix: clone(last?.mix ?? [["zombie", 10]]) }] });
   };
   const own = st.data.defaults[w.mode];
-  const modeName = info?.name ?? w.mode;
+  const modeName = info ? shownMode(info) : w.mode;
   const reset = () =>
     run(tx("resetting"), async () => {
       if (!(await ask(tx("goBackSOwn", { modeName }), { ok: tx("resetAlt") }))) return;
       const r = await resetWaves(w.mode);
-      if (r.error) return toast(r.error, true);
-      toast(r.message || tx("reset"));
+      if (r.error) return toast(serverText(r), true);
+      toast(r.message ? serverText(r, "message") : tx("reset"));
       if (r.status) qc.setQueryData(["tools", "creatures", "waves"], r.status);
     });
   const save = () =>
     run(tx("busy.saving"), async () => {
       const r = await saveWaves(w);
-      if (r.error) return toast(r.error, true);
-      toast(r.message || tx("saved"));
+      if (r.error) return toast(serverText(r), true);
+      toast(r.message ? serverText(r, "message") : tx("saved"));
       if (r.status) qc.setQueryData(["tools", "creatures", "waves"], r.status);
     });
 
   return (
     <div className="cs-waves">
-      {info && !info.reads && <Banner><Trans t={tx} k="savingNowMeansItS" vars={{ note: info.note }} /></Banner>}
+      {info && !info.reads && <Banner><Trans t={tx} k="savingNowMeansItS" vars={{ note: serverText(info, "note") }} /></Banner>}
       {info?.reads && (
         <p className="cs-hint muted" role="note">
           {saved
@@ -117,12 +118,12 @@ export function WavesTab() {
       )}
       <div className="panel">
         <Rows bare>
-          <Row name={tx("mode")} note={info ? info.name : tx("modeReadsWavesIni")}>
+          <Row name={tx("mode")} note={info ? modeName : tx("modeReadsWavesIni")}>
             <span className="row">
               <select value={mode} aria-label={tx("mode")} onChange={(e) => setMode(e.target.value)}>
                 {st.data.modes.map((m) => (
                   <option key={m.id} value={m.id}>
-                    {m.name}
+                    {shownMode(m)}
                   </option>
                 ))}
                 {st.data.sets.filter((s) => !st.data.modes.some((m) => m.id === s.mode)).map((s) => (

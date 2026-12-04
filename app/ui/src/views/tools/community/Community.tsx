@@ -32,7 +32,8 @@ import InstalledList, { InstalledActions } from "./Installed";
 import "./community.css";
 import { BOT_NOTE, BOT_RATING_INFO } from "../../../games";
 import { DiscordButton } from "../../DiscordButton";
-import { fmtNumber, serverText, tr, Trans, type Vars } from "../../../i18n";
+import { fmtList, fmtNumber, serverText, tr, Trans, type Vars } from "../../../i18n";
+import { modeName, modeNameOf } from "../../../gameText";
 const tx = (k: string, v?: Vars) => tr(k, v, "community");
 
 type Tab = "browse" | "installed" | "publish" | "yours";
@@ -315,7 +316,7 @@ function Card({ e, onOpen }: { e: Entry; onOpen: () => void }) {
           {e.updated || e.added ? ` · ${ago(e.updated || e.added)}` : ""}
           {e.have ? tx("game") : ""}
         </span>
-        {e.modes.length > 0 && <span className="muted small-note"><Trans t={tx} k="modes" vars={{ join: e.modes.join(", ") }} /></span>}
+        {e.modes.length > 0 && <span className="muted small-note"><Trans t={tx} k="modes" vars={{ join: fmtList(e.modes.map(modeNameOf)) }} /></span>}
         {(e.creatures ?? 0) > 0 && (
           <span className="muted small-note" data-testid="cm-card-creatures" title={tx("customCreaturesComeGo")}>
             <Trans t={tx} k="includesCreature" vars={{ count: e.creatures }} />
@@ -420,7 +421,7 @@ function Creation({ d }: { d: Details }) {
         // (the library notes it a moment after the job ends)
         setTimeout(() => qc.invalidateQueries({ queryKey: ["tools", "community"] }), 1500);
       }
-      else if (j.state === "error") setStage({ state: "failed", message: j.message || tx("couldntInstall") });
+      else if (j.state === "error") setStage({ state: "failed", message: serverText(j, "message") || tx("couldntInstall") });
       else setStage({ state: "installing", job: stage.job, got: j.got, size: j.size, message: j.message });
     };
     const t = setInterval(tick, 1000);
@@ -451,7 +452,7 @@ function Creation({ d }: { d: Details }) {
     }
     if (!r.error && r.kind === "creature") {
       // CP-kind: a creature goes into creatures.ini as its own block (no install job)
-      setStage({ state: "done", map: null, creatures: r.types ?? [], message: r.message });
+      setStage({ state: "done", map: null, creatures: r.types ?? [], message: serverText(r, "message") });
       qc.invalidateQueries({ queryKey: ["tools", "community", "library"] });
       qc.invalidateQueries({ queryKey: ["tools", "creatures"] });
       return;
@@ -463,7 +464,7 @@ function Creation({ d }: { d: Details }) {
       return;
     }
     if (r.error || !r.job) {
-      setStage({ state: "failed", message: r.error || tx("couldntStartInstall") });
+      setStage({ state: "failed", message: serverText(r) || tx("couldntStartInstall") });
       return;
     }
     setStage({ state: "installing", job: r.job });
@@ -475,7 +476,7 @@ function Creation({ d }: { d: Details }) {
     if (!m && !mode) return;
     // (a mode starts on its default map, else the first it's made for)
     const r = await launch(m ?? d.needs?.defaultMap ?? d.item?.mode?.maps?.[0] ?? null, mode);
-    if (r.error) toast(r.error, true);
+    if (r.error) toast(serverText(r), true);
     else toast(tx("startingGame"));
   };
 
@@ -544,11 +545,11 @@ function Creation({ d }: { d: Details }) {
               <div className="row cm-play">
                 <button className="btn primary" onClick={() => play()}>{tx("playBots")}</button>
                 {playable.map((m) => (
-                  <button key={m.id} className="btn" onClick={() => play(m.id)}><Trans t={tx} k="play" vars={{ name: m.name }} /></button>
+                  <button key={m.id} className="btn" onClick={() => play(m.id)}><Trans t={tx} k="play" vars={{ name: modeName(m) }} /></button>
                 ))}
               </div>
               {wanted.length > playable.length && modes.data && (
-                <p className="muted small-note"><Trans t={tx} k="madeForTooAddIn" vars={{ join: wanted.filter((w) => !playable.some((p) => p.id === w)).join(", "), modes: wanted.length - playable.length === 1 ? tx("modeAlt") : tx("thoseModes"), count: wanted.length - playable.length }} /></p>
+                <p className="muted small-note"><Trans t={tx} k="madeForTooAddIn" vars={{ join: fmtList(wanted.filter((w) => !playable.some((p) => p.id === w)).map(modeNameOf)), modes: wanted.length - playable.length === 1 ? tx("modeAlt") : tx("thoseModes"), count: wanted.length - playable.length }} /></p>
               )}
             </div>
           ) : (stage.state === "done" && stage.mode) || (d.kind === "mode" && d.installed?.mode && stage.state !== "done") ? (
@@ -709,7 +710,7 @@ function BotFacts({ d }: { d: Details }) {
     <ul className="cm-facts">
       <li>{m.nav ? (m.lsv ? tx("botsKnowMapFirst") : tx("comesBotNavMap")) : tx("noBotNavBots")}</li>
       {m.nav && m.places && <li>{tx("placesNamedBotsCall")}</li>}
-      {m.modes.length > 0 && <li><Trans t={tx} k="madeFor" vars={{ join: m.modes.join(", ") }} /></li>}
+      {m.modes.length > 0 && <li><Trans t={tx} k="madeFor" vars={{ join: fmtList(m.modes.map(modeNameOf)) }} /></li>}
       {h && (
         <li>
           <Trans t={tx} k="botSimulationMinBotsStuck" vars={{ minutes: h.minutes, count: h.bots, verdict: h.verdict === "good" ? tx("noRealProblems") : h.verdict === "warn" ? tx("fewThingsWorthLook") : tx("realProblemsFound"), falls: h.falls ? tx("falls", { count: h.falls }) : "", stuckPct: fmtNumber(h.stuckPct, { minimumFractionDigits: 1, maximumFractionDigits: 1 }), coverage: h.coveragePct != null ? tx("botsUsedMap", { coveragePct: Math.round(h.coveragePct) }) : "" }} />
@@ -726,8 +727,8 @@ function RemixCreatureButton({ name, title }: { name: string; title: string }) {
   const go = () =>
     run(tx("remixing"), async () => {
       const r = await remixCreature(name);
-      if (r.error) return toast(r.error, true);
-      toast(r.message || tx("yoursChangeRemix", { name: r.name, title }));
+      if (r.error) return toast(serverText(r), true);
+      toast(serverText(r, "message") || tx("yoursChangeRemix", { name: r.name, title }));
       useNav.getState().go("tools", "creatures");
     });
   if (!name) return null;
@@ -741,7 +742,7 @@ function RemixButton({ model, id, name }: { model: Model; id: number; name: stri
   const go = () =>
     run(tx("remixing"), async () => {
       const r = await remixMap(model, id);
-      if (r.error) return toast(r.error, true);
+      if (r.error) return toast(serverText(r), true);
       toast(tx("yoursChangeRemixPublishing", { name: r.name, name2: name }));
       useNav.getState().go("tools", "editor");
     });

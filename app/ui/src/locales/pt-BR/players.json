@@ -98,7 +98,13 @@
     "heal": "Vida e colete",
     "help": "Ajuda e zoeira",
     "money": "Dar $16,000",
-    "team": "Trocar de time"
+    "team": "Trocar de time",
+    "slay": "Slay (matar)",
+    "slap": "Slap (tapa)",
+    "respawn": "Dar respawn",
+    "freeze": "Congelar",
+    "unfreeze": "Descongelar",
+    "noclip": "Noclip"
   },
   "moderation": "Moderação",
   "money": "Dinheiro",

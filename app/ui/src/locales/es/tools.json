@@ -72,15 +72,15 @@
       "blurb": "Construye tus propios mapas con brushes, como en Hammer, en una sola vista 3D."
     },
     "studio": {
-      "label": "Game Mode Studio",
+      "label": "Estudio de modos",
       "blurb": "Arma un modo de juego con nodos y cables, pruébalo con bots y míralo correr."
     },
     "creatures": {
-      "label": "Creature Studio",
+      "label": "Estudio de criaturas",
       "blurb": "Crea las criaturas que los modos te lanzan: zombis, aliens, torretas y jefes, con sus oleadas."
     },
     "plugins": {
-      "label": "Plugin Studio",
+      "label": "Estudio de plugins",
       "blurb": "Escribe plugins de AMX Mod X con sugerencias y documentación, y pruébalos en tu juego con un clic."
     },
     "doctor": {
@@ -120,7 +120,7 @@
       "blurb": "Recorre un mapa: spawns, puertas, triggers, el nav de los bots y lo que aprendieron."
     },
     "replay": {
-      "label": "Replay",
+      "label": "Repetición",
       "blurb": "Mira una partida de bots grabada: a dónde fue cada bot, por qué y dónde cayó."
     },
     "demos": {
@@ -136,7 +136,7 @@
       "blurb": "Encuentra mapas, modos y más hechos con Loner-Strike y pruébalos con un clic; publica lo tuyo."
     }
   },
-  "replaysComeMapSimulator": "Los replays vienen del Simulador de mapas: los bots juegan un mapa y tú ves a dónde fueron.",
+  "replaysComeMapSimulator": "Las repeticiones vienen del Simulador de mapas: los bots juegan un mapa y tú ves a dónde fueron.",
   "searchMaps": "Buscar mapas",
   "showMoreLeft": "Mostrar más (quedan {{left}})",
   "somethingWentWrong": "Algo salió mal.",

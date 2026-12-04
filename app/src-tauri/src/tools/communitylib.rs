@@ -252,7 +252,7 @@ fn remove_files(game: Option<&crate::game::Game>, it: &Installed) -> Result<Vec<
     let mut removed: Vec<String> = Vec::new();
     match it.kind {
         Kind::Map | Kind::Spray | Kind::Texture => {
-            let g = game.ok_or("Set up the game on this computer first.")?;
+            let g = game.ok_or_else(|| crate::i18n::Msg::new("tools.studio.settings.setGameComputerFirst", "Set up the game on this computer first.").en())?;
             let section = if it.section.is_empty() { it.kind.installer().unwrap_or("maps") } else { it.section.as_str() };
             // (the safety net keeps each file the store is about to delete)
             if section == "maps" {
@@ -412,7 +412,7 @@ pub fn mode_clash(game_dir: &Path, graphs: &Path, lib: &[Installed], id: &str, m
 /// the Studio's compiler like one of your own (nothing compiled is ever downloaded).
 pub fn install_mode(st: &Shared, src: &Path, mut it: Installed) -> Result<Value, String> {
     let g = mode_graph(src)?;
-    let game = st.local_game().ok_or("Set up the game on this computer first.")?;
+    let game = st.local_game().ok_or_else(|| crate::i18n::Msg::new("tools.studio.settings.setGameComputerFirst", "Set up the game on this computer first.").en())?;
     let dir = lib_dir();
     let lib = load_all(&dir);
     if let Some(why) = mode_clash(&game.dir, &super::studio::graphs_dir(), &lib, &g.mode.id, it.model, it.gb) {
@@ -548,7 +548,7 @@ fn mode_to_server(st: &Shared, it: &Installed, server_game: &Path) -> Result<(),
     if r["ok"] != json!(true) {
         return Err(format!("{} couldn't be built on this computer.", it.name));
     }
-    let local = st.local_game().ok_or("Set up the game on this computer first.")?;
+    let local = st.local_game().ok_or_else(|| crate::i18n::Msg::new("tools.studio.settings.setGameComputerFirst", "Set up the game on this computer first.").en())?;
     let plugin = super::studio::gen::plugin_name(&g.mode.id);
     let am = server_game.join("addons/amxmodx");
     if !am.join("configs/gamemodes/modes.ini").is_file() {
@@ -638,7 +638,7 @@ pub fn apply_picks(st: &Shared, server: &crate::servers::Entry, new: ServerPick)
     let job = if maps.is_empty() {
         None
     } else {
-        let local = st.local_game().ok_or("Set up the game on this computer first.")?;
+        let local = st.local_game().ok_or_else(|| crate::i18n::Msg::new("tools.studio.settings.setGameComputerFirst", "Set up the game on this computer first.").en())?;
         match crate::mapcopy::start(local.hl.clone(), local.store.records(), maps, vec![server.id.clone()]) {
             Ok(j) => Some(j),
             Err(e) => {
@@ -820,14 +820,14 @@ pub fn keep_previous(game_root: Option<&Path>, records: &serde_json::Map<String,
 /// Studio mode: `st` given). Returns the restored entry.
 pub fn restore_previous(game: Option<&crate::game::Game>, st: Option<&Shared>, dir: &Path, key: &str) -> Result<Installed, String> {
     let pd = prev_dir(dir, key);
-    let prev: Installed = std::fs::read(pd.join("meta.json")).ok().and_then(|b| serde_json::from_slice(&b).ok()).ok_or("There's no earlier version kept.")?;
+    let prev: Installed = std::fs::read(pd.join("meta.json")).ok().and_then(|b| serde_json::from_slice(&b).ok()).ok_or_else(|| crate::i18n::Msg::new("tools.communitylib.theresNoEarlierVersion", "There's no earlier version kept.").en())?;
     // its shared creatures' block as it was (first: a mode's build needs its types)
     if let (Some(g), Ok(b)) = (game, std::fs::read_to_string(pd.join("creatures.block"))) {
         super::creaturepack::restore_block(&g.dir, key, Some(&b))?;
     }
     if prev.kind == Kind::Map {
-        let g = game.ok_or("Set up the game on this computer first.")?;
-        let root = g.store.maps_dir().parent().map(Path::to_path_buf).ok_or("The game folder isn't there.")?;
+        let g = game.ok_or_else(|| crate::i18n::Msg::new("tools.studio.settings.setGameComputerFirst", "Set up the game on this computer first.").en())?;
+        let root = g.store.maps_dir().parent().map(Path::to_path_buf).ok_or_else(|| crate::i18n::Msg::new("tools.communitylib.gameFolderIsntThere", "The game folder isn't there.").en())?;
         let mut copied: Vec<String> = Vec::new();
         for f in crate::archive::walk(&pd.join("files")) {
             let Ok(rel) = f.strip_prefix(pd.join("files")) else { continue };
@@ -1172,7 +1172,7 @@ fn forbidden() -> Response {
 }
 
 fn entry(key: &str) -> Result<Installed, String> {
-    let (model, gb) = parse_key(key).ok_or("That isn't a community creation.")?;
+    let (model, gb) = parse_key(key).ok_or_else(|| crate::i18n::Msg::new("tools.communitylib.isntCommunityCreation", "That isn't a community creation.").en())?;
     load(&lib_dir(), model, gb).ok_or_else(|| crate::i18n::Msg::new("tools.communitylib.thatIsntInstalledFromCommunity", "That isn't installed from Community (any more).").en())
 }
 
@@ -1213,7 +1213,7 @@ async fn api_update(State(st): State<Shared>, h: HeaderMap, Json(req): Json<KeyR
     run(move || {
         let it = entry(&req.key)?;
         let idx = super::community::index_cached();
-        let file = newer(&it, &idx).ok_or("There's no newer version listed.")?;
+        let file = newer(&it, &idx).ok_or_else(|| crate::i18n::Msg::new("tools.communitylib.theresNoNewerVersion", "There's no newer version listed.").en())?;
         apply_update(&st, &it, file)
     })
     .await
@@ -1250,7 +1250,7 @@ async fn api_go_back(State(st): State<Shared>, h: HeaderMap, Json(req): Json<Key
 
 async fn api_notes(axum::extract::Path((model, id)): axum::extract::Path<(String, i64)>) -> Response {
     run(move || {
-        let model = Model::parse(&model).filter(|_| id > 0 && id < 100_000_000).ok_or("That isn't a GameBanana page.")?;
+        let model = Model::parse(&model).filter(|_| id > 0 && id < 100_000_000).ok_or_else(|| crate::i18n::Msg::new("tools.community.thatIsntAGamebananaPage", "That isn't a GameBanana page.").en())?;
         let url = format!("https://gamebanana.com/apiv11/{}/{id}/Updates?_nPage=1&_nPerpage=5", if model == Model::Spray { "Spray" } else { "Mod" });
         let r = crate::sys::http().get(url).header("User-Agent", "LonerStrike/1.0 (community browser)").timeout(Duration::from_secs(15)).send().map_err(|_| crate::i18n::Msg::new("tools.communitylib.couldntReachGamebanana", "Couldn't reach GameBanana.").en())?;
         let mut b = Vec::new();

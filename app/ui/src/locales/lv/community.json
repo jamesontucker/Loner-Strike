@@ -1,6 +1,6 @@
 {
   "fewThingsWorthLook": "dažas lietas, ko vērts apskatīt",
-  "gameModeStudioMode": "Game Mode Studio režīms: tikai iestatījumi, noteikumi un grafi, nekā tāda, kas palaiž kodu.",
+  "gameModeStudioMode": "Spēles režīmu studijas režīms: tikai iestatījumi, noteikumi un grafi, nekā tāda, kas palaiž kodu.",
   "lonerStrikeMapSimulation": "Loner-Strike kartes simulācija neatrada nopietnas problēmas (boti nekrita, neiestrēga un nesaskārās ar kļūdām).",
   "newerLonerStrikeBrings": "To atnes jaunāka Loner-Strike versija: atjaunini lietotni, tad spēles failus, ko tā piedāvā",
   "prefabLibrarySharedPackage": "Prefabs no tavas bibliotēkas: tiek kopīgots kā pakotne, ko citi karšu veidotāji pievieno savai prefabu bibliotēkai, ar to modeļu un tekstūru autoriem, ko tas izmanto.",
@@ -200,7 +200,7 @@
   "installing": "Instalē…",
   "useNewVersionGoes": "{{name}} tiek izmantots: jaunā versija tiks uzlikta pie nākamās kartes maiņas.",
   "gameAlt": "{{map}} ir tavā spēlē.",
-  "gameModeStudioModes": "„{{name}}” ir tavos Game Mode Studio režīmos, autors: {{author}}.",
+  "gameModeStudioModes": "„{{name}}” ir tavos Spēles režīmu studijas režīmos, autors: {{author}}.",
   "listAgainAlt": "{{name}} atkal ir sarakstā. {{note}}",
   "over8Mb": "{{name}} ir lielāks par 8 MB.",
   "unlisted": "{{name}} izņemts no saraksta. {{note}}",
@@ -260,16 +260,16 @@
   "madeForTooAddIn_zero": "Veidots arī režīmiem {{join}}; pievieno {{modes}} sadaļā „Modi”, lai tos spēlētu.",
   "madeForTooAddIn_one": "Veidots arī režīmam {{join}}; pievieno {{modes}} sadaļā „Modi”, lai to spēlētu.",
   "madeForTooAddIn_other": "Veidots arī režīmiem {{join}}; pievieno {{modes}} sadaļā „Modi”, lai tos spēlētu.",
-  "madeGameModeStudio": "Veidots ar Game Mode Studio",
+  "madeGameModeStudio": "Veidots Spēles režīmu studijā",
   "madeLonerStrike": "Veidots ar Loner-Strike",
   "makePackageMapBuilt": "Izveido pakotni no savas uzbūvētās kartes, ieliec to GameBanana, un tā parādīsies šeit.",
-  "makeOneToolsGame": "Izveido to sadaļā Rīki > Game Mode Studio vai remiksē kādu, ko instalēji no Kopienas.",
+  "makeOneToolsGame": "Izveido to sadaļā „Rīki” > „Spēles režīmu studija” vai remiksē kādu, ko instalēji no Kopienas.",
   "makePackage": "Izveidot pakotni",
   "makingCopy": "Veido tavu kopiju…",
   "maps": "Kartes",
-  "mapsGameModeStudio": "Kartes un Game Mode Studio režīmus, ko instalē sadaļā „Rīki” > „Kopiena”, no šejienes var ielikt savos serveros.",
-  "mapsGameModeStudioAlt": "Kartes un Game Mode Studio režīmi no Kopienas, kas ir serverī (serveris: {{name}}). Kartes tiek nokopētas{{uploaded}}, un spēlētāji, kas pievienojas, tās lejupielādē (FastDL, ja ieslēgts). Režīmi vispirms tiek uzbūvēti šajā datorā. Noņem atzīmi, lai kādu atkal noņemtu.",
-  "mapsGameModesMore": "Kartes, spēles režīmi un vēl, veidoti ar Loner-Strike. Izmēģini kādu, un tas tiks instalēts un būs gatavs spēlei ar botiem ar vienu klikšķi. Tiek kopīgots tikai saturs un Game Mode Studio režīmi: nekas, kas palaiž kodu.",
+  "mapsGameModeStudio": "Kartes un Spēles režīmu studijas režīmus, ko instalē sadaļā „Rīki” > „Kopiena”, no šejienes var ielikt savos serveros.",
+  "mapsGameModeStudioAlt": "Kartes un Spēles režīmu studijas režīmi no Kopienas, kas ir serverī (serveris: {{name}}). Kartes tiek nokopētas{{uploaded}}, un spēlētāji, kas pievienojas, tās lejupielādē (FastDL, ja ieslēgts). Režīmi vispirms tiek uzbūvēti šajā datorā. Noņem atzīmi, lai kādu atkal noņemtu.",
+  "mapsGameModesMore": "Kartes, spēles režīmi un vēl, veidoti ar Loner-Strike. Izmēģini kādu, un tas tiks instalēts un būs gatavs spēlei ar botiem ar vienu klikšķi. Tiek kopīgots tikai saturs un Spēles režīmu studijas režīmi: nekas, kas palaiž kodu.",
   "mapsMade": "Kartes, kam tas veidots",
   "markedPortedAnotherGame": "Atzīmēts kā pārnests no citas spēles: GameBanana atļauts tikai nekomerciāli, norādot autoru.",
   "mb": "{{n}} MB",
@@ -292,7 +292,7 @@
   "nextUploadGamebananasPrefabs": "Tālāk: augšupielādē to GameBanana sadaļā Prefabs un pievieno Kopienai.",
   "nextUploadGamebananasSkins": "Tālāk: augšupielādē to GameBanana sadaļā Skins un pievieno Kopienai.",
   "noBotNavBots": "Trūkst botu nav faila: boti iemācās karti, kad tā pirmo reizi ielādējas.",
-  "noGameModeStudio": "Vēl nav Game Mode Studio režīmu",
+  "noGameModeStudio": "Vēl nav Spēles režīmu studijas režīmu",
   "noMapProjectsEditors": "Redaktora neseno sarakstā nav karšu projektu. Vienreiz atver kartes projektu karšu redaktorā, tad pārbaudi vēlreiz.",
   "noNavFitsMap": "Vēl nav šai kartei atbilstoša nav faila, tāpēc tā nesaņems nozīmīti „Darbojas ar botiem”.",
   "noOverviewRadarPicture": "Šai kartei nav pārskata (radara) attēla.",
@@ -308,7 +308,7 @@
   "none": "Nav",
   "noneModelsGameTheres": "Neviens no tās modeļiem nav tavā spēlē, tāpēc nav ko rādīt.",
   "noneThese": "Neviens no šiem",
-  "noneYetOtherPlayers": "Vēl nav. Citu spēlētāju Game Mode Studio režīmi instalējas ar vienu klikšķi un tiek uzbūvēti šajā datorā: nekas, kas palaiž kodu, netiek lejupielādēts.",
+  "noneYetOtherPlayers": "Vēl nav. Citu spēlētāju Spēles režīmu studijas režīmi instalējas ar vienu klikšķi un tiek uzbūvēti šajā datorā: nekas, kas palaiž kodu, netiek lejupielādēts.",
   "notAdded": "Nav pievienots: {{why}}",
   "notNow": "Ne tagad",
   "notSaying": "Nevēlos teikt",
@@ -328,7 +328,7 @@
   "pageReasonNoteSent": "Tiek nosūtīta tikai šī lapa, iemesls un tava piezīme: nekas par tevi vai tavu datoru.",
   "openCallouts": "Atvērt Kolautus",
   "openCreatureStudio": "Atvērt Radību studiju",
-  "openGameModeStudio": "Atvērt Game Mode Studio",
+  "openGameModeStudio": "Atvērt Spēles režīmu studiju",
   "openGamebananasSubmitPage": "Atvērt GameBanana iesniegšanas lapu",
   "openGameModeStudioAlt": "Atvērt Studijā",
   "openStudio": "Atvērt Studijā",
@@ -376,7 +376,7 @@
   "playBots": "Spēlēt ar botiem",
   "plays": "Spēlējams kartēs",
   "playtestScreenshot": "{{map}} testēšanas ekrānuzņēmums",
-  "pluginModesCantShared": "Spraudņu režīmus vēl nevar kopīgot. Game Mode Studio veidotu režīmu var: lietotne uzbūvē tā kodu katra spēlētāja datorā.",
+  "pluginModesCantShared": "Spraudņu režīmus vēl nevar kopīgot. Spēles režīmu studijā veidotu režīmu var: lietotne uzbūvē tā kodu katra spēlētāja datorā.",
   "pngJpegUpMb": "PNG vai JPEG, katrs līdz 8 MB, līdz 6 gab. Saglabāti blakus pakotnei GameBanana attēlu augšupielādei.",
   "publish": "Publicēt {{title}}",
   "publishAlt": "Publicēt",
@@ -417,7 +417,7 @@
   "sendReport": "Sūtīt sūdzību",
   "sending": "Sūta…",
   "settings": "Tikai iestatījumi",
-  "sharedCreationsCantCarry": "Kopīgotie darbi nevar saturēt spraudņus vai programmas. Veido režīmu Game Mode Studio vai neiekļauj šos failus.",
+  "sharedCreationsCantCarry": "Kopīgotie darbi nevar saturēt spraudņus vai programmas. Veido režīmu Spēles režīmu studijā vai neiekļauj šos failus.",
   "sharedUnderGamebananaAccount": "{{names}}. Kopīgots ar tavu GameBanana kontu, tāpēc nekad nesadursies ar spēlētāju pašu tipiem.",
   "shipsBotNavFinished": "Līdzi botu nav fails un pabeigtas kartes zināšanas: boti to labi spēlē jau no pirmā raunda.",
   "shipsBotNavBots": "Līdzi botu nav fails. Botu kartes zināšanas papildinās, kamēr spēlē.",
@@ -497,13 +497,13 @@
   "youHaveIt": "Tev ir",
   "youRemixedThis": "Tu to remiksēji: {{remixedFrom}}",
   "creaturesNamedAccountNever": "Tavas radības ir nosauktas pēc tava konta, tāpēc nekad nesadursies ar citu radībām.",
-  "gameModeStudioModesAlt": "Tavi Game Mode Studio režīmi",
+  "gameModeStudioModesAlt": "Tavi Spēles režīmu studijas režīmi",
   "gamebananaName": "Tavs GameBanana vārds",
   "gamebananaProfile": "Tavs GameBanana profils",
   "sprayGame": "Tavs sprejs spēlē",
   "yours": "Tavi",
   "shared": "Drīkst kopīgot",
-  "madeOthersGameMode": "Citu veidoti ar Game Mode Studio un uzbūvēti šajā datorā. Tie ir tavā režīmu sarakstā; remiksē kādu sadaļā „Rīki” › „Kopiena”, lai padarītu to par savu.",
+  "madeOthersGameMode": "Citu veidoti Spēles režīmu studijā un uzbūvēti šajā datorā. Tie ir tavā režīmu sarakstā; remiksē kādu sadaļā „Rīki” › „Kopiena”, lai padarītu to par savu.",
   "putOneDedicatedServer": "Lai ieliktu kādu dedikētajā serverī, atver servera cilni „Kopienas saturs”.",
   "removingOnePutsBack": "Noņemot kādu, tiek atlikts atpakaļ sprejs, kas tev bija pirms tam.",
   "noneYetSpraysOther": "Vēl nav. Citu Loner-Strike spēlētāju spreji instalējas ar vienu klikšķi; noņemot kādu, tavējais tiek atlikts atpakaļ.",
@@ -663,8 +663,8 @@
       "pluginCalls": "izsauc citus spraudņus",
       "kicksPlayers": "var izmest spēlētājus"
     },
-    "question": "Šis režīms ietekmē ne tikai savu spēli: tas {{list}}. Game Mode Studio režīms var palaist tikai tās komandas, ko atļauj tā pārbaudes, taču, kamēr tas darbojas, tas iedarbojas uz tavu serveri. Instalēt?",
-    "questionDiffers": "Šis režīms dara vairāk, nekā saka tā ieraksts sarakstā: tas {{list}}. Game Mode Studio režīms var palaist tikai tās komandas, ko atļauj tā pārbaudes, taču, kamēr tas darbojas, tas iedarbojas uz tavu serveri. Instalēt?"
+    "question": "Šis režīms ietekmē ne tikai savu spēli: tas {{list}}. Spēles režīmu studijas režīms var palaist tikai tās komandas, ko atļauj tā pārbaudes, taču, kamēr tas darbojas, tas iedarbojas uz tavu serveri. Instalēt?",
+    "questionDiffers": "Šis režīms dara vairāk, nekā saka tā ieraksts sarakstā: tas {{list}}. Spēles režīmu studijas režīms var palaist tikai tās komandas, ko atļauj tā pārbaudes, taču, kamēr tas darbojas, tas iedarbojas uz tavu serveri. Instalēt?"
   },
   "trust": {
     "pulled": {
@@ -685,11 +685,11 @@
     },
     "settingsRisky": {
       "label": "Tikai iestatījumi",
-      "note": "Game Mode Studio režīms: tam nav savu spraudņu, bet tas ietekmē ne tikai savu spēli (skati nozīmītes)."
+      "note": "Spēles režīmu studijas režīms: tam nav savu spraudņu, bet tas ietekmē ne tikai savu spēli (skati nozīmītes)."
     },
     "plugins": {
       "label": "Spraudņi",
-      "note": "Tas palaiž spraudņus, un režīmus ar spraudņiem no kopienas vēl nevar instalēt. Game Mode Studio režīmus var."
+      "note": "Tas palaiž spraudņus, un režīmus ar spraudņiem no kopienas vēl nevar instalēt. Spēles režīmu studijas režīmus var."
     }
   },
   "inPrefabLibrary": "Karšu redaktora prefabu bibliotēkā",
@@ -699,5 +699,8 @@
   "busy": {
     "updatingEverything": "Atjaunina visu…",
     "checkingThePage": "Pārbauda lapu…"
+  },
+  "headKind": {
+    "studioMode": "Spēles režīmu studijas režīms"
   }
 }

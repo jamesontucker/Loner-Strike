@@ -225,7 +225,7 @@ pub fn folders(project: &Path) -> Value {
 
 /// Makes a folder under a type root (`models/props`), safe names only.
 pub fn new_folder(project: &Path, kind: &str, path: &str) -> Result<String, String> {
-    let root = ROOTS.iter().find(|r| r.0 == kind).map(|r| r.1).ok_or("Which kind: model, sprite or sound?")?;
+    let root = ROOTS.iter().find(|r| r.0 == kind).map(|r| r.1).ok_or_else(|| crate::i18n::Msg::new("tools.editor.filemgr.whichKindModelSprite", "Which kind: model, sprite or sound?").en())?;
     let path = path.trim().trim_matches('/').replace('\\', "/");
     let rel = if path.to_ascii_lowercase().starts_with(&format!("{root}/")) { path } else { format!("{root}/{path}") };
     let ext = match kind {
@@ -355,13 +355,13 @@ async fn api_copy_to_mine(State(st): State<Shared>, Extension(ed): Extension<Ed>
         return forbidden();
     }
     blocking(move || {
-        let g = st.local_game().ok_or("Set up the game on this computer first.")?;
+        let g = st.local_game().ok_or_else(|| crate::i18n::Msg::new("tools.studio.settings.setGameComputerFirst", "Set up the game on this computer first.").en())?;
         let game = if g.is_czero() { "czero" } else { "cstrike" };
         let dir = ed.lock().as_ref().and_then(|s| s.project.as_deref().and_then(Path::parent).map(Path::to_path_buf)).ok_or(NO_PROJECT)?;
         if req.folder == "project" {
             return Err(crate::i18n::Msg::new("tools.editor.filemgr.thatOneIsYoursAlready", "That one is yours already.").en().into());
         }
-        let src = super::browser::resolve_file(&g.hl, game, Some(&dir), &req.folder, &req.path).ok_or("That file isn't there any more.")?;
+        let src = super::browser::resolve_file(&g.hl, game, Some(&dir), &req.folder, &req.path).ok_or_else(|| crate::i18n::Msg::new("tools.assetimport.fileIsntMore", "That file isn't there any more.").en())?;
         Ok(copy_to_mine(&src, &req.path, &dir, game))
     })
     .await

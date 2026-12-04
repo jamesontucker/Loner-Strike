@@ -375,7 +375,7 @@ export function TryIt({ info, onClose }: { info: ScInfo; onClose: () => void }) 
             ref={field}
             className="search full"
             maxLength={120}
-            placeholder="are u a bot"
+            placeholder={tr("bots:smartChat.messagePlaceholder")}
             aria-label={tr("bots:smartChat.yourMessage")}
             value={text}
             onChange={(e) => setText(e.target.value)}

@@ -729,5 +729,46 @@
   "upMin": "działa {{min}} min",
   "upHMin": "działa {{h}} godz. {{min}} min",
   "sectionsOf": "Sekcje: {{name}}",
-  "portNumber": "port {{port}}"
+  "portNumber": "port {{port}}",
+  "security": {
+    "passwords": {
+      "label": "Logowanie SSH tylko kluczem",
+      "why": "Logowanie hasłem jest włączone, więc każdy w internecie może je zgadywać bez końca. Loner-Strike używa twojego klucza, więc wyłączenie haseł jest bezpieczne."
+    },
+    "user": {
+      "label": "Bez działania jako root",
+      "why": "Serwer działa jako root, najpotężniejsze konto. To wciąż działa, ale błąd w grze mógłby sięgnąć całej maszyny. Osobny użytkownik jest bezpieczniejszy: pełny poradnik na GitHubie pokazuje, jak go dodać."
+    },
+    "rcon": {
+      "label": "RCON zamknięty dla internetu",
+      "why": "Każdy może próbować hasła konsoli z internetu. Potrzebuje go tylko ta maszyna (Loner-Strike łączy się z nim przez SSH).",
+      "whyShared": "Zostawiony otwarty, bo na tej maszynie działa inny serwer gry, a jego właściciel może nim zarządzać zdalnym RCON-em (HLSW albo panel WWW). Zamknięcie obejmuje każdy serwer gry tutaj (UDP 27015-27020): własne serwery Loner-Strike nie potrzebują go otwartego."
+    },
+    "updates": {
+      "label": "Automatyczne aktualizacje bezpieczeństwa",
+      "why": "Poprawki bezpieczeństwa maszyny nie instalują się same."
+    },
+    "fail2ban": {
+      "label": "fail2ban spowalnia zgadywanie haseł",
+      "why": "Boty przez cały dzień próbują logować się przez SSH. fail2ban blokuje adres po kilku nieudanych próbach."
+    },
+    "reboot": {
+      "label": "Brak oczekującego restartu",
+      "why": "Aktualizacja (zwykle nowe jądro) czeka na restart maszyny. Zrestartuj ją, gdy nikt nie gra; serwer sam uruchomi się ponownie."
+    },
+    "sandbox": {
+      "label": "Gra w swojej piaskownicy",
+      "why": "Usługa gry pochodzi ze starszego Loner-Strike. Zostanie zaktualizowana przy następnym starcie serwera."
+    },
+    "memory": {
+      "why": "Pamięć jest prawie pełna, więc maszyna może zwolnić albo zatrzymać serwer. Pomoże mniej botów lub serwerów na tej maszynie albo plan z większą ilością pamięci."
+    },
+    "cpu": {
+      "why": "Maszyna jest bardziej obciążona, niż nadążają jej procesory, co gracze czują jako lagi. Pomoże mniej botów lub serwerów albo plan z mocniejszym CPU."
+    },
+    "logs": {
+      "label": "Logi pod kontrolą",
+      "why": "Nic nie przycina logów serwera, więc rosną, aż zapełnią dysk. Loner-Strike może przycinać je raz dziennie."
+    }
+  }
 }

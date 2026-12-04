@@ -13,7 +13,7 @@ import { ACTIONS, ALL_ACTIONS, COLOURS, commandWords, keyFromCode, keyLabel, MOU
 import { CrosshairPreview, CrosshairSwatch, type Motion } from "./Crosshair";
 import { cfgStatus, previewCfg, removeCfg, restoreCfg, saveCfg, type Bind, type Choice, type GameCfg } from "./playercfgApi";
 import "./playercfg.css";
-import { tr, Trans, type Vars } from "../../../i18n";
+import { serverText, tr, Trans, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "playercfg");
 
 const toHex = (c: string) =>
@@ -167,7 +167,7 @@ export default function PlayerConfig() {
     const t = setTimeout(async () => {
       const r = await previewCfg(game.game, choice);
       if (!live) return;
-      setLineError(r.error ?? null);
+      setLineError(r.error ? serverText(r) : null);
       setLines(r.error ? null : (r.lines ?? []));
     }, 250);
     return () => {
@@ -208,8 +208,8 @@ export default function PlayerConfig() {
   const netOn = NET().find((p) => Object.entries(p.values).every(([k, v]) => Number(s[k]) === Number(v)))?.id ?? "";
 
   const after = (r: { error?: string; message?: string; status?: GameCfg }, fallback: string) => {
-    if (r.error) return toast(r.error, true);
-    toast(r.message || fallback);
+    if (r.error) return toast(serverText(r), true);
+    toast(serverText(r, "message") || fallback);
     qc.invalidateQueries({ queryKey: ["tools", "playercfg"] });
   };
   const save = () => run(tx("busy.saving"), async () => after(await saveCfg(game.game, choice), tx("saved")));
@@ -255,8 +255,8 @@ export default function PlayerConfig() {
         <Row name={tx("size")} info={tx("autoPicksScreenSize")}>
           <Segmented label={tx("size")} values="auto small medium large" labels={[tx("sizeAuto"), tx("sizeSmall"), tx("sizeMedium"), tx("sizeLarge")].join("|")} current={s.cl_crosshair_size} onPick={(v) => set("cl_crosshair_size", v)} />
         </Row>
-        <Row name="See-through" note={tx("blendsPictureOffSolid")}>
-          <Switch on={on("cl_crosshair_translucent")} onChange={toggle("cl_crosshair_translucent")} label="See-through" />
+        <Row name={tx("seeThrough")} note={tx("blendsPictureOffSolid")}>
+          <Switch on={on("cl_crosshair_translucent")} onChange={toggle("cl_crosshair_translucent")} label={tx("seeThrough")} />
         </Row>
         <Row name={tx("moves")} note={tx("opensWhileRunJump")}>
           <Switch on={on("cl_dynamiccrosshair")} onChange={toggle("cl_dynamiccrosshair")} label={tx("moves")} />

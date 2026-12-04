@@ -94,5 +94,6 @@
   "writesFiles": "{{game}}/overviews/{{map}}.txt i .{{format}}",
   "wayAuto": "{{way}} (Auto)",
   "writes": "Zapisuje: {{what}}",
-  "writesZoom": "Zapisuje: {{what}} · zoom {{zoom}}"
+  "writesZoom": "Zapisuje: {{what}} · zoom {{zoom}}",
+  "installedDone": "Zainstalowano."
 }

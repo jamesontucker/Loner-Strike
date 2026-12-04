@@ -13,7 +13,7 @@ import { useTools } from "../../../stores/tools";
 import { threeToGs, type Vec3 } from "../viewer/coords";
 import { viewElement } from "./Marquee";
 import { snap, useEditor } from "./store";
-import { tr } from "../../../i18n";
+import { serverText, tr } from "../../../i18n";
 
 const add = (a: Vec3, b: Vec3): Vec3 => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
 const sub = (a: Vec3, b: Vec3): Vec3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
@@ -65,7 +65,7 @@ function stepper<T>(send: (v: T, drag: string) => Promise<{ error?: string; crea
       sent = v;
       error = r.error ?? null;
       if (r.created?.brushes?.length) made = r.created.brushes[0];
-      useTools.getState().setHover(r.error ?? null);
+      useTools.getState().setHover(r.error ? serverText(r) : null);
     }
     busy = false;
     done?.();
@@ -123,7 +123,7 @@ export function startExtrude(ev: PointerEvent, st: RootState, hit: FaceHit, cont
       const now = useEditor.getState();
       if (r.made != null && now.doc?.brushes.some((b) => b.id === r.made)) now.select({ brushes: [r.made], entities: [], face: null });
     }
-    if (r.error && !r.made) s.notify(r.error, true);
+    if (r.error && !r.made) s.notify(serverText(r), true);
   };
   window.addEventListener("pointermove", move);
   window.addEventListener("pointerup", up);
@@ -165,7 +165,7 @@ export function startSplit(ev: PointerEvent, st: RootState, brush: number, at: V
       useEditor.setState({ verts: [{ brush, p: add(at, last) }] });
       await s.refreshDoc();
       s.refreshChecks();
-    } else if (r.error) s.notify(r.error, true);
+    } else if (r.error) s.notify(serverText(r), true);
   };
   window.addEventListener("pointermove", move);
   window.addEventListener("pointerup", up);

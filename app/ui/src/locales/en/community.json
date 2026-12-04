@@ -669,5 +669,8 @@
   "busy": {
     "updatingEverything": "Updating everything…",
     "checkingThePage": "Checking the page…"
+  },
+  "headKind": {
+    "studioMode": "Game Mode Studio mode"
   }
 }

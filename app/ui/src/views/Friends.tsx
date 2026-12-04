@@ -257,7 +257,7 @@ export function Friends({ data, refresh, server, settings }: { data: Online | nu
           ) : (
             <BusyButton className="btn primary" busy={directBusy} label={F("direct.start")} busyLabel={F("direct.asking")} onClick={() => setDirectOn(true)} />
           )}
-          {direct?.error && <p className="err-text">{direct.error}</p>}
+          {direct?.error && <p className="err-text">{serverText(direct)}</p>}
           {directErr && !direct && <p className="err-text">{noAddress()}</p>}
           {direct?.shared_address && (
             <p className="err-text">{F("direct.shared")}</p>
@@ -299,7 +299,7 @@ export function Friends({ data, refresh, server, settings }: { data: Online | nu
             ? <BusyButton className="btn danger" busy={busy("stop")} disabled={busy("start")} label={F("playit.stopSharing")} busyLabel={F("playit.stopping")} onClick={() => act("stop")} />
             : <BusyButton className="btn primary" busy={busy("start")} disabled={busy("stop")} label={F("playit.startSharing")} busyLabel={F("playit.starting")} onClick={() => act("start")} />)}
           {/* still picking an address while starting is a wait, not a fault (sharing.rs read_tunnel) */}
-          {sh.error && <p className={sh.phase === "starting" && sh.error.startsWith("playit.gg is still picking") ? "muted" : "err-text"}>{sh.error}</p>}
+          {sh.error && <p className={sh.phase === "starting" && sh.error.startsWith("playit.gg is still picking") ? "muted" : "err-text"}>{serverText(sh)}</p>}
         </li>
       </ol>
     );

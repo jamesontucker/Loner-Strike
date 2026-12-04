@@ -180,7 +180,7 @@ fn write_values(f: &(impl Files + ?Sized), mode: &str, defs: &[Value], have: &Ma
 
 /// Changes some of a mode's settings (the rest kept); every value's type checked first.
 pub fn set(f: &(impl Files + ?Sized), mode: &str, values: &Map<String, Value>) -> Result<Value, String> {
-    let m = read_manifest(f, mode)?.ok_or("That mode has no settings here (compile or install it first).")?;
+    let m = read_manifest(f, mode)?.ok_or_else(|| crate::i18n::Msg::new("tools.studio.settings.modeHasNoSettings", "That mode has no settings here (compile or install it first).").en())?;
     let defs = m["settings"].as_array().cloned().unwrap_or_default();
     let mut have = read_values(&crate::rcon::latin1(&f.read(&values_rel(mode))?.unwrap_or_default()));
     let mut warnings = Vec::new();
@@ -198,7 +198,7 @@ pub fn set(f: &(impl Files + ?Sized), mode: &str, values: &Map<String, Value>) -
 
 /// Back to the mode's defaults: these settings, or all of them (empty list).
 pub fn reset(f: &(impl Files + ?Sized), mode: &str, which: &[String]) -> Result<Value, String> {
-    let m = read_manifest(f, mode)?.ok_or("That mode has no settings here (compile or install it first).")?;
+    let m = read_manifest(f, mode)?.ok_or_else(|| crate::i18n::Msg::new("tools.studio.settings.modeHasNoSettings", "That mode has no settings here (compile or install it first).").en())?;
     let defs = m["settings"].as_array().cloned().unwrap_or_default();
     let mut have = read_values(&crate::rcon::latin1(&f.read(&values_rel(mode))?.unwrap_or_default()));
     if which.is_empty() {

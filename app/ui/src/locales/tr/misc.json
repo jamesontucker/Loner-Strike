@@ -46,7 +46,9 @@
     "yes": "evet",
     "no": "hayır",
     "suggests": "Modun yapımcısı {{min}}-{{max}} öneriyor",
-    "reset": "Sıfırla"
+    "reset": "Sıfırla",
+    "limitsGroup": "Sınırlar",
+    "limitHelp": "Rahatlık sınırı (varsayılan {{value}}). Daha yüksek değer, çok oyunculu sunucularda lag yapabilir."
   },
   "job": {
     "downloading": "İndiriliyor: {{done}}/{{total}}",
@@ -116,6 +118,15 @@
       "bomb": "Bomba",
       "questions": "Sorular",
       "fun": "Sırf eğlence"
+    },
+    "lines": {
+      "moving": "b'ye gidin, a rush, a'ya bölün, herkes orta, b yavaş, b fake, geri çekilin, arkayı kollayın, beni takip et, beni trade'le, buraya gel, burada bekle, boşver",
+      "buying": "eko, force, full buy, biri bana awp alsın, ak at bana, bombayı bana ver",
+      "grenades": "bana flaş at, long'a flaş, ortaya sis, bombala onları",
+      "callouts": "long'da iki, ortada awp, hepsi b'de, bomba b'de, short'ta bir, canı az",
+      "bomb": "b'ye kur, buraya kur, git çöz, bomba nerede",
+      "questions": "para?, ne silah?, can?, kaç leş?, zırh var mı?, kaç kişi kaldı?, neredeler?, neredesin?, awp kimde?, eko mu yapıyorlar?",
+      "fun": "zıpla, eğil kalk, duvara spray at"
     }
   },
   "docs": {
@@ -123,7 +134,7 @@
     "docs": "Şununla ilgili belgeleri tarayıcında aç: {{what}}",
     "referenceLabel": "Başvuru",
     "docsLabel": "Dokümanlar",
-    "referenceStudio": "Game Mode Studio'nun tüm node'ları",
+    "referenceStudio": "Oyun Modu Stüdyosu'nun tüm node'ları",
     "referenceEditor": "harita editörünün araçları ve tuşları (ve entity'leri)"
   },
   "discord": {
@@ -186,7 +197,12 @@
     "size": "{{size}}/{{max}} bayt.",
     "sizeTooLong": "{{size}}/{{max}} bayt. Oyun daha uzun sayfaları keser; kısalt ya da web sayfası olarak barındır.",
     "previewTitle": "Önizleme",
-    "sampleServer": "Cuma gecesi fragları"
+    "sampleServer": "Cuma gecesi fragları",
+    "starter": {
+      "greeting": "Hoş geldin, {player}. Şu an oynanan: {mode}, harita: {map}.",
+      "rule": "Hile yok, spawn kampı yok",
+      "rtv": "Yeni harita oylaması için <b>rtv</b> yaz"
+    }
   },
   "voice": {
     "unreachable": "Uygulamaya ulaşılamadı.",

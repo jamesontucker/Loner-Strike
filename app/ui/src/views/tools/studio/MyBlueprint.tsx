@@ -21,7 +21,7 @@ import { askDelete } from "./DeleteDialog";
 import { addTable } from "./tables";
 import { dragHint } from "./dropOps";
 import { openTableEditor } from "./TableEditor";
-import { tr } from "../../../i18n";
+import { quoted, serverText, tr } from "../../../i18n";
 
 function Section({ title, count, onAdd, addTitle, children, open: start = true }: { title: string; count: number; onAdd?: () => void; addTitle?: string; children: ReactNode; open?: boolean }) {
   const [open, setOpen] = useState(start);
@@ -63,16 +63,16 @@ function SaveToLibrary({ partId, onDone, toast }: { partId: string; onDone: () =
   const fromItem = start && "from" in start && start.from ? library.find((x) => x.id === start.from!.lib) : undefined;
   const [name, setName] = useState(fromItem?.name ?? start?.name ?? "");
   const [description, setDescription] = useState(fromItem?.description ?? "");
-  const [category, setCategory] = useState(fromItem?.category ?? "General");
+  const [category, setCategory] = useState(fromItem?.category ?? tr("studio:defaults.category"));
   const [busy, setBusy] = useState(false);
   const save = async () => {
     const x = extractItem(graph, partId);
-    if ("error" in x) return toast(x.error, true);
+    if ("error" in x) return toast(serverText(x), true);
     const id = fromItem?.id ?? itemId(name, library.map((l) => l.id));
     setBusy(true);
-    const r = await saveItem(id, { ...itemFile({ name: name.trim(), description, category: category.trim() || "General", kind: x.kind, root: partId, body: x.body }), ...(graph.mode.uid ? { fromMode: graph.mode.uid } : {}) });
+    const r = await saveItem(id, { ...itemFile({ name: name.trim(), description, category: category.trim() || tr("studio:defaults.category"), kind: x.kind, root: partId, body: x.body }), ...(graph.mode.uid ? { fromMode: graph.mode.uid } : {}) });
     setBusy(false);
-    if (r.error) return toast(r.error, true);
+    if (r.error) return toast(serverText(r), true);
     // this copy is now that version of the item
     useStudio.getState().edit((g) => {
       const mark = { from: { lib: id, version: r.version ?? 1 } };
@@ -135,7 +135,7 @@ function LibrarySection({ api, toast }: { api: CanvasApi | null; toast: (text: s
     if (!g) return;
     const r = addFromLibrary(g, it, null);
     useStudio.getState().edit(() => r.graph);
-    toast(r.message);
+    toast(serverText(r, "message"));
     void api;
   };
   const download = (data: object, name: string) => {
@@ -151,7 +151,7 @@ function LibrarySection({ api, toast }: { api: CanvasApi | null; toast: (text: s
     if (it.builtIn) return;
     if (!(await ask(tr("studio:myBlueprint.deleteFromYourLibraryModes", { name: it.name }), { ok: tr("studio:myBlueprint.delete"), danger: true }))) return;
     const r = await deleteItem(it.id);
-    if (r.error) toast(r.error, true);
+    if (r.error) toast(serverText(r), true);
     await useStudio.getState().reloadLibrary();
   };
   const exportItem = (it: LibItem) => download(itemFile(it), `${it.id}.lib.json`);
@@ -185,7 +185,7 @@ function LibrarySection({ api, toast }: { api: CanvasApi | null; toast: (text: s
         const taken = useStudio.getState().library.map((l) => l.id);
         const id = itemId(typeof x.id === "string" ? x.id : it.name, taken);
         const r = await saveItem(id, itemFile({ ...it, itemVersion: undefined }));
-        if (r.error) toast(r.error, true);
+        if (r.error) toast(serverText(r), true);
         else n++;
         await useStudio.getState().reloadLibrary();
       }
@@ -287,7 +287,7 @@ export function MyBlueprint({ api, snippets, reloadSnippets, toast }: { api: Can
     api?.focus(u.nodes[0].id);
     const home = u.nodes[0].graph ?? "";
     useStudio.getState().select(u.nodes.filter((n) => (n.graph ?? "") === home).map((n) => n.id));
-    toast(`“${name}”: ${whereText(g, u)}.`);
+    toast(tr("studio:myBlueprint.whereUsed", { name: quoted(name), where: whereText(g, u) }));
   };
   const del = async (p: PartRef) => {
     const g = now();
@@ -330,7 +330,7 @@ export function MyBlueprint({ api, snippets, reloadSnippets, toast }: { api: Can
   const dropSnippet = async (s: Snippet) => {
     if (!(await ask(tr("studio:myBlueprint.deleteYourSnippet", { name: s.name }), { ok: tr("studio:myBlueprint.delete"), danger: true }))) return;
     const r = await deleteSnippet(s.id);
-    if (r.error) toast(r.error, true);
+    if (r.error) toast(serverText(r), true);
     reloadSnippets();
   };
   /** The same menu for every item of this mode. */
@@ -442,7 +442,7 @@ export function MyBlueprint({ api, snippets, reloadSnippets, toast }: { api: Can
     if (!snippet) return toast(tr("studio:myBlueprint.nothingToKeep"), true);
     const id = (clean.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "") || "snippet").replace(/^([^a-z])/, "s_$1").slice(0, 24);
     const r = await saveSnippet(id.length < 2 ? "my_snippet" : id, snippet);
-    if (r.error) return toast(r.error, true);
+    if (r.error) return toast(serverText(r), true);
     toast(tr("studio:myBlueprint.keptInYourSnippets", { name: clean }));
     reloadSnippets();
   };
@@ -539,7 +539,7 @@ export function MyBlueprint({ api, snippets, reloadSnippets, toast }: { api: Can
           title={tr("studio:myBlueprint.localVariables", { name: tabFn.name })}
           count={tabFn.locals?.length ?? 0}
           onAdd={() => {
-            const r = addLocal(graph, tabFn.id, { name: `Local ${(tabFn.locals?.length ?? 0) + 1}`, type: "number", scope: "mode", default: 0 });
+            const r = addLocal(graph, tabFn.id, { name: tr("studio:defaults.local", { number: (tabFn.locals?.length ?? 0) + 1 }), type: "number", scope: "mode", default: 0 });
             edit(() => r.graph);
             selectVar(r.id);
             useStudio.getState().setRenameNew(r.id);
@@ -554,7 +554,7 @@ export function MyBlueprint({ api, snippets, reloadSnippets, toast }: { api: Can
         title={tr("studio:myBlueprint.variables")}
         count={graph.variables.length}
         onAdd={() => {
-          const r = addVariable(graph, { name: `Variable ${graph.variables.length + 1}`, type: "number", scope: "mode", default: 0 });
+          const r = addVariable(graph, { name: tr("studio:defaults.variable", { number: graph.variables.length + 1 }), type: "number", scope: "mode", default: 0 });
           edit(() => r.graph);
           selectVar(r.id);
           useStudio.getState().setRenameNew(r.id);

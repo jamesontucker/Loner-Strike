@@ -156,7 +156,8 @@
     "newValue": "Nowa wartość dla {{name}}",
     "waitingForTheGame": "Czekanie na grę… {{seconds}} s",
     "nodesLightUp": "Node'y świecą, gdy działają; kable pokazują drogę ostatniego przepływu. Dodaj breakpoint (kropka na nodzie albo F9), żeby zapauzować tam świat. (Wersja do Playtestu zapisuje każdy uruchomiony node: nie oceniaj po niej szybkości trybu; Zainstaluj robi szybką wersję).",
-    "map": "Gra na {{map}}"
+    "map": "Gra na {{map}}",
+    "no": "nie"
   },
   "deleteDialog": {
     "findUses": "Znajdź użycia",
@@ -183,12 +184,12 @@
         "goToo": "Jej wywołania też znikną. Przepływ zostanie połączony wokół nich; wejścia, które zasilały, pokażą problem do naprawienia."
       },
       "cevent": {
-        "title": "Usuń Custom Event",
-        "heading": "Usunąć Custom Event „{{name}}”?",
-        "replaceWhich": "Zastąp Custom Eventem",
-        "noOther": "Żaden inny Custom Event nie pasuje (ten sam typ i zasięg, te same piny).",
-        "switch": "Jego node'y „Wywołaj Custom Event”, timery i node'y „Custom Event” przejdą na ten, który wybierzesz, razem z kablami.",
-        "goToo": "Jego node'y „Wywołaj Custom Event”, timery i node'y „Custom Event” też znikną. Przepływ zostanie połączony wokół nich; wejścia, które zasilały, pokażą problem do naprawienia."
+        "title": "Usuń własne zdarzenie",
+        "heading": "Usunąć własne zdarzenie „{{name}}”?",
+        "replaceWhich": "Zastąp własnym zdarzeniem",
+        "noOther": "Żadne inne własne zdarzenie nie pasuje (ten sam typ i zasięg, te same piny).",
+        "switch": "Jego node'y „Wywołaj własne zdarzenie”, timery i node'y „Własne zdarzenie” przejdą na to, które wybierzesz, razem z kablami.",
+        "goToo": "Jego node'y „Wywołaj własne zdarzenie”, timery i node'y „Własne zdarzenie” też znikną. Przepływ zostanie połączony wokół nich; wejścia, które zasilały, pokażą problem do naprawienia."
       }
     },
     "whatHappens": "Co się z nimi stanie",
@@ -260,7 +261,7 @@
     "mediumUpTo4096": "Średnia (do 4096)",
     "large": "Duża",
     "notesForMapMakers": "Uwagi dla twórców map",
-    "detailsTimeline": "Szczegóły · Timeline",
+    "detailsTimeline": "Szczegóły · Oś czasu",
     "tracks": "Ścieżki",
     "changeItsNameLengthTracks": "Nazwę, długość, ścieżki i klucze zmienisz w jego karcie.",
     "clear": "Wyczyść",
@@ -274,9 +275,9 @@
     "id": "Id",
     "requirements": "Wymagania",
     "rightClickOrSpaceAdd": "Prawy klik albo Spacja: dodaj node · przeciągnij z pinu na puste miejsce: node'y do tego kabla · dwuklik na kablu: punkt przekierowania · C: komentarz · F9: breakpoint · ⌘Z / ⇧⌘Z: cofnij / ponów · ⌘C / ⌘V: kopiuj / wklej · ?: wszystkie skróty",
-    "detailsCustomEvent": "Szczegóły · Custom Event",
+    "detailsCustomEvent": "Szczegóły · Własne zdarzenie",
     "entityWithEvent": "z kluczem event",
-    "removeThisCustomEvent": "Usuń ten Custom Event",
+    "removeThisCustomEvent": "Usuń to własne zdarzenie",
     "label": "Etykieta",
     "group": "Grupa",
     "choices": "Opcje",
@@ -285,15 +286,15 @@
     "removeTheKey": "Usuń klucz {{name}}",
     "removeTheMapMarkerNodes": "Usunąć znacznik mapy „{{label}}”? Node'y, które go używają, pokażą problem, dopóki ich nie zmienisz.",
     "mapsUseThemselvesPickAnother": "Mapy same używają „{{name}}”: wybierz inną nazwę.",
-    "addACustomEventNode": "Dodaj dla niego node „Custom Event” na dowolnym grafie zdarzeń (to, co się uruchamia), a „Wywołaj {{name}}” albo „Ustaw timer przez {{name}}” tam, gdzie ma się uruchomić. Znajdziesz je w wyszukiwarce node'ów.",
+    "addACustomEventNode": "Dodaj dla niego node „Własne zdarzenie” na dowolnym grafie zdarzeń (to, co się uruchamia), a „Wywołaj {{name}}” albo „Ustaw timer przez {{name}}” tam, gdzie ma się uruchomić. Znajdziesz je w wyszukiwarce node'ów.",
     "startsWithEveryFieldEmpty": "Na starcie wszystkie pola puste",
     "startsAsNothing": "Na starcie nic",
     "newDataTable": "Nowa tabela danych…",
     "noFunctionsYetNewFunction": "Nie ma jeszcze Funkcji: Nowa Funkcja… albo + obok Funkcji po lewej",
     "noDataTablesYetNew": "Nie ma jeszcze tabel danych: Nowa tabela danych… albo + obok Tabel danych po lewej",
     "thisTableHasNoColumns": "Ta tabela nie ma kolumn",
-    "noTimelinesYetTheNext": "Nie ma jeszcze Timeline'ów: + obok Timeline'ów w panelu Mój tryb po lewej",
-    "noCustomEventWithoutInputs": "Nie ma jeszcze Custom Eventu bez wejść: + obok Custom Eventów w panelu Mój tryb po lewej",
+    "noTimelinesYetTheNext": "Nie ma jeszcze osi czasu: + obok „Osie czasu” w panelu Mój tryb po lewej",
+    "noCustomEventWithoutInputs": "Nie ma jeszcze własnego zdarzenia bez wejść: + obok „Własne zdarzenia” w panelu Mój tryb po lewej",
     "noMacrosYetTheNext": "Nie ma jeszcze Makr: + obok Makr w panelu Mój tryb po lewej",
     "noStructsYetNewStruct": "Nie ma jeszcze struktur: Nowa struktura… albo + obok Struktur po lewej",
     "noEnumsYetNewEnum": "Nie ma jeszcze enumów: Nowy enum… albo + obok Enumów po lewej",
@@ -364,11 +365,11 @@
     "seconds": "{{seconds}} s",
     "looping": "w pętli",
     "autoplays": "gra na starcie każdej rundy",
-    "timelinePlays_one": "Odtwarza go {{count}} node Timeline.",
-    "timelinePlays_few": "Odtwarzają go {{count}} node'y Timeline.",
-    "timelinePlays_many": "Odtwarza go {{count}} node'ów Timeline.",
-    "timelinePlays_other": "Odtwarza go {{count}} node'a Timeline.",
-    "noTimelinePlays": "Żaden node Timeline go jeszcze nie odtwarza: znajdź Timeline: {{name}} w wyszukiwarce node'ów.",
+    "timelinePlays_one": "Odtwarza ją {{count}} node „Oś czasu”.",
+    "timelinePlays_few": "Odtwarzają ją {{count}} node'y „Oś czasu”.",
+    "timelinePlays_many": "Odtwarza ją {{count}} node'ów „Oś czasu”.",
+    "timelinePlays_other": "Odtwarza ją {{count}} node'a „Oś czasu”.",
+    "noTimelinePlays": "Żaden node „Oś czasu” jej jeszcze nie odtwarza: znajdź „Oś czasu: {{name}}” w wyszukiwarce node'ów.",
     "removePart": "Usunąć „{{name}}”? Node'y, które tego używają, pokażą problem, dopóki ich nie zmienisz.",
     "removeWithGraph": "Usunąć „{{name}}” razem z grafem? Node'y, które tego używają, pokażą problem, dopóki ich nie zmienisz.",
     "newStruct": "Nowa struktura…",
@@ -393,7 +394,7 @@
     "or": " albo encja",
     "settingHostsCanChange": "Ustawienie (hosty mogą je zmieniać)",
     "localVariable": "Zmienna lokalna w {{name}}",
-    "noCustomEventsYet": "Nie ma jeszcze Custom Eventów: + obok Custom Eventów w panelu Mój tryb po lewej",
+    "noCustomEventsYet": "Nie ma jeszcze własnych zdarzeń: + obok „Własne zdarzenia” w panelu Mój tryb po lewej",
     "noMapMarkersYet": "Nie ma jeszcze znaczników mapy: + obok Znaczników mapy w panelu Mój tryb po lewej",
     "everySettingIsAlready": "Wszystkie ustawienia już są na liście.",
     "arraysMapsAndStructs": "Tablice, mapy i struktury są trzymane dla całego trybu",
@@ -447,10 +448,10 @@
     "theFirstEventGraph": "Pierwszy graf zdarzeń",
     "functions": "Funkcje",
     "variables": "Zmienne",
-    "customEvents": "Custom Eventy",
+    "customEvents": "Własne zdarzenia",
     "events": "Zdarzenia",
     "macros": "Makra",
-    "timelines": "Timeline'y",
+    "timelines": "Osie czasu",
     "dataTables": "Tabele danych",
     "structs": "Struktury",
     "enums": "Enumy",
@@ -494,7 +495,7 @@
     "builtInSnippetsStay": "Wbudowane snippety zostają",
     "deleteFromYourLibraryModes": "Usunąć „{{name}}” z twojej biblioteki? Tryby, które tego używają, zachowają swoją kopię.",
     "isntALibraryFile": "{{name}} nie jest plikiem biblioteki.",
-    "thatIsntAGameMode": "{{name}}: to nie jest element biblioteki Game Mode Studio.",
+    "thatIsntAGameMode": "{{name}}: to nie jest element biblioteki Studia trybów gry.",
     "deleteYourSnippet": "Usunąć twój snippet „{{name}}”?",
     "keptInYourSnippets": "Zapisano „{{name}}” w twoich snippetach.",
     "localVariables": "Zmienne lokalne: {{name}}",
@@ -506,10 +507,10 @@
     "addAFunctionItsOwn": "Dodaj Funkcję (z własnym grafem)",
     "addALocalVariable": "Dodaj zmienną lokalną",
     "addAVariable": "Dodaj zmienną",
-    "addACustomEventCall": "Dodaj Custom Event (wywołuj go skądkolwiek, z timera albo z mapy)",
+    "addACustomEventCall": "Dodaj własne zdarzenie (wywołuj je skądkolwiek, z timera albo z mapy)",
     "addAnEvent": "Dodaj zdarzenie",
     "addAMacro": "Dodaj Makro",
-    "addATimelineValuesOver": "Dodaj Timeline (wartości w czasie, zdarzenia w ustalonych momentach)",
+    "addATimelineValuesOver": "Dodaj oś czasu (wartości w czasie, zdarzenia w ustalonych momentach)",
     "addADataTableRows": "Dodaj tabelę danych (wiersze wartości: lista broni, ceny, fale)",
     "addAStruct": "Dodaj strukturę",
     "addAnEnum": "Dodaj enum",
@@ -583,7 +584,8 @@
     "clickOrDrag": "{{description}} (kliknij albo przeciągnij)",
     "addAnEventGraph": "Dodaj graf zdarzeń (dla porządku: Rundy, Sklep, Boty...)",
     "comesWithTheApp": "{{description}} · wbudowane w aplikację (kliknij dwukrotnie albo przeciągnij)",
-    "findMarker": "Przeciągnij na płótno, żeby dostać „Znajdź znacznik”"
+    "findMarker": "Przeciągnij na płótno, żeby dostać „Znajdź znacznik”",
+    "whereUsed": "{{name}}: {{where}}."
   },
   "nodeHelp": {
     "nodeHelp": "Pomoc do node'ów",
@@ -610,7 +612,9 @@
     "noNodeMatches": "Żaden node nie pasuje.",
     "pinRun": "Uruchom",
     "pinThen": "Potem",
-    "addedName": "Dodano {{name}}."
+    "addedName": "Dodano {{name}}.",
+    "exampleName": "Przykład: {{title}}",
+    "exampleMode": "Przykład"
   },
   "nodes": {
     "aWholeNumber": "Liczba całkowita",
@@ -629,7 +633,13 @@
     "addAPinUp": "Dodaj pin (najwyżej {{max}})",
     "thisPinWasRemoved": "Ten pin został usunięty w aktualizacji. Podłącz go na nowo albo usuń.",
     "lastResult": "Ostatnio: {{result}}",
-    "ran": "Wykonano"
+    "ran": "Wykonano",
+    "pinInput": "Wejście: {{pin}}",
+    "pinOutput": "Wyjście: {{pin}}",
+    "flow": "Przepływ",
+    "value": "Wartość",
+    "watch": "{{pin}}: {{value}}",
+    "range": "od {{min}} do {{max}}"
   },
   "palette": {
     "addANode": "Dodaj node",
@@ -652,7 +662,7 @@
     "wire": " do tego kabla",
     "callFunction": "Wywołaj Funkcję tego trybu.",
     "callFunctionPure": "Wywołaj Funkcję tego trybu (pure).",
-    "customEvent": "Custom Event: {{name}}",
+    "customEvent": "Własne zdarzenie: {{name}}",
     "callEvent": "Wywołaj {{name}}",
     "runsNow": "Uruchamia {{name}} teraz.",
     "enumValue": "Wartość {{value}} z {{name}}.",
@@ -714,8 +724,8 @@
       "projectiles": "Pociski",
       "hudView": "HUD i widok",
       "collision": "Kolizje",
-      "timelines": "Timeline'y",
-      "customEvents": "Custom Eventy",
+      "timelines": "Osie czasu",
+      "customEvents": "Własne zdarzenia",
       "starterLibrary": "Biblioteka startowa",
       "myLibrary": "Moja biblioteka",
       "values": "Wartości",
@@ -831,7 +841,7 @@
     "find": "Znajdź…",
     "findInThisMode": "Znajdź w tym trybie",
     "readingYourModes": "Wczytywanie twoich trybów…",
-    "gameModeStudioBeta": "Game Mode Studio (Beta)",
+    "gameModeStudioBeta": "Studio trybów gry (Beta)",
     "makeAGameModeOut": "Zrób tryb gry z node'ów: gdy coś się dzieje (zaczyna się runda, ginie gracz), sprawdzaj i rób różne rzeczy. Studio zamienia to w plugin, a Playtest odpala grę w twoim trybie z botami.",
     "theModesNameDescriptionGame": "Nazwa trybu, opis, ustawienia gry, ustawienia trybu i wymagania, w Szczegółach (albo kliknij puste płótno, albo Esc)",
     "theLast50SavesCompare": "Ostatnie 50 zapisów: porównaj i przywróć",
@@ -875,7 +885,7 @@
     "thePluginThisGraphBecomes": "Plugin, którym staje się ten graf",
     "madeFromTheGraphEach": "Robiony z grafu przy każdej kompilacji: zmieniaj graf, nie to.",
     "copy": "Kopiuj",
-    "openInPluginStudio": "Otwórz w Plugin Studio",
+    "openInPluginStudio": "Otwórz w Studiu pluginów",
     "close": "Zamknij",
     "more2": "Więcej ▾",
     "fixTheQuickChecksErrors": "Najpierw popraw błędy szybkiej kontroli (Problemy, niżej).",
@@ -884,8 +894,8 @@
     "thisGraphHasChangesThat4": "Ten graf ma niezapisane zmiany. Zamknąć mimo to?",
     "copied": "Skopiowano.",
     "couldntCopy": "Nie udało się skopiować.",
-    "rifleReward": "Rifle Reward",
-    "lastStand": "Last Stand",
+    "rifleReward": "Karabin w nagrodę",
+    "lastStand": "Ostatni bastion",
     "battleRoyale": "Battle Royale",
     "name": "Nazwa",
     "gettingReady": "Przygotowywanie",
@@ -944,11 +954,11 @@
     "deleteGraphInstalled": "Usunąć graf „{{name}}”? Zainstalowany tryb zostaje w grze, dopóki go nie usuniesz.",
     "undoKey": "Cofnij ({{mod}}Z)",
     "clickForProblems": "Kliknij, żeby zobaczyć Problemy.",
-    "inStudioFolder": "w twoim folderze Game Mode Studio",
+    "inStudioFolder": "w twoim folderze Studia trybów gry",
     "playTheMode": "Rozgrywa tryb na ukrytym serwerze z botami przez około dwie minuty i podsumowuje, co się stało (twoja gra zostaje nietknięta)",
     "compileOnSaveCompile": "Kompiluj przy zapisie: kompiluje w tle przy każdym zapisie",
     "howManyBotsJoin": "Ile botów dołącza do Playtestu",
-    "opensItReadOnly": "Otwiera go tylko do odczytu w Plugin Studio (zapisz tam kopię, żeby mieć własny plugin)",
+    "opensItReadOnly": "Otwiera go tylko do odczytu w Studiu pluginów (zapisz tam kopię, żeby mieć własny plugin)",
     "thisGraphHasChanges": "Ten graf ma niezapisane zmiany. Otworzyć mimo to inny?",
     "fixTheProblems": "Najpierw popraw problemy na node'ach.",
     "compileAndAdd": "Skompiluj i dodaj do trybów gry",
@@ -968,7 +978,7 @@
     "closeTheOthers": "Zamknij pozostałe",
     "closeAll": "Zamknij wszystkie",
     "macro": "Makro",
-    "timeline": "Timeline",
+    "timeline": "Oś czasu",
     "function": "Funkcja",
     "anEventGraphCompiled": "Graf zdarzeń (kompilowany razem z pozostałymi jako jeden)"
   },
@@ -1034,13 +1044,13 @@
     }
   },
   "timelineEditor": {
-    "timelineName": "Nazwa Timeline'u",
+    "timelineName": "Nazwa osi czasu",
     "length": "Długość",
     "itEndsAtItsLast": "Kończy się na ostatnim kluczu, nie na długości",
     "howOftenTheServerWorks": "Jak często serwer przelicza wartości: mniej to płynniej, ale bardziej obciąża serwer. 0,1 s to najszybciej, jak potrafi AMX Mod X",
     "tick": "Tick",
     "fitTheWholeLengthF": "Dopasuj całą długość (F)",
-    "deleteThisTimelineTheNodes": "Usuń ten Timeline (node'y, które go odtwarzają, pokażą problem, dopóki ich nie zmienisz)",
+    "deleteThisTimelineTheNodes": "Usuń tę oś czasu (node'y, które ją odtwarzają, pokażą problem, dopóki ich nie zmienisz)",
     "keyTime": "Czas klucza",
     "keyValue": "Wartość klucza",
     "keyColor": "Kolor klucza",
@@ -1048,17 +1058,17 @@
     "theLanesTop": "Góra ścieżki",
     "theLanesBottom": "Dół ścieżki",
     "dragToMakeTheLane": "Przeciągnij, żeby zwiększyć albo zmniejszyć wysokość ścieżki",
-    "thatTimelineIsntThereAny": "Tego Timeline'u już nie ma.",
+    "thatTimelineIsntThereAny": "Tej osi czasu już nie ma.",
     "loop": "Pętla",
     "useLastKeyframe": "Użyj ostatniego klucza",
     "fit": "Dopasuj",
-    "deleteTimeline": "Usuń Timeline",
+    "deleteTimeline": "Usuń oś czasu",
     "value": "Wartość",
     "autoTangents": "Automatyczne styczne",
     "deleteKey": "Usuń klucz",
     "addATrackANumber": "Dodaj ścieżkę: liczbę (prędkość, wysokość), pozycję, kolor albo zdarzenia w ustalonych momentach.",
     "trackName": "Nazwa ścieżki {{name}}",
-    "aTimelineHasAtMost": "Timeline może mieć najwyżej 8 ścieżek.",
+    "aTimelineHasAtMost": "Oś czasu może mieć najwyżej 8 ścieżek.",
     "name": "Nazwa",
     "defaultTheFastest": " (domyślnie, najszybciej)",
     "remove": "Usuń",
@@ -1068,11 +1078,11 @@
     "theNext": "Do następnego",
     "removeTrack": "Usuń ścieżkę {{name}}",
     "removeTheTrackUndoBrings": "Usuń ścieżkę „{{name}}” (Cofnij ją przywróci)",
-    "removeAsk": "Usunąć Timeline „{{name}}”?",
-    "removeUsed_one": "Usunąć Timeline „{{name}}”? Odtwarza go {{count}} node, który pokaże problem, dopóki go nie zmienisz.",
-    "removeUsed_few": "Usunąć Timeline „{{name}}”? Odtwarzają go {{count}} node'y, które pokażą problem, dopóki ich nie zmienisz.",
-    "removeUsed_many": "Usunąć Timeline „{{name}}”? Odtwarza go {{count}} node'ów, które pokażą problem, dopóki ich nie zmienisz.",
-    "removeUsed_other": "Usunąć Timeline „{{name}}”? Odtwarza go {{count}} node'a, które pokażą problem, dopóki ich nie zmienisz.",
+    "removeAsk": "Usunąć oś czasu „{{name}}”?",
+    "removeUsed_one": "Usunąć oś czasu „{{name}}”? Odtwarza ją {{count}} node, który pokaże problem, dopóki go nie zmienisz.",
+    "removeUsed_few": "Usunąć oś czasu „{{name}}”? Odtwarzają ją {{count}} node'y, które pokażą problem, dopóki ich nie zmienisz.",
+    "removeUsed_many": "Usunąć oś czasu „{{name}}”? Odtwarza ją {{count}} node'ów, które pokażą problem, dopóki ich nie zmienisz.",
+    "removeUsed_other": "Usunąć oś czasu „{{name}}”? Odtwarza ją {{count}} node'a, które pokażą problem, dopóki ich nie zmienisz.",
     "kind": {
       "float": "Liczba",
       "vector": "Pozycja",
@@ -1091,7 +1101,7 @@
     "notNow": "Nie teraz",
     "dontShowAgain": "Nie pokazuj więcej",
     "back": "Wstecz",
-    "welcomeToTheGameMode": "Witaj w Game Mode Studio",
+    "welcomeToTheGameMode": "Witaj w Studiu trybów gry",
     "theCanvas": "Płótno",
     "addingNodes": "Dodawanie node'ów",
     "myMode": "Mój tryb",
@@ -1158,7 +1168,9 @@
     "enumName": "{{name}} (enum)",
     "structName": "{{name}} (struktura)",
     "array": "Tablica",
-    "map": "Mapa z"
+    "map": "Mapa z",
+    "to": "→",
+    "gone": "{{type}} (usunięty)"
   },
   "versionHistory": {
     "versionHistory": "Historia wersji",
@@ -1225,7 +1237,12 @@
     "nodes_one": "{{count}} node",
     "nodes_few": "{{count}} node'y",
     "nodes_many": "{{count}} node'ów",
-    "nodes_other": "{{count}} node'a"
+    "nodes_other": "{{count}} node'a",
+    "countAll_one": "{{count}} tryb",
+    "countAll_few": "{{count}} tryby",
+    "countAll_many": "{{count}} trybów",
+    "countAll_other": "{{count}} trybu",
+    "countShown": "{{shown}} z {{count}}"
   },
   "count": {
     "warnings_one": "{{count}} ostrzeżenie",
@@ -1274,15 +1291,18 @@
     "map": "Mapa: {{key}} → {{type}}",
     "switch": "Switch wg {{name}}",
     "thenN": "Potem {{n}}",
-    "outN": "Wyjście {{n}}"
+    "outN": "Wyjście {{n}}",
+    "enum": "Enum",
+    "struct": "Struktura",
+    "default": "Domyślnie"
   },
   "curves": {
     "ease": {
       "linear": "Liniowa",
       "constant": "Stała (skok)",
-      "in": "Ease In",
-      "out": "Ease Out",
-      "ease": "Ease In-Out",
+      "in": "Łagodny start",
+      "out": "Łagodny koniec",
+      "ease": "Łagodny start i koniec",
       "custom": "Własna (przeciągnij styczne)"
     }
   },
@@ -1295,7 +1315,7 @@
     "macroOut": "{{name}}: wyjście",
     "macroPick": "Makro (wybierz)",
     "callPick": "Wywołaj (wybierz Funkcję)",
-    "timeline": "Timeline: {{name}}"
+    "timeline": "Oś czasu: {{name}}"
   },
   "drop": {
     "lead": "Przeciągnij na płótno: {{what}}",
@@ -1303,9 +1323,9 @@
     "toCall": "Przeciągnij na płótno, by wywołać",
     "what": {
       "var": "Ctrl (⌘): Odczytaj · Alt (⌥): Ustaw · na pin: podłączone Odczytaj · na kabel przepływu: Ustaw w nim",
-      "cevent": "Ctrl (⌘): Wywołaj · Alt (⌥): jego node Custom Event · albo wybierz „Wywołaj” lub „Ustaw timer przez zdarzenie”",
+      "cevent": "Ctrl (⌘): Wywołaj · Alt (⌥): jego node „Własne zdarzenie” · albo wybierz „Wywołaj” lub „Ustaw timer przez zdarzenie”",
       "event": "jego node zdarzenia tutaj (albo ten, który już jest na tym grafie)",
-      "tline": "jego node Timeline (albo ten już postawiony)",
+      "tline": "jej node „Oś czasu” (albo ten już postawiony)",
       "table": "Odczytaj wiersz · Alt (⌥): Dla każdego wiersza",
       "enum": "Switch wg niego · Ctrl (⌘): jedna z jego wartości",
       "struct": "Utwórz · Alt (⌥): Rozbij"
@@ -1313,11 +1333,11 @@
     "varGone": "Tej zmiennej już nie ma.",
     "fnGone": "Tej Funkcji już nie ma.",
     "selfCall": "Funkcja ani Makro nie może wywołać samej siebie.",
-    "ceventGone": "Tego Custom Eventu już nie ma.",
+    "ceventGone": "Tego własnego zdarzenia już nie ma.",
     "eventGone": "Tego zdarzenia już nie ma.",
     "eventsInFunction": "Zdarzenia stawia się na grafie zdarzeń, nie w Funkcji.",
     "alreadyHere": "Już jest na tym grafie",
-    "timelinePlaced": "Ten Timeline już stoi: oto on",
+    "timelinePlaced": "Ta oś czasu już stoi: oto ona",
     "cantGoOnCanvas": "Tego nie da się postawić na płótnie."
   },
   "limits": {
@@ -1368,11 +1388,11 @@
       "blurb": "Każdy frag daje następną broń; frag z noża wygrywa. Zmienne dla każdego gracza i tabela danych."
     },
     "hill": {
-      "name": "King of the Hill",
+      "name": "Król wzgórza",
       "blurb": "Utrzymaj wzgórze, żeby zdobywać punkty. Punkt przejęcia, znacznik mapy, timer i wyniki drużyn."
     },
     "chamber": {
-      "name": "One in the Chamber",
+      "name": "Jedna w komorze",
       "blurb": "Jeden nabój, frag daje kolejny, trzy życia. Amunicja, obrażenia i życia."
     },
     "juggernaut": {
@@ -1380,7 +1400,7 @@
       "blurb": "Zabij wielkoluda, żeby nim zostać. Wygląd gracza, bonus i boty z rozkazem polowania."
     },
     "quest": {
-      "name": "The Quest Giver",
+      "name": "Zleceniodawca",
       "blurb": "NPC prosi o znalezienie swojej notatki; przynieś ją, a zapłaci. Flagi dla każdego gracza, rozmowa i obiekt interaktywny."
     },
     "exampleName": "{{name}} (przykład)",
@@ -1423,13 +1443,20 @@
     "olderNodes_other": "{{count}} starszego node'a",
     "refreshed": "Odświeżono node'y: {{parts}}. Są oznaczone na czerwono na płótnie i wymienione w panelu Problemy: {{list}}",
     "tooBigToSave": "Ten graf jest za duży, żeby go zapisać: node'y: {{nodes}}, kable: {{wires}}, a graf może mieć najwyżej {{maxNodes}} node'ów i {{maxWires}} kabli. Przenieś część do Funkcji lub Makra albo usuń to, czego nie potrzebujesz.",
-    "notAGraph": "To nie jest graf Game Mode Studio.",
+    "notAGraph": "To nie jest graf ze Studia trybów gry.",
     "newerGraph": "Ten graf powstał w nowszej wersji Loner-Strike (wersja grafu {{version}}). Zaktualizuj aplikację, żeby go otworzyć.",
     "tooBigToOpen": "Ten graf jest za duży, żeby go otworzyć: node'y: {{nodes}}, kable: {{wires}} (najwyżej {{maxNodes}} i {{maxWires}}).",
     "damagedFile": "Plik grafu jest uszkodzony ({{where}}: {{why}}).",
     "cantPromote": "Tego pinu nie można zamienić na zmienną (pinów przepływu ani pinów typu Cokolwiek się nie da).",
     "localMade": "Utworzono i podłączono zmienną lokalną „{{name}}”.",
-    "variableMade": "Utworzono i podłączono zmienną „{{name}}”."
+    "variableMade": "Utworzono i podłączono zmienną „{{name}}”.",
+    "wireSameNode": "Kabel nie może wrócić do tego samego node'a.",
+    "wireOtherGraph": "Kabel nie może iść z jednego grafu do drugiego.",
+    "wireCarriesNothing": "Kabel w tym miejscu jeszcze nic nie niesie (punkt przekierowania bez niczego w środku): najpierw go podłącz.",
+    "refreshNoNode": "{{type}}: ta aplikacja nie ma takiego node'a",
+    "refreshWire": "{{node}}: kabel do pinu {{pin}}, który został usunięty",
+    "refreshSetting": "{{node}}: wartość ustawienia {{setting}}, które zostało usunięte",
+    "refreshOlder": "{{node}}: ze starszej wersji (teraz robi to {{newer}})"
   },
   "tables": {
     "addedRows_one": "Dodano {{count}} wiersz",
@@ -1466,5 +1493,38 @@
     "valuesNeeded_many": "{{count}} wartości, a potrzeba {{needed}} ({{columns}})",
     "valuesNeeded_other": "{{count}} wartości, a potrzeba {{needed}} ({{columns}})",
     "cellWhy": "{{name}}: {{why}}"
+  },
+  "defaults": {
+    "pureFunction": "Funkcja Pure",
+    "newFunction": "Nowa Funkcja",
+    "newMacro": "Nowe Makro",
+    "in": "Wejście",
+    "out": "Wyjście",
+    "inN": "Wejście {{number}}",
+    "outN": "Wyjście {{number}}",
+    "newStruct": "Nowa struktura",
+    "value": "Wartość",
+    "valueN": "Wartość {{number}}",
+    "newEnum": "Nowy enum",
+    "first": "Pierwsza",
+    "second": "Druga",
+    "graph": "Graf",
+    "myEvent": "Moje zdarzenie",
+    "timeline": "Oś czasu",
+    "marker": "Znacznik {{number}}",
+    "comment": "Komentarz",
+    "local": "Lokalna {{number}}",
+    "variable": "Zmienna {{number}}",
+    "category": "Ogólne",
+    "newTable": "Nowa tabela",
+    "key": "Klucz",
+    "column": "Kolumna",
+    "firstRow": "pierwszy",
+    "track": {
+      "value": "Wartość {{number}}",
+      "position": "Pozycja {{number}}",
+      "color": "Kolor {{number}}",
+      "event": "Zdarzenie {{number}}"
+    }
   }
 }

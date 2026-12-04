@@ -17,7 +17,7 @@ import { Sheet, useToast } from "../../../ui";
 import { historyFor, type SafetyFile } from "./History";
 import { post, tryGet, useBusy } from "./api";
 import { useShell } from "./shell";
-import { tr, Trans, type Vars } from "../../../i18n";
+import { serverText, tr, Trans, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "toolsCommon");
 
 export type ResetFile = { id: string; rel: string; name: string; to: "shipped" | "original" | "remove" };
@@ -64,7 +64,7 @@ export function useResetDefaults(tool: string, opts: { match?: string[]; dirty?:
   const open = () =>
     run(tx("busy.checking"), async () => {
       const r = await filesToReset(match);
-      if (r.error) return toast(r.error, true);
+      if (r.error) return toast(serverText(r), true);
       if (!r.files.length) return toast(match.length ? tx("everythingAlreadyLonerStrikes") : tx("toolNoFilesReset"));
       setFiles(r.files);
     });
@@ -74,8 +74,8 @@ export function useResetDefaults(tool: string, opts: { match?: string[]; dirty?:
       const list = files ?? [];
       const r = await post<{ message?: string }>("/api/safety/defaults", { ids: list.map((f) => f.id) });
       setFiles(null);
-      if (r.error) return toast(r.error, true);
-      toast(r.message || tx("backLonerStrikesDefaults"));
+      if (r.error) return toast(serverText(r), true);
+      toast(serverText(r, "message") || tx("backLonerStrikesDefaults"));
       qc.invalidateQueries();
       window.dispatchEvent(new CustomEvent("ls-files-restored"));
       // the page reads its files again (unsaved edits were in the sheet's warning)

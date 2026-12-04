@@ -1,4 +1,5 @@
-import { tr, type Vars } from "../../../i18n";
+import { fmtNumber, fmtPercent, hasText, tr, type Vars } from "../../../i18n";
+import type { Creature } from "./creaturesApi";
 const tx = (k: string, v?: Vars) => tr(k, v, "creatures");
 // Plain words for Creature Studio's controls (docs/CREATURES.md says what each does in the game).
 
@@ -77,3 +78,34 @@ export const TEMPLATE_WORDS = (): Record<string, string> => ({
   soldier: tx("soldierBurstsFireTakes"),
   gonarch: tx("gonarchBossToughHuge"),
 });
+
+// One line in plain words about how a type plays: the same as tools/creatures.rs summary(),
+// written here so it shows in the app's language (creatures:summary.*).
+const num = (v: number) => fmtNumber(Math.round(v * 1000) / 1000);
+function rateWords(r: number): string {
+  if (Math.abs(r - 1) < 0.05) return tx("summary.rateOnce");
+  if (r < 1) return tx("summary.rateEvery", { seconds: num(Math.round((1 / r) * 10) / 10) });
+  return tx("summary.rateTimes", { times: num(r) });
+}
+export function typeSummary(t: Creature): string {
+  const whatId = !t.moves ? "turret" : t.category;
+  const thing = hasText(`creatures:summary.what.${whatId}`) ? tx(`summary.what.${whatId}`) : whatId;
+  const what = t.friendly ? tx("summary.friendly", { what: thing }) : thing;
+  const tough = t.hp >= 1500 ? "boss" : t.hp >= 300 ? "tough" : t.hp <= 60 ? "fragile" : "average";
+  const speed = !t.moves ? "" : tx(`summary.speed.${t.speed >= 280 ? "fast" : t.speed >= 200 ? "quick" : t.speed >= 120 ? "slow" : "verySlow"}`);
+  const mood = t.friendly ? "friendly" : t.aggression >= 0.8 ? "anyone" : t.aggression > 0 ? "close" : t.flee_hp > 0 || t.attack === "none" ? "never" : "back";
+  const attack =
+    t.attack === "melee" ? tx("summary.melee", { damage: num(t.damage), rate: rateWords(t.attack_rate) })
+    : t.attack === "ranged" ? tx("summary.ranged", { damage: num(t.damage), rate: rateWords(t.attack_rate), range: num(t.attack_range) })
+    : "";
+  const home = ["chase", "guard", "patrol", "wander", "flee"].includes(t.behaviour) ? t.behaviour : "idle";
+  return tx("summary.line", {
+    who: tx(`summary.who.${tough}`, { what }),
+    speed,
+    mood: tx(`summary.mood.${mood}`),
+    attack,
+    home: tx(`summary.home.${home}`, { radius: num(t.radius) }),
+    flee: t.flee_hp > 0 && t.aggression > 0 ? tx("summary.flee", { percent: fmtPercent(Math.round(t.flee_hp * 100), 0) }) : "",
+    respawn: t.respawn > 0 ? tx("summary.respawn", { seconds: num(t.respawn) }) : "",
+  });
+}

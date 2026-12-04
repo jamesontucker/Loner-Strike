@@ -84,7 +84,8 @@
     "playersToStart": "开赛人数",
     "saving": "正在保存比赛设置…",
     "title": "比赛设置",
-    "mr15": "MR15，30 回合"
+    "mr15": "MR15，30 回合",
+    "pausesNone": "无"
   },
   "startNow": "立即开始",
   "starting": "启动中…",

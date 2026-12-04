@@ -97,7 +97,13 @@
     "heal": "Heal and armor",
     "help": "Help and fun",
     "money": "Give $16,000",
-    "team": "Switch team"
+    "team": "Switch team",
+    "slay": "Slay",
+    "slap": "Slap",
+    "respawn": "Respawn",
+    "freeze": "Freeze",
+    "unfreeze": "Unfreeze",
+    "noclip": "Noclip"
   },
   "moderation": "Moderation",
   "money": "Money",

@@ -86,7 +86,8 @@
     "playersToStart": "Spēlētāju skaits startam",
     "saving": "Saglabā mača iestatījumus…",
     "title": "Mača iestatījumi",
-    "mr15": "MR15, 30 raundi"
+    "mr15": "MR15, 30 raundi",
+    "pausesNone": "Nav"
   },
   "startNow": "Sākt tagad",
   "starting": "Sāk…",

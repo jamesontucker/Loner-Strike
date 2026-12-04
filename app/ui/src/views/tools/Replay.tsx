@@ -9,7 +9,7 @@ import { Empty, Loading } from "./common";
 import { Viewer } from "./MapViewer";
 import { openRecording, ToolsError, useRecordings, useReplay, useTrace } from "./toolsApi";
 import { BundleError } from "./viewer/bundle";
-import { fmtDate, fmtNumber, tr, Trans, type Vars } from "../../i18n";
+import { fmtDate, fmtNumber, serverText, tr, Trans, type Vars } from "../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "tools");
 
 export default function ReplayTool() {
@@ -83,12 +83,12 @@ function RecordingList() {
           </div>
         <div className="tools-recs">
           {recs.map((r) => (
-            <button key={r.id} className="tools-rec" disabled={!!r.error} title={r.error ?? tx("clickWatch", { file: r.file })} onClick={() => openReplay(r.id, r.map)}>
+            <button key={r.id} className="tools-rec" disabled={!!r.error} title={r.error ? serverText(r) : tx("clickWatch", { file: r.file })} onClick={() => openReplay(r.id, r.map)}>
               <span className="tools-rec-map">{r.map || tx("unknownMap")}</span>
               {r.source && <span className="small-note tools-rec-source">{r.source}</span>}
               <span className="muted small-note">{when(r.when)}</span>
               {r.error ? (
-                <span className="tools-warn small-note">{r.error}</span>
+                <span className="tools-warn small-note">{serverText(r)}</span>
               ) : (
                 <span className="small-note">
                   {mins(r.seconds)} · {who(r)}

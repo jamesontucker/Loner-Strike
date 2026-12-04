@@ -160,8 +160,8 @@ pub fn scale(b: &Brush, factors: Vec3, pivot: Vec3, lock: bool) -> OpResult<Brus
 /// Push/pull: slide one face along its normal (positive = outwards). Faces that the move
 /// hides are removed; the moved face itself must survive.
 pub fn move_face(b: &Brush, face: usize, distance: f64, lock: bool) -> OpResult<Brush> {
-    let f = b.faces.get(face).ok_or("That face doesn't exist.")?;
-    let plane = f.plane().ok_or("That face is broken.")?;
+    let f = b.faces.get(face).ok_or_else(|| crate::i18n::Msg::new("editor.extrude.faceDoesntExist", "That face doesn't exist.").en())?;
+    let plane = f.plane().ok_or_else(|| crate::i18n::Msg::new("editor.extrude.faceBroken", "That face is broken.").en())?;
     let d = plane.normal * distance;
     let mut out = b.clone();
     let mf = &mut out.faces[face];
@@ -185,7 +185,7 @@ pub fn move_face(b: &Brush, face: usize, distance: f64, lock: bool) -> OpResult<
 
 /// Move a face so it passes through a point (dragging a face to where the mouse is).
 pub fn move_face_to(b: &Brush, face: usize, through: Vec3, lock: bool) -> OpResult<Brush> {
-    let plane = b.faces.get(face).and_then(Face::plane).ok_or("That face doesn't exist.")?;
+    let plane = b.faces.get(face).and_then(Face::plane).ok_or_else(|| crate::i18n::Msg::new("editor.extrude.faceDoesntExist", "That face doesn't exist.").en())?;
     move_face(b, face, plane.distance(through), lock)
 }
 

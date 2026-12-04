@@ -19,10 +19,11 @@ import "./compile.css";
 import { useNav } from "../../../store";
 import { CordonPanel } from "./CordonPanel";
 import { cameraPos, cordonOf } from "./extras";
-import { fmtDate, fmtNumber, tr, Trans } from "../../../i18n";
+import { fmtDate, fmtNumber, serverText, tr, Trans } from "../../../i18n";
 import { madeForOf } from "./kits"; // P5: the modes the map is made for come first
 import { useP5 } from "./p5store"; // P5: Playtest from anywhere
 import { budgetWarnings } from "./BudgetPanel"; // P5
+import { modeName } from "../../../gameText";
 
 const PRESETS: { id: Preset; label: string; hint: string }[] = [
   { id: "fast", get label() { return tr("editor:compilePanel.fast"); }, get hint() { return tr("editor:compilePanel.quickLightingAndNoVisibility"); } },
@@ -189,7 +190,7 @@ export function CompilePanel() {
       if (s.busy) void follow(true);
     });
     void api.getModes().then((r) => {
-      if (r.modes?.length) setModes([...r.modes].sort((a, b) => a.name.localeCompare(b.name)));
+      if (r.modes?.length) setModes([...r.modes].sort((a, b) => modeName(a).localeCompare(modeName(b))));
     });
   }, [loadStatus, follow]);
 
@@ -257,11 +258,11 @@ export function CompilePanel() {
     setStarting(true);
     const r = await api.setUpCompiler();
     setStarting(false);
-    if (r.error) return toast(r.error, true);
+    if (r.error) return toast(serverText(r), true);
     if (r.installed) return void loadStatus();
     const j = await follow(true);
     await loadStatus();
-    if (j?.error) toast(j.error, true);
+    if (j?.error) toast(serverText(j), true);
     else if (j && !j.stopped) toast(tr("editor:compilePanel.sdhltIsReadyYouCan"));
   };
 
@@ -293,7 +294,7 @@ export function CompilePanel() {
       return null;
     }
     if (r.error) {
-      toast(r.error, true);
+      toast(serverText(r), true);
       return null;
     }
     setClash(null);
@@ -310,7 +311,7 @@ export function CompilePanel() {
       return null;
     }
     if (j.error) {
-      toast(j.error, true);
+      toast(serverText(j), true);
       return null;
     }
     return j;
@@ -413,8 +414,8 @@ export function CompilePanel() {
       setPhase(tr("editor:compilePanel.writingTheMapsResFile"));
       const rr = await api.writeRes(map);
       if (rr.error) {
-        endStep("res", "failed", tr("editor:compilePanel.theResFileWasntWritten", { error: rr.error }));
-        toast(tr("editor:compilePanel.theResFileWasntWritten", { error: rr.error }), true);
+        endStep("res", "failed", tr("editor:compilePanel.theResFileWasntWritten", { error: serverText(rr) }));
+        toast(tr("editor:compilePanel.theResFileWasntWritten", { error: serverText(rr) }), true);
       } else endStep("res", "done");
 
       // bots' knowledge: taught when asked for, unless they know this version already; offered when
@@ -447,10 +448,10 @@ export function CompilePanel() {
         startStep("teach");
         setPhase(tr("editor:compilePanel.teachingBotsTheMap"));
         const t = await teachBots(map, hadNav);
-        endStep("teach", t.state, t.note);
+        endStep("teach", t.state, serverText(t, "note"));
         setTeachDetail("");
         if (t.state === "stopped") return void (outcome = "stopped");
-        if (t.state === "failed") toast(t.note, true);
+        if (t.state === "failed") toast(serverText(t, "note"), true);
       } else setStep("teach", { state: "skipped", note: skipNote });
       if (stopNow()) return void (outcome = "stopped");
 
@@ -469,7 +470,7 @@ export function CompilePanel() {
       const lr = await api.launchGame({ map, bots, mode: modes.length ? mode : undefined, restart: open || undefined });
       if (lr.error) {
         endStep("game", "failed", lr.error);
-        return toast(lr.error, true);
+        return toast(serverText(lr), true);
       }
       setPhase(tr("editor:compilePanel.joining"));
       endStep("game", "done", tr("editor:compilePanel.withBots", { count: bots }));
@@ -491,7 +492,7 @@ export function CompilePanel() {
 
   const openLog = async (map: string, which: "compile" | "playtest") => {
     const r = await api.openLog(map, which);
-    if (r.error) toast(r.error, true);
+    if (r.error) toast(serverText(r), true);
   };
 
   /** 1.0.1: Stop, through every step of a playtest (the compile, teaching bots, before the game starts). */
@@ -501,7 +502,7 @@ export function CompilePanel() {
     if (choice) choice.done(false);
     if (job?.running) {
       const r = await api.cancelCompile();
-      if (r.error) toast(r.error, true);
+      if (r.error) toast(serverText(r), true);
     }
   };
   const skipTeaching = () => {
@@ -513,7 +514,7 @@ export function CompilePanel() {
     setStopping(true);
     const r = await api.cancelCompile();
     setStopping(false);
-    if (r.error) toast(r.error, true);
+    if (r.error) toast(serverText(r), true);
   };
 
   // Parity A: your own copy under a free name: the name set, then the same compile and playtest
@@ -524,7 +525,7 @@ export function CompilePanel() {
     setName(c.editName);
     // kept in the project, so opening it again compiles to the new name (saved now when it has a file)
     const sr = await saveSettings({ mapName: c.editName });
-    if (sr.error) toast(sr.error, true);
+    if (sr.error) toast(serverText(sr), true);
     else if (useEditor.getState().doc?.saved) await useEditor.getState().file("save");
     toast(tr("editor:compilePanel.yourVersionIsStays", { editName: c.editName, map: c.map }));
     setPlaying(true);
@@ -539,7 +540,7 @@ export function CompilePanel() {
     const c = clash;
     if (!c) return;
     const r = await remixMap(c.model, c.gb);
-    if (r.error) return toast(r.error, true);
+    if (r.error) return toast(serverText(r), true);
     setClash(null);
     toast(tr("editor:compilePanel.isYoursToChange", { name: r.name, original: c.name }));
   };
@@ -654,7 +655,7 @@ export function CompilePanel() {
         </p>
         <p className="small-note muted">{status.licence}</p>
         {settingUp ? (
-          <SteamProgress value={job!.fraction} title={tr("editor:compilePanel.gettingTheMapCompiler")} text={job!.label} foot={tr("editor:compilePanel.onlyThisOnce")} />
+          <SteamProgress value={job!.fraction} title={tr("editor:compilePanel.gettingTheMapCompiler")} text={serverText(job!, "label")} foot={tr("editor:compilePanel.onlyThisOnce")} />
         ) : (
           <div className="editor-row wrap">
             <BusyButton className="btn" busy={starting} label={tr("editor:compilePanel.downloadSdhlt", { size: mb(status.bytes) })} busyLabel={tr("editor:compilePanel.starting")} disabled={!status.canRun} onClick={() => void download()} />
@@ -674,7 +675,7 @@ export function CompilePanel() {
   // 1.0.1: the sticky row's words: the running step (a playtest) or stage (a compile), and its time
   const runStep = playing ? steps?.find((x) => x.state === "running") : undefined;
   const runStage = stages.find((r) => r.state === "running");
-  const liveName = ptAsked === "stop" || stopping ? tr("editor:compilePanel.stopping") : ptAsked === "skip" ? tr("editor:compilePanel.skipping") : runStep && runStep.id !== "compile" ? runStep.label : runStage ? (playing ? tr("editor:compilePanel.compileStage", { stage: runStage.name }) : runStage.name) : playing ? phase ?? tr("editor:compilePanel.compile") : job?.label ?? tr("editor:compilePanel.compiling");
+  const liveName = ptAsked === "stop" || stopping ? tr("editor:compilePanel.stopping") : ptAsked === "skip" ? tr("editor:compilePanel.skipping") : runStep && runStep.id !== "compile" ? runStep.label : runStage ? (playing ? tr("editor:compilePanel.compileStage", { stage: runStage.name }) : runStage.name) : playing ? phase ?? tr("editor:compilePanel.compile") : (job?.label ? serverText(job, "label") : tr("editor:compilePanel.compiling"));
   const liveSecs = runStep && runStep.id !== "compile" ? (runStep.started ? Math.max(0, Math.round((now - runStep.started) / 1000)) : null) : runStage?.seconds ?? (compiling ? job?.seconds ?? null : null);
   const nameWhy = mapNameProblem(name.trim());
   const nameBad = !!nameWhy;
@@ -772,7 +773,7 @@ export function CompilePanel() {
               >
                 {shownModes.map((m) => (
                   <option key={m.id} value={m.id}>
-                    {m.name}
+                    {modeName(m)}
                     {made.includes(m.id) ? tr("editor:compilePanel.made") : ""}
                   </option>
                 ))}
@@ -805,7 +806,7 @@ export function CompilePanel() {
           />
           {tr("editor:compilePanel.teachBotsTheMapFirst")}
         </label>
-        <BusyButton className="btn launch" busy={playing} label={tr("editor:compilePanel.playtest")} busyLabel={phase ?? (compiling ? job!.label : tr("editor:compilePanel.starting"))} onClick={() => void onPlaytest()} />
+        <BusyButton className="btn launch" busy={playing} label={tr("editor:compilePanel.playtest")} busyLabel={phase ?? (compiling ? serverText(job!, "label") : tr("editor:compilePanel.starting"))} onClick={() => void onPlaytest()} />
         <p className="small-note muted">{tr("editor:compilePanel.compilesPutsTheMap")}</p>
       </fieldset>
 
@@ -813,7 +814,7 @@ export function CompilePanel() {
         <SteamProgress
           value={job?.fraction ?? 0}
           title={playing ? tr("editor:compilePanel.playtestName", { name }) : tr("editor:compilePanel.compilingName", { name })}
-          text={stopping || ptAsked === "stop" ? tr("editor:compilePanel.stopping") : job?.label}
+          text={stopping || ptAsked === "stop" ? tr("editor:compilePanel.stopping") : job ? serverText(job, "label") : undefined}
           foot={job ? tr("editor:compilePanel.soFar", { time: secs(job.seconds) }) : ""}
         />
       )}

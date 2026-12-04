@@ -389,7 +389,7 @@ pub fn apply(doc: &Doc, op: &Op, ground: Option<&dyn Ground>) -> Result<Edited, 
                 return Err(crate::i18n::Msg::new("tools.navfix.navAreasMostFixer", "This nav has {{max}} areas, the most the fixer makes.").arg("max", &MAX_AREAS).en());
             }
             let (lo, hi) = check_box(*x, *y, Some(*z))?;
-            let id = d.areas.iter().map(|a| a.id).max().unwrap_or(0).checked_add(1).ok_or("This nav's area numbers have run out.")?;
+            let id = d.areas.iter().map(|a| a.id).max().unwrap_or(0).checked_add(1).ok_or_else(|| crate::i18n::Msg::new("tools.navfix.navsAreaNumbersHave", "This nav's area numbers have run out.").en())?;
             let mut a = Area { id, attr: attr & ATTR_MASK, lo: [0.0; 3], hi: [0.0; 3], ne_z: 0.0, sw_z: 0.0, conns: Default::default(), hiding: vec![], approach: vec![], encounters: vec![], place: 0 };
             lay(&mut a, lo, hi, *z, *snap, ground, &mut notes);
             a.place = match place {
@@ -1317,7 +1317,7 @@ fn state_json(m: &MapFile, v: &View, ctx: &MapCtx, extra: Value, can_rebuild: Re
 
 /// Whether this computer can rebuild knowledge (Err: why not, in plain words).
 fn rebuild_ready(st: &Shared, m: &MapFile) -> Result<(), String> {
-    let client = crate::servers::client(st).ok_or("Set up the game on this computer first.")?;
+    let client = crate::servers::client(st).ok_or_else(|| crate::i18n::Msg::new("tools.studio.settings.setGameComputerFirst", "Set up the game on this computer first.").en())?;
     if client.kind == "crossover" && !std::path::Path::new(crate::servers::CROSSOVER_WINE).is_file() {
         return Err(crate::i18n::Msg::new("navs.crossoverIsntInstalledInApplications", "CrossOver isn't installed in Applications. The hidden server runs through it, like the game.").en().into());
     }
@@ -1532,7 +1532,7 @@ pub const REBUILD_KIND: &str = "knowfix";
 fn brain_dll(m: &MapFile) -> Result<PathBuf, String> {
     let gdir = m.hl.join(&m.game);
     let f = crate::mapcopy::Finder::default();
-    let p = f.find(&gdir, crate::gamebin::MP).ok_or("The bot brain isn't installed in your game. Open Mods and click Repair, then try again.")?;
+    let p = f.find(&gdir, crate::gamebin::MP).ok_or_else(|| crate::i18n::Msg::new("tools.navfix.botBrainIsntInstalled", "The bot brain isn't installed in your game. Open Mods and click Repair, then try again.").en())?;
     let b = std::fs::read(&p).map_err(|e| crate::i18n::Msg::new("navs.botBrainCouldntRead", "The bot brain couldn't be read ({{reason}}).").arg("reason", &e).en())?;
     let needle = b"lonerstrike_mapknow";
     if !b.windows(needle.len()).any(|w| w == needle) {

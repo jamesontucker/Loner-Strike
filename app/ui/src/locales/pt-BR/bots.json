@@ -97,7 +97,8 @@
     "turnsOnAfter": "Baixando o modelo. Liga quando terminar.",
     "removeAskShared": "Remover {{name}} deste computador? Isso libera {{size}}. Seu jogo e os servidores locais ficam sem a Conversa com IA até você baixar de novo.",
     "playNote": "Para as partidas que você joga aqui. Cada servidor tem seu próprio botão na aba IA e voz dele.",
-    "voiceNote": "Comandos de voz para bots funcionam em servidores dedicados (aqui ou no Linux), não no seu próprio jogo."
+    "voiceNote": "Comandos de voz para bots funcionam em servidores dedicados (aqui ou no Linux), não no seu próprio jogo.",
+    "messagePlaceholder": "vc é bot?"
   },
   "learningStep": "Os bots estão aprendendo {{map}}: {{step}}, {{pct}}%. É uma vez por mapa, e um mapa grande pode demorar; o jogo pode pausar, depois o mapa reinicia.",
   "working": "trabalhando",

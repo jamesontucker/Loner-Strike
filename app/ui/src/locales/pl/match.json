@@ -87,7 +87,8 @@
     "playersToStart": "Gracze do startu",
     "saving": "Zapisywanie ustawień meczu…",
     "title": "Ustawienia meczu",
-    "mr15": "MR15, 30 rund"
+    "mr15": "MR15, 30 rund",
+    "pausesNone": "Brak"
   },
   "startNow": "Startuj teraz",
   "starting": "Uruchamianie…",

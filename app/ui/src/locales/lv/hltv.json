@@ -94,7 +94,7 @@
     "isInYourGamesFolder": "{{name}} ir tavas spēles mapē {{game}}. Konsolē ieraksti {{cmd}}.",
     "copy": "Kopēt",
     "copyingToYourGame": "Kopē {{name}} uz tavu spēli…",
-    "demos": "Demo",
+    "demos": "Demo ieraksti",
     "openFolder": "Atvērt mapi",
     "noDemosYet": "Vēl nav demo.",
     "theyAppearHereAsEach": "Tie parādās šeit, kad katra karte tiek ierakstīta.",

@@ -1,4 +1,4 @@
-import { tr, type Vars } from "../../../i18n";
+import { hasText, tr, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "plugins");
 // Starting points for a new plugin, and the snippets the editor offers while typing.
 // Templates are whole files; snippets are Monaco snippet text (${1:name} placeholders).
@@ -228,7 +228,8 @@ public welcome(task)
   },
 ]);
 
-/** Snippets offered by the editor's completion: label, what it does, the snippet text. */
+/** Snippets offered by the editor's completion: label, what it does (English; shown as
+ *  plugins:snippets.<label>, snippetWhat), the snippet text. */
 export const SNIPPETS: [string, string, string][] = [
   // the plugin's start
   ["plugin_init", "The plugin's start: register_plugin and your hooks", 'public plugin_init()\n{\n\tregister_plugin("${1:My plugin}", "${2:1.0}", "${3:me}")\n\t$0\n}'],
@@ -279,3 +280,6 @@ export const SNIPPETS: [string, string, string][] = [
   // Loner-Strike
   ["mode", "Register a Game Mode Menu mode (loner.inc)", 'ls_register_mode("${1:mymode}", "${2:My Mode}", "${3:1.0}", "${4:me}")'],
 ];
+
+/** A snippet's "what it does" in the language picked. */
+export const snippetWhat = (label: string, english: string) => (hasText(`plugins:snippets.${label}`) ? tr(`plugins:snippets.${label}`) : english);

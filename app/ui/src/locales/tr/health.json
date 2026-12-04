@@ -57,7 +57,7 @@
   "neverLeftSpawn": "Spawn'dan hiç çıkmadı",
   "noBotCame": "{{round}} {{round2}}: buraya hiç bot gelmedi",
   "nobodyWentTo": "Kimsenin gitmediği yerler: {{join}}.",
-  "noneYetRunSimulation": "Henüz yok. Yukarıdan bir simülasyon çalıştır, raporu Replay'de izleyebileceğin bir kayıtla birlikte burada görünür.",
+  "noneYetRunSimulation": "Henüz yok. Yukarıdan bir simülasyon çalıştır, raporu Tekrar izleme aracında izleyebileceğin bir kayıtla birlikte burada görünür.",
   "notLoaded": "Yüklenmedi",
   "nothingRecordedLayerReport": "Bu katman için bir şey kaydedilmedi (bu katman eklenmeden önceki bir rapor ya da hiç çatışma yok).",
   "of": "{{botsSeen}} / {{botsWanted}}",
@@ -113,7 +113,7 @@
   "terrorists": "%{{round}} Teröristlere",
   "tryingMoveWalkingKeys": "Hareket etmeye çalışıp (yürüme tuşları basılı) görünürde düşman yokken 8 saniye ya da daha uzun süre aynı noktanın birkaç adım çevresinde kalmak. Açı tutmak, kamp yapmak, bombayı kurmak ve çözmek sayılmaz.",
   "usesHiddenCopyServer": "“{{name}}” adlı sunucunun gizli bir kopyasını kullanır.",
-  "watchReplay": "Replay'de izle",
+  "watchReplay": "Tekrar izle",
   "botsLearnedAboutMaps": "Botların haritanın siperleri ve açıları hakkında öğrendikleri. \"Uymadı\", kayıtlı dosyanın haritanın ya da nav'ın başka bir sürümüne ait olduğu anlamına gelir.",
   "botsFell": "Botların düştüğü yerler",
   "botsGotStuck": "Botların takıldığı yerler",
@@ -157,5 +157,7 @@
     "kills": "{{map}} yukarıdan: leşlerin alındığı yerler",
     "unvisited": "{{map}} yukarıdan: kimsenin gitmediği yerler"
   },
-  "problems": "Sorunlar"
+  "problems": "Sorunlar",
+  "pluginErrorCount_other": "({{count}} hata):",
+  "secs": "{{sec}} sn"
 }

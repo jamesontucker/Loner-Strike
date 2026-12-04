@@ -288,7 +288,7 @@ pub fn restore(hl: &Path, app: &Path, game: &str) -> Result<Value, String> {
 
 /// Takes the page's drawn spray (a PNG data URL) as the picture to preview and install.
 pub fn use_drawn(name: &str, data_url: &str) -> Result<Value, String> {
-    let b64 = data_url.strip_prefix("data:image/png;base64,").ok_or("The drawn spray wasn't a PNG.")?;
+    let b64 = data_url.strip_prefix("data:image/png;base64,").ok_or_else(|| crate::i18n::Msg::new("tools.spray.drawnSprayWasntPNG", "The drawn spray wasn't a PNG.").en())?;
     if b64.len() > MAX_USE {
         return Err(crate::i18n::Msg::new("tools.spray.theDrawnSprayIsToo", "The drawn spray is too big.").en().into());
     }

@@ -118,7 +118,7 @@ export function AgentSettings() {
               </div>
               <Switch on={a.changes} label={t("changes.label")} disabled={busy("mcp:changes")} onChange={setChanges} />
             </div>
-            {a.error && <p className="err-text">{a.error}</p>}
+            {a.error && <p className="err-text">{serverText(a)}</p>}
             {a.running && setup && (
               <div className="setting-line stack-tight">
                 <div className="row between">
@@ -189,7 +189,7 @@ export function AgentSettings() {
                       <span className="muted">{fmtDate(r.at * 1000, { hour: "2-digit", minute: "2-digit", second: "2-digit" })}</span>{" "}
                       <b>{r.tool}</b>
                       {r.detail && <span className="mono small"> {r.detail}</span>}
-                      {r.outcome !== "done" && <span className={r.outcome === "failed" ? "err-text" : "muted"}> {t(OUTCOME[r.outcome])}{r.note ? `: ${r.note}` : ""}</span>}
+                      {r.outcome !== "done" && <span className={r.outcome === "failed" ? "err-text" : "muted"}> {t(OUTCOME[r.outcome])}{r.note ? `: ${serverText(r, "note")}` : ""}</span>}
                     </li>
                   ))}
                 </ul>

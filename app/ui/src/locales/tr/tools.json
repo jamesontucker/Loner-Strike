@@ -64,15 +64,15 @@
       "blurb": "Hammer'daki gibi brush'larla, tek bir 3D görünümde kendi haritalarını yap."
     },
     "studio": {
-      "label": "Game Mode Studio",
+      "label": "Oyun Modu Stüdyosu",
       "blurb": "Node'lar ve kablolarla bir oyun modu yap, sonra botlarla test et ve çalışmasını izle."
     },
     "creatures": {
-      "label": "Creature Studio",
+      "label": "Yaratık Stüdyosu",
       "blurb": "Modların senin üstüne saldığı yaratıkları yap: zombiler, uzaylılar, taretler ve bosslar, dalgalarıyla birlikte."
     },
     "plugins": {
-      "label": "Plugin Studio",
+      "label": "Plugin Stüdyosu",
       "blurb": "Öneriler ve dokümanlarla AMX Mod X pluginleri yaz, sonra tek tıkla oyununda dene."
     },
     "doctor": {
@@ -112,7 +112,7 @@
       "blurb": "Haritada gez: spawn'lar, kapılar, trigger'lar, botların nav'ı ve öğrendikleri."
     },
     "replay": {
-      "label": "Replay",
+      "label": "Tekrar izleme",
       "blurb": "Kaydedilmiş bir bot maçını izle: her bot nereye gitti, neden gitti, nerede düştü."
     },
     "demos": {
@@ -128,7 +128,7 @@
       "blurb": "Loner-Strike ile yapılmış harita, mod ve fazlasını bul, tek tıkla dene; kendi eserlerini yayınla."
     }
   },
-  "replaysComeMapSimulator": "Replay'ler Harita simülatöründen gelir: botlar bir haritayı oynar, sen de nereye gittiklerini izlersin.",
+  "replaysComeMapSimulator": "Tekrar izleme kayıtları Harita simülatöründen gelir: botlar bir haritayı oynar, sen de nereye gittiklerini izlersin.",
   "searchMaps": "Harita ara",
   "showMoreLeft": "Daha fazla göster ({{left}} kaldı)",
   "somethingWentWrong": "Bir şeyler ters gitti.",

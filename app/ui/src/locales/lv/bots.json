@@ -97,7 +97,8 @@
     "turnsOnAfter": "Lejupielādē modeli. Tas ieslēgsies, kad lejupielāde būs pabeigta.",
     "removeAskShared": "Noņemt {{name}} no šī datora? Tas atbrīvos {{size}}. Tava spēle un lokālie serveri zaudēs MI sarunas, līdz to lejupielādēsi vēlreiz.",
     "playNote": "Spēlēm, ko spēlē šeit. Katram serverim ir savs slēdzis tā cilnē MI un balss.",
-    "voiceNote": "Balss komandas botiem darbojas dedikētajos serveros (šeit vai uz Linux), nevis tavā spēlē."
+    "voiceNote": "Balss komandas botiem darbojas dedikētajos serveros (šeit vai uz Linux), nevis tavā spēlē.",
+    "messagePlaceholder": "tu esi bots?"
   },
   "learningStep": "Boti mācās karti {{map}}: {{step}}, {{pct}}%. Tas notiek vienreiz katrai kartei, un lielai kartei tas var aizņemt laiku; spēle var nopauzēties, tad karte restartēsies.",
   "working": "strādā",

@@ -34,7 +34,7 @@ import { EMPTY_SEL, facesOf, useEditor, type ViewId } from "./store";
 /** How often unsaved changes are written to the autosave file. */
 const AUTOSAVE_MS = 3 * 60 * 1000;
 import "./editor.css";
-import { fmtDate, tr } from "../../../i18n";
+import { fmtDate, serverText, tr } from "../../../i18n";
 import { useSelectionSync } from "./selectionSync"; // MCP: agents see the selection
 import { FrameTimeReadout } from "./FrameTime"; // MCP: frame-time readout
 import { useHintKeys } from "./HintsDock"; // the Hint tool: its panel and keys
@@ -345,7 +345,7 @@ export async function copySelection(cut = false) {
   const ids = selectionIds();
   if (!ids.brushes.length && !ids.entities.length) return;
   const r = await api.copySelection(ids.brushes, ids.entities);
-  if (r.error) return s.notify(r.error, true);
+  if (r.error) return s.notify(serverText(r), true);
   s.set({ clip: r.text });
   try {
     await navigator.clipboard.writeText(r.text);

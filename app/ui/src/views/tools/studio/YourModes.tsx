@@ -51,7 +51,7 @@ export function YourModes({ list, onOpen, onUninstall, onDelete }: { list: Graph
             </select>
           </label>
           <span className="st-muted" aria-live="polite">
-            {shown.length === list.length ? `${list.length} modes` : `${shown.length} of ${list.length}`}
+            {shown.length === list.length ? tr("studio:yourModes.countAll", { count: list.length }) : tr("studio:yourModes.countShown", { shown: shown.length, count: list.length })}
           </span>
         </div>
       )}

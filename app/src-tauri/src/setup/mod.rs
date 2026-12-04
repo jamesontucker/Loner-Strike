@@ -181,7 +181,7 @@ pub struct TempDir(pub PathBuf);
 impl TempDir {
     pub fn new() -> Result<TempDir, String> {
         let parent = crate::sys::cache_root().join("work");
-        crate::sys::make_temp_dir(&parent, "setup-").map(TempDir).map_err(|e| format!("Couldn't make a work folder ({e})."))
+        crate::sys::make_temp_dir(&parent, "setup-").map(TempDir).map_err(|e| crate::i18n::Msg::new("setup.couldntMakeWorkFolder", "Couldn't make a work folder ({{reason}}).").arg("reason", &e).en())
     }
 }
 impl Drop for TempDir {
@@ -202,7 +202,7 @@ pub fn resource_root(bundled: Option<PathBuf>) -> Result<PathBuf, String> {
     candidates
         .into_iter()
         .find(|p| ok(p))
-        .ok_or_else(|| "Loner-Strike's mod files are missing from the app. Reinstalling the app should fix it.".into())
+        .ok_or_else(|| crate::i18n::Msg::new("servers.lonerStrikesModFiles", "Loner-Strike's mod files are missing from the app. Reinstalling the app should fix it.").en().into())
 }
 
 /// The repo checkout this was built from (dev and tests).
@@ -478,11 +478,11 @@ fn open_record(install: &Install, game: &str) -> Result<Record, String> {
 /// Checks a request and lists the steps it will take.
 pub fn plan_install(install: Install, games: &[String], component_ids: &[String], res: &Path, repair: bool) -> Result<InstallPlan, String> {
     if games.is_empty() {
-        return Err("Pick a game to set up.".into());
+        return Err(crate::i18n::Msg::new("setup.pickGameSetUp", "Pick a game to set up.").en().into());
     }
     let games: Vec<String> = GAMES.iter().map(|(g, _)| g.to_string()).filter(|g| games.contains(g)).collect();
     if games.is_empty() {
-        return Err("Pick Counter-Strike 1.6 or Condition Zero.".into());
+        return Err(crate::i18n::Msg::new("servers.pickCounterStrike1", "Pick Counter-Strike 1.6 or Condition Zero.").en().into());
     }
     for g in &games {
         if !install.games.contains(g) {
@@ -706,7 +706,7 @@ pub struct UninstallPlan {
 pub fn plan_uninstall(install: Install, games: &[String], components: Option<Vec<String>>, res: &Path) -> Result<UninstallPlan, String> {
     let games: Vec<String> = GAMES.iter().map(|(g, _)| g.to_string()).filter(|g| games.contains(g) && install.games.contains(g)).collect();
     if games.is_empty() {
-        return Err("Pick a game to remove Loner-Strike from.".into());
+        return Err(crate::i18n::Msg::new("setup.pickGameRemoveLoner", "Pick a game to remove Loner-Strike from.").en().into());
     }
     let catalog = components::load_catalog(res)?;
     // removing the foundation or core means removing everything
@@ -862,7 +862,7 @@ pub fn current() -> JobView {
 fn begin(kind: &str, steps: Vec<Step>) -> Result<Arc<Job>, String> {
     let mut cur = CURRENT.lock().unwrap();
     if cur.as_ref().map(|j| j.view().state == "running").unwrap_or(false) {
-        return Err("Setup is already working on something. Wait for it to finish.".into());
+        return Err(crate::i18n::Msg::new("setup.setupAlreadyWorkingSomething", "Setup is already working on something. Wait for it to finish.").en().into());
     }
     let job = Job::new(kind, steps);
     *cur = Some(job.clone());
@@ -889,7 +889,7 @@ pub fn use_our_brain(install: &Install, res: &Path, game: &str) -> Result<String
         fn note(&self, _: &str) {}
     }
     if !GAMES.iter().any(|(g, _)| *g == game) || !install.hl.join(game).join("liblist.gam").is_file() {
-        return Err("That game isn't in this Half-Life folder.".into());
+        return Err(crate::i18n::Msg::new("setup.gameIsntHalfLife", "That game isn't in this Half-Life folder.").en().into());
     }
     let mut rec = open_record(install, game)?;
     let ctx = Ctx { install, res, progress: &Silent, store: None };

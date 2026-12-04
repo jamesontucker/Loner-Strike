@@ -98,7 +98,13 @@
     "heal": "Veselība un bruņas",
     "help": "Palīdzība un izklaide",
     "money": "Iedot $16,000",
-    "team": "Mainīt komandu"
+    "team": "Mainīt komandu",
+    "slay": "Nogalināt",
+    "slap": "Iepļaukāt",
+    "respawn": "Respawnot",
+    "freeze": "Sasaldēt",
+    "unfreeze": "Atsaldēt",
+    "noclip": "Noclip"
   },
   "moderation": "Moderācija",
   "money": "Nauda",

@@ -96,7 +96,13 @@
     "heal": "Can ve zırh",
     "help": "Yardım ve eğlence",
     "money": "$16,000 ver",
-    "team": "Takım değiştir"
+    "team": "Takım değiştir",
+    "slay": "Slay (öldür)",
+    "slap": "Slap (tokat)",
+    "respawn": "Respawn et",
+    "freeze": "Dondur",
+    "unfreeze": "Çöz",
+    "noclip": "Noclip"
   },
   "moderation": "Moderasyon",
   "money": "Para",

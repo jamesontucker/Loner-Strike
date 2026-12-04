@@ -182,7 +182,7 @@ pub fn regular<'a>(faces: &'a [Face], family: &str) -> Option<&'a Face> {
 pub fn face_bytes(face: &Face) -> Result<Vec<u8>, String> {
     let b = std::fs::read(&face.path).map_err(|e| crate::i18n::Msg::new("tools.sprayFonts.couldntReadTheFont", "Couldn't read the font: {{reason}}").arg("reason", &e).en())?;
     let offs = face_offsets(&b);
-    let dir = *offs.get(face.index as usize).ok_or("That font file has changed. Restart Loner-Strike to list fonts again.")?;
+    let dir = *offs.get(face.index as usize).ok_or_else(|| crate::i18n::Msg::new("tools.spray_fonts.fontFileHasChanged", "That font file has changed. Restart Loner-Strike to list fonts again.").en())?;
     if b.get(0..4) != Some(b"ttcf") {
         return Ok(b);
     }

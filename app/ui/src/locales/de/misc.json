@@ -46,7 +46,9 @@
     "yes": "ja",
     "no": "nein",
     "suggests": "Der Ersteller des Modus empfiehlt {{min}}–{{max}}",
-    "reset": "Zurücksetzen"
+    "reset": "Zurücksetzen",
+    "limitsGroup": "Limits",
+    "limitHelp": "Ein Komfort-Limit (Standard {{value}}). Höhere Werte können Server mit vielen Spielern laggen lassen."
   },
   "job": {
     "downloading": "Lade {{done}} von {{total}} herunter",
@@ -117,6 +119,15 @@
       "bomb": "Die Bombe",
       "questions": "Fragen",
       "fun": "Nur zum Spaß"
+    },
+    "lines": {
+      "moving": "go b, rush a, split a, alle mid, b langsam, fake b, zurück, flanke checken, folg mir, trade mich, komm her, warte hier, egal",
+      "buying": "eco, force, full buy, kauf mir mal ne awp, drop mir ne ak, gib mir die bombe",
+      "grenades": "flash für mich, flash long, smoke mid, nade die",
+      "callouts": "zwei long, awp mid, alle b, bombe b, einer short, der ist low",
+      "bomb": "plant b, plant hier, geh defusen, wo ist die bombe",
+      "questions": "geld?, welche waffe?, hp?, wie viele kills?, hast du armor?, wie viele noch?, wo sind die?, wo bist du?, wer hat die awp?, haben die eco?",
+      "fun": "spring, duck spam, spray die wand an"
     }
   },
   "docs": {
@@ -124,7 +135,7 @@
     "docs": "Doku zu {{what}} im Browser öffnen",
     "referenceLabel": "Referenz",
     "docsLabel": "Doku",
-    "referenceStudio": "alle Nodes im Game Mode Studio",
+    "referenceStudio": "alle Nodes im Spielmodus-Studio",
     "referenceEditor": "Werkzeuge und Tasten des Map-Editors (und seine Entities)"
   },
   "discord": {
@@ -188,7 +199,12 @@
     "size": "{{size}} von {{max}} Bytes.",
     "sizeTooLong": "{{size}} von {{max}} Bytes. Das Spiel schneidet längere Seiten ab, also kürz sie oder hoste sie als Webseite.",
     "previewTitle": "Vorschau",
-    "sampleServer": "Freitagabend-Frags"
+    "sampleServer": "Freitagabend-Frags",
+    "starter": {
+      "greeting": "Willkommen, {player}. Gerade läuft {mode} auf {map}.",
+      "rule": "Kein Cheaten, kein Spawncampen",
+      "rtv": "Schreib <b>rtv</b>, um für eine neue Map abzustimmen"
+    }
   },
   "voice": {
     "unreachable": "Die App ist nicht erreichbar.",

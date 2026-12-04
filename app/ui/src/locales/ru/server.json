@@ -12,10 +12,12 @@
     "isntSteamidLooksLikeSteam": "Это не SteamID. Он выглядит так: STEAM_0:1:12345. ID из LAN и ботов забанить нельзя.",
     "noGameFound": "Игра не найдена.",
     "someoneSteamidAlreadyList": "Игрок с таким SteamID уже есть в списке.",
+    "supportersCanHonoredYour": "Поддержавших можно отмечать на твоих серверах, когда закрепишь их за собой (Общее управление › Роли Loner-Strike).",
     "supportersOnALinuxServer": "Поддержавшие на Linux-сервере берутся из его собственной службы общего управления.",
     "thatEndDateIsntA": "Такой даты окончания не существует.",
     "thatHasCharactersTheGames": "Тут есть символы, которые консоль игры не принимает.",
-    "theGameDidntAcceptLoner": "Игра не приняла пароль консоли Loner-Strike. Перезапусти карту один раз."
+    "theGameDidntAcceptLoner": "Игра не приняла пароль консоли Loner-Strike. Перезапусти карту один раз.",
+    "noGameRunning": "Игра не запущена."
   },
   "appApi": {
     "checkForUpdatesFirst": "Сначала проверь обновления.",
@@ -136,7 +138,13 @@
     "thePasswordsInThisBackup": "Пароли в этой резервной копии защищены более новой версией Loner-Strike. Обнови приложение или восстанови без них.",
     "thereIsntEnoughFreeSpace": "Не хватает места для восстановления: нужно около {{want}}, а на диске свободно {{free}}. Освободи место и попробуй ещё раз.",
     "updatedVersionBackupOlder": "Обновлено до этой версии, потому что в резервной копии были старые: {{names}}.",
-    "websiteDownloadsDiscordIsntSet": "«Сайт, загрузки и Discord» на машине ещё не настроен: {{reason}}"
+    "websiteDownloadsDiscordIsntSet": "«Сайт, загрузки и Discord» на машине ещё не настроен: {{reason}}",
+    "backupHasNoApp": "В этой резервной копии нет настроек приложения.",
+    "gameIsntInstalledComputer": "Эта игра не установлена на этом компьютере.",
+    "isntBackup": "Этого нет в резервной копии.",
+    "openBackupAgainLoner": "Открой резервную копию снова: Loner-Strike её потерял.",
+    "pickOneYourLinux": "Выбери одну из своих Linux-машин.",
+    "setUpGameComputer": "Сначала установи игру на этом компьютере: серверы делаются из неё, и их плагины собираются с её помощью."
   },
   "browser": {
     "couldntReachLonerStrike": "Нет связи со списком серверов Loner-Strike.",
@@ -149,7 +157,9 @@
     "theServerDidntAnswer": "Сервер не ответил.",
     "thisServerRunsWhichIsnt": "На этом сервере {{game}}, а она здесь не установлена.",
     "typeAnAddressLikePlay": "Введи адрес вида play.example.com или 1.2.3.4:27015.",
-    "unknownTab": "Неизвестная вкладка."
+    "unknownTab": "Неизвестная вкладка.",
+    "serverListSentSomething": "Список серверов прислал что-то неожиданное. Попробуй ещё раз через минуту.",
+    "serverListSentSomething2": "Список серверов прислал что-то неожиданное."
   },
   "caps": {
     "answerTooBig": "Слишком большой размер ({{what}}) — максимум {{max}}.",
@@ -216,7 +226,8 @@
   },
   "content": {
     "couldntBackWhy": "Не удалось сделать резервную копию {{file}} ({{reason}}).",
-    "couldntWrite": "Не удалось записать {{file}} ({{reason}})."
+    "couldntWrite": "Не удалось записать {{file}} ({{reason}}).",
+    "downloadIsntInstalledApp": "Эта загрузка установлена не из приложения."
   },
   "control": {
     "agent": {
@@ -226,7 +237,9 @@
       "couldntSaveSharedControlsSettings": "Не удалось сохранить настройки общего управления на сервере ({{details}}).",
       "couldntSetUpSharedControl": "Не удалось настроить общее управление на сервере ({{reason}}).",
       "thatIsntAClaimToken": "Это не токен регистрации.",
-      "theAppsCopyOfLs": "Копия ls-control в приложении не совпадает с контрольной суммой. Переустановка приложения должна это исправить."
+      "theAppsCopyOfLs": "Копия ls-control в приложении не совпадает с контрольной суммой. Переустановка приложения должна это исправить.",
+      "serverIsntLinuxMachine": "Этот сервер не на Linux-машине.",
+      "sharedControlServerServers": "Общее управление на сервере — для серверов на Linux-машине."
     },
     "client": {
       "couldntReadListShared": "Не удалось прочитать твой список чужих серверов ({{reason}}).",
@@ -241,7 +254,8 @@
       "thatInviteHasAnAddress": "В приглашении адрес, который не является ни именем компьютера, ни IP.",
       "thatsTooBigToSend": "Слишком большой объём для отправки.",
       "theOwnersLonerStrikeAnswered": "Loner-Strike владельца ответил что-то странное. Попробуй ещё раз.",
-      "yourListOfSharedServers": "Твой список чужих серверов повреждён."
+      "yourListOfSharedServers": "Твой список чужих серверов повреждён.",
+      "isntLonerStrikeInvite": "Это не приглашение Loner-Strike. Скопируй целиком то, что прислал владелец (начинается с LS1.)."
     },
     "rules": {
       "moderatorsBanMinuteDays": "Модераторы банят на срок от 1 минуты до 7 дней (10 080 минут).",
@@ -253,7 +267,42 @@
       "plainLettersNumbersSymbols": "Отправлять можно только обычные буквы, цифры и символы.",
       "startWithTheCommandsPlain": "Начни с названия команды (без кавычек).",
       "thatCommandCantBeSent": "Эту команду отправить нельзя."
-    }
+    },
+    "applicantsSteamIDIsntOne": "SteamID заявителя нельзя передать в приглашении.",
+    "bothYouNeedSame": "Чтобы делить сервер, вам обоим нужна одна версия Loner-Strike (первые две цифры). У владельца {{version}}.",
+    "changeCantUndone": "Это изменение нельзя отменить.",
+    "changeIsntLogAny": "Этого изменения больше нет в журнале.",
+    "couldntMakeSharingCertificate": "Не удалось создать сертификат общего доступа ({{reason}}).",
+    "couldntReadSharingCertificate": "Не удалось прочитать сертификат общего доступа ({{reason}}).",
+    "couldntReadSharingSettings": "Не удалось прочитать настройки общего доступа ({{reason}}).",
+    "couldntSaveSharingCertificate": "Не удалось сохранить сертификат общего доступа ({{reason}}).",
+    "couldntSaveSharingSettings": "Не удалось сохранить настройки общего доступа ({{reason}}).",
+    "couldntUndo": "Не удалось отменить ({{reason}}).",
+    "inviteDoesntWorkAny": "Это приглашение больше не работает. Попроси новое.",
+    "inviteWasAlreadyUsed": "Это приглашение уже использовано, отменено или истекло.",
+    "ipv6AddressesCantUsed": "Адреса IPv6 пока нельзя использовать для общего доступа. Используй адрес IPv4, имя хоста или https://-адрес туннеля.",
+    "isntSteamIDLooksLike": "Это не SteamID. Он выглядит так: STEAM_0:1:12345.",
+    "lonerStrikeIsntListening": "Loner-Strike не принимает подключения.",
+    "moderatorsCantKickUnknown": "Модераторы не могут кикнуть игрока, чей SteamID ещё неизвестен. Попробуй ещё раз чуть позже или попроси админа.",
+    "ownerHasntSetPublic": "Владелец не указал публичный адрес игры. Попроси его указать адрес («Обзор», «Публичный адрес»).",
+    "ownersLonerStrikeAnswered": "Loner-Strike владельца ответил что-то странное.",
+    "ownersLonerStrikeRefused": "Loner-Strike владельца отказал.",
+    "ownersLonerStrikeSent": "Loner-Strike владельца прислал что-то, что не является адресом.",
+    "ownersLonerStrikeSent2": "Loner-Strike владельца прислал пароль, который игра не может использовать.",
+    "pickAdminModerator": "Выбери «Админ» или «Модератор».",
+    "pickPort102465535": "Выбери порт от 1024 до 65535, который не является игровым (27015–27020).",
+    "playerIsntInGameAnyMore": "Этого игрока уже нет в игре.",
+    "sayWhereFriendsReach": "Сначала укажи, по какому адресу друзья подключаются к этому компьютеру.",
+    "serverDidntAnswerRunning": "Сервер не ответил. Проверь, что он запущен.",
+    "serverIsntSetUp": "Сервер ещё не настроен.",
+    "sharingCertificateDamaged": "Сертификат общего доступа повреждён ({{reason}}).",
+    "sharingCertificateFileDamaged": "Файл сертификата общего доступа повреждён.",
+    "sharingSettingsFileDamaged": "Файл настроек общего доступа повреждён.",
+    "thatsAlreadyUndone": "Это уже отменено.",
+    "thereAreAlreadyUnused": "Для этого сервера уже есть {{max}} неиспользованных приглашений. Подожди, пока их используют или они истекут (сутки).",
+    "theresNothingUndo": "Отменять нечего.",
+    "theyDontHaveAccess": "У него больше нет доступа.",
+    "yourRoutersInternetAddress": "Интернет-адрес твоего роутера ({{ip}}) провайдер делит между несколькими абонентами (CGNAT), поэтому друзья не могут подключиться к нему снаружи. Используй виртуальную LAN или туннель."
   },
   "crashes": {
     "couldntReadTheServersCrash": "Не удалось прочитать файлы падений сервера ({{details}}).",
@@ -280,6 +329,7 @@
       "pickSomethingToDuplicateFirst": "Сначала выдели, что дублировать.",
       "pickThreeOrMoreThings": "Выдели три объекта или больше, чтобы распределить их.",
       "pickTwoOrMoreThings": "Выдели два объекта или больше, чтобы выровнять их.",
+      "somethingPickedHasNo": "Чему-то из выделенного нет места на карте.",
       "textureNameLettersDigits": "Имя текстуры — от 1 до 15 букв, цифр или символов, без пробелов.",
       "thatEditWasntUnderstood": "Непонятная правка.",
       "thatGroupNoLongerExists": "Этой группы больше нет.",
@@ -345,6 +395,8 @@
     },
     "extrude": {
       "dragOutwardsFromTheFace": "Тяни от грани наружу, чтобы вытянуть новый браш.",
+      "faceBroken": "Эта грань сломана.",
+      "faceDoesntExist": "Такой грани нет.",
       "faceDoesntTouchBrush": "Эта грань не касается браша.",
       "thatDistanceIsntANumber": "Расстояние должно быть числом.",
       "thatFaceIsTooSmall": "Грань слишком маленькая, чтобы её вытянуть."
@@ -380,6 +432,7 @@
       "theresNothingToPaste": "Нечего вставлять."
     },
     "mapfile": {
+      "expectedEntityStart": "Строка {{line}}: ожидалась '{' в начале энтити, а найдено {{found}}.",
       "fileEndsMiddleBrush": "Файл обрывается посреди браша.",
       "fileEndsMiddleEntity": "Файл обрывается посреди энтити.",
       "lineAQuoteIsNever": "Строка {{line}}: кавычка не закрыта.",
@@ -480,6 +533,7 @@
       "thatsTooSteepToShear": "Слишком крутой скос (больше {{max}} юн. вдоль на каждый юнит поперёк). Сделай скос меньше или поверни браш."
     },
     "vertex": {
+      "cornerIsntBrushAny": "Этой вершины больше нет на браше.",
       "pickSomeCornersFirst": "Сначала выдели вершины.",
       "pickTwoOrMoreCorners": "Выдели две вершины или больше, чтобы слить их.",
       "thatMoveIsntANumber": "Сдвиг должен быть числом.",
@@ -544,6 +598,8 @@
     "couldntOpenTheFolder": "Не удалось открыть папку ({{reason}}).",
     "couldntSetHltvServer": "Не удалось настроить HLTV на сервере.",
     "couldntWriteHltvsSettings": "Не удалось записать настройки HLTV ({{reason}}).",
+    "demoComputerAlready": "Эта демка уже есть на этом компьютере.",
+    "demoIsntThereAny": "Этой демки больше нет.",
     "demosServerUseCopy": "Демки лежат на сервере. Нажми «Копировать в мою игру», чтобы скопировать одну в свою игру.",
     "hltvDidntStart": "HLTV не запустился ({{reason}}).",
     "hltvIsntInThisServers": "HLTV нет в файлах этого сервера. Останови сервер, нажми «Обновить» на вкладке «Обзор» в разделе «Обслуживание» и попробуй ещё раз.",
@@ -562,13 +618,15 @@
     "serversFolderDoesntHltv": "В папке этого сервера нет HLTV. Чтобы он появился, обнови серверные файлы Valve на вкладке сервера «Состояние».",
     "startTheServerFirstHltv": "Сначала запусти сервер. HLTV запускается вместе с ним.",
     "turnHltvOnFirst": "Сначала включи HLTV.",
-    "useUpToLettersNumbers": "Для пароля зрителей используй до 32 букв, цифр, точек, дефисов или подчёркиваний."
+    "useUpToLettersNumbers": "Для пароля зрителей используй до 32 букв, цифр, точек, дефисов или подчёркиваний.",
+    "serverHasInsideCrossOver": "Сервер должен быть внутри диска C: бутылки CrossOver."
   },
   "lists": {
     "couldntCopy": "Не удалось скопировать на {{servers}}.",
     "oneOfThoseServersIsnt": "Одного из этих серверов больше нет или он ещё не настроен.",
     "pickWhichListToShare": "Выбери, каким списком поделиться.",
-    "unknownList": "Неизвестный список."
+    "unknownList": "Неизвестный список.",
+    "serverIsntSetUp": "Этот сервер ещё не настроен."
   },
   "mapcopy": {
     "noMapsAreBeingCopied": "Сейчас никакие карты не копируются.",
@@ -625,7 +683,9 @@
     "pickAnAmxModX": "Выбери плагин AMX Mod X: файл .amxx или его исходник .sma.",
     "pluginIsntOneAdded": "Этот плагин добавлял не ты.",
     "renameTheFileToUse": "Сначала переименуй файл, чтобы в имени были только буквы, цифры, - и _.",
-    "theresAlreadyAPluginCalled": "Здесь уже есть плагин {{name}}.amxx, который добавлял не ты. Переименуй свой, чтобы добавить его."
+    "theresAlreadyAPluginCalled": "Здесь уже есть плагин {{name}}.amxx, который добавлял не ты. Переименуй свой, чтобы добавить его.",
+    "compilerDidntRun": "Компилятор не запустился.",
+    "couldntFindGamesInstall": "Не удалось найти установку этой игры для компиляции."
   },
   "prefs": {
     "badAddress": "Этот адрес не открыть.",
@@ -660,10 +720,25 @@
     "sshDidntStart": "SSH не запустился ({{reason}}).",
     "thatsAPuttyKeyPpk": "Это ключ PuTTY (.ppk). Экспортируй его как ключ OpenSSH в PuTTYgen (Conversions, затем Export OpenSSH key) и выбери его.",
     "theConnectionToKeptStalling": "Соединение с {{host}} постоянно зависало при отправке файлов ({{reason}}). Возможно, проблемы на маршруте между твоим интернетом и сервером: попробуй позже.",
-    "theLogUpkeepDidntRun": "Обслуживание логов не запустилось ({{details}})."
+    "theLogUpkeepDidntRun": "Обслуживание логов не запустилось ({{details}}).",
+    "appsSetupScriptMissing": "В скрипте установки приложения не хватает части.",
+    "serverDidntIdentifyItself": "Сервер не представился.",
+    "serversIdentityHasntBeen": "Подлинность сервера ещё не подтверждена."
   },
   "roles": {
-    "couldntSaveTheClaim": "Не удалось сохранить регистрацию ({{reason}})."
+    "couldntSaveTheClaim": "Не удалось сохранить регистрацию ({{reason}}).",
+    "applicationIsntServerAny": "Эта заявка больше не относится к этому серверу.",
+    "claimServerFirstShared": "Сначала закрепи этот сервер за собой (Общее управление › Роли Loner-Strike), потом здесь можно будет отмечать поддержавших.",
+    "couldntReachLonerStrikes": "Не удалось связаться со службой списка Loner-Strike. Проверь подключение к интернету.",
+    "helpersReachLinuxServer": "Помощники подключаются к Linux-серверу через его службу статуса. Сначала настрой её на вкладке сервера «Сайт, загрузки и Discord».",
+    "isntApplication": "Это не заявка.",
+    "isntOneYourServers": "Это не один из твоих серверов.",
+    "listServiceSentSomething": "Служба списка прислала что-то неожиданное. Попробуй ещё раз.",
+    "serverDidntAnswerConsole": "Сервер не ответил в консоли. Он запущен?",
+    "serverIsntSetUp": "Этот сервер не настроен.",
+    "serversConsolePasswordIsnt": "Пароля консоли сервера ещё нет. Запусти сервер один раз.",
+    "sharedControlServerMade": "Общее управление на сервере создало нерабочее приглашение. Попробуй ещё раз.",
+    "startServerFirstList": "Сначала запусти сервер: служба списка проверяет, что он твой, обращаясь к нему."
   },
   "saved": {
     "couldntFindTheGame": "Игра не найдена.",
@@ -671,10 +746,12 @@
     "couldntResetWhy": "Не удалось сбросить ({{reason}}).",
     "couldntSave": "Не удалось сохранить.",
     "couldntSaveTheBotCount": "Не удалось сохранить количество ботов ({{reason}}).",
+    "isntOneSettings": "Это не одна из его настроек.",
     "nothingToChange": "Нечего менять.",
     "nothingToReset": "Нечего сбрасывать.",
     "thatModeIsntInstalled": "Этот режим не установлен.",
-    "thatSettingIsntSaved": "Эта настройка не сохранена."
+    "thatSettingIsntSaved": "Эта настройка не сохранена.",
+    "isntSettingHere": "Здесь нет такой настройки."
   },
   "scrim": {
     "couldntWriteScrimCfg": "Не удалось записать scrim.cfg ({{reason}}).",
@@ -691,7 +768,8 @@
     "thatDownloadHasNoPlayer": "В этой загрузке нет модели игрока (.mdl).",
     "thatDownloadHasNoWeapon": "В этой загрузке нет моделей оружия (файлов v_, p_ или w_) для сервера.",
     "thatsAlreadyOnThisServer": "Это уже есть на сервере. Сначала удали, чтобы добавить другую версию.",
-    "unknownChoice": "Неизвестный вариант."
+    "unknownChoice": "Неизвестный вариант.",
+    "isntServer": "Этого нет на этом сервере."
   },
   "servers": {
     "couldntReadTheServerList": "Не удалось прочитать список серверов ({{reason}}). Попробуй ещё раз чуть позже.",
@@ -700,7 +778,84 @@
     "portUsedByHltv": "Порт {{port}} на этой машине уже занят HLTV сервера «{{server}}». Выбери другой.",
     "portUsedByServer": "Порт {{port}} на этой машине уже занят сервером «{{server}}». Выбери другой.",
     "startOptionsBeginLike": "Параметры запуска начинаются с - или +, например -pingboost 2. Игровые настройки (гравитация, время раунда) задаются в меню режимов: сервер выставляет их заново на каждой карте.",
-    "thatsTooManyStartOptions": "Слишком много параметров запуска."
+    "thatsTooManyStartOptions": "Слишком много параметров запуска.",
+    "checkServerFirst": "Сначала проверь сервер.",
+    "closeGameComputerFirst": "Сначала закрой игру на компьютере, потом нажми «Зайти».",
+    "commandCanOnlySent": "Эту команду можно отправить только с компьютера, на котором работает Loner-Strike.",
+    "consolePasswordsAre8": "Пароль консоли — от 8 до 32 символов: латинские буквы, цифры, - и _.",
+    "couldntClearComputersCopy": "Не удалось очистить копию на этом компьютере ({{reason}}).",
+    "couldntCopy": "Не удалось скопировать {{rel}} ({{reason}}).",
+    "couldntCopyIfServer": "Не удалось скопировать {{file}} ({{reason}}). Если сервер запущен, останови его и попробуй ещё раз.",
+    "couldntDeleteServersFolder": "Не удалось удалить папку сервера ({{reason}}).",
+    "couldntFindAppData": "Не удалось найти папку данных приложения.",
+    "couldntFindGameJoin": "Не удалось найти игру, чтобы зайти.",
+    "couldntMake": "Не удалось создать {{folder}} ({{reason}}).",
+    "couldntMakeServersFolder": "Не удалось создать папку сервера ({{reason}}).",
+    "couldntNoteUpdateServers": "Не удалось отметить обновление в папке сервера ({{reason}}).",
+    "couldntReadServersModes": "Не удалось прочитать режимы сервера.",
+    "couldntSave": "Не удалось сохранить {{file}} ({{reason}}).",
+    "couldntSetUpService": "Не удалось настроить службу ({{failed}}).",
+    "couldntSwapFreshServer": "Не удалось подставить свежую загрузку сервера ({{reason}}).",
+    "crossoverIsntInstalledApplications": "CrossOver не установлен в «Программы». Сервер работает через него, как и игра.",
+    "crossoverIsntInstalledApplications2": "CrossOver не установлен в «Программы». Он нужен здесь, чтобы собрать плагины сервера.",
+    "didntFinish": "Не завершилось.",
+    "didntWorkMachine": "На машине не сработало ({{last}}).",
+    "enterMachinesAddressLike": "Введи адрес машины, например 146.235.20.10 или myserver.example.com.",
+    "everyGamePortMachine": "Все игровые порты на этой машине (27015–27019) уже заняты другими серверами.",
+    "folderHasNoPick": "В этой папке нет {{file}}. Выбери папку, в которой лежит выделенный сервер.",
+    "folderIsntThere": "Этой папки нет.",
+    "gameIsntCrossOverBottle": "Игра не в бутылке CrossOver.",
+    "gameIsntInstalled": "Эта игра не установлена.",
+    "gameServerCantUse": "Игровой сервер не может использовать папку, в пути к которой есть буквы с диакритикой, кириллица или другие особые символы. Выбери путь из простых латинских букв, например C:\\Loner-Strike.",
+    "gamesOwnFilesCouldnt": "Не удалось прочитать собственные файлы игры.",
+    "giveServerName": "Дай серверу название.",
+    "isntServerFolderLoner": "Это не папка сервера, которую может использовать Loner-Strike.",
+    "isntSomethingAppCan": "Это приложение исправить не может.",
+    "listenAddressIPAddress": "Адрес прослушивания — это IP-адрес вроде 192.168.1.20 или пусто, чтобы слушать все.",
+    "lonerStrikesModFiles": "В приложении нет файлов мода Loner-Strike. Переустановка приложения должна это исправить.",
+    "macServerHasInside": "На Mac сервер должен лежать внутри бутылки CrossOver (в её drive_c), чтобы он мог работать.",
+    "macServersHaveInside": "На Mac серверы должны лежать в той же бутылке CrossOver, что и игра (в её папке drive_c).",
+    "machineCounterStrikeServer": "Эта машина — {{arch}}. Сервер Counter-Strike работает только на машинах x86 (AMD или Intel).",
+    "noCounterStrike1": "Здесь нет папки Counter-Strike 1.6 или Condition Zero.",
+    "onlyServerWhoseSetup": "Повторить можно только сервер, установка которого не завершилась.",
+    "peopleArePlayingRestart": "На нём играют. Перезагрузи машину, когда все уйдут.",
+    "pickCS16": "Выбери CS 1.6 или Condition Zero.",
+    "pickCounterStrike1": "Выбери Counter-Strike 1.6 или Condition Zero.",
+    "pickFolderNotRelative": "Выбери папку, а не относительный путь.",
+    "pickPort65000No": "Выбери порт от {{lowest}} до 65000, который не занят другим сервером.",
+    "portUseAnotherProgram": "Порт {{port}} занят другой программой на этом компьютере. Закрой её или смени порт этого сервера.",
+    "portUsedHLTVPick": "Порт {{port}} занят HLTV. Выбери другой.",
+    "rebuildScratchServersAnother": "«Пересобрать с нуля» — для серверов на другой машине.",
+    "rehldsDownloadMissingEngine": "В загрузке ReHLDS нет движка. Попробуй ещё раз.",
+    "savedHereButServers": "Сохранено здесь, но службу сервера обновить не удалось. Попытка повторится перед следующим запуском сервера.",
+    "savedHereButServers2": "Сохранено здесь, но не удалось связаться с машиной сервера, чтобы обновить его службу ({{reason}}). Попытка повторится перед следующим запуском сервера.",
+    "securityCheckServersLinux": "Проверка безопасности — для серверов на Linux-машине.",
+    "serverComputer": "Этот сервер на этом компьютере.",
+    "serverDidntStart": "Сервер не запустился ({{reason}}).",
+    "serverDidntTakeNew": "Сервер не принял новый пароль, поэтому он не изменён. Попробуй ещё раз или останови сервер и смени пароль тогда.",
+    "serverHasInsideGames": "Сервер должен быть внутри бутылки CrossOver с игрой.",
+    "serverHasNoConsole": "У этого сервера ещё нет пароля консоли.",
+    "serverIsntFinishedSetting": "Установка этого сервера ещё не завершена.",
+    "serverLinuxMachineListens": "Сервер на Linux-машине слушает все её адреса. Оставь адрес прослушивания пустым.",
+    "serverListAlready": "Этот сервер уже в списке.",
+    "serverWasMadeRestore": "Этот сервер создан незавершённым восстановлением. Удали его в списке, потом восстанови резервную копию ещё раз.",
+    "serversFilesAreMissing": "Файлы сервера пропали. Удали его и создай заново.",
+    "setUpGameComputer": "Сначала установи игру на этом компьютере: плагины сервера собираются с её помощью.",
+    "setUpGameFirst": "Сначала установи игру: серверы делаются из неё.",
+    "somethingElseBeingSet": "Сейчас устанавливается что-то другое. Подожди окончания, потом пересобери.",
+    "steamcmdDidntStart": "SteamCMD не запустился ({{reason}}).",
+    "steamcmdDidntUnpackProperly": "SteamCMD распаковался неправильно. Попробуй ещё раз.",
+    "stopServerChangePort": "Останови сервер, чтобы сменить его порт.",
+    "stopServerFirst": "Сначала останови сервер.",
+    "templateIsntThereAny": "Этого шаблона больше нет, или он для другой игры.",
+    "thatsFileNotFolder": "Это файл, а не папка.",
+    "thatsPublicHalfPub": "Это публичная половина (.pub). Выбери файл с тем же именем без .pub.",
+    "tickRate100300": "Тикрейт — 100, 300, 500 или 1000.",
+    "typeYourOwnConsole": "Свой пароль консоли вводи на компьютере, на котором работает Loner-Strike. Здесь можно создать случайный.",
+    "unknownVisibility": "Неизвестная видимость.",
+    "updatesAreGoingStarts": "Ставятся обновления. Если сервер работал, он запустится сам; иначе запусти его, когда они встанут.",
+    "updatesAreGoingStarts2": "Ставятся обновления. Сервер запустится сам, когда они встанут.",
+    "userNameHasCharacters": "В этом имени пользователя есть недопустимые символы."
   },
   "setup": {
     "components": {
@@ -708,7 +863,11 @@
       "lonerStrikesCatalogDamaged": "Каталог Loner-Strike повреждён ({{name}}: {{reason}}).",
       "lonerStrikesCatalogIsDamaged": "Каталог Loner-Strike повреждён ({{reason}}).",
       "lonerStrikesCatalogIsMissing": "Каталога Loner-Strike нет ({{reason}}).",
-      "lonerStrikesFilesAreIncomplete": "Файлы Loner-Strike неполные (нет {{vendor}}). Переустановка приложения должна это исправить."
+      "lonerStrikesFilesAreIncomplete": "Файлы Loner-Strike неполные (нет {{vendor}}). Переустановка приложения должна это исправить.",
+      "catalogNamesFolderOutside": "Каталог указывает на папку за пределами файлов Loner-Strike.",
+      "catalogNamesPatchOutside": "Каталог указывает на патч за пределами файлов Loner-Strike.",
+      "lonerStrikesBotFixes": "Исправления ботов от Loner-Strike для {{rel}} не подходят к скачанному файлу ({{reason}}).",
+      "lonerStrikesFilesAre": "Файлы Loner-Strike неполные ({{file}}: {{reason}})."
     },
     "core": {
       "compilerCrashed": "Не удалось скомпилировать {{path}}: компилятор упал. Запусти полную установку ещё раз, чтобы попробовать снова.",
@@ -724,7 +883,8 @@
       "lonerStrikesFilesAreIncomplete": "Файлы Loner-Strike неполные ({{file}}: {{reason}}).",
       "lonerStrikesFilesIncomplete": "Файлы Loner-Strike неполные (quake-звуки: {{reason}}).",
       "theCompilerStoppedPartWay": "Компилятор остановился посреди {{path}}; пробую ещё раз.",
-      "yourChangesToWereReplaced": "Твои изменения в {{path}} заменены файлом этой версии; твой файл сохранён в «Настройки» → «Резервные копии и стандартные версии»."
+      "yourChangesToWereReplaced": "Твои изменения в {{path}} заменены файлом этой версии; твой файл сохранён в «Настройки» → «Резервные копии и стандартные версии».",
+      "unknownAnnouncer": "Неизвестный комментатор."
     },
     "fetch": {
       "couldntMakeTheDownloadFolder": "Не удалось создать папку загрузок {{cache}} ({{reason}}).",
@@ -750,7 +910,12 @@
     "removedMapDownloads_one": "Удалена {{count}} скачанная карта",
     "removedMapDownloads_few": "Удалено {{count}} скачанные карты",
     "removedMapDownloads_many": "Удалено {{count}} скачанных карт",
-    "removedMapDownloads_other": "Удалено {{count}} скачанной карты"
+    "removedMapDownloads_other": "Удалено {{count}} скачанной карты",
+    "couldntMakeWorkFolder": "Не удалось создать рабочую папку ({{reason}}).",
+    "gameIsntHalfLife": "Этой игры нет в этой папке Half-Life.",
+    "pickGameRemoveLoner": "Выбери игру, из которой удалить Loner-Strike.",
+    "pickGameSetUp": "Выбери игру для установки.",
+    "setupAlreadyWorkingSomething": "Установка уже чем-то занята. Подожди, пока она закончит."
   },
   "setupApi": {
     "couldntLookForTheGame": "Не удалось найти игру: поиск не запустился.",
@@ -760,7 +925,8 @@
     "thatGameFolderWasntFound": "Эта папка игры больше не найдена. Поищи снова."
   },
   "sharing": {
-    "theSetupLinkExpiredStart": "Ссылка для настройки устарела. Начни заново."
+    "theSetupLinkExpiredStart": "Ссылка для настройки устарела. Начни заново.",
+    "setUpPlayitGg": "Сначала настрой playit.gg."
   },
   "smartchat": {
     "anotherDownloadIsStillGoing": "Ещё идёт другая загрузка. Попробуй, когда она закончится.",
@@ -793,7 +959,8 @@
       "couldntStartLlamaServer": "Не удалось запустить llama-server ({{reason}}).",
       "couldntUnpackLlamaCpp": "Не удалось распаковать llama.cpp ({{reason}}).",
       "downloadIsntFileLoner": "Загруженный {{what}} — не тот файл, которого ждёт Loner-Strike (он изменился у источника), поэтому он не сохранён.",
-      "llamaCppDownloadMissing": "В загрузке llama.cpp нет llama-server."
+      "llamaCppDownloadMissing": "В загрузке llama.cpp нет llama-server.",
+      "couldntFindFreePort": "Не удалось найти свободный порт на этом компьютере."
     },
     "smarterChatDoesntRun": "«Разговоры с ИИ» пока не работают на таком компьютере.",
     "tooSlowSoAWritten": "Слишком медленно — была бы использована заготовленная фраза.",
@@ -818,7 +985,8 @@
     "theDownloadWasRedirectedSomewhere": "Загрузку перенаправили куда-то не туда ({{host}}).",
     "unknownAdd": "Неизвестное дополнение.",
     "unknownPack": "Неизвестный пак.",
-    "unknownTrack": "Неизвестный трек."
+    "unknownTrack": "Неизвестный трек.",
+    "trackIsntThereAny": "Этого трека больше нет."
   },
   "tools": {
     "assetimport": {
@@ -835,7 +1003,9 @@
       "theFilePickerIsntAvailable": "Выбор файлов недоступен.",
       "theGameHasItsOwn": "В игре уже есть свой файл {{file}}. Выбери другое имя.",
       "thisServerIsOnAnother": "Этот сервер на другом компьютере: добавляй файлы на нём.",
-      "tooManyFilesAtOnce": "Слишком много файлов за раз."
+      "tooManyFilesAtOnce": "Слишком много файлов за раз.",
+      "projectIsntYourRecent": "Этого проекта больше нет среди твоих недавних проектов карт.",
+      "projectsFolderCantRead": "Папку этого проекта не удаётся прочитать."
     },
     "assets": {
       "added": "Добавлено: {{path}}.",
@@ -854,7 +1024,8 @@
       "thatFilesNameHasCharacters": "В имени файла есть символы, которые игра не принимает. Переименуй его (буквы, цифры, - и _) и попробуй ещё раз.",
       "thatIsntAFile": "Это не файл .{{ext}}.",
       "thatWadHasNoTextures": "В этом WAD нет текстур.",
-      "thisModelKeepsItsTextures": "Текстуры этой модели лежат в {{file}}T.mdl, а его рядом нет. Положи оба файла в одну папку и попробуй ещё раз."
+      "thisModelKeepsItsTextures": "Текстуры этой модели лежат в {{file}}T.mdl, а его рядом нет. Положи оба файла в одну папку и попробуй ещё раз.",
+      "wadNamesAreLetters": "Имя WAD — латинские буквы, цифры, - и _ (и не одно из имён самой игры)."
     },
     "buildlog": {
       "couldntKeepTheLog": "Не удалось сохранить лог ({{reason}}).",
@@ -910,13 +1081,14 @@
       "editableSourceUsesTexturesAren_many": "В редактируемом исходнике {{count}} текстур, которых нет ни в одном файле текстур здесь ({{textures}}): в ремиксе они будут шахматной клеткой.",
       "editableSourceUsesTexturesAren_other": "В редактируемом исходнике {{count}} текстуры, которых нет ни в одном файле текстур здесь ({{textures}}): в ремиксе они будут шахматной клеткой.",
       "fileIsntSomethingApp": "Приложение не может установить здесь этот файл (нужен zip).",
+      "fileListedIsntOnPage": "Файла, который указан в этой работе, больше нет на её странице GameBanana (автор удалил или заменил его), или GameBanana его пометил.",
       "gamebananaDidntSendTheFile": "GameBanana не прислал файл. Попробуй через минуту.",
       "gamebananaSentSomethingTheApp": "GameBanana прислал что-то, что приложение не может прочитать. Попробуй через минуту.",
       "gamebananaStillCheckingPages": "GameBanana ещё проверяет файл страницы. Попробуй через несколько минут.",
       "giveItAName": "Дай название.",
       "giveNameSayMade": "Дай название и укажи автора (свой ник на GameBanana).",
       "isntOneCreations": "Это не твоя работа.",
-      "isntOneGameMode": "Это не твой режим из Game Mode Studio.",
+      "isntOneGameMode": "Это не твой режим из Студии.",
       "itBringsYourOwnCreatures": "В нём есть твои собственные существа: добавь ссылку на свой профиль GameBanana, чтобы они были подписаны твоим именем.",
       "keepTheNoteUnderCharacters": "Заметка должна быть короче {{max}} символов.",
       "makeThePackageFirstPublish": "Сначала собери пакет («Опубликовать»), загрузи его, потом вставь ссылку.",
@@ -944,10 +1116,13 @@
       "theCommunityListIsToo": "Список сообщества слишком большой.",
       "theDownloadWasCutOff": "Загрузка оборвалась. Попробуй ещё раз.",
       "theFileIsntOnGamebanana": "Этого файла больше нет на GameBanana (возможно, автор его удалил).",
-      "theGraphHasProblemsFix": "В графе есть проблемы. Сначала исправь их в Game Mode Studio.",
+      "theGraphHasProblemsFix": "В графе есть проблемы. Сначала исправь их в Студии режимов.",
       "thePackageHasTheSame": "В пакете один и тот же файл встречается несколько раз ({{clashed}}). Попроси автора пересобрать пакет.",
       "thePackageWouldBeOver": "Пакет получится больше 1 ГБ.",
-      "thisMapWasSharedWithout": "Эту карту выложили без редактируемого исходника, поэтому ремикс сделать нельзя."
+      "thisMapWasSharedWithout": "Эту карту выложили без редактируемого исходника, поэтому ремикс сделать нельзя.",
+      "mapIsntLonerStrike": "Этой карты нет в списке Loner-Strike, поэтому у неё нет исходника для ремикса.",
+      "noFileAppCanInstall": "На странице нет файла, который приложение может установить.",
+      "remixFolderCouldntFound": "Папку ремикса не удалось найти."
     },
     "communitylib": {
       "couldntCopyToTheServer": "Не удалось скопировать {{name}} на сервер ({{reason}}).",
@@ -964,19 +1139,23 @@
       "gamebananaSentSomethingTheApp": "GameBanana прислал что-то, что приложение не может прочитать.",
       "gamebananasAnswerWasCutOff": "Ответ GameBanana оборвался.",
       "graphProblemsStudioWont": "В его графе есть проблемы, из-за которых Студия не соберёт его ({{problem}}).",
-      "itHasMoreThanOne": "В нём больше одного графа Game Mode Studio, а пакет режима содержит один.",
+      "itHasMoreThanOne": "В нём больше одного графа Студии режимов, а пакет режима содержит один.",
       "itsGraphCouldntBeRead": "Не удалось прочитать его граф.",
       "itsGraphIsTooBig": "Его граф слишком большой, чтобы быть графом.",
       "modesGraphCouldntRead": "Не удалось прочитать граф этого режима.",
       "newVersionCouldntInstalled": "Новую версию не удалось установить ({{reason}}); у тебя осталась прежняя.",
       "noEarlierVersionGo": "Нет предыдущей версии, к которой можно вернуться.",
-      "onlyGameModeStudioModes": "Ремикс можно сделать только из режимов Game Mode Studio.",
+      "onlyGameModeStudioModes": "Ремикс можно сделать только из режимов, сделанных в Студии режимов.",
       "serverIsntSetMore": "Этот сервер не настроен (или уже удалён).",
       "thatIsntInstalledFromCommunity": "Это не установлено из «Сообщества» (или уже удалено).",
       "theEarlierVersionsGraphIsnt": "Граф предыдущей версии не сохранён.",
       "theModeCouldntBeBuilt": "Не удалось собрать режим на этом компьютере ({{reason}}).",
-      "theresNoGameModeStudio": "В нём нет графа Game Mode Studio.",
-      "thisServerHasNoGame": "На этом сервере ещё нет меню режимов. Сначала установи его («Моды»)."
+      "theresNoGameModeStudio": "В нём нет графа Студии режимов.",
+      "theresNoNewerVersion": "Более новой версии в списке нет.",
+      "thisServerHasNoGame": "На этом сервере ещё нет меню режимов. Сначала установи его («Моды»).",
+      "gameFolderIsntThere": "Папки игры нет.",
+      "isntCommunityCreation": "Это не работа из Сообщества.",
+      "theresNoEarlierVersion": "Более ранней версии не сохранено."
     },
     "compile": {
       "compilingMapsWorksOnWindows": "Компиляция карт работает на Windows и на Mac с CrossOver.",
@@ -986,14 +1165,36 @@
       "sdhltDownloadIsntFile": "Загруженный SDHLT — не тот файл, с которым тестировался Loner-Strike, поэтому он не использован. Попробуй позже.",
       "thatAreaIsTooSmall": "Эта область слишком маленькая или слишком далеко, чтобы её компилировать.",
       "theMapCompilerNeedsA": "Компилятору карт нужен более новый Linux (нужна glibc 2.29, а здесь {{version}}): Ubuntu 20.04, Debian 11, Linux Mint 20 или новее.",
-      "theSdhltDownloadIsMissing": "В загрузке SDHLT не хватает некоторых программ, поэтому она не использована."
+      "theSdhltDownloadIsMissing": "В загрузке SDHLT не хватает некоторых программ, поэтому она не использована.",
+      "addCordonBoxFirst": "Сначала добавь блок кордона.",
+      "compileMapFirst": "Сначала скомпилируй карту.",
+      "compiledMapIsntThere": "Скомпилированной карты больше нет. Скомпилируй её снова.",
+      "compilerDidntMakeBsp": "Компилятор не создал .bsp. Что он нашёл, написано в логе.",
+      "compilerIsntRunning": "Компилятор не запущен.",
+      "couldntBackUpMap": "Не удалось сохранить резервную копию бывшей там карты ({{reason}}).",
+      "couldntCopyCompiler": "Не удалось скопировать {{file}} для компилятора ({{reason}}).",
+      "couldntMakeBackupsFolder": "Не удалось создать папку резервных копий ({{reason}}).",
+      "couldntMakeCompileFolder": "Не удалось создать папку компиляции ({{reason}}).",
+      "couldntMakeCompilersFolder": "Не удалось создать папку компилятора ({{reason}}).",
+      "couldntOpenLog": "Не удалось открыть лог.",
+      "couldntPutMapGames": "Не удалось положить карту в папку maps игры ({{reason}}).",
+      "couldntPutSDHLTsLinux": "Не удалось разместить Linux-программы SDHLT ({{reason}}).",
+      "couldntReadCompiledMap": "Не удалось прочитать скомпилированную карту ({{reason}}).",
+      "couldntWriteMapCompiler": "Не удалось записать карту для компилятора ({{reason}}).",
+      "mapHasNoBrushes": "На карте ещё нет браша. Сначала нарисуй комнату.",
+      "mapLeaksSoCant": "У карты есть утечка (leak), поэтому её нельзя доделать. Закрой щель, через которую проходит красная линия, и скомпилируй снова.",
+      "sdhltsLinuxDownloadMissing": "В Linux-загрузке SDHLT не хватает некоторых программ, поэтому она не использована.",
+      "sdhltsLinuxProgramsDidnt": "Linux-программы SDHLT не совпали с файлом, на котором тестировался Loner-Strike, поэтому они не использованы. Попробуй позже.",
+      "theresNoFreeFloor": "Внутри кордона нет свободного пола, на котором мог бы появиться игрок."
     },
     "creaturekind": {
       "addPreviewPictureD": "Добавь картинку-превью (3D-вид).",
       "couldntNoteWhereItCame": "Не удалось записать, откуда это взялось ({{reason}}).",
       "couldntSaveThePreview": "Не удалось сохранить превью ({{reason}}).",
       "madeOwnCopyShare": "Создан {{name}} — твоя копия {{name2}}. Поделись, когда переделаешь под себя.",
-      "noTypeCalledCreatures": "Среди твоих существ нет типа {{name}}. Сначала сохрани его в Creature Studio."
+      "noTypeCalledCreatures": "Среди твоих существ нет типа {{name}}. Сначала сохрани его в Студии существ.",
+      "addYourGameBananaProfile": "Добавь ссылку на свой профиль GameBanana: твои существа называются по твоему аккаунту GameBanana.",
+      "downloadHasNoCreature": "В этой загрузке нет существа (creatures/creatures.ini)."
     },
     "creaturepack": {
       "aCreatureInTheDownload": "Существо в загрузке ссылается на файл, который нельзя использовать ({{file}}).",
@@ -1025,14 +1226,14 @@
       "theKeptCreatureListCouldnt": "Не удалось прочитать сохранённый список существ.",
       "theresAlreadyACreatureType": "Там уже есть тип существ {{name}}, поэтому он не добавлен.",
       "theresAlreadyATypeCalled": "Тип {{new_name}} уже есть.",
-      "youAlreadyHaveACreature": "У тебя уже есть тип существ {{name}}, поэтому тип из загрузки не добавлен. Переименуй свой в Creature Studio, чтобы использовать его."
+      "youAlreadyHaveACreature": "У тебя уже есть тип существ {{name}}, поэтому тип из загрузки не добавлен. Переименуй свой в Студии существ, чтобы использовать его."
     },
     "creatures": {
       "couldntFindSpawnPut": "На {{map}} не нашлось спавна, чтобы его туда поставить.",
       "couldntRead": "Не удалось прочитать {{path}}: {{reason}}",
       "couldntSave": "Не удалось сохранить {{file}}: {{reason}}",
       "gameDoesntKnowSave": "Игра ещё не знает {{kind}}: сначала сохрани, потом «Применить в игре».",
-      "lastStandReadsLaststand": "Last Stand читает [laststand] в начале карты (указанные там типы загружаются на эту карту).",
+      "lastStandReadsLaststand": "«Последний рубеж» читает [laststand] в начале карты (указанные там типы загружаются на эту карту).",
       "notAModelPath": "Это не путь к модели.",
       "notInYourGamesFolders": "Не в папках твоей игры.",
       "notSaved": "Не сохранено: {{text}}",
@@ -1044,7 +1245,8 @@
       "thatIsntAModeId": "Это не id режима.",
       "theGameReadYourCreature": "Игра заново прочитала твои типы существ. Новые модели и звуки появятся со следующей карты.",
       "thisServerIsOnAnother": "Этот сервер на другом компьютере: редактируй его существ там.",
-      "tooManyModels": "Слишком много моделей."
+      "tooManyModels": "Слишком много моделей.",
+      "couldntTellWhichMap": "Не удалось понять, на какой карте игра."
     },
     "creaturesend": {
       "removedFromServers_one": "Удалено с {{count}} сервера. Изменения вступят в силу со следующей карты.",
@@ -1055,10 +1257,15 @@
       "sentToServers_few": "Отправлено на {{count}} сервера. Изменения вступят в силу со следующей карты.",
       "sentToServers_many": "Отправлено на {{count}} серверов. Изменения вступят в силу со следующей карты.",
       "sentToServers_other": "Отправлено на {{count}} сервера. Изменения вступят в силу со следующей карты.",
-      "serverIsntListMore": "Этого сервера больше нет в твоём списке."
+      "serverIsntListMore": "Этого сервера больше нет в твоём списке.",
+      "modeServerLoadsEvery": "Этот режим на сервере и так загружает все типы."
     },
     "credits": {
-      "sayHowYouGotPermission": "Укажи, как ты получил разрешение (кто разрешил, где, когда)."
+      "isntFilePath": "Это не путь к файлу.",
+      "isntGameFolder": "Это не папка игры.",
+      "sayHowYouGotPermission": "Укажи, как ты получил разрешение (кто разрешил, где, когда).",
+      "isntPageFileNote": "Это не страница и не файл, который можно отметить.",
+      "mapIsntComputer": "Этой карты нет на этом компьютере."
     },
     "demos": {
       "couldntCopyDemoGame": "Не удалось скопировать демку в твою игру ({{reason}}).",
@@ -1074,7 +1281,7 @@
       "itIsntAHalfLife": "Это не демка Half-Life.",
       "listPartsCutShort": "Список её частей обрывается.",
       "listPartsDamaged": "Список её частей повреждён.",
-      "openingThePathInReplay": "Открытие пути в Replay…",
+      "openingThePathInReplay": "Открытие пути в Реплее…",
       "renamed": "Переименовано в {{name}}.",
       "startingGameDemo": "Запуск игры с твоей демкой…",
       "switchedGameDemo": "Игра переключена на твою демку.",
@@ -1083,7 +1290,8 @@
       "theresAlreadyADemoCalled": "Демка {{name}} уже есть.",
       "thisDemoHasNoPlayer": "В этой демке нет игрока, который ходит по карте (HLTV-демка следует за камерой, а не за игроком).",
       "thisDemoIsTooBig": "Эта демка слишком большая, чтобы заглянуть внутрь.",
-      "tooShortDemo": "Слишком короткая для демки."
+      "tooShortDemo": "Слишком короткая для демки.",
+      "demosNameMapCant": "Имя или карту этой демки нельзя использовать для имени файла."
     },
     "doctor": {
       "couldntCopy": "Не удалось скопировать {{path}}: {{reason}}",
@@ -1103,6 +1311,7 @@
     },
     "editor": {
       "assets": {
+        "appIsntReady": "Приложение ещё не готово.",
         "copiedFilesIntoGameS_one": "Скопирован {{count}} файл в папку загрузок игры.",
         "copiedFilesIntoGameS_few": "Скопировано {{count}} файла в папку загрузок игры.",
         "copiedFilesIntoGameS_many": "Скопировано {{count}} файлов в папку загрузок игры.",
@@ -1123,11 +1332,18 @@
         "soundsMissing_one": "Нет {{count}} используемого звука (такие звуки не будут звучать).",
         "soundsMissing_few": "Нет {{count}} используемых звуков (они не будут звучать).",
         "soundsMissing_many": "Нет {{count}} используемых звуков (они не будут звучать).",
-        "soundsMissing_other": "Нет {{count}} используемого звука (они не будут звучать)."
+        "soundsMissing_other": "Нет {{count}} используемого звука (они не будут звучать).",
+        "copyThemWhere": "Куда их скопировать?",
+        "filesNameIsntModel": "Имя этого файла — не путь к модели, спрайту, звуку или небу.",
+        "gameIsntSetUp": "Игра не установлена, поэтому нет папки игры, куда копировать.",
+        "noFolderCopy": "Нет папки, куда копировать.",
+        "saveMapFirstFiles": "Сначала сохрани карту: файлы кладутся в папку проекта."
       },
       "browser": {
         "fileIsntCantRead": "Этого файла нет или его не прочитать.",
         "mpSPlayOnlyThrough": "MP3 воспроизводятся только через музыкальные команды (mp3 play), а не через ambient_generic или звуки энтити.",
+        "soundIsntThereCant": "Этого звука нет, или его не удаётся прочитать.",
+        "spriteIsntThereCant": "Этого спрайта нет, или его не удаётся прочитать.",
         "thatSpriteCantBeRead": "Не удалось прочитать спрайт ({{reason}})."
       },
       "budget": {
@@ -1169,9 +1385,11 @@
         "couldntMakeTheComponentsFolder": "Не удалось создать папку компонентов ({{reason}}).",
         "couldntReadWhy": "Не удалось прочитать ({{reason}}).",
         "couldntWriteTheComponentFile": "Не удалось записать файл компонента ({{reason}}).",
+        "setUpGameFirst": "Сначала установи игру: файлы компонентов кладутся в её папку.",
         "thatComponentFileIsToo": "Файл компонента слишком большой.",
         "thatFileHasNoComponents": "В этом файле нет компонентов, которые может прочитать редактор.",
-        "thereAreNoComponentsLs": "На карте нет компонентов (энтити ls_), которые можно сохранить. Перетащи их из «Компонентов»."
+        "thereAreNoComponentsLs": "На карте нет компонентов (энтити ls_), которые можно сохранить. Перетащи их из «Компонентов».",
+        "theresNoComponentFile": "Для этой карты ещё нет файла компонентов."
       },
       "couldntWriteFilePick": "Не удалось записать туда файл. Выбери другую папку.",
       "filemgr": {
@@ -1189,7 +1407,8 @@
         "thatOneIsYoursAlready": "Этот файл уже твой.",
         "thatsWhereItIsAlready": "Он уже там.",
         "theGameHasItsOwn": "В игре есть свой {{file}}: выбери другое имя.",
-        "theresAAlreadyPickAnother": "{{name}} уже есть. Выбери другое имя."
+        "theresAAlreadyPickAnother": "{{name}} уже есть. Выбери другое имя.",
+        "whichKindModelSprite": "Какой тип: модель, спрайт или звук?"
       },
       "importexport": {
         "importMostFilesOnce": "Импортируй не больше {{max}} файлов за раз.",
@@ -1198,7 +1417,8 @@
         "importedFiles_many": "Импортировано {{count}} файлов.",
         "importedFiles_other": "Импортировано {{count}} файла.",
         "saveTheProjectFirstImported": "Сначала сохрани проект: импортированные файлы кладутся в его папку. Или добавь их в игру через Инструменты › «Добавить своё».",
-        "thatsMoreMbOne": "Это больше {{maxMb}} МБ за раз. Импортируй меньше файлов."
+        "thatsMoreMbOne": "Это больше {{maxMb}} МБ за раз. Импортируй меньше файлов.",
+        "fileCantCopied": "Этот файл нельзя скопировать."
       },
       "keyValueTooLong": "Ключ или значение слишком длинные.",
       "keysValuesCantEmpty": "Ключи и значения не могут быть пустыми, очень длинными или содержать кавычки.",
@@ -1230,11 +1450,22 @@
         "couldntMakeThePrefabFolder": "Не удалось создать папку префабов ({{reason}}).",
         "noneUsable": "В нём нет префаба (.map), который может использовать редактор.",
         "noneUsableWhy": "В нём нет префаба (.map), который может использовать редактор ({{reason}}).",
+        "onlyYourOwnPrefabs": "Заменять можно только свои префабы.",
+        "onlyYourOwnPrefabs2": "Менять можно только свои префабы. Сначала сохрани копию.",
         "prefabIsntMore": "Этого префаба больше нет.",
         "thatUpdateCantBeChecked": "Это обновление не удаётся проверить.",
         "thatUpdateCouldntBeRead": "Не удалось прочитать обновление.",
         "updateIsntMore": "Этого обновления больше нет.",
-        "yourPrefabLibraryIsFull": "Библиотека префабов заполнена (2000). Сначала удали лишние."
+        "yourPrefabLibraryIsFull": "Библиотека префабов заполнена (2000). Сначала удали лишние.",
+        "givePrefabName": "Дай префабу имя.",
+        "pickPrefabPackageZip": "Выбери пакет префабов (.zip) или файл .map.",
+        "pickWhatGoesPrefab": "Сначала выбери, что войдёт в префаб.",
+        "prefabIsntYourLibrary": "Этого префаба больше нет в твоей библиотеке.",
+        "prefabReplaceIsntThere": "Префаба, который нужно заменить, больше нет.",
+        "prefabUpdatesIsntYour": "Префаба, который он обновляет, больше нет в твоей библиотеке.",
+        "starterPrefabsCantDeleted": "Стартовые префабы удалить нельзя.",
+        "thosePiecesArentMap": "Этих частей больше нет на карте.",
+        "thumbnailCouldntRead": "Не удалось прочитать миниатюру."
       },
       "scaleWouldSquashFlat": "При таком масштабе объект сплющится.",
       "selection": {
@@ -1273,8 +1504,41 @@
         "replacedPlaces_one": "Заменено в {{count}} месте.",
         "replacedPlaces_few": "Заменено в {{count}} местах.",
         "replacedPlaces_many": "Заменено в {{count}} местах.",
-        "replacedPlaces_other": "Заменено в {{count}} места."
-      }
+        "replacedPlaces_other": "Заменено в {{count}} места.",
+        "couldntDelete": "Не удалось удалить.",
+        "couldntDeleteOpenSomewhere": "Не удалось удалить. Может, он открыт где-то ещё?",
+        "couldntOpenFile": "Не удалось открыть файл.",
+        "couldntRenameOpenSomewhere": "Не удалось переименовать. Может, он открыт где-то ещё?",
+        "couldntShowFile": "Не удалось показать файл.",
+        "fileCantDeletedHere": "Этот файл нельзя удалить отсюда.",
+        "fileCantRenamed": "Этот файл нельзя переименовать.",
+        "fileIsntOneMaps": "Этот файл не относится к файлам этой карты.",
+        "fileIsntThere": "Этого файла нет.",
+        "fileTooBigMap": "Этот файл слишком большой для карты (больше 64 МБ).",
+        "isntHammerRmfJ": "Это не файл Hammer .rmf и не J.A.C.K. .jmf.",
+        "onlyFilesProjectsFolder": "Здесь можно переименовывать только файлы в папке проекта.",
+        "theresAlreadyFileName": "Файл с таким именем уже есть.",
+        "usePlainNameLetters": "Используй простое имя: буквы, цифры, пробелы, - и _ (без слешей)."
+      },
+      "cordonBoxTooSmall": "Блок кордона слишком маленький или слишком далеко.",
+      "couldntMakeAutosaveFolder": "Не удалось создать папку автосохранения.",
+      "couldntWriteAutosave": "Не удалось записать автосохранение.",
+      "fgdFileCouldntRead": "Этот FGD-файл не удалось прочитать: {{reason}}",
+      "fileCantUsed": "Этот файл нельзя использовать.",
+      "fileIsntRecentList": "Этого файла больше нет в списке недавних.",
+      "fileIsntThereAny": "Этого файла больше нет. Возможно, его переместили или удалили.",
+      "folderCantUsed": "Эту папку нельзя использовать.",
+      "leak": {
+        "fileCantRead": "Этот файл не удаётся прочитать ({{reason}}).",
+        "pickLeakLineCompilers": "Выбери линию утечки: файл .lin или .pts от компилятора, рядом с картой, которую он компилировал.",
+        "pointfileTooBigLeak": "Этот pointfile слишком большой для линии утечки.",
+        "theresNoLeakLine": "В этом файле нет линии утечки."
+      },
+      "soundIsntGamesFolders": "Этого звука нет в папках игры.",
+      "thatsTooManyVisibility": "Слишком много наборов видимости.",
+      "theresNothingRecover": "Восстанавливать нечего.",
+      "thoseClipPointsAre": "Эти точки разреза лежат на одной линии: выбери точки подальше друг от друга.",
+      "useMost32Cordon": "Используй не больше 32 блоков кордона."
     },
     "health": {
       "aSimulationIsAlreadyRunning": "Симуляция уже идёт. Дождись её окончания или сначала останови.",
@@ -1295,7 +1559,10 @@
       "thatIsntAReport": "Это не отчёт.",
       "thatReportCouldntBeRead": "Не удалось прочитать отчёт.",
       "theMapCouldntBeCopied": "Не удалось скопировать карту ({{reason}}).",
-      "theresNoSimulationRunning": "Сейчас никакая симуляция не идёт."
+      "theresNoSimulationRunning": "Сейчас никакая симуляция не идёт.",
+      "pickOneServersGame": "Выбери один из режимов сервера.",
+      "recorderCouldntBuiltCompiler": "Не удалось собрать запись: компилятор не запустился.",
+      "serverIsntComputerAny": "Этого сервера больше нет на этом компьютере."
     },
     "hints": {
       "couldntMakeTheMapsFolder": "Не удалось создать папку карт ({{reason}}).",
@@ -1342,7 +1609,9 @@
       "theKnowledgeCouldntBeBuilt": "Не удалось построить знания: {{reason}}",
       "theNavCouldntBeCopied": "Не удалось скопировать nav ({{reason}}).",
       "thisNavHasTooMany": "В этом nav слишком много названий мест.",
-      "yourGameHasADifferent": "Серверная DLL твоей игры отличается от мозга ботов Loner-Strike, поэтому знания о карте не построить. Открой «Моды», нажми «Починить» и попробуй ещё раз."
+      "yourGameHasADifferent": "Серверная DLL твоей игры отличается от мозга ботов Loner-Strike, поэтому знания о карте не построить. Открой «Моды», нажми «Починить» и попробуй ещё раз.",
+      "botBrainIsntInstalled": "«Мозг ботов» не установлен в твоей игре. Открой «Моды», нажми «Починить» и попробуй ещё раз.",
+      "navsAreaNumbersHave": "В этом nav закончились номера областей."
     },
     "overview": {
       "couldntMakeTheOverviewsFolder": "Не удалось создать папку overviews ({{reason}}).",
@@ -1353,7 +1622,9 @@
       "putTheOldOverviewBack": "Старая обзорная карта возвращена."
     },
     "people": {
+      "couldntFindLonerStrikes": "Не удалось найти собственный people.ini Loner-Strike.",
       "couldntKeepCopyWhy": "Не удалось сохранить копию {{file}}: {{reason}}",
+      "couldntOpenFile": "Не удалось открыть этот файл.",
       "couldntReadTheKeptCopy": "Не удалось прочитать сохранённую копию: {{reason}}",
       "couldntSaveTheFile": "Не удалось сохранить файл: {{reason}}",
       "nameControl": "В имени {{name}} есть управляющий символ.",
@@ -1408,22 +1679,26 @@
       "didntCompileErrorsFix_other": "Не скомпилировалось: нужно исправить {{count}} ошибки.",
       "fileIsntGameNothing": "Этого файла нет в твоей игре, так что сбрасывать нечего: используется собственная копия Loner-Strike.",
       "filesMyPluginsRenamed": "Здесь можно переименовывать только файлы из «Моих плагинов».",
-      "folderIsntOnePlugin": "Эту папку Plugin Studio не использует.",
-      "gameAlreadyPluginCalled": "В твоей игре уже есть плагин {{name}}.amxx, который положила туда не Plugin Studio. Сохрани свой под другим именем, чтобы попробовать его.",
+      "folderIsntOnePlugin": "Эту папку Студия плагинов не использует.",
+      "gameAlreadyPluginCalled": "В твоей игре уже есть плагин {{name}}.amxx, который положила туда не Студия плагинов. Сохрани свой под другим именем, чтобы попробовать его.",
       "includeFileIsnt": "Этого include-файла нет.",
       "includeNotSaved": "Не удалось сохранить туда {{inc}} ({{reason}}).",
       "keepTheSameEndingSma": "Оставь то же расширение (.sma или .inc).",
       "onlyFilesInMyPlugins": "Здесь можно удалять только файлы из «Моих плагинов».",
       "onlyPluginSourcesSmaCompile": "Компилируются только исходники плагинов (.sma); include-файлы компилируются вместе с плагинами, которые их используют.",
+      "pickFilesAgain": "Выбери файлы ещё раз.",
       "saveTheFileFirst": "Сначала сохрани файл.",
       "thatFileCantBeOpened": "Этот файл не открыть.",
       "thatIsntAPluginSource": "Это не исходник плагина.",
       "thatPluginIsntOneYoure": "Этот плагин ты сейчас не пробуешь.",
       "thatsTooBigToSave": "Слишком большой, чтобы сохранить (больше 2 МБ).",
-      "thePluginStudioOnlyTries": "Plugin Studio пробует плагины только в твоей собственной игре на этом компьютере.",
+      "thePluginStudioOnlyTries": "Студия плагинов пробует плагины только в твоей собственной игре на этом компьютере.",
       "theSaveDialogIsntAvailable": "Окно сохранения недоступно.",
       "theresAlreadyAFileCalled": "Файл {{name}} уже есть. Выбери другое имя.",
-      "yourGameHasNoAmx": "В твоей игре ещё нет компилятора AMX Mod X. Сначала установи основу (страница «Моды»)."
+      "yourGameHasNoAmx": "В твоей игре ещё нет компилятора AMX Mod X. Сначала установи основу (страница «Моды»).",
+      "compilerDidntRunTook": "Компилятор не запустился или работал слишком долго.",
+      "couldntFindYourGames": "Не удалось найти установку твоей игры, чтобы запустить в ней компилятор. Сначала установи игру на странице «Установка».",
+      "lonerStrikeDoesntShip": "У Loner-Strike нет своей версии этого файла, к которой можно вернуться."
     },
     "replay": {
       "couldntReadTheFile": "Не удалось прочитать файл: {{reason}}",
@@ -1435,7 +1710,8 @@
       "atMostRecommendedMaps": "Не больше {{max}} рекомендуемых карт.",
       "couldntSaveTheRequirements": "Не удалось сохранить требования ({{reason}}).",
       "noGraphId": "Графа с таким id нет.",
-      "thatsTooManyLinks": "Слишком много ссылок."
+      "thatsTooManyLinks": "Слишком много ссылок.",
+      "linkNeedsPagesNumber": "В ссылке нужен номер страницы."
     },
     "spray": {
       "couldntFindCounterStrike": "На этом компьютере не найдены ни Counter-Strike 1.6, ни Condition Zero.",
@@ -1454,7 +1730,8 @@
       "theDrawnSprayWasDamaged": "Нарисованный спрей повреждён.",
       "theresNoEarlierSprayKept": "Предыдущий спрей для {{label}} не сохранён.",
       "thisDesignIsTooBig": "Дизайн слишком большой, чтобы сохранить ({{body}} МБ). Используй картинки поменьше.",
-      "yourPreviousSprayIsBack": "Твой предыдущий спрей возвращён в {{label}}."
+      "yourPreviousSprayIsBack": "Твой предыдущий спрей возвращён в {{label}}.",
+      "drawnSprayWasntPNG": "Нарисованный спрей — не PNG."
     },
     "sprayFonts": {
       "couldntReadThatFont": "Не удалось прочитать этот шрифт.",
@@ -1467,43 +1744,109 @@
       "pickHowFaces": "Выбери ориентацию: от 0 до 4.",
       "pickHowPicturesFitContain": "Выбери, как вписывать картинки: contain, cover или stretch.",
       "theSpriteCameOutWrong": "Спрайт получился неправильным ({{reason}}).",
-      "theSpriteCouldntBeMade": "Не удалось создать спрайт."
+      "theSpriteCouldntBeMade": "Не удалось создать спрайт.",
+      "clearColorIsntColor": "Прозрачный цвет — не цвет (#rrggbb).",
+      "colorIsntColorRrggbb": "Цвет указан неверно (нужно #rrggbb).",
+      "spriteCameOutWrong": "Спрайт получился неправильным."
     },
     "studio": {
+      "couldntDeleteGraph": "Не удалось удалить граф ({{reason}}).",
+      "couldntDeleteLibraryItem": "Не удалось удалить элемент библиотеки ({{reason}}).",
+      "couldntDeleteSnippet": "Не удалось удалить сниппет ({{reason}}).",
+      "couldntGetDebuggerReady": "Не удалось подготовить отладчик ({{reason}}).",
+      "couldntInstallMode": "Не удалось установить режим ({{reason}}).",
+      "couldntInstallPlugin": "Не удалось установить плагин ({{reason}}).",
+      "couldntReachPlugin": "Не удалось связаться с плагином ({{reason}}).",
+      "couldntReadDebuggersEvents": "Не удалось прочитать события отладчика ({{reason}}).",
+      "couldntReadGraph": "Не удалось прочитать этот граф ({{reason}}).",
+      "couldntRemoveMode": "Не удалось убрать режим ({{reason}}).",
+      "couldntSaveGraph": "Не удалось сохранить граф ({{reason}}).",
+      "couldntSaveLibrary": "Не удалось сохранить в библиотеку ({{reason}}).",
+      "couldntSaveSnippet": "Не удалось сохранить сниппет ({{reason}}).",
+      "couldntWriteCode": "Не удалось записать код ({{reason}}).",
+      "couldntWritePlugin": "Не удалось записать плагин ({{reason}}).",
       "debug": {
         "isntNumber": "Это не число (до 100 000).",
-        "onlyNumbersYesNoText": "Во время игры можно менять только числа, да/нет, текст и значения enum.",
-        "pickOneOfTheEnums": "Выбери одно из значений enum.",
+        "onlyNumbersYesNoText": "Во время игры можно менять только числа, да/нет, текст и значения перечислений.",
+        "pickOneOfTheEnums": "Выбери одно из значений перечисления.",
         "textUpToLettersDigits": "Текст: до 60 букв, цифр, пробелов и обычных знаков препинания.",
         "yesNo": "Только да или нет."
       },
+      "gameAlreadyHasModeId": "В игре уже есть режим «{{id}}», сделанный не в Студии. Дай этому режиму другой id.",
+      "gameHasNoAMX": "В игре нет компилятора AMX Mod X. Запусти установку ещё раз («Настройки»), потом компилируй.",
+      "gameModeMenuHolds": "В меню режимов помещается не больше {{max}} режимов, и в этой игре их уже столько. Сначала убери один.",
+      "gameModeMenuIsnt": "Меню режимов в этой игре не настроено (нет modes.ini). Сначала запусти установку ещё раз.",
       "graph": {
-        "timelinePerPlayerTooBusy_one": "Этот Timeline работает отдельно для каждого игрока (до 32 копий), по {{rate}} обновлений в секунду у каждой: до {{updates}} обновлений в секунду, в каждом выполняется {{count}} нода. Увеличь его Tick (0,2 с всё ещё выглядит плавно), сделай Update короче или запускай один Timeline на всех.",
-        "timelinePerPlayerTooBusy_few": "Этот Timeline работает отдельно для каждого игрока (до 32 копий), по {{rate}} обновлений в секунду у каждой: до {{updates}} обновлений в секунду, в каждом выполняется {{count}} ноды. Увеличь его Tick (0,2 с всё ещё выглядит плавно), сделай Update короче или запускай один Timeline на всех.",
-        "timelinePerPlayerTooBusy_many": "Этот Timeline работает отдельно для каждого игрока (до 32 копий), по {{rate}} обновлений в секунду у каждой: до {{updates}} обновлений в секунду, в каждом выполняется {{count}} нод. Увеличь его Tick (0,2 с всё ещё выглядит плавно), сделай Update короче или запускай один Timeline на всех.",
-        "timelinePerPlayerTooBusy_other": "Этот Timeline работает отдельно для каждого игрока (до 32 копий), по {{rate}} обновлений в секунду у каждой: до {{updates}} обновлений в секунду, в каждом выполняется {{count}} ноды. Увеличь его Tick (0,2 с всё ещё выглядит плавно), сделай Update короче или запускай один Timeline на всех.",
-        "timelineTooBusy_one": "Этот Timeline делает {{updates}} обновлений в секунду, в каждом выполняется {{count}} нода. Увеличь его Tick (0,2 с всё ещё выглядит плавно), сделай Update короче или запускай один Timeline на всех.",
-        "timelineTooBusy_few": "Этот Timeline делает {{updates}} обновлений в секунду, в каждом выполняется {{count}} ноды. Увеличь его Tick (0,2 с всё ещё выглядит плавно), сделай Update короче или запускай один Timeline на всех.",
-        "timelineTooBusy_many": "Этот Timeline делает {{updates}} обновлений в секунду, в каждом выполняется {{count}} нод. Увеличь его Tick (0,2 с всё ещё выглядит плавно), сделай Update короче или запускай один Timeline на всех.",
-        "timelineTooBusy_other": "Этот Timeline делает {{updates}} обновлений в секунду, в каждом выполняется {{count}} ноды. Увеличь его Tick (0,2 с всё ещё выглядит плавно), сделай Update короче или запускай один Timeline на всех."
+        "timelinePerPlayerTooBusy_one": "Этот таймлайн работает отдельно для каждого игрока (до 32 копий), по {{rate}} обновлений в секунду у каждой: до {{updates}} обновлений в секунду, в каждом выполняется {{count}} нода. Увеличь его тик (0,2 с всё ещё выглядит плавно), сделай «Обновление» короче или запускай один таймлайн на всех.",
+        "timelinePerPlayerTooBusy_few": "Этот таймлайн работает отдельно для каждого игрока (до 32 копий), по {{rate}} обновлений в секунду у каждой: до {{updates}} обновлений в секунду, в каждом выполняется {{count}} ноды. Увеличь его тик (0,2 с всё ещё выглядит плавно), сделай «Обновление» короче или запускай один таймлайн на всех.",
+        "timelinePerPlayerTooBusy_many": "Этот таймлайн работает отдельно для каждого игрока (до 32 копий), по {{rate}} обновлений в секунду у каждой: до {{updates}} обновлений в секунду, в каждом выполняется {{count}} нод. Увеличь его тик (0,2 с всё ещё выглядит плавно), сделай «Обновление» короче или запускай один таймлайн на всех.",
+        "timelinePerPlayerTooBusy_other": "Этот таймлайн работает отдельно для каждого игрока (до 32 копий), по {{rate}} обновлений в секунду у каждой: до {{updates}} обновлений в секунду, в каждом выполняется {{count}} ноды. Увеличь его тик (0,2 с всё ещё выглядит плавно), сделай «Обновление» короче или запускай один таймлайн на всех.",
+        "timelineTooBusy_one": "Этот таймлайн делает {{updates}} обновлений в секунду, в каждом выполняется {{count}} нода. Увеличь его тик (0,2 с всё ещё выглядит плавно), сделай «Обновление» короче или запускай один таймлайн на всех.",
+        "timelineTooBusy_few": "Этот таймлайн делает {{updates}} обновлений в секунду, в каждом выполняется {{count}} ноды. Увеличь его тик (0,2 с всё ещё выглядит плавно), сделай «Обновление» короче или запускай один таймлайн на всех.",
+        "timelineTooBusy_many": "Этот таймлайн делает {{updates}} обновлений в секунду, в каждом выполняется {{count}} нод. Увеличь его тик (0,2 с всё ещё выглядит плавно), сделай «Обновление» короче или запускай один таймлайн на всех.",
+        "timelineTooBusy_other": "Этот таймлайн делает {{updates}} обновлений в секунду, в каждом выполняется {{count}} ноды. Увеличь его тик (0,2 с всё ещё выглядит плавно), сделай «Обновление» короче или запускай один таймлайн на всех.",
+        "graphFileDamaged": "Этот файл графа повреждён ({{reason}}).",
+        "graphWasMadeNewer": "Этот граф создан более новой версией Loner-Strike (версия графа {{version}}). Обнови приложение, чтобы открыть его.",
+        "graphsVersionIsntOne": "Версия этого графа незнакома этому приложению.",
+        "isntGameModeStudio": "Это не граф Студии режимов.",
+        "isntGraphFile": "Это не файл графа ({{reason}}).",
+        "pickColumn": "Выбери столбец для «{{title}}».",
+        "pickCustomEventDetails": "Выбери своё событие для «{{title}}» в его «Деталях» (своих событий ещё нет? + рядом с «Свои события» на панели «Мой режим» слева).",
+        "pickDataTableDetails": "Выбери таблицу данных для «{{title}}» в его «Деталях»: «Новая таблица данных…» или + рядом с «Таблицы данных» на панели «Мой режим» слева.",
+        "pickEnumDetailsNew": "Выбери перечисление для «{{title}}» в его «Деталях»: «Новое перечисление…» или + рядом с «Перечисления» на панели «Мой режим» слева.",
+        "pickMapMarkerAdd": "Выбери маркер карты для «{{title}}» (добавь его в «Маркерах карты»).",
+        "pickOneChoices": "Выбери один из вариантов для «{{label}}».",
+        "pickOneEnumsValues": "Выбери одно из значений перечисления для «{{title}}».",
+        "pickStructDetailsNew": "Выбери структуру для «{{title}}» в его «Деталях»: «Новая структура…» или + рядом с «Структуры» на панели «Мой режим» слева.",
+        "pickTimelineDetailsNo": "Выбери таймлайн для «{{title}}» в его «Деталях» (таймлайнов ещё нет? + рядом с «Таймлайны» на панели «Мой режим» слева).",
+        "pickVariableDetailsNo": "Выбери переменную для «{{title}}» в его «Деталях» (переменных ещё нет? + рядом с «Переменные» на панели «Мой режим» слева).",
+        "pickWhichFieldSets": "Выбери, какое поле задаёт «{{title}}».",
+        "pickWhichFunctionCall": "Выбери, какую функцию вызвать (сначала добавь ноду функции).",
+        "pickWhichFunctionCall2": "Выбери, какую функцию вызвать.",
+        "pickWhichMacroUse": "Выбери, какой макрос использовать.",
+        "pickWhichTimerStop": "Выбери, какой таймер остановить."
       },
+      "graphFileTooBig": "Этот файл слишком большой для графа.",
+      "graphIsntThereAny": "Этого графа больше нет.",
+      "graphTooBigSave": "Этот граф слишком большой для сохранения.",
       "history": {
         "couldntKeepTheVersionHistory": "Не удалось сохранить историю версий ({{reason}})."
       },
+      "isntGameModeStudio": "Это не сниппет Студии режимов.",
+      "isntGameModeStudio2": "Это не элемент библиотеки Студии режимов (или он из более новой версии приложения).",
+      "isntLibraryItem": "Это не элемент библиотеки.",
+      "isntSnippet": "Это не сниппет.",
       "kit": {
         "couldntKeepTheModesMap": "Не удалось сохранить набор карт режима ({{reason}}).",
         "modeMapKitIsnt": "Этот набор карт режима приложение использовать не может: поля маркера не читаются.",
         "thatModeMapKitIsnt": "Этот набор карт режима приложение использовать не может: {{reason}}."
       },
+      "libraryItemDoesntHold": "В этом элементе библиотеки нет части, по которой он назван.",
+      "libraryItemFunctionMacro": "Элемент библиотеки — это функция, макрос, структура или перечисление.",
+      "libraryItemHasProblem": "С этим элементом библиотеки проблема: {{reason}}",
+      "libraryItemNeedsName": "Элементу библиотеки нужны название (до 40 букв, цифр, пробелов или обычных знаков препинания), краткое описание и категория.",
+      "libraryItemOnlyHolds": "В элементе библиотеки могут быть только функции, макросы, структуры и перечисления (без событий).",
+      "libraryItemTooBig": "Этот элемент библиотеки слишком большой.",
+      "libraryItemsId2": "id элемента библиотеки — от 2 до 24 строчных букв, цифр или _.",
+      "modeIsntInstalledWasnt": "Этот режим не установлен (или сделан не в Студии).",
+      "modeIsntInstalledYet": "Этот режим ещё не установлен.",
       "modelpoints": {
         "pickAModelFileModels": "Выбери файл модели: models/...mdl.",
         "theModelFileIsDamaged": "Файл модели повреждён."
       },
+      "openGameDidntTake": "Открытая игра не приняла изменение ({{reason}}). Лучше перезапусти её.",
+      "partSaysCameMode": "Эта часть говорит, что она из режима, но с uid, которого это приложение не знает.",
+      "playerTeamIsntRight": "Этот игрок или команда не подходит для этой переменной.",
       "settings": {
         "setGameComputerFirst": "Сначала настрой игру на этом компьютере.",
         "thisModeHasNoSetting": "У этого режима нет настройки {{take}}.",
-        "tooManySettingsAtOnce": "Слишком много настроек за раз."
+        "tooManySettingsAtOnce": "Слишком много настроек за раз.",
+        "modeHasNoSettings": "У этого режима здесь нет настроек (сначала скомпилируй или установи его)."
       },
+      "snippetHasProblem": "С этим сниппетом проблема: {{reason}}",
+      "snippetNeedsNameUp": "Сниппету нужны название (до 40 букв, цифр, пробелов или обычных знаков препинания) и краткое описание.",
+      "snippetTooBig": "Этот сниппет слишком большой.",
+      "snippetsId224": "id сниппета — от 2 до 24 строчных букв, цифр или _.",
       "tables": {
         "modeMostDataTables": "У режима может быть не больше {{max}} таблиц данных.",
         "theDataTablesHaveCells": "В таблицах данных вместе {{cells}} ячеек, а режим вмещает не больше {{max}}. Раздели данные или оставь меньше строк."
@@ -1514,7 +1857,11 @@
         "runTimeErrorsMode_many": "{{count}} ошибок выполнения в режиме.",
         "runTimeErrorsMode_other": "{{count}} ошибки выполнения в режиме.",
         "theHiddenServerDidntCome": "Скрытый сервер не поднялся вовремя."
-      }
+      },
+      "theresNoMapKit": "Для этого режима нет набора карт.",
+      "underTestGameMode": "В тестовом режиме Студия режимов ничего не устанавливает в твою настоящую игру. Для этого укажи в LS_TEST_GAME копию (сим-сервер).",
+      "variableIsntMode": "Этой переменной нет в режиме.",
+      "versionIsntKeptAny": "Эта версия больше не хранится."
     },
     "waypoints": {
       "thatFileIsTooSmall": "Файл слишком маленький для файла вейпоинтов.",
@@ -1526,6 +1873,9 @@
       "theEBotWaypointFile": "Файл вейпоинтов E-Bot обрывается или повреждён.",
       "theWaypointFileIsCut": "Файл вейпоинтов обрывается.",
       "theYapbGraphIsDamaged": "Граф YaPB повреждён или от версии, которую здесь не прочитать."
+    },
+    "spray_fonts": {
+      "fontFileHasChanged": "Этот файл шрифта изменился. Перезапусти Loner-Strike, чтобы снова получить список шрифтов."
     }
   },
   "voice": {
@@ -1552,6 +1902,7 @@
     "discordAnsweredHttpDiscordMay": "Discord ответил HTTP {{status}}. Возможно, у Discord проблемы: проверь ещё раз через несколько минут.",
     "discordSaysWebhookDeleted": "Discord сообщает, что этот вебхук удалён. Создай новый и вставь его сюда.",
     "enterAtMostSites": "Укажи не больше {{max}} сайтов.",
+    "everyPortStatusService": "Все порты, которые служба статуса может использовать на этой машине, заняты.",
     "fastDownloadsNeedAnAddress": "Для быстрых загрузок нужен адрес, например files.example.com. С него игроки будут скачивать файлы.",
     "nothingSetPasteDiscord": "Пока нечего настраивать. Вставь вебхук Discord или укажи адрес для быстрых загрузок или своего сайта.",
     "setUpFailed": "Не удалось настроить страницу статуса на сервере.",
@@ -1564,7 +1915,8 @@
     "useHttps": "Используй https:// для {{host}}.",
     "useHttpsSiteOwn": "Используй https:// для {{host}}. http:// можно только для сайта на твоём собственном компьютере (localhost).",
     "waitForTheServersSetup": "Сначала дождись окончания настройки сервера.",
-    "websiteDownloadsDiscordServers": "«Сайт, загрузки и Discord» — для серверов на Linux-машине."
+    "websiteDownloadsDiscordServers": "«Сайт, загрузки и Discord» — для серверов на Linux-машине.",
+    "pasteTunnelsTokenFirst": "Сначала вставь токен туннеля."
   },
   "welcome": {
     "enterWebAddressStarts": "Введи веб-адрес, начинающийся с https://.",
@@ -1573,5 +1925,21 @@
     "thatWebAddressDoesntLook": "Этот веб-адрес выглядит неправильно.",
     "unknownStyle": "Неизвестный стиль.",
     "writePageFirstPick": "Сначала напиши страницу или выбери встроенную."
+  },
+  "hamguard": {
+    "couldntKeepCopyHam": "Не удалось сохранить копию бывшего там модуля Ham Sandwich ({{reason}}).",
+    "couldntPutFixedHam": "Не удалось вернуть исправленный Ham Sandwich ({{reason}}). Игра запущена?",
+    "couldntReadFixedHam": "Не удалось прочитать исправленный Ham Sandwich ({{reason}}).",
+    "lonerStrikesFixedHam": "В приложении нет исправленного Ham Sandwich от Loner-Strike. Переустановка приложения должна это исправить."
+  },
+  "safety": {
+    "couldntKeepCopy": "Не удалось сохранить копию ({{reason}}).",
+    "isntSettingsFile": "Это не файл настроек.",
+    "keptCopyDamagedSo": "Сохранённая копия повреждена, поэтому её нельзя вернуть.",
+    "lonerStrikeDoesntShip": "Loner-Strike не поставляет {{rel}}.",
+    "lonerStrikeHitInternal": "У Loner-Strike внутренняя ошибка с резервными копиями. Попробуй ещё раз.",
+    "saveTooOldUndo": "Это сохранение слишком старое, чтобы отменить его отсюда. Верни версию через «Историю».",
+    "theresNothingUndoAny": "Отменять больше нечего.",
+    "versionWasTooBig": "Эта версия слишком большая, чтобы сохранить её копию."
   }
 }

@@ -67,7 +67,7 @@
   "neverLeftSpawn": "Nunca salió del spawn",
   "noBotCame": "{{round}} {{round2}}: ningún bot vino aquí",
   "nobodyWentTo": "Nadie fue a: {{join}}.",
-  "noneYetRunSimulation": "Todavía ninguna. Ejecuta una simulación arriba y su reporte aparece aquí, con una grabación que puedes ver en Replay.",
+  "noneYetRunSimulation": "Todavía ninguna. Ejecuta una simulación arriba y su reporte aparece aquí, con una grabación que puedes ver en Repetición.",
   "notLoaded": "Sin cargar",
   "nothingRecordedLayerReport": "No se grabó nada para esta capa (un reporte de antes de que se agregara esta capa, o sin combates).",
   "of": "{{botsSeen}} de {{botsWanted}}",
@@ -127,7 +127,7 @@
   "terrorists": "{{round}}% para los Terroristas",
   "tryingMoveWalkingKeys": "Intentando moverse (con las teclas de movimiento presionadas) pero quedándose a pocos pasos de un mismo punto durante 8 segundos o más, sin ningún enemigo a la vista. Holdear un ángulo, campear, plantar y desactivar no cuentan.",
   "usesHiddenCopyServer": "Usa una copia oculta de tu servidor \"{{name}}\".",
-  "watchReplay": "Ver en Replay",
+  "watchReplay": "Ver en Repetición",
   "botsLearnedAboutMaps": "Lo que los bots aprendieron sobre las coberturas y los ángulos del mapa. \"No coincide\" significa que el archivo guardado es de otra versión del mapa o del nav.",
   "botsFell": "Dónde se cayeron los bots",
   "botsGotStuck": "Dónde se trabaron los bots",
@@ -187,5 +187,9 @@
     "kills": "{{map}} desde arriba: de dónde salieron las kills",
     "unvisited": "{{map}} desde arriba: adónde no fue nadie"
   },
-  "problems": "Problemas"
+  "problems": "Problemas",
+  "pluginErrorCount_one": "({{count}} error):",
+  "pluginErrorCount_other": "({{count}} errores):",
+  "pluginErrorCount_many": "({{count}} errores):",
+  "secs": "{{sec}} s"
 }

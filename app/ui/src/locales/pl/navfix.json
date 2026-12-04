@@ -239,5 +239,6 @@
     "link": "Kliknij obszar, potem ten, do którego prowadzi · Shift+klik: jednokierunkowy zeskok · Esc kończy · Przytrzymaj prawy przycisk myszy + WASD, żeby latać",
     "hints": "Kliknij mapę, żeby postawić wskazówkę · kliknij wskazówkę, żeby ją zaznaczyć · Del ją usuwa · Esc kończy · Przytrzymaj prawy przycisk myszy + WASD, żeby latać"
   },
-  "saved": "Zapisano."
+  "saved": "Zapisano.",
+  "otherProblems": "Inne"
 }

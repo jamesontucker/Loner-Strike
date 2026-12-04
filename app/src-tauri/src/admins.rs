@@ -1051,7 +1051,7 @@ async fn api_kick(State(st): State<Shared>, headers: HeaderMap, Json(req): Json<
     answer(
         with_game(&st, move |g| {
             if !tell_game(g, &line)? {
-                return Err("No game is running.".into());
+                return Err(crate::i18n::Msg::new("admins.noGameRunning", "No game is running.").en().into());
             }
             Ok(json!({"ok": true}))
         })
@@ -1099,7 +1099,7 @@ async fn api_set_supporters(State(st): State<Shared>, headers: HeaderMap, Json(r
     answer(
         with_game(&st, move |g| {
             if let Some(h) = req.get("honor").and_then(Value::as_bool) {
-                let id = crate::servers::id_of(g).ok_or("Supporters can be honored on your servers, after claiming them (Shared control › Loner-Strike roles).")?;
+                let id = crate::servers::id_of(g).ok_or_else(|| crate::i18n::Msg::new("admins.supportersCanHonoredYour", "Supporters can be honored on your servers, after claiming them (Shared control › Loner-Strike roles).").en())?;
                 crate::roles::set_honor(&id, h)?;
             }
             change(g, |a| {

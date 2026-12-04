@@ -9,7 +9,7 @@ import EditorWorker from "monaco-editor/esm/vs/editor/editor.worker?worker";
 import { KEYWORDS, pawnConfig, pawnGrammar, pawnTheme } from "./pawn";
 import { docsUrl } from "./docs";
 import type { Diag, Word, Words } from "./pluginsApi";
-import { SNIPPETS, TEMPLATES } from "./templates";
+import { SNIPPETS, snippetWhat, TEMPLATES } from "./templates";
 import { tr, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "plugins");
 
@@ -86,20 +86,21 @@ export function setWords(w: Words) {
 
 // ---- docs as markdown ----------------------------------------------------------------
 
-const KIND_WORD: Record<Word["kind"], string> = { native: "native", forward: "forward (your public function the game calls)", stock: "stock", define: "#define", macro: "macro", constant: "constant", enum: "enum" };
+/** A word's kind as the hover names it (plugins:monaco.kind.<kind>). */
+const kindWord = (k: Word["kind"]) => (k === "define" ? "#define" : tx(`monaco.kind.${k}`));
 
 function docOf(s: Word): monaco.IMarkdownString {
   const parts: string[] = ["```pawn\n" + s.detail + "\n```"];
-  if (s.deprecated !== undefined) parts.push(`**Deprecated.** ${s.deprecated}`);
+  if (s.deprecated !== undefined) parts.push(`**${tx("monaco.deprecated")}** ${s.deprecated}`);
   if (s.doc) parts.push(s.doc);
   const params = s.params.filter((p) => p.doc);
   if (params.length) parts.push(params.map((p) => `- \`${p.name}\`: ${p.doc}`).join("\n"));
-  if (s.returns) parts.push(`**Returns** ${s.returns}`);
-  for (const n of s.notes ?? []) parts.push(`*Note:* ${n}`);
-  if (s.error) parts.push(`*Errors:* ${s.error}`);
+  if (s.returns) parts.push(`**${tx("monaco.returns")}** ${s.returns}`);
+  for (const n of s.notes ?? []) parts.push(`*${tx("monaco.note")}* ${n}`);
+  if (s.error) parts.push(`*${tx("monaco.errors")}* ${s.error}`);
   const url = docsUrl(s);
-  parts.push(`<small>${KIND_WORD[s.kind]} · from ${s.file}${s.kind === "enum" || FUNCS.has(s.kind) || s.kind === "define" || s.kind === "constant" ? " · F12 opens it there" : ""}</small>`);
-  if (url) parts.push(`[Open in the AMX Mod X docs](${url})`);
+  parts.push(`<small>${kindWord(s.kind)} · ${tx("monaco.fromFile", { file: s.file })}${s.kind === "enum" || FUNCS.has(s.kind) || s.kind === "define" || s.kind === "constant" ? ` · ${tx("monaco.f12OpensIt")}` : ""}</small>`);
+  if (url) parts.push(`[${tx("monaco.openInDocs")}](${url})`);
   return { value: parts.join("\n\n"), supportHtml: true, isTrusted: false };
 }
 
@@ -227,7 +228,7 @@ function complete(model: monaco.editor.ITextModel, pos: monaco.Position): monaco
     }
     for (const k of KEYWORDS) out.push({ label: k, kind: K.Keyword, insertText: k, range, sortText: `5${k}` });
     if (atLineStart) {
-      for (const [label, what, body] of SNIPPETS) out.push({ label: { label, description: "snippet" }, kind: K.Snippet, detail: what, documentation: { value: "```pawn\n" + body.replace(/\$\{\d+:([^}]*)\}/g, "$1").replace(/\$\d/g, "") + "\n```" }, insertText: body, insertTextRules: snippet, range, sortText: `1${label}` });
+      for (const [label, en, body] of SNIPPETS) out.push({ label: { label, description: tx("monaco.snippet") }, kind: K.Snippet, detail: snippetWhat(label, en), documentation: { value: "```pawn\n" + body.replace(/\$\{\d+:([^}]*)\}/g, "$1").replace(/\$\d/g, "") + "\n```" }, insertText: body, insertTextRules: snippet, range, sortText: `1${label}` });
     }
   }
   return { suggestions: out };
@@ -237,17 +238,20 @@ function complete(model: monaco.editor.ITextModel, pos: monaco.Position): monaco
 function palette(model: monaco.editor.ITextModel, range: monaco.Range, slash: boolean): monaco.languages.CompletionItem[] {
   const snippet = monaco.languages.CompletionItemInsertTextRule.InsertAsSnippet;
   const pre = slash ? "/" : "";
-  const out: monaco.languages.CompletionItem[] = SNIPPETS.map(([label, what, body], i) => ({
-    label: { label: `${pre}${label}`, description: what },
-    kind: K.Snippet,
-    detail: what,
-    documentation: { value: "```pawn\n" + body.replace(/\$\{\d+:([^}]*)\}/g, "$1").replace(/\$\d/g, "") + "\n```" },
-    insertText: body,
-    insertTextRules: snippet,
-    filterText: `${pre}${label} ${what}`,
-    range,
-    sortText: `1${String(i).padStart(3, "0")}`,
-  }));
+  const out: monaco.languages.CompletionItem[] = SNIPPETS.map(([label, en, body], i) => {
+    const what = snippetWhat(label, en);
+    return {
+      label: { label: `${pre}${label}`, description: what },
+      kind: K.Snippet,
+      detail: what,
+      documentation: { value: "```pawn\n" + body.replace(/\$\{\d+:([^}]*)\}/g, "$1").replace(/\$\d/g, "") + "\n```" },
+      insertText: body,
+      insertTextRules: snippet,
+      filterText: `${pre}${label} ${what}`,
+      range,
+      sortText: `1${String(i).padStart(3, "0")}`,
+    };
+  });
   const empty = model.getValue().trim().length < 3;
   for (const t of TEMPLATES()) {
     if (!empty) break;
@@ -255,7 +259,7 @@ function palette(model: monaco.editor.ITextModel, range: monaco.Range, slash: bo
     out.push({ label: { label: tx("template", { pre, label: t.label }), description: tx("wholePlugin") }, kind: K.File, detail: t.blurb, insertText: t.text(name), filterText: `${pre}template ${t.label}`, range, sortText: `0${t.id}` });
   }
   if (cmdIds.newPlugin) out.push({ label: { label: tx("newPlugin", { pre }), description: tx("fromTemplate") }, kind: K.File, detail: tx("makeNewPluginMy"), insertText: "", filterText: `${pre}new plugin template`, range, sortText: "2new", command: { id: cmdIds.newPlugin, title: tx("newPluginAlt") } });
-  if (cmdIds.docs) out.push({ label: { label: `${pre}docs`, description: "search every function" }, kind: K.Reference, detail: tx("searchDocsNativeForward"), insertText: "", filterText: `${pre}docs help search`, range, sortText: "2docs", command: { id: cmdIds.docs, title: tx("docs") } });
+  if (cmdIds.docs) out.push({ label: { label: `${pre}docs`, description: tx("monaco.searchEveryFunction") }, kind: K.Reference, detail: tx("searchDocsNativeForward"), insertText: "", filterText: `${pre}docs help search`, range, sortText: "2docs", command: { id: cmdIds.docs, title: tx("docs") } });
   return out;
 }
 
@@ -298,7 +302,7 @@ function hover(model: monaco.editor.ITextModel, pos: monaco.Position): monaco.la
   const s = byName.get(w.word);
   if (s) return { range, contents: [docOf(s)] };
   const l = locals(model).find((x) => x.name === w.word);
-  if (l && l.line !== pos.lineNumber) return { range, contents: [{ value: "```pawn\n" + l.text + "\n```" }, { value: `Defined on line ${l.line} of this file.` }] };
+  if (l && l.line !== pos.lineNumber) return { range, contents: [{ value: "```pawn\n" + l.text + "\n```" }, { value: tx("monaco.definedOnLine", { line: l.line }) }] };
   return null;
 }
 

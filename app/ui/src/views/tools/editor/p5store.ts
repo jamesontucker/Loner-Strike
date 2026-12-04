@@ -6,7 +6,7 @@ import { create } from "zustand";
 import { postJsonAt } from "../../../api";
 import type { DocChanges, DocState } from "./editorApi";
 import { mergeState, useEditor } from "./store";
-import { tr } from "../../../i18n";
+import { serverText, tr } from "../../../i18n";
 
 export type SideTab = "inspect" | "outline" | "textures" | "checks" | "compile" | "history" | "project" | (string & {});
 export type P5Dialog = "palette" | "cheats" | "keys" | "find" | "transform" | "goto" | "grid" | "replaceWith" | "info" | "coords" | null;
@@ -188,7 +188,7 @@ export async function cmd2(body: Record<string, unknown>, opts: { quiet?: boolea
     const r = await post<Cmd2Result>(`${E}/cmd2`, body);
     if (r.state) mergeState(r.state);
     if (r.error) {
-      if (!opts.quiet) s.notify(r.error, true);
+      if (!opts.quiet) s.notify(serverText(r), true);
       return r;
     }
     if (r.changed) await useEditor.getState().syncMeshes();

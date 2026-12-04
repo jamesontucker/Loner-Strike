@@ -25,7 +25,7 @@ import {
   modeReadiness, publish, publishMode, readiness, register, reveal, sizeText, studioGraphs,
   type AssetCredit, type Form, type MapOrigin, type MineState, type Package, type Readiness, type Shot, type SourceProject,
 } from "./communityApi";
-import { fmtDate, serverText, tr, Trans, type Vars } from "../../../i18n";
+import { fmtDate, serverList, serverText, tr, Trans, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "community");
 
 const MAX_SHOTS = 6;
@@ -392,7 +392,7 @@ function PublishMap({ map, onBack, onDone }: { map: string; onBack: () => void; 
     setProject((p) => p ?? (q.data.projects ?? []).find((x) => x.match)?.path ?? "");
   }, [q.data]);
 
-  const head = <Head title={map} kind="Map" onBack={onBack} busy={q.isFetching} onRecheck={() => q.refetch()} />;
+  const head = <Head title={map} kind={tx("map")} onBack={onBack} busy={q.isFetching} onRecheck={() => q.refetch()} />;
   if (q.isPending) return <div className="cm-pub">{head}<Loading text={tx("checkingAlt", { map })} /></div>;
   if (q.isError) return <div className="cm-pub">{head}<LoadError text={errorText(q.error, tx("couldntCheckMap"))} onRetry={() => q.refetch()} /></div>;
   const r = q.data.ready;
@@ -427,7 +427,7 @@ function PublishMap({ map, onBack, onDone }: { map: string; onBack: () => void; 
     run(tx("packing"), async () => {
       remember();
       const res = await publish(map, { title, summary, author, modes: picked, screenshots: shots, project: project ?? "", source: withSource && !!project, member: r.member || memberFrom(memberText) });
-      if (res.error) return toast(res.error, true);
+      if (res.error) return toast(serverText(res), true);
       setDone({ pkg: res.package, form: res.form });
     });
   const toggle = (id: string) => setPicked((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]));
@@ -557,7 +557,7 @@ function PublishMode({ id, onBack, onDone }: { id: string; onBack: () => void; o
     setSummary((s) => s || q.data.description);
     setBots((b) => b || q.data.botsSuggested || "");
   }, [q.data]);
-  const head = <Head title={q.data?.name ?? id} kind="Game Mode Studio mode" onBack={onBack} busy={q.isFetching} onRecheck={() => q.refetch()} />;
+  const head = <Head title={q.data?.name ?? id} kind={tx("headKind.studioMode")} onBack={onBack} busy={q.isFetching} onRecheck={() => q.refetch()} />;
   if (q.isPending) return <div className="cm-pub">{head}<Loading text={tx("checkingMode")} /></div>;
   if (q.isError) return <div className="cm-pub">{head}<LoadError text={errorText(q.error, tx("couldntCheckMode"))} onRetry={() => q.refetch()} /></div>;
   if (done) return <div className="cm-pub">{head}<Upload pkg={done.pkg} form={done.form} onDone={onDone} /></div>;
@@ -582,7 +582,7 @@ function PublishMode({ id, onBack, onDone }: { id: string; onBack: () => void; o
     run(tx("packing"), async () => {
       remember();
       const res = await publishMode(id, { title, summary, author, maps: maps.split(/[\s,]+/).filter(Boolean), screenshots: shotsToSend(), bots, member: r.member || memberFrom(memberText) });
-      if (res.error) return toast(res.error, true);
+      if (res.error) return toast(serverText(res), true);
       setDone({ pkg: res.package, form: res.form });
     });
   return (
@@ -675,7 +675,7 @@ function PublishPrefab({ id, onBack, onDone }: { id: string; onBack: () => void;
     setSummary((s) => s || q.data.description);
     if (q.data.author) setAuthor(author || q.data.author);
   }, [q.data]); // eslint-disable-line react-hooks/exhaustive-deps
-  const head = <Head title={q.data?.name ?? id.replace(/^mine:/, "")} kind="Prefab" onBack={onBack} busy={q.isFetching} onRecheck={() => q.refetch()} />;
+  const head = <Head title={q.data?.name ?? id.replace(/^mine:/, "")} kind={tx("prefab")} onBack={onBack} busy={q.isFetching} onRecheck={() => q.refetch()} />;
   if (q.isPending) return <div className="cm-pub">{head}<Loading text={tx("readingPrefab")} /></div>;
   if (q.isError || q.data.error) return <div className="cm-pub">{head}<LoadError text={q.data?.error ?? errorText(q.error, tx("couldntReadPrefab"))} onRetry={() => q.refetch()} /></div>;
   if (done) return <div className="cm-pub">{head}<Upload pkg={done.pkg} form={done.form} onDone={onDone} /></div>;
@@ -684,7 +684,7 @@ function PublishPrefab({ id, onBack, onDone }: { id: string; onBack: () => void;
     run(tx("packing"), async () => {
       remember();
       const res = await post<{ package: Package; form: Form }>(`/api/tools/community/publish-prefab/${encodeURIComponent(id)}`, { title, summary, author, modes: [], screenshots: [], member: r.member || memberFrom(memberText) });
-      if (res.error) return toast(res.error, true);
+      if (res.error) return toast(serverText(res), true);
       setDone({ pkg: res.package, form: res.form });
     });
   return (
@@ -698,7 +698,7 @@ function PublishPrefab({ id, onBack, onDone }: { id: string; onBack: () => void;
             : { state: "ok", title: tx("credits"), why: tx("usesGamesOwnFiles") },
           ...(r.blockers ?? []).map((b) => ({ state: "bad" as const, title: tx("cantPublishYet"), why: b })),
           ...[creatureCheck(r.creatures)].filter((c): c is Check => !!c),
-          ...(r.warnings ?? []).map((w) => ({ state: "warn" as const, title: tx("creatureNames"), why: w })),
+          ...serverList(r, "warnings").map((w) => ({ state: "warn" as const, title: tx("creatureNames"), why: w })),
         ]} />
       </Step>
       <Step n={2} title={tx("details")}>
@@ -747,7 +747,7 @@ function PublishCreature({ name, onBack, onDone }: { name: string; onBack: () =>
       setSummary((v) => v || types.data?.types.find((x) => x.name === name)?.summary || "");
     }
   }, [t?.name]); // eslint-disable-line react-hooks/exhaustive-deps
-  const head = <Head title={t?.display || name} kind="Creature" onBack={onBack} busy={q.isFetching} onRecheck={() => q.refetch()} />;
+  const head = <Head title={t?.display || name} kind={tx("creature")} onBack={onBack} busy={q.isFetching} onRecheck={() => q.refetch()} />;
   if (q.isPending) return <div className="cm-pub">{head}<Loading text={tx("readingCreature")} /></div>;
   if (q.isError || q.data.error) return <div className="cm-pub">{head}<LoadError text={q.data?.error ?? errorText(q.error, tx("couldntReadCreature"))} onRetry={() => q.refetch()} /></div>;
   if (done) return <div className="cm-pub">{head}<Upload pkg={done.pkg} form={done.form} onDone={onDone} /></div>;
@@ -766,7 +766,7 @@ function PublishCreature({ name, onBack, onDone }: { name: string; onBack: () =>
     run(tx("packing"), async () => {
       remember();
       const res = await post<{ package: Package; form: Form }>(`/api/tools/community/publish-creature/${encodeURIComponent(name)}`, { title, summary, author, modes: [], screenshots: [], member: r.member || memberFrom(memberText), preview: { name: "preview.png", data: picture ?? "" } });
-      if (res.error) return toast(res.error, true);
+      if (res.error) return toast(serverText(res), true);
       setDone({ pkg: res.package, form: res.form });
     });
   const blocked = r.blockers.length > 0;
@@ -858,12 +858,12 @@ function Upload({ pkg, form, onDone }: { pkg: Package; form: Form; onDone: () =>
   const toast = useToast();
   const show = async () => {
     const r = await reveal(pkg.file);
-    if (r.error) toast(r.error, true);
+    if (r.error) toast(serverText(r), true);
   };
   return (
     <>
       <Step n={1} title={tx("packageReady")} note={tx("filesNote", { file: pkg.file, size: sizeText(pkg.size), count: pkg.contents.length, part: pkg.screenshots.length ? tx("screenshotsBeside", { count: pkg.screenshots.length }) : "" })}>
-        {pkg.warnings.map((w) => <p key={w} className="cm-line warn">{w}</p>)}
+        {serverList(pkg, "warnings").map((w) => <p key={w} className="cm-line warn">{w}</p>)}
         <div className="row"><button className="btn" onClick={show}>{tx("showFolderAlt")}</button></div>
       </Step>
       <Step n={2} title={tx("uploadGamebanana")} note={tx("signFirst")}>

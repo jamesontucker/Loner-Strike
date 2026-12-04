@@ -9,7 +9,7 @@ import { useStudio } from "./store";
 import { parseGraph, type Graph } from "./schema";
 import * as api from "./studioApi";
 import { compareGraphs, useMarks } from "./versionOps";
-import { fmtDate, tr } from "../../../i18n";
+import { fmtDate, serverText, tr } from "../../../i18n";
 
 export type Version = { n: number; at: number; nodes: number; added: number; removed: number; changed: number };
 const when = (ms: number) => {
@@ -28,7 +28,7 @@ export function VersionHistory({ onClose, toast }: { onClose: () => void; toast:
   const id = graph?.mode.id ?? "";
   const load = () =>
     get<{ versions?: Version[]; error?: string }>(`/api/tools/studio/history/${encodeURIComponent(id)}`).then(
-      (r) => (r.error ? setError(r.error) : setList(r.versions ?? [])),
+      (r) => (r.error ? setError(serverText(r)) : setList(r.versions ?? [])),
       (e: Error) => setError(e.message),
     );
   useEffect(() => {
@@ -44,9 +44,9 @@ export function VersionHistory({ onClose, toast }: { onClose: () => void; toast:
     setBusy(tr("studio:versionHistory.readingTheVersion", { time: when(v.at) }));
     const r = await get<{ graph?: unknown; error?: string }>(`/api/tools/studio/history/${encodeURIComponent(id)}/${v.n}`).catch((e: Error) => ({ error: e.message }) as { graph?: unknown; error?: string });
     setBusy(null);
-    if (!r.graph) return toast(r.error ?? tr("studio:versionHistory.couldntReadThatVersion"), true);
+    if (!r.graph) return toast(r.error ? serverText(r) : tr("studio:versionHistory.couldntReadThatVersion"), true);
     const p = parseGraph(r.graph);
-    if ("error" in p) return toast(p.error, true);
+    if ("error" in p) return toast(serverText(p), true);
     const c = compareGraphs(graph, p.graph);
     useMarks.getState().set(c.marks);
     setPick({ n: v.n, graph: p.graph, gone: c.gone });
@@ -59,7 +59,7 @@ export function VersionHistory({ onClose, toast }: { onClose: () => void; toast:
       const r = await api.saveGraph(graph).catch((e: Error) => ({ error: e.message }));
       if (r && "error" in r && r.error) {
         setBusy(null);
-        return toast(r.error, true);
+        return toast(serverText(r), true);
       }
       useStudio.getState().markSaved();
     }

@@ -33,6 +33,40 @@
     "br_duo": "Battle Royale zu zweit: am Boden hilft dir dein Partner hoch",
     "br_squads": "Battle Royale in 4er-Squads: Teams in der Lobby bilden"
   },
+  "modeNames": {
+    "classic": "Klassisch",
+    "csdm": "Deathmatch",
+    "csdm_ffa": "Jeder gegen jeden",
+    "gungame": "Gun Game",
+    "gungame_team": "Gun Game (Teams)",
+    "gungame_solo": "Gun Game (Solo)",
+    "zombie": "Zombie Plague",
+    "match": "Match (5v5)",
+    "knife": "Messer-Arena",
+    "pistols": "Nur Pistolen",
+    "deagle": "Nur Deagle",
+    "awp": "Nur AWP",
+    "scoutz": "Scoutz & Knivez",
+    "grenadewar": "Granatenkrieg",
+    "surf": "Surf",
+    "war3": "Warcraft 3",
+    "hns": "Verstecken",
+    "paintball": "Paintball",
+    "kreedz": "Kreedz (Klettern)",
+    "deathrun": "Deathrun",
+    "jailbreak": "Jailbreak",
+    "fun": "Fun",
+    "basebuilder": "Base Builder",
+    "soccerjam": "SoccerJam",
+    "zp5": "Zombie Plague Advanced",
+    "ze": "Zombie Escape",
+    "race": "Rennen",
+    "shero": "SuperHero",
+    "laststand": "Letztes Gefecht",
+    "br": "Battle Royale",
+    "br_duo": "Battle Royale: Duos",
+    "br_squads": "Battle Royale: Squads"
+  },
   "addons": {
     "hook": {
       "name": "Enterhaken",
@@ -57,6 +91,36 @@
     "roundmusic": {
       "name": "Rundenend-Musik",
       "desc": "Siegermusik, MP3s in sound/roundsound legen"
+    }
+  },
+  "presets": {
+    "competitive": {
+      "name": "Kompetitiv 5v5",
+      "desc": "Experten-Bots, $800 zum Start, kurze Runden"
+    },
+    "arcade": {
+      "name": "Arcade-Chaos",
+      "desc": "Deathmatch, Laser, Schadenszahlen, Bunnyhop"
+    },
+    "sniperduel": {
+      "name": "Sniper-Duell",
+      "desc": "AWPs, nur Headshots, drei Experten-Bots"
+    },
+    "moonknife": {
+      "name": "Messerkampf auf dem Mond",
+      "desc": "Messer, Scoutzknivez-Schwerkraft, Bunnyhop"
+    },
+    "zombienight": {
+      "name": "Zombie-Nacht",
+      "desc": "Zombie Plague im Dunkeln, voller Server"
+    },
+    "surf": {
+      "name": "Surf-Session",
+      "desc": "surf_ski_2 mit Air Control und Gratis-Waffen"
+    },
+    "practice": {
+      "name": "Entspanntes Training",
+      "desc": "Leichte Bots, $16000, unendliche Munition"
     }
   }
 }

@@ -5517,7 +5517,7 @@
     },
     "game~mode_id": {
       "title": "Pašreizējais režīms",
-      "help": "Šī režīma id (kā to zina Game Mode Menu un modes.ini).",
+      "help": "Šī režīma id (kā to zina Režīmu izvēlne un modes.ini).",
       "example": "Kad sākas raunds, mezgls „Pašreizējais režīms” tiek nolasīts un izvadīts servera konsolē.",
       "out": {
         "out": {
@@ -8520,7 +8520,7 @@
     },
     "ent~kind_of": {
       "title": "Entītijas veids",
-      "help": "Kastēšana: kas entītija ir, kā iebūvētais uzskaitījums Entity Kind: Spēlētājs, Bots, Radība, NPC, Interaktīvs objekts, Komponents, Rekvizīts (no „Spawnot rekvizītu”), Kartes entītija vai Nav. Pievieno to pie „Switch on Enum”: viena izeja katram veidam, nekas nav jāraksta.",
+      "help": "Kastēšana: kas entītija ir, kā iebūvētais uzskaitījums „Entītijas veids”: Spēlētājs, Bots, Radība, NPC, Interaktīvs objekts, Komponents, Rekvizīts (no „Spawnot rekvizītu”), Kartes entītija vai Nav. Pievieno to pie „Pārslēgt pēc uzskaitījuma”: viena izeja katram veidam, nekas nav jāraksta.",
       "in": {
         "in": {
           "label": "Entītija",
@@ -8536,7 +8536,7 @@
     },
     "ent~comp_kind": {
       "title": "Komponenta veids",
-      "help": "Kastēšana: kāda veida spēles režīma komponents ir entītija, kā iebūvētais uzskaitījums Component Kind (ieņemšanas punkts, veikals, barikāde, durvis ar taimeri...), vai Nav. Pievieno to pie „Switch on Enum”, lai būtu viena izeja katram veidam.",
+      "help": "Kastēšana: kāda veida spēles režīma komponents ir entītija, kā iebūvētais uzskaitījums „Komponenta veids” (ieņemšanas punkts, veikals, barikāde, durvis ar taimeri...), vai Nav. Pievieno to pie „Pārslēgt pēc uzskaitījuma”, lai būtu viena izeja katram veidam.",
       "in": {
         "in": {
           "label": "Entītija",
@@ -9858,7 +9858,7 @@
     },
     "comp~revive_pay": {
       "title": "Samaksa par atdzīvināšanu",
-      "help": "Nauda par komandas biedra piecelšanu (komponentu notriektie spēlētāji: Last Stand, Battle Royale), vienreiz par notriekšanu, nekad par sevis piecelšanu; arī boti to saņem. 0: izslēgts.",
+      "help": "Nauda par komandas biedra piecelšanu (komponentu notriektie spēlētāji: „Pēdējā aizstāvība”, Battle Royale), vienreiz par notriekšanu, nekad par sevis piecelšanu; arī boti to saņem. 0: izslēgts.",
       "example": "Kad sākas raunds, izpildās mezgls „Samaksa par atdzīvināšanu”.",
       "in": {
         "exec": {
@@ -10301,7 +10301,7 @@
       }
     },
     "fn~call": {
-      "title": "Call",
+      "title": "Izsaukt",
       "help": "Izpilda Funkciju (tai ir savs grafs), tad turpina ar tās izejām.",
       "in": {
         "exec": {
@@ -10321,7 +10321,7 @@
       }
     },
     "fn~call_pure": {
-      "title": "Call Pure",
+      "title": "Izsaukt Pure",
       "help": "Aprēķina Pure Funkcijas izejas tur, kur tās izmanto (bez plūsmas piniem).",
       "params": {
         "func": {
@@ -10657,9 +10657,9 @@
       }
     },
     "flow~switch_num": {
-      "title": "Switch on Number",
+      "title": "Pārslēgt pēc skaitļa",
       "help": "Iet uz izeju, kuras gadījums ir šis skaitlis (gadījumi atdalīti ar komatiem), vai uz „Noklusējums”.",
-      "example": "Kad sākas raunds, izpildās mezgls „Switch on Number”.",
+      "example": "Kad sākas raunds, izpildās mezgls „Pārslēgt pēc skaitļa”.",
       "in": {
         "exec": {
           "help": "Izpilda šo mezglu."
@@ -10683,9 +10683,9 @@
       }
     },
     "flow~switch_text": {
-      "title": "Switch on Text",
+      "title": "Pārslēgt pēc teksta",
       "help": "Iet uz izeju, kuras gadījums ir šis teksts (lielie burti nav svarīgi; gadījumi atdalīti ar komatiem), vai uz „Noklusējums”.",
-      "example": "Kad sākas raunds, izpildās mezgls „Switch on Text”.",
+      "example": "Kad sākas raunds, izpildās mezgls „Pārslēgt pēc teksta”.",
       "in": {
         "exec": {
           "help": "Izpilda šo mezglu."
@@ -10709,7 +10709,7 @@
       }
     },
     "flow~switch_enum": {
-      "title": "Switch on Enum",
+      "title": "Pārslēgt pēc uzskaitījuma",
       "help": "Iet uz izeju, kas atbilst uzskaitījuma vērtībai.",
       "in": {
         "exec": {
@@ -10782,7 +10782,7 @@
       }
     },
     "timer~by_function": {
-      "title": "Set Timer by Function",
+      "title": "Iestatīt taimeri ar Funkciju",
       "help": "Pēc dažām sekundēm izpilda Funkciju (tai ir savs grafs), atkal un atkal, ja ieslēgts „Atkārtoti”. Tās ievadi neko nesaņem (0, tukšs).",
       "in": {
         "exec": {
@@ -10818,7 +10818,7 @@
       }
     },
     "timer~by_event": {
-      "title": "Set Timer by Event",
+      "title": "Iestatīt taimeri ar notikumu",
       "help": "Izpilda pielāgoto notikumu (bez ievadiem) pēc dažām sekundēm, atkal un atkal, ja ieslēgts „Atkārtoti”.",
       "in": {
         "exec": {
@@ -10854,8 +10854,8 @@
       }
     },
     "event~custom": {
-      "title": "Custom Event",
-      "help": "Izpildās, kad kaut kas izsauc šo pielāgoto notikumu (Call Custom Event, Set Timer by Event vai karte: ls_event entītija vai info_target ar nosaukumu lsev_ un tālāk tā nosaukums kartē, kad tā tiek iedarbināta). Tā ievadus iestata pie paša notikuma (Mans režīms, Pielāgotie notikumi).",
+      "title": "Pielāgotais notikums",
+      "help": "Izpildās, kad kaut kas izsauc šo pielāgoto notikumu („Izsaukt pielāgoto notikumu”, „Iestatīt taimeri ar notikumu” vai karte: ls_event entītija vai info_target ar nosaukumu lsev_ un tālāk tā nosaukums kartē, kad tā tiek iedarbināta). Tā ievadus iestata pie paša notikuma (Mans režīms, Pielāgotie notikumi).",
       "out": {
         "then": {
           "help": "Turpina, kad pabeigts."
@@ -10869,8 +10869,8 @@
       }
     },
     "event~call": {
-      "title": "Call Custom Event",
-      "help": "Izpilda pielāgoto notikumu tūlīt ar šīm vērtībām (katru tā Custom Event mezglu, grafu secībā).",
+      "title": "Izsaukt pielāgoto notikumu",
+      "help": "Izpilda pielāgoto notikumu tūlīt ar šīm vērtībām (katru tā mezglu „Pielāgotais notikums”, grafu secībā).",
       "in": {
         "exec": {
           "help": "Izpilda šo mezglu."
@@ -11334,9 +11334,9 @@
       }
     },
     "table~get_row": {
-      "title": "Get Row",
+      "title": "Nolasīt rindu",
       "help": "Atrod rindu, kuras atslēga ir šī (tabulas atslēgas kolonnā), un dod katru tās šūnu. „Atrasts” ir nē, ja nevienai rindai nav šīs atslēgas (šūnas tad ir 0, nē vai tukšas).",
-      "more": "Datu tabulas (Mans režīms > Datu tabulas) ir vērtību režģi, ko tu ieraksti vai ielīmē no izklājlapas: ieroču saraksts, cenas, viļņi. Get Row atrod rindu, kuras atslēgas kolonnā ir šī vērtība, un dod katru tās šūnu kā pinu.",
+      "more": "Datu tabulas (Mans režīms > Datu tabulas) ir vērtību režģi, ko tu ieraksti vai ielīmē no izklājlapas: ieroču saraksts, cenas, viļņi. „Nolasīt rindu” atrod rindu, kuras atslēgas kolonnā ir šī vērtība, un dod katru tās šūnu kā pinu.",
       "in": {
         "key": {
           "label": "Atslēga",
@@ -11361,7 +11361,7 @@
       }
     },
     "table~get_cell": {
-      "title": "Get Cell",
+      "title": "Nolasīt šūnu",
       "help": "Viena šūna: rindas kolonna (rindas skaita no 0). Aiz beigām: 0, nē vai tukšs.",
       "more": "Nolasa vienu šūnu. Rindas skaita no 0, tāpēc pirmā rinda ir 0; rinda aiz beigām dod 0, nē vai tukšu tekstu.",
       "in": {
@@ -11428,8 +11428,8 @@
     },
     "table~find": {
       "title": "Atrast rindas",
-      "help": "Rindas (kā rindu numuri), kurās kolonnā ir šī vērtība, pēc kārtas. Katrai izmanto Get Cell.",
-      "more": "Katra rinda (kā rindu numuri, pēc kārtas), kurā izvēlētajā kolonnā ir šī vērtība. Nolasi to šūnas ar Get Cell vai ej tām cauri ar „Katram”.",
+      "help": "Rindas (kā rindu numuri), kurās kolonnā ir šī vērtība, pēc kārtas. Katrai izmanto „Nolasīt šūnu”.",
+      "more": "Katra rinda (kā rindu numuri, pēc kārtas), kurā izvēlētajā kolonnā ir šī vērtība. Nolasi to šūnas ar „Nolasīt šūnu” vai ej tām cauri ar „Katram”.",
       "in": {
         "value": {
           "label": "Vērtība",
@@ -11486,10 +11486,10 @@
       }
     },
     "timeline~play": {
-      "title": "Timeline",
+      "title": "Laika līnija",
       "help": "Atskaņo laika līniju (Mans režīms, Laika līnijas): vērtības, kas mainās laikā (skaitlis, pozīcija, krāsa), un notikumi noteiktos brīžos. „Atjaunināt” izpildās katrā tikā, kamēr tā tiek atskaņota; „Pabeigts” – beigās. Funkcijā ar ievadu „Spēlētājs” katram spēlētājam ir sava. Dubultklikšķis, lai rediģētu tās celiņus.",
-      "more": "Katrs atslēgkadrs nosaka, kā celiņš iet līdz nākamajam: Linear, Constant (pakāpiens), Ease In, Ease Out, Ease In-Out vai Custom, kur tu velc atslēgkadra pieskaru rokturus, lai veidotu līkni (Alt velk vienu pusi; Auto tangents tos atliek atpakaļ). Spraudnis aprēķina līknes ar dažām reizināšanām tikšķī, bez tabulām.",
-      "cost": "Laika līnija Funkcijā ar ievadu „Spēlētājs” izpildās katram spēlētājam: līdz 32 kopijām, katra tik 20 reizes sekundē ar noklusējuma „Tikšķis”.",
+      "more": "Katrs atslēgkadrs nosaka, kā celiņš iet līdz nākamajam: Lineāra, Konstanta (pakāpe), Lēns sākums, Lēnas beigas, Lēns sākums un beigas vai Pielāgota, kur tu velc atslēgkadra pieskaru rokturus, lai veidotu līkni (Alt velk vienu pusi; „Automātiskās pieskares” tos atliek atpakaļ). Spraudnis aprēķina līknes ar dažām reizināšanām tikā, bez tabulām.",
+      "cost": "Laika līnija Funkcijā ar ievadu „Spēlētājs” izpildās katram spēlētājam: līdz 32 kopijām, katra 20 reizes sekundē ar noklusējuma tika intervālu.",
       "in": {
         "exec": {
           "label": "Atskaņot",
@@ -11540,14 +11540,14 @@
       },
       "params": {
         "timeline": {
-          "label": "Timeline",
+          "label": "Laika līnija",
           "help": "Izvēlēts no šī režīma paša elementiem."
         }
       }
     },
     "timer~clear": {
       "title": "Apturēt taimeri",
-      "help": "Aptur taimeri: „Taimeris” no „Aizture”, „Atkārtot”, „Atpakaļskaitīšana”, „Set Timer by Function” vai „Set Timer by Event”.",
+      "help": "Aptur taimeri: „Taimeris” no „Aizture”, „Atkārtot”, „Atpakaļskaitīšana”, „Iestatīt taimeri ar Funkciju” vai „Iestatīt taimeri ar notikumu”.",
       "in": {
         "exec": {
           "help": "Izpilda šo mezglu."

@@ -588,7 +588,7 @@ pub fn cmd_set_texture(doc: &mut MapDocument, h: &mut History, faces: &[(BrushId
     for (id, face) in faces {
         let mut b = get_brush(tx.doc(), *id)?;
         match face {
-            Some(i) => b.faces.get_mut(*i).ok_or("That face doesn't exist.")?.texture = texture.into(),
+            Some(i) => b.faces.get_mut(*i).ok_or_else(|| crate::i18n::Msg::new("editor.extrude.faceDoesntExist", "That face doesn't exist.").en())?.texture = texture.into(),
             None => b.faces.iter_mut().for_each(|f| f.texture = texture.into()),
         }
         tx.set_brush(*id, b);
@@ -601,8 +601,8 @@ pub fn cmd_set_texture(doc: &mut MapDocument, h: &mut History, faces: &[(BrushId
 /// alignment onto each, folded round the edge between them so the texture runs on across it.
 pub fn cmd_wrap(doc: &mut MapDocument, h: &mut History, from: (BrushId, usize), faces: &[(BrushId, usize)], texture: Option<&str>) -> OpResult<()> {
     let src_brush = get_brush(doc, from.0)?;
-    let src = src_brush.faces.get(from.1).ok_or("That face doesn't exist.")?.clone();
-    let src_n = src.plane().map(|p| p.normal).ok_or("That face is broken.")?;
+    let src = src_brush.faces.get(from.1).ok_or_else(|| crate::i18n::Msg::new("editor.extrude.faceDoesntExist", "That face doesn't exist.").en())?.clone();
+    let src_n = src.plane().map(|p| p.normal).ok_or_else(|| crate::i18n::Msg::new("editor.extrude.faceBroken", "That face is broken.").en())?;
     let src_poly = brush_polygons(&src_brush).get(from.1).cloned().unwrap_or_default();
     let tex = texture.map(str::to_string).unwrap_or_else(|| src.texture.clone());
     let mut tx = Tx::new(doc, "Apply texture and alignment");
@@ -612,7 +612,7 @@ pub fn cmd_wrap(doc: &mut MapDocument, h: &mut History, from: (BrushId, usize), 
         }
         let mut b = get_brush(tx.doc(), *id)?;
         let poly = brush_polygons(&b).get(*i).cloned().unwrap_or_default();
-        let face = b.faces.get_mut(*i).ok_or("That face doesn't exist.")?;
+        let face = b.faces.get_mut(*i).ok_or_else(|| crate::i18n::Msg::new("editor.extrude.faceDoesntExist", "That face doesn't exist.").en())?;
         let n = face.plane().map(|p| p.normal).unwrap_or(Vec3::Z);
         // where the texture must not jump: a corner both faces share, else the target's corner
         // nearest the source
@@ -647,7 +647,7 @@ pub fn cmd_align(
     for (id, i) in faces {
         let mut b = get_brush(tx.doc(), *id)?;
         let polys = brush_polygons(&b);
-        let face = b.faces.get_mut(*i).ok_or("That face doesn't exist.")?;
+        let face = b.faces.get_mut(*i).ok_or_else(|| crate::i18n::Msg::new("editor.extrude.faceDoesntExist", "That face doesn't exist.").en())?;
         let normal = face.plane().map(|p| p.normal).unwrap_or(Vec3::Z);
         let size = tx.doc().texture_size(&face.texture);
         face.align = f(&face.align, &polys[*i], size, normal);
@@ -659,7 +659,7 @@ pub fn cmd_align(
 
 /// Set (or with an empty value, remove) an entity key.
 pub fn cmd_set_key(doc: &mut MapDocument, h: &mut History, id: EntityId, key: &str, value: &str) -> OpResult<()> {
-    let mut e = doc.entities.get(&id).cloned().ok_or("That entity no longer exists.")?;
+    let mut e = doc.entities.get(&id).cloned().ok_or_else(|| crate::i18n::Msg::new("tools.editor.thatEntityNoLongerExists", "That entity no longer exists.").en())?;
     if key.is_empty() || key.contains('"') || value.contains('"') {
         return Err(crate::i18n::Msg::new("editor.history.keysAndValuesCantContain", "Keys and values can't contain quotes.").en().into());
     }
@@ -725,7 +725,7 @@ pub fn cmd_group(doc: &mut MapDocument, h: &mut History, name: &str, brushes: &[
         tx.set_brush(*id, Brush { group: Some(gid), ..b });
     }
     for id in entities {
-        let mut e = tx.doc().entities.get(id).cloned().ok_or("That entity no longer exists.")?;
+        let mut e = tx.doc().entities.get(id).cloned().ok_or_else(|| crate::i18n::Msg::new("tools.editor.thatEntityNoLongerExists", "That entity no longer exists.").en())?;
         e.group = Some(gid);
         tx.set_entity(*id, e);
     }
@@ -766,7 +766,7 @@ pub struct Created {
 fn copy_into(tx: &mut Tx, src: &MapDocument, brushes: &[BrushId], entities: &[EntityId], t: &Affine, lock: bool, out: &mut Created) -> OpResult<()> {
     let mut new_entity = std::collections::HashMap::new();
     for id in entities {
-        let mut e = src.entities.get(id).cloned().ok_or("That entity no longer exists.")?;
+        let mut e = src.entities.get(id).cloned().ok_or_else(|| crate::i18n::Msg::new("tools.editor.thatEntityNoLongerExists", "That entity no longer exists.").en())?;
         let has_brushes = src.brushes_of(Some(*id)).next().is_some();
         transform_entity(&mut e, t, !has_brushes);
         e.group = None;
@@ -775,7 +775,7 @@ fn copy_into(tx: &mut Tx, src: &MapDocument, brushes: &[BrushId], entities: &[En
         out.entities.push(nid);
     }
     for id in brushes {
-        let b = src.brushes.get(id).ok_or("That brush no longer exists.")?;
+        let b = src.brushes.get(id).ok_or_else(|| crate::i18n::Msg::new("editor.history.thatBrushNoLongerExists", "That brush no longer exists.").en())?;
         let mut nb = ops::transform(b, t, lock)?;
         nb.entity = b.entity.map(|e| new_entity.get(&e).copied().unwrap_or(e));
         nb.group = None;

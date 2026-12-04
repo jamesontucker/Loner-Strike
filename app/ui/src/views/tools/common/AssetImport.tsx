@@ -15,7 +15,7 @@ import { fileData } from "../editor/contentApi";
 import { MakeSpriteButton } from "./SpriteMaker"; // T1fix: the Sprite maker
 import { SOUND_ACCEPT, SOUND_EXT, SoundOptions, soundOptions } from "./SoundOptions";
 import "./assetImport.css";
-import { tr, Trans, type Vars } from "../../../i18n";
+import { serverText, tr, Trans, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "toolsCommon");
 
 export type ImportKind = "model" | "sprite" | "sound";
@@ -69,7 +69,7 @@ export function useAssetImport(kind: ImportKind, onPicked: (path: string, credit
         rename = typed.trim().toLowerCase().endsWith(ext) ? typed.trim() : `${typed.trim()}${ext}`;
         continue;
       }
-      if (r.error || !r.ok || !r.path) return void toast(r.error || tx("couldntBringFile"), true);
+      if (r.error || !r.ok || !r.path) return void toast(serverText(r) || tx("couldntBringFile"), true);
       onPicked(r.path, r.credit);
       onRescan?.();
       void qc.invalidateQueries({ queryKey: ["tools", "assets", "project-files", kind] });

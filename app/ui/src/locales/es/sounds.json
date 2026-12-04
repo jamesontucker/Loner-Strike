@@ -19,7 +19,7 @@
   "music": {
     "add": "Agregar temas",
     "addingLong": "Agregando temas…",
-    "addonOff": "El add-on está desactivado, así que no suena ninguno. Actívalo arriba.",
+    "addonOff": "El complemento está desactivado, así que no suena ninguno. Actívalo arriba.",
     "computerOnly": "Agregar y quitar temas se hace en la computadora donde corre Loner-Strike. Aquí puedes activarlos, desactivarlos y moverlos.",
     "forBoth": "Suena para el equipo que gane, mezclado con los temas propios de ese equipo.",
     "forCT": "Suena cuando los Antiterroristas ganan la ronda.",
@@ -37,7 +37,7 @@
   },
   "musicNotInstalled": "La música de fin de ronda no está instalada en tu juego",
   "musicNotInstalledServer": "La música de fin de ronda no está instalada en este servidor",
-  "needsMusicAddon": "Necesita el add-on de música de fin de ronda para sonar.",
+  "needsMusicAddon": "Necesita el complemento de música de fin de ronda para sonar.",
   "offNextMap": "{{name}} desactivado. Cambia la próxima vez que empiece un mapa.",
   "offRestart": "{{name}} desactivado. Cambia al reiniciar el mapa.",
   "onNextMap": "{{name}} activado. Cambia la próxima vez que empiece un mapa.",
@@ -58,7 +58,18 @@
     "originalsBack": "Vuelven los sonidos originales del juego.",
     "replacesGame": "Reemplaza sonidos del juego",
     "title": "Packs de sonidos clásicos",
-    "tracksDeleted": "Se borran sus temas."
+    "tracksDeleted": "Se borran sus temas.",
+    "about": {
+      "14773": "Seis clips de Rammstein de unos 20 segundos (2010): tres para la victoria de cada equipo. Unos 0,5 MB cada uno.",
+      "82836": "Seis cortinas musicales de 8 segundos, tres para cada equipo. Unos 0,3 MB cada una.",
+      "57946": "Cinco canciones que no son de ningún equipo, así que suenan para cualquier bando. Unos 0,5 MB cada una.",
+      "90672": "Locutor al estilo Unreal Tournament. Reemplaza los sonidos de Quake que el juego ya tiene con los mismos nombres: first blood, double kill, killing spree, rampage, monster kill, godlike y headshot.",
+      "36543": "Reemplaza las líneas de radio \"Counter-Terrorists win\" y \"Terrorists win\" con la música de fin de ronda de CS:GO.",
+      "21823": "Reemplaza la línea de radio \"Counter-Terrorists win\" con \"SWAT team wins\".",
+      "25095": "Una voz nueva para los comandos de radio (como Go go go, Enemy spotted y Fire in the hole).",
+      "31143": "Los comandos de radio y las voces de los bots de CS:GO. Una descarga grande (unos 18 MB)."
+    },
+    "noQuakeFiles": "Tu juego no tiene los archivos de sonido de Quake que esto reemplaza, así que puede que no encuentre nada que instalar."
   },
   "packsNote": "Una selección de sonidos de Counter-Strike 1.6 de GameBanana. Todo lo que se reemplaza queda respaldado, y al quitar un pack se restaura.",
   "packsNoteServer": "Una selección de sonidos de Counter-Strike 1.6 de GameBanana. Los packs que reemplazan sonidos del juego cambian lo que escuchas tú, así que van en tu propio juego; los packs de música van en este servidor. Todo lo que se reemplaza queda respaldado, y al quitar un pack se restaura.",

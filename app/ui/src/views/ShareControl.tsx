@@ -366,7 +366,7 @@ export function ShareControl({ server }: { server: ServerInfo }) {
         <div className="section-head"><h2>{tr("sharing:shareControl.sharedControl")}</h2>
           <p>{tr("sharing:shareControl.friendsWhoHaveLonerStrike", { name: server.name, ownerOnlyNote: OWNER_ONLY() })}</p>
         </div>
-        {c?.error && <p className="err-text">{c.error}</p>}
+        {c?.error && <p className="err-text">{serverText(c)}</p>}
         <div className="panel">
           <div className="row between">
             <h3 style={{ margin: 0 }}>
@@ -525,7 +525,7 @@ export function AddShared({ initial = "", onClose, onAdded }: { initial?: string
       // not remembered
     }
     const r = await post("/api/control/accept", { invite: invite.trim(), name: name.trim() });
-    if (r.error) return setProblem(r.error);
+    if (r.error) return setProblem(serverText(r));
     toast((r.role === "admin" ? tr("sharing:addShared.inYourServersAdmin", { name: r.name }) : tr("sharing:addShared.inYourServersModerator", { name: r.name })));
     onAdded(r.id!);
   }, tr("sharing:addShared.connectingToTheOwnersLoner"));

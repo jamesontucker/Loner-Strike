@@ -622,8 +622,8 @@ async fn api_map(State(st): State<Shared>, UrlPath(name): UrlPath<String>) -> Re
         if !crate::maps::safe_arg(&name) {
             return Err(crate::i18n::Msg::new("extras.thatIsntAMapName", "That isn't a map name.").en().into());
         }
-        let g = game.ok_or("Set up the game on this computer first.")?;
-        let m = super::mapinfo::locate(&g, &name).ok_or("That map isn't on this computer.")?;
+        let g = game.ok_or_else(|| crate::i18n::Msg::new("tools.studio.settings.setGameComputerFirst", "Set up the game on this computer first.").en())?;
+        let m = super::mapinfo::locate(&g, &name).ok_or_else(|| crate::i18n::Msg::new("tools.credits.mapIsntComputer", "That map isn't on this computer.").en())?;
         let r = super::community::readiness(&m, &crate::sys::app_dir().join("tools").join("health"));
         let ctx = Ctx::load(&crate::sys::app_dir());
         let assets = assets_for(&m, &r.files, &ctx);
@@ -653,16 +653,16 @@ fn clean_rel(p: &str) -> Option<String> {
 async fn api_asset(State(st): State<Shared>, axum::extract::Query(q): axum::extract::Query<AssetQ>) -> Response {
     let game = st.local_game();
     run(move || {
-        let rel = clean_rel(&q.path).ok_or("That isn't a file path.")?;
+        let rel = clean_rel(&q.path).ok_or_else(|| crate::i18n::Msg::new("tools.credits.isntFilePath", "That isn't a file path.").en())?;
         if q.folder == "project" {
             let a = Asset { rel, source: "mine".into(), verdict: "none".into(), why: "A file next to your map project: yours.".into(), checklist: json!({}), ..Default::default() };
             return Ok(asset_answer(&a));
         }
         const FOLDERS: [&str; 6] = ["cstrike", "czero", "valve", "cstrike_downloads", "czero_downloads", "valve_downloads"];
-        let folder = FOLDERS.iter().find(|f| f.eq_ignore_ascii_case(&q.folder)).ok_or("That isn't a game folder.")?;
-        let g = game.ok_or("Set up the game on this computer first.")?;
+        let folder = FOLDERS.iter().find(|f| f.eq_ignore_ascii_case(&q.folder)).ok_or_else(|| crate::i18n::Msg::new("tools.credits.isntGameFolder", "That isn't a game folder.").en())?;
+        let g = game.ok_or_else(|| crate::i18n::Msg::new("tools.studio.settings.setGameComputerFirst", "Set up the game on this computer first.").en())?;
         let f = crate::mapcopy::Finder::default();
-        let p = f.find(&g.hl.join(folder), &rel).ok_or("That file isn't there.")?;
+        let p = f.find(&g.hl.join(folder), &rel).ok_or_else(|| crate::i18n::Msg::new("tools.editor.workspace.fileIsntThere", "That file isn't there.").en())?;
         let ctx = Ctx::load(&crate::sys::app_dir());
         let a = resolve(&rel, &sha256_file(&p), super::doctor::is_stock(&rel, &g.name), &ctx);
         Ok(asset_answer(&a))
@@ -693,7 +693,7 @@ fn clean_key(k: &str) -> Option<String> {
 
 /// Records (or clears) "permission granted" with a note, or a typed credit for an unknown file.
 pub fn note(app: &Path, key: &str, granted: bool, note: &str, authors: Vec<Author>, page: &str) -> Result<Value, String> {
-    let key = clean_key(key).ok_or("That isn't a page or a file to note.")?;
+    let key = clean_key(key).ok_or_else(|| crate::i18n::Msg::new("tools.credits.isntPageFileNote", "That isn't a page or a file to note.").en())?;
     let note = one_line(note, 300);
     if granted && note.is_empty() {
         return Err(crate::i18n::Msg::new("tools.credits.sayHowYouGotPermission", "Say how you got permission (who said yes, where, when).").en().into());

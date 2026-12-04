@@ -144,7 +144,8 @@
     "newValue": "Yeni değer: {{name}}",
     "waitingForTheGame": "Oyun bekleniyor… {{seconds}} sn",
     "nodesLightUp": "Node'lar çalıştıkça yanar; kablolar son akışın izlediği yolu gösterir. Dünyayı orada durdurmak için bir breakpoint ekle (node üzerindeki nokta ya da F9). (Test derlemesi çalıştırdığı her node'u kaydeder: modun hızını buna göre değerlendirme; Kur hızlı derlemeyi yapar.)",
-    "map": "Oynanan harita: {{map}}"
+    "map": "Oynanan harita: {{map}}",
+    "no": "hayır"
   },
   "deleteDialog": {
     "findUses": "Kullanımları bul",
@@ -171,12 +172,12 @@
         "goToo": "Çağrıları da gider. Akış onların etrafından birleştirilir; besledikleri girişlerde düzeltilecek bir sorun görünür."
       },
       "cevent": {
-        "title": "Custom Event'i sil",
-        "heading": "\"{{name}}\" Custom Event'i silinsin mi?",
-        "replaceWhich": "Hangi Custom Event ile değiştirilsin",
-        "noOther": "Uyan başka Custom Event yok (aynı tür ve kapsam, aynı pin'ler).",
-        "switch": "\"Custom Event çağır\" node'ları, zamanlayıcıları ve Custom Event node'ları seçtiğine geçer, kablolarıyla birlikte.",
-        "goToo": "\"Custom Event çağır\" node'ları, zamanlayıcıları ve Custom Event node'ları da gider. Akış onların etrafından birleştirilir; besledikleri girişlerde düzeltilecek bir sorun görünür."
+        "title": "Özel olayı sil",
+        "heading": "\"{{name}}\" özel olayı silinsin mi?",
+        "replaceWhich": "Hangi özel olayla değiştirilsin",
+        "noOther": "Uyan başka özel olay yok (aynı tür ve kapsam, aynı pin'ler).",
+        "switch": "\"Özel olay çağır\" node'ları, zamanlayıcıları ve özel olay node'ları seçtiğine geçer, kablolarıyla birlikte.",
+        "goToo": "\"Özel olay çağır\" node'ları, zamanlayıcıları ve özel olay node'ları da gider. Akış onların etrafından birleştirilir; besledikleri girişlerde düzeltilecek bir sorun görünür."
       }
     },
     "whatHappens": "Onlara ne olacak",
@@ -189,8 +190,8 @@
     "help": "Yardım",
     "nodeHelp": "Node yardımı",
     "keyboardShortcuts": "Klavye kısayolları",
-    "studioGuideOnline": "Studio rehberi (online)",
-    "takeTheStudioTour": "Studio turuna çık",
+    "studioGuideOnline": "Stüdyo rehberi (online)",
+    "takeTheStudioTour": "Stüdyo turuna çık",
     "whyWontItCompile": "Neden derlenmiyor?"
   },
   "inspector": {
@@ -248,7 +249,7 @@
     "mediumUpTo4096": "Orta (4096'ya kadar)",
     "large": "Büyük",
     "notesForMapMakers": "Harita yapımcılarına notlar",
-    "detailsTimeline": "Detaylar · Timeline",
+    "detailsTimeline": "Detaylar · Zaman çizelgesi",
     "tracks": "Track'ler",
     "changeItsNameLengthTracks": "Adını, uzunluğunu, track'lerini ve key'lerini kendi sekmesinde değiştir.",
     "clear": "Temizle",
@@ -262,9 +263,9 @@
     "id": "Id",
     "requirements": "Gereksinimler",
     "rightClickOrSpaceAdd": "Sağ tık ya da Space: node ekle · bir pin'den boş alana sürükle: o kabloya uyan node'lar · kabloya çift tık: reroute noktası · C: yorum · F9: breakpoint · ⌘Z / ⇧⌘Z: geri al / yinele · ⌘C / ⌘V: kopyala / yapıştır · ?: tüm kısayollar",
-    "detailsCustomEvent": "Detaylar · Custom Event",
+    "detailsCustomEvent": "Detaylar · Özel olay",
     "entityWithEvent": "entity'si, event değeri",
-    "removeThisCustomEvent": "Bu Custom Event'i kaldır",
+    "removeThisCustomEvent": "Bu özel olayı kaldır",
     "label": "Etiket",
     "group": "Grup",
     "choices": "Seçenekler",
@@ -273,15 +274,15 @@
     "removeTheKey": "{{name}} key'ini kaldır",
     "removeTheMapMarkerNodes": "\"{{label}}\" harita işareti kaldırılsın mı? Onu kullanan node'lar değiştirilene kadar sorun gösterir.",
     "mapsUseThemselvesPickAnother": "Haritalar \"{{name}}\" adını kendileri kullanıyor: başka bir isim seç.",
-    "addACustomEventNode": "Herhangi bir event grafiğine onun için bir Custom Event node'u ekle (çalışacak olan), çalışması gereken yere de \"{{name}} çağır\" ya da \"{{name}} ile zamanlayıcı kur\" koy. Hepsi node aramasında.",
+    "addACustomEventNode": "Herhangi bir event grafiğine onun için bir özel olay node'u ekle (çalışacak olan), çalışması gereken yere de \"{{name}} çağır\" ya da \"{{name}} ile zamanlayıcı kur\" koy. Hepsi node aramasında.",
     "startsWithEveryFieldEmpty": "Tüm alanlar boş başlar",
     "startsAsNothing": "Boş başlar",
     "newDataTable": "Yeni veri tablosu…",
     "noFunctionsYetNewFunction": "Henüz fonksiyon yok: \"Yeni fonksiyon…\" ya da soldaki \"Fonksiyonlar\" başlığının yanındaki +",
     "noDataTablesYetNew": "Henüz veri tablosu yok: Yeni veri tablosu… ya da soldaki \"Veri tabloları\"nın yanındaki +",
     "thisTableHasNoColumns": "Bu tablonun sütunu yok",
-    "noTimelinesYetTheNext": "Henüz Timeline yok: soldaki \"Modum\" panelinde \"Timeline'lar\" başlığının yanındaki +",
-    "noCustomEventWithoutInputs": "Henüz girişsiz Custom Event yok: soldaki Modum panelinde Custom event'ler'in yanındaki +",
+    "noTimelinesYetTheNext": "Henüz zaman çizelgesi yok: soldaki \"Modum\" panelinde \"Zaman çizelgeleri\" başlığının yanındaki +",
+    "noCustomEventWithoutInputs": "Henüz girişsiz özel olay yok: soldaki \"Modum\" panelinde \"Özel olaylar\" başlığının yanındaki +",
     "noMacrosYetTheNext": "Henüz makro yok: soldaki Modum panelinde \"Makrolar\"ın yanındaki +",
     "noStructsYetNewStruct": "Henüz struct yok: Yeni struct… ya da soldaki Struct'lar'ın yanındaki +",
     "noEnumsYetNewEnum": "Henüz enum yok: Yeni enum… ya da soldaki Enum'lar'ın yanındaki +",
@@ -343,8 +344,8 @@
     "seconds": "{{seconds}} sn",
     "looping": "döngüde",
     "autoplays": "her raunt başında oynar",
-    "timelinePlays_other": "{{count}} Timeline node'u onu oynatıyor.",
-    "noTimelinePlays": "Henüz onu oynatan Timeline node'u yok: node aramasında \"Timeline: {{name}}\" diye ara.",
+    "timelinePlays_other": "{{count}} zaman çizelgesi node'u onu oynatıyor.",
+    "noTimelinePlays": "Henüz onu oynatan zaman çizelgesi node'u yok: node aramasında \"Zaman çizelgesi: {{name}}\" diye ara.",
     "removePart": "\"{{name}}\" kaldırılsın mı? Onu kullanan node'lar değiştirilene kadar sorun gösterir.",
     "removeWithGraph": "\"{{name}}\" ve grafiği kaldırılsın mı? Onu kullanan node'lar değiştirilene kadar sorun gösterir.",
     "newStruct": "Yeni struct…",
@@ -369,7 +370,7 @@
     "or": ", ya da bir",
     "settingHostsCanChange": "Ayar (sunucu sahipleri değiştirebilir)",
     "localVariable": "Yerel değişken, sahibi: {{name}}",
-    "noCustomEventsYet": "Henüz Custom Event yok: soldaki \"Modum\" panelinde \"Custom event'ler\" başlığının yanındaki +",
+    "noCustomEventsYet": "Henüz özel olay yok: soldaki \"Modum\" panelinde \"Özel olaylar\" başlığının yanındaki +",
     "noMapMarkersYet": "Henüz harita işareti yok: soldaki Modum panelinde \"Harita işaretleri\"nin yanındaki +",
     "everySettingIsAlready": "Her ayar zaten listede.",
     "arraysMapsAndStructs": "Array'ler, map'ler ve struct'lar tüm mod için tutulur",
@@ -417,10 +418,10 @@
     "theFirstEventGraph": "İlk event grafiği",
     "functions": "Fonksiyonlar",
     "variables": "Değişkenler",
-    "customEvents": "Custom event'ler",
+    "customEvents": "Özel olaylar",
     "events": "Event'ler",
     "macros": "Makrolar",
-    "timelines": "Timeline'lar",
+    "timelines": "Zaman çizelgeleri",
     "dataTables": "Veri tabloları",
     "structs": "Struct'lar",
     "enums": "Enum'lar",
@@ -464,7 +465,7 @@
     "builtInSnippetsStay": "Yerleşik snippet'ler kalır",
     "deleteFromYourLibraryModes": "\"{{name}}\" kütüphanenden silinsin mi? Onu kullanan modlar kendi kopyasını tutar.",
     "isntALibraryFile": "{{name}} bir kütüphane dosyası değil.",
-    "thatIsntAGameMode": "{{name}}: bu bir Game Mode Studio kütüphane öğesi değil.",
+    "thatIsntAGameMode": "{{name}}: bu bir Oyun Modu Stüdyosu kütüphane öğesi değil.",
     "deleteYourSnippet": "\"{{name}}\" snippet'in silinsin mi?",
     "keptInYourSnippets": "\"{{name}}\" snippet'lerine kaydedildi.",
     "localVariables": "Yerel değişkenler: {{name}}",
@@ -476,10 +477,10 @@
     "addAFunctionItsOwn": "Fonksiyon ekle (kendi grafiği olur)",
     "addALocalVariable": "Yerel değişken ekle",
     "addAVariable": "Değişken ekle",
-    "addACustomEventCall": "Custom Event ekle (her yerden, bir zamanlayıcıdan ya da haritadan çağır)",
+    "addACustomEventCall": "Özel olay ekle (her yerden, bir zamanlayıcıdan ya da haritadan çağır)",
     "addAnEvent": "Event ekle",
     "addAMacro": "Makro ekle",
-    "addATimelineValuesOver": "Timeline ekle (zamanla değişen değerler, belli anlarda event'ler)",
+    "addATimelineValuesOver": "Zaman çizelgesi ekle (zamanla değişen değerler, belli anlarda event'ler)",
     "addADataTableRows": "Veri tablosu ekle (değer satırları: silah listesi, fiyatlar, dalgalar)",
     "addAStruct": "Struct ekle",
     "addAnEnum": "Enum ekle",
@@ -544,7 +545,8 @@
     "clickOrDrag": "{{description}} (tıkla ya da sürükle)",
     "addAnEventGraph": "Event grafiği ekle (düzen için: Rauntlar, Dükkân, Botlar...)",
     "comesWithTheApp": "{{description}} · uygulamayla gelir (çift tıkla ya da sürükle)",
-    "findMarker": "\"İşaret bul\" için kanvasa sürükle"
+    "findMarker": "\"İşaret bul\" için kanvasa sürükle",
+    "whereUsed": "{{name}}: {{where}}."
   },
   "nodeHelp": {
     "nodeHelp": "Node yardımı",
@@ -571,7 +573,9 @@
     "noNodeMatches": "Eşleşen node yok.",
     "pinRun": "Çalıştır",
     "pinThen": "Sonra",
-    "addedName": "Eklendi: {{name}}."
+    "addedName": "Eklendi: {{name}}.",
+    "exampleName": "{{title}} örneği",
+    "exampleMode": "Örnek"
   },
   "nodes": {
     "aWholeNumber": "Tam sayı",
@@ -590,7 +594,13 @@
     "addAPinUp": "Pin ekle (en fazla {{max}})",
     "thisPinWasRemoved": "Bu pin bir güncellemede kaldırıldı. Yeniden bağla ya da sil.",
     "lastResult": "Son: {{result}}",
-    "ran": "Çalıştı"
+    "ran": "Çalıştı",
+    "pinInput": "{{pin}} girişi",
+    "pinOutput": "{{pin}} çıkışı",
+    "flow": "Akış",
+    "value": "Değer",
+    "watch": "{{pin}}: {{value}}",
+    "range": "{{min}} - {{max}}"
   },
   "palette": {
     "addANode": "Node ekle",
@@ -601,7 +611,7 @@
     "aBoxWithANote": "Seçili node'ların etrafında notlu bir kutu (C).",
     "collapseToFunction": "Fonksiyona dönüştür",
     "collapseToMacro": "Makroya dönüştür",
-    "playsItsTracksValuesEvery": "{{name}} Timeline'ını oynatır: track değerlerini her tick'te, event'lerini kendi anlarında.",
+    "playsItsTracksValuesEvery": "{{name}} zaman çizelgesini oynatır: track değerlerini her tick'te, event'lerini kendi anlarında.",
     "runsAfterSomeSecondsAgain": "{{name}} birkaç saniye sonra çalışır (\"Tekrarlı\" açıksa tekrar tekrar).",
     "aFromItsFields": "Alanlarından bir {{name}}.",
     "nodesForThisWire": "Bu {{type}} kablosu için node'lar…",
@@ -613,7 +623,7 @@
     "wire": " bu kablo",
     "callFunction": "Bu modun fonksiyonunu çağır.",
     "callFunctionPure": "Bu modun fonksiyonunu çağır (pure).",
-    "customEvent": "Custom Event: {{name}}",
+    "customEvent": "Özel olay: {{name}}",
     "callEvent": "{{name}} çağır",
     "runsNow": "{{name}} şimdi çalışır.",
     "enumValue": "{{name}} değeri: {{value}}.",
@@ -675,8 +685,8 @@
       "projectiles": "Mermiler",
       "hudView": "HUD ve görünüm",
       "collision": "Çarpışma",
-      "timelines": "Timeline'lar",
-      "customEvents": "Custom event'ler",
+      "timelines": "Zaman çizelgeleri",
+      "customEvents": "Özel olaylar",
       "starterLibrary": "Başlangıç kütüphanesi",
       "myLibrary": "Kütüphanem",
       "values": "Değerler",
@@ -783,8 +793,8 @@
     "find": "Bul…",
     "findInThisMode": "Bu modda bul",
     "readingYourModes": "Modların okunuyor…",
-    "gameModeStudioBeta": "Game Mode Studio (Beta)",
-    "makeAGameModeOut": "Node'lardan bir oyun modu yap: bir şey olduğunda (raunt başlar, bir oyuncu ölür) bir şeyleri kontrol et ve bir şeyler yap. Studio bunu bir plugine çevirir, Test de oyunu senin modunda botlarla başlatır.",
+    "gameModeStudioBeta": "Oyun Modu Stüdyosu (Beta)",
+    "makeAGameModeOut": "Node'lardan bir oyun modu yap: bir şey olduğunda (raunt başlar, bir oyuncu ölür) bir şeyleri kontrol et ve bir şeyler yap. Stüdyo bunu bir plugine çevirir, Test de oyunu senin modunda botlarla başlatır.",
     "theModesNameDescriptionGame": "Modun adı, açıklaması, oyun ayarları, mod ayarları ve gereksinimleri \"Detaylar\"da (ya da boş kanvasa tıkla veya Esc)",
     "theLast50SavesCompare": "Son 50 kayıt: karşılaştır ve geri yükle",
     "openTheTestRunsResults": "Deneme turunun sonuçlarını aç",
@@ -827,7 +837,7 @@
     "thePluginThisGraphBecomes": "Bu grafiğin dönüştüğü plugin",
     "madeFromTheGraphEach": "Her derlemede grafikten üretilir: bunun yerine grafiği değiştir.",
     "copy": "Kopyala",
-    "openInPluginStudio": "Plugin Studio'da aç",
+    "openInPluginStudio": "Plugin Stüdyosu'nda aç",
     "close": "Kapat",
     "more2": "Daha fazla ▾",
     "fixTheQuickChecksErrors": "Önce hızlı kontrolün hatalarını düzelt (aşağıda, Sorunlar).",
@@ -836,8 +846,8 @@
     "thisGraphHasChangesThat4": "Bu grafikte kaydedilmemiş değişiklikler var. Yine de kapatılsın mı?",
     "copied": "Kopyalandı.",
     "couldntCopy": "Kopyalanamadı.",
-    "rifleReward": "Rifle Reward",
-    "lastStand": "Last Stand",
+    "rifleReward": "Ödül tüfek",
+    "lastStand": "Son Direniş",
     "battleRoyale": "Battle Royale",
     "name": "İsim",
     "gettingReady": "Hazırlanıyor",
@@ -896,11 +906,11 @@
     "deleteGraphInstalled": "\"{{name}}\" grafiği silinsin mi? Kurulu mod sen kaldırana kadar oyunda kalır.",
     "undoKey": "Geri al ({{mod}}Z)",
     "clickForProblems": "Sorunları görmek için tıkla.",
-    "inStudioFolder": "Game Mode Studio klasöründe",
+    "inStudioFolder": "Oyun Modu Stüdyosu klasöründe",
     "playTheMode": "Modu gizli bir sunucuda botlarla yaklaşık iki dakika oynatır ve ne olduğunu raporlar (oyununa dokunulmaz)",
     "compileOnSaveCompile": "Kaydedince derle: her kaydettiğinde arka planda derle",
     "howManyBotsJoin": "Teste kaç bot katılır",
-    "opensItReadOnly": "Plugin Studio'da salt okunur açar (kendi plugininin olması için orada bir kopyasını kaydet)",
+    "opensItReadOnly": "Plugin Stüdyosu'nda salt okunur açar (kendi plugininin olması için orada bir kopyasını kaydet)",
     "thisGraphHasChanges": "Bu grafikte kaydedilmemiş değişiklikler var. Yine de başkası açılsın mı?",
     "fixTheProblems": "Önce node'lardaki sorunları düzelt.",
     "compileAndAdd": "Derle ve oyunun modlarına ekle",
@@ -920,7 +930,7 @@
     "closeTheOthers": "Diğerlerini kapat",
     "closeAll": "Hepsini kapat",
     "macro": "Makro",
-    "timeline": "Timeline",
+    "timeline": "Zaman çizelgesi",
     "function": "Fonksiyon",
     "anEventGraphCompiled": "Bir event grafiği (diğerleriyle tek parça derlenir)"
   },
@@ -974,13 +984,13 @@
     }
   },
   "timelineEditor": {
-    "timelineName": "Timeline adı",
+    "timelineName": "Zaman çizelgesi adı",
     "length": "Uzunluk",
     "itEndsAtItsLast": "Uzunlukta değil, son key'inde biter",
     "howOftenTheServerWorks": "Sunucunun değerleri ne sıklıkla hesapladığı: küçük değer daha akıcıdır ama sunucuyu daha çok yorar. AMX Mod X en hızlı 0,1 sn'de bir çalışır",
     "tick": "Tick",
     "fitTheWholeLengthF": "Tüm uzunluğu sığdır (F)",
-    "deleteThisTimelineTheNodes": "Bu Timeline'ı sil (onu oynatan node'lar değiştirilene kadar sorun gösterir)",
+    "deleteThisTimelineTheNodes": "Bu zaman çizelgesini sil (onu oynatan node'lar değiştirilene kadar sorun gösterir)",
     "keyTime": "Key zamanı",
     "keyValue": "Key değeri",
     "keyColor": "Key rengi",
@@ -988,17 +998,17 @@
     "theLanesTop": "Şeridin üstü",
     "theLanesBottom": "Şeridin altı",
     "dragToMakeTheLane": "Şeridi uzatmak ya da kısaltmak için sürükle",
-    "thatTimelineIsntThereAny": "Bu Timeline artık yok.",
+    "thatTimelineIsntThereAny": "Bu zaman çizelgesi artık yok.",
     "loop": "Döngü",
     "useLastKeyframe": "Son keyframe'i kullan",
     "fit": "Sığdır",
-    "deleteTimeline": "Timeline'ı sil",
+    "deleteTimeline": "Zaman çizelgesini sil",
     "value": "Değer",
     "autoTangents": "Otomatik tanjantlar",
     "deleteKey": "Key'i sil",
     "addATrackANumber": "Track ekle: bir sayı (hız, yükseklik), bir konum, bir renk ya da belli anlarda event'ler.",
     "trackName": "Track adı {{name}}",
-    "aTimelineHasAtMost": "Bir Timeline'ın en fazla 8 track'i olur.",
+    "aTimelineHasAtMost": "Bir zaman çizelgesinin en fazla 8 track'i olur.",
     "name": "İsim",
     "defaultTheFastest": " (varsayılan, en hızlı)",
     "remove": "Kaldır",
@@ -1008,8 +1018,8 @@
     "theNext": "Sonrakine",
     "removeTrack": "{{name}} track'ini kaldır",
     "removeTheTrackUndoBrings": "\"{{name}}\" track'ini kaldır (Geri al geri getirir)",
-    "removeAsk": "\"{{name}}\" Timeline'ı kaldırılsın mı?",
-    "removeUsed_other": "\"{{name}}\" Timeline'ı kaldırılsın mı? {{count}} node onu oynatıyor ve değiştirilene kadar sorun gösterir.",
+    "removeAsk": "\"{{name}}\" zaman çizelgesi kaldırılsın mı?",
+    "removeUsed_other": "\"{{name}}\" zaman çizelgesi kaldırılsın mı? {{count}} node onu oynatıyor ve değiştirilene kadar sorun gösterir.",
     "kind": {
       "float": "Sayı",
       "vector": "Konum",
@@ -1022,13 +1032,13 @@
     "keyAxis": "Key {{axis}}"
   },
   "tour": {
-    "studioTour": "Studio turu",
-    "newToTheStudio": "Studio'da yeni misin?",
+    "studioTour": "Stüdyo turu",
+    "newToTheStudio": "Stüdyo'da yeni misin?",
     "takeTheTour": "Tura çık",
     "notNow": "Şimdi değil",
     "dontShowAgain": "Bir daha gösterme",
     "back": "Geri",
-    "welcomeToTheGameMode": "Game Mode Studio'ya hoş geldin",
+    "welcomeToTheGameMode": "Oyun Modu Stüdyosu'na hoş geldin",
     "theCanvas": "Kanvas",
     "addingNodes": "Node eklemek",
     "myMode": "Modum",
@@ -1095,7 +1105,9 @@
     "enumName": "{{name}} (enum)",
     "structName": "{{name}} (struct)",
     "array": "Array:",
-    "map": "Map:"
+    "map": "Map:",
+    "to": "→",
+    "gone": "{{type}} (silindi)"
   },
   "versionHistory": {
     "versionHistory": "Sürüm geçmişi",
@@ -1138,7 +1150,9 @@
     "editedDaysAgo_other": "{{count}} gün önce düzenlendi",
     "edited": "Düzenlenme: {{date}}",
     "moreForName": "Diğer işlemler: {{name}}",
-    "nodes_other": "{{count}} node"
+    "nodes_other": "{{count}} node",
+    "countAll_other": "{{count}} mod",
+    "countShown": "{{shown}} / {{count}}"
   },
   "count": {
     "warnings_other": "{{count}} uyarı",
@@ -1172,7 +1186,10 @@
     "map": "Map: {{key}} → {{type}}",
     "switch": "Switch: {{name}}",
     "thenN": "Sonra {{n}}",
-    "outN": "Çıkış {{n}}"
+    "outN": "Çıkış {{n}}",
+    "enum": "Enum",
+    "struct": "Struct",
+    "default": "Varsayılan"
   },
   "curves": {
     "ease": {
@@ -1193,7 +1210,7 @@
     "macroOut": "{{name}}: çıkış",
     "macroPick": "Makro (birini seç)",
     "callPick": "Çağır (bir Fonksiyon seç)",
-    "timeline": "Timeline: {{name}}"
+    "timeline": "Zaman çizelgesi: {{name}}"
   },
   "drop": {
     "lead": "Kanvasa sürükle: {{what}}",
@@ -1201,9 +1218,9 @@
     "toCall": "Çağırmak için kanvasa sürükle",
     "what": {
       "var": "Ctrl (⌘): Al · Alt (⌥): Ayarla · bir pin'e: kablolu bir Al · bir akış kablosuna: içine bir Ayarla",
-      "cevent": "Ctrl (⌘): Çağır · Alt (⌥): Custom Event node'u · ya da \"Çağır\" veya \"Event ile zamanlayıcı kur\" seç",
+      "cevent": "Ctrl (⌘): Çağır · Alt (⌥): Özel olay node'u · ya da \"Çağır\" veya \"Event ile zamanlayıcı kur\" seç",
       "event": "event node'u buraya (ya da bu grafikte zaten olan)",
-      "tline": "Timeline node'u (ya da zaten yerleştirilmiş olan)",
+      "tline": "Zaman çizelgesi node'u (ya da zaten yerleştirilmiş olan)",
       "table": "Satır al · Alt (⌥): Her satır için",
       "enum": "Ona göre switch · Ctrl (⌘): değerlerinden biri",
       "struct": "Oluştur · Alt (⌥): Ayır"
@@ -1211,11 +1228,11 @@
     "varGone": "Bu değişken artık yok.",
     "fnGone": "Bu Fonksiyon artık yok.",
     "selfCall": "Bir Fonksiyon ya da Makro kendini çağıramaz.",
-    "ceventGone": "Bu custom event artık yok.",
+    "ceventGone": "Bu özel olay artık yok.",
     "eventGone": "Bu event artık yok.",
     "eventsInFunction": "Event'ler bir event grafiğine konur, fonksiyonun içine değil.",
     "alreadyHere": "Bu grafikte zaten var",
-    "timelinePlaced": "Bu Timeline zaten yerleştirildi: işte burada",
+    "timelinePlaced": "Bu zaman çizelgesi zaten yerleştirildi: işte burada",
     "cantGoOnCanvas": "Bu kanvasa konamaz."
   },
   "limits": {
@@ -1266,11 +1283,11 @@
       "blurb": "Her öldürme sıradaki silahı verir; bıçakla öldüren kazanır. Oyuncu başına değişkenler ve bir veri tablosu."
     },
     "hill": {
-      "name": "King of the Hill",
+      "name": "Tepenin Kralı",
       "blurb": "Puan almak için tepeyi tut. Bir ele geçirme noktası, bir harita işareti, bir zamanlayıcı ve takım puanları."
     },
     "chamber": {
-      "name": "One in the Chamber",
+      "name": "Namludaki Tek Kurşun",
       "blurb": "Tek mermi, her öldürme bir mermi daha verir, üç can. Mermi, hasar ve canlar."
     },
     "juggernaut": {
@@ -1312,13 +1329,20 @@
     "olderNodes_other": "{{count}} eski node",
     "refreshed": "Node'lar yenilendi: {{parts}}. Kanvasta kırmızıyla işaretlendiler ve \"Sorunlar\" listesinde: {{list}}",
     "tooBigToSave": "Bu grafik kaydedilemeyecek kadar büyük: {{nodes}} node ve {{wires}} kablo var, bir grafikte en fazla {{maxNodes}} node ve {{maxWires}} kablo olabilir. Bir kısmını bir fonksiyona ya da makroya taşı veya gerekmeyenleri kaldır.",
-    "notAGraph": "Bu bir Game Mode Studio grafiği değil.",
+    "notAGraph": "Bu bir Oyun Modu Stüdyosu grafiği değil.",
     "newerGraph": "Bu grafik daha yeni bir Loner-Strike ile yapılmış (grafik sürümü {{version}}). Açmak için uygulamayı güncelle.",
     "tooBigToOpen": "Bu grafik açılamayacak kadar büyük: {{nodes}} node ve {{wires}} kablo var (en fazla {{maxNodes}} ve {{maxWires}}).",
     "damagedFile": "Bu grafik dosyası bozuk ({{where}}: {{why}}).",
     "cantPromote": "Bu pin değişkene dönüştürülemez (akış pin'leri ve her türü alan pin'ler dönüştürülemez).",
     "localMade": "Yerel değişken \"{{name}}\" oluşturuldu ve bağlandı.",
-    "variableMade": "Değişken \"{{name}}\" oluşturuldu ve bağlandı."
+    "variableMade": "Değişken \"{{name}}\" oluşturuldu ve bağlandı.",
+    "wireSameNode": "Bir kablo aynı node'a geri dönemez.",
+    "wireOtherGraph": "Bir kablo bir grafikten başka bir grafiğe gidemez.",
+    "wireCarriesNothing": "Oradaki kablo henüz hiçbir şey taşımıyor (içi boş bir reroute): önce onu bağla.",
+    "refreshNoNode": "{{type}}: bu uygulamada o node yok",
+    "refreshWire": "{{node}}: kaldırılan {{pin}} pin'ine giden bir kablo",
+    "refreshSetting": "{{node}}: kaldırılan {{setting}} ayarı için bir değer",
+    "refreshOlder": "{{node}} eski bir sürümden (artık bunu {{newer}} yapıyor)"
   },
   "tables": {
     "addedRows_other": "{{count}} satır eklendi",
@@ -1346,5 +1370,38 @@
     },
     "valuesNeeded_other": "{{count}} değer var, {{needed}} gerekli ({{columns}})",
     "cellWhy": "{{name}}: {{why}}"
+  },
+  "defaults": {
+    "pureFunction": "Pure Fonksiyon",
+    "newFunction": "Yeni Fonksiyon",
+    "newMacro": "Yeni Makro",
+    "in": "Giriş",
+    "out": "Çıkış",
+    "inN": "Giriş {{number}}",
+    "outN": "Çıkış {{number}}",
+    "newStruct": "Yeni Struct",
+    "value": "Değer",
+    "valueN": "Değer {{number}}",
+    "newEnum": "Yeni Enum",
+    "first": "Birinci",
+    "second": "İkinci",
+    "graph": "Grafik",
+    "myEvent": "Olayım",
+    "timeline": "Zaman çizelgesi",
+    "marker": "İşaret {{number}}",
+    "comment": "Yorum",
+    "local": "Yerel {{number}}",
+    "variable": "Değişken {{number}}",
+    "category": "Genel",
+    "newTable": "Yeni Tablo",
+    "key": "Anahtar",
+    "column": "Sütun",
+    "firstRow": "ilk",
+    "track": {
+      "value": "Değer {{number}}",
+      "position": "Konum {{number}}",
+      "color": "Renk {{number}}",
+      "event": "Olay {{number}}"
+    }
   }
 }

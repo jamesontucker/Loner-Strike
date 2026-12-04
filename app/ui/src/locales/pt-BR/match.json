@@ -86,7 +86,8 @@
     "playersToStart": "Jogadores para começar",
     "saving": "Salvando as configurações da partida…",
     "title": "Configurações da partida",
-    "mr15": "MR15, 30 rounds"
+    "mr15": "MR15, 30 rounds",
+    "pausesNone": "Nenhuma"
   },
   "startNow": "Começar agora",
   "starting": "Iniciando…",

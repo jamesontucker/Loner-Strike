@@ -98,14 +98,14 @@ cvars, file names, key names in `{{...}}`, MR12/MR15, HLTV, RCON, UPnP, SteamID.
 | rock the vote | голосование за карту (rtv) | keep `rtv`, `rtm` |
 | nominate | номинировать (предложить) | |
 | vote | голосование, голосовать | |
-| demo | демка (демо-запись) | |
+| demo / demos (tool) | демка / демки (инструмент «Демки») | |
 | callouts | коллауты | short team calls |
 | God mode / Noclip | бессмертие (god mode) / noclip | |
 | wallhack, aimbot, spinbot, triggerbot | вх (wallhack), аимбот, спинбот, триггербот | |
 | hacker (bot style) | читеры | style «Читеры» |
 | closet / rage | скрытный / рейдж | |
-| Zombie Plague, Deathrun, Base Builder, Jailbreak, Surf, Battle Royale | kept in English | community keeps them |
-| Deathmatch, Free for all | Deathmatch (DM), Free for all (FFA) | kept |
+| Zombie Plague, Zombie Escape, Gun Game, Deathrun, Base Builder, Jailbreak, Surf, Kreedz, Paintball, Warcraft 3, SoccerJam, SuperHero, Scoutz & Knivez, Battle Royale | kept in English | names known worldwide (feature-names.md) |
+| Deathmatch / Free for all | Deathmatch (DM) kept / «Все против всех» | Free for all is descriptive: translated (2026-12-03) |
 | Classic | Классика | |
 
 ## App terms
@@ -142,12 +142,12 @@ cvars, file names, key names in `{{...}}`, MR12/MR15, HLTV, RCON, UPnP, SteamID.
 | map restart | рестарт карты | |
 | Tools | Инструменты | |
 | editor / map editor | редактор / редактор карт | |
-| Game Mode Studio / Studio | Game Mode Studio / Студия | |
+| Game Mode Studio / Studio | Студия режимов / Студия | inflect: в Студии режимов, Открыть Студию режимов |
 | Game Mode Menu | меню режимов (F3) | |
 | Quick bar | быстрая панель | |
 | preset | пресет | |
 | Play (page/button) | Играть | only for playing the game |
-| play / playback (Replay, demos, sounds, animations, Timelines) | воспроизвести / проиграть, «звучит» for sounds | never «Играть»: the Replay play button is «Воспроизвести»; «Прогнать режим» for a test run |
+| play / playback (Реплей, demos, sounds, animations, таймлайны) | воспроизвести / проиграть, «звучит» for sounds | never «Играть»: the Реплей play button is «Воспроизвести»; «Прогнать режим» for a test run |
 | Leave them (unsaved changes, editor) | Не сохранять («Не сохранять их и открыть другую?») | «Оставить» means keep |
 | human / real player (vs bot) | реальный игрок (не бот) | «живой» means alive in CS |
 | knocked down (revive modes) | сбить с ног / нокдаун | not «уронить», «свалить» |
@@ -325,14 +325,14 @@ Phones: iOS «Поделиться» → «На экран «Домой»»; And
 |---|---|---|
 | node / pin / wire | нода / пин / провод | UE community words; «ноды», «нод» |
 | flow (pins) | поток (пины потока) | |
-| event / Custom Event / Event Graph | событие / Custom Event / Event Graph | Blueprint names kept |
-| Function / Pure / Macro | функция / чистая функция (Pure) / макрос | |
+| event / Custom Event / Event Graph | событие / своё событие (node «Своё событие», list «Свои события») / Граф событий | translated 2026-12-03, nothing in Latin letters |
+| Function / Pure / Macro | функция / чистая функция / макрос | |
 | Promote to (Local) Variable | Преобразовать в (локальную) переменную | |
 | Collapse to Function/Macro | Свернуть в функцию / макрос | |
 | variable / local variable | переменная / локальная переменная | |
-| struct / enum / array / map (collection) | структура / enum / массив / словарь | «словарь» so it never reads as a game map |
+| struct / enum / array / map (collection) | структура / перечисление / массив / словарь | «словарь» so it never reads as a game map |
 | data table / snippet / library | таблица данных / сниппет / библиотека («Моя библиотека», «Стартовая библиотека») | |
-| Timeline / track / key (keyframe) / tangent | Timeline / трек / ключ / касательная | Loop, Use Last Keyframe kept |
+| Timeline / track / key (keyframe) / tangent | таймлайн (title «Таймлайн») / трек / ключ / касательная | Loop «Зациклить», Use Last Keyframe «До последнего ключа», Tick «Тик»; curves: Линейная, Постоянная, Плавный вход, Плавный выход, Плавно в начале и в конце |
 | reroute point / comment / bookmark / minimap | точка перенаправления / комментарий / закладка / миникарта | |
 | canvas | холст | |
 | map marker / map kit / map advice | маркер карты / набор карт режима / советы по карте | |
@@ -341,7 +341,7 @@ Phones: iOS «Поделиться» → «На экран «Домой»»; And
 | breakpoint / debugger | точка останова / отладчик | |
 | Make it mine | Сделать своим | |
 | My mode / Details (panels) | «Мой режим» / «Детали» | |
-| tool names | Редактор карт, Game Mode Studio, Creature Studio, Plugin Studio, Доктор карт, Симулятор карт, Правка nav, Коллауты, Радар карты, Прицел и конфиг, Личности ботов, Редактор спреев, Просмотр карт, Replay, Демки, Текстуры и модели, Сообщество | studios and Replay keep English names |
+| tool names | Редактор карт, Студия режимов, Студия существ, Студия плагинов, Доктор карт, Симулятор карт, Правка nav, Коллауты, Создание радара, Прицел и конфиг, Личности ботов, Создание спреев, Просмотр карт, Реплей, Демки, Текстуры и модели, Сообщество | feature-names.md, 2026-12-03: nothing in Latin letters |
 | focus mode | режим фокуса («Фокус», «Выйти из фокуса») | |
 | History & restore / version | История и восстановление / версия | |
 | Loner-Strike's default | стандартное от Loner-Strike | |
@@ -350,7 +350,7 @@ Phones: iOS «Поделиться» → «На экран «Домой»»; And
 | map hints: camp spot, sniper spot, hold point, button, jump, duck, avoid zone, preferred route | место для кемпинга, снайперская позиция, точка удержания, кнопка, прыжок, присед, зона избегания, предпочтительный маршрут | |
 | heat map / layers / trace | тепловая карта / слои / трейс | |
 | cover / wallbangs / corners | укрытия / прострелы / углы | |
-| recording (Replay) | запись | |
+| recording (Реплей) | запись | |
 
 ### Studio node titles (studio/nodes.json)
 
@@ -390,11 +390,11 @@ node, pin or choice is named in «ёлочках» as translated: «Затем»
   x» (Creature Go To «Существо: идти к»); casting As X «Как игрок / Как существо» («Приведение
   типа:» in help); Blueprint flow: Sequence «Последовательность», Do Once «Один раз», Do N «N
   раз», Gate «Шлюз», Flip Flop «Флип-флоп», For Loop «Цикл For», While Loop «Цикл While», For
-  Each «Для каждого», Switch on X «Switch по числу / тексту / enum», Is Valid? (flow) «Если
-  существует», Custom Event / Call Custom Event kept «Custom Event» / «Вызвать Custom Event»;
+  Each «Для каждого», Switch on X «Switch по числу / тексту / перечислению», Is Valid? (flow) «Если
+  существует», Custom Event / Call Custom Event «Своё событие» / «Вызвать своё событие»;
   Print String «Вывести строку»; Fire Custom Event / On Custom Event (plugin forward) «Отправить
-  событие плагинам» / «Событие от плагина»; Timeline pins (Play, Stop, Reverse, Update,
-  Finished…) kept English like Unreal. Getter Barricade Health «Текущее здоровье баррикады»,
+  событие плагинам» / «Событие от плагина»; Timeline pins: Play «Воспроизвести», Play from Start «С начала», Stop «Стоп», Reverse «Назад»,
+  Reverse from End «Назад с конца», Set New Time «Задать время», New Time «Новое время», Update «Обновление», Finished «Конец». Getter Barricade Health «Текущее здоровье баррикады»,
   Zone Stage (getter) «Текущий этап зоны» (part 1 used the plain names). Downed (components'
   revive) «на земле»: Is Downed «На земле?», Make Downed «Уложить на землю». Personality
   influence «Влияние характера», tag «тег», prop «проп», Objective Marker «Метка цели» (map
@@ -413,8 +413,8 @@ node, pin or choice is named in «ёлочках» as translated: «Затем»
   Bots Avoid Area «Боты: избегать места»; Set Field of View «Задать угол обзора»; attachment
   (model) «точка крепления»; sequence (animation) kept «sequence»; surface normal «нормаль»;
   Volume / Pitch (sound) «Громкость» / «Высота тона», Handle «Дескриптор»; Casting «Приведение
-  типа:». Limits setting names (Limits group) stay English in quotes: «Player Command uses a
-  second», «Top Players places», «Trigger volumes at once». Radio lines as in the Russian game
+  типа:». Limits group «Лимиты»; its settings by their Russian names in quotes: «Использований команды игрока
+  в секунду», «Мест в «Топ игроков»», «Триггер-зон одновременно». Radio lines as in the Russian game
   («Вперёд, вперёд, вперёд!», «Граната!»), Half-Life track names stay English.
 - **Pins**: Then «Затем» · True / False «Да» / «Нет» (Yes/No type is «Да/Нет») · Each (loop
   body and Repeat tick) «Каждый раз» · Break «Прервать» · Index «Индекс» · Done «Готово» ·
@@ -488,7 +488,7 @@ node, pin or choice is named in «ёлочках» as translated: «Затем»
 |---|---|---|
 | nav area / link / both ways / one way / drop | область / связь / в обе стороны / в одну сторону / спуск | Nav fixer |
 | reach check | проверка доступности | |
-| hiding spot | укрытие | «Укрытия» on the Replay panel |
+| hiding spot | укрытие | «Укрытия» on the Реплей panel |
 | crouch / jump / precise / no jump (area flags) | Присед / Прыжок / Точно / Без прыжков | |
 | snap to floor | опустить на пол | |
 | bot knowledge | знания ботов | = map knowledge |
@@ -523,7 +523,7 @@ node, pin or choice is named in «ёлочках» as translated: «Затем»
 | warday / hide and seek day / special day | день войны / день пряток / особый день | |
 | duels: shot for shot / gun toss / no-scope / dodgeball / Russian roulette / race | выстрел за выстрел / бросок пистолета / без прицела / вышибалы (HE) / русская рулетка / забег | |
 | armory / control room / vent / restricted area (Jailbreak) | арсенал / пультовая / вентиляция / запретная зона | |
-| armory (Last Stand) / supplies | арсенал / снабжение | |
+| armory («Последний рубеж») / supplies | арсенал / снабжение | |
 | down / out (revive) | на земле (лежит) / выбывает (аут) | |
 | squad / solo / duos | отряд / соло / дуо | |
 | loot up / crate / supply drop | лутаться / ящик / груз | |
@@ -569,3 +569,57 @@ node, pin or choice is named in «ёлочках» as translated: «Затем»
 | Jailbreak lines to all prisoners | plural imperatives («выполняйте», «стойте»); the commands stay infinitives (присесть, встать) | |
 | Jailbreak reasons (JB_WHY_*) | always a past-tense verb: «сделал без «Саймон говорит»» | they fill «%n выбывает (%s)» |
 | `_one` follow-up sentences | no pronoun back to the counted noun («Проверь на карте», «— пропущен», «такие звуки») and no «все/этот» before {{count}}; a `_one` without {{count}} gets it («Изменится {{count}} файл:») | 21 файл ≠ «он» |
+
+## Feature names (2026-12-03)
+
+From `feature-names.md` (ru row). Nothing stays in Latin letters except real brand names;
+inflect like any noun.
+
+| English | Russian |
+|---|---|
+| Game Mode Studio / Studio (short) | Студия режимов (в Студии режимов, Открыть Студию режимов) / Студия; «режимы из Студии» where «режим» is already in the sentence |
+| Creature Studio / Plugin Studio | Студия существ / Студия плагинов |
+| Game Mode Menu (in game) | меню режимов |
+| Tools | Инструменты |
+| Map viewer / Radar maker / Spray maker / Nav fixer | Просмотр карт / Создание радара / Создание спреев / Правка nav |
+| Callouts / Crosshair & config | Коллауты / Прицел и конфиг |
+| Replay / Demo(s) | Реплей (в Реплее) / демка, демки (tool «Демки») |
+| Timeline / Custom Event (Studio) | Таймлайн (таймлайна, таймлайны) / Своё событие (своего события, «Свои события») |
+| Event Graph / Enum | Граф событий / перечисление |
+| Community / Add-ons / Presets / Kit / Badges / Beta | Сообщество / Дополнения / Пресеты / набор / Значки / бета |
+
+Kept in Latin letters, and why:
+
+- Brand and product names (Loner-Strike, Steam, AMX Mod X, ReGameDLL, GameBanana, Discord…),
+  cvars, commands (`noclip`, `/rtv`), file and map names, key names.
+- GameBanana's own UI labels quoted in steps (Technical, Tags, Custom Tag, Credits, Prefabs):
+  the site is English, so the player looks for those words.
+- Programming keywords in Studio node titles and the Plugin Studio (Цикл For, Цикл While,
+  Switch по числу, Lerp, sin / cos / tan): they are code words, like cvars.
+- Unreal names in parentheses in help (Spawn Collision Handling, Entity Kind) and the failure
+  reason values a pin returns (Blocked, Out of entity slots, Bad input): they are values.
+- Half-Life soundtrack titles, sound pack contents (first blood, headshot…), radio line names
+  quoted from the English game.
+- Example values (play.example.com) and the engine message «Failed to contact game server».
+
+Mode names: kept as players know them worldwide — Deathmatch, Gun Game, Zombie Plague, Zombie
+Plague Advanced, Zombie Escape, Surf, Warcraft 3, Paintball, Kreedz, Deathrun, Jailbreak, Base
+Builder, SoccerJam, SuperHero, Battle Royale, Scoutz & Knivez. Translated: Классика, Все против
+всех, Gun Game (команды) / (соло), Матч (5v5), Ножевая арена, Только пистолеты, Только Deagle,
+Только AWP, Гранатная война, Прятки, Kreedz (паркур), Фан, Гонки, Последний рубеж (in running
+text in «»), Battle Royale: дуо / отряды. Built-in presets: Соревновательный 5v5, Аркадный
+хаос, Снайперская дуэль, Ножи на Луне, Зомби-ночь, Вечер на Surf, Спокойная тренировка. Studio
+examples: Заражение, Gun Game: лайт, Царь горы, Один в патроннике, Джаггернаут, Квестодатель.
+Add-on Roll the Dice: «Бросок кубика» (Ultimate Gore kept: a plugin's name).
+
+Bot orders (misc `botCommands.lines.*`), the way Russian players type in team chat, lowercase
+slang, English callouts written in Cyrillic: «го б, раш а, сплит а, все на мид, фейк б,
+отходим, за мной, разменяй меня, жди тут»; «эко, форс, фулл бай, купите мне авп, дроп калаш,
+дай бомбу»; «флешку мне, смок на мид, закидай их»; «двое лонг, авп мид, бомба на б, он лоу»;
+«плент б, иди дефузь, где бомба»; «деньги?, хп?, где они?, у кого авп?, у них эко?»; «прыгай,
+поприседай, нарисуй спрей на стене».
+
+Bot people (people.json): archetypes as player nicknames — Люркер, Трайхардер, Олдфаг, Батя-
+геймер, Диванный тренер, Бомбит, Рейджер, Ливает в рейдже, Граммар-наци, Везде видит вх,
+Авапер; cheats lowercase slang: вх, аимбот, триггербот, спинбот, без отдачи, антифлеш,
+прострелы, бхоп, без разброса, бэктрек.

@@ -97,7 +97,8 @@
     "turnsOnAfter": "Downloading the model. It turns on when that's done.",
     "removeAskShared": "Remove {{name}} from this computer? It frees {{size}}. Your game and local servers lose AI Conversation until you download it again.",
     "playNote": "For games you play here. Each server has its own switch on its AI & voice tab.",
-    "voiceNote": "Voice commands to bots work on dedicated servers (here or on Linux), not in your own game."
+    "voiceNote": "Voice commands to bots work on dedicated servers (here or on Linux), not in your own game.",
+    "messagePlaceholder": "are u a bot"
   },
   "learningStep": "Bots are learning {{map}}: {{step}}, {{pct}}%. It's once per map, and a big one can take a while; the game may pause, then the map restarts.",
   "working": "working",
