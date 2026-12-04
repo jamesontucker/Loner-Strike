@@ -882,13 +882,20 @@ input[type="search"]::-webkit-search-cancel-button:hover { background: #e8ecdf; 
 <section class="topic" id="voice" data-group="The bots">
   <p class="crumb">The bots</p>
   <h1>Voice commands</h1>
-  <p class="lead">On <a href="#servers">dedicated servers</a>, bots understand voice chat like team chat: hold your voice key and say "rush b" or "Derek, flash for me".</p>
+  <p class="lead">Bots understand voice like team chat: say "rush b" or "Derek, flash for me". On <a href="#servers">dedicated servers</a> they hear everyone's team voice; in your own game they hear your microphone.</p>
   <h2 id="voice-setup">Set it up</h2>
   <ol>
-    <li>Open the server's <b>AI &amp; voice</b> tab. On this computer, click <b>Install</b> first (about 500 MB, once for every server here), or just turn the switch on and it offers to install. On a Linux server the models download onto the server when you turn it on. Voice commands work on dedicated servers, not in your own game.</li>
+    <li>Open the server's <b>AI &amp; voice</b> tab. On this computer, click <b>Install</b> first (about 500 MB, once for every server here), or just turn the switch on and it offers to install. On a Linux server the models download onto the server when you turn it on.</li>
     <li>Turn on <b>Bots understand voice chat</b>. On a Linux server this takes a few minutes.</li>
     <li>Join and talk on your team's voice chat.</li>
   </ol>
+  <h2 id="voice-play" data-keywords="microphone push to talk own game play listen server">In your own game</h2>
+  <p>The game's own server has no voice feed, so the app listens to your microphone instead. On the <b>Bots</b> page, under AI Conversation, set <b>Bot voice commands</b> to <b>Always on</b> (it hears when you talk) or <b>Push to talk</b>. It uses the same models as servers' voice and offers to install them the first time.</p>
+  <ul>
+    <li>It listens only while you host a game from Play, and only your own voice is understood. For everyone's voice, use a dedicated server.</li>
+    <li>Push to talk uses your voice key in the game (or another you pick) and still talks to other players. Loner-Strike puts the key in your <code>userconfig.cfg</code> and takes it out again when you turn this off.</li>
+    <li>Pick the microphone and check its level with <b>Test</b>. On a Mac, allow Loner-Strike under System Settings, Privacy &amp; Security, Microphone.</li>
+  </ul>
   <h2 id="voice-privacy">Privacy</h2>
   <p>Speech becomes text on the server's machine; no audio is kept or sent. Heard lines are logged under <b>What it heard</b>. Only teammates reach the bots; muted players and filtered words are left out.</p>
   <h2 id="voice-remove">Remove it</h2>

@@ -54,7 +54,7 @@ const replyError = (r: Reply) => (typeof r.error === "string" ? r.error : "");
 function statusLine(st: Status, saving: boolean): Line {
   if (saving) return { text: tr("misc:voice.saving"), tone: "", spin: true };
   if (st.mode === "off") return { text: tr("misc:voice.off"), tone: "" };
-  if (st.installing) return { text: tr("misc:voice.installingPct", { pct: Math.round(st.progress * 100), size: size(st.model_bytes) }), tone: "", spin: true };
+  if (st.installing) return { text: tr("misc:voice.turnsOnAfter"), tone: "", spin: true };
   if (!st.installed) return { text: st.install_error ? serverText({ error: st.install_error }) : tx("needsModels"), tone: "err" };
   if (st.silent) return { text: st.mac ? tx("silentMac") : tx("silentWindows"), tone: "err" };
   if (st.error) return { text: tx("notWorking", { reason: serverText(st.error) }), tone: "err" };
@@ -205,12 +205,12 @@ function PlayVoiceBlock() {
     <section className="sc-embedded play-voice">
       {head}
       <div className="panel stack-tight ai-conv">
-        <div className="row between setting-line toggle">
+        <div className="row between setting-line pv-row pv-head">
           <div>
             <b>{tx("use")}</b>
             <p className={`sc-status ${status.tone}`} aria-live="polite">
               {status.spin && <span className="spinner" aria-hidden="true" />}
-              {listening && <span className={`pv-light${st.talking ? " talk" : ""}`} aria-hidden="true" />}
+              {listening && status.tone !== "err" && <span className={`pv-light${st.talking ? " talk" : ""}`} aria-hidden="true" />}
               {status.text}
             </p>
           </div>

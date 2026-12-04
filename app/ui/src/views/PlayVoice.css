@@ -1,8 +1,16 @@
 /* Bot voice commands in your own game (PlayVoice.tsx) */
 .play-voice { margin-top: 12px; }
-.play-voice .setting-line.toggle { gap: 12px; flex-wrap: wrap; }
-.pv-row { gap: 12px; flex-wrap: wrap; align-items: center; }
-.pv-row > div:first-child { flex: 1 1 260px; min-width: 0; }
+.pv-row { gap: 12px; align-items: center; }
+/* (a basis of 0, not a width: stacked on a narrow window the row is a column, and a width
+   would become its height) */
+.pv-row > :first-child { flex: 1 1 0; min-width: 0; }
+.pv-head .sc-status { flex-wrap: wrap; }
+@media (max-width: 760px), (pointer: coarse) and (max-height: 500px) {
+  .pv-head .seg { grid-template-columns: repeat(3, 1fr); }
+  .pv-row { align-items: stretch; }
+  .pv-row > :first-child { flex: none; }
+  .pv-row > .seg, .pv-row > .row { align-self: flex-start; }
+}
 .pv-row .small-note { margin: 2px 0 0; }
 
 /* the listening light: steady while listening, bright and pulsing while it hears you */
@@ -14,7 +22,7 @@
 .pv-key { min-width: 112px; white-space: nowrap; }
 .pv-key.waiting { box-shadow: inset 0 0 0 2px var(--signal); }
 
-.pv-mic { display: flex; flex-direction: column; gap: 4px; flex: 1 1 260px; min-width: 0; }
+.pv-mic { display: flex; flex-direction: column; gap: 4px; }
 .pv-mic select { max-width: 100%; }
 .pv-level-box { gap: 8px; align-items: center; }
 
