@@ -259,7 +259,7 @@ fn new_admin() -> String {
 /// On a Linux server: writes HLTV's settings and service there, and turns it on or off.
 /// A copy of the settings stays here, for the admin password.
 pub(crate) fn remote_apply(e: &Entry, on: bool) -> Result<(), String> {
-    let r = e.remote.as_ref().ok_or("That server is on this computer.")?;
+    let r = e.remote.as_ref().ok_or_else(|| crate::i18n::Msg::new("servers.serverComputer", "That server is on this computer.").en())?;
     let admin = new_admin();
     let cfg = config(e, &admin, server_password(e).as_deref());
     if on {
@@ -404,7 +404,7 @@ fn spawn(e: &Entry) -> Result<Child, String> {
     let log = std::fs::File::create(e.dir.join(OUT_LOG)).map_err(|err| err.to_string())?;
     let mut cmd = if e.kind == "crossover" {
         let mut c = sys::command(servers::CROSSOVER_WINE);
-        let win = servers::windows_path(&exe(e)).ok_or("The server has to be inside a CrossOver bottle's C: drive.")?;
+        let win = servers::windows_path(&exe(e)).ok_or_else(|| crate::i18n::Msg::new("hltv.serverHasInsideCrossOver", "The server has to be inside a CrossOver bottle's C: drive.").en())?;
         c.arg("--bottle").arg(e.bottle.as_deref().unwrap_or("Steam")).arg(win);
         c
     } else {

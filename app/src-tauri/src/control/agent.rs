@@ -218,7 +218,7 @@ pub fn remove_sh(id: &str, for_good: bool) -> String {
 /// Puts ls-control on the machine for this server (the program only when it changed),
 /// its settings, and its service. Safe to run again.
 pub fn install(e: &Entry, res: &Path) -> Result<(), String> {
-    let r = e.remote.as_ref().ok_or("Shared control on the server is for servers on a Linux machine.")?;
+    let r = e.remote.as_ref().ok_or_else(|| crate::i18n::Msg::new("control.agent.sharedControlServerServers", "Shared control on the server is for servers on a Linux machine.").en())?;
     let (sha, bytes) = shipped(res)?;
     send_program(r, &sha, &bytes)?;
     write_config(r, e)?;
@@ -273,7 +273,7 @@ fn write_config(r: &RemoteInfo, e: &Entry) -> Result<(), String> {
 /// Makes sure the server's ls-control is this app's version, running on the right port,
 /// with the server's settings as they are now; sets it up if not.
 pub fn ensure(e: &Entry, res: &Path) -> Result<(), String> {
-    let r = e.remote.as_ref().ok_or("Shared control on the server is for servers on a Linux machine.")?;
+    let r = e.remote.as_ref().ok_or_else(|| crate::i18n::Msg::new("control.agent.sharedControlServerServers", "Shared control on the server is for servers on a Linux machine.").en())?;
     // the program itself (two builds of one version differ), running, on the port, and its
     // unit as this app writes it
     let check = format!(
@@ -297,7 +297,7 @@ pub fn ensure(e: &Entry, res: &Path) -> Result<(), String> {
 /// MCP: the server's community roles claim (roles.rs), beside its ls-control: only the game
 /// server's user can read it; ls-control relays /link and keeps supporters with it.
 pub fn put_roles_token(e: &Entry, token: &str) -> Result<(), String> {
-    let r = e.remote.as_ref().ok_or("That server isn't on a Linux machine.")?;
+    let r = e.remote.as_ref().ok_or_else(|| crate::i18n::Msg::new("control.agent.serverIsntLinuxMachine", "That server isn't on a Linux machine.").en())?;
     if !token.starts_with("lsr1_") || !token[5..].chars().all(|c| c.is_ascii_alphanumeric() || c == '-' || c == '_') {
         return Err(crate::i18n::Msg::new("control.agent.thatIsntAClaimToken", "That isn't a claim token.").en().into());
     }
@@ -316,7 +316,7 @@ pub fn put_roles_token(e: &Entry, token: &str) -> Result<(), String> {
 
 /// MCP: the claim ended: the server's copy goes too (its relay and supporters check stop).
 pub fn forget_roles_token(e: &Entry) -> Result<(), String> {
-    let r = e.remote.as_ref().ok_or("That server isn't on a Linux machine.")?;
+    let r = e.remote.as_ref().ok_or_else(|| crate::i18n::Msg::new("control.agent.serverIsntLinuxMachine", "That server isn't on a Linux machine.").en())?;
     let (code, out) = remote::exec(r, &format!("cd \"$HOME\" && rm -f {}", shell_quote(&format!("{}/roles-token", data_dir(&e.id)))))?;
     if code != 0 {
         return Err(crate::i18n::Msg::new("control.agent.couldntRemoveClaimServer", "Couldn't remove the claim on the server ({{details}}).").arg("details", &out.trim()).en());
@@ -326,7 +326,7 @@ pub fn forget_roles_token(e: &Entry) -> Result<(), String> {
 
 /// One of ls-control's commands for this server, over SSH: its JSON answer, or its error.
 pub fn cli(e: &Entry, args: &[&str]) -> Result<Value, String> {
-    let r = e.remote.as_ref().ok_or("Shared control on the server is for servers on a Linux machine.")?;
+    let r = e.remote.as_ref().ok_or_else(|| crate::i18n::Msg::new("control.agent.sharedControlServerServers", "Shared control on the server is for servers on a Linux machine.").en())?;
     let mut cmd = format!("\"$HOME/{BIN}\"");
     let server = ["--server", e.id.as_str()];
     for a in args.iter().chain(server.iter()) {

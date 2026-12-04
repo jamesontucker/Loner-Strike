@@ -732,7 +732,7 @@ fn to_replay(places: &[Place], at: &str, name: &str) -> Result<Value, String> {
     let who = d.names.first().cloned().unwrap_or_else(|| "You".into());
     let dir = crate::localdata::dir("tools/recordings");
     std::fs::create_dir_all(&dir).map_err(|e| crate::i18n::Msg::new("tools.demos.couldntMakeTheRecordingsFolder", "Couldn't make the recordings folder ({{reason}}).").arg("reason", &e).en())?;
-    let file = replay_file(&dir, name, &h.map).ok_or("This demo's name or map can't be used for a file.")?;
+    let file = replay_file(&dir, name, &h.map).ok_or_else(|| crate::i18n::Msg::new("tools.demos.demosNameMapCant", "This demo's name or map can't be used for a file.").en())?;
     crate::sys::write_atomic(&file, replay_csv(&who, &d).as_bytes()).map_err(|e| crate::i18n::Msg::new("browser.couldntSaveWhy", "Couldn't save it ({{reason}}).").arg("reason", &e).en())?;
     let id = super::cache::short_hash(&[&file.to_string_lossy()]);
     Ok(json!({"ok": true, "id": id, "map": h.map, "message": crate::i18n::Msg::new("tools.demos.openingThePathInReplay", "Opening the path in Replay…").en()}))

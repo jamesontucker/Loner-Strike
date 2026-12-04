@@ -204,7 +204,7 @@ fn endpoint(address: &str, port: u16, fingerprint: &str) -> Result<(String, reqw
 
 /// Accepts an invite: tries the owner's addresses in order, keeps the server.
 pub fn accept(invite: &str, name: &str) -> Result<Shared, String> {
-    let t: InviteText = decode_invite(invite).ok_or("That isn't a Loner-Strike invite. Copy the whole thing the owner sent (it starts with LS1.).")?;
+    let t: InviteText = decode_invite(invite).ok_or_else(|| crate::i18n::Msg::new("control.client.isntLonerStrikeInvite", "That isn't a Loner-Strike invite. Copy the whole thing the owner sent (it starts with LS1.).").en())?;
     // the list it goes into can be read and saved, before the invite (which works once) is used
     read_all()?;
     let _ = std::fs::create_dir_all(crate::sys::app_dir());
@@ -229,8 +229,8 @@ pub fn accept(invite: &str, name: &str) -> Result<Shared, String> {
         if let Some(e) = v["error"].as_str() {
             return Err(e.to_string());
         }
-        let key = v["key"].as_str().filter(|k| k.len() == 64).ok_or("The owner's Loner-Strike answered strangely. Try again.")?;
-        let role: Role = serde_json::from_value(v["role"].clone()).map_err(|_| "The owner's Loner-Strike answered strangely. Try again.")?;
+        let key = v["key"].as_str().filter(|k| k.len() == 64).ok_or_else(|| crate::i18n::Msg::new("control.client.theOwnersLonerStrikeAnswered", "The owner's Loner-Strike answered strangely. Try again.").en())?;
+        let role: Role = serde_json::from_value(v["role"].clone()).map_err(|_| crate::i18n::Msg::new("control.client.theOwnersLonerStrikeAnswered", "The owner's Loner-Strike answered strangely. Try again.").en())?;
         let remote = v["server"]["id"].as_str().unwrap_or("").to_string();
         let _g = FILE.lock().unwrap_or_else(|e| e.into_inner());
         let mut all = read_all()?;

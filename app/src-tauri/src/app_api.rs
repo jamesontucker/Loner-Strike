@@ -621,7 +621,7 @@ fn with_saved_lang(old: &[u8], lang: &str) -> Option<Vec<u8>> {
 /// A server on another machine: its saved settings (global.cfg, mode_<id>.cfg) and the mode
 /// it's in, read there in one go (they're the game's own, written there).
 fn remote_mode_files(g: &crate::game::Game, mode: &str) -> Result<(String, String, String), String> {
-    let (r, dir) = g.remote.as_ref().ok_or("That server is on this computer.")?;
+    let (r, dir) = g.remote.as_ref().ok_or_else(|| crate::i18n::Msg::new("servers.serverComputer", "That server is on this computer.").en())?;
     let own = format!("mode_{mode}.cfg");
     let got = crate::remote::cat_files(r, &format!("{dir}/addons/amxmodx/data/gamemodes"), &["global.cfg", &own, "current.txt"])?;
     let text = |i: usize| got.get(i).cloned().flatten().map(|b| crate::rcon::latin1(&b)).unwrap_or_default();

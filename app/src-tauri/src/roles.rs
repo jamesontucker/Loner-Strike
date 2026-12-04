@@ -130,7 +130,7 @@ fn call(server: Option<&str>, method: &str, path: &str, body: Option<&Value>) ->
     } else if method != "GET" {
         req = req.body("{}");
     }
-    let r = req.send().map_err(|_| "Couldn't reach Loner-Strike's list service. Check the internet connection.".to_string())?;
+    let r = req.send().map_err(|_| crate::i18n::Msg::new("roles.couldntReachLonerStrikes", "Couldn't reach Loner-Strike's list service. Check the internet connection.").en())?;
     let status = r.status().as_u16();
     let v: Value = r.text().ok().and_then(|t| serde_json::from_str(&t).ok()).unwrap_or(Value::Null);
     if status == 401 && server.is_some() {
@@ -179,9 +179,9 @@ fn owner_or_admin(id: &str, headers: &HeaderMap, on: &Option<Extension<OnCompute
 
 fn entry(id: &str) -> Result<crate::servers::Entry, String> {
     if !safe_id(id) {
-        return Err("That isn't one of your servers.".into());
+        return Err(crate::i18n::Msg::new("roles.isntOneYourServers", "That isn't one of your servers.").en().into());
     }
-    crate::servers::get(id).filter(|e| e.ready).ok_or_else(|| "That server isn't set up.".to_string())
+    crate::servers::get(id).filter(|e| e.ready).ok_or_else(|| crate::i18n::Msg::new("roles.serverIsntSetUp", "That server isn't set up.").en())
 }
 
 // ---- the owner's card --------------------------------------------------------------------
@@ -233,20 +233,20 @@ async fn api_server(UrlPath(id): UrlPath<String>, headers: HeaderMap, on: Option
 
 /// Sets (or clears) the public cvar the list service reads back.
 fn set_claim_cvar(e: &crate::servers::Entry, value: &str) -> Result<(), String> {
-    let rcon = e.rcon().ok_or("The server's console password isn't there yet. Start the server once.")?;
+    let rcon = e.rcon().ok_or_else(|| crate::i18n::Msg::new("roles.serversConsolePasswordIsnt", "The server's console password isn't there yet. Start the server once.").en())?;
     let line = if value.is_empty() { "ls_claim \"\"".to_string() } else { format!("ls_claim {value}") };
-    rcon.send(&line).map(|_| ()).map_err(|_| "The server didn't answer on its console. Is it running?".to_string())
+    rcon.send(&line).map(|_| ()).map_err(|_| crate::i18n::Msg::new("roles.serverDidntAnswerConsole", "The server didn't answer on its console. Is it running?").en())
 }
 
 fn claim(id: &str) -> Result<Value, String> {
     let e = entry(id)?;
     if !crate::servers::running(id) {
-        return Err("Start the server first: the list service checks it's yours by asking it.".into());
+        return Err(crate::i18n::Msg::new("roles.startServerFirstList", "Start the server first: the list service checks it's yours by asking it.").en().into());
     }
     let start = call(None, "POST", "claim/start", Some(&json!({"address": e.connect()})))?;
     let (claim, nonce) = (start["claim"].as_str().unwrap_or(""), start["nonce"].as_str().unwrap_or(""));
     if !nonce.starts_with("lsc-") || !nonce[4..].chars().all(|c| c.is_ascii_hexdigit()) {
-        return Err("The list service sent something unexpected. Try again.".into());
+        return Err(crate::i18n::Msg::new("roles.listServiceSentSomething", "The list service sent something unexpected. Try again.").en().into());
     }
     set_claim_cvar(&e, nonce)?;
     let mut last = String::new();
@@ -267,7 +267,7 @@ fn claim(id: &str) -> Result<Value, String> {
     }
     let _ = set_claim_cvar(&e, "");
     let done = done.ok_or(if last.is_empty() { "The list service couldn't check the server.".to_string() } else { format!("{last} (Is Loner-Strike's gm_link plugin on? Repair the server's files.)") })?;
-    let token = done["token"].as_str().filter(|t| t.starts_with("lsr1_")).ok_or("The list service sent something unexpected. Try again.")?;
+    let token = done["token"].as_str().filter(|t| t.starts_with("lsr1_")).ok_or_else(|| crate::i18n::Msg::new("roles.listServiceSentSomething", "The list service sent something unexpected. Try again.").en())?;
     save_token(id, token)?;
     if e.remote.is_some() {
         if let Err(err) = crate::control::agent::put_roles_token(&e, token) {
@@ -370,7 +370,7 @@ pub fn status_of(id: &str) -> Option<(bool, bool)> {
 /// "Honor Loner-Strike supporters" on a claimed server (the Admins page's switch).
 pub fn set_honor(id: &str, on: bool) -> Result<(), String> {
     if read_token(id).is_none() {
-        return Err("Claim this server first (Shared control › Loner-Strike roles), then supporters can be honored here.".into());
+        return Err(crate::i18n::Msg::new("roles.claimServerFirstShared", "Claim this server first (Shared control › Loner-Strike roles), then supporters can be honored here.").en().into());
     }
     call(Some(id), "POST", "server", Some(&json!({"settings": {"honor_supporters": on}}))).map(|_| ())
 }
@@ -399,7 +399,7 @@ async fn api_applications(UrlPath(id): UrlPath<String>, headers: HeaderMap, on: 
 
 fn application(id: &str, aid: u64) -> Result<Value, String> {
     let v = call(Some(id), "GET", "applications", None)?;
-    v["applications"].as_array().into_iter().flatten().find(|a| a["id"].as_u64() == Some(aid)).cloned().ok_or_else(|| "That application isn't for this server any more.".to_string())
+    v["applications"].as_array().into_iter().flatten().find(|a| a["id"].as_u64() == Some(aid)).cloned().ok_or_else(|| crate::i18n::Msg::new("roles.applicationIsntServerAny", "That application isn't for this server any more.").en())
 }
 
 fn invite(id: &str, aid: u64, who: &Who) -> Result<Value, String> {
@@ -413,11 +413,11 @@ fn invite(id: &str, aid: u64, who: &Who) -> Result<Value, String> {
         // a Linux server keeps its people itself (ls-control): it makes the invite and tells the
         // list service when it's redeemed
         if crate::control::agent::url(&e).is_none() {
-            return Err("Helpers reach a Linux server through its status service. Set it up first in the server's Website, downloads & Discord tab.".into());
+            return Err(crate::i18n::Msg::new("roles.helpersReachLinuxServer", "Helpers reach a Linux server through its status service. Set it up first in the server's Website, downloads & Discord tab.").en().into());
         }
         let aid_s = aid.to_string();
         let v = crate::control::agent::cli(&e, &["invite", "--role", "moderator", "--steam", steam, "--app", &aid_s])?;
-        let text = v["invite"].as_str().filter(|t| crate::control::decode_invite(t).is_some()).ok_or("Shared control on the server made an invite that doesn't work. Try again.")?;
+        let text = v["invite"].as_str().filter(|t| crate::control::decode_invite(t).is_some()).ok_or_else(|| crate::i18n::Msg::new("roles.sharedControlServerMade", "Shared control on the server made an invite that doesn't work. Try again.").en())?;
         (text.to_string(), v["expires"].as_u64().unwrap_or(now() + 24 * 3600))
     } else {
         let (_iid, text, expires) = crate::control::invite_for_application(id, steam, &who.by(), aid)?;
@@ -442,7 +442,7 @@ fn invite(id: &str, aid: u64, who: &Who) -> Result<Value, String> {
 
 async fn api_invite(UrlPath((id, aid)): UrlPath<(String, String)>, headers: HeaderMap, on: Option<Extension<OnComputer>>, helper: Option<Extension<Helper>>) -> Reply {
     let Some(who) = owner_or_admin(&id, &headers, &on, &helper) else { return forbidden() };
-    let Ok(aid) = aid.parse::<u64>() else { return answer(Err("That isn't an application.".into())) };
+    let Ok(aid) = aid.parse::<u64>() else { return answer(Err(crate::i18n::Msg::new("roles.isntApplication", "That isn't an application.").en().into())) };
     blocking(move || invite(&id, aid, &who)).await
 }
 
@@ -470,7 +470,7 @@ fn revoke(id: &str, aid: u64, who: &Who) -> Result<Value, String> {
 
 async fn api_revoke(UrlPath((id, aid)): UrlPath<(String, String)>, headers: HeaderMap, on: Option<Extension<OnComputer>>, helper: Option<Extension<Helper>>) -> Reply {
     let Some(who) = owner_or_admin(&id, &headers, &on, &helper) else { return forbidden() };
-    let Ok(aid) = aid.parse::<u64>() else { return answer(Err("That isn't an application.".into())) };
+    let Ok(aid) = aid.parse::<u64>() else { return answer(Err(crate::i18n::Msg::new("roles.isntApplication", "That isn't an application.").en().into())) };
     blocking(move || revoke(&id, aid, &who)).await
 }
 

@@ -291,7 +291,7 @@ pub fn differs_from_shipped(g: &Game, f: Folder, name: &str) -> Option<bool> {
 /// Puts Loner-Strike's version of a file back (kept first by the safety net). For one of our
 /// plugins the compiled plugin is rebuilt from it too, like setup does.
 pub fn reset(g: &Game, f: Folder, name: &str) -> Result<Value, String> {
-    let want = shipped_copy(f, name).ok_or("Loner-Strike doesn't ship a version of this file to go back to.")?;
+    let want = shipped_copy(f, name).ok_or_else(|| crate::i18n::Msg::new("tools.plugins.lonerStrikeDoesntShip", "Loner-Strike doesn't ship a version of this file to go back to.").en())?;
     let path = file_path(g, f, name)?;
     if !path.is_file() {
         return Err(crate::i18n::Msg::new("tools.plugins.fileIsntGameNothing", "That file isn't in your game, so there's nothing to reset: Loner-Strike's own copy is used.").en().into());
@@ -787,7 +787,7 @@ fn compiler(g: &Game) -> Result<(PathBuf, crate::steam::Install), String> {
     if !exe.is_file() {
         return Err(crate::i18n::Msg::new("tools.plugins.yourGameHasNoAmx", "Your game has no AMX Mod X compiler yet. Install the basics (Mods page) first.").en().into());
     }
-    let install = install_of(g).ok_or("Couldn't find your game's install to run the compiler in. Set up your game on the Setup page first.")?;
+    let install = install_of(g).ok_or_else(|| crate::i18n::Msg::new("tools.plugins.couldntFindYourGames", "Couldn't find your game's install to run the compiler in. Set up your game on the Setup page first.").en())?;
     if install.kind == "crossover" && !Path::new(CROSSOVER_WINE).is_file() {
         return Err(crate::i18n::Msg::new("tools.plugins.crossoverIsntInstalledInApplications", "CrossOver isn't installed in Applications, so plugins can't be compiled on this Mac.").en().into());
     }
@@ -841,7 +841,7 @@ pub fn run_compiler(exe: &Path, install: &crate::steam::Install, src: &Path, out
     if crashed(&clean(&ran)) {
         ran = go();
     }
-    let output = clean(&ran).ok_or("The compiler didn't run, or took too long.")?;
+    let output = clean(&ran).ok_or_else(|| crate::i18n::Msg::new("tools.plugins.compilerDidntRunTook", "The compiler didn't run, or took too long.").en())?;
     if crate::setup::core::missing_library(&output) {
         return Err(crate::setup::core::LINUX_32BIT_LIBS.into());
     }

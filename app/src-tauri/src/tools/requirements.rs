@@ -309,7 +309,7 @@ pub fn cleaned(req: &Value) -> Result<Saved, String> {
             "Spray" | "spray" => "Spray",
             _ => return Err(crate::i18n::Msg::new("tools.requirements.aLinkIsAGamebanana", "A link is a GameBanana Mod or Spray page.").en().into()),
         };
-        let id = l["id"].as_i64().filter(|i| *i > 0 && *i < 100_000_000).ok_or("A link needs the page's number.")?;
+        let id = l["id"].as_i64().filter(|i| *i > 0 && *i < 100_000_000).ok_or_else(|| crate::i18n::Msg::new("tools.requirements.linkNeedsPagesNumber", "A link needs the page's number.").en())?;
         let name: String = l["name"].as_str().unwrap_or("").chars().filter(|c| !c.is_control()).take(80).collect();
         links.insert(path, Link { model: model.into(), id, name });
     }

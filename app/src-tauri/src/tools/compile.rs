@@ -429,9 +429,9 @@ pub fn layout_for(client: &crate::steam::Install, install: &Path, copy: bool) ->
             return Err(crate::i18n::Msg::new("tools.compile.crossoverIsntInstalledInApplications", "CrossOver isn't installed in Applications. The compiler runs through it, like the game.").en().into());
         }
         let s = client.hl.to_string_lossy().to_string();
-        let i = s.find("/drive_c/").ok_or("The game isn't in a CrossOver bottle.")?;
+        let i = s.find("/drive_c/").ok_or_else(|| crate::i18n::Msg::new("servers.gameIsntCrossOverBottle", "The game isn't in a CrossOver bottle.").en())?;
         let drive_c = PathBuf::from(&s[..i + 8]);
-        let bottle_dir = drive_c.parent().ok_or("The game isn't in a CrossOver bottle.")?.to_path_buf();
+        let bottle_dir = drive_c.parent().ok_or_else(|| crate::i18n::Msg::new("servers.gameIsntCrossOverBottle", "The game isn't in a CrossOver bottle.").en())?.to_path_buf();
         let base = drive_c.join("Loner-Strike").join("Compiler");
         let tools = base.join(format!("sdhlt-v{SDHLT_VERSION}")).join("tools");
         if copy {
@@ -682,10 +682,10 @@ pub fn spawn_spot(doc: &MapDocument, b: &Bounds, at: Option<Vec3>) -> Option<Vec
 /// moved inside. Says which target links cross the edge.
 pub fn apply_cordons(doc: &MapDocument, cs: &[Cordon], o: &CordonOptions) -> Result<Cordoned, String> {
     if cs.is_empty() {
-        return Err("Add a cordon box first.".into());
+        return Err(crate::i18n::Msg::new("tools.compile.addCordonBoxFirst", "Add a cordon box first.").en().into());
     }
     if cs.len() > 32 {
-        return Err("Use at most 32 cordon boxes.".into());
+        return Err(crate::i18n::Msg::new("tools.editor.useMost32Cordon", "Use at most 32 cordon boxes.").en().into());
     }
     let mut boxes: Vec<Bounds> = cs.iter().map(Cordon::check).collect::<Result<_, _>>()?;
     boxes = merge_boxes(boxes);
@@ -779,7 +779,7 @@ pub fn apply_cordons(doc: &MapDocument, cs: &[Cordon], o: &CordonOptions) -> Res
         let has = |m: &MapDocument, c: &str| m.entities.values().any(|e| e.classname() == c);
         if !has(&d, "info_player_start") || !has(&d, "info_player_deathmatch") {
             let at = o.spawn_at.map(|a| v3(a[0], a[1], a[2]));
-            let spot = boxes.iter().find_map(|b| spawn_spot(&d, b, at).map(|p| (p, *b))).ok_or("There's no free floor in the cordon for the player to spawn on.")?;
+            let spot = boxes.iter().find_map(|b| spawn_spot(&d, b, at).map(|p| (p, *b))).ok_or_else(|| crate::i18n::Msg::new("tools.compile.theresNoFreeFloor", "There's no free floor in the cordon for the player to spawn on.").en())?;
             let (p, b) = spot;
             let offsets = [(0.0, 0.0), (48.0, 0.0), (0.0, 48.0), (48.0, 48.0), (-48.0, 0.0), (0.0, -48.0), (-48.0, -48.0), (48.0, -48.0)];
             for class in ["info_player_start", "info_player_deathmatch"] {
@@ -935,7 +935,7 @@ pub fn resolve_wads(names: &[String], find: &dyn Fn(&str) -> Option<PathBuf>, la
             Err(_) => {
                 std::fs::create_dir_all(copy_dir).map_err(|e| e.to_string())?;
                 let dest = copy_dir.join(&base);
-                std::fs::copy(&found, &dest).map_err(|e| format!("Couldn't copy {base} for the compiler ({e})."))?;
+                std::fs::copy(&found, &dest).map_err(|e| crate::i18n::Msg::new("tools.compile.couldntCopyCompiler", "Couldn't copy {{file}} for the compiler ({{reason}}).").arg("file", &base).arg("reason", &e).en())?;
                 layout.arg_path(&dest)?
             }
         };
@@ -1384,17 +1384,17 @@ pub fn install_bsp(src: &Path, maps: &Path, name: &str, backups: &Path) -> Resul
     if let Some(why) = community_refusal(&super::communitylib::lib_dir(), name) {
         return Err(why);
     }
-    let bytes = std::fs::read(src).map_err(|e| format!("Couldn't read the compiled map ({e})."))?;
+    let bytes = std::fs::read(src).map_err(|e| crate::i18n::Msg::new("tools.compile.couldntReadCompiledMap", "Couldn't read the compiled map ({{reason}}).").arg("reason", &e).en())?;
     let dest = maps.join(format!("{name}.bsp"));
     let mut backup = None;
     if let Ok(old) = std::fs::read(&dest) {
         if old == bytes {
             return Ok(None);
         }
-        std::fs::create_dir_all(backups).map_err(|e| format!("Couldn't make the backups folder ({e})."))?;
+        std::fs::create_dir_all(backups).map_err(|e| crate::i18n::Msg::new("tools.compile.couldntMakeBackupsFolder", "Couldn't make the backups folder ({{reason}}).").arg("reason", &e).en())?;
         let secs = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_millis());
         let b = backups.join(format!("{name}-{secs}.bsp"));
-        std::fs::write(&b, &old).map_err(|e| format!("Couldn't back up the map that was there ({e})."))?;
+        std::fs::write(&b, &old).map_err(|e| crate::i18n::Msg::new("tools.compile.couldntBackUpMap", "Couldn't back up the map that was there ({{reason}}).").arg("reason", &e).en())?;
         backup = Some(b);
         // the newest few of this map's backups are kept
         let prefix = format!("{name}-");
@@ -1411,7 +1411,7 @@ pub fn install_bsp(src: &Path, maps: &Path, name: &str, backups: &Path) -> Resul
         }
     }
     crate::safety::before("Compile", &format!("Put the compiled {name}.bsp in the maps folder"), &dest);
-    crate::sys::write_atomic(&dest, &bytes).map_err(|e| format!("Couldn't put the map in the game's maps folder ({e})."))?;
+    crate::sys::write_atomic(&dest, &bytes).map_err(|e| crate::i18n::Msg::new("tools.compile.couldntPutMapGames", "Couldn't put the map in the game's maps folder ({{reason}}).").arg("reason", &e).en())?;
     Ok(backup)
 }
 
@@ -1653,7 +1653,7 @@ fn progress_json(from: Option<usize>) -> Value {
 /// Downloads the pinned release straight from GitHub (stoppable), checks it and unpacks it.
 fn download_and_install(dir: &Path) -> Result<(), String> {
     let parent = dir.parent().ok_or(INTERNAL)?;
-    std::fs::create_dir_all(parent).map_err(|e| format!("Couldn't make the compiler's folder ({e})."))?;
+    std::fs::create_dir_all(parent).map_err(|e| crate::i18n::Msg::new("tools.compile.couldntMakeCompilersFolder", "Couldn't make the compiler's folder ({{reason}}).").arg("reason", &e).en())?;
     let zip = parent.join(format!("sdhlt-v{SDHLT_VERSION}.zip.part"));
     let fail = |e: String| format!("Couldn't download SDHLT ({e}). Check your internet connection and try again.");
     let mut resp = crate::sys::http_download().get(SDHLT_URL).header("User-Agent", "Loner-Strike").send().map_err(|e| fail(e.to_string()))?;
@@ -1733,7 +1733,7 @@ fn install_linux_tools(dir: &Path) -> Result<(), String> {
     drop(out);
     if !checksum_ok(&tar, SDHLT_LINUX_SHA256) {
         let _ = std::fs::remove_file(&tar);
-        return Err("SDHLT's Linux programs didn't match the file Loner-Strike was tested with, so they weren't used. Try again later.".into());
+        return Err(crate::i18n::Msg::new("tools.compile.sdhltsLinuxProgramsDidnt", "SDHLT's Linux programs didn't match the file Loner-Strike was tested with, so they weren't used. Try again later.").en().into());
     }
     let tmp = dir.join(".linux-tools");
     let _ = std::fs::remove_dir_all(&tmp);
@@ -1746,9 +1746,9 @@ fn install_linux_tools(dir: &Path) -> Result<(), String> {
         let from = tmp.join("Linux").join(s);
         if !from.is_file() {
             let _ = std::fs::remove_dir_all(&tmp);
-            return Err("SDHLT's Linux download is missing some of its programs, so it wasn't used.".into());
+            return Err(crate::i18n::Msg::new("tools.compile.sdhltsLinuxDownloadMissing", "SDHLT's Linux download is missing some of its programs, so it wasn't used.").en().into());
         }
-        std::fs::copy(&from, into.join(s)).map_err(|e| format!("Couldn't put SDHLT's Linux programs in place ({e})."))?;
+        std::fs::copy(&from, into.join(s)).map_err(|e| crate::i18n::Msg::new("tools.compile.couldntPutSDHLTsLinux", "Couldn't put SDHLT's Linux programs in place ({{reason}}).").arg("reason", &e).en())?;
         #[cfg(unix)]
         {
             use std::os::unix::fs::PermissionsExt;
@@ -1757,7 +1757,7 @@ fn install_linux_tools(dir: &Path) -> Result<(), String> {
     }
     let _ = std::fs::remove_dir_all(&tmp);
     let marker = json!({"version": SDHLT_VERSION, "sha256": SDHLT_SHA256, "from": SDHLT_URL, "linux_sha256": SDHLT_LINUX_SHA256, "linux_from": SDHLT_LINUX_URL});
-    std::fs::write(dir.join(MARKER), marker.to_string()).map_err(|e| format!("Couldn't finish installing SDHLT ({e})."))?;
+    std::fs::write(dir.join(MARKER), marker.to_string()).map_err(|e| crate::i18n::Msg::new("tools.compile.couldntFinishInstallingSdhlt", "Couldn't finish installing SDHLT ({{reason}}).").arg("reason", &e).en())?;
     Ok(())
 }
 
@@ -1833,7 +1833,7 @@ fn plan(st: &Shared, req: StartReq) -> Result<Plan, String> {
     }
     let (doc, doc_name) = super::editor::open_document().ok_or(NO_DOC)?;
     if doc.brushes.is_empty() {
-        return Err("The map has no brushes yet. Draw a room first.".into());
+        return Err(crate::i18n::Msg::new("tools.compile.mapHasNoBrushes", "The map has no brushes yet. Draw a room first.").en().into());
     }
     let game = st.local_game().ok_or(NO_GAME)?;
     let client = crate::servers::client(st).ok_or(NO_GAME)?;
@@ -1973,7 +1973,7 @@ fn run_compile(p: Plan) -> Result<Option<Value>, String> {
     if let Some(uid) = p.doc.editor.uid.as_deref() {
         note_compile_in(&last_compiles_file(), uid, &p.name, &dir.join(format!("{}.log", p.name)), now_secs());
     }
-    std::fs::create_dir_all(&dir).map_err(|e| format!("Couldn't make the compile folder ({e})."))?;
+    std::fs::create_dir_all(&dir).map_err(|e| crate::i18n::Msg::new("tools.compile.couldntMakeCompileFolder", "Couldn't make the compile folder ({{reason}}).").arg("reason", &e).en())?;
     let base = dir.join(&p.name);
 
     // the .map, with the WADs as files on this computer
@@ -2005,7 +2005,7 @@ fn run_compile(p: Plan) -> Result<Option<Value>, String> {
     if let Some(note) = super::editor::code_page_note(cp, &lost) {
         with_job(|j| j.problems.push(Problem { level: "warning".into(), kind: "other".into(), message: note, ..Default::default() }));
     }
-    std::fs::write(base.with_extension("map"), &bytes).map_err(|e| format!("Couldn't write the map for the compiler ({e})."))?;
+    std::fs::write(base.with_extension("map"), &bytes).map_err(|e| crate::i18n::Msg::new("tools.compile.couldntWriteMapCompiler", "Couldn't write the map for the compiler ({{reason}}).").arg("reason", &e).en())?;
     let idx = Index::of(&p.doc);
     if !p.warnings.is_empty() {
         with_job(|j| j.problems.extend(p.warnings.iter().take(MAX_PROBLEMS).cloned()));
@@ -2068,14 +2068,14 @@ fn run_compile(p: Plan) -> Result<Option<Value>, String> {
                     }
                 });
             }
-            return Err("The map leaks, so it can't be finished. Close the gap the red line goes through, then compile again.".into());
+            return Err(crate::i18n::Msg::new("tools.compile.mapLeaksSoCant", "The map leaks, so it can't be finished. Close the gap the red line goes through, then compile again.").en().into());
         }
         if r.is_err() {
             let first = found.iter().find(|x| x.level == "error").map(|x| x.message.clone());
             return Err(first.unwrap_or_else(|| format!("{} stopped with an error. The log says what it found.", stage.program())));
         }
         if stage == Stage::Bsp && !base.with_extension("bsp").is_file() {
-            return Err("The compiler didn't make a .bsp. The log says what it found.".into());
+            return Err(crate::i18n::Msg::new("tools.compile.compilerDidntMakeBsp", "The compiler didn't make a .bsp. The log says what it found.").en().into());
         }
         // P5: past BSP without a leak: the old leak line is gone
         if stage == Stage::Bsp {
@@ -2085,7 +2085,7 @@ fn run_compile(p: Plan) -> Result<Option<Value>, String> {
     }
     let bsp = base.with_extension("bsp");
     if !bsp.is_file() {
-        return Err("The compiler didn't make a .bsp. The log says what it found.".into());
+        return Err(crate::i18n::Msg::new("tools.compile.compilerDidntMakeBsp", "The compiler didn't make a .bsp. The log says what it found.").en().into());
     }
     // (what's left of the work besides the map, the .map and the logs)
     for ext in ["p0", "p1", "p2", "p3", "b0", "b1", "b2", "b3", "wa_", "hsz", "pln", "ext", "prt", "lin", "pts"] {
@@ -2235,7 +2235,7 @@ async fn api_cancel(h: HeaderMap) -> Response {
         return forbidden();
     }
     if !running() {
-        return answer(Err("The compiler isn't running.".into()));
+        return answer(Err(crate::i18n::Msg::new("tools.compile.compilerIsntRunning", "The compiler isn't running.").en().into()));
     }
     STOP.store(true, Ordering::SeqCst);
     with_job(|j| j.label = "Stopping…".into());
@@ -2250,9 +2250,9 @@ fn install_last(st: &Shared) -> Result<Value, String> {
         Some((r["map"].as_str()?.to_string(), PathBuf::from(r["bsp"].as_str()?)))
     })
     .flatten()
-    .ok_or("Compile the map first.")?;
+    .ok_or_else(|| crate::i18n::Msg::new("tools.compile.compileMapFirst", "Compile the map first.").en())?;
     if !bsp.is_file() {
-        return Err("The compiled map isn't there any more. Compile it again.".into());
+        return Err(crate::i18n::Msg::new("tools.compile.compiledMapIsntThere", "The compiled map isn't there any more. Compile it again.").en().into());
     }
     let game = st.local_game().ok_or(NO_GAME)?;
     super::studio::guard_real_game(&game.dir)?;
@@ -2313,7 +2313,7 @@ fn open_log(map: &str, which: &str) -> Result<Value, String> {
     let r = std::process::Command::new("notepad").arg(&p).spawn().map(crate::sys::reap);
     #[cfg(not(any(target_os = "macos", windows)))]
     let r = std::process::Command::new("xdg-open").arg(&p).spawn().map(crate::sys::reap);
-    r.map_err(|_| "Couldn't open the log.".to_string())?;
+    r.map_err(|_| crate::i18n::Msg::new("tools.compile.couldntOpenLog", "Couldn't open the log.").en())?;
     Ok(json!({"ok": true, "path": p.to_string_lossy()}))
 }
 
@@ -2366,7 +2366,7 @@ fn playtest_outcome_words(o: &str) -> &'static str {
 
 fn keep_playtest(st: &Shared, b: PlaytestLog) -> Result<Value, String> {
     if !valid_map_name(&b.map) {
-        return Err("That isn't a map name.".into());
+        return Err(crate::i18n::Msg::new("extras.thatIsntAMapName", "That isn't a map name.").en().into());
     }
     // (the nav learner's console: tools/navs.rs LocalLearner, .nav-learner/learn-server.log)
     let console = if b.learner {

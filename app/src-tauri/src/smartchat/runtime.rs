@@ -250,7 +250,7 @@ pub fn server_args(mode: catalog::PromptMode, slots: usize, t: usize, tb: usize)
 impl Server {
     /// `slots` is used by the trained model only (see trained_slots); the others run two.
     pub fn start(exe: &Path, m: &'static Model, slots: usize) -> Result<Server, String> {
-        let port = free_port().ok_or("Couldn't find a free port on this computer.")?;
+        let port = free_port().ok_or_else(|| crate::i18n::Msg::new("smartchat.runtime.couldntFindFreePort", "Couldn't find a free port on this computer.").en())?;
         let (t, tb) = threads(m.mode, cores());
         let slots = if m.mode == catalog::PromptMode::Trained { slots.clamp(1, 12) } else { 2 };
         let mut cmd = crate::sys::command(exe);

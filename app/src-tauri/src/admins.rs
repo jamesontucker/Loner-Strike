@@ -1051,7 +1051,7 @@ async fn api_kick(State(st): State<Shared>, headers: HeaderMap, Json(req): Json<
     answer(
         with_game(&st, move |g| {
             if !tell_game(g, &line)? {
-                return Err("No game is running.".into());
+                return Err(crate::i18n::Msg::new("admins.noGameRunning", "No game is running.").en().into());
             }
             Ok(json!({"ok": true}))
         })

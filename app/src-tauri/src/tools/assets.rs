@@ -814,7 +814,7 @@ fn make_from_picked(c: &TextureChoice) -> Result<wadwrite::MipTexture, String> {
 /// before (the old version is kept in the app's folder). Returns (WAD name, replaced a
 /// texture of the same name).
 fn save_texture(game_dir: &Path, folder_name: &str, app: &Path, wad: &str, t: &wadwrite::MipTexture) -> Result<(String, bool), String> {
-    let name = custom_wad_name(wad).ok_or("WAD names are letters, digits, - and _ (and not one of the game's own).")?;
+    let name = custom_wad_name(wad).ok_or_else(|| crate::i18n::Msg::new("tools.assets.wadNamesAreLetters", "WAD names are letters, digits, - and _ (and not one of the game's own).").en())?;
     let (path, real, exists) = content::resolve(game_dir, &name);
     let key = format!("{folder_name}/{real}").to_lowercase();
     let mut lumps = Vec::new();

@@ -147,7 +147,7 @@ fn copy(list: &str, from: &Game, to: &Game) -> Result<(), String> {
 /// Copies a list from one member to the others (whole: when a member joins); servers on
 /// other machines get the new files uploaded.
 fn share(list: &str, from: &str, members: &[String]) -> Result<(), String> {
-    let src = game(from).ok_or("That server isn't set up yet.")?;
+    let src = game(from).ok_or_else(|| crate::i18n::Msg::new("lists.serverIsntSetUp", "That server isn't set up yet.").en())?;
     each_other(from, members, |g| copy(list, &src, g))
 }
 
@@ -379,7 +379,7 @@ async fn api_set(headers: HeaderMap, on: Option<axum::Extension<crate::server::O
             let mut group = Group { members, ..Default::default() };
             remember(&req.list, &mut group);
             if req.list == "bans" {
-                let from = game(&req.from).ok_or("That server isn't set up yet.")?;
+                let from = game(&req.from).ok_or_else(|| crate::i18n::Msg::new("lists.serverIsntSetUp", "That server isn't set up yet.").en())?;
                 group.base = crate::admins::ban_set(&from)?.into_iter().collect();
             }
             c.insert(req.list.clone(), group);

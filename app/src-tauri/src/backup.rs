@@ -833,10 +833,10 @@ fn own_install(st: &Shared, game: &str) -> Option<Install> {
 
 fn source(st: &Shared, id: &str) -> Result<Source, String> {
     if let Some(game) = id.strip_prefix("local:") {
-        let i = own_install(st, game).ok_or("That game isn't installed on this computer.")?;
+        let i = own_install(st, game).ok_or_else(|| crate::i18n::Msg::new("backup.gameIsntInstalledComputer", "That game isn't installed on this computer.").en())?;
         return Ok(Source { id: id.into(), name: format!("Your game ({})", game_title(game)), game: game.into(), game_dir: i.hl.join(game), entry: None });
     }
-    let e = servers::get(id).filter(|e| e.ready).ok_or("That server isn't there any more, or isn't set up yet.")?;
+    let e = servers::get(id).filter(|e| e.ready).ok_or_else(|| crate::i18n::Msg::new("server.serverIsntMoreIsnt", "That server isn't there any more, or isn't set up yet.").en())?;
     Ok(Source { id: id.into(), name: e.name.clone(), game: e.game.clone(), game_dir: e.dir.join(&e.game), entry: Some(e) })
 }
 
@@ -1005,7 +1005,7 @@ fn plan(st: &Shared, src: &Source, full: bool, parts: &[String], read_machine: b
     };
     if let Some(e) = src.entry.as_ref().filter(|e| read_machine && e.remote.is_some()) {
         let r = e.remote.as_ref().unwrap();
-        let g = servers::game_for(&e.id, || None).ok_or("That server isn't set up yet.")?;
+        let g = servers::game_for(&e.id, || None).ok_or_else(|| crate::i18n::Msg::new("lists.serverIsntSetUp", "That server isn't set up yet.").en())?;
         let there = crate::prefs::machine_setup_files(&g).ok_or_else(|| crate::i18n::Msg::new("backup.couldntReachToReadS", "Couldn't reach {{host}} to read {{name}}'s settings. Try again when it's back.").arg("host", &r.host).arg("name", &e.name).en())?;
         for (name, body) in there {
             if crate::prefs::exportable(Path::new(&name)) {
@@ -1563,7 +1563,7 @@ fn check_extras(e: &mut Entry, all: &[Entry], notes: &mut Vec<String>) {
 
 /// A new server for a restore: fresh id, folder and port, with the backup's choices.
 fn new_entry(st: &Shared, m: &Manifest, saved: Option<&Saved>, name: &str, remote: Option<crate::remote::RemoteInfo>, notes: &mut Vec<String>) -> Result<Entry, String> {
-    let client = servers::client(st).ok_or("Set up the game on this computer first: servers are made from it, and their plugins are built with it.")?;
+    let client = servers::client(st).ok_or_else(|| crate::i18n::Msg::new("backup.setUpGameComputer", "Set up the game on this computer first: servers are made from it, and their plugins are built with it.").en())?;
     if client.kind == "crossover" && !Path::new(servers::CROSSOVER_WINE).is_file() {
         return Err(crate::i18n::Msg::new("backup.crossoverIsntInstalledInApplications", "CrossOver isn't installed in Applications. It's needed to run and build servers on a Mac.").en().into());
     }
@@ -1744,7 +1744,7 @@ impl Restore {
         let mut kept = None;
         match &self.target {
             Target::NewLocal(e) => {
-                let base = e.dir.parent().ok_or("That isn't a server folder Loner-Strike can use.")?.join(".base");
+                let base = e.dir.parent().ok_or_else(|| crate::i18n::Msg::new("servers.isntServerFolderLoner", "That isn't a server folder Loner-Strike can use.").en())?.join(".base");
                 job.run(&step("srv-steamcmd"), || servers::ensure_steamcmd(job))?;
                 job.run(&step("srv-download"), || servers::download_hlds(job, &base, &g))?;
                 job.run(&step("srv-copy"), || {
@@ -2696,8 +2696,8 @@ fn restore_bytes(m: &Manifest, parts: &[String]) -> Result<u64, String> {
 }
 
 fn start_restore(st: &Shared, req: RestoreReq) -> Result<Value, String> {
-    let opened = OPENED.lock().unwrap_or_else(|e| e.into_inner()).as_ref().and_then(|m| m.get(&req.file).map(|(_, o)| o.clone())).ok_or("Open the backup again: Loner-Strike lost track of it.")?;
-    let (prefix, m) = opened.sources.get(req.index).cloned().ok_or("That isn't in the backup.")?;
+    let opened = OPENED.lock().unwrap_or_else(|e| e.into_inner()).as_ref().and_then(|m| m.get(&req.file).map(|(_, o)| o.clone())).ok_or_else(|| crate::i18n::Msg::new("backup.openBackupAgainLoner", "Open the backup again: Loner-Strike lost track of it.").en())?;
+    let (prefix, m) = opened.sources.get(req.index).cloned().ok_or_else(|| crate::i18n::Msg::new("backup.isntBackup", "That isn't in the backup.").en())?;
     let parts: Vec<String> = clean_parts(&req.parts).into_iter().filter(|p| m.parts.contains(p)).collect();
     if parts.is_empty() {
         return Err(crate::i18n::Msg::new("backup.pickLeastOnePart", "Pick at least one part to restore.").en().into());
@@ -2731,11 +2731,11 @@ fn start_restore(st: &Shared, req: RestoreReq) -> Result<Value, String> {
     let target = match req.target.as_str() {
         "new-local" => Target::NewLocal(new_entry(st, &m, saved, &name, None, &mut notes)?),
         "new-remote" => {
-            let (_, r) = machines().into_iter().find(|(id, _)| *id == req.machine).ok_or("Pick one of your Linux machines.")?;
+            let (_, r) = machines().into_iter().find(|(id, _)| *id == req.machine).ok_or_else(|| crate::i18n::Msg::new("backup.pickOneYourLinux", "Pick one of your Linux machines.").en())?;
             Target::NewRemote(new_entry(st, &m, saved, &name, Some(r), &mut notes)?)
         }
         "server" => {
-            let e = servers::get(&req.server).filter(|e| e.ready).ok_or("That server isn't there any more, or isn't set up yet.")?;
+            let e = servers::get(&req.server).filter(|e| e.ready).ok_or_else(|| crate::i18n::Msg::new("server.serverIsntMoreIsnt", "That server isn't there any more, or isn't set up yet.").en())?;
             if e.game != m.game {
                 return Err(crate::i18n::Msg::new("backup.backupRunsPickServer", "That backup is for {{game}} and {{name}} runs {{game2}}. Pick a server for the same game.").arg("game", &(setup::game_name(&m.game))).arg("name", &e.name).arg("game2", &(setup::game_name(&e.game))).en());
             }
@@ -2851,8 +2851,8 @@ async fn api_restore_prefs(headers: HeaderMap, Json(req): Json<PrefsReq>) -> Rep
         return forbidden();
     }
     let r = tokio::task::spawn_blocking(move || -> Result<Value, String> {
-        let opened = OPENED.lock().unwrap_or_else(|e| e.into_inner()).as_ref().and_then(|m| m.get(&req.file).map(|(_, o)| o.clone())).ok_or("Open the backup again: Loner-Strike lost track of it.")?;
-        let prefs = opened.prefs.clone().ok_or("That backup has no app preferences.")?;
+        let opened = OPENED.lock().unwrap_or_else(|e| e.into_inner()).as_ref().and_then(|m| m.get(&req.file).map(|(_, o)| o.clone())).ok_or_else(|| crate::i18n::Msg::new("backup.openBackupAgainLoner", "Open the backup again: Loner-Strike lost track of it.").en())?;
+        let prefs = opened.prefs.clone().ok_or_else(|| crate::i18n::Msg::new("backup.backupHasNoApp", "That backup has no app preferences.").en())?;
         Ok(json!({"ok": true, "notes": prefs.apply()}))
     })
     .await

@@ -353,7 +353,7 @@ pub fn announcer_of(game_dir: &std::path::Path) -> &'static str {
 
 /// An announcer's miscstats.ini, with Windows line ends (as AMX Mod X ships it).
 pub fn announcer_ini(res: &std::path::Path, which: &str) -> Result<String, String> {
-    let file = ANNOUNCERS.iter().find(|(id, _)| *id == which).map(|(_, f)| *f).ok_or("Unknown announcer.")?;
+    let file = ANNOUNCERS.iter().find(|(id, _)| *id == which).map(|(_, f)| *f).ok_or_else(|| crate::i18n::Msg::new("setup.core.unknownAnnouncer", "Unknown announcer.").en())?;
     let text = crate::sys::read_latin1(&res.join("plugins").join("configs").join("quake").join(file)).map_err(|e| crate::i18n::Msg::new("setup.core.lonerStrikesFilesAreIncomplete", "Loner-Strike's files are incomplete ({{file}}: {{reason}}).").arg("file", &file).arg("reason", &e).en())?;
     Ok(text.replace("\r\n", "\n").replace('\n', "\r\n"))
 }

@@ -171,10 +171,10 @@ fn read_store() -> Result<Store, String> {
     match std::fs::read_to_string(store_path()) {
         Ok(t) => {
             crate::sys::tighten(&store_path());
-            serde_json::from_str(&t).map_err(|_| "The sharing settings file is damaged.".to_string())
+            serde_json::from_str(&t).map_err(|_| crate::i18n::Msg::new("control.sharingSettingsFileDamaged", "The sharing settings file is damaged.").en())
         }
         Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(Store::default()),
-        Err(e) => Err(format!("Couldn't read the sharing settings ({e}).")),
+        Err(e) => Err(crate::i18n::Msg::new("control.couldntReadSharingSettings", "Couldn't read the sharing settings ({{reason}}).").arg("reason", &e).en()),
     }
 }
 
@@ -185,7 +185,7 @@ fn load() -> Store {
 
 fn save(s: &Store) -> Result<(), String> {
     let _ = std::fs::create_dir_all(crate::sys::app_dir());
-    crate::sys::write_private(&store_path(), serde_json::to_string_pretty(s).unwrap_or_default().as_bytes()).map_err(|e| format!("Couldn't save the sharing settings ({e})."))
+    crate::sys::write_private(&store_path(), serde_json::to_string_pretty(s).unwrap_or_default().as_bytes()).map_err(|e| crate::i18n::Msg::new("control.couldntSaveSharingSettings", "Couldn't save the sharing settings ({{reason}}).").arg("reason", &e).en())
 }
 
 /// Changes the store under its lock.
@@ -269,7 +269,7 @@ fn invite(server: &str, role: Role, steam: &str, by: &str, addresses: Option<Vec
 /// SteamID, one use, a day. `by`: "owner" or the inviting Admin's member id. (id, invite text, expires)
 pub fn invite_for_application(server: &str, steam: &str, by: &str, app: u64) -> Result<(String, String, u64), String> {
     if !crate::admins::valid_steamid(&steam.trim().to_uppercase()) {
-        return Err("The applicant's SteamID isn't one an invite can carry.".into());
+        return Err(crate::i18n::Msg::new("control.applicantsSteamIDIsntOne", "The applicant's SteamID isn't one an invite can carry.").en().into());
     }
     let (id, text) = invite_with(server, Role::Moderator, steam, by, None, app)?;
     Ok((id, text, now() + INVITE_HOURS * 3600))
@@ -289,10 +289,10 @@ pub fn cancel_application_invites(server: &str, app: u64) {
 }
 
 fn invite_with(server: &str, role: Role, steam: &str, by: &str, addresses: Option<Vec<String>>, app: u64) -> Result<(String, String), String> {
-    let e = crate::servers::get(server).filter(|e| e.ready).ok_or("That server isn't set up.")?;
+    let e = crate::servers::get(server).filter(|e| e.ready).ok_or_else(|| crate::i18n::Msg::new("roles.serverIsntSetUp", "That server isn't set up.").en())?;
     let steam = steam.trim().to_uppercase();
     if !steam.is_empty() && !crate::admins::valid_steamid(&steam) {
-        return Err("That isn't a SteamID. It looks like STEAM_0:1:12345.".into());
+        return Err(crate::i18n::Msg::new("control.isntSteamIDLooksLike", "That isn't a SteamID. It looks like STEAM_0:1:12345.").en().into());
     }
     let fingerprint = tls::fingerprint()?;
     let secret = random_hex(16);
@@ -301,16 +301,16 @@ fn invite_with(server: &str, role: Role, steam: &str, by: &str, addresses: Optio
         if let Some(a) = addresses {
             let a: Vec<String> = a.into_iter().map(|x| x.trim().to_string()).filter(|x| !x.is_empty() && x.len() <= 253).take(8).collect();
             if a.iter().any(|x| !x.starts_with("https://") && (x.matches(':').count() > 1 || x.starts_with('['))) {
-                return Err("IPv6 addresses can't be used for sharing yet. Use an IPv4 address, a host name or a tunnel's https:// address.".into());
+                return Err(crate::i18n::Msg::new("control.ipv6AddressesCantUsed", "IPv6 addresses can't be used for sharing yet. Use an IPv4 address, a host name or a tunnel's https:// address.").en().into());
             }
             s.addresses = a;
         }
         if s.addresses.is_empty() {
-            return Err("Say where friends reach this computer first.".into());
+            return Err(crate::i18n::Msg::new("control.sayWhereFriendsReach", "Say where friends reach this computer first.").en().into());
         }
         s.invites.retain(|i| i.expires > now());
         if s.invites.iter().filter(|i| i.server == server).count() >= MAX_INVITES {
-            return Err(format!("There are already {MAX_INVITES} unused invites for this server. Wait for them to be used or run out (a day)."));
+            return Err(crate::i18n::Msg::new("control.thereAreAlreadyUnused", "There are already {{max}} unused invites for this server. Wait for them to be used or run out (a day).").arg("max", &MAX_INVITES).en());
         }
         s.invites.push(Invite { id: id.clone(), code: sha(&secret), role, server: server.into(), steam: steam.clone(), expires: now() + INVITE_HOURS * 3600, by: by.into(), app });
         Ok((s.addresses.clone(), s.port.unwrap_or(DEFAULT_PORT)))
@@ -325,9 +325,9 @@ fn redeem(secret: &str, name: &str) -> Result<(Member, String), String> {
     let key = random_hex(32);
     let m = edit(|s| {
         let code = sha(secret.trim());
-        let i = s.invites.iter().position(|i| i.code == code && i.expires > now()).ok_or("That invite doesn't work any more. Ask for a new one.")?;
+        let i = s.invites.iter().position(|i| i.code == code && i.expires > now()).ok_or_else(|| crate::i18n::Msg::new("control.inviteDoesntWorkAny", "That invite doesn't work any more. Ask for a new one.").en())?;
         if crate::servers::get(&s.invites[i].server).is_none() {
-            return Err("That server isn't there any more.".into());
+            return Err(crate::i18n::Msg::new("crashes.serverIsntMore", "That server isn't there any more.").en().into());
         }
         let inv = s.invites.remove(i);
         let m = Member {
@@ -545,14 +545,14 @@ fn undone() -> Vec<String> {
 /// this app's own window listener, like the owner doing it by hand.
 fn undo(st: &Shared, server: &str, key: &str) -> Result<(), String> {
     let _one = UNDOING.lock().unwrap_or_else(|e| e.into_inner());
-    let t = std::fs::read_to_string(log_dir().join(format!("{server}.jsonl"))).map_err(|_| "There's nothing to undo.")?;
-    let e = t.lines().filter_map(|l| serde_json::from_str::<Value>(l).ok()).rev().find(|e| entry_key(e) == key).ok_or("That change isn't in the log any more.")?;
+    let t = std::fs::read_to_string(log_dir().join(format!("{server}.jsonl"))).map_err(|_| crate::i18n::Msg::new("control.theresNothingUndo", "There's nothing to undo.").en())?;
+    let e = t.lines().filter_map(|l| serde_json::from_str::<Value>(l).ok()).rev().find(|e| entry_key(e) == key).ok_or_else(|| crate::i18n::Msg::new("control.changeIsntLogAny", "That change isn't in the log any more.").en())?;
     if undone().iter().any(|k| k == key) {
-        return Err("That's already undone.".into());
+        return Err(crate::i18n::Msg::new("control.thatsAlreadyUndone", "That's already undone.").en().into());
     }
-    let path = e["undo"]["path"].as_str().ok_or("That change can't be undone.")?.to_string();
+    let path = e["undo"]["path"].as_str().ok_or_else(|| crate::i18n::Msg::new("control.changeCantUndone", "That change can't be undone.").en())?.to_string();
     let body = e["undo"]["body"].clone();
-    let host = st.hosts.read().unwrap().first().cloned().ok_or("Loner-Strike isn't listening.")?;
+    let host = st.hosts.read().unwrap().first().cloned().ok_or_else(|| crate::i18n::Msg::new("control.lonerStrikeIsntListening", "Loner-Strike isn't listening.").en())?;
     let r: Value = crate::sys::http()
         .post(format!("http://{host}{path}"))
         .header("host", &host)
@@ -562,7 +562,7 @@ fn undo(st: &Shared, server: &str, key: &str) -> Result<(), String> {
         .json(&body)
         .send()
         .and_then(|r| r.json())
-        .map_err(|e| format!("Couldn't undo it ({e})."))?;
+        .map_err(|e| crate::i18n::Msg::new("control.couldntUndo", "Couldn't undo it ({{reason}}).").arg("reason", &e).en())?;
     if let Some(err) = r["error"].as_str() {
         return Err(err.to_string());
     }
@@ -839,10 +839,10 @@ fn server_view(st: &Shared, e: &crate::servers::Entry) -> Result<Value, String> 
 fn server_invite(st: &Shared, e: &crate::servers::Entry, role: Role, steam: &str) -> Result<Value, String> {
     let steam = steam.trim().to_uppercase();
     if !steam.is_empty() && !crate::admins::valid_steamid(&steam) {
-        return Err("That isn't a SteamID. It looks like STEAM_0:1:12345.".into());
+        return Err(crate::i18n::Msg::new("control.isntSteamIDLooksLike", "That isn't a SteamID. It looks like STEAM_0:1:12345.").en().into());
     }
     if agent::url(e).is_none() {
-        return Err("Helpers reach a Linux server through its status service. Set it up first in the server's Website, downloads & Discord tab.".into());
+        return Err(crate::i18n::Msg::new("roles.helpersReachLinuxServer", "Helpers reach a Linux server through its status service. Set it up first in the server's Website, downloads & Discord tab.").en().into());
     }
     agent::ensure(e, &crate::setup_api::resources_for(st)?)?;
     let mut args = vec!["invite", "--role", if role == Role::Admin { "admin" } else { "moderator" }];
@@ -850,7 +850,7 @@ fn server_invite(st: &Shared, e: &crate::servers::Entry, role: Role, steam: &str
         args.extend(["--steam", steam.as_str()]);
     }
     let v = agent::cli(e, &args)?;
-    let text = v["invite"].as_str().filter(|t| decode_invite(t).is_some()).ok_or("Shared control on the server made an invite that doesn't work. Try again.")?;
+    let text = v["invite"].as_str().filter(|t| decode_invite(t).is_some()).ok_or_else(|| crate::i18n::Msg::new("roles.sharedControlServerMade", "Shared control on the server made an invite that doesn't work. Try again.").en())?;
     Ok(json!({"ok": true, "invite": text, "id": v["id"]}))
 }
 
@@ -902,7 +902,7 @@ fn forbidden() -> Reply {
 }
 
 async fn blocking(f: impl FnOnce() -> Result<Value, String> + Send + 'static) -> Reply {
-    answer(tokio::task::spawn_blocking(f).await.unwrap_or_else(|_| Err("Loner-Strike hit an internal error. Try again.".into())))
+    answer(tokio::task::spawn_blocking(f).await.unwrap_or_else(|_| Err(crate::i18n::Msg::new("browser.lonerStrikeHitAnInternal", "Loner-Strike hit an internal error. Try again.").en().into())))
 }
 
 fn member_view(m: &Member) -> Value {
@@ -944,7 +944,7 @@ async fn api_invite(State(st): State<Shared>, UrlPath(id): UrlPath<String>, head
     if !from_panel(&headers) || on.is_none() {
         return forbidden();
     }
-    let Some(role) = Role::parse(&req.role) else { return answer(Err("Pick Admin or Moderator.".into())) };
+    let Some(role) = Role::parse(&req.role) else { return answer(Err(crate::i18n::Msg::new("control.pickAdminModerator", "Pick Admin or Moderator.").en().into())) };
     // a Linux server: the invite is the server's own (its shared control service makes it)
     if let Some(e) = on_server(&id) {
         return blocking(move || server_invite(&st, &e, role, &req.steam)).await;
@@ -973,7 +973,7 @@ async fn api_member(UrlPath(mid): UrlPath<String>, headers: HeaderMap, on: Optio
     if !from_panel(&headers) || on.is_none() {
         return forbidden();
     }
-    let Some(role) = Role::parse(&req.role) else { return answer(Err("Pick Admin or Moderator.".into())) };
+    let Some(role) = Role::parse(&req.role) else { return answer(Err(crate::i18n::Msg::new("control.pickAdminModerator", "Pick Admin or Moderator.").en().into())) };
     blocking(move || {
         // someone kept on the server itself (not in this app's list)
         if let Some(e) = req.server.as_deref().filter(|_| !is_local_member(&mid)).and_then(on_server) {
@@ -1016,7 +1016,7 @@ async fn api_remove(UrlPath(mid): UrlPath<String>, headers: HeaderMap, on: Optio
 /// service too (the Discord role goes).
 pub fn remove_member(mid: &str) -> Result<Value, String> {
     edit(|s| {
-        let i = s.members.iter().position(|m| m.id == *mid).ok_or("They don't have access any more.")?;
+        let i = s.members.iter().position(|m| m.id == *mid).ok_or_else(|| crate::i18n::Msg::new("control.theyDontHaveAccess", "They don't have access any more.").en())?;
         // invites they made, and the people who came in through them (an Admin's
         // Moderators), end with them
         s.invites.retain(|inv| inv.by != *mid);
@@ -1061,7 +1061,7 @@ struct RedeemReq {
 /// A friend's app accepting an invite (the sharing listener, no key yet).
 async fn api_redeem(Json(req): Json<RedeemReq>) -> Reply {
     if !same_series(&req.version, VERSION) {
-        return answer(Err(format!("Both of you need the same Loner-Strike version (the first two numbers) to share a server. The owner has {VERSION}.")));
+        return answer(Err(crate::i18n::Msg::new("control.bothYouNeedSame", "Both of you need the same Loner-Strike version (the first two numbers) to share a server. The owner has {{version}}.").arg("version", &VERSION).en()));
     }
     blocking(move || {
         let (m, key) = redeem(&req.invite, &req.name)?;
@@ -1168,7 +1168,7 @@ async fn api_helper_console(helper: Option<Extension<Helper>>, Json(req): Json<C
         }
         let e = crate::servers::get(&m.server).ok_or("That server isn't there any more.")?;
         let rcon = e.rcon().ok_or("The server isn't set up yet.")?;
-        rcon.send(req.command.trim()).map(|out| json!({"reply": out})).map_err(|_| "The server didn't answer. Check that it's running.".to_string())
+        rcon.send(req.command.trim()).map(|out| json!({"reply": out})).map_err(|_| crate::i18n::Msg::new("consolehints.theServerDidntAnswerCheck", "The server didn't answer. Check that it's running.").en())
     })
     .await
 }
@@ -1260,7 +1260,7 @@ async fn api_shared_join(State(st): State<Shared>, UrlPath(id): UrlPath<String>,
             return Err(e.to_string());
         }
         if status != 200 {
-            return Err("The owner's Loner-Strike refused.".into());
+            return Err(crate::i18n::Msg::new("control.ownersLonerStrikeRefused", "The owner's Loner-Strike refused.").en().into());
         }
         // the owner's public address for it, else the host this app reaches the owner's
         // app at with the game's port (a tunnel's name carries no game traffic)
@@ -1274,11 +1274,11 @@ async fn api_shared_join(State(st): State<Shared>, UrlPath(id): UrlPath<String>,
         let address = address.as_str();
         // only an address and a plain password reach the game's command line
         if address.starts_with('-') || !address.chars().all(|c| c.is_ascii_alphanumeric() || ".:-".contains(c)) {
-            return Err("The owner's Loner-Strike sent an address that isn't one.".into());
+            return Err(crate::i18n::Msg::new("control.ownersLonerStrikeSent", "The owner's Loner-Strike sent an address that isn't one.").en().into());
         }
         let pw = v["password"].as_str().map(String::from).filter(|p| !p.is_empty());
         if pw.as_deref().is_some_and(|p| p.starts_with('-') || !p.chars().all(|c| c.is_ascii_alphanumeric() || "_-".contains(c))) {
-            return Err("The owner's Loner-Strike sent a password the game can't use.".into());
+            return Err(crate::i18n::Msg::new("control.ownersLonerStrikeSent2", "The owner's Loner-Strike sent a password the game can't use.").en().into());
         }
         crate::servers::launch_join(&st, v["game"].as_str().unwrap_or("cstrike"), address, pw, v["unlisted"].as_bool().unwrap_or(false), restart, true)
     })
@@ -1300,7 +1300,7 @@ async fn api_cancel_invite(UrlPath(iid): UrlPath<String>, headers: HeaderMap, on
             let n = s.invites.len();
             s.invites.retain(|i| i.id.is_empty() || i.id != iid);
             if s.invites.len() == n {
-                return Err("That invite was already used, canceled or ran out.".into());
+                return Err(crate::i18n::Msg::new("control.inviteWasAlreadyUsed", "That invite was already used, canceled or ran out.").en().into());
             }
             Ok(json!({"ok": true}))
         });
@@ -1357,7 +1357,7 @@ async fn api_open_port(headers: HeaderMap, on: Option<Extension<OnComputer>>) ->
         let port = port();
         let (ip, shared) = crate::connect::open_tcp(port)?;
         if shared {
-            return Err(format!("Your router's internet address ({ip}) is shared with others by your internet provider (CGNAT), so friends can't reach it from outside. Use a virtual LAN or a tunnel instead."));
+            return Err(crate::i18n::Msg::new("control.yourRoutersInternetAddress", "Your router's internet address ({{ip}}) is shared with others by your internet provider (CGNAT), so friends can't reach it from outside. Use a virtual LAN or a tunnel instead.").arg("ip", &ip).en());
         }
         let first = UPNP.lock().unwrap_or_else(|e| e.into_inner()).replace(port).is_none();
         if first {
@@ -1379,7 +1379,7 @@ async fn api_port(State(st): State<Shared>, headers: HeaderMap, on: Option<Exten
         return forbidden();
     }
     if req.port < 1024 || (27015..=27020).contains(&req.port) {
-        return answer(Err("Pick a port from 1024 to 65535 that isn't a game port (27015 to 27020).".into()));
+        return answer(Err(crate::i18n::Msg::new("control.pickPort102465535", "Pick a port from 1024 to 65535 that isn't a game port (27015 to 27020).").en().into()));
     }
     if req.port == port() {
         return answer(Ok(json!({"ok": true, "port": req.port})));
@@ -1610,20 +1610,20 @@ pub mod tls {
         match std::fs::read_to_string(path()) {
             Ok(t) => {
                 crate::sys::tighten(&path());
-                let k = serde_json::from_str::<Kept>(&t).map_err(|_| "The sharing certificate file is damaged.".to_string())?;
+                let k = serde_json::from_str::<Kept>(&t).map_err(|_| crate::i18n::Msg::new("control.sharingCertificateFileDamaged", "The sharing certificate file is damaged.").en())?;
                 return match (b64.decode(&k.cert), b64.decode(&k.key)) {
                     (Ok(c), Ok(k)) => Ok((c, k)),
-                    _ => Err("The sharing certificate file is damaged.".into()),
+                    _ => Err(crate::i18n::Msg::new("control.sharingCertificateFileDamaged", "The sharing certificate file is damaged.").en().into()),
                 };
             }
             Err(e) if e.kind() == std::io::ErrorKind::NotFound => {}
-            Err(e) => return Err(format!("Couldn't read the sharing certificate ({e}).")),
+            Err(e) => return Err(crate::i18n::Msg::new("control.couldntReadSharingCertificate", "Couldn't read the sharing certificate ({{reason}}).").arg("reason", &e).en()),
         }
-        let made = rcgen::generate_simple_self_signed(vec!["loner-strike".to_string()]).map_err(|e| format!("Couldn't make the sharing certificate ({e})."))?;
+        let made = rcgen::generate_simple_self_signed(vec!["loner-strike".to_string()]).map_err(|e| crate::i18n::Msg::new("control.couldntMakeSharingCertificate", "Couldn't make the sharing certificate ({{reason}}).").arg("reason", &e).en())?;
         let (cert, key) = (made.cert.der().to_vec(), made.key_pair.serialize_der());
         let kept = Kept { cert: b64.encode(&cert), key: b64.encode(&key) };
         let _ = std::fs::create_dir_all(crate::sys::app_dir());
-        crate::sys::write_private(&path(), serde_json::to_string(&kept).unwrap_or_default().as_bytes()).map_err(|e| format!("Couldn't save the sharing certificate ({e})."))?;
+        crate::sys::write_private(&path(), serde_json::to_string(&kept).unwrap_or_default().as_bytes()).map_err(|e| crate::i18n::Msg::new("control.couldntSaveSharingCertificate", "Couldn't save the sharing certificate ({{reason}}).").arg("reason", &e).en())?;
         Ok((cert, key))
     }
 
@@ -1641,7 +1641,7 @@ pub mod tls {
             .map_err(|e| e.to_string())?
             .with_no_client_auth()
             .with_single_cert(vec![CertificateDer::from(cert)], PrivateKeyDer::Pkcs8(PrivatePkcs8KeyDer::from(key)))
-            .map_err(|e| format!("The sharing certificate is damaged ({e})."))?;
+            .map_err(|e| crate::i18n::Msg::new("control.sharingCertificateDamaged", "The sharing certificate is damaged ({{reason}}).").arg("reason", &e).en())?;
         Ok(Arc::new(config))
     }
 }

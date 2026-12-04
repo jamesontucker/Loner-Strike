@@ -138,7 +138,7 @@ pub fn limiting_modes(server_game: &Path) -> Vec<Value> {
 /// tenth of each row; or its cfg's ls_creature_precache list (the rest of the cfg as it is).
 /// Returns the types added (none: nothing written).
 pub fn add_to_mode(server_game: &Path, mode: &str, types: &[String]) -> Result<Vec<String>, String> {
-    let m = limiting_modes(server_game).into_iter().find(|m| m["id"] == mode).ok_or("That mode on the server loads every type already.")?;
+    let m = limiting_modes(server_game).into_iter().find(|m| m["id"] == mode).ok_or_else(|| crate::i18n::Msg::new("tools.creaturesend.modeServerLoadsEvery", "That mode on the server loads every type already.").en())?;
     // (in the mode's own order: a cfg list keeps its order)
     let have: Vec<String> = m["types"].as_array().into_iter().flatten().filter_map(|t| t.as_str().map(String::from)).collect();
     let add: Vec<String> = types.iter().map(|t| t.to_ascii_lowercase()).filter(|t| !have.contains(t)).collect::<BTreeSet<_>>().into_iter().collect();

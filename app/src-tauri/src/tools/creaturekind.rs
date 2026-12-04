@@ -97,7 +97,7 @@ pub fn build_package(hl: &Path, game: &str, lib: &Path, name: &str, req: &Creatu
     }
     // named under your GameBanana member id ("gb<id>.<type>"): nobody else can publish under it
     let member = if req.publish.member > 0 { req.publish.member } else { super::community::known_member() };
-    let ns = cp::namespace_of(member).ok_or("Add your GameBanana profile link: your creatures are named for your GameBanana account.")?;
+    let ns = cp::namespace_of(member).ok_or_else(|| crate::i18n::Msg::new("tools.creaturekind.addYourGameBananaProfile", "Add your GameBanana profile link: your creatures are named for your GameBanana account.").en())?;
     let pack = cp::pack_types(hl, game, std::slice::from_ref(&n), &ns)?;
     if pack.is_empty() {
         return Err(format!("{n} couldn't be packed."));
@@ -192,7 +192,7 @@ pub fn install(game_dir: &Path, src: &Path, namespace: &str, mut note: Installed
     if let Some(why) = package_refusal(&Item { kind: Kind::Creature, ..Default::default() }, &names) {
         return Err(why);
     }
-    let (_, text) = cp::find_pack(src).ok_or("This download has no creature in it (creatures/creatures.ini).")?;
+    let (_, text) = cp::find_pack(src).ok_or_else(|| crate::i18n::Msg::new("tools.creaturekind.downloadHasNoCreature", "This download has no creature in it (creatures/creatures.ini).").en())?;
     let done = cp::install_pack(game_dir, &note.key(), &text, Some(src), namespace)?;
     note.installed = now();
     note.pending = 0;

@@ -899,7 +899,7 @@ pub struct Comment {
 
 /// Reads a graph file: the JSON, then its schema and version.
 pub fn parse(text: &str) -> Result<Graph, String> {
-    let v: Value = serde_json::from_str(text).map_err(|e| format!("That isn't a graph file ({e})."))?;
+    let v: Value = serde_json::from_str(text).map_err(|e| crate::i18n::Msg::new("tools.studio.graph.isntGraphFile", "That isn't a graph file ({{reason}}).").arg("reason", &e).en())?;
     from_value(v)
 }
 
@@ -907,12 +907,12 @@ pub fn parse(text: &str) -> Result<Graph, String> {
 /// files are read as version 3: everything they lack starts empty.
 pub fn from_value(v: Value) -> Result<Graph, String> {
     if v.get("schema").and_then(Value::as_str) != Some(SCHEMA) {
-        return Err("That isn't a Game Mode Studio graph.".into());
+        return Err(crate::i18n::Msg::new("tools.studio.graph.isntGameModeStudio", "That isn't a Game Mode Studio graph.").en().into());
     }
     match v.get("version").and_then(Value::as_u64) {
         Some(n) if (1..=VERSION as u64).contains(&n) => {}
-        Some(n) if n > VERSION as u64 => return Err(format!("That graph was made by a newer Loner-Strike (graph version {n}). Update the app to open it.")),
-        _ => return Err("That graph's version isn't one this app knows.".into()),
+        Some(n) if n > VERSION as u64 => return Err(crate::i18n::Msg::new("tools.studio.graph.graphWasMadeNewer", "That graph was made by a newer Loner-Strike (graph version {{version}}). Update the app to open it.").arg("version", &n).en()),
+        _ => return Err(crate::i18n::Msg::new("tools.studio.graph.graphsVersionIsntOne", "That graph's version isn't one this app knows.").en().into()),
     }
     let mut v = v;
     migrate(&mut v);
@@ -924,7 +924,7 @@ pub fn from_value(v: Value) -> Result<Graph, String> {
             ty("from", true).as_deref() == Some("struct:ls_transform") || ty("to", false).as_deref() == Some("struct:ls_transform")
         })
     });
-    let mut g: Graph = serde_json::from_value(v).map_err(|e| format!("That graph file is damaged ({e})."))?;
+    let mut g: Graph = serde_json::from_value(v).map_err(|e| crate::i18n::Msg::new("tools.studio.graph.graphFileDamaged", "That graph file is damaged ({{reason}}).").arg("reason", &e).en())?;
     g.version = VERSION;
     proj_spawn_pins(&mut g);
     vol_spawn_pins(&mut g);
@@ -2145,7 +2145,7 @@ pub fn validate_core(g: &Graph) -> Vec<Problem> {
                 "var" => {
                     let chosen = sval.and_then(|id| v.vars.get(id));
                     match chosen {
-                        None => Err(format!("Pick a variable for {} in its Details (no variable yet? the + next to Variables, in the My mode panel on the left).", def.title)),
+                        None => Err(crate::i18n::Msg::new("tools.studio.graph.pickVariableDetailsNo", "Pick a variable for {{title}} in its Details (no variable yet? the + next to Variables, in the My mode panel on the left).").arg("title", &def.title).en()),
                         Some(x) if prm.var_type.as_deref().is_some_and(|t| !(t == x.ty || (t == "struct" && x.ty.starts_with("struct:")) || (t == "array" && x.ty.starts_with("array<")))) => {
                             Err(format!("{} needs a {} variable.", def.title, prm.var_type.as_deref().unwrap_or("")))
                         }
@@ -2155,45 +2155,45 @@ pub fn validate_core(g: &Graph) -> Vec<Problem> {
                 }
                 "func" => match sval.and_then(|id| v.defs.get(id).map(|d| d.kind.as_str())) {
                     Some("func.define") => Ok(()),
-                    _ => Err("Pick which Function to call (add a Function node first).".into()),
+                    _ => Err(crate::i18n::Msg::new("tools.studio.graph.pickWhichFunctionCall", "Pick which Function to call (add a Function node first).").en().into()),
                 },
                 "fn" => match sval.and_then(|id| v.funcs.get(id)) {
-                    None => Err("Pick which Function to call.".into()),
+                    None => Err(crate::i18n::Msg::new("tools.studio.graph.pickWhichFunctionCall2", "Pick which Function to call.").en().into()),
                     Some(f) if def.kind == "fn.call_pure" && !f.pure => Err(format!("\u{201c}{}\u{201d} isn't a pure Function: call it with flow.", short(&f.name))),
                     Some(f) if def.kind != "fn.call_pure" && f.pure => Err(format!("\u{201c}{}\u{201d} is a pure Function: it has no flow pins.", short(&f.name))),
                     _ => Ok(()),
                 },
                 "macro" => match sval.and_then(|id| v.macros.get(id)) {
-                    None => Err("Pick which Macro to use.".into()),
+                    None => Err(crate::i18n::Msg::new("tools.studio.graph.pickWhichMacroUse", "Pick which Macro to use.").en().into()),
                     _ => Ok(()),
                 },
                 "table" => match sval.and_then(|id| g.data_tables.iter().find(|t| t.id == id)) {
-                    None => Err(format!("Pick a data table for {} in its Details: New data table…, or the + next to Data tables in the My mode panel on the left.", def.title)),
+                    None => Err(crate::i18n::Msg::new("tools.studio.graph.pickDataTableDetails", "Pick a data table for {{title}} in its Details: New data table…, or the + next to Data tables in the My mode panel on the left.").arg("title", &def.title).en()),
                     _ => Ok(()),
                 },
                 "column" => match super::tables::table_of(&g.data_tables, n).map(|(_, t)| t.col(sval.unwrap_or("")).is_some()) {
-                    Some(false) => Err(format!("Pick a column for {}.", def.title)),
+                    Some(false) => Err(crate::i18n::Msg::new("tools.studio.graph.pickColumn", "Pick a column for {{title}}.").arg("title", &def.title).en()),
                     _ => Ok(()),
                 },
                 "tline" => match sval.and_then(|id| g.timelines.iter().find(|t| t.id == id)) {
-                    None => Err(format!("Pick a Timeline for {} in its Details (no Timeline yet? the + next to Timelines, in the My mode panel on the left).", def.title)),
+                    None => Err(crate::i18n::Msg::new("tools.studio.graph.pickTimelineDetailsNo", "Pick a Timeline for {{title}} in its Details (no Timeline yet? the + next to Timelines, in the My mode panel on the left).").arg("title", &def.title).en()),
                     _ => Ok(()),
                 },
                 "cevent" => match sval.and_then(|id| g.custom_events.iter().find(|c| c.id == id)) {
-                    None => Err(format!("Pick a Custom Event for {} in its Details (no Custom Event yet? the + next to Custom events, in the My mode panel on the left).", def.title)),
+                    None => Err(crate::i18n::Msg::new("tools.studio.graph.pickCustomEventDetails", "Pick a Custom Event for {{title}} in its Details (no Custom Event yet? the + next to Custom events, in the My mode panel on the left).").arg("title", &def.title).en()),
                     Some(c) if def.kind == "timer.by_event" && !c.inputs.is_empty() => Err(format!("\u{201c}{}\u{201d} has inputs: a timer can only run a Custom Event without any (call it from a Delay instead).", short(&c.name))),
                     _ => Ok(()),
                 },
                 "marker" => match sval {
                     Some(id) if g.markers.iter().any(|m| m.id == id) => Ok(()),
-                    _ => Err(format!("Pick a map marker for {} (add one under Map markers).", def.title)),
+                    _ => Err(crate::i18n::Msg::new("tools.studio.graph.pickMapMarkerAdd", "Pick a map marker for {{title}} (add one under Map markers).").arg("title", &def.title).en()),
                 },
                 "struct" => match sval.and_then(|id| v.structs.get(id)) {
-                    None => Err(format!("Pick a struct for {} in its Details: New struct…, or the + next to Structs in the My mode panel on the left.", def.title)),
+                    None => Err(crate::i18n::Msg::new("tools.studio.graph.pickStructDetailsNew", "Pick a struct for {{title}} in its Details: New struct…, or the + next to Structs in the My mode panel on the left.").arg("title", &def.title).en()),
                     _ => Ok(()),
                 },
                 "enum" => match sval.and_then(|id| v.enums.get(id)) {
-                    None => Err(format!("Pick an enum for {} in its Details: New enum…, or the + next to Enums in the My mode panel on the left.", def.title)),
+                    None => Err(crate::i18n::Msg::new("tools.studio.graph.pickEnumDetailsNew", "Pick an enum for {{title}} in its Details: New enum…, or the + next to Enums in the My mode panel on the left.").arg("title", &def.title).en()),
                     _ => Ok(()),
                 },
                 "type" => match sval {
@@ -2201,19 +2201,19 @@ pub fn validate_core(g: &Graph) -> Vec<Problem> {
                     _ => Err(format!("{}: pick what kind of value it holds.", def.title)),
                 },
                 "field" => match v.field_of(&n.id) {
-                    None => Err(format!("Pick which field {} sets.", def.title)),
+                    None => Err(crate::i18n::Msg::new("tools.studio.graph.pickWhichFieldSets", "Pick which field {{title}} sets.").arg("title", &def.title).en()),
                     _ => Ok(()),
                 },
                 "enumvalue" => {
                     let count = v.enum_of(&n.id).map_or(0, |e| e.values.len());
                     match param(n, def, &prm.id).and_then(Value::as_f64) {
                         Some(x) if x.fract() == 0.0 && x >= 0.0 && (x as usize) < count => Ok(()),
-                        _ => Err(format!("Pick one of the enum's values for {}.", def.title)),
+                        _ => Err(crate::i18n::Msg::new("tools.studio.graph.pickOneEnumsValues", "Pick one of the enum's values for {{title}}.").arg("title", &def.title).en()),
                     }
                 }
                 "timer" => match sval.and_then(|id| v.defs.get(id).map(|d| d.kind.as_str())) {
                     Some("timer.delay" | "timer.repeat" | "timer.countdown" | "timer.retrigger") => Ok(()),
-                    _ => Err("Pick which timer to stop.".into()),
+                    _ => Err(crate::i18n::Msg::new("tools.studio.graph.pickWhichTimerStop", "Pick which timer to stop.").en().into()),
                 },
                 "varvalue" => match (val, v.var_of(&n.id)) {
                     (Some(x), Some(var)) if !(x.is_string() && x.as_str() == Some("")) && !default_fits(g, &var.ty, x) => Err(format!("{} doesn't fit the variable \u{201c}{}\u{201d}.", prm.label, short(&var.name))),
@@ -2925,7 +2925,7 @@ pub fn check_param(def: &ParamDef, v: &Value) -> Result<(), String> {
         },
         "choice" => match v.as_str() {
             Some(s) if def.choices.iter().any(|(k, _)| k == s) => Ok(()),
-            _ => Err(format!("Pick one of the choices for {}.", def.label)),
+            _ => Err(crate::i18n::Msg::new("tools.studio.graph.pickOneChoices", "Pick one of the choices for {{label}}.").arg("label", &def.label).en()),
         },
         "number" => match v.as_f64() {
             Some(n) if n.is_finite() && n.abs() <= NUMBER_LIMIT && def.min.map_or(true, |m| n >= m) && def.max.map_or(true, |m| n <= m) => Ok(()),

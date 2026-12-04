@@ -693,7 +693,7 @@ fn clean_key(k: &str) -> Option<String> {
 
 /// Records (or clears) "permission granted" with a note, or a typed credit for an unknown file.
 pub fn note(app: &Path, key: &str, granted: bool, note: &str, authors: Vec<Author>, page: &str) -> Result<Value, String> {
-    let key = clean_key(key).ok_or("That isn't a page or a file to note.")?;
+    let key = clean_key(key).ok_or_else(|| crate::i18n::Msg::new("tools.credits.isntPageFileNote", "That isn't a page or a file to note.").en())?;
     let note = one_line(note, 300);
     if granted && note.is_empty() {
         return Err(crate::i18n::Msg::new("tools.credits.sayHowYouGotPermission", "Say how you got permission (who said yes, where, when).").en().into());

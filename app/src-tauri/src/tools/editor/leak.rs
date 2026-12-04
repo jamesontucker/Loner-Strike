@@ -173,16 +173,16 @@ async fn api_load(State(st): State<Shared>, Extension(ed): Extension<Ed>, h: Hea
         let Some(path) = picked else { return Ok(json!({"cancelled": true})) };
         let ext = path.extension().and_then(|e| e.to_str()).map(str::to_ascii_lowercase).unwrap_or_default();
         if ext != "lin" && ext != "pts" {
-            return Err("Pick a leak line: the compiler's .lin or .pts file, next to the map it compiled.".into());
+            return Err(crate::i18n::Msg::new("tools.editor.leak.pickLeakLineCompilers", "Pick a leak line: the compiler's .lin or .pts file, next to the map it compiled.").en().into());
         }
-        let meta = std::fs::metadata(&path).map_err(|e| format!("That file can't be read ({e})."))?;
+        let meta = std::fs::metadata(&path).map_err(|e| crate::i18n::Msg::new("tools.editor.leak.fileCantRead", "That file can't be read ({{reason}}).").arg("reason", &e).en())?;
         if !meta.is_file() || meta.len() > MAX_POINTFILE {
-            return Err("That pointfile is too big to be a leak line.".into());
+            return Err(crate::i18n::Msg::new("tools.editor.leak.pointfileTooBigLeak", "That pointfile is too big to be a leak line.").en().into());
         }
-        let text = String::from_utf8_lossy(&std::fs::read(&path).map_err(|e| format!("That file can't be read ({e})."))?).to_string();
+        let text = String::from_utf8_lossy(&std::fs::read(&path).map_err(|e| crate::i18n::Msg::new("tools.editor.leak.fileCantRead", "That file can't be read ({{reason}}).").arg("reason", &e).en())?).to_string();
         let points = if ext == "lin" { crate::tools::compile::parse_lin(&text) } else { crate::tools::compile::parse_pts(&text) };
         if points.len() < 2 {
-            return Err("There's no leak line in that file.".into());
+            return Err(crate::i18n::Msg::new("tools.editor.leak.theresNoLeakLine", "There's no leak line in that file.").en().into());
         }
         let name = path.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
         set(Some(Leak { points, pointfile: name, from: "file" }));

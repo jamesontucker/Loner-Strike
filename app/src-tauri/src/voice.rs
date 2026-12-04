@@ -288,7 +288,7 @@ pub fn remove_sh(id: &str) -> String {
 
 /// Voice on or off for a server on a Linux machine.
 fn remote_apply(e: &Entry, on: bool, res: &std::path::Path) -> Result<(), String> {
-    let r = e.remote.as_ref().ok_or("That server is on this computer.")?;
+    let r = e.remote.as_ref().ok_or_else(|| crate::i18n::Msg::new("servers.serverComputer", "That server is on this computer.").en())?;
     if on {
         let (sha, bytes) = shipped(res, RES)?;
         send_program(r, BIN, &sha, &bytes)?;

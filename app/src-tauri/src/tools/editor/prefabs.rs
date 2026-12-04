@@ -84,12 +84,12 @@ pub fn list(dir: &Path) -> Value {
 pub fn load(dir: &Path, id: &str) -> Result<(MapDocument, PrefabMeta), String> {
     // P5: "uid:<uuid>": by the prefab's permanent id (a placed group's prefab, a package)
     if let Some(u) = id.strip_prefix("uid:") {
-        return load(dir, &id_of_uid(dir, u).ok_or("That prefab isn't in your library any more.")?);
+        return load(dir, &id_of_uid(dir, u).ok_or_else(|| crate::i18n::Msg::new("tools.editor.prefabs.prefabIsntYourLibrary", "That prefab isn't in your library any more.").en())?);
     }
     if let Some(b) = id.strip_prefix(BUILTIN) {
         return prefab::builtins().into_iter().find(|(i, _, _)| *i == b).map(|(_, m, f)| (f, m)).ok_or_else(|| crate::i18n::Msg::new("tools.editor.prefabs.prefabIsntMore", "That prefab isn't there any more.").en());
     }
-    let own = id.strip_prefix(MINE).filter(|x| prefab::valid_id(x)).ok_or("That prefab isn't there any more.")?;
+    let own = id.strip_prefix(MINE).filter(|x| prefab::valid_id(x)).ok_or_else(|| crate::i18n::Msg::new("tools.editor.prefabs.prefabIsntMore", "That prefab isn't there any more.").en())?;
     let map = std::fs::read_to_string(dir.join(format!("{own}.map"))).map_err(|_| crate::i18n::Msg::new("tools.editor.prefabs.prefabIsntMore", "That prefab isn't there any more.").en())?;
     let meta = std::fs::read_to_string(dir.join(format!("{own}.json"))).ok();
     prefab::from_files(&map, meta.as_deref(), own)
@@ -143,7 +143,7 @@ pub fn save(dir: &Path, frag: &MapDocument, meta: &PrefabMeta, thumb: Option<&[u
 /// P5: replaces one of the player's prefabs (the Save dialog's "Replace it", or an update the
 /// player confirmed): same id and uid, the new pieces and details.
 pub fn save_over(dir: &Path, own: &str, frag: &MapDocument, meta: &PrefabMeta, thumb: Option<&[u8]>) -> Result<String, String> {
-    let (_, old) = mine(dir).into_iter().find(|(i, _)| i == own).ok_or("The prefab to replace isn't there any more.")?;
+    let (_, old) = mine(dir).into_iter().find(|(i, _)| i == own).ok_or_else(|| crate::i18n::Msg::new("tools.editor.prefabs.prefabReplaceIsntThere", "The prefab to replace isn't there any more.").en())?;
     let mut meta = meta.clone();
     meta.uid = old.uid;
     if meta.origin.is_none() {
@@ -206,10 +206,10 @@ fn changes(old: &PrefabMeta, new: &PrefabMeta) -> Vec<String> {
 /// update is dropped (the prefab was deleted, recreated, or replaced by one from elsewhere).
 fn pending_target(lib: &Path, uid: &str) -> Result<(String, PrefabMeta), String> {
     let d = pending_dir(lib).join(uid);
-    let t: Value = std::fs::read_to_string(d.join("target.json")).ok().and_then(|x| serde_json::from_str(&x).ok()).ok_or("That update can't be checked.")?;
-    let id = t["id"].as_str().filter(|x| prefab::valid_id(x)).ok_or("That update can't be checked.")?;
+    let t: Value = std::fs::read_to_string(d.join("target.json")).ok().and_then(|x| serde_json::from_str(&x).ok()).ok_or_else(|| crate::i18n::Msg::new("tools.editor.prefabs.thatUpdateCantBeChecked", "That update can't be checked.").en())?;
+    let id = t["id"].as_str().filter(|x| prefab::valid_id(x)).ok_or_else(|| crate::i18n::Msg::new("tools.editor.prefabs.thatUpdateCantBeChecked", "That update can't be checked.").en())?;
     let origin: prefab::Origin = serde_json::from_value(t["origin"].clone()).map_err(|_| crate::i18n::Msg::new("tools.editor.prefabs.thatUpdateCantBeChecked", "That update can't be checked.").en())?;
-    let (own, old) = mine(lib).into_iter().find(|(_, m)| m.uid == uid).ok_or("The prefab it updates isn't in your library any more.")?;
+    let (own, old) = mine(lib).into_iter().find(|(_, m)| m.uid == uid).ok_or_else(|| crate::i18n::Msg::new("tools.editor.prefabs.prefabUpdatesIsntYour", "The prefab it updates isn't in your library any more.").en())?;
     if own != id || !prefab::same_source(&old, &origin) {
         return Err(format!("“{}” isn't the prefab this update was for any more, so it wasn't changed.", old.name));
     }
@@ -455,7 +455,7 @@ pub fn package(dir: &Path, id: &str, out: &Path, credits: Option<Vec<crate::tool
         "prefab": {"uid": meta.uid, "files": [format!("prefabs/{slug}.map")], "brushes": meta.brushes, "entities": meta.entities, "size": meta.size, "wads": meta.wads}}});
     let part = out.with_extension("part");
     let write = || -> Result<(), String> {
-        let f = std::fs::File::create(&part).map_err(|e| format!("Couldn't write the package ({e})."))?;
+        let f = std::fs::File::create(&part).map_err(|e| crate::i18n::Msg::new("tools.community.couldntWriteThePackage", "Couldn't write the package ({{reason}}).").arg("reason", &e).en())?;
         let mut z = zip::ZipWriter::new(std::io::BufWriter::new(f));
         let opts = zip::write::SimpleFileOptions::default().compression_method(zip::CompressionMethod::Deflated);
         for (name, body) in [
@@ -474,7 +474,7 @@ pub fn package(dir: &Path, id: &str, out: &Path, credits: Option<Vec<crate::tool
         let _ = std::fs::remove_file(&part);
         return Err(e);
     }
-    std::fs::rename(&part, out).map_err(|e| format!("Couldn't save the package ({e})."))
+    std::fs::rename(&part, out).map_err(|e| crate::i18n::Msg::new("tools.community.couldntSaveThePackage", "Couldn't save the package ({{reason}}).").arg("reason", &e).en())
 }
 
 /// Installs a file the player picked: a package (zip/rar/7z) or a single .map.
@@ -486,15 +486,15 @@ fn install_file(lib: &Path, work: &Path, file: &Path, game_dir: Option<&Path>) -
         std::fs::create_dir_all(&src).map_err(|e| e.to_string())?;
         if crate::archive::is_archive(&name) {
             let copy = tmp.join(format!("in{}", crate::archive::ext_of(&name)));
-            std::fs::copy(file, &copy).map_err(|e| format!("Couldn't read the file ({e})."))?;
+            std::fs::copy(file, &copy).map_err(|e| crate::i18n::Msg::new("tools.assetimport.couldntReadTheFile", "Couldn't read the file ({{reason}}).").arg("reason", &e).en())?;
             crate::archive::extract(&copy, &src, 512 << 20)?;
         } else if name.to_lowercase().ends_with(".map") {
-            std::fs::copy(file, src.join(&name)).map_err(|e| format!("Couldn't read the file ({e})."))?;
+            std::fs::copy(file, src.join(&name)).map_err(|e| crate::i18n::Msg::new("tools.assetimport.couldntReadTheFile", "Couldn't read the file ({{reason}}).").arg("reason", &e).en())?;
             for side in ["json", "png"] {
                 let _ = std::fs::copy(file.with_extension(side), src.join(Path::new(&name).with_extension(side)));
             }
         } else {
-            return Err("Pick a prefab package (.zip) or a .map file.".into());
+            return Err(crate::i18n::Msg::new("tools.editor.prefabs.pickPrefabPackageZip", "Pick a prefab package (.zip) or a .map file.").en().into());
         }
         let got = install_dir(lib, &src, "", &prefab::Origin::file(file))?;
         let wads = game_dir.map(|g| install_wads(&got.wads, g)).unwrap_or_default();
@@ -557,17 +557,17 @@ async fn api_save(Extension(ed): Extension<Ed>, h: HeaderMap, Json(req): Json<Sa
     blocking(move || {
         let name = prefab::clean_text(&req.name, 64);
         if name.is_empty() {
-            return Err("Give the prefab a name.".into());
+            return Err(crate::i18n::Msg::new("tools.editor.prefabs.givePrefabName", "Give the prefab a name.").en().into());
         }
         if req.brushes.is_empty() && req.entities.is_empty() {
-            return Err("Pick what goes in the prefab first.".into());
+            return Err(crate::i18n::Msg::new("tools.editor.prefabs.pickWhatGoesPrefab", "Pick what goes in the prefab first.").en().into());
         }
         let thumb = match req.thumb.as_deref().map(|t| t.rsplit(',').next().unwrap_or(t).trim()) {
             Some(t) if !t.is_empty() => {
                 if t.len() > 1_500_000 {
-                    return Err("The thumbnail is too big.".into());
+                    return Err(crate::i18n::Msg::new("editor.prefab.theThumbnailIsTooBig", "The thumbnail is too big.").en().into());
                 }
-                Some(base64::engine::general_purpose::STANDARD.decode(t).map_err(|_| "The thumbnail couldn't be read.".to_string())?)
+                Some(base64::engine::general_purpose::STANDARD.decode(t).map_err(|_| crate::i18n::Msg::new("tools.editor.prefabs.thumbnailCouldntRead", "The thumbnail couldn't be read.").en())?)
             }
             _ => None,
         };
@@ -580,7 +580,7 @@ async fn api_save(Extension(ed): Extension<Ed>, h: HeaderMap, Json(req): Json<Sa
             f
         };
         if frag.brushes.is_empty() && frag.entities.is_empty() {
-            return Err("Those pieces aren't in the map any more.".into());
+            return Err(crate::i18n::Msg::new("tools.editor.prefabs.thosePiecesArentMap", "Those pieces aren't in the map any more.").en().into());
         }
         prefab::centre(&mut frag)?;
         let mut meta = prefab::describe(&frag, &name, &req.tags, &req.author, now_secs());
@@ -622,7 +622,7 @@ async fn api_edit(Extension(ed): Extension<Ed>, h: HeaderMap, Json(req): Json<Ed
         if let Some(n) = req.name {
             let n = prefab::clean_text(&n, 64);
             if n.is_empty() {
-                return Err("Give the prefab a name.".into());
+                return Err(crate::i18n::Msg::new("tools.editor.prefabs.givePrefabName", "Give the prefab a name.").en().into());
             }
             m.name = n;
         }

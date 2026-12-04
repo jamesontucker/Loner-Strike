@@ -900,10 +900,10 @@ fn run_cmd(s: &mut Session, cmd: Cmd) -> Result<Value, String> {
             let dist = num(distance, -BIG, BIG, "distance")?;
             // a drag pulls from the source as it was when it started
             if !matches!((&s.drag, &drag), (Some(dr), Some(k)) if &dr.key == k) {
-                let b = d.brushes.get(&id).cloned().ok_or("That brush no longer exists.")?;
+                let b = d.brushes.get(&id).cloned().ok_or_else(|| crate::i18n::Msg::new("editor.history.thatBrushNoLongerExists", "That brush no longer exists.").en())?;
                 s.drag = drag.as_ref().map(|k| Drag { key: k.clone(), brushes: [(id, b)].into_iter().collect(), made: None });
             }
-            let base = s.drag.as_ref().and_then(|dr| dr.brushes.get(&id).cloned()).or_else(|| d.brushes.get(&id).cloned()).ok_or("That brush no longer exists.")?;
+            let base = s.drag.as_ref().and_then(|dr| dr.brushes.get(&id).cloned()).or_else(|| d.brushes.get(&id).cloned()).ok_or_else(|| crate::i18n::Msg::new("editor.history.thatBrushNoLongerExists", "That brush no longer exists.").en())?;
             let made = s.drag.as_ref().and_then(|dr| dr.made).filter(|m| d.brushes.contains_key(m));
             let mut tx = Tx::new(d, "Extrude");
             if let Some(k) = &drag {
@@ -936,10 +936,10 @@ fn run_cmd(s: &mut Session, cmd: Cmd) -> Result<Value, String> {
             let id = BrushId(brush);
             let (at, delta) = (p3(at)?, p3(delta)?);
             if !matches!((&s.drag, &drag), (Some(dr), Some(k)) if &dr.key == k) {
-                let b = d.brushes.get(&id).cloned().ok_or("That brush no longer exists.")?;
+                let b = d.brushes.get(&id).cloned().ok_or_else(|| crate::i18n::Msg::new("editor.history.thatBrushNoLongerExists", "That brush no longer exists.").en())?;
                 s.drag = drag.as_ref().map(|k| Drag { key: k.clone(), brushes: [(id, b)].into_iter().collect(), made: None });
             }
-            let base = s.drag.as_ref().and_then(|dr| dr.brushes.get(&id).cloned()).or_else(|| d.brushes.get(&id).cloned()).ok_or("That brush no longer exists.")?;
+            let base = s.drag.as_ref().and_then(|dr| dr.brushes.get(&id).cloned()).or_else(|| d.brushes.get(&id).cloned()).ok_or_else(|| crate::i18n::Msg::new("editor.history.thatBrushNoLongerExists", "That brush no longer exists.").en())?;
             let nb = vertex::add_vertex(&base, at, delta)?;
             let mut tx = Tx::new(d, "Split");
             if let Some(k) = &drag {
@@ -965,7 +965,7 @@ fn run_cmd(s: &mut Session, cmd: Cmd) -> Result<Value, String> {
                 return Err(crate::i18n::Msg::new("tools.editor.thatsTooManyCorners", "That's too many corners at once.").en().into());
             }
             let pts = picks.into_iter().map(p3).collect::<Result<Vec<_>, _>>()?;
-            let b = d.brushes.get(&id).cloned().ok_or("That brush no longer exists.")?;
+            let b = d.brushes.get(&id).cloned().ok_or_else(|| crate::i18n::Msg::new("editor.history.thatBrushNoLongerExists", "That brush no longer exists.").en())?;
             let nb = vertex::merge_vertices(&b, &pts)?;
             let mut tx = Tx::new(d, "Merge corners");
             tx.set_brush(id, nb);
@@ -991,7 +991,7 @@ fn run_cmd(s: &mut Session, cmd: Cmd) -> Result<Value, String> {
             let mut base: BTreeMap<BrushId, Brush> = s.drag.as_ref().map(|dr| dr.brushes.clone()).unwrap_or_default();
             for id in by_brush.keys() {
                 if !base.contains_key(id) {
-                    base.insert(*id, d.brushes.get(id).cloned().ok_or("That brush no longer exists.")?);
+                    base.insert(*id, d.brushes.get(id).cloned().ok_or_else(|| crate::i18n::Msg::new("editor.history.thatBrushNoLongerExists", "That brush no longer exists.").en())?);
                 }
             }
             if let Some(dr) = &mut s.drag {
@@ -1068,7 +1068,7 @@ fn run_cmd(s: &mut Session, cmd: Cmd) -> Result<Value, String> {
             let mut tx = Tx::new(d, "Duplicate");
             let mut new_entity: HashMap<EntityId, EntityId> = HashMap::new();
             for id in eids(&entities) {
-                let e = tx.doc().entities.get(&id).cloned().ok_or("That entity no longer exists.")?;
+                let e = tx.doc().entities.get(&id).cloned().ok_or_else(|| crate::i18n::Msg::new("tools.editor.thatEntityNoLongerExists", "That entity no longer exists.").en())?;
                 let mut e2 = e.clone();
                 if let Some(o) = e.origin() {
                     let n = o + off;
@@ -1079,7 +1079,7 @@ fn run_cmd(s: &mut Session, cmd: Cmd) -> Result<Value, String> {
                 created.1.push(nid.0);
             }
             for id in bids(&brushes) {
-                let b = tx.doc().brushes.get(&id).cloned().ok_or("That brush no longer exists.")?;
+                let b = tx.doc().brushes.get(&id).cloned().ok_or_else(|| crate::i18n::Msg::new("editor.history.thatBrushNoLongerExists", "That brush no longer exists.").en())?;
                 let mut nb = ops::translate(&b, off, true)?;
                 nb.entity = b.entity.map(|e| new_entity.get(&e).copied().unwrap_or(e));
                 created.0.push(tx.add_brush(nb).0);
@@ -1130,7 +1130,7 @@ fn run_cmd(s: &mut Session, cmd: Cmd) -> Result<Value, String> {
             let base = match base {
                 Some(b) => b,
                 None => {
-                    let b = d.brushes.get(&id).cloned().ok_or("That brush no longer exists.")?;
+                    let b = d.brushes.get(&id).cloned().ok_or_else(|| crate::i18n::Msg::new("editor.history.thatBrushNoLongerExists", "That brush no longer exists.").en())?;
                     if let Some(k) = &drag {
                         s.drag = Some(Drag { key: k.clone(), brushes: [(id, b.clone())].into_iter().collect(), made: None });
                     }
@@ -1149,7 +1149,7 @@ fn run_cmd(s: &mut Session, cmd: Cmd) -> Result<Value, String> {
             let bs = bids(&brushes);
             need_brushes(d, &bs)?;
             let pts = [p3(points[0])?, p3(points[1])?, p3(points[2])?];
-            let plane = Plane::from_map_points(&pts).ok_or("Those clip points are in a line: pick points further apart.")?;
+            let plane = Plane::from_map_points(&pts).ok_or_else(|| crate::i18n::Msg::new("tools.editor.thoseClipPointsAre", "Those clip points are in a line: pick points further apart.").en())?;
             let tex = match texture {
                 Some(t) => texture_name(&t)?,
                 None => d.brushes.get(&bs[0]).and_then(|b| b.faces.first()).map(|f| f.texture.clone()).unwrap_or_else(|| "CLIP".into()),
@@ -1169,7 +1169,7 @@ fn run_cmd(s: &mut Session, cmd: Cmd) -> Result<Value, String> {
             // all the picked brushes in one undo step
             let mut tx = Tx::new(d, "Hollow");
             for id in &bs {
-                let b = tx.doc().brushes.get(id).cloned().ok_or("That brush no longer exists.")?;
+                let b = tx.doc().brushes.get(id).cloned().ok_or_else(|| crate::i18n::Msg::new("editor.history.thatBrushNoLongerExists", "That brush no longer exists.").en())?;
                 let walls = ops::hollow(&b, th)?;
                 tx.remove_brush(*id);
                 for w in walls {
@@ -1227,7 +1227,7 @@ fn run_cmd(s: &mut Session, cmd: Cmd) -> Result<Value, String> {
             let all: Vec<Vec3> = if one {
                 let mut pts = Vec::new();
                 for (id, i) in &f {
-                    let b = d.brushes.get(id).ok_or("That brush no longer exists.")?;
+                    let b = d.brushes.get(id).ok_or_else(|| crate::i18n::Msg::new("editor.history.thatBrushNoLongerExists", "That brush no longer exists.").en())?;
                     pts.extend(crate::editor::geom::brush_polygons(b).get(*i).cloned().unwrap_or_default());
                 }
                 pts
@@ -1352,7 +1352,7 @@ fn run_cmd(s: &mut Session, cmd: Cmd) -> Result<Value, String> {
             history::cmd_ungroup(d, h, GroupId(group));
         }
         Cmd::GroupFlags { group, hidden, locked } => {
-            let mut g = d.groups.get(&GroupId(group)).cloned().ok_or("That group no longer exists.")?;
+            let mut g = d.groups.get(&GroupId(group)).cloned().ok_or_else(|| crate::i18n::Msg::new("editor.bulk.thatGroupNoLongerExists", "That group no longer exists.").en())?;
             if let Some(x) = hidden {
                 g.hidden = x;
             }
@@ -1364,7 +1364,7 @@ fn run_cmd(s: &mut Session, cmd: Cmd) -> Result<Value, String> {
             tx.commit(h);
         }
         Cmd::PlacePrefab { point, normal, grid, yaw, face_out, loaded, .. } => {
-            let (frag, meta) = *loaded.ok_or("That prefab isn't there any more.")?;
+            let (frag, meta) = *loaded.ok_or_else(|| crate::i18n::Msg::new("tools.editor.prefabs.prefabIsntMore", "That prefab isn't there any more.").en())?;
             let n = v3(normal[0], normal[1], normal[2]);
             let grid = num(grid, 0.0, 1024.0, "grid")?;
             let yaw = num(yaw, -3600.0, 3600.0, "turn")?;
@@ -1536,7 +1536,7 @@ pub fn pick_folder(st: &Shared, title: &str) -> Result<Option<PathBuf>, String> 
     let app = st.app.get().cloned().ok_or(INTERNAL)?;
     match app.dialog().file().set_title(title).blocking_pick_folder() {
         None => Ok(None),
-        Some(p) => p.into_path().map(Some).map_err(|_| "That folder can't be used.".to_string()),
+        Some(p) => p.into_path().map(Some).map_err(|_| crate::i18n::Msg::new("tools.editor.folderCantUsed", "That folder can't be used.").en()),
     }
 }
 
@@ -1566,7 +1566,7 @@ fn dialog(st: &Shared, kind: Pick, name: &str) -> Result<Option<PathBuf>, String
     };
     match picked {
         None => Ok(None),
-        Some(p) => p.into_path().map(Some).map_err(|_| "That file can't be used.".to_string()),
+        Some(p) => p.into_path().map(Some).map_err(|_| crate::i18n::Msg::new("tools.editor.fileCantUsed", "That file can't be used.").en()),
     }
 }
 
@@ -1722,9 +1722,9 @@ impl AutosaveSnap {
         // one autosave at a time (two in a row mustn't interleave their files)
         static WRITING: Mutex<()> = Mutex::new(());
         let _one = WRITING.lock().unwrap_or_else(|e| e.into_inner());
-        std::fs::create_dir_all(dir).map_err(|_| "Couldn't make the autosave folder.".to_string())?;
+        std::fs::create_dir_all(dir).map_err(|_| crate::i18n::Msg::new("tools.editor.couldntMakeAutosaveFolder", "Couldn't make the autosave folder.").en())?;
         write_atomic(&dir.join(AUTOSAVE), &self.doc.to_json())?;
-        std::fs::write(dir.join(AUTOSAVE_META), self.meta.to_string()).map_err(|_| "Couldn't write the autosave.".to_string())?;
+        std::fs::write(dir.join(AUTOSAVE_META), self.meta.to_string()).map_err(|_| crate::i18n::Msg::new("tools.editor.couldntWriteAutosave", "Couldn't write the autosave.").en())?;
         Ok(())
     }
 }
@@ -2083,7 +2083,7 @@ async fn api_copy(Extension(ed): Extension<Ed>, h: HeaderMap, Json(req): Json<Co
         let g = ed.lock();
         let s = g.as_ref().ok_or(NO_DOC)?;
         if req.brushes.is_empty() && req.entities.is_empty() {
-            return Err("Pick something to copy first.".into());
+            return Err(crate::i18n::Msg::new("editor.history.pickSomethingToCopyFirst", "Pick something to copy first.").en().into());
         }
         let frag = history::fragment(&s.doc, &bids(&req.brushes), &eids(&req.entities));
         let text = mapfile::write_map(&frag, &mapfile::WriteOptions::default())?;
@@ -2219,7 +2219,7 @@ async fn api_settings(Extension(ed): Extension<Ed>, h: HeaderMap, Json(req): Jso
         let mut next = s.doc.editor.clone();
         if let Some(v) = req.vis_sets {
             if v.len() > 200 || v.iter().any(|x| x.brushes.len() + x.entities.len() > 200_000) {
-                return Err("That's too many visibility sets.".into());
+                return Err(crate::i18n::Msg::new("tools.editor.thatsTooManyVisibility", "That's too many visibility sets.").en().into());
             }
             next.vis_sets = v
                 .into_iter()
@@ -2229,12 +2229,12 @@ async fn api_settings(Extension(ed): Extension<Ed>, h: HeaderMap, Json(req): Jso
         }
         if let Some(c) = req.cordon {
             if c.boxes.len() > 32 {
-                return Err("Use at most 32 cordon boxes.".into());
+                return Err(crate::i18n::Msg::new("tools.editor.useMost32Cordon", "Use at most 32 cordon boxes.").en().into());
             }
             for b in &c.boxes {
                 let ok = (0..3).all(|i| b.min[i].is_finite() && b.max[i].is_finite() && b.min[i].abs() <= BIG && b.max[i].abs() <= BIG && b.max[i] - b.min[i] >= 16.0);
                 if !ok {
-                    return Err("A cordon box is too small or too far out.".into());
+                    return Err(crate::i18n::Msg::new("tools.editor.cordonBoxTooSmall", "A cordon box is too small or too far out.").en().into());
                 }
             }
             next.cordon = crate::editor::doc::CordonSettings { boxes: c.boxes, on: c.on, seal: if c.seal == "black" { "black".into() } else { String::new() }, keep_lights: c.keep_lights };
@@ -2270,7 +2270,7 @@ async fn api_fgd_pick(State(st): State<Shared>, Extension(ed): Extension<Ed>, h:
         }
         let Some(path) = dialog(&st, Pick::Fgd, "")? else { return Ok(json!({"cancelled": true})) };
         // read it now so a broken file is said at once
-        let n = fgd::parse(&read_text(&path)?).map_err(|e| format!("That FGD file couldn't be read: {e}"))?.len();
+        let n = fgd::parse(&read_text(&path)?).map_err(|e| crate::i18n::Msg::new("tools.editor.fgdFileCouldntRead", "That FGD file couldn't be read: {{reason}}").arg("reason", &e).en())?.len();
         let mut g = ed.lock();
         let s = g.as_mut().ok_or(NO_DOC)?;
         s.doc.editor.fgd = Some(path.to_string_lossy().to_string());
@@ -2318,7 +2318,7 @@ struct SoundQ {
 /// A sound an entity plays (ambient_generic's `message`, a button's sound), for the
 /// inspector's play button: looked for under sound/ in the game's folders.
 async fn api_sound(State(st): State<Shared>, h: HeaderMap, Query(q): Query<SoundQ>) -> Response {
-    let nf = || (StatusCode::NOT_FOUND, Json(json!({"error": "That sound isn't in the game's folders."}))).into_response();
+    let nf = || (StatusCode::NOT_FOUND, Json(json!({"error": crate::i18n::Msg::new("tools.editor.soundIsntGamesFolders", "That sound isn't in the game's folders.").en()}))).into_response();
     let Some(rel) = game_rel(&q.path, &[".wav", ".mp3"]) else { return nf() };
     let rel = if rel.to_ascii_lowercase().starts_with("sound/") { rel } else { format!("sound/{rel}") };
     let dirs: Vec<PathBuf> = st.local_game().map(|g| ["cstrike", "cstrike_downloads", "czero", "valve"].iter().map(|f| g.hl.join(f)).collect()).unwrap_or_default();
@@ -2365,7 +2365,7 @@ async fn api_open_recent(State(st): State<Shared>, Extension(ed): Extension<Ed>,
         if !r.path.is_file() || (r.uid.is_some() && file_uid(&r.path) != r.uid) {
             match r.uid.as_deref().and_then(|u| find_project(&ed.dir, u, Some(&r.path))) {
                 Some(p) => r.path = p,
-                None if !r.path.is_file() => return Err("That file isn't there any more. It may have been moved or deleted.".into()),
+                None if !r.path.is_file() => return Err(crate::i18n::Msg::new("tools.editor.fileIsntThereAny", "That file isn't there any more. It may have been moved or deleted.").en().into()),
                 None => {}
             }
         }
@@ -2408,7 +2408,7 @@ async fn api_recover(State(st): State<Shared>, Extension(ed): Extension<Ed>, h: 
     blocking(move || {
         let path = ed.dir.join(AUTOSAVE);
         if !path.is_file() {
-            return Err("There's nothing to recover.".into());
+            return Err(crate::i18n::Msg::new("tools.editor.theresNothingRecover", "There's nothing to recover.").en().into());
         }
         let doc = MapDocument::from_json(&read_text(&path)?)?;
         let meta: Value = std::fs::read_to_string(ed.dir.join(AUTOSAVE_META)).ok().and_then(|t| serde_json::from_str(&t).ok()).unwrap_or(json!({}));

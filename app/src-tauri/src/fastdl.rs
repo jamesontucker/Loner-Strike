@@ -729,8 +729,8 @@ fn server(id: &str) -> Result<(crate::servers::Entry, std::sync::Arc<Game>), Str
     if !id.chars().all(|c| c.is_ascii_alphanumeric() || c == '-') || id.is_empty() || id.len() > 48 {
         return Err(crate::i18n::Msg::new("fastdl.unknownServer", "Unknown server.").en().into());
     }
-    let e = crate::servers::get(id).filter(|e| e.ready).ok_or("That server isn't there any more, or isn't set up yet.")?;
-    let g = crate::servers::game_for(id, || None).ok_or("That server isn't there any more, or isn't set up yet.")?;
+    let e = crate::servers::get(id).filter(|e| e.ready).ok_or_else(|| crate::i18n::Msg::new("server.serverIsntMoreIsnt", "That server isn't there any more, or isn't set up yet.").en())?;
+    let g = crate::servers::game_for(id, || None).ok_or_else(|| crate::i18n::Msg::new("server.serverIsntMoreIsnt", "That server isn't there any more, or isn't set up yet.").en())?;
     Ok((e, g))
 }
 

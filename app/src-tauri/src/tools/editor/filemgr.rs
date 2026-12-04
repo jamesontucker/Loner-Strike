@@ -225,7 +225,7 @@ pub fn folders(project: &Path) -> Value {
 
 /// Makes a folder under a type root (`models/props`), safe names only.
 pub fn new_folder(project: &Path, kind: &str, path: &str) -> Result<String, String> {
-    let root = ROOTS.iter().find(|r| r.0 == kind).map(|r| r.1).ok_or("Which kind: model, sprite or sound?")?;
+    let root = ROOTS.iter().find(|r| r.0 == kind).map(|r| r.1).ok_or_else(|| crate::i18n::Msg::new("tools.editor.filemgr.whichKindModelSprite", "Which kind: model, sprite or sound?").en())?;
     let path = path.trim().trim_matches('/').replace('\\', "/");
     let rel = if path.to_ascii_lowercase().starts_with(&format!("{root}/")) { path } else { format!("{root}/{path}") };
     let ext = match kind {

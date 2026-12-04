@@ -40,7 +40,7 @@ pub fn which_ok(which: &str) -> bool {
 /// Keeps a log and its summary as the map's last `which` ("compile" or "playtest"), replacing
 /// the one before. The summary gets `when` (seconds since 1970) and `log` (the text's path).
 pub fn keep(dir: &Path, map: &str, which: &str, text: &str, mut summary: Value) -> Result<PathBuf, String> {
-    let f = folder(map).ok_or("That isn't a map name.")?;
+    let f = folder(map).ok_or_else(|| crate::i18n::Msg::new("extras.thatIsntAMapName", "That isn't a map name.").en())?;
     if !which_ok(which) {
         return Err(crate::i18n::Msg::new("tools.buildlog.unknownLog", "Unknown log.").en().into());
     }

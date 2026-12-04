@@ -271,7 +271,7 @@ pub fn with_companions(file: &Path) -> Vec<PathBuf> {
 pub fn export(file: &Path, dest: &Path) -> Result<Vec<String>, String> {
     let files = with_companions(file);
     for f in &files {
-        let name = f.file_name().ok_or("That file can't be copied.")?;
+        let name = f.file_name().ok_or_else(|| crate::i18n::Msg::new("tools.editor.importexport.fileCantCopied", "That file can't be copied.").en())?;
         if dest.join(name).exists() {
             return Err(format!("{} is in that folder already. Pick another folder.", name.to_string_lossy()));
         }
@@ -302,7 +302,7 @@ struct ImportReq {
 }
 
 fn project_and_game(st: &Shared, ed: &Ed) -> Result<(Option<PathBuf>, String), String> {
-    let g = st.local_game().ok_or("Set up the game on this computer first.")?;
+    let g = st.local_game().ok_or_else(|| crate::i18n::Msg::new("tools.studio.settings.setGameComputerFirst", "Set up the game on this computer first.").en())?;
     let game = if g.is_czero() { "czero" } else { "cstrike" }.to_string();
     let project = ed.lock().as_ref().and_then(|s| s.project.as_deref().and_then(Path::parent).map(Path::to_path_buf));
     Ok((project, game))
@@ -354,7 +354,7 @@ struct FileReq {
 
 /// The file a request names, in the game's folders or the project's (the browser's own checks).
 fn resolve(st: &Shared, ed: &Ed, folder: &str, rel: &str) -> Result<PathBuf, String> {
-    let g = st.local_game().ok_or("Set up the game on this computer first.")?;
+    let g = st.local_game().ok_or_else(|| crate::i18n::Msg::new("tools.studio.settings.setGameComputerFirst", "Set up the game on this computer first.").en())?;
     let game = if g.is_czero() { "czero" } else { "cstrike" };
     let (project, _) = project_and_game(st, ed)?;
     super::browser::resolve_file(&g.hl, game, project.as_deref(), folder, rel).ok_or_else(|| crate::i18n::Msg::new("tools.assetimport.fileIsntMore", "That file isn't there any more.").en())

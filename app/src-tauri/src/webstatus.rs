@@ -756,11 +756,11 @@ pub fn remove_sh(id: &str) -> String {
 
 /// Writes the status service on the machine and turns it on, or takes it away.
 pub fn apply(e: &Entry, on: bool) -> Result<(), String> {
-    let r = e.remote.as_ref().ok_or("Website, downloads & Discord is for servers on a Linux machine.")?;
+    let r = e.remote.as_ref().ok_or_else(|| crate::i18n::Msg::new("webstatus.websiteDownloadsDiscordServers", "Website, downloads & Discord is for servers on a Linux machine.").en())?;
     let script = if on {
         let s = &e.web_status;
         let listen = s.port.unwrap_or(FIRST_PORT);
-        let token = if s.own_tunnel() { Some(read_token(&e.id).ok_or("Paste the tunnel's token first.")?) } else { None };
+        let token = if s.own_tunnel() { Some(read_token(&e.id).ok_or_else(|| crate::i18n::Msg::new("webstatus.pasteTunnelsTokenFirst", "Paste the tunnel's token first.").en())?) } else { None };
         let hooks = HOOKS.map(|k| read_hook(k, &e.id));
         // the address people join with, when it's one others can reach
         let address = if e.public_address.is_some() { e.connect() } else { String::new() };
