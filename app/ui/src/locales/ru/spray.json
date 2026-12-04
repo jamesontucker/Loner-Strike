@@ -60,7 +60,7 @@
   "couldntFindCounterStrike": "На этом компьютере не найдены Counter-Strike 1.6 и Condition Zero. Сначала установи игру, потом возвращайся делать спрей.",
   "couldntInstallSpray": "Не удалось установить спрей.",
   "couldntListComputersFonts": "Не удалось получить список шрифтов компьютера.",
-  "couldntLoadSprayMaker": "Не удалось загрузить редактор спреев.",
+  "couldntLoadSprayMaker": "Не удалось загрузить «Создание спреев».",
   "couldntMakeSpray": "Не удалось сделать спрей.",
   "couldntOpenPicture": "Не удалось открыть эту картинку.",
   "couldntPutOldSpray": "Не удалось вернуть старый спрей.",
@@ -299,5 +299,6 @@
   },
   "busy": {
     "opening": "Открытие…"
-  }
+  },
+  "counterTerrorist": "Спецназ"
 }
