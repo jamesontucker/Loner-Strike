@@ -180,3 +180,42 @@ never "near").
 - crazytank_x (the cannon map) has no nav here; not simmed. Escapes into a vehicle (hurt, a free one within 450 u) never
   came up.
 - Not done: bots as passengers (riding a teammate's vehicle to shoot from it); humans already can.
+
+### Round 2 (brain ffb3a0d..HEAD on veh-combat)
+- Rams: the straight line traced at the vehicle's width, else along the drive's way when that's under 1.5x straight
+  + 250 u (RamWay); 150-1300 u, level within 120 u; the ram follows the way, replanned twice a second.
+- Teammates: looked for ahead as far as it takes to stop (speed^2/700 on top), followed at their pace or passed at
+  walking pace over theirs, braked hard (30 over the pace, not 120); never backed into one behind; no "unsticking"
+  while it's stopped for them; drivers wait (up to 8 s) for a teammate hopping on.
+- Drives of its own head where the fighting is (75%): its own last sighting over 700 u off, else the newest spot its
+  team saw someone (shared ring of 24, last 45 s); back in after a fight the same way. A goal the drive's way snaps to
+  right beside the vehicle picks somewhere far it can reach instead (crazytank_x had 13 "arrivals" in 0.2 s).
+- Guns: only when the nav path from the bot reaches the area at the controls (ShortestPathCost, ladders count), the
+  stand point checked at the controls' foot; walked to by the path, then the last steps; 30 s + 1 s per 100 u.
+- Getting on: right beside a vehicle and not on it after 2.5 s, the bot is put up onto its floor (a hull check for
+  room, no wall between) - the motorbikes' narrow seats.
+- Ride along: a bot near (700 u) a teammate at the wheel of a car, jeep or tank (not karts or bikes) that's stopped
+  hops on behind the wheel (2 riders, 3 on a tank), holds its spot, fights as usual from it, gets off when the driver's
+  gone and it stopped, when it's stopped with someone close, or after 12 s stopped.
+- crazytank_x: nav learned on the bench in 60 s (676 KB; ~/loner-strike-sim/vc/runs-round2.tgz has it).
+
+| 12 bots, 10 min, drive 4 + gun 2 sent a minute | crazytank before / after | de_crazytank before / after |
+|---|---|---|
+| teammates rammed | 0 / 1 | 4 / 3 (14 mid-round, before the passenger and reverse fixes) |
+| ram attempts (straight / along the way) | 0 / 1 + 0 | 0 / 0 + 1 (2 in the run before) |
+| in a fight at the wheel (trigger down) | 5 s (2) / 6 s (1) | 3 s (0) / 8 s (2) |
+| drives toward the fighting | - / 11 | - / 6 |
+| drives, failed get-ins, hop-ons | 16, 27, - / 13, 23, 10 | 8, 7, - / 11, 7, 8 |
+| chases / escapes / drove off | 1 / 0 / 1 -> 3 / 0 / 1 | 6 / 0 / 3 -> 5 / 1 / 1 |
+| guns manned / gave up | 2 / 9 -> 3 / 9 | 3 / 28 -> 0 / 24 |
+| ride along: tried / on / time on (in a fight) | - | - / 11 / 8 / 36 s (0 s) |
+crazytank_x (first sims): 7 drives, 21 failed get-ins; its cannon manned twice (3 s, nothing in its arc), 6 give-ups.
+
+Still open after round 2:
+- Deliberate rams are still rare (1-2 a run): fights at the wheel are short, and most foes are on raised ground or
+  behind clutter even along the drive's way.
+- de_crazytank's guns stand on towers: bots reach "120 from the controls, 124 below" and stop (the nav there has no way
+  up the last bit, the test sends also hand guns to bots mid-fight, who drop them at once). Needs a nav look at the towers.
+- Failed get-ins stay high on crazytank/crazytank_x (bikes and mini tanks): the hop-on helps (10 a run) but many fail
+  standing on it "not on its controls" - the controls spot for some vehicles is off (round 1's ControlsSpot).
+- Riders had no fights (0 s in 36 s riding); passengers mostly hop on in quiet moments by design.
