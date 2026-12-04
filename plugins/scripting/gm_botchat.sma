@@ -4292,7 +4292,7 @@ social_section(const msg[], section[], len)
 		"how is everyones", "hows it going", "how you doing", "how are you doing", "hows your night", "hows your day", "how was your day",
 		"how is your night", "hows the night", "everyones night", "you guys good", "you good" }
 	static const HERE[][] = { "you guys awake", "you awake", "anyone awake", "are you awake", "you guys there", "hear me", "anyone alive",
-		"where everyone", "where is everyone", "wheres everyone", "where are you guys", "where yall", "where did everyone go",
+		"where everyone", "where is everyone", "wheres everyone", "where did everyone go",
 		"so quiet", "server dead", "server is dead", "is this server dead", "dead in here", "anyone talking", "nobody talks", "talk to me" }
 	if (any_in(msg, CRUDE, sizeof CRUDE))
 		copy(section, len, "r_crude")
@@ -9577,8 +9577,13 @@ heard_line(id, const said[], bool:team, bool:typed)
 	// a bot on the other side doesn't see team chat (and the stand-in isn't talking to itself)
 	if (to && ((team && get_user_team(to) != get_user_team(id)) || to == id))
 		to = 0
-	// questions with real answers and things to do ("money?", "cover me", "go b")
-	if (heard_intents(id, msg, to, team, typed))
+	// questions with real answers and things to do ("money?", "cover me", "go b"); not small talk
+	// that only sounds like one ("where are you guys from" isn't "where are you", "where
+	// everyone at" isn't "where are they")
+	new social[24]
+	if (!to)
+		social_section(msg, social, charsmax(social))
+	if ((!social[0] || equal(social, "r_howru") || equal(social, "r_here")) && heard_intents(id, msg, to, team, typed))
 		return
 	new section[24]
 	// (what it's about, without the name: "[eZ] Zeus! b is open" isn't an "ez")
