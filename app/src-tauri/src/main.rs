@@ -75,6 +75,8 @@ fn main() {
 
     // Windows: crashed servers exit at once instead of waiting behind a dialog (sys.rs)
     sys::quiet_crash_dialogs();
+    // and a server kept running after it closes doesn't hold on to the app's output (sys.rs)
+    sys::keep_std_handles();
     // Windows: the big folders move from Roaming to Local AppData once (localdata.rs)
     localdata::start();
 
