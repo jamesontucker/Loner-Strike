@@ -133,21 +133,21 @@
     }
   },
   "gm_hack_recoil": {
-    "name": "No recoil",
+    "name": "Без віддачі",
     "options": {
       "0": "Увімк.",
       "1": "Вимк."
     }
   },
   "gm_hack_spread": {
-    "name": "No spread",
+    "name": "Без розкиду",
     "options": {
       "0": "Увімк.",
       "1": "Вимк."
     }
   },
   "gm_hack_noflash": {
-    "name": "No flash / no smoke",
+    "name": "Антифлеш і антисмок",
     "options": {
       "0": "Увімк.",
       "1": "Вимк."
@@ -421,7 +421,7 @@
     }
   },
   "gm_rtv": {
-    "name": "Rock the vote",
+    "name": "Голосування RTV",
     "options": {
       "0": "Увімк.",
       "1": "Вимк."

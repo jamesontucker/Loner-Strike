@@ -33,7 +33,40 @@
     "br_duo": "Battle Royale у парах: збили з ніг — напарник підніме",
     "br_squads": "Battle Royale загонами по четверо: збирайтеся в лобі"
   },
-  "modeNames": {},
+  "modeNames": {
+    "classic": "Класика",
+    "csdm": "Deathmatch",
+    "csdm_ffa": "Кожен сам за себе",
+    "gungame": "Gun Game",
+    "gungame_team": "Gun Game (команди)",
+    "gungame_solo": "Gun Game (соло)",
+    "zombie": "Zombie Plague",
+    "match": "Матч (5 на 5)",
+    "knife": "Ножова арена",
+    "pistols": "Лише пістолети",
+    "deagle": "Лише Deagle",
+    "awp": "Лише AWP",
+    "scoutz": "Scoutz & Knivez",
+    "grenadewar": "Гранатна війна",
+    "surf": "Surf",
+    "war3": "Warcraft 3",
+    "hns": "Хованки",
+    "paintball": "Paintball",
+    "kreedz": "Kreedz (климб)",
+    "deathrun": "Deathrun",
+    "jailbreak": "Jailbreak",
+    "fun": "Фан",
+    "basebuilder": "Base Builder",
+    "soccerjam": "SoccerJam",
+    "zp5": "Zombie Plague Advanced",
+    "ze": "Zombie Escape",
+    "race": "Перегони",
+    "shero": "SuperHero",
+    "laststand": "Останній рубіж",
+    "br": "Battle Royale",
+    "br_duo": "Battle Royale: дуо",
+    "br_squads": "Battle Royale: загони"
+  },
   "addons": {
     "hook": {
       "name": "Гак-кішка",
@@ -48,7 +81,7 @@
       "desc": "Кров, шматки й бризки"
     },
     "dice": {
-      "name": "Roll the Dice",
+      "name": "Кинь кубик",
       "desc": "Напиши /rtd: випадковий баф або прокляття"
     },
     "parachute": {
@@ -60,5 +93,34 @@
       "desc": "Музика перемоги, mp3 клади в sound/roundsound"
     }
   },
-  "presets": {}
+  "presets": {
+    "competitive": {
+      "name": "Змагальний 5 на 5",
+      "desc": "Боти-експерти, $800, короткі раунди"
+    },
+    "arcade": {
+      "name": "Аркадний хаос",
+      "desc": "Deathmatch, лазери, цифри шкоди, бхоп"
+    },
+    "sniperduel": {
+      "name": "Снайперська дуель",
+      "desc": "AWP, лише хедшоти, 3 боти-експерти"
+    },
+    "moonknife": {
+      "name": "Ножовий бій на Місяці",
+      "desc": "Ножі, гравітація scoutzknivez, бхоп"
+    },
+    "zombienight": {
+      "name": "Ніч зомбі",
+      "desc": "Zombie Plague у темряві, повний сервер"
+    },
+    "surf": {
+      "name": "Серф-сесія",
+      "desc": "surf_ski_2, ейр-контроль, зброя задарма"
+    },
+    "practice": {
+      "name": "Спокійне тренування",
+      "desc": "Легкі боти, $16000, безлім набоїв"
+    }
+  }
 }

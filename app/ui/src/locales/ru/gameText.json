@@ -33,7 +33,40 @@
     "br_duo": "Battle Royale парами: сбили с ног — напарник поднимет",
     "br_squads": "Battle Royale отрядами по четыре: собирайтесь в лобби"
   },
-  "modeNames": {},
+  "modeNames": {
+    "classic": "Классика",
+    "csdm": "Deathmatch",
+    "csdm_ffa": "Все против всех",
+    "gungame": "Gun Game",
+    "gungame_team": "Gun Game (команды)",
+    "gungame_solo": "Gun Game (соло)",
+    "zombie": "Zombie Plague",
+    "match": "Матч (5v5)",
+    "knife": "Ножевая арена",
+    "pistols": "Только пистолеты",
+    "deagle": "Только Deagle",
+    "awp": "Только AWP",
+    "scoutz": "Scoutz & Knivez",
+    "grenadewar": "Гранатная война",
+    "surf": "Surf",
+    "war3": "Warcraft 3",
+    "hns": "Прятки",
+    "paintball": "Paintball",
+    "kreedz": "Kreedz (паркур)",
+    "deathrun": "Deathrun",
+    "jailbreak": "Jailbreak",
+    "fun": "Фан",
+    "basebuilder": "Base Builder",
+    "soccerjam": "SoccerJam",
+    "zp5": "Zombie Plague Advanced",
+    "ze": "Zombie Escape",
+    "race": "Гонки",
+    "shero": "SuperHero",
+    "laststand": "Последний рубеж",
+    "br": "Battle Royale",
+    "br_duo": "Battle Royale: дуо",
+    "br_squads": "Battle Royale: отряды"
+  },
   "addons": {
     "hook": {
       "name": "Крюк-кошка",
@@ -48,7 +81,7 @@
       "desc": "Кровь, ошмётки и брызги"
     },
     "dice": {
-      "name": "Roll the Dice",
+      "name": "Бросок кубика",
       "desc": "Напиши /rtd: случайный бафф или проклятие"
     },
     "parachute": {
@@ -60,5 +93,34 @@
       "desc": "Музыка победы, mp3 клади в sound/roundsound"
     }
   },
-  "presets": {}
+  "presets": {
+    "competitive": {
+      "name": "Соревновательный 5v5",
+      "desc": "Боты-эксперты, старт с $800, короткие раунды"
+    },
+    "arcade": {
+      "name": "Аркадный хаос",
+      "desc": "Deathmatch, лазеры, цифры урона, банихоп"
+    },
+    "sniperduel": {
+      "name": "Снайперская дуэль",
+      "desc": "AWP, только в голову, три бота-эксперта"
+    },
+    "moonknife": {
+      "name": "Ножи на Луне",
+      "desc": "Ножи, гравитация scoutzknivez, банихоп"
+    },
+    "zombienight": {
+      "name": "Зомби-ночь",
+      "desc": "Zombie Plague в темноте, полный сервер"
+    },
+    "surf": {
+      "name": "Вечер на Surf",
+      "desc": "surf_ski_2 с управлением в воздухе и оружием даром"
+    },
+    "practice": {
+      "name": "Спокойная тренировка",
+      "desc": "Лёгкие боты, $16000, бесконечные патроны"
+    }
+  }
 }

@@ -33,7 +33,40 @@
     "br_duo": "Battle Royale w parach: gdy padniesz, partner cię podnosi",
     "br_squads": "Battle Royale w czteroosobowych squadach zbieranych w lobby"
   },
-  "modeNames": {},
+  "modeNames": {
+    "classic": "Klasyczny",
+    "csdm": "Deathmatch",
+    "csdm_ffa": "Każdy na każdego",
+    "gungame": "Gun Game",
+    "gungame_team": "Gun Game (drużynowy)",
+    "gungame_solo": "Gun Game (solo)",
+    "zombie": "Zombie Plague",
+    "match": "Mecz (5v5)",
+    "knife": "Arena noży",
+    "pistols": "Tylko pistolety",
+    "deagle": "Tylko Deagle",
+    "awp": "Tylko AWP",
+    "scoutz": "Scoutz & Knivez",
+    "grenadewar": "Wojna granatów",
+    "surf": "Surf",
+    "war3": "Warcraft 3",
+    "hns": "Chowany",
+    "paintball": "Paintball",
+    "kreedz": "Kreedz (wspinaczka)",
+    "deathrun": "Deathrun",
+    "jailbreak": "Jailbreak",
+    "fun": "Zabawa",
+    "basebuilder": "Base Builder",
+    "soccerjam": "SoccerJam",
+    "zp5": "Zombie Plague Advanced",
+    "ze": "Zombie Escape",
+    "race": "Wyścigi",
+    "shero": "SuperHero",
+    "laststand": "Ostatni bastion",
+    "br": "Battle Royale",
+    "br_duo": "Battle Royale: Duo",
+    "br_squads": "Battle Royale: Squady"
+  },
   "addons": {
     "hook": {
       "name": "Hak z liną",
@@ -48,7 +81,7 @@
       "desc": "Krew, flaki i rozbryzgi"
     },
     "dice": {
-      "name": "Roll the Dice",
+      "name": "Rzut kością",
       "desc": "Wpisz /rtd po losowy buff albo klątwę"
     },
     "parachute": {
@@ -60,5 +93,34 @@
       "desc": "Muzyka dla zwycięzców, mp3 wrzuć do sound/roundsound"
     }
   },
-  "presets": {}
+  "presets": {
+    "competitive": {
+      "name": "Rywalizacja 5v5",
+      "desc": "Boty Ekspert, start z $800, krótkie rundy"
+    },
+    "arcade": {
+      "name": "Arkadowy chaos",
+      "desc": "Deathmatch, lasery, liczby obrażeń, bunnyhop"
+    },
+    "sniperduel": {
+      "name": "Pojedynek snajperów",
+      "desc": "AWP, tylko headshoty, trzy boty Ekspert"
+    },
+    "moonknife": {
+      "name": "Noże na Księżycu",
+      "desc": "Noże, grawitacja jak w scoutzknivez, bunnyhop"
+    },
+    "zombienight": {
+      "name": "Noc zombie",
+      "desc": "Zombie Plague po ciemku, pełny serwer"
+    },
+    "surf": {
+      "name": "Sesja surfa",
+      "desc": "surf_ski_2: kontrola w locie, darmowe bronie"
+    },
+    "practice": {
+      "name": "Luźny trening",
+      "desc": "Łatwe boty, $16000, nieskończona amunicja"
+    }
+  }
 }

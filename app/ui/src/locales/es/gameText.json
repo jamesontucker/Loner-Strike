@@ -33,7 +33,40 @@
     "br_duo": "Battle Royale en parejas: si te derriban, tu compañero te levanta",
     "br_squads": "Battle Royale en escuadrones de cuatro, armados en el lobby"
   },
-  "modeNames": {},
+  "modeNames": {
+    "classic": "Clásico",
+    "csdm": "Deathmatch",
+    "csdm_ffa": "Todos contra todos",
+    "gungame": "Gun Game",
+    "gungame_team": "Gun Game (Equipos)",
+    "gungame_solo": "Gun Game (Solo)",
+    "zombie": "Zombie Plague",
+    "match": "Competitivo (5v5)",
+    "knife": "Arena de cuchillos",
+    "pistols": "Solo pistolas",
+    "deagle": "Solo Deagle",
+    "awp": "Solo AWP",
+    "scoutz": "Scoutz & Knivez",
+    "grenadewar": "Guerra de granadas",
+    "surf": "Surf",
+    "war3": "Warcraft 3",
+    "hns": "Escondidas",
+    "paintball": "Paintball",
+    "kreedz": "Kreedz (escalada)",
+    "deathrun": "Deathrun",
+    "jailbreak": "Jailbreak",
+    "fun": "Diversión",
+    "basebuilder": "Base Builder",
+    "soccerjam": "SoccerJam",
+    "zp5": "Zombie Plague Advanced",
+    "ze": "Zombie Escape",
+    "race": "Carreras",
+    "shero": "SuperHero",
+    "laststand": "Última resistencia",
+    "br": "Battle Royale",
+    "br_duo": "Battle Royale: Dúos",
+    "br_squads": "Battle Royale: Escuadrones"
+  },
   "addons": {
     "hook": {
       "name": "Gancho",
@@ -60,5 +93,34 @@
       "desc": "Música de victoria; pon tus mp3 en sound/roundsound"
     }
   },
-  "presets": {}
+  "presets": {
+    "competitive": {
+      "name": "Partida competitiva",
+      "desc": "Bots expertos, inicio con $800, rondas cortas"
+    },
+    "arcade": {
+      "name": "Caos arcade",
+      "desc": "Deathmatch, láseres, números de daño, bhop"
+    },
+    "sniperduel": {
+      "name": "Duelo de francotiradores",
+      "desc": "AWPs, solo headshots, tres bots expertos"
+    },
+    "moonknife": {
+      "name": "Cuchillos en la luna",
+      "desc": "Cuchillos, gravedad de scoutzknivez, bunny hop"
+    },
+    "zombienight": {
+      "name": "Noche zombi",
+      "desc": "Zombie Plague a oscuras, servidor lleno"
+    },
+    "surf": {
+      "name": "Sesión de surf",
+      "desc": "surf_ski_2, control en el aire, armas gratis"
+    },
+    "practice": {
+      "name": "Práctica tranquila",
+      "desc": "Bots fáciles, $16000, munición ilimitada"
+    }
+  }
 }

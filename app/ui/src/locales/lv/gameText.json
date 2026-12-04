@@ -33,7 +33,40 @@
     "br_duo": "Battle Royale pāros: kad tevi nokautē, partneris pieceļ",
     "br_squads": "Battle Royale vienībās pa 4: sastādiet komandu lobijā"
   },
-  "modeNames": {},
+  "modeNames": {
+    "classic": "Klasiskais",
+    "csdm": "Deathmatch",
+    "csdm_ffa": "Visi pret visiem",
+    "gungame": "Gun Game",
+    "gungame_team": "Gun Game (komandas)",
+    "gungame_solo": "Gun Game (solo)",
+    "zombie": "Zombie Plague",
+    "match": "Mačs (5v5)",
+    "knife": "Nažu arēna",
+    "pistols": "Tikai pistoles",
+    "deagle": "Tikai Deagle",
+    "awp": "Tikai AWP",
+    "scoutz": "Scoutz & Knivez",
+    "grenadewar": "Granātu karš",
+    "surf": "Surf",
+    "war3": "Warcraft 3",
+    "hns": "Paslēpes",
+    "paintball": "Paintball",
+    "kreedz": "Kreedz (kāpšana)",
+    "deathrun": "Deathrun",
+    "jailbreak": "Jailbreak",
+    "fun": "Izklaide",
+    "basebuilder": "Base Builder",
+    "soccerjam": "SoccerJam",
+    "zp5": "Zombie Plague Advanced",
+    "ze": "Zombie Escape",
+    "race": "Sacīkstes",
+    "shero": "SuperHero",
+    "laststand": "Pēdējā aizstāvība",
+    "br": "Battle Royale",
+    "br_duo": "Battle Royale: pa divi",
+    "br_squads": "Battle Royale: vienības"
+  },
   "addons": {
     "hook": {
       "name": "Āķis",
@@ -48,7 +81,7 @@
       "desc": "Asinis, ķermeņa gabali un šļakatas"
     },
     "dice": {
-      "name": "Roll the Dice",
+      "name": "Met kauliņu",
       "desc": "Raksti /rtd: nejaušs bonuss vai lāsts"
     },
     "parachute": {
@@ -60,5 +93,34 @@
       "desc": "Uzvaras mūzika; mp3 liec sound/roundsound"
     }
   },
-  "presets": {}
+  "presets": {
+    "competitive": {
+      "name": "Sacensību 5v5",
+      "desc": "Eksperta boti, $800 sākumā, īsi raundi"
+    },
+    "arcade": {
+      "name": "Arkādes haoss",
+      "desc": "Deathmatch, lāzeri, bojājumu skaitļi, bhop"
+    },
+    "sniperduel": {
+      "name": "Snaiperu duelis",
+      "desc": "AWP, tikai hedšoti, trīs eksperta boti"
+    },
+    "moonknife": {
+      "name": "Nažu cīņa uz Mēness",
+      "desc": "Naži, scoutzknivez gravitācija, bhop"
+    },
+    "zombienight": {
+      "name": "Zombiju nakts",
+      "desc": "Zombie Plague tumsā, pilns serveris"
+    },
+    "surf": {
+      "name": "Surfa sesija",
+      "desc": "surf_ski_2, gaisa kontrole, ieroči par brīvu"
+    },
+    "practice": {
+      "name": "Mierīgs treniņš",
+      "desc": "Viegli boti, $16000, bezgalīga munīcija"
+    }
+  }
 }

@@ -33,7 +33,40 @@
     "br_duo": "双人大逃杀：被击倒后由队友救起",
     "br_squads": "四人小队大逃杀：在大厅里组队"
   },
-  "modeNames": {},
+  "modeNames": {
+    "classic": "经典",
+    "csdm": "死亡竞赛",
+    "csdm_ffa": "个人混战",
+    "gungame": "Gun Game",
+    "gungame_team": "Gun Game（团队）",
+    "gungame_solo": "Gun Game（单人）",
+    "zombie": "Zombie Plague",
+    "match": "比赛（5v5）",
+    "knife": "刀战",
+    "pistols": "只用手枪",
+    "deagle": "只用沙鹰",
+    "awp": "只用 AWP",
+    "scoutz": "Scoutz & Knivez",
+    "grenadewar": "手雷大战",
+    "surf": "冲浪",
+    "war3": "Warcraft 3",
+    "hns": "躲猫猫",
+    "paintball": "Paintball",
+    "kreedz": "Kreedz（攀岩）",
+    "deathrun": "Deathrun",
+    "jailbreak": "越狱",
+    "fun": "娱乐",
+    "basebuilder": "Base Builder",
+    "soccerjam": "SoccerJam",
+    "zp5": "Zombie Plague Advanced",
+    "ze": "Zombie Escape",
+    "race": "竞速",
+    "shero": "SuperHero",
+    "laststand": "坚守到底",
+    "br": "大逃杀",
+    "br_duo": "大逃杀：双人",
+    "br_squads": "大逃杀：四人小队"
+  },
   "addons": {
     "hook": {
       "name": "钩锁",
@@ -48,7 +81,7 @@
       "desc": "鲜血、碎尸和血溅"
     },
     "dice": {
-      "name": "Roll the Dice",
+      "name": "掷骰子",
       "desc": "输入 /rtd 随机获得增益或诅咒"
     },
     "parachute": {
@@ -60,5 +93,34 @@
       "desc": "胜利音乐，mp3 放进 sound/roundsound"
     }
   },
-  "presets": {}
+  "presets": {
+    "competitive": {
+      "name": "竞技 5v5",
+      "desc": "专家机器人，$800 起步，短回合"
+    },
+    "arcade": {
+      "name": "街机混战",
+      "desc": "死亡竞赛、激光、伤害数字、连跳"
+    },
+    "sniperduel": {
+      "name": "狙击对决",
+      "desc": "AWP、只能爆头、三个专家机器人"
+    },
+    "moonknife": {
+      "name": "月球刀战",
+      "desc": "只用刀、scoutzknivez 重力、连跳"
+    },
+    "zombienight": {
+      "name": "僵尸之夜",
+      "desc": "黑暗中的 Zombie Plague，满员服务器"
+    },
+    "surf": {
+      "name": "冲浪时光",
+      "desc": "surf_ski_2，带空中控制和免费武器"
+    },
+    "practice": {
+      "name": "轻松练习",
+      "desc": "简单机器人，$16000，无限弹药"
+    }
+  }
 }
