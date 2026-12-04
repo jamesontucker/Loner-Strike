@@ -1345,6 +1345,14 @@ public client_putinserver(id)
 	for (new i = 0; i <= MaxClients && i < 33; i++)
 		g_MapKills[id][i] = g_MapKills[i][id] = 0
 	g_MapTk[id] = g_MapKnife[id] = 0
+	// (and nobody else's facts point at whoever had this slot before)
+	for (new i = 1; i <= MaxClients && i < 33; i++)
+	{
+		if (g_MapTk[i] == id)
+			g_MapTk[i] = 0
+		if (g_MapKnife[i] == id)
+			g_MapKnife[i] = 0
+	}
 	g_SpokeAt[id] = 0.0
 	g_BanterDepth[id] = 0
 	g_VoiceCount[id] = 0
@@ -4698,9 +4706,11 @@ public task_banter_back(const data[])
 	new bot = str_to_num(a), other = str_to_num(b), bool:team = str_to_num(c) == 1
 	if (!is_user_connected(bot) || !is_user_connected(other) || g_AiState[bot] || !can_answer(bot, other))
 		return
-	// (a thread going on: not when the model is swamped)
-	if (str_to_num(d) > 1 && model_busy() >= 4)
+	// (a thread going on: not when the model is swamped, and it counts toward the chat's rate cap)
+	new Float:now = get_gametime()
+	if ((str_to_num(d) > 1 && model_busy() >= 4) || rate_capped(now))
 		return
+	cap_count(now)
 	g_BanterDepth[bot] = max(str_to_num(d), 1)
 	g_SecondModel = true
 	answer(bot, "r_banter", other, team, 0.0, true)
@@ -10519,13 +10529,14 @@ ai_finish(bot, const said[])
 	}
 	new lv = get_pcvar_num(g_pLevel)
 	// someone heckles the story ("a goose? in ohio?"), the model writing it from the chat
-	if (np && lv >= 2 && random_float(0.0, 1.0) < (lv >= 3 ? 0.55 : 0.25))
+	if (np && (equal(g_AiSection[bot], "r_story") || equal(g_AiSection[bot], "r_life")) && lv >= 2 && random_float(0.0, 1.0) < (lv >= 3 ? 0.55 : 0.25))
 		set_task(delay + random_float(1.5, 3.0), "task_story_heckle", 0, fmt("%d %d %d", bot, g_AiTeam[bot] ? 1 : 0, g_AiHuman[bot]), 24)
 	// a bot-to-bot exchange may go on: the other one answers back, less likely each time (gm_botchat 3)
 	new other = g_AiHuman[bot]
 	if (equal(g_AiSection[bot], "r_banter") && model_fmt() >= 9 && lv >= 3 && is_user_connected(other) && is_user_bot(other))
 	{
 		new d = max(g_BanterDepth[bot], 1)
+		g_BanterDepth[bot] = 0
 		static const Float:GO_ON[] = { 0.6, 0.45, 0.3 }
 		if (d <= sizeof GO_ON && random_float(0.0, 1.0) < GO_ON[d - 1] * floatmin(personality(), 1.3))
 			set_task(delay + random_float(1.2, 2.5), "task_banter_back", 0, fmt("%d %d %d %d", other, bot, g_AiTeam[bot] ? 1 : 0, d + 1), 24)
@@ -10548,11 +10559,15 @@ public task_story_heckle(const data[])
 	new a[4], b[4], c[4]
 	parse(data, a, charsmax(a), b, charsmax(b), c, charsmax(c))
 	new teller = str_to_num(a), bool:team = str_to_num(b) == 1, asker = str_to_num(c)
-	if (!is_user_connected(teller) || !is_user_connected(asker) || !model_on() || model_busy() >= 3)
+	new Float:now = get_gametime()
+	if (!is_user_connected(teller) || !is_user_connected(asker) || !model_on() || model_busy() >= 3 || rate_capped(now))
 		return
-	g_RespSkip = 1 << (teller & 31)
+	cap_count(now)
+	// (the bots already answering a line to everyone stay skipped)
+	new oldskip = g_RespSkip
+	g_RespSkip = oldskip | (1 << (teller & 31))
 	new o = responder(asker, 0, WHO_ANY, team)
-	g_RespSkip = 0
+	g_RespSkip = oldskip
 	if (!o || o == teller || g_AiState[o] || !can_answer(o, teller))
 		return
 	g_BanterDepth[o] = 1
