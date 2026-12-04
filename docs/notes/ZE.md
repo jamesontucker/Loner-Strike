@@ -932,3 +932,22 @@ Brain ls-ze2 `3ef7479`, `1ceb098`:
   hulls start solid there (ceiling under ~96); the flood's crouch pass doesn't get through either. Finer side slides
   (every 4 units) and in-between jump heights (32, 44) were tried, changed nothing, and were taken out. Next: what
   the low passage is (a vent, a crouch-jump up into it) and why the crouched move fails.
+
+## Round 35: player clips in the navs (nuke, blackmesa), safe's long batch
+
+- New test `ls_mode ze clear x y z`: floor and ceiling by line traces, and whether a body fits standing or crouched.
+- nuke's "low passage" at (-1213 810..840) is a player clip: floor 0 to ceiling 320 by line, no room for a body
+  standing or crouched. The nav's learner (line traces) went across it, so the nav's way west - to (-2000 1025) and
+  the -384 level - is one no player has. The real way to the hall is still to be found (door_nuke's shaft, the vents).
+- blackmesa had the same at (2540 -3550): 35% of human time there, still in MoveTo, till the clock ran out.
+  - Fix (ls-ze3 `12f2c91`): a level link into an area a human couldn't get into twice is a bad link for everyone
+    (LsZeBadLink, as a failed climb already was), so the pack's paths go round. `bot_ls_ze_off` 131072 off.
+  - Put test at the clip: humans past it 314 rows vs 195 (two tries each). Batch (20 min): share at that stall 35% ->
+    7%; the pack now gets to the catwalks near the heli pad ((2500 1000), func_wall walkways over a 960 floor, gaps
+    jumped at: the next blocker). Regression arm glacial_dp 2/8.
+  - Tried and dropped: cutting such links at nav load by checking a body's room where two areas meet - it cut
+    hundreds of links per map (moon 1571, jurassic 1219) without catching these two.
+- safe, the boost running jump in 40-min batches: with it 0/10, 5.8% of human time past the wall, 2.6 climb-cell
+  infections a round; without it 0/9, 9.3%, 3.2. With moon's in-play climbs unchanged too, it's now a test
+  (`bot_ls_ze_steps 1`), off by default (ls-ze3 `7ceb212`).
+- Merged ls-ze3 into ls24 at this point (origin/ls-24 `2131f71`).
