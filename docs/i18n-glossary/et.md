@@ -362,3 +362,94 @@ Estonian players call a config.
 | Map doctor / Map simulator | Kaardiarst / Kaardisimulaator |
 | playtest | testmäng (verb: testi) |
 | GameBanana UI words (Technical, Tags, Custom Tag, Authors, Credits, Prefabs, Skins) | stay English |
+
+### Studio nodes (settled by the nodes pass)
+
+| English | Estonian |
+|---|---|
+| Rotation (pin, pitch/yaw/roll) | Pööramine (Rotation offset = Pööramise nihe); Direction = Suund (kept distinct) |
+| Velocity | Kiirusvektor (Speed = Kiirus) |
+| Scale | Skaala |
+| Transform | Transformatsioon (Get/Set Transform = Loe/Määra transformatsioon) |
+| At entity / At position / Local offset | Olemi juures / Asukohas / Kohalik nihe |
+| Spawned / Failed / Success / Moved / Failure reason | Spawnitud / Ebaõnnestus / Õnnestus / Liigutatud / Ebaõnnestumise põhjus |
+| handle (entity handle) | viide (olemiviide, NPC viide) |
+| Casting (cast) | Teisendus (cast); As Player = Mängijana |
+| Switch on Number/Text/Enum | Hargnemine arvu/teksti/enumi järgi |
+| Loop Body / Completed / First / Last | Tsükli keha / Lõpetatud / Esimene / Viimane |
+| For Each (array) / For Each Player / Entity / Creature / Row / Marker | Iga elemendi / mängija / olemi / olendi / rea / markeri kohta |
+| Holds (array type) | Sisaldab |
+| map (key->value collection) | sõnastik |
+| Is Valid / If Valid / Is Not Valid | Kas kehtiv / Kui kehtiv / Ei kehti |
+| Personality influence | Isiksuse mõju |
+| cooldown | ooteaeg (matches studio palette "Ooteajad") |
+| knocked down / downed | maha löödud / maas; Get Up = Aita püsti; bleed out = veritseb surnuks |
+| Begin/End Overlap | Kattumise algus / lõpp; Trigger Volume = Päästikuala, Volume pin = Ala |
+| Objective Marker | Eesmärgimarker |
+| turret | kahurtorn |
+| perk | perk (pl. perkid) |
+| pickup | korjatav |
+| interactable | interaktiivne objekt |
+| squad | salk |
+| radio announcer | Teadustaja (radio lines themselves stay English) |
+| Nobody (value) | mitte keegi |
+| Pitch (sound) / Volume (sound) | Helikõrgus / Helitugevus |
+| Times (multiplier) | Kordaja |
+| Make X / Break X (struct, vector, color) | Loo X / Lahuta X (palette „Loo {{name}}“) |
+
+### Editor and tools (settled)
+
+| English | Estonian |
+|---|---|
+| Bot people (tool) | Bottide isiksused |
+| Call Custom Event / Set Timer by Event (nodes) | Kutsu … / Määra taimer sündmusele … |
+| Get Row / Get Cell / For Each Row | Loe rida / Loe lahter / Iga rea kohta |
+| Frame (camera verb) | Näita vaates |
+| Content browser / drawer | Sisubrauser / sisusahtel |
+| Outline (panel) | Ülevaade |
+| Inspect (panel) | Inspektor |
+| Budget (editor) | Eelarve |
+| precache / precached | Precache / eellaaditud |
+| creature guard (reserve) | olendikaitse (reserv) |
+| Test run / Quick check / Full check | Proovikäivitus / Kiirkontroll / Täielik kontroll |
+| Playtest (button) | Testi |
+| Make it mine | Tee minu omaks |
+| snippet / library | katkend / teek |
+| tier / enraged | tase / raevus |
+| stand-in (model) | asendusmudel |
+| reach check (nav) | kättesaadavuse kontroll |
+| drop (nav link) | alla hüpe |
+| seal (cordon) | sulgemine |
+| Outline (editor panel) | Struktuur (Overview elsewhere is Ülevaade) |
+
+### In game (loner_et.txt, settled)
+
+| English | Estonian |
+|---|---|
+| Game Mode Menu chat tag "Game Mode" | Režiim |
+| rebel (Jailbreak) | mässaja |
+| kill on sight (KOS) | tapa nähes |
+| freeday / freekill | freeday / freekill (kept) |
+| last request (LR) | viimane soov |
+| Simon Says | Simon ütleb |
+| Red light, green light | Punane tuli, roheline tuli |
+| warday / hide and seek day | sõjapäev / peitusepäev |
+| armory / control room (JB) | relvaruum / juhtimisruum |
+| armory (Last Stand) | relvaruum |
+| wave / boss / hound pack / swarm | laine / boss / koerakari / parv |
+| power-up: full resupply / double pay / one-hit kills / airstrike | täielik varude täiendus / topeltpalk / ühe löögi tapud / õhurünnak |
+| sentry turret | valvetorn |
+| barricade repair kit | barrikaadi parandusvahend |
+| down / out (revive states) | maas / väljas |
+| zone / safe zone / supply drop | tsoon / ohutu tsoon / varustuspakk |
+| squad | salk (pl. salgad) |
+| extraction | evakuatsioon |
+| meeting (vote out) | koosolek |
+| rarity Common..Legendary | Tavaline / Ebatavaline / Haruldane / Eepiline / Legendaarne (tags T E H Ep L) |
+| compass N NE E SE S SW W NW | P KI I KA L ED LÄ LO |
+| perk | perk (pl. perkid) |
+| mystery box | müsteeriumikast |
+| link code (/link) | sidumiskood |
+| grappling hook | haakkonks |
+| Roll the Dice (add-on) | Viska täringut |
+| sentry turret / turret | valvetorn / kahurtorn |
