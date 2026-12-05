@@ -1,0 +1,140 @@
+{
+  "post": {
+    "couldntReachTheApp": "Tətbiqə qoşulmaq alınmadı."
+  },
+  "webStatus": {
+    "theServiceMovedToPort": "Xidmət {{port}} portuna keçdi. Cloudflare-də hostname-i http://localhost:{{port}} ünvanına yönləndirin.",
+    "theServiceIsUpdated": "Xidmət yeniləndi",
+    "theServiceIsSetUp": "Xidmət quruldu. HTTPS sertifikatı bir dəqiqə çəkə bilər.",
+    "theServiceIsSetUp2": "Xidmət quruldu",
+    "updatingTheServiceOn": "Xidmət yenilənir: {{name}}…",
+    "settingUpTheServiceOn": "Xidmət qurulur: {{name}}…",
+    "turnOffTheServiceFast": "Xidmət bağlansın? Sürətli endirmə, Discord mesajları və köməkçilər üçün ortaq idarə də işləməyəcək.",
+    "turnItOff": "Bağla",
+    "theServiceIsOffYour": "Xidmət bağlıdır. Digər dəyişiklikləriniz hələ yadda saxlanmayıb.",
+    "theServiceIsOff": "Xidmət bağlıdır",
+    "turningOffTheServiceOn": "Xidmət bağlanır: {{name}}…",
+    "settingUp": "Qurulur",
+    "turningOff": "Bağlanır",
+    "notAnswering": "Cavab vermir",
+    "aSmallServiceOnThe": "Serverdə kiçik xidmət. Özü-özlüyündə Discord-a kimin oynadığını yazır. Sizin domeninizdə ünvan olanda oyunçulara sürətli endirmə də verir, kompüteriniz sönülü olanda köməkçilərə ortaq idarədən istifadəyə imkan verir və saytınıza serverin adını, xəritəsini və oyunçularını bildirir.",
+    "cantReachTheAppShowing": "Tətbiqə qoşulmaq olmur. Son bildirdiyi göstərilir.",
+    "service": "Xidmət",
+    "itsOffFillInThe": "Bağlıdır. Ayarları doldurub «Quraşdır» basın.",
+    "runningOnTheServerIt": "Serverdə işləyir. Discord mesajlarını göndərir. Sürətli endirmə, köməkçilər üçün ortaq idarə və saytınız üçün ünvan əlavə edin.",
+    "game": "Oyun",
+    "thePageWorksTheGame": "Səhifə işləyir. Oyun serveri hazırda ona cavab vermir, ona görə saytınız onu oflayn göstərir.",
+    "statusPageAddress": "Status səhifəsinin ünvanı",
+    "visitCounterAddress": "Ziyarət sayğacının ünvanı",
+    "fastDownloads": "Sürətli endirmə",
+    "pasteTheStatusPageAddress": "Status səhifəsinin ünvanını saytınızın istədiyi yerə yapışdırın.",
+    "checkedFromThisComputerEvery": "Bu kompüterdən hər 15 saniyədən bir yoxlanılır.",
+    "turnOff": "Bağla",
+    "settings": "Ayarlar",
+    "discord": "Discord",
+    "keepsAMessageInA": "Kanaldakı mesajı kimin oynadığına görə yeniləyir və insanlar oynamağa gələndə yazır, ən çoxu saatda bir dəfə. Ünvansız işləyir. {{hookHowto}}",
+    "setAPublicAddressFor": "Mesajlar necə qoşulmağı deyə bilsin deyə əvvəlcə <TabLink>Kim qoşula bilər</TabLink> tabında server üçün «Açıq ünvan» təyin edin.",
+    "liveStatusMessage": "Canlı status mesajı",
+    "theChannelForTheLive": "canlı mesaj üçün kanal",
+    "whenPeopleComeOn": "İnsanlar gələndə",
+    "theChannelPeopleChatIn": "insanların yazışdığı kanal",
+    "address": "Ünvan",
+    "aNameOnADomain": "Sizin domeninizdə, oyunçuların qoşulduğundan ayrı ad. Yalnız Discord mesajları istəyirsinizsə, boş saxlayın.",
+    "neededForFastDownloadsShared": "Sürətli endirmə, köməkçilər üçün ortaq idarə və saytınız üçün lazımdır. Discord üçün lazım deyil.",
+    "howItsReached": "Necə çatılır",
+    "itsOwnHttpsCaddy": "Öz HTTPS-i (Caddy)",
+    "cloudflareTunnel": "Cloudflare Tunnel",
+    "cloudflareCarriesTheAddressTo": "Cloudflare ünvanı tunel vasitəsilə serverə çatdırır, ona görə heç bir port açılmır.",
+    "theServerAnswersOnIts": "Server pulsuz HTTPS sertifikatı ilə özü cavab verir. TCP 80 və 443 portlarını açır.",
+    "theAppOpensTcp80": "Tətbiq maşında TCP 80 və 443 açır. Provayderinizin öz firewall-u varsa (məsələn, Hetzner Cloud Firewall), orada da TCP 80 və 443-ə icazə verin. Ad serverə yönələndən sonra Caddy sertifikatı özü alır.",
+    "usingTheCloudflareTunnelAlready": "Bu maşında artıq olan Cloudflare Tunnel işlədilir.",
+    "inCloudflareTheTunnelsPublic": "Cloudflare-də tunelin public hostname-i {{domain}} <code>{{service}}</code> ünvanına yönəlməlidir.",
+    "theresACloudflareTunnelOn": "Bu maşında Cloudflare Tunnel var, amma işləmir. SSH ilə sudo systemctl start cloudflared əmri ilə yenidən başladın və ya yenisini yaratmaq üçün aşağıya token yapışdırın.",
+    "inCloudflareOpenZeroTrust": "Cloudflare-də «Zero Trust > Networks > Tunnels» açın və Cloudflared tipli tunel yaradın.",
+    "addAPublicHostnameWith": "Public hostname əlavə edin: {{domain}}, xidmət <code>{{service}}</code>.",
+    "onTheInstallConnectorPage": "«Install connector» səhifəsində tokeni (cloudflared service install-dan sonrakı uzun mətni) kopyalayıb bura yapışdırın.",
+    "tunnelToken": "Tunel tokeni",
+    "keptOnThisComputerAnd": "Bu kompüterdə və serverdə saxlanılır, yalnız onların administratorları oxuya bilər. Yadda saxlanandan sonra yenidən göstərilmir.",
+    "saved": "Yadda saxlanılıb",
+    "pasteTheToken": "Tokeni yapışdırın",
+    "playersGetMissingMapsSounds": "Oyunçular çatışmayan xəritələri, səsləri və modelləri oyundan yavaş-yavaş yox, buradan saniyələr ərzində alır. Serverin endirmə ünvanını sizin üçün təyin edir",
+    "playersGetMissingMapsSounds2": "Oyunçular çatışmayan xəritələri, səsləri və modelləri oyundan yavaş-yavaş yox, saniyələr ərzində alır. Əvvəlcə yuxarıda ünvan daxil edin",
+    "sitesThatMayShowIt": "Onu göstərə biləcək saytlar (istəyə bağlı)",
+    "yourSitesAddressBrowsersOnly": "Saytınızın ünvanı. Brauzerlər serverin canlı statusunu yalnız bu saytlara oxumağa icazə verir. Hər sətirdə bir.",
+    "enterAnAddressAboveFirst": "Əvvəlcə yuxarıda ünvan daxil edin",
+    "sitesThatMayShowIt2": "Onu göstərə biləcək saytlar",
+    "onlyForShowingTheServers": "Yalnız serverin adını, xəritəsini və oyunçularını öz saytınızda göstərmək üçün. Saytınız yoxdursa, boş saxlayın.",
+    "visitCounterCountsEachVisit": "Ziyarət sayğacı<span>Saytınıza hər ziyarəti sayır. Ünvan saxlamır və cookie qoymur. Yuxarıda sayt lazımdır</span>",
+    "visitCounter": "Ziyarət sayğacı",
+    "savedTokensAndLinksShow": "Saxlanılmış tokenlər və linklər Loner-Strike işləyən kompüterdə göstərilir. Burada onları əvəz edə bilərsiniz.",
+    "saveAndUpdate": "Yadda saxla və yenilə",
+    "install": "Quraşdır",
+    "updatingTheService": "Xidmət yenilənir…",
+    "settingUpTheService": "Xidmət qurulur…",
+    "unsavedChanges": "Yadda saxlanmamış dəyişikliklər",
+    "settingUpInstalls": "İlk dəfə qurulma bir-iki dəqiqə çəkə bilər, çünki bu quraşdırılır: {{name}}.",
+    "playingOn": "{{name}}, oynayır: {{players}} / {{max_players}}, xəritə: {{map}}",
+    "playingOnBots_one": "{{name}}, oynayır: {{players}} / {{max_players}}, xəritə: {{map}} ({{count}} bot)",
+    "playingOnBots_other": "{{name}}, oynayır: {{players}} / {{max_players}}, xəritə: {{map}} ({{count}} bot)",
+    "yourAddress": "ünvanınız",
+    "running": "İşləyir",
+    "off": "Bağlı",
+    "turningOffBusy": "Bağlanır…",
+    "settingUpInstallsService": "İlk dəfə qurulma bir-iki dəqiqə çəkə bilər, çünki xidmət quraşdırılır.",
+    "dnsRecordAt": "{{domain}} üçün DNS qeydi əlavə edin: A tipli, {{ip}} ünvanına yönələn. Cloudflare ilə boz buludu (DNS only) və ya SSL/TLS rejimi Full olan narıncı buludu işlədin.",
+    "dnsRecordAtServer": "{{domain}} üçün DNS qeydi əlavə edin: A tipli, serverin IP ünvanına yönələn. Cloudflare ilə boz buludu (DNS only) və ya SSL/TLS rejimi Full olan narıncı buludu işlədin.",
+    "pasteStatusAndCounter": "Status səhifəsinin ünvanını saytınızın istədiyi yerə yapışdırın. Sayğac ünvanı ziyarət sayğacı istənilən yerə gedir."
+  },
+  "hookField": {
+    "removedWhenYouSave": "Yadda saxlayanda silinəcək",
+    "saved": "Yadda saxlanılıb",
+    "webhookUrlFor": "Webhook URL: {{what}}",
+    "keep": "Saxla",
+    "remove": "Sil"
+  },
+  "secretInput": {
+    "hide": "Gizlət",
+    "show": "Göstər"
+  },
+  "portNote": {
+    "portInUse": "{{usualPort}} portu bu maşında artıq işlədilir, ona görə bu server {{port}} portunu işlədir. Cloudflare-də <code>http://localhost:{{port}}</code> işlədin."
+  },
+  "pagesPreviews": {
+    "addCloudflarePagesPreviews": "Cloudflare Pages önizləmələrini əlavə et",
+    "pagesProjectName": "Pages layihəsinin adı",
+    "add": "Əlavə et",
+    "cancel": "Ləğv et"
+  },
+  "health": {
+    "sharedControl": "Ortaq idarə",
+    "fastDownloads": "Sürətli endirmə",
+    "discordLiveMessage": "Discord canlı mesajı",
+    "discordPosts": "Discord yazıları",
+    "checkingTheRestFromOutside": "Qalanı kənardan yoxlanılır…",
+    "working": "İşləyir",
+    "notWorking": "İşləmir: {{why}}",
+    "checkAgain": "Yenidən yoxla",
+    "checking": "Yoxlanılır…"
+  },
+  "copyRow": {
+    "copied": "Kopyalandı",
+    "couldntCopySelectTheText": "Kopyalamaq alınmadı. Əvəzində mətni seçin.",
+    "copy": "Kopyala"
+  },
+  "hookHelp": {
+    "keptOnThisComputerAnd": "Bu kompüterdə və serverdə saxlanılır, yalnız onların administratorları oxuya bilər. Yadda saxlanandan sonra yenidən göstərilmir."
+  },
+  "title": {
+    "websiteDownloadsDiscord": "Sayt, endirmələr və Discord"
+  },
+  "secretShow": {
+    "token": "Tunel tokenini göstər",
+    "live": "Canlı status mesajını göstər",
+    "busy": "«İnsanlar gələndə» göstər"
+  },
+  "secretHide": {
+    "token": "Tunel tokenini gizlət",
+    "live": "Canlı status mesajını gizlət",
+    "busy": "«İnsanlar gələndə» gizlət"
+  }
+}
