@@ -1,0 +1,140 @@
+{
+  "post": {
+    "couldntReachTheApp": "Sovellukseen ei saatu yhteyttä."
+  },
+  "webStatus": {
+    "theServiceMovedToPort": "Palvelu siirtyi porttiin {{port}}. Ohjaa Cloudflaressa hostname osoitteeseen http://localhost:{{port}}.",
+    "theServiceIsUpdated": "Palvelu on päivitetty",
+    "theServiceIsSetUp": "Palvelu on otettu käyttöön. HTTPS-varmenteessa voi kestää minuutti.",
+    "theServiceIsSetUp2": "Palvelu on otettu käyttöön",
+    "updatingTheServiceOn": "Päivitetään palvelua palvelimella {{name}}…",
+    "settingUpTheServiceOn": "Otetaan palvelu käyttöön palvelimella {{name}}…",
+    "turnOffTheServiceFast": "Kytketäänkö palvelu pois? Myös nopeat lataukset, Discord-viestit ja apulaisten jaettu hallinta lakkaavat toimimasta.",
+    "turnItOff": "Kytke pois",
+    "theServiceIsOffYour": "Palvelu on pois päältä. Muita muutoksiasi ei ole vielä tallennettu.",
+    "theServiceIsOff": "Palvelu on pois päältä",
+    "turningOffTheServiceOn": "Kytketään palvelu pois palvelimelta {{name}}…",
+    "settingUp": "Otetaan käyttöön",
+    "turningOff": "Kytketään pois",
+    "notAnswering": "Ei vastaa",
+    "aSmallServiceOnThe": "Pieni palvelu palvelimella. Itsessään se kertoo Discordiin, kuka pelaa. Kun sille annetaan osoite omistamastasi verkkotunnuksesta, se myös antaa pelaajille nopeat lataukset, antaa apulaisten käyttää jaettua hallintaa tietokoneesi ollessa pois päältä ja kertoo verkkosivullesi palvelimen nimen, kartan ja pelaajat.",
+    "cantReachTheAppShowing": "Sovellukseen ei saada yhteyttä. Näytetään viimeksi raportoitu.",
+    "service": "Palvelu",
+    "itsOffFillInThe": "Se on pois päältä. Täytä asetukset ja paina ”Asenna”.",
+    "runningOnTheServerIt": "Käynnissä palvelimella. Se lähettää Discord-viestit. Lisää osoite nopeita latauksia, apulaisten jaettua hallintaa ja verkkosivuasi varten.",
+    "game": "Peli",
+    "thePageWorksTheGame": "Sivu toimii. Pelipalvelin ei vastaa sille juuri nyt, joten sivustosi näyttää sen offline-tilassa.",
+    "statusPageAddress": "Tilasivun osoite",
+    "visitCounterAddress": "Kävijälaskurin osoite",
+    "fastDownloads": "Nopeat lataukset",
+    "pasteTheStatusPageAddress": "Liitä tilasivun osoite siihen kohtaan, jossa sivustosi sitä pyytää.",
+    "checkedFromThisComputerEvery": "Tarkistetaan tältä tietokoneelta 15 sekunnin välein.",
+    "turnOff": "Kytke pois",
+    "settings": "Asetukset",
+    "discord": "Discord",
+    "keepsAMessageInA": "Pitää kanavalla viestin ajan tasalla siitä, kuka pelaa, ja ilmoittaa, kun ihmisiä tulee pelaamaan, enintään kerran tunnissa. Toimii ilman osoitetta. {{hookHowto}}",
+    "setAPublicAddressFor": "Aseta palvelimelle ensin julkinen osoite välilehdellä ”<TabLink>Kuka voi liittyä</TabLink>”, jotta viesteissä voidaan kertoa, miten liitytään.",
+    "liveStatusMessage": "Reaaliaikainen tilaviesti",
+    "theChannelForTheLive": "reaaliaikaisen viestin kanava",
+    "whenPeopleComeOn": "Kun ihmisiä tulee pelaamaan",
+    "theChannelPeopleChatIn": "kanava, jolla ihmiset juttelevat",
+    "address": "Osoite",
+    "aNameOnADomain": "Nimi omistamassasi verkkotunnuksessa, erillään siitä, johon pelaajat yhdistävät. Jätä tyhjäksi, jos haluat vain Discord-viestit.",
+    "neededForFastDownloadsShared": "Tarvitaan nopeisiin latauksiin, apulaisten jaettuun hallintaan ja verkkosivuusi. Ei tarvita Discordiin.",
+    "howItsReached": "Miten siihen päästään",
+    "itsOwnHttpsCaddy": "Oma HTTPS (Caddy)",
+    "cloudflareTunnel": "Cloudflare Tunnel",
+    "cloudflareCarriesTheAddressTo": "Cloudflare kuljettaa osoitteen palvelimelle tunnelin kautta, joten portteja ei avata.",
+    "theServerAnswersOnIts": "Palvelin vastaa itse, ilmaisella HTTPS-varmenteella. Avaa TCP-portit 80 ja 443.",
+    "theAppOpensTcp80": "Sovellus avaa koneella TCP-portit 80 ja 443. Jos palveluntarjoajallasi on oma palomuuri (esimerkiksi Hetznerin Cloud Firewall), salli TCP 80 ja 443 myös siellä. Caddy hakee varmenteen itse, kun nimi osoittaa palvelimeen.",
+    "usingTheCloudflareTunnelAlready": "Käytetään tällä koneella jo olevaa Cloudflare Tunnelia.",
+    "inCloudflareTheTunnelsPublic": "Cloudflaressa tunnelin julkisen hostnamen {{domain}} pitäisi osoittaa kohteeseen <code>{{service}}</code>.",
+    "theresACloudflareTunnelOn": "Tällä koneella on Cloudflare Tunnel, mutta se ei ole käynnissä. Käynnistä se uudelleen SSH:n kautta komennolla sudo systemctl start cloudflared tai liitä alle tunnus tehdäksesi uuden.",
+    "inCloudflareOpenZeroTrust": "Avaa Cloudflaressa ”Zero Trust”, sitten ”Networks” ja ”Tunnels” ja luo Cloudflared-tyyppinen tunneli.",
+    "addAPublicHostnameWith": "Lisää julkinen hostname: {{domain}}, palveluna <code>{{service}}</code>.",
+    "onTheInstallConnectorPage": "Kopioi ”Install connector” -sivulta tunnus (pitkä teksti komennon cloudflared service install jälkeen) ja liitä se tähän.",
+    "tunnelToken": "Tunnelin tunnus",
+    "keptOnThisComputerAnd": "Säilytetään tällä tietokoneella ja palvelimella, vain niiden ylläpitäjien luettavissa. Sitä ei näytetä uudelleen tallennuksen jälkeen.",
+    "saved": "Tallennettu",
+    "pasteTheToken": "Liitä tunnus",
+    "playersGetMissingMapsSounds": "Pelaajat saavat puuttuvat kartat, äänet ja mallit täältä sekunneissa eivätkä hitaasti pelin kautta. Asettaa palvelimen latausosoitteen puolestasi",
+    "playersGetMissingMapsSounds2": "Pelaajat saavat puuttuvat kartat, äänet ja mallit sekunneissa eivätkä hitaasti pelin kautta. Anna ensin osoite yllä",
+    "sitesThatMayShowIt": "Sivustot, jotka saavat näyttää sen (valinnainen)",
+    "yourSitesAddressBrowsersOnly": "Sivustosi osoite. Selaimet antavat vain näiden sivustojen lukea palvelimen reaaliaikaisen tilan. Yksi per rivi.",
+    "enterAnAddressAboveFirst": "Anna ensin osoite yllä",
+    "sitesThatMayShowIt2": "Sivustot, jotka saavat näyttää sen",
+    "onlyForShowingTheServers": "Vain palvelimen nimen, kartan ja pelaajien näyttämiseen omalla sivustollasi. Jätä tyhjäksi, jos sinulla ei ole sellaista.",
+    "visitCounterCountsEachVisit": "Kävijälaskuri<span>Laskee jokaisen käynnin sivustollasi. Ei säilytä osoitteita eikä aseta evästeitä. Vaatii sivuston yllä</span>",
+    "visitCounter": "Kävijälaskuri",
+    "savedTokensAndLinksShow": "Tallennetut tunnukset ja linkit näkyvät tietokoneella, jolla Loner-Strike on käynnissä. Täällä voit korvata ne.",
+    "saveAndUpdate": "Tallenna ja päivitä",
+    "install": "Asenna",
+    "updatingTheService": "Päivitetään palvelua…",
+    "settingUpTheService": "Otetaan palvelu käyttöön…",
+    "unsavedChanges": "Tallentamattomia muutoksia",
+    "settingUpInstalls": "Ensimmäisellä kerralla käyttöönotto voi kestää minuutin tai kaksi, kun se asentaa: {{name}}.",
+    "playingOn": "{{name}}, {{players}}/{{max_players}} pelaa kartalla {{map}}",
+    "playingOnBots_one": "{{name}}, {{players}}/{{max_players}} pelaa kartalla {{map}} ({{count}} botti)",
+    "playingOnBots_other": "{{name}}, {{players}}/{{max_players}} pelaa kartalla {{map}} ({{count}} bottia)",
+    "yourAddress": "osoitteesi",
+    "running": "Käynnissä",
+    "off": "Pois",
+    "turningOffBusy": "Kytketään pois…",
+    "settingUpInstallsService": "Ensimmäisellä kerralla käyttöönotto voi kestää minuutin tai kaksi, kun se asentaa palvelun.",
+    "dnsRecordAt": "Lisää DNS-tietue verkkotunnukselle {{domain}}: tyyppi A, osoittamaan IP-osoitteeseen {{ip}}. Cloudflaressa käytä harmaata pilveä (DNS only) tai oranssia pilveä SSL/TLS-tilalla Full.",
+    "dnsRecordAtServer": "Lisää DNS-tietue verkkotunnukselle {{domain}}: tyyppi A, osoittamaan palvelimen IP-osoitteeseen. Cloudflaressa käytä harmaata pilveä (DNS only) tai oranssia pilveä SSL/TLS-tilalla Full.",
+    "pasteStatusAndCounter": "Liitä tilasivun osoite siihen kohtaan, jossa sivustosi sitä pyytää. Laskurin osoite menee kohtaan, jossa pyydetään kävijälaskuria."
+  },
+  "hookField": {
+    "removedWhenYouSave": "Poistetaan, kun tallennat",
+    "saved": "Tallennettu",
+    "webhookUrlFor": "Webhook-URL: {{what}}",
+    "keep": "Säilytä",
+    "remove": "Poista"
+  },
+  "secretInput": {
+    "hide": "Piilota",
+    "show": "Näytä"
+  },
+  "portNote": {
+    "portInUse": "Portti {{usualPort}} on jo käytössä tällä koneella, joten tämä palvelin käyttää porttia {{port}}. Käytä Cloudflaressa osoitetta <code>http://localhost:{{port}}</code>."
+  },
+  "pagesPreviews": {
+    "addCloudflarePagesPreviews": "Lisää Cloudflare Pagesin esikatselut",
+    "pagesProjectName": "Pages-projektin nimi",
+    "add": "Lisää",
+    "cancel": "Peruuta"
+  },
+  "health": {
+    "sharedControl": "Jaettu hallinta",
+    "fastDownloads": "Nopeat lataukset",
+    "discordLiveMessage": "Discordin reaaliaikainen viesti",
+    "discordPosts": "Discord-julkaisut",
+    "checkingTheRestFromOutside": "Tarkistetaan loput ulkopuolelta…",
+    "working": "Toimii",
+    "notWorking": "Ei toimi: {{why}}",
+    "checkAgain": "Tarkista uudelleen",
+    "checking": "Tarkistetaan…"
+  },
+  "copyRow": {
+    "copied": "Kopioitu",
+    "couldntCopySelectTheText": "Kopiointi epäonnistui. Valitse teksti itse.",
+    "copy": "Kopioi"
+  },
+  "hookHelp": {
+    "keptOnThisComputerAnd": "Säilytetään tällä tietokoneella ja palvelimella, vain niiden ylläpitäjien luettavissa. Ei näytetä uudelleen tallennuksen jälkeen."
+  },
+  "title": {
+    "websiteDownloadsDiscord": "Verkkosivu, lataukset ja Discord"
+  },
+  "secretShow": {
+    "token": "Näytä tunnelin tunnus",
+    "live": "Näytä reaaliaikainen tilaviesti",
+    "busy": "Näytä, kun ihmisiä tulee pelaamaan"
+  },
+  "secretHide": {
+    "token": "Piilota tunnelin tunnus",
+    "live": "Piilota reaaliaikainen tilaviesti",
+    "busy": "Piilota, kun ihmisiä tulee pelaamaan"
+  }
+}
