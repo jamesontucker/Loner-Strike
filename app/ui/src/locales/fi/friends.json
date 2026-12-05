@@ -1,0 +1,196 @@
+{
+  "method": {
+    "lan": {
+      "name": "Tämä verkko",
+      "blurb": "Kaverit samassa huoneessa tai samassa Wi-Fi-verkossa",
+      "tag": "LAN-bileet"
+    },
+    "direct": {
+      "name": "Suora",
+      "blurb": "Reititin avaa portin itse. Paras ping, ei mitään asennettavaa",
+      "tag": "UPnP"
+    },
+    "playit": {
+      "blurb": "Ilmainen välityspalvelu. Kavereiden ei tarvitse asentaa mitään"
+    },
+    "tailscale": {
+      "blurb": "Yksityinen verkko, johon kaikki liittyvät"
+    },
+    "zerotier": {
+      "blurb": "Virtuaalinen LAN, johon kaikki liittyvät"
+    },
+    "radmin": {
+      "blurb": "Virtuaalinen LAN pelaajille",
+      "tag": "Vain Windows"
+    },
+    "hamachi": {
+      "blurb": "Vanhempi virtuaalinen LAN. Ilmainen enintään 5 hengelle"
+    }
+  },
+  "busy": {
+    "connect": "Yhdistetään playit.gg:hen…",
+    "disconnect": "Katkaistaan yhteys playit.gg:hen…",
+    "cancel": "Perutaan…",
+    "start": "Aloitetaan jakaminen…",
+    "stop": "Lopetetaan jakaminen…",
+    "server": "Tallennetaan palvelintasi…",
+    "method": "Vaihdetaan kavereiden yhteystapaa…",
+    "other": "Käsitellään…"
+  },
+  "vlanInfo": {
+    "zerotier": "ZeroTier yhdistää tietokoneenne yhdeksi yksityiseksi verkoksi internetin yli, joten pelisi näkyy kavereiden LAN-välilehdellä kuin olisitte samassa huoneessa. Kaikki asentavat sen ja liittyvät verkkoosi.",
+    "radmin": "Radmin VPN on ilmainen virtuaalinen LAN Windowsille, suosittu vanhoissa peleissä. Kaikki asentavat sen ja liittyvät verkkoosi, minkä jälkeen pelisi näkyy heidän LAN-välilehdellään.",
+    "hamachi": "Hamachi on vanhempi virtuaalinen LAN, jota moni käyttää yhä peleihin. Kaikki liittyvät verkkoosi sen tunnuksella ja salasanalla; ilmaisiin verkkoihin mahtuu 5 henkeä."
+  },
+  "invite": {
+    "join": "Liity peliini ({{game}}).",
+    "joinNamed": "Liity peliini ”{{name}}” ({{game}}).",
+    "lanTab": "Avaa pelissä ”Find Servers”, sitten ”LAN”, ja liity. Tai avaa konsoli (~) ja kirjoita:",
+    "browser": "Liitä tämä selaimen osoiteriville, niin Steam avaa pelin ja liittyy:",
+    "console": "Tai avaa pelissä konsoli (~) ja kirjoita:",
+    "password": "Salasana: {{pw}}",
+    "firstTime": "Kun liityt ensimmäisen kerran, peli lataa karttani, mikä voi kestää hetken."
+  },
+  "copied": "Kopioitu",
+  "copyFailed": "Kopiointi epäonnistui. Valitse teksti ja kopioi se itse.",
+  "noAddress": "Tämän tietokoneen verkko-osoitetta ei löytynyt.",
+  "which": {
+    "title": "Oma peli vai dedikoitu palvelin",
+    "yours": "Kaverit liittyvät peliin, jota pelaat: pelisi on palvelin. Kun lopetat, vaihdat peliä tai pelisi kaatuu, kaikki putoavat pois.",
+    "dedicated": "Isommalle porukalle tai koko illaksi pyöritä dedikoitua palvelinta: se pyörii itsenäisesti tällä tietokoneella tai vuokratulla koneella, ja sinä pelaat kuten muutkin.",
+    "make": "Tee dedikoitu palvelin",
+    "which": "Kumpaa kannattaa käyttää?"
+  },
+  "changeFailed": "Jakamisen muuttaminen epäonnistui. Yritä uudelleen.",
+  "unreachable": "Sovellukseen ei saatu yhteyttä.",
+  "opening": "Pyydetään reititintä avaamaan portti…",
+  "closing": "Suljetaan portti reitittimeltä…",
+  "titleServer": "Kuka voi liittyä",
+  "title": "Pelaa kavereiden kanssa",
+  "notInVersion": "Jakaminen ei ole vielä mukana tässä sovelluksen versiossa.",
+  "loadFailed": "Kavereiden yhteystapojen lataus epäonnistui.",
+  "vlan": {
+    "intro": "Pidä {{app}} käynnissä ja liity ensin verkkooni ({{site}}).",
+    "install": "Asenna {{app}}",
+    "running": "Käynnissä.",
+    "download": "<link>Lataa {{app}}</link> (ilmainen) tälle tietokoneelle ja jokaiselle kaverille.",
+    "make": "Tee verkko ja jaa se",
+    "start": "Käynnistä pelisi",
+    "seeLan": "Kun olette samassa verkossa ({{app}}), kaverit näkevät palvelimesi <b>Find Servers</b> -ikkunan <b>LAN</b>-välilehdellä, tai he voivat käyttää alla olevaa osoitetta.",
+    "zerotierHint": "Luo ilmainen verkko osoitteessa my.zerotier.com, liity siihen ZeroTier-sovelluksesta sen Network ID:llä ja lähetä ID kavereille. Hyväksy heidät verkon jäsenlistassa, kun he liittyvät.",
+    "radminMac": "Radmin VPN toimii vain Windowsissa, joten se ei toimi Macilla.",
+    "radminHint": "Valitse Radmin VPN:ssä Network-valikosta ”Create network”, anna verkolle nimi ja salasana ja lähetä molemmat kavereillesi, jotta he voivat liittyä.",
+    "hamachiFree": "Ilmaisessa versiossa verkkoon mahtuu 5 henkeä.",
+    "hamachiHint": "Luo Hamachissa uusi verkko tunnuksella ja salasanalla ja lähetä molemmat kavereillesi, jotta he voivat liittyä siihen."
+  },
+  "lan": {
+    "same": "Saa kaikki samaan verkkoon",
+    "sameNote": "Sama Wi-Fi tai kytkettynä samaan reitittimeen.",
+    "startServer": "Käynnistä palvelin",
+    "startGame": "Käynnistä pelisi",
+    "mac": "Kun kaveri liittyy ensimmäisen kerran, Mac saattaa kysyä, sallitaanko pelille (CrossOver) saapuvat yhteydet: valitse ”Salli”.",
+    "windows": "Ensimmäisellä kerralla Windows saattaa kysyä, päästetäänkö peli palomuurin läpi: salli se yksityisissä verkoissa. Jos kaverit eivät vieläkään näe sitä, Windows saattaa pitää tätä Wi-Fi-verkkoa julkisena: avaa ”Asetukset > Verkko ja Internet”, avaa Wi-Fi-verkkosi ja valitse ”Yksityinen verkko”.",
+    "join": "Kaverit liittyvät LAN-välilehdeltä",
+    "joinNote": "Avaa Counter-Strikessä <b>Find Servers</b> ja <b>LAN</b>-välilehti, niin palvelimesi on siellä.",
+    "joinNoteNamed": "Avaa Counter-Strikessä <b>Find Servers</b> ja <b>LAN</b>-välilehti, niin palvelimesi on siellä nimellä ”{{name}}”."
+  },
+  "direct": {
+    "open": "Avaa portti reitittimestä",
+    "openInfo": "Kaverit yhdistävät suoraan tietokoneeseesi, joten ping on niin matala kuin voi. Vaatii UPnP:n päälle reitittimessä, eikä toimi, jos internetyhteytesi jakaa saman osoitteen asiakkaiden kesken.",
+    "note": "Loner-Strike pyytää reititintä ohjaamaan peliliikenteen tälle tietokoneelle (UPnP) ja sulkee sen taas, kun lopetat tai suljet sovelluksen.",
+    "elsewhereServer": "Suora yhteys on nyt auki portille {{port}}. Jos käynnistät sen täällä, se siirtyy tälle palvelimelle.",
+    "elsewhereGame": "Suora yhteys on nyt auki portille {{port}}. Jos käynnistät sen täällä, se siirtyy tähän peliin.",
+    "stop": "Pysäytä",
+    "stopping": "Pysäytetään…",
+    "start": "Käynnistä",
+    "asking": "Kysytään reitittimeltä…",
+    "shared": "Internetyhteytesi jakaa osoitteensa muiden asiakkaiden kanssa (yleistä mobiili- ja joillain kuituliittymillä), joten kaverit eivät saa sinuun suoraa yhteyttä. Käytä sen sijaan playit.gg:tä.",
+    "send": "Lähetä kavereille osoitteesi",
+    "sendNoteWho": "Se on kotisi internetosoite, joten jaa se vain kavereille. Aseta liittymissalasana kohdassa ”Kuka voi liittyä”.",
+    "sendNoteServer": "Se on kotisi internetosoite, joten jaa se vain kavereille. Aseta liittymissalasana kohdassa ”Palvelimesi”."
+  },
+  "playit": {
+    "account": "Tee ilmainen playit.gg-tili",
+    "accountInfo": "playit.gg välittää peliliikenteen omien palvelimiensa kautta, joten reitittimeen ei tarvitse koskea eikä kavereiden tarvitse asentaa mitään. Ping on hieman korkeampi kuin suoralla yhteydellä riippuen siitä, kuinka kaukana välityspalvelin on.",
+    "done": "Valmis.",
+    "signUp": "<link>Rekisteröidy playit.gg:ssä</link> ja vahvista sitten saamasi sähköposti. Ilmainen versio riittää.",
+    "connect": "Yhdistä tämä tietokone tiliisi",
+    "disconnect": "Katkaise yhteys",
+    "disconnecting": "Katkaistaan yhteyttä…",
+    "disconnectAsk": "Katkaistaanko yhteys playit.gg:hen? Sinun pitää hyväksyä se uudelleen.",
+    "retry": "Yritä uudelleen",
+    "connecting": "Yhdistetään…",
+    "approve": "Avaa playit.gg ja hyväksy tämä tietokone",
+    "comeBack": " ja palaa sitten tänne.",
+    "waitingApprove": "Odotetaan hyväksyntääsi…",
+    "waitingPage": "Odotetaan sivun avautumista…",
+    "cancel": "Peruuta",
+    "canceling": "Perutaan…",
+    "connectBtn": "Yhdistä playit.gg:hen",
+    "share": "Jaa peli",
+    "onlyOpen": "Jakaminen toimii vain, kun Loner-Strike on auki.",
+    "onceConnected": "Käytettävissä, kun tämä tietokone on yhdistetty.",
+    "elsewhereServer": "playit.gg jakaa nyt peliäsi tai toista palvelinta. Jos käynnistät sen täällä, jakaminen siirtyy.",
+    "elsewhereGame": "playit.gg jakaa nyt palvelinta. Jos käynnistät sen täällä, jakaminen siirtyy.",
+    "stopSharing": "Lopeta jakaminen",
+    "stopping": "Lopetetaan…",
+    "startSharing": "Aloita jakaminen",
+    "starting": "Aloitetaan…"
+  },
+  "tailscale": {
+    "intro": "Pidä Tailscale käynnissä ja kirjaudu ensin verkkoon, jonka jaoin kanssasi (tailscale.com/download).",
+    "install": "Asenna Tailscale tälle tietokoneelle",
+    "installInfo": "Tailscale on yksityinen verkko laitteillesi ja kutsumillesi kavereille. Vain sen jäsenet saavat yhteyden peliisi; jokainen kaveri asentaa myös Tailscalen.",
+    "installed": "Asennettu.",
+    "download": "Lataa Tailscale (ilmainen) ja kirjaudu sisään.",
+    "turnOn": "Kytke se päälle",
+    "connectedAs": "Yhdistetty käyttäjänä {{name}}.",
+    "openApp": "Avaa Tailscale-sovellus ja yhdistä.",
+    "openAppMac": "Avaa Tailscale-sovellus valikkoriviltä ja yhdistä.",
+    "openAppWindows": "Avaa Tailscale-sovellus ilmoitusalueelta ja yhdistä.",
+    "after": "Asennuksen jälkeen.",
+    "letIn": "Päästä kaverisi sisään",
+    "letInNote": "Kaverisi asentaa myös Tailscalen. Jaa sitten tämä tietokone hänelle tai kutsu hänet verkkoosi <link>Tailscalen hallintakonsolista</link>."
+  },
+  "server": {
+    "pwRule": "Salasanassa voi käyttää kirjaimia, numeroita, - ja _.",
+    "savedFor": "Tallennettu palvelimelle {{name}}",
+    "savedServer": "Tallennettu. Tulee voimaan, kun palvelin käynnistyy.",
+    "savedApplied": "Tallennettu ja otettu käyttöön pelissä",
+    "savedGame": "Tallennettu. Tulee voimaan, kun aloitat pelin.",
+    "title": "Palvelimesi",
+    "name": "Palvelimen nimi",
+    "nameInfo": "Näkyy palvelinselaimessa ja tulostaululla.",
+    "namePlaceholder": "Esim. Perjantai-illan frägit",
+    "pw": "Liittymissalasana",
+    "pwInfo": "Jokainen liittyjä tarvitsee tämän yhteystavasta riippumatta. Kutsuviesti sisältää sen.",
+    "pwPlaceholder": "Ei salasanaa",
+    "makeOne": "Tee salasana",
+    "pwNote": "Kirjaimia, numeroita, - ja _. Jätä tyhjäksi, jos haluat päästää sisään kenet tahansa, jolla on osoite.",
+    "save": "Tallenna",
+    "saving": "Tallennetaan…"
+  },
+  "vps": {
+    "note": "{{name}} toimii koneella {{host}}, joten kaverit yhdistävät suoraan siihen. He tarvitsevat Counter-Striken Steamissa.",
+    "canJoin": "Kaverit voivat liittyä nyt",
+    "startServer": "Käynnistä palvelin, niin kaverit voivat liittyä",
+    "copyAddress": "Kopioi osoite",
+    "firewall": "Jos kaverit eivät saa yhteyttä, tarkista, että UDP-portti {{port}} on auki palveluntarjoajasi palomuurissa (security list, security group tai firewall group). Käyttöönotto avasi sen itse koneelta, mutta ei palveluntarjoajan puolelta."
+  },
+  "sendThis": "Lähetä tämä kavereillesi",
+  "copyMessage": "Kopioi viesti",
+  "note": "He tarvitsevat Counter-Striken Steamissa. Valitse, miten he yhdistävät.",
+  "noteServer": "Kaverit liittyvät palvelimelle {{name}}. He tarvitsevat Counter-Striken Steamissa. Valitse, miten he yhdistävät.",
+  "lanOnly": "Tämä palvelin päästää sisään vain verkossasi olevat. Käyttääksesi tätä valitse kohdassa ”Kuka voi liittyä” joko ”Kuka tahansa, jolla on osoite” tai ”Listattu Steamissa” ja tallenna.",
+  "how": "Miten kaverit yhdistävät",
+  "cantGetIn": "Eivätkö kaverit pääse sisään? <link>Mitä tarkistaa</link>.",
+  "startGame": "Käynnistä peli, niin kaverit voivat liittyä",
+  "fullServer": "Palvelin on täynnä, joten kavereille ei ole tilaa. Lisää pelaajapaikkoja välilehdellä ”<tab>Yleiskatsaus</tab>”.",
+  "fullGame": "Pelisi on täynnä, joten kavereille ei ole tilaa.",
+  "fullBots": "Palvelin on täynnä botteja, joten kavereille ei ole tilaa.",
+  "makeRoom": "Tee tilaa",
+  "makingRoom": "Tehdään tilaa…",
+  "kicking": "Potkitaan botteja tilan tekemiseksi…",
+  "inGame": "Pelissäsi: {{names}}",
+  "inviteHere": "Kutsusi näkyy täällä, kun kaverit voivat yhdistää."
+}
