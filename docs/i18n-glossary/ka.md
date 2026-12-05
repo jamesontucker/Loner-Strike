@@ -260,3 +260,172 @@ True/False „დიახ“/„არა“, Each „ყოველ ჯერ
 „მნიშვნელობა“. Programming keywords stay (For, While, Switch, Lerp, sin/cos). Radio lines and
 Half-Life track names stay English. Bot command examples (go b, rush a) stay English.
 
+
+## Settled while translating (2026-12-05)
+
+- **crouch / duck**: ჩაჯდომა (ჩამჯდარი) everywhere, never ჩაცუცქვა.
+- **OS menus** (macOS has no Georgian; most Georgian Windows is English): quote them in English, „Settings > Network & internet“, „System Settings > Privacy & Security > Microphone“, Finder / Explorer.
+- **The game's own menus** stay English as the client shows them: „Find Servers“, „LAN“, „New Game“, Options.
+- **Bot style names**: ორიგინალი, დამწყებთა ლობი, პაბლიკი, შერეული ლობი, LAN-წვეულება, მეჩმეიქინგი, ძველი ბიჭები, ვეტერანები, ფოკუსში, ღმერთები, ჩიტერები.
+- **Option labels quoted in the app** come from loner_ka.txt: „ფიქსირებული / სერვერის შევსება / ყოველ მოთამაშეზე“, „ბოტები შენს ჩატს პასუხობენ“, „ბოტები შეიძლება უხეშები იყვნენ“, „მისასალმებელი ეკრანი“, „როგორც აპში“, „ნებისმიერი“, „მოთამაშეები ირჩევენ / სიაში შემდეგი / სიიდან შემთხვევითი“, „დაცვა გაჩენისას“.
+- **Map simulator falls**: ვარდნა, „ვარდნა N ერთეულამდე სიმაღლიდან“; deaths to the map „სიკვდილი რუკისგან“.
+- **Ordinals**: Georgian writes მე-N („ყოველ მე-{{count}} ტალღას“), `_ordinal_other` only.
+- Lost track of X: „X-ის პროცესს კავშირი დაეკარგა“.
+- Push to talk: „დააჭირე და ილაპარაკე“; AI agents „AI აგენტები“, token ტოკენი.
+
+### Studio nodes (from the nodes pass)
+
+- Flow (pin type) | ნაკადი
+- Trigger Volume | ტრიგერ-ზონა
+- Objective Marker | მიზნის ნიშნული (map marker stays მარკერი)
+- Sound Loop | ხმის ციკლი
+- Attacker / Victim / Killer | თავდამსხმელი / მსხვერპლი / მკვლელი
+- "(a thing in the map)" | (ობიექტი რუკაზე)
+- "Runs this node." | უშვებს ამ ნოდს.
+- "Goes on when it's done." | გრძელდება, როცა ეს დასრულდება.
+- "Leave it empty to use the setting." | თუ ცარიელია, აიღება ნოდის პარამეტრიდან.
+- "A wire into the pin of the same name is used instead." | თუ იმავე სახელის პინს სადენი აქვს მიერთებული, გამოიყენება მისი მნიშვნელობა.
+- "Needs a wire." | საჭიროა სადენი.
+- "X prints what it gives to the server console." | „X“ სერვერის კონსოლში ბეჭდავს ყველაფერს, რასაც გასცემს.
+- "When a round starts, X runs." | როცა რაუნდი იწყება, ეშვება „X“.
+- "X is read and printed to the server console." | იკითხება „X“ და იბეჭდება სერვერის კონსოლში.
+- Runs when … (event help) | ეშვება, როცა …
+- bot brain | ბოტების ტვინი
+- draw (round) | ფრე
+- checkpoint | საკონტროლო წერტილი
+- meeting (vote) | კრება
+- knocked down / get up / bleed out | წაქცეული / წამოყენება / სისხლისგან დაცლა
+- downed (components) | დაცემული; Make Downed „მიწაზე დაგდება“
+- healing item | სამკურნალო
+- pickup | ბონუსი
+- interactable | ინტერაქტიული ობიექტი
+- Score (frags) | ქულა
+- Not (logic node) | უარყოფა
+- Gate / Multi Gate | კარიბჭე / მულტი-კარიბჭე
+- Sequence | მიმდევრობა
+- Clamp, Lerp, Sin/Cos/Tan, Atan2, For/While, Switch | kept English
+- Map collection nodes | ლექსიკონი: …
+- Is Overlapping / Begin/End Overlap | ტრიგერ-ზონის შიგნითაა? / გადაფარვის დაწყება / დასრულება
+- input key (in~ nodes) | კლავიში (func_button = ღილაკი)
+- Velocity (pin) / Speed | სიჩქარის ვექტორი / სიჩქარე
+- pitch, yaw, roll (in Rotation labels) | დახრა, მობრუნება, გორება
+- Spawned / Failed / Success / Moved / Failure reason | გაჩნდა / ვერ მოხერხდა / წარმატება / გადაადგილდა / წარუმატებლობის მიზეზი
+- Spawn collision choices | ყოველთვის გააჩინე, შეჯახებების უგულებელყოფით · ახლოს მოძებნე ადგილი, მაგრამ ყოველთვის გააჩინე · …; თუ ისევ დაკავებულია, არ გააჩინო · თუ დაკავებულია, არ გააჩინო · სცადე ხელახლა ყოველ N წამში, მაქს. M-ჯერ
+- At entity / At position / Local offset / Rotation offset | ენთითთან / პოზიციაზე / ლოკალური წანაცვლება / ბრუნვის წანაცვლება
+- Casting: | ტიპის დაყვანა:
+- Personality influence | ხასიათის გავლენა
+- Each / Then / Break / Index / Found / None | ყოველ ჯერზე / შემდეგ / შეწყვეტა / ინდექსი / ნაპოვნია / ვერაფერი
+- Who / Only these | ვინ / მხოლოდ ესენი
+- handle (Component handle) | ჰენდლი
+- Times (multiplier) | ჯერადობა
+- pack (creatures) / boss | ხროვა / ბოსი
+- Optional. | არასავალდებულო.
+- Pay (kill reward) | ჯილდო / საფასური
+- Effect Burst | ეფექტის ამოფრქვევა
+- Status icons kept as Georgian words; radio line names English with "რადიო:" prefix
+- Limits (settings group) | ლიმიტები; names used in node help: „მოთამაშის ბრძანების გამოყენება წამში“, „ადგილები „საუკეთესო მოთამაშეებში““, „ტრიგერ-ზონები ერთდროულად“, „ციკლური ხმები ერთდროულად“ (studio.json limits.* should match)
+- Details (panel) / My mode | „დეტალები“ / „ჩემი რეჟიმი“ (used in node help)
+- Arrays > For Each (palette path) | „მასივები > ყოველი ელემენტისთვის“
+- Loop Body / Completed / Exit / Enter | ციკლის ტანი / დასრულდა / გასასვლელი / შესასვლელი
+- Out 0 / Then 0 | გამოსავალი 0 / შემდეგ 0
+- Is Valid / Is Not Valid (If Valid pins) | არსებობს / არ არსებობს
+- Timeline pins Play / Play from Start / Stop / Reverse / Reverse from End / Set New Time / Update | დაკვრა / დაკვრა თავიდან / გაჩერება / უკუღმა / უკუღმა ბოლოდან / ახალი დროის დაყენება / განახლება
+- Round (math) choices | დამრგვალება / დამრგვალება ქვემოთ / ზემოთ; Truncate ჩამოჭრა
+- Dot / Cross product | სკალარული / ვექტორული ნამრავლი
+- Volume (sound) / Pitch (sound) / Pitch (rotation) | ხმის სიმაღლე / ტონის სიმაღლე / დახრა (pitch)
+- input key (in~ nodes) / Use button func_button | კლავიში / ღილაკი
+- map marker / objective marker | მარკერი / მიზნის ნიშნული
+- Announcer: (radio) | დიქტორი: (line stays English)
+- Delta / Interval / Tolerance | დელტა / ინტერვალი / დასაშვები გადახრა
+
+### Servers, moderation, community
+
+- Join (server) | შესვლა (busy: „შესვლა: {{name}}…“)
+- unlisted | სიაში არ ჩანს
+- Wipe and rebuild | წაშლა და ხელახლა აწყობა
+- bot brain | ბოტების ტვინი
+- Valve's server files | Valve-ის სერვერის ფაილები
+- console password | კონსოლის პაროლი (RCON)
+- Listen address | მოსასმენი მისამართი
+- Fast downloads | სწრაფი ჩამოტვირთვები
+- mirror (fastdl) | სარკე
+- Crash-prone module | ქრაშისკენ მიდრეკილი მოდული
+- This network / Anyone with the address / Listed on Steam | ეს ქსელი / ყველა, ვისაც მისამართი აქვს / Steam-ის სიაში
+- Website, downloads & Discord | ვებსაიტი, ჩამოტვირთვები და Discord
+- Spectators & demos | მაყურებლები და დემოები
+- Daily restart | ყოველდღიური რესტარტი
+- Direct (Who can join option) | პირდაპირი
+- Away (AFK) | AFK
+- Vote kick / Vote ban | კენჭისყრით გაგდება / კენჭისყრით ბანი
+- Swear filter | გინების ფილტრი
+- What people changed | რა შეცვალეს
+- Take away access | წვდომის ჩამორთმევა
+- log lines | impersonal passive: „სერვერი გაეშვა“, „რუკა შეიცვალა:“
+- mode as modifier | „{{mode}} რეჟიმის …“ (noun after placeholder takes the case)
+- hidden server | დამალული სერვერი
+- claim (server, Loner-Strike roles) | რეგისტრაცია / დარეგისტრირება; unclaim „რეგისტრაციის მოხსნა“
+- regulars (people.ini / backup) | მუდმივები / მუდმივი მოთამაშეები
+- kinds of people / trait / weight | პერსონაჟების ტიპები / თვისება / წონა
+- Never together | არასოდეს ერთად
+- creation / publish / package / remix | ნამუშევარი / გამოქვეყნება / პაკეტი / რემიქსი
+- credits / permission | ავტორები (ავტორად მითითება) / ნებართვა
+- Must fix / Worth a look | აუცილებლად გასასწორებელი / ღირს გადახედვა
+- Works with bots / Checked with bots | მუშაობს ბოტებთან / შემოწმებულია ბოტებით
+- Try it (community) | ცდა
+- cover card | ყდის ბარათი
+- supporter VIP | მხარდამჭერის VIP
+- report (player complaint) | საჩივარი; Mark handled „განხილულად მონიშვნა“
+- Star it out / Don't send it | ვარსკვლავებით დამალვა / არ გაგზავნა
+- Couldn't X ({{reason}}) | „X ვერ მოხერხდა ({{reason}})“; with a path/name: „წაკითხვა ვერ მოხერხდა: {{path}} ({{reason}})“
+- Line {{line}}: expected | „ხაზი {{line}}: მოსალოდნელი იყო …“
+- Light / Everything included (backup) | მსუბუქი / ყველაფერი
+- Restore over | თავზე გადაწერით აღდგენა
+
+### Editor, Studio, Tools
+
+- focus mode | ფოკუსის რეჟიმი
+- Go to (spot) | გადასვლა
+- Preview | გადახედვა
+- Get / Set node (variable) | მიღება / დაყენება („მიღება: {{name}}“)
+- Make / Break (struct) | შექმნა / დაშლა
+- Collapse to Function / Macro | ფუნქციად / მაკროსად შეკუმშვა
+- Promote to (Local) Variable | (ლოკალურ) ცვლადად ქცევა
+- casting | ტიპის დაყვანა
+- scope (variable) | ხედვის არე / მოქმედების არე
+- key (data table / map) | გასაღები
+- key / keyframe (timeline) | საკვანძო კადრი, short „კადრი“
+- Make it mine | ჩემად ქცევა
+- Test run (button) | ტესტი; in sentences „სატესტო გაშვება“
+- Quick check / Full check | სწრაფი შემოწმება / სრული შემოწმება
+- Trigger Volume / Objective Marker / Sound Loop | ტრიგერ-ზონა / მიზნის ნიშნული / ხმის ციკლი
+- Handles (type group) | ჰენდლები
+- Ease In / Out / In-Out | შენელებული დასაწყისი / დასასრული / დასაწყისი და დასასრული
+- orphaned | ობოლი
+- Map advice | რჩევა რუკისთვის
+- map kit | რუკის ნაკრები
+- map marker | რუკის მარკერი
+- attachment (model) | მიმაგრების წერტილი
+- bone | ძვალი
+- avoid zone / preferred route / hold point / camp spot | ასარიდებელი ზონა / სასურველი მარშრუტი / დასაჭერი წერტილი / კემპის ადგილი
+- On / Off (setting values) | ჩართული / გამორთული
+- s / min (game settings values) | წმ / წთ ("5 წმ", "5 წმ-ში" for "after 5s")
+- pick (editor select) | მონიშვნა / მონიშნული
+- brush entity / world brush / point entity | ბრაშ-ენთითი / სამყაროს ბრაში / წერტილოვანი ენთითი
+- carve / hollow / merge / clip | ამოკვეთა / გაღრუება / გაერთიანება / ჭრა
+- Tie to entity / Move to world | ენთითზე მიბმა / სამყაროში დაბრუნება
+- texture lock / scale lock | ტექსტურის ფიქსაცია / მასშტაბის ფიქსაცია
+- Content browser / Content drawer / Mine | კონტენტის ბრაუზერი / კონტენტის უჯრა / ჩემი
+- Inspect / Outline (dock tabs) | თვისებები / სტრუქტურა
+- Top / Front / Side (views) | ზემოდან / წინიდან / გვერდიდან
+- set off (trigger) | ამუშავება
+- Budget | ბიუჯეტი
+- seal (cordon) | ჩაკეტვა
+- remix | რემიქსი
+- dock / float (panels) | მიმაგრება / ჩამოხსნა
+- frame (camera) | ხედში მოქცევა
+- leak / leak line | ხვრელი / ხვრელის ხაზი
+- key set (keyboard) | ღილაკების ნაკრები
+- Leave them (unsaved) | არ შევინახოთ
+- Textured / Flat / Wireframe / Collision | ტექსტურებით / ბრტყელი / კარკასული / შეჯახება
+- tool bar: Select Move Rotate Scale Vertex Box Clip Entity Texture Measure Hint | მონიშვნა, გადაადგილება, ბრუნვა, მასშტაბი, წვეროები, ბლოკი, ჭრა, ენთითი, ტექსტურა, საზომი, მინიშნება
+- shapes: cylinder wedge spike sphere arch cone torus | ცილინდრი, სოლი, წვეტი, სფერო, თაღი, კონუსი, ტორი
