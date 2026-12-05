@@ -6,7 +6,7 @@
   "areas_few": "{{count}} područja",
   "areas_other": "{{count}} područja",
   "hp": "{{name}} · {{hp}} HP",
-  "likeGameLightColors": "Kao u igri: svjetlo, boje, nebo, voda i prozirni dijelovi kako ih Counter-Strike crta, s postavkama svjetline i game tvoje igre. Svijetlo: isto, posvijetljeno, za gledanje u tamne kutove.",
+  "likeGameLightColors": "Kao u igri: svjetlo, boje, nebo, voda i prozirni dijelovi kako ih Counter-Strike crta, sa svjetlinom i gamma postavkom tvoje igre. Svijetlo: isto, posvijetljeno, za gledanje u tamne kutove.",
   "look": "Izgled",
   "openAround": "Otvorenost okolo",
   "reading": "Čitanje: {{map}}…",

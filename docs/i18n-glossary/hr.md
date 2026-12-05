@@ -86,7 +86,7 @@ present" where Croatian uses the infinitive: „moraš spremiti“, not „mora�
 | death | smrt | deaths column = Smrti |
 | headshot | headshot / HS | „pogodak u glavu“ only in explanations |
 | spawn / respawn | spawn / respawn | spawn protection = zaštita na spawnu; respawnati (verb) |
-| buy / buy time | kupnja / vrijeme kupnje | buy menu = izbornik kupnje |
+| buy / buy time | kupnja / vrijeme kupnje | buy menu = izbornik kupnje; never „kupovina“ (Buying = Kupnja) |
 | money | novac / lova | novac in UI, lova in casual lines; $16,000 kept |
 | freeze time | freeze time | „vrijeme zamrzavanja“ in explanations |
 | round time / time limit | vrijeme runde / vremensko ograničenje | |
@@ -340,8 +340,55 @@ wave val · Shared control Zajedničko upravljanje · Health (tab) Stanje · Ove
 - Map hint kinds: camp spot mjesto za kampiranje · sniper spot snajperska pozicija · hold point točka
   obrane · button gumb · jump skok · duck čučanj · avoid zone zona za izbjegavanje · preferred route
   preferirana ruta.
-- Nav fixer: area područje · link veza · one way (drop) jednosmjerno (skok) · both ways u oba smjera ·
+- Nav fixer: area područje · link veza · one way (drop) jednosmjerno (spust), drop spust (never „skok“, that is Jump) · both ways u oba smjera ·
   reach check provjera dosega · hiding spot skrovište · precise precizno · bot knowledge znanje botova.
 - Game-unit sizes: "units" jedinice / jed. · hp HP.
 - Gender: the user is addressed without past-tense or adjective agreement (passives: "Ono što je ovdje
   upisano", "po tvom izboru", "Dobrodošlica u…"); third-person players stay masculine generic (igrač).
+
+## Settled by the validation review (keep consistent)
+
+- **No „za + infinitive“.** „nema ničega za postaviti“ → „nema se što postaviti“; „Za popraviti: 3“ →
+  „Treba popraviti: 3“; „Riječ za dodati“ → „Nova riječ“; „stvar za popraviti“ → „stvar treba
+  popraviti“. „za + verbal noun“ is fine („nema ničega za kopiranje“). Never „Ostavi prazno za bez
+  X“: „Ostavi prazno ako ne želiš X“; „drži Alt da isključiš poravnanje“.
+- **Genitive after prepositions in plural forms:** „prije {{count}} sata/dana/minute“ and „oko
+  {{count}} minute“ also in `_one` (prije 1 sata, prije 21 dana).
+- **Carrier nouns, more cases:** „na stroju {{host}}“ / „Spajanje na stroj {{host}}“, „na serveru
+  {{name}}“, „u datoteku {{file}}“ / „iz datoteke {{file}}“, „igru {{game}}“, „način {{mode}}“,
+  „mapa {{map}}“, „vrsta {{type}}“ (creature types), „Visgroupa „{{name}}““, „s korisnikom {{name}}“,
+  „Banaj igrača {{player}}“. Map change busy label: „Promjena mape: {{map}}…“.
+- **Possessive „od X“ is a calque:** „Lokalna varijabla funkcije {{name}}“, „Polja strukture
+  {{name}}“, „Vrijednost {{value}} enuma {{name}}“, „remiks kreacije „X““, „kopija stvorenja X“.
+  Node titles never end in „od“ (Vrsta entiteta, Relativni položaj, Naziv datoteke).
+- **„X's own“** is never „vlastito X“: Po vrsti (creature's own), Od servera, zadano za način X.
+- **Studio labels shared across nodes, settled per sense:** Normal (choice) Normalno, but the
+  surface normal pin Normala · Dot (radar) Točka, Dot product output Skalarni produkt · Cross (HUD
+  icon) Križ, Cross product Vektorski produkt · Pitch (sound) Visina tona, Pitch (angle) Pitch ·
+  Volume (sound) Glasnoća, Trigger Volume volumen · Item (array element) Stavka, Items Stavke; game
+  item Predmet · Solid (collision) Čvrsto · Loop (repeat checkbox) Ponavljaj, NPC path U krug, flow
+  loop Petlja · Round (math) Zaokruži · Key (keyboard) Tipka, map/table key Ključ · Name: Naziv for
+  things, entities, files, keys and servers; Ime only for players and NPCs · Times (multiplier)
+  Množitelj · Pay / Kill Pay Nagrada / Nagrada za kill · Health of barricades and props HP (players
+  and creatures Zdravlje) · Alive count Živih, player group Živi, yes/no Živ · By (search) Prema,
+  To (radio) Kome, From (language source) Izvor, Lit by Palitelj, With (replace) Zamjena · Clear
+  (weather) Vedro · Box (volume shape) Kvadar · None (tier) Bez razine, (armor) Bez · Planter / Defuser
+  pins Tko je plantao / Tko je defuzao, the HUD icon Defuse kit · Break (struct, toolsCommon) Rastavi,
+  loop Break pin Prekid.
+- **Node title patterns:** actor + colon + imperative: „Stvorenje: idi na“, „Bot: drži poziciju“,
+  „NPC: idi do“ · Is X = Je li X („Je li A“, „Je li igrač srušen“) · Restart Round Restartaj rundu ·
+  Set Weather Postavi vremenske prilike · Voice Rules Pravila voice chata (never „glas“: also = vote).
+- **Terms:** kill/frag in scores, columns, HUD and stats = fragovi (Fragovi, Timska ubojstva, „Postavi
+  fragove“); kill in running sentences may stay · alien izvanzemaljac (never vanzemaljac) · unclaim
+  (server) Poništi preuzimanje · Announcer Spiker everywhere · Working… Obrada… · Asking… Slanje
+  pitanja… · Back up Napravi kopiju / Spremi kopiju u datoteku (never „Kopiraj sve“) · Save my spot
+  Spremi poziciju / Natrag na spremljenu poziciju · fly camera Slobodna kamera · favorites in the
+  editor and Studio Omiljeno / Omiljeni („Dodaj u omiljene“), never Favorit · tap (key) kratki
+  pritisak · prefab genitive plural prefabova · Kevlar in node choices Pancir · Flashbang / Smoke
+  grenade in lists Flash bomba / Smoke granata · Tough (perk) Žilav · melee / ranged Izbliza / Na
+  daljinu · creature dies Umire · Hound kept as the creature name („čopor houndova“) · Split (nav
+  fixer view) Podijeljeno · rtv agree „ako se slažeš“ · LIVE kept („Kreće LIVE“) · greeting
+  „Pozdrav, X!“, title „Dobro došli“ (never „Dobrodošlica, X“) · Teach bots the map Nauči botove
+  mapi (dative) · „solo“ instead of gendered „sam“ for the user.
+- **Game toasts with %s:** colon or carrier noun as in the app („Mapa %s dodana je u omiljene.“,
+  „Već nominirano: %s.“, „%s: isključeno u ovom načinu“, „Kraj igre „%s“: …“).

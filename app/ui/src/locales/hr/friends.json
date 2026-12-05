@@ -7,7 +7,7 @@
     },
     "direct": {
       "name": "Izravno",
-      "blurb": "Tvoj ruter sam otvara port. Najbolji ping, ništa za instalirati",
+      "blurb": "Tvoj ruter sam otvara port. Najbolji ping, bez instalacije",
       "tag": "UPnP"
     },
     "playit": {
@@ -44,7 +44,7 @@
   },
   "invite": {
     "join": "Upadni u moju igru ({{game}}).",
-    "joinNamed": "Upadni u moju igru ({{game}}) „{{name}}“.",
+    "joinNamed": "Upadni u moju igru „{{name}}“ ({{game}}).",
     "lanTab": "U igri otvori Find Servers, zatim LAN, i uđi. Ili otvori konzolu (~) i upiši:",
     "browser": "Zalijepi ovo u adresnu traku preglednika i Steam otvara igru i ulazi:",
     "console": "Ili u igri otvori konzolu (~) i upiši:",
@@ -88,8 +88,8 @@
     "sameNote": "Isti Wi-Fi ili spojeni na isti ruter.",
     "startServer": "Pokreni server",
     "startGame": "Pokreni svoju igru",
-    "mac": "Prvi put kad prijatelj uđe, tvoj Mac može pitati da dopusti dolazne veze za igru (CrossOver): klikni Dopusti.",
-    "windows": "Prvi put Windows može pitati da pusti igru kroz vatrozid: dopusti na privatnim mrežama. Ako je prijatelji i dalje ne vide, Windows možda misli da je ovaj Wi-Fi javan: u Postavkama, Mreža i internet, otvori svoj Wi-Fi i odaberi Privatna mreža.",
+    "mac": "Prvi put kad prijatelj uđe, tvoj Mac može pitati smije li igra (CrossOver) primati dolazne veze: klikni „Dopusti“.",
+    "windows": "Prvi put Windows može pitati smije li igra proći kroz vatrozid: dopusti na privatnim mrežama. Ako je prijatelji i dalje ne vide, Windows možda misli da je ovaj Wi-Fi javan: u „Postavke > Mreža i internet“ otvori svoj Wi-Fi i odaberi „Privatna mreža“.",
     "join": "Prijatelji ulaze s kartice LAN",
     "joinNote": "U Counter-Strikeu otvori <b>Find Servers</b> i karticu <b>LAN</b>, i tvoj server je ondje.",
     "joinNoteNamed": "U Counter-Strikeu otvori <b>Find Servers</b> i karticu <b>LAN</b>, i tvoj server je ondje kao „{{name}}“."
@@ -97,7 +97,7 @@
   "direct": {
     "open": "Otvori port na ruteru",
     "openInfo": "Prijatelji se spajaju izravno na tvoje računalo, pa je ping najniži mogući. Treba uključen UPnP na ruteru i ne radi ako tvoj pružatelj interneta dijeli jednu adresu među korisnicima.",
-    "note": "Loner-Strike traži od rutera da promet igre šalje na ovo računalo (UPnP) i ponovno ga zatvara kad zaustaviš ili izađeš.",
+    "note": "Loner-Strike traži od rutera da promet igre šalje na ovo računalo (UPnP) i ponovno zatvara port kad zaustaviš ili izađeš.",
     "elsewhereServer": "Izravno je trenutno otvoreno za port {{port}}. Pokretanje ovdje premješta ga na ovaj server.",
     "elsewhereGame": "Izravno je trenutno otvoreno za port {{port}}. Pokretanje ovdje premješta ga na ovu igru.",
     "stop": "Zaustavi",
@@ -171,7 +171,7 @@
     "saving": "Spremanje…"
   },
   "vps": {
-    "note": "{{name}} radi na {{host}}, pa se prijatelji spajaju izravno na njega. Treba im Counter-Strike na Steamu.",
+    "note": "Server {{name}} radi na stroju {{host}}, pa se prijatelji spajaju izravno na njega. Treba im Counter-Strike na Steamu.",
     "canJoin": "Prijatelji sada mogu ući",
     "startServer": "Pokreni server i prijatelji mogu ući",
     "copyAddress": "Kopiraj adresu",
@@ -180,7 +180,7 @@
   "sendThis": "Pošalji ovo prijateljima",
   "copyMessage": "Kopiraj poruku",
   "note": "Treba im Counter-Strike na Steamu. Odaberi kako se spajaju.",
-  "noteServer": "Prijatelji ulaze na {{name}}. Treba im Counter-Strike na Steamu. Odaberi kako se spajaju.",
+  "noteServer": "Prijatelji ulaze na server {{name}}. Treba im Counter-Strike na Steamu. Odaberi kako se spajaju.",
   "lanOnly": "Ovaj server pušta samo ljude na tvojoj mreži. Da ovo koristiš, u „Tko se može pridružiti“ odaberi „Svatko s adresom“ ili „Na popisu Steama“, zatim spremi.",
   "how": "Kako se prijatelji spajaju",
   "cantGetIn": "Prijatelji ne mogu ući? <link>Što provjeriti</link>.",

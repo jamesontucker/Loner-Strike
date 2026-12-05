@@ -42,8 +42,8 @@
     "whatSpawnGearGivesAnd": "Što daje oprema na spawnu i gdje ljudi mogu podržati tvoj server.",
     "lonerStrikeDoesntTakePayments": "Loner-Strike ne prima uplate. Ako želiš donacije, napravi stranicu na Ko-fi, PayPalu, Patreonu ili sličnom, stavi poveznicu ispod, a igrači mogu napisati <b>/donate</b> u igri da je vide. Kad netko donira, ovdje mu daj VIP, koliko god dugo želiš.",
     "donate": "/donate",
-    "donateLinkShownWhenSomeone": "Poveznica za donacije<span>Prikazuje se kad netko napiše /donate. Ostavi prazno za bez nje.</span>",
-    "shownWhenSomeoneSaysDonate": "Prikazuje se kad netko napiše /donate. Ostavi prazno za bez nje.",
+    "donateLinkShownWhenSomeone": "Poveznica za donacije<span>Prikazuje se kad netko napiše /donate. Ostavi prazno ako je ne želiš.</span>",
+    "shownWhenSomeoneSaysDonate": "Prikazuje se kad netko napiše /donate. Ostavi prazno ako je ne želiš.",
     "donateLink": "Poveznica za donacije",
     "save": "Spremi",
     "freeArmorAndHelmet": "Besplatan pancir i kaciga",
@@ -131,7 +131,7 @@
     "unban2": "Ukloniti ban: {{player}}?",
     "nobodyIsBannedForGood": "Nitko nije trajno banan.",
     "bansForASetTime": "Vremenski banovi traju dok ne isteknu ili se server ne restarta, pa nisu navedeni ovdje. Za ranije ukidanje restartaj igru ili server.",
-    "moderatorsBanForUpTo": " Moderatori banaju do tjedan dana; admin ili vlasnik zauvijek ukida banove.",
+    "moderatorsBanForUpTo": " Moderatori banaju najviše na tjedan dana; trajne banove ukida admin ili vlasnik.",
     "unbanned": "Ban uklonjen"
   },
   "playerHistory": {
@@ -139,7 +139,7 @@
     "everyoneWhosJoinedNewestFirst": "Svi koji su ušli, najnoviji prvi.",
     "everyoneWhosJoinedNewestFirst2": "Svi koji su ušli, najnoviji prvi. Daj nekome ulogu ili ga banaj jednim klikom.",
     "makeAnOwnerOwnersCan": "Dati {{name}} ulogu vlasnika? Vlasnici mogu mijenjati postavke servera i izvoditi naredbe konzole.",
-    "makeOwner": "Daj vlasnika",
+    "makeOwner": "Postavi za vlasnika",
     "makeAnAdminAdminsCan": "Dati {{name}} ulogu admina? Admini mogu izbacivati, banati, ubijati i mijenjati mape.",
     "makeAdmin": "Daj admina",
     "searchNamesOrSteamids": "Traži imena ili SteamID-jeve",

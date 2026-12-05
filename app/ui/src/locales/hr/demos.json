@@ -57,7 +57,7 @@
   "server": "Server",
   "show": "Prikaži {{name}} u {{FOLDER}}",
   "showAlt": "Prikaži u {{FOLDER}}",
-  "showMyPathReplay": "Prikaži moju putanju u Replayu iz {{name}}",
+  "showMyPathReplay": "Prikaži moju putanju u Replayu iz demo snimke {{name}}",
   "showMyPathReplayAlt": "Prikaži moju putanju u Replayu",
   "size": "Veličina",
   "slots": "Slotovi",

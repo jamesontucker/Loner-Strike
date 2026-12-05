@@ -24,9 +24,9 @@
     "mainRotationEveryMode": "Glavna rotacija (svaki način, {{file}})",
     "ownList": " (vlastiti popis)",
     "playingNow": " (igra se sada)",
-    "whileIsOnTheNext": "Dok je {{modeName}} uključen, sljedeća mapa dolazi s ovog popisa umjesto iz glavne rotacije.",
-    "picksMapsThatSuitIt": "{{modeName}} sam bira mape koje mu odgovaraju: one koje su došle s njim i sve nazvane po njemu (a ako ih je malo, i neke svakodnevne mape). Daj mu vlastiti popis da ih sam biraš.",
-    "usesTheMainRotationGive": "{{modeName}} koristi glavnu rotaciju. Daj mu vlastiti popis da se dok je uključen igraju druge mape.",
+    "whileIsOnTheNext": "Dok je način {{modeName}} uključen, sljedeća mapa dolazi s ovog popisa umjesto iz glavne rotacije.",
+    "picksMapsThatSuitIt": "Način {{modeName}} sam bira mape koje mu odgovaraju: one koje su došle s njim i sve nazvane po njemu (a ako ih je malo, i neke svakodnevne mape). Daj mu vlastiti popis da ih ti biraš.",
+    "usesTheMainRotationGive": "Način {{modeName}} koristi glavnu rotaciju. Daj mu vlastiti popis da se dok je uključen igraju druge mape.",
     "usedByModesPlayedOn": "Koriste je načini koji se igraju na svakodnevnim mapama i nemaju vlastiti popis. Ovo je vlastiti map cycle igre, pa ga koriste i glasanja za mapu iz admin izbornika.",
     "giveItsOwnList": "Daj načinu {{modeName}} vlastiti popis",
     "refreshThePageToTry": "{{error}} Osvježi stranicu za novi pokušaj.",
@@ -81,7 +81,7 @@
     "random": "Nasumično",
     "prefix": "Prefiks",
     "server": "[Server]",
-    "shownInGreenBeforeEvery": "Prikazuje se zeleno ispred svake poruke. Ostavi prazno za bez prefiksa.",
+    "shownInGreenBeforeEvery": "Prikazuje se zelenom bojom ispred svake poruke. Ostavi prazno ako ne želiš prefiks.",
     "noMessagesYetStartFrom": "Još nema poruka. Kreni od primjera ili napiši svoje.",
     "messages": "Poruke",
     "yourMessage": "Tvoja poruka",
@@ -228,7 +228,7 @@
     "fastDownloads": "Brza preuzimanja"
   },
   "restartNote": {
-    "longRunningServersStaySmoother": "Serveri koji dugo rade glađe rade sa svježim početkom jednom dnevno. Igrači dobivaju upozorenje u chatu 5 minuta i 1 minutu prije."
+    "longRunningServersStaySmoother": "Serveri koji dugo rade bolje se drže uz svjež restart jednom dnevno. Igrači dobivaju upozorenje u chatu 5 minuta i 1 minutu prije."
   },
   "colors": {
     "normal": "Normalna",
@@ -259,6 +259,6 @@
     "checks_other": "{{count}} provjera"
   },
   "savedUntilThen": "Do tada su tvoje postavke spremljene ovdje, ali ih igra ne koristi.",
-  "rotationBack": "{{mode}} opet koristi {{back}}.",
+  "rotationBack": "Način {{mode}} opet koristi {{back}}.",
   "youHostSuffix": ", ti (host)"
 }

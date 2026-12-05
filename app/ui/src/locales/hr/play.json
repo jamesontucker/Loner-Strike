@@ -2,7 +2,7 @@
   "modes": {
     "show": "Prikaži načine",
     "playingNow": "Trenutno se igra",
-    "note": "Svaki način pamti svoje postavke. Na svakoj kartici piše koliko dobro ga botovi <nowrap>igraju.</nowrap>",
+    "note": "Svaki način pamti svoje postavke. Na svakoj kartici piše koliko ga dobro botovi <nowrap>igraju.</nowrap>",
     "getMore": "Nabavi još načina",
     "pick": "Odaberi način",
     "community": "Još načina iz Zajednice →"
@@ -17,9 +17,9 @@
     "restarting": "Ponovno pokretanje igre {{game}}…",
     "restartingOn": "Ponovno pokretanje igre {{game}} na mapi {{map}}…",
     "startAgain": "Još se nije otvorila? Pokreni ponovno",
-    "restartPlayMode": "Restartaj {{game}} i igraj {{mode}} na {{map}}",
-    "restartPlay": "Restartaj {{game}} i igraj {{map}}",
-    "playMode": "Igraj {{mode}} na {{map}}",
+    "restartPlayMode": "Restartaj igru {{game}} i igraj način {{mode}} na mapi {{map}}",
+    "restartPlay": "Restartaj igru {{game}} i igraj mapu {{map}}",
+    "playMode": "Igraj način {{mode}} na mapi {{map}}",
     "play": "Igraj {{map}}",
     "restartingShort": "Ponovno pokretanje…",
     "startingShort": "Pokretanje…"
@@ -89,9 +89,9 @@
     "note": "Pokreće odmah s postavkama iznad."
   },
   "live": {
-    "changingMap": "Promjena mape na {{map}}…",
-    "switching": "Prelazak na {{mode}}…",
-    "switchingOn": "Prelazak na {{mode}} na mapi {{map}}…",
+    "changingMap": "Promjena mape: {{map}}…",
+    "switching": "Prelazak na način {{mode}}…",
+    "switchingOn": "Prelazak na način {{mode}} na mapi {{map}}…",
     "presets": "Preseti",
     "presetsNote": "Jedan klik postavlja način, njegove postavke i botove.",
     "presetAsk": "Igrati „{{name}}“? Ovo vraća postavke tog načina na preset.",
@@ -99,7 +99,7 @@
     "loadingPreset": "Učitavanje preseta „{{name}}“…",
     "gameMode": "Način igre",
     "reloads": "Promjena ponovno učitava mapu.",
-    "changeMapAsk": "Promijeniti mapu na {{map}}? Svi koji igraju prelaze na nju.",
+    "changeMapAsk": "Prijeći na mapu {{map}}? Svi koji igraju prelaze na nju.",
     "changeMap": "Promijeni mapu"
   },
   "maps": {
@@ -128,7 +128,7 @@
     "finding": "Traženje mapa za ovaj način…",
     "noneForMode": "Još nijedna mapa ne izgleda napravljena za ovaj način, pa evo svih mapa.",
     "noMatch": "Ovdje nijedna mapa ne odgovara upitu „{{q}}“.",
-    "changeTo": "Prijeđi na {{map}}",
+    "changeTo": "Prijeđi na mapu {{map}}",
     "changeToAny": "Prijeđi na mapu"
   }
 }

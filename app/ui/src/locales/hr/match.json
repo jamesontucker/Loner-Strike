@@ -13,7 +13,7 @@
   "commands": {
     "note": "Igrači ovo pišu u chat. Radi i točka, npr. .ready",
     "title": "Naredbe u igri",
-    "ready": "spreman za početak (/notready to povlači)",
+    "ready": "potvrđuje spremnost za početak (/notready je povlači)",
     "score": "dosadašnji rezultat",
     "pause": "kapetani i admini; pauza počinje u sljedećem freeze timeu",
     "start": "admini: pokreni bez čekanja svih",

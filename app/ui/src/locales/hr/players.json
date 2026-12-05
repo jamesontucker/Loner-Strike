@@ -87,7 +87,7 @@
   "kickReason": "Razlog (neobavezno)",
   "kickReasonNote": "To vide pri izlasku",
   "kicking": "Izbacivanje…",
-  "killsDeaths": "Killovi i smrti",
+  "killsDeaths": "Fragovi i smrti",
   "loadingRoles": "Učitavanje uloga…",
   "makeAdmin": "Daj admina",
   "makeAdminAsk": "Dati {{name}} ulogu admina? Admini mogu izbacivati, banati, ubijati i mijenjati mape.",
@@ -121,7 +121,7 @@
   "name": "Ime",
   "noSteamId": {
     "bot": "Botovi nemaju SteamID, pa ih se ne može banati, utišati ni dati im ulogu.",
-    "lan": "Nema SteamID (prikazuje se kao STEAM_ID_LAN), pa ga se ne može banati, utišati ni dati mu ulogu. Igrači koji ulaze preko Steama ga imaju."
+    "lan": "Nema SteamID-a (prikazuje se kao STEAM_ID_LAN), pa ga se ne može banati, utišati ni dati mu ulogu. Igrači koji ulaze preko Steama ga imaju."
   },
   "noVisits": "Nema zabilježenih ranijih posjeta.",
   "nobodyYet": "Još nikoga",

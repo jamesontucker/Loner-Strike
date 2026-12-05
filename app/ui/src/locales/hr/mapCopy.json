@@ -31,7 +31,7 @@
     "copyToServers_other": "Kopiraj na {{count}} servera"
   },
   "copyFromGame": {
-    "copyingMapsTo": "Kopiranje mapa na {{name}}…",
+    "copyingMapsTo": "Kopiranje mapa na server {{name}}…",
     "copyMapsFromYourGame": "Kopiraj mape iz svoje igre",
     "mapsInYourGameThat": "Mape u tvojoj igri koje {{name}} još nema. Svaka ide sa svime što treba; datoteke koje server već ima ostaju kakve jesu.",
     "lookingAtYourMaps": "Pregled tvojih mapa…",

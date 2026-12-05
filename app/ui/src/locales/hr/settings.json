@@ -78,8 +78,8 @@
   "game": {
     "title": "Igra",
     "notFound": "Condition Zero ni Counter-Strike 1.6 nisu pronađeni na ovom računalu.",
-    "switchTo": "Prijeđi na {{game}}",
-    "switchToNotSetUp": "Prijeđi na {{game}} (nije postavljeno)",
+    "switchTo": "Prijeđi na igru {{game}}",
+    "switchToNotSetUp": "Prijeđi na igru {{game}} (nije postavljeno)",
     "switching": "Prelazak…",
     "switchOnComputer": "Promjena igre moguća je samo na računalu na kojem radi Loner-Strike.",
     "forget": "Zaboravi",
@@ -101,7 +101,7 @@
     "usual": "Koristi uobičajeno mjesto",
     "saving": "Spremanje…",
     "infoMac": "Na Macu mora biti unutar istog CrossOver bottlea kao igra, jer serveri rade kroz njega.",
-    "info": "Bilo koji folder na ovom računalu s mjesta za datoteke servera (oko 1 GB po serveru).",
+    "info": "Bilo koji folder na ovom računalu s dovoljno mjesta za datoteke servera (oko 1 GB po serveru).",
     "backToUsual": "Novi serveri opet idu na uobičajeno mjesto",
     "picked": "Novi serveri idu u taj folder",
     "goingBack": "Povratak na uobičajeni folder servera…"
@@ -117,7 +117,7 @@
     "removing": "Uklanjanje…",
     "removeEverything": "Ukloni sve",
     "removeAsk": "Ukloniti Loner-Strike iz igre {{game}} i vratiti njezine originalne datoteke? Prvo zatvori igru. Tvoje postavke, admini i statistika se čuvaju, za slučaj da ga ponovno postaviš.",
-    "removeAskOther": "Ukloniti Loner-Strike iz igre {{game}} i vratiti njezine originalne datoteke? Prvo zatvori igru. {{other}} ostaje netaknut: prijeđi na nju i ukloni ga i ondje ako želiš. Tvoje postavke, admini i statistika se čuvaju, za slučaj da ga ponovno postaviš.",
+    "removeAskOther": "Ukloniti Loner-Strike iz igre {{game}} i vratiti njezine originalne datoteke? Prvo zatvori igru. Igra {{other}} ostaje netaknuta: ako želiš, prijeđi na nju i ondje također ukloni Loner-Strike. Tvoje postavke, admini i statistika se čuvaju, za slučaj da ga ponovno postaviš.",
     "removingFrom": "Uklanjanje Loner-Strikea iz igre {{game}}. Aplikacija se ponovno pokreće kad završi.",
     "removingFromBusy": "Uklanjanje Loner-Strikea iz igre {{game}}…",
     "lostTrack": "Ne zna se više što je s uklanjanjem. Na stranici Modovi provjeri je li završilo, zatim ponovno pokreni Loner-Strike.",
@@ -126,24 +126,24 @@
   "backup": {
     "title": "Kopija i vraćanje",
     "note": "Sve u jednoj datoteci: postavke načina tvoje igre, preseti, admini, banovi, rotacija mapa, tvoji plugini i mape te popis modova; svaki server; i postavke aplikacije. Za nakon ponovne instalacije ili prelaska na drugo računalo. Kopija pojedinog servera radi se s njegove stranice.",
-    "toFile": "Kopiraj u datoteku",
+    "toFile": "Spremi kopiju u datoteku",
     "passwords": "Lozinke su uključene samo ako kopiju zaključaš vlastitom lozinkom.",
-    "everything": "Kopiraj sve",
+    "everything": "Napravi kopiju svega",
     "justGame": "Samo tvoja igra",
     "restore": "Vrati sigurnosnu kopiju",
     "restoreNote": "Vraća sve iz datoteke kopije ili samo dijelove koje odabereš.",
-    "daily": "Svaki dan kopiraj servere na Linux strojevima",
-    "dailyNote": "Njihovi banovi, admini i postavke žive na stroju. Kopija svakog čuva se ovdje, zadnjih 7 dana, dok je Loner-Strike otvoren. Lozinke i Discord poveznice nisu uključene.",
+    "daily": "Svaki dan napravi kopiju servera na Linux strojevima",
+    "dailyNote": "Njihovi banovi, admini i postavke nalaze se na stroju. Kopija svakog čuva se ovdje, zadnjih 7 dana, dok je Loner-Strike otvoren. Lozinke i Discord poveznice nisu uključene.",
     "lastBackedUp": "zadnja kopija {{ago}} (čuva se: {{count}})",
     "firstWithinHour": "prva kopija unutar sat vremena",
     "noDaily": "nema dnevnih kopija",
     "noServers": "Još nema servera na Linux strojevima.",
     "where": "Nalaze se u <code>{{dir}}</code> i vraćaju se kao svaka kopija („Vrati sigurnosnu kopiju“, zatim odaberi datoteku).",
     "lessThanHour": "prije manje od sat vremena",
-    "hoursAgo_one": "prije {{count}} sat",
+    "hoursAgo_one": "prije {{count}} sata",
     "hoursAgo_few": "prije {{count}} sata",
     "hoursAgo_other": "prije {{count}} sati",
-    "daysAgo_one": "prije {{count}} dan",
+    "daysAgo_one": "prije {{count}} dana",
     "daysAgo_few": "prije {{count}} dana",
     "daysAgo_other": "prije {{count}} dana"
   },
@@ -187,7 +187,7 @@
   },
   "about": {
     "title": "O aplikaciji",
-    "text": "Igraj Counter-Strike kao da je 2004., sam ili s prijateljima koje nemaš. Nije povezano s Valveom. <site>lonerstrike.com</site>, <discord>naš Discord</discord> i <github>izvorni kod i zasluge na GitHubu</github>. Izrada: <maker>nanoshrine</maker>. <terms>Uvjeti</terms> · <privacy>Privatnost</privacy>"
+    "text": "Igraj Counter-Strike kao da je 2004., solo ili s prijateljima koje nemaš. Nije povezano s Valveom. <site>lonerstrike.com</site>, <discord>naš Discord</discord> i <github>izvorni kod i zasluge na GitHubu</github>. Izrada: <maker>nanoshrine</maker>. <terms>Uvjeti</terms> · <privacy>Privatnost</privacy>"
   },
   "nuke": {
     "title": "Ukloni sve",

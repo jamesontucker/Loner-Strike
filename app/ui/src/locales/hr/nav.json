@@ -39,19 +39,19 @@
   "yourGame": "Tvoja igra",
   "gameSwitch": {
     "back": "Natrag na tvoju igru",
-    "backThenSwitch": "Natrag na tvoju igru, zatim prijeđi na {{game}}"
+    "backThenSwitch": "Natrag na tvoju igru, zatim prijeđi na igru {{game}}"
   },
   "mine": {
     "head": "Moja igra",
-    "title": "Ove stranice su tvoja igra, ne {{server}}",
-    "titleGame": "Ove stranice su tvoja igra ({{game}}), ne {{server}}",
+    "title": "Ove stranice prikazuju tvoju igru, a ne server {{server}}",
+    "titleGame": "Ove stranice prikazuju tvoju igru ({{game}}), a ne server {{server}}",
     "theServer": "server"
   },
   "switchGame": {
     "unsaved": "Promijeniti igru bez spremanja promjena?",
     "ok": "Promijeni",
-    "whileOpen": "Prijeći na {{game}}? Otvorena igra nastavlja raditi, ali aplikacija prikazuje {{game}} dok se ne vratiš.",
-    "busy": "Prelazak na {{game}}…"
+    "whileOpen": "Prijeći na igru {{game}}? Otvorena igra nastavlja raditi, ali aplikacija prikazuje igru {{game}} dok se ne vratiš.",
+    "busy": "Prelazak na igru {{game}}…"
   },
   "leave": {
     "unsaved": "Izaći bez spremanja promjena?",
@@ -143,14 +143,14 @@
     "bots_few": "({{count}} bota)",
     "bots_other": "({{count}} botova)",
     "left": "Još {{time}}",
-    "next": "sljedeća {{map}}",
+    "next": "sljedeća: {{map}}",
     "paused": "Pauzirano",
     "recording": "Snimanje",
     "scoreRounds": "Dobivene runde: T {{t}}, CT {{ct}}",
-    "scoreKills": "Killovi: T {{t}}, CT {{ct}}",
-    "scoreKillsByTeam": "Killovi po timu: T {{t}}, CT {{ct}}",
+    "scoreKills": "Fragovi: T {{t}}, CT {{ct}}",
+    "scoreKillsByTeam": "Fragovi po timu: T {{t}}, CT {{ct}}",
     "rounds": "runde",
-    "kills": "killovi",
+    "kills": "fragovi",
     "updating": "Ažuriranje…",
     "healthTab": "Njegova kartica Stanje",
     "updateWaiting": "Ažuriranje čeka",

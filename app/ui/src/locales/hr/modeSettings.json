@@ -37,10 +37,10 @@
     }
   },
   "bot_join_team": {
-    "name": "Botovi ulaze u",
+    "name": "Tim botova",
     "options": {
       "0": "Bilo koji",
-      "1": "Teroriste",
+      "1": "Teroristi",
       "2": "CT"
     }
   },
@@ -235,7 +235,7 @@
     }
   },
   "gm_hb_habits": {
-    "name": "Botovi igraju u karakteru",
+    "name": "Botovi igraju po svom karakteru",
     "options": {
       "0": "Uklj.",
       "1": "Isklj."
@@ -249,7 +249,7 @@
     }
   },
   "gm_hb_showoff": {
-    "name": "Botovi se šminkaju",
+    "name": "Botovi se prave važni",
     "options": {
       "0": "Uklj.",
       "1": "Isklj."
@@ -298,7 +298,7 @@
     }
   },
   "gm_bf_flashlight": {
-    "name": "Botovi pale svjetiljke",
+    "name": "Botovi pale i gase svjetiljke",
     "options": {
       "0": "Uklj.",
       "1": "Isklj."
@@ -326,7 +326,7 @@
     }
   },
   "gm_bf_breakables": {
-    "name": "Botovi gađaju lomljivo",
+    "name": "Botovi pucaju u lomljive stvari",
     "options": {
       "0": "Uklj.",
       "1": "Isklj."
@@ -377,7 +377,7 @@
     }
   },
   "gm_botchat_stop": {
-    "name": "Botovi stanu da tipkaju",
+    "name": "Botovi staju dok tipkaju",
     "options": {
       "0": "Uklj.",
       "1": "Isklj."
@@ -467,7 +467,7 @@
     }
   },
   "gm_atmo_spec": {
-    "name": "Botovi odsjede u specu",
+    "name": "Botovi povremeno sjede u specu",
     "options": {
       "0": "Uklj.",
       "1": "Isklj."
@@ -1088,7 +1088,7 @@
     "name": "Odmetnuti botovi",
     "options": {
       "0": "Neki",
-      "1": "Bez"
+      "1": "Nijedan"
     }
   },
   "bot_quota_mode": {
@@ -1238,8 +1238,8 @@
     "name": "Besplatan pancir",
     "options": {
       "0": "Isklj.",
-      "1": "Kevlar",
-      "2": "Kevlar + kaciga"
+      "1": "Pancir",
+      "2": "Pancir + kaciga"
     }
   },
   "mp_auto_reload_weapons": {
@@ -1390,7 +1390,7 @@
     }
   },
   "gg_kills_per_lvl": {
-    "name": "Killova po oružju",
+    "name": "Fragova po oružju",
     "options": {
       "0": "1",
       "1": "2",
@@ -1399,10 +1399,10 @@
     }
   },
   "gg_kills_botmod": {
-    "name": "Killovi botova vrijede",
+    "name": "Frag na botu vrijedi",
     "options": {
-      "0": "Puno",
-      "1": "Pola"
+      "0": "Potpuno",
+      "1": "Upola"
     }
   },
   "gg_turbo": {

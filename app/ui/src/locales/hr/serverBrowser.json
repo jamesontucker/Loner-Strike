@@ -37,9 +37,9 @@
     "bots": "Botovi",
     "map": "Mapa",
     "latency": "Ping",
-    "peopleOfSlots_one": "{{count}} osoba od {{slots}} slotova",
-    "peopleOfSlots_few": "{{count}} osobe od {{slots}} slotova",
-    "peopleOfSlots_other": "{{count}} osoba od {{slots}} slotova",
+    "peopleOfSlots_one": "{{count}} osoba (slotova: {{slots}})",
+    "peopleOfSlots_few": "{{count}} osobe (slotova: {{slots}})",
+    "peopleOfSlots_other": "{{count}} osoba (slotova: {{slots}})",
     "joiningBusy": "Pridruživanje: {{server}}…"
   },
   "filterBar": {

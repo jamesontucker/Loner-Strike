@@ -1,8 +1,8 @@
 {
   "admins": {
-    "bansForASetTime": "Banovi na određeno vrijeme trebaju pokrenutu igru. Trajni ban radi uvijek.",
+    "bansForASetTime": "Za banove na određeno vrijeme igra mora biti pokrenuta. Trajni ban radi uvijek.",
     "couldntRead": "Čitanje {{kind}} nije uspjelo ({{reason}}).",
-    "couldntReadTheServersUsers": "Čitanje serverova users.ini nije uspjelo ({{reason}}).",
+    "couldntReadTheServersUsers": "Čitanje datoteke users.ini sa servera nije uspjelo ({{reason}}).",
     "couldntSaveTheAdminList": "Spremanje popisa admina nije uspjelo ({{reason}}).",
     "couldntWrite": "Pisanje {{kind}} nije uspjelo ({{reason}}).",
     "couldntWriteUsersIni": "Pisanje users.ini nije uspjelo ({{reason}}).",
@@ -15,7 +15,7 @@
     "someoneSteamidAlreadyList": "Netko s tim SteamID-om već je na popisu.",
     "supportersCanHonoredYour": "Podržavatelji mogu biti istaknuti na tvojim serverima nakon što ih preuzmeš (Zajedničko upravljanje › Uloge Loner-Strikea).",
     "supportersOnALinuxServer": "Podržavatelji na Linux serveru dolaze iz njegovog vlastitog servisa za zajedničko upravljanje.",
-    "thatEndDateIsntA": "Taj datum završetka nije stvaran datum.",
+    "thatEndDateIsntA": "Taj datum završetka ne postoji.",
     "thatHasCharactersTheGames": "To sadrži znakove koje konzola igre ne prihvaća.",
     "theGameDidntAcceptLoner": "Igra nije prihvatila lozinku konzole Loner-Strikea. Jednom restartaj mapu."
   },
@@ -28,7 +28,7 @@
     "couldntSaveSettingServer": "Spremanje postavke na serveru nije uspjelo ({{reason}}).",
     "couldntSwitchTheMode": "Promjena načina nije uspjela ({{reason}}).",
     "doThatFromTheComputer": "To napravi s računala na kojem radi Loner-Strike.",
-    "lonerStrikeHitAnInternal": "Loner-Strike je usput naišao na internu grešku. Nešto je možda ostalo.",
+    "lonerStrikeHitAnInternal": "Loner-Strike je usred posla naišao na internu grešku. Možda je nešto ostalo nedovršeno.",
     "somethingBeingSetRestored": "Nešto se postavlja ili vraća. Pričekaj da završi, zatim ažuriraj.",
     "somethingBeingSetRestoredWait": "Nešto se postavlja ili vraća. Pričekaj da završi, zatim pokušaj ponovno.",
     "startDedicatedServersServers": "Dedicirane servere pokreći s kartice Serveri.",
@@ -67,8 +67,8 @@
     "couldntOpenBackupStill": "Otvaranje kopije nije uspjelo ({{reason}}). Je li još tamo?",
     "couldntOpenWhy": "Otvaranje nije uspjelo ({{reason}}).",
     "couldntPack": "Pakiranje nije uspjelo: {{it}} ({{reason}}).",
-    "couldntReachCheckServer": "{{host}} nije dostupan za provjeru je li server zaustavljen ({{reason}}). Pokušaj ponovno kad se vrati.",
-    "couldntReachToReadS": "{{host}} nije dostupan za čitanje postavki servera {{name}}. Pokušaj ponovno kad se vrati.",
+    "couldntReachCheckServer": "Stroj {{host}} nije dostupan za provjeru je li server zaustavljen ({{reason}}). Pokušaj ponovno kad se vrati.",
+    "couldntReachToReadS": "Stroj {{host}} nije dostupan za čitanje postavki servera {{name}}. Pokušaj ponovno kad se vrati.",
     "couldntRead": "Čitanje {{key}} nije uspjelo ({{reason}}).",
     "couldntSaveCopyWhats": "Nije se mogla prvo spremiti kopija postojećeg, pa ništa nije promijenjeno: {{reason}}",
     "couldntSetUpTheService": "Postavljanje servisa nije uspjelo ({{reason}}).",
@@ -79,10 +79,10 @@
     "crossoverIsntInstalledInApplications": "CrossOver nije instaliran u Aplikacijama. Treba za pokretanje i izradu servera na Macu.",
     "filesBackupCouldntUsed_one": "{{count}} datoteka u kopiji nije se mogla sigurno koristiti, pa je izostavljena.",
     "filesBackupCouldntUsed_few": "{{count}} datoteke u kopiji nisu se mogle sigurno koristiti, pa su izostavljene.",
-    "filesBackupCouldntUsed_other": "{{count}} datoteka u kopiji nije se moglo sigurno koristiti, pa su izostavljene.",
-    "filesNotRestoredMore_one": "{{count}} datoteka nije se mogla vratiti: {{files}}; i još.",
-    "filesNotRestoredMore_few": "{{count}} datoteke nisu se mogle vratiti: {{files}}; i još.",
-    "filesNotRestoredMore_other": "{{count}} datoteka nije se moglo vratiti: {{files}}; i još.",
+    "filesBackupCouldntUsed_other": "{{count}} datoteka u kopiji nije se moglo sigurno koristiti, pa je izostavljeno.",
+    "filesNotRestoredMore_one": "{{count}} datoteka nije se mogla vratiti: {{files}} i još neke.",
+    "filesNotRestoredMore_few": "{{count}} datoteke nisu se mogle vratiti: {{files}} i još neke.",
+    "filesNotRestoredMore_other": "{{count}} datoteka nije se moglo vratiti: {{files}} i još neke.",
     "filesNotRestored_one": "{{count}} datoteka nije se mogla vratiti: {{files}}.",
     "filesNotRestored_few": "{{count}} datoteke nisu se mogle vratiti: {{files}}.",
     "filesNotRestored_other": "{{count}} datoteka nije se moglo vratiti: {{files}}.",
@@ -134,11 +134,11 @@
     "thePasswordsInThisBackup": "Lozinke u ovoj kopiji zaključao je noviji Loner-Strike. Ažuriraj aplikaciju ili vrati bez njih.",
     "thereIsntEnoughFreeSpace": "Nema dovoljno slobodnog prostora za ovo vraćanje: treba oko {{want}}, a na disku je slobodno {{free}}. Oslobodi malo mjesta, zatim pokušaj ponovno.",
     "updatedVersionBackupOlder": "Ažurirano na ovu verziju jer je kopija imala starije: {{names}}.",
-    "websiteDownloadsDiscordIsntSet": "Web stranica, preuzimanja i Discord još nisu postavljeni na stroju: {{reason}}"
+    "websiteDownloadsDiscordIsntSet": "„Web stranica, preuzimanja i Discord“ još nije postavljeno na stroju: {{reason}}"
   },
   "browser": {
-    "couldntReachLonerStrike": "Popis servera Loner-Strike nije dostupan.",
-    "couldntReachTheLonerStrike": "Popis servera Loner-Strike nije dostupan. Provjeri internetsku vezu.",
+    "couldntReachLonerStrike": "Popis servera Loner-Strikea nije dostupan.",
+    "couldntReachTheLonerStrike": "Popis servera Loner-Strikea nije dostupan. Provjeri internetsku vezu.",
     "couldntSaveWhy": "Spremanje nije uspjelo ({{reason}}).",
     "keepItToFavorites": "Najviše {{max}} omiljenih.",
     "lonerStrikeHitAnInternal": "Loner-Strike je naišao na internu grešku. Pokušaj ponovno.",
@@ -147,14 +147,14 @@
     "serverListSentSomething2": "Popis servera poslao je nešto neočekivano.",
     "thatIsntAServerAddress": "To nije adresa servera.",
     "theServerDidntAnswer": "Server nije odgovorio.",
-    "thisServerRunsWhichIsnt": "Ovaj server pokreće {{game}}, koja ovdje nije instalirana.",
+    "thisServerRunsWhichIsnt": "Ovaj server pokreće igru {{game}}, koja ovdje nije instalirana.",
     "typeAnAddressLikePlay": "Upiši adresu poput play.example.com ili 1.2.3.4:27015.",
     "unknownTab": "Nepoznata kartica."
   },
   "caps": {
-    "answerTooBig": "{{what}}: odgovor je bio prevelik — najviše {{max}}.",
+    "answerTooBig": "{{what}}: prevelika veličina — najviše {{max}}.",
     "fileTooBig": "{{what}}: prekoračena je najveća veličina ({{max}}).",
-    "fileTooBigSize": "{{what}}: {{size}}, a najviše je {{max}}.",
+    "fileTooBigSize": "{{what}}: prevelika veličina ({{size}}) — najviše {{max}}.",
     "thatCouldntBeOpened": "{{what}}: otvaranje nije uspjelo.",
     "thatCouldntBeRead": "{{what}}: čitanje nije uspjelo.",
     "thatIsntAPictureLoner": "To nije slika koju Loner-Strike može pročitati. Koristi PNG, JPEG, BMP, TGA ili WebP datoteku.",
@@ -203,10 +203,10 @@
     "wordCantStart": "Riječ ne može počinjati s ;."
   },
   "connect": {
-    "routerDidntAnswerUpnp": "Tvoj ruter nije odgovorio. UPnP je možda isključen u njegovim postavkama: sam proslijedi port ili koristi virtualni LAN.",
+    "routerDidntAnswerUpnp": "Tvoj ruter nije odgovorio. UPnP je možda isključen u njegovim postavkama: ručno proslijedi port ili koristi virtualni LAN.",
     "routerDidntSayInternet": "Tvoj ruter nije rekao koja mu je internetska adresa. Probaj playit.gg.",
     "routerDidntSayInternetAddress": "Tvoj ruter nije rekao koja mu je internetska adresa.",
-    "routerRefusedOpenPort": "Tvoj ruter je odbio otvoriti port ({{reason}}). Sam proslijedi TCP {{port}} na ovo računalo ili koristi virtualni LAN.",
+    "routerRefusedOpenPort": "Tvoj ruter je odbio otvoriti port ({{reason}}). Ručno proslijedi TCP {{port}} na ovo računalo ili koristi virtualni LAN.",
     "yourRouterDidntAnswerUpnp": "Tvoj ruter nije odgovorio. UPnP je možda isključen u njegovim postavkama ili ga ne podržava. Probaj playit.gg.",
     "yourRouterRefusedToOpen": "Tvoj ruter je odbio otvoriti port ({{reason}}). Probaj playit.gg."
   },
@@ -229,9 +229,9 @@
       "serverIsntLinuxMachine": "Taj server nije na Linux stroju.",
       "sharedControlServerServers": "Zajedničko upravljanje na serveru je za servere na Linux stroju.",
       "thatIsntAClaimToken": "To nije token za preuzimanje.",
-      "theAppsCopyOfLs": "Aplikacijina kopija ls-control ne odgovara svojoj kontrolnoj sumi. Ponovna instalacija aplikacije trebala bi to popraviti."
+      "theAppsCopyOfLs": "Kopija ls-control u aplikaciji ne odgovara kontrolnoj sumi. Ponovna instalacija aplikacije trebala bi to popraviti."
     },
-    "applicantsSteamIDIsntOne": "SteamID podnositelja nije onaj koji pozivnica može nositi.",
+    "applicantsSteamIDIsntOne": "SteamID podnositelja ne može se staviti u pozivnicu.",
     "bothYouNeedSame": "Za dijeljenje servera oboje trebate istu verziju Loner-Strikea (prva dva broja). Vlasnik ima {{version}}.",
     "changeCantUndone": "Ta se promjena ne može poništiti.",
     "changeIsntLogAny": "Te promjene više nema u zapisniku.",
@@ -266,13 +266,13 @@
     "ownerHasntSetPublic": "Vlasnik nije postavio javnu adresu igre. Zamoli ga da je postavi (Pregled, Javna adresa).",
     "ownersLonerStrikeAnswered": "Vlasnikov Loner-Strike čudno je odgovorio.",
     "ownersLonerStrikeRefused": "Vlasnikov Loner-Strike je odbio.",
-    "ownersLonerStrikeSent": "Vlasnikov Loner-Strike poslao je adresu koja to nije.",
+    "ownersLonerStrikeSent": "Vlasnikov Loner-Strike poslao je neispravnu adresu.",
     "ownersLonerStrikeSent2": "Vlasnikov Loner-Strike poslao je lozinku koju igra ne može koristiti.",
     "pickAdminModerator": "Odaberi admina ili moderatora.",
     "pickPort102465535": "Odaberi port od 1024 do 65535 koji nije port igre (27015 do 27020).",
     "playerIsntInGameAnyMore": "Taj igrač više nije u igri.",
     "rules": {
-      "moderatorsBanMinuteDays": "Moderatori banaju na 1 minutu do 7 dana (10080 minuta).",
+      "moderatorsBanMinuteDays": "Moderatori mogu banati od 1 minute do 7 dana (10.080 minuta).",
       "moderatorsBanMuteSteamid": "Moderatori ovdje banaju i utišavaju po SteamID-u (STEAM_0:1:12345). Za igrača u igri koristi stranicu Igrači.",
       "moderatorsKickSlapAndSlay": "Moderatori ovdje izbacuju, šamaraju i ubijaju po SteamID-u (STEAM_0:1:12345). Za igrača u igri koristi stranicu Igrači.",
       "moderatorsSendCommandsWithoutQuotes": "Moderatori šalju naredbe bez navodnika.",
@@ -282,15 +282,15 @@
       "startWithTheCommandsPlain": "Počni s običnim nazivom naredbe (bez navodnika).",
       "thatCommandCantBeSent": "Ta se naredba ne može poslati."
     },
-    "sayWhereFriendsReach": "Prvo navedi gdje prijatelji dolaze do ovog računala.",
+    "sayWhereFriendsReach": "Prvo upiši adresu na kojoj prijatelji mogu doći do ovog računala.",
     "serverDidntAnswerRunning": "Server nije odgovorio. Provjeri radi li.",
     "serverIsntSetUp": "Server još nije postavljen.",
     "sharingCertificateDamaged": "Certifikat za dijeljenje je oštećen ({{reason}}).",
     "sharingCertificateFileDamaged": "Datoteka certifikata za dijeljenje je oštećena.",
     "sharingSettingsFileDamaged": "Datoteka postavki dijeljenja je oštećena.",
     "thatsAlreadyUndone": "To je već poništeno.",
-    "thereAreAlreadyUnused": "Za ovaj server već postoji {{max}} neiskorištenih pozivnica. Pričekaj da se iskoriste ili isteknu (dan).",
-    "theresNothingUndo": "Nema ničega za poništiti.",
+    "thereAreAlreadyUnused": "Za ovaj server već postoji najveći broj neiskorištenih pozivnica ({{max}}). Pričekaj da se iskoriste ili isteknu (nakon jednog dana).",
+    "theresNothingUndo": "Nema se što poništiti.",
     "theyDontHaveAccess": "Više nemaju pristup.",
     "yourRoutersInternetAddress": "Internetsku adresu tvog rutera ({{ip}}) tvoj pružatelj interneta dijeli s drugima (CGNAT), pa prijatelji do nje ne mogu doći izvana. Koristi virtualni LAN ili tunel."
   },
@@ -302,7 +302,7 @@
     "serverIsntMore": "Taj server više ne postoji.",
     "thatDidntFinish": "To nije završilo.",
     "theCheckDidntFinish": "Provjera nije završila.",
-    "thisServerRunsAHam": "Ovaj server pokreće Ham Sandwich modul koji nije Loner-Strikeov popravljeni. Službeni modul koristi oslobođenu memoriju kad se mapa promijeni i serveri se zbog toga ruše."
+    "thisServerRunsAHam": "Ovaj server pokreće Ham Sandwich modul koji nije popravljena verzija Loner-Strikea. Službeni modul koristi oslobođenu memoriju kad se mapa promijeni i serveri se zbog toga ruše."
   },
   "editor": {
     "bulk": {
@@ -344,15 +344,15 @@
         "hiddenTidy_one": "{{count}} ploha koju nitko ne vidi nije NULL. Kompajler je sam odbacuje, pa NULL samo uređuje mapu.",
         "hiddenTidy_few": "{{count}} plohe koje nitko ne vidi nisu NULL. Kompajler ih sam odbacuje, pa NULL samo uređuje mapu.",
         "hiddenTidy_other": "{{count}} ploha koje nitko ne vidi nije NULL. Kompajler ih sam odbacuje, pa NULL samo uređuje mapu.",
-        "hiddenVoidSavesOne_one": "{{count}} ploha koju nitko ne vidi (okrenutih prema praznini izvan mape: {{void}}) nije NULL. Ako postane NULL, štedi se oko {{kb}} KB osvjetljenja i 1 ploha koju bi kompajler zadržao.",
-        "hiddenVoidSavesOne_few": "{{count}} plohe koje nitko ne vidi (okrenutih prema praznini izvan mape: {{void}}) nisu NULL. Ako postanu NULL, štedi se oko {{kb}} KB osvjetljenja i 1 ploha koju bi kompajler zadržao.",
-        "hiddenVoidSavesOne_other": "{{count}} ploha koje nitko ne vidi (okrenutih prema praznini izvan mape: {{void}}) nije NULL. Ako postanu NULL, štedi se oko {{kb}} KB osvjetljenja i 1 ploha koju bi kompajler zadržao.",
-        "hiddenVoidSaves_one": "{{count}} ploha koju nitko ne vidi (okrenutih prema praznini izvan mape: {{void}}) nije NULL. Ako postane NULL, štedi se oko {{kb}} KB osvjetljenja, a zadržanih ploha u kompajleru manje je za {{kept}}.",
-        "hiddenVoidSaves_few": "{{count}} plohe koje nitko ne vidi (okrenutih prema praznini izvan mape: {{void}}) nisu NULL. Ako postanu NULL, štedi se oko {{kb}} KB osvjetljenja, a zadržanih ploha u kompajleru manje je za {{kept}}.",
-        "hiddenVoidSaves_other": "{{count}} ploha koje nitko ne vidi (okrenutih prema praznini izvan mape: {{void}}) nije NULL. Ako postanu NULL, štedi se oko {{kb}} KB osvjetljenja, a zadržanih ploha u kompajleru manje je za {{kept}}.",
-        "hiddenVoidTidy_one": "{{count}} ploha koju nitko ne vidi (okrenutih prema praznini izvan mape: {{void}}) nije NULL. Kompajler je sam odbacuje, pa NULL samo uređuje mapu.",
-        "hiddenVoidTidy_few": "{{count}} plohe koje nitko ne vidi (okrenutih prema praznini izvan mape: {{void}}) nisu NULL. Kompajler ih sam odbacuje, pa NULL samo uređuje mapu.",
-        "hiddenVoidTidy_other": "{{count}} ploha koje nitko ne vidi (okrenutih prema praznini izvan mape: {{void}}) nije NULL. Kompajler ih sam odbacuje, pa NULL samo uređuje mapu."
+        "hiddenVoidSavesOne_one": "{{count}} ploha koju nitko ne vidi (od toga prema praznini izvan mape: {{void}}) nije NULL. Ako postane NULL, štedi se oko {{kb}} KB osvjetljenja i 1 ploha koju bi kompajler zadržao.",
+        "hiddenVoidSavesOne_few": "{{count}} plohe koje nitko ne vidi (od toga prema praznini izvan mape: {{void}}) nisu NULL. Ako postanu NULL, štedi se oko {{kb}} KB osvjetljenja i 1 ploha koju bi kompajler zadržao.",
+        "hiddenVoidSavesOne_other": "{{count}} ploha koje nitko ne vidi (od toga prema praznini izvan mape: {{void}}) nije NULL. Ako postanu NULL, štedi se oko {{kb}} KB osvjetljenja i 1 ploha koju bi kompajler zadržao.",
+        "hiddenVoidSaves_one": "{{count}} ploha koju nitko ne vidi (od toga prema praznini izvan mape: {{void}}) nije NULL. Ako postane NULL, štedi se oko {{kb}} KB osvjetljenja, a zadržanih ploha u kompajleru manje je za {{kept}}.",
+        "hiddenVoidSaves_few": "{{count}} plohe koje nitko ne vidi (od toga prema praznini izvan mape: {{void}}) nisu NULL. Ako postanu NULL, štedi se oko {{kb}} KB osvjetljenja, a zadržanih ploha u kompajleru manje je za {{kept}}.",
+        "hiddenVoidSaves_other": "{{count}} ploha koje nitko ne vidi (od toga prema praznini izvan mape: {{void}}) nije NULL. Ako postanu NULL, štedi se oko {{kb}} KB osvjetljenja, a zadržanih ploha u kompajleru manje je za {{kept}}.",
+        "hiddenVoidTidy_one": "{{count}} ploha koju nitko ne vidi (od toga prema praznini izvan mape: {{void}}) nije NULL. Kompajler je sam odbacuje, pa NULL samo uređuje mapu.",
+        "hiddenVoidTidy_few": "{{count}} plohe koje nitko ne vidi (od toga prema praznini izvan mape: {{void}}) nisu NULL. Kompajler ih sam odbacuje, pa NULL samo uređuje mapu.",
+        "hiddenVoidTidy_other": "{{count}} ploha koje nitko ne vidi (od toga prema praznini izvan mape: {{void}}) nije NULL. Kompajler ih sam odbacuje, pa NULL samo uređuje mapu."
       },
       "textureIsntMapsWads_one": "Tekstura „{{name}}“ nije ni u jednom WAD-u mape ({{count}} brush).",
       "textureIsntMapsWads_few": "Tekstura „{{name}}“ nije ni u jednom WAD-u mape ({{count}} brusha).",
@@ -431,7 +431,7 @@
       "thisMapFileIsToo": "Ova .map datoteka je prevelika za otvaranje."
     },
     "ops": {
-      "aFaceCollapsed": "Ploha se urušila.",
+      "aFaceCollapsed": "Ploha se svela na ništa.",
       "cylinderNeedsBetweenSides": "Valjak treba između 3 i 64 strane.",
       "faceCantGoFar": "Ploha ne može ići toliko daleko: brush bi se izvrnuo.",
       "faceCantGoThatFar": "Ploha ne može ići toliko daleko.",
@@ -458,15 +458,15 @@
     "rmf": {
       "brushesCouldntReadClosed_one": "{{count}} brush nije se mogao pročitati kao zatvoreni oblik i izostavljen je.",
       "brushesCouldntReadClosed_few": "{{count}} brusha nisu se mogla pročitati kao zatvoreni oblik i izostavljena su.",
-      "brushesCouldntReadClosed_other": "{{count}} brusheva nije se moglo pročitati kao zatvoreni oblik i izostavljeni su.",
+      "brushesCouldntReadClosed_other": "{{count}} brusheva nije se moglo pročitati kao zatvoreni oblik, pa je izostavljeno.",
       "curvedSurfacesJCK_one": "{{count}} zakrivljena površina (J.A.C.K. patchevi) ne može se koristiti u GoldSrc mapama i izostavljena je.",
       "curvedSurfacesJCK_few": "{{count}} zakrivljene površine (J.A.C.K. patchevi) ne mogu se koristiti u GoldSrc mapama i izostavljene su.",
-      "curvedSurfacesJCK_other": "{{count}} zakrivljenih površina (J.A.C.K. patchevi) ne može se koristiti u GoldSrc mapama i izostavljene su.",
+      "curvedSurfacesJCK_other": "{{count}} zakrivljenih površina (J.A.C.K. patchevi) ne može se koristiti u GoldSrc mapama i izostavljeno je.",
       "fileImpossibleTextLength": "Ova {{format}} datoteka ima nemoguću duljinu teksta na bajtu {{byte}}.",
       "isntHammerRmfFile": "Ovo nije Hammerova .rmf datoteka (nema oznake RMF).",
-      "pathsBecamePathCornerPath_one": "{{count}} putanja postala je entiteti path_corner/path_track povezani targetom.",
-      "pathsBecamePathCornerPath_few": "{{count}} putanje postale su entiteti path_corner/path_track povezani targetom.",
-      "pathsBecamePathCornerPath_other": "{{count}} putanja postalo je entiteti path_corner/path_track povezani targetom.",
+      "pathsBecamePathCornerPath_one": "{{count}} putanja pretvorena je u entitete path_corner/path_track povezane targetom.",
+      "pathsBecamePathCornerPath_few": "{{count}} putanje pretvorene su u entitete path_corner/path_track povezane targetom.",
+      "pathsBecamePathCornerPath_other": "{{count}} putanja pretvoreno je u entitete path_corner/path_track povezane targetom.",
       "rmfFileBrushThings": "Ova .rmf datoteka ima brush sa stvarima unutar njega, što Hammer nikad ne zapisuje.",
       "rmfFileBrushThingsInside": "Ova .rmf datoteka ima brush sa stvarima unutar njega.",
       "rmfFileEditorCant": "Ova .rmf datoteka sadrži {{kind}}, što ovaj uređivač ne može pročitati.",
@@ -506,7 +506,7 @@
       "tubeNeedsBetweenSides": "Cijev treba između 3 i 32 strane."
     },
     "shear": {
-      "pickEdgeSelectionShear": "Odaberi rub odabira duž kojeg se naginje.",
+      "pickEdgeSelectionShear": "Odaberi rub odabira duž kojeg se iskošava.",
       "thatShearIsntANumber": "To iskošenje nije broj.",
       "thatsTooSteepToShear": "To je prestrmo za iskošenje (više od {{max}} jedinica uzduž za svaku jedinicu poprijeko). Iskosi manje ili radije zarotiraj brush."
     },
@@ -552,7 +552,7 @@
   "game": {
     "offline": "Nijedna igra nije učitana. Pokreni je sa stranice Igraj.",
     "serverUsingGamesPort": "Server „{{name}}“ koristi port tvoje igre ({{port}}). Zaustavi ga da hostaš iz svoje igre.",
-    "theGameIsRunningBut": "Igra radi, ali Loner-Strike u njoj ne odgovara. Restartaj mapu; ako to ne pomogne, otvori Modove i klikni „Popravi“."
+    "theGameIsRunningBut": "Igra radi, ali Loner-Strike u njoj ne odgovara. Restartaj mapu; ako to ne pomogne, otvori stranicu Modovi i klikni „Popravi“."
   },
   "gamebanana": {
     "installedFilesReplacingOriginalsCome_one": "Instalirano: {{name}} ({{count}} datoteka, zamjenjuje {{replaced}}; originali se vraćaju ako ga ukloniš).",
@@ -584,7 +584,7 @@
     "demoIsntThereAny": "Tog dema više nema.",
     "demosServerUseCopy": "Demo snimke su na serveru. Koristi „Kopiraj u moju igru“ da jednu kopiraš u svoju igru.",
     "hltvDidntStart": "HLTV se nije pokrenuo ({{reason}}).",
-    "hltvIsntInThisServers": "HLTV nije u datotekama ovog servera. Zaustavi server i pritisni „Ažuriraj“ u Pregled, Održavanje, zatim pokušaj ponovno.",
+    "hltvIsntInThisServers": "HLTV nije u datotekama ovog servera. Zaustavi server i pritisni „Ažuriraj“ u „Pregled > Održavanje“, zatim pokušaj ponovno.",
     "hltvNeedsPortOwn": "HLTV treba vlastiti port, ne onaj servera.",
     "hltvOnUsesPortPick": "HLTV na „{{name}}“ koristi port {{port}}. Odaberi drugi.",
     "hltvSetServerBut": "HLTV je postavljen na serveru, ali njegove postavke nisu se mogle spremiti ovdje ({{reason}}).",
@@ -646,7 +646,7 @@
     "stoppedBotsLearnedMaps_other": "Zaustavljeno. Botovi su naučili {{learned}} od {{count}} mapa.",
     "theHiddenServerDidntStart": "Skriveni server se nije pokrenuo ({{reason}}).",
     "theHiddenServersStartFile": "Datoteka za pokretanje skrivenog servera nije se mogla zapisati ({{reason}}).",
-    "valvesServerForCameWithout": "Valveov server za {{game}} došao je bez botova, a tvoja igra nema koje bi mu posudila. Otvori Modove i klikni „Popravi“, zatim pokušaj ponovno."
+    "valvesServerForCameWithout": "Valveov server za igru {{game}} došao je bez botova, a tvoja igra nema koje bi mu posudila. Otvori stranicu Modovi i klikni „Popravi“, zatim pokušaj ponovno."
   },
   "panelApi": {
     "couldntFindConditionZero": "Condition Zero ni Counter-Strike 1.6 nisu pronađeni na ovom računalu."
@@ -687,14 +687,14 @@
   },
   "remote": {
     "appsSetupScriptMissing": "Skripti za postavljanje aplikacije nedostaje dio.",
-    "couldntConnectCheckMachine": "Spajanje na {{host}} nije uspjelo ({{reason}}). Provjeri radi li stroj.",
-    "couldntFind": "{{host}} nije pronađen.",
-    "couldntFindCheckTheAddress": "{{host}} nije pronađen. Provjeri adresu.",
+    "couldntConnectCheckMachine": "Spajanje na stroj {{host}} nije uspjelo ({{reason}}). Provjeri radi li stroj.",
+    "couldntFind": "Stroj {{host}} nije pronađen.",
+    "couldntFindCheckTheAddress": "Stroj {{host}} nije pronađen. Provjeri adresu.",
     "couldntKeepCopyFixed": "Kopija popravljenog Ham Sandwicha nije se mogla zadržati ({{details}}).",
     "couldntMakeTheServersFolder": "Izrada foldera servera za {{path}} nije uspjela ({{details}}).",
     "couldntPutTheFixedHam": "Popravljeni Ham Sandwich nije se mogao postaviti na mjesto ({{details}}).",
-    "couldntReachOnPortCheck": "{{host}} nije dostupan na portu {{ssh_port}}. Provjeri radi li stroj i je li SSH (TCP 22) otvoren.",
-    "couldntReadTheServers": "Čitanje serverova {{path}} nije uspjelo ({{details}}).",
+    "couldntReachOnPortCheck": "Stroj {{host}} nije dostupan na portu {{ssh_port}}. Provjeri radi li stroj i je li SSH (TCP 22) otvoren.",
+    "couldntReadTheServers": "Čitanje {{path}} na serveru nije uspjelo ({{details}}).",
     "couldntReadTheServersFiles": "Čitanje datoteka servera nije uspjelo ({{details}}).",
     "couldntRemoveServer": "Uklanjanje sa servera nije uspjelo ({{details}}).",
     "couldntSave": "Spremanje {{path}} nije uspjelo ({{reason}}).",
@@ -710,7 +710,7 @@
     "serversIdentityHasntBeen": "Identitet servera nije potvrđen.",
     "sshDidntStart": "SSH se nije pokrenuo ({{reason}}).",
     "thatsAPuttyKeyPpk": "To je PuTTY ključ (.ppk). Izvezi ga kao OpenSSH ključ u PuTTYgenu (Conversions, zatim Export OpenSSH key) i odaberi taj.",
-    "theConnectionToKeptStalling": "Veza s {{host}} stalno je zapinjala pri slanju datoteka ({{reason}}). Ruta između tvog interneta i servera možda ima problema: pokušaj ponovno kasnije.",
+    "theConnectionToKeptStalling": "Veza sa strojem {{host}} stalno je zapinjala pri slanju datoteka ({{reason}}). Ruta između tvog interneta i servera možda ima problema: pokušaj ponovno kasnije.",
     "theLogUpkeepDidntRun": "Održavanje logova nije se pokrenulo ({{details}})."
   },
   "roles": {
@@ -718,7 +718,7 @@
     "claimServerFirstShared": "Prvo preuzmi ovaj server (Zajedničko upravljanje › Uloge Loner-Strikea), a onda se ovdje mogu istaknuti podržavatelji.",
     "couldntReachLonerStrikes": "Servis popisa Loner-Strikea nije dostupan. Provjeri internetsku vezu.",
     "couldntSaveTheClaim": "Spremanje preuzimanja nije uspjelo ({{reason}}).",
-    "helpersReachLinuxServer": "Pomoćnici dolaze do Linux servera preko njegovog servisa statusa. Prvo ga postavi na kartici Web stranica, preuzimanja i Discord servera.",
+    "helpersReachLinuxServer": "Pomoćnici dolaze do Linux servera preko njegovog servisa statusa. Prvo ga postavi na kartici „Web stranica, preuzimanja i Discord“ tog servera.",
     "isntApplication": "To nije prijava.",
     "isntOneYourServers": "To nije jedan od tvojih servera.",
     "listServiceSentSomething": "Servis popisa poslao je nešto neočekivano. Pokušaj ponovno.",
@@ -735,7 +735,7 @@
     "lonerStrikeDoesntShip": "Loner-Strike ne isporučuje {{rel}}.",
     "lonerStrikeHitInternal": "Loner-Strike je naišao na internu grešku sa svojim kopijama. Pokušaj ponovno.",
     "saveTooOldUndo": "To spremanje je prestaro da se odavde poništi. Koristi Povijest za vraćanje verzije.",
-    "theresNothingUndoAny": "Više nema ničega za poništiti.",
+    "theresNothingUndoAny": "Više se nema što poništiti.",
     "versionWasTooBig": "Ta verzija bila je prevelika za čuvanje kopije."
   },
   "saved": {
@@ -746,8 +746,8 @@
     "couldntSaveTheBotCount": "Spremanje broja botova nije uspjelo ({{reason}}).",
     "isntOneSettings": "To nije jedna od njegovih postavki.",
     "isntSettingHere": "To ovdje nije postavka.",
-    "nothingToChange": "Nema ničega za promijeniti.",
-    "nothingToReset": "Nema ničega za resetirati.",
+    "nothingToChange": "Nema se što promijeniti.",
+    "nothingToReset": "Nema se što resetirati.",
     "thatModeIsntInstalled": "Taj način nije instaliran.",
     "thatSettingIsntSaved": "Ta postavka nije spremljena."
   },
@@ -832,7 +832,7 @@
     "serverHasInsideGames": "Server mora biti unutar CrossOver bottlea igre.",
     "serverHasNoConsole": "Ovaj server još nema lozinku konzole.",
     "serverIsntFinishedSetting": "Postavljanje ovog servera nije dovršeno.",
-    "serverLinuxMachineListens": "Server na Linux stroju sluša na svim njegovim adresama. Ostavi adresu slušanja praznom.",
+    "serverLinuxMachineListens": "Server na Linux stroju sluša na svim adresama stroja. Ostavi adresu slušanja praznom.",
     "serverListAlready": "Taj server je već na popisu.",
     "serverWasMadeRestore": "Ovaj server napravljen je vraćanjem koje nije završilo. Izbriši ga s popisa, zatim ponovno vrati kopiju.",
     "serversFilesAreMissing": "Datoteke servera nedostaju. Izbriši ga i napravi ponovno.",
@@ -881,13 +881,13 @@
       "lonerStrikesFilesAreIncomplete": "Datoteke Loner-Strikea su nepotpune ({{file}}: {{reason}}).",
       "lonerStrikesFilesIncomplete": "Datoteke Loner-Strikea su nepotpune (quake zvukovi: {{reason}}).",
       "theCompilerStoppedPartWay": "Kompajler je stao usred {{path}}; još jedan pokušaj.",
-      "unknownAnnouncer": "Nepoznat najavljivač.",
+      "unknownAnnouncer": "Nepoznat spiker.",
       "yourChangesToWereReplaced": "Tvoje promjene u {{path}} zamijenjene su datotekom ove verzije; tvoja se čuva u „Postavke > Kopije i zadano“."
     },
     "couldntMakeWorkFolder": "Izrada radnog foldera nije uspjela ({{reason}}).",
     "fetch": {
       "couldntMakeTheDownloadFolder": "Izrada foldera za preuzimanje {{cache}} nije uspjela ({{reason}}).",
-      "downloadIsntFileLoner": "Preuzimanje {{what}} nije datoteka s kojom je Loner-Strike testiran, pa je postavljanje stalo da tvoja igra ostane sigurna. Provjeri ažuriranje Loner-Strikea u Postavkama ili pokušaj kasnije.",
+      "downloadIsntFileLoner": "Preuzeta datoteka ({{what}}) nije ona s kojom je Loner-Strike testiran, pa je postavljanje stalo da tvoja igra ostane sigurna. Provjeri ažuriranje Loner-Strikea u Postavkama ili pokušaj kasnije.",
       "downloading": "Preuzimanje: {{what}}",
       "downloadingMb": "Preuzimanje: {{what}} ({{done}} MB)",
       "downloadingOfMb": "Preuzimanje: {{what}} ({{done}} od {{size}} MB)",
@@ -937,7 +937,7 @@
     "linuxModelDownloadFailed": "Preuzimanje modela za chat nije uspjelo.",
     "linuxModelNotWhole": "Model za chat nije se preuzeo cijeli.",
     "linuxNoAvx2": "Procesor ovog stroja prestar je za model za chat: treba AVX2.",
-    "linuxNoLibgomp": "llama.cpp treba sistemsku biblioteku libgomp.so.1 (OpenMP), koju ovaj stroj nema. Instaliraj je upraviteljem paketa sustava (paket se obično zove libgomp ili libgomp1), zatim ga ponovno uključi.",
+    "linuxNoLibgomp": "llama.cpp treba sistemsku biblioteku libgomp.so.1 (OpenMP), koju ovaj stroj nema. Instaliraj je upraviteljem paketa sustava (paket se obično zove libgomp ili libgomp1), zatim ponovno uključi AI razgovor.",
     "linuxNoSudo": "Korisnik {{user}} ne može koristiti sudo bez lozinke, a ovo to treba. Daj mu sudo bez lozinke ili se spoji kao root.",
     "linuxOnlyRemote": "Taj server je na ovom računalu: koristi AI razgovor ovog računala.",
     "linuxRuntimeDownloadFailed": "Preuzimanje llama.cpp nije uspjelo.",
@@ -960,7 +960,7 @@
       "llamaCppDownloadMissing": "Preuzimanju llama.cpp nedostaje llama-server."
     },
     "smarterChatDoesntRun": "AI razgovor još ne radi na ovoj vrsti računala.",
-    "tooSlowSoAWritten": "Presporo, pa bi se koristila napisana rečenica.",
+    "tooSlowSoAWritten": "Presporo, pa bi se koristila unaprijed napisana rečenica.",
     "typeSomethingFirst": "Prvo nešto upiši."
   },
   "sounds": {
@@ -974,8 +974,8 @@
     "downloadBiggerExpectedStopped": "To preuzimanje je veće od očekivanog, pa je zaustavljeno.",
     "noTracksGamePlay": "U tom preuzimanju nije bilo pjesama koje igra može puštati.",
     "noWindow": "Nema prozora.",
-    "packAlready": "Taj paket je već unutra.",
-    "packIsnt": "Taj paket nije unutra.",
+    "packAlready": "Taj paket je već dodan.",
+    "packIsnt": "Taj paket nije dodan.",
     "somethingWentWrongAdding": "Nešto je pošlo po zlu pri dodavanju paketa.",
     "thatAddOnIsntInstalled": "Taj dodatak nije instaliran.",
     "theDownloadWasRedirectedSomewhere": "Preuzimanje je preusmjereno negdje neočekivano ({{host}}).",
@@ -986,7 +986,7 @@
   },
   "tools": {
     "assetimport": {
-      "addedToYourGame": "{{next}} dodano u tvoju igru.",
+      "addedToYourGame": "Dodano u tvoju igru: {{next}}.",
       "couldntReadTheFile": "Čitanje datoteke nije uspjelo ({{reason}}).",
       "fileIsntMore": "Te datoteke više nema.",
       "fileIsntProjectsFolder": "Ta datoteka nije u folderu projekta.",
@@ -1020,7 +1020,7 @@
       "thatFilesNameHasCharacters": "Naziv te datoteke ima znakove koje igra ne može koristiti. Preimenuj je (slova, znamenke, - i _) i pokušaj ponovno.",
       "thatIsntAFile": "To nije .{{ext}} datoteka.",
       "thatWadHasNoTextures": "Taj WAD nema tekstura.",
-      "thisModelKeepsItsTextures": "Ovaj model drži teksture u {{file}}T.mdl, koji nije pokraj njega. Stavi obje datoteke u isti folder i pokušaj ponovno.",
+      "thisModelKeepsItsTextures": "Ovaj model drži teksture u datoteci {{file}}T.mdl, koja nije pokraj njega. Stavi obje datoteke u isti folder i pokušaj ponovno.",
       "wadNamesAreLetters": "Nazivi WAD-ova su slova, znamenke, - i _ (i ne naziv nekog od WAD-ova igre)."
     },
     "buildlog": {
@@ -1042,7 +1042,7 @@
       "namedFromUsual_other": "{{count}} područja imenovano prema uobičajenim calloutima za ovu mapu. Pregledaj ih, zatim spremi.",
       "no": "U {{game_dir}} nema {{file}}.",
       "noAreaNav": "Na ovom navu nema područja {{id}}.",
-      "nothingToSaveTheNames": "Nema ničega za spremiti: nazivi su isti.",
+      "nothingToSaveTheNames": "Nema se što spremiti: nazivi su isti.",
       "savedAreaNames_one": "Spremljen {{count}} naziv područja.",
       "savedAreaNames_few": "Spremljena {{count}} naziva područja.",
       "savedAreaNames_other": "Spremljeno {{count}} naziva područja.",
@@ -1183,7 +1183,7 @@
       "couldntNoteWhereItCame": "Nije se moglo zabilježiti odakle dolazi ({{reason}}).",
       "couldntSaveThePreview": "Spremanje pregleda nije uspjelo ({{reason}}).",
       "downloadHasNoCreature": "U ovom preuzimanju nema stvorenja (creatures/creatures.ini).",
-      "madeOwnCopyShare": "Napravljeno: {{name}}, tvoja kopija od {{name2}}. Podijeli je kad je učiniš svojom.",
+      "madeOwnCopyShare": "Napravljeno: {{name}}, tvoja kopija stvorenja {{name2}}. Podijeli je kad je učiniš svojom.",
       "noTypeCalledCreatures": "Među tvojim stvorenjima nema vrste {{name}}. Prvo je spremi u Studiju stvorenja."
     },
     "creaturepack": {
@@ -1191,7 +1191,7 @@
       "couldntReadCreaturesIni": "Čitanje creatures.ini nije uspjelo ({{reason}}).",
       "couldntSaveCreaturesIni": "Spremanje creatures.ini nije uspjelo ({{reason}}).",
       "couldntTellUploadedDownload": "Nije se moglo utvrditi tko je prenio ovo preuzimanje, pa njegove NPC datoteke nisu dodane.",
-      "creatureDownloadBasedDoesnt": "Stvorenje u preuzimanju temelji se na {{base}}, koje ono ne donosi.",
+      "creatureDownloadBasedDoesnt": "Stvorenje u preuzimanju temelji se na vrsti {{base}}, koju preuzimanje ne donosi.",
       "creatureListDownloadToo": "Popis stvorenja u ovom preuzimanju je prevelik.",
       "downloadBringsMoreCreature": "Preuzimanje donosi više od 32 vrste stvorenja.",
       "downloadBringsMoreNpc": "Preuzimanje donosi više od 64 NPC datoteke.",
@@ -1206,8 +1206,8 @@
       "thatIsntAPackageId": "To nije ID paketa.",
       "thatMapFileIsntA": "Ta datoteka mape nije Half-Life mapa.",
       "theCreaturesModelsAndSounds": "Modeli i zvukovi stvorenja veći su od {{maxMb}} MB.",
-      "theDownloadBringsWhichIsnt": "Preuzimanje donosi {{file}}, koja nije u vlastitom folderu onoga tko ju je prenio, pa nije instalirano.",
-      "theDownloadBringsWhichNone": "Preuzimanje donosi {{file}}, koju ne koristi nijedan njegov NPC, pa nije instalirano.",
+      "theDownloadBringsWhichIsnt": "Preuzimanje donosi datoteku {{file}}, koja nije u vlastitom folderu onoga tko ju je prenio, pa nije instalirano.",
+      "theDownloadBringsWhichNone": "Preuzimanje donosi datoteku {{file}}, koju ne koristi nijedan njegov NPC, pa nije instalirano.",
       "theDownloadChangesTheBuilt": "Preuzimanje mijenja ugrađeno stvorenje {{name}}, pa nije instalirano.",
       "theDownloadListsAFile": "Preuzimanje navodi datoteku koju ne koristi nijedno njegovo stvorenje ({{file}}).",
       "theDownloadNamesACreature": "Preuzimanje navodi datoteku stvorenja koju ne može koristiti ({{file}}).",
@@ -1228,8 +1228,8 @@
       "notAModelPath": "Nije putanja modela.",
       "notInYourGamesFolders": "Nije u folderima tvoje igre.",
       "notSaved": "Nije spremljeno: {{text}}",
-      "notSavedWouldCome": "Nije spremljeno: {{name}} bi u igri ispalo drukčije ({{setting}}: {{got}} umjesto {{wanted}}). Datoteka ondje možda ima nešto što Studio ne razumije.",
-      "notSavedWouldntGame": "Nije spremljeno: {{name}} ne bi bilo u igri (previše vrsta?).",
+      "notSavedWouldCome": "Nije spremljeno: vrsta {{name}} bi u igri ispala drukčije ({{setting}}: {{got}} umjesto {{wanted}}). Datoteka ondje možda ima nešto što Studio ne razumije.",
+      "notSavedWouldntGame": "Nije spremljeno: vrsta {{name}} ne bi bila u igri (previše vrsta?).",
       "spawnedAtSpawn": "{{kind}}: u igri, na spawnu terorista.",
       "spawnedWhereLooking": "{{kind}}: u igri, tamo kamo gledaš.",
       "thatIsntACreatureTypes": "To nije naziv vrste stvorenja.",
@@ -1278,15 +1278,15 @@
       "theGameIsOpenAlready": "Igra je već otvorena. Otvori njezinu konzolu (tipka ~) i upiši: {{command}}",
       "theresAlreadyADemoCalled": "Već postoji demo s nazivom {{name}}.",
       "thisDemoHasNoPlayer": "U ovom demu nema igrača koji hoda okolo (HLTV demo prati kameru, ne igrača).",
-      "thisDemoIsTooBig": "Ovaj demo je prevelik da se pogleda unutra.",
+      "thisDemoIsTooBig": "Ovaj demo je prevelik da bi se pregledao njegov sadržaj.",
       "tooShortDemo": "Prekratko je da bi bio demo."
     },
     "doctor": {
       "couldntCopy": "Kopiranje {{path}} nije uspjelo: {{reason}}",
       "couldntMakeFolderWhy": "Izrada foldera za {{path}} nije uspjela ({{reason}}).",
-      "filesCopied_one": "Kopirana {{count}} datoteka u {{game}}.",
-      "filesCopied_few": "Kopirane {{count}} datoteke u {{game}}.",
-      "filesCopied_other": "Kopirano {{count}} datoteka u {{game}}.",
+      "filesCopied_one": "Kopirana {{count}} datoteka u igru {{game}}.",
+      "filesCopied_few": "Kopirane {{count}} datoteke u igru {{game}}.",
+      "filesCopied_other": "Kopirano {{count}} datoteka u igru {{game}}.",
       "itIsntAMapKnowledge": "To nije datoteka znanja o mapi koju botovi mogu pročitati.",
       "mapFileCantRead": "Datoteka mape ne može se pročitati: {{reason}}",
       "nothingNeededCopyingThoseFiles": "Ništa nije trebalo kopirati: te su datoteke već ondje gdje ih igra traži ili nisu na ovom računalu.",
@@ -1336,7 +1336,7 @@
         "edictsWhat": "entiteti koji žive u igri (svjetla bez naziva i func_detail nestaju kompajliranjem) plus 32 igrača",
         "entitiesFix": "Manje entiteta ili kraći ključevi.",
         "entitiesName": "Entiteti",
-        "entitiesWhat": "svaki entitet na mapi, uključujući svijet",
+        "entitiesWhat": "svaki entitet na mapi, uključujući world (geometriju mape)",
         "faces_one": "{{texture}} na {{count}} plohi",
         "faces_few": "{{texture}} na {{count}} plohe",
         "faces_other": "{{texture}} na {{count}} ploha",
@@ -1349,7 +1349,7 @@
         "liveTexturesFix": "Rijetko korištene teksture zamijeni onima koje su već na mapi (Uredi > Pronađi i zamijeni).",
         "modelsFix": "Spoji func_wallove koji se nikad ne miču ni mijenjaju u jedan ili ih pretvori u func_detail.",
         "modelsName": "Brush entiteti (modeli)",
-        "modelsWhat": "svaki brush entitet je model, plus svijet (func_detail i func_group nisu)",
+        "modelsWhat": "svaki brush entitet je model, plus world (geometrija mape) (func_detail i func_group nisu)",
         "texinfoFix": "Manje različitih poravnanja tekstura: Poravnaj na mrežu i ista skala na odgovarajućim plohama.",
         "texturesFix": "Manje različitih tekstura ili manje teksture; ne radi wadinclude velikih WAD-ova.",
         "texturesName": "Različite teksture",
@@ -1389,7 +1389,7 @@
         "otherProjectsFolderMayUse_other": "Možda ga koristi i {{count}} drugih projekata u ovom folderu; ažuriran je samo otvoreni.",
         "thatOneIsYoursAlready": "Taj je već tvoj.",
         "thatsWhereItIsAlready": "Već je ondje.",
-        "theGameHasItsOwn": "Igra ima vlastiti {{file}}: odaberi drugi naziv.",
+        "theGameHasItsOwn": "Igra ima vlastitu datoteku {{file}}: odaberi drugi naziv.",
         "theresAAlreadyPickAnother": "{{name}} već postoji. Odaberi drugi naziv.",
         "whichKindModelSprite": "Koja vrsta: model, sprite ili zvuk?"
       },
@@ -1403,10 +1403,10 @@
         "saveTheProjectFirstImported": "Prvo spremi projekt: uvezene datoteke idu u njegov folder. Ili ih stavi u igru preko „Alati › Dodaj svoje“.",
         "thatsMoreMbOne": "To je više od {{maxMb}} MB odjednom. Uvezi manje datoteka odjednom."
       },
-      "keyValueTooLong": "Taj ključ ili vrijednost je predug.",
+      "keyValueTooLong": "Ključ ili vrijednost su predugi.",
       "keysValuesCantEmpty": "Ključevi i vrijednosti ne mogu biti prazni, vrlo dugi ni sadržavati navodnike.",
       "kits": {
-        "aCreatureNameIsntPlain": "Naziv stvorenja nije običan.",
+        "aCreatureNameIsntPlain": "Naziv stvorenja sadrži nedopuštene znakove.",
         "componentNotAnLsClassname": "Komponenta „{{classname}}“: nije ls_ classname ili su min/max izvan raspona.",
         "itCouldntBeRead": "Nije se mogao pročitati.",
         "itDoesntFollowTheKit": "Ne slijedi format kita ({{reason}}).",
@@ -1436,7 +1436,7 @@
       "pointOutsideMap": "Ta točka je izvan mape.",
       "prefabs": {
         "couldntKeepTheUpdate": "Ažuriranje se nije moglo zadržati ({{reason}}).",
-        "couldntMakeThePrefabFolder": "Izrada foldera prefaba nije uspjela ({{reason}}).",
+        "couldntMakeThePrefabFolder": "Izrada foldera prefabova nije uspjela ({{reason}}).",
         "givePrefabName": "Daj prefabu naziv.",
         "noneUsable": "U njemu nema prefaba (.map) koji uređivač može koristiti.",
         "noneUsableWhy": "U njemu nema prefaba (.map) koji uređivač može koristiti ({{reason}}).",
@@ -1454,7 +1454,7 @@
         "thosePiecesArentMap": "Tih dijelova više nema na mapi.",
         "thumbnailCouldntRead": "Sličica se nije mogla pročitati.",
         "updateIsntMore": "Tog ažuriranja više nema.",
-        "yourPrefabLibraryIsFull": "Tvoja zbirka prefaba je puna (2000). Prvo izbriši neke."
+        "yourPrefabLibraryIsFull": "Tvoja zbirka prefabova je puna (2000). Prvo izbriši neke."
       },
       "scaleWouldSquashFlat": "Ta skala bi ga spljoštila.",
       "selection": {
@@ -1474,7 +1474,7 @@
       "thatsTooManyCorners": "To je previše vrhova odjednom.",
       "thatsTooManyFaces": "To je previše ploha odjednom.",
       "thatsTooManyVisibility": "To je previše skupova vidljivosti.",
-      "theBoxIsTooThin": "Okvir je pretanak: povuci veći.",
+      "theBoxIsTooThin": "Kvadar je pretanak: povuci veći.",
       "theClipboardDoesntHoldMap": "Međuspremnik ne sadrži dijelove mape. Prvo kopiraj neke brusheve ili entitete.",
       "theIsOutOfRange": "{{what}}: vrijednost je izvan raspona.",
       "theresNothingRecover": "Nema ničega za oporavak.",
@@ -1516,7 +1516,7 @@
     },
     "health": {
       "aSimulationIsAlreadyRunning": "Simulacija već traje. Pričekaj je ili je prvo zaustavi.",
-      "botsDontKnowNo": "Botovi još ne znaju mapu {{name}}: nema nav. Prvo nauči botove mapi (Mape, zatim Nauči botove), onda je provjeri.",
+      "botsDontKnowNo": "Botovi još ne znaju mapu {{name}}: nema nav. Prvo nauči botove mapi („Mape > Nauči botove“), onda je provjeri.",
       "couldntClearTheOldHidden": "Brisanje starog skrivenog servera nije uspjelo ({{reason}}).",
       "couldntCopyIntoTheHidden": "Kopiranje {{path}} u skriveni server nije uspjelo ({{reason}}).",
       "couldntMakeHiddenServers": "Izrada foldera mapa skrivenog servera nije uspjela ({{reason}}).",
@@ -1543,9 +1543,9 @@
       "couldntRemoveTheHintsFile": "Uklanjanje datoteke hintova nije uspjelo ({{reason}}).",
       "couldntSaveTheHints": "Spremanje hintova nije uspjelo ({{reason}}).",
       "mapHints": "Mapa može imati najviše {{max}} hintova.",
-      "savedHints_one": "Spremljen {{count}} hint za {{name}}.",
-      "savedHints_few": "Spremljena {{count}} hinta za {{name}}.",
-      "savedHints_other": "Spremljeno {{count}} hintova za {{name}}.",
+      "savedHints_one": "Spremljen {{count}} hint za mapu {{name}}.",
+      "savedHints_few": "Spremljena {{count}} hinta za mapu {{name}}.",
+      "savedHints_other": "Spremljeno {{count}} hintova za mapu {{name}}.",
       "thatHintsFileHasNo": "Ta datoteka hintova nema verziju.",
       "thatIsntALonerStrike": "To nije datoteka hintova Loner-Strikea."
     },
@@ -1568,7 +1568,7 @@
       "areasAndArentLinked": "Područja {{first}} i {{second}} nisu povezana.",
       "botBrainIsntInstalled": "Mozak botova nije instaliran u tvojoj igri. Otvori Modove i klikni „Popravi“, zatim pokušaj ponovno.",
       "editIsntOneNav": "Tu izmjenu Popravak nava ne poznaje.",
-      "knowledgeCameIsntNav": "Znanje koje je izašlo nije za ovaj nav. Pokušaj ponovno.",
+      "knowledgeCameIsntNav": "Dobiveno znanje nije za ovaj nav. Pokušaj ponovno.",
       "navAreasMostFixer": "Ovaj nav ima {{max}} područja, najviše koliko Popravak nava radi.",
       "navsAreaNumbersHave": "Brojevi područja ovog nava su potrošeni.",
       "noAreaNavMay": "U ovom navu nema područja {{id}} (možda je izbrisano).",
@@ -1580,7 +1580,7 @@
       "thatAreaIsTooSmall": "To područje je premalo: nacrtaj ga barem jednu jedinicu široko u svakom smjeru.",
       "thatsOutsideTheMap": "To je izvan mape.",
       "theHiddenServersFilesCouldnt": "Datoteke skrivenog servera nisu se mogle promijeniti ({{reason}}).",
-      "theKnowledgeCameOutDamaged": "Znanje je izašlo oštećeno ({{reason}}).",
+      "theKnowledgeCameOutDamaged": "Dobiveno znanje je oštećeno ({{reason}}).",
       "theKnowledgeCouldntBeBuilt": "Znanje se nije moglo izgraditi: {{reason}}",
       "theNavCouldntBeCopied": "Nav se nije mogao kopirati ({{reason}}).",
       "thisNavHasTooMany": "Ovaj nav ima previše naziva mjesta.",
@@ -1614,13 +1614,13 @@
       "thisServerIsOnAnother": "Ovaj server je na drugom računalu: ondje uređuj ljude njegovih botova."
     },
     "playercfg": {
-      "couldntKeepCopyOld": "Kopija tvog starog {{file}} nije se mogla zadržati: {{reason}}",
+      "couldntKeepCopyOld": "Kopija tvoje stare datoteke {{file}} nije se mogla zadržati: {{reason}}",
       "gameNotHere": "Te igre nema na ovom računalu.",
-      "noEarlierKept": "Za {{label}} nije zadržan nijedan raniji {{file}}.",
-      "nothingToChangeTheGame": "Nema ničega za promijeniti: igra već koristi ove postavke.",
+      "noEarlierKept": "Za {{label}} nije zadržana nijedna ranija datoteka {{file}}.",
+      "nothingToChangeTheGame": "Nema se što promijeniti: igra već koristi ove postavke.",
       "ownGameIsntComputer": "Tvoja igra nije na ovom računalu.",
-      "previousBack": "Tvoj prethodni {{file}} vraćen je za {{label}}.",
-      "tookBuildersSettingsRestart": "Postavke alata uklonjene su iz {{file}} ({{label}}). Restartaj igru za povratak na njezine vlastite."
+      "previousBack": "Tvoja prethodna datoteka {{file}} vraćena je za {{label}}.",
+      "tookBuildersSettingsRestart": "Postavke alata uklonjene su iz datoteke {{file}} ({{label}}). Restartaj igru za povratak na njezine vlastite."
     },
     "playshots": {
       "thatScreenshotCouldntBeRead": "Taj screenshot nije se mogao pročitati.",
@@ -1647,17 +1647,17 @@
       "couldntRemoveTheOldName": "Uklanjanje starog naziva nije uspjelo ({{reason}}).",
       "couldntSaveWhy": "Spremanje ondje nije uspjelo ({{reason}}).",
       "crossoverIsntInstalledInApplications": "CrossOver nije instaliran u Aplikacijama, pa se plugini ne mogu kompajlirati na ovom Macu.",
-      "didntCompileErrorsFix_one": "Nije se kompajliralo: {{count}} greška za popraviti.",
-      "didntCompileErrorsFix_few": "Nije se kompajliralo: {{count}} greške za popraviti.",
-      "didntCompileErrorsFix_other": "Nije se kompajliralo: {{count}} grešaka za popraviti.",
-      "fileIsntGameNothing": "Ta datoteka nije u tvojoj igri, pa nema ničega za resetirati: koristi se vlastita kopija Loner-Strikea.",
+      "didntCompileErrorsFix_one": "Nije se kompajliralo: {{count}} greška koju treba popraviti.",
+      "didntCompileErrorsFix_few": "Nije se kompajliralo: {{count}} greške koje treba popraviti.",
+      "didntCompileErrorsFix_other": "Nije se kompajliralo: {{count}} grešaka koje treba popraviti.",
+      "fileIsntGameNothing": "Ta datoteka nije u tvojoj igri, pa nema se što resetirati: koristi se vlastita kopija Loner-Strikea.",
       "filesMyPluginsRenamed": "Ovdje se mogu preimenovati samo datoteke u Mojim pluginima.",
       "folderIsntOnePlugin": "Taj folder nije jedan od onih koje koristi Studio plugina.",
       "gameAlreadyPluginCalled": "Tvoja igra već ima plugin {{name}}.amxx koji ondje nije stavio Studio plugina. Spremi svoj pod drugim nazivom da ga isprobaš.",
       "includeFileIsnt": "Te include datoteke nema.",
       "includeNotSaved": "Spremanje {{inc}} ondje nije uspjelo ({{reason}}).",
       "keepTheSameEndingSma": "Zadrži isti nastavak (.sma ili .inc).",
-      "lonerStrikeDoesntShip": "Loner-Strike ne isporučuje verziju ove datoteke na koju bi se vratio.",
+      "lonerStrikeDoesntShip": "Loner-Strike ne isporučuje verziju ove datoteke na koju se može vratiti.",
       "onlyFilesInMyPlugins": "Ovdje se mogu izbrisati samo datoteke u Mojim pluginima.",
       "onlyPluginSourcesSmaCompile": "Kompajliraju se samo izvorni kodovi plugina (.sma); include datoteke kompajliraju se s pluginima koji ih koriste.",
       "pickFilesAgain": "Ponovno odaberi datoteke.",
@@ -1677,10 +1677,10 @@
       "thisTraceFileHasNo": "Ova datoteka traga nema redaka botova."
     },
     "requirements": {
-      "aLinkIsAGamebanana": "Poveznica je stranica Mod ili Spray na GameBanani.",
+      "aLinkIsAGamebanana": "Poveznica mora voditi na stranicu Mod ili Spray na GameBanani.",
       "atMostRecommendedMaps": "Najviše {{max}} preporučenih mapa.",
       "couldntSaveTheRequirements": "Spremanje preduvjeta nije uspjelo ({{reason}}).",
-      "linkNeedsPagesNumber": "Poveznica treba broj stranice.",
+      "linkNeedsPagesNumber": "Poveznica mora sadržavati broj stranice.",
       "noGraphId": "Nema grafa s tim ID-om.",
       "thatsTooManyLinks": "To je previše poveznica."
     },
@@ -1693,7 +1693,7 @@
       "designIsntMore": "Tog dizajna više nema.",
       "designIsntMoreSave": "Tog dizajna više nema. Spremi ga kao novi.",
       "drawnSprayWasntPNG": "Nacrtani spray nije bio PNG.",
-      "nothingToSave": "Nema ničega za spremiti.",
+      "nothingToSave": "Nema se što spremiti.",
       "savedDesignsTakeMb": "Tvoji spremljeni dizajni zauzimaju {{maxMb}} MB, najviše što se čuva. Prvo izbriši neke.",
       "sprayInstalledPressGame": "Spray instaliran. U igri pritisni T da ga sprejaš.",
       "thatDesignsFileIsDamaged": "Datoteka tog dizajna je oštećena.",
@@ -1713,8 +1713,8 @@
     },
     "spritemaker": {
       "aPictureCouldntBeRead": "Slika se nije mogla pročitati.",
-      "clearColorIsntColor": "Prozirna boja nije boja (#rrggbb).",
-      "colorIsntColorRrggbb": "Boja nije boja (#rrggbb).",
+      "clearColorIsntColor": "Prozirna boja nije ispravna (#rrggbb).",
+      "colorIsntColorRrggbb": "Boja nije ispravna (#rrggbb).",
       "isntPictureSpriteMaker": "To nije slika koju Izrada spriteova čita. Koristi PNG, JPEG, BMP, TGA ili WebP.",
       "pickARenderFormatNormal": "Odaberi format renderiranja: normal, additive, index alpha ili alpha test.",
       "pickHowFaces": "Odaberi kako je okrenut: 0 do 4.",
@@ -1764,7 +1764,7 @@
         "pickOneChoices": "Odaberi jedan od izbora za „{{label}}“.",
         "pickOneEnumsValues": "Odaberi jednu od vrijednosti enuma za „{{title}}“.",
         "pickStructDetailsNew": "Odaberi strukturu za „{{title}}“ u njegovim Detaljima: „Nova struktura…“ ili + pokraj „Strukture“ u ploči Moj način lijevo.",
-        "pickTimelineDetailsNo": "Odaberi Timeline za „{{title}}“ u njegovim Detaljima (još nemaš Timeline? + pokraj „Timelineovi“, u panelu Moj način lijevo).",
+        "pickTimelineDetailsNo": "Odaberi Timeline za „{{title}}“ u njegovim Detaljima (još nemaš Timeline? + pokraj „Timelineovi“, u ploči Moj način lijevo).",
         "pickVariableDetailsNo": "Odaberi varijablu za „{{title}}“ u njegovim Detaljima (još nemaš varijablu? + pokraj „Varijable“, u ploči Moj način lijevo).",
         "pickWhichFieldSets": "Odaberi koje polje „{{title}}“ postavlja.",
         "pickWhichFunctionCall": "Odaberi koju Funkciju pozvati (prvo dodaj čvor Funkcija).",
@@ -1830,7 +1830,7 @@
         "theHiddenServerDidntCome": "Skriveni server se nije podigao na vrijeme."
       },
       "theresNoMapKit": "Za taj način nema kita mape.",
-      "underTestGameMode": "Pod testom Studio načina igre ne instalira u tvoju pravu igru. Za to usmjeri LS_TEST_GAME na kopiju (sim server).",
+      "underTestGameMode": "U testnom načinu Studio načina igre ne instalira u tvoju pravu igru. Za to usmjeri LS_TEST_GAME na kopiju (sim server).",
       "variableIsntMode": "Ta varijabla nije u načinu.",
       "versionIsntKeptAny": "Ta verzija se više ne čuva."
     },
@@ -1847,7 +1847,7 @@
     }
   },
   "voice": {
-    "appsCopyVoiceProgram": "Aplikacijina kopija programa za glas ne odgovara svojoj kontrolnoj sumi. Ponovna instalacija aplikacije trebala bi to popraviti.",
+    "appsCopyVoiceProgram": "Kopija programa za glas u aplikaciji ne odgovara kontrolnoj sumi. Ponovna instalacija aplikacije trebala bi to popraviti.",
     "couldntDeleteTheModelsStop": "Brisanje modela nije uspjelo ({{reason}}). Zaustavi svaki server koji koristi glas i pokušaj ponovno.",
     "couldntMakeFolderModels": "Izrada foldera za modele nije uspjela ({{reason}}). Provjeri ima li slobodnog prostora na disku i pokušaj ponovno.",
     "couldntSave": "Spremanje {{what}} nije uspjelo ({{reason}}).",
@@ -1860,7 +1860,7 @@
     "stillSettingUp": "Glas se još postavlja na serveru. Pričekaj da to završi.",
     "theVoiceProgramDidntArrive": "Program za glas nije stigao cijeli na server ({{details}}). Pokušaj ponovno.",
     "turnOffFailed": "Isključivanje glasa na serveru nije uspjelo ({{reason}}). Pokušaj ponovno; ako i dalje ne uspijeva, provjeri ploču „Sigurnost i stanje“ servera.",
-    "voiceDidntStartTryTurning": "Glas se nije pokrenuo ({{reason}}). Probaj ga isključiti i ponovno uključiti ili ga ukloni i ponovno instaliraj.",
+    "voiceDidntStartTryTurning": "Glas se nije pokrenuo ({{reason}}). Probaj ga isključiti i ponovno uključiti ili klikni „Ukloni“ pa ga ponovno instaliraj.",
     "voiceOnALinuxServer": "Glas na Linux serveru postavlja se s njegove stranice."
   },
   "webstatus": {
@@ -1872,7 +1872,7 @@
     "enterAtMostSites": "Upiši najviše {{max}} stranica.",
     "everyPortStatusService": "Svaki port koji servis statusa može koristiti na ovom stroju je zauzet.",
     "fastDownloadsNeedAnAddress": "Brza preuzimanja trebaju adresu, npr. files.example.com. Igre igrača preuzimaju s nje.",
-    "nothingSetPasteDiscord": "Još nema ničega za postaviti. Zalijepi Discord webhook ili upiši adresu za brza preuzimanja ili svoju web stranicu.",
+    "nothingSetPasteDiscord": "Još se nema što postaviti. Zalijepi Discord webhook ili upiši adresu za brza preuzimanja ili svoju web stranicu.",
     "pasteTunnelsTokenFirst": "Prvo zalijepi token tunela.",
     "setUpFailed": "Postavljanje stranice statusa na serveru nije uspjelo.",
     "setUpFailedWhy": "Postavljanje stranice statusa na serveru nije uspjelo ({{reason}}).",
@@ -1884,12 +1884,12 @@
     "useHttps": "Koristi https:// za {{host}}.",
     "useHttpsSiteOwn": "Koristi https:// za {{host}}. Samo stranica na tvom računalu (localhost) može koristiti http://.",
     "waitForTheServersSetup": "Prvo pričekaj da postavljanje servera završi.",
-    "websiteDownloadsDiscordServers": "Web stranica, preuzimanja i Discord su za servere na Linux stroju."
+    "websiteDownloadsDiscordServers": "„Web stranica, preuzimanja i Discord“ je za servere na Linux stroju."
   },
   "welcome": {
     "enterWebAddressStarts": "Upiši web adresu koja počinje s https://.",
     "keepTheMessageUnderCharacters": "Poruka mora imati manje od {{max}} znakova.",
-    "pageBytesGameShows": "Stranica ima {{html}} bajtova, a igra prikazuje samo {{max}}. Skrati je ili je hostaj kao web stranicu.",
+    "pageBytesGameShows": "Stranica ima {{html}} B, a igra prikazuje samo {{max}} B. Skrati je ili je hostaj kao web stranicu.",
     "thatWebAddressDoesntLook": "Ta web adresa ne izgleda ispravno.",
     "unknownStyle": "Nepoznat stil.",
     "writePageFirstPick": "Prvo napiši stranicu ili odaberi ugrađenu."

@@ -45,14 +45,14 @@
   "playersCount_one": "{{n}} igrač",
   "playersCount_few": "{{n}} igrača",
   "playersCount_other": "{{n}} igrača",
-  "killsPart_one": " · {{n}} kill",
-  "killsPart_few": " · {{n}} killa",
-  "killsPart_other": " · {{n}} killova",
+  "killsPart_one": " · {{n}} frag",
+  "killsPart_few": " · {{n}} fraga",
+  "killsPart_other": " · {{n}} fragova",
   "noMapsMatch": "Nijedna mapa ne odgovara upitu „{{query}}“.",
   "noMapsYet": "Još nema mapa",
   "noRecordingsYet": "Još nema snimki",
   "notAvailable": "Nije dostupno.",
-  "nothingShow": "Nema ničega za prikazati",
+  "nothingShow": "Nema se što prikazati",
   "computer": "Samo na računalu",
   "openRecording": "Otvori snimku…",
   "openMapSimulator": "Otvori Simulator mapa",
@@ -77,7 +77,7 @@
     },
     "creatures": {
       "label": "Studio stvorenja",
-      "blurb": "Napravi stvorenja koja ti načini bacaju: zombije, vanzemaljce, turrete i bossove, s njihovim valovima."
+      "blurb": "Napravi stvorenja koja načini šalju na tebe: zombije, izvanzemaljce, turrete i bossove, s njihovim valovima."
     },
     "plugins": {
       "label": "Studio plugina",
@@ -133,7 +133,7 @@
     },
     "community": {
       "label": "Zajednica",
-      "blurb": "Pronađi mape, načine i još toga napravljeno u Loner-Strikeu i isprobaj jednim klikom; objavi svoje."
+      "blurb": "Pronađi mape, načine i druge kreacije iz Loner-Strikea i isprobaj ih jednim klikom; objavi svoje."
     }
   },
   "replaysComeMapSimulator": "Replayi dolaze iz Simulatora mapa: botovi igraju mapu, a ti gledaš kamo su išli.",
