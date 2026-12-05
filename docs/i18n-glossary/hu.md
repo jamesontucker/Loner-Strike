@@ -390,3 +390,29 @@ Follows docs/i18n-glossary/feature-names.md.
 | melee / ranged | közelharci / távolsági |
 | spray layer / canvas / template | réteg / vászon / sablon |
 | play styles Rusher, Roamer, Lurker, Camper, Ninja | stay |
+
+## Setting option labels (game file `loner_hu.txt`, GMS_*; quoted in rules notes)
+
+| English | Hungarian |
+|---|---|
+| Fixed / Fill server / Per human (bot_quota_mode) | Fix / Szerver feltöltése / Emberenként |
+| Normal / Minimal / Radio / Off (bot_chatter) | Normál / Minimális / Rádió / Ki |
+| Friendly / Normal / Toxic (lobby mood) | Barátságos / Normál / Toxikus |
+| Closet / Mixed / Rage (hack level) | Rejtett / Vegyes / Rage |
+| Plain / Mild / Normal / Strong / Exaggerated (personality) | Egyszerű / Enyhe / Normál / Erős / Eltúlzott |
+| Rarely / Their own way / Mostly / Always (obey) | Ritkán / A maguk módján / Többnyire / Mindig |
+| Players vote / Next on the list / Random from the list | A játékosok szavaznak / Következő a listán / Véletlen a listáról |
+| Bots can be rude / Bots answer you | A botok bunkók lehetnek / A botok válaszolnak neked |
+| Spawn protection / Welcome screen | Spawnvédelem / Üdvözlőképernyő |
+| None / Remove / Random | Nincs / Eltávolítás / Véletlen |
+
+Bot styles (games): Eredeti, Kezdő lobbi, Pub szerver, Vegyes lobbi, LAN-parti, Matchmaking,
+Öreg motorosok, Veteránok, Fókuszált (Locked in), Istenek (Gods), Hackerek.
+
+Server UI names: Shared control „Közös irányítás”, Who can join „Ki csatlakozhat”, Direct
+„Közvetlen”, Anyone with the address „Bárki a címmel”, Listed on Steam „Listázva a Steamen”, This
+network „Ez a hálózat”, Player slots „Játékoshelyek”, Backup & restore „Mentés és visszaállítás”,
+Backups & defaults „Mentések és alapértelmezések”, Run full setup „Teljes telepítés futtatása”,
+Copy diagnostics „Diagnosztika másolása”, Use on your phone „Használat telefonon”, My plugins
+„Pluginjaim”, Website, downloads & Discord „Weboldal, letöltések és Discord”, Security and health
+„Biztonság és állapot”, AI & voice „MI és hang”.
