@@ -262,3 +262,197 @@ Po svojom / Väčšinou / Vždy. Mood: Priateľská / Normálna / Toxická. How 
 / Zmiešane / Rage. Bots can be rude = Boti môžu byť drzí. Spawn protection = Ochrana na spawne.
 Mode rotation: Hráči hlasujú / Ďalší v zozname / Náhodný zo zoznamu. Average Joe = Jožko Mrkvička.
 Salty = nasrdený; tilty = tiltujúci; show-off = frajer; chill = pohodár.
+
+Revive: knock-down (BR, kd~ nodes, game) = zdvihnúť („Zdvihnúť“, „Hráč zdvihnutý“, „Kto zdvihol“); the player~down Studio nodes use oživiť („Hráč oživený“, „Kto oživil“) so the two events keep separate titles; Picked Up = Zobraté. Respawn stays respawn.
+
+### Editor, Studio and tools (settled by area)
+
+- Content browser = Prehliadač obsahu
+- Content drawer = Zásuvka obsahu
+- Mine (content tree) = Moje
+- cordon box = rámček (rámčeky, rámčekov)
+- Frame (camera to selection) = Zobraziť
+- Hints (map hints panel / Hint tool) = Nápovedy / Nápoveda
+- Editor menu names = Súbor · Upraviť · Brush · Zobraziť · Výber · Mapa · Nástroje · Pomocník (paths: „Zobraziť > Panely“, „Pomocník > Prehliadka prvej mapy“)
+- view names = Pohľad (label) · Zhora · Spredu · Zboku · 3D pohľad
+- Editor toolbar tools = Výber · Posun · Otočenie · Mierka · Vrchol · Kváder · Rez · Entita · Textúra · Meranie · Nápoveda
+- scale (texture/brush) = mierka
+- pane (layout view) = pohľad
+- Publish (editor) = Publikovať / Publikovanie
+- Playtest = Playtest
+- Undo in sentences = „Späť“ (quoted)
+- "Pick X first to Y" = „Najprv niečo vyber, potom to môžeš …“ (avoids gendered „aby si mohol“)
+- cheat sheet = ťahák
+- tube (shape) = rúra
+- Function / Macro (Studio Blueprint names, in prose) = Funkcia / Makro (capitalized, like cs)
+- snippet = úryvok
+- reroute point = bod presmerovania
+- Test run = Testovací beh (toolbar „Test“)
+- Quick check / Full check = Rýchla kontrola / Úplná kontrola
+- Make it mine = Urobiť si vlastný
+- My mode (panel) = Môj režim; Details = Podrobnosti; My library = Moja knižnica
+- data table = dátová tabuľka; Timeline = Časová os (pl. Časové osi)
+- tangent (curve) = dotyčnica
+- bookmark (canvas view) = záložka
+- Help menu / node help = Pomocník / Pomocník k nodom
+- focus mode = režim sústredenia (button „Sústredenie“)
+- History & restore = História a obnovenie
+- hint kinds = Kemp · Snajperské miesto · Bod obrany · Tlačidlo · Skok · Čupnutie · Zóna, ktorej sa vyhnúť · Preferovaná trasa
+- crouch (nav attribute) = Čupnutie; precise = Presný pohyb; no jump = Bez skoku
+- drop (nav one-way) = zoskok
+- link (nav) = prepojenie / prepojiť; reach check = kontrola dosahu
+- tier (creature) = úroveň; enrage = zúrivosť
+- wave mix = mix vĺn; lineup = zostava vĺn; pack round = kolo so svorkou
+- stand-in (model) = zástupný model
+- Recording (Replay) = záznam (also in tools.json)
+- Node titles not yet in nodes.json when written (please keep): Aim Point = Bod mierenia, On Tick = Pri ticku
+
+### Studio node catalog (nodes.json)
+
+- X prints what it gives to the server console = Node „X“ vypíše do konzoly servera, čo dáva.
+- When a round starts, X runs = Keď sa začne kolo, spustí sa „X“.
+- X is read and printed to the server console = prečíta sa „X“ a vypíše sa do konzoly servera
+- A wire into the pin of the same name is used instead = Ak do rovnomenného pinu vedie kábel, použije sa ten.
+- Goes on when it's done = Pokračuje, keď je hotovo.
+- Runs this node = Spustí tento node.
+- Pick one: = Vyber jedno:
+- and N more (in lists) = a ďalšie (N)
+- X: an entity (a thing in the map) = X: entita (vec v mape).
+- At entity = Pri entite; At position = Na pozícii; At the entity named = Pri entite s názvom
+- Local offset (forward, right, up) = Lokálny posun (dopredu, doprava, nahor)
+- Rotation (pitch, yaw, roll) = Otočenie (pitch, yaw, roll); Rotation offset = Posun otočenia
+- Spawned / Failed / Success / Moved / Failure reason = Spawnuté / Zlyhalo / Úspech / Posunuté / Dôvod zlyhania
+- If the spot is blocked = Ak je miesto zablokované; Retry = Skúšať znova
+- component = komponent (masc.)
+- Capture point = Bod na obsadenie; Safe zone = Bezpečná zóna; Shrinking zone = Zmenšujúca sa zóna; Damage zone = Zóna poškodenia
+- Supply drop = Zhadzovanie zásob (node Supply Drop Landed = Zásoby pristáli); Extraction point = Evakuačný bod; Trap = Pasca
+- Upgrade bench = Pracovný stôl na vylepšenia; Perk machine = Automat na perky; Mystery box kept
+- Loot container = Kontajner s lootom; Crate = Debna; Tier = Úroveň
+- Delay = Oneskorenie; Repeat = Opakovať (pin Each = Zakaždým); Countdown = Odpočet; Times (count) = Koľkokrát
+- Do (choice label) = Operácia (math) / Akcia (door etc.)
+- Teleport (node) = Teleportovať
+- Killer = Kto zabil; Planter = Kto ju položil; Defuser = Kto ju zneškodnil; Capturer = Kto obsadil
+- Meeting = Porada; Ejected = Vyhodený
+- Reset Components = Resetovať komponenty
+- Player About To Be Hurt = Hráč bude zranený; Player Hurt = Hráč zranený; Team Changed = Tím zmenený; Map Started = Mapa sa začala
+- Get Transform = Získať transformáciu; Call Function = Zavolať funkciu; Chat Command = Príkaz v chate
+- For Each Player/Entity = Pre každého hráča / Pre každú entitu; Arrays > For Each = „Polia > Pre každý“
+- Break (loop) = Prerušiť; Only these = Len tieto; Found / None = Nájdené / Nič; Who = Kto; Which = Ktoré
+- Team (overrides Who) = Tím (má prednosť pred Kto)
+- Players In Radius = Hráči v okruhu; Entities In Radius = Entity v okruhu; Find Entities = Nájsť entity
+- Velocity = Rýchlosť; Scale = Mierka; Pay = Odmena; Hit Position = Pozícia zásahu; Hit zone = Zóna zásahu; Hit where = Kam zasiahnutý
+- downed = zrazený; finish (a downed player) = doraziť; Revive time = Čas zdvihnutia
+- Perks: Tough = Tvrďas; Quick hands = Rýchle ruky; Double tap / Quick revive kept; Light feet = Ľahký krok
+- Set Setting (set_cvar) = Zmeniť nastavenie; Glow = žiara (Set Glow = Nastaviť žiaru); Progress Bar = Ukazovateľ priebehu
+- Player Modifier = Modifikátor hráča; Times (multiplier) = Násobok; Has it = Má
+- Radio sound labels: „Rádio: Go go go“ kept, descriptions translated („Rádio: CT vyhrali“)
+- Knock Down = Zraziť; Knocked Down (event) = Hráč zrazený; Get Up = Zdvihnúť; Got Up = Hráč zdvihnutý; Bled Out = Hráč vykrvácal; Is Knocked Down = Je zrazený; Knocked Down On = Zrážanie zapnuté
+- By (knock-down) = Kto zrazil / Kto zdvíha / Kto zdvihol
+- pickup = pickup (Drop Pickup = Zhodiť pickup; Pickup Taken = Pickup zobratý)
+- Mystery box kept; Roll Mystery Box = Zatočiť Mystery boxom; upgrade bench = pracovný stôl
+- Say and Choose = Povedať a vybrať; Speaker = Hovorca; Line = Riadok; Reply = Odpoveď; Picked = Výber; Timed out = Čas vypršal; Walked away = Odchod
+- interactable = interaktívny objekt
+- Follow (NPC behavior) = Nasledovať; Stand/Wander/Patrol = Stáť/Potulovať sa/Hliadkovať; Behavior = Správanie
+- NPC Look At = NPC: Pozrieť sa na; Target = Cieľ; Prompt = Výzva
+- On Hit / On Expired = Pri zásahu / Pri vypršaní; Falloff = Útlm; Trail = Stopa; Bounces = Odrazy; Hitgroup kept
+- Healing items: Bandage Obväz, Medkit Lekárnička, Drink Nápoj; How many = Koľko
+- Rarity = Vzácnosť; Match HUD = HUD zápasu; Match Feed Line = Riadok feedu zápasu; Kill Feed Line = Riadok kill feedu
+- Slap = Plesknúť; Screen Fade = Zafarbenie obrazovky; Screen Shake = Trasenie obrazovky; God Mode / Noclip kept
+- Set Visibility = Nastaviť viditeľnosť; See-through = Priehľadný; Light style = štýl svetla
+- Kick (node) = Kick (help: „Vyhodí hráča…“, risk „Hráč dostane kick“); Mute Voice = Umlčať hlas; Gag Chat = Umlčať chat; Notify Admins = Upozorniť adminov; Chat To Team = Správa do tímového chatu
+- Spawn Prop = Spawnúť prop (propy); Collision = Kolízia; Box = Kváder; Solid = Pevný; Beam = Lúč
+- Class (entity) = Trieda; Magazine = Zásobník; Spare = Náhradné
+- Status Icon = Stavová ikona; Objective Marker = Značka cieľa; Remove Marker = Odstrániť značku; Seen by = Kto vidí; The wired player = Zapojený hráč
+- Set On Fire = Zapáliť; Put Out Fire = Uhasiť; Lit by = Kto zapálil; Trail = Stopa; On (trail) = Na kom; Effect Burst = Efekt
+- Swap Places = Vymeniť miesta; Bury / Unbury = Zakopať / Vykopať; Set Camera = Nastaviť kameru; View From = Pohľad z; Return View = Vrátiť pohľad; Drunk View = Opitý pohľad
+- Look at = Pozerať sa na; Frame a conversation = Zarámovať rozhovor
+- Casting = pretypovanie; As Player / As Creature = Ako hráč / Ako tvor
+- Kind Of = Druh entity; Component Kind = Druh komponentu; Switch on Enum = Prepínač podľa enumu
+- Fire Custom Event = Spustiť vlastnú udalosť; On Custom Event = Pri vlastnej udalosti; Call Plugin Function = Zavolať funkciu pluginu
+- Personality influence = Vplyv povahy; Bots: X node titles = „Boti: Fáza / Nekupovať / Priatelia / Štítok / Uprednostniť vrstvu / Bojovať s tvormi / Cieľ / Zrušiť ciele / Ponuka“
+- tag (bots) = štítok; Which bots = Ktorí boti; Layer = Vrstva; loot (verb) = vylootiť
+- Weapon Fired = Výstrel; Reloaded = Prebíjanie; Player Said = Hráč napísal; Freeze Time Ended = Freezetime sa skončil
+- Bot Go To / Hold / Follow / Free = Bot: Ísť k / Bot: Držať pozíciu / Bot: Sledovať / Bot: Uvoľniť; until freed = do uvoľnenia
+- Bot Nature = Povaha bota; Trait = Rys; Skill kept; Aggression Agresivita; Teamwork Tímovosť; Greed Chamtivosť; Playstyle Štýl hry
+- Map pack = balík mapy; Call Supply Drop = Privolať zásoby
+- Make Downed = Zraziť k zemi; Player Revived (player~down system) = Hráč oživený / Kto oživil; Downed Player Out = Zrazený hráč vypadol; Revive Pay = Odmena za zdvihnutie
+- Block/Scale/Set Damage = Zablokovať / Vynásobiť / Nastaviť poškodenie; No Fall Damage = Bez poškodenia pádom
+- Saved Value / Save Value = Uložená hodnota / Uložiť hodnotu; Buying = Nákup; Allow Buying = Povoliť nákup
+- Round clock = hodiny kola; Round Time Up = Čas kola vypršal; Launch Up = Vystreliť nahor
+- Function Entry = Vstup funkcie; Return Node = Návrat; Call = Zavolať; Call Pure = Zavolať pure; Macro Entry/Exit = Vstup makra / Výstup makra
+- Then 0 = Potom 0; Completed = Hotovo; Exit = Výstup; Counter = Počítadlo; Enter (gate) = Vstúpiť; Toggle = Prepnúť; Flip Flop kept
+- Loop Body = Telo cyklu; First/Last = Prvé/Posledné; For Loop with Break = Cyklus For s prerušením; For Each (array) = Pre každý (pole); Holds = Obsahuje
+- Switch on Number/Text/Enum = Prepínač podľa čísla/textu/enumu; Selection = Výber; Default = Predvolené; Cases = Prípady
+- If Valid = Ak je platný; Is Valid / Is Not Valid = Je platný / Nie je platný; Retriggerable Delay = Opakovateľné oneskorenie; Looping = V slučke
+- Set Timer by Function/Event = Nastaviť časovač podľa funkcie/udalosti; Custom Event = Vlastná udalosť; Call Custom Event = Zavolať vlastnú udalosť
+- Creature Go To / Attack = Tvor: Ísť k / Tvor: Zaútočiť; Guard there = Strážiť tam; Resume hunting = Pokračovať v love; Idle For = Nečinný už
+- Creature Hold / Resume AI / Flee To = Tvor: Držať pozíciu / Tvor: Obnoviť AI / Tvor: Utiecť k; Creature State/Target = Stav tvora / Cieľ tvora; Creature Idle = Tvor nečinný
+- Get Row / Get Cell / For Each Row / Find Rows / Row Count / Row Keys = Získať riadok / Získať bunku / Pre každý riadok / Nájsť riadky / Počet riadkov / Kľúče riadkov; key column = kľúčový stĺpec
+- Timeline = Časová os (Časové osi); Play from Start = Prehrať od začiatku; Reverse = Odzadu; Update = Aktualizácia; Finished = Dokončené; tangent = dotyčnica
+- Clear Timer = Zrušiť časovač; Is Timer Active = Je časovač aktívny; Print String = Vypísať text; Equal = Rovná sa; Select kept; Pick A = Vybrať A
+- Math Function = Matematická funkcia; Truncate = Orezať; Round down/up = Zaokrúhliť nadol/nahor; Clamp = Obmedziť; Lerp kept; Alpha = Alfa; In Range = V rozsahu; Append = Pripojiť
+- Make / Break (Vector, Struct, Array, Transform) = Zostaviť / Rozložiť (glossary); struct field = pole (Set Field = Nastaviť pole štruktúry)
+- Format Text = Formátovať text; Contains Text = Obsahuje text; Text To Number = Text na číslo; To Text = Na text
+- Find Marker / Marker Count / Marker Key / For Each Marker = Nájsť značku / Počet značiek / Kľúč značky / Pre každú značku
+- Vector Math = Vektorová matematika; Scale Vector = Vynásobiť vektor; Normalize = Normalizovať; Direction To = Smer k; Distance Between = Vzdialenosť medzi
+- Players Array = Pole hráčov; Add/Insert/Remove Item/Remove Index/Set Array Item = Pridať/Vložiť/Odobrať položku/Odobrať index/Nastaviť položku poľa
+- Array: Clear Vyprázdniť; Shuffle Zamiešať; Sort Zoradiť; Get Získať; Length Dĺžka; Contains Obsahuje; Find Nájsť; Random Item Náhodná položka
+- Map (collection) nodes = „Mapa: Pridať / Odobrať / Vyprázdniť / Nájsť / Obsahuje / Dĺžka / Kľúče / Hodnoty“; Reroute = Presmerovanie
+- Hide HUD Parts = Skryť časti HUD; Set Field of View = Nastaviť zorné pole; Set Weapon View Model = Nastaviť model zbrane v ruke; Flashlight = Baterka; Night Vision = Nočné videnie (goggles = okuliare)
+- Silent Footsteps = Tiché kroky; Scoreboard Tag = Značka v tabuľke skóre; Scoreboard Team Color = Farba tímu v tabuľke skóre; Force Spectate = Vynútiť sledovanie; Watcher = Sledujúci
+- Play Soundtrack = Prehrať soundtrack (track names English, (long) = (dlhá)); Player Pressed Button = Hráč stlačil tlačidlo; Player Command = Príkaz hráča
+- Back to normal on death/respawn = Späť na normál po smrti/respawne
+- Is Holding Button = Drží tlačidlo; Tell Player To Bind = Povedať hráčovi, nech nabinduje; bind = nabindovať
+- cooldown kept; Start/Reset Cooldown = Spustiť/Resetovať cooldown; Is Ready = Je pripravené; Ability = Schopnosť; For (scope) = Pre
+- Picked Up = Zobraté (not „zdvihnúť“, reserved for revive); Dropped = Zahodené; Infinite Ammo = Nekonečné náboje; Fire Rate = Kadencia; Recoil = Spätný ráz; Multiplier = Násobiteľ; Reset on death = Resetovať pri smrti
+- Saved Text / Save Text / Server Value / Set Server Value / Top Players = Uložený text / Uložiť text / Hodnota servera / Nastaviť hodnotu servera / Najlepší hráči
+- Bone = Kosť; Attachment = Úchyt; Players Pass Through Each Other = Hráči prechádzajú cez seba; Pass-through = Priechodná
+- Trigger Volume kept (ten volume); Begin/End Overlap = Začiatok/Koniec prekrytia; Sphere = Guľa; Who counts = Kto sa ráta
+- Is Overlapping = Prekrýva sa; Entity Touched = Dotyk entity; Bullet Hit = Zásah guľkou; Shooter = Strelec
+- Bots Avoid Area / Bots Stop Avoiding = Boti sa vyhýbajú oblasti / Boti sa prestanú vyhýbať; Player Landed = Hráč dopadol
+- Deal Damage = Spôsobiť poškodenie; Ignore armor = Ignorovať vestu; damage kinds: Všeobecné, Guľka, Sek (nôž), Popálenie, Výbuch, Pád, Elektrina, Rozdrvenie, Jed, Mráz
+- Get/Set Entity Property = Získať/Nastaviť vlastnosť entity; Render mode = Režim vykresľovania; Additive kept
+- Big HUD Text = Veľký text v HUD; Colored Chat = Farebný chat; Color of = Farba hráča; Player Movement State = Stav pohybu hráča
+- Push = Strčiť; Lift = Nadvihnutie; Jump Rules = Pravidlá skákania; Grenade Thrown/Exploded = Granát hodený / Granát vybuchol; Thrower = Kto hodil; Set Grenade Fuse = Nastaviť roznetku granátu
+- Play Animation = Prehrať animáciu; Sequence = sekvencia; Attach To / Detach = Pripojiť k / Odpojiť; Parent = Rodič
+- On Map Entity Fired = Pri spustení entity mapy; Activator = Aktivátor; Caller = Volajúci; Remove Map Objectives = Odstrániť ciele mapy; Map Type = Typ mapy
+- Weapon Switched = Zbraň prepnutá; Voice Rules = Pravidlá hlasu; Voice Override = Prepísanie hlasu
+- Play Radio = Prehrať rádio; radio line = hláška; Announcer = Hlásateľ (lines stay English)
+- In Map Zone = V zóne mapy; Entered/Left Map Zone = Vstup do zóny mapy / Odchod zo zóny mapy; Show Info Window = Ukázať informačné okno
+- NPC Move To / Follow Path / Stop = NPC: Ísť k / NPC: Ísť po trase / NPC: Zastaviť; Arrived = Dorazilo; At point = Na bode
+- Round End Rules = Pravidlá konca kola; Has Admin Flag = Má admin flag
+- Start Vote = Spustiť hlasovanie; Vote Count = Počet hlasov; Tie = Nerozhodne; No votes = Bez hlasov; Who votes = Kto hlasuje
+- Hostage Follow / Stop = Rukojemník: Nasledovať / Rukojemník: Zastaviť; Leader = Vodca; Is Following = Nasleduje
+- Add/Remove Bots = Pridať/Odobrať botov; Beam Between Entities = Lúč medzi entitami; Wobble = Vlnenie; Icon Over Player = Ikona nad hráčom; Only Viewer = Len „Kto vidí“
+- Sprite At = Sprite na mieste; Tracer = Stopa guľky; Radar Blip = Bodka na radare; Take off = Zložiť; Show Team Score = Ukázať skóre tímu
+- Set Weather / Set Fog = Nastaviť počasie / Nastaviť hmlu; Thickness = Hustota; Dynamic Light = Dynamické svetlo; Fade = Útlm
+- Place Decal = Umiestniť decal; Reach = Dosah; Break Into Gibs = Rozbiť na kusy; Pieces = Kusy
+- Beam Ring = Kruh z lúča; Play Sound 2D / at Location / on Entity = Prehrať zvuk 2D / na mieste / na entite; Heard (falloff) = Počuť; Loop Sound = Zvuková slučka; Stop Sound = Zastaviť zvuk; Handle = Odkaz; Channel = Kanál
+- Spawn Entity = Spawnúť entitu; Spawn Weapon On Ground = Spawnúť zbraň na zem; Reserve ammo = Rezervné náboje; Back after = Vrátiť po
+- Players In Radius / Nearest Player / Entities In Radius / Nearest Entity = Hráči v okruhu / Najbližší hráč / Entity v okruhu / Najbližšia entita; Around point/entity = Okolo bodu/entity
+- Line of Sight = Priama viditeľnosť; Clear (LOS) = Je vidieť; Random Chance = Náhodná šanca; Random Bool = Náhodné áno/nie; Weighted Random Pick = Vážený náhodný výber; Weights = Váhy
+- Map Range = Previesť rozsah; In/Out Min/Max = Vstup/Výstup min/max; Nearly Equal = Takmer rovné; Tolerance = Tolerancia; Split Text = Rozdeliť text; Separator = Oddeľovač; Replace Text = Nahradiť text; With = Čím
+- Substring = Podreťazec; Upper/Lower Case = Veľké/Malé písmená; Trim Text = Orezať text; Starts/Ends With = Začína na / Končí na; Join Array = Spojiť pole; Format Time/Number = Formátovať čas/číslo
+- Sum = Súčet; Array Min/Max = Minimum/Maximum poľa; Average = Priemer; Reverse = Obrátiť; Slice = Výrez
+- Dot/Cross Product = Skalárny/Vektorový súčin (pin Súčin); Random Point In Radius = Náhodný bod v okruhu; Rotate Vector = Otočiť vektor; Lerp Vector = Lerp vektora; Direction To Angles = Smer na uhly; Angles To Forward Vector = Uhly na vektor dopredu
+- To Local/World Space = Do lokálneho priestoru / Do priestoru sveta; Relative Position Of = Relatívna pozícia; Angle To = Uhol k; Is In Front / Is Behind = Je vpredu / Je za; Cone = Kužeľ
+- Eye Position = Pozícia očí; Aim Direction / Aim Point = Smer mierenia / Bod mierenia; Multi Gate kept (pins Výstup 0..); Do Once Per Player = Urob raz na hráča; Toggle Variable = Prepnúť premennú; On Tick = Pri ticku
+- Draw Debug Line/Box/Point = Nakresliť ladiacu čiaru / ladiaci kváder / ladiaci bod; Log Line = Riadok do logu; Bitwise = Bitové operácie
+- Find Free Spot Near = Nájsť voľné miesto blízko; hull kept; Player Language = Jazyk hráča; As NPC/Projectile/Trigger Volume/Objective Marker/Component = Ako NPC / projektil / Trigger Volume / značka cieľa / komponent
+- Set Entity Transform = Nastaviť transformáciu entity; Color = Farba; Make/Break Color = Zostaviť/Rozložiť farbu; Blend Colors = Zmiešať farby; Amount (blend) = Miera; Color From Hue = Farba z odtieňa; Hue/Saturation/Brightness = Odtieň/Sýtosť/Jas
+- File Name Of = Názov súboru
+
+### Game, servers, hosting
+
+- Shared control = Spoločná správa (tab name, from glossary)
+- Website, downloads & Discord = Web, sťahovanie a Discord
+- install record = záznam inštalácie
+- locked with a password (backup) = zamknuté heslom
+- Kill on sight (KOS, Jailbreak) = na odstrel
+- warden / prisoner / guard (JB) = veliteľ / väzeň / dozorca
+- Simon Says (JB) = Simon hovorí
+- Red light, green light (JB) = Červená, zelená
+- Meeting (social deduction) = porada; voted out = letí von
+- Extraction = evakuácia
+- perk names: Tough Odolnosť, Quick hands Rýchle ruky, Double tap Dvojitý zásah, Quick revive Rýchle zdvihnutie, Light feet Ľahké nohy
+- rarity = Bežné, Neobvyklé, Vzácne, Epické, Legendárne
