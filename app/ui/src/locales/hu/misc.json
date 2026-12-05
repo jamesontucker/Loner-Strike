@@ -232,7 +232,7 @@
     "heard": "Amit hallott (a naplója)",
     "removeOnComputer": "Eltávolítani azon a gépen tudod, amin a Loner-Strike fut.",
     "models": "Beszéd- és szövegértési modellek",
-    "limits": "Egyelőre csak angolul. Csak a csapattársak hangja jut el a botokhoz.",
+    "limits": "Csak a csapattársak hangja jut el a botokhoz.",
     "installSize": "Telepítés ({{size}})",
     "installingPct": "Telepítés… {{pct}}% / {{size}}",
     "installedShort": "A botok hangparancsai telepítve.",
@@ -293,7 +293,7 @@
   },
   "voiceChoice": {
     "language": "A nyelv, amin beszélsz",
-    "languageInfo": "A hangparancsok ezt a nyelvet értik. Az „Automatikus” az app nyelvét követi. Rögzített, nem soronként tippeli meg, mert pár szóból gyakran rosszul tippel. Egy beállítás a saját játékaidhoz és az ezen a gépen lévő szervereidhez; egy Linux szerver akkor kapja meg, amikor ott beállítod a hangot.",
+    "languageInfo": "A hangparancsok ezt a nyelvet értik. Az „Automatikus” az app nyelvét követi. Fix beállítás, nem soronként találgatja, mert pár szóból gyakran rossz a tipp. Egy beállítás a saját játékaidhoz és az ezen a gépen lévő szervereidhez; egy Linux szerver akkor kapja meg, amikor ott beállítod a hangot.",
     "auto": "Automatikus ({{name}})",
     "asSaid": "Az ezen a nyelven mondott sorok úgy jutnak el a botokhoz, ahogy mondod őket.",
     "model": "Beszédmodell",

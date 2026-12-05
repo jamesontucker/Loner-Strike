@@ -234,7 +234,7 @@
     "heard": "Ką išgirdo (žurnalas)",
     "removeOnComputer": "Pašalinti galima kompiuteryje, kuriame veikia Loner-Strike.",
     "models": "Kalbos atpažinimo ir supratimo modeliai",
-    "limits": "Kol kas tik anglų kalba. Botus pasiekia tik komandos draugų balsas.",
+    "limits": "Botus pasiekia tik komandos draugų balsas.",
     "installSize": "Įdiegti ({{size}})",
     "installingPct": "Diegiama… {{pct}} % iš {{size}}",
     "installedShort": "Botų balso komandos įdiegtos.",

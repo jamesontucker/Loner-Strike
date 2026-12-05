@@ -234,7 +234,7 @@
     "heard": "Čo počul (jeho log)",
     "removeOnComputer": "Odstrániť to môžeš na počítači, kde beží Loner-Strike.",
     "models": "Modely reči a porozumenia",
-    "limits": "Zatiaľ len po anglicky. K botom sa dostane len hlas spoluhráčov.",
+    "limits": "K botom sa dostane len hlas spoluhráčov.",
     "installSize": "Nainštalovať ({{size}})",
     "installingPct": "Inštalácia… {{pct}} % z {{size}}",
     "installedShort": "Hlasové príkazy pre botov nainštalované.",

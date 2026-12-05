@@ -82,8 +82,8 @@
     "gm_moderotate": "Con «Votano i giocatori», un voto sceglie la modalità e poi una mappa (serve il voto delle modalità attivo). Con «Successiva in lista» o «Casuale dalla lista», la modalità cambia da sola, anche senza nessuno, in una delle modalità del voto con una mappa adatta. Il rock the vote funziona comunque.",
     "sh_maxbinds": "Quanti eroi con un potere da attivare con un tasto può scegliere ogni giocatore. Gli altri eroi funzionano da soli.",
     "gm_botlang": "Cosa scrivono e capiscono i bot in chat. «Come l'app» segue la lingua impostata nell'app (un server dedicato usa la sua). Un bot ti risponde nella lingua in cui scrivi se la parla, altrimenti nella sua, ogni tanto in un inglese stentato.",
-    "gm_botlang_mix": "Una parte di bot venuti da fuori, come in un vero server pubblico misto: scrivono in chat nella loro lingua e alcuni se la cavano in inglese.",
-    "gm_botlang_other": "Che lingua parlano i bot venuti da fuori. «Qualsiasi» mescola le lingue, circa metà in inglese."
+    "gm_botlang_mix": "Una parte di bot venuti da altrove, come in un vero server pubblico misto: scrivono in chat nella loro lingua e alcuni se la cavano in inglese.",
+    "gm_botlang_other": "Che lingua parlano i bot venuti da altrove. «Qualsiasi» mescola le lingue, circa metà in inglese."
   },
   "thisMode": "questa modalità",
   "savedFor": "Salvato per {{mode}}.",

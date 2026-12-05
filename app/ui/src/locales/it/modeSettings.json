@@ -409,7 +409,7 @@
     }
   },
   "gm_botlang_mix": {
-    "name": "Bot da fuori",
+    "name": "Bot da altrove",
     "options": {
       "0": "Nessuno",
       "1": "Pochi",

@@ -232,7 +232,7 @@
     "heard": "Ce qu'il a entendu (son journal)",
     "removeOnComputer": "Pour le retirer, utilise l'ordinateur où tourne Loner-Strike.",
     "models": "Modèles de parole et de compréhension",
-    "limits": "Anglais uniquement pour l'instant. Seule la voix des coéquipiers parvient aux bots.",
+    "limits": "Seule la voix des coéquipiers parvient aux bots.",
     "installSize": "Installer ({{size}})",
     "installingPct": "Installation… {{pct}} % de {{size}}",
     "installedShort": "Commandes vocales des bots installées.",
@@ -293,7 +293,7 @@
   },
   "voiceChoice": {
     "language": "Langue que tu parles",
-    "languageInfo": "Les commandes vocales comprennent cette langue. « Automatique » suit la langue de l'app. Elle est fixée, pas devinée à chaque phrase, car deviner à partir de quelques mots se trompe souvent. Un seul choix pour tes propres parties et tes serveurs sur cet ordinateur ; un serveur Linux la reçoit quand la voix y est installée.",
+    "languageInfo": "Les commandes vocales comprennent cette langue. « Automatique » suit la langue de l'app. Elle est fixée, pas devinée à chaque phrase, car une supposition faite sur quelques mots est souvent fausse. Un seul choix pour tes propres parties et tes serveurs sur cet ordinateur ; un serveur Linux la reçoit quand la voix y est configurée.",
     "auto": "Automatique ({{name}})",
     "asSaid": "Les phrases dans cette langue partent aux bots telles que tu les dis.",
     "model": "Modèle de parole",
