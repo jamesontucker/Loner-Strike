@@ -17895,6 +17895,24 @@ public cmd_selftest()
 		{ "ms", "menari la", "dance" },
 		{ "ms", "bom kat mana", "bomb" },
 		{ "ms", "ikut belakang aku", "follow me" },
+		{ "fil", "sundan mo ako", "follow me" },
+		{ "fil", "lahat tumalon", "everyone" },
+		{ "fil", "bantayan mo ako ng 2 minuto", "cover me" },
+		{ "fil", "sumayaw ka", "dance" },
+		{ "fil", "nasaan ang bomba", "bomb" },
+		{ "fil", "sundan mo ako pare", "follow me" },
+		{ "zh-TW", "跟著我", "follow me" },
+		{ "zh-TW", "大家跳起來", "everyone" },
+		{ "zh-TW", "掩護我2分鐘", "cover me" },
+		{ "zh-TW", "跳個舞", "dance" },
+		{ "zh-TW", "炸彈在哪裡", "bomb" },
+		{ "zh-TW", "2分鐘掩護我", "cover me" },
+		{ "ja", "ついてきて", "follow me" },
+		{ "ja", "みんなジャンプして", "everyone" },
+		{ "ja", "2分間援護して", "cover me" },
+		{ "ja", "踊って", "dance" },
+		{ "ja", "爆弾はどこ", "bomb" },
+		{ "ja", "爆弾設置までここにいて", "" },
 		{ "zh-CN", "大家2分钟跟我", "follow me" } }
 		static const Float:LS[] = { 0.0, 0.0, 120.0, 0.0, 0.0, -3.0, 0.0, 0.0, 120.0, 0.0, 0.0, -3.0, 0.0, 0.0, 120.0, 0.0, 0.0, 0.0, 0.0, 0.0, 120.0, 0.0, 0.0, 0.0, 0.0, 0.0, 120.0, 0.0, 0.0, -3.0, 0.0, 0.0, 120.0, 0.0, 0.0, 0.0, -3.0, 0.0, 0.0, 120.0, 0.0, 0.0, 0.0, 0.0, 0.0, 120.0, 0.0, 0.0, 0.0, 0.0, 0.0, 120.0, 0.0, 0.0, -3.0,
 			0.0, 0.0, 120.0, 0.0, 0.0, 0.0, 0.0, 0.0, 120.0, 0.0, 0.0, 0.0, 0.0, 0.0, 120.0, 0.0, 0.0, 0.0, 0.0, 0.0, 120.0, 0.0, 0.0, 0.0,
@@ -17903,6 +17921,7 @@ public cmd_selftest()
 			0.0, 0.0, 120.0, 0.0, 0.0, 0.0, 0.0, 0.0, 120.0, 0.0, 0.0, 120.0, 0.0, 0.0, 120.0, 0.0, 0.0, 0.0, 0.0, 0.0, 120.0, 0.0, 0.0, 0.0,
 			0.0, 0.0, 120.0, 0.0, 0.0, 0.0, 0.0, 0.0, 120.0, 0.0, 0.0, 0.0, 0.0, 0.0, 120.0, 0.0, 0.0, -3.0, 0.0, 0.0, 120.0, 0.0, 0.0, 0.0,
 			0.0, 0.0, 120.0, 0.0, 0.0, 0.0, 0.0, 0.0, 120.0, 0.0, 0.0, 0.0, 0.0, 0.0, 120.0, 0.0, 0.0, 0.0, 0.0, 0.0, 120.0, 0.0, 0.0, 0.0,
+			0.0, 0.0, 120.0, 0.0, 0.0, 0.0, 0.0, 0.0, 120.0, 0.0, 0.0, 120.0, 0.0, 0.0, 120.0, 0.0, 0.0, -3.0,
 			120.0 }
 		for (new i = 0; i < sizeof LT; i++)
 		{
@@ -17929,10 +17948,12 @@ public cmd_selftest()
 			"fr", "clash lamb", "it", "di qualcosa di bello su lamb", "pt-PT", "goza com o lamb", "kk", "мақта lamb",
 			"az", "lambı ələ sal", "uz", "lamb ni maqta", "vi", "khịa lamb", "id", "puji lamb",
 			"mn", "lamb-ийг шоолоорой", "el", "πες κάτι καλό για τον lamb", "nl", "roast lamb eens", "sv", "säg något snällt om lamb",
-			"fi", "dissaa lambia", "et", "ütle midagi ilusat lambi kohta", "be", "падсмаж lamb", "ms", "cakap benda baik pasal lamb" }
+			"fi", "dissaa lambia", "et", "ütle midagi ilusat lambi kohta", "be", "падсмаж lamb", "ms", "cakap benda baik pasal lamb",
+			"fil", "asarin mo si lamb", "zh-TW", "誇獎一下 lamb", "ja", "lamb をいじって" }
 		static const NI[] = { I_ROAST, I_PRAISE, I_SHOOT, I_ROAST, I_ROAST, I_ROAST, I_PRAISE, I_ROAST, I_PRAISE, I_ROAST, I_ROAST, I_ROAST, I_PRAISE,
 			I_ROAST, I_PRAISE, I_ROAST, I_PRAISE, I_ROAST, I_PRAISE, I_ROAST, I_PRAISE, I_ROAST, I_PRAISE, I_ROAST, I_PRAISE,
-			I_ROAST, I_PRAISE, I_ROAST, I_PRAISE, I_ROAST, I_PRAISE, I_ROAST, I_PRAISE, I_ROAST, I_PRAISE, I_ROAST, I_PRAISE }
+			I_ROAST, I_PRAISE, I_ROAST, I_PRAISE, I_ROAST, I_PRAISE, I_ROAST, I_PRAISE, I_ROAST, I_PRAISE, I_ROAST, I_PRAISE,
+			I_ROAST, I_PRAISE, I_ROAST }
 		for (new i = 0; i < sizeof NI; i++)
 		{
 			new m[192], list[3], args[3], places[3][32], targets[3][4], ntargets[3]
@@ -17950,7 +17971,8 @@ public cmd_selftest()
 		static const BY[][] = { "bye all", "gtg", "пока всем", "tschüss leute", "chau", "nara", "do zobaczenia", "tchau galera", "görüşürüz", "бувайте", "拜拜", "atā",
 			"noapte bună", "чао на всички", "vidimo se", "ajde bok", "nashledanou", "dovidenia", "viszlát", "iki visiems",
 			"bonne nuit tout le monde", "ci vediamo", "adeus pessoal", "сау болыңдар", "hələlik", "xayr hammaga", "tạm biệt mọi người", "dadaah semua",
-			"баяртай", "τα λέμε παιδιά", "doei allemaal", "hejdå allihop", "hyvää yötä", "head aega kõigile", "бывайце ўсе", "selamat tinggal semua" }
+			"баяртай", "τα λέμε παιδιά", "doei allemaal", "hejdå allihop", "hyvää yötä", "head aega kõigile", "бывайце ўсе", "selamat tinggal semua",
+			"paalam sa lahat", "大家再見", "またね" }
 		for (new i = 0; i < sizeof BY; i++)
 		{
 			new m[192], sec[24]
