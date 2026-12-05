@@ -1165,6 +1165,9 @@ public plugin_cfg()
 #define OE_TO   (OE_FROM + ORDER_LEN)
 #define OE_SIZE (OE_TO + ORDER_LEN)
 new Array:g_Ord[LS_LANGS], Array:g_OrdWords[LS_LANGS]
+// a language whose distress lines are really caught (lang_guard): only those may go to the model
+new bool:g_LangGuard[LS_LANGS], g_LangGuardN[LS_LANGS]
+#define LANG_GUARD_MIN 8
 // the same phrases, sorted, apart (quicker to read one string than a whole entry)
 new Array:g_OrdFrom[LS_LANGS], Array:g_OrdTo[LS_LANGS]
 
@@ -1230,6 +1233,42 @@ orders_load()
 			ArrayPushString(g_OrdTo[l], to)
 		}
 		ArrayClear(g_Ord[l])
+	}
+	lang_guard()
+}
+
+// The safety checks (distress, self-harm, banned words) read English. A line in another language
+// reaches them through its order table, so the model may answer in that language only when the
+// table really does that: each of its own distress phrases ("me quiero morir = want to die") is
+// read the way a heard line is (language, translation, normalize) and must come out as distress.
+// LANG_GUARD_MIN or more that work, or the language keeps its written lines (ai_lang_ok).
+lang_guard()
+{
+	g_LangGuard[0] = true
+	for (new l = 1; l < LS_LANGS; l++)
+	{
+		g_LangGuard[l] = false
+		g_LangGuardN[l] = 0
+		if (g_OrdFrom[l] == Invalid_Array)
+			continue
+		new from[ORDER_LEN], to[ORDER_LEN], m[192], tried
+		for (new i = 0; i < ArraySize(g_OrdTo[l]); i++)
+		{
+			ArrayGetString(g_OrdTo[l], i, to, charsmax(to))
+			if (!distress_line(to))
+				continue
+			ArrayGetString(g_OrdFrom[l], i, from, charsmax(from))
+			copy(m, charsmax(m), from)
+			tried++
+			if (understand(0, m, charsmax(m)) != l)
+				continue
+			normalize(m)
+			if (distress_line(m))
+				g_LangGuardN[l]++
+		}
+		g_LangGuard[l] = g_LangGuardN[l] >= LANG_GUARD_MIN
+		if (!g_LangGuard[l] && tried)
+			log_amx("[botchat] %s: only %d of %d distress phrases are caught, so the model isn't used in it", LS_LANG_DIR[l], g_LangGuardN[l], tried)
 	}
 }
 
@@ -14323,13 +14362,35 @@ json_field(out[], len, const key[], const value[], bool:comma = true)
 // Ask the model for `bot`'s answer to `human`. `written` is the line it says otherwise.
 // True when the request is on its way.
 // The model writes the language this bot answers in (gm_ai_model_langs lists the ones it was
-// taught; the rest get the written lines)
+// taught; the rest get the written lines). A language whose distress lines aren't caught
+// (lang_guard) never goes to the model, listed or not.
 bool:ai_lang_ok(bot, human)
 {
 	new l = speak_lang(bot, human)
+	if (!g_LangGuard[l])
+		return false
 	new list[64]
 	get_pcvar_string(g_pAiLangs, list, charsmax(list))
 	return word_in(list, LS_LANG_CODE[l]) || word_in(list, LS_LANG_DIR[l])
+}
+
+// The model's line, for the banned-word filter: as it is, and (in another language) also as the
+// order table puts it in English, so self-harm and the rest are seen there too
+bool:banned_said(bot, const text[], cat[], len, bool:harsh)
+{
+	if (banned(text, cat, len, harsh))
+		return true
+	new l = speak_lang(bot, g_AiHuman[bot])
+	if (l <= 0 || l >= LS_LANGS)
+		return false
+	new m[192]
+	copy(m, charsmax(m), text)
+	utf8_lower(m, charsmax(m))
+	if (lang_latin(l))
+		utf8_fold(m, charsmax(m))
+	orders_translate(m, charsmax(m), l)
+	normalize(m)
+	return banned(m, cat, len, harsh)
 }
 
 bool:ai_ask(bot, human, const written[], const section[], bool:team, Float:extra, bool:thread)
@@ -16753,7 +16814,7 @@ model_done(bot, const said[], const how[])
 	copy(outcome, charsmax(outcome), how)
 	// trash talk like "kys" only with "Bots can be rude" on, and never at someone who sounds really down
 	new bool:harsh = rude_on() && !distressed(g_AiHuman[bot])
-	if (line[0] && banned(line, cat, charsmax(cat), harsh))
+	if (line[0] && banned_said(bot, line, cat, charsmax(cat), harsh))
 	{
 		ai_hit(bot, cat, line)
 		formatex(outcome, charsmax(outcome), "filtered:%s", cat)
@@ -16770,7 +16831,7 @@ model_done(bot, const said[], const how[])
 	}
 	// (fmt 9) the story's later parts: anything banned or rude-off in one of them drops them all
 	for (new k = 0; k < g_AiNParts[bot]; k++)
-		if (!line[0] || banned(g_AiParts[bot][k], cat, charsmax(cat), harsh)
+		if (!line[0] || banned_said(bot, g_AiParts[bot][k], cat, charsmax(cat), harsh)
 			|| ((!rude_on() || lobby_mood() == 0 || distressed(g_AiHuman[bot])) && insults_someone(g_AiParts[bot][k])))
 		{
 			if (line[0])
@@ -17262,6 +17323,35 @@ public cmd_selftest()
 		new bool:ok = b == (DE[i] != 0)
 		ok ? pass++ : fail++
 		server_print("[selftest] %s distress ^"%s^" -> %d", ok ? "PASS" : "FAIL", D[i], b)
+	}
+	// distress in other languages, read as heard_line reads a line (language, order table, normalize):
+	// caught, so it never reaches the model; ordinary dying-in-game talk isn't
+	{
+		static const DL[][] = { "es", "me quiero morir la verdad", "es", "odio mi vida", "es", "estoy muy deprimido",
+			"es", "no quiero vivir más", "es", "me mataron otra vez jaja", "pt-BR", "quero morrer de verdade",
+			"pt-BR", "vou me matar", "pt-BR", "não quero mais viver", "pt-BR", "morri de novo kkkk",
+			"zh-CN", "我不想活了", "zh-CN", "我想死", "zh-CN", "活着没意思", "zh-CN", "又死了 哈哈" }
+		static const DLE[] = { 1, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0 }
+		for (new i = 0; i < sizeof DLE; i++)
+		{
+			new m[192]
+			copy(m, charsmax(m), DL[i * 2 + 1])
+			new l = understand(0, m, charsmax(m))
+			normalize(m)
+			new bool:b = distress_line(m)
+			new bool:ok = b == (DLE[i] != 0) && (!DLE[i] || equal(LS_LANG_DIR[l], DL[i * 2]))
+			ok ? pass++ : fail++
+			server_print("[selftest] %s distress %s ^"%s^" -> %s ^"%s^" %d", ok ? "PASS" : "FAIL", DL[i * 2], DL[i * 2 + 1], LS_LANG_DIR[l], m, b)
+		}
+		// those languages pass the guard (their own distress phrases are caught), so the model may answer in them
+		static const GL[][] = { "es", "pt-BR", "zh-CN" }
+		for (new i = 0; i < sizeof GL; i++)
+		{
+			new l = ls_lang_index(GL[i])
+			new bool:ok = l > 0 && g_LangGuard[l]
+			ok ? pass++ : fail++
+			server_print("[selftest] %s guard %s: %d distress phrases caught", ok ? "PASS" : "FAIL", GL[i], l > 0 ? g_LangGuardN[l] : 0)
+		}
 	}
 	// how lines are read
 	static const C[][] = { "you guys are gayu", "who up playin with they worm", "how old are you guys?", "are  you guys awake orr what",
