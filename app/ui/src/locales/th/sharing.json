@@ -52,7 +52,7 @@
     "serviceUrl": "Service URL",
     "inCloudflareAddASecond": "ใน Cloudflare ให้เพิ่ม published application อันที่สองให้ทันเนล:",
     "copy": "คัดลอก",
-    "copied": "คัดลอก{{what}}แล้ว",
+    "copied": "คัดลอก {{what}} แล้ว",
     "hostname": "Hostname",
     "theServersAddress": "ที่อยู่ของเซิร์ฟ",
     "path": "Path",

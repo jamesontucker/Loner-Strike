@@ -57,7 +57,7 @@
   "pauseCalled": "ขอพักเกมแล้ว",
   "pauseEnd": "จบการพักเกม",
   "pauseEnded": "จบการพักเกมแล้ว",
-  "pauseLeft_other": "อีก {{count}} วินาทีทุกคนถึงจะจบการพักได้",
+  "pauseLeft_other": "อีก {{count}} วินาที ใครก็จบการพักได้",
   "pausing": "กำลังพักเกม…",
   "pickingSides": "กำลังเลือกฝั่ง",
   "restart": {
@@ -110,7 +110,7 @@
   "tsPicking": "T ชนะรอบมีดและกำลังเลือกฝั่ง",
   "unreachable": "เชื่อมต่อแอปไม่ได้",
   "won": "ชนะ",
-  "live": "สด",
+  "live": "LIVE",
   "onMap": "ที่แมพ {{map}}",
   "readyCount": "พร้อมแล้ว {{ready}} จาก {{needed}}",
   "roundFirstHalf": "รอบ {{round}} จาก {{max}} ครึ่งแรก",

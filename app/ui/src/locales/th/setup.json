@@ -18,9 +18,9 @@
     "tagline": "เล่น Counter-Strike เหมือนยุค 2004<br/>คนเดียวหรือกับเพื่อนที่คุณไม่มี",
     "intro": "การติดตั้งจะเพิ่มบอทที่เล่นเหมือนคนจริง โหมดคอมมูนิตี้คลาสสิก 22 โหมด Last Stand และ Battle Royale แอปนี้ยังสร้างแมพและโหมดเกมได้ด้วย ทุกอย่างที่เปลี่ยนถูกสำรองไว้และเอาออกได้",
     "closeGame": "ปิด Counter-Strike ก่อนเริ่ม",
-    "start": "ตั้งค่าเลย",
+    "start": "ติดตั้งเลย",
     "close": "ปิด",
-    "later": "ไว้ตั้งค่าทีหลัง",
+    "later": "ไว้ติดตั้งทีหลัง",
     "laterNote": "เพิ่มหรือเอาอะไรออกได้ทีหลังที่หน้า “ม็อด”",
     "terms": "การใช้ Loner-Strike ถือว่าคุณยอมรับ<terms>ข้อกำหนด</terms>และ<privacy>นโยบายความเป็นส่วนตัว</privacy>",
     "by": "โดย <maker>nanoshrine</maker>",
@@ -33,11 +33,11 @@
     "bottle": "CrossOver bottle “{{bottle}}”: {{path}}",
     "plainSteam": "Steam: {{path}}",
     "notInstalled": "ไม่ได้ติดตั้งใน Steam นี้",
-    "alreadySetUp": "ตั้งค่าไว้แล้ว เลือกเพื่ออัปเดต",
+    "alreadySetUp": "ติดตั้งไว้แล้ว เลือกเพื่ออัปเดต",
     "foreign": "มีม็อดอื่นติดตั้งอยู่ Loner-Strike ใช้ร่วมกับม็อดพวกนั้นได้",
-    "ready": "พร้อมตั้งค่า",
+    "ready": "พร้อมติดตั้ง",
     "same": "ทั้งสองเกมใช้บอทเดียวกัน Condition Zero มีเสียงบอทเพิ่มและแมพเวอร์ชันของตัวเอง",
-    "mac": "บน Mac, Counter-Strike รันผ่าน CrossOver (Steam เวอร์ชัน Windows ใน CrossOver bottle) ซึ่งเป็นที่ที่ Loner-Strike เจอเกมของคุณ ถ้าใช้ Parallels ให้ใช้ Loner-Strike เวอร์ชัน Windows ใน Windows แทน"
+    "mac": "บน Mac เกม Counter-Strike รันผ่าน CrossOver (Steam เวอร์ชัน Windows ใน CrossOver bottle) ซึ่งเป็นที่ที่ Loner-Strike เจอเกมของคุณ ถ้าใช้ Parallels ให้ใช้ Loner-Strike เวอร์ชัน Windows ใน Windows แทน"
   },
   "content": {
     "title": "สิ่งที่จะติดตั้ง",
@@ -82,8 +82,8 @@
     "keepOpen": "เปิด Loner-Strike ไว้และปิด Counter-Strike ไว้จนกว่าจะเสร็จ",
     "progressTitle": "กำลังติดตั้ง Loner-Strike…",
     "gettingReady": "กำลังเตรียม…",
-    "foot": "อาจใช้เวลาสักครู่ เหมือนสมัยก่อนเลย",
-    "errorHelp": "ส่วนที่เสร็จแล้วไม่หาย กลับไปหน้าตรวจทานแล้วกดติดตั้งอีกครั้งเพื่อทำต่อ ยังไม่ผ่านอีกเหรอ <docs>คู่มือ</docs>มีสาเหตุที่เจอบ่อย",
+    "foot": "อาจต้องรอหลายนาที เหมือนสมัยก่อนเลย",
+    "errorHelp": "ส่วนที่เสร็จแล้วไม่หาย กลับไปหน้าตรวจทานแล้วกดติดตั้งอีกครั้งเพื่อทำต่อ ถ้ายังไม่ผ่าน ดูสาเหตุที่เจอบ่อยได้ใน<docs>คู่มือ</docs>",
     "backToReview": "กลับไปตรวจทาน"
   },
   "done": {

@@ -1,6 +1,6 @@
 {
   "decal": "· เดคอล",
-  "pictureBecomesTextureWad": "รูปจะกลายเป็นเท็กซ์เจอร์ใน WAD ของคุณในโฟลเดอร์ cstrike พร้อมใช้กับแมพที่คุณสร้าง ขึ้นต้นชื่อด้วย { เพื่อให้ส่วนที่ใสโปร่งใส",
+  "pictureBecomesTextureWad": "รูปจะกลายเป็นเท็กซ์เจอร์ใน WAD ของคุณในโฟลเดอร์ cstrike พร้อมใช้กับแมพที่คุณสร้าง ขึ้นต้นชื่อด้วย { เพื่อให้ส่วนที่ใสในรูปมองทะลุได้ในเกม",
   "wadMadeNewOne": "WAD ที่คุณสร้างที่นี่ หรือ WAD ใหม่",
   "addModel": "เพิ่มโมเดล…",
   "addWad": "เพิ่ม WAD…",
@@ -117,7 +117,7 @@
   "mapCount_other": "{{count}} แมพ",
   "damagedModel": "อ่านโมเดลนี้ไม่ได้ ไฟล์อาจเสียหาย",
   "modelCount_other": "{{count}} โมเดล",
-  "andMoreSuffix": " และอีก {{count}}",
+  "andMoreSuffix": " และอีก {{count}} รายการ",
   "tabTextures": "เท็กซ์เจอร์",
   "tabModels": "โมเดล",
   "tabGet": "หาเพิ่ม",
@@ -126,5 +126,5 @@
   "textureCountMatchingAll_other": "{{count}} เท็กซ์เจอร์ที่ตรงกับ “{{query}}” ในไฟล์เท็กซ์เจอร์ทั้งหมด",
   "textureCountMatchingMaps_other": "{{count}} เท็กซ์เจอร์ที่ตรงกับ “{{query}}” ในแมพ",
   "mapsScopeSuffix": " · เท็กซ์เจอร์ที่อยู่ในแมพ",
-  "andMore": "และอีก {{count}}"
+  "andMore": "และอีก {{count}} รายการ"
 }

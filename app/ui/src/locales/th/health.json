@@ -111,7 +111,7 @@
   "simulationRunsHiddenCopy": "การจำลองรันบนสำเนาเบื้องหลังของเซิร์ฟหนึ่งของคุณบนเครื่องนี้ บอทจึงเล่นด้วยปลั๊กอิน โหมด และการตั้งค่าของเซิร์ฟนั้น ตัวเซิร์ฟเองไม่โดนอะไร",
   "mapNoNavTheres": "แมพนี้ไม่มี nav จึงไม่มีอะไรให้แสดง",
   "timesRound": "ครั้งต่อรอบ",
-  "terrorists": "{{round}}% เป็นของฝั่งโจร",
+  "terrorists": "ฝั่งโจรชนะ {{round}}%",
   "tryingMoveWalkingKeys": "พยายามเดิน (กดปุ่มเดินค้างไว้) แต่อยู่ในระยะไม่กี่ก้าวจากจุดเดิมนาน 8 วินาทีขึ้นไป โดยไม่เห็นศัตรู การเฝ้ามุม แคมป์ วางระเบิด และกู้ระเบิดไม่นับ",
   "usesHiddenCopyServer": "ใช้สำเนาเบื้องหลังของเซิร์ฟ “{{name}}”",
   "watchReplay": "ดูในรีเพลย์",
@@ -119,7 +119,7 @@
   "botsFell": "บอทตกตรงไหน",
   "botsGotStuck": "บอทติดตรงไหน",
   "botsWent": "บอทไปไหน",
-  "botsKilledEnemiesPlace": "บอทโดนศัตรูฆ่าตรงไหน แยกตามสถานที่: จุดคอขวดของแมพในแบบที่บอทเล่น สัดส่วนบอกว่าฝั่งไหนเสียมากกว่าตรงนั้น",
+  "botsKilledEnemiesPlace": "บอทโดนศัตรูฆ่าตรงไหน แยกตามจุด: จุดคอขวดของแมพในแบบที่บอทเล่น สัดส่วนบอกว่าฝั่งไหนเสียมากกว่าตรงนั้น",
   "fightsHappen": "ปะทะกันตรงไหน",
   "killsCame": "คิลมาจากตรงไหน",
   "nobodyWent": "ไม่มีใครไปตรงไหน",
@@ -133,7 +133,7 @@
   "worthLook": "ควรดู",
   "navAreas": "จาก {{navAreas}} พื้นที่ nav",
   "noNav": "ไม่มี nav",
-  "middle": "ค่ามัธยฐานจาก {{secsCount}}; {{duration}} ถึง {{duration2}}",
+  "middle": "ค่ากลางจาก {{secsCount}} · {{duration}} ถึง {{duration2}}",
   "roundTime": "รอบ {{round}}: {{duration}}",
   "roundTWin": "รอบ {{round}}: {{duration}}, T ชนะ",
   "roundCtWin": "รอบ {{round}}: {{duration}}, CT ชนะ",
@@ -159,6 +159,6 @@
     "unvisited": "{{map}} มุมบน: ไม่มีใครไปตรงไหน"
   },
   "problems": "ปัญหา",
-  "pluginErrorCount_other": "({{count}} ข้อผิดพลาด):",
+  "pluginErrorCount_other": "(ข้อผิดพลาด {{count}} ข้อ):",
   "secs": "{{sec}} วินาที"
 }

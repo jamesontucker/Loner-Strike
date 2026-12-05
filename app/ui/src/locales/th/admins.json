@@ -136,7 +136,7 @@
     "searchPlayers": "ค้นหาผู้เล่น",
     "playingNow": "กำลังเล่น",
     "banned": "โดนแบน",
-    "also": " · หรือ {{names}}",
+    "also": " · เคยใช้ชื่อ {{names}}",
     "changeRole": "เปลี่ยนบทบาท",
     "giveARole": "ให้บทบาท",
     "banForAWeek": "แบนหนึ่งสัปดาห์",
@@ -228,6 +228,6 @@
   "roleUntil": "{{role}} ถึง {{date}}",
   "expired": "หมดอายุแล้ว",
   "removingName": "กำลังเอา {{name}} ออก…",
-  "nameForRole": "{{name}} เป็น{{role}}",
+  "nameForRole": "{{name}} เป็น {{role}}",
   "unbanningName": "กำลังปลดแบน {{name}}…"
 }

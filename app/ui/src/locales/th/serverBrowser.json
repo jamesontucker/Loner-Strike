@@ -7,7 +7,7 @@
   },
   "serverBrowser": {
     "lookingForGamesOnYour": "กำลังหาเกมในเครือข่ายของคุณ…",
-    "askingTheServers": "กำลังถามเซิร์ฟเวอร์…",
+    "askingTheServers": "กำลังเช็กเซิร์ฟเวอร์…",
     "joining": "กำลังเข้า {{server}}",
     "addedToFavorites": "เพิ่มในรายการโปรดแล้ว",
     "removedFromFavorites": "เอาออกจากรายการโปรดแล้ว",
@@ -54,7 +54,7 @@
   },
   "serverInfo": {
     "couldntReachTheApp": "เชื่อมต่อแอปไม่ได้",
-    "askingTheServer": "กำลังถามเซิร์ฟ…",
+    "askingTheServer": "กำลังเช็กเซิร์ฟ…",
     "serverInfo": "ข้อมูลเซิร์ฟ: {{server}}",
     "address": "ที่อยู่",
     "game": "เกม",
@@ -64,8 +64,8 @@
     "latency": "ปิง",
     "ms": "{{ping}} ms",
     "valveAntiCheat": "Valve Anti-Cheat",
-    "secure": "ปลอดภัย",
-    "notSecure": "ไม่ปลอดภัย",
+    "secure": "เปิดอยู่",
+    "notSecure": "ไม่ได้เปิด",
     "playerName": "ชื่อผู้เล่น",
     "score": "คะแนน",
     "time": "เวลา",
@@ -86,7 +86,7 @@
     "cancel": "ยกเลิก"
   },
   "count_other": "{{count}} เซิร์ฟ",
-  "hidden_other": ", ตัวกรองซ่อนไว้ {{count}}",
+  "hidden_other": ", ซ่อนโดยตัวกรอง {{count}} เซิร์ฟ",
   "games": {
     "conditionZero": "Condition Zero"
   },

@@ -265,7 +265,7 @@ One in the Chamber กระสุนนัดเดียว · Juggernaut จ�
 ## Bot styles (games:botStyle)
 
 Original ดั้งเดิม · Newbie lobby ห้องมือใหม่ · Pub server เซิร์ฟสาธารณะ · Mixed lobby ห้องรวมมิตร ·
-LAN party ปาร์ตี้แลน · Matchmaking แมตช์เมกกิ้ง · Old-timers รุ่นเก๋า · Veterans ขาเก๋า · Locked in โหมดจริงจัง ·
+LAN party ปาร์ตี้แลน · Matchmaking แมตช์เมกกิ้ง · Old-timers รุ่นเดอะ (also the people archetype Old-timer) · Veterans ขาเก๋า · Locked in โหมดจริงจัง ·
 Gods เทพ · Hackers คนใช้โปร. Occasional hacker มีคนใช้โปรบ้างนานๆ ที.
 
 ## Feature names (feature-names.md)
@@ -387,13 +387,36 @@ in game. On / Off เปิด / ปิด. Setting values "5 วินาที
 - hint / map hints (bot hints on a map) ฮินต์ / ฮินต์แมพ; avoid zone โซนหลีกเลี่ยง; preferred route เส้นทางที่ชอบ; duck (hint) ย่อ
 - History & restore ประวัติและกู้คืน; focus mode โหมดโฟกัส; bookmark บุ๊กมาร์ก; view (camera) มุมมอง
 - Repeat (Studio node) วนซ้ำ (ทำซ้ำ is Redo); Quick add เพิ่มด่วน
-- callout place / place name (nav) จุด / ชื่อจุด; reach check ตรวจการเข้าถึง; drop (nav link) ระยะตก; mouse-button placeholder values ปุ่มกลาง/ปุ่มขวา glued without spaces (ลากด้วย{{button}})
+- callout place / place name (nav) จุด / ชื่อจุด; reach check ตรวจการเข้าถึง; drop (nav link) ทางกระโดดลง (ระยะตก reads as fall height); mouse-button placeholder values ปุ่มกลาง/ปุ่มขวา glued without spaces (ลากด้วย{{button}})
 - Map editor: frame (verb, camera) จัดเข้ากล้อง; Content drawer ลิ้นชักเนื้อหา; Mine ของฉัน; seal (cordon) การปิดผนึก / ผนึกสีดำ / ผนึกท้องฟ้า; creature guard ตัวคุมครีเจอร์; mode kit ชุดโหมด; marker มาร์กเกอร์; key set ชุดปุ่มลัด; raw keys คีย์ดิบ; spike (shape) ทรงแหลม; gizmo กิซโม; face sheet ตารางหน้า; Pick (select) เลือก
-- Studio node titles used in studio.json (nodes.json translator please match): Round Started รอบเริ่ม, Player Killed ผู้เล่นถูกฆ่า, Player Spawned ผู้เล่นเกิด, Call X เรียก X, Set Timer by X ตั้งตัวจับเวลา X, Switch on X แยกตาม X, Get X ดึงค่า X, Set X ตั้งค่า X, Make/Break X สร้าง/แยก X, Repeat วนซ้ำ, Countdown นับถอยหลัง; Then N ต่อไป N, Out N ออก N, macro In/Out เข้า/ออก. Left Latin (no glossary title yet): Get Row, For Each Row, Get Cell, Find Marker, Aim Point, Player Command, Top Players, As Creature
-- Studio: library คลัง (My library คลังของฉัน, Starter library คลังเริ่มต้น); My mode โหมดของฉัน; map marker มาร์กเกอร์แมพ; map kit ชุดแมพของโหมด; map advice คำแนะนำแมพ; bone/attachment กระดูก/จุดยึด; lane เลน; interpolation การไล่ค่า; Cost (server) ภาระ; Take care ระวัง; Context Sensitive ตามบริบท; minimap มินิแมพ; trigger volume พื้นที่ทริกเกอร์; objective marker มาร์กเกอร์ภารกิจ; The Quest Giver ผู้ให้ภารกิจ
-- Creatures: stand-in โมเดลแทน; tier ระดับ; enrage คลั่ง; mix ส่วนผสม; lineup รายการเวฟ; pack round รอบฝูง; wind-up การเงื้อ; gonarch โกนาร์ค; infected ผู้ติดเชื้อ; wildlife สัตว์ป่า
+- Studio node titles used in studio.json (nodes.json translator please match): Round Started รอบเริ่ม, Player Killed ผู้เล่นถูกฆ่า, Player Spawned ผู้เล่นเกิด, Call X เรียก X, Set Timer by X ตั้งตัวจับเวลาด้วย X (node titles ตั้งตัวจับเวลาด้วยฟังก์ชัน / ตั้งตัวจับเวลาด้วยอีเวนต์), Switch on X แยกตาม X, Get X อ่านค่า X (same verb as Get Variable อ่านค่าตัวแปร; help texts name the Thai nodes “อ่านค่า” “ตั้งค่า” “เรียก” “บวกเพิ่มในตัวแปร”, never Latin Get/Set/Call), Set X ตั้งค่า X, Make/Break X สร้าง/แยก X, Repeat วนซ้ำ, Countdown นับถอยหลัง; Then N ต่อไป N, Out N ออก N, macro In/Out เข้า/ออก. Left Latin (no glossary title yet): Get Row, For Each Row, Get Cell, Find Marker, Aim Point, Player Command, Top Players, As Creature
+- Studio: library คลัง (My library คลังของฉัน, Starter library คลังเริ่มต้น); My mode โหมดของฉัน; map marker มาร์กเกอร์แมพ; map kit ชุดแมพของโหมด (never คีท, that's the defuse kit); map advice คำแนะนำแมพ; bone กระดูก; attachment kept Latin (จุดยึด is the capture point); lane เลน; interpolation การไล่ค่า; Cost (server) ภาระ; Take care ระวัง; Context Sensitive ตามบริบท; minimap มินิแมพ; trigger volume พื้นที่ทริกเกอร์; objective marker มาร์กเกอร์ภารกิจ; The Quest Giver ผู้ให้ภารกิจ
+- Creatures: stand-in โมเดลแทน; tier ระดับ; enrage คลั่ง; mix (wave enemy mix) ชุดศัตรู; lineup รายการเวฟ; pack round รอบฝูง; wind-up การเงื้อ; gonarch โกนาร์ค; infected ผู้ติดเชื้อ; wildlife สัตว์ป่า
 - Get Variable อ่านค่าตัวแปร · Set Variable ตั้งค่าตัวแปร · Repeat (timer) วนซ้ำ (ทำซ้ำ = Redo) · Countdown นับถอยหลัง
 - Attacker ผู้โจมตี · Killer ผู้ฆ่า · Barricade สิ่งกีดขวาง · supply drop กล่องเสบียง · checkpoint เช็กพอยต์ · wave spawner ตัวปล่อย(เวฟ)
 - pin type Yes/No ใช่/ไม่ใช่
 - Projectile กระสุน (type + titles: ยิงกระสุน, กระสุนโดน) · Velocity ความเร็วเวกเตอร์ · Get Transform อ่านทรานส์ฟอร์ม · Victim เหยื่อ · Item ไอเทม (loot/shop), สมาชิก (arrays)
 - Begin/End Overlap เริ่มทับซ้อน / เลิกทับซ้อน · cooldown คูลดาวน์ · bone กระดูก · attachment kept · semiclip ผู้เล่นเดินทะลุกันได้
+
+## Settled by the validation (2026-12-05)
+
+- Pro (player config preset) สายแข่ง; Pro bots บอทเก่งๆ. Never โปร for "pro": Thai players read โปร as cheats. Ex-clan pro อดีตนักแข่งแคลน; Esports wannabe อยากเป็นนักกีฬาอีสปอร์ต
+- set up / setup (installing Loner-Strike, a game, a server, a service on a server) ติดตั้ง: ติดตั้งเลย, ยังไม่ได้ติดตั้ง, กำลังติดตั้ง…; ตั้งค่า only for settings/configuring. "Set it up like" (new server preset field) stays ตั้งค่าเหมือน
+- "Never" as a setting value: ไม่ + the verb (ไม่หนี, ไม่คลั่ง, ไม่กลับมา, ไม่ซื้อ, ไม่กบฏ, ไม่แตก, ไม่เตะ); rules "bots are never X" = บอทจะไม่ X / บอทไม่ X. ไม่เคย only for the past ("hasn't connected yet", "never left spawn")
+- restart รีสตาร์ท (one spelling, never รีสตาร์ต)
+- mouse drags: right-drag ลากด้วยปุ่มขวา, left-drag ลากด้วยปุ่มซ้าย, middle-drag ลากด้วยปุ่มกลาง (ลากขวา/ลากซ้าย read as "drag rightward/leftward")
+- hints: ฮินต์ everywhere (never คำใบ้ / จุดบอกบอท), counted with รายการ: ฮินต์ {{count}} รายการ
+- callout place / place name: จุด / ชื่อจุด everywhere (doctor, demos, health, server errors), never สถานที่
+- hidden server เซิร์ฟเบื้องหลัง everywhere (never เซิร์ฟเวอร์ที่ซ่อนอยู่)
+- error shape for "X didn't start/stop": เริ่ม X ไม่ได้ / หยุด X ไม่ได้ / รีสตาร์ท X ไม่ได้ ({{reason}})
+- counts: noun + number + classifier ("ปัญหา {{count}} ข้อ", "ไฟล์ {{count}} ไฟล์", "ลิงก์ทางเดียว {{count}} ลิงก์"); "and N more" และอีก {{count}} รายการ (ไฟล์ when they are files)
+- Live: match badge LIVE; connection strip ออนไลน์; auto-updating Discord/status message ข้อความสถานะเรียลไทม์; Live values (debugger) ค่าแบบเรียลไทม์. สด only for broadcasts (HLTV, radio)
+- flagged (GameBanana) แจ้งเตือน / แจ้งว่ามีปัญหา, never ติดธง; flood (spam a server/mode) สแปม
+- Community content ผลงานคอมมูนิตี้ (tab and page)
+- Map doctor in a sentence: always quoted “ตรวจสุขภาพแมพ” (ใช้ “ตรวจสุขภาพแมพ” …)
+- status badges differ from the action: Paused พักเกมอยู่, frozen โดนแช่แข็ง, Stopped หยุดอยู่, Added from a file เพิ่มเองจากไฟล์, Made by you คุณสร้างเอง / Made by me ที่ฉันสร้าง
+- Shuffle (map order) สุ่มลำดับใหม่; Any (filter value) ไม่จำกัด; Valve Anti-Cheat value Secure/Not secure เปิดอยู่/ไม่ได้เปิด
+- Studio pins/titles: Map collection pin Map (Latin); Each (Repeat timer) แต่ละครั้ง (loops keep แต่ละรอบ); Only these on entity nodes เฉพาะตัวเหล่านี้; Key (keyboard, Tell Player To Bind) ปุ่ม; Switch Default pin กรณีอื่น; With (Replace) แทนด้วย; Lit by คนจุดไฟ; Killed by the world ตายเอง (ไม่มีใครฆ่า), "nobody/no team" pin values จะว่าง (ไม่มีใคร / ไม่มีทีม); Bot Nature ลักษณะบอท; Bullet Hit ยิงโดน (Projectile Hit stays กระสุนโดน); Stop Timers หยุดตัวจับเวลาทั้งหมด; Loop Sound (node) เล่นเสียงวนซ้ำ; As X แคสต์เป็น X; Minus (sign flip) กลับเครื่องหมาย; Cross (HUD icon) กาชาด (+); Strobe แสงวูบวาบ (สโตรบ); radio To ส่งถึง; nearest To point / To entity ใกล้จุด / ใกล้เอนทิตี
+- event titles say what happened: ยิงอาวุธแล้ว, รีโหลดแล้ว, ปาระเบิดแล้ว, สลับอาวุธแล้ว, ทิ้งของแล้ว
+- HP stays พลังชีวิต (Studio and columns); world (editor/viewer) stays โลก (บรัชโลก); night vision stays กล้องมองกลางคืน
+

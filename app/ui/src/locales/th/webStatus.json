@@ -34,8 +34,8 @@
     "discord": "Discord",
     "keepsAMessageInA": "อัปเดตข้อความในช่องว่าใครเล่นอยู่ และโพสต์เมื่อมีคนเข้ามาเล่น อย่างมากชั่วโมงละครั้ง ใช้ได้โดยไม่ต้องมีที่อยู่ {{hookHowto}}",
     "setAPublicAddressFor": "ตั้งที่อยู่สาธารณะของเซิร์ฟก่อน ที่ <TabLink>ใครเข้าได้</TabLink> เพื่อให้ข้อความบอกวิธีเข้าเซิร์ฟได้",
-    "liveStatusMessage": "ข้อความสถานะสด",
-    "theChannelForTheLive": "ช่องสำหรับข้อความสด",
+    "liveStatusMessage": "ข้อความสถานะเรียลไทม์",
+    "theChannelForTheLive": "ช่องสำหรับข้อความเรียลไทม์",
     "whenPeopleComeOn": "เมื่อมีคนเข้ามาเล่น",
     "theChannelPeopleChatIn": "ช่องที่คนคุยกัน",
     "address": "ที่อยู่",
@@ -44,7 +44,7 @@
     "howItsReached": "วิธีเข้าถึง",
     "itsOwnHttpsCaddy": "HTTPS ของตัวเอง (Caddy)",
     "cloudflareTunnel": "Cloudflare Tunnel",
-    "cloudflareCarriesTheAddressTo": "Cloudflare ส่งที่อยู่ไปถึงเซิร์ฟผ่านทันเนล จึงไม่ต้องเปิดพอร์ต",
+    "cloudflareCarriesTheAddressTo": "Cloudflare ส่งการเชื่อมต่อของที่อยู่นี้มาถึงเซิร์ฟผ่านทันเนล จึงไม่ต้องเปิดพอร์ต",
     "theServerAnswersOnIts": "เซิร์ฟตอบเองพร้อมใบรับรอง HTTPS ฟรี เปิดพอร์ต TCP 80 และ 443",
     "theAppOpensTcp80": "แอปจะเปิด TCP 80 และ 443 บนเครื่อง ถ้าผู้ให้บริการมีไฟร์วอลล์ของตัวเอง (เช่น Cloud Firewall ของ Hetzner) ให้อนุญาต TCP 80 และ 443 ที่นั่นด้วย Caddy จะได้ใบรับรองเองเมื่อชื่อชี้มาที่เซิร์ฟแล้ว",
     "usingTheCloudflareTunnelAlready": "ใช้ Cloudflare Tunnel ที่มีอยู่แล้วบนเครื่องนี้",
@@ -59,10 +59,10 @@
     "pasteTheToken": "วางโทเค็น",
     "playersGetMissingMapsSounds": "ผู้เล่นได้แมพ เสียง และโมเดลที่ขาดจากที่นี่ในไม่กี่วินาที แทนที่จะโหลดช้าๆ จากเกม ตั้งที่อยู่ดาวน์โหลดของเซิร์ฟให้เอง",
     "playersGetMissingMapsSounds2": "ผู้เล่นได้แมพ เสียง และโมเดลที่ขาดในไม่กี่วินาที แทนที่จะโหลดช้าๆ จากเกม ใส่ที่อยู่ด้านบนก่อน",
-    "sitesThatMayShowIt": "เว็บไซต์ที่แสดงได้ (ไม่ใส่ก็ได้)",
-    "yourSitesAddressBrowsersOnly": "ที่อยู่เว็บไซต์ของคุณ เบราว์เซอร์จะให้เฉพาะเว็บเหล่านี้อ่านสถานะสดของเซิร์ฟ บรรทัดละหนึ่งเว็บ",
+    "sitesThatMayShowIt": "เว็บไซต์ที่อนุญาตให้แสดง (ไม่ใส่ก็ได้)",
+    "yourSitesAddressBrowsersOnly": "ที่อยู่เว็บไซต์ของคุณ เบราว์เซอร์จะให้เฉพาะเว็บเหล่านี้อ่านสถานะเรียลไทม์ของเซิร์ฟ บรรทัดละหนึ่งเว็บ",
     "enterAnAddressAboveFirst": "ใส่ที่อยู่ด้านบนก่อน",
-    "sitesThatMayShowIt2": "เว็บไซต์ที่แสดงได้",
+    "sitesThatMayShowIt2": "เว็บไซต์ที่อนุญาตให้แสดง",
     "onlyForShowingTheServers": "ใช้แค่สำหรับแสดงชื่อเซิร์ฟ แมพ และผู้เล่นบนเว็บของคุณเอง เว้นว่างไว้ถ้าไม่มีเว็บ",
     "visitCounterCountsEachVisit": "ตัวนับผู้เข้าชม<span>นับทุกการเข้าชมเว็บของคุณ ไม่เก็บที่อยู่และไม่ใช้คุกกี้ ต้องมีเว็บไซต์ด้านบน</span>",
     "visitCounter": "ตัวนับผู้เข้าชม",
@@ -73,8 +73,8 @@
     "settingUpTheService": "กำลังติดตั้งเซอร์วิส…",
     "unsavedChanges": "มีการเปลี่ยนแปลงที่ยังไม่บันทึก",
     "settingUpInstalls": "ครั้งแรกอาจใช้เวลาหนึ่งถึงสองนาที ระหว่างติดตั้ง {{name}}",
-    "playingOn": "{{name}}, เล่นอยู่ {{players}} จาก {{max_players}} คน บน {{map}}",
-    "playingOnBots_other": "{{name}}, เล่นอยู่ {{players}} จาก {{max_players}} คน บน {{map}} (บอท {{count}} ตัว)",
+    "playingOn": "{{name}}, เล่นอยู่ {{players}}/{{max_players}} คน ในแมพ {{map}}",
+    "playingOnBots_other": "{{name}}, เล่นอยู่ {{players}}/{{max_players}} คน ในแมพ {{map}} (บอท {{count}} ตัว)",
     "yourAddress": "ที่อยู่ของคุณ",
     "running": "ทำงานอยู่",
     "off": "ปิดอยู่",
@@ -107,7 +107,7 @@
   "health": {
     "sharedControl": "ควบคุมร่วมกัน",
     "fastDownloads": "ดาวน์โหลดเร็ว",
-    "discordLiveMessage": "ข้อความสดใน Discord",
+    "discordLiveMessage": "ข้อความเรียลไทม์ใน Discord",
     "discordPosts": "โพสต์ใน Discord",
     "checkingTheRestFromOutside": "กำลังตรวจส่วนที่เหลือจากภายนอก…",
     "working": "ใช้งานได้",
@@ -128,12 +128,12 @@
   },
   "secretShow": {
     "token": "แสดงโทเค็นทันเนล",
-    "live": "แสดงข้อความสถานะสด",
+    "live": "แสดงข้อความสถานะเรียลไทม์",
     "busy": "แสดง “เมื่อมีคนเข้ามาเล่น”"
   },
   "secretHide": {
     "token": "ซ่อนโทเค็นทันเนล",
-    "live": "ซ่อนข้อความสถานะสด",
+    "live": "ซ่อนข้อความสถานะเรียลไทม์",
     "busy": "ซ่อน “เมื่อมีคนเข้ามาเล่น”"
   }
 }

@@ -52,7 +52,7 @@
   "renameNote": "เปลี่ยนชื่อเป็น {{safeName}}",
   "renamed": "เปลี่ยนชื่อแล้ว",
   "renaming": "กำลังเปลี่ยนชื่อ…",
-  "searchNameMapPlace": "ค้นหาตามชื่อ แมพ หรือสถานที่",
+  "searchNameMapPlace": "ค้นหาตามชื่อ แมพ หรือจุด",
   "searchDemos": "ค้นหาเดโม",
   "server": "เซิร์ฟเวอร์",
   "show": "แสดง {{name}} ใน {{FOLDER}}",
