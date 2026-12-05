@@ -1,0 +1,187 @@
+{
+  "sections": "מקטעים",
+  "section": {
+    "play": "משחק",
+    "bots": "בוטים",
+    "match": "חוקים",
+    "fun": "אפקטים",
+    "addons": "תוספים",
+    "extras": "סבב ותוספות",
+    "players": "שחקנים",
+    "community": "ניהול שחקנים",
+    "stats": "סטטיסטיקות",
+    "admins": "אדמינים",
+    "welcome": "מסך פתיחה",
+    "friends": "משחק עם חברים",
+    "browser": "חיפוש שרתים",
+    "maps": "מפות",
+    "mods": "מודים",
+    "skins": "סקינים ומודלים",
+    "sounds": "סאונדים",
+    "more": "עוד תוכן",
+    "servers": "שרתים",
+    "tools": "כלים",
+    "settings": "הגדרות"
+  },
+  "group": {
+    "game": "משחק",
+    "people": "אנשים",
+    "online": "אונליין",
+    "library": "הספרייה שלי",
+    "hosting": "אירוח",
+    "tools": "כלים",
+    "app": "אפליקציה"
+  },
+  "beta": "בטא",
+  "funTitle": "כיף ואפקטים",
+  "needsHostedGame": "דורש משחק שמתארח אצלך",
+  "needsGame": "דורש משחק",
+  "yourGame": "המשחק שלך",
+  "gameSwitch": {
+    "back": "חזרה למשחק שלך",
+    "backThenSwitch": "חזרה למשחק שלך ואז מעבר ל־{{game}}"
+  },
+  "mine": {
+    "head": "המשחק שלי",
+    "title": "הדפים האלה שייכים למשחק שלך, לא ל־{{server}}",
+    "titleGame": "הדפים האלה שייכים למשחק שלך ({{game}}), לא ל־{{server}}",
+    "theServer": "השרת"
+  },
+  "switchGame": {
+    "unsaved": "להחליף משחק בלי לשמור את השינויים?",
+    "ok": "החלפה",
+    "whileOpen": "לעבור ל־{{game}}? המשחק הפתוח ממשיך לרוץ, אבל האפליקציה תציג את {{game}} עד שחוזרים אליו.",
+    "busy": "מעבר ל־{{game}}…"
+  },
+  "leave": {
+    "unsaved": "לצאת בלי לשמור את השינויים?",
+    "ok": "יציאה"
+  },
+  "update": {
+    "checkFailed": "לא ניתן לבדוק עדכונים.",
+    "outInstall": "Loner-Strike {{version}} יצאה. אפשר להתקין אותה מ\"הגדרות\".",
+    "latest": "יש לך את הגרסה האחרונה.",
+    "checking": "בדיקת עדכונים…",
+    "didntInstall": "העדכון לא הותקן.",
+    "installedRestarting": "הותקן. הפעלה מחדש…",
+    "installingVersion": "התקנת Loner-Strike {{version}}…",
+    "out": "Loner-Strike {{version}} יצאה",
+    "details": "פרטים",
+    "install": "התקנה",
+    "restarting": "הפעלה מחדש…",
+    "installing": "התקנה…",
+    "hide": "הסתרה עד העדכון הבא"
+  },
+  "attention": {
+    "servers": "{{n}} לבדיקה: שרתים עם עדכונים ממתינים, שלא עונים, שנעצרו בגלל קריסה, שההתקנה שלהם לא הסתיימה או שמחכים להפעלה מחדש",
+    "mods": "{{n}} לעדכון: חלקים של Loner-Strike עם עדכונים ממתינים",
+    "community": "{{n}} לקריאה: דיווחים על שחקנים שאף אחד עוד לא בדק",
+    "settings": "{{n}} עדכון ל־Loner-Strike"
+  },
+  "splash": {
+    "signedOut": "אין התחברות",
+    "notAnswering": "Loner-Strike לא עונה",
+    "serverDidntStart": "השרת של האפליקציה עצמה לא עלה. יש להפעיל מחדש את Loner-Strike.",
+    "cantReachComputer": "אין חיבור למחשב שלך. כדאי לבדוק שהוא דולק ומחובר לאותה רשת Wi-Fi כמו הטלפון.",
+    "loading": "טעינה…",
+    "cantReach": "אין חיבור ל־Loner-Strike"
+  },
+  "phoneSetup": {
+    "title": "סיום ההתקנה במחשב",
+    "text": "Loner-Strike עוד לא מותקנת. צריך לפתוח אותה במחשב שעליו המשחק, להשלים שם את ההתקנה, והדף הזה יתמלא.",
+    "checkAgain": "בדיקה חוזרת",
+    "useAnyway": "להשתמש בכל זאת"
+  },
+  "foot": {
+    "website": "אתר",
+    "docs": "תיעוד",
+    "madeBy": "נוצר על ידי <link>nanoshrine</link>"
+  },
+  "more": {
+    "tab": "עוד",
+    "toLookAt": "{{n}} לבדיקה",
+    "sheet": "מקטעים נוספים",
+    "mine": "אלה פותחים את המשחק שלך, לא את {{server}}."
+  },
+  "serverState": {
+    "unreachable": "אין חיבור",
+    "running": "פועל",
+    "settingUp": "בהתקנה",
+    "failed": "לא הושלם",
+    "crashed": "קרס",
+    "stopped": "עצור"
+  },
+  "servers": {
+    "all": "כל השרתים",
+    "allCount": "כל השרתים ({{n}})",
+    "shared": "משותפים",
+    "sharedWithYou": "משותף איתך",
+    "admin": "אדמין",
+    "moderator": "מודרטור",
+    "new": "שרת חדש"
+  },
+  "tools": {
+    "overview": "סקירה",
+    "updatesReady_one": "עדכון אחד מוכן",
+    "updatesReady_two": "{{count}} עדכונים מוכנים",
+    "updatesReady_other": "{{count}} עדכונים מוכנים",
+    "communityUpdatesReady_one": "עדכון קהילה אחד מוכן",
+    "communityUpdatesReady_two": "{{count}} עדכוני קהילה מוכנים",
+    "communityUpdatesReady_other": "{{count}} עדכוני קהילה מוכנים"
+  },
+  "working": {
+    "more": "(+{{n}} נוספים)"
+  },
+  "strip": {
+    "cantReach": "אין חיבור",
+    "notHosting": "לא מארח",
+    "notRunning": "לא פועל",
+    "players_one": "{{n}}/{{max}} שחקנים",
+    "players_two": "{{n}}/{{max}} שחקנים",
+    "players_other": "{{n}}/{{max}} שחקנים",
+    "bots_one": "(בוט אחד)",
+    "bots_two": "({{count}} בוטים)",
+    "bots_other": "({{count}} בוטים)",
+    "left": "נותרו {{time}}",
+    "next": "הבאה: {{map}}",
+    "paused": "מושהה",
+    "recording": "בהקלטה",
+    "scoreRounds": "סיבובים שנוצחו: T {{t}}, CT {{ct}}",
+    "scoreKills": "הריגות: T {{t}}, CT {{ct}}",
+    "scoreKillsByTeam": "הריגות לפי קבוצה: T {{t}}, CT {{ct}}",
+    "rounds": "סיבובים",
+    "kills": "הריגות",
+    "updating": "עדכון…",
+    "healthTab": "לשונית \"תקינות\" שלו",
+    "updateWaiting": "עדכון ממתין",
+    "reconnecting": "התחברות מחדש…",
+    "live": "בשידור חי"
+  },
+  "uptime": {
+    "justStarted": "הרגע עלה",
+    "min": "פועל {{m}} דק'",
+    "hours": "פועל {{h}} שע' {{m}} דק'",
+    "days": "פועל {{d}} ימים {{h}} שע'"
+  },
+  "where": {
+    "server": "שרת: <b>{{name}}</b>",
+    "sharedAdmin": "משותף איתך כאדמין",
+    "sharedModerator": "משותף איתך כמודרטור",
+    "back": "חזרה למשחק שלי",
+    "yourGame": "המשחק שלך"
+  },
+  "waiting": {
+    "gameOpenComputer": "זה עובד במשחק שמתארח אצלך. {{game}} פתוח, אבל לא מארח משחק: אפשר להתחיל משחק מהתפריט \"New Game\" שלו, או לבחור משחק בדף \"משחק\" ו־Loner-Strike תפעיל אותו מחדש.",
+    "gameOpenPhone": "זה עובד במשחק שמתארח אצלך. {{game}} פתוח, אבל לא מארח משחק: אפשר להתחיל משחק מהתפריט \"New Game\" שלו, או לסגור אותו במחשב ולהתחיל משחק מדף \"משחק\".",
+    "start": "זה עובד במשחק שמתארח אצלך. אפשר להתחיל משחק מדף \"משחק\", והדף הזה יתמלא.",
+    "goToPlay": "מעבר ל\"משחק\"",
+    "startGame": "התחלת משחק",
+    "notSetUp": "Loner-Strike עוד לא מותקנת על המשחק הזה, אז אין כאן מה לשלוט בו.",
+    "setUp": "להתקין"
+  },
+  "homeHint": {
+    "ios": "אפשר לשים את Loner-Strike במסך הבית: ללחוץ על <b>שיתוף</b> ואז על <b>הוספה למסך הבית</b>. היא תיפתח כמו אפליקציה.",
+    "android": "אפשר לשים את Loner-Strike במסך הבית: ללחוץ על <b>⋮</b> ואז על <b>הוספה למסך הבית</b>.",
+    "gotIt": "הבנתי"
+  }
+}
