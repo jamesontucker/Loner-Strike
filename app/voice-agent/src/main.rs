@@ -10,9 +10,14 @@
 //!
 //! With --intent, each line is also given to ls-intent (the small model that turns loosely worded
 //! lines into the commands the bots know); its answer is used when it's one of those.
+//!
+//! `ls-voice --mic ...` is Play voice instead: the host's own microphone, for a game hosted from
+//! the game itself (mic.rs).
 
 mod clean;
 mod game;
+mod mic;
+mod segment;
 mod steam;
 
 use std::collections::{HashMap, HashSet};
@@ -73,13 +78,28 @@ struct Talk {
     last: Instant,
 }
 
-/// A finished line, waiting to be heard.
-struct Clip {
-    userid: u32,
-    packets: Vec<Vec<u8>>,
+/// A finished line, waiting to be heard: who said it ("<userid>", or "host" for Play voice,
+/// which the plugin turns into the host's userid) and the sound.
+pub(crate) struct Clip {
+    pub who: String,
+    pub sound: Sound,
+}
+
+pub(crate) enum Sound {
+    /// a player's voice packets from the server
+    Packets(Vec<Vec<u8>>),
+    /// the host's microphone, already 16 kHz mono
+    Pcm16k(Vec<f32>),
 }
 
 fn main() {
+    let v: Vec<String> = std::env::args().collect();
+    match v.get(1).map(String::as_str) {
+        Some("--mic") => return mic::run(&v[2..]),
+        Some("--mic-test") => return mic::test(&v[2..]),
+        Some("--list-mics") => return mic::list(),
+        _ => {}
+    }
     let a = args();
     // (the password file only says where the server's data folder is: requests go through files
     // there, not RCON, so its password never lands in the server's console log; game.rs)
@@ -100,7 +120,7 @@ fn main() {
     let (tx, rx) = mpsc::channel::<Clip>();
     let (model, threads, data) = (a.model.clone(), a.threads, a.rcon_password_file.clone());
     let intent = (!a.intent.is_empty() && !a.intent_model.is_empty()).then(|| (a.intent.clone(), a.intent_model.clone()));
-    let worker = thread::spawn(move || hear(rx, &model, threads, game::Game::beside(std::path::Path::new(&data)), intent));
+    let worker = thread::spawn(move || hear(rx, &model, threads, game::Game::beside(std::path::Path::new(&data)), intent, false));
 
     let console = game::Game::beside(std::path::Path::new(&a.rcon_password_file));
     let mut told = Instant::now() - Duration::from_secs(3600);
@@ -158,7 +178,7 @@ fn main() {
             .collect();
         for userid in done {
             if let Some(t) = talking.remove(&userid) {
-                if t.packets.len() >= FEWEST && tx.send(Clip { userid, packets: t.packets }).is_err() {
+                if t.packets.len() >= FEWEST && tx.send(Clip { who: userid.to_string(), sound: Sound::Packets(t.packets) }).is_err() {
                     eprintln!("ls-voice: the hearing stopped");
                     let _ = worker.join();
                     std::process::exit(1);
@@ -222,8 +242,8 @@ impl Drop for Intent {
     }
 }
 
-/// Lines in, text out to the bots.
-fn hear(rx: mpsc::Receiver<Clip>, model: &str, threads: i32, console: game::Game, intent: Option<(String, String)>) {
+/// Lines in, text out to the bots. `app`: Play voice, telling the app what's going on (mic.rs).
+pub(crate) fn hear(rx: mpsc::Receiver<Clip>, model: &str, threads: i32, console: game::Game, intent: Option<(String, String)>, app: bool) {
     let mut understanding = intent.as_ref().and_then(|(p, m)| Intent::start(p, m, threads));
     whisper_rs::install_logging_hooks();
     let ctx = match whisper_rs::WhisperContext::new_with_params(model, whisper_rs::WhisperContextParameters::default()) {
@@ -240,6 +260,9 @@ fn hear(rx: mpsc::Receiver<Clip>, model: &str, threads: i32, console: game::Game
             std::process::exit(1);
         }
     };
+    if app {
+        println!("@ready");
+    }
     // who's on the server (bot names, the map), looked up now and then
     let mut names: Vec<String> = Vec::new();
     let mut map = String::new();
@@ -247,18 +270,28 @@ fn hear(rx: mpsc::Receiver<Clip>, model: &str, threads: i32, console: game::Game
     let mut undecoded = 0;
     for clip in rx {
         let t0 = Instant::now();
-        let pcm = steam::decode(&clip.packets);
-        let rate = steam::rate(&clip.packets);
-        if pcm.len() < rate as usize / 4 {
-            // (said the first few times: voice arriving that never turns into sound is a format problem)
-            if undecoded < 3 && pcm.len() < rate as usize / 50 {
-                undecoded += 1;
-                eprintln!("ls-voice: #{}: {} voice packets that didn't decode (not the Steam/Opus voice it knows?)", clip.userid, clip.packets.len());
+        let (audio, dumped) = match clip.sound {
+            Sound::Pcm16k(a) => {
+                let s16: Vec<i16> = a.iter().map(|x| (x.clamp(-1.0, 1.0) * 32767.0) as i16).collect();
+                let dumped = dump_clip(&s16, 16000, &a);
+                (a, dumped)
             }
-            continue;
-        }
-        let audio = steam::to_16k(&pcm, rate);
-        let dumped = dump_clip(&pcm, rate, &audio);
+            Sound::Packets(packets) => {
+                let pcm = steam::decode(&packets);
+                let rate = steam::rate(&packets);
+                if pcm.len() < rate as usize / 4 {
+                    // (said the first few times: voice arriving that never turns into sound is a format problem)
+                    if undecoded < 3 && pcm.len() < rate as usize / 50 {
+                        undecoded += 1;
+                        eprintln!("ls-voice: #{}: {} voice packets that didn't decode (not the Steam/Opus voice it knows?)", clip.who, packets.len());
+                    }
+                    continue;
+                }
+                let audio = steam::to_16k(&pcm, rate);
+                let dumped = dump_clip(&pcm, rate, &audio);
+                (audio, dumped)
+            }
+        };
         if looked.elapsed() > Duration::from_secs(10) {
             let (bots, m) = console.status().unwrap_or_default();
             names = clean::name_parts(&bots);
@@ -315,7 +348,7 @@ fn hear(rx: mpsc::Receiver<Clip>, model: &str, threads: i32, console: game::Game
         }
         let raw = line.clone();
         let line = clean::with_intent(&line, answer.as_deref(), &names);
-        println!("ls-voice: #{} ({:.1}s of talk, heard in {} ms): {}", clip.userid, audio.len() as f32 / 16000.0, t0.elapsed().as_millis(), line);
+        println!("ls-voice: #{} ({:.1}s of talk, heard in {} ms): {}", clip.who, audio.len() as f32 / 16000.0, t0.elapsed().as_millis(), line);
         // (LS_VOICE_DUMP set: Whisper's own words too, and where the sound went, when the
         // understanding model changed them)
         if let Some(d) = &dumped {
@@ -323,7 +356,10 @@ fn hear(rx: mpsc::Receiver<Clip>, model: &str, threads: i32, console: game::Game
         } else if raw != line {
             println!("ls-voice:   whisper heard: {:?}", raw);
         }
-        console.send(&format!("ask {} {}", clip.userid, line));
+        console.send(&format!("ask {} {}", clip.who, line));
+        if app {
+            println!("@heard {line}");
+        }
     }
 }
 

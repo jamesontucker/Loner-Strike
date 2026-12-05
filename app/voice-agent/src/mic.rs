@@ -1,0 +1,438 @@
+//! Play voice: the host's own microphone, for a game hosted from Play (the game's own listen
+//! server has no voice feed: that's in Loner-Strike's server engine only).
+//!
+//!   ls-voice --mic --data <game's data/gamemodes folder> --model <ggml model> [--listen always|ptt]
+//!            [--device <microphone name>] [--threads <n>] [--intent <ls-intent> --intent-model <gguf>]
+//!            [--wav <file>]
+//!   ls-voice --mic-test [--device <name>]     the level only, for the settings' meter
+//!   ls-voice --list-mics                      the microphones, one per line ("*" before the default)
+//!
+//! The app starts it while Play hosts a map with voice on, and ends it by closing its stdin
+//! (so it also ends when the app does, however that happens). Lines for the app on stdout:
+//!   @mic <name>    the microphone it opened        @ready        the model is loaded
+//!   @level <0..1>  ten times a second              @talk 1|0     a line is being heard, or not
+//!   @ptt 1|0       the push-to-talk key            @heard <line> what went to the bots
+//!   @error <text>  why it can't listen
+//! Everything else is its log.
+//!
+//! Lines go to the game the same way as from a server's voice: files in the data folder's
+//! lsvoice/ that gm_extras reads five times a second ("ask host <words>": the plugin puts in the
+//! host's userid). Push to talk comes back the same way: the host's voice key runs `ls_ptt 1` /
+//! `ls_ptt 0` (an alias the app writes into userconfig.cfg), and gm_extras writes lsvoice/ptt.txt.
+//!
+//! --wav reads a recording in place of the microphone, in real time (the end-to-end test hook);
+//! with --listen ptt the key is still read from ptt.txt.
+
+use crate::segment::{self, Mode, Segmenter, FRAME};
+use crate::{game, Clip, Sound};
+use std::io::BufRead;
+use std::path::{Path, PathBuf};
+use std::sync::mpsc;
+use std::time::{Duration, Instant};
+
+pub struct Args {
+    pub data: String,
+    pub model: String,
+    pub mode: Mode,
+    pub device: String,
+    pub threads: i32,
+    pub intent: String,
+    pub intent_model: String,
+    pub wav: String,
+}
+
+pub fn parse(v: &[String]) -> Result<Args, String> {
+    let mut a = Args { data: String::new(), model: String::new(), mode: Mode::Always, device: String::new(), threads: 2, intent: String::new(), intent_model: String::new(), wav: String::new() };
+    let mut i = 0;
+    while i < v.len() {
+        let val = v.get(i + 1).cloned().ok_or_else(|| format!("{} needs a value", v[i]))?;
+        match v[i].as_str() {
+            "--data" => a.data = val,
+            "--model" => a.model = val,
+            "--listen" => {
+                a.mode = match val.as_str() {
+                    "always" => Mode::Always,
+                    "ptt" => Mode::PushToTalk,
+                    _ => return Err(format!("--listen is always or ptt, not {val}")),
+                }
+            }
+            "--device" => a.device = val,
+            "--threads" => a.threads = val.parse().unwrap_or(2),
+            "--intent" => a.intent = val,
+            "--intent-model" => a.intent_model = val,
+            "--wav" => a.wav = val,
+            other => return Err(format!("unknown option {other}")),
+        }
+        i += 2;
+    }
+    Ok(a)
+}
+
+/// The push-to-talk key as the plugin last wrote it (lsvoice/ptt.txt: "1" or "0"). None while
+/// the file isn't there (between the plugin's delete and rename): no change.
+pub fn read_ptt(dir: &Path) -> Option<bool> {
+    let t = std::fs::read_to_string(dir.join("ptt.txt")).ok()?;
+    match t.trim() {
+        "1" => Some(true),
+        "0" => Some(false),
+        _ => None,
+    }
+}
+
+/// The app closed its end: time to go (the microphone is never left open behind it).
+fn end_with_stdin() {
+    std::thread::spawn(|| {
+        let stdin = std::io::stdin();
+        let mut line = String::new();
+        while let Ok(n) = stdin.lock().read_line(&mut line) {
+            if n == 0 {
+                break;
+            }
+            line.clear();
+        }
+        std::process::exit(0);
+    });
+}
+
+/// Sound from somewhere, a piece at a time, mono at its own rate.
+enum Input {
+    #[cfg(any(windows, target_os = "macos"))]
+    Mic { _stream: cpal::Stream, rx: mpsc::Receiver<Vec<f32>> },
+    Wav { samples: Vec<f32>, at: usize, started: Instant },
+}
+
+impl Input {
+    /// The next pieces (waits up to 20 ms for the microphone).
+    fn next(&mut self, rate: u32) -> Result<Vec<f32>, String> {
+        match self {
+            #[cfg(any(windows, target_os = "macos"))]
+            Input::Mic { rx, .. } => match rx.recv_timeout(Duration::from_millis(20)) {
+                Ok(v) => Ok(v),
+                Err(mpsc::RecvTimeoutError::Timeout) => Ok(Vec::new()),
+                Err(mpsc::RecvTimeoutError::Disconnected) => Err("the microphone stopped".into()),
+            },
+            Input::Wav { samples, at, started, .. } => {
+                std::thread::sleep(Duration::from_millis(10));
+                // in real time, then quiet (so the last line gets its pause)
+                let due = (started.elapsed().as_secs_f64() * rate as f64) as usize;
+                let mut out = Vec::new();
+                while *at < due {
+                    out.push(samples.get(*at).copied().unwrap_or(0.0));
+                    *at += 1;
+                }
+                Ok(out)
+            }
+        }
+    }
+}
+
+#[cfg(any(windows, target_os = "macos"))]
+fn open_mic(name: &str) -> Result<(Input, u32, String), String> {
+    use cpal::traits::{DeviceTrait, HostTrait, StreamTrait};
+    let host = cpal::default_host();
+    let device = if name.is_empty() {
+        None
+    } else {
+        host.input_devices().ok().and_then(|mut l| l.find(|d| d.name().is_ok_and(|n| n == name)))
+    };
+    // (a microphone that's gone: the default one, said in @mic)
+    let device = device.or_else(|| host.default_input_device()).ok_or("no microphone found")?;
+    let dev_name = device.name().unwrap_or_else(|_| "microphone".into());
+    let config = device.default_input_config().map_err(|e| format!("the microphone can't be opened ({e})"))?;
+    let rate = config.sample_rate().0;
+    let channels = config.channels() as usize;
+    let (tx, rx) = mpsc::sync_channel::<Vec<f32>>(256);
+    let err = |e: cpal::StreamError| eprintln!("ls-voice: microphone: {e}");
+    let cfg: cpal::StreamConfig = config.clone().into();
+    // (never blocks the audio thread: a piece is dropped if the reader falls behind)
+    let stream = match config.sample_format() {
+        cpal::SampleFormat::F32 => device.build_input_stream(&cfg, move |d: &[f32], _: &_| drop(tx.try_send(segment::mono(d, channels))), err, None),
+        cpal::SampleFormat::I16 => device.build_input_stream(
+            &cfg,
+            move |d: &[i16], _: &_| {
+                let f: Vec<f32> = d.iter().map(|s| *s as f32 / 32768.0).collect();
+                drop(tx.try_send(segment::mono(&f, channels)))
+            },
+            err,
+            None,
+        ),
+        cpal::SampleFormat::U16 => device.build_input_stream(
+            &cfg,
+            move |d: &[u16], _: &_| {
+                let f: Vec<f32> = d.iter().map(|s| (*s as f32 - 32768.0) / 32768.0).collect();
+                drop(tx.try_send(segment::mono(&f, channels)))
+            },
+            err,
+            None,
+        ),
+        cpal::SampleFormat::I32 => device.build_input_stream(
+            &cfg,
+            move |d: &[i32], _: &_| {
+                let f: Vec<f32> = d.iter().map(|s| *s as f32 / 2_147_483_648.0).collect();
+                drop(tx.try_send(segment::mono(&f, channels)))
+            },
+            err,
+            None,
+        ),
+        other => return Err(format!("the microphone's format ({other:?}) isn't supported")),
+    }
+    .map_err(|e| format!("the microphone can't be opened ({e})"))?;
+    stream.play().map_err(|e| format!("the microphone can't be started ({e})"))?;
+    Ok((Input::Mic { _stream: stream, rx }, rate, dev_name))
+}
+
+#[cfg(not(any(windows, target_os = "macos")))]
+fn open_mic(_: &str) -> Result<(Input, u32, String), String> {
+    Err("listening to a microphone isn't in this build (Windows and Mac only)".into())
+}
+
+fn open(a_device: &str, wav: &str) -> Result<(Input, u32, String), String> {
+    if wav.is_empty() {
+        return open_mic(a_device);
+    }
+    let bytes = std::fs::read(wav).map_err(|e| format!("can't read {wav}: {e}"))?;
+    let (samples, rate) = segment::read_wav(&bytes).ok_or_else(|| format!("{wav} isn't a 16-bit or float WAV file"))?;
+    let name = format!("recording {}", Path::new(wav).file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default());
+    Ok((Input::Wav { samples, at: 0, started: Instant::now() }, rate, name))
+}
+
+pub fn list() {
+    #[cfg(any(windows, target_os = "macos"))]
+    {
+        use cpal::traits::{DeviceTrait, HostTrait};
+        let host = cpal::default_host();
+        let default = host.default_input_device().and_then(|d| d.name().ok());
+        for d in host.input_devices().into_iter().flatten() {
+            if let Ok(n) = d.name() {
+                println!("{}{}", if Some(&n) == default.as_ref() { "*" } else { " " }, n);
+            }
+        }
+    }
+}
+
+/// Cuts the input into 20 ms frames at 16 kHz, with the level said ten times a second.
+struct Frames {
+    rs: segment::Resampler,
+    buf: Vec<f32>,
+    peak: f32,
+    said: Instant,
+    /// the loudest it's been (all quiet for seconds: a Mac that wasn't allowed the microphone)
+    loudest: f32,
+    since: Instant,
+}
+
+impl Frames {
+    fn new(rate: u32) -> Frames {
+        Frames { rs: segment::Resampler::new(rate), buf: Vec::new(), peak: -100.0, said: Instant::now(), loudest: -100.0, since: Instant::now() }
+    }
+
+    fn push(&mut self, piece: &[f32]) -> Vec<Vec<f32>> {
+        let mut out16 = Vec::new();
+        self.rs.push(piece, &mut out16);
+        self.buf.extend(out16);
+        let mut frames = Vec::new();
+        while self.buf.len() >= FRAME {
+            let f: Vec<f32> = self.buf.drain(..FRAME).collect();
+            let db = segment::frame_db(&f);
+            self.peak = self.peak.max(db);
+            self.loudest = self.loudest.max(db);
+            frames.push(f);
+        }
+        if self.said.elapsed() >= Duration::from_millis(100) {
+            println!("@level {:.2}", segment::meter(self.peak));
+            self.peak = -100.0;
+            self.said = Instant::now();
+        }
+        frames
+    }
+
+    /// Nothing at all for 4 s (exact zeros): the system isn't letting this program hear.
+    fn silent(&self) -> bool {
+        self.loudest <= -99.0 && self.since.elapsed() > Duration::from_secs(4)
+    }
+}
+
+/// The meter alone (the settings page, before voice is on).
+pub fn test(v: &[String]) {
+    end_with_stdin();
+    let device = v.iter().position(|x| x == "--device").and_then(|i| v.get(i + 1)).cloned().unwrap_or_default();
+    let (mut input, rate, name) = match open(&device, "") {
+        Ok(x) => x,
+        Err(e) => {
+            println!("@error {e}");
+            std::process::exit(1);
+        }
+    };
+    println!("@mic {name}");
+    let mut frames = Frames::new(rate);
+    let mut warned = false;
+    loop {
+        match input.next(rate) {
+            Ok(p) => {
+                frames.push(&p);
+            }
+            Err(e) => {
+                println!("@error {e}");
+                std::process::exit(1);
+            }
+        }
+        if !warned && frames.silent() {
+            warned = true;
+            println!("@error silent");
+        }
+    }
+}
+
+pub fn run(v: &[String]) {
+    let a = match parse(v) {
+        Ok(a) if !a.data.is_empty() && !a.model.is_empty() => a,
+        Ok(_) => {
+            eprintln!("ls-voice --mic --data <game's data/gamemodes folder> --model <ggml model> [--listen always|ptt] [--device <name>]");
+            std::process::exit(2);
+        }
+        Err(e) => {
+            eprintln!("ls-voice: {e}");
+            std::process::exit(2);
+        }
+    };
+    end_with_stdin();
+    let data = PathBuf::from(&a.data);
+    let console = game::Game::in_dir(&data);
+    let vdir = data.join("lsvoice");
+    // (a key left down by a game that closed while it was held)
+    let _ = std::fs::remove_file(vdir.join("ptt.txt"));
+    let (mut input, rate, name) = match open(&a.device, &a.wav) {
+        Ok(x) => x,
+        Err(e) => {
+            println!("@error {e}");
+            std::process::exit(1);
+        }
+    };
+    println!("@mic {name}");
+    println!("ls-voice: listening to {name} ({} Hz), {}", rate, if a.mode == Mode::Always { "always on" } else { "push to talk" });
+
+    let (tx, rx) = mpsc::channel::<Clip>();
+    let intent = (!a.intent.is_empty() && !a.intent_model.is_empty()).then(|| (a.intent.clone(), a.intent_model.clone()));
+    let (model, threads) = (a.model.clone(), a.threads);
+    let worker = std::thread::spawn(move || crate::hear(rx, &model, threads, game::Game::in_dir(&data), intent, true));
+
+    let mut seg = Segmenter::new(a.mode);
+    let mut frames = Frames::new(rate);
+    let mut key = false;
+    let mut looked = Instant::now() - Duration::from_secs(1);
+    let mut talking = false;
+    let mut warned_silent = false;
+    let mut warned_game = Instant::now() - Duration::from_secs(3600);
+    loop {
+        let piece = match input.next(rate) {
+            Ok(p) => p,
+            Err(e) => {
+                println!("@error {e}");
+                std::process::exit(1);
+            }
+        };
+        // the key, as the plugin last wrote it (a stat and a tiny read, 50 times a second)
+        if a.mode == Mode::PushToTalk && looked.elapsed() >= Duration::from_millis(20) {
+            looked = Instant::now();
+            if let Some(k) = read_ptt(&vdir) {
+                if k != key {
+                    key = k;
+                    println!("@ptt {}", key as u8);
+                }
+            }
+        }
+        for f in frames.push(&piece) {
+            if let Some(audio) = seg.push(&f, key) {
+                // (said now and then: the game isn't there to hear it, so it's not worth hearing)
+                if console.status().is_none() {
+                    if warned_game.elapsed() > Duration::from_secs(60) {
+                        println!("ls-voice: the game isn't answering through its files (not hosting a map, or its Loner-Strike plugins are older than this)");
+                        warned_game = Instant::now();
+                    }
+                    console.sweep();
+                    continue;
+                }
+                if tx.send(Clip { who: "host".into(), sound: Sound::Pcm16k(audio) }).is_err() {
+                    eprintln!("ls-voice: the hearing stopped");
+                    let _ = worker.join();
+                    std::process::exit(1);
+                }
+            }
+            if seg.talking() != talking {
+                talking = seg.talking();
+                println!("@talk {}", talking as u8);
+            }
+        }
+        if !warned_silent && a.wav.is_empty() && frames.silent() {
+            warned_silent = true;
+            println!("@error silent");
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn options() {
+        let v = |s: &str| s.split(' ').map(String::from).collect::<Vec<_>>();
+        let a = parse(&v("--data d --model m --listen ptt --device Mic (USB) --threads 4")).err();
+        // (a name with spaces is one argument from the app; split here it's an unknown option)
+        assert!(a.is_some());
+        let a = parse(&["--data", "d", "--model", "m", "--listen", "ptt", "--device", "Mic (USB)", "--threads", "4"].map(String::from)).unwrap();
+        assert_eq!((a.data.as_str(), a.model.as_str(), a.mode, a.device.as_str(), a.threads), ("d", "m", Mode::PushToTalk, "Mic (USB)", 4));
+        assert_eq!(parse(&v("--data d --model m")).unwrap().mode, Mode::Always);
+        assert!(parse(&v("--listen sometimes")).is_err());
+        assert!(parse(&v("--data")).is_err());
+    }
+
+    #[test]
+    fn the_key_through_the_plugins_file() {
+        let d = std::env::temp_dir().join(format!("ls-voice-ptt-{}", std::process::id()));
+        std::fs::create_dir_all(&d).unwrap();
+        assert_eq!(read_ptt(&d), None);
+        std::fs::write(d.join("ptt.txt"), "1\n").unwrap();
+        assert_eq!(read_ptt(&d), Some(true));
+        std::fs::write(d.join("ptt.txt"), "0\r\n").unwrap();
+        assert_eq!(read_ptt(&d), Some(false));
+        std::fs::write(d.join("ptt.txt"), "").unwrap();
+        assert_eq!(read_ptt(&d), None);
+        std::fs::remove_dir_all(&d).unwrap();
+    }
+
+    /// The whole path from sound to the plugin's folder, without Whisper: a recording cut into
+    /// lines (push to talk, the key from ptt.txt), each one an "ask host" request in lsvoice/.
+    #[test]
+    fn recorded_talk_becomes_requests_for_the_host() {
+        let d = std::env::temp_dir().join(format!("ls-voice-e2e-{}", std::process::id()));
+        let vdir = d.join("lsvoice");
+        std::fs::create_dir_all(&vdir).unwrap();
+        let g = game::Game::in_dir(&d);
+        // 48 kHz stereo-ish talk: quiet, 1 s of tone with the key down, quiet
+        let rate = 48000;
+        let tone = |secs: f32, amp: f32| (0..(rate as f32 * secs) as usize).map(move |k| amp * (k as f32 * 0.0576).sin());
+        let quiet = |secs: f32| (0..(rate as f32 * secs) as usize).map(|k| ((k * 7919 % 1000) as f32 / 1000.0 - 0.5) * 0.002);
+        let mut seg = Segmenter::new(Mode::PushToTalk);
+        let mut frames = Frames::new(rate);
+        let mut sent = 0;
+        for (part, down) in [(quiet(1.0).collect::<Vec<_>>(), "0"), (tone(1.0, 0.1).collect(), "1"), (quiet(1.0).collect(), "0")] {
+            std::fs::write(vdir.join("ptt.txt"), down).unwrap();
+            let key = read_ptt(&vdir).unwrap();
+            for piece in part.chunks(480) {
+                for f in frames.push(piece) {
+                    if let Some(audio) = seg.push(&f, key) {
+                        assert!(audio.len() > 16000 && audio.len() < 16000 * 2, "{}", audio.len());
+                        // (what hear() sends once Whisper has the words)
+                        assert!(g.send(&format!("ask host {}", "rush b")));
+                        sent += 1;
+                    }
+                }
+            }
+        }
+        assert_eq!(sent, 1);
+        let cmds: Vec<String> = std::fs::read_dir(&vdir).unwrap().flatten().map(|e| e.path()).filter(|p| p.extension().is_some_and(|x| x == "cmd")).map(|p| std::fs::read_to_string(p).unwrap()).collect();
+        assert_eq!(cmds, vec!["ask host rush b\n".to_string()]);
+        std::fs::remove_dir_all(&d).unwrap();
+    }
+}

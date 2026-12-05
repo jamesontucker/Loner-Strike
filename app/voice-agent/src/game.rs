@@ -24,6 +24,14 @@ impl Game {
         Game { dir, n: AtomicU64::new(0), warned: std::sync::atomic::AtomicBool::new(false) }
     }
 
+    /// The folder in a game's data folder (addons/amxmodx/data/gamemodes): Play voice, which
+    /// has no server entry or password file to go by.
+    pub fn in_dir(data: &Path) -> Game {
+        let dir = data.join("lsvoice");
+        let _ = std::fs::create_dir_all(&dir);
+        Game { dir, n: AtomicU64::new(0), warned: std::sync::atomic::AtomicBool::new(false) }
+    }
+
     /// One request for the plugin (written whole, then renamed, so it's never read half done).
     pub fn send(&self, line: &str) -> bool {
         let line: String = line.chars().filter(|c| !c.is_control()).collect();

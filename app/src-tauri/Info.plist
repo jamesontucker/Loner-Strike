@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Play voice (playvoice.rs): macOS asks before the app hears the microphone, with this reason -->
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Loner-Strike listens to your microphone only while voice commands to bots are on and you host a game from Play. Speech is turned into text on this Mac; no sound is kept or sent anywhere.</string>
+</dict>
+</plist>

@@ -346,6 +346,7 @@ pub fn router(state: Shared, listener: Listener) -> Router {
             .merge(crate::fastdl::local_routes())
             .merge(crate::browser::routes())
             .merge(crate::smartchat::local_routes())
+            .merge(crate::playvoice::routes())
             .merge(crate::control::local_routes())
             .merge(crate::mcp::local_routes())
             .merge(crate::safety::routes())

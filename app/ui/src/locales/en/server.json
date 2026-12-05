@@ -629,6 +629,14 @@
     "noNetwork": "This computer isn't on a network right now.",
     "portBusy": "Another program is using port {{port}}, maybe a second copy of Loner-Strike. Quit it, then turn Phone access off and on again."
   },
+  "playvoice": {
+    "couldntSaveKey": "Couldn't save the push-to-talk key in userconfig.cfg ({{reason}}).",
+    "didntStart": "Voice didn't start ({{reason}}).",
+    "keyCantBeBound": "The game can't use that key for push to talk. Pick another.",
+    "keyTaken": "That key is taken (shooting, or Loner-Strike's own menus). Pick another.",
+    "noProgram": "This copy of Loner-Strike doesn't include the voice program. Reinstalling the app should fix it.",
+    "stopped": "Voice stopped ({{reason}})."
+  },
   "plugins": {
     "amxModXIsntInstalled": "AMX Mod X isn't installed here yet. Install the basics first.",
     "compilerDidntRun": "The compiler didn't run.",

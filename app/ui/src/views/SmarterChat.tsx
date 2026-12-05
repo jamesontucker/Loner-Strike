@@ -9,6 +9,7 @@ import { getJsonAt, ON_THIS_COMPUTER, postJson, useActions } from "../api";
 import { queryClient } from "../queries";
 import { BusyButton, Info, SectionHead, Sheet, Switch, useConfirm, useToast } from "../ui";
 import { serverText, tr, fmtFixed } from "../i18n";
+import { PlayVoice } from "./PlayVoice";
 
 export type Model = { id: string; name: string; size: number; speed: string; good_at: string; credit: string; page: string; mode: string; downloaded: boolean };
 export type Download = { id: string; percent: number; got?: number; total?: number; done: boolean; error: string | null; turn_on?: string[] } | null;
@@ -190,9 +191,19 @@ export function useDownloadThenOn() {
   };
 }
 
-/** Your own game's AI Conversation. `embedded`: inside the Bots page's Talking group, with a
- *  smaller heading (on its own, before a game runs, it has the section's). */
+/** Your own game's AI Conversation, and bot voice commands from your microphone under it
+ *  (PlayVoice.tsx). `embedded`: inside the Bots page's Talking group, with a smaller heading (on
+ *  its own, before a game runs, it has the section's). */
 export function SmarterChat({ embedded = false }: { embedded?: boolean }) {
+  return (
+    <>
+      <SmarterChatBlock embedded={embedded} />
+      <PlayVoice />
+    </>
+  );
+}
+
+function SmarterChatBlock({ embedded }: { embedded: boolean }) {
   const toast = useToast();
   const { run: act, busy } = useActions();
   const [trying, setTrying] = useState(false);

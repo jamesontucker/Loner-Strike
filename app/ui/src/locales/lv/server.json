@@ -649,6 +649,14 @@
     "noNetwork": "Šis dators pašlaik nav pieslēgts tīklam.",
     "portBusy": "Portu {{port}} izmanto cita programma, varbūt otra Loner-Strike kopija. Aizver to, tad izslēdz un atkal ieslēdz piekļuvi no telefona."
   },
+  "playvoice": {
+    "couldntSaveKey": "Neizdevās saglabāt runāšanas taustiņu userconfig.cfg ({{reason}}).",
+    "didntStart": "Balss nepalaidās ({{reason}}).",
+    "keyCantBeBound": "Spēle nevar izmantot šo taustiņu runāšanai. Izvēlies citu.",
+    "keyTaken": "Šis taustiņš ir aizņemts (šaušana vai Loner-Strike izvēlnes). Izvēlies citu.",
+    "noProgram": "Šajā Loner-Strike kopijā nav balss programmas. Lietotnes pārinstalēšanai vajadzētu to salabot.",
+    "stopped": "Balss apstājās ({{reason}})."
+  },
   "plugins": {
     "amxModXIsntInstalled": "AMX Mod X šeit vēl nav instalēts. Vispirms instalē pamatus.",
     "crossoverIsntInstalledInApplications": "CrossOver nav instalēts mapē Applications, tāpēc spraudni nevar kompilēt. Pievieno tā .amxx failu.",
