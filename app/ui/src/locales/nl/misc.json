@@ -246,7 +246,9 @@
       "models": "De modellen worden naar de server gedownload… {{pct}}% van {{size}}",
       "start": "Voice start op de server…",
       "off": "Voice wordt van de server verwijderd…"
-    }
+    },
+    "outdated": "Voice op deze server gebruikt nog de taal of het spraakmodel dat eerder gekozen was.",
+    "update": "Server bijwerken"
   },
   "playVoice": {
     "use": "Praat met de bots",
@@ -288,6 +290,21 @@
     "askFirstPtt": "Push-to-talk zet een toetsbinding in je userconfig.cfg.",
     "askInstall": "Het heeft eerst de spraakmodellen nodig ({{size}}), één keer geïnstalleerd voor deze computer en gedeeld met de voice van je servers.",
     "turnOn": "Aanzetten"
+  },
+  "voiceChoice": {
+    "language": "Taal die je spreekt",
+    "languageInfo": "Spraakopdrachten begrijpen deze taal. “Automatisch” volgt de taal van de app. De taal staat vast en wordt niet per zin geraden, want een gok op basis van een paar woorden zit er vaak naast. Eén keuze voor je eigen games en je servers op deze computer; een Linux-server krijgt hem als voice daar wordt ingesteld.",
+    "auto": "Automatisch ({{name}})",
+    "asSaid": "Zinnen in deze taal gaan naar de bots zoals je ze zegt.",
+    "model": "Spraakmodel",
+    "base": "Base",
+    "small": "Small",
+    "baseInfo": "Snel: verstaat een korte zin op de meeste computers ruim binnen een seconde, en de kleinere download. De juiste keuze voor de meeste spelers.",
+    "smallInfo": "Nauwkeuriger, vooral met spelgeluid op de achtergrond en in talen die Base vaak verkeerd verstaat, maar ongeveer drie keer zo traag en een grotere download. Voor sterke computers.",
+    "smallSlow": "Op deze computer kan Small een paar seconden nodig hebben om elke zin te verstaan. Base is sneller.",
+    "recommended": "Aanbevolen voor deze pc",
+    "downloaded": "Gedownload",
+    "notDownloaded": "Wordt gedownload als je hem kiest"
   },
   "files": {
     "parts_one": "{{count}} onderdeel",

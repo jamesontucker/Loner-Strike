@@ -392,6 +392,48 @@
       "3": "Aina"
     }
   },
+  "gm_botlang": {
+    "name": "Bottien kieli",
+    "options": {
+      "0": "Sama kuin sovellus",
+      "1": "Englanti",
+      "2": "Deutsch",
+      "3": "Español",
+      "4": "Latviešu",
+      "5": "Polski",
+      "6": "Português (BR)",
+      "7": "Русский",
+      "8": "Türkçe",
+      "9": "Українська",
+      "10": "中文"
+    }
+  },
+  "gm_botlang_mix": {
+    "name": "Botteja muualta",
+    "options": {
+      "0": "Ei yhtään",
+      "1": "Muutama",
+      "2": "Jonkin verran",
+      "3": "Paljon",
+      "4": "Puolet"
+    }
+  },
+  "gm_botlang_other": {
+    "name": "Niiden kieli",
+    "options": {
+      "0": "Englanti",
+      "1": "Mikä tahansa",
+      "2": "Deutsch",
+      "3": "Español",
+      "4": "Latviešu",
+      "5": "Polski",
+      "6": "Português (BR)",
+      "7": "Русский",
+      "8": "Türkçe",
+      "9": "Українська",
+      "10": "中文"
+    }
+  },
   "gm_clans": {
     "name": "Klaanit pysyvät yhdessä",
     "options": {

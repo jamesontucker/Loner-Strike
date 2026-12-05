@@ -392,6 +392,48 @@
       "3": "Alltid"
     }
   },
+  "gm_botlang": {
+    "name": "Bottarnas språk",
+    "options": {
+      "0": "Samma som appen",
+      "1": "Engelska",
+      "2": "Deutsch",
+      "3": "Español",
+      "4": "Latviešu",
+      "5": "Polski",
+      "6": "Português (BR)",
+      "7": "Русский",
+      "8": "Türkçe",
+      "9": "Українська",
+      "10": "中文"
+    }
+  },
+  "gm_botlang_mix": {
+    "name": "Bottar från annat håll",
+    "options": {
+      "0": "Inga",
+      "1": "Några få",
+      "2": "En del",
+      "3": "Många",
+      "4": "Hälften"
+    }
+  },
+  "gm_botlang_other": {
+    "name": "Deras språk",
+    "options": {
+      "0": "Engelska",
+      "1": "Valfritt",
+      "2": "Deutsch",
+      "3": "Español",
+      "4": "Latviešu",
+      "5": "Polski",
+      "6": "Português (BR)",
+      "7": "Русский",
+      "8": "Türkçe",
+      "9": "Українська",
+      "10": "中文"
+    }
+  },
   "gm_clans": {
     "name": "Klaner håller ihop",
     "options": {

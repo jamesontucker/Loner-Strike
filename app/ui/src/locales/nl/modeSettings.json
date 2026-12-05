@@ -392,6 +392,48 @@
       "3": "Altijd"
     }
   },
+  "gm_botlang": {
+    "name": "Taal van bots",
+    "options": {
+      "0": "Zelfde als de app",
+      "1": "Engels",
+      "2": "Deutsch",
+      "3": "Español",
+      "4": "Latviešu",
+      "5": "Polski",
+      "6": "Português (BR)",
+      "7": "Русский",
+      "8": "Türkçe",
+      "9": "Українська",
+      "10": "中文"
+    }
+  },
+  "gm_botlang_mix": {
+    "name": "Bots van elders",
+    "options": {
+      "0": "Geen",
+      "1": "Een paar",
+      "2": "Wat",
+      "3": "Veel",
+      "4": "De helft"
+    }
+  },
+  "gm_botlang_other": {
+    "name": "Hun taal",
+    "options": {
+      "0": "Engels",
+      "1": "Elke",
+      "2": "Deutsch",
+      "3": "Español",
+      "4": "Latviešu",
+      "5": "Polski",
+      "6": "Português (BR)",
+      "7": "Русский",
+      "8": "Türkçe",
+      "9": "Українська",
+      "10": "中文"
+    }
+  },
   "gm_clans": {
     "name": "Clans blijven samen",
     "options": {

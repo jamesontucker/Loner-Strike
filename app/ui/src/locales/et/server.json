@@ -1804,6 +1804,7 @@
     "stillSettingUp": "Häält alles seadistatakse serveris. Oota, kuni see lõpeb.",
     "theVoiceProgramDidntArrive": "Häälprogramm ei jõudnud serverisse tervikuna ({{details}}). Proovi uuesti.",
     "turnOffFailed": "Hääle väljalülitamine serveris ebaõnnestus ({{reason}}). Proovi uuesti; kui see ikka ebaõnnestub, vaata serveri paneeli „Turvalisus ja seisund“.",
+    "unknownLanguage": "Häälkäsklused ei tunne seda keelt.",
     "voiceDidntStartTryTurning": "Hääl ei käivitunud ({{reason}}). Proovi see välja ja uuesti sisse lülitada või vajuta „Eemalda“ ja installi uuesti.",
     "voiceOnALinuxServer": "Linuxi serveri hääl seadistatakse selle lehelt."
   },

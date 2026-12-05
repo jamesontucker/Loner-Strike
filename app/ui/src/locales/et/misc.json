@@ -246,7 +246,9 @@
       "models": "Mudelite allalaadimine serverisse… {{pct}}% / {{size}}",
       "start": "Hääle käivitamine serveris…",
       "off": "Hääle eemaldamine serverist…"
-    }
+    },
+    "outdated": "Hääl kasutab selles serveris veel varem valitud keelt või kõnemudelit.",
+    "update": "Uuenda serverit"
   },
   "playVoice": {
     "use": "Räägi bottidega",
@@ -288,6 +290,21 @@
     "askFirstPtt": "„Vajuta ja räägi“ lisab sinu faili userconfig.cfg klahvisidumise.",
     "askInstall": "See vajab esmalt kõnemudeleid ({{size}}), mis installitakse sellesse arvutisse üks kord ja mida kasutab ka sinu serverite hääl.",
     "turnOn": "Lülita sisse"
+  },
+  "voiceChoice": {
+    "language": "Keel, mida räägid",
+    "languageInfo": "Häälkäsklused saavad sellest keelest aru. „Automaatne“ järgib rakenduse keelt. Keel on määratud, mitte ei arvata iga lause järgi, sest paari sõna põhjal arvamine läheb tihti valesti. Üks valik sinu enda mängudele ja serveritele selles arvutis; Linuxi server saab selle, kui hääl seal seadistatakse.",
+    "auto": "Automaatne ({{name}})",
+    "asSaid": "Selles keeles laused lähevad bottidele nii, nagu sa need ütled.",
+    "model": "Kõnemudel",
+    "base": "Base",
+    "small": "Small",
+    "baseInfo": "Kiire: kuuleb lühikest lauset enamikus arvutites tublisti alla sekundi ja allalaadimine on väiksem. Õige valik enamikule mängijatele.",
+    "smallInfo": "Täpsem, eriti kui taustal on mängu müra, ja keeltes, mida Base tihti valesti kuuleb, kuid umbes kolm korda aeglasem ja allalaadimine on suurem. Võimsatele arvutitele.",
+    "smallSlow": "Selles arvutis võib Smallil iga lause kuulmiseks kuluda mõni sekund. Base on kiirem.",
+    "recommended": "Soovitatud sellele arvutile",
+    "downloaded": "Alla laaditud",
+    "notDownloaded": "Laaditakse alla, kui valid"
   },
   "files": {
     "parts_one": "{{count}} osa",

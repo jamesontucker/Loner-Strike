@@ -392,6 +392,48 @@
       "3": "Alati"
     }
   },
+  "gm_botlang": {
+    "name": "Bottide keel",
+    "options": {
+      "0": "Sama mis rakendus",
+      "1": "Inglise",
+      "2": "Deutsch",
+      "3": "Español",
+      "4": "Latviešu",
+      "5": "Polski",
+      "6": "Português (BR)",
+      "7": "Русский",
+      "8": "Türkçe",
+      "9": "Українська",
+      "10": "中文"
+    }
+  },
+  "gm_botlang_mix": {
+    "name": "Botid mujalt",
+    "options": {
+      "0": "Mitte ühtegi",
+      "1": "Mõni üksik",
+      "2": "Mõned",
+      "3": "Palju",
+      "4": "Pooled"
+    }
+  },
+  "gm_botlang_other": {
+    "name": "Nende keel",
+    "options": {
+      "0": "Inglise",
+      "1": "Suvaline",
+      "2": "Deutsch",
+      "3": "Español",
+      "4": "Latviešu",
+      "5": "Polski",
+      "6": "Português (BR)",
+      "7": "Русский",
+      "8": "Türkçe",
+      "9": "Українська",
+      "10": "中文"
+    }
+  },
   "gm_clans": {
     "name": "Klannid hoiavad kokku",
     "options": {

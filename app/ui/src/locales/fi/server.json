@@ -1804,6 +1804,7 @@
     "stillSettingUp": "Puhetta otetaan vielä käyttöön palvelimella. Odota, että se valmistuu.",
     "theVoiceProgramDidntArrive": "Puheohjelma ei saapunut palvelimelle kokonaisena ({{details}}). Yritä uudelleen.",
     "turnOffFailed": "Puheen poistaminen käytöstä palvelimella epäonnistui ({{reason}}). Yritä uudelleen; jos se epäonnistuu toistuvasti, tarkista palvelimen ”Turvallisuus ja kunto” -paneeli.",
+    "unknownLanguage": "Äänikomennot eivät tunne sitä kieltä.",
     "voiceDidntStartTryTurning": "Puhe ei käynnistynyt ({{reason}}). Kokeile kytkeä se pois ja takaisin päälle tai poista ja asenna se uudelleen.",
     "voiceOnALinuxServer": "Linux-palvelimen puhe otetaan käyttöön sen sivulta."
   },
