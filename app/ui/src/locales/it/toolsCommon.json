@@ -400,7 +400,7 @@
   "fileBeforeLonerStrikes": "Il file prima che gli strumenti di Loner-Strike lo modificassero la prima volta. Conservato sempre.",
   "fileWasntRestoringVersion": "Allora il file non c'era: ripristinando questa versione viene rimosso.",
   "filesNow": "I file come sono ora vengono",
-  "gameGotServerJoined": "Il gioco l'ha ricevuto da un server in cui sei entrato (nella sua cartella _downloads)",
+  "gameGotServerJoined": "Il gioco l'ha ricevuto da un server in cui hai giocato (nella sua cartella _downloads)",
   "newPictureSideSide": "La nuova immagine / affiancate / quella installata",
   "sizeMustMultiple": "La dimensione deve essere un multiplo di 8, da 8 a 512.",
   "spriteGameDraws": "Lo sprite come lo disegna il gioco",
