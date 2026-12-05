@@ -165,8 +165,8 @@
   "fellTimes_other": "{{count}} keer",
   "fellTimesDrop_one": "{{count}} keer · valhoogte tot {{drop}} units",
   "fellTimesDrop_other": "{{count}} keer · valhoogte tot {{drop}} units",
-  "deathsBySide_one": "{{count}} death · {{t}} T, {{ct}} CT",
-  "deathsBySide_other": "{{count}} deaths · {{t}} T, {{ct}} CT",
+  "deathsBySide_one": "{{count}} keer dood · {{t}} T, {{ct}} CT",
+  "deathsBySide_other": "{{count}} keer dood · {{t}} T, {{ct}} CT",
   "aboveLayer": {
     "time": "{{map}} van bovenaf: waar bots kwamen",
     "deaths": "{{map}} van bovenaf: waar ze stierven",

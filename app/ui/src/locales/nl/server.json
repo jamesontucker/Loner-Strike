@@ -1351,7 +1351,7 @@
         "importMostFilesOnce": "Importeer maximaal {{max}} bestanden tegelijk.",
         "importedFiles_one": "{{count}} bestand geïmporteerd.",
         "importedFiles_other": "{{count}} bestanden geïmporteerd.",
-        "saveTheProjectFirstImported": "Sla eerst het project op: geïmporteerde bestanden komen in de folder ervan. Of zet ze in het spel met “Tools › Zelf toevoegen”.",
+        "saveTheProjectFirstImported": "Sla eerst het project op: geïmporteerde bestanden komen in de folder ervan. Of zet ze in het spel met “Tools › Eigen bestanden toevoegen”.",
         "thatsMoreMbOne": "Dat is meer dan {{maxMb}} MB in één keer. Importeer minder bestanden tegelijk."
       },
       "keyValueTooLong": "Die key of waarde is te lang.",
@@ -1466,7 +1466,7 @@
     },
     "health": {
       "aSimulationIsAlreadyRunning": "Er loopt al een simulatie. Wacht tot die klaar is, of stop hem eerst.",
-      "botsDontKnowNo": "Bots kennen {{name}} nog niet: de map heeft geen nav. Leer ze eerst de map (“Maps”, dan “Bots de map leren”) en controleer hem daarna.",
+      "botsDontKnowNo": "Bots kennen {{name}} nog niet: de map heeft geen nav. Leer ze eerst de map (“Maps”, dan “Bots maps leren”) en controleer hem daarna.",
       "couldntClearTheOldHidden": "Kon de oude verborgen server niet opruimen ({{reason}}).",
       "couldntCopyIntoTheHidden": "Kon {{path}} niet naar de verborgen server kopiëren ({{reason}}).",
       "couldntMakeHiddenServers": "Kon de mapsfolder van de verborgen server niet aanmaken ({{reason}}).",
