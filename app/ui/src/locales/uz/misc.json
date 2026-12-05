@@ -268,7 +268,6 @@
     "silentWindows": "Mikrofondan ovoz yo‘q. U o‘chirib qo‘yilmaganini va Windows ilovalarga undan foydalanishga ruxsat berganini tekshiring («Settings» → «Privacy» → «Microphone»).",
     "unsupported": "Mikrofondan ovozli buyruqlar Windows va Mac ilovalarida ishlaydi.",
     "noProgram": "Loner-Strike’ning bu nusxasida ovoz dasturi yo‘q. Ilovani qayta o‘rnatish buni tuzatishi kerak.",
-    "englishOnly": "Hozircha faqat ingliz tili.",
     "key": "Bosib gapirish tugmasi",
     "keyIsVoice": "O‘yindagi ovoz tugmangiz, his bir xil bo‘lishi uchun (u boshqa o‘yinchilarga ham gapiradi).",
     "keyOther": "O‘yindagi ovoz tugmangiz — {{key}}; bu tugma boshqa o‘yinchilarga ham gapiradi.",

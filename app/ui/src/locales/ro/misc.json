@@ -270,7 +270,6 @@
     "silentWindows": "Niciun sunet de la microfon. Verifică să nu fie pe mute și că Windows le permite aplicațiilor să-l folosească (Setări, Confidențialitate, Microfon).",
     "unsupported": "Comenzile vocale de la microfon merg în aplicațiile de Windows și Mac.",
     "noProgram": "Copia asta de Loner-Strike nu include programul de voce. Reinstalarea aplicației ar trebui să rezolve.",
-    "englishOnly": "Deocamdată doar în engleză.",
     "key": "Tasta push-to-talk",
     "keyIsVoice": "Tasta ta de voce din joc, ca să se simtă la fel (vorbește în continuare și cu ceilalți jucători).",
     "keyOther": "Tasta ta de voce din joc e {{key}}; asta vorbește și cu ceilalți jucători.",

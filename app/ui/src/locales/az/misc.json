@@ -268,7 +268,6 @@
     "silentWindows": "Mikrofondan səs gəlmir. Onun səssizə alınmadığını və Windows-un tətbiqlərə ondan istifadəyə icazə verdiyini yoxlayın («Settings > Privacy > Microphone»).",
     "unsupported": "Mikrofondan səsli əmrlər Windows və Mac tətbiqlərində işləyir.",
     "noProgram": "Loner-Strike-ın bu nüsxəsində səs proqramı yoxdur. Tətbiqi yenidən quraşdırmaq bunu düzəltməlidir.",
-    "englishOnly": "Hələlik yalnız ingilis dili.",
     "key": "Basıb danış düyməsi",
     "keyIsVoice": "Oyundakı səs düyməniz, ona görə eyni hiss olunur (yenə də digər oyunçularla da danışır).",
     "keyOther": "Oyundakı səs düyməniz {{key}}; bu düymə digər oyunçularla da danışır.",

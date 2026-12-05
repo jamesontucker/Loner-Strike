@@ -268,7 +268,6 @@
     "silentWindows": "Walang tunog mula sa mikropono. I-check na hindi ito naka-mute, at pinapayagan ng Windows ang mga app na gamitin ito (“Settings > Privacy > Microphone”).",
     "unsupported": "Gumagana ang voice command mula sa mikropono sa Windows at Mac app.",
     "noProgram": "Walang voice program ang kopyang ito ng Loner-Strike. Dapat itong maayos ng pag-reinstall ng app.",
-    "englishOnly": "English lang sa ngayon.",
     "key": "Key ng push to talk",
     "keyIsVoice": "Ang voice key mo sa game, para pareho ang pakiramdam (naririnig ka pa rin ng ibang player).",
     "keyOther": "{{key}} ang voice key mo sa game; naririnig ka rin ng ibang player dito.",

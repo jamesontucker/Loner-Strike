@@ -268,7 +268,6 @@
     "silentWindows": "Mikrofonist ei tule heli. Kontrolli, et see poleks vaigistatud ja et Windows lubab rakendustel seda kasutada („Sätted > Privaatsus > Mikrofon“).",
     "unsupported": "Häälkäsklused mikrofonist töötavad Windowsi ja Maci rakendustes.",
     "noProgram": "Selles Loner-Strike'i koopias pole hääleprogrammi. Rakenduse uuesti installimine peaks selle parandama.",
-    "englishOnly": "Praegu ainult inglise keel.",
     "key": "Vajuta-ja-räägi klahv",
     "keyIsVoice": "Sinu häälklahv mängus, et kõik oleks harjumuspärane (sellega räägid ka teiste mängijatega).",
     "keyOther": "Sinu mängu häälklahv on {{key}}; see räägib ka teiste mängijatega.",

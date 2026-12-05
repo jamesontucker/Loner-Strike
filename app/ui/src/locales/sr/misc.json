@@ -270,7 +270,6 @@
     "silentWindows": "Nema zvuka sa mikrofona. Proveri da nije utišan i da Windows dozvoljava aplikacijama da ga koriste (Settings, Privacy, Microphone).",
     "unsupported": "Glasovne komande sa mikrofona rade u Windows i Mac aplikaciji.",
     "noProgram": "Ova kopija Loner-Strike-a nema program za glas. Ponovna instalacija aplikacije bi trebalo da to popravi.",
-    "englishOnly": "Za sada samo engleski.",
     "key": "Push-to-talk taster",
     "keyIsVoice": "Tvoj taster za glas u igri, da bude isti osećaj (i dalje priča i drugim igračima).",
     "keyOther": "Tvoj taster za glas u igri je {{key}}; ovaj takođe priča drugim igračima.",

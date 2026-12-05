@@ -270,7 +270,6 @@
     "silentWindows": "Z mikrofonu nejde žádný zvuk. Zkontroluj, že není ztlumený a že ho Windows aplikacím povolují („Nastavení > Ochrana osobních údajů > Mikrofon“).",
     "unsupported": "Hlasové příkazy z mikrofonu fungují v aplikacích pro Windows a Mac.",
     "noProgram": "Tahle kopie Loner-Strike neobsahuje hlasový program. Přeinstalace aplikace by to měla spravit.",
-    "englishOnly": "Zatím jen angličtina.",
     "key": "Klávesa push-to-talk",
     "keyIsVoice": "Tvoje klávesa pro hlas ve hře, ať je to stejné (pořád jí mluvíš i k ostatním hráčům).",
     "keyOther": "Tvoje klávesa pro hlas ve hře je {{key}}; tahle mluví i k ostatním hráčům.",

@@ -268,7 +268,6 @@
     "silentWindows": "Inget ljud från mikrofonen. Kontrollera att den inte är avstängd och att Windows låter appar använda den (”Inställningar > Sekretess > Mikrofon”).",
     "unsupported": "Röstkommandon från mikrofonen fungerar i Windows- och Mac-apparna.",
     "noProgram": "Den här kopian av Loner-Strike saknar röstprogrammet. Installera om appen så bör det lösa sig.",
-    "englishOnly": "Bara engelska än så länge.",
     "key": "Tangent för ”Tryck för att prata”",
     "keyIsVoice": "Din rösttangent i spelet, så det känns likadant (den pratar fortfarande med andra spelare också).",
     "keyOther": "Din rösttangent i spelet är {{key}}; den här pratar också med andra spelare.",

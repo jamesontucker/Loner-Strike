@@ -268,7 +268,6 @@
     "silentWindows": "Geen geluid van de microfoon. Controleer of hij niet gedempt is, en of Windows apps hem laat gebruiken (“Instellingen > Privacy > Microfoon”).",
     "unsupported": "Spraakopdrachten via je microfoon werken in de apps voor Windows en Mac.",
     "noProgram": "Deze versie van Loner-Strike bevat het voiceprogramma niet. De app opnieuw installeren zou het moeten oplossen.",
-    "englishOnly": "Voorlopig alleen Engels.",
     "key": "Push-to-talk-toets",
     "keyIsVoice": "Je voicetoets in het spel, zodat het hetzelfde voelt (hij praat ook nog steeds met andere spelers).",
     "keyOther": "Je voicetoets in het spel is {{key}}; die praat ook met andere spelers.",

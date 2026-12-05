@@ -266,7 +266,6 @@
     "silentWindows": "Tidak ada suara dari mikrofon. Pastikan tidak di-mute, dan Windows mengizinkan app memakainya (“Pengaturan > Privasi > Mikrofon”).",
     "unsupported": "Perintah suara dari mikrofon jalan di app Windows dan Mac.",
     "noProgram": "Salinan Loner-Strike ini tidak menyertakan program suara. Instal ulang app seharusnya memperbaikinya.",
-    "englishOnly": "Sementara cuma bahasa Inggris.",
     "key": "Tombol tekan untuk bicara",
     "keyIsVoice": "Tombol voice kamu di game, supaya rasanya sama (tetap bicara ke pemain lain juga).",
     "keyOther": "Tombol voice kamu di game adalah {{key}}; yang ini juga bicara ke pemain lain.",

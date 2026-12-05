@@ -268,7 +268,6 @@
     "silentWindows": "Nessun suono dal microfono. Controlla che non sia disattivato e che Windows permetta alle app di usarlo («Impostazioni > Privacy > Microfono»).",
     "unsupported": "I comandi vocali dal microfono funzionano nelle app per Windows e Mac.",
     "noProgram": "Questa copia di Loner-Strike non include il programma vocale. Reinstallare l'app dovrebbe risolvere.",
-    "englishOnly": "Per ora solo inglese.",
     "key": "Tasto per parlare",
     "keyIsVoice": "Il tuo tasto della voce nel gioco, così è uguale (parla comunque anche agli altri giocatori).",
     "keyOther": "Il tuo tasto della voce nel gioco è {{key}}; questo parla anche agli altri giocatori.",

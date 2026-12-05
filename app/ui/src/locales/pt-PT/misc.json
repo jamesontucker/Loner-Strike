@@ -268,7 +268,6 @@
     "silentWindows": "Não chega som do microfone. Confirma que não está em silêncio e que o Windows deixa as apps usá-lo («Definições > Privacidade > Microfone»).",
     "unsupported": "Os comandos de voz pelo microfone funcionam nas apps para Windows e Mac.",
     "noProgram": "Esta cópia do Loner-Strike não inclui o programa de voz. Reinstalar a app deve resolver.",
-    "englishOnly": "Por agora só inglês.",
     "key": "Tecla para falar",
     "keyIsVoice": "A tua tecla de voz no jogo, para ser igual (continua também a falar com os outros jogadores).",
     "keyOther": "A tua tecla de voz no jogo é {{key}}; esta também fala com os outros jogadores.",

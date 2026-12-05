@@ -270,7 +270,6 @@
     "silentWindows": "Iš mikrofono negaunama garso. Patikrink, ar jis neužtildytas ir ar Windows leidžia programoms jį naudoti („Parametrai“, „Privatumas“, „Mikrofonas“).",
     "unsupported": "Balso komandos iš mikrofono veikia Windows ir Mac programose.",
     "noProgram": "Šioje Loner-Strike kopijoje nėra balso programos. Turėtų padėti programos perdiegimas.",
-    "englishOnly": "Kol kas tik anglų kalba.",
     "key": "Kalbėjimo klavišas",
     "keyIsVoice": "Tavo balso klavišas žaidime, kad jaustųsi taip pat (juo vis tiek kalbama ir su kitais žaidėjais).",
     "keyOther": "Tavo balso klavišas žaidime yra {{key}}; šiuo kalbama ir su kitais žaidėjais.",

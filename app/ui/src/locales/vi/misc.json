@@ -266,7 +266,6 @@
     "silentWindows": "Micro không có âm thanh. Kiểm tra micro không bị tắt tiếng, và Windows cho phép app dùng nó (“Cài đặt > Quyền riêng tư > Micrô”).",
     "unsupported": "Lệnh giọng nói qua micro hoạt động trên app Windows và Mac.",
     "noProgram": "Bản Loner-Strike này không có chương trình giọng nói. Cài lại app sẽ sửa được.",
-    "englishOnly": "Hiện chỉ hỗ trợ tiếng Anh.",
     "key": "Phím nhấn để nói",
     "keyIsVoice": "Phím voice của bạn trong game, để cảm giác như nhau (nó vẫn nói với người chơi khác).",
     "keyOther": "Phím voice của bạn trong game là {{key}}; phím này cũng nói với người chơi khác.",

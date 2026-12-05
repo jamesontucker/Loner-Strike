@@ -268,7 +268,6 @@
     "silentWindows": "Nem jön hang a mikrofonból. Ellenőrizd, hogy nincs-e némítva, és hogy a Windows engedi-e az appoknak használni (Gépház, Adatvédelem, Mikrofon).",
     "unsupported": "A mikrofonos hangparancsok a windowsos és a maces appban működnek.",
     "noProgram": "A Loner-Strike ezen példányában nincs benne a hangprogram. Az app újratelepítése megoldja.",
-    "englishOnly": "Egyelőre csak angolul.",
     "key": "Push-to-talk billentyű",
     "keyIsVoice": "A játékbeli hangbillentyűd, hogy ugyanolyan legyen (ugyanúgy beszél a többi játékoshoz is).",
     "keyOther": "A játékbeli hangbillentyűd: {{key}}; ez a többi játékoshoz is beszél.",
