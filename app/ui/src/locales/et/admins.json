@@ -31,7 +31,7 @@
     "ability": "Võime",
     "someModes": "Mõned režiimid",
     "offInModesItWould": "Väljas režiimides, mida see rikuks, nagu Zombie või Deathrun, kui sa allpool ei lülita sisse „Luba igas režiimis“.",
-    "theHookAddOnIsnt": "Konksu lisa pole installitud, seega see ei tee veel midagi. Lisa see vahekaardilt „<TabLink>Modid</TabLink>“.",
+    "theHookAddOnIsnt": "Hooki lisa pole installitud, seega see ei tee veel midagi. Lisa see vahekaardilt „<TabLink>Modid</TabLink>“.",
     "mods": "Modid",
     "adminPowers": "Admini õigused",
     "kickBanChangeMapsAnd": "Kickimine, bännimine, kaardi vahetamine jne. Määrab roll ise; adminid avavad menüü konsoolis käsuga amxmodmenu.",
@@ -125,7 +125,7 @@
     "unbanning": "Bänni eemaldamine…",
     "unban2": "Kas eemaldada bänn: {{player}}?",
     "nobodyIsBannedForGood": "Kedagi pole igaveseks bännitud.",
-    "bansForASetTime": "Kindlaks ajaks bännid kestavad, kuni aeg saab otsa või server taaskäivitub, seega neid siin ei näidata. Ühe varem lõpetamiseks taaskäivita mäng või server.",
+    "bansForASetTime": "Ajutised bännid kestavad, kuni aeg saab otsa või server taaskäivitub, seega neid siin ei näidata. Kui tahad mõne varem lõpetada, taaskäivita mäng või server.",
     "moderatorsBanForUpTo": " Moderaatorid bännivad kuni nädalaks; igavese bänni eemaldab admin või omanik.",
     "unbanned": "Bänn eemaldatud"
   },
@@ -163,7 +163,7 @@
     "nowModerator": "Nüüd moderaator: {{name}}"
   },
   "ago": {
-    "justNow": "just praegu"
+    "justNow": "äsja"
   },
   "roles": {
     "everythingIncludingServerSettingsConsole": "Kõik, sealhulgas serveri seaded, konsoolikäsud ja kogu Režiimimenüü (F3, F4). Silt [OWNER]. Teised adminid ei saa teda kickida.",
@@ -181,18 +181,18 @@
     "bindAKeyToHook": "Seo klahv käsuga +hook",
     "oneMoreJumpInMid": "Üks lisahüpe õhus.",
     "pressJumpAgainInThe": "Vajuta õhus uuesti hüpet",
-    "comeBackOnceARound": "Pärast surma kord raundis tagasi tulla.",
+    "comeBackOnceARound": "Pärast surma saab kord raundis tagasi tulla.",
     "sayRespawnWhileDead": "Ütle surnuna /respawn",
-    "flyThroughWallsEndsWhen": "Lenda läbi seinte. Lõpeb, kui mängija sureb või raund algab uuesti.",
+    "flyThroughWallsEndsWhen": "Lendab läbi seinte. Lõpeb, kui mängija sureb või raund algab uuesti.",
     "sayNoclipToSwitchIt": "Sisse ja välja lülitamiseks ütle /noclip",
     "nothingCanHurtThemEnds": "Miski ei saa talle haiget teha. Lõpeb, kui raund algab uuesti.",
     "sayGodToSwitchIt": "Sisse ja välja lülitamiseks ütle /god",
-    "saveASpotAndJump": "Salvesta koht ja hüppa sellel kaardil igal ajal sinna tagasi.",
+    "saveASpotAndJump": "Salvestab koha, kuhu saab sellel kaardil igal ajal tagasi hüpata.",
     "saySaveThenTp": "Ütle /save, siis /tp",
     "theirRoleInFrontOf": "Roll nime ees chatis: [VIP], [MOD], [ADMIN] või [OWNER].",
     "shownAutomatically": "Näidatakse automaatselt",
-    "spawnGear": "Spawni varustus",
-    "grapplingHook": "Haakkonks",
+    "spawnGear": "Spawnivarustus",
+    "grapplingHook": "Hook",
     "doubleJump": "Topelthüpe",
     "respawn": "Respawn",
     "noclip": "Noclip",
@@ -201,7 +201,7 @@
     "chatTag": "Chati silt"
   },
   "powers": {
-    "kickSlayVotes": "Kick, tapmine, hääletused",
+    "kickSlayVotes": "Kickimine, tapmine, hääletused",
     "alsoBansAndMaps": "Ka bännid ja kaardid",
     "none": "Puudub",
     "everything": "Kõik"

@@ -1,6 +1,6 @@
 {
   "ago": {
-    "justNow": "Just praegu",
+    "justNow": "Äsja",
     "min": "{{count}} min tagasi",
     "h": "{{count}} h tagasi",
     "d": "{{count}} p tagasi"
@@ -20,7 +20,7 @@
     "password": "Parool",
     "valveAntiCheat": "Valve Anti-Cheat",
     "lastPlayed": "Viimati mängitud",
-    "noServersMatchTheFilters": "Ükski server ei sobi filtritega.",
+    "noServersMatchTheFilters": "Nende filtritega servereid ei leitud.",
     "ms": "{{ping}} ms",
     "noReply": "Vastust pole",
     "hideFilters": "Peida filtrid",
@@ -49,7 +49,7 @@
     "map": "Kaart",
     "latency": "Ping",
     "lessThanMs": "Alla {{ping}} ms",
-    "hasPeoplePlaying": "Inimesed mängivad",
+    "hasPeoplePlaying": "Keegi mängib",
     "serverNotFull": "Server pole täis",
     "noPassword": "Paroolita"
   },

@@ -3,9 +3,9 @@
     "classic": "Pommi demineerimine ja pantvangide päästmine",
     "csdm": "Tiimid, kohene respawn, vali oma relvad",
     "csdm_ffa": "Igaüks enda eest, kohene respawn",
-    "gungame": "Tapa ja tõuse relvade kaupa tasemel",
+    "gungame": "Tapa ja liigu relv relva haaval edasi",
     "gungame_team": "Tiimil on ühine tase",
-    "gungame_solo": "Kaks tiimi, igaüks tõuseb tasemel üksi",
+    "gungame_solo": "Kaks tiimi, igaüks tõstab taset üksi",
     "zombie": "Ela nakkus üle",
     "match": "Scrimid: /ready, noaraund, MR15, poolajal pooled vahetuvad",
     "knife": "Ainult noad",
@@ -27,7 +27,7 @@
     "zp5": "Sniper, Assassin, Nemesis, Survivor ja muud",
     "ze": "Inimesed jooksevad pääsemise poole, zombid jahivad neid",
     "race": "Kardi- ja võidusõidukaardid: finišisse või ringid, järjestus HUD-is",
-    "shero": "Tõuse tasemel ja vali superkangelasi; XP salvestub",
+    "shero": "Tõsta taset ja vali superkangelasi; XP salvestub",
     "laststand": "Kaitse baasi olendite lainete eest",
     "br": "Kogu varustust, pea vastu kahanevale tsoonile, jää viimasena ellu",
     "br_duo": "Battle Royale paarides: kui oled maas, aitab partner su püsti",
@@ -69,7 +69,7 @@
   },
   "addons": {
     "hook": {
-      "name": "Haakkonks",
+      "name": "Hook",
       "desc": "Seo klahv käsuga +hook"
     },
     "quakesounds": {

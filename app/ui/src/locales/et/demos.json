@@ -34,7 +34,7 @@
   "mb": "{{n}} MB",
   "empty": "Tühi",
   "name": "Nimi",
-  "noDemosMatch": "Ükski demo ei sobi.",
+  "noDemosMatch": "Demosid ei leitud.",
   "noDemosYet": "Demosid veel pole",
   "noHltvDemosYet": "HLTV demosid veel pole. HLTV sinu serveris salvestab terveid matše: „Serverid“, siis serveri HLTV.",
   "opening": "Avamine…",

@@ -41,7 +41,8 @@ anything into Estonian, and add to it when you settle a new term.
 - **UI names in sentences are quoted**: „Seaded“, vahekaardil „Seisund“, paths as
   „Seaded > Rakendus > Keel“ (written `&gt;` inside markup texts). Quotes go outside a link tag:
   „<TabLink>Seisund</TabLink>“. Game and OS menu labels stay English in quotes („Find Servers“,
-  „Options“, „Allow“): CS 1.6 has no Estonian UI.
+  „Options“, „Allow“): CS 1.6 has no Estonian UI. macOS has no Estonian UI either: Mac dialog
+  buttons and paths as macOS shows them („Allow“, „System Settings > Network > Firewall“).
 - **Inserted names are never inflected**: no "{{map}}-il", "{{name}}'i", "{{game}}is". Put a noun in
   front that takes the case ("kaardil {{map}}", "serverisse {{name}}", "mängus {{game}}",
   "režiimis {{mode}}", "mängijale {{player}}", "masinas {{host}}") or use a colon form
@@ -79,7 +80,7 @@ soundtrack names, bot command examples (go b, rush a: the bot chat parser reads 
 | map rotation / cycle | kaardiringlus | |
 | next map | järgmine kaart | |
 | mode, game mode | režiim, mängurežiim | worldwide mode names stay (Deathmatch, Gun Game, Surf…) |
-| bot / bots | bot / botid | gen. boti, part. "5 botti", gen. pl. bottide, part. pl. botte |
+| bot / bots | bot / botid | gen. boti, part. "5 botti", gen. pl. bottide, part. pl. botte; all plural cases with tt: bottidele, bottidega, bottidel (never „botide/botidele“) |
 | bot difficulty | bottide raskusaste | Easy/Normal/Hard/Expert = Lihtne / Tavaline / Raske / Ekspert |
 | bot style | bottide stiil | names below |
 | player / human | mängija / inimene (inimmängija) | |
@@ -187,7 +188,7 @@ kuul salves“. In a sentence: "režiim „Peitus“" or "režiimis Deathrun".
 | firewall | tulemüür | |
 | tick rate | tickrate | |
 | bot brain | bottide aju | |
-| learn / teach a map | kaarti õppima / botidele kaarti õpetama | |
+| learn / teach a map | kaarti õppima / bottidele kaarti õpetama | buttons teach the bots: „Õpeta bottidele see kaart“, „Õpeta uuesti“ (never „Õpi …“) |
 | map knowledge | kaarditeadmised | |
 | shared control | jagatud juhtimine | |
 | console password (RCON) | konsooli parool | |
@@ -450,7 +451,7 @@ Estonian players call a config.
 | perk | perk (pl. perkid) |
 | mystery box | müsteeriumikast |
 | link code (/link) | sidumiskood |
-| grappling hook | haakkonks |
+| grappling hook | hook (players' word; the command is +hook) |
 | Roll the Dice (add-on) | Viska täringut |
 | sentry turret / turret | valvetorn / kahurtorn |
 | helper / owner / Admin / Moderator | abiline / omanik / admin / moderaator |
@@ -465,3 +466,61 @@ Estonian players call a config.
 | supporter / official server / applicant | toetaja / ametlik server / taotleja |
 | swear filter / star it out / don't send it | ropendamisfilter / Tärnidega / Ära saada |
 | AI agents | TI-agendid |
+
+## Settled by the validation review (2026-12)
+
+- **Studio action titles with a subject use the colon form**: „Bot: mine kohale“, „Botid: väldi ala“,
+  „Olend: ründa“, „NPC: peatu“, „Pantvang: …“ (never „Bot mine“, „Olend ründa“). Help and example
+  texts quote the title exactly.
+- **Shared short labels are fixed per key**, by sense: array Item = Element (game item = Ese);
+  key->value Map = Sõnastik (game map = Kaart); sound Volume = Helitugevus (area = Ala); keyboard
+  Key = Klahv (table key = Võti); rotation Pitch = Kallak (sound pitch = Helikõrgus).
+- **Transitive verbs never stand without an object**: „Uuendust ei õnnestunud installida“,
+  „Lehte ei õnnestunud laadida“, „et see laaditaks“ (not „Uuendus ei installinud“, „leht ei laadinud“).
+- **Step names and option values are nouns or states**, not orders: „Installimine“, „Seismine“,
+  „Ostmine kõikjal“, „Alles|Eemaldatud“, „Lisaraadiokäsud“.
+- **Abbreviation + noun is hyphenated**: HLTV-konsool, HLTV-seaded, C4-taimer, X-telg.
+
+| English | Estonian |
+|---|---|
+| nav in running text | nav-fail (labels/menu titles may say „Bottide nav“) |
+| the basics (base content) | põhikomplekt (never „põhitõed“) |
+| just now | äsja (never „just praegu“) |
+| Used by (list label) / Used (count) | Kasutavad / Kasutusel: {{count}} olemis; Studio: „Seda kasutab 1 sõlm / kasutavad N sõlme“ |
+| No X match (search/filter) | X ei leitud / Otsingule „…“ ei vasta ükski … |
+| X first (app sort) | Esmalt X (Studio node options: „X esimesena“) |
+| Match mode | matširežiim (capital only at sentence start) |
+| Gameplay (editor group/panel) | Mängumehaanika |
+| Plain (personality) | Neutraalne |
+| Mixed (inspector: differing values) / Mixed (hacker level) | Erinevad / Segatud |
+| Full (AI model tier) | Täielik |
+| right-drag / left-drag | lohista parema nupuga / parema (vasaku) nupuga lohistamine (never „paremlohista“) |
+| Paste special | Kleebi teisiti |
+| Undo (in sentences) | „Võta tagasi“ |
+| Leave them (discard unsaved) | Hülga need |
+| Cards (view toggle) | Ruudustik |
+| Make one (password / overview) | Loo parool / Loo ülevaatekaart |
+| Let me pick | Vali ise |
+| play (playback of sound/animation) | esita / esitatakse (not mängi) |
+| chat node titles | Chatikäsk, Chatisõnum, Värviline chat, Chat tiimile, Keela chat |
+| tick (Studio) | tiks („Igal tiksul“) |
+| Screen Fade | Ekraani värvitäide |
+| Make Downed / Downed category | Jäta pikali / Maha löödud |
+| Last Stand (creatures text) | Viimane kaitse |
+| level up | taset tõstma („Tõsta taset“; never „tõuse tasemel“) |
+| Going live (match) | Kohe LIVE |
+| Nightmare (difficulty) | Luupainaja |
+| dodgeball (JB) | rahvastepall |
+| GO! (race start) | LÄKS! |
+| contested (capture point) | Punkti … pärast käib võitlus |
+| claim (server) | registreering (claim token = registreerimistoken) |
+| file path | tee / failitee |
+| shear (editor) | kallutama, kalle |
+| library (servers tab group) | Kogu (as Steam) |
+| players get disconnected | ühendus katkeb |
+| cover (bot knowledge layer) | varje |
+| triggers (viewer) | päästikud |
+| radio Live | Eetris |
+| unnamed | nimetu(d) |
+| Duplicate | Tee koopia |
+| percent | no space: „40%“ |

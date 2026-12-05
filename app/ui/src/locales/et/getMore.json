@@ -37,7 +37,7 @@
   "mostDownloaded": "Enim alla laaditud",
   "mostLiked": "Enim meeldinud",
   "newest": "Uusimad",
-  "noMatch": "Midagi ei sobi. Proovi teist otsingut või tüüpi.",
+  "noMatch": "Midagi ei leitud. Proovi teist otsingut või tüüpi.",
   "note": {
     "maps": "Kopeeritakse ainult kaardifailid ja midagi sinu olemasolevat ei asendata.",
     "replace": "Need asendavad mängu enda faile. Kõigest asendatust tehakse varukoopia ja eemaldamine paneb originaalid tagasi.",
@@ -63,7 +63,7 @@
   "showMore": "Näita veel",
   "skins": {
     "back": "Tagasi skinide ja mudelite juurde",
-    "none": "Siin pole veel midagi: sinu mäng kasutab oma omasid. Hangi mõned GameBananast ülaloleva nupuga.",
+    "none": "Siin pole veel midagi: sinu mäng kasutab enda skine ja mudeleid. Hangi mõned GameBananast ülaloleva nupuga.",
     "noneServer": "See server kasutab mängu enda skine ja mudeleid. Hangi mõned ülalt: need lähevad sisse oma nimedega, nii et mängu failid jäävad nagu on.",
     "note": "Relvaskinid, mängijamudelid, sprayd, efektid ja HUD sinu mängus. Ainult sina näed neid. Eemaldamine paneb mängu oma tagasi.",
     "noteServer": "Relvaskinid ja mängijamudelid, mida see server kasutab. Mängijad laadivad need liitumisel alla. Muudatused rakenduvad järgmisest kaardist."
@@ -79,7 +79,7 @@
   "ts": "Terroristid",
   "type": "Tüüp",
   "useOnThisServer": "Kasuta selles serveris",
-  "virusFlag": "GameBanana viirusekontroll märgistas",
+  "virusFlag": "GameBanana viirusekontroll märkis selle kahtlaseks",
   "weaponSkin": "Relvaskin",
   "weaponSkins": "Relvaskinid",
   "whatToGet": "Mida hankida",
@@ -114,8 +114,8 @@
   "mapCount_one": "{{count}} kaart",
   "mapCount_other": "{{count}} kaarti",
   "addedOn": " · lisatud {{date}}",
-  "nameOn": "{{name}} sees",
-  "nameOff": "{{name}} väljas",
+  "nameOn": "{{name}}: sees",
+  "nameOff": "{{name}}: väljas",
   "section": {
     "maps": {
       "name": "Kaardid",

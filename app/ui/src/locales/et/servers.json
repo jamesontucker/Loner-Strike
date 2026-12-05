@@ -37,14 +37,14 @@
     "updatesAfterTheOneGoing": "Server {{name}} uueneb pärast praegu käivat",
     "updating": "Uuendamine: {{name}}",
     "updatingBusy": "Uuendamine: {{name}}…",
-    "playingUnknown": "Loner-Strike ei tea, kes serveris {{name}} mängib. Kas uuendada ikkagi kohe? Server peatub ja käivitub uuesti, seega mängijad katkestatakse mõneks minutiks. Muidu uueneb see ise, kui nad on lahkunud.",
-    "playing_one": "Serveris {{name}} mängib {{count}} inimene. Kas uuendada ikkagi kohe? Server peatub ja käivitub uuesti, seega mängija katkestatakse mõneks minutiks. Muidu uueneb see ise, kui ta on lahkunud.",
-    "playing_other": "Serveris {{name}} mängib {{count}} inimest. Kas uuendada ikkagi kohe? Server peatub ja käivitub uuesti, seega mängijad katkestatakse mõneks minutiks. Muidu uueneb see ise, kui nad on lahkunud."
+    "playingUnknown": "Loner-Strike ei tea, kes serveris {{name}} mängib. Kas uuendada ikkagi kohe? Server peatub ja käivitub uuesti, seega katkeb mängijate ühendus mõneks minutiks. Muidu uueneb see ise, kui nad on lahkunud.",
+    "playing_one": "Serveris {{name}} mängib {{count}} inimene. Kas uuendada ikkagi kohe? Server peatub ja käivitub uuesti, seega katkeb mängija ühendus mõneks minutiks. Muidu uueneb see ise, kui ta on lahkunud.",
+    "playing_other": "Serveris {{name}} mängib {{count}} inimest. Kas uuendada ikkagi kohe? Server peatub ja käivitub uuesti, seega katkeb mängijate ühendus mõneks minutiks. Muidu uueneb see ise, kui nad on lahkunud."
   },
   "unreachable": {
     "tryAgain": "Proovi uuesti",
     "troubleshooting": "Tõrkeotsing",
-    "moreFixesInAllServers": "Rohkem lahendusi: ava „Kõik serverid“ all „Linuxi serveri seadistamine“, siis „Tõrkeotsing“.",
+    "moreFixesInAllServers": "Rohkem lahendusi: lehel „Kõik serverid“ ava „Linuxi serveri seadistamine“, siis „Tõrkeotsing“.",
     "checkingBusy": "Kontrollimine: {{host}}…"
   },
   "servers": {
@@ -124,8 +124,8 @@
     "stop": "Peata",
     "start": "Käivita",
     "takeOffMyList": "Eemalda minu nimekirjast",
-    "stopAsk": "Kas peatada {{name}}? Kõik mängijad katkestatakse.",
-    "restartAsk": "Kas taaskäivitada {{name}}? Kõik mängijad katkestatakse."
+    "stopAsk": "Kas peatada {{name}}? Kõigi mängijate ühendus katkeb.",
+    "restartAsk": "Kas taaskäivitada {{name}}? Kõigi mängijate ühendus katkeb."
   },
   "serverPage": {
     "yourChangesHereArentSaved": "Sinu muudatused siin pole salvestatud. Kas lahkuda salvestamata?",
@@ -177,10 +177,10 @@
     "modsCopiedTo": "Modid kopeeritud serverisse {{name}}",
     "startingIn": "Käivitamine: {{name}}, režiim {{mode}}…",
     "itsOwnersLonerStrike": "selle omaniku Loner-Strike",
-    "playingAskStop_one": "Serveris {{name}} mängib {{count}} inimene. Kas peatada? Mängija katkestatakse.",
-    "playingAskStop_other": "Serveris {{name}} mängib {{count}} inimest. Kas peatada? Mängijad katkestatakse.",
-    "playingAskRestart_one": "Serveris {{name}} mängib {{count}} inimene. Kas taaskäivitada? Mängija katkestatakse.",
-    "playingAskRestart_other": "Serveris {{name}} mängib {{count}} inimest. Kas taaskäivitada? Mängijad katkestatakse.",
+    "playingAskStop_one": "Serveris {{name}} mängib {{count}} inimene. Kas peatada? Tema ühendus katkeb.",
+    "playingAskStop_other": "Serveris {{name}} mängib {{count}} inimest. Kas peatada? Nende ühendus katkeb.",
+    "playingAskRestart_one": "Serveris {{name}} mängib {{count}} inimene. Kas taaskäivitada? Tema ühendus katkeb.",
+    "playingAskRestart_other": "Serveris {{name}} mängib {{count}} inimest. Kas taaskäivitada? Nende ühendus katkeb.",
     "restartServer": "Taaskäivita server",
     "youreAdminShared": "Oled selles jagatud serveris admin. Sinu muudatused toimuvad omaniku serveris ja omanik näeb neid selle tegevuslogis.",
     "youreModeratorShared": "Oled selles jagatud serveris moderaator. Sinu muudatused toimuvad omaniku serveris ja omanik näeb neid selle tegevuslogis.",
@@ -194,7 +194,7 @@
     "addingLonerStrike": "Loner-Strike'i lisamine…",
     "lonerStrikeIsOnThe": "Loner-Strike on serveris",
     "addingLonerStrikeStoppedThe": "Loner-Strike'i lisamine peatus. Riba näitab põhjust.",
-    "thisServerDoesntHaveLoner": "Selles serveris pole veel Loner-Strike'i, seega saad siin seda ainult käivitada, peatada ja adminne hallata. Režiimide, bottide ja muu jaoks lisa Loner-Strike.",
+    "thisServerDoesntHaveLoner": "Selles serveris pole veel Loner-Strike'i, seega saad siin seda ainult käivitada, peatada ja admineid hallata. Režiimide, bottide ja muu jaoks lisa Loner-Strike.",
     "adding": "Lisamine…",
     "stopTheServerFirst": "Peata enne server."
   },
@@ -211,8 +211,8 @@
     "botsPlayOnAnEmpty": "Botid mängivad tühjas serveris",
     "keepsBotsPlayingWhenNobodys": "Hoiab botid mängimas, kui kedagi pole, et server näitaks Steami nimekirjas mängijaid. Kasutab ööpäev läbi serveri protsessorit.",
     "tellMeWhenSomeoneJoins": "Teavita, kui keegi liitub",
-    "aNotificationOnWhenA": "Teavitus selles arvutis, kui inimene sellesse serverisse liitub, kui Loner-Strike on taustal",
-    "aNotificationOnWhenARemote": "Teavitus Loner-Strike'i käitavas arvutis, kui inimene sellesse serverisse liitub, kui rakendus on taustal",
+    "aNotificationOnWhenA": "Teavitus selles arvutis, kui inimene sellesse serverisse liitub ajal, mil Loner-Strike on taustal",
+    "aNotificationOnWhenARemote": "Teavitus Loner-Strike'i käitavas arvutis, kui inimene sellesse serverisse liitub ajal, mil rakendus on taustal",
     "tellMeWhenSomeoneJoins2": "Teavita, kui keegi sellesse serverisse liitub",
     "keepRunningAfterIClose": "Jäta tööle pärast Loner-Strike'i sulgemist<span>Väljas: rakenduse sulgemine peatab selle. Sees: see töötab edasi ja rakendus võtab selle järgmine kord jälle üle</span>",
     "keepRunningAfterIClose2": "Jäta tööle pärast Loner-Strike'i sulgemist",
@@ -274,8 +274,8 @@
     "saving": "Salvestamine…",
     "updates": "Uuendused",
     "itsLonerStrikePluginsAnd": "Selle Loner-Strike'i pluginad ja bottide aju on ajakohased.",
-    "updateByItselfWhenNobodys": "Uuenda ise, kui keegi ei mängi<span>Pärast Loner-Strike'i uuendamist saab see server uued pluginad ja bottide aju, kui see on tühi (botte ei arvestata). Väljas: ainult siis, kui vajutad „Uuenda kohe“</span>",
-    "updateByItselfWhenNobodys2": "Uuenda ise, kui keegi ei mängi",
+    "updateByItselfWhenNobodys": "Uuenda automaatselt, kui keegi ei mängi<span>Pärast Loner-Strike'i uuendamist saab see server uued pluginad ja bottide aju, kui see on tühi (botte ei arvestata). Väljas: ainult siis, kui vajutad „Uuenda kohe“</span>",
+    "updateByItselfWhenNobodys2": "Uuenda automaatselt, kui keegi ei mängi",
     "updateValvesServerFiles": "Uuenda Valve'i serverifaile",
     "getsTheLatestVersionOf": "Hangib Valve'ilt serveri uusima versiooni. Sinu modid ja seaded jäävad alles.",
     "stopTheServerFirst": " Peata enne server.",
@@ -395,7 +395,7 @@
     "connectingTo": "Ühendamine: {{host}}…",
     "sameModesSettingsAdminsAnd": "Samad režiimid, seaded, adminid ja kaardid nagu sinu enda mängul",
     "copyThisServersSetup": "Kopeeri selle serveri seadistus",
-    "theBasicsClassicDeathmatchKnife": "Põhiosad: klassikaline, deathmatch, nuga, surf ja teised sisseehitatud režiimid",
+    "theBasicsClassicDeathmatchKnife": "Põhikomplekt: klassikaline, deathmatch, noaareen, surf ja teised sisseehitatud režiimid",
     "settingUpOnItTakes": "Seadistamine masinas {{host}}. See võtab 5 kuni 15 minutit. Hoia Loner-Strike avatud, kuni see on valmis.",
     "settingUpTheServerIt": "Serveri seadistamine. See võtab paar minutit. Hoia Loner-Strike avatud, kuni see on valmis.",
     "startingTheSetupOn": "Seadistuse käivitamine: {{host}}…",
@@ -434,10 +434,10 @@
     "port": "Port",
     "thePortPlayersConnectTo": "Port, millega mängijad ühenduvad. Igal serveril masinas peab olema oma, vahemikus 27015–27019 (27020 on HLTV jaoks). Seadistus kontrollib enne muutmist, et see oleks masinas vaba.",
     "usedOnThisMachine": "Selles masinas kasutusel: {{ports}}.",
-    "nothingElseOfYoursRuns": "Selles masinas ei tööta midagi muud sinu omast, seega tavaline 27015.",
+    "nothingElseOfYoursRuns": "Selles masinas ei tööta ühtki teist sinu serverit, seega tavaline 27015.",
     "pickAFreePortFrom": " Vali vaba port vahemikus 27015–27019.",
     "name": "Nimi",
-    "likeFridayNightFrags": "Näiteks Reede õhtu fräggimine",
+    "likeFridayNightFrags": "Näiteks Reede õhtu frägid",
     "shownInTheServerBrowser": "Näha serverisirvijas ja tervituslehel.",
     "game": "Mäng",
     "setItUpLike": "Seadista nagu",
@@ -482,7 +482,7 @@
     "runningAServer": "serveri pidamine",
     "keepItSafe": "Hoia see turvalisena",
     "updateLonerStrikeWhenIt": "Uuenda Loner-Strike'i, kui see palub: parandused jõuavad ka sinu serveritesse ja jagamiseks on mõlemal poolel vaja sama versiooni.",
-    "neverGiveOutTheConsole": "Ära anna kunagi kellelegi konsooli (RCON) parooli. Anna inimestele hoopis mängusisene admin nende SteamID-ga lehel „Adminid“ või „Jagatud juhtimine“.",
+    "neverGiveOutTheConsole": "Ära anna kunagi kellelegi konsooli (RCON) parooli. Anna inimestele hoopis mängusisesed adminiõigused nende SteamID järgi lehel „Adminid“ või jaotises „Jagatud juhtimine“.",
     "useAJoinPasswordFor": "Kasuta privaatmängude jaoks liitumisparooli. Muuda seda, kui keegi ei peaks enam sisse saama.",
     "onlyInstallModsMapsAnd": "Installi mode, kaarte ja pluginaid ainult usaldusväärsetest kohtadest: plugin töötab sinu arvutis või masinas.",
     "letTheRightPeopleIn": "Lase sisse õiged inimesed",
@@ -490,7 +490,7 @@
     "friendsOutsideYourNetworkNeed": "Sõbrad väljaspool sinu võrku vajavad sisenemisteed: suuna ruuteris serveri UDP-port edasi või mängige kõik virtuaalses LAN-is (ZeroTier, Radmin VPN, Tailscale). Vaata serveri vahekaarti „Kes saab liituda“.",
     "onWindowsAllowLonerStrike": "Windowsis luba Loner-Strike ja server tulemüürist läbi, kui see küsib, muidu ei saa inimesed ühendust. Klõpsasid „Cancel“? „Windows Security › Allow an app through firewall › hlds.exe“: märgi „Private“ ja „Public“.",
     "shareTheWorkSharedControl": "Jaga tööd („Jagatud juhtimine“)",
-    "inviteOnlyPeopleYouTrust": "Kutsu ainult inimesi, keda usaldad, ja alusta neid moderaatoritena: kickimine, vaigistamine, lühikesed bännid ja kaardi vahetamine katavad enamiku õhtuid.",
+    "inviteOnlyPeopleYouTrust": "Kutsu ainult inimesi, keda usaldad, ja tee nad alguses moderaatoriteks: enamikul õhtutel piisab kickimisest, vaigistamisest, lühikestest bännidest ja kaardi vahetamisest.",
     "makeSomeoneAnAdminWhen": "Tee kellestki admin, kui tal on vaja muuta seadeid, režiime, kaarte ja taaskäivitusi. „Kes saab liituda“, paroolid, masin ja kustutamine jäävad sulle.",
     "lookAtWhatPeopleChanged": "Vaata aeg-ajalt jaotist „Mida inimesed muutsid“; „Võta tagasi“ taastab seaded ja tühistab bännid. Võta ligipääs ära kohe, kui keegi enam ei aita, ja muuda liitumisparooli, kui ta peaks väljapoole jääma.",
     "friendsReachYourAppOn": "Sõbrad jõuavad sinu rakenduseni ühe TCP-pordi kaudu (27030, kui sa seda ei muuda): ava see nupuga oma ruuteris või kasuta virtuaalset LAN-i. Nende jaoks peab sinu rakendus olema avatud. Linuxi serveri puhul jõuavad abilised serverini otse selle aadressil („Veebileht, allalaadimised ja Discord“), seega võib sinu arvuti olla väljas.",
@@ -498,7 +498,7 @@
     "backUpAServerBefore": "Varunda server enne suuri muudatusi („Seisund“, „Varunda see server“) ja hoia koopiat kuskil mujal. „Seaded“, „Varundamine ja taastamine“ salvestab kõik korraga.",
     "botsCostCpuOnA": "Botid kulutavad protsessorit: väikeses masinas vähem botte või üldse mitte, kui keegi ei mängi („Botid mängivad tühjas serveris“).",
     "aDailyRestartKeepsA": "Igapäevane taaskäivitus hoiab kaua töötava serveri värskena („Seisund“, „Igapäevane taaskäivitus“).",
-    "dontGiveEveryoneAdminA": "Ära anna kõigile adminni: paar usaldusväärset inimest õige rolliga on parem kui hulk kõigi õigustega."
+    "dontGiveEveryoneAdminA": "Ära anna kõigile adminiõigusi: paar usaldusväärset inimest õige rolliga on parem kui hulk inimesi kõigi õigustega."
   },
   "whereToHost": {
     "whereToHost": "Kus hostida",
@@ -534,7 +534,7 @@
     "readingTheCrashFilesOn": "Krahhifailide lugemine masinas {{host}}…",
     "readingTheServersCrashFiles": "Serveri krahhifailide lugemine…",
     "noCrashesRecorded": "Krahhe pole registreeritud.",
-    "showTheNewest10": "Näita uusimat 10",
+    "showTheNewest10": "Näita 10 uusimat",
     "showAll_one": "Näita kõiki ({{count}})",
     "showAll_other": "Näita kõiki ({{count}})",
     "postCrashesToDiscord": "Postita krahhid Discordi",
@@ -588,7 +588,7 @@
   },
   "wholeNumber": "{{what}}: täisarv vahemikus {{min}}–{{max}}.",
   "uptime": {
-    "justStarted": "just käivitus"
+    "justStarted": "äsja käivitatud"
   },
   "crashText": {
     "lastMarks": "viimased märgid:",
@@ -697,7 +697,7 @@
   "security": {
     "passwords": {
       "label": "SSH-sisselogimine ainult võtmega",
-      "why": "Paroolisisselogimised on sees, seega võib igaüks internetis jätkuvalt arvata. Loner-Strike kasutab sinu võtit, seega on paroolide väljalülitamine ohutu."
+      "why": "Paroolisisselogimised on sees, seega saab igaüks internetist lõputult paroole proovida. Loner-Strike kasutab sinu võtit, seega on paroolide väljalülitamine ohutu."
     },
     "user": {
       "label": "Ei tööta root'ina",

@@ -62,7 +62,7 @@
     "outInstall": "Loner-Strike {{version}} on väljas. Installi see „Seadetest“.",
     "latest": "Sul on uusim versioon.",
     "checking": "Uuenduste kontrollimine…",
-    "didntInstall": "Uuendus ei installinud.",
+    "didntInstall": "Uuendust ei õnnestunud installida.",
     "installedRestarting": "Installitud. Taaskäivitamine…",
     "installingVersion": "Loner-Strike {{version}} installimine…",
     "out": "Loner-Strike {{version}} on väljas",

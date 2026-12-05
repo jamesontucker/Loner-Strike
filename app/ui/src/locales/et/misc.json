@@ -48,7 +48,7 @@
     "suggests": "Režiimi autor soovitab {{min}}–{{max}}",
     "reset": "Lähtesta",
     "limitsGroup": "Piirangud",
-    "limitHelp": "Mugavuspiir (vaikimisi {{value}}). Kõrgem võib paljude mängijatega serverites lagi tekitada."
+    "limitHelp": "Mugavuspiir (vaikimisi {{value}}). Kõrgem väärtus võib paljude mängijatega serveri lagama panna."
   },
   "job": {
     "downloading": "Allalaadimine {{done}} / {{total}}",
@@ -131,9 +131,9 @@
     }
   },
   "docs": {
-    "reference": "Ava viide brauseris: {{what}}",
+    "reference": "Ava teatmik brauseris: {{what}}",
     "docs": "Ava brauseris juhendid: {{what}}",
-    "referenceLabel": "Viide",
+    "referenceLabel": "Teatmik",
     "docsLabel": "Juhendid",
     "referenceStudio": "kõik Mängurežiimide stuudio sõlmed",
     "referenceEditor": "kaardiredaktori tööriistad ja klahvid (ning selle olemid)"
@@ -169,11 +169,11 @@
       }
     },
     "placeholder": {
-      "server": "Täidab serveri nime",
-      "player": "Täidab mängija nime",
-      "map": "Täidab kaardi",
-      "mode": "Täidab mängurežiimi",
-      "players": "Täidab mängijate arvu"
+      "server": "Lisab serveri nime",
+      "player": "Lisab mängija nime",
+      "map": "Lisab kaardi nime",
+      "mode": "Lisab mängurežiimi nime",
+      "players": "Lisab mängijate arvu"
     },
     "unreachable": "Rakendusega ei saanud ühendust.",
     "title": "Tervitusleht",
@@ -214,7 +214,7 @@
     "remove": "Eemalda",
     "removed": "Bottide häälkäsklused eemaldatud.",
     "removing": "Eemaldamine…",
-    "settingUp": "Hääle seadistamine serverisse…",
+    "settingUp": "Hääle seadistamine serveris…",
     "turningOn": "Hääle sisselülitamine…",
     "turningOff": "Hääle väljalülitamine…",
     "title": "Bottide häälkäsklused",
@@ -251,11 +251,11 @@
   "playVoice": {
     "use": "Räägi bottidega",
     "note": "Räägi oma bottidega mikrofoni kaudu nagu tiimi häälchatis: „rush b“, „flash for me“, „drop me an AWP“. Kui TI-vestlus on sees, räägivad nad vastu.",
-    "privacy": "Kui hostid mängu lehelt „Mängi“, kuulab Loner-Strike sinu mikrofoni ja muudab öeldu selles arvutis tekstiks, seejärel annab selle sinu tiimi bottidele nagu kirjutatud tiimichati. „Alati sees“ saadab kõnemudelile ainult hetked, kui räägid; „Vajuta ja räägi“ ainult selle, mida ütled klahvi all hoides. Heli ei hoita ega saadeta kuhugi.",
+    "privacy": "Kui hostid mängu lehelt „Mängi“, kuulab Loner-Strike sinu mikrofoni ja muudab öeldu selles arvutis tekstiks, seejärel annab selle sinu tiimi bottidele nagu tiimichatti kirjutatud sõnumi. „Alati sees“ saadab kõnemudelile ainult hetked, kui räägid; „Vajuta ja räägi“ ainult selle, mida ütled klahvi all hoides. Heli ei hoita ega saadeta kuhugi.",
     "off": "Väljas",
     "always": "Alati sees",
     "ptt": "Vajuta ja räägi",
-    "hostOnly": "Siin saadakse aru ainult sinu enda häälest; kõigi omade jaoks kasuta dedikeeritud serverit.",
+    "hostOnly": "Siin saadakse aru ainult sinu enda häälest; kui tahad, et kõigi hääl töötaks, kasuta dedikeeritud serverit.",
     "stays": "Sinu mikrofoni heli jääb sellesse arvutisse.",
     "waiting": "Sees. Kuulab, kui hostid mängu lehelt „Mängi“.",
     "starting": "Kuulamise alustamine…",
@@ -264,21 +264,21 @@
     "pttReady": "Valmis: rääkimiseks hoia {{key}}",
     "needsModels": "See vajab esmalt kõnemudeleid.",
     "notWorking": "Ei tööta: {{reason}}",
-    "silentMac": "Mikrofonist ei tule heli. Luba Loner-Strike: „Süsteemiseaded > Privaatsus ja turvalisus > Mikrofon“, siis lülita see välja ja uuesti sisse.",
+    "silentMac": "Mikrofonist ei tule heli. Luba Loner-Strike: „System Settings > Privacy & Security > Microphone“, siis lülita see välja ja uuesti sisse.",
     "silentWindows": "Mikrofonist ei tule heli. Kontrolli, et see poleks vaigistatud ja et Windows lubab rakendustel seda kasutada („Sätted > Privaatsus > Mikrofon“).",
     "unsupported": "Häälkäsklused mikrofonist töötavad Windowsi ja Maci rakendustes.",
     "noProgram": "Selles Loner-Strike'i koopias pole hääleprogrammi. Rakenduse uuesti installimine peaks selle parandama.",
     "englishOnly": "Praegu ainult inglise keel.",
     "key": "Vajuta-ja-räägi klahv",
-    "keyIsVoice": "Sinu mängu häälklahv, et tunne oleks sama (see räägib ka teiste mängijatega).",
+    "keyIsVoice": "Sinu häälklahv mängus, et kõik oleks harjumuspärane (sellega räägid ka teiste mängijatega).",
     "keyOther": "Sinu mängu häälklahv on {{key}}; see räägib ka teiste mängijatega.",
     "keyWhere": "Loner-Strike paneb selle sinu faili userconfig.cfg ja võtab välja, kui see on väljas.",
     "keyButton": "Vajuta-ja-räägi klahv: {{key}}. Klõpsa, siis vajuta klahvi või hiirenuppu",
     "pressKey": "Vajuta klahvi…",
     "useVoiceKey": "Kasuta minu häälklahvi ({{key}})",
     "mic": "Mikrofon",
-    "micDefault": "Süsteemi vaikimisi",
-    "micDefaultNamed": "Süsteemi vaikimisi ({{name}})",
+    "micDefault": "Süsteemi vaikeseade",
+    "micDefaultNamed": "Süsteemi vaikeseade ({{name}})",
     "micGone": "{{name}} (pole ühendatud)",
     "level": "Mikrofoni tase",
     "test": "Testi",
@@ -287,7 +287,7 @@
     "heard": "Kuuldud:",
     "askFirst": "Lülitada bottide häälkäsklused sisse? Kui hostid mängu lehelt „Mängi“, kuulab Loner-Strike sinu mikrofoni ja muudab öeldu selles arvutis tekstiks. Heli ei hoita ega saadeta kuhugi ja aru saadakse ainult sinu enda häälest.",
     "askFirstPtt": "„Vajuta ja räägi“ lisab sinu faili userconfig.cfg klahvisidumise.",
-    "askInstall": "See vajab esmalt kõnemudeleid ({{size}}), mis installitakse sellesse arvutisse üks kord ja on ühised sinu serverite häälega.",
+    "askInstall": "See vajab esmalt kõnemudeleid ({{size}}), mis installitakse sellesse arvutisse üks kord ja mida kasutab ka sinu serverite hääl.",
     "turnOn": "Lülita sisse"
   },
   "files": {
@@ -307,7 +307,7 @@
     "ofN": "({{i}} / {{n}})",
     "closeFirst": "Sulge esmalt: {{names}}",
     "scopeServer": "Sinu mängu ja teisi servereid uuendatakse eraldi.",
-    "scope": "Sinu serverid uuendavad end ise.",
+    "scope": "Sinu serverid uuenevad ise.",
     "waiting": "Ootavad uuendused: {{whose}}.",
     "closeToUpdate": "Uuendamiseks sulge: {{names}}.",
     "details": "Üksikasjad",
@@ -335,7 +335,7 @@
     "addTime": "Lisa 10 minutit",
     "modeVote": "Alusta režiimihääletust",
     "startingVote": "Režiimihääletuse alustamine…",
-    "modeVoteInfo": "Kõik hääletavad järgmise režiimi ja siis sellele kaardi poolt",
+    "modeVoteInfo": "Kõik valivad hääletusega järgmise režiimi ja siis sellele kaardi",
     "peaceful": "Rahumeelsed botid",
     "peacefulInfo": "Botid seisavad paigal ega tulista. Uuesti võitlemiseks lülita see välja.",
     "allBots": "Kõik bottide seaded",
@@ -444,7 +444,7 @@
     "stations": "Jaamad",
     "chill": "Rahulik",
     "support": "Toeta SomaFM-i",
-    "live": "Otse",
+    "live": "Eetris",
     "button": "Raadio"
   }
 }

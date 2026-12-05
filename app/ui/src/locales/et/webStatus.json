@@ -3,7 +3,7 @@
     "couldntReachTheApp": "Rakendusega ei saanud ühendust."
   },
   "webStatus": {
-    "theServiceMovedToPort": "Teenus kolis porti {{port}}. Suuna Cloudflare'is hostname aadressile http://localhost:{{port}}.",
+    "theServiceMovedToPort": "Teenus kolis pordile {{port}}. Suuna Cloudflare'is hostname aadressile http://localhost:{{port}}.",
     "theServiceIsUpdated": "Teenus on uuendatud",
     "theServiceIsSetUp": "Teenus on seadistatud. HTTPS-sertifikaat võib võtta minuti.",
     "theServiceIsSetUp2": "Teenus on seadistatud",
@@ -23,7 +23,7 @@
     "itsOffFillInThe": "See on väljas. Täida seaded ja vajuta „Installi“.",
     "runningOnTheServerIt": "Töötab serveris. See saadab Discordi sõnumeid. Lisa aadress kiirete allalaadimiste, abiliste jagatud juhtimise ja oma veebilehe jaoks.",
     "game": "Mäng",
-    "thePageWorksTheGame": "Leht töötab. Mänguserver ei vasta sellele praegu, seega sinu sait näitab seda võrguühenduseta.",
+    "thePageWorksTheGame": "Leht töötab. Mänguserver ei vasta sellele praegu, seega näitab sinu sait, et server pole võrgus.",
     "statusPageAddress": "Olekulehe aadress",
     "visitCounterAddress": "Külastusloenduri aadress",
     "fastDownloads": "Kiired allalaadimised",
@@ -89,7 +89,7 @@
     "removedWhenYouSave": "Eemaldatakse salvestamisel",
     "saved": "Salvestatud",
     "webhookUrlFor": "Webhooki URL: {{what}}",
-    "keep": "Jäta",
+    "keep": "Jäta alles",
     "remove": "Eemalda"
   },
   "secretInput": {

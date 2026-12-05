@@ -19,7 +19,7 @@
   "copyFailed": "Kopeerimine ebaõnnestus. Vali tekst ja kopeeri see käsitsi.",
   "didnTWork": "Ei töötanud",
   "done": "Valmis",
-  "intro": "Lase koodiagentidel nagu Claude Code kasutada Loner-Strike'i tööriistu (beeta): lugeda kaarte, kontrollida neid bottide jaoks, ehitada kaardiredaktoris, parandada nav-faile, juhtida sinu servereid. Ühenduda saavad ainult selle arvuti programmid, kellel on token.",
+  "intro": "Lase koodiagentidel nagu Claude Code kasutada Loner-Strike'i tööriistu (beeta): lugeda kaarte, kontrollida neid bottide jaoks, ehitada kaardiredaktoris, parandada nav-faile, juhtida sinu servereid. Ühenduda saavad ainult selle arvuti programmid, millel on token.",
   "limits": {
     "secrets": "Paroole, tokeneid ja võtmeid agentidele kunagi ei näidata.",
     "text": "Agendid saavad teha seda, mida sina rakenduses, samade lehtede reeglite järgi. Enne kõike, mis kustutab, eemaldab, kickib või bännib, peatab serveri, kus inimesed on, sulgeb sinu mängu või läheb avalikuks või võrku, küsitakse siin sinult. Need jäävad ainult sulle:",
@@ -36,8 +36,8 @@
   "saving": "Seade salvestamine…",
   "setup": {
     "agent": "Sinu agent",
-    "http": "Agentidele, kes ei saa programme käivitada, või kui eelistad HTTP-d. Aadress ja token on seadistuses: hoia allpool sama token üle taaskäivituste või kopeeri see pärast iga taaskäivitust uuesti.",
-    "movingPort": "Uude porti kolimine…",
+    "http": "Agentidele, kes ei saa programme käivitada, või kui eelistad HTTP-d. Aadress ja token on seadistuses: jäta allpool token taaskäivitamisel samaks või kopeeri see pärast iga taaskäivitust uuesti.",
+    "movingPort": "Uuele pordile kolimine…",
     "note": "Seadista üks kord. Tavaline seadistus käivitab Loner-Strike'i silla, mis leiab rakenduse ise, nii et see töötab ka pärast taaskäivitusi.",
     "port": "Port TI-agentidele",
     "portRange": "Vali port vahemikust 1024 kuni 65535.",
@@ -45,7 +45,7 @@
     "httpInstead": "Ühenda hoopis HTTP kaudu tokeniga"
   },
   "token": {
-    "keep": "Hoia sama token üle taaskäivituste",
+    "keep": "Jäta token taaskäivitamisel samaks",
     "keepNote": "HTTP-seadistuste jaoks. Väljas: iga Loner-Strike'i käivitumisel uus token, nii et vana lakkab ise töötamast.",
     "made": "Uus token tehtud.",
     "makingLong": "Uue tokeni tegemine…",

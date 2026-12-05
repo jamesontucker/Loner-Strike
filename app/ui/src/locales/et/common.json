@@ -16,7 +16,7 @@
   "builtIn": "Sisseehitatud",
   "button": "Nupp",
   "cancel": "Loobu",
-  "cards": "Kaardid",
+  "cards": "Ruudustik",
   "changed": "Muudetud",
   "choose": "Vali…",
   "choosePictures": "Vali pildid…",
@@ -63,8 +63,8 @@
   "note": "Märkus",
   "original": "Originaal",
   "pageFailed": {
-    "title": "See leht ei laadinud",
-    "text": "Loner-Strike võis pärast selle lehe avamist uueneda või katkes ühendus."
+    "title": "Lehte ei õnnestunud laadida",
+    "text": "Loner-Strike'i võidi pärast selle lehe avamist uuendada või katkes ühendus."
   },
   "pickedHint": "Valitud vihje",
   "playedLately": "Hiljuti mängitud",

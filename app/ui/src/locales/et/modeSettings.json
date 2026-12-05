@@ -32,14 +32,14 @@
     "options": {
       "0": "Tavaline",
       "1": "Minimaalne",
-      "2": "Raadio",
+      "2": "Ainult raadio",
       "3": "Väljas"
     }
   },
   "bot_join_team": {
     "name": "Botid liituvad",
     "options": {
-      "0": "Kõik",
+      "0": "Suvaline",
       "1": "Terroristid",
       "2": "CT-d"
     }
@@ -100,7 +100,7 @@
     "name": "Kui jultunult",
     "options": {
       "0": "Varjatud",
-      "1": "Segamini",
+      "1": "Segatud",
       "2": "Rage"
     }
   },
@@ -147,7 +147,7 @@
     }
   },
   "gm_hack_noflash": {
-    "name": "No flash ja no smoke",
+    "name": "No flash / no smoke",
     "options": {
       "0": "Sees",
       "1": "Väljas"
@@ -270,14 +270,14 @@
     }
   },
   "gm_hb_radio": {
-    "name": "Lisa raadiokäsud",
+    "name": "Lisaraadiokäsud",
     "options": {
       "0": "Sees",
       "1": "Väljas"
     }
   },
   "gm_hb_disrespect": {
-    "name": "Botid võivad olla ropud",
+    "name": "Botid võivad olla ülbed",
     "options": {
       "0": "Sees",
       "1": "Väljas"
@@ -499,7 +499,7 @@
     }
   },
   "wc3_ult_cooldown": {
-    "name": "Ultimate'i jahtumisaeg",
+    "name": "Ultimate'i ooteaeg",
     "options": {
       "0": "Lühike",
       "1": "Tavaline",
@@ -578,7 +578,7 @@
     }
   },
   "kz_hook_prize": {
-    "name": "Konks pärast finišit",
+    "name": "Hook pärast finišit",
     "options": {
       "0": "Sees",
       "1": "Väljas"
@@ -607,7 +607,7 @@
       "0": "Lihtne",
       "1": "Tavaline",
       "2": "Raske",
-      "3": "Õudusunenägu"
+      "3": "Luupainaja"
     }
   },
   "lst_revive": {
@@ -669,7 +669,7 @@
     }
   },
   "lst_lives": {
-    "name": "Õudusunenäo elud",
+    "name": "Luupainaja elud",
     "options": {
       "0": "3",
       "1": "5",
@@ -685,7 +685,7 @@
     }
   },
   "lst_buy_anywhere": {
-    "name": "Osta kõikjal",
+    "name": "Ostmine kõikjal",
     "options": {
       "0": "Väljas",
       "1": "Lainete vahel"
@@ -1085,10 +1085,10 @@
     }
   },
   "bot_allow_rogues": {
-    "name": "Omapäi botid",
+    "name": "Omapäised botid",
     "options": {
       "0": "Mõned",
-      "1": "Puudub"
+      "1": "Puuduvad"
     }
   },
   "bot_quota_mode": {
@@ -1252,8 +1252,8 @@
   "mp_weapons_allow_map_placed": {
     "name": "Kaardi relvad",
     "options": {
-      "0": "Jäta",
-      "1": "Eemalda"
+      "0": "Alles",
+      "1": "Eemaldatud"
     }
   },
   "mp_scoreboard_showhealth": {
@@ -1285,7 +1285,7 @@
     }
   },
   "mp_c4timer": {
-    "name": "C4 taimer",
+    "name": "C4-taimer",
     "options": {
       "0": "25 s",
       "1": "35 s",

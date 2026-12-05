@@ -62,7 +62,7 @@
     "map": "Kaart",
     "mapInfo": "Esmalt hiljuti mängitud ja lemmikkaardid, siis selle režiimi jaoks tehtud kaardid. Ava loend ja kirjuta otsimiseks.",
     "timeLimit": "Ajalimiit",
-    "timeLimitInfo": "Kui kaua kaart kestab enne järgmist. „Puudub“ mängib, kuni sa selle vahetad.",
+    "timeLimitInfo": "Kui kaua kaart kestab enne järgmist. „Puudub“: kaarti mängitakse, kuni sa selle vahetad.",
     "asMode": "Nagu režiimis",
     "none": "Puudub",
     "noBots": "Puuduvad",
@@ -110,7 +110,7 @@
     "forThisMode": "Kaardid selle režiimi jaoks",
     "search": "Otsi kaarte",
     "label": "Kaardid",
-    "noMatchGetMore": "Ükski kaart ei sobi. Leia rohkem lehelt „<link>Hangi juurde</link>“.",
+    "noMatchGetMore": "Kaarte ei leitud. Leia rohkem lehelt „<link>Hangi juurde</link>“.",
     "favorite": "lemmik",
     "recentShort": "Hiljutised"
   },
@@ -127,7 +127,7 @@
     "whichMaps": "Millised kaardid",
     "finding": "Selle režiimi kaartide otsimine…",
     "noneForMode": "Ükski kaart ei paista olevat selle režiimi jaoks tehtud, seega siin on kõik kaardid.",
-    "noMatch": "Siin ei sobi päringuga „{{q}}“ ükski kaart.",
+    "noMatch": "Otsingule „{{q}}“ ei vasta siin ükski kaart.",
     "changeTo": "Vaheta kaardiks {{map}}",
     "changeToAny": "Vaheta kaarti"
   }

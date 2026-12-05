@@ -12,8 +12,8 @@
     "isBanned": "{{player}} on bännitud",
     "banning": "Bännimine: {{player}}…",
     "aTimedBanAlsoEnds": "Ajutine bänn lõpeb ka siis, kui server taaskäivitub.",
-    "banWeek": "Bännida mängija {{player}} nädalaks? Kui ta mängib, ta kickitakse. {{note}}",
-    "banGood": "Bännida mängija {{player}} jäädavalt? Kui ta mängib, ta kickitakse. {{note}}"
+    "banWeek": "Bännida mängija {{player}} nädalaks? Kui ta mängib, kickitakse ta. {{note}}",
+    "banGood": "Bännida mängija {{player}} igaveseks? Kui ta mängib, kickitakse ta. {{note}}"
   },
   "banButton": {
     "banning": "Bännimine…",
@@ -24,7 +24,7 @@
     "resetStats": "Lähtesta statistika",
     "statsReset": "Statistika lähtestatud",
     "resettingStats": "Statistika lähtestamine…",
-    "statsRanks": "Statistika ja kohad",
+    "statsRanks": "Statistika ja edetabel",
     "everyoneWhoHasPlayedHere": "Kõik, kes on siin mänginud, järjestatud samamoodi nagu mängus /rank ja /top15. Botid jäetakse välja.",
     "refresh": "Värskenda",
     "refreshing": "Värskendamine…",
@@ -34,8 +34,8 @@
     "searchPlayers": "Otsi mängijaid",
     "sortBy": "Järjesta",
     "rankIsTheOrderRank": "Koht on järjestus, mida kasutavad /rank ja /top15: tapud miinus surmad ja tiimikaaslaste tapud. HS on headshotide osa tappudest, Täpsus tabanud lasude osa.",
-    "nobodyMatchesThat": "Keegi ei sobi.",
-    "noRankedPlayersYetStats": "Järjestatud mängijaid veel pole. Statistika hakkab lugema, kui keegi on raundi mänginud.",
+    "nobodyMatchesThat": "Kedagi ei leitud.",
+    "noRankedPlayersYetStats": "Edetabelis pole veel kedagi. Statistika hakkab kogunema, kui keegi on raundi ära mänginud.",
     "noStatsYetTheyShow": "Statistikat veel pole. See ilmub pärast kaardi lõppu või kui vajutad mängu ajal „Värskenda“.",
     "playersByRank": "Mängijad koha järgi",
     "player": "Mängija",
@@ -66,7 +66,7 @@
     "shotsHits": "Lasud / tabamused",
     "teamKills": "Tiimikaaslaste tapud",
     "bombs": "Pommid",
-    "plantedWentOffDefused": "pandud {{planted}}, plahvatas {{exploded}}, demineeritud {{defused}}",
+    "plantedWentOffDefused": "pandud {{planted}}, plahvatanud {{exploded}}, demineeritud {{defused}}",
     "whereTheirShotsHit": "Kuhu nende lasud tabasid",
     "head": "Pea",
     "chest": "Rind",
@@ -81,7 +81,7 @@
     "everyChatLineIsKept": "Iga chati rida hoitakse alles. Logi kasvades kustutatakse vanimad read.",
     "searchNamesSteamidsOrWords": "Otsi nimesid, SteamID-sid või sõnu",
     "searchTheChatLog": "Otsi chati logist",
-    "nothingMatchesThat": "Midagi ei sobi.",
+    "nothingMatchesThat": "Midagi ei leitud.",
     "nothingSaidYetChatShows": "Veel pole midagi öeldud. Chat ilmub siia, kui inimesed räägivad.",
     "chatLines": "Chati read",
     "team": "(tiim)",
@@ -205,7 +205,7 @@
     "playersCanApplyToModerate": "Mängijad saavad Loner-Strike'i Discordist kandideerida selle serveri moderaatoriks.",
     "letLonerStrikeDiscordModerators": "Lase Loner-Strike'i Discordi moderaatoritel otsustada",
     "applicationsAlsoGoToThe": "Taotlused lähevad ka Discordi moderaatoritele, kes saavad neid kinnitada või tagasi lükata. Saad alati ise otsustada.",
-    "honorLonerStrikeSupporters": "Austa Loner-Strike'i toetajaid",
+    "honorLonerStrikeSupporters": "Tõsta Loner-Strike'i toetajad esile",
     "supportersOnThisServerGet": "Selle serveri toetajad saavad toetaja VIP-i („Adminid › VIP ja annetused“). Sinu rakendus küsib ainult praegu serveris olevate mängijate kohta."
   },
   "applications": {
@@ -244,10 +244,10 @@
   },
   "supporterVip": {
     "savingSupporterVip": "Toetaja VIP-i salvestamine…",
-    "theSupportersVipSettingsDidnt": "Toetajate VIP-seaded ei laadinud",
+    "theSupportersVipSettingsDidnt": "Toetajate VIP-seadete laadimine ebaõnnestus",
     "lonerStrikeDidntAnswerIf": "Loner-Strike ei vastanud. Kui see alles käivitub, oota hetk ja proovi uuesti.",
     "lonerStrikeSupporters": "Loner-Strike'i toetajad",
-    "peopleWhoSupportLonerStrike": "Loner-Strike'i toetajad saavad ametlikes serverites kosmeetilise VIP-i. Saad seda austada ka oma serverites: sinu rakendus küsib Loner-Strike'ilt ainult praegu serveris olevate mängijate kohta. See ei anna kunagi admini õigusi, varustust, raha ega võimeid.",
+    "peopleWhoSupportLonerStrike": "Loner-Strike'i toetajad saavad ametlikes serverites kosmeetilise VIP-i. Saad seda arvestada ka oma serverites: sinu rakendus küsib Loner-Strike'ilt ainult praegu serveris olevate mängijate kohta. See ei anna kunagi admini õigusi, varustust, raha ega võimeid.",
     "offUnlessYouTurnIt": "Väljas, kui sa seda sisse ei lülita.",
     "claimTheServerFirstUnder": "Registreeri esmalt server: „Jagatud juhtimine › Loner-Strike'i rollid“.",
     "thisIsAnOfficialServer": "See on ametlik server: toetajad saavad siin alati oma VIP-i.",
@@ -283,8 +283,8 @@
   },
   "head": {
     "playerReportsTheChatLog": "Mängijate kaebused, chati logi, vaigistused ja ropendamisfilter, bännid ning kõik, kes on liitunud.",
-    "playerStatsAndRanksAnd": "Mängijate statistika ja kohad ning 5v5 matšid.",
-    "playerReportsTheChatLog2": "Mängijate kaebused, chati logi, vaigistused ja ropendamisfilter, bännid, kõik, kes on liitunud, statistika ja kohad ning 5v5 matšid.",
+    "playerStatsAndRanksAnd": "Mängijate statistika ja edetabel ning 5v5 matšid.",
+    "playerReportsTheChatLog2": "Mängijate kaebused, chati logi, vaigistused ja ropendamisfilter, bännid, kõik, kes on liitunud, statistika ja edetabel ning 5v5 matšid.",
     "moderation": "Modereerimine",
     "stats": "Statistika"
   },

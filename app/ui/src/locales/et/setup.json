@@ -12,7 +12,7 @@
     "games": "Mäng",
     "content": "Mida installida",
     "review": "Ülevaade",
-    "install": "Installi"
+    "install": "Installimine"
   },
   "welcome": {
     "tagline": "Mängi Counter-Strike'i nagu 2004. aastal,<br/>üksi või sõpradega, keda sul pole.",
@@ -36,16 +36,16 @@
     "alreadySetUp": "Juba seadistatud; valimine uuendab seda",
     "foreign": "Installitud on teised modid; Loner-Strike töötab nende kõrval",
     "ready": "Valmis seadistamiseks",
-    "same": "Mõlemad kasutavad samu botte. Condition Zero lisab rohkem bottide hääli ja oma versioonid kaartidest.",
+    "same": "Mõlemad kasutavad samu botte. Condition Zero lisab bottidele rohkem hääli ja kaartide oma versioonid.",
     "mac": "Macis töötab Counter-Strike CrossOveri kaudu (Windowsi Steam CrossOveri „pudelis“) ja sealt leidis Loner-Strike sinu mängud. Parallelsi puhul kasuta Windowsis Loner-Strike'i Windowsi versiooni."
   },
   "content": {
     "title": "Mida installida",
     "howMuch": "Kui palju",
     "everything": "Kõik ({{count}})",
-    "basicsOnly": "Ainult põhitõed",
-    "pick": "Lase mul valida",
-    "basicsNote": "Põhitõed on alati kaasas: {{basics}}. Hiljem saad lehel „Modid“ mida tahes lisada või eemaldada.",
+    "basicsOnly": "Ainult põhikomplekt",
+    "pick": "Vali ise",
+    "basicsNote": "Põhikomplekt on alati kaasas: {{basics}}. Hiljem saad lehel „Modid“ mida tahes lisada või eemaldada.",
     "selected": "Valitud <b>{{count}}</b> / {{total}}",
     "selectAll": "Vali kõik",
     "clear": "Tühjenda",
@@ -62,8 +62,8 @@
     "ls": "Loner-Strike:",
     "lsText": "bottide stiilid, püsibotid (samad nimed tulevad ikka tagasi nagu päris serveris), Režiimimenüü (mängus F3) ja see rakendus",
     "modes": "Režiimid ja lisad:",
-    "modesBasics": "põhitõed",
-    "modesPlus": "põhitõed ja lisaks {{list}}",
+    "modesBasics": "põhikomplekt",
+    "modesPlus": "põhikomplekt ja lisaks {{list}}",
     "how": "See laadib alla algsetest projektidest (kaardid GameBananast), kompileerib pluginad ja teeb varukoopia igast failist, mille asendab.",
     "sizeBasics": "Umbes 15 MB, lisaks populaarsed kaardid, mida sul veel pole. Tavaliselt 2 kuni 4 minutit.",
     "sizeAll": "Umbes 100 MB, lisaks populaarsed kaardid, mida sul veel pole. Tavaliselt 4 kuni 8 minutit.",

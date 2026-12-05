@@ -12,7 +12,7 @@
     "leaveWithoutSavingYourChanges": "Kas lahkuda selle ringluse muudatusi salvestamata?",
     "leave": "Lahku",
     "rotationSavedItCountsFrom": "Ringlus salvestatud. See kehtib järgmisest kaardivahetusest.",
-    "removeSOwnListIt": "Kas eemaldada režiimi {{mode}} oma nimekiri? See läheb tagasi: {{fallback}}.",
+    "removeSOwnListIt": "Kas eemaldada režiimi {{mode}} oma nimekiri? Siis kasutab see jälle: {{fallback}}.",
     "remove": "Eemalda",
     "removingSOwnRotation": "Režiimi {{modeName}} oma ringluse eemaldamine…",
     "mapRotation": "Kaardiringlus",
@@ -87,8 +87,8 @@
     "moveMessageDown": "Liiguta sõnum {{number}} alla",
     "removeMessage": "Eemalda sõnum {{number}}",
     "addAMessage": "Lisa sõnum",
-    "fillIns": "Täiendid",
-    "fillsIn": "Täidab: {{field}}",
+    "fillIns": "Asendusväljad",
+    "fillsIn": "Lisab: {{field}}",
     "clickOneToAdd": "Klõpsa ühel, et lisada see muudetavasse sõnumisse. Mäng täidab need sõnumi näitamisel.",
     "tapOneToAdd": "Puuduta üht, et lisada see muudetavasse sõnumisse. Mäng täidab need sõnumi näitamisel.",
     "preview": "Eelvaade",
@@ -151,7 +151,7 @@
     "savingTheMapToGo": "Tagasimineku kaardi salvestamine…",
     "savingTheModeToGo": "Tagasimineku režiimi salvestamine…",
     "whenTheServerEmpties": "Kui server tühjeneb",
-    "onceTheLastRealPlayer": "Kui viimane päris mängija on lahkunud, oota veidi ja mine siis tagasi sinu valitud kaardile ja režiimile. Botid ei loe mängijateks.",
+    "onceTheLastRealPlayer": "Kui viimane päris mängija on lahkunud, ootab server veidi ja läheb siis tagasi sinu valitud kaardile ja režiimile. Botte ei loeta mängijateks.",
     "goBackToASet": "Mine tagasi kindlale kaardile",
     "soTheNextPeopleTo": "Et järgmised liitujad leiaksid serveri sellisena, nagu sulle meeldib.",
     "yourOwnGameClosesWhen": "Sinu enda mäng suletakse, kui sealt lahkud, seega on see oluline peamiselt dedikeeritud serveris.",
@@ -161,7 +161,7 @@
     "mapToGoBackTo": "Kaart, millele tagasi minna",
     "modeKeepTheModeOr": "Režiim<span>Jäta režiim samaks või vaheta.</span>",
     "modeToGoBackTo": "Režiim, millele tagasi minna",
-    "keepTheCurrentMode": "Jäta praegune režiim",
+    "keepTheCurrentMode": "Jäta praegune režiim alles",
     "theDailyRestartIsOn": "Igapäevane taaskäivitus on vahekaardil „<TabLink>Seisund</TabLink>“."
   },
   "dailyRestartSection": {
@@ -207,12 +207,12 @@
     "savingTheSetting": "Seade salvestamine…"
   },
   "sample": {
-    "fridayNightFrags": "Reede õhtu fräggimine"
+    "fridayNightFrags": "Reede õhtu frägid"
   },
   "examples": {
     "joinOurDiscordDiscordGg": "Liitu meie Discordiga: discord.gg/yourserver",
     "rulesNoCheatingNoSpawn": "Reeglid: ei mingit petmist, ei mingit spawnis kämpimist, ole viisakas.",
-    "sayRtvToVoteFor": "Uue kaardi hääletamiseks ütle rtv. Järgmisena: {nextmap}",
+    "sayRtvToVoteFor": "Kirjuta rtv ja hääleta uue kaardi poolt. Järgmine kaart: {nextmap}",
     "likeTheServerSayDonate": "Meeldib server? Ütle /donate ja aita seda käigus hoida."
   },
   "extrasTabs": {
@@ -253,5 +253,5 @@
   },
   "savedUntilThen": "Seni on sinu seaded siin salvestatud, aga mäng neid ei kasuta.",
   "rotationBack": "Režiim {{mode}} kasutab jälle: {{back}}.",
-  "youHostSuffix": ", sina (host)"
+  "youHostSuffix": ", sinu (hosti)"
 }
