@@ -1,0 +1,126 @@
+{
+  "modes": {
+    "classic": "Dezamorsare de bombă și salvare de ostatici",
+    "csdm": "Echipe, respawn instant, îți alegi armele",
+    "csdm_ffa": "Fiecare pentru el, respawn instant",
+    "gungame": "Omori ca să urci prin arme",
+    "gungame_team": "Echipele au un nivel comun",
+    "gungame_solo": "Două echipe, fiecare urcă singur",
+    "zombie": "Supraviețuiește infecției",
+    "match": "Scrimuri: /ready, rundă de cuțite, MR15, schimbare la pauză",
+    "knife": "Doar cuțite",
+    "pistols": "Fără arme principale",
+    "deagle": "Deagle gratuit la fiecare spawn",
+    "awp": "AWP gratuit la fiecare spawn",
+    "scoutz": "Scouturi, gravitație mică, control în aer",
+    "grenadewar": "Doar grenade HE: una nouă după fiecare aruncare",
+    "surf": "Control în aer, arme gratuite, runde lungi",
+    "war3": "Rase, skilluri, iteme și ultimate; XP-ul se salvează",
+    "hns": "Tero se ascund, CT-ii îi caută cu cuțitul",
+    "paintball": "O lovitură și ești afară, revii când iese cel care te-a omorât",
+    "kreedz": "Escaladă solo: timer, checkpointuri, top 15",
+    "deathrun": "Unul activează capcanele, restul aleargă pe traseu",
+    "jailbreak": "Deținuți și gardieni: ordinele lui Simon, rebeli, ultima dorință",
+    "fun": "Hărți fun: butoanele, teleporturile, arenele și armele hărții",
+    "basebuilder": "Construiește o bază, supraviețuiește zombilor",
+    "soccerjam": "Fotbal cu cuțitul: bagă mingea în poarta adversă",
+    "zp5": "Sniper, Assassin, Nemesis, Survivor și altele",
+    "ze": "Oamenii fug spre scăpare, zombii îi vânează",
+    "race": "Hărți de karturi și curse: până la finish sau pe ture, ordinea la sosire pe HUD",
+    "shero": "Crești în nivel și alegi supereroi; XP-ul se salvează",
+    "laststand": "Ține baza împotriva valurilor de creaturi",
+    "br": "Strânge loot, supraviețuiește zonei care se strânge, rămâi ultimul în picioare",
+    "br_duo": "Battle Royale în doi: dacă ești doborât, partenerul te ridică",
+    "br_squads": "Battle Royale în echipe de patru: faceți echipă în lobby"
+  },
+  "modeNames": {
+    "classic": "Clasic",
+    "csdm": "Deathmatch",
+    "csdm_ffa": "Toți contra toți",
+    "gungame": "Gun Game",
+    "gungame_team": "Gun Game (echipe)",
+    "gungame_solo": "Gun Game (solo)",
+    "zombie": "Zombie Plague",
+    "match": "Meci (5v5)",
+    "knife": "Arena de cuțite",
+    "pistols": "Doar pistoale",
+    "deagle": "Doar Deagle",
+    "awp": "Doar AWP",
+    "scoutz": "Scoutz & Knivez",
+    "grenadewar": "Războiul grenadelor",
+    "surf": "Surf",
+    "war3": "Warcraft 3",
+    "hns": "De-a v-ați ascunselea",
+    "paintball": "Paintball",
+    "kreedz": "Kreedz (escaladă)",
+    "deathrun": "Deathrun",
+    "jailbreak": "Jailbreak",
+    "fun": "Distracție",
+    "basebuilder": "Base Builder",
+    "soccerjam": "SoccerJam",
+    "zp5": "Zombie Plague Advanced",
+    "ze": "Zombie Escape",
+    "race": "Curse",
+    "shero": "SuperHero",
+    "laststand": "Ultima rezistență",
+    "br": "Battle Royale",
+    "br_duo": "Battle Royale: Duo",
+    "br_squads": "Battle Royale: Echipe de 4"
+  },
+  "addons": {
+    "hook": {
+      "name": "Cârlig (hook)",
+      "desc": "Pune o tastă pe +hook"
+    },
+    "quakesounds": {
+      "name": "Sunete Quake",
+      "desc": "First blood, multi kill..."
+    },
+    "gore": {
+      "name": "Ultimate gore",
+      "desc": "Sânge, bucăți și stropi"
+    },
+    "dice": {
+      "name": "Roll the Dice",
+      "desc": "Scrie /rtd pentru un buff sau un blestem la întâmplare"
+    },
+    "parachute": {
+      "name": "Parașută",
+      "desc": "Ține săritura apăsată cât cazi"
+    },
+    "roundmusic": {
+      "name": "Muzică la final de rundă",
+      "desc": "Muzică la victorie, pune mp3-uri în sound/roundsound"
+    }
+  },
+  "presets": {
+    "competitive": {
+      "name": "Competitiv 5v5",
+      "desc": "Boți Expert, start cu $800, runde scurte"
+    },
+    "arcade": {
+      "name": "Haos arcade",
+      "desc": "Deathmatch, lasere, cifre de damage, bunnyhop"
+    },
+    "sniperduel": {
+      "name": "Duel de sniperi",
+      "desc": "AWP-uri, doar headshot, trei boți Expert"
+    },
+    "moonknife": {
+      "name": "Cuțite pe Lună",
+      "desc": "Cuțite, gravitație de scoutzknivez, bunnyhop"
+    },
+    "zombienight": {
+      "name": "Noapte cu zombi",
+      "desc": "Zombie Plague pe întuneric, server plin"
+    },
+    "surf": {
+      "name": "Sesiune de surf",
+      "desc": "surf_ski_2 cu control în aer și arme gratuite"
+    },
+    "practice": {
+      "name": "Antrenament relaxat",
+      "desc": "Boți ușori, $16000, muniție nelimitată"
+    }
+  }
+}
