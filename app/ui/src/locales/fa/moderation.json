@@ -30,7 +30,7 @@
     "refreshing": "در حال تازه‌سازی…",
     "statsClearWhenTheMap": "آمار با عوض شدن نقشه پاک می‌شود. تا آن موقع آمار قبلی این‌جا نشان داده می‌شود.",
     "statsNeedAmxModXs": "آمار به ماژول stats در AMX Mod X نیاز دارد و این بازی آن را ندارد.",
-    "searchNamesOrSteamids": "جستجوی نام‌ها یا SteamIDها",
+    "searchNamesOrSteamids": "جستجوی نام‌ها یا SteamID",
     "searchPlayers": "جستجوی بازیکنان",
     "sortBy": "مرتب‌سازی بر اساس",
     "rankIsTheOrderRank": "رتبه همان ترتیبی است که /rank و /top15 استفاده می‌کنند: کیل‌ها منهای مرگ‌ها و کیل‌های تیمی. HS سهم کیل‌هایی است که هدشات بوده‌اند، Acc. سهم شلیک‌هایی که خورده‌اند.",
@@ -79,7 +79,7 @@
     "whatPeopleSaidNewestFirst": "حرف‌های افراد، جدیدترین اول، با زمان و SteamID. یک خط را انتخاب کن تا گوینده‌اش را بی‌صدا یا بن کنی.",
     "keepAChatLog": "نگه داشتن لاگ چت",
     "everyChatLineIsKept": "همهٔ خط‌های چت نگه داشته می‌شوند. با بزرگ شدن لاگ، قدیمی‌ترین خط‌ها حذف می‌شوند.",
-    "searchNamesSteamidsOrWords": "جستجوی نام‌ها، SteamIDها یا کلمه‌ها",
+    "searchNamesSteamidsOrWords": "جستجوی نام‌ها، SteamID یا کلمه‌ها",
     "searchTheChatLog": "جستجو در لاگ چت",
     "nothingMatchesThat": "چیزی پیدا نشد.",
     "nothingSaidYetChatShows": "هنوز کسی چیزی نگفته. وقتی افراد حرف بزنند، چت این‌جا نشان داده می‌شود.",
@@ -133,7 +133,7 @@
     "thatIsntASteamidYet": "این هنوز SteamID نیست. شکلش این‌طور است: STEAM_0:1:12345.",
     "adminsAndModeratorsInThe": "ادمین‌ها و ناظرهای داخل بازی: <span>amx_gag &lt;نام&gt; &lt;دقیقه&gt; [chat|voice|both]</span> و <span2>amx_ungag &lt;نام&gt;</span2> در کنسول. 0 دقیقه یعنی تا وقتی برداشته شود.",
     "swearFilter": "فیلتر فحش",
-    "wordsThatGetStarredOut": "کلمه‌هایی که ستاره می‌خورند، یا جلوی پیام را می‌گیرند. هر کلمه کلمه‌های بلندتری را هم که با آن شروع می‌شوند می‌گیرد، پس لعنت، لعنتی را هم می‌گیرد. دستورهایی مثل /rtv هیچ‌وقت دست نمی‌خورند.",
+    "wordsThatGetStarredOut": "کلمه‌هایی که ستاره می‌خورند، یا جلوی پیام را می‌گیرند. هر کلمه کلمه‌های بلندتری را هم که با آن شروع می‌شوند می‌گیرد، پس fuck کلمهٔ fucking را هم می‌گیرد. دستورهایی مثل /rtv هیچ‌وقت دست نمی‌خورند.",
     "whenSomeoneSwears": "وقتی کسی فحش می‌دهد",
     "starItOutStillSends": "«ستاره بزن» پیام را باز هم می‌فرستد، با کلمه‌ای که پشت ستاره پنهان شده. «ارسال نکن» کل پیام را حذف می‌کند و دلیلش را به فرستنده می‌گوید.",
     "addWordsBelowFirst": "اول از پایین کلمه اضافه کن.",
@@ -209,7 +209,7 @@
     "supportersOnThisServerGet": "حامی‌ها روی این سرور VIP حامی می‌گیرند («ادمین‌ها > VIP و حمایت مالی»). برنامه‌ات فقط دربارهٔ بازیکن‌هایی که الان رویش هستند می‌پرسد."
   },
   "applications": {
-    "hasDiscordDmsClosedCopy": "پیام خصوصی Discord ِ {{discord_name}} بسته است. دعوت‌نامه را کپی کن و از راه دیگری بفرست.",
+    "hasDiscordDmsClosedCopy": "پیام‌های خصوصی Discord کاربر {{discord_name}} بسته است. دعوت‌نامه را کپی کن و از راه دیگری بفرست.",
     "inviteSentToOnDiscord": "دعوت‌نامه در Discord برای {{discord_name}} فرستاده شد.",
     "sendingInvite": "در حال ارسال دعوت‌نامه…",
     "removeAsAModeratorTheir": "{{discord_name}} از ناظری برداشته شود؟ دسترسی برنامه و نقش داخل بازی‌اش فوراً می‌رود، و نقش Discord هم.",
@@ -259,7 +259,7 @@
     "reservedSlotsKeptFreeFor": "اسلات‌های رزرو <span>برای حامی‌ها و VIPهای خودت خالی نگه داشته می‌شوند. اگر کس دیگری یکی را بگیرد بیرون منتقل می‌شود، یا یک بات برای باز کردن جا می‌رود.</span>",
     "reservedSlots": "اسلات‌های رزرو",
     "none": "هیچ",
-    "joinMessageExample": "«<نام>، یکی از حامی‌های Loner-Strike، وارد شد.»",
+    "joinMessageExample": "«<name>, a Loner-Strike supporter, joined.»",
     "supportersLabel": "حامی‌ها: {{label}}"
   },
   "timeLeft": {

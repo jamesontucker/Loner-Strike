@@ -13,7 +13,7 @@
   "updates": {
     "title": "به‌روزرسانی‌ها",
     "available": "نسخهٔ {{version}} آمده است.",
-    "whatsNew": "چه چیزهایی جدید است",
+    "whatsNew": "تازه‌های این نسخه",
     "upToDateSince": "طبق آخرین بررسی، به‌روز هستی.",
     "notChecked": "هنوز بررسی نشده.",
     "latest": "آخرین نسخه را داری.",
@@ -186,7 +186,7 @@
   },
   "about": {
     "title": "درباره",
-    "text": "Counter-Strike را مثل سال 2004 بازی کن، تنها یا با دوستانی که نداری. وابسته به Valve نیست. <site>lonerstrike.com</site>، <discord>Discord ما</discord> و <github>کد منبع و سازندگان در GitHub</github>. ساخته‌شده توسط <maker>nanoshrine</maker>. <terms>شرایط</terms> · <privacy>حریم خصوصی</privacy>"
+    "text": "Counter-Strike را طوری بازی کن که انگار هنوز سال 2004 است، تنها یا با دوستانی که نداری. وابسته به Valve نیست. <site>lonerstrike.com</site>، <discord>Discord ما</discord> و <github>کد منبع و سازندگان در GitHub</github>. ساختهٔ <maker>nanoshrine</maker>. <terms>شرایط</terms> · <privacy>حریم خصوصی</privacy>"
   },
   "nuke": {
     "title": "حذف همه چیز",

@@ -53,7 +53,13 @@ a dictionary. Started 2026-12-05 (batch 3); terms settled by the first translato
   in a tight label next to a number.
 - **Right to left**: arrows in text point the other way (→ becomes ←, ← becomes →; "Next →" =
   «بعدی ←»); keep `{{placeholders}}` where the sentence needs them; bidi keeps a Latin name or
-  number inside Persian text in order. Don't insert direction marks (RLM/LRM) by hand.
+  number inside Persian text in order. Don't insert direction marks by hand, with one
+  exception: a file extension with a leading dot right after Persian text (".zip", "(.sma)")
+  shows as "zip." in RTL. Write «فایل zip» / «فایل map» where «فایل» names it; elsewhere put
+  one LRM (U+200E) right before the dot. Signs before numbers flip the same way: negative
+  numbers in prose are «منفی 90» («عددی از منفی 100 تا 100», «(منفی 1: وسط)»), "+50 %" is
+  «50 % … بیشتر», signed axes «(محور Z مثبت)». An arrow between two Latin words (target →
+  targetname) stays → (the Latin run keeps its order); flip arrows only in Persian text.
 - **Plurals**: one/other (0 and 1 take "one"); Persian uses the singular after numbers
   ("5 بات", "3 نقشه", never "3 نقشه‌ها"), so both forms are usually identical: write both.
   Ordinals: `_ordinal_other` only, «{{count}}مین» / «{{count}}ام» glued to the number
@@ -343,7 +349,7 @@ protection" = «محافظت اسپاون», "Bots answer you" = «بات‌ها
 | key / value (entity) | کلید / مقدار | |
 | set off (trigger) | فعال کردن | Sets off / Set off by = فعال می‌کند / فعال‌شده با |
 | world brush / point entity / brush entity | براش world / انتیتی نقطه‌ای / انتیتی براشی | |
-| Transform | تبدیل | |
+| Transform (map editor tool) | تبدیل | Studio's Transform struct is «ترنسفورم» |
 | texture lock / scale lock | قفل تکسچر / قفل مقیاس | |
 | tool names | انتخاب، جابه‌جایی، چرخش، مقیاس، رأس، جعبه، برش (Clip)، انتیتی، تکسچر، اندازه‌گیری، راهنما | |
 | shapes | استوانه، گوه، سیخ، کره، قوس، مخروط، حلقه | |
@@ -492,7 +498,7 @@ Scoutz & Knivez. Translated: کلاسیک, همه علیه همه (Free for all)
 | English | فارسی | Notes |
 |---|---|---|
 | aim (noun) | ایم | «ایم و رگبار انسانی», aimbot = ایم‌بات |
-| tactical pause (Match) | وقفه (وقفهٔ تاکتیکی) | |
+| tactical pause (Match) | وقفه (وقفهٔ تاکتیکی) | Pausing… = در حال اعلام وقفه… |
 | Match mode | حالت مسابقه | |
 | Peaceful bots | بات‌های بی‌آزار | |
 | Welcome screen (setting) | صفحهٔ خوش‌آمد | |
@@ -531,9 +537,45 @@ Scoutz & Knivez. Translated: کلاسیک, همه علیه همه (Free for all)
 | editor seal / cordon / leak | بستن (با آسمان/سیاه) / محدوده / نشتی | |
 | example modes | جایزهٔ رایفل، پادشاه تپه، یک گلوله، مأموریت‌دهنده | |
 
+## Settled by the validation (2026-12-05)
+
+| English | فارسی | Notes |
+|---|---|---|
+| crouch / duck / ducking | نشستن / نشسته | everywhere (nav fixer, hints, Studio, playercfg); «خم شدن» is bending over |
+| cooldown / knockback | کول‌داون / ناک‌بک | |
+| opacity | کدری | «شفافیت» is its opposite (transparency) |
+| unlimited / infinite | نامحدود | one word; not «بی‌نهایت» |
+| unban | برداشتن بن | never «آن‌بن» |
+| Map doctor | عیب‌یاب نقشه | never «دکتر نقشه» |
+| Peaceful bots | بات‌های بی‌آزار | never «صلح‌جو» |
+| Rotation & extras (tab) | چرخه و امکانات بیشتر | always with «بیشتر» |
+| Settings > Backup & restore | «تنظیمات > پشتیبان‌گیری و بازیابی» | Backups & defaults = پشتیبان‌ها و پیش‌فرض‌ها |
+| Transform (Studio struct, Get/Set Transform) | ترنسفورم | گرفتن ترنسفورم، تنظیم ترنسفورم انتیتی |
+| overview (the map's top-down picture) | رادار | the tool is «سازندهٔ رادار»; the in-game «حالت overview» and «کلید overview» keep the game's word |
+| voice commands (bot speech-to-text) / voice chat | دستورهای صوتی / ویس‌چت | «صدا» is game sound only; Voice Rules = قوانین ویس‌چت |
+| push to talk | فشار برای صحبت | never Latin |
+| right-drag / pan / Look at (camera) | کشیدن با کلیک راست / جابه‌جا کردن نما / نگاه به، بردن دوربین روی | «راست‌کلیک» is fine for a click |
+| Isolate / Keys cheat sheet | نمایش تکی / برگهٔ کلیدها | |
+| listening (network port) | منتظر اتصال | not «گوش دادن» |
+| flood (spam a server or mode) | با اجرای پشت‌سرهم سنگین کردن | not «غرق کردن» |
+| baked (light) | ثبت‌شده در نقشه | not «پخته» |
+| pass (checks) | گذراندن | «رد شدن» reads as rejected |
+| anyway | با این حال | not «در هر حال» |
+| see X (pointer to a page) | «X» را ببین | not «نگاه کن به» |
+| N to start (a setting's default) | پیش‌فرض N | not «در شروع» |
+| update waiting | به‌روزرسانی آماده | |
+| Gun Game level / lives | لول / زندگی | «جان» is health |
+| tint / idle / spread / friendly (creature) | ته‌رنگ / ساکن / پراکندگی / خودی | |
+| Medkit / Planter / secondary fire | مدکیت / بمب‌گذار / شلیک ثانویه | |
+| Bold / Italic | پررنگ / ایتالیک | |
+| Made by X | ساختهٔ X | not «ساخته‌شده توسط»; avoid passive «توسط» calques |
+| Not saved (status) | ذخیره‌نشده / هنوز ذخیره نشده | «ذخیره نشد» means saving failed |
+| Latin plurals | فایل‌های WAD، انتیتی‌های func_wall، SteamID | Struct / Enum / Map / NPC headers in the singular; CTها and VIPها are fine |
+
 Also settled:
 - In-game text examples the game itself draws (sample chat adverts, the sample server name
-  "Friday night frags") stay English: the client can't draw Persian. Welcome page HTML
+  "Friday night frags", the supporter join message, the swear-filter example "fuck catches
+  fucking") stay English: the client can't draw Persian. Welcome page HTML
   (shown in the game's browser) is translated.
 - Bot command examples (botCommands.lines) and radio/announcer lines stay English.
 - Never glue a Persian suffix to a Latin word or a quoted UI name (not «SteamID‌ات», not

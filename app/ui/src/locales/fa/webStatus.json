@@ -35,7 +35,7 @@
     "keepsAMessageInA": "یک پیام را در یک کانال با اسم کسانی که در حال بازی‌اند به‌روز نگه می‌دارد و وقتی آدم‌ها برای بازی می‌آیند، حداکثر ساعتی یک‌بار، پیام می‌گذارد. بدون آدرس هم کار می‌کند. {{hookHowto}}",
     "setAPublicAddressFor": "اول در <TabLink>چه کسی می‌تواند وارد شود</TabLink> یک آدرس عمومی برای سرور تنظیم کن تا پیام‌ها بتوانند بگویند چطور وارد شوند.",
     "liveStatusMessage": "پیام وضعیت زنده",
-    "theChannelForTheLive": "کانالی برای پیام زنده",
+    "theChannelForTheLive": "کانال پیام زنده",
     "whenPeopleComeOn": "وقتی آدم‌ها می‌آیند",
     "theChannelPeopleChatIn": "کانالی که آدم‌ها در آن چت می‌کنند",
     "address": "آدرس",
@@ -88,7 +88,7 @@
   "hookField": {
     "removedWhenYouSave": "موقع ذخیره حذف می‌شود",
     "saved": "ذخیره‌شده",
-    "webhookUrlFor": "URL وب‌هوک برای {{what}}",
+    "webhookUrlFor": "آدرس وب‌هوک {{what}}",
     "keep": "نگه داشتن",
     "remove": "حذف"
   },

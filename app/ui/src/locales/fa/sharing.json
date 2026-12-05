@@ -21,7 +21,7 @@
     "liftedTheBanOn": "بن {{player}} را برداشت",
     "liftedABan": "یک بن را برداشت",
     "kickedAPlayer": "یک بازیکن را کیک کرد",
-    "unmutedAPlayer": "یک بازیکن را از بی‌صدا درآورد",
+    "unmutedAPlayer": "بی‌صدایی یک بازیکن را برداشت",
     "installedADownloadFromGamebanana": "یک دانلود از GameBanana نصب کرد",
     "removedAGamebananaDownload": "یک دانلود GameBanana را حذف کرد",
     "changedTheRotationScheduleOr": "چرخه، زمان‌بندی یا قوانین را تغییر داد",
@@ -111,7 +111,7 @@
     "added": "اضافه‌شده در {{date}}",
     "lastHere": "آخرین حضور {{ago}}",
     "hasntConnectedYet": "هنوز وصل نشده",
-    "invitedByAnAdmin": "دعوت‌شده توسط یک ادمین",
+    "invitedByAnAdmin": "با دعوت یک ادمین",
     "connectsThroughThisComputer": "از طریق این کامپیوتر وصل می‌شود",
     "admin": "ادمین",
     "moderator": "ناظر",
@@ -129,7 +129,7 @@
     "asking": "در حال درخواست…",
     "port": "پورت",
     "tcp": "(TCP)",
-    "notListeningAnotherProgramMay": " · گوش نمی‌دهد: شاید برنامهٔ دیگری از این پورت استفاده می‌کند. آن را به پورت دیگری تغییر بده.",
+    "notListeningAnotherProgramMay": " · منتظر اتصال نیست: شاید برنامهٔ دیگری از این پورت استفاده می‌کند. آن را به پورت دیگری تغییر بده.",
     "changePort": "تغییر پورت",
     "newPort": "پورت جدید",
     "sharingPort": "پورت اشتراک‌گذاری",
@@ -194,7 +194,7 @@
     "shareAcrossServers": "اشتراک بین سرورها",
     "changesToTheHereAre": "تغییرات «{{label}}» اینجا روی سرورهایی که تیک بزنی کپی می‌شوند و تغییرات آن‌ها اینجا می‌آید. مادها، پلاگین‌ها و بقیهٔ تنظیمات جدا می‌مانند.",
     "tickTheServersToShare": "سرورهایی را که می‌خواهی با آن‌ها به اشتراک بگذاری تیک بزن.",
-    "sharedBy": "به اشتراک گذاشته‌شده توسط {{servers}}."
+    "sharedBy": "{{servers}} آن را به اشتراک گذاشته‌اند."
   },
   "timeAgo": {
     "minutes_one": "{{count}} دقیقه پیش",
@@ -233,7 +233,7 @@
     "seeTheConsoleAndSend": "دیدن کنسول و فرستادن دستورهای ناظر"
   },
   "ownerOnly": {
-    "passwordsAndWebhooksTheMachine": "رمزها و وب‌هوک‌ها، ماشین و فایل‌هایش، گزینه‌های اجرا، پلاگین‌های خودت، پشتیبان‌ها و حذف سرور همیشه دست خودت می‌ماند."
+    "passwordsAndWebhooksTheMachine": "رمزها و وب‌هوک‌ها، ماشین و فایل‌هایش، گزینه‌های شروع، پلاگین‌های خودت، پشتیبان‌ها و حذف سرور همیشه دست خودت می‌ماند."
   },
   "cmdWords": {
     "changedTheMapTo": "تغییر نقشه به",
