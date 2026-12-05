@@ -393,3 +393,45 @@ these words; the native alternatives read like a textbook).
 - Trait/people words: personality = xarakter; show-off = maqtanchoq; salty = asabiy; tilty = tiltga
   moyil; regular = doimiy (o‘yinchi); old-timer = faxriy; newbie = yangi o‘yinchi; caller =
   kollerchi; weight = vazn.
+- warden = boshliq (game and app); Roll the Dice (add-on) = Zar tashlash.
+- overview (top-down map picture) = radar ("Radar (overview)" in Map doctor); the Overview tab stays Umumiy ko‘rinish.
+- Invite messages the user sends friends: plural informal -inglar (kiringlar, yozinglar), since it's the user talking, not the app.
+- Bot order lines and examples bots understand stay English (bots read English chat).
+
+## Map editor, Studio and tools (merged from the editor/tools pass)
+
+- Content browser / Content drawer = Kontent brauzeri / Kontent tortmasi; Mine = Meniki
+- Budget (panel) = Byudjet; Precache kept; headroom = bo‘sh joy; creature guard = maxluqlar qo‘riqchisi
+- Checks (panel) = Tekshiruvlar (tab Tekshiruv); Problem/Warning/Note = Muammo/Ogohlantirish/Eslatma
+- Inspect / Inspector = Inspektor; Outline = Tuzilma; Hints = Ishoralar (hint tool «Ishora»)
+- pick = tanlash; frame (camera) = Ko‘rsatish; pane = ko‘rinish; dock = biriktirish; float = suzuvchi qilish
+- leak / leak line = teshik / teshik chizig‘i; pointfile kept; cordon = kordon; seal = yopish
+- key/value (entity) = kalit/qiymat; set off = ishga tushirish (Sets off / Set off by = Ishga tushiradi / Kim ishga tushiradi)
+- world brush / point entity / brush entity = world brush / nuqtali entity / brush-entity; Move to world = World’ga ko‘chirish
+- Transform = Transformatsiya; texture lock / scale lock = tekstura qulfi / masshtab qulfi; grid/snap = to‘r / yopishtirish
+- tools: Tanlash, Surish, Burish, Masshtab, Cho‘qqi, Quti, Clip, Entity, Tekstura, O‘lchash, Ishora
+- shapes: Silindr, Pona, Tikan, Shar, Ark, Konus, Tor; Hollow = Ichini bo‘shatish; Carve = O‘yish; Merge = Birlashtirish; Tie to entity = Entityga bog‘lash; Group/Ungroup = Guruhlash / Guruhni tarqatish
+- across/down (texture) = gorizontal/vertikal; render modes: Teksturali, Tekis, Karkas, To‘qnashuv
+- teach bots the map = botlarga kartani o‘rgatish; mode kit = rejim to‘plami; component = komponent; remix = remiks; Duplicate = Nusxa ko‘paytirish
+- tour = qo‘llanma («Birinchi karta bo‘yicha qo‘llanma»)
+- Custom Event = Maxsus hodisa; Call {{name}} = «Chaqirish: {{name}}»; Set Timer by {{name}} = «Taymer o‘rnatish: {{name}}»; Find Marker = Markerni topish; Make/Break Struct = Struktura yaratish / Strukturani ajratish; Set Field = Maydonni o‘rnatish; Timeline: {{name}} = Taymlayn: {{name}} (nodes.json not yet translated for these, check later)
+- My mode (panel) = Mening rejimim; Details = Tafsilotlar; bookmark = xatcho‘p; minimap = minikarta; Tidy up = Tartibga solish; Promote to Variable = O‘zgaruvchiga aylantirish; data table = ma’lumotlar jadvali; map marker = karta markeri; map advice = karta bo‘yicha tavsiya
+- Test run = Sinov yugurish (toolbar «Sinov»); Quick/Full check = Tez / To‘liq tekshiruv; Make it mine = O‘zimniki qilish; Get Cell / Get Row = Katakni olish / Qatorni olish (assumed); Run pin = Bajarish
+- Aim Point = Nishon nuqtasi; On Tick = Har tikda; Player Command = O‘yinchi buyrug‘i; Top Players = Eng yaxshi o‘yinchilar; For Each Row = Har bir qator uchun (assumed, nodes.json pending); nodeName Get/Set/Make/Break {{name}} = Olish/O‘rnatish/Yaratish/Ajratish: {{name}}; Sequence pins Then N = Keyin N, Out N = Chiqish N
+- creature template names: Half-Life names kept (Headcrab, Gonarch, Baby crab, Baby garg, Assassin, Hound); generic translated (Zombi, Yuguruvchi, Bahaybat, Tupuruvchi, Turel, Bos); aggression = tajovuzkorlik; enraged = g‘azab; wave mix = aralashma; lineup = tarkib; weight = og‘irlik
+- Off/On toggles = O‘chiq / Yoqiq (applied); spray tag YOUR TAG = NIKINGIZ; Noob/One tap = Nub / Van tap
+
+## Servers, community, sharing, in game (merged)
+
+- Switch On/Off (game) = Yoqiq / O‘chiq per glossary; GM_ON/OFF too
+- Game Mode (chat tag GM_PREFIX) = Rejim
+- Host (game) = Xost
+- Jailbreak: warden = boshliq, guard = soqchi, prisoner = mahbus, rebel = isyonchi, KOS = ko‘rgan joyda otiladi (KOS)
+- Race place RC_PLACE = %d-o‘rin (tool rejects %d; English is '-')
+- Last Stand (mode name) = So‘nggi marra; Nightmare (difficulty) = Dahshat; shopkeeper = do‘kondor
+- lobby styles: Yangilar lobbisi, Pablik, Aralash lobbi, LAN pati, Matchmeyking, Veteranlar, Eski o‘yinchilar, Jiddiy (tryhard), Xudolar, Chiterlar
+- servers: On the Loner-Strike server list = «Loner-Strike serverlar ro‘yxatida»; Who can join = «Kim kira oladi» (Shu tarmoq / Manzili bor har kim / Steam’da ro‘yxatda)
+- Copy to my game (demos) = «O‘yinimga nusxalash»; Maintenance (Overview section) = «Texnik xizmat»; Website, downloads & Discord = «Sayt, yuklanmalar va Discord»; Phone access = «Telefon orqali kirish»
+- claim (server) = egalik qilish / egalik da’vosi; claim token = egalik tokeni; hidden server = yashirin server; picker = tanlagich; face (brush) = yuz; corner = cho‘qqi; shear = qiyshaytirish; remix = remiks
+- sharing: describe.* log lines = past tense 3rd person (Serverni ishga tushirdi); cmdWords = passive label 'Karta almashtirildi:'; People who can run it = «Boshqara oladigan odamlar»; What people changed = «Kim nimani o‘zgartirdi»
+- community: by-fragments ' · muallif: {{author}}'; badges Botlar bilan ishlaydi / Botlar bilan tekshirilgan / Tanlangan; Must fix = Tuzatish shart; creation = ish; Publish = E’lon qilish; Add to Community = «Hamjamiyatga qo‘shish»; GameBanana UI names in English «Technical», «Tags», «Custom Tag»
