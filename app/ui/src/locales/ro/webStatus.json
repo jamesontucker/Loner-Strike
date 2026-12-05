@@ -1,0 +1,141 @@
+{
+  "post": {
+    "couldntReachTheApp": "Nu s-a putut contacta aplicația."
+  },
+  "webStatus": {
+    "theServiceMovedToPort": "Serviciul s-a mutat pe portul {{port}}. În Cloudflare, îndreaptă hostname-ul spre http://localhost:{{port}}.",
+    "theServiceIsUpdated": "Serviciul e actualizat",
+    "theServiceIsSetUp": "Serviciul e instalat. Certificatul HTTPS poate dura un minut.",
+    "theServiceIsSetUp2": "Serviciul e instalat",
+    "updatingTheServiceOn": "Se actualizează serviciul pe {{name}}…",
+    "settingUpTheServiceOn": "Se instalează serviciul pe {{name}}…",
+    "turnOffTheServiceFast": "Oprești serviciul? Descărcările rapide, mesajele de Discord și Controlul comun pentru ajutoare nu mai merg nici ele.",
+    "turnItOff": "Oprește-l",
+    "theServiceIsOffYour": "Serviciul e oprit. Celelalte modificări nu sunt salvate încă.",
+    "theServiceIsOff": "Serviciul e oprit",
+    "turningOffTheServiceOn": "Se oprește serviciul pe {{name}}…",
+    "settingUp": "Se instalează",
+    "turningOff": "Se oprește",
+    "notAnswering": "Nu răspunde",
+    "aSmallServiceOnThe": "Un serviciu mic pe server. Singur, postează pe Discord cine joacă. Cu o adresă pe un domeniu al tău, le dă jucătorilor și descărcări rapide, lasă ajutoarele să folosească Controlul comun cât calculatorul tău e oprit și îi spune site-ului tău numele serverului, harta și jucătorii.",
+    "cantReachTheAppShowing": "Nu s-a putut contacta aplicația. Se arată ultima stare raportată.",
+    "service": "Serviciu",
+    "itsOffFillInThe": "E oprit. Completează setările și apasă „Instalează”.",
+    "runningOnTheServerIt": "Rulează pe server. Trimite mesajele de Discord. Adaugă o adresă pentru descărcări rapide, Control comun pentru ajutoare și site-ul tău.",
+    "game": "Joc",
+    "thePageWorksTheGame": "Pagina merge. Serverul de joc nu-i răspunde acum, așa că site-ul tău îl arată offline.",
+    "statusPageAddress": "Adresa paginii de stare",
+    "visitCounterAddress": "Adresa contorului de vizite",
+    "fastDownloads": "Descărcări rapide",
+    "pasteTheStatusPageAddress": "Lipește adresa paginii de stare unde ți-o cere site-ul.",
+    "checkedFromThisComputerEvery": "Verificat de pe calculatorul ăsta la fiecare 15 secunde.",
+    "turnOff": "Oprește",
+    "settings": "Setări",
+    "discord": "Discord",
+    "keepsAMessageInA": "Ține la zi un mesaj pe un canal cu cine joacă și postează când vin oameni să joace, cel mult o dată pe oră. Merge fără adresă. {{hookHowto}}",
+    "setAPublicAddressFor": "Setează întâi o adresă publică pentru server, în <TabLink>Cine poate intra</TabLink>, ca mesajele să poată spune cum se intră.",
+    "liveStatusMessage": "Mesaj de stare live",
+    "theChannelForTheLive": "canalul pentru mesajul live",
+    "whenPeopleComeOn": "Când vin oameni",
+    "theChannelPeopleChatIn": "canalul pe care vorbesc oamenii",
+    "address": "Adresă",
+    "aNameOnADomain": "Un nume pe un domeniu al tău, separat de cel la care se conectează jucătorii. Lasă gol dacă vrei doar mesajele de Discord.",
+    "neededForFastDownloadsShared": "Necesar pentru descărcări rapide, Control comun pentru ajutoare și site-ul tău. Nu e necesar pentru Discord.",
+    "howItsReached": "Cum se ajunge la el",
+    "itsOwnHttpsCaddy": "HTTPS propriu (Caddy)",
+    "cloudflareTunnel": "Cloudflare Tunnel",
+    "cloudflareCarriesTheAddressTo": "Cloudflare duce adresa până la server printr-un tunel, deci nu se deschide niciun port.",
+    "theServerAnswersOnIts": "Serverul răspunde singur, cu un certificat HTTPS gratuit. Deschide porturile TCP 80 și 443.",
+    "theAppOpensTcp80": "Aplicația deschide TCP 80 și 443 pe mașină. Dacă furnizorul are firewall propriu (de exemplu Cloud Firewall de la Hetzner), permite TCP 80 și 443 și acolo. Caddy ia singur certificatul după ce numele duce la server.",
+    "usingTheCloudflareTunnelAlready": "Se folosește Cloudflare Tunnel-ul care e deja pe mașina asta.",
+    "inCloudflareTheTunnelsPublic": "În Cloudflare, public hostname-ul tunelului, {{domain}}, trebuie să ducă la <code>{{service}}</code>.",
+    "theresACloudflareTunnelOn": "Pe mașina asta e un Cloudflare Tunnel, dar nu rulează. Pornește-l din nou prin SSH cu sudo systemctl start cloudflared sau lipește un token mai jos ca să creezi unul nou.",
+    "inCloudflareOpenZeroTrust": "În Cloudflare, deschide Zero Trust, apoi Networks, apoi Tunnels, și creează un tunel de tip Cloudflared.",
+    "addAPublicHostnameWith": "Adaugă un public hostname: {{domain}}, cu serviciul <code>{{service}}</code>.",
+    "onTheInstallConnectorPage": "Pe pagina Install connector, copiază tokenul (textul lung de după cloudflared service install) și lipește-l aici.",
+    "tunnelToken": "Token de tunel",
+    "keptOnThisComputerAnd": "Păstrat pe calculatorul ăsta și pe server, citibil doar de administratorii lor. Nu mai e afișat după ce e salvat.",
+    "saved": "Salvat",
+    "pasteTheToken": "Lipește tokenul",
+    "playersGetMissingMapsSounds": "Jucătorii iau de aici hărțile, sunetele și modelele lipsă în câteva secunde, nu încet din joc. Setează pentru tine adresa de descărcare a serverului",
+    "playersGetMissingMapsSounds2": "Jucătorii iau hărțile, sunetele și modelele lipsă în câteva secunde, nu încet din joc. Scrie întâi o adresă mai sus",
+    "sitesThatMayShowIt": "Site-uri care îl pot afișa (opțional)",
+    "yourSitesAddressBrowsersOnly": "Adresa site-ului tău. Browserele permit doar acestor site-uri să citească starea live a serverului. Una pe linie.",
+    "enterAnAddressAboveFirst": "Scrie întâi o adresă mai sus",
+    "sitesThatMayShowIt2": "Site-uri care îl pot afișa",
+    "onlyForShowingTheServers": "Doar pentru afișarea numelui serverului, a hărții și a jucătorilor pe site-ul tău. Lasă gol dacă n-ai unul.",
+    "visitCounterCountsEachVisit": "Contor de vizite<span>Numără fiecare vizită pe site-ul tău. Nu păstrează adrese și nu setează cookie-uri. Are nevoie de un site mai sus</span>",
+    "visitCounter": "Contor de vizite",
+    "savedTokensAndLinksShow": "Tokenurile și linkurile salvate se văd pe calculatorul pe care rulează Loner-Strike. Aici le poți înlocui.",
+    "saveAndUpdate": "Salvează și actualizează",
+    "install": "Instalează",
+    "updatingTheService": "Se actualizează serviciul…",
+    "settingUpTheService": "Se instalează serviciul…",
+    "unsavedChanges": "Modificări nesalvate",
+    "settingUpInstalls": "Prima dată, instalarea poate dura un minut-două, cât se instalează {{name}}.",
+    "playingOn": "{{name}}, {{players}} din {{max_players}} joacă pe {{map}}",
+    "playingOnBots_one": "{{name}}, {{players}} din {{max_players}} joacă pe {{map}} ({{count}} bot)",
+    "playingOnBots_few": "{{name}}, {{players}} din {{max_players}} joacă pe {{map}} ({{count}} boți)",
+    "playingOnBots_other": "{{name}}, {{players}} din {{max_players}} joacă pe {{map}} ({{count}} de boți)",
+    "yourAddress": "adresa ta",
+    "running": "Pornit",
+    "off": "Oprit",
+    "turningOffBusy": "Se oprește…",
+    "settingUpInstallsService": "Prima dată, instalarea poate dura un minut-două, cât se instalează serviciul.",
+    "dnsRecordAt": "Adaugă o înregistrare DNS pentru {{domain}}: tip A, care duce la {{ip}}. Pe Cloudflare, folosește norul gri (DNS only) sau norul portocaliu cu modul SSL/TLS pe Full.",
+    "dnsRecordAtServer": "Adaugă o înregistrare DNS pentru {{domain}}: tip A, care duce la adresa IP a serverului. Pe Cloudflare, folosește norul gri (DNS only) sau norul portocaliu cu modul SSL/TLS pe Full.",
+    "pasteStatusAndCounter": "Lipește adresa paginii de stare unde ți-o cere site-ul. Adresa contorului merge unde cere un contor de vizite."
+  },
+  "hookField": {
+    "removedWhenYouSave": "Se elimină când salvezi",
+    "saved": "Salvat",
+    "webhookUrlFor": "URL de webhook pentru {{what}}",
+    "keep": "Păstrează",
+    "remove": "Elimină"
+  },
+  "secretInput": {
+    "hide": "Ascunde",
+    "show": "Arată"
+  },
+  "portNote": {
+    "portInUse": "Portul {{usualPort}} e deja folosit pe mașina asta, așa că serverul ăsta folosește portul {{port}}. Folosește <code>http://localhost:{{port}}</code> în Cloudflare."
+  },
+  "pagesPreviews": {
+    "addCloudflarePagesPreviews": "Adaugă preview-uri Cloudflare Pages",
+    "pagesProjectName": "Numele proiectului Pages",
+    "add": "Adaugă",
+    "cancel": "Anulează"
+  },
+  "health": {
+    "sharedControl": "Control comun",
+    "fastDownloads": "Descărcări rapide",
+    "discordLiveMessage": "Mesaj live pe Discord",
+    "discordPosts": "Postări pe Discord",
+    "checkingTheRestFromOutside": "Se verifică restul din exterior…",
+    "working": "Merge",
+    "notWorking": "Nu merge: {{why}}",
+    "checkAgain": "Verifică din nou",
+    "checking": "Se verifică…"
+  },
+  "copyRow": {
+    "copied": "Copiat",
+    "couldntCopySelectTheText": "Nu s-a putut copia. Selectează textul.",
+    "copy": "Copiază"
+  },
+  "hookHelp": {
+    "keptOnThisComputerAnd": "Păstrat pe calculatorul ăsta și pe server, citibil doar de administratorii lor. Nu mai e afișat după ce e salvat."
+  },
+  "title": {
+    "websiteDownloadsDiscord": "Site, descărcări și Discord"
+  },
+  "secretShow": {
+    "token": "Arată tokenul de tunel",
+    "live": "Arată mesajul de stare live",
+    "busy": "Arată „Când vin oameni”"
+  },
+  "secretHide": {
+    "token": "Ascunde tokenul de tunel",
+    "live": "Ascunde mesajul de stare live",
+    "busy": "Ascunde „Când vin oameni”"
+  }
+}
