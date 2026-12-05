@@ -1,0 +1,166 @@
+{
+  "mapGameDoesnt": "map yang tidak ada di game kamu",
+  "recordingCsvFilePer": "Rekaman adalah satu file .csv per match, ditulis plugin gm_simrec selama simulator berjalan. Buka dengan tombol “Buka rekaman…”.",
+  "recordingCsvFilePerFolder": "Rekaman adalah satu file .csv per match, ditulis plugin gm_simrec selama simulator berjalan. Buka dengan tombol “Buka rekaman…”, atau taruh di <folder>{{folder}}</folder> dan rekaman akan muncul di sini.",
+  "backRecordings": "Kembali ke rekaman",
+  "beta": "Beta",
+  "camera": "Kamera",
+  "clickWatch": "{{file}}: klik untuk menonton",
+  "couldntListRecordings": "Gagal membuat daftar rekaman.",
+  "couldntOpen": "Gagal membuka {{map}}",
+  "couldntOpenFile": "Gagal membuka file itu.",
+  "couldntOpenRecording": "Gagal membuka rekaman ini",
+  "facing": "{{xyz}} · menghadap {{degrees}}°",
+  "getMap": "Ambil map",
+  "groups": {
+    "create": {
+      "label": "Buat",
+      "blurb": "Bangun map, mode game, makhluk dan plugin milikmu sendiri."
+    },
+    "mapTools": {
+      "label": "Alat map",
+      "blurb": "Siapkan map apa pun untuk bot dan pemain: perbaiki yang kurang, ajari bot, beri nama tempat, buat radarnya."
+    },
+    "personalize": {
+      "label": "Personalisasi",
+      "blurb": "Jadikan game milikmu: crosshair dan tombolmu, siapa bot-botnya, spray-mu."
+    },
+    "watch": {
+      "label": "Tonton & periksa",
+      "blurb": "Jelajahi map, tonton match bot dan demo, lihat-lihat texture dan model."
+    },
+    "share": {
+      "label": "Bagikan",
+      "blurb": "Temukan karya orang lain dengan Loner-Strike dan bagikan punyamu."
+    }
+  },
+  "lonerStrikeCantFind": "Loner-Strike belum menemukan map di game kamu. Tambahkan dari “Tambah konten” atau halaman “Map”, lalu kembali untuk melihat isinya.",
+  "makeOwnMapsModes": "Bikin map dan mode sendiri, siapkan map apa pun untuk bot, dan jadikan game milikmu. Editor map dan studio-studionya masih beta.",
+  "min": "{{round}} menit",
+  "minS": "{{floor}} menit {{sec}} dtk",
+  "sec": "{{sec}} dtk",
+  "botsCount_other": "{{n}} bot",
+  "playersCount_other": "{{n}} pemain",
+  "killsPart_other": " · {{n}} kill",
+  "noMapsMatch": "Tidak ada map yang cocok dengan “{{query}}”.",
+  "noMapsYet": "Belum ada map",
+  "noRecordingsYet": "Belum ada rekaman",
+  "notAvailable": "Tidak tersedia.",
+  "nothingShow": "Tidak ada yang bisa ditampilkan",
+  "computer": "Hanya di komputer",
+  "openRecording": "Buka rekaman…",
+  "openMapSimulator": "Buka Simulator map",
+  "opening": "Membuka…",
+  "openingRecording": "Membuka rekaman…",
+  "otherMap": "Map lain",
+  "otherRecording": "Rekaman lain",
+  "pickMapLookInside": "Pilih map untuk melihat isinya",
+  "readingMap": "Membaca map…",
+  "readingRecording": "Membaca rekaman…",
+  "recordingNewestFirstClickOne_other": "{{count}} rekaman, terbaru di atas. Klik salah satu untuk menontonnya.",
+  "registry": {
+    "editor": {
+      "label": "Editor map",
+      "blurb": "Bangun map sendiri dengan brush, seperti Hammer, dalam satu tampilan 3D."
+    },
+    "studio": {
+      "label": "Studio mode game",
+      "blurb": "Bikin mode game dari node dan kabel, lalu tes main dengan bot dan lihat jalannya."
+    },
+    "creatures": {
+      "label": "Studio makhluk",
+      "blurb": "Bikin makhluk yang dilempar mode ke arahmu: zombie, alien, turret dan bos, beserta gelombangnya."
+    },
+    "plugins": {
+      "label": "Studio plugin",
+      "blurb": "Tulis plugin AMX Mod X dengan saran dan dokumentasi, lalu coba di game kamu dengan sekali klik."
+    },
+    "doctor": {
+      "label": "Dokter map",
+      "blurb": "Temukan texture, model, suara, daftar unduhan atau nav yang hilang dari map tanpa memainkannya, lalu perbaiki."
+    },
+    "health": {
+      "label": "Simulator map",
+      "blurb": "Bot memainkan match di sebuah map selama beberapa menit; laporannya menunjukkan di mana mereka bertarung, jatuh, nyangkut atau tidak pernah lewat."
+    },
+    "navfix": {
+      "label": "Perbaikan nav",
+      "blurb": "Perbaiki tempat bot bisa berjalan: tambahkan balok dan pinggiran yang terlewat, sambungkan area, tandai tempat jatuh."
+    },
+    "callouts": {
+      "label": "Callout",
+      "blurb": "Beri nama tempat di map, supaya bot bilang posisinya dan paham tempat yang kamu maksud."
+    },
+    "radar": {
+      "label": "Pembuat radar",
+      "blurb": "Bikin overview map: gambar dari atas yang dilihat penonton dan penonton HLTV, digambar dari map-nya."
+    },
+    "playercfg": {
+      "label": "Crosshair & config",
+      "blurb": "Atur crosshair, tombol, mouse dan setting koneksi kamu, dengan crosshair yang langsung tergambar."
+    },
+    "people": {
+      "label": "Orang bot",
+      "blurb": "Tentukan siapa bot-botnya: tipe orang, cara main dan ngobrol, dan nama para pemain tetap."
+    },
+    "spray": {
+      "label": "Pembuat spray",
+      "blurb": "Bikin spray dalam game dari gambar, tulisan dan stiker, dan lihat seperti yang digambar game."
+    },
+    "map": {
+      "label": "Penampil map",
+      "blurb": "Jelajahi map: spawn, pintu, trigger, nav bot dan apa yang mereka pelajari."
+    },
+    "replay": {
+      "label": "Replay",
+      "blurb": "Tonton rekaman match bot: ke mana tiap bot pergi, kenapa, dan di mana dia jatuh."
+    },
+    "demos": {
+      "label": "Demo",
+      "blurb": "Demo rekamanmu dan demo HLTV server kamu: isinya, ganti nama, hapus, tonton."
+    },
+    "assets": {
+      "label": "Texture & model",
+      "blurb": "Lihat semua texture dan model di game kamu, tambahkan milikmu atau cari lagi."
+    },
+    "community": {
+      "label": "Komunitas",
+      "blurb": "Temukan map, mode dan lainnya yang dibuat dengan Loner-Strike dan coba dengan sekali klik; publikasikan punyamu."
+    }
+  },
+  "replaysComeMapSimulator": "Replay berasal dari Simulator map: bot memainkan map dan kamu menonton ke mana mereka pergi.",
+  "searchMaps": "Cari map",
+  "showMoreLeft": "Tampilkan lagi ({{left}} tersisa)",
+  "somethingWentWrong": "Ada yang error.",
+  "somethingWentWrongReading": "Ada yang error saat membaca map ini.",
+  "text": "{{players}} · {{mins}}{{thoughts}}",
+  "mapIsntGameMore": "Map itu sudah tidak ada di game kamu.",
+  "mapIsntComputer": "Map itu tidak ada di komputer ini",
+  "n3dViewStopped": "Tampilan 3D berhenti",
+  "fileIsntGame": "File {{wads}} tidak ada di game kamu.",
+  "texturesMissingList_other": "{{count}} texture hilang: {{list}}{{more}}. Tampil sebagai kotak-kotak magenta.",
+  "testRoomNoNav": "Ruang tes tidak punya nav.",
+  "testRoomNoKnowledge": "Ruang tes tidak punya pengetahuan map.",
+  "filesArentGame": "File ini tidak ada di game kamu: {{list}}.",
+  "mapFileNoSurfaces": "File map ini tidak punya permukaan untuk digambar. Mungkin belum selesai atau rusak.",
+  "mapsEntitiesCouldntRead": "Entity map ini tidak bisa dibaca, jadi spawn dan pintu tidak ditampilkan.",
+  "recordingGetMapOpen": "Rekaman ini dari map {{map}}. Ambil map-nya, lalu buka rekaman lagi.",
+  "tools": "Alat",
+  "toolsWorkComputerRunning": "Alat berfungsi di komputer yang menjalankan Loner-Strike.",
+  "wasdMoveShiftFaster": "WASD untuk bergerak · Shift lebih cepat · Klik untuk memilih · Esc untuk melepas",
+  "cameraGameUnitsX": "Posisi kamera dalam unit game (x y z), dan arah hadapnya",
+  "botThoughts": " · dengan pikiran bot",
+  "computersGraphicsStoppedDrawing": "Grafis komputermu berhenti menggambar map. Ini bisa terjadi setelah sleep atau update driver.",
+  "systemCantShow3d": "Sistemmu tidak bisa menampilkan 3D",
+  "lonerStrikeCouldntStart": "Loner-Strike tidak bisa memulai gambar 3D di komputer ini. Biasanya beres dengan memperbarui sistem atau driver grafis.",
+  "dragTurnRightDrag": "Seret untuk memutar · Seret kanan untuk bergerak · Scroll untuk zoom · Klik untuk memilih",
+  "clickViewLookAround": "Klik tampilan untuk melihat sekeliling",
+  "dragMoveScrollZoom": "Seret untuk bergerak · Scroll untuk zoom · Klik untuk memilih",
+  "unknownMap": "map tidak dikenal",
+  "cameraOrbit": "Orbit",
+  "cameraFly": "Terbang",
+  "cameraTop": "Dari atas",
+  "atPoint": "di {{point}}",
+  "damagedKnowledge": "File pengetahuan map ini tidak bisa dibaca. Mungkin rusak; memainkan map dengan bot akan membangunnya ulang.",
+  "damagedRecording": "Rekaman ini tidak bisa dibaca. Mungkin terpotong atau rusak."
+}

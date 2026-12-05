@@ -1,0 +1,18 @@
+{
+  "anglesWatched": "Sudut yang diawasi",
+  "sees": "Melihat",
+  "corners": "Sudut",
+  "areas_other": "{{count}} area",
+  "hp": "{{name}} · {{hp}} HP",
+  "likeGameLightColors": "Seperti di game: cahaya, warna, langit, air dan bagian tembus pandang seperti yang digambar Counter-Strike, dengan setting kecerahan dan gamma game kamu sendiri. Terang: sama, tapi dinaikkan, untuk melihat ke sudut-sudut gelap.",
+  "look": "Tampilan",
+  "openAround": "Ruang terbuka di sekitar",
+  "reading": "Membaca map {{map}}…",
+  "preparedNewerLonerStrike": "Ini disiapkan oleh Loner-Strike yang lebih baru. Perbarui app untuk melihatnya.",
+  "unitsAverage": "rata-rata {{round}} unit",
+  "damagedMap": "Data 3D map ini tidak bisa dibaca. File map-nya mungkin rusak.",
+  "navArea": "Area nav {{id}}",
+  "navAreaPlace": "Area nav {{id}} · {{place}}",
+  "lookGame": "Seperti di game",
+  "lookBright": "Terang"
+}
