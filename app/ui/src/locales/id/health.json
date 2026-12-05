@@ -58,6 +58,7 @@
   "noBotCame": "{{round}} {{round2}}: tidak ada bot yang datang ke sini",
   "nobodyWentTo": "Tidak ada yang pergi ke: {{join}}.",
   "noneYetRunSimulation": "Belum ada. Jalankan simulasi di atas dan laporannya muncul di sini, dengan rekaman yang bisa kamu tonton di Replay.",
+  "loaded": "Sudah dimuat",
   "notLoaded": "Belum dimuat",
   "nothingRecordedLayerReport": "Tidak ada yang terekam untuk layer ini (laporan dari sebelum layer ini ditambahkan, atau tidak ada pertarungan).",
   "of": "{{botsSeen}} dari {{botsWanted}}",

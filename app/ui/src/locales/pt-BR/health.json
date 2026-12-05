@@ -68,6 +68,7 @@
   "noBotCame": "{{round}} {{round2}}: nenhum bot veio aqui",
   "nobodyWentTo": "Ninguém foi para: {{join}}.",
   "noneYetRunSimulation": "Nenhuma ainda. Rode uma simulação acima e o relatório dela aparece aqui, com uma gravação que você pode assistir no Replay.",
+  "loaded": "Carregado",
   "notLoaded": "Não carregado",
   "nothingRecordedLayerReport": "Nada gravado nesta camada (um relatório de antes desta camada existir, ou sem trocas de tiro).",
   "of": "{{botsSeen}} de {{botsWanted}}",

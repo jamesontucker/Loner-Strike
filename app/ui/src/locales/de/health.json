@@ -63,6 +63,7 @@
   "noBotCame": "{{round}} {{round2}}: kein Bot kam hierher",
   "nobodyWentTo": "Nie besucht: {{join}}.",
   "noneYetRunSimulation": "Noch keine. Starte oben eine Simulation, dann erscheint ihr Bericht hier, mit einer Aufnahme, die du in Replay ansehen kannst.",
+  "loaded": "Geladen",
   "notLoaded": "Nicht geladen",
   "nothingRecordedLayerReport": "Für diese Ebene wurde nichts aufgezeichnet (ein Bericht aus der Zeit vor dieser Ebene, oder keine Gefechte).",
   "of": "{{botsSeen}} von {{botsWanted}}",

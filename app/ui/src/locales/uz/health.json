@@ -63,6 +63,7 @@
   "noBotCame": "{{round}} {{round2}}: bu yerga hech bir bot kelmagan",
   "nobodyWentTo": "Hech kim bormagan joylar: {{join}}.",
   "noneYetRunSimulation": "Hali yo‘q. Yuqorida simulyatsiyani ishga tushiring, uning hisoboti Repleyda ko‘rish mumkin bo‘lgan yozuv bilan shu yerda chiqadi.",
+  "loaded": "Yuklangan",
   "notLoaded": "Yuklanmagan",
   "nothingRecordedLayerReport": "Bu qatlam uchun hech narsa yozilmagan (bu qatlam qo‘shilishidan oldingi hisobot yoki janglar bo‘lmagan).",
   "of": "{{botsWanted}} tadan {{botsSeen}}",

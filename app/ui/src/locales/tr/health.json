@@ -58,6 +58,7 @@
   "noBotCame": "{{round}} {{round2}}: buraya hiç bot gelmedi",
   "nobodyWentTo": "Kimsenin gitmediği yerler: {{join}}.",
   "noneYetRunSimulation": "Henüz yok. Yukarıdan bir simülasyon çalıştır, raporu Tekrar izleme aracında izleyebileceğin bir kayıtla birlikte burada görünür.",
+  "loaded": "Yüklendi",
   "notLoaded": "Yüklenmedi",
   "nothingRecordedLayerReport": "Bu katman için bir şey kaydedilmedi (bu katman eklenmeden önceki bir rapor ya da hiç çatışma yok).",
   "of": "{{botsSeen}} / {{botsWanted}}",

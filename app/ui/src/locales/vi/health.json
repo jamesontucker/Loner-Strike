@@ -58,6 +58,7 @@
   "noBotCame": "{{round}} {{round2}}: không bot nào đến đây",
   "nobodyWentTo": "Không ai đến: {{join}}.",
   "noneYetRunSimulation": "Chưa có. Chạy mô phỏng ở trên và báo cáo sẽ hiện ở đây, kèm bản ghi xem được trong Replay.",
+  "loaded": "Đã tải",
   "notLoaded": "Chưa tải",
   "nothingRecordedLayerReport": "Không ghi được gì cho lớp này (báo cáo có từ trước khi thêm lớp này, hoặc không có giao tranh).",
   "of": "{{botsSeen}}/{{botsWanted}}",

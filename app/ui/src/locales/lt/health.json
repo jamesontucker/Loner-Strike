@@ -68,6 +68,7 @@
   "noBotCame": "{{round}} {{round2}}: čia neatėjo nė vienas botas",
   "nobodyWentTo": "Niekas nėjo į: {{join}}.",
   "noneYetRunSimulation": "Kol kas nėra. Paleisk simuliaciją aukščiau, ir jos ataskaita atsiras čia su įrašu, kurį galėsi žiūrėti įrankyje „Pakartojimas“.",
+  "loaded": "Įkelta",
   "notLoaded": "Neįkelta",
   "nothingRecordedLayerReport": "Šiam sluoksniui nieko neįrašyta (ataskaita iš laikų, kai šio sluoksnio dar nebuvo, arba nebuvo susišaudymų).",
   "of": "{{botsSeen}} iš {{botsWanted}}",

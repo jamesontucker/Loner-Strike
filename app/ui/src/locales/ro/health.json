@@ -68,6 +68,7 @@
   "noBotCame": "{{round}} {{round2}}: n-a venit niciun bot aici",
   "nobodyWentTo": "Nimeni n-a mers la: {{join}}.",
   "noneYetRunSimulation": "Încă niciuna. Rulează o simulare mai sus și raportul ei apare aici, cu o înregistrare pe care o poți urmări în Replay.",
+  "loaded": "Încărcat",
   "notLoaded": "Neîncărcat",
   "nothingRecordedLayerReport": "Nimic înregistrat pe stratul ăsta (un raport de dinainte să existe stratul sau fără lupte).",
   "of": "{{botsSeen}} din {{botsWanted}}",

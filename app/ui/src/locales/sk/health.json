@@ -68,6 +68,7 @@
   "noBotCame": "{{round}} {{round2}}: sem neprišiel žiadny bot",
   "nobodyWentTo": "Nikto nešiel do: {{join}}.",
   "noneYetRunSimulation": "Zatiaľ žiadne. Spusti simuláciu vyššie a jej správa sa zobrazí tu so záznamom, ktorý si môžeš pozrieť v Prehrávaní.",
+  "loaded": "Načítané",
   "notLoaded": "Nenačítané",
   "nothingRecordedLayerReport": "Pre túto vrstvu nie je nič zaznamenané (správa spred pridania tejto vrstvy alebo žiadne súboje).",
   "of": "{{botsSeen}} z {{botsWanted}}",

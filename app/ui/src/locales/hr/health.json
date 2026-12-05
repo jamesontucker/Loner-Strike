@@ -68,6 +68,7 @@
   "noBotCame": "{{round}} {{round2}}: nijedan bot nije došao ovamo",
   "nobodyWentTo": "Nitko nije išao na: {{join}}.",
   "noneYetRunSimulation": "Još ništa. Pokreni simulaciju iznad i njezin izvještaj pojavit će se ovdje, sa snimkom koju možeš gledati u Replayu.",
+  "loaded": "Učitano",
   "notLoaded": "Nije učitano",
   "nothingRecordedLayerReport": "Za ovaj sloj ništa nije snimljeno (izvještaj od prije dodavanja ovog sloja ili nije bilo borbi).",
   "of": "{{botsSeen}} od {{botsWanted}}",

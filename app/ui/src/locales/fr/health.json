@@ -63,6 +63,7 @@
   "noBotCame": "{{round}} {{round2}} : aucun bot n'est venu ici",
   "nobodyWentTo": "Personne n'est allé à : {{join}}.",
   "noneYetRunSimulation": "Aucune pour l'instant. Lance une simulation ci-dessus et son rapport apparaît ici, avec un enregistrement à regarder dans Replay.",
+  "loaded": "Chargée",
   "notLoaded": "Pas chargée",
   "nothingRecordedLayerReport": "Rien d'enregistré pour ce calque (un rapport d'avant l'ajout de ce calque, ou aucun combat).",
   "of": "{{botsSeen}} sur {{botsWanted}}",

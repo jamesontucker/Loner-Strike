@@ -63,6 +63,7 @@
   "noBotCame": "{{round}} {{round2}}: egy bot sem járt itt",
   "nobodyWentTo": "Senki nem ment ide: {{join}}.",
   "noneYetRunSimulation": "Még egy sincs. Futtass fent egy szimulációt, és a jelentése itt jelenik meg, egy felvétellel, amit a Visszajátszásban nézhetsz meg.",
+  "loaded": "Betöltve",
   "notLoaded": "Nincs betöltve",
   "nothingRecordedLayerReport": "Ehhez a réteghez nincs rögzítve semmi (a jelentés a réteg bevezetése előtti, vagy nem voltak harcok).",
   "of": "{{botsSeen}} / {{botsWanted}}",
