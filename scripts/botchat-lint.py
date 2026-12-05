@@ -3,6 +3,13 @@
 gm_botchat and gm_people understand (docs/bot-people.md).
 
     python3 scripts/botchat-lint.py [file ...]      (all botchat*.ini without arguments)
+    python3 scripts/botchat-lint.py --lang ru       (botchat/ru/*.ini, a language's own lines)
+
+A language's files (botchat/<lang>/<same name as the English file>) are UTF-8: any script is
+fine there, lines are up to 100 characters and 180 bytes, the era check is English-only, and
+each file is compared with its English one: sections English doesn't have, and placeholders the
+English section never uses, are errors; English sections missing here are listed (they fall back
+to English). Sections starting with _ are the language's style (laughs, words, cities...).
 
 Errors: unknown sections, conditions, values or options, broken placeholders, a | or > in
 the wrong place, lines over 100 characters, non-ASCII. Warnings: later slang (2008+), lines
@@ -26,7 +33,7 @@ TRAITS = {
     "age": "kid teen adult old",
     "skill": "newbie average good pro",
     "role": "regular drifter admin clan afk",
-    "region": "us uk de se pl ru br fr nl es au fi dk",
+    "region": "us uk de se pl ru br fr nl es au fi dk lv tr ua cn",
     "style": "rusher roamer lurker careful camper awper knifer nader ninja objective weirdgun",
 }
 HOBBIES = "wc3 wow halo school work cars music lan cz source awp sleep food girlfriend footy metal".split()
@@ -52,7 +59,7 @@ PLACEHOLDERS = {"name", "other", "map", "place", "weapon", "hs", "carrier", "us"
                 # the bot's made-up life (gm_botchat persona())
                 "age", "city", "job",
                 # answers to questions and requests
-                "money", "gun", "hp", "left", "ago", "site"}
+                "money", "gun", "hp", "left", "ago", "site", "kills"}
 LETTERS = set("ftsjqncokxhzpbiduwrmABCDEFGHLMNOPSTYIJKQRUVWXZ0123aeglvy456789")
 MOODS = set("-+^=")
 # later than the era (about 2008 on), whole words
@@ -69,7 +76,26 @@ def sections_in_code():
     return found
 
 
-def check(files):
+STYLE_SECTIONS = {"_laugh", "_word", "_short", "_city", "_job_kid", "_job_teen", "_job_young", "_job_mid", "_job_old",
+                  "_fmt", "_hobby", "_emote"}
+
+
+def english_sections(name):
+    """{section: set of placeholders used} of an English file"""
+    out, sec = {}, None
+    for raw in open(os.path.join(DIR, name), encoding="latin-1"):
+        s = raw.strip()
+        if not s or s.startswith(";"):
+            continue
+        if s.startswith("[") and "]" in s:
+            sec = s[1:s.index("]")].lower()
+            out.setdefault(sec, set())
+        elif sec and "|" in s:
+            out[sec] |= set(m for m in re.findall(r"\{([a-z]+)\}", s.split("|", 1)[1]))
+    return out
+
+
+def check(files, lang=None):
     errors = warnings = lines = 0
     seen = {}
     code = sections_in_code()
@@ -77,7 +103,13 @@ def check(files):
     defined = set()
     for path in files:
         section = None
-        for n, raw in enumerate(open(path, encoding="latin-1"), 1):
+        eng = english_sections(os.path.basename(path)) if lang and os.path.exists(os.path.join(DIR, os.path.basename(path))) else None
+        here = set()
+        raw_bytes = open(path, "rb").read()
+        if raw_bytes.startswith(b"\xef\xbb\xbf"):
+            print(f"{os.path.basename(path)}: error: starts with a byte order mark")
+            errors += 1
+        for n, raw in enumerate(open(path, encoding="utf-8" if lang else "latin-1", errors="replace"), 1):
             line = raw.rstrip("\r\n")
             where = f"{os.path.basename(path)}:{n}"
             s = line.strip()
@@ -86,6 +118,10 @@ def check(files):
             if s.startswith("["):
                 section = s[1:s.index("]")].lower() if "]" in s else s
                 defined.add(section)
+                here.add(section)
+                if eng is not None and section not in eng and section not in STYLE_SECTIONS:
+                    print(f"{where}: error: [{section}] isn't in the English {os.path.basename(path)}")
+                    errors += 1
                 continue
             if "|" not in s:
                 print(f"{where}: error: no | between conditions and text: {s}")
@@ -109,9 +145,19 @@ def check(files):
                 err("line before any [section]")
             if not text:
                 err("no text")
-            if any(ord(c) > 126 for c in s):
+            if section and section.startswith("_"):
+                continue
+            if not lang and any(ord(c) > 126 for c in s):
                 err("not plain ASCII")
             body = text.split(">")[0].rstrip()
+            if lang and len(body.encode("utf-8")) > 180:
+                err("over 180 bytes")
+            if "\ufffd" in s:
+                err("not UTF-8")
+            if eng is not None and section in eng:
+                for ph in re.findall(r"\{([a-z]+)\}", body):
+                    if ph in PLACEHOLDERS and ph not in eng[section]:
+                        err(f"{{{ph}}} isn't in the English [{section}]")
             if len(body) > 100:
                 err("over 100 characters")
             elif len(body) > 60:
@@ -178,6 +224,8 @@ def check(files):
                 if bad:
                     err(f"unknown personality letters or condition '{tok}'")
             # era
+            if lang:
+                continue
             low = " " + re.sub(r"[^a-z0-9 ]", " ", body.lower()) + " "
             for w in LATER:
                 if f" {w} " in low and not (w == "ez" and section in ALLOW_EZ_SECTIONS):
@@ -187,6 +235,13 @@ def check(files):
                 warn(f"same line as {seen[key]}")
             else:
                 seen[key] = where
+        if eng is not None:
+            missing = [x for x in eng if x not in here]
+            if missing:
+                print(f"{os.path.basename(path)}: {len(missing)} English section(s) not here (English is used): {' '.join(missing[:12])}{' ...' if len(missing) > 12 else ''}")
+    if lang:
+        for p in glob.glob(os.path.join(DIR, "botchat*.ini")):
+            defined |= set(english_sections(os.path.basename(p)))
     for tag in sorted(reply_tags - defined):
         print(f"error: a line asks for [{tag}], which no file has")
         errors += 1
@@ -195,5 +250,11 @@ def check(files):
 
 
 if __name__ == "__main__":
-    files = sys.argv[1:] or sorted(glob.glob(os.path.join(DIR, "botchat*.ini")))
-    sys.exit(1 if check(files) else 0)
+    args = sys.argv[1:]
+    lang = None
+    if args[:1] == ["--lang"] and len(args) >= 2:
+        lang = args[1]
+        files = args[2:] or sorted(glob.glob(os.path.join(DIR, "botchat", lang, "*.ini")))
+    else:
+        files = args or sorted(glob.glob(os.path.join(DIR, "botchat*.ini")))
+    sys.exit(1 if check(files, lang) else 0)

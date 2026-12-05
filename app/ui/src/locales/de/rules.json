@@ -80,7 +80,10 @@
     "gm_modevote": "Spieler tippen rtv oder rtm im Chat, um für einen anderen Modus zu stimmen. Geht es durch, wählen sie den Modus und dann eine Map dafür.",
     "gm_modevote_every": "Alle paar Maps wechselt der Modus gegen Ende der Map: per Abstimmung oder per Rotation, wie unten eingestellt.",
     "gm_moderotate": "Bei „Spieler stimmen ab“ wählt eine Abstimmung den Modus und dann eine Map dafür (dafür muss die Modus-Abstimmung an sein). Bei „Nächster auf der Liste“ oder „Zufällig aus der Liste“ wechselt der Modus von selbst, auch wenn niemand online ist, zu einem der Modi in der Abstimmung, mit einer passenden Map. Rock the Vote funktioniert zusätzlich weiter.",
-    "sh_maxbinds": "Wie viele Helden mit einer per Taste ausgelösten Kraft jeder Spieler wählen kann. Seine übrigen Helden wirken von selbst."
+    "sh_maxbinds": "Wie viele Helden mit einer per Taste ausgelösten Kraft jeder Spieler wählen kann. Seine übrigen Helden wirken von selbst.",
+    "gm_botlang": "Was die Bots im Chat schreiben und verstehen. Wie die App folgt der Sprache der App (ein dedizierter Server nimmt seine eigene). Ein Bot antwortet dir in der Sprache, in der du schreibst, wenn er sie spricht, sonst in seiner eigenen, ab und zu in gebrochenem Englisch.",
+    "gm_botlang_mix": "Ein Teil der Bots kommt von woanders, wie auf einem echten gemischten Pub: Sie chatten in ihrer Sprache, manche kommen auf Englisch klar.",
+    "gm_botlang_other": "Welche Sprache die Bots von woanders sprechen. Beliebig mischt die Sprachen, etwa die Hälfte Englisch."
   },
   "thisMode": "diesen Modus",
   "savedFor": "Für {{mode}} gespeichert.",

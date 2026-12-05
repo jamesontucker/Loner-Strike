@@ -193,6 +193,8 @@ function savedVisible(s: Setting, mode: Mode | undefined, all: Setting[], founda
   if (s.scope === SCOPE_MODE) return !mode || belongsTo(s, mode);
   // the server language is for dedicated servers (your own game follows the app's language)
   if (s.cvar === "amx_language") return !!currentTarget();
+  // what the bots from elsewhere speak only matters when there are some (gamemodes.sma's setting_visible)
+  if (s.cvar === "gm_botlang_other") return Number(all.find((x) => x.cvar === "gm_botlang_mix")?.value || "0") !== 0;
   if (NEEDS_LS_DLL.includes(s.cvar) && !foundation) return false;
   const style = Number(all.find((x) => x.cvar === "gm_botstyle")?.value || "1");
   // the style's own personalities replace the roster; its switches only matter with a style on

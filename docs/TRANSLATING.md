@@ -11,7 +11,8 @@ places with text people read:
 | Messages the app's backend sends the app | `app/ui/src/locales/<lang>/server.json` | the same |
 | In game: menus and chat from our plugins | `plugins/game/addons/amxmodx/data/lang/loner_<code>.txt` | AMX Mod X dictionary |
 | Mode settings on the Rules page | the in-game dictionary's `GMS_*` lines, copied to `locales/<lang>/modeSettings.json` | generated |
-| What bots say | `plugins/configs/gamemodes/botchat*.ini` | English only for now (see Bot chat) |
+| What bots say | `plugins/configs/gamemodes/botchat/<lang>/*.ini` (English: `botchat*.ini`) | bot chat lines (see Bot chat) |
+| What bots understand | `plugins/configs/gamemodes/orders/<lang>.ini` | phrase table (see Bot chat) |
 
 What the work on the system left to convert, and the plumbing notes, are in
 [notes/I18N.md](notes/I18N.md).
@@ -46,6 +47,34 @@ What the work on the system left to convert, and the plumbing notes, are in
 3. Run `python3 scripts/i18n-check.py <lang>` (placeholders, coverage) and `python3 scripts/i18n-langcheck.py <lang>` (English left in, another language's letters or script)
    : it shows how much is translated and fails
    on a text whose placeholders differ from English's.
+
+### Bot chat
+
+Bots type and understand every language above. Three things per language, all in
+`plugins/configs/gamemodes/` (`<lang>` is the app's code: `de`, `pt-BR`, `uk`, `zh-CN`):
+
+- **What bots say:** `botchat/<lang>/` holds a file per English `botchat*.ini`, same name, same
+  `[sections]` and the same conditions before the `|`, the text written as a native pub player
+  of that country would type it (not translated word for word; local slang, crude where the
+  English is). A section or line a language doesn't have falls back to English. UTF-8, up to
+  100 characters and 180 bytes a line. Check with `python3 scripts/botchat-lint.py --lang <lang>`.
+- **How bots of that language type:** `botchat/<lang>/style.ini`: `[_laugh]` (their "lol"),
+  `[_word]` ("bro"), `[_short]` text-speak (`спасибо=спс`), `[_city]` and `[_job_kid|teen|young|mid|old]`
+  (the made-up life a bot answers "where u from" with), `[_hobby]` (`wc3=варик`) and `[_fmt]`
+  (bits the plugin writes: `just_now`, `sec_ago` with `#`, `min`, `and`, `man`, `hs`...).
+- **What bots understand:** `orders/<lang>.ini`: `phrase = english` lines that put what players
+  type into the English the parser reads (orders, fun asks, "for 2 minutes" with `#` for the
+  number, "guys", yes/no, questions, greetings, insults, distress), and a `[words]` section of
+  words that tell the language apart. Phrases match whole words (Chinese anywhere), without
+  diacritics too, longest first. Russian and Ukrainian list Latin translit as well. `en.ini`
+  only has `[words]`.
+
+The server's settings (Bots page, Talking): `gm_botlang` (auto = the app's language),
+`gm_botlang_mix` (percent from elsewhere) and `gm_botlang_other`. A bot answers in the language
+the person wrote in when it speaks it, else in its own or now and then broken English
+(`gm_botchat_langs` shows who speaks what). `gm_botchat_selftest` has a few lines per language.
+The trained chat model only answers in the languages `gm_ai_model_langs` lists (`en`); its prompt
+gets ` · lang <code>` on the `[card]` line for any other.
 
 ### Rules for translators
 

@@ -392,6 +392,48 @@
       "3": "Siempre"
     }
   },
+  "gm_botlang": {
+    "name": "Idioma de los bots",
+    "options": {
+      "0": "Igual que la app",
+      "1": "English",
+      "2": "Deutsch",
+      "3": "Español",
+      "4": "Latviešu",
+      "5": "Polski",
+      "6": "Português (BR)",
+      "7": "Русский",
+      "8": "Türkçe",
+      "9": "Українська",
+      "10": "中文"
+    }
+  },
+  "gm_botlang_mix": {
+    "name": "Bots de otros lados",
+    "options": {
+      "0": "Ninguno",
+      "1": "Unos pocos",
+      "2": "Algunos",
+      "3": "Muchos",
+      "4": "La mitad"
+    }
+  },
+  "gm_botlang_other": {
+    "name": "Su idioma",
+    "options": {
+      "0": "English",
+      "1": "Cualquiera",
+      "2": "Deutsch",
+      "3": "Español",
+      "4": "Latviešu",
+      "5": "Polski",
+      "6": "Português (BR)",
+      "7": "Русский",
+      "8": "Türkçe",
+      "9": "Українська",
+      "10": "中文"
+    }
+  },
   "gm_clans": {
     "name": "Los clanes juegan juntos",
     "options": {
