@@ -67,7 +67,7 @@
     "language": "Limbă",
     "languageAuto": "Automat ({{name}})",
     "switching": "Se schimbă limba…",
-    "gameStaysEnglish": "Jocul în sine își afișează textele în engleză: Counter-Strike nu poate afișa literele limbii ăsteia."
+    "gameStaysEnglish": "Jocul în sine își afișează textele în engleză: Counter-Strike nu poate afișa literele acestei limbi."
   },
   "notifications": {
     "title": "Notificări",

@@ -67,7 +67,7 @@
     "language": "语言",
     "languageAuto": "自动（{{name}}）",
     "switching": "正在切换语言…",
-    "gameStaysEnglish": "游戏本身的文字会以英文显示：Counter-Strike 无法显示这种语言的文字。"
+    "gameStaysEnglish": "游戏本身仍以英文显示文字：Counter-Strike 无法显示这种语言的字符。"
   },
   "notifications": {
     "title": "通知",
