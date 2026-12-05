@@ -1284,7 +1284,7 @@
     "ec_anim_loops": "एक साथ लूप होते एनिमेशन",
     "ec_npc_moves": "एक साथ NPC की चालें",
     "ec_map_hooks": "सुनी जाने वाली मैप एंटिटी के टाइप",
-    "command_rate": "Player Command प्रति सेकंड",
+    "command_rate": "“खिलाड़ी कमांड” का हर सेकंड इस्तेमाल",
     "top_players": "टॉप खिलाड़ियों की जगहें",
     "trigger_volumes": "एक साथ ट्रिगर ज़ोन",
     "volume_members": "एक ट्रिगर ज़ोन में चीज़ें",

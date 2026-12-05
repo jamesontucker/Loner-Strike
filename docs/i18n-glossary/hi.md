@@ -328,3 +328,81 @@ download list (.res) डाउनलोड लिस्ट. Simulator: fights �
 
 Only the keys the app reads (GMS_*, GM_MODE_*, GM_ADDON_*, GM_PRESET_*); the rest stays English in
 game. On / Off चालू / बंद. Setting values "5 सेकंड", multipliers "1.5x".
+
+## More terms (settled by the helpers, 2026-12-05)
+
+- **आप + habitual/progressive** (आप ... करते हैं, कर सकते हैं, कर रहे हैं) is the generic honorific Indian apps use and stays; perfective or adjectival forms that show the user's gender (आप जुड़ गए/गई, अकेले/अकेली, तैयार) are avoided: passive, imperative or noun forms instead.
+- "Get X" node titles: X पढ़ें; getter titles keep a noun in front (खिलाड़ी की हेल्थ).
+
+| English | हिन्दी | Notes |
+|---|---|---|
+| Leave it empty to use the setting. | सेटिंग वाली वैल्यू के लिए खाली छोड़ें। | stock pin help |
+| X prints what it gives to the server console. | “X” जो देता है, वह सर्वर कंसोल पर प्रिंट होता है। | event example |
+| When a round starts, X is read and printed… | राउंड शुरू होने पर “X” पढ़ा जाता है और सर्वर कंसोल पर प्रिंट होता है। | getter example |
+| X: an entity (a thing in the map). | X: एक एंटिटी (मैप में कोई चीज़)। | type help |
+| a position or direction (X, Y, Z) | एक पोज़िशन या दिशा (X, Y, Z) |
+| angles in degrees | डिग्री में कोण |
+| Getter titles "X Of" | खिलाड़ी की हेल्थ, खिलाड़ी की टीम, खिलाड़ी का नाम… | noun in front, not bare "की हेल्थ" |
+| Get Transform / Get Entity Transform | ट्रांसफ़ॉर्म पढ़ें / एंटिटी का ट्रांसफ़ॉर्म पढ़ें | "Get X" = X पढ़ें |
+| Trigger Volume / Volume (trigger) | ट्रिगर ज़ोन / ज़ोन | sound Volume = वॉल्यूम |
+| Begin / End Overlap | ओवरलैप शुरू / ओवरलैप खत्म |
+| Normal (vector, hit normal) | नॉर्मल वेक्टर / हिट नॉर्मल |
+| Spawn collision choices | हमेशा स्पॉन करें, टकराव अनदेखा करें · पास की जगह आज़माएँ, पर स्पॉन ज़रूर करें · पास की जगह आज़माएँ, फिर भी रुकावट हो तो स्पॉन न करें · रुकावट हो तो स्पॉन न करें · हर N सेकंड में दोबारा कोशिश, ज़्यादा से ज़्यादा M बार | Unreal names kept in brackets |
+| At entity / At position / Local offset / Rotation offset | एंटिटी पर / पोज़िशन पर / लोकल ऑफ़सेट / रोटेशन ऑफ़सेट |
+| Spawned / Failed / Success / Moved / Failure reason | स्पॉन हुआ / फ़ेल हुआ / सफल / खिसकाया गया / फ़ेल होने की वजह |
+| Key (data table, Map collection) / Keys | की / कीज़ | key=value settings lists = सेटिंग्स (key=value) |
+| Holds (array/map element type) | रखता है |
+| Casting "As X" | X के रूप में |
+| Who (enum/param) / Only these | कौन / सिर्फ़ ये |
+| Personality influence | पर्सनैलिटी का असर |
+| Bots: X | बॉट: X | Bots node family titles |
+| Knocked down / Downed | नॉक डाउन / गिरा हुआ | revive = रिवाइव |
+| Cooldown / ability | कूलडाउन / एबिलिटी |
+| Radio lines, announcer lines, HL soundtrack titles | kept English; prefix रेडियो: / अनाउंसर: |
+| Player Used (func_button) vs Player Pressed Button | खिलाड़ी ने इस्तेमाल किया / खिलाड़ी ने बटन दबाया |
+| Stop Timer / Stop Timers / Clear Timer | टाइमर रोकें / सारे टाइमर रोकें / टाइमर साफ़ करें |
+| Limits setting "Player Command uses a second" | खिलाड़ी कमांड प्रति सेकंड | studio.json limits.command_rate has "Player Command प्रति सेकंड": align to node title खिलाड़ी कमांड |
+| Playtest (button) | टेस्ट खेलें | as editor glossary; in sentences the noun प्लेटेस्ट |
+| Get {{name}} (Get Variable node) | {{name}} पाएँ | studio nodeName.get; nodes.json "Get Variable" should be वेरिएबल पाएँ |
+| Then {{n}} / Out {{n}} (Sequence / Multi Gate pins) | फिर {{n}} / आउट {{n}} |
+| Call {{name}} / Set Timer by {{name}} | {{name}} कॉल करें / {{name}} से टाइमर सेट करें |
+| Details (Studio panel) | डिटेल्स | My mode मेरा मोड |
+| row (data table) | पंक्ति | column कॉलम |
+| Quick add | क्विक ऐड |
+| Frame (camera, verb) | फ़्रेम करें | sprite frame (noun) फ़्रेम |
+| pick / picked (= select) | चुनें / चुना हुआ |
+| reach check | पहुँच की जाँच | navfix |
+| one way / both ways (link) | एक तरफ़ / दोनों तरफ़ | as glossary |
+| bot knowledge (map knowledge) | बॉट की जानकारी / मैप की जानकारी |
+| Focus mode | फ़ोकस मोड |
+| History & restore | हिस्ट्री और रीस्टोर | Restore button वापस लाएँ |
+| seal (cordon) | सील | sky/black आसमान वाली/काली सील |
+| hint kinds | कैंप स्पॉट · स्नाइपर स्पॉट · होल्ड पॉइंट · बटन · जंप · क्राउच · बचने वाला ज़ोन · पसंदीदा रास्ता |
+| Infection / One in the Chamber / The Quest Giver (example modes) | संक्रमण / एक गोली / काम देने वाला | Gun Game Lite and Rifle Reward kept |
+| hidden server (bot training/test) | छिपा सर्वर | server, health, navfix |
+| Couldn't reach X | X तक पहुँचा नहीं जा सका | errors |
+| X isn't there any more | X अब वहाँ नहीं है |
+| damaged (file) | खराब |
+| unknown X | अनजान X |
+| Wipe and rebuild / Rebuild from scratch | मिटाकर दोबारा बनाएँ / शुरू से दोबारा बनाएँ | servers |
+| Start fresh / My game (new server "Set it up like") | नए सिरे से शुरू करें / मेरा गेम | servers |
+| This network (visibility) | यह नेटवर्क | servers |
+| Keep running after I close Loner-Strike | Loner-Strike बंद करने के बाद भी चलता रहे | servers |
+| Copy to my game (demos) | मेरे गेम में कॉपी करें | hltv, server |
+| History (versions) | हिस्ट्री | backup, editor |
+| Daily restart | रोज़ का रीस्टार्ट | serverExtras, servers |
+| Rotation & extras | रोटेशन और एक्स्ट्रा | tab |
+| Spectators & demos | स्पेक्टेटर और डेमो | tab |
+| Website, downloads & Discord | वेबसाइट, डाउनलोड और Discord | tab |
+| Security and health (panel) | सिक्योरिटी और हेल्थ | servers |
+| People (bot people tab) | किरदार | servers tabs |
+| away (AFK) player | AFK खिलाड़ी |
+| swear filter / Star it out / Don't send it | गाली फ़िल्टर / स्टार से छिपाएँ / न भेजें | moderation |
+| handled (report) | निपटाई गई | moderation |
+| application / approved / denied | आवेदन / मंज़ूर / नामंज़ूर | moderation roles |
+| Light / Everything included (backup) | हल्का / सब कुछ शामिल | backup |
+| Teach bots this map | बॉट को यह मैप सिखाएँ | doctor |
+| Lost track (gender-safe) | … की स्थिति अब पता नहीं चल रही | |
+| "You can …" | आप … सकते हैं, or passive "… किया जा सकता है" where it reads better | style |
+| "Are you sure?" | पक्का? | style |
+| fall height ("dropped {{drop}}") | गिरने की ऊँचाई | panels |
