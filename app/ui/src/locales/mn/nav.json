@@ -176,8 +176,8 @@
     "setUp": "Тохируулах"
   },
   "homeHint": {
-    "ios": "Loner-Strike-ийг нүүр дэлгэцэндээ нэм: <b>Share</b> дээр дараад <b>Add to Home Screen</b>-ийг сонго. Апп шиг нээгдэнэ.",
-    "android": "Loner-Strike-ийг нүүр дэлгэцэндээ нэм: <b>⋮</b> дээр дараад <b>Add to Home screen</b>-ийг сонго.",
+    "ios": "Loner-Strike-ийг нүүр дэлгэцэндээ нэм: <b>Share</b> дээр дараад <b>Add to Home Screen</b> гэснийг сонго. Апп шиг нээгдэнэ.",
+    "android": "Loner-Strike-ийг нүүр дэлгэцэндээ нэм: <b>⋮</b> дээр дараад <b>Add to Home screen</b> гэснийг сонго.",
     "gotIt": "Ойлголоо"
   }
 }
