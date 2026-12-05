@@ -19421,12 +19421,23 @@
             "and": "And (&)",
             "or": "Or (|)",
             "xor": "Xor (^)",
-            "not": "Not (~A)"
+            "not": "Not (~A)",
+            "shl": "Pomak levo (<<)",
+            "shr": "Pomak desno (>>)"
           }
         }
       }
     },
     "spatial~free_spot": {
+      "title": "Nađi slobodno mesto blizu",
+      "help": "Mesto blizu tačke gde igrač (ili izabrana veličina) staje: sama tačka ako je slobodna, inače najbliža slobodna u krugovima oko nje, do Maks. udaljenosti (najviše onoliko pokušaja koliko kaže podešavanje Ograničenja moda, 64 na početku). Nađen je ne kad ga nema (Položaj je tada tačka).",
+      "example": "Kad runda počne, „Nađi slobodno mesto blizu“ se čita i ispisuje u konzolu servera.",
+      "in": {
+        "pos": {
+          "label": "Blizu",
+          "help": "Blizu: položaj ili smer (X, Y, Z). Treba veza."
+        }
+      },
       "out": {
         "found": {
           "label": "Nađen",
@@ -19438,20 +19449,53 @@
         }
       },
       "params": {
+        "hull": {
+          "label": "Veličina",
+          "help": "Izaberi: Igrač stoji, Igrač čuči, Veliko (velika stvorenja), Tačka.",
+          "choices": {
+            "stand": "Igrač stoji",
+            "duck": "Igrač čuči",
+            "large": "Veliko (velika stvorenja)",
+            "point": "Tačka"
+          }
+        },
         "max": {
-          "label": "Maks. udaljenost"
+          "label": "Maks. udaljenost",
+          "help": "Broj od 0 do 4096."
         }
       }
     },
     "player~language": {
+      "title": "Jezik igrača",
+      "help": "Jezik igrača: onaj iz AMX Mod X-a za njega (njegovo podešavanje lang, inače serverovo, kao en), ili jezik njegove igre (cl_language, kao english: prazno za botove, i na trenutak dok njegova igra ne odgovori).",
+      "example": "Kad se igrač spawnuje, „Jezik igrača“ se čita i ispisuje u konzolu servera.",
       "in": {
         "player": {
           "label": "Igrač",
           "help": "Igrač. Treba veza."
         }
+      },
+      "out": {
+        "out": {
+          "label": "Jezik",
+          "help": "Jezik: tekst."
+        }
+      },
+      "params": {
+        "source": {
+          "label": "Iz",
+          "help": "Izaberi: AMX Mod X (en, de...), Igra (english...).",
+          "choices": {
+            "amxx": "AMX Mod X (en, de...)",
+            "game": "Igra (english...)"
+          }
+        }
       }
     },
     "cast~npc": {
+      "title": "Kao NPC",
+      "help": "Cast: da li je ovaj entitet NPC (ls_npc, gm_components)? Uspeh sa njim kao tom vrstom, inače Nije uspelo. Popravka jednim klikom gde veza Entitet ulazi u pin te vrste.",
+      "example": "Kad runda počne, pokreće se „Kao NPC“.",
       "in": {
         "exec": {
           "help": "Pokreće ovaj nod."
@@ -19471,74 +19515,15 @@
           "help": "Pokreće se kad nije."
         },
         "out": {
-          "label": "NPC"
+          "label": "NPC",
+          "help": "NPC: entitet NPC-a (referenca na NPC)."
         }
       }
     },
     "cast~projectile": {
-      "in": {
-        "exec": {
-          "help": "Pokreće ovaj nod."
-        },
-        "in": {
-          "label": "Entitet",
-          "help": "Entitet. Treba veza."
-        }
-      },
-      "out": {
-        "ok": {
-          "label": "Uspeh",
-          "help": "Pokreće se kad jeste."
-        },
-        "fail": {
-          "label": "Nije uspelo",
-          "help": "Pokreće se kad nije."
-        }
-      }
-    },
-    "cast~volume": {
-      "in": {
-        "exec": {
-          "help": "Pokreće ovaj nod."
-        },
-        "in": {
-          "label": "Entitet",
-          "help": "Entitet. Treba veza."
-        }
-      },
-      "out": {
-        "ok": {
-          "label": "Uspeh",
-          "help": "Pokreće se kad jeste."
-        },
-        "fail": {
-          "label": "Nije uspelo",
-          "help": "Pokreće se kad nije."
-        }
-      }
-    },
-    "cast~objmarker": {
-      "in": {
-        "exec": {
-          "help": "Pokreće ovaj nod."
-        },
-        "in": {
-          "label": "Entitet",
-          "help": "Entitet. Treba veza."
-        }
-      },
-      "out": {
-        "ok": {
-          "label": "Uspeh",
-          "help": "Pokreće se kad jeste."
-        },
-        "fail": {
-          "label": "Nije uspelo",
-          "help": "Pokreće se kad nije."
-        }
-      }
-    },
-    "cast~component": {
+      "title": "Kao projektil",
+      "help": "Cast: da li je ovaj entitet projektil (od „Spawnuj projektil“)? Uspeh sa njim kao tom vrstom, inače Nije uspelo. Popravka jednim klikom gde veza Entitet ulazi u pin te vrste.",
+      "example": "Kad runda počne, pokreće se „Kao projektil“.",
       "in": {
         "exec": {
           "help": "Pokreće ovaj nod."
@@ -19558,11 +19543,98 @@
           "help": "Pokreće se kad nije."
         },
         "out": {
-          "label": "Komponenta"
+          "label": "Projektil",
+          "help": "Projektil."
+        }
+      }
+    },
+    "cast~volume": {
+      "title": "Kao trigger zona",
+      "help": "Cast: da li je ovaj entitet trigger zona (od „Spawnuj trigger zonu“)? Uspeh sa njim kao tom vrstom, inače Nije uspelo. Popravka jednim klikom gde veza Entitet ulazi u pin te vrste.",
+      "example": "Kad runda počne, pokreće se „Kao trigger zona“.",
+      "in": {
+        "exec": {
+          "help": "Pokreće ovaj nod."
+        },
+        "in": {
+          "label": "Entitet",
+          "help": "Entitet. Treba veza."
+        }
+      },
+      "out": {
+        "ok": {
+          "label": "Uspeh",
+          "help": "Pokreće se kad jeste."
+        },
+        "fail": {
+          "label": "Nije uspelo",
+          "help": "Pokreće se kad nije."
+        },
+        "out": {
+          "label": "Trigger zona",
+          "help": "Trigger zona."
+        }
+      }
+    },
+    "cast~objmarker": {
+      "title": "Kao marker cilja",
+      "help": "Cast: da li je ovaj entitet marker cilja? Uspeh sa njim kao tom vrstom, inače Nije uspelo. Popravka jednim klikom gde veza Entitet ulazi u pin te vrste.",
+      "example": "Kad runda počne, pokreće se „Kao marker cilja“.",
+      "in": {
+        "exec": {
+          "help": "Pokreće ovaj nod."
+        },
+        "in": {
+          "label": "Entitet",
+          "help": "Entitet. Treba veza."
+        }
+      },
+      "out": {
+        "ok": {
+          "label": "Uspeh",
+          "help": "Pokreće se kad jeste."
+        },
+        "fail": {
+          "label": "Nije uspelo",
+          "help": "Pokreće se kad nije."
+        },
+        "out": {
+          "label": "Marker cilja",
+          "help": "Marker cilja."
+        }
+      }
+    },
+    "cast~component": {
+      "title": "Kao komponenta",
+      "help": "Cast: da li je ovaj entitet jedna od komponenti iz gm_components (bilo koje vrste)? Uspeh sa njim kao tom vrstom, inače Nije uspelo. Popravka jednim klikom gde veza Entitet ulazi u pin te vrste.",
+      "example": "Kad runda počne, pokreće se „Kao komponenta“.",
+      "in": {
+        "exec": {
+          "help": "Pokreće ovaj nod."
+        },
+        "in": {
+          "label": "Entitet",
+          "help": "Entitet. Treba veza."
+        }
+      },
+      "out": {
+        "ok": {
+          "label": "Uspeh",
+          "help": "Pokreće se kad jeste."
+        },
+        "fail": {
+          "label": "Nije uspelo",
+          "help": "Pokreće se kad nije."
+        },
+        "out": {
+          "label": "Komponenta",
+          "help": "Komponenta."
         }
       }
     },
     "ent~set_transform": {
+      "title": "Postavi transformaciju entiteta",
+      "help": "Stavlja entitet kako kaže Transformacija: njegov Položaj, Rotaciju, Skalu (propovi i sprajtovi; igračima ne može da se menja veličina) i Brzinu.",
       "in": {
         "exec": {
           "help": "Pokreće ovaj nod."
@@ -19572,7 +19644,8 @@
           "help": "Entitet. Treba veza."
         },
         "transform": {
-          "label": "Transformacija"
+          "label": "Transformacija",
+          "help": "Transformacija. Treba veza."
         }
       },
       "out": {
@@ -19582,25 +19655,46 @@
       }
     },
     "color~literal": {
+      "title": "Boja",
+      "help": "Boja izabrana biračem boja (i koliko je neprovidna: alfa).",
+      "out": {
+        "out": {
+          "label": "Boja",
+          "help": "Boja."
+        }
+      },
       "params": {
         "value": {
+          "label": "Boja",
           "help": "Bira se iz sopstvenih delova ovog moda."
         }
       }
     },
     "color~make": {
+      "title": "Napravi boju",
+      "help": "Boja od crvene, zelene, plave i alfe (svaka od 0 do 255).",
       "in": {
         "r": {
-          "label": "Crvena"
+          "label": "Crvena",
+          "help": "Crvena: broj. Ostavi prazno da se koristi podešavanje."
         },
         "g": {
-          "label": "Zelena"
+          "label": "Zelena",
+          "help": "Zelena: broj. Ostavi prazno da se koristi podešavanje."
         },
         "b": {
-          "label": "Plava"
+          "label": "Plava",
+          "help": "Plava: broj. Ostavi prazno da se koristi podešavanje."
         },
         "a": {
+          "label": "Alfa",
           "help": "Alfa: broj. Ostavi prazno da se koristi podešavanje."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Boja",
+          "help": "Boja."
         }
       },
       "params": {
@@ -19617,78 +19711,164 @@
           "help": "Broj od 0 do 255. Ako je veza uključena u istoimeni pin, koristi se ona."
         },
         "a": {
+          "label": "Alfa",
           "help": "Broj od 0 do 255. Ako je veza uključena u istoimeni pin, koristi se ona."
         }
       }
     },
     "color~break": {
+      "title": "Rastavi boju",
+      "help": "Crvena, zelena, plava i alfa boje (svaka od 0 do 255).",
+      "in": {
+        "in": {
+          "label": "Boja",
+          "help": "Boja. Treba veza."
+        }
+      },
       "out": {
         "r": {
-          "label": "Crvena"
+          "label": "Crvena",
+          "help": "Crvena: broj."
         },
         "g": {
-          "label": "Zelena"
+          "label": "Zelena",
+          "help": "Zelena: broj."
         },
         "b": {
-          "label": "Plava"
+          "label": "Plava",
+          "help": "Plava: broj."
+        },
+        "a": {
+          "label": "Alfa",
+          "help": "Alfa: broj."
         }
       }
     },
     "color~lerp": {
+      "title": "Pomešaj boje",
+      "help": "Između boje A (Količina 0) i boje B (Količina 1): 0,5 je na pola.",
       "in": {
         "a": {
-          "label": "A"
+          "label": "A",
+          "help": "A: boja (nod „Boja“ sa biračem, „Napravi boju“ ili promenljiva tipa Boja). Treba veza."
         },
         "b": {
-          "label": "B"
+          "label": "B",
+          "help": "B: boja (nod „Boja“ sa biračem, „Napravi boju“ ili promenljiva tipa Boja). Treba veza."
         },
         "t": {
+          "label": "Količina",
           "help": "Iznos: broj. Ostavi prazno da se koristi podešavanje."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Boja",
+          "help": "Boja."
         }
       },
       "params": {
         "t": {
+          "label": "Količina",
           "help": "Broj od 0 do 1. Ako je veza uključena u istoimeni pin, koristi se ona."
         }
       }
     },
     "color~hsv": {
-      "params": {
+      "title": "Boja iz nijanse",
+      "help": "Boja iz nijanse (0 do 360: crvena, žuta, zelena, cijan, plava, magenta), zasićenosti i osvetljenosti (0 do 1).",
+      "in": {
+        "h": {
+          "label": "Nijansa",
+          "help": "Nijansa: broj. Ostavi prazno da se koristi podešavanje."
+        },
         "s": {
+          "label": "Zasićenost",
+          "help": "Zasićenost: broj. Ostavi prazno da se koristi podešavanje."
+        },
+        "v": {
+          "label": "Osvetljenost",
+          "help": "Osvetljenost: broj. Ostavi prazno da se koristi podešavanje."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Boja",
+          "help": "Boja."
+        }
+      },
+      "params": {
+        "h": {
+          "label": "Nijansa",
+          "help": "Broj od 0 do 360. Ako je veza uključena u istoimeni pin, koristi se ona."
+        },
+        "s": {
+          "label": "Zasićenost",
           "help": "Broj od 0 do 1. Ako je veza uključena u istoimeni pin, koristi se ona."
         },
         "v": {
+          "label": "Osvetljenost",
           "help": "Broj od 0 do 1. Ako je veza uključena u istoimeni pin, koristi se ona."
         }
       }
     },
     "asset~model": {
+      "title": "Model",
+      "help": "Fajl modela (models/....mdl), učitan sa mapom. Fajlovi se biraju, nikad se ne prave iz teksta: igra učitava svaki fajl koji mod može da koristi pre početka mape. Čuvaj ga u promenljivoj, nizu ili ulazu Funkcije kao bilo koju vrednost.",
       "out": {
         "out": {
-          "label": "Model"
+          "label": "Model",
+          "help": "Model."
         }
       },
       "params": {
         "file": {
+          "label": "Model",
           "help": "Bira se iz sopstvenih delova ovog moda."
         }
       }
     },
     "asset~sprite": {
+      "title": "Sprajt",
+      "help": "Fajl sprajta (sprites/....spr), učitan sa mapom. Fajlovi se biraju, nikad se ne prave iz teksta: igra učitava svaki fajl koji mod može da koristi pre početka mape. Čuvaj ga u promenljivoj, nizu ili ulazu Funkcije kao bilo koju vrednost.",
+      "out": {
+        "out": {
+          "label": "Sprajt",
+          "help": "Sprajt."
+        }
+      },
       "params": {
         "file": {
+          "label": "Sprajt",
           "help": "Bira se iz sopstvenih delova ovog moda."
         }
       }
     },
     "asset~sound": {
+      "title": "Zvuk",
+      "help": "Zvučni fajl (.wav iz sound/), učitan sa mapom. Fajlovi se biraju, nikad se ne prave iz teksta: igra učitava svaki fajl koji mod može da koristi pre početka mape. Čuvaj ga u promenljivoj, nizu ili ulazu Funkcije kao bilo koju vrednost.",
+      "out": {
+        "out": {
+          "label": "Zvuk",
+          "help": "Zvuk."
+        }
+      },
       "params": {
         "file": {
+          "label": "Zvuk",
           "help": "Bira se iz sopstvenih delova ovog moda."
         }
       }
     },
     "asset~file_name": {
+      "title": "Ime fajla",
+      "help": "Ime fajla Modela, Sprajta ili Zvuka kao tekst (models/....mdl; zvuk iz sound/), da ga prikažeš ili upišeš u log. Prazno kad ga nema.",
+      "in": {
+        "file": {
+          "label": "Fajl",
+          "help": "Fajl: bilo koja vrednost. Treba veza."
+        }
+      },
       "out": {
         "out": {
           "label": "Ime",
@@ -19697,9 +19877,18 @@
       }
     },
     "asset~decal": {
+      "title": "Dekal",
+      "help": "Vrsta dekala iz decals.wad igre (rupa od metka, trag eksplozije, krv...): čuvaj je u promenljivoj ili nizu i poveži u „Postavi dekal“, koji bira jedan te vrste.",
+      "out": {
+        "out": {
+          "label": "Dekal",
+          "help": "Dekal."
+        }
+      },
       "params": {
         "decal": {
           "label": "Dekal",
+          "help": "Izaberi: Rupa od metka, Velika rupa od metka, Trag eksplozije, Mali trag eksplozije, Krv, Žuta krv, Razbijeno staklo, Lambda.",
           "choices": {
             "shot": "Rupa od metka",
             "bigshot": "Velika rupa od metka",
