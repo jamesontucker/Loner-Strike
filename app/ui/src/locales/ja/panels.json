@@ -1,5 +1,5 @@
 {
-  "anglesWatch": "警戒する角度",
+  "anglesWatch": "見張るアングル",
   "areasTintedMuchSee": "エリアを見通しの広さで色分けします。エリアを選ぶと、そこから見えるものすべてへの線を表示します（黄：しゃがんだプレイヤーでも見える）。",
   "bombSites": "爆弾サイト",
   "bombSitesPoints": "爆弾サイト（地点）",
@@ -177,7 +177,7 @@
   "cover": "遮蔽",
   "wallbangs": "壁抜き",
   "corners": "角",
-  "pickAreaAnglesBots": "エリアを選ぶと、ボットがそこから警戒する角度を表示します。明るいほど重要です。",
+  "pickAreaAnglesBots": "エリアを選ぶと、ボットがそこから見張るアングルを表示します。明るいほど重要です。",
   "mapWalkableAreasBots": "ボットが移動に使う歩けるエリアのマップ。どこからもつながっていないエリア（孤立エリア）は赤、一方通行のリンクはオレンジで表示します。",
   "yellowLineHeadingYellow": "黄色の線は向かっている先、黄色の柱は聞こえた物音です。",
   "world": "ワールド",

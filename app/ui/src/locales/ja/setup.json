@@ -15,7 +15,7 @@
     "install": "インストール"
   },
   "welcome": {
-    "tagline": "2004年の気分でCounter-Strikeを。<br/>ひとりで、または存在しないフレンドと。",
+    "tagline": "2004年のノリでCounter-Strikeを。<br/>ひとりで、または（いない）フレンドと。",
     "intro": "セットアップでは、人間のようにプレイするボット、定番のコミュニティモード22種、ラストスタンド、バトルロイヤルを追加します。このアプリではマップやゲームモードも作れます。変更したものはすべてバックアップされ、あとから削除できます。",
     "closeGame": "始める前にCounter-Strikeを閉じてください。",
     "start": "セットアップ",
@@ -28,7 +28,7 @@
   },
   "games": {
     "title": "どのゲーム？",
-    "steam": "Steamのインストール",
+    "steam": "Steamのインストール先",
     "steamInfo": "Loner-Strikeはこのコンピューターで複数のSteamを見つけました。Macでは、Steamが入ったCrossOverボトルがそれぞれ1つと数えられます。Counter-Strikeが入っているものを選んでください。",
     "bottle": "CrossOverボトル「{{bottle}}」：{{path}}",
     "plainSteam": "Steam：{{path}}",

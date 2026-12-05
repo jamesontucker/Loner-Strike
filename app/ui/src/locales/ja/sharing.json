@@ -71,7 +71,7 @@
     "cantReachWhy": "ヘルパーのアプリはまだそこに接続できません（{{error}}）。「ウェブサイト、ダウンロード＆Discord」タブを確認してから、このタブを開き直してください。"
   },
   "shareControl": {
-    "addAtLeastOneAddress": "友達がこのコンピューターに接続するアドレスを1つ以上追加してください。",
+    "addAtLeastOneAddress": "フレンドがこのコンピューターに接続するアドレスを1つ以上追加してください。",
     "inviteWithoutIt": "なしで招待",
     "makingAnInvite": "招待を作成中…",
     "makeAnAdminTheyCan": "「{{name}}」を管理者にしますか？設定、モード、マップの変更とサーバーの再起動ができるようになります。",
@@ -99,9 +99,9 @@
     "pickAPortFrom1024": "ゲームのポート（27015～27020）以外で、1024～65535のポートを選んでください。",
     "moveSharingToPortEveryone": "共有をポート{{port}}に移しますか？今アクセスできる人は全員、新しい招待を送るまでアクセスを失います。",
     "moveIt": "移す",
-    "friendsAppsNowReachThis": "友達のアプリはポート{{port}}でこのコンピューターに接続するようになりました。新しい招待を送ってください：古い招待と、アクセスを持っていた人は古いポートを使います。",
+    "friendsAppsNowReachThis": "フレンドのアプリはポート{{port}}でこのコンピューターに接続するようになりました。新しい招待を送ってください：古い招待と、アクセスを持っていた人は古いポートを使います。",
     "sharedControl": "共同管理",
-    "friendsWhoHaveLonerStrike": "Loner-Strikeを持っている友達が、自分のアプリから管理者またはモデレーターとして「{{name}}」の運営を手伝えます。{{ownerOnlyNote}}",
+    "friendsWhoHaveLonerStrike": "Loner-Strikeを持っているフレンドが、自分のアプリから管理者またはモデレーターとして「{{name}}」の運営を手伝えます。{{ownerOnlyNote}}",
     "peopleWhoCanRunIt": "運営できる人",
     "sharedControl2": "共同管理",
     "tellMeWhenHelpersStart": "ヘルパーが起動・停止・再起動したり、ダウンロードを変更したりしたら知らせる",
@@ -120,8 +120,8 @@
     "theirSteamidRecommended": "SteamID（推奨）",
     "makesThemAnInGame": "このサーバーのゲーム内でも同じ権限の管理者にし、モデレーターがその人をBAN、ミュート、キックできないようにします。STEAM_0:1:12345のような形で、ゲームのコンソールでstatusと入力すると確認できます。",
     "steam0112345": "STEAM_0:1:12345",
-    "whereFriendsReachThisComputer": "友達がこのコンピューターに接続する場所",
-    "theirLonerStrikeConnectsTo": "友達のLoner-StrikeはTCPポート{{port}}でこのコンピューターに接続します。インターネットアドレス（ルーターでそのポートを転送）、お互いが参加している仮想LANのアドレス（ZeroTier、Radmin VPN、Hamachi）、またはトンネルのhttps://アドレスを使います。カンマで区切って複数指定すると、順番に試します。",
+    "whereFriendsReachThisComputer": "フレンドがこのコンピューターに接続する場所",
+    "theirLonerStrikeConnectsTo": "フレンドのLoner-StrikeはTCPポート{{port}}でこのコンピューターに接続します。インターネットアドレス（ルーターでそのポートを転送）、お互いが参加している仮想LANのアドレス（ZeroTier、Radmin VPN、Hamachi）、またはトンネルのhttps://アドレスを使います。カンマで区切って複数指定すると、順番に試します。",
     "yourInternetAddressOrA": "インターネットアドレス、または仮想LANのアドレス",
     "openThePortOnMy": "ルーターでポートを開放",
     "asking": "問い合わせ中…",
@@ -135,7 +135,7 @@
     "moving": "移動中…",
     "cancel": "キャンセル",
     "onThisComputer": "このコンピューター：",
-    "friendsReachThisComputerWhile": "友達はLoner-Strikeが開いている間、このコンピューターに接続できます。初回はWindowsがファイアウォールでLoner-Strikeを通すか尋ねることがあります：許可しないと友達のアプリは接続できません。信頼できる人だけを招待してください。",
+    "friendsReachThisComputerWhile": "フレンドはLoner-Strikeが開いている間、このコンピューターに接続できます。初回はWindowsがファイアウォールでLoner-Strikeを通すか尋ねることがあります：許可しないとフレンドのアプリは接続できません。信頼できる人だけを招待してください。",
     "makeAnInvite": "招待を作成",
     "making": "作成中…",
     "sendItToThemHowever": "好きな方法で相手に送ってください。1人に1回だけ、24時間有効です。相手は「サーバー」の「共有サーバーを追加」に貼り付けます。表示されるのは今だけです：漏れてしまったら下で取り消してください。",
@@ -160,7 +160,7 @@
     "whatTheOwnerSeesIn": "オーナーの参加者リストや、自分が変更した内容の横に表示される名前です。",
     "likeYourSteamName": "例：Steamの名前",
     "whatYoullBeAbleTo": "できること",
-    "everythingYouChangeShowsIn": "{{ownerOnlyNote}}自分が変更した内容はすべてオーナーのアクティビティログに表示され、オーナーはいつでも自分を外せます。",
+    "everythingYouChangeShowsIn": "{{ownerOnlyNote}}自分が変更した内容はすべてオーナーのアクティビティログに表示され、オーナーはいつでもアクセスを取り消せます。",
     "thatInviteLooksCutOff": "招待が途中で切れているようです。全体をコピーしてください。",
     "joining": "参加中…",
     "cancel": "キャンセル",
@@ -172,7 +172,7 @@
   },
   "inviteModerator": {
     "inviteAModerator": "モデレーターを招待",
-    "asAnAdminYouCan": "管理者は手伝ってくれるモデレーターを招待できます：プレイヤーのキック、BAN（最大7日）、ボイスのミュートとチャット禁止、マップの変更やリスタート、コンソールとチャットの閲覧。誰を招待したかはオーナーに表示され、オーナーはその人を外せます。",
+    "asAnAdminYouCan": "管理者は手伝ってくれるモデレーターを招待できます：プレイヤーのキック、BAN（最大7日）、ボイスのミュートとチャット禁止、マップの変更や再起動、コンソールとチャットの閲覧。誰を招待したかはオーナーに表示され、オーナーはその人を外せます。",
     "makesThemAnInGame": "このサーバーのゲーム内でもモデレーターにし、他のモデレーターがその人をBAN、ミュート、キックできないようにします。STEAM_0:1:12345のような形です。",
     "steam0112345": "STEAM_0:1:12345",
     "itWorksOnceForOne": "1人に1回だけ、24時間有効です。相手は「サーバー」の「共有サーバーを追加」に貼り付けます。漏れてしまったら、オーナーに取り消しを頼んでください。"
@@ -215,7 +215,7 @@
   },
   "roleNote": {
     "settingsModesRulesAndBots": "設定、モード、ルールとボット、マップとサウンド、ローテーション、再起動、キックとBAN、モデレーターの招待",
-    "kickBanUpTo7": "プレイヤーのキック、BAN（最大7日）、ボイスのミュートとチャット禁止、マップの変更やリスタート、コンソールとチャットの閲覧"
+    "kickBanUpTo7": "プレイヤーのキック、BAN（最大7日）、ボイスのミュートとチャット禁止、マップの変更や再起動、コンソールとチャットの閲覧"
   },
   "roleCan": {
     "changeTheSettingsModesRules": "設定、モード、ルール、ボットを変更",
@@ -225,7 +225,7 @@
     "inviteModerators": "モデレーターを招待",
     "kickPlayersAndBanOr": "プレイヤーをキックし、最大7日間BANまたはミュート",
     "readReportsTheChatLog": "通報、チャットログ、BANを閲覧",
-    "changeOrRestartTheMap": "マップを変更またはリスタート",
+    "changeOrRestartTheMap": "マップを変更または再起動",
     "seeTheConsoleAndSend": "コンソールを見て、モデレーターのコマンドを送信"
   },
   "ownerOnly": {
@@ -234,7 +234,7 @@
   "cmdWords": {
     "changedTheMapTo": "マップを変更：",
     "switchedTheModeTo": "モードを切り替え：",
-    "restartedTheMap": "マップをリスタート",
+    "restartedTheMap": "マップを再起動",
     "saidToEveryone": "全員に発言：",
     "changedTheBots": "ボットを変更：",
     "turnedAnAddOn": "アドオンを切り替え：",

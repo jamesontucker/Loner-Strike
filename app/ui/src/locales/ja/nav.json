@@ -6,7 +6,7 @@
     "match": "ルール",
     "fun": "エフェクト",
     "addons": "アドオン",
-    "extras": "ローテーション＆追加",
+    "extras": "ローテーション他",
     "players": "プレイヤー",
     "community": "モデレーション",
     "stats": "統計",
@@ -43,8 +43,8 @@
   },
   "mine": {
     "head": "自分のゲーム",
-    "title": "これらのページは{{server}}ではなく自分のゲームのものです",
-    "titleGame": "これらのページは{{server}}ではなく自分のゲーム（{{game}}）のものです",
+    "title": "このページは{{server}}ではなく、自分のゲームのものです",
+    "titleGame": "このページは{{server}}ではなく、自分のゲーム（{{game}}）のものです",
     "theServer": "サーバー"
   },
   "switchGame": {
@@ -101,7 +101,7 @@
     "tab": "その他",
     "toLookAt": "要確認{{n}}件",
     "sheet": "その他のセクション",
-    "mine": "これらは{{server}}ではなく自分のゲームを開きます。"
+    "mine": "ここから開くのは{{server}}ではなく、自分のゲームです。"
   },
   "serverState": {
     "unreachable": "接続不可",

@@ -28,7 +28,7 @@
   "checksPassedMapEverything_other": "{{count}}項目のチェックに合格：このマップには必要なものがすべてそろっています",
   "copy_other": "{{count}}個のファイルをコピー",
   "copying": "コピー中…",
-  "copyingTextureFilesBrings": "テクスチャファイルをコピーすると{{fixable}}が戻ります。",
+  "copyingTextureFilesBrings": "テクスチャファイルをコピーすると、テクスチャ{{fixable}}個が戻ります。",
   "couldntCheck": "{{map}}をチェックできませんでした",
   "couldntCheckMap": "そのマップをチェックできませんでした。",
   "couldntCheckOverview": "オーバービューをチェックできませんでした",
@@ -160,7 +160,7 @@
   },
   "viewTodo": "要確認",
   "viewAll": "すべてのチェック",
-  "passedOf": "{{passed}}/{{total}} 合格",
+  "passedOf": "{{passed}}/{{total}}合格",
   "safeFixesInfo": "安全な修正はファイルを置き換えません：コピーは別のゲームのフォルダーからファイルを追加するだけで、ダウンロードリスト（.res）はファイルを列挙するだけです。どちらも履歴に保持されます。",
   "check": "チェック",
   "kind": {

@@ -10,13 +10,13 @@
     "youCanLiftItUnder": "「BAN」で解除できます。",
     "ban": "BAN",
     "isBanned": "「{{player}}」をBANしました",
-    "banning": "「{{player}}」をBAN中…",
+    "banning": "「{{player}}」をBANしています…",
     "aTimedBanAlsoEnds": "期限付きのBANは、サーバーが再起動したときにも解除されます。",
     "banWeek": "「{{player}}」を1週間BANしますか？プレイ中ならキックされます。{{note}}",
     "banGood": "「{{player}}」を無期限でBANしますか？プレイ中ならキックされます。{{note}}"
   },
   "banButton": {
-    "banning": "BAN中…",
+    "banning": "BANしています…",
     "ban": "BAN"
   },
   "statsTab": {
@@ -33,7 +33,7 @@
     "searchNamesOrSteamids": "名前またはSteamIDで検索",
     "searchPlayers": "プレイヤーを検索",
     "sortBy": "並べ替え",
-    "rankIsTheOrderRank": "順位は/rankと/top15と同じ順です：キル数からデス数とチームキル数を引いたもの。HSはキルのうちヘッドショットの割合、命中は撃った弾のうち当たった割合です。",
+    "rankIsTheOrderRank": "順位は/rankと/top15と同じ順です：キル数からデス数とチームキル数を引いたもの。HSはキルのうちヘッドショットの割合、命中率は撃った弾のうち当たった割合です。",
     "nobodyMatchesThat": "該当する人はいません。",
     "noRankedPlayersYetStats": "順位の付いたプレイヤーはまだいません。誰かが1ラウンドプレイすると統計が数えられます。",
     "noStatsYetTheyShow": "統計はまだありません。マップが終わった後か、ゲームの実行中に「再読み込み」を押すと表示されます。",
@@ -43,7 +43,7 @@
     "deaths": "デス",
     "kD": "K/D",
     "hs": "HS",
-    "acc": "命中",
+    "acc": "命中率",
     "played": "プレイ時間",
     "showMoreLeft_other": "さらに表示（残り{{count}}件）",
     "updated": "{{time}}に更新。",

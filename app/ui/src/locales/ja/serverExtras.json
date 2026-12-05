@@ -3,7 +3,7 @@
     "leaveWithoutSavingYourChanges": "このタブの変更を保存せずに閉じますか？",
     "leave": "閉じる",
     "couldntReachTheApp": "アプリに接続できませんでした。",
-    "rotationExtras": "ローテーション＆その他",
+    "rotationExtras": "ローテーション他",
     "mapRotationChatMessagesAway": "マップローテーション、チャットメッセージ、放置・高Pingのキック、参加とプレイヤー投票、サーバーが空になったときの動作、高速ダウンロード。",
     "thisGameIsMissingThe": "このゲームには、これらの設定用のLoner-Strikeプラグインがありません。",
     "rotationAndChatSections": "ローテーションとチャットのセクション"
@@ -237,7 +237,7 @@
   "labels": {
     "moveMapUp": "{{map}}を上へ",
     "moveMapDown": "{{map}}を下へ",
-    "removeMap": "{{map}}を削除",
+    "removeMap": "{{map}}を外す",
     "message": "メッセージ{{number}}"
   },
   "units": {

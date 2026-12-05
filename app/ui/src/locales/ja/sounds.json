@@ -17,7 +17,7 @@
     "addingLong": "曲を追加中…",
     "addonOff": "アドオンがオフなので、どれも流れません。上でオンにしてください。",
     "computerOnly": "曲の追加と削除はLoner-Strikeを動かしているコンピューターで行います。ここではオン／オフの切り替えと移動ができます。",
-    "forBoth": "勝ったチームに関係なく、そのチームの曲に混ぜて流れます。",
+    "forBoth": "どちらのチームが勝っても、勝ったチームの曲に混ぜて流れます。",
     "forCT": "カウンターテロリストがラウンドに勝つと流れます。",
     "forT": "テロリストがラウンドに勝つと流れます。",
     "freeTracks": "最初から無料の8曲が付属し、自分の曲も追加できます。",
@@ -28,7 +28,7 @@
     "intro": "各ラウンドの終わりに勝ったチームへ短い曲を流します。誰でもチャットで/musicと入力すれば自分だけオフにできます。",
     "lostTrack": "インストールの進行状況を取得できなくなりました。完了したかどうかは「MOD」で確認してください。",
     "noTracks": "曲はまだありません。",
-    "ownerInstalls": "サーバーのオーナーがインストールします（自分のLoner-Strikeの「MOD」で）。",
+    "ownerInstalls": "サーバーのオーナーがインストールします（オーナーのLoner-Strikeの「MOD」で）。",
     "tooBig": "ダウンロード量が多すぎます：参加時にフレンドの待ち時間が長くなります。いくつかオフにするか、小さいファイルを使ってください。"
   },
   "musicNotInstalled": "ゲームにラウンド終了BGMがインストールされていません",
@@ -58,8 +58,8 @@
       "82836": "8秒の短いジングル6曲、各チーム3曲ずつ。1曲約0.3 MB。",
       "57946": "チームに関係なくどちらの勝利でも流れる5曲。1曲約0.5 MB。",
       "90672": "Unreal Tournament風のアナウンサー。ゲームにある同名のQuake効果音を置き換えます：first blood、double kill、killing spree、rampage、monster kill、godlike、headshot。",
-      "36543": "無線の\"Counter-Terrorists win\"と\"Terrorists win\"をCS:GOのラウンド終了BGMに置き換えます。",
-      "21823": "無線の\"Counter-Terrorists win\"を\"SWAT team wins\"に置き換えます。",
+      "36543": "無線の「Counter-Terrorists win」と「Terrorists win」をCS:GOのラウンド終了BGMに置き換えます。",
+      "21823": "無線の「Counter-Terrorists win」を「SWAT team wins」に置き換えます。",
       "25095": "無線コマンド（Go go go、Enemy spotted、Fire in the holeなど）の新しい声。",
       "31143": "CS:GOの無線コマンドとボットのボイス。大きめのダウンロード（約18 MB）。"
     },

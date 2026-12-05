@@ -15,7 +15,7 @@
   "cutShort": "途中まで",
   "delete": "{{name}}を削除",
   "deleteAlt": "削除",
-  "deleteCantBroughtBack": "{{name}}を削除しますか？元に戻せません。",
+  "deleteCantBroughtBack": "「{{name}}」を削除しますか？元に戻せません。",
   "deleted": "削除しました。",
   "deleting": "削除中…",
   "demoMap": "デモとマップ",

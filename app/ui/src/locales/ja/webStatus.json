@@ -7,13 +7,13 @@
     "theServiceIsUpdated": "サービスを更新しました",
     "theServiceIsSetUp": "サービスをセットアップしました。HTTPS証明書の取得には1分ほどかかることがあります。",
     "theServiceIsSetUp2": "サービスをセットアップしました",
-    "updatingTheServiceOn": "{{name}}のサービスを更新中…",
-    "settingUpTheServiceOn": "{{name}}にサービスをセットアップ中…",
+    "updatingTheServiceOn": "「{{name}}」のサービスを更新中…",
+    "settingUpTheServiceOn": "「{{name}}」にサービスをセットアップ中…",
     "turnOffTheServiceFast": "サービスをオフにしますか？高速ダウンロード、Discordのメッセージ、ヘルパー用の共同管理も使えなくなります。",
     "turnItOff": "オフにする",
     "theServiceIsOffYour": "サービスをオフにしました。他の変更はまだ保存されていません。",
     "theServiceIsOff": "サービスをオフにしました",
-    "turningOffTheServiceOn": "{{name}}のサービスをオフにしています…",
+    "turningOffTheServiceOn": "「{{name}}」のサービスをオフにしています…",
     "settingUp": "セットアップ中",
     "turningOff": "オフにしています",
     "notAnswering": "応答なし",
@@ -32,7 +32,7 @@
     "turnOff": "オフにする",
     "settings": "設定",
     "discord": "Discord",
-    "keepsAMessageInA": "チャンネルのメッセージを、誰がプレイしているかで常に最新に保ち、人が遊びに来たら投稿します（最大1時間に1回）。アドレスがなくても使えます。{{hookHowto}}",
+    "keepsAMessageInA": "チャンネルにメッセージを1つ置き、誰がプレイ中かを常に最新に保ちます。人が遊びに来たときにも投稿します（最大1時間に1回）。アドレスがなくても使えます。{{hookHowto}}",
     "setAPublicAddressFor": "メッセージに参加方法を載せられるよう、先に<TabLink>参加できる人</TabLink>でサーバーの公開アドレスを設定してください。",
     "liveStatusMessage": "ライブステータスメッセージ",
     "theChannelForTheLive": "ライブメッセージ用のチャンネル",
@@ -128,12 +128,12 @@
   },
   "secretShow": {
     "token": "トンネルのトークンを表示",
-    "live": "ライブステータスメッセージを表示",
+    "live": "「ライブステータスメッセージ」を表示",
     "busy": "「人が遊びに来たとき」を表示"
   },
   "secretHide": {
     "token": "トンネルのトークンを隠す",
-    "live": "ライブステータスメッセージを隠す",
+    "live": "「ライブステータスメッセージ」を隠す",
     "busy": "「人が遊びに来たとき」を隠す"
   }
 }

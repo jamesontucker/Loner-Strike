@@ -95,7 +95,7 @@
     "signedOut": "このスマホはサインアウトされています。コンピューターの「設定」にあるQRコードを読み取ってください。",
     "unsafeValue": "その値はゲームに送れません。",
     "gameUnreachable": "ゲームに接続できませんでした。",
-    "gameRefused": "ゲームに受け付けられませんでした。",
+    "gameRefused": "ゲームが受け付けませんでした。",
     "appUnreachable": "アプリに接続できませんでした。",
     "appUnreachableRetry": "アプリに接続できませんでした。もう一度試してください。",
     "addFailed": "そのファイルを追加できませんでした。",

@@ -23,7 +23,7 @@ translator settles open terms and adds to it.
   numbers either ("de_dust2で起動しました", "ボット{{count}}体"). Quotes 「」, nested 『』.
 - **Counters** with {{count}}: 人 (players, people), 体 (bots), 個 (things, add-ons), 枚 (pictures,
   sprays), 曲 (tracks), 回 (times), 秒/分/時間, ラウンド. Maps: マップ{{count}}個
-  or {{count}}マップ; pick one and keep it.
+  (settled; also in game: マップ%d個). Names, entries: 件.
 - **Plurals**: Japanese has none: write `_other` only (and `_ordinal_other`: 第{{count}} / {{count}}番目).
 - Names stay: Loner-Strike, Counter-Strike, Condition Zero, Steam, CrossOver, AMX Mod X,
   ReGameDLL, GameBanana, Discord, map names, cvars, console commands, file names.
@@ -357,7 +357,7 @@ Option labels quoted in notes match the game file's GMS_*_V: personality 控え�
 - Presets: Competitive 5v5 競技5v5 · Arcade chaos アーケード大混戦 · Sniper duel スナイパー対決 · Moon knife fight 月面ナイフバトル · Zombie night ゾンビナイト · Surf session サーフセッション · Chill practice まったり練習.
 - Community fragments: by / byAuthorSuffix "（作者：{{author}}）", byAlt " · 作者：{{author}}"; Featured 注目; picked ピックアップ; permission values 可 / 要確認 / 同じ権利を提供する場合のみ / 不可.
 - Creatures: stand-in 代役 · wind-up 溜め · home range 行動範囲 · flee 逃走 · Barnacle バーナクル · infected 感染体 · wildlife 野生生物.
-- Rules setting names quoted in misc come from the game file: Bots answer your chat 「ボットがチャットに返事」 (GMS_GM_BOTCHAT_HUMANS), Welcome screen 「ウェルカム画面」 (GMS_GM_WELCOME). mapCopy quotes 「ローテーション＆追加 > 高速ダウンロード」 (nav/servers wording).
+- Rules setting names quoted in misc come from the game file: Bots answer your chat 「ボットがチャットに返事」 (GMS_GM_BOTCHAT_HUMANS), Welcome screen 「ウェルカム画面」 (GMS_GM_WELCOME). Rotation & extras ローテーション他 (sidebar, servers tab, page heading, mapCopy quote 「ローテーション他 > 高速ダウンロード」; keep it about 8 full-width characters so the sidebar stays on one line).
 - Bot people archetypes use pub slang: AWP厨, 指示厨, ガチ勢, キレ落ち, 飯落ち, 芋, 1.5懐古勢; play styles 突撃型/遊撃型/裏取り型/慎重型.
 - Spray: YOUR TAG → 自分のタグ; Noob ヌーブ · Nice try ナイストライ · One tap ワンタップ; font sample "あア".
 - Creature summary sentence built as {{who}}{{speed}}。{{mood}}{{attack}}。{{home}}{{flee}}{{respawn}}。 (fragments start with 、).
@@ -371,7 +371,7 @@ Option labels quoted in notes match the game file's GMS_*_V: personality 控え�
 - keys: standalone Space → スペース; combos keep Latin (Shift+Space, Ctrl+Space)
 - pin types: Flow 実行フロー · Yes/No はい/いいえ · Anything 任意 · Decal デカール · Trigger Volume トリガーボリューム · Objective Marker 目標マーカー · Sound Loop ループサウンド · Projectile 投射物
 - zone (BR/shrinking) エリア (Safe zone 安全地帯, Shrinking zone 縮小エリア, Damage zone ダメージエリア); zone stage 段階
-- Capture point / point 拠点 (Point Captured 拠点を占領, Point Lost 拠点を喪失)
+- Capture point / point 拠点 (Point Captured 拠点が占領された, Point Lost 拠点を失った); extraction Point pins 脱出ポイント
 - loot container / crate 物資箱; Roll Loot ルートを抽選; supply drop 補給物資; spawner スポナー
 - Strip Weapons 武器を没収; Spare bullets 予備弾; At entity エンティティの位置; At position 座標
 - Compare choices: より大きい / 以上 / より小さい / 以下 / 等しい / 等しくない
@@ -380,9 +380,14 @@ Option labels quoted in notes match the game file's GMS_*_V: personality 控え�
 - For Each (array) 各要素で繰り返し; For Each Entity/Creature/Marker/Row 全エンティティで繰り返し / 全クリーチャーで繰り返し / 全マーカーで繰り返し / 各行で繰り返し
 - Holds (array element type) 要素の型; Item (array) 要素; Map (collection) nodes: Mapに追加 / Mapから削除 / Mapをクリア / Map検索 / Mapに含まれるか
 - Get Transform トランスフォームを取得; Begin/End Overlap オーバーラップ開始 / 終了; Trigger Volume トリガーボリューム
-- Knocked down: Knocked Down On ダウンを有効化, Knock Down ダウンさせる, Get Up 起き上がる, Bleed out 失血死; Downed (Last Stand) ダウン中, out 脱落
+- Knocked down: Knocked Down On ダウンを有効化, Knock Down ダウンさせる, Get Up (action) 起き上がらせる, Got Up (event) 起き上がった, Bleed out 失血死; Downed (Last Stand) ダウン中, out 脱落
 - Stock type phrases: "X: a number." X：数値。 · "an entity (a thing in the map)" エンティティ（マップ内の物体） · "a position or direction (X, Y, Z)" 位置または方向（X、Y、Z） · "Optional." 省略可。 · "A number from A to B." A～Bの数値。 · "Pick one … and 6 more" 次から1つ選びます：…、ほか6個。
-- Examples: "When a round starts, X runs." ラウンド開始時に「X」を実行します。 · "X prints what it gives to the server console." 「X」の出力をサーバーコンソールに表示します。
+- Examples (script-built, keep the ノード so verb, か and 〜した titles all read as names): "When a round starts, X runs." ラウンド開始時に「X」ノードを実行します。 · "… is read and printed" ラウンド開始時に「X」ノードの値を読み取り、サーバーコンソールに出力します。 · "X prints what it gives to the server console." 「X」ノードが渡す値をサーバーコンソールに表示します。
+- "Pick one" lists join choices with 、, so a choice label never contains 、: use ・, （）, ＋ or ／ inside it (ピストル・アーマー・グレネード, 箱（プレイヤーのみ）, 味方同士＋死者同士).
+- Event node titles say what happened (〜した / 〜された: 発砲した, ショップで購入した, エンティティが接触した, プレイヤーが蘇生された) or are short event nouns (ラウンド終了, 爆弾設置); action titles are verbs (〜させる, 〜を取り上げる). Intransitive verbs take させる (ボットを待機させる).
+- "nobody" for an empty pin value: なし / 空（なし）になります / 「なし」を返します (never 誰もいません).
+- yes/no values mid-sentence are quoted: 「はい」 / 「いいえ」. Number-coded lists "1：頭、2：胸". Ranges -180～180. Percent without space: 40%.
+- Short shared labels by sense: Volume (sound) 音量 · Item (array) 要素 · Holds on single-value nodes (Equal, Select, To Text) 値の型 · To (end point) 終点 / (radio) 送信先 / (go to, flee) 移動先・逃走先 · From (radio) 発言者 · Forward (relative position) 前 · Size (gibs, debug) サイズ · Count (markers) マーカー数 · Hit (yes/no) 命中 · Hit zone 命中箇所 · Pitch (angle) ピッチ · Is Ready (cooldown) 使用可能か · Tracer トレーサー · Upgrade bench アップグレード台 · Tough 頑丈 · Medkit メディキット
 - Unreal Spawn Collision Handling choice names stay English in parentheses; failure reasons (Blocked, Out of entity slots...) kept English (runtime values)
 - Radio lines / announcer lines kept English with 無線： / アナウンサー： prefix; HL soundtrack titles kept English
 - Personality influence 性格の影響; bot layer Below/Surface/High 地下/地上/高所; Offer (bots) 提案
@@ -396,3 +401,17 @@ Option labels quoted in notes match the game file's GMS_*_V: personality 控え�
 - main rotation メインローテーション; own list 専用リスト; maps made for it 専用マップ; Fill-ins 差し込み項目; Away & ping 放置＆Ping; vote kick/ban 投票キック / 投票BAN
 - fast downloads 高速ダウンロード; live status message ライブステータスメッセージ; visit counter 訪問カウンター; public hostname パブリックホスト名
 - Light / Everything included (backup) ライト / すべて含む; restore over 上書きで復元; app preferences アプリの設定; version (file history) 版
+
+## Settled by the validation (2026-12-05)
+
+- Map restart is 再起動 everywhere (button 「マップを再起動」, in-game GM_MAPS_RESTART, busy マップを再起動中…, マップが再起動します); リスタート only for a round or match (ラウンドをリスタート, 試合をリスタート).
+- friends フレンド everywhere (never 友達).
+- held angles 見張るアングル (not 角度); hold angles (bot setting) 置きエイムする; show off 魅せプレイする; Typed chat (bot setting) 文字チャット.
+- sky (texture class, skybox) スカイ; texture Alignment 位置合わせ; visgroups ビズグループ; place name (nav) 場所の名前; Double jump ダブルジャンプ.
+- Undo named inside a sentence is quoted: 「元に戻す」1回ですべて取り消せます · 変更1つごとに「元に戻す」1回分です.
+- {{when}} / {{ago}} can be たった今: put it in （） or after a label (完了（{{when}}）, 初参加：{{ago}}), never {{when}}に.
+- Server, demo and file names in sentences go in 「」 (「{{name}}」を起動中…).
+- ban for good 無期限BAN / 無期限でBAN; timed 期限付きのBAN; busy BANしています…; accuracy 命中率; recommended maps (Studio) 推奨マップ.
+- What's new 更新内容; plugin Take it out ゲームから外す; Spectators & demos 観戦とデモ; Copy to my game 自分のゲームにコピー.
+- Key label pairs use ：, not a space: テクスチャロック：オン, F3：メニュー, Z：上.
+

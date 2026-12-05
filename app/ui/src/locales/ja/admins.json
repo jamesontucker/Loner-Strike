@@ -68,7 +68,7 @@
   },
   "editor": {
     "edit": "「{{player}}」を編集",
-    "addSomeone": "追加",
+    "addSomeone": "プレイヤーを追加",
     "steamid": "SteamID",
     "aSteamAccountsPermanentId": "Steamアカウントの固定のID。名前はいつでも変えられるので、ロールとBANはこちらで管理します。",
     "steam0112345": "STEAM_0:1:12345",
@@ -112,7 +112,7 @@
     "findSomeonesSteamidByTyping": "SteamIDは、ゲームのコンソールでstatusと入力するか、チャットログで確認できます。",
     "howLong": "期間",
     "ban": "BAN",
-    "banning": "BAN中…",
+    "banning": "BANしています…",
     "forGood": "· 無期限",
     "ipAddress": "IPアドレス",
     "steamid": "SteamID",
@@ -144,7 +144,7 @@
     "whoHasJoinedIsKept": "参加者の記録はオーナーのLoner-Strikeが保持していて、ここでは共有されていません。",
     "nobodyHasJoinedYetPeople": "まだ誰も参加していません。初めて接続した人がここに表示されます。",
     "onlyPeopleJoiningThroughSteam": "SteamIDを持つのはSteam経由で参加した人だけです。LANやオフラインのゲームではSTEAM_ID_LANと表示され、ここでは一覧表示、ロールの付与、BANができません。",
-    "joined_other": " · {{ago}}に参加 · 訪問{{count}}回",
+    "joined_other": " · 初参加：{{ago}} · 訪問{{count}}回",
     "lastSeen_other": " · 最終確認{{ago}} · 訪問{{count}}回"
   },
   "vip": {
@@ -221,7 +221,7 @@
   "busy": {
     "saving": "「{{player}}」を保存中…",
     "savingThem": "保存中…",
-    "banning": "「{{player}}」をBAN中…",
+    "banning": "「{{player}}」をBANしています…",
     "givingRole": "「{{player}}」にロールを付与中…",
     "giveRole": "「{{player}}」にロールを与える"
   },

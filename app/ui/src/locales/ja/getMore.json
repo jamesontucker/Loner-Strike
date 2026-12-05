@@ -34,7 +34,7 @@
   "mapsDeleted_other": "マップ{{count}}個が削除されます。",
   "modesKeepModels": "独自のモデルを持つモードはそのまま使います。Paintball、かくれんぼ、Base Builder、ゾンビモードは変わらず、SuperHeroとWarcraft 3も独自のプレイヤーモデルを使います。",
   "mostDownloaded": "ダウンロード数順",
-  "mostLiked": "人気順",
+  "mostLiked": "いいね順",
   "newest": "新着順",
   "noMatch": "一致するものがありません。別の検索語か種類を試してください。",
   "note": {
@@ -94,7 +94,7 @@
   "removedName": "{{name}}を削除しました",
   "removingName": "{{name}}を削除中…",
   "savingName": "{{name}}を保存中…",
-  "downloadingPercent": "ダウンロード中 {{percent}}%",
+  "downloadingPercent": "ダウンロード中：{{percent}}%",
   "searchWhat": "{{what}}を検索",
   "stopName": "{{name}}を停止",
   "playName": "{{name}}を再生",

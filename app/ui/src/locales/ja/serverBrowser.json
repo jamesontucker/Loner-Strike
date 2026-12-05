@@ -8,7 +8,7 @@
   "serverBrowser": {
     "lookingForGamesOnYour": "ネットワーク上のゲームを探しています…",
     "askingTheServers": "サーバーに問い合わせ中…",
-    "joining": "{{server}}に参加中",
+    "joining": "「{{server}}」に参加中",
     "addedToFavorites": "お気に入りに追加しました",
     "removedFromFavorites": "お気に入りから外しました",
     "addingToFavorites": "お気に入りに追加中…",
@@ -38,7 +38,7 @@
     "map": "マップ",
     "latency": "Ping",
     "peopleOfSlots_other": "{{slots}}枠中{{count}}人",
-    "joiningBusy": "{{server}}に参加中…"
+    "joiningBusy": "「{{server}}」に参加中…"
   },
   "filterBar": {
     "game": "ゲーム",
@@ -80,7 +80,7 @@
   "addServer": {
     "addAServer": "サーバーを追加",
     "serverAddress": "サーバーのアドレス",
-    "playExampleComOr1": "play.example.com または 1.2.3.4:27015",
+    "playExampleComOr1": "play.example.com、1.2.3.4:27015など",
     "thePortIs27015Unless": "ほかのポートを付けなければ、ポートは27015です。",
     "addToFavorites": "お気に入りに追加",
     "cancel": "キャンセル"

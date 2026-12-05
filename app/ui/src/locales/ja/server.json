@@ -1,6 +1,6 @@
 {
   "admins": {
-    "bansForASetTime": "期間付きのBANにはゲームの起動が必要です。永久BANはいつでも使えます。",
+    "bansForASetTime": "期限付きのBANにはゲームの起動が必要です。無期限BANはいつでも使えます。",
     "couldntRead": "{{kind}}を読み込めませんでした（{{reason}}）。",
     "couldntReadTheServersUsers": "サーバーのusers.iniを読み込めませんでした（{{reason}}）。",
     "couldntSaveTheAdminList": "管理者リストを保存できませんでした（{{reason}}）。",
@@ -17,7 +17,7 @@
     "supportersOnALinuxServer": "Linuxサーバーのサポーターは、そのサーバー自身の共同管理サービスから取得します。",
     "thatEndDateIsntA": "その終了日は実在しない日付です。",
     "thatHasCharactersTheGames": "ゲームのコンソールが受け付けない文字が含まれています。",
-    "theGameDidntAcceptLoner": "ゲームがLoner-Strikeのコンソールパスワードを受け付けませんでした。マップを一度リスタートしてください。"
+    "theGameDidntAcceptLoner": "ゲームがLoner-Strikeのコンソールパスワードを受け付けませんでした。マップを一度再起動してください。"
   },
   "appApi": {
     "checkForUpdatesFirst": "先にアップデートを確認してください。",
@@ -94,7 +94,7 @@
     "notAvailable": "利用できません。",
     "notPutBackVersion": "このバージョンのLoner-Strikeではインストールできないため、戻していません：{{names}}。",
     "olderVersionLonerStrike": "古いバージョンのLoner-Strikeのもののため、そのままにしました：{{names}}。そのページの「すべて更新」で最新にできます。",
-    "openBackupAgainLoner": "バックアップをもう一度開いてください。Loner-Strikeが見失いました。",
+    "openBackupAgainLoner": "バックアップをもう一度開いてください。Loner-Strikeがバックアップの場所を見失いました。",
     "pickAtLeastOnePart": "バックアップする項目を1つ以上選んでください。",
     "pickBack": "バックアップする内容を選んでください。",
     "pickLeastOnePart": "復元する項目を1つ以上選んでください。",
@@ -211,7 +211,7 @@
       "thatIsntAClaimToken": "登録トークンではありません。",
       "theAppsCopyOfLs": "アプリ内のls-controlがチェックサムと一致しません。アプリを再インストールすれば直るはずです。"
     },
-    "applicantsSteamIDIsntOne": "申請者のSteamIDは招待に含められない形式です。",
+    "applicantsSteamIDIsntOne": "応募者のSteamIDは招待に含められない形式です。",
     "bothYouNeedSame": "サーバーを共有するには、双方が同じLoner-Strikeバージョン（最初の2つの数字）である必要があります。オーナーは{{version}}です。",
     "changeCantUndone": "その変更は元に戻せません。",
     "changeIsntLogAny": "その変更はもう記録にありません。",
@@ -375,20 +375,20 @@
       "theresNothingToPaste": "貼り付けるものがありません。"
     },
     "mapfile": {
-      "expectedEntityStart": "{{line}}行目：エンティティの開始に'{'が必要ですが、{{found}}がありました。",
+      "expectedEntityStart": "{{line}}行目：エンティティの開始に「{」が必要ですが、{{found}}がありました。",
       "fileEndsMiddleBrush": "ブラシの途中でファイルが終わっています。",
       "fileEndsMiddleEntity": "エンティティの途中でファイルが終わっています。",
       "lineAQuoteIsNever": "{{line}}行目：引用符が閉じられていません。",
       "lineExpectedANumberBut": "{{line}}行目：数値が必要ですが、{{found}}がありました。",
       "lineExpectedATextureName": "{{line}}行目：テクスチャ名が必要ですが、{{found}}がありました。",
-      "lineExpectedButFound": "{{line}}行目：'{{expected}}'が必要ですが、{{found}}がありました。",
-      "lineIsAQuakeDoom": "{{line}}行目：'{{word}}'はQuake 3 / Doom 3の機能で、GoldSrcのものではありません。",
-      "lineIsntANumber": "{{line}}行目：'{{word}}'は数値ではありません。",
+      "lineExpectedButFound": "{{line}}行目：「{{expected}}」が必要ですが、{{found}}がありました。",
+      "lineIsAQuakeDoom": "{{line}}行目：「{{word}}」はQuake 3 / Doom 3の機能で、GoldSrcのものではありません。",
+      "lineIsntANumber": "{{line}}行目：「{{word}}」は数値ではありません。",
       "lineKeyHasNoValue": "{{line}}行目：キー「{{key}}」に値がありません（{{found}}がありました）。",
       "lineUnexpectedInABrush": "{{line}}行目：ブラシ内に予期しない{{found}}があります。",
       "lineUnexpectedInAnEntity": "{{line}}行目：エンティティ内に予期しない{{found}}があります。",
       "textureNameCantWritten": "テクスチャ名「{{texture}}」は.mapファイルに書き込めません。",
-      "theFileEndsEarlyExpected": "ファイルが途中で終わっています（'{{expected}}'が必要です）。",
+      "theFileEndsEarlyExpected": "ファイルが途中で終わっています（「{{expected}}」が必要です）。",
       "thisMapFileHasNo": "この.mapファイルにはエンティティがありません。",
       "thisMapFileIsToo": "この.mapファイルは大きすぎて開けません。"
     },
@@ -508,7 +508,7 @@
   "game": {
     "offline": "ゲームが読み込まれていません。「プレイ」から始めてください。",
     "serverUsingGamesPort": "サーバー「{{name}}」が自分のゲームのポート（{{port}}）を使っています。自分のゲームでホストするには停止してください。",
-    "theGameIsRunningBut": "ゲームは動いていますが、ゲーム内のLoner-Strikeが応答しません。マップをリスタートし、直らなければ「MOD」を開いて「修復」をクリックしてください。"
+    "theGameIsRunningBut": "ゲームは動いていますが、ゲーム内のLoner-Strikeが応答しません。マップを再起動し、直らなければ「MOD」を開いて「修復」をクリックしてください。"
   },
   "gamebanana": {
     "installedFilesReplacingOriginalsCome_other": "{{name}}をインストールしました（{{count}}ファイル、{{replaced}}を置き換え。削除すると元のファイルが戻ります）。",
@@ -569,7 +569,7 @@
   },
   "mcp": {
     "studio_tools": {
-      "aiAgentWantsWritePlace_other": "AIエージェントが{{map}}のnav（ボット用のマップ情報）に地名{{count}}個を書き込もうとしています。古いnavは「履歴」に残ります。許可しますか？"
+      "aiAgentWantsWritePlace_other": "AIエージェントが{{map}}のnav（ボット用のマップ情報）に場所の名前{{count}}個を書き込もうとしています。古いnavは「履歴」に残ります。許可しますか？"
     }
   },
   "modevote": {
@@ -607,7 +607,7 @@
     "couldntSaveKey": "userconfig.cfgにプッシュトゥトークのキーを保存できませんでした（{{reason}}）。",
     "didntStart": "ボイスが開始しませんでした（{{reason}}）。",
     "keyCantBeBound": "そのキーはゲームでプッシュトゥトークに使えません。別のキーを選んでください。",
-    "keyTaken": "そのキーは使用済みです（射撃か、Loner-Strike自身のメニュー）。別のキーを選んでください。",
+    "keyTaken": "そのキーはすでに割り当てられています（射撃か、Loner-Strike自身のメニュー）。別のキーを選んでください。",
     "noProgram": "このLoner-Strikeにはボイス用のプログラムが含まれていません。アプリを再インストールすれば直るはずです。",
     "stopped": "ボイスが停止しました（{{reason}}）。"
   },
@@ -651,7 +651,7 @@
     "keyFileIsnt": "鍵ファイル{{key}}がありません。",
     "serverCommandFailed": "サーバーで実行できませんでした（{{details}}）。",
     "serverDidntAcceptKey": "サーバーが鍵を受け付けませんでした。",
-    "serverDidntIdentifyItself": "サーバーが自身を識別しませんでした。",
+    "serverDidntIdentifyItself": "サーバーが識別情報（ホスト鍵）を送ってきませんでした。",
     "serverDidntRestart": "サーバーが再起動しませんでした（{{details}}）。",
     "serverDidntStart": "サーバーが起動しませんでした（{{details}}）。",
     "serverDidntStop": "サーバーが停止しませんでした（{{details}}）。",
@@ -662,12 +662,12 @@
     "theLogUpkeepDidntRun": "ログの整理が実行されませんでした（{{details}}）。"
   },
   "roles": {
-    "applicationIsntServerAny": "その申請はもうこのサーバー向けではありません。",
+    "applicationIsntServerAny": "その応募はもうこのサーバー向けではありません。",
     "claimServerFirstShared": "先にこのサーバーの所有を登録してください（「共同管理 > Loner-Strikeのロール」）。そうするとここでサポーターを表示できます。",
     "couldntReachLonerStrikes": "Loner-Strikeのリストサービスに接続できませんでした。インターネット接続を確認してください。",
     "couldntSaveTheClaim": "所有登録を保存できませんでした（{{reason}}）。",
     "helpersReachLinuxServer": "ヘルパーはステータスサービスを通じてLinuxサーバーに接続します。先にサーバーの「ウェブサイト、ダウンロード＆Discord」タブでセットアップしてください。",
-    "isntApplication": "申請ではありません。",
+    "isntApplication": "応募ではありません。",
     "isntOneYourServers": "自分のサーバーではありません。",
     "listServiceSentSomething": "リストサービスから予期しない応答がありました。もう一度試してください。",
     "serverDidntAnswerConsole": "サーバーがコンソールで応答しませんでした。動いていますか？",
@@ -818,7 +818,7 @@
     "core": {
       "compilerCrashed": "{{path}}をコンパイルできませんでした：コンパイラーがクラッシュしました。もう一度フルセットアップを実行してください。",
       "compilerCrashedCrossover": "{{path}}をコンパイルできませんでした：コンパイラーがクラッシュしました（CrossOverではときどき起こります）。もう一度フルセットアップを実行してください。",
-      "compiling": "{{name}}をコンパイル中（{{total}}個中{{number}}個目）",
+      "compiling": "{{name}}をコンパイル中（{{number}}／{{total}}）",
       "couldntCompile": "{{path}}をコンパイルできませんでした：{{reason}}",
       "couldntCompileCrossoverIsntInstalled": "{{path}}をコンパイルできませんでした：CrossOverが「アプリケーション」にインストールされていません。",
       "couldntCompileTheCompilerDidnt": "{{path}}をコンパイルできませんでした：コンパイラーが実行されなかったか、時間がかかりすぎました。",
@@ -838,7 +838,7 @@
       "downloadIsntFileLoner": "{{what}}のダウンロードがLoner-Strikeでテストしたファイルと異なるため、ゲームを守るためにセットアップを中止しました。「設定」でLoner-Strikeのアップデートを確認するか、あとでもう一度試してください。",
       "downloading": "{{what}}をダウンロード中",
       "downloadingMb": "{{what}}をダウンロード中（{{done}} MB）",
-      "downloadingOfMb": "{{what}}をダウンロード中（{{size}} MB中{{done}} MB）",
+      "downloadingOfMb": "{{what}}をダウンロード中（{{done}}／{{size}} MB）",
       "downloadingTryingAgain": "{{what}}をダウンロード中（再試行）"
     },
     "foundation": {
@@ -974,13 +974,13 @@
     "callouts": {
       "namedFromCstrikeNav_other": "このマップのCS 1.6のnavからエリア{{count}}個に名前を付けました。確認してから保存してください。",
       "namedFromCzeroNav_other": "このマップのCondition Zeroのnavからエリア{{count}}個に名前を付けました。確認してから保存してください。",
-      "namedFromMarks_other": "マップの爆弾サイト、スポーン地点、エリアからエリア{{count}}個に名前を付けました。確認してから保存してください。",
+      "namedFromMarks_other": "マップの爆弾サイト、スポーン地点、購入エリアなどからエリア{{count}}個に名前を付けました。確認してから保存してください。",
       "namedFromUsual_other": "このマップの定番のコールアウトからエリア{{count}}個に名前を付けました。確認してから保存してください。",
       "no": "{{game_dir}}に{{file}}がありません。",
       "noAreaNav": "このnavにはエリア{{id}}がありません。",
       "nothingToSaveTheNames": "保存するものはありません。名前は同じです。",
       "savedAreaNames_other": "エリア名{{count}}個を保存しました。",
-      "thatsPlacesNavHold": "地名が{{places}}個あります。navに入るのは{{max}}個までです。",
+      "thatsPlacesNavHold": "場所の名前が{{places}}個あります。navに入るのは{{max}}個までです。",
       "theNavCouldntBeSaved": "mapsフォルダーにnavを保存できませんでした（{{reason}}）。",
       "theNewNavDidntCome": "新しいnavを読み直すと内容が一致しませんでした。何も保存していません。",
       "theNewNavDidntRead": "新しいnavを読み直せませんでした（{{reason}}）。何も保存していません。"
@@ -1375,7 +1375,7 @@
       "thatsTooManyBrushes": "一度に扱うブラシが多すぎます。",
       "thatsTooManyCorners": "一度に扱う頂点が多すぎます。",
       "thatsTooManyFaces": "一度に扱う面が多すぎます。",
-      "thatsTooManyVisibility": "表示セットが多すぎます。",
+      "thatsTooManyVisibility": "ビズグループが多すぎます。",
       "theBoxIsTooThin": "ボックスが薄すぎます。もっと大きくドラッグしてください。",
       "theClipboardDoesntHoldMap": "クリップボードにマップのパーツがありません。先にブラシかエンティティをコピーしてください。",
       "theIsOutOfRange": "{{what}}が範囲外です。",
@@ -1416,7 +1416,7 @@
     },
     "health": {
       "aSimulationIsAlreadyRunning": "すでにシミュレーションが動いています。終わるのを待つか、先に停止してください。",
-      "botsDontKnowNo": "ボットはまだ{{name}}を知りません（navがありません）。先にマップを教えてから（「マップ」の「ボットに教える」）、確認してください。",
+      "botsDontKnowNo": "ボットはまだ{{name}}を知りません（navがありません）。先にボットにマップを教えてから（「マップ」の「ボットにマップを教える」）、確認してください。",
       "couldntClearTheOldHidden": "古い非表示サーバーを消去できませんでした（{{reason}}）。",
       "couldntCopyIntoTheHidden": "{{path}}を非表示サーバーにコピーできませんでした（{{reason}}）。",
       "couldntMakeHiddenServers": "非表示サーバーのmapsフォルダーを作成できませんでした（{{reason}}）。",
@@ -1474,14 +1474,14 @@
       "pickTheAreasFirst": "先にエリアを選択してください。",
       "pickTheAreasToDelete": "先に削除するエリアを選択してください。",
       "pickTwoDifferentAreas": "リンクする別々のエリアを2つ選んでください。",
-      "placeNamesCanUseLetters": "地名には英字、数字、_、-、.を63文字まで使えます（空白は不可）。BombsiteAやLongのように、ゲームのレーダーに表示されます。",
+      "placeNamesCanUseLetters": "場所の名前には英字、数字、_、-、.を63文字まで使えます（空白は不可）。BombsiteAやLongのように、ゲームのレーダーに表示されます。",
       "thatAreaIsTooSmall": "そのエリアは小さすぎます。縦横とも1ユニット以上の幅で描いてください。",
       "thatsOutsideTheMap": "そこはマップの外です。",
       "theHiddenServersFilesCouldnt": "非表示サーバーのファイルを変更できませんでした（{{reason}}）。",
       "theKnowledgeCameOutDamaged": "出力された知識が壊れています（{{reason}}）。",
       "theKnowledgeCouldntBeBuilt": "知識をビルドできませんでした：{{reason}}",
       "theNavCouldntBeCopied": "navをコピーできませんでした（{{reason}}）。",
-      "thisNavHasTooMany": "このnavは地名が多すぎます。",
+      "thisNavHasTooMany": "このnavは場所の名前が多すぎます。",
       "yourGameHasADifferent": "自分のゲームのサーバーDLLがLoner-Strikeのボットの頭脳と異なるため、マップ知識をビルドできません。「MOD」を開いて「修復」をクリックしてから、もう一度試してください。"
     },
     "overview": {
@@ -1572,7 +1572,7 @@
     },
     "requirements": {
       "aLinkIsAGamebanana": "リンクはGameBananaのModかSprayのページにしてください。",
-      "atMostRecommendedMaps": "おすすめマップは{{max}}個までです。",
+      "atMostRecommendedMaps": "推奨マップは{{max}}個までです。",
       "couldntSaveTheRequirements": "必要なものを保存できませんでした（{{reason}}）。",
       "linkNeedsPagesNumber": "リンクにはページの番号が必要です。",
       "noGraphId": "そのIDのグラフはありません。",
@@ -1767,7 +1767,7 @@
     "setUpFailedWhy": "サーバーにステータスページをセットアップできませんでした（{{reason}}）。",
     "showingStatusWebsiteNeeds": "ウェブサイトにステータスを表示するには、status.example.comのようなアドレスが必要です。",
     "thatDoesntLookLikeA": "トンネルのトークンではないようです。CloudflareでトンネルのInstall connectorページからコピーしてください（cloudflared service installの後に続く長いテキストです）。",
-    "theVisitCounterCountsVisits": "訪問カウンターはウェブサイトへの訪問を数えます。「表示を許可するサイト」にhttps://example.comのように自分のサイトを入力してください。",
+    "theVisitCounterCountsVisits": "訪問カウンターはウェブサイトへの訪問を数えます。「表示してよいサイト」にhttps://example.comのように自分のサイトを入力してください。",
     "theresNoCloudflareTunnelRunning": "このマシンではCloudflare Tunnelが動いていません。Cloudflareからトンネルのトークンを貼り付けてください。",
     "unknownSetting": "不明な設定です。",
     "useHttps": "{{host}}にはhttps://を使ってください。",

@@ -2,7 +2,7 @@
   "aBot": "ボット",
   "actionsNote": "キック、BAN、ミュートは各行にあります。",
   "aka": "別名：{{names}}。",
-  "akaMore_other": "別名：{{names}}、ほか{{count}}個。",
+  "akaMore_other": "別名：{{names}}ほか{{count}}件。",
   "all": {
     "heal": "全員を回復",
     "healing": "全員を回復中…",
@@ -17,26 +17,26 @@
     "hour": "1時間BAN",
     "day": "1日BAN",
     "week": "1週間BAN",
-    "forever": "永久BAN"
+    "forever": "無期限BAN"
   },
   "banAsk": {
     "hour": "{{name}}を1時間BANしますか？すぐにキックされます。{{more}}",
     "day": "{{name}}を1日BANしますか？すぐにキックされます。{{more}}",
     "week": "{{name}}を1週間BANしますか？すぐにキックされます。{{more}}",
-    "forever": "{{name}}を永久BANしますか？すぐにキックされます。{{more}}"
+    "forever": "{{name}}を無期限でBANしますか？すぐにキックされます。{{more}}"
   },
   "banned": {
     "hour": "{{name}}を1時間BANしました",
     "day": "{{name}}を1日BANしました",
     "week": "{{name}}を1週間BANしました",
-    "forever": "{{name}}を永久BANしました"
+    "forever": "{{name}}を無期限でBANしました"
   },
   "banNote": {
     "lift": "管理者かオーナーが「モデレーション > BAN」で解除できます。",
     "liftYou": "「モデレーション > BAN」で解除できます。",
-    "timed": "期間付きのBANは、ゲームかサーバーが再起動したときにも解除されます。"
+    "timed": "期限付きのBANは、ゲームかサーバーが再起動したときにも解除されます。"
   },
-  "banning": "BAN中…",
+  "banning": "BANしています…",
   "bringing": "呼び寄せ中…",
   "busy": {
     "god": "{{name}}の無敵を切り替え中…",
@@ -186,7 +186,7 @@
   "copySteamIdFailed": "コピーできませんでした。SteamIDは{{steamid}}です",
   "kickedName": "{{name}}をキックしました",
   "kickingName": "{{name}}をキック中…",
-  "banningName": "{{name}}をBAN中…",
+  "banningName": "{{name}}をBANしています…",
   "banName": "{{name}}をBAN",
   "givingWeapon": "{{name}}に{{weapon}}を渡しています…",
   "aWeapon": "武器",

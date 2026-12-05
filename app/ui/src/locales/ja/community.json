@@ -136,7 +136,7 @@
   "freeInstall": "無料でインストール可：",
   "file": "ファイルから",
   "playtests": "テストプレイから",
-  "gameMode": "GAME MODE",
+  "gameMode": "ゲームモード",
   "gameModes": "ゲームモード",
   "gameModesMade": "対応ゲームモード",
   "gamebananaDidntAnswerLoner": "GameBananaが応答しないため、Loner-Strikeのリストのみ表示しています。試すにはGameBananaが必要です。",
@@ -154,7 +154,7 @@
   "hAgo_other": "{{count}}時間前",
   "justNow": "たった今",
   "yesterday": "昨日",
-  "wellBotsPlay": "ボットのプレイ精度",
+  "wellBotsPlay": "ボットの動きの良さ",
   "gotPermission": "許可の取得方法",
   "gotPermissionSaidYes": "許可の取得方法：誰が、どこで、いつ許可したか",
   "iHaveTheRightTo": "これを共有する権利があり、<a>利用規約</a>に同意します。",
@@ -297,7 +297,7 @@
   "gamebananasTechnicalTabUnderAlt": "GameBananaのTechnicalタブのTagsで、次の値のCustom Tagを追加：",
   "server": "サーバー上",
   "modesGraphSharedPlayers": "共有されるのはモードのグラフだけです：各プレイヤーのLoner-Strikeが自分のコンピューターでビルドするので、コードを実行するものはダウンロードされません。",
-  "pageReasonNoteSent": "送信されるのはこのページ、理由、メモだけです：あなたやコンピューターの情報は送られません。",
+  "pageReasonNoteSent": "送信されるのはこのページ、理由、メモだけです。自分やコンピューターの情報は送られません。",
   "openCallouts": "コールアウトを開く",
   "openCreatureStudio": "クリーチャースタジオを開く",
   "openGameModeStudio": "ゲームモードスタジオを開く",
@@ -316,7 +316,7 @@
   "opensPage": "ページを開きます",
   "opensToolsCommunityThings": "「ツール > コミュニティ」を開きます：他のLoner-Strikeプレイヤーの作品をワンクリックで試せます",
   "optionalMapNamesSeparated": "任意：マップ名をカンマ区切りで。",
-  "optionalOthersOpenMap": "任意。他の人がLoner-Strikeのエディターでマップを開いたり（このマップをリミックス）、.mapをHammer、J.A.C.K.、TrenchBroomで開いたりして、あなたをクレジットした独自版を作れます。",
+  "optionalOthersOpenMap": "任意。ほかの人がLoner-Strikeのエディターでマップを開いたり（「このマップをリミックス」）、.mapをHammer、J.A.C.K.、TrenchBroomで開いたりして、元のマップをクレジットした独自版を作れます。",
   "orBetter": "{{ok}}以上",
   "packages": "パッケージ",
   "packing": "パッケージ化中…",
@@ -419,7 +419,7 @@
   "lonerStrikeListTurned": "Loner-Strikeのリストが却下しました。",
   "lonerStrikeTeamPulled": "インストール後、Loner-Strikeチームがこれをコミュニティから取り下げました。削除をおすすめします。",
   "mapUsesGamesOwn": "マップはゲーム本体とマップ独自のファイルだけを使っています。上で自作かどうか答えてください。",
-  "mapOnlyUsesGames": "マップはゲーム本体とあなたのファイルだけを使っています：他にクレジットする人はいません。",
+  "mapOnlyUsesGames": "マップはゲーム本体と自分のファイルだけを使っています。ほかにクレジットする人はいません。",
   "mapsProject": "マップのプロジェクト",
   "modePlusMapsContent": "モードと、それに必要なマップとコンテンツ（それぞれ専用のインストーラーとチェックで）",
   "packageReady": "パッケージの準備ができました",
@@ -427,9 +427,9 @@
   "titleCanStayEmpty": "（タイトルは空欄で可）、+を押して保存します。これでコミュニティが見つけられます。",
   "waveSpawnersTypes": "ウェーブスポナーのタイプ",
   "creaturesGoGameKept": "これらのクリーチャーは一緒にゲームに入り、自分のタイプとは別に管理されます。",
-  "modeMoreOwnGame": "このモードは自身のゲーム以外にも影響します。インストール前に確認します。",
+  "modeMoreOwnGame": "このモードはゲームのルールを超えて、サーバーにも作用します。インストール前に確認します。",
   "thoseModes": "それらのモード",
-  "tickMakersPermissionFirst": "先に作者の許可があることを確認してください。",
+  "tickMakersPermissionFirst": "先に「作者から共有の許可を得ています」にチェックを入れてください。",
   "tryMapModePrefab": "「探す」でマップ、モード、プレハブを試すと、ここと通常の場所にコミュニティタグ付きで表示されます。",
   "try": "試す",
   "tryOtherWordsAll": "別の言葉で探すか、「すべて」を選んでください。",
@@ -451,7 +451,7 @@
   "uploadZipPublishMade": "「公開」で作ったzipをそのままアップロードし（解凍や再圧縮はしない）、もう一度「コミュニティに追加」を押してください。",
   "useMapShare": "・共有するマップでの使用：",
   "useCoverCardDrawn": "カバーカードを使う（名前と説明文から作成）",
-  "usesGamesOwnFiles": "ゲーム本体とあなたのファイルだけを使用。",
+  "usesGamesOwnFiles": "ゲーム本体と自分のファイルだけを使用。",
   "waitForGamebananaSFile": "GameBananaのファイルチェックを待ってから、ステップ3でページのリンクを貼り付けて<b>コミュニティに追加</b>を押してください。",
   "waitingModeratorLook": "モデレーターの確認待ち",
   "publishing": "何を公開しますか？",
@@ -605,7 +605,7 @@
       "pluginCalls": "他のプラグインの呼び出し",
       "kicksPlayers": "プレイヤーのキック"
     },
-    "question": "このモードは自身のゲーム以外にも作用します：{{list}}。ゲームモードスタジオのモードはチェックで許可されたコマンドしか実行できませんが、動作中はサーバーに影響します。インストールしますか？",
+    "question": "このモードはゲームのルールを超えて、サーバーにも作用します：{{list}}。ゲームモードスタジオのモードはチェックで許可されたコマンドしか実行できませんが、動作中はサーバーに影響します。インストールしますか？",
     "questionDiffers": "このモードは掲載内容以上のことをします：{{list}}。ゲームモードスタジオのモードはチェックで許可されたコマンドしか実行できませんが、動作中はサーバーに影響します。インストールしますか？"
   },
   "trust": {
@@ -627,7 +627,7 @@
     },
     "settingsRisky": {
       "label": "設定のみ",
-      "note": "ゲームモードスタジオのモード：独自のプラグインはありませんが、自身のゲーム以外にも作用します（バッジを参照）。"
+      "note": "ゲームモードスタジオのモード：独自のプラグインはありませんが、サーバーにも作用します（バッジを参照）。"
     },
     "plugins": {
       "label": "プラグイン",

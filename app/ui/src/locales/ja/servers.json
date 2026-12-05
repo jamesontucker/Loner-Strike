@@ -11,8 +11,8 @@
     "rebuildFromScratchEverythingIn": "「{{name}}」を一から作り直しますか？{{host}}上のフォルダー内のすべて（設定、管理者、BAN、統計、追加したマップ）が削除され、作成時と同じようにセットアップし直します。5～15分かかります。"
   },
   "useJoinRestart": {
-    "isUnlistedSoTheGame": "{{name}}は非公開のため、アドレスを指定してゲームを起動する必要があります。コンピューターでCounter-Strikeを閉じてから「参加」を押してください。",
-    "counterStrikeIsOpenRestart": "Counter-Strikeが開いています。再起動して{{name}}に参加しますか？非公開サーバーにはゲームの起動時にしか参加できません。",
+    "isUnlistedSoTheGame": "「{{name}}」は非公開のため、アドレスを指定してゲームを起動する必要があります。コンピューターでCounter-Strikeを閉じてから「参加」を押してください。",
+    "counterStrikeIsOpenRestart": "Counter-Strikeが開いています。再起動して「{{name}}」に参加しますか？非公開サーバーにはゲームの起動時にしか参加できません。",
     "restartAndJoin": "再起動して参加"
   },
   "stateTag": {
@@ -34,11 +34,11 @@
   },
   "useApplyUpdates": {
     "updateNow": "今すぐ更新",
-    "updatesAfterTheOneGoing": "{{name}}は現在のアップデートの後に更新されます",
-    "updating": "{{name}}を更新中",
-    "updatingBusy": "{{name}}を更新中…",
-    "playingUnknown": "Loner-Strikeには{{name}}で誰がプレイ中かわかりません。それでも今すぐ更新しますか？サーバーが停止して再起動するため、プレイヤーは数分間切断されます。更新しない場合は、全員が抜けた後に自動で更新されます。",
-    "playing_other": "{{name}}で{{count}}人がプレイ中です。それでも今すぐ更新しますか？サーバーが停止して再起動するため、プレイヤーは数分間切断されます。更新しない場合は、全員が抜けた後に自動で更新されます。"
+    "updatesAfterTheOneGoing": "「{{name}}」は現在のアップデートの後に更新されます",
+    "updating": "「{{name}}」を更新中",
+    "updatingBusy": "「{{name}}」を更新中…",
+    "playingUnknown": "Loner-Strikeには「{{name}}」で誰がプレイ中かわかりません。それでも今すぐ更新しますか？サーバーが停止して再起動するため、プレイヤーは数分間切断されます。更新しない場合は、全員が抜けた後に自動で更新されます。",
+    "playing_other": "「{{name}}」で{{count}}人がプレイ中です。それでも今すぐ更新しますか？サーバーが停止して再起動するため、プレイヤーは数分間切断されます。更新しない場合は、全員が抜けた後に自動で更新されます。"
   },
   "unreachable": {
     "tryAgain": "再試行",
@@ -51,7 +51,7 @@
     "stopTheServer": "サーバーを停止",
     "tryingAgainItCarriesOn": "再試行中です。前回の続きから進めます。",
     "rebuildingOnItTakes5": "{{host}}で再構築中です。5～15分かかります。",
-    "joining": "{{name}}に参加中…",
+    "joining": "「{{name}}」に参加中…",
     "updatingServers": "サーバーを更新中…",
     "servers": "サーバー",
     "optionalDedicatedServersThatRun": "任意：自分のゲームを開いていなくても動く専用サーバーで、フレンドや誰でも遊べます。サーバーごとにモード、マップ、管理者、パスワードが自分のゲームとは別にあります。{{RUNS_WHILE}}",
@@ -65,8 +65,8 @@
     "makeOneFromTheComputer": "Loner-Strikeが動いているコンピューターから作成してください。",
     "addASharedServer": "共有サーバーを追加",
     "serversHaveLonerStrikeUpdates_other": "{{count}}台のサーバーにLoner-Strikeのアップデートがあります。誰もプレイしていないときに各サーバーで自動適用されます。",
-    "serverRemoved": "{{name}}を外しました",
-    "serverDeleted": "{{name}}を削除しました",
+    "serverRemoved": "「{{name}}」を外しました",
+    "serverDeleted": "「{{name}}」を削除しました",
     "updateAllNow": "今すぐすべて更新",
     "updating": "更新中…",
     "on": "マシン：{{serverHost}}",
@@ -75,8 +75,8 @@
     "addedFromYourOwnFolder": " · 自分のフォルダーから追加",
     "theDailyRestartOnlyHappens": "毎日の再起動は、このコンピューターでLoner-Strikeが開いている間だけ行われます。",
     "theDailyRestartOnlyHappensRemote": "毎日の再起動は、サーバーを動かしているコンピューターでLoner-Strikeが開いている間だけ行われます。",
-    "isReady": "{{name}}の準備ができました",
-    "settingUpStoppedItSays": "{{name}}のセットアップが止まりました。理由は下に表示されています。",
+    "isReady": "「{{name}}」の準備ができました",
+    "settingUpStoppedItSays": "「{{name}}」のセットアップが止まりました。理由は下に表示されています。",
     "tryAgain": "再試行",
     "tryingAgain": "再試行中…",
     "open": "開く",
@@ -106,12 +106,12 @@
     "ownerOnly": "オーナーのみ"
   },
   "sharedCard": {
-    "starting": "{{name}}を起動中…",
-    "stopped": "{{name}}を停止しました",
-    "restarting": "{{name}}を再起動中…",
-    "takeOffYourListTo": "{{name}}をリストから外しますか？元に戻すにはオーナーから新しい招待が必要です。",
+    "starting": "「{{name}}」を起動中…",
+    "stopped": "「{{name}}」を停止しました",
+    "restarting": "「{{name}}」を再起動中…",
+    "takeOffYourListTo": "「{{name}}」をリストから外しますか？元に戻すにはオーナーから新しい招待が必要です。",
     "takeItOff": "外す",
-    "isOffYourList": "{{name}}をリストから外しました",
+    "isOffYourList": "「{{name}}」をリストから外しました",
     "admin": "管理者",
     "moderator": "モデレーター",
     "sharedWithYou": "· 共有されています",
@@ -122,8 +122,8 @@
     "stop": "停止",
     "start": "起動",
     "takeOffMyList": "リストから外す",
-    "stopAsk": "{{name}}を停止しますか？プレイ中の人は切断されます。",
-    "restartAsk": "{{name}}を再起動しますか？プレイ中の人は切断されます。"
+    "stopAsk": "「{{name}}」を停止しますか？プレイ中の人は切断されます。",
+    "restartAsk": "「{{name}}」を再起動しますか？プレイ中の人は切断されます。"
   },
   "serverPage": {
     "yourChangesHereArentSaved": "ここでの変更は保存されていません。保存せずに移動しますか？",
@@ -132,11 +132,11 @@
     "valvesServerFilesAreUp": "Valveのサーバーファイルは最新です",
     "startIn": "開始モード",
     "modeTheServerStartsIn": "サーバー起動時のモード",
-    "reinstallLonerStrikeAndIts": "{{name}}にLoner-StrikeとMODを再インストールしますか？設定、管理者、マップはそのままです。",
+    "reinstallLonerStrikeAndIts": "「{{name}}」にLoner-StrikeとMODを再インストールしますか？設定、管理者、マップはそのままです。",
     "reinstall": "再インストール",
-    "reinstallingLonerStrikeOn": "{{name}}にLoner-Strikeを再インストール中…",
+    "reinstallingLonerStrikeOn": "「{{name}}」にLoner-Strikeを再インストール中…",
     "reinstallingLonerStrikeAndIts": "Loner-StrikeとMODを再インストール中…",
-    "lonerStrikeAndItsMods": "{{name}}にLoner-StrikeとMODを再インストールしました",
+    "lonerStrikeAndItsMods": "「{{name}}」にLoner-StrikeとMODを再インストールしました",
     "allServers": "すべてのサーバー",
     "cantReachThisSharedServer": "いまこの共有サーバーに接続できません。{{why}}",
     "linuxServer": "Linuxサーバー",
@@ -172,11 +172,11 @@
     "backToMaps": "マップに戻る",
     "rules": "ルール",
     "funEffects": "お楽しみ＆エフェクト",
-    "modsCopiedTo": "MODを{{name}}にコピーしました",
-    "startingIn": "{{name}}を{{mode}}で起動中…",
+    "modsCopiedTo": "MODを「{{name}}」にコピーしました",
+    "startingIn": "「{{name}}」を{{mode}}で起動中…",
     "itsOwnersLonerStrike": "オーナーのLoner-Strike",
-    "playingAskStop_other": "{{name}}で{{count}}人がプレイ中です。停止しますか？プレイヤーは切断されます。",
-    "playingAskRestart_other": "{{name}}で{{count}}人がプレイ中です。再起動しますか？プレイヤーは切断されます。",
+    "playingAskStop_other": "「{{name}}」で{{count}}人がプレイ中です。停止しますか？プレイヤーは切断されます。",
+    "playingAskRestart_other": "「{{name}}」で{{count}}人がプレイ中です。再起動しますか？プレイヤーは切断されます。",
     "restartServer": "サーバーを再起動",
     "youreAdminShared": "この共有サーバーの管理者です。変更はオーナーのサーバーに反映され、オーナーはアクティビティで確認できます。",
     "youreModeratorShared": "この共有サーバーのモデレーターです。変更はオーナーのサーバーに反映され、オーナーはアクティビティで確認できます。",
@@ -184,8 +184,8 @@
     "youreModeratorHere": "このサーバーのモデレーターです。"
   },
   "addLoner": {
-    "addingLonerStrikeTo": "{{name}}にLoner-Strikeを追加中…",
-    "addLonerStrikeToThis": "このサーバーにLoner-Strikeを追加しますか？Metamod-P、AMX Mod X、ReGameDLL、Game Mode Menuをインストールします。置き換えるファイルはすべてバックアップされ、「MOD」で削除すると元に戻ります。",
+    "addingLonerStrikeTo": "「{{name}}」にLoner-Strikeを追加中…",
+    "addLonerStrikeToThis": "このサーバーにLoner-Strikeを追加しますか？Metamod-P、AMX Mod X、ReGameDLL、ゲームモードメニューをインストールします。置き換えるファイルはすべてバックアップされ、「MOD」で削除すると元に戻ります。",
     "addLonerStrike": "Loner-Strikeを追加",
     "addingLonerStrike": "Loner-Strikeを追加中…",
     "lonerStrikeIsOnThe": "サーバーにLoner-Strikeを追加しました",
@@ -196,8 +196,8 @@
   },
   "serverDetails": {
     "playerSlots": "プレイヤー枠",
-    "savedRestartItToUse": "{{name}}を保存しました。新しい起動オプションを使うには再起動してください。",
-    "saved": "{{name}}を保存しました",
+    "savedRestartItToUse": "「{{name}}」を保存しました。新しい起動オプションを使うには再起動してください。",
+    "saved": "「{{name}}」を保存しました",
     "settings": "設定",
     "moderatorsSeeTheseTheOwner": "モデレーターは閲覧のみで、変更はオーナーか管理者が行います。",
     "name": "名前",
@@ -237,12 +237,12 @@
     "visibilityPasswordChange": "{{visibility}}、参加パスワードあり。公開範囲、パスワード、アドレスは<TabLink>参加できる人</TabLink>で変更できます。"
   },
   "joinSettings": {
-    "savedButIsntOnThe": "保存しましたが、{{server}}はまだサーバーリストに載っていません：{{error}}",
-    "savedIsOnTheLoner": "保存しました。{{name}}はLoner-Strikeのサーバーリストに載っています。",
+    "savedButIsntOnThe": "保存しましたが、「{{server}}」はまだサーバーリストに載っていません：{{error}}",
+    "savedIsOnTheLoner": "保存しました。「{{name}}」はLoner-Strikeのサーバーリストに載っています。",
     "savedRestartTheServerTo": "保存しました。新しい設定を使うにはサーバーを再起動してください。",
     "saved": "保存しました",
-    "savingAndUploadingTo": "保存して{{name}}にアップロード中…",
-    "saving": "{{name}}を保存中…",
+    "savingAndUploadingTo": "保存して「{{name}}」にアップロード中…",
+    "saving": "「{{name}}」を保存中…",
     "joinSettings": "参加の設定",
     "whoFindsIt": "見つけられる人",
     "joinPassword": "参加パスワード",
@@ -278,9 +278,9 @@
     "update": "更新"
   },
   "consolePassword": {
-    "gettingSConsolePassword": "{{name}}のコンソールパスワードを取得中…",
+    "gettingSConsolePassword": "「{{name}}」のコンソールパスワードを取得中…",
     "consolePasswordChanged": "コンソールパスワードを変更しました",
-    "changingSConsolePassword": "{{name}}のコンソールパスワードを変更中…",
+    "changingSConsolePassword": "「{{name}}」のコンソールパスワードを変更中…",
     "consolePassword": "コンソールパスワード",
     "theRconPasswordForRunning": "RCONパスワードです。HLSWなどのツールからサーバーを操作するときに使います。アプリがランダムなパスワードを設定して自分でも使います。変更はすぐに反映されます。",
     "makeARandomOne": "ランダムに作成",
@@ -294,8 +294,8 @@
     "setting": "設定中…"
   },
   "copyMods": {
-    "alreadyHasEverythingHas": "{{server}}には{{source}}にあるものがすべて揃っています。",
-    "copyingModsTo": "{{name}}にMODをコピー中…",
+    "alreadyHasEverythingHas": "「{{server}}」には「{{source}}」にあるものがすべて揃っています。",
+    "copyingModsTo": "「{{name}}」にMODをコピー中…",
     "copyModsFromAnotherServer": "ほかのサーバーからMODをコピー",
     "installsTheModesAndAdd": "ほかのサーバーにあって、このサーバーにないモードとアドオンをインストールします。このサーバーから削除されるものはなく、設定もそのままです。",
     "newModsLoadAfterA": "新しいMODは再起動後に読み込まれます。",
@@ -303,7 +303,7 @@
     "toAdd_other": "追加：{{count}}個",
     "nothingToAdd": "追加するものはありません",
     "copyMods": "MODをコピー",
-    "copying_other": "{{server}}からMOD{{count}}個をコピー中…"
+    "copying_other": "「{{server}}」からMOD{{count}}個をコピー中…"
   },
   "backupPanel": {
     "backup": "バックアップ",
@@ -489,7 +489,7 @@
     "backUpAServerBefore": "大きな変更の前にはサーバーをバックアップし（「状態」の「このサーバーをバックアップ」）、コピーを別の場所にも保管してください。「設定」の「バックアップと復元」ですべてをまとめて保存できます。",
     "botsCostCpuOnA": "ボットはCPUを使います。小さなマシンでは、ボットを減らすか、誰もいないときはなしにしてください（「無人のサーバーでボットがプレイ」）。",
     "aDailyRestartKeepsA": "長時間動くサーバーは、毎日の再起動でリフレッシュできます（「状態」の「毎日の再起動」）。",
-    "dontGiveEveryoneAdminA": "全員を管理者にしないでください。全権限を持つ大人数より、適切な役割を持つ信頼できる数人のほうがうまくいきます。"
+    "dontGiveEveryoneAdminA": "全員を管理者にしないでください。全権限を持つ大人数より、適切なロールを持つ信頼できる数人のほうがうまくいきます。"
   },
   "whereToHost": {
     "whereToHost": "ホストする場所",
@@ -609,22 +609,22 @@
     "thisNetworkOnlyPeopleOn": "このネットワーク：自分のWi-Fiにいる人だけ。アドレスを知っている人：送ったアドレスでフレンドが参加でき、知らない人には見つかりません。Steamに掲載：誰でも「Internet」タブで見つけられます。"
   },
   "actionLabel": {
-    "settingUp": "{{name}}をセットアップ中…",
-    "starting": "{{name}}を起動中…",
-    "stopping": "{{name}}を停止中…",
-    "restarting": "{{name}}を再起動中…",
-    "joining": "{{name}}に参加中…",
-    "rebuilding": "{{name}}を再構築中…",
-    "deleting": "{{name}}を削除中…",
-    "updating": "{{name}}を更新中…",
-    "working": "{{name}}を処理中…"
+    "settingUp": "「{{name}}」をセットアップ中…",
+    "starting": "「{{name}}」を起動中…",
+    "stopping": "「{{name}}」を停止中…",
+    "restarting": "「{{name}}」を再起動中…",
+    "joining": "「{{name}}」に参加中…",
+    "rebuilding": "「{{name}}」を再構築中…",
+    "deleting": "「{{name}}」を削除中…",
+    "updating": "「{{name}}」を更新中…",
+    "working": "「{{name}}」を処理中…"
   },
   "tabs": {
     "overview": "概要",
     "whoCanJoin": "参加できる人",
     "health": "状態",
-    "rotationExtras": "ローテーション＆追加",
-    "spectatorsDemos": "観戦＆デモ",
+    "rotationExtras": "ローテーション他",
+    "spectatorsDemos": "観戦とデモ",
     "websiteDownloadsDiscord": "ウェブサイト、ダウンロード＆Discord",
     "modes": "モード",
     "bots": "ボット",
@@ -645,7 +645,7 @@
     "communityContent": "コミュニティのコンテンツ",
     "server": "サーバー",
     "game": "ゲーム",
-    "people": "プレイヤー",
+    "people": "メンバー",
     "library": "ライブラリ",
     "aiVoice": "AI＆ボイス"
   },
@@ -669,7 +669,7 @@
     "inDiscordOpenTheChannels": "Discordでチャンネルの設定（チャンネルの編集）を開き、「連携サービス」、「ウェブフック」の順に進みます。新しいウェブフックを作成し、「ウェブフックURLをコピー」を押してください。"
   },
   "busy": {
-    "wiping": "{{name}}を消去中…",
+    "wiping": "「{{name}}」を消去中…",
     "wrongArch": "このマシンは{{arch}}です。Counter-Strikeのサーバーはx86（AMDまたはIntel）マシンでしか動きません。"
   },
   "upMin": "稼働{{min}}分",
