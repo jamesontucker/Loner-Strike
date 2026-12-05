@@ -1,0 +1,140 @@
+{
+  "post": {
+    "couldntReachTheApp": "Δεν ήταν δυνατή η σύνδεση με την εφαρμογή."
+  },
+  "webStatus": {
+    "theServiceMovedToPort": "Η υπηρεσία μεταφέρθηκε στη θύρα {{port}}. Στο Cloudflare, στρέψε το hostname στο http://localhost:{{port}}.",
+    "theServiceIsUpdated": "Η υπηρεσία ενημερώθηκε",
+    "theServiceIsSetUp": "Η υπηρεσία στήθηκε. Το πιστοποιητικό HTTPS μπορεί να πάρει ένα λεπτό.",
+    "theServiceIsSetUp2": "Η υπηρεσία στήθηκε",
+    "updatingTheServiceOn": "Ενημέρωση της υπηρεσίας στον server {{name}}…",
+    "settingUpTheServiceOn": "Στήσιμο της υπηρεσίας στον server {{name}}…",
+    "turnOffTheServiceFast": "Απενεργοποίηση της υπηρεσίας; Οι γρήγορες λήψεις, τα μηνύματα Discord και ο κοινός έλεγχος για βοηθούς σταματούν κι αυτά.",
+    "turnItOff": "Απενεργοποίηση",
+    "theServiceIsOffYour": "Η υπηρεσία είναι ανενεργή. Οι άλλες αλλαγές σου δεν έχουν αποθηκευτεί ακόμα.",
+    "theServiceIsOff": "Η υπηρεσία είναι ανενεργή",
+    "turningOffTheServiceOn": "Απενεργοποίηση της υπηρεσίας στον server {{name}}…",
+    "settingUp": "Στήσιμο",
+    "turningOff": "Απενεργοποίηση",
+    "notAnswering": "Δεν απαντά",
+    "aSmallServiceOnThe": "Μια μικρή υπηρεσία στον server. Από μόνη της δημοσιεύει στο Discord ποιος παίζει. Με μια διεύθυνση σε domain που σου ανήκει, δίνει επίσης γρήγορες λήψεις στους παίκτες, αφήνει τους βοηθούς να χρησιμοποιούν τον κοινό έλεγχο όσο ο υπολογιστής σου είναι κλειστός, και λέει στον ιστότοπό σου το όνομα, το map και τους παίκτες του server.",
+    "cantReachTheAppShowing": "Η εφαρμογή δεν απαντά. Εμφανίζεται ό,τι ανέφερε τελευταία.",
+    "service": "Υπηρεσία",
+    "itsOffFillInThe": "Είναι ανενεργή. Συμπλήρωσε τις ρυθμίσεις και πάτα «Εγκατάσταση».",
+    "runningOnTheServerIt": "Τρέχει στον server. Στέλνει τα μηνύματα Discord. Πρόσθεσε μια διεύθυνση για γρήγορες λήψεις, κοινό έλεγχο για βοηθούς και τον ιστότοπό σου.",
+    "game": "Παιχνίδι",
+    "thePageWorksTheGame": "Η σελίδα λειτουργεί. Ο game server δεν της απαντά αυτή τη στιγμή, οπότε ο ιστότοπός σου τον δείχνει εκτός σύνδεσης.",
+    "statusPageAddress": "Διεύθυνση σελίδας κατάστασης",
+    "visitCounterAddress": "Διεύθυνση μετρητή επισκέψεων",
+    "fastDownloads": "Γρήγορες λήψεις",
+    "pasteTheStatusPageAddress": "Επικόλλησε τη διεύθυνση της σελίδας κατάστασης εκεί που τη ζητά ο ιστότοπός σου.",
+    "checkedFromThisComputerEvery": "Ελέγχεται από αυτόν τον υπολογιστή κάθε 15 δευτερόλεπτα.",
+    "turnOff": "Απενεργοποίηση",
+    "settings": "Ρυθμίσεις",
+    "discord": "Discord",
+    "keepsAMessageInA": "Κρατά ενημερωμένο ένα μήνυμα σε ένα κανάλι με το ποιος παίζει, και δημοσιεύει όταν μπαίνουν άτομα για παιχνίδι, το πολύ μία φορά την ώρα. Δουλεύει χωρίς διεύθυνση. {{hookHowto}}",
+    "setAPublicAddressFor": "Όρισε πρώτα μια «Δημόσια διεύθυνση» για τον server, στο <TabLink>Ποιος μπαίνει</TabLink>, ώστε τα μηνύματα να λένε πώς μπαίνει κανείς.",
+    "liveStatusMessage": "Μήνυμα ζωντανής κατάστασης",
+    "theChannelForTheLive": "το κανάλι για το ζωντανό μήνυμα",
+    "whenPeopleComeOn": "Όταν μπαίνουν άτομα",
+    "theChannelPeopleChatIn": "το κανάλι όπου συζητάνε τα άτομα",
+    "address": "Διεύθυνση",
+    "aNameOnADomain": "Ένα όνομα σε domain που σου ανήκει, ξεχωριστό από αυτό στο οποίο συνδέονται οι παίκτες. Άφησέ το κενό αν θέλεις μόνο τα μηνύματα Discord.",
+    "neededForFastDownloadsShared": "Χρειάζεται για γρήγορες λήψεις, κοινό έλεγχο για βοηθούς και τον ιστότοπό σου. Δεν χρειάζεται για το Discord.",
+    "howItsReached": "Πώς είναι προσβάσιμο",
+    "itsOwnHttpsCaddy": "Δικό του HTTPS (Caddy)",
+    "cloudflareTunnel": "Cloudflare Tunnel",
+    "cloudflareCarriesTheAddressTo": "Το Cloudflare μεταφέρει τη διεύθυνση στον server μέσω tunnel, οπότε δεν ανοίγει καμία θύρα.",
+    "theServerAnswersOnIts": "Ο server απαντά μόνος του, με δωρεάν πιστοποιητικό HTTPS. Ανοίγει τις θύρες TCP 80 και 443.",
+    "theAppOpensTcp80": "Η εφαρμογή ανοίγει τις TCP 80 και 443 στο μηχάνημα. Αν ο πάροχός σου έχει δικό του firewall (π.χ. το Cloud Firewall της Hetzner), επίτρεψε κι εκεί τις TCP 80 και 443. Το Caddy παίρνει μόνο του το πιστοποιητικό μόλις το όνομα δείχνει στον server.",
+    "usingTheCloudflareTunnelAlready": "Χρησιμοποιείται το Cloudflare Tunnel που υπάρχει ήδη σε αυτό το μηχάνημα.",
+    "inCloudflareTheTunnelsPublic": "Στο Cloudflare, το public hostname {{domain}} του tunnel πρέπει να δείχνει στο <code>{{service}}</code>.",
+    "theresACloudflareTunnelOn": "Υπάρχει Cloudflare Tunnel σε αυτό το μηχάνημα, αλλά δεν τρέχει. Ξεκίνα το ξανά μέσω SSH με sudo systemctl start cloudflared ή επικόλλησε ένα token παρακάτω για να φτιάξεις νέο.",
+    "inCloudflareOpenZeroTrust": "Στο Cloudflare, άνοιξε Zero Trust, μετά Networks, μετά Tunnels, και φτιάξε ένα tunnel τύπου Cloudflared.",
+    "addAPublicHostnameWith": "Πρόσθεσε ένα public hostname: {{domain}}, με την υπηρεσία <code>{{service}}</code>.",
+    "onTheInstallConnectorPage": "Στη σελίδα Install connector, αντέγραψε το token (το μεγάλο κείμενο μετά το cloudflared service install) και επικόλλησέ το εδώ.",
+    "tunnelToken": "Token του tunnel",
+    "keptOnThisComputerAnd": "Κρατιέται σε αυτόν τον υπολογιστή και στον server, και το διαβάζουν μόνο οι διαχειριστές τους. Δεν εμφανίζεται ξανά αφού αποθηκευτεί.",
+    "saved": "Αποθηκεύτηκε",
+    "pasteTheToken": "Επικόλλησε το token",
+    "playersGetMissingMapsSounds": "Οι παίκτες παίρνουν από εδώ τα maps, τους ήχους και τα μοντέλα που λείπουν σε δευτερόλεπτα, αντί αργά από το παιχνίδι. Ορίζει για σένα τη διεύθυνση λήψεων του server",
+    "playersGetMissingMapsSounds2": "Οι παίκτες παίρνουν τα maps, τους ήχους και τα μοντέλα που λείπουν σε δευτερόλεπτα, αντί αργά από το παιχνίδι. Γράψε πρώτα μια διεύθυνση παραπάνω",
+    "sitesThatMayShowIt": "Ιστότοποι που μπορούν να το δείχνουν (προαιρετικό)",
+    "yourSitesAddressBrowsersOnly": "Η διεύθυνση του ιστότοπού σου. Οι browsers επιτρέπουν μόνο σε αυτούς τους ιστότοπους να διαβάζουν τη ζωντανή κατάσταση του server. Ένας ανά γραμμή.",
+    "enterAnAddressAboveFirst": "Γράψε πρώτα μια διεύθυνση παραπάνω",
+    "sitesThatMayShowIt2": "Ιστότοποι που μπορούν να το δείχνουν",
+    "onlyForShowingTheServers": "Μόνο για να δείχνεις το όνομα, το map και τους παίκτες του server στον δικό σου ιστότοπο. Άφησέ το κενό αν δεν έχεις.",
+    "visitCounterCountsEachVisit": "Μετρητής επισκέψεων<span>Μετράει κάθε επίσκεψη στον ιστότοπό σου. Δεν κρατά διευθύνσεις και δεν βάζει cookies. Θέλει ιστότοπο παραπάνω</span>",
+    "visitCounter": "Μετρητής επισκέψεων",
+    "savedTokensAndLinksShow": "Τα αποθηκευμένα tokens και links εμφανίζονται στον υπολογιστή που τρέχει το Loner-Strike. Εδώ μπορείς να τα αντικαταστήσεις.",
+    "saveAndUpdate": "Αποθήκευση και ενημέρωση",
+    "install": "Εγκατάσταση",
+    "updatingTheService": "Ενημέρωση της υπηρεσίας…",
+    "settingUpTheService": "Στήσιμο της υπηρεσίας…",
+    "unsavedChanges": "Μη αποθηκευμένες αλλαγές",
+    "settingUpInstalls": "Το στήσιμο μπορεί να πάρει ένα-δυο λεπτά την πρώτη φορά, όσο εγκαθίσταται το {{name}}.",
+    "playingOn": "{{name}}: παίζουν {{players}} από {{max_players}} στο map {{map}}",
+    "playingOnBots_one": "{{name}}: παίζουν {{players}} από {{max_players}} στο map {{map}} ({{count}} bot)",
+    "playingOnBots_other": "{{name}}: παίζουν {{players}} από {{max_players}} στο map {{map}} ({{count}} bots)",
+    "yourAddress": "η διεύθυνσή σου",
+    "running": "Τρέχει",
+    "off": "Ανενεργό",
+    "turningOffBusy": "Απενεργοποίηση…",
+    "settingUpInstallsService": "Το στήσιμο μπορεί να πάρει ένα-δυο λεπτά την πρώτη φορά, όσο εγκαθίσταται η υπηρεσία.",
+    "dnsRecordAt": "Πρόσθεσε μια εγγραφή DNS για το {{domain}}: τύπου A, που δείχνει στο {{ip}}. Με Cloudflare, χρησιμοποίησε το γκρι σύννεφο (DNS only) ή το πορτοκαλί σύννεφο με SSL/TLS mode σε Full.",
+    "dnsRecordAtServer": "Πρόσθεσε μια εγγραφή DNS για το {{domain}}: τύπου A, που δείχνει στη διεύθυνση IP του server. Με Cloudflare, χρησιμοποίησε το γκρι σύννεφο (DNS only) ή το πορτοκαλί σύννεφο με SSL/TLS mode σε Full.",
+    "pasteStatusAndCounter": "Επικόλλησε τη διεύθυνση της σελίδας κατάστασης εκεί που τη ζητά ο ιστότοπός σου. Η διεύθυνση του μετρητή πηγαίνει εκεί που ζητά μετρητή επισκέψεων."
+  },
+  "hookField": {
+    "removedWhenYouSave": "Αφαιρείται όταν αποθηκεύσεις",
+    "saved": "Αποθηκεύτηκε",
+    "webhookUrlFor": "Webhook URL για {{what}}",
+    "keep": "Διατήρηση",
+    "remove": "Αφαίρεση"
+  },
+  "secretInput": {
+    "hide": "Απόκρυψη",
+    "show": "Εμφάνιση"
+  },
+  "portNote": {
+    "portInUse": "Η θύρα {{usualPort}} χρησιμοποιείται ήδη σε αυτό το μηχάνημα, οπότε αυτός ο server χρησιμοποιεί τη θύρα {{port}}. Βάλε <code>http://localhost:{{port}}</code> στο Cloudflare."
+  },
+  "pagesPreviews": {
+    "addCloudflarePagesPreviews": "Προσθήκη previews του Cloudflare Pages",
+    "pagesProjectName": "Όνομα project στο Pages",
+    "add": "Προσθήκη",
+    "cancel": "Άκυρο"
+  },
+  "health": {
+    "sharedControl": "Κοινός έλεγχος",
+    "fastDownloads": "Γρήγορες λήψεις",
+    "discordLiveMessage": "Ζωντανό μήνυμα Discord",
+    "discordPosts": "Δημοσιεύσεις Discord",
+    "checkingTheRestFromOutside": "Έλεγχος των υπολοίπων απ' έξω…",
+    "working": "Λειτουργεί",
+    "notWorking": "Δεν λειτουργεί: {{why}}",
+    "checkAgain": "Έλεγχος ξανά",
+    "checking": "Έλεγχος…"
+  },
+  "copyRow": {
+    "copied": "Αντιγράφηκε",
+    "couldntCopySelectTheText": "Δεν ήταν δυνατή η αντιγραφή. Επίλεξε το κείμενο.",
+    "copy": "Αντιγραφή"
+  },
+  "hookHelp": {
+    "keptOnThisComputerAnd": "Κρατιέται σε αυτόν τον υπολογιστή και στον server, και το διαβάζουν μόνο οι διαχειριστές τους. Δεν εμφανίζεται ξανά αφού αποθηκευτεί."
+  },
+  "title": {
+    "websiteDownloadsDiscord": "Ιστότοπος, λήψεις και Discord"
+  },
+  "secretShow": {
+    "token": "Εμφάνιση token του tunnel",
+    "live": "Εμφάνιση μηνύματος ζωντανής κατάστασης",
+    "busy": "Εμφάνιση «Όταν μπαίνουν άτομα»"
+  },
+  "secretHide": {
+    "token": "Απόκρυψη token του tunnel",
+    "live": "Απόκρυψη μηνύματος ζωντανής κατάστασης",
+    "busy": "Απόκρυψη «Όταν μπαίνουν άτομα»"
+  }
+}
