@@ -1,0 +1,171 @@
+{
+  "mapGameDoesnt": "o‘yiningizda yo‘q karta",
+  "recordingCsvFilePer": "Yozuv — har bir match uchun bitta .csv fayl, uni simulyator ishlayotganda gm_simrec plagini yozadi. Uni «Yozuvni ochish…» tugmasi bilan oching.",
+  "recordingCsvFilePerFolder": "Yozuv — har bir match uchun bitta .csv fayl, uni simulyator ishlayotganda gm_simrec plagini yozadi. Uni «Yozuvni ochish…» tugmasi bilan oching yoki fayllarni <folder>{{folder}}</folder> jildiga qo‘ying, ular shu yerda chiqadi.",
+  "backRecordings": "Yozuvlarga qaytish",
+  "beta": "Beta",
+  "camera": "Kamera",
+  "clickWatch": "{{file}}: ko‘rish uchun bosing",
+  "couldntListRecordings": "Yozuvlar ro‘yxatini olib bo‘lmadi.",
+  "couldntOpen": "{{map}} kartasini ochib bo‘lmadi",
+  "couldntOpenFile": "Bu faylni ochib bo‘lmadi.",
+  "couldntOpenRecording": "Bu yozuvni ochib bo‘lmadi",
+  "facing": "{{xyz}} · yo‘nalish {{degrees}}°",
+  "getMap": "Kartani yuklab olish",
+  "groups": {
+    "create": {
+      "label": "Yaratish",
+      "blurb": "O‘z kartalaringiz, o‘yin rejimlari, maxluqlar va plaginlaringizni yarating."
+    },
+    "mapTools": {
+      "label": "Karta vositalari",
+      "blurb": "Istalgan kartani botlar va o‘yinchilar uchun tayyorlang: yetishmayotganini tuzating, botlarga o‘rgating, joylarga nom bering, radarini yasang."
+    },
+    "personalize": {
+      "label": "Shaxsiylashtirish",
+      "blurb": "O‘yinni o‘zingizga moslang: pritsel va tugmalaringiz, botlar kimligi, spreyingiz."
+    },
+    "watch": {
+      "label": "Ko‘rish va tekshirish",
+      "blurb": "Kartalarni aylanib ko‘ring, bot matchlari va demolarni tomosha qiling, tekstura va modellarni ko‘zdan kechiring."
+    },
+    "share": {
+      "label": "Ulashish",
+      "blurb": "Boshqalar Loner-Strike bilan yasaganlarini toping va o‘zingiznikini ulashing."
+    }
+  },
+  "lonerStrikeCantFind": "Loner-Strike o‘yiningizda hali birorta karta topmadi. «Ko‘proq kontent» yoki «Kartalar» sahifasidan qo‘shing, keyin ichini ko‘rish uchun qaytib keling.",
+  "makeOwnMapsModes": "O‘z kartalaringiz va rejimlaringizni yarating, istalgan kartani botlar uchun tayyorlang va o‘yinni o‘zingizga moslang. Karta muharriri va studiyalar beta holatida.",
+  "min": "{{round}} daq",
+  "minS": "{{floor}} daq {{sec}} s",
+  "sec": "{{sec}} s",
+  "botsCount_one": "{{n}} ta bot",
+  "botsCount_other": "{{n}} ta bot",
+  "playersCount_one": "{{n}} ta o‘yinchi",
+  "playersCount_other": "{{n}} ta o‘yinchi",
+  "killsPart_one": " · {{n}} ta o‘ldirish",
+  "killsPart_other": " · {{n}} ta o‘ldirish",
+  "noMapsMatch": "«{{query}}» bo‘yicha karta topilmadi.",
+  "noMapsYet": "Hali kartalar yo‘q",
+  "noRecordingsYet": "Hali yozuvlar yo‘q",
+  "notAvailable": "Mavjud emas.",
+  "nothingShow": "Ko‘rsatadigan narsa yo‘q",
+  "computer": "Faqat kompyuterda",
+  "openRecording": "Yozuvni ochish…",
+  "openMapSimulator": "Karta simulyatorini ochish",
+  "opening": "Ochilmoqda…",
+  "openingRecording": "Yozuv ochilmoqda…",
+  "otherMap": "Boshqa karta",
+  "otherRecording": "Boshqa yozuv",
+  "pickMapLookInside": "Ichini ko‘rish uchun karta tanlang",
+  "readingMap": "Karta o‘qilmoqda…",
+  "readingRecording": "Yozuv o‘qilmoqda…",
+  "recordingNewestFirstClickOne_one": "{{count}} ta yozuv, eng yangisi birinchi. Ko‘rish uchun birini bosing.",
+  "recordingNewestFirstClickOne_other": "{{count}} ta yozuv, eng yangisi birinchi. Ko‘rish uchun birini bosing.",
+  "registry": {
+    "editor": {
+      "label": "Karta muharriri",
+      "blurb": "Hammer kabi, bitta 3D ko‘rinishda brushlar bilan o‘z kartalaringizni quring."
+    },
+    "studio": {
+      "label": "Rejimlar studiyasi",
+      "blurb": "Tugun va simlardan o‘yin rejimi yarating, keyin uni botlar bilan pleytest qiling va ishlashini kuzating."
+    },
+    "creatures": {
+      "label": "Maxluqlar studiyasi",
+      "blurb": "Rejimlar sizga qarshi chiqaradigan maxluqlarni yarating: zombilar, o‘zga sayyoraliklar, turellar va boslar, to‘lqinlari bilan."
+    },
+    "plugins": {
+      "label": "Plaginlar studiyasi",
+      "blurb": "Takliflar va hujjatlar yordamida AMX Mod X plaginlarini yozing, keyin ularni bir bosishda o‘yiningizda sinab ko‘ring."
+    },
+    "doctor": {
+      "label": "Karta doktori",
+      "blurb": "Kartaning yetishmayotgan teksturalari, modellari, ovozlari, yuklab olish ro‘yxati yoki navini o‘ynamasdan toping va tuzating."
+    },
+    "health": {
+      "label": "Karta simulyatori",
+      "blurb": "Botlar kartada bir necha daqiqa match o‘ynaydi; hisobot ular qayerda jang qilishi, yiqilishi, qotib qolishi yoki hech borilmaydigan joylarni ko‘rsatadi."
+    },
+    "navfix": {
+      "label": "Nav tuzatish",
+      "blurb": "Botlar qayerda yura olishini tuzating: ular o‘tkazib yuborgan to‘sinlar va tokchalarni qo‘shing, hududlarni bog‘lang, tushish joylarini belgilang."
+    },
+    "callouts": {
+      "label": "Kollautlar",
+      "blurb": "Kartadagi joylarga nom bering, shunda botlar qayerdaligini aytadi va siz qayerni nazarda tutganingizni tushunadi."
+    },
+    "radar": {
+      "label": "Radar yasash",
+      "blurb": "Kartaning umumiy ko‘rinishini yasang: tomoshabinlar va HLTV ko‘ruvchilari ko‘radigan, kartadan chizilgan yuqoridan ko‘rinish."
+    },
+    "playercfg": {
+      "label": "Pritsel va konfig",
+      "blurb": "Pritsel, tugmalar, sichqoncha va ulanish sozlamalaringizni yarating, pritsel jonli chizib turiladi."
+    },
+    "people": {
+      "label": "Bot odamlari",
+      "blurb": "Botlar kim ekanini hal qiling: odam turlari, qanday o‘ynashi va gapirishi, doimiy o‘yinchilar nomlari."
+    },
+    "spray": {
+      "label": "Sprey yasash",
+      "blurb": "O‘yindagi spreyingizni rasmlar, so‘zlar va stikerlardan yasang va o‘yin chizgandek ko‘ring."
+    },
+    "map": {
+      "label": "Karta ko‘rgich",
+      "blurb": "Kartani aylanib chiqing: spawnlar, eshiklar, triggerlar, botlar navi va ular o‘rgangan narsalar."
+    },
+    "replay": {
+      "label": "Repley",
+      "blurb": "Yozib olingan bot matchini tomosha qiling: har bir bot qayerga bordi, nega va qayerda yiqildi."
+    },
+    "demos": {
+      "label": "Demolar",
+      "blurb": "Yozib olgan demolaringiz va serverlaringizning HLTV demolari: ichida nima bor, nomini o‘zgartirish, o‘chirish, tomosha qilish."
+    },
+    "assets": {
+      "label": "Teksturalar va modellar",
+      "blurb": "O‘yiningizdagi barcha teksturalar va modellarni ko‘ring, o‘zingiznikini qo‘shing yoki ko‘proq yuklab oling."
+    },
+    "community": {
+      "label": "Hamjamiyat",
+      "blurb": "Loner-Strike bilan yasalgan kartalar, rejimlar va boshqalarni toping va bir bosishda sinab ko‘ring; o‘zingiznikini e’lon qiling."
+    }
+  },
+  "replaysComeMapSimulator": "Repleylar Karta simulyatoridan keladi: botlar kartada o‘ynaydi, siz esa ular qayerga borganini ko‘rasiz.",
+  "searchMaps": "Kartalarni qidirish",
+  "showMoreLeft": "Ko‘proq ko‘rsatish (yana {{left}} ta)",
+  "somethingWentWrong": "Nimadir xato ketdi.",
+  "somethingWentWrongReading": "Bu kartani o‘qishda nimadir xato ketdi.",
+  "text": "{{players}} · {{mins}}{{thoughts}}",
+  "mapIsntGameMore": "Bu karta endi o‘yiningizda yo‘q.",
+  "mapIsntComputer": "Bu karta shu kompyuterda yo‘q",
+  "n3dViewStopped": "3D ko‘rinish to‘xtadi",
+  "fileIsntGame": "{{wads}} fayli o‘yiningizda yo‘q.",
+  "texturesMissingList_one": "{{count}} ta tekstura yo‘q: {{list}}{{more}}. U qirmizi katakli bo‘lib ko‘rinadi.",
+  "texturesMissingList_other": "{{count}} ta tekstura yo‘q: {{list}}{{more}}. Ular qirmizi katakli bo‘lib ko‘rinadi.",
+  "testRoomNoNav": "Test xonasida nav yo‘q.",
+  "testRoomNoKnowledge": "Test xonasida karta bilimi yo‘q.",
+  "filesArentGame": "Bu fayllar o‘yiningizda yo‘q: {{list}}.",
+  "mapFileNoSurfaces": "Bu karta faylida chiziladigan sirtlar yo‘q. U tugallanmagan yoki shikastlangan bo‘lishi mumkin.",
+  "mapsEntitiesCouldntRead": "Bu kartaning entitylarini o‘qib bo‘lmadi, shuning uchun spawnlar va eshiklar ko‘rsatilmaydi.",
+  "recordingGetMapOpen": "Bu yozuv quyidagi kartada: {{map}}. Kartani yuklab oling, keyin yozuvni qayta oching.",
+  "tools": "Vositalar",
+  "toolsWorkComputerRunning": "Vositalar Loner-Strike ishlayotgan kompyuterda ishlaydi.",
+  "wasdMoveShiftFaster": "WASD — harakat · Shift — tezroq · bosish — tanlash · Esc — qo‘yib yuborish",
+  "cameraGameUnitsX": "Kamera qayerda (o‘yin birliklarida, x y z) va qaysi tomonga qaragan",
+  "botThoughts": " · botlar fikrlari bilan",
+  "computersGraphicsStoppedDrawing": "Kompyuteringiz grafikasi kartani chizishni to‘xtatdi. Bu uyqu rejimi yoki drayver yangilanishidan keyin bo‘lishi mumkin.",
+  "systemCantShow3d": "Tizimingiz 3D ko‘rsata olmaydi",
+  "lonerStrikeCouldntStart": "Loner-Strike bu kompyuterda 3D chizishni boshlay olmadi. Odatda tizim yoki grafika drayverlarini yangilash yordam beradi.",
+  "dragTurnRightDrag": "Sudrash — burish · o‘ng tugma bilan sudrash — ko‘chish · g‘ildirak — yaqinlashtirish · bosish — tanlash",
+  "clickViewLookAround": "Atrofga qarash uchun ko‘rinishni bosing",
+  "dragMoveScrollZoom": "Sudrash — surish · g‘ildirak — yaqinlashtirish · bosish — tanlash",
+  "unknownMap": "noma’lum karta",
+  "cameraOrbit": "Aylanish",
+  "cameraFly": "Uchish",
+  "cameraTop": "Yuqoridan",
+  "atPoint": "joyi: {{point}}",
+  "damagedKnowledge": "Bu kartaning bilim faylini o‘qib bo‘lmadi. U shikastlangan bo‘lishi mumkin; kartada botlar bilan o‘ynash uni qayta yaratadi.",
+  "damagedRecording": "Bu yozuvni o‘qib bo‘lmadi. U uzilgan yoki shikastlangan bo‘lishi mumkin."
+}

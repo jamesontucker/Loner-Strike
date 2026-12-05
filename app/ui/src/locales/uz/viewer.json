@@ -1,0 +1,19 @@
+{
+  "anglesWatched": "Kuzatiladigan burchaklar",
+  "sees": "Ko‘radi",
+  "corners": "Burchaklar",
+  "areas_one": "{{count}} ta hudud",
+  "areas_other": "{{count}} ta hudud",
+  "hp": "{{name}} · {{hp}} HP",
+  "likeGameLightColors": "O‘yindagidek: yorug‘lik, ranglar, osmon, suv va shaffof qismlar Counter-Strike chizgandek, o‘yiningizning o‘z yorqinlik va gamma sozlamalari bilan. Yorqin: xuddi shunday, lekin qorong‘i burchaklarga qarash uchun yorqinroq.",
+  "look": "Ko‘rinish",
+  "openAround": "Atrofdagi ochiqlik",
+  "reading": "O‘qilmoqda: {{map}}…",
+  "preparedNewerLonerStrike": "Bu Loner-Strike’ning yangiroq versiyasida tayyorlangan. Ko‘rish uchun ilovani yangilang.",
+  "unitsAverage": "o‘rtacha {{round}} birlik",
+  "damagedMap": "Bu kartaning 3D ma’lumotlarini o‘qib bo‘lmadi. Karta fayli shikastlangan bo‘lishi mumkin.",
+  "navArea": "Nav hudud {{id}}",
+  "navAreaPlace": "Nav hudud {{id}} · {{place}}",
+  "lookGame": "O‘yindagidek",
+  "lookBright": "Yorqin"
+}
