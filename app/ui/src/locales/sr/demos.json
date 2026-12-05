@@ -102,7 +102,7 @@
   "clipSaved": "Sačuvano: {{file}} ({{size}} MB)",
   "clipTooBig": "Preko 10 MB za Discord: izaberi kraći deo.",
   "clipDownloading": "Preuzimam ffmpeg… {{got}} od {{total}} MB",
-  "clipFirstTime": "Prvi klip jednom preuzima ffmpeg (oko 30 MB).",
+  "clipFirstTime": "Ako ffmpeg nije instaliran, prvi klip ga preuzima (oko 30 MB).",
   "clipRetry": "Pokušaj ponovo",
   "clipUsingInstalled": "Koristi se tvoj instalirani ffmpeg."
 }

@@ -102,7 +102,7 @@
   "clipSaved": "{{file}} salvat ({{size}} MB)",
   "clipTooBig": "Peste cei 10 MB ai Discord: alege o parte mai scurtă.",
   "clipDownloading": "Se descarcă ffmpeg… {{got}} din {{total}} MB",
-  "clipFirstTime": "Primul clip descarcă ffmpeg (circa 30 MB), o singură dată.",
+  "clipFirstTime": "Dacă ffmpeg nu este instalat, primul clip îl descarcă (circa 30 MB).",
   "clipRetry": "Încearcă din nou",
   "clipUsingInstalled": "Se folosește ffmpeg-ul tău instalat."
 }

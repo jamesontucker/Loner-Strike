@@ -100,7 +100,7 @@
   "clipSaved": "Đã lưu {{file}} ({{size}} MB)",
   "clipTooBig": "Vượt quá 10 MB của Discord: hãy chọn đoạn ngắn hơn.",
   "clipDownloading": "Đang tải ffmpeg… {{got}} / {{total}} MB",
-  "clipFirstTime": "Clip đầu tiên sẽ tải ffmpeg một lần (khoảng 30 MB).",
+  "clipFirstTime": "Nếu chưa cài ffmpeg, clip đầu tiên sẽ tải nó về (khoảng 30 MB).",
   "clipRetry": "Thử lại",
   "clipUsingInstalled": "Đang dùng ffmpeg bạn đã cài sẵn."
 }

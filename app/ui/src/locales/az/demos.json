@@ -101,7 +101,7 @@
   "clipSaved": "Saxlandı: {{file}} ({{size}} MB)",
   "clipTooBig": "Discord-un 10 MB həddini aşdı: daha qısa hissə seçin.",
   "clipDownloading": "ffmpeg endirilir… {{got}} / {{total}} MB",
-  "clipFirstTime": "İlk klip ffmpeg-i bir dəfə endirir (təxminən 30 MB).",
+  "clipFirstTime": "ffmpeg quraşdırılmayıbsa, ilk klip onu endirir (təxminən 30 MB).",
   "clipRetry": "Yenidən cəhd et",
   "clipUsingInstalled": "Quraşdırılmış ffmpeg-iniz istifadə olunur."
 }

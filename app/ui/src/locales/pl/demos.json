@@ -103,7 +103,7 @@
   "clipSaved": "Zapisano {{file}} ({{size}} MB)",
   "clipTooBig": "Powyżej limitu 10 MB na Discordzie: wybierz krótszy fragment.",
   "clipDownloading": "Pobieranie ffmpeg… {{got}} z {{total}} MB",
-  "clipFirstTime": "Pierwszy klip jednorazowo pobiera ffmpeg (około 30 MB).",
+  "clipFirstTime": "Jeśli ffmpeg nie jest zainstalowany, pierwszy klip go pobiera (około 30 MB).",
   "clipRetry": "Spróbuj ponownie",
   "clipUsingInstalled": "Używany jest twój zainstalowany ffmpeg."
 }

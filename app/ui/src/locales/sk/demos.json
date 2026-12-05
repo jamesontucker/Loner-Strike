@@ -102,7 +102,7 @@
   "clipSaved": "Uložené {{file}} ({{size}} MB)",
   "clipTooBig": "Nad 10 MB, ktoré Discord dovolí: vyber kratšiu časť.",
   "clipDownloading": "Sťahuje sa ffmpeg… {{got}} z {{total}} MB",
-  "clipFirstTime": "Prvý klip jednorazovo stiahne ffmpeg (asi 30 MB).",
+  "clipFirstTime": "Ak ffmpeg nie je nainštalovaný, prvý klip ho stiahne (asi 30 MB).",
   "clipRetry": "Skúsiť znova",
   "clipUsingInstalled": "Používa sa tvoj nainštalovaný ffmpeg."
 }

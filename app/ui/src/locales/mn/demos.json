@@ -101,7 +101,7 @@
   "clipSaved": "Хадгалсан: {{file}} ({{size}} MB)",
   "clipTooBig": "Discord-ын 10 MB-аас хэтэрсэн: богино хэсэг сонго.",
   "clipDownloading": "ffmpeg татаж байна… {{got}} / {{total}} MB",
-  "clipFirstTime": "Эхний клип ffmpeg-ийг нэг удаа татна (ойролцоогоор 30 MB).",
+  "clipFirstTime": "ffmpeg суулгаагүй бол эхний клип үүнийг татна (ойролцоогоор 30 MB).",
   "clipRetry": "Дахин оролдох",
   "clipUsingInstalled": "Таны суулгасан ffmpeg-ийг ашиглаж байна."
 }

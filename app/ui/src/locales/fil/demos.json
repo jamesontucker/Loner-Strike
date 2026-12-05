@@ -101,7 +101,7 @@
   "clipSaved": "Na-save ang {{file}} ({{size}} MB)",
   "clipTooBig": "Lampas sa 10 MB ng Discord: pumili ng mas maikling bahagi.",
   "clipDownloading": "Dina-download ang ffmpeg… {{got}} ng {{total}} MB",
-  "clipFirstTime": "Dina-download ng unang clip ang ffmpeg nang isang beses (mga 30 MB).",
+  "clipFirstTime": "Kung hindi naka-install ang ffmpeg, dina-download ito ng unang clip (mga 30 MB).",
   "clipRetry": "Subukan ulit",
   "clipUsingInstalled": "Ginagamit ang naka-install mong ffmpeg."
 }

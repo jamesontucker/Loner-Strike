@@ -101,7 +101,7 @@
   "clipSaved": "Сақталды: {{file}} ({{size}} MB)",
   "clipTooBig": "Discord-тың 10 MB шегінен асты: қысқарақ бөлік таңда.",
   "clipDownloading": "ffmpeg жүктелуде… {{got}} / {{total}} MB",
-  "clipFirstTime": "Алғашқы клип ffmpeg-ті бір рет жүктейді (шамамен 30 MB).",
+  "clipFirstTime": "ffmpeg орнатылмаған болса, алғашқы клип оны жүктейді (шамамен 30 MB).",
   "clipRetry": "Қайталау",
   "clipUsingInstalled": "Орнатылған ffmpeg-ің қолданылады."
 }

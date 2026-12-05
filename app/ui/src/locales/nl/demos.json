@@ -101,7 +101,7 @@
   "clipSaved": "{{file}} opgeslagen ({{size}} MB)",
   "clipTooBig": "Boven Discords 10 MB: kies een korter deel.",
   "clipDownloading": "ffmpeg downloaden… {{got}} van {{total}} MB",
-  "clipFirstTime": "De eerste clip downloadt eenmalig ffmpeg (ongeveer 30 MB).",
+  "clipFirstTime": "Als ffmpeg niet is geïnstalleerd, downloadt de eerste clip het (ongeveer 30 MB).",
   "clipRetry": "Opnieuw proberen",
   "clipUsingInstalled": "Je geïnstalleerde ffmpeg wordt gebruikt."
 }
