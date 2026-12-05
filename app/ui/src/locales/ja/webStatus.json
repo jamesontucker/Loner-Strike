@@ -1,0 +1,139 @@
+{
+  "post": {
+    "couldntReachTheApp": "アプリに接続できませんでした。"
+  },
+  "webStatus": {
+    "theServiceMovedToPort": "サービスはポート{{port}}に移りました。Cloudflareで、ホスト名をhttp://localhost:{{port}}に向けてください。",
+    "theServiceIsUpdated": "サービスを更新しました",
+    "theServiceIsSetUp": "サービスをセットアップしました。HTTPS証明書の取得には1分ほどかかることがあります。",
+    "theServiceIsSetUp2": "サービスをセットアップしました",
+    "updatingTheServiceOn": "{{name}}のサービスを更新中…",
+    "settingUpTheServiceOn": "{{name}}にサービスをセットアップ中…",
+    "turnOffTheServiceFast": "サービスをオフにしますか？高速ダウンロード、Discordのメッセージ、ヘルパー用の共同管理も使えなくなります。",
+    "turnItOff": "オフにする",
+    "theServiceIsOffYour": "サービスをオフにしました。他の変更はまだ保存されていません。",
+    "theServiceIsOff": "サービスをオフにしました",
+    "turningOffTheServiceOn": "{{name}}のサービスをオフにしています…",
+    "settingUp": "セットアップ中",
+    "turningOff": "オフにしています",
+    "notAnswering": "応答なし",
+    "aSmallServiceOnThe": "サーバー上の小さなサービスです。単体では、誰がプレイしているかをDiscordに投稿します。自分が所有するドメインのアドレスがあれば、プレイヤーへの高速ダウンロード、自分のコンピューターがオフの間のヘルパーの共同管理、自分のウェブサイトへのサーバー名・マップ・プレイヤーの提供もできます。",
+    "cantReachTheAppShowing": "アプリに接続できません。最後に報告された内容を表示しています。",
+    "service": "サービス",
+    "itsOffFillInThe": "オフです。設定を入力して「インストール」を押してください。",
+    "runningOnTheServerIt": "サーバーで実行中です。Discordのメッセージを送っています。高速ダウンロード、ヘルパー用の共同管理、ウェブサイトにはアドレスを追加してください。",
+    "game": "ゲーム",
+    "thePageWorksTheGame": "ページは動作しています。ゲームサーバーが今は応答していないので、サイトではオフラインと表示されます。",
+    "statusPageAddress": "ステータスページのアドレス",
+    "visitCounterAddress": "訪問カウンターのアドレス",
+    "fastDownloads": "高速ダウンロード",
+    "pasteTheStatusPageAddress": "ステータスページのアドレスを、サイトが求める場所に貼り付けてください。",
+    "checkedFromThisComputerEvery": "このコンピューターから15秒ごとに確認しています。",
+    "turnOff": "オフにする",
+    "settings": "設定",
+    "discord": "Discord",
+    "keepsAMessageInA": "チャンネルのメッセージを、誰がプレイしているかで常に最新に保ち、人が遊びに来たら投稿します（最大1時間に1回）。アドレスがなくても使えます。{{hookHowto}}",
+    "setAPublicAddressFor": "メッセージに参加方法を載せられるよう、先に<TabLink>参加できる人</TabLink>でサーバーの公開アドレスを設定してください。",
+    "liveStatusMessage": "ライブステータスメッセージ",
+    "theChannelForTheLive": "ライブメッセージ用のチャンネル",
+    "whenPeopleComeOn": "人が遊びに来たとき",
+    "theChannelPeopleChatIn": "みんながチャットするチャンネル",
+    "address": "アドレス",
+    "aNameOnADomain": "自分が所有するドメインの名前で、プレイヤーが接続するものとは別です。Discordのメッセージだけでよければ空欄にします。",
+    "neededForFastDownloadsShared": "高速ダウンロード、ヘルパー用の共同管理、ウェブサイトに必要です。Discordには不要です。",
+    "howItsReached": "接続方法",
+    "itsOwnHttpsCaddy": "独自のHTTPS（Caddy）",
+    "cloudflareTunnel": "Cloudflare Tunnel",
+    "cloudflareCarriesTheAddressTo": "Cloudflareがトンネルを通してアドレスをサーバーへ届けるので、ポートは開きません。",
+    "theServerAnswersOnIts": "サーバーが無料のHTTPS証明書を使って自分で応答します。TCPポート80と443を開きます。",
+    "theAppOpensTcp80": "アプリがマシンのTCP 80と443を開きます。プロバイダーに独自のファイアウォール（HetznerのCloud Firewallなど）がある場合は、そこでもTCP 80と443を許可してください。名前がサーバーを指すようになれば、Caddyが自動で証明書を取得します。",
+    "usingTheCloudflareTunnelAlready": "このマシンにすでにあるCloudflare Tunnelを使います。",
+    "inCloudflareTheTunnelsPublic": "Cloudflareで、トンネルのパブリックホスト名{{domain}}が<code>{{service}}</code>を指すようにしてください。",
+    "theresACloudflareTunnelOn": "このマシンにはCloudflare Tunnelがありますが、動いていません。SSHでsudo systemctl start cloudflaredを実行して再開するか、下にトークンを貼り付けて新しく作ってください。",
+    "inCloudflareOpenZeroTrust": "CloudflareでZero Trustを開き、Networks、Tunnelsの順に進んで、Cloudflared型のトンネルを作成します。",
+    "addAPublicHostnameWith": "パブリックホスト名を追加します：{{domain}}、サービスは<code>{{service}}</code>。",
+    "onTheInstallConnectorPage": "Install connectorのページでトークン（cloudflared service installの後の長い文字列）をコピーし、ここに貼り付けます。",
+    "tunnelToken": "トンネルのトークン",
+    "keptOnThisComputerAnd": "このコンピューターとサーバーに保存され、それぞれの管理者だけが読めます。保存後は再表示されません。",
+    "saved": "保存済み",
+    "pasteTheToken": "トークンを貼り付け",
+    "playersGetMissingMapsSounds": "プレイヤーは足りないマップ、サウンド、モデルを、ゲームから時間をかけて取得する代わりに、ここから数秒で取得します。サーバーのダウンロードアドレスを自動で設定します",
+    "playersGetMissingMapsSounds2": "プレイヤーは足りないマップ、サウンド、モデルを、ゲームから時間をかけて取得する代わりに数秒で取得します。先に上でアドレスを入力してください",
+    "sitesThatMayShowIt": "表示してよいサイト（任意）",
+    "yourSitesAddressBrowsersOnly": "自分のサイトのアドレス。ブラウザーはこれらのサイトにだけ、サーバーのライブステータスの読み取りを許可します。1行に1つ。",
+    "enterAnAddressAboveFirst": "先に上でアドレスを入力してください",
+    "sitesThatMayShowIt2": "表示してよいサイト",
+    "onlyForShowingTheServers": "自分のサイトにサーバー名、マップ、プレイヤーを表示するためだけのものです。サイトがなければ空欄にします。",
+    "visitCounterCountsEachVisit": "訪問カウンター<span>サイトへの訪問を数えます。アドレスは保存せず、Cookieも使いません。上でサイトの指定が必要です</span>",
+    "visitCounter": "訪問カウンター",
+    "savedTokensAndLinksShow": "保存したトークンとリンクは、Loner-Strikeを実行しているコンピューターに表示されます。ここでは置き換えができます。",
+    "saveAndUpdate": "保存して更新",
+    "install": "インストール",
+    "updatingTheService": "サービスを更新中…",
+    "settingUpTheService": "サービスをセットアップ中…",
+    "unsavedChanges": "未保存の変更",
+    "settingUpInstalls": "初回は{{name}}をインストールするため、セットアップに1～2分かかることがあります。",
+    "playingOn": "{{name}}、{{map}}で{{players}}/{{max_players}}人がプレイ中",
+    "playingOnBots_other": "{{name}}、{{map}}で{{players}}/{{max_players}}人がプレイ中（ボット{{count}}体）",
+    "yourAddress": "自分のアドレス",
+    "running": "実行中",
+    "off": "オフ",
+    "turningOffBusy": "オフにしています…",
+    "settingUpInstallsService": "初回はサービスをインストールするため、セットアップに1～2分かかることがあります。",
+    "dnsRecordAt": "{{domain}}のDNSレコードを追加します：タイプA、{{ip}}を指定。Cloudflareでは、グレーの雲（DNSのみ）を使うか、SSL/TLSモードを「フル」にしてオレンジの雲を使います。",
+    "dnsRecordAtServer": "{{domain}}のDNSレコードを追加します：タイプA、サーバーのIPアドレスを指定。Cloudflareでは、グレーの雲（DNSのみ）を使うか、SSL/TLSモードを「フル」にしてオレンジの雲を使います。",
+    "pasteStatusAndCounter": "ステータスページのアドレスを、サイトが求める場所に貼り付けてください。カウンターのアドレスは、訪問カウンターを求める場所に入れます。"
+  },
+  "hookField": {
+    "removedWhenYouSave": "保存すると削除されます",
+    "saved": "保存済み",
+    "webhookUrlFor": "{{what}}のWebhook URL",
+    "keep": "残す",
+    "remove": "削除"
+  },
+  "secretInput": {
+    "hide": "隠す",
+    "show": "表示"
+  },
+  "portNote": {
+    "portInUse": "このマシンではポート{{usualPort}}がすでに使われているため、このサーバーはポート{{port}}を使います。Cloudflareでは<code>http://localhost:{{port}}</code>を使ってください。"
+  },
+  "pagesPreviews": {
+    "addCloudflarePagesPreviews": "Cloudflare Pagesのプレビューを追加",
+    "pagesProjectName": "Pagesのプロジェクト名",
+    "add": "追加",
+    "cancel": "キャンセル"
+  },
+  "health": {
+    "sharedControl": "共同管理",
+    "fastDownloads": "高速ダウンロード",
+    "discordLiveMessage": "Discordのライブメッセージ",
+    "discordPosts": "Discordへの投稿",
+    "checkingTheRestFromOutside": "残りを外部から確認中…",
+    "working": "動作中",
+    "notWorking": "動作していません：{{why}}",
+    "checkAgain": "もう一度確認",
+    "checking": "確認中…"
+  },
+  "copyRow": {
+    "copied": "コピーしました",
+    "couldntCopySelectTheText": "コピーできませんでした。テキストを選択してください。",
+    "copy": "コピー"
+  },
+  "hookHelp": {
+    "keptOnThisComputerAnd": "このコンピューターとサーバーに保存され、それぞれの管理者だけが読めます。保存後は再表示されません。"
+  },
+  "title": {
+    "websiteDownloadsDiscord": "ウェブサイト、ダウンロード＆Discord"
+  },
+  "secretShow": {
+    "token": "トンネルのトークンを表示",
+    "live": "ライブステータスメッセージを表示",
+    "busy": "「人が遊びに来たとき」を表示"
+  },
+  "secretHide": {
+    "token": "トンネルのトークンを隠す",
+    "live": "ライブステータスメッセージを隠す",
+    "busy": "「人が遊びに来たとき」を隠す"
+  }
+}
