@@ -13,7 +13,7 @@
   "back": "Atgal",
   "bitDepth": "Bitų gylis",
   "both": "Abu",
-  "builtIn": "Įtaisytas",
+  "builtIn": "Integruotas",
   "button": "Mygtukas",
   "cancel": "Atšaukti",
   "cards": "Kortelės",
@@ -27,7 +27,7 @@
   "downloaded": "Atsisiųsta",
   "errors": {
     "unreachable": "Nepavyko pasiekti programos.",
-    "somethingWrong": "Kažkas nepavyko. Bandyk dar kartą."
+    "somethingWrong": "Kažkas nutiko ne taip. Bandyk dar kartą."
   },
   "exitFocus": "Išeiti iš fokuso",
   "faces": "Plokštumos",

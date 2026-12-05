@@ -6,7 +6,7 @@
     "match": "Taisyklės",
     "fun": "Efektai",
     "addons": "Priedai",
-    "extras": "Rotacija ir priedai",
+    "extras": "Rotacija ir kita",
     "players": "Žaidėjai",
     "community": "Moderavimas",
     "stats": "Statistika",
@@ -174,13 +174,13 @@
     "gameOpenComputer": "Tai veikia tavo hostinamame žaidime. Žaidimas {{game}} atidarytas, bet žaidimo nehostina: pradėk žaidimą jo meniu „New Game“ arba pasirink žaidimą skiltyje „Žaisti“, ir Loner-Strike jį paleis iš naujo.",
     "gameOpenPhone": "Tai veikia tavo hostinamame žaidime. Žaidimas {{game}} atidarytas, bet žaidimo nehostina: pradėk žaidimą jo meniu „New Game“ arba uždaryk jį kompiuteryje ir pradėk žaidimą skiltyje „Žaisti“.",
     "start": "Tai veikia tavo hostinamame žaidime. Pradėk žaidimą skiltyje „Žaisti“, ir šis puslapis prisipildys.",
-    "goToPlay": "Eiti į „Žaisti“",
+    "goToPlay": "Eiti į skiltį „Žaisti“",
     "startGame": "Pradėti žaidimą",
     "notSetUp": "Programa Loner-Strike šiame žaidime dar nenustatyta, tad nėra ką valdyti.",
     "setUp": "Nustatyti"
   },
   "homeHint": {
-    "ios": "Pridėk Loner-Strike prie pradžios ekrano: bakstelk <b>Bendrinti</b>, tada <b>Pridėti prie pradžios ekrano</b>. Atsidarys kaip programa.",
+    "ios": "Pridėk Loner-Strike prie pradžios ekrano: bakstelk <b>Share</b>, tada <b>Add to Home Screen</b>. Atsidarys kaip programa.",
     "android": "Pridėk Loner-Strike prie pradžios ekrano: bakstelk <b>⋮</b>, tada <b>Pridėti prie pagrindinio ekrano</b>.",
     "gotIt": "Supratau"
   }

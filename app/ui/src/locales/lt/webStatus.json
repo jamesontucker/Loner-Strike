@@ -3,7 +3,7 @@
     "couldntReachTheApp": "Nepavyko pasiekti programos."
   },
   "webStatus": {
-    "theServiceMovedToPort": "Servisas perkeltas į prievadą {{port}}. Cloudflare nukreipk hostname į http://localhost:{{port}}.",
+    "theServiceMovedToPort": "Servisas perkeltas į prievadą {{port}}. Cloudflare skydelyje nukreipk hostname į http://localhost:{{port}}.",
     "theServiceIsUpdated": "Servisas atnaujintas",
     "theServiceIsSetUp": "Servisas nustatytas. HTTPS sertifikatas gali užtrukti minutę.",
     "theServiceIsSetUp2": "Servisas nustatytas",
@@ -23,7 +23,7 @@
     "itsOffFillInThe": "Išjungtas. Užpildyk nustatymus ir spausk „Įdiegti“.",
     "runningOnTheServerIt": "Veikia serveryje. Siunčia Discord žinutes. Pridėk adresą greitiems atsisiuntimams, pagalbininkų bendram valdymui ir tavo svetainei.",
     "game": "Žaidimas",
-    "thePageWorksTheGame": "Puslapis veikia. Žaidimo serveris jam šiuo metu neatsako, tad tavo svetainė rodo jį kaip neprisijungusį.",
+    "thePageWorksTheGame": "Puslapis veikia. Žaidimo serveris jam šiuo metu neatsako, tad tavo svetainė rodo jį kaip neveikiantį.",
     "statusPageAddress": "Būsenos puslapio adresas",
     "visitCounterAddress": "Apsilankymų skaitiklio adresas",
     "fastDownloads": "Greiti atsisiuntimai",
@@ -48,9 +48,9 @@
     "theServerAnswersOnIts": "Serveris atsako pats, su nemokamu HTTPS sertifikatu. Atidaro TCP prievadus 80 ir 443.",
     "theAppOpensTcp80": "Programa mašinoje atidaro TCP 80 ir 443. Jei tavo tiekėjas turi savo užkardą (pvz., Hetzner Cloud Firewall), leisk TCP 80 ir 443 ir ten. Caddy sertifikatą gauna pats, kai tik vardas nukreipia į serverį.",
     "usingTheCloudflareTunnelAlready": "Naudojamas šioje mašinoje jau esantis Cloudflare Tunnel.",
-    "inCloudflareTheTunnelsPublic": "Cloudflare tunelio public hostname {{domain}} turi rodyti į <code>{{service}}</code>.",
+    "inCloudflareTheTunnelsPublic": "Cloudflare skydelyje tunelio public hostname {{domain}} turi rodyti į <code>{{service}}</code>.",
     "theresACloudflareTunnelOn": "Šioje mašinoje yra Cloudflare Tunnel, bet jis neveikia. Vėl jį paleisk per SSH komanda sudo systemctl start cloudflared arba įklijuok žetoną žemiau, kad sukurtum naują.",
-    "inCloudflareOpenZeroTrust": "Cloudflare atidaryk Zero Trust, tada Networks, tada Tunnels ir sukurk Cloudflared tipo tunelį.",
+    "inCloudflareOpenZeroTrust": "Cloudflare skydelyje atidaryk Zero Trust, tada Networks, tada Tunnels ir sukurk Cloudflared tipo tunelį.",
     "addAPublicHostnameWith": "Pridėk public hostname: {{domain}} su service <code>{{service}}</code>.",
     "onTheInstallConnectorPage": "Puslapyje Install connector nukopijuok žetoną (ilgą tekstą po cloudflared service install) ir įklijuok čia.",
     "tunnelToken": "Tunelio žetonas",
@@ -98,7 +98,7 @@
     "show": "Rodyti"
   },
   "portNote": {
-    "portInUse": "Prievadas {{usualPort}} šioje mašinoje jau užimtas, tad šis serveris naudoja prievadą {{port}}. Cloudflare naudok <code>http://localhost:{{port}}</code>."
+    "portInUse": "Prievadas {{usualPort}} šioje mašinoje jau užimtas, tad šis serveris naudoja prievadą {{port}}. Cloudflare skydelyje naudok <code>http://localhost:{{port}}</code>."
   },
   "pagesPreviews": {
     "addCloudflarePagesPreviews": "Pridėti Cloudflare Pages peržiūras",

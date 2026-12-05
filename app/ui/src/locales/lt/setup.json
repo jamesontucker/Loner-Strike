@@ -44,7 +44,7 @@
     "howMuch": "Kiek",
     "everything": "Viską ({{count}})",
     "basicsOnly": "Tik pagrindus",
-    "pick": "Leisti man pasirinkti",
+    "pick": "Pasirinksiu",
     "basicsNote": "Pagrindai įtraukiami visada: {{basics}}. Vėliau bet ką galėsi pridėti ar pašalinti skiltyje „Modai“.",
     "selected": "Pasirinkta <b>{{count}}</b> iš {{total}}",
     "selectAll": "Pasirinkti visus",
@@ -113,7 +113,7 @@
     "label": "{{game}}: serverio kodas",
     "title": "{{game}}: botai neturės Loner-Strike smegenų.",
     "text": "Šis žaidimas jau turėjo kitą ReGameDLL (serverio kodą), tad sąranka jį paliko. Botai žais senuoju būdu, kol jis bus pakeistas Loner-Strike kodu. Esamam prieš tai padaroma atsarginė kopija.",
-    "use": "Naudoti Loner-Strike",
+    "use": "Naudoti Loner-Strike kodą",
     "busy": "Keičiama…"
   },
   "nav": {

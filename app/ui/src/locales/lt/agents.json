@@ -2,8 +2,8 @@
   "aiAgents": "DI agentai",
   "changeFailed": "Nepavyko pakeisti šio nustatymo.",
   "changes": {
-    "ask": "Leisti DI agentams keisti dalykus? Tada jie galės redaguoti žemėlapius ir nav įrankiuose bei paleisti, sustabdyti ir keisti tavo serverius. Prieš bet ką, kas perrašo failą ar sustabdo žmonių žaidimą, čia bus paklausta.",
-    "label": "Leisti DI agentams keisti dalykus",
+    "ask": "Leisti DI agentams daryti pakeitimus? Tada jie galės redaguoti žemėlapius ir nav įrankiuose bei paleisti, sustabdyti ir keisti tavo serverius. Prieš bet ką, kas perrašo failą ar sustabdo žmonių žaidimą, čia bus paklausta.",
+    "label": "Leisti DI agentams daryti pakeitimus",
     "note": "Redaguoti žemėlapius ir nav, paleisti ir sustabdyti serverius. Prieš bet ką, kas perrašo failą ar sustabdo žmonių žaidimą, klausiama.",
     "title": "Leisti pakeitimus"
   },
@@ -22,7 +22,7 @@
   "intro": "Leisk programavimo agentams, tokiems kaip Claude Code, naudoti Loner-Strike įrankius (Beta): skaityti žemėlapius, tikrinti juos botams, kurti žemėlapių redaktoriuje, taisyti nav, valdyti tavo serverius. Prisijungti gali tik šio kompiuterio programos, turinčios žetoną.",
   "limits": {
     "secrets": "Slaptažodžiai, žetonai ir raktai agentams niekada nerodomi.",
-    "text": "Agentai gali daryti tai, ką gali tu programoje, pagal tų pačių puslapių taisykles. Prieš bet ką, kas ištrina, pašalina, išmeta ar užbanina, sustabdo serverį su žaidėjais, uždaro tavo žaidimą ar tampa vieša ar pasiekiama internete, pirmiausia klausiama čia. Tik tau lieka:",
+    "text": "Agentai gali daryti tai, ką gali tu programoje, pagal tų pačių puslapių taisykles. Prieš bet ką, kas ištrina, pašalina, išmeta ar užbanina, sustabdo serverį su žaidėjais, uždaro tavo žaidimą ar ką nors paskelbia viešai ar internete, pirmiausia klausiama čia. Tik tau lieka:",
     "title": "Ko agentai negali"
   },
   "loadFailed": "Nepavyko įkelti šio nustatymo.",

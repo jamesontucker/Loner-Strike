@@ -52,7 +52,7 @@
     "goTo": "Keliamasi pas: {{name}}…",
     "freeze": "Užšaldoma: {{name}}…",
     "unfreeze": "Atšildoma: {{name}}…",
-    "slap": "Pliaukštelima: {{name}}…",
+    "slap": "Pliaukštelėjama: {{name}}…",
     "slay": "Nužudoma: {{name}}…",
     "kick": "Išmetama: {{name}}…",
     "send": "Siunčiama: {{name}}…"
@@ -148,7 +148,7 @@
   "selectNote": "Pasirink ką nors Dievo režimui, ginklams ir teleportavimui. Išmesti, užbaninti, vaidmenys ir kita – po … jo eilutėje.",
   "sending": "Siunčiama…",
   "show": "Rodyti",
-  "slapping": "Pliaukštelima…",
+  "slapping": "Pliaukštelėjama…",
   "slaying": "Žudoma…",
   "spectate": "Stebėti",
   "steamidCopied": "SteamID nukopijuotas",

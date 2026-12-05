@@ -6,7 +6,7 @@
   "reset": "Atstatyti",
   "resetting": "Atstatoma…",
   "resettingShared": "Atstatomi botų ir pramogų nustatymai…",
-  "note": "Pakeitus sunkumą, botai pridedami iš naujo, kad jį perimtų iškart.",
+  "note": "Pakeitus sunkumą, botai pridedami iš naujo, kad naujas sunkumas veiktų iškart.",
   "learn": "Išmokti šį žemėlapį",
   "starting": "Paleidžiama…",
   "unknownMap": "Botai dar nepažįsta žemėlapio {{map}}. Išmokti jį užtrunka kelias minutes. Žaidimas gali sustoti, tada žemėlapis prasidės iš naujo.",
@@ -37,14 +37,14 @@
     "strong": "Stiprus",
     "exaggerated": "Perdėtas",
     "saving": "Saugomas charakteris…",
-    "info": "Kaip stipriai pasireiškia kiekvieno boto charakteris. Esant 0 % jie žaidžia savo stiliumi be priedų: jokio tilto, keistenybių, pasipuikavimo ar įpročių, ir beveik nerašo į čatą. 100 % – normalu, 200 % – perdėta.",
+    "info": "Kaip stipriai pasireiškia kiekvieno boto charakteris. Esant 0 % jie žaidžia tiesiog savo stiliumi: jokio tilto, keistenybių, pasipuikavimo ar įpročių, ir beveik nerašo į čatą. 100 % – normalu, 200 % – perdėta.",
     "label": "Charakteris",
     "valueText": {
-      "plain": "{{value}} procentų, paprastas",
-      "mild": "{{value}} procentų, švelnus",
-      "normal": "{{value}} procentų, normalus",
-      "strong": "{{value}} procentų, stiprus",
-      "exaggerated": "{{value}} procentų, perdėtas"
+      "plain": "{{value}} %, paprastas",
+      "mild": "{{value}} %, švelnus",
+      "normal": "{{value}} %, normalus",
+      "strong": "{{value}} %, stiprus",
+      "exaggerated": "{{value}} %, perdėtas"
     }
   },
   "smartChat": {
@@ -125,9 +125,9 @@
     "note": "Botai šiame serveryje atsako kaip tikri žaidėjai.",
     "use": "Naudoti DI pokalbius šiame serveryje",
     "off": "Išjungta",
-    "linuxRunning_one": "Veikia. Vietos atsakyti vienu metu: {{count}} botui.",
-    "linuxRunning_few": "Veikia. Vietos atsakyti vienu metu: {{count}} botams.",
-    "linuxRunning_other": "Veikia. Vietos atsakyti vienu metu: {{count}} botų.",
+    "linuxRunning_one": "Veikia. Vienu metu gali atsakyti {{count}} botas.",
+    "linuxRunning_few": "Veikia. Vienu metu gali atsakyti {{count}} botai.",
+    "linuxRunning_other": "Veikia. Vienu metu gali atsakyti {{count}} botų.",
     "linuxStopped": "Įjungta. Veikia, kol veikia serveris.",
     "localStopped": "Įjungta. Pasileis, kai veiks serveris.",
     "localWaiting": "Įjungta. Pasileis, kai serveris įkels žemėlapį.",

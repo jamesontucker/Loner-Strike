@@ -5,7 +5,7 @@
   "deleteQuestion": {
     "removeFromLonerStrikeIts": "Pašalinti serverį „{{name}}“ iš programos Loner-Strike? Jo aplankas liks, kur yra.",
     "deleteStopsItAndDeletes": "Ištrinti serverį „{{name}}“? Jis sustabdomas, o jo aplankas mašinoje {{host}} ištrinamas. Pati mašina pas tiekėją ir toliau veiks (ir kainuos), kol jos ten neištrinsi.",
-    "deleteItsFolderMapsSettings": "Ištrinti serverį „{{name}}“? Jo aplankas, žemėlapiai, nustatymai ir adminai ištrinami. Tavo paties žaidimas nepaliečiamas."
+    "deleteItsFolderMapsSettings": "Ištrinti serverį „{{name}}“? Jo aplankas, žemėlapiai, nustatymai ir adminai ištrinami. Tavo žaidimas nepaliečiamas."
   },
   "wipeQuestion": {
     "rebuildFromScratchEverythingIn": "Sukurti serverį „{{name}}“ iš naujo? Viskas jo aplanke mašinoje {{host}} ištrinama (nustatymai, adminai, banai, statistika ir pridėti žemėlapiai), ir jis paruošiamas iš naujo kaip sukūrus. Užtrunka 5–15 minučių."
@@ -57,7 +57,7 @@
     "updatingServers": "Atnaujinami serveriai…",
     "servers": "Serveriai",
     "optionalDedicatedServersThatRun": "Nebūtina: dedikuoti serveriai, veikiantys be atidaryto žaidimo, draugams ar bet kam. Kiekvienas turi savo režimus, žemėlapius, adminus ir slaptažodį, atskirus nuo tavo žaidimo. {{RUNS_WHILE}}",
-    "joinAsModerator": "Prisijungti kaip moderatoriui",
+    "joinAsModerator": "Prisijungti kaip moderatorius",
     "pasteAModeratorOrAdmin": "Įklijuok moderatoriaus ar admino pakvietimą, kurį tau kas nors atsiuntė",
     "newServer": "Naujas serveris",
     "couldntLoadYourServers": "Nepavyko įkelti tavo serverių.",
@@ -193,7 +193,7 @@
   },
   "addLoner": {
     "addingLonerStrikeTo": "Loner-Strike pridedama prie serverio {{name}}…",
-    "addLonerStrikeToThis": "Pridėti Loner-Strike prie šio serverio? Bus įdiegti Metamod-P, AMX Mod X, ReGameDLL ir Game Mode Menu. Kiekvienam pakeičiamam failui daroma atsarginė kopija, o pašalinus skiltyje „Modai“ jie grąžinami.",
+    "addLonerStrikeToThis": "Pridėti Loner-Strike prie šio serverio? Bus įdiegti Metamod-P, AMX Mod X, ReGameDLL ir „Režimų meniu“. Kiekvienam pakeičiamam failui daroma atsarginė kopija, o pašalinus skiltyje „Modai“ jie grąžinami.",
     "addLonerStrike": "Pridėti Loner-Strike",
     "addingLonerStrike": "Pridedama Loner-Strike…",
     "lonerStrikeIsOnThe": "Loner-Strike įdiegta serveryje",
@@ -332,7 +332,7 @@
     "passwordLoginsTurnedOff": "Prisijungimas slaptažodžiu išjungtas.",
     "fixed": "Pataisyta.",
     "restartTheMachineNowThe": "Paleisti mašiną {{host}} iš naujo dabar? Serveris minutei ar dviem išsijungs ir pasileis pats. Daryk tai, kai niekas nežaidžia.",
-    "turnOffSshPasswordLogins": "Išjungti SSH prisijungimą slaptažodžiu? Loner-Strike ir visi, turintys tavo raktą, vis tiek prisijungs. Jei pats kartais jungiesi prie šios mašinos slaptažodžiu, pirmiausia nustatyk raktą.",
+    "turnOffSshPasswordLogins": "Išjungti SSH prisijungimą slaptažodžiu? Loner-Strike ir visi, turintys tavo raktą, vis tiek prisijungs. Jei tu kartais jungiesi prie šios mašinos slaptažodžiu, pirmiausia nustatyk raktą.",
     "isRestarting": "Mašina {{host}} paleidžiama iš naujo.",
     "restartingTheMachine": "Mašina paleidžiama iš naujo…",
     "cleaningUpLogs": "Valomi žurnalai…",
@@ -361,7 +361,7 @@
     "deleteTheServer": "Ištrinti serverį",
     "takesItOffTheList": "Išima jį iš sąrašo. Jo aplankas lieka, kur yra.",
     "stopsItAndDeletesIts": "Sustabdo jį ir ištrina jo aplanką mašinoje {{host}}. Pati mašina ir toliau veikia (ir kainuoja), kol jos neištrini pas tiekėją.",
-    "deletesItsFolderMapsSettings": "Ištrina jo aplanką, žemėlapius, nustatymus ir adminus. Tavo paties žaidimas nepaliečiamas.",
+    "deletesItsFolderMapsSettings": "Ištrina jo aplanką, žemėlapius, nustatymus ir adminus. Tavo žaidimas nepaliečiamas.",
     "remove": "Pašalinti",
     "delete": "Ištrinti",
     "stopToRebuild": "Pirmiausia sustabdyk serverį, kad sukurtum jį iš naujo.",
@@ -390,7 +390,7 @@
     "startTheServerFirst": "Pirmiausia paleisk serverį"
   },
   "consoleLine": {
-    "dead": "miręs",
+    "dead": "žuvo",
     "ct": "CT",
     "t": "T",
     "spec": "Spec",
@@ -455,7 +455,7 @@
     "joinPassword": "Prisijungimo slaptažodis",
     "playersTypeThisToGet": "Žaidėjai jį įveda, kad patektų. Palik tuščią, jei slaptažodžio nereikia. Vėliau galėsi pakeisti serverio puslapyje.",
     "none": "Nėra",
-    "connectsToTheMachineInstalls": "Prisijungia prie mašinos, įdiegia ten nemokamą Valve serverį ir Loner-Strike, atidaro žaidimo prievadus jos užkardoje ir paleidžia jį kaip paslaugą, kuri veikia savarankiškai. Ubuntu arba Debian x86 (AMD ar Intel) mašinoje. Atidaryk UDP prievadus 27015-27020 ir tiekėjo užkardoje.",
+    "connectsToTheMachineInstalls": "Prisijungia prie mašinos, įdiegia ten nemokamą Valve serverį ir Loner-Strike, atidaro žaidimo prievadus jos užkardoje ir paleidžia jį kaip servisą, kuris veikia savarankiškai. Ubuntu arba Debian x86 (AMD ar Intel) mašinoje. Atidaryk UDP prievadus 27015-27020 ir tiekėjo užkardoje.",
     "downloadsValvesFreeServerWith": "Atsisiunčia nemokamą Valve serverį per SteamCMD (pirmą kartą apie 1 GB), tada jį paruošia. Tavo žaidimas nepaliečiamas. {{runsWhileNote}}",
     "makeTheServer": "Sukurti serverį",
     "cancel": "Atšaukti",
@@ -506,7 +506,7 @@
     "keepItRunningSmoothly": "Kad veiktų sklandžiai",
     "backUpAServerBefore": "Prieš didelius pakeitimus daryk serverio atsarginę kopiją („Būsena“, „Daryti šio serverio atsarginę kopiją“) ir laikyk kopiją kitur. „Nustatymai“, „Atsarginė kopija ir atkūrimas“ išsaugo viską iš karto.",
     "botsCostCpuOnA": "Botai naudoja procesorių: mažoje mašinoje laikyk mažiau botų arba jokių, kai niekas nežaidžia („Botai žaidžia tuščiame serveryje“).",
-    "aDailyRestartKeepsA": "Kasdienis paleidimas iš naujo palaiko ilgai veikiantį serverį gaivų („Būsena“, „Kasdienis paleidimas iš naujo“).",
+    "aDailyRestartKeepsA": "Kasdienis paleidimas iš naujo padeda ilgai veikiančiam serveriui neužstrigti ir veikti sklandžiai („Būsena“, „Kasdienis paleidimas iš naujo“).",
     "dontGiveEveryoneAdminA": "Neduok admino visiems: keli patikimi žmonės su tinkamu vaidmeniu geriau nei minia su visomis galiomis."
   },
   "whereToHost": {
@@ -566,12 +566,12 @@
     "savedPlayersDownloadFromThe": "Išsaugota. Nuo kito žemėlapio žaidėjai siųsis iš veidrodžio.",
     "turningTheMirrorOff": "Veidrodis išjungiamas…",
     "pointingTheServerAtThe": "Serveris nukreipiamas į veidrodį…",
-    "collectingTheServersCustomFiles": "Renkami serverio pasirinktiniai failai…",
+    "collectingTheServersCustomFiles": "Renkami papildomi serverio failai…",
     "checkingTheMirrorAgainstThe": "Veidrodis lyginamas su serveriu…",
     "copied": "Nukopijuota",
     "couldntCopySelectTheText": "Nepavyko nukopijuoti. Pažymėk tekstą rankiniu būdu.",
     "lonerStrikesMirror": "Loner-Strike veidrodis",
-    "forLonerStrikesOwnServers": "Loner-Strike serveriams: žaidėjai šio serverio pasirinktinius failus siunčiasi iš",
+    "forLonerStrikesOwnServers": "Loner-Strike serveriams: žaidėjai šio serverio papildomus failus siunčiasi iš",
     "onCloudflarePrepareTheFiles": ", esančio Cloudflare. Paruošk failus, įkelk juos šio Mac skriptu, tada patikrink.",
     "stopUsingTheMirror": "Nebenaudoti veidrodžio",
     "useTheMirror": "Naudoti veidrodį",
@@ -579,7 +579,7 @@
     "collecting": "Renkama…",
     "checkFastDownloads": "Tikrinti greitus atsisiuntimus",
     "uploadThemInTerminalFrom": " Įkelk juos per Terminal iš Loner-Strike repozitorijos:",
-    "theresNoCustomContentEverything": "Pasirinktinio turinio nėra: viskas čia yra su žaidimu.",
+    "theresNoCustomContentEverything": "Papildomo turinio nėra: viskas čia yra iš paties žaidimo.",
     "copy": "Kopijuoti",
     "toFix_one": "Reikia pataisyti: {{count}}",
     "toFix_few": "Reikia pataisyti: {{count}}",
@@ -587,7 +587,7 @@
     "andMore_one": "…ir dar {{count}}.",
     "andMore_few": "…ir dar {{count}}.",
     "andMore_other": "…ir dar {{count}}.",
-    "cloudflareCache": "Cloudflare podėlis: {{status}}.",
+    "cloudflareCache": "Cloudflare cache: {{status}}.",
     "ready_one": "{{count}} failas ({{mb}} MB) paruoštas, ką tik nukopijuota: {{copied}}.",
     "ready_few": "{{count}} failai ({{mb}} MB) paruošti, ką tik nukopijuota: {{copied}}.",
     "ready_other": "{{count}} failų ({{mb}} MB) paruošta, ką tik nukopijuota: {{copied}}.",
@@ -599,10 +599,10 @@
     "needsCzero_other": "Reikia Condition Zero failų {{count}} žemėlapių ({{maps}}). Veidrodyje niekada nėra pačios Valve failų, todėl CS 1.6 žaidėjai ten mato trūkstamas tekstūras.",
     "allMatch_one": "{{count}} failas atitinka serverį ir atsisiunčiamas taip, kaip tikisi žaidimas (patikrinta: {{checked}}).",
     "allMatch_few": "Visi {{count}} failai atitinka serverį ir atsisiunčiami taip, kaip tikisi žaidimas (patikrinta: {{checked}}).",
-    "allMatch_other": "Visi {{count}} failų atitinka serverį ir atsisiunčia taip, kaip tikisi žaidimas (patikrinta: {{checked}}).",
+    "allMatch_other": "Visi {{count}} failų atitinka serverį ir atsisiunčiami taip, kaip tikisi žaidimas (patikrinta: {{checked}}).",
     "allMatchExtra_one": "{{count}} failas atitinka serverį ir atsisiunčiamas taip, kaip tikisi žaidimas (patikrinta: {{checked}}, papildomų veidrodyje: {{extra}}).",
     "allMatchExtra_few": "Visi {{count}} failai atitinka serverį ir atsisiunčiami taip, kaip tikisi žaidimas (patikrinta: {{checked}}, papildomų veidrodyje: {{extra}}).",
-    "allMatchExtra_other": "Visi {{count}} failų atitinka serverį ir atsisiunčia taip, kaip tikisi žaidimas (patikrinta: {{checked}}, papildomų veidrodyje: {{extra}})."
+    "allMatchExtra_other": "Visi {{count}} failų atitinka serverį ir atsisiunčiami taip, kaip tikisi žaidimas (patikrinta: {{checked}}, papildomų veidrodyje: {{extra}})."
   },
   "wholeNumber": "{{what}}: sveikasis skaičius nuo {{min}} iki {{max}}.",
   "uptime": {
@@ -740,7 +740,7 @@
     },
     "sandbox": {
       "label": "Žaidimas savo smėlio dėžėje",
-      "why": "Žaidimo paslauga iš senesnės Loner-Strike versijos. Ji bus atnaujinta kitą kartą paleidus serverį."
+      "why": "Žaidimo servisas iš senesnės Loner-Strike versijos. Jis bus atnaujintas kitą kartą paleidus serverį."
     },
     "memory": {
       "why": "Atmintis beveik išnaudota, todėl mašina gali sulėtėti arba sustabdyti serverį. Padeda mažiau botų ar serverių šioje mašinoje arba planas su daugiau atminties."

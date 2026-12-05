@@ -1,6 +1,6 @@
 {
   "botNote": {
-    "great": "Botai tai žaidžia gerai",
+    "great": "Botai šį režimą žaidžia gerai",
     "ok": "Botai – vidutiniškai",
     "weak": "Geriausia su draugu",
     "none": "Solo, be botų"
@@ -22,7 +22,7 @@
   "botStyleNote": {
     "0": "Žaidimo standartiniai botai be pakeitimų: robotiški ir nuspėjami",
     "4": "Nauji žaidėjai: lėtai reaguoja, spray'ina ir daug prašauna",
-    "1": "Tipiškas viešas serveris: keli aštrūs žaidėjai, dauguma vidutiniai, kai kurie prasti",
+    "1": "Tipiškas viešas serveris: keli stiprūs žaidėjai, dauguma vidutiniai, kai kurie prasti",
     "8": "Visi skirtingi – nuo naujokų iki labai gerų. Nuolatinis išlaiko savo lygį",
     "9": "Draugai LAN'e: visų lygių, daug juokų, ir jie žaidžia kartu",
     "2": "Solidūs žaidėjai, žaidžiantys kaip komanda",

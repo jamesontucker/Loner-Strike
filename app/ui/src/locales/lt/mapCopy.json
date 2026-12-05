@@ -57,10 +57,10 @@
     "copyMaps_other": "Kopijuoti {{count}} žemėlapių"
   },
   "copyNote": {
-    "playersDownloadEachMapThe": "Žaidėjai atsisiunčia kiekvieną žemėlapį, kai jis žaidžiamas pirmą kartą. Didelės kolekcijos siunčiasi lėtai, nebent serveris turi greitus atsisiuntimus („Rotacija ir priedai“, „Greiti atsisiuntimai“)."
+    "playersDownloadEachMapThe": "Žaidėjai atsisiunčia kiekvieną žemėlapį, kai jis žaidžiamas pirmą kartą. Didelės kolekcijos siunčiasi lėtai, nebent serveris turi greitus atsisiuntimus („Rotacija ir kita“, „Greiti atsisiuntimai“)."
   },
   "cats": {
-    "recentlyPlayed": "Neseniai žaisti",
+    "recentlyPlayed": "Neseniai žaistieji",
     "bombDefusal": "Bombos išminavimas",
     "hostageRescue": "Įkaitų gelbėjimas",
     "jailbreak": "Jailbreak",

@@ -14,7 +14,7 @@
     "n10To20Mbps": "10–20 Mbps"
   },
   "hostingGuide": {
-    "runAServerOnA": "Serveris VPS",
+    "runAServerOnA": "Serveris nuomojamame VPS",
     "lonerStrikeCanSetUp": "Loner-Strike gali nustatyti nuolat veikiantį serverį tavo nuomojamoje Linux mašinoje. Ji prisijungia per SSH, įdiegia ten Valve serverį ir Loner-Strike ir paleidžia jį kaip servisą, kuris veikia ir išjungus tavo kompiuterį. Reikia Ubuntu arba Debian x86 (AMD ar Intel) mašinoje su viešu IPv4 adresu. Arm mašinos (Oracle Ampere, AWS Graviton, Hetzner CAX, Raspberry Pi) žaidimo serverio paleisti negali. Tas pats vadovas su kiekvieno tiekėjo žingsniais yra <a>dokumentacijoje</a>.",
     "n1ChooseAHostAnd": "1. Pasirink tiekėją ir dydį",
     "freeOracleCloudsAlwaysFree": "Nemokamai: Oracle Cloud Always Free AMD mašinos (VM.Standard.E2.1.Micro), kai Oracle turi laisvų pajėgumų, arba Oracle bandomieji kreditai. Mokamai: Hetzner, Vultr, DigitalOcean, OVH ir Linode turi mažus x86 planus. Rinkis vietą arti savo žaidėjų.",
@@ -34,7 +34,7 @@
     "newServerAndPickA": "„Naujas serveris“, tada pasirink „Linux serveris (VPS)“.",
     "addressThePublicIpUser": "Adresas: viešas IP. Naudotojas: <code>ubuntu</code> arba <code2>root</code2>.",
     "sshKeyBrowseToThe": "SSH raktas: „Naršyti“ ir pasirink privatųjį raktą – failą be .pub. Mac kompiuteryje pasirinkimo lange spausk Cmd+Shift+G ir įrašyk <code>~/.ssh</code>.",
-    "checkTheServerItShows": "„Patikrinti mašiną“. Rodomas mašinos nuspaudas ir ar jis sutampa su tavo kompiuterio known_hosts. Naujos mašinos atveju palygink jį su tuo, ką tiekėjo interneto konsolėje rodo <code>ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub</code>.",
+    "checkTheServerItShows": "„Patikrinti mašiną“. Rodomas mašinos kontrolinis kodas ir ar jis sutampa su tavo kompiuterio known_hosts. Naujos mašinos atveju palygink jį su tuo, ką tiekėjo interneto konsolėje rodo <code>ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub</code>.",
     "pickANameTheGame": "Pasirink pavadinimą, žaidimą ir „Paruošti kaip“: „Mano žaidimas“ arba „Pradėti nuo nulio“.",
     "whoCanJoinListedOn": "Kas gali prisijungti: „Steam sąraše“ rodo jį serverių naršyklėje; „Visi, turintys adresą“ – jo nerodo. Prisijungimo slaptažodis bet kuriuo atveju neįleidžia nepažįstamųjų.",
     "makeTheServer": "Sukurk serverį.",
@@ -78,7 +78,7 @@
     "theKeyHasAPassphrase": "Raktas turi slaptafrazę",
     "notSupportedYetMakeA": "Kol kas nepalaikoma. Sukurk raktą be jos ir pridėk jo .pub eilutę į ~/.ssh/authorized_keys mašinoje.",
     "theServersIdentityHasChanged": "Serverio tapatybė pasikeitė",
-    "ifYouRebuiltTheMachine": "Jei mašiną sukūrei iš naujo, paleisk ssh-keygen -R su jos adresu, tada ištrink šį serverį Loner-Strike programoje ir sukurk jį iš naujo per „Naujas serveris“. Kitu atveju nesijunk: kažkas gali perimti ryšį.",
+    "ifYouRebuiltTheMachine": "Jei mašiną sukūrei iš naujo, paleisk ssh-keygen -R su jos adresu, tada ištrink šį serverį Loner-Strike programoje ir sukurk jį iš naujo mygtuku „Naujas serveris“. Kitu atveju nesijunk: kažkas gali perimti ryšį.",
     "theMachineIsAarch64": "Mašina yra aarch64",
     "itsAnArmMachineMake": "Tai Arm mašina. Sukurk x86 (AMD ar Intel) mašiną.",
     "setupStoppedPartWay": "Sąranka sustojo pusiaukelėje",

@@ -15,7 +15,7 @@
     "title": "Komandos žaidime",
     "ready": "pasiruošimas pradėti (/notready jį atšaukia)",
     "score": "dabartinis rezultatas",
-    "pause": "kapitonai ir adminai; pauzė prasideda kitame užšalimo laike",
+    "pause": "kapitonai ir adminai; pauzė prasideda per kitą užšalimo laiką",
     "start": "adminai: pradėti nelaukiant visų",
     "restart": "adminai: mačas iš naujo nuo 0 - 0",
     "warmup": "adminai: sustabdyti mačą"
@@ -48,12 +48,12 @@
   "notRunningServer": "Serveris neveikia arba mačo režimas dar neatsakė.",
   "now": "Dabar",
   "off": {
-    "text": "Mačo režimas neįjungtas. Perjunk į jį, kai tavo žaidėjai bus serveryje; visi apšils, kol parašys /ready."
+    "text": "Mačo režimas neįjungtas. Perjunk į jį, kai tavo žaidėjai bus serveryje; visi žais apšilimą, kol parašys /ready."
   },
-  "openMods": "Atidaryti „Modai“",
+  "openMods": "Atidaryti skiltį „Modai“",
   "overtime": "Pratęsimas",
   "pause": "Pauzė",
-  "pauseAtFreeze": "Pauzė prasidės kitame užšalimo laike",
+  "pauseAtFreeze": "Pauzė prasidės per kitą užšalimo laiką",
   "pauseCalled": "Paskelbta pauzė",
   "pauseEnd": "Baigti pauzę",
   "pauseEnded": "Pauzė baigta",
@@ -61,7 +61,7 @@
   "pauseLeft_few": "Liko {{count}} sekundės, kol kas nors galės ją baigti",
   "pauseLeft_other": "Liko {{count}} sekundžių, kol kas nors galės ją baigti",
   "pausing": "Stabdoma…",
-  "pickingSides": "Renkamasi pusės",
+  "pickingSides": "Renkamos pusės",
   "restart": {
     "ask": "Pradėti mačą iš naujo nuo 0 - 0?",
     "knife": "Peilių raundą iš naujo",
@@ -83,7 +83,7 @@
     "pauses": "Pauzės komandai",
     "pausesNote": "Kiek taktinių pauzių kapitonas gali paskelbti per vieną mačą. Adminai gali skelbti pauzę visada.",
     "playersNote": "Abi komandos kartu. Įjungus botus, mačas prasideda, kai visi žaidžiantieji pasiruošę (botai pasiruošę visada), iki tiek žaidėjų.",
-    "playersToStart": "Žaidėjų pradžiai",
+    "playersToStart": "Žaidėjų mačui pradėti",
     "saving": "Saugomi mačo nustatymai…",
     "title": "Mačo nustatymai",
     "mr15": "MR15, 30 raundų",

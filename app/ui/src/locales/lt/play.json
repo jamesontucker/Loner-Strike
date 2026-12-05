@@ -43,9 +43,9 @@
   "start": {
     "title": "Pradėti žaidimą",
     "openOnComputer": "Žaidimas {{game}} atidarytas kompiuteryje. Pradėk žaidimą jo meniu „New Game“ arba uždaryk jį ir pradėk žaidimą čia.",
-    "openNotHosting": "Žaidimas {{game}} atidarytas, bet žaidimo nehostina. Pasirink viską čia, ir Loner-Strike paleis jį iš naujo tavo žaidime, arba pradėk žaidimą jo meniu „New Game“.",
+    "openNotHosting": "Žaidimas {{game}} atidarytas, bet žaidimo nehostina. Pasirink viską čia, ir Loner-Strike jį paleis iš naujo jau su tavo žaidimu, arba pradėk žaidimą jo meniu „New Game“.",
     "intro": "Pasirink režimą, žemėlapį ir botus. Loner-Strike paleis žaidimą ir savaime prisijungs.",
-    "openMods": "Atidaryti „Modai“",
+    "openMods": "Atidaryti skiltį „Modai“",
     "stuck": "Vis dar neprisijungia? Pataisyk skiltyje „Modai“.",
     "fineTune": "Patobulink skiltyse „<bots>Botai</bots>“, „<rules>Taisyklės</rules>“ arba „<addons>Priedai</addons>“ ir keisk bet ką vėliau čia arba žaidime su F3.",
     "or": "Arba",

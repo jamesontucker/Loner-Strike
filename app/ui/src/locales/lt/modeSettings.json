@@ -49,13 +49,13 @@
     "options": {
       "0": "Originalus",
       "1": "Naujokų lobis",
-      "2": "Pub serveris",
+      "2": "Viešas serveris",
       "3": "Mišrus lobis",
-      "4": "LAN party",
-      "5": "Matchmaking",
+      "4": "LAN vakarėlis",
+      "5": "Matchmakingas",
       "6": "Veteranai",
       "7": "Senbuviai",
-      "8": "Tryhardai",
+      "8": "Visiškai susikaupę",
       "9": "Dievai",
       "10": "Čiteriai"
     }
@@ -358,8 +358,8 @@
     "options": {
       "0": "Išj.",
       "1": "Retkarčiais",
-      "2": "Normalus",
-      "3": "Plepūs"
+      "2": "Normaliai",
+      "3": "Dažnai"
     }
   },
   "gm_botchat_humans": {
@@ -455,7 +455,7 @@
     "name": "Pasveikinimo ekranas",
     "options": {
       "0": "Kartą per sesiją",
-      "1": "Kiekvienas žemėlapis",
+      "1": "Kiekvieną žemėlapį",
       "2": "Išj."
     }
   },
@@ -499,7 +499,7 @@
     }
   },
   "wc3_ult_cooldown": {
-    "name": "Ultimate atsikrovimas",
+    "name": "Ultimate atvėsimas",
     "options": {
       "0": "Trumpas",
       "1": "Normalus",
@@ -571,7 +571,7 @@
     }
   },
   "pbmoves_enabled": {
-    "name": "Sprintas (dešinys pelės)",
+    "name": "Sprintas (dešinysis pelės klavišas)",
     "options": {
       "0": "Įj.",
       "1": "Išj."
@@ -928,7 +928,7 @@
     }
   },
   "gm_jb_special_max": {
-    "name": "Specialios dienos žemėlapyje",
+    "name": "Specialių dienų žemėlapiui",
     "options": {
       "0": "1",
       "1": "2",
@@ -1078,14 +1078,14 @@
     }
   },
   "bot_walk": {
-    "name": "Botai tik eina",
+    "name": "Botai nebėga",
     "options": {
       "0": "Išj.",
       "1": "Įj."
     }
   },
   "bot_allow_rogues": {
-    "name": "Savavaliai botai",
+    "name": "Savavališki botai",
     "options": {
       "0": "Keli",
       "1": "Nėra"
@@ -1160,7 +1160,7 @@
     }
   },
   "mp_limitteams": {
-    "name": "Didž. komandų skirtumas",
+    "name": "Maks. komandų skirtumas",
     "options": {
       "0": "2 žaidėjai",
       "1": "1 žaidėjas",
@@ -1401,7 +1401,7 @@
   "gg_kills_botmod": {
     "name": "Botų killai skaičiuojami",
     "options": {
-      "0": "Pilnai",
+      "0": "Visi",
       "1": "Perpus"
     }
   },

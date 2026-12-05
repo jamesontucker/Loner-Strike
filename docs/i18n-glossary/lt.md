@@ -39,7 +39,9 @@ Lithuanian (žemėlapis, nustatymai, įdiegti, atsisiųsti), not purist inventio
   „<TabLink>Būsena</TabLink>“ (quotes outside the tag), mygtuku „Išsaugoti“, „Nustatymai >
   Programa“ (written `&gt;` in markup texts). The noun in front takes the case, the quoted name
   stays in the nominative. Game and OS menu labels stay English in quotes („Options“, „Find
-  Servers“, „Allow“): CS 1.6 has no Lithuanian UI.
+  Servers“, „Allow“): CS 1.6, macOS and iOS have no Lithuanian UI, so their labels stay as those
+  systems show them („System Settings“ > „Network“ > „Firewall“, <b>Share</b>, <b>Add to Home Screen</b>);
+  Windows and Android labels are written in Lithuanian.
 - **Inserted names are never declined** ({{name}} {{map}} {{game}} {{mode}} {{server}}, %s):
   put a noun in front that takes the case ("žemėlapyje {{map}}", "serveriui {{name}}", "režimo
   {{mode}}", "žaidimui {{game}}") or use the colon form ("Pašalinta: {{name}}", "Užbaninti
@@ -141,7 +143,7 @@ names, bot command examples (go b, rush a: the bots' parser reads English).
 | rock the vote / nominate | rock the vote (rtv) / nominuoti | map vote = žemėlapio balsavimas |
 | scrim / captain / tactical pause | scrimas / kapitonas / taktinė pauzė | |
 | ready / LIVE | pasiruošimas (avoid gendered "pasiruošęs"); LIVE kept | |
-| nav / navigation mesh | nav failas / navigacijos tinklas | never bare "nav"; nav area = zona |
+| nav / navigation mesh | nav failas / navigacijos tinklas | bare "nav" only in the nav tools (navfix, toolsCommon), where players say it; elsewhere "nav failas"; nav area = zona |
 | waypoints | waypointai | other bot programs' path files |
 | hint (bot / map) | užuomina | camp spot = kempinimo vieta, sniper spot = snaiperio vieta |
 
@@ -288,8 +290,8 @@ Kept English, and why:
 | Round (math) / round (CS) | Apvalinti / raundas |
 | Volume (sound) / volume (zone) | Garsumas / zona (Trigger Volume = Trigerio zona) |
 | Pitch (sound) / pitch (rotation) | Tonas / Posvyris (yaw Posūkis, roll Pokrypis) |
-| Dot (product) | Skaliarinė sandauga |
-| Clear | Išvalyti |
+| Dot / Cross (product) | Skaliarinė sandauga / Vektorinė sandauga (also as output labels) |
+| Clear | Išvalyti (Clear Timer = Atšaukti laikmatį) |
 | Normal (vector) | Normalė |
 | Times (multiplier) | Daugiklis |
 | projectile / trigger / sound loop / decal | sviedinys / trigeris / garso ciklas / decal |
@@ -309,6 +311,34 @@ title goes in „…“ with "mazgas" in front taking the case: „naudok mazgą
 
 | English | Lithuanian |
 |---|---|
+| built-in / embedded (in a map) | integruotas (never „įtaisytas“) / įterptas |
+| custom files / content (beyond the stock game) | papildomi failai / papildomas turinys; custom creatures = savos būtybės (never „pasirinktinis“) |
+| read only | tik skaitymui (never „tik skaityti“) |
+| cache | laikinieji failai (cache); Cloudflare cache stays „cache“ |
+| snap (to grid / floor) | prilipdyti prie tinklelio / grindų, busy „Prilipdoma…“ (never „prilyginti“); snap to whole units = suapvalinti iki sveikų vienetų |
+| Play (playback, animation, replay) / play a sound or music | Leisti / Groti |
+| Resume / Maximize | Tęsti (never „pratęsti“) / Išdidinti |
+| Show in Finder / Explorer | Rodyti per Finder / Rodyti per Explorer |
+| Tops / Bottoms (align) | Viršai / Apačios („viršūnės“ are vertices) |
+| prop (model entity) | propas, pl. propai (never „rekvizitas“) |
+| Mystery box | Paslaptinga dėžė |
+| alltalk | alltalk (Set All Talk = Nustatyti alltalk) |
+| Max (label) | Maks. (with the period), Max distance = Maks. atstumas |
+| Solid (prop setting) | Blokuoja |
+| Tracer / Play Radio / Loop Sound / Play Sound on Entity | Trasuojanti kulka / Paleisti radijo frazę / Groti garsą ciklu / Groti garsą iš esybės |
+| "(wins over / overrides X)" in pin labels | „(vietoj X)“; "separate pins win" = „atskiros jungtys turi pirmenybę“ |
+| Stream (sound channel) | Srautinis („Srautas“ is the flow pin type) |
+| loot (bot phase / goal) | Grobio rinkimas / Surinkti grobį |
+| "is down" (Last Stand, BR) | parkrito (HUD: PARKRITAI / PARKRITO) |
+| during freeze time | užšalimo metu / per kitą užšalimo laiką (never „laike“) |
+| template (plugins too) | ruošinys (šablonas is only preset) |
+| Test run passed / failed | Bandomasis paleidimas sėkmingas / nepavyko; results Pavyko / Nepavyko |
+| orphaned (wires, settings) | laidas be jungties / nebenaudojamas nustatymas |
+| "feeds" (data into a pin) | perduoda reikšmes / gauna reikšmes (never „maitina“) |
+| numbers before a noun with no plural key | number after the noun: „Raundas {{round}}“, „Eilutė {{line}}“, „per bangą %d“ |
+| percent | space before %: „25 %“, „{{pct}} %“ |
+| "Something went wrong" | Kažkas nutiko ne taip |
+| quoted page / tool / folder name after a verb or preposition | noun in front: „Atidaryti skiltį „Modai““, „įrankį „Callout'ai““, „aplanke „Mano pluginai““, „Loner-Strike Discord serveryje“, „Cloudflare skydelyje“ |
 | Loner-Strike as a subject | feminine (programa): „Loner-Strike atidaryta“, „Loner-Strike šalinama“; prefer „programa Loner-Strike“ when a case is needed |
 | filter / list labels (Hidden, Downloaded, Recently played) | definite forms „Paslėptieji“, „Atsisiųstieji“, „Neseniai žaistieji“: the plain plural participle (paslėpti, žaisti) reads as an infinitive |
 | half-participles for the user (norėdamas, naudodamasis, pradėdamas, laikydamas, pasirinkęs) | never: „kad …“, „pradedant“, „kol laikai“, impersonal „įrašius status“ |
@@ -320,7 +350,7 @@ title goes in „…“ with "mazgas" in front taking the case: „naudok mazgą
 | Option labels (Rules page and GMS_*_V) | Fiksuotas / Užpildyti serverį / Kiekvienam žmogui; Minimalus / Radijas; Nėra; Pašalinti; Balsuoja žaidėjai / Kitas sąraše / Atsitiktinis iš sąrašo; Draugiškas / Normalus / Toksiškas; Slaptas / Mišrus / Rage; Retai / Savaip / Dažniausiai / Visada |
 | Setting names | Botai gali būti grubūs, Apsauga po spawno, Pasveikinimo ekranas, Botai tau atsako, Čiteriai, Kaip akivaizdžiai |
 | Who can join options | Visi, turintys adresą / Steam sąraše / Loner-Strike serverių sąraše |
-| server tabs | Apžvalga, Kas gali prisijungti, Būsena, Stebėtojai ir demo, Svetainė, atsisiuntimai ir Discord, Bendras valdymas, Rotacija ir priedai; Security and health = Sauga ir būsena |
+| server tabs | Apžvalga, Kas gali prisijungti, Būsena, Stebėtojai ir demo, Svetainė, atsisiuntimai ir Discord, Bendras valdymas, Rotacija ir kita (Priedai is only Add-ons); Security and health = Sauga ir būsena |
 | Wipe and rebuild / Start fresh / My game (set up like) | Išvalyti ir sukurti iš naujo / Pradėti nuo nulio / Mano žaidimas |
 | Jailbreak: prisoners / guards / warden | kaliniai / sargybiniai / prižiūrėtojas |
 | claim / unclaim (Loner-Strike roles) | užregistruoti / išregistruoti; application = paraiška; supporter = rėmėjas |
@@ -329,7 +359,7 @@ title goes in „…“ with "mazgas" in front taking the case: „naudok mazgą
 | mute / unmute | nutildyti / atšaukti nutildymą |
 | VIP perks / reserved slot / spawn gear / chat tag | VIP privalumai / rezervuota vieta / ekipuotė po spawno / čato žyma |
 | abilities | gebėjimai: kabliukas, dvigubas šuolis, respawnas, noclip, Dievo režimas, išsaugoti ir teleportuotis |
-| machine (VPS) / provider / fingerprint / service | mašina / tiekėjas / nuspaudas / servisas |
+| machine (VPS) / provider / fingerprint (SSH) / service | mašina / tiekėjas / kontrolinis kodas / servisas (never "paslauga") |
 | fast downloads | greiti atsisiuntimai |
 | HLTV delay / broadcast / spectator password | delsa / transliacija / stebėtojų slaptažodis |
 | overview (radar picture) | apžvalga („Apžvalga (radaras)“) |

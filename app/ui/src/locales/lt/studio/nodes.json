@@ -59,7 +59,7 @@
     "event~player_killed": {
       "title": "Žaidėjas nužudytas",
       "help": "Suveikia, kai žaidėjas miršta. Užpuolikas – niekas, jei žudė pasaulis (kritimas, bomba).",
-      "more": "Suveikia kartą kiekvienai mirčiai. Užpuolikas – niekas, jei žudė pasaulis (kritimas, bomba, trigger_hurt); prieš ką nors duodamas užpuolikui, patikrink mazgu „Ar galiojantis“.",
+      "more": "Suveikia kartą kiekvienai mirčiai. Užpuolikas – niekas, jei žudė pasaulis (kritimas, bomba, trigger_hurt); prieš duodant užpuolikui ką nors, patikrink jį mazgu „Ar galiojantis“.",
       "example": "Mazgas „Žaidėjas nužudytas“ išveda savo duomenis į serverio konsolę.",
       "out": {
         "then": {
@@ -99,7 +99,7 @@
         },
         "weapon_kind": {
           "label": "Ginklo rūšis",
-          "help": "Ginklo rūšis: ginklas (ak47, awp, knife...)."
+          "help": "Ginklo rūšis: ginklas (ak47, awp, knife…)."
         }
       }
     },
@@ -348,7 +348,7 @@
     },
     "comp~on_wave_spawn": {
       "title": "Bangos priešas atsiranda",
-      "help": "Bangos spawneris tuoj įves vieną priešą. Spawneris – tai bangos spawneris, ne priešas (jis dar nesukurtas): norėdamas veikti jo priešus, naudok mazgą „Kiekvienai būtybei“ (akimirką vėliau) arba „Būtybė nužudyta“.",
+      "help": "Bangos spawneris tuoj išleis vieną priešą. Spawneris – tai bangos spawneris, ne priešas (jo dar nėra): kad ką nors darytum su jo priešais, naudok mazgą „Kiekvienai būtybei“ (akimirką vėliau) arba „Būtybė nužudyta“.",
       "example": "Mazgas „Bangos priešas atsiranda“ išveda savo duomenis į serverio konsolę.",
       "out": {
         "then": {
@@ -756,7 +756,7 @@
     },
     "math~random": {
       "title": "Atsitiktinis skaičius",
-      "help": "Atsitiktinis skaičius nuo „Min“ iki „Maks“ (sveikasis, nebent įjungtos „Trupmenos“).",
+      "help": "Atsitiktinis skaičius nuo „Min“ iki „Maks.“ (sveikasis, nebent įjungtos „Trupmenos“).",
       "example": "Kai prasideda raundas, mazgas „Atsitiktinis skaičius“ nuskaitomas ir išvedamas į serverio konsolę.",
       "in": {
         "min": {
@@ -764,8 +764,8 @@
           "help": "Min: skaičius. Palik tuščią, kad būtų naudojamas nustatymas."
         },
         "max": {
-          "label": "Maks",
-          "help": "Maks: skaičius. Palik tuščią, kad būtų naudojamas nustatymas."
+          "label": "Maks.",
+          "help": "Maks.: skaičius. Palik tuščią, kad būtų naudojamas nustatymas."
         }
       },
       "out": {
@@ -780,7 +780,7 @@
           "help": "Skaičius nuo -100000 iki 100000. Jei į to paties pavadinimo jungtį įeina laidas, naudojamas jis."
         },
         "max": {
-          "label": "Maks",
+          "label": "Maks.",
           "help": "Skaičius nuo -100000 iki 100000. Jei į to paties pavadinimo jungtį įeina laidas, naudojamas jis."
         },
         "frac": {
@@ -1131,7 +1131,7 @@
     },
     "player~give_weapon": {
       "title": "Duoti ginklą",
-      "help": "Duoda gyvam žaidėjui ginklą ir atsargines kulkas. Nieko nedaro mirusiam žaidėjui ar tam, kuris tą ginklą jau turi (derintuvas tai pažymi). Ginklo pavadinimą galima prijungti laidu (pavyzdžiui, iš duomenų lentelės): ak47, deagle, knife...",
+      "help": "Duoda gyvam žaidėjui ginklą ir atsargines kulkas. Nieko nedaro mirusiam žaidėjui ar tam, kuris tą ginklą jau turi (derintuvas tai pažymi). Ginklo pavadinimą galima prijungti laidu (pavyzdžiui, iš duomenų lentelės): ak47, deagle, knife…",
       "more": "Duoda ginklą su atsarginiais šoviniais. Žaidėjas, kuris toje vietoje jau turi ginklą, gauna jį taip pat; švariam rinkiniui pirma naudok „Atimti ginklus“.",
       "example": "Kai žaidėjas atsispawnina, paleidžiamas mazgas „Duoti ginklą“.",
       "in": {
@@ -1496,7 +1496,7 @@
     },
     "comp~create": {
       "title": "Sukurti komponentą",
-      "help": "Sukuria komponentą prie esybės (prijungtos prie „Prie esybės“ arba turinčios šį pavadinimą) su raktais, pvz., radius=160 capture_secs=8. Jei vieta užimta (Unreal Spawn Collision Handling): Visada spawninti, ignoruoti susidūrimus (Unreal Always Spawn: gali įstrigti); Bandyti artimą vietą, bet visada spawninti (Adjust If Possible But Always Spawn); Bandyti artimą vietą, nespawninti, jei vis dar užimta (Adjust If Possible But Don't Spawn If Colliding); Nespawninti, jei užimta (Do Not Spawn); arba Bandyti kas N sekundžių iki M kartų (0: kol atsilaisvins). Artima reiškia ne toliau nei „Didž. atstumas artimai vietai“; „Perkelta“ parodo, kad buvo perkelta. Išvestys: „Tada“ tęsia iškart; „Atspawninta“, kai objektas atsiranda, „Nepavyko“, kai pasiduodama (dėl kartojimo jos gali ateiti vėliau); „Esybė“, „Pavyko“, „Perkelta“ ir „Nesėkmės priežastis“ (užimta, baigėsi esybių vietos, pasiektas limitas, trūksta failo, išnaudoti bandymai, bloga įvestis) leidžia išbandyti atsarginį variantą, pavyzdžiui, kitą vietą. Kur: „Prie esybės“ (jos vieta, paslinkta per „Vietinis poslinkis“ pagal jos pačios kryptis pirmyn, dešinėn ir aukštyn; žiūri ten pat, kur esybė, jei įjungta „Žiūrėti kaip „Prie esybės““, pasukta per „Pasukimo poslinkis“) arba „Pozicijoje“. „Pasukimas (posvyris, posūkis, pokrypis)“ tiesiogiai nustato žiūrėjimo kryptį (be „Greičio vektorius“ ir „Mastelis“: komponentas yra zona).",
+      "help": "Sukuria komponentą prie esybės (prijungtos prie „Prie esybės“ arba turinčios šį pavadinimą) su raktais, pvz., radius=160 capture_secs=8. Jei vieta užimta (Unreal Spawn Collision Handling): Visada spawninti, ignoruoti susidūrimus (Unreal Always Spawn: gali įstrigti); Bandyti artimą vietą, bet visada spawninti (Adjust If Possible But Always Spawn); Bandyti artimą vietą, nespawninti, jei vis dar užimta (Adjust If Possible But Don't Spawn If Colliding); Nespawninti, jei užimta (Do Not Spawn); arba Bandyti kas N sekundžių iki M kartų (0: kol atsilaisvins). Artima reiškia ne toliau nei „Maks. atstumas iki artimos vietos“; „Perkelta“ parodo, kad buvo perkelta. Išvestys: „Tada“ tęsia iškart; „Atspawninta“, kai objektas atsiranda, „Nepavyko“, kai pasiduodama (dėl kartojimo jos gali ateiti vėliau); „Esybė“, „Pavyko“, „Perkelta“ ir „Nesėkmės priežastis“ (užimta, baigėsi esybių vietos, pasiektas limitas, trūksta failo, išnaudoti bandymai, bloga įvestis) leidžia išbandyti atsarginį variantą, pavyzdžiui, kitą vietą. Kur: „Prie esybės“ (jos vieta, paslinkta per „Vietinis poslinkis“ pagal jos pačios kryptis pirmyn, dešinėn ir aukštyn; žiūri ten pat, kur esybė, jei įjungta „Žiūrėti ta pačia kryptimi kaip esybė“, pasukta per „Pasukimo poslinkis“) arba „Pozicijoje“. „Pasukimas (posvyris, posūkis, pokrypis)“ tiesiogiai nustato žiūrėjimo kryptį (be „Greičio vektorius“ ir „Mastelis“: komponentas yra zona).",
       "risk": "Kiekvienas komponentas yra esybė; pašalink tuos, kurių nebereikia.",
       "example": "Kai prasideda raundas, paleidžiamas mazgas „Sukurti komponentą“ ir išvedamas jo rezultatas.",
       "in": {
@@ -1550,7 +1550,7 @@
         },
         "reason": {
           "label": "Nesėkmės priežastis",
-          "help": "Nesėkmės priežastis: kodėl nepavyko atspawninti (none, blocked, out of entity slots...)."
+          "help": "Nesėkmės priežastis: kodėl nepavyko atspawninti (none, blocked, out of entity slots…)."
         }
       },
       "params": {
@@ -1573,7 +1573,7 @@
             "ls_shop": "Parduotuvė (prekystalis, items=Name|price|give|what;...)",
             "ls_perk_machine": "Perkų automatas",
             "ls_upgrade_bench": "Tobulinimo stalas",
-            "ls_mystery_box": "Paslapties dėžė",
+            "ls_mystery_box": "Paslaptinga dėžė",
             "ls_npc": "NPC (model=barney name=... behavior=stand)",
             "ls_interactable": "Interaktyvus objektas (prompt=... once=1)"
           }
@@ -1598,7 +1598,7 @@
           }
         },
         "max_dist": {
-          "label": "Didž. atstumas artimai vietai",
+          "label": "Maks. atstumas iki artimos vietos",
           "help": "Skaičius nuo 16 iki 1024."
         },
         "retry_every": {
@@ -1610,7 +1610,7 @@
           "help": "Skaičius nuo 0 iki 1000."
         },
         "copy_rot": {
-          "label": "Žiūrėti kaip „Prie esybės“",
+          "label": "Žiūrėti ta pačia kryptimi kaip esybė",
           "help": "Įjungta arba išjungta."
         }
       }
@@ -2004,7 +2004,7 @@
     },
     "creature~spawn": {
       "title": "Atspawninti būtybę",
-      "help": "Sukuria šio tipo būtybę prie esybės (prijungtos prie „Prie esybės“ arba turinčios šį pavadinimą). Reikia Loner-Strike botų smegenų su būtybėmis (jei jų nėra, derintuvas tai praneša). Jei vieta užimta (Unreal Spawn Collision Handling): Visada spawninti, ignoruoti susidūrimus (Unreal Always Spawn: gali įstrigti); Bandyti artimą vietą, bet visada spawninti (Adjust If Possible But Always Spawn); Bandyti artimą vietą, nespawninti, jei vis dar užimta (Adjust If Possible But Don't Spawn If Colliding); Nespawninti, jei užimta (Do Not Spawn); arba Bandyti kas N sekundžių iki M kartų (0: kol atsilaisvins). Artima reiškia ne toliau nei „Didž. atstumas artimai vietai“; „Perkelta“ parodo, kad buvo perkelta. Išvestys: „Tada“ tęsia iškart; „Atspawninta“, kai objektas atsiranda, „Nepavyko“, kai pasiduodama (dėl kartojimo jos gali ateiti vėliau); „Esybė“, „Pavyko“, „Perkelta“ ir „Nesėkmės priežastis“ (užimta, baigėsi esybių vietos, pasiektas limitas, trūksta failo, išnaudoti bandymai, bloga įvestis) leidžia išbandyti atsarginį variantą, pavyzdžiui, kitą vietą. Kur: „Prie esybės“ (jos vieta, paslinkta per „Vietinis poslinkis“ pagal jos pačios kryptis pirmyn, dešinėn ir aukštyn; žiūri ten pat, kur esybė, jei įjungta „Žiūrėti kaip „Prie esybės““, pasukta per „Pasukimo poslinkis“) arba „Pozicijoje“. „Pasukimas (posvyris, posūkis, pokrypis)“ tiesiogiai nustato žiūrėjimo kryptį; „Greičio vektorius“ ją pajudina (nejudantis objektas tada krenta ir slysta); „Mastelis“ keičia modelių ir spraitų dydį.",
+      "help": "Sukuria šio tipo būtybę prie esybės (prijungtos prie „Prie esybės“ arba turinčios šį pavadinimą). Reikia Loner-Strike botų smegenų su būtybėmis (jei jų nėra, derintuvas tai praneša). Jei vieta užimta (Unreal Spawn Collision Handling): Visada spawninti, ignoruoti susidūrimus (Unreal Always Spawn: gali įstrigti); Bandyti artimą vietą, bet visada spawninti (Adjust If Possible But Always Spawn); Bandyti artimą vietą, nespawninti, jei vis dar užimta (Adjust If Possible But Don't Spawn If Colliding); Nespawninti, jei užimta (Do Not Spawn); arba Bandyti kas N sekundžių iki M kartų (0: kol atsilaisvins). Artima reiškia ne toliau nei „Maks. atstumas iki artimos vietos“; „Perkelta“ parodo, kad buvo perkelta. Išvestys: „Tada“ tęsia iškart; „Atspawninta“, kai objektas atsiranda, „Nepavyko“, kai pasiduodama (dėl kartojimo jos gali ateiti vėliau); „Esybė“, „Pavyko“, „Perkelta“ ir „Nesėkmės priežastis“ (užimta, baigėsi esybių vietos, pasiektas limitas, trūksta failo, išnaudoti bandymai, bloga įvestis) leidžia išbandyti atsarginį variantą, pavyzdžiui, kitą vietą. Kur: „Prie esybės“ (jos vieta, paslinkta per „Vietinis poslinkis“ pagal jos pačios kryptis pirmyn, dešinėn ir aukštyn; žiūri ten pat, kur esybė, jei įjungta „Žiūrėti ta pačia kryptimi kaip esybė“, pasukta per „Pasukimo poslinkis“) arba „Pozicijoje“. „Pasukimas (posvyris, posūkis, pokrypis)“ tiesiogiai nustato žiūrėjimo kryptį; „Greičio vektorius“ ją pajudina (nejudantis objektas tada krenta ir slysta); „Mastelis“ keičia modelių ir spraitų dydį.",
       "example": "Kai prasideda raundas, paleidžiamas mazgas „Atspawninti būtybę“ ir išvedamas jo rezultatas.",
       "in": {
         "exec": {
@@ -2073,7 +2073,7 @@
         },
         "reason": {
           "label": "Nesėkmės priežastis",
-          "help": "Nesėkmės priežastis: kodėl nepavyko atspawninti (none, blocked, out of entity slots...)."
+          "help": "Nesėkmės priežastis: kodėl nepavyko atspawninti (none, blocked, out of entity slots…)."
         }
       },
       "params": {
@@ -2115,7 +2115,7 @@
           }
         },
         "max_dist": {
-          "label": "Didž. atstumas artimai vietai",
+          "label": "Maks. atstumas iki artimos vietos",
           "help": "Skaičius nuo 16 iki 1024."
         },
         "retry_every": {
@@ -2127,7 +2127,7 @@
           "help": "Skaičius nuo 0 iki 1000."
         },
         "copy_rot": {
-          "label": "Žiūrėti kaip „Prie esybės“",
+          "label": "Žiūrėti ta pačia kryptimi kaip esybė",
           "help": "Įjungta arba išjungta."
         },
         "scale": {
@@ -2139,7 +2139,7 @@
     "event~player_hurt": {
       "title": "Žaidėjas sužeistas",
       "help": "Suveikia, kai žaidėjas gauna žalos, su atimtų gyvybių kiekiu (užblokuota žala neskaičiuojama). „Pataikymo pozicija“: kur pataikė kulka ar peilis (kitaip – aukos vidurys); „Kryptis“: kuria kryptimi ėjo smūgis (nuo užpuoliko). Kur jie buvo, sužinosi mazgu „Gauti transformaciją“ aukai ar užpuolikui.",
-      "more": "Suveikia jau padarius žalą, su tuo, kas iš tiesų atimta: nieko, jei užblokuota, mažiau, jei dalį sugėrė šarvai. Norėdamas pakeisti žalą prieš jai pasiekiant taikinį, naudok „Žaidėjas tuoj bus sužeistas“.",
+      "more": "Suveikia jau padarius žalą, su tuo, kas iš tiesų atimta: nieko, jei užblokuota, mažiau, jei dalį sugėrė šarvai. Kad pakeistum žalą, kol ji dar nepadaryta, naudok „Žaidėjas tuoj bus sužeistas“.",
       "cost": "Suveikia per kiekvieną pataikymą, susišaudyme dažnai daug kartų per sekundę. Po jo dėk kuo mažiau.",
       "example": "Mazgas „Žaidėjas sužeistas“ išveda savo duomenis į serverio konsolę.",
       "out": {
@@ -2184,7 +2184,7 @@
         },
         "zone": {
           "label": "Pataikymo zona",
-          "help": "Pataikymo zona: kur pataikyta (head, chest, stomach...)."
+          "help": "Pataikymo zona: kur pataikyta (head, chest, stomach…)."
         }
       }
     },
@@ -2274,7 +2274,7 @@
     },
     "func~call": {
       "title": "Iškviesti funkciją",
-      "help": "Paleidžia funkciją, perduodama jai „Žaidėjas“ ir „Skaičius“, tada tęsia.",
+      "help": "Paleidžia funkciją, ir perduoda jai „Žaidėjas“ bei „Skaičius“, tada tęsia.",
       "in": {
         "exec": {
           "help": "Paleidžia šį mazgą."
@@ -2320,15 +2320,15 @@
         },
         "who": {
           "label": "Kas",
-          "help": "Kurie žaidėjai, kaip įtaisytasis išvardijimas „Kas“ (prijunk kintamąjį arba „Pasirinkti“). Neprijungta: nustatymas „Kas“."
+          "help": "Kurie žaidėjai, kaip integruotasis išvardijimas „Kas“ (prijunk kintamąjį arba „Pasirinkti“). Neprijungta: nustatymas „Kas“."
         },
         "team": {
-          "label": "Komanda (svarbiau už „Kas“)",
+          "label": "Komanda (vietoj „Kas“)",
           "help": "Tik šios komandos žaidėjai (prisijungę, gyvi ar ne). Prijungta nusprendžia vietoj „Kas“."
         },
         "only": {
           "label": "Tik šie",
-          "help": "Eiti per šiuos žaidėjus vietoj paieškos (iš „Žaidėjai spindulyje“, kintamojo...). Išėję žaidėjai praleidžiami."
+          "help": "Eiti per šiuos žaidėjus vietoj paieškos (iš „Žaidėjai spindulyje“, kintamojo…). Išėję žaidėjai praleidžiami."
         }
       },
       "out": {
@@ -2432,10 +2432,10 @@
         },
         "who": {
           "label": "Kas",
-          "help": "Kurie žaidėjai, kaip įtaisytasis išvardijimas „Kas“ (prijunk kintamąjį arba „Pasirinkti“). Neprijungta: nustatymas „Kas“."
+          "help": "Kurie žaidėjai, kaip integruotasis išvardijimas „Kas“ (prijunk kintamąjį arba „Pasirinkti“). Neprijungta: nustatymas „Kas“."
         },
         "team": {
-          "label": "Komanda (svarbiau už „Kas“)",
+          "label": "Komanda (vietoj „Kas“)",
           "help": "Tik šios komandos žaidėjai. Prijungta nusprendžia vietoj „Kas“."
         },
         "only": {
@@ -2769,7 +2769,7 @@
           "help": "Žaidėjas. Reikia laido."
         },
         "color": {
-          "label": "Spalva (svarbiau už nustatymą)",
+          "label": "Spalva (vietoj nustatymo)",
           "help": "Spalva vietoj pasirinkimo „Spalva“: prijunk mazgą „Spalva“ (spalvą išsirink jo parinkikliu), „Sukurti spalvą“ arba spalvos kintamąjį. Neprijungta: pasirinkimas „Spalva“."
         }
       },
@@ -2900,7 +2900,7 @@
     },
     "player~set_role": {
       "title": "Nustatyti vaidmenį",
-      "help": "Suteikia žaidėjui vaidmenį šiame režime (išdavikas, medikas...).",
+      "help": "Suteikia žaidėjui vaidmenį šiame režime (išdavikas, medikas…).",
       "example": "Kai žaidėjas atsispawnina, paleidžiamas mazgas „Nustatyti vaidmenį“.",
       "in": {
         "exec": {
@@ -3223,7 +3223,7 @@
     },
     "up~mod_get": {
       "title": "Žaidėjo modifikatorius",
-      "help": "Koks dabar žaidėjo modifikatorius (režimo daugiklis kartu su perkų).",
+      "help": "Koks dabar žaidėjo modifikatorius (režimo daugiklis, padaugintas iš perkų daugiklio).",
       "example": "Kai žaidėjas atsispawnina, mazgas „Žaidėjo modifikatorius“ nuskaitomas ir išvedamas į serverio konsolę.",
       "in": {
         "player": {
@@ -3405,9 +3405,9 @@
       }
     },
     "up~box": {
-      "title": "Sukti paslapties dėžę",
-      "help": "Žaidėjas už kainą suka paslapties dėžę (tą, kuri yra žemėlapyje, arba prijungtą).",
-      "example": "Kai žaidėjas atsispawnina, paleidžiamas mazgas „Sukti paslapties dėžę“.",
+      "title": "Sukti paslaptingą dėžę",
+      "help": "Žaidėjas už kainą suka paslaptingą dėžę (tą, kuri yra žemėlapyje, arba prijungtą).",
+      "example": "Kai žaidėjas atsispawnina, paleidžiamas mazgas „Sukti paslaptingą dėžę“.",
       "in": {
         "exec": {
           "help": "Paleidžia šį mazgą."
@@ -3429,7 +3429,7 @@
     },
     "up~pickup": {
       "title": "Išmesti radinį",
-      "help": "Padeda radinį prie esybės; kas per jį pereina, tas jį paima („Radinys paimtas“ pasako, kas tai buvo). Rūšis, pvz., resupply, doublepay, onehit, airstrike, arba bet kas, ką apdoroji pats režimas.",
+      "help": "Padeda radinį prie esybės; kas per jį pereina, tas jį paima („Radinys paimtas“ pasako, kas tai buvo). Rūšis, pvz., resupply, doublepay, onehit, airstrike, arba bet kokia kita, kurią apdorosi savo režime.",
       "example": "Kai prasideda raundas, paleidžiamas mazgas „Išmesti radinį“ ir išvedamas jo rezultatas.",
       "in": {
         "exec": {
@@ -3517,9 +3517,9 @@
       }
     },
     "up~on_box": {
-      "title": "Paslapties dėžė davė ginklą",
-      "help": "Paslapties dėžė davė žaidėjui ginklą.",
-      "example": "Mazgas „Paslapties dėžė davė ginklą“ išveda savo duomenis į serverio konsolę.",
+      "title": "Paslaptinga dėžė davė ginklą",
+      "help": "Paslaptinga dėžė davė žaidėjui ginklą.",
+      "example": "Mazgas „Paslaptinga dėžė davė ginklą“ išveda savo duomenis į serverio konsolę.",
       "out": {
         "then": {
           "help": "Tęsia, kai baigta."
@@ -3683,7 +3683,7 @@
     },
     "kd~revive": {
       "title": "Pakelti",
-      "help": "Pakelia parmuštą žaidėją (prijungto žaidėjo vardu arba niekieno).",
+      "help": "Pakelia parmuštą žaidėją (tarsi pakėlė prijungtas žaidėjas arba niekas).",
       "example": "Kai žaidėjas atsispawnina, paleidžiamas mazgas „Pakelti“.",
       "in": {
         "exec": {
@@ -4142,7 +4142,7 @@
     },
     "npc~spawn": {
       "title": "Atspawninti NPC",
-      "help": "Sukuria NPC prie esybės (prijungtos prie „Prie esybės“), taške arba prie esybės šiuo pavadinimu. Jo modelis įkeliamas su žemėlapiu (models/...mdl). Jei vieta užimta (Unreal Spawn Collision Handling): Visada spawninti, ignoruoti susidūrimus (Unreal Always Spawn: gali įstrigti); Bandyti artimą vietą, bet visada spawninti (Adjust If Possible But Always Spawn); Bandyti artimą vietą, nespawninti, jei vis dar užimta (Adjust If Possible But Don't Spawn If Colliding); Nespawninti, jei užimta (Do Not Spawn); arba Bandyti kas N sekundžių iki M kartų (0: kol atsilaisvins). Artima reiškia ne toliau nei „Didž. atstumas artimai vietai“; „Perkelta“ parodo, kad buvo perkelta. Išvestys: „Tada“ tęsia iškart; „Atspawninta“, kai objektas atsiranda, „Nepavyko“, kai pasiduodama (dėl kartojimo jos gali ateiti vėliau); „Esybė“, „Pavyko“, „Perkelta“ ir „Nesėkmės priežastis“ (užimta, baigėsi esybių vietos, pasiektas limitas, trūksta failo, išnaudoti bandymai, bloga įvestis) leidžia išbandyti atsarginį variantą, pavyzdžiui, kitą vietą. Kur: „Prie esybės“ (jos vieta, paslinkta per „Vietinis poslinkis“ pagal jos pačios kryptis pirmyn, dešinėn ir aukštyn; žiūri ten pat, kur esybė, jei įjungta „Žiūrėti kaip „Prie esybės““, pasukta per „Pasukimo poslinkis“) arba „Pozicijoje“. „Pasukimas (posvyris, posūkis, pokrypis)“ tiesiogiai nustato žiūrėjimo kryptį; „Greičio vektorius“ pradeda judėjimą (nejudantis objektas tada krenta ir slysta); „Mastelis“ keičia modelių ir spraitų dydį.",
+      "help": "Sukuria NPC prie esybės (prijungtos prie „Prie esybės“), taške arba prie esybės šiuo pavadinimu. Jo modelis įkeliamas su žemėlapiu (models/...mdl). Jei vieta užimta (Unreal Spawn Collision Handling): Visada spawninti, ignoruoti susidūrimus (Unreal Always Spawn: gali įstrigti); Bandyti artimą vietą, bet visada spawninti (Adjust If Possible But Always Spawn); Bandyti artimą vietą, nespawninti, jei vis dar užimta (Adjust If Possible But Don't Spawn If Colliding); Nespawninti, jei užimta (Do Not Spawn); arba Bandyti kas N sekundžių iki M kartų (0: kol atsilaisvins). Artima reiškia ne toliau nei „Maks. atstumas iki artimos vietos“; „Perkelta“ parodo, kad buvo perkelta. Išvestys: „Tada“ tęsia iškart; „Atspawninta“, kai objektas atsiranda, „Nepavyko“, kai pasiduodama (dėl kartojimo jos gali ateiti vėliau); „Esybė“, „Pavyko“, „Perkelta“ ir „Nesėkmės priežastis“ (užimta, baigėsi esybių vietos, pasiektas limitas, trūksta failo, išnaudoti bandymai, bloga įvestis) leidžia išbandyti atsarginį variantą, pavyzdžiui, kitą vietą. Kur: „Prie esybės“ (jos vieta, paslinkta per „Vietinis poslinkis“ pagal jos pačios kryptis pirmyn, dešinėn ir aukštyn; žiūri ten pat, kur esybė, jei įjungta „Žiūrėti ta pačia kryptimi kaip esybė“, pasukta per „Pasukimo poslinkis“) arba „Pozicijoje“. „Pasukimas (posvyris, posūkis, pokrypis)“ tiesiogiai nustato žiūrėjimo kryptį; „Greičio vektorius“ pradeda judėjimą (nejudantis objektas tada krenta ir slysta); „Mastelis“ keičia modelių ir spraitų dydį.",
       "example": "Kai prasideda raundas, paleidžiamas mazgas „Atspawninti NPC“ ir išvedamas jo rezultatas.",
       "in": {
         "exec": {
@@ -4207,7 +4207,7 @@
         },
         "reason": {
           "label": "Nesėkmės priežastis",
-          "help": "Nesėkmės priežastis: kodėl nepavyko atspawninti (none, blocked, out of entity slots...)."
+          "help": "Nesėkmės priežastis: kodėl nepavyko atspawninti (none, blocked, out of entity slots…)."
         }
       },
       "params": {
@@ -4251,7 +4251,7 @@
           }
         },
         "max_dist": {
-          "label": "Didž. atstumas artimai vietai",
+          "label": "Maks. atstumas iki artimos vietos",
           "help": "Skaičius nuo 16 iki 1024."
         },
         "retry_every": {
@@ -4263,7 +4263,7 @@
           "help": "Skaičius nuo 0 iki 1000."
         },
         "copy_rot": {
-          "label": "Žiūrėti kaip „Prie esybės“",
+          "label": "Žiūrėti ta pačia kryptimi kaip esybė",
           "help": "Įjungta arba išjungta."
         },
         "scale": {
@@ -4274,7 +4274,7 @@
     },
     "npc~spawn_use": {
       "title": "Atspawninti interaktyvų objektą",
-      "help": "Sukuria interaktyvų objektą prie esybės (prijungtos prie „Prie esybės“), taške arba prie esybės šiuo pavadinimu: modelį, kurį žaidėjai naudoja (E), su raginimu, kai į jį žiūri. „Kartą per raundą“: naudojamas kartą per raundą. Jei vieta užimta (Unreal Spawn Collision Handling): Visada spawninti, ignoruoti susidūrimus (Unreal Always Spawn: gali įstrigti); Bandyti artimą vietą, bet visada spawninti (Adjust If Possible But Always Spawn); Bandyti artimą vietą, nespawninti, jei vis dar užimta (Adjust If Possible But Don't Spawn If Colliding); Nespawninti, jei užimta (Do Not Spawn); arba Bandyti kas N sekundžių iki M kartų (0: kol atsilaisvins). Artima reiškia ne toliau nei „Didž. atstumas artimai vietai“; „Perkelta“ parodo, kad buvo perkelta. Išvestys: „Tada“ tęsia iškart; „Atspawninta“, kai objektas atsiranda, „Nepavyko“, kai pasiduodama (dėl kartojimo jos gali ateiti vėliau); „Esybė“, „Pavyko“, „Perkelta“ ir „Nesėkmės priežastis“ (užimta, baigėsi esybių vietos, pasiektas limitas, trūksta failo, išnaudoti bandymai, bloga įvestis) leidžia išbandyti atsarginį variantą, pavyzdžiui, kitą vietą. Kur: „Prie esybės“ (jos vieta, paslinkta per „Vietinis poslinkis“ pagal jos pačios kryptis pirmyn, dešinėn ir aukštyn; žiūri ten pat, kur esybė, jei įjungta „Žiūrėti kaip „Prie esybės““, pasukta per „Pasukimo poslinkis“) arba „Pozicijoje“. „Pasukimas (posvyris, posūkis, pokrypis)“ tiesiogiai nustato žiūrėjimo kryptį; „Greičio vektorius“ pradeda judėjimą (nejudantis objektas tada krenta ir slysta); „Mastelis“ keičia modelių ir spraitų dydį.",
+      "help": "Sukuria interaktyvų objektą prie esybės (prijungtos prie „Prie esybės“), taške arba prie esybės šiuo pavadinimu: modelį, kurį žaidėjai naudoja (E), su raginimu, kai į jį žiūri. „Kartą per raundą“: naudojamas kartą per raundą. Jei vieta užimta (Unreal Spawn Collision Handling): Visada spawninti, ignoruoti susidūrimus (Unreal Always Spawn: gali įstrigti); Bandyti artimą vietą, bet visada spawninti (Adjust If Possible But Always Spawn); Bandyti artimą vietą, nespawninti, jei vis dar užimta (Adjust If Possible But Don't Spawn If Colliding); Nespawninti, jei užimta (Do Not Spawn); arba Bandyti kas N sekundžių iki M kartų (0: kol atsilaisvins). Artima reiškia ne toliau nei „Maks. atstumas iki artimos vietos“; „Perkelta“ parodo, kad buvo perkelta. Išvestys: „Tada“ tęsia iškart; „Atspawninta“, kai objektas atsiranda, „Nepavyko“, kai pasiduodama (dėl kartojimo jos gali ateiti vėliau); „Esybė“, „Pavyko“, „Perkelta“ ir „Nesėkmės priežastis“ (užimta, baigėsi esybių vietos, pasiektas limitas, trūksta failo, išnaudoti bandymai, bloga įvestis) leidžia išbandyti atsarginį variantą, pavyzdžiui, kitą vietą. Kur: „Prie esybės“ (jos vieta, paslinkta per „Vietinis poslinkis“ pagal jos pačios kryptis pirmyn, dešinėn ir aukštyn; žiūri ten pat, kur esybė, jei įjungta „Žiūrėti ta pačia kryptimi kaip esybė“, pasukta per „Pasukimo poslinkis“) arba „Pozicijoje“. „Pasukimas (posvyris, posūkis, pokrypis)“ tiesiogiai nustato žiūrėjimo kryptį; „Greičio vektorius“ pradeda judėjimą (nejudantis objektas tada krenta ir slysta); „Mastelis“ keičia modelių ir spraitų dydį.",
       "example": "Kai prasideda raundas, paleidžiamas mazgas „Atspawninti interaktyvų objektą“ ir išvedamas jo rezultatas.",
       "in": {
         "exec": {
@@ -4339,7 +4339,7 @@
         },
         "reason": {
           "label": "Nesėkmės priežastis",
-          "help": "Nesėkmės priežastis: kodėl nepavyko atspawninti (none, blocked, out of entity slots...)."
+          "help": "Nesėkmės priežastis: kodėl nepavyko atspawninti (none, blocked, out of entity slots…)."
         }
       },
       "params": {
@@ -4379,7 +4379,7 @@
           }
         },
         "max_dist": {
-          "label": "Didž. atstumas artimai vietai",
+          "label": "Maks. atstumas iki artimos vietos",
           "help": "Skaičius nuo 16 iki 1024."
         },
         "retry_every": {
@@ -4391,7 +4391,7 @@
           "help": "Skaičius nuo 0 iki 1000."
         },
         "copy_rot": {
-          "label": "Žiūrėti kaip „Prie esybės“",
+          "label": "Žiūrėti ta pačia kryptimi kaip esybė",
           "help": "Įjungta arba išjungta."
         },
         "scale": {
@@ -4402,7 +4402,7 @@
     },
     "proj~spawn": {
       "title": "Paleisti sviedinį",
-      "help": "Iššauna modelį arba spraitą (įkeltą su žemėlapiu). Iš kur: „Pozicijoje“, kitaip „Prie esybės“ (žaidėjo akys), paslinkta per „Vietinis poslinkis“ pagal jos pačios kryptis pirmyn, dešinėn ir aukštyn (16 pirmyn, kai ten niekas neprijungta), kitaip – savininko akys. Kuria kryptimi: „Kryptis“, kitaip „Pasukimas“, kitaip ten, kur žiūri „Prie esybės“ (ar savininkas), kai įjungta „Žiūrėti kaip „Prie esybės““, pasukta per „Pasukimo poslinkis“; prijungtas „Greičio vektorius“ tiesiogiai nustato judėjimą. „Gravitacija“ 0 – skrenda tiesiai; 1 – krenta kaip granata. „Atšokimai“: kiek kartų atšoka nuo sienų, kol sustoja. „Žala“: tam, į ką pataiko, arba viskam „Spindulys“ ribose (toliau – mažiau, su „Slopimas“). Nužudymai įskaitomi savininkui. „Pataikius“ vėliau paleidžiama tik šiam sviediniui, su tuo, į ką pataikė (ir per kiekvieną atšokimą); „Pasibaigus“ – kai baigiasi jo laikas. Vienu metu skrenda daugiausia 64; naujas raundas juos išvalo. Jei vieta užimta (Unreal Spawn Collision Handling): Visada spawninti, ignoruoti susidūrimus (Unreal Always Spawn: gali įstrigti); Bandyti artimą vietą, bet visada spawninti (Adjust If Possible But Always Spawn); Bandyti artimą vietą, nespawninti, jei vis dar užimta (Adjust If Possible But Don't Spawn If Colliding); Nespawninti, jei užimta (Do Not Spawn); arba Bandyti kas N sekundžių iki M kartų (0: kol atsilaisvins). Artima reiškia ne toliau nei „Didž. atstumas artimai vietai“; „Perkelta“ parodo, kad buvo perkelta. Išvestys: „Tada“ tęsia iškart; „Atspawninta“, kai objektas atsiranda, „Nepavyko“, kai pasiduodama (dėl kartojimo jos gali ateiti vėliau); „Esybė“, „Pavyko“, „Perkelta“ ir „Nesėkmės priežastis“ (užimta, baigėsi esybių vietos, pasiektas limitas, trūksta failo, išnaudoti bandymai, bloga įvestis) leidžia išbandyti atsarginį variantą, pavyzdžiui, kitą vietą.",
+      "help": "Iššauna modelį arba spraitą (įkeltą su žemėlapiu). Iš kur: „Pozicijoje“, kitaip „Prie esybės“ (žaidėjo akys), paslinkta per „Vietinis poslinkis“ pagal jos pačios kryptis pirmyn, dešinėn ir aukštyn (16 pirmyn, kai ten niekas neprijungta), kitaip – savininko akys. Kuria kryptimi: „Kryptis“, kitaip „Pasukimas“, kitaip ten, kur žiūri „Prie esybės“ (ar savininkas), kai įjungta „Žiūrėti ta pačia kryptimi kaip esybė“, pasukta per „Pasukimo poslinkis“; prijungtas „Greičio vektorius“ tiesiogiai nustato judėjimą. „Gravitacija“ 0 – skrenda tiesiai; 1 – krenta kaip granata. „Atšokimai“: kiek kartų atšoka nuo sienų, kol sustoja. „Žala“: tam, į ką pataiko, arba viskam „Spindulys“ ribose (toliau – mažiau, su „Slopimas“). Nužudymai įskaitomi savininkui. „Pataikius“ vėliau paleidžiama tik šiam sviediniui, su tuo, į ką pataikė (ir per kiekvieną atšokimą); „Pasibaigus“ – kai baigiasi jo laikas. Vienu metu skrenda daugiausia 64; naujas raundas juos išvalo. Jei vieta užimta (Unreal Spawn Collision Handling): Visada spawninti, ignoruoti susidūrimus (Unreal Always Spawn: gali įstrigti); Bandyti artimą vietą, bet visada spawninti (Adjust If Possible But Always Spawn); Bandyti artimą vietą, nespawninti, jei vis dar užimta (Adjust If Possible But Don't Spawn If Colliding); Nespawninti, jei užimta (Do Not Spawn); arba Bandyti kas N sekundžių iki M kartų (0: kol atsilaisvins). Artima reiškia ne toliau nei „Maks. atstumas iki artimos vietos“; „Perkelta“ parodo, kad buvo perkelta. Išvestys: „Tada“ tęsia iškart; „Atspawninta“, kai objektas atsiranda, „Nepavyko“, kai pasiduodama (dėl kartojimo jos gali ateiti vėliau); „Esybė“, „Pavyko“, „Perkelta“ ir „Nesėkmės priežastis“ (užimta, baigėsi esybių vietos, pasiektas limitas, trūksta failo, išnaudoti bandymai, bloga įvestis) leidžia išbandyti atsarginį variantą, pavyzdžiui, kitą vietą.",
       "example": "Kai prasideda raundas, paleidžiamas mazgas „Paleisti sviedinį“ ir išvedamas jo rezultatas.",
       "in": {
         "exec": {
@@ -4519,7 +4519,7 @@
         },
         "reason": {
           "label": "Nesėkmės priežastis",
-          "help": "Nesėkmės priežastis: kodėl nepavyko atspawninti (none, blocked, out of entity slots...)."
+          "help": "Nesėkmės priežastis: kodėl nepavyko atspawninti (none, blocked, out of entity slots…)."
         }
       },
       "params": {
@@ -4528,7 +4528,7 @@
           "help": "Pasirenkama iš paties režimo dalių. Jei į to paties pavadinimo jungtį įeina laidas, naudojamas jis."
         },
         "copy_rot": {
-          "label": "Žiūrėti kaip „Prie esybės“",
+          "label": "Žiūrėti ta pačia kryptimi kaip esybė",
           "help": "Įjungta arba išjungta."
         },
         "speed": {
@@ -4591,7 +4591,7 @@
           }
         },
         "max_dist": {
-          "label": "Didž. atstumas artimai vietai",
+          "label": "Maks. atstumas iki artimos vietos",
           "help": "Skaičius nuo 16 iki 1024."
         },
         "retry_every": {
@@ -4642,7 +4642,7 @@
         },
         "zone": {
           "label": "Pataikymo zona",
-          "help": "Pataikymo zona: kur pataikyta (head, chest, stomach...)."
+          "help": "Pataikymo zona: kur pataikyta (head, chest, stomach…)."
         }
       }
     },
@@ -5013,7 +5013,7 @@
     },
     "br~squad_size": {
       "title": "Būrio dydis",
-      "help": "Nustato būrio dydį: 1 – solo, 2 – poros, 4 – būriai...",
+      "help": "Nustato būrio dydį: 1 – solo, 2 – poros, 4 – būriai…",
       "example": "Kai prasideda raundas, paleidžiamas mazgas „Būrio dydis“.",
       "in": {
         "exec": {
@@ -5063,7 +5063,7 @@
     },
     "wave~table": {
       "title": "Įjungti raundų lentelę",
-      "help": "Kiekvienas „Pradėti bangą“ nuo šiol suplanuoja zombių išgyvenimo raundą žemėlapio bangų spawneriuose: kiek (pagal raundą ir komandos dydį), kokie būtybių tipai (atrakinami pagal raundą, su pakaitalais), jų gyvybės, bosai, gaujos, sunkieji, lygiai, kiek gyvų vienu metu. waves.ini skiltis pakeičia įtaisytąjį rinkinį. „Būtybės medžioja žaidėjus“: įjungta – jos eina į gynėjus iš bet kur; išjungta – kiekvienas tipas išlaiko savo agresyvumą (šuo puola tik tai, kas prieina arti). „Bėgti stipriai sužeistoms“: „Niekada“ – jos nesitraukia; „Pagal būtybę“ – kiekvienas tipas bėga savo bėgimo riboje. waves.ini skiltis (hunt =, flee =) arba vienos bangos eilutė (hunt=0 flee=own) vis tiek gali nurodyti kitaip savo bangoms.",
+      "help": "Kiekvienas „Pradėti bangą“ nuo šiol suplanuoja zombių išgyvenimo raundą žemėlapio bangų spawneriuose: kiek (pagal raundą ir komandos dydį), kokie būtybių tipai (atrakinami pagal raundą, su pakaitalais), jų gyvybės, bosai, gaujos, sunkieji, lygiai, kiek gyvų vienu metu. waves.ini skiltis pakeičia integruotąjį rinkinį. „Būtybės medžioja žaidėjus“: įjungta – jos eina į gynėjus iš bet kur; išjungta – kiekvienas tipas išlaiko savo agresyvumą (šuo puola tik tai, kas prieina arti). „Bėgti stipriai sužeistoms“: „Niekada“ – jos nesitraukia; „Pagal būtybę“ – kiekvienas tipas bėga savo bėgimo riboje. waves.ini skiltis (hunt =, flee =) arba vienos bangos eilutė (hunt=0 flee=own) vis tiek gali nurodyti kitaip savo bangoms.",
       "example": "Kai prasideda raundas, paleidžiamas mazgas „Įjungti raundų lentelę“.",
       "in": {
         "exec": {
@@ -5077,7 +5077,7 @@
       },
       "params": {
         "section": {
-          "label": "waves.ini skiltis (tuščia: įtaisytoji)",
+          "label": "waves.ini skiltis (tuščia: integruotoji)",
           "help": "Pavadinimas, kaip jį žino žemėlapis ar žaidimas (raidės, skaitmenys, _ . -)."
         },
         "team": {
@@ -5445,8 +5445,8 @@
       "example": "Kai prasideda raundas, mazgas „Maks. žaidėjų“ nuskaitomas ir išvedamas į serverio konsolę.",
       "out": {
         "out": {
-          "label": "Maks",
-          "help": "Maks: skaičius."
+          "label": "Maks.",
+          "help": "Maks.: skaičius."
         }
       }
     },
@@ -5543,8 +5543,8 @@
       "example": "Kai prasideda raundas, mazgas „Komandos rezultatas“ nuskaitomas ir išvedamas į serverio konsolę.",
       "out": {
         "out": {
-          "label": "Taškai",
-          "help": "Taškai: skaičius."
+          "label": "Rezultatas",
+          "help": "Rezultatas: skaičius."
         }
       },
       "params": {
@@ -5660,7 +5660,7 @@
     },
     "game~amx_command": {
       "title": "Vykdyti AMX komandą",
-      "help": "Vykdo AMX Mod X admino komandą (amx_slay, amx_slap...). amx_rcon, amx_cvar slaptažodžiams, pluginų įkėlimas, banai ir adminų keitimai atmetami.",
+      "help": "Vykdo AMX Mod X admino komandą (amx_slay, amx_slap…). amx_rcon, amx_cvar slaptažodžiams, pluginų įkėlimas, banai ir adminų keitimai atmetami.",
       "risk": "Praleidžiamos tik slap, slay, kick, say komandos, žemėlapio keitimai į tikrus žemėlapius ir leidžiami nustatymai. Bendruomenės režimas, kuriame tai yra, rodo „Vykdo AMX Mod X komandas“.",
       "example": "Kai prasideda raundas, paleidžiamas mazgas „Vykdyti AMX komandą“ ir išvedamas jo rezultatas.",
       "in": {
@@ -6097,7 +6097,7 @@
     },
     "world~set_fall_damage": {
       "title": "Nustatyti kritimo žalą",
-      "help": "Kritimai žeidžia (įjungta, realistiškai) arba ne (išjungta). (mp_falldamage)",
+      "help": "Nustato, ar kritimai žeidžia (įjungta, realistiškai), ar ne (išjungta). (mp_falldamage)",
       "example": "Kai prasideda raundas, paleidžiamas mazgas „Nustatyti kritimo žalą“.",
       "in": {
         "exec": {
@@ -6133,7 +6133,7 @@
     },
     "world~set_footsteps": {
       "title": "Nustatyti žingsnius",
-      "help": "Žingsniai girdimi (įjungta) arba tylūs (išjungta). (mp_footsteps)",
+      "help": "Nustato, ar žingsniai girdimi (įjungta), ar tylūs (išjungta). (mp_footsteps)",
       "example": "Kai prasideda raundas, paleidžiamas mazgas „Nustatyti žingsnius“.",
       "in": {
         "exec": {
@@ -6157,27 +6157,27 @@
       }
     },
     "world~alltalk": {
-      "title": "Bendras balsas",
+      "title": "Alltalk",
       "help": "Ar visi girdi visų balsą? (sv_alltalk)",
-      "example": "Kai prasideda raundas, mazgas „Bendras balsas“ nuskaitomas ir išvedamas į serverio konsolę.",
+      "example": "Kai prasideda raundas, mazgas „Alltalk“ nuskaitomas ir išvedamas į serverio konsolę.",
       "out": {
         "out": {
-          "label": "Bendras balsas",
-          "help": "Bendras balsas: taip arba ne."
+          "label": "Alltalk",
+          "help": "Alltalk: taip arba ne."
         }
       }
     },
     "world~set_alltalk": {
-      "title": "Nustatyti bendrą balsą",
+      "title": "Nustatyti alltalk",
       "help": "Leidžia visiems girdėti visų balsą (įjungta) arba tik savo komandos (išjungta). (sv_alltalk)",
-      "example": "Kai prasideda raundas, paleidžiamas mazgas „Nustatyti bendrą balsą“.",
+      "example": "Kai prasideda raundas, paleidžiamas mazgas „Nustatyti alltalk“.",
       "in": {
         "exec": {
           "help": "Paleidžia šį mazgą."
         },
         "v": {
-          "label": "Bendras balsas",
-          "help": "Bendras balsas: taip arba ne. Palik tuščią, kad būtų naudojamas nustatymas."
+          "label": "Alltalk",
+          "help": "Alltalk: taip arba ne. Palik tuščią, kad būtų naudojamas nustatymas."
         }
       },
       "out": {
@@ -6187,7 +6187,7 @@
       },
       "params": {
         "v": {
-          "label": "Bendras balsas",
+          "label": "Alltalk",
           "help": "Įjungta arba išjungta. Jei į to paties pavadinimo jungtį įeina laidas, naudojamas jis."
         }
       }
@@ -6336,7 +6336,7 @@
     },
     "player~weapon_held": {
       "title": "Laikomas ginklas",
-      "help": "Ginklas žaidėjo rankose (ak47, knife...).",
+      "help": "Ginklas žaidėjo rankose (ak47, knife…).",
       "example": "Kai žaidėjas atsispawnina, mazgas „Laikomas ginklas“ nuskaitomas ir išvedamas į serverio konsolę.",
       "in": {
         "player": {
@@ -6351,7 +6351,7 @@
         },
         "weapon": {
           "label": "Ginklo rūšis",
-          "help": "Ginklo rūšis: ginklas (ak47, awp, knife...)."
+          "help": "Ginklo rūšis: ginklas (ak47, awp, knife…)."
         }
       }
     },
@@ -6731,8 +6731,8 @@
           "help": "Greičio vektorius: pozicija arba kryptis (X, Y, Z). Nebūtina."
         },
         "transform": {
-          "label": "Transformacija (atskiros jungtys svarbesnės)",
-          "help": "Transformacija (atskiros jungtys svarbesnės): transformacija (pozicija, kampai ir mastelis). Nebūtina."
+          "label": "Transformacija (atskiros jungtys turi pirmenybę)",
+          "help": "Transformacija (atskiros jungtys turi pirmenybę): transformacija (pozicija, kampai ir mastelis). Nebūtina."
         }
       },
       "out": {
@@ -6833,7 +6833,7 @@
           "help": "Žaidėjas. Reikia laido."
         },
         "color": {
-          "label": "Spalva (svarbiau už nustatymą)",
+          "label": "Spalva (vietoj nustatymo)",
           "help": "Spalva vietoj pasirinkimo „Spalva“: prijunk mazgą „Spalva“ (spalvą išsirink jo parinkikliu), „Sukurti spalvą“ arba spalvos kintamąjį. Neprijungta: pasirinkimas „Spalva“."
         }
       },
@@ -7210,7 +7210,7 @@
     "player~to_spectators": {
       "title": "Perkelti į stebėtojus",
       "help": "Iškelia žaidėją iš žaidimo stebėti.",
-      "more": "Perkelia žaidėją į stebėtojus. Norėdamas grįžti, jis vėl renkasi komandą.",
+      "more": "Perkelia žaidėją į stebėtojus. Kad grįžtų, žaidėjas turi vėl pasirinkti komandą.",
       "example": "Kai žaidėjas atsispawnina, paleidžiamas mazgas „Perkelti į stebėtojus“.",
       "in": {
         "exec": {
@@ -7363,7 +7363,7 @@
     },
     "ent~class": {
       "title": "Esybės klasė",
-      "help": "Esybės klasė (func_door, ls_creature...).",
+      "help": "Esybės klasė (func_door, ls_creature…).",
       "example": "Kai prasideda raundas, mazgas „Esybės klasė“ nuskaitomas ir išvedamas į serverio konsolę.",
       "in": {
         "in": {
@@ -7398,7 +7398,7 @@
     "ent~find_all": {
       "title": "Rasti esybes",
       "help": "Visos tam tikros klasės ar pavadinimo esybės kaip masyvas (daugiausia 512). Ieško per visą žemėlapį: laikyk rezultatą kintamajame, o ne cikle.",
-      "cost": "Ieško per visą žemėlapį. Rask kartą (raundo pradžioje) ir laikyk sąrašą kintamajame, užuot ieškojęs vis iš naujo.",
+      "cost": "Ieško per visą žemėlapį. Rask kartą (raundo pradžioje) ir laikyk sąrašą kintamajame, užuot ieškant vis iš naujo.",
       "out": {
         "out": {
           "label": "Esybės",
@@ -7407,7 +7407,7 @@
       },
       "params": {
         "by": {
-          "label": "Kas",
+          "label": "Pagal",
           "help": "Pasirink: Klasė, Pavadinimas.",
           "choices": {
             "class": "Klasė",
@@ -7421,11 +7421,11 @@
       }
     },
     "ent~spawn_prop": {
-      "title": "Atspawninti rekvizitą",
-      "help": "Modelis (models/...mdl, įkeltas su žemėlapiu) esybės vietoje; kietas arba ne. Jei vieta užimta (Unreal Spawn Collision Handling): Visada spawninti, ignoruoti susidūrimus (Unreal Always Spawn: gali įstrigti); Bandyti artimą vietą, bet visada spawninti (Adjust If Possible But Always Spawn); Bandyti artimą vietą, nespawninti, jei vis dar užimta (Adjust If Possible But Don't Spawn If Colliding); Nespawninti, jei užimta (Do Not Spawn); arba Bandyti kas N sekundžių iki M kartų (0: kol atsilaisvins). Artima reiškia ne toliau nei „Didž. atstumas artimai vietai“; „Perkelta“ parodo, kad buvo perkelta. Išvestys: „Tada“ tęsia iškart; „Atspawninta“, kai objektas atsiranda, „Nepavyko“, kai pasiduodama (dėl kartojimo jos gali ateiti vėliau); „Esybė“, „Pavyko“, „Perkelta“ ir „Nesėkmės priežastis“ (užimta, baigėsi esybių vietos, pasiektas limitas, trūksta failo, išnaudoti bandymai, bloga įvestis) leidžia išbandyti atsarginį variantą, pavyzdžiui, kitą vietą. Kur: „Prie esybės“ (jos vieta, paslinkta per „Vietinis poslinkis“ pagal jos pačios kryptis pirmyn, dešinėn ir aukštyn; žiūri ten pat, kur esybė, jei įjungta „Žiūrėti kaip „Prie esybės““, pasukta per „Pasukimo poslinkis“) arba „Pozicijoje“. „Pasukimas (posvyris, posūkis, pokrypis)“ tiesiogiai nustato žiūrėjimo kryptį; „Greičio vektorius“ pradeda judėjimą (nejudantis objektas tada krenta ir slysta); „Mastelis“ keičia modelių ir spraitų dydį. Susidūrimai: „Pagal „Kietas““ (32 vienetų dėžė), „Nėra (galima pereiti)“, „Dėžė, tik žaidėjams“ arba „Dėžė, žaidėjams ir kulkoms“: paties modelio dydžio dėžė. Vykdymo metu abi dėžės sulaiko ir kulkas (variklis neturi esybėms kietumo tik žaidėjams; žemėlapių redaktoriuje „tik žaidėjams“ yra nematomas CLIP brushas).",
+      "title": "Atspawninti propą",
+      "help": "Modelis (models/...mdl, įkeltas su žemėlapiu) esybės vietoje; blokuoja judėjimą arba ne. Jei vieta užimta (Unreal Spawn Collision Handling): Visada spawninti, ignoruoti susidūrimus (Unreal Always Spawn: gali įstrigti); Bandyti artimą vietą, bet visada spawninti (Adjust If Possible But Always Spawn); Bandyti artimą vietą, nespawninti, jei vis dar užimta (Adjust If Possible But Don't Spawn If Colliding); Nespawninti, jei užimta (Do Not Spawn); arba Bandyti kas N sekundžių iki M kartų (0: kol atsilaisvins). Artima reiškia ne toliau nei „Maks. atstumas iki artimos vietos“; „Perkelta“ parodo, kad buvo perkelta. Išvestys: „Tada“ tęsia iškart; „Atspawninta“, kai objektas atsiranda, „Nepavyko“, kai pasiduodama (dėl kartojimo jos gali ateiti vėliau); „Esybė“, „Pavyko“, „Perkelta“ ir „Nesėkmės priežastis“ (užimta, baigėsi esybių vietos, pasiektas limitas, trūksta failo, išnaudoti bandymai, bloga įvestis) leidžia išbandyti atsarginį variantą, pavyzdžiui, kitą vietą. Kur: „Prie esybės“ (jos vieta, paslinkta per „Vietinis poslinkis“ pagal jos pačios kryptis pirmyn, dešinėn ir aukštyn; žiūri ten pat, kur esybė, jei įjungta „Žiūrėti ta pačia kryptimi kaip esybė“, pasukta per „Pasukimo poslinkis“) arba „Pozicijoje“. „Pasukimas (posvyris, posūkis, pokrypis)“ tiesiogiai nustato žiūrėjimo kryptį; „Greičio vektorius“ pradeda judėjimą (nejudantis objektas tada krenta ir slysta); „Mastelis“ keičia modelių ir spraitų dydį. Susidūrimai: „Pagal ‚Blokuoja‘“ (32 vienetų dėžė), „Nėra (galima pereiti)“, „Dėžė, tik žaidėjams“ arba „Dėžė, žaidėjams ir kulkoms“: paties modelio dydžio dėžė. Vykdymo metu abi dėžės sulaiko ir kulkas (variklis neturi esybėms kietumo tik žaidėjams; žemėlapių redaktoriuje „tik žaidėjams“ yra nematomas CLIP brushas).",
       "more": "Padeda modelį pasaulyje esybės vietoje. Modelis įkeliamas kartu su žemėlapiu, tad tai turi būti failas, kurį turi serveris ir žaidėjai.",
-      "risk": "Kiekvienas rekvizitas yra esybė; žaidimas turi ribą (apie 900). Pašalink nebereikalingus rekvizitus.",
-      "example": "Kai prasideda raundas, paleidžiamas mazgas „Atspawninti rekvizitą“ ir išvedamas jo rezultatas.",
+      "risk": "Kiekvienas propas yra esybė; žaidimas turi ribą (apie 900). Pašalink nebereikalingus propus.",
+      "example": "Kai prasideda raundas, paleidžiamas mazgas „Atspawninti propą“ ir išvedamas jo rezultatas.",
       "in": {
         "exec": {
           "help": "Paleidžia šį mazgą."
@@ -7489,7 +7489,7 @@
         },
         "reason": {
           "label": "Nesėkmės priežastis",
-          "help": "Nesėkmės priežastis: kodėl nepavyko atspawninti (none, blocked, out of entity slots...)."
+          "help": "Nesėkmės priežastis: kodėl nepavyko atspawninti (none, blocked, out of entity slots…)."
         }
       },
       "params": {
@@ -7498,7 +7498,7 @@
           "help": "Pasirenkama iš paties režimo dalių. Jei į to paties pavadinimo jungtį įeina laidas, naudojamas jis."
         },
         "solid": {
-          "label": "Kietas",
+          "label": "Blokuoja",
           "help": "Įjungta arba išjungta."
         },
         "blocked": {
@@ -7513,7 +7513,7 @@
           }
         },
         "max_dist": {
-          "label": "Didž. atstumas artimai vietai",
+          "label": "Maks. atstumas iki artimos vietos",
           "help": "Skaičius nuo 16 iki 1024."
         },
         "retry_every": {
@@ -7525,7 +7525,7 @@
           "help": "Skaičius nuo 0 iki 1000."
         },
         "copy_rot": {
-          "label": "Žiūrėti kaip „Prie esybės“",
+          "label": "Žiūrėti ta pačia kryptimi kaip esybė",
           "help": "Įjungta arba išjungta."
         },
         "scale": {
@@ -7534,9 +7534,9 @@
         },
         "collision": {
           "label": "Susidūrimai",
-          "help": "Pasirink: Pagal „Kietas“ (32 vienetų dėžė), Nėra (galima pereiti), Dėžė, tik žaidėjams, Dėžė, žaidėjams ir kulkoms.",
+          "help": "Pasirink: Pagal „Blokuoja“ (32 vienetų dėžė), Nėra (galima pereiti), Dėžė, tik žaidėjams, Dėžė, žaidėjams ir kulkoms.",
           "choices": {
-            "solid": "Pagal „Kietas“ (32 vienetų dėžė)",
+            "solid": "Pagal „Blokuoja“ (32 vienetų dėžė)",
             "none": "Nėra (galima pereiti)",
             "box": "Dėžė, tik žaidėjams",
             "box_bullets": "Dėžė, žaidėjams ir kulkoms"
@@ -7686,7 +7686,7 @@
           "help": "Į: pozicija arba kryptis (X, Y, Z). Reikia laido."
         },
         "color": {
-          "label": "Spalva (svarbiau už nustatymą)",
+          "label": "Spalva (vietoj nustatymo)",
           "help": "Spalva vietoj pasirinkimo „Spalva“: prijunk mazgą „Spalva“ (spalvą išsirink jo parinkikliu), „Sukurti spalvą“ arba spalvos kintamąjį. Neprijungta: pasirinkimas „Spalva“."
         }
       },
@@ -7802,7 +7802,7 @@
     },
     "msg~status_icon": {
       "title": "Būsenos piktograma",
-      "help": "Parodo, mirksi arba paslepia vieną iš paties žaidimo HUD būsenos piktogramų (pirkimo zonos vežimėlį, C4, išminavimo rinkinį, gelbėjimo zoną...) žaidėjui arba visiems (be „Žaidėjas“), tam tikra spalva. Tik piktogramos, kurias turi kiekvieno žaidėjo žaidimas (jo hud.txt): savo paveikslėliams naudok „Tikslo žymeklis“ arba „Rodyti HUD tekstą“. „Iki mirties“: dingsta, kai žaidėjas miršta ar išeina.",
+      "help": "Parodo, sumirksina arba paslepia vieną iš paties žaidimo HUD būsenos piktogramų (pirkimo zonos vežimėlį, C4, išminavimo rinkinį, gelbėjimo zoną…) žaidėjui arba visiems (be „Žaidėjas“), tam tikra spalva. Tik piktogramos, kurias turi kiekvieno žaidėjo žaidimas (jo hud.txt): savo paveikslėliams naudok „Tikslo žymeklis“ arba „Rodyti HUD tekstą“. „Iki mirties“: dingsta, kai žaidėjas miršta ar išeina.",
       "example": "Kai prasideda raundas, paleidžiamas mazgas „Būsenos piktograma“.",
       "in": {
         "exec": {
@@ -7813,7 +7813,7 @@
           "help": "Žaidėjas. Nebūtina."
         },
         "color": {
-          "label": "Spalva (svarbiau už nustatymą)",
+          "label": "Spalva (vietoj nustatymo)",
           "help": "Spalva vietoj nustatymų „Raudona“, „Žalia“ ir „Mėlyna“: prijunk mazgą „Spalva“ (spalvą išsirink jo parinkikliu), „Sukurti spalvą“ arba spalvos kintamąjį. Neprijungta: nustatymai „Raudona“, „Žalia“ ir „Mėlyna“."
         }
       },
@@ -7902,7 +7902,7 @@
           "help": "Žaidėjas (vienam žaidėjui): žaidėjas. Nebūtina."
         },
         "color": {
-          "label": "Spalva (svarbiau už nustatymą)",
+          "label": "Spalva (vietoj nustatymo)",
           "help": "Spalva vietoj nustatymų „Raudona“, „Žalia“ ir „Mėlyna“: prijunk mazgą „Spalva“ (spalvą išsirink jo parinkikliu), „Sukurti spalvą“ arba spalvos kintamąjį. Neprijungta: nustatymai „Raudona“, „Žalia“ ir „Mėlyna“."
         },
         "sprite": {
@@ -8081,7 +8081,7 @@
           "help": "Kam: esybė (objektas žemėlapyje). Reikia laido."
         },
         "color": {
-          "label": "Spalva (svarbiau už nustatymą)",
+          "label": "Spalva (vietoj nustatymo)",
           "help": "Spalva vietoj nustatymų „Raudona“, „Žalia“ ir „Mėlyna“: prijunk mazgą „Spalva“ (spalvą išsirink jo parinkikliu), „Sukurti spalvą“ arba spalvos kintamąjį. Neprijungta: nustatymai „Raudona“, „Žalia“ ir „Mėlyna“."
         }
       },
@@ -8134,7 +8134,7 @@
           "help": "Pozicija. Nebūtina."
         },
         "color": {
-          "label": "Spalva (svarbiau už nustatymą)",
+          "label": "Spalva (vietoj nustatymo)",
           "help": "Spalva vietoj nustatymų „Raudona“, „Žalia“ ir „Mėlyna“: prijunk mazgą „Spalva“ (spalvą išsirink jo parinkikliu), „Sukurti spalvą“ arba spalvos kintamąjį. Neprijungta: nustatymai „Raudona“, „Žalia“ ir „Mėlyna“."
         }
       },
@@ -8520,7 +8520,7 @@
     },
     "ent~kind_of": {
       "title": "Esybės rūšis",
-      "help": "Tipo patikra: kas yra esybė, kaip įtaisytasis išvardijimas „Esybės rūšis“: Žaidėjas, Botas, Būtybė, NPC, Interaktyvus objektas, Komponentas, Rekvizitas („Atspawninti rekvizitą“), Žemėlapio esybė arba Nėra. Prijunk prie „Perjungti pagal išvardijimą“: po išvestį kiekvienai rūšiai, nieko nereikia rašyti.",
+      "help": "Tipo patikra: kas yra esybė, kaip integruotasis išvardijimas „Esybės rūšis“: Žaidėjas, Botas, Būtybė, NPC, Interaktyvus objektas, Komponentas, Propas („Atspawninti propą“), Žemėlapio esybė arba Nėra. Prijunk prie „Perjungti pagal išvardijimą“: po išvestį kiekvienai rūšiai, nieko nereikia rašyti.",
       "in": {
         "in": {
           "label": "Esybė",
@@ -8530,13 +8530,13 @@
       "out": {
         "out": {
           "label": "Rūšis",
-          "help": "Rūšis: esybės rūšis (žaidėjas, botas, būtybė, NPC...)."
+          "help": "Rūšis: esybės rūšis (žaidėjas, botas, būtybė, NPC…)."
         }
       }
     },
     "ent~comp_kind": {
       "title": "Komponento rūšis",
-      "help": "Tipo patikra: kokios rūšies žaidimo režimo komponentas yra esybė, kaip įtaisytasis išvardijimas „Komponento rūšis“ (užėmimo taškas, parduotuvė, barikada, laiku valdomos durys...), arba Nėra. Prijunk prie „Perjungti pagal išvardijimą“, kad gautum po išvestį kiekvienai rūšiai.",
+      "help": "Tipo patikra: kokios rūšies žaidimo režimo komponentas yra esybė, kaip integruotasis išvardijimas „Komponento rūšis“ (užėmimo taškas, parduotuvė, barikada, laiku valdomos durys…), arba Nėra. Prijunk prie „Perjungti pagal išvardijimą“, kad gautum po išvestį kiekvienai rūšiai.",
       "in": {
         "in": {
           "label": "Esybė",
@@ -8552,7 +8552,7 @@
     },
     "ent~is_component": {
       "title": "Ar komponentas",
-      "help": "Tipo patikra: ar esybė yra žaidimo režimo komponentas (bet koks arba tam tikros rūšies: užėmimo taškas, parduotuvė, barikada...)?",
+      "help": "Tipo patikra: ar esybė yra žaidimo režimo komponentas (bet koks arba tam tikros rūšies: užėmimo taškas, parduotuvė, barikada…)?",
       "example": "Kai prasideda raundas, mazgas „Ar komponentas“ nuskaitomas ir išvedamas į serverio konsolę.",
       "in": {
         "in": {
@@ -8583,7 +8583,7 @@
             "ls_supply_crate": "Atsargų dėžė",
             "ls_perk_machine": "Perkų automatas",
             "ls_upgrade_bench": "Tobulinimo stalas",
-            "ls_mystery_box": "Paslapties dėžė",
+            "ls_mystery_box": "Paslaptinga dėžė",
             "ls_meeting_point": "Susirinkimo vieta",
             "ls_moving_platform": "Judanti platforma",
             "ls_timed_door": "Laiku valdomos durys",
@@ -8846,7 +8846,7 @@
     },
     "bots~phase": {
       "title": "Botai: fazė",
-      "help": "Pasako botams, kuri tai žaidimo dalis: „Grobis“ (niekas nėra priešas: jie apsiginkluoja ir laikosi atokiau vienas nuo kito), „Kova“ arba vėl įprastai. „Charakterio įtaka“: 0 – botai paklūsta tiksliai; 50 – kaip įprasta; 100 – sprendžia kiekvieno boto charakteris ir įgūdžiai (atsargus gali atsisakyti rizikingos užduoties, lėtas pradeda vėliau).",
+      "help": "Pasako botams, kuri tai žaidimo dalis: „Grobio rinkimas“ (niekas nėra priešas: jie apsiginkluoja ir laikosi atokiau vienas nuo kito), „Kova“ arba vėl įprastai. „Charakterio įtaka“: 0 – botai paklūsta tiksliai; 50 – kaip įprasta; 100 – sprendžia kiekvieno boto charakteris ir įgūdžiai (atsargus gali atsisakyti rizikingos užduoties, lėtas pradeda vėliau).",
       "example": "Kai prasideda raundas, paleidžiamas mazgas „Botai: fazė“.",
       "in": {
         "exec": {
@@ -8865,9 +8865,9 @@
       "params": {
         "phase": {
           "label": "Fazė",
-          "help": "Pasirink: Grobis (be priešų), Kova, Įprasta.",
+          "help": "Pasirink: Grobio rinkimas (be priešų), Kova, Įprasta.",
           "choices": {
-            "loot": "Grobis (be priešų)",
+            "loot": "Grobio rinkimas (be priešų)",
             "fight": "Kova",
             "off": "Įprasta"
           }
@@ -9072,7 +9072,7 @@
     },
     "bots~goal": {
       "title": "Botai: tikslas",
-      "help": "Duoda botams užduotį prie esybės: ją ginti ar užimti, naudoti (laikyti USE), apiplėšti arba nueiti ir ten laikytis, su prioritetu (0–100), kelias sekundes, tam tikru spinduliu. „Charakterio įtaka“: 0 – botai paklūsta tiksliai; 50 – kaip įprasta; 100 – sprendžia kiekvieno boto charakteris ir įgūdžiai (atsargus gali atsisakyti rizikingos užduoties, lėtas pradeda vėliau).",
+      "help": "Duoda botams užduotį prie esybės: ją ginti ar užimti, naudoti (laikyti USE), surinkti grobį arba nueiti ir ten laikytis, su prioritetu (0–100), kelias sekundes, tam tikru spinduliu. „Charakterio įtaka“: 0 – botai paklūsta tiksliai; 50 – kaip įprasta; 100 – sprendžia kiekvieno boto charakteris ir įgūdžiai (atsargus gali atsisakyti rizikingos užduoties, lėtas pradeda vėliau).",
       "example": "Kai prasideda raundas, paleidžiamas mazgas „Botai: tikslas“.",
       "in": {
         "exec": {
@@ -9122,12 +9122,12 @@
         },
         "kind": {
           "label": "Tikslas",
-          "help": "Pasirink: Ginti, Užimti, Naudoti, Apiplėšti, Nueiti ir laikytis ten, Medžioti (žaidėją ar būtybę, kad ir kur eitų).",
+          "help": "Pasirink: Ginti, Užimti, Naudoti, Surinkti grobį, Nueiti ir laikytis ten, Medžioti (žaidėją ar būtybę, kad ir kur eitų).",
           "choices": {
             "defend": "Ginti",
             "capture": "Užimti",
             "use": "Naudoti",
-            "loot": "Apiplėšti",
+            "loot": "Surinkti grobį",
             "go_hold": "Nueiti ir laikytis ten",
             "hunt": "Medžioti (žaidėją ar būtybę, kad ir kur eitų)"
           }
@@ -9186,13 +9186,13 @@
         },
         "kind": {
           "label": "Tikslai",
-          "help": "Pasirink: Visi, Ginti, Užimti, Naudoti, Apiplėšti, Nueiti ir laikytis.",
+          "help": "Pasirink: Visi, Ginti, Užimti, Naudoti, Surinkti grobį, Nueiti ir laikytis.",
           "choices": {
             "0": "Visi",
             "defend": "Ginti",
             "capture": "Užimti",
             "use": "Naudoti",
-            "loot": "Apiplėšti",
+            "loot": "Surinkti grobį",
             "go_hold": "Nueiti ir laikytis"
           }
         }
@@ -9200,7 +9200,7 @@
     },
     "bots~offer": {
       "title": "Botai: pasiūlymas",
-      "help": "Praneša botams, kad čia kažką galima nusipirkti ar panaudoti už kainą (perką, tobulinimo stalą, paslapties dėžę, spąstus, bokštelio vietą); jie tai paima kaip žmogus, kai gali sau leisti ir aplink ramu. „Charakterio įtaka“: 0 – botai paklūsta tiksliai; 50 – kaip įprasta; 100 – sprendžia kiekvieno boto charakteris ir įgūdžiai (atsargus gali atsisakyti rizikingos užduoties, lėtas pradeda vėliau).",
+      "help": "Praneša botams, kad čia kažką galima nusipirkti ar panaudoti už kainą (perką, tobulinimo stalą, paslaptingą dėžę, spąstus, bokštelio vietą); jie tai paima kaip žmogus, kai gali sau leisti ir aplink ramu. „Charakterio įtaka“: 0 – botai paklūsta tiksliai; 50 – kaip įprasta; 100 – sprendžia kiekvieno boto charakteris ir įgūdžiai (atsargus gali atsisakyti rizikingos užduoties, lėtas pradeda vėliau).",
       "example": "Kai prasideda raundas, paleidžiamas mazgas „Botai: pasiūlymas“.",
       "in": {
         "exec": {
@@ -9246,11 +9246,11 @@
         },
         "kind": {
           "label": "Rūšis",
-          "help": "Pasirink: Perkas, Tobulinimo stalas, Paslapties dėžė, Spąstų jungiklis, Bokštelio vieta, Interaktyvus objektas (jie paspaudžia E), Radinys (jie per jį pereina; „Kaina“ – jo svoris 0–100, „Eilė“ 0 – daiktas, 1 – ginklas, 2 – gyvybės).",
+          "help": "Pasirink: Perkas, Tobulinimo stalas, Paslaptinga dėžė, Spąstų jungiklis, Bokštelio vieta, Interaktyvus objektas (jie paspaudžia E), Radinys (jie per jį pereina; „Kaina“ – jo svoris 0–100, „Eilė“ 0 – daiktas, 1 – ginklas, 2 – gyvybės).",
           "choices": {
             "perk": "Perkas",
             "bench": "Tobulinimo stalas",
-            "box": "Paslapties dėžė",
+            "box": "Paslaptinga dėžė",
             "trap": "Spąstų jungiklis",
             "turret": "Bokštelio vieta",
             "use": "Interaktyvus objektas (jie paspaudžia E)",
@@ -9408,7 +9408,7 @@
     },
     "bot~skill": {
       "title": "Boto prigimtis",
-      "help": "Boto prigimtis, kaip ją žaidžia botų smegenys: „Įgūdžiai“, „Agresyvumas“, „Komandinis darbas“ ir „Godumas“ (0–100) bei žaidimo stilius (rusher, lurker, careful, camper...). Žmonėms – 0 ir tuščia.",
+      "help": "Boto prigimtis, kaip ją žaidžia botų smegenys: „Įgūdžiai“, „Agresyvumas“, „Komandinis darbas“ ir „Godumas“ (0–100) bei žaidimo stilius (rusher, lurker, careful, camper…). Žmonėms – 0 ir tuščia.",
       "example": "Kai žaidėjas atsispawnina, mazgas „Boto prigimtis“ nuskaitomas ir išvedamas į serverio konsolę.",
       "in": {
         "bot": {
@@ -9492,7 +9492,7 @@
     },
     "comp~load_pack": {
       "title": "Įkelti žemėlapio paketą",
-      "help": "Įkelia kito režimo žemėlapio paketą šiam žemėlapiui (configs/gamemodes/components/<map>.<pack>.ini): br, laststand...",
+      "help": "Įkelia kito režimo žemėlapio paketą šiam žemėlapiui (configs/gamemodes/components/<map>.<pack>.ini): br, laststand…",
       "example": "Kai prasideda raundas, paleidžiamas mazgas „Įkelti žemėlapio paketą“.",
       "in": {
         "exec": {
@@ -9720,17 +9720,17 @@
         },
         "zone": {
           "label": "Pataikymo zona",
-          "help": "Pataikymo zona: kur pataikyta (head, chest, stomach...)."
+          "help": "Pataikymo zona: kur pataikyta (head, chest, stomach…)."
         },
         "dmg_kind": {
           "label": "Žalos rūšis",
-          "help": "Žalos rūšis: kokia tai žala (shot, slash, blast, burn, fall...)."
+          "help": "Žalos rūšis: kokia tai žala (shot, slash, blast, burn, fall…)."
         }
       }
     },
     "dmg~block": {
       "title": "Blokuoti žalą",
-      "help": "Žala neįvyksta. Tik srautui „Žaidėjas tuoj bus sužeistas“.",
+      "help": "Žala neįvyksta. Veikia tik sraute po „Žaidėjas tuoj bus sužeistas“.",
       "example": "Kai žaidėjas tuoj bus sužeistas, paleidžiamas mazgas „Blokuoti žalą“.",
       "in": {
         "exec": {
@@ -9745,7 +9745,7 @@
     },
     "dmg~scale": {
       "title": "Padauginti žalą",
-      "help": "Padaugina žalą (0,5 ją perpus sumažina). Tik srautui „Žaidėjas tuoj bus sužeistas“.",
+      "help": "Padaugina žalą (0,5 ją perpus sumažina). Veikia tik sraute po „Žaidėjas tuoj bus sužeistas“.",
       "example": "Kai žaidėjas tuoj bus sužeistas, paleidžiamas mazgas „Padauginti žalą“.",
       "in": {
         "exec": {
@@ -9770,7 +9770,7 @@
     },
     "dmg~set": {
       "title": "Nustatyti žalą",
-      "help": "Nustato žalą į šią reikšmę. Tik srautui „Žaidėjas tuoj bus sužeistas“.",
+      "help": "Nustato žalą į šią reikšmę. Veikia tik sraute po „Žaidėjas tuoj bus sužeistas“.",
       "example": "Kai žaidėjas tuoj bus sužeistas, paleidžiamas mazgas „Nustatyti žalą“.",
       "in": {
         "exec": {
@@ -10396,7 +10396,7 @@
       },
       "params": {
         "closed": {
-          "label": "Pradėti uždarytą",
+          "label": "Iš pradžių uždaryta",
           "help": "Įjungta arba išjungta."
         }
       }
@@ -10465,14 +10465,14 @@
       },
       "params": {
         "closed": {
-          "label": "Pradėti uždarytą",
+          "label": "Iš pradžių uždaryta",
           "help": "Įjungta arba išjungta."
         }
       }
     },
     "flow~flipflop": {
       "title": "Pakaitomis",
-      "help": "Eina į A, tada į B, tada vėl į A... „Ar A“ parodo, kas ką tik buvo.",
+      "help": "Eina į A, tada į B, tada vėl į A… „Ar A“ parodo, kas ką tik buvo.",
       "example": "Kai prasideda raundas, paleidžiamas mazgas „Pakaitomis“ ir išvedamas jo rezultatas.",
       "in": {
         "exec": {
@@ -10586,7 +10586,7 @@
     "flow~while": {
       "title": "While ciklas",
       "help": "Paleidžia „Ciklo kūnas“, kol sąlyga teisinga (tikrinama kaskart; daugiausia „Riba“ kartų), tada „Atlikta“.",
-      "more": "Kartoja „Ciklo kūnas“, kol sąlyga teisinga. „Riba“ sustabdo po tiek kartų, kad niekada netampanti klaidinga sąlyga negalėtų užšaldyti serverio.",
+      "more": "Kartoja „Ciklo kūnas“, kol sąlyga teisinga. „Riba“ sustabdo po tiek kartų, kad sąlyga, kuri niekada netampa „Netiesa“, negalėtų užšaldyti serverio.",
       "risk": "Niekada nesibaigiantį ciklą sustabdo „Riba“; skydelis „Problemos“ praneša, kada tai įvyko.",
       "example": "Kai prasideda raundas, paleidžiamas mazgas „While ciklas“.",
       "in": {
@@ -10637,7 +10637,7 @@
           "help": "Paleidžiama po kartą kiekvienam žingsniui."
         },
         "item": {
-          "label": "Daiktas",
+          "label": "Elementas",
           "help": "Elementas: „Talpina“ nurodyto tipo."
         },
         "index": {
@@ -10729,7 +10729,7 @@
     },
     "flow~if_valid": {
       "title": "Jei galiojantis",
-      "help": "Eina į „Galiojantis“, kai esybė yra, kitaip į „Negaliojantis“. Tinka bet kokia esybės nuoroda: žaidėjas ar botas, rekvizitas, būtybė, NPC, interaktyvus objektas, komponentas, atspawninta esybė ar ginklas (spawno mazgo „Esybė“), žemėlapio esybė. Pašalinta negalioja.",
+      "help": "Eina į „Galiojantis“, kai esybė yra, kitaip į „Negaliojantis“. Tinka bet kokia esybės nuoroda: žaidėjas ar botas, propas, būtybė, NPC, interaktyvus objektas, komponentas, atspawninta esybė ar ginklas (spawno mazgo „Esybė“), žemėlapio esybė. Pašalinta negalioja.",
       "example": "Kai prasideda raundas, paleidžiamas mazgas „Jei galiojantis“.",
       "in": {
         "exec": {
@@ -10963,7 +10963,7 @@
     },
     "creature~type": {
       "title": "Būtybės tipas",
-      "help": "Būtybės tipas (zombie, runner...); kitiems objektams – tuščia.",
+      "help": "Būtybės tipas (zombie, runner…); kitiems objektams – tuščia.",
       "example": "Kai prasideda raundas, mazgas „Būtybės tipas“ nuskaitomas ir išvedamas į serverio konsolę.",
       "in": {
         "creature": {
@@ -11546,7 +11546,7 @@
       }
     },
     "timer~clear": {
-      "title": "Išvalyti laikmatį",
+      "title": "Atšaukti laikmatį",
       "help": "Sustabdo laikmatį: „Laikmatis“ iš „Delsa“, „Kartoti“, „Atgalinis skaičiavimas“, „Nustatyti laikmatį funkcija“ ar „Nustatyti laikmatį įvykiu“.",
       "in": {
         "exec": {
@@ -11679,7 +11679,7 @@
     },
     "cond~is_valid": {
       "title": "Ar galiojantis",
-      "help": "Ar esybė yra? Tinka bet kokia esybės nuoroda: žaidėjas ar botas, rekvizitas, būtybė, NPC, interaktyvus objektas, komponentas, atspawninta esybė ar ginklas (spawno mazgo „Esybė“), žemėlapio esybė. Pašalinta negalioja.",
+      "help": "Ar esybė yra? Tinka bet kokia esybės nuoroda: žaidėjas ar botas, propas, būtybė, NPC, interaktyvus objektas, komponentas, atspawninta esybė ar ginklas (spawno mazgo „Esybė“), žemėlapio esybė. Pašalinta negalioja.",
       "example": "Kai prasideda raundas, mazgas „Ar galiojantis“ nuskaitomas ir išvedamas į serverio konsolę.",
       "in": {
         "in": {
@@ -11767,7 +11767,7 @@
     },
     "math~clamp": {
       "title": "Apriboti",
-      "help": "Išlaiko skaičių tarp „Min“ ir „Maks“.",
+      "help": "Išlaiko skaičių tarp „Min“ ir „Maks.“.",
       "example": "Kai prasideda raundas, mazgas „Apriboti“ nuskaitomas ir išvedamas į serverio konsolę.",
       "in": {
         "a": {
@@ -11779,8 +11779,8 @@
           "help": "Min: skaičius. Palik tuščią, kad būtų naudojamas nustatymas."
         },
         "max": {
-          "label": "Maks",
-          "help": "Maks: skaičius. Palik tuščią, kad būtų naudojamas nustatymas."
+          "label": "Maks.",
+          "help": "Maks.: skaičius. Palik tuščią, kad būtų naudojamas nustatymas."
         }
       },
       "out": {
@@ -11799,7 +11799,7 @@
           "help": "Skaičius nuo -100000 iki 100000. Jei į to paties pavadinimo jungtį įeina laidas, naudojamas jis."
         },
         "max": {
-          "label": "Maks",
+          "label": "Maks.",
           "help": "Skaičius nuo -100000 iki 100000. Jei į to paties pavadinimo jungtį įeina laidas, naudojamas jis."
         }
       }
@@ -11845,7 +11845,7 @@
     },
     "math~in_range": {
       "title": "Ar intervale",
-      "help": "Ar skaičius yra nuo „Min“ iki „Maks“?",
+      "help": "Ar skaičius yra nuo „Min“ iki „Maks.“?",
       "example": "Kai prasideda raundas, mazgas „Ar intervale“ nuskaitomas ir išvedamas į serverio konsolę.",
       "in": {
         "a": {
@@ -11857,8 +11857,8 @@
           "help": "Min: skaičius. Palik tuščią, kad būtų naudojamas nustatymas."
         },
         "max": {
-          "label": "Maks",
-          "help": "Maks: skaičius. Palik tuščią, kad būtų naudojamas nustatymas."
+          "label": "Maks.",
+          "help": "Maks.: skaičius. Palik tuščią, kad būtų naudojamas nustatymas."
         }
       },
       "out": {
@@ -11873,7 +11873,7 @@
           "help": "Skaičius nuo -100000 iki 100000. Jei į to paties pavadinimo jungtį įeina laidas, naudojamas jis."
         },
         "max": {
-          "label": "Maks",
+          "label": "Maks.",
           "help": "Skaičius nuo -100000 iki 100000. Jei į to paties pavadinimo jungtį įeina laidas, naudojamas jis."
         }
       }
@@ -11897,7 +11897,7 @@
     },
     "text~literal": {
       "title": "Tekstas",
-      "help": "Šiek tiek teksto.",
+      "help": "Tekstas.",
       "example": "Kai prasideda raundas, mazgas „Tekstas“ nuskaitomas ir išvedamas į serverio konsolę.",
       "out": {
         "out": {
@@ -12041,7 +12041,7 @@
     },
     "text~from": {
       "title": "Į tekstą",
-      "help": "Reikšmė kaip tekstas: skaičius, žaidėjo vardas, vektorius, išvardijimo pavadinimas...",
+      "help": "Reikšmė kaip tekstas: skaičius, žaidėjo vardas, vektorius, išvardijimo pavadinimas…",
       "in": {
         "a": {
           "label": "Reikšmė",
@@ -12063,7 +12063,7 @@
     },
     "marker~find": {
       "title": "Rasti žymeklį",
-      "help": "Šios rūšies žemėlapio žymeklis (1-asis, 2-asis... žemėlapio tvarka; kelio taškai – jų tvarka), kur jis yra ir ar žemėlapis jį turi.",
+      "help": "Šios rūšies žemėlapio žymeklis (1-asis, 2-asis… žemėlapio tvarka; kelio taškai – jų tvarka), kur jis yra ir ar žemėlapis jį turi.",
       "in": {
         "n": {
           "label": "Kuris",
@@ -12090,7 +12090,7 @@
           "help": "Pasirenkama iš paties režimo dalių."
         },
         "n": {
-          "label": "Kuris (1-asis, 2-asis...)",
+          "label": "Kuris (1-asis, 2-asis…)",
           "help": "Skaičius nuo 1 iki 128. Jei į to paties pavadinimo jungtį įeina laidas, naudojamas jis."
         }
       }
@@ -12401,7 +12401,7 @@
     },
     "ent~transform": {
       "title": "Gauti esybės transformaciją",
-      "help": "Bet kurios esybės vieta ir judėjimas: žaidėjo, būtybės, rekvizito, žemėlapio esybės. „Pozicija“ (brusho esybės vidurys, kai ji neturi origin), „Pasukimas“ (posvyris, posūkis, pokrypis; žaidėjo žvilgsnis), „Greičio vektorius“, jos dėžė („Min“, „Maks“, „Centras“) ir ar ji stovi ant žemės.",
+      "help": "Bet kurios esybės vieta ir judėjimas: žaidėjo, būtybės, propo, žemėlapio esybės. „Pozicija“ (brusho esybės vidurys, kai ji neturi origin), „Pasukimas“ (posvyris, posūkis, pokrypis; žaidėjo žvilgsnis), „Greičio vektorius“, jos dėžė („Min“, „Maks.“, „Centras“) ir ar ji stovi ant žemės.",
       "example": "Kai prasideda raundas, mazgas „Gauti esybės transformaciją“ nuskaitomas ir išvedamas į serverio konsolę.",
       "in": {
         "in": {
@@ -12427,8 +12427,8 @@
           "help": "Min: pozicija arba kryptis (X, Y, Z)."
         },
         "maxs": {
-          "label": "Maks",
-          "help": "Maks: pozicija arba kryptis (X, Y, Z)."
+          "label": "Maks.",
+          "help": "Maks.: pozicija arba kryptis (X, Y, Z)."
         },
         "center": {
           "label": "Centras",
@@ -12446,7 +12446,7 @@
     },
     "ent~position": {
       "title": "Gauti esybės poziciją",
-      "help": "Kur yra esybė (žaidėjas, būtybė, rekvizitas; brusho esybės vidurys).",
+      "help": "Kur yra esybė (žaidėjas, būtybė, propas; brusho esybės vidurys).",
       "example": "Kai prasideda raundas, mazgas „Gauti esybės poziciją“ nuskaitomas ir išvedamas į serverio konsolę.",
       "in": {
         "in": {
@@ -12480,7 +12480,7 @@
     },
     "ent~distance": {
       "title": "Atstumas tarp",
-      "help": "Koks atstumas tarp dviejų dalykų: kiekvienas jų – esybė (žaidėjas, būtybė...) arba taškas.",
+      "help": "Koks atstumas tarp dviejų dalykų: kiekvienas jų – esybė (žaidėjas, būtybė…) arba taškas.",
       "example": "Kai prasideda raundas, mazgas „Atstumas tarp“ nuskaitomas ir išvedamas į serverio konsolę.",
       "in": {
         "a": {
@@ -12601,7 +12601,7 @@
     },
     "struct~make": {
       "title": "Sukurti struktūrą",
-      "help": "Struktūra iš jos laukų. Kiekvienas laukas – viena reikšmė (skaičius, taip/ne, tekstas, vektorius, spalva, failas (modelis, spraitas, garsas ar decal), žaidėjas, esybė ar esybės nuoroda (NPC, būtybė, sviedinys...), komanda, laikmatis, garso ciklas ar išvardijimas); sąrašui – struktūrų masyvas.",
+      "help": "Struktūra iš jos laukų. Kiekvienas laukas – viena reikšmė (skaičius, taip/ne, tekstas, vektorius, spalva, failas (modelis, spraitas, garsas ar decal), žaidėjas, esybė ar esybės nuoroda (NPC, būtybė, sviedinys…), komanda, laikmatis, garso ciklas ar išvardijimas); sąrašui – struktūrų masyvas.",
       "out": {
         "out": {
           "label": "Struktūra",
@@ -12620,7 +12620,7 @@
     },
     "struct~break": {
       "title": "Išskaidyti struktūrą",
-      "help": "Struktūros laukai, kiekvienas – viena reikšmė (skaičius, tekstas, spalva, failas, esybė ar nuoroda, išvardijimas...).",
+      "help": "Struktūros laukai, kiekvienas – viena reikšmė (skaičius, tekstas, spalva, failas, esybė ar nuoroda, išvardijimas…).",
       "in": {
         "in": {
           "label": "Struktūra",
@@ -12772,7 +12772,7 @@
           "help": "Masyvas: „Talpina“ nurodyto tipo sąrašas. Reikia laido."
         },
         "item": {
-          "label": "Daiktas",
+          "label": "Elementas",
           "help": "Elementas: „Talpina“ nurodyto tipo. Nebūtina."
         }
       },
@@ -12804,7 +12804,7 @@
           "help": "Masyvas: „Talpina“ nurodyto tipo sąrašas. Reikia laido."
         },
         "item": {
-          "label": "Daiktas",
+          "label": "Elementas",
           "help": "Elementas: „Talpina“ nurodyto tipo. Nebūtina."
         },
         "at": {
@@ -12840,7 +12840,7 @@
           "help": "Masyvas: „Talpina“ nurodyto tipo sąrašas. Reikia laido."
         },
         "item": {
-          "label": "Daiktas",
+          "label": "Elementas",
           "help": "Elementas: „Talpina“ nurodyto tipo. Nebūtina."
         }
       },
@@ -12908,7 +12908,7 @@
           "help": "Indeksas: skaičius. Palik tuščią, kad būtų naudojamas nustatymas."
         },
         "item": {
-          "label": "Daiktas",
+          "label": "Elementas",
           "help": "Elementas: „Talpina“ nurodyto tipo. Nebūtina."
         }
       },
@@ -12999,7 +12999,7 @@
           "help": "Kokio tipo reikšmes talpina."
         },
         "order": {
-          "label": "Eilės numeris",
+          "label": "Tvarka",
           "help": "Pasirink: Mažiausi pirmi, Didžiausi pirmi.",
           "choices": {
             "asc": "Mažiausi pirmi",
@@ -13069,7 +13069,7 @@
           "help": "Masyvas: „Talpina“ nurodyto tipo sąrašas. Reikia laido."
         },
         "item": {
-          "label": "Daiktas",
+          "label": "Elementas",
           "help": "Elementas: „Talpina“ nurodyto tipo. Nebūtina."
         }
       },
@@ -13095,7 +13095,7 @@
           "help": "Masyvas: „Talpina“ nurodyto tipo sąrašas. Reikia laido."
         },
         "item": {
-          "label": "Daiktas",
+          "label": "Elementas",
           "help": "Elementas: „Talpina“ nurodyto tipo. Nebūtina."
         }
       },
@@ -13142,7 +13142,7 @@
           "help": "Paleidžia šį mazgą."
         },
         "map": {
-          "label": "Žemėlapis",
+          "label": "Žodynas",
           "help": "Žodynas. Reikia laido."
         },
         "key": {
@@ -13183,7 +13183,7 @@
           "help": "Paleidžia šį mazgą."
         },
         "map": {
-          "label": "Žemėlapis",
+          "label": "Žodynas",
           "help": "Žodynas. Reikia laido."
         },
         "key": {
@@ -13220,7 +13220,7 @@
           "help": "Paleidžia šį mazgą."
         },
         "map": {
-          "label": "Žemėlapis",
+          "label": "Žodynas",
           "help": "Žodynas. Reikia laido."
         }
       },
@@ -13250,7 +13250,7 @@
       "help": "Reikšmė pagal raktą ir ar ji ten buvo.",
       "in": {
         "map": {
-          "label": "Žemėlapis",
+          "label": "Žodynas",
           "help": "Žodynas. Reikia laido."
         },
         "key": {
@@ -13289,7 +13289,7 @@
       "help": "Ar raktas yra žodyne?",
       "in": {
         "map": {
-          "label": "Žemėlapis",
+          "label": "Žodynas",
           "help": "Žodynas. Reikia laido."
         },
         "key": {
@@ -13324,7 +13324,7 @@
       "help": "Kiek raktų turi žodynas.",
       "in": {
         "map": {
-          "label": "Žemėlapis",
+          "label": "Žodynas",
           "help": "Žodynas. Reikia laido."
         }
       },
@@ -13355,7 +13355,7 @@
       "help": "Žodyno raktų masyvas (išėjęs žaidėjas praleidžiamas).",
       "in": {
         "map": {
-          "label": "Žemėlapis",
+          "label": "Žodynas",
           "help": "Žodynas. Reikia laido."
         }
       },
@@ -13386,7 +13386,7 @@
       "help": "Žodyno reikšmių masyvas.",
       "in": {
         "map": {
-          "label": "Žemėlapis",
+          "label": "Žodynas",
           "help": "Žodynas. Reikia laido."
         }
       },
@@ -13869,15 +13869,15 @@
       "params": {
         "button": {
           "label": "Klavišas",
-          "help": "Pasirink: Šūvis (attack), Attack 2 (dešinysis spustelėjimas), Use (E), Šuolis, Tupėti, Perkrauti, Eiti (Shift), Pirmyn, Atgal, Į kairę, Į dešinę, Bet kuris iš šių.",
+          "help": "Pasirink: Šūvis (attack), Antrinis šūvis (dešinysis pelės mygtukas), Use (E), Šuolis, Tupėjimas, Perkrovimas, Ėjimas (Shift), Pirmyn, Atgal, Į kairę, Į dešinę, Bet kuris iš šių.",
           "choices": {
             "attack": "Šūvis (attack)",
-            "attack2": "Attack 2 (dešinysis spustelėjimas)",
+            "attack2": "Antrinis šūvis (dešinysis pelės mygtukas)",
             "use": "Use (E)",
             "jump": "Šuolis",
-            "duck": "Tupėti",
-            "reload": "Perkrauti",
-            "walk": "Eiti (Shift)",
+            "duck": "Tupėjimas",
+            "reload": "Perkrovimas",
+            "walk": "Ėjimas (Shift)",
             "forward": "Pirmyn",
             "back": "Atgal",
             "left": "Į kairę",
@@ -13919,15 +13919,15 @@
       "params": {
         "button": {
           "label": "Klavišas",
-          "help": "Pasirink: Šūvis (attack), Attack 2 (dešinysis spustelėjimas), Use (E), Šuolis, Tupėti, Perkrauti, Eiti (Shift), Pirmyn, Atgal, Į kairę, Į dešinę.",
+          "help": "Pasirink: Šūvis (attack), Antrinis šūvis (dešinysis pelės mygtukas), Use (E), Šuolis, Tupėjimas, Perkrovimas, Ėjimas (Shift), Pirmyn, Atgal, Į kairę, Į dešinę.",
           "choices": {
             "attack": "Šūvis (attack)",
-            "attack2": "Attack 2 (dešinysis spustelėjimas)",
+            "attack2": "Antrinis šūvis (dešinysis pelės mygtukas)",
             "use": "Use (E)",
             "jump": "Šuolis",
-            "duck": "Tupėti",
-            "reload": "Perkrauti",
-            "walk": "Eiti (Shift)",
+            "duck": "Tupėjimas",
+            "reload": "Perkrovimas",
+            "walk": "Ėjimas (Shift)",
             "forward": "Pirmyn",
             "back": "Atgal",
             "left": "Į kairę",
@@ -13957,7 +13957,7 @@
       },
       "params": {
         "command": {
-          "label": "Komanda (ls_...)",
+          "label": "Komanda (ls_…)",
           "help": "Pavadinimas, kaip jį žino žemėlapis ar žaidimas (raidės, skaitmenys, _ . -)."
         }
       }
@@ -13987,7 +13987,7 @@
           "help": "Pavadinimas, kaip jį žino žemėlapis ar žaidimas (raidės, skaitmenys, _ . -)."
         },
         "command": {
-          "label": "Komanda (ls_...)",
+          "label": "Komanda (ls_…)",
           "help": "Pavadinimas, kaip jį žino žemėlapis ar žaidimas (raidės, skaitmenys, _ . -)."
         }
       }
@@ -13995,7 +13995,7 @@
     "cd~start": {
       "title": "Pradėti atvėsimą",
       "help": "Pradeda atvėsimą pagal pavadinimą (pvz., dash) „Sekundės“ trukmei: kiekvienam žaidėjui, kiekvienai komandai ar visiems. „Ar paruošta“ sako „ne“, kol jis nesibaigia.",
-      "more": "Vienas atvėsimas kiekvienam gebėjimo pavadinimui: kiekvienam žaidėjui, kiekvienai komandai arba vienas visiems. Pradėk jį panaudojus gebėjimą, prieš leisdamas vėl paleisti, patikrink „Ar paruošta“. Žaidėjo atvėsimai išvalomi jam išėjus; naujas žemėlapis išvalo visus.",
+      "more": "Vienas atvėsimas kiekvienam gebėjimo pavadinimui: kiekvienam žaidėjui, kiekvienai komandai arba vienas visiems. Pradėk jį panaudojus gebėjimą, o prieš leidžiant vėl jį naudoti, patikrink „Ar paruošta“. Žaidėjo atvėsimai išvalomi jam išėjus; naujas žemėlapis išvalo visus.",
       "example": "Kai prasideda raundas, paleidžiamas mazgas „Pradėti atvėsimą“.",
       "in": {
         "exec": {
@@ -14152,8 +14152,8 @@
     },
     "item~picked_up": {
       "title": "Daiktas paimtas",
-      "help": "Suveikia, kai žaidėjas paima ginklą ar daiktą nuo žemės (ne kai jį nusiperka ar duoda režimas). „Daiktas“ – jo trumpas pavadinimas: ak47, kevlar, hegrenade...",
-      "more": "Ginklai ir granatos nuo žemės (išmesti arba žemėlapio ginklinės), ir šarvai iš žemėlapio ginklinės. Ne tai, kas nupirkta, duota režimo ar išdalinta per spawną.",
+      "help": "Suveikia, kai žaidėjas paima ginklą ar daiktą nuo žemės (ne kai jį nusiperka ar duoda režimas). „Daiktas“ – jo trumpas pavadinimas: ak47, kevlar, hegrenade…",
+      "more": "Ginklai ir granatos nuo žemės (išmesti arba iš žemėlapio ginklinės) ir šarvai iš žemėlapio ginklinės. Ne tai, kas nupirkta, duota režimo ar išdalinta per spawną.",
       "example": "Mazgas „Daiktas paimtas“ išveda savo duomenis į serverio konsolę.",
       "out": {
         "then": {
@@ -14218,7 +14218,7 @@
           "help": "Įjungta arba išjungta."
         },
         "what": {
-          "label": "Laikyti pilną",
+          "label": "Pildyti",
           "help": "Pasirink: Apkabą, Atsarginius, Abu.",
           "choices": {
             "clip": "Apkabą",
@@ -14236,7 +14236,7 @@
       "title": "Šaudymo sparta",
       "help": "Priverčia žaidėjo ginklus šaudyti greičiau (2 = dvigubai greičiau) arba lėčiau (0,5 = perpus). 1 – įprasta. „Atstatyti mirus“: mirus grįžta į 1.",
       "more": "Po kiekvieno šūvio pakeičia laiką tarp šūvių, tad atsižvelgia į kiekvieno ginklo greitį (2 priverčia AK-47 šaudyti dvigubai greičiau). Labai didelės reikšmės gali atrodyti keistai: animacijos lieka ginklo.",
-      "cost": "Kabliukas kiekvieno ginklo šūviui, tik kai režimas turi ginklų derinimo mazgą.",
+      "cost": "Perėmimas (hook) kiekvieno ginklo šūviui, tik kai režimas turi ginklų derinimo mazgą.",
       "example": "Kai žaidėjas atsispawnina, paleidžiamas mazgas „Šaudymo sparta“.",
       "in": {
         "exec": {
@@ -14423,8 +14423,8 @@
     },
     "save~top": {
       "title": "Geriausi žaidėjai",
-      "help": "Geriausi žaidėjai pagal išsaugotą reikšmę („Išsaugota reikšmė“ pavadinimą), nuo didžiausios ar nuo mažiausios, ir neprisijungę (išsaugojimo failas saugo jų vardus): „Kaskart“ paleidžiama po kartą kiekvienai vietai su „Vieta“, „Vardas“ ir „Reikšmė“, tada „Tada“. Kiek vietų: „Geriausių žaidėjų vietos“ režimo skiltyje „Ribos“ (pradžioje 10).",
-      "more": "Nuskaito kiekvieno žaidėjo vienos „Išsaugota reikšmė“ (pagal pavadinimą) reikšmę iš išsaugojimo failo, tad skaičiuojami ir serveryje nesantys žaidėjai, pavadinti taip, kaip matyti paskutinį kartą. „Kaskart“ paleidžiama po kartą kiekvienai vietai, geriausi pirmi. Kiek vietų – „Geriausių žaidėjų vietos“, nustatymas režimo grupėje „Ribos“, pradžioje 10 (patikros įspėja virš 50).",
+      "help": "Geriausi žaidėjai pagal išsaugotą reikšmę („Išsaugota reikšmė“ pavadinimą), nuo didžiausios ar nuo mažiausios, ir neprisijungę (išsaugojimo failas saugo jų vardus): „Kaskart“ paleidžiama po kartą kiekvienai vietai su „Vieta“, „Vardas“ ir „Reikšmė“, tada „Tada“. Kiek vietų: „Geriausių žaidėjų vietų“ režimo skiltyje „Ribos“ (pradžioje 10).",
+      "more": "Nuskaito kiekvieno žaidėjo vienos „Išsaugota reikšmė“ (pagal pavadinimą) reikšmę iš išsaugojimo failo, tad skaičiuojami ir serveryje nesantys žaidėjai, pavadinti taip, kaip matyti paskutinį kartą. „Kaskart“ paleidžiama po kartą kiekvienai vietai, geriausi pirmi. Kiek vietų – „Geriausių žaidėjų vietų“, nustatymas režimo grupėje „Ribos“, pradžioje 10 (patikros įspėja virš 50).",
       "cost": "Kaskart pereina per visą išsaugojimo failą: leisk jį retkarčiais (raundo pradžioje, per čato komandą), ne kas tiką.",
       "example": "Kai prasideda raundas, paleidžiamas mazgas „Geriausi žaidėjai“ ir išvedamas jo rezultatas.",
       "in": {
@@ -14460,7 +14460,7 @@
           "help": "Pavadinimas, kaip jį žino žemėlapis ar žaidimas (raidės, skaitmenys, _ . -)."
         },
         "order": {
-          "label": "Eilės numeris",
+          "label": "Tvarka",
           "help": "Pasirink: Didžiausi pirmi, Mažiausi pirmi.",
           "choices": {
             "high": "Didžiausi pirmi",
@@ -14578,7 +14578,7 @@
     },
     "col~set_solid": {
       "title": "Nustatyti esybės susidūrimus",
-      "help": "Kaip susiduria rekvizitas, NPC ar atspawnintas objektas: kietas (blokuoja ir į jį pataikoma), trigeris (pro jį praeinama, bet jis jaučia prisilietimus) arba kiaurai praeinamas (nieko). Ne žaidėjams (jiems – „Žaidėjai praeina kiaurai vienas kitą“).",
+      "help": "Kaip susiduria propas, NPC ar atspawnintas objektas: kietas (blokuoja ir į jį pataikoma), trigeris (pro jį praeinama, bet jis jaučia prisilietimus) arba kiaurai praeinamas (nieko). Ne žaidėjams (jiems – „Žaidėjai praeina kiaurai vienas kitą“).",
       "example": "Kai prasideda raundas, paleidžiamas mazgas „Nustatyti esybės susidūrimus“ ir išvedamas jo rezultatas.",
       "in": {
         "exec": {
@@ -14646,23 +14646,23 @@
           "help": "Skaičius nuo -4096 iki 4096."
         },
         "maxx": {
-          "label": "Maks X",
+          "label": "Maks. X",
           "help": "Skaičius nuo -4096 iki 4096."
         },
         "maxy": {
-          "label": "Maks Y",
+          "label": "Maks. Y",
           "help": "Skaičius nuo -4096 iki 4096."
         },
         "maxz": {
-          "label": "Maks Z",
+          "label": "Maks. Z",
           "help": "Skaičius nuo -4096 iki 4096."
         }
       }
     },
     "col~takes_damage": {
-      "title": "Esybė gauna žalą",
-      "help": "Ar rekvizitą ar NPC galima sužeisti (įjungta), ar ne (išjungta). Ne žaidėjams (jiems – „Dievo režimas“).",
-      "example": "Kai prasideda raundas, paleidžiamas mazgas „Esybė gauna žalą“ ir išvedamas jo rezultatas.",
+      "title": "Nustatyti, ar esybę galima sužeisti",
+      "help": "Ar propą ar NPC galima sužeisti (įjungta), ar ne (išjungta). Ne žaidėjams (jiems – „Dievo režimas“).",
+      "example": "Kai prasideda raundas, paleidžiamas mazgas „Nustatyti, ar esybę galima sužeisti“ ir išvedamas jo rezultatas.",
       "in": {
         "exec": {
           "help": "Paleidžia šį mazgą."
@@ -14690,7 +14690,7 @@
     },
     "col~health": {
       "title": "Esybės gyvybės",
-      "help": "Esybės gyvybės (rekvizito, NPC, būtybės, žaidėjo).",
+      "help": "Esybės gyvybės (propo, NPC, būtybės, žaidėjo).",
       "example": "Kai prasideda raundas, mazgas „Esybės gyvybės“ nuskaitomas ir išvedamas į serverio konsolę.",
       "in": {
         "ent": {
@@ -14707,7 +14707,7 @@
     },
     "col~set_health": {
       "title": "Nustatyti esybės gyvybes",
-      "help": "Nustato rekvizito ar NPC gyvybes (bent 1; sunaikinti naudok jo paties žalą ar pašalinimą). Ne žaidėjams (jiems – „Nustatyti gyvybes“).",
+      "help": "Nustato propo ar NPC gyvybes (bent 1; sunaikinti naudok jo paties žalą ar pašalinimą). Ne žaidėjams (jiems – „Nustatyti gyvybes“).",
       "example": "Kai prasideda raundas, paleidžiamas mazgas „Nustatyti esybės gyvybes“ ir išvedamas jo rezultatas.",
       "in": {
         "exec": {
@@ -14785,7 +14785,7 @@
         },
         "reason": {
           "label": "Nesėkmės priežastis",
-          "help": "Nesėkmės priežastis: kodėl nepavyko atspawninti (none, blocked, out of entity slots...)."
+          "help": "Nesėkmės priežastis: kodėl nepavyko atspawninti (none, blocked, out of entity slots…)."
         }
       },
       "params": {
@@ -14849,7 +14849,7 @@
     },
     "vol~is_overlapping": {
       "title": "Ar trigerio zonoje",
-      "help": "Ar ši esybė (žaidėjas, būtybė...) būtent dabar yra trigerio zonos viduje (ir ar ją skaičiuoja zonos filtras)?",
+      "help": "Ar ši esybė (žaidėjas, būtybė…) būtent dabar yra trigerio zonos viduje (ir ar ją skaičiuoja zonos filtras)?",
       "example": "Kai prasideda raundas, mazgas „Ar trigerio zonoje“ nuskaitomas ir išvedamas į serverio konsolę.",
       "in": {
         "volume": {
@@ -14918,7 +14918,7 @@
     },
     "col~on_touch": {
       "title": "Esybė paliesta",
-      "help": "Suveikia, kai esybė paliečia kitą (rekvizitai, sviediniai, NPC, būtybės, žaidėjai; ne pasaulio sienos ir grindys). Pavadinimas: tik šio pavadinimo esybė (tuščia: bet kuri). Pirmas prisilietimas per N sekundžių kiekvienai esybei (ant rekvizito stovintys žaidėjai jį liestų kiekviename kadre).",
+      "help": "Suveikia, kai esybė paliečia kitą (propai, sviediniai, NPC, būtybės, žaidėjai; ne pasaulio sienos ir grindys). Pavadinimas: tik šio pavadinimo esybė (tuščia: bet kuri). Pirmas prisilietimas per N sekundžių kiekvienai esybei (ant propo stovintys žaidėjai jį liestų kiekviename kadre).",
       "example": "Mazgas „Esybė paliesta“ išveda savo duomenis į serverio konsolę.",
       "out": {
         "then": {
@@ -14946,7 +14946,7 @@
     },
     "col~on_bullet": {
       "title": "Kulka pataikė",
-      "help": "Suveikia ten, kur nusileidžia šūvis: šaulys, pataikymo pozicija, paviršiaus normalė, į ką pataikė (esybė arba „Pasaulis“), ginklas ir, jei į žaidėją, kur (galva, krūtinė...). Daugiausia kartą per N sekundžių kiekvienam šauliui (automatiniai ginklai ir šratiniai jį užtvindytų).",
+      "help": "Suveikia ten, kur pataiko šūvis: šaulys, pataikymo pozicija, paviršiaus normalė, į ką pataikė (esybė arba „Pasaulis“), ginklas ir, jei į žaidėją, kur (galva, krūtinė…). Daugiausia kartą per N sekundžių kiekvienam šauliui (automatiniai ginklai ir šratiniai jį užtvindytų).",
       "example": "Mazgas „Kulka pataikė“ išveda savo duomenis į serverio konsolę.",
       "out": {
         "then": {
@@ -15089,7 +15089,7 @@
     },
     "damage~deal": {
       "title": "Padaryti žalą",
-      "help": "Sužeidžia žaidėją ar bet kurią sužeidžiamą esybę (dūžtantį objektą, NPC, būtybę) dydžiu „Kiekis“, lyg tai būtų padaręs „Užpuolikas“: nužudymai, nužudymų juosta, rezultatai ir „Žaidėjas sužeistas“ / „Žaidėjas nužudytas“ skaičiuojami kaip įprasta. Be „Užpuolikas“: tai padarė pasaulis. „Rūšis“ – kuo tai laikoma (nudegimas, kritimas...); „Pataikymo zona“ – kur (pataikymas į galvą nužudymų juostoje rodomas kaip headshotas; kiekis nedauginamas). Šarvai sugeria savo dalį, nebent įjungta „Ignoruoti šarvus“.",
+      "help": "Sužeidžia žaidėją ar bet kurią sužeidžiamą esybę (dūžtantį objektą, NPC, būtybę) dydžiu „Kiekis“, lyg tai būtų padaręs „Užpuolikas“: nužudymai, nužudymų juosta, rezultatai ir „Žaidėjas sužeistas“ / „Žaidėjas nužudytas“ skaičiuojami kaip įprasta. Be „Užpuolikas“: tai padarė pasaulis. „Rūšis“ – kuo tai laikoma (nudegimas, kritimas…); „Pataikymo zona“ – kur (pataikymas į galvą nužudymų juostoje rodomas kaip headshotas; kiekis nedauginamas). Šarvai sugeria savo dalį, nebent įjungta „Ignoruoti šarvus“.",
       "example": "Kai prasideda raundas, paleidžiamas mazgas „Padaryti žalą“.",
       "in": {
         "exec": {
@@ -15156,7 +15156,7 @@
     },
     "ent~prop_get": {
       "title": "Gauti esybės savybę",
-      "help": "Nuskaito bet kurios esybės (rekvizito, NPC, žemėlapio esybės, žaidėjo) savybę: atvaizdavimo režimą, efektą, spalvą, kiekį, skiną, kūną, mastelį, gravitaciją, judėjimą, susidūrimus, gyvybes ar animacijos greitį. „Reikšmė“ – žaidimo saugomas skaičius (atvaizdavimo režimai ir pan. sunumeruoti kaip žemėlapių redaktoriuje); „Spalva“ – raudona, žalia, mėlyna.",
+      "help": "Nuskaito bet kurios esybės (propo, NPC, žemėlapio esybės, žaidėjo) savybę: atvaizdavimo režimą, efektą, spalvą, kiekį, skiną, kūną, mastelį, gravitaciją, judėjimą, susidūrimus, gyvybes ar animacijos greitį. „Reikšmė“ – žaidimo saugomas skaičius (atvaizdavimo režimai ir pan. sunumeruoti kaip žemėlapių redaktoriuje); „Spalva“ – raudona, žalia, mėlyna.",
       "example": "Kai prasideda raundas, mazgas „Gauti esybės savybę“ nuskaitomas ir išvedamas į serverio konsolę.",
       "in": {
         "ent": {
@@ -15197,7 +15197,7 @@
     },
     "ent~prop_set": {
       "title": "Nustatyti esybės savybę",
-      "help": "Pakeičia bet kurios esybės savybę: atvaizdavimo režimą, efektą ir spalvą (kad rekvizitai ir NPC galėtų švytėti ar išblukti), kiekį, skiną, kūną, mastelį, gravitaciją, judėjimą, susidūrimus, gyvybes ar animacijos greitį. „Reikšmė“ – skaitinėms savybėms; „Pasirinkimas“ – pavadintoms (atvaizdavimo režimas, efektas, judėjimas, susidūrimai); „Spalva“ – spalvai. Žaidėjams čia veikia atvaizdavimas, spalva, skinas, kūnas, gravitacija ir gyvybės; judėjimas ir susidūrimai lieka jų (naudok „Noclip“, „Užšaldyti“).",
+      "help": "Pakeičia bet kurios esybės savybę: atvaizdavimo režimą, efektą ir spalvą (kad propai ir NPC galėtų švytėti ar išblukti), kiekį, skiną, kūną, mastelį, gravitaciją, judėjimą, susidūrimus, gyvybes ar animacijos greitį. „Reikšmė“ – skaitinėms savybėms; „Pasirinkimas“ – pavadintoms (atvaizdavimo režimas, efektas, judėjimas, susidūrimai); „Spalva“ – spalvai. Žaidėjams čia veikia atvaizdavimas, spalva, skinas, kūnas, gravitacija ir gyvybės; judėjimas ir susidūrimai lieka jų (naudok „Noclip“, „Užšaldyti“).",
       "example": "Kai prasideda raundas, paleidžiamas mazgas „Nustatyti esybės savybę“.",
       "in": {
         "exec": {
@@ -15503,7 +15503,7 @@
     },
     "player~jump_rules": {
       "title": "Šuolio taisyklės",
-      "help": "Šuolio taisyklės žaidėjui (ar visiems): blokuoti šuolius ar tupėjimą, papildomi šuoliai ore (dvigubas šuolis ir daugiau) ir automatinis bhop (laikai šuolį ir šokinėji nesulėtėdamas). Paties žaidėjo žaidimas nuspėja standartinius judesius, tad užblokuotas šuolis jo ekrane gali atrodyti kaip mažas pašokimas.",
+      "help": "Šuolio taisyklės žaidėjui (ar visiems): blokuoti šuolius ar tupėjimą, papildomi šuoliai ore (dvigubas šuolis ir daugiau) ir automatinis bhop (laikant šuolio klavišą šokinėjama nesulėtėjant). Paties žaidėjo žaidimas nuspėja standartinius judesius, tad užblokuotas šuolis jo ekrane gali atrodyti kaip mažas pašokimas.",
       "example": "Kai prasideda raundas, paleidžiamas mazgas „Šuolio taisyklės“.",
       "in": {
         "exec": {
@@ -15657,7 +15657,7 @@
     },
     "ent~play_anim": {
       "title": "Groti animaciją",
-      "help": "Groja animaciją (modelio seką, pagal pavadinimą ar numerį) rekvizitui, NPC ar bet kuriai modelio esybei, tam tikru greičiu (1 – įprastas), nuo pradžios ar ne; „Ciklu“ kas „Trukmė“ sekundžių pakartoja vienkartinę animaciją (ciklinės kartojasi pačios). Žaidėjus, būtybes ir einančius NPC animuoja žaidimas, tad jie grįš atgal.",
+      "help": "Groja animaciją (modelio seką, pagal pavadinimą ar numerį) propui, NPC ar bet kuriai modelio esybei, tam tikru greičiu (1 – įprastas), nuo pradžios ar ne; „Ciklu“ kas „Trukmė“ sekundžių pakartoja vienkartinę animaciją (ciklinės kartojasi pačios). Žaidėjus, būtybes ir einančius NPC animuoja žaidimas, tad jie grįš atgal.",
       "example": "Kai prasideda raundas, paleidžiamas mazgas „Groti animaciją“.",
       "in": {
         "exec": {
@@ -15702,7 +15702,7 @@
     },
     "ent~attach": {
       "title": "Pritvirtinti prie",
-      "help": "Priverčia esybę (rekvizitą, spraitą, NPC) sekti žaidėją ar kitą esybę, išlaikant poslinkį (X pirmyn – pagal pasaulį, ne pagal jų kryptį), arba tvirtinimo taške jų modelyje (nuo 0 iki 3), sekant tą tašką. Atkabinama, kai paleidžiamas „Atkabinti“, tėvinė esybė pašalinama ar miršta (jei paprašyta) arba pritvirtintoji pašalinama.",
+      "help": "Priverčia esybę (propą, spraitą, NPC) sekti žaidėją ar kitą esybę, išlaikant poslinkį (X pirmyn – pagal pasaulį, ne pagal jų kryptį), arba tvirtinimo taške jų modelyje (nuo 0 iki 3), sekant tą tašką. Atkabinama, kai paleidžiamas „Atkabinti“, tėvinė esybė pašalinama ar miršta (jei paprašyta) arba pritvirtintoji pašalinama.",
       "example": "Kai prasideda raundas, paleidžiamas mazgas „Pritvirtinti prie“.",
       "in": {
         "exec": {
@@ -15959,9 +15959,9 @@
       }
     },
     "msg~radio": {
-      "title": "Groti radiją",
-      "help": "Groja vieną iš žaidimo radijo frazių ar diktoriaus žodžių žaidėjui, komandai ar visiems, su radijo tekstu čate (kaip „Nuo“, jei prijungtas žaidėjas). Tik paties žaidimo garsai: nieko įkelti nereikia.",
-      "example": "Kai prasideda raundas, paleidžiamas mazgas „Groti radiją“.",
+      "title": "Paleisti radijo frazę",
+      "help": "Groja vieną iš žaidimo radijo frazių ar diktoriaus žodžių žaidėjui, komandai ar visiems, su radijo tekstu čate (kaip „Iš“, jei prijungtas žaidėjas). Tik paties žaidimo garsai: nieko įkelti nereikia.",
+      "example": "Kai prasideda raundas, paleidžiamas mazgas „Paleisti radijo frazę“.",
       "in": {
         "exec": {
           "help": "Paleidžia šį mazgą."
@@ -15972,7 +15972,7 @@
         },
         "from": {
           "label": "Iš",
-          "help": "Nuo: žaidėjas. Nebūtina."
+          "help": "Iš: žaidėjas. Nebūtina."
         }
       },
       "out": {
@@ -16020,7 +16020,7 @@
           }
         },
         "to": {
-          "label": "Į",
+          "label": "Kam",
           "help": "Pasirink: Visi (arba „Žaidėjas“), Teroristai, Antiteroristai.",
           "choices": {
             "all": "Visi (arba „Žaidėjas“)",
@@ -16778,9 +16778,9 @@
       }
     },
     "fx~tracer": {
-      "title": "Trasa",
+      "title": "Trasuojanti kulka",
       "help": "Trasuojančios kulkos ruožas nuo vienos pozicijos iki kitos.",
-      "example": "Kai prasideda raundas, paleidžiamas mazgas „Trasa“.",
+      "example": "Kai prasideda raundas, paleidžiamas mazgas „Trasuojanti kulka“.",
       "in": {
         "exec": {
           "help": "Paleidžia šį mazgą."
@@ -17027,7 +17027,7 @@
     },
     "fx~decal": {
       "title": "Padėti decal",
-      "help": "Padeda decal (nudegimą, kraują, kulkos skylę...) ant arčiausiai pozicijos esančio paviršiaus: iš taško žiūri šešiomis kryptimis „Siekis“ ribose ir nupiešia ant artimiausios sienos, grindų ar lubų, arba ant durų, į kurias atsitrenkia. Paties žaidimo decal; jie išblunka kaip bet kuris decal.",
+      "help": "Padeda decal (nudegimą, kraują, kulkos skylę…) ant arčiausiai pozicijos esančio paviršiaus: iš taško žiūri šešiomis kryptimis „Siekis“ ribose ir nupiešia ant artimiausios sienos, grindų ar lubų, arba ant durų, į kurias atsitrenkia. Paties žaidimo decal; jie išblunka kaip bet kuris decal.",
       "example": "Kai prasideda raundas, paleidžiamas mazgas „Padėti decal“.",
       "in": {
         "exec": {
@@ -17237,7 +17237,7 @@
           "help": "Žaidėjas. Nebūtina."
         },
         "volume": {
-          "label": "Zona",
+          "label": "Garsumas",
           "help": "Garsumas: skaičius. Palik tuščią, kad būtų naudojamas nustatymas."
         },
         "pitch": {
@@ -17270,7 +17270,7 @@
           "help": "Pasirenkama iš paties režimo dalių. Jei į to paties pavadinimo jungtį įeina laidas, naudojamas jis."
         },
         "volume": {
-          "label": "Zona",
+          "label": "Garsumas",
           "help": "Skaičius nuo 0 iki 1. Jei į to paties pavadinimo jungtį įeina laidas, naudojamas jis."
         },
         "pitch": {
@@ -17296,7 +17296,7 @@
           "help": "Pozicijoje: pozicija arba kryptis (X, Y, Z). Nebūtina."
         },
         "volume": {
-          "label": "Zona",
+          "label": "Garsumas",
           "help": "Garsumas: skaičius. Palik tuščią, kad būtų naudojamas nustatymas."
         },
         "pitch": {
@@ -17319,7 +17319,7 @@
           "help": "Pasirenkama iš paties režimo dalių. Jei į to paties pavadinimo jungtį įeina laidas, naudojamas jis."
         },
         "volume": {
-          "label": "Zona",
+          "label": "Garsumas",
           "help": "Skaičius nuo 0 iki 1. Jei į to paties pavadinimo jungtį įeina laidas, naudojamas jis."
         },
         "pitch": {
@@ -17328,7 +17328,7 @@
         },
         "falloff": {
           "label": "Girdimumas",
-          "help": "Pasirink: Visur, Toli (didelis), Normalus, Arti (mažas).",
+          "help": "Pasirink: Visur, Toli (didelis), Įprastas, Arti (mažas).",
           "choices": {
             "everywhere": "Visur",
             "large": "Toli (didelis)",
@@ -17339,9 +17339,9 @@
       }
     },
     "snd~play_on": {
-      "title": "Groti garsą ant esybės",
+      "title": "Groti garsą iš esybės",
       "help": "Garsas, sklindantis iš esybės ar žaidėjo ir judantis kartu su juo, tam tikrame kanale (naujas garsas tame pačiame kanale pakeičia ankstesnį). Garsumas nuo 0 iki 1, tonas nuo 50 iki 255 (100 – įprastas). Naudok mono .wav failus: stereo failas girdimas žaidėjo galvoje, o ne iš ten, kur groja. Tavo garsai (sound/custom/...wav) įkeliami su žemėlapiu ir keliauja kartu su režimu, kai jį paskelbi.",
-      "example": "Kai prasideda raundas, paleidžiamas mazgas „Groti garsą ant esybės“.",
+      "example": "Kai prasideda raundas, paleidžiamas mazgas „Groti garsą iš esybės“.",
       "in": {
         "exec": {
           "help": "Paleidžia šį mazgą."
@@ -17351,7 +17351,7 @@
           "help": "Esybė arba žaidėjas: esybė (objektas žemėlapyje). Reikia laido."
         },
         "volume": {
-          "label": "Zona",
+          "label": "Garsumas",
           "help": "Garsumas: skaičius. Palik tuščią, kad būtų naudojamas nustatymas."
         },
         "pitch": {
@@ -17375,19 +17375,19 @@
         },
         "channel": {
           "label": "Kanalas",
-          "help": "Pasirink: Bet kuris laisvas kanalas, Ginklas, Balsas, Daiktas, Kūnas, Srautas, Statinis.",
+          "help": "Pasirink: Bet kuris laisvas kanalas, Ginklas, Balsas, Daiktas, Kūnas, Srautinis, Statinis.",
           "choices": {
             "auto": "Bet kuris laisvas kanalas",
             "weapon": "Ginklas",
             "voice": "Balsas",
             "item": "Daiktas",
             "body": "Kūnas",
-            "stream": "Srautas",
+            "stream": "Srautinis",
             "static": "Statinis"
           }
         },
         "volume": {
-          "label": "Zona",
+          "label": "Garsumas",
           "help": "Skaičius nuo 0 iki 1. Jei į to paties pavadinimo jungtį įeina laidas, naudojamas jis."
         },
         "pitch": {
@@ -17396,7 +17396,7 @@
         },
         "falloff": {
           "label": "Girdimumas",
-          "help": "Pasirink: Visur, Toli (didelis), Normalus, Arti (mažas).",
+          "help": "Pasirink: Visur, Toli (didelis), Įprastas, Arti (mažas).",
           "choices": {
             "everywhere": "Visur",
             "large": "Toli (didelis)",
@@ -17407,9 +17407,9 @@
       }
     },
     "snd~loop": {
-      "title": "Ciklinis garsas",
-      "help": "Garsas, kuris groja vietoje ar keliauja ant esybės, kol „Sustabdyti garsą“ gauna jo „Nuoroda“ (arba raundas baigiasi kartu su esybe). .wav su ciklo taškais kartojasi pats; be jų nustatyk „Groti iš naujo kas (sekundės)“. Kiek groja vienu metu – režimo nustatymas („Ribos“: „Ciklinių garsų vienu metu“, pradžioje 16). Naudok mono .wav failus: stereo failas girdimas žaidėjo galvoje, o ne iš ten, kur groja. Tavo garsai (sound/custom/...wav) įkeliami su žemėlapiu ir keliauja kartu su režimu, kai jį paskelbi.",
-      "example": "Kai prasideda raundas, paleidžiamas mazgas „Ciklinis garsas“.",
+      "title": "Groti garsą ciklu",
+      "help": "Garsas, kuris groja vietoje ar keliauja ant esybės, kol „Sustabdyti garsą“ gauna jo „Nuoroda“ (arba raundas baigiasi kartu su esybe). .wav su ciklo taškais kartojasi pats; be jų nustatyk „Groti iš naujo kas (sekundės)“. Kiek groja vienu metu – režimo nustatymas („Ribos“: „Kartojamų garsų vienu metu“, pradžioje 16). Naudok mono .wav failus: stereo failas girdimas žaidėjo galvoje, o ne iš ten, kur groja. Tavo garsai (sound/custom/...wav) įkeliami su žemėlapiu ir keliauja kartu su režimu, kai jį paskelbi.",
+      "example": "Kai prasideda raundas, paleidžiamas mazgas „Groti garsą ciklu“.",
       "in": {
         "exec": {
           "help": "Paleidžia šį mazgą."
@@ -17423,7 +17423,7 @@
           "help": "Pozicijoje: pozicija arba kryptis (X, Y, Z). Nebūtina."
         },
         "volume": {
-          "label": "Zona",
+          "label": "Garsumas",
           "help": "Garsumas: skaičius. Palik tuščią, kad būtų naudojamas nustatymas."
         },
         "pitch": {
@@ -17454,7 +17454,7 @@
           "help": "Pasirenkama iš paties režimo dalių. Jei į to paties pavadinimo jungtį įeina laidas, naudojamas jis."
         },
         "volume": {
-          "label": "Zona",
+          "label": "Garsumas",
           "help": "Skaičius nuo 0 iki 1. Jei į to paties pavadinimo jungtį įeina laidas, naudojamas jis."
         },
         "pitch": {
@@ -17463,7 +17463,7 @@
         },
         "falloff": {
           "label": "Girdimumas",
-          "help": "Pasirink: Visur, Toli (didelis), Normalus, Arti (mažas).",
+          "help": "Pasirink: Visur, Toli (didelis), Įprastas, Arti (mažas).",
           "choices": {
             "everywhere": "Visur",
             "large": "Toli (didelis)",
@@ -17479,7 +17479,7 @@
     },
     "snd~stop": {
       "title": "Sustabdyti garsą",
-      "help": "Sustabdo „Ciklinis garsas“ (jo „Nuoroda“), tai, kas groja esybės kanale, arba visus garsus, kuriuos dabar girdi žaidėjas.",
+      "help": "Sustabdo mazgo „Groti garsą ciklu“ garsą (pagal jo „Nuoroda“), tai, kas groja esybės kanale, arba visus garsus, kuriuos dabar girdi žaidėjas.",
       "example": "Kai prasideda raundas, paleidžiamas mazgas „Sustabdyti garsą“.",
       "in": {
         "exec": {
@@ -17515,14 +17515,14 @@
         },
         "channel": {
           "label": "Kanalas",
-          "help": "Pasirink: Bet kuris laisvas kanalas, Ginklas, Balsas, Daiktas, Kūnas, Srautas, Statinis.",
+          "help": "Pasirink: Bet kuris laisvas kanalas, Ginklas, Balsas, Daiktas, Kūnas, Srautinis, Statinis.",
           "choices": {
             "auto": "Bet kuris laisvas kanalas",
             "weapon": "Ginklas",
             "voice": "Balsas",
             "item": "Daiktas",
             "body": "Kūnas",
-            "stream": "Srautas",
+            "stream": "Srautinis",
             "static": "Statinis"
           }
         }
@@ -17530,7 +17530,7 @@
     },
     "ent~spawn_entity": {
       "title": "Atspawninti esybę",
-      "help": "Sukuria vieną iš žaidimo esybių su tavo raktais (raktas=reikšmė poros kaip žemėlapyje, tarp jų |: model=sprites/glow01.spr|rendercolor=255 0 0|targetname=door_fx). Išvardytos tik klasės, kurias saugu kurti žaidimo metu: efektai, garsai, žymekliai, retransliatoriai, paimami daiktai. Niekada ne žaidėjai, worldspawn, game_* serverio valdikliai ar kas nors, kas vykdo komandas. Raktuose nurodyti failai įkeliami su žemėlapiu; jei kurio nors serveryje nėra, jis praleidžiamas, niekada nelūžta. Kur: „Prie esybės“ (jos vieta, paslinkta per „Vietinis poslinkis“ pagal jos pačios kryptis pirmyn, dešinėn ir aukštyn; žiūri ten pat, kur esybė, jei įjungta „Žiūrėti kaip „Prie esybės““, pasukta per „Pasukimo poslinkis“) arba „Pozicijoje“. „Pasukimas (posvyris, posūkis, pokrypis)“ tiesiogiai nustato žiūrėjimo kryptį; „Greičio vektorius“ pradeda judėjimą (nejudantis objektas tada krenta ir slysta); „Mastelis“ keičia modelių ir spraitų dydį. Jei vieta užimta (Unreal Spawn Collision Handling): Visada spawninti, ignoruoti susidūrimus (Unreal Always Spawn: gali įstrigti); Bandyti artimą vietą, bet visada spawninti (Adjust If Possible But Always Spawn); Bandyti artimą vietą, nespawninti, jei vis dar užimta (Adjust If Possible But Don't Spawn If Colliding); Nespawninti, jei užimta (Do Not Spawn); arba Bandyti kas N sekundžių iki M kartų (0: kol atsilaisvins). Artima reiškia ne toliau nei „Didž. atstumas artimai vietai“; „Perkelta“ parodo, kad buvo perkelta. Išvestys: „Tada“ tęsia iškart; „Atspawninta“, kai objektas atsiranda, „Nepavyko“, kai pasiduodama (dėl kartojimo jos gali ateiti vėliau); „Esybė“, „Pavyko“, „Perkelta“ ir „Nesėkmės priežastis“ (užimta, baigėsi esybių vietos, pasiektas limitas, trūksta failo, išnaudoti bandymai, bloga įvestis) leidžia išbandyti atsarginį variantą, pavyzdžiui, kitą vietą. Susidūrimai (modelio klasė: cycler_sprite, cycler): „Kaip sukuria klasė“, „Nėra (galima pereiti)“, „Dėžė, tik žaidėjams“ arba „Dėžė, žaidėjams ir kulkoms“: paties modelio dydžio dėžė. Vykdymo metu abi dėžės sulaiko ir kulkas (variklis neturi esybėms kietumo tik žaidėjams; žemėlapių redaktoriuje „tik žaidėjams“ yra nematomas CLIP brushas).",
+      "help": "Sukuria vieną iš žaidimo esybių su tavo raktais (raktas=reikšmė poros kaip žemėlapyje, tarp jų |: model=sprites/glow01.spr|rendercolor=255 0 0|targetname=door_fx). Išvardytos tik klasės, kurias saugu kurti žaidimo metu: efektai, garsai, žymekliai, retransliatoriai, paimami daiktai. Niekada ne žaidėjai, worldspawn, game_* serverio valdikliai ar kas nors, kas vykdo komandas. Raktuose nurodyti failai įkeliami su žemėlapiu; jei kurio nors serveryje nėra, jis praleidžiamas, niekada nelūžta. Kur: „Prie esybės“ (jos vieta, paslinkta per „Vietinis poslinkis“ pagal jos pačios kryptis pirmyn, dešinėn ir aukštyn; žiūri ten pat, kur esybė, jei įjungta „Žiūrėti ta pačia kryptimi kaip esybė“, pasukta per „Pasukimo poslinkis“) arba „Pozicijoje“. „Pasukimas (posvyris, posūkis, pokrypis)“ tiesiogiai nustato žiūrėjimo kryptį; „Greičio vektorius“ pradeda judėjimą (nejudantis objektas tada krenta ir slysta); „Mastelis“ keičia modelių ir spraitų dydį. Jei vieta užimta (Unreal Spawn Collision Handling): Visada spawninti, ignoruoti susidūrimus (Unreal Always Spawn: gali įstrigti); Bandyti artimą vietą, bet visada spawninti (Adjust If Possible But Always Spawn); Bandyti artimą vietą, nespawninti, jei vis dar užimta (Adjust If Possible But Don't Spawn If Colliding); Nespawninti, jei užimta (Do Not Spawn); arba Bandyti kas N sekundžių iki M kartų (0: kol atsilaisvins). Artima reiškia ne toliau nei „Maks. atstumas iki artimos vietos“; „Perkelta“ parodo, kad buvo perkelta. Išvestys: „Tada“ tęsia iškart; „Atspawninta“, kai objektas atsiranda, „Nepavyko“, kai pasiduodama (dėl kartojimo jos gali ateiti vėliau); „Esybė“, „Pavyko“, „Perkelta“ ir „Nesėkmės priežastis“ (užimta, baigėsi esybių vietos, pasiektas limitas, trūksta failo, išnaudoti bandymai, bloga įvestis) leidžia išbandyti atsarginį variantą, pavyzdžiui, kitą vietą. Susidūrimai (modelio klasė: cycler_sprite, cycler): „Kaip sukuria klasė“, „Nėra (galima pereiti)“, „Dėžė, tik žaidėjams“ arba „Dėžė, žaidėjams ir kulkoms“: paties modelio dydžio dėžė. Vykdymo metu abi dėžės sulaiko ir kulkas (variklis neturi esybėms kietumo tik žaidėjams; žemėlapių redaktoriuje „tik žaidėjams“ yra nematomas CLIP brushas).",
       "example": "Kai prasideda raundas, paleidžiamas mazgas „Atspawninti esybę“ ir išvedamas jo rezultatas.",
       "in": {
         "exec": {
@@ -17591,7 +17591,7 @@
         },
         "reason": {
           "label": "Nesėkmės priežastis",
-          "help": "Nesėkmės priežastis: kodėl nepavyko atspawninti (none, blocked, out of entity slots...)."
+          "help": "Nesėkmės priežastis: kodėl nepavyko atspawninti (none, blocked, out of entity slots…)."
         }
       },
       "params": {
@@ -17629,7 +17629,7 @@
           "help": "Pasirenkama iš paties režimo dalių."
         },
         "copy_rot": {
-          "label": "Žiūrėti kaip „Prie esybės“",
+          "label": "Žiūrėti ta pačia kryptimi kaip esybė",
           "help": "Įjungta arba išjungta."
         },
         "scale": {
@@ -17648,7 +17648,7 @@
           }
         },
         "max_dist": {
-          "label": "Didž. atstumas artimai vietai",
+          "label": "Maks. atstumas iki artimos vietos",
           "help": "Skaičius nuo 16 iki 1024."
         },
         "retry_every": {
@@ -17673,7 +17673,7 @@
     },
     "ent~spawn_weapon": {
       "title": "Atspawninti ginklą ant žemės",
-      "help": "Ant žemės gulintis ginklas ar daiktas, paimamas kaip paties žemėlapio: bet kuris Counter-Strike ginklas, granata, šarvai ar skydas (skydui ir sąraše po M249 esantiems ginklams reikia Loner-Strike žaidimo DLL). Paėmus kartu duodami atsarginiai šoviniai (-1: įprasta žaidimo reikšmė). „Grįžta po“ sugrąžina jį tiek sekundžių po paėmimo (0: kitame raunde, kaip daro žaidimas). Kur: „Prie esybės“ (jos vieta, paslinkta per „Vietinis poslinkis“ pagal jos pačios kryptis pirmyn, dešinėn ir aukštyn; žiūri ten pat, kur esybė, jei įjungta „Žiūrėti kaip „Prie esybės““, pasukta per „Pasukimo poslinkis“) arba „Pozicijoje“. „Pasukimas (posvyris, posūkis, pokrypis)“ tiesiogiai nustato žiūrėjimo kryptį; „Greičio vektorius“ pradeda judėjimą (nejudantis objektas tada krenta ir slysta); „Mastelis“ keičia modelių ir spraitų dydį. Jei vieta užimta (Unreal Spawn Collision Handling): Visada spawninti, ignoruoti susidūrimus (Unreal Always Spawn: gali įstrigti); Bandyti artimą vietą, bet visada spawninti (Adjust If Possible But Always Spawn); Bandyti artimą vietą, nespawninti, jei vis dar užimta (Adjust If Possible But Don't Spawn If Colliding); Nespawninti, jei užimta (Do Not Spawn); arba Bandyti kas N sekundžių iki M kartų (0: kol atsilaisvins). Artima reiškia ne toliau nei „Didž. atstumas artimai vietai“; „Perkelta“ parodo, kad buvo perkelta. Išvestys: „Tada“ tęsia iškart; „Atspawninta“, kai objektas atsiranda, „Nepavyko“, kai pasiduodama (dėl kartojimo jos gali ateiti vėliau); „Esybė“, „Pavyko“, „Perkelta“ ir „Nesėkmės priežastis“ (užimta, baigėsi esybių vietos, pasiektas limitas, trūksta failo, išnaudoti bandymai, bloga įvestis) leidžia išbandyti atsarginį variantą, pavyzdžiui, kitą vietą.",
+      "help": "Ant žemės gulintis ginklas ar daiktas, paimamas kaip paties žemėlapio: bet kuris Counter-Strike ginklas, granata, šarvai ar skydas (skydui ir sąraše po M249 esantiems ginklams reikia Loner-Strike žaidimo DLL). Paėmus kartu duodami atsarginiai šoviniai (-1: įprasta žaidimo reikšmė). „Grįžta po“ sugrąžina jį tiek sekundžių po paėmimo (0: kitame raunde, kaip daro žaidimas). Kur: „Prie esybės“ (jos vieta, paslinkta per „Vietinis poslinkis“ pagal jos pačios kryptis pirmyn, dešinėn ir aukštyn; žiūri ten pat, kur esybė, jei įjungta „Žiūrėti ta pačia kryptimi kaip esybė“, pasukta per „Pasukimo poslinkis“) arba „Pozicijoje“. „Pasukimas (posvyris, posūkis, pokrypis)“ tiesiogiai nustato žiūrėjimo kryptį; „Greičio vektorius“ pradeda judėjimą (nejudantis objektas tada krenta ir slysta); „Mastelis“ keičia modelių ir spraitų dydį. Jei vieta užimta (Unreal Spawn Collision Handling): Visada spawninti, ignoruoti susidūrimus (Unreal Always Spawn: gali įstrigti); Bandyti artimą vietą, bet visada spawninti (Adjust If Possible But Always Spawn); Bandyti artimą vietą, nespawninti, jei vis dar užimta (Adjust If Possible But Don't Spawn If Colliding); Nespawninti, jei užimta (Do Not Spawn); arba Bandyti kas N sekundžių iki M kartų (0: kol atsilaisvins). Artima reiškia ne toliau nei „Maks. atstumas iki artimos vietos“; „Perkelta“ parodo, kad buvo perkelta. Išvestys: „Tada“ tęsia iškart; „Atspawninta“, kai objektas atsiranda, „Nepavyko“, kai pasiduodama (dėl kartojimo jos gali ateiti vėliau); „Esybė“, „Pavyko“, „Perkelta“ ir „Nesėkmės priežastis“ (užimta, baigėsi esybių vietos, pasiektas limitas, trūksta failo, išnaudoti bandymai, bloga įvestis) leidžia išbandyti atsarginį variantą, pavyzdžiui, kitą vietą.",
       "example": "Kai prasideda raundas, paleidžiamas mazgas „Atspawninti ginklą ant žemės“ ir išvedamas jo rezultatas.",
       "in": {
         "exec": {
@@ -17742,7 +17742,7 @@
         },
         "reason": {
           "label": "Nesėkmės priežastis",
-          "help": "Nesėkmės priežastis: kodėl nepavyko atspawninti (none, blocked, out of entity slots...)."
+          "help": "Nesėkmės priežastis: kodėl nepavyko atspawninti (none, blocked, out of entity slots…)."
         }
       },
       "params": {
@@ -17791,7 +17791,7 @@
           "help": "Skaičius nuo 0 iki 600. Jei į to paties pavadinimo jungtį įeina laidas, naudojamas jis."
         },
         "copy_rot": {
-          "label": "Žiūrėti kaip „Prie esybės“",
+          "label": "Žiūrėti ta pačia kryptimi kaip esybė",
           "help": "Įjungta arba išjungta."
         },
         "scale": {
@@ -17810,7 +17810,7 @@
           }
         },
         "max_dist": {
-          "label": "Didž. atstumas artimai vietai",
+          "label": "Maks. atstumas iki artimos vietos",
           "help": "Skaičius nuo 16 iki 1024."
         },
         "retry_every": {
@@ -17868,7 +17868,7 @@
     },
     "spatial~nearest_player": {
       "title": "Artimiausias žaidėjas",
-      "help": "Žaidėjas, artimiausias taškui ar esybei (ne pati esybė), ne toliau nei „Didž. atstumas“; niekas, jei tokio nėra.",
+      "help": "Žaidėjas, artimiausias taškui ar esybei (ne pati esybė), ne toliau nei „Maks. atstumas“; niekas, jei tokio nėra.",
       "example": "Kai prasideda raundas, mazgas „Artimiausias žaidėjas“ nuskaitomas ir išvedamas į serverio konsolę.",
       "in": {
         "pos": {
@@ -17892,7 +17892,7 @@
       },
       "params": {
         "max": {
-          "label": "Didž. atstumas",
+          "label": "Maks. atstumas",
           "help": "Skaičius nuo 1 iki 16384."
         },
         "alive": {
@@ -17955,7 +17955,7 @@
     },
     "spatial~nearest_entity": {
       "title": "Artimiausia esybė",
-      "help": "Tam tikros klasės esybė, artimiausia taškui ar esybei, ne toliau nei „Didž. atstumas“; nieko, jei tokios nėra. Žaidėjai neįskaitomi.",
+      "help": "Tam tikros klasės esybė, artimiausia taškui ar esybei, ne toliau nei „Maks. atstumas“; nieko, jei tokios nėra. Žaidėjai neįskaitomi.",
       "example": "Kai prasideda raundas, mazgas „Artimiausia esybė“ nuskaitomas ir išvedamas į serverio konsolę.",
       "in": {
         "pos": {
@@ -17983,7 +17983,7 @@
           "help": "Pavadinimas, kaip jį žino žemėlapis ar žaidimas (raidės, skaitmenys, _ . -)."
         },
         "max": {
-          "label": "Didž. atstumas",
+          "label": "Maks. atstumas",
           "help": "Skaičius nuo 1 iki 32768."
         }
       }
@@ -18070,7 +18070,7 @@
           "help": "Svoriai: skaičių sąrašas. Reikia laido."
         },
         "items": {
-          "label": "Daiktai",
+          "label": "Elementai",
           "help": "Elementai: „Talpina“ nurodyto tipo sąrašas. Nebūtina."
         }
       },
@@ -18080,7 +18080,7 @@
           "help": "Indeksas: skaičius."
         },
         "item": {
-          "label": "Daiktas",
+          "label": "Elementas",
           "help": "Elementas: „Talpina“ nurodyto tipo."
         }
       },
@@ -18628,8 +18628,8 @@
       },
       "out": {
         "out": {
-          "label": "Maks",
-          "help": "Maks: skaičius."
+          "label": "Maks.",
+          "help": "Maks.: skaičius."
         },
         "index": {
           "label": "Indeksas",
@@ -18731,8 +18731,8 @@
       },
       "out": {
         "out": {
-          "label": "Skaliarinė",
-          "help": "Skaliarinė: skaičius."
+          "label": "Skaliarinė sandauga",
+          "help": "Skaliarinė sandauga: skaičius."
         }
       }
     },
@@ -18752,8 +18752,8 @@
       },
       "out": {
         "out": {
-          "label": "Vektorinė",
-          "help": "Vektorinė: pozicija arba kryptis (X, Y, Z)."
+          "label": "Vektorinė sandauga",
+          "help": "Vektorinė sandauga: pozicija arba kryptis (X, Y, Z)."
         }
       }
     },
@@ -18806,8 +18806,8 @@
           "help": "Posūkis: skaičius. Palik tuščią, kad būtų naudojamas nustatymas."
         },
         "pitch": {
-          "label": "Tonas",
-          "help": "Tonas: skaičius. Palik tuščią, kad būtų naudojamas nustatymas."
+          "label": "Posvyris",
+          "help": "Posvyris: skaičius. Palik tuščią, kad būtų naudojamas nustatymas."
         }
       },
       "out": {
@@ -18822,7 +18822,7 @@
           "help": "Skaičius nuo -360 iki 360. Jei į to paties pavadinimo jungtį įeina laidas, naudojamas jis."
         },
         "pitch": {
-          "label": "Tonas",
+          "label": "Posvyris",
           "help": "Skaičius nuo -90 iki 90. Jei į to paties pavadinimo jungtį įeina laidas, naudojamas jis."
         }
       }
@@ -19074,7 +19074,7 @@
     },
     "aim~point": {
       "title": "Taikinio taškas",
-      "help": "Į ką žaidėjas taiko, iki „Didž. atstumas“: kur pataiko linija iš jo akių, pataikyta esybė, paviršiaus normalė ir ar į ką nors pataikyta (pats žaidėjas nepaisomas).",
+      "help": "Į ką žaidėjas taiko, iki „Maks. atstumas“: kur pataiko linija iš jo akių, pataikyta esybė, paviršiaus normalė ir ar į ką nors pataikyta (pats žaidėjas nepaisomas).",
       "example": "Kai žaidėjas atsispawnina, mazgas „Taikinio taškas“ nuskaitomas ir išvedamas į serverio konsolę.",
       "in": {
         "player": {
@@ -19102,7 +19102,7 @@
       },
       "params": {
         "max": {
-          "label": "Didž. atstumas",
+          "label": "Maks. atstumas",
           "help": "Skaičius nuo 16 iki 32768."
         }
       }
@@ -19430,7 +19430,7 @@
     },
     "spatial~free_spot": {
       "title": "Rasti laisvą vietą netoli",
-      "help": "Vieta netoli taško, kur telpa žaidėjas (ar pasirinktas korpusas): pats taškas, jei laisvas, kitaip artimiausia laisva vieta žiedais aplink jį, iki „Didž. atstumas“ (daugiausia tiek bandymų, kiek leidžia režimo nustatymas skiltyje „Ribos“, pradžioje 64). „Rasta“ yra „ne“, kai tokios nėra („Pozicija“ tada yra pats taškas).",
+      "help": "Vieta netoli taško, kur telpa žaidėjas (ar pasirinktas korpusas): pats taškas, jei laisvas, kitaip artimiausia laisva vieta žiedais aplink jį, iki „Maks. atstumas“ (daugiausia tiek bandymų, kiek leidžia režimo nustatymas skiltyje „Ribos“, pradžioje 64). „Rasta“ yra „ne“, kai tokios nėra („Pozicija“ tada yra pats taškas).",
       "example": "Kai prasideda raundas, mazgas „Rasti laisvą vietą netoli“ nuskaitomas ir išvedamas į serverio konsolę.",
       "in": {
         "pos": {
@@ -19460,7 +19460,7 @@
           }
         },
         "max": {
-          "label": "Didž. atstumas",
+          "label": "Maks. atstumas",
           "help": "Skaičius nuo 0 iki 4096."
         }
       }
@@ -19484,10 +19484,10 @@
       "params": {
         "source": {
           "label": "Iš",
-          "help": "Pasirink: AMX Mod X (en, de...), Žaidimas (english...).",
+          "help": "Pasirink: AMX Mod X (en, de…), Žaidimas (english…).",
           "choices": {
-            "amxx": "AMX Mod X (en, de...)",
-            "game": "Žaidimas (english...)"
+            "amxx": "AMX Mod X (en, de…)",
+            "game": "Žaidimas (english…)"
           }
         }
       }
@@ -19634,7 +19634,7 @@
     },
     "ent~set_transform": {
       "title": "Nustatyti esybės transformaciją",
-      "help": "Padeda esybę ten, kur nurodo transformacija: jos „Pozicija“, „Pasukimas“, „Mastelis“ (rekvizitams ir spraitams; žaidėjų dydžio keisti negalima) ir „Greičio vektorius“.",
+      "help": "Padeda esybę ten, kur nurodo transformacija: jos „Pozicija“, „Pasukimas“, „Mastelis“ (propams ir spraitams; žaidėjų dydžio keisti negalima) ir „Greičio vektorius“.",
       "in": {
         "exec": {
           "help": "Paleidžia šį mazgą."
@@ -19878,7 +19878,7 @@
     },
     "asset~decal": {
       "title": "Decal",
-      "help": "Decal rūšis iš žaidimo decals.wad (kulkos skylė, nudegimas, kraujas...): laikyk ją kintamajame ar masyve ir prijunk prie „Padėti decal“, kuris parenka vieną tos rūšies.",
+      "help": "Decal rūšis iš žaidimo decals.wad (kulkos skylė, nudegimas, kraujas…): laikyk ją kintamajame ar masyve ir prijunk prie „Padėti decal“, kuris parenka vieną tos rūšies.",
       "out": {
         "out": {
           "label": "Decal",

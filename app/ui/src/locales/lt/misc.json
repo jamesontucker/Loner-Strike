@@ -3,18 +3,18 @@
     "title": "Priedai",
     "everyMode": "Priedai veikia kiekviename režime.",
     "note": "Priedai veikia kiekviename režime. Norint juos įjungti ar išjungti, reikia žemėlapį paleisti iš naujo.",
-    "restartMap": "Žemėlapį iš naujo",
+    "restartMap": "Paleisti žemėlapį iš naujo",
     "restarting": "Paleidžiama iš naujo…",
     "restartingMap": "Žemėlapis paleidžiamas iš naujo…",
     "restartToApply": "Paleisk žemėlapį iš naujo, kad pritaikytum priedų pakeitimus.",
     "none": "Neįdiegtas joks priedas. Gauk jų skiltyje „Modai“.",
-    "openMods": "Atidaryti „Modai“",
-    "builtIn": "Įtaisytas",
+    "openMods": "Atidaryti skiltį „Modai“",
+    "builtIn": "Integruotas",
     "builtInTitle": "Kartu su Loner-Strike",
     "afterRestart": "įsigalios paleidus žemėlapį iš naujo",
     "onInSounds": "Įjungta. Įjunk ar išjunk skiltyje „Garsai“.",
     "offInSounds": "Išjungta. Įjunk ar išjunk skiltyje „Garsai“.",
-    "openSounds": "Atidaryti „Garsai“",
+    "openSounds": "Atidaryti skiltį „Garsai“",
     "turningOn": "Įjungiama: {{name}}…",
     "turningOff": "Išjungiama: {{name}}…",
     "changingName": "Keičiama: {{name}}…"
@@ -61,7 +61,7 @@
     "bigBatches": "Dideli paketai užtrunka kelias minutes.",
     "step": "Žingsnis {{n}} iš {{total}}",
     "stepParen": "(žingsnis {{n}} iš {{total}})",
-    "soFar": "Kol kas {{time}}",
+    "soFar": "Praėjo {{time}}",
     "usually": "paprastai 5–15 minučių",
     "settingUp": "Nustatomas serveris…",
     "installing": "Diegiama…",
@@ -157,7 +157,7 @@
   "welcome": {
     "style": {
       "builtin": {
-        "name": "Įtaisytas puslapis",
+        "name": "Integruotas puslapis",
         "blurb": "Serveris, režimas, žemėlapis ir komandos bei tavo žinutė"
       },
       "custom": {
@@ -203,8 +203,8 @@
     "previewTitle": "Peržiūra",
     "sampleServer": "Penktadienio vakaro fragai",
     "starter": {
-      "greeting": "Labas, {player}. Dabar žaidžiama {mode} žemėlapyje {map}.",
-      "rule": "Jokių čitų, jokio spawn kempinimo",
+      "greeting": "Labas, {player}. Dabar žaidžiamas režimas {mode}, žemėlapis {map}.",
+      "rule": "Jokių čitų, jokio kempinimo prie spawno",
       "rtv": "Parašyk <b>rtv</b>, kad balsuotum už naują žemėlapį"
     }
   },
@@ -266,7 +266,7 @@
     "pttReady": "Paruošta: laikyk {{key}}, kad kalbėtum",
     "needsModels": "Pirmiausia reikia kalbos modelių.",
     "notWorking": "Neveikia: {{reason}}",
-    "silentMac": "Iš mikrofono negaunama garso. Leisk Loner-Strike: „Sistemos nustatymai“, „Privatumas ir sauga“, „Mikrofonas“, tada išjunk ir vėl įjunk šią funkciją.",
+    "silentMac": "Iš mikrofono negaunama garso. Leisk Loner-Strike: „System Settings“ > „Privacy & Security“ > „Microphone“, tada išjunk ir vėl įjunk šią funkciją.",
     "silentWindows": "Iš mikrofono negaunama garso. Patikrink, ar jis neužtildytas ir ar Windows leidžia programoms jį naudoti („Parametrai“, „Privatumas“, „Mikrofonas“).",
     "unsupported": "Balso komandos iš mikrofono veikia Windows ir Mac programose.",
     "noProgram": "Šioje Loner-Strike kopijoje nėra balso programos. Turėtų padėti programos perdiegimas.",
@@ -451,7 +451,7 @@
     "random": "Atsitiktinė stotis",
     "volume": "Garsumas",
     "stations": "Stotys",
-    "chill": "Ramu",
+    "chill": "Ramios",
     "support": "Paremti SomaFM",
     "live": "Gyvai",
     "button": "Radijas"
