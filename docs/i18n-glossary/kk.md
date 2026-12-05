@@ -309,6 +309,45 @@ UI labels, programming keywords in node titles (For, While, Switch, Lerp, sin/co
 | compass N NE E SE S SW W NW | С СШ Ш ОШ О ОБ Б СБ (Солтүстік, Шығыс, Оңтүстік, Батыс) |
 | GO! | АЛҒА! |
 
-## Settled while translating
+## Settled while translating (2026-12)
 
-(Added as terms come up.)
+| English | Kazakh | Note |
+|---|---|---|
+| Loner-Strike + case ending | Loner-Strike-ты / -қа / -тың / -тан / -та / -пен | a fixed name («страйк»: back vowel, voiceless к), so the suffix is safe; never on placeholders |
+| bot_quota_mode: Fixed / Fill server / Per human | Тұрақты / Серверді толтыру / Әр адамға | same in loner_kz.txt |
+| bot_chatter: Normal / Minimal / Radio only / Off | Қалыпты / Минимум / Тек радио / Өшірулі | |
+| lobby mood: Friendly / Normal / Toxic | Мейірімді / Қалыпты / Токсик | |
+| How blatant: Closet / Mixed / Rage | «Қаншалықты ашық»: Жасырын / Аралас / Рейдж | Hackers = Читерлер |
+| obey: Their own way / Mostly / Always | Өзінше / Көбіне / Әрқашан | |
+| mode rotation: Players vote / Next on the list / Random from the list | Ойыншылар дауысы / Тізімдегі келесі / Тізімнен кездейсоқ | |
+| Bots can be rude / Spawn protection / Welcome screen / Modes in the vote | Боттар дөрекі бола алады / Спавндағы қорғаныс / Сәлемдесу экраны / Дауыс берудегі режимдер | |
+| Who can join: This network / Anyone with the address / Listed on Steam | Осы желі / Мекенжайы барлардың бәрі / Steam тізімінде | |
+| bot styles | Түпнұсқа, Нубтар лоббиі, Паблик, Аралас лобби, LAN-пати, Матчмейкинг, Олдтар, Ветерандар, Фокуста, Құдайлар, Читерлер | |
+| personality levels | Біркелкі / Жұмсақ / Қалыпты / Күшті / Асыра | |
+| Kill all / Kick all | Бәрін өлтіру / Бәрін кик | |
+| game's own menus (Find Servers, LAN, New Game, Options) | kept in English | CS 1.6 has no Kazakh UI |
+| Windows menus | «Параметрлер» → «Желі және интернет», «Жеке желі», «Қолданбалар», «Құпиялылық» → «Микрофон» | macOS menus kept English (System Settings → …): no Kazakh macOS UI |
+| draw (match) / feed (kills, chat) / cover (shelter) | тең ойын / лента / пана | |
+| Match mode | «Матч» режимі | |
+| supporter | қолдаушы | «Loner-Strike қолдаушылары» |
+| report (complaint) / reports | шағым / шағымдар | |
+| mute / muted / unmute | мут салу / мутта / мутты алу | |
+| swear filter / Star it out / Don't send it | балағат сүзгісі / Жұлдызшамен / Жібермеу | example: «бля» catches «блять» |
+| claim a server | серверді тіркеу / тіркеуді алу | |
+| hidden server | жасырын сервер | |
+| simulation / Map simulator / Map doctor | симуляция / Карта симуляторы / Карта дәрігері | |
+| fast downloads / mirror | жылдам жүктеулер / айна | |
+| crash / crashed | құлау / құлады | «Тоқтады (құлады)» |
+| SSH key / fingerprint / passphrase | SSH кілті / fingerprint / passphrase | provider UI words (security list, droplet, instance) kept English |
+| creature names | хедкраб, гарг, гонарх, вортигонт, хаундай, снарк, ассасин; Zombie Зомби, Runner Жүгіруші, Brute Алпауыт, Spitter Түкіргіш, Soldier Сарбаз | |
+| stand-in (missing model) | замена | |
+| tier / enraged | тир / ашулы | |
+| snippet / library item | үзінді / кітапхана элементі | same as the Studio |
+| box (editor tool, cordon box) | қорап / кордон қорабы | |
+| Studio panel names | «Мәліметтер», «Менің режимім», «Мәселелер», «Шектеулер» (Limits), «Лимиттер» (Budget) | |
+| tool names | Карта редакторы, Режимдер студиясы, Тіршілік иелері студиясы, Плагиндер студиясы, Карта дәрігері, Карта симуляторы, Nav түзету, Коллауттар, Радар жасау, Прицел және конфиг, Бот тұлғалары, Спрей жасау, Карта көргіш, Реплей, Демолар, Текстуралар және модельдер, Қауымдастық | |
+| Studio examples | Жұқпа, Gun Game: лайт, Төбе патшасы, Оқпанда бір оқ, Джаггернаут, Тапсырма беруші | graph identifiers inside them (Infection Started, Infect) stay as the graph names them |
+| bot orders (misc botCommands.lines.*) | kept in English | the bots' chat parser understands English only (botchat*.ini are Latin-1); the note says so |
+| AWP-шлюха, вх, аимбот, отдачасыз, разброссыз, прострелдер, бэктрек | bot people slang | authentic pub slang, not sanitized |
+| Ordinal after a number | «5-толқын», «3-жол», «{{line}}-жол» | number-hyphen-noun is the standard Kazakh ordinal and works for any number |
+| number ranges | «A және B аралығындағы сан», «27015–27019» | never мен/пен/бен after a number |
