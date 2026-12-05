@@ -89,7 +89,7 @@
     },
     "navfix": {
       "label": "Corretor de nav",
-      "blurb": "Corrige por onde os bots podem andar: junta as vigas e saliências que falharam, liga áreas, marca quedas."
+      "blurb": "Corrige por onde os bots podem andar: junta as vigas e saliências que lhes escaparam, liga áreas, marca quedas."
     },
     "callouts": {
       "label": "Callouts",
@@ -101,7 +101,7 @@
     },
     "playercfg": {
       "label": "Mira e config",
-      "blurb": "Faz a tua mira, teclas, rato e definições de ligação, com a mira desenhada ao vivo."
+      "blurb": "Faz a tua mira, teclas, rato e definições de ligação, com a mira desenhada em tempo real."
     },
     "people": {
       "label": "Pessoas dos bots",
@@ -113,7 +113,7 @@
     },
     "map": {
       "label": "Visualizador de mapas",
-      "blurb": "Anda por um mapa: spawns, portas, triggers, a nav dos bots e o que aprenderam."
+      "blurb": "Anda por um mapa: spawns, portas, triggers, o nav dos bots e o que aprenderam."
     },
     "replay": {
       "label": "Replay",
@@ -152,15 +152,15 @@
   "recordingGetMapOpen": "Esta gravação é de {{map}}. Obtém o mapa e depois abre a gravação outra vez.",
   "tools": "Ferramentas",
   "toolsWorkComputerRunning": "As ferramentas funcionam no computador onde o Loner-Strike está a correr.",
-  "wasdMoveShiftFaster": "WASD para mover · Shift mais rápido · Clique para selecionar · Esc para largar",
+  "wasdMoveShiftFaster": "WASD para mover · Shift mais rápido · Clicar para selecionar · Esc para largar",
   "cameraGameUnitsX": "Onde está a câmara, em unidades do jogo (x y z), e para onde está virada",
   "botThoughts": " · com pensamentos dos bots",
   "computersGraphicsStoppedDrawing": "A placa gráfica do teu computador deixou de desenhar o mapa. Isto pode acontecer depois de suspender ou de uma atualização de drivers.",
   "systemCantShow3d": "O teu sistema não consegue mostrar 3D",
   "lonerStrikeCouldntStart": "O Loner-Strike não conseguiu iniciar o desenho 3D neste computador. Atualizar o sistema ou os drivers gráficos costuma resolver.",
-  "dragTurnRightDrag": "Arrastar para rodar · Botão direito para mover · Roda para zoom · Clique para selecionar",
+  "dragTurnRightDrag": "Arrastar para rodar · Botão direito para mover · Roda para zoom · Clicar para selecionar",
   "clickViewLookAround": "Clica na vista para olhar à volta",
-  "dragMoveScrollZoom": "Arrastar para mover · Roda para zoom · Clique para selecionar",
+  "dragMoveScrollZoom": "Arrastar para mover · Roda para zoom · Clicar para selecionar",
   "unknownMap": "mapa desconhecido",
   "cameraOrbit": "Órbita",
   "cameraFly": "Voar",

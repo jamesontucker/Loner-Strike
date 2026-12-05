@@ -62,7 +62,7 @@
     "map": "Mapa",
     "mapInfo": "Primeiro aparecem os mapas jogados recentemente e os favoritos, depois os mapas feitos para este modo. Abre a lista e escreve para pesquisar.",
     "timeLimit": "Tempo limite",
-    "timeLimitInfo": "Quanto tempo dura um mapa antes do próximo. «Nenhum» joga até o mudares.",
+    "timeLimitInfo": "Quanto tempo dura um mapa antes do próximo. Com «Nenhum», o mapa continua até o mudares.",
     "asMode": "Como o modo define",
     "none": "Nenhum",
     "noBots": "Nenhum",
@@ -82,7 +82,7 @@
       "expert": "Perito"
     },
     "style": "Estilo dos bots",
-    "styleInfo": "Como os bots apontam, reagem e se comportam: de jogadores novatos a suspeitosamente bons. «Lobby misto» dá a cada bot o seu próprio nível, como num servidor a sério."
+    "styleInfo": "Como os bots apontam, reagem e se comportam: de novatos a suspeitamente bons. «Lobby misto» dá a cada bot o seu próprio nível, como num servidor a sério."
   },
   "jump": {
     "title": "Entrar já",

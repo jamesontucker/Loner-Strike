@@ -190,7 +190,7 @@
     "gameEvents": "As mensagens e eventos que podes intercetar (DeathMsg, ResetHUD, …) e o que transportam.",
     "amxxDocs": "Instalação, configuração, plugins.ini, o compilador e as opções dele.",
     "forums": "Pergunta em AMX Mod X ▸ Scripting Help; Code Snippets/Tutorials tem exemplos práticos.",
-    "pawnManual": "O manual do próprio Pawn. O AMX Mod X usa um Pawn mais antigo (3.x) com ^ como carácter de escape.",
+    "pawnManual": "O manual do próprio Pawn. O AMX Mod X usa um Pawn mais antigo (3.x) com ^ como caráter de escape.",
     "regamedll": "A biblioteca de jogo que o Loner-Strike corre: os cvars e comandos dela. Usa RegisterHamPlayer, não RegisterHam(…, \"player\"), para os bots também serem apanhados.",
     "reapi": "Hooks e membros do ReGameDLL a partir de plugins (ainda não instalado pelo Loner-Strike)."
   },
@@ -198,7 +198,7 @@
     "plugin_init": "O início do plugin: register_plugin e os teus hooks",
     "plugin_precache": "Carregar modelos, sons e sprites antes de o mapa começar",
     "plugin_cfg": "Depois de as configs correrem: lê aqui os teus cvars",
-    "plugin_end": "O mapa está a acabar: guarda o que precisares",
+    "plugin_end": "O mapa está a acabar: guarda aquilo de que precisares",
     "cmd": "Um comando de chat (/palavra)",
     "clcmd": "Um comando de consola para jogadores (register_clcmd)",
     "concmd": "Um comando de admin com uma flag de acesso (register_concmd + cmd_access, precisa de amxmisc)",

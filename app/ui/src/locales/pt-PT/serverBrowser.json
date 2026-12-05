@@ -50,7 +50,7 @@
     "latency": "Latência",
     "lessThanMs": "Menos de {{ping}} ms",
     "hasPeoplePlaying": "Tem pessoas a jogar",
-    "serverNotFull": "Servidor não cheio",
+    "serverNotFull": "Com lugares livres",
     "noPassword": "Sem palavra-passe"
   },
   "serverInfo": {

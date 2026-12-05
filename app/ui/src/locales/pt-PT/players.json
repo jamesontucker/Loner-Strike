@@ -7,10 +7,10 @@
   "all": {
     "heal": "Curar todos",
     "healing": "A curar todos…",
-    "respawn": "Respawn dos mortos",
+    "respawn": "Fazer respawn dos mortos",
     "respawning": "A fazer respawn dos mortos…",
     "swap": "Trocar equipas",
-    "swapAsk": "Passar todos para a outra equipa? A ronda recomeça.",
+    "swapAsk": "Passar todos para a outra equipa? A ronda reinicia.",
     "swapping": "A trocar equipas…"
   },
   "ban": "Ban",
@@ -51,7 +51,7 @@
     "goTo": "A ir ter com {{name}}…",
     "freeze": "A congelar {{name}}…",
     "unfreeze": "A descongelar {{name}}…",
-    "slap": "A dar um slap a {{name}}…",
+    "slap": "A dar slap a {{name}}…",
     "slay": "A fazer slay a {{name}}…",
     "kick": "A kickar {{name}}…",
     "send": "A enviar para {{name}}…"
@@ -120,7 +120,7 @@
   "name": "Nome",
   "noSteamId": {
     "bot": "Os bots não têm SteamID, por isso não podem levar ban, ser silenciados nem receber um cargo.",
-    "lan": "Sem SteamID (aparece como STEAM_ID_LAN), por isso não pode levar ban, ser silenciado nem receber um cargo. Os jogadores que entram pela Steam têm um."
+    "lan": "Sem SteamID (aparece como STEAM_ID_LAN), por isso não pode levar ban nem silêncio, nem receber um cargo. Os jogadores que entram pela Steam têm um."
   },
   "noVisits": "Não há visitas anteriores registadas.",
   "nobodyYet": "Ainda ninguém",
@@ -141,8 +141,8 @@
   "rolesNotSetUp": "O Loner-Strike ainda não está configurado para este jogo, por isso os cargos não fazem nada.",
   "saveFailed": "Não foi possível guardar isso. Tenta novamente.",
   "saving": "A guardar…",
-  "seen_one": "Visto {{count}} vez, a primeira em {{date}}.",
-  "seen_other": "Visto {{count}} vezes, a primeira em {{date}}.",
+  "seen_one": "Esteve cá {{count}} vez, a primeira em {{date}}.",
+  "seen_other": "Esteve cá {{count}} vezes, a primeira em {{date}}.",
   "selectNote": "Seleciona alguém para modo Deus, armas e teletransporte. Kick, ban, cargos e o resto estão em … na linha dele.",
   "sending": "A enviar…",
   "show": "Mostrar",
@@ -167,7 +167,7 @@
   },
   "weapon": "Arma",
   "weapons": {
-    "armor": "Kevlar e capacete",
+    "armor": "Colete e capacete",
     "autoShotgun": "Caçadeira automática",
     "deagle": "Desert Eagle",
     "elites": "Dual Elites",

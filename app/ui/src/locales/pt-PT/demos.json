@@ -52,7 +52,7 @@
   "renameNote": "Mudar o nome para {{safeName}}",
   "renamed": "Nome alterado.",
   "renaming": "A mudar o nome…",
-  "searchNameMapPlace": "Pesquisar por nome, mapa ou lugar",
+  "searchNameMapPlace": "Pesquisar por nome, mapa ou sítio",
   "searchDemos": "Pesquisar demos",
   "server": "Servidor",
   "show": "Mostrar {{name}} no {{FOLDER}}",
@@ -78,6 +78,6 @@
   "kindHltv": "HLTV",
   "demoCount_one": "{{count}} demo",
   "demoCount_other": "{{count}} demos",
-  "theFolder": "a pasta",
+  "theFolder": "gestor de ficheiros",
   "seconds": "{{n}} s"
 }

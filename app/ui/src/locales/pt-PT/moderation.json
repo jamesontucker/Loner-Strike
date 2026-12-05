@@ -44,7 +44,7 @@
     "kD": "K/D",
     "hs": "HS",
     "acc": "Prec.",
-    "played": "Jogado",
+    "played": "Tempo de jogo",
     "showMoreLeft_one": "Mostrar mais (falta {{count}})",
     "showMoreLeft_other": "Mostrar mais (faltam {{count}})",
     "updated": "Atualizado às {{time}}. ",
@@ -117,7 +117,7 @@
     "unmute2": "Tirar o silêncio",
     "canTalkAgain": "{{player}} já pode voltar a falar",
     "unmuting": "A tirar o silêncio a {{player}}…",
-    "isTooShortOrToo": "«{{word}}» é curta ou longa demais. As palavras têm de 2 a 31 letras.",
+    "isTooShortOrToo": "«{{word}}» é curta ou longa demais. As palavras têm entre 2 e 31 letras.",
     "wordListSaved": "Lista de palavras guardada",
     "mutedPlayers": "Jogadores silenciados",
     "aMutedPlayerCantUse": "Um jogador silenciado não pode usar o chat, a voz ou ambos até o silêncio acabar, mesmo que saia e volte. Os comandos como /rtv continuam a funcionar. Os bots nunca são silenciados.",
@@ -167,13 +167,13 @@
     "removedApplication": "Removeu {{who}} (candidatura)"
   },
   "get": {
-    "couldntReachTheApp": "Não foi possível comunicar com a app."
+    "couldntReachTheApp": "Não foi possível ligar à app."
   },
   "linkHelp": {
     "linkYourSteamAccountTo": "Vincular a tua conta Steam ao Discord",
     "onAnyLonerStrikeServer": "Em qualquer servidor do Loner-Strike, escreve <b>/link</b> no chat do jogo. Recebes um código como <code>ABCD-EFGH</code>, válido durante 10 minutos.",
     "inTheDiscord": "No servidor do <link>Discord do Loner-Strike</link>, escreve <code>/link code:ABCD-EFGH</code> em qualquer canal (não numa DM ao bot). Só tu vês a resposta.",
-    "thatTiesYourDiscordAccount": "Isso vincula a tua conta do Discord ao teu SteamID, um para um. O VIP de apoiante e as candidaturas a moderar um servidor precisam disto. <code>/link</code> sozinho no Discord diz a que estás vinculado; <code2>/unlink</code2> desfaz. Um servidor não reivindicado, ou cujo Loner-Strike do dono esteja fechado, não cria códigos: nesse caso usa um servidor oficial. Para moderar um servidor oficial, vincula num servidor oficial."
+    "thatTiesYourDiscordAccount": "Isso vincula a tua conta do Discord ao teu SteamID, um para um. O VIP de apoiante e as candidaturas a moderar um servidor precisam disto. <code>/link</code> sozinho no Discord diz a que conta te vinculaste; <code2>/unlink</code2> desfaz. Um servidor não reivindicado, ou cujo Loner-Strike do dono esteja fechado, não cria códigos: nesse caso usa um servidor oficial. Para moderar um servidor oficial, vincula num servidor oficial."
   },
   "rolesCard": {
     "claimedFinishItInThe": "Reivindicado. Termina no Discord do Loner-Strike com o código abaixo.",

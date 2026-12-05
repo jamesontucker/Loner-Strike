@@ -1,6 +1,6 @@
 {
   "post": {
-    "couldntReachTheApp": "Não foi possível comunicar com a app."
+    "couldntReachTheApp": "Não foi possível ligar à app."
   },
   "hltv": {
     "savedRestartHltvToUse": "Guardado. Reinicia o HLTV para usar as novas definições.",
@@ -11,7 +11,7 @@
     "hltvStopped": "HLTV parado",
     "startingHltv": "A iniciar o HLTV…",
     "spectatorsDemos": "Espectadores e demos",
-    "hltvLetsPeopleWatchThis": "O HLTV deixa as pessoas ver as partidas deste servidor ao vivo, um pouco atrás da ação, sem ocupar um slot de jogador. Também pode gravar cada mapa numa demo que podes rever mais tarde.",
+    "hltvLetsPeopleWatchThis": "O HLTV deixa as pessoas ver as partidas deste servidor em direto, um pouco atrás da ação, sem ocupar um slot de jogador. Também pode gravar cada mapa numa demo que podes rever mais tarde.",
     "cantReachTheServerShowing": "Não é possível ligar ao servidor. A mostrar o último estado comunicado.",
     "newHltvSettingsAreSaved": "As novas definições do HLTV estão guardadas. São usadas depois de o HLTV reiniciar.",
     "restartNow": "Reiniciar já",
@@ -47,7 +47,7 @@
     "name": "Nome",
     "shownOnTheScoreboardAnd": "Aparece na tabela de pontuação e no navegador de servidores.",
     "delay": "Delay",
-    "howFarBehindTheLive": "Quanto tempo atrás do jogo ao vivo os espectadores veem. Um delay maior impede-os de dizer a uma equipa onde está o inimigo.",
+    "howFarBehindTheLive": "Quanto tempo atrás do jogo em direto os espectadores veem. Um delay maior impede-os de dizer a uma equipa onde está o inimigo.",
     "howFarBehindTheGame": "Quanto tempo atrás do jogo corre a transmissão, para os espectadores não poderem ajudar uma equipa. Menos de 10 segundos desliga a câmara automática.",
     "spectators": "Espectadores",
     "theMostPeopleWhoCan": "O máximo de pessoas que podem ver ao mesmo tempo, sem ocupar slots de jogadores. Com 0 ninguém pode ver, mas o HLTV continua a gravar demos.",
@@ -64,14 +64,14 @@
     "saving": "A guardar…",
     "unsavedChanges": "Alterações por guardar",
     "hltvConsole": "Consola do HLTV",
-    "nothingYetItFillsIn": "Ainda nada. Enche-se quando o HLTV arrancar.",
+    "nothingYetItFillsIn": "Ainda nada. Aparece aqui quando o HLTV arrancar.",
     "turningOnHltv": "A ligar o HLTV em {{name}}…",
     "turningOffHltv": "A desligar o HLTV em {{name}}…",
     "stoppingHltv": "A parar o HLTV em {{name}}…",
     "restartingHltv": "A reiniciar o HLTV em {{name}}…",
     "startingHltvOn": "A iniciar o HLTV em {{name}}…",
     "startingBusy": "A iniciar…",
-    "followingNoDelay": "A seguir a partida ao vivo, sem delay"
+    "followingNoDelay": "A seguir a partida em direto, sem delay"
   },
   "addresses": {
     "copied": "Copiado",
@@ -82,7 +82,7 @@
     "fromTheInternet": "a partir da internet",
     "fromThisNetwork": "a partir desta rede",
     "fromThisComputer": "a partir deste computador",
-    "theAddressIsntKnownYet": "O endereço ainda não se conhece. Aparece aqui quando o HLTV estiver ligado.",
+    "theAddressIsntKnownYet": "Ainda não se sabe o endereço. Aparece aqui quando o HLTV estiver ligado.",
     "outsideUseInternet": "Quem está fora da tua rede usa o endereço de internet acima. Abre a porta UDP {{port}} no router para essas pessoas, tal como a porta do próprio servidor.",
     "outsideUsePort": "Quem está fora da tua rede usa o teu endereço de internet com a porta {{port}}. Abre a porta UDP {{port}} no router para essas pessoas, tal como a porta do próprio servidor."
   },

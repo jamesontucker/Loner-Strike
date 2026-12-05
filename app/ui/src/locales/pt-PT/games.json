@@ -33,7 +33,7 @@
     "7": "Tudo no máximo. Quase todas as balas perto de ti são headshot"
   },
   "botsNote": {
-    "waiting": "Os bots entram quando alguém entrar",
+    "waiting": "Os bots entram quando alguém entra",
     "playing": "A jogar: {{bots}} de {{target}}"
   }
 }

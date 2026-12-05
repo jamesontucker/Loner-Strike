@@ -15,7 +15,7 @@
   },
   "copyToServers": {
     "copyToAServer": "Copiar {{map}} para um servidor",
-    "theMapGoesWithWhat": "O mapa vai com o que precisa (texturas, céu, modelos, sons, o ficheiro dos bots). Os ficheiros que um servidor já tem ficam como estão.",
+    "theMapGoesWithWhat": "O mapa vai com tudo aquilo de que precisa (texturas, céu, modelos, sons, o ficheiro dos bots). Os ficheiros que um servidor já tem ficam como estão.",
     "lookingAtYourServers": "A ver os teus servidores…",
     "youHaveNoServersThat": "Ainda não tens servidores configurados.",
     "servers": "Servidores",
@@ -32,7 +32,7 @@
   "copyFromGame": {
     "copyingMapsTo": "A copiar mapas para {{name}}…",
     "copyMapsFromYourGame": "Copiar mapas do teu jogo",
-    "mapsInYourGameThat": "Mapas do teu jogo que {{name}} ainda não tem. Cada um vai com o que precisa; os ficheiros que o servidor já tem ficam como estão.",
+    "mapsInYourGameThat": "Mapas do teu jogo que {{name}} ainda não tem. Cada um vai com tudo aquilo de que precisa; os ficheiros que o servidor já tem ficam como estão.",
     "lookingAtYourMaps": "A ver os teus mapas…",
     "hasEveryMapYourGame": "{{name}} tem todos os mapas que o teu jogo tem.",
     "searchYourMaps": "Pesquisar os teus mapas",
@@ -63,7 +63,7 @@
     "jailbreak": "Jailbreak",
     "zombie": "Zombie",
     "racing": "Corridas",
-    "arenaFun": "Arena e fun",
+    "arenaFun": "Arena e diversão",
     "all": "Todos",
     "favorites": "Favoritos",
     "objectives": "Objetivos",

@@ -434,3 +434,42 @@ respondem-te». Personality levels: Neutra, Suave, Normal, Forte, Exagerada.
 | Acc. (stats) | Prec. | |
 | Sprite maker | Criador de sprites | |
 | mirror, delay (HLTV) | kept | |
+
+## Settled by the validation review
+
+| English | pt-PT | Notes |
+|---|---|---|
+| nav (bots) | **o nav** (masculine everywhere) | "o nav dos bots", "este nav", "um nav novo"; never "a nav" |
+| CrossOver bottle | **a bottle** do CrossOver | CrossOver has no pt-PT UI; Mac users say "bottle"; never "garrafa" |
+| Restart (map, round, match, app) | **Reiniciar** / A reiniciar… / "o mapa reinicia" | "Recomeçar" only for Start over |
+| Start over | Recomeçar | |
+| Link / Unlink (webhook, channel) | Associar / Desassociar | "ligar/desligar" is the on/off switch |
+| link (URL) | ligação | never "link" in running text |
+| live (status, HLTV) | em direto | drawn/updated live = em tempo real; never "ao vivo" |
+| Too many X at once | Demasiados X de uma só vez | never "X a mais de uma vez" (reads "more than once") |
+| 1 to 63 characters | entre 1 e 63 carateres | never "tem de 1 a 63" (reads as "has to") |
+| character(s) | caráter / carateres (AO90) | |
+| Esc stops (hint lines) | Esc termina | "Esc para" reads as a preposition |
+| Click to pick (hint lists) | Clicar para selecionar | infinitives in · lists |
+| Like … (placeholder) | Por ex. … | never "Tipo …" |
+| done for you / compiled for you | automaticamente | "por ti" reads "by you" in a passive |
+| what it needs | aquilo de que precisa | precisar takes "de" |
+| last chance | última oportunidade | "chance" is pt-BR |
+| On/Off with an inserted name | Ligado: {{name}} / Desligado: {{name}} | |
+| Didn't fit / Loaded / Not loaded (map knowledge) | Incompatível / Carregado / Não carregado | |
+| Old-timer (archetype) | Velha guarda | Veterano = vet |
+| Average Joe / British lad / Patient holder | Zé Povinho / Puto britânico / Holder paciente | |
+| Guard (creature behavior) | Vigiar | "Guardar" is Save |
+| Flinch (animation) | Estremecer | |
+| shear (editor) | inclinar / inclinação | |
+| Team Limit (mp_limitteams) | Diferença máx. entre equipas | |
+| Studio pins: To entity / To point (go to, flee to, move to) | Para a entidade / Para o ponto | "Da entidade / Do ponto" only on Nearest |
+| Studio pins: Map (collection) / Pitch (rotation) / Key (bind) / Key (marker) | Map / Pitch / Tecla / Key | shared short labels are fixed per node |
+| Studio: array Item / Items | Elemento / Elementos | Item stays for game items |
+| Studio: Default (switch output) | Outro caso | |
+| Studio: Loop (animation, path) / Loop (Multi Gate) | Em ciclo / Repetir | |
+| Studio: Strength (push, avoid) / Strength (drunk) | Força / Intensidade | |
+| Studio: Falloff (projectile) / Heard (sound) / Spin | Atenuação / Alcance / Rodopio | |
+| Studio: Set On Fire / Screen Fade / Play Animation / Not | Incendiar jogador / Cor no ecrã / Reproduzir animação / Negar (Não) | |
+| knocked down (kill feed) | derrubou | finish off (downed) = rematar |
+| No gerunds | "ao escrever", "a fazer", "com /unpause" | "ir + gerúndio" (vai somando) and "incluindo" are fine |

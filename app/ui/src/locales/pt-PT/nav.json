@@ -43,8 +43,8 @@
   },
   "mine": {
     "head": "O meu jogo",
-    "title": "Estas páginas são do teu próprio jogo, não de: {{server}}",
-    "titleGame": "Estas páginas são do teu próprio jogo ({{game}}), não de: {{server}}",
+    "title": "Estas páginas são do teu próprio jogo; {{server}} não é afetado",
+    "titleGame": "Estas páginas são do teu próprio jogo ({{game}}); {{server}} não é afetado",
     "theServer": "o servidor"
   },
   "switchGame": {
@@ -101,7 +101,7 @@
     "tab": "Mais",
     "toLookAt": "Para ver: {{n}}",
     "sheet": "Mais secções",
-    "mine": "Estas abrem o teu próprio jogo, não: {{server}}."
+    "mine": "Estas abrem o teu próprio jogo; {{server}} não é afetado."
   },
   "serverState": {
     "unreachable": "sem resposta",

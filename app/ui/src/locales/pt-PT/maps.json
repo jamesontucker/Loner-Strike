@@ -1,5 +1,5 @@
 {
-  "aPack": "um pack",
+  "aPack": "um pacote",
   "aToZ": "A a Z",
   "addAMapFile": "Adicionar um ficheiro de mapa",
   "addToFavorites": "Adicionar aos favoritos",
@@ -16,7 +16,7 @@
     "hiddenNote": "Mostra-o outra vez para começar um jogo nele.",
     "madeByMe": "Fizeste este mapa (compilado ou publicado a partir do Loner-Strike)",
     "notLearned": "Os bots ainda não o aprenderam",
-    "originalUpdated": "O mapa que remisturaste foi atualizado na Comunidade. Abre o mapa para ver o que mudou.",
+    "originalUpdated": "O mapa de que fizeste um remix foi atualizado na Comunidade. Abre o mapa para ver o que mudou.",
     "sendNav": "Envia já para todos os teus servidores o que os bots aprenderam sobre este mapa (o ficheiro .nav). Só vai esse ficheiro: um servidor que não tenha o próprio mapa continua a precisar dele.",
     "startServer": "Inicia o servidor para o jogar."
   },
@@ -67,8 +67,8 @@
   },
   "originalUpdated": "Original atualizado",
   "otherGameMaps": "Mapas do {{game}}",
-  "packOf_one": "(um pack de {{count}} mapa)",
-  "packOf_other": "(um pack de {{count}} mapas)",
+  "packOf_one": "(um pacote de {{count}} mapa)",
+  "packOf_other": "(um pacote de {{count}} mapas)",
   "pickBelow": "Escolhe os mapas abaixo e depois começa.",
   "picked_one": "{{count}} mapa escolhido.",
   "picked_other": "{{count}} mapas escolhidos.",
@@ -111,7 +111,7 @@
     "nonePicked": "Ainda não escolheste mapas.",
     "pickUnknown": "Escolher os que os bots não conhecem",
     "relearn": "Reaprender mapas que os bots já conhecem",
-    "relearnNote": "Os bots voltam a aprender os mapas escolhidos mesmo que já os conheçam, substituindo o que aprenderam antes. Útil quando os bots ficam presos num mapa.",
+    "relearnNote": "Os bots voltam a aprender os mapas escolhidos mesmo que já os conheçam, e substituem o que aprenderam antes. Útil quando os bots ficam presos num mapa.",
     "start": "Começar a ensinar",
     "stopNote": "O mapa em curso fica por terminar. Os mapas já aprendidos ficam.",
     "title": "Ensinar mapas aos bots"

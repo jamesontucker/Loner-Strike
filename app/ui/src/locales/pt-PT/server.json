@@ -166,7 +166,7 @@
       "nav": "nav",
       "picture": "imagem",
       "prefabInfo": "info do prefab",
-      "savedNav": "nav guardada",
+      "savedNav": "nav guardado",
       "serverList": "lista de servidores",
       "sound": "som",
       "sprite": "sprite",
@@ -193,10 +193,10 @@
     "wordCantStart": "Uma palavra não pode começar por ;."
   },
   "connect": {
-    "routerDidntAnswerUpnp": "O teu router não respondeu. O UPnP pode estar desligado nas definições dele: reencaminha a porta tu mesmo ou usa uma LAN virtual.",
+    "routerDidntAnswerUpnp": "O teu router não respondeu. O UPnP pode estar desligado nas definições dele: reencaminha a porta manualmente ou usa uma LAN virtual.",
     "routerDidntSayInternet": "O teu router não indicou o endereço de internet. Experimenta o playit.gg.",
     "routerDidntSayInternetAddress": "O teu router não indicou o endereço de internet.",
-    "routerRefusedOpenPort": "O teu router recusou abrir a porta ({{reason}}). Reencaminha tu mesmo a porta TCP {{port}} para este computador ou usa uma LAN virtual.",
+    "routerRefusedOpenPort": "O teu router recusou abrir a porta ({{reason}}). Reencaminha manualmente a porta TCP {{port}} para este computador ou usa uma LAN virtual.",
     "yourRouterDidntAnswerUpnp": "O teu router não respondeu. O UPnP pode estar desligado nas definições dele, ou não é suportado. Experimenta o playit.gg.",
     "yourRouterRefusedToOpen": "O teu router recusou abrir a porta ({{reason}}). Experimenta o playit.gg."
   },
@@ -222,7 +222,7 @@
       "theAppsCopyOfLs": "A cópia do ls-control da app não corresponde à soma de verificação. Reinstalar a app deve resolver."
     },
     "applicantsSteamIDIsntOne": "O SteamID do candidato não é um que um convite possa levar.",
-    "bothYouNeedSame": "Para partilhar um servidor, precisam os dois da mesma versão do Loner-Strike (os dois primeiros números). O dono tem a {{version}}.",
+    "bothYouNeedSame": "Para partilhar um servidor, têm de ter a mesma versão do Loner-Strike (os dois primeiros números). O dono tem a {{version}}.",
     "changeCantUndone": "Essa alteração não pode ser anulada.",
     "changeIsntLogAny": "Essa alteração já não está no registo.",
     "client": {
@@ -232,7 +232,7 @@
       "isntLonerStrikeInvite": "Isso não é um convite do Loner-Strike. Copia tudo o que o dono enviou (começa por LS1.).",
       "lonerStrikeHitAnInternal": "O Loner-Strike teve um erro interno.",
       "notAllowed": "Não permitido.",
-      "ownersLonerStrikeDidnt": "O Loner-Strike do dono em {{address}} não respondeu a tempo. Confirma com ele se estás na lista; se não, pede um convite novo.",
+      "ownersLonerStrikeDidnt": "O Loner-Strike do dono em {{address}} não respondeu a tempo. Confirma com o dono se estás na lista; se não estiveres, pede um convite novo.",
       "ownersLonerStrikeDidntAnswer": "O Loner-Strike do dono do servidor {{name}} não respondeu a tempo.",
       "sharedServerIsntList": "Esse servidor partilhado não está na tua lista.",
       "sharedServerIsntListMore": "Esse servidor partilhado já não está na tua lista.",
@@ -272,7 +272,7 @@
       "startWithTheCommandsPlain": "Começa pelo nome simples do comando (sem aspas).",
       "thatCommandCantBeSent": "Esse comando não pode ser enviado."
     },
-    "sayWhereFriendsReach": "Primeiro indica onde os amigos chegam a este computador.",
+    "sayWhereFriendsReach": "Primeiro indica o endereço pelo qual os amigos chegam a este computador.",
     "serverDidntAnswerRunning": "O servidor não respondeu. Verifica se está a correr.",
     "serverIsntSetUp": "O servidor ainda não está configurado.",
     "sharingCertificateDamaged": "O certificado de partilha está danificado ({{reason}}).",
@@ -282,7 +282,7 @@
     "thereAreAlreadyUnused": "Já há {{max}} convites por usar para este servidor. Espera que sejam usados ou expirem (um dia).",
     "theresNothingUndo": "Não há nada para anular.",
     "theyDontHaveAccess": "Essa pessoa já não tem acesso.",
-    "yourRoutersInternetAddress": "O endereço de internet do teu router ({{ip}}) é partilhado com outros pelo teu fornecedor (CGNAT), por isso os amigos não lhe chegam de fora. Usa uma LAN virtual ou um túnel."
+    "yourRoutersInternetAddress": "O endereço de internet do teu router ({{ip}}) é partilhado com outros pelo teu fornecedor (CGNAT), por isso os amigos não conseguem ligar-se de fora. Usa uma LAN virtual ou um túnel."
   },
   "crashes": {
     "couldntReadTheServersCrash": "Não foi possível ler os ficheiros de crash do servidor ({{details}}).",
@@ -297,10 +297,10 @@
   "editor": {
     "bulk": {
       "aGroupCantGoInside": "Um grupo não pode ficar dentro de si próprio.",
-      "aKeyIsToCharacters": "Uma key tem de 1 a 63 carateres, sem espaços nem aspas.",
+      "aKeyIsToCharacters": "Uma key tem entre 1 e 63 carateres, sem espaços nem aspas.",
       "aValueIsAtMost": "Um valor tem no máximo 1023 carateres, sem aspas nem quebras de linha.",
       "everyEntityNeedsAClassname": "Todas as entidades precisam de um classname.",
-      "groupNameCharactersWithout": "Um nome de grupo tem de 1 a 64 carateres, sem aspas.",
+      "groupNameCharactersWithout": "Um nome de grupo tem entre 1 e 64 carateres, sem aspas.",
       "namesCantEmptySpaces": "Os nomes não podem estar vazios nem ter espaços.",
       "namesValuesCantQuotes": "Os nomes e valores não podem ter aspas nem quebras de linha.",
       "nothingToPaste": "Nada para colar.",
@@ -310,13 +310,13 @@
       "pickThreeOrMoreThings": "Seleciona três ou mais coisas para distribuir.",
       "pickTwoOrMoreThings": "Seleciona duas ou mais coisas para alinhar.",
       "somethingPickedHasNo": "Algo selecionado não tem lugar no mapa.",
-      "textureNameLettersDigits": "Um nome de textura tem de 1 a 15 letras, dígitos ou símbolos, sem espaços.",
+      "textureNameLettersDigits": "Um nome de textura tem entre 1 e 15 letras, dígitos ou símbolos, sem espaços.",
       "thatEditWasntUnderstood": "Essa edição não foi entendida.",
       "thatGroupNoLongerExists": "Esse grupo já não existe.",
       "thatNameIsTooLong": "Esse nome é demasiado longo (máximo de 63 carateres).",
       "thatValueIsTooLong": "Esse valor é demasiado longo (máximo de 1023 carateres).",
       "thatsTooFarToMove": "Isso é longe demais para mover uma cópia.",
-      "thatsTooManyKeys": "São keys a mais de uma vez.",
+      "thatsTooManyKeys": "Demasiadas keys de uma só vez.",
       "typeWhatToFindFirst": "Escreve primeiro o que procurar."
     },
     "checks": {
@@ -373,7 +373,7 @@
       "lineExpectedAKeyName": "Linha {{line}}: era esperado um nome de key.",
       "lineExpectedAValue": "Linha {{line}}: era esperado um valor.",
       "lineExpectedAnClass": "Linha {{line}}: era esperada uma classe @.",
-      "lineExpectedAndAClass": "Linha {{line}}: era esperado «=» e um nome de classe.",
+      "lineExpectedAndAClass": "Linha {{line}}: eram esperados «=» e um nome de classe.",
       "lineExpectedTextAfter": "Linha {{line}}: era esperado texto depois de «+».",
       "lineExpectedTextQuotes": "Linha {{line}}: era esperado algum texto entre aspas.",
       "lineExpectedTheKeysType": "Linha {{line}}: era esperado o tipo da key.",
@@ -484,9 +484,9 @@
       "tubeNeedsBetweenSides": "O tubo precisa de 3 a 32 lados."
     },
     "shear": {
-      "pickEdgeSelectionShear": "Escolhe uma aresta da seleção para fazer o shear.",
-      "thatShearIsntANumber": "Esse shear não é um número.",
-      "thatsTooSteepToShear": "Isso é inclinado demais para o shear (mais de {{max}} unidades ao longo por cada unidade de lado). Usa menos shear ou roda o brush."
+      "pickEdgeSelectionShear": "Escolhe uma aresta da seleção para inclinar ao longo dela.",
+      "thatShearIsntANumber": "Essa inclinação não é um número.",
+      "thatsTooSteepToShear": "Isso é inclinado demais (mais de {{max}} unidades ao longo por cada unidade de lado). Inclina menos ou roda antes o brush."
     },
     "vertex": {
       "cornerIsntBrushAny": "Esse vértice já não está no brush.",
@@ -502,7 +502,7 @@
     "couldntWrite": "Não foi possível escrever {{file}} ({{reason}}).",
     "couldntWriteExtrasCfg": "Não foi possível escrever o extras.cfg ({{reason}}).",
     "couldntWriteTheChatMessages": "Não foi possível escrever as mensagens do chat ({{reason}}).",
-    "dedicatedServersRestartSchedule": "Só os servidores dedicados reiniciam com horário.",
+    "dedicatedServersRestartSchedule": "Só os servidores dedicados reiniciam a horas marcadas.",
     "downloadAddressStartHttp": "O endereço de transferência tem de começar por http:// ou https://, sem espaços nem aspas.",
     "keepAtLeastOneMap": "Mantém pelo menos um mapa na rotação.",
     "keepItToMessages": "Máximo de mensagens: {{max}}.",
@@ -573,7 +573,7 @@
     "portUseAnotherProgram": "A porta {{port}} está a ser usada por outro programa. Escolhe outra porta para o HLTV.",
     "portUsedGameItself": "A porta {{port}} é usada pelo próprio jogo. Escolhe outra porta para o HLTV.",
     "serverDidntComeHltv": "O servidor não arrancou, por isso o HLTV não foi iniciado.",
-    "serverHasInsideCrossOver": "O servidor tem de estar dentro do disco C: de uma garrafa do CrossOver.",
+    "serverHasInsideCrossOver": "O servidor tem de estar dentro do disco C: de uma bottle do CrossOver.",
     "serversFolderDoesntHltv": "A pasta deste servidor não tem o HLTV. Para o obter, atualiza os ficheiros de servidor da Valve no separador «Saúde» do servidor.",
     "startTheServerFirstHltv": "Inicia o servidor primeiro. O HLTV arranca com ele.",
     "turnHltvOnFirst": "Liga o HLTV primeiro.",
@@ -593,8 +593,8 @@
   },
   "mcp": {
     "studio_tools": {
-      "aiAgentWantsWritePlace_one": "Um agente de IA quer escrever {{count}} nome de lugar na nav do mapa {{map}} (o mapa dos bots). A nav antiga fica no «Histórico». Permitir?",
-      "aiAgentWantsWritePlace_other": "Um agente de IA quer escrever {{count}} nomes de lugares na nav do mapa {{map}} (o mapa dos bots). A nav antiga fica no «Histórico». Permitir?"
+      "aiAgentWantsWritePlace_one": "Um agente de IA quer escrever {{count}} nome de sítio no nav do mapa {{map}} (o mapa dos bots). O nav antigo fica no «Histórico». Permitir?",
+      "aiAgentWantsWritePlace_other": "Um agente de IA quer escrever {{count}} nomes de sítios no nav do mapa {{map}} (o mapa dos bots). O nav antigo fica no «Histórico». Permitir?"
     }
   },
   "modevote": {
@@ -611,7 +611,7 @@
     "botsArentLearningMapsRight": "Os bots não estão a aprender mapas neste momento.",
     "couldntMakeTheHiddenServers": "Não foi possível criar a pasta do servidor oculto ({{reason}}).",
     "crossoverIsntInstalledInApplications": "O CrossOver não está instalado em Aplicações. O servidor oculto corre através dele, tal como o jogo.",
-    "hiddenServerInsideGames": "O servidor oculto tem de estar dentro da garrafa do CrossOver do jogo.",
+    "hiddenServerInsideGames": "O servidor oculto tem de estar dentro da bottle do CrossOver do jogo.",
     "hiddenServersFilesMissing": "Faltam os ficheiros do servidor oculto.",
     "noFreePortHidden": "Não há porta livre para o servidor oculto.",
     "noServers": "Ainda não tens servidores.",
@@ -653,7 +653,7 @@
     "badAddress": "Esse endereço não pode ser aberto.",
     "noGame": "Nenhum jogo encontrado.",
     "notGameFolder": "Isso não é uma pasta do Half-Life com o Counter-Strike 1.6 ou o Condition Zero (devia ter uma pasta cstrike ou czero).",
-    "notGameFolderMac": "Isso não é uma pasta do Half-Life com o Counter-Strike 1.6 ou o Condition Zero (devia ter uma pasta cstrike ou czero). Num Mac também tem de estar dentro de uma garrafa do CrossOver.",
+    "notGameFolderMac": "Isso não é uma pasta do Half-Life com o Counter-Strike 1.6 ou o Condition Zero (devia ter uma pasta cstrike ou czero). Num Mac também tem de estar dentro de uma bottle do CrossOver.",
     "openFolderFailed": "Não foi possível abrir a pasta ({{reason}}).",
     "openLinkFailed": "Não foi possível abrir a ligação ({{reason}}).",
     "setupRunning": "Espera primeiro que a instalação termine.",
@@ -700,7 +700,7 @@
     "serverIsntSetUp": "Esse servidor não está configurado.",
     "serversConsolePasswordIsnt": "A palavra-passe da consola do servidor ainda não existe. Inicia o servidor uma vez.",
     "sharedControlServerMade": "O controlo partilhado no servidor criou um convite que não funciona. Tenta novamente.",
-    "startServerFirstList": "Inicia o servidor primeiro: o serviço de lista confirma que é teu perguntando-lhe."
+    "startServerFirstList": "Inicia o servidor primeiro: o serviço de lista confirma que é teu ao perguntar-lhe."
   },
   "safety": {
     "couldntKeepCopy": "Não foi possível guardar uma cópia ({{reason}}).",
@@ -708,7 +708,7 @@
     "keptCopyDamagedSo": "Essa cópia guardada está danificada, por isso não pode ser reposta.",
     "lonerStrikeDoesntShip": "O Loner-Strike não inclui {{rel}}.",
     "lonerStrikeHitInternal": "O Loner-Strike teve um erro interno com os backups. Tenta novamente.",
-    "saveTooOldUndo": "Essa gravação é antiga demais para anular daqui. Usa o «Histórico» para repor uma versão.",
+    "saveTooOldUndo": "Essa versão guardada é antiga demais para anular daqui. Usa o «Histórico» para repor uma versão.",
     "theresNothingUndoAny": "Já não há nada para anular.",
     "versionWasTooBig": "Essa versão era grande demais para guardar uma cópia."
   },
@@ -747,7 +747,7 @@
     "checkServerFirst": "Verifica o servidor primeiro.",
     "closeGameComputerFirst": "Fecha primeiro o jogo no computador e depois carrega em «Entrar».",
     "commandCanOnlySent": "Esse comando só pode ser enviado a partir do computador onde corre o Loner-Strike.",
-    "consolePasswordsAre8": "As palavras-passe da consola têm de 8 a 32 letras, números, - e _.",
+    "consolePasswordsAre8": "As palavras-passe da consola têm entre 8 e 32 carateres: letras, números, - e _.",
     "couldntClearComputersCopy": "Não foi possível limpar a cópia deste computador ({{reason}}).",
     "couldntCopy": "Não foi possível copiar {{rel}} ({{reason}}).",
     "couldntCopyIfServer": "Não foi possível copiar {{file}} ({{reason}}). Se o servidor estiver a correr, para-o e tenta novamente.",
@@ -771,7 +771,7 @@
     "everyGamePortMachine": "Todas as portas de jogo desta máquina (27015 a 27019) já estão a ser usadas por outros servidores.",
     "folderHasNoPick": "Essa pasta não tem {{file}}. Escolhe a pasta onde está o servidor dedicado.",
     "folderIsntThere": "Essa pasta não existe.",
-    "gameIsntCrossOverBottle": "O jogo não está numa garrafa do CrossOver.",
+    "gameIsntCrossOverBottle": "O jogo não está numa bottle do CrossOver.",
     "gameIsntInstalled": "Esse jogo não está instalado.",
     "gameServerCantUse": "O servidor do jogo não pode usar uma pasta cujo caminho tenha acentos ou outras letras especiais. Escolhe uma só com letras simples, como C:\\Loner-Strike.",
     "gamesOwnFilesCouldnt": "Não foi possível ler os ficheiros do próprio jogo.",
@@ -780,8 +780,8 @@
     "isntSomethingAppCan": "Isso não é algo que a app consiga corrigir.",
     "listenAddressIPAddress": "O endereço de escuta é um endereço IP como 192.168.1.20, ou vazio para todos.",
     "lonerStrikesModFiles": "Faltam na app os ficheiros de mods do Loner-Strike. Reinstalar a app deve resolver.",
-    "macServerHasInside": "Num Mac, o servidor tem de estar dentro de uma garrafa do CrossOver (no drive_c) para poder correr.",
-    "macServersHaveInside": "Num Mac, os servidores têm de estar dentro da mesma garrafa do CrossOver que o jogo (na pasta drive_c).",
+    "macServerHasInside": "Num Mac, o servidor tem de estar dentro de uma bottle do CrossOver (no drive_c) para poder correr.",
+    "macServersHaveInside": "Num Mac, os servidores têm de estar dentro da mesma bottle do CrossOver que o jogo (na pasta drive_c).",
     "machineCounterStrikeServer": "Essa máquina é {{arch}}. O servidor do Counter-Strike só corre em máquinas x86 (AMD ou Intel).",
     "noCounterStrike1": "Não há aí nenhuma pasta do Counter-Strike 1.6 nem do Condition Zero.",
     "onlyServerWhoseSetup": "Só se pode tentar novamente um servidor cuja instalação não terminou.",
@@ -797,13 +797,13 @@
     "portUsedHLTVPick": "A porta {{port}} é usada pelo HLTV. Escolhe outra.",
     "rebuildScratchServersAnother": "«Refazer do zero» é para servidores noutra máquina.",
     "rehldsDownloadMissingEngine": "Falta o motor na transferência do ReHLDS. Tenta novamente.",
-    "savedHereButServers": "Guardado aqui, mas não foi possível atualizar o serviço do servidor. Volta a ser tentado antes de o servidor arrancar.",
-    "savedHereButServers2": "Guardado aqui, mas não foi possível ligar à máquina do servidor para atualizar o serviço ({{reason}}). Volta a ser tentado antes de o servidor arrancar.",
+    "savedHereButServers": "Guardado aqui, mas não foi possível atualizar o serviço do servidor. Volta a tentar antes do próximo arranque do servidor.",
+    "savedHereButServers2": "Guardado aqui, mas não foi possível ligar à máquina do servidor para atualizar o serviço ({{reason}}). Volta a tentar antes do próximo arranque do servidor.",
     "securityCheckServersLinux": "A verificação de segurança é para servidores numa máquina Linux.",
     "serverComputer": "Esse servidor está neste computador.",
     "serverDidntStart": "O servidor não arrancou ({{reason}}).",
     "serverDidntTakeNew": "O servidor não aceitou a palavra-passe nova, por isso não foi alterada. Tenta novamente, ou para o servidor e muda-a nessa altura.",
-    "serverHasInsideGames": "O servidor tem de estar dentro da garrafa do CrossOver do jogo.",
+    "serverHasInsideGames": "O servidor tem de estar dentro da bottle do CrossOver do jogo.",
     "serverHasNoConsole": "Este servidor ainda não tem palavra-passe da consola.",
     "serverIsntFinishedSetting": "Este servidor ainda não acabou de ser configurado.",
     "serverLinuxMachineListens": "Um servidor numa máquina Linux escuta em todos os endereços dela. Deixa o endereço de escuta vazio.",
@@ -816,7 +816,7 @@
     "startOptionsBeginLike": "As opções de arranque começam por - ou +, como -pingboost 2. As definições de jogo (gravidade, tempo da ronda) ficam no Menu de modos: o servidor volta a aplicá-las em cada mapa.",
     "steamcmdDidntStart": "O SteamCMD não arrancou ({{reason}}).",
     "steamcmdDidntUnpackProperly": "O SteamCMD não descompactou bem. Tenta novamente.",
-    "stopServerChangePort": "Para o servidor para mudar a porta.",
+    "stopServerChangePort": "Para o servidor antes de mudar a porta.",
     "stopServerFirst": "Para o servidor primeiro.",
     "templateIsntThereAny": "Esse modelo já não existe ou é do outro jogo.",
     "thatsFileNotFolder": "Isso é um ficheiro, não uma pasta.",
@@ -879,7 +879,7 @@
     "record": {
       "filesCouldntPutBack_one": "Não foi possível repor {{count}} ficheiro (o jogo está a correr?): {{files}}",
       "filesCouldntPutBack_other": "Não foi possível repor {{count}} ficheiros (o jogo está a correr?): {{files}}",
-      "refusedWriteOutsideGame": "Recusado escrever fora da pasta do jogo ({{path}})."
+      "refusedWriteOutsideGame": "Escrita fora da pasta do jogo recusada ({{path}})."
     },
     "removedMapDownloads_one": "Removida {{count}} transferência de mapa",
     "removedMapDownloads_other": "Removidas {{count}} transferências de mapas",
@@ -890,7 +890,7 @@
     "setupCouldntStart": "Não foi possível iniciar a instalação.",
     "somethingWentWrongTryAgain": "Algo correu mal. Tenta novamente.",
     "stopServerFirstTry": "Para o servidor primeiro e tenta novamente.",
-    "thatGameFolderWasntFound": "Essa pasta do jogo já não foi encontrada. Procura outra vez."
+    "thatGameFolderWasntFound": "Essa pasta do jogo já não existe. Procura outra vez."
   },
   "sharing": {
     "setUpPlayitGg": "Configura o playit.gg primeiro.",
@@ -910,7 +910,7 @@
     "linuxModelNotWhole": "O modelo de chat não foi transferido por completo.",
     "linuxNoAvx2": "O processador desta máquina é antigo demais para o modelo de chat: precisa de AVX2.",
     "linuxNoLibgomp": "O llama.cpp precisa da biblioteca de sistema libgomp.so.1 (OpenMP), que esta máquina não tem. Instala-a com o gestor de pacotes do sistema (o pacote costuma chamar-se libgomp ou libgomp1) e volta a ligar.",
-    "linuxNoSudo": "O utilizador {{user}} não pode usar sudo sem palavra-passe, e isto precisa. Dá-lhe sudo sem palavra-passe ou liga como root.",
+    "linuxNoSudo": "O utilizador {{user}} não pode usar sudo sem palavra-passe, e isso é necessário aqui. Dá-lhe sudo sem palavra-passe ou liga-te como root.",
     "linuxOnlyRemote": "Esse servidor está neste computador: usa a Conversa com IA deste computador.",
     "linuxRuntimeDownloadFailed": "Não foi possível transferir o llama.cpp.",
     "linuxRuntimeNoServer": "O arquivo do llama.cpp não tem o llama-server.",
@@ -973,7 +973,7 @@
       "theFilePickerIsntAvailable": "O seletor de ficheiros não está disponível.",
       "theGameHasItsOwn": "O jogo tem um ficheiro próprio chamado {{file}}. Escolhe outro nome.",
       "thisServerIsOnAnother": "Este servidor está noutro computador: adiciona-lhe ficheiros lá.",
-      "tooManyFilesAtOnce": "Ficheiros a mais de uma vez."
+      "tooManyFilesAtOnce": "Demasiados ficheiros de uma só vez."
     },
     "assets": {
       "added": "Adicionado: {{path}}.",
@@ -1000,23 +1000,23 @@
       "unknownLog": "Registo desconhecido."
     },
     "callouts": {
-      "namedFromCstrikeNav_one": "Uma área nomeada a partir da nav do CS 1.6 deste mapa. Revê-a e depois guarda.",
-      "namedFromCstrikeNav_other": "{{count}} áreas nomeadas a partir da nav do CS 1.6 deste mapa. Revê-as e depois guarda.",
-      "namedFromCzeroNav_one": "Uma área nomeada a partir da nav do Condition Zero deste mapa. Revê-a e depois guarda.",
-      "namedFromCzeroNav_other": "{{count}} áreas nomeadas a partir da nav do Condition Zero deste mapa. Revê-as e depois guarda.",
+      "namedFromCstrikeNav_one": "Uma área nomeada a partir do nav do CS 1.6 deste mapa. Revê-a e depois guarda.",
+      "namedFromCstrikeNav_other": "{{count}} áreas nomeadas a partir do nav do CS 1.6 deste mapa. Revê-as e depois guarda.",
+      "namedFromCzeroNav_one": "Uma área nomeada a partir do nav do Condition Zero deste mapa. Revê-a e depois guarda.",
+      "namedFromCzeroNav_other": "{{count}} áreas nomeadas a partir do nav do Condition Zero deste mapa. Revê-as e depois guarda.",
       "namedFromMarks_one": "Uma área nomeada a partir dos bombsites, spawns e zonas do mapa. Revê-a e depois guarda.",
       "namedFromMarks_other": "{{count}} áreas nomeadas a partir dos bombsites, spawns e zonas do mapa. Revê-as e depois guarda.",
       "namedFromUsual_one": "Uma área nomeada a partir dos callouts habituais deste mapa. Revê-a e depois guarda.",
       "namedFromUsual_other": "{{count}} áreas nomeadas a partir dos callouts habituais deste mapa. Revê-as e depois guarda.",
       "no": "Não há {{file}} em {{game_dir}}.",
-      "noAreaNav": "Não existe a área {{id}} nesta nav.",
+      "noAreaNav": "Não existe a área {{id}} neste nav.",
       "nothingToSaveTheNames": "Nada para guardar: os nomes são iguais.",
       "savedAreaNames_one": "Guardado {{count}} nome de área.",
       "savedAreaNames_other": "Guardados {{count}} nomes de áreas.",
-      "thatsPlacesNavHold": "São {{places}} lugares; uma nav aguenta {{max}}.",
-      "theNavCouldntBeSaved": "Não foi possível guardar a nav na pasta de mapas ({{reason}}).",
-      "theNewNavDidntCome": "A nav nova não voltou igual. Nada foi guardado.",
-      "theNewNavDidntRead": "Não foi possível voltar a ler a nav nova ({{reason}}). Nada foi guardado."
+      "thatsPlacesNavHold": "São {{places}} sítios; um nav aguenta no máximo {{max}}.",
+      "theNavCouldntBeSaved": "Não foi possível guardar o nav na pasta de mapas ({{reason}}).",
+      "theNewNavDidntCome": "O nav novo não voltou igual. Nada foi guardado.",
+      "theNewNavDidntRead": "Não foi possível voltar a ler o nav novo ({{reason}}). Nada foi guardado."
     },
     "community": {
       "atMostScreenshots": "Máximo de capturas de ecrã: {{max}}.",
@@ -1149,7 +1149,7 @@
       "couldntNoteWhereItCame": "Não foi possível registar de onde veio ({{reason}}).",
       "couldntSaveThePreview": "Não foi possível guardar a pré-visualização ({{reason}}).",
       "downloadHasNoCreature": "Esta transferência não tem nenhuma criatura (creatures/creatures.ini).",
-      "madeOwnCopyShare": "Criado {{name}}, a tua cópia de {{name2}}. Partilha-a quando a tiveres tornado tua.",
+      "madeOwnCopyShare": "Criaste {{name}}, a tua cópia de {{name2}}. Partilha-a quando a tiveres tornado tua.",
       "noTypeCalledCreatures": "Não há nenhum tipo chamado {{name}} nas tuas criaturas. Guarda-o primeiro no Estúdio de criaturas."
     },
     "creaturepack": {
@@ -1383,7 +1383,7 @@
       "pickSomethingToDeleteFirst": "Seleciona primeiro algo para eliminar.",
       "pickSomethingToGroupFirst": "Seleciona primeiro algo para agrupar.",
       "pickSomethingToMoveFirst": "Seleciona primeiro algo para mover.",
-      "pickSomethingToShearFirst": "Seleciona primeiro algo para o shear.",
+      "pickSomethingToShearFirst": "Seleciona primeiro algo para inclinar.",
       "pointOutsideMap": "Esse ponto está fora do mapa.",
       "prefabs": {
         "couldntKeepTheUpdate": "Não foi possível guardar a atualização ({{reason}}).",
@@ -1421,9 +1421,9 @@
       "thatIsntATextureName": "Isso não é um nome de textura.",
       "thatIsntAnEntityClass": "Isso não é um nome de classe de entidade.",
       "thatWadListIsntValid": "Essa lista de WADs não é válida.",
-      "thatsTooManyBrushes": "São brushes a mais de uma vez.",
-      "thatsTooManyCorners": "São vértices a mais de uma vez.",
-      "thatsTooManyFaces": "São faces a mais de uma vez.",
+      "thatsTooManyBrushes": "Demasiados brushes de uma só vez.",
+      "thatsTooManyCorners": "Demasiados vértices de uma só vez.",
+      "thatsTooManyFaces": "Demasiadas faces de uma só vez.",
       "thatsTooManyVisibility": "São conjuntos de visibilidade a mais.",
       "theBoxIsTooThin": "A caixa é fina demais: arrasta uma maior.",
       "theClipboardDoesntHoldMap": "A área de transferência não tem peças de mapa. Copia primeiro alguns brushes ou entidades.",
@@ -1476,7 +1476,7 @@
       "hiddenServerCouldntSet": "Não foi possível configurar o servidor oculto: {{stopped}}",
       "hiddenServersSetupReplaced": "A configuração do servidor oculto foi substituída por outra tarefa de configuração. Tenta novamente.",
       "lonerStrikesOwnFilesCouldnt": "Não foi possível encontrar os ficheiros do próprio Loner-Strike, por isso não é possível configurar um servidor oculto. Reinstala a app.",
-      "mapsNavCouldntCopied": "Não foi possível copiar a nav do mapa ({{reason}}).",
+      "mapsNavCouldntCopied": "Não foi possível copiar o nav do mapa ({{reason}}).",
       "pickOneServersGame": "Escolhe um dos modos de jogo do servidor.",
       "recorderCouldntBuiltCompiler": "Não foi possível compilar o gravador: o compilador não correu.",
       "recorderNoReason": "Não foi possível compilar o gravador: o compilador não deu nenhum motivo.",
@@ -1517,22 +1517,22 @@
       "areasAndArentLinked": "As áreas {{first}} e {{second}} não estão ligadas.",
       "botBrainIsntInstalled": "O cérebro dos bots não está instalado no teu jogo. Abre «Mods», clica em «Reparar» e tenta novamente.",
       "editIsntOneNav": "Essa edição não é uma que o Corretor de nav conheça.",
-      "knowledgeCameIsntNav": "O conhecimento gerado não é para esta nav. Tenta novamente.",
-      "navAreasMostFixer": "Esta nav tem {{max}} áreas, o máximo que o corretor cria.",
-      "navsAreaNumbersHave": "Os números de área desta nav esgotaram-se.",
-      "noAreaNavMay": "Não existe a área {{id}} nesta nav (pode ter sido eliminada).",
+      "knowledgeCameIsntNav": "O conhecimento gerado não é para este nav. Tenta novamente.",
+      "navAreasMostFixer": "Este nav tem {{max}} áreas, o máximo que o corretor cria.",
+      "navsAreaNumbersHave": "Os números de área deste nav esgotaram-se.",
+      "noAreaNavMay": "Não existe a área {{id}} neste nav (pode ter sido eliminada).",
       "oldFileHiddenServers": "Não foi possível limpar um ficheiro antigo na pasta do servidor oculto.",
       "pickTheAreasFirst": "Seleciona as áreas primeiro.",
       "pickTheAreasToDelete": "Seleciona primeiro as áreas a eliminar.",
       "pickTwoDifferentAreas": "Seleciona duas áreas diferentes para ligar.",
-      "placeNamesCanUseLetters": "Os nomes de lugares podem ter letras, números, _ - e . (sem espaços), até 63 carateres. O jogo mostra-os no radar, como BombsiteA ou Long.",
+      "placeNamesCanUseLetters": "Os nomes de sítios podem ter letras, números, _ - e . (sem espaços), até 63 carateres. O jogo mostra-os no radar, como BombsiteA ou Long.",
       "thatAreaIsTooSmall": "Essa área é pequena demais: desenha-a com pelo menos uma unidade de largura em cada sentido.",
       "thatsOutsideTheMap": "Isso está fora do mapa.",
       "theHiddenServersFilesCouldnt": "Não foi possível alterar os ficheiros do servidor oculto ({{reason}}).",
       "theKnowledgeCameOutDamaged": "O conhecimento saiu danificado ({{reason}}).",
       "theKnowledgeCouldntBeBuilt": "Não foi possível gerar o conhecimento: {{reason}}",
-      "theNavCouldntBeCopied": "Não foi possível copiar a nav ({{reason}}).",
-      "thisNavHasTooMany": "Esta nav tem nomes de lugares a mais.",
+      "theNavCouldntBeCopied": "Não foi possível copiar o nav ({{reason}}).",
+      "thisNavHasTooMany": "Este nav tem nomes de sítios a mais.",
       "yourGameHasADifferent": "O teu jogo tem uma DLL de servidor diferente da do cérebro dos bots do Loner-Strike, por isso não consegue gerar o conhecimento do mapa. Abre «Mods», clica em «Reparar» e tenta novamente."
     },
     "overview": {
@@ -1569,7 +1569,7 @@
       "nothingToChangeTheGame": "Nada para mudar: o jogo já usa estas definições.",
       "ownGameIsntComputer": "O teu próprio jogo não está neste computador.",
       "previousBack": "O teu {{file}} anterior foi reposto para {{label}}.",
-      "tookBuildersSettingsRestart": "As definições do criador foram retiradas do {{file}} de {{label}}. Reinicia o jogo para voltar às dele."
+      "tookBuildersSettingsRestart": "As definições do criador foram retiradas do {{file}} de {{label}}. Reinicia o jogo para voltar às definições do próprio jogo."
     },
     "playshots": {
       "thatScreenshotCouldntBeRead": "Não foi possível ler essa captura de ecrã.",
@@ -1624,7 +1624,7 @@
       "thisTraceFileHasNo": "Este ficheiro de trace não tem linhas de bots."
     },
     "requirements": {
-      "aLinkIsAGamebanana": "Uma ligação é uma página «Mod» ou «Spray» do GameBanana.",
+      "aLinkIsAGamebanana": "Cada ligação tem de ser uma página «Mod» ou «Spray» do GameBanana.",
       "atMostRecommendedMaps": "Máximo de mapas recomendados: {{max}}.",
       "couldntSaveTheRequirements": "Não foi possível guardar os requisitos ({{reason}}).",
       "linkNeedsPagesNumber": "Uma ligação precisa do número da página.",
@@ -1717,7 +1717,7 @@
         "pickWhichFunctionCall": "Escolhe que Função chamar (adiciona primeiro um node de Função).",
         "pickWhichFunctionCall2": "Escolhe que Função chamar.",
         "pickWhichMacroUse": "Escolhe que Macro usar.",
-        "pickWhichTimerStop": "Escolhe que timer parar.",
+        "pickWhichTimerStop": "Escolhe que temporizador parar.",
         "timelinePerPlayerTooBusy_one": "Esta Linha temporal corre uma vez por jogador (até 32 cópias), {{rate}} atualizações por segundo cada: até {{updates}} atualizações por segundo, cada uma a correr {{count}} node. Aumenta o Tick (0,2 s ainda parece fluido), mantém o Update curto ou reproduz uma só Linha temporal para todos.",
         "timelinePerPlayerTooBusy_other": "Esta Linha temporal corre uma vez por jogador (até 32 cópias), {{rate}} atualizações por segundo cada: até {{updates}} atualizações por segundo, cada uma a correr {{count}} nodes. Aumenta o Tick (0,2 s ainda parece fluido), mantém o Update curto ou reproduz uma só Linha temporal para todos.",
         "timelineTooBusy_one": "Esta Linha temporal faz {{updates}} atualizações por segundo, cada uma a correr {{count}} node. Aumenta o Tick (0,2 s ainda parece fluido), mantém o Update curto ou reproduz uma só Linha temporal para todos.",
@@ -1744,7 +1744,7 @@
       "libraryItemNeedsName": "Um item de biblioteca precisa de um nome (até 40 letras, dígitos, espaços ou pontuação simples), uma descrição curta e uma categoria.",
       "libraryItemOnlyHolds": "Um item de biblioteca só contém Funções, Macros, structs e enums (sem eventos).",
       "libraryItemTooBig": "Esse item de biblioteca é grande demais.",
-      "libraryItemsId2": "O ID de um item de biblioteca tem de 2 a 24 letras minúsculas, dígitos ou _.",
+      "libraryItemsId2": "O ID de um item de biblioteca tem entre 2 e 24 carateres: letras minúsculas, dígitos ou _.",
       "modeIsntInstalledWasnt": "Esse modo não está instalado (ou não foi feito no Estúdio).",
       "modeIsntInstalledYet": "Esse modo ainda não está instalado.",
       "modelpoints": {
@@ -1758,12 +1758,12 @@
         "modeHasNoSettings": "Esse modo não tem definições aqui (compila-o ou instala-o primeiro).",
         "setGameComputerFirst": "Instala primeiro o jogo neste computador.",
         "thisModeHasNoSetting": "Este modo não tem nenhuma definição chamada {{take}}.",
-        "tooManySettingsAtOnce": "Definições a mais de uma vez."
+        "tooManySettingsAtOnce": "Demasiadas definições de uma só vez."
       },
       "snippetHasProblem": "Esse snippet tem um problema: {{reason}}",
       "snippetNeedsNameUp": "Um snippet precisa de um nome (até 40 letras, dígitos, espaços ou pontuação simples) e de uma descrição curta.",
       "snippetTooBig": "Esse snippet é grande demais.",
-      "snippetsId224": "O ID de um snippet tem de 2 a 24 letras minúsculas, dígitos ou _.",
+      "snippetsId224": "O ID de um snippet tem entre 2 e 24 carateres: letras minúsculas, dígitos ou _.",
       "tables": {
         "modeMostDataTables": "Um modo pode ter no máximo {{max}} tabelas de dados.",
         "theDataTablesHaveCells": "As tabelas de dados têm {{cells}} células no total; um modo aguenta no máximo {{max}}. Divide os dados ou mantém menos linhas."
@@ -1820,7 +1820,7 @@
     "pasteTunnelsTokenFirst": "Cola primeiro o token do túnel.",
     "setUpFailed": "Não foi possível configurar a página de estado no servidor.",
     "setUpFailedWhy": "Não foi possível configurar a página de estado no servidor ({{reason}}).",
-    "showingStatusWebsiteNeeds": "Mostrar o estado no teu site precisa de um endereço, como status.example.com.",
+    "showingStatusWebsiteNeeds": "Para mostrar o estado no teu site, é preciso um endereço, como status.example.com.",
     "thatDoesntLookLikeA": "Isso não parece um token de túnel. Copia-o da página «Install connector» do túnel na Cloudflare: o texto longo depois de cloudflared service install.",
     "theVisitCounterCountsVisits": "O contador de visitas conta as visitas ao teu site. Indica o teu site em «Sites que o podem mostrar», como https://example.com.",
     "theresNoCloudflareTunnelRunning": "Não há nenhum Cloudflare Tunnel a correr nesta máquina. Cola o token do túnel da Cloudflare.",

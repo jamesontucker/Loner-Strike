@@ -1,6 +1,6 @@
 {
   "post": {
-    "couldntReachTheApp": "Não foi possível comunicar com a app."
+    "couldntReachTheApp": "Não foi possível ligar à app."
   },
   "webStatus": {
     "theServiceMovedToPort": "O serviço passou para a porta {{port}}. Na Cloudflare, aponta o hostname para http://localhost:{{port}}.",
@@ -17,8 +17,8 @@
     "settingUp": "A configurar",
     "turningOff": "A desligar",
     "notAnswering": "Sem resposta",
-    "aSmallServiceOnThe": "Um pequeno serviço no servidor. Sozinho, publica no Discord quem está a jogar. Com um endereço num domínio teu, também dá transferências rápidas aos jogadores, deixa os ajudantes usar o Controlo partilhado com o teu computador desligado e diz ao teu site o nome, o mapa e os jogadores do servidor.",
-    "cantReachTheAppShowing": "Não é possível comunicar com a app. A mostrar o último estado comunicado.",
+    "aSmallServiceOnThe": "Um pequeno serviço no servidor. Só por si, publica no Discord quem está a jogar. Com um endereço num domínio teu, também dá transferências rápidas aos jogadores, deixa os ajudantes usar o Controlo partilhado com o teu computador desligado e diz ao teu site o nome, o mapa e os jogadores do servidor.",
+    "cantReachTheAppShowing": "Não é possível ligar à app. A mostrar o último estado comunicado.",
     "service": "Serviço",
     "itsOffFillInThe": "Está desligado. Preenche as definições e carrega em «Instalar».",
     "runningOnTheServerIt": "A correr no servidor. Envia as mensagens do Discord. Adiciona um endereço para as transferências rápidas, o Controlo partilhado para ajudantes e o teu site.",
@@ -34,8 +34,8 @@
     "discord": "Discord",
     "keepsAMessageInA": "Mantém uma mensagem num canal atualizada com quem está a jogar, e publica quando aparecem pessoas para jogar, no máximo uma vez por hora. Funciona sem endereço. {{hookHowto}}",
     "setAPublicAddressFor": "Define primeiro um endereço público para o servidor, em <TabLink>Quem pode entrar</TabLink>, para as mensagens poderem dizer como entrar.",
-    "liveStatusMessage": "Mensagem de estado ao vivo",
-    "theChannelForTheLive": "o canal da mensagem ao vivo",
+    "liveStatusMessage": "Mensagem de estado em direto",
+    "theChannelForTheLive": "o canal da mensagem em direto",
     "whenPeopleComeOn": "Quando aparecem pessoas",
     "theChannelPeopleChatIn": "o canal onde as pessoas conversam",
     "address": "Endereço",
@@ -45,7 +45,7 @@
     "itsOwnHttpsCaddy": "HTTPS próprio (Caddy)",
     "cloudflareTunnel": "Cloudflare Tunnel",
     "cloudflareCarriesTheAddressTo": "A Cloudflare leva o endereço até ao servidor através de um túnel, por isso não se abre nenhuma porta.",
-    "theServerAnswersOnIts": "O servidor responde sozinho, com um certificado HTTPS gratuito. Abre as portas TCP 80 e 443.",
+    "theServerAnswersOnIts": "O próprio servidor responde, com um certificado HTTPS gratuito. Abre as portas TCP 80 e 443.",
     "theAppOpensTcp80": "A app abre TCP 80 e 443 na máquina. Se o teu fornecedor tiver uma firewall própria (a Cloud Firewall da Hetzner, por exemplo), permite também TCP 80 e 443 lá. O Caddy obtém o certificado sozinho assim que o nome apontar para o servidor.",
     "usingTheCloudflareTunnelAlready": "A usar o Cloudflare Tunnel que já está nesta máquina.",
     "inCloudflareTheTunnelsPublic": "Na Cloudflare, o public hostname {{domain}} do túnel deve apontar para <code>{{service}}</code>.",
@@ -60,7 +60,7 @@
     "playersGetMissingMapsSounds": "Os jogadores obtêm daqui, em segundos, os mapas, sons e modelos em falta, em vez de os receberem devagar pelo jogo. Define por ti o endereço de transferência do servidor",
     "playersGetMissingMapsSounds2": "Os jogadores obtêm em segundos os mapas, sons e modelos em falta, em vez de os receberem devagar pelo jogo. Indica primeiro um endereço acima",
     "sitesThatMayShowIt": "Sites que o podem mostrar (opcional)",
-    "yourSitesAddressBrowsersOnly": "O endereço do teu site. Os navegadores só deixam estes sites ler o estado ao vivo do servidor. Um por linha.",
+    "yourSitesAddressBrowsersOnly": "O endereço do teu site. Os navegadores só deixam estes sites ler o estado em direto do servidor. Um por linha.",
     "enterAnAddressAboveFirst": "Indica primeiro um endereço acima",
     "sitesThatMayShowIt2": "Sites que o podem mostrar",
     "onlyForShowingTheServers": "Só para mostrar o nome, o mapa e os jogadores do servidor no teu próprio site. Deixa vazio se não tens um.",
@@ -108,7 +108,7 @@
   "health": {
     "sharedControl": "Controlo partilhado",
     "fastDownloads": "Transferências rápidas",
-    "discordLiveMessage": "Mensagem ao vivo no Discord",
+    "discordLiveMessage": "Mensagem em direto no Discord",
     "discordPosts": "Publicações no Discord",
     "checkingTheRestFromOutside": "A verificar o resto a partir de fora…",
     "working": "A funcionar",
@@ -129,12 +129,12 @@
   },
   "secretShow": {
     "token": "Mostrar o token do túnel",
-    "live": "Mostrar a mensagem de estado ao vivo",
+    "live": "Mostrar a mensagem de estado em direto",
     "busy": "Mostrar «Quando aparecem pessoas»"
   },
   "secretHide": {
     "token": "Ocultar o token do túnel",
-    "live": "Ocultar a mensagem de estado ao vivo",
+    "live": "Ocultar a mensagem de estado em direto",
     "busy": "Ocultar «Quando aparecem pessoas»"
   }
 }

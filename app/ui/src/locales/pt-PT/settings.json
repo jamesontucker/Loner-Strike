@@ -71,9 +71,9 @@
   "notifications": {
     "title": "Notificações",
     "note": "Aparecem no computador onde corre o Loner-Strike enquanto a app está em segundo plano. Cada servidor dedicado tem as suas: no separador «Visão geral» (entradas) e no separador «Controlo partilhado» (ajudantes). As denúncias de jogadores (escrever /report) notificam sempre.",
-    "joins": "Avisar-me quando alguém entra no teu jogo",
+    "joins": "Avisar-me quando alguém entrar no meu jogo",
     "joinsNote": "Quando uma pessoa (não um bot) entra no jogo que alojas a partir de «Jogar». Os servidores dedicados sem definição própria também seguem esta.",
-    "joinsLabel": "Avisar-me quando alguém entra"
+    "joinsLabel": "Avisar-me quando alguém entrar"
   },
   "game": {
     "title": "Jogo",
@@ -100,7 +100,7 @@
     "change": "Mudar",
     "usual": "Usar o sítio habitual",
     "saving": "A guardar…",
-    "infoMac": "Num Mac tem de estar dentro da mesma garrafa do CrossOver que o jogo, porque os servidores correm através dela.",
+    "infoMac": "Num Mac tem de estar dentro da mesma bottle do CrossOver que o jogo, porque os servidores correm através dela.",
     "info": "Qualquer pasta neste computador com espaço para os ficheiros do servidor (cerca de 1 GB cada).",
     "backToUsual": "Os novos servidores voltam a ir para o sítio habitual",
     "picked": "Os novos servidores vão para essa pasta",
@@ -185,7 +185,7 @@
   },
   "about": {
     "title": "Sobre",
-    "text": "Joga Counter-Strike como se fosse 2004, a sós ou com os amigos que não tens. Sem ligação à Valve. <site>lonerstrike.com</site>, <discord>o nosso Discord</discord> e <github>código-fonte e créditos no GitHub</github>. Feito por <maker>nanoshrine</maker>. <terms>Termos</terms> · <privacy>Privacidade</privacy>"
+    "text": "Joga Counter-Strike como se fosse 2004, a sós ou com os amigos que não tens. Sem afiliação à Valve. <site>lonerstrike.com</site>, <discord>o nosso Discord</discord> e <github>código-fonte e créditos no GitHub</github>. Feito por <maker>nanoshrine</maker>. <terms>Termos</terms> · <privacy>Privacidade</privacy>"
   },
   "nuke": {
     "title": "Remover tudo",
@@ -195,7 +195,7 @@
     "done": "Foi tudo removido. O Loner-Strike vai fechar.",
     "removing": "A remover tudo…",
     "quitting": "A sair…",
-    "left": "Tudo o resto foi removido, mas não foi possível eliminar isto. Elimina-o à mão:",
+    "left": "Tudo o resto foi removido, mas não foi possível eliminar estes itens. Elimina-os à mão:",
     "thenTrash": "Depois arrasta o Loner-Strike para o Lixo.",
     "thenWindows": "Depois desinstala o Loner-Strike em «Definições > Aplicações» do Windows.",
     "thenLinux": "Depois elimina o ficheiro da app Loner-Strike (ou desinstala o pacote dela).",

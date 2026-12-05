@@ -249,7 +249,7 @@
     }
   },
   "gm_hb_showoff": {
-    "name": "Bots armam-se",
+    "name": "Bots armam-se em bons",
     "options": {
       "0": "Ligado",
       "1": "Desligado"
@@ -291,7 +291,7 @@
     }
   },
   "gm_bf_spawn": {
-    "name": "Bots palhaçam no spawn",
+    "name": "Bots fazem palhaçadas no spawn",
     "options": {
       "0": "Ligado",
       "1": "Desligado"
@@ -326,7 +326,7 @@
     }
   },
   "gm_bf_breakables": {
-    "name": "Bots disparam a objetos partíveis",
+    "name": "Bots disparam contra objetos partíveis",
     "options": {
       "0": "Ligado",
       "1": "Desligado"
@@ -539,7 +539,7 @@
     }
   },
   "hns_hidetime": {
-    "name": "Tempo para esconder",
+    "name": "Tempo para se esconder",
     "options": {
       "0": "5 s",
       "1": "10 s",
@@ -660,7 +660,7 @@
     }
   },
   "lst_last_chance": {
-    "name": "Última chance dos bots",
+    "name": "Última oportunidade dos bots",
     "options": {
       "0": "15 s",
       "1": "30 s",
@@ -812,7 +812,7 @@
     }
   },
   "gm_jb_autoopen": {
-    "name": "Abrir celas sozinhas",
+    "name": "Abrir celas automaticamente",
     "options": {
       "0": "Após 30 s",
       "1": "Após 60 s",
@@ -1243,7 +1243,7 @@
     }
   },
   "mp_auto_reload_weapons": {
-    "name": "Recarregar automático",
+    "name": "Recarga automática",
     "options": {
       "0": "Desligado",
       "1": "Ligado"

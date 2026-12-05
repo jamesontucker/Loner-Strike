@@ -49,7 +49,7 @@
     "browser": "Cola isto na barra de endereço do navegador e a Steam abre o jogo e entra:",
     "console": "Ou, no jogo, abre a consola (~) e escreve:",
     "password": "Palavra-passe: {{pw}}",
-    "firstTime": "Da primeira vez que entrares, transfere os meus mapas, o que pode demorar um minuto."
+    "firstTime": "Da primeira vez que entrares, o jogo transfere os meus mapas, o que pode demorar um minuto."
   },
   "copied": "Copiado",
   "copyFailed": "Não foi possível copiar. Seleciona o texto e copia-o tu.",
@@ -161,7 +161,7 @@
     "title": "O teu servidor",
     "name": "Nome do servidor",
     "nameInfo": "Aparece na lista de servidores e na tabela de pontuação.",
-    "namePlaceholder": "Tipo «Frags de sexta à noite»",
+    "namePlaceholder": "Por ex. Frags de sexta à noite",
     "pw": "Palavra-passe de entrada",
     "pwInfo": "Todos os que entram precisam dela, seja como for que se liguem. A mensagem de convite inclui-a.",
     "pwPlaceholder": "Sem palavra-passe",

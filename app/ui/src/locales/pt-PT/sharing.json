@@ -86,7 +86,7 @@
     "takingAwaySAccess": "A tirar o acesso a {{name}}…",
     "changeSJoinPasswordToo": "Mudar também a palavra-passe de entrada de {{server}}? O jogo de {{helper}} pode ainda ter a antiga.",
     "makeANewPassword": "Criar uma palavra-passe nova",
-    "newJoinPasswordJoinIn": "Nova palavra-passe de entrada: {{pw}}. «Entrar» nesta app usa-a por ti; diz às pessoas com quem jogas.",
+    "newJoinPasswordJoinIn": "Nova palavra-passe de entrada: {{pw}}. «Entrar» nesta app usa-a por ti; avisa as pessoas com quem jogas.",
     "copy": "Copiar",
     "makingANewPassword": "A criar uma palavra-passe nova…",
     "cancelThisInviteWhoeverHas": "Cancelar este convite? Quem o tiver já não o pode usar.",
@@ -108,10 +108,10 @@
     "sharedControl2": "controlo partilhado",
     "tellMeWhenHelpersStart": "Avisar-me quando os ajudantes o iniciarem, pararem ou reiniciarem, ou mudarem as transferências",
     "nobodyYetInviteSomeoneBelow": "Ainda ninguém. Convida alguém abaixo.",
-    "added": "adicionado {{date}}",
+    "added": "desde {{date}}",
     "lastHere": "última vez aqui {{ago}}",
     "hasntConnectedYet": "ainda não se ligou",
-    "invitedByAnAdmin": "convidado por um Admin",
+    "invitedByAnAdmin": "convite de um Admin",
     "connectsThroughThisComputer": "liga-se através deste computador",
     "admin": "Admin",
     "moderator": "Moderador",
@@ -120,7 +120,7 @@
     "inviteSomeone": "Convidar alguém",
     "theirRole": "Cargo",
     "theirSteamidRecommended": "SteamID da pessoa (recomendado)",
-    "makesThemAnInGame": "Torna essa pessoa também admin dentro do jogo neste servidor, com os mesmos poderes, e protege-a de ban, silêncio e kick por parte dos Moderadores. Tem este aspeto: STEAM_0:1:12345; encontra-se escrevendo status na consola do jogo.",
+    "makesThemAnInGame": "Torna essa pessoa também admin dentro do jogo neste servidor, com os mesmos poderes, e protege-a de ban, silêncio e kick por parte dos Moderadores. Tem este aspeto: STEAM_0:1:12345; encontra-se ao escrever status na consola do jogo.",
     "steam0112345": "STEAM_0:1:12345",
     "whereFriendsReachThisComputer": "Onde os amigos chegam a este computador",
     "theirLonerStrikeConnectsTo": "O Loner-Strike deles liga-se a este computador na porta TCP {{port}}. Usa o teu endereço de internet (com essa porta reencaminhada no router), um endereço de LAN virtual onde ambos estejam (ZeroTier, Radmin VPN, Hamachi) ou o endereço https:// de um túnel. Vários, separados por vírgulas, são tentados por ordem.",
@@ -160,7 +160,7 @@
     "thatDoesntLookLikeAn": "Isso não parece um convite. Começa por LS1.",
     "yourName": "O teu nome",
     "whatTheOwnerSeesIn": "O que o dono vê na lista de pessoas e ao lado do que mudares.",
-    "likeYourSteamName": "Tipo o teu nome na Steam",
+    "likeYourSteamName": "Por ex. o teu nome na Steam",
     "whatYoullBeAbleTo": "O que vais poder fazer",
     "everythingYouChangeShowsIn": "{{ownerOnlyNote}} Tudo o que mudares aparece no registo de atividade do dono, e ele pode remover-te a qualquer momento.",
     "thatInviteLooksCutOff": "Esse convite parece cortado. Copia-o todo.",
@@ -205,11 +205,11 @@
   "shareList": {
     "nowShares": "{{name}} partilha agora «{{label}}»",
     "sharingWith": "A partilhar «{{label}}» com {{name}}…",
-    "keepsOwn": "{{name}} tem agora a sua própria «{{label}}»",
+    "keepsOwn": "{{name}} tem agora a sua própria lista «{{label}}»",
     "stopping": "A parar a partilha de «{{list}}»…",
     "stoppingWith": "A parar a partilha de «{{label}}» com {{name}}…",
     "stopped": "Partilha de «{{list}}» parada",
-    "nowSharingWith": "«{{list}}» partilhada agora com {{servers}}",
+    "nowSharingWith": "Lista «{{list}}» partilhada agora com {{servers}}",
     "sharingBusy": "A partilhar «{{list}}»…"
   },
   "ago": {
@@ -253,7 +253,7 @@
     "match": "Partida 5v5:"
   },
   "noSteam": {
-    "inviteWithoutTheirSteamidWithout": "Convidar sem o SteamID? Sem ele, o servidor não consegue distinguir essa pessoa no jogo, por isso um Moderador pode dar-lhe ban, silenciá-la ou kickar. Encontra-se escrevendo status na consola do jogo."
+    "inviteWithoutTheirSteamidWithout": "Convidar sem o SteamID? Sem ele, o servidor não consegue distinguir essa pessoa no jogo, por isso um Moderador pode dar-lhe ban, silenciá-la ou kická-la. Essa pessoa encontra-o ao escrever status na consola do jogo."
   },
   "roleName": {
     "admin": "Admin",

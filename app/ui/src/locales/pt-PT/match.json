@@ -4,7 +4,7 @@
   "busy": {
     "endPause": "A terminar a pausa",
     "pause": "A pedir uma pausa",
-    "restart": "A recomeçar a partida",
+    "restart": "A reiniciar a partida",
     "start": "A iniciar a partida",
     "stop": "A parar a partida"
   },
@@ -13,7 +13,7 @@
   "commands": {
     "note": "Os jogadores escrevem isto no chat. Um ponto também serve, como .ready",
     "title": "Comandos no jogo",
-    "ready": "pronto para começar (/notready desfaz)",
+    "ready": "indica que podes começar (/notready desfaz)",
     "score": "o resultado até agora",
     "pause": "capitães e admins; a pausa começa no freeze time seguinte",
     "start": "admins: começar sem esperar por todos",
@@ -62,12 +62,12 @@
   "pausing": "A pausar…",
   "pickingSides": "A escolher lados",
   "restart": {
-    "ask": "Recomeçar a partida a partir de 0 - 0?",
+    "ask": "Reiniciar a partida a partir de 0 - 0?",
     "knife": "Repetir a ronda de facas",
-    "title": "Recomeçar a partida"
+    "title": "Reiniciar a partida"
   },
-  "restartMatch": "Recomeçar partida",
-  "restarting": "A recomeçar…",
+  "restartMatch": "Reiniciar partida",
+  "restarting": "A reiniciar…",
   "sending": "A enviar",
   "settings": {
     "botsNote": "Ligado: os bots jogam como dizem as tuas definições de bots (quantos, e «Fixo», «Encher o servidor» ou «Por humano»), como em qualquer outro modo, e contam sempre como prontos. Desligado: só pessoas. Muda logo.",
@@ -78,7 +78,7 @@
     "note": "Aplicam-se a partir da próxima partida. O tempo de ronda, o dinheiro inicial, o freeze time e o fogo amigo são definições do próprio modo, como em qualquer outro: $800, 1:45 e fogo amigo ligado, para começar.",
     "overtimeNote": "Em caso de empate: blocos de 6 rondas com $10,000, ganha quem chegar primeiro a 4. Desligado: um empate fica empate.",
     "pauseLength": "Duração da pausa",
-    "pauseLengthNote": "Depois disto, qualquer pessoa pode terminar a pausa de uma equipa escrevendo /unpause.",
+    "pauseLengthNote": "Depois disto, qualquer pessoa pode terminar a pausa de uma equipa com /unpause.",
     "pauses": "Pausas por equipa",
     "pausesNote": "Pausas táticas que um capitão pode pedir numa partida. Os admins podem sempre pausar.",
     "playersNote": "As duas equipas juntas. Com bots ligados, a partida começa quando todos os que estão a jogar estiverem prontos (os bots estão sempre), até este número.",
@@ -99,14 +99,14 @@
   "stopMatch": "Parar partida",
   "stopping": "A parar…",
   "switch": {
-    "ask": "Mudar para o modo Partida? O mapa recomeça.",
+    "ask": "Mudar para o modo Partida? O mapa reinicia.",
     "busy": "A mudar para o modo Partida…",
     "button": "Mudar para o modo Partida",
-    "confirm": "Mudar e recomeçar",
+    "confirm": "Mudar e reiniciar",
     "done": "A mudar para o modo Partida. O mapa vai recarregar."
   },
-  "switchAskPlayers_one": "Mudar para o modo Partida? O mapa recomeça para o {{count}} jogador que lá está.",
-  "switchAskPlayers_other": "Mudar para o modo Partida? O mapa recomeça para os {{count}} jogadores que lá estão.",
+  "switchAskPlayers_one": "Mudar para o modo Partida? O mapa reinicia para o único jogador que lá está.",
+  "switchAskPlayers_other": "Mudar para o modo Partida? O mapa reinicia para os {{count}} jogadores que lá estão.",
   "switching": "A mudar…",
   "terrorists": "Terroristas",
   "tsPicking": "Os Terroristas ganharam a ronda de facas e estão a escolher o lado",

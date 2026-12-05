@@ -6,7 +6,7 @@
   "opening": "A abrir o Loner-Strike…",
   "radioTip": "Isto demora alguns minutos. Experimenta a rádio: estações clássicas, do drum and bass e trance à música de jogos e aos êxitos dos anos 2000.",
   "listen": "Ouvir",
-  "noThanks": "Não, obrigado",
+  "noThanks": "Agora não",
   "stepsLabel": "Passos da instalação",
   "steps": {
     "games": "Jogo",
@@ -29,15 +29,15 @@
   "games": {
     "title": "Que jogo?",
     "steam": "Instalação da Steam",
-    "steamInfo": "O Loner-Strike encontrou mais do que uma Steam neste computador; num Mac conta cada garrafa do CrossOver com Steam. Escolhe aquela onde está o teu Counter-Strike.",
-    "bottle": "Garrafa do CrossOver «{{bottle}}»: {{path}}",
+    "steamInfo": "O Loner-Strike encontrou mais do que uma Steam neste computador; num Mac conta cada bottle do CrossOver com Steam. Escolhe aquela onde está o teu Counter-Strike.",
+    "bottle": "Bottle do CrossOver «{{bottle}}»: {{path}}",
     "plainSteam": "Steam: {{path}}",
     "notInstalled": "Não instalado nesta Steam",
     "alreadySetUp": "Já configurado; escolhê-lo atualiza-o",
     "foreign": "Tem outros mods instalados; o Loner-Strike funciona ao lado deles",
     "ready": "Pronto para configurar",
     "same": "Ambos usam os mesmos bots. O Condition Zero acrescenta mais vozes de bots e as suas próprias versões dos mapas.",
-    "mac": "Num Mac, o Counter-Strike corre através do CrossOver (a Steam de Windows numa garrafa do CrossOver), que é onde o Loner-Strike encontrou os teus jogos. Se usares o Parallels, usa a versão Windows do Loner-Strike dentro do Windows."
+    "mac": "Num Mac, o Counter-Strike corre através do CrossOver (a Steam de Windows numa bottle do CrossOver), que é onde o Loner-Strike encontrou os teus jogos. Se usares o Parallels, usa a versão Windows do Loner-Strike dentro do Windows."
   },
   "content": {
     "title": "O que instalar",
@@ -75,7 +75,7 @@
   "install": {
     "lost": "Perdeu-se o contacto com a instalação",
     "lostText": "O Loner-Strike deixou de responder, por isso não se sabe até onde chegou a instalação.",
-    "lostHelp": "Tenta novamente para verificar. Se a app reiniciou, corre outra vez a instalação: o que ficou concluído mantém-se.",
+    "lostHelp": "Tenta novamente para verificar. Se a app reiniciou, faz outra vez a instalação: o que ficou concluído mantém-se.",
     "tryAgain": "Tentar novamente",
     "close": "Fechar",
     "stopped": "A instalação parou",
@@ -99,7 +99,7 @@
     "phone": "Controla tudo daqui ou do teu telemóvel (vê «Usar no telemóvel» em «Definições»).",
     "gamesKey": "Jogos",
     "games": "Dois jogos: muda entre eles com os botões CS 1.6 e CZ no topo.",
-    "failedCompiles": "Estes não compilaram, por isso não vão carregar: {{list}}. Corre outra vez a instalação completa em «Definições» para tentar de novo. Se continuar a falhar, usa «Copiar diagnóstico» em «Definições > Ajuda».",
+    "failedCompiles": "Estes não compilaram, por isso não vão carregar: {{list}}. Faz outra vez a instalação completa em «Definições» para tentar de novo. Se continuar a falhar, usa «Copiar diagnóstico» em «Definições > Ajuda».",
     "start": "Começar a jogar",
     "opening": "A abrir…",
     "links": "Encontra pessoas para jogar no <discord>nosso Discord</discord> e as novidades em <site>lonerstrike.com</site>."
@@ -111,7 +111,7 @@
     "replacing": "A substituir o código do servidor…",
     "label": "{{game}}: código do servidor",
     "title": "{{game}}: os bots não vão ter o cérebro do Loner-Strike.",
-    "text": "Este jogo já tinha outro ReGameDLL (o código do servidor), por isso a instalação manteve-o. Os bots jogam à moda antiga até ele ser substituído pelo do Loner-Strike. O que lá está agora fica primeiro com backup.",
+    "text": "Este jogo já tinha outro ReGameDLL (o código do servidor), por isso a instalação manteve-o. Os bots jogam à moda antiga até ele ser substituído pelo do Loner-Strike. Antes disso, é feito backup do atual.",
     "use": "Usar o do Loner-Strike",
     "busy": "A substituir…"
   },
@@ -133,7 +133,7 @@
     "choose": "Escolher a pasta do jogo",
     "choosing": "A escolher…",
     "continue": "Continuar mesmo assim",
-    "hintMac": "Já o tens no CrossOver, numa garrafa ou pasta que o Loner-Strike não encontrou? Escolhe essa pasta Half-Life: a que tem cstrike ou czero lá dentro.",
+    "hintMac": "Já o tens no CrossOver, numa bottle ou pasta que o Loner-Strike não encontrou? Escolhe essa pasta Half-Life: a que tem cstrike ou czero lá dentro.",
     "hint": "Instalado num sítio invulgar, como outra biblioteca da Steam ou outro disco? Escolhe a pasta Half-Life: a que tem cstrike ou czero lá dentro."
   }
 }
