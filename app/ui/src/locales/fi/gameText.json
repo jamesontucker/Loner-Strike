@@ -3,7 +3,7 @@
     "classic": "Pommin purku ja panttivankien pelastus",
     "csdm": "Joukkueet, välitön respawn, valitse aseesi",
     "csdm_ffa": "Jokainen omillaan, välitön respawn",
-    "gungame": "Tapa ja nouse aseiden läpi",
+    "gungame": "Tapoilla seuraavaan aseeseen",
     "gungame_team": "Joukkueet jakavat tason",
     "gungame_solo": "Kaksi joukkuetta, jokainen nousee yksin",
     "zombie": "Selviä tartunnasta",
@@ -17,10 +17,10 @@
     "surf": "Ilmaohjaus, ilmaiset aseet, pitkät kierrokset",
     "war3": "Rodut, taidot, esineet ja ultimatet; XP tallennetaan",
     "hns": "T:t piiloutuvat, CT:t etsivät puukoilla",
-    "paintball": "Yksi osuma ja ulos, takaisin kun tappajasi on",
+    "paintball": "Yksi osuma ja ulos, takaisin kun tappajasi putoaa",
     "kreedz": "Yksin kiipeily: ajastin, checkpointit, top 15",
     "deathrun": "Yksi ansojen laukaisija, muut juoksevat radan",
-    "jailbreak": "Vangit ja vartijat: vanginvartijan käskyt, kapinalliset, viimeiset toiveet",
+    "jailbreak": "Vangit ja vartijat: wardenin käskyt, kapinalliset, viimeiset toiveet",
     "fun": "Fun-kartat: kartan omat napit, teleportit, areenat ja aseet",
     "basebuilder": "Rakenna tukikohta, selviä zombeista",
     "soccerjam": "Puukkofutis: potkaise pallo vastustajan maaliin",
@@ -70,7 +70,7 @@
   "addons": {
     "hook": {
       "name": "Koukku",
-      "desc": "Sido näppäin komentoon +hook"
+      "desc": "Bindaa näppäin komentoon +hook"
     },
     "quakesounds": {
       "name": "Quake-äänet",
@@ -103,7 +103,7 @@
       "desc": "Deathmatch, laserit, vahinkonumerot, bunnyhop"
     },
     "sniperduel": {
-      "name": "Sniperien kaksintaistelu",
+      "name": "Sniperduelli",
       "desc": "AWP:t, vain headshotit, kolme asiantuntijabottia"
     },
     "moonknife": {

@@ -79,7 +79,7 @@
     "settings": "Loner-Strike-päivityksiä: {{n}}"
   },
   "splash": {
-    "signedOut": "Ei kirjautunut",
+    "signedOut": "Ei kirjautuneena",
     "notAnswering": "Loner-Strike ei vastaa",
     "serverDidntStart": "Sovelluksen oma palvelin ei käynnistynyt. Käynnistä Loner-Strike uudelleen.",
     "cantReachComputer": "Tietokoneeseesi ei saada yhteyttä. Tarkista, että se on päällä ja samassa Wi-Fi-verkossa kuin tämä puhelin.",
@@ -88,7 +88,7 @@
   },
   "phoneSetup": {
     "title": "Viimeistele käyttöönotto tietokoneella",
-    "text": "Loner-Strikeä ei ole vielä otettu käyttöön. Avaa se tietokoneella, jolla peli on, ota se käyttöön siellä, niin tämä sivu täyttyy.",
+    "text": "Loner-Strikea ei ole vielä otettu käyttöön. Avaa se tietokoneella, jolla peli on, ota se käyttöön siellä, niin tämä sivu täyttyy.",
     "checkAgain": "Tarkista uudelleen",
     "useAnyway": "Käytä silti"
   },
@@ -172,7 +172,7 @@
     "start": "Tämä toimii isännöimässäsi pelissä. Aloita peli Pelaa-sivulta, niin tämä sivu täyttyy.",
     "goToPlay": "Siirry Pelaa-sivulle",
     "startGame": "Aloita peli",
-    "notSetUp": "Loner-Strikeä ei ole vielä otettu käyttöön tässä pelissä, joten ohjattavaa ei ole.",
+    "notSetUp": "Loner-Strikea ei ole vielä otettu käyttöön tässä pelissä, joten ohjattavaa ei ole.",
     "setUp": "Ota käyttöön"
   },
   "homeHint": {

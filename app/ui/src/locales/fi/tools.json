@@ -1,7 +1,7 @@
 {
   "mapGameDoesnt": "kartta, jota pelissäsi ei ole",
-  "recordingCsvFilePer": "Tallenne on yksi .csv-tiedosto ottelua kohden, jonka gm_simrec-plugin kirjoittaa simulaattorin pyöriessä. Avaa sellainen napilla ”Avaa tallenne…”.",
-  "recordingCsvFilePerFolder": "Tallenne on yksi .csv-tiedosto ottelua kohden, jonka gm_simrec-plugin kirjoittaa simulaattorin pyöriessä. Avaa sellainen napilla ”Avaa tallenne…” tai laita ne kansioon <folder>{{folder}}</folder>, niin ne näkyvät tässä.",
+  "recordingCsvFilePer": "Tallenne on .csv-tiedosto, jonka gm_simrec-plugin kirjoittaa jokaisesta ottelusta simulaattorin pyöriessä. Avaa sellainen napilla ”Avaa tallenne…”.",
+  "recordingCsvFilePerFolder": "Tallenne on .csv-tiedosto, jonka gm_simrec-plugin kirjoittaa jokaisesta ottelusta simulaattorin pyöriessä. Avaa sellainen napilla ”Avaa tallenne…” tai laita tallenteet kansioon <folder>{{folder}}</folder>, niin ne näkyvät tässä.",
   "backRecordings": "Takaisin tallenteisiin",
   "beta": "Beta",
   "camera": "Kamera",
@@ -15,11 +15,11 @@
   "groups": {
     "create": {
       "label": "Luo",
-      "blurb": "Rakenna omia karttoja, pelitiloja, olentoja ja pluginejä."
+      "blurb": "Rakenna omia karttoja, pelitiloja, olentoja ja plugineja."
     },
     "mapTools": {
       "label": "Karttatyökalut",
-      "blurb": "Valmistele mikä tahansa kartta boteille ja pelaajille: korjaa puuttuvat, opeta botit, nimeä paikat, tee sen tutkakuva."
+      "blurb": "Valmistele mikä tahansa kartta boteille ja pelaajille: korjaa puutteet, opeta botit, nimeä paikat, tee tutkakuva."
     },
     "personalize": {
       "label": "Personointi",
@@ -31,10 +31,10 @@
     },
     "share": {
       "label": "Jaa",
-      "blurb": "Löydä, mitä muut ovat tehneet Loner-Strikellä, ja jaa omasi."
+      "blurb": "Löydä, mitä muut ovat tehneet Loner-Strikella, ja jaa omasi."
     }
   },
-  "lonerStrikeCantFind": "Loner-Strike ei vielä löydä karttoja pelistäsi. Lisää niitä kohdasta ”Hae lisää” tai Kartat-sivulta ja tule sitten takaisin katsomaan niiden sisään.",
+  "lonerStrikeCantFind": "Loner-Strike ei vielä löydä karttoja pelistäsi. Lisää niitä kohdasta ”Hae lisää” tai sivulta ”Kartat” ja tule sitten takaisin tutkimaan niitä.",
   "makeOwnMapsModes": "Tee omia karttoja ja tiloja, valmistele mikä tahansa kartta boteille ja tee pelistä omasi. Karttaeditori ja studiot ovat betavaiheessa.",
   "min": "{{round}} min",
   "minS": "{{floor}} min {{sec}} s",
@@ -57,7 +57,7 @@
   "openingRecording": "Avataan tallennetta…",
   "otherMap": "Muu kartta",
   "otherRecording": "Muu tallenne",
-  "pickMapLookInside": "Valitse kartta, jonka sisään katsotaan",
+  "pickMapLookInside": "Valitse tutkittava kartta",
   "readingMap": "Luetaan karttaa…",
   "readingRecording": "Luetaan tallennetta…",
   "recordingNewestFirstClickOne_one": "{{count}} tallenne, uusin ensin. Katso se napsauttamalla.",
@@ -73,11 +73,11 @@
     },
     "creatures": {
       "label": "Olentostudio",
-      "blurb": "Tee olennot, joita tilat heittävät päällesi: zombit, alienit, tykkitornit ja bossit aaltoineen."
+      "blurb": "Tee olennot, joita tilat usuttavat kimppuusi: zombit, alienit, tykkitornit ja bossit aaltoineen."
     },
     "plugins": {
       "label": "Pluginstudio",
-      "blurb": "Kirjoita AMX Mod X -pluginejä ehdotusten ja dokumentaation avulla ja kokeile niitä pelissäsi yhdellä napsautuksella."
+      "blurb": "Kirjoita AMX Mod X -plugineja ehdotusten ja dokumentaation avulla ja kokeile niitä pelissäsi yhdellä napsautuksella."
     },
     "doctor": {
       "label": "Karttalääkäri",
@@ -104,7 +104,7 @@
       "blurb": "Tee tähtäimesi, näppäimesi, hiiren ja yhteyden asetukset tähtäimen piirtyessä livenä."
     },
     "people": {
-      "label": "Bottien ihmiset",
+      "label": "Bottihahmot",
       "blurb": "Päätä, keitä botit ovat: ihmistyypit, miten ne pelaavat ja puhuvat, ja vakiopelaajien nimet."
     },
     "spray": {
@@ -129,7 +129,7 @@
     },
     "community": {
       "label": "Yhteisö",
-      "blurb": "Löydä Loner-Strikellä tehtyjä karttoja, tiloja ja muuta ja kokeile niitä yhdellä napsautuksella; julkaise omasi."
+      "blurb": "Löydä Loner-Strikella tehtyjä karttoja, tiloja ja muuta ja kokeile niitä yhdellä napsautuksella; julkaise omasi."
     }
   },
   "replaysComeMapSimulator": "Uusinnat tulevat Karttasimulaattorista: botit pelaavat kartan ja sinä katsot, minne ne menivät.",
@@ -142,14 +142,14 @@
   "mapIsntComputer": "Karttaa ei ole tällä tietokoneella",
   "n3dViewStopped": "3D-näkymä pysähtyi",
   "fileIsntGame": "Tiedostoa {{wads}} ei ole pelissäsi.",
-  "texturesMissingList_one": "{{count}} tekstuuri puuttuu: {{list}}{{more}}. Se näkyy magentana ruudukkona.",
-  "texturesMissingList_other": "{{count}} tekstuuria puuttuu: {{list}}{{more}}. Ne näkyvät magentana ruudukkona.",
+  "texturesMissingList_one": "{{count}} tekstuuri puuttuu: {{list}}{{more}}. Se näkyy magentana shakkiruutuna.",
+  "texturesMissingList_other": "{{count}} tekstuuria puuttuu: {{list}}{{more}}. Ne näkyvät magentana shakkiruutuna.",
   "testRoomNoNav": "Testihuoneella ei ole nav-tiedostoa.",
   "testRoomNoKnowledge": "Testihuoneella ei ole karttatietoja.",
   "filesArentGame": "Näitä tiedostoja ei ole pelissäsi: {{list}}.",
   "mapFileNoSurfaces": "Tässä karttatiedostossa ei ole piirrettäviä pintoja. Se voi olla keskeneräinen tai vioittunut.",
   "mapsEntitiesCouldntRead": "Kartan entiteettejä ei voitu lukea, joten spawneja ja ovia ei näytetä.",
-  "recordingGetMapOpen": "Tämä tallenne on kartalta {{map}}. Hae kartta ja avaa tallenne sitten uudelleen.",
+  "recordingGetMapOpen": "Tallenteen kartta: {{map}}. Hae kartta ja avaa tallenne sitten uudelleen.",
   "tools": "Työkalut",
   "toolsWorkComputerRunning": "Työkalut toimivat tietokoneella, jolla Loner-Strike on käynnissä.",
   "wasdMoveShiftFaster": "WASD liikkuu · Vaihto nopeammin · Napsautus valitsee · Esc vapauttaa",

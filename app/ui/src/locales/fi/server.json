@@ -28,12 +28,12 @@
     "couldntSaveSettingServer": "Asetuksen tallennus palvelimelle epäonnistui ({{reason}}).",
     "couldntSwitchTheMode": "Tilan vaihto epäonnistui ({{reason}}).",
     "doThatFromTheComputer": "Tee se tietokoneelta, jolla Loner-Strike on käynnissä.",
-    "lonerStrikeHitAnInternal": "Loner-Strike kohtasi sisäisen virheen kesken kaiken. Jotain saattoi jäädä jäljelle.",
+    "lonerStrikeHitAnInternal": "Loner-Strike törmäsi sisäiseen virheeseen kesken työn. Osa jutuista on voinut jäädä kesken.",
     "somethingBeingSetRestored": "Jotain otetaan käyttöön tai palautetaan. Odota, että se valmistuu, ja päivitä sitten.",
     "somethingBeingSetRestoredWait": "Jotain otetaan käyttöön tai palautetaan. Odota, että se valmistuu, ja yritä sitten uudelleen.",
     "startDedicatedServersServers": "Käynnistä dedikoidut palvelimet ”Palvelimet”-välilehdeltä.",
     "thatIsntASettingValue": "Tämä ei ole asetuksen arvo.",
-    "thatsTheModeBeingPlayed": "Tätä tilaa pelataan parhaillaan: muuta sitä sen sijaan livenä.",
+    "thatsTheModeBeingPlayed": "Tätä tilaa pelataan nyt: muuta sitä suoraan pelin aikana.",
     "theUpdateDidntInstall": "Päivitys ei asentunut ({{reason}})."
   },
   "archive": {
@@ -59,7 +59,7 @@
     "backupRunsPickServer": "Varmuuskopio on pelille {{game}}, ja palvelimella {{name}} pyörii {{game2}}. Valitse saman pelin palvelin.",
     "compiledPluginsBackupWerent_one": "{{count}} varmuuskopion käännetty plugin jätettiin palauttamatta valintasi mukaan. Sen lähdekoodi (.sma) on palautettu, jos se oli varmuuskopiossa: käännä se uudelleen ”Modit”-sivulla.",
     "compiledPluginsBackupWerent_other": "{{count}} varmuuskopion käännettyä pluginia jätettiin palauttamatta valintasi mukaan. Niiden lähdekoodi (.sma) on palautettu, jos se oli varmuuskopiossa: käännä ne uudelleen ”Modit”-sivulla.",
-    "copyBeforeUndoRestore": "Kopio aiemmasta sisällöstä on tallessa: {{saved}}. Kumotaksesi palauta tämä tiedosto (”Asetukset > Varmuuskopiointi ja palautus”; myös sen salasanat palautuvat).",
+    "copyBeforeUndoRestore": "Kopio aiemmasta sisällöstä on tallessa: {{saved}}. Jos haluat perua tämän, palauta se tiedosto (”Asetukset > Varmuuskopio ja palautus”; myös sen salasanat palautuvat).",
     "couldntDownloadAgain": "Uudelleenlataus epäonnistui: {{names}}.",
     "couldntLockThePasswords": "Salasanoja ei voitu lukita.",
     "couldntMake": "Kohdetta {{path}} ei voitu luoda ({{reason}}).",
@@ -155,11 +155,11 @@
     "what": {
       "answer": "vastaus",
       "demo": "demo",
-      "design": "malli",
+      "design": "suunnitelma",
       "fastDownloadManifest": "pikalatausten luettelo",
       "file": "tiedosto",
       "include": "include-tiedosto",
-      "knowledgeFile": "tietämystiedosto",
+      "knowledgeFile": "karttatietotiedosto",
       "map": "kartta",
       "mapProject": "karttaprojekti",
       "modeGraph": "tilan graafi",
@@ -174,7 +174,7 @@
     }
   },
   "community": {
-    "aMuteCanLastA": "Mykistys voi kestää enintään vuoden. Valitse pidemmälle ”kunnes poistetaan”.",
+    "aMuteCanLastA": "Mykistys voi kestää enintään vuoden. Jos haluat pidemmän, valitse ”kunnes poistetaan”.",
     "couldntDeleteTheStatsFile": "Tilastotiedoston poisto epäonnistui ({{reason}}).",
     "couldntReadTheChatLog": "Chattilokia ei voitu lukea palvelimelta ({{reason}}).",
     "couldntReadTheMutes": "Mykistyksiä ei voitu lukea ({{reason}}).",
@@ -262,7 +262,7 @@
     "pickPort102465535": "Valitse portti väliltä 1024–65535, joka ei ole peliportti (27015–27020).",
     "playerIsntInGameAnyMore": "Pelaaja ei ole enää pelissä.",
     "rules": {
-      "moderatorsBanMinuteDays": "Moderaattorit bännäävät 1 minuutista 7 päivään (10080 minuuttia).",
+      "moderatorsBanMinuteDays": "Moderaattorit voivat bännätä 1 minuutista 7 päivään (10 080 minuuttia).",
       "moderatorsBanMuteSteamid": "Moderaattorit bännäävät ja mykistävät täällä SteamID:n perusteella (STEAM_0:1:12345). Pelissä olevalle pelaajalle käytä ”Pelaajat”-sivua.",
       "moderatorsKickSlapAndSlay": "Moderaattorit potkivat, läimäyttävät ja tappavat täällä SteamID:n perusteella (STEAM_0:1:12345). Pelissä olevalle pelaajalle käytä ”Pelaajat”-sivua.",
       "moderatorsSendCommandsWithoutQuotes": "Moderaattorit lähettävät komennot ilman lainausmerkkejä.",
@@ -329,14 +329,14 @@
         "hiddenSavesOne_other": "{{count}} pintaa, joita kukaan ei näe, ei ole NULL. Niiden muuttaminen NULLiksi säästää noin {{kb}} KB valaistusta ja 1 pinnan, jonka kääntäjä säilyttäisi.",
         "hiddenSaves_one": "{{count}} pinta, jota kukaan ei näe, ei ole NULL. Sen muuttaminen NULLiksi säästää noin {{kb}} KB valaistusta ja pintoja, jotka kääntäjä säilyttäisi: {{kept}}.",
         "hiddenSaves_other": "{{count}} pintaa, joita kukaan ei näe, ei ole NULL. Niiden muuttaminen NULLiksi säästää noin {{kb}} KB valaistusta ja pintoja, jotka kääntäjä säilyttäisi: {{kept}}.",
-        "hiddenTidy_one": "{{count}} pinta, jota kukaan ei näe, ei ole NULL. Kääntäjä pudottaa sen itse, joten NULL vain siistii karttaa.",
-        "hiddenTidy_other": "{{count}} pintaa, joita kukaan ei näe, ei ole NULL. Kääntäjä pudottaa ne itse, joten NULL vain siistii karttaa.",
+        "hiddenTidy_one": "{{count}} pinta, jota kukaan ei näe, ei ole NULL. Kääntäjä jättää sen itse pois, joten NULL vain siistii karttaa.",
+        "hiddenTidy_other": "{{count}} pintaa, joita kukaan ei näe, ei ole NULL. Kääntäjä jättää ne itse pois, joten NULL vain siistii karttaa.",
         "hiddenVoidSavesOne_one": "{{count}} pinta, jota kukaan ei näe (kartan ulkopuolista tyhjyyttä kohti: {{void}}), ei ole NULL. Sen muuttaminen NULLiksi säästää noin {{kb}} KB valaistusta ja 1 pinnan, jonka kääntäjä säilyttäisi.",
         "hiddenVoidSavesOne_other": "{{count}} pintaa, joita kukaan ei näe (kartan ulkopuolista tyhjyyttä kohti: {{void}}), ei ole NULL. Niiden muuttaminen NULLiksi säästää noin {{kb}} KB valaistusta ja 1 pinnan, jonka kääntäjä säilyttäisi.",
         "hiddenVoidSaves_one": "{{count}} pinta, jota kukaan ei näe (kartan ulkopuolista tyhjyyttä kohti: {{void}}), ei ole NULL. Sen muuttaminen NULLiksi säästää noin {{kb}} KB valaistusta ja pintoja, jotka kääntäjä säilyttäisi: {{kept}}.",
         "hiddenVoidSaves_other": "{{count}} pintaa, joita kukaan ei näe (kartan ulkopuolista tyhjyyttä kohti: {{void}}), ei ole NULL. Niiden muuttaminen NULLiksi säästää noin {{kb}} KB valaistusta ja pintoja, jotka kääntäjä säilyttäisi: {{kept}}.",
-        "hiddenVoidTidy_one": "{{count}} pinta, jota kukaan ei näe (kartan ulkopuolista tyhjyyttä kohti: {{void}}), ei ole NULL. Kääntäjä pudottaa sen itse, joten NULL vain siistii karttaa.",
-        "hiddenVoidTidy_other": "{{count}} pintaa, joita kukaan ei näe (kartan ulkopuolista tyhjyyttä kohti: {{void}}), ei ole NULL. Kääntäjä pudottaa ne itse, joten NULL vain siistii karttaa."
+        "hiddenVoidTidy_one": "{{count}} pinta, jota kukaan ei näe (kartan ulkopuolista tyhjyyttä kohti: {{void}}), ei ole NULL. Kääntäjä jättää sen itse pois, joten NULL vain siistii karttaa.",
+        "hiddenVoidTidy_other": "{{count}} pintaa, joita kukaan ei näe (kartan ulkopuolista tyhjyyttä kohti: {{void}}), ei ole NULL. Kääntäjä jättää ne itse pois, joten NULL vain siistii karttaa."
       },
       "textureIsntMapsWads_one": "Tekstuuri ”{{name}}” ei ole missään kartan WAD-tiedostossa ({{count}} brush).",
       "textureIsntMapsWads_other": "Tekstuuri ”{{name}}” ei ole missään kartan WAD-tiedostossa ({{count}} brushia).",
@@ -356,7 +356,7 @@
       "thisProjectFileIsntValid": "Tämä projektitiedosto ei ole kelvollista JSONia: {{reason}}"
     },
     "extrude": {
-      "dragOutwardsFromTheFace": "Vedä pinnasta ulospäin vetääksesi ulos uuden brushin.",
+      "dragOutwardsFromTheFace": "Vedä pinnasta ulospäin, niin siitä syntyy uusi brush.",
       "faceBroken": "Pinta on rikki.",
       "faceDoesntExist": "Pintaa ei ole olemassa.",
       "faceDoesntTouchBrush": "Pinta ei kosketa brushia.",
@@ -364,9 +364,9 @@
       "thatFaceIsTooSmall": "Pinta on liian pieni vedettäväksi ulos."
     },
     "fgd": {
-      "aBracketIsNeverClosed": "Sulkua ei suljeta koskaan.",
+      "aBracketIsNeverClosed": "Sulkumerkki jää sulkematta.",
       "entityDefinitionFileToo": "Entiteettien määrittelytiedosto on liian suuri.",
-      "lineAQuoteIsNever": "Rivi {{start}}: lainausmerkkiä ei suljeta koskaan.",
+      "lineAQuoteIsNever": "Rivi {{start}}: lainausmerkki jää sulkematta.",
       "lineExpected": "Rivi {{line}}: odotettiin ”{{expected}}”.",
       "lineExpectedAClassName": "Rivi {{line}}: odotettiin luokan nimeä.",
       "lineExpectedAClassType": "Rivi {{line}}: odotettiin luokan tyyppiä @-merkin jälkeen.",
@@ -378,7 +378,7 @@
       "lineExpectedTextQuotes": "Rivi {{line}}: odotettiin tekstiä lainausmerkeissä.",
       "lineExpectedTheKeysType": "Rivi {{line}}: odotettiin avaimen tyyppiä.",
       "lineFlagMustNumber": "Rivi {{line}}: lipun on oltava luku.",
-      "listChoicesNeverClosed": "Vaihtoehtolistaa ei suljeta koskaan."
+      "listChoicesNeverClosed": "Vaihtoehtolista jää sulkematta."
     },
     "history": {
       "fileCalledAlready": "Siellä on jo tiedosto nimeltä {{file}}.",
@@ -397,7 +397,7 @@
       "expectedEntityStart": "Rivi {{line}}: odotettiin entiteetin aloittavaa '{', mutta löytyi {{found}}.",
       "fileEndsMiddleBrush": "Tiedosto päättyy kesken brushin.",
       "fileEndsMiddleEntity": "Tiedosto päättyy kesken entiteetin.",
-      "lineAQuoteIsNever": "Rivi {{line}}: lainausmerkkiä ei suljeta koskaan.",
+      "lineAQuoteIsNever": "Rivi {{line}}: lainausmerkki jää sulkematta.",
       "lineExpectedANumberBut": "Rivi {{line}}: odotettiin lukua, mutta löytyi {{found}}.",
       "lineExpectedATextureName": "Rivi {{line}}: odotettiin tekstuurin nimeä, mutta löytyi {{found}}.",
       "lineExpectedButFound": "Rivi {{line}}: odotettiin '{{expected}}', mutta löytyi {{found}}.",
@@ -465,8 +465,8 @@
       "thisRmfFileListsVisgroups": "Tässä .rmf-tiedostossa on visgroupeja: {{count}}. Se voi olla vioittunut."
     },
     "shapes": {
-      "aPieceOfTheRing": "Renkaan pala tuli litteä: tee siitä isompi tai käytä vähemmän paloja.",
-      "addHeightMustBeBetween": "Lisäkorkeuden on oltava väliltä -4096–4096.",
+      "aPieceOfTheRing": "Renkaan palasta tuli litteä: tee renkaasta isompi tai käytä vähemmän paloja.",
+      "addHeightMustBeBetween": "Lisäkorkeuden on oltava väliltä −4096…4096.",
       "conesTopMustBetween": "Kartion huipun on oltava 0–95 % sen pohjasta.",
       "pickBetweenAndSides": "Valitse 3–{{max}} sivua.",
       "roundingBentPieceArch": "Pyöristys taivutti kaaren palaa.",
@@ -616,8 +616,8 @@
     "noFreePortHidden": "Piilopalvelimelle ei ole vapaata porttia.",
     "noServers": "Sinulla ei ole vielä palvelimia.",
     "setUpTheGameFirst": "Ota peli ensin käyttöön.",
-    "stoppedBotsLearnedMaps_one": "Pysäytetty. Botit opettelivat {{learned}}/{{count}} kartasta.",
-    "stoppedBotsLearnedMaps_other": "Pysäytetty. Botit opettelivat {{learned}}/{{count}} kartasta.",
+    "stoppedBotsLearnedMaps_one": "Pysäytetty. Botit ehtivät opetella {{learned}}/{{count}} kartan.",
+    "stoppedBotsLearnedMaps_other": "Pysäytetty. Botit ehtivät opetella {{learned}}/{{count}} karttaa.",
     "theHiddenServerDidntStart": "Piilopalvelin ei käynnistynyt ({{reason}}).",
     "theHiddenServersStartFile": "Piilopalvelimen käynnistystiedostoa ei voitu kirjoittaa ({{reason}}).",
     "valvesServerForCameWithout": "Valven palvelin pelille {{game}} tuli ilman botteja, eikä pelilläsi ole niitä lainattavaksi. Avaa ”Modit” ja napsauta ”Korjaa”, ja yritä sitten uudelleen."
@@ -630,9 +630,9 @@
     "portBusy": "Toinen ohjelma käyttää porttia {{port}}, ehkä toinen Loner-Strike-kopio. Sulje se ja kytke sitten ”Puhelinkäyttö” pois ja takaisin päälle."
   },
   "playvoice": {
-    "couldntSaveKey": "Puhepainiketta ei voitu tallentaa userconfig.cfg-tiedostoon ({{reason}}).",
+    "couldntSaveKey": "Puhenäppäintä ei voitu tallentaa userconfig.cfg-tiedostoon ({{reason}}).",
     "didntStart": "Puhe ei käynnistynyt ({{reason}}).",
-    "keyCantBeBound": "Peli ei voi käyttää tätä näppäintä puhepainikkeena. Valitse toinen.",
+    "keyCantBeBound": "Peli ei voi käyttää tätä näppäintä puhenäppäimenä. Valitse toinen.",
     "keyTaken": "Näppäin on jo käytössä (ampuminen tai Loner-Striken omat valikot). Valitse toinen.",
     "noProgram": "Tässä Loner-Striken versiossa ei ole puheohjelmaa. Sovelluksen uudelleenasennus todennäköisesti korjaa sen.",
     "stopped": "Puhe pysähtyi ({{reason}})."
@@ -677,7 +677,7 @@
     "keyFileIsnt": "Avaintiedostoa {{key}} ei ole.",
     "serverCommandFailed": "Palvelin ei tehnyt sitä ({{details}}).",
     "serverDidntAcceptKey": "Palvelin ei hyväksynyt avainta.",
-    "serverDidntIdentifyItself": "Palvelin ei tunnistanut itseään.",
+    "serverDidntIdentifyItself": "Palvelin ei ilmoittanut tunnistettaan.",
     "serverDidntRestart": "Palvelin ei käynnistynyt uudelleen ({{details}}).",
     "serverDidntStart": "Palvelin ei käynnistynyt ({{details}}).",
     "serverDidntStop": "Palvelin ei pysähtynyt ({{details}}).",
@@ -694,7 +694,7 @@
     "couldntSaveTheClaim": "Lunastuksen tallennus epäonnistui ({{reason}}).",
     "helpersReachLinuxServer": "Auttajat tavoittavat Linux-palvelimen sen tilapalvelun kautta. Ota se ensin käyttöön palvelimen ”Verkkosivu, lataukset ja Discord” -välilehdellä.",
     "isntApplication": "Tämä ei ole hakemus.",
-    "isntOneYourServers": "Tämä ei ole yksi palvelimistasi.",
+    "isntOneYourServers": "Tämä ei ole sinun palvelimesi.",
     "listServiceSentSomething": "Listapalvelu lähetti jotain odottamatonta. Yritä uudelleen.",
     "serverDidntAnswerConsole": "Palvelin ei vastannut konsolissaan. Onko se käynnissä?",
     "serverIsntSetUp": "Tätä palvelinta ei ole otettu käyttöön.",
@@ -718,7 +718,7 @@
     "couldntResetWhy": "Nollaus epäonnistui ({{reason}}).",
     "couldntSave": "Tallennus epäonnistui.",
     "couldntSaveTheBotCount": "Bottien määrän tallennus epäonnistui ({{reason}}).",
-    "isntOneSettings": "Tämä ei ole yksi sen asetuksista.",
+    "isntOneSettings": "Sillä ei ole tällaista asetusta.",
     "isntSettingHere": "Tämä ei ole asetus täällä.",
     "nothingToChange": "Ei muutettavaa.",
     "nothingToReset": "Ei nollattavaa.",
@@ -831,8 +831,8 @@
   },
   "setup": {
     "components": {
-      "catalogNamesFolderOutside": "Luettelo nimeää kansion Loner-Striken tiedostojen ulkopuolelta.",
-      "catalogNamesPatchOutside": "Luettelo nimeää paikkauksen Loner-Striken tiedostojen ulkopuolelta.",
+      "catalogNamesFolderOutside": "Luettelo viittaa kansioon Loner-Striken tiedostojen ulkopuolella.",
+      "catalogNamesPatchOutside": "Luettelo viittaa paikkaukseen Loner-Striken tiedostojen ulkopuolella.",
       "couldntReadTheCatalog": "Luetteloa ei voitu lukea ({{name}}: {{reason}}).",
       "lonerStrikesBotFixes": "Loner-Striken bottikorjaukset tiedostolle {{rel}} eivät sovi ladattuun tiedostoon ({{reason}}).",
       "lonerStrikesCatalogDamaged": "Loner-Striken luettelo on vioittunut ({{name}}: {{reason}}).",
@@ -925,7 +925,7 @@
     "noSuchServer": "Palvelinta ei ole.",
     "runtime": {
       "couldntFindFreePort": "Tältä tietokoneelta ei löytynyt vapaata porttia.",
-      "couldntMakeFolderWhy": "Kansiota ei voitu luoda ({{what}}) ({{reason}}).",
+      "couldntMakeFolderWhy": "Kansiota kohteelle {{what}} ei voitu luoda ({{reason}}).",
       "couldntStartLlamaServer": "llama-serveriä ei voitu käynnistää ({{reason}}).",
       "couldntUnpackLlamaCpp": "llama.cpp:tä ei voitu purkaa ({{reason}}).",
       "downloadIsntFileLoner": "Lataus ({{what}}) ei ole se tiedosto, jota Loner-Strike odottaa (se muuttui lähteessä), joten sitä ei säilytetty.",
@@ -1037,16 +1037,16 @@
       "editableSourceUsesTexturesAren_one": "Muokattava lähde käyttää {{count}} tekstuuria, jota ei ole missään täkäläisessä tekstuuritiedostossa ({{textures}}): remiksissä se näkyy shakkiruutuna.",
       "editableSourceUsesTexturesAren_other": "Muokattava lähde käyttää {{count}} tekstuuria, joita ei ole missään täkäläisessä tekstuuritiedostossa ({{textures}}): remiksissä ne näkyvät shakkiruutuina.",
       "fileIsntSomethingApp": "Sovellus ei voi asentaa tätä tiedostoa tänne (se haluaa zipin).",
-      "fileListedIsntOnPage": "Tämän luomuksen listaamaa tiedostoa ei ole enää sen GameBanana-sivulla (tekijä poisti tai korvasi sen), tai GameBanana merkitsi sen.",
+      "fileListedIsntOnPage": "Tämän luomuksen listaamaa tiedostoa ei ole enää sen GameBanana-sivulla (tekijä poisti tai korvasi sen), tai GameBanana merkitsi sen epäilyttäväksi.",
       "gamebananaDidntSendTheFile": "GameBanana ei lähettänyt tiedostoa. Yritä minuutin päästä uudelleen.",
       "gamebananaSentSomethingTheApp": "GameBanana lähetti jotain, mitä sovellus ei osannut lukea. Yritä minuutin päästä uudelleen.",
       "gamebananaStillCheckingPages": "GameBanana tarkistaa vielä sivun tiedostoa. Yritä muutaman minuutin päästä uudelleen.",
       "giveItAName": "Anna sille nimi.",
       "giveNameSayMade": "Anna sille nimi ja kerro, kuka sen teki (GameBanana-nimesi).",
-      "isntOneCreations": "Tämä ei ole yksi luomuksistasi.",
-      "isntOneGameMode": "Tämä ei ole yksi Pelitilastudion tiloistasi.",
+      "isntOneCreations": "Tämä ei ole sinun luomuksesi.",
+      "isntOneGameMode": "Tämä ei ole Pelitilastudiossa tekemäsi tila.",
       "itBringsYourOwnCreatures": "Se tuo mukanaan omia olentojasi: lisää GameBanana-profiilisi linkki, jotta ne nimetään sinun mukaasi.",
-      "keepTheNoteUnderCharacters": "Pidä huomautus alle {{max}} merkissä.",
+      "keepTheNoteUnderCharacters": "Pidä huomautus alle {{max}} merkin pituisena.",
       "makeThePackageFirstPublish": "Tee ensin paketti (”Julkaise”), lähetä se ja liitä sitten linkki.",
       "mapIsntLonerStrike": "Tämä kartta ei ole Loner-Striken listalla, joten sillä ei ole remiksattavaa lähdettä.",
       "noFileAppCanInstall": "Sivulla ei ole tiedostoa, jonka sovellus voi asentaa.",
@@ -1194,7 +1194,7 @@
       "notAModelPath": "Ei mallin polku.",
       "notInYourGamesFolders": "Ei pelisi kansioissa.",
       "notSaved": "Ei tallennettu: {{text}}",
-      "notSavedWouldCome": "Ei tallennettu: {{name}} näyttäisi pelissä erilaiselta ({{setting}}: {{got}}, vaikka haluttiin {{wanted}}). Tiedostossa voi olla siinä kohdassa jotain, mitä Studio ei ymmärrä.",
+      "notSavedWouldCome": "Ei tallennettu: {{name}} olisi pelissä erilainen ({{setting}}: {{got}} eikä {{wanted}}). Tiedostossa voi olla siinä kohdassa jotain, mitä Studio ei ymmärrä.",
       "notSavedWouldntGame": "Ei tallennettu: {{name}} ei olisi pelissä (liian monta tyyppiä?).",
       "spawnedAtSpawn": "Olento ({{kind}}) on nyt pelissä terroristien spawnissa.",
       "spawnedWhereLooking": "Olento ({{kind}}) on nyt pelissä siellä, minne katsot.",
@@ -1287,7 +1287,7 @@
       "budget": {
         "brushes_one": "{{class}} #{{entity}} ({{count}} brush)",
         "brushes_other": "{{class}} #{{entity}} ({{count}} brushia)",
-        "clipnodesFix": "Peitä yksityiskohtaiset rekvisiitat CLIP-brushilla ja tee niistä func_illusionary (tai func_detail ja zhlt_noclip 1); yksinkertaista vinoja ja pyöreitä brusheja, joihin pelaajat koskevat.",
+        "clipnodesFix": "Peitä yksityiskohtaiset propsit CLIP-brushilla ja tee niistä func_illusionary (tai func_detail ja zhlt_noclip 1); yksinkertaista vinoja ja pyöreitä brusheja, joihin pelaajat koskevat.",
         "edictsName": "Edictit alussa (arvio)",
         "edictsWhat": "pelissä elävät entiteetit (nimettömät valot ja func_detail käännetään pois) plus 32 pelaajaa",
         "entitiesFix": "Vähemmän entiteettejä tai lyhyempiä avaimia.",
@@ -1298,7 +1298,7 @@
         "fromLastCompile": "viimeisimmästä käännöksestä",
         "geometryFix": "Sido pienet yksityiskohdat func_detailiin, jotta ne eivät pilko maailman lehtiä; vähemmän sivuja pyöreisiin muotoihin; NULL pinnoille, joita kukaan ei näe.",
         "lightingFix": "Suurempi tekstuurin skaala isoille pinnoille (vähemmän valokarttanäytteitä); NULL tai SKY pinnoille, joita kukaan ei näe.",
-        "liveEdictsFix": "Vähemmän eläviä entiteettejä: nimettömät valot, func_detail ja func_group eivät lasketa; env_sprite, cycler_sprite ja ambient_generic lasketaan kukin.",
+        "liveEdictsFix": "Vähemmän eläviä entiteettejä: nimettömiä valoja, func_detailia ja func_groupia ei lasketa; env_sprite, cycler_sprite ja ambient_generic lasketaan kukin.",
         "liveEntitiesFix": "Nimettömät valot käännetään pois; käytä vähemmän info_- ja env_-apuentiteettejä tai yhtä multi_manageria monelle kohteelle.",
         "liveModelsFix": "Yhdistä func_wallit, jotka eivät koskaan liiku tai muutu, yhdeksi (tai tee niistä func_detail); jokainen ovi, triggeri ja rikottava on yksi malli.",
         "liveTexturesFix": "Korvaa harvoin käytetyt tekstuurit sellaisilla, jotka ovat jo kartassa (”Muokkaa > Etsi ja korvaa”).",
@@ -1306,7 +1306,7 @@
         "modelsName": "Brush-entiteetit (mallit)",
         "modelsWhat": "jokainen brush-entiteetti on malli, samoin maailma (func_detail ja func_group eivät ole)",
         "texinfoFix": "Vähemmän erilaisia tekstuurien kohdistuksia: kohdista ruudukkoon ja käytä samaa skaalaa yhteensopivilla pinnoilla.",
-        "texturesFix": "Vähemmän erilaisia tekstuureja tai pienempiä; älä wadincluden isoja WAD-tiedostoja.",
+        "texturesFix": "Vähemmän erilaisia tekstuureja tai pienempiä; älä sisällytä isoja WAD-tiedostoja karttaan (wadinclude).",
         "texturesName": "Erilaiset tekstuurit",
         "texturesWhat": "jokainen pinnan käyttämä tekstuuri kerran laskettuna",
         "worldBrush": "maailman brush #{{brush}}"
@@ -1360,7 +1360,7 @@
         "aCreatureNameIsntPlain": "Olennon nimessä on muita kuin tavallisia merkkejä.",
         "componentNotAnLsClassname": "Komponentti ”{{classname}}”: ei ls_-classname, tai min/max on sallitun alueen ulkopuolella.",
         "itCouldntBeRead": "Sitä ei voitu lukea.",
-        "itDoesntFollowTheKit": "Se ei noudata paketin muotoa ({{reason}}).",
+        "itDoesntFollowTheKit": "Se ei noudata karttasarjan muotoa ({{reason}}).",
         "itHasTooManyMarkers": "Siinä on liian monta merkkiä, komponenttia tai olentoa.",
         "itIsntAModeMap": "Se ei ole tilan karttasarja.",
         "itIsntAPlainFile": "Se ei ole tavallinen tiedosto.",
@@ -1368,8 +1368,8 @@
         "itsModeUidIsntA": "Sen tilan uid ei ole UUID.",
         "modeIdIsntZ": "Sen tilan tunnus ei ole 2–24 merkkiä a–z, 0–9 ja _, kirjaimella alkaen.",
         "modeNameDescriptionNotes": "Sen tilan nimi, kuvaus tai muistiinpanot ovat liian pitkiä.",
-        "tooBigKit": "Se on liian suuri paketiksi.",
-        "tooManyKits": "Liian monta pakettia."
+        "tooBigKit": "Se on liian suuri karttasarjaksi.",
+        "tooManyKits": "Liian monta karttasarjaa."
       },
       "leak": {
         "fileCantRead": "Tiedostoa ei voi lukea ({{reason}}).",
@@ -1453,7 +1453,7 @@
         "couldntShowFile": "Tiedostoa ei voitu näyttää.",
         "fileCantDeletedHere": "Tätä tiedostoa ei voi poistaa täältä.",
         "fileCantRenamed": "Tätä tiedostoa ei voi nimetä uudelleen.",
-        "fileIsntOneMaps": "Tiedosto ei ole yksi tämän kartan tiedostoista.",
+        "fileIsntOneMaps": "Tiedosto ei kuulu tähän karttaan.",
         "fileIsntThere": "Tiedostoa ei ole.",
         "fileTooBigMap": "Tiedosto on liian suuri ollakseen kartta (yli 64 MB).",
         "isntHammerRmfJ": "Tämä ei ole Hammerin .rmf- eikä J.A.C.K.:n .jmf-tiedosto.",
@@ -1518,7 +1518,7 @@
       "botBrainIsntInstalled": "Bottiaivoja ei ole asennettu peliisi. Avaa ”Modit” ja napsauta ”Korjaa”, ja yritä sitten uudelleen.",
       "editIsntOneNav": "Nav-korjain ei tunne tätä muokkausta.",
       "knowledgeCameIsntNav": "Syntynyt karttatieto ei ole tälle nav-tiedostolle. Yritä uudelleen.",
-      "navAreasMostFixer": "Tässä nav-tiedostossa on {{max}} aluetta, eniten mitä korjain tekee.",
+      "navAreasMostFixer": "Tässä nav-tiedostossa on jo {{max}} aluetta, eikä korjain tee enempää.",
       "navsAreaNumbersHave": "Tämän nav-tiedoston aluenumerot ovat loppuneet.",
       "noAreaNavMay": "Tässä nav-tiedostossa ei ole aluetta {{id}} (se on ehkä poistettu).",
       "oldFileHiddenServers": "Vanhaa tiedostoa piilopalvelimen kansiosta ei voitu tyhjentää.",
@@ -1553,14 +1553,14 @@
       "nameEmpty": "Nimi {{name}} on tyhjä.",
       "nameLong": "Nimi {{name}} on 32 merkkiä tai pidempi.",
       "nameNote": "Nimi {{name}} alkaa merkillä ; tai # (luetaan kommentiksi).",
-      "nameQuote": "Nimessä {{name}} on lainausmerkki (peli ei voisi kickata sitä bottia).",
+      "nameQuote": "Nimessä {{name}} on lainausmerkki (peli ei pystyisi potkaisemaan sitä bottia).",
       "nameSpace": "Nimi {{name}} alkaa tai päättyy välilyöntiin.",
       "nameYear": "Nimessä {{name}} on vuosiluku (1950–2039), jonka peli ohittaa.",
       "nothingChanged": "Mikään ei muuttunut.",
       "saved": "Tallennettu nimellä {{file}}.",
       "thatFileHasNoKinds": "Tiedostossa ei ole ihmistyyppejä ([archetypes]-osiota). Onko se people.ini?",
       "theresNoEarlierPeopleIni": "Aiempaa people.ini-tiedostoa ei ole säilytetty.",
-      "thisServerIsOnAnother": "Tämä palvelin on toisella tietokoneella: muokkaa sen bottien ihmisiä siellä."
+      "thisServerIsOnAnother": "Tämä palvelin on toisella tietokoneella: muokkaa sen bottihahmoja siellä."
     },
     "playercfg": {
       "couldntKeepCopyOld": "Vanhasta tiedostostasi {{file}} ei voitu säilyttää kopiota: {{reason}}",
@@ -1569,7 +1569,7 @@
       "nothingToChangeTheGame": "Ei muutettavaa: peli käyttää jo näitä asetuksia.",
       "ownGameIsntComputer": "Omaa peliäsi ei ole tällä tietokoneella.",
       "previousBack": "Aiempi tiedostosi {{file}} on palautettu ({{label}}).",
-      "tookBuildersSettingsRestart": "Rakentajan asetukset poistettu tiedostosta {{file}} ({{label}}). Käynnistä peli uudelleen palataksesi sen omiin asetuksiin."
+      "tookBuildersSettingsRestart": "Loner-Striken asetukset poistettu tiedostosta {{file}} ({{label}}). Käynnistä peli uudelleen palataksesi sen omiin asetuksiin."
     },
     "playshots": {
       "thatScreenshotCouldntBeRead": "Kuvakaappausta ei voitu lukea.",
@@ -1636,19 +1636,19 @@
       "couldntKeepCopyOld": "Vanhasta sprayistasi ei voitu säilyttää kopiota: {{reason}}",
       "couldntOpenThatFile": "Tiedostoa ei voitu avata: {{reason}}",
       "couldntReadCopyOld": "Vanhan sprayn kopiota ei voitu lukea: {{reason}}",
-      "couldntSaveTheDesign": "Mallin tallennus epäonnistui: {{reason}}",
-      "designIsntMore": "Mallia ei ole enää.",
-      "designIsntMoreSave": "Mallia ei ole enää. Tallenna se uutena.",
+      "couldntSaveTheDesign": "Suunnitelman tallennus epäonnistui: {{reason}}",
+      "designIsntMore": "Suunnitelmaa ei ole enää.",
+      "designIsntMoreSave": "Suunnitelmaa ei ole enää. Tallenna se uutena.",
       "drawnSprayWasntPNG": "Piirretty spray ei ollut PNG.",
       "nothingToSave": "Ei tallennettavaa.",
-      "savedDesignsTakeMb": "Tallennetut mallisi vievät {{maxMb}} MB, mikä on enimmäismäärä. Poista ensin joitakin.",
+      "savedDesignsTakeMb": "Tallennetut suunnitelmasi vievät {{maxMb}} MB, mikä on enimmäismäärä. Poista ensin joitakin.",
       "sprayInstalledPressGame": "Spray asennettu. Paina pelissä T sprayataksesi sen.",
-      "thatDesignsFileIsDamaged": "Mallin tiedosto on vioittunut.",
+      "thatDesignsFileIsDamaged": "Suunnitelman tiedosto on vioittunut.",
       "thatPictureIsTooBig": "Kuva on liian suuri ({{size}} MB). Valitse alle {{maxMb}} MB:n kuva.",
       "theDrawnSprayIsToo": "Piirretty spray on liian suuri.",
       "theDrawnSprayWasDamaged": "Piirretty spray oli vioittunut.",
       "theresNoEarlierSprayKept": "Aiempaa sprayta ei ole säilytetty ({{label}}).",
-      "thisDesignIsTooBig": "Malli on liian suuri tallennettavaksi ({{body}} MB). Käytä pienempiä kuvia.",
+      "thisDesignIsTooBig": "Suunnitelma on liian suuri tallennettavaksi ({{body}} MB). Käytä pienempiä kuvia.",
       "yourPreviousSprayIsBack": "Aiempi sprayesi on palautettu ({{label}})."
     },
     "sprayFonts": {
@@ -1656,7 +1656,7 @@
       "couldntReadTheFont": "Fonttia ei voitu lukea: {{reason}}"
     },
     "spray_fonts": {
-      "fontFileHasChanged": "Fonttitiedosto on muuttunut. Käynnistä Loner-Strike uudelleen listataksesi fontit uudelleen."
+      "fontFileHasChanged": "Fonttitiedosto on muuttunut. Käynnistä Loner-Strike uudelleen, niin fonttilista päivittyy."
     },
     "spritemaker": {
       "aPictureCouldntBeRead": "Kuvaa ei voitu lukea.",
@@ -1666,8 +1666,8 @@
       "pickARenderFormatNormal": "Valitse renderöintimuoto: normal, additive, index alpha tai alpha test.",
       "pickHowFaces": "Valitse suuntaus: 0–4.",
       "pickHowPicturesFitContain": "Valitse kuvien sovitus: sovita, täytä tai venytä.",
-      "spriteCameOutWrong": "Sprite tuli väärin.",
-      "theSpriteCameOutWrong": "Sprite tuli väärin ({{reason}}).",
+      "spriteCameOutWrong": "Spritestä tuli virheellinen.",
+      "theSpriteCameOutWrong": "Spritestä tuli virheellinen ({{reason}}).",
       "theSpriteCouldntBeMade": "Spriteä ei voitu tehdä."
     },
     "studio": {
@@ -1687,7 +1687,7 @@
       "couldntWriteCode": "Koodia ei voitu kirjoittaa ({{reason}}).",
       "couldntWritePlugin": "Pluginia ei voitu kirjoittaa ({{reason}}).",
       "debug": {
-        "isntNumber": "Tämä ei ole luku (enintään 100000).",
+        "isntNumber": "Tämä ei ole luku (enintään 100 000).",
         "onlyNumbersYesNoText": "Pelin aikana voi muuttaa vain lukuja, kyllä/ei-arvoja, tekstiä ja luettelon arvoja.",
         "pickOneOfTheEnums": "Valitse yksi luettelon arvoista.",
         "textUpToLettersDigits": "Teksti: enintään 60 kirjainta, numeroa, välilyöntiä ja tavallisia välimerkkejä.",
@@ -1832,7 +1832,7 @@
   },
   "welcome": {
     "enterWebAddressStarts": "Anna verkko-osoite, joka alkaa https://.",
-    "keepTheMessageUnderCharacters": "Pidä viesti alle {{max}} merkissä.",
+    "keepTheMessageUnderCharacters": "Pidä viesti alle {{max}} merkin pituisena.",
     "pageBytesGameShows": "Sivu on {{html}} tavua, ja peli näyttää vain {{max}}. Lyhennä sitä tai isännöi se verkkosivuna.",
     "thatWebAddressDoesntLook": "Verkko-osoite ei näytä oikealta.",
     "unknownStyle": "Tuntematon tyyli.",

@@ -54,7 +54,7 @@
     "port": "Portti",
     "hltvListensOnItsOwn": "HLTV kuuntelee omassa portissaan, erillään palvelimen portista. Vaihda sitä vain, jos jokin muu käyttää sitä jo.",
     "eachSpectatorUsesAbout3": "Jokainen katsoja käyttää noin 3 KB/s lähetyskaistaa. Portti on {{default_port}}, ellet vaihda sitä.",
-    "spectatorPassword": "Katsojien salasana",
+    "spectatorPassword": "Katsojasalasana",
     "watchersTypeThisToConnect": "Katsojat kirjoittavat tämän yhdistääkseen. Se on erillinen palvelimen liittymissalasanasta.",
     "noneAnyoneWithTheAddress": "Ei mitään: kuka tahansa, jolla on osoite, voi katsoa",
     "recordDemosSavesEveryMap": "Nauhoita demot<span>Tallentaa jokaisen kartan demotiedostoon samalla viiveellä kuin lähetys</span>",
@@ -76,7 +76,7 @@
   "addresses": {
     "copied": "Kopioitu",
     "couldntCopySelectTheText": "Kopiointi epäonnistui. Valitse teksti itse.",
-    "toWatchOpenTheGames": "Katso avaamalla pelin konsoli ja kirjoittamalla:",
+    "toWatchOpenTheGames": "Katsoaksesi avaa pelin konsoli ja kirjoita:",
     "copy": "Kopioi",
     "setupOpenedUdp27015To": "Käyttöönotto avasi koneella UDP-portit 27015–27020. Jos palveluntarjoajallasi on oma palomuuri, avaa portti {{port}} myös siellä.",
     "fromTheInternet": "internetistä",

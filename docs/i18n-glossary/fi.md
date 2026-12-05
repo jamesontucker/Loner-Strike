@@ -112,7 +112,7 @@ English).
 | crosshair | tähtäin | |
 | HUD / radar / scoreboard | HUD / tutka / tulostaulu | |
 | vote / rock the vote / nominate | äänestys / rock the vote (rtv) / nominoida | |
-| kick / ban / mute | potkaista (kick) / bännätä, bänni / mykistää | menu items: "Potkaise", "Bännää 1 tunniksi"; unban = poista bänni |
+| kick / ban / mute | potkaista / bännätä, bänni / mykistää | one verb everywhere ("Potkaise", "potkaistaan", "potkiminen", noun "potkut"); never "kickata"; menu items: "Potkaise", "Bännää 1 tunniksi"; unban = poista bänni; vote kick / vote ban = Votekick / Voteban (the /votekick, /voteban commands) |
 | slay / slap / freeze | tappaa / läimäyttää / jäädyttää | |
 | admin / moderator | admin (pl. adminit) / moderaattori | |
 | regular (player) | vakiopelaaja | |
@@ -140,7 +140,7 @@ kuningas”, One in the Chamber ”Yksi luoti”.
 | Servers / server | Palvelimet / palvelin | dedicated server = dedikoitu palvelin; "serveri" only in banter |
 | host / hosting | isännöidä / isännöinti; "a game you host" = isännöimäsi peli | hosting provider = palveluntarjoaja |
 | Settings | Asetukset | |
-| Setup / set up | käyttöönotto / ottaa käyttöön, asentaa | "Run full setup" = Täysi käyttöönotto |
+| Setup / set up | käyttöönotto / ottaa käyttöön, asentaa | "Run full setup" = Täysi käyttöönotto; not set up = ei (vielä) otettu käyttöön ("ei käytössä" means disabled) |
 | Rules (page) | Säännöt | |
 | Bots | Botit | |
 | Fun / Fun & effects | Hauskanpito / Hauskanpito ja efektit | |
@@ -180,7 +180,7 @@ kuningas”, One in the Chamber ”Yksi luoti”.
 | firewall | palomuuri | |
 | tick rate | tickrate | |
 | bot brain | bottiaivot | |
-| learn / teach a map | opetella kartta / opettaa botit kartalle | |
+| learn / teach a map | opetella kartta / opettaa botit kartalle | buttons where the user makes the bots learn: "Opeta botit tälle kartalle", Re-learn = "Opeta uudelleen"; never "Opettele" (that tells the user to learn) |
 | shared control | jaettu hallinta | |
 | callouts | calloutit | |
 | demo / demos | demo / demot | |
@@ -269,7 +269,7 @@ a config.
 | god mode / noclip / slay / slap / freeze / unfreeze | god mode / noclip / tappaa / läimäyttää / jäädyttää / sulattaa |
 | Bring to me / Go to them | Tuo luokseni / Mene hänen luokseen |
 | Owner / Admin / Moderator / VIP | Omistaja / Admin / Moderaattori / VIP |
-| Prisoners / Guards (Jailbreak) | Vangit / Vartijat; warden = vanginvartija |
+| Prisoners / Guards (Jailbreak) | Vangit / Vartijat; warden = warden (wardenin, wardeniksi; "vanginvartija" is just a guard) |
 | player name in a case slot | "pelaaja {{name}}" / "pelaajalle {{name}}" or colon: "Potkaistu: {{name}}" |
 
 ### In-game option labels (GMS_*_V; app notes quote them)
@@ -293,7 +293,7 @@ a config.
 
 | English | Finnish |
 |---|---|
-| Loner-Strike inflected | Loner-Strikesta, Loner-Striken (back vowels, pronounced "straik") |
+| Loner-Strike inflected | Loner-Striken, Loner-Strikea, Loner-Strikesta, Loner-Strikella, Loner-Strikessa, Loner-Strikelta (back vowels, pronounced "straik"; never -ä/-stä/-llä) |
 | Health (server tab) | Kunto (from coordinator) |
 | Find servers | Etsi palvelimia |
 | Welcome page | Tervetulosivu |
@@ -348,7 +348,7 @@ a config.
 | delay (HLTV) | viive |
 | manifest (FastDL) | luettelo |
 | hidden server (bot training) | piilopalvelin |
-| push-to-talk key | puhepainike |
+| push-to-talk key | puhenäppäin (a key bind; "painike" is an on-screen button) |
 | Phone access | Puhelinkäyttö |
 | application (roles) / honor supporters | hakemus / kunnioittaa tukijoita |
 | list service | listapalvelu |
@@ -537,7 +537,7 @@ a config.
 | Everyone / Draw | Kaikki / Tasapeli |
 | handle | kahva |
 | magazine / spare | lipas / varalla |
-| God Mode / No Clip | Kuolemattomuus / Noclip |
+| God Mode / No Clip | God mode / Noclip (as in the admin menus) |
 | Kill Feed Line | Tappolistan rivi |
 | Play Sound 2D / Play Sound at Location | Toista ääni 2D / Toista ääni paikassa |
 | Steam ID | SteamID |
@@ -561,7 +561,7 @@ a config.
 | Dot / Cross Product | Pistetulo / Ristitulo |
 | pitch (sound) / volume (sound) / falloff | sävelkorkeus / äänenvoimakkuus / vaimeneminen (”Kuuluvuus”) |
 | Trigger Volume events Begin / End Overlap / Is Overlapping | Alueelle tultiin / Alueelta poistuttiin / Onko laukaisualueella; pin Volume = Laukaisualue (zone = Alue) |
-| cooldown / ability / Is Ready | jäähdytys / kyky / Onko valmis |
+| cooldown / ability / Is Ready | jäähtymisaika (palette Jäähtymisajat; "jäähdytys" is cooling something) / kyky / Onko valmis |
 | Player Command / Tell Player To Bind | Pelaajan konsolikomento / Neuvo pelaajaa bindaamaan |
 | Bots: X / Bot X / Creature X / NPC X | Botit: … / Botti: … / Olento: … / NPC: … (lowercase verb after colon) |
 | Personality influence / Tag / Goal / Offer | Luonteen vaikutus / tunniste / tavoite / tarjous |
@@ -577,6 +577,46 @@ a config.
 - Flow (pins, palette, prose) = suoritusvirta; flow pins = suoritusliittimet ("Kulku" retired).
 - Mode map kit = tilan karttasarja (kit = sarja everywhere); a component *pack* (`<map>.<pack>.ini`) = karttapaketti.
 - Fast downloads = pikalataukset; helpers (Shared control) = auttajat; bot map knowledge = (bottien) karttatiedot.
-- Jailbreak: warden = vanginvartija, guard = vartija, prisoner = vanki, rebel = kapinallinen, last request = viimeinen toive (LR), kill on sight = tapetaan nähtäessä (KOS), freeday / freekill / warday kept; Simon Says = Kapteeni käskee (the Finnish children's game; every JB_SIMON_* starts with it), red light, green light = Punainen valo, vihreä valo, dodgeball = polttopallo (HE), hide and seek day = piilosillapäivä; ring = kehä, armory = asevarasto, control room = valvomo, vent = tuuletusaukko.
-- In game: Game Mode Menu = Pelitilavalikko, chat tag `GM_PREFIX` = Pelitila, Last Stand = Viimeinen puolustus, down/out = maassa / ulkona, overrun = murtauduttu läpi, armory = asevarasto, shopkeeper = kauppias, perk = perk (pl. perkit), mystery box = mysteerilaatikko, turret = tykki (sentry turret = vartiotykki), compass P KO I KA E LO L LU, rarities Tavallinen, Epätavallinen, Harvinainen, Eeppinen, Legendaarinen (tags T ET H EP L), race place `RC_PLACE` = "%d.", squads = ryhmät, extraction = evakuointi, zone = alue.
+- Jailbreak: warden = warden, guard = vartija, prisoner = vanki, rebel = kapinallinen, last request = viimeinen toive (LR), kill on sight = tapetaan nähtäessä (KOS), freeday / freekill / warday kept; Simon Says = Kapteeni käskee (the Finnish children's game; every JB_SIMON_* starts with it), red light, green light = Punainen valo, vihreä valo, dodgeball = polttopallo (HE), hide and seek day = piilosillapäivä; ring = kehä, armory = asevarasto, control room = valvomo, vent = tuuletusaukko.
+- In game: Game Mode Menu = Pelitilavalikko, chat tag `GM_PREFIX` = Pelitila, Last Stand = Viimeinen puolustus, down/out = maassa / poissa (pelistä) ("ulkona" = outdoors), overrun = murtauduttu läpi, armory = asevarasto, shopkeeper = kauppias, perk = perk (pl. perkit), mystery box = mysteerilaatikko, turret = tykki (sentry turret = vartiotykki), compass P KO I KA E LO L LU, rarities Tavallinen, Epätavallinen, Harvinainen, Eeppinen, Legendaarinen (tags T ET H EP L), race place `RC_PLACE` = "%d.", squads = ryhmät, extraction = evakuointi, zone = alue.
 - Bot command examples stay English (bots parse English); the app says so in `misc:botCommands.note`.
+
+## Settled by the validation (2026-12)
+
+| English | Finnish |
+|---|---|
+| Bot people (tool, backup area) | Bottihahmot ("bottien ihmiset" reads as the bots' humans) |
+| miss (shot, attack) | ampua ohi / mennä ohi; 0 never misses = 0 osuu aina (never "ohittaa") |
+| take damage | saada vahinkoa (never "ottaa vahinkoa") |
+| connect (no object) | muodostaa yhteyden / liittyä ("yhdistää" needs an object) |
+| hook (code) | hook, hookata (pl. hookit); "koukuttaa" = to get someone addicted |
+| finish off (downed player) | lopettaa (not "viimeistellä") |
+| loot (BR crates, bot phase) | lootata / Lootaus |
+| Equal (any type) / Not equal | Sama / eri; numeric compare = yhtä suuri / erisuuri |
+| Studio shared short labels | per node: Volume on sound nodes = Äänenvoimakkuus (Laukaisualue only on vol~*), Pitch on rotation = Nyökkäys, Map on map~* = Sanakirja, Item on arrays = Alkio, Key to bind = Näppäin, sort Order = Järjestys, Voice channel = Puhe, Clear Timer = Peru ajastin, By (downed) = Kaataja / Nostaja |
+| Hit (pin) | Osuman saanut pelaaja / entiteetti; yes/no = Osui ("osuttu" is ungrammatical) |
+| flow (Studio) | suoritusvirta everywhere ("kulku" retired) |
+| Function outputs | lähdöt ("tulosteet" = printouts) |
+| tour (guided) | opastus ("kierros" is a CS round) |
+| Paste special | Liitä määräten |
+| Switch on (node) | Haaraudu: {{name}} |
+| Ease In / Out / In-Out | Hidas alku / Hidas loppu / Hidas alku ja loppu |
+| data table | datataulukko (taulukko = array) |
+| body (model body group) | malliosa (not "ruumis") |
+| prop | propsi (pl. propsit) |
+| Apply to game / Applied | Käytä pelissä / Otettu käyttöön |
+| spray design | suunnitelma, also in server errors ("malli" = 3D model) |
+| kit (map kit) | karttasarja, also in server errors ("paketti" = package) |
+| Feed (players page) | Tapahtumat |
+| Worth a look | Kannattaa katsoa |
+| Restart map (button) | Käynnistä kartta uudelleen |
+| bot voice commands (misc voice.*) | äänikomennot (bare "ääni" = sound) |
+| mute kinds Chat / Voice | Chatti / Puhe |
+| AWPer / objective player / temper / closet (hacker) | awppari / objektiivipelaaja / pinna / piilo |
+| bind (a key) | bindata ("Bindaa näppäin komentoon +hook") |
+| wallbang | wallbang (pl. wallbangit) |
+| hold (mouse/key) | pohjassa ("Alt (pohjassa)", "Katso hiiren oikea pohjassa") |
+| money in app prose | 16 000 $ (HUD-style "$16,000" only where the game prints it) |
+| "first to 16" | ensimmäisenä 16 kierrosvoittoon yltänyt voittaa |
+| empty search result without a typed object | "Ei osumia." / "Hakua vastaavia X ei löytynyt." |
+| "under {{max}} characters" | alle {{max}} merkin pituisena (genitive after alle) |

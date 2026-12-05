@@ -4,14 +4,14 @@
   "changes": {
     "ask": "Annetaanko tekoälyagenttien muuttaa asioita? Ne voivat silloin muokata karttoja ja nav-tiedostoja työkaluissa sekä käynnistää, pysäyttää ja muuttaa palvelimiasi. Sinulta kysytään täällä ennen mitään, mikä korvaa tiedoston tai keskeyttää muiden pelaamisen.",
     "label": "Salli tekoälyagenttien muuttaa asioita",
-    "note": "Muokkaa karttoja ja nav-tiedostoja, käynnistä ja pysäytä palvelimia. Sinulta kysytään ennen mitään, mikä korvaa tiedoston tai keskeyttää muiden pelaamisen.",
+    "note": "Karttojen ja nav-tiedostojen muokkaus, palvelinten käynnistys ja pysäytys. Sinulta kysytään ennen kaikkea, mikä korvaa tiedoston tai keskeyttää muiden pelaamisen.",
     "title": "Salli muutokset"
   },
   "clear": "Tyhjennä",
   "clearing": "Tyhjennetään…",
   "connect": {
     "note": "Pois päältä, ellet kytke sitä päälle. Agentit voivat vain katsoa, kunnes sallit myös muutokset.",
-    "title": "Anna tekoälyagenttien yhdistää"
+    "title": "Salli tekoälyagenttien muodostaa yhteys"
   },
   "copiedInto": "Kopioitu. Liitä se kohteeseen {{where}}.",
   "copiedTerminal": "Kopioitu. Liitä se päätteeseen.",
@@ -19,7 +19,7 @@
   "copyFailed": "Kopiointi ei onnistunut. Valitse teksti ja kopioi se käsin.",
   "didnTWork": "Ei onnistunut",
   "done": "Valmis",
-  "intro": "Anna Claude Coden kaltaisten koodausagenttien käyttää Loner-Striken työkaluja (beta): lukea karttoja, tarkistaa ne boteille, rakentaa karttaeditorissa, korjata nav-tiedostoja, ajaa palvelimiasi. Vain tämän tietokoneen ohjelmat, joilla on tunnus (token), voivat yhdistää.",
+  "intro": "Anna Claude Coden kaltaisten koodausagenttien käyttää Loner-Striken työkaluja (beta): lukea karttoja, tarkistaa ne boteille, rakentaa karttaeditorissa, korjata nav-tiedostoja, ajaa palvelimiasi. Vain tämän tietokoneen ohjelmat, joilla on tunnus (token), voivat muodostaa yhteyden.",
   "limits": {
     "secrets": "Salasanoja, tunnuksia ja avaimia ei koskaan näytetä agenteille.",
     "text": "Agentit voivat tehdä sovelluksessa samaa kuin sinä, samojen sivujen sääntöjen mukaan. Sinulta kysytään täällä ensin ennen mitään, mikä poistaa, potkaisee tai bännää, pysäyttää palvelimen, jolla on pelaajia, sulkee pelisi tai menee julkiseksi tai verkkoon. Nämä jäävät vain sinulle:",
@@ -36,7 +36,7 @@
   "saving": "Tallennetaan asetusta…",
   "setup": {
     "agent": "Agenttisi",
-    "http": "Agenteille, jotka eivät voi käynnistää ohjelmia, tai jos pidät HTTP:stä. Osoite ja tunnus ovat asetuksissa: pidä sama tunnus uudelleenkäynnistysten yli alla tai kopioi se uudelleen jokaisen uudelleenkäynnistyksen jälkeen.",
+    "http": "Agenteille, jotka eivät voi käynnistää ohjelmia, tai jos käytät mieluummin HTTP:tä. Osoite ja tunnus ovat asetuksissa: säilytä sama tunnus uudelleenkäynnistyksissä alla olevalla valinnalla tai kopioi se uudelleen jokaisen uudelleenkäynnistyksen jälkeen.",
     "movingPort": "Siirrytään uuteen porttiin…",
     "note": "Ota se käyttöön kerran. Tavallinen käyttöönotto käynnistää Loner-Striken sillan, joka löytää sovelluksen itse, joten se toimii uudelleenkäynnistysten jälkeenkin.",
     "port": "Portti tekoälyagenteille",
@@ -45,7 +45,7 @@
     "httpInstead": "Yhdistä sen sijaan HTTP:n kautta tunnuksella"
   },
   "token": {
-    "keep": "Pidä sama tunnus uudelleenkäynnistysten yli",
+    "keep": "Säilytä sama tunnus uudelleenkäynnistyksissä",
     "keepNote": "HTTP-käyttöönotoille. Pois: uusi tunnus aina, kun Loner-Strike käynnistyy, joten vanha lakkaa toimimasta itsestään.",
     "made": "Uusi tunnus tehty.",
     "makingLong": "Tehdään uutta tunnusta…",

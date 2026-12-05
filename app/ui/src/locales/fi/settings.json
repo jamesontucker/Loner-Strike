@@ -79,7 +79,7 @@
     "title": "Peli",
     "notFound": "Tältä tietokoneelta ei löytynyt Condition Zeroa eikä Counter-Strike 1.6:ta.",
     "switchTo": "Vaihda peliin {{game}}",
-    "switchToNotSetUp": "Vaihda peliin {{game}} (ei käytössä)",
+    "switchToNotSetUp": "Vaihda peliin {{game}} (ei otettu käyttöön)",
     "switching": "Vaihdetaan…",
     "switchOnComputer": "Pelin voi vaihtaa vain tietokoneella, jolla Loner-Strike on käynnissä.",
     "forget": "Unohda",
@@ -118,8 +118,8 @@
     "removeEverything": "Poista kaikki",
     "removeAsk": "Poistetaanko Loner-Strike pelistä {{game}} ja palautetaanko sen alkuperäiset tiedostot? Sulje peli ensin. Asetuksesi, adminit ja tilastot säilytetään siltä varalta, että otat sen taas käyttöön.",
     "removeAskOther": "Poistetaanko Loner-Strike pelistä {{game}} ja palautetaanko sen alkuperäiset tiedostot? Sulje peli ensin. Peliin {{other}} ei kosketa: vaihda siihen ja poista se sieltäkin, jos haluat. Asetuksesi, adminit ja tilastot säilytetään siltä varalta, että otat sen taas käyttöön.",
-    "removingFrom": "Poistetaan Loner-Strikeä pelistä {{game}}. Sovellus käynnistyy uudelleen, kun poisto on valmis.",
-    "removingFromBusy": "Poistetaan Loner-Strikeä pelistä {{game}}…",
+    "removingFrom": "Poistetaan Loner-Strikea pelistä {{game}}. Sovellus käynnistyy uudelleen, kun poisto on valmis.",
+    "removingFromBusy": "Poistetaan Loner-Strikea pelistä {{game}}…",
     "lostTrack": "Poiston tilaa ei enää tiedetä. Tarkista Modit-sivulta, valmistuiko se, ja käynnistä sitten Loner-Strike uudelleen.",
     "removeFailed": "Kaikkea ei voitu poistaa. Mitään ei käynnistetty uudelleen."
   },
@@ -185,12 +185,12 @@
   },
   "about": {
     "title": "Tietoja",
-    "text": "Pelaa Counter-Strikeä kuin olisi vuosi 2004, yksin tai niiden kavereiden kanssa, joita sinulla ei ole. Ei Valven kanssa yhteistyössä. <site>lonerstrike.com</site>, <discord>Discord-palvelimemme</discord> ja <github>lähdekoodi ja tekijät GitHubissa</github>. Tekijä: <maker>nanoshrine</maker>. <terms>Käyttöehdot</terms> · <privacy>Tietosuoja</privacy>"
+    "text": "Pelaa Counter-Strikeä kuin olisi vuosi 2004, yksin tai niiden kavereiden kanssa, joita sinulla ei ole. Ei liity Valveen. <site>lonerstrike.com</site>, <discord>Discord-palvelimemme</discord> ja <github>lähdekoodi ja tekijät GitHubissa</github>. Tekijä: <maker>nanoshrine</maker>. <terms>Käyttöehdot</terms> · <privacy>Tietosuoja</privacy>"
   },
   "nuke": {
     "title": "Poista kaikki",
     "removingFrom": "Poistetaan pelistä {{game}}…",
-    "removeFailed": "Loner-Strikeä ei voitu poistaa pelistä {{game}}. Mitään muuta ei poistettu.",
+    "removeFailed": "Loner-Strikea ei voitu poistaa pelistä {{game}}. Mitään muuta ei poistettu.",
     "deleting": "Poistetaan palvelimet ja sovelluksen tiedot…",
     "done": "Kaikki on poistettu. Loner-Strike sulkeutuu.",
     "removing": "Poistetaan kaikki…",
@@ -201,7 +201,7 @@
     "thenLinux": "Poista sitten Loner-Striken sovellustiedosto (tai poista sen paketti).",
     "quit": "Sulje Loner-Strike",
     "intro": "Tämä poistaa Loner-Striken tältä tietokoneelta kokonaan:",
-    "games": "Se poistetaan peleistä {{games}}, ja niiden alkuperäiset tiedostot palautetaan. Omat karttasi ja Loner-Strikeä edeltäneet tiedostot säilyvät.",
+    "games": "Se poistetaan peleistä {{games}}, ja niiden alkuperäiset tiedostot palautetaan. Omat karttasi ja Loner-Strikea edeltäneet tiedostot säilyvät.",
     "servers": "Tämän tietokoneen palvelimet pysäytetään ja poistetaan kansioineen: {{servers}}.",
     "data": "Sen asetukset, palvelinlista, karttatiedot, välimuistit ja lataukset poistetaan, samoin tilastot, adminit ja XP, jotka tavallinen poisto säilyttää. Sitten sovellus sulkeutuu.",
     "afterMac": "Itse sovellus jää. Vedä Loner-Strike sen jälkeen roskakoriin.",

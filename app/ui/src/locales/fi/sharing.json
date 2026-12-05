@@ -20,7 +20,7 @@
     "restartedTheServer": "Käynnisti palvelimen uudelleen",
     "liftedTheBanOn": "Poisti bännin: {{player}}",
     "liftedABan": "Poisti bännin",
-    "kickedAPlayer": "Kickasi pelaajan",
+    "kickedAPlayer": "Potkaisi pelaajan",
     "unmutedAPlayer": "Poisti pelaajan mykistyksen",
     "installedADownloadFromGamebanana": "Asensi latauksen GameBananasta",
     "removedAGamebananaDownload": "Poisti GameBanana-latauksen",
@@ -61,14 +61,14 @@
     "dragAbove": "Vedä se sitten poluttoman reitin {{host}} yläpuolelle: Cloudflare käyttää ensimmäistä täsmäävää reittiä."
   },
   "serverReach": {
-    "helpersConnectToTheServer": "Auttajat yhdistävät suoraan palvelimeen, joten tämä tietokone voi olla pois päältä. Se vaatii osoitteen omistamastasi verkkotunnuksesta: anna sellainen tämän palvelimen ”Verkkosivu, lataukset ja Discord” -välilehdellä.",
+    "helpersConnectToTheServer": "Auttajat muodostavat yhteyden suoraan palvelimeen, joten tämä tietokone voi olla pois päältä. Se vaatii osoitteen omistamastasi verkkotunnuksesta: anna sellainen tämän palvelimen ”Verkkosivu, lataukset ja Discord” -välilehdellä.",
     "setUpAnAddress": "Määritä osoite",
     "reachable": "Tavoitettavissa",
     "notReachableYet": "Ei vielä tavoitettavissa",
     "openWebsiteDownloadsDiscord": "Avaa ”Verkkosivu, lataukset ja Discord”",
     "theCloudflareRouteItUses": "Sen käyttämä Cloudflare-reitti",
     "onlyInvitePeopleYouTrust": "Kutsu vain ihmisiä, joihin luotat.",
-    "helpersConnectAt": "Auttajat yhdistävät suoraan palvelimeen osoitteessa <code>{{url}}</code>, joten tämä tietokone voi olla pois päältä.",
+    "helpersConnectAt": "Auttajat muodostavat yhteyden suoraan palvelimeen osoitteessa <code>{{url}}</code>, joten tämä tietokone voi olla pois päältä.",
     "cantReach": "Auttajien sovellukset eivät vielä tavoita sitä sieltä. Tarkista ”Verkkosivu, lataukset ja Discord” -välilehti ja avaa sitten tämä välilehti uudelleen.",
     "cantReachWhy": "Auttajien sovellukset eivät vielä tavoita sitä sieltä ({{error}}). Tarkista ”Verkkosivu, lataukset ja Discord” -välilehti ja avaa sitten tämä välilehti uudelleen."
   },
@@ -81,7 +81,7 @@
     "changingSRole": "Vaihdetaan roolia: {{name}}…",
     "takeAwaySAccessTo": "Poistetaanko käyttäjän {{helper}} pääsy palvelimelle {{server}}? Hänen sovelluksensa lakkaa toimimasta sillä heti.",
     "takeAwayAccess": "Poista pääsy",
-    "noLongerHasAccessStopped": "Käyttäjällä {{helper}} ei ole enää pääsyä. Palvelin {{server}} lopetti bännien jakamisen muiden palvelimiesi kanssa, joten auttajien aikana tehdyt muutokset jäävät sinne; ota jakaminen uudelleen käyttöön kohdassa ”Moderointi > Bännit”.",
+    "noLongerHasAccessStopped": "Käyttäjällä {{helper}} ei ole enää pääsyä. Palvelin {{server}} lopetti bännien jakamisen muiden palvelimiesi kanssa, joten auttajien tekemät muutokset jäävät vain sille; ota jakaminen uudelleen käyttöön kohdassa ”Moderointi > Bännit”.",
     "noLongerHasAccess": "Pääsy poistettu: {{name}}",
     "takingAwaySAccess": "Poistetaan pääsyä: {{name}}…",
     "changeSJoinPasswordToo": "Vaihdetaanko myös palvelimen {{server}} liittymissalasana? Käyttäjän {{helper}} pelissä voi yhä olla vanha.",
@@ -120,10 +120,10 @@
     "inviteSomeone": "Kutsu joku",
     "theirRole": "Rooli",
     "theirSteamidRecommended": "SteamID (suositeltu)",
-    "makesThemAnInGame": "Tekee hänestä pelinsisäisen adminin myös tällä palvelimella samoilla valtuuksilla ja estää moderaattoreita bännäämästä, mykistämästä tai kickaamasta häntä. Se näyttää tältä: STEAM_0:1:12345. Hän löytää sen kirjoittamalla pelin konsoliin status.",
+    "makesThemAnInGame": "Tekee hänestä pelinsisäisen adminin myös tällä palvelimella samoilla valtuuksilla ja estää moderaattoreita bännäämästä, mykistämästä tai potkimasta häntä. Se näyttää tältä: STEAM_0:1:12345. Hän löytää sen kirjoittamalla pelin konsoliin status.",
     "steam0112345": "STEAM_0:1:12345",
     "whereFriendsReachThisComputer": "Mistä kaverit tavoittavat tämän tietokoneen",
-    "theirLonerStrikeConnectsTo": "Heidän Loner-Strikensa yhdistää tähän tietokoneeseen TCP-portissa {{port}}. Käytä internetosoitettasi (portti ohjattuna reitittimessäsi), virtuaalisen lähiverkon osoitetta, jossa olette molemmat (ZeroTier, Radmin VPN, Hamachi), tai tunnelin https://-osoitetta. Useita pilkuilla erotettuina kokeillaan järjestyksessä.",
+    "theirLonerStrikeConnectsTo": "Heidän Loner-Strikensa muodostaa yhteyden tähän tietokoneeseen TCP-portissa {{port}}. Käytä internetosoitettasi (portti ohjattuna reitittimessäsi), virtuaalisen lähiverkon osoitetta, jossa olette molemmat (ZeroTier, Radmin VPN, Hamachi), tai tunnelin https://-osoitetta. Jos annat useita pilkuilla erotettuina, niitä kokeillaan järjestyksessä.",
     "yourInternetAddressOrA": "Internetosoitteesi tai virtuaalisen lähiverkon osoite",
     "openThePortOnMy": "Avaa portti reitittimessäni",
     "asking": "Kysytään…",
@@ -174,8 +174,8 @@
   },
   "inviteModerator": {
     "inviteAModerator": "Kutsu moderaattori",
-    "asAnAdminYouCan": "Adminina voit tuoda avuksi moderaattoreita: he voivat kickata, bännätä (enintään 7 päiväksi), mykistää pelaajia chatissa ja puheessa, vaihtaa tai käynnistää kartan uudelleen sekä nähdä konsolin ja chatin. Omistaja näkee, kenet kutsut, ja voi poistaa heidät.",
-    "makesThemAnInGame": "Tekee hänestä pelinsisäisen moderaattorin myös tällä palvelimella ja estää muita moderaattoreita bännäämästä, mykistämästä tai kickaamasta häntä. Se näyttää tältä: STEAM_0:1:12345.",
+    "asAnAdminYouCan": "Adminina voit tuoda avuksi moderaattoreita: he voivat potkaista, bännätä (enintään 7 päiväksi), mykistää pelaajia chatissa ja puheessa, vaihtaa tai käynnistää kartan uudelleen sekä nähdä konsolin ja chatin. Omistaja näkee, kenet kutsut, ja voi poistaa heidät.",
+    "makesThemAnInGame": "Tekee hänestä pelinsisäisen moderaattorin myös tällä palvelimella ja estää muita moderaattoreita bännäämästä, mykistämästä tai potkimasta häntä. Se näyttää tältä: STEAM_0:1:12345.",
     "steam0112345": "STEAM_0:1:12345",
     "itWorksOnceForOne": "Se toimii kerran, yhdelle ihmiselle, 24 tunnin ajan. Hän liittää sen kohtaan ”Palvelimet > Lisää jaettu palvelin”. Jos se pääsee vääriin käsiin, pyydä omistajaa perumaan se."
   },
@@ -204,7 +204,7 @@
   },
   "shareList": {
     "nowShares": "{{name}} jakaa nyt listan ”{{label}}”",
-    "sharingWith": "Jaetaan listaa ”{{label}}” palvelimelle {{name}}…",
+    "sharingWith": "Jaetaan listaa ”{{label}}” palvelimen {{name}} kanssa…",
     "keepsOwn": "{{name}} pitää nyt oman listansa ”{{label}}”",
     "stopping": "Lopetetaan listan ”{{list}}” jakaminen…",
     "stoppingWith": "Lopetetaan listan ”{{label}}” jakaminen palvelimen {{name}} kanssa…",
@@ -218,16 +218,16 @@
     "never": "ei koskaan"
   },
   "roleNote": {
-    "settingsModesRulesAndBots": "Asetukset, tilat, säännöt ja botit, kartat ja äänet, karttakierto, uudelleenkäynnistykset, kickit ja bännit sekä moderaattorien kutsuminen",
-    "kickBanUpTo7": "Pelaajien kickaaminen, bännääminen (enintään 7 päiväksi) ja mykistäminen chatissa ja puheessa, kartan vaihtaminen tai uudelleenkäynnistys sekä konsolin ja chatin näkeminen"
+    "settingsModesRulesAndBots": "Asetukset, tilat, säännöt ja botit, kartat ja äänet, karttakierto, uudelleenkäynnistykset, potkut ja bännit sekä moderaattorien kutsuminen",
+    "kickBanUpTo7": "Pelaajien potkiminen, bännääminen (enintään 7 päiväksi) ja mykistäminen chatissa ja puheessa, kartan vaihtaminen tai uudelleenkäynnistys sekä konsolin ja chatin näkeminen"
   },
   "roleCan": {
     "changeTheSettingsModesRules": "Muuttaa asetuksia, tiloja, sääntöjä ja botteja",
     "addMapsAndSoundsAnd": "Lisätä karttoja ja ääniä sekä asettaa karttakierron",
     "startStopAndRestartThe": "Käynnistää, pysäyttää ja käynnistää palvelimen uudelleen",
-    "kickBanAndMutePlayers": "Kickata, bännätä ja mykistää pelaajia sekä poistaa bännejä",
+    "kickBanAndMutePlayers": "Potkaista, bännätä ja mykistää pelaajia sekä poistaa bännejä",
     "inviteModerators": "Kutsua moderaattoreita",
-    "kickPlayersAndBanOr": "Kickata pelaajia sekä bännätä tai mykistää heitä enintään 7 päiväksi",
+    "kickPlayersAndBanOr": "Potkaista pelaajia sekä bännätä tai mykistää heitä enintään 7 päiväksi",
     "readReportsTheChatLog": "Lukea ilmoituksia, chattilokia ja bännejä",
     "changeOrRestartTheMap": "Vaihtaa kartan tai käynnistää sen uudelleen",
     "seeTheConsoleAndSend": "Nähdä konsolin ja lähettää moderaattorin komentoja"
@@ -241,7 +241,7 @@
     "restartedTheMap": "Käynnisti kartan uudelleen",
     "saidToEveryone": "Sanoi kaikille:",
     "changedTheBots": "Muutti botteja:",
-    "turnedAnAddOn": "Kytki lisäosan:",
+    "turnedAnAddOn": "Kytki lisäosan päälle tai pois:",
     "loadedThePreset": "Latasi esiasetuksen:",
     "pausedOrUnpausedTheGame": "Keskeytti pelin tai jatkoi sitä",
     "changedTeams": "Muutti joukkueita:",
@@ -253,7 +253,7 @@
     "match": "5v5-ottelu:"
   },
   "noSteam": {
-    "inviteWithoutTheirSteamidWithout": "Kutsutaanko ilman SteamID:tä? Ilman sitä palvelin ei tunnista häntä pelissä, joten moderaattori voisi bännätä, mykistää tai kickata hänet. Hän löytää sen kirjoittamalla pelin konsoliin status."
+    "inviteWithoutTheirSteamidWithout": "Kutsutaanko ilman SteamID:tä? Ilman sitä palvelin ei tunnista häntä pelissä, joten moderaattori voisi bännätä, mykistää tai potkaista hänet. Hän löytää sen kirjoittamalla pelin konsoliin status."
   },
   "roleName": {
     "admin": "Admin",
@@ -264,5 +264,5 @@
   "inHours_one": "{{count}} tunnin päästä",
   "inHours_other": "{{count}} tunnin päästä",
   "untilNow": "nyt",
-  "memberRole": "Rooli: {{name}}"
+  "memberRole": "Käyttäjän {{name}} rooli"
 }

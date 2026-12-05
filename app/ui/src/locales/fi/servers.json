@@ -150,7 +150,7 @@
     "startTheServer": "Käynnistä palvelin",
     "tryAgain": "Yritä uudelleen",
     "yourServer": "palvelimesi",
-    "itsPlayingClassicNowPicking": "{{safemode}}. Nyt pelataan Klassista tilaa; tilan valitseminen poistaa tämän.",
+    "itsPlayingClassicNowPicking": "{{safemode}}. Nyt pelataan tilaa Klassinen; tilan valitseminen poistaa tämän.",
     "itsLonerStrikeUpdatesAre": "Sen Loner-Strike-päivitykset odottavat vuoroaan: toisen palvelimen päivityksiä asennetaan parhaillaan.",
     "whatYouCanDo": "Mitä voit tehdä",
     "newFilesAndStartOptions": "Uudet tiedostot ja käynnistysasetukset on tallennettu. Ne otetaan käyttöön uudelleenkäynnistyksen jälkeen.",
@@ -218,8 +218,8 @@
     "keepRunningAfterIClose2": "Pidä käynnissä, kun suljen Loner-Striken",
     "advanced": "Lisäasetukset",
     "port": "Portti",
-    "thePortPlayersConnectTo": "Portti, johon pelaajat yhdistävät: Linux-palvelimella 27015–27019 (27020 on HLTV:lle). Avaa se myös palveluntarjoajasi palomuurissa.",
-    "eachServerNeedsItsOwn": "Jokainen palvelin tarvitsee oman porttinsa, alkaen 27016:sta. Vaihda se vain, jos jokin muu käyttää sitä, ja avaa uusi portti reitittimessäsi, jos kaverit yhdistävät suoraan.",
+    "thePortPlayersConnectTo": "Portti, johon pelaajat ottavat yhteyden: Linux-palvelimella 27015–27019 (27020 on HLTV:lle). Avaa se myös palveluntarjoajasi palomuurissa.",
+    "eachServerNeedsItsOwn": "Jokainen palvelin tarvitsee oman porttinsa, alkaen 27016:sta. Vaihda se vain, jos jokin muu käyttää sitä, ja avaa uusi portti reitittimessäsi, jos kaverit liittyvät suoraan.",
     "listenAddress": "Kuunteluosoite",
     "leaveEmptyToAnswerOn": "Jätä tyhjäksi, niin palvelin vastaa kaikissa verkoissa, joissa tämä tietokone on. Aseta jokin sen osoitteista, jos haluat käyttää vain sitä verkkoa.",
     "leaveEmptyToAnswerOnRemote": "Jätä tyhjäksi, niin palvelin vastaa kaikissa verkoissa, joissa Loner-Strikea pyörittävä tietokone on. Aseta jokin sen osoitteista, jos haluat käyttää vain sitä verkkoa.",
@@ -432,7 +432,7 @@
     "matchesWhatThisComputersSsh": "Täsmää siihen, mitä tämän tietokoneen SSH:lla on tallessa koneesta {{host}}.",
     "firstTimeFingerprint": "Tämä tietokone näkee koneen {{host}} ensimmäistä kertaa. Varmistaaksesi, että se on sinun, vertaa siihen, mitä kone näyttää komennolla <code>{{command}}</code> (palveluntarjoajasi verkkokonsoli voi ajaa sen): yhden noista riveistä pitäisi täsmätä.",
     "port": "Portti",
-    "thePortPlayersConnectTo": "Portti, johon pelaajat yhdistävät. Jokainen koneen palvelin tarvitsee omansa väliltä 27015–27019 (27020 on HLTV:lle). Käyttöönotto tarkistaa, että se on vapaana koneella, ennen kuin muuttaa mitään.",
+    "thePortPlayersConnectTo": "Portti, johon pelaajat ottavat yhteyden. Jokainen koneen palvelin tarvitsee omansa väliltä 27015–27019 (27020 on HLTV:lle). Käyttöönotto tarkistaa, että se on vapaana koneella, ennen kuin muuttaa mitään.",
     "usedOnThisMachine": "Käytössä tällä koneella: {{ports}}.",
     "nothingElseOfYoursRuns": "Tällä koneella ei pyöri muuta sinun palvelintasi, joten tavallinen 27015.",
     "pickAFreePortFrom": " Valitse vapaa portti väliltä 27015–27019.",
@@ -490,14 +490,14 @@
     "friendsOutsideYourNetworkNeed": "Verkkosi ulkopuolella olevat kaverit tarvitsevat reitin sisään: ohjaa palvelimen UDP-portti reitittimessäsi tai pelatkaa kaikki virtuaalisen lähiverkon kautta (ZeroTier, Radmin VPN, Tailscale). Katso palvelimen ”Kuka voi liittyä” -välilehti.",
     "onWindowsAllowLonerStrike": "Salli Windowsissa Loner-Strike ja palvelin palomuurin läpi, kun se kysyy, tai muut eivät voi yhdistää. Painoitko ”Peruuta”? ”Windowsin suojaus › Salli sovellus palomuurin läpi › hlds.exe”: valitse ”Yksityinen” ja ”Julkinen”.",
     "shareTheWorkSharedControl": "Jaa työ (jaettu hallinta)",
-    "inviteOnlyPeopleYouTrust": "Kutsu vain ihmisiä, joihin luotat, ja aloita heistä moderaattoreina: potkiminen, mykistäminen, lyhyet bännit ja kartan vaihtaminen riittävät useimpina iltoina.",
+    "inviteOnlyPeopleYouTrust": "Kutsu vain ihmisiä, joihin luotat, ja tee heistä aluksi moderaattoreita: potkiminen, mykistäminen, lyhyet bännit ja kartan vaihtaminen riittävät useimpina iltoina.",
     "makeSomeoneAnAdminWhen": "Tee jostakusta admin, kun hänen täytyy muuttaa asetuksia, tiloja, karttoja ja uudelleenkäynnistyksiä. ”Kuka voi liittyä”, salasanat, kone ja poistaminen jäävät sinulle.",
     "lookAtWhatPeopleChanged": "Katso välillä ”Mitä muut muuttivat”; ”Kumoa” palauttaa asetukset ja poistaa bännit. Poista pääsy heti, kun joku lopettaa auttamisen, ja vaihda liittymissalasana, jos hänen ei pidä päästä sisään.",
     "friendsReachYourAppOn": "Kaverit tavoittavat sovelluksesi yhdestä TCP-portista (27030, ellet vaihda sitä): avaa se reitittimessäsi painikkeella tai käytä virtuaalista lähiverkkoa. Sovelluksesi täytyy olla auki heitä varten. Linux-palvelimella auttajat tavoittavat itse palvelimen sen osoitteesta (”Verkkosivu, lataukset ja Discord”), joten tietokoneesi voi olla pois päältä.",
     "keepItRunningSmoothly": "Pidä se pyörimässä sujuvasti",
-    "backUpAServerBefore": "Varmuuskopioi palvelin ennen isoja muutoksia (”Kunto > Varmuuskopioi tämä palvelin”) ja säilytä kopio muualla. ”Asetukset > Varmuuskopiointi ja palautus” tallentaa kaiken kerralla.",
+    "backUpAServerBefore": "Varmuuskopioi palvelin ennen isoja muutoksia (”Kunto > Varmuuskopioi tämä palvelin”) ja säilytä kopio muualla. ”Asetukset > Varmuuskopio ja palautus” tallentaa kaiken kerralla.",
     "botsCostCpuOnA": "Botit kuluttavat prosessoria: pienellä koneella käytä vähemmän botteja tai ei yhtään, kun kukaan ei pelaa (”Botit pelaavat tyhjällä palvelimella”).",
-    "aDailyRestartKeepsA": "Päivittäinen uudelleenkäynnistys pitää pitkään pyörivän palvelimen raikkaana (”Kunto > Päivittäinen uudelleenkäynnistys”).",
+    "aDailyRestartKeepsA": "Päivittäinen uudelleenkäynnistys pitää pitkään pyörivän palvelimen hyvässä kunnossa (”Kunto > Päivittäinen uudelleenkäynnistys”).",
     "dontGiveEveryoneAdminA": "Älä anna kaikille admin-oikeuksia: muutama luotettu ihminen oikeassa roolissa on parempi kuin joukko, jolla on kaikki valta."
   },
   "whereToHost": {
@@ -506,7 +506,7 @@
     "whereToHost2": "missä isännöidä",
     "whatYouDo": "Mitä teet:",
     "howBigAServerYou": "Kuinka ison palvelimen tarvitset",
-    "theGameUsesOneCore": "Peli käyttää yhtä ydintä, joten nopeampi ydin on parempi kuin useampi ydin. Botit kuluttavat prosessoria; täysi palvelin botteja tarvitsee isomman paketin. Jokainen pelaaja käyttää noin 25 KB/s. Levytilaa: noin 2 GB plus karttasi. Tarvitaan julkinen IPv4-osoite (pelkällä IPv6:lla palvelimet eivät toimi). Jaettu webhotelli ei pysty pyörittämään pelipalvelimia.",
+    "theGameUsesOneCore": "Peli käyttää yhtä ydintä, joten nopeampi ydin on parempi kuin useampi ydin. Botit kuluttavat prosessoria; botteja täynnä oleva palvelin tarvitsee isomman paketin. Jokainen pelaaja käyttää noin 25 KB/s. Levytilaa: noin 2 GB plus karttasi. Tarvitaan julkinen IPv4-osoite (pelkällä IPv6:lla palvelimet eivät toimi). Jaettu webhotelli ei pysty pyörittämään pelipalvelimia.",
     "portsUdpServersOnThis": "Portit (UDP): tällä tietokoneella tai kotikoneella olevat palvelimet käyttävät porttia 27016 ja siitä ylöspäin, koska omalla pelilläsi on 27015. Linux-palvelin (VPS) käyttää portteja 27015–27019, yksi kullekin palvelimelle, ja 27020:tä HLTV:lle."
   },
   "crashBadge": {
@@ -725,10 +725,10 @@
       "why": "Pelin palvelu on vanhemmasta Loner-Strikesta. Se päivitetään palvelimen seuraavassa käynnistyksessä."
     },
     "memory": {
-      "why": "Muisti on melkein lopussa, joten kone voi hidastua tai pysäyttää palvelimen. Apua on vähemmistä boteista tai palvelimista tällä koneella tai paketista, jossa on enemmän muistia."
+      "why": "Muisti on melkein lopussa, joten kone voi hidastua tai pysäyttää palvelimen. Auttaa, kun koneella on vähemmän botteja tai palvelimia, tai paketti, jossa on enemmän muistia."
     },
     "cpu": {
-      "why": "Kone on kuormitetumpi kuin sen prosessorit pysyvät perässä, minkä pelaajat tuntevat lagina. Apua on vähemmistä boteista tai palvelimista sillä tai paketista, jossa on enemmän prosessoritehoa."
+      "why": "Koneella on enemmän kuormaa kuin sen prosessorit ehtivät hoitaa, ja pelaajat huomaavat sen lagina. Auttaa, kun koneella on vähemmän botteja tai palvelimia, tai paketti, jossa on enemmän prosessoritehoa."
     },
     "logs": {
       "label": "Lokit kurissa",

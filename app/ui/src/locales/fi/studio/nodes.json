@@ -105,8 +105,8 @@
     },
     "event~player_spawned": {
       "title": "Pelaaja spawnasi",
-      "help": "Käynnistyy, kun pelaaja herää henkiin (joka kierros tai respawnissa).",
-      "more": "Käynnistyy aina, kun pelaaja herää henkiin: joka kierros ja solmun ”Respawnaa” jälkeen. Paikka varustuksille ja pelaajakohtaisille valmisteluille.",
+      "help": "Käynnistyy, kun pelaaja spawnaa (joka kierroksen alussa tai respawnissa).",
+      "more": "Käynnistyy aina, kun pelaaja spawnaa: joka kierroksella ja solmun ”Respawnaa” jälkeen. Tässä jaetaan varusteet ja tehdään pelaajakohtaiset valmistelut.",
       "example": "Solmu ”Pelaaja spawnasi” tulostaa antamansa arvot palvelimen konsoliin.",
       "out": {
         "then": {
@@ -294,7 +294,7 @@
     },
     "comp~on_zone_tick": {
       "title": "Alue vahingoitti pelaajaa",
-      "help": "Alueen ulkopuolella oleva pelaaja otti vahinkoa.",
+      "help": "Alueen ulkopuolella oleva pelaaja sai vahinkoa.",
       "example": "Solmu ”Alue vahingoitti pelaajaa” tulostaa antamansa arvot palvelimen konsoliin.",
       "out": {
         "then": {
@@ -420,7 +420,7 @@
     },
     "comp~on_barricade_damaged": {
       "title": "Barrikadi vaurioitui",
-      "help": "Barrikadiin osui (Terveys on se, mitä sillä on jäljellä).",
+      "help": "Barrikadiin osuttiin (Terveys kertoo, paljonko sillä on jäljellä).",
       "example": "Solmu ”Barrikadi vaurioitui” tulostaa antamansa arvot palvelimen konsoliin.",
       "out": {
         "then": {
@@ -496,7 +496,7 @@
     },
     "comp~on_meeting_end": {
       "title": "Kokous päättyi",
-      "help": "Kokous päättyi; Poistettu on ei kukaan, kun ketään ei äänestetty ulos.",
+      "help": "Kokous päättyi; Poistettu on tyhjä, jos ketään ei äänestetty ulos.",
       "example": "Solmu ”Kokous päättyi” tulostaa antamansa arvot palvelimen konsoliin.",
       "out": {
         "then": {
@@ -536,7 +536,7 @@
     },
     "cond~is_team": {
       "title": "Onko joukkueessa",
-      "help": "Tarkistaa, missä joukkueessa pelaaja on. Ei kukaan (tyhjä hyökkääjä) ei ole missään joukkueessa, joten se menee haaraan Epätosi.",
+      "help": "Tarkistaa, missä joukkueessa pelaaja on. Tyhjä pelaaja (esim. puuttuva hyökkääjä) ei ole missään joukkueessa, joten se menee haaraan Epätosi.",
       "example": "Kun pelaaja spawnaa, solmu ”Onko joukkueessa” suoritetaan.",
       "in": {
         "exec": {
@@ -629,14 +629,14 @@
         },
         "op": {
           "label": "On",
-          "help": "Valitse: > suurempi kuin, ≥ vähintään, < pienempi kuin, ≤ enintään, = yhtä suuri kuin, ≠ eri suuri kuin.",
+          "help": "Valitse: > suurempi kuin, ≥ vähintään, < pienempi kuin, ≤ enintään, = yhtä suuri kuin, ≠ erisuuri kuin.",
           "choices": {
             "gt": "> suurempi kuin",
             "ge": "≥ vähintään",
             "lt": "< pienempi kuin",
             "le": "≤ enintään",
             "eq": "= yhtä suuri kuin",
-            "ne": "≠ eri suuri kuin"
+            "ne": "≠ erisuuri kuin"
           }
         },
         "b": {
@@ -650,7 +650,7 @@
         "2": "Pienempi kuin (A < B)",
         "3": "Enintään (A ≤ B)",
         "4": "Yhtä suuri (A = B)",
-        "5": "Eri suuri (A ≠ B)"
+        "5": "Erisuuri (A ≠ B)"
       }
     },
     "logic~and_or": {
@@ -1496,7 +1496,7 @@
     },
     "comp~create": {
       "title": "Luo komponentti",
-      "help": "Luo komponentin entiteetin kohdalle (liittimeen Entiteetin kohdalla tuotu tai tämänniminen) avaimilla kuten radius=160 capture_secs=8. Jos paikka on tukossa (Unrealin Spawn Collision Handling): Spawnaa aina, ohita törmäykset (Unrealin Always Spawn: voi jäädä jumiin); Kokeile lähellä olevaa paikkaa, mutta spawnaa aina (Adjust If Possible But Always Spawn); Kokeile lähellä olevaa paikkaa, älä spawnaa, jos yhä tukossa (Adjust If Possible But Don't Spawn If Colliding); Älä spawnaa, jos tukossa (Do Not Spawn); tai Yritä uudelleen N sekunnin välein, enintään M kertaa (0: kunnes tila vapautuu). Lähellä tarkoittaa etäisyyden Maks. etäisyys sisällä; Siirretty kertoo, että sitä siirrettiin. Lähdöt: Sitten jatkaa heti; Spawnattu, kun se on olemassa, Epäonnistui, kun se luovuttaa (uudelleenyritys voi viivästää näitä); Entiteetti, Onnistui, Siirretty ja Epäonnistumisen syy (tukossa, entiteettipaikat loppu, raja täynnä, tiedosto puuttuu, yritykset loppu, virheellinen syöte) antavat kokeilla varasuunnitelmaa, kuten toista paikkaa. Sijainti: Entiteetin kohdalla (sen paikka, siirrettynä Paikallisella siirtymällä sen omaan eteen-, oikea- ja ylösuuntaan; se katsoo samaan suuntaan kuin entiteetti, jos Katso kuin entiteetti on päällä, käännettynä Kierron siirtymällä) tai Sijainnissa. Kierto (nyökkäys, kääntö, kallistus) asettaa suunnan suoraan (ei Nopeutta eikä Mittakaavaa: komponentti on alue).",
+      "help": "Luo komponentin entiteetin kohdalle (liittimeen Entiteetin kohdalla tuotu tai tämänniminen) avaimilla kuten radius=160 capture_secs=8. Jos paikka on tukossa (Unrealin Spawn Collision Handling): Spawnaa aina, ohita törmäykset (Unrealin Always Spawn: voi jäädä jumiin); Kokeile lähellä olevaa paikkaa, mutta spawnaa aina (Adjust If Possible But Always Spawn); Kokeile lähellä olevaa paikkaa, älä spawnaa, jos yhä tukossa (Adjust If Possible But Don't Spawn If Colliding); Älä spawnaa, jos tukossa (Do Not Spawn); tai Yritä uudelleen N sekunnin välein, enintään M kertaa (0: kunnes tila vapautuu). Lähellä tarkoittaa enintään Maks. etäisyyden päässä; Siirretty kertoo, että sitä siirrettiin. Lähdöt: Sitten jatkaa heti; Spawnattu, kun se on olemassa, Epäonnistui, kun se luovuttaa (uudelleenyritys voi viivästää näitä); Entiteetti, Onnistui, Siirretty ja Epäonnistumisen syy (tukossa, entiteettipaikat loppu, raja täynnä, tiedosto puuttuu, yritykset loppu, virheellinen syöte) antavat kokeilla varasuunnitelmaa, kuten toista paikkaa. Sijainti: Entiteetin kohdalla (sen paikka, siirrettynä Paikallisella siirtymällä sen omaan eteen-, oikea- ja ylösuuntaan; se katsoo samaan suuntaan kuin entiteetti, jos Katso kuin entiteetti on päällä, käännettynä Kierron siirtymällä) tai Sijainnissa. Kierto (nyökkäys, kääntö, kallistus) asettaa suunnan suoraan (ei Nopeutta eikä Mittakaavaa: komponentti on alue).",
       "risk": "Jokainen komponentti on entiteetti; poista ne, joita et enää tarvitse.",
       "example": "Kun kierros alkaa, solmu ”Luo komponentti” suoritetaan ja sen tulos tulostetaan.",
       "in": {
@@ -1579,7 +1579,7 @@
           }
         },
         "at": {
-          "label": "Entiteetin kohdalla, nimi",
+          "label": "Kohde-entiteetin nimi",
           "help": "Nimi, jolla kartta tai peli sen tuntee (kirjaimet, numerot, _ . -)."
         },
         "keys": {
@@ -1643,7 +1643,7 @@
       },
       "params": {
         "at": {
-          "label": "Keskipiste entiteetin kohdalla, nimi",
+          "label": "Keskipisteen entiteetin nimi",
           "help": "Nimi, jolla kartta tai peli sen tuntee (kirjaimet, numerot, _ . -)."
         },
         "radius": {
@@ -1680,7 +1680,7 @@
       },
       "params": {
         "at": {
-          "label": "Uusi keskipiste entiteetin kohdalla, nimi",
+          "label": "Uuden keskipisteen entiteetin nimi",
           "help": "Nimi, jolla kartta tai peli sen tuntee (kirjaimet, numerot, _ . -)."
         },
         "radius": {
@@ -2004,7 +2004,7 @@
     },
     "creature~spawn": {
       "title": "Spawnaa olento",
-      "help": "Luo tämäntyyppisen olennon entiteetin kohdalle (liittimeen Entiteetin kohdalla tuotu tai tämänniminen). Vaatii Loner-Strike-bottiaivot olentoineen (debuggeri kertoo, jos ei ole). Jos paikka on tukossa (Unrealin Spawn Collision Handling): Spawnaa aina, ohita törmäykset (Unrealin Always Spawn: voi jäädä jumiin); Kokeile lähellä olevaa paikkaa, mutta spawnaa aina (Adjust If Possible But Always Spawn); Kokeile lähellä olevaa paikkaa, älä spawnaa, jos yhä tukossa (Adjust If Possible But Don't Spawn If Colliding); Älä spawnaa, jos tukossa (Do Not Spawn); tai Yritä uudelleen N sekunnin välein, enintään M kertaa (0: kunnes tila vapautuu). Lähellä tarkoittaa etäisyyden Maks. etäisyys sisällä; Siirretty kertoo, että sitä siirrettiin. Lähdöt: Sitten jatkaa heti; Spawnattu, kun se on olemassa, Epäonnistui, kun se luovuttaa (uudelleenyritys voi viivästää näitä); Entiteetti, Onnistui, Siirretty ja Epäonnistumisen syy (tukossa, entiteettipaikat loppu, raja täynnä, tiedosto puuttuu, yritykset loppu, virheellinen syöte) antavat kokeilla varasuunnitelmaa, kuten toista paikkaa. Sijainti: Entiteetin kohdalla (sen paikka, siirrettynä Paikallisella siirtymällä sen omaan eteen-, oikea- ja ylösuuntaan; se katsoo samaan suuntaan kuin entiteetti, jos Katso kuin entiteetti on päällä, käännettynä Kierron siirtymällä) tai Sijainnissa. Kierto (nyökkäys, kääntö, kallistus) asettaa suunnan suoraan; Nopeus panee sen liikkeelle (paikallaan oleva putoaa ja liukuu); Mittakaava muuttaa mallien ja spritejen kokoa.",
+      "help": "Luo tämäntyyppisen olennon entiteetin kohdalle (liittimeen Entiteetin kohdalla tuotu tai tämänniminen). Vaatii Loner-Strike-bottiaivot olentoineen (debuggeri kertoo, jos ei ole). Jos paikka on tukossa (Unrealin Spawn Collision Handling): Spawnaa aina, ohita törmäykset (Unrealin Always Spawn: voi jäädä jumiin); Kokeile lähellä olevaa paikkaa, mutta spawnaa aina (Adjust If Possible But Always Spawn); Kokeile lähellä olevaa paikkaa, älä spawnaa, jos yhä tukossa (Adjust If Possible But Don't Spawn If Colliding); Älä spawnaa, jos tukossa (Do Not Spawn); tai Yritä uudelleen N sekunnin välein, enintään M kertaa (0: kunnes tila vapautuu). Lähellä tarkoittaa enintään Maks. etäisyyden päässä; Siirretty kertoo, että sitä siirrettiin. Lähdöt: Sitten jatkaa heti; Spawnattu, kun se on olemassa, Epäonnistui, kun se luovuttaa (uudelleenyritys voi viivästää näitä); Entiteetti, Onnistui, Siirretty ja Epäonnistumisen syy (tukossa, entiteettipaikat loppu, raja täynnä, tiedosto puuttuu, yritykset loppu, virheellinen syöte) antavat kokeilla varasuunnitelmaa, kuten toista paikkaa. Sijainti: Entiteetin kohdalla (sen paikka, siirrettynä Paikallisella siirtymällä sen omaan eteen-, oikea- ja ylösuuntaan; se katsoo samaan suuntaan kuin entiteetti, jos Katso kuin entiteetti on päällä, käännettynä Kierron siirtymällä) tai Sijainnissa. Kierto (nyökkäys, kääntö, kallistus) asettaa suunnan suoraan; Nopeus panee sen liikkeelle (paikallaan oleva putoaa ja liukuu); Mittakaava muuttaa mallien ja spritejen kokoa.",
       "example": "Kun kierros alkaa, solmu ”Spawnaa olento” suoritetaan ja sen tulos tulostetaan.",
       "in": {
         "exec": {
@@ -2082,7 +2082,7 @@
           "help": "Nimi, jolla kartta tai peli sen tuntee (kirjaimet, numerot, _ . -)."
         },
         "at": {
-          "label": "Entiteetin kohdalla, nimi",
+          "label": "Kohde-entiteetin nimi",
           "help": "Nimi, jolla kartta tai peli sen tuntee (kirjaimet, numerot, _ . -)."
         },
         "health": {
@@ -2138,7 +2138,7 @@
     },
     "event~player_hurt": {
       "title": "Pelaaja sai vahinkoa",
-      "help": "Käynnistyy, kun pelaaja ottaa vahinkoa, ja kertoo menetetyn terveyden (torjuttu vahinko ei lasketa). Osumakohta: mihin luoti tai puukko osui (muuten uhrin keskikohta); Suunta: mihin suuntaan osuma kulki (hyökkääjästä päin). Käytä uhriin tai hyökkääjään solmua ”Hae muunnos” nähdäksesi, missä he olivat.",
+      "help": "Käynnistyy, kun pelaaja saa vahinkoa, ja kertoo menetetyn terveyden (torjuttua vahinkoa ei lasketa). Osumakohta: mihin luoti tai puukko osui (muuten uhrin keskikohta); Suunta: mihin suuntaan osuma kulki (hyökkääjästä päin). Käytä uhriin tai hyökkääjään solmua ”Hae muunnos” nähdäksesi, missä he olivat.",
       "more": "Käynnistyy, kun vahinko on tehty, ja kertoo, mitä todella menetettiin: ei mitään, jos se torjuttiin, vähemmän, jos panssari otti osan. Jos haluat muuttaa vahinkoa ennen kuin se osuu, käytä solmua ”Pelaaja on saamassa vahinkoa”.",
       "cost": "Käynnistyy jokaisesta osumasta, tulitaistelussa usein monta kertaa sekunnissa. Pidä sen perässä tuleva kevyenä.",
       "example": "Solmu ”Pelaaja sai vahinkoa” tulostaa antamansa arvot palvelimen konsoliin.",
@@ -2227,7 +2227,7 @@
     },
     "event~chat_command": {
       "title": "Chat-komento",
-      "help": "Käynnistyy, kun pelaaja kirjoittaa chattiin /komento tai !komento (shop tarkoittaa /shop ja !shop); Argumentit on loput rivistä (\"/give 5\": 5).",
+      "help": "Käynnistyy, kun pelaaja kirjoittaa chattiin /komento tai !komento (shop tarkoittaa /shop ja !shop); Argumentit on loput rivistä (”/give 5”: 5).",
       "example": "Solmu ”Chat-komento” tulostaa antamansa arvot palvelimen konsoliin.",
       "out": {
         "then": {
@@ -2239,7 +2239,7 @@
         },
         "args": {
           "label": "Argumentit",
-          "help": "Mitä tahansa komennon perään kirjoitettiin: komennossa /give 5 teksti 5."
+          "help": "Kaikki, mitä komennon perään kirjoitettiin: komennossa /give 5 teksti 5."
         }
       },
       "params": {
@@ -2370,7 +2370,7 @@
     "flow~for_each_entity": {
       "title": "Jokaiselle entiteetille",
       "help": "Suorittaa haaran Joka kerta kerran jokaiselle tietyntyyppiselle tai -nimiselle entiteetille (enintään 512) ja sitten haaran Sitten. Tyypin tai nimen voi tuoda johdolla; Vain nämä käy sen sijaan läpi entiteettilistan. Keskeytä lopettaa aikaisin. Omille listoillesi käytä solmua ”Taulukot > Jokaiselle”.",
-      "cost": "Hakee koko kartan joka suorituskerralla. Kierroksen alussa se on ok; nopeassa solmussa ”Toista” se voi hidastaa palvelinta.",
+      "cost": "Käy läpi koko kartan joka suorituskerralla. Kierroksen alussa se on ok; nopeassa solmussa ”Toista” se voi hidastaa palvelinta.",
       "example": "Kun kierros alkaa, solmu ”Jokaiselle entiteetille” suoritetaan ja sen tulos tulostetaan.",
       "in": {
         "exec": {
@@ -3148,8 +3148,8 @@
             "mp_autoteambalance": "Joukkueiden tasaus (1 päällä)",
             "mp_limitteams": "Suurin pelaajaero toiseen joukkueeseen (0 mikä tahansa)",
             "mp_give_player_c4": "Pommi terroristeille (1 päällä)",
-            "ls_down_finish": "Viholliset voivat viimeistellä kaadetut pelaajat (1 päällä; komponentit)",
-            "ls_down_hp": "Kaadetun pelaajan terveys, kun hänet voi viimeistellä (komponentit)"
+            "ls_down_finish": "Viholliset voivat lopettaa kaadetut pelaajat (1 päällä; komponentit)",
+            "ls_down_hp": "Kaadetun pelaajan terveys, kun hänet voi lopettaa (komponentit)"
           }
         },
         "value": {
@@ -3181,7 +3181,7 @@
     },
     "up~mod": {
       "title": "Aseta pelaajan kerroin",
-      "help": "Kertoo jonkin pelaajan ominaisuuden, kunnes hän kuolee: maksimiterveys, nopeus, lataus- tai asevaihtoaika (0,6 = 40 % nopeampi), vahinko, elvytysaika, tulinopeus (1,25 = 25 % nopeampi). Perkit kertovat lisäksi päälle.",
+      "help": "Kertoo jonkin pelaajan ominaisuuden, kunnes hän kuolee: maksimiterveys, nopeus, lataus- tai asevaihtoaika (0,6 = 40 % nopeampi), vahinko, elvytysaika, tulinopeus (1,25 = 25 % nopeampi). Perkkien kertoimet tulevat tämän päälle.",
       "example": "Kun pelaaja spawnaa, solmu ”Aseta pelaajan kerroin” suoritetaan.",
       "in": {
         "exec": {
@@ -3558,7 +3558,7 @@
     },
     "up~on_creature_hurt": {
       "title": "Olento sai vahinkoa",
-      "help": "Olento otti vahinkoa (Headshot, kun osuma tuli päähän). Osumakohta: mihin luoti tai puukko osui (muuten sen keskikohta); Suunta: mihin suuntaan osuma kulki. Käytä olentoon solmua ”Hae entiteetin muunnos” tai hyökkääjään solmua ”Hae muunnos” nähdäksesi, missä he olivat.",
+      "help": "Olento sai vahinkoa (Headshot, kun osuma tuli päähän). Osumakohta: mihin luoti tai puukko osui (muuten sen keskikohta); Suunta: mihin suuntaan osuma kulki. Käytä olentoon solmua ”Hae entiteetin muunnos” tai hyökkääjään solmua ”Hae muunnos” nähdäksesi, missä he olivat.",
       "example": "Solmu ”Olento sai vahinkoa” tulostaa antamansa arvot palvelimen konsoliin.",
       "out": {
         "then": {
@@ -3592,7 +3592,7 @@
     },
     "kd~enable": {
       "title": "Kaatuminen päälle",
-      "help": "Päällä: osuma, joka tappaisi pelaajan (tietystä joukkueesta tai kenet tahansa), kaataa hänet sen sijaan maahan: hän ryömii ja vuotaa kuiviin muutamassa sekunnissa; joukkuetoveri (ryhmissä ryhmätoveri), joka pitää USE-näppäintä pohjassa 4 s, nostaa hänet ylös 50 terveydellä. Pois: uusia ei kaadu.",
+      "help": "Päällä: osuma, joka tappaisi pelaajan (tietystä joukkueesta tai kenet tahansa), kaataa hänet sen sijaan maahan: hän ryömii ja vuotaa kuiviin muutamassa sekunnissa; joukkuetoveri (ryhmissä ryhmätoveri), joka pitää USE-näppäintä pohjassa 4 s, nostaa hänet ylös 50 terveydellä. Pois: kukaan uusi ei enää kaadu.",
       "example": "Kun kierros alkaa, solmu ”Kaatuminen päälle” suoritetaan.",
       "in": {
         "exec": {
@@ -3683,7 +3683,7 @@
     },
     "kd~revive": {
       "title": "Nosta ylös",
-      "help": "Nostaa kaadetun pelaajan ylös (johdolla tuodun pelaajan toimesta tai ilman ketään).",
+      "help": "Nostaa kaadetun pelaajan ylös (nostajana johdolla tuotu pelaaja tai ei kukaan).",
       "example": "Kun pelaaja spawnaa, solmu ”Nosta ylös” suoritetaan.",
       "in": {
         "exec": {
@@ -3694,8 +3694,8 @@
           "help": "Pelaaja. Tarvitsee johdon."
         },
         "by": {
-          "label": "Tekijä",
-          "help": "Tekijä: pelaaja. Valinnainen."
+          "label": "Nostaja",
+          "help": "Nostaja: pelaaja. Valinnainen."
         }
       },
       "out": {
@@ -3717,14 +3717,14 @@
           "help": "Pelaaja."
         },
         "attacker": {
-          "label": "Tekijä",
-          "help": "Tekijä: entiteetti (kartan objekti)."
+          "label": "Kaataja",
+          "help": "Kaataja: entiteetti (kartan objekti)."
         }
       }
     },
     "kd~on_up": {
       "title": "Pelaaja nousi ylös",
-      "help": "Kaadettu pelaaja on taas jaloillaan (Tekijä: kuka auttoi; pelaaja itse pikaelvytyksessä; ei kukaan, jos tila teki sen).",
+      "help": "Kaadettu pelaaja on taas jaloillaan (Nostaja: kuka auttoi; pelaaja itse pikaelvytyksessä; ei kukaan, jos tila teki sen).",
       "example": "Solmu ”Pelaaja nousi ylös” tulostaa antamansa arvot palvelimen konsoliin.",
       "out": {
         "then": {
@@ -3735,8 +3735,8 @@
           "help": "Pelaaja."
         },
         "by": {
-          "label": "Tekijä",
-          "help": "Tekijä: pelaaja."
+          "label": "Nostaja",
+          "help": "Nostaja: pelaaja."
         }
       }
     },
@@ -4118,9 +4118,9 @@
       }
     },
     "npc~look_at": {
-      "title": "NPC katsoo kohti",
+      "title": "NPC: katso kohti",
       "help": "Kääntää NPC:n kohti pelaajaa tai entiteettiä.",
-      "example": "Kun kierros alkaa, solmu ”NPC katsoo kohti” suoritetaan.",
+      "example": "Kun kierros alkaa, solmu ”NPC: katso kohti” suoritetaan.",
       "in": {
         "exec": {
           "help": "Suorittaa tämän solmun."
@@ -4142,7 +4142,7 @@
     },
     "npc~spawn": {
       "title": "Spawnaa NPC",
-      "help": "Luo NPC:n entiteetin kohdalle (liittimeen Entiteetin kohdalla tuotu), pisteeseen tai tämännimisen entiteetin kohdalle. Sen malli ladataan kartan mukana (models/...mdl). Jos paikka on tukossa (Unrealin Spawn Collision Handling): Spawnaa aina, ohita törmäykset (Unrealin Always Spawn: voi jäädä jumiin); Kokeile lähellä olevaa paikkaa, mutta spawnaa aina (Adjust If Possible But Always Spawn); Kokeile lähellä olevaa paikkaa, älä spawnaa, jos yhä tukossa (Adjust If Possible But Don't Spawn If Colliding); Älä spawnaa, jos tukossa (Do Not Spawn); tai Yritä uudelleen N sekunnin välein, enintään M kertaa (0: kunnes tila vapautuu). Lähellä tarkoittaa etäisyyden Maks. etäisyys sisällä; Siirretty kertoo, että sitä siirrettiin. Lähdöt: Sitten jatkaa heti; Spawnattu, kun se on olemassa, Epäonnistui, kun se luovuttaa (uudelleenyritys voi viivästää näitä); Entiteetti, Onnistui, Siirretty ja Epäonnistumisen syy (tukossa, entiteettipaikat loppu, raja täynnä, tiedosto puuttuu, yritykset loppu, virheellinen syöte) antavat kokeilla varasuunnitelmaa, kuten toista paikkaa. Sijainti: Entiteetin kohdalla (sen paikka, siirrettynä Paikallisella siirtymällä sen omaan eteen-, oikea- ja ylösuuntaan; se katsoo samaan suuntaan kuin entiteetti, jos Katso kuin entiteetti on päällä, käännettynä Kierron siirtymällä) tai Sijainnissa. Kierto (nyökkäys, kääntö, kallistus) asettaa suunnan suoraan; Nopeus panee sen liikkeelle (paikallaan oleva putoaa ja liukuu); Mittakaava muuttaa mallien ja spritejen kokoa.",
+      "help": "Luo NPC:n entiteetin kohdalle (liittimeen Entiteetin kohdalla tuotu), pisteeseen tai tämännimisen entiteetin kohdalle. Sen malli ladataan kartan mukana (models/...mdl). Jos paikka on tukossa (Unrealin Spawn Collision Handling): Spawnaa aina, ohita törmäykset (Unrealin Always Spawn: voi jäädä jumiin); Kokeile lähellä olevaa paikkaa, mutta spawnaa aina (Adjust If Possible But Always Spawn); Kokeile lähellä olevaa paikkaa, älä spawnaa, jos yhä tukossa (Adjust If Possible But Don't Spawn If Colliding); Älä spawnaa, jos tukossa (Do Not Spawn); tai Yritä uudelleen N sekunnin välein, enintään M kertaa (0: kunnes tila vapautuu). Lähellä tarkoittaa enintään Maks. etäisyyden päässä; Siirretty kertoo, että sitä siirrettiin. Lähdöt: Sitten jatkaa heti; Spawnattu, kun se on olemassa, Epäonnistui, kun se luovuttaa (uudelleenyritys voi viivästää näitä); Entiteetti, Onnistui, Siirretty ja Epäonnistumisen syy (tukossa, entiteettipaikat loppu, raja täynnä, tiedosto puuttuu, yritykset loppu, virheellinen syöte) antavat kokeilla varasuunnitelmaa, kuten toista paikkaa. Sijainti: Entiteetin kohdalla (sen paikka, siirrettynä Paikallisella siirtymällä sen omaan eteen-, oikea- ja ylösuuntaan; se katsoo samaan suuntaan kuin entiteetti, jos Katso kuin entiteetti on päällä, käännettynä Kierron siirtymällä) tai Sijainnissa. Kierto (nyökkäys, kääntö, kallistus) asettaa suunnan suoraan; Nopeus panee sen liikkeelle (paikallaan oleva putoaa ja liukuu); Mittakaava muuttaa mallien ja spritejen kokoa.",
       "example": "Kun kierros alkaa, solmu ”Spawnaa NPC” suoritetaan ja sen tulos tulostetaan.",
       "in": {
         "exec": {
@@ -4274,7 +4274,7 @@
     },
     "npc~spawn_use": {
       "title": "Spawnaa käytettävä objekti",
-      "help": "Luo käytettävän objektin entiteetin kohdalle (liittimeen Entiteetin kohdalla tuotu), pisteeseen tai tämännimisen entiteetin kohdalle: malli, jota pelaajat käyttävät (E), ja kehote, kun sitä katsotaan. Kerran: käytettävissä kerran kierroksessa. Jos paikka on tukossa (Unrealin Spawn Collision Handling): Spawnaa aina, ohita törmäykset (Unrealin Always Spawn: voi jäädä jumiin); Kokeile lähellä olevaa paikkaa, mutta spawnaa aina (Adjust If Possible But Always Spawn); Kokeile lähellä olevaa paikkaa, älä spawnaa, jos yhä tukossa (Adjust If Possible But Don't Spawn If Colliding); Älä spawnaa, jos tukossa (Do Not Spawn); tai Yritä uudelleen N sekunnin välein, enintään M kertaa (0: kunnes tila vapautuu). Lähellä tarkoittaa etäisyyden Maks. etäisyys sisällä; Siirretty kertoo, että sitä siirrettiin. Lähdöt: Sitten jatkaa heti; Spawnattu, kun se on olemassa, Epäonnistui, kun se luovuttaa (uudelleenyritys voi viivästää näitä); Entiteetti, Onnistui, Siirretty ja Epäonnistumisen syy (tukossa, entiteettipaikat loppu, raja täynnä, tiedosto puuttuu, yritykset loppu, virheellinen syöte) antavat kokeilla varasuunnitelmaa, kuten toista paikkaa. Sijainti: Entiteetin kohdalla (sen paikka, siirrettynä Paikallisella siirtymällä sen omaan eteen-, oikea- ja ylösuuntaan; se katsoo samaan suuntaan kuin entiteetti, jos Katso kuin entiteetti on päällä, käännettynä Kierron siirtymällä) tai Sijainnissa. Kierto (nyökkäys, kääntö, kallistus) asettaa suunnan suoraan; Nopeus panee sen liikkeelle (paikallaan oleva putoaa ja liukuu); Mittakaava muuttaa mallien ja spritejen kokoa.",
+      "help": "Luo käytettävän objektin entiteetin kohdalle (liittimeen Entiteetin kohdalla tuotu), pisteeseen tai tämännimisen entiteetin kohdalle: malli, jota pelaajat käyttävät (E), ja kehote, kun sitä katsotaan. Kerran: käytettävissä kerran kierroksessa. Jos paikka on tukossa (Unrealin Spawn Collision Handling): Spawnaa aina, ohita törmäykset (Unrealin Always Spawn: voi jäädä jumiin); Kokeile lähellä olevaa paikkaa, mutta spawnaa aina (Adjust If Possible But Always Spawn); Kokeile lähellä olevaa paikkaa, älä spawnaa, jos yhä tukossa (Adjust If Possible But Don't Spawn If Colliding); Älä spawnaa, jos tukossa (Do Not Spawn); tai Yritä uudelleen N sekunnin välein, enintään M kertaa (0: kunnes tila vapautuu). Lähellä tarkoittaa enintään Maks. etäisyyden päässä; Siirretty kertoo, että sitä siirrettiin. Lähdöt: Sitten jatkaa heti; Spawnattu, kun se on olemassa, Epäonnistui, kun se luovuttaa (uudelleenyritys voi viivästää näitä); Entiteetti, Onnistui, Siirretty ja Epäonnistumisen syy (tukossa, entiteettipaikat loppu, raja täynnä, tiedosto puuttuu, yritykset loppu, virheellinen syöte) antavat kokeilla varasuunnitelmaa, kuten toista paikkaa. Sijainti: Entiteetin kohdalla (sen paikka, siirrettynä Paikallisella siirtymällä sen omaan eteen-, oikea- ja ylösuuntaan; se katsoo samaan suuntaan kuin entiteetti, jos Katso kuin entiteetti on päällä, käännettynä Kierron siirtymällä) tai Sijainnissa. Kierto (nyökkäys, kääntö, kallistus) asettaa suunnan suoraan; Nopeus panee sen liikkeelle (paikallaan oleva putoaa ja liukuu); Mittakaava muuttaa mallien ja spritejen kokoa.",
       "example": "Kun kierros alkaa, solmu ”Spawnaa käytettävä objekti” suoritetaan ja sen tulos tulostetaan.",
       "in": {
         "exec": {
@@ -4402,7 +4402,7 @@
     },
     "proj~spawn": {
       "title": "Spawnaa ammus",
-      "help": "Ampuu mallin tai spriten (ladataan kartan mukana). Mistä: Sijainnissa, muuten Entiteetin kohdalla (pelaajan silmät) siirrettynä Paikallisella siirtymällä sen omaan eteen-, oikea- ja ylösuuntaan (16 eteenpäin, jos siihen ei ole tuotu mitään), muuten omistajan silmät. Mihin suuntaan: Suunta, muuten Kierto, muuten suunta, johon entiteetti (tai omistaja) katsoo, kun Katso kuin entiteetti on päällä, käännettynä Kierron siirtymällä; johdolla tuotu Nopeus asettaa liikkeen suoraan. Painovoima 0 lentää suoraan; 1 putoaa kuin kranaatti. Kimpoamiset: seinistä ennen pysähtymistä. Vahinko: siihen, mihin osuu, tai kaikkeen Säteen sisällä (kauempana vähemmän Vaimenemisen kanssa). Tapot lasketaan omistajalle. Osuessa suoritetaan myöhemmin vain tälle ammukselle, sen kanssa, mihin se osui (myös jokaisessa kimpoamisessa); Vanhentuessa, kun sen aika loppuu. Enintään 64 lentää kerralla; uusi kierros tyhjentää ne. Jos paikka on tukossa (Unrealin Spawn Collision Handling): Spawnaa aina, ohita törmäykset (Unrealin Always Spawn: voi jäädä jumiin); Kokeile lähellä olevaa paikkaa, mutta spawnaa aina (Adjust If Possible But Always Spawn); Kokeile lähellä olevaa paikkaa, älä spawnaa, jos yhä tukossa (Adjust If Possible But Don't Spawn If Colliding); Älä spawnaa, jos tukossa (Do Not Spawn); tai Yritä uudelleen N sekunnin välein, enintään M kertaa (0: kunnes tila vapautuu). Lähellä tarkoittaa etäisyyden Maks. etäisyys sisällä; Siirretty kertoo, että sitä siirrettiin. Lähdöt: Sitten jatkaa heti; Spawnattu, kun se on olemassa, Epäonnistui, kun se luovuttaa (uudelleenyritys voi viivästää näitä); Entiteetti, Onnistui, Siirretty ja Epäonnistumisen syy (tukossa, entiteettipaikat loppu, raja täynnä, tiedosto puuttuu, yritykset loppu, virheellinen syöte) antavat kokeilla varasuunnitelmaa, kuten toista paikkaa.",
+      "help": "Ampuu mallin tai spriten (ladataan kartan mukana). Mistä: Sijainnissa, muuten Entiteetin kohdalla (pelaajan silmät) siirrettynä Paikallisella siirtymällä sen omaan eteen-, oikea- ja ylösuuntaan (16 eteenpäin, jos siihen ei ole tuotu mitään), muuten omistajan silmät. Mihin suuntaan: Suunta, muuten Kierto, muuten suunta, johon entiteetti (tai omistaja) katsoo, kun Katso kuin entiteetti on päällä, käännettynä Kierron siirtymällä; johdolla tuotu Nopeus asettaa liikkeen suoraan. Painovoima 0 lentää suoraan; 1 putoaa kuin kranaatti. Kimpoamiset: seinistä ennen pysähtymistä. Vahinko: siihen, mihin osuu, tai kaikkeen Säteen sisällä (kauempana vähemmän Vaimenemisen kanssa). Tapot lasketaan omistajalle. Osuessa suoritetaan myöhemmin vain tälle ammukselle, sen kanssa, mihin se osui (myös jokaisessa kimpoamisessa); Vanhentuessa, kun sen aika loppuu. Enintään 64 lentää kerralla; uusi kierros tyhjentää ne. Jos paikka on tukossa (Unrealin Spawn Collision Handling): Spawnaa aina, ohita törmäykset (Unrealin Always Spawn: voi jäädä jumiin); Kokeile lähellä olevaa paikkaa, mutta spawnaa aina (Adjust If Possible But Always Spawn); Kokeile lähellä olevaa paikkaa, älä spawnaa, jos yhä tukossa (Adjust If Possible But Don't Spawn If Colliding); Älä spawnaa, jos tukossa (Do Not Spawn); tai Yritä uudelleen N sekunnin välein, enintään M kertaa (0: kunnes tila vapautuu). Lähellä tarkoittaa enintään Maks. etäisyyden päässä; Siirretty kertoo, että sitä siirrettiin. Lähdöt: Sitten jatkaa heti; Spawnattu, kun se on olemassa, Epäonnistui, kun se luovuttaa (uudelleenyritys voi viivästää näitä); Entiteetti, Onnistui, Siirretty ja Epäonnistumisen syy (tukossa, entiteettipaikat loppu, raja täynnä, tiedosto puuttuu, yritykset loppu, virheellinen syöte) antavat kokeilla varasuunnitelmaa, kuten toista paikkaa.",
       "example": "Kun kierros alkaa, solmu ”Spawnaa ammus” suoritetaan ja sen tulos tulostetaan.",
       "in": {
         "exec": {
@@ -4482,12 +4482,12 @@
           "help": "Osuman normaali: sijainti tai suunta (X, Y, Z)."
         },
         "hit_player": {
-          "label": "Osuttu pelaaja",
-          "help": "Osuttu pelaaja: pelaaja."
+          "label": "Osuman saanut pelaaja",
+          "help": "Osuman saanut pelaaja: pelaaja."
         },
         "hit_ent": {
-          "label": "Osuttu entiteetti",
-          "help": "Osuttu entiteetti: entiteetti (kartan objekti)."
+          "label": "Osuman saanut entiteetti",
+          "help": "Osuman saanut entiteetti: entiteetti (kartan objekti)."
         },
         "hit_world": {
           "label": "Osui maailmaan",
@@ -4629,8 +4629,8 @@
           "help": "Normaali: sijainti tai suunta (X, Y, Z)."
         },
         "hit": {
-          "label": "Osuttu",
-          "help": "Osuttu: entiteetti (kartan objekti)."
+          "label": "Kohde",
+          "help": "Kohde: entiteetti (kartan objekti)."
         },
         "world": {
           "label": "Maailma",
@@ -5630,7 +5630,7 @@
     },
     "game~run_command": {
       "title": "Suorita palvelinkomento",
-      "help": "Suorittaa palvelimen konsolikomennon, kuten sv_gravity 400 tai mp_restartgame 1. Salasanoihin, tiedostoihin tai plugineihin koskevat ja palvelimen sulkevat komennot torjutaan, ja vain yksi komento kerrallaan (ei ; ). Sitä käyttävissä yhteisön tiloissa näkyy ”Suorittaa palvelinkomentoja”.",
+      "help": "Suorittaa palvelimen konsolikomennon, kuten sv_gravity 400 tai mp_restartgame 1. Salasanoja, tiedostoja tai plugineja koskevat ja palvelimen sulkevat komennot torjutaan, ja vain yksi komento kerrallaan (ei ; ). Sitä käyttävissä yhteisön tiloissa näkyy ”Suorittaa palvelinkomentoja”.",
       "risk": "Vain pelattavuusasetukset ja lyhyt lista turvallisia komentoja sallitaan; kaikki muu torjutaan ja Suoritettu on Ei. Yhteisön tilassa, jossa tämä on, näkyy ”Suorittaa palvelinkomentoja”.",
       "example": "Kun kierros alkaa, solmu ”Suorita palvelinkomento” suoritetaan ja sen tulos tulostetaan.",
       "in": {
@@ -5916,9 +5916,9 @@
       }
     },
     "world~set_friendly_fire": {
-      "title": "Aseta Friendly fire",
+      "title": "Aseta friendly fire",
       "help": "Antaa joukkuetovereiden vahingoittaa toisiaan (päällä) tai ei (pois). (mp_friendlyfire)",
-      "example": "Kun kierros alkaa, solmu ”Aseta Friendly fire” suoritetaan.",
+      "example": "Kun kierros alkaa, solmu ”Aseta friendly fire” suoritetaan.",
       "in": {
         "exec": {
           "help": "Suorittaa tämän solmun."
@@ -6060,9 +6060,9 @@
       }
     },
     "world~set_c4_timer": {
-      "title": "Aseta c4-ajastin",
+      "title": "Aseta C4-ajastin",
       "help": "Asettaa, montako sekuntia asetetun pommin räjähtämiseen kestää. (mp_c4timer)",
-      "example": "Kun kierros alkaa, solmu ”Aseta c4-ajastin” suoritetaan.",
+      "example": "Kun kierros alkaa, solmu ”Aseta C4-ajastin” suoritetaan.",
       "in": {
         "exec": {
           "help": "Suorittaa tämän solmun."
@@ -6168,9 +6168,9 @@
       }
     },
     "world~set_alltalk": {
-      "title": "Aseta Alltalk",
+      "title": "Aseta alltalk",
       "help": "Antaa kaikkien kuulla kaikkien äänen (päällä) tai vain oman joukkueen (pois). (sv_alltalk)",
-      "example": "Kun kierros alkaa, solmu ”Aseta Alltalk” suoritetaan.",
+      "example": "Kun kierros alkaa, solmu ”Aseta alltalk” suoritetaan.",
       "in": {
         "exec": {
           "help": "Suorittaa tämän solmun."
@@ -6205,7 +6205,7 @@
     },
     "world~set_time_limit": {
       "title": "Aseta aikaraja",
-      "help": "Asettaa, montako minuuttia ennen kartan vaihtumista (0: ei rajaa). (mp_timelimit)",
+      "help": "Asettaa, montako minuuttia pelataan ennen kartan vaihtumista (0: ei rajaa). (mp_timelimit)",
       "example": "Kun kierros alkaa, solmu ”Aseta aikaraja” suoritetaan.",
       "in": {
         "exec": {
@@ -6277,7 +6277,7 @@
     },
     "world~set_frag_limit": {
       "title": "Aseta frägiraja",
-      "help": "Asettaa, montako tappoa ennen kartan vaihtumista (0: ei rajaa). (mp_fraglimit)",
+      "help": "Asettaa, montako tappoa tarvitaan ennen kartan vaihtumista (0: ei rajaa). (mp_fraglimit)",
       "example": "Kun kierros alkaa, solmu ”Aseta frägiraja” suoritetaan.",
       "in": {
         "exec": {
@@ -6496,7 +6496,7 @@
     },
     "player~is_spectator": {
       "title": "Onko katsoja",
-      "help": "Katsooko pelaaja (ei missään joukkueessa)?",
+      "help": "Onko pelaaja katsojana (ei missään joukkueessa)?",
       "example": "Kun pelaaja spawnaa, solmun ”Onko katsoja” arvo luetaan ja tulostetaan palvelimen konsoliin.",
       "in": {
         "player": {
@@ -6893,9 +6893,9 @@
       }
     },
     "player~godmode": {
-      "title": "Kuolemattomuus",
+      "title": "God mode",
       "help": "Mikään ei satuta pelaajaa (tai takaisin normaaliksi).",
-      "example": "Kun pelaaja spawnaa, solmu ”Kuolemattomuus” suoritetaan.",
+      "example": "Kun pelaaja spawnaa, solmu ”God mode” suoritetaan.",
       "in": {
         "exec": {
           "help": "Suorittaa tämän solmun."
@@ -7398,7 +7398,7 @@
     "ent~find_all": {
       "title": "Etsi entiteetit",
       "help": "Kaikki tietyn luokan tai nimen entiteetit taulukkona (enintään 512). Käy läpi koko kartan: tallenna tulos muuttujaan silmukassa hakemisen sijaan.",
-      "cost": "Hakee koko kartan. Etsi kerran (kierroksen alussa) ja pidä lista muuttujassa sen sijaan, että etsisit yhä uudelleen.",
+      "cost": "Käy läpi koko kartan. Etsi kerran (kierroksen alussa) ja pidä lista muuttujassa sen sijaan, että etsisit yhä uudelleen.",
       "out": {
         "out": {
           "label": "Entiteetit",
@@ -7407,7 +7407,7 @@
       },
       "params": {
         "by": {
-          "label": "Tekijä",
+          "label": "Hakuperuste",
           "help": "Valitse: luokka, nimi.",
           "choices": {
             "class": "Luokka",
@@ -7422,7 +7422,7 @@
     },
     "ent~spawn_prop": {
       "title": "Spawnaa propsi",
-      "help": "Malli (models/...mdl, ladataan kartan mukana) entiteetin paikalle; kiinteä tai ei. Jos paikka on tukossa (Unrealin Spawn Collision Handling): Spawnaa aina, ohita törmäykset (Unrealin Always Spawn: voi jäädä jumiin); Kokeile lähellä olevaa paikkaa, mutta spawnaa aina (Adjust If Possible But Always Spawn); Kokeile lähellä olevaa paikkaa, älä spawnaa, jos yhä tukossa (Adjust If Possible But Don't Spawn If Colliding); Älä spawnaa, jos tukossa (Do Not Spawn); tai Yritä uudelleen N sekunnin välein, enintään M kertaa (0: kunnes tila vapautuu). Lähellä tarkoittaa etäisyyden Maks. etäisyys sisällä; Siirretty kertoo, että sitä siirrettiin. Lähdöt: Sitten jatkaa heti; Spawnattu, kun se on olemassa, Epäonnistui, kun se luovuttaa (uudelleenyritys voi viivästää näitä); Entiteetti, Onnistui, Siirretty ja Epäonnistumisen syy (tukossa, entiteettipaikat loppu, raja täynnä, tiedosto puuttuu, yritykset loppu, virheellinen syöte) antavat kokeilla varasuunnitelmaa, kuten toista paikkaa. Sijainti: Entiteetin kohdalla (sen paikka, siirrettynä Paikallisella siirtymällä sen omaan eteen-, oikea- ja ylösuuntaan; se katsoo samaan suuntaan kuin entiteetti, jos Katso kuin entiteetti on päällä, käännettynä Kierron siirtymällä) tai Sijainnissa. Kierto (nyökkäys, kääntö, kallistus) asettaa suunnan suoraan; Nopeus panee sen liikkeelle (paikallaan oleva putoaa ja liukuu); Mittakaava muuttaa mallien ja spritejen kokoa. Törmäys: Kuten Kiinteä sanoo (32 yksikön laatikko), Ei mitään (läpikäveltävä), Laatikko, vain pelaajat tai Laatikko, pelaajat ja luodit: mallin oman kokoinen laatikko. Pelin aikana molemmat laatikot pysäyttävät myös luodit (pelimoottorissa ei ole entiteetille vain pelaajat pysäyttävää kiinteyttä; karttaeditorissa vain pelaajat on näkymätön CLIP-brush).",
+      "help": "Malli (models/...mdl, ladataan kartan mukana) entiteetin paikalle; kiinteä tai ei. Jos paikka on tukossa (Unrealin Spawn Collision Handling): Spawnaa aina, ohita törmäykset (Unrealin Always Spawn: voi jäädä jumiin); Kokeile lähellä olevaa paikkaa, mutta spawnaa aina (Adjust If Possible But Always Spawn); Kokeile lähellä olevaa paikkaa, älä spawnaa, jos yhä tukossa (Adjust If Possible But Don't Spawn If Colliding); Älä spawnaa, jos tukossa (Do Not Spawn); tai Yritä uudelleen N sekunnin välein, enintään M kertaa (0: kunnes tila vapautuu). Lähellä tarkoittaa enintään Maks. etäisyyden päässä; Siirretty kertoo, että sitä siirrettiin. Lähdöt: Sitten jatkaa heti; Spawnattu, kun se on olemassa, Epäonnistui, kun se luovuttaa (uudelleenyritys voi viivästää näitä); Entiteetti, Onnistui, Siirretty ja Epäonnistumisen syy (tukossa, entiteettipaikat loppu, raja täynnä, tiedosto puuttuu, yritykset loppu, virheellinen syöte) antavat kokeilla varasuunnitelmaa, kuten toista paikkaa. Sijainti: Entiteetin kohdalla (sen paikka, siirrettynä Paikallisella siirtymällä sen omaan eteen-, oikea- ja ylösuuntaan; se katsoo samaan suuntaan kuin entiteetti, jos Katso kuin entiteetti on päällä, käännettynä Kierron siirtymällä) tai Sijainnissa. Kierto (nyökkäys, kääntö, kallistus) asettaa suunnan suoraan; Nopeus panee sen liikkeelle (paikallaan oleva putoaa ja liukuu); Mittakaava muuttaa mallien ja spritejen kokoa. Törmäys: Kuten Kiinteä sanoo (32 yksikön laatikko), Ei mitään (läpikäveltävä), Laatikko, vain pelaajat tai Laatikko, pelaajat ja luodit: mallin oman kokoinen laatikko. Pelin aikana molemmat laatikot pysäyttävät myös luodit (pelimoottorissa ei ole entiteetille vain pelaajat pysäyttävää kiinteyttä; karttaeditorissa vain pelaajat on näkymätön CLIP-brush).",
       "more": "Asettaa mallin maailmaan entiteetin paikalle. Malli ladataan kartan latautuessa, joten sen on oltava tiedosto, joka palvelimella ja pelaajilla on.",
       "risk": "Jokainen propsi on entiteetti; pelissä on raja (noin 900). Poista propsit, joita et enää tarvitse.",
       "example": "Kun kierros alkaa, solmu ”Spawnaa propsi” suoritetaan ja sen tulos tulostetaan.",
@@ -8781,7 +8781,7 @@
     },
     "event~weapon_fired": {
       "title": "Ase laukaistu",
-      "help": "Käynnistyy, kun pelaaja ampuu (enintään 10 kertaa sekunnissa pelaajaa kohden). Tiheä: pidä suoritusvirta lyhyenä.",
+      "help": "Käynnistyy, kun pelaaja ampuu (enintään 10 kertaa sekunnissa pelaajaa kohden). Käynnistyy usein, joten pidä suoritusvirta lyhyenä.",
       "cost": "Käynnistyy jokaisesta laukauksesta (enintään kymmenen kertaa sekunnissa pelaajaa kohden). Pidä sen perässä tuleva kevyenä, tai kiireinen palvelin hidastuu.",
       "example": "Solmu ”Ase laukaistu” tulostaa antamansa arvot palvelimen konsoliin.",
       "out": {
@@ -8846,7 +8846,7 @@
     },
     "bots~phase": {
       "title": "Botit: vaihe",
-      "help": "Kertoo boteille, mikä pelin vaihe on menossa: Saalistus (kukaan ei ole vihollinen: ne varustautuvat ja pysyvät erillään), Taistelu tai takaisin normaaliin. Luonteen vaikutus: 0 ne tottelevat tarkalleen; 50 tavalliseen tapaan; 100 jokaisen botin luonne ja taito ratkaisevat (varovainen voi kieltäytyä riskialttiista tehtävästä, hidas aloittaa myöhemmin).",
+      "help": "Kertoo boteille, mikä pelin vaihe on menossa: Lootaus (kukaan ei ole vihollinen: ne varustautuvat ja pysyvät erillään), Taistelu tai takaisin normaaliin. Luonteen vaikutus: 0 ne tottelevat tarkalleen; 50 tavalliseen tapaan; 100 jokaisen botin luonne ja taito ratkaisevat (varovainen voi kieltäytyä riskialttiista tehtävästä, hidas aloittaa myöhemmin).",
       "example": "Kun kierros alkaa, solmu ”Botit: vaihe” suoritetaan.",
       "in": {
         "exec": {
@@ -8865,9 +8865,9 @@
       "params": {
         "phase": {
           "label": "Vaihe",
-          "help": "Valitse: saalistus (ei vihollisia), taistelu, normaali.",
+          "help": "Valitse: lootaus (ei vihollisia), taistelu, normaali.",
           "choices": {
-            "loot": "Saalistus (ei vihollisia)",
+            "loot": "Lootaus (ei vihollisia)",
             "fight": "Taistelu",
             "off": "Normaali"
           }
@@ -9072,7 +9072,7 @@
     },
     "bots~goal": {
       "title": "Botit: tavoite",
-      "help": "Antaa boteille tekemistä entiteetin luona: puolusta tai valtaa se, käytä sitä (USE pohjassa), ryöstä se tai mene ja pidä paikka siellä, prioriteetilla (0–100), muutaman sekunnin ajan, säteen sisällä. Luonteen vaikutus: 0 ne tottelevat tarkalleen; 50 tavalliseen tapaan; 100 jokaisen botin luonne ja taito ratkaisevat (varovainen voi kieltäytyä riskialttiista tehtävästä, hidas aloittaa myöhemmin).",
+      "help": "Antaa boteille tekemistä entiteetin luona: puolusta tai valtaa se, käytä sitä (USE pohjassa), lootaa se tai mene ja pidä paikka siellä, prioriteetilla (0–100), muutaman sekunnin ajan, säteen sisällä. Luonteen vaikutus: 0 ne tottelevat tarkalleen; 50 tavalliseen tapaan; 100 jokaisen botin luonne ja taito ratkaisevat (varovainen voi kieltäytyä riskialttiista tehtävästä, hidas aloittaa myöhemmin).",
       "example": "Kun kierros alkaa, solmu ”Botit: tavoite” suoritetaan.",
       "in": {
         "exec": {
@@ -9122,12 +9122,12 @@
         },
         "kind": {
           "label": "Tavoite",
-          "help": "Valitse: puolusta, valtaa, käytä, ryöstä, mene ja pidä paikka, jahtaa (pelaaja tai olento, minne ikinä se meneekin).",
+          "help": "Valitse: puolusta, valtaa, käytä, lootaa, mene ja pidä paikka, jahtaa (pelaaja tai olento, minne ikinä se meneekin).",
           "choices": {
             "defend": "Puolusta",
             "capture": "Valtaa",
             "use": "Käytä",
-            "loot": "Ryöstä",
+            "loot": "Lootaa",
             "go_hold": "Mene ja pidä paikka",
             "hunt": "Jahtaa (pelaaja tai olento, minne ikinä se meneekin)"
           }
@@ -9152,7 +9152,7 @@
     },
     "bots~goal_clear": {
       "title": "Botit: tyhjennä tavoitteet",
-      "help": "Perii takaisin solmulla ”Botit: tavoite” annetut tavoitteet (kaikki tai yhden lajin).",
+      "help": "Peruu solmulla ”Botit: tavoite” annetut tavoitteet (kaikki tai yhden lajin).",
       "example": "Kun kierros alkaa, solmu ”Botit: tyhjennä tavoitteet” suoritetaan.",
       "in": {
         "exec": {
@@ -9186,13 +9186,13 @@
         },
         "kind": {
           "label": "Tavoitteet",
-          "help": "Valitse: kaikki, puolusta, valtaa, käytä, ryöstä, mene ja pidä paikka.",
+          "help": "Valitse: kaikki, puolusta, valtaa, käytä, lootaa, mene ja pidä paikka.",
           "choices": {
             "0": "Kaikki",
             "defend": "Puolusta",
             "capture": "Valtaa",
             "use": "Käytä",
-            "loot": "Ryöstä",
+            "loot": "Lootaa",
             "go_hold": "Mene ja pidä paikka"
           }
         }
@@ -9273,7 +9273,7 @@
     },
     "bots~offer_clear": {
       "title": "Botit: poista tarjous",
-      "help": "Perii tarjouksen takaisin (se on ostettu tai käytetty loppuun) tai kaikki tarjoukset.",
+      "help": "Peruu tarjouksen (se on ostettu tai käytetty loppuun) tai kaikki tarjoukset.",
       "example": "Kun kierros alkaa, solmu ”Botit: poista tarjous” suoritetaan.",
       "in": {
         "exec": {
@@ -9408,7 +9408,7 @@
     },
     "bot~skill": {
       "title": "Botin luonne",
-      "help": "Botin luonne sellaisena kuin bottiaivot sitä pelaavat: taito, aggressiivisuus, tiimipeli ja ahneus (0–100) sekä pelityyli (rusher, lurkkija, varovainen, kemppari…). Ihmisillä 0 ja tyhjä.",
+      "help": "Botin luonne sellaisena kuin bottiaivot sitä pelaavat: taito, aggressiivisuus, tiimipeli ja ahneus (0–100) sekä pelityyli (rushaaja, lurkkaaja, varovainen, kemppari…). Ihmisillä 0 ja tyhjä.",
       "example": "Kun pelaaja spawnaa, solmun ”Botin luonne” arvo luetaan ja tulostetaan palvelimen konsoliin.",
       "in": {
         "bot": {
@@ -9668,7 +9668,7 @@
       },
       "params": {
         "at": {
-          "label": "Entiteetin kohdalla, nimi",
+          "label": "Kohde-entiteetin nimi",
           "help": "Nimi, jolla kartta tai peli sen tuntee (kirjaimet, numerot, _ . -)."
         }
       }
@@ -9686,7 +9686,7 @@
     },
     "event~player_about_hurt": {
       "title": "Pelaaja on saamassa vahinkoa",
-      "help": "Käynnistyy juuri ennen kuin pelaaja ottaa vahinkoa. Estä, skaalaa tai aseta vahinko tässä (se tapahtuu heti tämän kulun jälkeen).",
+      "help": "Käynnistyy juuri ennen kuin pelaaja saa vahinkoa. Estä, skaalaa tai aseta vahinko tässä (se tapahtuu heti tämän suoritusvirran jälkeen).",
       "more": "Käynnistyy ennen kuin vahinko osuu, joten sen jälkeiset vahinkosolmut voivat skaalata tai estää sen.",
       "cost": "Käynnistyy jokaisesta osumasta. Pidä sen perässä tuleva kevyenä.",
       "example": "Solmu ”Pelaaja on saamassa vahinkoa” tulostaa antamansa arvot palvelimen konsoliin.",
@@ -9730,8 +9730,8 @@
     },
     "dmg~block": {
       "title": "Estä vahinko",
-      "help": "Vahinkoa ei tapahdu. Vain solmun ”Pelaaja on saamassa vahinkoa” kulussa.",
-      "example": "Kun kun pelaaja on saamassa vahinkoa, solmu ”Estä vahinko” suoritetaan.",
+      "help": "Vahinkoa ei tapahdu. Toimii vain solmun ”Pelaaja on saamassa vahinkoa” suoritusvirrassa.",
+      "example": "Kun pelaaja on saamassa vahinkoa, solmu ”Estä vahinko” suoritetaan.",
       "in": {
         "exec": {
           "help": "Suorittaa tämän solmun."
@@ -9744,9 +9744,9 @@
       }
     },
     "dmg~scale": {
-      "title": "Kerro vahinko",
-      "help": "Kertoo vahingon (0,5 puolittaa sen). Vain solmun ”Pelaaja on saamassa vahinkoa” kulussa.",
-      "example": "Kun kun pelaaja on saamassa vahinkoa, solmu ”Kerro vahinko” suoritetaan.",
+      "title": "Skaalaa vahinko",
+      "help": "Skaalaa vahingon (0,5 puolittaa sen). Toimii vain solmun ”Pelaaja on saamassa vahinkoa” suoritusvirrassa.",
+      "example": "Kun pelaaja on saamassa vahinkoa, solmu ”Skaalaa vahinko” suoritetaan.",
       "in": {
         "exec": {
           "help": "Suorittaa tämän solmun."
@@ -9770,8 +9770,8 @@
     },
     "dmg~set": {
       "title": "Aseta vahinko",
-      "help": "Asettaa vahingon tähän arvoon. Vain solmun ”Pelaaja on saamassa vahinkoa” kulussa.",
-      "example": "Kun kun pelaaja on saamassa vahinkoa, solmu ”Aseta vahinko” suoritetaan.",
+      "help": "Asettaa vahingon tähän arvoon. Toimii vain solmun ”Pelaaja on saamassa vahinkoa” suoritusvirrassa.",
+      "example": "Kun pelaaja on saamassa vahinkoa, solmu ”Aseta vahinko” suoritetaan.",
       "in": {
         "exec": {
           "help": "Suorittaa tämän solmun."
@@ -9843,7 +9843,7 @@
       },
       "params": {
         "secs": {
-          "label": "Ulkona (sekunnin kuluttua)",
+          "label": "Menehtyy (sekunnin kuluttua)",
           "help": "Luku väliltä 3–300."
         },
         "hold": {
@@ -10293,7 +10293,7 @@
     },
     "fn~return": {
       "title": "Paluusolmu",
-      "help": "Lopettaa funktion ja palauttaa sen tulosteet (lisää ne Tiedoissa).",
+      "help": "Lopettaa funktion ja palauttaa sen lähdöt (lisää ne Tiedoissa).",
       "in": {
         "exec": {
           "help": "Suorittaa tämän solmun."
@@ -10322,7 +10322,7 @@
     },
     "fn~call_pure": {
       "title": "Kutsu Pure",
-      "help": "Laskee pure-funktion tulosteet siellä, missä niitä käytetään (ei suoritusliittimiä).",
+      "help": "Laskee puhtaan funktion lähdöt siellä, missä niitä käytetään (ei suoritusliittimiä).",
       "params": {
         "func": {
           "label": "Funktio",
@@ -10336,7 +10336,7 @@
     },
     "macro~exit": {
       "title": "Makron loppu",
-      "help": "Kohta, johon makro päättyy: sen tulosteet (suoritusvirta ja arvot)."
+      "help": "Kohta, johon makro päättyy: sen lähdöt (suoritusvirta ja arvot)."
     },
     "macro~use": {
       "title": "Makro",
@@ -10377,7 +10377,7 @@
     },
     "flow~do_once": {
       "title": "Suorita kerran",
-      "help": "Päästää kulun läpi vain ensimmäisellä kerralla, kunnes Nollaa.",
+      "help": "Päästää suoritusvirran läpi vain ensimmäisellä kerralla, kunnes Nollaa-liittimeen tulee suoritusvirta.",
       "example": "Kun kierros alkaa, solmu ”Suorita kerran” suoritetaan.",
       "in": {
         "exec": {
@@ -10403,7 +10403,7 @@
     },
     "flow~do_n": {
       "title": "Suorita N kertaa",
-      "help": "Päästää kulun läpi N kertaa, kunnes Nollaa.",
+      "help": "Päästää suoritusvirran läpi N kertaa, kunnes Nollaa-liittimeen tulee suoritusvirta.",
       "example": "Kun kierros alkaa, solmu ”Suorita N kertaa” suoritetaan ja sen tulos tulostetaan.",
       "in": {
         "exec": {
@@ -10415,7 +10415,7 @@
         },
         "n": {
           "label": "N",
-          "help": "Montako kertaa se päästää kulun läpi. Jätä tyhjäksi, niin käytetään asetusta."
+          "help": "Montako kertaa se päästää suoritusvirran läpi. Jätä tyhjäksi, niin käytetään asetusta."
         }
       },
       "out": {
@@ -10637,7 +10637,7 @@
           "help": "Suoritetaan kerran jokaisella askeleella."
         },
         "item": {
-          "label": "Esine",
+          "label": "Alkio",
           "help": "Alkio: Sisältää-kohdassa asetettua tyyppiä."
         },
         "index": {
@@ -10890,7 +10890,7 @@
     },
     "creature~for_each": {
       "title": "Jokaiselle olennolle",
-      "help": "Suorittaa haaran Joka kerta kerran jokaiselle elossa olevalle olennolle (tiettyä tyyppiä tai mitä tahansa) ja sitten haaran Sitten. Ystävälliset (tykkitornit) jätetään pois. Joka suorituskerralla kaikki olennot: pidä se poissa joka ruudulla ajettavista kuluista.",
+      "help": "Suorittaa haaran Joka kerta kerran jokaiselle elossa olevalle olennolle (tiettyä tyyppiä tai mitä tahansa) ja sitten haaran Sitten. Liittolaiset (tykkitornit) jätetään pois. Käy joka kerta läpi kaikki olennot, joten älä käytä sitä suoritusvirroissa, jotka ajetaan joka ruudunpäivityksellä.",
       "example": "Kun kierros alkaa, solmu ”Jokaiselle olennolle” suoritetaan ja sen tulos tulostetaan.",
       "in": {
         "exec": {
@@ -11120,7 +11120,7 @@
     },
     "creature~state": {
       "title": "Olennon tila",
-      "help": "Mitä olento tekee nyt: 1 joutilas, 2 vaeltelee, 3 partioi, 4 vartioi, 5 jahtaa, 6 pakenee, 7 hyökkää, 8 etsii, 9 kuollut (0: ei olento). Nimi antaa sanan (idle … dead). Vaatii bottiaivot, joissa on olentojen hallinta 2 (ls_creature_ver 2); tila kertoo palvelimen lokissa, jos ne ovat vanhemmat.",
+      "help": "Mitä olento tekee nyt: 1 joutilas, 2 vaeltelee, 3 partioi, 4 vartioi, 5 jahtaa, 6 pakenee, 7 hyökkää, 8 etsii, 9 kuollut (0: ei olento). Nimi antaa sanan (idle … dead). Vaatii bottiaivot, joissa on olentojen hallinta 2 (ls_creature_ver 2); pelitila kertoo palvelimen lokissa, jos ne ovat vanhemmat.",
       "example": "Kun kierros alkaa, solmun ”Olennon tila” arvo luetaan ja tulostetaan palvelimen konsoliin.",
       "in": {
         "creature": {
@@ -11141,7 +11141,7 @@
     },
     "creature~target": {
       "title": "Olennon kohde",
-      "help": "Kenen perässä olento nyt on: pelaaja tai toinen olento; ei kukaan, jos ei kenenkään. Vaatii bottiaivot, joissa on olentojen hallinta 2 (ls_creature_ver 2); tila kertoo palvelimen lokissa, jos ne ovat vanhemmat.",
+      "help": "Kenen perässä olento nyt on: pelaaja tai toinen olento; ei kukaan, jos ei kenenkään. Vaatii bottiaivot, joissa on olentojen hallinta 2 (ls_creature_ver 2); pelitila kertoo palvelimen lokissa, jos ne ovat vanhemmat.",
       "example": "Kun kierros alkaa, solmun ”Olennon kohde” arvo luetaan ja tulostetaan palvelimen konsoliin.",
       "in": {
         "creature": {
@@ -11158,7 +11158,7 @@
     },
     "creature~set_speed": {
       "title": "Aseta olennon nopeus",
-      "help": "Kertoo olennon normaalin kävely- ja juoksunopeuden (0,2–3; 1 on sen oma) sen kuolemaan asti. Raivo tulee päälle lisäksi. Vaatii bottiaivot, joissa on olentojen hallinta 2 (ls_creature_ver 2); tila kertoo palvelimen lokissa, jos ne ovat vanhemmat.",
+      "help": "Kertoo olennon normaalin kävely- ja juoksunopeuden (0,2–3; 1 on sen oma) sen kuolemaan asti. Raivo tulee päälle lisäksi. Vaatii bottiaivot, joissa on olentojen hallinta 2 (ls_creature_ver 2); pelitila kertoo palvelimen lokissa, jos ne ovat vanhemmat.",
       "example": "Kun kierros alkaa, solmu ”Aseta olennon nopeus” suoritetaan.",
       "in": {
         "exec": {
@@ -11187,7 +11187,7 @@
     },
     "creature~set_tier": {
       "title": "Aseta olennon taso",
-      "help": "Tekee olennosta tason 0–3 (2: keltainen kuori, 3: punaoranssi ja vähän isompi), kuten spawnausavain tier; sen terveys säilyttää osuutensa. Vaatii bottiaivot, joissa on olentojen hallinta 2 (ls_creature_ver 2); tila kertoo palvelimen lokissa, jos ne ovat vanhemmat.",
+      "help": "Tekee olennosta tason 0–3 (2: keltainen kuori, 3: punaoranssi ja vähän isompi), kuten spawnausavain tier; sen terveys säilyttää osuutensa. Vaatii bottiaivot, joissa on olentojen hallinta 2 (ls_creature_ver 2); pelitila kertoo palvelimen lokissa, jos ne ovat vanhemmat.",
       "example": "Kun kierros alkaa, solmu ”Aseta olennon taso” suoritetaan.",
       "in": {
         "exec": {
@@ -11546,7 +11546,7 @@
       }
     },
     "timer~clear": {
-      "title": "Tyhjennä ajastin",
+      "title": "Peru ajastin",
       "help": "Pysäyttää ajastimen: Ajastin solmusta ”Viive”, ”Toista”, ”Lähtölaskenta”, ”Aseta ajastin funktiolla” tai ”Aseta ajastin tapahtumalla”.",
       "in": {
         "exec": {
@@ -11610,7 +11610,7 @@
       }
     },
     "logic~equal": {
-      "title": "Yhtä suuri",
+      "title": "Sama",
       "help": "Ovatko kaksi arvoa samat (vai eri)?",
       "in": {
         "a": {
@@ -11635,10 +11635,10 @@
         },
         "op": {
           "label": "On",
-          "help": "Valitse: yhtä suuri, eri suuri.",
+          "help": "Valitse: sama, eri.",
           "choices": {
-            "eq": "yhtä suuri",
-            "ne": "eri suuri"
+            "eq": "sama",
+            "ne": "eri"
           }
         }
       }
@@ -12479,9 +12479,9 @@
       }
     },
     "ent~distance": {
-      "title": "Etäisyys välillä",
+      "title": "Etäisyys kohteiden välillä",
       "help": "Kuinka kaukana kaksi asiaa ovat toisistaan: kumpikin entiteetti (pelaaja, olento…) tai piste.",
-      "example": "Kun kierros alkaa, solmun ”Etäisyys välillä” arvo luetaan ja tulostetaan palvelimen konsoliin.",
+      "example": "Kun kierros alkaa, solmun ”Etäisyys kohteiden välillä” arvo luetaan ja tulostetaan palvelimen konsoliin.",
       "in": {
         "a": {
           "label": "A",
@@ -12772,7 +12772,7 @@
           "help": "Taulukko: lista Sisältää-kohdassa asetettua tyyppiä. Tarvitsee johdon."
         },
         "item": {
-          "label": "Esine",
+          "label": "Alkio",
           "help": "Alkio: Sisältää-kohdassa asetettua tyyppiä. Valinnainen."
         }
       },
@@ -12804,7 +12804,7 @@
           "help": "Taulukko: lista Sisältää-kohdassa asetettua tyyppiä. Tarvitsee johdon."
         },
         "item": {
-          "label": "Esine",
+          "label": "Alkio",
           "help": "Alkio: Sisältää-kohdassa asetettua tyyppiä. Valinnainen."
         },
         "at": {
@@ -12830,7 +12830,7 @@
     },
     "array~remove": {
       "title": "Poista alkio",
-      "help": "Poistaa jokaisen tämän kanssa yhtä suuren alkion.",
+      "help": "Poistaa jokaisen alkion, joka on sama kuin tämä.",
       "in": {
         "exec": {
           "help": "Suorittaa tämän solmun."
@@ -12840,7 +12840,7 @@
           "help": "Taulukko: lista Sisältää-kohdassa asetettua tyyppiä. Tarvitsee johdon."
         },
         "item": {
-          "label": "Esine",
+          "label": "Alkio",
           "help": "Alkio: Sisältää-kohdassa asetettua tyyppiä. Valinnainen."
         }
       },
@@ -12908,7 +12908,7 @@
           "help": "Indeksi: luku. Jätä tyhjäksi, niin käytetään asetusta."
         },
         "item": {
-          "label": "Esine",
+          "label": "Alkio",
           "help": "Alkio: Sisältää-kohdassa asetettua tyyppiä. Valinnainen."
         }
       },
@@ -12999,7 +12999,7 @@
           "help": "Millaisia arvoja se sisältää."
         },
         "order": {
-          "label": "Järjestysnumero",
+          "label": "Järjestys",
           "help": "Valitse: pienin ensin, suurin ensin.",
           "choices": {
             "asc": "Pienin ensin",
@@ -13069,7 +13069,7 @@
           "help": "Taulukko: lista Sisältää-kohdassa asetettua tyyppiä. Tarvitsee johdon."
         },
         "item": {
-          "label": "Esine",
+          "label": "Alkio",
           "help": "Alkio: Sisältää-kohdassa asetettua tyyppiä. Valinnainen."
         }
       },
@@ -13088,14 +13088,14 @@
     },
     "array~find": {
       "title": "Etsi",
-      "help": "Ensimmäisen tämän kanssa yhtä suuren alkion indeksi (-1, jos ei ole).",
+      "help": "Ensimmäisen tämän kanssa saman alkion indeksi (-1, jos ei ole).",
       "in": {
         "array": {
           "label": "Taulukko",
           "help": "Taulukko: lista Sisältää-kohdassa asetettua tyyppiä. Tarvitsee johdon."
         },
         "item": {
-          "label": "Esine",
+          "label": "Alkio",
           "help": "Alkio: Sisältää-kohdassa asetettua tyyppiä. Valinnainen."
         }
       },
@@ -13142,7 +13142,7 @@
           "help": "Suorittaa tämän solmun."
         },
         "map": {
-          "label": "Kartta",
+          "label": "Sanakirja",
           "help": "Sanakirja. Tarvitsee johdon."
         },
         "key": {
@@ -13183,7 +13183,7 @@
           "help": "Suorittaa tämän solmun."
         },
         "map": {
-          "label": "Kartta",
+          "label": "Sanakirja",
           "help": "Sanakirja. Tarvitsee johdon."
         },
         "key": {
@@ -13220,7 +13220,7 @@
           "help": "Suorittaa tämän solmun."
         },
         "map": {
-          "label": "Kartta",
+          "label": "Sanakirja",
           "help": "Sanakirja. Tarvitsee johdon."
         }
       },
@@ -13250,7 +13250,7 @@
       "help": "Avaimen alla oleva arvo ja tieto, oliko se siellä.",
       "in": {
         "map": {
-          "label": "Kartta",
+          "label": "Sanakirja",
           "help": "Sanakirja. Tarvitsee johdon."
         },
         "key": {
@@ -13289,7 +13289,7 @@
       "help": "Onko avain sanakirjassa?",
       "in": {
         "map": {
-          "label": "Kartta",
+          "label": "Sanakirja",
           "help": "Sanakirja. Tarvitsee johdon."
         },
         "key": {
@@ -13324,7 +13324,7 @@
       "help": "Montako avainta sanakirjassa on.",
       "in": {
         "map": {
-          "label": "Kartta",
+          "label": "Sanakirja",
           "help": "Sanakirja. Tarvitsee johdon."
         }
       },
@@ -13355,7 +13355,7 @@
       "help": "Taulukko sanakirjan avaimista (poistunut pelaaja jätetään pois).",
       "in": {
         "map": {
-          "label": "Kartta",
+          "label": "Sanakirja",
           "help": "Sanakirja. Tarvitsee johdon."
         }
       },
@@ -13386,7 +13386,7 @@
       "help": "Taulukko sanakirjan arvoista.",
       "in": {
         "map": {
-          "label": "Kartta",
+          "label": "Sanakirja",
           "help": "Sanakirja. Tarvitsee johdon."
         }
       },
@@ -13673,7 +13673,7 @@
     },
     "eng~score_tag": {
       "title": "Tulostaulun merkintä",
-      "help": "Näyttää VIP-, Bomb- tai Dead-merkinnän pelaajan nimen vieressä kaikkien tulostaululla (tai ei mitään: taas pelin oma). Vain merkintä: pelaaja ei oikeasti ole VIP, kanna pommia tai ole kuollut. Tyhjennä kuollessa/respawnatessa lopettaa sen siihen.",
+      "help": "Näyttää VIP-, pommi- tai kuollut-merkinnän pelaajan nimen vieressä kaikkien tulostaululla (tai ei mitään: taas pelin oma). Vain merkintä: pelaaja ei oikeasti ole VIP, kanna pommia tai ole kuollut. Tyhjennä kuollessa/respawnatessa lopettaa sen siihen.",
       "more": "Peli lähettää merkinnät uudelleen, kun joku kuolee, spawnaa tai poimii pommin; tämä laitetaan takaisin joka kerta, kunnes se asetetaan arvoon Ei mitään.",
       "example": "Kun pelaaja spawnaa, solmu ”Tulostaulun merkintä” suoritetaan.",
       "in": {
@@ -13902,7 +13902,7 @@
     "in~holding": {
       "title": "Pitääkö näppäintä pohjassa",
       "help": "Pitääkö pelaaja tätä näppäintä pohjassa juuri nyt? (Mitä palvelimelle on saapunut: se on hänen ruudustaan pingin verran jäljessä.)",
-      "more": "Mitä palvelimelle on saapunut, joten se on pelaajan ruudusta pingin verran jäljessä. Käytä sitä jo käynnissä olevassa kulussa (ajastin, ”Joka tikillä”) kysyäksesi, onko ammu tai kyykky pohjassa juuri nyt.",
+      "more": "Mitä palvelimelle on saapunut, joten se on pelaajan ruudusta pingin verran jäljessä. Käytä sitä jo käynnissä olevassa suoritusvirrassa (ajastin, ”Joka tikillä”) kysyäksesi, onko ammu tai kyykky pohjassa juuri nyt.",
       "example": "Kun pelaaja spawnaa, solmun ”Pitääkö näppäintä pohjassa” arvo luetaan ja tulostetaan palvelimen konsoliin.",
       "in": {
         "player": {
@@ -13939,7 +13939,7 @@
     "in~command": {
       "title": "Pelaajan konsolikomento",
       "help": "Käynnistyy, kun pelaaja käyttää tilan nimeämää konsolikomentoa (ls_ ja kirjaimia, kuten ls_dash): hän voi bindata siihen minkä tahansa näppäimen (bind f \"ls_dash\"). Argumentit on loput rivistä, vain tekstinä: sitä ei koskaan suoriteta. Kukin pelaaja voi käyttää sitä enintään muutaman kerran sekunnissa (”Pelaajakomennon käyttöjä sekunnissa” tilan Rajat-asetuksissa).",
-      "more": "Näppäin, jolle pelissä ei ole omaa toimintoa (F, G, hiiren painike), voi silti käynnistää kulun: nimeä komento (ls_ ja kirjaimia, kuten ls_dash), ja pelaajat bindaavat näppäimen siihen konsolissaan (bind f \"ls_dash\"); ”Neuvo pelaajaa bindaamaan” näyttää heille rivin. Argumentit on mitä tahansa komennon jälkeen tuli, vain tekstinä: tila voi lukea sen, mutta sitä ei koskaan suoriteta komentona. ”Pelaajakomennon käyttöjä sekunnissa” (pelaajaa kohden) estää pohjassa pidettyä tai skriptattua näppäintä tukkimasta palvelinta: asetus tilan Rajat-ryhmässä, aluksi 5 (tarkistukset varoittavat yli 20:stä).",
+      "more": "Näppäin, jolle pelissä ei ole omaa toimintoa (F, G, hiiren painike), voi silti käynnistää suoritusvirran: nimeä komento (ls_ ja kirjaimia, kuten ls_dash), ja pelaajat bindaavat näppäimen siihen konsolissaan (bind f \"ls_dash\"); ”Neuvo pelaajaa bindaamaan” näyttää heille rivin. Argumentit on se, mitä komennon jälkeen tuli, vain tekstinä: tila voi lukea sen, mutta sitä ei koskaan suoriteta komentona. ”Pelaajakomennon käyttöjä sekunnissa” (pelaajaa kohden) estää pohjassa pidettyä tai skriptattua näppäintä tukkimasta palvelinta: asetus tilan Rajat-ryhmässä, aluksi 5 (tarkistukset varoittavat yli 20:stä).",
       "risk": "Turvallinen suunnittelultaan: komennon nimi voi olla vain ls_ ja kirjaimia (ei koskaan pelin oma), eikä argumentteja koskaan suoriteta.",
       "example": "Solmu ”Pelaajan konsolikomento” tulostaa antamansa arvot palvelimen konsoliin.",
       "out": {
@@ -13983,7 +13983,7 @@
       },
       "params": {
         "key": {
-          "label": "Avain",
+          "label": "Näppäin",
           "help": "Nimi, jolla kartta tai peli sen tuntee (kirjaimet, numerot, _ . -)."
         },
         "command": {
@@ -13993,21 +13993,21 @@
       }
     },
     "cd~start": {
-      "title": "Aloita jäähdytys",
-      "help": "Aloittaa nimetyn jäähdytyksen (kuten dash) Sekuntien ajaksi: jokaiselle pelaajalle, jokaiselle joukkueelle tai kaikille. ”Onko valmis” sanoo ei, kunnes se on ohi.",
-      "more": "Yksi jäähdytys kykyä kohden: jokaiselle pelaajalle, jokaiselle joukkueelle tai yksi kaikille. Aloita se, kun kykyä käytetään, ja tarkista ”Onko valmis” ennen kuin annat sen toimia uudelleen. Pelaajan jäähdytykset nollautuvat, kun hän poistuu; uusi kartta nollaa ne kaikki.",
-      "example": "Kun kierros alkaa, solmu ”Aloita jäähdytys” suoritetaan.",
+      "title": "Aloita jäähtymisaika",
+      "help": "Aloittaa nimetyn jäähtymisajan (kuten dash) Sekuntien ajaksi: jokaiselle pelaajalle, jokaiselle joukkueelle tai kaikille. ”Onko valmis” sanoo ei, kunnes se on ohi.",
+      "more": "Yksi jäähtymisaika kykyä kohden: jokaiselle pelaajalle, jokaiselle joukkueelle tai yksi kaikille. Aloita se, kun kykyä käytetään, ja tarkista ”Onko valmis” ennen kuin annat sen toimia uudelleen. Pelaajan jäähtymisajat nollautuvat, kun hän poistuu; uusi kartta nollaa ne kaikki.",
+      "example": "Kun kierros alkaa, solmu ”Aloita jäähtymisaika” suoritetaan.",
       "in": {
         "exec": {
           "help": "Suorittaa tämän solmun."
         },
         "player": {
           "label": "Pelaaja",
-          "help": "Kenen jäähdytys (Kenelle: jokainen pelaaja)."
+          "help": "Kenen jäähtymisaika (Kenelle: jokainen pelaaja)."
         },
         "team": {
           "label": "Joukkue",
-          "help": "Minkä joukkueen jäähdytys (Kenelle: jokainen joukkue)."
+          "help": "Minkä joukkueen jäähtymisaika (Kenelle: jokainen joukkue)."
         },
         "secs": {
           "label": "Sekunnit",
@@ -14041,7 +14041,7 @@
     },
     "cd~ready": {
       "title": "Onko valmis",
-      "help": "Onko tämän kyvyn jäähdytys ohi (tai sitä ei koskaan aloitettu)?",
+      "help": "Onko tämän kyvyn jäähtymisaika ohi (tai sitä ei koskaan aloitettu)?",
       "example": "Kun kierros alkaa, solmun ”Onko valmis” arvo luetaan ja tulostetaan palvelimen konsoliin.",
       "in": {
         "player": {
@@ -14076,10 +14076,10 @@
       }
     },
     "cd~left": {
-      "title": "Jäähdytysaikaa jäljellä",
-      "help": "Sekunnit siihen, kun tämän kyvyn jäähdytys on ohi (0, kun valmis).",
+      "title": "Jäähtymisaikaa jäljellä",
+      "help": "Sekunnit siihen, kun tämän kyvyn jäähtymisaika on ohi (0, kun valmis).",
       "more": "Hyvä HUD-riville (Dash valmis 3 s:n päästä).",
-      "example": "Kun kierros alkaa, solmun ”Jäähdytysaikaa jäljellä” arvo luetaan ja tulostetaan palvelimen konsoliin.",
+      "example": "Kun kierros alkaa, solmun ”Jäähtymisaikaa jäljellä” arvo luetaan ja tulostetaan palvelimen konsoliin.",
       "in": {
         "player": {
           "label": "Pelaaja",
@@ -14113,9 +14113,9 @@
       }
     },
     "cd~reset": {
-      "title": "Nollaa jäähdytys",
-      "help": "Lopettaa jäähdytyksen heti (kyky on taas valmis).",
-      "example": "Kun kierros alkaa, solmu ”Nollaa jäähdytys” suoritetaan.",
+      "title": "Nollaa jäähtymisaika",
+      "help": "Lopettaa jäähtymisajan heti (kyky on taas valmis).",
+      "example": "Kun kierros alkaa, solmu ”Nollaa jäähtymisaika” suoritetaan.",
       "in": {
         "exec": {
           "help": "Suorittaa tämän solmun."
@@ -14460,7 +14460,7 @@
           "help": "Nimi, jolla kartta tai peli sen tuntee (kirjaimet, numerot, _ . -)."
         },
         "order": {
-          "label": "Järjestysnumero",
+          "label": "Järjestys",
           "help": "Valitse: suurin ensin, pienin ensin.",
           "choices": {
             "high": "Suurin ensin",
@@ -14660,9 +14660,9 @@
       }
     },
     "col~takes_damage": {
-      "title": "Entiteetti ottaa vahinkoa",
-      "help": "Voiko propsia tai NPC:tä vahingoittaa (päällä) vai ei (pois). Ei pelaajille (heille on ”Kuolemattomuus”).",
-      "example": "Kun kierros alkaa, solmu ”Entiteetti ottaa vahinkoa” suoritetaan ja sen tulos tulostetaan.",
+      "title": "Entiteetti saa vahinkoa",
+      "help": "Voiko propsia tai NPC:tä vahingoittaa (päällä) vai ei (pois). Ei pelaajille (heille on ”God mode”).",
+      "example": "Kun kierros alkaa, solmu ”Entiteetti saa vahinkoa” suoritetaan ja sen tulos tulostetaan.",
       "in": {
         "exec": {
           "help": "Suorittaa tämän solmun."
@@ -14881,7 +14881,7 @@
           "help": "Laukaisualue: entiteetti (kartan objekti)."
         },
         "who": {
-          "label": "Ketkä",
+          "label": "Kuka",
           "help": "Kuka: entiteetti (kartan objekti)."
         }
       },
@@ -14905,7 +14905,7 @@
           "help": "Laukaisualue: entiteetti (kartan objekti)."
         },
         "who": {
-          "label": "Ketkä",
+          "label": "Kuka",
           "help": "Kuka: entiteetti (kartan objekti)."
         }
       },
@@ -14939,7 +14939,7 @@
           "help": "Nimi, jolla kartta tai peli sen tuntee (kirjaimet, numerot, _ . -)."
         },
         "secs": {
-          "label": "Vain ensimmäinen kosketus aikana (sekuntia)",
+          "label": "Vain ensimmäinen kosketus (sekunnin aikana)",
           "help": "Luku väliltä 0,1–60."
         }
       }
@@ -14965,8 +14965,8 @@
           "help": "Normaali: sijainti tai suunta (X, Y, Z)."
         },
         "hit": {
-          "label": "Osuttu entiteetti",
-          "help": "Osuttu entiteetti: entiteetti (kartan objekti)."
+          "label": "Osuman saanut entiteetti",
+          "help": "Osuman saanut entiteetti: entiteetti (kartan objekti)."
         },
         "world": {
           "label": "Osui maailmaan",
@@ -15061,7 +15061,7 @@
     },
     "col~on_landed": {
       "title": "Pelaaja tömähti maahan",
-      "help": "Käynnistyy, kun pelaaja laskeutuu putoamisen jälkeen: kuinka nopeasti hän putosi (yksikköä sekunnissa; yli 580 satuttaa) ja pelin siitä antama putoamisvahinko (0 solmun ”Ei putoamisvahinkoa” kanssa tai kun putoamisvahinko on pois). Pienet hypyt eivät lasketa.",
+      "help": "Käynnistyy, kun pelaaja laskeutuu putoamisen jälkeen: kuinka nopeasti hän putosi (yksikköä sekunnissa; yli 580 satuttaa) ja pelin siitä antama putoamisvahinko (0 solmun ”Ei putoamisvahinkoa” kanssa tai kun putoamisvahinko on pois). Pieniä hyppyjä ei lasketa.",
       "example": "Solmu ”Pelaaja tömähti maahan” tulostaa antamansa arvot palvelimen konsoliin.",
       "out": {
         "then": {
@@ -15082,7 +15082,7 @@
       },
       "params": {
         "min": {
-          "label": "Vain putoamiset nopeampia kuin",
+          "label": "Vain kun putoamisnopeus yli",
           "help": "Luku väliltä 0–2000."
         }
       }
@@ -15803,7 +15803,7 @@
     },
     "game~remove_objectives": {
       "title": "Poista kartan tavoitteet",
-      "help": "Poistaa kartan tavoitteet (valitse mitkä): ostoalueet, pommipaikat, panttivangit, panttivankien pelastusalueet, VIP:n turva-alueet, pakoalueet. Peli huomaa sen seuraavalla kierroksella (pommia ei anneta, ei pelastettavia panttivankeja); poistetut ostoalueet eivät vaihdu ostamiseen spawnissa. Parhaiten solmussa ”Kartta alkoi”.",
+      "help": "Poistaa kartan tavoitteet (valitse mitkä): ostoalueet, pommipaikat, panttivangit, panttivankien pelastusalueet, VIP:n turva-alueet, pakoalueet. Peli huomaa sen seuraavalla kierroksella (pommia ei anneta, ei pelastettavia panttivankeja); kun ostoalueet poistetaan, peli ei siirry spawnissa ostamiseen. Parhaiten solmussa ”Kartta alkoi”.",
       "example": "Kun kierros alkaa, solmu ”Poista kartan tavoitteet” suoritetaan.",
       "in": {
         "exec": {
@@ -16311,7 +16311,7 @@
     },
     "player~has_flag": {
       "title": "Onko admin-lippu",
-      "help": "Onko pelaajalla tämä admin-lippu (palvelimen admin-listalta): kick, bänni, kartan vaihto, oma taso ja niin edelleen.",
+      "help": "Onko pelaajalla tämä admin-lippu (palvelimen admin-listalta): potkaisu, bänni, kartan vaihto, oma taso ja niin edelleen.",
       "example": "Kun pelaaja spawnaa, solmun ”Onko admin-lippu” arvo luetaan ja tulostetaan palvelimen konsoliin.",
       "in": {
         "player": {
@@ -16328,13 +16328,13 @@
       "params": {
         "flag": {
           "label": "Lippu",
-          "help": "Valitse: immuniteetti (a), varattu paikka (b), kick (c), bänni (d), slay ja slap (e), kartan vaihto (f), asetusten muutos (g), palvelimen konffi (h), admin-chat (i), äänestysten aloitus (j), palvelimen salasana (k), RCON (l) ja 9 muuta.",
+          "help": "Valitse: immuniteetti (a), varattu paikka (b), potkaisu (c), bänni (d), tappo ja läimäytys (e), kartan vaihto (f), asetusten muutos (g), palvelimen konffi (h), admin-chat (i), äänestysten aloitus (j), palvelimen salasana (k), RCON (l) ja 9 muuta.",
           "choices": {
             "a": "Immuniteetti (a)",
             "b": "Varattu paikka (b)",
-            "c": "Kick (c)",
+            "c": "Potkaisu (c)",
             "d": "Bänni (d)",
-            "e": "Slay ja slap (e)",
+            "e": "Tappo ja läimäytys (e)",
             "f": "Kartan vaihto (f)",
             "g": "Asetusten muutos (g)",
             "h": "Palvelimen konffi (h)",
@@ -16494,9 +16494,9 @@
       }
     },
     "hostage~follow": {
-      "title": "Panttivanki seuraa",
+      "title": "Panttivanki: seuraa",
       "help": "Saa panttivangin seuraamaan pelaajaa (kuin tämä olisi painanut USE-näppäintä sen kohdalla), mistä joukkueesta tahansa.",
-      "example": "Kun pelaaja spawnaa, solmu ”Panttivanki seuraa” suoritetaan.",
+      "example": "Kun pelaaja spawnaa, solmu ”Panttivanki: seuraa” suoritetaan.",
       "in": {
         "exec": {
           "help": "Suorittaa tämän solmun."
@@ -16517,9 +16517,9 @@
       }
     },
     "hostage~stop": {
-      "title": "Panttivanki pysähtyy",
+      "title": "Panttivanki: pysähdy",
       "help": "Saa panttivangin lopettamaan seuraamisen ja odottamaan paikallaan.",
-      "example": "Kun kierros alkaa, solmu ”Panttivanki pysähtyy” suoritetaan.",
+      "example": "Kun kierros alkaa, solmu ”Panttivanki: pysähdy” suoritetaan.",
       "in": {
         "exec": {
           "help": "Suorittaa tämän solmun."
@@ -17164,9 +17164,9 @@
       }
     },
     "fx~ring": {
-      "title": "Sädekehä",
+      "title": "Säderengas",
       "help": "Pisteestä laajeneva rengas kuin paineaalto: säde, väri, kesto ja paksuus.",
-      "example": "Kun kierros alkaa, solmu ”Sädekehä” suoritetaan.",
+      "example": "Kun kierros alkaa, solmu ”Säderengas” suoritetaan.",
       "in": {
         "exec": {
           "help": "Suorittaa tämän solmun."
@@ -17237,7 +17237,7 @@
           "help": "Pelaaja. Valinnainen."
         },
         "volume": {
-          "label": "Laukaisualue",
+          "label": "Äänenvoimakkuus",
           "help": "Äänenvoimakkuus: luku. Jätä tyhjäksi, niin käytetään asetusta."
         },
         "pitch": {
@@ -17270,7 +17270,7 @@
           "help": "Valitaan tämän tilan omista osista. Jos samannimiseen liittimeen tulee johto, käytetään sitä."
         },
         "volume": {
-          "label": "Laukaisualue",
+          "label": "Äänenvoimakkuus",
           "help": "Luku väliltä 0–1. Jos samannimiseen liittimeen tulee johto, käytetään sitä."
         },
         "pitch": {
@@ -17296,7 +17296,7 @@
           "help": "Sijainnissa: sijainti tai suunta (X, Y, Z). Valinnainen."
         },
         "volume": {
-          "label": "Laukaisualue",
+          "label": "Äänenvoimakkuus",
           "help": "Äänenvoimakkuus: luku. Jätä tyhjäksi, niin käytetään asetusta."
         },
         "pitch": {
@@ -17319,7 +17319,7 @@
           "help": "Valitaan tämän tilan omista osista. Jos samannimiseen liittimeen tulee johto, käytetään sitä."
         },
         "volume": {
-          "label": "Laukaisualue",
+          "label": "Äänenvoimakkuus",
           "help": "Luku väliltä 0–1. Jos samannimiseen liittimeen tulee johto, käytetään sitä."
         },
         "pitch": {
@@ -17351,7 +17351,7 @@
           "help": "Entiteetti tai pelaaja: entiteetti (kartan objekti). Tarvitsee johdon."
         },
         "volume": {
-          "label": "Laukaisualue",
+          "label": "Äänenvoimakkuus",
           "help": "Äänenvoimakkuus: luku. Jätä tyhjäksi, niin käytetään asetusta."
         },
         "pitch": {
@@ -17375,11 +17375,11 @@
         },
         "channel": {
           "label": "Kanava",
-          "help": "Valitse: mikä tahansa vapaa kanava, ase, ääni, esine, keho, virta, staattinen.",
+          "help": "Valitse: mikä tahansa vapaa kanava, ase, puhe, esine, keho, virta, staattinen.",
           "choices": {
             "auto": "Mikä tahansa vapaa kanava",
             "weapon": "Ase",
-            "voice": "Ääni",
+            "voice": "Puhe",
             "item": "Esine",
             "body": "Keho",
             "stream": "Virta",
@@ -17387,7 +17387,7 @@
           }
         },
         "volume": {
-          "label": "Laukaisualue",
+          "label": "Äänenvoimakkuus",
           "help": "Luku väliltä 0–1. Jos samannimiseen liittimeen tulee johto, käytetään sitä."
         },
         "pitch": {
@@ -17423,7 +17423,7 @@
           "help": "Sijainnissa: sijainti tai suunta (X, Y, Z). Valinnainen."
         },
         "volume": {
-          "label": "Laukaisualue",
+          "label": "Äänenvoimakkuus",
           "help": "Äänenvoimakkuus: luku. Jätä tyhjäksi, niin käytetään asetusta."
         },
         "pitch": {
@@ -17454,7 +17454,7 @@
           "help": "Valitaan tämän tilan omista osista. Jos samannimiseen liittimeen tulee johto, käytetään sitä."
         },
         "volume": {
-          "label": "Laukaisualue",
+          "label": "Äänenvoimakkuus",
           "help": "Luku väliltä 0–1. Jos samannimiseen liittimeen tulee johto, käytetään sitä."
         },
         "pitch": {
@@ -17515,11 +17515,11 @@
         },
         "channel": {
           "label": "Kanava",
-          "help": "Valitse: mikä tahansa vapaa kanava, ase, ääni, esine, keho, virta, staattinen.",
+          "help": "Valitse: mikä tahansa vapaa kanava, ase, puhe, esine, keho, virta, staattinen.",
           "choices": {
             "auto": "Mikä tahansa vapaa kanava",
             "weapon": "Ase",
-            "voice": "Ääni",
+            "voice": "Puhe",
             "item": "Esine",
             "body": "Keho",
             "stream": "Virta",
@@ -17530,7 +17530,7 @@
     },
     "ent~spawn_entity": {
       "title": "Spawnaa entiteetti",
-      "help": "Luo yhden pelin entiteeteistä omilla avaimillasi (avain=arvo-pareja kuten kartassa, välissä |: model=sprites/glow01.spr|rendercolor=255 0 0|targetname=door_fx). Listalla ovat vain luokat, jotka on turvallista luoda pelin aikana: efektit, äänet, merkit, releet, poimittavat. Ei koskaan pelaajia, worldspawnia, game_*-palvelinohjaimia tai mitään komentoja suorittavaa. Avainten nimeämät tiedostot ladataan kartan mukana; jos jotain ei ole palvelimella, se ohitetaan, ei koskaan kaatumista. Sijainti: Entiteetin kohdalla (sen paikka, siirrettynä Paikallisella siirtymällä sen omaan eteen-, oikea- ja ylösuuntaan; se katsoo samaan suuntaan kuin entiteetti, jos Katso kuin entiteetti on päällä, käännettynä Kierron siirtymällä) tai Sijainnissa. Kierto (nyökkäys, kääntö, kallistus) asettaa suunnan suoraan; Nopeus panee sen liikkeelle (paikallaan oleva putoaa ja liukuu); Mittakaava muuttaa mallien ja spritejen kokoa. Jos paikka on tukossa (Unrealin Spawn Collision Handling): Spawnaa aina, ohita törmäykset (Unrealin Always Spawn: voi jäädä jumiin); Kokeile lähellä olevaa paikkaa, mutta spawnaa aina (Adjust If Possible But Always Spawn); Kokeile lähellä olevaa paikkaa, älä spawnaa, jos yhä tukossa (Adjust If Possible But Don't Spawn If Colliding); Älä spawnaa, jos tukossa (Do Not Spawn); tai Yritä uudelleen N sekunnin välein, enintään M kertaa (0: kunnes tila vapautuu). Lähellä tarkoittaa etäisyyden Maks. etäisyys sisällä; Siirretty kertoo, että sitä siirrettiin. Lähdöt: Sitten jatkaa heti; Spawnattu, kun se on olemassa, Epäonnistui, kun se luovuttaa (uudelleenyritys voi viivästää näitä); Entiteetti, Onnistui, Siirretty ja Epäonnistumisen syy (tukossa, entiteettipaikat loppu, raja täynnä, tiedosto puuttuu, yritykset loppu, virheellinen syöte) antavat kokeilla varasuunnitelmaa, kuten toista paikkaa. Törmäys (malliluokka: cycler_sprite, cycler): Kuten luokka tekee, Ei mitään (läpikäveltävä), Laatikko, vain pelaajat tai Laatikko, pelaajat ja luodit: mallin oman kokoinen laatikko. Pelin aikana molemmat laatikot pysäyttävät myös luodit (pelimoottorissa ei ole entiteetille vain pelaajat pysäyttävää kiinteyttä; karttaeditorissa vain pelaajat on näkymätön CLIP-brush).",
+      "help": "Luo yhden pelin entiteeteistä omilla avaimillasi (avain=arvo-pareja kuten kartassa, välissä |: model=sprites/glow01.spr|rendercolor=255 0 0|targetname=door_fx). Listalla ovat vain luokat, jotka on turvallista luoda pelin aikana: efektit, äänet, merkit, releet, poimittavat. Ei koskaan pelaajia, worldspawnia, game_*-palvelinohjaimia tai mitään komentoja suorittavaa. Avainten nimeämät tiedostot ladataan kartan mukana; jos jotain ei ole palvelimella, se ohitetaan, ei koskaan kaatumista. Sijainti: Entiteetin kohdalla (sen paikka, siirrettynä Paikallisella siirtymällä sen omaan eteen-, oikea- ja ylösuuntaan; se katsoo samaan suuntaan kuin entiteetti, jos Katso kuin entiteetti on päällä, käännettynä Kierron siirtymällä) tai Sijainnissa. Kierto (nyökkäys, kääntö, kallistus) asettaa suunnan suoraan; Nopeus panee sen liikkeelle (paikallaan oleva putoaa ja liukuu); Mittakaava muuttaa mallien ja spritejen kokoa. Jos paikka on tukossa (Unrealin Spawn Collision Handling): Spawnaa aina, ohita törmäykset (Unrealin Always Spawn: voi jäädä jumiin); Kokeile lähellä olevaa paikkaa, mutta spawnaa aina (Adjust If Possible But Always Spawn); Kokeile lähellä olevaa paikkaa, älä spawnaa, jos yhä tukossa (Adjust If Possible But Don't Spawn If Colliding); Älä spawnaa, jos tukossa (Do Not Spawn); tai Yritä uudelleen N sekunnin välein, enintään M kertaa (0: kunnes tila vapautuu). Lähellä tarkoittaa enintään Maks. etäisyyden päässä; Siirretty kertoo, että sitä siirrettiin. Lähdöt: Sitten jatkaa heti; Spawnattu, kun se on olemassa, Epäonnistui, kun se luovuttaa (uudelleenyritys voi viivästää näitä); Entiteetti, Onnistui, Siirretty ja Epäonnistumisen syy (tukossa, entiteettipaikat loppu, raja täynnä, tiedosto puuttuu, yritykset loppu, virheellinen syöte) antavat kokeilla varasuunnitelmaa, kuten toista paikkaa. Törmäys (malliluokka: cycler_sprite, cycler): Kuten luokka tekee, Ei mitään (läpikäveltävä), Laatikko, vain pelaajat tai Laatikko, pelaajat ja luodit: mallin oman kokoinen laatikko. Pelin aikana molemmat laatikot pysäyttävät myös luodit (pelimoottorissa ei ole entiteetille vain pelaajat pysäyttävää kiinteyttä; karttaeditorissa vain pelaajat on näkymätön CLIP-brush).",
       "example": "Kun kierros alkaa, solmu ”Spawnaa entiteetti” suoritetaan ja sen tulos tulostetaan.",
       "in": {
         "exec": {
@@ -17673,7 +17673,7 @@
     },
     "ent~spawn_weapon": {
       "title": "Spawnaa ase maahan",
-      "help": "Maassa makaava ase tai esine, joka poimitaan kuten kartan omat: mikä tahansa Counter-Striken ase, kranaatti, panssari tai kilpi (kilpi ja listalla M249:n jälkeen tulevat aseet vaativat Loner-Striken peli-DLL:n). Vara-ammukset annetaan poimittaessa (-1: pelin tavallinen). Palaa jälkeen tuo sen takaisin niin monen sekunnin päästä poimimisesta (0: seuraavalla kierroksella, kuten peli tekee). Sijainti: Entiteetin kohdalla (sen paikka, siirrettynä Paikallisella siirtymällä sen omaan eteen-, oikea- ja ylösuuntaan; se katsoo samaan suuntaan kuin entiteetti, jos Katso kuin entiteetti on päällä, käännettynä Kierron siirtymällä) tai Sijainnissa. Kierto (nyökkäys, kääntö, kallistus) asettaa suunnan suoraan; Nopeus panee sen liikkeelle (paikallaan oleva putoaa ja liukuu); Mittakaava muuttaa mallien ja spritejen kokoa. Jos paikka on tukossa (Unrealin Spawn Collision Handling): Spawnaa aina, ohita törmäykset (Unrealin Always Spawn: voi jäädä jumiin); Kokeile lähellä olevaa paikkaa, mutta spawnaa aina (Adjust If Possible But Always Spawn); Kokeile lähellä olevaa paikkaa, älä spawnaa, jos yhä tukossa (Adjust If Possible But Don't Spawn If Colliding); Älä spawnaa, jos tukossa (Do Not Spawn); tai Yritä uudelleen N sekunnin välein, enintään M kertaa (0: kunnes tila vapautuu). Lähellä tarkoittaa etäisyyden Maks. etäisyys sisällä; Siirretty kertoo, että sitä siirrettiin. Lähdöt: Sitten jatkaa heti; Spawnattu, kun se on olemassa, Epäonnistui, kun se luovuttaa (uudelleenyritys voi viivästää näitä); Entiteetti, Onnistui, Siirretty ja Epäonnistumisen syy (tukossa, entiteettipaikat loppu, raja täynnä, tiedosto puuttuu, yritykset loppu, virheellinen syöte) antavat kokeilla varasuunnitelmaa, kuten toista paikkaa.",
+      "help": "Maassa makaava ase tai esine, joka poimitaan kuten kartan omat: mikä tahansa Counter-Striken ase, kranaatti, panssari tai kilpi (kilpi ja listalla M249:n jälkeen tulevat aseet vaativat Loner-Striken peli-DLL:n). Vara-ammukset annetaan poimittaessa (-1: pelin tavallinen). Palautuu tuo sen takaisin niin monen sekunnin päästä poimimisesta (0: seuraavalla kierroksella, kuten peli tekee). Sijainti: Entiteetin kohdalla (sen paikka, siirrettynä Paikallisella siirtymällä sen omaan eteen-, oikea- ja ylösuuntaan; se katsoo samaan suuntaan kuin entiteetti, jos Katso kuin entiteetti on päällä, käännettynä Kierron siirtymällä) tai Sijainnissa. Kierto (nyökkäys, kääntö, kallistus) asettaa suunnan suoraan; Nopeus panee sen liikkeelle (paikallaan oleva putoaa ja liukuu); Mittakaava muuttaa mallien ja spritejen kokoa. Jos paikka on tukossa (Unrealin Spawn Collision Handling): Spawnaa aina, ohita törmäykset (Unrealin Always Spawn: voi jäädä jumiin); Kokeile lähellä olevaa paikkaa, mutta spawnaa aina (Adjust If Possible But Always Spawn); Kokeile lähellä olevaa paikkaa, älä spawnaa, jos yhä tukossa (Adjust If Possible But Don't Spawn If Colliding); Älä spawnaa, jos tukossa (Do Not Spawn); tai Yritä uudelleen N sekunnin välein, enintään M kertaa (0: kunnes tila vapautuu). Lähellä tarkoittaa enintään Maks. etäisyyden päässä; Siirretty kertoo, että sitä siirrettiin. Lähdöt: Sitten jatkaa heti; Spawnattu, kun se on olemassa, Epäonnistui, kun se luovuttaa (uudelleenyritys voi viivästää näitä); Entiteetti, Onnistui, Siirretty ja Epäonnistumisen syy (tukossa, entiteettipaikat loppu, raja täynnä, tiedosto puuttuu, yritykset loppu, virheellinen syöte) antavat kokeilla varasuunnitelmaa, kuten toista paikkaa.",
       "example": "Kun kierros alkaa, solmu ”Spawnaa ase maahan” suoritetaan ja sen tulos tulostetaan.",
       "in": {
         "exec": {
@@ -17712,8 +17712,8 @@
           "help": "Vara-ammukset: luku. Jätä tyhjäksi, niin käytetään asetusta."
         },
         "respawn": {
-          "label": "Palaa jälkeen (sekuntia)",
-          "help": "Palaa jälkeen (sekuntia): luku. Jätä tyhjäksi, niin käytetään asetusta."
+          "label": "Palautuu (sekunnin kuluttua)",
+          "help": "Palautuu (sekunnin kuluttua): luku. Jätä tyhjäksi, niin käytetään asetusta."
         }
       },
       "out": {
@@ -17787,7 +17787,7 @@
           "help": "Luku väliltä -1…1000. Jos samannimiseen liittimeen tulee johto, käytetään sitä."
         },
         "respawn": {
-          "label": "Palaa jälkeen (sekuntia; 0: seuraava kierros)",
+          "label": "Palautuu (sekunnin kuluttua; 0: seuraavalla kierroksella)",
           "help": "Luku väliltä 0–600. Jos samannimiseen liittimeen tulee johto, käytetään sitä."
         },
         "copy_rot": {
@@ -18070,7 +18070,7 @@
           "help": "Painot: lista lukuja. Tarvitsee johdon."
         },
         "items": {
-          "label": "Esineet",
+          "label": "Alkiot",
           "help": "Alkiot: lista Sisältää-kohdassa asetettua tyyppiä. Valinnainen."
         }
       },
@@ -18080,7 +18080,7 @@
           "help": "Indeksi: luku."
         },
         "item": {
-          "label": "Esine",
+          "label": "Alkio",
           "help": "Alkio: Sisältää-kohdassa asetettua tyyppiä."
         }
       },
@@ -18806,8 +18806,8 @@
           "help": "Kääntö: luku. Jätä tyhjäksi, niin käytetään asetusta."
         },
         "pitch": {
-          "label": "Sävelkorkeus",
-          "help": "Sävelkorkeus: luku. Jätä tyhjäksi, niin käytetään asetusta."
+          "label": "Nyökkäys",
+          "help": "Nyökkäys: luku. Jätä tyhjäksi, niin käytetään asetusta."
         }
       },
       "out": {
@@ -18822,7 +18822,7 @@
           "help": "Luku väliltä -360…360. Jos samannimiseen liittimeen tulee johto, käytetään sitä."
         },
         "pitch": {
-          "label": "Sävelkorkeus",
+          "label": "Nyökkäys",
           "help": "Luku väliltä -90…90. Jos samannimiseen liittimeen tulee johto, käytetään sitä."
         }
       }
@@ -18893,9 +18893,9 @@
       }
     },
     "rel~to_local": {
-      "title": "Paikalliseen avaruuteen",
+      "title": "Paikallisiin koordinaatteihin",
       "help": "Maailman sijainti pelaajan tai entiteetin näkökulmasta: X eteen, Y oikealle, Z ylös (sen suunnan mukaan; pelaajalla katseen kääntö).",
-      "example": "Kun kierros alkaa, solmun ”Paikalliseen avaruuteen” arvo luetaan ja tulostetaan palvelimen konsoliin.",
+      "example": "Kun kierros alkaa, solmun ”Paikallisiin koordinaatteihin” arvo luetaan ja tulostetaan palvelimen konsoliin.",
       "in": {
         "thing": {
           "label": "Pelaaja tai entiteetti",
@@ -18914,9 +18914,9 @@
       }
     },
     "rel~to_world": {
-      "title": "Maailman avaruuteen",
+      "title": "Maailman koordinaatteihin",
       "help": "Siirtymä pelaajasta tai entiteetistä (X eteen, Y oikealle, Z ylös, sen suunnan mukaan) maailman sijaintina.",
-      "example": "Kun kierros alkaa, solmun ”Maailman avaruuteen” arvo luetaan ja tulostetaan palvelimen konsoliin.",
+      "example": "Kun kierros alkaa, solmun ”Maailman koordinaatteihin” arvo luetaan ja tulostetaan palvelimen konsoliin.",
       "in": {
         "thing": {
           "label": "Pelaaja tai entiteetti",
@@ -18954,8 +18954,8 @@
           "help": "Eteenpäin: luku."
         },
         "right": {
-          "label": "Oikealle",
-          "help": "Oikealle: luku."
+          "label": "Oikealla",
+          "help": "Oikealla: luku."
         },
         "up": {
           "label": "Ylös",
@@ -19074,7 +19074,7 @@
     },
     "aim~point": {
       "title": "Tähtäyspiste",
-      "help": "Mihin pelaaja tähtää, Maks. etäisyyteen asti: missä linja hänen silmistään osuu, osuttu entiteetti, pinnan normaali ja osuiko se mihinkään (pelaajaa itseään ei huomioida).",
+      "help": "Mihin pelaaja tähtää, Maks. etäisyyteen asti: missä linja hänen silmistään osuu, entiteetti, johon osui, pinnan normaali ja osuiko se mihinkään (pelaajaa itseään ei huomioida).",
       "example": "Kun pelaaja spawnaa, solmun ”Tähtäyspiste” arvo luetaan ja tulostetaan palvelimen konsoliin.",
       "in": {
         "player": {
@@ -19088,16 +19088,16 @@
           "help": "Osumakohta: sijainti tai suunta (X, Y, Z)."
         },
         "ent": {
-          "label": "Osuttu entiteetti",
-          "help": "Osuttu entiteetti: entiteetti (kartan objekti)."
+          "label": "Osuman saanut entiteetti",
+          "help": "Osuman saanut entiteetti: entiteetti (kartan objekti)."
         },
         "normal": {
           "label": "Osuman normaali",
           "help": "Osuman normaali: sijainti tai suunta (X, Y, Z)."
         },
         "hit": {
-          "label": "Osuttu",
-          "help": "Osuttu: kyllä tai ei."
+          "label": "Osui",
+          "help": "Osui: kyllä tai ei."
         }
       },
       "params": {
@@ -19151,9 +19151,9 @@
       }
     },
     "flow~do_once_per_player": {
-      "title": "Kerran pelaajaa kohden",
-      "help": "Päästää kulun läpi kerran kullekin pelaajalle, kunnes Nollaa (kaikki) tai Nollaa pelaaja (silloin johdolla tuotu pelaaja).",
-      "example": "Kun pelaaja spawnaa, solmu ”Kerran pelaajaa kohden” suoritetaan.",
+      "title": "Suorita kerran pelaajaa kohden",
+      "help": "Päästää suoritusvirran läpi kerran kullekin pelaajalle, kunnes Nollaa (kaikki) tai Nollaa pelaaja (silloin johdolla tuotu pelaaja).",
+      "example": "Kun pelaaja spawnaa, solmu ”Suorita kerran pelaajaa kohden” suoritetaan.",
       "in": {
         "exec": {
           "help": "Suorittaa tämän solmun."
@@ -19180,7 +19180,7 @@
     },
     "var~toggle": {
       "title": "Käännä muuttuja",
-      "help": "Kääntää kyllä/ei-muuttujan (kyllä muuttuu eiksi, ei kylläksi); Uusi arvo on sen nykyinen arvo. Pelaajakohtainen tarvitsee pelaajan, joukkuekohtainen joukkueen.",
+      "help": "Kääntää kyllä/ei-muuttujan (Kyllä vaihtuu Ei-arvoon ja päinvastoin); Uusi arvo on sen nykyinen arvo. Pelaajakohtainen tarvitsee pelaajan, joukkuekohtainen joukkueen.",
       "in": {
         "exec": {
           "help": "Suorittaa tämän solmun."
@@ -19358,7 +19358,7 @@
     },
     "debug~log_line": {
       "title": "Lokirivi",
-      "help": "Kirjoittaa rivin AMX Mod X -lokiin (addons/amxmodx/logs), enintään Enintään sekunnissa -asetuksen verran rivejä sekunnissa tästä solmusta; loput lasketaan seuraavalle riville.",
+      "help": "Kirjoittaa rivin AMX Mod X -lokiin (addons/amxmodx/logs), tästä solmusta korkeintaan asetuksen Enintään sekunnissa verran rivejä sekunnissa; ylimenevät lasketaan mukaan seuraavalle riville.",
       "example": "Kun kierros alkaa, solmu ”Lokirivi” suoritetaan.",
       "in": {
         "exec": {

@@ -29,7 +29,7 @@
     "unreachable": "Sovellukseen ei saatu yhteyttä.",
     "somethingWrong": "Jokin meni pieleen. Yritä uudelleen."
   },
-  "exitFocus": "Poistu keskitystilasta",
+  "exitFocus": "Poistu keskittymistilasta",
   "faces": "Pinnat",
   "facing": "Suunta",
   "filters": "Suodattimet",
@@ -88,7 +88,7 @@
     "larger": "Suurempi"
   },
   "searchMaps": "Hae karttoja",
-  "seeThroughColor": "Läpinäkyvä väri",
+  "seeThroughColor": "Läpinäkyvyysväri",
   "shared": {
     "onComputerOnly": "Tee tämä tietokoneella, jolla Loner-Strike on käynnissä.",
     "setupOnComputer": "Ota se käyttöön tietokoneella, jolla Loner-Strike on käynnissä.",
@@ -115,7 +115,7 @@
   "toast": {
     "undo": "Kumoa",
     "undone": "Kumottu.",
-    "dismiss": "Ohita",
+    "dismiss": "Sulje",
     "undoSave": "Kumotaanko tallennus?"
   },
   "undo": "Kumoa",

@@ -9,7 +9,7 @@
   "look": "Ulkoasu",
   "openAround": "Tilaa ympärillä",
   "reading": "Luetaan karttaa {{map}}…",
-  "preparedNewerLonerStrike": "Tämä on valmisteltu uudemmalla Loner-Strikellä. Päivitä sovellus katsoaksesi sitä.",
+  "preparedNewerLonerStrike": "Tämä on tehty uudemmalla Loner-Strikella. Päivitä sovellus, niin voit katsoa sen.",
   "unitsAverage": "keskimäärin {{round}} yksikköä",
   "damagedMap": "Kartan 3D-tietoja ei voitu lukea. Karttatiedosto voi olla vioittunut.",
   "navArea": "Nav-alue {{id}}",

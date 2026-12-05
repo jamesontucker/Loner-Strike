@@ -55,8 +55,8 @@
   "searchNameMapPlace": "Hae nimellä, kartalla tai paikalla",
   "searchDemos": "Hae demoja",
   "server": "Palvelin",
-  "show": "Näytä {{name}} ({{FOLDER}})",
-  "showAlt": "Näytä ({{FOLDER}})",
+  "show": "Näytä demon {{name}} sijainti ({{FOLDER}})",
+  "showAlt": "Näytä sijainti ({{FOLDER}})",
   "showMyPathReplay": "Näytä reittini työkalussa ”Uusinta” demosta {{name}}",
   "showMyPathReplayAlt": "Näytä reittini työkalussa ”Uusinta”",
   "size": "Koko",
@@ -78,6 +78,6 @@
   "kindHltv": "HLTV",
   "demoCount_one": "{{count}} demo",
   "demoCount_other": "{{count}} demoa",
-  "theFolder": "kansio",
+  "theFolder": "tiedostonhallinta",
   "seconds": "{{n}} s"
 }

@@ -1,6 +1,6 @@
 {
   "decal": "· decal",
-  "pictureBecomesTextureWad": "Kuvasta tulee tekstuuri omaan WAD-tiedostoosi cstrike-kansiossa, valmiina tekemillesi kartoille. Aloita nimi merkillä { tehdäksesi sen läpinäkyvistä osista läpinäkyviä.",
+  "pictureBecomesTextureWad": "Kuvasta tulee tekstuuri omaan WAD-tiedostoosi cstrike-kansiossa, valmiina tekemillesi kartoille. Aloita nimi merkillä {, niin kuvan läpinäkyvät kohdat näkyvät pelissä läpi.",
   "wadMadeNewOne": "Täällä tekemäsi WAD tai uusi",
   "addModel": "Lisää malli…",
   "addWad": "Lisää WAD…",
@@ -82,7 +82,7 @@
   "skin": "Skini",
   "skinAlt": "Skini {{number}}",
   "sky": "Taivas",
-  "special": "Erikoinen",
+  "special": "Erikoistekstuuri",
   "speed": "Nopeus",
   "textureFileCanTBe_one": "{{count}} tekstuuritiedostoa ei voi lukea",
   "textureFileCanTBe_other": "{{count}} tekstuuritiedostoa ei voi lukea",
@@ -97,7 +97,7 @@
   "triangles": "Kolmiot",
   "n15LettersDigits": "Enintään 15 kirjainta, numeroa, _ tai -",
   "updatingPreview": "Päivitetään esikatselua",
-  "used": "Käytössä",
+  "used": "Käytössä:",
   "wadSave": "WAD, johon tallennetaan",
   "water": "Vesi",
   "whereFrom": "Mistä",
@@ -112,7 +112,7 @@
   "weaponsCarried": "Kannetut aseet",
   "weaponsGround": "Aseet maassa",
   "hostages": "Panttivangit",
-  "props": "Propit",
+  "props": "Propsit",
   "remove": "Poista",
   "yours": " · oma",
   "cantRead": " · ei voi lukea",
@@ -133,6 +133,6 @@
   "textureCountMatchingAll_other": "{{count}} tekstuuria vastaa hakua ”{{query}}” kaikissa tekstuuritiedostoissa",
   "textureCountMatchingMaps_one": "{{count}} tekstuuri vastaa hakua ”{{query}}” kartoissa",
   "textureCountMatchingMaps_other": "{{count}} tekstuuria vastaa hakua ”{{query}}” kartoissa",
-  "mapsScopeSuffix": " · tekstuurit, joita kartat kantavat sisällään",
+  "mapsScopeSuffix": " · karttoihin sisällytetyt tekstuurit",
   "andMore": "ja {{count}} muuta"
 }

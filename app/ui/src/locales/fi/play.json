@@ -1,7 +1,7 @@
 {
   "modes": {
     "show": "Näytä tilat",
-    "playingNow": "Pelissä nyt",
+    "playingNow": "Pelataan nyt",
     "note": "Jokainen tila muistaa omat asetuksensa. Jokaisessa kortissa lukee, miten hyvin botit <nowrap>sitä pelaavat.</nowrap>",
     "getMore": "Hae lisää tiloja",
     "pick": "Valitse tila",
@@ -25,7 +25,7 @@
     "startingShort": "Käynnistetään…"
   },
   "notSetUp": {
-    "title": "Ei vielä käytössä",
+    "title": "Ei vielä otettu käyttöön",
     "text": "Loner-Strike lisää peliin {{game}} botit, tilat ja Pelitilavalikon. Käyttöönotto kestää yleensä 2–8 minuuttia valinnoista riippuen, ja kaikesta, mitä se muuttaa, tehdään varmuuskopio.",
     "setUp": "Ota käyttöön",
     "stillNotOpen": "Eikö vieläkään auki? <start>Käynnistä uudelleen</start>.",
@@ -44,7 +44,7 @@
     "title": "Aloita peli",
     "openOnComputer": "{{game}} on auki tietokoneella. Aloita peli siellä sen ”New Game”-valikosta tai sulje se ja aloita peli täältä.",
     "openNotHosting": "{{game}} on auki, mutta se ei isännöi peliä. Valitse kaikki täältä, niin Loner-Strike käynnistää sen uudelleen suoraan peliisi, tai aloita peli sen ”New Game”-valikosta.",
-    "intro": "Valitse tila, kartta ja botit. Loner-Strike käynnistää pelin ja yhdistää itse.",
+    "intro": "Valitse tila, kartta ja botit. Loner-Strike käynnistää pelin ja muodostaa yhteyden siihen itse.",
     "openMods": "Avaa Modit",
     "stuck": "Eikö yhteys vieläkään muodostu? Korjaa se Modit-sivulla.",
     "fineTune": "Hienosäädä sivuilla <bots>Botit</bots>, <rules>Säännöt</rules> tai <addons>Lisäosat</addons>, ja muuta mitä tahansa myöhemmin täällä tai pelissä F3:lla.",
@@ -62,8 +62,8 @@
     "map": "Kartta",
     "mapInfo": "Viimeksi pelatut ja suosikkikartat tulevat ensin, sitten tähän tilaan tehdyt kartat. Avaa lista ja hae kirjoittamalla.",
     "timeLimit": "Aikaraja",
-    "timeLimitInfo": "Kuinka kauan karttaa pelataan ennen seuraavaa. ”Ei mitään” pelaa, kunnes vaihdat kartan.",
-    "asMode": "Tilan oma",
+    "timeLimitInfo": "Kuinka kauan karttaa pelataan ennen seuraavaa. Valinnalla ”Ei mitään” samaa karttaa pelataan, kunnes vaihdat sen.",
+    "asMode": "Tilan mukaan",
     "none": "Ei mitään",
     "noBots": "Ei yhtään",
     "minutes": "{{n}} min",

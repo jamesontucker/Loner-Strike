@@ -96,7 +96,7 @@
   },
   "direct": {
     "open": "Avaa portti reitittimestä",
-    "openInfo": "Kaverit yhdistävät suoraan tietokoneeseesi, joten ping on niin matala kuin voi. Vaatii UPnP:n päälle reitittimessä, eikä toimi, jos internetyhteytesi jakaa saman osoitteen asiakkaiden kesken.",
+    "openInfo": "Kaverit muodostavat yhteyden suoraan tietokoneeseesi, joten ping on niin matala kuin voi. UPnP:n on oltava päällä reitittimessä, eikä tämä toimi, jos operaattorisi jakaa saman osoitteen usean asiakkaan kesken.",
     "note": "Loner-Strike pyytää reititintä ohjaamaan peliliikenteen tälle tietokoneelle (UPnP) ja sulkee sen taas, kun lopetat tai suljet sovelluksen.",
     "elsewhereServer": "Suora yhteys on nyt auki portille {{port}}. Jos käynnistät sen täällä, se siirtyy tälle palvelimelle.",
     "elsewhereGame": "Suora yhteys on nyt auki portille {{port}}. Jos käynnistät sen täällä, se siirtyy tähän peliin.",
@@ -171,7 +171,7 @@
     "saving": "Tallennetaan…"
   },
   "vps": {
-    "note": "{{name}} toimii koneella {{host}}, joten kaverit yhdistävät suoraan siihen. He tarvitsevat Counter-Striken Steamissa.",
+    "note": "{{name}} toimii koneella {{host}}, joten kaverit muodostavat yhteyden suoraan siihen. He tarvitsevat Counter-Striken Steamissa.",
     "canJoin": "Kaverit voivat liittyä nyt",
     "startServer": "Käynnistä palvelin, niin kaverit voivat liittyä",
     "copyAddress": "Kopioi osoite",
@@ -179,10 +179,10 @@
   },
   "sendThis": "Lähetä tämä kavereillesi",
   "copyMessage": "Kopioi viesti",
-  "note": "He tarvitsevat Counter-Striken Steamissa. Valitse, miten he yhdistävät.",
-  "noteServer": "Kaverit liittyvät palvelimelle {{name}}. He tarvitsevat Counter-Striken Steamissa. Valitse, miten he yhdistävät.",
+  "note": "He tarvitsevat Counter-Striken Steamissa. Valitse, miten he liittyvät.",
+  "noteServer": "Kaverit liittyvät palvelimelle {{name}}. He tarvitsevat Counter-Striken Steamissa. Valitse, miten he liittyvät.",
   "lanOnly": "Tämä palvelin päästää sisään vain verkossasi olevat. Käyttääksesi tätä valitse kohdassa ”Kuka voi liittyä” joko ”Kuka tahansa, jolla on osoite” tai ”Listattu Steamissa” ja tallenna.",
-  "how": "Miten kaverit yhdistävät",
+  "how": "Miten kaverit liittyvät",
   "cantGetIn": "Eivätkö kaverit pääse sisään? <link>Mitä tarkistaa</link>.",
   "startGame": "Käynnistä peli, niin kaverit voivat liittyä",
   "fullServer": "Palvelin on täynnä, joten kavereille ei ole tilaa. Lisää pelaajapaikkoja välilehdellä ”<tab>Yleiskatsaus</tab>”.",
@@ -190,7 +190,7 @@
   "fullBots": "Palvelin on täynnä botteja, joten kavereille ei ole tilaa.",
   "makeRoom": "Tee tilaa",
   "makingRoom": "Tehdään tilaa…",
-  "kicking": "Potkitaan botteja tilan tekemiseksi…",
+  "kicking": "Potkitaan botteja, jotta kavereille tulee tilaa…",
   "inGame": "Pelissäsi: {{names}}",
-  "inviteHere": "Kutsusi näkyy täällä, kun kaverit voivat yhdistää."
+  "inviteHere": "Kutsusi näkyy täällä, kun kaverit voivat liittyä."
 }

@@ -270,7 +270,7 @@
     }
   },
   "gm_hb_radio": {
-    "name": "Lisää radiokomentoja",
+    "name": "Ylimääräiset radiokomennot",
     "options": {
       "0": "Päällä",
       "1": "Pois"
@@ -326,7 +326,7 @@
     }
   },
   "gm_bf_breakables": {
-    "name": "Botit ampuvat rikottavia",
+    "name": "Botit ampuvat rikottavia esineitä",
     "options": {
       "0": "Päällä",
       "1": "Pois"
@@ -643,7 +643,7 @@
     }
   },
   "br_zone_start": {
-    "name": "Alue alkaa",
+    "name": "Alue alkaa kutistua",
     "options": {
       "0": "20 s",
       "1": "40 s",
@@ -803,7 +803,7 @@
     }
   },
   "gm_jb_warden_wait": {
-    "name": "Vanginvartija valitaan",
+    "name": "Warden valitaan",
     "options": {
       "0": "3 s",
       "1": "6 s",
@@ -851,7 +851,7 @@
     }
   },
   "gm_jb_games": {
-    "name": "Vanginvartijan pelit",
+    "name": "Wardenin pelit",
     "options": {
       "0": "Päällä",
       "1": "Pois"
@@ -874,7 +874,7 @@
     }
   },
   "gm_jb_order_deadline": {
-    "name": "Ensimmäinen käsky ajassa",
+    "name": "Ensimmäisen käskyn aikaraja",
     "options": {
       "0": "30 s",
       "1": "60 s",
@@ -883,7 +883,7 @@
     }
   },
   "gm_jb_takeover": {
-    "name": "Vanginvartijan vaihtoaika",
+    "name": "Wardenin vaihtoaika",
     "options": {
       "0": "5 s",
       "1": "10 s",

@@ -20,14 +20,14 @@
     "6": "Hakkerit"
   },
   "botStyleNote": {
-    "0": "Pelin vakiobotit muuttamattomina: robottimaisia ja ennalta-arvattavia",
-    "4": "Uusia pelaajia: hitaat reaktiot, sprayaavat ja ohittavat paljon",
+    "0": "Pelin alkuperäiset botit muuttamattomina: robottimaisia ja ennalta-arvattavia",
+    "4": "Uusia pelaajia: hitaat reaktiot, sprayaavat ja ampuvat paljon ohi",
     "1": "Tyypillinen julkinen palvelin: muutama terävä pelaaja, useimmat keskivertoja, jotkut huonoja",
     "8": "Jokainen erilainen, aloittelijasta todella hyvään. Vakiopelaaja pitää tasonsa",
     "9": "Kaverit LANeilla: kaikkia tasoja, paljon läppää, ja he pelaavat yhdessä",
     "2": "Vankkoja pelaajia, jotka toimivat tiiminä",
     "3": "Kokeneita: nopeita, tarkkoja, lyhyitä sarjoja",
-    "10": "Hyvä tähtäys, hidas ja järjestelmällinen. Kemppaavat paljon ja puhuvat harvoin",
+    "10": "Hyvä tähtäys, hitaita ja järjestelmällisiä. Kemppaavat paljon ja puhuvat harvoin",
     "5": "Todella hyviä ja keskittyneitä. Bunnyhoppaavat taistelujen välillä",
     "6": "Hakkeriserveri: kaikki huijaavat (wallhackit, aimbotit, spinbotit, triggerbotit), kukin omalla tavallaan",
     "7": "Kaikki tapissa. Lähes jokainen lähelläsi lentävä luoti on headshot"

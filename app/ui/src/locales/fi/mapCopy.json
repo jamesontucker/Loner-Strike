@@ -15,7 +15,7 @@
   },
   "copyToServers": {
     "copyToAServer": "Kopioi kartta {{map}} palvelimelle",
-    "theMapGoesWithWhat": "Kartta kulkee tarvitsemiensa tiedostojen kanssa (tekstuurit, taivas, mallit, äänet, bottien tiedosto). Palvelimella jo olevat tiedostot pysyvät ennallaan.",
+    "theMapGoesWithWhat": "Kartan mukana kopioidaan kaikki, mitä se tarvitsee (tekstuurit, taivas, mallit, äänet, bottien tiedosto). Palvelimella jo olevat tiedostot pysyvät ennallaan.",
     "lookingAtYourServers": "Tutkitaan palvelimiasi…",
     "youHaveNoServersThat": "Sinulla ei ole vielä valmiiksi asennettuja palvelimia.",
     "servers": "Palvelimet",
@@ -32,7 +32,7 @@
   "copyFromGame": {
     "copyingMapsTo": "Kopioidaan karttoja palvelimelle {{name}}…",
     "copyMapsFromYourGame": "Kopioi karttoja pelistäsi",
-    "mapsInYourGameThat": "Pelisi kartat, joita palvelimella {{name}} ei vielä ole. Jokainen kulkee tarvitsemiensa tiedostojen kanssa; palvelimella jo olevat tiedostot pysyvät ennallaan.",
+    "mapsInYourGameThat": "Pelisi kartat, joita palvelimella {{name}} ei vielä ole. Jokaisen mukana kopioidaan kaikki, mitä se tarvitsee; palvelimella jo olevat tiedostot pysyvät ennallaan.",
     "lookingAtYourMaps": "Tutkitaan karttojasi…",
     "hasEveryMapYourGame": "Palvelimella {{name}} on kaikki pelisi kartat.",
     "searchYourMaps": "Hae karttojasi",
@@ -43,7 +43,7 @@
     "noMapsPickedYet": "Karttoja ei ole vielä valittu",
     "yourMaps": "Omat karttasi",
     "conditionZero": "Condition Zero · ",
-    "noMapsMatch": "Mikään kartta ei vastaa.",
+    "noMapsMatch": "Hakua vastaavia karttoja ei löytynyt.",
     "conditionZeroMapsUsuallyWork": "Condition Zero -kartat toimivat yleensä CS 1.6:ssa, mutta tarkista, että ne latautuvat.",
     "copy": "Kopioi",
     "copying": "Kopioidaan…",
