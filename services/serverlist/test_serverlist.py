@@ -77,6 +77,13 @@ class Tests(unittest.TestCase):
         finally:
             f.stop()
 
+    def test_plain_text_list(self):
+        servers = [{"address": "1.2.3.4:27015", "game": "cstrike"}, {"address": "play.example.com:27016", "game": "cstrike"},
+                   {"address": "5.6.7.8:27015", "game": "czero"}, {"address": "bad addr\ngs 6.6.6.6", "game": "cstrike"}]
+        self.assertEqual(sl.plain_list(servers, "cstrike"), "// Loner-Strike servers\ngs 1.2.3.4:27015\ngs play.example.com:27016\n")
+        self.assertEqual(sl.plain_list(servers, "czero/"), "// Loner-Strike servers\ngs 5.6.7.8:27015\n")
+        self.assertEqual(sl.plain_list(servers, "valve"), "// Loner-Strike servers\n")
+
     def test_nothing_answering(self):
         s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
         s.bind(("127.0.0.1", 0))

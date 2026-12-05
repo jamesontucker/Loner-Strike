@@ -492,15 +492,6 @@ pub fn player_name() -> Option<String> {
     persona_name().or_else(|| hl.as_deref().and_then(game_name_setting))
 }
 
-/// The SteamID whoever plays here has in game, for making them Owner of their own servers:
-/// only when the game here is started through Steam. A copy started without Steam plays under
-/// an ID the server gives it (Reunion, a VALVE_ one), so no Steam account found on this
-/// computer is taken for it; that owner claims their servers in game (owner_claim).
-pub fn own_player_steamid() -> Option<String> {
-    let hl = crate::navs::local_hl()?;
-    via_steam(&hl).then(|| own_steamid(Some(&hl))).flatten()
-}
-
 /// The Steam account this computer's Steam last signed in with, as an in-game SteamID
 /// ("STEAM_0:0:12345"), from loginusers.vdf: the Steam that has the game at `hl` first
 /// (.../steamapps/common/Half-Life), then this computer's usual Steam folders (Linux's,

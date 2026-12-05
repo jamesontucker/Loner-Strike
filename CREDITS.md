@@ -20,6 +20,7 @@ Downloaded at setup, one pinned version each.
 | [ReGameDLL_CS](https://github.com/rehlds/ReGameDLL_CS), in Loner-Strike's fork ([jamesontucker/ReGameDLL_CS](https://github.com/jamesontucker/ReGameDLL_CS), branch loner-strike: the bot brain) | 5.30.0.814 | s1lent and the ReGameDLL_CS contributors; the bot changes by Loner-Strike | MIT |
 | [ReHLDS](https://github.com/rehlds/ReHLDS), in Loner-Strike's fork ([jamesontucker/ReHLDS](https://github.com/jamesontucker/ReHLDS), branch loner-strike: the voice feed), for dedicated servers | 3.15.0.896 | dreamstalker, s1lent and the ReHLDS contributors | MIT |
 | [ReAPI](https://github.com/rehlds/ReAPI), for dedicated servers | 5.29.0.358 | s1lent, asmodai and the ReAPI contributors | GPL-3.0 |
+| [Reunion](https://github.com/rehlds/ReUnion), for dedicated servers (downloaded from its release, checked by sha256) | 0.2.0.34 | The Legion and the ReHLDS team | GPL-3.0 |
 | [relocalizebugfix](https://github.com/rehlds/relocalizebugfix), for dedicated servers | 2.8 | the ReHLDS team | MIT |
 
 ## Game modes
