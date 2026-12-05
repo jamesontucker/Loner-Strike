@@ -420,3 +420,17 @@ respondem-te». Personality levels: Neutra, Suave, Normal, Forte, Exagerada.
 | enraged / home range / flee point | em fúria / raio do território / ponto de fuga | |
 | built in (creature types, add-ons) | de origem | |
 | bot archetypes | e.g. Agarrado à AWP, Treinador de bancada, Rage quitter, Nazi da gramática | pub slang kept, not sanitized |
+| kill on sight (KOS, Jailbreak) | abater à vista (HUD «Abater à vista: …») | no participle |
+| Simon Says / red light, green light (calls) | O rei manda / Macaquinho do chinês (LUZ VERDE / LUZ VERMELHA) | replaces the in-game row above |
+| dodgeball / gun toss / shot for shot | Mata (HE) / Atirar a pistola / Tiro a tiro | |
+| control room / vent | sala de controlo / conduta de ventilação | |
+| muted (chat log tag) / X is now admin | com silêncio / X agora tem o cargo de Admin | gender-neutral |
+| Unbanned / Banned (toasts) | Ban retirado / Ban aplicado | |
+| Wipe and rebuild / Rebuild | Apagar e refazer / Refazer | |
+| join / console password | palavra-passe de entrada / palavra-passe da consola | passphrase (SSH) = frase-passe |
+| listen address | endereço de escuta | |
+| claim / application | reivindicar / candidatura | |
+| Star it out / Don't send it | Trocar por asteriscos / Não enviar | swear filter |
+| Acc. (stats) | Prec. | |
+| Sprite maker | Criador de sprites | |
+| mirror, delay (HLTV) | kept | |
