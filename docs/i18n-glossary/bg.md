@@ -1,0 +1,268 @@
+# Bulgarian (bg) glossary
+
+AMX Mod X code `bg` (file `loner_bg.txt`). Readers: Bulgarian CS 1.6 / CZ players (old pubs,
+clan servers, internet clubs and LAN parties, forums and Discords, YouTube). Write what they say
+in game and on forums, not textbook Bulgarian: English CS words in Cyrillic with Bulgarian grammar
+on top (ботове, рунд, фраг, респаун, кемпер, кикна, банна, ръшвай). Bulgarian Cyrillic only:
+never ы, э, ё, і, ї, є (that's Russian/Ukrainian); ъ and ь are Bulgarian (ъ is a vowel: „сървър“,
+„ръш“).
+
+## Tone and typography
+
+- Address the user as **ти** (informal singular: ти, твоят, теб), lowercase, never „Вие“.
+  Bulgarian servers, plugins and Discords all talk „ти“.
+- **Buttons and menu items: imperative singular or a noun**, as Bulgarian Windows, macOS and Steam
+  do (Bulgarian has no infinitive): „Запази“, „Отказ“, „Затвори“, „Изтрий“, „Играй“, „Инсталирай“,
+  „Настройки“. **Instructions in sentences: imperative ти** („Избери карта“, „Натисни F3“,
+  „Кликни върху…“).
+- **Busy labels**: verbal noun + „…“, never first person („Запазване…“, not „Запазвам…“):
+  „Зареждане…“, „Записване…“, „Инсталиране…“, „Изтегляне…“, „Копиране…“, „Свързване…“,
+  „Проверка…“, „Рестарт на картата…“. With a name, colon form: „Изтриване: {{name}}…“,
+  „Кик: {{name}}…“. Where the code adds „…“ itself (match `busy.*`), don't.
+- **No gendered past tense for the user or other people** („запазил си“ / „запазила си“): use
+  passive/impersonal („Запазено“, „Не успя да се запази“, „Готово“, „Изтрито“) or present
+  („%s влиза в сървъра“, „%s гласува“). Same in game.
+- **Definite article** done right: full article (-ът/-ят) on a masculine noun that is the
+  subject („Сървърът е спрян“, „Ботът стреля“), short (-а/-я) everywhere else (object, after a
+  preposition: „Спри сървъра“, „на сървъра“, „от бота“). Labels and headings take no article
+  („Сървър“, „Име на картата“).
+- **Inserted names** ({{name}}, {{map}}, {{modeName}}, {{server}}, {{game}}): Bulgarian doesn't
+  decline nouns, but don't make adjectives or participles agree with a name whose gender we don't
+  know. Put a noun before it that carries the gender: „картата {{map}} е заредена“, „режимът
+  {{modeName}}“, „сървърът {{server}} е спрян“, „играта {{game}} е отворена“; or a colon form
+  („Изтриване: {{name}}…“). Loner-Strike as a subject: present tense („Loner-Strike работи“) or
+  „приложението Loner-Strike е затворено“.
+- **UI names in sentences** go in quotes: „Натисни „Запази““, „в раздела „Модерация“ → „Банове““,
+  „избери „Всеки с адреса““. A tab is „раздел“, a button „бутон“.
+- Quotes „…“ (Bulgarian low-high), nested quotes the same „…“ (or ‚…‘ inside if it's unclear).
+  Dash: „ – “ (en dash with spaces). Decimal comma („4,2 МБ“, „0,5 с“). Thousands with a space
+  in prose („16 000“); keep „$16,000“ where the text shows the game's own money.
+- Sentence case for labels and headings (only the first word capitalized), as Bulgarian UIs do.
+- `common:listSep` „, “, `listLastSep` „ и “.
+- Units: КБ, МБ, ГБ, мс, с (сек.), мин, ч, д (дни), Гц, кГц, FPS, % („30%“ without a space is
+  common in Bulgarian UIs; either is fine, be consistent: no space).
+- **"Lost track of X"**: „Състоянието на X вече не е известно.“ / „Не знаем как е завършила тази
+  задача.“ „Lost touch with the compiler“: „Компилаторът не отговаря.“ „and N more“: „и още N“.
+
+### Plurals (CLDR bg: `_one` = exactly 1, `_other` = everything else, incl. 0 and 21)
+
+- Masculine non-person nouns after a number take the **count form** (-а/-я): „1 бот“, „2 бота“,
+  „5 бота“, „0 бота“, „21 бота“ (never „5 ботове“; „ботове“ is the plain plural without a number:
+  „Добави ботове“). The same: „3 рунда“, „10 фрага“, „4 сървъра“, „12 файла“, „2 нода“, „6 пина“,
+  „3 плъгина“, „5 реда“, „8 слота“, „2 часа“, „3 дни“ (ден → дни is irregular).
+- Masculine persons take the normal plural: „5 играчи“, „3 админи“, „2 модератори“ („двама
+  играчи“ only where the number is written as a word).
+- Feminine and neuter: plain plural („5 карти“, „3 секунди“, „10 минути“, „2 вълни“, „4 ентитита“,
+  „3 демота“).
+- A number with no plural key never gets a counted noun after it („{{n}} единици“): use a colon
+  form („щети: {{damage}}“) or an abbreviation that fits any number (ед., с, мин, ч, бр.).
+- Ordinals: bg has only `_ordinal_other`. Bulgarian ordinal suffixes depend on the number and the
+  gender (1-ви, 2-ри, 3-ти, 7-ми; 1-ва, 2-ра…), so avoid a suffix after a placeholder: "every Nth
+  wave" = „на всеки {{count}} вълни“, a place = „място № {{count}}“ / „№ {{count}}“.
+
+### Key names (Bulgarian keyboards print the English labels)
+
+Ctrl, Shift, Alt, Delete (Del), Enter, Esc, Tab, Insert, Home, End, Page Up, Page Down, Caps Lock,
+Backspace stay English. Space „Интервал“. Arrows „Стрелка нагоре/надолу/наляво/надясно“. Mouse:
+„Ляв бутон на мишката“, „Десен бутон на мишката“, „Среден бутон на мишката“, „Колелце“, „Колелце
+нагоре/надолу“, „Мишка 4/5“. Numeric keypad „Num“ („Num Enter“).
+
+### In game (`loner_bg.txt`)
+
+Cyrillic letters are 2 bytes in UTF-8: a chat line (~190 bytes) holds ~85 letters, a toast (128
+bytes) ~55, so in-game lines are short and use slang where it's shorter („респаун“, „кикнат“, „HP“).
+Player actions in present tense („%s заложи бомбата“ is past: prefer „%s залага бомбата“).
+
+## Names that stay as they are
+
+Loner-Strike, Counter-Strike, Condition Zero, CS 1.6, CZ, Tour of Duty, Steam, CrossOver, AMX Mod X,
+Metamod(-P), ReHLDS, ReGameDLL, GameBanana, Discord, GitHub, YaPB, PODBot, playit.gg, Tailscale,
+ZeroTier, Hamachi, Radmin VPN, map names (de_dust2), commands (`/rtv`, `/ready`, `nominate`), cvars,
+file names, key names in `{{...}}`, MR12/MR15, HLTV, RCON, UPnP, SteamID, FastDL, HUD, FPS.
+
+## CS gameplay
+
+| English | Български | Notes |
+|---|---|---|
+| round | рунд | рундът / рунда, „3 рунда“, рундове |
+| match | мач | Match mode = режим „Мач“ (5v5) |
+| map | карта | картата, „5 карти“; players also say „мапа“ in chat: OK in bot lines, UI says карта |
+| game mode / mode | режим | „мод“ only for installed mods |
+| mod | мод (модове) | installed content |
+| bot | бот | ботът / бота, „2 бота“, ботове (no number); never „компютър“ |
+| bot style | стил на ботовете | |
+| difficulty | трудност | Easy Лесна, Normal Нормална, Hard Трудна, Expert Експерт (agree with „трудност“) |
+| personality | характер | how strongly quirks show |
+| Terrorists / T | Терористи / T | short T as players write |
+| Counter-Terrorists / CT | Контратерористи / CT | players say „контри“ in chat lines |
+| team / side | отбор / страна | |
+| frag / kill | фраг / убийство | фрагове on scoreboards; verb „убий“ |
+| death | смърт | deaths column „Смърти“ |
+| headshot | хедшот (HS) | |
+| spawn / respawn | спаун / респаун | „спаун точка“, verb „респаунва се“; admin action „съживи“ |
+| spawn protection | защита при респаун | |
+| buy / buy time / buy menu | купуване / време за купуване / меню за купуване | |
+| money | пари | $16,000 kept |
+| freeze time | време за замразяване (freeze time) | `mp_freezetime` |
+| round time / time limit | време на рунда / лимит на времето | |
+| warmup | загрявка | |
+| knife / knife round | нож / рунд на нож | Knife arena „Арена с ножове“ |
+| AWP, Scout, Deagle, Kevlar | AWP, Scout, Deagle, кевлар (жилетка) | weapon names as players say them |
+| HE / flashbang / smoke | HE граната / флашка / смоук | |
+| primaries | основни оръжия | |
+| bomb / plant / defuse | бомба / заложи (планта) / обезвреди (дефюзни) | UI: заложи, обезвреди |
+| bombsite | бомбсайт / сайт A | „бомбата е на B“ |
+| defuse kit | дефюз кит | |
+| hostage | заложник | |
+| friendly fire | огън по своите (FF) | |
+| bunnyhop / bhop | бъни хоп / bhop | |
+| spray (logo) | спрей | spraying bullets also „спрей“ |
+| clutch, eco, rush, camp, lurker | клъч, еко, ръш (ръшвай), кемпене / кемпи, лъркър | camper „кемпер“ |
+| half-time / overtime | полувреме (смяна на страните) / продължение (овъртайм) | |
+| ready / pause / tactical pause | готов / пауза / тактическа пауза | `/ready` kept |
+| draw | равенство | |
+| scoreboard | таблица с резултати | |
+| spectate / spectator | наблюдавай / наблюдател (спек) | |
+| ping / FPS / HUD | пинг / FPS / HUD | |
+| crosshair | мерник | |
+| radar | радар | |
+| AFK / lobby | AFK / лоби | |
+| regular (returning player/bot) | редовен (редовни) | |
+| pub server | паблик | „паблик сървър“ |
+| scrim / clan war | скрим / клан вар (CW) | |
+| hacker / cheater | хакер / читър | wallhack „WH“, aimbot „аимбот“, spinbot, triggerbot „тригербот“ |
+| God mode / noclip | God mode (безсмъртие) / noclip | |
+| callouts | калаути | |
+| rock the vote / rtv | гласуване за карта (rtv) | rtm = гласуване за режим |
+| nominate | номинирай | |
+| next map / map restart | следваща карта / рестарт на картата | |
+| kick / ban / mute / gag | кик, кикни / бан, банни / мют, мютни / гаг | unban „махни бана“ |
+| slay / slap / freeze | убий (slay) / шамаросай (slap) / замрази | |
+| admin | админ (админи) | |
+| server | сървър | сървърът / сървъра, „3 сървъра“ |
+| nav / navigation mesh | nav (навигационна мрежа) | „nav файл“ (.nav) |
+| teach a map / learn a map | научи ботовете на картата / научи картата | builds the .nav |
+| waypoint | уейпойнт | other bot programs' paths |
+| teabag | тийбег | |
+| tilt | тилт | |
+
+## Game modes
+
+Kept: Deathmatch, Gun Game, Zombie Plague (Advanced), Zombie Escape, Surf, Warcraft 3, Paintball,
+Kreedz, Deathrun, Jailbreak, Base Builder, SoccerJam, SuperHero, Battle Royale, Scoutz & Knivez,
+Nemesis, Survivor. Translated: Classic „Класика“ · Free for all „Всеки срещу всеки“ · Gun Game
+(Teams/Solo) „Gun Game (отбори/соло)“ · Match (5v5) „Мач (5v5)“ · Knife Arena „Арена с ножове“ ·
+Pistols Only „Само пистолети“ · Deagle Only „Само Deagle“ · AWP Only „Само AWP“ · Grenade War
+„Гранатна война“ · Fun „Забава“ · Racing „Състезания“ · Last Stand „Последна защита“ (in sentences
+in quotes) · Hide and Seek „Криеница“ · Kreedz (climb) „Kreedz (катерене)“ · Battle Royale duos /
+squads „дуо / отряди“ · zombie modes „зомби режими“. Roll the Dice „Хвърли зара“.
+
+## The app
+
+| English | Български | Notes |
+|---|---|---|
+| app | приложение | |
+| Play (page/button) | Играй | only for playing the game; playback „Пусни“ / „Възпроизвеждане“ |
+| Rules (page) | Правила | |
+| Fun & effects | Забава и ефекти | |
+| Add-ons | Добавки | |
+| Mods | Модове | |
+| plugin | плъгин | плъгинът, „3 плъгина“, плъгини |
+| Get more | Още съдържание | page name |
+| Community | Общност | |
+| Moderation | Модерация | |
+| Players / Admins | Играчи / Админи | |
+| Servers / server | Сървъри / сървър | dedicated „дедикейтед сървър“ → „самостоятелен сървър“ |
+| host / hosting | хоствай / хостване | |
+| machine (rented Linux) | машина | |
+| player slot | слот | |
+| setup / set up | инсталация / настрой | Run full setup „Пълна инсталация“ |
+| Repair | Поправи | |
+| settings | настройки | |
+| preset | пресет | Presets „Пресети“ |
+| rotation | ротация | Rotation & extras „Ротация и още“ |
+| Tools | Инструменти | |
+| editor / map editor | редактор / редактор на карти | |
+| Quick bar | Бърза лента | |
+| skin / player model | скин / модел на играча | |
+| sound pack / pack | звуков пакет / пакет | |
+| backup / restore | резервно копие (бекъп) / възстанови | |
+| defaults | по подразбиране | Restore defaults „Възстанови по подразбиране“ |
+| install / reinstall / remove | инсталирай / преинсталирай / премахни | |
+| update | актуализация / обнови | |
+| download | изтегли / изтегляне | |
+| folder / file / log | папка / файл / лог | |
+| build / compile | изгради / компилирай | „не се компилира“ |
+| roles: Owner, Admin, Moderator, VIP | Собственик, Админ, Модератор, VIP | |
+| phone panel | панел на телефона | |
+| sign out (phones) | изключи | not an account logout |
+| AI Conversation | „Разговор с ИИ“ | feature name, in quotes in sentences |
+| AI agent / model | ИИ агент / модел | |
+| port / router / firewall / relay | порт / рутер / защитна стена (firewall) / препредаване (relay) | |
+| invite | покана / покани | |
+| favorite / hidden | любими / скрити | |
+| token | токен | |
+| human / real player | истински играч | „жив“ means alive in CS |
+| Leave them (unsaved changes) | Не ги запазвай | |
+| knocked down (revive modes) | повален | |
+
+## UI verbs
+
+Save „Запази“ · Cancel „Отказ“ · Close „Затвори“ · Back „Назад“ · OK „OK“ · Try again „Опитай
+пак“ · Undo „Отмени“ · Redo „Повтори“ · Delete „Изтрий“ · Rename „Преименувай“ · Add „Добави“ ·
+Remove „Премахни“ · Copy „Копирай“ · Open „Отвори“ · Start „Стартирай“ · Stop „Спри“ · Restart
+„Рестартирай“ · Change „Промени“ · Pick „Избери“ · Show „Покажи“ · Hide „Скрий“ · Search „Търси“
+· Apply „Приложи“ · Reset „Нулирай“ · Install „Инсталирай“ · Send „Изпрати“ · Import „Импортирай“
+· Export „Експортирай“ · Dismiss „Затвори“ · Loading… „Зареждане…“ · Saving… „Запазване…“ ·
+Working… „Работи се…“.
+
+## Feature names (docs/i18n-glossary/feature-names.md)
+
+Nothing kept in Latin letters except brands; the players' own words in Cyrillic.
+
+| English | Български |
+|---|---|
+| Game Mode Studio / Studio | Студио за режими / Студио (в Студиото, „Отвори Студиото за режими“) |
+| Creature Studio / Plugin Studio | Студио за същества / Студио за плъгини |
+| Game Mode Menu (in game) | менюто с режими |
+| Tools | Инструменти |
+| Map viewer / Radar maker / Spray maker / Nav fixer | Преглед на карти / Създаване на радар / Създаване на спрейове / Поправка на nav |
+| Callouts / Crosshair & config | Калаути / Мерник и конфиг |
+| Replay / Demo(s) | Реплей / демо, демота (tool „Демота“) |
+| Timeline / Custom Event | Таймлайн / Собствено събитие |
+| Community / Add-ons / Presets | Общност / Добавки / Пресети |
+| Kit | комплект (mode kit, turret kit); defuse kit „дефюз кит“ |
+| Badges / Beta | Значки / Бета |
+
+## Editor and Studio terms
+
+| English | Български | Notes |
+|---|---|---|
+| node / pin / wire | нод / пин / жица | нодът, „2 нода“, нодове; пинове; жици |
+| flow (pins) | поток (пинове на потока) | |
+| event / Event Graph | събитие / Граф на събитията | |
+| Function / Pure / Macro | функция / чиста функция / макрос | |
+| variable / local variable | променлива / локална променлива | |
+| struct / enum / array / map (collection) | структура / изброяване / масив / речник | „речник“ so it never reads as a game map |
+| canvas | платно | |
+| entity | ентити | neuter: ентитито, ентитита |
+| brush / face / vertex / edge | бръш / стена / връх / ръб | бръшове |
+| texture / WAD / prefab / classname | текстура / WAD / префаб / classname | |
+| grid / snapping | мрежа / прилепване към мрежата | |
+| playtest | тест в играта (плейтест) | |
+| compile / compiler / warning | компилирай / компилатор / предупреждение | |
+| leak / pointfile | теч (leak) / pointfile | |
+| breakpoint / debugger | точка на прекъсване / дебъгер | |
+| creature | същество | съществата |
+| wave / turret / perk / loot / crate | вълна / турела / пърк / лут / сандък | |
+| overview (radar picture) | обзорна карта | |
+| sprite / frame | спрайт / кадър | |
+| roll / pitch / yaw | наклон / тангаж / завой | in angle lists: „(тангаж, завой, наклон)“ |
+| unit(s) | единици, „ед.“ after numbers | |
+| hint (bot map hint) | подсказка | |
+
+Studio node titles: short, sentence case. Events as a statement („Рундът започна“, „Играч е
+убит“), actions as imperatives („Задай здраве“, „Дай оръжие“, „Създай…“, „Премахни…“), getters as
+nouns („Здраве на играча“), questions end with „?“ („Жив ли е?“, „Бот ли е?“). Pins: Then „След
+това“, True / False „Да“ / „Не“, Each „Всеки път“, Done „Готово“, Result „Резултат“, Value
+„Стойност“. Inside sentences node, pin and choice names go in „…“.
