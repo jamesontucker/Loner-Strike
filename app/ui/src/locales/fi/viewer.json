@@ -1,0 +1,19 @@
+{
+  "anglesWatched": "Vahditut kulmat",
+  "sees": "Näkee",
+  "corners": "Kulmat",
+  "areas_one": "{{count}} alue",
+  "areas_other": "{{count}} aluetta",
+  "hp": "{{name}} · {{hp}} hp",
+  "likeGameLightColors": "Kuten pelissä: valo, värit, taivas, vesi ja läpinäkyvät osat niin kuin Counter-Strike ne piirtää, pelisi omilla kirkkaus- ja gamma-asetuksilla. Kirkas: sama vaalennettuna pimeisiin nurkkiin katsomista varten.",
+  "look": "Ulkoasu",
+  "openAround": "Tilaa ympärillä",
+  "reading": "Luetaan karttaa {{map}}…",
+  "preparedNewerLonerStrike": "Tämä on valmisteltu uudemmalla Loner-Strikellä. Päivitä sovellus katsoaksesi sitä.",
+  "unitsAverage": "keskimäärin {{round}} yksikköä",
+  "damagedMap": "Kartan 3D-tietoja ei voitu lukea. Karttatiedosto voi olla vioittunut.",
+  "navArea": "Nav-alue {{id}}",
+  "navAreaPlace": "Nav-alue {{id}} · {{place}}",
+  "lookGame": "Kuten pelissä",
+  "lookBright": "Kirkas"
+}
