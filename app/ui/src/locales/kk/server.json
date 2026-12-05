@@ -438,7 +438,247 @@
     },
     "rmf": {
       "brushesCouldntReadClosed_one": "{{count}} браш тұйық пішін ретінде оқылмады және алынбады.",
-      "brushesCouldntReadClosed_other": "{{count}} браш тұйық пішін ретінде оқылмады және алынбады."
+      "brushesCouldntReadClosed_other": "{{count}} браш тұйық пішін ретінде оқылмады және алынбады.",
+      "curvedSurfacesJCK_one": "{{count}} қисық бетті (J.A.C.K. patch) GoldSrc карталарында қолдануға болмайды, сондықтан ол алынбады.",
+      "curvedSurfacesJCK_other": "{{count}} қисық бетті (J.A.C.K. patch) GoldSrc карталарында қолдануға болмайды, сондықтан олар алынбады.",
+      "fileImpossibleTextLength": "Бұл {{format}} файлында {{byte}} байтта мүмкін емес мәтін ұзындығы бар.",
+      "isntHammerRmfFile": "Бұл Hammer .rmf файлы емес (RMF белгісі жоқ).",
+      "pathsBecamePathCornerPath_one": "{{count}} жол target арқылы байланған path_corner/path_track энтитилеріне айналды.",
+      "pathsBecamePathCornerPath_other": "{{count}} жол target арқылы байланған path_corner/path_track энтитилеріне айналды.",
+      "rmfFileBrushThings": "Бұл .rmf файлында ішінде нәрселер бар браш бар, Hammer мұндайды ешқашан жазбайды.",
+      "rmfFileBrushThingsInside": "Бұл .rmf файлында ішінде нәрселер бар браш бар.",
+      "rmfFileEditorCant": "Бұл .rmf файлында бұл редактор оқи алмайтын нәрсе бар: {{kind}}.",
+      "rmfFileEditorCantRead": "Бұл .rmf файлында бұл редактор оқи алмайтын нәрсе бар: {{other}}.",
+      "rmfFileInsideEntity": "Бұл .rmf файлында энтити ішінде бұл редактор оқи алмайтын нәрсе бар: {{kind}}.",
+      "rmfFileListsVisgroups": "Бұл .rmf файлында {{count}} visgroup тізілген. Ол бүлінген болуы мүмкін.",
+      "thisFileHasABroken": "Бұл {{format}} файлында {{byte}} байтта бұзылған сан бар.",
+      "thisFileHasAnImpossible": "Бұл {{format}} файлында {{byte}} байтта мүмкін емес сан ({{count}}) бар.",
+      "thisIsntAHammerRmf": "Бұл редактор білетін Hammer .rmf файлы емес (нұсқасы {{version}}).",
+      "thisIsntAJA": "Бұл J.A.C.K. .jmf файлы емес (JHMF белгісі жоқ).",
+      "thisJmfFileHasGroups": "Бұл .jmf файлында {{count}} топ бар ({{max}} шегінен көп). Ол бүлінген болуы мүмкін.",
+      "thisJmfFileHasToo": "Бұл .jmf файлында энтити тым көп.",
+      "thisJmfFileIsVersion": "Бұл .jmf файлының нұсқасы {{version}}; бұл редактор 121 және 122 нұсқаларын оқиды.",
+      "thisJmfFileListsVisgroups": "Бұл .jmf файлында {{count}} visgroup тізілген. Ол бүлінген болуы мүмкін.",
+      "thisRmfFileDoesntStart": "Бұл .rmf файлы әлемнен басталмайды.",
+      "thisRmfFileHasGroups": "Бұл .rmf файлында {{max}} деңгейден терең топ ішіндегі топтар бар, ешбір редактор мұндайды жазбайды. Ол бүлінген болуы мүмкін.",
+      "thisRmfFileHasMore": "Бұл .rmf файлында {{max}} топтан көп. Ол бүлінген болуы мүмкін.",
+      "thisRmfFileListsVisgroups": "Бұл .rmf файлында {{count}} visgroup тізілген. Ол бүлінген болуы мүмкін."
+    },
+    "shapes": {
+      "aPieceOfTheRing": "Сақинаның бір бөлігі жалпақ шықты: оны үлкейт немесе бөліктерді азайт.",
+      "addHeightMustBeBetween": "Қосымша биіктік -4096 және 4096 аралығында болуы керек.",
+      "conesTopMustBetween": "Конустың ұшы табанының 0% және 95% аралығында болуы керек.",
+      "pickBetweenAndSides": "3 және {{max}} аралығында жақ таңда.",
+      "roundingBentPieceArch": "Дөңгелектеу арканың бір бөлігін майыстырды.",
+      "roundingBentTheCone": "Дөңгелектеу конусты майыстырды.",
+      "roundingBentTheSpike": "Дөңгелектеу шипті майыстырды.",
+      "sphereNeedsBetweenSides": "Сфераға 4 және 32 аралығында жақ керек.",
+      "thatShapeIsFlatDrag": "Бұл пішін жалпақ: үлкенірек етіп сүйре.",
+      "theArchIsTooSmall": "Арка тым кішкентай.",
+      "theArchMustGoBetween": "Арка 1 және 360 градус аралығында айналуы керек.",
+      "theRingIsTooSmall": "Сақина тым кішкентай.",
+      "theRingMustGoBetween": "Сақина 1 және 360 градус аралығында айналуы керек.",
+      "theShapeIsTooThin": "Пішін тым жіңішке: үлкенірек етіп сүйре.",
+      "theTubeMustBeThinner": "Түтік сақинаның енінен жіңішке болуы керек.",
+      "theWallMustBeThinner": "Қабырға арканың енінен жіңішке болуы керек.",
+      "tubeNeedsBetweenSides": "Түтікке 3 және 32 аралығында жақ керек."
+    },
+    "shear": {
+      "pickEdgeSelectionShear": "Қисайту үшін белгіленгеннің бір қырын таңда.",
+      "thatShearIsntANumber": "Бұл қисайту сан емес.",
+      "thatsTooSteepToShear": "Қисайтуға тым тік (әр көлденең юнитке {{max}} юниттен көп). Азырақ қисайт немесе оның орнына брашты бұр."
+    },
+    "vertex": {
+      "cornerIsntBrushAny": "Бұл төбе енді браште жоқ.",
+      "pickSomeCornersFirst": "Алдымен бірнеше төбе белгіле.",
+      "pickTwoOrMoreCorners": "Біріктіру үшін екі не одан көп төбе белгіле.",
+      "thatMoveIsntANumber": "Бұл жылжыту сан емес.",
+      "theresACornerThereAlready": "Онда бұрыннан төбе бар."
     }
+  },
+  "extras": {
+    "couldntCopy": "Көшіру мүмкін болмады: {{path}} ({{reason}}).",
+    "couldntMakeFolderWhy": "Онда бума жасау мүмкін болмады ({{reason}}).",
+    "couldntWrite": "Жазу мүмкін болмады: {{file}} ({{reason}}).",
+    "couldntWriteExtrasCfg": "extras.cfg жазылмады ({{reason}}).",
+    "couldntWriteTheChatMessages": "Чат хабарлары жазылмады ({{reason}}).",
+    "dedicatedServersRestartSchedule": "Кесте бойынша тек бөлек серверлер қайта іске қосылады.",
+    "downloadAddressStartHttp": "Жүктеу мекенжайы http:// не https:// деп басталып, бос орынсыз және тырнақшасыз болуы керек.",
+    "keepAtLeastOneMap": "Ротацияда кемінде бір карта қалдыр.",
+    "keepItToMessages": "Хабарлар {{max}} шегінен аспасын.",
+    "keepTheRotationToMaps": "Ротация {{max}} картадан аспасын.",
+    "lonerStrikeHitAnInternal": "Loner-Strike ішкі қатеге тап болды. Қайталап көр, ал қайталана берсе, «Баптаулар» бетінен диагностиканы көшір.",
+    "pickATimeLike": "05:00 сияқты уақыт таңда.",
+    "pickFolderOutsideGames": "Ойын бумасынан тыс буманы таңда.",
+    "pickTheMapToGo": "Қайтатын картаны таңда.",
+    "thatGameModeIsntInstalled": "Бұл ойын режимі орнатылмаған.",
+    "thatIsntAMapName": "Бұл карта атауы емес.",
+    "unknownGameMode": "Белгісіз ойын режимі."
+  },
+  "fastdl": {
+    "couldntMake": "Жасау мүмкін болмады: {{path}} ({{reason}}).",
+    "couldntMakeFolderWhy": "Бума жасау мүмкін болмады: {{file}} ({{reason}}).",
+    "couldntOpenTheGameFolder": "Ойын бумасы ашылмады ({{reason}}).",
+    "couldntRead": "Оқу мүмкін болмады: {{path}} ({{reason}}).",
+    "couldntReadTheServersFiles": "Бұл машинадағы сервер файлдары оқылмады (оған python3 керек, оны Loner-Strike орнатуы орнатады).",
+    "couldntReadTheServersMaps": "Бұл машинадағы сервер карталары оқылмады (оған python3 керек, оны Loner-Strike орнатуы орнатады).",
+    "couldntWriteTheManifest": "Манифест жазылмады ({{reason}}).",
+    "onlyLonerStrikesOwnServers": "Оның айнасын тек Loner-Strike-тың өз серверлері қолданады.",
+    "theServersGameFolderIsnt": "Сервердің ойын бумасы бұл машинада жоқ.",
+    "unknownServer": "Белгісіз сервер."
+  },
+  "game": {
+    "offline": "Бірде-бір ойын жүктелмеген. Оны «Ойнау» бетінен баста.",
+    "serverUsingGamesPort": "«{{name}}» сервері ойыныңның портын ({{port}}) қолданып тұр. Ойыныңнан хост ету үшін оны тоқтат.",
+    "theGameIsRunningBut": "Ойын жұмыс істеп тұр, бірақ Loner-Strike онда жауап бермейді. Картаны қайта баста; көмектеспесе, «Модтар» бетін ашып, «Жөндеу» бас."
+  },
+  "gamebanana": {
+    "installedFilesReplacingOriginalsCome_one": "Орнатылды: {{name}} ({{count}} файл, ауыстырғаны {{replaced}}; жойсаң, түпнұсқалар қайтады).",
+    "installedFilesReplacingOriginalsCome_other": "Орнатылды: {{name}} ({{count}} файл, ауыстырғаны {{replaced}}; жойсаң, түпнұсқалар қайтады).",
+    "installedFiles_one": "Орнатылды: {{name}} ({{count}} файл).",
+    "installedFiles_other": "Орнатылды: {{name}} ({{count}} файл)."
+  },
+  "hamguard": {
+    "couldntKeepCopyHam": "Бұрынғы Ham Sandwich модулінің көшірмесін сақтау мүмкін болмады ({{reason}}).",
+    "couldntPutFixedHam": "Түзетілген Ham Sandwich қайтарылмады ({{reason}}). Ойын жұмыс істеп тұр ма?",
+    "couldntReadFixedHam": "Түзетілген Ham Sandwich оқылмады ({{reason}}).",
+    "lonerStrikesFixedHam": "Қолданбада Loner-Strike түзеткен Ham Sandwich жоқ. Қолданбаны қайта орнатсаң, түзелуі керек."
+  },
+  "hlmodels": {
+    "couldntPutMdlInPlace": "{{name}}.mdl орнына қойылмады ({{details}}).",
+    "couldntReadMdl": "{{name}}.mdl оқылмады ({{reason}})."
+  },
+  "hltv": {
+    "allowAtLeastOneSpectator": "Кемінде бір көрерменге рұқсат бер немесе жазуды қос.",
+    "couldntCopyWhy": "Оны көшіру мүмкін болмады ({{reason}}).",
+    "couldntDelete": "Оны жою мүмкін болмады ({{details}}).",
+    "couldntDeleteWhy": "Оны жою мүмкін болмады ({{reason}}).",
+    "couldntOpenTheFolder": "Бума ашылмады ({{reason}}).",
+    "couldntSetHltvServer": "Серверде HLTV-ді баптау мүмкін болмады.",
+    "couldntWriteHltvsSettings": "HLTV баптаулары жазылмады ({{reason}}).",
+    "demoComputerAlready": "Бұл демо бұл компьютерде бұрыннан бар.",
+    "demoIsntThereAny": "Бұл демо енді жоқ.",
+    "demosServerUseCopy": "Демолар серверде. Біреуін ойыныңа көшіру үшін «Ойыныма көшіру» қолдан.",
+    "hltvDidntStart": "HLTV іске қосылмады ({{reason}}).",
+    "hltvIsntInThisServers": "Бұл сервердің файлдарында HLTV жоқ. Серверді тоқтатып, «Шолу» → «Қызмет көрсету» бөлімінде «Жаңарту» бас, содан соң қайталап көр.",
+    "hltvNeedsPortOwn": "HLTV-ге сервердікі емес, өз порты керек.",
+    "hltvOnUsesPortPick": "«{{name}}» серверіндегі HLTV {{port}} портын қолданады. Басқасын таңда.",
+    "hltvSetServerBut": "HLTV серверде бапталды, бірақ оның баптаулары осында сақталмады ({{reason}}).",
+    "hltvStillRecordingDemo": "HLTV бұл демоны әлі жазып жатыр. Алдымен HLTV-ді тоқтат.",
+    "hltvTakesAtMostSpectators": "HLTV ең көбі 255 көрерменді қабылдайды.",
+    "onALinuxServerHltv": "Linux серверде HLTV 27015–27020 аралығынан сервер қолданбайтын портты қолданады (сервер {{port}} портында болса, 27020).",
+    "pickDelaySeconds": "0-ден 600 секундқа дейінгі кешігуді таңда.",
+    "pickHltvPort": "1024-тен 65000-ға дейінгі HLTV портын таңда.",
+    "portAlreadyUsedMachine": "{{port}} портын бұл машинада басқа бағдарлама қолданып тұр. Басқасын таңда.",
+    "portUseAnotherProgram": "{{port}} портын басқа бағдарлама қолданып тұр. Басқа HLTV портын таңда.",
+    "portUsedGameItself": "{{port}} портын ойынның өзі қолданады. Басқа HLTV портын таңда.",
+    "serverDidntComeHltv": "Сервер іске қосылмады, сондықтан HLTV басталмады.",
+    "serverHasInsideCrossOver": "Сервер CrossOver бөтелкесінің C: дискісінің ішінде болуы керек.",
+    "serversFolderDoesntHltv": "Бұл сервердің бумасында HLTV жоқ. Оны алу үшін сервердің «Күйі» қойындысында Valve сервер файлдарын жаңарт.",
+    "startTheServerFirstHltv": "Алдымен серверді іске қос. HLTV онымен бірге басталады.",
+    "turnHltvOnFirst": "Алдымен HLTV-ді қос.",
+    "useUpToLettersNumbers": "Көрермен құпиясөзіне 32-ге дейін әріп, сан, нүкте, сызықша не астын сызу қолдан."
+  },
+  "lists": {
+    "couldntCopy": "Көшіру мүмкін болмады: {{servers}}.",
+    "oneOfThoseServersIsnt": "Ол серверлердің бірі енді жоқ немесе әлі бапталмаған.",
+    "pickWhichListToShare": "Қай тізімді бөлісетініңді таңда.",
+    "serverIsntSetUp": "Бұл сервер әлі бапталмаған.",
+    "unknownList": "Белгісіз тізім."
+  },
+  "mapcopy": {
+    "noMapsAreBeingCopied": "Дәл қазір ешбір карта көшірілмей жатыр.",
+    "pickAServerThatsSet": "Бапталған серверді таңда.",
+    "pickTheMapsToCopy": "Көшіретін карталарды таңда."
+  },
+  "mcp": {
+    "studio_tools": {
+      "aiAgentWantsWritePlace_one": "ЖИ агенті {{map}} картасының nav-ына (боттардың картасы) {{count}} жер атауын жазғысы келеді. Ескі nav «Тарихта» сақталады. Рұқсат бересің бе?",
+      "aiAgentWantsWritePlace_other": "ЖИ агенті {{map}} картасының nav-ына (боттардың картасы) {{count}} жер атауын жазғысы келеді. Ескі nav «Тарихта» сақталады. Рұқсат бересің бе?"
+    }
+  },
+  "modevote": {
+    "couldntReadTheList": "Тізім оқылмады.",
+    "couldntResetTheList": "Тізімді тастау мүмкін болмады ({{reason}}).",
+    "couldntSaveList": "Тізім сақталмады.",
+    "couldntSaveTheList": "Тізім сақталмады ({{reason}}).",
+    "pickAtLeastTwoModes": "Дауыс беруге кемінде екі режим таңда."
+  },
+  "navs": {
+    "botBrainCouldntCopied": "Бот миы көшірілмеді ({{reason}}).",
+    "botBrainCouldntRead": "Бот миы оқылмады ({{reason}}).",
+    "botFilesCouldntCopied": "Бот файлдары көшірілмеді ({{reason}}).",
+    "botsArentLearningMapsRight": "Дәл қазір боттар карта үйреніп жатқан жоқ.",
+    "couldntMakeTheHiddenServers": "Жасырын сервердің бумасы жасалмады ({{reason}}).",
+    "crossoverIsntInstalledInApplications": "CrossOver «Applications» бумасында орнатылмаған. Жасырын сервер ойын сияқты сол арқылы жұмыс істейді.",
+    "hiddenServerInsideGames": "Жасырын сервер ойынның CrossOver бөтелкесінің ішінде болуы керек.",
+    "hiddenServersFilesMissing": "Жасырын сервердің файлдары жоқ.",
+    "noFreePortHidden": "Жасырын серверге бос порт жоқ.",
+    "noServers": "Әзірге серверің жоқ.",
+    "setUpTheGameFirst": "Алдымен ойынды орнат.",
+    "stoppedBotsLearnedMaps_one": "Тоқтатылды. Боттар {{count}} картаның {{learned}} үйренді.",
+    "stoppedBotsLearnedMaps_other": "Тоқтатылды. Боттар {{count}} картаның {{learned}} үйренді.",
+    "theHiddenServerDidntStart": "Жасырын сервер іске қосылмады ({{reason}}).",
+    "theHiddenServersStartFile": "Жасырын сервердің іске қосу файлы жазылмады ({{reason}}).",
+    "valvesServerForCameWithout": "{{game}} үшін Valve сервері ботсыз келді, ал ойыныңда оған беретін бот жоқ. «Модтар» бетін ашып, «Жөндеу» бас, содан соң қайталап көр."
+  },
+  "panelApi": {
+    "couldntFindConditionZero": "Бұл компьютерден Condition Zero немесе Counter-Strike 1.6 табылмады."
+  },
+  "phone": {
+    "noNetwork": "Бұл компьютер дәл қазір желіге қосылмаған.",
+    "portBusy": "{{port}} портын басқа бағдарлама қолданып тұр, мүмкін Loner-Strike-тың екінші көшірмесі. Одан шығып, «Телефоннан кіру» баптауын өшіріп, қайта қос."
+  },
+  "playvoice": {
+    "couldntSaveKey": "Басып сөйлеу пернесі userconfig.cfg ішіне сақталмады ({{reason}}).",
+    "didntStart": "Дауыс іске қосылмады ({{reason}}).",
+    "keyCantBeBound": "Ойын бұл пернені басып сөйлеуге қолдана алмайды. Басқасын таңда.",
+    "keyTaken": "Бұл перне бос емес (ату не Loner-Strike-тың өз мәзірлері). Басқасын таңда.",
+    "noProgram": "Loner-Strike-тың бұл көшірмесінде дауыс бағдарламасы жоқ. Қолданбаны қайта орнатсаң, түзелуі керек.",
+    "stopped": "Дауыс тоқтады ({{reason}})."
+  },
+  "plugins": {
+    "amxModXIsntInstalled": "Мұнда AMX Mod X әлі орнатылмаған. Алдымен негізгілерін орнат.",
+    "compilerDidntRun": "Компилятор іске қосылмады.",
+    "couldntFindGamesInstall": "Компиляциялау үшін бұл ойынның орнатылымы табылмады.",
+    "crossoverIsntInstalledInApplications": "CrossOver «Applications» бумасында орнатылмаған, сондықтан плагинді компиляциялау мүмкін емес. Оның орнына .amxx файлын қос.",
+    "didntCompile": "Компиляцияланбады: {{errors}}",
+    "didntCompileNoReason": "Компиляцияланбады: компилятор себебін айтпады",
+    "pickAnAmxModX": "AMX Mod X плагинін таңда: .amxx файлы не оның .sma бастапқы коды.",
+    "pluginIsntOneAdded": "Бұл плагинді сен қоспағансың.",
+    "renameTheFileToUse": "Алдымен файл атауында тек әріптер, сандар, - және _ болатындай етіп атын өзгерт.",
+    "theresAlreadyAPluginCalled": "Сен мұнда қоспаған {{name}}.amxx деген плагин бұрыннан бар. Қосу үшін өзіңдікінің атын өзгерт."
+  },
+  "prefs": {
+    "badAddress": "Бұл мекенжайды ашу мүмкін емес.",
+    "noGame": "Ойын табылмады.",
+    "notGameFolder": "Бұл ішінде Counter-Strike 1.6 не Condition Zero бар Half-Life бумасы емес (онда cstrike не czero бумасы болуы керек).",
+    "notGameFolderMac": "Бұл ішінде Counter-Strike 1.6 не Condition Zero бар Half-Life бумасы емес (онда cstrike не czero бумасы болуы керек). Mac-та ол CrossOver бөтелкесінің ішінде де болуы керек.",
+    "openFolderFailed": "Бума ашылмады ({{reason}}).",
+    "openLinkFailed": "Сілтеме ашылмады ({{reason}}).",
+    "setupRunning": "Алдымен орнатудың біткенін күт.",
+    "unknownSection": "Белгісіз бөлім."
+  },
+  "remote": {
+    "appsSetupScriptMissing": "Қолданбаның орнату скриптінде бір бөлік жоқ.",
+    "couldntConnectCheckMachine": "{{host}} машинасына қосылу мүмкін болмады ({{reason}}). Машинаның жұмыс істеп тұрғанын тексер.",
+    "couldntFind": "{{host}} табылмады.",
+    "couldntFindCheckTheAddress": "{{host}} табылмады. Мекенжайды тексер.",
+    "couldntKeepCopyFixed": "Түзетілген Ham Sandwich көшірмесін сақтау мүмкін болмады ({{details}}).",
+    "couldntMakeTheServersFolder": "{{path}} үшін сервер бумасы жасалмады ({{details}}).",
+    "couldntPutTheFixedHam": "Түзетілген Ham Sandwich орнына қойылмады ({{details}}).",
+    "couldntReachOnPortCheck": "{{host}} машинасына {{ssh_port}} порты арқылы қосылу мүмкін болмады. Машинаның жұмыс істеп тұрғанын және SSH (TCP 22) ашық екенін тексер.",
+    "couldntReadTheServers": "Сервердің {{path}} файлы оқылмады ({{details}}).",
+    "couldntReadTheServersFiles": "Сервер файлдары оқылмады ({{details}}).",
+    "couldntRemoveServer": "Оны серверден алып тастау мүмкін болмады ({{details}}).",
+    "couldntSave": "Сақтау мүмкін болмады: {{path}} ({{reason}}).",
+    "couldntSeePortsUse": "Машинада қай порттар қолданылып тұрғанын көру мүмкін болмады.",
+    "couldntSend": "Жіберу мүмкін болмады: {{name}} ({{reason}}).",
+    "keyFileIsnt": "{{key}} кілт файлы жоқ.",
+    "serverCommandFailed": "Сервер мұны орындамады ({{details}}).",
+    "serverDidntAcceptKey": "Сервер кілтті қабылдамады.",
+    "serverDidntIdentifyItself": "Сервер өзін таныстырмады.",
+    "serverDidntRestart": "Сервер қайта іске қосылмады ({{details}}).",
+    "serverDidntStart": "Сервер іске қосылмады ({{details}})."
   }
 }
