@@ -7,10 +7,12 @@ What changed in each version. The downloads are on the [Releases](https://github
 <!-- DRAFT for review: written from the git log since 1.1.0 (and the ui-gaps branch). Check
 the items, the order and the summary list before the version is bumped; delete this note then. -->
 
-Nine languages, seven new modes, AI Conversation, and bots for more modes:
-- Loner-Strike in nine more languages, with a language picker; the game follows the app's language
+Ten languages, seven new modes, AI Conversation, bots that do what you ask, and bots for more modes:
+- Loner-Strike in 10 languages, with a language picker; the game follows the app's language, and bots chat, take orders and hear voice in all of them
 - New modes: Jailbreak, Racing, Zombie Escape, Fun, Grenade War and Gun Game (Solo)
-- AI Conversation (experimental): bots talk back like real players, in your games and on your servers
+- AI Conversation (experimental): bots talk back like real players, in your games and on your servers, with a Light or Full model
+- Orders and fun with your bots: timed orders, conga lines, stunts, duels, races, hide and seek and more
+- Talk to your bots on your microphone in Play
 - Bots build in Base Builder, play Zombie Plague, SoccerJam and Hide and Seek properly, ride trains and drive karts
 - Map hints: show the bots where to camp, snipe, press buttons and jump
 - Battle Royale heals in slot 5, a third-person drop, and a Parachute add-on
@@ -20,7 +22,9 @@ Nine languages, seven new modes, AI Conversation, and bots for more modes:
 - The game follows the app's language: Play starts it in that language every time.
 - Dedicated servers have a server language (Rules, Players) for players whose game doesn't say which language it uses.
 - In-game menus fit long translations: lines wrap and 8, 9 and 0 stay Back, Next and Exit.
-- Bot chat stays in English for now.
+- Bots chat and understand orders in all 10 languages. A bot answers in the language you write in when it speaks it.
+- Bots from elsewhere (Bots page): a share of bots from other countries, like a real mixed pub. They chat in their own language and some get by in English; pick which languages they speak.
+- Voice commands in all 10 languages: pick the language you speak, or let it follow the app's language.
 
 ### New modes
 - Jailbreak (jail_ and jb_ maps): prisoners and guards on Loner-Strike's own rules. The warden gives orders and runs games (Simon Says, red light green light, last to react, hide and seek), rebels are kill on sight after a warning, the last prisoner gets a last request duel, and there are freedays and special days. Bots play every role: the warden opens the cells and leads, guards escort and keep posts, some prisoners rebel, grab guns and use vents. Its settings are on the Rules and Bots pages.
@@ -35,8 +39,28 @@ Nine languages, seven new modes, AI Conversation, and bots for more modes:
 
 ### AI Conversation (experimental)
 - Bots can write their own chat replies with Loner-Strike's own conversation model, so they talk back like real players and understand what you ask them. Game events still use the written lines.
-- Loner-Strike's own model, made for this game, is the one model offered. The outside test models are gone; if you had one picked, ours is used instead.
-- Each way to play has its own switch: your own game on the Bots page, and each server on its Bots tab. On a Linux server the model runs on the server's machine. It needs a 550 MB download, about 1 GB of free memory and some CPU while bots reply.
+- Two models, both Loner-Strike's own and made for this game: Light is fast and works on most PCs; Full writes better stories and conversation but needs a strong PC. A "Recommended for this PC" tag shows which one fits, and ⓘ says what each is. Picking one you don't have downloads it and switches when it's done.
+- The outside test models are gone; if you had one picked, ours is used instead.
+- Better stories and banter: bots tell stories in parts, bring up what just happened on the map, and keep short back-and-forths going with each other.
+- Each way to play has its own switch and model: your own game on the Bots page, and each server on its AI & voice tab. On a Linux server the model runs on the server's machine. Light is a 550 MB download and needs about 1 GB of free memory while bots reply; Full is 1.3 GB and needs about 3 GB and several CPU cores.
+
+### Orders and fun
+- Orders with a time on them: "hold B for 2 minutes", "till the plant", "rest of the round" or "till I say stop".
+- Fun with your bots: do something crazy (stunts in each bot's own style), conga line, circle around me, dance, line up, bow to the MVP, a gun pile party.
+- Teamwork asks: trade me, boost me, cover me while I plant, fake with the nades, don't peek wait for me, where's the last guy and how hurt is he, you two stick together.
+- Games with your bots: knife fight me (with a crowd cheering), shoot each other with friendly fire on, race me, hide and seek with a bot seeker counting in chat, rules for a round (pistols, AWP, Deagle, knife, Scout or shotguns only).
+- Gift me this gun, teach me a spot (dust2, inferno, nuke and train), roast me, say something nice.
+- Bots remember: a grudge after a rude line (sorry clears it), favors they ask back, cocky and tilted moods, and clanmates stick up for each other.
+- Orders never feel ignored: a busy bot passes the order on or does it after the fight, and a bot that can't says why (broke, too far, buy time over). Bots follow orders at Always means any bot that can, does.
+- Bots follow orders now starts at Mostly.
+- Ask a bot to vote for a map or mode and bots lean that way; people's votes still decide.
+
+### Voice
+- Talk to your bots on your microphone in Play, always on or push to talk, as host. Settings are under AI Conversation on the Bots page, with a microphone picker and level meter. Your voice stays on this computer.
+- A speech model choice: Base is fast and fine for most players; Small is more accurate, mostly with game noise or in languages Base gets wrong, but slower. "Recommended for this PC" shows which fits.
+- Voice no longer turns small talk or questions into orders it made up.
+- "Guys", "everyone" and "you two" reach the whole group.
+- Windows: voice hears each line much faster.
 
 ### Bots
 - Base Builder: bots build bases from the map's blocks, hold the door and pick classes like players.
@@ -44,6 +68,9 @@ Nine languages, seven new modes, AI Conversation, and bots for more modes:
 - SoccerJam: the bot brain plays it, with more goals and passes.
 - Hide and Seek: hiders flee by safe routes and sneak, seekers follow what they see.
 - Bots ride trains, lifts and track trains in Fun and Zombie Escape, and drive karts in Racing.
+- Bots get further on Zombie Escape maps.
+- Bots glance at whoever talks near them: the one you named, a few for a line to everyone. Not mid-fight or while planting.
+- Bot settings come in sections (Difficulty & style, Talking, Orders & teamwork, Skill & aim, and more), and ⓘ beside Bot style, game mode pickers and other choices explains every option, on the Bots and Play pages and each server's pages.
 - In Classic, bots use a map's teleports and keep out of one-way trap rooms.
 - Bots look around more cheaply, and our plugins run without the debug flag, so busy servers keep their frame rate.
 
@@ -63,6 +90,9 @@ Nine languages, seven new modes, AI Conversation, and bots for more modes:
 
 ### Discord
 - The 'people are on' message names the server.
+
+### Fixes
+- Servers get every plugin include file again, so bot chat updates instead of keeping the old version.
 
 ## 1.1.0
 
