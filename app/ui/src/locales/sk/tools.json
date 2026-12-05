@@ -1,0 +1,176 @@
+{
+  "mapGameDoesnt": "mapa, ktorú tvoja hra nemá",
+  "recordingCsvFilePer": "Záznam je súbor .csv pre každý zápas, ktorý zapisuje plugin gm_simrec, kým beží simulátor. Otvoríš ho tlačidlom „Otvoriť záznam…“.",
+  "recordingCsvFilePerFolder": "Záznam je súbor .csv pre každý zápas, ktorý zapisuje plugin gm_simrec, kým beží simulátor. Otvoríš ho tlačidlom „Otvoriť záznam…“ alebo ich daj do <folder>{{folder}}</folder> a ukážu sa tu.",
+  "backRecordings": "Späť na záznamy",
+  "beta": "Beta",
+  "camera": "Kamera",
+  "clickWatch": "{{file}}: klikni a pozri si ho",
+  "couldntListRecordings": "Záznamy sa nepodarilo vypísať.",
+  "couldntOpen": "Nepodarilo sa otvoriť: {{map}}",
+  "couldntOpenFile": "Ten súbor sa nepodarilo otvoriť.",
+  "couldntOpenRecording": "Tento záznam sa nepodarilo otvoriť",
+  "facing": "{{xyz}} · natočenie {{degrees}}°",
+  "getMap": "Získať mapu",
+  "groups": {
+    "create": {
+      "label": "Tvoriť",
+      "blurb": "Stavaj vlastné mapy, herné režimy, tvory a pluginy."
+    },
+    "mapTools": {
+      "label": "Nástroje máp",
+      "blurb": "Priprav akúkoľvek mapu pre botov aj hráčov: oprav, čo chýba, nauč botov, pomenuj miesta, urob radar."
+    },
+    "personalize": {
+      "label": "Prispôsobenie",
+      "blurb": "Urob si hru po svojom: zameriavač a klávesy, kto sú boti, tvoj sprej."
+    },
+    "watch": {
+      "label": "Sledovanie a prieskum",
+      "blurb": "Prezeraj mapy, sleduj zápasy botov a demá, prechádzaj textúry a modely."
+    },
+    "share": {
+      "label": "Zdieľanie",
+      "blurb": "Nájdi, čo ostatní vytvorili v Loner-Strike, a zdieľaj svoje."
+    }
+  },
+  "lonerStrikeCantFind": "Loner-Strike v tvojej hre zatiaľ nenašiel žiadne mapy. Pridaj nejaké cez „Získať ďalšie“ alebo stránku Mapy a potom sa vráť a nazri do nich.",
+  "makeOwnMapsModes": "Vytvor vlastné mapy a režimy, priprav akúkoľvek mapu pre botov a urob si hru po svojom. Editor máp a štúdiá sú v bete.",
+  "min": "{{round}} min",
+  "minS": "{{floor}} min {{sec}} s",
+  "sec": "{{sec}} s",
+  "botsCount_one": "{{n}} bot",
+  "botsCount_few": "{{n}} boti",
+  "botsCount_other": "{{n}} botov",
+  "playersCount_one": "{{n}} hráč",
+  "playersCount_few": "{{n}} hráči",
+  "playersCount_other": "{{n}} hráčov",
+  "killsPart_one": " · {{n}} zabitie",
+  "killsPart_few": " · {{n}} zabitia",
+  "killsPart_other": " · {{n}} zabití",
+  "noMapsMatch": "Žiadna mapa nezodpovedá „{{query}}“.",
+  "noMapsYet": "Zatiaľ žiadne mapy",
+  "noRecordingsYet": "Zatiaľ žiadne záznamy",
+  "notAvailable": "Nie je k dispozícii.",
+  "nothingShow": "Nie je čo ukázať",
+  "computer": "Len na počítači",
+  "openRecording": "Otvoriť záznam…",
+  "openMapSimulator": "Otvoriť Simulátor máp",
+  "opening": "Otváranie…",
+  "openingRecording": "Otváranie záznamu…",
+  "otherMap": "Iná mapa",
+  "otherRecording": "Iný záznam",
+  "pickMapLookInside": "Vyber mapu a nazri do nej",
+  "readingMap": "Čítanie mapy…",
+  "readingRecording": "Čítanie záznamu…",
+  "recordingNewestFirstClickOne_one": "{{count}} záznam, najnovšie hore. Klikni naň a pozri si ho.",
+  "recordingNewestFirstClickOne_few": "{{count}} záznamy, najnovšie hore. Klikni na jeden a pozri si ho.",
+  "recordingNewestFirstClickOne_other": "{{count}} záznamov, najnovšie hore. Klikni na jeden a pozri si ho.",
+  "registry": {
+    "editor": {
+      "label": "Editor máp",
+      "blurb": "Stavaj vlastné mapy z brushov, ako v Hammeri, v jednom 3D pohľade."
+    },
+    "studio": {
+      "label": "Štúdio herných režimov",
+      "blurb": "Poskladaj herný režim z nodov a káblov, potom ho otestuj s botmi a sleduj, ako beží."
+    },
+    "creatures": {
+      "label": "Štúdio tvorov",
+      "blurb": "Vytvor tvory, ktoré na teba režimy pošlú: zombíkov, votrelcov, veže a bossov, aj s ich vlnami."
+    },
+    "plugins": {
+      "label": "Štúdio pluginov",
+      "blurb": "Píš pluginy AMX Mod X s návrhmi a dokumentáciou a jedným kliknutím ich vyskúšaj v hre."
+    },
+    "doctor": {
+      "label": "Doktor máp",
+      "blurb": "Nájdi chýbajúce textúry, modely, zvuky, zoznam na stiahnutie alebo nav mapy bez hrania a oprav ich."
+    },
+    "health": {
+      "label": "Simulátor máp",
+      "blurb": "Boti pár minút hrajú zápas na mape; správa ukáže, kde bojujú, padajú, zasekávajú sa alebo kam nikdy nejdú."
+    },
+    "navfix": {
+      "label": "Opravár navu",
+      "blurb": "Oprav, kadiaľ boti môžu chodiť: pridaj trámy a rímsy, ktoré minuli, prepoj oblasti, označ zoskoky."
+    },
+    "callouts": {
+      "label": "Callouty",
+      "blurb": "Pomenuj miesta na mape, aby boti hovorili, kde sú, a rozumeli, kde myslíš."
+    },
+    "radar": {
+      "label": "Tvorca radaru",
+      "blurb": "Vytvor overview mapy: obrázok zhora, ktorý vidia diváci a sledujúci HLTV, nakreslený z mapy."
+    },
+    "playercfg": {
+      "label": "Zameriavač a config",
+      "blurb": "Nastav si zameriavač, klávesy, myš a pripojenie, so zameriavačom kresleným naživo."
+    },
+    "people": {
+      "label": "Ľudia botov",
+      "blurb": "Rozhodni, kto sú boti: druhy ľudí, ako hrajú a hovoria a mená štamgastov."
+    },
+    "spray": {
+      "label": "Tvorca sprejov",
+      "blurb": "Urob si sprej do hry z obrázkov, nápisov a nálepiek a uvidíš ho tak, ako ho kreslí hra."
+    },
+    "map": {
+      "label": "Prehliadač máp",
+      "blurb": "Prejdi sa po mape: spawny, dvere, triggery, nav botov a čo sa naučili."
+    },
+    "replay": {
+      "label": "Prehrávanie",
+      "blurb": "Sleduj zaznamenaný zápas botov: kam ktorý bot išiel, prečo a kde spadol."
+    },
+    "demos": {
+      "label": "Demá",
+      "blurb": "Tvoje nahraté demá a demá z HLTV tvojich serverov: čo v nich je, premenovanie, mazanie, prehrávanie."
+    },
+    "assets": {
+      "label": "Textúry a modely",
+      "blurb": "Prechádzaj všetky textúry a modely v hre, pridaj vlastné alebo získaj ďalšie."
+    },
+    "community": {
+      "label": "Komunita",
+      "blurb": "Nájdi mapy, režimy a ďalšie veci vytvorené v Loner-Strike a vyskúšaj ich jedným kliknutím; publikuj svoje."
+    }
+  },
+  "replaysComeMapSimulator": "Záznamy pochádzajú zo Simulátora máp: boti hrajú mapu a ty sleduješ, kam chodili.",
+  "searchMaps": "Hľadať mapy",
+  "showMoreLeft": "Zobraziť ďalšie (zostáva {{left}})",
+  "somethingWentWrong": "Niečo sa pokazilo.",
+  "somethingWentWrongReading": "Pri čítaní tejto mapy sa niečo pokazilo.",
+  "text": "{{players}} · {{mins}}{{thoughts}}",
+  "mapIsntGameMore": "Tá mapa už v tvojej hre nie je.",
+  "mapIsntComputer": "Tá mapa nie je na tomto počítači",
+  "n3dViewStopped": "3D pohľad sa zastavil",
+  "fileIsntGame": "Súbor {{wads}} v tvojej hre nie je.",
+  "texturesMissingList_one": "Chýba {{count}} textúra: {{list}}{{more}}. Zobrazuje sa ako purpurová šachovnica.",
+  "texturesMissingList_few": "Chýbajú {{count}} textúry: {{list}}{{more}}. Zobrazujú sa ako purpurová šachovnica.",
+  "texturesMissingList_other": "Chýba {{count}} textúr: {{list}}{{more}}. Zobrazujú sa ako purpurová šachovnica.",
+  "testRoomNoNav": "Testovacia miestnosť nemá nav.",
+  "testRoomNoKnowledge": "Testovacia miestnosť nemá znalosti.",
+  "filesArentGame": "Tieto súbory v tvojej hre nie sú: {{list}}.",
+  "mapFileNoSurfaces": "Tento súbor mapy nemá žiadne povrchy na kreslenie. Môže byť nedokončený alebo poškodený.",
+  "mapsEntitiesCouldntRead": "Entity tejto mapy sa nepodarilo prečítať, takže spawny a dvere nie sú vidieť.",
+  "recordingGetMapOpen": "Mapa tohto záznamu: {{map}}. Získaj mapu a potom záznam otvor znova.",
+  "tools": "Nástroje",
+  "toolsWorkComputerRunning": "Nástroje fungujú na počítači, kde beží Loner-Strike.",
+  "wasdMoveShiftFaster": "WASD pohyb · Shift rýchlejšie · Klik vyberá · Esc pustí",
+  "cameraGameUnitsX": "Kde je kamera v jednotkách hry (x y z) a kam sa pozerá",
+  "botThoughts": " · s myšlienkami botov",
+  "computersGraphicsStoppedDrawing": "Grafika tvojho počítača prestala mapu kresliť. To sa môže stať po uspaní alebo aktualizácii ovládača.",
+  "systemCantShow3d": "Tvoj systém nevie zobraziť 3D",
+  "lonerStrikeCouldntStart": "Loner-Strike na tomto počítači nemohol spustiť 3D kreslenie. Zvyčajne pomôže aktualizácia systému alebo ovládačov grafiky.",
+  "dragTurnRightDrag": "Ťahanie otáča · Ťahanie pravým posúva · Koliesko približuje · Klik vyberá",
+  "clickViewLookAround": "Klikni do pohľadu a rozhliadaj sa",
+  "dragMoveScrollZoom": "Ťahanie posúva · Koliesko približuje · Klik vyberá",
+  "unknownMap": "neznáma mapa",
+  "cameraOrbit": "Orbita",
+  "cameraFly": "Let",
+  "cameraTop": "Zhora",
+  "atPoint": "na {{point}}",
+  "damagedKnowledge": "Súbor znalostí tejto mapy sa nepodarilo prečítať. Môže byť poškodený; hranie mapy s botmi ho zostaví znova.",
+  "damagedRecording": "Tento záznam sa nepodarilo prečítať. Môže byť odseknutý alebo poškodený."
+}
