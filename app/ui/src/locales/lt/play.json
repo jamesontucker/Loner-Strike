@@ -19,7 +19,7 @@
     "startAgain": "Vis dar neatsidarė? Paleisk dar kartą",
     "restartPlayMode": "Paleisti {{game}} iš naujo ir žaisti režimą {{mode}} žemėlapyje {{map}}",
     "restartPlay": "Paleisti {{game}} iš naujo ir žaisti žemėlapyje {{map}}",
-    "playMode": "Žaisti režimą {{mode}} žemėlapyje {{map}}",
+    "playMode": "Žaisti: {{mode}}, {{map}}",
     "play": "Žaisti žemėlapyje {{map}}",
     "restartingShort": "Paleidžiama iš naujo…",
     "startingShort": "Paleidžiama…"

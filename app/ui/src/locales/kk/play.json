@@ -19,7 +19,7 @@
     "startAgain": "Әлі ашылмады ма? Қайта баста",
     "restartPlayMode": "{{game}} ойынын қайта қосып, {{map}} картасында {{mode}} ойнау",
     "restartPlay": "{{game}} ойынын қайта қосып, {{map}} картасында ойнау",
-    "playMode": "{{map}} картасында {{mode}} ойнау",
+    "playMode": "Ойнау: {{mode}}, {{map}}",
     "play": "Ойнау: {{map}}",
     "restartingShort": "Қайта қосылуда…",
     "startingShort": "Іске қосылуда…"
