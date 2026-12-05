@@ -232,7 +232,7 @@
     "heard": "Nə eşitdi (logu)",
     "removeOnComputer": "Silmək üçün Loner-Strike işləyən kompüterdən istifadə edin.",
     "models": "Nitq və anlama modelləri",
-    "limits": "Hələlik yalnız ingilis dili. Botlara yalnız komanda yoldaşlarının səsi çatır.",
+    "limits": "Botlara yalnız komanda yoldaşlarının səsi çatır.",
     "installSize": "Quraşdır ({{size}})",
     "installingPct": "Quraşdırılır… {{pct}}% (cəmi {{size}})",
     "installedShort": "Botlara səsli əmrlər quraşdırıldı.",
@@ -246,7 +246,9 @@
       "models": "Modellər serverə endirilir… {{pct}}% (cəmi {{size}})",
       "start": "Serverdə səs başladılır…",
       "off": "Səs serverdən silinir…"
-    }
+    },
+    "outdated": "Bu serverdə səs hələ əvvəl seçilmiş dili və ya nitq modelini işlədir.",
+    "update": "Serveri yenilə"
   },
   "playVoice": {
     "use": "Botlarla danış",
@@ -268,7 +270,6 @@
     "silentWindows": "Mikrofondan səs gəlmir. Onun səssizə alınmadığını və Windows-un tətbiqlərə ondan istifadəyə icazə verdiyini yoxlayın («Settings > Privacy > Microphone»).",
     "unsupported": "Mikrofondan səsli əmrlər Windows və Mac tətbiqlərində işləyir.",
     "noProgram": "Loner-Strike-ın bu nüsxəsində səs proqramı yoxdur. Tətbiqi yenidən quraşdırmaq bunu düzəltməlidir.",
-    "englishOnly": "Hələlik yalnız ingilis dili.",
     "key": "Basıb danış düyməsi",
     "keyIsVoice": "Oyundakı səs düyməniz, ona görə eyni hiss olunur (yenə də digər oyunçularla da danışır).",
     "keyOther": "Oyundakı səs düyməniz {{key}}; bu düymə digər oyunçularla da danışır.",
@@ -289,6 +290,21 @@
     "askFirstPtt": "«Basıb danış» userconfig.cfg faylınıza düymə bind-i yazır.",
     "askInstall": "Əvvəlcə nitq modelləri lazımdır ({{size}}): bu kompüter üçün bir dəfə quraşdırılır və serverlərinizin səsi ilə ortaq işlədilir.",
     "turnOn": "Aç"
+  },
+  "voiceChoice": {
+    "language": "Danışdığınız dil",
+    "languageInfo": "Səsli əmrlər bu dili başa düşür. «Avtomatik» tətbiqin dilini izləyir. Dil hər cümlə üçün təxmin edilmir, əvvəlcədən seçilir, çünki bir neçə sözdən təxmin çox vaxt səhv çıxır. Bu kompüterdəki öz oyunlarınız və serverləriniz üçün bir seçim; Linux serveri onu orada səs qurulanda alır.",
+    "auto": "Avtomatik ({{name}})",
+    "asSaid": "Bu dildəki cümlələr botlara dediyiniz kimi çatır.",
+    "model": "Nitq modeli",
+    "base": "Base",
+    "small": "Small",
+    "baseInfo": "Sürətli: əksər kompüterlərdə qısa cümləni bir saniyədən xeyli az vaxtda eşidir, endirmə həcmi də kiçikdir. Əksər oyunçular üçün düzgün seçim.",
+    "smallInfo": "Daha dəqiqdir, xüsusən arxada oyun səsi olanda və Base-in tez-tez səhv saldığı dillərdə, amma təxminən üç dəfə yavaşdır və endirmə həcmi də böyükdür. Güclü kompüterlər üçün.",
+    "smallSlow": "Bu kompüterdə Small hər cümləni eşitmək üçün bir neçə saniyə çəkə bilər. Base daha sürətlidir.",
+    "recommended": "Bu kompüter üçün tövsiyə olunur",
+    "downloaded": "Endirilib",
+    "notDownloaded": "Seçiləndə endirilir"
   },
   "files": {
     "parts_one": "{{count}} hissə",

@@ -230,7 +230,7 @@
     "heard": "Yang didengar (log-nya)",
     "removeOnComputer": "Untuk menghapusnya, pakai komputer yang menjalankan Loner-Strike.",
     "models": "Model ucapan dan pemahaman",
-    "limits": "Sementara cuma bahasa Inggris. Cuma suara teman satu tim yang sampai ke bot.",
+    "limits": "Cuma suara teman satu tim yang sampai ke bot.",
     "installSize": "Instal ({{size}})",
     "installingPct": "Menginstal… {{pct}}% dari {{size}}",
     "installedShort": "Perintah suara bot terinstal.",
@@ -244,7 +244,9 @@
       "models": "Mengunduh model ke server… {{pct}}% dari {{size}}",
       "start": "Memulai suara di server…",
       "off": "Menghapus suara dari server…"
-    }
+    },
+    "outdated": "Suara di server ini masih memakai bahasa atau model ucapan yang dipilih sebelumnya.",
+    "update": "Perbarui server"
   },
   "playVoice": {
     "use": "Ngobrol dengan bot",
@@ -266,7 +268,6 @@
     "silentWindows": "Tidak ada suara dari mikrofon. Pastikan tidak di-mute, dan Windows mengizinkan app memakainya (“Pengaturan > Privasi > Mikrofon”).",
     "unsupported": "Perintah suara dari mikrofon jalan di app Windows dan Mac.",
     "noProgram": "Salinan Loner-Strike ini tidak menyertakan program suara. Instal ulang app seharusnya memperbaikinya.",
-    "englishOnly": "Sementara cuma bahasa Inggris.",
     "key": "Tombol tekan untuk bicara",
     "keyIsVoice": "Tombol voice kamu di game, supaya rasanya sama (tetap bicara ke pemain lain juga).",
     "keyOther": "Tombol voice kamu di game adalah {{key}}; yang ini juga bicara ke pemain lain.",
@@ -287,6 +288,21 @@
     "askFirstPtt": "“Tekan untuk bicara” memasang bind tombol di userconfig.cfg kamu.",
     "askInstall": "Butuh model ucapan dulu ({{size}}), diinstal sekali untuk komputer ini dan dipakai bersama suara di server kamu.",
     "turnOn": "Aktifkan"
+  },
+  "voiceChoice": {
+    "language": "Bahasa yang kamu ucapkan",
+    "languageInfo": "Perintah suara memahami bahasa ini. “Otomatis” mengikuti bahasa app. Bahasanya ditetapkan, bukan ditebak per kalimat, karena tebakan dari beberapa kata sering salah. Satu pilihan untuk game kamu sendiri dan server-mu di komputer ini; server Linux mendapatkannya saat suara disiapkan di sana.",
+    "auto": "Otomatis ({{name}})",
+    "asSaid": "Kalimat dalam bahasa ini diteruskan ke bot persis seperti yang kamu ucapkan.",
+    "model": "Model ucapan",
+    "base": "Base",
+    "small": "Small",
+    "baseInfo": "Cepat: menangkap kalimat pendek dalam waktu jauh di bawah satu detik di kebanyakan komputer, dan unduhannya lebih kecil. Pilihan yang pas untuk kebanyakan pemain.",
+    "smallInfo": "Lebih akurat, terutama kalau ada suara game di latar dan untuk bahasa yang sering salah ditangkap Base, tapi sekitar tiga kali lebih lambat dan unduhannya lebih besar. Untuk komputer yang kuat.",
+    "smallSlow": "Di komputer ini Small bisa butuh beberapa detik untuk menangkap tiap kalimat. Base lebih cepat.",
+    "recommended": "Disarankan untuk PC ini",
+    "downloaded": "Diunduh",
+    "notDownloaded": "Diunduh saat dipilih"
   },
   "files": {
     "parts_other": "{{count}} bagian",

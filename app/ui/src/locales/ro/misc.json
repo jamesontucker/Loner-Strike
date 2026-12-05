@@ -248,7 +248,9 @@
       "models": "Se descarcă modelele pe server… {{pct}}% din {{size}}",
       "start": "Se pornește vocea pe server…",
       "off": "Se elimină vocea de pe server…"
-    }
+    },
+    "outdated": "Vocea de pe serverul ăsta folosește încă limba sau modelul de vorbire alese înainte.",
+    "update": "Actualizează serverul"
   },
   "playVoice": {
     "use": "Vorbește cu boții",
@@ -270,7 +272,6 @@
     "silentWindows": "Niciun sunet de la microfon. Verifică să nu fie pe mute și că Windows le permite aplicațiilor să-l folosească (Setări, Confidențialitate, Microfon).",
     "unsupported": "Comenzile vocale de la microfon merg în aplicațiile de Windows și Mac.",
     "noProgram": "Copia asta de Loner-Strike nu include programul de voce. Reinstalarea aplicației ar trebui să rezolve.",
-    "englishOnly": "Deocamdată doar în engleză.",
     "key": "Tasta push-to-talk",
     "keyIsVoice": "Tasta ta de voce din joc, ca să se simtă la fel (vorbește în continuare și cu ceilalți jucători).",
     "keyOther": "Tasta ta de voce din joc e {{key}}; asta vorbește și cu ceilalți jucători.",
@@ -291,6 +292,21 @@
     "askFirstPtt": "Push-to-talk pune un bind de tastă în userconfig.cfg.",
     "askInstall": "Are nevoie întâi de modelele de vorbire ({{size}}), instalate o singură dată pe calculatorul ăsta și comune cu vocea serverelor tale.",
     "turnOn": "Pornește"
+  },
+  "voiceChoice": {
+    "language": "Limba în care vorbești",
+    "languageInfo": "Comenzile vocale înțeleg limba asta. „Automat” urmează limba aplicației. E setată, nu ghicită la fiecare replică, pentru că o ghicire din câteva cuvinte e deseori greșită. O singură alegere pentru jocurile tale și serverele tale de pe calculatorul ăsta; un server Linux o primește când i se instalează vocea.",
+    "auto": "Automat ({{name}})",
+    "asSaid": "Replicile în limba asta ajung la boți exact cum le spui.",
+    "model": "Model de vorbire",
+    "base": "Base",
+    "small": "Small",
+    "baseInfo": "Rapid: aude o replică scurtă în mult sub o secundă pe majoritatea calculatoarelor, iar descărcarea e mai mică. Alegerea potrivită pentru majoritatea jucătorilor.",
+    "smallInfo": "Mai precis, mai ales cu zgomotul jocului pe fundal și în limbile pe care Base le greșește des, dar cam de trei ori mai lent și cu o descărcare mai mare. Pentru calculatoare puternice.",
+    "smallSlow": "Pe calculatorul ăsta, Small poate avea nevoie de câteva secunde ca să audă fiecare replică. Base e mai rapid.",
+    "recommended": "Recomandat pentru PC-ul ăsta",
+    "downloaded": "Descărcat",
+    "notDownloaded": "Se descarcă dacă îl alegi"
   },
   "files": {
     "parts_one": "{{count}} parte",

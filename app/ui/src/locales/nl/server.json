@@ -1804,6 +1804,7 @@
     "stillSettingUp": "Spraak wordt nog ingesteld op de server. Wacht tot dat klaar is.",
     "theVoiceProgramDidntArrive": "Het spraakprogramma is niet volledig op de server aangekomen ({{details}}). Probeer het opnieuw.",
     "turnOffFailed": "Kon spraak niet uitzetten op de server ({{reason}}). Probeer het opnieuw; blijft het mislukken, kijk dan in het paneel “Beveiliging en status” van de server.",
+    "unknownLanguage": "Spraakopdrachten kennen die taal niet.",
     "voiceDidntStartTryTurning": "Spraak is niet gestart ({{reason}}). Zet het uit en weer aan, of klik op “Verwijderen” en installeer het opnieuw.",
     "voiceOnALinuxServer": "Spraak op een Linux-server stel je in op de pagina van die server."
   },

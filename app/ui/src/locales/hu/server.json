@@ -1804,6 +1804,7 @@
     "stillSettingUp": "A hang még beállítás alatt van a szerveren. Várd meg, amíg végez.",
     "theVoiceProgramDidntArrive": "A hangprogram nem érkezett meg egészben a szerverre ({{details}}). Próbáld újra.",
     "turnOffFailed": "Nem sikerült kikapcsolni a hangot a szerveren ({{reason}}). Próbáld újra; ha továbbra sem megy, nézd meg a szerver „Biztonság és állapot” panelét.",
+    "unknownLanguage": "A hangparancsok nem ismerik ezt a nyelvet.",
     "voiceDidntStartTryTurning": "A hang nem indult el ({{reason}}). Próbáld ki- és bekapcsolni, vagy távolítsd el és telepítsd újra.",
     "voiceOnALinuxServer": "Linux szerveren a hangot a szerver oldalán állíthatod be."
   },

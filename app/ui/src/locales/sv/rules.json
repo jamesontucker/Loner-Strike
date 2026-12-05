@@ -80,7 +80,10 @@
     "gm_modevote": "Spelarna skriver rtv eller rtm i chatten för att rösta fram ett annat läge. Går det igenom väljer de läget och sedan en bana för det.",
     "gm_modevote_every": "Med några banors mellanrum byts läget nära slutet av banan: genom omröstning eller genom rotationen, enligt inställningen nedan.",
     "gm_moderotate": "Med ”Spelarna röstar” väljer en omröstning läget och sedan en bana för det (kräver att lägesomröstning är på). Med ”Nästa i listan” eller ”Slumpad från listan” byts läget av sig självt, även när ingen är inne, till ett av lägena i omröstningen med en bana som passar. Rock the vote fungerar fortfarande ovanpå.",
-    "sh_maxbinds": "Hur många hjältar med en kraft som utlöses med en tangent varje spelare kan välja. Resten av hjältarna fungerar av sig själva."
+    "sh_maxbinds": "Hur många hjältar med en kraft som utlöses med en tangent varje spelare kan välja. Resten av hjältarna fungerar av sig själva.",
+    "gm_botlang": "Vad bottarna skriver och förstår i chatten. ”Samma som appen” följer språket appen är inställd på (en dedikerad server använder sitt eget). En bot svarar dig på språket du skriver på om den kan det, annars på sitt eget, ibland på knackig engelska.",
+    "gm_botlang_mix": "En andel bottar från annat håll, som på en riktig blandad pubserver: de chattar på sitt eget språk och några klarar sig på engelska.",
+    "gm_botlang_other": "Vilket språk bottarna från annat håll pratar. ”Alla” blandar språk, ungefär hälften engelska."
   },
   "thisMode": "det här läget",
   "savedFor": "Sparat för {{mode}}.",

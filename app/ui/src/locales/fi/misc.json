@@ -246,7 +246,9 @@
       "models": "Ladataan malleja palvelimelle… {{pct}} % / {{size}}",
       "start": "Käynnistetään äänikomentoja palvelimella…",
       "off": "Poistetaan äänikomennot palvelimelta…"
-    }
+    },
+    "outdated": "Tämän palvelimen äänikomennot käyttävät yhä aiemmin valittua kieltä tai puhemallia.",
+    "update": "Päivitä palvelin"
   },
   "playVoice": {
     "use": "Puhu boteille",
@@ -268,7 +270,6 @@
     "silentWindows": "Mikrofonista ei kuulu ääntä. Tarkista, ettei se ole mykistetty ja että Windows antaa sovellusten käyttää sitä (”Asetukset > Tietosuoja > Mikrofoni”).",
     "unsupported": "Äänikomennot mikrofonista toimivat Windows- ja Mac-sovelluksissa.",
     "noProgram": "Tässä Loner-Striken kopiossa ei ole äänitoiminnon ohjelmaa. Sovelluksen uudelleenasennus luultavasti korjaa sen.",
-    "englishOnly": "Toistaiseksi vain englanti.",
     "key": "Puhenäppäin",
     "keyIsVoice": "Pelin puhenäppäimesi, joten tuntuma on sama (se puhuu silti myös muille pelaajille).",
     "keyOther": "Pelin puhenäppäimesi on {{key}}; tämä puhuu myös muille pelaajille.",
@@ -289,6 +290,21 @@
     "askFirstPtt": "”Puhu painamalla” lisää näppäinsidonnan userconfig.cfg-tiedostoosi.",
     "askInstall": "Se tarvitsee ensin puhemallit ({{size}}), jotka asennetaan kerran tälle tietokoneelle ja jaetaan palvelimiesi äänitoiminnon kanssa.",
     "turnOn": "Ota käyttöön"
+  },
+  "voiceChoice": {
+    "language": "Puhumasi kieli",
+    "languageInfo": "Äänikomennot ymmärtävät tätä kieltä. ”Automaattinen” seuraa sovelluksen kieltä. Kieli on asetettu eikä sitä arvata joka rivistä erikseen, koska muutaman sanan perusteella arvaus menee usein pieleen. Yksi valinta omille peleillesi ja palvelimillesi tällä tietokoneella; Linux-palvelin saa sen, kun äänikomennot otetaan siellä käyttöön.",
+    "auto": "Automaattinen ({{name}})",
+    "asSaid": "Tämänkieliset rivit menevät boteille juuri niin kuin sanot ne.",
+    "model": "Puhemalli",
+    "base": "Base",
+    "small": "Small",
+    "baseInfo": "Nopea: kuulee lyhyen rivin reilusti alle sekunnissa useimmilla koneilla, ja lataus on pienempi. Oikea valinta useimmille pelaajille.",
+    "smallInfo": "Tarkempi, varsinkin kun taustalla kuuluu pelin ääniä, ja kielillä, jotka Base kuulee usein väärin, mutta noin kolme kertaa hitaampi ja lataus on isompi. Tehokkaille koneille.",
+    "smallSlow": "Tällä koneella Small voi tarvita muutaman sekunnin jokaisen rivin kuulemiseen. Base on nopeampi.",
+    "recommended": "Suositeltu tälle koneelle",
+    "downloaded": "Ladattu",
+    "notDownloaded": "Ladataan, kun valitset sen"
   },
   "files": {
     "parts_one": "{{count}} osa",

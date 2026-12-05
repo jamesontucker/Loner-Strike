@@ -230,7 +230,7 @@
     "heard": "Những gì nó nghe được (log)",
     "removeOnComputer": "Muốn gỡ, hãy dùng máy tính chạy Loner-Strike.",
     "models": "Model nhận dạng giọng nói và hiểu lệnh",
-    "limits": "Hiện chỉ hỗ trợ tiếng Anh. Chỉ giọng của đồng đội mới đến được bot.",
+    "limits": "Chỉ giọng của đồng đội mới đến được bot.",
     "installSize": "Cài ({{size}})",
     "installingPct": "Đang cài… {{pct}}% của {{size}}",
     "installedShort": "Đã cài lệnh giọng nói cho bot.",
@@ -244,7 +244,9 @@
       "models": "Đang tải model về server… {{pct}}% của {{size}}",
       "start": "Đang bật giọng nói trên server…",
       "off": "Đang gỡ giọng nói khỏi server…"
-    }
+    },
+    "outdated": "Giọng nói trên server này vẫn dùng ngôn ngữ hoặc model giọng nói đã chọn trước đó.",
+    "update": "Cập nhật server"
   },
   "playVoice": {
     "use": "Nói chuyện với bot",
@@ -266,7 +268,6 @@
     "silentWindows": "Micro không có âm thanh. Kiểm tra micro không bị tắt tiếng, và Windows cho phép app dùng nó (“Cài đặt > Quyền riêng tư > Micrô”).",
     "unsupported": "Lệnh giọng nói qua micro hoạt động trên app Windows và Mac.",
     "noProgram": "Bản Loner-Strike này không có chương trình giọng nói. Cài lại app sẽ sửa được.",
-    "englishOnly": "Hiện chỉ hỗ trợ tiếng Anh.",
     "key": "Phím nhấn để nói",
     "keyIsVoice": "Phím voice của bạn trong game, để cảm giác như nhau (nó vẫn nói với người chơi khác).",
     "keyOther": "Phím voice của bạn trong game là {{key}}; phím này cũng nói với người chơi khác.",
@@ -287,6 +288,21 @@
     "askFirstPtt": "Nhấn để nói sẽ thêm một lệnh gán phím vào userconfig.cfg.",
     "askInstall": "Cần cài model nhận dạng giọng nói trước ({{size}}), một lần cho máy tính này và dùng chung với giọng nói trên các server của bạn.",
     "turnOn": "Bật"
+  },
+  "voiceChoice": {
+    "language": "Ngôn ngữ bạn nói",
+    "languageInfo": "Lệnh giọng nói hiểu ngôn ngữ này. “Tự động” theo ngôn ngữ của app. Ngôn ngữ được đặt cố định, không đoán theo từng câu, vì đoán từ vài chữ thường sai. Một lựa chọn chung cho game của riêng bạn và các server của bạn trên máy tính này; server Linux nhận lựa chọn này khi giọng nói được thiết lập ở đó.",
+    "auto": "Tự động ({{name}})",
+    "asSaid": "Câu nói bằng ngôn ngữ này được chuyển đến bot đúng như bạn nói.",
+    "model": "Model giọng nói",
+    "base": "Base",
+    "small": "Small",
+    "baseInfo": "Nhanh: nghe một câu ngắn trong chưa tới một giây trên hầu hết máy tính, và bản tải về nhỏ hơn. Lựa chọn hợp với đa số người chơi.",
+    "smallInfo": "Chính xác hơn, nhất là khi có tiếng game ở nền và với những ngôn ngữ Base hay nghe sai, nhưng chậm hơn khoảng ba lần và bản tải về lớn hơn. Dành cho máy mạnh.",
+    "smallSlow": "Trên máy tính này, Small có thể mất vài giây để nghe mỗi câu. Base nhanh hơn.",
+    "recommended": "Khuyên dùng cho PC này",
+    "downloaded": "Đã tải về",
+    "notDownloaded": "Tải về khi chọn"
   },
   "files": {
     "parts_other": "{{count}} phần",

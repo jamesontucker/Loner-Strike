@@ -257,7 +257,11 @@ export function norm(k: string): string {
 export function keyName(e: KeyboardEvent): string | null {
   if (["Control", "Meta", "Alt", "Shift", "OS"].includes(e.key)) return null;
   let key: string;
-  if (/^Key[A-Z]$/.test(e.code)) key = e.code.slice(3);
+  // a letter is the letter printed on the key (AZERTY's Z is "Z", not the QWERTY W in that place);
+  // the key's position only when it types no Latin letter (Cyrillic or Greek layouts, ⌥ on a Mac),
+  // so the keys still work there. Camera movement (WASD) stays by position: NavCamera.
+  if (/^[A-Za-z]$/.test(e.key)) key = e.key.toUpperCase();
+  else if (/^Key[A-Z]$/.test(e.code)) key = e.code.slice(3);
   else if (/^Digit[0-9]$/.test(e.code)) key = e.code.slice(5);
   else if (e.code === "Space") key = "Space";
   else if (e.key.length === 1) key = e.key.toUpperCase();

@@ -234,7 +234,7 @@
     "heard": "Ką išgirdo (žurnalas)",
     "removeOnComputer": "Pašalinti galima kompiuteryje, kuriame veikia Loner-Strike.",
     "models": "Kalbos atpažinimo ir supratimo modeliai",
-    "limits": "Kol kas tik anglų kalba. Botus pasiekia tik komandos draugų balsas.",
+    "limits": "Botus pasiekia tik komandos draugų balsas.",
     "installSize": "Įdiegti ({{size}})",
     "installingPct": "Diegiama… {{pct}} % iš {{size}}",
     "installedShort": "Botų balso komandos įdiegtos.",
@@ -248,7 +248,9 @@
       "models": "Į serverį atsisiunčiami modeliai… {{pct}} % iš {{size}}",
       "start": "Serveryje paleidžiamas balsas…",
       "off": "Balsas šalinamas iš serverio…"
-    }
+    },
+    "outdated": "Balsas šiame serveryje vis dar naudoja anksčiau pasirinktą kalbą arba kalbos modelį.",
+    "update": "Atnaujinti serverį"
   },
   "playVoice": {
     "use": "Kalbėtis su botais",
@@ -270,7 +272,6 @@
     "silentWindows": "Iš mikrofono negaunama garso. Patikrink, ar jis neužtildytas ir ar Windows leidžia programoms jį naudoti („Parametrai“, „Privatumas“, „Mikrofonas“).",
     "unsupported": "Balso komandos iš mikrofono veikia Windows ir Mac programose.",
     "noProgram": "Šioje Loner-Strike kopijoje nėra balso programos. Turėtų padėti programos perdiegimas.",
-    "englishOnly": "Kol kas tik anglų kalba.",
     "key": "Kalbėjimo klavišas",
     "keyIsVoice": "Tavo balso klavišas žaidime, kad jaustųsi taip pat (juo vis tiek kalbama ir su kitais žaidėjais).",
     "keyOther": "Tavo balso klavišas žaidime yra {{key}}; šiuo kalbama ir su kitais žaidėjais.",
@@ -291,6 +292,21 @@
     "askFirstPtt": "„Spausk ir kalbėk“ įrašo klavišo priskyrimą į tavo userconfig.cfg.",
     "askInstall": "Pirmiausia reikia kalbos modelių ({{size}}), įdiegiamų vieną kartą šiam kompiuteriui ir bendrų su tavo serverių balsu.",
     "turnOn": "Įjungti"
+  },
+  "voiceChoice": {
+    "language": "Kalba, kuria kalbi",
+    "languageInfo": "Balso komandos supranta šią kalbą. „Automatiškai“ seka programos kalbą. Ji nustatyta, o ne spėjama kiekvienai eilutei, nes spėjimas iš kelių žodžių dažnai klaidingas. Vienas pasirinkimas tavo žaidimams ir serveriams šiame kompiuteryje; Linux serveris jį gauna, kai jame nustatomas balsas.",
+    "auto": "Automatiškai ({{name}})",
+    "asSaid": "Šia kalba pasakytos eilutės botams perduodamos taip, kaip jas pasakai.",
+    "model": "Kalbos modelis",
+    "base": "Base",
+    "small": "Small",
+    "baseInfo": "Greitas: daugumoje kompiuterių trumpą eilutę išgirsta gerokai greičiau nei per sekundę, ir atsisiųsti reikia mažiau. Tinkamas pasirinkimas daugumai žaidėjų.",
+    "smallInfo": "Tikslesnis, ypač kai fone girdėti žaidimo triukšmas, ir kalbose, kuriose Base dažnai klysta, bet maždaug tris kartus lėtesnis ir atsisiųsti reikia daugiau. Galingiems kompiuteriams.",
+    "smallSlow": "Šiame kompiuteryje Small kiekvienai eilutei išgirsti gali užtrukti kelias sekundes. Base greitesnis.",
+    "recommended": "Rekomenduojama šiam kompiuteriui",
+    "downloaded": "Atsisiųsta",
+    "notDownloaded": "Atsisiunčiama pasirinkus"
   },
   "files": {
     "parts_one": "{{count}} dalis",

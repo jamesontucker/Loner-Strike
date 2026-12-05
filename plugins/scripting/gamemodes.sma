@@ -94,6 +94,12 @@ enum _:SettingData
 	SD_NeedFlag[4]
 }
 
+// amx_language's choices: too long for the table's SD_Values/SD_Labels, so its row says "@lang" and
+// setting_choices() fills these in. Every language with a dictionary whose letters the game can draw
+// (docs/notes/I18N-plugins.md); GMS_AMX_LANGUAGE_V in each loner_*.txt has the same names in order.
+new const LANG_VALUES[] = "en ru ua pl de es bp tr lv cn ro bg sr hr cz sk hu lt fr it pt kz az uz vi id mn gr nl sv fi et be tl ms"
+new const LANG_LABELS[] = "English|Русский|Українська|Polski|Deutsch|Español|Português (BR)|Türkçe|Latviešu|简体中文|Română|Български|Srpski|Hrvatski|Čeština|Slovenčina|Magyar|Lietuvių|Français|Italiano|Português (PT)|Қазақша|Azərbaycanca|O‘zbekcha|Tiếng Việt|Bahasa Indonesia|Монгол|Ελληνικά|Nederlands|Svenska|Suomi|Eesti|Беларуская|Filipino|Bahasa Melayu"
+
 new const SETTINGS[][SettingData] =
 {
 	{ "bot_quota",          "Bot count",        "",                         "",                                    CAT_HIDDEN, SC_GLOBAL, "" },
@@ -235,7 +241,7 @@ new const SETTINGS[][SettingData] =
 	{ "gm_ze_knockback", "Knockback", "1.5 2.5 4", "1.5x|2.5x|4x", CAT_MATCH, SC_MODE, "" },
 	{ "gm_ze_first_per", "First zombies", "6 8 12", "1 per 6 players|1 per 8 players|1 per 12 players", CAT_MATCH, SC_MODE, "" },
 	// players whose game doesn't say its language (setinfo lang) read this one: dedicated servers only
-	{ "amx_language", "Server language", "en ru ua pl de es bp tr lv cn", "English|Русский|Українська|Polski|Deutsch|Español|Português (BR)|Türkçe|Latviešu|简体中文", CAT_MATCH, SC_GLOBAL, "" },
+	{ "amx_language", "Server language", "@lang", "@lang", CAT_MATCH, SC_GLOBAL, "" },
 	{ "bot_allow_pistols",  "Bots use pistols", "1 0",                      "Yes No",                              CAT_BOT,    SC_MODE,   "" },
 	{ "bot_allow_shotguns", "Bots use shotguns", "1 0",                     "Yes No",                              CAT_BOT,    SC_MODE,   "" },
 	{ "bot_allow_sub_machine_guns", "Bots use SMGs", "1 0",                 "Yes No",                              CAT_BOT,    SC_MODE,   "" },
@@ -3943,6 +3949,11 @@ setting_choices(s, values[], vlen, labels[], llen)
 {
 	copy(values, vlen, SETTINGS[s][SD_Values])
 	copy(labels, llen, SETTINGS[s][SD_Labels])
+	if (equal(SETTINGS[s][SD_Values], "@lang"))
+	{
+		copy(values, vlen, LANG_VALUES)
+		copy(labels, llen, LANG_LABELS)
+	}
 	// the bots' language and the others': every language the bots speak, by its own name
 	new bool:main = bool:equal(SETTINGS[s][SD_Cvar], "gm_botlang")
 	if (main || equal(SETTINGS[s][SD_Cvar], "gm_botlang_other"))
@@ -4800,7 +4811,7 @@ public srv_status()
 	}
 	check_addon_settings()
 
-	new map[32], esc[128], esc2[128], esc3[900], cur[40]
+	new map[32], esc[128], esc2[128], esc3[1024], cur[40]
 	get_mapname(map, charsmax(map))
 
 	new plabel[48], pesc[96]

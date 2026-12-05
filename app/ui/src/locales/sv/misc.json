@@ -246,7 +246,9 @@
       "models": "Laddar ner modellerna till servern… {{pct}} % av {{size}}",
       "start": "Startar röst på servern…",
       "off": "Tar bort röst från servern…"
-    }
+    },
+    "outdated": "Rösten på den här servern använder fortfarande språket eller talmodellen som valdes tidigare.",
+    "update": "Uppdatera servern"
   },
   "playVoice": {
     "use": "Prata med bottarna",
@@ -268,7 +270,6 @@
     "silentWindows": "Inget ljud från mikrofonen. Kontrollera att den inte är avstängd och att Windows låter appar använda den (”Inställningar > Sekretess > Mikrofon”).",
     "unsupported": "Röstkommandon från mikrofonen fungerar i Windows- och Mac-apparna.",
     "noProgram": "Den här kopian av Loner-Strike saknar röstprogrammet. Installera om appen så bör det lösa sig.",
-    "englishOnly": "Bara engelska än så länge.",
     "key": "Tangent för ”Tryck för att prata”",
     "keyIsVoice": "Din rösttangent i spelet, så det känns likadant (den pratar fortfarande med andra spelare också).",
     "keyOther": "Din rösttangent i spelet är {{key}}; den här pratar också med andra spelare.",
@@ -289,6 +290,21 @@
     "askFirstPtt": "”Tryck för att prata” lägger en tangentbindning i din userconfig.cfg.",
     "askInstall": "Den behöver talmodellerna först ({{size}}), installerade en gång för den här datorn och delade med dina servrars röst.",
     "turnOn": "Slå på"
+  },
+  "voiceChoice": {
+    "language": "Språk du pratar",
+    "languageInfo": "Röstkommandona förstår det här språket. ”Automatiskt” följer appens språk. Det är inställt och gissas inte för varje rad, eftersom en gissning utifrån några få ord ofta blir fel. Ett val för dina egna spel och dina servrar på den här datorn; en Linux-server får det när rösten konfigureras där.",
+    "auto": "Automatiskt ({{name}})",
+    "asSaid": "Rader på det här språket går till bottarna precis som du säger dem.",
+    "model": "Talmodell",
+    "base": "Base",
+    "small": "Small",
+    "baseInfo": "Snabb: hör en kort rad på klart under en sekund på de flesta datorer, och mindre att ladda ner. Rätt val för de flesta spelare.",
+    "smallInfo": "Mer träffsäker, särskilt med spelljud i bakgrunden och på språk som Base ofta hör fel, men ungefär tre gånger långsammare och mer att ladda ner. För kraftfulla datorer.",
+    "smallSlow": "På den här datorn kan Small behöva några sekunder för att höra varje rad. Base är snabbare.",
+    "recommended": "Rekommenderas för den här datorn",
+    "downloaded": "Nedladdad",
+    "notDownloaded": "Laddas ner när den väljs"
   },
   "files": {
     "parts_one": "{{count}} del",

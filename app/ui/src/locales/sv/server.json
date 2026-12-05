@@ -1804,6 +1804,7 @@
     "stillSettingUp": "Rösten håller fortfarande på att konfigureras på servern. Vänta tills det är klart.",
     "theVoiceProgramDidntArrive": "Röstprogrammet kom inte fram helt till servern ({{details}}). Försök igen.",
     "turnOffFailed": "Kunde inte stänga av röst på servern ({{reason}}). Försök igen; om det fortsätter att misslyckas, kolla serverns panel ”Säkerhet och hälsa”.",
+    "unknownLanguage": "Röstkommandona kan inte det språket.",
     "voiceDidntStartTryTurning": "Rösten startade inte ({{reason}}). Prova att stänga av och slå på den igen, eller ta bort och installera den på nytt.",
     "voiceOnALinuxServer": "Röst på en Linux-server konfigureras från dess sida."
   },

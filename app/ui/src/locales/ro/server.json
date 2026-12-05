@@ -1860,6 +1860,7 @@
     "stillSettingUp": "Vocea încă se instalează pe server. Așteaptă să termine.",
     "theVoiceProgramDidntArrive": "Programul de voce nu a ajuns complet pe server ({{details}}). Încearcă din nou.",
     "turnOffFailed": "Nu s-a putut opri vocea pe server ({{reason}}). Încearcă din nou; dacă tot nu merge, verifică panoul Securitate și stare al serverului.",
+    "unknownLanguage": "Comenzile vocale nu cunosc limba asta.",
     "voiceDidntStartTryTurning": "Vocea nu a pornit ({{reason}}). Încearcă s-o oprești și s-o pornești din nou sau apasă „Elimină” și instaleaz-o din nou.",
     "voiceOnALinuxServer": "Vocea pe un server Linux se configurează de pe pagina lui."
   },

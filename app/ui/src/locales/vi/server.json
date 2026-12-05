@@ -1748,6 +1748,7 @@
     "stillSettingUp": "Giọng nói vẫn đang được thiết lập trên server. Chờ xong đã.",
     "theVoiceProgramDidntArrive": "Chương trình giọng nói đến server không đầy đủ ({{details}}). Thử lại.",
     "turnOffFailed": "Không tắt được giọng nói trên server ({{reason}}). Thử lại; nếu vẫn lỗi, xem bảng “Bảo mật và tình trạng” của server.",
+    "unknownLanguage": "Lệnh giọng nói chưa hỗ trợ ngôn ngữ đó.",
     "voiceDidntStartTryTurning": "Giọng nói không bật được ({{reason}}). Thử tắt rồi bật lại, hoặc gỡ rồi cài lại.",
     "voiceOnALinuxServer": "Giọng nói trên server Linux được thiết lập từ trang của nó."
   },

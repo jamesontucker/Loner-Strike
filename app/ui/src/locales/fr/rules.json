@@ -80,7 +80,10 @@
     "gm_modevote": "Les joueurs écrivent rtv ou rtm dans le chat pour voter un autre mode. Si le vote passe, ils choisissent le mode, puis une map pour ce mode.",
     "gm_modevote_every": "Toutes les quelques maps, le mode change vers la fin de la map : par un vote ou par la rotation, selon le réglage ci-dessous.",
     "gm_moderotate": "Avec « Les joueurs votent », un vote choisit le mode puis une map pour celui-ci (nécessite le vote de mode activé). Avec « Suivant dans la liste » ou « Au hasard dans la liste », le mode change tout seul, même sans personne, pour l'un des modes du vote avec une map qui lui convient. Le Rock the Vote fonctionne toujours en plus.",
-    "sh_maxbinds": "Combien de héros avec un pouvoir déclenché par une touche chaque joueur peut choisir. Ses autres héros fonctionnent tout seuls."
+    "sh_maxbinds": "Combien de héros avec un pouvoir déclenché par une touche chaque joueur peut choisir. Ses autres héros fonctionnent tout seuls.",
+    "gm_botlang": "Ce que les bots écrivent et comprennent dans le chat. « Comme l'app » suit la langue réglée dans l'app (un serveur dédié utilise la sienne). Un bot te répond dans la langue où tu écris s'il la parle, sinon dans la sienne, et de temps en temps dans un anglais approximatif.",
+    "gm_botlang_mix": "Une partie des bots vient d'ailleurs, comme sur un vrai serveur public mixte : ils écrivent dans leur propre langue et certains se débrouillent en anglais.",
+    "gm_botlang_other": "La langue des bots venus d'ailleurs. « Toutes » mélange les langues ; environ la moitié d'entre eux parlent anglais."
   },
   "thisMode": "ce mode",
   "savedFor": "Enregistré pour le mode {{mode}}.",

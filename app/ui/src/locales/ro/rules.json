@@ -81,9 +81,9 @@
     "gm_modevote_every": "La câteva hărți, modul se schimbă spre sfârșitul hărții: prin vot sau după rotație, cum e setat mai jos.",
     "gm_moderotate": "Cu „Votează jucătorii”, un vot alege modul și apoi o hartă pentru el (are nevoie de votul pentru moduri activat). Cu „Următorul din listă” sau „Aleatoriu din listă”, modul se schimbă singur, chiar și fără nimeni pe server, pe unul dintre modurile din vot, cu o hartă potrivită. Rock the vote merge în continuare pe deasupra.",
     "sh_maxbinds": "Câți eroi cu o putere activată dintr-o tastă poate alege fiecare jucător. Restul eroilor lui merg singuri.",
-    "gm_botlang": "Ce scriu și ce înțeleg boții pe chat. „Ca în aplicație” urmează limba setată în aplicație (un server dedicat o folosește pe a lui). Un bot îți răspunde în limba în care scrii dacă o vorbește, altfel în limba lui, din când în când într-o engleză stricată.",
-    "gm_botlang_mix": "Câțiva boți din alte părți, ca pe un server public amestecat: scriu în limba lor, iar unii se descurcă în engleză.",
-    "gm_botlang_other": "Ce limbă vorbesc boții din alte părți. „Oricare” amestecă limbile, cam jumătate dintre ei în engleză."
+    "gm_botlang": "Ce scriu și ce înțeleg boții pe chat. „La fel ca aplicația” urmează limba setată în aplicație (un server dedicat o folosește pe a lui). Un bot îți răspunde în limba în care scrii, dacă o vorbește; altfel în a lui, din când în când într-o engleză stricată.",
+    "gm_botlang_mix": "O parte din boți vin din alte părți, ca pe un server public adevărat, amestecat: scriu pe chat în limba lor și unii se descurcă și în engleză.",
+    "gm_botlang_other": "Ce limbă vorbesc boții veniți din alte părți. „Oricare” amestecă limbile, iar cam jumătate dintre ei vorbesc engleză."
   },
   "thisMode": "modul ăsta",
   "savedFor": "Salvat pentru {{mode}}.",

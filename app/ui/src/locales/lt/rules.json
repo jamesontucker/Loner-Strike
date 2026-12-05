@@ -80,7 +80,10 @@
     "gm_modevote": "Žaidėjai rašo čate rtv arba rtm, kad balsuotų už kitą režimą. Jei balsavimas pavyksta, jie renkasi režimą, tada jam žemėlapį.",
     "gm_modevote_every": "Kas kelis žemėlapius, artėjant žemėlapio pabaigai, režimas pasikeičia: balsavimu arba pagal rotaciją, kaip nustatyta žemiau.",
     "gm_moderotate": "Pasirinkus „Balsuoja žaidėjai“, balsavimas parenka režimą, tada jam žemėlapį (reikia įjungto režimų balsavimo). Pasirinkus „Kitas sąraše“ arba „Atsitiktinis iš sąrašo“, režimas keičiasi savaime, net kai niekas nežaidžia, į vieną iš balsavimo režimų su jam tinkančiu žemėlapiu. Rock the vote vis tiek veikia papildomai.",
-    "sh_maxbinds": "Kiek herojų su klavišu aktyvuojama galia gali pasirinkti kiekvienas žaidėjas. Kiti jo herojai veikia savaime."
+    "sh_maxbinds": "Kiek herojų su klavišu aktyvuojama galia gali pasirinkti kiekvienas žaidėjas. Kiti jo herojai veikia savaime.",
+    "gm_botlang": "Kuria kalba botai rašo ir supranta čate. „Kaip programoje“ seka programoje nustatytą kalbą (dedikuotas serveris naudoja savo). Botas tau atsako ta kalba, kuria rašai, jei ją moka, kitaip savo kalba, kartais laužyta anglų kalba.",
+    "gm_botlang_mix": "Dalis botų iš kitur, kaip tikrame mišriame viešame serveryje: čate rašo savo kalba, o kai kurie susikalba angliškai.",
+    "gm_botlang_other": "Kokia kalba kalba botai iš kitur. „Bet kokia“ maišo kalbas, maždaug pusė jų kalba angliškai."
   },
   "thisMode": "šis režimas",
   "savedFor": "Išsaugota režimui {{mode}}.",

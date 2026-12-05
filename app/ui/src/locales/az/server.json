@@ -1804,6 +1804,7 @@
     "stillSettingUp": "Səs hələ serverdə qurulur. Bitməsini gözləyin.",
     "theVoiceProgramDidntArrive": "Səs proqramı serverə tam çatmadı ({{details}}). Yenidən cəhd edin.",
     "turnOffFailed": "Serverdə səsi söndürmək alınmadı ({{reason}}). Yenidən cəhd edin; yenə alınmasa, serverin «Təhlükəsizlik və sağlamlıq» panelini yoxlayın.",
+    "unknownLanguage": "Səsli əmrlər bu dili tanımır.",
     "voiceDidntStartTryTurning": "Səs başlamadı ({{reason}}). Söndürüb yenidən yandırın və ya silib yenidən quraşdırın.",
     "voiceOnALinuxServer": "Linux serverdə səs onun səhifəsindən qurulur."
   },

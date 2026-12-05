@@ -1804,6 +1804,7 @@
     "stillSettingUp": "La voce è ancora in fase di configurazione sul server. Aspetta che finisca.",
     "theVoiceProgramDidntArrive": "Il programma vocale non è arrivato intero sul server ({{details}}). Riprova.",
     "turnOffFailed": "Impossibile disattivare la voce sul server ({{reason}}). Riprova; se continua a fallire, controlla il pannello «Sicurezza e stato» del server.",
+    "unknownLanguage": "I comandi vocali non conoscono questa lingua.",
     "voiceDidntStartTryTurning": "La voce non si è avviata ({{reason}}). Prova a disattivarla e riattivarla, o a rimuoverla e reinstallarla.",
     "voiceOnALinuxServer": "La voce su un server Linux si configura dalla sua pagina."
   },

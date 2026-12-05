@@ -234,7 +234,7 @@
     "heard": "Čo počul (jeho log)",
     "removeOnComputer": "Odstrániť to môžeš na počítači, kde beží Loner-Strike.",
     "models": "Modely reči a porozumenia",
-    "limits": "Zatiaľ len po anglicky. K botom sa dostane len hlas spoluhráčov.",
+    "limits": "K botom sa dostane len hlas spoluhráčov.",
     "installSize": "Nainštalovať ({{size}})",
     "installingPct": "Inštalácia… {{pct}} % z {{size}}",
     "installedShort": "Hlasové príkazy pre botov nainštalované.",
@@ -248,7 +248,9 @@
       "models": "Sťahovanie modelov na server… {{pct}} % z {{size}}",
       "start": "Spúšťanie hlasu na serveri…",
       "off": "Odstraňovanie hlasu zo servera…"
-    }
+    },
+    "outdated": "Hlas na tomto serveri ešte používa jazyk alebo model reči vybraný predtým.",
+    "update": "Aktualizovať server"
   },
   "playVoice": {
     "use": "Hovoriť s botmi",
@@ -270,7 +272,6 @@
     "silentWindows": "Z mikrofónu nejde žiadny zvuk. Skontroluj, či nie je stlmený a či Windows dovoľuje aplikáciám ho používať („Nastavenia > Ochrana osobných údajov > Mikrofón“).",
     "unsupported": "Hlasové príkazy z mikrofónu fungujú v aplikácii pre Windows a Mac.",
     "noProgram": "Táto kópia Loner-Strike neobsahuje hlasový program. Preinštalovanie aplikácie by to malo opraviť.",
-    "englishOnly": "Zatiaľ len po anglicky.",
     "key": "Kláves „Stlač a hovor“",
     "keyIsVoice": "Tvoj kláves na hlas v hre, aby to bolo rovnaké (stále hovorí aj s ostatnými hráčmi).",
     "keyOther": "Tvoj kláves na hlas v hre je {{key}}; tento hovorí aj s ostatnými hráčmi.",
@@ -291,6 +292,21 @@
     "askFirstPtt": "„Stlač a hovor“ pridá bind klávesu do tvojho userconfig.cfg.",
     "askInstall": "Najprv potrebuje modely reči ({{size}}), nainštalované raz pre tento počítač a zdieľané s hlasom tvojich serverov.",
     "turnOn": "Zapnúť"
+  },
+  "voiceChoice": {
+    "language": "Jazyk, ktorým hovoríš",
+    "languageInfo": "Hlasové príkazy rozumejú tomuto jazyku. „Automaticky“ sa riadi jazykom aplikácie. Je pevne nastavený, nehádá sa pri každom riadku, pretože odhad z pár slov často nesedí. Jedna voľba pre tvoje hry aj servery na tomto počítači; linuxový server ju dostane, keď sa na ňom nastaví hlas.",
+    "auto": "Automaticky ({{name}})",
+    "asSaid": "Riadky v tomto jazyku idú botom tak, ako ich povieš.",
+    "model": "Model reči",
+    "base": "Base",
+    "small": "Small",
+    "baseInfo": "Rýchly: krátky riadok na väčšine počítačov zachytí za oveľa menej ako sekundu a sťahuje sa menej. Správna voľba pre väčšinu hráčov.",
+    "smallInfo": "Presnejší, hlavne s hlukom hry v pozadí a v jazykoch, v ktorých sa Base často mýli, ale asi trikrát pomalší a sťahuje sa viac. Pre silné počítače.",
+    "smallSlow": "Na tomto počítači môže Small potrebovať na každý riadok pár sekúnd. Base je rýchlejší.",
+    "recommended": "Odporúčané pre toto PC",
+    "downloaded": "Stiahnuté",
+    "notDownloaded": "Stiahne sa po výbere"
   },
   "files": {
     "parts_one": "{{count}} časť",

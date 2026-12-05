@@ -232,7 +232,7 @@
     "heard": "O que ouviu (o registo)",
     "removeOnComputer": "Para o remover, usa o computador onde corre o Loner-Strike.",
     "models": "Modelos de fala e compreensão",
-    "limits": "Por agora só inglês. Só a voz dos colegas de equipa chega aos bots.",
+    "limits": "Só a voz dos colegas de equipa chega aos bots.",
     "installSize": "Instalar ({{size}})",
     "installingPct": "A instalar… {{pct}}% de {{size}}",
     "installedShort": "Comandos de voz para os bots instalados.",
@@ -246,7 +246,9 @@
       "models": "A transferir os modelos para o servidor… {{pct}}% de {{size}}",
       "start": "A iniciar a voz no servidor…",
       "off": "A remover a voz do servidor…"
-    }
+    },
+    "outdated": "A voz neste servidor ainda usa a língua ou o modelo de fala escolhidos antes.",
+    "update": "Atualizar o servidor"
   },
   "playVoice": {
     "use": "Falar com os bots",
@@ -268,7 +270,6 @@
     "silentWindows": "Não chega som do microfone. Confirma que não está em silêncio e que o Windows deixa as apps usá-lo («Definições > Privacidade > Microfone»).",
     "unsupported": "Os comandos de voz pelo microfone funcionam nas apps para Windows e Mac.",
     "noProgram": "Esta cópia do Loner-Strike não inclui o programa de voz. Reinstalar a app deve resolver.",
-    "englishOnly": "Por agora só inglês.",
     "key": "Tecla para falar",
     "keyIsVoice": "A tua tecla de voz no jogo, para ser igual (continua também a falar com os outros jogadores).",
     "keyOther": "A tua tecla de voz no jogo é {{key}}; esta também fala com os outros jogadores.",
@@ -289,6 +290,21 @@
     "askFirstPtt": "«Carregar para falar» põe um bind de tecla no teu userconfig.cfg.",
     "askInstall": "Primeiro precisa dos modelos de fala ({{size}}), instalados uma vez para este computador e partilhados com a voz dos teus servidores.",
     "turnOn": "Ligar"
+  },
+  "voiceChoice": {
+    "language": "Língua em que falas",
+    "languageInfo": "Os comandos de voz percebem esta língua. «Automático» segue a língua da app. É definida, não adivinhada a cada frase, porque adivinhar a partir de poucas palavras falha muitas vezes. Uma só escolha para os teus jogos e os teus servidores neste computador; um servidor Linux recebe-a quando a voz for configurada lá.",
+    "auto": "Automático ({{name}})",
+    "asSaid": "As frases nesta língua vão para os bots tal como as dizes.",
+    "model": "Modelo de fala",
+    "base": "Base",
+    "small": "Small",
+    "baseInfo": "Rápido: percebe uma frase curta em bem menos de um segundo na maioria dos computadores, e a transferência é mais pequena. A escolha certa para a maioria dos jogadores.",
+    "smallInfo": "Mais preciso, sobretudo com barulho do jogo em fundo e em línguas que o Base erra muitas vezes, mas cerca de três vezes mais lento e com uma transferência maior. Para computadores potentes.",
+    "smallSlow": "Neste computador o Small pode demorar uns segundos a perceber cada frase. O Base é mais rápido.",
+    "recommended": "Recomendado para este PC",
+    "downloaded": "Transferido",
+    "notDownloaded": "Transfere-se ao escolher"
   },
   "files": {
     "parts_one": "{{count}} parte",

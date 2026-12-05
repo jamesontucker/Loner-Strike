@@ -1860,6 +1860,7 @@
     "stillSettingUp": "Hlas se na serveru pořád nastavuje. Počkej, až to skončí.",
     "theVoiceProgramDidntArrive": "Hlasový program nedorazil na server celý ({{details}}). Zkus to znovu.",
     "turnOffFailed": "Hlas se na serveru nepodařilo vypnout ({{reason}}). Zkus to znovu; pokud to dál selhává, zkontroluj panel Zabezpečení a stav serveru.",
+    "unknownLanguage": "Hlasové příkazy tenhle jazyk neznají.",
     "voiceDidntStartTryTurning": "Hlas se nespustil ({{reason}}). Zkus ho vypnout a zapnout, nebo ho odeber a nainstaluj znovu.",
     "voiceOnALinuxServer": "Hlas na linuxovém serveru se nastavuje z jeho stránky."
   },

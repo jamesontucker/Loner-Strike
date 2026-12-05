@@ -232,7 +232,7 @@
     "heard": "Ang narinig nito (log nito)",
     "removeOnComputer": "Para alisin ito, gamitin ang computer kung saan tumatakbo ang Loner-Strike.",
     "models": "Mga model sa salita at pag-unawa",
-    "limits": "English lang sa ngayon. Boses lang ng mga kakampi ang umaabot sa mga bot.",
+    "limits": "Boses lang ng mga kakampi ang umaabot sa mga bot.",
     "installSize": "I-install ({{size}})",
     "installingPct": "Ini-install… {{pct}}% ng {{size}}",
     "installedShort": "Na-install ang voice command sa bot.",
@@ -246,7 +246,9 @@
       "models": "Dina-download ang mga model sa server… {{pct}}% ng {{size}}",
       "start": "Sinisimulan ang voice sa server…",
       "off": "Inaalis ang voice sa server…"
-    }
+    },
+    "outdated": "Ginagamit pa rin ng voice sa server na ito ang wika o speech model na pinili dati.",
+    "update": "I-update ang server"
   },
   "playVoice": {
     "use": "Kausapin ang mga bot",
@@ -268,7 +270,6 @@
     "silentWindows": "Walang tunog mula sa mikropono. I-check na hindi ito naka-mute, at pinapayagan ng Windows ang mga app na gamitin ito (“Settings > Privacy > Microphone”).",
     "unsupported": "Gumagana ang voice command mula sa mikropono sa Windows at Mac app.",
     "noProgram": "Walang voice program ang kopyang ito ng Loner-Strike. Dapat itong maayos ng pag-reinstall ng app.",
-    "englishOnly": "English lang sa ngayon.",
     "key": "Key ng push to talk",
     "keyIsVoice": "Ang voice key mo sa game, para pareho ang pakiramdam (naririnig ka pa rin ng ibang player).",
     "keyOther": "{{key}} ang voice key mo sa game; naririnig ka rin ng ibang player dito.",
@@ -289,6 +290,21 @@
     "askFirstPtt": "Naglalagay ang push to talk ng key bind sa userconfig.cfg mo.",
     "askInstall": "Kailangan muna nito ang mga speech model ({{size}}), isang beses lang ini-install para sa computer na ito at shared sa voice ng mga server mo.",
     "turnOn": "I-on"
+  },
+  "voiceChoice": {
+    "language": "Wikang sinasalita mo",
+    "languageInfo": "Naiintindihan ng voice command ang wikang ito. Sinusunod ng “Automatic” ang wika ng app. Naka-set ito, hindi hinuhulaan sa bawat linya, dahil madalas mali ang hula mula sa ilang salita. Iisang pili para sa sarili mong mga game at sa mga server mo sa computer na ito; makukuha ito ng Linux server kapag sine-set up doon ang voice.",
+    "auto": "Automatic ({{name}})",
+    "asSaid": "Ipinapasa sa mga bot ang mga linya sa wikang ito nang eksakto kung paano mo sinabi.",
+    "model": "Speech model",
+    "base": "Base",
+    "small": "Small",
+    "baseInfo": "Mabilis: naririnig ang maikling linya sa wala pang isang segundo sa karamihan ng computer, at mas maliit ang download. Ang tamang pili para sa karamihan ng player.",
+    "smallInfo": "Mas tumpak, lalo na kapag may ingay ng game sa background at sa mga wikang madalas mali ang Base, pero mga tatlong beses na mas mabagal at mas malaki ang download. Para sa malalakas na computer.",
+    "smallSlow": "Sa computer na ito, baka ilang segundo bago marinig ng Small ang bawat linya. Mas mabilis ang Base.",
+    "recommended": "Rekomendado para sa PC na ito",
+    "downloaded": "Na-download",
+    "notDownloaded": "Ida-download kapag pinili"
   },
   "files": {
     "parts_one": "{{count}} parte",

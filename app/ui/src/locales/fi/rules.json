@@ -80,7 +80,10 @@
     "gm_modevote": "Pelaajat kirjoittavat chattiin rtv tai rtm äänestääkseen toisesta tilasta. Jos äänestys menee läpi, he valitsevat tilan ja sitten sille kartan.",
     "gm_modevote_every": "Muutaman kartan välein tila vaihtuu kartan loppupuolella: äänestyksellä tai kierron mukaan, kuten alla on asetettu.",
     "gm_moderotate": "”Pelaajat äänestävät” -valinnalla äänestys valitsee tilan ja sitten sille kartan (tilaäänestyksen on oltava päällä). ”Seuraava listalta” tai ”Satunnainen listalta” -valinnalla tila vaihtuu itsestään, vaikka ketään ei olisi paikalla, johonkin äänestyksen tiloista sille sopivalla kartalla. Rock the vote toimii silti lisäksi.",
-    "sh_maxbinds": "Montako sellaista sankaria, jonka voima laukaistaan näppäimellä, kukin pelaaja voi valita. Muut sankarit toimivat itsestään."
+    "sh_maxbinds": "Montako sellaista sankaria, jonka voima laukaistaan näppäimellä, kukin pelaaja voi valita. Muut sankarit toimivat itsestään.",
+    "gm_botlang": "Millä kielellä botit kirjoittavat ja ymmärtävät chatissa. ”Sama kuin sovellus” seuraa sovelluksen kieltä (dedikoitu palvelin käyttää omaansa). Botti vastaa sinulle samalla kielellä, jolla kirjoitat, jos se osaa sitä, muuten omallaan, välillä huonolla englannilla.",
+    "gm_botlang_mix": "Osa boteista on muualta, kuin oikealla sekalaisella pubiserverillä: ne chattaavat omalla kielellään ja jotkut pärjäävät englannilla.",
+    "gm_botlang_other": "Mitä kieltä muualta tulleet botit puhuvat. ”Mikä tahansa” sekoittaa kieliä, noin puolet englantia."
   },
   "thisMode": "tämä tila",
   "savedFor": "Tallennettu tilalle {{mode}}.",

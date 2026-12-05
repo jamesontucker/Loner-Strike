@@ -1860,6 +1860,7 @@
     "stillSettingUp": "Balsas serveryje dar ruošiamas. Palauk, kol baigsis.",
     "theVoiceProgramDidntArrive": "Balso programa į serverį atkeliavo ne visa ({{details}}). Bandyk dar kartą.",
     "turnOffFailed": "Nepavyko išjungti balso serveryje ({{reason}}). Bandyk dar kartą; jei vis nepavyksta, patikrink serverio skydelį „Sauga ir būsena“.",
+    "unknownLanguage": "Balso komandos šios kalbos nesupranta.",
     "voiceDidntStartTryTurning": "Balsas nepasileido ({{reason}}). Pabandyk jį išjungti ir vėl įjungti arba pašalinti ir įdiegti iš naujo.",
     "voiceOnALinuxServer": "Balsas Linux serveryje nustatomas jo puslapyje."
   },

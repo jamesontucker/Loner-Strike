@@ -1804,6 +1804,7 @@
     "stillSettingUp": "Ovoz serverda hali sozlanmoqda. Tugashini kuting.",
     "theVoiceProgramDidntArrive": "Ovoz dasturi serverga to‘liq yetib bormadi ({{details}}). Qayta urinib ko‘ring.",
     "turnOffFailed": "Serverda ovozni o‘chirib bo‘lmadi ({{reason}}). Qayta urinib ko‘ring; takrorlanaversa, serverning «Xavfsizlik va holat» panelini tekshiring.",
+    "unknownLanguage": "Ovozli buyruqlar bu tilni bilmaydi.",
     "voiceDidntStartTryTurning": "Ovoz ishga tushmadi ({{reason}}). Uni o‘chirib, qayta yoqib ko‘ring yoki olib tashlab, qayta o‘rnating.",
     "voiceOnALinuxServer": "Linux serverdagi ovoz uning sahifasidan sozlanadi."
   },

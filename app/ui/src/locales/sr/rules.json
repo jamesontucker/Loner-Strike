@@ -81,9 +81,9 @@
     "gm_modevote_every": "Na svakih nekoliko mapa mod se menja pred kraj mape: glasanjem ili rotacijom, kako je podešeno ispod.",
     "gm_moderotate": "Sa „Igrači glasaju“, glasanje bira mod pa mapu za njega (treba uključeno glasanje za mod). Sa „Sledeći sa liste“ ili „Nasumično sa liste“, mod se menja sam, čak i kad nikog nema, na jedan od modova iz glasanja sa mapom koja mu odgovara. Rock the vote i dalje radi povrh toga.",
     "sh_maxbinds": "Koliko heroja sa moći koja se aktivira tasterom svaki igrač može da izabere. Ostali heroji rade sami.",
-    "gm_botlang": "Šta botovi kucaju i razumeju u četu. „Kao aplikacija“ prati jezik na koji je aplikacija podešena (dedicated server koristi svoj). Bot ti odgovara na jeziku na kom pišeš ako ga zna, inače na svom, s vremena na vreme na lošem engleskom.",
-    "gm_botlang_mix": "Deo botova sa strane, kao na pravom mešanom javnom serveru: pričaju na svom jeziku, a neki se snalaze na engleskom.",
-    "gm_botlang_other": "Koji jezik pričaju botovi sa strane. „Bilo koji“ meša jezike, otprilike polovina njih priča engleski."
+    "gm_botlang": "Šta botovi kucaju i razumeju u četu. „Isto kao aplikacija“ prati jezik na koji je aplikacija podešena (namenski server koristi svoj). Bot ti odgovara na jeziku na kom kucaš ako ga govori, a inače na svom, ponekad na lošem engleskom.",
+    "gm_botlang_mix": "Deo botova je odnekud drugde, kao na pravom mešovitom javnom serveru: u četu pišu na svom jeziku, a neki se snalaze i na engleskom.",
+    "gm_botlang_other": "Koji jezik govore botovi odnekud drugde. „Bilo koji“ meša jezike, a otprilike polovina njih priča engleski."
   },
   "thisMode": "ovaj mod",
   "savedFor": "Sačuvano za mod {{mode}}.",

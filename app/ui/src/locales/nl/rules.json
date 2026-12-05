@@ -80,7 +80,10 @@
     "gm_modevote": "Spelers typen rtv of rtm in de chat om op een andere modus te stemmen. Gaat de stemming door, dan kiezen ze de modus en daarna een map ervoor.",
     "gm_modevote_every": "Om de paar maps verandert de modus tegen het eind van de map: via een stemming of via de rotatie, zoals hieronder ingesteld.",
     "gm_moderotate": "Met “Spelers stemmen” kiest een stemming de modus en daarna een map ervoor (stemmen op modi moet aan staan). Met “Volgende op de lijst” of “Willekeurig uit de lijst” verandert de modus vanzelf, ook als er niemand online is, naar een van de modi in de stemming met een map die erbij past. Rock the vote werkt daarbovenop gewoon.",
-    "sh_maxbinds": "Hoeveel helden met een kracht die je met een toets activeert elke speler mag kiezen. De rest van hun helden werkt vanzelf."
+    "sh_maxbinds": "Hoeveel helden met een kracht die je met een toets activeert elke speler mag kiezen. De rest van hun helden werkt vanzelf.",
+    "gm_botlang": "Wat de bots typen en begrijpen in de chat. “Zelfde als de app” volgt de taal waarop de app staat (een dedicated server gebruikt zijn eigen taal). Een bot antwoordt je in de taal waarin je schrijft als hij die spreekt, anders in zijn eigen taal, en af en toe in gebroken Engels.",
+    "gm_botlang_mix": "Een deel van de bots komt van elders, net als op een echte gemengde pubserver: ze chatten in hun eigen taal en sommigen redden zich in het Engels.",
+    "gm_botlang_other": "Welke taal de bots van elders spreken. “Elke” mengt talen, ongeveer de helft Engels."
   },
   "thisMode": "deze modus",
   "savedFor": "Opgeslagen voor {{mode}}.",

@@ -248,7 +248,9 @@
       "models": "Preuzimanje modela na server… {{pct}} % od {{size}}",
       "start": "Pokretanje glasa na serveru…",
       "off": "Uklanjanje glasa sa servera…"
-    }
+    },
+    "outdated": "Glas na ovom serveru još koristi jezik ili model govora odabran prije.",
+    "update": "Ažuriraj server"
   },
   "playVoice": {
     "use": "Pričaj s botovima",
@@ -270,7 +272,6 @@
     "silentWindows": "Nema zvuka s mikrofona. Provjeri da nije utišan i da Windows dopušta aplikacijama da ga koriste (Postavke, Privatnost, Mikrofon).",
     "unsupported": "Glasovne naredbe s mikrofona rade u Windows i Mac aplikaciji.",
     "noProgram": "Ova kopija Loner-Strikea ne sadrži program za glas. Ponovna instalacija aplikacije trebala bi to popraviti.",
-    "englishOnly": "Zasad samo engleski.",
     "key": "Tipka za push to talk",
     "keyIsVoice": "Tvoja tipka za glas u igri, da je osjećaj isti (i dalje priča i drugim igračima).",
     "keyOther": "Tvoja tipka za glas u igri je {{key}}; ova priča i drugim igračima.",
@@ -291,6 +292,21 @@
     "askFirstPtt": "Push to talk stavlja bind tipke u tvoj userconfig.cfg.",
     "askInstall": "Prvo trebaju modeli za govor ({{size}}), koji se instaliraju jednom za ovo računalo i dijele s glasom tvojih servera.",
     "turnOn": "Uključi"
+  },
+  "voiceChoice": {
+    "language": "Jezik kojim govoriš",
+    "languageInfo": "Glasovne naredbe razumiju ovaj jezik. „Automatski“ prati jezik aplikacije. Postavlja se unaprijed, a ne pogađa za svaku rečenicu, jer pogađanje iz nekoliko riječi često promaši. Jedan izbor za tvoje igre i tvoje servere na ovom računalu; Linux server ga dobije kad se glas ondje postavi.",
+    "auto": "Automatski ({{name}})",
+    "asSaid": "Rečenice na ovom jeziku idu botovima onako kako ih izgovoriš.",
+    "model": "Model govora",
+    "base": "Base",
+    "small": "Small",
+    "baseInfo": "Brz: kratku rečenicu čuje za znatno manje od sekunde na većini računala, a i preuzimanje je manje. Pravi izbor za većinu igrača.",
+    "smallInfo": "Precizniji, osobito uz buku igre u pozadini i na jezicima koje Base često krivo shvati, ali otprilike tri puta sporiji i veće preuzimanje. Za jaka računala.",
+    "smallSlow": "Na ovom računalu Small može trebati nekoliko sekundi da čuje svaku rečenicu. Base je brži.",
+    "recommended": "Preporučeno za ovo računalo",
+    "downloaded": "Preuzeto",
+    "notDownloaded": "Preuzima se kad ga odabereš"
   },
   "files": {
     "parts_one": "{{count}} dio",

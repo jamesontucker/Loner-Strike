@@ -232,7 +232,7 @@
     "heard": "Amit hallott (a naplója)",
     "removeOnComputer": "Eltávolítani azon a gépen tudod, amin a Loner-Strike fut.",
     "models": "Beszéd- és szövegértési modellek",
-    "limits": "Egyelőre csak angolul. Csak a csapattársak hangja jut el a botokhoz.",
+    "limits": "Csak a csapattársak hangja jut el a botokhoz.",
     "installSize": "Telepítés ({{size}})",
     "installingPct": "Telepítés… {{pct}}% / {{size}}",
     "installedShort": "A botok hangparancsai telepítve.",
@@ -246,7 +246,9 @@
       "models": "A modellek letöltése a szerverre… {{pct}}% / {{size}}",
       "start": "A hang indítása a szerveren…",
       "off": "A hang eltávolítása a szerverről…"
-    }
+    },
+    "outdated": "A hang ezen a szerveren még a korábban választott nyelvet vagy beszédmodellt használja.",
+    "update": "Szerver frissítése"
   },
   "playVoice": {
     "use": "Beszélj a botokhoz",
@@ -268,7 +270,6 @@
     "silentWindows": "Nem jön hang a mikrofonból. Ellenőrizd, hogy nincs-e némítva, és hogy a Windows engedi-e az appoknak használni (Gépház, Adatvédelem, Mikrofon).",
     "unsupported": "A mikrofonos hangparancsok a windowsos és a maces appban működnek.",
     "noProgram": "A Loner-Strike ezen példányában nincs benne a hangprogram. Az app újratelepítése megoldja.",
-    "englishOnly": "Egyelőre csak angolul.",
     "key": "Push-to-talk billentyű",
     "keyIsVoice": "A játékbeli hangbillentyűd, hogy ugyanolyan legyen (ugyanúgy beszél a többi játékoshoz is).",
     "keyOther": "A játékbeli hangbillentyűd: {{key}}; ez a többi játékoshoz is beszél.",
@@ -289,6 +290,21 @@
     "askFirstPtt": "A push-to-talk egy billentyűkötést tesz a userconfig.cfg fájlodba.",
     "askInstall": "Előbb a beszédmodellek kellenek hozzá ({{size}}), egyszer telepítve erre a gépre, és a szervereid hangjával közösen használva.",
     "turnOn": "Bekapcsolás"
+  },
+  "voiceChoice": {
+    "language": "A nyelv, amin beszélsz",
+    "languageInfo": "A hangparancsok ezt a nyelvet értik. Az „Automatikus” az app nyelvét követi. Fix beállítás, nem soronként találgatja, mert pár szóból gyakran rossz a tipp. Egy beállítás a saját játékaidhoz és az ezen a gépen lévő szervereidhez; egy Linux szerver akkor kapja meg, amikor ott beállítod a hangot.",
+    "auto": "Automatikus ({{name}})",
+    "asSaid": "Az ezen a nyelven mondott sorok úgy jutnak el a botokhoz, ahogy mondod őket.",
+    "model": "Beszédmodell",
+    "base": "Base",
+    "small": "Small",
+    "baseInfo": "Gyors: egy rövid sort a legtöbb gépen jóval egy másodpercen belül meghall, és kisebb a letöltés. A legtöbb játékosnak ez a jó választás.",
+    "smallInfo": "Pontosabb, főleg háttérben szóló játékzajjal és azokon a nyelveken, amelyeket a Base gyakran elront, de nagyjából háromszor lassabb, és nagyobb a letöltés. Erős gépekhez.",
+    "smallSlow": "Ezen a gépen a Smallnak soronként pár másodperc is kellhet. A Base gyorsabb.",
+    "recommended": "Ajánlott ehhez a géphez",
+    "downloaded": "Letöltve",
+    "notDownloaded": "Kiválasztáskor töltődik le"
   },
   "files": {
     "parts_one": "{{count}} rész",
