@@ -1,0 +1,76 @@
+{
+  "post": {
+    "couldntReachTheApp": "Hindi makakonekta sa app."
+  },
+  "useCopy": {
+    "lostTrackOfTheCopy": "Hindi na masubaybayan ang pagkopya. Tingnan ang mga map ng server para makita kung ano ang dumating.",
+    "copied": "Nakopya.",
+    "couldntCopyThoseMaps": "Hindi makopya ang mga map na iyon.",
+    "stopping": "Hinihinto…"
+  },
+  "copyProgress": {
+    "copyingMaps": "Kinokopya ang mga map…",
+    "stop": "Ihinto",
+    "mapsAlreadyCopiedStayOn": "Mananatili sa server ang mga map na nakopya na."
+  },
+  "copyToServers": {
+    "copyToAServer": "Kopyahin ang {{map}} sa isang server",
+    "theMapGoesWithWhat": "Kasama ng map ang kailangan nito (texture, langit, model, sound, file ng mga bot). Hindi gagalawin ang mga file na meron na ang server.",
+    "lookingAtYourServers": "Tinitingnan ang mga server mo…",
+    "youHaveNoServersThat": "Wala ka pang server na naka-set up.",
+    "servers": "Mga server",
+    "hasIt": "Meron na",
+    "notInYourGame": "Wala sa game mo",
+    "conditionZero": "Condition Zero",
+    "cs16": "CS 1.6",
+    "isAConditionZeroMap": "Condition Zero map ang {{map}}. Karaniwang gumagana ito sa CS 1.6, pero i-check kung naglo-load.",
+    "copy": "Kopyahin",
+    "close": "Isara",
+    "copyToServers_one": "Kopyahin sa {{count}} server",
+    "copyToServers_other": "Kopyahin sa {{count}} server"
+  },
+  "copyFromGame": {
+    "copyingMapsTo": "Kinokopya ang mga map sa {{name}}…",
+    "copyMapsFromYourGame": "Kopyahin ang mga map mula sa game mo",
+    "mapsInYourGameThat": "Mga map sa game mo na wala pa sa {{name}}. Kasama ng bawat isa ang kailangan nito; hindi gagalawin ang mga file na meron na ang server.",
+    "lookingAtYourMaps": "Tinitingnan ang mga map mo…",
+    "hasEveryMapYourGame": "Nasa {{name}} na ang bawat map na meron ang game mo.",
+    "searchYourMaps": "Hanapin sa mga map mo",
+    "searchMaps": "Maghanap ng map",
+    "mapType": "Uri ng map",
+    "selectAll": "Piliin lahat",
+    "clear": "I-clear",
+    "noMapsPickedYet": "Wala pang napiling map",
+    "yourMaps": "Mga map mo",
+    "conditionZero": "Condition Zero · ",
+    "noMapsMatch": "Walang tugmang map.",
+    "conditionZeroMapsUsuallyWork": "Karaniwang gumagana sa CS 1.6 ang mga Condition Zero map, pero i-check kung naglo-load sila.",
+    "copy": "Kopyahin",
+    "copying": "Kinokopya…",
+    "close": "Isara",
+    "pickedSize_one": "{{count}} map, {{size}}",
+    "pickedSize_other": "{{count}} map, {{size}}",
+    "copyMaps_one": "Kopyahin ang {{count}} map",
+    "copyMaps_other": "Kopyahin ang {{count}} map"
+  },
+  "copyNote": {
+    "playersDownloadEachMapThe": "Dina-download ng mga player ang bawat map sa unang beses na malaro ito. Mabagal ma-download ang malalaking koleksyon maliban kung may fast download ang server (“Rotation at extras > Fast download”)."
+  },
+  "cats": {
+    "recentlyPlayed": "Nilaro kamakailan",
+    "bombDefusal": "Bomb defusal",
+    "hostageRescue": "Hostage rescue",
+    "jailbreak": "Jailbreak",
+    "zombie": "Zombie",
+    "racing": "Karera",
+    "arenaFun": "Arena at katuwaan",
+    "all": "Lahat",
+    "favorites": "Mga paborito",
+    "objectives": "Mga objective",
+    "surf": "Surf",
+    "other": "Iba pa"
+  },
+  "busy": {
+    "copyingMap": "Kinokopya ang {{map}}…"
+  }
+}

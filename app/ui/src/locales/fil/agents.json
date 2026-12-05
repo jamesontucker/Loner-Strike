@@ -1,0 +1,62 @@
+{
+  "aiAgents": "Mga AI agent",
+  "changeFailed": "Hindi mabago ang setting na iyon.",
+  "changes": {
+    "ask": "Payagan ang mga AI agent na magbago ng mga bagay? Makakapag-edit sila ng mga map at nav sa mga tool at makakapagsimula, makakapaghinto at makakapagbago ng mga server mo. Tatanungin ka dito bago ang anumang papatong sa file o magpapahinto sa mga naglalaro.",
+    "label": "Payagan ang mga AI agent na magbago ng mga bagay",
+    "note": "Mag-edit ng map at nav, magsimula at maghinto ng server. Tatanungin ka bago ang anumang papatong sa file o magpapahinto sa mga naglalaro.",
+    "title": "Payagan ang pagbabago"
+  },
+  "clear": "I-clear",
+  "clearing": "Kini-clear…",
+  "connect": {
+    "note": "Naka-off maliban kung i-on mo. Makakatingin lang ang mga agent hanggang payagan mo rin ang pagbabago.",
+    "title": "Payagang kumonekta ang mga AI agent"
+  },
+  "copiedInto": "Nakopya. I-paste ito sa {{where}}.",
+  "copiedTerminal": "Nakopya. I-paste ito sa terminal.",
+  "copy": "Kopyahin",
+  "copyFailed": "Hindi makopya. Piliin ang text at kopyahin nang mano-mano.",
+  "didnTWork": "Hindi gumana",
+  "done": "Tapos",
+  "intro": "Payagan ang mga coding agent gaya ng Claude Code na gamitin ang Tools (Beta) ng Loner-Strike: magbasa ng map, i-check ang mga ito para sa mga bot, mag-build sa map editor, mag-ayos ng nav, patakbuhin ang mga server mo. Ang mga program lang sa computer na ito na may token ang makakakonekta.",
+  "limits": {
+    "secrets": "Hindi kailanman ipinapakita sa mga agent ang mga password, token at key.",
+    "text": "Kaya ng mga agent ang kaya mo sa app, sa parehong patakaran ng mga page. Tatanungin ka muna dito bago ang anumang nagde-delete, nag-aalis, nagki-kick o nagba-ban, naghihinto ng server na may naglalaro, nagsasara ng game mo, o nagiging public o online. Sa iyo lang ang mga ito:",
+    "title": "Ang hindi kaya ng mga agent"
+  },
+  "loadFailed": "Hindi ma-load ang setting na ito.",
+  "log": {
+    "note": "Mula nang magsimula ang Loner-Strike, pinakabago muna.",
+    "title": "Ang ginawa ng mga agent"
+  },
+  "making": "Ginagawa…",
+  "notAllowed": "Hindi pinayagan",
+  "nothingYet": "Wala pa.",
+  "saving": "Sine-save ang setting…",
+  "setup": {
+    "agent": "Agent mo",
+    "http": "Para sa mga agent na hindi makapagsimula ng program, o kung mas gusto mo ang HTTP. Nasa setup ang address at token: panatilihin ang parehong token sa bawat restart sa ibaba, o kopyahin ulit pagkatapos ng bawat restart.",
+    "movingPort": "Lumilipat sa bagong port…",
+    "note": "Isang beses lang i-set up. Sinisimulan ng karaniwang setup ang bridge ng Loner-Strike, na kusang nakakahanap ng app, kaya gumagana pa rin ito pagkatapos mag-restart.",
+    "port": "Port para sa mga AI agent",
+    "portRange": "Pumili ng port mula 1024 hanggang 65535.",
+    "title": "Magkonekta ng agent",
+    "httpInstead": "Kumonekta gamit ang HTTP at token"
+  },
+  "token": {
+    "keep": "Panatilihin ang parehong token sa bawat restart",
+    "keepNote": "Para sa mga HTTP setup. Off: bagong token tuwing nagsisimula ang Loner-Strike, kaya kusang hindi na gagana ang luma.",
+    "made": "Nagawa ang bagong token.",
+    "makingLong": "Gumagawa ng bagong token…",
+    "new": "Bagong token",
+    "newAsk": "Gumawa ng bagong token? Hindi na gagana ang mga HTTP setup na may lumang token hanggang kopyahin mo ulit ang setup. Kusang kukunin ng stdio bridge ang bago.",
+    "portLabel": "Port",
+    "tokenLabel": "Token:",
+    "hide": "Itago",
+    "show": "Ipakita"
+  },
+  "turningOff": "Ino-off ang mga AI agent…",
+  "turningOn": "Ino-on ang mga AI agent…",
+  "unreachable": "Hindi makakonekta sa app."
+}
