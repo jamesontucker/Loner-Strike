@@ -92,7 +92,7 @@
   "makeAdminAsk": "{{name}} admin qilinsinmi? Adminlar kik, ban, slay qila oladi va kartani almashtira oladi.",
   "menu": {
     "bring": "Yonimga olib kelish",
-    "copySteamId": "SteamID ni nusxalash",
+    "copySteamId": "SteamID’ni nusxalash",
     "goTo": "Uning yoniga borish",
     "heal": "Davolash va zirh",
     "help": "Yordam va o‘yin-kulgi",

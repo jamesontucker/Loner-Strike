@@ -48,7 +48,7 @@
     "conditionZero": "Condition Zero",
     "map": "Karta",
     "latency": "Ping",
-    "lessThanMs": "{{ping}} ms dan kam",
+    "lessThanMs": "Ping < {{ping}} ms",
     "hasPeoplePlaying": "O‘ynayotganlar bor",
     "serverNotFull": "Server to‘la emas",
     "noPassword": "Parolsiz"
@@ -94,10 +94,10 @@
     "conditionZero": "Condition Zero"
   },
   "empty": {
-    "noServersAreOnThe": "Hozir ro‘yxatda server yo‘q. «Serverlar» bo‘limida server oching va uning «Kim kira oladi» varag‘ida «Loner-Strike serverlar ro‘yxatida» ni yoqing.",
-    "noFavoritesYetAddA": "Hali sevimlilar yo‘q. Serverni manzili bo‘yicha qo‘shing yoki boshqa varaqdan tanlab, «Sevimlilarga qo‘shish» ni bosing.",
+    "noServersAreOnThe": "Hozir ro‘yxatda server yo‘q. «Serverlar» bo‘limida server oching va uning «Kim kira oladi» varag‘ida «Loner-Strike serverlar ro‘yxatida» sozlamasini yoqing.",
+    "noFavoritesYetAddA": "Hali sevimlilar yo‘q. Serverni manzili bo‘yicha qo‘shing yoki boshqa varaqdan tanlab, «Sevimlilarga qo‘shish» tugmasini bosing.",
     "serversYouJoinFromHere": "Shu yerdan kirgan serverlaringiz shu yerda chiqadi.",
-    "noGamesFoundOnYour": "Tarmog‘ingizda o‘yin topilmadi. O‘yin boshqa kompyuterda ishlayotganini va ikkalangiz bir Wi-Fi’da ekaningizni tekshiring, so‘ng «Hammasini yangilash» ni bosing."
+    "noGamesFoundOnYour": "Tarmog‘ingizda o‘yin topilmadi. O‘yin boshqa kompyuterda ishlayotganini va ikkalangiz bir Wi-Fi’da ekaningizni tekshiring, so‘ng «Hammasini yangilash» tugmasini bosing."
   },
   "tabs": {
     "internet": "Internet",

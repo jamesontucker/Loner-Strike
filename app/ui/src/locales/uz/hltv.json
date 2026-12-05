@@ -17,7 +17,7 @@
     "restartNow": "Hozir qayta ishga tushirish",
     "restarting": "Qayta ishga tushirilmoqda…",
     "thisServersFolderDoesntHave": "Bu server jildida HLTV yo‘q. Jildga HLTV qo‘shing (u Valve server fayllari bilan keladi), so‘ng serverni qayta ishga tushiring.",
-    "thisServersFolderDoesntHave2": "Bu server jildida HLTV yo‘q. Uni olish uchun <TabLink>Holat</TabLink> varag‘ini ochib, «Valve server fayllarini yangilash» yonidagi «Yangilash» ni bosing.",
+    "thisServersFolderDoesntHave2": "Bu server jildida HLTV yo‘q. Uni olish uchun <TabLink>Holat</TabLink> varag‘ini ochib, «Valve server fayllarini yangilash» yonidagi «Yangilash» tugmasini bosing.",
     "health": "Holat",
     "broadcast": "Translyatsiya",
     "running": "Ishlayapti",
@@ -34,7 +34,7 @@
     "game": "O‘yin",
     "followingTheMatchBehind": "Matchni {{delay}} kechikish bilan kuzatmoqda",
     "connectingToTheServer": "Serverga ulanmoqda…",
-    "recording": "Yozuv",
+    "recording": "Yozilmoqda",
     "startsWithTheNextMap": "Keyingi kartadan boshlanadi",
     "waitingForTheServerTo": "Server kartasini yuklab bo‘lishi kutilmoqda. HLTV darhol keyin ishga tushadi.",
     "theServerIsRunningBut": "Server ishlayapti, lekin HLTV ishlamayapti. Uni quyida ishga tushiring; yana to‘xtasa, pastdagi HLTV konsoli sababini aytadi.",
@@ -78,13 +78,13 @@
     "couldntCopySelectTheText": "Nusxalab bo‘lmadi. Matnni belgilang.",
     "toWatchOpenTheGames": "Tomosha qilish uchun o‘yin konsolini ochib, yozing:",
     "copy": "Nusxalash",
-    "setupOpenedUdp27015To": "O‘rnatish mashinada UDP 27015 dan 27020 gacha ochdi. Provayderingizning o‘z brandmaueri bo‘lsa, u yerda ham {{port}} portni oching.",
+    "setupOpenedUdp27015To": "O‘rnatish mashinada UDP 27015 dan 27020 gacha ochdi. Provayderingizning o‘z brandmaueri bo‘lsa, u yerda ham {{port}} portini oching.",
     "fromTheInternet": "internetdan",
     "fromThisNetwork": "shu tarmoqdan",
     "fromThisComputer": "shu kompyuterdan",
     "theAddressIsntKnownYet": "Manzil hali noma’lum. HLTV ishga tushgach shu yerda chiqadi.",
-    "outsideUseInternet": "Tarmog‘ingizdan tashqaridagi odamlar yuqoridagi internet manzilidan foydalanadi. Ular uchun routerda UDP {{port}} portni serverning o‘z porti kabi oching.",
-    "outsideUsePort": "Tarmog‘ingizdan tashqaridagi odamlar internet manzilingizdan {{port}} port bilan foydalanadi. Ular uchun routerda UDP {{port}} portni serverning o‘z porti kabi oching."
+    "outsideUseInternet": "Tarmog‘ingizdan tashqaridagi odamlar yuqoridagi internet manzilidan foydalanadi. Ular uchun routerda UDP {{port}} portini serverning o‘z porti kabi oching.",
+    "outsideUsePort": "Tarmog‘ingizdan tashqaridagi odamlar internet manzilingizdan {{port}} port bilan foydalanadi. Ular uchun routerda UDP {{port}} portini serverning o‘z porti kabi oching."
   },
   "demos": {
     "deleteItCantBeBrought": "{{name}} o‘chirilsinmi? Uni qaytarib bo‘lmaydi.",
@@ -98,7 +98,7 @@
     "openFolder": "Jildni ochish",
     "noDemosYet": "Hali demolar yo‘q.",
     "theyAppearHereAsEach": "Har bir karta yozilishi bilan ular shu yerda chiqadi.",
-    "turnOnRecordDemosAnd": "«Demo yozish» ni yoqing, har bir karta shu yerga saqlanadi.",
+    "turnOnRecordDemosAnd": "«Demo yozish» sozlamasini yoqing, har bir karta shu yerga saqlanadi.",
     "recordingNow": " · hozir yozilmoqda",
     "copyToMyGame": "O‘yinimga nusxalash",
     "copying": "Nusxalanmoqda…",
@@ -109,7 +109,7 @@
     "toWatchOnePutIt": "Ko‘rish uchun uni o‘yiningizning {{game}} jildiga qo‘yib, konsolda viewdemo va uning nomini yozing.",
     "deletingBusy": "O‘chirilmoqda…"
   },
-  "wholeNumber": "{{what}}: {{min}} dan {{max}} gacha butun son.",
+  "wholeNumber": "{{what}}: butun son, {{min}}–{{max}}.",
   "delayText": {
     "none": "Yo‘q",
     "sec": "{{n}} s",

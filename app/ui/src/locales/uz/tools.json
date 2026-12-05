@@ -73,7 +73,7 @@
     },
     "creatures": {
       "label": "Maxluqlar studiyasi",
-      "blurb": "Rejimlar sizga qarshi chiqaradigan maxluqlarni yarating: zombilar, o‘zga sayyoraliklar, turellar va boslar, to‘lqinlari bilan."
+      "blurb": "Rejimlar sizga qarshi chiqaradigan maxluqlarni yarating: zombilar, o‘zga sayyoraliklar, turellar va bosslar, to‘lqinlari bilan."
     },
     "plugins": {
       "label": "Plaginlar studiyasi",
@@ -85,7 +85,7 @@
     },
     "health": {
       "label": "Karta simulyatori",
-      "blurb": "Botlar kartada bir necha daqiqa match o‘ynaydi; hisobot ular qayerda jang qilishi, yiqilishi, qotib qolishi yoki hech borilmaydigan joylarni ko‘rsatadi."
+      "blurb": "Botlar kartada bir necha daqiqa match o‘ynaydi; hisobotda ular qayerda otishishi, yiqilishi, tiqilib qolishi va qayerga umuman bormasligi ko‘rinadi."
     },
     "navfix": {
       "label": "Nav tuzatish",
@@ -97,11 +97,11 @@
     },
     "radar": {
       "label": "Radar yasash",
-      "blurb": "Kartaning umumiy ko‘rinishini yasang: tomoshabinlar va HLTV ko‘ruvchilari ko‘radigan, kartadan chizilgan yuqoridan ko‘rinish."
+      "blurb": "Kartaning radarini (overview) yasang: tomoshabinlar va HLTV ko‘ruvchilari ko‘radigan, kartadan chizilgan yuqoridan ko‘rinish."
     },
     "playercfg": {
       "label": "Pritsel va konfig",
-      "blurb": "Pritsel, tugmalar, sichqoncha va ulanish sozlamalaringizni yarating, pritsel jonli chizib turiladi."
+      "blurb": "Pritsel, tugmalar, sichqoncha va ulanish sozlamalarini moslang, pritsel jonli chizib turiladi."
     },
     "people": {
       "label": "Bot odamlari",
@@ -149,7 +149,7 @@
   "filesArentGame": "Bu fayllar o‘yiningizda yo‘q: {{list}}.",
   "mapFileNoSurfaces": "Bu karta faylida chiziladigan sirtlar yo‘q. U tugallanmagan yoki shikastlangan bo‘lishi mumkin.",
   "mapsEntitiesCouldntRead": "Bu kartaning entitylarini o‘qib bo‘lmadi, shuning uchun spawnlar va eshiklar ko‘rsatilmaydi.",
-  "recordingGetMapOpen": "Bu yozuv quyidagi kartada: {{map}}. Kartani yuklab oling, keyin yozuvni qayta oching.",
+  "recordingGetMapOpen": "Bu yozuv shu kartada olingan: {{map}}. Kartani yuklab oling, keyin yozuvni qayta oching.",
   "tools": "Vositalar",
   "toolsWorkComputerRunning": "Vositalar Loner-Strike ishlayotgan kompyuterda ishlaydi.",
   "wasdMoveShiftFaster": "WASD — harakat · Shift — tezroq · bosish — tanlash · Esc — qo‘yib yuborish",

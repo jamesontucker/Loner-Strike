@@ -21,7 +21,7 @@
     "startServer": "Unda o‘ynash uchun serverni ishga tushiring."
   },
   "changing": "Almashtirilmoqda…",
-  "changingTo": "Karta {{name}} kartasiga almashtirilmoqda…",
+  "changingTo": "{{name}} kartasiga o‘tilmoqda…",
   "clear": "Tozalash",
   "close": "Yopish",
   "copyFromGame": "O‘yiningizdan kartalarni nusxalash",
@@ -38,7 +38,7 @@
   "fromCommunity": "Hamjamiyatdan",
   "getMaps": "Karta olish",
   "hidden": "Yashirin",
-  "hiddenNote": "Yashirin kartalar o‘rnatilgan holda qoladi, lekin ro‘yxatlarga, o‘yindagi kartalar menyusiga va karta ovozlariga kirmaydi. Karta birinchi marta o‘ynalganda botlar uni bir necha daqiqa o‘rganadi. Counter-Strike 1.6 da Condition Zero’ning o‘z kartalari (1.6 ularni yuklay olmaydi) faqat shu yerda tanlasangiz ko‘rinadi.",
+  "hiddenNote": "Yashirin kartalar o‘rnatilgan holda qoladi, lekin ro‘yxatlarga, o‘yindagi kartalar menyusiga va karta ovozlariga kirmaydi. Karta birinchi marta o‘ynalganda botlar uni bir necha daqiqa o‘rganadi. Counter-Strike 1.6’da Condition Zero’ning o‘z kartalari (1.6 ularni yuklay olmaydi) faqat shu yerda tanlasangiz ko‘rinadi.",
   "hiding": "Yashirilmoqda…",
   "hide": "Yashirish",
   "hint": {
@@ -58,7 +58,7 @@
   "nowHidden": "{{name}} yashirildi. Uni «Ko‘rsatish: Yashirin» orqali toping.",
   "openInTools": "Vositalarda ochish",
   "origin": {
-    "cs16": "Counter-Strike 1.6 dan. Odatda Condition Zero’da ham ishlaydi",
+    "cs16": "Counter-Strike 1.6’dan. Odatda Condition Zero’da ham ishlaydi",
     "czOnly": "Condition Zero uchun: Counter-Strike 1.6 uni yuklay olmaydi",
     "gamebanana": "GameBanana’dan yuklab olingan",
     "joined": "Siz kirgan serverdan",
@@ -111,7 +111,7 @@
     "nonePicked": "Hali karta tanlanmagan.",
     "pickUnknown": "Botlar bilmaydiganlarini tanlash",
     "relearn": "Botlar biladigan kartalarni qayta o‘rganish",
-    "relearnNote": "Botlar tanlangan kartalarni bilsalar ham qaytadan o‘rganadi va avvalgi o‘rganganining o‘rnini bosadi. Botlar kartada tiqilib qolsa foydali.",
+    "relearnNote": "Botlar tanlangan kartalarni bilsa ham qaytadan o‘rganadi, avval o‘rganganlari yangisi bilan almashtiriladi. Botlar kartada tiqilib qolsa foydali.",
     "start": "O‘rgatishni boshlash",
     "stopNote": "Jarayondagi karta tugallanmay qoladi. O‘rganib bo‘lingan kartalar saqlanadi.",
     "title": "Botlarga kartalarni o‘rgatish"

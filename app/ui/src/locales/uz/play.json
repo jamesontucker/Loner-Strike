@@ -9,8 +9,8 @@
   },
   "launch": {
     "opening": "{{game}} ochilmoqda…",
-    "closeAsk": "{{game}} ochiq (menyuda yoki boshqa serverda). Uni yopib, o‘yinni boshlaymizmi?",
-    "closeAskMap": "{{game}} ochiq (menyuda yoki boshqa serverda). Uni yopib, {{map}} kartasida boshlaymizmi?",
+    "closeAsk": "{{game}} ochiq (menyuda yoki boshqa serverda). Uni yopib, o‘yinni boshlaysizmi?",
+    "closeAskMap": "{{game}} ochiq (menyuda yoki boshqa serverda). Uni yopib, {{map}} kartasida boshlaysizmi?",
     "restartAndStart": "Qayta ishga tushirib boshlash",
     "starting": "{{game}} ishga tushirilmoqda…",
     "startingOn": "{{game}} {{map}} kartasida ishga tushirilmoqda…",
@@ -67,7 +67,7 @@
     "none": "Yo‘q",
     "noBots": "Yo‘q",
     "minutes": "{{n}} daq",
-    "friendlyFire": "Friendly fire",
+    "friendlyFire": "O‘zinikilarga zarar (FF)",
     "friendlyFireInfo": "Yoqilgan: o‘qlar va granatalar o‘z jamoangizga ham zarar beradi.",
     "off": "O‘chiq",
     "on": "Yoqiq",
@@ -89,7 +89,7 @@
     "note": "Yuqoridagi sozlamalar bilan darhol boshlanadi."
   },
   "live": {
-    "changingMap": "Karta {{map}} kartasiga almashtirilmoqda…",
+    "changingMap": "{{map}} kartasiga o‘tilmoqda…",
     "switching": "{{mode}} rejimiga o‘tilmoqda…",
     "switchingOn": "{{map}} kartasida {{mode}} rejimiga o‘tilmoqda…",
     "presets": "Presetlar",
@@ -99,7 +99,7 @@
     "loadingPreset": "«{{name}}» preseti yuklanmoqda…",
     "gameMode": "O‘yin rejimi",
     "reloads": "Almashtirish kartani qayta yuklaydi.",
-    "changeMapAsk": "Kartani {{map}} kartasiga almashtirasizmi? O‘ynayotgan hamma unga o‘tadi.",
+    "changeMapAsk": "{{map}} kartasiga o‘tasizmi? O‘ynayotganlarning hammasi unga o‘tadi.",
     "changeMap": "Kartani almashtirish"
   },
   "maps": {

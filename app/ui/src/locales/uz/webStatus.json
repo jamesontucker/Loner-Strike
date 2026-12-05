@@ -3,7 +3,7 @@
     "couldntReachTheApp": "Ilovaga ulanib bo‘lmadi."
   },
   "webStatus": {
-    "theServiceMovedToPort": "Xizmat {{port}} portga ko‘chdi. Cloudflare’da hostname’ni http://localhost:{{port}} ga yo‘naltiring.",
+    "theServiceMovedToPort": "Xizmat {{port}} portiga ko‘chdi. Cloudflare’da hostname’ni http://localhost:{{port}} manziliga yo‘naltiring.",
     "theServiceIsUpdated": "Xizmat yangilandi",
     "theServiceIsSetUp": "Xizmat sozlandi. HTTPS sertifikati bir daqiqacha vaqt olishi mumkin.",
     "theServiceIsSetUp2": "Xizmat sozlandi",
@@ -17,10 +17,10 @@
     "settingUp": "Sozlanmoqda",
     "turningOff": "O‘chirilmoqda",
     "notAnswering": "Javob bermayapti",
-    "aSmallServiceOnThe": "Serverdagi kichik xizmat. O‘zi Discord’ga kim o‘ynayotganini yozib turadi. O‘zingizga tegishli domendagi manzil bilan esa o‘yinchilarga tezkor yuklab olishni beradi, kompyuteringiz o‘chiq bo‘lganda yordamchilarga «Umumiy boshqaruv»dan foydalanish imkonini beradi va saytingizga server nomi, kartasi va o‘yinchilarini xabar qiladi.",
+    "aSmallServiceOnThe": "Serverdagi kichik xizmat. O‘zi Discord’ga kim o‘ynayotganini yozib turadi. O‘zingizga tegishli domendagi manzil bilan esa o‘yinchilarga tezkor yuklab olishni beradi, kompyuteringiz o‘chiq bo‘lganda yordamchilarga «Umumiy boshqaruv» funksiyasidan foydalanish imkonini beradi va saytingizga server nomi, kartasi va o‘yinchilarini xabar qiladi.",
     "cantReachTheAppShowing": "Ilovaga ulanib bo‘lmayapti. U oxirgi xabar qilgan holat ko‘rsatilmoqda.",
     "service": "Xizmat",
-    "itsOffFillInThe": "U o‘chiq. Sozlamalarni to‘ldirib, «O‘rnatish» ni bosing.",
+    "itsOffFillInThe": "U o‘chiq. Sozlamalarni to‘ldirib, «O‘rnatish» tugmasini bosing.",
     "runningOnTheServerIt": "Serverda ishlayapti. U Discord xabarlarini yuboradi. Tezkor yuklab olish, yordamchilar uchun «Umumiy boshqaruv» va saytingiz uchun manzil qo‘shing.",
     "game": "O‘yin",
     "thePageWorksTheGame": "Sahifa ishlayapti. O‘yin serveri hozir unga javob bermayapti, shuning uchun saytingiz uni oflayn deb ko‘rsatadi.",
@@ -33,7 +33,7 @@
     "settings": "Sozlamalar",
     "discord": "Discord",
     "keepsAMessageInA": "Kanaldagi bitta xabarni kim o‘ynayotgani bilan yangilab turadi va odamlar o‘ynashga kelganda soatiga ko‘pi bilan bir marta xabar yozadi. Manzilsiz ishlaydi. {{hookHowto}}",
-    "setAPublicAddressFor": "Xabarlarda qanday kirish yozilishi uchun avval <TabLink>Kim kira oladi</TabLink> bo‘limida server uchun ochiq manzil belgilang.",
+    "setAPublicAddressFor": "Xabarlarda qanday kirish yozilishi uchun avval <TabLink>Kim kira oladi</TabLink> varag‘ida server uchun «Ommaviy manzil» maydonini to‘ldiring.",
     "liveStatusMessage": "Jonli holat xabari",
     "theChannelForTheLive": "jonli xabar uchun kanal",
     "whenPeopleComeOn": "Odamlar kelganda",
@@ -46,13 +46,13 @@
     "cloudflareTunnel": "Cloudflare Tunnel",
     "cloudflareCarriesTheAddressTo": "Cloudflare manzilni tunnel orqali serverga yetkazadi, shuning uchun hech qanday port ochilmaydi.",
     "theServerAnswersOnIts": "Server o‘zi bepul HTTPS sertifikati bilan javob beradi. TCP 80 va 443 portlarini ochadi.",
-    "theAppOpensTcp80": "Ilova mashinada TCP 80 va 443 ni ochadi. Provayderingizning o‘z brandmaueri bo‘lsa (masalan, Hetzner Cloud Firewall), u yerda ham TCP 80 va 443 ga ruxsat bering. Nom serverga yo‘naltirilgach, Caddy sertifikatni o‘zi oladi.",
+    "theAppOpensTcp80": "Ilova mashinada TCP 80 va 443 portlarini ochadi. Provayderingizning o‘z brandmaueri bo‘lsa (masalan, Hetzner Cloud Firewall), u yerda ham TCP 80 va 443 portlariga ruxsat bering. Nom serverga yo‘naltirilgach, Caddy sertifikatni o‘zi oladi.",
     "usingTheCloudflareTunnelAlready": "Bu mashinadagi mavjud Cloudflare Tunnel ishlatilmoqda.",
-    "inCloudflareTheTunnelsPublic": "Cloudflare’da tunnelning {{domain}} public hostname’i <code>{{service}}</code> ga yo‘naltirilgan bo‘lishi kerak.",
+    "inCloudflareTheTunnelsPublic": "Cloudflare’da tunnelning {{domain}} public hostname’i <code>{{service}}</code> manziliga yo‘naltirilgan bo‘lishi kerak.",
     "theresACloudflareTunnelOn": "Bu mashinada Cloudflare Tunnel bor, lekin u ishlamayapti. Uni SSH orqali sudo systemctl start cloudflared bilan qayta ishga tushiring yoki yangisini yaratish uchun quyiga token joylang.",
-    "inCloudflareOpenZeroTrust": "Cloudflare’da Zero Trust, keyin Networks, keyin Tunnels ni oching va Cloudflared turidagi tunnel yarating.",
+    "inCloudflareOpenZeroTrust": "Cloudflare’da Zero Trust, keyin Networks, keyin Tunnels bo‘limini oching va Cloudflared turidagi tunnel yarating.",
     "addAPublicHostnameWith": "Public hostname qo‘shing: {{domain}}, xizmat <code>{{service}}</code> bilan.",
-    "onTheInstallConnectorPage": "Install connector sahifasida tokenni (cloudflared service install dan keyingi uzun matn) nusxalab, shu yerga joylang.",
+    "onTheInstallConnectorPage": "Install connector sahifasida tokenni (cloudflared service install buyrug‘idan keyingi uzun matn) nusxalab, shu yerga joylang.",
     "tunnelToken": "Tunnel tokeni",
     "keptOnThisComputerAnd": "Shu kompyuterda va serverda saqlanadi, uni faqat ularning administratorlari o‘qiy oladi. Saqlangandan keyin qayta ko‘rsatilmaydi.",
     "saved": "Saqlangan",
@@ -81,7 +81,7 @@
     "off": "O‘chiq",
     "turningOffBusy": "O‘chirilmoqda…",
     "settingUpInstallsService": "Birinchi marta xizmat o‘rnatilayotganda sozlash bir-ikki daqiqa olishi mumkin.",
-    "dnsRecordAt": "{{domain}} uchun DNS yozuvi qo‘shing: A turi, {{ip}} ga yo‘naltirilgan. Cloudflare bilan kulrang bulut (DNS only) yoki SSL/TLS rejimi Full qilingan to‘q sariq bulutdan foydalaning.",
+    "dnsRecordAt": "{{domain}} uchun DNS yozuvi qo‘shing: A turi, {{ip}} manziliga yo‘naltirilgan. Cloudflare bilan kulrang bulut (DNS only) yoki SSL/TLS rejimi Full qilingan to‘q sariq bulutdan foydalaning.",
     "dnsRecordAtServer": "{{domain}} uchun DNS yozuvi qo‘shing: A turi, server IP manziliga yo‘naltirilgan. Cloudflare bilan kulrang bulut (DNS only) yoki SSL/TLS rejimi Full qilingan to‘q sariq bulutdan foydalaning.",
     "pasteStatusAndCounter": "Holat sahifasi manzilini saytingiz so‘ragan joyga qo‘ying. Hisoblagich manzili tashriflar hisoblagichi so‘ralgan joyga qo‘yiladi."
   },
@@ -97,7 +97,7 @@
     "show": "Ko‘rsatish"
   },
   "portNote": {
-    "portInUse": "Bu mashinada {{usualPort}} port band, shuning uchun bu server {{port}} portni ishlatadi. Cloudflare’da <code>http://localhost:{{port}}</code> dan foydalaning."
+    "portInUse": "Bu mashinada {{usualPort}} porti band, shuning uchun bu server {{port}} portini ishlatadi. Cloudflare’da <code>http://localhost:{{port}}</code> manzilidan foydalaning."
   },
   "pagesPreviews": {
     "addCloudflarePagesPreviews": "Cloudflare Pages previews qo‘shish",
@@ -130,11 +130,11 @@
   "secretShow": {
     "token": "Tunnel tokenini ko‘rsatish",
     "live": "Jonli holat xabarini ko‘rsatish",
-    "busy": "«Odamlar kelganda»ni ko‘rsatish"
+    "busy": "«Odamlar kelganda» maydonini ko‘rsatish"
   },
   "secretHide": {
     "token": "Tunnel tokenini yashirish",
     "live": "Jonli holat xabarini yashirish",
-    "busy": "«Odamlar kelganda»ni yashirish"
+    "busy": "«Odamlar kelganda» maydonini yashirish"
   }
 }

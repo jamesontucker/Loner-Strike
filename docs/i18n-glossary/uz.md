@@ -144,7 +144,7 @@ names, key names, MR12/MR15, HLTV, RCON, UPnP, SteamID, FastDL, HUD, FPS, NPC.
 | scoreboard | hisob jadvali | |
 | ping / lag / FPS / HUD / AFK | ping / lag / FPS / HUD / AFK | |
 | crosshair | pritsel | feature name "Pritsel va konfig" |
-| radar / overview | radar / umumiy ko‘rinish (overview) | |
+| radar / overview | radar; the top-down map picture = radar (overview) | «Umumiy ko‘rinish» only for the Overview tab |
 | nav / navigation mesh | nav (.nav fayl, navigatsiya fayli) | |
 | waypoint | waypoint | other bot programs' files |
 | hint (bot) | ishora (bot uchun) | camp spot "kemp nuqtasi", sniper spot "snayper nuqtasi" |
@@ -221,7 +221,7 @@ urushi», Fun «Fan», Racing «Poyga», Last Stand «So‘nggi marra», Hide an
 | Get more | Ko‘proq kontent | page name |
 | Community | Hamjamiyat | |
 | Maps / Mods / Sounds / Skins | Kartalar / Modlar / Ovozlar / Skinlar | |
-| Fun & effects | Qiziqarli va effektlar; sidebar "Effektlar" | |
+| Fun & effects | Ko‘ngilochar effektlar; sidebar "Effektlar" | never "Qiziqarli va effektlar" |
 | favorite | sevimli | |
 | hidden | yashirin | |
 | phone / phone panel | telefon / telefon paneli | |
@@ -233,8 +233,8 @@ urushi», Fun «Fan», Racing «Poyga», Last Stand «So‘nggi marra», Hide an
 | skin / player model | skin / o‘yinchi modeli | |
 | sound pack | ovozlar to‘plami | |
 | track (music) | trek | |
-| AI / AI agent / model | SI (sun’iy intellekt) / SI agenti / model | |
-| AI Conversation | «SI bilan suhbat» | feature name, in «» in sentences |
+| AI / AI agent / model | AI / AI agenti (plural AI agentlari) / model | gamers read "AI"; not "SI" |
+| AI Conversation | «AI bilan suhbat» | feature name, in «» in sentences; ending on a helper noun: «AI bilan suhbat» funksiyasini |
 | version | versiya | |
 | token / port / router / firewall / relay | token / port / router / brandmauer / relay | |
 | beta | beta | |
@@ -323,7 +323,7 @@ these words; the native alternatives read like a textbook).
 | Questions | end with «?» and -mi: «Tirikmi?», «Botmi?» |
 | reroute / comment / bookmark | yo‘naltirish nuqtasi / izoh / xatcho‘p |
 | breakpoint / debugger | to‘xtash nuqtasi / debugger |
-| Test run / Playtest | sinov yugurish («Sinov») / pleytest |
+| Test run / Playtest | sinov o‘yini (toolbar «Sinov») / pleytest |
 | trigger volume | trigger hududi |
 | cooldown | kuldaun (qayta tayyorlanish vaqti) |
 | perk / loot | perk / lut |
@@ -371,7 +371,7 @@ these words; the native alternatives read like a textbook).
 - Windows / macOS menu names stay English in «» (most Uzbek players run them in Russian or
   English): «Settings» → «Network & internet», «System Settings» → «Network» → «Firewall».
   Phone menus: English name with the Uzbek in parentheses on iOS («Share» (Ulashish)).
-- Health (server tab) = Holat; Overview (tab) = Umumiy ko‘rinish; AI & voice (tab) = SI va ovoz.
+- Health (server tab) = Holat; Overview (tab) = Umumiy ko‘rinish; AI & voice (tab) = AI va ovoz.
 - sprite = sprayt (keep apart from sprey = spray logo).
 - Kill all / Kick all = Hammasini o‘ldirish / Hammasini kik qilish.
 - Switch labels Off / On = O‘chiq / Yoqiq; busy turning on/off = yoqilmoqda… / o‘chirilmoqda….
@@ -385,10 +385,10 @@ these words; the native alternatives read like a textbook).
   Closet / Mixed / Rage = Yashirin / Aralash / Ochiqchasiga, Rarely / Their own way / Mostly /
   Always = Kamdan-kam / O‘z bilganicha / Ko‘pincha / Doim, Random (spawns) = Tasodifiy, Off / On =
   O‘chiq / Yoqiq. Setting names: "Bots can be rude" = «Botlar qo‘pol bo‘lishi mumkin», "Spawn
-  protection" = «Spawn himoyasi», "Welcome screen" = «Kutib olish ekrani», Lobby mood = Lobbi
+  protection" = «Spawn himoyasi», "Welcome screen" = «Xush kelibsiz ekrani» (page: «Xush kelibsiz sahifasi»), Lobby mood = Lobbi
   kayfiyati, How blatant = Qanchalik ochiq, Hackers = Chiterlar.
-- **Bot styles**: Asl, Yangi o‘yinchilar lobbisi, Pablik server, Aralash lobbi, LAN party,
-  Matchmaking, Faxriylar (Old-timers), Veteranlar, To‘liq fokusda (Locked in), Xudolar (Gods),
+- **Bot styles**: Asl, Yangi o‘yinchilar lobbisi, Pablik server, Aralash lobbi, LAN pati,
+  Matchmaking, Veteranlar (Veterans), Faxriylar (Old-timers), To‘liq fokusda (Locked in), Xudolar (Gods),
   Chiterlar (Hackers).
 - Trait/people words: personality = xarakter; show-off = maqtanchoq; salty = asabiy; tilty = tiltga
   moyil; regular = doimiy (o‘yinchi); old-timer = faxriy; newbie = yangi o‘yinchi; caller =
@@ -412,12 +412,12 @@ these words; the native alternatives read like a textbook).
 - tools: Tanlash, Surish, Burish, Masshtab, Cho‘qqi, Quti, Clip, Entity, Tekstura, O‘lchash, Ishora
 - shapes: Silindr, Pona, Tikan, Shar, Ark, Konus, Tor; Hollow = Ichini bo‘shatish; Carve = O‘yish; Merge = Birlashtirish; Tie to entity = Entityga bog‘lash; Group/Ungroup = Guruhlash / Guruhni tarqatish
 - across/down (texture) = gorizontal/vertikal; render modes: Teksturali, Tekis, Karkas, To‘qnashuv
-- teach bots the map = botlarga kartani o‘rgatish; mode kit = rejim to‘plami; component = komponent; remix = remiks; Duplicate = Nusxa ko‘paytirish
+- teach bots the map = botlarga kartani o‘rgatish; mode kit = rejim to‘plami; component = komponent; remix = remiks; Duplicate = Dublikat qilish
 - tour = qo‘llanma («Birinchi karta bo‘yicha qo‘llanma»)
-- Custom Event = Maxsus hodisa; Call {{name}} = «Chaqirish: {{name}}»; Set Timer by {{name}} = «Taymer o‘rnatish: {{name}}»; Find Marker = Markerni topish; Make/Break Struct = Struktura yaratish / Strukturani ajratish; Set Field = Maydonni o‘rnatish; Timeline: {{name}} = Taymlayn: {{name}} (nodes.json not yet translated for these, check later)
+- Custom Event = Maxsus hodisa; Call {{name}} = «Chaqirish: {{name}}»; Set Timer by {{name}} = «Taymer o‘rnatish: {{name}}»; Find Marker = Markerni topish; Make/Break Struct = Struktura yasash / Strukturani ajratish; Set Field = Maydonni o‘rnatish; Timeline: {{name}} = Taymlayn: {{name}} (nodes.json not yet translated for these, check later)
 - My mode (panel) = Mening rejimim; Details = Tafsilotlar; bookmark = xatcho‘p; minimap = minikarta; Tidy up = Tartibga solish; Promote to Variable = O‘zgaruvchiga aylantirish; data table = ma’lumotlar jadvali; map marker = karta markeri; map advice = karta bo‘yicha tavsiya
-- Test run = Sinov yugurish (toolbar «Sinov»); Quick/Full check = Tez / To‘liq tekshiruv; Make it mine = O‘zimniki qilish; Get Cell / Get Row = Katakni olish / Qatorni olish (assumed); Run pin = Bajarish
-- Aim Point = Nishon nuqtasi; On Tick = Har tikda; Player Command = O‘yinchi buyrug‘i; Top Players = Eng yaxshi o‘yinchilar; For Each Row = Har bir qator uchun (assumed, nodes.json pending); nodeName Get/Set/Make/Break {{name}} = Olish/O‘rnatish/Yaratish/Ajratish: {{name}}; Sequence pins Then N = Keyin N, Out N = Chiqish N
+- Test run = sinov o‘yini (toolbar «Sinov»); Quick/Full check = Tez / To‘liq tekshiruv; Make it mine = O‘zimniki qilish; Get Cell / Get Row = Katakni olish / Qatorni olish (assumed); Run pin = Bajarish
+- Aim Point = Nishon nuqtasi; On Tick = Har tikda; Player Command = O‘yinchi buyrug‘i; Top Players = Eng yaxshi o‘yinchilar; For Each Row = Har bir qator uchun (assumed, nodes.json pending); nodeName Get/Set/Make/Break {{name}} = Olish/O‘rnatish/Yasash/Ajratish: {{name}}; Sequence pins Then N = Keyin N, Out N = Chiqish N
 - creature template names: Half-Life names kept (Headcrab, Gonarch, Baby crab, Baby garg, Assassin, Hound); generic translated (Zombi, Yuguruvchi, Bahaybat, Tupuruvchi, Turel, Bos); aggression = tajovuzkorlik; enraged = g‘azab; wave mix = aralashma; lineup = tarkib; weight = og‘irlik
 - Off/On toggles = O‘chiq / Yoqiq (applied); spray tag YOUR TAG = NIKINGIZ; Noob/One tap = Nub / Van tap
 
@@ -435,3 +435,39 @@ these words; the native alternatives read like a textbook).
 - claim (server) = egalik qilish / egalik da’vosi; claim token = egalik tokeni; hidden server = yashirin server; picker = tanlagich; face (brush) = yuz; corner = cho‘qqi; shear = qiyshaytirish; remix = remiks
 - sharing: describe.* log lines = past tense 3rd person (Serverni ishga tushirdi); cmdWords = passive label 'Karta almashtirildi:'; People who can run it = «Boshqara oladigan odamlar»; What people changed = «Kim nimani o‘zgartirdi»
 - community: by-fragments ' · muallif: {{author}}'; badges Botlar bilan ishlaydi / Botlar bilan tekshirilgan / Tanlangan; Must fix = Tuzatish shart; creation = ish; Publish = E’lon qilish; Add to Community = «Hamjamiyatga qo‘shish»; GameBanana UI names in English «Technical», «Tags», «Custom Tag»
+
+## Settled by the validation review (2026-12)
+
+- **No ending ever stands as a separate word** ("{{name}} ni", "{{host}} dagi", "%s da", "Shift ni",
+  "SteamID li", "VIP lar", ".pub siz") **and none is glued to a placeholder or a closing »**
+  («Kirish»ni). Use, in this order: a helper noun that takes the ending ({{path}} faylini, {{host}}
+  mashinasidagi, {{server}} serveriga, {{game}} o‘yinida, {{map}} kartasida, {{folder}} jildini,
+  {{port}} portida, {{value}} qiymatini, {{key}} tugmasini, Shift tugmasini, «Kirish» tugmasini,
+  «Tarix» bo‘limida, «X» varag‘ida / sozlamasini / variantini / panelida / tugunini); the colon form
+  ("O‘qib bo‘lmadi: {{key}}", "Ulanmoqda: {{host}}…", "Kim ko‘radi: {{name}}"); a separate
+  postposition (uchun, bilan, ustidan, ichida); for Latin names and abbreviations the ’ form
+  (SteamID’ni, ID’si, VIP’lar, CT’lar, T’ga, HLTV’ni, SDHLT’ni, playit.gg’ga, CS 1.6’da).
+- Numbers: "{{n}} soniyadan keyin" (not "{{n}} s dan"); ranges with placeholders as "{{min}}–{{max}}";
+  plain digit ranges ("1024 dan 65535 gacha") are fine. Progress: "{{pct}}% (jami {{size}})";
+  steps "{{n}}-qadam ({{total}} tadan)"; rounds "{{round}}-raund ({{max}} tadan)".
+- In game: "%s o‘yinchisini kik qilish", "%s kartasida davom etish", "«%s» so‘roviga mos karta yo‘q",
+  "^3%s^1 nikiga", key prompts "USE tugmasini bosib turing", countdowns "Infeksiyagacha: %d".
+- up to date: files/plugins "eng so‘nggi versiyada", status badge "Dolzarb" (never "yangi").
+- boss = boss (never "bos"); LAN party = LAN pati; dead (player) = o‘lgan (never "o‘lik");
+  map / round restart = "kartani / raundni restart qilish"; Check again = «Yana tekshirish»;
+  "Something went wrong" = "Nimadir xato ketdi"; All servers = «Barcha serverlar»; public
+  address = «Ommaviy manzil» (ommaviy, not ochiq); Rotation & extras = «Rotatsiya va boshqalar»;
+  Fast downloads = «Tezkor yuklab olish»; Hide and Seek = Berkinmachoq everywhere.
+- sniper scope = optika (zum), not pritsel; solid (radar, crosshair) = noshaffof (to‘q is a color);
+  voice volume = ovozli chat balandligi; roamer = kezuvchi; objective player = maqsad uchun
+  o‘ynaydigan; LAN rat = klubdan chiqmaydigan; gun toss (JB) = qurol uloqtirish.
+- Activity log lines (sharing describe.*, moderation describeRoles.*): past tense 3rd person.
+- Studio: Make = yasash (Spawn/Create = yaratish); Timeline key = kalit kadr; Player Spawned =
+  «O‘yinchi spawn bo‘ldi» (respawn only for the Respawn node/setting); At entity = «Entity joyida»;
+  glow (player) = glow («Glow berish»), render mode Glow / env_glow = Nur; vest = bronejilet;
+  bounces = rikoshetlar; Tolerance = «Ruxsat etilgan farq»; Cost (node help) = Server yuklamasi;
+  map cycle = kartalar rotatsiyasi; sound Volume = «Ovoz balandligi»; collection map pins =
+  «Lug‘at»; array item = «Element»; Make Downed = «Yiqitilgan holatga o‘tkazish».
+- Server identity (SSH host key) = haqiqiyligi; Couldn't make X = "Yaratib bo‘lmadi: {{path}}";
+  "kick" stays English in the Moderator console command list (like say, status).
+- Welcome page = «Xush kelibsiz sahifasi»; Duplicate = Dublikat qilish.

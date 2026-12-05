@@ -25,7 +25,7 @@
     "installedADownloadFromGamebanana": "GameBanana’dan yuklanma o‘rnatdi",
     "removedAGamebananaDownload": "GameBanana yuklanmasini olib tashladi",
     "changedTheRotationScheduleOr": "Rotatsiya, jadval yoki qoidalarni o‘zgartirdi",
-    "changedTheWelcomePage": "Kutib olish sahifasini o‘zgartirdi",
+    "changedTheWelcomePage": "Xush kelibsiz sahifasini o‘zgartirdi",
     "changedTheSounds": "Ovozlarni o‘zgartirdi",
     "changedTheSkinsAndModels": "Skinlar va modellarni o‘zgartirdi",
     "markedAReportHandledOr": "Shikoyatni ko‘rib chiqilgan deb belgiladi yoki qayta ochdi",
@@ -46,8 +46,8 @@
     "bannedAPlayerForGood": "O‘yinchiga doimiy ban berdi",
     "muted": "Mut qildi: {{who}}",
     "mutedAPlayer": "O‘yinchini mut qildi",
-    "setFor": "{{cvar}} ni {{value}} qilib o‘rnatdi, rejim: {{mode}}",
-    "setTo": "{{cvar}} ni {{value}} qilib o‘rnatdi",
+    "setFor": "{{cvar}} qiymatini {{value}} qilib o‘rnatdi (rejim: {{mode}})",
+    "setTo": "{{cvar}} qiymatini {{value}} qilib o‘rnatdi",
     "changedAModeSetting": "Rejim sozlamasini o‘zgartirdi"
   },
   "controlRoute": {
@@ -65,7 +65,7 @@
     "setUpAnAddress": "Manzil sozlash",
     "reachable": "Ulanish mumkin",
     "notReachableYet": "Hali ulanib bo‘lmaydi",
-    "openWebsiteDownloadsDiscord": "«Sayt, yuklanmalar va Discord»ni ochish",
+    "openWebsiteDownloadsDiscord": "«Sayt, yuklanmalar va Discord» bo‘limini ochish",
     "theCloudflareRouteItUses": "U ishlatadigan Cloudflare marshruti",
     "onlyInvitePeopleYouTrust": "Faqat ishonchli odamlarni taklif qiling.",
     "helpersConnectAt": "Yordamchilar serverning o‘ziga <code>{{url}}</code> manzili orqali ulanadi, shuning uchun bu kompyuter o‘chiq bo‘lishi mumkin.",
@@ -78,15 +78,15 @@
     "makingAnInvite": "Taklif yaratilmoqda…",
     "makeAnAdminTheyCan": "{{name}} Admin qilinsinmi? U sozlamalar, rejimlar, kartalarni o‘zgartirishi va serverni qayta ishga tushirishi mumkin bo‘ladi.",
     "makeThemAnAdmin": "Admin qilish",
-    "changingSRole": "{{name}} roli o‘zgartirilmoqda…",
-    "takeAwaySAccessTo": "{{helper}} dan {{server}} ga kirish huquqi olinsinmi? Uning ilovasi unda darhol ishlamay qoladi.",
+    "changingSRole": "Roli o‘zgartirilmoqda: {{name}}…",
+    "takeAwaySAccessTo": "{{helper}} yordamchisidan {{server}} serveriga kirish huquqi olinsinmi? Uning ilovasi unda darhol ishlamay qoladi.",
     "takeAwayAccess": "Kirish huquqini olish",
-    "noLongerHasAccessStopped": "{{helper}} da endi kirish huquqi yo‘q. {{server}} boshqa serverlaringiz bilan banlarni ulashishni to‘xtatdi, shuning uchun yordamchilar boshqargan paytdagi o‘zgarishlar o‘sha yerda qoladi; ulashishni «Moderatsiya», «Banlar» bo‘limida qayta yoqing.",
-    "noLongerHasAccess": "{{name}} da endi kirish huquqi yo‘q",
-    "takingAwaySAccess": "{{name}} dan kirish huquqi olinmoqda…",
+    "noLongerHasAccessStopped": "{{helper}} endi kira olmaydi. {{server}} boshqa serverlaringiz bilan banlarni ulashishni to‘xtatdi, shuning uchun yordamchilar boshqargan paytdagi o‘zgarishlar o‘sha yerda qoladi; ulashishni «Moderatsiya» → «Banlar» bo‘limida qayta yoqing.",
+    "noLongerHasAccess": "{{name}} endi kira olmaydi",
+    "takingAwaySAccess": "Kirish huquqi olinmoqda: {{name}}…",
     "changeSJoinPasswordToo": "{{server}} kirish paroli ham o‘zgartirilsinmi? {{helper}} o‘yinida eski parol hali bo‘lishi mumkin.",
     "makeANewPassword": "Yangi parol yaratish",
-    "newJoinPasswordJoinIn": "Yangi kirish paroli: {{pw}}. Bu ilovadagi «Kirish» uni siz uchun ishlatadi; birga o‘ynaydigan odamlarga ayting.",
+    "newJoinPasswordJoinIn": "Yangi kirish paroli: {{pw}}. Bu ilovadagi «Kirish» tugmasi uni siz uchun ishlatadi; birga o‘ynaydigan odamlarga ayting.",
     "copy": "Nusxalash",
     "makingANewPassword": "Yangi parol yaratilmoqda…",
     "cancelThisInviteWhoeverHas": "Bu taklif bekor qilinsinmi? Kimda bo‘lsa ham, endi uni ishlata olmaydi.",
@@ -119,7 +119,7 @@
     "removing": "Olib tashlanmoqda…",
     "inviteSomeone": "Kimnidir taklif qilish",
     "theirRole": "Uning roli",
-    "theirSteamidRecommended": "Uning SteamID si (tavsiya etiladi)",
+    "theirSteamidRecommended": "Uning SteamID’si (tavsiya etiladi)",
     "makesThemAnInGame": "Uni bu serverda xuddi shunday huquqlar bilan o‘yin ichidagi admin ham qiladi va Moderatorlar unga ban, mut yoki kik bera olmaydi. U STEAM_0:1:12345 ko‘rinishida: o‘yin konsolida status yozib topiladi.",
     "steam0112345": "STEAM_0:1:12345",
     "whereFriendsReachThisComputer": "Do‘stlar bu kompyuterga qayerdan ulanadi",
@@ -140,7 +140,7 @@
     "friendsReachThisComputerWhile": "Loner-Strike ochiq bo‘lganda do‘stlar bu kompyuterga ulana oladi. Birinchi marta Windows Loner-Strike’ni brandmauer orqali o‘tkazishni so‘rashi mumkin: ruxsat bering, aks holda ularning ilovasi ulana olmaydi. Faqat ishonchli odamlarni taklif qiling.",
     "makeAnInvite": "Taklif yaratish",
     "making": "Yaratilmoqda…",
-    "sendItToThemHowever": "Uni istalgan usulda yuboring. U bir marta, bir kishi uchun, 24 soat ishlaydi. Ular uni «Serverlar», «Ulashilgan server qo‘shish»ga qo‘yadi. U faqat hozir ko‘rsatiladi: tarqalib ketsa, quyida bekor qiling.",
+    "sendItToThemHowever": "Uni istalgan usulda yuboring. U bir marta, bir kishi uchun, 24 soat ishlaydi. Ular uni «Serverlar» → «Ulashilgan server qo‘shish» oynasiga qo‘yadi. U faqat hozir ko‘rsatiladi: tarqalib ketsa, quyida bekor qiling.",
     "invitesNotUsedYet": "Hali ishlatilmagan takliflar",
     "madeByRunsOut": "yaratgan: {{by}} · tugaydi: {{until}}",
     "canceling": "Bekor qilinmoqda…",
@@ -177,22 +177,22 @@
     "asAnAdminYouCan": "Admin sifatida yordam uchun Moderatorlarni olib kelishingiz mumkin: o‘yinchilarni kik qilish, ban (7 kungacha), mut va gag qilish, kartani almashtirish yoki restart qilish, konsol va chatni ko‘rish. Ega kimni taklif qilganingizni ko‘radi va ularni olib tashlay oladi.",
     "makesThemAnInGame": "Uni bu serverda o‘yin ichidagi Moderator ham qiladi va boshqa Moderatorlar unga ban, mut yoki kik bera olmaydi. U STEAM_0:1:12345 ko‘rinishida bo‘ladi.",
     "steam0112345": "STEAM_0:1:12345",
-    "itWorksOnceForOne": "U bir marta, bir kishi uchun, 24 soat ishlaydi. Ular uni «Serverlar», «Ulashilgan server qo‘shish»ga qo‘yadi. Tarqalib ketsa, egasidan uni bekor qilishni so‘rang."
+    "itWorksOnceForOne": "U bir marta, bir kishi uchun, 24 soat ishlaydi. Ular uni «Serverlar» → «Ulashilgan server qo‘shish» oynasiga qo‘yadi. Tarqalib ketsa, egasidan uni bekor qilishni so‘rang."
   },
   "listName": {
-    "admins": "Adminlar va VIP lar",
+    "admins": "Adminlar va VIP’lar",
     "bans": "Banlar",
     "filter": "So‘kinish filtri so‘zlari",
-    "welcome": "Kutib olish sahifasi",
+    "welcome": "Xush kelibsiz sahifasi",
     "messages": "Chat xabarlari"
   },
   "shareListFor": {
     "useTheSharedByThis": "{{servers}} ulashgan «{{label}}» ro‘yxati ishlatilsinmi? Bu serverniki ularniki bilan almashtiriladi.",
     "useTheSharedList": "Ulashilgan ro‘yxatni ishlatish",
-    "sAreReplacedWithThis": "{{server}} dagi «{{label}}» bu serverniki bilan almashtiriladi. Davom etilsinmi?",
-    "shareThe": "«{{label}}» ni ulashish",
+    "sAreReplacedWithThis": "{{server}} serveridagi «{{label}}» ro‘yxati bu serverniki bilan almashtiriladi. Davom etilsinmi?",
+    "shareThe": "«{{label}}» ro‘yxatini ulashish",
     "shareAcrossServers": "Serverlar orasida ulashish",
-    "changesToTheHereAre": "Bu yerdagi «{{label}}» o‘zgarishlari siz belgilagan serverlarga nusxalanadi, ularniki esa bu yerga keladi. Modlar, plaginlar va boshqa sozlamalar alohida qoladi.",
+    "changesToTheHereAre": "Bu yerdagi «{{label}}» ro‘yxatiga kiritilgan o‘zgarishlar siz belgilagan serverlarga nusxalanadi, ularniki esa bu yerga keladi. Modlar, plaginlar va boshqa sozlamalar alohida qoladi.",
     "tickTheServersToShare": "Ulashiladigan serverlarni belgilang.",
     "sharedBy": "Ulashgan: {{servers}}."
   },
@@ -203,11 +203,11 @@
     "hours_other": "{{count}} soat oldin"
   },
   "shareList": {
-    "nowShares": "{{name}} endi «{{label}}» ni ulashadi",
+    "nowShares": "{{name}} endi «{{label}}» ro‘yxatini ulashadi",
     "sharingWith": "«{{label}}» {{name}} bilan ulashilmoqda…",
     "keepsOwn": "{{name}} endi o‘z «{{label}}» ro‘yxatini saqlaydi",
     "stopping": "«{{list}}» ulashish to‘xtatilmoqda…",
-    "stoppingWith": "«{{label}}» ni {{name}} bilan ulashish to‘xtatilmoqda…",
+    "stoppingWith": "«{{label}}» ro‘yxatini {{name}} bilan ulashish to‘xtatilmoqda…",
     "stopped": "«{{list}}» ulashish to‘xtatildi",
     "nowSharingWith": "«{{list}}» endi {{servers}} bilan ulashilmoqda",
     "sharingBusy": "«{{list}}» ulashilmoqda…"
@@ -253,7 +253,7 @@
     "match": "5v5 match:"
   },
   "noSteam": {
-    "inviteWithoutTheirSteamidWithout": "SteamID siz taklif qilinsinmi? Usiz server ularni o‘yinda ajrata olmaydi, shuning uchun Moderator ularga ban, mut yoki kik berishi mumkin. U o‘yin konsolida status yozib topiladi."
+    "inviteWithoutTheirSteamidWithout": "SteamID’siz taklif qilinsinmi? Usiz server ularni o‘yinda ajrata olmaydi, shuning uchun Moderator ularga ban, mut yoki kik berishi mumkin. U o‘yin konsolida status yozib topiladi."
   },
   "roleName": {
     "admin": "Admin",
@@ -264,5 +264,5 @@
   "inHours_one": "{{count}} soatdan keyin",
   "inHours_other": "{{count}} soatdan keyin",
   "untilNow": "hozir",
-  "memberRole": "{{name}} roli"
+  "memberRole": "Roli: {{name}}"
 }

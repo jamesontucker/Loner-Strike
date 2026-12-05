@@ -42,8 +42,8 @@
     "scan": "Telefoningiz kamerasi bilan skanerlang.",
     "orOpen": "Yoki telefoningizda shu manzilni ochib, uni bosh ekranga qo‘shing:",
     "firstVisit": "Birinchi kirishda kod kerak (u QR ichida). Shundan keyin telefon ulangan holda qoladi.",
-    "windowsPrivate": "Telefon ocholmasa, Windows bu Wi-Fi tarmog‘ini ommaviy deb hisoblagan bo‘lishi mumkin: «Settings» → «Network & internet» bo‘limida Wi-Fi’ni ochib, «Private network» ni tanlang.",
-    "macFirewall": "Mac sizdan Loner-Strike kiruvchi ulanishlarni qabul qilsinmi deb so‘ragan bo‘lsa, «Allow» ni tanlang. Keyin o‘zgartirish uchun: «System Settings» → «Network» → «Firewall».",
+    "windowsPrivate": "Telefon ocholmasa, Windows bu Wi-Fi tarmog‘ini ommaviy deb hisoblagan bo‘lishi mumkin: «Settings» → «Network & internet» bo‘limida Wi-Fi’ni ochib, «Private network» variantini tanlang.",
+    "macFirewall": "Mac sizdan Loner-Strike kiruvchi ulanishlarni qabul qilsinmi deb so‘ragan bo‘lsa, «Allow» tugmasini bosing. Keyin o‘zgartirish uchun: «System Settings» → «Network» → «Firewall».",
     "loadFailed": "Telefondan kirish sozlamalarini yuklab bo‘lmadi.",
     "signOutAll": "Barcha telefonlarni uzish",
     "signOutAllNote": "Yo‘qolgan telefon yoki adashib ulashilgan kod uchun. Har bir telefon yangi kodni skanerlashi kerak bo‘ladi.",
@@ -91,7 +91,7 @@
     "choosing": "Tanlanmoqda…",
     "choosingFolder": "Jild tanlanmoqda…",
     "pickInfo": "Loner-Strike o‘zi topa olmagan o‘yin uchun, masalan boshqa diskdagi. Qo‘shgan jildlaringiz yuqorida ko‘rsatiladi; «Unutish» faqat uni ro‘yxatdan olib tashlaydi, hech narsani o‘chirmaydi.",
-    "added": "Qo‘shildi. Undagi o‘yinni sozlash uchun «To‘liq o‘rnatish»ni ishga tushiring."
+    "added": "Qo‘shildi. Undagi o‘yinni sozlash uchun «To‘liq o‘rnatish» amalini ishga tushiring."
   },
   "serversDir": {
     "title": "Serverlar jildi",
@@ -185,7 +185,7 @@
   },
   "about": {
     "title": "Ilova haqida",
-    "text": "Counter-Strike o‘yinini xuddi 2004-yildagidek o‘ynang — yolg‘iz yoki hech qachon bo‘lmagan do‘stlaringiz bilan. Valve bilan aloqasi yo‘q. <site>lonerstrike.com</site>, <discord>Discord serverimiz</discord> va <github>GitHub’dagi manba kodi va mualliflar</github>. Muallif: <maker>nanoshrine</maker>. <terms>Shartlar</terms> · <privacy>Maxfiylik</privacy>"
+    "text": "Counter-Strike’ni xuddi 2004-yildagidek o‘ynang — yolg‘iz yoki yo‘q do‘stlaringiz bilan. Valve bilan aloqasi yo‘q. <site>lonerstrike.com</site>, <discord>Discord serverimiz</discord> va <github>GitHub’dagi manba kodi va mualliflar</github>. Muallif: <maker>nanoshrine</maker>. <terms>Shartlar</terms> · <privacy>Maxfiylik</privacy>"
   },
   "nuke": {
     "title": "Hammasini olib tashlash",

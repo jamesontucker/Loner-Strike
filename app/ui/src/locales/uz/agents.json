@@ -1,9 +1,9 @@
 {
-  "aiAgents": "AI agentlar",
+  "aiAgents": "AI agentlari",
   "changeFailed": "Bu sozlamani o‘zgartirib bo‘lmadi.",
   "changes": {
-    "ask": "AI agentlarga o‘zgartirishga ruxsat berilsinmi? Shunda ular vositalarda kartalar va navlarni tahrirlay, serverlaringizni ishga tushira, to‘xtata va o‘zgartira oladi. Faylni ustidan yozadigan yoki odamlarning o‘yinini to‘xtatadigan har qanday amaldan oldin shu yerda sizdan so‘raladi.",
-    "label": "AI agentlarga o‘zgartirishga ruxsat berish",
+    "ask": "AI agentlariga o‘zgartirishga ruxsat berilsinmi? Shunda ular vositalarda kartalar va navlarni tahrirlay, serverlaringizni ishga tushira, to‘xtata va o‘zgartira oladi. Faylni ustidan yozadigan yoki odamlarning o‘yinini to‘xtatadigan har qanday amaldan oldin shu yerda sizdan so‘raladi.",
+    "label": "AI agentlariga o‘zgartirishga ruxsat berish",
     "note": "Kartalar va navlarni tahrirlash, serverlarni ishga tushirish va to‘xtatish. Faylni ustidan yozadigan yoki odamlarning o‘yinini to‘xtatadigan har qanday amaldan oldin sizdan so‘raladi.",
     "title": "O‘zgartirishga ruxsat"
   },
@@ -11,7 +11,7 @@
   "clearing": "Tozalanmoqda…",
   "connect": {
     "note": "Siz yoqmaguningizcha o‘chiq. O‘zgartirishga ham ruxsat bermaguningizcha agentlar faqat ko‘ra oladi.",
-    "title": "AI agentlarga ulanishga ruxsat berish"
+    "title": "AI agentlariga ulanishga ruxsat berish"
   },
   "copiedInto": "Nusxalandi. Uni shu yerga qo‘ying: {{where}}.",
   "copiedTerminal": "Nusxalandi. Uni terminalga qo‘ying.",
@@ -36,10 +36,10 @@
   "saving": "Sozlama saqlanmoqda…",
   "setup": {
     "agent": "Agentingiz",
-    "http": "Dastur ishga tushira olmaydigan agentlar uchun yoki HTTP ni afzal ko‘rsangiz. Manzil va token sozlamada: quyida qayta ishga tushirishlarda bir xil tokenni saqlang yoki har qayta ishga tushirishdan keyin uni qayta nusxalang.",
+    "http": "Dastur ishga tushira olmaydigan agentlar uchun yoki HTTP’ni afzal ko‘rsangiz. Manzil va token sozlamada: quyida qayta ishga tushirishlarda bir xil tokenni saqlang yoki har qayta ishga tushirishdan keyin uni qayta nusxalang.",
     "movingPort": "Yangi portga o‘tilmoqda…",
     "note": "Bir marta sozlang. Odatiy sozlama Loner-Strike ko‘prigini ishga tushiradi, u ilovani o‘zi topadi, shuning uchun qayta ishga tushirishlardan keyin ham ishlayveradi.",
-    "port": "AI agentlar uchun port",
+    "port": "AI agentlari uchun port",
     "portRange": "1024 dan 65535 gacha port tanlang.",
     "title": "Agentni ulash",
     "httpInstead": "Buning o‘rniga token bilan HTTP orqali ulash"
@@ -56,7 +56,7 @@
     "hide": "Yashirish",
     "show": "Ko‘rsatish"
   },
-  "turningOff": "AI agentlar o‘chirilmoqda…",
-  "turningOn": "AI agentlar yoqilmoqda…",
+  "turningOff": "AI agentlari o‘chirilmoqda…",
+  "turningOn": "AI agentlari yoqilmoqda…",
   "unreachable": "Ilovaga ulanib bo‘lmadi."
 }

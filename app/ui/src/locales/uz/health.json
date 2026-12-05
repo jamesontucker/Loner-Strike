@@ -139,7 +139,7 @@
   "worthLook": "Ko‘rib chiqishga arziydi",
   "navAreas": "{{navAreas}} ta nav hududidan",
   "noNav": "nav yo‘q",
-  "middle": "{{secsCount}} ning o‘rtasi; {{duration}} dan {{duration2}} gacha",
+  "middle": "o‘rtachasi ({{secsCount}} tadan); {{duration}} – {{duration2}}",
   "roundTime": "{{round}}-raund: {{duration}}",
   "roundTWin": "{{round}}-raund: {{duration}}, T yutdi",
   "roundCtWin": "{{round}}-raund: {{duration}}, CT yutdi",

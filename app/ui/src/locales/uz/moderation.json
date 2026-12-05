@@ -36,7 +36,7 @@
     "rankIsTheOrderRank": "Reyting — /rank va /top15 ishlatadigan tartib: fraglar minus o‘limlar va jamoadoshni o‘ldirishlar. HS — fraglarning headshot ulushi, Aniq. — tekkan o‘qlar ulushi.",
     "nobodyMatchesThat": "Hech kim mos kelmadi.",
     "noRankedPlayersYetStats": "Hali reytingda o‘yinchi yo‘q. Kimdir bitta raund o‘ynagach, statistika hisoblanadi.",
-    "noStatsYetTheyShow": "Hali statistika yo‘q. U karta tugagach yoki o‘yin ishlayotganda «Yangilash» ni bosganingizda chiqadi.",
+    "noStatsYetTheyShow": "Hali statistika yo‘q. U karta tugagach yoki o‘yin ishlayotganda «Yangilash» tugmasini bosganingizda chiqadi.",
     "playersByRank": "Reyting bo‘yicha o‘yinchilar",
     "player": "O‘yinchi",
     "kills": "Fraglar",
@@ -51,7 +51,7 @@
     "ranksGoByPlayerName": " Reyting o‘yinchi ismi bo‘yicha, shuning uchun ism o‘zgarsa, yangi yozuv boshlanadi.",
     "countGamesAgainstBots": "Botlarga qarshi o‘yinlarni hisoblash",
     "killsAndDeathsAgainstBots": "Botlarga qarshi fraglar va o‘limlar hammaning statistikasiga qo‘shiladi. Faqat odamlar orasidagi o‘yinlarni reytingga kiritish uchun o‘chiring. Keyingi kartadan.",
-    "startOverClearsEveryPlayers": "Boshidan boshlash<span>Har bir o‘yinchining statistikasi va reytingini shu yerda va o‘yindagi /rank va /top15 da tozalaydi.</span>",
+    "startOverClearsEveryPlayers": "Boshidan boshlash<span>Har bir o‘yinchining statistikasi va reytingini shu yerda hamda o‘yindagi /rank va /top15 buyruqlarida tozalaydi.</span>",
     "resetting": "Tiklanmoqda…",
     "botsLeftOut_one": ", {{count}} ta bot yozuvi kiritilmagan",
     "botsLeftOut_other": ", {{count}} ta bot yozuvi kiritilmagan",
@@ -99,7 +99,7 @@
     "letPlayersReport": "O‘yinchilarga shikoyat qilishga ruxsat berish",
     "sayReportInTheGame": "O‘yinda /report deb yozing. Har bir o‘yinchiga daqiqasiga bitta shikoyat. O‘ynayotgan adminlar ham ularni ko‘radi.",
     "noReports": "Shikoyatlar yo‘q.",
-    "reported": "{{from}} → {{about}} ustidan shikoyat",
+    "reported": "{{from}} {{about}} ustidan shikoyat qildi",
     "handled": "Ko‘rib chiqilgan",
     "noReasonGiven": "Sabab ko‘rsatilmagan.",
     "theirChat": "Uning chati",
@@ -157,14 +157,14 @@
     "unmutingBusy": "Mutdan chiqarilmoqda…"
   },
   "describeRoles": {
-    "madeAModeratorInviteFor": "{{who}} uchun moderator taklifi yaratildi",
-    "changedTheLonerStrikeRoles": "Loner-Strike rollari sozlamalari o‘zgartirildi",
-    "claimedTheServerForLoner": "Server Loner-Strike rollari uchun egallandi",
-    "unclaimedTheServer": "Server egaligidan voz kechildi",
-    "madeANewDiscordOwner": "Discord egasi uchun yangi kod yaratildi",
+    "madeAModeratorInviteFor": "{{who}} uchun moderator taklifini yaratdi",
+    "changedTheLonerStrikeRoles": "Loner-Strike rollari sozlamalarini o‘zgartirdi",
+    "claimedTheServerForLoner": "Serverni Loner-Strike rollari uchun egalladi",
+    "unclaimedTheServer": "Server egaligidan voz kechdi",
+    "madeANewDiscordOwner": "Discord egasi uchun yangi kod yaratdi",
     "anApplicant": "ariza beruvchi",
     "aModerator": "moderator",
-    "removedApplication": "Olib tashlandi: {{who}} (ariza)"
+    "removedApplication": "Olib tashladi: {{who}} (ariza)"
   },
   "get": {
     "couldntReachTheApp": "Ilovaga ulanib bo‘lmadi."
@@ -210,10 +210,10 @@
   },
   "applications": {
     "hasDiscordDmsClosedCopy": "{{discord_name}} Discord’da shaxsiy xabarlarni yopib qo‘ygan. Taklifni nusxalab, boshqa yo‘l bilan yuboring.",
-    "inviteSentToOnDiscord": "Taklif Discord’da {{discord_name}} ga yuborildi.",
+    "inviteSentToOnDiscord": "Taklif Discord’da yuborildi: {{discord_name}}.",
     "sendingInvite": "Taklif yuborilmoqda…",
     "removeAsAModeratorTheir": "{{discord_name}} moderatorlikdan olinsinmi? Uning ilovaga kirish huquqi va o‘yindagi roli darhol, Discord roli ham olinadi.",
-    "cancelSInviteItStops": "{{discord_name}} taklifi bekor qilinsinmi? U ishlamay qoladi.",
+    "cancelSInviteItStops": "{{discord_name}} uchun yuborilgan taklif bekor qilinsinmi? U ishlamay qoladi.",
     "remove": "Olib tashlash",
     "cancelTheInvite": "Taklifni bekor qilish",
     "isntAModeratorAnyMore": "{{discord_name}} endi moderator emas.",

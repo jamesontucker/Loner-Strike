@@ -4,14 +4,14 @@
   },
   "deleteQuestion": {
     "removeFromLonerStrikeIts": "«{{name}}» Loner-Strike’dan olib tashlansinmi? Uning jildi joyida qoladi.",
-    "deleteStopsItAndDeletes": "«{{name}}» o‘chirilsinmi? U to‘xtatiladi va {{host}} dagi jildi o‘chiriladi. Mashinaning o‘zi esa provayderingizda u yerda o‘chirmaguningizcha ishlashda (va pul olishda) davom etadi.",
+    "deleteStopsItAndDeletes": "«{{name}}» o‘chirilsinmi? U to‘xtatiladi va {{host}} mashinasidagi jildi o‘chiriladi. Mashinaning o‘zi esa provayderingizda, u yerda o‘chirmaguningizcha, ishlashda (va pul olishda) davom etadi.",
     "deleteItsFolderMapsSettings": "«{{name}}» o‘chirilsinmi? Uning jildi, kartalari, sozlamalari va adminlari o‘chiriladi. O‘z o‘yiningizga tegilmaydi."
   },
   "wipeQuestion": {
-    "rebuildFromScratchEverythingIn": "«{{name}}» noldan qayta qurilsinmi? Uning {{host}} dagi jildidagi hamma narsa (sozlamalari, adminlari, banlari, statistikasi va qo‘shilgan kartalari) o‘chiriladi va u yaratilgandagidek qaytadan sozlanadi. 5–15 daqiqa ketadi."
+    "rebuildFromScratchEverythingIn": "«{{name}}» noldan qayta qurilsinmi? Uning {{host}} mashinasidagi jildidagi hamma narsa (sozlamalari, adminlari, banlari, statistikasi va qo‘shilgan kartalari) o‘chiriladi va u yaratilgandagidek qaytadan sozlanadi. 5–15 daqiqa ketadi."
   },
   "useJoinRestart": {
-    "isUnlistedSoTheGame": "{{name}} ro‘yxatda yo‘q, shuning uchun o‘yin uning manzili bilan ishga tushishi kerak. Kompyuterda Counter-Strike’ni yoping, keyin «Kirish»ni bosing.",
+    "isUnlistedSoTheGame": "{{name}} ro‘yxatda yo‘q, shuning uchun o‘yin uning manzili bilan ishga tushishi kerak. Kompyuterda Counter-Strike’ni yoping, keyin «Kirish» tugmasini bosing.",
     "counterStrikeIsOpenRestart": "Counter-Strike ochiq. Uni qayta ishga tushirib, {{name}} serveriga kirilsinmi? Ro‘yxatda yo‘q serverlarga faqat o‘yin ishga tushayotganda kirish mumkin.",
     "restartAndJoin": "Qayta ishga tushirib kirish"
   },
@@ -22,7 +22,7 @@
     "updatesWaitingTheirTurnAnother": "Yangilanishlar navbat kutmoqda: hozir boshqa serverniki o‘rnatilmoqda.",
     "updatesWaiting": "Kutilayotgan yangilanishlar: {{what}}. ",
     "automaticUpdatesAreOffFor": "Bu server uchun avtomatik yangilanishlar o‘chirilgan.",
-    "theyDidntGoInBy": "Ular 3 urinishdan keyin ham o‘zi o‘rnatilmadi, shuning uchun endi «Yangilash»ni kutadi.",
+    "theyDidntGoInBy": "Ular 3 urinishdan keyin ham o‘zi o‘rnatilmadi, shuning uchun endi «Hozir yangilash» tugmasini kutadi.",
     "theyGoInByThemselves": "Hech kim o‘ynamayotganda ular o‘zi o‘rnatiladi.",
     "uploadsOtherThanItsSettings": " Yuklashlar (sozlamalaridan tashqari) yangilanishi o‘rnatilguncha kutadi.",
     "updateNow": "Hozir yangilash",
@@ -44,14 +44,14 @@
   "unreachable": {
     "tryAgain": "Qayta urinish",
     "troubleshooting": "Muammolarni hal qilish",
-    "moreFixesInAllServers": "Boshqa yechimlar: «Hamma serverlar»da «Linux serverni sozlash»ni, keyin «Muammolarni hal qilish»ni oching.",
+    "moreFixesInAllServers": "Boshqa yechimlar: «Barcha serverlar» sahifasida «Linux serverni sozlash» bo‘limini, keyin «Muammolarni hal qilish» qismini oching.",
     "checkingBusy": "Tekshirilmoqda: {{host}}…"
   },
   "servers": {
     "wipeAndRebuild": "O‘chirib, qayta qurish",
     "stopTheServer": "Serverni to‘xtatish",
     "tryingAgainItCarriesOn": "Qayta urinilmoqda. U to‘xtagan joyidan davom etadi.",
-    "rebuildingOnItTakes5": "{{host}} da qayta qurilmoqda. 5–15 daqiqa ketadi.",
+    "rebuildingOnItTakes5": "Qayta qurilmoqda: {{host}}. 5–15 daqiqa ketadi.",
     "joining": "Ulanmoqda: {{name}}…",
     "updatingServers": "Serverlar yangilanmoqda…",
     "servers": "Serverlar",
@@ -62,7 +62,7 @@
     "couldntLoadYourServers": "Serverlaringizni yuklab bo‘lmadi.",
     "noServersOfYourOwn": "Hali o‘z serverlaringiz yo‘q",
     "noServersYet": "Hali serverlar yo‘q",
-    "yourOwnGameAlreadyHosts": "O‘z o‘yiningiz allaqachon siz va do‘stlaringiz uchun match ochadi («Do‘stlar bilan o‘ynash»ga qarang). Alohida server siz o‘ynamayotganingizda ham ishlab turishi kerak bo‘lganda kerak. Loner-Strike Valve’ning bepul serverini (taxminan 1 GB) yuklab oladi, sozlaydi va siz uchun ishlatadi.",
+    "yourOwnGameAlreadyHosts": "O‘z o‘yiningiz allaqachon siz va do‘stlaringiz uchun match ochadi («Do‘stlar bilan o‘ynash» bo‘limiga qarang). Alohida server siz o‘ynamayotganingizda ham ishlab turishi kerak bo‘lganda kerak. Loner-Strike Valve’ning bepul serverini (taxminan 1 GB) yuklab oladi, sozlaydi va siz uchun ishlatadi.",
     "makeOneFromTheComputer": " Uni Loner-Strike ishlayotgan kompyuterdan yarating.",
     "addASharedServer": "Ulashilgan server qo‘shish",
     "serversHaveLonerStrikeUpdates_one": "{{count}} ta serverda Loner-Strike yangilanishlari kutmoqda. Unda hech kim o‘ynamayotganda u ularni o‘zi oladi.",
@@ -131,7 +131,7 @@
     "yourChangesHereArentSaved": "Bu yerdagi o‘zgarishlaringiz saqlanmagan. Saqlamasdan chiqilsinmi?",
     "leaveWithoutSaving": "Saqlamasdan chiqish",
     "updatingValvesServerFiles": "Valve server fayllari yangilanmoqda…",
-    "valvesServerFilesAreUp": "Valve server fayllari yangi",
+    "valvesServerFilesAreUp": "Valve server fayllari eng so‘nggi versiyada",
     "startIn": "Boshlang‘ich rejim",
     "modeTheServerStartsIn": "Server ishga tushadigan rejim",
     "reinstallLonerStrikeAndIts": "{{name}} serverida Loner-Strike va uning modlari qayta o‘rnatilsinmi? Sozlamalar, adminlar va kartalar qoladi.",
@@ -139,7 +139,7 @@
     "reinstallingLonerStrikeOn": "{{name}} serverida Loner-Strike qayta o‘rnatilmoqda…",
     "reinstallingLonerStrikeAndIts": "Loner-Strike va uning modlari qayta o‘rnatilmoqda…",
     "lonerStrikeAndItsMods": "{{name}} serverida Loner-Strike va uning modlari qayta o‘rnatildi",
-    "allServers": "Hamma serverlar",
+    "allServers": "Barcha serverlar",
     "cantReachThisSharedServer": "Hozir bu ulashilgan serverga ulanib bo‘lmayapti. {{why}}",
     "linuxServer": "Linux server",
     "dedicatedServer": "Alohida server",
@@ -173,7 +173,7 @@
     "getMaps": "Karta olish",
     "backToMaps": "Kartalarga qaytish",
     "rules": "Qoidalar",
-    "funEffects": "Qiziqarli va effektlar",
+    "funEffects": "Ko‘ngilochar effektlar",
     "modsCopiedTo": "Modlar {{name}} serveriga nusxalandi",
     "startingIn": "{{name}} ishga tushirilmoqda, rejim: {{mode}}…",
     "itsOwnersLonerStrike": "egasining Loner-Strike ilovasi",
@@ -189,7 +189,7 @@
   },
   "addLoner": {
     "addingLonerStrikeTo": "{{name}} serveriga Loner-Strike qo‘shilmoqda…",
-    "addLonerStrikeToThis": "Bu serverga Loner-Strike qo‘shilsinmi? U Metamod-P, AMX Mod X, ReGameDLL va rejimlar menyusini o‘rnatadi. U almashtiradigan har bir fayl zaxiralanadi, «Modlar»da olib tashlasangiz, ular qaytadi.",
+    "addLonerStrikeToThis": "Bu serverga Loner-Strike qo‘shilsinmi? U Metamod-P, AMX Mod X, ReGameDLL va rejimlar menyusini o‘rnatadi. U almashtiradigan har bir fayl zaxiralanadi, «Modlar» sahifasida olib tashlasangiz, ular qaytadi.",
     "addLonerStrike": "Loner-Strike qo‘shish",
     "addingLonerStrike": "Loner-Strike qo‘shilmoqda…",
     "lonerStrikeIsOnThe": "Loner-Strike serverda",
@@ -250,14 +250,14 @@
     "joinSettings": "Kirish sozlamalari",
     "whoFindsIt": "Kim topadi",
     "joinPassword": "Kirish paroli",
-    "playersTypeThisToGet": "O‘yinchilar kirish uchun buni yozadi. Parolsiz bo‘lishi uchun bo‘sh qoldiring. U saqlashingiz bilan kuchga kiradi, bu ilovadagi «Kirish» uni siz uchun ishlatadi, quyidagi taklif ham uni o‘z ichiga oladi.",
+    "playersTypeThisToGet": "O‘yinchilar kirish uchun buni yozadi. Parolsiz bo‘lishi uchun bo‘sh qoldiring. U saqlashingiz bilan kuchga kiradi, bu ilovadagi «Kirish» tugmasi uni siz uchun ishlatadi, quyidagi taklif ham uni o‘z ichiga oladi.",
     "none": "Yo‘q",
     "makeOne": "Yaratish",
     "lettersNumbersAnd": "Harflar, raqamlar, - va _.",
     "publicAddress": "Ommaviy manzil",
     "playExampleCom": "play.example.com",
     "optional": "Ixtiyoriy.",
-    "onTheLonerStrikeServer": "Loner-Strike serverlar ro‘yxatida<span>Loner-Strike’dagi «Server topish»da ko‘rinadi, boshqa o‘yinchilar bir bosishda kiradi. Unga internetdan ulanish mumkin bo‘lishi kerak</span>",
+    "onTheLonerStrikeServer": "Loner-Strike serverlar ro‘yxatida<span>Loner-Strike’dagi «Server topish» bo‘limida ko‘rinadi, boshqa o‘yinchilar bir bosishda kiradi. Unga internetdan ulanish mumkin bo‘lishi kerak</span>",
     "onTheLonerStrikeServer2": "Loner-Strike serverlar ro‘yxatida",
     "save": "Saqlash",
     "savingAndUploading": "Saqlanmoqda va yuklanmoqda…",
@@ -265,16 +265,16 @@
   },
   "healthTab": {
     "health": "Holat",
-    "keepingTheServerUpTo": "Serverni yangi, xavfsiz va zaxiralangan holda saqlash, nimadir buzilsa tuzatish.",
+    "keepingTheServerUpTo": "Serverni yangilangan, xavfsiz va zaxiralangan holda saqlash, nimadir buzilsa tuzatish.",
     "backingUpToAFile": "Faylga zaxiralash, zaxira nusxani tiklash, tuzatish va serverni o‘chirish Loner-Strike ishlayotgan kompyuterda bajariladi."
   },
   "updates": {
     "itUpdatesByItselfWhen": "Hech kim o‘ynamayotganda o‘zi yangilanadi",
-    "itUpdatesOnlyWhenYou": "Faqat «Hozir yangilash»ni bosganingizda yangilanadi",
+    "itUpdatesOnlyWhenYou": "Faqat «Hozir yangilash» tugmasini bosganingizda yangilanadi",
     "saving": "Saqlanmoqda…",
     "updates": "Yangilanishlar",
-    "itsLonerStrikePluginsAnd": "Uning Loner-Strike plaginlari va bot miyasi yangi.",
-    "updateByItselfWhenNobodys": "Hech kim o‘ynamayotganda o‘zi yangilansin<span>Loner-Strike’ni yangilaganingizdan keyin bu server bo‘shaganda (botlar hisobga olinmaydi) yangi plaginlar va bot miyasini oladi. O‘chiq: faqat «Hozir yangilash»ni bosganingizda</span>",
+    "itsLonerStrikePluginsAnd": "Uning Loner-Strike plaginlari va bot miyasi eng so‘nggi versiyada.",
+    "updateByItselfWhenNobodys": "Hech kim o‘ynamayotganda o‘zi yangilansin<span>Loner-Strike’ni yangilaganingizdan keyin bu server bo‘shaganda (botlar hisobga olinmaydi) yangi plaginlar va bot miyasini oladi. O‘chiq: faqat «Hozir yangilash» tugmasini bosganingizda</span>",
     "updateByItselfWhenNobodys2": "Hech kim o‘ynamayotganda o‘zi yangilansin",
     "updateValvesServerFiles": "Valve server fayllarini yangilash",
     "getsTheLatestVersionOf": "Serverning eng yangi versiyasini Valve’dan oladi. Modlaringiz va sozlamalaringiz qoladi.",
@@ -282,9 +282,9 @@
     "update": "Yangilash"
   },
   "consolePassword": {
-    "gettingSConsolePassword": "{{name}} konsol paroli olinmoqda…",
+    "gettingSConsolePassword": "{{name}} serverining konsol paroli olinmoqda…",
     "consolePasswordChanged": "Konsol paroli o‘zgartirildi",
-    "changingSConsolePassword": "{{name}} konsol paroli o‘zgartirilmoqda…",
+    "changingSConsolePassword": "{{name}} serverining konsol paroli o‘zgartirilmoqda…",
     "consolePassword": "Konsol paroli",
     "theRconPasswordForRunning": "RCON paroli, serverni HLSW kabi vositalardan boshqarish uchun. Ilova tasodifiy parol o‘rnatadi va o‘zi ham ishlatadi; o‘zgarish darhol kuchga kiradi.",
     "makeARandomOne": "Tasodifiy yaratish",
@@ -298,7 +298,7 @@
     "setting": "O‘rnatilmoqda…"
   },
   "copyMods": {
-    "alreadyHasEverythingHas": "{{server}} da {{source}} dagi hamma narsa allaqachon bor.",
+    "alreadyHasEverythingHas": "{{source}} serveridagi hamma narsa {{server}} serverida allaqachon bor.",
     "copyingModsTo": "Modlar {{name}} serveriga nusxalanmoqda…",
     "copyModsFromAnotherServer": "Boshqa serverdan modlarni nusxalash",
     "installsTheModesAndAdd": "Boshqa serverda bor, bunda yo‘q rejimlar va qo‘shimchalarni o‘rnatadi. Bu serverdan hech narsa olib tashlanmaydi, sozlamalari qoladi.",
@@ -308,8 +308,8 @@
     "toAdd_other": "Qo‘shiladi: {{count}} ta",
     "nothingToAdd": "Qo‘shadigan narsa yo‘q",
     "copyMods": "Modlarni nusxalash",
-    "copying_one": "{{server}} dan {{count}} ta mod nusxalanmoqda…",
-    "copying_other": "{{server}} dan {{count}} ta mod nusxalanmoqda…"
+    "copying_one": "{{server}} serveridan {{count}} ta mod nusxalanmoqda…",
+    "copying_other": "{{server}} serveridan {{count}} ta mod nusxalanmoqda…"
   },
   "backupPanel": {
     "backup": "Zaxira nusxa",
@@ -326,14 +326,14 @@
     "passwordLoginsTurnedOff": "Parol bilan kirish o‘chirildi.",
     "fixed": "Tuzatildi.",
     "restartTheMachineNowThe": "{{host}} mashinasi hozir qayta ishga tushirilsinmi? Server bir-ikki daqiqaga o‘chadi va o‘zi qayta ishga tushadi. Buni hech kim o‘ynamayotganda qiling.",
-    "turnOffSshPasswordLogins": "SSH ga parol bilan kirish o‘chirilsinmi? Loner-Strike va kalitingiz bor har kim baribir kira oladi. Agar bu mashinaga o‘zingiz parol bilan kirsangiz, avval kalit sozlang.",
+    "turnOffSshPasswordLogins": "SSH’ga parol bilan kirish o‘chirilsinmi? Loner-Strike va kalitingiz bor har kim baribir kira oladi. Agar bu mashinaga o‘zingiz parol bilan kirsangiz, avval kalit sozlang.",
     "isRestarting": "{{host}} qayta ishga tushmoqda.",
     "restartingTheMachine": "Mashina qayta ishga tushirilmoqda…",
     "cleaningUpLogs": "Loglar tozalanmoqda…",
     "fixingItOnTheMachine": "Mashinada tuzatilmoqda…",
     "securityAndHealth": "Xavfsizlik va holat",
     "checkAgain": "Yana tekshirish",
-    "isRestartingItsCheckedAgain": "{{host}} qayta ishga tushmoqda. U ikki daqiqadan keyin yana tekshiriladi yoki qaytgach «Yana tekshirish»ni bosing.",
+    "isRestartingItsCheckedAgain": "{{host}} qayta ishga tushmoqda. U ikki daqiqadan keyin yana tekshiriladi yoki qaytgach «Yana tekshirish» tugmasini bosing.",
     "checkingTheMachine": "Mashina tekshirilmoqda…",
     "everythingLonerStrikeChecksLooks": "Loner-Strike tekshiradigan hamma narsa joyida.",
     "good": "Yaxshi",
@@ -349,11 +349,11 @@
     "reinstallLonerStrikeAndIts": "Loner-Strike va uning modlarini qayta o‘rnatish",
     "reinstall": "Qayta o‘rnatish",
     "reinstalling": "Qayta o‘rnatilmoqda…",
-    "tryRepairInTheMods": "Avval <TabLink>Modlar</TabLink> varag‘idagi «Tuzatish»ni sinab ko‘ring. {{host}} dagi jildidagi hamma narsani (sozlamalar, adminlar, banlar, statistika va qo‘shilgan kartalar) o‘chiradi va yaratilgandagidek qaytadan sozlaydi. Ishga tushmaydigan yoki qattiq buzilgan server uchun. 5–15 daqiqa ketadi.",
+    "tryRepairInTheMods": "Avval <TabLink>Modlar</TabLink> varag‘idagi «Tuzatish» tugmasini sinab ko‘ring. {{host}} mashinasidagi jildidagi hamma narsani (sozlamalar, adminlar, banlar, statistika va qo‘shilgan kartalar) o‘chiradi va yaratilgandagidek qaytadan sozlaydi. Ishga tushmaydigan yoki qattiq buzilgan server uchun. 5–15 daqiqa ketadi.",
     "removeFromLonerStrike": "Loner-Strike’dan olib tashlash",
     "deleteTheServer": "Serverni o‘chirish",
     "takesItOffTheList": "Ro‘yxatdan oladi. Jildi joyida qoladi.",
-    "stopsItAndDeletesIts": "Uni to‘xtatadi va {{host}} dagi jildini o‘chiradi. Mashinaning o‘zi esa provayderingizda o‘chirmaguningizcha ishlashda (va pul olishda) davom etadi.",
+    "stopsItAndDeletesIts": "Uni to‘xtatadi va {{host}} mashinasidagi jildini o‘chiradi. Mashinaning o‘zi esa provayderingizda o‘chirmaguningizcha ishlashda (va pul olishda) davom etadi.",
     "deletesItsFolderMapsSettings": "Uning jildi, kartalari, sozlamalari va adminlarini o‘chiradi. O‘z o‘yiningizga tegilmaydi.",
     "remove": "Olib tashlash",
     "delete": "O‘chirish",
@@ -377,12 +377,12 @@
     "nothingYetStartTheServer": "Hali hech narsa yo‘q. Konsolni ko‘rish uchun serverni ishga tushiring.",
     "cantReadTheConsoleRight2": "Hozir konsolni o‘qib bo‘lmayapti. Bular u ko‘rsatgan oxirgi qatorlar.",
     "mostCommandsWorkSentOne": "Ko‘p buyruqlar ishlaydi, bittadan yuboriladi. Parollar, kalitlar, fayllarni ishga tushirish, adminlar va plaginlar egada qoladi.",
-    "aModeratorsCommandsSayKick": "Moderator buyruqlari: say, kik, 7 kungacha ban, kartani almashtirish, status. Takliflar faqat shularni ko‘rsatadi.",
+    "aModeratorsCommandsSayKick": "Moderator buyruqlari: say, kick, 7 kungacha ban, kartani almashtirish, status. Takliflar faqat shularni ko‘rsatadi.",
     "send": "Yuborish",
     "startTheServerFirst": "Avval serverni ishga tushiring"
   },
   "consoleLine": {
-    "dead": "o‘lik",
+    "dead": "o‘lgan",
     "ct": "CT",
     "t": "T",
     "spec": "Spek",
@@ -392,13 +392,13 @@
     "closeWithoutMakingTheServer": "Server yaratmasdan yopilsinmi? Bu yerda yozganlaringiz yo‘qoladi.",
     "closeWithoutMakingIt": "Yaratmasdan yopish",
     "couldntCheckTheServer": "Serverni tekshirib bo‘lmadi.",
-    "connectingTo": "{{host}} ga ulanmoqda…",
+    "connectingTo": "Ulanmoqda: {{host}}…",
     "sameModesSettingsAdminsAnd": "O‘z o‘yiningizdagidek rejimlar, sozlamalar, adminlar va kartalar",
     "copyThisServersSetup": "Shu server sozlamalarini nusxalash",
     "theBasicsClassicDeathmatchKnife": "Asosiylari: klassika, deathmatch, pichoq, surf va boshqa o‘rnatilgan rejimlar",
-    "settingUpOnItTakes": "{{host}} da sozlanmoqda. 5–15 daqiqa ketadi. Tugaguncha Loner-Strike’ni ochiq qoldiring.",
+    "settingUpOnItTakes": "{{host}} mashinasida sozlanmoqda. 5–15 daqiqa ketadi. Tugaguncha Loner-Strike’ni ochiq qoldiring.",
     "settingUpTheServerIt": "Server sozlanmoqda. Bir necha daqiqa ketadi. Tugaguncha Loner-Strike’ni ochiq qoldiring.",
-    "startingTheSetupOn": "{{host}} da sozlash boshlanmoqda…",
+    "startingTheSetupOn": "{{host}} mashinasida sozlash boshlanmoqda…",
     "startingTheServerSetup": "Server sozlanishi boshlanmoqda…",
     "checkTheMachineFirst": "Avval mashinani tekshiring.",
     "thisMachineCantRunThe": "Bu mashina serverni ishlata olmaydi.",
@@ -406,7 +406,7 @@
     "giveItAName": "Unga nom bering.",
     "newServer": "Yangi server",
     "whereItRuns": "Qayerda ishlaydi",
-    "thisComputerALinuxServer": "Bu kompyuter: Loner-Strike ochiq bo‘lganda ishlaydi, yoki «Umumiy ko‘rinish» varag‘ida «Loner-Strike’ni yopganimdan keyin ham ishlab tursin»ni yoqsangiz, chiqqaningizdan keyin ham. Linux server — siz ijaraga oladigan mashina (VPS, masalan Oracle’ning bepul tarifi), u doim ishlaydi; ilova uni kalitingiz bilan SSH orqali sozlaydi.",
+    "thisComputerALinuxServer": "Bu kompyuter: Loner-Strike ochiq bo‘lganda ishlaydi, yoki «Umumiy ko‘rinish» varag‘ida «Loner-Strike’ni yopganimdan keyin ham ishlab tursin» sozlamasini yoqsangiz, chiqqaningizdan keyin ham. Linux server — siz ijaraga oladigan mashina (VPS, masalan Oracle’ning bepul tarifi), u doim ishlaydi; ilova uni kalitingiz bilan SSH orqali sozlaydi.",
     "thisComputer": "Bu kompyuter",
     "aLinuxServerVps": "Linux server (VPS)",
     "dontHaveAMachineOr": "Hali mashina yoki SSH kalit yo‘qmi? <button>Qo‘llanmani ko‘ring</button>",
@@ -421,16 +421,16 @@
     "ubuntuOrRoot": "ubuntu yoki root",
     "worksTheGameServerThen": "Ishlaydi. O‘yin serveri ham root sifatida ishlaydi; buni istamasangiz, GitHub’dagi to‘liq qo‘llanma alohida foydalanuvchi qo‘shishni ko‘rsatadi.",
     "sshKey": "SSH kalit",
-    "thePrivateKeyYouLog": "Kirish uchun ishlatadigan yopiq kalitingiz (.pub siz fayl), odatda uy jildingizdagi .ssh jildida. U shu kompyuterda qoladi; ilova ulanish uchun uni ishlatadi.",
+    "thePrivateKeyYouLog": "Kirish uchun ishlatadigan yopiq kalitingiz (.pub kengaytmasi yo‘q fayl), odatda uy jildingizdagi .ssh jildida. U shu kompyuterda qoladi; ilova ulanish uchun uni ishlatadi.",
     "pickYourKeyFile": "Kalit faylingizni tanlang",
     "browse": "Ko‘rib chiqish",
-    "machinesIdentity": "Mashina shaxsi",
+    "machinesIdentity": "Mashinaning haqiqiyligi",
     "everySshServerHasA": "Har bir SSH serverning barmoq izi bor. Uni bir marta tekshirish siz o‘z mashinangizga ulanganingizni, o‘zini u qilib ko‘rsatayotgan boshqa narsaga emasligini kafolatlaydi; keyin u o‘zgarsa, ilova ulanishni rad etadi.",
     "checkTheMachine": "Mashinani tekshirish",
     "connecting": "Ulanmoqda…",
     "fillInTheAddressUser": "Avval manzil, foydalanuvchi va kalitni to‘ldiring.",
     "matchesWhatThisComputersSsh": "Bu kompyuter SSH’ida {{host}} uchun yozilganiga mos keladi.",
-    "firstTimeFingerprint": "Bu kompyuter {{host}} ni birinchi marta ko‘rmoqda. Uniki ekaniga ishonch hosil qilish uchun mashina <code>{{command}}</code> uchun ko‘rsatadigan natija bilan solishtiring (provayderingizning veb-konsoli buni bajara oladi): o‘sha qatorlardan biri mos kelishi kerak.",
+    "firstTimeFingerprint": "Bu kompyuter {{host}} mashinasini birinchi marta ko‘rmoqda. Uniki ekaniga ishonch hosil qilish uchun mashina <code>{{command}}</code> uchun ko‘rsatadigan natija bilan solishtiring (provayderingizning veb-konsoli buni bajara oladi): o‘sha qatorlardan biri mos kelishi kerak.",
     "port": "Port",
     "thePortPlayersConnectTo": "O‘yinchilar ulanadigan port. Mashinadagi har bir serverga 27015 dan 27019 gacha o‘z porti kerak (27020 HLTV uchun). Sozlash biror narsani o‘zgartirishdan oldin uning mashinada bo‘shligini tekshiradi.",
     "usedOnThisMachine": "Bu mashinada band: {{ports}}.",
@@ -438,12 +438,12 @@
     "pickAFreePortFrom": " 27015 dan 27019 gacha bo‘sh port tanlang.",
     "name": "Nomi",
     "likeFridayNightFrags": "Masalan, Juma kechasi fraglari",
-    "shownInTheServerBrowser": "Serverlar ro‘yxatida va kutib olish sahifasida ko‘rinadi.",
+    "shownInTheServerBrowser": "Serverlar ro‘yxatida va «Xush kelibsiz» sahifasida ko‘rinadi.",
     "game": "O‘yin",
     "setItUpLike": "Qanday sozlansin",
     "whatTheNewServerStarts": "Yangi server nima bilan boshlanadi. Keyinroq uning «Modlar» varag‘ida rejimlar qo‘shish yoki olib tashlash mumkin.",
     "youCanChangeItLater": "{{note}}. Keyinroq o‘zgartirish mumkin.",
-    "friendsOutsideYourHomeNetwork": " Uy tarmog‘ingizdan tashqaridagi do‘stlarga kirish yo‘li kerak: server yaratilgach, uning «Kim kira oladi» varag‘ida «To‘g‘ridan-to‘g‘ri»ni yoqing yoki routeringizda uning portini oching.",
+    "friendsOutsideYourHomeNetwork": " Uy tarmog‘ingizdan tashqaridagi do‘stlarga kirish yo‘li kerak: server yaratilgach, uning «Kim kira oladi» varag‘ida «To‘g‘ridan-to‘g‘ri» variantini yoqing yoki routeringizda uning portini oching.",
     "joinPassword": "Kirish paroli",
     "playersTypeThisToGet": "O‘yinchilar kirish uchun buni yozadi. Parolsiz bo‘lishi uchun bo‘sh qoldiring. Keyinroq server sahifasida o‘zgartirish mumkin.",
     "none": "Yo‘q",
@@ -456,7 +456,7 @@
     "myGame": "Mening o‘yinim",
     "startFresh": "Noldan boshlash",
     "portUsedBy": "{{port}} — «{{server}}»",
-    "portUsedByHltv": "{{port}} — «{{server}}» dagi HLTV"
+    "portUsedByHltv": "{{port}} — «{{server}}» serveridagi HLTV"
   },
   "importServer": {
     "closeWithoutAddingTheServer": "Server qo‘shmasdan yopilsinmi?",
@@ -465,12 +465,12 @@
     "addingTheServer": "Server qo‘shilmoqda…",
     "addAServerYouAlready": "Allaqachon ishlatayotgan serveringizni qo‘shish",
     "pickTheFolderWithHlds": "Ichida hlds.exe bor jildni tanlang. Hech narsa ko‘chirilmaydi yoki o‘chirilmaydi. Loner-Strike quyidagilarni olib o‘tadi:",
-    "theServersNameAndPassword": "Server nomi va paroli server.cfg dan",
-    "adminsAndVipsListedBy": "users.ini da SteamID bo‘yicha ko‘rsatilgan adminlar va VIP lar. Ular «Adminlar» sahifasiga o‘tadi; eski qatorlar faylda izoh sifatida qoladi.",
+    "theServersNameAndPassword": "Server nomi va paroli server.cfg faylidan",
+    "adminsAndVipsListedBy": "users.ini faylida SteamID bo‘yicha ko‘rsatilgan adminlar va VIP’lar. Ular «Adminlar» sahifasiga o‘tadi; eski qatorlar faylda izoh sifatida qoladi.",
     "bansMapsAndYourPlugins": "Banlar, kartalar va plaginlaringiz o‘z holicha qoladi",
     "serverFolder": "Server jildi",
     "browse": "Ko‘rib chiqish",
-    "onAMacTheFolder": "Mac’da jild ishlashi uchun CrossOver bottle’i ichida bo‘lishi kerak. Linux VPS dagi server uchun uning o‘rniga «Yangi server»dan foydalaning.",
+    "onAMacTheFolder": "Mac’da jild ishlashi uchun CrossOver bottle’i ichida bo‘lishi kerak. Linux VPS’dagi server uchun uning o‘rniga «Yangi server» tugmasidan foydalaning.",
     "addServer": "Server qo‘shish",
     "cancel": "Bekor qilish",
     "addedMoved_one": "Qo‘shildi. {{count}} ta admin va VIP «Adminlar» sahifasiga o‘tkazildi.",
@@ -482,17 +482,17 @@
     "runningAServer": "server yuritish",
     "keepItSafe": "Xavfsiz saqlang",
     "updateLonerStrikeWhenIt": "Loner-Strike so‘raganda yangilang: tuzatishlar serverlaringizga ham yetib boradi, ulashish uchun esa ikkala tomonda bir xil versiya kerak.",
-    "neverGiveOutTheConsole": "Konsol (RCON) parolini hech qachon bermang. Uning o‘rniga odamlarga «Adminlar»da SteamID bo‘yicha o‘yin ichidagi admin yoki «Umumiy boshqaruv» bering.",
+    "neverGiveOutTheConsole": "Konsol (RCON) parolini hech qachon bermang. Uning o‘rniga odamlarga «Adminlar» sahifasida SteamID bo‘yicha o‘yin ichidagi admin yoki «Umumiy boshqaruv» huquqini bering.",
     "useAJoinPasswordFor": "Yopiq o‘yinlar uchun kirish parolini ishlating. Kimdir endi kirmasligi kerak bo‘lsa, uni o‘zgartiring.",
     "onlyInstallModsMapsAnd": "Mod, karta va plaginlarni faqat ishonchli joylardan o‘rnating: plagin kompyuteringiz yoki mashinangizda ishlaydi.",
     "letTheRightPeopleIn": "Kerakli odamlarni kiriting",
     "thisNetworkOnlyYourWi": "Shu tarmoq: faqat Wi-Fi yoki LAN’ingiz. Manzili bor har kim: manzilni yuborgan do‘stlaringiz. Steam’da ro‘yxatda: istalgan kishi, server manzili ochiq ko‘rinadi (kompyuteringizdagi server uchun bu uy manzilingiz).",
     "friendsOutsideYourNetworkNeed": "Tarmog‘ingizdan tashqaridagi do‘stlarga kirish yo‘li kerak: routeringizda server UDP portini yo‘naltiring yoki hammangiz virtual LAN (ZeroTier, Radmin VPN, Tailscale) orqali o‘ynang. Serverning «Kim kira oladi» varag‘iga qarang.",
-    "onWindowsAllowLonerStrike": "Windows’da so‘raganda Loner-Strike va serverga brandmauer orqali ruxsat bering, aks holda odamlar ulana olmaydi. «Cancel»ni bosib yubordingizmi? «Windows Security» › «Allow an app through firewall» › hlds.exe: «Private» va «Public»ni belgilang.",
+    "onWindowsAllowLonerStrike": "Windows’da so‘raganda Loner-Strike va serverga brandmauer orqali ruxsat bering, aks holda odamlar ulana olmaydi. «Cancel» tugmasini bosib yubordingizmi? «Windows Security» › «Allow an app through firewall» › hlds.exe: «Private» va «Public» katakchalarini belgilang.",
     "shareTheWorkSharedControl": "Ishni bo‘lishing (Umumiy boshqaruv)",
     "inviteOnlyPeopleYouTrust": "Faqat ishonchli odamlarni taklif qiling va ularni Moderatordan boshlang: kik, mut, qisqa ban va karta almashtirish ko‘p kechalarga yetadi.",
     "makeSomeoneAnAdminWhen": "Kimgadir sozlamalar, rejimlar, kartalar va restartlarni o‘zgartirish kerak bo‘lganda uni Admin qiling. «Kim kira oladi», parollar, mashina va o‘chirish sizda qoladi.",
-    "lookAtWhatPeopleChanged": "Vaqti-vaqti bilan «Kim nimani o‘zgartirdi»ga qarab turing; «Qaytarish» sozlamalarni qaytaradi va banlarni olib tashlaydi. Kimdir yordam berishni to‘xtatishi bilan kirish huquqini olib qo‘ying, u kirmasligi kerak bo‘lsa, kirish parolini o‘zgartiring.",
+    "lookAtWhatPeopleChanged": "Vaqti-vaqti bilan «Kim nimani o‘zgartirdi» bo‘limiga qarab turing; «Qaytarish» sozlamalarni qaytaradi va banlarni olib tashlaydi. Kimdir yordam berishni to‘xtatishi bilan kirish huquqini olib qo‘ying, u kirmasligi kerak bo‘lsa, kirish parolini o‘zgartiring.",
     "friendsReachYourAppOn": "Do‘stlar ilovangizga bitta TCP port orqali ulanadi (o‘zgartirmasangiz 27030): uni tugma bilan routeringizda oching yoki virtual LAN ishlating. Ular uchun ilovangiz ochiq bo‘lishi kerak. Linux serverda yordamchilar serverning o‘ziga uning manzili orqali ulanadi («Sayt, yuklanmalar va Discord»), shuning uchun kompyuteringiz o‘chiq bo‘lishi mumkin.",
     "keepItRunningSmoothly": "Uzluksiz ishlashini ta’minlang",
     "backUpAServerBefore": "Katta o‘zgarishlardan oldin serverni zaxiralang («Holat», «Bu serverni zaxiralash») va nusxasini boshqa joyda saqlang. «Sozlamalar», «Zaxira va tiklash» hammasini birdaniga saqlaydi.",
@@ -506,12 +506,12 @@
     "whereToHost2": "qayerda server ochish",
     "whatYouDo": "Nima qilasiz:",
     "howBigAServerYou": "Qanchalik katta server kerak",
-    "theGameUsesOneCore": "O‘yin bitta yadroni ishlatadi, shuning uchun ko‘p yadrodan tezroq yadro afzal. Botlar protsessorni yeydi; botlarga to‘la serverga kattaroq tarif kerak. Har bir o‘yinchi taxminan 25 KB/s ishlatadi. Disk: taxminan 2 GB va kartalaringiz. Ommaviy IPv4 manzil kerak (faqat IPv6 li serverlar ishlamaydi). Umumiy veb-xosting o‘yin serverlarini ishlata olmaydi.",
-    "portsUdpServersOnThis": "Portlar (UDP): bu kompyuterdagi yoki uydagi kompyuterdagi serverlar 27016 va undan yuqorisini ishlatadi, chunki 27015 o‘z o‘yiningizniki. Linux server (VPS) 27015–27019 ni, har serverga bittadan, HLTV uchun esa 27020 ni ishlatadi."
+    "theGameUsesOneCore": "O‘yin bitta yadroni ishlatadi, shuning uchun ko‘p yadrodan tezroq yadro afzal. Botlar protsessorni yeydi; botlarga to‘la serverga kattaroq tarif kerak. Har bir o‘yinchi taxminan 25 KB/s ishlatadi. Disk: taxminan 2 GB va kartalaringiz. Ommaviy IPv4 manzil kerak (faqat IPv6’li serverlar ishlamaydi). Umumiy veb-xosting o‘yin serverlarini ishlata olmaydi.",
+    "portsUdpServersOnThis": "Portlar (UDP): bu kompyuterdagi yoki uydagi kompyuterdagi serverlar 27016 va undan yuqorisini ishlatadi, chunki 27015 o‘z o‘yiningizniki. Linux server (VPS) 27015–27019 portlarini, har serverga bittadan, HLTV uchun esa 27020 portini ishlatadi."
   },
   "crashBadge": {
     "crashProneModule": "Qulashga moyil modul",
-    "seeHealthForTheDetails": "Tafsilotlar uchun «Holat»ga qarang",
+    "seeHealthForTheDetails": "Tafsilotlar uchun «Holat» varag‘iga qarang",
     "crashes_one": "24 soatda {{count}} ta qulash",
     "crashes_other": "24 soatda {{count}} ta qulash"
   },
@@ -526,12 +526,12 @@
     "thisCopyOfLonerStrike": "Loner-Strike’ning bu nusxasi hali qulashlarni o‘qiy olmaydi. Uni qayta ishga tushiring, keyin yana tekshiring.",
     "newCrashesWillBePosted": "Yangi qulashlar serverning Discord kanaliga yuboriladi.",
     "crashesWontBePostedTo": "Qulashlar Discord’ga yuborilmaydi.",
-    "linkedNowTurnOnPost": "Ulandi. Endi «Qulashlarni Discord’ga yuborish»ni yoqing.",
+    "linkedNowTurnOnPost": "Ulandi. Endi «Qulashlarni Discord’ga yuborish» sozlamasini yoqing.",
     "theDiscordChannelIsUnlinked": "Discord kanali uzildi.",
     "crashes": "Qulashlar",
     "crashTracking": "qulashlarni kuzatish",
     "checkAgain": "Yana tekshirish",
-    "readingTheCrashFilesOn": "{{host}} dagi qulash fayllari o‘qilmoqda…",
+    "readingTheCrashFilesOn": "{{host}} mashinasidagi qulash fayllari o‘qilmoqda…",
     "readingTheServersCrashFiles": "Serverning qulash fayllari o‘qilmoqda…",
     "noCrashesRecorded": "Qulashlar qayd etilmagan.",
     "showTheNewest10": "Eng yangi 10 tasini ko‘rsatish",
@@ -586,7 +586,7 @@
     "allMatchExtra_one": "{{count}} ta fayl serverga mos keladi va o‘yin kutganidek yuklanadi ({{checked}} tasi tekshirildi, mirrorda {{extra}} ta ortiqcha).",
     "allMatchExtra_other": "Hamma {{count}} ta fayl serverga mos keladi va o‘yin kutganidek yuklanadi ({{checked}} tasi tekshirildi, mirrorda {{extra}} ta ortiqcha)."
   },
-  "wholeNumber": "{{what}}: {{min}} dan {{max}} gacha butun son.",
+  "wholeNumber": "{{what}}: {{min}}–{{max}} oralig‘idagi butun son.",
   "uptime": {
     "justStarted": "hozirgina ishga tushdi"
   },
@@ -618,10 +618,10 @@
     "tryingAgainRebuildingAndDeleting": "Qayta urinish, qayta qurish va o‘chirish Loner-Strike ishlayotgan kompyuterda bajariladi."
   },
   "runsWhile": {
-    "aServerOnThisComputer": "Bu kompyuterdagi server Loner-Strike ochiq bo‘lganda ishlaydi, yoki «Umumiy ko‘rinish» varag‘ida «Loner-Strike’ni yopganimdan keyin ham ishlab tursin»ni yoqsangiz, chiqqaningizdan keyin ham."
+    "aServerOnThisComputer": "Bu kompyuterdagi server Loner-Strike ochiq bo‘lganda ishlaydi, yoki «Umumiy ko‘rinish» varag‘ida «Loner-Strike’ni yopganimdan keyin ham ishlab tursin» sozlamasini yoqsangiz, chiqqaningizdan keyin ham."
   },
   "publicAddressInfo": {
-    "aDomainNameThatPoints": "Shu serverga yo‘naltirilgan domen nomi. Ilova uni IP o‘rniga ko‘rsatadi: takliflarda, HLTV manzilida va kirish havolalarida. DNS provayderingizda nomni server IP siga yo‘naltiring; Cloudflare’da uni DNS only (kulrang bulut) qiling, chunki o‘yin trafigi uning proksisi orqali o‘ta olmaydi."
+    "aDomainNameThatPoints": "Shu serverga yo‘naltirilgan domen nomi. Ilova uni IP o‘rniga ko‘rsatadi: takliflarda, HLTV manzilida va kirish havolalarida. DNS provayderingizda nomni server IP manziliga yo‘naltiring; Cloudflare’da uni DNS only (kulrang bulut) qiling, chunki o‘yin trafigi uning proksisi orqali o‘ta olmaydi."
   },
   "whoCanJoin": {
     "thisNetworkOnlyPeopleOn": "Shu tarmoq: faqat Wi-Fi’ingizdagi odamlar. Manzili bor har kim: do‘stlar siz yuborgan manzil bilan kiradi, begonalar topa olmaydi. Steam’da ro‘yxatda: istalgan kishi uni «Internet» varag‘ida topa oladi."
@@ -653,7 +653,7 @@
     "moderation": "Moderatsiya",
     "stats": "Statistika",
     "admins": "Adminlar",
-    "welcomePage": "Kutib olish sahifasi",
+    "welcomePage": "Xush kelibsiz sahifasi",
     "sharedControl": "Umumiy boshqaruv",
     "maps": "Kartalar",
     "mods": "Modlar",
@@ -665,16 +665,16 @@
     "game": "O‘yin",
     "people": "Odamlar",
     "library": "Kutubxona",
-    "aiVoice": "SI va ovoz"
+    "aiVoice": "AI va ovoz"
   },
   "hosts": {
-    "makeAServerHereFriends": "Serverni shu yerda yarating. U Loner-Strike ochiq bo‘lganda ishlaydi, yoki «Umumiy ko‘rinish» varag‘ida «Loner-Strike’ni yopganimdan keyin ham ishlab tursin»ni yoqsangiz, chiqqaningizdan keyin ham. Tarmog‘ingizdan tashqaridagi do‘stlar «To‘g‘ridan-to‘g‘ri», playit.gg yoki virtual LAN orqali kiradi («Do‘stlar bilan o‘ynash»ga qarang).",
+    "makeAServerHereFriends": "Serverni shu yerda yarating. U Loner-Strike ochiq bo‘lganda ishlaydi, yoki «Umumiy ko‘rinish» varag‘ida «Loner-Strike’ni yopganimdan keyin ham ishlab tursin» sozlamasini yoqsangiz, chiqqaningizdan keyin ham. Tarmog‘ingizdan tashqaridagi do‘stlar «To‘g‘ridan-to‘g‘ri», playit.gg yoki virtual LAN orqali kiradi («Do‘stlar bilan o‘ynash» bo‘limiga qarang).",
     "nothingExtra": "Qo‘shimcha hech narsa kerak emas.",
     "anOldWindowsPcOr": "Doim yoqiq turadigan eski Windows kompyuter yoki noutbuk. Unga Loner-Strike va Counter-Strike bilan Steam’ni o‘rnating, keyin serverni o‘sha yerda yarating.",
-    "leaveItOnAndOpen": "Uni yoqiq qoldiring va routeringizda server UDP portini oching (birinchi server uchun 27016) yoki «To‘g‘ridan-to‘g‘ri»dan foydalaning.",
-    "oracleCloudsAlwaysFreeTier": "Oracle Cloud’ning Always Free tarifida ikkita kichik AMD server bor, bir nechta bot bilan taxminan 10 ta o‘yinchiga yetadi. AMD ni tanlang: bepul Arm serverlar o‘yinni ishlata olmaydi. AWS va Azure kichik serverni 12 oy bepul beradi. Google’ning bepul tarifida trafik juda kam.",
-    "signUpACardIs": "Ro‘yxatdan o‘ting (karta kerak), ommaviy IP li AMD Ubuntu server yarating, uning brandmauerida UDP 27015-27020 portlarini oching, keyin shu yerga qo‘shing: «Yangi server», «Linux server (VPS)».",
-    "hetznerDigitaloceanVultrAndOvh": "Hetzner, DigitalOcean, Vultr va OVH ishlaydi; OVH da DDoS himoyasi bor. IPv4 manzili va x86 (AMD yoki Intel) protsessori bor tarifni tanlang, Arm emas.",
+    "leaveItOnAndOpen": "Uni yoqiq qoldiring va routeringizda server UDP portini oching (birinchi server uchun 27016) yoki «To‘g‘ridan-to‘g‘ri» variantidan foydalaning.",
+    "oracleCloudsAlwaysFreeTier": "Oracle Cloud’ning Always Free tarifida ikkita kichik AMD server bor, bir nechta bot bilan taxminan 10 ta o‘yinchiga yetadi. AMD’ni tanlang: bepul Arm serverlar o‘yinni ishlata olmaydi. AWS va Azure kichik serverni 12 oy bepul beradi. Google’ning bepul tarifida trafik juda kam.",
+    "signUpACardIs": "Ro‘yxatdan o‘ting (karta kerak), ommaviy IP’li AMD Ubuntu server yarating, uning brandmauerida UDP 27015-27020 portlarini oching, keyin shu yerga qo‘shing: «Yangi server», «Linux server (VPS)».",
+    "hetznerDigitaloceanVultrAndOvh": "Hetzner, DigitalOcean, Vultr va OVH ishlaydi; OVH’da DDoS himoyasi bor. IPv4 manzili va x86 (AMD yoki Intel) protsessori bor tarifni tanlang, Arm emas.",
     "buyAnUbuntuPlanOpen": "Ubuntu tarifini sotib oling, uning brandmauerida UDP 27015-27020 portlarini oching, keyin shu yerga qo‘shing: «Yangi server», «Linux server (VPS)».",
     "thisComputer": "Bu kompyuter",
     "free": "Bepul",
@@ -684,7 +684,7 @@
     "rentedServer": "Ijaraga olingan server (VPS)"
   },
   "hookHowto": {
-    "inDiscordOpenTheChannels": "Discord’da kanal sozlamalarini oching («Edit Channel»), keyin «Integrations», so‘ng «Webhooks». Yangi webhook yarating va «Copy Webhook URL»ni bosing."
+    "inDiscordOpenTheChannels": "Discord’da kanal sozlamalarini oching («Edit Channel»), keyin «Integrations», so‘ng «Webhooks». Yangi webhook yarating va «Copy Webhook URL» tugmasini bosing."
   },
   "busy": {
     "wiping": "O‘chirilmoqda: {{name}}…",
@@ -696,7 +696,7 @@
   "portNumber": "port {{port}}",
   "security": {
     "passwords": {
-      "label": "SSH ga faqat kalit bilan kirish",
+      "label": "SSH’ga faqat kalit bilan kirish",
       "why": "Parol bilan kirish yoqiq, shuning uchun internetdagi har kim taxmin qilishda davom etishi mumkin. Loner-Strike kalitingizni ishlatadi, shuning uchun parollarni o‘chirish xavfsiz."
     },
     "user": {
@@ -714,7 +714,7 @@
     },
     "fail2ban": {
       "label": "fail2ban parol taxminlashni sekinlashtiradi",
-      "why": "Botlar kun bo‘yi SSH ga kirishga urinadi. fail2ban bir necha muvaffaqiyatsizlikdan keyin manzilni bloklaydi."
+      "why": "Botlar kun bo‘yi SSH’ga kirishga urinadi. fail2ban bir necha muvaffaqiyatsizlikdan keyin manzilni bloklaydi."
     },
     "reboot": {
       "label": "Qayta ishga tushirish kutilmayapti",

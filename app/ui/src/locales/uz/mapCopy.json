@@ -23,7 +23,7 @@
     "notInYourGame": "O‘yiningizda yo‘q",
     "conditionZero": "Condition Zero",
     "cs16": "CS 1.6",
-    "isAConditionZeroMap": "{{map}} — Condition Zero kartasi. Odatda CS 1.6 da ham ishlaydi, lekin yuklanishini tekshiring.",
+    "isAConditionZeroMap": "{{map}} — Condition Zero kartasi. Odatda CS 1.6’da ham ishlaydi, lekin yuklanishini tekshiring.",
     "copy": "Nusxalash",
     "close": "Yopish",
     "copyToServers_one": "{{count}} ta serverga nusxalash",
@@ -44,7 +44,7 @@
     "yourMaps": "Kartalaringiz",
     "conditionZero": "Condition Zero · ",
     "noMapsMatch": "Mos karta yo‘q.",
-    "conditionZeroMapsUsuallyWork": "Condition Zero kartalari odatda CS 1.6 da ham ishlaydi, lekin yuklanishini tekshiring.",
+    "conditionZeroMapsUsuallyWork": "Condition Zero kartalari odatda CS 1.6’da ham ishlaydi, lekin yuklanishini tekshiring.",
     "copy": "Nusxalash",
     "copying": "Nusxalanmoqda…",
     "close": "Yopish",
@@ -54,7 +54,7 @@
     "copyMaps_other": "{{count}} ta kartani nusxalash"
   },
   "copyNote": {
-    "playersDownloadEachMapThe": "O‘yinchilar har bir kartani birinchi marta o‘ynalganda yuklab oladi. Agar serverda tez yuklash (FastDL) yoqilmagan bo‘lsa, katta to‘plamlar sekin yuklanadi («Rotatsiya va qo‘shimcha» → «Tez yuklash»)."
+    "playersDownloadEachMapThe": "O‘yinchilar har bir kartani birinchi marta o‘ynalganda yuklab oladi. Serverda «Tezkor yuklab olish» yoqilmagan bo‘lsa, katta to‘plamlar sekin yuklanadi («Rotatsiya va boshqalar» → «Tezkor yuklab olish»)."
   },
   "cats": {
     "recentlyPlayed": "Yaqinda o‘ynalgan",

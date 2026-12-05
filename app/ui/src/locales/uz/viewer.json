@@ -12,7 +12,7 @@
   "preparedNewerLonerStrike": "Bu Loner-Strike’ning yangiroq versiyasida tayyorlangan. Ko‘rish uchun ilovani yangilang.",
   "unitsAverage": "o‘rtacha {{round}} birlik",
   "damagedMap": "Bu kartaning 3D ma’lumotlarini o‘qib bo‘lmadi. Karta fayli shikastlangan bo‘lishi mumkin.",
-  "navArea": "Nav hudud {{id}}",
+  "navArea": "Nav hududi {{id}}",
   "navAreaPlace": "Nav hudud {{id}} · {{place}}",
   "lookGame": "O‘yindagidek",
   "lookBright": "Yorqin"

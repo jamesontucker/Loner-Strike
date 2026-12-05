@@ -3,7 +3,7 @@
     "leaveWithoutSavingYourChanges": "Bu varaqdagi o‘zgarishlarni saqlamasdan chiqasizmi?",
     "leave": "Chiqish",
     "couldntReachTheApp": "Ilovaga ulanib bo‘lmadi.",
-    "rotationExtras": "Rotatsiya va qo‘shimcha",
+    "rotationExtras": "Rotatsiya va boshqalar",
     "mapRotationChatMessagesAway": "Kartalar rotatsiyasi, chat xabarlari, AFK va ping uchun kiklar, kirishlar va o‘yinchilar ovozlari, server bo‘shaganda nima bo‘lishi va tezkor yuklab olish.",
     "thisGameIsMissingThe": "Bu o‘yinda bu sozlamalar uchun Loner-Strike plagini yo‘q.",
     "rotationAndChatSections": "Rotatsiya va chat bo‘limlari"
@@ -12,7 +12,7 @@
     "leaveWithoutSavingYourChanges": "Bu rotatsiyadagi o‘zgarishlarni saqlamasdan chiqasizmi?",
     "leave": "Chiqish",
     "rotationSavedItCountsFrom": "Rotatsiya saqlandi. U keyingi karta almashuvidan hisoblanadi.",
-    "removeSOwnListIt": "{{mode}} rejimining o‘z ro‘yxati olib tashlansinmi? U yana {{fallback}} ga qaytadi.",
+    "removeSOwnListIt": "{{mode}} rejimining o‘z ro‘yxati olib tashlansinmi? U yana bunga qaytadi: {{fallback}}.",
     "remove": "Olib tashlash",
     "removingSOwnRotation": "{{modeName}} rejimining o‘z rotatsiyasi olib tashlanmoqda…",
     "mapRotation": "Kartalar rotatsiyasi",
@@ -67,7 +67,7 @@
     "showMessages": "Xabarlarni ko‘rsatish",
     "writeSomeBelowFirst": "Avval quyiga bir nechtasini yozing.",
     "mentionLonerStrike": "Loner-Strike’ni eslatish",
-    "every20MinutesWhileOther": "Boshqa odamlar o‘ynayotganda har 20 daqiqada: “This server runs on Loner-Strike, free for CS 1.6 and Condition Zero at lonerstrike.com”. O‘z xabarlaringizdan alohida.",
+    "every20MinutesWhileOther": "Boshqa odamlar o‘ynayotganda har 20 daqiqada: «This server runs on Loner-Strike, free for CS 1.6 and Condition Zero at lonerstrike.com». O‘z xabarlaringizdan alohida.",
     "howOftenOneMessageEach": "Qanchalik tez-tez<span>Har safar bitta xabar.</span>",
     "howOften": "Qanchalik tez-tez",
     "min": "{{minutes}} daq",
@@ -101,20 +101,20 @@
     "count_other": "{{count}} ta xabar."
   },
   "kickers": {
-    "youTheHostNeverAre": " O‘yinni ochgan siz hech qachon.",
+    "youTheHostNeverAre": " Serverni ochgan sizga esa bu hech qachon tegmaydi.",
     "awayPing": "AFK va ping",
     "keepSlotsFreeForPeople": "Slotlarni haqiqatan o‘ynayotganlar uchun bo‘sh saqlang. Botlar va immunitetga ega kishilar (egalar) hech qachon ko‘chirilmaydi yoki kik qilinmaydi.{{host}}",
     "awayPlayers": "AFK o‘yinchilar",
     "someoneWhoDoesntPressA": "Bir muddat tugma bosmagan yoki sichqonchani qimirlatmagan kishi tomoshabinlarga o‘tkaziladi, keyin kik qilinishi mumkin.",
-    "moveToSpectatorAfter": "Tomoshabinlarga o‘tkazish",
+    "moveToSpectatorAfter": "Tomoshabinga o‘tkazish muddati",
     "ofDoingNothingWhileAlive": "Tirik holda hech narsa qilmagandan keyin. Avval ogohlantiriladi.",
-    "thenKickAfter": "Keyin kik qilish",
+    "thenKickAfter": "Keyin kikgacha muddat",
     "unlessTheyJoinATeam": "Agar yana jamoaga qo‘shilmasa. Hech qachon jamoa tanlamagan kishi ikkala muddatni ham kutadi.",
     "highPing": "Yuqori ping",
     "someoneWhoseConnectionStaysSlow": "Ulanishi doim sekin bo‘lgan kishi ogohlantirish oladi, keyin kik qilinadi. Karta yuklanayotganda yoki kirgan zahoti emas.",
     "pingLimit": "Ping chegarasi",
     "theirAveragePingOverThe": "Oxirgi 30 soniyadagi o‘rtacha pingi.",
-    "kickAfter": "Kik qilish",
+    "kickAfter": "Kikgacha muddat",
     "checksInARowOver": "Ketma-ket chegaradan oshgan tekshiruvlar, har 10 soniyada. Adminlar va moderatorlar ping uchun hech qachon kik qilinmaydi.",
     "never": "Hech qachon"
   },
@@ -165,7 +165,7 @@
     "theDailyRestartIsOn": "Kundalik qayta ishga tushirish <TabLink>Holat</TabLink> varag‘ida."
   },
   "dailyRestartSection": {
-    "theServerRestartsEveryDay": "Server har kuni soat {{time}} da qayta ishga tushadi.",
+    "theServerRestartsEveryDay": "Server har kuni qayta ishga tushadi, soat: {{time}}.",
     "dailyRestartIsOff": "Kundalik qayta ishga tushirish o‘chiq",
     "dailyRestart": "Kundalik qayta ishga tushirish",
     "runsFromThisComputerLoner": "Shu kompyuterdan ishlaydi: o‘sha vaqtda Loner-Strike ochiq bo‘lishi kerak. Vaqt serverniki emas, shu kompyuterniki.",
@@ -199,9 +199,9 @@
     "copying": "Nusxalanmoqda…",
     "copiesTheCustomMapsAnd": "Maxsus kartalar va ularga keraklilarni, shuningdek o‘yin rejimlaringiz ovozlari va modellarini siz tanlagan jildga yuklashga tayyor holda nusxalaydi.",
     "setByFastDownloads": "Bu manzilni serverning <tab>Sayt, yuklanmalar va Discord</tab> varag‘idagi «Tezkor yuklab olish» o‘rnatgan, u fayllarni serverning o‘zidan beradi. Yuklaydigan narsa yo‘q.",
-    "thisServerIsOnA": "Bu server Linux mashinada, shuning uchun unga o‘z veb-serveringiz kerak emas. Uning «Sayt, yuklanmalar va Discord» varag‘ida «Tezkor yuklab olish» ni yoqing: server fayllarni o‘zi beradi va bu manzilni to‘ldiradi. Buning uchun o‘zingizga tegishli domendagi manzil kerak, lekin sayt emas.",
+    "thisServerIsOnA": "Bu server Linux mashinada, shuning uchun unga o‘z veb-serveringiz kerak emas. Uning «Sayt, yuklanmalar va Discord» varag‘ida «Tezkor yuklab olish» sozlamasini yoqing: server fayllarni o‘zi beradi va bu manzilni to‘ldiradi. Buning uchun o‘zingizga tegishli domendagi manzil kerak, lekin sayt emas.",
     "setUpFastDownloads": "Tezkor yuklab olishni sozlash",
-    "forAServerOnA": "Linux mashinadagi server uchun o‘z veb-serveringiz kerak emas: uning «Sayt, yuklanmalar va Discord» varag‘ida «Tezkor yuklab olish» ni yoqing, u fayllarni beradi va bu manzilni to‘ldiradi."
+    "forAServerOnA": "Linux mashinadagi server uchun o‘z veb-serveringiz kerak emas: uning «Sayt, yuklanmalar va Discord» varag‘ida «Tezkor yuklab olish» sozlamasini yoqing, u fayllarni beradi va bu manzilni to‘ldiradi."
   },
   "toggle": {
     "savingTheSetting": "Sozlama saqlanmoqda…"
@@ -252,6 +252,6 @@
     "checks_other": "{{count}} ta tekshiruv"
   },
   "savedUntilThen": "Ungacha sozlamalaringiz shu yerda saqlanadi, lekin o‘yin ularni ishlatmaydi.",
-  "rotationBack": "{{mode}} yana {{back}} dan foydalanadi.",
+  "rotationBack": "{{mode}} yana bundan foydalanadi: {{back}}.",
   "youHostSuffix": ", siz (o‘yinni ochgan)"
 }

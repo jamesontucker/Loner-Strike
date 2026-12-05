@@ -3,7 +3,7 @@
     "lan": {
       "name": "Shu tarmoq",
       "blurb": "Bir xonada yoki bir Wi-Fi’dagi do‘stlar",
-      "tag": "LAN party"
+      "tag": "LAN pati"
     },
     "direct": {
       "name": "To‘g‘ridan-to‘g‘ri",
@@ -28,8 +28,8 @@
     }
   },
   "busy": {
-    "connect": "playit.gg ga ulanmoqda…",
-    "disconnect": "playit.gg dan uzilmoqda…",
+    "connect": "playit.gg’ga ulanmoqda…",
+    "disconnect": "playit.gg’dan uzilmoqda…",
     "cancel": "Bekor qilinmoqda…",
     "start": "Ulashish boshlanmoqda…",
     "stop": "Ulashish to‘xtatilmoqda…",
@@ -45,7 +45,7 @@
   "invite": {
     "join": "Mening {{game}} o‘yinimga kiringlar.",
     "joinNamed": "Mening {{game}} o‘yinimga kiringlar: «{{name}}».",
-    "lanTab": "O‘yinda Find Servers, keyin LAN ni ochib, unga kiringlar. Yoki konsolni (~) ochib, yozinglar:",
+    "lanTab": "O‘yinda «Find Servers», keyin «LAN» varag‘ini ochib, unga kiringlar. Yoki konsolni (~) ochib, yozinglar:",
     "browser": "Buni brauzerning manzil satriga qo‘yinglar, Steam o‘yinni ochib, o‘zi kiradi:",
     "console": "Yoki o‘yinda konsolni (~) ochib, yozinglar:",
     "password": "Parol: {{pw}}",
@@ -77,9 +77,9 @@
     "make": "Tarmoq yaratib, uni ulashing",
     "start": "O‘yiningizni ishga tushiring",
     "seeLan": "Bir xil {{app}} tarmog‘idagi do‘stlar serveringizni <b>Find Servers</b> oynasining <b>LAN</b> varag‘ida ko‘radi yoki quyidagi manzildan foydalanadi.",
-    "zerotierHint": "my.zerotier.com saytida bepul tarmoq yarating, ZeroTier ilovasidan uning Network ID raqami orqali qo‘shiling va ID ni do‘stlarga yuboring. Ular qo‘shilganda tarmoqning a’zolar ro‘yxatida ularni tasdiqlang.",
+    "zerotierHint": "my.zerotier.com saytida bepul tarmoq yarating, ZeroTier ilovasidan uning Network ID raqami orqali qo‘shiling va ID’ni do‘stlarga yuboring. Ular qo‘shilganda tarmoqning a’zolar ro‘yxatida ularni tasdiqlang.",
     "radminMac": "Radmin VPN faqat Windows’da ishlaydi, shuning uchun Mac’dan ishlamaydi.",
-    "radminHint": "Radmin VPN’da «Network» menyusidan «Create network» ni tanlang, unga nom va parol bering va qo‘shilishlari uchun ikkalasini do‘stlaringizga yuboring.",
+    "radminHint": "Radmin VPN’da «Network» menyusidan «Create network» bandini tanlang, unga nom va parol bering va qo‘shilishlari uchun ikkalasini do‘stlaringizga yuboring.",
     "hamachiFree": "Bepul tarifda bitta tarmoqqa 5 kishi.",
     "hamachiHint": "Hamachi’da ID va parol bilan yangi tarmoq yarating va qo‘shilishlari uchun ikkalasini do‘stlaringizga yuboring."
   },
@@ -88,8 +88,8 @@
     "sameNote": "Bir xil Wi-Fi yoki bir routerga kabel bilan ulangan.",
     "startServer": "Serverni ishga tushiring",
     "startGame": "O‘yiningizni ishga tushiring",
-    "mac": "Do‘st birinchi marta kirganda Mac o‘yin (CrossOver) uchun kiruvchi ulanishlarga ruxsat berishni so‘rashi mumkin: «Allow» ni bosing.",
-    "windows": "Birinchi marta Windows o‘yinni brandmauerdan o‘tkazishni so‘rashi mumkin: xususiy tarmoqlarda ruxsat bering. Do‘stlar baribir ko‘rmasa, Windows bu Wi-Fi’ni ommaviy deb hisoblagan bo‘lishi mumkin: «Settings» → «Network & internet» bo‘limida Wi-Fi’ni ochib, «Private network» ni tanlang.",
+    "mac": "Do‘st birinchi marta kirganda Mac o‘yin (CrossOver) uchun kiruvchi ulanishlarga ruxsat berishni so‘rashi mumkin: «Allow» tugmasini bosing.",
+    "windows": "Birinchi marta Windows o‘yinni brandmauerdan o‘tkazishni so‘rashi mumkin: xususiy tarmoqlarda ruxsat bering. Do‘stlar baribir ko‘rmasa, Windows bu Wi-Fi’ni ommaviy deb hisoblagan bo‘lishi mumkin: «Settings» → «Network & internet» bo‘limida Wi-Fi’ni ochib, «Private network» variantini tanlang.",
     "join": "Do‘stlar LAN varag‘idan kiradi",
     "joinNote": "Counter-Strike’da <b>Find Servers</b> va <b>LAN</b> varag‘ini oching, serveringiz o‘sha yerda.",
     "joinNoteNamed": "Counter-Strike’da <b>Find Servers</b> va <b>LAN</b> varag‘ini oching, serveringiz o‘sha yerda «{{name}}» nomi bilan."
@@ -104,7 +104,7 @@
     "stopping": "To‘xtatilmoqda…",
     "start": "Boshlash",
     "asking": "Routerdan so‘ralmoqda…",
-    "shared": "Internet ulanishingiz manzilini boshqa mijozlar bilan bo‘lishadi (mobil va ba’zi optik provayderlarda ko‘p uchraydi), shuning uchun do‘stlar sizga to‘g‘ridan-to‘g‘ri ulana olmaydi. O‘rniga playit.gg dan foydalaning.",
+    "shared": "Internet ulanishingiz manzilini boshqa mijozlar bilan bo‘lishadi (mobil va ba’zi optik provayderlarda ko‘p uchraydi), shuning uchun do‘stlar sizga to‘g‘ridan-to‘g‘ri ulana olmaydi. O‘rniga playit.gg’dan foydalaning.",
     "send": "Do‘stlarga manzilingizni yuboring",
     "sendNoteWho": "Bu uyingizning internet manzili, shuning uchun uni faqat do‘stlar bilan ulashing. «Kim kira oladi» bo‘limida kirish parolini o‘rnating.",
     "sendNoteServer": "Bu uyingizning internet manzili, shuning uchun uni faqat do‘stlar bilan ulashing. «Sizning serveringiz» bo‘limida kirish parolini o‘rnating."
@@ -113,20 +113,20 @@
     "account": "Bepul playit.gg akkaunti oching",
     "accountInfo": "playit.gg o‘yin trafigini o‘z serverlari orqali o‘tkazadi, shuning uchun routerga tegmaysiz va do‘stlar hech narsa o‘rnatmaydi. Ping relay qanchalik uzoqligiga qarab to‘g‘ridan-to‘g‘ri ulanishdan biroz yuqoriroq.",
     "done": "Tayyor.",
-    "signUp": "<link>playit.gg da ro‘yxatdan o‘ting</link>, so‘ng ular yuborgan xatni tasdiqlang. Bepul tarif yetarli.",
+    "signUp": "<link>playit.gg’da ro‘yxatdan o‘ting</link>, so‘ng ular yuborgan xatni tasdiqlang. Bepul tarif yetarli.",
     "connect": "Bu kompyuterni akkauntingizga ulang",
     "disconnect": "Uzish",
     "disconnecting": "Uzilmoqda…",
-    "disconnectAsk": "playit.gg dan uzilsinmi? Uni yana tasdiqlashingiz kerak bo‘ladi.",
+    "disconnectAsk": "playit.gg’dan uzilsinmi? Uni yana tasdiqlashingiz kerak bo‘ladi.",
     "retry": "Qayta urinish",
     "connecting": "Ulanmoqda…",
-    "approve": "Bu kompyuterni tasdiqlash uchun playit.gg ni oching",
+    "approve": "Bu kompyuterni tasdiqlash uchun playit.gg’ni oching",
     "comeBack": ", so‘ng qaytib keling.",
     "waitingApprove": "Tasdiqlashingiz kutilmoqda…",
     "waitingPage": "Sahifa ochilishi kutilmoqda…",
     "cancel": "Bekor qilish",
     "canceling": "Bekor qilinmoqda…",
-    "connectBtn": "playit.gg ga ulanish",
+    "connectBtn": "playit.gg’ga ulanish",
     "share": "O‘yinni ulashing",
     "onlyOpen": "Ulashish faqat Loner-Strike ochiq turganda ishlaydi.",
     "onceConnected": "Bu kompyuter ulangandan keyin mavjud.",
@@ -147,7 +147,7 @@
     "connectedAs": "Ulangan: {{name}}.",
     "openApp": "Tailscale ilovasini ochib, ulaning.",
     "openAppMac": "Tailscale ilovasini menyu satridan ochib, ulaning.",
-    "openAppWindows": "Tailscale ilovasini tizim tepsisidan ochib, ulaning.",
+    "openAppWindows": "Tailscale ilovasini ekranning pastki o‘ng burchagidagi (soat yonidagi) belgidan ochib, ulaning.",
     "after": "O‘rnatgandan keyin.",
     "letIn": "Do‘stingizni kiriting",
     "letInNote": "Do‘stingiz ham Tailscale o‘rnatadi. So‘ng <link>Tailscale admin konsolida</link> bu kompyuterni u bilan ulashing yoki uni tarmog‘ingizga taklif qiling."
@@ -181,7 +181,7 @@
   "copyMessage": "Xabarni nusxalash",
   "note": "Ularga Steam’dagi Counter-Strike kerak. Qanday ulanishlarini tanlang.",
   "noteServer": "Do‘stlar {{name}} serveriga kiradi. Ularga Steam’dagi Counter-Strike kerak. Qanday ulanishlarini tanlang.",
-  "lanOnly": "Bu server faqat tarmog‘ingizdagi odamlarni kiritadi. Buni ishlatish uchun «Kim kira oladi» bo‘limida «Manzili bor har kim» yoki «Steam’da ro‘yxatda» ni tanlab, saqlang.",
+  "lanOnly": "Bu server faqat tarmog‘ingizdagi odamlarni kiritadi. Buni ishlatish uchun «Kim kira oladi» bo‘limida «Manzili bor har kim» yoki «Steam’da ro‘yxatda» variantini tanlab, saqlang.",
   "how": "Do‘stlar qanday ulanadi",
   "cantGetIn": "Do‘stlar kira olmayaptimi? <link>Nimani tekshirish kerak</link>.",
   "startGame": "O‘yinni ishga tushiring, do‘stlar kira oladi",
