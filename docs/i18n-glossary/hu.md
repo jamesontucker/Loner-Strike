@@ -451,3 +451,170 @@ Copy diagnostics „Diagnosztika másolása”, Use on your phone „Használat 
 Inserted names: „Pálya: {{map}}”, „{{name}} eltávolítása…” (the action noun after a name needs no
 suffix on the name), „Eltávolítod: {{name}}?”, „a(z) {{name}} szerveren”. Never „{{name}}-t”,
 „{{map}}-on”, „{{version}}-s”.
+
+## Studio and Game Mode Studio nodes (settled while translating)
+
+
+Node title style: events = noun + past participle („Kör elindult”, „Játékos meghalt”,
+„Játékos spawnolt”, „Bomba élesítve”); actions = object + verb noun („Fegyver adása”,
+„Életerő beállítása”); Get X = noun („Életerő”), Set X = „X beállítása”; checks = short
+questions („Bot?”, „Él?”, „Érvényes?”). „{{name}}” never takes a suffix: „{{name}} beállítása”,
+„{{name}} hívása”.
+
+| English | Hungarian | note |
+|---|---|---|
+| Round Started / Player Killed / Player Spawned | Kör elindult / Játékos meghalt / Játékos spawnolt | starter events |
+| Branch / Sequence / Delay / For Each Player | Elágazás / Sorozat / Késleltetés / Minden játékosra | |
+| Then / True / False / Flow | Utána / Igaz / Hamis / Végrehajtás | pins |
+| Function / Pure Function / Macro | Függvény / Tiszta függvény / Makró | |
+| Promote to Variable / Local Variable | Változóvá alakítás / Helyi változóvá alakítás | |
+| Collapse to Function/Macro | Összevonás függvénybe/makróba | |
+| Custom Event | Egyéni esemény | |
+| reroute point | terelőpont | breakpoint = töréspont |
+| comment (box) | megjegyzés | |
+| bookmark | könyvjelző | |
+| minimap | minitérkép | |
+| canvas | vászon | |
+| Quick check / Full check | Gyors ellenőrzés / Teljes ellenőrzés | |
+| Test run / Playtest / Install | Tesztfutás / Játékteszt / Telepítés | |
+| map marker / map kit / map advice | pályajelölő / pályakészlet / pályaajánlás | |
+| My mode (panel) / Your modes / Make it mine | Saját mód / Módjaid / Legyen az enyém | |
+| casting | típusellenőrzés (casting) | |
+| Starter library / My library | Kezdőkönyvtár / Saját könyvtár | |
+| host setting (Setting) | beállítás (hostok által módosítható) | |
+| Get Variable / Get {{name}} | Változó lekérése / {{name}} lekérése | Set: {{name}} beállítása; Add: hozzáadás |
+| Debugging / Resume | hibakeresés / Folytatás | |
+| Playtest build | játékteszt-build | |
+| scope (variable) | hatókör | |
+| Call {{name}} / Set Timer by {{name}} | {{name}} hívása / Időzítő beállítása: {{name}} | |
+| Find Marker | Jelölő keresése | |
+| event graph (generic) | eseménygráf | „Event Graph” stays as the name |
+| Details · X | Részletek · X | |
+| label (setting) / choices | felirat / lehetőségek | |
+| start value | kezdőérték | |
+| Make X / Break X / Set Field | X létrehozása / X szétbontása / Mező beállítása | struct, vector, color… |
+| Timeline: {{name}} | Idővonal: {{name}} | |
+| My library / Save to my library | Saját könyvtár / Mentés a könyvtáramba | |
+| attachment / bone (model) | csatolási pont / csont | |
+| Step (setting) / Smallest / Largest | Lépésköz / Legkisebb / Legnagyobb | admin menu buttons „Kevesebb”/„Több” |
+| Switch on X / pins.switch | Switch: X | node titles Switch on Number „Switch (szám)” |
+| Then {{n}} / Out {{n}} | Utána {{n}} / Kimenet {{n}} | |
+| Macro In/Out | {{name}}: be / {{name}}: ki | |
+| For Loop / While Loop / Repeat / Countdown / Menu | For ciklus / While ciklus / Ismétlés / Visszaszámlálás / Menü | |
+| Get Row / Get Cell / For Each Row | Sor lekérése / Cella lekérése / Minden sorra | |
+| Aim Point / On Tick / Player Command / Top Players | Célzott pont / Tickenként / Játékosparancs / Legjobb játékosok | used in limits.* |
+| Trigger Volume / Objective Marker / Sound Loop | Triggerzóna / Céljelölő / Hangloop | types |
+| As Creature (cast) | Lényként | |
+| Set Timer by Event | Időzítő beállítása eseménnyel | |
+| example names | Fertőzés, Gun Game Lite, A domb királya, Egy a csőben, Juggernaut, A küldetésadó; Puskajutalom, Utolsó védvonal | |
+| ease curves | Lineáris / Állandó / Gyorsuló / Lassuló / Gyorsuló-lassuló | |
+| keyframe | kulcskocka | |
+| Handles (type group) | Leírók | |
+| X Of (getter on a player/entity) | possessive noun: Életereje, Csapata, Neve | plain world values stay nouns |
+| Is Alive / Is Bot / Is Team / Is Valid | Él? / Bot? / Csapatban van? / Érvényes? | |
+| Compare / And / Or / Not / Math / Random Number | Összehasonlítás / És / Vagy / Nem / Számítás / Véletlen szám | |
+| Each (Repeat pin) / Done | Minden alkalommal / Kész | |
+| Give Weapon / Strip Weapons / Switch To Weapon | Fegyver adása / Fegyverek elvétele / Váltás fegyverre | |
+| stock help | „Továbblép, ha végzett.” „Lefuttatja ezt a csomópontot.” „Hagyd üresen a beállítás használatához.” „Vezeték kell bele.” „Nem kötelező.” „Az azonos nevű pinbe kötött vezeték felülírja.” „Válassz: …” „X: egy entitás (egy dolog a pályán).” | |
+| examples | „Amikor elindul egy kör, lefut a(z) „T”.” / „… a(z) „T” értéke kiolvasódik, és kiíródik a szerverkonzolra.” / „A(z) „T” kiírja a szerverkonzolra, amit ad.” | article chosen by title |
+| Holds (array type pin) | Tartalom | |
+| To (teleport target) | Cél | |
+| Get Transform / Get Entity Transform | Transzformáció / Entitás transzformációja | Set: … beállítása |
+| At entity / At position / Local offset / Rotation offset | Entitásnál / Pozíción / Helyi eltolás / Forgatási eltolás | |
+| Velocity / Speed / Scale | Sebességvektor / Sebesség / Méretarány | |
+| Spawned / Failed / Success / Moved / Failure reason | Spawnolt / Sikertelen / Siker / Elmozdítva / Hiba oka | |
+| knocked down / Get Up / Bled Out | leütve, földön / Felsegítés / Elvérzett | |
+| Play Sound 2D / at Location | 2D hang lejátszása / Hang lejátszása helyszínen | |
+| Casting nodes | Játékosként / Lényként / NPC? / Fajtája | |
+| Switch on Enum/Number/Text | Switch (enum) / Switch (szám) / Switch (szöveg) | |
+| Fire Custom Event / On Custom Event | Egyéni esemény küldése / Egyéni eseménykor | |
+| Objective Marker / Remove Marker | Céljelölő / Jelölő eltávolítása | |
+| turret / perk / pickup | lövegtorony / perk / felvehető tárgy | |
+| third/first person | külső nézet / belső nézet | |
+| Kill Feed Line | Killfeed-sor | |
+| radio lines / soundtrack track names | kept in English (as the game plays them) | |
+| Bots orders | „Botok: …” (Fázis, Cél, Ajánlat, Terület elkerülése); one bot „Bot: Odamenés/Pozíció tartása/Követés/Szabadon engedés”; „Lény: Odamenés/Támadás/Helyben marad/MI folytatása/Menekülés ide” | |
+| Map collection nodes | „Map: Hozzáadás/Eltávolítás/Keresés/Kulcsok/Értékek” | array item = elem |
+| Trigger volume / Begin/End Overlap | Triggerzóna / Átfedés kezdődik / Átfedés véget ér | |
+| cooldown | újratöltődés („Kész?”) | |
+| Personality influence | Személyiség befolyása | |
+
+## Map editor and tools (settled while translating)
+
+Pan: „pásztázás” in the map editor (where move and pan appear together), „mozgatás” elsewhere. Mode kits tab: „Módkészletek”. Node titles: Do Once „Egyszer”, Do N „N-szer”, Gate „Kapu”, Print String „Szöveg kiírása”.
+
+English | Hungarian | note
+recording (Replay) | felvétel | as in health.json
+map knowledge / bot knowledge | pályatudás / a botok pályatudása | as in health/nav
+Watch & inspect / Personalize / Map tools / Create / Share | Nézés és vizsgálat / Személyre szabás / Pályaeszközök / Alkotás / Megosztás | tool groups
+sprite frame | képkocka | „{{number}}. képkocka”
+frame (camera, verb) | … a nézetbe | „Minden a nézetbe”, „A kijelölés a nézetbe”
+History & restore | Előzmények és visszaállítás |
+focus mode | fókusz mód; „Kilépés a fókuszból” | as in existing hu
+spot / Go to / bookmark | hely / Ugrás ide / könyvjelző |
+reroute point | terelőpont | as in studio.json
+hint kinds | Kempelőhely / Sniperhely / Tartópont / Gomb / Ugrás / Guggolás / Kerülendő zóna / Javasolt útvonal |
+Do Once / Do N / Gate / Print String | Egyszer / N-szer / Kapu / Szöveg kiírása | nodes.json not filled yet; others match studio.json (Sorozat, Minden játékosra, For ciklus, While ciklus, Sor lekérése, Minden sorra, Létrehozás, Szétbontás)
+link (nav) / both ways / one way / drop | link / kétirányú / egyirányú / leesés | „Összekötés” as tool button
+reach check | elérhetőség-ellenőrzés |
+hiding spot | búvóhely |
+beam / ledge | gerenda / párkány |
+middle-/right-drag | középső / jobb gombos húzás |
+orbit / fly / top-down (camera) | Körbeforgatás (Körbe) / Repülés / Felülnézet |
+duplicate | Duplikálás | as in server.json editor errors
+Budget (editor panel) | Keret |
+Precache | Precache; precache-elt |
+Content browser / Content drawer / Mine | Tartalomböngésző / Tartalomfiók / Sajátok |
+dock / float | dokkolás / lebegtetés |
+dock tabs Content/Inspect/Outline/Gameplay/Compile/Project/Hints | Tartalom / Tulajdonságok / Szerkezet / Játékmenet / Fordítás / Projekt / Jelölések |
+component / mode kit / marker | komponens / módkészlet (short of mód-pályakészlet) / jelölő |
+creature guard (ls_creature_reserve) | lényőr |
+headroom | tartalék |
+cordon / seal | Cordon / lezárás (égbolt / fekete) |
+Paste special | Speciális beillesztés |
+Transform | transzformáció |
+set off / sets off / set off by | kivált / Ezt váltja ki / Kiváltja | as panels.json
+texture lock / scale lock | textúrazár / méretezészár |
+frame (camera, button) | Nézetbe; „… a nézetbe” |
+tool bar names | Kijelölés, Mozgatás, Forgatás, Méretezés, Csúcs, Doboz, Vágás, Entitás, Textúra, Mérés, Jelölés |
+shapes | Henger, Ék, Tüske, Gömb, Ív, Kúp, Tórusz |
+group / ungroup / tie to entity / move to world | Csoportosítás / Csoport felbontása / Entitáshoz kötés / Áthelyezés a worldbe |
+Pick groups / objects / brushes | Csoportonként / Objektumonként / Brushonként |
+pan / orbit | pásztázás (editor), mozgatás (navfix/tools) / körbeforgatás |
+Top / Front / Side (views) | Felül / Elöl / Oldal; Felülnézet / Elölnézet / Oldalnézet |
+menus File Edit Brush View Select Map Tools Help | Fájl Szerkesztés Brush Nézet Kijelölés Pálya Eszközök Súgó |
+key set | billentyűkiosztás |
+leak (verb) | leakel |
+world (entity 0) | world (a worldbe, a worldben) |
+First map tour | Első pálya bemutató |
+
+## In game and creatures (settled while translating)
+
+English | Hungarian | note
+---|---|---
+spot (saved position) | pozíció | „Pozíció mentése”, /save /tp
+Game Mode Menu breadcrumb | Játékmód-menü \d> … | menu titles
+quick actions (F4) | gyorsműveletek |
+Player tools / Admin tools / Match settings | Játékoseszközök / Admineszközök / Meccsbeállítások | F3 menu items
+seconds in GMS values | „5 mp”, „0,5 mp”; minutes „10 perc”; multipliers „1,5x” |
+kill on sight (KOS) | KOS, lőhető | JB_KOS „KOS, lőhető”; HUD „KOS: %s”
+JB duels | Lövés lövésért / Fegyverdobás / No-scope / Kidobós (HE) / Orosz rulett / Verseny |
+Simon Says / red light, green light | Simon mondja / Piros lámpa, zöld lámpa | JB_SIMON_* start with „Simon mondja”
+armory / control room / vent (JB) | fegyvertár / irányítóterem / szellőző |
+warday / hide and seek day | warday / bújócskanap |
+JB_WHY_* reasons | finite verbs: „kinyitotta a cellákat”, „utolsóként ugrott”, „megtalálták” |
+power-ups (LST) | Teljes utántöltés / Dupla fizetés / Egylövéses killek / Légicsapás |
+sentry turret / turret | őrlöveg (LST item) / lövegtorony |
+extraction | evakuálás | CP_EXTRACTION_*
+meeting / voted out / skip | gyűlés / kiszavazva / Kihagyás | social deduction
+upgrade bench / mystery box | fejlesztőpad / mystery box |
+perks | Szívós, Gyors kezek, Double Tap, Quick Revive, Könnyű léptek | tags SZV GYK DT QR KL
+rarity tags | G N R E L | Gyakori, Nem gyakori, Ritka, Epikus, Legendás
+healing items | Kötszer, Medkit, Energiaital |
+direction words | előtted / mögötted / tőled balra / tőled jobbra | „%d m %s”
+RC_PLACE | %d. | added by hand (tool rejects % vs English "-")
+creature templates | Zombi, Futó, Behemót, Köpködő, Kopó, Lövegtorony, Katona; HL names kept (Headcrab, Vortigaunt, Gonarch, Snark, Baby garg, Baby crab, Assassin) |
+tier / enraged | szint („2. szint”) / feldühödés, feldühödve |
+stand-in (model) | helyettesítő (modell) |
+home range | mozgási terület |
+wave spawner | hullámspawner |

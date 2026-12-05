@@ -3114,7 +3114,7 @@
     "game~set_cvar": {
       "title": "Beállítás módosítása",
       "help": "Most módosítja a játék egyik beállítását.",
-      "more": "A pálya hátralévő részére módosított beállítás. Azokat a beállításokat, amelyeket a mód mindig akar, inkább a „Ez a mód” „Játékbeállítások” részébe vedd fel (minden pályán beállítódnak).",
+      "more": "A pálya hátralévő részére módosított beállítás. Azokat a beállításokat, amelyeket a mód mindig akar, inkább az „Ez a mód” „Játékbeállítások” részébe vedd fel (minden pályán beállítódnak).",
       "risk": "Néhány beállítást a játék saját game.cfg-je a mód után újra beállít, így nem maradnak meg: ilyen a terroristák bombája (mp_give_player_c4). A bombát inkább a „Kör elindult” eseménynél vedd el a „Fegyver eltávolítása” (c4) csomóponttal.",
       "example": "Amikor elindul egy kör, lefut a „Beállítás módosítása”.",
       "in": {
