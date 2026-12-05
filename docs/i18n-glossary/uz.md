@@ -365,4 +365,15 @@ these words; the native alternatives read like a textbook).
 
 ## Settled while translating
 
-(Added as terms come up.)
+- **Endings on brand and foreign names** (not placeholders): after ’ (U+2019), as Uzbek news
+  sites write them: Steam’da, Discord’ga, Mac’da, Finder’da, GitHub’dagi, Wi-Fi’dagi,
+  Loner-Strike’dan. Prefer a helper noun when it reads as well (Loner-Strike ilovasini).
+- Windows / macOS menu names stay English in «» (most Uzbek players run them in Russian or
+  English): «Settings» → «Network & internet», «System Settings» → «Network» → «Firewall».
+  Phone menus: English name with the Uzbek in parentheses on iOS («Share» (Ulashish)).
+- Health (server tab) = Holat; Overview (tab) = Umumiy ko‘rinish; AI & voice (tab) = SI va ovoz.
+- sprite = sprayt (keep apart from sprey = spray logo).
+- Kill all / Kick all = Hammasini o‘ldirish / Hammasini kik qilish.
+- Switch labels Off / On = O‘chiq / Yoqiq; busy turning on/off = yoqilmoqda… / o‘chirilmoqda….
+- Storage (settings) = Xotira; Downloads (cache) = Yuklanmalar; Clear = Tozalash.
+- sign out (phones) = uzish; signed in = ulangan.
