@@ -1,0 +1,39 @@
+{
+  "botNote": {
+    "great": "Botid mängivad seda hästi",
+    "ok": "Botid on nii ja naa",
+    "weak": "Parim sõbraga",
+    "none": "Solo, botteta"
+  },
+  "botRatingInfo": "Kui hästi botid igat režiimi mängivad. Mõned režiimid on tehtud inimestele, seega botid on seal nõrgad või puuduvad.",
+  "botStyle": {
+    "0": "Originaal",
+    "4": "Algajate lobby",
+    "1": "Pubiserver",
+    "8": "Segalobby",
+    "9": "LAN-pidu",
+    "2": "Matchmaking",
+    "10": "Vanad kalad",
+    "3": "Veteranid",
+    "5": "Täielik fookus",
+    "7": "Jumalad",
+    "6": "Häkkerid"
+  },
+  "botStyleNote": {
+    "0": "Mängu algsed botid, muutmata: robotlikud ja ettearvatavad",
+    "4": "Uued mängijad: aeglased reageerima, sprayvad ja lasevad palju mööda",
+    "1": "Tüüpiline avalik server: mõned teravad mängijad, enamik keskmised, mõned halvad",
+    "8": "Kõik erinevad, algajast väga heani. Püsibot hoiab oma taset",
+    "9": "Sõbrad LAN-il: igat taset, palju nöökimist ja mängivad koos",
+    "2": "Kindlad mängijad, kes töötavad tiimina",
+    "3": "Kogenud: kiired, täpsed, lühikesed sarjad",
+    "10": "Hea sihtimine, aeglased ja metoodilised. Kämbivad palju ja räägivad harva",
+    "5": "Väga head ja keskendunud. Bunnyhopivad võitluste vahel",
+    "6": "Häkkerite server: kõik petavad (wallhackid, aimbotid, spinbotid, triggerbotid), igaüks omamoodi",
+    "7": "Kõik maksimumis. Peaaegu iga kuul sinu lähedal on headshot"
+  },
+  "botsNote": {
+    "waiting": "Botid liituvad, kui keegi liitub",
+    "playing": "Mängib {{bots}} / {{target}}"
+  }
+}
