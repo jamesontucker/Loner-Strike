@@ -399,7 +399,7 @@
     "usedByNodes_few": "Použité v {{count}} nodoch.",
     "usedByNodes_other": "Použité v {{count}} nodoch.",
     "startsAt00": "Začína na 0 0 0",
-    "drag": "Pretiahni ju zľava na plátno pre Zostaviť; Rozložiť, Nastaviť pole a polia z nej sú vo vyhľadávaní nodov.",
+    "drag": "Pretiahni ju zľava na plátno pre Zostaviť; Rozložiť, Nastaviť pole štruktúry a polia z nej sú vo vyhľadávaní nodov.",
     "makeANewOne": {
       "struct": "Vytvoriť novú a použiť ju tu (aj: + vedľa Štruktúr v paneli Môj režim vľavo)",
       "enum": "Vytvoriť nový a použiť ho tu (aj: + vedľa Enumov v paneli Môj režim vľavo)",
