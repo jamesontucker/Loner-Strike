@@ -50,6 +50,7 @@
 // gm_botchat (optional): bots' lines
 native botchat_say(id, const section[], other, Float:chance)
 native botchat_left(id)
+native botchat_say_about(id, const section[], other, const thing[], Float:delay)
 native people_get(id, const key[])
 native people_alias(id, const name[])
 
@@ -84,6 +85,7 @@ native gm_modes_next(mode, const map[], rotation = 0)
 
 new g_pRegulars, g_pChurn, g_pRtv, g_pWelcome, g_pClans, g_pBotJoin, g_pBotVotes, g_pRampTarget
 new bool:g_Chat
+new g_Phase                   // 1: voting on modes, 2: voting on a map for a mode
 new Array:g_LeftNames, Array:g_LeftAt   // bots that left this map, and when
 new g_RealName[33][32]           // a bot's own name when it shows up as a variant ("Dave_" is Dave)
 new g_RampTarget, g_RampSet             // joining a few at a time
@@ -181,7 +183,237 @@ public plugin_init()
 
 public plugin_natives()
 {
+	register_library("gm_pubserver")
+	// pb_heard(id, const text[]): something a person said by voice (gm_botchat passes it on):
+	// "vote dust2" counts like typing it
+	register_native("pb_heard", "n_heard")
 	set_native_filter("native_filter")
+}
+
+public n_heard(plugin, params)
+{
+	new id = get_param(1), text[96]
+	get_string(2, text, charsmax(text))
+	// (gm_botchat passes on people's voice, and the simulation's stand-in bot's)
+	if (id >= 1 && id <= MaxClients && is_user_connected(id))
+		heard_wish(id, text, true)
+	return 1
+}
+
+// ---------------------------------------------------------------------------
+// "vote dust2": a person asks for a map or mode just before or during a vote; a good share of
+// the voting bots go along (who they are: warm ones more, cold ones less), and at Chatty one
+// or two say so ("ok dust2", "nah not dust2 again"). People's votes still decide
+// ---------------------------------------------------------------------------
+new g_WishText[96], g_WishBy, Float:g_WishAt, g_WishSerial
+new g_Lean[33], g_LeanSerial[33]          // a bot's yes (1) or no (-1) to the current wish
+new g_WishSaid                            // the wish (serial) the bots already answered
+
+heard_wish(id, const said[], bool:passed = false)
+{
+	if ((is_user_bot(id) && !passed) || is_user_hltv(id))
+		return
+	new m[96]
+	copy(m, charsmax(m), said)
+	strtolower(m)
+	trim(m)
+	// a vote word, or a line short enough to be just the name ("dust2", "dust2 pls")
+	static const ASK[][] = { "vote", "play", "pick", "choose", "ftw", "pls", "please", "plz", "lets", "want", "go", "next", "change" }
+	new bool:ask
+	for (new i = 0; i < sizeof ASK && !ask; i++)
+		if (containi(m, ASK[i]) != -1)
+			ask = true
+	if (!ask && words(m) > 3)
+		return
+	copy(g_WishText, charsmax(g_WishText), m)
+	g_WishBy = id
+	g_WishAt = get_gametime()
+	g_WishSerial++
+	if (get_cvar_num("gm_botchat_test") >= 2)
+		server_print("[pb] wish ^"%s^" (voting %d, phase %d, option %d)", m, g_Voting, g_Phase, g_Voting ? wish_item() : -1)
+	if (g_Voting)
+		wish_answers()
+}
+
+words(const m[])
+{
+	new n, bool:in
+	for (new i = 0; m[i]; i++)
+	{
+		if (m[i] == ' ')
+			in = false
+		else if (!in)
+		{
+			in = true
+			n++
+		}
+	}
+	return n
+}
+
+// `name` said in `m` as a word of its own (also run together: "dust 2" for "dust2")
+bool:said_name(const m[], const name[])
+{
+	new nl = strlen(name)
+	if (nl < 3)
+		return false
+	new from, at
+	while ((at = containi(m[from], name)) != -1)
+	{
+		new s = from + at
+		if ((s == 0 || !isalnum(m[s - 1])) && !isalnum(m[s + nl]))
+			return true
+		from = s + 1
+	}
+	new packed[96], k
+	for (new i = 0; m[i] && k < charsmax(packed); i++)
+		if (m[i] != ' ' && m[i] != '_')
+			packed[k++] = m[i]
+	packed[k] = 0
+	new bare[32]
+	k = 0
+	for (new i = 0; name[i] && k < charsmax(bare); i++)
+		if (name[i] != ' ' && name[i] != '_')
+			bare[k++] = name[i]
+	bare[k] = 0
+	// (run together only for names with a digit: "dust 2" yes, "dus t" no)
+	for (new i = 0; bare[i]; i++)
+		if (isdigit(bare[i]))
+			return containi(packed, bare) != -1
+	return false
+}
+
+// The vote option the wish is for: the map ("de_dust2": "dust2" too), or in the mode stage the
+// mode (its id or its name); -1 none. The longest match wins ("dust2" over "dust")
+wish_item(&len = 0)
+{
+	len = 0
+	if (!g_WishBy || !is_user_connected(g_WishBy) || get_gametime() - g_WishAt > 60.0)
+		return -1
+	new best = -1, label[64], id[32]
+	if (g_Phase == 1)
+	{
+		for (new i = 0; i < g_MVOptions; i++)
+		{
+			gm_modes_info(g_MVMode[i], id, charsmax(id), label, charsmax(label))
+			strtolower(label)
+			new l = said_name(g_WishText, id) ? strlen(id) : said_name(g_WishText, label) ? strlen(label) : 0
+			if (l > len)
+			{
+				len = l
+				best = i
+			}
+		}
+		return best
+	}
+	new n = g_VoteOptions + (g_Phase == 2 ? 0 : 1)
+	for (new i = 0; i < n; i++)
+	{
+		new full[32], shortn[32]
+		copy(full, charsmax(full), g_VoteMaps[i])
+		strtolower(full)
+		new us = contain(full, "_")
+		if (us >= 0)
+			copy(shortn, charsmax(shortn), full[us + 1])
+		else
+			copy(shortn, charsmax(shortn), full)
+		new l = said_name(g_WishText, full) ? strlen(full) : said_name(g_WishText, shortn) ? strlen(shortn) : 0
+		if (l > len)
+		{
+			len = l
+			best = i
+		}
+	}
+	return best
+}
+
+// What the wish is called in a bot's line ("dust2", "zombie plague")
+wish_label(item, out[], len)
+{
+	if (g_Phase == 1)
+	{
+		new id[32]
+		gm_modes_info(g_MVMode[item], id, charsmax(id), out, len)
+		strtolower(out)
+		return
+	}
+	new full[32]
+	copy(full, charsmax(full), g_VoteMaps[item])
+	strtolower(full)
+	new us = contain(full, "_")
+	if (us >= 0)
+		copy(out, len, full[us + 1])
+	else
+		copy(out, len, full)
+}
+
+// Whether this bot goes along with the wish (decided once per wish)
+bool:wish_lean(bot)
+{
+	if (g_LeanSerial[bot] != g_WishSerial)
+	{
+		g_LeanSerial[bot] = g_WishSerial
+		new odds = 55
+		if (LibraryExists("gm_people", LibType_Library))
+		{
+			new w = people_get(bot, "warmth")
+			odds += w == 2 ? 20 : w == 0 ? -25 : 0
+			new t = people_get(bot, "temper")
+			odds += t == 2 ? -10 : 0
+		}
+		g_Lean[bot] = random(100) < odds ? 1 : -1
+	}
+	return g_Lean[bot] > 0
+}
+
+// The wish counts for a voting bot: the option it goes for, or -1 (its own pick)
+wish_vote(bot)
+{
+	new item = wish_item()
+	new bool:yes = item >= 0 && wish_lean(bot)
+	if (item >= 0 && get_cvar_num("gm_botchat_test") >= 2)
+		server_print("[pb] bot %d %s the wish (option %d)", bot, yes ? "goes along with" : "ignores", item)
+	return yes ? item : -1
+}
+
+// One or two bots say what they think of it (Chatty; at Normal now and then one)
+wish_answers()
+{
+	if (!g_Chat || g_WishSaid == g_WishSerial)
+		return
+	new item = wish_item()
+	if (item < 0)
+		return
+	new lv = get_cvar_num("gm_botchat")
+	new most = lv >= 3 ? random_num(1, 2) : (lv == 2 && random(100) < 35) ? 1 : 0
+	if (!most)
+		return
+	g_WishSaid = g_WishSerial
+	new label[64]
+	wish_label(item, label, charsmax(label))
+	new list[32], n
+	for (new b = 1; b <= MaxClients; b++)
+		if (is_user_connected(b) && is_user_bot(b))
+			list[n++] = b
+	for (new i = n - 1; i > 0; i--)
+	{
+		new j = random(i + 1), x = list[i]
+		list[i] = list[j]
+		list[j] = x
+	}
+	new said
+	new Float:at = random_float(0.6, 1.5)
+	for (new i = 0; i < n && said < most; i++)
+	{
+		new b = list[i]
+		if (botchat_say_about(b, wish_lean(b) ? "vote_agree" : "vote_disagree", g_WishBy, label, at))
+		{
+			if (get_cvar_num("gm_botchat_test") >= 2)
+				server_print("[pb] bot %d answers the wish for %s (%s)", b, label, wish_lean(b) ? "agree" : "disagree")
+			said++
+			at += random_float(1.5, 3.0)
+		}
+	}
 }
 
 public native_filter(const name[], index, trap)
@@ -629,6 +861,7 @@ public cmd_say(id)
 	read_args(msg, charsmax(msg))
 	remove_quotes(msg)
 	trim(msg)
+	heard_wish(id, msg)
 	strtok2(msg, word, charsmax(word), rest, charsmax(rest), ' ', TRIM_FULL)
 	if (word[0] == '/' || word[0] == '!')
 		copy(word, charsmax(word), word[1])
@@ -1178,6 +1411,7 @@ public start_vote()
 		menu_display(p, menu, 0, VOTE_TIME)
 	}
 	set_task(float(VOTE_TIME) + 0.5, "end_vote", TASK_VOTE)
+	wish_answers()
 	client_print_color(0, print_team_default, "^4[%L]^1 %L", LANG_PLAYER, "PB_TAG", LANG_PLAYER, "PB_VOTE_FOR_THE_NEXT", VOTE_TIME)
 	return PLUGIN_HANDLED
 }
@@ -1191,6 +1425,10 @@ public task_bot_vote(userid)
 	new item = random(g_VoteOptions + 1)
 	if (g_NomCount && random(100) < 40)
 		item = random(min(g_NomCount, g_VoteOptions))
+	// (a teammate asked for one: many go along)
+	new wish = wish_vote(id)
+	if (wish >= 0)
+		item = wish
 	g_BotVote[item]++
 	new name[32]
 	get_user_name(id, name, charsmax(name))
@@ -1269,7 +1507,6 @@ public task_change(const map[])
 new const DEFAULT_VOTE_MODES[][] = { "classic", "csdm", "csdm_ffa", "gungame", "gungame_team", "gungame_solo", "deathrun", "fun", "race", "jailbreak", "basebuilder",
 	"soccerjam", "zp5", "ze", "scoutz", "grenadewar", "war3", "hns", "paintball", "shero", "br", "br_duo", "br_squads" }
 
-new g_Phase                   // 1: voting on modes, 2: voting on a map for a mode
 
 bool:mode_voting()
 {
@@ -1601,6 +1838,7 @@ begin_mode_vote(bool:end)
 			if (is_user_connected(b) && is_user_bot(b) && random(100) < 60)
 				set_task(random_float(2.0, float(VOTE_TIME) - 2.0), "task_bot_mode_vote", get_user_userid(b))
 	set_task(float(VOTE_TIME) + 0.5, "end_mode_vote", TASK_VOTE)
+	wish_answers()
 	if (end)
 		client_print_color(0, print_team_default, "^4[%L]^1 %L", LANG_PLAYER, "PB_TAG", LANG_PLAYER, "PB_THE_MAP_ENDS_SOON", VOTE_TIME)
 	else
@@ -1649,6 +1887,9 @@ public task_bot_mode_vote(userid)
 	new r = random(max(total, 1)), item
 	for (item = 0; item < g_MVOptions - 1 && r >= w[item]; item++)
 		r -= w[item]
+	new wish = wish_vote(id)
+	if (wish >= 0)
+		item = wish
 	g_MVBot[item]++
 	say_mode_vote(id, item)
 }
@@ -1829,6 +2070,7 @@ start_map_stage(mode, bool:usual)
 			if (is_user_connected(b) && is_user_bot(b) && random(100) < 60)
 				set_task(random_float(2.0, float(VOTE_TIME) - 2.0), "task_bot_stage", get_user_userid(b))
 	set_task(float(VOTE_TIME) + 0.5, "end_stage", TASK_VOTE)
+	wish_answers()
 	client_print_color(0, print_team_default, "^4[%L]^1 %L", LANG_PLAYER, "PB_TAG", LANG_PLAYER, "PB_VOTE_FOR_THE_MAP", VOTE_TIME)
 }
 
@@ -1861,6 +2103,9 @@ public task_bot_stage(userid)
 	new r = random(max(total, 1)), item
 	for (item = 0; item < g_VoteOptions - 1 && r >= w[item]; item++)
 		r -= w[item]
+	new wish = wish_vote(id)
+	if (wish >= 0)
+		item = wish
 	g_BotVote[item]++
 	say_map_vote(id, item)
 }
