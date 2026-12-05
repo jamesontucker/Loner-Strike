@@ -1,9 +1,8 @@
-/* MOTD windows for every client: Xash3D's GoldSrc mode (cs16-client) draws a MOTD as plain text
- * ("we still don't support html tags in motd"), so its players get the page as text instead.
+/* MOTD windows for every client: some clients draw a MOTD as plain text only, so their players
+ * get the page as text instead.
  *
- * A Xash3D client is told by the cvar it has and Valve's game doesn't (host_ver: Valve's answers
- * "Bad CVAR request"), asked as the player comes in, and by the "[Xash3D]" it puts before names by
- * default, which counts at once (before the answer is back).
+ * Such a client is told by a cvar it has and Valve's game doesn't (host_ver: Valve's answers
+ * "Bad CVAR request"), asked as the player comes in (the welcome page waits 2 seconds).
  *
  * Use: ls_motd_putinserver(id) in client_putinserver, ls_motd_disconnected(id) in
  * client_disconnected, ls_show_motd(id, html, title) where show_motd was. */
@@ -13,7 +12,7 @@
 #endif
 #define _ls_motd_included
 
-/* 0: not known yet, 1: draws text only (Xash3D), -1: draws HTML */
+/* 0: not known yet, 1: draws text only, -1: draws HTML */
 stock g_LsMotdPlain[MAX_PLAYERS + 1]
 
 stock ls_motd_putinserver(id)
@@ -37,11 +36,7 @@ public ls_motd_host_ver(id, const cvar[], const value[])
 
 stock bool:ls_motd_plain(id)
 {
-	if (g_LsMotdPlain[id] == 1)
-		return true
-	new name[16]
-	get_user_name(id, name, charsmax(name))
-	return equali(name, "[Xash3D]", 8) != 0
+	return g_LsMotdPlain[id] == 1
 }
 
 /* one HTML entity at html[i] ("&amp;"): its character in out[n], how many bytes it took (0: not one) */

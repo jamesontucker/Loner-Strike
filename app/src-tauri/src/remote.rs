@@ -897,7 +897,7 @@ mkdir -p addons/metamod
 # (the line added if missing: other Metamod plugins the owner put in stay)
 touch addons/metamod/plugins.ini
 grep -qF addons/amxmodx/dlls/amxmodx_mm_i386.so addons/metamod/plugins.ini || printf 'linux %s\n' addons/amxmodx/dlls/amxmodx_mm_i386.so >> addons/metamod/plugins.ini
-# Reunion (players' own copies of the game, under VALVE_ IDs: the app's reunion.rs), first in
+# Reunion (other clients, under VALVE_ IDs: the app's reunion.rs), first in
 # Metamod's list; reunion.cfg with a salt of this server's own, made once and kept
 fetch "$REU_URL" reunion.zip "$REU_SHA"; unzip -o -q "$TMP/reunion.zip" "addons/reunion/reunion_mm_i386.so" -d .
 if [ ! -f reunion.cfg ] || { head -n1 reunion.cfg | grep -qF "$REU_MARK" && grep -q '^SteamIdHashSalt = @SALT@' reunion.cfg; }; then

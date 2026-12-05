@@ -36,7 +36,7 @@ fn sha256(p: &Path) -> Option<String> {
 ///
 /// Build-aware: a server on another machine is played on by others too, and most of them have
 /// the anniversary update, so it only ever gets an anniversary copy: a game here from before it
-/// (build 8684 or older, whose models are HLDS's) leaves that server as it is. A server on this
+/// (an older build, whose models are HLDS's) leaves that server as it is. A server on this
 /// computer always matches the game here.
 pub fn copy_to_server(e: &Entry) -> Vec<String> {
     let Some(hl) = crate::navs::local_hl() else { return Vec::new() };
@@ -129,7 +129,7 @@ mod tests {
     #[test]
     fn remote_servers_only_get_anniversary_models() {
         assert!(sync_to_remote(Some(true)));
-        assert!(!sync_to_remote(Some(false)), "8684 or older here: a shared server keeps its models");
+        assert!(!sync_to_remote(Some(false)), "an older build here: a shared server keeps its models");
         assert!(sync_to_remote(None));
     }
 }

@@ -844,20 +844,20 @@ pub fn ensure_owner(g: &Game, steam: &str, name: &str) -> Result<bool, String> {
 /// The note on the Owner entry a claim in game made (OWNER_CLAIMED in servers.rs)
 pub const CLAIMED_NOTE: &str = "You (claimed in game)";
 
-/// A VALVE_ ID as Reunion gives it to a copy of the game started without Steam
+/// A VALVE_ ID as Reunion gives it to a client that has no SteamID
 /// ("VALVE_1:0:123456"): never a Steam account, so never matched by valid_steamid.
 pub fn valid_valveid(s: &str) -> bool {
     s.strip_prefix("VALVE_").is_some_and(|rest| valid_steamid(&format!("STEAM_{rest}")))
 }
 
 /// Whose access users.ini gives: SteamIDs, and VALVE_ IDs only on the Owner entry a claim in
-/// game made (no other way puts a non-Steam ID on the list).
+/// game made (no other way puts a VALVE_ ID on the list).
 fn listed(p: &Person) -> bool {
     valid_steamid(&p.id) || (valid_valveid(&p.id) && p.note == CLAIMED_NOTE)
 }
 
 /// The Owner who claimed this server in game with the one-time code (servers::owner_claim_args)
-/// from their own copy of the game: their VALVE_ ID added as Owner, like ensure_owner. A
+/// with a VALVE_ ID: that ID added as Owner, like ensure_owner. A
 /// claimed ID that's already on the list keeps its role. Ok(true) when it added them.
 pub fn ensure_claimed_owner(g: &Game, id: &str, name: &str) -> Result<bool, String> {
     let id = id.trim().to_uppercase();
@@ -1277,7 +1277,7 @@ mod tests {
         let typed = Person { id: "VALVE_1:1:43".into(), name: "x".into(), role: Role::Owner, expires: None, note: String::new() };
         let block = users_block(&[claimed, typed], "2026-12-05", "\n");
         assert!(block.contains("\"VALVE_1:0:42\" \"\" \"abcdefghijklmnopqrstu\" \"ce\""));
-        assert!(!block.contains("VALVE_1:1:43"), "only a claim in game lists a non-Steam ID");
+        assert!(!block.contains("VALVE_1:1:43"), "only a claim in game lists a VALVE_ ID");
     }
 
     #[test]

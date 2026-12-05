@@ -1,14 +1,13 @@
 //! Reunion (github.com/rehlds/ReUnion, GPL-3): a Metamod plugin for ReHLDS servers that lets in
-//! protocol 47/48 copies of the game that aren't started through Steam (build 8684 and older,
-//! and Xash3D's GoldSrc mode: `connect ip:port gs`). Downloaded from its official release with
-//! a pinned checksum like our other parts; never shipped in the app.
+//! protocol 47/48 clients that don't sign in with Steam. Downloaded from its official release
+//! with a pinned checksum like our other parts; never shipped in the app.
 //!
 //! Its settings here are about who is who:
 //! - Steam players keep their real SteamID (Steam checks it, as before).
-//! - Every other kind gets a VALVE_ ID, never a STEAM_ one: from the copy's own hardware key
-//!   when its ticket has one (RevEmu and the other emulators, Xash), else from its address. So a
-//!   copy without Steam can never take a real player's SteamID (no spoofing an Owner, an admin
-//!   or a ban), and the same copy gets the same ID every time.
+//! - Every other client gets a VALVE_ ID, never a STEAM_ one: from the client's own hardware key
+//!   when its ticket has one, else from its address. So no client can take a real player's
+//!   SteamID (an Owner's, an admin's or a banned one), and the same client gets the same ID
+//!   every time.
 //! - Those IDs are hashed with a salt of the server's own (SteamIdHashSalt, AuthVersion 4), made
 //!   once when Reunion goes in and kept: a new salt would give everyone new IDs.
 //! - Owner powers never go to a VALVE_ ID by itself: admins.rs only lists one the Owner claimed
@@ -47,9 +46,9 @@ pub const SALT_SLOT: &str = "@SALT@";
 /// reunion.cfg with Loner-Strike's settings (SALT_SLOT stands for the salt). What isn't here
 /// is Reunion's default.
 pub const TEMPLATE: &str = "# Loner-Strike's Reunion settings
-# Steam players keep their SteamID; any other copy of the game gets a VALVE_ ID (2 = from its
-# own hardware key, 4 = from its address), so it can't take a Steam player's ID.
-# Keep SteamIdHashSalt as it is: a new one gives everyone without Steam a new ID.
+# Steam players keep their SteamID; any other client gets a VALVE_ ID (2 = from its own
+# hardware key, 4 = from its address), so it can't take a Steam player's ID.
+# Keep SteamIdHashSalt as it is: a new one gives every VALVE_ ID a new value.
 # IDClientsLimit 0: two players behind one address (one home) both get in.
 cid_Steam = 1
 cid_SteamPending = 4
@@ -154,7 +153,7 @@ mod tests {
         assert!(cfg_to_write(Some(TEMPLATE)).is_some_and(|t| salt_in(&t).is_some()));
         // a different salt each time a server gets one
         assert_ne!(salt_in(&cfg_to_write(None).unwrap()), Some(salt));
-        // non-Steam kinds never get a STEAM_ ID (1 or 3) and none is turned away (5)
+        // other kinds never get a STEAM_ ID (1 or 3) and none is turned away (5)
         for l in TEMPLATE.lines().filter(|l| l.starts_with("cid_") && !l.starts_with("cid_Steam ") && !l.starts_with("cid_HLTV")) {
             let v = l.split('=').nth(1).unwrap().trim();
             assert!(v == "2" || v == "4", "{l}");

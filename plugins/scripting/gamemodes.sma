@@ -462,7 +462,7 @@ new g_NoFitMode[32]               // ... that mode
 new g_NavPolls
 
 new g_CfgDir[128], g_DataDir[128]
-// the Owner's claim from their own copy of the game (claim_owner)
+// the Owner's claim in game (claim_owner)
 #define OWNER_FLAGS "abcdefghijklmnopqrstu"
 #define CLAIM_SECS 900
 new bool:g_Claimed[MAX_PLAYERS + 1]
@@ -2775,7 +2775,7 @@ public client_putinserver(id)
 }
 
 // ---------------------------------------------------------------------------
-// The Owner's claim from their own copy of the game (no SteamID the app knows): the app writes
+// The Owner's claim in game, for an Owner without a SteamID the app knows: the app writes
 // a one-time code to owner_claim.txt and starts the game joining with it (setinfo _lsclaim,
 // which only the server sees). Taken once, within 15 minutes, from a VALVE_ ID that Reunion made
 // from the copy's own hardware key (never one made from an address, which others behind it share,
@@ -2784,8 +2784,8 @@ public client_putinserver(id)
 // VALVE_ ID never gets the Owner's access (the app lists no other).
 // ---------------------------------------------------------------------------
 
-// Reunion's word on where the player's ID came from: their own hardware key (an emulator's
-// ticket, Xash3D's RevEmu2013) and not their address, Steam or HLTV
+// Reunion's word on where the player's ID came from: their own hardware key (from their
+// client's ticket), not their address, Steam or HLTV
 bool:id_from_hardware(id)
 {
 	new p = get_cvar_pointer("dp_r_id_provider")

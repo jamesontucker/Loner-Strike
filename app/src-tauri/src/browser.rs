@@ -430,7 +430,7 @@ async fn api_connect(State(st): State<Shared>, headers: HeaderMap, Json(req): Js
             return Err(crate::i18n::Msg::new("browser.thisServerRunsWhichIsnt", "This server runs {{game}}, which isn't installed here.").arg("game", &(if game == "czero" { "Condition Zero" } else { "Counter-Strike 1.6" })).en());
         }
         remember(&address);
-        // (a copy started without Steam can't be told to join: it's closed and started again)
+        // (a game started directly can't be told to join: it's closed and started again)
         if crate::sys::game_running() && !crate::steam::via_steam(&install.hl) {
             crate::sys::close_game()?;
         }

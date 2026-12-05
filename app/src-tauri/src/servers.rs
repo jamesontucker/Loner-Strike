@@ -2269,7 +2269,7 @@ pub fn update_files(e: Entry, res: Option<PathBuf>) -> Result<String, String> {
 
 /// Loner-Strike's server engine on a dedicated server on this computer: our ReHLDS (Valve's
 /// engine with ReHLDS's fixes, and it tells the bots who is talking on voice), ReAPI for
-/// plugins, Reunion (players' own copies of the game, reunion.rs). The Valve files it replaces are kept in .valve-engine the first time, to go back to.
+/// plugins, Reunion (other clients, reunion.rs). The Valve files it replaces are kept in .valve-engine the first time, to go back to.
 /// relocalizebugfix, which earlier versions put in, is taken out of Metamod's list: it was
 /// built for ReHLDS API 2 and never loads on ours (API 3; `meta list` shows it as "fail"). The
 /// bot brain does its job now ('#' in chat drawn as a fullwidth sign; '%' and '#' in names).
@@ -2309,7 +2309,7 @@ fn install_engine(job: &dyn setup::Progress, dir: &Path, game: &str) -> Result<(
     let reapi = if crate::gamebin::LINUX { "addons/amxmodx/modules/reapi_amxx_i386.so" } else { "addons/amxmodx/modules/reapi_amxx.dll" };
     copy(&ra.join(reapi), &gdir.join(reapi))?;
 
-    // Reunion: copies of the game started without Steam get in, under VALVE_ IDs (reunion.rs)
+    // Reunion: other clients get in, under VALVE_ IDs (reunion.rs)
     let linux = crate::gamebin::LINUX;
     let reu = get(&setup::foundation::REUNION, "reunion")?;
     copy(&reu.join(crate::reunion::dll(linux)), &gdir.join(crate::reunion::dll(linux)))?;
@@ -2818,7 +2818,7 @@ pub fn start(id: &str) -> Result<(), String> {
         return Err(crate::i18n::Msg::new("servers.serverIsntFinishedSetting", "This server isn't finished setting up.").en().into());
     }
     // whoever runs Loner-Strike is Owner on their own server (their Steam account here, when
-    // the game here goes through Steam; with their own copy, the ID they claimed in game)
+    // the game here goes through Steam; for a game started directly, the ID they claimed in game)
     if let Some(g) = game_for(id, || None) {
         let own_copy = crate::navs::local_hl().is_some_and(|hl| !crate::steam::via_steam(&hl));
         let steam = if own_copy { None } else { crate::steam::own_steamid(None) };
@@ -3722,8 +3722,7 @@ async fn api_change(UrlPath(id): UrlPath<String>, headers: HeaderMap, on: Option
 /// File (in the game folder) with a one-time owner claim code: the app writes it on a server
 /// of its own just before this computer's game joins it with the code (setinfo _lsclaim, which
 /// the server sees and other players don't). gamemodes.sma takes it once, within 15 minutes,
-/// from a player with a hardware-based VALVE_ ID (Reunion's, for a copy of the game started
-/// without Steam), gives them the Owner's access for that visit and writes OWNER_CLAIMED.
+/// from a player with a hardware-based VALVE_ ID (Reunion's), gives them the Owner's access for that visit and writes OWNER_CLAIMED.
 /// The next start makes that ID Owner for good. A code seen by another server is no use: it is
 /// only valid on this one, once, and only for that while.
 pub(crate) const OWNER_CLAIM: &str = "addons/amxmodx/data/gamemodes/owner_claim.txt";
@@ -3731,7 +3730,7 @@ pub(crate) const OWNER_CLAIM: &str = "addons/amxmodx/data/gamemodes/owner_claim.
 pub(crate) const OWNER_CLAIMED: &str = "addons/amxmodx/data/gamemodes/owner_claimed.txt";
 
 /// The game's arguments that claim the Owner role on our own server `e` (its code written on
-/// it first), when this computer's game is the player's own copy (not started through Steam,
+/// it first), when this computer's game is started directly (not through Steam,
 /// so without a SteamID the app knows). Nothing when the game here goes through Steam, or the
 /// code couldn't be written (joining still works).
 pub(crate) fn owner_claim_args(e: &Entry) -> Vec<String> {
@@ -3773,7 +3772,7 @@ fn claimed_owner(g: &Game) {
 pub(crate) fn launch_join(st: &Shared, game: &str, address: &str, password: Option<String>, unlisted: bool, restart: bool, on_computer: bool, claim: Vec<String>) -> Result<Value, String> {
     let client = client(st).ok_or_else(|| crate::i18n::Msg::new("servers.couldntFindGameJoin", "Couldn't find the game to join with.").en())?;
     // the game already open: Steam tells it to join; otherwise it starts joining
-    // (a copy started without Steam can't be told: it starts again with the address, too)
+    // (a game started directly can't be told: it starts again with the address, too)
     if sys::game_running() && (unlisted || !crate::steam::via_steam(&client.hl)) {
         // an unlisted server doesn't answer the game's lookups, so the open game
         // can't be told to join it: it has to start again with the address

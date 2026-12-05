@@ -1417,7 +1417,7 @@ async fn api_port(State(st): State<Shared>, headers: HeaderMap, on: Option<Exten
     r
 }
 
-/// You: your Steam name (the name in your game, for your own copy), to fill in when you accept an invite.
+/// You: your Steam name (the name set in your game, for a game started directly), to fill in when you accept an invite.
 async fn api_whoami(on: Option<Extension<OnComputer>>) -> Reply {
     if on.is_none() {
         return forbidden();

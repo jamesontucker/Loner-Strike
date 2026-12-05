@@ -50,7 +50,7 @@ pub const REAPI: Pinned = Pinned {
     what: "ReAPI",
 };
 /// Reunion (github.com/rehlds/ReUnion, GPL-3), the official release: dedicated servers let in
-/// copies of the game started without Steam (reunion.rs). Never in the player's own game.
+/// other clients (reunion.rs). Never in the player's own game.
 pub const REUNION: Pinned = Pinned {
     url: "https://github.com/rehlds/ReUnion/releases/download/0.2.0.34/reunion-0.2.0.34.zip",
     sha256: "29745559cefdcaee78c847d16e3861a8981fb77afc7600a58bb1a8a57dfeb897",

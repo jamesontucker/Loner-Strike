@@ -16,13 +16,11 @@ pub struct Install {
     pub dedicated: bool,
 }
 
-/// The first engine build of Valve's 2013 update (SDL2, the build Xash3D's GoldSrc mode also
-/// keys on). Builds before it can't load Loner-Strike's mods (ReGameDLL, Metamod-P, AMX Mod X
+/// The first engine build of Valve's 2013 update (SDL2). Builds before it can't load Loner-Strike's mods (ReGameDLL, Metamod-P, AMX Mod X
 /// 1.10).
 pub const FIRST_2013_BUILD: u32 = 5971;
 /// Builds from here on are the Half-Life 25th anniversary update (9884, November 2023, and
-/// later). Before it: 8684 (2020) and older, which many players still use (the steam_legacy
-/// branch, other copies of the game). Nothing came out between the two.
+/// later). Before it: the 2020 build and older. Nothing came out between the two.
 pub const HL25_BUILD: u32 = 9000;
 
 /// A copy of the game from before Valve's 2013 update (an old retail or repacked one), which
@@ -438,7 +436,7 @@ fn launch_direct(hl: &Path, game: &str, args: &[String]) -> Result<(), String> {
     cmd.spawn().map(crate::sys::reap).map_err(|e| format!("Couldn't start the game ({e})."))
 }
 
-/// The name the game here plays under, for a copy started without Steam: its `name` setting in
+/// The name the game here plays under, for a game started directly: its `name` setting in
 /// config.cfg (cstrike's, else czero's), the engine's own save of it.
 pub fn game_name_setting(hl: &Path) -> Option<String> {
     ["cstrike", "czero"].iter().find_map(|g| {
@@ -480,7 +478,7 @@ pub fn persona_name() -> Option<String> {
     None
 }
 
-/// The name of whoever plays here: for the player's own copy (not in a Steam library) the name
+/// The name of whoever plays here: for a game started directly (not in a Steam library) the name
 /// set in the game, else their Steam name, else the game's.
 pub fn player_name() -> Option<String> {
     let hl = crate::navs::local_hl();
