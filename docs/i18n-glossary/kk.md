@@ -351,3 +351,9 @@ UI labels, programming keywords in node titles (For, While, Switch, Lerp, sin/co
 | AWP-шлюха, вх, аимбот, отдачасыз, разброссыз, прострелдер, бэктрек | bot people slang | authentic pub slang, not sanitized |
 | Ordinal after a number | «5-толқын», «3-жол», «{{line}}-жол» | number-hyphen-noun is the standard Kazakh ordinal and works for any number |
 | number ranges | «A және B аралығындағы сан», «27015–27019» | never мен/пен/бен after a number |
+
+### In game, settled (loner_kz.txt)
+
+| English | Kazakh | Note |
+|---|---|---|
+| Roll the Dice (add-on) | Кубик тастау | |
