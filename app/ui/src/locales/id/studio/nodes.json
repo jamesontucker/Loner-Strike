@@ -10445,7 +10445,7 @@
           "help": "Menjalankan node ini."
         },
         "open": {
-          "label": "Terbuka",
+          "label": "Buka",
           "help": "Membuka gerbang."
         },
         "close": {
@@ -10637,7 +10637,7 @@
           "help": "Berjalan sekali untuk tiap langkah."
         },
         "item": {
-          "label": "Item",
+          "label": "Elemen",
           "help": "Elemen: tipe yang diatur di “Berisi”."
         },
         "index": {
@@ -12133,7 +12133,7 @@
       },
       "params": {
         "key": {
-          "label": "Kunci",
+          "label": "Key",
           "help": "Nama, seperti yang dikenal map atau game (huruf, angka, _ . -)."
         }
       }
@@ -12772,7 +12772,7 @@
           "help": "Array: daftar dengan tipe yang diatur di “Berisi”. Butuh kabel."
         },
         "item": {
-          "label": "Item",
+          "label": "Elemen",
           "help": "Elemen: tipe yang diatur di “Berisi”. Opsional."
         }
       },
@@ -12804,7 +12804,7 @@
           "help": "Array: daftar dengan tipe yang diatur di “Berisi”. Butuh kabel."
         },
         "item": {
-          "label": "Item",
+          "label": "Elemen",
           "help": "Elemen: tipe yang diatur di “Berisi”. Opsional."
         },
         "at": {
@@ -12840,7 +12840,7 @@
           "help": "Array: daftar dengan tipe yang diatur di “Berisi”. Butuh kabel."
         },
         "item": {
-          "label": "Item",
+          "label": "Elemen",
           "help": "Elemen: tipe yang diatur di “Berisi”. Opsional."
         }
       },
@@ -12908,7 +12908,7 @@
           "help": "Indeks: angka. Kosongkan untuk memakai setting node."
         },
         "item": {
-          "label": "Item",
+          "label": "Elemen",
           "help": "Elemen: tipe yang diatur di “Berisi”. Opsional."
         }
       },
@@ -13069,7 +13069,7 @@
           "help": "Array: daftar dengan tipe yang diatur di “Berisi”. Butuh kabel."
         },
         "item": {
-          "label": "Item",
+          "label": "Elemen",
           "help": "Elemen: tipe yang diatur di “Berisi”. Opsional."
         }
       },
@@ -13095,7 +13095,7 @@
           "help": "Array: daftar dengan tipe yang diatur di “Berisi”. Butuh kabel."
         },
         "item": {
-          "label": "Item",
+          "label": "Elemen",
           "help": "Elemen: tipe yang diatur di “Berisi”. Opsional."
         }
       },
@@ -16330,12 +16330,35 @@
           "label": "Flag",
           "help": "Pilih satu: Imunitas (a), Slot cadangan (b), Kick (c), Ban (d), Slay dan slap (e), Ganti map (f), Ubah setting (g), Config server (h), Chat admin (i), Mulai vote (j), Password server (k), RCON (l), dan 9 lainnya.",
           "choices": {
-            "a": "Imunitas (a)"
+            "a": "Imunitas (a)",
+            "b": "Slot cadangan (b)",
+            "c": "Kick (c)",
+            "d": "Ban (d)",
+            "e": "Slay dan slap (e)",
+            "f": "Ganti map (f)",
+            "g": "Ubah setting (g)",
+            "h": "Config server (h)",
+            "i": "Chat admin (i)",
+            "j": "Mulai vote (j)",
+            "k": "Password server (k)",
+            "l": "RCON (l)",
+            "m": "Level kustom A (m)",
+            "n": "Level kustom B (n)",
+            "o": "Level kustom C (o)",
+            "p": "Level kustom D (p)",
+            "q": "Level kustom E (q)",
+            "r": "Level kustom F (r)",
+            "s": "Level kustom G (s)",
+            "t": "Level kustom H (t)",
+            "u": "Menu (u)"
           }
         }
       }
     },
     "game~start_vote": {
+      "title": "Mulai vote",
+      "help": "Menanyakan semua orang (atau satu tim, atau yang hidup) sebuah pertanyaan dengan 2 sampai 8 jawaban selama beberapa detik; lalu menjalankan output jawaban pemenang, “Seri”, atau “Tanpa vote”. Bot memilih acak kalau “Bot ikut vote” aktif. Hanya satu vote sekaligus, dan tidak pernah menimpa vote map atau mode milik server (lalu “Tanpa vote” berjalan). “Jumlah vote” membaca hasilnya.",
+      "example": "Saat round dimulai, “Mulai vote” berjalan.",
       "in": {
         "exec": {
           "help": "Menjalankan node ini."
@@ -16344,55 +16367,147 @@
       "out": {
         "then": {
           "help": "Lanjut setelah selesai."
+        },
+        "w1": {
+          "label": "1",
+          "help": "Berjalan kalau jawaban 1 menang."
+        },
+        "w2": {
+          "label": "2",
+          "help": "Berjalan kalau jawaban 2 menang."
+        },
+        "w3": {
+          "label": "3",
+          "help": "Berjalan kalau jawaban 3 menang."
+        },
+        "w4": {
+          "label": "4",
+          "help": "Berjalan kalau jawaban 4 menang."
+        },
+        "w5": {
+          "label": "5",
+          "help": "Berjalan kalau jawaban 5 menang."
+        },
+        "w6": {
+          "label": "6",
+          "help": "Berjalan kalau jawaban 6 menang."
+        },
+        "w7": {
+          "label": "7",
+          "help": "Berjalan kalau jawaban 7 menang."
+        },
+        "w8": {
+          "label": "8",
+          "help": "Berjalan kalau jawaban 8 menang."
+        },
+        "tie": {
+          "label": "Seri",
+          "help": "Berjalan kalau jawaban teratas seri."
+        },
+        "none": {
+          "label": "Tanpa vote",
+          "help": "Berjalan kalau tidak ada yang vote, atau sudah ada vote lain yang berjalan."
         }
       },
       "params": {
         "question": {
+          "label": "Pertanyaan",
           "help": "Teks: huruf, angka, spasi, dan tanda baca biasa."
         },
+        "count": {
+          "label": "Jawaban",
+          "help": "Angka dari 2 sampai 8."
+        },
         "o1": {
+          "label": "Jawaban 1",
           "help": "Teks: huruf, angka, spasi, dan tanda baca biasa."
         },
         "o2": {
+          "label": "Jawaban 2",
           "help": "Teks: huruf, angka, spasi, dan tanda baca biasa."
         },
         "o3": {
+          "label": "Jawaban 3",
           "help": "Teks: huruf, angka, spasi, dan tanda baca biasa."
         },
         "o4": {
+          "label": "Jawaban 4",
           "help": "Teks: huruf, angka, spasi, dan tanda baca biasa."
         },
         "o5": {
+          "label": "Jawaban 5",
           "help": "Teks: huruf, angka, spasi, dan tanda baca biasa."
         },
         "o6": {
+          "label": "Jawaban 6",
           "help": "Teks: huruf, angka, spasi, dan tanda baca biasa."
         },
         "o7": {
+          "label": "Jawaban 7",
           "help": "Teks: huruf, angka, spasi, dan tanda baca biasa."
         },
         "o8": {
+          "label": "Jawaban 8",
           "help": "Teks: huruf, angka, spasi, dan tanda baca biasa."
         },
         "secs": {
-          "label": "Detik"
+          "label": "Detik",
+          "help": "Angka dari 5 sampai 60."
         },
         "who": {
+          "label": "Siapa yang vote",
+          "help": "Pilih satu: Semua, Teroris, Counter-Teroris, Yang hidup.",
           "choices": {
             "all": "Semua",
             "t": "Teroris",
-            "ct": "Counter-Teroris"
+            "ct": "Counter-Teroris",
+            "alive": "Yang hidup"
           }
         },
         "bots": {
+          "label": "Bot ikut vote",
           "help": "Aktif atau nonaktif."
         }
       }
     },
+    "game~vote_count": {
+      "title": "Jumlah vote",
+      "help": "Berapa vote yang didapat sebuah jawaban di “Mulai vote” terakhir (0: semua vote).",
+      "example": "Saat round dimulai, “Jumlah vote” dibaca dan ditampilkan di konsol server.",
+      "in": {
+        "option": {
+          "label": "Jawaban",
+          "help": "Jawaban: angka. Kosongkan untuk memakai setting node."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Vote",
+          "help": "Vote: angka."
+        }
+      },
+      "params": {
+        "option": {
+          "label": "Jawaban (0: semua)",
+          "help": "Angka dari 0 sampai 8. Kalau ada kabel di pin dengan nama yang sama, kabel itu yang dipakai."
+        }
+      }
+    },
     "hostage~follow": {
+      "title": "Sandera ikuti",
+      "help": "Membuat sandera mengikuti seorang pemain (seolah-olah dia menekan USE padanya), tim mana pun.",
+      "example": "Saat pemain spawn, “Sandera ikuti” berjalan.",
       "in": {
         "exec": {
           "help": "Menjalankan node ini."
+        },
+        "hostage": {
+          "label": "Sandera",
+          "help": "Sandera: entity (benda di map). Butuh kabel."
+        },
+        "player": {
+          "label": "Pemimpin",
+          "help": "Pemimpin: pemain. Butuh kabel."
         }
       },
       "out": {
@@ -16402,9 +16517,16 @@
       }
     },
     "hostage~stop": {
+      "title": "Sandera berhenti",
+      "help": "Membuat sandera berhenti mengikuti dan menunggu di tempatnya.",
+      "example": "Saat round dimulai, “Sandera berhenti” berjalan.",
       "in": {
         "exec": {
           "help": "Menjalankan node ini."
+        },
+        "hostage": {
+          "label": "Sandera",
+          "help": "Sandera: entity (benda di map). Butuh kabel."
         }
       },
       "out": {
@@ -16413,12 +16535,37 @@
         }
       }
     },
+    "hostage~is_following": {
+      "title": "Sedang mengikuti?",
+      "help": "Apakah sandera sedang mengikuti seseorang, dan siapa.",
+      "example": "Saat round dimulai, “Sedang mengikuti?” dibaca dan ditampilkan di konsol server.",
+      "in": {
+        "hostage": {
+          "label": "Sandera",
+          "help": "Sandera: entity (benda di map). Butuh kabel."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Mengikuti",
+          "help": "Mengikuti: ya atau tidak."
+        },
+        "leader": {
+          "label": "Pemimpin",
+          "help": "Pemimpin: pemain."
+        }
+      }
+    },
     "botctl~add": {
+      "title": "Tambah bot",
+      "help": "Menambah bot lewat perintah otak bot sendiri: berapa banyak, ke tim mana, seberapa jago (hanya bot baru). Tidak pernah melebihi slot kosong (satu disisakan untuk manusia). Jumlah bot dari host kembali di map berikutnya.",
+      "example": "Saat round dimulai, “Tambah bot” berjalan.",
       "in": {
         "exec": {
           "help": "Menjalankan node ini."
         },
         "count": {
+          "label": "Berapa banyak",
           "help": "Berapa banyak: angka. Kosongkan untuk memakai setting node."
         }
       },
@@ -16428,21 +16575,42 @@
         }
       },
       "params": {
+        "count": {
+          "label": "Berapa banyak",
+          "help": "Angka dari 1 sampai 31. Kalau ada kabel di pin dengan nama yang sama, kabel itu yang dipakai."
+        },
         "team": {
           "label": "Tim",
+          "help": "Pilih satu: Mana saja (game menyeimbangkan), Teroris, Counter-Teroris.",
           "choices": {
+            "any": "Mana saja (game menyeimbangkan)",
             "t": "Teroris",
             "ct": "Counter-Teroris"
+          }
+        },
+        "skill": {
+          "label": "Tingkat kesulitan",
+          "help": "Pilih satu: Setting host, Mudah, Normal, Sulit, Ahli.",
+          "choices": {
+            "host": "Setting host",
+            "0": "Mudah",
+            "1": "Normal",
+            "2": "Sulit",
+            "3": "Ahli"
           }
         }
       }
     },
     "botctl~remove": {
+      "title": "Keluarkan bot",
+      "help": "Mengeluarkan bot dari server (dari satu tim, atau mana saja), menurunkan jumlah bot supaya tidak kembali di map ini. Jumlah bot dari host kembali di map berikutnya.",
+      "example": "Saat round dimulai, “Keluarkan bot” berjalan.",
       "in": {
         "exec": {
           "help": "Menjalankan node ini."
         },
         "count": {
+          "label": "Berapa banyak",
           "help": "Berapa banyak: angka. Kosongkan untuk memakai setting node."
         }
       },
@@ -16452,9 +16620,15 @@
         }
       },
       "params": {
+        "count": {
+          "label": "Berapa banyak",
+          "help": "Angka dari 1 sampai 31. Kalau ada kabel di pin dengan nama yang sama, kabel itu yang dipakai."
+        },
         "team": {
           "label": "Tim",
+          "help": "Pilih satu: Tim mana saja, Teroris, Counter-Teroris.",
           "choices": {
+            "any": "Tim mana saja",
             "t": "Teroris",
             "ct": "Counter-Teroris"
           }
@@ -16462,15 +16636,21 @@
       }
     },
     "fx~beam_ents": {
+      "title": "Sinar antar entity",
+      "help": "Sinar dari satu pemain atau entity ke yang lain, mengikuti keduanya saat bergerak, selama beberapa detik. Efek dilewati (dan debugger memberi tahu) kalau lebih dari 24 dalam satu frame server, jadi banyak sekaligus tidak bisa membanjiri game para pemain.",
+      "risk": "Tiap sinar adalah efek sementara di game setiap pemain, yang punya batas bersama; lebih dari 24 efek dalam satu frame server, sisanya dilewati.",
+      "example": "Saat round dimulai, “Sinar antar entity” berjalan.",
       "in": {
         "exec": {
           "help": "Menjalankan node ini."
         },
         "a": {
-          "label": "Dari"
+          "label": "Dari",
+          "help": "Dari: entity (benda di map). Butuh kabel."
         },
         "b": {
-          "label": "Ke"
+          "label": "Ke",
+          "help": "Ke: entity (benda di map). Butuh kabel."
         }
       },
       "out": {
@@ -16495,14 +16675,20 @@
           "help": "Angka dari 0.1 sampai 25."
         },
         "width": {
-          "label": "Lebar"
+          "label": "Lebar",
+          "help": "Angka dari 1 sampai 100."
         },
         "noise": {
+          "label": "Getaran",
           "help": "Angka dari 0 sampai 100."
         }
       }
     },
     "fx~icon_over": {
+      "title": "Ikon di atas pemain",
+      "help": "Sprite yang melayang di atas kepala pemain (bawaan game, seperti sprites/iplayervip.spr, atau buatanmu), selama beberapa detik atau sampai dihapus (0), dilihat oleh semua orang, satu tim, atau hanya “Penglihat”. Hapus mengambil ikon dari pemain itu.",
+      "more": "Ikon mengikuti kepala pemain di layar semua orang yang melihatnya. Dilihat satu tim berarti tim pada saat ikon ditampilkan. File sprite yang tidak ada di server dilewati (tidak ada yang tampil).",
+      "example": "Saat pemain spawn, “Ikon di atas pemain” berjalan.",
       "in": {
         "exec": {
           "help": "Menjalankan node ini."
@@ -16510,6 +16696,10 @@
         "player": {
           "label": "Pemain",
           "help": "Pemainnya. Butuh kabel."
+        },
+        "viewer": {
+          "label": "Penglihat",
+          "help": "Penglihat: pemain. Opsional."
         }
       },
       "out": {
@@ -16519,29 +16709,41 @@
       },
       "params": {
         "do": {
-          "label": "Aksi"
+          "label": "Aksi",
+          "help": "Pilih satu: Tampilkan, Hapus.",
+          "choices": {
+            "show": "Tampilkan",
+            "remove": "Hapus"
+          }
         },
         "sprite": {
           "label": "Sprite",
           "help": "Dipilih dari bagian-bagian milik mode ini."
         },
         "secs": {
+          "label": "Detik (0: sampai dihapus)",
           "help": "Angka dari 0 sampai 600."
         },
         "height": {
-          "label": "Tinggi di atasnya"
+          "label": "Tinggi di atasnya",
+          "help": "Angka dari 0 sampai 200."
         },
         "who": {
           "label": "Dilihat oleh",
+          "help": "Pilih satu: Semua, Teroris, Counter-Teroris, Hanya Penglihat.",
           "choices": {
             "all": "Semua",
             "t": "Teroris",
-            "ct": "Counter-Teroris"
+            "ct": "Counter-Teroris",
+            "player": "Hanya Penglihat"
           }
         }
       }
     },
     "fx~sprite_at": {
+      "title": "Sprite di",
+      "help": "Menampilkan sprite sekali di sebuah posisi atau entity (bawaan game atau buatanmu), dengan ukuran dan kecerahan tertentu.",
+      "example": "Saat round dimulai, “Sprite di” berjalan.",
       "in": {
         "exec": {
           "help": "Menjalankan node ini."
@@ -16570,11 +16772,15 @@
           "help": "Angka dari 0.1 sampai 25."
         },
         "bright": {
+          "label": "Kecerahan",
           "help": "Angka dari 0 sampai 255."
         }
       }
     },
     "fx~tracer": {
+      "title": "Tracer",
+      "help": "Garis tracer peluru dari satu posisi ke posisi lain.",
+      "example": "Saat round dimulai, “Tracer” berjalan.",
       "in": {
         "exec": {
           "help": "Menjalankan node ini."
@@ -16595,6 +16801,10 @@
       }
     },
     "hud~radar_blip": {
+      "title": "Titik radar",
+      "help": "Titik di radar pemain pada sebuah posisi atau entity (radar semua orang, satu tim, atau hanya “Penglihat”), atau menghapusnya. Titik sandera: empat slot, masing-masing satu titik (sandera asli di map sandera memakai titik yang sama dari game). Titik bom: satu, titik bom yang dijatuhkan (game memindahkannya saat bom asli dijatuhkan atau diambil).",
+      "more": "Radar hanya muat beberapa titik: empat titik sandera (slot 1 sampai 4) dan satu titik bom yang dijatuhkan. Di map sandera, sandera asli memakai jenis titik yang sama. Game menggambar ulang titik bom saat bom asli dijatuhkan atau diambil.",
+      "example": "Saat round dimulai, “Titik radar” berjalan.",
       "in": {
         "exec": {
           "help": "Menjalankan node ini."
@@ -16606,6 +16816,10 @@
         "pos": {
           "label": "Posisi",
           "help": "Posisinya. Opsional."
+        },
+        "viewer": {
+          "label": "Penglihat",
+          "help": "Penglihat: pemain. Opsional."
         }
       },
       "out": {
@@ -16615,22 +16829,49 @@
       },
       "params": {
         "do": {
-          "label": "Aksi"
+          "label": "Aksi",
+          "help": "Pilih satu: Tampilkan, Hapus.",
+          "choices": {
+            "show": "Tampilkan",
+            "clear": "Hapus"
+          }
+        },
+        "kind": {
+          "label": "Titik",
+          "help": "Pilih satu: Titik sandera, Titik bom.",
+          "choices": {
+            "hostage": "Titik sandera",
+            "bomb": "Titik bom"
+          }
+        },
+        "slot": {
+          "label": "Slot (titik sandera)",
+          "help": "Pilih satu: 1, 2, 3, 4."
         },
         "who": {
           "label": "Dilihat oleh",
+          "help": "Pilih satu: Semua, Teroris, Counter-Teroris, Hanya Penglihat.",
           "choices": {
             "all": "Semua",
             "t": "Teroris",
-            "ct": "Counter-Teroris"
+            "ct": "Counter-Teroris",
+            "player": "Hanya Penglihat"
           }
         }
       }
     },
     "hud~team_score": {
+      "title": "Tampilkan skor tim",
+      "help": "Menampilkan skor sebuah tim di papan skor semua orang (hanya angkanya: hitungan round menang milik game tidak berubah dan tampil lagi saat round berikutnya berakhir).",
+      "more": "Hanya angka yang ditampilkan: game tetap menyimpan hitungan round menangnya sendiri dan menampilkannya lagi di akhir round berikutnya.",
+      "example": "Saat round dimulai, “Tampilkan skor tim” berjalan.",
       "in": {
         "exec": {
           "help": "Menjalankan node ini."
+        },
+        "score": {
+          "label": "Skor",
+          "help": "Skor: angka. Kosongkan untuk memakai setting node."
         }
       },
       "out": {
@@ -16646,10 +16887,18 @@
             "t": "Teroris",
             "ct": "Counter-Teroris"
           }
+        },
+        "score": {
+          "label": "Skor",
+          "help": "Angka dari 0 sampai 32767. Kalau ada kabel di pin dengan nama yang sama, kabel itu yang dipakai."
         }
       }
     },
     "world~weather": {
+      "title": "Atur cuaca",
+      "help": "Hujan, salju, atau cuaca cerah untuk semua orang atau satu pemain, bertahan walau respawn (Counter-Strike 1.6 dan Condition Zero menggambarnya; seberapa banyak tergantung setting pemain).",
+      "more": "Pemain yang mematikan efek cuaca di opsinya tidak melihat apa-apa; ini hanya tampilan (tanpa suara, tanpa perlambatan).",
+      "example": "Saat round dimulai, “Atur cuaca” berjalan.",
       "in": {
         "exec": {
           "help": "Menjalankan node ini."
@@ -16663,9 +16912,25 @@
         "then": {
           "help": "Lanjut setelah selesai."
         }
+      },
+      "params": {
+        "kind": {
+          "label": "Cuaca",
+          "help": "Pilih satu: Cerah, Hujan, Salju.",
+          "choices": {
+            "none": "Cerah",
+            "rain": "Hujan",
+            "snow": "Salju"
+          }
+        }
       }
     },
     "world~fog": {
+      "title": "Atur kabut",
+      "help": "Kabut dengan warna dan ketebalan tertentu untuk semua orang atau satu pemain (ketebalan 0: tanpa kabut), bertahan walau respawn. Tergantung renderer pemain: OpenGL menggambarnya, mode software tidak.",
+      "more": "OpenGL menggambar kabut; renderer software tidak. Ketebalan 0.001 sampai 0.005 adalah kabut tipis; 0.02 ke atas menyembunyikan benda yang tidak terlalu jauh.",
+      "risk": "Kabut tebal menyembunyikan pemain dari manusia, tapi tidak dari bot.",
+      "example": "Saat round dimulai, “Atur kabut” berjalan.",
       "in": {
         "exec": {
           "help": "Menjalankan node ini."
@@ -16692,13 +16957,24 @@
         "b": {
           "label": "Biru",
           "help": "Angka dari 0 sampai 255."
+        },
+        "density": {
+          "label": "Ketebalan",
+          "help": "Angka dari 0 sampai 0.05."
         }
       }
     },
     "fx~dlight": {
+      "title": "Cahaya dinamis",
+      "help": "Cahaya yang menerangi sekitarnya sesaat: di sebuah posisi, atau mengikuti entity (pemain, proyektil) selama detik yang ditentukan. “Pudar” meredupkannya seiring waktu (unit per detik; 0 tetap terang sampai akhir). Pemain melihatnya di game mereka sendiri.",
+      "example": "Saat round dimulai, “Cahaya dinamis” berjalan.",
       "in": {
         "exec": {
           "help": "Menjalankan node ini."
+        },
+        "follow": {
+          "label": "Ikuti (opsional)",
+          "help": "Ikuti (opsional): entity (benda di map). Opsional."
         },
         "pos": {
           "label": "Di posisi",
@@ -16709,7 +16985,12 @@
           "help": "Radius: angka. Kosongkan untuk memakai setting node."
         },
         "life": {
+          "label": "Detik",
           "help": "Detik: angka. Kosongkan untuk memakai setting node."
+        },
+        "decay": {
+          "label": "Pudar (unit per detik)",
+          "help": "Pudar (unit per detik): angka. Kosongkan untuk memakai setting node."
         }
       },
       "out": {
@@ -16731,14 +17012,38 @@
           "help": "Angka dari 0 sampai 255."
         },
         "radius": {
-          "label": "Radius"
+          "label": "Radius",
+          "help": "Angka dari 10 sampai 2550. Kalau ada kabel di pin dengan nama yang sama, kabel itu yang dipakai."
+        },
+        "life": {
+          "label": "Detik",
+          "help": "Angka dari 0.1 sampai 25. Kalau ada kabel di pin dengan nama yang sama, kabel itu yang dipakai."
+        },
+        "decay": {
+          "label": "Pudar (unit per detik)",
+          "help": "Angka dari 0 sampai 2550. Kalau ada kabel di pin dengan nama yang sama, kabel itu yang dipakai."
         }
       }
     },
     "fx~decal": {
+      "title": "Pasang decal",
+      "help": "Memasang decal (bekas terbakar, darah, lubang peluru...) di permukaan terdekat dari sebuah posisi: mencari ke enam arah dari titik itu dalam “Jangkauan” dan mewarnai dinding, lantai, atau langit-langit terdekat, atau pintu yang terkena. Decal bawaan game; memudar seperti decal biasa.",
+      "example": "Saat round dimulai, “Pasang decal” berjalan.",
       "in": {
         "exec": {
           "help": "Menjalankan node ini."
+        },
+        "pos": {
+          "label": "Dekat posisi",
+          "help": "Dekat posisi: posisi atau arah (X, Y, Z). Butuh kabel."
+        },
+        "reach": {
+          "label": "Jangkauan",
+          "help": "Jangkauan: angka. Kosongkan untuk memakai setting node."
+        },
+        "decal": {
+          "label": "Decal",
+          "help": "Decal-nya. Kosongkan untuk memakai setting node."
         }
       },
       "out": {
@@ -16748,13 +17053,29 @@
       },
       "params": {
         "decal": {
+          "label": "Decal",
+          "help": "Pilih satu: Lubang peluru, Lubang peluru besar, Bekas terbakar, Bekas terbakar kecil, Darah, Darah kuning, Kaca pecah, Lambda. Kalau ada kabel di pin dengan nama yang sama, kabel itu yang dipakai.",
           "choices": {
-            "blood": "Darah"
+            "shot": "Lubang peluru",
+            "bigshot": "Lubang peluru besar",
+            "scorch": "Bekas terbakar",
+            "smscorch": "Bekas terbakar kecil",
+            "blood": "Darah",
+            "yblood": "Darah kuning",
+            "break": "Kaca pecah",
+            "lambda": "Lambda"
           }
+        },
+        "reach": {
+          "label": "Jangkauan",
+          "help": "Angka dari 8 sampai 512. Kalau ada kabel di pin dengan nama yang sama, kabel itu yang dipakai."
         }
       }
     },
     "fx~gibs": {
+      "title": "Pecah jadi serpihan",
+      "help": "Serpihan beterbangan dari sebuah posisi atau tengah entity, seperti saat sesuatu pecah: kayu, kaca, logam, batu, daging, atau bagian dari model buatanmu (“Model kustom”). “Suara material” adalah suara yang mereka buat. “Ukuran” adalah seberapa besar ruang asal serpihan beterbangan.",
+      "example": "Saat round dimulai, “Pecah jadi serpihan” berjalan.",
       "in": {
         "exec": {
           "help": "Menjalankan node ini."
@@ -16767,16 +17088,25 @@
           "label": "Di posisi",
           "help": "Di posisi: posisi atau arah (X, Y, Z). Opsional."
         },
+        "count": {
+          "label": "Serpihan",
+          "help": "Serpihan: angka. Kosongkan untuk memakai setting node."
+        },
         "speed": {
           "label": "Kecepatan",
           "help": "Kecepatan: angka. Kosongkan untuk memakai setting node."
         },
         "life": {
+          "label": "Detik",
           "help": "Detik: angka. Kosongkan untuk memakai setting node."
         },
         "size": {
           "label": "Ukuran",
           "help": "Ukuran: angka. Kosongkan untuk memakai setting node."
+        },
+        "custom": {
+          "label": "Model kustom (kosong: yang di atas)",
+          "help": "Model kustom (kosong: yang di atas): file model (.mdl). Kosongkan untuk memakai setting node."
         }
       },
       "out": {
@@ -16786,20 +17116,57 @@
       },
       "params": {
         "model": {
-          "label": "Model"
+          "label": "Model",
+          "help": "Pilih satu: Papan kayu, Pecahan kaca, Pelat logam, Bongkahan beton, Ubin plafon, Komponen komputer, Batu, Daging.",
+          "choices": {
+            "wood": "Papan kayu",
+            "glass": "Pecahan kaca",
+            "metal": "Pelat logam",
+            "cinder": "Bongkahan beton",
+            "ceiling": "Ubin plafon",
+            "computer": "Komponen komputer",
+            "rock": "Batu",
+            "flesh": "Daging"
+          }
         },
         "custom": {
+          "label": "Model kustom (kosong: yang di atas)",
           "help": "Dipilih dari bagian-bagian milik mode ini. Kalau ada kabel di pin dengan nama yang sama, kabel itu yang dipakai."
         },
+        "material": {
+          "label": "Suara material",
+          "help": "Pilih satu: Tidak ada, Kaca, Logam, Daging, Kayu, Beton.",
+          "choices": {
+            "none": "Tidak ada",
+            "glass": "Kaca",
+            "metal": "Logam",
+            "flesh": "Daging",
+            "wood": "Kayu",
+            "concrete": "Beton"
+          }
+        },
+        "count": {
+          "label": "Serpihan",
+          "help": "Angka dari 1 sampai 255. Kalau ada kabel di pin dengan nama yang sama, kabel itu yang dipakai."
+        },
         "speed": {
-          "label": "Kecepatan"
+          "label": "Kecepatan",
+          "help": "Angka dari 0 sampai 2000. Kalau ada kabel di pin dengan nama yang sama, kabel itu yang dipakai."
+        },
+        "life": {
+          "label": "Detik",
+          "help": "Angka dari 0.1 sampai 25. Kalau ada kabel di pin dengan nama yang sama, kabel itu yang dipakai."
         },
         "size": {
-          "label": "Ukuran"
+          "label": "Ukuran",
+          "help": "Angka dari 1 sampai 512. Kalau ada kabel di pin dengan nama yang sama, kabel itu yang dipakai."
         }
       }
     },
     "fx~ring": {
+      "title": "Cincin sinar",
+      "help": "Cincin yang membesar dari sebuah titik, seperti gelombang kejut: radius, warna, berapa lama, dan seberapa tebal.",
+      "example": "Saat round dimulai, “Cincin sinar” berjalan.",
       "in": {
         "exec": {
           "help": "Menjalankan node ini."
@@ -16817,10 +17184,12 @@
           "help": "Radius: angka. Kosongkan untuk memakai setting node."
         },
         "life": {
+          "label": "Detik",
           "help": "Detik: angka. Kosongkan untuk memakai setting node."
         },
         "width": {
-          "label": "Lebar"
+          "label": "Lebar",
+          "help": "Lebar: angka. Kosongkan untuk memakai setting node."
         }
       },
       "out": {
@@ -16842,14 +17211,23 @@
           "help": "Angka dari 0 sampai 255."
         },
         "radius": {
-          "label": "Radius"
+          "label": "Radius",
+          "help": "Angka dari 8 sampai 4096. Kalau ada kabel di pin dengan nama yang sama, kabel itu yang dipakai."
+        },
+        "life": {
+          "label": "Detik",
+          "help": "Angka dari 0.1 sampai 25. Kalau ada kabel di pin dengan nama yang sama, kabel itu yang dipakai."
         },
         "width": {
-          "label": "Lebar"
+          "label": "Lebar",
+          "help": "Angka dari 1 sampai 255. Kalau ada kabel di pin dengan nama yang sama, kabel itu yang dipakai."
         }
       }
     },
     "snd~play_2d": {
+      "title": "Putar suara 2D",
+      "help": "Suara yang terdengar apa adanya, tidak dari suatu tempat: oleh satu pemain, satu tim, atau semua orang. Suara apa saja: bawaan game atau milikmu. Volume 0 sampai 1, nada 50 sampai 255 (100 normal). Pakai file .wav mono: file stereo terdengar di dalam kepala pemain, bukan dari tempat suara diputar. Suara buatanmu (sound/custom/...wav) dimuat bersama map dan ikut bersama mode saat kamu memublikasikannya.",
+      "example": "Saat round dimulai, “Putar suara 2D” berjalan.",
       "in": {
         "exec": {
           "help": "Menjalankan node ini."
@@ -16859,7 +17237,12 @@
           "help": "Pemainnya. Opsional."
         },
         "volume": {
-          "label": "Volume"
+          "label": "Volume",
+          "help": "Volume: angka. Kosongkan untuk memakai setting node."
+        },
+        "pitch": {
+          "label": "Nada",
+          "help": "Nada: angka. Kosongkan untuk memakai setting node."
         },
         "sound": {
           "label": "Suara",
@@ -16873,8 +17256,11 @@
       },
       "params": {
         "who": {
+          "label": "Siapa yang mendengar",
+          "help": "Pilih satu: Semua, Pemain itu, Teroris, Counter-Teroris.",
           "choices": {
             "all": "Semua",
+            "player": "Pemain itu",
             "t": "Teroris",
             "ct": "Counter-Teroris"
           }
@@ -16884,11 +17270,19 @@
           "help": "Dipilih dari bagian-bagian milik mode ini. Kalau ada kabel di pin dengan nama yang sama, kabel itu yang dipakai."
         },
         "volume": {
-          "label": "Volume"
+          "label": "Volume",
+          "help": "Angka dari 0 sampai 1. Kalau ada kabel di pin dengan nama yang sama, kabel itu yang dipakai."
+        },
+        "pitch": {
+          "label": "Nada",
+          "help": "Angka dari 50 sampai 255. Kalau ada kabel di pin dengan nama yang sama, kabel itu yang dipakai."
         }
       }
     },
     "snd~play_at": {
+      "title": "Putar suara di lokasi",
+      "help": "Suara dari sebuah tempat (posisi, atau di mana entity berada sekarang), terdengar lebih keras di dekatnya. “Terdengar” adalah seberapa jauh suaranya sampai. Volume 0 sampai 1, nada 50 sampai 255 (100 normal). Pakai file .wav mono: file stereo terdengar di dalam kepala pemain, bukan dari tempat suara diputar. Suara buatanmu (sound/custom/...wav) dimuat bersama map dan ikut bersama mode saat kamu memublikasikannya.",
+      "example": "Saat round dimulai, “Putar suara di lokasi” berjalan.",
       "in": {
         "exec": {
           "help": "Menjalankan node ini."
@@ -16902,7 +17296,12 @@
           "help": "Di posisi: posisi atau arah (X, Y, Z). Opsional."
         },
         "volume": {
-          "label": "Volume"
+          "label": "Volume",
+          "help": "Volume: angka. Kosongkan untuk memakai setting node."
+        },
+        "pitch": {
+          "label": "Nada",
+          "help": "Nada: angka. Kosongkan untuk memakai setting node."
         },
         "sound": {
           "label": "Suara",
@@ -16920,22 +17319,44 @@
           "help": "Dipilih dari bagian-bagian milik mode ini. Kalau ada kabel di pin dengan nama yang sama, kabel itu yang dipakai."
         },
         "volume": {
-          "label": "Volume"
+          "label": "Volume",
+          "help": "Angka dari 0 sampai 1. Kalau ada kabel di pin dengan nama yang sama, kabel itu yang dipakai."
+        },
+        "pitch": {
+          "label": "Nada",
+          "help": "Angka dari 50 sampai 255. Kalau ada kabel di pin dengan nama yang sama, kabel itu yang dipakai."
         },
         "falloff": {
+          "label": "Terdengar",
+          "help": "Pilih satu: Di mana-mana, Jauh (besar), Normal, Dekat (kecil).",
           "choices": {
-            "normal": "Normal"
+            "everywhere": "Di mana-mana",
+            "large": "Jauh (besar)",
+            "normal": "Normal",
+            "small": "Dekat (kecil)"
           }
         }
       }
     },
     "snd~play_on": {
+      "title": "Putar suara di entity",
+      "help": "Suara yang datang dari entity atau pemain dan ikut bergerak bersamanya, di sebuah channel (suara baru di channel yang sama menggantikan yang terakhir). Volume 0 sampai 1, nada 50 sampai 255 (100 normal). Pakai file .wav mono: file stereo terdengar di dalam kepala pemain, bukan dari tempat suara diputar. Suara buatanmu (sound/custom/...wav) dimuat bersama map dan ikut bersama mode saat kamu memublikasikannya.",
+      "example": "Saat round dimulai, “Putar suara di entity” berjalan.",
       "in": {
         "exec": {
           "help": "Menjalankan node ini."
         },
+        "ent": {
+          "label": "Entity atau pemain",
+          "help": "Entity atau pemain: entity (benda di map). Butuh kabel."
+        },
         "volume": {
-          "label": "Volume"
+          "label": "Volume",
+          "help": "Volume: angka. Kosongkan untuk memakai setting node."
+        },
+        "pitch": {
+          "label": "Nada",
+          "help": "Nada: angka. Kosongkan untuk memakai setting node."
         },
         "sound": {
           "label": "Suara",
@@ -16952,27 +17373,66 @@
           "label": "Suara",
           "help": "Dipilih dari bagian-bagian milik mode ini. Kalau ada kabel di pin dengan nama yang sama, kabel itu yang dipakai."
         },
+        "channel": {
+          "label": "Channel",
+          "help": "Pilih satu: Channel kosong mana saja, Senjata, Suara, Item, Badan, Stream, Statis.",
+          "choices": {
+            "auto": "Channel kosong mana saja",
+            "weapon": "Senjata",
+            "voice": "Suara",
+            "item": "Item",
+            "body": "Badan",
+            "stream": "Stream",
+            "static": "Statis"
+          }
+        },
         "volume": {
-          "label": "Volume"
+          "label": "Volume",
+          "help": "Angka dari 0 sampai 1. Kalau ada kabel di pin dengan nama yang sama, kabel itu yang dipakai."
+        },
+        "pitch": {
+          "label": "Nada",
+          "help": "Angka dari 50 sampai 255. Kalau ada kabel di pin dengan nama yang sama, kabel itu yang dipakai."
         },
         "falloff": {
+          "label": "Terdengar",
+          "help": "Pilih satu: Di mana-mana, Jauh (besar), Normal, Dekat (kecil).",
           "choices": {
-            "normal": "Normal"
+            "everywhere": "Di mana-mana",
+            "large": "Jauh (besar)",
+            "normal": "Normal",
+            "small": "Dekat (kecil)"
           }
         }
       }
     },
     "snd~loop": {
+      "title": "Suara berulang",
+      "help": "Suara yang terus diputar di sebuah titik, atau menempel di entity, sampai “Stop suara” mendapat “Handle”-nya (atau round berakhir bersama entity-nya). File .wav dengan titik loop berulang sendiri; untuk yang tidak punya, atur “Putar lagi tiap (detik)”. Berapa yang diputar sekaligus adalah setting mode (Batas: “Suara berulang sekaligus”, mulai dari 16). Pakai file .wav mono: file stereo terdengar di dalam kepala pemain, bukan dari tempat suara diputar. Suara buatanmu (sound/custom/...wav) dimuat bersama map dan ikut bersama mode saat kamu memublikasikannya.",
+      "example": "Saat round dimulai, “Suara berulang” berjalan.",
       "in": {
         "exec": {
           "help": "Menjalankan node ini."
+        },
+        "on": {
+          "label": "Di entity",
+          "help": "Di entity: entity (benda di map). Opsional."
         },
         "pos": {
           "label": "Di posisi",
           "help": "Di posisi: posisi atau arah (X, Y, Z). Opsional."
         },
         "volume": {
-          "label": "Volume"
+          "label": "Volume",
+          "help": "Volume: angka. Kosongkan untuk memakai setting node."
+        },
+        "pitch": {
+          "label": "Nada",
+          "help": "Nada: angka. Kosongkan untuk memakai setting node."
+        },
+        "every": {
+          "label": "Putar lagi tiap (detik)",
+          "help": "Putar lagi tiap (detik): angka. Kosongkan untuk memakai setting node."
         },
         "sound": {
           "label": "Suara",
@@ -16982,6 +17442,10 @@
       "out": {
         "then": {
           "help": "Lanjut setelah selesai."
+        },
+        "out": {
+          "label": "Handle",
+          "help": "Handle: suara berulang (handle suara berulang, untuk menghentikannya nanti)."
         }
       },
       "params": {
@@ -16990,19 +17454,40 @@
           "help": "Dipilih dari bagian-bagian milik mode ini. Kalau ada kabel di pin dengan nama yang sama, kabel itu yang dipakai."
         },
         "volume": {
-          "label": "Volume"
+          "label": "Volume",
+          "help": "Angka dari 0 sampai 1. Kalau ada kabel di pin dengan nama yang sama, kabel itu yang dipakai."
+        },
+        "pitch": {
+          "label": "Nada",
+          "help": "Angka dari 50 sampai 255. Kalau ada kabel di pin dengan nama yang sama, kabel itu yang dipakai."
         },
         "falloff": {
+          "label": "Terdengar",
+          "help": "Pilih satu: Di mana-mana, Jauh (besar), Normal, Dekat (kecil).",
           "choices": {
-            "normal": "Normal"
+            "everywhere": "Di mana-mana",
+            "large": "Jauh (besar)",
+            "normal": "Normal",
+            "small": "Dekat (kecil)"
           }
+        },
+        "every": {
+          "label": "Putar lagi tiap (detik; 0: berulang sendiri)",
+          "help": "Angka dari 0 sampai 600. Kalau ada kabel di pin dengan nama yang sama, kabel itu yang dipakai."
         }
       }
     },
     "snd~stop": {
+      "title": "Stop suara",
+      "help": "Menghentikan “Suara berulang” (lewat “Handle”-nya), apa pun yang diputar di channel sebuah entity, atau semua suara yang sedang didengar seorang pemain.",
+      "example": "Saat round dimulai, “Stop suara” berjalan.",
       "in": {
         "exec": {
           "help": "Menjalankan node ini."
+        },
+        "loop": {
+          "label": "Handle loop",
+          "help": "Handle loop: entity (benda di map). Opsional."
         },
         "ent": {
           "label": "Entity",
@@ -17017,9 +17502,36 @@
         "then": {
           "help": "Lanjut setelah selesai."
         }
+      },
+      "params": {
+        "what": {
+          "label": "Hentikan",
+          "help": "Pilih satu: Suara berulang (Handle), Channel sebuah entity, Semua yang didengar pemain.",
+          "choices": {
+            "loop": "Suara berulang (Handle)",
+            "entity": "Channel sebuah entity",
+            "player": "Semua yang didengar pemain"
+          }
+        },
+        "channel": {
+          "label": "Channel",
+          "help": "Pilih satu: Channel kosong mana saja, Senjata, Suara, Item, Badan, Stream, Statis.",
+          "choices": {
+            "auto": "Channel kosong mana saja",
+            "weapon": "Senjata",
+            "voice": "Suara",
+            "item": "Item",
+            "body": "Badan",
+            "stream": "Stream",
+            "static": "Statis"
+          }
+        }
       }
     },
     "ent~spawn_entity": {
+      "title": "Spawn entity",
+      "help": "Membuat salah satu entity game dengan key milikmu (pasangan key=value seperti di map, dengan | di antaranya: model=sprites/glow01.spr|rendercolor=255 0 0|targetname=door_fx). Hanya kelas yang aman dibuat selama game berjalan yang ada di daftar: efek, suara, penanda, relay, pickup. Tidak pernah pemain, worldspawn, kontrol server game_*, atau apa pun yang menjalankan perintah. File yang disebut key-nya dimuat bersama map; kalau ada yang tidak ada di server, dilewati, tidak pernah crash. Posisi: “Di entity” (di tempat entity itu, digeser oleh “Offset lokal” menurut arah depan, kanan, dan atas entity itu sendiri; menghadap searah entity itu kalau “Ikuti arah hadap entity” aktif, diputar oleh “Offset rotasi”) atau “Di posisi”. “Rotasi (pitch, yaw, roll)” langsung menentukan arah hadap; “Kecepatan” membuatnya langsung bergerak (benda yang diam lalu jatuh dan meluncur); “Skala” mengatur ukuran model dan sprite. Kalau tempatnya terhalang (Spawn Collision Handling di Unreal): “Selalu spawn, abaikan tabrakan” (Always Spawn di Unreal: bisa nyangkut); “Coba tempat terdekat, tapi tetap spawn” (Adjust If Possible But Always Spawn); “Coba tempat terdekat, jangan spawn kalau masih terhalang” (Adjust If Possible But Don't Spawn If Colliding); “Jangan spawn kalau terhalang” (Do Not Spawn); atau “Coba lagi tiap N detik, sampai M percobaan” (0: sampai tempatnya kosong). Terdekat artinya dalam “Jarak maks untuk tempat terdekat”; “Dipindah” memberi tahu kalau posisinya digeser. Output: “Lalu” langsung lanjut; “Muncul” begitu bendanya ada, “Gagal” begitu node ini menyerah (dengan coba lagi, keduanya bisa datang belakangan); “Entity”, “Berhasil”, “Dipindah”, dan “Alasan gagal” (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) bisa kamu pakai untuk rencana cadangan, misalnya tempat lain. Tabrakan (kelas model: cycler_sprite, cycler): “Sesuai kelasnya”, “Tidak ada (bisa ditembus)”, “Kotak, hanya pemain”, atau “Kotak, pemain dan peluru”: kotak seukuran model itu sendiri. Saat game berjalan, kedua jenis kotak juga menahan peluru (engine tidak punya solid khusus pemain untuk entity; di editor map, “hanya pemain” adalah brush CLIP yang tak terlihat).",
+      "example": "Saat round dimulai, “Spawn entity” berjalan dan hasilnya ditampilkan.",
       "in": {
         "exec": {
           "help": "Menjalankan node ini."
@@ -17083,7 +17595,37 @@
         }
       },
       "params": {
+        "class": {
+          "label": "Kelas",
+          "help": "Pilih satu: Sprite (env_sprite: model=sprites/...spr), Glow (env_glow: model=sprites/...spr), Sprite atau model beranimasi (cycler_sprite: model=...), Percikan api (env_spark), Ledakan (env_explosion: iMagnitude=100), Guncang layar (env_shake), Warnai layar (env_fade), Pengubah render (env_render), Semprotan darah (env_blood), Corong partikel (env_funnel), Mesin kaleng soda (env_beverage), Penembak model (env_shooter: shootmodel=models/...mdl), dan 11 lainnya.",
+          "choices": {
+            "env_sprite": "Sprite (env_sprite: model=sprites/...spr)",
+            "env_glow": "Glow (env_glow: model=sprites/...spr)",
+            "cycler_sprite": "Sprite atau model beranimasi (cycler_sprite: model=...)",
+            "env_spark": "Percikan api (env_spark)",
+            "env_explosion": "Ledakan (env_explosion: iMagnitude=100)",
+            "env_shake": "Guncang layar (env_shake)",
+            "env_fade": "Warnai layar (env_fade)",
+            "env_render": "Pengubah render (env_render)",
+            "env_blood": "Semprotan darah (env_blood)",
+            "env_funnel": "Corong partikel (env_funnel)",
+            "env_beverage": "Mesin kaleng soda (env_beverage)",
+            "env_shooter": "Penembak model (env_shooter: shootmodel=models/...mdl)",
+            "gibshooter": "Penembak serpihan (gibshooter)",
+            "env_beam": "Sinar (env_beam: texture=sprites/laserbeam.spr)",
+            "env_laser": "Laser (env_laser: texture=sprites/laserbeam.spr)",
+            "ambient_generic": "Suara (ambient_generic: message=ambience/x.wav)",
+            "info_target": "Titik target (info_target)",
+            "path_corner": "Titik jalur (path_corner)",
+            "trigger_relay": "Relay (trigger_relay)",
+            "multi_manager": "Multi manager (multi_manager)",
+            "armoury_entity": "Senjata di tanah (armoury_entity: item=0..29)",
+            "item_healthkit": "Kotak P3K (item_healthkit)",
+            "item_battery": "Baterai (item_battery)"
+          }
+        },
         "keys": {
+          "label": "Key (key=value, | di antaranya)",
           "help": "Dipilih dari bagian-bagian milik mode ini."
         },
         "copy_rot": {
@@ -17119,7 +17661,9 @@
         },
         "collision": {
           "label": "Tabrakan",
+          "help": "Pilih satu: Sesuai kelasnya, Tidak ada (bisa ditembus), Kotak, hanya pemain, Kotak, pemain dan peluru.",
           "choices": {
+            "class": "Sesuai kelasnya",
             "none": "Tidak ada (bisa ditembus)",
             "box": "Kotak, hanya pemain",
             "box_bullets": "Kotak, pemain dan peluru"
@@ -17128,6 +17672,9 @@
       }
     },
     "ent~spawn_weapon": {
+      "title": "Spawn senjata di tanah",
+      "help": "Senjata atau item tergeletak di tanah, diambil seperti milik map: senjata Counter-Strike apa pun, granat, armor, atau shield (shield dan senjata setelah M249 di daftar butuh game DLL Loner-Strike). Amunisi cadangan ikut diberikan saat diambil (-1: bawaan game). “Kembali setelah” memunculkannya lagi sekian detik setelah diambil (0: di round berikutnya, seperti game biasanya). Posisi: “Di entity” (di tempat entity itu, digeser oleh “Offset lokal” menurut arah depan, kanan, dan atas entity itu sendiri; menghadap searah entity itu kalau “Ikuti arah hadap entity” aktif, diputar oleh “Offset rotasi”) atau “Di posisi”. “Rotasi (pitch, yaw, roll)” langsung menentukan arah hadap; “Kecepatan” membuatnya langsung bergerak (benda yang diam lalu jatuh dan meluncur); “Skala” mengatur ukuran model dan sprite. Kalau tempatnya terhalang (Spawn Collision Handling di Unreal): “Selalu spawn, abaikan tabrakan” (Always Spawn di Unreal: bisa nyangkut); “Coba tempat terdekat, tapi tetap spawn” (Adjust If Possible But Always Spawn); “Coba tempat terdekat, jangan spawn kalau masih terhalang” (Adjust If Possible But Don't Spawn If Colliding); “Jangan spawn kalau terhalang” (Do Not Spawn); atau “Coba lagi tiap N detik, sampai M percobaan” (0: sampai tempatnya kosong). Terdekat artinya dalam “Jarak maks untuk tempat terdekat”; “Dipindah” memberi tahu kalau posisinya digeser. Output: “Lalu” langsung lanjut; “Muncul” begitu bendanya ada, “Gagal” begitu node ini menyerah (dengan coba lagi, keduanya bisa datang belakangan); “Entity”, “Berhasil”, “Dipindah”, dan “Alasan gagal” (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) bisa kamu pakai untuk rencana cadangan, misalnya tempat lain.",
+      "example": "Saat round dimulai, “Spawn senjata di tanah” berjalan dan hasilnya ditampilkan.",
       "in": {
         "exec": {
           "help": "Menjalankan node ini."
@@ -17159,6 +17706,14 @@
         "scale": {
           "label": "Skala",
           "help": "Skala: angka. Kosongkan untuk memakai setting node."
+        },
+        "ammo": {
+          "label": "Amunisi cadangan",
+          "help": "Amunisi cadangan: angka. Kosongkan untuk memakai setting node."
+        },
+        "respawn": {
+          "label": "Kembali setelah (detik)",
+          "help": "Kembali setelah (detik): angka. Kosongkan untuk memakai setting node."
         }
       },
       "out": {
@@ -17192,6 +17747,8 @@
       },
       "params": {
         "item": {
+          "label": "Senjata atau item",
+          "help": "Pilih satu: MP5, TMP, P90, MAC-10, AK-47, SG 552, M4A1, AUG, Scout, G3SG1, AWP, Shotgun M3, dan 18 lainnya.",
           "choices": {
             "mp5navy": "MP5",
             "tmp": "TMP",
@@ -17202,15 +17759,19 @@
             "m4a1": "M4A1",
             "aug": "AUG",
             "scout": "Scout",
+            "g3sg1": "G3SG1",
             "awp": "AWP",
             "m3": "Shotgun M3",
             "xm1014": "Shotgun XM1014",
             "m249": "M249",
             "flashbang": "Flashbang",
             "hegrenade": "Granat HE",
+            "kevlar": "Armor",
             "assault": "Armor dan helm",
             "smokegrenade": "Granat smoke",
+            "shield": "Tactical shield",
             "famas": "FAMAS",
+            "sg550": "SG 550",
             "galil": "Galil",
             "ump45": "UMP 45",
             "glock18": "Glock",
@@ -17220,6 +17781,14 @@
             "p228": "P228",
             "deagle": "Desert Eagle"
           }
+        },
+        "ammo": {
+          "label": "Amunisi cadangan (-1: bawaan game)",
+          "help": "Angka dari -1 sampai 1000. Kalau ada kabel di pin dengan nama yang sama, kabel itu yang dipakai."
+        },
+        "respawn": {
+          "label": "Kembali setelah (detik; 0: round berikutnya)",
+          "help": "Angka dari 0 sampai 600. Kalau ada kabel di pin dengan nama yang sama, kabel itu yang dipakai."
         },
         "copy_rot": {
           "label": "Ikuti arah hadap entity",
@@ -17255,7 +17824,17 @@
       }
     },
     "spatial~players_in_radius": {
+      "title": "Pemain dalam radius",
+      "help": "Semua pemain dalam “Radius” dari sebuah titik atau entity, sebagai array (entity yang dikabelkan tidak ikut dihitung).",
       "in": {
+        "pos": {
+          "label": "Sekitar titik",
+          "help": "Sekitar titik: posisi atau arah (X, Y, Z). Opsional."
+        },
+        "to": {
+          "label": "Sekitar entity",
+          "help": "Sekitar entity: entity (benda di map)."
+        },
         "radius": {
           "label": "Radius",
           "help": "Radius: angka. Kosongkan untuk memakai setting node."
@@ -17269,14 +17848,18 @@
       },
       "params": {
         "radius": {
-          "label": "Radius"
+          "label": "Radius",
+          "help": "Angka dari 1 sampai 8192. Kalau ada kabel di pin dengan nama yang sama, kabel itu yang dipakai."
         },
         "alive": {
+          "label": "Hanya yang hidup",
           "help": "Aktif atau nonaktif."
         },
         "team": {
           "label": "Tim",
+          "help": "Pilih satu: Tim mana saja, Teroris, Counter-Teroris.",
           "choices": {
+            "any": "Tim mana saja",
             "t": "Teroris",
             "ct": "Counter-Teroris"
           }
@@ -17284,30 +17867,70 @@
       }
     },
     "spatial~nearest_player": {
+      "title": "Pemain terdekat",
+      "help": "Pemain yang paling dekat ke sebuah titik atau entity (bukan entity itu sendiri), dalam “Jarak maks”; kosong kalau tidak ada.",
+      "example": "Saat round dimulai, “Pemain terdekat” dibaca dan ditampilkan di konsol server.",
+      "in": {
+        "pos": {
+          "label": "Sekitar titik",
+          "help": "Sekitar titik: posisi atau arah (X, Y, Z). Opsional."
+        },
+        "to": {
+          "label": "Sekitar entity",
+          "help": "Sekitar entity: entity (benda di map)."
+        }
+      },
       "out": {
         "out": {
           "label": "Pemain",
           "help": "Pemainnya."
         },
         "dist": {
+          "label": "Jarak",
           "help": "Jarak: angka."
         }
       },
       "params": {
+        "max": {
+          "label": "Jarak maks",
+          "help": "Angka dari 1 sampai 16384."
+        },
         "alive": {
+          "label": "Hanya yang hidup",
           "help": "Aktif atau nonaktif."
         },
         "team": {
           "label": "Tim",
+          "help": "Pilih satu: Tim mana saja, Teroris, Counter-Teroris.",
           "choices": {
+            "any": "Tim mana saja",
             "t": "Teroris",
             "ct": "Counter-Teroris"
+          }
+        },
+        "bots": {
+          "label": "Siapa",
+          "help": "Pilih satu: Bot dan manusia, Hanya manusia, Hanya bot.",
+          "choices": {
+            "all": "Bot dan manusia",
+            "humans": "Hanya manusia",
+            "bots": "Hanya bot"
           }
         }
       }
     },
     "spatial~entities_in_radius": {
+      "title": "Entity dalam radius",
+      "help": "Entity dalam “Radius” dari sebuah titik atau entity, dari satu kelas atau apa saja, sebagai array (sampai batas setting “Batas” mode, awalnya 64). Pemain tidak ikut (pakai “Pemain dalam radius”).",
       "in": {
+        "pos": {
+          "label": "Sekitar titik",
+          "help": "Sekitar titik: posisi atau arah (X, Y, Z). Opsional."
+        },
+        "to": {
+          "label": "Sekitar entity",
+          "help": "Sekitar entity: entity (benda di map)."
+        },
         "radius": {
           "label": "Radius",
           "help": "Radius: angka. Kosongkan untuk memakai setting node."
@@ -17321,40 +17944,66 @@
       },
       "params": {
         "radius": {
-          "label": "Radius"
+          "label": "Radius",
+          "help": "Angka dari 1 sampai 32768. Kalau ada kabel di pin dengan nama yang sama, kabel itu yang dipakai."
         },
         "class": {
+          "label": "Kelas (kosong: apa saja)",
           "help": "Nama, seperti yang dikenal map atau game (huruf, angka, _ . -)."
         }
       }
     },
     "spatial~nearest_entity": {
+      "title": "Entity terdekat",
+      "help": "Entity dari satu kelas yang paling dekat ke sebuah titik atau entity, dalam “Jarak maks”; kosong kalau tidak ada. Pemain tidak dihitung.",
+      "example": "Saat round dimulai, “Entity terdekat” dibaca dan ditampilkan di konsol server.",
+      "in": {
+        "pos": {
+          "label": "Sekitar titik",
+          "help": "Sekitar titik: posisi atau arah (X, Y, Z). Opsional."
+        },
+        "to": {
+          "label": "Sekitar entity",
+          "help": "Sekitar entity: entity (benda di map)."
+        }
+      },
       "out": {
         "out": {
           "label": "Entity",
           "help": "Entity-nya."
         },
         "dist": {
+          "label": "Jarak",
           "help": "Jarak: angka."
         }
       },
       "params": {
         "class": {
+          "label": "Kelas",
           "help": "Nama, seperti yang dikenal map atau game (huruf, angka, _ . -)."
+        },
+        "max": {
+          "label": "Jarak maks",
+          "help": "Angka dari 1 sampai 32768."
         }
       }
     },
     "spatial~line_of_sight": {
+      "title": "Garis pandang",
+      "help": "Apakah ada garis bebas antara A dan B (masing-masing entity atau titik)? Entity yang dikabelkan tidak menghalanginya (mata pemain yang dipakai). “Posisi kena” adalah tempat sesuatu menghalangi.",
+      "example": "Saat round dimulai, “Garis pandang” dibaca dan ditampilkan di konsol server.",
       "in": {
         "a": {
-          "label": "A"
+          "label": "A",
+          "help": "A: entity (benda di map)."
         },
         "a_pos": {
           "label": "Atau titik A",
           "help": "Atau titik A: posisi atau arah (X, Y, Z). Opsional."
         },
         "b": {
-          "label": "B"
+          "label": "B",
+          "help": "B: entity (benda di map)."
         },
         "b_pos": {
           "label": "Atau titik B",
@@ -17362,27 +18011,67 @@
         }
       },
       "out": {
+        "clear": {
+          "label": "Bebas",
+          "help": "Bebas: ya atau tidak."
+        },
         "hit": {
+          "label": "Posisi kena",
           "help": "Posisi kena: posisi atau arah (X, Y, Z)."
         }
       },
       "params": {
         "monsters": {
+          "label": "Makhluk dan pemain menghalangi",
           "help": "Aktif atau nonaktif."
         }
       }
     },
     "random~chance": {
+      "title": "Peluang acak",
+      "help": "Ya sebanyak “Persen”% dari waktu (undian baru tiap kali dihitung).",
+      "example": "Saat round dimulai, “Peluang acak” dibaca dan ditampilkan di konsol server.",
+      "in": {
+        "pct": {
+          "label": "Persen",
+          "help": "Persen: angka. Kosongkan untuk memakai setting node."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Ya",
+          "help": "Ya: ya atau tidak."
+        }
+      },
       "params": {
         "pct": {
+          "label": "Persen",
           "help": "Angka dari 0 sampai 100. Kalau ada kabel di pin dengan nama yang sama, kabel itu yang dipakai."
         }
       }
     },
+    "random~bool": {
+      "title": "Ya/Tidak acak",
+      "help": "Ya atau tidak, masing-masing separuh kemungkinan.",
+      "example": "Saat round dimulai, “Ya/Tidak acak” dibaca dan ditampilkan di konsol server.",
+      "out": {
+        "out": {
+          "label": "Ya",
+          "help": "Ya: ya atau tidak."
+        }
+      }
+    },
     "random~weighted": {
+      "title": "Pilihan acak berbobot",
+      "help": "Memilih indeks dari array bobot (bobot 3 terpilih tiga kali lebih sering dari 1); kalau “Elemen” dikabelkan, elemen di indeks itu juga. -1 kalau semua bobot 0.",
       "in": {
+        "weights": {
+          "label": "Bobot",
+          "help": "Bobot: daftar angka. Butuh kabel."
+        },
         "items": {
-          "label": "Item"
+          "label": "Item",
+          "help": "Elemen: daftar dengan tipe yang diatur di “Berisi”. Opsional."
         }
       },
       "out": {
@@ -17403,10 +18092,29 @@
       }
     },
     "math~map_range": {
+      "title": "Petakan rentang",
+      "help": "Nilai dari satu rentang dipindah ke rentang lain: Min masuk..Maks masuk jadi Min keluar..Maks keluar (“Batasi” menjaganya tetap di dalam).",
+      "example": "Saat round dimulai, “Petakan rentang” dibaca dan ditampilkan di konsol server.",
       "in": {
         "a": {
           "label": "Nilai",
           "help": "Nilai: angka. Kosongkan untuk memakai setting node."
+        },
+        "in_min": {
+          "label": "Min masuk",
+          "help": "Min masuk: angka. Kosongkan untuk memakai setting node."
+        },
+        "in_max": {
+          "label": "Maks masuk",
+          "help": "Maks masuk: angka. Kosongkan untuk memakai setting node."
+        },
+        "out_min": {
+          "label": "Min keluar",
+          "help": "Min keluar: angka. Kosongkan untuk memakai setting node."
+        },
+        "out_max": {
+          "label": "Maks keluar",
+          "help": "Maks keluar: angka. Kosongkan untuk memakai setting node."
         }
       },
       "out": {
@@ -17421,23 +18129,37 @@
           "help": "Angka dari -100000 sampai 100000. Kalau ada kabel di pin dengan nama yang sama, kabel itu yang dipakai."
         },
         "in_min": {
+          "label": "Min masuk",
           "help": "Angka dari -100000 sampai 100000. Kalau ada kabel di pin dengan nama yang sama, kabel itu yang dipakai."
         },
         "in_max": {
+          "label": "Maks masuk",
           "help": "Angka dari -100000 sampai 100000. Kalau ada kabel di pin dengan nama yang sama, kabel itu yang dipakai."
         },
         "out_min": {
+          "label": "Min keluar",
           "help": "Angka dari -100000 sampai 100000. Kalau ada kabel di pin dengan nama yang sama, kabel itu yang dipakai."
         },
         "out_max": {
+          "label": "Maks keluar",
           "help": "Angka dari -100000 sampai 100000. Kalau ada kabel di pin dengan nama yang sama, kabel itu yang dipakai."
         },
         "clamp": {
+          "label": "Batasi",
           "help": "Aktif atau nonaktif."
         }
       }
     },
     "math~trig": {
+      "title": "Sin / Cos / Tan",
+      "help": "Sinus, kosinus, atau tangen sebuah sudut (derajat, atau radian).",
+      "example": "Saat round dimulai, “Sin / Cos / Tan” dibaca dan ditampilkan di konsol server.",
+      "in": {
+        "a": {
+          "label": "Sudut",
+          "help": "Sudut: angka. Kosongkan untuk memakai setting node."
+        }
+      },
       "out": {
         "out": {
           "label": "Hasil",
@@ -17446,14 +18168,32 @@
       },
       "params": {
         "a": {
+          "label": "Sudut",
           "help": "Angka dari -100000 sampai 100000. Kalau ada kabel di pin dengan nama yang sama, kabel itu yang dipakai."
         },
         "op": {
-          "label": "Operasi"
+          "label": "Operasi",
+          "help": "Pilih satu: Sin, Cos, Tan.",
+          "choices": {
+            "sin": "Sin",
+            "cos": "Cos",
+            "tan": "Tan"
+          }
+        },
+        "unit": {
+          "label": "Sudut dalam",
+          "help": "Pilih satu: Derajat, Radian.",
+          "choices": {
+            "deg": "Derajat",
+            "rad": "Radian"
+          }
         }
       }
     },
     "math~atan2": {
+      "title": "Atan2",
+      "help": "Sudut dari arah X, Y (dari sumbu X, -180..180 derajat, atau radian).",
+      "example": "Saat round dimulai, “Atan2” dibaca dan ditampilkan di konsol server.",
       "in": {
         "y": {
           "label": "Y",
@@ -17464,6 +18204,12 @@
           "help": "X: angka. Kosongkan untuk memakai setting node."
         }
       },
+      "out": {
+        "out": {
+          "label": "Sudut",
+          "help": "Sudut: angka."
+        }
+      },
       "params": {
         "y": {
           "label": "Y",
@@ -17472,10 +18218,27 @@
         "x": {
           "label": "X",
           "help": "Angka dari -100000 sampai 100000. Kalau ada kabel di pin dengan nama yang sama, kabel itu yang dipakai."
+        },
+        "unit": {
+          "label": "Sudut dalam",
+          "help": "Pilih satu: Derajat, Radian.",
+          "choices": {
+            "deg": "Derajat",
+            "rad": "Radian"
+          }
         }
       }
     },
     "math~angle_convert": {
+      "title": "Derajat / radian",
+      "help": "Derajat ke radian atau radian ke derajat.",
+      "example": "Saat round dimulai, “Derajat / radian” dibaca dan ditampilkan di konsol server.",
+      "in": {
+        "a": {
+          "label": "Sudut",
+          "help": "Sudut: angka. Kosongkan untuk memakai setting node."
+        }
+      },
       "out": {
         "out": {
           "label": "Hasil",
@@ -17484,14 +18247,23 @@
       },
       "params": {
         "a": {
+          "label": "Sudut",
           "help": "Angka dari -100000 sampai 100000. Kalau ada kabel di pin dengan nama yang sama, kabel itu yang dipakai."
         },
         "op": {
-          "label": "Operasi"
+          "label": "Operasi",
+          "help": "Pilih satu: Derajat ke radian, Radian ke derajat.",
+          "choices": {
+            "to_rad": "Derajat ke radian",
+            "to_deg": "Radian ke derajat"
+          }
         }
       }
     },
     "flow~nearly_equal": {
+      "title": "Hampir sama",
+      "help": "Apakah selisih A dan B masih dalam “Toleransi” (untuk angka hasil perhitungan, yang jarang persis sama)?",
+      "example": "Saat round dimulai, “Hampir sama” dibaca dan ditampilkan di konsol server.",
       "in": {
         "a": {
           "label": "A",
@@ -17500,6 +18272,16 @@
         "b": {
           "label": "B",
           "help": "B: angka. Kosongkan untuk memakai setting node."
+        },
+        "tol": {
+          "label": "Toleransi",
+          "help": "Toleransi: angka. Kosongkan untuk memakai setting node."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Hampir sama",
+          "help": "Hampir sama: ya atau tidak."
         }
       },
       "params": {
@@ -17512,31 +18294,53 @@
           "help": "Angka dari -100000 sampai 100000. Kalau ada kabel di pin dengan nama yang sama, kabel itu yang dipakai."
         },
         "tol": {
+          "label": "Toleransi",
           "help": "Angka dari 0 sampai 100000. Kalau ada kabel di pin dengan nama yang sama, kabel itu yang dipakai."
         }
       }
     },
     "text~split": {
+      "title": "Pecah teks",
+      "help": "Teks yang dipotong di tiap “Pemisah”, sebagai array teks (paling banyak 64 potongan; potongan kosong tetap disimpan).",
       "in": {
         "a": {
           "label": "Teks",
           "help": "Teksnya. Butuh kabel."
+        },
+        "sep": {
+          "label": "Pemisah",
+          "help": "Pemisah: teks. Kosongkan untuk memakai setting node."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Potongan",
+          "help": "Potongan: daftar potongan teks."
         }
       },
       "params": {
         "sep": {
+          "label": "Pemisah",
           "help": "Teks: huruf, angka, spasi, dan tanda baca biasa. Kalau ada kabel di pin dengan nama yang sama, kabel itu yang dipakai."
         }
       }
     },
     "text~replace": {
+      "title": "Ganti teks",
+      "help": "Teks dengan setiap “Cari” diganti “Dengan” (huruf besar/kecil berpengaruh).",
+      "example": "Saat round dimulai, “Ganti teks” dibaca dan ditampilkan di konsol server.",
       "in": {
         "a": {
           "label": "Teks",
           "help": "Teksnya. Butuh kabel."
         },
         "find": {
+          "label": "Cari",
           "help": "Cari: teks. Kosongkan untuk memakai setting node."
+        },
+        "with": {
+          "label": "Dengan",
+          "help": "Dengan: teks. Kosongkan untuk memakai setting node."
         }
       },
       "out": {
@@ -17547,18 +18351,31 @@
       },
       "params": {
         "find": {
+          "label": "Cari",
           "help": "Teks: huruf, angka, spasi, dan tanda baca biasa. Kalau ada kabel di pin dengan nama yang sama, kabel itu yang dipakai."
         },
         "with": {
+          "label": "Dengan",
           "help": "Teks: huruf, angka, spasi, dan tanda baca biasa. Kalau ada kabel di pin dengan nama yang sama, kabel itu yang dipakai."
         }
       }
     },
     "text~substring": {
+      "title": "Potongan teks",
+      "help": "Bagian dari teks: sebanyak “Panjang” karakter dari “Awal” (yang pertama 0).",
+      "example": "Saat round dimulai, “Potongan teks” dibaca dan ditampilkan di konsol server.",
       "in": {
         "a": {
           "label": "Teks",
           "help": "Teksnya. Butuh kabel."
+        },
+        "start": {
+          "label": "Awal",
+          "help": "Awal: angka. Kosongkan untuk memakai setting node."
+        },
+        "len": {
+          "label": "Panjang",
+          "help": "Panjang: angka. Kosongkan untuk memakai setting node."
         }
       },
       "out": {
@@ -17566,9 +18383,22 @@
           "label": "Teks",
           "help": "Teksnya."
         }
+      },
+      "params": {
+        "start": {
+          "label": "Awal",
+          "help": "Angka dari 0 sampai 127. Kalau ada kabel di pin dengan nama yang sama, kabel itu yang dipakai."
+        },
+        "len": {
+          "label": "Panjang",
+          "help": "Angka dari 0 sampai 127. Kalau ada kabel di pin dengan nama yang sama, kabel itu yang dipakai."
+        }
       }
     },
     "text~upper": {
+      "title": "Huruf besar",
+      "help": "TEKSNYA DALAM HURUF BESAR.",
+      "example": "Saat round dimulai, “Huruf besar” dibaca dan ditampilkan di konsol server.",
       "in": {
         "a": {
           "label": "Teks",
@@ -17583,6 +18413,9 @@
       }
     },
     "text~lower": {
+      "title": "Huruf kecil",
+      "help": "teksnya dalam huruf kecil.",
+      "example": "Saat round dimulai, “Huruf kecil” dibaca dan ditampilkan di konsol server.",
       "in": {
         "a": {
           "label": "Teks",
@@ -17597,6 +18430,9 @@
       }
     },
     "text~trim": {
+      "title": "Rapikan teks",
+      "help": "Teks tanpa spasi di awal dan akhir.",
+      "example": "Saat round dimulai, “Rapikan teks” dibaca dan ditampilkan di konsol server.",
       "in": {
         "a": {
           "label": "Teks",
@@ -17611,32 +18447,72 @@
       }
     },
     "text~starts_with": {
+      "title": "Diawali dengan?",
+      "help": "Apakah teksnya diawali dengan ini (huruf besar/kecil tidak berpengaruh)?",
+      "example": "Saat round dimulai, “Diawali dengan?” dibaca dan ditampilkan di konsol server.",
       "in": {
         "a": {
           "label": "Teks",
           "help": "Teksnya. Butuh kabel."
+        },
+        "b": {
+          "label": "Awal",
+          "help": "Awal: teks. Kosongkan untuk memakai setting node."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Diawali dengan",
+          "help": "Diawali dengan: ya atau tidak."
         }
       },
       "params": {
         "b": {
+          "label": "Awal",
           "help": "Teks: huruf, angka, spasi, dan tanda baca biasa. Kalau ada kabel di pin dengan nama yang sama, kabel itu yang dipakai."
         }
       }
     },
     "text~ends_with": {
+      "title": "Diakhiri dengan?",
+      "help": "Apakah teksnya diakhiri dengan ini (huruf besar/kecil tidak berpengaruh)?",
+      "example": "Saat round dimulai, “Diakhiri dengan?” dibaca dan ditampilkan di konsol server.",
       "in": {
         "a": {
           "label": "Teks",
           "help": "Teksnya. Butuh kabel."
+        },
+        "b": {
+          "label": "Akhir",
+          "help": "Akhir: teks. Kosongkan untuk memakai setting node."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Diakhiri dengan",
+          "help": "Diakhiri dengan: ya atau tidak."
         }
       },
       "params": {
         "b": {
+          "label": "Akhir",
           "help": "Teks: huruf, angka, spasi, dan tanda baca biasa. Kalau ada kabel di pin dengan nama yang sama, kabel itu yang dipakai."
         }
       }
     },
     "text~join": {
+      "title": "Gabung array",
+      "help": "Teks-teks dalam array jadi satu, dengan “Pemisah” di antaranya (sebanyak yang muat dalam 127 karakter).",
+      "in": {
+        "array": {
+          "label": "Teks",
+          "help": "Teks: daftar potongan teks. Butuh kabel."
+        },
+        "sep": {
+          "label": "Pemisah",
+          "help": "Pemisah: teks. Kosongkan untuk memakai setting node."
+        }
+      },
       "out": {
         "out": {
           "label": "Teks",
@@ -17645,14 +18521,19 @@
       },
       "params": {
         "sep": {
+          "label": "Pemisah",
           "help": "Teks: huruf, angka, spasi, dan tanda baca biasa. Kalau ada kabel di pin dengan nama yang sama, kabel itu yang dipakai."
         }
       }
     },
     "text~format_time": {
+      "title": "Format waktu",
+      "help": "Detik sebagai jam: 1:05, atau 1:02:05 (Otomatis: jam hanya kalau ada).",
+      "example": "Saat round dimulai, “Format waktu” dibaca dan ditampilkan di konsol server.",
       "in": {
         "secs": {
-          "label": "Detik"
+          "label": "Detik",
+          "help": "Detik: angka. Butuh kabel."
         }
       },
       "out": {
@@ -17660,9 +18541,29 @@
           "label": "Teks",
           "help": "Teksnya."
         }
+      },
+      "params": {
+        "style": {
+          "label": "Gaya",
+          "help": "Pilih satu: Otomatis, m:ss, h:mm:ss.",
+          "choices": {
+            "auto": "Otomatis",
+            "ms": "m:ss",
+            "hms": "h:mm:ss"
+          }
+        }
       }
     },
     "text~format_number": {
+      "title": "Format angka",
+      "help": "Angka sebagai teks dengan jumlah desimal tertentu, dan ribuan dipisah koma kalau mau (12,345.6).",
+      "example": "Saat round dimulai, “Format angka” dibaca dan ditampilkan di konsol server.",
+      "in": {
+        "a": {
+          "label": "Angka",
+          "help": "Angkanya. Butuh kabel."
+        }
+      },
       "out": {
         "out": {
           "label": "Teks",
@@ -17671,15 +18572,45 @@
       },
       "params": {
         "decimals": {
+          "label": "Desimal",
           "help": "Angka dari 0 sampai 4."
         },
         "thousands": {
+          "label": "Pemisah ribuan",
           "help": "Aktif atau nonaktif."
         }
       }
     },
-    "array~min": {
+    "array~sum": {
+      "title": "Jumlahkan",
+      "help": "Semua angka dijumlahkan (0 untuk array kosong).",
+      "in": {
+        "array": {
+          "label": "Angka",
+          "help": "Angka: daftar angka. Butuh kabel."
+        }
+      },
       "out": {
+        "out": {
+          "label": "Total",
+          "help": "Total: angka."
+        }
+      }
+    },
+    "array~min": {
+      "title": "Min array",
+      "help": "Angka terkecil, dan indeksnya (-1 untuk array kosong).",
+      "in": {
+        "array": {
+          "label": "Angka",
+          "help": "Angka: daftar angka. Butuh kabel."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Min",
+          "help": "Min: angka."
+        },
         "index": {
           "label": "Indeks",
           "help": "Indeks: angka."
@@ -17687,6 +18618,14 @@
       }
     },
     "array~max": {
+      "title": "Maks array",
+      "help": "Angka terbesar, dan indeksnya (-1 untuk array kosong).",
+      "in": {
+        "array": {
+          "label": "Angka",
+          "help": "Angka: daftar angka. Butuh kabel."
+        }
+      },
       "out": {
         "out": {
           "label": "Maks",
@@ -17698,7 +18637,25 @@
         }
       }
     },
+    "array~average": {
+      "title": "Rata-rata",
+      "help": "Rata-rata angka-angkanya (0 untuk array kosong).",
+      "in": {
+        "array": {
+          "label": "Angka",
+          "help": "Angka: daftar angka. Butuh kabel."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Rata-rata",
+          "help": "Rata-rata: angka."
+        }
+      }
+    },
     "array~reverse": {
+      "title": "Balik urutan",
+      "help": "Membalik array: elemen terakhir jadi pertama.",
       "in": {
         "exec": {
           "help": "Menjalankan node ini."
@@ -17721,13 +18678,20 @@
       }
     },
     "array~slice": {
+      "title": "Potong array",
+      "help": "Array baru berisi sebanyak “Jumlah” elemen mulai dari “Awal” (yang pertama 0).",
       "in": {
         "array": {
           "label": "Array",
           "help": "Array: daftar dengan tipe yang diatur di “Berisi”. Butuh kabel."
         },
+        "start": {
+          "label": "Awal",
+          "help": "Awal: angka. Kosongkan untuk memakai setting node."
+        },
         "count": {
-          "label": "Jumlah"
+          "label": "Jumlah",
+          "help": "Jumlah: angka. Kosongkan untuk memakai setting node."
         }
       },
       "out": {
@@ -17742,6 +18706,7 @@
           "help": "Jenis nilai yang disimpannya."
         },
         "start": {
+          "label": "Awal",
           "help": "Angka dari 0 sampai 10000. Kalau ada kabel di pin dengan nama yang sama, kabel itu yang dipakai."
         },
         "count": {
@@ -17751,6 +18716,9 @@
       }
     },
     "vec~dot": {
+      "title": "Dot product",
+      "help": "A·B: seberapa searah dua arah (kalau keduanya panjang 1: 1 searah, 0 tegak lurus, -1 berlawanan).",
+      "example": "Saat round dimulai, “Dot product” dibaca dan ditampilkan di konsol server.",
       "in": {
         "a": {
           "label": "A",
@@ -17759,10 +18727,19 @@
         "b": {
           "label": "B",
           "help": "B: posisi atau arah (X, Y, Z). Butuh kabel."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Dot",
+          "help": "Dot: angka."
         }
       }
     },
     "vec~cross": {
+      "title": "Cross product",
+      "help": "A×B: arah yang tegak lurus terhadap keduanya (panjangnya menunjukkan seberapa jauh arah keduanya berbeda).",
+      "example": "Saat round dimulai, “Cross product” dibaca dan ditampilkan di konsol server.",
       "in": {
         "a": {
           "label": "A",
@@ -17772,26 +18749,65 @@
           "label": "B",
           "help": "B: posisi atau arah (X, Y, Z). Butuh kabel."
         }
+      },
+      "out": {
+        "out": {
+          "label": "Cross",
+          "help": "Cross: posisi atau arah (X, Y, Z)."
+        }
       }
     },
     "vec~random_in_radius": {
+      "title": "Titik acak dalam radius",
+      "help": "Titik acak dalam “Radius” dari “Pusat”: di lingkaran datar (2D, Z tetap) atau di dalam bola (3D).",
+      "example": "Saat round dimulai, “Titik acak dalam radius” dibaca dan ditampilkan di konsol server.",
       "in": {
+        "c": {
+          "label": "Pusat",
+          "help": "Pusat: posisi atau arah (X, Y, Z). Butuh kabel."
+        },
         "radius": {
           "label": "Radius",
           "help": "Radius: angka. Kosongkan untuk memakai setting node."
         }
       },
+      "out": {
+        "out": {
+          "label": "Titik",
+          "help": "Titik: posisi atau arah (X, Y, Z)."
+        }
+      },
       "params": {
         "radius": {
-          "label": "Radius"
+          "label": "Radius",
+          "help": "Angka dari 0 sampai 8192. Kalau ada kabel di pin dengan nama yang sama, kabel itu yang dipakai."
+        },
+        "mode": {
+          "label": "Bentuk",
+          "help": "Pilih satu: Lingkaran (2D), Bola (3D).",
+          "choices": {
+            "2d": "Lingkaran (2D)",
+            "3d": "Bola (3D)"
+          }
         }
       }
     },
     "vec~rotate": {
+      "title": "Putar vektor",
+      "help": "Memutar vektor terhadap sumbu vertikal sebesar “Yaw” derajat (dan naik atau turun sebesar “Pitch”).",
+      "example": "Saat round dimulai, “Putar vektor” dibaca dan ditampilkan di konsol server.",
       "in": {
         "a": {
           "label": "Vektor",
           "help": "Vektor: posisi atau arah (X, Y, Z). Butuh kabel."
+        },
+        "yaw": {
+          "label": "Yaw",
+          "help": "Yaw: angka. Kosongkan untuk memakai setting node."
+        },
+        "pitch": {
+          "label": "Nada",
+          "help": "Nada: angka. Kosongkan untuk memakai setting node."
         }
       },
       "out": {
@@ -17799,9 +18815,22 @@
           "label": "Hasil",
           "help": "Hasil: posisi atau arah (X, Y, Z)."
         }
+      },
+      "params": {
+        "yaw": {
+          "label": "Yaw",
+          "help": "Angka dari -360 sampai 360. Kalau ada kabel di pin dengan nama yang sama, kabel itu yang dipakai."
+        },
+        "pitch": {
+          "label": "Nada",
+          "help": "Angka dari -90 sampai 90. Kalau ada kabel di pin dengan nama yang sama, kabel itu yang dipakai."
+        }
       }
     },
     "vec~lerp": {
+      "title": "Lerp vektor",
+      "help": "Titik di antara A dan B: Alpha 0 adalah A, 1 adalah B, 0,5 di tengah.",
+      "example": "Saat round dimulai, “Lerp vektor” dibaca dan ditampilkan di konsol server.",
       "in": {
         "a": {
           "label": "A",
@@ -17830,13 +18859,32 @@
       }
     },
     "vec~to_angles": {
+      "title": "Arah ke sudut",
+      "help": "Sebuah arah sebagai sudut (pitch, yaw, 0), untuk membidik dan perhitungan “Arahkan pandangan”.",
+      "example": "Saat round dimulai, “Arah ke sudut” dibaca dan ditampilkan di konsol server.",
+      "in": {
+        "a": {
+          "label": "Arah",
+          "help": "Arah: posisi atau arah (X, Y, Z). Butuh kabel."
+        }
+      },
       "out": {
         "out": {
+          "label": "Sudut",
           "help": "Sudut: sudut dalam derajat (pitch, yaw, roll)."
         }
       }
     },
     "vec~forward": {
+      "title": "Sudut ke vektor depan",
+      "help": "Sudut (pitch, yaw, roll) sebagai arah yang dihadapnya, panjang 1.",
+      "example": "Saat round dimulai, “Sudut ke vektor depan” dibaca dan ditampilkan di konsol server.",
+      "in": {
+        "a": {
+          "label": "Sudut",
+          "help": "Sudut: sudut dalam derajat (pitch, yaw, roll). Butuh kabel."
+        }
+      },
       "out": {
         "out": {
           "label": "Arah",
@@ -17845,75 +18893,172 @@
       }
     },
     "rel~to_local": {
+      "title": "Ke ruang lokal",
+      "help": "Posisi dunia seperti dilihat dari pemain atau entity: X ke depan, Y ke kanan, Z ke atas (menurut arah hadapnya; yaw pandangan pemain).",
+      "example": "Saat round dimulai, “Ke ruang lokal” dibaca dan ditampilkan di konsol server.",
       "in": {
         "thing": {
           "label": "Pemain atau entity",
           "help": "Pemain atau entity: entity (benda di map). Butuh kabel."
+        },
+        "pos": {
+          "label": "Posisi dunia",
+          "help": "Posisi dunia: posisi atau arah (X, Y, Z). Butuh kabel."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Offset lokal",
+          "help": "Offset lokal: posisi atau arah (X, Y, Z)."
         }
       }
     },
     "rel~to_world": {
+      "title": "Ke ruang dunia",
+      "help": "Offset dari pemain atau entity (X ke depan, Y ke kanan, Z ke atas, menurut arah hadapnya) sebagai posisi dunia.",
+      "example": "Saat round dimulai, “Ke ruang dunia” dibaca dan ditampilkan di konsol server.",
       "in": {
         "thing": {
           "label": "Pemain atau entity",
           "help": "Pemain atau entity: entity (benda di map). Butuh kabel."
+        },
+        "off": {
+          "label": "Offset lokal",
+          "help": "Offset lokal: posisi atau arah (X, Y, Z). Butuh kabel."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Posisi dunia",
+          "help": "Posisi dunia: posisi atau arah (X, Y, Z)."
         }
       }
     },
     "rel~position_of": {
+      "title": "Posisi relatif",
+      "help": "Seberapa jauh B di depan, di kanan, dan di atas A (menurut arah hadap A; belakang dan kiri bernilai negatif).",
+      "example": "Saat round dimulai, “Posisi relatif” dibaca dan ditampilkan di konsol server.",
       "in": {
         "a": {
-          "label": "A"
+          "label": "A",
+          "help": "A: entity (benda di map). Butuh kabel."
         },
         "b": {
-          "label": "B"
+          "label": "B",
+          "help": "B: entity (benda di map). Butuh kabel."
         }
       },
       "out": {
         "forward": {
-          "label": "Maju"
+          "label": "Depan",
+          "help": "Depan: angka."
+        },
+        "right": {
+          "label": "Kanan",
+          "help": "Kanan: angka."
+        },
+        "up": {
+          "label": "Atas",
+          "help": "Atas: angka."
         }
       }
     },
     "rel~angle_to": {
+      "title": "Sudut ke",
+      "help": "Seberapa jauh A harus berputar untuk menghadap B: selisih yaw, -180..180 derajat (positif: ke kiri).",
+      "example": "Saat round dimulai, “Sudut ke” dibaca dan ditampilkan di konsol server.",
       "in": {
         "a": {
-          "label": "A"
+          "label": "A",
+          "help": "A: entity (benda di map). Butuh kabel."
         },
         "b": {
-          "label": "B"
+          "label": "B",
+          "help": "B: entity (benda di map). Butuh kabel."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Sudut",
+          "help": "Sudut: angka."
         }
       }
     },
     "rel~is_in_front": {
+      "title": "Di depan?",
+      "help": "Apakah B di depan A, di dalam kerucut sekian derajat di sekitar arah hadap A?",
+      "example": "Saat round dimulai, “Di depan?” dibaca dan ditampilkan di konsol server.",
       "in": {
         "a": {
-          "label": "A"
+          "label": "A",
+          "help": "A: entity (benda di map). Butuh kabel."
         },
         "b": {
-          "label": "B"
+          "label": "B",
+          "help": "B: entity (benda di map). Butuh kabel."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Di depan",
+          "help": "Di depan: ya atau tidak."
+        }
+      },
+      "params": {
+        "cone": {
+          "label": "Kerucut (derajat)",
+          "help": "Angka dari 1 sampai 360."
         }
       }
     },
     "rel~is_behind": {
+      "title": "Di belakang?",
+      "help": "Apakah B di belakang A, di dalam kerucut sekian derajat di sekitar punggung A (backstab, menyelinap)?",
+      "example": "Saat round dimulai, “Di belakang?” dibaca dan ditampilkan di konsol server.",
       "in": {
         "a": {
-          "label": "A"
+          "label": "A",
+          "help": "A: entity (benda di map). Butuh kabel."
         },
         "b": {
-          "label": "B"
+          "label": "B",
+          "help": "B: entity (benda di map). Butuh kabel."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Di belakang",
+          "help": "Di belakang: ya atau tidak."
+        }
+      },
+      "params": {
+        "cone": {
+          "label": "Kerucut (derajat)",
+          "help": "Angka dari 1 sampai 360."
         }
       }
     },
     "aim~eye_pos": {
+      "title": "Posisi mata",
+      "help": "Di mana mata pemain berada (posisinya ditambah tinggi pandangan).",
+      "example": "Saat pemain spawn, “Posisi mata” dibaca dan ditampilkan di konsol server.",
       "in": {
         "player": {
           "label": "Pemain",
           "help": "Pemainnya. Butuh kabel."
         }
+      },
+      "out": {
+        "out": {
+          "label": "Mata",
+          "help": "Mata: posisi atau arah (X, Y, Z)."
+        }
       }
     },
     "aim~dir": {
+      "title": "Arah bidikan",
+      "help": "Ke arah mana pemain membidik, panjang 1 (dari sudut pandangnya).",
+      "example": "Saat pemain spawn, “Arah bidikan” dibaca dan ditampilkan di konsol server.",
       "in": {
         "player": {
           "label": "Pemain",
@@ -17928,6 +19073,9 @@
       }
     },
     "aim~point": {
+      "title": "Titik bidikan",
+      "help": "Apa yang sedang dibidik pemain, sampai “Jarak maks”: tempat garis dari matanya mengenai, entity yang kena, normal permukaan, dan apakah mengenai sesuatu (pemain itu sendiri diabaikan).",
+      "example": "Saat pemain spawn, “Titik bidikan” dibaca dan ditampilkan di konsol server.",
       "in": {
         "player": {
           "label": "Pemain",
@@ -17939,13 +19087,31 @@
           "label": "Posisi kena",
           "help": "Posisi kena: posisi atau arah (X, Y, Z)."
         },
+        "ent": {
+          "label": "Entity yang kena",
+          "help": "Entity yang kena: entity (benda di map)."
+        },
+        "normal": {
+          "label": "Normal kena",
+          "help": "Normal kena: posisi atau arah (X, Y, Z)."
+        },
         "hit": {
-          "label": "Yang kena"
+          "label": "Yang kena",
+          "help": "Yang kena: ya atau tidak."
+        }
+      },
+      "params": {
+        "max": {
+          "label": "Jarak maks",
+          "help": "Angka dari 16 sampai 32768."
         }
       }
     },
     "flow~multi_gate": {
+      "title": "Multi gate",
+      "help": "Tiap kali alur masuk, keluar lewat output berikutnya (berurutan, atau acak); setelah yang terakhir berhenti, atau mulai lagi dengan “Berulang”. “Reset” mulai lagi dari “Indeks awal”.",
       "more": "Sampai 32 output: tekan “+ Tambah pin” di node (atau atur “Output” di “Detail”); tanda minus di sebelahnya membuang yang terakhir kalau tidak ada kabel yang terhubung.",
+      "example": "Saat round dimulai, “Multi gate” berjalan.",
       "in": {
         "exec": {
           "help": "Menjalankan node ini."
@@ -17955,21 +19121,39 @@
           "help": "Membuatnya bisa berjalan lagi."
         }
       },
+      "out": {
+        "then0": {
+          "label": "Keluar 0",
+          "help": "Berjalan saat giliran output ini."
+        },
+        "then1": {
+          "label": "Keluar 1",
+          "help": "Berjalan saat giliran output ini."
+        }
+      },
       "params": {
         "count": {
           "label": "Output",
           "help": "Angka dari 1 sampai 32."
         },
         "random": {
+          "label": "Acak",
           "help": "Aktif atau nonaktif."
         },
         "loop": {
           "label": "Berulang",
           "help": "Aktif atau nonaktif."
+        },
+        "start": {
+          "label": "Indeks awal",
+          "help": "Angka dari 0 sampai 7."
         }
       }
     },
     "flow~do_once_per_player": {
+      "title": "Sekali per pemain",
+      "help": "Meloloskan alur sekali untuk tiap pemain, sampai “Reset” (semua orang) atau “Reset pemain” (pemain yang dikabelkan saat itu).",
+      "example": "Saat pemain spawn, “Sekali per pemain” berjalan.",
       "in": {
         "exec": {
           "help": "Menjalankan node ini."
@@ -17977,6 +19161,10 @@
         "reset": {
           "label": "Reset",
           "help": "Membuatnya bisa berjalan lagi."
+        },
+        "reset_player": {
+          "label": "Reset pemain",
+          "help": "Menjalankan “Reset pemain”."
         },
         "player": {
           "label": "Pemain",
@@ -17991,6 +19179,8 @@
       }
     },
     "var~toggle": {
+      "title": "Balik variabel",
+      "help": "Membalik variabel ya/tidak (ya jadi tidak, tidak jadi ya); “Nilai baru” adalah nilainya sekarang. Variabel per pemain butuh “Pemain”, per tim butuh “Tim”.",
       "in": {
         "exec": {
           "help": "Menjalankan node ini."
@@ -18007,6 +19197,10 @@
       "out": {
         "then": {
           "help": "Lanjut setelah selesai."
+        },
+        "value": {
+          "label": "Nilai baru",
+          "help": "Nilai baru: ya atau tidak."
         }
       },
       "params": {
@@ -18017,13 +19211,29 @@
       }
     },
     "event~on_tick": {
+      "title": "Saat tick",
+      "help": "Berjalan terus-menerus, tiap “Interval” detik (0.1: sepuluh kali per detik; 0: sesering yang diizinkan setting “Batas” mode, awalnya 100 per detik), sepanjang map. “Delta” adalah detik sejak terakhir kali.",
+      "example": "“Saat tick” menampilkan apa yang diberikannya di konsol server.",
       "out": {
         "then": {
           "help": "Lanjut setelah selesai."
+        },
+        "delta": {
+          "label": "Delta",
+          "help": "Delta: angka."
+        }
+      },
+      "params": {
+        "interval": {
+          "label": "Interval (detik)",
+          "help": "Angka dari 0 sampai 60."
         }
       }
     },
     "debug~draw_line": {
+      "title": "Gambar garis debug",
+      "help": "Menggambar garis dari A ke B selama beberapa detik, untuk melihat letak benda. Hanya tampil saat pengujian (Playtest dan uji coba); mode yang sudah jadi tidak menggambar apa pun.",
+      "example": "Saat round dimulai, “Gambar garis debug” berjalan.",
       "in": {
         "exec": {
           "help": "Menjalankan node ini."
@@ -18045,12 +19255,14 @@
       "params": {
         "color": {
           "label": "Warna",
+          "help": "Pilih satu: Merah, Hijau, Biru, Kuning, Putih, Oranye, Ungu.",
           "choices": {
             "red": "Merah",
             "green": "Hijau",
             "blue": "Biru",
             "yellow": "Kuning",
             "white": "Putih",
+            "orange": "Oranye",
             "purple": "Ungu"
           }
         },
@@ -18061,9 +19273,20 @@
       }
     },
     "debug~draw_box": {
+      "title": "Gambar kotak debug",
+      "help": "Menggambar kotak di antara dua sudut yang berseberangan selama beberapa detik. Hanya tampil saat pengujian (Playtest dan uji coba); mode yang sudah jadi tidak menggambar apa pun.",
+      "example": "Saat round dimulai, “Gambar kotak debug” berjalan.",
       "in": {
         "exec": {
           "help": "Menjalankan node ini."
+        },
+        "a": {
+          "label": "Sudut",
+          "help": "Sudut: posisi atau arah (X, Y, Z). Butuh kabel."
+        },
+        "b": {
+          "label": "Sudut seberang",
+          "help": "Sudut seberang: posisi atau arah (X, Y, Z). Butuh kabel."
         }
       },
       "out": {
@@ -18074,12 +19297,14 @@
       "params": {
         "color": {
           "label": "Warna",
+          "help": "Pilih satu: Merah, Hijau, Biru, Kuning, Putih, Oranye, Ungu.",
           "choices": {
             "red": "Merah",
             "green": "Hijau",
             "blue": "Biru",
             "yellow": "Kuning",
             "white": "Putih",
+            "orange": "Oranye",
             "purple": "Ungu"
           }
         },
@@ -18090,6 +19315,9 @@
       }
     },
     "debug~draw_point": {
+      "title": "Gambar titik debug",
+      "help": "Menggambar kotak kecil di sekitar sebuah titik selama beberapa detik. Hanya tampil saat pengujian (Playtest dan uji coba); mode yang sudah jadi tidak menggambar apa pun.",
+      "example": "Saat round dimulai, “Gambar titik debug” berjalan.",
       "in": {
         "exec": {
           "help": "Menjalankan node ini."
@@ -18107,12 +19335,14 @@
       "params": {
         "color": {
           "label": "Warna",
+          "help": "Pilih satu: Merah, Hijau, Biru, Kuning, Putih, Oranye, Ungu.",
           "choices": {
             "red": "Merah",
             "green": "Hijau",
             "blue": "Biru",
             "yellow": "Kuning",
             "white": "Putih",
+            "orange": "Oranye",
             "purple": "Ungu"
           }
         },
@@ -18121,11 +19351,15 @@
           "help": "Angka dari 0.1 sampai 60."
         },
         "size": {
-          "label": "Ukuran"
+          "label": "Ukuran",
+          "help": "Angka dari 1 sampai 256."
         }
       }
     },
     "debug~log_line": {
+      "title": "Baris log",
+      "help": "Menulis satu baris ke log AMX Mod X (addons/amxmodx/logs), paling banyak sejumlah “Maksimal per detik” baris dari node ini; sisanya dihitung di baris berikutnya.",
+      "example": "Saat round dimulai, “Baris log” berjalan.",
       "in": {
         "exec": {
           "help": "Menjalankan node ini."
@@ -18144,10 +19378,17 @@
         "text": {
           "label": "Teks",
           "help": "Teks: huruf, angka, spasi, dan tanda baca biasa. Kalau ada kabel di pin dengan nama yang sama, kabel itu yang dipakai."
+        },
+        "most": {
+          "label": "Maksimal per detik",
+          "help": "Angka dari 1 sampai 100."
         }
       }
     },
     "math~bitwise": {
+      "title": "Bitwise",
+      "help": "Bit dari bilangan bulat (pecahannya dibuang): And, Or, Xor, Not (dari A), atau A digeser ke kiri atau kanan sebanyak B bit. Akurat sampai 16.777.216.",
+      "example": "Saat round dimulai, “Bitwise” dibaca dan ditampilkan di konsol server.",
       "in": {
         "a": {
           "label": "A",
@@ -18174,11 +19415,29 @@
           "help": "Angka dari -100000 sampai 100000. Kalau ada kabel di pin dengan nama yang sama, kabel itu yang dipakai."
         },
         "op": {
-          "label": "Operasi"
+          "label": "Operasi",
+          "help": "Pilih satu: And (&), Or (|), Xor (^), Not (~A), Geser kiri (<<), Geser kanan (>>).",
+          "choices": {
+            "and": "And (&)",
+            "or": "Or (|)",
+            "xor": "Xor (^)",
+            "not": "Not (~A)",
+            "shl": "Geser kiri (<<)",
+            "shr": "Geser kanan (>>)"
+          }
         }
       }
     },
     "spatial~free_spot": {
+      "title": "Cari tempat kosong terdekat",
+      "help": "Tempat di dekat sebuah titik yang muat untuk pemain (atau hull pilihanmu): titik itu sendiri kalau kosong, kalau tidak yang terdekat dalam lingkaran-lingkaran di sekitarnya, sampai “Jarak maks” (paling banyak sejumlah percobaan di setting “Batas” mode, awalnya 64). “Ketemu” bernilai tidak kalau tidak ada (“Posisi” lalu berisi titik itu).",
+      "example": "Saat round dimulai, “Cari tempat kosong terdekat” dibaca dan ditampilkan di konsol server.",
+      "in": {
+        "pos": {
+          "label": "Dekat",
+          "help": "Dekat: posisi atau arah (X, Y, Z). Butuh kabel."
+        }
+      },
       "out": {
         "found": {
           "label": "Ketemu",
@@ -18188,17 +19447,55 @@
           "label": "Posisi",
           "help": "Posisinya."
         }
+      },
+      "params": {
+        "hull": {
+          "label": "Ukuran",
+          "help": "Pilih satu: Pemain berdiri, Pemain jongkok, Besar (makhluk besar), Sebuah titik.",
+          "choices": {
+            "stand": "Pemain berdiri",
+            "duck": "Pemain jongkok",
+            "large": "Besar (makhluk besar)",
+            "point": "Sebuah titik"
+          }
+        },
+        "max": {
+          "label": "Jarak maks",
+          "help": "Angka dari 0 sampai 4096."
+        }
       }
     },
     "player~language": {
+      "title": "Bahasa pemain",
+      "help": "Bahasa seorang pemain: milik AMX Mod X untuknya (setting lang-nya, kalau tidak milik server, seperti en), atau milik game-nya (cl_language, seperti english: kosong untuk bot, dan sebentar sampai game-nya menjawab).",
+      "example": "Saat pemain spawn, “Bahasa pemain” dibaca dan ditampilkan di konsol server.",
       "in": {
         "player": {
           "label": "Pemain",
           "help": "Pemainnya. Butuh kabel."
         }
+      },
+      "out": {
+        "out": {
+          "label": "Bahasa",
+          "help": "Bahasa: teks."
+        }
+      },
+      "params": {
+        "source": {
+          "label": "Dari",
+          "help": "Pilih satu: AMX Mod X (en, de...), Game (english...).",
+          "choices": {
+            "amxx": "AMX Mod X (en, de...)",
+            "game": "Game (english...)"
+          }
+        }
       }
     },
     "cast~npc": {
+      "title": "Sebagai NPC",
+      "help": "Casting: apakah entity ini NPC (ls_npc, gm_components)? “Berhasil” dengan entity itu sebagai jenis tersebut, kalau tidak “Gagal”. Perbaikan sekali klik saat kabel Entity masuk ke pin jenis itu.",
+      "example": "Saat round dimulai, “Sebagai NPC” berjalan.",
       "in": {
         "exec": {
           "help": "Menjalankan node ini."
@@ -18218,74 +19515,15 @@
           "help": "Berjalan kalau bukan."
         },
         "out": {
-          "label": "NPC"
+          "label": "NPC",
+          "help": "NPC: entity NPC (handle NPC)."
         }
       }
     },
     "cast~projectile": {
-      "in": {
-        "exec": {
-          "help": "Menjalankan node ini."
-        },
-        "in": {
-          "label": "Entity",
-          "help": "Entity-nya. Butuh kabel."
-        }
-      },
-      "out": {
-        "ok": {
-          "label": "Berhasil",
-          "help": "Berjalan kalau memang begitu."
-        },
-        "fail": {
-          "label": "Gagal",
-          "help": "Berjalan kalau bukan."
-        }
-      }
-    },
-    "cast~volume": {
-      "in": {
-        "exec": {
-          "help": "Menjalankan node ini."
-        },
-        "in": {
-          "label": "Entity",
-          "help": "Entity-nya. Butuh kabel."
-        }
-      },
-      "out": {
-        "ok": {
-          "label": "Berhasil",
-          "help": "Berjalan kalau memang begitu."
-        },
-        "fail": {
-          "label": "Gagal",
-          "help": "Berjalan kalau bukan."
-        }
-      }
-    },
-    "cast~objmarker": {
-      "in": {
-        "exec": {
-          "help": "Menjalankan node ini."
-        },
-        "in": {
-          "label": "Entity",
-          "help": "Entity-nya. Butuh kabel."
-        }
-      },
-      "out": {
-        "ok": {
-          "label": "Berhasil",
-          "help": "Berjalan kalau memang begitu."
-        },
-        "fail": {
-          "label": "Gagal",
-          "help": "Berjalan kalau bukan."
-        }
-      }
-    },
-    "cast~component": {
+      "title": "Sebagai proyektil",
+      "help": "Casting: apakah entity ini proyektil (dari “Spawn proyektil”)? “Berhasil” dengan entity itu sebagai jenis tersebut, kalau tidak “Gagal”. Perbaikan sekali klik saat kabel Entity masuk ke pin jenis itu.",
+      "example": "Saat round dimulai, “Sebagai proyektil” berjalan.",
       "in": {
         "exec": {
           "help": "Menjalankan node ini."
@@ -18305,11 +19543,98 @@
           "help": "Berjalan kalau bukan."
         },
         "out": {
-          "label": "Komponen"
+          "label": "Proyektil",
+          "help": "Proyektilnya."
+        }
+      }
+    },
+    "cast~volume": {
+      "title": "Sebagai volume trigger",
+      "help": "Casting: apakah entity ini volume trigger (dari “Spawn volume trigger”)? “Berhasil” dengan entity itu sebagai jenis tersebut, kalau tidak “Gagal”. Perbaikan sekali klik saat kabel Entity masuk ke pin jenis itu.",
+      "example": "Saat round dimulai, “Sebagai volume trigger” berjalan.",
+      "in": {
+        "exec": {
+          "help": "Menjalankan node ini."
+        },
+        "in": {
+          "label": "Entity",
+          "help": "Entity-nya. Butuh kabel."
+        }
+      },
+      "out": {
+        "ok": {
+          "label": "Berhasil",
+          "help": "Berjalan kalau memang begitu."
+        },
+        "fail": {
+          "label": "Gagal",
+          "help": "Berjalan kalau bukan."
+        },
+        "out": {
+          "label": "Volume trigger",
+          "help": "Volume trigger-nya."
+        }
+      }
+    },
+    "cast~objmarker": {
+      "title": "Sebagai penanda objektif",
+      "help": "Casting: apakah entity ini penanda objektif? “Berhasil” dengan entity itu sebagai jenis tersebut, kalau tidak “Gagal”. Perbaikan sekali klik saat kabel Entity masuk ke pin jenis itu.",
+      "example": "Saat round dimulai, “Sebagai penanda objektif” berjalan.",
+      "in": {
+        "exec": {
+          "help": "Menjalankan node ini."
+        },
+        "in": {
+          "label": "Entity",
+          "help": "Entity-nya. Butuh kabel."
+        }
+      },
+      "out": {
+        "ok": {
+          "label": "Berhasil",
+          "help": "Berjalan kalau memang begitu."
+        },
+        "fail": {
+          "label": "Gagal",
+          "help": "Berjalan kalau bukan."
+        },
+        "out": {
+          "label": "Penanda objektif",
+          "help": "Penanda objektifnya."
+        }
+      }
+    },
+    "cast~component": {
+      "title": "Sebagai komponen",
+      "help": "Casting: apakah entity ini salah satu komponen gm_components (jenis apa saja)? “Berhasil” dengan entity itu sebagai jenis tersebut, kalau tidak “Gagal”. Perbaikan sekali klik saat kabel Entity masuk ke pin jenis itu.",
+      "example": "Saat round dimulai, “Sebagai komponen” berjalan.",
+      "in": {
+        "exec": {
+          "help": "Menjalankan node ini."
+        },
+        "in": {
+          "label": "Entity",
+          "help": "Entity-nya. Butuh kabel."
+        }
+      },
+      "out": {
+        "ok": {
+          "label": "Berhasil",
+          "help": "Berjalan kalau memang begitu."
+        },
+        "fail": {
+          "label": "Gagal",
+          "help": "Berjalan kalau bukan."
+        },
+        "out": {
+          "label": "Komponen",
+          "help": "Komponennya."
         }
       }
     },
     "ent~set_transform": {
+      "title": "Atur transform entity",
+      "help": "Menaruh entity sesuai sebuah transform: “Posisi”, “Rotasi”, “Skala” (prop dan sprite; ukuran pemain tidak bisa diubah), dan “Kecepatan”.",
       "in": {
         "exec": {
           "help": "Menjalankan node ini."
@@ -18319,7 +19644,8 @@
           "help": "Entity-nya. Butuh kabel."
         },
         "transform": {
-          "label": "Transform"
+          "label": "Transform",
+          "help": "Transform-nya. Butuh kabel."
         }
       },
       "out": {
@@ -18329,25 +19655,46 @@
       }
     },
     "color~literal": {
+      "title": "Warna",
+      "help": "Warna yang dipilih dengan pemilih warna (dan seberapa pekat: alpha).",
+      "out": {
+        "out": {
+          "label": "Warna",
+          "help": "Warnanya."
+        }
+      },
       "params": {
         "value": {
+          "label": "Warna",
           "help": "Dipilih dari bagian-bagian milik mode ini."
         }
       }
     },
     "color~make": {
+      "title": "Buat warna",
+      "help": "Warna dari merah, hijau, biru, dan alpha (masing-masing 0 sampai 255).",
       "in": {
         "r": {
-          "label": "Merah"
+          "label": "Merah",
+          "help": "Merah: angka. Kosongkan untuk memakai setting node."
         },
         "g": {
-          "label": "Hijau"
+          "label": "Hijau",
+          "help": "Hijau: angka. Kosongkan untuk memakai setting node."
         },
         "b": {
-          "label": "Biru"
+          "label": "Biru",
+          "help": "Biru: angka. Kosongkan untuk memakai setting node."
         },
         "a": {
+          "label": "Alpha",
           "help": "Alpha: angka. Kosongkan untuk memakai setting node."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Warna",
+          "help": "Warnanya."
         }
       },
       "params": {
@@ -18364,63 +19711,164 @@
           "help": "Angka dari 0 sampai 255. Kalau ada kabel di pin dengan nama yang sama, kabel itu yang dipakai."
         },
         "a": {
+          "label": "Alpha",
           "help": "Angka dari 0 sampai 255. Kalau ada kabel di pin dengan nama yang sama, kabel itu yang dipakai."
         }
       }
     },
     "color~break": {
+      "title": "Pecah warna",
+      "help": "Merah, hijau, biru, dan alpha sebuah warna (masing-masing 0 sampai 255).",
+      "in": {
+        "in": {
+          "label": "Warna",
+          "help": "Warnanya. Butuh kabel."
+        }
+      },
       "out": {
         "r": {
-          "label": "Merah"
+          "label": "Merah",
+          "help": "Merah: angka."
         },
         "g": {
-          "label": "Hijau"
+          "label": "Hijau",
+          "help": "Hijau: angka."
         },
         "b": {
-          "label": "Biru"
+          "label": "Biru",
+          "help": "Biru: angka."
+        },
+        "a": {
+          "label": "Alpha",
+          "help": "Alpha: angka."
         }
       }
     },
     "color~lerp": {
+      "title": "Campur warna",
+      "help": "Di antara warna A (Kadar 0) dan warna B (Kadar 1): 0,5 di tengah.",
       "in": {
         "a": {
-          "label": "A"
+          "label": "A",
+          "help": "A: warna (node “Warna” dengan pemilihnya, “Buat warna”, atau variabel warna). Butuh kabel."
         },
         "b": {
-          "label": "B"
+          "label": "B",
+          "help": "B: warna (node “Warna” dengan pemilihnya, “Buat warna”, atau variabel warna). Butuh kabel."
         },
         "t": {
+          "label": "Kadar",
           "help": "Jumlah: angka. Kosongkan untuk memakai setting node."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Warna",
+          "help": "Warnanya."
+        }
+      },
+      "params": {
+        "t": {
+          "label": "Kadar",
+          "help": "Angka dari 0 sampai 1. Kalau ada kabel di pin dengan nama yang sama, kabel itu yang dipakai."
+        }
+      }
+    },
+    "color~hsv": {
+      "title": "Warna dari hue",
+      "help": "Warna dari hue (0 sampai 360: merah, kuning, hijau, cyan, biru, magenta), saturasi, dan kecerahan (0 sampai 1).",
+      "in": {
+        "h": {
+          "label": "Hue",
+          "help": "Hue: angka. Kosongkan untuk memakai setting node."
+        },
+        "s": {
+          "label": "Saturasi",
+          "help": "Saturasi: angka. Kosongkan untuk memakai setting node."
+        },
+        "v": {
+          "label": "Kecerahan",
+          "help": "Kecerahan: angka. Kosongkan untuk memakai setting node."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Warna",
+          "help": "Warnanya."
+        }
+      },
+      "params": {
+        "h": {
+          "label": "Hue",
+          "help": "Angka dari 0 sampai 360. Kalau ada kabel di pin dengan nama yang sama, kabel itu yang dipakai."
+        },
+        "s": {
+          "label": "Saturasi",
+          "help": "Angka dari 0 sampai 1. Kalau ada kabel di pin dengan nama yang sama, kabel itu yang dipakai."
+        },
+        "v": {
+          "label": "Kecerahan",
+          "help": "Angka dari 0 sampai 1. Kalau ada kabel di pin dengan nama yang sama, kabel itu yang dipakai."
         }
       }
     },
     "asset~model": {
+      "title": "Model",
+      "help": "File model (models/....mdl), dimuat bersama map. File dipilih, tidak pernah dibuat dari teks: game memuat semua file yang bisa dipakai mode sebelum map dimulai. Simpan di variabel, array, atau input fungsi seperti nilai lainnya.",
       "out": {
         "out": {
-          "label": "Model"
+          "label": "Model",
+          "help": "Model-nya."
         }
       },
       "params": {
         "file": {
+          "label": "Model",
           "help": "Dipilih dari bagian-bagian milik mode ini."
         }
       }
     },
     "asset~sprite": {
+      "title": "Sprite",
+      "help": "File sprite (sprites/....spr), dimuat bersama map. File dipilih, tidak pernah dibuat dari teks: game memuat semua file yang bisa dipakai mode sebelum map dimulai. Simpan di variabel, array, atau input fungsi seperti nilai lainnya.",
+      "out": {
+        "out": {
+          "label": "Sprite",
+          "help": "Sprite-nya."
+        }
+      },
       "params": {
         "file": {
+          "label": "Sprite",
           "help": "Dipilih dari bagian-bagian milik mode ini."
         }
       }
     },
     "asset~sound": {
+      "title": "Suara",
+      "help": "File suara (.wav dari dalam sound/), dimuat bersama map. File dipilih, tidak pernah dibuat dari teks: game memuat semua file yang bisa dipakai mode sebelum map dimulai. Simpan di variabel, array, atau input fungsi seperti nilai lainnya.",
+      "out": {
+        "out": {
+          "label": "Suara",
+          "help": "Suaranya."
+        }
+      },
       "params": {
         "file": {
+          "label": "Suara",
           "help": "Dipilih dari bagian-bagian milik mode ini."
         }
       }
     },
     "asset~file_name": {
+      "title": "Nama file",
+      "help": "Nama file sebuah Model, Sprite, atau Suara sebagai teks (models/....mdl; suara dari dalam sound/), untuk ditampilkan atau dicatat di log. Kosong kalau tidak ada.",
+      "in": {
+        "file": {
+          "label": "File",
+          "help": "File: nilai apa saja. Butuh kabel."
+        }
+      },
       "out": {
         "out": {
           "label": "Nama",
@@ -18429,10 +19877,27 @@
       }
     },
     "asset~decal": {
+      "title": "Decal",
+      "help": "Satu jenis decal dari decals.wad milik game (lubang peluru, bekas terbakar, darah...): simpan di variabel atau array, lalu kabelkan ke “Pasang decal”, yang memilih salah satu dari jenis itu.",
+      "out": {
+        "out": {
+          "label": "Decal",
+          "help": "Decal-nya."
+        }
+      },
       "params": {
         "decal": {
+          "label": "Decal",
+          "help": "Pilih satu: Lubang peluru, Lubang peluru besar, Bekas terbakar, Bekas terbakar kecil, Darah, Darah kuning, Kaca pecah, Lambda.",
           "choices": {
-            "blood": "Darah"
+            "shot": "Lubang peluru",
+            "bigshot": "Lubang peluru besar",
+            "scorch": "Bekas terbakar",
+            "smscorch": "Bekas terbakar kecil",
+            "blood": "Darah",
+            "yblood": "Darah kuning",
+            "break": "Kaca pecah",
+            "lambda": "Lambda"
           }
         }
       }
