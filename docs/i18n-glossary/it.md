@@ -209,7 +209,7 @@ radio lines ("Fire in the hole!"), Half-Life soundtrack names, bot command examp
 | Play | Gioca |
 | Bots | Bot |
 | Rules | Regole |
-| Fun & effects / Fun (sidebar) | Divertimento ed effetti / Divertimento |
+| Fun & effects / Effects (sidebar) | Divertimento ed effetti / Effetti |
 | Add-ons | Add-on |
 | Rotation & extras | Rotazione ed extra |
 | Players | Giocatori |
@@ -475,4 +475,97 @@ names in help quoted « … ».
 
 ## Settled while translating
 
-(Add terms here as they are settled.)
+### Studio nodes (settled while translating studio/nodes)
+
+| English | it | Notes |
+|---|---|---|
+| Runs when … (event/flow help) | Si attiva quando … | "Runs this node." = Esegue questo nodo. |
+| Leave it empty to use the setting. | Lascialo vuoto per usare il valore impostato nel nodo. | |
+| A wire into the pin of the same name is used instead. | Se un filo entra nel pin con lo stesso nome, si usa quello. | |
+| Pick one: a, b (and N more) | Scegli tra: a, b (e altre N opzioni). | |
+| an entity (a thing in the map) | un'entità (qualcosa nella mappa) | "oggetto" kept for game items |
+| examples: When a round starts, X runs. | All'inizio di un round viene eseguito il nodo «X». | "il nodo «X»" avoids agreeing with the title |
+| X prints what it gives to the server console. | Il nodo «X» mostra nella console del server ciò che restituisce. | |
+| squad (BR, components) | squad (f) | "la squad / le squad"; team stays squadra (Imposta squad vs Imposta squadra) |
+| Each (loop pin) / Loop Body / Completed / Break | A ogni giro / Corpo del ciclo / Completato / Interrompi | |
+| Then 0 / Out 0 (Sequence, Multi Gate) | Poi 0 / Uscita 0 | |
+| Success / Failed / Spawned / Moved / Failure reason | Riuscito / Fallito / Creato / Spostato / Motivo del fallimento | |
+| At entity / At position / Local offset / Rotation offset | Sull'entità / Nella posizione / Offset locale / Offset di rotazione | |
+| Spawn X (node titles) | Crea X | Crea creatura, Crea NPC, Crea proiettile, Crea entità |
+| Find X (node titles) | Cerca X | Cerca entità, Cerca componente, Cerca marcatore, Cerca righe |
+| Velocity (pin) | Vettore velocità | Speed = Velocità |
+| Hue | Tinta | sound Pitch = Tonalità, angle Pitch = Pitch |
+| Item (array) / Items | Elemento / Elementi | game item = Oggetto |
+| Map (collection pin) / map nodes | Map / "Map: aggiungi" | game map = Mappa |
+| Volume (trigger volume pin) | Volume trigger | sound volume = Volume |
+| knocked down / bleed out / Get Up | a terra / dissanguarsi / Rialza | kd~ nodes |
+| downed / revive | abbattuto / rianimare | components' downed players |
+| Casting: … Success / Failed | Casting: … «Riuscito» / «Fallito» | "Casting" kept |
+| Personality influence | Influenza della personalità | |
+| tag (Bots) | etichetta | |
+| layer of the map (Bots) | livello della mappa | |
+| handle (entity handle) | handle | "un handle Creatura" |
+| Strength (push, drunk, avoid) | Intensità | |
+| radio lines / announcer | kept English; "Announcer:" = "Annunciatore:" | |
+| Half-Life soundtrack track names | kept English | |
+| render mode / Glow / Additive... | Render mode kept, mode names kept in English after "Render mode:" | |
+
+Node titles named in other texts (studio, toolsCommon, server) use the title in nodes.json:
+Delay «Attendi», Find Marker «Cerca marcatore», Aim Point «Punto mirato», Break X «Scomponi X»,
+Make X «Crea X», Get Row / Get Cell «Ottieni riga / cella», Set Timer by Function / Event
+«Imposta timer per Funzione / evento».
+
+### Editor, Studio and tools (settled while translating)
+
+| English | it | Notes |
+|---|---|---|
+| Budget (editor panel/tab) | Limiti | |
+| Outline / Inspect / Compile (editor dock tabs) | Struttura / Ispettore / Compilazione | button stays «Compila» |
+| Content browser / Content drawer / Mine | Browser dei contenuti / Cassetto dei contenuti / Miei | |
+| cordon / seal | Cordon (kept) / chiusura (a cielo / nera) | |
+| nudge | spostare di poco / di un passo di griglia | |
+| texture lock / scale lock | blocco texture / blocco scala | |
+| corner (brush vertex) | vertice | edge = spigolo, face = faccia |
+| point entity / brush entity | entità puntiforme / entità brush | |
+| teach bots the map | insegnare la mappa ai bot | busy «Apprendimento della mappa da parte dei bot…» |
+| Test run (Studio) | Prova | Playtest = Prova in gioco |
+| Delay (node, in prose) | «Attendi» | the node title in nodes.json |
+| Make / Break (struct nodes) | Crea / Scomponi | Get Row «Ottieni riga», Get Cell «Ottieni cella», Find Marker «Trova marcatore», Set Timer by {{name}} «Imposta timer per {{name}}» |
+| Macro Entry/Exit pins | Ingresso / Uscita | Then N «Poi N», Out N «Uscita N» |
+| Switch on {{name}} | Switch su {{name}} | |
+| My mode (Studio panel) | La mia modalità | |
+| map advice / map marker | consigli per la mappa / marcatore della mappa | |
+| example mode names | Infection, Gun Game Lite, Juggernaut kept; Re della collina, Un colpo in canna, Il committente, Fucile in premio | |
+| creature template names | kept English (Runner, Brute, Spitter, Assassin, Soldier, Turret...) | match type ids in waves.ini |
+| creature summary | «Creatura {{what}} …» with feminine adjectives (infetta, aliena, selvatica, meccanica) | avoids gender clashes |
+| home range / stand-in | raggio d'azione / sostituto (modello sostitutivo) | |
+| wave spawner | generatore di ondate | |
+| reach check (nav) | controllo di raggiungibilità | |
+| beam / ledge (nav) | trave / sporgenza | |
+| sticker / canvas (spray) | adesivo / area di disegno | |
+| full color / one color (spray) | A colori / Un colore | |
+| focus mode | modalità focus | |
+| hint kinds count: duck | punto accovacciato | |
+
+### App pages (settled while translating)
+
+| English | it | Notes |
+|---|---|---|
+| Lost track of … | Non è più possibile seguire … | "Non è più possibile seguire la rimozione." |
+| toast with a name | colon form: «Rimosso: {{name}}», «Ban eseguito: {{name}}» | never a participle agreeing with a player |
+| banned (badge) / is banned | Ban attivo / Ban attivo per {{player}} | avoids bannato/a |
+| muted (player) | silenziamento: «Silenziamento di {{name}} per 1 ora» | avoids silenziato/a |
+| dead (Replay tag) / died (kill feed) | senza vita / muore | present tense, neutral |
+| frozen (player tag) | freeze | |
+| You're set (setup done) | Tutto pronto | |
+| alone (tagline) | in solitaria | "da solo" is gendered |
+| Are you sure? | Confermi? | |
+| regulars' name list | Nomi degli habitué | |
+| AWP whore (archetype) | Drogato di AWP | authentic slang, not sanitized |
+| show-off / salty / tilty | sborone / rosicone / va in tilt | |
+| newbie | niubbo | |
+| report (Health, simulation) / report (player) | report / segnalazione | |
+| Map simulator / Map doctor | Simulatore mappe / Dottore mappe | |
+| Shared control / helpers | Controllo condiviso / aiutanti | |
+| claim / unclaim | rivendicare / rilasciare | |
+| bot command examples (misc botCommands.lines) | English | parser reads English |

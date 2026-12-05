@@ -344,10 +344,10 @@
     "usedByGetSet_one": "Usata da {{count}} nodo. Trascinala da sinistra sull'area di lavoro per «Ottieni» o «Imposta».",
     "usedByGetSet_other": "Usata da {{count}} nodi. Trascinala da sinistra sull'area di lavoro per «Ottieni» o «Imposta».",
     "libraryNewer": "La tua libreria ha una versione più recente di «{{name}}» (versione {{version}}; questa copia è la versione {{current}}).",
-    "markerHelp_one": "Nella mappa: un <code>ls_marker</code> con <code>kind</code> «{{id}}». Usato da {{count}} nodo; trascinalo sull'area di lavoro per «Trova marcatore».",
-    "markerHelp_other": "Nella mappa: un <code>ls_marker</code> con <code>kind</code> «{{id}}». Usato da {{count}} nodi; trascinalo sull'area di lavoro per «Trova marcatore».",
-    "markerHelpPath_one": "Nella mappa: un <code>ls_marker</code> con <code>kind</code> «{{id}}», uno per punto con ordine 1, 2, 3…. Usato da {{count}} nodo; trascinalo sull'area di lavoro per «Trova marcatore».",
-    "markerHelpPath_other": "Nella mappa: un <code>ls_marker</code> con <code>kind</code> «{{id}}», uno per punto con ordine 1, 2, 3…. Usato da {{count}} nodi; trascinalo sull'area di lavoro per «Trova marcatore».",
+    "markerHelp_one": "Nella mappa: un <code>ls_marker</code> con <code>kind</code> «{{id}}». Usato da {{count}} nodo; trascinalo sull'area di lavoro per «Cerca marcatore».",
+    "markerHelp_other": "Nella mappa: un <code>ls_marker</code> con <code>kind</code> «{{id}}». Usato da {{count}} nodi; trascinalo sull'area di lavoro per «Cerca marcatore».",
+    "markerHelpPath_one": "Nella mappa: un <code>ls_marker</code> con <code>kind</code> «{{id}}», uno per punto con ordine 1, 2, 3…. Usato da {{count}} nodo; trascinalo sull'area di lavoro per «Cerca marcatore».",
+    "markerHelpPath_other": "Nella mappa: un <code>ls_marker</code> con <code>kind</code> «{{id}}», uno per punto con ordine 1, 2, 3…. Usato da {{count}} nodi; trascinalo sull'area di lavoro per «Cerca marcatore».",
     "seconds": "{{seconds}} s",
     "looping": "in loop",
     "autoplays": "parte all'inizio di ogni round",
@@ -558,7 +558,7 @@
     "clickOrDrag": "{{description}} (fai clic o trascinalo dentro)",
     "addAnEventGraph": "Aggiungi un event graph (per organizzare: Round, Negozio, Bot...)",
     "comesWithTheApp": "{{description}} · incluso nell'app (doppio clic o trascinalo dentro)",
-    "findMarker": "Trascina sull'area di lavoro per «Trova marcatore»",
+    "findMarker": "Trascina sull'area di lavoro per «Cerca marcatore»",
     "whereUsed": "{{name}}: {{where}}."
   },
   "nodeHelp": {
@@ -1273,7 +1273,7 @@
   "limits": {
     "search_found": "Entità tenute da una ricerca",
     "free_spot_tries": "Tentativi per trovare un posto libero",
-    "aim_trace": "Traccia più lunga di «Punto di mira»",
+    "aim_trace": "Traccia più lunga di «Punto mirato»",
     "tick_rate": "Esecuzioni al secondo di «A ogni tick», al massimo",
     "loop_steps": "Passi di ciclo per frame",
     "fn_loop_steps": "Passi di ciclo in una Funzione",
