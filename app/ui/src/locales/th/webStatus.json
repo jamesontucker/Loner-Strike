@@ -1,0 +1,139 @@
+{
+  "post": {
+    "couldntReachTheApp": "เชื่อมต่อแอปไม่ได้"
+  },
+  "webStatus": {
+    "theServiceMovedToPort": "เซอร์วิสย้ายไปพอร์ต {{port}} แล้ว ใน Cloudflare ให้ชี้ hostname ไปที่ http://localhost:{{port}}",
+    "theServiceIsUpdated": "อัปเดตเซอร์วิสแล้ว",
+    "theServiceIsSetUp": "ติดตั้งเซอร์วิสแล้ว ใบรับรอง HTTPS อาจใช้เวลาสักนาที",
+    "theServiceIsSetUp2": "ติดตั้งเซอร์วิสแล้ว",
+    "updatingTheServiceOn": "กำลังอัปเดตเซอร์วิสบน {{name}}…",
+    "settingUpTheServiceOn": "กำลังติดตั้งเซอร์วิสบน {{name}}…",
+    "turnOffTheServiceFast": "ปิดเซอร์วิสไหม ดาวน์โหลดเร็ว ข้อความ Discord และการควบคุมร่วมกันของผู้ช่วยจะใช้ไม่ได้ด้วย",
+    "turnItOff": "ปิด",
+    "theServiceIsOffYour": "ปิดเซอร์วิสแล้ว การเปลี่ยนแปลงอื่นยังไม่ได้บันทึก",
+    "theServiceIsOff": "ปิดเซอร์วิสแล้ว",
+    "turningOffTheServiceOn": "กำลังปิดเซอร์วิสบน {{name}}…",
+    "settingUp": "กำลังติดตั้ง",
+    "turningOff": "กำลังปิด",
+    "notAnswering": "ไม่ตอบ",
+    "aSmallServiceOnThe": "เซอร์วิสเล็กๆ บนเซิร์ฟ ถ้าใช้อย่างเดียวจะโพสต์ใน Discord ว่าใครเล่นอยู่ ถ้ามีที่อยู่บนโดเมนที่คุณเป็นเจ้าของ จะให้ผู้เล่นดาวน์โหลดเร็ว ให้ผู้ช่วยใช้การควบคุมร่วมกันได้ตอนคอมคุณปิด และบอกชื่อเซิร์ฟ แมพ และผู้เล่นให้เว็บไซต์ของคุณด้วย",
+    "cantReachTheAppShowing": "เชื่อมต่อแอปไม่ได้ แสดงข้อมูลล่าสุดที่แอปรายงานไว้",
+    "service": "เซอร์วิส",
+    "itsOffFillInThe": "ปิดอยู่ กรอกการตั้งค่าแล้วกด “ติดตั้ง”",
+    "runningOnTheServerIt": "ทำงานอยู่บนเซิร์ฟ ส่งข้อความ Discord อยู่ เพิ่มที่อยู่เพื่อใช้ดาวน์โหลดเร็ว การควบคุมร่วมกันของผู้ช่วย และเว็บไซต์ของคุณ",
+    "game": "เกม",
+    "thePageWorksTheGame": "หน้าเว็บใช้งานได้ แต่ตอนนี้เซิร์ฟเกมไม่ตอบ เว็บของคุณจึงแสดงว่าออฟไลน์",
+    "statusPageAddress": "ที่อยู่หน้าสถานะ",
+    "visitCounterAddress": "ที่อยู่ตัวนับผู้เข้าชม",
+    "fastDownloads": "ดาวน์โหลดเร็ว",
+    "pasteTheStatusPageAddress": "วางที่อยู่หน้าสถานะในช่องที่เว็บของคุณถาม",
+    "checkedFromThisComputerEvery": "ตรวจจากเครื่องนี้ทุก 15 วินาที",
+    "turnOff": "ปิด",
+    "settings": "ตั้งค่า",
+    "discord": "Discord",
+    "keepsAMessageInA": "อัปเดตข้อความในช่องว่าใครเล่นอยู่ และโพสต์เมื่อมีคนเข้ามาเล่น อย่างมากชั่วโมงละครั้ง ใช้ได้โดยไม่ต้องมีที่อยู่ {{hookHowto}}",
+    "setAPublicAddressFor": "ตั้งที่อยู่สาธารณะของเซิร์ฟก่อน ที่ <TabLink>ใครเข้าได้</TabLink> เพื่อให้ข้อความบอกวิธีเข้าเซิร์ฟได้",
+    "liveStatusMessage": "ข้อความสถานะสด",
+    "theChannelForTheLive": "ช่องสำหรับข้อความสด",
+    "whenPeopleComeOn": "เมื่อมีคนเข้ามาเล่น",
+    "theChannelPeopleChatIn": "ช่องที่คนคุยกัน",
+    "address": "ที่อยู่",
+    "aNameOnADomain": "ชื่อบนโดเมนที่คุณเป็นเจ้าของ แยกจากที่อยู่ที่ผู้เล่นใช้เชื่อมต่อ เว้นว่างไว้ถ้าต้องการแค่ข้อความ Discord",
+    "neededForFastDownloadsShared": "ต้องมีสำหรับดาวน์โหลดเร็ว การควบคุมร่วมกันของผู้ช่วย และเว็บไซต์ของคุณ ไม่จำเป็นสำหรับ Discord",
+    "howItsReached": "วิธีเข้าถึง",
+    "itsOwnHttpsCaddy": "HTTPS ของตัวเอง (Caddy)",
+    "cloudflareTunnel": "Cloudflare Tunnel",
+    "cloudflareCarriesTheAddressTo": "Cloudflare ส่งที่อยู่ไปถึงเซิร์ฟผ่านทันเนล จึงไม่ต้องเปิดพอร์ต",
+    "theServerAnswersOnIts": "เซิร์ฟตอบเองพร้อมใบรับรอง HTTPS ฟรี เปิดพอร์ต TCP 80 และ 443",
+    "theAppOpensTcp80": "แอปจะเปิด TCP 80 และ 443 บนเครื่อง ถ้าผู้ให้บริการมีไฟร์วอลล์ของตัวเอง (เช่น Cloud Firewall ของ Hetzner) ให้อนุญาต TCP 80 และ 443 ที่นั่นด้วย Caddy จะได้ใบรับรองเองเมื่อชื่อชี้มาที่เซิร์ฟแล้ว",
+    "usingTheCloudflareTunnelAlready": "ใช้ Cloudflare Tunnel ที่มีอยู่แล้วบนเครื่องนี้",
+    "inCloudflareTheTunnelsPublic": "ใน Cloudflare public hostname ของทันเนล {{domain}} ควรชี้ไปที่ <code>{{service}}</code>",
+    "theresACloudflareTunnelOn": "มี Cloudflare Tunnel บนเครื่องนี้แต่ไม่ได้ทำงาน เริ่มใหม่ผ่าน SSH ด้วย sudo systemctl start cloudflared หรือวางโทเค็นด้านล่างเพื่อสร้างใหม่",
+    "inCloudflareOpenZeroTrust": "ใน Cloudflare เปิด Zero Trust › Networks › Tunnels แล้วสร้างทันเนลชนิด Cloudflared",
+    "addAPublicHostnameWith": "เพิ่ม public hostname: {{domain}} โดยใช้ service <code>{{service}}</code>",
+    "onTheInstallConnectorPage": "ในหน้า Install connector คัดลอกโทเค็น (ข้อความยาวๆ ต่อจาก cloudflared service install) แล้ววางที่นี่",
+    "tunnelToken": "โทเค็นทันเนล",
+    "keptOnThisComputerAnd": "เก็บไว้บนเครื่องนี้และบนเซิร์ฟ อ่านได้เฉพาะผู้ดูแลระบบของเครื่อง จะไม่แสดงอีกหลังบันทึก",
+    "saved": "บันทึกแล้ว",
+    "pasteTheToken": "วางโทเค็น",
+    "playersGetMissingMapsSounds": "ผู้เล่นได้แมพ เสียง และโมเดลที่ขาดจากที่นี่ในไม่กี่วินาที แทนที่จะโหลดช้าๆ จากเกม ตั้งที่อยู่ดาวน์โหลดของเซิร์ฟให้เอง",
+    "playersGetMissingMapsSounds2": "ผู้เล่นได้แมพ เสียง และโมเดลที่ขาดในไม่กี่วินาที แทนที่จะโหลดช้าๆ จากเกม ใส่ที่อยู่ด้านบนก่อน",
+    "sitesThatMayShowIt": "เว็บไซต์ที่แสดงได้ (ไม่ใส่ก็ได้)",
+    "yourSitesAddressBrowsersOnly": "ที่อยู่เว็บไซต์ของคุณ เบราว์เซอร์จะให้เฉพาะเว็บเหล่านี้อ่านสถานะสดของเซิร์ฟ บรรทัดละหนึ่งเว็บ",
+    "enterAnAddressAboveFirst": "ใส่ที่อยู่ด้านบนก่อน",
+    "sitesThatMayShowIt2": "เว็บไซต์ที่แสดงได้",
+    "onlyForShowingTheServers": "ใช้แค่สำหรับแสดงชื่อเซิร์ฟ แมพ และผู้เล่นบนเว็บของคุณเอง เว้นว่างไว้ถ้าไม่มีเว็บ",
+    "visitCounterCountsEachVisit": "ตัวนับผู้เข้าชม<span>นับทุกการเข้าชมเว็บของคุณ ไม่เก็บที่อยู่และไม่ใช้คุกกี้ ต้องมีเว็บไซต์ด้านบน</span>",
+    "visitCounter": "ตัวนับผู้เข้าชม",
+    "savedTokensAndLinksShow": "โทเค็นและลิงก์ที่บันทึกไว้แสดงบนเครื่องที่รัน Loner-Strike ที่นี่แทนที่ได้อย่างเดียว",
+    "saveAndUpdate": "บันทึกและอัปเดต",
+    "install": "ติดตั้ง",
+    "updatingTheService": "กำลังอัปเดตเซอร์วิส…",
+    "settingUpTheService": "กำลังติดตั้งเซอร์วิส…",
+    "unsavedChanges": "มีการเปลี่ยนแปลงที่ยังไม่บันทึก",
+    "settingUpInstalls": "ครั้งแรกอาจใช้เวลาหนึ่งถึงสองนาที ระหว่างติดตั้ง {{name}}",
+    "playingOn": "{{name}}, เล่นอยู่ {{players}} จาก {{max_players}} คน บน {{map}}",
+    "playingOnBots_other": "{{name}}, เล่นอยู่ {{players}} จาก {{max_players}} คน บน {{map}} (บอท {{count}} ตัว)",
+    "yourAddress": "ที่อยู่ของคุณ",
+    "running": "ทำงานอยู่",
+    "off": "ปิดอยู่",
+    "turningOffBusy": "กำลังปิด…",
+    "settingUpInstallsService": "ครั้งแรกอาจใช้เวลาหนึ่งถึงสองนาที ระหว่างติดตั้งเซอร์วิส",
+    "dnsRecordAt": "เพิ่ม DNS record สำหรับ {{domain}}: ชนิด A ชี้ไปที่ {{ip}} ถ้าใช้ Cloudflare ให้ใช้เมฆสีเทา (DNS only) หรือเมฆสีส้มพร้อมตั้ง SSL/TLS เป็น Full",
+    "dnsRecordAtServer": "เพิ่ม DNS record สำหรับ {{domain}}: ชนิด A ชี้ไปที่ที่อยู่ IP ของเซิร์ฟ ถ้าใช้ Cloudflare ให้ใช้เมฆสีเทา (DNS only) หรือเมฆสีส้มพร้อมตั้ง SSL/TLS เป็น Full",
+    "pasteStatusAndCounter": "วางที่อยู่หน้าสถานะในช่องที่เว็บของคุณถาม ส่วนที่อยู่ตัวนับให้วางในช่องที่ถามหาตัวนับผู้เข้าชม"
+  },
+  "hookField": {
+    "removedWhenYouSave": "จะเอาออกเมื่อบันทึก",
+    "saved": "บันทึกแล้ว",
+    "webhookUrlFor": "URL เว็บฮุกสำหรับ{{what}}",
+    "keep": "เก็บไว้",
+    "remove": "เอาออก"
+  },
+  "secretInput": {
+    "hide": "ซ่อน",
+    "show": "แสดง"
+  },
+  "portNote": {
+    "portInUse": "พอร์ต {{usualPort}} มีการใช้บนเครื่องนี้แล้ว เซิร์ฟนี้จึงใช้พอร์ต {{port}} ใช้ <code>http://localhost:{{port}}</code> ใน Cloudflare"
+  },
+  "pagesPreviews": {
+    "addCloudflarePagesPreviews": "เพิ่ม Cloudflare Pages previews",
+    "pagesProjectName": "ชื่อโปรเจกต์ Pages",
+    "add": "เพิ่ม",
+    "cancel": "ยกเลิก"
+  },
+  "health": {
+    "sharedControl": "ควบคุมร่วมกัน",
+    "fastDownloads": "ดาวน์โหลดเร็ว",
+    "discordLiveMessage": "ข้อความสดใน Discord",
+    "discordPosts": "โพสต์ใน Discord",
+    "checkingTheRestFromOutside": "กำลังตรวจส่วนที่เหลือจากภายนอก…",
+    "working": "ใช้งานได้",
+    "notWorking": "ใช้งานไม่ได้: {{why}}",
+    "checkAgain": "ตรวจอีกครั้ง",
+    "checking": "กำลังตรวจ…"
+  },
+  "copyRow": {
+    "copied": "คัดลอกแล้ว",
+    "couldntCopySelectTheText": "คัดลอกไม่ได้ ให้เลือกข้อความเองแทน",
+    "copy": "คัดลอก"
+  },
+  "hookHelp": {
+    "keptOnThisComputerAnd": "เก็บไว้บนเครื่องนี้และบนเซิร์ฟ อ่านได้เฉพาะผู้ดูแลระบบของเครื่อง จะไม่แสดงอีกหลังบันทึก"
+  },
+  "title": {
+    "websiteDownloadsDiscord": "เว็บไซต์ ดาวน์โหลด และ Discord"
+  },
+  "secretShow": {
+    "token": "แสดงโทเค็นทันเนล",
+    "live": "แสดงข้อความสถานะสด",
+    "busy": "แสดง “เมื่อมีคนเข้ามาเล่น”"
+  },
+  "secretHide": {
+    "token": "ซ่อนโทเค็นทันเนล",
+    "live": "ซ่อนข้อความสถานะสด",
+    "busy": "ซ่อน “เมื่อมีคนเข้ามาเล่น”"
+  }
+}
