@@ -254,3 +254,37 @@ a config.
 
 | English | Finnish |
 |---|---|
+| Health (server tab) / Security and health | Kunto / Turvallisuus ja kunto |
+| Welcome page / Find servers / Rotation & extras | Tervetulosivu / Etsi palvelimia / Kierto ja lisät |
+| AI & voice (server tab) | Tekoäly ja ääni |
+| written lines (bot chat) | valmiit repliikit |
+| personality levels Plain / Mild / Normal / Strong / Exaggerated | Pelkistetty / Lievä / Normaali / Vahva / Liioiteltu |
+| Kill all / Kick all | Tapa kaikki / Potkaise kaikki |
+| Run full setup | Täysi käyttöönotto |
+| Use on your phone / phone access / sign out (phones) | Puhelimella / puhelinkäyttö / kirjata ulos |
+| Lost track of X | ”X:n tilaa ei enää tiedetä” (Poiston tilaa ei enää tiedetä.) |
+| kinds of people / trait / weight / regular | ihmistyypit / ominaisuus / paino / vakiopelaaja |
+| play styles rusher, roamer, lurker, camper, knifer, nade thrower | rushaaja, kiertelijä, lurkkaaja, kemppari, puukottaja, kranunheittäjä |
+| salty / tilty / chill | suolainen / tilttaaja / rento |
+| god mode / noclip / slay / slap / freeze / unfreeze | god mode / noclip / tappaa / läimäyttää / jäädyttää / sulattaa |
+| Bring to me / Go to them | Tuo luokseni / Mene hänen luokseen |
+| Owner / Admin / Moderator / VIP | Omistaja / Admin / Moderaattori / VIP |
+| Prisoners / Guards (Jailbreak) | Vangit / Vartijat; warden = vanginvartija |
+| player name in a case slot | "pelaaja {{name}}" / "pelaajalle {{name}}" or colon: "Potkaistu: {{name}}" |
+
+### In-game option labels (GMS_*_V; app notes quote them)
+
+| English | Finnish |
+|---|---|
+| Fixed / Fill server / Per human | Kiinteä / Täytä palvelin / Ihmistä kohden |
+| Minimal / Radio (bot_chatter) | Vähäinen / Radio |
+| None | Ei mitään |
+| Remove (map weapons) | Poista |
+| Players vote / Next on the list / Random from the list | Pelaajat äänestävät / Seuraava listalta / Satunnainen listalta |
+| Friendly / Normal / Toxic | Ystävällinen / Normaali / Toksinen |
+| Closet / Mixed / Rage | Piilo / Sekalainen / Rage |
+| Rarely / Their own way / Mostly / Always | Harvoin / Omalla tavallaan / Useimmiten / Aina |
+| Spawn protection | Spawnisuoja |
+| Bots can be rude | Botit saavat olla töykeitä |
+| Plain (personality) / Random (spawns) | Pelkistetty / Satunnainen |
+| Welcome screen | Tervetuloruutu |
