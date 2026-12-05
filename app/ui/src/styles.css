@@ -709,7 +709,9 @@ input[type="checkbox"]:disabled { opacity: .5; cursor: default; }
   .slider-row { grid-template-columns: auto 1fr 40px; }
   .slider-row .row { grid-column: 1 / -1; }
   .slider-row.wide-out { grid-template-columns: auto 1fr 56px; }
-  .slider-row.wide-out > .muted { grid-column: 1 / -1; }
+  /* the status beside a slider ("6 of 8 playing") takes its own line: in the first column it widened
+     the label column and squeezed the slider to a dot in longer languages (Malay, Kazakh) */
+  .slider-row > .muted { grid-column: 1 / -1; }
   .teams { grid-template-columns: 1fr; }
   .prow { grid-template-columns: 1fr 56px 52px; min-height: 44px; }
   .prow .num:not(.kd) { display: none; }
