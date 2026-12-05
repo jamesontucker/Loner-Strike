@@ -110,7 +110,7 @@
   },
   "botCommands": {
     "title": "Botlarga nima deyish mumkin",
-    "note": "Jamoa chatida, «Botlar chatingizga javob beradi» yoqiq bo‘lsa, shularga yaqin har qanday ibora ishlaydi (botlar inglizcha tushunadi). Faqat bittasidan so‘rash uchun bot ismidan boshlang. Har bir bot xarakteriga qarab hal qiladi: lurker chaqiriqni e’tiborsiz qoldirishi mumkin, puli ko‘pi sizga AWP olib berishi mumkin va ko‘pincha kimdir javob beradi.",
+    "note": "Jamoa chatida, «Botlar chatingizga javob beradi» yoqiq bo‘lsa, shularga yaqin har qanday ibora ishlaydi (botlar o‘zbekcha ham, inglizcha ham tushunadi). Faqat bittasidan so‘rash uchun bot ismidan boshlang. Har bir bot xarakteriga qarab hal qiladi: lurker chaqiriqni e’tiborsiz qoldirishi mumkin, puli ko‘pi sizga AWP olib berishi mumkin va ko‘pincha kimdir javob beradi.",
     "group": {
       "moving": "Harakat",
       "buying": "Xarid",
@@ -121,13 +121,13 @@
       "fun": "Shunchaki qiziqish uchun"
     },
     "lines": {
-      "moving": "go b, rush a, split a, everyone mid, go b slow, fake b, fall back, watch flank, follow me, trade me, come here, wait here, nvm",
-      "buying": "eco, force, full buy, someone buy me an awp, drop me an ak, give me the bomb",
-      "grenades": "flash for me, flash long, smoke mid, nade them",
-      "callouts": "two long, awp mid, they're all b, bomb b, one short he's low",
-      "bomb": "plant b, plant here, go defuse, where's the bomb",
-      "questions": "money?, what gun?, hp?, how many kills?, got armor?, how many left?, where are they?, where are you?, who has awp?, are they eco?",
-      "fun": "jump, crouch spam, spray that wall"
+      "moving": "b ga bor, a ga rash, a split, hamma midga, b ga sekin, b feyk, orqaga chekin, flangni qarab tur, orqamdan yur, meni trade qil, bu yoqqa kel, shu yerda kut, kerak emas",
+      "buying": "eko, fors, full olamiz, kimdir menga awp olib bersin, menga ak tashla, bombani menga ber",
+      "grenades": "menga flesh tashla, longga flesh, midga smoke tashla, granata tashlanglar",
+      "callouts": "longda ikkita, midda awp, hammasi b da, bomba b da, shortda bitta joni kam",
+      "bomb": "b ga qo'y, shu yerga qo'y, borib o'chir, bomba qayerda",
+      "questions": "pul?, qanaqa qurol?, hp?, nechta kill?, bronya bormi?, nechta qoldi?, ular qayerda?, qayerdasan?, awp kimda?, ular ekomi?",
+      "fun": "sakra, o'tir tur, anavi devorga spray qil"
     }
   },
   "docs": {

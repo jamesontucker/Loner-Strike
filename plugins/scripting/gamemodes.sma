@@ -24,6 +24,7 @@
 */
 
 #include <amxmodx>
+#include <ls_botlang>
 #include <amxmisc>
 #include <cstrike>
 #include <fun>
@@ -117,9 +118,10 @@ new const SETTINGS[][SettingData] =
 	{ "gm_botchat_humans",  "Bots answer your chat", "1 0",                      "On Off",                              CAT_BOT,    SC_GLOBAL, "" },
 	{ "gm_botchat_obey",    "Bots follow orders", "0 1 2 3",                "Rarely|Their own way|Mostly|Always",  CAT_BOT,    SC_GLOBAL, "" },
 	// the bots' language (ls_botlang.inc): auto is the host's (the app's language); some from elsewhere
-	{ "gm_botlang",         "Bots' language",   "auto en de es lv pl bp ru tr ua cn", "Same as the app|English|Deutsch|Español|Latviešu|Polski|Português (BR)|Русский|Türkçe|Українська|中文", CAT_BOT, SC_GLOBAL, "" },
+	// (their choices, every language, come from ls_botlang.inc: setting_choices)
+	{ "gm_botlang",         "Bots' language",   "", "", CAT_BOT, SC_GLOBAL, "" },
 	{ "gm_botlang_mix",     "Bots from elsewhere", "0 10 20 35 50",         "None|A few|Some|Many|Half",           CAT_BOT,    SC_GLOBAL, "" },
-	{ "gm_botlang_other",   "Their language",   "en any de es lv pl bp ru tr ua cn", "English|Any|Deutsch|Español|Latviešu|Polski|Português (BR)|Русский|Türkçe|Українська|中文", CAT_BOT, SC_GLOBAL, "" },
+	{ "gm_botlang_other",   "Their language",   "", "", CAT_BOT, SC_GLOBAL, "" },
 	{ "gm_botchat_deadchat", "Dead bots' chat", "1 0",                      "Everyone sees it|Only the dead",      CAT_BOT,    SC_GLOBAL, "" },
 	{ "gm_botchat_stop",    "Bots stop to type", "1 0",                     "On Off",                              CAT_BOT,    SC_GLOBAL, "" },
 	{ "gm_hb_reaction",     "Human reaction times", "1 0",                  "On Off",                              CAT_BOT,    SC_GLOBAL, "" },
@@ -3077,7 +3079,7 @@ stock diff_name(id, d)
 // has one per value (values ""/llen 0: just the name).
 setting_lang(id, s, const values[], name[], nlen, labels[], llen)
 {
-	new up[40], key[48], t[512]
+	new up[40], key[48], t[640]
 	copy(up, charsmax(up), SETTINGS[s][SD_Cvar])
 	strtoupper(up)
 	formatex(key, charsmax(key), "GMS_%s", up)
@@ -4044,6 +4046,18 @@ setting_choices(s, values[], vlen, labels[], llen)
 		copy(values, vlen, LANG_VALUES)
 		copy(labels, llen, LANG_LABELS)
 	}
+	// the bots' language and the others': every language the bots speak, by its own name
+	new bool:main = bool:equal(SETTINGS[s][SD_Cvar], "gm_botlang")
+	if (main || equal(SETTINGS[s][SD_Cvar], "gm_botlang_other"))
+	{
+		copy(values, vlen, main ? "auto" : "en any")
+		copy(labels, llen, main ? "Same as the app" : "English|Any")
+		for (new l = main ? 0 : 1; l < LS_LANGS; l++)
+		{
+			add(values, vlen, fmt(" %s", LS_LANG_CODE[l]))
+			add(labels, llen, fmt("|%s", LS_LANG_NAME[l]))
+		}
+	}
 	if (equal(SETTINGS[s][SD_Cvar], "bot_profile_db") && !file_exists("BotProfileEnhanced.db", true))
 	{
 		copy(values, vlen, "BotProfile.db")
@@ -4147,7 +4161,7 @@ show_settings(id, cat, page)
 	else
 		formatex(title, charsmax(title), "%L", id, "GM_SET_SAVED_MODE", head, mode_shown(id, g_Cur))
 	new menu = gm_menu(title, "settings_handler")
-	new text[128], info[16], label[48], cur[40], svals[128], slabels[512]
+	new text[128], info[16], label[48], cur[40], svals[256], slabels[640]
 
 	if (cat == CAT_BOT)
 	{
@@ -4219,7 +4233,7 @@ public settings_handler(id, menu, item)
 	parse(info, scat, charsmax(scat), sidx, charsmax(sidx))
 	new cat = str_to_num(scat), s = str_to_num(sidx)
 
-	new cur[40], val[40], svals[128], slabels[512]
+	new cur[40], val[40], svals[256], slabels[640]
 	get_cvar_string(SETTINGS[s][SD_Cvar], cur, charsmax(cur))
 	setting_choices(s, svals, charsmax(svals), slabels, charsmax(slabels))
 	next_value(svals, cur, val, charsmax(val))
@@ -4913,7 +4927,7 @@ public srv_status()
 			g_ModeId[i], esc, esc2, g_ModeFlags[i], g_ModeCmd[i][0] != 0)
 	}
 
-	new svals[128], slabels[512]
+	new svals[256], slabels[640]
 	for (new s = 0; s < sizeof SETTINGS; s++)
 	{
 		if (SETTINGS[s][SD_Cat] == CAT_HIDDEN)

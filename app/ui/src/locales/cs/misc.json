@@ -111,7 +111,7 @@
   },
   "botCommands": {
     "title": "Co můžeš botům říct",
-    "note": "V týmovém chatu funguje cokoli podobného, když je zapnuté „Boti ti odpovídají“. Začni jménem bota, ať se ptáš jen jeho. Každý bot se rozhodne podle své povahy: lurker může call ignorovat, bohatý ti tu AWP koupí a většinou někdo odpoví. Boti zatím rozumí jen anglickým povelům, takže je piš anglicky.",
+    "note": "V týmovém chatu funguje cokoli podobného, když je zapnuté „Boti ti odpovídají“. Začni jménem bota, ať se ptáš jen jeho. Každý bot se rozhodne podle své povahy: lurker může call ignorovat, bohatý ti tu AWP koupí a většinou někdo odpoví. Boti rozumí povelům česky i anglicky.",
     "group": {
       "moving": "Pohyb",
       "buying": "Nákup",
@@ -122,13 +122,13 @@
       "fun": "Jen pro zábavu"
     },
     "lines": {
-      "moving": "go b, rush a, split a, everyone mid, go b slow, fake b, fall back, watch flank, follow me, trade me, come here, wait here, nvm",
-      "buying": "eco, force, full buy, someone buy me an awp, drop me an ak, give me the bomb",
-      "grenades": "flash for me, flash long, smoke mid, nade them",
-      "callouts": "two long, awp mid, they're all b, bomb b, one short he's low",
-      "bomb": "plant b, plant here, go defuse, where's the bomb",
-      "questions": "money?, what gun?, hp?, how many kills?, got armor?, how many left?, where are they?, where are you?, who has awp?, are they eco?",
-      "fun": "jump, crouch spam, spray that wall"
+      "moving": "jdem b, rush a, split a, všichni mid, b pomalu, fejk b, ustupte, hlídej flank, za mnou, pomsti mě, pojď sem, čekej tady, neřeš",
+      "buying": "eko, force, full buy, ať mi někdo koupí awp, hoď mi kalacha, dej mi bombu",
+      "grenades": "flashni mi, flash na long, smoke na mid, hoď na ně granát",
+      "callouts": "dva long, awp mid, všichni jsou na b, bomba b, jeden short má málo",
+      "bomb": "plantni b, plantni tady, jdi defuzovat, kde je bomba",
+      "questions": "prachy?, jakou zbraň?, hp?, kolik killů?, máš vestu?, kolik jich zbývá?, kde jsou?, kde jsi?, kdo má awp?, mají eco?",
+      "fun": "skákej, dřepuj, nasprejuj tu zeď"
     }
   },
   "docs": {

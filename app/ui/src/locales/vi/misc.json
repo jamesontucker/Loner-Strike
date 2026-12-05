@@ -109,7 +109,7 @@
   },
   "botCommands": {
     "title": "Những gì bạn có thể bảo bot",
-    "note": "Cách nói gần giống các câu này đều được, trong chat đội, khi bật “Bot trả lời chat”. Bắt đầu bằng tên một bot để chỉ hỏi bot đó. Mỗi bot quyết định theo tính cách: lurker có thể lờ đi, bot nhiều tiền có thể mua cho bạn khẩu AWP, và thường sẽ có bot trả lời. Bot hiện chỉ hiểu chat tiếng Anh.",
+    "note": "Cách nói gần giống các câu này đều được, trong chat đội, khi bật “Bot trả lời chat”. Bắt đầu bằng tên một bot để chỉ hỏi bot đó. Mỗi bot quyết định theo tính cách: lurker có thể lờ đi, bot nhiều tiền có thể mua cho bạn khẩu AWP, và thường sẽ có bot trả lời. Bot hiểu lệnh bằng tiếng Việt (có dấu hay không dấu đều được) và cả tiếng Anh.",
     "group": {
       "moving": "Di chuyển",
       "buying": "Mua đồ",
@@ -120,13 +120,13 @@
       "fun": "Cho vui"
     },
     "lines": {
-      "moving": "go b, rush a, split a, everyone mid, go b slow, fake b, fall back, watch flank, follow me, trade me, come here, wait here, nvm",
-      "buying": "eco, force, full buy, someone buy me an awp, drop me an ak, give me the bomb",
-      "grenades": "flash for me, flash long, smoke mid, nade them",
-      "callouts": "two long, awp mid, they're all b, bomb b, one short he's low",
-      "bomb": "plant b, plant here, go defuse, where's the bomb",
-      "questions": "money?, what gun?, hp?, how many kills?, got armor?, how many left?, where are they?, where are you?, who has awp?, are they eco?",
-      "fun": "jump, crouch spam, spray that wall"
+      "moving": "đi b, rush a, chia a, ae mid, đi b từ từ, fake b, lùi lại, canh sườn, theo tao, trade cho tao, lại đây, đợi ở đây, thôi khỏi",
+      "buying": "eco, force, full buy, ai mua cho tao con awp, quăng cho tao con ak, đưa bom cho tao",
+      "grenades": "flash cho tao, flash long, khói mid, ném lựu vào tụi nó",
+      "callouts": "2 đứa long, awp mid, tụi nó b hết, bom b, 1 đứa short yếu máu",
+      "bomb": "cài b, cài ở đây, đi gỡ bom, bom đâu",
+      "questions": "còn bao nhiêu tiền?, cầm súng gì?, còn bao nhiêu máu?, giết được mấy đứa?, có giáp không?, còn mấy đứa?, tụi nó đâu?, mày đâu?, ai có awp?, tụi nó eco à?",
+      "fun": "nhảy, ngồi lên ngồi xuống, xịt sơn lên tường"
     }
   },
   "docs": {

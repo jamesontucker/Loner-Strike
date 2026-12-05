@@ -110,7 +110,7 @@
   },
   "botCommands": {
     "title": "Ce que tu peux dire aux bots",
-    "note": "Toute formulation proche fonctionne, dans le chat d'équipe, avec « Les bots te répondent » activé. Commence par le nom d'un bot pour ne t'adresser qu'à lui. Chaque bot décide selon sa personnalité : un lurker peut ignorer un call, un riche peut t'acheter cette AWP, et la plupart du temps quelqu'un répond. Les bots ne comprennent que l'anglais pour l'instant.",
+    "note": "Toute formulation proche fonctionne, dans le chat d'équipe, avec « Les bots te répondent » activé. Commence par le nom d'un bot pour ne t'adresser qu'à lui. Chaque bot décide selon sa personnalité : un lurker peut ignorer un call, un riche peut t'acheter cette AWP, et la plupart du temps quelqu'un répond. Les bots comprennent les ordres en français (et en anglais).",
     "group": {
       "moving": "Déplacements",
       "buying": "Achats",
@@ -121,13 +121,13 @@
       "fun": "Juste pour le fun"
     },
     "lines": {
-      "moving": "go b, rush a, split a, everyone mid, go b slow, fake b, fall back, watch flank, follow me, trade me, come here, wait here, nvm",
-      "buying": "eco, force, full buy, someone buy me an awp, drop me an ak, give me the bomb",
-      "grenades": "flash for me, flash long, smoke mid, nade them",
-      "callouts": "two long, awp mid, they're all b, bomb b, one short he's low",
-      "bomb": "plant b, plant here, go defuse, where's the bomb",
-      "questions": "money?, what gun?, hp?, how many kills?, got armor?, how many left?, where are they?, where are you?, who has awp?, are they eco?",
-      "fun": "jump, crouch spam, spray that wall"
+      "moving": "go b, rush a, split a, tout le monde mid, b doucement, fake b, on recule, surveille les arrières, suis-moi, trade-moi, viens ici, attends ici, laisse tomber",
+      "buying": "eco, force, full buy, qqn m'achète une awp, drop-moi une ak, file-moi la bombe",
+      "grenades": "flash pour moi, flash long, smoke mid, balance une grenade sur eux",
+      "callouts": "deux long, awp mid, ils sont tous en b, bombe en b, un short il est low",
+      "bomb": "pose en b, pose ici, va defuse, elle est où la bombe",
+      "questions": "thunes?, t'as quelle arme?, hp?, combien de kills?, t'as un gilet?, il en reste combien?, ils sont où?, t'es où?, qui a l'awp?, ils sont en eco?",
+      "fun": "saute, spam accroupi, spray ce mur"
     }
   },
   "docs": {

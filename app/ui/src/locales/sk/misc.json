@@ -111,7 +111,7 @@
   },
   "botCommands": {
     "title": "Čo môžeš botom povedať",
-    "note": "V tímovom chate funguje čokoľvek podobné, keď je zapnuté „Boti odpovedajú na tvoj chat“. Začni menom bota, ak sa chceš pýtať len jeho. Každý bot sa rozhodne podľa svojej povahy: lurker môže call ignorovať, bohatý ti tú AWP kúpi a väčšinou niekto odpovie. Boti zatiaľ rozumejú len anglickým príkazom, tak ich píš po anglicky.",
+    "note": "V tímovom chate funguje čokoľvek podobné, keď je zapnuté „Boti odpovedajú na tvoj chat“. Začni menom bota, ak sa chceš pýtať len jeho. Každý bot sa rozhodne podľa svojej povahy: lurker môže call ignorovať, bohatý ti tú AWP kúpi a väčšinou niekto odpovie. Boti rozumejú príkazom po slovensky aj po anglicky.",
     "group": {
       "moving": "Pohyb",
       "buying": "Nákup",
@@ -122,13 +122,13 @@
       "fun": "Len pre zábavu"
     },
     "lines": {
-      "moving": "go b, rush a, split a, everyone mid, go b slow, fake b, fall back, watch flank, follow me, trade me, come here, wait here, nvm",
-      "buying": "eco, force, full buy, someone buy me an awp, drop me an ak, give me the bomb",
-      "grenades": "flash for me, flash long, smoke mid, nade them",
-      "callouts": "two long, awp mid, they're all b, bomb b, one short he's low",
-      "bomb": "plant b, plant here, go defuse, where's the bomb",
-      "questions": "money?, what gun?, hp?, how many kills?, got armor?, how many left?, where are they?, where are you?, who has awp?, are they eco?",
-      "fun": "jump, crouch spam, spray that wall"
+      "moving": "choďte b, rush a, rozdeľte sa na a, všetci mid, choďte b potichu, fake b, ustúpte, strážte flank, za mnou, pomsti ma, poď sem, čakaj tu, nevadí",
+      "buying": "eco, force, full buy, nech mi niekto kúpi awp, hoď mi kalacha, daj mi bombu",
+      "grenades": "flashni mi, flash na long, smoke na mid, hoď na nich granát",
+      "callouts": "dvaja long, awp mid, všetci sú na b, bomba b, jeden short má málo",
+      "bomb": "plantni b, plantni tu, choď defuzovať, kde je bomba",
+      "questions": "prachy?, akú zbraň?, hp?, koľko killov?, máš vestu?, koľko ich zostáva?, kde sú?, kde si?, kto má awp?, majú eco?",
+      "fun": "skáč, drepuj, nasprejuj tú stenu"
     }
   },
   "docs": {

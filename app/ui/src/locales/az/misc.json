@@ -121,13 +121,13 @@
       "fun": "Sadəcə əyləncə üçün"
     },
     "lines": {
-      "moving": "go b, rush a, split a, everyone mid, go b slow, fake b, fall back, watch flank, follow me, trade me, come here, wait here, nvm",
-      "buying": "eco, force, full buy, someone buy me an awp, drop me an ak, give me the bomb",
-      "grenades": "flash for me, flash long, smoke mid, nade them",
-      "callouts": "two long, awp mid, they're all b, bomb b, one short he's low",
-      "bomb": "plant b, plant here, go defuse, where's the bomb",
-      "questions": "money?, what gun?, hp?, how many kills?, got armor?, how many left?, where are they?, where are you?, who has awp?, are they eco?",
-      "fun": "jump, crouch spam, spray that wall"
+      "moving": "b-yə gedin, a rush, a-ya bölünün, hamı midə, b-yə yavaş, b fake, geri çəkilin, flankı izlə, dalımca gəl, məni trade elə, bura gəl, burda gözlə, boş ver",
+      "buying": "eko, force, full buy, biri mənə awp alsın, mənə ak at, bombanı mənə ver",
+      "grenades": "mənə fleş at, longa fleş, midə tüstü at, qumbara atın",
+      "callouts": "longda iki, middə awp, hamısı b-də, bomba b-də, şortda biri canı azdı",
+      "bomb": "b-yə qoy, bura qoy, get defuse elə, bomba hardadı",
+      "questions": "pul?, nə silahın var?, can?, neçə kill?, zireh var?, neçəsi qaldı?, hardadılar?, hardasan?, awp kimdədi?, ekodular?",
+      "fun": "tullanın, otur-dur, o divara spreylə"
     }
   },
   "docs": {

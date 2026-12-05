@@ -1159,22 +1159,65 @@ public plugin_cfg()
 // gm_botchat_reload re-reads them.
 
 #define ORDER_LEN 112
-// a phrase: its byte length, then the phrase and its English
-#define OE_LEN  0
-#define OE_FROM 1
-#define OE_TO   (OE_FROM + ORDER_LEN)
-#define OE_SIZE (OE_TO + ORDER_LEN)
+#define ORD_SHORT 20
+#define ORD_LONG  72
+#define ORD_ENG   48
+// a phrase while the tables load: the phrase, then its byte length and its English (g_OrdEng)
+#define OE_LEN  ORD_LONG
+#define OE_ENG  (ORD_LONG + 1)
+#define OE_SIZE (ORD_LONG + 2)
 new Array:g_Ord[LS_LANGS], Array:g_OrdWords[LS_LANGS]
+// (at most this many phrases in one language's table)
+#define ORDER_MAX 16384
 // a language whose distress lines are really caught (lang_guard): only those may go to the model
-new bool:g_LangGuard[LS_LANGS], g_LangGuardN[LS_LANGS]
+new bool:g_LangGuard[LS_LANGS], g_LangGuardN[LS_LANGS], bool:g_LangGuardDone[LS_LANGS]
 #define LANG_GUARD_MIN 8
-// the same phrases, sorted, apart (quicker to read one string than a whole entry)
-new Array:g_OrdFrom[LS_LANGS], Array:g_OrdTo[LS_LANGS]
+// the same phrases, sorted, kept small (38 tables, some of thousands of phrases): a phrase of up to
+// ORD_SHORT bytes in g_OrdShort, a longer one in g_OrdLong, and its English once in g_OrdEng (the
+// tables share a few thousand English phrases); g_OrdKey has, for each phrase in order, its first
+// two bytes as a key into a line's byte pairs (PAIR_KEYS: always looked at, so the 38 tables
+// aren't all searched for every line), which array it's in and where, and g_OrdTo its English's index
+new Array:g_OrdShort[LS_LANGS], Array:g_OrdLong[LS_LANGS], Array:g_OrdTo[LS_LANGS], Array:g_OrdKey[LS_LANGS]
+new Array:g_OrdEng, Trie:g_OrdEngAt
+#define PAIR_KEYS 4096
+// (an entry of g_OrdKey: key in bits 0-12, long in bit 13, the index from bit 14)
+ord_count(l)
+{
+	return g_OrdKey[l] == Invalid_Array ? 0 : ArraySize(g_OrdKey[l])
+}
+ord_key(l, i)
+{
+	new k = ArrayGetCell(g_OrdKey[l], i) & 0x1FFF
+	return k == PAIR_KEYS ? -1 : k
+}
+ord_from(l, i, from[], len)
+{
+	new e = ArrayGetCell(g_OrdKey[l], i)
+	ArrayGetString((e & 0x2000) ? g_OrdLong[l] : g_OrdShort[l], e >>> 14, from, len)
+}
+ord_to(l, i, to[], len)
+{
+	ArrayGetString(g_OrdEng, ArrayGetCell(g_OrdTo[l], i), to, len)
+}
+pair_key(a, b)
+{
+	return ((a & 0xFF) * 131 + (b & 0xFF)) & (PAIR_KEYS - 1)
+}
 
-// The languages written in Latin letters with marks (they're read without them)
+// The byte pairs in a line, for pair_key
+line_pairs(const msg[], bool:pairs[PAIR_KEYS])
+{
+	for (new i = 0; i < PAIR_KEYS; i++)
+		pairs[i] = false
+	for (new i = 0; msg[i] && msg[i + 1]; i++)
+		pairs[pair_key(msg[i], msg[i + 1])] = true
+}
+
+// The languages read without their marks (Latin letters, and Greek's accents): all but English,
+// the Cyrillic ones (ru uk bg kk mn be), Chinese, Japanese and Korean
 bool:lang_latin(l)
 {
-	return l == 1 || l == 2 || l == 3 || l == 4 || l == 5 || l == 7
+	return l > 0 && l != 6 && l != 8 && l != 9 && l != 11 && l != 21 && l != 26 && l != 32 && l < 35
 }
 
 orders_load()
@@ -1189,6 +1232,13 @@ orders_load()
 		ArrayClear(g_Ord[l])
 		ArrayClear(g_OrdWords[l])
 	}
+	if (g_OrdEng == Invalid_Array)
+	{
+		g_OrdEng = ArrayCreate(ORD_ENG)
+		g_OrdEngAt = TrieCreate()
+	}
+	ArrayClear(g_OrdEng)
+	TrieClear(g_OrdEngAt)
 	new dir[160], file[64]
 	formatex(dir, charsmax(dir), "%s/gamemodes/orders", g_CfgDir)
 	new h = open_dir(dir, file, charsmax(file))
@@ -1208,29 +1258,45 @@ orders_load()
 	}
 	while (next_file(h, file, charsmax(file)))
 	close_dir(h)
-	// longest first, so "go b slow" wins over "go b"
-	new e[OE_SIZE], from[ORDER_LEN], to[ORDER_LEN]
+	// longest first, so "go b slow" wins over "go b" (counted out by length: a sort with a
+	// callback is slow on tables of thousands)
+	new from[ORDER_LEN]
+	static order[ORDER_MAX], at_len[ORD_LONG + 1]
 	for (new l = 0; l < LS_LANGS; l++)
 	{
-		if (ArraySize(g_Ord[l]) > 1)
-			ArraySort(g_Ord[l], "order_longer")
-		if (g_OrdFrom[l] == Invalid_Array)
+		new n = min(ArraySize(g_Ord[l]), ORDER_MAX)
+		for (new k = 0; k <= ORD_LONG; k++)
+			at_len[k] = 0
+		for (new i = 0; i < n; i++)
+			at_len[ArrayGetCell(g_Ord[l], i, OE_LEN)]++
+		for (new k = ORD_LONG, pos = 0; k >= 0; k--)
 		{
-			g_OrdFrom[l] = ArrayCreate(ORDER_LEN)
-			g_OrdTo[l] = ArrayCreate(ORDER_LEN)
+			new c = at_len[k]
+			at_len[k] = pos
+			pos += c
 		}
-		ArrayClear(g_OrdFrom[l])
-		ArrayClear(g_OrdTo[l])
-		for (new i = 0; i < ArraySize(g_Ord[l]); i++)
+		for (new i = 0; i < n; i++)
+			order[at_len[ArrayGetCell(g_Ord[l], i, OE_LEN)]++] = i
+		if (g_OrdKey[l] == Invalid_Array)
 		{
-			ArrayGetArray(g_Ord[l], i, e)
-			for (new k = 0; k < ORDER_LEN; k++)
-			{
-				from[k] = e[OE_FROM + k]
-				to[k] = e[OE_TO + k]
-			}
-			ArrayPushString(g_OrdFrom[l], from)
-			ArrayPushString(g_OrdTo[l], to)
+			g_OrdShort[l] = ArrayCreate(ORD_SHORT + 1)
+			g_OrdLong[l] = ArrayCreate(ORD_LONG)
+			g_OrdTo[l] = ArrayCreate()
+			g_OrdKey[l] = ArrayCreate()
+		}
+		ArrayClear(g_OrdShort[l])
+		ArrayClear(g_OrdLong[l])
+		ArrayClear(g_OrdTo[l])
+		ArrayClear(g_OrdKey[l])
+		for (new k = 0; k < n; k++)
+		{
+			new i = order[k]
+			ArrayGetString(g_Ord[l], i, from, ORD_LONG - 1)
+			ArrayPushCell(g_OrdTo[l], ArrayGetCell(g_Ord[l], i, OE_ENG))
+			new bool:long = strlen(from) > ORD_SHORT
+			new idx = ArrayPushString(long ? g_OrdLong[l] : g_OrdShort[l], from)
+			new key = (from[0] == '#' || !from[1] || from[1] == '#') ? PAIR_KEYS : pair_key(from[0], from[1])
+			ArrayPushCell(g_OrdKey[l], key | (long ? 0x2000 : 0) | (idx << 14))
 		}
 		ArrayClear(g_Ord[l])
 	}
@@ -1244,46 +1310,53 @@ orders_load()
 // LANG_GUARD_MIN or more that work, or the language keeps its written lines (ai_lang_ok).
 lang_guard()
 {
-	g_LangGuard[0] = true
-	for (new l = 1; l < LS_LANGS; l++)
+	// (worked out when a language is first asked about, lang_guard_ok: reading a table's distress
+	// phrases means a language check against all the tables for each, too slow for every map start)
+	for (new l = 0; l < LS_LANGS; l++)
 	{
-		g_LangGuard[l] = false
+		g_LangGuardDone[l] = l == 0
+		g_LangGuard[l] = l == 0
 		g_LangGuardN[l] = 0
-		if (g_OrdFrom[l] == Invalid_Array)
-			continue
-		new from[ORDER_LEN], to[ORDER_LEN], m[192], tried
-		for (new i = 0; i < ArraySize(g_OrdTo[l]); i++)
-		{
-			ArrayGetString(g_OrdTo[l], i, to, charsmax(to))
-			if (!distress_line(to))
-				continue
-			ArrayGetString(g_OrdFrom[l], i, from, charsmax(from))
-			copy(m, charsmax(m), from)
-			tried++
-			if (understand(0, m, charsmax(m)) != l)
-				continue
-			normalize(m)
-			if (distress_line(m))
-				g_LangGuardN[l]++
-		}
-		g_LangGuard[l] = g_LangGuardN[l] >= LANG_GUARD_MIN
-		if (!g_LangGuard[l] && tried)
-			log_amx("[botchat] %s: only %d of %d distress phrases are caught, so the model isn't used in it", LS_LANG_DIR[l], g_LangGuardN[l], tried)
 	}
 }
 
-public order_longer(Array:a, i1, i2, const data[], size)
+bool:lang_guard_ok(l)
 {
-	new l1 = ArrayGetCell(a, i1, OE_LEN), l2 = ArrayGetCell(a, i2, OE_LEN)
-	return l1 > l2 ? -1 : l1 < l2 ? 1 : 0
+	if (l < 0 || l >= LS_LANGS)
+		return false
+	if (g_LangGuardDone[l])
+		return g_LangGuard[l]
+	g_LangGuardDone[l] = true
+	if (g_OrdKey[l] == Invalid_Array)
+		return false
+	new from[ORDER_LEN], to[ORDER_LEN], m[192], tried
+	for (new i = 0; i < ord_count(l) && g_LangGuardN[l] < LANG_GUARD_MIN; i++)
+	{
+		ord_to(l, i, to, charsmax(to))
+		if (!distress_line(to))
+			continue
+		ord_from(l, i, from, charsmax(from))
+		copy(m, charsmax(m), from)
+		tried++
+		if (understand(0, m, charsmax(m)) != l)
+			continue
+		normalize(m)
+		if (distress_line(m))
+			g_LangGuardN[l]++
+	}
+	g_LangGuard[l] = g_LangGuardN[l] >= LANG_GUARD_MIN
+	if (!g_LangGuard[l] && tried)
+		log_amx("[botchat] %s: only %d of %d distress phrases are caught, so the model isn't used in it", LS_LANG_DIR[l], g_LangGuardN[l], tried)
+	return g_LangGuard[l]
 }
+
 
 orders_load_from(const path[], l)
 {
 	new f = fopen(path, "rt")
 	if (!f)
 		return
-	new line[256], e[OE_SIZE], from[ORDER_LEN], to[ORDER_LEN], bool:words
+	new line[256], from[ORDER_LEN], to[ORDER_LEN], bool:words
 	while (!feof(f))
 	{
 		fgets(f, line, charsmax(line))
@@ -1320,13 +1393,17 @@ orders_load_from(const path[], l)
 			utf8_fold(from, charsmax(from))
 		if (!from[0] || !to[0])
 			continue
-		e[OE_LEN] = strlen(from)
-		for (new i = 0; i < ORDER_LEN; i++)
+		from[ORD_LONG - 1] = 0
+		to[ORD_ENG - 1] = 0
+		new at
+		if (!TrieGetCell(g_OrdEngAt, to, at))
 		{
-			e[OE_FROM + i] = from[i]
-			e[OE_TO + i] = to[i]
+			at = ArrayPushString(g_OrdEng, to)
+			TrieSetCell(g_OrdEngAt, to, at)
 		}
-		ArrayPushArray(g_Ord[l], e)
+		new idx = ArrayPushString(g_Ord[l], from)
+		ArraySetCell(g_Ord[l], idx, strlen(from), OE_LEN)
+		ArraySetCell(g_Ord[l], idx, at, OE_ENG)
 	}
 	fclose(f)
 }
@@ -1404,14 +1481,14 @@ order_find(const msg[], pos, const from[], const bool:prot[], &mlen, num[], nlen
 }
 
 // How much of a line looks like language l: its phrases and words found (by length)
-lang_hits(const msg[], l)
+lang_hits(const msg[], l, const bool:pairs[PAIR_KEYS])
 {
 	new score, from[ORDER_LEN], num[8], mlen
 	static bool:none[256]
-	if (g_OrdFrom[l] == Invalid_Array)
+	if (g_OrdKey[l] == Invalid_Array)
 		return 0
-	// (Chinese phrases can't be in a line without a three-byte letter)
-	if (l == 9)
+	// (Chinese, Japanese and Korean phrases can't be in a line without a three-byte letter)
+	if (l == 9 || l >= 35)
 	{
 		new bool:wide
 		for (new i = 0; msg[i] && !wide; i++)
@@ -1420,10 +1497,13 @@ lang_hits(const msg[], l)
 		if (!wide)
 			return 0
 	}
-	new n = ArraySize(g_OrdFrom[l]), to[ORDER_LEN]
+	new n = ord_count(l), to[ORDER_LEN]
 	for (new i = 0; i < n; i++)
 	{
-		ArrayGetString(g_OrdFrom[l], i, from, charsmax(from))
+		new key = ord_key(l, i)
+		if (key >= 0 && !pairs[key])
+			continue
+		ord_from(l, i, from, charsmax(from))
 		// (the quick test first; a phrase with a number only translates, it doesn't tell)
 		if (contain(msg, from) < 0)
 			continue
@@ -1431,7 +1511,7 @@ lang_hits(const msg[], l)
 		// it is)
 		if (utf8_chars(from) < 3 && (from[0] & 0xFF) < 0xE0)
 			continue
-		ArrayGetString(g_OrdTo[l], i, to, charsmax(to))
+		ord_to(l, i, to, charsmax(to))
 		if (equal(from, to) || word_in(to, from))
 			continue
 		if (order_find(msg, 0, from, none, mlen, num, charsmax(num)) >= 0)
@@ -1453,7 +1533,7 @@ lang_hits(const msg[], l)
 detect_lang(id, const low[], const folded[])
 {
 	new score[LS_LANGS]
-	new cyr, cjk
+	new cyr, cjk, kana, hangul, greek
 	for (new i = 0; low[i]; )
 	{
 		new c = low[i] & 0xFF
@@ -1464,54 +1544,125 @@ detect_lang(id, const low[], const folded[])
 		}
 		if (c >= 0xE0)
 		{
-			if (c >= 0xE3 && c <= 0xE9)
+			// ぁ-ヿ: Japanese kana; ㄱ-ㆎ (ㅋㅋ) and 가-힣: Korean; CJK marks and 一-鿿: Chinese or Japanese
+			new c2 = low[i + 1] & 0xFF
+			if (c == 0xE3 && c2 >= 0x81 && c2 <= 0x83)
+				kana++
+			else if (c == 0xE3 && (c2 == 0x85 || c2 == 0x86 || (c2 == 0x84 && (low[i + 2] & 0xFF) >= 0xB1)))
+				hangul++
+			else if (c >= 0xEA && c <= 0xED)
+				hangul++
+			else if (c >= 0xE3 && c <= 0xE9)
 				cjk++
+			// Vietnamese letters (ạ ả ấ ầ ẩ ẫ ậ ắ... ỳ ỷ): U+1EA0-1EF9
+			else if (c == 0xE1 && (low[i + 1] & 0xFF) == 0xBA || c == 0xE1 && (low[i + 1] & 0xFF) == 0xBB)
+				score[24] += 4
 			i += c >= 0xF0 ? 4 : 3
 			continue
 		}
 		new cp = ((c & 0x1F) << 6) | (low[i + 1] & 0x3F)
 		i += 2
-		if (cp >= 0x430 && cp <= 0x45F || cp == 0x491)
+		if ((cp >= 0x430 && cp <= 0x45F) || (cp >= 0x490 && cp <= 0x4FF))
 		{
 			cyr++
-			// і ї є ґ: Ukrainian; ы э ъ ё: Russian
-			if (cp == 0x456 || cp == 0x457 || cp == 0x454 || cp == 0x491)
-				score[8] += 6
-			else if (cp == 0x44B || cp == 0x44D || cp == 0x44A || cp == 0x451)
-				score[6] += 6
+			switch (cp)
+			{
+				// ї є ґ: Ukrainian; і: Ukrainian, Belarusian or Kazakh
+				case 0x457, 0x454, 0x491: score[8] += 6
+				case 0x456: { score[8] += 2; score[32] += 2; score[21] += 2; }
+				// ў: Belarusian
+				case 0x45E: score[32] += 6
+				// ә ғ қ ң ұ һ: Kazakh; ө ү: Kazakh or Mongolian
+				case 0x4D9, 0x493, 0x49B, 0x4A3, 0x4B1, 0x4BB: score[21] += 6
+				case 0x4E9, 0x4AF: { score[21] += 3; score[26] += 3; }
+				// ы: Russian, Belarusian, Kazakh (Mongolian); э ё: Russian, Belarusian (Mongolian); ъ: Russian or Bulgarian; щ: not Belarusian
+				case 0x44B: { score[6] += 3; score[32] += 2; score[21] += 2; score[26] += 1; }
+				case 0x44D, 0x451: { score[6] += 3; score[32] += 2; score[26] += 1; }
+				case 0x44A: { score[6] += 2; score[11] += 3; }
+				case 0x449: { score[6] += 1; score[11] += 1; score[8] += 1; }
+				// и: not Belarusian (they write і)
+				case 0x438: { score[6] += 1; score[11] += 1; score[8] += 1; score[21] += 1; score[26] += 1; }
+			}
+			continue
+		}
+		// Greek
+		if (cp >= 0x386 && cp <= 0x3CE)
+		{
+			greek++
 			continue
 		}
 		switch (cp)
 		{
-			// ā ē ī ū ģ ķ ļ ņ: Latvian; č š ž: Latvian mostly
-			case 0x101, 0x113, 0x12B, 0x16B, 0x123, 0x137, 0x13C, 0x146: score[3] += 4
-			case 0x10D, 0x161, 0x17E: score[3] += 2
-			// ą ć ę ł ń ś ź ż: Polish
-			case 0x105, 0x107, 0x119, 0x142, 0x144, 0x15B, 0x17A, 0x17C: score[4] += 4
-			// ğ ı ş: Turkish
-			case 0x11F, 0x131, 0x15F: score[7] += 4
-			// ä ß: German; ö ü: German or Turkish
-			case 0xE4, 0xDF: score[1] += 4
-			case 0xF6, 0xFC: { score[1] += 1; score[7] += 1; }
-			// ñ ¿ ¡: Spanish
-			case 0xF1, 0xBF, 0xA1: score[2] += 4
-			// ã õ â ê ô à: Portuguese; ç both it and Turkish
-			case 0xE3, 0xF5, 0xE2, 0xEA, 0xF4, 0xE0: score[5] += 4
-			case 0xE7: { score[5] += 1; score[7] += 1; }
-			// á é í ú: Spanish or Portuguese; ó those and Polish
-			case 0xE1, 0xE9, 0xED, 0xFA: { score[2] += 1; score[5] += 1; }
-			case 0xF3: { score[2] += 1; score[5] += 1; score[4] += 1; }
+			// ā ē ī ū ģ ķ ļ ņ: Latvian; č š ž: Latvian, Lithuanian, Czech, Slovak, Croatian, Serbian
+			case 0x101, 0x113, 0x12B, 0x123, 0x137, 0x13C, 0x146: score[3] += 4
+			case 0x16B: { score[3] += 2; score[17] += 2; }
+			case 0x10D, 0x161, 0x17E: { score[3] += 1; score[17] += 1; score[14] += 1; score[15] += 1; score[13] += 1; score[12] += 1; }
+			// ą ę: Polish or Lithuanian; ć ł ń ś ź ż: Polish (ć Croatian, Serbian too)
+			case 0x105, 0x119: { score[4] += 2; score[17] += 2; }
+			case 0x142, 0x144, 0x15B, 0x17A, 0x17C: score[4] += 4
+			case 0x107: { score[4] += 2; score[13] += 2; score[12] += 2; }
+			// ė į ų: Lithuanian; đ: Croatian, Serbian, Vietnamese
+			case 0x117, 0x12F, 0x173: score[17] += 4
+			case 0x111: { score[13] += 2; score[12] += 2; score[24] += 2; }
+			// ř ů ě: Czech; ľ ĺ ŕ: Slovak; ő ű: Hungarian
+			case 0x159, 0x16F, 0x11B: score[14] += 4
+			case 0x13E, 0x13A, 0x155: score[15] += 4
+			case 0x151, 0x171: score[16] += 4
+			// ș ț: Romanian; ă: Romanian or Vietnamese; î â: Romanian, French, Portuguese
+			case 0x219, 0x21B: score[10] += 4
+			case 0x103: { score[10] += 3; score[24] += 2; }
+			case 0xEE: { score[10] += 2; score[18] += 1; }
+			case 0xE2: { score[10] += 1; score[5] += 1; score[20] += 1; score[18] += 1; score[24] += 1; }
+			// ğ ı ş: Turkish or Azerbaijani; ə: Azerbaijani
+			case 0x11F, 0x131, 0x15F: { score[7] += 3; score[22] += 3; }
+			case 0x259: score[22] += 6
+			// ä ö ü õ å ß: German, Finnish, Estonian, Swedish, Hungarian, Turkish, Azerbaijani
+			case 0xDF: score[1] += 4
+			case 0xE4: { score[1] += 2; score[30] += 2; score[31] += 2; score[29] += 2; score[15] += 1; }
+			case 0xF6, 0xFC: { score[1] += 1; score[7] += 1; score[30] += 1; score[31] += 1; score[29] += 1; score[16] += 1; score[22] += 1; }
+			case 0xE5: score[29] += 4
+			case 0xF5: { score[31] += 3; score[5] += 1; score[20] += 1; score[24] += 1; }
+			// ñ ¿ ¡: Spanish (ñ Filipino too)
+			case 0xF1: { score[2] += 3; score[33] += 1; }
+			case 0xBF, 0xA1: score[2] += 4
+			// ã: Portuguese; ç: Portuguese, French, Turkish, Azerbaijani
+			case 0xE3: { score[5] += 3; score[20] += 3; score[24] += 1; }
+			case 0xE7: { score[5] += 1; score[20] += 1; score[18] += 2; score[7] += 1; score[22] += 1; }
+			// è ê ë ù û œ: French; ì ò: Italian; à: French, Italian, Portuguese
+			case 0xE8, 0xEB, 0xF9, 0xFB, 0x153: { score[18] += 3; score[19] += 1; }
+			case 0xEA: { score[18] += 2; score[5] += 1; score[20] += 1; score[24] += 1; }
+			case 0xEC, 0xF2: score[19] += 4
+			case 0xE0: { score[18] += 1; score[19] += 2; score[5] += 1; score[20] += 1; score[24] += 1; }
+			// á é í ó ú: Spanish, Portuguese, Czech, Slovak, Hungarian, Vietnamese...
+			case 0xE1, 0xE9, 0xED, 0xFA, 0xF3, 0xFD: { score[2] += 1; score[5] += 1; score[20] += 1; score[14] += 1; score[15] += 1; score[16] += 1; }
+			// ơ ư: Vietnamese
+			case 0x1A1, 0x1B0: score[24] += 6
 		}
 	}
 	if (cyr)
 	{
-		score[6] += min(cyr, 6)
-		score[8] += min(cyr, 6)
+		static const CYR[] = { 6, 8, 11, 21, 26, 32 }
+		for (new k = 0; k < sizeof CYR; k++)
+			score[CYR[k]] += min(cyr, 6)
 	}
+	if (greek)
+		score[27] += 3 * greek
+	// (Han letters: Chinese either way, Japanese a bit less, the kana settle it)
 	if (cjk)
+	{
 		score[9] += 3 * cjk
+		score[35] += 3 * cjk
+		score[36] += 2 * cjk
+	}
+	if (kana)
+		score[36] += 6 * kana
+	if (hangul)
+		score[37] += 6 * hangul
+	static bool:plow[PAIR_KEYS], bool:pfold[PAIR_KEYS]
+	line_pairs(low, plow)
+	line_pairs(folded, pfold)
 	for (new l = 0; l < LS_LANGS; l++)
-		score[l] += lang_hits(lang_latin(l) ? folded : low, l)
+		score[l] += lang_latin(l) ? lang_hits(folded, l, pfold) : lang_hits(low, l, plow)
 	// the person's usual language wins a tie
 	new usual = id > 0 ? person_lang(id) : 0
 	new best = -1, top = 0
@@ -1537,6 +1688,12 @@ understand(id, msg[], len)
 	new l = detect_lang(id, msg, folded)
 	if (lang_latin(l))
 		copy(msg, len, folded)
+	// (Greek asks with ";" - and the Greek question mark, U+037E)
+	if (l == 27)
+	{
+		replace_all(msg, len, "^xCD;^xBE;", "?")
+		replace_all(msg, len, ";", "?")
+	}
 	if (l > 0)
 		orders_translate(msg, len, l)
 	return l
@@ -1591,10 +1748,52 @@ utf8_lower(s[], len)
 			}
 			else if (cp == 0x490)
 				cp = 0x491
+			// Cyrillic Supplement (Kazakh, Mongolian, Belarusian letters): pairs, the capital even
+			else if (((cp >= 0x460 && cp <= 0x481) || (cp >= 0x48A && cp <= 0x4BF) || (cp >= 0x4D0 && cp <= 0x4FF)) && (cp & 1) == 0)
+				cp++
+			// Greek capitals, and the ones with an accent
+			else if (cp >= 0x391 && cp <= 0x3AB && cp != 0x3A2)
+				cp += 32
+			else if (cp == 0x386)
+				cp = 0x3AC
+			else if (cp >= 0x388 && cp <= 0x38A)
+				cp += 37
+			else if (cp == 0x38C)
+				cp = 0x3CC
+			else if (cp == 0x38E || cp == 0x38F)
+				cp += 63
+			// Romanian Ș Ț, Vietnamese Ơ Ư, Azerbaijani Ə
+			else if ((cp >= 0x218 && cp <= 0x21B && (cp & 1) == 0) || cp == 0x1A0 || cp == 0x1AF)
+				cp++
+			else if (cp == 0x18F)
+				cp = 0x259
 			out[k++] = 0xC0 | (cp >> 6)
 			out[k++] = 0x80 | (cp & 0x3F)
 			i += 2
 			continue
+		}
+		// Latin Extended Additional (Vietnamese): pairs, the capital even
+		if (n == 3)
+		{
+			new cp = ((c & 0x0F) << 12) | ((s[i + 1] & 0x3F) << 6) | (s[i + 2] & 0x3F)
+			// fullwidth letters, digits and marks (ＡＢ２ｗ typed with a Chinese, Japanese or Korean
+			// input method) and the wide space: plain ASCII
+			if ((cp >= 0xFF01 && cp <= 0xFF5E) || cp == 0x3000)
+			{
+				new a = cp == 0x3000 ? ' ' : cp - 0xFEE0
+				out[k++] = (a >= 'A' && a <= 'Z') ? a + 32 : a
+				i += 3
+				continue
+			}
+			if (cp >= 0x1E00 && cp <= 0x1EFF && (cp & 1) == 0)
+			{
+				cp++
+				out[k++] = 0xE0 | (cp >> 12)
+				out[k++] = 0x80 | ((cp >> 6) & 0x3F)
+				out[k++] = 0x80 | (cp & 0x3F)
+				i += 3
+				continue
+			}
 		}
 		for (new j = 0; j < n; j++)
 			out[k++] = s[i + j] & 0xFF
@@ -1667,6 +1866,7 @@ utf8_fold(s[], len)
 {
 	// 0xE0-0xFF, then 0x100-0x17F: the plain letter ('.' for the ones handled apart or kept)
 	static const L1[] = "aaaaaa.ceeeeiiiidnooooo.ouuuuyty"
+	static const VI[] = "aabbbbbbccddddddddddeeeeeeeeeeffgghhhhhhhhhhiiiikkkkkkllllllllmmmmmmnnnnnnnnoooooooopppprrrrrrrrssssssssssttttttttuuuuuuuuuuvvvvwwwwwwwwwwxxxxyyzzzzzzhtwy......aaaaaaaaaaaaaaaaaaaaaaaaeeeeeeeeeeeeeeeeiiiioooooooooooooooooooooooouuuuuuuuuuuuuuyyyyyyyy......"
 	static const LA[] = "aaaaaaccccccccddddeeeeeeeeeegggggggghhhhiiiiiiiii...jjkkkllllllllllnnnnnnnnnoooooo..rrrrrrssssssssttttttuuuuuuuuuuuuwwyyyzzzzzzs"
 	new out[256], k, i
 	while (s[i] && k < charsmax(out) - 2 && k < len)
@@ -1697,10 +1897,49 @@ utf8_fold(s[], len)
 				r = L1[cp - 0xE0]
 			else if (cp >= 0x100 && cp <= 0x17F && LA[cp - 0x100] != '.')
 				r = LA[cp - 0x100]
+			// ơ ư, ș ț, ə, uzbek ʻ (o'zbek)
+			else if (cp == 0x1A1)
+				r = 'o'
+			else if (cp == 0x1B0)
+				r = 'u'
+			else if (cp == 0x219)
+				r = 's'
+			else if (cp == 0x21B)
+				r = 't'
+			else if (cp == 0x259)
+				r = 'e'
+			else if (cp == 0x2BB || cp == 0x2BC)
+				r = 39
+			// Greek with an accent: the plain letter (two bytes still)
+			else if (cp == 0x3AC || cp == 0x3AD || cp == 0x3AE || cp == 0x3AF || cp == 0x3CC || cp == 0x3CD || cp == 0x3CE || cp == 0x390 || cp == 0x3B0 || cp == 0x3CA || cp == 0x3CB)
+			{
+				new g = cp == 0x3AC ? 0x3B1 : cp == 0x3AD ? 0x3B5 : cp == 0x3AE ? 0x3B7 : (cp == 0x3AF || cp == 0x390 || cp == 0x3CA) ? 0x3B9
+					: cp == 0x3CC ? 0x3BF : (cp == 0x3CD || cp == 0x3B0 || cp == 0x3CB) ? 0x3C5 : 0x3C9
+				out[k++] = 0xC0 | (g >> 6)
+				out[k++] = 0x80 | (g & 0x3F)
+				i += 2
+				continue
+			}
 			if (r)
 			{
 				out[k++] = r
 				i += 2
+				continue
+			}
+		}
+		// Vietnamese letters (Latin Extended Additional), and ’ for an apostrophe
+		if (c >= 0xE0 && c < 0xF0 && (s[i + 1] & 0xC0) == 0x80 && (s[i + 2] & 0xC0) == 0x80)
+		{
+			new cp = ((c & 0x0F) << 12) | ((s[i + 1] & 0x3F) << 6) | (s[i + 2] & 0x3F)
+			new r = 0
+			if (cp >= 0x1E00 && cp <= 0x1EFF && VI[cp - 0x1E00] != '.')
+				r = VI[cp - 0x1E00]
+			else if (cp == 0x2019 || cp == 0x2018)
+				r = 39
+			if (r)
+			{
+				out[k++] = r
+				i += 3
 				continue
 			}
 		}
@@ -1730,9 +1969,9 @@ bool:order_wordy(const s[], at)
 // phrases put in English
 orders_translate(msg[], len, l)
 {
-	if (l < 0 || l >= LS_LANGS || g_OrdFrom[l] == Invalid_Array)
+	if (l < 0 || l >= LS_LANGS || g_OrdKey[l] == Invalid_Array)
 		return
-	new n = ArraySize(g_OrdFrom[l])
+	new n = ord_count(l)
 	if (!n)
 		return
 	static bool:prot[256], bool:np[256]
@@ -1741,10 +1980,10 @@ orders_translate(msg[], len, l)
 	new from[ORDER_LEN], to[ORDER_LEN], out[256], num[8], mlen
 	for (new i = 0; i < n; i++)
 	{
-		ArrayGetString(g_OrdFrom[l], i, from, charsmax(from))
+		ord_from(l, i, from, charsmax(from))
 		if (contain(from, "#") < 0 && contain(msg, from) < 0)
 			continue
-		ArrayGetString(g_OrdTo[l], i, to, charsmax(to))
+		ord_to(l, i, to, charsmax(to))
 		new pos = 0, s
 		while ((s = order_find(msg, pos, from, prot, mlen, num, charsmax(num))) >= 0)
 		{
@@ -9130,6 +9369,26 @@ strip_duration(msg[], len)
 		copy(part, min(end - at, charsmax(part)), msg[at])
 		if (order_secs(part) == 0.0)
 			continue
+		// ("everyone for 2 minutes follow me", from a language that says the time first: just
+		// "for 2 minutes" goes, the order after it stays)
+		if (k == 0)
+		{
+			new e = at + 5, bool:num
+			while (msg[e] == ' ' || msg[e] == ':' || isdigit(msg[e]))
+				if (isdigit(msg[e++]))
+					num = true
+			if (num)
+			{
+				while (msg[e] && msg[e] != ' ' && msg[e] != ',')
+					e++
+				if (e < end)
+				{
+					copy(part, min(e - at, charsmax(part)), msg[at])
+					if (order_secs(part) != 0.0)
+						end = e
+				}
+			}
+		}
 		copy(rest, charsmax(rest), msg[end])
 		msg[at] = 0
 		add(msg, len, rest)
@@ -14367,11 +14626,11 @@ json_field(out[], len, const key[], const value[], bool:comma = true)
 bool:ai_lang_ok(bot, human)
 {
 	new l = speak_lang(bot, human)
-	if (!g_LangGuard[l])
-		return false
 	new list[64]
 	get_pcvar_string(g_pAiLangs, list, charsmax(list))
-	return word_in(list, LS_LANG_CODE[l]) || word_in(list, LS_LANG_DIR[l])
+	if (!word_in(list, LS_LANG_CODE[l]) && !word_in(list, LS_LANG_DIR[l]))
+		return false
+	return lang_guard_ok(l)
 }
 
 // The language a model's reply is written in, read the way a player's line is (its letters, then
@@ -14385,7 +14644,9 @@ reply_lang(const text[])
 	utf8_fold(folded, charsmax(folded))
 	new l = detect_lang(0, low, folded)
 	// (with nothing to go by, detect_lang says English: only English words make it English)
-	if (l == 0 && lang_hits(low, 0) == 0)
+	static bool:pairs[PAIR_KEYS]
+	line_pairs(low, pairs)
+	if (l == 0 && lang_hits(low, 0, pairs) == 0)
 		return -1
 	return l
 }
@@ -17397,7 +17658,7 @@ public cmd_selftest()
 		for (new i = 0; i < sizeof GL; i++)
 		{
 			new l = ls_lang_index(GL[i])
-			new bool:ok = l > 0 && g_LangGuard[l]
+			new bool:ok = l > 0 && lang_guard_ok(l)
 			ok ? pass++ : fail++
 			server_print("[selftest] %s guard %s: %d distress phrases caught", ok ? "PASS" : "FAIL", GL[i], l > 0 ? g_LangGuardN[l] : 0)
 		}
@@ -17444,7 +17705,8 @@ public cmd_selftest()
 		server_print("[selftest] %s orders ^"%s^" -> ^"%s^" (want %s)", ok ? "PASS" : "FAIL", O[i], m, want)
 	}
 	// each language (configs/gamemodes/orders/<lang>.ini): which one it's taken as, the English it
-	// reads (an order, a group word, a fun ask, a question) and the time on a timed order
+	// reads (an order, a group word, a fun ask, a question) and the time on a timed order; a time said
+	// before the order ("大家2分钟跟我") keeps the order
 	{
 		static const LT[][][] = {
 		{ "de", "folgt mir alle", "follow me" },
@@ -17501,8 +17763,186 @@ public cmd_selftest()
 		{ "zh-CN", "掩护我2分钟", "cover me" },
 		{ "zh-CN", "跳舞", "dance" },
 		{ "zh-CN", "包在哪", "bomb" },
-		{ "zh-CN", "守住直到下包", "" } }
-		static const Float:LS[] = { 0.0, 0.0, 120.0, 0.0, 0.0, -3.0, 0.0, 0.0, 120.0, 0.0, 0.0, -3.0, 0.0, 0.0, 120.0, 0.0, 0.0, 0.0, 0.0, 0.0, 120.0, 0.0, 0.0, 0.0, 0.0, 0.0, 120.0, 0.0, 0.0, -3.0, 0.0, 0.0, 120.0, 0.0, 0.0, 0.0, -3.0, 0.0, 0.0, 120.0, 0.0, 0.0, 0.0, 0.0, 0.0, 120.0, 0.0, 0.0, 0.0, 0.0, 0.0, 120.0, 0.0, 0.0, -3.0 }
+		{ "zh-CN", "守住直到下包", "" },
+		{ "ro", "vino după mine", "follow me" },
+		{ "ro", "toți săriți", "everyone" },
+		{ "ro", "acoperă-mă 2 minute", "cover me" },
+		{ "ro", "dansează", "dance" },
+		{ "ro", "unde e bomba", "bomb" },
+		{ "ro", "vino dupa mine", "follow me" },
+		{ "bg", "след мен", "follow me" },
+		{ "bg", "всички скачайте", "everyone" },
+		{ "bg", "прикривай ме 2 минути", "cover me" },
+		{ "bg", "танцувай", "dance" },
+		{ "bg", "къде е бомбата", "bomb" },
+		{ "bg", "sled men", "follow me" },
+		{ "sr", "prati me", "follow me" },
+		{ "sr", "svi skačite", "everyone" },
+		{ "sr", "pokrivaj me 2 minuta", "cover me" },
+		{ "sr", "pleši", "dance" },
+		{ "sr", "gde je bomba", "bomb" },
+		{ "sr", "svi skacite", "everyone" },
+		{ "hr", "hodaj za mnom", "follow me" },
+		{ "hr", "svi skoči", "everyone" },
+		{ "hr", "pokrij me 2 minute dečki", "cover me" },
+		{ "hr", "plesat", "dance" },
+		{ "hr", "gdje je bomba", "bomb" },
+		{ "hr", "svi skoci", "everyone" },
+		{ "cs", "pojď za mnou", "follow me" },
+		{ "cs", "všichni skákejte", "everyone" },
+		{ "cs", "kryj mě 2 minuty", "cover me" },
+		{ "cs", "zatancuj", "dance" },
+		{ "cs", "kde je bomba", "bomb" },
+		{ "cs", "pojd za mnou", "follow me" },
+		{ "sk", "poď za mnou", "follow me" },
+		{ "sk", "všetci skáčte", "everyone" },
+		{ "sk", "kry ma 2 minúty", "cover me" },
+		{ "sk", "zatancuj si chalani", "dance" },
+		{ "sk", "kde je bomba prosím ťa", "bomb" },
+		{ "sk", "pod za mnou", "follow me" },
+		{ "hu", "kövess", "follow me" },
+		{ "hu", "mindenki ugráljon", "everyone" },
+		{ "hu", "fedezz 2 percig", "cover me" },
+		{ "hu", "táncolj", "dance" },
+		{ "hu", "hol a bomba", "bomb" },
+		{ "hu", "kovess", "follow me" },
+		{ "lt", "sek paskui mane", "follow me" },
+		{ "lt", "visi šokinėkit", "everyone" },
+		{ "lt", "pridenk mane 2 minutes", "cover me" },
+		{ "lt", "pašok šokį", "dance" },
+		{ "lt", "kur bomba", "bomb" },
+		{ "lt", "visi sokinekit", "everyone" },
+		{ "fr", "suivez-moi", "follow me" },
+		{ "fr", "tout le monde saute", "everyone" },
+		{ "fr", "couvre-moi pendant 2 minutes", "cover me" },
+		{ "fr", "danse", "dance" },
+		{ "fr", "où est la bombe", "bomb" },
+		{ "fr", "ou est la bombe", "bomb" },
+		{ "it", "seguimi", "follow me" },
+		{ "it", "tutti saltate", "everyone" },
+		{ "it", "coprimi per 2 minuti", "cover me" },
+		{ "it", "balla", "dance" },
+		{ "it", "dov'è la bomba", "bomb" },
+		{ "it", "dov'e la bomba", "bomb" },
+		{ "pt-PT", "segue-me", "follow me" },
+		{ "pt-PT", "toda a gente salta", "everyone" },
+		{ "pt-PT", "cobre-me durante 2 minutos", "cover me" },
+		{ "pt-PT", "dança lá malta", "dance" },
+		{ "pt-PT", "onde está a bomba", "bomb" },
+		{ "pt-PT", "fica cá até plantarem a bomba", "" },
+		{ "kk", "соңымнан ер", "follow me" },
+		{ "kk", "бәрің секіріңдер", "everyone" },
+		{ "kk", "мені 2 минут қорға", "cover me" },
+		{ "kk", "биле", "dance" },
+		{ "kk", "бомба қайда", "bomb" },
+		{ "kk", "sonymnan er", "follow me" },
+		{ "az", "məni izlə", "follow me" },
+		{ "az", "hamı tullansın", "everyone" },
+		{ "az", "2 dəqiqə məni qoru", "cover me" },
+		{ "az", "rəqs et", "dance" },
+		{ "az", "bomba hardadır", "bomb" },
+		{ "az", "meni izle", "follow me" },
+		{ "uz", "orqamdan yur", "follow me" },
+		{ "uz", "hamma sakrasin", "everyone" },
+		{ "uz", "2 daqiqa meni qo'riqla", "cover me" },
+		{ "uz", "raqs qil", "dance" },
+		{ "uz", "bomba qayerda", "bomb" },
+		{ "uz", "2 daqiqa meni qoriqla", "cover me" },
+		{ "vi", "theo tôi", "follow me" },
+		{ "vi", "mọi người nhảy", "everyone" },
+		{ "vi", "yểm trợ tôi 2 phút", "cover me" },
+		{ "vi", "nhảy múa đi", "dance" },
+		{ "vi", "bom ở đâu", "bomb" },
+		{ "vi", "theo toi", "follow me" },
+		{ "id", "ikuti aku", "follow me" },
+		{ "id", "semuanya lompat", "everyone" },
+		{ "id", "lindungin gue 2 menit", "cover me" },
+		{ "id", "joget dong", "dance" },
+		{ "id", "bomnya di mana", "bomb" },
+		{ "id", "ikutin gue", "follow me" },
+		{ "mn", "намайг дага", "follow me" },
+		{ "mn", "бүгдээрээ үсэр", "everyone" },
+		{ "mn", "намайг 2 минут хамгаал", "cover me" },
+		{ "mn", "бүжиглэ", "dance" },
+		{ "mn", "бөмбөг хаана байна", "bomb" },
+		{ "mn", "namaig daga", "follow me" },
+		{ "el", "ακολούθα με", "follow me" },
+		{ "el", "όλοι πηδήξτε", "everyone" },
+		{ "el", "κάλυψέ με για 2 λεπτά", "cover me" },
+		{ "el", "χόρεψε", "dance" },
+		{ "el", "πού είναι η βόμβα", "bomb" },
+		{ "el", "akolouthise me", "follow me" },
+		{ "nl", "volg mij", "follow me" },
+		{ "nl", "iedereen springen", "everyone" },
+		{ "nl", "dek me 2 minuten", "cover me" },
+		{ "nl", "dans eens", "dance" },
+		{ "nl", "waar is de bom", "bomb" },
+		{ "nl", "blijf hier tot de bom geplant is", "" },
+		{ "sv", "följ mig", "follow me" },
+		{ "sv", "alla hoppa", "everyone" },
+		{ "sv", "täck mig i 2 minuter", "cover me" },
+		{ "sv", "dansa för mig", "dance" },
+		{ "sv", "var är bomben", "bomb" },
+		{ "sv", "folj mig", "follow me" },
+		{ "fi", "seuraa minua", "follow me" },
+		{ "fi", "kaikki hyppikää", "everyone" },
+		{ "fi", "coveraa mua 2 minuuttia", "cover me" },
+		{ "fi", "tanssi", "dance" },
+		{ "fi", "missä pommi on", "bomb" },
+		{ "fi", "missa pommi on", "bomb" },
+		{ "et", "järgne mulle", "follow me" },
+		{ "et", "kõik hüpake", "everyone" },
+		{ "et", "kata mind 2 minutit", "cover me" },
+		{ "et", "tantsi", "dance" },
+		{ "et", "kus pomm on", "bomb" },
+		{ "et", "jargne mulle", "follow me" },
+		{ "be", "за мной хадзі", "follow me" },
+		{ "be", "усе скачыце", "everyone" },
+		{ "be", "прыкрый мяне 2 хвіліны", "cover me" },
+		{ "be", "патанцуй", "dance" },
+		{ "be", "дзе бомба", "bomb" },
+		{ "be", "idzi za mnoj", "follow me" },
+		{ "ms", "ikut aku", "follow me" },
+		{ "ms", "semua orang lompat", "everyone" },
+		{ "ms", "lindungi saya selama 2 minit", "cover me" },
+		{ "ms", "menari la", "dance" },
+		{ "ms", "bom kat mana", "bomb" },
+		{ "ms", "ikut belakang aku", "follow me" },
+		{ "fil", "sundan mo ako", "follow me" },
+		{ "fil", "lahat tumalon", "everyone" },
+		{ "fil", "bantayan mo ako ng 2 minuto", "cover me" },
+		{ "fil", "sumayaw ka", "dance" },
+		{ "fil", "nasaan ang bomba", "bomb" },
+		{ "fil", "sundan mo ako pare", "follow me" },
+		{ "zh-TW", "跟著我", "follow me" },
+		{ "zh-TW", "大家跳起來", "everyone" },
+		{ "zh-TW", "掩護我2分鐘", "cover me" },
+		{ "zh-TW", "跳個舞", "dance" },
+		{ "zh-TW", "炸彈在哪裡", "bomb" },
+		{ "zh-TW", "2分鐘掩護我", "cover me" },
+		{ "ja", "ついてきて", "follow me" },
+		{ "ja", "みんなジャンプして", "everyone" },
+		{ "ja", "2分間援護して", "cover me" },
+		{ "ja", "踊って", "dance" },
+		{ "ja", "爆弾はどこ", "bomb" },
+		{ "ja", "爆弾設置までここにいて", "" },
+		{ "ko", "따라와", "follow me" },
+		{ "ko", "다들 점프해", "everyone" },
+		{ "ko", "2분 동안 엄호해", "cover me" },
+		{ "ko", "춤춰", "dance" },
+		{ "ko", "폭탄 어디", "bomb" },
+		{ "ko", "폭탄 설치할 때까지 여기서 기다려", "" },
+		{ "zh-CN", "大家2分钟跟我", "follow me" } }
+		static const Float:LS[] = { 0.0, 0.0, 120.0, 0.0, 0.0, -3.0, 0.0, 0.0, 120.0, 0.0, 0.0, -3.0, 0.0, 0.0, 120.0, 0.0, 0.0, 0.0, 0.0, 0.0, 120.0, 0.0, 0.0, 0.0, 0.0, 0.0, 120.0, 0.0, 0.0, -3.0, 0.0, 0.0, 120.0, 0.0, 0.0, 0.0, -3.0, 0.0, 0.0, 120.0, 0.0, 0.0, 0.0, 0.0, 0.0, 120.0, 0.0, 0.0, 0.0, 0.0, 0.0, 120.0, 0.0, 0.0, -3.0,
+			0.0, 0.0, 120.0, 0.0, 0.0, 0.0, 0.0, 0.0, 120.0, 0.0, 0.0, 0.0, 0.0, 0.0, 120.0, 0.0, 0.0, 0.0, 0.0, 0.0, 120.0, 0.0, 0.0, 0.0,
+			0.0, 0.0, 120.0, 0.0, 0.0, 0.0, 0.0, 0.0, 120.0, 0.0, 0.0, 0.0, 0.0, 0.0, 120.0, 0.0, 0.0, 0.0, 0.0, 0.0, 120.0, 0.0, 0.0, 0.0,
+			0.0, 0.0, 120.0, 0.0, 0.0, 0.0, 0.0, 0.0, 120.0, 0.0, 0.0, 0.0, 0.0, 0.0, 120.0, 0.0, 0.0, -3.0, 0.0, 0.0, 120.0, 0.0, 0.0, 0.0,
+			0.0, 0.0, 120.0, 0.0, 0.0, 0.0, 0.0, 0.0, 120.0, 0.0, 0.0, 120.0, 0.0, 0.0, 120.0, 0.0, 0.0, 0.0, 0.0, 0.0, 120.0, 0.0, 0.0, 0.0,
+			0.0, 0.0, 120.0, 0.0, 0.0, 0.0, 0.0, 0.0, 120.0, 0.0, 0.0, 0.0, 0.0, 0.0, 120.0, 0.0, 0.0, -3.0, 0.0, 0.0, 120.0, 0.0, 0.0, 0.0,
+			0.0, 0.0, 120.0, 0.0, 0.0, 0.0, 0.0, 0.0, 120.0, 0.0, 0.0, 0.0, 0.0, 0.0, 120.0, 0.0, 0.0, 0.0, 0.0, 0.0, 120.0, 0.0, 0.0, 0.0,
+			0.0, 0.0, 120.0, 0.0, 0.0, 0.0, 0.0, 0.0, 120.0, 0.0, 0.0, 120.0, 0.0, 0.0, 120.0, 0.0, 0.0, -3.0,
+			0.0, 0.0, 120.0, 0.0, 0.0, -3.0,
+			120.0 }
 		for (new i = 0; i < sizeof LT; i++)
 		{
 			new m[192], want[64]
@@ -17522,8 +17962,18 @@ public cmd_selftest()
 	{
 		static const NT[][] = { "tr", "lamb'i giydir", "tr", "lamb hakkında güzel bir şey söyle", "tr", "lamb'i vur", "de", "lamb rösten",
 			"pl", "zjedź lamba", "ru", "obosri lamb", "ru", "похвали lamba", "uk", "підколи lamb", "zh-CN", "lamb 夸一下",
-			"es", "búrlate de lamb", "pt-BR", "zoa o lamb", "lv", "lamba izsmej", "en", "say something nice about lamb" }
-		static const NI[] = { I_ROAST, I_PRAISE, I_SHOOT, I_ROAST, I_ROAST, I_ROAST, I_PRAISE, I_ROAST, I_PRAISE, I_ROAST, I_ROAST, I_ROAST, I_PRAISE }
+			"es", "búrlate de lamb", "pt-BR", "zoa o lamb", "lv", "lamba izsmej", "en", "say something nice about lamb",
+			"ro", "ia-l la mișto pe lamb", "bg", "кажи нещо хубаво за lamb", "sr", "ispljuj lamba", "hr", "reci nešto lijepo o lambu",
+			"cs", "zesměšni lamba", "sk", "povedz niečo pekné o lambovi", "hu", "alázd le lambot", "lt", "pagirk lamb",
+			"fr", "clash lamb", "it", "di qualcosa di bello su lamb", "pt-PT", "goza com o lamb", "kk", "мақта lamb",
+			"az", "lambı ələ sal", "uz", "lamb ni maqta", "vi", "khịa lamb", "id", "puji lamb",
+			"mn", "lamb-ийг шоолоорой", "el", "πες κάτι καλό για τον lamb", "nl", "roast lamb eens", "sv", "säg något snällt om lamb",
+			"fi", "dissaa lambia", "et", "ütle midagi ilusat lambi kohta", "be", "падсмаж lamb", "ms", "cakap benda baik pasal lamb",
+			"fil", "asarin mo si lamb", "zh-TW", "誇獎一下 lamb", "ja", "lamb をいじって", "ko", "lamb 칭찬해줘" }
+		static const NI[] = { I_ROAST, I_PRAISE, I_SHOOT, I_ROAST, I_ROAST, I_ROAST, I_PRAISE, I_ROAST, I_PRAISE, I_ROAST, I_ROAST, I_ROAST, I_PRAISE,
+			I_ROAST, I_PRAISE, I_ROAST, I_PRAISE, I_ROAST, I_PRAISE, I_ROAST, I_PRAISE, I_ROAST, I_PRAISE, I_ROAST, I_PRAISE,
+			I_ROAST, I_PRAISE, I_ROAST, I_PRAISE, I_ROAST, I_PRAISE, I_ROAST, I_PRAISE, I_ROAST, I_PRAISE, I_ROAST, I_PRAISE,
+			I_ROAST, I_PRAISE, I_ROAST, I_PRAISE }
 		for (new i = 0; i < sizeof NI; i++)
 		{
 			new m[192], list[3], args[3], places[3][32], targets[3][4], ntargets[3]
@@ -17538,7 +17988,11 @@ public cmd_selftest()
 	}
 	// a goodbye in any language is a goodbye ([r_bye])
 	{
-		static const BY[][] = { "bye all", "gtg", "пока всем", "tschüss leute", "chau", "nara", "do zobaczenia", "tchau galera", "görüşürüz", "бувайте", "拜拜", "atā" }
+		static const BY[][] = { "bye all", "gtg", "пока всем", "tschüss leute", "chau", "nara", "do zobaczenia", "tchau galera", "görüşürüz", "бувайте", "拜拜", "atā",
+			"noapte bună", "чао на всички", "vidimo se", "ajde bok", "nashledanou", "dovidenia", "viszlát", "iki visiems",
+			"bonne nuit tout le monde", "ci vediamo", "adeus pessoal", "сау болыңдар", "hələlik", "xayr hammaga", "tạm biệt mọi người", "dadaah semua",
+			"баяртай", "τα λέμε παιδιά", "doei allemaal", "hejdå allihop", "hyvää yötä", "head aega kõigile", "бывайце ўсе", "selamat tinggal semua",
+			"paalam sa lahat", "大家再見", "またね", "다들 ㅂㅂ" }
 		for (new i = 0; i < sizeof BY; i++)
 		{
 			new m[192], sec[24]

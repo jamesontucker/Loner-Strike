@@ -109,7 +109,7 @@
   },
   "botCommands": {
     "title": "Yang bisa kamu suruh ke bot",
-    "note": "Kalimat apa pun yang mirip dengan ini bisa, di chat tim, dengan “Bot balas chatmu” aktif. Awali dengan nama bot untuk menyuruh bot itu saja. Tiap bot memutuskan sesuai kepribadiannya: lurker mungkin cuek, yang banyak uang mungkin membelikanmu AWP, dan biasanya ada yang menjawab. Bot cuma paham bahasa Inggris, jadi ketik seperti contoh ini.",
+    "note": "Kalimat apa pun yang mirip dengan ini bisa, di chat tim, dengan “Bot balas chatmu” aktif. Awali dengan nama bot untuk menyuruh bot itu saja. Tiap bot memutuskan sesuai kepribadiannya: lurker mungkin cuek, yang banyak uang mungkin membelikanmu AWP, dan biasanya ada yang menjawab. Bot paham perintah dalam bahasa Indonesia (dan bahasa Inggris), misalnya seperti contoh ini.",
     "group": {
       "moving": "Bergerak",
       "buying": "Belanja",
@@ -120,13 +120,13 @@
       "fun": "Iseng saja"
     },
     "lines": {
-      "moving": "go b, rush a, split a, everyone mid, go b slow, fake b, fall back, watch flank, follow me, trade me, come here, wait here, nvm",
-      "buying": "eco, force, full buy, someone buy me an awp, drop me an ak, give me the bomb",
-      "grenades": "flash for me, flash long, smoke mid, nade them",
-      "callouts": "two long, awp mid, they're all b, bomb b, one short he's low",
-      "bomb": "plant b, plant here, go defuse, where's the bomb",
-      "questions": "money?, what gun?, hp?, how many kills?, got armor?, how many left?, where are they?, where are you?, who has awp?, are they eco?",
-      "fun": "jump, crouch spam, spray that wall"
+      "moving": "ke b, serbu a, pecah a, semua ke mid, ke b pelan2, pura2 ke b, mundur, jaga flank, ikutin gw, trade gw, sini, tunggu sini, gak jadi",
+      "buying": "eco, force, beli full, ada yang beliin gw awp, drop ak dong, kasih bomnya",
+      "grenades": "flash buat gw, flash long, smoke mid, granatin mereka",
+      "callouts": "dua long, awp mid, mereka semua di b, bom di b, satu short darahnya dikit",
+      "bomb": "plant b, plant di sini, defuse sana, bom di mana",
+      "questions": "duit?, pake senjata apa?, hp?, kill berapa?, ada armor?, sisa berapa?, mereka di mana?, lu di mana?, siapa pegang awp?, mereka eco?",
+      "fun": "lompat, jongkok-jongkok, spray tembok itu"
     }
   },
   "docs": {

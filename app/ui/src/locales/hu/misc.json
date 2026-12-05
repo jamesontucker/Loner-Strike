@@ -110,7 +110,7 @@
   },
   "botCommands": {
     "title": "Mit mondhatsz a botoknak",
-    "note": "Bármilyen ehhez hasonló megfogalmazás működik a csapatchatben, ha be van kapcsolva „A botok válaszolnak neked” beállítás. Kezdd egy bot nevével, hogy csak őt kérd. Minden bot a személyisége szerint dönt: egy lurker figyelmen kívül hagyhat egy hívást, egy gazdag megveheti neked azt az AWP-t, és legtöbbször valaki válaszol. A botok angolul értenek, úgy írd, ahogy chatben szokás.",
+    "note": "Bármilyen ehhez hasonló megfogalmazás működik a csapatchatben, ha be van kapcsolva „A botok válaszolnak neked” beállítás. Kezdd egy bot nevével, hogy csak őt kérd. Minden bot a személyisége szerint dönt: egy lurker figyelmen kívül hagyhat egy hívást, egy gazdag megveheti neked azt az AWP-t, és legtöbbször valaki válaszol. A botok magyarul és angolul is értenek, úgy írd, ahogy chatben szokás.",
     "group": {
       "moving": "Mozgás",
       "buying": "Vásárlás",
@@ -121,13 +121,13 @@
       "fun": "Csak poénból"
     },
     "lines": {
-      "moving": "go b, rush a, split a, everyone mid, go b slow, fake b, fall back, watch flank, follow me, trade me, come here, wait here, nvm",
-      "buying": "eco, force, full buy, someone buy me an awp, drop me an ak, give me the bomb",
-      "grenades": "flash for me, flash long, smoke mid, nade them",
-      "callouts": "two long, awp mid, they're all b, bomb b, one short he's low",
-      "bomb": "plant b, plant here, go defuse, where's the bomb",
-      "questions": "money?, what gun?, hp?, how many kills?, got armor?, how many left?, where are they?, where are you?, who has awp?, are they eco?",
-      "fun": "jump, crouch spam, spray that wall"
+      "moving": "menjetek b-re, rusholjunk a-ra, splitteljünk a-ra, mindenki midre, lassan b-re, fakeljünk b-re, vonuljatok vissza, figyeld a flanket, gyertek utánam, tradelj, gyere ide, várj itt, mindegy",
+      "buying": "eco, force, full buy, valaki vegyen nekem awpt, dobj egy akt, add ide a bombát",
+      "grenades": "flashelj nekem, flash longra, smoke midre, gránátozd őket",
+      "callouts": "kettő longon, awp mid, mind b-n vannak, bomba b-n, egy shorton low",
+      "bomb": "rakd le b-n, rakd le ide, menj defuseolni, hol a bomba",
+      "questions": "pénz?, milyen fegyód van?, hp?, hány killed van?, van páncélod?, hányan maradtak?, hol vannak?, hol vagy?, kinél van az awp?, ecoznak?",
+      "fun": "ugorj, guggolás spam, lődd a falat"
     }
   },
   "docs": {

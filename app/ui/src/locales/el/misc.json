@@ -110,7 +110,7 @@
   },
   "botCommands": {
     "title": "Τι μπορείς να πεις στα bots",
-    "note": "Λειτουργεί οποιαδήποτε διατύπωση κοντά σε αυτές, στο team chat, με το «Τα bots σού απαντούν» ενεργό. Γράφονται στα αγγλικά. Ξεκίνα με το όνομα ενός bot για να ρωτήσεις μόνο αυτό. Κάθε bot αποφασίζει ανάλογα με την προσωπικότητά του: ένας lurker ίσως αγνοήσει μια εντολή, ένας με πολλά λεφτά ίσως σου αγοράσει εκείνο το AWP, και τις περισσότερες φορές κάποιος απαντά.",
+    "note": "Λειτουργεί οποιαδήποτε διατύπωση κοντά σε αυτές, στο team chat, με το «Τα bots σού απαντούν» ενεργό. Τα bots καταλαβαίνουν εντολές στα ελληνικά, σε greeklish και στα αγγλικά. Ξεκίνα με το όνομα ενός bot για να ρωτήσεις μόνο αυτό. Κάθε bot αποφασίζει ανάλογα με την προσωπικότητά του: ένας lurker ίσως αγνοήσει μια εντολή, ένας με πολλά λεφτά ίσως σου αγοράσει εκείνο το AWP, και τις περισσότερες φορές κάποιος απαντά.",
     "group": {
       "moving": "Κίνηση",
       "buying": "Αγορές",
@@ -121,13 +121,13 @@
       "fun": "Για πλάκα"
     },
     "lines": {
-      "moving": "go b, rush a, split a, everyone mid, go b slow, fake b, fall back, watch flank, follow me, trade me, come here, wait here, nvm",
-      "buying": "eco, force, full buy, someone buy me an awp, drop me an ak, give me the bomb",
-      "grenades": "flash for me, flash long, smoke mid, nade them",
-      "callouts": "two long, awp mid, they're all b, bomb b, one short he's low",
-      "bomb": "plant b, plant here, go defuse, where's the bomb",
-      "questions": "money?, what gun?, hp?, how many kills?, got armor?, how many left?, where are they?, where are you?, who has awp?, are they eco?",
-      "fun": "jump, crouch spam, spray that wall"
+      "moving": "πάμε b, ρας a, χωριστείτε a, όλοι mid, πάμε b σιγά, φέικ b, πίσω, πρόσεχε flank, ακολούθα με, κάνε μου trade, έλα εδώ, περίμενε εδώ, άσ' το",
+      "buying": "eco, force, full buy, κάποιος να μου πάρει awp, ρίξε μου ένα ak, δώσε μου τη βόμβα",
+      "grenades": "ρίξε flash για μένα, ρίξε flash long, ρίξε smoke mid, ρίξε τους χειροβομβίδα",
+      "callouts": "δύο long, awp mid, είναι όλοι b, βόμβα b, ένας short είναι λίγος",
+      "bomb": "βάλε b, βάλε εδώ, πήγαινε κάνε defuse, πού είναι η βόμβα;",
+      "questions": "λεφτά;, τι όπλο;, ζωή;, πόσους σκότωσες;, έχεις γιλέκο;, πόσοι έμειναν;, πού είναι;, πού είσαι;, ποιος έχει awp;, έχουν eco;",
+      "fun": "πηδήξτε, κάντε crouch spam, ρίξε στον τοίχο"
     }
   },
   "docs": {

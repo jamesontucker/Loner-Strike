@@ -110,7 +110,7 @@
   },
   "botCommands": {
     "title": "Mitä voit sanoa boteille",
-    "note": "Mikä tahansa näitä lähellä oleva sanamuoto toimii tiimichatissa, kun ”Botit vastaavat chattiisi” on päällä. Aloita botin nimellä, jos haluat pyytää vain siltä. Jokainen botti päättää persoonallisuutensa mukaan: lurkkaaja voi jättää callin huomiotta, rikas voi ostaa sinulle sen AWP:n, ja useimmiten joku vastaa. Botit ymmärtävät toistaiseksi vain englantia.",
+    "note": "Mikä tahansa näitä lähellä oleva sanamuoto toimii tiimichatissa, kun ”Botit vastaavat chattiisi” on päällä. Aloita botin nimellä, jos haluat pyytää vain siltä. Jokainen botti päättää persoonallisuutensa mukaan: lurkkaaja voi jättää callin huomiotta, rikas voi ostaa sinulle sen AWP:n, ja useimmiten joku vastaa. Botit ymmärtävät käskyt suomeksi ja englanniksi.",
     "group": {
       "moving": "Liikkuminen",
       "buying": "Ostaminen",
@@ -121,13 +121,13 @@
       "fun": "Ihan huvin vuoksi"
     },
     "lines": {
-      "moving": "go b, rush a, split a, everyone mid, go b slow, fake b, fall back, watch flank, follow me, trade me, come here, wait here, nvm",
-      "buying": "eco, force, full buy, someone buy me an awp, drop me an ak, give me the bomb",
-      "grenades": "flash for me, flash long, smoke mid, nade them",
-      "callouts": "two long, awp mid, they're all b, bomb b, one short he's low",
-      "bomb": "plant b, plant here, go defuse, where's the bomb",
-      "questions": "money?, what gun?, hp?, how many kills?, got armor?, how many left?, where are they?, where are you?, who has awp?, are they eco?",
-      "fun": "jump, crouch spam, spray that wall"
+      "moving": "mee b, rushataan a, splitataan a, kaikki mid, mee b hitaasti, feikkaa b, perääntykää, vahdi flankkia, seuraa mua, tradee mut, tuu tänne, oota tässä, antaa olla",
+      "buying": "ekoillaan, forcetaan, full buy, joku osta mulle awp, droppaa mulle ak, anna pommi mulle",
+      "grenades": "flashaa mulle, flashaa long, smokee mid, kranuta niitä",
+      "callouts": "kaks longilla, awp midissä, ne on kaikki b:llä, pommi b:llä, yks shortissa se on lowi",
+      "bomb": "planttaa b, planttaa tähän, mee defaa, missä pommi",
+      "questions": "rahaa?, mikä ase?, hipat?, montako tappoa?, onks sulla armoria?, montako jäljellä?, missä ne on?, missä sä oot?, kellä on awp?, onks niillä eco?",
+      "fun": "hyppää, kyykkyspämmi, spreijaa tohon seinään"
     }
   },
   "docs": {

@@ -33,7 +33,7 @@ TRAITS = {
     "age": "kid teen adult old",
     "skill": "newbie average good pro",
     "role": "regular drifter admin clan afk",
-    "region": "us uk de se pl ru br fr nl es au fi dk lv tr ua cn",
+    "region": "us uk de se pl ru br fr nl es au fi dk lv tr ua cn ro bg rs hr cz sk hu lt it pt kz az uz vn id mn gr ee by ph my tw jp kr",
     "style": "rusher roamer lurker careful camper awper knifer nader ninja objective weirdgun",
 }
 HOBBIES = "wc3 wow halo school work cars music lan cz source awp sleep food girlfriend footy metal".split()

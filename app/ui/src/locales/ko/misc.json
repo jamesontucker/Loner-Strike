@@ -120,13 +120,13 @@
       "fun": "재미로"
     },
     "lines": {
-      "moving": "go b, rush a, split a, everyone mid, go b slow, fake b, fall back, watch flank, follow me, trade me, come here, wait here, nvm",
-      "buying": "eco, force, full buy, someone buy me an awp, drop me an ak, give me the bomb",
-      "grenades": "flash for me, flash long, smoke mid, nade them",
-      "callouts": "two long, awp mid, they're all b, bomb b, one short he's low",
-      "bomb": "plant b, plant here, go defuse, where's the bomb",
-      "questions": "money?, what gun?, hp?, how many kills?, got armor?, how many left?, where are they?, where are you?, who has awp?, are they eco?",
-      "fun": "jump, crouch spam, spray that wall"
+      "moving": "b로 가, a 러쉬, a 스플릿, 다들 미드로, b 천천히, b 페이크, 빠져, 뒤 봐, 따라와, 트레이드 해줘, 이리와, 여기서 기다려, 됐어",
+      "buying": "에코, 포스, 풀바이, 누가 에땁 사줘, 에케 드랍 좀, 폭탄 줘",
+      "grenades": "섬광 좀, 롱 섬광, 미드 연막, 수류탄 까",
+      "callouts": "롱 두명, 미드 에땁, 다 b야, 폭탄 b, 숏 한명 딸피",
+      "bomb": "b에 설치, 여기 설치, 가서 해체해, 폭탄 어디",
+      "questions": "돈?, 무슨 총?, 피?, 몇 킬?, 아머 있어?, 몇 명 남았어?, 적 어디?, 너 어디야?, 에땁 누구?, 쟤네 에코?",
+      "fun": "점프, 앉았다 일어났다, 저 벽에 스프레이"
     }
   },
   "docs": {
