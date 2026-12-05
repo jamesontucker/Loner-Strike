@@ -10637,7 +10637,7 @@
           "help": "Berjalan sekali untuk setiap langkah."
         },
         "item": {
-          "label": "Item",
+          "label": "Elemen",
           "help": "Elemen: jenis yang ditetapkan dalam “Mengandungi”."
         },
         "index": {
@@ -12133,7 +12133,7 @@
       },
       "params": {
         "key": {
-          "label": "Kunci",
+          "label": "Key",
           "help": "Nama, seperti yang dikenali map atau game (huruf, digit, _ . -)."
         }
       }
@@ -12772,7 +12772,7 @@
           "help": "Array: senarai jenis yang ditetapkan dalam “Mengandungi”. Perlu wayar."
         },
         "item": {
-          "label": "Item",
+          "label": "Elemen",
           "help": "Elemen: jenis yang ditetapkan dalam “Mengandungi”. Pilihan."
         }
       },
@@ -12804,7 +12804,7 @@
           "help": "Array: senarai jenis yang ditetapkan dalam “Mengandungi”. Perlu wayar."
         },
         "item": {
-          "label": "Item",
+          "label": "Elemen",
           "help": "Elemen: jenis yang ditetapkan dalam “Mengandungi”. Pilihan."
         },
         "at": {
@@ -12840,7 +12840,7 @@
           "help": "Array: senarai jenis yang ditetapkan dalam “Mengandungi”. Perlu wayar."
         },
         "item": {
-          "label": "Item",
+          "label": "Elemen",
           "help": "Elemen: jenis yang ditetapkan dalam “Mengandungi”. Pilihan."
         }
       },
@@ -12908,7 +12908,7 @@
           "help": "Indeks: nombor. Biarkan kosong untuk guna tetapan."
         },
         "item": {
-          "label": "Item",
+          "label": "Elemen",
           "help": "Elemen: jenis yang ditetapkan dalam “Mengandungi”. Pilihan."
         }
       },
@@ -13069,7 +13069,7 @@
           "help": "Array: senarai jenis yang ditetapkan dalam “Mengandungi”. Perlu wayar."
         },
         "item": {
-          "label": "Item",
+          "label": "Elemen",
           "help": "Elemen: jenis yang ditetapkan dalam “Mengandungi”. Pilihan."
         }
       },
@@ -13095,7 +13095,7 @@
           "help": "Array: senarai jenis yang ditetapkan dalam “Mengandungi”. Perlu wayar."
         },
         "item": {
-          "label": "Item",
+          "label": "Elemen",
           "help": "Elemen: jenis yang ditetapkan dalam “Mengandungi”. Pilihan."
         }
       },
@@ -13983,7 +13983,7 @@
       },
       "params": {
         "key": {
-          "label": "Kunci",
+          "label": "Kekunci",
           "help": "Nama, seperti yang dikenali map atau game (huruf, digit, _ . -)."
         },
         "command": {
@@ -17237,7 +17237,7 @@
           "help": "Pemain itu. Pilihan."
         },
         "volume": {
-          "label": "Zon",
+          "label": "Kelantangan",
           "help": "Kelantangan: nombor. Biarkan kosong untuk guna tetapan."
         },
         "pitch": {
@@ -17270,7 +17270,7 @@
           "help": "Dipilih daripada bahagian mode ini sendiri. Jika ada wayar ke pin yang sama nama, wayar itu yang digunakan."
         },
         "volume": {
-          "label": "Zon",
+          "label": "Kelantangan",
           "help": "Nombor dari 0 hingga 1. Jika ada wayar ke pin yang sama nama, wayar itu yang digunakan."
         },
         "pitch": {
@@ -17296,7 +17296,7 @@
           "help": "Pada kedudukan: kedudukan atau arah (X, Y, Z). Pilihan."
         },
         "volume": {
-          "label": "Zon",
+          "label": "Kelantangan",
           "help": "Kelantangan: nombor. Biarkan kosong untuk guna tetapan."
         },
         "pitch": {
@@ -17319,7 +17319,7 @@
           "help": "Dipilih daripada bahagian mode ini sendiri. Jika ada wayar ke pin yang sama nama, wayar itu yang digunakan."
         },
         "volume": {
-          "label": "Zon",
+          "label": "Kelantangan",
           "help": "Nombor dari 0 hingga 1. Jika ada wayar ke pin yang sama nama, wayar itu yang digunakan."
         },
         "pitch": {
@@ -17351,7 +17351,7 @@
           "help": "Entity atau pemain: entity (benda dalam map). Perlu wayar."
         },
         "volume": {
-          "label": "Zon",
+          "label": "Kelantangan",
           "help": "Kelantangan: nombor. Biarkan kosong untuk guna tetapan."
         },
         "pitch": {
@@ -17387,7 +17387,7 @@
           }
         },
         "volume": {
-          "label": "Zon",
+          "label": "Kelantangan",
           "help": "Nombor dari 0 hingga 1. Jika ada wayar ke pin yang sama nama, wayar itu yang digunakan."
         },
         "pitch": {
@@ -17423,7 +17423,7 @@
           "help": "Pada kedudukan: kedudukan atau arah (X, Y, Z). Pilihan."
         },
         "volume": {
-          "label": "Zon",
+          "label": "Kelantangan",
           "help": "Kelantangan: nombor. Biarkan kosong untuk guna tetapan."
         },
         "pitch": {
@@ -17454,7 +17454,7 @@
           "help": "Dipilih daripada bahagian mode ini sendiri. Jika ada wayar ke pin yang sama nama, wayar itu yang digunakan."
         },
         "volume": {
-          "label": "Zon",
+          "label": "Kelantangan",
           "help": "Nombor dari 0 hingga 1. Jika ada wayar ke pin yang sama nama, wayar itu yang digunakan."
         },
         "pitch": {
@@ -18070,7 +18070,7 @@
           "help": "Pemberat: senarai nombor. Perlu wayar."
         },
         "items": {
-          "label": "Item",
+          "label": "Elemen",
           "help": "Elemen: senarai jenis yang ditetapkan dalam “Mengandungi”. Pilihan."
         }
       },
@@ -18080,7 +18080,7 @@
           "help": "Indeks: nombor."
         },
         "item": {
-          "label": "Item",
+          "label": "Elemen",
           "help": "Elemen: jenis yang ditetapkan dalam “Mengandungi”."
         }
       },
@@ -18806,8 +18806,8 @@
           "help": "Yaw: nombor. Biarkan kosong untuk guna tetapan."
         },
         "pitch": {
-          "label": "Nada",
-          "help": "Nada: nombor. Biarkan kosong untuk guna tetapan."
+          "label": "Pitch",
+          "help": "Pitch: nombor. Biarkan kosong untuk guna tetapan."
         }
       },
       "out": {
@@ -18822,7 +18822,7 @@
           "help": "Nombor dari -360 hingga 360. Jika ada wayar ke pin yang sama nama, wayar itu yang digunakan."
         },
         "pitch": {
-          "label": "Nada",
+          "label": "Pitch",
           "help": "Nombor dari -90 hingga 90. Jika ada wayar ke pin yang sama nama, wayar itu yang digunakan."
         }
       }
@@ -18950,7 +18950,7 @@
       },
       "out": {
         "forward": {
-          "label": "Ke depan",
+          "label": "Depan",
           "help": "Depan: nombor."
         },
         "right": {
@@ -19088,20 +19088,30 @@
           "help": "Kedudukan kena: kedudukan atau arah (X, Y, Z)."
         },
         "ent": {
-          "label": "Entity dikena"
+          "label": "Entity dikena",
+          "help": "Entity dikena: entity (benda dalam map)."
+        },
+        "normal": {
+          "label": "Normal kena",
+          "help": "Normal kena: kedudukan atau arah (X, Y, Z)."
         },
         "hit": {
-          "label": "Dikena"
+          "label": "Dikena",
+          "help": "Dikena: ya atau tidak."
         }
       },
       "params": {
         "max": {
-          "label": "Jarak maks"
+          "label": "Jarak maks",
+          "help": "Nombor dari 16 hingga 32768."
         }
       }
     },
     "flow~multi_gate": {
+      "title": "Multi gate",
+      "help": "Setiap kali aliran masuk, ia keluar melalui output seterusnya (mengikut urutan, atau rawak); selepas yang terakhir ia berhenti, atau bermula semula dengan “Berulang”. “Set semula” bermula semula dari “Indeks mula”.",
       "more": "Sehingga 32 output: tekan “+ Tambah pin” pada node (atau tetapkan “Output” dalam “Butiran”); tanda tolak di sebelahnya membuang yang terakhir jika tiada wayar padanya.",
+      "example": "Apabila round bermula, “Multi gate” berjalan.",
       "in": {
         "exec": {
           "help": "Menjalankan node ini."
@@ -19109,6 +19119,16 @@
         "reset": {
           "label": "Set semula",
           "help": "Membenarkannya berjalan semula."
+        }
+      },
+      "out": {
+        "then0": {
+          "label": "Keluar 0",
+          "help": "Berjalan apabila tiba giliran output ini."
+        },
+        "then1": {
+          "label": "Keluar 1",
+          "help": "Berjalan apabila tiba giliran output ini."
         }
       },
       "params": {
@@ -19117,15 +19137,23 @@
           "help": "Nombor dari 1 hingga 32."
         },
         "random": {
+          "label": "Rawak",
           "help": "Hidup atau mati."
         },
         "loop": {
           "label": "Berulang",
           "help": "Hidup atau mati."
+        },
+        "start": {
+          "label": "Indeks mula",
+          "help": "Nombor dari 0 hingga 7."
         }
       }
     },
     "flow~do_once_per_player": {
+      "title": "Sekali bagi setiap pemain",
+      "help": "Membenarkan aliran lalu sekali bagi setiap pemain, sehingga “Set semula” (semua orang) atau “Set semula pemain” (pemain yang diwayarkan ketika itu).",
+      "example": "Apabila pemain spawn, “Sekali bagi setiap pemain” berjalan.",
       "in": {
         "exec": {
           "help": "Menjalankan node ini."
@@ -19133,6 +19161,10 @@
         "reset": {
           "label": "Set semula",
           "help": "Membenarkannya berjalan semula."
+        },
+        "reset_player": {
+          "label": "Set semula pemain",
+          "help": "Menjalankan “Set semula pemain”."
         },
         "player": {
           "label": "Pemain",
@@ -19147,6 +19179,8 @@
       }
     },
     "var~toggle": {
+      "title": "Togol pemboleh ubah",
+      "help": "Menterbalikkan pemboleh ubah ya/tidak (ya menjadi tidak, tidak menjadi ya); “Nilai baharu” ialah nilainya sekarang. Yang setiap pemain perlukan “Pemain”, yang setiap pasukan perlukan “Pasukan”.",
       "in": {
         "exec": {
           "help": "Menjalankan node ini."
@@ -19163,6 +19197,10 @@
       "out": {
         "then": {
           "help": "Diteruskan selepas siap."
+        },
+        "value": {
+          "label": "Nilai baharu",
+          "help": "Nilai baharu: ya atau tidak."
         }
       },
       "params": {
@@ -19173,13 +19211,29 @@
       }
     },
     "event~on_tick": {
+      "title": "Bila tick",
+      "help": "Berjalan berulang kali, setiap “Selang” saat (0.1: sepuluh kali sesaat; 0: sekerap yang dibenarkan tetapan Had mode, 100 sesaat pada mulanya), sepanjang map. “Delta” ialah saat sejak kali terakhir.",
+      "example": "“Bila tick” mencetak apa yang diberinya ke konsol server.",
       "out": {
         "then": {
           "help": "Diteruskan selepas siap."
+        },
+        "delta": {
+          "label": "Delta",
+          "help": "Delta: nombor."
+        }
+      },
+      "params": {
+        "interval": {
+          "label": "Selang (saat)",
+          "help": "Nombor dari 0 hingga 60."
         }
       }
     },
     "debug~draw_line": {
+      "title": "Lukis garisan debug",
+      "help": "Melukis garisan dari A ke B selama beberapa saat, untuk melihat di mana benda berada. Hanya dipaparkan semasa menguji (Playtest dan Uji jalan); mode yang siap tidak melukis apa-apa.",
+      "example": "Apabila round bermula, “Lukis garisan debug” berjalan.",
       "in": {
         "exec": {
           "help": "Menjalankan node ini."
@@ -19201,12 +19255,14 @@
       "params": {
         "color": {
           "label": "Warna",
+          "help": "Pilih satu: Merah, Hijau, Biru, Kuning, Putih, Jingga, Ungu.",
           "choices": {
             "red": "Merah",
             "green": "Hijau",
             "blue": "Biru",
             "yellow": "Kuning",
             "white": "Putih",
+            "orange": "Jingga",
             "purple": "Ungu"
           }
         },
@@ -19217,9 +19273,20 @@
       }
     },
     "debug~draw_box": {
+      "title": "Lukis kotak debug",
+      "help": "Melukis kotak antara dua bucu bertentangan selama beberapa saat. Hanya dipaparkan semasa menguji (Playtest dan Uji jalan); mode yang siap tidak melukis apa-apa.",
+      "example": "Apabila round bermula, “Lukis kotak debug” berjalan.",
       "in": {
         "exec": {
           "help": "Menjalankan node ini."
+        },
+        "a": {
+          "label": "Bucu",
+          "help": "Bucu: kedudukan atau arah (X, Y, Z). Perlu wayar."
+        },
+        "b": {
+          "label": "Bucu bertentangan",
+          "help": "Bucu bertentangan: kedudukan atau arah (X, Y, Z). Perlu wayar."
         }
       },
       "out": {
@@ -19230,12 +19297,14 @@
       "params": {
         "color": {
           "label": "Warna",
+          "help": "Pilih satu: Merah, Hijau, Biru, Kuning, Putih, Jingga, Ungu.",
           "choices": {
             "red": "Merah",
             "green": "Hijau",
             "blue": "Biru",
             "yellow": "Kuning",
             "white": "Putih",
+            "orange": "Jingga",
             "purple": "Ungu"
           }
         },
@@ -19246,6 +19315,9 @@
       }
     },
     "debug~draw_point": {
+      "title": "Lukis titik debug",
+      "help": "Melukis kotak kecil mengelilingi satu titik selama beberapa saat. Hanya dipaparkan semasa menguji (Playtest dan Uji jalan); mode yang siap tidak melukis apa-apa.",
+      "example": "Apabila round bermula, “Lukis titik debug” berjalan.",
       "in": {
         "exec": {
           "help": "Menjalankan node ini."
@@ -19263,12 +19335,14 @@
       "params": {
         "color": {
           "label": "Warna",
+          "help": "Pilih satu: Merah, Hijau, Biru, Kuning, Putih, Jingga, Ungu.",
           "choices": {
             "red": "Merah",
             "green": "Hijau",
             "blue": "Biru",
             "yellow": "Kuning",
             "white": "Putih",
+            "orange": "Jingga",
             "purple": "Ungu"
           }
         },
@@ -19277,11 +19351,15 @@
           "help": "Nombor dari 0.1 hingga 60."
         },
         "size": {
-          "label": "Saiz"
+          "label": "Saiz",
+          "help": "Nombor dari 1 hingga 256."
         }
       }
     },
     "debug~log_line": {
+      "title": "Baris log",
+      "help": "Menulis satu baris ke log AMX Mod X (addons/amxmodx/logs), sehingga “Paling banyak sesaat” (bilangan baris tetapan itu) dari node ini; selebihnya dikira dalam baris seterusnya.",
+      "example": "Apabila round bermula, “Baris log” berjalan.",
       "in": {
         "exec": {
           "help": "Menjalankan node ini."
@@ -19302,11 +19380,15 @@
           "help": "Teks: huruf, digit, ruang dan tanda baca biasa. Jika ada wayar ke pin yang sama nama, wayar itu yang digunakan."
         },
         "most": {
+          "label": "Paling banyak sesaat",
           "help": "Nombor dari 1 hingga 100."
         }
       }
     },
     "math~bitwise": {
+      "title": "Bitwise",
+      "help": "Bit nombor bulat (pecahan dibuang): And, Or, Xor, Not (bagi A), atau A dianjak ke kiri atau kanan sebanyak B bit. Tepat sehingga 16,777,216.",
+      "example": "Apabila round bermula, “Bitwise” dibaca dan dicetak ke konsol server.",
       "in": {
         "a": {
           "label": "A",
@@ -19333,11 +19415,29 @@
           "help": "Nombor dari -100000 hingga 100000. Jika ada wayar ke pin yang sama nama, wayar itu yang digunakan."
         },
         "op": {
-          "label": "Operasi"
+          "label": "Operasi",
+          "help": "Pilih satu: And (&), Or (|), Xor (^), Not (~A), Anjak kiri (<<), Anjak kanan (>>).",
+          "choices": {
+            "and": "And (&)",
+            "or": "Or (|)",
+            "xor": "Xor (^)",
+            "not": "Not (~A)",
+            "shl": "Anjak kiri (<<)",
+            "shr": "Anjak kanan (>>)"
+          }
         }
       }
     },
     "spatial~free_spot": {
+      "title": "Cari tempat kosong berdekatan",
+      "help": "Tempat berdekatan satu titik yang muat untuk pemain (atau hull yang anda pilih): titik itu sendiri jika kosong, jika tidak yang terdekat dalam lingkaran di sekelilingnya, sehingga “Jarak maks” (paling banyak sebanyak cubaan dalam tetapan Had mode, 64 pada mulanya). “Jumpa” ialah tidak jika tiada (“Kedudukan” kemudian ialah titik itu).",
+      "example": "Apabila round bermula, “Cari tempat kosong berdekatan” dibaca dan dicetak ke konsol server.",
+      "in": {
+        "pos": {
+          "label": "Berhampiran",
+          "help": "Berhampiran: kedudukan atau arah (X, Y, Z). Perlu wayar."
+        }
+      },
       "out": {
         "found": {
           "label": "Jumpa",
@@ -19349,20 +19449,53 @@
         }
       },
       "params": {
+        "hull": {
+          "label": "Saiz",
+          "help": "Pilih satu: Pemain berdiri, Pemain mencangkung, Besar (makhluk besar), Satu titik.",
+          "choices": {
+            "stand": "Pemain berdiri",
+            "duck": "Pemain mencangkung",
+            "large": "Besar (makhluk besar)",
+            "point": "Satu titik"
+          }
+        },
         "max": {
-          "label": "Jarak maks"
+          "label": "Jarak maks",
+          "help": "Nombor dari 0 hingga 4096."
         }
       }
     },
     "player~language": {
+      "title": "Bahasa pemain",
+      "help": "Bahasa pemain: bahasa AMX Mod X untuknya (tetapan lang-nya, jika tiada bahasa server, seperti en), atau bahasa game-nya (cl_language, seperti english: kosong untuk bot, dan seketika sehingga game-nya menjawab).",
+      "example": "Apabila pemain spawn, “Bahasa pemain” dibaca dan dicetak ke konsol server.",
       "in": {
         "player": {
           "label": "Pemain",
           "help": "Pemain itu. Perlu wayar."
         }
+      },
+      "out": {
+        "out": {
+          "label": "Bahasa",
+          "help": "Bahasa: teks."
+        }
+      },
+      "params": {
+        "source": {
+          "label": "Dari",
+          "help": "Pilih satu: AMX Mod X (en, de...), Game (english...).",
+          "choices": {
+            "amxx": "AMX Mod X (en, de...)",
+            "game": "Game (english...)"
+          }
+        }
       }
     },
     "cast~npc": {
+      "title": "Sebagai NPC",
+      "help": "Casting: adakah entity ini NPC (ls_npc, gm_components)? “Berjaya” dengannya sebagai jenis itu, jika tidak “Gagal”. Pembetulan satu klik apabila wayar Entity masuk ke pin jenis itu.",
+      "example": "Apabila round bermula, “Sebagai NPC” berjalan.",
       "in": {
         "exec": {
           "help": "Menjalankan node ini."
@@ -19382,74 +19515,15 @@
           "help": "Berjalan jika ia bukan begitu."
         },
         "out": {
-          "label": "NPC"
+          "label": "NPC",
+          "help": "NPC: entity NPC (pemegang NPC)."
         }
       }
     },
     "cast~projectile": {
-      "in": {
-        "exec": {
-          "help": "Menjalankan node ini."
-        },
-        "in": {
-          "label": "Entity",
-          "help": "Entity itu. Perlu wayar."
-        }
-      },
-      "out": {
-        "ok": {
-          "label": "Berjaya",
-          "help": "Berjalan jika ia memang begitu."
-        },
-        "fail": {
-          "label": "Gagal",
-          "help": "Berjalan jika ia bukan begitu."
-        }
-      }
-    },
-    "cast~volume": {
-      "in": {
-        "exec": {
-          "help": "Menjalankan node ini."
-        },
-        "in": {
-          "label": "Entity",
-          "help": "Entity itu. Perlu wayar."
-        }
-      },
-      "out": {
-        "ok": {
-          "label": "Berjaya",
-          "help": "Berjalan jika ia memang begitu."
-        },
-        "fail": {
-          "label": "Gagal",
-          "help": "Berjalan jika ia bukan begitu."
-        }
-      }
-    },
-    "cast~objmarker": {
-      "in": {
-        "exec": {
-          "help": "Menjalankan node ini."
-        },
-        "in": {
-          "label": "Entity",
-          "help": "Entity itu. Perlu wayar."
-        }
-      },
-      "out": {
-        "ok": {
-          "label": "Berjaya",
-          "help": "Berjalan jika ia memang begitu."
-        },
-        "fail": {
-          "label": "Gagal",
-          "help": "Berjalan jika ia bukan begitu."
-        }
-      }
-    },
-    "cast~component": {
+      "title": "Sebagai projektil",
+      "help": "Casting: adakah entity ini projektil (dari “Spawn projektil”)? “Berjaya” dengannya sebagai jenis itu, jika tidak “Gagal”. Pembetulan satu klik apabila wayar Entity masuk ke pin jenis itu.",
+      "example": "Apabila round bermula, “Sebagai projektil” berjalan.",
       "in": {
         "exec": {
           "help": "Menjalankan node ini."
@@ -19469,11 +19543,98 @@
           "help": "Berjalan jika ia bukan begitu."
         },
         "out": {
-          "label": "Komponen"
+          "label": "Projektil",
+          "help": "Projektil itu."
+        }
+      }
+    },
+    "cast~volume": {
+      "title": "Sebagai zon trigger",
+      "help": "Casting: adakah entity ini zon trigger (dari “Spawn zon trigger”)? “Berjaya” dengannya sebagai jenis itu, jika tidak “Gagal”. Pembetulan satu klik apabila wayar Entity masuk ke pin jenis itu.",
+      "example": "Apabila round bermula, “Sebagai zon trigger” berjalan.",
+      "in": {
+        "exec": {
+          "help": "Menjalankan node ini."
+        },
+        "in": {
+          "label": "Entity",
+          "help": "Entity itu. Perlu wayar."
+        }
+      },
+      "out": {
+        "ok": {
+          "label": "Berjaya",
+          "help": "Berjalan jika ia memang begitu."
+        },
+        "fail": {
+          "label": "Gagal",
+          "help": "Berjalan jika ia bukan begitu."
+        },
+        "out": {
+          "label": "Zon trigger",
+          "help": "Zon trigger itu."
+        }
+      }
+    },
+    "cast~objmarker": {
+      "title": "Sebagai penanda objektif",
+      "help": "Casting: adakah entity ini penanda objektif? “Berjaya” dengannya sebagai jenis itu, jika tidak “Gagal”. Pembetulan satu klik apabila wayar Entity masuk ke pin jenis itu.",
+      "example": "Apabila round bermula, “Sebagai penanda objektif” berjalan.",
+      "in": {
+        "exec": {
+          "help": "Menjalankan node ini."
+        },
+        "in": {
+          "label": "Entity",
+          "help": "Entity itu. Perlu wayar."
+        }
+      },
+      "out": {
+        "ok": {
+          "label": "Berjaya",
+          "help": "Berjalan jika ia memang begitu."
+        },
+        "fail": {
+          "label": "Gagal",
+          "help": "Berjalan jika ia bukan begitu."
+        },
+        "out": {
+          "label": "Penanda objektif",
+          "help": "Penanda objektif itu."
+        }
+      }
+    },
+    "cast~component": {
+      "title": "Sebagai komponen",
+      "help": "Casting: adakah entity ini salah satu komponen gm_components (mana-mana jenis)? “Berjaya” dengannya sebagai jenis itu, jika tidak “Gagal”. Pembetulan satu klik apabila wayar Entity masuk ke pin jenis itu.",
+      "example": "Apabila round bermula, “Sebagai komponen” berjalan.",
+      "in": {
+        "exec": {
+          "help": "Menjalankan node ini."
+        },
+        "in": {
+          "label": "Entity",
+          "help": "Entity itu. Perlu wayar."
+        }
+      },
+      "out": {
+        "ok": {
+          "label": "Berjaya",
+          "help": "Berjalan jika ia memang begitu."
+        },
+        "fail": {
+          "label": "Gagal",
+          "help": "Berjalan jika ia bukan begitu."
+        },
+        "out": {
+          "label": "Komponen",
+          "help": "Komponen itu."
         }
       }
     },
     "ent~set_transform": {
+      "title": "Tetapkan transform entity",
+      "help": "Meletakkan entity mengikut “Transform”: Kedudukan, Putaran, Skala (prop dan sprite; saiz pemain tidak boleh diubah) dan Halaju.",
       "in": {
         "exec": {
           "help": "Menjalankan node ini."
@@ -19483,7 +19644,8 @@
           "help": "Entity itu. Perlu wayar."
         },
         "transform": {
-          "label": "Transform"
+          "label": "Transform",
+          "help": "Transform itu. Perlu wayar."
         }
       },
       "out": {
@@ -19493,25 +19655,46 @@
       }
     },
     "color~literal": {
+      "title": "Warna",
+      "help": "Warna yang dipilih dengan pemilih warna (dan kelegapannya: alpha).",
+      "out": {
+        "out": {
+          "label": "Warna",
+          "help": "Warna itu."
+        }
+      },
       "params": {
         "value": {
+          "label": "Warna",
           "help": "Dipilih daripada bahagian mode ini sendiri."
         }
       }
     },
     "color~make": {
+      "title": "Buat warna",
+      "help": "Warna daripada merah, hijau, biru dan alpha (0 hingga 255 setiap satu).",
       "in": {
         "r": {
-          "label": "Merah"
+          "label": "Merah",
+          "help": "Merah: nombor. Biarkan kosong untuk guna tetapan."
         },
         "g": {
-          "label": "Hijau"
+          "label": "Hijau",
+          "help": "Hijau: nombor. Biarkan kosong untuk guna tetapan."
         },
         "b": {
-          "label": "Biru"
+          "label": "Biru",
+          "help": "Biru: nombor. Biarkan kosong untuk guna tetapan."
         },
         "a": {
+          "label": "Alpha",
           "help": "Alpha: nombor. Biarkan kosong untuk guna tetapan."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Warna",
+          "help": "Warna itu."
         }
       },
       "params": {
@@ -19528,78 +19711,164 @@
           "help": "Nombor dari 0 hingga 255. Jika ada wayar ke pin yang sama nama, wayar itu yang digunakan."
         },
         "a": {
+          "label": "Alpha",
           "help": "Nombor dari 0 hingga 255. Jika ada wayar ke pin yang sama nama, wayar itu yang digunakan."
         }
       }
     },
     "color~break": {
+      "title": "Pecahkan warna",
+      "help": "Merah, hijau, biru dan alpha sesuatu warna (0 hingga 255 setiap satu).",
+      "in": {
+        "in": {
+          "label": "Warna",
+          "help": "Warna itu. Perlu wayar."
+        }
+      },
       "out": {
         "r": {
-          "label": "Merah"
+          "label": "Merah",
+          "help": "Merah: nombor."
         },
         "g": {
-          "label": "Hijau"
+          "label": "Hijau",
+          "help": "Hijau: nombor."
         },
         "b": {
-          "label": "Biru"
+          "label": "Biru",
+          "help": "Biru: nombor."
+        },
+        "a": {
+          "label": "Alpha",
+          "help": "Alpha: nombor."
         }
       }
     },
     "color~lerp": {
+      "title": "Adun warna",
+      "help": "Antara warna A (Kadar 0) dan warna B (Kadar 1): 0.5 ialah separuh jalan.",
       "in": {
         "a": {
-          "label": "A"
+          "label": "A",
+          "help": "A: warna (node “Warna” dengan pemilihnya, “Buat warna” atau pemboleh ubah Warna). Perlu wayar."
         },
         "b": {
-          "label": "B"
+          "label": "B",
+          "help": "B: warna (node “Warna” dengan pemilihnya, “Buat warna” atau pemboleh ubah Warna). Perlu wayar."
         },
         "t": {
-          "help": "Jumlah: nombor. Biarkan kosong untuk guna tetapan."
+          "label": "Kadar",
+          "help": "Kadar: nombor. Biarkan kosong untuk guna tetapan."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Warna",
+          "help": "Warna itu."
         }
       },
       "params": {
         "t": {
+          "label": "Kadar",
           "help": "Nombor dari 0 hingga 1. Jika ada wayar ke pin yang sama nama, wayar itu yang digunakan."
         }
       }
     },
     "color~hsv": {
-      "params": {
+      "title": "Warna daripada hue",
+      "help": "Warna daripada hue (0 hingga 360: merah, kuning, hijau, sian, biru, magenta), ketepuan dan kecerahan (0 hingga 1).",
+      "in": {
+        "h": {
+          "label": "Hue",
+          "help": "Hue: nombor. Biarkan kosong untuk guna tetapan."
+        },
         "s": {
+          "label": "Ketepuan",
+          "help": "Ketepuan: nombor. Biarkan kosong untuk guna tetapan."
+        },
+        "v": {
+          "label": "Kecerahan",
+          "help": "Kecerahan: nombor. Biarkan kosong untuk guna tetapan."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Warna",
+          "help": "Warna itu."
+        }
+      },
+      "params": {
+        "h": {
+          "label": "Hue",
+          "help": "Nombor dari 0 hingga 360. Jika ada wayar ke pin yang sama nama, wayar itu yang digunakan."
+        },
+        "s": {
+          "label": "Ketepuan",
           "help": "Nombor dari 0 hingga 1. Jika ada wayar ke pin yang sama nama, wayar itu yang digunakan."
         },
         "v": {
+          "label": "Kecerahan",
           "help": "Nombor dari 0 hingga 1. Jika ada wayar ke pin yang sama nama, wayar itu yang digunakan."
         }
       }
     },
     "asset~model": {
+      "title": "Model",
+      "help": "Fail model (models/....mdl), dimuatkan bersama map. Fail dipilih, tidak pernah dibuat daripada teks: game memuatkan setiap fail yang mode boleh guna sebelum map bermula. Simpan dalam pemboleh ubah, array atau input fungsi seperti nilai lain.",
       "out": {
         "out": {
-          "label": "Model"
+          "label": "Model",
+          "help": "Model itu."
         }
       },
       "params": {
         "file": {
+          "label": "Model",
           "help": "Dipilih daripada bahagian mode ini sendiri."
         }
       }
     },
     "asset~sprite": {
+      "title": "Sprite",
+      "help": "Fail sprite (sprites/....spr), dimuatkan bersama map. Fail dipilih, tidak pernah dibuat daripada teks: game memuatkan setiap fail yang mode boleh guna sebelum map bermula. Simpan dalam pemboleh ubah, array atau input fungsi seperti nilai lain.",
+      "out": {
+        "out": {
+          "label": "Sprite",
+          "help": "Sprite itu."
+        }
+      },
       "params": {
         "file": {
+          "label": "Sprite",
           "help": "Dipilih daripada bahagian mode ini sendiri."
         }
       }
     },
     "asset~sound": {
+      "title": "Bunyi",
+      "help": "Fail bunyi (.wav dari dalam sound/), dimuatkan bersama map. Fail dipilih, tidak pernah dibuat daripada teks: game memuatkan setiap fail yang mode boleh guna sebelum map bermula. Simpan dalam pemboleh ubah, array atau input fungsi seperti nilai lain.",
+      "out": {
+        "out": {
+          "label": "Bunyi",
+          "help": "Bunyi itu."
+        }
+      },
       "params": {
         "file": {
+          "label": "Bunyi",
           "help": "Dipilih daripada bahagian mode ini sendiri."
         }
       }
     },
     "asset~file_name": {
+      "title": "Nama fail",
+      "help": "Nama fail Model, Sprite atau Bunyi sebagai teks (models/....mdl; bunyi dari dalam sound/), untuk dipapar atau dilog. Kosong jika tiada.",
+      "in": {
+        "file": {
+          "label": "Fail",
+          "help": "Fail: apa-apa nilai. Perlu wayar."
+        }
+      },
       "out": {
         "out": {
           "label": "Nama",
@@ -19608,9 +19877,18 @@
       }
     },
     "asset~decal": {
+      "title": "Decal",
+      "help": "Satu jenis decal dari decals.wad game (lubang peluru, kesan hangus, darah...): simpan dalam pemboleh ubah atau array, dan wayarkan ke “Letak decal”, yang memilih satu daripada jenis itu.",
+      "out": {
+        "out": {
+          "label": "Decal",
+          "help": "Decal itu."
+        }
+      },
       "params": {
         "decal": {
           "label": "Decal",
+          "help": "Pilih satu: Lubang peluru, Lubang peluru besar, Kesan hangus, Hangus kecil, Darah, Darah kuning, Kaca pecah, Lambda.",
           "choices": {
             "shot": "Lubang peluru",
             "bigshot": "Lubang peluru besar",
