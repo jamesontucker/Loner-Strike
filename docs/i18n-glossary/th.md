@@ -194,7 +194,7 @@ type in chat. Started 2026-12-05 (batch 2 prep); the first translator settles op
 | machine (rented Linux) | เครื่อง | |
 | Run full setup | ติดตั้งใหม่ทั้งหมด | Repair ซ่อมแซม |
 | defaults | ค่าเริ่มต้น | Restore defaults คืนค่าเริ่มต้น |
-| rotation / map rotation | โรเทชัน / รายการวนแมพ | |
+| rotation / map rotation | วนแมพ / รายการวนแมพ | Rotation & extras วนแมพและอื่นๆ (sidebar, server tab) |
 | Quick bar | แถบด่วน | |
 | nav (file) / learn a map | ไฟล์ nav / ให้บอทเรียนแมพ | |
 | waypoint | เวย์พอยต์ | |
@@ -272,7 +272,7 @@ Gods เทพ · Hackers คนใช้โปร. Occasional hacker มีค�
 
 Game Mode Studio สตูดิโอโหมดเกม · Studio สตูดิโอ · Creature Studio สตูดิโอครีเจอร์ · Plugin Studio
 สตูดิโอปลั๊กอิน · Game Mode Menu เมนูโหมดเกม · Tools เครื่องมือ · Map viewer ตัวดูแมพ · Radar maker
-ตัวสร้างเรดาร์ · Spray maker ตัวสร้างสเปรย์ · Nav fixer ตัวแก้ nav · Callouts คอลเอาต์ · Crosshair & config
+ตัวสร้างเรดาร์ · Spray maker ตัวสร้างสเปรย์ · Nav fixer ตัวแก้ nav · Callouts คอลเอาต์ (a callout place: จุด, place name ชื่อจุด) · Crosshair & config
 เป้าและคอนฟิก · Replay รีเพลย์ · Demo(s) เดโม · Timeline ไทม์ไลน์ · Custom Event อีเวนต์ที่สร้างเอง ·
 Community คอมมูนิตี้ · Add-ons ส่วนเสริม · Presets พรีเซ็ต · Kit คีท / ชุด (defuse kit คีทกู้ระเบิด,
 turret kit ชุดป้อมปืน) · Badges ป้าย (แบดจ์) · Beta เบต้า. Transliterations are what Thai players and
@@ -332,7 +332,7 @@ the setting." เว้นว่างไว้เพื่อใช้ค่า
 "Optional." ไม่ใส่ก็ได้ · "A number from A to B." ตัวเลขตั้งแต่ A ถึง B. Node titles named in help text go in “…”.
 Components: capture point จุดยึด · safe zone / shrinking zone โซนปลอดภัย / โซนหด · loot container กล่องของ ·
 wave spawner ตัวปล่อยเวฟ · extraction point จุดอพยพ · perk เพิร์ก · modifier ตัวคูณ · interactable สิ่งที่โต้ตอบได้ ·
-projectile กระสุน / วัตถุที่ยิงออกไป · turret ป้อมปืน.
+projectile กระสุน · turret ป้อมปืน.
 
 ## Community, creatures, spray, bot people
 
@@ -369,3 +369,31 @@ camera Orbit / Fly / Top-down หมุนรอบ / บินอิสระ /
 
 Only the keys the app reads (GMS_*, GM_MODE_*, GM_ADDON_*, GM_PRESET_*); the rest stays English
 in game. On / Off เปิด / ปิด. Setting values "5 วินาที", multipliers "1.5 เท่า".
+
+## Settled while translating (2026-12-05)
+
+- AI & voice (server tab) “AI และเสียง”; personality levels เรียบๆ/เบาๆ/ปกติ/เข้ม/จัดเต็ม; hacks (bot section) โปร
+- GMS option labels (must match game file): bot_quota_mode คงที่ / เติมให้เต็มเซิร์ฟ / ต่อผู้เล่นคน · bot_chatter น้อยที่สุด / วิทยุอย่างเดียว · None ไม่มี · Remove เอาออก · moderotate ผู้เล่นโหวต / ถัดไปในรายการ / สุ่มจากรายการ · mood ท็อกซิก / ปกติ / เป็นมิตร · personality เรียบๆ / เบาๆ / ปกติ / เข้ม / จัดเต็ม · obey ตามใจตัวเอง / ส่วนใหญ่ / เสมอ · hack level เนียน / ผสม / โจ่งแจ้ง · “บอทพูดหยาบได้” · “กันตายตอนเกิด” · botlang ตามแอป / อะไรก็ได้ · random spawns สุ่ม
+- bot styles in sentences: “โหมดจริงจัง”, “เทพ”; teabag ทีแบก
+- visibility: This network เครือข่ายนี้ · Anyone with the address ทุกคนที่มีที่อยู่ · Listed on Steam แสดงใน Steam · Who can join ใครเข้าได้ · Your server เซิร์ฟเวอร์ของคุณ · Direct ต่อตรง · join password รหัสเข้าเซิร์ฟ · game windows Find Servers / LAN / New Game stay English
+- Direct (friends' way in) เชื่อมต่อตรง · Rotation & extras วนแมพและอื่นๆ · callout place จุด / ชื่อจุด · decal เดคอล · bot brain สมองบอท · objective marker มาร์กเกอร์ภารกิจ · victim เหยื่อ
+- Direct (way in for friends, Who can join) = “เชื่อมต่อตรง”
+- Keep running after I close Loner-Strike = รันต่อหลังปิด Loner-Strike
+- server (short, in sentences) = เซิร์ฟ; titles/buttons = เซิร์ฟเวอร์
+- listen address = ที่อยู่ที่รับการเชื่อมต่อ; webhook = เว็บฮุก; Effects tab = เอฟเฟกต์
+- Text that shows IN GAME (chat example messages serverExtras.examples.*, "[Server]" prefix, sample server name) kept English: the game can't draw Thai
+- hidden server (bot training/tests) = เซิร์ฟเบื้องหลัง; claim = ยืนยันความเป็นเจ้าของ; helper = ผู้ช่วย
+- rotation = รายการวนแมพ (tab: วนแมพ); fill-ins = ค่าที่เติมให้; AFK kept
+- hint / map hints (bot hints on a map) ฮินต์ / ฮินต์แมพ; avoid zone โซนหลีกเลี่ยง; preferred route เส้นทางที่ชอบ; duck (hint) ย่อ
+- History & restore ประวัติและกู้คืน; focus mode โหมดโฟกัส; bookmark บุ๊กมาร์ก; view (camera) มุมมอง
+- Repeat (Studio node) วนซ้ำ (ทำซ้ำ is Redo); Quick add เพิ่มด่วน
+- callout place / place name (nav) จุด / ชื่อจุด; reach check ตรวจการเข้าถึง; drop (nav link) ระยะตก; mouse-button placeholder values ปุ่มกลาง/ปุ่มขวา glued without spaces (ลากด้วย{{button}})
+- Map editor: frame (verb, camera) จัดเข้ากล้อง; Content drawer ลิ้นชักเนื้อหา; Mine ของฉัน; seal (cordon) การปิดผนึก / ผนึกสีดำ / ผนึกท้องฟ้า; creature guard ตัวคุมครีเจอร์; mode kit ชุดโหมด; marker มาร์กเกอร์; key set ชุดปุ่มลัด; raw keys คีย์ดิบ; spike (shape) ทรงแหลม; gizmo กิซโม; face sheet ตารางหน้า; Pick (select) เลือก
+- Studio node titles used in studio.json (nodes.json translator please match): Round Started รอบเริ่ม, Player Killed ผู้เล่นถูกฆ่า, Player Spawned ผู้เล่นเกิด, Call X เรียก X, Set Timer by X ตั้งตัวจับเวลา X, Switch on X แยกตาม X, Get X ดึงค่า X, Set X ตั้งค่า X, Make/Break X สร้าง/แยก X, Repeat วนซ้ำ, Countdown นับถอยหลัง; Then N ต่อไป N, Out N ออก N, macro In/Out เข้า/ออก. Left Latin (no glossary title yet): Get Row, For Each Row, Get Cell, Find Marker, Aim Point, Player Command, Top Players, As Creature
+- Studio: library คลัง (My library คลังของฉัน, Starter library คลังเริ่มต้น); My mode โหมดของฉัน; map marker มาร์กเกอร์แมพ; map kit ชุดแมพของโหมด; map advice คำแนะนำแมพ; bone/attachment กระดูก/จุดยึด; lane เลน; interpolation การไล่ค่า; Cost (server) ภาระ; Take care ระวัง; Context Sensitive ตามบริบท; minimap มินิแมพ; trigger volume พื้นที่ทริกเกอร์; objective marker มาร์กเกอร์ภารกิจ; The Quest Giver ผู้ให้ภารกิจ
+- Creatures: stand-in โมเดลแทน; tier ระดับ; enrage คลั่ง; mix ส่วนผสม; lineup รายการเวฟ; pack round รอบฝูง; wind-up การเงื้อ; gonarch โกนาร์ค; infected ผู้ติดเชื้อ; wildlife สัตว์ป่า
+- Get Variable อ่านค่าตัวแปร · Set Variable ตั้งค่าตัวแปร · Repeat (timer) วนซ้ำ (ทำซ้ำ = Redo) · Countdown นับถอยหลัง
+- Attacker ผู้โจมตี · Killer ผู้ฆ่า · Barricade สิ่งกีดขวาง · supply drop กล่องเสบียง · checkpoint เช็กพอยต์ · wave spawner ตัวปล่อย(เวฟ)
+- pin type Yes/No ใช่/ไม่ใช่
+- Projectile กระสุน (type + titles: ยิงกระสุน, กระสุนโดน) · Velocity ความเร็วเวกเตอร์ · Get Transform อ่านทรานส์ฟอร์ม · Victim เหยื่อ · Item ไอเทม (loot/shop), สมาชิก (arrays)
+- Begin/End Overlap เริ่มทับซ้อน / เลิกทับซ้อน · cooldown คูลดาวน์ · bone กระดูก · attachment kept · semiclip ผู้เล่นเดินทะลุกันได้

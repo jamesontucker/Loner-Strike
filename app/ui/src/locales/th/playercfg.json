@@ -118,7 +118,7 @@
   "weapons": "อาวุธ",
   "lastWeapon": "อาวุธล่าสุด",
   "swapsWeaponBeforeQuick": "สลับไปอาวุธที่ถือก่อนหน้า (quick switch)",
-  "awpQuickSwitch": "AWP quick switch",
+  "awpQuickSwitch": "สลับ AWP เร็ว (quick switch)",
   "knifeStraightBackSkip": "สลับมีดแล้วกลับทันที เพื่อข้ามจังหวะขึ้นลำ AWP ที่ช้า ใช้ได้ดีที่สุดเมื่อเปิด “สลับปืนเร็ว”",
   "dropWeapon": "ทิ้งอาวุธ",
   "use": "ใช้",

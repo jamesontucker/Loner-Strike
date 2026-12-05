@@ -1229,7 +1229,7 @@
     "entity0IsTheWorld": "เอนทิตี 0 คือโลก: ใส่หมายเลขบรัชด้วย",
     "entityBrushEGEntity": "เอนทิตี, บรัช (เช่น “Entity 0, Brush 12” หรือ “3 1”)",
     "brushOrEntityNumberE": "หมายเลขบรัชหรือเอนทิตี (เช่น “12” หรือ “entity 4”)",
-    "entity0Brush12": "Entity 0, Brush 12",
+    "entity0Brush12": "เอนทิตี 0, บรัช 12",
     "pointEntitiesKeepTheirPlace": "พอยต์เอนทิตีอยู่ที่เดิมและเก็บคีย์ไว้ บรัชจะถูกผูกกับบรัชเอนทิตี",
     "kindsOfEntity": "ชนิดของเอนทิตี",
     "matchUpperLowerCase": "ตรงตัวพิมพ์เล็ก/ใหญ่",
