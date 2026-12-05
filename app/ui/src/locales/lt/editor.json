@@ -964,7 +964,7 @@
     "nothingHasThisName": "„{{name}}“: niekas neturi šio pavadinimo",
     "filter": {
       "all": "Visi",
-      "broken": "Nutrūkę",
+      "broken": "Nutrūkusieji",
       "chain": "Pažymėta grandinė"
     },
     "nBroken": "Nutrūkusių: {{count}}",
@@ -1221,8 +1221,8 @@
       "lights": "Šviesos",
       "spawns": "Spawnai",
       "triggers": "Trigeriai",
-      "hidden": "Paslėpti",
-      "locked": "Užrakinti"
+      "hidden": "Paslėptieji",
+      "locked": "Užrakintieji"
     },
     "filterCount": "{{label}} ({{count}})",
     "frame": "Fokusuoti",
