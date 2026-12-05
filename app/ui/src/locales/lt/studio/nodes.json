@@ -19232,7 +19232,7 @@
     },
     "debug~draw_line": {
       "title": "Piešti derinimo liniją",
-      "help": "Kelias sekundes piešia liniją nuo A iki B, kad matytum, kur kas yra. Rodoma tik testuojant („Bandomasis žaidimas“ ir „Bandomasis paleidimas“); baigtas režimas nieko nepiešia.",
+      "help": "Kelias sekundes piešia liniją nuo A iki B, kad matytum, kur kas yra. Rodoma tik testuojant („Išbandyti“ ir „Bandomasis paleidimas“); baigtas režimas nieko nepiešia.",
       "example": "Kai prasideda raundas, paleidžiamas mazgas „Piešti derinimo liniją“.",
       "in": {
         "exec": {
@@ -19274,7 +19274,7 @@
     },
     "debug~draw_box": {
       "title": "Piešti derinimo dėžę",
-      "help": "Kelias sekundes piešia dėžę tarp dviejų priešingų kampų. Rodoma tik testuojant („Bandomasis žaidimas“ ir „Bandomasis paleidimas“); baigtas režimas nieko nepiešia.",
+      "help": "Kelias sekundes piešia dėžę tarp dviejų priešingų kampų. Rodoma tik testuojant („Išbandyti“ ir „Bandomasis paleidimas“); baigtas režimas nieko nepiešia.",
       "example": "Kai prasideda raundas, paleidžiamas mazgas „Piešti derinimo dėžę“.",
       "in": {
         "exec": {
@@ -19316,7 +19316,7 @@
     },
     "debug~draw_point": {
       "title": "Piešti derinimo tašką",
-      "help": "Kelias sekundes piešia mažą dėžutę aplink tašką. Rodoma tik testuojant („Bandomasis žaidimas“ ir „Bandomasis paleidimas“); baigtas režimas nieko nepiešia.",
+      "help": "Kelias sekundes piešia mažą dėžutę aplink tašką. Rodoma tik testuojant („Išbandyti“ ir „Bandomasis paleidimas“); baigtas režimas nieko nepiešia.",
       "example": "Kai prasideda raundas, paleidžiamas mazgas „Piešti derinimo tašką“.",
       "in": {
         "exec": {

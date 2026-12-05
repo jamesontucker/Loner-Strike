@@ -181,7 +181,7 @@
   "copyMessage": "Kopijuoti žinutę",
   "note": "Jiems reikia Counter-Strike iš Steam. Pasirink, kaip jie jungsis.",
   "noteServer": "Draugai jungiasi prie serverio {{name}}. Jiems reikia Counter-Strike iš Steam. Pasirink, kaip jie jungsis.",
-  "lanOnly": "Šis serveris įleidžia tik tavo tinklo žmones. Norint tai naudoti, skiltyje „Kas gali prisijungti“ pasirink „Visi, kas turi adresą“ arba „Steam sąraše“ ir išsaugok.",
+  "lanOnly": "Šis serveris įleidžia tik tavo tinklo žmones. Norint tai naudoti, skiltyje „Kas gali prisijungti“ pasirink „Visi, turintys adresą“ arba „Steam sąraše“ ir išsaugok.",
   "how": "Kaip jungiasi draugai",
   "cantGetIn": "Draugai negali prisijungti? <link>Ką patikrinti</link>.",
   "startGame": "Paleisk žaidimą, ir draugai galės prisijungti",

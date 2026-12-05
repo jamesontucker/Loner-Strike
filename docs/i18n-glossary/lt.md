@@ -309,3 +309,47 @@ title goes in „…“ with "mazgas" in front taking the case: „naudok mazgą
 
 | English | Lithuanian |
 |---|---|
+| Loner-Strike as a subject | feminine (programa): „Loner-Strike atidaryta“, „Loner-Strike šalinama“; prefer „programa Loner-Strike“ when a case is needed |
+| filter / list labels (Hidden, Downloaded, Recently played) | definite forms „Paslėptieji“, „Atsisiųstieji“, „Neseniai žaistieji“: the plain plural participle (paslėpti, žaisti) reads as an infinitive |
+| half-participles for the user (norėdamas, naudodamasis, pradėdamas, laikydamas, pasirinkęs) | never: „kad …“, „pradedant“, „kol laikai“, impersonal „įrašius status“ |
+| "pats / paties" (yourself) | „rankiniu būdu“, „savarankiškai“, „tu“ |
+| players' state tags (dead, banned, frozen) | verb or neuter: „žuvo“, „Užbaninta“, „užšaldyta“ |
+| "They're kicked if they're playing" | „Jei žaidžia, bus išmesta iš serverio.“ |
+| Bot style names | Originalus, Naujokų lobis, Viešas serveris, Mišrus lobis, LAN vakarėlis, Matchmakingas, Senbuviai, Veteranai, Visiškai susikaupę, Dievai, Čiteriai |
+| Personality levels | Paprastas, Švelnus, Normalus, Stiprus, Perdėtas; personality = charakteris |
+| Option labels (Rules page and GMS_*_V) | Fiksuotas / Užpildyti serverį / Kiekvienam žmogui; Minimalus / Radijas; Nėra; Pašalinti; Balsuoja žaidėjai / Kitas sąraše / Atsitiktinis iš sąrašo; Draugiškas / Normalus / Toksiškas; Slaptas / Mišrus / Rage; Retai / Savaip / Dažniausiai / Visada |
+| Setting names | Botai gali būti grubūs, Apsauga po spawno, Pasveikinimo ekranas, Botai tau atsako, Čiteriai, Kaip akivaizdžiai |
+| Who can join options | Visi, turintys adresą / Steam sąraše / Loner-Strike serverių sąraše |
+| server tabs | Apžvalga, Kas gali prisijungti, Būsena, Stebėtojai ir demo, Svetainė, atsisiuntimai ir Discord, Bendras valdymas, Rotacija ir priedai; Security and health = Sauga ir būsena |
+| Wipe and rebuild / Start fresh / My game (set up like) | Išvalyti ir sukurti iš naujo / Pradėti nuo nulio / Mano žaidimas |
+| Jailbreak: prisoners / guards / warden | kaliniai / sargybiniai / prižiūrėtojas |
+| claim / unclaim (Loner-Strike roles) | užregistruoti / išregistruoti; application = paraiška; supporter = rėmėjas |
+| report (player) / handled / reopen | skundas / išnagrinėtas / atverti iš naujo |
+| swear filter / star it out | keiksmažodžių filtras / pakeisti žvaigždutėmis |
+| mute / unmute | nutildyti / atšaukti nutildymą |
+| VIP perks / reserved slot / spawn gear / chat tag | VIP privalumai / rezervuota vieta / ekipuotė po spawno / čato žyma |
+| abilities | gebėjimai: kabliukas, dvigubas šuolis, respawnas, noclip, Dievo režimas, išsaugoti ir teleportuotis |
+| machine (VPS) / provider / fingerprint / service | mašina / tiekėjas / nuspaudas / servisas |
+| fast downloads | greiti atsisiuntimai |
+| HLTV delay / broadcast / spectator password | delsa / transliacija / stebėtojų slaptažodis |
+| overview (radar picture) | apžvalga („Apžvalga (radaras)“) |
+| map simulator / map doctor | Žemėlapių simuliatorius / Žemėlapių gydytojas |
+| bot-minute | boto minutė |
+| hurt areas / crushers | žalojančios zonos / traiškytuvai |
+| Teach bots this map | Išmokyti botus šio žemėlapio (mokyti ką ko: genitive) |
+| push to talk / always on | Spausk ir kalbėk / Visada įjungta |
+| Peaceful bots / Quick actions | Taikūs botai / Greiti veiksmai |
+| AI & voice (server tab) | DI ir balsas |
+| sign out (phones) | atjungti |
+| welcome greeting to a player | „Labas, {player}“ (never „Sveikas“) |
+| knocked down (Last Stand) / downed (components) / revive | parmuštas / partrenktas / atgaivinti |
+| perk / turret / cooldown / ability / pickup | perkas / bokštelis / atvėsimas / gebėjimas / radinys |
+| squad / pack (creatures) / tier / rarity | būrys / gauja / lygis / retumas |
+| entity key / value; set off / set off by; leads to | raktas / reikšmė; aktyvuoti / aktyvuoja; veda į |
+| playtest / test run | Išbandyti (noun išbandymas) / Bandomasis paleidimas |
+| pick / select (editor) | pažymėti; pažymėjimas |
+| leak / cordon / prefab / visgroup | nuotėkis / kordonas / prefabas / visgroup |
+| editor menus File, Edit, Brush, View, Select, Map, Tools, Help | Failas, Taisa, Brushas, Rodinys, Žymėjimas, Žemėlapis, Įrankiai, Žinynas |
+| Studio panels Details / My mode / Problems / Limits | Išsamiau / Mano režimas / Problemos / Ribos |
+| Make it mine / Your modes | Pasidaryti savu / Tavo režimai |
+| node title lists | every Studio node title, English and Lithuanian, was generated into the helper notes (scratchpad work/lt/notes-A.md); text naming a node uses that title in „…“ with "mazgas" in front |
