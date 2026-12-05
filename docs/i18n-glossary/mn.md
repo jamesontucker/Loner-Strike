@@ -212,7 +212,7 @@ lists show them. Translated: Classic «Сонгодог», Free for all «Бүг
 | skin / player model | скин / тоглогчийн модель | |
 | track (music) | трек | |
 | AI agent / model | AI агент / модель | Mongolian tech writing keeps «AI» (хиймэл оюун ухаан) |
-| AI Conversation | «AI яриа» | feature name, in quotes in sentences |
+| AI Conversation | AI яриа | feature name; declined as a normal noun without quotes (AI яриаг асаах, AI ярианд) |
 | version | хувилбар | |
 | token / port / router / firewall / relay | токен / порт / роутер / галт хана / релей | |
 | beta | бета | |
@@ -334,3 +334,24 @@ GameBanana UI labels, programming keywords in node titles (For, While, Switch, L
 | game's own menus (Find Servers, LAN, New Game, Options) | kept in English | CS 1.6 has no Mongolian UI |
 | bot orders (misc botCommands.lines.*) | kept in English | the bots' chat parser understands English only |
 | bot people slang | authentic pub slang, not sanitized | |
+| hidden server (bot learning, test runs) | нууц сервер | |
+| snippet / library item | хэсэгчилсэн код / сангийн элемент | Studio, Plugin Studio |
+| shotgun | шотган | what players say |
+| wave (Last Stand, Studio) | долгион | «%d-р долгион» |
+| squad (Studio nodes) / Squads (BR mode) | сквад / «Battle Royale: Багууд» | |
+| bot styles | Анхны, Нюбуудын лобби, Паблик сервер, Холимог лобби, LAN үдэшлэг, Матчмейкинг, Хуучны тоглогчид, Ветеранууд, Төвлөрсөн, Бурхад, Читерүүд | games.json; in sentences in «» |
+| Rules setting names | «Ботууд бүдүүлэг байж болно», «Спаун хамгаалалт», «Угтах дэлгэц», «Санал хураалтын горимууд»; Fixed / Fill server / Per human = Тогтмол / Серверийг дүүргэх / Хүн бүрт; lobby mood Найрсаг / Энгийн / Токсик; How blatant «Хэр ил тод»: Нууцаар / Холимог / Рейж | same in loner_mn.txt |
+| Map doctor / Map simulator / Bot people / Textures & models | Мап эмч / Мап симулятор / Бот хүмүүс / Текстур ба модель | tool names |
+| Studio panels | «Миний горим», «Дэлгэрэнгүй», «Асуудлууд», «Үр дүн», «Хязгаар» (Limits) | |
+| Studio limit names | «Секундэд тоглогчийн команд», «Шилдэг тоглогчдын байр», «Нэг зэрэг триггер бүс», «Нэг зэрэг давтагдах дуу» | studio.limits.* and node help |
+| Studio examples | Халдвар, Gun Game: лайт, Толгодын хаан, Цэнэгт нэг сум, Жаггернаут, Даалгавар өгөгч | graph identifiers inside them (Infection Started, Infect) stay as the graph names them |
+| Test run / Quick check / Full check | Туршилт / Хурдан шалгалт / Бүрэн шалгалт | |
+| Make it mine | Өөрийнх болгох | |
+| Fire Custom Event / On Custom Event (plugins) | «Плагинуудад үйл явдал илгээх» / «Плагины үйл явдал ирлээ» | kept apart from «Өөрийн үйл явдал» |
+| claim (server) / revoke | бүртгүүлэх / эрх хураах | Cancel stays «Цуцлах» |
+| swear filter | хараалын шүүлтүүр | |
+| fast downloads | хурдан татлага (FastDL) | |
+| Push to talk | Товч дарж ярих | |
+| creatures (Half-Life) | хэдкраб, гарг, гонарх, хаунд, снарк, вортигонт | |
+| UI name + ending | never «Name»-ийг: put the ending on a helper noun («Засах» товчийг, «Тоглох» хуудсанд) or inside the tag (<terms>Үйлчилгээний нөхцөлийг</terms>) | |
+| cheat names in bot people (asAHacker list) | wallhack, aimbot, triggerbot… kept English | people context note |
