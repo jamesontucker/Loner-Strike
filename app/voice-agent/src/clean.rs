@@ -26,8 +26,8 @@ fn fixes() -> &'static Fixes {
                 (r(r"(?i)\bbon ?sight\b"), "bombsite"),
             ],
             filler: r(r"(?i)\b(?:uh+|um+|erm+|uhm+|hmm+)\b,?\s*|\b(?:like|you know|i mean),\s*"),
-            lead: r(r"(?i)^(?:(?:yo|bro|dude|ok so|okay so|so|hey|guys|man)\b[\s,]*)+"),
-            tail: r(r"(?i)(?:[\s,]+(?:bro|dude|man|guys|yo))+$"),
+            lead: r(r"(?i)^(?:(?:yo|bro|dude|ok so|okay so|so|hey|man)\b[\s,]*)+"),
+            tail: r(r"(?i)(?:[\s,]+(?:bro|dude|man|yo))+$"),
         }
     })
 }
@@ -156,6 +156,8 @@ fn fix_names(text: &str, parts: &[String]) -> String {
 }
 
 fn key(c: &str) -> String {
+    // ("come to b, guys" and "come to b" are the same thing said twice)
+    let c = Regex::new(r"(?i)[\s,]*\bguys\b").unwrap().replace_all(c, "");
     c.chars().filter(|c| c.is_alphanumeric()).collect::<String>().to_lowercase()
 }
 
@@ -231,10 +233,91 @@ pub fn with_intent(heard: &str, answer: Option<&str>, name_parts: &[String]) -> 
     if a == "nothing" || a.is_empty() || !command_re().is_match(&a) {
         return heard.to_string();
     }
+    // (the small model can make an order out of small talk: "don't be shy, lamb, tell me" as
+    // "lamb, drop me your gun", "what time is it where you guys are" as "where are you?"; each
+    // part of its answer has to be something the line itself says)
+    if !grounded(heard, &a) {
+        return heard.to_string();
+    }
     let a = Regex::new(r"\brelease\b").unwrap().replace_all(&a, "nvm").into_owned();
     // ("gil, go mid": the bot's name as the server has it)
     let fixed = fix_names(&a, name_parts);
     fixed.replace('"', "'").replace(';', ",")
+}
+
+/// Whether every part of the model's command `a` is backed by a word in what was `heard`.
+fn grounded(heard: &str, a: &str) -> bool {
+    let h = heard.to_lowercase();
+    let h = Regex::new(r"[^a-z0-9?']+").unwrap().replace_all(&h, " ").trim().to_string();
+    // (a question back as an order: "who threw that flash?" isn't "flash for me", but a polite
+    // "can someone flash for me?" is)
+    let question = h.ends_with('?') || Regex::new(r"^(?:what|who|why|how|when|where|which|whose|is|are|did|does|do|was)\b").unwrap().is_match(&h);
+    let polite = Regex::new(r"^(?:[a-z0-9]+ )?(?:can|could|will|would|can't|someone|somebody|anyone|anybody|pls|please)\b").unwrap().is_match(&h);
+    if question && !polite && !a.split(" and ").all(|p| p.trim_end().ends_with('?')) {
+        return false;
+    }
+    let has = |re: &str| Regex::new(&format!(r"\b(?:{re})")).unwrap().is_match(&h);
+    // (a question has to be asked as one: "where are you?" from a line that starts with where)
+    let asks = |w: &str| {
+        Regex::new(&format!(r"^\s*(?:[a-z0-9]+ )?(?:hey |yo |so |ok |okay |guys |um |uh )*{w}\b")).unwrap().is_match(&h)
+    };
+    let name = Regex::new(r"^([a-z0-9]{2,24}, )+").unwrap();
+    a.split(" and ").all(|part| {
+        let p = name.replace(part.trim(), "").into_owned();
+        let place_said = |rest: &str| rest.split_whitespace().any(|w| w.len() >= 1 && has(&regex::escape(w)));
+        if let Some(rest) = p.strip_prefix("go defuse") {
+            let _ = rest;
+            return has("defus");
+        }
+        if let Some(rest) = p.strip_prefix("go ") {
+            let rest = rest.trim_end_matches(" slow");
+            return has("go|get|head|move|run|rush|push|rotate|over|to|walk|hold|watch|cover|stay|check|play") && place_said(rest);
+        }
+        if p.starts_with("fake") {
+            return has("fake");
+        }
+        if let Some(rest) = p.strip_prefix("they are ") {
+            return place_said(rest);
+        }
+        if let Some(rest) = p.strip_prefix("awp ") {
+            return has("awp|sniper") && place_said(rest);
+        }
+        if p.chars().next().is_some_and(|c| c.is_ascii_digit()) {
+            let rest = p.splitn(2, ' ').nth(1).unwrap_or("");
+            return has("[1-5]|one|two|three|four|five|won|to|too|for") && place_said(rest);
+        }
+        let cue = match p.as_str() {
+            "follow me" => "follow|with me|behind me|come",
+            "come here" => "come|here|over|to me",
+            "wait here" => "wait|stay|hold|stop|don't move",
+            "fall back" => "back|retreat",
+            "watch flank" => "flank|behind|watch",
+            "release" | "nvm" => "never ?mind|nvm|cancel|forget|release|own thing",
+            "eco" => "eco|save",
+            "force" => "force",
+            "full buy" => "buy",
+            "give me the bomb" | "wheres the bomb?" => "bomb|c4",
+            "money?" => "money|cash|broke|dollars",
+            "what gun?" => "gun|weapon",
+            "hp?" => "hp|health|hurt|lit|life",
+            "how many left?" => "how many|left|alive",
+            "where are they?" => return asks("where") && has("they|them|enem"),
+            "where are you?" => return asks("where") && has("you|u"),
+            "what do they have?" => "have|got",
+            "jump" => "jump",
+            "crouch" => "crouch|duck",
+            "spray that wall" => "spray",
+            _ if p.starts_with("buy me") => "buy",
+            _ if p.starts_with("drop me") => "drop|give|pass|toss|throw",
+            _ if p.starts_with("who has") => return asks("who"),
+            _ if p.starts_with("plant") => "plant",
+            _ if p.starts_with("flash") => "flash",
+            _ if p.starts_with("smoke") => "smoke",
+            _ if p.starts_with("nade") => "nade|grenade",
+            _ => return true,
+        };
+        has(cue)
+    })
 }
 
 /// The places to tell the model about, for the maps people play most (the map's callouts);
@@ -267,7 +350,7 @@ mod tests {
         for (heard, want) in [
             ("Derrick, how much money do you have?", "Derek, how much money do you have?"),
             ("Uh, rush be, rush be, rush be.", "Rush B."),
-            ("Come to be, guys. Come to be.", "Come to B."),
+            ("Come to be, guys. Come to be.", "Come to B, guys."),
             ("Yo bro, two coming long.", "Two coming long."),
             ("Um, Rushay, rushay.", "Rush A."),
             ("Gil, follow me, man.", "Gill, follow me."),
@@ -289,6 +372,18 @@ mod tests {
         assert_eq!(with_intent("Money and HP?", Some("money? and hp?"), &n), "money? and hp?");
         assert_eq!(with_intent("Two long", Some("2 long"), &n), "2 long");
         assert_eq!(with_intent("Rush B", None, &n), "Rush B");
+        // ("guys" says it's for everyone: kept, so more than one answers)
+        assert_eq!(clean("Yo, what's up guys?", &n), "What's up guys?");
+        // (small talk the model took for an order stays as it was said)
+        assert_eq!(with_intent("Don't be shy, Kale, tell me.", Some("kale, drop me your gun"), &n), "Don't be shy, Kale, tell me.");
+        assert_eq!(with_intent("What time is it where you guys are", Some("where are you?"), &n), "What time is it where you guys are");
+        assert_eq!(with_intent("Kale, where are you at", Some("kale, where are you?"), &n), "kale, where are you?");
+        assert_eq!(with_intent("Someone throw me a rifle", Some("drop me your gun"), &n), "drop me your gun");
+        assert_eq!(with_intent("Tell me a bedtime story", Some("come here"), &n), "Tell me a bedtime story");
+        assert_eq!(with_intent("The fuck through that flash?", Some("flash for me"), &n), "The fuck through that flash?");
+        assert_eq!(with_intent("Use good maxing.", Some("go defuse"), &n), "Use good maxing.");
+        assert_eq!(with_intent("Do a little dance, jump up and down and be silly.", Some("go a slow and jump and the bomb"), &n), "Do a little dance, jump up and down and be silly.");
+        assert_eq!(with_intent("Can someone flash for me?", Some("flash for me"), &n), "flash for me");
     }
 
     #[test]
