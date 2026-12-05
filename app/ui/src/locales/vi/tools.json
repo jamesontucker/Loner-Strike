@@ -1,7 +1,7 @@
 {
   "mapGameDoesnt": "một map game của bạn chưa có",
-  "recordingCsvFilePer": "Mỗi bản ghi là một file .csv cho mỗi trận, do plugin gm_simrec ghi khi trình mô phỏng chạy. Mở bằng nút “Mở bản ghi…”.",
-  "recordingCsvFilePerFolder": "Mỗi bản ghi là một file .csv cho mỗi trận, do plugin gm_simrec ghi khi trình mô phỏng chạy. Mở bằng nút “Mở bản ghi…”, hoặc đặt chúng vào <folder>{{folder}}</folder> để chúng hiện ở đây.",
+  "recordingCsvFilePer": "Mỗi trận được ghi thành một file .csv, do plugin gm_simrec ghi khi “Mô phỏng map” chạy. Mở bằng nút “Mở bản ghi…”.",
+  "recordingCsvFilePerFolder": "Mỗi trận được ghi thành một file .csv, do plugin gm_simrec ghi khi “Mô phỏng map” chạy. Mở bằng nút “Mở bản ghi…”, hoặc đặt chúng vào <folder>{{folder}}</folder> để chúng hiện ở đây.",
   "backRecordings": "Quay lại danh sách bản ghi",
   "beta": "Beta",
   "camera": "Camera",
@@ -93,7 +93,7 @@
     },
     "radar": {
       "label": "Tạo radar",
-      "blurb": "Làm overview của map: hình nhìn từ trên mà người xem và người xem HLTV thấy, vẽ từ chính map."
+      "blurb": "Làm overview cho map: ảnh radar nhìn từ trên xuống mà người xem trong game và qua HLTV thấy, vẽ từ chính map."
     },
     "playercfg": {
       "label": "Tâm ngắm & config",
@@ -101,7 +101,7 @@
     },
     "people": {
       "label": "Nhân vật bot",
-      "blurb": "Quyết định bot là ai: kiểu người, cách chơi và nói chuyện, và tên của những người quen mặt."
+      "blurb": "Quyết định bot là ai: kiểu người, cách chơi và nói chuyện, và tên các bot quen mặt."
     },
     "spray": {
       "label": "Tạo spray",
@@ -146,7 +146,7 @@
   "mapsEntitiesCouldntRead": "Không đọc được entity của map này, nên spawn và cửa không được hiện.",
   "recordingGetMapOpen": "Bản ghi này là của {{map}}. Tải map đó, rồi mở lại bản ghi.",
   "tools": "Công cụ",
-  "toolsWorkComputerRunning": "Công cụ chạy trên máy tính đang chạy Loner-Strike.",
+  "toolsWorkComputerRunning": "Các công cụ chỉ dùng được trên máy tính đang chạy Loner-Strike.",
   "wasdMoveShiftFaster": "WASD để di chuyển · Shift nhanh hơn · Nhấp để chọn · Esc để thả",
   "cameraGameUnitsX": "Vị trí camera theo đơn vị game (x y z), và hướng nó nhìn",
   "botThoughts": " · kèm suy nghĩ của bot",

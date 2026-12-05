@@ -14,8 +14,8 @@
     "mapsAlreadyCopiedStayOn": "Map đã sao chép xong vẫn ở lại trên server."
   },
   "copyToServers": {
-    "copyToAServer": "Sao chép {{map}} sang server",
-    "theMapGoesWithWhat": "Map đi kèm những gì nó cần (texture, bầu trời, model, âm thanh, file của bot). File server đã có thì giữ nguyên.",
+    "copyToAServer": "Sao chép map {{map}} sang server",
+    "theMapGoesWithWhat": "Map đi kèm những gì nó cần (texture, sky, model, âm thanh, file của bot). File server đã có thì giữ nguyên.",
     "lookingAtYourServers": "Đang xem các server của bạn…",
     "youHaveNoServersThat": "Bạn chưa có server nào thiết lập xong.",
     "servers": "Server",
@@ -29,11 +29,11 @@
     "copyToServers_other": "Sao chép sang {{count}} server"
   },
   "copyFromGame": {
-    "copyingMapsTo": "Đang sao chép map sang {{name}}…",
+    "copyingMapsTo": "Đang sao chép map sang server {{name}}…",
     "copyMapsFromYourGame": "Sao chép map từ game của bạn",
-    "mapsInYourGameThat": "Map trong game của bạn mà {{name}} chưa có. Mỗi map đi kèm những gì nó cần; file server đã có thì giữ nguyên.",
+    "mapsInYourGameThat": "Map trong game của bạn mà server {{name}} chưa có. Mỗi map đi kèm những gì nó cần; file server đã có thì giữ nguyên.",
     "lookingAtYourMaps": "Đang xem các map của bạn…",
-    "hasEveryMapYourGame": "{{name}} đã có mọi map game của bạn có.",
+    "hasEveryMapYourGame": "Server {{name}} đã có đủ mọi map trong game của bạn.",
     "searchYourMaps": "Tìm map của bạn",
     "searchMaps": "Tìm map",
     "mapType": "Loại map",
@@ -68,6 +68,6 @@
     "other": "Khác"
   },
   "busy": {
-    "copyingMap": "Đang sao chép {{map}}…"
+    "copyingMap": "Đang sao chép map {{map}}…"
   }
 }

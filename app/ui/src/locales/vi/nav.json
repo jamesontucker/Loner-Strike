@@ -144,7 +144,7 @@
     "rounds": "round",
     "kills": "kill",
     "updating": "Đang cập nhật…",
-    "healthTab": "Mở tab “Tình trạng” của nó",
+    "healthTab": "Tab “Tình trạng” của server",
     "updateWaiting": "Có bản cập nhật đang chờ",
     "reconnecting": "Đang kết nối lại…",
     "live": "Trực tiếp"
@@ -157,8 +157,8 @@
   },
   "where": {
     "server": "Server: <b>{{name}}</b>",
-    "sharedAdmin": "được chia sẻ với bạn với vai trò admin",
-    "sharedModerator": "được chia sẻ với bạn với vai trò điều hành viên",
+    "sharedAdmin": "được chia sẻ cho bạn, vai trò admin",
+    "sharedModerator": "được chia sẻ cho bạn, vai trò điều hành viên",
     "back": "Quay lại game của tôi",
     "yourGame": "Game của bạn"
   },

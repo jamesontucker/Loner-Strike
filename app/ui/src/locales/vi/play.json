@@ -26,7 +26,7 @@
   },
   "notSetUp": {
     "title": "Chưa thiết lập",
-    "text": "Loner-Strike thêm bot, các chế độ chơi và Menu chế độ vào {{game}}. Thiết lập thường mất 2 đến 8 phút, tùy những gì bạn chọn, và mọi thứ được thay đổi đều được sao lưu.",
+    "text": "Loner-Strike thêm bot, các chế độ chơi và Menu chế độ vào {{game}}. Thiết lập thường mất 2 đến 8 phút, tùy những gì bạn chọn, và mọi thứ bị thay đổi đều được sao lưu trước.",
     "setUp": "Thiết lập",
     "stillNotOpen": "Vẫn chưa mở? <start>Khởi động lại</start>.",
     "startWithout": "Hoặc <start>khởi động {{game}} không dùng Loner-Strike</start>.",
@@ -93,7 +93,7 @@
     "switching": "Đang chuyển sang {{mode}}…",
     "switchingOn": "Đang chuyển sang {{mode}} trên map {{map}}…",
     "presets": "Preset",
-    "presetsNote": "Một cú nhấp đặt chế độ, cài đặt của nó và bot.",
+    "presetsNote": "Một click là xong chế độ, cài đặt và bot.",
     "presetAsk": "Chơi “{{name}}”? Cài đặt của chế độ đó sẽ được đặt lại theo preset.",
     "playIt": "Chơi",
     "loadingPreset": "Đang tải preset “{{name}}”…",
@@ -117,7 +117,7 @@
   "switch": {
     "noFavorites": "Chưa có map yêu thích. Gắn sao cho map ở <link>trang Map</link>.",
     "noRecent": "Chưa chơi map nào.",
-    "noMaps": "Chưa có map. Lấy thêm ở <link>Tải thêm</link>.",
+    "noMaps": "Chưa có map. Tải thêm ở <link>Tải thêm</link>.",
     "label": "Chơi {{mode}}",
     "same": "Bạn đang chơi chế độ này. Chọn map muốn đổi sang.",
     "pick": "Chọn map để chơi. Chế độ tự nhớ cài đặt riêng.",

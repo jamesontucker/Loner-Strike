@@ -356,3 +356,45 @@ Chơi thử · breakpoint điểm dừng · debugger trình gỡ lỗi · tier b
 stock help: “Runs this node.” Chạy node này. · “Goes on when it's done.” Chạy tiếp khi xong. · “Needs a
 wire.” Cần nối dây. Example modes: Infection Lây nhiễm · King of the Hill Vua ngọn đồi · One in the Chamber
 Một viên trong nòng · Juggernaut kept.
+
+## Settled by the validation (2026-12)
+
+- **Game Mode Menu = Menu chế độ** everywhere (app, game, Studio); never left in English.
+- **Settings = Cài đặt**, setting = cài đặt; "thiết lập" only for setting up / first-run setup; a
+  layer's or tool's options panel = Tùy chỉnh. Saving the current setup as a preset keeps "thiết lập".
+- **Shared control helpers = người cùng quản lý** (tab “Cùng quản lý”; People who can run it =
+  “Người cùng quản lý”); never "người giúp".
+- **your own game** (the player's CS install / listen game) = game của bạn, "My game" = Game của tôi;
+  "trận của bạn" only for the match you host and friends join.
+- **nav area = vùng** (Vùng nav {{id}}, {{count}} vùng), **place = khu vực** (Tên khu vực), never
+  "vị trí" for a nav place. A map of areas = sơ đồ.
+- Pan (move the view) = kéo khung nhìn / di chuyển khung nhìn, never "cuộn" (scroll); zoom = thu
+  phóng; side view = bên.
+- Opacity = Độ đục (never "Độ mờ"). Paint tools: Cọ / Tẩy.
+- Downed / knocked down = gục, “Bị gục”. Double jump = nhảy đôi. Perk = kỹ năng (Lì đòn, Tay nhanh,
+  Bắn kép, Cứu nhanh, Nhẹ chân); ability with a cooldown = chiêu; bot Skill = Trình độ.
+- Component (Studio, editor, Community) = component; map project = dự án; editable source = bản
+  nguồn sửa được (never "mã nguồn" for a map); compile/build = biên dịch.
+- Get (download from GameBanana / Community) = Tải / Tải về (“Tải map”, “Tải âm thanh”, “Tải
+  {{name}}”, busy “Đang tải {{name}}…”); "Lấy" only for getting a code/value.
+- Download onto a server (the server fetches it) = tải về server, never "tải lên server".
+- Installed now (the version the game has) = Bản đang dùng; "Đang cài" is only the busy label.
+- Sort options put a group first: “Map đã tải về lên đầu”, “Đã cài xếp trước”.
+- File size = Dung lượng; Kích thước = dimensions. Keypad = Numpad. Acc column = Acc.
+- Entity key = key ("khóa" only for a lock, a Timeline key and data-table/map keys).
+- Remove from favorites = Bỏ khỏi yêu thích. Hints (Nav fixer) = gợi ý; pictures (tools) = hình.
+- "the world" (paused, in the world) = game / map; "world space" stays không gian thế giới.
+- Spectators in chat lines = spec (“bị chuyển sang spec”); in the UI người xem / chế độ xem.
+  Spectators and HLTV viewers = người xem trong game và qua HLTV.
+- rock the vote in chat = rtv (“gõ rtv”, “Bạn đã gõ rtv rồi”); the setting = Vote đổi map (rtv).
+- Class (ZP, BB, Jailbreak) = class. Buy time = thời gian mua đồ. Air control = điều khiển trên không.
+- Difficulty after "Bot giờ": “ở mức %s”. Inserted map names in game lines: “trên map %s”.
+- Sample server name: Frag tối thứ Sáu (every placeholder and sample).
+- "Hãy" is not a toast opener: "X first." toasts are bare imperatives (“Dừng server trước.”).
+- The app never says "tụi mình / chúng tôi": “Discord của Loner-Strike”.
+- Bot people kinds: Mọt quán net (Lan rat), Thánh chỉ đạo (Backseat gamer), Thánh bắt bẻ luật (Rule
+  lawyer), Dân đánh mix (PUG player).
+- Studio: overlap chồng lấp · parent vật cha · interval chu kỳ · Viewer pin Người nhìn thấy · Make it
+  mine Tạo bản riêng · orphaned thừa · Remove Weapon Thu vũ khí · Draw distance Tầm nhìn xa · Flinch
+  Khựng lại · Wind-up Thời gian vung đòn · ≥ / ≤ lớn hơn hoặc bằng / nhỏ hơn hoặc bằng · medic lính
+  cứu thương · creature home vị trí gốc.

@@ -5,7 +5,7 @@
   "deleteQuestion": {
     "removeFromLonerStrikeIts": "Gỡ “{{name}}” khỏi Loner-Strike? Thư mục của nó vẫn ở nguyên chỗ cũ.",
     "deleteStopsItAndDeletes": "Xóa “{{name}}”? Server sẽ dừng và thư mục của nó trên {{host}} bị xóa. Bản thân chiếc máy vẫn chạy (và vẫn tính tiền) ở nhà cung cấp cho đến khi bạn xóa nó ở đó.",
-    "deleteItsFolderMapsSettings": "Xóa “{{name}}”? Thư mục, map, cài đặt và admin của nó sẽ bị xóa. Trận của riêng bạn không bị ảnh hưởng."
+    "deleteItsFolderMapsSettings": "Xóa “{{name}}”? Thư mục, map, cài đặt và admin của nó sẽ bị xóa. Game của bạn không bị ảnh hưởng."
   },
   "wipeQuestion": {
     "rebuildFromScratchEverythingIn": "Dựng lại “{{name}}” từ đầu? Mọi thứ trong thư mục của nó trên {{host}} sẽ bị xóa (cài đặt, admin, ban, thống kê và mọi map đã thêm) rồi được thiết lập lại như lúc mới tạo. Mất 5 đến 15 phút."
@@ -54,7 +54,7 @@
     "joining": "Đang vào {{name}}…",
     "updatingServers": "Đang cập nhật các server…",
     "servers": "Server",
-    "optionalDedicatedServersThatRun": "Tùy chọn: dedicated server chạy mà không cần mở game, cho bạn bè hoặc bất kỳ ai. Mỗi server có chế độ, map, admin và mật khẩu riêng, tách biệt với trận của bạn. {{RUNS_WHILE}}",
+    "optionalDedicatedServersThatRun": "Tùy chọn: dedicated server chạy mà không cần mở game, cho bạn bè hoặc bất kỳ ai. Mỗi server có chế độ, map, admin và mật khẩu riêng, tách biệt với game của bạn. {{RUNS_WHILE}}",
     "joinAsModerator": "Vào với vai trò điều hành viên",
     "pasteAModeratorOrAdmin": "Dán lời mời làm điều hành viên hoặc admin mà ai đó gửi bạn",
     "newServer": "Server mới",
@@ -148,7 +148,7 @@
     "startTheServer": "Bật server",
     "tryAgain": "Thử lại",
     "yourServer": "server của bạn",
-    "itsPlayingClassicNowPicking": "{{safemode}}. Server đang chạy Cổ điển; chọn một chế độ sẽ xóa trạng thái này.",
+    "itsPlayingClassicNowPicking": "{{safemode}}. Server đang chạy chế độ Cổ điển; chọn một chế độ sẽ xóa trạng thái này.",
     "itsLonerStrikeUpdatesAre": "Bản cập nhật Loner-Strike của nó đang chờ đến lượt: server khác đang được cập nhật.",
     "whatYouCanDo": "Bạn có thể làm gì",
     "newFilesAndStartOptions": "File mới và tham số khởi động đã được lưu. Chúng có hiệu lực sau khi khởi động lại.",
@@ -185,14 +185,14 @@
   },
   "addLoner": {
     "addingLonerStrikeTo": "Đang thêm Loner-Strike vào {{name}}…",
-    "addLonerStrikeToThis": "Thêm Loner-Strike vào server này? Sẽ cài Metamod-P, AMX Mod X, ReGameDLL và Game Mode Menu. Mọi file bị thay thế đều được sao lưu, và gỡ nó trong “Mod” sẽ trả chúng về như cũ.",
+    "addLonerStrikeToThis": "Thêm Loner-Strike vào server này? Sẽ cài Metamod-P, AMX Mod X, ReGameDLL và Menu chế độ. Mọi file bị thay thế đều được sao lưu, và gỡ nó trong “Mod” sẽ trả chúng về như cũ.",
     "addLonerStrike": "Thêm Loner-Strike",
     "addingLonerStrike": "Đang thêm Loner-Strike…",
     "lonerStrikeIsOnThe": "Loner-Strike đã có trên server",
     "addingLonerStrikeStoppedThe": "Thêm Loner-Strike đã dừng giữa chừng. Thanh trạng thái cho biết lý do.",
     "thisServerDoesntHaveLoner": "Server này chưa có Loner-Strike, nên ở đây bạn chỉ bật, dừng và quản lý admin được. Thêm Loner-Strike để có chế độ chơi, bot và mọi thứ khác.",
     "adding": "Đang thêm…",
-    "stopTheServerFirst": "Hãy dừng server trước."
+    "stopTheServerFirst": "Dừng server trước."
   },
   "serverDetails": {
     "playerSlots": "Slot người chơi",
@@ -232,7 +232,7 @@
     "changeTheseOnTheComputer": "Thay đổi các mục này trên máy tính chạy Loner-Strike.",
     "saveChanges": "Lưu thay đổi",
     "unsavedChanges": "Có thay đổi chưa lưu",
-    "giveTheServerAName": "Hãy đặt tên cho server.",
+    "giveTheServerAName": "Đặt tên cho server.",
     "visibilityChange": "{{visibility}}. Đổi mục này, mật khẩu và địa chỉ trong <TabLink>Ai được vào</TabLink>.",
     "visibilityPasswordChange": "{{visibility}}, có mật khẩu vào server. Đổi mục này, mật khẩu và địa chỉ trong <TabLink>Ai được vào</TabLink>."
   },
@@ -342,17 +342,17 @@
     "reinstallLonerStrikeAndIts": "Cài lại Loner-Strike và các mod",
     "reinstall": "Cài lại",
     "reinstalling": "Đang cài lại…",
-    "tryRepairInTheMods": "Hãy thử “Sửa lỗi” trong tab <TabLink>Mod</TabLink> trước. Xóa mọi thứ trong thư mục của nó trên {{host}} (cài đặt, admin, ban, thống kê và map đã thêm) rồi thiết lập lại như lúc mới tạo. Dành cho server không bật được hoặc hỏng nặng. Mất 5 đến 15 phút.",
+    "tryRepairInTheMods": "Thử “Sửa lỗi” trong tab <TabLink>Mod</TabLink> trước. Xóa mọi thứ trong thư mục của nó trên {{host}} (cài đặt, admin, ban, thống kê và map đã thêm) rồi thiết lập lại như lúc mới tạo. Dành cho server không bật được hoặc hỏng nặng. Mất 5 đến 15 phút.",
     "removeFromLonerStrike": "Gỡ khỏi Loner-Strike",
     "deleteTheServer": "Xóa server",
     "takesItOffTheList": "Gỡ nó khỏi danh sách. Thư mục vẫn ở nguyên chỗ cũ.",
     "stopsItAndDeletesIts": "Dừng server và xóa thư mục của nó trên {{host}}. Bản thân chiếc máy vẫn chạy (và vẫn tính tiền) cho đến khi bạn xóa nó ở nhà cung cấp.",
-    "deletesItsFolderMapsSettings": "Xóa thư mục, map, cài đặt và admin của nó. Trận của riêng bạn không bị ảnh hưởng.",
+    "deletesItsFolderMapsSettings": "Xóa thư mục, map, cài đặt và admin của nó. Game của bạn không bị ảnh hưởng.",
     "remove": "Gỡ",
     "delete": "Xóa",
-    "stopToRebuild": "Hãy dừng server trước khi dựng lại.",
-    "stopToReinstall": "Hãy dừng server trước khi cài lại.",
-    "reinstallsExtra_other": "Cài lại Metamod-P, AMX Mod X, ReGameDLL cùng các add-on và chế độ bổ sung trên đó (chế độ bổ sung: {{count}}). Sửa server không bật được hoặc bị mất mod. Cài đặt, admin và map vẫn giữ nguyên.",
+    "stopToRebuild": "Dừng server trước khi dựng lại.",
+    "stopToReinstall": "Dừng server trước khi cài lại.",
+    "reinstallsExtra_other": "Cài lại Metamod-P, AMX Mod X, ReGameDLL cùng {{count}} chế độ bổ sung và các add-on trên đó. Sửa server không bật được hoặc bị mất mod. Cài đặt, admin và map vẫn giữ nguyên.",
     "reinstallsBuiltIn": "Cài lại Metamod-P, AMX Mod X, ReGameDLL và các chế độ có sẵn. Sửa server không bật được hoặc bị mất mod. Cài đặt, admin và map vẫn giữ nguyên."
   },
   "console": {
@@ -371,7 +371,7 @@
     "mostCommandsWorkSentOne": "Hầu hết lệnh đều dùng được, mỗi lần gửi một lệnh. Mật khẩu, key, chạy file, admin và plugin chỉ chủ server được dùng.",
     "aModeratorsCommandsSayKick": "Lệnh của điều hành viên: say, kick, ban tối đa 7 ngày, đổi map, status. Gợi ý chỉ hiện các lệnh đó.",
     "send": "Gửi",
-    "startTheServerFirst": "Hãy bật server trước"
+    "startTheServerFirst": "Bật server trước"
   },
   "consoleLine": {
     "dead": "chết",
@@ -385,17 +385,17 @@
     "closeWithoutMakingIt": "Đóng không tạo",
     "couldntCheckTheServer": "Không kiểm tra được server.",
     "connectingTo": "Đang kết nối tới {{host}}…",
-    "sameModesSettingsAdminsAnd": "Cùng chế độ, cài đặt, admin và map như trận của bạn",
+    "sameModesSettingsAdminsAnd": "Cùng chế độ, cài đặt, admin và map như game của bạn",
     "copyThisServersSetup": "Sao chép thiết lập của server này",
     "theBasicsClassicDeathmatchKnife": "Cơ bản: cổ điển, deathmatch, dao, surf và các chế độ có sẵn khác",
     "settingUpOnItTakes": "Đang thiết lập trên {{host}}. Mất 5 đến 15 phút. Giữ Loner-Strike mở cho đến khi xong.",
     "settingUpTheServerIt": "Đang thiết lập server. Mất vài phút. Giữ Loner-Strike mở cho đến khi xong.",
     "startingTheSetupOn": "Đang bắt đầu thiết lập trên {{host}}…",
     "startingTheServerSetup": "Đang bắt đầu thiết lập server…",
-    "checkTheMachineFirst": "Hãy kiểm tra máy trước.",
+    "checkTheMachineFirst": "Kiểm tra máy trước.",
     "thisMachineCantRunThe": "Máy này không chạy được server.",
     "pickAFreePort": "Chọn một cổng còn trống.",
-    "giveItAName": "Hãy đặt tên.",
+    "giveItAName": "Đặt tên.",
     "newServer": "Server mới",
     "whereItRuns": "Chạy ở đâu",
     "thisComputerALinuxServer": "Máy tính này: server chạy khi Loner-Strike đang mở, hoặc cả sau khi thoát nếu bạn bật “Vẫn chạy sau khi đóng Loner-Strike” trong tab “Tổng quan”. Server Linux là một máy bạn thuê (VPS, như gói miễn phí của Oracle) chạy suốt ngày đêm; app thiết lập nó qua SSH bằng key của bạn.",
@@ -420,7 +420,7 @@
     "everySshServerHasA": "Mỗi SSH server có một fingerprint. Kiểm tra một lần để chắc chắn bạn đang kết nối tới máy của mình chứ không phải thứ gì giả mạo nó; sau đó app sẽ từ chối kết nối nếu fingerprint thay đổi.",
     "checkTheMachine": "Kiểm tra máy",
     "connecting": "Đang kết nối…",
-    "fillInTheAddressUser": "Hãy điền địa chỉ, user và key trước.",
+    "fillInTheAddressUser": "Điền địa chỉ, user và key trước.",
     "matchesWhatThisComputersSsh": "Khớp với thông tin SSH của máy tính này đã lưu cho {{host}}.",
     "firstTimeFingerprint": "Lần đầu máy tính này thấy {{host}}. Để chắc đó là máy của bạn, so sánh với kết quả máy hiện ra cho <code>{{command}}</code> (web console của nhà cung cấp chạy được lệnh này): một trong các dòng đó phải khớp.",
     "port": "Cổng",
@@ -429,11 +429,11 @@
     "nothingElseOfYoursRuns": "Bạn chưa chạy gì khác trên máy này, nên dùng cổng quen thuộc 27015.",
     "pickAFreePortFrom": " Chọn một cổng trống từ 27015 đến 27019.",
     "name": "Tên",
-    "likeFridayNightFrags": "VD: Bắn đêm thứ Sáu",
+    "likeFridayNightFrags": "VD: Frag tối thứ Sáu",
     "shownInTheServerBrowser": "Hiện trong trình duyệt server và trên trang chào mừng.",
     "game": "Game",
     "setItUpLike": "Thiết lập giống",
-    "whatTheNewServerStarts": "Server mới bắt đầu với những gì. Bạn có thể thêm hoặc gỡ chế độ sau trong tab “Mod” của nó.",
+    "whatTheNewServerStarts": "Những thứ server mới có lúc đầu. Bạn có thể thêm hoặc gỡ chế độ sau trong tab “Mod” của nó.",
     "youCanChangeItLater": "{{note}}. Bạn có thể đổi sau.",
     "friendsOutsideYourHomeNetwork": " Bạn bè ngoài mạng nhà bạn cần đường vào: tạo xong thì bật “Trực tiếp” trong tab “Ai được vào”, hoặc mở cổng của nó trên router.",
     "joinPassword": "Mật khẩu vào server",
@@ -445,7 +445,7 @@
     "cancel": "Hủy",
     "closeThisAndOpenThe": "Đóng cửa sổ này và mở hướng dẫn? Những gì đã gõ ở đây sẽ mất.",
     "openTheGuide": "Mở hướng dẫn",
-    "myGame": "Trận của tôi",
+    "myGame": "Game của tôi",
     "startFresh": "Bắt đầu mới",
     "portUsedBy": "{{port}} bởi “{{server}}”",
     "portUsedByHltv": "{{port}} bởi HLTV của “{{server}}”"
@@ -484,7 +484,7 @@
     "inviteOnlyPeopleYouTrust": "Chỉ mời người bạn tin tưởng, và cho họ bắt đầu làm điều hành viên: kick, cấm chat, ban ngắn hạn và đổi map là đủ cho hầu hết các tối.",
     "makeSomeoneAnAdminWhen": "Cho ai đó làm admin khi họ cần đổi cài đặt, chế độ, map và khởi động lại. “Ai được vào”, mật khẩu, máy và việc xóa vẫn do bạn giữ.",
     "lookAtWhatPeopleChanged": "Thỉnh thoảng xem “Mọi người đã thay đổi gì”; “Hoàn tác” trả lại cài đặt và gỡ ban. Thu hồi quyền ngay khi ai đó thôi giúp, và đổi mật khẩu vào server nếu họ không nên vào nữa.",
-    "friendsReachYourAppOn": "Bạn bè kết nối tới app của bạn qua một cổng TCP (27030 nếu bạn không đổi): mở cổng này trên router bằng nút bấm, hoặc dùng LAN ảo. App của bạn phải đang mở thì họ mới vào được. Với server Linux, người giúp kết nối thẳng tới server qua địa chỉ của nó (“Website, tải về & Discord”), nên máy tính của bạn có thể tắt.",
+    "friendsReachYourAppOn": "Bạn bè kết nối tới app của bạn qua một cổng TCP (27030 nếu bạn không đổi): mở cổng này trên router bằng nút bấm, hoặc dùng LAN ảo. App của bạn phải đang mở thì họ mới vào được. Với server Linux, người cùng quản lý kết nối thẳng tới server qua địa chỉ của nó (“Website, tải về & Discord”), nên máy tính của bạn có thể tắt.",
     "keepItRunningSmoothly": "Giữ server chạy mượt",
     "backUpAServerBefore": "Sao lưu server trước khi thay đổi lớn (“Tình trạng”, “Sao lưu server này”), và giữ một bản ở nơi khác. “Cài đặt > Sao lưu & khôi phục” lưu mọi thứ cùng lúc.",
     "botsCostCpuOnA": "Bot tốn CPU: trên máy nhỏ, dùng ít bot hoặc không có bot khi không ai chơi (“Bot chơi khi server trống”).",
@@ -498,7 +498,7 @@
     "whatYouDo": "Việc cần làm:",
     "howBigAServerYou": "Cần server mạnh cỡ nào",
     "theGameUsesOneCore": "Game chỉ dùng một nhân, nên một nhân nhanh tốt hơn nhiều nhân. Bot tốn CPU; server đầy bot cần gói lớn hơn. Mỗi người chơi dùng khoảng 25 KB/s. Ổ đĩa: khoảng 2 GB cộng với map của bạn. Cần địa chỉ IPv4 công khai (server chỉ có IPv6 không dùng được). Hosting web dùng chung không chạy được game server.",
-    "portsUdpServersOnThis": "Cổng (UDP): server trên máy tính này hoặc PC ở nhà dùng 27016 trở lên, vì trận của bạn đã dùng 27015. Server Linux (VPS) dùng 27015 đến 27019, mỗi server một cổng, và 27020 cho HLTV."
+    "portsUdpServersOnThis": "Cổng (UDP): server trên máy tính này hoặc PC ở nhà dùng 27016 trở lên, vì game của bạn đã dùng 27015. Server Linux (VPS) dùng 27015 đến 27019, mỗi server một cổng, và 27020 cho HLTV."
   },
   "crashBadge": {
     "crashProneModule": "Module hay gây crash",
@@ -527,8 +527,8 @@
     "showTheNewest10": "Hiện 10 cái mới nhất",
     "showAll_other": "Hiện cả {{count}}",
     "postCrashesToDiscord": "Đăng crash lên Discord",
-    "pasteAChannelsWebhookUrl": "Hãy dán URL webhook của một kênh bên dưới trước.",
-    "pasteAWebhookForThe": "Hãy dán webhook cho tin nhắn trạng thái trực tiếp trước, trong <TabLink>Website, tải về & Discord</TabLink>.",
+    "pasteAChannelsWebhookUrl": "Dán URL webhook của một kênh bên dưới trước.",
+    "pasteAWebhookForThe": "Dán webhook cho tin nhắn trạng thái trực tiếp trước, trong <TabLink>Website, tải về & Discord</TabLink>.",
     "aDiscordChannelIsLinked": "Đã liên kết một kênh Discord.",
     "unlink": "Hủy liên kết",
     "webhookUrlForTheChannel": "URL webhook của kênh nhận crash",
@@ -559,7 +559,7 @@
     "uploadThemInTerminalFrom": " Tải chúng lên trong Terminal, từ repo Loner-Strike:",
     "theresNoCustomContentEverything": "Không có nội dung tùy chỉnh: mọi thứ ở đây đều có sẵn trong game.",
     "copy": "Sao chép",
-    "toFix_other": "Cần sửa: {{count}}",
+    "toFix_other": "{{count}} mục cần sửa:",
     "andMore_other": "…và {{count}} mục nữa.",
     "cloudflareCache": "Cache Cloudflare: {{status}}.",
     "ready_other": "{{count}} file ({{mb}} MB) đã sẵn sàng, vừa sao chép {{copied}}.",
@@ -645,7 +645,7 @@
     "communityContent": "Nội dung cộng đồng",
     "server": "Server",
     "game": "Game",
-    "people": "Con người",
+    "people": "Mọi người",
     "library": "Thư viện",
     "aiVoice": "AI & giọng nói"
   },
@@ -692,7 +692,7 @@
     },
     "updates": {
       "label": "Cập nhật bảo mật tự động",
-      "why": "Bản vá bảo mật cho máy không tự được cài."
+      "why": "Bản vá bảo mật cho máy không được cài tự động."
     },
     "fail2ban": {
       "label": "fail2ban làm chậm việc dò đăng nhập",

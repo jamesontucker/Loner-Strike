@@ -49,7 +49,7 @@
   "centerCanvas": "Căn giữa canvas",
   "changedSinceSaved": "Đã đổi kể từ khi lưu",
   "clearBackground": "Xóa nền",
-  "clickLayerCanvasList": "Nhấp một layer trên canvas hoặc trong danh sách để sửa: kích thước, góc xoay, độ mờ và màu của nó hiện ở đây.",
+  "clickLayerCanvasList": "Nhấp một layer trên canvas hoặc trong danh sách để sửa: kích thước, góc xoay, độ đục và màu của nó hiện ở đây.",
   "color": "Màu",
   "colorAlt": "Tô màu",
   "colors_other": "{{count}} màu",
@@ -128,7 +128,7 @@
   "computer": "Trên máy tính này",
   "builtIn": "Có sẵn",
   "oneColor": "một màu",
-  "opacity": "Độ mờ",
+  "opacity": "Độ đục",
   "open": "Mở {{name}}",
   "openNow": "Đang mở",
   "outline": "Viền",
@@ -155,7 +155,7 @@
   "savedAlt": "Đã lưu",
   "savedNote": "Đã lưu {{date}}",
   "searchFonts": "Tìm font",
-  "settings": "Thiết lập {{kindword}}",
+  "settings": "Cài đặt {{kindword}}",
   "shadow": "Bóng đổ",
   "shadowColor": "Màu bóng đổ",
   "shape": "Hình dạng",
@@ -167,7 +167,7 @@
   "snap": "Bám",
   "snapMiddleEdgesOther": "Bám vào giữa, các cạnh và layer khác khi kéo (giữ Alt để bỏ qua)",
   "sprayInstalledPressT": "Đã cài spray. Nhấn T trong game để xịt.",
-  "spraySettings": "Thiết lập spray",
+  "spraySettings": "Cài đặt spray",
   "startBlankDesign": "Bắt đầu thiết kế trống",
   "startSpray": "Bắt đầu một spray",
   "sticker": "Sticker",
@@ -256,7 +256,7 @@
   "retroGameOverThree": "GAME OVER kiểu retro, còn ba mạng",
   "clanEmblem": "Huy hiệu clan",
   "shieldWingsCrossedRifles": "Khiên, đôi cánh và súng bắt chéo trên tag clan của bạn",
-  "planted": "Đặt bom ở đây",
+  "planted": "Bom đã cài ở đây",
   "bombWordsSpotPlanted": "Một quả bom kèm chữ, cho chỗ bạn đã cài bom",
   "niceTry": "Suýt nữa thôi",
   "speechBubbleOneAlmost": "Bong bóng thoại dành cho kẻ suýt hạ được bạn",
@@ -284,8 +284,8 @@
   "barInfo": "“Lưu” giữ thiết kế trong thư mục của Loner-Strike, để mở và sửa sau (“Thiết kế & template”). “Cài” tạo spray từ đó và đưa vào game (tempdecal.wad); spray cũ được giữ lại trước, để trả lại được.",
   "replacesCanvas": "Mở một cái sẽ thay canvas. Bạn sẽ được hỏi trước nếu có thay đổi chưa lưu.",
   "opacityInfo": {
-    "fullColor": "Với spray nhiều màu, mỗi pixel hoặc đặc hoặc trong suốt: game không có độ mờ cho chúng. Dưới 100%, layer vẫn hòa với các layer bên dưới, nhưng ở chỗ không có gì bên dưới, từ 50% trở lên sẽ thành đặc và dưới 50% sẽ biến mất.",
-    "mono": "Spray một màu thật sự trong suốt trong game: tường lộ ra nhiều tùy bạn cho phép. Độ mờ thấp hơn nghĩa là lớp sơn nhạt hơn."
+    "fullColor": "Với spray nhiều màu, mỗi pixel hoặc đặc hoặc trong suốt: game không có độ đục trung gian cho chúng. Dưới 100%, layer vẫn hòa với các layer bên dưới, nhưng ở chỗ không có gì bên dưới, từ 50% trở lên sẽ thành đặc và dưới 50% sẽ biến mất.",
+    "mono": "Spray một màu thật sự trong suốt trong game: tường lộ ra nhiều tùy bạn cho phép. Độ đục thấp hơn nghĩa là lớp sơn nhạt hơn."
   },
   "busy": {
     "opening": "Đang mở…"

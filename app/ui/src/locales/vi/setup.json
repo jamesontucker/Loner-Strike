@@ -6,7 +6,7 @@
   "opening": "Đang mở Loner-Strike…",
   "radioTip": "Việc này mất vài phút. Nghe radio thử nhé: các kênh kinh điển từ drum and bass, trance đến nhạc game và hit thập niên 2000.",
   "listen": "Nghe",
-  "noThanks": "Không, cảm ơn",
+  "noThanks": "Thôi, cảm ơn",
   "stepsLabel": "Các bước thiết lập",
   "steps": {
     "games": "Game",
@@ -29,15 +29,15 @@
   "games": {
     "title": "Game nào?",
     "steam": "Bản Steam",
-    "steamInfo": "Loner-Strike tìm thấy nhiều hơn một Steam trên máy tính này; trên Mac, mỗi CrossOver bottle có Steam đều tính. Chọn Steam đang chứa Counter-Strike của bạn.",
-    "bottle": "CrossOver bottle “{{bottle}}”: {{path}}",
+    "steamInfo": "Loner-Strike tìm thấy nhiều hơn một Steam trên máy tính này; trên Mac, mỗi bottle CrossOver có Steam đều tính. Chọn Steam đang chứa Counter-Strike của bạn.",
+    "bottle": "Bottle CrossOver “{{bottle}}”: {{path}}",
     "plainSteam": "Steam: {{path}}",
     "notInstalled": "Chưa cài trong Steam này",
     "alreadySetUp": "Đã thiết lập; chọn nó sẽ cập nhật",
     "foreign": "Đã có mod khác; Loner-Strike chạy song song được",
     "ready": "Sẵn sàng thiết lập",
     "same": "Cả hai dùng chung bot. Condition Zero có thêm giọng bot và bản map riêng.",
-    "mac": "Trên Mac, Counter-Strike chạy qua CrossOver (Steam bản Windows trong một CrossOver bottle), đó là nơi Loner-Strike tìm thấy game của bạn. Nếu dùng Parallels, hãy dùng Loner-Strike bản Windows bên trong Windows."
+    "mac": "Trên Mac, Counter-Strike chạy qua CrossOver (Steam bản Windows trong một bottle CrossOver), đó là nơi Loner-Strike tìm thấy game của bạn. Nếu dùng Parallels, hãy dùng Loner-Strike bản Windows bên trong Windows."
   },
   "content": {
     "title": "Cài gì",
@@ -101,7 +101,7 @@
     "failedCompiles": "Những mục này biên dịch không được nên sẽ không chạy: {{list}}. Chạy lại thiết lập đầy đủ từ “Cài đặt” để thử lại. Nếu vẫn lỗi, dùng “Sao chép thông tin chẩn đoán” trong “Cài đặt > Trợ giúp”.",
     "start": "Bắt đầu chơi",
     "opening": "Đang mở…",
-    "links": "Tìm bạn chơi cùng trên <discord>Discord của tụi mình</discord>, và xem có gì mới tại <site>lonerstrike.com</site>."
+    "links": "Tìm bạn chơi cùng trên <discord>Discord của Loner-Strike</discord>, và xem có gì mới tại <site>lonerstrike.com</site>."
   },
   "brain": {
     "unreachable": "Không kết nối được với app.",

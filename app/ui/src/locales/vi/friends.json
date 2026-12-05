@@ -140,7 +140,7 @@
   "tailscale": {
     "intro": "Mở Tailscale và đăng nhập vào mạng mình đã chia sẻ cho bạn trước nhé (tailscale.com/download).",
     "install": "Cài Tailscale trên máy tính này",
-    "installInfo": "Tailscale là mạng riêng cho các thiết bị của bạn và những người bạn bạn mời. Chỉ người trong mạng mới vào được trận; mỗi người bạn cũng cài Tailscale.",
+    "installInfo": "Tailscale là mạng riêng cho các thiết bị của bạn và bạn bè được bạn mời. Chỉ người trong mạng mới vào được trận; mỗi người bạn cũng cài Tailscale.",
     "installed": "Đã cài.",
     "download": "Tải Tailscale (miễn phí) và đăng nhập.",
     "turnOn": "Bật lên",
@@ -161,7 +161,7 @@
     "title": "Server của bạn",
     "name": "Tên server",
     "nameInfo": "Hiện trong danh sách server và trên bảng điểm.",
-    "namePlaceholder": "Ví dụ: Frag tối thứ Sáu",
+    "namePlaceholder": "VD: Frag tối thứ Sáu",
     "pw": "Mật khẩu vào server",
     "pwInfo": "Ai vào cũng cần mật khẩu này, dù kết nối kiểu gì. Tin nhắn mời đã kèm mật khẩu.",
     "pwPlaceholder": "Không mật khẩu",

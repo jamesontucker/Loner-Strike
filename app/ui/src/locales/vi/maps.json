@@ -27,16 +27,16 @@
   "copyFromGame": "Sao chép map từ game của bạn",
   "copyToAServer": "Sao chép sang server",
   "downloaded": "Đã tải về",
-  "downloadedFirst": "Đã tải về trước",
+  "downloadedFirst": "Map đã tải về lên đầu",
   "empty": {
-    "game": "Loner-Strike không tìm thấy map nào trong game của bạn. Lấy thêm ở “Tải thêm”, hoặc thêm file map.",
-    "server": "Server này chưa có map. Lấy thêm bằng “Lấy map”, hoặc kiểm tra file game của server."
+    "game": "Loner-Strike không tìm thấy map nào trong game của bạn. Tải thêm ở “Tải thêm”, hoặc thêm file map.",
+    "server": "Server này chưa có map. Tải thêm bằng “Tải map”, hoặc kiểm tra file game của server."
   },
   "favorite": "Yêu thích",
-  "favoritesFirst": "Yêu thích trước",
+  "favoritesFirst": "Map yêu thích lên đầu",
   "forConditionZero": "Cho Condition Zero",
   "fromCommunity": "Từ Cộng đồng",
-  "getMaps": "Lấy map",
+  "getMaps": "Tải map",
   "hidden": "Đã ẩn",
   "hiddenNote": "Map đã ẩn vẫn được cài nhưng không hiện trong danh sách, menu map trong game và vote map. Lần đầu chơi một map, bot mất vài phút để học nó. Trong Counter-Strike 1.6, map riêng của Condition Zero (mà 1.6 không tải được) chỉ hiện khi bạn chọn chúng ở đây.",
   "hiding": "Đang ẩn…",
@@ -109,7 +109,7 @@
     "relearn": "Học lại các map bot đã biết",
     "relearnNote": "Bot học lại các map đã chọn dù đã biết, thay cho những gì đã học trước đó. Có ích khi bot hay bị kẹt trên một map.",
     "start": "Bắt đầu dạy",
-    "stopNote": "Map đang học dở sẽ bỏ dở. Các map đã học xong vẫn được giữ.",
+    "stopNote": "Map đang học sẽ bị bỏ dở. Các map đã học xong vẫn được giữ.",
     "title": "Dạy bot học map"
   },
   "unreachable": "Không kết nối được với app.",
@@ -122,7 +122,7 @@
     "adding": "Đang thêm map {{name}} vào yêu thích…",
     "removing": "Đang bỏ map {{name}} khỏi yêu thích…"
   },
-  "sendingNav": "Đang gửi map {{name}} tới server của bạn…",
+  "sendingNav": "Đang gửi nav của map {{name}} tới server của bạn…",
   "hidingNamed": "Đang ẩn map {{name}}…",
   "showingNamed": "Đang hiện lại map {{name}}…",
   "fromCommunityName": "Từ Cộng đồng: {{name}}",

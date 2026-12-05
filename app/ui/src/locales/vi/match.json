@@ -57,7 +57,7 @@
   "pauseCalled": "Đã gọi tạm dừng",
   "pauseEnd": "Kết thúc tạm dừng",
   "pauseEnded": "Đã hết tạm dừng",
-  "pauseLeft_other": "Còn {{count}} giây trước khi ai cũng có thể kết thúc",
+  "pauseLeft_other": "Còn {{count}} giây nữa thì ai cũng kết thúc được",
   "pausing": "Đang tạm dừng…",
   "pickingSides": "Đang chọn phe",
   "restart": {
@@ -110,7 +110,7 @@
   "tsPicking": "Khủng bố thắng round dao và đang chọn phe",
   "unreachable": "Không kết nối được với app.",
   "won": "Thắng",
-  "live": "Trực tiếp",
+  "live": "LIVE",
   "onMap": "Trên map {{map}}",
   "readyCount": "{{ready}}/{{needed}} sẵn sàng",
   "roundFirstHalf": "Round {{round}}/{{max}}, hiệp một",

@@ -12,9 +12,9 @@
     "pistols": "Không súng chính",
     "deagle": "Mỗi lần spawn có Deagle",
     "awp": "Mỗi lần spawn có AWP",
-    "scoutz": "Scout, trọng lực thấp, lái trên không",
+    "scoutz": "Scout, trọng lực thấp, điều khiển trên không",
     "grenadewar": "Chỉ lựu đạn HE: ném xong có quả mới",
-    "surf": "Lái trên không, súng miễn phí, round dài",
+    "surf": "Điều khiển trên không, súng miễn phí, round dài",
     "war3": "Chủng tộc, kỹ năng, vật phẩm & chiêu cuối; lưu XP",
     "hns": "T trốn, CT cầm dao đi tìm",
     "paintball": "Trúng một phát là loại, về lại khi kẻ hạ bạn bị loại",
@@ -24,9 +24,9 @@
     "fun": "Map vui: nút bấm, dịch chuyển, đấu trường và súng của map",
     "basebuilder": "Dựng căn cứ, sống sót trước zombie",
     "soccerjam": "Bóng đá bằng dao: sút bóng vào khung thành địch",
-    "zp5": "Sniper, Assassin, Nemesis, Survivor & hơn nữa",
+    "zp5": "Sniper, Assassin, Nemesis, Survivor và nhiều nữa",
     "ze": "Người chạy tới lối thoát, zombie săn đuổi",
-    "race": "Map đua kart và đua: về đích hoặc chạy vòng, thứ tự về đích trên HUD",
+    "race": "Map kart và map đua: về đích hoặc chạy vòng, thứ tự về đích hiện trên HUD",
     "shero": "Lên cấp và chọn siêu anh hùng; lưu XP",
     "laststand": "Giữ căn cứ trước các đợt sinh vật",
     "br": "Nhặt đồ, sống sót qua vùng thu hẹp, trụ lại cuối cùng",
@@ -116,10 +116,10 @@
     },
     "surf": {
       "name": "Buổi surf",
-      "desc": "surf_ski_2, lái trên không và súng miễn phí"
+      "desc": "surf_ski_2, điều khiển trên không và súng miễn phí"
     },
     "practice": {
-      "name": "Luyện tập thư giãn",
+      "name": "Tập chill",
       "desc": "Bot dễ, $16000, đạn vô hạn"
     }
   }

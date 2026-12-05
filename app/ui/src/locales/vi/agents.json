@@ -2,7 +2,7 @@
   "aiAgents": "AI agent",
   "changeFailed": "Không đổi được cài đặt đó.",
   "changes": {
-    "ask": "Cho AI agent thay đổi mọi thứ? Khi đó chúng có thể sửa map và nav trong công cụ, và bật, dừng, thay đổi server của bạn. Bạn sẽ được hỏi ở đây trước bất cứ việc gì ghi đè file hoặc làm gián đoạn người đang chơi.",
+    "ask": "Cho phép AI agent thay đổi? Khi đó agent có thể sửa map và nav trong Công cụ, bật, dừng và thay đổi server của bạn. Trước việc gì ghi đè file hoặc làm gián đoạn người đang chơi, bạn sẽ được hỏi ở đây.",
     "label": "Cho phép AI agent thay đổi",
     "note": "Sửa map và nav, bật và dừng server. Bạn sẽ được hỏi trước bất cứ việc gì ghi đè file hoặc làm gián đoạn người đang chơi.",
     "title": "Cho phép thay đổi"
@@ -42,7 +42,7 @@
     "port": "Cổng cho AI agent",
     "portRange": "Chọn cổng từ 1024 đến 65535.",
     "title": "Kết nối agent",
-    "httpInstead": "Kết nối qua HTTP bằng token"
+    "httpInstead": "Hoặc kết nối qua HTTP bằng token"
   },
   "token": {
     "keep": "Giữ cùng token qua các lần khởi động lại",

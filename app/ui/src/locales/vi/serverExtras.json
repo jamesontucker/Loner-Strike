@@ -62,7 +62,7 @@
     "chatMessages": "Tin nhắn chat",
     "messagesThatShowUpIn": "Tin nhắn hiện trong chat vài phút một lần, như server thật: Discord của bạn, luật chơi, lời nhắc donate. Chỉ khi có người đang chơi.",
     "showMessages": "Hiện tin nhắn",
-    "writeSomeBelowFirst": "Hãy viết vài tin nhắn bên dưới trước.",
+    "writeSomeBelowFirst": "Viết vài tin nhắn bên dưới trước.",
     "mentionLonerStrike": "Nhắc đến Loner-Strike",
     "every20MinutesWhileOther": "Mỗi 20 phút khi có người khác đang chơi: “Server này chạy Loner-Strike, miễn phí cho CS 1.6 và Condition Zero tại lonerstrike.com”. Tách riêng với tin nhắn của bạn.",
     "howOftenOneMessageEach": "Bao lâu một lần<span>Mỗi lần một tin nhắn.</span>",
@@ -103,7 +103,7 @@
     "awayPlayers": "Người chơi AFK",
     "someoneWhoDoesntPressA": "Ai không nhấn phím hay di chuột một lúc sẽ bị chuyển sang người xem, rồi có thể bị kick.",
     "moveToSpectatorAfter": "Chuyển sang người xem sau",
-    "ofDoingNothingWhileAlive": "Không làm gì khi còn sống. Họ được cảnh báo trước.",
+    "ofDoingNothingWhileAlive": "Tính thời gian đứng im khi còn sống. Họ được cảnh báo trước.",
     "thenKickAfter": "Rồi kick sau",
     "unlessTheyJoinATeam": "Trừ khi họ vào lại một đội. Ai không bao giờ chọn đội sẽ chờ cả hai lần.",
     "highPing": "Ping cao",
@@ -132,7 +132,7 @@
     "voteBan": "Vote ban",
     "keepsThemOutForA": "Không cho họ vào trong một thời gian. Không bao giờ vĩnh viễn: việc đó do bạn quyết định.",
     "yesVotesNeeded": "Tỉ lệ đồng ý cần có",
-    "outOfEveryoneWhoCan": "Trên tổng số người được vote, không tính người đang bị vote.",
+    "outOfEveryoneWhoCan": "Trên tổng số người có quyền vote, không tính người đang bị vote.",
     "playersNeeded": "Số người chơi cần có",
     "realPlayersOnTheServer": "Số người chơi thật trên server trước khi ai đó bắt đầu vote được.",
     "timeBetweenVotes": "Thời gian giữa các lần vote",
@@ -152,7 +152,7 @@
     "soTheNextPeopleTo": "Để người vào tiếp theo thấy server đúng như bạn muốn.",
     "yourOwnGameClosesWhen": "Trận của bạn đóng khi bạn rời đi, nên mục này chủ yếu có ích với dedicated server.",
     "after": "Sau",
-    "withNobodyPlaying": "Không có ai chơi.",
+    "withNobodyPlaying": "Tính từ lúc không còn ai chơi.",
     "map": "Map",
     "mapToGoBackTo": "Map để quay về",
     "modeKeepTheModeOr": "Chế độ<span>Giữ chế độ hiện tại, hoặc chuyển sang một chế độ.</span>",
@@ -202,7 +202,7 @@
     "savingTheSetting": "Đang lưu cài đặt…"
   },
   "sample": {
-    "fridayNightFrags": "Bắn đêm thứ Sáu"
+    "fridayNightFrags": "Frag tối thứ Sáu"
   },
   "examples": {
     "joinOurDiscordDiscordGg": "Vào Discord của server: discord.gg/yourserver",

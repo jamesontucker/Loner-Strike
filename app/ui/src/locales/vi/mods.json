@@ -60,7 +60,7 @@
   "installFailedBasics": "Không cài được phần cơ bản.",
   "installTheBasics": "Cài phần cơ bản",
   "installed": "Đã cài",
-  "installedFirst": "Đã cài trước",
+  "installedFirst": "Đã cài xếp trước",
   "installing": "Đang cài…",
   "installingOne": "Đang cài {{name}}…",
   "installingTheBasics": "Đang cài phần cơ bản…",
@@ -70,7 +70,7 @@
   "lostTrack": "Không còn theo dõi được tiến trình. Tải lại trang để xem đã xong chưa.",
   "match5v5": "Thi đấu (5v5)",
   "modeInfo": "Chế độ chơi thay đổi cách cả game vận hành, và bạn chuyển qua lại giữa các chế độ. Add-on, như móc kéo, chạy kèm bất kỳ chế độ nào đang bật.",
-  "modesFirst": "Chế độ trước",
+  "modesFirst": "Chế độ xếp trước",
   "mods": "Mod",
   "noGame": {
     "choose": "Chọn thư mục game",
@@ -92,7 +92,7 @@
   "own": {
     "add": "Thêm plugin",
     "addingLong": "Đang thêm plugin…",
-    "fromFile": "Thêm từ file",
+    "fromFile": "Đã thêm từ file",
     "loadFailed": "Không tải được plugin của bạn.",
     "madeByYou": "Do bạn làm",
     "note": "Plugin AMX Mod X bạn có dưới dạng file. Chúng tải ở mọi chế độ. File nguồn .sma sẽ được biên dịch giúp bạn.",
