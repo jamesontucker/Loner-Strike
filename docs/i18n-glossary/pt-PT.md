@@ -354,6 +354,69 @@ Original, Lobby de noobs, Servidor pub, Lobby misto, LAN party, Matchmaking, Vel
 | compass | N, NE, E, SE, S, SO, O, NO | |
 | race place | %d.º | RC_PLACE |
 
+## Setting option labels (game file GMS_*, quoted in rules notes)
+
+Fixed = Fixo, Fill server = Encher o servidor, Per human = Por humano, Minimal = Mínimo, Radio =
+Rádio, None = Nenhum, Remove = Remover, Players vote = Votação dos jogadores, Next on the list =
+Seguinte da lista, Random from the list = Aleatório da lista, Toxic = Tóxico, Friendly = Simpático,
+Plain (personality) = Neutra, «Bots podem ser mal-educados», «Proteção de spawn», Mostly = Quase
+sempre, Always = Sempre, «À maneira deles», Closet / Mixed / Rage = Disfarçado / Misto / Rage,
+Random (spawns) = Aleatório, «Ecrã de boas-vindas», Bots answer your chat = «Os bots
+respondem-te». Personality levels: Neutra, Suave, Normal, Forte, Exagerada.
+
 ## Settled while translating
 
-(Add terms here as they are settled.)
+| English | pt-PT | Notes |
+|---|---|---|
+| tool names | Editor de mapas, Estúdio de modos, Estúdio de criaturas, Estúdio de plugins, Doutor de mapas, Simulador de mapas, Corretor de nav, Callouts, Criador de radar, Mira e config, Perfis dos bots, Criador de sprays, Visualizador de mapas, Replay, Demos, Texturas e modelos, Comunidade, Pessoas dos bots | same words everywhere |
+| tool groups | Criar, Ferramentas de mapa, Personalizar, Ver e inspecionar, Partilhar | |
+| the game's own menus | «Find Servers», «New Game», LAN tab | kept English: CS 1.6 has no pt-PT UI |
+| server tabs | Visão geral, Quem pode entrar, Saúde, Rotação e extras, Espectadores e demos, Site, transferências e Discord, Controlo partilhado | |
+| On the Loner-Strike server list | Na lista de servidores do Loner-Strike | |
+| place (callouts) / area | sítio / área | place name = nome do sítio |
+| badge (Community) | emblema | Works with bots = Funciona com bots; Checked with bots = Verificado com bots; Featured = Destaque |
+| Must fix / Worth a look | Corrigir / Vale a pena ver | |
+| package / pack (verb) | pacote / empacotar | unlist = tirar da lista |
+| likes / downloads (counts) | gostos / transferências | |
+| sticker / canvas / lettering / words | autocolante / tela / letras / texto | spray maker |
+| font | tipo de letra | |
+| full color / one color | cor total / uma cor | |
+| host (person) | anfitrião | "you, the host" |
+| fast downloads | transferências rápidas | |
+| shuffle | baralhar | |
+| hidden server | servidor oculto | |
+| simulation / run | simulação / execução | bot-minute = bot-minuto |
+| fell / dropped (replay, falls) | queda de N unidades | never "largou" (that's weapons) |
+| Lost track of X | Deixou de ser possível acompanhar X | |
+| mute (noun result) | silêncio | "{{name}}: silêncio durante 1 h"; unmute = tirar o silêncio |
+| armor (kevlar) | colete | helmet = capacete |
+| knocked down / downed | derrubado / caído | revive = reanimar |
+| mystery box / interactable / supply drop | caixa mistério / objeto interativo / drop de abastecimentos | |
+| role (in a mode) / role (server) | papel / cargo | |
+| round table (waves) / wave | tabela de rondas / vaga | |
+| pack (creatures) | bando | |
+| Times (multiplier) | Multiplicador | |
+| Set Setting / Get Setting | Alterar definição / Obter definição | |
+| timer | temporizador | Delay = Esperar, Countdown = Contagem decrescente |
+| For Loop / While Loop / Loop Body | Ciclo for / Ciclo while / Corpo do ciclo | Sound loop = Som em loop |
+| Gate / Multi Gate | Portão / Portão múltiplo | |
+| Dot / Cross Product | Produto escalar / Produto vetorial | Round (math) = Arredondar |
+| Casting, handle | kept | |
+| Studio Limits names | «Usos de comando do jogador por segundo», «Lugares em Melhores jogadores», «Trigger volumes ao mesmo tempo», «Sons em loop ao mesmo tempo» | Top Players = Melhores jogadores |
+| editor menus | Ficheiro, Editar, Brush, Ver, Selecionar, Mapa, Ferramentas, Ajuda | paths «Ver > Painéis» |
+| editor tool bar | Selecionar, Mover, Rodar, Escala, Vértice, Caixa, Clip, Entidade, Textura, Medir, Dica | |
+| texture lock / scale lock | bloqueio de textura / bloqueio de escala | |
+| merge / tie to entity / move to world | Unir / Associar a entidade / Mover para o mundo | hollow = Hollow (fazer o hollow), carve = Recortar (carve) |
+| seal (cordon) / leak line / gap | vedação / linha do leak / fresta | |
+| pane / layout | vista / disposição | |
+| line up / spread out | alinhar / distribuir | bottoms/tops/middles = bases/topos/centros |
+| Content browser / drawer / Mine | Navegador de conteúdo / Gaveta de conteúdo / Os meus | |
+| Gameplay (panel) | Jogabilidade | |
+| Test run / Make it mine | Testar / Tornar meu | |
+| My mode / My library / Starter library | O meu modo / A minha biblioteca / Biblioteca inicial | |
+| Quick check / Full check | Verificação rápida / Verificação completa | |
+| hint kinds | Ponto de camp, Ponto de sniper, Ponto de defesa, Botão, Salto, Agachar, Zona a evitar, Rota preferida | |
+| camera Orbit / Fly / Top-down | Órbita / Voar / De cima | |
+| enraged / home range / flee point | em fúria / raio do território / ponto de fuga | |
+| built in (creature types, add-ons) | de origem | |
+| bot archetypes | e.g. Agarrado à AWP, Treinador de bancada, Rage quitter, Nazi da gramática | pub slang kept, not sanitized |
