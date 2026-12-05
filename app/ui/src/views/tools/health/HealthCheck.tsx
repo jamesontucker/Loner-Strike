@@ -28,6 +28,7 @@ import {
   type Spot,
 } from "./healthApi";
 import { SimMap } from "./SimMap";
+import { PerfPanel } from "./PerfPanel";
 import "./health.css";
 import { fmtDate, fmtNumber, serverText, tr, Trans, type Vars } from "../../../i18n";
 import { modeName } from "../../../gameText";
@@ -65,8 +66,11 @@ export default function HealthCheck({ maps }: ToolProps) {
   const reports = useQuery({ queryKey: ["tools", "health", "reports"], queryFn: healthReports });
   // a report is its own page: "health:report:<id>" (so Back and the crumbs step out of it)
   const [open, setOpen] = useState<string | null>(() => useTools.getState().arg?.match(/^report:(.+)$/)?.[1] ?? null);
-  const run = progress.data?.run ?? null;
-  const active = !!progress.data?.active;
+  const any = progress.data?.run ?? null;
+  // (a balance test uses the same hidden server: shown on its own page, and it keeps this one waiting)
+  const run = any && any.kind !== "balance" ? any : null;
+  const active = !!progress.data?.active && !!run;
+  const otherBusy = !!progress.data?.active && !run;
 
   // a run watched here that just finished opens its report
   const watching = useRef<string | null>(null);
@@ -87,6 +91,7 @@ export default function HealthCheck({ maps }: ToolProps) {
   return (
     <div className="tl-page health-page">
       {active && run ? <Running p={progress.data!} /> : <Setup maps={maps} onStarted={() => progress.refetch()} />}
+      {otherBusy && <p className="health-blocked">{tx("balanceRunning")}</p>}
       {!active && run && (run.phase === "failed" || run.phase === "stopped") && (
         <div className={`panel health-ended ${run.phase}`} role="status">
           <strong>{run.phase === "failed" ? tx("simulationDidntFinish", { map: run.map }) : tx("simulationStopped", { map: run.map })}</strong>
@@ -450,6 +455,7 @@ function ReportView({ id, onBack }: { id: string; onBack: () => void }) {
 
       <RoundsPanel r={r} />
       <FightList r={r} />
+      {r.perf && <PerfPanel p={r.perf} />}
 
       <div className="panel">
         <h3>{tx("numbers")}</h3>

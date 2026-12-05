@@ -1,0 +1,199 @@
+{
+  "sections": "الأقسام",
+  "section": {
+    "play": "اللعب",
+    "bots": "البوتات",
+    "match": "القواعد",
+    "fun": "المؤثرات",
+    "addons": "الإضافات",
+    "extras": "الدورة والملحقات",
+    "players": "اللاعبون",
+    "community": "الإشراف",
+    "stats": "الإحصائيات",
+    "admins": "الأدمنية",
+    "welcome": "صفحة الترحيب",
+    "friends": "اللعب مع الأصدقاء",
+    "browser": "البحث عن خوادم",
+    "maps": "الخرائط",
+    "mods": "المودات",
+    "skins": "السكنات والموديلات",
+    "sounds": "الأصوات",
+    "more": "المزيد",
+    "servers": "الخوادم",
+    "tools": "الأدوات",
+    "settings": "الإعدادات"
+  },
+  "group": {
+    "game": "اللعبة",
+    "people": "الناس",
+    "online": "أونلاين",
+    "library": "مكتبتي",
+    "hosting": "الاستضافة",
+    "tools": "الأدوات",
+    "app": "التطبيق"
+  },
+  "beta": "بيتا",
+  "funTitle": "المرح والمؤثرات",
+  "needsHostedGame": "يتطلب لعبة تستضيفها",
+  "needsGame": "يتطلب لعبة",
+  "yourGame": "لعبتك",
+  "gameSwitch": {
+    "back": "العودة إلى لعبتك",
+    "backThenSwitch": "العودة إلى لعبتك، ثم التبديل إلى {{game}}"
+  },
+  "mine": {
+    "head": "لعبتي",
+    "title": "هذه الصفحات تخص لعبتك أنت، لا {{server}}",
+    "titleGame": "هذه الصفحات تخص لعبتك أنت ({{game}})، لا {{server}}",
+    "theServer": "الخادم"
+  },
+  "switchGame": {
+    "unsaved": "التبديل إلى لعبة أخرى دون حفظ التغييرات؟",
+    "ok": "تبديل",
+    "whileOpen": "التبديل إلى {{game}}؟ اللعبة المفتوحة تستمر، لكن التطبيق يعرض {{game}} حتى تعود إليها.",
+    "busy": "جارٍ التبديل إلى {{game}}…"
+  },
+  "leave": {
+    "unsaved": "المغادرة دون حفظ التغييرات؟",
+    "ok": "مغادرة"
+  },
+  "update": {
+    "checkFailed": "تعذّر البحث عن تحديثات.",
+    "outInstall": "صدر Loner-Strike {{version}}. يمكنك تثبيته من «الإعدادات».",
+    "latest": "لديك أحدث إصدار.",
+    "checking": "جارٍ البحث عن تحديثات…",
+    "didntInstall": "تعذّر تثبيت التحديث.",
+    "installedRestarting": "تم التثبيت. جارٍ إعادة التشغيل…",
+    "installingVersion": "جارٍ تثبيت Loner-Strike {{version}}…",
+    "out": "صدر Loner-Strike {{version}}",
+    "details": "التفاصيل",
+    "install": "تثبيت",
+    "restarting": "جارٍ إعادة التشغيل…",
+    "installing": "جارٍ التثبيت…",
+    "hide": "إخفاء حتى التحديث التالي"
+  },
+  "attention": {
+    "servers": "للمراجعة: {{n}} (خوادم لها تحديثات تنتظر، أو لا تستجيب، أو توقفت بسبب انهيار، أو لم يكتمل إعدادها، أو تنتظر إعادة التشغيل)",
+    "mods": "بحاجة إلى تحديث: {{n}} (أجزاء من Loner-Strike لها تحديثات تنتظر)",
+    "community": "بحاجة إلى قراءة: {{n}} (بلاغات لاعبين لم يطّلع عليها أحد بعد)",
+    "settings": "تحديثات Loner-Strike: {{n}}"
+  },
+  "splash": {
+    "signedOut": "غير مسجّل الدخول",
+    "notAnswering": "Loner-Strike لا يستجيب",
+    "serverDidntStart": "لم يعمل الخادم الداخلي للتطبيق. أعد تشغيل Loner-Strike.",
+    "cantReachComputer": "تعذّر الوصول إلى الكمبيوتر. تأكد أنه يعمل وعلى شبكة Wi-Fi نفسها التي يتصل بها هذا الهاتف.",
+    "loading": "جارٍ التحميل…",
+    "cantReach": "تعذّر الوصول إلى Loner-Strike"
+  },
+  "phoneSetup": {
+    "title": "أكمل الإعداد على الكمبيوتر",
+    "text": "لم يتم إعداد Loner-Strike بعد. افتحه على الكمبيوتر الذي عليه اللعبة وأكمل الإعداد هناك، وستمتلئ هذه الصفحة.",
+    "checkAgain": "التحقق مجددًا",
+    "useAnyway": "الاستخدام على أي حال"
+  },
+  "foot": {
+    "website": "الموقع",
+    "docs": "الوثائق",
+    "madeBy": "من صنع <link>nanoshrine</link>"
+  },
+  "more": {
+    "tab": "المزيد",
+    "toLookAt": "للمراجعة: {{n}}",
+    "sheet": "أقسام أخرى",
+    "mine": "هذه تفتح لعبتك أنت، لا {{server}}."
+  },
+  "serverState": {
+    "unreachable": "تعذّر الوصول إليه",
+    "running": "يعمل",
+    "settingUp": "قيد الإعداد",
+    "failed": "لم يكتمل",
+    "crashed": "انهار",
+    "stopped": "متوقف"
+  },
+  "servers": {
+    "all": "كل الخوادم",
+    "allCount": "كل الخوادم ({{n}})",
+    "shared": "مشتركة",
+    "sharedWithYou": "مشترك معك",
+    "admin": "أدمن",
+    "moderator": "مشرف",
+    "new": "خادم جديد"
+  },
+  "tools": {
+    "overview": "نظرة عامة",
+    "updatesReady_zero": "لا توجد تحديثات جاهزة",
+    "updatesReady_one": "تحديث واحد جاهز",
+    "updatesReady_two": "تحديثان جاهزان",
+    "updatesReady_few": "{{count}} تحديثات جاهزة",
+    "updatesReady_many": "{{count}} تحديثًا جاهزًا",
+    "updatesReady_other": "{{count}} تحديث جاهز",
+    "communityUpdatesReady_zero": "لا توجد تحديثات جاهزة من المجتمع",
+    "communityUpdatesReady_one": "تحديث واحد جاهز من المجتمع",
+    "communityUpdatesReady_two": "تحديثان جاهزان من المجتمع",
+    "communityUpdatesReady_few": "{{count}} تحديثات جاهزة من المجتمع",
+    "communityUpdatesReady_many": "{{count}} تحديثًا جاهزًا من المجتمع",
+    "communityUpdatesReady_other": "{{count}} تحديث جاهز من المجتمع"
+  },
+  "working": {
+    "more": "(+{{n}} أخرى)"
+  },
+  "strip": {
+    "cantReach": "تعذّر الوصول إليه",
+    "notHosting": "لا توجد استضافة",
+    "notRunning": "لا يعمل",
+    "players_zero": "اللاعبون: {{n}}/{{max}}",
+    "players_one": "اللاعبون: {{n}}/{{max}}",
+    "players_two": "اللاعبون: {{n}}/{{max}}",
+    "players_few": "اللاعبون: {{n}}/{{max}}",
+    "players_many": "اللاعبون: {{n}}/{{max}}",
+    "players_other": "اللاعبون: {{n}}/{{max}}",
+    "bots_zero": "(بلا بوتات)",
+    "bots_one": "(بوت واحد)",
+    "bots_two": "(بوتان)",
+    "bots_few": "({{count}} بوتات)",
+    "bots_many": "({{count}} بوتًا)",
+    "bots_other": "({{count}} بوت)",
+    "left": "متبقٍّ {{time}}",
+    "next": "التالية: {{map}}",
+    "paused": "متوقف مؤقتًا",
+    "recording": "جارٍ التسجيل",
+    "scoreRounds": "الجولات المكسوبة: T {{t}}، CT {{ct}}",
+    "scoreKills": "القتلات: T {{t}}، CT {{ct}}",
+    "scoreKillsByTeam": "القتلات حسب الفريق: T {{t}}، CT {{ct}}",
+    "rounds": "جولات",
+    "kills": "قتلات",
+    "updating": "جارٍ التحديث…",
+    "healthTab": "تبويب «الحالة» الخاص به",
+    "updateWaiting": "تحديث بالانتظار",
+    "reconnecting": "جارٍ إعادة الاتصال…",
+    "live": "مباشر"
+  },
+  "uptime": {
+    "justStarted": "بدأ للتو",
+    "min": "يعمل منذ {{m}} د",
+    "hours": "يعمل منذ {{h}} س {{m}} د",
+    "days": "يعمل منذ {{d}} ي {{h}} س"
+  },
+  "where": {
+    "server": "الخادم: <b>{{name}}</b>",
+    "sharedAdmin": "مشترك معك كأدمن",
+    "sharedModerator": "مشترك معك كمشرف",
+    "back": "العودة إلى لعبتي",
+    "yourGame": "لعبتك"
+  },
+  "waiting": {
+    "gameOpenComputer": "يعمل هذا في لعبة تستضيفها. اللعبة {{game}} مفتوحة لكنها لا تستضيف مباراة: ابدأ لعبة من قائمة New Game فيها، أو اختر واحدة من «اللعب» وسيعيد Loner-Strike تشغيلها.",
+    "gameOpenPhone": "يعمل هذا في لعبة تستضيفها. اللعبة {{game}} مفتوحة لكنها لا تستضيف مباراة: ابدأ لعبة من قائمة New Game فيها، أو أغلقها على الكمبيوتر وابدأ واحدة من «اللعب».",
+    "start": "يعمل هذا في لعبة تستضيفها. ابدأ واحدة من «اللعب» وستمتلئ هذه الصفحة.",
+    "goToPlay": "الذهاب إلى «اللعب»",
+    "startGame": "بدء لعبة",
+    "notSetUp": "لم يتم إعداد Loner-Strike على هذه اللعبة بعد، لذا لا يوجد ما يمكن التحكم فيه.",
+    "setUp": "بدء الإعداد"
+  },
+  "homeHint": {
+    "ios": "يمكنك وضع Loner-Strike على الشاشة الرئيسية: اضغط <b>مشاركة</b>، ثم <b>إضافة إلى الشاشة الرئيسية</b>. يفتح مثل التطبيق.",
+    "android": "يمكنك وضع Loner-Strike على الشاشة الرئيسية: اضغط <b>⋮</b>، ثم <b>إضافة إلى الشاشة الرئيسية</b>.",
+    "gotIt": "فهمت"
+  }
+}

@@ -30,6 +30,12 @@ export type Options = Err & {
 
 export type Phase = "preparing" | "starting" | "playing" | "reading" | "done" | "failed" | "stopped";
 export type Run = {
+  /** the map simulator or the mode balance tester (they share the hidden server) */
+  kind?: "sim" | "balance";
+  /** the balance tester: the run now (1-based), of how many, at which skill */
+  step?: number;
+  steps?: number;
+  skill?: number | null;
   id: string;
   map: string;
   mode: string;
@@ -99,7 +105,12 @@ export type Report = {
   findings: Finding[];
   verdict: "good" | "warn" | "bad";
   recording: string | null;
+  /** frame times and the brain's costliest parts (1.1.1; null with a brain without ls_perf) */
+  perf?: Perf | null;
 };
+export type PerfWindow = { fps: number; p50: number; p99: number; max: number; frames: number; over16: number; over33: number; bots: number };
+export type PerfSection = { name: string; ms: number; calls: number; max: number; spikes: number };
+export type Perf = { windows: PerfWindow[]; frames: number; fps: number; p99: number; p99Typical: number; max: number; over16: number; over33: number; botsMs: number; botsMax: number; sections: PerfSection[]; spikes: number };
 export type ReportSummary = { id: string; map: string; mode: string; modeName: string; when: number; minutes: number; bots: number; verdict: Report["verdict"]; headline: string; problems: number };
 
 
@@ -115,3 +126,10 @@ export async function recordingId(file: string): Promise<string | null> {
   const r = await getJson<{ recordings?: { id: string; file: string }[] }>("/api/tools/recordings").catch(() => null);
   return r?.recordings?.find((x) => x.file === file || x.file.endsWith(`/${file}`) || x.file.endsWith(`\\${file}`))?.id ?? null;
 }
+
+/** The mode balance tester (health/balance.rs). lean: "t"/"ct" that side looks favored, "even",
+ * "unsure" (leans, can't tell yet), "few" (too few rounds). */
+export type SkillResult = { skill: number; runs: number; t: number; ct: number; other: number; tKills: number; ctKills: number; tShare: number; low: number; high: number; lean: "t" | "ct" | "even" | "unsure" | "few" };
+export type BalanceReport = { id: string; map: string; mode: string; modeName: string; game: string; server: string; when: number; minutes: number; bots: number; runs: number; skills: SkillResult[]; overall: SkillResult; endedEarly: string | null };
+export const balanceReports = () => getJson<Err & { reports?: BalanceReport[] }>("/api/tools/balance/reports");
+export const startBalance = (req: { map: string; mode: string; minutes: number; bots: number; server: string | null; runs: number; skills: number[] }) => post<{ ok?: boolean; id?: string }>("/api/tools/balance/start", req);

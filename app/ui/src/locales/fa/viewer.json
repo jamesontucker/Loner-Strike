@@ -1,0 +1,19 @@
+{
+  "anglesWatched": "زاویه‌های زیر نظر",
+  "sees": "می‌بیند",
+  "corners": "گوشه‌ها",
+  "areas_one": "{{count}} ناحیه",
+  "areas_other": "{{count}} ناحیه",
+  "hp": "{{name}} · {{hp}} HP",
+  "likeGameLightColors": "مثل بازی: نور، رنگ‌ها، آسمان، آب و بخش‌های شفاف همان‌طور که Counter-Strike رسم می‌کند، با تنظیمات روشنایی و گامای خودِ بازی‌ات. روشن: همان، روشن‌تر، برای نگاه کردن به گوشه‌های تاریک.",
+  "look": "ظاهر",
+  "openAround": "فضای باز اطراف",
+  "reading": "در حال خواندن نقشهٔ {{map}}…",
+  "preparedNewerLonerStrike": "این با نسخهٔ جدیدتری از Loner-Strike آماده شده. برای دیدنش برنامه را به‌روز کن.",
+  "unitsAverage": "به‌طور میانگین {{round}} واحد",
+  "damagedMap": "دادهٔ سه‌بعدی این نقشه خوانده نشد. شاید فایل نقشه خراب باشد.",
+  "navArea": "ناحیهٔ nav {{id}}",
+  "navAreaPlace": "ناحیهٔ nav {{id}} · {{place}}",
+  "lookGame": "مثل بازی",
+  "lookBright": "روشن"
+}

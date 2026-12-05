@@ -66,6 +66,7 @@ const P: Record<string, string> = {
   "tool-replay": '<circle cx="4.5" cy="18.5" r="1.5"/><path d="M6 18.5c3 0 3-5.5 6-5.5s2.5 4 6.5 4" stroke-dasharray="2.2 2.4"/><path d="M13 3.5v8l6.5-4z"/>',
   "tool-demos": '<rect x="3.5" y="10" width="17" height="10" rx="1"/><path d="M3.5 10l-.6-3.6 16.3-2.8.6 3.6"/><path d="M8.2 5.6l2.4 3.2M13.6 4.7l2.4 3.2"/>',
   "tool-health": '<path d="M12 20s-8-4.7-8-10.3A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 8 2.3C20 15.3 12 20 12 20z"/><path d="M6.5 12.5h3l1.5-2.5 2 4.5 1.5-2h3"/>',
+  "tool-balance": '<path d="M12 4v16M7 20h10M5 7h14"/><path d="M5 7l-2.5 6a2.5 2.5 0 0 0 5 0zM19 7l-2.5 6a2.5 2.5 0 0 0 5 0z"/>',
   "tool-doctor": '<rect x="3.5" y="7.5" width="17" height="12.5" rx="1.5"/><path d="M9 7.5V5.5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/><path d="M12 10.8v6M9 13.8h6"/>',
   "tool-navfix": '<path d="M8.5 3.5h7v6h-7zM3 14.5h7v6H3zM14 14.5h7v6h-7z"/><path d="M7 14.5l3-5M17 14.5l-3-5"/><path d="M10.5 17.5h3" stroke-dasharray="1 2"/>',
   "tool-callouts": '<path d="M4 4.5h16v11h-8.5l-4.5 4v-4H4z"/><path d="M9.6 13l2.4-5.5 2.4 5.5M10.4 11.2h3.2"/>',

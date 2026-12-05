@@ -1,0 +1,170 @@
+{
+  "mapGameDoesnt": "ゲームにないマップ",
+  "recordingCsvFilePer": "記録は試合ごとの.csvファイルで、シミュレーターの実行中にgm_simrecプラグインが書き出します。「記録を開く…」ボタンで開いてください。",
+  "recordingCsvFilePerFolder": "記録は試合ごとの.csvファイルで、シミュレーターの実行中にgm_simrecプラグインが書き出します。「記録を開く…」ボタンで開くか、<folder>{{folder}}</folder>に入れるとここに表示されます。",
+  "backRecordings": "記録一覧に戻る",
+  "beta": "ベータ",
+  "camera": "カメラ",
+  "clickWatch": "{{file}}：クリックで再生",
+  "couldntListRecordings": "記録の一覧を取得できませんでした。",
+  "couldntOpen": "{{map}}を開けませんでした",
+  "couldntOpenFile": "そのファイルを開けませんでした。",
+  "couldntOpenRecording": "この記録を開けませんでした",
+  "facing": "{{xyz}} · 向き{{degrees}}°",
+  "getMap": "マップを入手",
+  "groups": {
+    "create": {
+      "label": "作る",
+      "blurb": "マップ、ゲームモード、クリーチャー、プラグインを自分で作れます。"
+    },
+    "mapTools": {
+      "label": "マップツール",
+      "blurb": "どのマップもボットとプレイヤー向けに仕上げます：足りないものを直し、ボットに学習させ、場所に名前を付け、レーダーを作ります。"
+    },
+    "personalize": {
+      "label": "カスタマイズ",
+      "blurb": "ゲームを自分好みに：クロスヘアとキー、ボットの顔ぶれ、スプレー。"
+    },
+    "watch": {
+      "label": "観る・調べる",
+      "blurb": "マップを見て回り、ボットの試合やデモを観て、テクスチャやモデルを閲覧します。"
+    },
+    "share": {
+      "label": "共有",
+      "blurb": "他の人がLoner-Strikeで作ったものを探し、自分の作品を共有します。"
+    }
+  },
+  "lonerStrikeCantFind": "ゲームにまだマップが見つかりません。「もっと探す」か「マップ」ページで追加してから、戻って中を見てください。",
+  "makeOwnMapsModes": "自分のマップやモードを作り、どのマップもボット向けに仕上げ、ゲームを自分好みにできます。マップエディターと各スタジオはベータ版です。",
+  "min": "{{round}}分",
+  "minS": "{{floor}}分{{sec}}秒",
+  "sec": "{{sec}}秒",
+  "botsCount_other": "ボット{{n}}体",
+  "playersCount_other": "プレイヤー{{n}}人",
+  "killsPart_other": " · {{n}}キル",
+  "noMapsMatch": "「{{query}}」に一致するマップはありません。",
+  "noMapsYet": "マップはまだありません",
+  "noRecordingsYet": "記録はまだありません",
+  "notAvailable": "利用できません。",
+  "nothingShow": "表示するものはありません",
+  "computer": "コンピューター専用",
+  "openRecording": "記録を開く…",
+  "openMapSimulator": "マップシミュレーターを開く",
+  "opening": "開いています…",
+  "openingRecording": "記録を開いています…",
+  "otherMap": "別のマップ",
+  "otherRecording": "別の記録",
+  "pickMapLookInside": "中を見るマップを選んでください",
+  "readingMap": "マップを読み込み中…",
+  "readingRecording": "記録を読み込み中…",
+  "recordingNewestFirstClickOne_other": "記録{{count}}件（新しい順）。クリックで再生します。",
+  "registry": {
+    "editor": {
+      "label": "マップエディター",
+      "blurb": "Hammerのようにブラシを使い、1つの3Dビューで自分のマップを作れます。"
+    },
+    "studio": {
+      "label": "ゲームモードスタジオ",
+      "blurb": "ノードとワイヤーでゲームモードを作り、ボットとテストプレイして動きを確認できます。"
+    },
+    "creatures": {
+      "label": "クリーチャースタジオ",
+      "blurb": "モードで襲ってくるクリーチャーを作ります：ゾンビ、エイリアン、タレット、ボスと、そのウェーブ。"
+    },
+    "plugins": {
+      "label": "プラグインスタジオ",
+      "blurb": "補完とドキュメント付きでAMX Mod Xプラグインを書き、ワンクリックでゲームで試せます。"
+    },
+    "doctor": {
+      "label": "マップ診断",
+      "blurb": "プレイせずにマップの欠けているテクスチャ、モデル、サウンド、ダウンロードリスト、navを見つけて修正します。"
+    },
+    "health": {
+      "label": "マップシミュレーター",
+      "blurb": "ボットがマップで数分間試合をし、どこで交戦し、落下し、スタックし、どこへ行かないかをレポートします。"
+    },
+    "navfix": {
+      "label": "Nav修正",
+      "blurb": "ボットが歩ける場所を直します：見落とした梁や段差を追加し、エリアをつなぎ、落差を指定します。"
+    },
+    "callouts": {
+      "label": "コールアウト",
+      "blurb": "マップの場所に名前を付け、ボットが自分の位置を言ったり、こちらの指す場所を理解したりできるようにします。"
+    },
+    "radar": {
+      "label": "レーダー作成",
+      "blurb": "マップのオーバービューを作ります：観戦者やHLTVの視聴者が見る見下ろし画像を、マップから描きます。"
+    },
+    "playercfg": {
+      "label": "クロスヘア＆コンフィグ",
+      "blurb": "クロスヘア、キー、マウス、通信設定を作れます。クロスヘアはリアルタイムで表示されます。"
+    },
+    "people": {
+      "label": "ボットプレイヤー",
+      "blurb": "ボットの顔ぶれを決めます：プレイヤーのタイプ、プレイや話し方、常連の名前。"
+    },
+    "spray": {
+      "label": "スプレー作成",
+      "blurb": "画像、文字、ステッカーでゲーム内のスプレーを作り、ゲームでの見え方を確認できます。"
+    },
+    "map": {
+      "label": "マップビューアー",
+      "blurb": "マップを歩き回れます：スポーン、ドア、トリガー、ボットのnavと学習内容。"
+    },
+    "replay": {
+      "label": "リプレイ",
+      "blurb": "記録したボットの試合を観ます：各ボットがどこへ行き、なぜそうし、どこで落ちたか。"
+    },
+    "demos": {
+      "label": "デモ",
+      "blurb": "録画したデモと、自分のサーバーのHLTVデモ：中身の確認、名前の変更、削除、再生。"
+    },
+    "assets": {
+      "label": "テクスチャ＆モデル",
+      "blurb": "ゲーム内のすべてのテクスチャとモデルを閲覧し、自分のものを追加したり、さらに入手したりできます。"
+    },
+    "community": {
+      "label": "コミュニティ",
+      "blurb": "Loner-Strikeで作られたマップやモードなどを探し、ワンクリックで試せます。自分の作品も公開できます。"
+    },
+    "balance": {
+      "label": "モードバランス",
+      "blurb": "ボットが難易度ごとにモードを何回かプレイ。どちらの陣営がどれだけ多く勝つかがわかります。"
+    }
+  },
+  "replaysComeMapSimulator": "リプレイはマップシミュレーターで作られます：ボットがマップをプレイし、どこへ行ったかを観られます。",
+  "searchMaps": "マップを検索",
+  "showMoreLeft": "さらに表示（残り{{left}}）",
+  "somethingWentWrong": "問題が発生しました。",
+  "somethingWentWrongReading": "このマップの読み込み中に問題が発生しました。",
+  "text": "{{players}} · {{mins}}{{thoughts}}",
+  "mapIsntGameMore": "そのマップはもうゲームにありません。",
+  "mapIsntComputer": "そのマップはこのコンピューターにありません",
+  "n3dViewStopped": "3Dビューが停止しました",
+  "fileIsntGame": "ファイル{{wads}}がゲームにありません。",
+  "texturesMissingList_other": "テクスチャ{{count}}個が見つかりません：{{list}}{{more}}。マゼンタのチェック模様で表示されます。",
+  "testRoomNoNav": "テストルームにnavがありません。",
+  "testRoomNoKnowledge": "テストルームにマップ知識がありません。",
+  "filesArentGame": "次のファイルがゲームにありません：{{list}}。",
+  "mapFileNoSurfaces": "このマップファイルには描画できる面がありません。未完成か破損している可能性があります。",
+  "mapsEntitiesCouldntRead": "このマップのエンティティを読み込めなかったため、スポーンやドアは表示されません。",
+  "recordingGetMapOpen": "この記録のマップは{{map}}です。マップを入手してから、もう一度記録を開いてください。",
+  "tools": "ツール",
+  "toolsWorkComputerRunning": "ツールはLoner-Strikeを実行しているコンピューターで使えます。",
+  "wasdMoveShiftFaster": "WASDで移動 · Shiftで高速 · クリックで選択 · Escで解放",
+  "cameraGameUnitsX": "カメラの位置（ゲーム単位のx y z）と向き",
+  "botThoughts": " · ボットの思考付き",
+  "computersGraphicsStoppedDrawing": "コンピューターのグラフィックスがマップの描画を停止しました。スリープ後やドライバー更新後に起こることがあります。",
+  "systemCantShow3d": "このシステムでは3Dを表示できません",
+  "lonerStrikeCouldntStart": "Loner-Strikeはこのコンピューターで3D描画を開始できませんでした。通常はシステムやグラフィックスドライバーを更新すると直ります。",
+  "dragTurnRightDrag": "ドラッグで回転 · 右ドラッグで移動 · スクロールでズーム · クリックで選択",
+  "clickViewLookAround": "ビューをクリックして見回す",
+  "dragMoveScrollZoom": "ドラッグで移動 · スクロールでズーム · クリックで選択",
+  "unknownMap": "不明なマップ",
+  "cameraOrbit": "オービット",
+  "cameraFly": "フライ",
+  "cameraTop": "見下ろし",
+  "atPoint": "位置{{point}}",
+  "damagedKnowledge": "このマップの知識ファイルを読み込めませんでした。破損している可能性があります。ボットとマップをプレイすると再構築されます。",
+  "damagedRecording": "この記録を読み込めませんでした。途中で切れているか、破損している可能性があります。"
+}

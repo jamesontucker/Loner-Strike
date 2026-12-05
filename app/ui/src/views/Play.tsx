@@ -50,7 +50,7 @@ function ModeCards({ modes, current, busy, onPick, live }: { modes: { id: string
             </span>
             {live && current === m.id && <span className="tag mode-now">{t("modes.playingNow")}</span>}
             <span className="mode-name">{busy === m.id && <span className="spinner" aria-hidden="true" />}{modeName(m)}</span>
-            {m.desc && <span className="mode-desc">{modeDesc(m)}</span>}
+            {m.desc && <span className="mode-desc"><bdi>{modeDesc(m)}</bdi></span>}
             {mixed && <span className="mode-src"><SourceBadge s={src} /></span>}
             <span className={`bots-note ${rating}`} title={BOT_RATING_INFO}>{BOT_NOTE[rating]}</span>
           </button>

@@ -20,6 +20,7 @@ Downloaded at setup, one pinned version each.
 | [ReGameDLL_CS](https://github.com/rehlds/ReGameDLL_CS), in Loner-Strike's fork ([jamesontucker/ReGameDLL_CS](https://github.com/jamesontucker/ReGameDLL_CS), branch loner-strike: the bot brain) | 5.30.0.814 | s1lent and the ReGameDLL_CS contributors; the bot changes by Loner-Strike | MIT |
 | [ReHLDS](https://github.com/rehlds/ReHLDS), in Loner-Strike's fork ([jamesontucker/ReHLDS](https://github.com/jamesontucker/ReHLDS), branch loner-strike: the voice feed), for dedicated servers | 3.15.0.896 | dreamstalker, s1lent and the ReHLDS contributors | MIT |
 | [ReAPI](https://github.com/rehlds/ReAPI), for dedicated servers | 5.29.0.358 | s1lent, asmodai and the ReAPI contributors | GPL-3.0 |
+| [Reunion](https://github.com/rehlds/ReUnion), for dedicated servers (downloaded from its release, checked by sha256) | 0.2.0.34 | The Legion and the ReHLDS team | GPL-3.0 |
 | [relocalizebugfix](https://github.com/rehlds/relocalizebugfix), for dedicated servers | 2.8 | the ReHLDS team | MIT |
 
 ## Game modes
@@ -92,6 +93,7 @@ For a server on this computer or on a Linux machine, the app installs Valve's [S
 |---|---|
 | [playit.gg](https://playit.gg) | Tunnels run through playit.gg's service with playit's own agent, [playit-agent](https://github.com/playit-cloud/playit-agent) v1.2.0 by Developed Methods (BSD-2-Clause), shipped inside the app: built from its source for Mac, and playit's own signed build for Windows. Copyright 2022 Developed Methods LLC |
 | [7-Zip](https://www.7-zip.org) | 7-Zip by Igor Pavlov (GNU LGPL, with the unRAR license restriction for its RAR code), shipped inside the Windows, Mac and Linux apps to unpack map downloads the system's own tar can't open (RAR files that use filters; on Linux, any RAR or 7z). Unchanged, with its license beside it |
+| [FFmpeg](https://ffmpeg.org) | FFmpeg 6.1.1 (GNU GPL, built with x264) in the [ffmpeg-static](https://github.com/eugeneware/ffmpeg-static) builds, shipped inside the apps to turn a demo's recorded frames into a clip for Discord (Demos, Make clip). Unchanged; FFmpeg's source is at ffmpeg.org |
 | [Ham Sandwich](https://github.com/alliedmodders/amxmodx) | AMX Mod X's Ham Sandwich module (GPL-3.0), rebuilt for Windows and for Linux servers with a fix for a crash on map changes; the patch and how each was built are in app/src-tauri/resources/windows/hamsandwich and resources/linux/hamsandwich |
 | [Tailscale](https://tailscale.com) | The app only reads Tailscale's status for this computer's address |
 

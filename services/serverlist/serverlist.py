@@ -103,6 +103,18 @@ def parse_info(data):
             "max_players": max_players, "password": bool(password), "secure": bool(secure)}
 
 
+def plain_list(servers, folder):
+    """The listed servers of one game folder (cstrike, czero) as text: "gs <address>" a line
+    (GoldSrc protocol 48). Any other folder: an empty list."""
+    folder = folder.strip("/").lower()
+    lines = ["// Loner-Strike servers"]
+    for s in servers:
+        addr = str(s.get("address") or "")
+        if folder and str(s.get("game") or "").lower() == folder and addr and all(c.isalnum() or c in ".-:[]" for c in addr):
+            lines.append("gs " + addr)
+    return "\n".join(lines) + "\n"
+
+
 def parse_rules(data):
     """An A2S_RULES reply ('E', after the header) as a dict of setting: value, or None."""
     if not data or data[0] != 0x45:
@@ -377,6 +389,18 @@ def make_handler(registry, limit, asker=check_at, community=None):
             if self.command != "HEAD":
                 self.wfile.write(data)
 
+        def _send_text(self, code, text, cache="no-store"):
+            data = text.encode()
+            self.send_response(code)
+            self.send_header("Content-Type", "text/plain; charset=utf-8")
+            self.send_header("Content-Length", str(len(data)))
+            self.send_header("Cache-Control", cache)
+            self.send_header("Access-Control-Allow-Origin", "*")
+            self.send_header("X-Content-Type-Options", "nosniff")
+            self.end_headers()
+            if self.command != "HEAD":
+                self.wfile.write(data)
+
         def _visitor(self):
             # behind a Cloudflare Tunnel on this machine: Cloudflare sets CF-Connecting-IP
             # itself (a visitor can't), and nothing else is trusted
@@ -401,9 +425,14 @@ def make_handler(registry, limit, asker=check_at, community=None):
         def do_GET(self):
             if self._community("GET"):
                 return
-            if self.path.split("?", 1)[0] == "/servers":
+            path = self.path.split("?", 1)[0]
+            if path == "/servers":
                 now = time.time()
                 self._send(200, {"servers": registry.public(now), "updated": int(now)}, "public, max-age=30")
+            elif path.startswith("/v1/servers/"):
+                # the same list as a static text list (one "gs <address>" line per server in that
+                # game folder), the format some other clients read from a base URL
+                self._send_text(200, plain_list(registry.public(time.time()), path[len("/v1/servers/"):]), "public, max-age=30")
             else:
                 self._send(404, {"error": "not found"})
 

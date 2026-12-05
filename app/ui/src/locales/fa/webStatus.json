@@ -1,0 +1,140 @@
+{
+  "post": {
+    "couldntReachTheApp": "به برنامه دسترسی نداریم."
+  },
+  "webStatus": {
+    "theServiceMovedToPort": "سرویس به پورت {{port}} منتقل شد. در Cloudflare، hostname را به http://localhost:{{port}} اشاره بده.",
+    "theServiceIsUpdated": "سرویس به‌روز شد",
+    "theServiceIsSetUp": "سرویس راه‌اندازی شد. گواهی HTTPS ممکن است یک دقیقه طول بکشد.",
+    "theServiceIsSetUp2": "سرویس راه‌اندازی شد",
+    "updatingTheServiceOn": "در حال به‌روزرسانی سرویس روی {{name}}…",
+    "settingUpTheServiceOn": "در حال راه‌اندازی سرویس روی {{name}}…",
+    "turnOffTheServiceFast": "سرویس خاموش شود؟ دانلود سریع، پیام‌های Discord و کنترل مشترک برای دستیارها هم از کار می‌افتند.",
+    "turnItOff": "خاموشش کن",
+    "theServiceIsOffYour": "سرویس خاموش است. تغییرات دیگرت هنوز ذخیره نشده‌اند.",
+    "theServiceIsOff": "سرویس خاموش است",
+    "turningOffTheServiceOn": "در حال خاموش کردن سرویس روی {{name}}…",
+    "settingUp": "در حال راه‌اندازی",
+    "turningOff": "در حال خاموش کردن",
+    "notAnswering": "جواب نمی‌دهد",
+    "aSmallServiceOnThe": "یک سرویس کوچک روی سرور. به تنهایی در Discord اعلام می‌کند چه کسی در حال بازی است. با یک آدرس روی دامنه‌ای که مال خودت است، به بازیکنان دانلود سریع هم می‌دهد، به دستیارها اجازه می‌دهد وقتی کامپیوترت خاموش است از کنترل مشترک استفاده کنند، و اسم، نقشه و بازیکنان سرور را به سایتت می‌گوید.",
+    "cantReachTheAppShowing": "به برنامه دسترسی نداریم. آخرین گزارشش نشان داده می‌شود.",
+    "service": "سرویس",
+    "itsOffFillInThe": "خاموش است. تنظیمات را پر کن و «نصب» را بزن.",
+    "runningOnTheServerIt": "روی سرور در حال اجراست. پیام‌های Discord را می‌فرستد. برای دانلود سریع، کنترل مشترک دستیارها و سایتت یک آدرس اضافه کن.",
+    "game": "بازی",
+    "thePageWorksTheGame": "صفحه کار می‌کند. سرور بازی الان به آن جواب نمی‌دهد، پس سایتت آن را آفلاین نشان می‌دهد.",
+    "statusPageAddress": "آدرس صفحهٔ وضعیت",
+    "visitCounterAddress": "آدرس شمارندهٔ بازدید",
+    "fastDownloads": "دانلود سریع",
+    "pasteTheStatusPageAddress": "آدرس صفحهٔ وضعیت را جایی که سایتت می‌خواهد بچسبان.",
+    "checkedFromThisComputerEvery": "هر 15 ثانیه از این کامپیوتر بررسی می‌شود.",
+    "turnOff": "خاموش کردن",
+    "settings": "تنظیمات",
+    "discord": "Discord",
+    "keepsAMessageInA": "یک پیام را در یک کانال با اسم کسانی که در حال بازی‌اند به‌روز نگه می‌دارد و وقتی آدم‌ها برای بازی می‌آیند، حداکثر ساعتی یک‌بار، پیام می‌گذارد. بدون آدرس هم کار می‌کند. {{hookHowto}}",
+    "setAPublicAddressFor": "اول در <TabLink>چه کسی می‌تواند وارد شود</TabLink> یک آدرس عمومی برای سرور تنظیم کن تا پیام‌ها بتوانند بگویند چطور وارد شوند.",
+    "liveStatusMessage": "پیام وضعیت زنده",
+    "theChannelForTheLive": "کانال پیام زنده",
+    "whenPeopleComeOn": "وقتی آدم‌ها می‌آیند",
+    "theChannelPeopleChatIn": "کانالی که آدم‌ها در آن چت می‌کنند",
+    "address": "آدرس",
+    "aNameOnADomain": "یک اسم روی دامنه‌ای که مال خودت است، جدا از آدرسی که بازیکنان به آن وصل می‌شوند. اگر فقط پیام‌های Discord را می‌خواهی خالی بگذار.",
+    "neededForFastDownloadsShared": "برای دانلود سریع، کنترل مشترک دستیارها و سایتت لازم است. برای Discord لازم نیست.",
+    "howItsReached": "چطور به آن می‌رسند",
+    "itsOwnHttpsCaddy": "HTTPS خودش (Caddy)",
+    "cloudflareTunnel": "Cloudflare Tunnel",
+    "cloudflareCarriesTheAddressTo": "Cloudflare آدرس را از طریق یک تونل به سرور می‌رساند، پس هیچ پورتی باز نمی‌شود.",
+    "theServerAnswersOnIts": "سرور خودش با یک گواهی HTTPS رایگان جواب می‌دهد. پورت‌های TCP 80 و 443 را باز می‌کند.",
+    "theAppOpensTcp80": "برنامه TCP 80 و 443 را روی ماشین باز می‌کند. اگر ارائه‌دهنده‌ات فایروال خودش را دارد (مثلاً Cloud Firewall در Hetzner)، آنجا هم TCP 80 و 443 را اجازه بده. Caddy وقتی اسم به سرور اشاره کند گواهی را خودش می‌گیرد.",
+    "usingTheCloudflareTunnelAlready": "استفاده از Cloudflare Tunnel که از قبل روی این ماشین هست.",
+    "inCloudflareTheTunnelsPublic": "در Cloudflare، public hostname تونل یعنی {{domain}} باید به <code>{{service}}</code> اشاره کند.",
+    "theresACloudflareTunnelOn": "یک Cloudflare Tunnel روی این ماشین هست، ولی اجرا نمی‌شود. از طریق SSH با sudo systemctl start cloudflared دوباره اجرایش کن، یا یک توکن در پایین بچسبان تا یکی جدید ساخته شود.",
+    "inCloudflareOpenZeroTrust": "در Cloudflare، «Zero Trust» و بعد «Networks» و بعد «Tunnels» را باز کن و یک تونل از نوع Cloudflared بساز.",
+    "addAPublicHostnameWith": "یک public hostname اضافه کن: {{domain}}، با سرویس <code>{{service}}</code>.",
+    "onTheInstallConnectorPage": "در صفحهٔ «Install connector»، توکن را (متن بلند بعد از cloudflared service install) کپی کن و اینجا بچسبان.",
+    "tunnelToken": "توکن تونل",
+    "keptOnThisComputerAnd": "روی این کامپیوتر و روی سرور نگه داشته می‌شود و فقط مدیرانشان می‌توانند بخوانندش. بعد از ذخیره دیگر نشان داده نمی‌شود.",
+    "saved": "ذخیره‌شده",
+    "pasteTheToken": "توکن را بچسبان",
+    "playersGetMissingMapsSounds": "بازیکنان نقشه‌ها، صداها و مدل‌هایی را که ندارند به جای دانلود کند از بازی، در چند ثانیه از اینجا می‌گیرند. آدرس دانلود سرور را برایت تنظیم می‌کند",
+    "playersGetMissingMapsSounds2": "بازیکنان نقشه‌ها، صداها و مدل‌هایی را که ندارند به جای دانلود کند از بازی، در چند ثانیه می‌گیرند. اول در بالا یک آدرس وارد کن",
+    "sitesThatMayShowIt": "سایت‌هایی که می‌توانند نشانش دهند (اختیاری)",
+    "yourSitesAddressBrowsersOnly": "آدرس سایتت. مرورگرها فقط به این سایت‌ها اجازه می‌دهند وضعیت زندهٔ سرور را بخوانند. هر خط یکی.",
+    "enterAnAddressAboveFirst": "اول در بالا یک آدرس وارد کن",
+    "sitesThatMayShowIt2": "سایت‌هایی که می‌توانند نشانش دهند",
+    "onlyForShowingTheServers": "فقط برای نمایش اسم، نقشه و بازیکنان سرور روی سایت خودت. اگر سایت نداری خالی بگذار.",
+    "visitCounterCountsEachVisit": "شمارندهٔ بازدید<span>هر بازدید از سایتت را می‌شمارد. هیچ آدرسی نگه نمی‌دارد و کوکی نمی‌گذارد. به یک سایت در بالا نیاز دارد</span>",
+    "visitCounter": "شمارندهٔ بازدید",
+    "savedTokensAndLinksShow": "توکن‌ها و لینک‌های ذخیره‌شده روی کامپیوتری نشان داده می‌شوند که Loner-Strike رویش اجرا می‌شود. اینجا می‌توانی جایگزینشان کنی.",
+    "saveAndUpdate": "ذخیره و به‌روزرسانی",
+    "install": "نصب",
+    "updatingTheService": "در حال به‌روزرسانی سرویس…",
+    "settingUpTheService": "در حال راه‌اندازی سرویس…",
+    "unsavedChanges": "تغییرات ذخیره‌نشده",
+    "settingUpInstalls": "راه‌اندازی بار اول ممکن است یکی دو دقیقه طول بکشد، چون {{name}} را نصب می‌کند.",
+    "playingOn": "{{name}}، {{players}} از {{max_players}} در حال بازی روی {{map}}",
+    "playingOnBots_one": "{{name}}، {{players}} از {{max_players}} در حال بازی روی {{map}} ({{count}} بات)",
+    "playingOnBots_other": "{{name}}، {{players}} از {{max_players}} در حال بازی روی {{map}} ({{count}} بات)",
+    "yourAddress": "آدرس تو",
+    "running": "در حال اجرا",
+    "off": "خاموش",
+    "turningOffBusy": "در حال خاموش کردن…",
+    "settingUpInstallsService": "راه‌اندازی بار اول ممکن است یکی دو دقیقه طول بکشد، چون سرویس را نصب می‌کند.",
+    "dnsRecordAt": "برای {{domain}} یک رکورد DNS اضافه کن: نوع A، که به {{ip}} اشاره کند. با Cloudflare از ابر خاکستری (DNS only) استفاده کن، یا ابر نارنجی با حالت SSL/TLS روی Full.",
+    "dnsRecordAtServer": "برای {{domain}} یک رکورد DNS اضافه کن: نوع A، که به آدرس IP سرور اشاره کند. با Cloudflare از ابر خاکستری (DNS only) استفاده کن، یا ابر نارنجی با حالت SSL/TLS روی Full.",
+    "pasteStatusAndCounter": "آدرس صفحهٔ وضعیت را جایی که سایتت می‌خواهد بچسبان. آدرس شمارنده جایی می‌رود که شمارندهٔ بازدید می‌خواهد."
+  },
+  "hookField": {
+    "removedWhenYouSave": "موقع ذخیره حذف می‌شود",
+    "saved": "ذخیره‌شده",
+    "webhookUrlFor": "آدرس وب‌هوک {{what}}",
+    "keep": "نگه داشتن",
+    "remove": "حذف"
+  },
+  "secretInput": {
+    "hide": "پنهان کردن",
+    "show": "نمایش"
+  },
+  "portNote": {
+    "portInUse": "پورت {{usualPort}} از قبل روی این ماشین استفاده می‌شود، پس این سرور از پورت {{port}} استفاده می‌کند. در Cloudflare از <code>http://localhost:{{port}}</code> استفاده کن."
+  },
+  "pagesPreviews": {
+    "addCloudflarePagesPreviews": "افزودن پیش‌نمایش‌های Cloudflare Pages",
+    "pagesProjectName": "نام پروژهٔ Pages",
+    "add": "افزودن",
+    "cancel": "لغو"
+  },
+  "health": {
+    "sharedControl": "کنترل مشترک",
+    "fastDownloads": "دانلود سریع",
+    "discordLiveMessage": "پیام زندهٔ Discord",
+    "discordPosts": "پست‌های Discord",
+    "checkingTheRestFromOutside": "در حال بررسی بقیه از بیرون…",
+    "working": "کار می‌کند",
+    "notWorking": "کار نمی‌کند: {{why}}",
+    "checkAgain": "بررسی دوباره",
+    "checking": "در حال بررسی…"
+  },
+  "copyRow": {
+    "copied": "کپی شد",
+    "couldntCopySelectTheText": "کپی نشد. به جایش متن را انتخاب کن.",
+    "copy": "کپی"
+  },
+  "hookHelp": {
+    "keptOnThisComputerAnd": "روی این کامپیوتر و روی سرور نگه داشته می‌شود و فقط مدیرانشان می‌توانند بخوانندش. بعد از ذخیره دیگر نشان داده نمی‌شود."
+  },
+  "title": {
+    "websiteDownloadsDiscord": "سایت، دانلودها و Discord"
+  },
+  "secretShow": {
+    "token": "نمایش توکن تونل",
+    "live": "نمایش پیام وضعیت زنده",
+    "busy": "نمایش «وقتی آدم‌ها می‌آیند»"
+  },
+  "secretHide": {
+    "token": "پنهان کردن توکن تونل",
+    "live": "پنهان کردن پیام وضعیت زنده",
+    "busy": "پنهان کردن «وقتی آدم‌ها می‌آیند»"
+  }
+}

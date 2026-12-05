@@ -1844,6 +1844,17 @@
       "theEBotWaypointFile": "Soubor waypointů E-Bot je useknutý nebo poškozený.",
       "theWaypointFileIsCut": "Soubor waypointů je useknutý.",
       "theYapbGraphIsDamaged": "Graf YaPB je poškozený nebo z verze, kterou Loner-Strike neumí přečíst."
+    },
+    "clip": {
+      "badRange": "Vyber část dlouhou od 1 sekundy do minuty.",
+      "closeTheGame": "Nejdřív zavři hru: klip nahrává hra, která přehrává demo.",
+      "gameDidntStart": "Hra se nespustila. Spusť ji jednou ze Steamu (možná chce aktualizaci) a zkus to znovu.",
+      "gone": "Tenhle klip už neexistuje.",
+      "noFfmpeg": "ffmpeg tu není, takže klipy nejdou vytvářet. Nainstaluj aplikaci znovu.",
+      "noRoom": "Na disku hry není místo pro snímky klipu (chvíli potřebuje asi {{gb}} GB volného místa).",
+      "nothingRecorded": "Hra se zavřela bez nahrání klipu. Pusť si demo jednou, ať ověříš, že se přehrává, a zkus to znovu.",
+      "oneAtATime": "Jeden klip se už vytváří. Počkej na něj, nebo ho zastav.",
+      "tookTooLong": "Hře trvalo přehrání dema příliš dlouho, tak byla zavřena."
     }
   },
   "voice": {

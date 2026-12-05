@@ -303,7 +303,7 @@ export function GetMore({ onInstalled: onInstalledProp, server, only, title = tr
                   {job && <span className="badge busy" role="status">{jobText(job)}</span>}
                   {!job && busy(key(`details:${m.id}`)) && <span className="badge busy" role="status"><span className="spinner" aria-hidden="true" />{tr("getMore:opening")}</span>}
                 </div>
-                <span className="map-label">{m.name}</span>
+                <span className="map-label"><bdi>{m.name}</bdi></span>
                 <span className="map-sub">{m.author} · ♥ {m.likes}</span>
               </button>
               {m.audio && (

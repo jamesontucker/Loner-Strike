@@ -3,8 +3,10 @@
 // language runs longer (German, Russian), and fonts missing accented letters. Placeholders
 // ({{name}}) and markup (<b>...</b>) are kept as they are.
 export const PSEUDO = "en-XA";
-/** The right-to-left pseudo-locale: the page in RTL with English shown mirrored (each run
- *  of text between right-to-left override marks), to check RTL layout without a translation. */
+/** The right-to-left pseudo-locale: the page in RTL with English letters swapped for Arabic
+ *  ones, to check RTL layout without a translation. Real right-to-left letters (not English
+ *  between override marks) so the text mixes with numbers, map names and addresses the way an
+ *  Arabic, Persian or Hebrew translation does, and the Arabic fonts get used. */
 export const PSEUDO_RTL = "en-XB";
 export const isPseudo = (lang: string) => lang === PSEUDO || lang === PSEUDO_RTL;
 
@@ -34,9 +36,16 @@ export function pseudo(s: string): string {
   return `[${out}${PAD.repeat(Math.ceil(pad / PAD.length)).slice(0, pad)}]`;
 }
 
+// a letter for each English one (by sound where there is one); the result is gibberish that
+// joins and runs right to left like Arabic
+const ARABIC: Record<string, string> = {
+  a: "ا", b: "ب", c: "ك", d: "د", e: "ي", f: "ف", g: "غ", h: "ه", i: "ی", j: "ج", k: "ک", l: "ل", m: "م",
+  n: "ن", o: "و", p: "پ", q: "ق", r: "ر", s: "س", t: "ت", u: "ؤ", v: "ڤ", w: "ۆ", x: "خ", y: "ي", z: "ز",
+};
+
 export function pseudoRtl(s: string): string {
   return s
     .split(/(\{\{[^}]*\}\}|<\/?\w+\s*\/?>|&\w+;)/)
-    .map((part) => (/^(\{\{|<|&)/.test(part) || !part.trim() ? part : `\u202e${part}\u202c`))
+    .map((part) => (/^(\{\{|<|&)/.test(part) ? part : [...part].map((ch) => ARABIC[ch.toLowerCase()] ?? ch).join("")))
     .join("");
 }

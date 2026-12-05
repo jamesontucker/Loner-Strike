@@ -1,0 +1,20 @@
+{
+  "anglesWatched": "זוויות תצפית",
+  "sees": "רואה",
+  "corners": "פינות",
+  "areas_one": "אזור אחד",
+  "areas_two": "{{count}} אזורים",
+  "areas_other": "{{count}} אזורים",
+  "hp": "{{name}} · {{hp}} hp",
+  "likeGameLightColors": "כמו במשחק: התאורה, הצבעים, השמיים, המים והחלקים השקופים כמו ש־Counter-Strike מצייר אותם, עם הגדרות הבהירות והגאמה של המשחק שלך. בהיר: אותו דבר, מוגבר, כדי להסתכל לפינות חשוכות.",
+  "look": "מראה",
+  "openAround": "פתוח מסביב",
+  "reading": "קריאת {{map}}…",
+  "preparedNewerLonerStrike": "זה הוכן בגרסה חדשה יותר של Loner-Strike. כדי לצפות בזה, צריך לעדכן את האפליקציה.",
+  "unitsAverage": "{{round}} יחידות בממוצע",
+  "damagedMap": "לא ניתן לקרוא את נתוני ה־3D של המפה. ייתכן שקובץ המפה פגום.",
+  "navArea": "אזור nav {{id}}",
+  "navAreaPlace": "אזור nav {{id}} · {{place}}",
+  "lookGame": "כמו במשחק",
+  "lookBright": "בהיר"
+}

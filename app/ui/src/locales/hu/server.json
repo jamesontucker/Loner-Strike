@@ -1788,6 +1788,17 @@
       "theEBotWaypointFile": "Az E-Bot waypointfájl csonka vagy sérült.",
       "theWaypointFileIsCut": "A waypointfájl csonka.",
       "theYapbGraphIsDamaged": "A YaPB gráf sérült, vagy olyan verzióból való, amit ez nem olvas."
+    },
+    "clip": {
+      "badRange": "Válassz 1 másodperc és egy perc közötti részt.",
+      "closeTheGame": "Előbb zárd be a játékot: a klipet a demót lejátszó játék veszi fel.",
+      "gameDidntStart": "A játék nem indult el. Indítsd el egyszer Steamből (lehet, hogy frissíteni akar), aztán próbáld újra.",
+      "gone": "Ez a klip már nincs meg.",
+      "noFfmpeg": "Az ffmpeg nincs itt, így nem lehet klipet készíteni. Telepítsd újra az appot.",
+      "noRoom": "Nincs hely a klip képeinek a játék meghajtóján (egy ideig kb. {{gb}} GB szabad hely kell).",
+      "nothingRecorded": "A játék felvétel nélkül bezárult. Nézd meg egyszer a demót, hogy lejátszódik-e, aztán próbáld újra.",
+      "oneAtATime": "Már készül egy klip. Várd meg, vagy állítsd le.",
+      "tookTooLong": "A játék túl sokáig játszotta le a demót, ezért be lett zárva."
     }
   },
   "voice": {

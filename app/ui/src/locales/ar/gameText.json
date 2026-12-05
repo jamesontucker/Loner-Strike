@@ -1,0 +1,126 @@
+{
+  "modes": {
+    "classic": "تفكيك القنبلة وإنقاذ الرهائن",
+    "csdm": "فرق، ظهور فوري، اختر أسلحتك",
+    "csdm_ffa": "كلٌّ لنفسه، ظهور فوري",
+    "gungame": "اقتل لتتقدم عبر الأسلحة",
+    "gungame_team": "الفرق تتشارك المستوى",
+    "gungame_solo": "فريقان، وكل لاعب يتقدم وحده",
+    "zombie": "انجُ من العدوى",
+    "match": "سكريمات: /ready، جولة سكاكين، MR15، تبديل في نهاية الشوط",
+    "knife": "سكاكين فقط",
+    "pistols": "بلا أسلحة أساسية",
+    "deagle": "ديغل مجاني عند كل ظهور",
+    "awp": "AWP مجاني عند كل ظهور",
+    "scoutz": "سكاوت، جاذبية منخفضة، تحكم في الهواء",
+    "grenadewar": "قنابل HE فقط: واحدة جديدة بعد كل رمية",
+    "surf": "تحكم في الهواء، أسلحة مجانية، جولات طويلة",
+    "war3": "أعراق ومهارات وأغراض وقدرات قصوى؛ الـ XP محفوظ",
+    "hns": "T يختبئون، وCT يبحثون بالسكاكين",
+    "paintball": "إصابة واحدة وتخرج، وتعود عندما يخرج قاتلك",
+    "kreedz": "تسلّق فردي: مؤقت، نقاط حفظ، أفضل 15",
+    "deathrun": "لاعب يفعّل الفخاخ، والبقية يركضون في المسار",
+    "jailbreak": "سجناء وحراس: أوامر آمر السجن، متمردون، طلبات أخيرة",
+    "fun": "خرائط مرح: أزرار الخريطة وبواباتها وساحاتها وأسلحتها",
+    "basebuilder": "ابنِ قاعدة، وانجُ من الزومبي",
+    "soccerjam": "كرة قدم بالسكاكين: اركل الكرة في مرمى الخصم",
+    "zp5": "Sniper وAssassin وNemesis وSurvivor وغيرها",
+    "ze": "البشر يركضون نحو المخرج، والزومبي يطاردونهم",
+    "race": "خرائط الكارت والسباق: إلى خط النهاية أو لفّات، وترتيب الوصول على الـ HUD",
+    "shero": "ارفع مستواك واختر أبطالًا خارقين؛ الـ XP محفوظ",
+    "laststand": "دافع عن القاعدة ضد موجات المخلوقات",
+    "br": "اجمع الغنائم، واصمد أمام المنطقة التي تضيق، وكن آخر الصامدين",
+    "br_duo": "Battle Royale بالأزواج: إذا سقطت، يُنهضك شريكك",
+    "br_squads": "Battle Royale بفرق من أربعة: تشكّلوا في اللوبي"
+  },
+  "modeNames": {
+    "classic": "كلاسيكي",
+    "csdm": "Deathmatch",
+    "csdm_ffa": "الكل ضد الكل",
+    "gungame": "Gun Game",
+    "gungame_team": "Gun Game (فرق)",
+    "gungame_solo": "Gun Game (فردي)",
+    "zombie": "Zombie Plague",
+    "match": "مباراة (5 ضد 5)",
+    "knife": "ساحة السكاكين",
+    "pistols": "مسدسات فقط",
+    "deagle": "ديغل فقط",
+    "awp": "AWP فقط",
+    "scoutz": "Scoutz & Knivez",
+    "grenadewar": "حرب القنابل",
+    "surf": "Surf",
+    "war3": "Warcraft 3",
+    "hns": "الغميضة",
+    "paintball": "Paintball",
+    "kreedz": "Kreedz (تسلّق)",
+    "deathrun": "Deathrun",
+    "jailbreak": "Jailbreak",
+    "fun": "مرح",
+    "basebuilder": "Base Builder",
+    "soccerjam": "SoccerJam",
+    "zp5": "Zombie Plague Advanced",
+    "ze": "Zombie Escape",
+    "race": "سباق",
+    "shero": "SuperHero",
+    "laststand": "الصمود الأخير",
+    "br": "Battle Royale",
+    "br_duo": "Battle Royale: ثنائيات",
+    "br_squads": "Battle Royale: فرق رباعية"
+  },
+  "addons": {
+    "hook": {
+      "name": "الخطّاف",
+      "desc": "اربط مفتاحًا بـ +hook"
+    },
+    "quakesounds": {
+      "name": "أصوات Quake",
+      "desc": "First blood، multi kill..."
+    },
+    "gore": {
+      "name": "Ultimate gore",
+      "desc": "دماء وأشلاء وتناثر"
+    },
+    "dice": {
+      "name": "ارمِ النرد",
+      "desc": "اكتب /rtd لميزة أو لعنة عشوائية"
+    },
+    "parachute": {
+      "name": "المظلة",
+      "desc": "اضغط القفز مطولًا أثناء السقوط"
+    },
+    "roundmusic": {
+      "name": "موسيقى نهاية الجولة",
+      "desc": "موسيقى الفوز، ضع ملفات mp3 في sound/roundsound"
+    }
+  },
+  "presets": {
+    "competitive": {
+      "name": "تنافسي 5 ضد 5",
+      "desc": "بوتات خبيرة، $800 في البداية، جولات قصيرة"
+    },
+    "arcade": {
+      "name": "فوضى الأركيد",
+      "desc": "Deathmatch، ليزر، أرقام الضرر، باني هوب"
+    },
+    "sniperduel": {
+      "name": "مبارزة قنّاصة",
+      "desc": "AWP، هيدشوت فقط، ثلاثة بوتات خبيرة"
+    },
+    "moonknife": {
+      "name": "قتال سكاكين على القمر",
+      "desc": "سكاكين، جاذبية scoutzknivez، باني هوب"
+    },
+    "zombienight": {
+      "name": "ليلة الزومبي",
+      "desc": "Zombie Plague في الظلام، خادم ممتلئ"
+    },
+    "surf": {
+      "name": "جلسة Surf",
+      "desc": "surf_ski_2 مع تحكم في الهواء وأسلحة مجانية"
+    },
+    "practice": {
+      "name": "تدريب هادئ",
+      "desc": "بوتات سهلة، $16000، ذخيرة بلا حدود"
+    }
+  }
+}

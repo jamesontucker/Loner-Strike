@@ -5,7 +5,7 @@
 Key facts:
 
 - Price: free. Optional "name your price" payment on the website; the download is the same either way.
-- Games: Counter-Strike 1.6 and Condition Zero, Steam versions only. Non-Steam copies are not supported.
+- Games: Counter-Strike 1.6 and Condition Zero (bring your own game).
 - Platforms: Windows. Mac through CrossOver (the Mac version of Counter-Strike can't run mods). With Parallels, use the Windows version inside the virtual machine. Linux and the Steam Deck (beta): AppImage, .deb or .rpm, with Steam's native Counter-Strike or Proton.
 - Safe to remove: every file it changes is backed up; removing a mode, or all of Loner-Strike, puts the game back as it was.
 - Friends don't need the app: anyone with the game joins like any other server.

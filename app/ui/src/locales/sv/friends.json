@@ -171,7 +171,7 @@
     "saving": "Sparar…"
   },
   "vps": {
-    "note": "{{name}} körs på {{host}}, så kompisarna ansluter direkt till den. De behöver Counter-Strike på Steam.",
+    "note": "{{name}} körs på {{host}}, så kompisarna ansluter direkt till den. De behöver sin egen kopia av Counter-Strike.",
     "canJoin": "Kompisarna kan ansluta nu",
     "startServer": "Starta servern så kan kompisarna ansluta",
     "copyAddress": "Kopiera adress",
@@ -179,8 +179,8 @@
   },
   "sendThis": "Skicka det här till dina kompisar",
   "copyMessage": "Kopiera meddelandet",
-  "note": "De behöver Counter-Strike på Steam. Välj hur de ansluter.",
-  "noteServer": "Kompisarna ansluter till {{name}}. De behöver Counter-Strike på Steam. Välj hur de ansluter.",
+  "note": "De behöver sin egen kopia av Counter-Strike. Välj hur de ansluter.",
+  "noteServer": "Kompisarna ansluter till {{name}}. De behöver sin egen kopia av Counter-Strike. Välj hur de ansluter.",
   "lanOnly": "Den här servern släpper bara in folk på ditt nätverk. Vill du använda det här väljer du ”Alla med adressen” eller ”Listad på Steam” under ”Vem som får ansluta” och sparar.",
   "how": "Hur kompisar ansluter",
   "cantGetIn": "Kommer kompisarna inte in? <link>Vad du ska kontrollera</link>.",

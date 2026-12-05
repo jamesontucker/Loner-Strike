@@ -1,0 +1,18 @@
+{
+  "anglesWatched": "มุมที่เฝ้า",
+  "sees": "มองเห็น",
+  "corners": "มุม",
+  "areas_other": "{{count}} พื้นที่",
+  "hp": "{{name}} · {{hp}} HP",
+  "likeGameLightColors": "เหมือนในเกม: แสง สี ท้องฟ้า น้ำ และส่วนโปร่งใส แบบที่ Counter-Strike วาด ตามค่าความสว่างและแกมมาในเกมของคุณ “สว่าง”: แบบเดียวกันแต่สว่างขึ้น ไว้ส่องมุมมืด",
+  "look": "การแสดงผล",
+  "openAround": "ความโล่งรอบๆ",
+  "reading": "กำลังอ่านแมพ {{map}}…",
+  "preparedNewerLonerStrike": "ข้อมูลนี้ทำด้วย Loner-Strike เวอร์ชันใหม่กว่า อัปเดตแอปเพื่อดู",
+  "unitsAverage": "เฉลี่ย {{round}} หน่วย",
+  "damagedMap": "อ่านข้อมูล 3D ของแมพนี้ไม่ได้ ไฟล์แมพอาจเสียหาย",
+  "navArea": "พื้นที่ nav {{id}}",
+  "navAreaPlace": "พื้นที่ nav {{id}} · {{place}}",
+  "lookGame": "เหมือนในเกม",
+  "lookBright": "สว่าง"
+}

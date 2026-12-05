@@ -629,7 +629,7 @@ export function PlayerHistory() {
               <li key={pl.id}>
                 <div className="person">
                   <span className="person-name">
-                    {pl.name}
+                    <bdi>{pl.name}</bdi>
                     {pl.online && <i className="role-badge online">{tr("admins:playerHistory.playingNow")}</i>}
                     {listed && <i className={`role-badge ${listed.role}`}>{roleName(listed.role)}</i>}
                     {banned && <i className="role-badge banned">{tr("admins:playerHistory.banned")}</i>}

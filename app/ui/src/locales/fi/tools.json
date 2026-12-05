@@ -130,6 +130,10 @@
     "community": {
       "label": "Yhteisö",
       "blurb": "Löydä Loner-Strikella tehtyjä karttoja, tiloja ja muuta ja kokeile niitä yhdellä napsautuksella; julkaise omasi."
+    },
+    "balance": {
+      "label": "Pelitilan tasapaino",
+      "blurb": "Botit pelaavat pelitilaa useita kertoja jokaisella tasolla; katso, kumpi puoli voittaa useammin ja kuinka paljon."
     }
   },
   "replaysComeMapSimulator": "Uusinnat tulevat Karttasimulaattorista: botit pelaavat kartan ja sinä katsot, minne ne menivät.",

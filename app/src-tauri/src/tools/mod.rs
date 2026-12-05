@@ -24,6 +24,7 @@ mod devserve;
 pub mod shot;
 pub mod overview;
 pub mod demos;
+pub mod clip; // 1.1.1: Demo to clip (the game records, ffmpeg encodes)
 pub mod plugins;
 pub mod compile;
 pub mod buildlog; // 1.0.1: the last compile and playtest logs of each map, and what bots know of it
@@ -327,6 +328,7 @@ pub fn local_routes() -> Router<Shared> {
         .merge(shot::routes())
         .merge(overview::routes())
         .merge(demos::routes())
+        .merge(clip::routes())
         .merge(plugins::routes())
         .merge(compile::routes())
         .merge(community::routes())

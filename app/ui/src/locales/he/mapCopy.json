@@ -1,0 +1,79 @@
+{
+  "post": {
+    "couldntReachTheApp": "אין חיבור לאפליקציה."
+  },
+  "useCopy": {
+    "lostTrackOfTheCopy": "המעקב אחרי ההעתקה אבד. כדאי לבדוק במפות של השרת מה הגיע.",
+    "copied": "הועתק.",
+    "couldntCopyThoseMaps": "לא ניתן להעתיק את המפות האלה.",
+    "stopping": "עצירה…"
+  },
+  "copyProgress": {
+    "copyingMaps": "העתקת מפות…",
+    "stop": "עצירה",
+    "mapsAlreadyCopiedStayOn": "מפות שכבר הועתקו נשארות בשרת."
+  },
+  "copyToServers": {
+    "copyToAServer": "העתקת {{map}} לשרת",
+    "theMapGoesWithWhat": "המפה עוברת עם מה שהיא צריכה (טקסטורות, שמיים, מודלים, סאונדים, הקובץ של הבוטים). קבצים שכבר יש בשרת נשארים כמו שהם.",
+    "lookingAtYourServers": "בדיקת השרתים שלך…",
+    "youHaveNoServersThat": "עוד אין לך שרתים מוכנים.",
+    "servers": "שרתים",
+    "hasIt": "יש בו",
+    "notInYourGame": "לא במשחק שלך",
+    "conditionZero": "Condition Zero",
+    "cs16": "CS 1.6",
+    "isAConditionZeroMap": "המפה {{map}} היא מפה של Condition Zero. בדרך כלל היא עובדת ב־CS 1.6, אבל כדאי לבדוק שהיא נטענת.",
+    "copy": "העתקה",
+    "close": "סגירה",
+    "copyToServers_one": "העתקה לשרת אחד",
+    "copyToServers_two": "העתקה ל־{{count}} שרתים",
+    "copyToServers_other": "העתקה ל־{{count}} שרתים"
+  },
+  "copyFromGame": {
+    "copyingMapsTo": "העתקת מפות ל־{{name}}…",
+    "copyMapsFromYourGame": "העתקת מפות מהמשחק שלך",
+    "mapsInYourGameThat": "מפות במשחק שלך שעוד אין ב־{{name}}. כל אחת עוברת עם מה שהיא צריכה; קבצים שכבר יש בשרת נשארים כמו שהם.",
+    "lookingAtYourMaps": "בדיקת המפות שלך…",
+    "hasEveryMapYourGame": "ב־{{name}} יש כל מפה שיש במשחק שלך.",
+    "searchYourMaps": "חיפוש במפות שלך",
+    "searchMaps": "חיפוש מפות",
+    "mapType": "סוג מפה",
+    "selectAll": "בחירת הכול",
+    "clear": "ניקוי",
+    "noMapsPickedYet": "עוד לא נבחרו מפות",
+    "yourMaps": "המפות שלך",
+    "conditionZero": "Condition Zero · ",
+    "noMapsMatch": "אין מפות מתאימות.",
+    "conditionZeroMapsUsuallyWork": "מפות של Condition Zero בדרך כלל עובדות ב־CS 1.6, אבל כדאי לבדוק שהן נטענות.",
+    "copy": "העתקה",
+    "copying": "העתקה…",
+    "close": "סגירה",
+    "pickedSize_one": "מפה אחת, {{size}}",
+    "pickedSize_two": "{{count}} מפות, {{size}}",
+    "pickedSize_other": "{{count}} מפות, {{size}}",
+    "copyMaps_one": "העתקת מפה אחת",
+    "copyMaps_two": "העתקת {{count}} מפות",
+    "copyMaps_other": "העתקת {{count}} מפות"
+  },
+  "copyNote": {
+    "playersDownloadEachMapThe": "שחקנים מורידים כל מפה בפעם הראשונה שמשחקים בה. אוספים גדולים יורדים לאט, אלא אם יש לשרת הורדות מהירות (\"סבב ותוספות > הורדות מהירות\")."
+  },
+  "cats": {
+    "recentlyPlayed": "שיחקת לאחרונה",
+    "bombDefusal": "נטרול פצצה",
+    "hostageRescue": "חילוץ בני ערובה",
+    "jailbreak": "Jailbreak",
+    "zombie": "זומבים",
+    "racing": "מרוצים",
+    "arenaFun": "זירות וכיף",
+    "all": "הכול",
+    "favorites": "מועדפים",
+    "objectives": "משימות",
+    "surf": "Surf",
+    "other": "אחר"
+  },
+  "busy": {
+    "copyingMap": "העתקת {{map}}…"
+  }
+}

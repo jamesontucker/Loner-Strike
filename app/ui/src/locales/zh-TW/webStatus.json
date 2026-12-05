@@ -1,0 +1,139 @@
+{
+  "post": {
+    "couldntReachTheApp": "無法連線到 App。"
+  },
+  "webStatus": {
+    "theServiceMovedToPort": "服務已移到連接埠 {{port}}。請在 Cloudflare 把主機名稱指向 http://localhost:{{port}}。",
+    "theServiceIsUpdated": "服務已更新",
+    "theServiceIsSetUp": "服務已設定好。HTTPS 憑證可能要等一分鐘。",
+    "theServiceIsSetUp2": "服務已設定好",
+    "updatingTheServiceOn": "正在更新 {{name}} 上的服務…",
+    "settingUpTheServiceOn": "正在 {{name}} 上設定服務…",
+    "turnOffTheServiceFast": "要關閉服務嗎？快速下載、Discord 訊息和幫手的共享控制也會跟著停止運作。",
+    "turnItOff": "關閉",
+    "theServiceIsOffYour": "服務已關閉。你的其他變更還沒儲存。",
+    "theServiceIsOff": "服務已關閉",
+    "turningOffTheServiceOn": "正在關閉 {{name}} 上的服務…",
+    "settingUp": "設定中",
+    "turningOff": "關閉中",
+    "notAnswering": "沒有回應",
+    "aSmallServiceOnThe": "伺服器上的一個小型服務。單獨使用時，它會把誰在玩發到 Discord。如果有你擁有的網域上的網址，它還能提供玩家快速下載、讓幫手在你電腦關機時使用共享控制，並把伺服器名稱、地圖和玩家告訴你的網站。",
+    "cantReachTheAppShowing": "連不到 App。顯示的是它最後回報的狀態。",
+    "service": "服務",
+    "itsOffFillInThe": "目前關閉。填好設定後按「安裝」。",
+    "runningOnTheServerIt": "在伺服器上執行中，負責傳送 Discord 訊息。加入網址就能使用快速下載、幫手的共享控制和你的網站。",
+    "game": "遊戲",
+    "thePageWorksTheGame": "頁面正常運作。遊戲伺服器目前沒有回應它，所以你的網站會顯示為離線。",
+    "statusPageAddress": "狀態頁面網址",
+    "visitCounterAddress": "瀏覽計數器網址",
+    "fastDownloads": "快速下載",
+    "pasteTheStatusPageAddress": "把狀態頁面網址貼到你網站要求填寫的地方。",
+    "checkedFromThisComputerEvery": "每 15 秒從這台電腦檢查一次。",
+    "turnOff": "關閉",
+    "settings": "設定",
+    "discord": "Discord",
+    "keepsAMessageInA": "在頻道裡維持一則即時更新誰在玩的訊息，並在有人上線來玩時發文，最多每小時一次。不需要網址也能用。{{hookHowto}}",
+    "setAPublicAddressFor": "請先在<TabLink>誰能加入</TabLink>為伺服器設定公開位址，訊息才能說明如何加入。",
+    "liveStatusMessage": "即時狀態訊息",
+    "theChannelForTheLive": "放即時訊息的頻道",
+    "whenPeopleComeOn": "有人上線時",
+    "theChannelPeopleChatIn": "大家聊天的頻道",
+    "address": "網址",
+    "aNameOnADomain": "你擁有的網域上的名稱，和玩家連線用的分開。如果只要 Discord 訊息，就留空。",
+    "neededForFastDownloadsShared": "快速下載、幫手的共享控制和你的網站需要它。Discord 不需要。",
+    "howItsReached": "連線方式",
+    "itsOwnHttpsCaddy": "自己的 HTTPS（Caddy）",
+    "cloudflareTunnel": "Cloudflare Tunnel",
+    "cloudflareCarriesTheAddressTo": "Cloudflare 會透過通道把網址帶到伺服器，所以不用開任何連接埠。",
+    "theServerAnswersOnIts": "伺服器自己回應，使用免費的 HTTPS 憑證。會開啟 TCP 連接埠 80 和 443。",
+    "theAppOpensTcp80": "App 會在主機上開啟 TCP 80 和 443。如果你的服務商有自己的防火牆（例如 Hetzner 的 Cloud Firewall），也請在那裡允許 TCP 80 和 443。名稱指向伺服器後，Caddy 會自己取得憑證。",
+    "usingTheCloudflareTunnelAlready": "使用這台主機上已有的 Cloudflare Tunnel。",
+    "inCloudflareTheTunnelsPublic": "在 Cloudflare 中，通道的 public hostname {{domain}} 應該指向 <code>{{service}}</code>。",
+    "theresACloudflareTunnelOn": "這台主機上有 Cloudflare Tunnel，但沒有在執行。請透過 SSH 用 sudo systemctl start cloudflared 重新啟動，或在下方貼上權杖建立新的。",
+    "inCloudflareOpenZeroTrust": "在 Cloudflare 開啟 Zero Trust，再到 Networks、Tunnels，建立一個 Cloudflared 類型的通道。",
+    "addAPublicHostnameWith": "新增一個 public hostname：{{domain}}，服務為 <code>{{service}}</code>。",
+    "onTheInstallConnectorPage": "在 Install connector 頁面複製權杖（cloudflared service install 後面那串長文字），貼到這裡。",
+    "tunnelToken": "通道權杖",
+    "keptOnThisComputerAnd": "保存在這台電腦和伺服器上，只有它們的管理員能讀取。儲存後不會再顯示。",
+    "saved": "已儲存",
+    "pasteTheToken": "貼上權杖",
+    "playersGetMissingMapsSounds": "玩家可以在幾秒內從這裡取得缺少的地圖、音效和模型，不用從遊戲慢慢下載。會幫你設定伺服器的下載網址",
+    "playersGetMissingMapsSounds2": "玩家可以在幾秒內取得缺少的地圖、音效和模型，不用從遊戲慢慢下載。請先在上方輸入網址",
+    "sitesThatMayShowIt": "可以顯示它的網站（選填）",
+    "yourSitesAddressBrowsersOnly": "你網站的網址。瀏覽器只會讓這些網站讀取伺服器的即時狀態。每行一個。",
+    "enterAnAddressAboveFirst": "請先在上方輸入網址",
+    "sitesThatMayShowIt2": "可以顯示它的網站",
+    "onlyForShowingTheServers": "只用於在你自己的網站上顯示伺服器名稱、地圖和玩家。沒有網站就留空。",
+    "visitCounterCountsEachVisit": "瀏覽計數器<span>計算你網站的每次瀏覽。不保留位址也不設定 cookie。需要先在上方填網站</span>",
+    "visitCounter": "瀏覽計數器",
+    "savedTokensAndLinksShow": "已儲存的權杖和連結會顯示在執行 Loner-Strike 的電腦上。在這裡可以替換它們。",
+    "saveAndUpdate": "儲存並更新",
+    "install": "安裝",
+    "updatingTheService": "正在更新服務…",
+    "settingUpTheService": "正在設定服務…",
+    "unsavedChanges": "未儲存的變更",
+    "settingUpInstalls": "第一次設定可能要一兩分鐘，因為要安裝 {{name}}。",
+    "playingOn": "{{name}}，{{players}} / {{max_players}} 人在 {{map}} 上玩",
+    "playingOnBots_other": "{{name}}，{{players}} / {{max_players}} 人在 {{map}} 上玩（{{count}} 個機器人）",
+    "yourAddress": "你的網址",
+    "running": "執行中",
+    "off": "關閉",
+    "turningOffBusy": "關閉中…",
+    "settingUpInstallsService": "第一次設定可能要一兩分鐘，因為要安裝服務。",
+    "dnsRecordAt": "為 {{domain}} 新增一筆 DNS 記錄：類型 A，指向 {{ip}}。使用 Cloudflare 的話，用灰色雲朵（DNS only），或橘色雲朵並把 SSL/TLS 模式設為 Full。",
+    "dnsRecordAtServer": "為 {{domain}} 新增一筆 DNS 記錄：類型 A，指向伺服器的 IP 位址。使用 Cloudflare 的話，用灰色雲朵（DNS only），或橘色雲朵並把 SSL/TLS 模式設為 Full。",
+    "pasteStatusAndCounter": "把狀態頁面網址貼到你網站要求填寫的地方。計數器網址則貼到要求填瀏覽計數器的地方。"
+  },
+  "hookField": {
+    "removedWhenYouSave": "儲存時會移除",
+    "saved": "已儲存",
+    "webhookUrlFor": "{{what}}的 Webhook URL",
+    "keep": "保留",
+    "remove": "移除"
+  },
+  "secretInput": {
+    "hide": "隱藏",
+    "show": "顯示"
+  },
+  "portNote": {
+    "portInUse": "這台主機上的連接埠 {{usualPort}} 已被使用，所以這台伺服器使用連接埠 {{port}}。請在 Cloudflare 使用 <code>http://localhost:{{port}}</code>。"
+  },
+  "pagesPreviews": {
+    "addCloudflarePagesPreviews": "加入 Cloudflare Pages 預覽",
+    "pagesProjectName": "Pages 專案名稱",
+    "add": "加入",
+    "cancel": "取消"
+  },
+  "health": {
+    "sharedControl": "共享控制",
+    "fastDownloads": "快速下載",
+    "discordLiveMessage": "Discord 即時訊息",
+    "discordPosts": "Discord 發文",
+    "checkingTheRestFromOutside": "正在從外部檢查其他部分…",
+    "working": "運作中",
+    "notWorking": "無法運作：{{why}}",
+    "checkAgain": "再檢查一次",
+    "checking": "檢查中…"
+  },
+  "copyRow": {
+    "copied": "已複製",
+    "couldntCopySelectTheText": "無法複製，請選取文字。",
+    "copy": "複製"
+  },
+  "hookHelp": {
+    "keptOnThisComputerAnd": "保存在這台電腦和伺服器上，只有它們的管理員能讀取。儲存後不會再顯示。"
+  },
+  "title": {
+    "websiteDownloadsDiscord": "網站、下載與 Discord"
+  },
+  "secretShow": {
+    "token": "顯示通道權杖",
+    "live": "顯示即時狀態訊息",
+    "busy": "顯示「有人上線時」"
+  },
+  "secretHide": {
+    "token": "隱藏通道權杖",
+    "live": "隱藏即時狀態訊息",
+    "busy": "隱藏「有人上線時」"
+  }
+}

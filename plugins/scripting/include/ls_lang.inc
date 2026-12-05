@@ -29,8 +29,41 @@
 #include <amxmodx>
 #include <ls_modenames>
 
+/* Languages whose script the GoldSrc client can't draw in chat, menus or HUD text
+ * (docs/notes/I18N-SCRIPTS.md): Arabic and Persian come out reversed and unjoined, Hebrew
+ * reversed, Thai and Hindi need shaping the client doesn't do, Georgian and Armenian show
+ * boxes. Their players read the game in English while the app stays in their language:
+ * the app sends setinfo lang en for them, and for anyone who set it by hand the dictionary
+ * isn't loaded (ls_register_dictionaries), ls_lang_of reads English and gamemodes puts
+ * "en" in their lang (ls_fix_game_lang). Codes are AMX Mod X's (ar fa he hi th ka hy; iw is
+ * Hebrew's old code). A language taken off this list shows in game as soon as its
+ * loner_<code>.txt is there. */
+stock bool:ls_lang_no_game_text(const code[])
+{
+	static const NONE[][] = { "ar", "fa", "he", "iw", "hi", "th", "ka", "hy" }
+	for (new i = 0; i < sizeof NONE; i++)
+		if (equali(code, NONE[i]))
+			return true
+	return false
+}
+
+/* A person whose game language is one the client can't draw reads English: their server-side
+ * setinfo lang becomes "en" (AMX Mod X reads it each time it formats %L), so they don't get the
+ * server's amx_language instead. Call from client_putinserver and client_infochanged; setting
+ * it doesn't call client_infochanged again. */
+stock ls_fix_game_lang(id)
+{
+	if (is_user_bot(id) || is_user_hltv(id))
+		return
+	new code[8]
+	get_user_info(id, "lang", code, charsmax(code))
+	if (code[0] && ls_lang_no_game_text(code))
+		set_user_info(id, "lang", "en")
+}
+
 /* Registers every addons/amxmodx/data/lang/loner_*.txt (once per plugin; AMX Mod X keeps
- * one copy of the words however many plugins register the same file). */
+ * one copy of the words however many plugins register the same file), except the languages
+ * the game can't draw (their file is only the app's source for mode texts). */
 stock ls_register_dictionaries()
 {
 	new dir[128], file[64]
@@ -48,7 +81,12 @@ stock ls_register_dictionaries()
 	{
 		new n = strlen(file)
 		if (n > 10 && equali(file, "loner_", 6) && equali(file[n - 4], ".txt"))
-			register_dictionary(file)
+		{
+			new code[8]
+			copy(code, min(n - 10, charsmax(code)), file[6])
+			if (!ls_lang_no_game_text(code))
+				register_dictionary(file)
+		}
 	}
 	while (next_file(h, file, charsmax(file)))
 	close_dir(h)
@@ -261,7 +299,7 @@ stock ls_unkey(id, const text[], out[], len)
  *   client_print(id, print_center, "%L", id, ls_pkey(id, "CP_TURRET_OUT", n), n)
  * With LANG_PLAYER (everyone at once) the key is the same for all readers, so loop over the
  * players instead and pick it per person. */
-enum LsPlural { LS_ZERO, LS_ONE, LS_FEW, LS_MANY, LS_OTHER }
+enum LsPlural { LS_ZERO, LS_ONE, LS_TWO, LS_FEW, LS_MANY, LS_OTHER }
 
 /* The language code a person reads (AMX Mod X's rule: their setinfo lang while
  * amx_client_languages is 1 and that language is loaded, else amx_language); 0 or
@@ -272,6 +310,11 @@ stock ls_lang_of(id, out[], len)
 	if (id > 0 && id <= MaxClients && is_user_connected(id) && get_cvar_num("amx_client_languages"))
 	{
 		get_user_info(id, "lang", out, len)
+		if (out[0] && ls_lang_no_game_text(out))
+		{
+			copy(out, len, "en")
+			return
+		}
 		if (out[0] && !lang_exists(out))
 			out[0] = 0
 	}
@@ -288,8 +331,22 @@ stock LsPlural:ls_plural_form(const lang[], n)
 	if (n < 0)
 		n = -n
 	new m10 = n % 10, m100 = n % 100
-	if (equali(lang, "cn") || equali(lang, "jp") || equali(lang, "ko") || equali(lang, "vi") || equali(lang, "id") || equali(lang, "ms"))
+	if (equali(lang, "cn") || equali(lang, "tw") || equali(lang, "jp") || equali(lang, "ko") || equali(lang, "th") || equali(lang, "vi") || equali(lang, "id") || equali(lang, "ms"))
 		return LS_OTHER
+	if (equali(lang, "ar"))	// (CLDR: 0 zero, 1 one, 2 two, 3-10 few, 11-99 many, by the last two digits)
+	{
+		if (n == 0)
+			return LS_ZERO
+		if (n == 1)
+			return LS_ONE
+		if (n == 2)
+			return LS_TWO
+		if (m100 >= 3 && m100 <= 10)
+			return LS_FEW
+		return (m100 >= 11) ? LS_MANY : LS_OTHER
+	}
+	if (equali(lang, "he") || equali(lang, "iw"))	// (CLDR 42+: 1 one, 2 two, the rest other)
+		return n == 1 ? LS_ONE : (n == 2 ? LS_TWO : LS_OTHER)
 	if (equali(lang, "ru") || equali(lang, "ua") || equali(lang, "be"))
 	{
 		if (m10 == 1 && m100 != 11)
@@ -344,16 +401,16 @@ stock LsPlural:ls_plural_form(const lang[], n)
 	}
 	if (equali(lang, "tl"))	// Filipino: 1-3 and endings other than 4, 6, 9 are "one"
 		return (n <= 3 || (m10 != 4 && m10 != 6 && m10 != 9)) ? LS_ONE : LS_OTHER
-	if (equali(lang, "bp") || equali(lang, "fr"))
-		return n <= 1 ? LS_ONE : LS_OTHER	// (pt-BR and fr: 0 and 1 are "one")
-	return n == 1 ? LS_ONE : LS_OTHER	// en, de, es, tr, pt, it, nl, sv, fi, et, el (gr), hu, bg, kk (kz), az, uz, mn and the rest
+	if (equali(lang, "bp") || equali(lang, "fr") || equali(lang, "hy") || equali(lang, "hi") || equali(lang, "fa"))
+		return n <= 1 ? LS_ONE : LS_OTHER	// (pt-BR, fr, hy, hi, fa: 0 and 1 are "one")
+	return n == 1 ? LS_ONE : LS_OTHER	// en, de, es, tr, pt, it, nl, sv, fi, et, el (gr), hu, bg, kk (kz), az, uz, mn, ka and the rest
 }
 
-/* The key to use for a count: base + _ZERO/_ONE/_FEW/_MANY/_OTHER for the person's language,
+/* The key to use for a count: base + _ZERO/_ONE/_TWO/_FEW/_MANY/_OTHER for the person's language,
  * else base_OTHER, else the older base_1 (n == 1) / base_N. */
 stock ls_pkey(id, const base[], n)
 {
-	static const SUF[LsPlural][] = { "_ZERO", "_ONE", "_FEW", "_MANY", "_OTHER" }
+	static const SUF[LsPlural][] = { "_ZERO", "_ONE", "_TWO", "_FEW", "_MANY", "_OTHER" }
 	new key[48], lang[8], tmp[8]
 	ls_lang_of(id, lang, charsmax(lang))
 	new LsPlural:f = ls_plural_form(lang, n)

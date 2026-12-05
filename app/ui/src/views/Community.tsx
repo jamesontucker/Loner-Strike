@@ -378,7 +378,7 @@ function StatsTab({ d, setD }: { d: Data; setD: SetData }) {
                   <li key={key} className="cm-stat-item">
                     <button className="cm-stat" aria-expanded={open === key} onClick={() => setOpen(open === key ? null : key)}>
                       <span className="cm-pos">{p.pos}</span>
-                      <span className="cm-name" title={p.name}>{p.name}</span>
+                      <span className="cm-name" title={p.name}><bdi>{p.name}</bdi></span>
                       <span data-label={tr("moderation:statsTab.kills")}>{p.k}</span>
                       <span data-label={tr("moderation:statsTab.deaths")}>{p.d}</span>
                       <span data-label={tr("moderation:statsTab.kD")}>{fmtFixed(p.kd, 2)}</span>

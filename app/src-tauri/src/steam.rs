@@ -16,16 +16,92 @@ pub struct Install {
     pub dedicated: bool,
 }
 
+/// The first engine build of Valve's 2013 update (SDL2). Builds before it can't load Loner-Strike's mods (ReGameDLL, Metamod-P, AMX Mod X
+/// 1.10).
+pub const FIRST_2013_BUILD: u32 = 5971;
+/// Builds from here on are the Half-Life 25th anniversary update (9884, November 2023, and
+/// later). Before it: the 2020 build and older. Nothing came out between the two.
+pub const HL25_BUILD: u32 = 9000;
+
 /// A copy of the game from before Valve's 2013 update (an old retail or repacked one), which
-/// Loner-Strike's mods (ReGameDLL, Metamod-P, AMX Mod X 1.10) can't load on: its own game
-/// (hl.exe there) without the SDL2.dll that update added. Dedicated server folders aren't asked.
+/// Loner-Strike's mods (ReGameDLL, Metamod-P, AMX Mod X 1.10) can't load on. By its engine's
+/// build when that can be read, else by its own game (hl.exe there) without the SDL2.dll that
+/// update added. Dedicated server folders aren't asked.
 pub fn too_old(hl: &Path) -> bool {
-    // (a Linux copy has hl_linux, and SDL2 under its own name)
-    hl.join("hl.exe").is_file() && !hl.join("SDL2.dll").is_file() && !hl.join("hl_linux").is_file()
+    if !hl.join("hl.exe").is_file() && !hl.join("hl_linux").is_file() {
+        return false;
+    }
+    match engine_build(hl) {
+        Some(b) => b < FIRST_2013_BUILD,
+        // (a Linux copy has hl_linux, and SDL2 under its own name)
+        None => hl.join("hl.exe").is_file() && !hl.join("SDL2.dll").is_file() && !hl.join("hl_linux").is_file(),
+    }
 }
 
-pub const TOO_OLD: &str = "This copy of the game is older than Loner-Strike supports (from before Valve's 2013 update), so its mods can't load on it. Use the current Steam version of Counter-Strike 1.6 or Condition Zero.";
+pub const TOO_OLD: &str = "This copy of the game is older than Loner-Strike supports (from before Valve's 2013 update), so its mods can't load on it. Use an up-to-date copy of Counter-Strike 1.6 or Condition Zero.";
 
+/// Whether this copy is started through Steam: one in a Steam library
+/// (.../steamapps/common/Half-Life). Any other folder (chosen in Settings) is the player's own
+/// copy and is started as its own program (launch).
+pub fn via_steam(hl: &Path) -> bool {
+    hl.to_string_lossy().replace('\\', "/").to_lowercase().contains("/steamapps/common/")
+}
+
+/// The engine's build number ("BUILD 10210" in the game's console), worked out the way the
+/// engine does from the date it was compiled, which its library keeps as "Exe build: 19:06:31
+/// Oct  7 2024 (%i)". From hw.dll (else sw.dll) on Windows and under CrossOver, hw.so on Linux.
+/// None when it can't be read. Remembered per file (size and time).
+pub fn engine_build(hl: &Path) -> Option<u32> {
+    use std::collections::HashMap;
+    use std::sync::Mutex;
+    type Key = (PathBuf, u64, Option<std::time::SystemTime>);
+    static CACHE: Mutex<Option<HashMap<Key, Option<u32>>>> = Mutex::new(None);
+    let file = ["hw.dll", "sw.dll", "hw.so"].iter().map(|f| hl.join(f)).find(|p| p.is_file())?;
+    let meta = std::fs::metadata(&file).ok()?;
+    let key = (file.clone(), meta.len(), meta.modified().ok());
+    if let Some(b) = CACHE.lock().ok().and_then(|c| c.as_ref().and_then(|m| m.get(&key).copied())) {
+        return b;
+    }
+    // (an engine library is a few MB; anything far bigger isn't one)
+    let b = if meta.len() > 64 << 20 { None } else { std::fs::read(&file).ok().and_then(|bytes| build_in(&bytes)) };
+    if let Ok(mut c) = CACHE.lock() {
+        c.get_or_insert_with(HashMap::new).insert(key, b);
+    }
+    b
+}
+
+/// The build from an engine library's bytes: the date after "Exe build: <time> ".
+pub(crate) fn build_in(bytes: &[u8]) -> Option<u32> {
+    const TAG: &[u8] = b"Exe build: ";
+    let at = bytes.windows(TAG.len()).position(|w| w == TAG)? + TAG.len();
+    let rest = &bytes[at..bytes.len().min(at + 40)];
+    let text: String = rest.iter().take_while(|b| **b >= 0x20 && **b < 0x7f).map(|b| *b as char).collect();
+    // "19:06:31 Oct  7 2024 (%i)"
+    let mut w = text.split_whitespace();
+    let _time = w.next()?;
+    build_number(w.next()?, w.next()?.parse().ok()?, w.next()?.parse().ok()?)
+}
+
+/// The engine's build_number(): days from October 24, 1996 to the compile date.
+pub(crate) fn build_number(month: &str, day: u32, year: u32) -> Option<u32> {
+    const MON: [&str; 12] = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    const DAYS: [u32; 12] = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+    let m = MON.iter().position(|x| *x == month)?;
+    if !(1..=31).contains(&day) || !(1997..=2200).contains(&year) {
+        return None;
+    }
+    let y = year - 1900;
+    let mut d = DAYS[..m].iter().sum::<u32>() + day - 1 + ((y - 1) as f64 * 365.25) as u32;
+    if y % 4 == 0 && m > 1 {
+        d += 1;
+    }
+    d.checked_sub(34995)
+}
+
+/// Whether this copy is the Half-Life 25th anniversary update or later (None: unknown).
+pub fn is_hl25(hl: &Path) -> Option<bool> {
+    engine_build(hl).map(|b| b >= HL25_BUILD)
+}
 
 fn games_in(hl: &Path) -> Vec<String> {
     ["czero", "cstrike"]
@@ -257,6 +333,9 @@ pub fn launch(hl: &Path, appid: &str, args: &[String]) -> Result<(), String> {
     if crate::backup::restoring_game(hl) {
         return Err(crate::backup::RESTORING_GAME.into());
     }
+    if !via_steam(hl) {
+        return launch_direct(hl, if appid == "80" { "czero" } else { "cstrike" }, args);
+    }
     #[cfg(target_os = "macos")]
     {
         // .../Bottles/<bottle>/drive_c/<steam>/steamapps/common/Half-Life
@@ -298,6 +377,80 @@ pub fn launch(hl: &Path, appid: &str, args: &[String]) -> Result<(), String> {
     }
 }
 
+/// The program that starts a copy of the game on its own (not through Steam), with what goes
+/// before the game's own arguments: hl.exe (under CrossOver's Wine on a Mac, under Wine on Linux
+/// when the copy is the Windows one), or the native Linux game (hl.sh, which sets the library
+/// path, else hl_linux).
+fn direct_command(hl: &Path) -> Result<std::process::Command, String> {
+    let exe = hl.join("hl.exe");
+    #[cfg(target_os = "macos")]
+    {
+        if !exe.is_file() {
+            return Err(crate::i18n::Msg::new("saved.couldntFindTheGame", "Couldn't find the game.").en());
+        }
+        let s = hl.to_string_lossy().to_string();
+        let i = s.find("/Bottles/").ok_or("The game isn't in a CrossOver bottle.")?;
+        let bottle = s[i + 9..].split('/').next().unwrap_or_default().to_string();
+        let drive_c = format!("{}/drive_c/", &s[..i + 9 + bottle.len()]);
+        // as the bottle names it (C:\...), like Steam's own start above
+        let win = exe.to_string_lossy().strip_prefix(&drive_c).map(|rel| format!("C:\\{}", rel.replace('/', "\\"))).ok_or("The game isn't in a CrossOver bottle.")?;
+        let mut cmd = std::process::Command::new("/Applications/CrossOver.app/Contents/SharedSupport/CrossOver/bin/wine");
+        cmd.args(["--bottle", &bottle, &win]);
+        Ok(cmd)
+    }
+    #[cfg(windows)]
+    {
+        if !exe.is_file() {
+            return Err(crate::i18n::Msg::new("saved.couldntFindTheGame", "Couldn't find the game.").en());
+        }
+        Ok(crate::sys::command(&exe))
+    }
+    #[cfg(target_os = "linux")]
+    {
+        if hl.join("hl.sh").is_file() {
+            let mut cmd = std::process::Command::new("sh");
+            cmd.arg(hl.join("hl.sh"));
+            return Ok(cmd);
+        }
+        if hl.join("hl_linux").is_file() {
+            let mut cmd = std::process::Command::new(hl.join("hl_linux"));
+            let old = std::env::var("LD_LIBRARY_PATH").unwrap_or_default();
+            cmd.env("LD_LIBRARY_PATH", if old.is_empty() { hl.to_string_lossy().to_string() } else { format!("{}:{old}", hl.display()) });
+            return Ok(cmd);
+        }
+        if !exe.is_file() {
+            return Err(crate::i18n::Msg::new("saved.couldntFindTheGame", "Couldn't find the game.").en());
+        }
+        let mut cmd = std::process::Command::new("wine");
+        cmd.arg(&exe);
+        Ok(cmd)
+    }
+}
+
+/// Starts a copy of the game that isn't in a Steam library as its own program, in `game`
+/// (cstrike or czero), with `args` (already checked by launch).
+fn launch_direct(hl: &Path, game: &str, args: &[String]) -> Result<(), String> {
+    let mut cmd = direct_command(hl)?;
+    cmd.arg("-game").arg(game).args(args).current_dir(hl);
+    cmd.stdin(std::process::Stdio::null()).stdout(std::process::Stdio::null()).stderr(std::process::Stdio::null());
+    cmd.spawn().map(crate::sys::reap).map_err(|e| format!("Couldn't start the game ({e})."))
+}
+
+/// The name the game here plays under, for a game started directly: its `name` setting in
+/// config.cfg (cstrike's, else czero's), the engine's own save of it.
+pub fn game_name_setting(hl: &Path) -> Option<String> {
+    ["cstrike", "czero"].iter().find_map(|g| {
+        let text = std::fs::read(hl.join(g).join("config.cfg")).ok()?;
+        let text = String::from_utf8_lossy(&text);
+        text.lines().find_map(|l| {
+            let mut w = l.trim().splitn(2, char::is_whitespace);
+            (w.next()? == "name").then(|| w.next().unwrap_or_default().trim().trim_matches('"').to_string())
+        })
+    })
+    .map(|n| n.chars().filter(|c| !c.is_control()).take(32).collect::<String>().trim().to_string())
+    .filter(|n| !n.is_empty())
+}
+
 /// The Steam name of who's signed in to Steam here, to fill in for shared control (they can
 /// change it). Steam's own last-used name, else the most recent account's in loginusers.vdf.
 #[cfg(windows)]
@@ -323,6 +476,18 @@ pub fn persona_name() -> Option<String> {
 #[cfg(not(any(windows, target_os = "linux")))]
 pub fn persona_name() -> Option<String> {
     None
+}
+
+/// The name of whoever plays here: for a game started directly (not in a Steam library) the name
+/// set in the game, else their Steam name, else the game's.
+pub fn player_name() -> Option<String> {
+    let hl = crate::navs::local_hl();
+    if let Some(hl) = hl.as_deref().filter(|h| !via_steam(h)) {
+        if let Some(n) = game_name_setting(hl) {
+            return Some(n);
+        }
+    }
+    persona_name().or_else(|| hl.as_deref().and_then(game_name_setting))
 }
 
 /// The Steam account this computer's Steam last signed in with, as an in-game SteamID
@@ -435,6 +600,31 @@ mod too_old_tests {
         assert_eq!(super::steamid_in(&vdf.replace("\"MostRecent\"\t\t\"1\"", "\"MostRecent\"\t\t\"0\"")).as_deref(), Some("STEAM_0:1:0"));
         assert_eq!(super::steamid_in("nothing here"), None);
         assert_eq!(super::steam2(76561197960265728), None);
+    }
+    #[test]
+    fn engine_build_from_its_date() {
+        // the PC's HL25 hw.dll: "Exe build: 19:06:31 Oct  7 2024 (%i)", the console's BUILD 10210
+        let lib = b"\x00junk\x00Exe build: 19:06:31 Oct  7 2024 (%i)\x00more";
+        assert_eq!(super::build_in(lib), Some(10210));
+        assert_eq!(super::build_number("Aug", 3, 2020), Some(8684));
+        assert_eq!(super::build_number("Nov", 16, 2023), Some(9884));
+        assert!(super::build_number("Aug", 3, 2020).unwrap() < super::HL25_BUILD && super::HL25_BUILD < 9884);
+        assert_eq!(super::build_in(b"no date here"), None);
+        assert_eq!(super::build_in(b"Exe build: 19:06:31 Foo  7 2024"), None);
+    }
+    #[test]
+    fn steam_library_or_own_copy() {
+        assert!(super::via_steam(std::path::Path::new("/home/me/.local/share/Steam/steamapps/common/Half-Life")));
+        assert!(super::via_steam(std::path::Path::new(r"D:\SteamLibrary\steamapps\common\Half-Life")));
+        assert!(!super::via_steam(std::path::Path::new(r"C:\Games\Counter-Strike 1.6")));
+    }
+    #[test]
+    fn name_from_config_cfg() {
+        let d = std::env::temp_dir().join(format!("ls-name-{}", std::process::id()));
+        std::fs::create_dir_all(d.join("cstrike")).unwrap();
+        std::fs::write(d.join("cstrike/config.cfg"), "bind \"w\" \"+forward\"\nname \"Dave the Rave\"\nrate \"25000\"\n").unwrap();
+        assert_eq!(super::game_name_setting(&d).as_deref(), Some("Dave the Rave"));
+        let _ = std::fs::remove_dir_all(&d);
     }
     #[test]
     fn spots_a_pre_2013_copy() {

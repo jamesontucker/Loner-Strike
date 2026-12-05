@@ -1884,6 +1884,17 @@
     },
     "spray_fonts": {
       "fontFileHasChanged": "Ten plik czcionki się zmienił. Uruchom Loner-Strike ponownie, żeby odświeżyć listę czcionek."
+    },
+    "clip": {
+      "badRange": "Wybierz fragment o długości od 1 sekundy do minuty.",
+      "closeTheGame": "Najpierw zamknij grę: klip nagrywa gra odtwarzająca demo.",
+      "gameDidntStart": "Gra się nie uruchomiła. Uruchom ją raz ze Steama (może chcieć aktualizacji), potem spróbuj ponownie.",
+      "gone": "Tego klipu już nie ma.",
+      "noFfmpeg": "Brak ffmpeg, więc nie da się robić klipów. Zainstaluj aplikację ponownie.",
+      "noRoom": "Brakuje miejsca na obrazy klipu na dysku gry (potrzeba na chwilę około {{gb}} GB wolnego).",
+      "nothingRecorded": "Gra zamknęła się bez nagrania klipu. Obejrzyj demo raz, by sprawdzić, czy się odtwarza, potem spróbuj ponownie.",
+      "oneAtATime": "Klip już się robi. Poczekaj na niego albo go zatrzymaj.",
+      "tookTooLong": "Gra zbyt długo odtwarzała demo, więc ją zamknięto."
     }
   },
   "voice": {

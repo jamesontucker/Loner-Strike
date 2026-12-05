@@ -130,6 +130,10 @@
     "community": {
       "label": "Community",
       "blurb": "Trova mappe, modalità e altro creati con Loner-Strike e provali con un clic; pubblica i tuoi."
+    },
+    "balance": {
+      "label": "Bilanciamento modalità",
+      "blurb": "I bot giocano una modalità più volte a ogni livello; vedi quale squadra vince di più, e di quanto."
     }
   },
   "replaysComeMapSimulator": "I replay vengono dal Simulatore mappe: i bot giocano una mappa e tu guardi dove sono andati.",

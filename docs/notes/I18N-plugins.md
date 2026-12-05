@@ -114,6 +114,19 @@ differs. Codes AMX Mod X 1.10 ships with (data/lang/*.txt), and ours for new one
 | Belarusian | be | be (ours) |
 | Filipino | fil | tl (ours: ISO 639-1 Tagalog, since AMXX codes are two letters) |
 | Malay | ms | ms (ours) |
+| Chinese (Traditional) | zh-TW | tw (ours; cn is Simplified) |
+| Thai | th | th (ours) |
+| Hindi | hi | hi (ours) |
+| Georgian | ka | ka (ours) |
+| Armenian | hy | hy (ours) |
+| Persian | fa | fa (ours) |
+| Arabic | ar | ar (ours) |
+| Hebrew | he | he (ours; iw, its old code, is treated the same) |
+
+The game can't draw Arabic, Persian, Hebrew, Thai, Hindi, Georgian or Armenian, and the Linux
+client no CJK (I18N-SCRIPTS.md): for ar fa he hi th ka hy the plugins don't load the dictionary,
+read English (`ls_lang_no_game_text`, `ls_lang_of`) and set such a player's `lang` to `en`
+(`ls_fix_game_lang`, from gamemodes.sma); Play sends `en` for them, and for CJK on Linux.
 
 Serbian is written in Latin script (as Serbian players write); its `_meta.json` has
 `"intl": "sr-Latn"` so dates and numbers don't come out in Cyrillic.
@@ -155,9 +168,10 @@ Helpers (ls_lang.inc):
   toasts, shop titles, item names and descriptions, hints, greetings, `ls_shop_why` reasons and
   labels in its messages (`label_for`).
 - `ls_pkey(id, base, n)`: the plural key for a count in a person's language (2026-12-02):
-  `base_ZERO/_ONE/_FEW/_MANY/_OTHER` by the CLDR rule of their language (`ls_plural_form`: en de
-  es tr and most others one/other, bp fr 0-1 one, ru ua be pl one/few/many, sr hr cz sk lt ro one/few/other,
-  tl one/other (Filipino's rule), lv zero/one/other, cn vi id ms other), falling back
+  `base_ZERO/_ONE/_TWO/_FEW/_MANY/_OTHER` by the CLDR rule of their language (`ls_plural_form`: en de
+  es tr ka and most others one/other, bp fr hy hi fa 0-1 one, ar zero/one/two/few/many/other,
+  he one/two/other, ru ua be pl one/few/many, sr hr cz sk lt ro one/few/other,
+  tl one/other (Filipino's rule), lv zero/one/other, cn tw jp ko th vi id ms other), falling back
   to `base_OTHER`, then the older `base_1`/`base_N`. `%L` with `LANG_PLAYER` uses one key for
   everyone, so a count line to everyone loops over the players (pubserver's vote results,
   extras' restart warning). Used for the vote results, turrets, creatures left, restart, mute
@@ -305,7 +319,7 @@ Plan:
   uk and tr now translate the Game Mode Menu (Меню режимів, Mod Menüsü), in the app too.
 - Not done: adverts.ini (host text); in game, mode and preset names still show as modes.ini / presets.ini write them.
 
-Server language (amx_language, the Game Mode Menu's match settings): its 35 choices are too long for
+Server language (amx_language, the Game Mode Menu's match settings): its 38 choices are too long for
 the SETTINGS table's fields, so the row says "@lang" and setting_choices() fills in LANG_VALUES /
 LANG_LABELS (gamemodes.sma). Adding a language the game can draw: add its code and native name
 there and to GMS_AMX_LANGUAGE_V in every loner_*.txt (same order), then run i18n-game-to-app.py.

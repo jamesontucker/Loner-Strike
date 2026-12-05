@@ -130,6 +130,10 @@
     "community": {
       "label": "Community",
       "blurb": "Find maps, modes and more made with Loner-Strike and try them in a click; publish your own."
+    },
+    "balance": {
+      "label": "Mode balance",
+      "blurb": "Bots play a mode a few times at each skill; see which side wins more, and by how much."
     }
   },
   "replaysComeMapSimulator": "Replays come from the Map simulator: bots play a map and you watch where they went.",

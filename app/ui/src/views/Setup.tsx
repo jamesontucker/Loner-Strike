@@ -14,7 +14,7 @@ import { catalogDesc, catalogName } from "../gameText";
 
 // ---- what the setup API returns -------------------------------------------------
 export type SetupGame = { id: "cstrike" | "czero"; name: string; installed: boolean; components: string[]; foreign: boolean; unbuilt?: string[] };
-export type SetupInstall = { hl: string; kind: string; bottle: string | null; games: SetupGame[] };
+export type SetupInstall = { hl: string; kind: string; bottle: string | null; games: SetupGame[]; steam?: boolean; build?: number | null };
 export type CatalogItem = {
   id: string;
   name: string;
@@ -179,7 +179,7 @@ export function Setup({ scan, fromSettings, onClose, onDone, onRescan }: { scan:
               <label className="field">
                 <span>{t("games.steam")}<Info text={t("games.steamInfo")} /></span>
                 <select value={installIdx} onChange={(e) => { const n = +e.target.value; setInstallIdx(n); setGames((["cstrike", "czero"] as const).filter((id) => scan.installs[n].games.some((g) => g.id === id))); }}>
-                  {scan.installs.map((i, n) => <option key={i.hl} value={n}>{i.kind === "crossover" ? t("games.bottle", { bottle: i.bottle, path: i.hl }) : t("games.plainSteam", { path: i.hl })}</option>)}
+                  {scan.installs.map((i, n) => <option key={i.hl} value={n}>{i.kind === "crossover" ? t("games.bottle", { bottle: i.bottle, path: i.hl }) : i.steam === false ? i.hl : t("games.plainSteam", { path: i.hl })}</option>)}
                 </select>
               </label>
             )}

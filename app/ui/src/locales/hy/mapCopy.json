@@ -1,0 +1,76 @@
+{
+  "post": {
+    "couldntReachTheApp": "Չհաջողվեց կապ հաստատել հավելվածի հետ։"
+  },
+  "useCopy": {
+    "lostTrackOfTheCopy": "Պատճենման ընթացքը կորավ։ Ստուգիր սերվերի քարտեզները՝ տեսնելու, թե ինչ է հասել։",
+    "copied": "Պատճենվեց։",
+    "couldntCopyThoseMaps": "Չհաջողվեց պատճենել այդ քարտեզները։",
+    "stopping": "Կանգնեցվում է…"
+  },
+  "copyProgress": {
+    "copyingMaps": "Քարտեզները պատճենվում են…",
+    "stop": "Կանգնեցնել",
+    "mapsAlreadyCopiedStayOn": "Արդեն պատճենված քարտեզները մնում են սերվերում։"
+  },
+  "copyToServers": {
+    "copyToAServer": "Պատճենել {{map}} քարտեզը սերվեր",
+    "theMapGoesWithWhat": "Քարտեզը գնում է իրեն անհրաժեշտի հետ (տեքստուրաներ, երկինք, մոդելներ, ձայներ, բոտերի ֆայլը)։ Այն ֆայլերը, որոնք սերվերն արդեն ունի, մնում են անփոփոխ։",
+    "lookingAtYourServers": "Քո սերվերները ստուգվում են…",
+    "youHaveNoServersThat": "Դեռ տեղադրված սերվերներ չունես։",
+    "servers": "Սերվերներ",
+    "hasIt": "Ունի այն",
+    "notInYourGame": "Քո խաղում չկա",
+    "conditionZero": "Condition Zero",
+    "cs16": "CS 1.6",
+    "isAConditionZeroMap": "{{map}} քարտեզը Condition Zero-ի քարտեզ է։ Սովորաբար այն աշխատում է CS 1.6-ում, բայց ստուգիր, որ բեռնվում է։",
+    "copy": "Պատճենել",
+    "close": "Փակել",
+    "copyToServers_one": "Պատճենել {{count}} սերվեր",
+    "copyToServers_other": "Պատճենել {{count}} սերվեր"
+  },
+  "copyFromGame": {
+    "copyingMapsTo": "Քարտեզները պատճենվում են {{name}} սերվեր…",
+    "copyMapsFromYourGame": "Պատճենել քարտեզները քո խաղից",
+    "mapsInYourGameThat": "Քո խաղի քարտեզները, որոնք {{name}} սերվերը դեռ չունի։ Ամեն մեկը գնում է իրեն անհրաժեշտի հետ, իսկ սերվերում արդեն եղած ֆայլերը մնում են անփոփոխ։",
+    "lookingAtYourMaps": "Քո քարտեզները ստուգվում են…",
+    "hasEveryMapYourGame": "{{name}} սերվերն ունի քո խաղի բոլոր քարտեզները։",
+    "searchYourMaps": "Որոնել քո քարտեզներում",
+    "searchMaps": "Որոնել քարտեզներ",
+    "mapType": "Քարտեզի տեսակ",
+    "selectAll": "Ընտրել բոլորը",
+    "clear": "Մաքրել",
+    "noMapsPickedYet": "Քարտեզներ դեռ ընտրված չեն",
+    "yourMaps": "Քո քարտեզները",
+    "conditionZero": "Condition Zero · ",
+    "noMapsMatch": "Համապատասխան քարտեզներ չկան։",
+    "conditionZeroMapsUsuallyWork": "Condition Zero-ի քարտեզները սովորաբար աշխատում են CS 1.6-ում, բայց ստուգիր, որ բեռնվում են։",
+    "copy": "Պատճենել",
+    "copying": "Պատճենվում է…",
+    "close": "Փակել",
+    "pickedSize_one": "{{count}} քարտեզ, {{size}}",
+    "pickedSize_other": "{{count}} քարտեզ, {{size}}",
+    "copyMaps_one": "Պատճենել {{count}} քարտեզ",
+    "copyMaps_other": "Պատճենել {{count}} քարտեզ"
+  },
+  "copyNote": {
+    "playersDownloadEachMapThe": "Խաղացողները ներբեռնում են ամեն քարտեզ, երբ այն առաջին անգամ է խաղացվում։ Մեծ հավաքածուները դանդաղ են ներբեռնվում, եթե սերվերը չունի արագ ներբեռնումներ («Ռոտացիա և այլն > Արագ ներբեռնումներ»)։"
+  },
+  "cats": {
+    "recentlyPlayed": "Վերջերս խաղացած",
+    "bombDefusal": "Ռումբի վնասազերծում",
+    "hostageRescue": "Պատանդների փրկություն",
+    "jailbreak": "Jailbreak",
+    "zombie": "Զոմբի",
+    "racing": "Մրցարշավ",
+    "arenaFun": "Արենա և զվարճանք",
+    "all": "Բոլորը",
+    "favorites": "Ընտրյալներ",
+    "objectives": "Առաջադրանքներ",
+    "surf": "Surf",
+    "other": "Այլ"
+  },
+  "busy": {
+    "copyingMap": "Պատճենվում է {{map}} քարտեզը…"
+  }
+}

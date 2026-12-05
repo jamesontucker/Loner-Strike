@@ -33,8 +33,16 @@ fn sha256(p: &Path) -> Option<String> {
 
 /// Puts this computer's copies of MODELS into the server where its own differ. Returns the
 /// names replaced. Quiet: a model the game here doesn't have is left as the server has it.
+///
+/// Build-aware: a server on another machine is played on by others too, and most of them have
+/// the anniversary update, so it only ever gets an anniversary copy: a game here from before it
+/// (an older build, whose models are HLDS's) leaves that server as it is. A server on this
+/// computer always matches the game here.
 pub fn copy_to_server(e: &Entry) -> Vec<String> {
     let Some(hl) = crate::navs::local_hl() else { return Vec::new() };
+    if e.remote.is_some() && !sync_to_remote(crate::steam::is_hl25(&hl)) {
+        return Vec::new();
+    }
     let mut done = Vec::new();
     for name in MODELS {
         let Some(src) = client_model(&hl, name) else { continue };
@@ -50,6 +58,12 @@ pub fn copy_to_server(e: &Entry) -> Vec<String> {
         }
     }
     done
+}
+
+/// Whether a server on another machine gets this computer's models, by whether the game here is
+/// the anniversary update (None: its build couldn't be read; as before builds were read).
+fn sync_to_remote(hl25: Option<bool>) -> bool {
+    hl25 != Some(false)
 }
 
 fn copy_local(server: &Path, name: &str, src: &Path, want: &str) -> Result<bool, String> {
@@ -110,5 +124,12 @@ mod tests {
         // (no valve/models: not touched)
         assert!(!copy_local(&base.join("nothing"), "zombie", &src, &want).unwrap());
         let _ = std::fs::remove_dir_all(&base);
+    }
+
+    #[test]
+    fn remote_servers_only_get_anniversary_models() {
+        assert!(sync_to_remote(Some(true)));
+        assert!(!sync_to_remote(Some(false)), "an older build here: a shared server keeps its models");
+        assert!(sync_to_remote(None));
     }
 }

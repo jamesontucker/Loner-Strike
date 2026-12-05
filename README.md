@@ -38,7 +38,7 @@ A free desktop app that sets up Counter-Strike 1.6 and Condition Zero like an ol
 
 ## Install
 
-You need Counter-Strike 1.6 or Condition Zero on Steam.
+Bring your own game: your own copy of Counter-Strike 1.6 or Condition Zero. Loner-Strike adds to it and never includes or downloads the game.
 
 - **Windows 10 or 11:** download it from [Releases](https://github.com/jamesontucker/Loner-Strike/releases) and open it. If SmartScreen warns, click More info, then Run anyway.
 - **Mac:** play through [CrossOver](https://www.codeweavers.com/crossover): install Windows Steam and the game in a bottle, then the Mac download of Loner-Strike finds it.

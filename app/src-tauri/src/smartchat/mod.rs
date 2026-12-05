@@ -17,7 +17,8 @@
 //! the plugin POSTs to /api/botchat/reply there, and gets {"text"} or 204 (use a written line).
 //! Loner-Strike's own trained model is asked by the plugin itself: gm_ai_model says where its
 //! llama-server is, gm_ai_model_slots how many slots it has (one per bot), gm_ai_model_fmt the
-//! prompt layout it was trained on and gm_ai_model_order_p its order gate (from the catalog).
+//! prompt layout it was trained on, gm_ai_model_order_p its order gate and gm_ai_model_langs the
+//! languages it answers in (from the catalog).
 //!
 //! Testing: LONER_STRIKE_AI_DIR moves the whole folder, LONER_STRIKE_AI_FMT overrides the
 //! prompt layout, and LONER_STRIKE_AI_LIGHT_DIR / LONER_STRIKE_AI_FULL_DIR point Light and Full
@@ -367,6 +368,8 @@ struct ModelCvars {
     slots: usize,
     fmt: u32,
     order_p: f32,
+    /// the languages it answers in, space-separated ("en zh-CN es pt-BR")
+    langs: String,
 }
 
 /// The prompt layout the plugin asks `m` in: the model's own, or LONER_STRIKE_AI_FMT (testing a
@@ -381,7 +384,7 @@ fn wanted_cvars(st: &Shared, m: Option<&'static Model>) -> (String, ModelCvars) 
     with_run(|r| match m.and_then(|m| r.get(m.id)).filter(|x| x.ready) {
         Some(x) if x.server.model.mode == catalog::PromptMode::Trained => {
             let m = x.server.model;
-            (String::new(), ModelCvars { addr: format!("127.0.0.1:{}", x.server.port), slots: x.server.slots, fmt: fmt_for(m), order_p: m.order_p })
+            (String::new(), ModelCvars { addr: format!("127.0.0.1:{}", x.server.port), slots: x.server.slots, fmt: fmt_for(m), order_p: m.order_p, langs: m.langs.join(" ") })
         }
         Some(_) => (app_addr(st).unwrap_or_default(), ModelCvars::default()),
         None => (String::new(), ModelCvars::default()),
@@ -398,7 +401,7 @@ fn read_cvar(g: &crate::game::Game, name: &str) -> Option<String> {
 /// or a plugin reload may reset them) or when they should change.
 fn sync_cvar(st: &Shared, id: &str, g: &crate::game::Game, m: Option<&'static Model>) {
     let (url, want) = wanted_cvars(st, m);
-    let key = format!("{url}|{}|{}|{}|{}", want.addr, want.slots, want.fmt, want.order_p);
+    let key = format!("{url}|{}|{}|{}|{}|{}", want.addr, want.slots, want.fmt, want.order_p, want.langs);
     let fresh = with_run(|r| r.cvar.get(id).is_some_and(|(v, at)| *v == key && at.elapsed() < Duration::from_secs(10)));
     if fresh {
         return;
@@ -414,12 +417,12 @@ fn sync_cvar(st: &Shared, id: &str, g: &crate::game::Game, m: Option<&'static Mo
                 // (the format, slots and gate are read first: only what differs is sent, so the
                 // console isn't filled with the same lines every 10 s)
                 let have = if want.addr.is_empty() {
-                    [None, None, None]
+                    [None, None, None, None]
                 } else {
-                    [read_cvar(g, "gm_ai_model_fmt"), read_cvar(g, "gm_ai_model_slots"), read_cvar(g, "gm_ai_model_order_p")]
+                    [read_cvar(g, "gm_ai_model_fmt"), read_cvar(g, "gm_ai_model_slots"), read_cvar(g, "gm_ai_model_order_p"), read_cvar(g, "gm_ai_model_langs")]
                 };
-                let [fmt, slots, order_p] = have;
-                for cmd in model_commands(&now, fmt.as_deref(), slots.as_deref(), order_p.as_deref(), &want) {
+                let [fmt, slots, order_p, langs] = have;
+                for cmd in model_commands(&now, fmt.as_deref(), slots.as_deref(), order_p.as_deref(), langs.as_deref(), &want) {
                     let _ = g.rcon.send(&cmd);
                 }
                 with_run(|r| {
@@ -445,7 +448,7 @@ fn sync_cvar(st: &Shared, id: &str, g: &crate::game::Game, m: Option<&'static Mo
 /// layout (fmt 8 for run 8, 9 for Light and Full), its order gate and one slot per bot go before
 /// the address, so the first ask already uses them; with no model wanted only the address is
 /// cleared.
-fn model_commands(now_model: &str, now_fmt: Option<&str>, now_slots: Option<&str>, now_order_p: Option<&str>, want: &ModelCvars) -> Vec<String> {
+fn model_commands(now_model: &str, now_fmt: Option<&str>, now_slots: Option<&str>, now_order_p: Option<&str>, now_langs: Option<&str>, want: &ModelCvars) -> Vec<String> {
     let mut out = Vec::new();
     let num = |v: &str| v.trim().parse::<f64>().ok();
     if !want.addr.is_empty() {
@@ -454,6 +457,9 @@ fn model_commands(now_model: &str, now_fmt: Option<&str>, now_slots: Option<&str
         }
         if now_order_p.is_some_and(|v| num(v).map_or(true, |p| (p - want.order_p as f64).abs() > 0.001)) {
             out.push(format!("gm_ai_model_order_p {}", want.order_p));
+        }
+        if now_langs.is_some_and(|v| v.split_whitespace().ne(want.langs.split_whitespace())) {
+            out.push(format!("gm_ai_model_langs \"{}\"", want.langs));
         }
         if now_slots.is_some_and(|v| num(v) != Some(want.slots as f64)) {
             out.push(format!("gm_ai_model_slots {}", want.slots));
@@ -946,31 +952,34 @@ mod sync_tests {
     #[test]
     fn model_cvars_only_sent_when_they_differ() {
         let m = "127.0.0.1:27716";
-        let w = |slots, fmt, order_p| ModelCvars { addr: m.into(), slots, fmt, order_p };
-        let run8 = w(11, 8, 0.7);
+        let w = |slots, fmt, order_p, langs: &str| ModelCvars { addr: m.into(), slots, fmt, order_p, langs: langs.into() };
+        let run8 = w(11, 8, 0.7, "en");
         // all set already: nothing (it used to send fmt and slots every 10 s)
-        assert!(model_commands(m, Some("8"), Some("11"), Some("0.7"), &run8).is_empty());
-        assert!(model_commands(m, Some("8.000000"), Some("11.000000"), Some("0.700000"), &run8).is_empty(), "the same numbers written another way");
-        // what differs, fmt, gate and slots before the address
+        assert!(model_commands(m, Some("8"), Some("11"), Some("0.7"), Some("en"), &run8).is_empty());
+        assert!(model_commands(m, Some("8.000000"), Some("11.000000"), Some("0.700000"), Some(" en "), &run8).is_empty(), "the same values written another way");
+        // what differs, fmt, gate, languages and slots before the address
         assert_eq!(
-            model_commands("", Some("0"), Some("4"), Some("0.5"), &run8),
-            vec!["gm_ai_model_fmt 8".to_string(), "gm_ai_model_order_p 0.7".into(), "gm_ai_model_slots 11".into(), format!("gm_ai_model \"{m}\"")]
+            model_commands("", Some("0"), Some("4"), Some("0.5"), Some("de"), &run8),
+            vec!["gm_ai_model_fmt 8".to_string(), "gm_ai_model_order_p 0.7".into(), "gm_ai_model_langs \"en\"".into(), "gm_ai_model_slots 11".into(), format!("gm_ai_model \"{m}\"")]
         );
-        assert_eq!(model_commands(m, Some("8"), Some("4"), Some("0.7"), &run8), vec!["gm_ai_model_slots 11".to_string()]);
-        // switching to Light or Full (fmt 9, gate 0.8)
-        assert_eq!(model_commands(m, Some("8"), Some("11"), Some("0.7"), &w(11, 9, 0.8)), vec!["gm_ai_model_fmt 9".to_string(), "gm_ai_model_order_p 0.8".into()]);
+        assert_eq!(model_commands(m, Some("8"), Some("4"), Some("0.7"), Some("en"), &run8), vec!["gm_ai_model_slots 11".to_string()]);
+        // switching to Full (fmt 9, gate 0.8, its languages)
+        assert_eq!(
+            model_commands(m, Some("8"), Some("11"), Some("0.7"), Some("en"), &w(11, 9, 0.8, "en zh-CN es pt-BR")),
+            vec!["gm_ai_model_fmt 9".to_string(), "gm_ai_model_order_p 0.8".into(), "gm_ai_model_langs \"en zh-CN es pt-BR\"".into()]
+        );
         // a plugin without those cvars: not sent
-        assert_eq!(model_commands("", None, None, None, &w(6, 8, 0.7)), vec![format!("gm_ai_model \"{m}\"")]);
+        assert_eq!(model_commands("", None, None, None, None, &w(6, 8, 0.7, "en")), vec![format!("gm_ai_model \"{m}\"")]);
         // turned off: only the address is cleared
-        assert_eq!(model_commands(m, Some("8"), Some("11"), Some("0.7"), &ModelCvars::default()), vec!["gm_ai_model \"\"".to_string()]);
-        assert!(model_commands("", None, None, None, &ModelCvars::default()).is_empty());
+        assert_eq!(model_commands(m, Some("8"), Some("11"), Some("0.7"), Some("en"), &ModelCvars::default()), vec!["gm_ai_model \"\"".to_string()]);
+        assert!(model_commands("", None, None, None, None, &ModelCvars::default()).is_empty());
     }
 
     #[test]
     fn fmt_comes_from_the_model() {
         if std::env::var_os("LONER_STRIKE_AI_FMT").is_none() {
             assert_eq!(fmt_for(catalog::model("loner-chatty-8").unwrap()), 8);
-            assert_eq!(fmt_for(catalog::model("loner-chatty-full-10").unwrap()), 9);
+            assert_eq!(fmt_for(catalog::model("loner-chatty-full-11").unwrap()), 9);
         }
     }
 
@@ -998,9 +1007,9 @@ mod sync_tests {
     fn turning_off_clears_only_where_this_app_told() {
         let mut r = Runner::default();
         assert!(!told_by_us(&r, "local"));
-        r.cvar.insert("local".into(), ("127.0.0.1:8027||0|0|0".into(), Instant::now()));
+        r.cvar.insert("local".into(), ("127.0.0.1:8027||0|0|0|".into(), Instant::now()));
         assert!(told_by_us(&r, "local"), "gm_ai_url was set");
-        r.cvar.insert("s1".into(), ("||0|0|0".into(), Instant::now()));
+        r.cvar.insert("s1".into(), ("||0|0|0|".into(), Instant::now()));
         assert!(!told_by_us(&r, "s1"), "told nothing");
         r.model_set.insert("s2".into());
         assert!(told_by_us(&r, "s2"), "gm_ai_model was set");
@@ -1122,7 +1131,7 @@ mod tests {
             }
         };
         println!("start: {}", call("/api/smartchat/try/start", r#"{"model":"loner-chatty-8"}"#).await);
-        // (LONER_STRIKE_AI_FULL_DIR=<folder> tries Full the same way: {"model":"loner-chatty-full-10"})
+        // (LONER_STRIKE_AI_FULL_DIR=<folder> tries Full the same way: {"model":"loner-chatty-full-11"})
         let t = std::time::Instant::now();
         loop {
             let st2 = st.clone();

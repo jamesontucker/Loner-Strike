@@ -1788,6 +1788,17 @@
       "theEBotWaypointFile": "Putol o sira ang E-Bot waypoint file.",
       "theWaypointFileIsCut": "Putol ang waypoint file.",
       "theYapbGraphIsDamaged": "Sira ang YaPB graph o galing sa bersyong hindi nito nababasa."
+    },
+    "clip": {
+      "badRange": "Pumili ng bahaging 1 segundo hanggang isang minuto ang haba.",
+      "closeTheGame": "Isara muna ang laro: ang clip ay ni-re-record ng larong nagpapatugtog ng demo.",
+      "gameDidntStart": "Hindi nagsimula ang laro. Simulan ito nang isang beses mula sa Steam (baka kailangan nito ng update), tapos subukan ulit.",
+      "gone": "Wala na ang clip na iyon.",
+      "noFfmpeg": "Wala rito ang ffmpeg, kaya hindi makakagawa ng clip. I-install ulit ang app.",
+      "noRoom": "Walang sapat na espasyo para sa mga larawan ng clip sa drive ng laro (kailangan ng mga {{gb}} GB na libre sa ilang sandali).",
+      "nothingRecorded": "Nagsara ang laro nang walang na-record na clip. Panoorin muna ang demo para matiyak na tumutugtog ito, tapos subukan ulit.",
+      "oneAtATime": "May ginagawa nang clip. Hintayin itong matapos, o ihinto ito.",
+      "tookTooLong": "Masyadong natagalan ang laro sa pagpapatugtog ng demo, kaya isinara ito."
     }
   },
   "voice": {

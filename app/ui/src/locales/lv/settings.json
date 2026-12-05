@@ -66,7 +66,8 @@
     "thisPhone": "Tikai šim telefonam.",
     "language": "Valoda",
     "languageAuto": "Automātiski ({{name}})",
-    "switching": "Pārslēdz valodu…"
+    "switching": "Pārslēdz valodu…",
+    "gameStaysEnglish": "Pati spēle rāda tekstu angliski: Counter-Strike nevar attēlot šīs valodas burtus."
   },
   "notifications": {
     "title": "Paziņojumi",

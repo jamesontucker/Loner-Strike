@@ -66,7 +66,8 @@
     "thisPhone": "For this phone only.",
     "language": "Language",
     "languageAuto": "Automatic ({{name}})",
-    "switching": "Switching the language…"
+    "switching": "Switching the language…",
+    "gameStaysEnglish": "The game itself shows its text in English: Counter-Strike can't draw this language's letters."
   },
   "notifications": {
     "title": "Notifications",

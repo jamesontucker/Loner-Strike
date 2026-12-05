@@ -134,6 +134,10 @@
     "community": {
       "label": "Kopiena",
       "blurb": "Atrodi kartes, režīmus un citus darbus, kas taisīti ar Loner-Strike, izmēģini ar vienu klikšķi; publicē savus."
+    },
+    "balance": {
+      "label": "Režīma līdzsvars",
+      "blurb": "Boti vairākas reizes spēlē režīmu katrā līmenī; redzi, kura puse uzvar biežāk un cik daudz."
     }
   },
   "replaysComeMapSimulator": "Atkārtojumi nāk no karšu simulatora: boti spēlē karti, un tu skaties, kur viņi gāja.",

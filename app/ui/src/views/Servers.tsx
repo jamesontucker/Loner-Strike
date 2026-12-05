@@ -743,7 +743,7 @@ export function ServerPage(props: {
       <div className="stack">
         <div className="server-top">
           <button className="link back" onClick={back}>{tr("servers:serverPage.allServers")}</button>
-          <h2 className="server-title">{s.name} <span className={`tag role-${s.shared.role}`}>{ROLE_NAME()[s.shared.role]}</span></h2>
+          <h2 className="server-title"><bdi>{s.name}</bdi> <span className={`tag role-${s.shared.role}`}>{ROLE_NAME()[s.shared.role]}</span></h2>
         </div>
         <div className="banner" role="status">
           <span>{tr("servers:serverPage.cantReachThisSharedServer", { why: s.shared.why })}</span>
@@ -757,7 +757,7 @@ export function ServerPage(props: {
         <button className="link back" onClick={back}>{tr("servers:serverPage.allServers")}</button>
         <div className="row between">
           <div>
-            <h2 className="server-title">{s.name}{role && <> <span className={`tag role-${role}`}>{ROLE_NAME()[role]}</span></>}</h2>
+            <h2 className="server-title"><bdi>{s.name}</bdi>{role && <> <span className={`tag role-${role}`}>{ROLE_NAME()[role]}</span></>}</h2>
             <p className="muted">
               {/* each part keeps its " ·" after it, so a line never starts with a lone separator */}
               {(role ? [tr("servers:servers.sharedWithYou"), GAME()[s.game], s.connect] : [s.host ? tr("servers:serverPage.linuxServer") : tr("servers:serverPage.dedicatedServer"), GAME()[s.game], s.host || s.public_address ? serverAddress(s) : tr("servers:portNumber", { port: s.port })])

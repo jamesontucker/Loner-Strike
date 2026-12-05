@@ -1,0 +1,88 @@
+{
+  "post": {
+    "couldntReachTheApp": "تعذّر الوصول إلى التطبيق."
+  },
+  "useCopy": {
+    "lostTrackOfTheCopy": "فقدنا تتبّع النسخ. راجع خرائط الخادم لترى ما وصل.",
+    "copied": "تم النسخ.",
+    "couldntCopyThoseMaps": "تعذّر نسخ تلك الخرائط.",
+    "stopping": "جارٍ الإيقاف…"
+  },
+  "copyProgress": {
+    "copyingMaps": "جارٍ نسخ الخرائط…",
+    "stop": "إيقاف",
+    "mapsAlreadyCopiedStayOn": "الخرائط التي نُسخت تبقى على الخادم."
+  },
+  "copyToServers": {
+    "copyToAServer": "نسخ {{map}} إلى خادم",
+    "theMapGoesWithWhat": "تذهب الخريطة مع ما تحتاجه (الخامات، السماء، الموديلات، الأصوات، ملف البوتات). الملفات الموجودة على الخادم مسبقًا تبقى كما هي.",
+    "lookingAtYourServers": "جارٍ فحص خوادمك…",
+    "youHaveNoServersThat": "ليس لديك خوادم مُعدّة بعد.",
+    "servers": "الخوادم",
+    "hasIt": "موجودة",
+    "notInYourGame": "ليست في لعبتك",
+    "conditionZero": "Condition Zero",
+    "cs16": "CS 1.6",
+    "isAConditionZeroMap": "{{map}} خريطة من Condition Zero. تعمل عادةً على CS 1.6، لكن تأكد أنها تُحمَّل.",
+    "copy": "نسخ",
+    "close": "إغلاق",
+    "copyToServers_zero": "لا خوادم للنسخ إليها",
+    "copyToServers_one": "النسخ إلى خادم واحد",
+    "copyToServers_two": "النسخ إلى خادمين",
+    "copyToServers_few": "النسخ إلى {{count}} خوادم",
+    "copyToServers_many": "النسخ إلى {{count}} خادمًا",
+    "copyToServers_other": "النسخ إلى {{count}} خادم"
+  },
+  "copyFromGame": {
+    "copyingMapsTo": "جارٍ نسخ الخرائط إلى {{name}}…",
+    "copyMapsFromYourGame": "نسخ الخرائط من لعبتك",
+    "mapsInYourGameThat": "خرائط في لعبتك ليست بعد على {{name}}. تذهب كل خريطة مع ما تحتاجه؛ والملفات الموجودة على الخادم مسبقًا تبقى كما هي.",
+    "lookingAtYourMaps": "جارٍ فحص خرائطك…",
+    "hasEveryMapYourGame": "على {{name}} كل الخرائط الموجودة في لعبتك.",
+    "searchYourMaps": "البحث في خرائطك",
+    "searchMaps": "بحث في الخرائط",
+    "mapType": "نوع الخريطة",
+    "selectAll": "تحديد الكل",
+    "clear": "مسح",
+    "noMapsPickedYet": "لم تُختر أي خرائط بعد",
+    "yourMaps": "خرائطك",
+    "conditionZero": "Condition Zero · ",
+    "noMapsMatch": "لا توجد خرائط مطابقة.",
+    "conditionZeroMapsUsuallyWork": "خرائط Condition Zero تعمل عادةً على CS 1.6، لكن تأكد أنها تُحمَّل.",
+    "copy": "نسخ",
+    "copying": "جارٍ النسخ…",
+    "close": "إغلاق",
+    "pickedSize_zero": "لا خرائط، {{size}}",
+    "pickedSize_one": "خريطة واحدة، {{size}}",
+    "pickedSize_two": "خريطتان، {{size}}",
+    "pickedSize_few": "{{count}} خرائط، {{size}}",
+    "pickedSize_many": "{{count}} خريطة، {{size}}",
+    "pickedSize_other": "{{count}} خريطة، {{size}}",
+    "copyMaps_zero": "لا خرائط للنسخ",
+    "copyMaps_one": "نسخ خريطة واحدة",
+    "copyMaps_two": "نسخ خريطتين",
+    "copyMaps_few": "نسخ {{count}} خرائط",
+    "copyMaps_many": "نسخ {{count}} خريطة",
+    "copyMaps_other": "نسخ {{count}} خريطة"
+  },
+  "copyNote": {
+    "playersDownloadEachMapThe": "ينزّل اللاعبون كل خريطة في أول مرة تُلعب. المجموعات الكبيرة تُنزَّل ببطء ما لم يكن للخادم تنزيل سريع («الدورة والملحقات > التنزيل السريع»)."
+  },
+  "cats": {
+    "recentlyPlayed": "لُعبت مؤخرًا",
+    "bombDefusal": "تفكيك القنبلة",
+    "hostageRescue": "إنقاذ الرهائن",
+    "jailbreak": "Jailbreak",
+    "zombie": "زومبي",
+    "racing": "سباق",
+    "arenaFun": "ساحات ومرح",
+    "all": "الكل",
+    "favorites": "المفضلة",
+    "objectives": "المهام",
+    "surf": "Surf",
+    "other": "أخرى"
+  },
+  "busy": {
+    "copyingMap": "جارٍ نسخ {{map}}…"
+  }
+}

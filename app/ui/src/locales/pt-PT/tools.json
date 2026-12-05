@@ -130,6 +130,10 @@
     "community": {
       "label": "Comunidade",
       "blurb": "Encontra mapas, modos e mais feitos com o Loner-Strike e experimenta-os num clique; publica os teus."
+    },
+    "balance": {
+      "label": "Equilíbrio de modos",
+      "blurb": "Os bots jogam um modo algumas vezes em cada nível; vê qual lado ganha mais, e por quanto."
     }
   },
   "replaysComeMapSimulator": "Os replays vêm do Simulador de mapas: os bots jogam um mapa e tu vês por onde foram.",

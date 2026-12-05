@@ -66,7 +66,8 @@
     "thisPhone": "Untuk telefon ini sahaja.",
     "language": "Bahasa",
     "languageAuto": "Automatik ({{name}})",
-    "switching": "Menukar bahasa…"
+    "switching": "Menukar bahasa…",
+    "gameStaysEnglish": "Game itu sendiri memaparkan teksnya dalam bahasa Inggeris: Counter-Strike tidak dapat memaparkan huruf bahasa ini."
   },
   "notifications": {
     "title": "Pemberitahuan",

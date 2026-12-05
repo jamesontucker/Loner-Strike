@@ -130,6 +130,10 @@
     "community": {
       "label": "Hamjamiyat",
       "blurb": "Loner-Strike bilan yasalgan kartalar, rejimlar va boshqalarni toping va bir bosishda sinab ko‘ring; o‘zingiznikini e’lon qiling."
+    },
+    "balance": {
+      "label": "Rejim balansi",
+      "blurb": "Botlar rejimni har bir darajada bir necha marta o‘ynaydi; qaysi tomon ko‘proq va qanchaga yutishini ko‘ring."
     }
   },
   "replaysComeMapSimulator": "Repleylar Karta simulyatoridan keladi: botlar kartada o‘ynaydi, siz esa ular qayerga borganini ko‘rasiz.",

@@ -171,7 +171,7 @@
     "saving": "Menyimpan…"
   },
   "vps": {
-    "note": "{{name}} jalan di {{host}}, jadi teman terhubung langsung ke sana. Mereka butuh Counter-Strike di Steam.",
+    "note": "{{name}} jalan di {{host}}, jadi teman terhubung langsung ke sana. Mereka butuh salinan Counter-Strike sendiri.",
     "canJoin": "Teman sudah bisa masuk",
     "startServer": "Jalankan server dan teman bisa masuk",
     "copyAddress": "Salin alamat",
@@ -179,8 +179,8 @@
   },
   "sendThis": "Kirim ini ke teman",
   "copyMessage": "Salin pesan",
-  "note": "Mereka butuh Counter-Strike di Steam. Pilih cara mereka terhubung.",
-  "noteServer": "Teman masuk ke {{name}}. Mereka butuh Counter-Strike di Steam. Pilih cara mereka terhubung.",
+  "note": "Mereka butuh salinan Counter-Strike sendiri. Pilih cara mereka terhubung.",
+  "noteServer": "Teman masuk ke {{name}}. Mereka butuh salinan Counter-Strike sendiri. Pilih cara mereka terhubung.",
   "lanOnly": "Server ini cuma mengizinkan orang di jaringanmu. Untuk memakai ini, pilih “Siapa pun yang punya alamatnya” atau “Terdaftar di Steam” di “Siapa yang bisa masuk”, lalu simpan.",
   "how": "Cara teman terhubung",
   "cantGetIn": "Teman tidak bisa masuk? <link>Yang perlu dicek</link>.",

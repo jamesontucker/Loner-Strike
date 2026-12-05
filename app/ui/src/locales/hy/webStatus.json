@@ -1,0 +1,140 @@
+{
+  "post": {
+    "couldntReachTheApp": "Չհաջողվեց կապ հաստատել հավելվածի հետ։"
+  },
+  "webStatus": {
+    "theServiceMovedToPort": "Ծառայությունը տեղափոխվեց {{port}} պորտ։ Cloudflare-ում հոսթի անունն ուղղիր http://localhost:{{port}} հասցեին։",
+    "theServiceIsUpdated": "Ծառայությունը թարմացվեց",
+    "theServiceIsSetUp": "Ծառայությունը կարգավորված է։ HTTPS վկայագիրը կարող է մեկ րոպե տևել։",
+    "theServiceIsSetUp2": "Ծառայությունը կարգավորված է",
+    "updatingTheServiceOn": "Ծառայությունը թարմացվում է {{name}} սերվերում…",
+    "settingUpTheServiceOn": "Ծառայությունը կարգավորվում է {{name}} սերվերում…",
+    "turnOffTheServiceFast": "Անջատե՞լ ծառայությունը։ Արագ ներբեռնումները, Discord-ի հաղորդագրությունները և օգնականների ընդհանուր կառավարումը նույնպես կդադարեն աշխատել։",
+    "turnItOff": "Անջատել",
+    "theServiceIsOffYour": "Ծառայությունն անջատված է։ Քո մյուս փոփոխությունները դեռ պահպանված չեն։",
+    "theServiceIsOff": "Ծառայությունն անջատված է",
+    "turningOffTheServiceOn": "Ծառայությունն անջատվում է {{name}} սերվերում…",
+    "settingUp": "Կարգավորվում է",
+    "turningOff": "Անջատվում է",
+    "notAnswering": "Չի պատասխանում",
+    "aSmallServiceOnThe": "Փոքր ծառայություն սերվերում։ Ինքնուրույն այն Discord-ում հրապարակում է, թե ով է խաղում։ Քո սեփական դոմենի հասցեով այն նաև խաղացողներին տալիս է արագ ներբեռնումներ, օգնականներին թույլ է տալիս օգտագործել ընդհանուր կառավարումը, երբ քո համակարգիչն անջատված է, և քո կայքին հայտնում է սերվերի անունը, քարտեզը և խաղացողներին։",
+    "cantReachTheAppShowing": "Չհաջողվեց կապ հաստատել հավելվածի հետ։ Ցուցադրվում է նրա վերջին հաղորդածը։",
+    "service": "Ծառայություն",
+    "itsOffFillInThe": "Այն անջատված է։ Լրացրու կարգավորումները և սեղմիր «Տեղադրել»։",
+    "runningOnTheServerIt": "Աշխատում է սերվերում։ Այն ուղարկում է Discord-ի հաղորդագրությունները։ Ավելացրու հասցե՝ արագ ներբեռնումների, օգնականների ընդհանուր կառավարման և քո կայքի համար։",
+    "game": "Խաղ",
+    "thePageWorksTheGame": "Էջն աշխատում է։ Խաղային սերվերը այս պահին չի պատասխանում դրան, ուստի քո կայքը այն ցույց է տալիս որպես օֆլայն։",
+    "statusPageAddress": "Կարգավիճակի էջի հասցե",
+    "visitCounterAddress": "Այցելությունների հաշվիչի հասցե",
+    "fastDownloads": "Արագ ներբեռնումներ",
+    "pasteTheStatusPageAddress": "Տեղադրիր կարգավիճակի էջի հասցեն այնտեղ, որտեղ քո կայքն է այն պահանջում։",
+    "checkedFromThisComputerEvery": "Ստուգվում է այս համակարգչից ամեն 15 վայրկյանը մեկ։",
+    "turnOff": "Անջատել",
+    "settings": "Կարգավորումներ",
+    "discord": "Discord",
+    "keepsAMessageInA": "Ալիքում թարմ է պահում հաղորդագրություն այն մասին, թե ով է խաղում, և հրապարակում է, երբ մարդիկ գալիս են խաղալու՝ ժամում առավելագույնը մեկ անգամ։ Աշխատում է առանց հասցեի։ {{hookHowto}}",
+    "setAPublicAddressFor": "Նախ սերվերի համար նշիր հանրային հասցե <TabLink>Ով կարող է միանալ</TabLink> ներդիրում, որպեսզի հաղորդագրությունները կարողանան ասել, թե ինչպես միանալ։",
+    "liveStatusMessage": "Ուղիղ կարգավիճակի հաղորդագրություն",
+    "theChannelForTheLive": "ուղիղ հաղորդագրության ալիքը",
+    "whenPeopleComeOn": "Երբ մարդիկ գալիս են",
+    "theChannelPeopleChatIn": "ալիքը, որտեղ մարդիկ զրուցում են",
+    "address": "Հասցե",
+    "aNameOnADomain": "Անուն քո սեփական դոմենում՝ առանձին այն հասցեից, որին միանում են խաղացողները։ Դատարկ թող, եթե ուզում ես միայն Discord-ի հաղորդագրությունները։",
+    "neededForFastDownloadsShared": "Պետք է արագ ներբեռնումների, օգնականների ընդհանուր կառավարման և քո կայքի համար։ Discord-ի համար պետք չէ։",
+    "howItsReached": "Ինչպես է այն հասանելի",
+    "itsOwnHttpsCaddy": "Իր սեփական HTTPS-ը (Caddy)",
+    "cloudflareTunnel": "Cloudflare Tunnel",
+    "cloudflareCarriesTheAddressTo": "Cloudflare-ը հասցեն թունելով հասցնում է սերվերին, ուստի ոչ մի պորտ չի բացվում։",
+    "theServerAnswersOnIts": "Սերվերը պատասխանում է ինքնուրույն՝ անվճար HTTPS վկայագրով։ Բացում է TCP 80 և 443 պորտերը։",
+    "theAppOpensTcp80": "Հավելվածը մեքենայում բացում է TCP 80 և 443։ Եթե մատակարարդ ունի իր սեփական ֆայրվոլը (օրինակ՝ Hetzner-ի Cloud Firewall-ը), այնտեղ էլ թույլատրիր TCP 80 և 443։ Caddy-ն ինքն է ստանում վկայագիրը, երբ անունը ուղղված է սերվերին։",
+    "usingTheCloudflareTunnelAlready": "Օգտագործվում է այս մեքենայում արդեն եղած Cloudflare Tunnel-ը։",
+    "inCloudflareTheTunnelsPublic": "Cloudflare-ում թունելի {{domain}} public hostname-ը պետք է ուղղված լինի <code>{{service}}</code> հասցեին։",
+    "theresACloudflareTunnelOn": "Այս մեքենայում կա Cloudflare Tunnel, բայց այն չի աշխատում։ Նորից գործարկիր այն SSH-ով՝ sudo systemctl start cloudflared, կամ ստորև տեղադրիր թոքեն՝ նորը ստեղծելու համար։",
+    "inCloudflareOpenZeroTrust": "Cloudflare-ում բացիր Zero Trust, հետո Networks, հետո Tunnels, և ստեղծիր Cloudflared տեսակի թունել։",
+    "addAPublicHostnameWith": "Ավելացրու public hostname՝ {{domain}}, ծառայությամբ՝ <code>{{service}}</code>։",
+    "onTheInstallConnectorPage": "Install connector էջում պատճենիր թոքենը (cloudflared service install-ից հետո եկող երկար տեքստը) և տեղադրիր այստեղ։",
+    "tunnelToken": "Թունելի թոքեն",
+    "keptOnThisComputerAnd": "Պահվում է այս համակարգչում և սերվերում, ընթեռնելի է միայն դրանց ադմինիստրատորների համար։ Պահպանելուց հետո այն այլևս չի ցուցադրվում։",
+    "saved": "Պահպանված է",
+    "pasteTheToken": "Տեղադրիր թոքենը",
+    "playersGetMissingMapsSounds": "Խաղացողները բացակայող քարտեզները, ձայներն ու մոդելները ստանում են այստեղից վայրկյանների ընթացքում՝ խաղից դանդաղ ներբեռնելու փոխարեն։ Սահմանում է սերվերի ներբեռնման հասցեն քո փոխարեն",
+    "playersGetMissingMapsSounds2": "Խաղացողները բացակայող քարտեզները, ձայներն ու մոդելները ստանում են վայրկյանների ընթացքում՝ խաղից դանդաղ ներբեռնելու փոխարեն։ Նախ մուտքագրիր հասցե վերևում",
+    "sitesThatMayShowIt": "Կայքեր, որոնք կարող են ցույց տալ այն (ըստ ցանկության)",
+    "yourSitesAddressBrowsersOnly": "Քո կայքի հասցեն։ Դիտարկիչները միայն այս կայքերին են թույլ տալիս կարդալ սերվերի ուղիղ կարգավիճակը։ Մեկական՝ ամեն տողում։",
+    "enterAnAddressAboveFirst": "Նախ մուտքագրիր հասցե վերևում",
+    "sitesThatMayShowIt2": "Կայքեր, որոնք կարող են ցույց տալ այն",
+    "onlyForShowingTheServers": "Միայն քո սեփական կայքում սերվերի անունը, քարտեզը և խաղացողներին ցույց տալու համար։ Դատարկ թող, եթե կայք չունես։",
+    "visitCounterCountsEachVisit": "Այցելությունների հաշվիչ<span>Հաշվում է քո կայքի յուրաքանչյուր այցելություն։ Հասցեներ չի պահում և cookie-ներ չի դնում։ Պետք է կայք վերևում</span>",
+    "visitCounter": "Այցելությունների հաշվիչ",
+    "savedTokensAndLinksShow": "Պահված թոքեններն ու հղումները ցուցադրվում են Loner-Strike-ը գործարկող համակարգչում։ Այստեղ կարող ես դրանք փոխարինել։",
+    "saveAndUpdate": "Պահպանել և թարմացնել",
+    "install": "Տեղադրել",
+    "updatingTheService": "Ծառայությունը թարմացվում է…",
+    "settingUpTheService": "Ծառայությունը կարգավորվում է…",
+    "unsavedChanges": "Չպահպանված փոփոխություններ",
+    "settingUpInstalls": "Առաջին անգամ կարգավորումը կարող է մեկ-երկու րոպե տևել, քանի դեռ տեղադրվում է {{name}} ծրագիրը։",
+    "playingOn": "{{name}}, {{players}}/{{max_players}} խաղում են {{map}} քարտեզում",
+    "playingOnBots_one": "{{name}}, {{players}}/{{max_players}} խաղում են {{map}} քարտեզում ({{count}} բոտ)",
+    "playingOnBots_other": "{{name}}, {{players}}/{{max_players}} խաղում են {{map}} քարտեզում ({{count}} բոտ)",
+    "yourAddress": "քո հասցեն",
+    "running": "Աշխատում է",
+    "off": "Անջատված",
+    "turningOffBusy": "Անջատվում է…",
+    "settingUpInstallsService": "Առաջին անգամ կարգավորումը կարող է մեկ-երկու րոպե տևել, քանի դեռ տեղադրվում է ծառայությունը։",
+    "dnsRecordAt": "Ավելացրու DNS գրառում {{domain}} հասցեի համար՝ A տեսակի, ուղղված {{ip}} հասցեին։ Cloudflare-ի դեպքում օգտագործիր մոխրագույն ամպը (DNS only) կամ նարնջագույն ամպը՝ SSL/TLS ռեժիմը Full դրած։",
+    "dnsRecordAtServer": "Ավելացրու DNS գրառում {{domain}} հասցեի համար՝ A տեսակի, ուղղված սերվերի IP հասցեին։ Cloudflare-ի դեպքում օգտագործիր մոխրագույն ամպը (DNS only) կամ նարնջագույն ամպը՝ SSL/TLS ռեժիմը Full դրած։",
+    "pasteStatusAndCounter": "Տեղադրիր կարգավիճակի էջի հասցեն այնտեղ, որտեղ քո կայքն է այն պահանջում։ Հաշվիչի հասցեն գնում է այնտեղ, որտեղ պահանջվում է այցելությունների հաշվիչ։"
+  },
+  "hookField": {
+    "removedWhenYouSave": "Կհեռացվի պահպանելիս",
+    "saved": "Պահպանված է",
+    "webhookUrlFor": "Վեբհուկի URL՝ {{what}}",
+    "keep": "Պահել",
+    "remove": "Հեռացնել"
+  },
+  "secretInput": {
+    "hide": "Թաքցնել",
+    "show": "Ցույց տալ"
+  },
+  "portNote": {
+    "portInUse": "{{usualPort}} պորտն այս մեքենայում արդեն օգտագործվում է, ուստի այս սերվերն օգտագործում է {{port}} պորտը։ Cloudflare-ում օգտագործիր <code>http://localhost:{{port}}</code>։"
+  },
+  "pagesPreviews": {
+    "addCloudflarePagesPreviews": "Ավելացնել Cloudflare Pages previews",
+    "pagesProjectName": "Pages նախագծի անունը",
+    "add": "Ավելացնել",
+    "cancel": "Չեղարկել"
+  },
+  "health": {
+    "sharedControl": "Ընդհանուր կառավարում",
+    "fastDownloads": "Արագ ներբեռնումներ",
+    "discordLiveMessage": "Discord-ի ուղիղ հաղորդագրություն",
+    "discordPosts": "Discord-ի հրապարակումներ",
+    "checkingTheRestFromOutside": "Մնացածը ստուգվում է դրսից…",
+    "working": "Աշխատում է",
+    "notWorking": "Չի աշխատում՝ {{why}}",
+    "checkAgain": "Նորից ստուգել",
+    "checking": "Ստուգվում է…"
+  },
+  "copyRow": {
+    "copied": "Պատճենվեց",
+    "couldntCopySelectTheText": "Չհաջողվեց պատճենել։ Փոխարենը նշիր տեքստը։",
+    "copy": "Պատճենել"
+  },
+  "hookHelp": {
+    "keptOnThisComputerAnd": "Պահվում է այս համակարգչում և սերվերում, ընթեռնելի է միայն դրանց ադմինիստրատորների համար։ Պահպանելուց հետո այլևս չի ցուցադրվում։"
+  },
+  "title": {
+    "websiteDownloadsDiscord": "Կայք, ներբեռնումներ և Discord"
+  },
+  "secretShow": {
+    "token": "Ցույց տալ թունելի թոքենը",
+    "live": "Ցույց տալ ուղիղ կարգավիճակի հաղորդագրությունը",
+    "busy": "Ցույց տալ «Երբ մարդիկ գալիս են» վեբհուկը"
+  },
+  "secretHide": {
+    "token": "Թաքցնել թունելի թոքենը",
+    "live": "Թաքցնել ուղիղ կարգավիճակի հաղորդագրությունը",
+    "busy": "Թաքցնել «Երբ մարդիկ գալիս են» վեբհուկը"
+  }
+}

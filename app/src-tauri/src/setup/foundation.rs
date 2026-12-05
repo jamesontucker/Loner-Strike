@@ -49,6 +49,13 @@ pub const REAPI: Pinned = Pinned {
     sha256: "f33a7435540bea8706db3fa948e51a85b511f5b18c383b97402a204dc5419195",
     what: "ReAPI",
 };
+/// Reunion (github.com/rehlds/ReUnion, GPL-3), the official release: dedicated servers let in
+/// other clients (reunion.rs). Never in the player's own game.
+pub const REUNION: Pinned = Pinned {
+    url: "https://github.com/rehlds/ReUnion/releases/download/0.2.0.34/reunion-0.2.0.34.zip",
+    sha256: "29745559cefdcaee78c847d16e3861a8981fb77afc7600a58bb1a8a57dfeb897",
+    what: "Reunion",
+};
 #[allow(dead_code)] // (tests)
 pub const METAMOD_DLL: &str = crate::gamebin::METAMOD_LIBLIST;
 

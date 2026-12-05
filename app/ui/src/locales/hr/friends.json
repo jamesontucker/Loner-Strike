@@ -171,7 +171,7 @@
     "saving": "Spremanje…"
   },
   "vps": {
-    "note": "Server {{name}} radi na stroju {{host}}, pa se prijatelji spajaju izravno na njega. Treba im Counter-Strike na Steamu.",
+    "note": "Server {{name}} radi na stroju {{host}}, pa se prijatelji spajaju izravno na njega. Treba im vlastita kopija igre Counter-Strike.",
     "canJoin": "Prijatelji sada mogu ući",
     "startServer": "Pokreni server i prijatelji mogu ući",
     "copyAddress": "Kopiraj adresu",
@@ -179,8 +179,8 @@
   },
   "sendThis": "Pošalji ovo prijateljima",
   "copyMessage": "Kopiraj poruku",
-  "note": "Treba im Counter-Strike na Steamu. Odaberi kako se spajaju.",
-  "noteServer": "Prijatelji ulaze na server {{name}}. Treba im Counter-Strike na Steamu. Odaberi kako se spajaju.",
+  "note": "Treba im vlastita kopija igre Counter-Strike. Odaberi kako se spajaju.",
+  "noteServer": "Prijatelji ulaze na server {{name}}. Treba im vlastita kopija igre Counter-Strike. Odaberi kako se spajaju.",
   "lanOnly": "Ovaj server pušta samo ljude na tvojoj mreži. Da ovo koristiš, u „Tko se može pridružiti“ odaberi „Svatko s adresom“ ili „Na popisu Steama“, zatim spremi.",
   "how": "Kako se prijatelji spajaju",
   "cantGetIn": "Prijatelji ne mogu ući? <link>Što provjeriti</link>.",

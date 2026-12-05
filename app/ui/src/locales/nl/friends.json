@@ -171,7 +171,7 @@
     "saving": "Bezig met opslaan…"
   },
   "vps": {
-    "note": "{{name}} draait op {{host}}, dus vrienden verbinden er rechtstreeks mee. Ze hebben Counter-Strike op Steam nodig.",
+    "note": "{{name}} draait op {{host}}, dus vrienden verbinden er rechtstreeks mee. Ze hebben hun eigen kopie van Counter-Strike nodig.",
     "canJoin": "Vrienden kunnen nu joinen",
     "startServer": "Start de server en vrienden kunnen joinen",
     "copyAddress": "Adres kopiëren",
@@ -179,8 +179,8 @@
   },
   "sendThis": "Stuur dit naar je vrienden",
   "copyMessage": "Bericht kopiëren",
-  "note": "Ze hebben Counter-Strike op Steam nodig. Kies hoe ze verbinden.",
-  "noteServer": "Vrienden joinen {{name}}. Ze hebben Counter-Strike op Steam nodig. Kies hoe ze verbinden.",
+  "note": "Ze hebben hun eigen kopie van Counter-Strike nodig. Kies hoe ze verbinden.",
+  "noteServer": "Vrienden joinen {{name}}. Ze hebben hun eigen kopie van Counter-Strike nodig. Kies hoe ze verbinden.",
   "lanOnly": "Deze server laat alleen mensen op je netwerk binnen. Kies om dit te gebruiken “Iedereen met het adres” of “Vermeld op Steam” bij “Wie mag joinen” en sla op.",
   "how": "Hoe vrienden verbinden",
   "cantGetIn": "Komen vrienden er niet in? <link>Wat je kunt controleren</link>.",

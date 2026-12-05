@@ -1,0 +1,73 @@
+{
+  "post": {
+    "couldntReachTheApp": "アプリに接続できませんでした。"
+  },
+  "useCopy": {
+    "lostTrackOfTheCopy": "コピーの進行状況を取得できなくなりました。届いたものはサーバーのマップで確認してください。",
+    "copied": "コピーしました。",
+    "couldntCopyThoseMaps": "それらのマップをコピーできませんでした。",
+    "stopping": "停止中…"
+  },
+  "copyProgress": {
+    "copyingMaps": "マップをコピー中…",
+    "stop": "停止",
+    "mapsAlreadyCopiedStayOn": "コピー済みのマップはサーバーに残ります。"
+  },
+  "copyToServers": {
+    "copyToAServer": "{{map}}をサーバーにコピー",
+    "theMapGoesWithWhat": "マップは必要なもの（テクスチャ、スカイ、モデル、サウンド、ボット用ファイル）と一緒にコピーされます。サーバーにすでにあるファイルはそのままです。",
+    "lookingAtYourServers": "サーバーを確認中…",
+    "youHaveNoServersThat": "セットアップ済みのサーバーがまだありません。",
+    "servers": "サーバー",
+    "hasIt": "あり",
+    "notInYourGame": "ゲームにありません",
+    "conditionZero": "Condition Zero",
+    "cs16": "CS 1.6",
+    "isAConditionZeroMap": "{{map}}はCondition Zeroのマップです。たいていCS 1.6でも動きますが、読み込めるか確認してください。",
+    "copy": "コピー",
+    "close": "閉じる",
+    "copyToServers_other": "{{count}}台のサーバーにコピー"
+  },
+  "copyFromGame": {
+    "copyingMapsTo": "マップを「{{name}}」にコピー中…",
+    "copyMapsFromYourGame": "ゲームからマップをコピー",
+    "mapsInYourGameThat": "ゲームにあって「{{name}}」にまだないマップ。それぞれ必要なものと一緒にコピーされ、サーバーにすでにあるファイルはそのままです。",
+    "lookingAtYourMaps": "マップを確認中…",
+    "hasEveryMapYourGame": "「{{name}}」にはゲームのマップがすべてあります。",
+    "searchYourMaps": "マップを検索",
+    "searchMaps": "マップを検索",
+    "mapType": "マップの種類",
+    "selectAll": "すべて選択",
+    "clear": "クリア",
+    "noMapsPickedYet": "マップが選択されていません",
+    "yourMaps": "自分のマップ",
+    "conditionZero": "Condition Zero · ",
+    "noMapsMatch": "一致するマップがありません。",
+    "conditionZeroMapsUsuallyWork": "Condition ZeroのマップはたいていCS 1.6でも動きますが、読み込めるか確認してください。",
+    "copy": "コピー",
+    "copying": "コピー中…",
+    "close": "閉じる",
+    "pickedSize_other": "マップ{{count}}個、{{size}}",
+    "copyMaps_other": "マップ{{count}}個をコピー"
+  },
+  "copyNote": {
+    "playersDownloadEachMapThe": "各マップは、サーバーで初めてプレイされるときにプレイヤーがダウンロードします。サーバーで高速ダウンロード（「ローテーション他 > 高速ダウンロード」）を使わないと、大量のマップはダウンロードが遅くなります。"
+  },
+  "cats": {
+    "recentlyPlayed": "最近プレイ",
+    "bombDefusal": "爆弾解除",
+    "hostageRescue": "人質救出",
+    "jailbreak": "Jailbreak",
+    "zombie": "ゾンビ",
+    "racing": "レース",
+    "arenaFun": "アリーナ＆お楽しみ",
+    "all": "すべて",
+    "favorites": "お気に入り",
+    "objectives": "目標系",
+    "surf": "サーフ",
+    "other": "その他"
+  },
+  "busy": {
+    "copyingMap": "{{map}}をコピー中…"
+  }
+}

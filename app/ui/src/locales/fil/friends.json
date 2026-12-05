@@ -171,7 +171,7 @@
     "saving": "Sine-save…"
   },
   "vps": {
-    "note": "Tumatakbo ang {{name}} sa {{host}}, kaya direktang kumokonekta dito ang barkada. Kailangan nila ng Counter-Strike sa Steam.",
+    "note": "Tumatakbo ang {{name}} sa {{host}}, kaya direktang kumokonekta dito ang barkada. Kailangan nila ng sarili nilang kopya ng Counter-Strike.",
     "canJoin": "Pwede nang sumali ang barkada",
     "startServer": "Simulan ang server at makakasali na ang barkada",
     "copyAddress": "Kopyahin ang address",
@@ -179,8 +179,8 @@
   },
   "sendThis": "Ipadala ito sa barkada mo",
   "copyMessage": "Kopyahin ang mensahe",
-  "note": "Kailangan nila ng Counter-Strike sa Steam. Piliin kung paano sila kokonekta.",
-  "noteServer": "Sasali ang barkada sa {{name}}. Kailangan nila ng Counter-Strike sa Steam. Piliin kung paano sila kokonekta.",
+  "note": "Kailangan nila ng sarili nilang kopya ng Counter-Strike. Piliin kung paano sila kokonekta.",
+  "noteServer": "Sasali ang barkada sa {{name}}. Kailangan nila ng sarili nilang kopya ng Counter-Strike. Piliin kung paano sila kokonekta.",
   "lanOnly": "Ang mga nasa network mo lang ang pinapapasok ng server na ito. Para gamitin ito, piliin ang “Kahit sino na may address” o “Nakalista sa Steam” sa “Sino ang pwedeng sumali”, tapos i-save.",
   "how": "Paano kumokonekta ang barkada",
   "cantGetIn": "Hindi makapasok ang barkada? <link>Ano ang dapat i-check</link>.",

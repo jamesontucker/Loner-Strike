@@ -66,7 +66,8 @@
     "thisPhone": "Лише для цього телефона.",
     "language": "Мова",
     "languageAuto": "Автоматично ({{name}})",
-    "switching": "Зміна мови…"
+    "switching": "Зміна мови…",
+    "gameStaysEnglish": "Сама гра показує текст англійською: Counter-Strike не вміє відображати літери цієї мови."
   },
   "notifications": {
     "title": "Сповіщення",

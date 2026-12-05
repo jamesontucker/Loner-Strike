@@ -99,3 +99,36 @@
 .sim-round.w2 { background: var(--ct); }
 .sim-never { margin: 10px 0 0; }
 .health-finding-actions { gap: 8px; flex-wrap: wrap; }
+
+/* the report's performance (PerfPanel.tsx) */
+.perf-verdict { margin: 0 0 12px; font-weight: 600; }
+.perf-verdict.good { color: var(--ok); }
+.perf-verdict.warn { color: var(--warn); }
+.perf-verdict.bad { color: var(--weak); }
+.perf-strip { position: relative; display: flex; align-items: flex-end; gap: 2px; height: 72px; margin: 14px 0 4px; padding: 0 2px; background: var(--bg); box-shadow: var(--sunken); border-radius: 2px; }
+.perf-bar { position: relative; flex: 1 1 0; min-width: 2px; max-width: 16px; height: 100%; }
+.perf-max, .perf-p99 { position: absolute; left: 0; right: 0; bottom: 0; border-radius: 2px 2px 0 0; }
+.perf-max { background: var(--bone-faint); opacity: .55; }
+.perf-max.spike { background: var(--weak); opacity: .9; }
+.perf-p99 { background: var(--ok); }
+.perf-line { position: absolute; left: 0; right: 0; border-top: 1px dashed var(--weak); opacity: .7; pointer-events: none; }
+.perf-table { width: 100%; max-width: 720px; margin-top: 14px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.perf-table caption { text-align: left; color: var(--bone-dim); font-size: 14px; padding-bottom: 6px; }
+.perf-table th { text-align: right; font-weight: 600; color: var(--bone-dim); font-size: 13px; padding: 4px 8px; }
+.perf-table td { text-align: right; padding: 5px 8px; border-top: 1px solid rgba(0, 0, 0, .18); }
+.perf-table th:first-child, .perf-table td:first-child { text-align: left; padding-left: 0; }
+.perf-table code { font-size: 13px; overflow-wrap: anywhere; }
+
+/* the mode balance tester (Balance.tsx) */
+.bal-skills { display: flex; gap: 6px; flex-wrap: wrap; }
+.bal-lines { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 14px; }
+.bal-line { display: grid; gap: 6px; }
+.bal-line .sim-sides { margin: 0; }
+.bal-head { font-size: 18px; font-weight: 600; }
+.bal-head.lean { color: var(--warn); }
+.bal-sub { color: var(--bone-dim); font-size: 14px; }
+.bal-table { width: 100%; max-width: 720px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.bal-table th { text-align: right; color: var(--bone-dim); font-weight: 600; font-size: 13px; padding: 4px 8px; }
+.bal-table td { text-align: right; padding: 5px 8px; border-top: 1px solid rgba(0, 0, 0, .18); }
+.bal-table th:first-child, .bal-table td:first-child { text-align: left; padding-left: 0; }
+.health-verdict.none { color: var(--bone-dim); background: transparent; box-shadow: inset 0 0 0 1px var(--bone-faint); }
