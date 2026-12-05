@@ -1498,6 +1498,7 @@
       "title": "Loo komponent",
       "help": "Loob komponendi olemi juurde (viiku „Olemi juures“ ühendatud või selle nimega olemi juurde), võtmetega nagu radius=160 capture_secs=8. Kui koht on blokeeritud (Unreali Spawn Collision Handling): „Spawni alati, eira kokkupõrkeid“ (Unreali Always Spawn: võib kinni jääda); „Proovi lähedast kohta, aga spawni alati“ (Adjust If Possible But Always Spawn); „Proovi lähedast kohta, ära spawni, kui on ikka blokeeritud“ (Adjust If Possible But Don't Spawn If Colliding); „Ära spawni, kui on blokeeritud“ (Do Not Spawn); või „Proovi uuesti iga N sekundi järel kuni M korda“ (0: kuni koht vabaneb). Lähedal tähendab „Lähedase koha max kaugus“ piires; „Liigutatud“ ütleb, et seda liigutati. Väljundid: „Siis“ jätkub kohe; „Spawnitud“, kui see on olemas, „Ebaõnnestus“, kui see loobub (uuesti proovimisel võivad need tulla hiljem); „Olem“, „Õnnestus“, „Liigutatud“ ja „Ebaõnnestumise põhjus“ (blokeeritud, olemikohad otsas, limiit täis, fail puudub, katsed otsas, vigane sisend) lasevad proovida varuplaani, näiteks teist kohta. Kus: „Olemi juures“ (olemi koht, nihutatud „Kohaliku nihkega“ olemi enda ette, paremale ja üles; see vaatab olemiga samas suunas, kui „Vaata samas suunas kui olem“ on sees, ja on pööratud „Pööramise nihke“ võrra) või „Asukohas“. „Pööramine (kallak, pööre, kreen)“ määrab suuna otse („Kiirusvektor“ ja „Skaala“ puuduvad: komponent on tsoon).",
       "risk": "Iga komponent on olem; eemalda need, mida enam ei vaja.",
+      "example": "Raundi alguses käivitub „Loo komponent“ ja selle tulemus prinditakse.",
       "in": {
         "exec": {
           "help": "Käivitab selle sõlme."
@@ -1868,6 +1869,7 @@
     "comp~loot_roll": {
       "title": "Loosi saak",
       "help": "Loosib saagitabelist (configs/gamemodes/loot.ini) ühe eseme, ainult selle või madalama taseme esemeid (0: mis tahes).",
+      "example": "Raundi alguses käivitub „Loosi saak“ ja selle tulemus prinditakse.",
       "in": {
         "exec": {
           "help": "Käivitab selle sõlme."
@@ -2003,6 +2005,7 @@
     "creature~spawn": {
       "title": "Spawni olend",
       "help": "Loob selle tüübi olendi olemi juurde (viiku „Olemi juures“ ühendatud või selle nimega olemi juurde). Vajab Loner-Strike'i bottide aju koos olenditega (silur ütleb, kui seda pole). Kui koht on blokeeritud (Unreali Spawn Collision Handling): „Spawni alati, eira kokkupõrkeid“ (Unreali Always Spawn: võib kinni jääda); „Proovi lähedast kohta, aga spawni alati“ (Adjust If Possible But Always Spawn); „Proovi lähedast kohta, ära spawni, kui on ikka blokeeritud“ (Adjust If Possible But Don't Spawn If Colliding); „Ära spawni, kui on blokeeritud“ (Do Not Spawn); või „Proovi uuesti iga N sekundi järel kuni M korda“ (0: kuni koht vabaneb). Lähedal tähendab „Lähedase koha max kaugus“ piires; „Liigutatud“ ütleb, et seda liigutati. Väljundid: „Siis“ jätkub kohe; „Spawnitud“, kui see on olemas, „Ebaõnnestus“, kui see loobub (uuesti proovimisel võivad need tulla hiljem); „Olem“, „Õnnestus“, „Liigutatud“ ja „Ebaõnnestumise põhjus“ (blokeeritud, olemikohad otsas, limiit täis, fail puudub, katsed otsas, vigane sisend) lasevad proovida varuplaani, näiteks teist kohta. Kus: „Olemi juures“ (olemi koht, nihutatud „Kohaliku nihkega“ olemi enda ette, paremale ja üles; see vaatab olemiga samas suunas, kui „Vaata samas suunas kui olem“ on sees, ja on pööratud „Pööramise nihke“ võrra) või „Asukohas“. „Pööramine (kallak, pööre, kreen)“ määrab suuna otse; „Kiirusvektor“ paneb selle liikuma (paigal olev asi kukub ja libiseb siis); „Skaala“ muudab mudelite ja sprite'ide suurust.",
+      "example": "Raundi alguses käivitub „Spawni olend“ ja selle tulemus prinditakse.",
       "in": {
         "exec": {
           "help": "Käivitab selle sõlme."
@@ -2306,6 +2309,7 @@
       "help": "Käivitab väljundi „Iga kord“ üks kord iga sobiva mängija kohta, siis väljundi „Siis“. „Kes“ ja „Tiim“ saab ühendada juhtmega (muutuja, „Vali“); „Ainult need“ käib selle asemel läbi mängijate massiivi („Mängijad raadiuses“...). „Katkesta“ peatab varem. Oma massiivi jaoks kasuta „Massiivid > Iga elemendi kohta“.",
       "more": "Käivitab väljundi „Iga kord“ üks kord iga sobiva mängija kohta, siis väljundi „Siis“. Viik „Mängija“ on väljundi „Iga kord“ sees jooksev mängija. „Kes“ on seade, kuni sellesse midagi ühendatakse (enumi „Kes“ muutuja, „Vali“); ühendatud „Tiim“ otsustab selle asemel. Ise tehtud massiivi jaoks kasuta „Massiivid > Iga elemendi kohta“.",
       "cost": "Kõige rohkem 32 mängijat, nii et see on odav. Sageli tiksuva sõlme „Korda“ sees see koguneb.",
+      "example": "Raundi alguses käivitub „Iga mängija kohta“ ja selle tulemus prinditakse.",
       "in": {
         "exec": {
           "help": "Käivitab selle sõlme."
@@ -2367,6 +2371,7 @@
       "title": "Iga olemi kohta",
       "help": "Käivitab väljundi „Iga kord“ üks kord iga teatud liiki või nimega olemi kohta (kõige rohkem 512), siis väljundi „Siis“. Liigi või nime saab ühendada juhtmega; „Ainult need“ käib selle asemel läbi olemite massiivi. „Katkesta“ peatab varem. Oma massiivi jaoks kasuta „Massiivid > Iga elemendi kohta“.",
       "cost": "Otsib iga käivitamisel läbi kogu kaardi. Raundi alguses sobib; kiires sõlmes „Korda“ võib see serverit aeglustada.",
+      "example": "Raundi alguses käivitub „Iga olemi kohta“ ja selle tulemus prinditakse.",
       "in": {
         "exec": {
           "help": "Käivitab selle sõlme."
@@ -2420,6 +2425,7 @@
     "flow~pick_player": {
       "title": "Vali juhuslik mängija",
       "help": "Valib juhuslikult ühe sobiva mängija („Leitud“) või käivitab väljundi „Pole“. „Kes“ ja „Tiim“ saab ühendada juhtmega; „Ainult need“ valib selle asemel mängijate massiivist.",
+      "example": "Raundi alguses käivitub „Vali juhuslik mängija“ ja selle tulemus prinditakse.",
       "in": {
         "exec": {
           "help": "Käivitab selle sõlme."
@@ -2472,6 +2478,7 @@
     "flow~pick_entity": {
       "title": "Vali juhuslik olem",
       "help": "Valib juhuslikult ühe teatud liiki või nimega olemi („Leitud“) või käivitab väljundi „Pole“. Liigi või nime saab ühendada juhtmega; „Ainult need“ valib selle asemel olemite massiivist.",
+      "example": "Raundi alguses käivitub „Vali juhuslik olem“ ja selle tulemus prinditakse.",
       "in": {
         "exec": {
           "help": "Käivitab selle sõlme."
@@ -3281,6 +3288,7 @@
     "up~perk_buy": {
       "title": "Osta perk",
       "help": "Mängija ostab perki selle hinnaga (1500 + 1000 iga tal juba oleva perki kohta, kõige rohkem 4); „Ostetud“ ütleb, kas see õnnestus.",
+      "example": "Kui mängija spawnib, käivitub „Osta perk“ ja selle tulemus prinditakse.",
       "in": {
         "exec": {
           "help": "Käivitab selle sõlme."
@@ -3422,6 +3430,7 @@
     "up~pickup": {
       "title": "Viska korjatav maha",
       "help": "Viskab olemi juurde korjatava asja; kes sellest üle kõnnib, võtab selle („Korjatav võetud“ ütleb, mis see oli). Liik nagu resupply, doublepay, onehit, airstrike või mis tahes, mida ise käsitled.",
+      "example": "Raundi alguses käivitub „Viska korjatav maha“ ja selle tulemus prinditakse.",
       "in": {
         "exec": {
           "help": "Käivitab selle sõlme."
@@ -3897,6 +3906,7 @@
     "npc~choose": {
       "title": "Ütle ja vali",
       "help": "NPC (või jutustaja, kui NPC-d pole ühendatud) ütleb rea ja mängija valib vastuse; iga vastus käivitab oma väljundi (hiljem, kui ta valib) ja „Valitud“ ütleb, milline (1–6; 0, kui ühtki). „Aeg sai läbi“: õigeks ajaks ei valitud. „Läks ära“: ta läks eemale, suri, lahkus või sulges selle. Iga teksti saab juhtmega anda (muutuja, tabeli lahter), nii et üks sõlm saab juhtida tervet vestlust andmetabelist; „Vastused“ määrab, mitu pakutakse (tühjad jäetakse välja). Üks vestlus mängija kohta: uus lõpetab vana (nagu „Läks ära“).",
+      "example": "Kui mängija spawnib, käivitub „Ütle ja vali“ ja selle tulemus prinditakse.",
       "in": {
         "exec": {
           "help": "Käivitab selle sõlme."
@@ -4133,6 +4143,7 @@
     "npc~spawn": {
       "title": "Spawni NPC",
       "help": "Loob NPC olemi juurde (ühendatud viiku „Olemi juures“), punkti või selle nimega olemi juurde. Selle mudel laaditakse koos kaardiga (models/...mdl). Kui koht on blokeeritud (Unreali Spawn Collision Handling): „Spawni alati, eira kokkupõrkeid“ (Unreali Always Spawn: võib kinni jääda); „Proovi lähedast kohta, aga spawni alati“ (Adjust If Possible But Always Spawn); „Proovi lähedast kohta, ära spawni, kui on ikka blokeeritud“ (Adjust If Possible But Don't Spawn If Colliding); „Ära spawni, kui on blokeeritud“ (Do Not Spawn); või „Proovi uuesti iga N sekundi järel kuni M korda“ (0: kuni koht vabaneb). Lähedal tähendab „Lähedase koha max kaugus“ piires; „Liigutatud“ ütleb, et seda liigutati. Väljundid: „Siis“ jätkub kohe; „Spawnitud“, kui see on olemas, „Ebaõnnestus“, kui see loobub (uuesti proovimisel võivad need tulla hiljem); „Olem“, „Õnnestus“, „Liigutatud“ ja „Ebaõnnestumise põhjus“ (blokeeritud, olemikohad otsas, limiit täis, fail puudub, katsed otsas, vigane sisend) lasevad proovida varuplaani, näiteks teist kohta. Kus: „Olemi juures“ (olemi koht, nihutatud „Kohaliku nihkega“ olemi enda ette, paremale ja üles; see vaatab olemiga samas suunas, kui „Vaata samas suunas kui olem“ on sees, ja on pööratud „Pööramise nihke“ võrra) või „Asukohas“. „Pööramine (kallak, pööre, kreen)“ määrab suuna otse; „Kiirusvektor“ paneb selle liikuma (paigal olev asi kukub ja libiseb siis); „Skaala“ muudab mudelite ja sprite'ide suurust.",
+      "example": "Raundi alguses käivitub „Spawni NPC“ ja selle tulemus prinditakse.",
       "in": {
         "exec": {
           "help": "Käivitab selle sõlme."
@@ -4264,6 +4275,7 @@
     "npc~spawn_use": {
       "title": "Spawni interaktiivne objekt",
       "help": "Loob interaktiivse objekti olemi juurde (ühendatud viiku „Olemi juures“), punkti või selle nimega olemi juurde: mudel, mida mängijad kasutavad (E), koos vihjega, kui nad seda vaatavad. „Kord raundis“: kasutatav üks kord raundis. Kui koht on blokeeritud (Unreali Spawn Collision Handling): „Spawni alati, eira kokkupõrkeid“ (Unreali Always Spawn: võib kinni jääda); „Proovi lähedast kohta, aga spawni alati“ (Adjust If Possible But Always Spawn); „Proovi lähedast kohta, ära spawni, kui on ikka blokeeritud“ (Adjust If Possible But Don't Spawn If Colliding); „Ära spawni, kui on blokeeritud“ (Do Not Spawn); või „Proovi uuesti iga N sekundi järel kuni M korda“ (0: kuni koht vabaneb). Lähedal tähendab „Lähedase koha max kaugus“ piires; „Liigutatud“ ütleb, et seda liigutati. Väljundid: „Siis“ jätkub kohe; „Spawnitud“, kui see on olemas, „Ebaõnnestus“, kui see loobub (uuesti proovimisel võivad need tulla hiljem); „Olem“, „Õnnestus“, „Liigutatud“ ja „Ebaõnnestumise põhjus“ (blokeeritud, olemikohad otsas, limiit täis, fail puudub, katsed otsas, vigane sisend) lasevad proovida varuplaani, näiteks teist kohta. Kus: „Olemi juures“ (olemi koht, nihutatud „Kohaliku nihkega“ olemi enda ette, paremale ja üles; see vaatab olemiga samas suunas, kui „Vaata samas suunas kui olem“ on sees, ja on pööratud „Pööramise nihke“ võrra) või „Asukohas“. „Pööramine (kallak, pööre, kreen)“ määrab suuna otse; „Kiirusvektor“ paneb selle liikuma (paigal olev asi kukub ja libiseb siis); „Skaala“ muudab mudelite ja sprite'ide suurust.",
+      "example": "Raundi alguses käivitub „Spawni interaktiivne objekt“ ja selle tulemus prinditakse.",
       "in": {
         "exec": {
           "help": "Käivitab selle sõlme."
@@ -4391,6 +4403,7 @@
     "proj~spawn": {
       "title": "Spawni mürsk",
       "help": "Laseb välja mudeli või sprite'i (laaditakse koos kaardiga). Kust: „Asukohas“, muidu „Olemi juures“ (mängija silmad), nihutatud „Kohaliku nihkega“ olemi enda ette, paremale ja üles (16 ette, kui sinna midagi pole ühendatud), muidu omaniku silmad. Kuhu: „Suund“, muidu „Pööramine“, muidu sinna, kuhu „Olemi juures“ (või omanik) vaatab, kui „Vaata samas suunas kui olem“ on sees, pööratud „Pööramise nihke“ võrra; ühendatud „Kiirusvektor“ määrab liikumise otse. Gravitatsioon 0 lendab otse; 1 kukub nagu granaat. „Põrked“: mitu korda põrkab seintelt enne peatumist. „Kahju“: sellele, mida tabab, või kõigele „Raadiuse“ piires (kaugemal vähem, kui „Sumbumine“ on sees). Tapud lähevad omaniku arvele. „Tabamusel“ käivitub hiljem ainult selle mürsu jaoks koos sellega, mida see tabas (ka iga põrke korral); „Aegumisel“, kui selle aeg saab otsa. Korraga lendab kõige rohkem 64; uus raund koristab need. Kui koht on blokeeritud (Unreali Spawn Collision Handling): „Spawni alati, eira kokkupõrkeid“ (Unreali Always Spawn: võib kinni jääda); „Proovi lähedast kohta, aga spawni alati“ (Adjust If Possible But Always Spawn); „Proovi lähedast kohta, ära spawni, kui on ikka blokeeritud“ (Adjust If Possible But Don't Spawn If Colliding); „Ära spawni, kui on blokeeritud“ (Do Not Spawn); või „Proovi uuesti iga N sekundi järel kuni M korda“ (0: kuni koht vabaneb). Lähedal tähendab „Lähedase koha max kaugus“ piires; „Liigutatud“ ütleb, et seda liigutati. Väljundid: „Siis“ jätkub kohe; „Spawnitud“, kui see on olemas, „Ebaõnnestus“, kui see loobub (uuesti proovimisel võivad need tulla hiljem); „Olem“, „Õnnestus“, „Liigutatud“ ja „Ebaõnnestumise põhjus“ (blokeeritud, olemikohad otsas, limiit täis, fail puudub, katsed otsas, vigane sisend) lasevad proovida varuplaani, näiteks teist kohta.",
+      "example": "Raundi alguses käivitub „Spawni mürsk“ ja selle tulemus prinditakse.",
       "in": {
         "exec": {
           "help": "Käivitab selle sõlme."
@@ -4793,6 +4806,7 @@
     "br~crate": {
       "title": "Loo kast",
       "help": "Loob olemi juurde kasti nende esemetega (saagiesemed: ak47@30@60 bandage:2 vest2).",
+      "example": "Raundi alguses käivitub „Loo kast“ ja selle tulemus prinditakse.",
       "in": {
         "exec": {
           "help": "Käivitab selle sõlme."
@@ -5314,6 +5328,7 @@
     "turret~place": {
       "title": "Paiguta kahurtorn",
       "help": "Paigutab kahurtorni sinna, kuhu mängija vaatab: komplektist või kahurtornide hinna eest.",
+      "example": "Kui mängija spawnib, käivitub „Paiguta kahurtorn“ ja selle tulemus prinditakse.",
       "in": {
         "exec": {
           "help": "Käivitab selle sõlme."
@@ -5617,6 +5632,7 @@
       "title": "Käivita serveri käsk",
       "help": "Käivitab serveri konsooli käsu, näiteks sv_gravity 400 või mp_restartgame 1. Käsud, mis puudutavad paroole, faile, pluginaid või panevad serveri kinni, lükatakse tagasi, ja korraga ainult üks käsk (ilma ; -ta). Seda kasutavad kogukonna režiimid näitavad märget „Käivitab serveri käske“.",
       "risk": "Lubatud on ainult mänguseaded ja lühike nimekiri ohutuid käske; kõik muu lükatakse tagasi ja „Käivitatud“ on ei. Kogukonna režiim, milles see on, näitab märget „Käivitab serveri käske“.",
+      "example": "Raundi alguses käivitub „Käivita serveri käsk“ ja selle tulemus prinditakse.",
       "in": {
         "exec": {
           "help": "Käivitab selle sõlme."
@@ -5646,6 +5662,7 @@
       "title": "Käivita AMX-i käsk",
       "help": "Käivitab AMX Mod X-i admini käsu (amx_slay, amx_slap...). amx_rcon, amx_cvar paroolidel, pluginate laadimine, bännid ja adminide muutmine lükatakse tagasi.",
       "risk": "Läbi lastakse ainult slap, slay, kick, say-käsud, kaardivahetused päris kaartidele ja lubatud seaded. Kogukonna režiim, milles see on, näitab märget „Käivitab AMX Mod X-i käske“.",
+      "example": "Raundi alguses käivitub „Käivita AMX-i käsk“ ja selle tulemus prinditakse.",
       "in": {
         "exec": {
           "help": "Käivitab selle sõlme."
@@ -6750,7 +6767,7 @@
     "player~look_at": {
       "title": "Vaata poole",
       "help": "Pöörab mängija vaate olemi või asukoha poole.",
-      "example": "Kui mängija spawnib, käivitub „Vaata“.",
+      "example": "Kui mängija spawnib, käivitub „Vaata poole“.",
       "in": {
         "exec": {
           "help": "Käivitab selle sõlme."
@@ -7408,6 +7425,7 @@
       "help": "Mudel (models/...mdl, laaditakse koos kaardiga) olemi kohal; tahke või mitte. Kui koht on blokeeritud (Unreali Spawn Collision Handling): „Spawni alati, eira kokkupõrkeid“ (Unreali Always Spawn: võib kinni jääda); „Proovi lähedast kohta, aga spawni alati“ (Adjust If Possible But Always Spawn); „Proovi lähedast kohta, ära spawni, kui on ikka blokeeritud“ (Adjust If Possible But Don't Spawn If Colliding); „Ära spawni, kui on blokeeritud“ (Do Not Spawn); või „Proovi uuesti iga N sekundi järel kuni M korda“ (0: kuni koht vabaneb). Lähedal tähendab „Lähedase koha max kaugus“ piires; „Liigutatud“ ütleb, et seda liigutati. Väljundid: „Siis“ jätkub kohe; „Spawnitud“, kui see on olemas, „Ebaõnnestus“, kui see loobub (uuesti proovimisel võivad need tulla hiljem); „Olem“, „Õnnestus“, „Liigutatud“ ja „Ebaõnnestumise põhjus“ (blokeeritud, olemikohad otsas, limiit täis, fail puudub, katsed otsas, vigane sisend) lasevad proovida varuplaani, näiteks teist kohta. Kus: „Olemi juures“ (olemi koht, nihutatud „Kohaliku nihkega“ olemi enda ette, paremale ja üles; see vaatab olemiga samas suunas, kui „Vaata samas suunas kui olem“ on sees, ja on pööratud „Pööramise nihke“ võrra) või „Asukohas“. „Pööramine (kallak, pööre, kreen)“ määrab suuna otse; „Kiirusvektor“ paneb selle liikuma (paigal olev asi kukub ja libiseb siis); „Skaala“ muudab mudelite ja sprite'ide suurust. „Kokkupõrge“: „Nagu „Tahke“ ütleb (32-ühikuline kast)“, „Puudub (saab läbi kõndida)“, „Kast, ainult mängijad“ või „Kast, mängijad ja kuulid“: mudeli enda suurune kast. Mängu ajal peatavad mõlemad kastid ka kuule (mootoril pole olemile ainult-mängijate tahkust; kaardiredaktoris on ainult mängijatele nähtamatu CLIP-brush).",
       "more": "Paneb mudeli maailma olemi kohale. Mudel laaditakse kaardi laadimisel, nii et see peab olema fail, mis on serveril ja mängijatel olemas.",
       "risk": "Iga objekt on olem; mängul on limiit (umbes 900). Eemalda objektid, mida enam ei vaja.",
+      "example": "Raundi alguses käivitub „Spawni objekt“ ja selle tulemus prinditakse.",
       "in": {
         "exec": {
           "help": "Käivitab selle sõlme."
@@ -8162,6 +8180,7 @@
     "fun~swap": {
       "title": "Vaheta kohad",
       "help": "Kaks elusat mängijat vahetavad kohad, vaatesuuna ja kiiruse. Mitte siis, kui kumbki jääks seina sisse kinni („Vahetatud“ on siis ei).",
+      "example": "Kui mängija spawnib, käivitub „Vaheta kohad“ ja selle tulemus prinditakse.",
       "in": {
         "exec": {
           "help": "Käivitab selle sõlme."
@@ -8408,6 +8427,7 @@
     "cast~player": {
       "title": "Mängijana",
       "help": "Teisendus (cast): kas see olem on mängija (ühendatud koht 1–32, ka botid)? „Õnnestus“ koos sellega mängijana, muidu „Ebaõnnestus“. Kasuta seda seal, kus olemi juhe peaks minema mängija viiku.",
+      "example": "Raundi alguses käivitub „Mängijana“ ja selle tulemus prinditakse.",
       "in": {
         "exec": {
           "help": "Käivitab selle sõlme."
@@ -8435,6 +8455,7 @@
     "cast~creature": {
       "title": "Olendina",
       "help": "Teisendus (cast): kas see olem on üks bottide aju olenditest? „Õnnestus“ koos sellega olendina (ja selle tüübiga), muidu „Ebaõnnestus“.",
+      "example": "Raundi alguses käivitub „Olendina“ ja selle tulemus prinditakse.",
       "in": {
         "exec": {
           "help": "Käivitab selle sõlme."
@@ -8584,6 +8605,7 @@
       "title": "Kutsu plugina funktsioon",
       "help": "Kutsub teise AMX Mod X-i plugina avalikku funktsiooni (faili järgi, nagu gm_components.amxx) kuni kahe arvuga; „Tulemus“ on see, mida see tagastab. Seda kasutavad kogukonna režiimid näitavad märget „kutsub teisi pluginaid“.",
       "risk": "Kutsub teist pluginat. Kui seda pluginat või funktsiooni pole, on „Kutsutud“ ei ja midagi ei juhtu. Kogukonna režiim, milles see on, näitab märget „kutsub teisi pluginaid“.",
+      "example": "Raundi alguses käivitub „Kutsu plugina funktsioon“ ja selle tulemus prinditakse.",
       "in": {
         "exec": {
           "help": "Käivitab selle sõlme."
@@ -8779,7 +8801,7 @@
     "event~reloaded": {
       "title": "Relva laadimine algas",
       "help": "Käivitub, kui mängija hakkab relva laadima.",
-      "example": "„Relv laaditud“ prindib oma väljundid serveri konsooli.",
+      "example": "„Relva laadimine algas“ prindib oma väljundid serveri konsooli.",
       "out": {
         "then": {
           "help": "Jätkub, kui see on tehtud."
@@ -9709,6 +9731,7 @@
     "dmg~block": {
       "title": "Blokeeri kahju",
       "help": "Kahju ei toimu. Ainult voos „Mängija saab kohe haiget“.",
+      "example": "Kui mängija saab kohe haiget, käivitub „Blokeeri kahju“.",
       "in": {
         "exec": {
           "help": "Käivitab selle sõlme."
@@ -9723,6 +9746,7 @@
     "dmg~scale": {
       "title": "Skaleeri kahju",
       "help": "Korrutab kahju (0,5 poolitab selle). Ainult voos „Mängija saab kohe haiget“.",
+      "example": "Kui mängija saab kohe haiget, käivitub „Skaleeri kahju“.",
       "in": {
         "exec": {
           "help": "Käivitab selle sõlme."
@@ -9747,6 +9771,7 @@
     "dmg~set": {
       "title": "Määra kahju",
       "help": "Määrab kahjuks selle. Ainult voos „Mängija saab kohe haiget“.",
+      "example": "Kui mängija saab kohe haiget, käivitub „Määra kahju“.",
       "in": {
         "exec": {
           "help": "Käivitab selle sõlme."
@@ -10379,6 +10404,7 @@
     "flow~do_n": {
       "title": "Tee N korda",
       "help": "Laseb voo läbi N korda, kuni lähtestamiseni.",
+      "example": "Raundi alguses käivitub „Tee N korda“ ja selle tulemus prinditakse.",
       "in": {
         "exec": {
           "help": "Käivitab selle sõlme."
@@ -10447,6 +10473,7 @@
     "flow~flipflop": {
       "title": "Vaheldumisi",
       "help": "Läheb väljundisse A, siis B, siis jälle A... „Kas A“ ütleb, kumba ta just tegi.",
+      "example": "Raundi alguses käivitub „Vaheldumisi“ ja selle tulemus prinditakse.",
       "in": {
         "exec": {
           "help": "Käivitab selle sõlme."
@@ -10471,6 +10498,7 @@
       "title": "For-tsükkel",
       "help": "Käivitab „Tsükli keha“ üks kord iga arvu kohta vahemikus „Esimene“ kuni „Viimane“ (kõige rohkem 10000 korda), siis „Lõpetatud“.",
       "cost": "Iga samm käivitab kõik, mis on ühendatud väljundiga „Tsükli keha“. Tuhanded sammud korraga võivad serveri hetkeks seisma panna.",
+      "example": "Raundi alguses käivitub „For-tsükkel“ ja selle tulemus prinditakse.",
       "in": {
         "exec": {
           "help": "Käivitab selle sõlme."
@@ -10512,6 +10540,7 @@
     "flow~for_loop_break": {
       "title": "For-tsükkel katkestusega",
       "help": "For-tsükkel, mis peatub varem, kui viiku „Katkesta“ tuleb voog.",
+      "example": "Raundi alguses käivitub „For-tsükkel katkestusega“ ja selle tulemus prinditakse.",
       "in": {
         "exec": {
           "help": "Käivitab selle sõlme."
@@ -10862,6 +10891,7 @@
     "creature~for_each": {
       "title": "Iga olendi kohta",
       "help": "Käivitab väljundi „Iga kord“ üks kord iga elusa olendi kohta (teatud tüüpi või mis tahes), siis väljundi „Siis“. Sõbralikud (kahurtornid) jäetakse välja. Iga käivitamisel kõik olendid: hoia see kaadripõhistest voogudest eemal.",
+      "example": "Raundi alguses käivitub „Iga olendi kohta“ ja selle tulemus prinditakse.",
       "in": {
         "exec": {
           "help": "Käivitab selle sõlme."
@@ -13963,21 +13993,21 @@
       }
     },
     "cd~start": {
-      "title": "Alusta jahtumist",
-      "help": "Alustab nime järgi (nagu dash) jahtumist „Sekundid“ ajaks: iga mängija, iga tiimi või kõigi jaoks. „Kas valmis“ ütleb ei, kuni see on läbi.",
-      "more": "Üks jahtumine võime nime kohta: iga mängija, iga tiimi või üks kõigi jaoks. Alusta seda, kui võimet kasutatakse, ja kontrolli enne uuesti lubamist sõlmega „Kas valmis“. Mängija jahtumised algavad tema lahkumisel puhtalt; uus kaart alustab kõik puhtalt.",
-      "example": "Raundi alguses käivitub „Alusta jahtumist“.",
+      "title": "Alusta ooteaega",
+      "help": "Alustab nime järgi (nagu dash) ooteaega „Sekundid“ ajaks: iga mängija, iga tiimi või kõigi jaoks. „Kas valmis“ ütleb ei, kuni see on läbi.",
+      "more": "Üks ooteaeg võime nime kohta: iga mängija, iga tiimi või üks kõigi jaoks. Alusta seda, kui võimet kasutatakse, ja kontrolli enne uuesti lubamist sõlmega „Kas valmis“. Mängija ooteajad algavad tema lahkumisel puhtalt; uus kaart alustab kõik puhtalt.",
+      "example": "Raundi alguses käivitub „Alusta ooteaega“.",
       "in": {
         "exec": {
           "help": "Käivitab selle sõlme."
         },
         "player": {
           "label": "Mängija",
-          "help": "Kelle jahtumine („Kellele“: iga mängija)."
+          "help": "Kelle ooteaeg („Kellele“: iga mängija)."
         },
         "team": {
           "label": "Tiim",
-          "help": "Millise tiimi jahtumine („Kellele“: iga tiim)."
+          "help": "Millise tiimi ooteaeg („Kellele“: iga tiim)."
         },
         "secs": {
           "label": "Sekundid",
@@ -14011,7 +14041,7 @@
     },
     "cd~ready": {
       "title": "Kas valmis",
-      "help": "Kas selle võime jahtumine on läbi (või pole kunagi alanud)?",
+      "help": "Kas selle võime ooteaeg on läbi (või pole kunagi alanud)?",
       "example": "Raundi alguses loetakse „Kas valmis“ ja prinditakse serveri konsooli.",
       "in": {
         "player": {
@@ -14046,10 +14076,10 @@
       }
     },
     "cd~left": {
-      "title": "Jahtumisaega jäänud",
-      "help": "Sekundid, kuni selle võime jahtumine on läbi (valmis olles 0).",
+      "title": "Ooteaega jäänud",
+      "help": "Sekundid, kuni selle võime ooteaeg on läbi (valmis olles 0).",
       "more": "Sobib HUD-i rea jaoks (Dash valmis 3 s pärast).",
-      "example": "Raundi alguses loetakse „Jahtumisaega jäänud“ ja prinditakse serveri konsooli.",
+      "example": "Raundi alguses loetakse „Ooteaega jäänud“ ja prinditakse serveri konsooli.",
       "in": {
         "player": {
           "label": "Mängija",
@@ -14083,9 +14113,9 @@
       }
     },
     "cd~reset": {
-      "title": "Lähtesta jahtumine",
-      "help": "Lõpetab jahtumise kohe (võime on jälle valmis).",
-      "example": "Raundi alguses käivitub „Lähtesta jahtumine“.",
+      "title": "Lähtesta ooteaeg",
+      "help": "Lõpetab ooteaja kohe (võime on jälle valmis).",
+      "example": "Raundi alguses käivitub „Lähtesta ooteaeg“.",
       "in": {
         "exec": {
           "help": "Käivitab selle sõlme."
@@ -14396,6 +14426,7 @@
       "help": "Parimad mängijad salvestatud väärtuse järgi („Salvestatud väärtus“ nimi), suurim või väikseim enne, ka võrguühenduseta mängijad (salvestusfail hoiab nende nimesid): „Iga kord“ käivitub iga koha kohta „Koha“, „Nime“ ja „Väärtusega“, siis „Siis“. Kohtade arv: „Parimate mängijate kohad“ režiimi limiitide seadetes (alguses 10).",
       "more": "Loeb salvestusfailist iga mängija ühe „Salvestatud väärtuse“ (selle nime järgi), nii et arvesse lähevad ka serverist puuduvad mängijad, viimati nähtud nimega. „Iga kord“ käivitub iga koha kohta, parim enne. Kohtade arv on „Parimate mängijate kohad“, seade režiimi grupis „Limiidid“, alguses 10 (kontrollid hoiatavad üle 50).",
       "cost": "Käib iga käivitamisel läbi kogu salvestusfaili: käivita seda aeg-ajalt (raundi alguses, vestluskäsuga), mitte igal tiksul.",
+      "example": "Raundi alguses käivitub „Parimad mängijad“ ja selle tulemus prinditakse.",
       "in": {
         "exec": {
           "help": "Käivitab selle sõlme."
@@ -14548,6 +14579,7 @@
     "col~set_solid": {
       "title": "Määra olemi kokkupõrge",
       "help": "Kuidas objekt, NPC või spawnitud asi kokku põrkab: tahke (blokeerib ja saab tabamusi), päästik (asjad lähevad läbi, aga see tunneb puudutusi) või läbitav (mitte midagi). Mitte mängijatele (nende jaoks on „Mängijad läbivad üksteist“).",
+      "example": "Raundi alguses käivitub „Määra olemi kokkupõrge“ ja selle tulemus prinditakse.",
       "in": {
         "exec": {
           "help": "Käivitab selle sõlme."
@@ -14581,6 +14613,7 @@
     "col~set_size": {
       "title": "Määra olemi suurus",
       "help": "Kast, mille olem enda alla võtab, miinimumide ja maksimumidena selle origin'ist (iga miinimum alla oma maksimumi). Mitte mängijatele: nende kast on mängu oma.",
+      "example": "Raundi alguses käivitub „Määra olemi suurus“ ja selle tulemus prinditakse.",
       "in": {
         "exec": {
           "help": "Käivitab selle sõlme."
@@ -14629,6 +14662,7 @@
     "col~takes_damage": {
       "title": "Olem saab kahju",
       "help": "Kas objektile või NPC-le saab haiget teha (sees) või mitte (väljas). Mitte mängijatele (nende jaoks on „Jumalarežiim“).",
+      "example": "Raundi alguses käivitub „Olem saab kahju“ ja selle tulemus prinditakse.",
       "in": {
         "exec": {
           "help": "Käivitab selle sõlme."
@@ -14674,6 +14708,7 @@
     "col~set_health": {
       "title": "Määra olemi elud",
       "help": "Määrab objekti või NPC elud (vähemalt 1; hävitamiseks kasuta selle enda kahju või eemaldamist). Mitte mängijatele (nende jaoks on „Määra elud“).",
+      "example": "Raundi alguses käivitub „Määra olemi elud“ ja selle tulemus prinditakse.",
       "in": {
         "exec": {
           "help": "Käivitab selle sõlme."
@@ -14706,6 +14741,7 @@
     "vol~spawn": {
       "title": "Spawni päästikuala",
       "help": "Nähtamatu kast või kera, mis ütleb, kes sisse ja välja läheb („Kattumise algus“, „Kattumise lõpp“). Kus: „Asukoht“ või „Olemi juures“ pluss „Kohalik nihe“ (X ette, Y paremale, Z üles selle suuna järgi) – kinnitatuna järgneb see olemile ja pöördub koos sellega. „Pööramine (kallak, pööre, kreen)“ pöörab kasti; kera eirab seda. Suurus on eraldi seade; „Kiirusvektor“ ja „Skaala“ ei kehti (ala ise ei liigu). „Kes loeb“: mängijad, olendid või mis tahes. Kontrollitakse kümme korda sekundis (üks otsing ala kohta). Nimi laseb sündmusel „Mängija puudutas päästikut“ ja kattumissündmustel selle välja valida. „Siis“ käivitub kohe, juhtugu mis tahes; „Spawnitud“ või „Ebaõnnestus“ ütleb, kumb, ja „Ebaõnnestumise põhjus“, miks (olemikohad otsas; limiit täis: „Päästikualasid korraga“ limiitides; või vigane sisend: „Olemi juures“ on kadunud ja asukohta pole). See pole tahke, nii et kohta ei kontrollita kunagi.",
+      "example": "Raundi alguses käivitub „Spawni päästikuala“ ja selle tulemus prinditakse.",
       "in": {
         "exec": {
           "help": "Käivitab selle sõlme."
@@ -17495,6 +17531,7 @@
     "ent~spawn_entity": {
       "title": "Spawni olem",
       "help": "Loob ühe mängu olemitest sinu võtmetega (võti=väärtus paarid nagu kaardis, nende vahel |: model=sprites/glow01.spr|rendercolor=255 0 0|targetname=door_fx). Loetletud on ainult klassid, mida on mängu ajal ohutu luua: efektid, helid, markerid, releed, korjatavad. Mitte kunagi mängijad, worldspawn, game_* serverijuhtimised ega midagi, mis käske käivitab. Võtmetes nimetatud failid laaditakse koos kaardiga; kui mõnda serveris pole, jäetakse see vahele, mitte kunagi krahh. Kus: „Olemi juures“ (olemi koht, nihutatud „Kohaliku nihkega“ olemi enda ette, paremale ja üles; see vaatab olemiga samas suunas, kui „Vaata samas suunas kui olem“ on sees, ja on pööratud „Pööramise nihke“ võrra) või „Asukohas“. „Pööramine (kallak, pööre, kreen)“ määrab suuna otse; „Kiirusvektor“ paneb selle liikuma (paigal olev asi kukub ja libiseb siis); „Skaala“ muudab mudelite ja sprite'ide suurust. Kui koht on blokeeritud (Unreali Spawn Collision Handling): „Spawni alati, eira kokkupõrkeid“ (Unreali Always Spawn: võib kinni jääda); „Proovi lähedast kohta, aga spawni alati“ (Adjust If Possible But Always Spawn); „Proovi lähedast kohta, ära spawni, kui on ikka blokeeritud“ (Adjust If Possible But Don't Spawn If Colliding); „Ära spawni, kui on blokeeritud“ (Do Not Spawn); või „Proovi uuesti iga N sekundi järel kuni M korda“ (0: kuni koht vabaneb). Lähedal tähendab „Lähedase koha max kaugus“ piires; „Liigutatud“ ütleb, et seda liigutati. Väljundid: „Siis“ jätkub kohe; „Spawnitud“, kui see on olemas, „Ebaõnnestus“, kui see loobub (uuesti proovimisel võivad need tulla hiljem); „Olem“, „Õnnestus“, „Liigutatud“ ja „Ebaõnnestumise põhjus“ (blokeeritud, olemikohad otsas, limiit täis, fail puudub, katsed otsas, vigane sisend) lasevad proovida varuplaani, näiteks teist kohta. „Kokkupõrge“ (mudeliklass: cycler_sprite, cycler): „Nagu klass selle teeb“, „Puudub (saab läbi kõndida)“, „Kast, ainult mängijad“ või „Kast, mängijad ja kuulid“: mudeli enda suurune kast. Mängu ajal peatavad mõlemad kastid ka kuule (mootoril pole olemile ainult-mängijate tahkust; kaardiredaktoris on ainult mängijatele nähtamatu CLIP-brush).",
+      "example": "Raundi alguses käivitub „Spawni olem“ ja selle tulemus prinditakse.",
       "in": {
         "exec": {
           "help": "Käivitab selle sõlme."
@@ -17637,6 +17674,7 @@
     "ent~spawn_weapon": {
       "title": "Spawni relv maha",
       "help": "Maas lebav relv või ese, mida korjatakse üles nagu kaardi enda oma: mis tahes Counter-Strike'i relv, granaat, soomus või kilp (kilp ja nimekirjas M249-le järgnevad relvad vajavad Loner-Strike'i mängu-DLL-i). Varumoon antakse ülesvõtmisel kaasa (-1: mängu tavaline). „Tagasi pärast“ toob selle tagasi nii mitu sekundit pärast võtmist (0: järgmisel raundil, nagu mäng teeb). Kus: „Olemi juures“ (olemi koht, nihutatud „Kohaliku nihkega“ olemi enda ette, paremale ja üles; see vaatab olemiga samas suunas, kui „Vaata samas suunas kui olem“ on sees, ja on pööratud „Pööramise nihke“ võrra) või „Asukohas“. „Pööramine (kallak, pööre, kreen)“ määrab suuna otse; „Kiirusvektor“ paneb selle liikuma (paigal olev asi kukub ja libiseb siis); „Skaala“ muudab mudelite ja sprite'ide suurust. Kui koht on blokeeritud (Unreali Spawn Collision Handling): „Spawni alati, eira kokkupõrkeid“ (Unreali Always Spawn: võib kinni jääda); „Proovi lähedast kohta, aga spawni alati“ (Adjust If Possible But Always Spawn); „Proovi lähedast kohta, ära spawni, kui on ikka blokeeritud“ (Adjust If Possible But Don't Spawn If Colliding); „Ära spawni, kui on blokeeritud“ (Do Not Spawn); või „Proovi uuesti iga N sekundi järel kuni M korda“ (0: kuni koht vabaneb). Lähedal tähendab „Lähedase koha max kaugus“ piires; „Liigutatud“ ütleb, et seda liigutati. Väljundid: „Siis“ jätkub kohe; „Spawnitud“, kui see on olemas, „Ebaõnnestus“, kui see loobub (uuesti proovimisel võivad need tulla hiljem); „Olem“, „Õnnestus“, „Liigutatud“ ja „Ebaõnnestumise põhjus“ (blokeeritud, olemikohad otsas, limiit täis, fail puudub, katsed otsas, vigane sisend) lasevad proovida varuplaani, näiteks teist kohta.",
+      "example": "Raundi alguses käivitub „Spawni relv maha“ ja selle tulemus prinditakse.",
       "in": {
         "exec": {
           "help": "Käivitab selle sõlme."
@@ -17830,6 +17868,7 @@
     },
     "spatial~nearest_player": {
       "title": "Lähim mängija",
+      "help": "Punktile või olemile lähim mängija (mitte olem ise) „Max kauguse“ piires; mitte keegi, kui pole.",
       "example": "Raundi alguses loetakse „Lähim mängija“ ja prinditakse serveri konsooli.",
       "in": {
         "pos": {
@@ -17847,11 +17886,13 @@
           "help": "Mängija."
         },
         "dist": {
+          "label": "Kaugus",
           "help": "Kaugus: arv."
         }
       },
       "params": {
         "max": {
+          "label": "Max kaugus",
           "help": "Arv vahemikus 1 kuni 16384."
         },
         "alive": {
@@ -17866,10 +17907,21 @@
             "t": "Terroristid",
             "ct": "Antiterroristid"
           }
+        },
+        "bots": {
+          "label": "Kes",
+          "help": "Vali üks: Botid ja inimesed, Ainult inimesed, Ainult botid.",
+          "choices": {
+            "all": "Botid ja inimesed",
+            "humans": "Ainult inimesed",
+            "bots": "Ainult botid"
+          }
         }
       }
     },
     "spatial~entities_in_radius": {
+      "title": "Olemid raadiuses",
+      "help": "Olemid punkti või olemi ümber „Raadiuse“ piires, teatud klassist või mis tahes, massiivina (kuni režiimi limiitide seadeni, alguses 64). Mängijaid ei loetleta (kasuta sõlme „Mängijad raadiuses“).",
       "in": {
         "pos": {
           "label": "Punkti ümber",
@@ -17896,11 +17948,15 @@
           "help": "Arv vahemikus 1 kuni 32768. Kui samanimelisse viiku tuleb juhe, kasutatakse seda."
         },
         "class": {
+          "label": "Klass (tühi: mis tahes)",
           "help": "Nimi, nagu kaart või mäng seda tunneb (tähed, numbrid, _ . -)."
         }
       }
     },
     "spatial~nearest_entity": {
+      "title": "Lähim olem",
+      "help": "Punktile või olemile lähim teatud klassi olem „Max kauguse“ piires; mitte midagi, kui pole. Mängijaid ei loeta.",
+      "example": "Raundi alguses loetakse „Lähim olem“ ja prinditakse serveri konsooli.",
       "in": {
         "pos": {
           "label": "Punkti ümber",
@@ -17917,6 +17973,7 @@
           "help": "Olem."
         },
         "dist": {
+          "label": "Kaugus",
           "help": "Kaugus: arv."
         }
       },
@@ -17926,11 +17983,15 @@
           "help": "Nimi, nagu kaart või mäng seda tunneb (tähed, numbrid, _ . -)."
         },
         "max": {
+          "label": "Max kaugus",
           "help": "Arv vahemikus 1 kuni 32768."
         }
       }
     },
     "spatial~line_of_sight": {
+      "title": "Nähtavus",
+      "help": "Kas A ja B vahel (kumbki olem või punkt) on vaba joon? Ühendatud olemid seda ei blokeeri (mängija puhul kasutatakse silmi). „Tabamuskoht“ on koht, kus miski ette jäi.",
+      "example": "Raundi alguses loetakse „Nähtavus“ ja prinditakse serveri konsooli.",
       "in": {
         "a": {
           "label": "A",
@@ -17950,25 +18011,64 @@
         }
       },
       "out": {
+        "clear": {
+          "label": "Vaba",
+          "help": "Vaba: jah või ei."
+        },
         "hit": {
+          "label": "Tabamuskoht",
           "help": "Tabamuskoht: asukoht või suund (X, Y, Z)."
         }
       },
       "params": {
         "monsters": {
+          "label": "Olendid ja mängijad blokeerivad",
           "help": "Sees või väljas."
         }
       }
     },
     "random~chance": {
+      "title": "Juhuslik tõenäosus",
+      "help": "Jah „Protsendi“ % juhtudest (iga arvutamisel uus veeretus).",
+      "example": "Raundi alguses loetakse „Juhuslik tõenäosus“ ja prinditakse serveri konsooli.",
+      "in": {
+        "pct": {
+          "label": "Protsent",
+          "help": "Protsent: arv. Jäta tühjaks, et kasutada seadet."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Jah",
+          "help": "Jah: jah või ei."
+        }
+      },
       "params": {
         "pct": {
+          "label": "Protsent",
           "help": "Arv vahemikus 0 kuni 100. Kui samanimelisse viiku tuleb juhe, kasutatakse seda."
         }
       }
     },
+    "random~bool": {
+      "title": "Juhuslik jah/ei",
+      "help": "Jah või ei, kumbki pooltel juhtudel.",
+      "example": "Raundi alguses loetakse „Juhuslik jah/ei“ ja prinditakse serveri konsooli.",
+      "out": {
+        "out": {
+          "label": "Jah",
+          "help": "Jah: jah või ei."
+        }
+      }
+    },
     "random~weighted": {
+      "title": "Kaalutud juhuslik valik",
+      "help": "Valib kaalude massiivist indeksi (kaal 3 valitakse kolm korda sagedamini kui 1); ühendatud „Elementidega“ ka selle indeksi elemendi. -1, kui kõik kaalud on 0.",
       "in": {
+        "weights": {
+          "label": "Kaalud",
+          "help": "Kaalud: arvude massiiv. Vajab juhet."
+        },
         "items": {
           "label": "Esemed",
           "help": "Esemed: massiiv väljal „Sisaldab“ määratud tüübist. Valikuline."
@@ -17992,10 +18092,29 @@
       }
     },
     "math~map_range": {
+      "title": "Teisenda vahemik",
+      "help": "Ühest vahemikust teise viidud väärtus: „Sisse min“..„Sisse max“ muutub „Välja min“..„Välja max“-iks („Piira“ hoiab selle sees).",
+      "example": "Raundi alguses loetakse „Teisenda vahemik“ ja prinditakse serveri konsooli.",
       "in": {
         "a": {
           "label": "Väärtus",
           "help": "Väärtus: arv. Jäta tühjaks, et kasutada seadet."
+        },
+        "in_min": {
+          "label": "Sisse min",
+          "help": "Sisse min: arv. Jäta tühjaks, et kasutada seadet."
+        },
+        "in_max": {
+          "label": "Sisse max",
+          "help": "Sisse max: arv. Jäta tühjaks, et kasutada seadet."
+        },
+        "out_min": {
+          "label": "Välja min",
+          "help": "Välja min: arv. Jäta tühjaks, et kasutada seadet."
+        },
+        "out_max": {
+          "label": "Välja max",
+          "help": "Välja max: arv. Jäta tühjaks, et kasutada seadet."
         }
       },
       "out": {
@@ -18010,23 +18129,37 @@
           "help": "Arv vahemikus -100000 kuni 100000. Kui samanimelisse viiku tuleb juhe, kasutatakse seda."
         },
         "in_min": {
+          "label": "Sisse min",
           "help": "Arv vahemikus -100000 kuni 100000. Kui samanimelisse viiku tuleb juhe, kasutatakse seda."
         },
         "in_max": {
+          "label": "Sisse max",
           "help": "Arv vahemikus -100000 kuni 100000. Kui samanimelisse viiku tuleb juhe, kasutatakse seda."
         },
         "out_min": {
+          "label": "Välja min",
           "help": "Arv vahemikus -100000 kuni 100000. Kui samanimelisse viiku tuleb juhe, kasutatakse seda."
         },
         "out_max": {
+          "label": "Välja max",
           "help": "Arv vahemikus -100000 kuni 100000. Kui samanimelisse viiku tuleb juhe, kasutatakse seda."
         },
         "clamp": {
+          "label": "Piira",
           "help": "Sees või väljas."
         }
       }
     },
     "math~trig": {
+      "title": "Sin / Cos / Tan",
+      "help": "Nurga siinus, koosinus või tangens (kraadides või radiaanides).",
+      "example": "Raundi alguses loetakse „Sin / Cos / Tan“ ja prinditakse serveri konsooli.",
+      "in": {
+        "a": {
+          "label": "Nurk",
+          "help": "Nurk: arv. Jäta tühjaks, et kasutada seadet."
+        }
+      },
       "out": {
         "out": {
           "label": "Tulemus",
@@ -18035,14 +18168,32 @@
       },
       "params": {
         "a": {
+          "label": "Nurk",
           "help": "Arv vahemikus -100000 kuni 100000. Kui samanimelisse viiku tuleb juhe, kasutatakse seda."
         },
         "op": {
-          "label": "Tehe"
+          "label": "Tehe",
+          "help": "Vali üks: Sin, Cos, Tan.",
+          "choices": {
+            "sin": "Sin",
+            "cos": "Cos",
+            "tan": "Tan"
+          }
+        },
+        "unit": {
+          "label": "Nurgad ühikutes",
+          "help": "Vali üks: Kraadid, Radiaanid.",
+          "choices": {
+            "deg": "Kraadid",
+            "rad": "Radiaanid"
+          }
         }
       }
     },
     "math~atan2": {
+      "title": "Atan2",
+      "help": "Suuna X, Y nurk (X-teljest, -180..180 kraadi või radiaanides).",
+      "example": "Raundi alguses loetakse „Atan2“ ja prinditakse serveri konsooli.",
       "in": {
         "y": {
           "label": "Y",
@@ -18053,6 +18204,12 @@
           "help": "X: arv. Jäta tühjaks, et kasutada seadet."
         }
       },
+      "out": {
+        "out": {
+          "label": "Nurk",
+          "help": "Nurk: arv."
+        }
+      },
       "params": {
         "y": {
           "label": "Y",
@@ -18061,10 +18218,27 @@
         "x": {
           "label": "X",
           "help": "Arv vahemikus -100000 kuni 100000. Kui samanimelisse viiku tuleb juhe, kasutatakse seda."
+        },
+        "unit": {
+          "label": "Nurgad ühikutes",
+          "help": "Vali üks: Kraadid, Radiaanid.",
+          "choices": {
+            "deg": "Kraadid",
+            "rad": "Radiaanid"
+          }
         }
       }
     },
     "math~angle_convert": {
+      "title": "Kraadid / radiaanid",
+      "help": "Kraadid radiaanideks või radiaanid kraadideks.",
+      "example": "Raundi alguses loetakse „Kraadid / radiaanid“ ja prinditakse serveri konsooli.",
+      "in": {
+        "a": {
+          "label": "Nurk",
+          "help": "Nurk: arv. Jäta tühjaks, et kasutada seadet."
+        }
+      },
       "out": {
         "out": {
           "label": "Tulemus",
@@ -18073,14 +18247,23 @@
       },
       "params": {
         "a": {
+          "label": "Nurk",
           "help": "Arv vahemikus -100000 kuni 100000. Kui samanimelisse viiku tuleb juhe, kasutatakse seda."
         },
         "op": {
-          "label": "Tehe"
+          "label": "Tehe",
+          "help": "Vali üks: Kraadid radiaanideks, Radiaanid kraadideks.",
+          "choices": {
+            "to_rad": "Kraadid radiaanideks",
+            "to_deg": "Radiaanid kraadideks"
+          }
         }
       }
     },
     "flow~nearly_equal": {
+      "title": "Peaaegu võrdne",
+      "help": "Kas A ja B on üksteisest „Lubatud hälbe“ piires (arvude jaoks, mis tulid arvutustest ja on harva täpselt võrdsed)?",
+      "example": "Raundi alguses loetakse „Peaaegu võrdne“ ja prinditakse serveri konsooli.",
       "in": {
         "a": {
           "label": "A",
@@ -18089,6 +18272,16 @@
         "b": {
           "label": "B",
           "help": "B: arv. Jäta tühjaks, et kasutada seadet."
+        },
+        "tol": {
+          "label": "Lubatud hälve",
+          "help": "Lubatud hälve: arv. Jäta tühjaks, et kasutada seadet."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Peaaegu võrdne",
+          "help": "Peaaegu võrdne: jah või ei."
         }
       },
       "params": {
@@ -18101,31 +18294,53 @@
           "help": "Arv vahemikus -100000 kuni 100000. Kui samanimelisse viiku tuleb juhe, kasutatakse seda."
         },
         "tol": {
+          "label": "Lubatud hälve",
           "help": "Arv vahemikus 0 kuni 100000. Kui samanimelisse viiku tuleb juhe, kasutatakse seda."
         }
       }
     },
     "text~split": {
+      "title": "Tükelda tekst",
+      "help": "Tekst, mis on lõigatud iga „Eraldaja“ kohalt, tekstide massiivina (kõige rohkem 64 tükki; tühjad tükid jäävad alles).",
       "in": {
         "a": {
           "label": "Tekst",
           "help": "Tekst. Vajab juhet."
+        },
+        "sep": {
+          "label": "Eraldaja",
+          "help": "Eraldaja: tekst. Jäta tühjaks, et kasutada seadet."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Tükid",
+          "help": "Tükid: tekstide massiiv."
         }
       },
       "params": {
         "sep": {
+          "label": "Eraldaja",
           "help": "Tekst: tähed, numbrid, tühikud ja tavalised kirjavahemärgid. Kui samanimelisse viiku tuleb juhe, kasutatakse seda."
         }
       }
     },
     "text~replace": {
+      "title": "Asenda tekst",
+      "help": "Tekst, kus iga „Otsi“ on asendatud väärtusega „Millega“ (suur- ja väiketähtedel on vahe).",
+      "example": "Raundi alguses loetakse „Asenda tekst“ ja prinditakse serveri konsooli.",
       "in": {
         "a": {
           "label": "Tekst",
           "help": "Tekst. Vajab juhet."
         },
         "find": {
+          "label": "Otsi",
           "help": "Otsi: tekst. Jäta tühjaks, et kasutada seadet."
+        },
+        "with": {
+          "label": "Millega",
+          "help": "Millega: tekst. Jäta tühjaks, et kasutada seadet."
         }
       },
       "out": {
@@ -18136,18 +18351,31 @@
       },
       "params": {
         "find": {
+          "label": "Otsi",
           "help": "Tekst: tähed, numbrid, tühikud ja tavalised kirjavahemärgid. Kui samanimelisse viiku tuleb juhe, kasutatakse seda."
         },
         "with": {
+          "label": "Millega",
           "help": "Tekst: tähed, numbrid, tühikud ja tavalised kirjavahemärgid. Kui samanimelisse viiku tuleb juhe, kasutatakse seda."
         }
       }
     },
     "text~substring": {
+      "title": "Alamtekst",
+      "help": "Osa tekstist: „Pikkus“ märki alates „Algusest“ (esimene on 0).",
+      "example": "Raundi alguses loetakse „Alamtekst“ ja prinditakse serveri konsooli.",
       "in": {
         "a": {
           "label": "Tekst",
           "help": "Tekst. Vajab juhet."
+        },
+        "start": {
+          "label": "Algus",
+          "help": "Algus: arv. Jäta tühjaks, et kasutada seadet."
+        },
+        "len": {
+          "label": "Pikkus",
+          "help": "Pikkus: arv. Jäta tühjaks, et kasutada seadet."
         }
       },
       "out": {
@@ -18158,14 +18386,19 @@
       },
       "params": {
         "start": {
+          "label": "Algus",
           "help": "Arv vahemikus 0 kuni 127. Kui samanimelisse viiku tuleb juhe, kasutatakse seda."
         },
         "len": {
+          "label": "Pikkus",
           "help": "Arv vahemikus 0 kuni 127. Kui samanimelisse viiku tuleb juhe, kasutatakse seda."
         }
       }
     },
     "text~upper": {
+      "title": "Suurtähed",
+      "help": "TEKST SUURTÄHTEDEGA.",
+      "example": "Raundi alguses loetakse „Suurtähed“ ja prinditakse serveri konsooli.",
       "in": {
         "a": {
           "label": "Tekst",
@@ -18180,6 +18413,9 @@
       }
     },
     "text~lower": {
+      "title": "Väiketähed",
+      "help": "tekst väiketähtedega.",
+      "example": "Raundi alguses loetakse „Väiketähed“ ja prinditakse serveri konsooli.",
       "in": {
         "a": {
           "label": "Tekst",
@@ -18194,6 +18430,9 @@
       }
     },
     "text~trim": {
+      "title": "Kärbi tühikud",
+      "help": "Tekst ilma tühikuteta alguses ja lõpus.",
+      "example": "Raundi alguses loetakse „Kärbi tühikud“ ja prinditakse serveri konsooli.",
       "in": {
         "a": {
           "label": "Tekst",
@@ -18208,32 +18447,72 @@
       }
     },
     "text~starts_with": {
+      "title": "Algab tekstiga",
+      "help": "Kas tekst algab sellega (suur- ja väiketähtedel pole vahet)?",
+      "example": "Raundi alguses loetakse „Algab tekstiga“ ja prinditakse serveri konsooli.",
       "in": {
         "a": {
           "label": "Tekst",
           "help": "Tekst. Vajab juhet."
+        },
+        "b": {
+          "label": "Algus",
+          "help": "Algus: tekst. Jäta tühjaks, et kasutada seadet."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Algab",
+          "help": "Algab: jah või ei."
         }
       },
       "params": {
         "b": {
+          "label": "Algus",
           "help": "Tekst: tähed, numbrid, tühikud ja tavalised kirjavahemärgid. Kui samanimelisse viiku tuleb juhe, kasutatakse seda."
         }
       }
     },
     "text~ends_with": {
+      "title": "Lõpeb tekstiga",
+      "help": "Kas tekst lõpeb sellega (suur- ja väiketähtedel pole vahet)?",
+      "example": "Raundi alguses loetakse „Lõpeb tekstiga“ ja prinditakse serveri konsooli.",
       "in": {
         "a": {
           "label": "Tekst",
           "help": "Tekst. Vajab juhet."
+        },
+        "b": {
+          "label": "Lõpp",
+          "help": "Lõpp: tekst. Jäta tühjaks, et kasutada seadet."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Lõpeb",
+          "help": "Lõpeb: jah või ei."
         }
       },
       "params": {
         "b": {
+          "label": "Lõpp",
           "help": "Tekst: tähed, numbrid, tühikud ja tavalised kirjavahemärgid. Kui samanimelisse viiku tuleb juhe, kasutatakse seda."
         }
       }
     },
     "text~join": {
+      "title": "Ühenda massiiv",
+      "help": "Massiivi tekstid üheks, nende vahel „Eraldaja“ (nii palju, kui 127 märki mahub).",
+      "in": {
+        "array": {
+          "label": "Tekstid",
+          "help": "Tekstid: tekstide massiiv. Vajab juhet."
+        },
+        "sep": {
+          "label": "Eraldaja",
+          "help": "Eraldaja: tekst. Jäta tühjaks, et kasutada seadet."
+        }
+      },
       "out": {
         "out": {
           "label": "Tekst",
@@ -18242,11 +18521,15 @@
       },
       "params": {
         "sep": {
+          "label": "Eraldaja",
           "help": "Tekst: tähed, numbrid, tühikud ja tavalised kirjavahemärgid. Kui samanimelisse viiku tuleb juhe, kasutatakse seda."
         }
       }
     },
     "text~format_time": {
+      "title": "Vorminda aeg",
+      "help": "Sekundid kellana: 1:05 või 1:02:05 („Automaatne“: tunnid ainult siis, kui neid on).",
+      "example": "Raundi alguses loetakse „Vorminda aeg“ ja prinditakse serveri konsooli.",
       "in": {
         "secs": {
           "label": "Sekundid",
@@ -18258,9 +18541,29 @@
           "label": "Tekst",
           "help": "Tekst."
         }
+      },
+      "params": {
+        "style": {
+          "label": "Stiil",
+          "help": "Vali üks: Automaatne, m:ss, h:mm:ss.",
+          "choices": {
+            "auto": "Automaatne",
+            "ms": "m:ss",
+            "hms": "h:mm:ss"
+          }
+        }
       }
     },
     "text~format_number": {
+      "title": "Vorminda arv",
+      "help": "Arv tekstina kindla komakohtade arvuga ja soovi korral tuhandete eraldajaga (12,345.6).",
+      "example": "Raundi alguses loetakse „Vorminda arv“ ja prinditakse serveri konsooli.",
+      "in": {
+        "a": {
+          "label": "Arv",
+          "help": "Arv. Vajab juhet."
+        }
+      },
       "out": {
         "out": {
           "label": "Tekst",
@@ -18269,15 +18572,45 @@
       },
       "params": {
         "decimals": {
+          "label": "Komakohad",
           "help": "Arv vahemikus 0 kuni 4."
         },
         "thousands": {
+          "label": "Tuhandete eraldaja",
           "help": "Sees või väljas."
         }
       }
     },
-    "array~min": {
+    "array~sum": {
+      "title": "Summa",
+      "help": "Kõik arvud kokku liidetud (tühja massiivi puhul 0).",
+      "in": {
+        "array": {
+          "label": "Arvud",
+          "help": "Arvud: arvude massiiv. Vajab juhet."
+        }
+      },
       "out": {
+        "out": {
+          "label": "Summa",
+          "help": "Summa: arv."
+        }
+      }
+    },
+    "array~min": {
+      "title": "Massiivi min",
+      "help": "Väikseim arv ja selle indeks (tühja massiivi puhul -1).",
+      "in": {
+        "array": {
+          "label": "Arvud",
+          "help": "Arvud: arvude massiiv. Vajab juhet."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Min",
+          "help": "Min: arv."
+        },
         "index": {
           "label": "Indeks",
           "help": "Indeks: arv."
@@ -18285,6 +18618,14 @@
       }
     },
     "array~max": {
+      "title": "Massiivi max",
+      "help": "Suurim arv ja selle indeks (tühja massiivi puhul -1).",
+      "in": {
+        "array": {
+          "label": "Arvud",
+          "help": "Arvud: arvude massiiv. Vajab juhet."
+        }
+      },
       "out": {
         "out": {
           "label": "Max",
@@ -18296,7 +18637,25 @@
         }
       }
     },
+    "array~average": {
+      "title": "Keskmine",
+      "help": "Arvude keskmine (tühja massiivi puhul 0).",
+      "in": {
+        "array": {
+          "label": "Arvud",
+          "help": "Arvud: arvude massiiv. Vajab juhet."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Keskmine",
+          "help": "Keskmine: arv."
+        }
+      }
+    },
     "array~reverse": {
+      "title": "Pööra ümber",
+      "help": "Pöörab massiivi ümber: viimane element enne.",
       "in": {
         "exec": {
           "help": "Käivitab selle sõlme."
@@ -18319,10 +18678,16 @@
       }
     },
     "array~slice": {
+      "title": "Lõik",
+      "help": "Uus massiiv „Arv“ elemendiga alates „Algusest“ (esimene on 0).",
       "in": {
         "array": {
           "label": "Massiiv",
           "help": "Massiiv: massiiv väljal „Sisaldab“ määratud tüübist. Vajab juhet."
+        },
+        "start": {
+          "label": "Algus",
+          "help": "Algus: arv. Jäta tühjaks, et kasutada seadet."
         },
         "count": {
           "label": "Arv",
@@ -18341,6 +18706,7 @@
           "help": "Mis liiki väärtusi see sisaldab."
         },
         "start": {
+          "label": "Algus",
           "help": "Arv vahemikus 0 kuni 10000. Kui samanimelisse viiku tuleb juhe, kasutatakse seda."
         },
         "count": {
@@ -18350,6 +18716,9 @@
       }
     },
     "vec~dot": {
+      "title": "Skalaarkorrutis",
+      "help": "A·B: kui palju kaks suunda samale poole näitavad (mõlemad pikkusega 1: 1 sama, 0 risti, -1 vastupidi).",
+      "example": "Raundi alguses loetakse „Skalaarkorrutis“ ja prinditakse serveri konsooli.",
       "in": {
         "a": {
           "label": "A",
@@ -18358,10 +18727,19 @@
         "b": {
           "label": "B",
           "help": "B: asukoht või suund (X, Y, Z). Vajab juhet."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Skalaarkorrutis",
+          "help": "Skalaarkorrutis: arv."
         }
       }
     },
     "vec~cross": {
+      "title": "Vektorkorrutis",
+      "help": "A×B: suund, mis on mõlemaga risti (selle pikkus näitab, kui palju nad lahku näitavad).",
+      "example": "Raundi alguses loetakse „Vektorkorrutis“ ja prinditakse serveri konsooli.",
       "in": {
         "a": {
           "label": "A",
@@ -18371,27 +18749,61 @@
           "label": "B",
           "help": "B: asukoht või suund (X, Y, Z). Vajab juhet."
         }
+      },
+      "out": {
+        "out": {
+          "label": "Vektorkorrutis",
+          "help": "Vektorkorrutis: asukoht või suund (X, Y, Z)."
+        }
       }
     },
     "vec~random_in_radius": {
+      "title": "Juhuslik punkt raadiuses",
+      "help": "Juhuslik punkt „Keskpunktist“ „Raadiuse“ piires: lamedal ringil (2D, Z jääb) või kera sees (3D).",
+      "example": "Raundi alguses loetakse „Juhuslik punkt raadiuses“ ja prinditakse serveri konsooli.",
       "in": {
+        "c": {
+          "label": "Keskpunkt",
+          "help": "Keskpunkt: asukoht või suund (X, Y, Z). Vajab juhet."
+        },
         "radius": {
           "label": "Raadius",
           "help": "Raadius: arv. Jäta tühjaks, et kasutada seadet."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Punkt",
+          "help": "Punkt: asukoht või suund (X, Y, Z)."
         }
       },
       "params": {
         "radius": {
           "label": "Raadius",
           "help": "Arv vahemikus 0 kuni 8192. Kui samanimelisse viiku tuleb juhe, kasutatakse seda."
+        },
+        "mode": {
+          "label": "Kuju",
+          "help": "Vali üks: Ring (2D), Kera (3D).",
+          "choices": {
+            "2d": "Ring (2D)",
+            "3d": "Kera (3D)"
+          }
         }
       }
     },
     "vec~rotate": {
+      "title": "Pööra vektorit",
+      "help": "Pöörab vektorit ümber vertikaali „Pöörde“ kraadide võrra (ja üles või alla „Kallaku“ võrra).",
+      "example": "Raundi alguses loetakse „Pööra vektorit“ ja prinditakse serveri konsooli.",
       "in": {
         "a": {
           "label": "Vektor",
           "help": "Vektor: asukoht või suund (X, Y, Z). Vajab juhet."
+        },
+        "yaw": {
+          "label": "Pööre",
+          "help": "Pööre: arv. Jäta tühjaks, et kasutada seadet."
         },
         "pitch": {
           "label": "Helikõrgus",
@@ -18406,6 +18818,7 @@
       },
       "params": {
         "yaw": {
+          "label": "Pööre",
           "help": "Arv vahemikus -360 kuni 360. Kui samanimelisse viiku tuleb juhe, kasutatakse seda."
         },
         "pitch": {
@@ -18415,6 +18828,9 @@
       }
     },
     "vec~lerp": {
+      "title": "Vektori lerp",
+      "help": "Punkt A ja B vahel: „Alfa“ 0 on A, 1 on B, 0,5 poolel teel.",
+      "example": "Raundi alguses loetakse „Vektori lerp“ ja prinditakse serveri konsooli.",
       "in": {
         "a": {
           "label": "A",
@@ -18443,13 +18859,32 @@
       }
     },
     "vec~to_angles": {
+      "title": "Suund nurkadeks",
+      "help": "Suund nurkadena (kallak, pööre, 0) sihtimise ja „Vaata poole“ arvutuste jaoks.",
+      "example": "Raundi alguses loetakse „Suund nurkadeks“ ja prinditakse serveri konsooli.",
+      "in": {
+        "a": {
+          "label": "Suund",
+          "help": "Suund: asukoht või suund (X, Y, Z). Vajab juhet."
+        }
+      },
       "out": {
         "out": {
+          "label": "Nurgad",
           "help": "Nurgad: nurgad kraadides (kallak, pööre, kreen)."
         }
       }
     },
     "vec~forward": {
+      "title": "Nurgad edasisuunaks",
+      "help": "Nurgad (kallak, pööre, kreen) suunana, kuhu need vaatavad, pikkusega 1.",
+      "example": "Raundi alguses loetakse „Nurgad edasisuunaks“ ja prinditakse serveri konsooli.",
+      "in": {
+        "a": {
+          "label": "Nurgad",
+          "help": "Nurgad: nurgad kraadides (kallak, pööre, kreen). Vajab juhet."
+        }
+      },
       "out": {
         "out": {
           "label": "Suund",
@@ -18458,22 +18893,51 @@
       }
     },
     "rel~to_local": {
+      "title": "Kohalikku ruumi",
+      "help": "Maailma asukoht mängija või olemi vaatest: X ette, Y paremale, Z üles (selle suuna järgi; mängija puhul vaate pööre).",
+      "example": "Raundi alguses loetakse „Kohalikku ruumi“ ja prinditakse serveri konsooli.",
       "in": {
         "thing": {
           "label": "Mängija või olem",
           "help": "Mängija või olem: olem (asi kaardil). Vajab juhet."
+        },
+        "pos": {
+          "label": "Maailma asukoht",
+          "help": "Maailma asukoht: asukoht või suund (X, Y, Z). Vajab juhet."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Kohalik nihe",
+          "help": "Kohalik nihe: asukoht või suund (X, Y, Z)."
         }
       }
     },
     "rel~to_world": {
+      "title": "Maailma ruumi",
+      "help": "Nihe mängijast või olemist (X ette, Y paremale, Z üles selle suuna järgi) maailma asukohana.",
+      "example": "Raundi alguses loetakse „Maailma ruumi“ ja prinditakse serveri konsooli.",
       "in": {
         "thing": {
           "label": "Mängija või olem",
           "help": "Mängija või olem: olem (asi kaardil). Vajab juhet."
+        },
+        "off": {
+          "label": "Kohalik nihe",
+          "help": "Kohalik nihe: asukoht või suund (X, Y, Z). Vajab juhet."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Maailma asukoht",
+          "help": "Maailma asukoht: asukoht või suund (X, Y, Z)."
         }
       }
     },
     "rel~position_of": {
+      "title": "Suhteline asukoht",
+      "help": "Kui kaugel on B A-st ees, paremal ja üleval (A suuna järgi; taga ja vasakul on negatiivsed).",
+      "example": "Raundi alguses loetakse „Suhteline asukoht“ ja prinditakse serveri konsooli.",
       "in": {
         "a": {
           "label": "A",
@@ -18488,22 +18952,21 @@
         "forward": {
           "label": "Edasi",
           "help": "Edasi: arv."
+        },
+        "right": {
+          "label": "Paremal",
+          "help": "Paremal: arv."
+        },
+        "up": {
+          "label": "Üleval",
+          "help": "Üleval: arv."
         }
       }
     },
     "rel~angle_to": {
-      "in": {
-        "a": {
-          "label": "A",
-          "help": "A: olem (asi kaardil). Vajab juhet."
-        },
-        "b": {
-          "label": "B",
-          "help": "B: olem (asi kaardil). Vajab juhet."
-        }
-      }
-    },
-    "rel~is_in_front": {
+      "title": "Nurk poole",
+      "help": "Kui palju A peaks pöörama, et B poole vaadata: pöörde vahe, -180..180 kraadi (positiivne: vasakule).",
+      "example": "Raundi alguses loetakse „Nurk poole“ ja prinditakse serveri konsooli.",
       "in": {
         "a": {
           "label": "A",
@@ -18514,13 +18977,44 @@
           "help": "B: olem (asi kaardil). Vajab juhet."
         }
       },
+      "out": {
+        "out": {
+          "label": "Nurk",
+          "help": "Nurk: arv."
+        }
+      }
+    },
+    "rel~is_in_front": {
+      "title": "Kas ees",
+      "help": "Kas B on A ees, nii mitme kraadise koonuse sees ümber A vaatesuuna?",
+      "example": "Raundi alguses loetakse „Kas ees“ ja prinditakse serveri konsooli.",
+      "in": {
+        "a": {
+          "label": "A",
+          "help": "A: olem (asi kaardil). Vajab juhet."
+        },
+        "b": {
+          "label": "B",
+          "help": "B: olem (asi kaardil). Vajab juhet."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Ees",
+          "help": "Ees: jah või ei."
+        }
+      },
       "params": {
         "cone": {
+          "label": "Koonus (kraadi)",
           "help": "Arv vahemikus 1 kuni 360."
         }
       }
     },
     "rel~is_behind": {
+      "title": "Kas taga",
+      "help": "Kas B on A taga, nii mitme kraadise koonuse sees ümber A selja (selja taha pussitamine, hiilimine)?",
+      "example": "Raundi alguses loetakse „Kas taga“ ja prinditakse serveri konsooli.",
       "in": {
         "a": {
           "label": "A",
@@ -18531,21 +19025,40 @@
           "help": "B: olem (asi kaardil). Vajab juhet."
         }
       },
+      "out": {
+        "out": {
+          "label": "Taga",
+          "help": "Taga: jah või ei."
+        }
+      },
       "params": {
         "cone": {
+          "label": "Koonus (kraadi)",
           "help": "Arv vahemikus 1 kuni 360."
         }
       }
     },
     "aim~eye_pos": {
+      "title": "Silmade asukoht",
+      "help": "Kus mängija silmad on (tema asukoht pluss vaate kõrgus).",
+      "example": "Kui mängija spawnib, loetakse „Silmade asukoht“ ja prinditakse serveri konsooli.",
       "in": {
         "player": {
           "label": "Mängija",
           "help": "Mängija. Vajab juhet."
         }
+      },
+      "out": {
+        "out": {
+          "label": "Silmad",
+          "help": "Silmad: asukoht või suund (X, Y, Z)."
+        }
       }
     },
     "aim~dir": {
+      "title": "Sihtimissuund",
+      "help": "Mis suunas mängija sihib, pikkusega 1 (tema vaatenurkadest).",
+      "example": "Kui mängija spawnib, loetakse „Sihtimissuund“ ja prinditakse serveri konsooli.",
       "in": {
         "player": {
           "label": "Mängija",
@@ -18560,6 +19073,9 @@
       }
     },
     "aim~point": {
+      "title": "Sihtimispunkt",
+      "help": "Mida mängija sihib, kuni „Max kauguseni“: kus tema silmadest tulev joon tabab, tabatud olem, pinna normaal ja kas midagi tabati (mängijat ennast eiratakse).",
+      "example": "Kui mängija spawnib, loetakse „Sihtimispunkt“ ja prinditakse serveri konsooli.",
       "in": {
         "player": {
           "label": "Mängija",
@@ -18571,6 +19087,14 @@
           "label": "Tabamuskoht",
           "help": "Tabamuskoht: asukoht või suund (X, Y, Z)."
         },
+        "ent": {
+          "label": "Tabatud olem",
+          "help": "Tabatud olem: olem (asi kaardil)."
+        },
+        "normal": {
+          "label": "Tabamuse normaal",
+          "help": "Tabamuse normaal: asukoht või suund (X, Y, Z)."
+        },
         "hit": {
           "label": "Tabatu",
           "help": "Tabatu: jah või ei."
@@ -18578,12 +19102,16 @@
       },
       "params": {
         "max": {
+          "label": "Max kaugus",
           "help": "Arv vahemikus 16 kuni 32768."
         }
       }
     },
     "flow~multi_gate": {
+      "title": "Mitmikvärav",
+      "help": "Iga kord, kui voog sisse tuleb, läheb välja järgmisest väljundist (järjekorras või juhuslikult); pärast viimast peatub või alustab „Korda“ puhul otsast. „Lähtesta“ alustab uuesti „Algusindeksist“.",
       "more": "Kuni 32 väljundit: vajuta sõlmel „+ Lisa viik“ (või määra paneelil „Üksikasjad“ „Väljundid“); selle kõrval olev miinus võtab viimase ära, kui sellega pole midagi ühendatud.",
+      "example": "Raundi alguses käivitub „Mitmikvärav“.",
       "in": {
         "exec": {
           "help": "Käivitab selle sõlme."
@@ -18591,6 +19119,16 @@
         "reset": {
           "label": "Lähtesta",
           "help": "Laseb sel uuesti käivituda."
+        }
+      },
+      "out": {
+        "then0": {
+          "label": "Välja 0",
+          "help": "Käivitub, kui on selle väljundi kord."
+        },
+        "then1": {
+          "label": "Välja 1",
+          "help": "Käivitub, kui on selle väljundi kord."
         }
       },
       "params": {
@@ -18599,6 +19137,7 @@
           "help": "Arv vahemikus 1 kuni 32."
         },
         "random": {
+          "label": "Juhuslik",
           "help": "Sees või väljas."
         },
         "loop": {
@@ -18606,11 +19145,15 @@
           "help": "Sees või väljas."
         },
         "start": {
+          "label": "Algusindeks",
           "help": "Arv vahemikus 0 kuni 7."
         }
       }
     },
     "flow~do_once_per_player": {
+      "title": "Tee üks kord mängija kohta",
+      "help": "Laseb voo läbi üks kord iga mängija kohta, kuni „Lähtesta“ (kõik) või „Lähtesta mängija“ (siis ühendatud mängija).",
+      "example": "Kui mängija spawnib, käivitub „Tee üks kord mängija kohta“.",
       "in": {
         "exec": {
           "help": "Käivitab selle sõlme."
@@ -18618,6 +19161,10 @@
         "reset": {
           "label": "Lähtesta",
           "help": "Laseb sel uuesti käivituda."
+        },
+        "reset_player": {
+          "label": "Lähtesta mängija",
+          "help": "Käivitab „Lähtesta mängija“."
         },
         "player": {
           "label": "Mängija",
@@ -18632,6 +19179,8 @@
       }
     },
     "var~toggle": {
+      "title": "Vaheta muutuja väärtus",
+      "help": "Pöörab jah/ei-muutuja ümber (jah muutub ei-ks, ei jah-iks); „Uus väärtus“ on selle praegune väärtus. Mängijapõhine vajab mängijat, tiimipõhine tiimi.",
       "in": {
         "exec": {
           "help": "Käivitab selle sõlme."
@@ -18648,6 +19197,10 @@
       "out": {
         "then": {
           "help": "Jätkub, kui see on tehtud."
+        },
+        "value": {
+          "label": "Uus väärtus",
+          "help": "Uus väärtus: jah või ei."
         }
       },
       "params": {
@@ -18658,18 +19211,29 @@
       }
     },
     "event~on_tick": {
+      "title": "Igal tiksul",
+      "help": "Käivitub ikka ja jälle, iga „Intervalli“ sekundi järel (0,1: kümme korda sekundis; 0: nii tihti, kui režiimi limiitide seade lubab, alguses 100 korda sekundis), kogu kaardi vältel. „Delta“ on sekundid eelmisest korrast.",
+      "example": "„Igal tiksul“ prindib oma väljundid serveri konsooli.",
       "out": {
         "then": {
           "help": "Jätkub, kui see on tehtud."
+        },
+        "delta": {
+          "label": "Delta",
+          "help": "Delta: arv."
         }
       },
       "params": {
         "interval": {
+          "label": "Intervall (sekundit)",
           "help": "Arv vahemikus 0 kuni 60."
         }
       }
     },
     "debug~draw_line": {
+      "title": "Joonista silumisjoon",
+      "help": "Joonistab mõneks sekundiks joone A-st B-sse, et näha, kus asjad on. Näidatakse ainult testimise ajal (mängutest ja testkäivitus); valmis režiim ei joonista midagi.",
+      "example": "Raundi alguses käivitub „Joonista silumisjoon“.",
       "in": {
         "exec": {
           "help": "Käivitab selle sõlme."
@@ -18691,12 +19255,14 @@
       "params": {
         "color": {
           "label": "Värv",
+          "help": "Vali üks: Punane, Roheline, Sinine, Kollane, Valge, Oranž, Lilla.",
           "choices": {
             "red": "Punane",
             "green": "Roheline",
             "blue": "Sinine",
             "yellow": "Kollane",
             "white": "Valge",
+            "orange": "Oranž",
             "purple": "Lilla"
           }
         },
@@ -18707,9 +19273,20 @@
       }
     },
     "debug~draw_box": {
+      "title": "Joonista silumiskast",
+      "help": "Joonistab mõneks sekundiks kasti kahe vastasnurga vahele. Näidatakse ainult testimise ajal (mängutest ja testkäivitus); valmis režiim ei joonista midagi.",
+      "example": "Raundi alguses käivitub „Joonista silumiskast“.",
       "in": {
         "exec": {
           "help": "Käivitab selle sõlme."
+        },
+        "a": {
+          "label": "Nurk",
+          "help": "Nurk: asukoht või suund (X, Y, Z). Vajab juhet."
+        },
+        "b": {
+          "label": "Vastasnurk",
+          "help": "Vastasnurk: asukoht või suund (X, Y, Z). Vajab juhet."
         }
       },
       "out": {
@@ -18720,12 +19297,14 @@
       "params": {
         "color": {
           "label": "Värv",
+          "help": "Vali üks: Punane, Roheline, Sinine, Kollane, Valge, Oranž, Lilla.",
           "choices": {
             "red": "Punane",
             "green": "Roheline",
             "blue": "Sinine",
             "yellow": "Kollane",
             "white": "Valge",
+            "orange": "Oranž",
             "purple": "Lilla"
           }
         },
@@ -18736,6 +19315,9 @@
       }
     },
     "debug~draw_point": {
+      "title": "Joonista silumispunkt",
+      "help": "Joonistab mõneks sekundiks punkti ümber väikese kasti. Näidatakse ainult testimise ajal (mängutest ja testkäivitus); valmis režiim ei joonista midagi.",
+      "example": "Raundi alguses käivitub „Joonista silumispunkt“.",
       "in": {
         "exec": {
           "help": "Käivitab selle sõlme."
@@ -18753,12 +19335,14 @@
       "params": {
         "color": {
           "label": "Värv",
+          "help": "Vali üks: Punane, Roheline, Sinine, Kollane, Valge, Oranž, Lilla.",
           "choices": {
             "red": "Punane",
             "green": "Roheline",
             "blue": "Sinine",
             "yellow": "Kollane",
             "white": "Valge",
+            "orange": "Oranž",
             "purple": "Lilla"
           }
         },
@@ -18773,6 +19357,9 @@
       }
     },
     "debug~log_line": {
+      "title": "Logirida",
+      "help": "Kirjutab rea AMX Mod X-i logisse (addons/amxmodx/logs), sellest sõlmest kuni „Max sekundis“ rida (selle seade arv); ülejäänud loetakse kokku järgmisel real.",
+      "example": "Raundi alguses käivitub „Logirida“.",
       "in": {
         "exec": {
           "help": "Käivitab selle sõlme."
@@ -18793,11 +19380,15 @@
           "help": "Tekst: tähed, numbrid, tühikud ja tavalised kirjavahemärgid. Kui samanimelisse viiku tuleb juhe, kasutatakse seda."
         },
         "most": {
+          "label": "Max sekundis",
           "help": "Arv vahemikus 1 kuni 100."
         }
       }
     },
     "math~bitwise": {
+      "title": "Bitikaupa",
+      "help": "Täisarvude bitid (murdosa visatakse ära): Ja, Või, Xor, Mitte (A-st) või A nihutatud B biti võrra vasakule või paremale. Täpne kuni 16 777 216.",
+      "example": "Raundi alguses loetakse „Bitikaupa“ ja prinditakse serveri konsooli.",
       "in": {
         "a": {
           "label": "A",
@@ -18824,11 +19415,29 @@
           "help": "Arv vahemikus -100000 kuni 100000. Kui samanimelisse viiku tuleb juhe, kasutatakse seda."
         },
         "op": {
-          "label": "Tehe"
+          "label": "Tehe",
+          "help": "Vali üks: Ja (&), Või (|), Xor (^), Mitte (~A), Nihe vasakule (<<), Nihe paremale (>>).",
+          "choices": {
+            "and": "Ja (&)",
+            "or": "Või (|)",
+            "xor": "Xor (^)",
+            "not": "Mitte (~A)",
+            "shl": "Nihe vasakule (<<)",
+            "shr": "Nihe paremale (>>)"
+          }
         }
       }
     },
     "spatial~free_spot": {
+      "title": "Leia lähedal vaba koht",
+      "help": "Koht punkti lähedal, kuhu mängija (või sinu valitud kere) mahub: punkt ise, kui see on vaba, muidu lähim vaba koht selle ümber ringidena kuni „Max kauguseni“ (kõige rohkem režiimi limiitide seade katseid, alguses 64). „Leitud“ on ei, kui kohta pole („Asukoht“ on siis see punkt).",
+      "example": "Raundi alguses loetakse „Leia lähedal vaba koht“ ja prinditakse serveri konsooli.",
+      "in": {
+        "pos": {
+          "label": "Lähedal",
+          "help": "Lähedal: asukoht või suund (X, Y, Z). Vajab juhet."
+        }
+      },
       "out": {
         "found": {
           "label": "Leitud",
@@ -18840,20 +19449,53 @@
         }
       },
       "params": {
+        "hull": {
+          "label": "Suurus",
+          "help": "Vali üks: Seisev mängija, Kükitav mängija, Suur (suured olendid), Punkt.",
+          "choices": {
+            "stand": "Seisev mängija",
+            "duck": "Kükitav mängija",
+            "large": "Suur (suured olendid)",
+            "point": "Punkt"
+          }
+        },
         "max": {
+          "label": "Max kaugus",
           "help": "Arv vahemikus 0 kuni 4096."
         }
       }
     },
     "player~language": {
+      "title": "Mängija keel",
+      "help": "Mängija keel: AMX Mod X-i oma tema jaoks (tema lang seade, muidu serveri oma, nagu en) või tema mängu oma (cl_language, nagu english: bottidel tühi ja hetkeks ka enne, kui tema mäng vastab).",
+      "example": "Kui mängija spawnib, loetakse „Mängija keel“ ja prinditakse serveri konsooli.",
       "in": {
         "player": {
           "label": "Mängija",
           "help": "Mängija. Vajab juhet."
         }
+      },
+      "out": {
+        "out": {
+          "label": "Keel",
+          "help": "Keel: tekst."
+        }
+      },
+      "params": {
+        "source": {
+          "label": "Kust",
+          "help": "Vali üks: AMX Mod X (en, de...), Mäng (english...).",
+          "choices": {
+            "amxx": "AMX Mod X (en, de...)",
+            "game": "Mäng (english...)"
+          }
+        }
       }
     },
     "cast~npc": {
+      "title": "NPC-na",
+      "help": "Teisendus (cast): kas see olem on NPC (ls_npc, gm_components)? Õnnestumisel („Õnnestus“) antakse see selle tüübina, muidu „Ebaõnnestus“. Ühe klõpsuga parandus seal, kus olemi juhe läheb seda tüüpi viiku.",
+      "example": "Raundi alguses käivitub „NPC-na“.",
       "in": {
         "exec": {
           "help": "Käivitab selle sõlme."
@@ -18873,74 +19515,15 @@
           "help": "Käivitub, kui see pole seda tüüpi."
         },
         "out": {
-          "label": "NPC"
+          "label": "NPC",
+          "help": "NPC: NPC olem (NPC viide)."
         }
       }
     },
     "cast~projectile": {
-      "in": {
-        "exec": {
-          "help": "Käivitab selle sõlme."
-        },
-        "in": {
-          "label": "Olem",
-          "help": "Olem. Vajab juhet."
-        }
-      },
-      "out": {
-        "ok": {
-          "label": "Õnnestus",
-          "help": "Käivitub, kui see on seda tüüpi."
-        },
-        "fail": {
-          "label": "Ebaõnnestus",
-          "help": "Käivitub, kui see pole seda tüüpi."
-        }
-      }
-    },
-    "cast~volume": {
-      "in": {
-        "exec": {
-          "help": "Käivitab selle sõlme."
-        },
-        "in": {
-          "label": "Olem",
-          "help": "Olem. Vajab juhet."
-        }
-      },
-      "out": {
-        "ok": {
-          "label": "Õnnestus",
-          "help": "Käivitub, kui see on seda tüüpi."
-        },
-        "fail": {
-          "label": "Ebaõnnestus",
-          "help": "Käivitub, kui see pole seda tüüpi."
-        }
-      }
-    },
-    "cast~objmarker": {
-      "in": {
-        "exec": {
-          "help": "Käivitab selle sõlme."
-        },
-        "in": {
-          "label": "Olem",
-          "help": "Olem. Vajab juhet."
-        }
-      },
-      "out": {
-        "ok": {
-          "label": "Õnnestus",
-          "help": "Käivitub, kui see on seda tüüpi."
-        },
-        "fail": {
-          "label": "Ebaõnnestus",
-          "help": "Käivitub, kui see pole seda tüüpi."
-        }
-      }
-    },
-    "cast~component": {
+      "title": "Mürsuna",
+      "help": "Teisendus (cast): kas see olem on mürsk (sõlmest „Spawni mürsk“)? Õnnestumisel („Õnnestus“) antakse see selle tüübina, muidu „Ebaõnnestus“. Ühe klõpsuga parandus seal, kus olemi juhe läheb seda tüüpi viiku.",
+      "example": "Raundi alguses käivitub „Mürsuna“.",
       "in": {
         "exec": {
           "help": "Käivitab selle sõlme."
@@ -18960,11 +19543,98 @@
           "help": "Käivitub, kui see pole seda tüüpi."
         },
         "out": {
-          "label": "Komponent"
+          "label": "Mürsk",
+          "help": "Mürsk."
+        }
+      }
+    },
+    "cast~volume": {
+      "title": "Päästikualana",
+      "help": "Teisendus (cast): kas see olem on päästikuala (sõlmest „Spawni päästikuala“)? Õnnestumisel („Õnnestus“) antakse see selle tüübina, muidu „Ebaõnnestus“. Ühe klõpsuga parandus seal, kus olemi juhe läheb seda tüüpi viiku.",
+      "example": "Raundi alguses käivitub „Päästikualana“.",
+      "in": {
+        "exec": {
+          "help": "Käivitab selle sõlme."
+        },
+        "in": {
+          "label": "Olem",
+          "help": "Olem. Vajab juhet."
+        }
+      },
+      "out": {
+        "ok": {
+          "label": "Õnnestus",
+          "help": "Käivitub, kui see on seda tüüpi."
+        },
+        "fail": {
+          "label": "Ebaõnnestus",
+          "help": "Käivitub, kui see pole seda tüüpi."
+        },
+        "out": {
+          "label": "Päästikuala",
+          "help": "Päästikuala."
+        }
+      }
+    },
+    "cast~objmarker": {
+      "title": "Eesmärgimarkerina",
+      "help": "Teisendus (cast): kas see olem on eesmärgimarker? Õnnestumisel („Õnnestus“) antakse see selle tüübina, muidu „Ebaõnnestus“. Ühe klõpsuga parandus seal, kus olemi juhe läheb seda tüüpi viiku.",
+      "example": "Raundi alguses käivitub „Eesmärgimarkerina“.",
+      "in": {
+        "exec": {
+          "help": "Käivitab selle sõlme."
+        },
+        "in": {
+          "label": "Olem",
+          "help": "Olem. Vajab juhet."
+        }
+      },
+      "out": {
+        "ok": {
+          "label": "Õnnestus",
+          "help": "Käivitub, kui see on seda tüüpi."
+        },
+        "fail": {
+          "label": "Ebaõnnestus",
+          "help": "Käivitub, kui see pole seda tüüpi."
+        },
+        "out": {
+          "label": "Eesmärgimarker",
+          "help": "Eesmärgimarker."
+        }
+      }
+    },
+    "cast~component": {
+      "title": "Komponendina",
+      "help": "Teisendus (cast): kas see olem on üks gm_components'i komponentidest (mis tahes liiki)? Õnnestumisel („Õnnestus“) antakse see selle tüübina, muidu „Ebaõnnestus“. Ühe klõpsuga parandus seal, kus olemi juhe läheb seda tüüpi viiku.",
+      "example": "Raundi alguses käivitub „Komponendina“.",
+      "in": {
+        "exec": {
+          "help": "Käivitab selle sõlme."
+        },
+        "in": {
+          "label": "Olem",
+          "help": "Olem. Vajab juhet."
+        }
+      },
+      "out": {
+        "ok": {
+          "label": "Õnnestus",
+          "help": "Käivitub, kui see on seda tüüpi."
+        },
+        "fail": {
+          "label": "Ebaõnnestus",
+          "help": "Käivitub, kui see pole seda tüüpi."
+        },
+        "out": {
+          "label": "Komponent",
+          "help": "Komponent."
         }
       }
     },
     "ent~set_transform": {
+      "title": "Määra olemi transformatsioon",
+      "help": "Paneb olemi sinna, kuhu transformatsioon ütleb: selle asukoht, pööramine, skaala (objektid ja sprite'id; mängijate suurust muuta ei saa) ja kiirusvektor.",
       "in": {
         "exec": {
           "help": "Käivitab selle sõlme."
@@ -18974,7 +19644,8 @@
           "help": "Olem. Vajab juhet."
         },
         "transform": {
-          "label": "Transformatsioon"
+          "label": "Transformatsioon",
+          "help": "Transformatsioon. Vajab juhet."
         }
       },
       "out": {
@@ -18984,13 +19655,24 @@
       }
     },
     "color~literal": {
+      "title": "Värv",
+      "help": "Värvivalijaga valitud värv (ja kui läbipaistmatu: alfa).",
+      "out": {
+        "out": {
+          "label": "Värv",
+          "help": "Värv."
+        }
+      },
       "params": {
         "value": {
+          "label": "Värv",
           "help": "Valitud selle režiimi enda osade hulgast."
         }
       }
     },
     "color~make": {
+      "title": "Loo värv",
+      "help": "Värv punasest, rohelisest, sinisest ja alfast (igaüks 0 kuni 255).",
       "in": {
         "r": {
           "label": "Punane",
@@ -19005,7 +19687,14 @@
           "help": "Sinine: arv. Jäta tühjaks, et kasutada seadet."
         },
         "a": {
+          "label": "Alfa",
           "help": "Alfa: arv. Jäta tühjaks, et kasutada seadet."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Värv",
+          "help": "Värv."
         }
       },
       "params": {
@@ -19022,11 +19711,20 @@
           "help": "Arv vahemikus 0 kuni 255. Kui samanimelisse viiku tuleb juhe, kasutatakse seda."
         },
         "a": {
+          "label": "Alfa",
           "help": "Arv vahemikus 0 kuni 255. Kui samanimelisse viiku tuleb juhe, kasutatakse seda."
         }
       }
     },
     "color~break": {
+      "title": "Lahuta värv",
+      "help": "Värvi punane, roheline, sinine ja alfa (igaüks 0 kuni 255).",
+      "in": {
+        "in": {
+          "label": "Värv",
+          "help": "Värv. Vajab juhet."
+        }
+      },
       "out": {
         "r": {
           "label": "Punane",
@@ -19039,10 +19737,16 @@
         "b": {
           "label": "Sinine",
           "help": "Sinine: arv."
+        },
+        "a": {
+          "label": "Alfa",
+          "help": "Alfa: arv."
         }
       }
     },
     "color~lerp": {
+      "title": "Sega värvid",
+      "help": "Värvi A („Määr“ 0) ja värvi B („Määr“ 1) vahel: 0,5 on poolel teel.",
       "in": {
         "a": {
           "label": "A",
@@ -19053,55 +19757,118 @@
           "help": "B: värv (sõlm „Värv“ värvivalijaga, „Loo värv“ või värvimuutuja). Vajab juhet."
         },
         "t": {
+          "label": "Määr",
           "help": "Kogus: arv. Jäta tühjaks, et kasutada seadet."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Värv",
+          "help": "Värv."
         }
       },
       "params": {
         "t": {
+          "label": "Määr",
           "help": "Arv vahemikus 0 kuni 1. Kui samanimelisse viiku tuleb juhe, kasutatakse seda."
         }
       }
     },
     "color~hsv": {
+      "title": "Värv toonist",
+      "help": "Värv toonist (0 kuni 360: punane, kollane, roheline, tsüaan, sinine, magenta), küllastusest ja heledusest (0 kuni 1).",
+      "in": {
+        "h": {
+          "label": "Toon",
+          "help": "Toon: arv. Jäta tühjaks, et kasutada seadet."
+        },
+        "s": {
+          "label": "Küllastus",
+          "help": "Küllastus: arv. Jäta tühjaks, et kasutada seadet."
+        },
+        "v": {
+          "label": "Heledus",
+          "help": "Heledus: arv. Jäta tühjaks, et kasutada seadet."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Värv",
+          "help": "Värv."
+        }
+      },
       "params": {
         "h": {
+          "label": "Toon",
           "help": "Arv vahemikus 0 kuni 360. Kui samanimelisse viiku tuleb juhe, kasutatakse seda."
         },
         "s": {
+          "label": "Küllastus",
           "help": "Arv vahemikus 0 kuni 1. Kui samanimelisse viiku tuleb juhe, kasutatakse seda."
         },
         "v": {
+          "label": "Heledus",
           "help": "Arv vahemikus 0 kuni 1. Kui samanimelisse viiku tuleb juhe, kasutatakse seda."
         }
       }
     },
     "asset~model": {
+      "title": "Mudel",
+      "help": "Mudelifail (models/....mdl), laaditakse koos kaardiga. Failid valitakse, neid ei tehta kunagi tekstist: mäng laadib iga faili, mida režiim kasutada võib, enne kaardi algust. Hoia seda muutujas, massiivis või funktsiooni sisendis nagu iga muud väärtust.",
       "out": {
         "out": {
-          "label": "Mudel"
+          "label": "Mudel",
+          "help": "Mudel."
         }
       },
       "params": {
         "file": {
+          "label": "Mudel",
           "help": "Valitud selle režiimi enda osade hulgast."
         }
       }
     },
     "asset~sprite": {
+      "title": "Sprite",
+      "help": "Sprite-fail (sprites/....spr), laaditakse koos kaardiga. Failid valitakse, neid ei tehta kunagi tekstist: mäng laadib iga faili, mida režiim kasutada võib, enne kaardi algust. Hoia seda muutujas, massiivis või funktsiooni sisendis nagu iga muud väärtust.",
+      "out": {
+        "out": {
+          "label": "Sprite",
+          "help": "Sprite."
+        }
+      },
       "params": {
         "file": {
+          "label": "Sprite",
           "help": "Valitud selle režiimi enda osade hulgast."
         }
       }
     },
     "asset~sound": {
+      "title": "Heli",
+      "help": "Helifail (.wav kaustast sound/), laaditakse koos kaardiga. Failid valitakse, neid ei tehta kunagi tekstist: mäng laadib iga faili, mida režiim kasutada võib, enne kaardi algust. Hoia seda muutujas, massiivis või funktsiooni sisendis nagu iga muud väärtust.",
+      "out": {
+        "out": {
+          "label": "Heli",
+          "help": "Heli."
+        }
+      },
       "params": {
         "file": {
+          "label": "Heli",
           "help": "Valitud selle režiimi enda osade hulgast."
         }
       }
     },
     "asset~file_name": {
+      "title": "Faili nimi",
+      "help": "Mudeli, sprite'i või heli failinimi tekstina (models/....mdl; heli kaustast sound/), et seda näidata või logida. Tühi, kui seda pole.",
+      "in": {
+        "file": {
+          "label": "Fail",
+          "help": "Fail: mis tahes väärtus. Vajab juhet."
+        }
+      },
       "out": {
         "out": {
           "label": "Nimi",
@@ -19110,6 +19877,14 @@
       }
     },
     "asset~decal": {
+      "title": "Decal",
+      "help": "Decal'i liik mängu failist decals.wad (kuuliauk, kõrbemärk, veri...): hoia seda muutujas või massiivis ja ühenda see sõlme „Paiguta decal“, mis valib ühe seda liiki.",
+      "out": {
+        "out": {
+          "label": "Decal",
+          "help": "Decal."
+        }
+      },
       "params": {
         "decal": {
           "label": "Decal",
