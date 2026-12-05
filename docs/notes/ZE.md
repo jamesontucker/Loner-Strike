@@ -1114,3 +1114,21 @@ Brain ls-ze2 `3ef7479`, `1ceb098`:
   - Next: find out why the crouch doesn't take on the way out of the broken wall (in a put test at the same spot
     the humans crouch and cross at about 80).
 - Regression arm: glacial_dp 2/11 (v166). No merge: no wins added.
+
+## Round 44: what breaks mario's bridge, blackmesa's first minute
+
+- mario, a put test behind the wall with the crouch traced (v170): the crouch does take. Humans cross the bridge
+  crouched at about 80, four of them reached its far end, and it still broke under them at 43 s, with no one moving
+  over 35. What broke it: a human standing at the west seam (x -1026, its feet dipping to 1262 there, below the
+  bridge's 1280 top) stepped down onto the bridge. A "breakable by touch" floor takes the full speed, falling included,
+  so 100 is 80 across plus about 60 down: a dip of 2-3 units is enough. In play, the humans bursting out of the broken
+  wall at 200+ break it the same way, crouch or not.
+  - So the bridge holds only for someone who comes onto it level and slow. Every human crossing is a chance to break
+    it, and so is any zombie behind them. It works more like a trap than a way on. The real way past the clip wall is
+    still the teleport on the east side (round 41).
+  - Next for mario: when a fragile floor is on the path, prefer a way round when there is one (dear, like a gate
+    link), so the teleport route wins over the bridge. Only then does c323bd4's teleport rule get its test.
+- blackmesa, first-minute infections (v165 + v166, outside the railing itself): the top spot is still the ladder's top
+  (x -3250..-3000, y 500..750, z 1600), 24 at 15-45 s, and next is the floor below it, (-2250 750 800), 12 at 45 s.
+  Humans queue at the one invisible ladder and the first zombies catch them there. Next: spread the queue (the drop to
+  the water beside it is now cut, so the ladder is the only way down here).
