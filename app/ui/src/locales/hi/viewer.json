@@ -1,0 +1,19 @@
+{
+  "anglesWatched": "जिन एंगल पर नज़र रहती है",
+  "sees": "दिखता है",
+  "corners": "कोने",
+  "areas_one": "{{count}} एरिया",
+  "areas_other": "{{count}} एरिया",
+  "hp": "{{name}} · {{hp}} HP",
+  "likeGameLightColors": "गेम जैसा: रोशनी, रंग, आसमान, पानी और आर-पार दिखने वाले हिस्से वैसे ही जैसे Counter-Strike दिखाता है, आपके गेम की अपनी ब्राइटनेस और गामा सेटिंग्स के साथ। चमकीला: वही, पर थोड़ा उजला, अँधेरे कोनों में देखने के लिए।",
+  "look": "लुक",
+  "openAround": "आस-पास खुलापन",
+  "reading": "मैप {{map}} पढ़ा जा रहा है…",
+  "preparedNewerLonerStrike": "यह Loner-Strike के नए वर्ज़न से तैयार हुआ था। देखने के लिए ऐप अपडेट करें।",
+  "unitsAverage": "औसतन {{round}} यूनिट",
+  "damagedMap": "इस मैप का 3D डेटा पढ़ा नहीं जा सका। शायद मैप फ़ाइल खराब है।",
+  "navArea": "nav एरिया {{id}}",
+  "navAreaPlace": "nav एरिया {{id}} · {{place}}",
+  "lookGame": "गेम जैसा",
+  "lookBright": "चमकीला"
+}
