@@ -1,0 +1,76 @@
+{
+  "post": {
+    "couldntReachTheApp": "Nem sikerült elérni az appot."
+  },
+  "useCopy": {
+    "lostTrackOfTheCopy": "Elvesztettük a másolás nyomát. Nézd meg a szerver pályáit, hogy mi érkezett meg.",
+    "copied": "Átmásolva.",
+    "couldntCopyThoseMaps": "Nem sikerült átmásolni ezeket a pályákat.",
+    "stopping": "Leállítás…"
+  },
+  "copyProgress": {
+    "copyingMaps": "Pályák másolása…",
+    "stop": "Leállítás",
+    "mapsAlreadyCopiedStayOn": "A már átmásolt pályák a szerveren maradnak."
+  },
+  "copyToServers": {
+    "copyToAServer": "{{map}} másolása szerverre",
+    "theMapGoesWithWhat": "A pálya azzal együtt megy, ami kell neki (textúrák, égbolt, modellek, hangok, a botok fájlja). A szerveren már meglévő fájlok maradnak, ahogy vannak.",
+    "lookingAtYourServers": "A szervereid átnézése…",
+    "youHaveNoServersThat": "Még nincs beállított szervered.",
+    "servers": "Szerverek",
+    "hasIt": "Megvan neki",
+    "notInYourGame": "Nincs a játékodban",
+    "conditionZero": "Condition Zero",
+    "cs16": "CS 1.6",
+    "isAConditionZeroMap": "{{map}} Condition Zero pálya. CS 1.6-on általában működik, de ellenőrizd, hogy betöltődik-e.",
+    "copy": "Másolás",
+    "close": "Bezárás",
+    "copyToServers_one": "Másolás {{count}} szerverre",
+    "copyToServers_other": "Másolás {{count}} szerverre"
+  },
+  "copyFromGame": {
+    "copyingMapsTo": "Pályák másolása ide: {{name}}…",
+    "copyMapsFromYourGame": "Pályák másolása a játékodból",
+    "mapsInYourGameThat": "A játékodban lévő pályák, amik még nincsenek meg ezen: {{name}}. Mindegyik azzal együtt megy, ami kell neki; a szerveren már meglévő fájlok maradnak, ahogy vannak.",
+    "lookingAtYourMaps": "A pályáid átnézése…",
+    "hasEveryMapYourGame": "A(z) {{name}} szerveren megvan minden pálya, ami a játékodban.",
+    "searchYourMaps": "Pályáid keresése",
+    "searchMaps": "Pályák keresése",
+    "mapType": "Pályatípus",
+    "selectAll": "Mind kijelölése",
+    "clear": "Törlés",
+    "noMapsPickedYet": "Még nincs kiválasztott pálya",
+    "yourMaps": "Pályáid",
+    "conditionZero": "Condition Zero · ",
+    "noMapsMatch": "Nincs találat.",
+    "conditionZeroMapsUsuallyWork": "A Condition Zero pályák CS 1.6-on általában működnek, de ellenőrizd, hogy betöltődnek-e.",
+    "copy": "Másolás",
+    "copying": "Másolás…",
+    "close": "Bezárás",
+    "pickedSize_one": "{{count}} pálya, {{size}}",
+    "pickedSize_other": "{{count}} pálya, {{size}}",
+    "copyMaps_one": "{{count}} pálya másolása",
+    "copyMaps_other": "{{count}} pálya másolása"
+  },
+  "copyNote": {
+    "playersDownloadEachMapThe": "A játékosok minden pályát letöltenek, amikor először megy. A nagy gyűjtemények lassan töltődnek le, hacsak a szerveren nincs gyors letöltés (Rotáció és extrák, Gyors letöltés)."
+  },
+  "cats": {
+    "recentlyPlayed": "Nemrég játszott",
+    "bombDefusal": "Bombahatástalanítás",
+    "hostageRescue": "Túszmentés",
+    "jailbreak": "Jailbreak",
+    "zombie": "Zombi",
+    "racing": "Verseny",
+    "arenaFun": "Aréna és fun",
+    "all": "Mind",
+    "favorites": "Kedvencek",
+    "objectives": "Célok",
+    "surf": "Surf",
+    "other": "Egyéb"
+  },
+  "busy": {
+    "copyingMap": "{{map}} másolása…"
+  }
+}
