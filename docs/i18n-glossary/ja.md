@@ -340,3 +340,59 @@ Simon Says サイモン・セッズ · warday ウォーデイ · special day ス
 武器庫 · barricade バリケード · down / out ダウン / 脱落 · revive 蘇生 · overrun 突破された. Battle Royale: zone
 安全地帯 · loot up 物資集め · crate 箱 · supply drop 補給物資 · squad スクワッド. Rarity コモン / アンコモン / レア /
 エピック / レジェンダリー. Compass 北 北東 東 南東 南 南西 西 北西.
+
+## Settled while translating (2026-12-05)
+
+Option labels quoted in notes match the game file's GMS_*_V: personality 控えめ / 弱め / ノーマル / 強め / 誇張 · obey まれに / 気まぐれ / だいたい / 常に · mood フレンドリー / ノーマル / 殺伐 · hack level 隠れ / 混合 / 暴れ · bot_quota_mode 固定 / サーバーを埋める / 人数に応じて · bot_chatter 最小限 / 無線のみ · "Bots can be rude" ボットが煽る · Spawn protection スポーン保護 · moderotate プレイヤーの投票 / リストの次 / リストからランダム. The game's own windows (Find Servers, LAN, New Game) stay English in 「」. Studio limits: 1秒あたりのプレイヤーコマンド回数 · 上位プレイヤーの表示数.
+
+- UI names used across servers/sharing: Direct ダイレクト · Website, downloads & Discord ウェブサイト、ダウンロード＆Discord · What people changed 変更の記録 · Daily restart 毎日の再起動 · Backup & restore バックアップと復元 · Keep running after I close Loner-Strike Loner-Strikeを閉じても動かし続ける · Bots play on an empty server 無人のサーバーでボットがプレイ · Update now 今すぐ更新 · Who can join 参加できる人 · Health 状態 · Overview 概要
+- visibility: This network このネットワーク · Anyone with the address アドレスを知っている人 · Listed on Steam Steamに掲載
+- Phone access スマホからのアクセス · Backups & defaults バックアップとデフォルト · hidden server 非表示サーバー · claim 所有を登録 · Loner-Strike roles Loner-Strikeのロール · Copy to my game 自分のゲームにコピー · Run full setup フルセットアップを実行
+- In game: Simon Says サイモン・セッズ (JB_SIMON_* start with exactly "サイモン・セッズ"); Red light, green light → だるまさんがころんだ, calls 青信号 / 赤信号.
+- In game: control room 管制室 · vent 通気口 · restricted area 立入禁止エリア · warday ウォーデイ · hide and seek day かくれんぼデー · duels 交互撃ち / 銃投げ / ノースコープ / ドッジボール（HE） / ロシアンルーレット / 競走.
+- In game: setting values in seconds "5秒", multipliers "1.5倍"; Lobby mood フレンドリー/ノーマル/殺伐; hack level 隠れ/混合/暴れ.
+- In game: perks 頑丈 / 早業 / ダブルタップ / クイック蘇生 / 軽い足取り (HUD tags 頑 早 連 蘇 軽); rarity tags kept C U R E L; compass zone mark 安.
+- In game: shopkeeper 店主; power-ups 全員補給 / 報酬2倍 / 一撃必殺 / 空爆; Sentry turret セントリータレット; upgrade bench アップグレード台; mystery box ミステリーボックス; bandage 包帯 · medkit メディキット · energy drink エナジードリンク · vest ベスト.
+- In game: meeting 会議 · voted out 追放; extraction 脱出ポイント; point 拠点 (CP_POINT_* "拠点%s").
+- Presets: Competitive 5v5 競技5v5 · Arcade chaos アーケード大混戦 · Sniper duel スナイパー対決 · Moon knife fight 月面ナイフバトル · Zombie night ゾンビナイト · Surf session サーフセッション · Chill practice まったり練習.
+- Community fragments: by / byAuthorSuffix "（作者：{{author}}）", byAlt " · 作者：{{author}}"; Featured 注目; picked ピックアップ; permission values 可 / 要確認 / 同じ権利を提供する場合のみ / 不可.
+- Creatures: stand-in 代役 · wind-up 溜め · home range 行動範囲 · flee 逃走 · Barnacle バーナクル · infected 感染体 · wildlife 野生生物.
+- Rules setting names quoted in misc come from the game file: Bots answer your chat 「ボットがチャットに返事」 (GMS_GM_BOTCHAT_HUMANS), Welcome screen 「ウェルカム画面」 (GMS_GM_WELCOME). mapCopy quotes 「ローテーション＆追加 > 高速ダウンロード」 (nav/servers wording).
+- Bot people archetypes use pub slang: AWP厨, 指示厨, ガチ勢, キレ落ち, 飯落ち, 芋, 1.5懐古勢; play styles 突撃型/遊撃型/裏取り型/慎重型.
+- Spray: YOUR TAG → 自分のタグ; Noob ヌーブ · Nice try ナイストライ · One tap ワンタップ; font sample "あア".
+- Creature summary sentence built as {{who}}{{speed}}。{{mood}}{{attack}}。{{home}}{{flee}}{{respawn}}。 (fragments start with 、).
+- Progress counters "ダウンロード中：3／10"; HUD lines keep their column spacing but no space between a Japanese word and its number.
+- editor: "Mine" (content browser, user's own imported files) マイファイル · Content drawer コンテンツドロワー · Budget 予算 · compile quality Fast/Normal/Final 高速/標準/最終 · VIS 可視性計算（VIS） · leak line リークライン · teach bots the map ボットにマップを学習させる
+- studio: My mode (panel) マイモード · Map advice マップの推奨 · map marker マップマーカー · start value 初期値 · scope keep 保持単位 · game setting (host-changeable) 設定項目 · live values ライブ値 · casting キャスト
+- editor: tool modes Fast/Normal/Final compile 高速/標準/最終 · Paste special 形式を選択して貼り付け · pick (select) 選択 · frame (camera) フレーミング · Spread out 均等配置 · Line up 整列 · Bottoms/Tops/Middles 下端/上端/中心 · low/high sides 小さい側の端/大きい側の端 · seal (cordon) 封鎖（黒/空） · Content browser source tree: Everything すべて · Game ゲーム · Downloaded ダウンロード済み · Mine マイファイル
+- studio: Quick check / Full check クイックチェック / フルチェック · Test run テスト実行 · Make it mine 自分用にする · example names: Infection 感染, Rifle Reward ライフルリワード, Gun Game Lite kept, The Quest Giver クエストギバー · Collapse 折りたたむ · Then N / Out N pins 次N / 出力N · macro In/Out 入口/出口 · Cost: 負荷： · Take care: 注意：
+- tools/navfix: reach check 到達チェック · drop 落差 · hold point 防衛ポイント · avoid zone 回避エリア · preferred route 優先ルート · hiding spot 隠れ場所 · bot knowledge ボットのマップ知識 · sightlines 射線 · wallbangs 壁抜き · cover 遮蔽 · recording (sim) 記録
+- doctor/overview/hltv/demos: safe fixes 安全な修正 · Worth a look 要確認 · Passed 合格 · overview オーバービュー（レーダー画像） in headings, オーバービュー elsewhere · Spectators & demos 観戦とデモ · broadcast 配信 · delay ディレイ · Cut short 途中まで · Watch 再生
+- keys: standalone Space → スペース; combos keep Latin (Shift+Space, Ctrl+Space)
+- pin types: Flow 実行フロー · Yes/No はい/いいえ · Anything 任意 · Decal デカール · Trigger Volume トリガーボリューム · Objective Marker 目標マーカー · Sound Loop ループサウンド · Projectile 投射物
+- zone (BR/shrinking) エリア (Safe zone 安全地帯, Shrinking zone 縮小エリア, Damage zone ダメージエリア); zone stage 段階
+- Capture point / point 拠点 (Point Captured 拠点を占領, Point Lost 拠点を喪失)
+- loot container / crate 物資箱; Roll Loot ルートを抽選; supply drop 補給物資; spawner スポナー
+- Strip Weapons 武器を没収; Spare bullets 予備弾; At entity エンティティの位置; At position 座標
+- Compare choices: より大きい / 以上 / より小さい / 以下 / 等しい / 等しくない
+- Pay (creature kill reward) 報酬; Velocity / Speed both 速度
+- Sequence pins "Then 0/1" 次0 / 次1; Multi Gate "Out 0/1" 出力0 / 出力1 (studio pins.thenN / outN should match)
+- For Each (array) 各要素で繰り返し; For Each Entity/Creature/Marker/Row 全エンティティで繰り返し / 全クリーチャーで繰り返し / 全マーカーで繰り返し / 各行で繰り返し
+- Holds (array element type) 要素の型; Item (array) 要素; Map (collection) nodes: Mapに追加 / Mapから削除 / Mapをクリア / Map検索 / Mapに含まれるか
+- Get Transform トランスフォームを取得; Begin/End Overlap オーバーラップ開始 / 終了; Trigger Volume トリガーボリューム
+- Knocked down: Knocked Down On ダウンを有効化, Knock Down ダウンさせる, Get Up 起き上がる, Bleed out 失血死; Downed (Last Stand) ダウン中, out 脱落
+- Stock type phrases: "X: a number." X：数値。 · "an entity (a thing in the map)" エンティティ（マップ内の物体） · "a position or direction (X, Y, Z)" 位置または方向（X、Y、Z） · "Optional." 省略可。 · "A number from A to B." A～Bの数値。 · "Pick one … and 6 more" 次から1つ選びます：…、ほか6個。
+- Examples: "When a round starts, X runs." ラウンド開始時に「X」を実行します。 · "X prints what it gives to the server console." 「X」の出力をサーバーコンソールに表示します。
+- Unreal Spawn Collision Handling choice names stay English in parentheses; failure reasons (Blocked, Out of entity slots...) kept English (runtime values)
+- Radio lines / announcer lines kept English with 無線： / アナウンサー： prefix; HL soundtrack titles kept English
+- Personality influence 性格の影響; bot layer Below/Surface/High 地下/地上/高所; Offer (bots) 提案
+- Math: Round 四捨五入, Round down 切り捨て, Round up 切り上げ, Truncate 0方向に切り捨て, Minus 符号反転
+- role (Loner-Strike/admin role) ロール; for good (ban/VIP) 無期限; VIP perks VIP特典; spawn gear スポーン装備; reserved slot 予約枠; abilities 能力
+- grappling hook グラップリングフック; Save and teleport 位置を保存＆テレポート; noclip kept; god mode 無敵
+- swear filter 悪口フィルター; Star it out 伏せ字にする; Don't send it 送らない; handled (report) 対応済み / Reopen 未対応に戻す
+- unclaim 登録を解除; apply / application 応募; link (Steam↔Discord) 連携; supporter VIP サポーターVIP; Honor supporters サポーターを優遇
+- People who can run it 運営できる人; helper ヘルパー; Take away access アクセスを取り消す; Undo 元に戻す / Undone 元に戻し済み
+- activity log lines in noun+verb stem form (サーバーを起動, 「X」を無期限でBAN); cmdWords as labels ending ：
+- main rotation メインローテーション; own list 専用リスト; maps made for it 専用マップ; Fill-ins 差し込み項目; Away & ping 放置＆Ping; vote kick/ban 投票キック / 投票BAN
+- fast downloads 高速ダウンロード; live status message ライブステータスメッセージ; visit counter 訪問カウンター; public hostname パブリックホスト名
+- Light / Everything included (backup) ライト / すべて含む; restore over 上書きで復元; app preferences アプリの設定; version (file history) 版
