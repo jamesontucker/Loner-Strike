@@ -13191,7 +13191,9 @@ heard_line(id, const said[], bool:team, bool:typed)
 	new social[24]
 	if (!to)
 		social_section(msg, social, charsmax(social))
-	if ((!social[0] || equal(social, "r_howru") || equal(social, "r_here")) && heard_intents(id, msg, to, team, typed))
+	// ("do a dance", "circle around me", "say hi": a fun ask that is also an order is done; r_fun
+	// only answers the ones that aren't)
+	if ((!social[0] || equal(social, "r_howru") || equal(social, "r_here") || equal(social, "r_fun")) && heard_intents(id, msg, to, team, typed))
 		return
 	new section[24]
 	// (what it's about, without the name: "[eZ] Zeus! b is open" isn't an "ez")
@@ -16540,7 +16542,7 @@ public cmd_selftest()
 		normalize(m)
 		social_section(m, social, charsmax(social))
 		new n = parse_intents(0, m, list, args, places, targets, ntargets)
-		new bool:ok = !social[0] || equal(social, "r_howru") || equal(social, "r_here")
+		new bool:ok = !social[0] || equal(social, "r_howru") || equal(social, "r_here") || equal(social, "r_fun")
 		for (new k = 0; k < 3; k++)
 			if ((k < n ? list[k] : 0) != RE[i][k])
 				ok = false
