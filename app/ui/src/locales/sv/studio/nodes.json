@@ -625,7 +625,7 @@
       "params": {
         "a": {
           "label": "A",
-          "help": "Ett tal från -100000 till 100000. En koppling till stiftet med samma namn används i stället."
+          "help": "Ett tal från -100 000 till 100 000. En koppling till stiftet med samma namn används i stället."
         },
         "op": {
           "label": "Är",
@@ -641,7 +641,7 @@
         },
         "b": {
           "label": "B",
-          "help": "Ett tal från -100000 till 100000. En koppling till stiftet med samma namn används i stället."
+          "help": "Ett tal från -100 000 till 100 000. En koppling till stiftet med samma namn används i stället."
         }
       },
       "presets": {
@@ -732,7 +732,7 @@
       "params": {
         "a": {
           "label": "A",
-          "help": "Ett tal från -100000 till 100000. En koppling till stiftet med samma namn används i stället."
+          "help": "Ett tal från -100 000 till 100 000. En koppling till stiftet med samma namn används i stället."
         },
         "op": {
           "label": "Gör",
@@ -750,7 +750,7 @@
         },
         "b": {
           "label": "B",
-          "help": "Ett tal från -100000 till 100000. En koppling till stiftet med samma namn används i stället."
+          "help": "Ett tal från -100 000 till 100 000. En koppling till stiftet med samma namn används i stället."
         }
       }
     },
@@ -777,11 +777,11 @@
       "params": {
         "min": {
           "label": "Min",
-          "help": "Ett tal från -100000 till 100000. En koppling till stiftet med samma namn används i stället."
+          "help": "Ett tal från -100 000 till 100 000. En koppling till stiftet med samma namn används i stället."
         },
         "max": {
           "label": "Max",
-          "help": "Ett tal från -100000 till 100000. En koppling till stiftet med samma namn används i stället."
+          "help": "Ett tal från -100 000 till 100 000. En koppling till stiftet med samma namn används i stället."
         },
         "frac": {
           "label": "Decimaler",
@@ -997,7 +997,7 @@
         },
         "amount": {
           "label": "Mängd",
-          "help": "Ett tal från -100000 till 100000. En koppling till stiftet med samma namn används i stället."
+          "help": "Ett tal från -100 000 till 100 000. En koppling till stiftet med samma namn används i stället."
         }
       }
     },
@@ -1769,7 +1769,7 @@
           "help": "Punkt: en entitet (en sak på banan). Behöver en koppling."
         },
         "open": {
-          "label": "Öppna",
+          "label": "Öppen",
           "help": "Öppen: ja eller nej. Lämna tomt för att använda inställningen."
         }
       },
@@ -1780,7 +1780,7 @@
       },
       "params": {
         "open": {
-          "label": "Öppna",
+          "label": "Öppen",
           "help": "På eller av. En koppling till stiftet med samma namn används i stället."
         }
       }
@@ -2101,7 +2101,7 @@
         },
         "pay": {
           "label": "Belöning till den som dödar ($)",
-          "help": "Ett tal från 0 till 16000. En koppling till stiftet med samma namn används i stället."
+          "help": "Ett tal från 0 till 16 000. En koppling till stiftet med samma namn används i stället."
         },
         "blocked": {
           "label": "Om platsen är blockerad",
@@ -2300,7 +2300,7 @@
         },
         "number": {
           "label": "Tal",
-          "help": "Ett tal från -100000 till 100000. En koppling till stiftet med samma namn används i stället."
+          "help": "Ett tal från -100 000 till 100 000. En koppling till stiftet med samma namn används i stället."
         }
       }
     },
@@ -2570,7 +2570,7 @@
     },
     "player~add_money": {
       "title": "Ge pengar",
-      "help": "Ger (eller tar, med minus) pengar; summan håller sig mellan 0 och 16000.",
+      "help": "Ger (eller tar, med minus) pengar; summan håller sig mellan 0 och 16 000.",
       "example": "När en spelare spawnar körs ”Ge pengar”.",
       "in": {
         "exec": {
@@ -2593,7 +2593,7 @@
       "params": {
         "amount": {
           "label": "Mängd",
-          "help": "Ett tal från -16000 till 16000. En koppling till stiftet med samma namn används i stället."
+          "help": "Ett tal från -16 000 till 16 000. En koppling till stiftet med samma namn används i stället."
         }
       }
     },
@@ -3790,7 +3790,7 @@
           "help": "Butik: en entitet (en sak på banan). Behöver en koppling."
         },
         "open": {
-          "label": "Öppna",
+          "label": "Öppen",
           "help": "Öppen: ja eller nej. Lämna tomt för att använda inställningen."
         }
       },
@@ -3801,7 +3801,7 @@
       },
       "params": {
         "open": {
-          "label": "Öppna",
+          "label": "Öppen",
           "help": "På eller av. En koppling till stiftet med samma namn används i stället."
         }
       }
@@ -7407,7 +7407,7 @@
       },
       "params": {
         "by": {
-          "label": "Av",
+          "label": "Sök efter",
           "help": "Välj en: klass, namn.",
           "choices": {
             "class": "Klass",
@@ -8652,11 +8652,11 @@
         },
         "a": {
           "label": "Argument 1",
-          "help": "Ett tal från -100000 till 100000. En koppling till stiftet med samma namn används i stället."
+          "help": "Ett tal från -100 000 till 100 000. En koppling till stiftet med samma namn används i stället."
         },
         "b": {
           "label": "Argument 2",
-          "help": "Ett tal från -100000 till 100000. En koppling till stiftet med samma namn används i stället."
+          "help": "Ett tal från -100 000 till 100 000. En koppling till stiftet med samma namn används i stället."
         }
       }
     },
@@ -8706,11 +8706,11 @@
         },
         "a": {
           "label": "A",
-          "help": "Ett tal från -100000 till 100000. En koppling till stiftet med samma namn används i stället."
+          "help": "Ett tal från -100 000 till 100 000. En koppling till stiftet med samma namn används i stället."
         },
         "b": {
           "label": "B",
-          "help": "Ett tal från -100000 till 100000. En koppling till stiftet med samma namn används i stället."
+          "help": "Ett tal från -100 000 till 100 000. En koppling till stiftet med samma namn används i stället."
         }
       }
     },
@@ -9877,7 +9877,7 @@
       "params": {
         "amount": {
           "label": "Belopp ($)",
-          "help": "Ett tal från 0 till 16000. En koppling till stiftet med samma namn används i stället."
+          "help": "Ett tal från 0 till 16 000. En koppling till stiftet med samma namn används i stället."
         }
       }
     },
@@ -10121,7 +10121,7 @@
         },
         "value": {
           "label": "Värde",
-          "help": "Ett tal från -100000 till 100000. En koppling till stiftet med samma namn används i stället."
+          "help": "Ett tal från -100 000 till 100 000. En koppling till stiftet med samma namn används i stället."
         }
       }
     },
@@ -10154,7 +10154,7 @@
         },
         "amount": {
           "label": "Mängd",
-          "help": "Ett tal från -100000 till 100000. En koppling till stiftet med samma namn används i stället."
+          "help": "Ett tal från -100 000 till 100 000. En koppling till stiftet med samma namn används i stället."
         }
       }
     },
@@ -10529,11 +10529,11 @@
       "params": {
         "first": {
           "label": "Första",
-          "help": "Ett tal från -100000 till 100000. En koppling till stiftet med samma namn används i stället."
+          "help": "Ett tal från -100 000 till 100 000. En koppling till stiftet med samma namn används i stället."
         },
         "last": {
           "label": "Sista",
-          "help": "Ett tal från -100000 till 100000. En koppling till stiftet med samma namn används i stället."
+          "help": "Ett tal från -100 000 till 100 000. En koppling till stiftet med samma namn används i stället."
         }
       }
     },
@@ -10575,11 +10575,11 @@
       "params": {
         "first": {
           "label": "Första",
-          "help": "Ett tal från -100000 till 100000. En koppling till stiftet med samma namn används i stället."
+          "help": "Ett tal från -100 000 till 100 000. En koppling till stiftet med samma namn används i stället."
         },
         "last": {
           "label": "Sista",
-          "help": "Ett tal från -100000 till 100000. En koppling till stiftet med samma namn används i stället."
+          "help": "Ett tal från -100 000 till 100 000. En koppling till stiftet med samma namn används i stället."
         }
       }
     },
@@ -11747,7 +11747,7 @@
       "params": {
         "a": {
           "label": "In",
-          "help": "Ett tal från -100000 till 100000. En koppling till stiftet med samma namn används i stället."
+          "help": "Ett tal från -100 000 till 100 000. En koppling till stiftet med samma namn används i stället."
         },
         "op": {
           "label": "Gör",
@@ -11792,15 +11792,15 @@
       "params": {
         "a": {
           "label": "Värde",
-          "help": "Ett tal från -100000 till 100000. En koppling till stiftet med samma namn används i stället."
+          "help": "Ett tal från -100 000 till 100 000. En koppling till stiftet med samma namn används i stället."
         },
         "min": {
           "label": "Min",
-          "help": "Ett tal från -100000 till 100000. En koppling till stiftet med samma namn används i stället."
+          "help": "Ett tal från -100 000 till 100 000. En koppling till stiftet med samma namn används i stället."
         },
         "max": {
           "label": "Max",
-          "help": "Ett tal från -100000 till 100000. En koppling till stiftet med samma namn används i stället."
+          "help": "Ett tal från -100 000 till 100 000. En koppling till stiftet med samma namn används i stället."
         }
       }
     },
@@ -11831,11 +11831,11 @@
       "params": {
         "a": {
           "label": "A",
-          "help": "Ett tal från -100000 till 100000. En koppling till stiftet med samma namn används i stället."
+          "help": "Ett tal från -100 000 till 100 000. En koppling till stiftet med samma namn används i stället."
         },
         "b": {
           "label": "B",
-          "help": "Ett tal från -100000 till 100000. En koppling till stiftet med samma namn används i stället."
+          "help": "Ett tal från -100 000 till 100 000. En koppling till stiftet med samma namn används i stället."
         },
         "alpha": {
           "label": "Alfa",
@@ -11870,11 +11870,11 @@
       "params": {
         "min": {
           "label": "Min",
-          "help": "Ett tal från -100000 till 100000. En koppling till stiftet med samma namn används i stället."
+          "help": "Ett tal från -100 000 till 100 000. En koppling till stiftet med samma namn används i stället."
         },
         "max": {
           "label": "Max",
-          "help": "Ett tal från -100000 till 100000. En koppling till stiftet med samma namn används i stället."
+          "help": "Ett tal från -100 000 till 100 000. En koppling till stiftet med samma namn används i stället."
         }
       }
     },
@@ -12198,15 +12198,15 @@
       "params": {
         "x": {
           "label": "X",
-          "help": "Ett tal från -100000 till 100000. En koppling till stiftet med samma namn används i stället."
+          "help": "Ett tal från -100 000 till 100 000. En koppling till stiftet med samma namn används i stället."
         },
         "y": {
           "label": "Y",
-          "help": "Ett tal från -100000 till 100000. En koppling till stiftet med samma namn används i stället."
+          "help": "Ett tal från -100 000 till 100 000. En koppling till stiftet med samma namn används i stället."
         },
         "z": {
           "label": "Z",
-          "help": "Ett tal från -100000 till 100000. En koppling till stiftet med samma namn används i stället."
+          "help": "Ett tal från -100 000 till 100 000. En koppling till stiftet med samma namn används i stället."
         }
       }
     },
@@ -12289,7 +12289,7 @@
       "params": {
         "n": {
           "label": "Faktor",
-          "help": "Ett tal från -100000 till 100000. En koppling till stiftet med samma namn används i stället."
+          "help": "Ett tal från -100 000 till 100 000. En koppling till stiftet med samma namn används i stället."
         }
       }
     },
@@ -13142,7 +13142,7 @@
           "help": "Kör den här noden."
         },
         "map": {
-          "label": "Bana",
+          "label": "Map",
           "help": "Mapen. Behöver en koppling."
         },
         "key": {
@@ -13183,7 +13183,7 @@
           "help": "Kör den här noden."
         },
         "map": {
-          "label": "Bana",
+          "label": "Map",
           "help": "Mapen. Behöver en koppling."
         },
         "key": {
@@ -13220,7 +13220,7 @@
           "help": "Kör den här noden."
         },
         "map": {
-          "label": "Bana",
+          "label": "Map",
           "help": "Mapen. Behöver en koppling."
         }
       },
@@ -13250,7 +13250,7 @@
       "help": "Värdet under en nyckel, och om det fanns där.",
       "in": {
         "map": {
-          "label": "Bana",
+          "label": "Map",
           "help": "Mapen. Behöver en koppling."
         },
         "key": {
@@ -13289,7 +13289,7 @@
       "help": "Finns nyckeln i mapen?",
       "in": {
         "map": {
-          "label": "Bana",
+          "label": "Map",
           "help": "Mapen. Behöver en koppling."
         },
         "key": {
@@ -13324,7 +13324,7 @@
       "help": "Hur många nycklar en map har.",
       "in": {
         "map": {
-          "label": "Bana",
+          "label": "Map",
           "help": "Mapen. Behöver en koppling."
         }
       },
@@ -13355,7 +13355,7 @@
       "help": "En array med en maps nycklar (en spelare som har lämnat utelämnas).",
       "in": {
         "map": {
-          "label": "Bana",
+          "label": "Map",
           "help": "Mapen. Behöver en koppling."
         }
       },
@@ -13386,7 +13386,7 @@
       "help": "En array med en maps värden.",
       "in": {
         "map": {
-          "label": "Bana",
+          "label": "Map",
           "help": "Mapen. Behöver en koppling."
         }
       },
@@ -13983,7 +13983,7 @@
       },
       "params": {
         "key": {
-          "label": "Nyckel",
+          "label": "Tangent",
           "help": "Ett namn som banan eller spelet känner det (bokstäver, siffror, _ . -)."
         },
         "command": {
@@ -16890,7 +16890,7 @@
         },
         "score": {
           "label": "Poäng",
-          "help": "Ett tal från 0 till 32767. En koppling till stiftet med samma namn används i stället."
+          "help": "Ett tal från 0 till 32 767. En koppling till stiftet med samma namn används i stället."
         }
       }
     },
@@ -17120,29 +17120,53 @@
           "help": "Välj en: träplankor, glasskärvor, metallplåtar, betongbitar, takplattor, datordelar, stenar, kött.",
           "choices": {
             "wood": "Träplankor",
-            "glass": "Glasskärvor"
+            "glass": "Glasskärvor",
+            "metal": "Metallplåtar",
+            "cinder": "Betongbitar",
+            "ceiling": "Takplattor",
+            "computer": "Datordelar",
+            "rock": "Stenar",
+            "flesh": "Kött"
           }
         },
         "custom": {
           "label": "Egen modell (tomt: den ovan)",
           "help": "Väljs bland lägets egna delar. En koppling till stiftet med samma namn används i stället."
         },
+        "material": {
+          "label": "Materialljud",
+          "help": "Välj en: inget, glas, metall, kött, trä, betong.",
+          "choices": {
+            "none": "Inget",
+            "glass": "Glas",
+            "metal": "Metall",
+            "flesh": "Kött",
+            "wood": "Trä",
+            "concrete": "Betong"
+          }
+        },
         "count": {
-          "label": "Bitar"
+          "label": "Bitar",
+          "help": "Ett tal från 1 till 255. En koppling till stiftet med samma namn används i stället."
         },
         "speed": {
-          "label": "Hastighet"
+          "label": "Hastighet",
+          "help": "Ett tal från 0 till 2000. En koppling till stiftet med samma namn används i stället."
         },
         "life": {
           "label": "Sekunder",
           "help": "Ett tal från 0,1 till 25. En koppling till stiftet med samma namn används i stället."
         },
         "size": {
-          "label": "Storlek"
+          "label": "Storlek",
+          "help": "Ett tal från 1 till 512. En koppling till stiftet med samma namn används i stället."
         }
       }
     },
     "fx~ring": {
+      "title": "Strålring",
+      "help": "En ring som växer ut från en punkt, som en tryckvåg: radie, färg, hur länge och hur tjock.",
+      "example": "När en rond startar körs ”Strålring”.",
       "in": {
         "exec": {
           "help": "Kör den här noden."
@@ -17164,7 +17188,8 @@
           "help": "Sekunder: ett tal. Lämna tomt för att använda inställningen."
         },
         "width": {
-          "label": "Bredd"
+          "label": "Bredd",
+          "help": "Bredd: ett tal. Lämna tomt för att använda inställningen."
         }
       },
       "out": {
@@ -17186,18 +17211,23 @@
           "help": "Ett tal från 0 till 255."
         },
         "radius": {
-          "label": "Radie"
+          "label": "Radie",
+          "help": "Ett tal från 8 till 4096. En koppling till stiftet med samma namn används i stället."
         },
         "life": {
           "label": "Sekunder",
           "help": "Ett tal från 0,1 till 25. En koppling till stiftet med samma namn används i stället."
         },
         "width": {
-          "label": "Bredd"
+          "label": "Bredd",
+          "help": "Ett tal från 1 till 255. En koppling till stiftet med samma namn används i stället."
         }
       }
     },
     "snd~play_2d": {
+      "title": "Spela ljud 2D",
+      "help": "Ett ljud som hörs som det är, inte från en plats: av en spelare, ett lag eller alla. Vilket ljud som helst: spelets egna eller dina. Volym 0 till 1, tonhöjd 50 till 255 (100 normalt). Använd mono-.wav-filer: en stereofil hörs inne i spelarens huvud, inte därifrån den spelas. Dina egna ljud (sound/custom/...wav) laddas med banan och följer med läget när du publicerar det.",
+      "example": "När en rond startar körs ”Spela ljud 2D”.",
       "in": {
         "exec": {
           "help": "Kör den här noden."
@@ -17207,7 +17237,12 @@
           "help": "Spelaren. Valfritt."
         },
         "volume": {
-          "label": "Volym"
+          "label": "Volym",
+          "help": "Volym: ett tal. Lämna tomt för att använda inställningen."
+        },
+        "pitch": {
+          "label": "Tonhöjd",
+          "help": "Tonhöjd: ett tal. Lämna tomt för att använda inställningen."
         },
         "sound": {
           "label": "Ljud",
@@ -17221,8 +17256,11 @@
       },
       "params": {
         "who": {
+          "label": "Vem hör det",
+          "help": "Välj en: alla, spelaren, terrorister, antiterrorister.",
           "choices": {
             "all": "Alla",
+            "player": "Spelaren",
             "t": "Terrorister",
             "ct": "Antiterrorister"
           }
@@ -17232,11 +17270,19 @@
           "help": "Väljs bland lägets egna delar. En koppling till stiftet med samma namn används i stället."
         },
         "volume": {
-          "label": "Volym"
+          "label": "Volym",
+          "help": "Ett tal från 0 till 1. En koppling till stiftet med samma namn används i stället."
+        },
+        "pitch": {
+          "label": "Tonhöjd",
+          "help": "Ett tal från 50 till 255. En koppling till stiftet med samma namn används i stället."
         }
       }
     },
     "snd~play_at": {
+      "title": "Spela ljud på plats",
+      "help": "Ett ljud från en plats (en position, eller där en entitet är just nu), som hörs starkare nära. ”Hörs” är hur långt det bär. Volym 0 till 1, tonhöjd 50 till 255 (100 normalt). Använd mono-.wav-filer: en stereofil hörs inne i spelarens huvud, inte därifrån den spelas. Dina egna ljud (sound/custom/...wav) laddas med banan och följer med läget när du publicerar det.",
+      "example": "När en rond startar körs ”Spela ljud på plats”.",
       "in": {
         "exec": {
           "help": "Kör den här noden."
@@ -17250,7 +17296,12 @@
           "help": "Vid position: en position eller riktning (X, Y, Z). Valfritt."
         },
         "volume": {
-          "label": "Volym"
+          "label": "Volym",
+          "help": "Volym: ett tal. Lämna tomt för att använda inställningen."
+        },
+        "pitch": {
+          "label": "Tonhöjd",
+          "help": "Tonhöjd: ett tal. Lämna tomt för att använda inställningen."
         },
         "sound": {
           "label": "Ljud",
@@ -17268,22 +17319,44 @@
           "help": "Väljs bland lägets egna delar. En koppling till stiftet med samma namn används i stället."
         },
         "volume": {
-          "label": "Volym"
+          "label": "Volym",
+          "help": "Ett tal från 0 till 1. En koppling till stiftet med samma namn används i stället."
+        },
+        "pitch": {
+          "label": "Tonhöjd",
+          "help": "Ett tal från 50 till 255. En koppling till stiftet med samma namn används i stället."
         },
         "falloff": {
+          "label": "Hörs",
+          "help": "Välj en: överallt, långt (stor), normalt, nära (liten).",
           "choices": {
-            "normal": "Normal"
+            "everywhere": "Överallt",
+            "large": "Långt (stor)",
+            "normal": "Normal",
+            "small": "Nära (liten)"
           }
         }
       }
     },
     "snd~play_on": {
+      "title": "Spela ljud på entitet",
+      "help": "Ett ljud som kommer från en entitet eller en spelare och följer med den, på en kanal (ett nytt ljud på samma kanal ersätter det förra). Volym 0 till 1, tonhöjd 50 till 255 (100 normalt). Använd mono-.wav-filer: en stereofil hörs inne i spelarens huvud, inte därifrån den spelas. Dina egna ljud (sound/custom/...wav) laddas med banan och följer med läget när du publicerar det.",
+      "example": "När en rond startar körs ”Spela ljud på entitet”.",
       "in": {
         "exec": {
           "help": "Kör den här noden."
         },
+        "ent": {
+          "label": "Entitet eller spelare",
+          "help": "Entitet eller spelare: en entitet (en sak på banan). Behöver en koppling."
+        },
         "volume": {
-          "label": "Volym"
+          "label": "Volym",
+          "help": "Volym: ett tal. Lämna tomt för att använda inställningen."
+        },
+        "pitch": {
+          "label": "Tonhöjd",
+          "help": "Tonhöjd: ett tal. Lämna tomt för att använda inställningen."
         },
         "sound": {
           "label": "Ljud",
@@ -17300,27 +17373,66 @@
           "label": "Ljud",
           "help": "Väljs bland lägets egna delar. En koppling till stiftet med samma namn används i stället."
         },
+        "channel": {
+          "label": "Kanal",
+          "help": "Välj en: valfri ledig kanal, vapen, röst, föremål, kropp, stream, statisk.",
+          "choices": {
+            "auto": "Valfri ledig kanal",
+            "weapon": "Vapen",
+            "voice": "Röst",
+            "item": "Föremål",
+            "body": "Kropp",
+            "stream": "Stream",
+            "static": "Statisk"
+          }
+        },
         "volume": {
-          "label": "Volym"
+          "label": "Volym",
+          "help": "Ett tal från 0 till 1. En koppling till stiftet med samma namn används i stället."
+        },
+        "pitch": {
+          "label": "Tonhöjd",
+          "help": "Ett tal från 50 till 255. En koppling till stiftet med samma namn används i stället."
         },
         "falloff": {
+          "label": "Hörs",
+          "help": "Välj en: överallt, långt (stor), normalt, nära (liten).",
           "choices": {
-            "normal": "Normal"
+            "everywhere": "Överallt",
+            "large": "Långt (stor)",
+            "normal": "Normal",
+            "small": "Nära (liten)"
           }
         }
       }
     },
     "snd~loop": {
+      "title": "Loopa ljud",
+      "help": "Ett ljud som fortsätter spelas på en plats, eller åker med en entitet, tills ”Stoppa ljud” får dess ”Handtag” (eller ronden tar slut med entiteten). En .wav med looppunkter loopar av sig själv; för en utan, sätt ”Spela igen var (sekunder)”. Hur många som spelas samtidigt är en lägesinställning (”Gränser”: ”Loopljud samtidigt”, 16 från början). Använd mono-.wav-filer: en stereofil hörs inne i spelarens huvud, inte därifrån den spelas. Dina egna ljud (sound/custom/...wav) laddas med banan och följer med läget när du publicerar det.",
+      "example": "När en rond startar körs ”Loopa ljud”.",
       "in": {
         "exec": {
           "help": "Kör den här noden."
+        },
+        "on": {
+          "label": "På entitet",
+          "help": "På entitet: en entitet (en sak på banan). Valfritt."
         },
         "pos": {
           "label": "Vid position",
           "help": "Vid position: en position eller riktning (X, Y, Z). Valfritt."
         },
         "volume": {
-          "label": "Volym"
+          "label": "Volym",
+          "help": "Volym: ett tal. Lämna tomt för att använda inställningen."
+        },
+        "pitch": {
+          "label": "Tonhöjd",
+          "help": "Tonhöjd: ett tal. Lämna tomt för att använda inställningen."
+        },
+        "every": {
+          "label": "Spela igen var (sekunder)",
+          "help": "Spela igen var (sekunder): ett tal. Lämna tomt för att använda inställningen."
         },
         "sound": {
           "label": "Ljud",
@@ -17330,6 +17442,10 @@
       "out": {
         "then": {
           "help": "Fortsätter när den är klar."
+        },
+        "out": {
+          "label": "Handtag",
+          "help": "Handtag: ett loopande ljud (ett ljudloophandtag, för att stoppa det senare)."
         }
       },
       "params": {
@@ -17338,19 +17454,40 @@
           "help": "Väljs bland lägets egna delar. En koppling till stiftet med samma namn används i stället."
         },
         "volume": {
-          "label": "Volym"
+          "label": "Volym",
+          "help": "Ett tal från 0 till 1. En koppling till stiftet med samma namn används i stället."
+        },
+        "pitch": {
+          "label": "Tonhöjd",
+          "help": "Ett tal från 50 till 255. En koppling till stiftet med samma namn används i stället."
         },
         "falloff": {
+          "label": "Hörs",
+          "help": "Välj en: överallt, långt (stor), normalt, nära (liten).",
           "choices": {
-            "normal": "Normal"
+            "everywhere": "Överallt",
+            "large": "Långt (stor)",
+            "normal": "Normal",
+            "small": "Nära (liten)"
           }
+        },
+        "every": {
+          "label": "Spela igen var (sekunder; 0: det loopar av sig självt)",
+          "help": "Ett tal från 0 till 600. En koppling till stiftet med samma namn används i stället."
         }
       }
     },
     "snd~stop": {
+      "title": "Stoppa ljud",
+      "help": "Stoppar en ”Loopa ljud” (dess ”Handtag”), det som spelas på en entitets kanal, eller alla ljud en spelare hör just nu.",
+      "example": "När en rond startar körs ”Stoppa ljud”.",
       "in": {
         "exec": {
           "help": "Kör den här noden."
+        },
+        "loop": {
+          "label": "Loophandtag",
+          "help": "Loophandtag: en entitet (en sak på banan). Valfritt."
         },
         "ent": {
           "label": "Entitet",
@@ -17365,9 +17502,36 @@
         "then": {
           "help": "Fortsätter när den är klar."
         }
+      },
+      "params": {
+        "what": {
+          "label": "Stoppa",
+          "help": "Välj en: en Loopa ljud (handtag), en entitets kanal, allt en spelare hör.",
+          "choices": {
+            "loop": "En Loopa ljud (handtag)",
+            "entity": "En entitets kanal",
+            "player": "Allt en spelare hör"
+          }
+        },
+        "channel": {
+          "label": "Kanal",
+          "help": "Välj en: valfri ledig kanal, vapen, röst, föremål, kropp, stream, statisk.",
+          "choices": {
+            "auto": "Valfri ledig kanal",
+            "weapon": "Vapen",
+            "voice": "Röst",
+            "item": "Föremål",
+            "body": "Kropp",
+            "stream": "Stream",
+            "static": "Statisk"
+          }
+        }
       }
     },
     "ent~spawn_entity": {
+      "title": "Spawna entitet",
+      "help": "Skapar en av spelets entiteter med dina nycklar (par av nyckel=värde som på en bana, | mellan dem: model=sprites/glow01.spr|rendercolor=255 0 0|targetname=door_fx). Bara klasser som är säkra att skapa medan spelet körs finns med: effekter, ljud, markörer, reläer, pickups. Aldrig spelare, worldspawn, game_*-serverkontroller eller något som kör kommandon. Filer som nycklarna namnger laddas med banan; finns en inte på servern hoppas den över, aldrig en krasch. Var: ”Vid entitet” (dess plats, flyttad med ”Lokal förskjutning” längs dess egen framåt, höger och upp; den riktas som entiteten om ”Samma riktning som entiteten” är på, vriden med ”Rotationsförskjutning”) eller ”Vid position”. ”Rotation (pitch, yaw, roll)” sätter riktningen direkt; ”Hastighetsvektor” sätter den i rörelse (en stillastående sak faller sedan och glider); ”Skala” ändrar storleken på modeller och sprites. Om platsen är blockerad (Unreals Spawn Collision Handling): ”Spawna alltid, ignorera kollisioner” (Unreals Always Spawn: den kan fastna); ”Försök med en plats i närheten, men spawna alltid” (Adjust If Possible But Always Spawn); ”Försök med en plats i närheten, spawna inte om det fortfarande är blockerat” (Adjust If Possible But Don't Spawn If Colliding); ”Spawna inte om det är blockerat” (Do Not Spawn); eller ”Försök igen var N:e sekund, högst M gånger” (0: tills det är fritt). I närheten betyder inom maxavståndet; ”Flyttad” säger att den flyttades. Utgångar: ”Sedan” fortsätter direkt; ”Spawnad” när den finns, ”Misslyckades” när den ger upp (”Försök igen” kan göra att de kommer senare); ”Entitet”, ”Lyckades”, ”Flyttad” och ”Felorsak” (blockerad, slut på entitetsplatser, gränsen nådd, fil saknas, försöken slut, felaktig indata) låter dig prova en reservplan, som en annan plats. Kollision (en modellklass: cycler_sprite, cycler): ”Som klassen gör den”, ”Ingen (gå igenom)”, ”Låda, bara spelare” eller ”Låda, spelare och kulor”: en låda i modellens egen storlek. När spelet körs stoppar båda lådorna även kulor (motorn har ingen solid för bara spelare på en entitet; i baneditorn är ”bara spelare” en osynlig CLIP-brush).",
+      "example": "När en rond startar körs ”Spawna entitet” och dess resultat skrivs ut.",
       "in": {
         "exec": {
           "help": "Kör den här noden."
@@ -17431,7 +17595,37 @@
         }
       },
       "params": {
+        "class": {
+          "label": "Klass",
+          "help": "Välj en: sprite (env_sprite: model=sprites/...spr), glöd (env_glow: model=sprites/...spr), animerad sprite eller modell (cycler_sprite: model=...), gnistor (env_spark), explosion (env_explosion: iMagnitude=100), skärmskakning (env_shake), skärmtoning (env_fade), renderingsändrare (env_render), blodstänk (env_blood), partikeltratt (env_funnel), läskburksautomat (env_beverage), modellkastare (env_shooter: shootmodel=models/...mdl) och 11 till.",
+          "choices": {
+            "env_sprite": "Sprite (env_sprite: model=sprites/...spr)",
+            "env_glow": "Glöd (env_glow: model=sprites/...spr)",
+            "cycler_sprite": "Animerad sprite eller modell (cycler_sprite: model=...)",
+            "env_spark": "Gnistor (env_spark)",
+            "env_explosion": "Explosion (env_explosion: iMagnitude=100)",
+            "env_shake": "Skärmskakning (env_shake)",
+            "env_fade": "Skärmtoning (env_fade)",
+            "env_render": "Renderingsändrare (env_render)",
+            "env_blood": "Blodstänk (env_blood)",
+            "env_funnel": "Partikeltratt (env_funnel)",
+            "env_beverage": "Läskburksautomat (env_beverage)",
+            "env_shooter": "Modellkastare (env_shooter: shootmodel=models/...mdl)",
+            "gibshooter": "Bitkastare (gibshooter)",
+            "env_beam": "Stråle (env_beam: texture=sprites/laserbeam.spr)",
+            "env_laser": "Laser (env_laser: texture=sprites/laserbeam.spr)",
+            "ambient_generic": "Ljud (ambient_generic: message=ambience/x.wav)",
+            "info_target": "Målpunkt (info_target)",
+            "path_corner": "Stigpunkt (path_corner)",
+            "trigger_relay": "Relä (trigger_relay)",
+            "multi_manager": "Multi manager (multi_manager)",
+            "armoury_entity": "Vapen på marken (armoury_entity: item=0..29)",
+            "item_healthkit": "Förbandslåda (item_healthkit)",
+            "item_battery": "Batteri (item_battery)"
+          }
+        },
         "keys": {
+          "label": "Nycklar (nyckel=värde, | emellan)",
           "help": "Väljs bland lägets egna delar."
         },
         "copy_rot": {
@@ -17467,7 +17661,9 @@
         },
         "collision": {
           "label": "Kollision",
+          "help": "Välj en: som klassen gör den; ingen (gå igenom); låda, bara spelare; låda, spelare och kulor.",
           "choices": {
+            "class": "Som klassen gör den",
             "none": "Ingen (gå igenom)",
             "box": "Låda, bara spelare",
             "box_bullets": "Låda, spelare och kulor"
@@ -17476,6 +17672,9 @@
       }
     },
     "ent~spawn_weapon": {
+      "title": "Spawna vapen på marken",
+      "help": "Ett vapen eller föremål som ligger på marken och plockas upp som banans egna: vilket Counter-Strike-vapen som helst, granat, rustning eller skölden (skölden och vapnen efter M249 i listan kräver Loner-Strikes spel-DLL). Reservammo ges med vid upplockning (-1: spelets vanliga). ”Tillbaka efter” tar tillbaka det så många sekunder efter att det tagits (0: vid nästa rond, som spelet gör). Var: ”Vid entitet” (dess plats, flyttad med ”Lokal förskjutning” längs dess egen framåt, höger och upp; den riktas som entiteten om ”Samma riktning som entiteten” är på, vriden med ”Rotationsförskjutning”) eller ”Vid position”. ”Rotation (pitch, yaw, roll)” sätter riktningen direkt; ”Hastighetsvektor” sätter den i rörelse (en stillastående sak faller sedan och glider); ”Skala” ändrar storleken på modeller och sprites. Om platsen är blockerad (Unreals Spawn Collision Handling): ”Spawna alltid, ignorera kollisioner” (Unreals Always Spawn: den kan fastna); ”Försök med en plats i närheten, men spawna alltid” (Adjust If Possible But Always Spawn); ”Försök med en plats i närheten, spawna inte om det fortfarande är blockerat” (Adjust If Possible But Don't Spawn If Colliding); ”Spawna inte om det är blockerat” (Do Not Spawn); eller ”Försök igen var N:e sekund, högst M gånger” (0: tills det är fritt). I närheten betyder inom maxavståndet; ”Flyttad” säger att den flyttades. Utgångar: ”Sedan” fortsätter direkt; ”Spawnad” när den finns, ”Misslyckades” när den ger upp (”Försök igen” kan göra att de kommer senare); ”Entitet”, ”Lyckades”, ”Flyttad” och ”Felorsak” (blockerad, slut på entitetsplatser, gränsen nådd, fil saknas, försöken slut, felaktig indata) låter dig prova en reservplan, som en annan plats.",
+      "example": "När en rond startar körs ”Spawna vapen på marken” och dess resultat skrivs ut.",
       "in": {
         "exec": {
           "help": "Kör den här noden."
@@ -17507,6 +17706,14 @@
         "scale": {
           "label": "Skala",
           "help": "Skala: ett tal. Lämna tomt för att använda inställningen."
+        },
+        "ammo": {
+          "label": "Reservammo",
+          "help": "Reservammo: ett tal. Lämna tomt för att använda inställningen."
+        },
+        "respawn": {
+          "label": "Tillbaka efter (sekunder)",
+          "help": "Tillbaka efter (sekunder): ett tal. Lämna tomt för att använda inställningen."
         }
       },
       "out": {
@@ -17540,6 +17747,8 @@
       },
       "params": {
         "item": {
+          "label": "Vapen eller föremål",
+          "help": "Välj en: MP5, TMP, P90, MAC-10, AK-47, SG 552, M4A1, AUG, Scout, G3SG1, AWP, M3-hagelgevär och 18 till.",
           "choices": {
             "mp5navy": "MP5",
             "tmp": "TMP",
@@ -17550,15 +17759,19 @@
             "m4a1": "M4A1",
             "aug": "AUG",
             "scout": "Scout",
+            "g3sg1": "G3SG1",
             "awp": "AWP",
             "m3": "M3-hagelgevär",
             "xm1014": "XM1014-hagelgevär",
             "m249": "M249",
             "flashbang": "Flash",
             "hegrenade": "HE-granat",
+            "kevlar": "Kevlar",
             "assault": "Kevlar och hjälm",
             "smokegrenade": "Smoke",
+            "shield": "Taktisk sköld",
             "famas": "FAMAS",
+            "sg550": "SG 550",
             "galil": "Galil",
             "ump45": "UMP 45",
             "glock18": "Glock",
@@ -17568,6 +17781,14 @@
             "p228": "P228",
             "deagle": "Desert Eagle"
           }
+        },
+        "ammo": {
+          "label": "Reservammo (-1: spelets vanliga)",
+          "help": "Ett tal från -1 till 1000. En koppling till stiftet med samma namn används i stället."
+        },
+        "respawn": {
+          "label": "Tillbaka efter (sekunder; 0: nästa rond)",
+          "help": "Ett tal från 0 till 600. En koppling till stiftet med samma namn används i stället."
         },
         "copy_rot": {
           "label": "Samma riktning som entiteten",
@@ -17603,7 +17824,17 @@
       }
     },
     "spatial~players_in_radius": {
+      "title": "Spelare inom radie",
+      "help": "Alla spelare inom ”Radie” från en punkt eller en entitet, som en array (en inkopplad entitet räknas inte själv).",
       "in": {
+        "pos": {
+          "label": "Runt punkt",
+          "help": "Runt punkt: en position eller riktning (X, Y, Z). Valfritt."
+        },
+        "to": {
+          "label": "Runt entitet",
+          "help": "Runt entitet: en entitet (en sak på banan)."
+        },
         "radius": {
           "label": "Radie",
           "help": "Radie: ett tal. Lämna tomt för att använda inställningen."
@@ -17617,9 +17848,11 @@
       },
       "params": {
         "radius": {
-          "label": "Radie"
+          "label": "Radie",
+          "help": "Ett tal från 1 till 8192. En koppling till stiftet med samma namn används i stället."
         },
         "alive": {
+          "label": "Bara levande",
           "help": "På eller av."
         },
         "team": {
@@ -17634,17 +17867,36 @@
       }
     },
     "spatial~nearest_player": {
+      "title": "Närmaste spelare",
+      "help": "Spelaren närmast en punkt eller en entitet (inte entiteten själv), inom maxavståndet; ingen om det inte finns någon.",
+      "example": "När en rond startar läses ”Närmaste spelare” och skrivs ut till serverkonsolen.",
+      "in": {
+        "pos": {
+          "label": "Runt punkt",
+          "help": "Runt punkt: en position eller riktning (X, Y, Z). Valfritt."
+        },
+        "to": {
+          "label": "Runt entitet",
+          "help": "Runt entitet: en entitet (en sak på banan)."
+        }
+      },
       "out": {
         "out": {
           "label": "Spelare",
           "help": "Spelaren."
         },
         "dist": {
+          "label": "Avstånd",
           "help": "Avstånd: ett tal."
         }
       },
       "params": {
+        "max": {
+          "label": "Maxavstånd",
+          "help": "Ett tal från 1 till 16 384."
+        },
         "alive": {
+          "label": "Bara levande",
           "help": "På eller av."
         },
         "team": {
@@ -17655,11 +17907,30 @@
             "t": "Terrorister",
             "ct": "Antiterrorister"
           }
+        },
+        "bots": {
+          "label": "Vem",
+          "help": "Välj en: bottar och människor, bara människor, bara bottar.",
+          "choices": {
+            "all": "Bottar och människor",
+            "humans": "Bara människor",
+            "bots": "Bara bottar"
+          }
         }
       }
     },
     "spatial~entities_in_radius": {
+      "title": "Entiteter inom radie",
+      "help": "Entiteter inom ”Radie” från en punkt eller en entitet, av en klass eller alla, som en array (upp till lägets inställning under ”Gränser”, 64 från början). Spelare listas inte (använd ”Spelare inom radie”).",
       "in": {
+        "pos": {
+          "label": "Runt punkt",
+          "help": "Runt punkt: en position eller riktning (X, Y, Z). Valfritt."
+        },
+        "to": {
+          "label": "Runt entitet",
+          "help": "Runt entitet: en entitet (en sak på banan)."
+        },
         "radius": {
           "label": "Radie",
           "help": "Radie: ett tal. Lämna tomt för att använda inställningen."
@@ -17673,40 +17944,66 @@
       },
       "params": {
         "radius": {
-          "label": "Radie"
+          "label": "Radie",
+          "help": "Ett tal från 1 till 32 768. En koppling till stiftet med samma namn används i stället."
         },
         "class": {
+          "label": "Klass (tomt: alla)",
           "help": "Ett namn som banan eller spelet känner det (bokstäver, siffror, _ . -)."
         }
       }
     },
     "spatial~nearest_entity": {
+      "title": "Närmaste entitet",
+      "help": "Entiteten av en klass som är närmast en punkt eller en entitet, inom maxavståndet; inget om det inte finns någon. Spelare räknas inte.",
+      "example": "När en rond startar läses ”Närmaste entitet” och skrivs ut till serverkonsolen.",
+      "in": {
+        "pos": {
+          "label": "Runt punkt",
+          "help": "Runt punkt: en position eller riktning (X, Y, Z). Valfritt."
+        },
+        "to": {
+          "label": "Runt entitet",
+          "help": "Runt entitet: en entitet (en sak på banan)."
+        }
+      },
       "out": {
         "out": {
           "label": "Entitet",
           "help": "Entiteten."
         },
         "dist": {
+          "label": "Avstånd",
           "help": "Avstånd: ett tal."
         }
       },
       "params": {
         "class": {
+          "label": "Klass",
           "help": "Ett namn som banan eller spelet känner det (bokstäver, siffror, _ . -)."
+        },
+        "max": {
+          "label": "Maxavstånd",
+          "help": "Ett tal från 1 till 32 768."
         }
       }
     },
     "spatial~line_of_sight": {
+      "title": "Fri sikt",
+      "help": "Finns det fri sikt mellan A och B (var och en en entitet eller en punkt)? Inkopplade entiteter blockerar inte (en spelares ögon används). ”Träffposition” är där något kom i vägen.",
+      "example": "När en rond startar läses ”Fri sikt” och skrivs ut till serverkonsolen.",
       "in": {
         "a": {
-          "label": "A"
+          "label": "A",
+          "help": "A: en entitet (en sak på banan)."
         },
         "a_pos": {
           "label": "Eller punkt A",
           "help": "Eller punkt A: en position eller riktning (X, Y, Z). Valfritt."
         },
         "b": {
-          "label": "B"
+          "label": "B",
+          "help": "B: en entitet (en sak på banan)."
         },
         "b_pos": {
           "label": "Eller punkt B",
@@ -17714,27 +18011,67 @@
         }
       },
       "out": {
+        "clear": {
+          "label": "Fri",
+          "help": "Fri: ja eller nej."
+        },
         "hit": {
+          "label": "Träffposition",
           "help": "Träffposition: en position eller riktning (X, Y, Z)."
         }
       },
       "params": {
         "monsters": {
+          "label": "Varelser och spelare blockerar",
           "help": "På eller av."
         }
       }
     },
     "random~chance": {
+      "title": "Slumpchans",
+      "help": "Ja ”Procent” % av gångerna (ett nytt slag varje gång den räknas ut).",
+      "example": "När en rond startar läses ”Slumpchans” och skrivs ut till serverkonsolen.",
+      "in": {
+        "pct": {
+          "label": "Procent",
+          "help": "Procent: ett tal. Lämna tomt för att använda inställningen."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Ja",
+          "help": "Ja: ja eller nej."
+        }
+      },
       "params": {
         "pct": {
+          "label": "Procent",
           "help": "Ett tal från 0 till 100. En koppling till stiftet med samma namn används i stället."
         }
       }
     },
+    "random~bool": {
+      "title": "Slumpat ja/nej",
+      "help": "Ja eller nej, hälften av gångerna var.",
+      "example": "När en rond startar läses ”Slumpat ja/nej” och skrivs ut till serverkonsolen.",
+      "out": {
+        "out": {
+          "label": "Ja",
+          "help": "Ja: ja eller nej."
+        }
+      }
+    },
     "random~weighted": {
+      "title": "Viktat slumpval",
+      "help": "Väljer ett index ur en array med vikter (en vikt på 3 väljs tre gånger så ofta som 1); med ”Element” inkopplat även elementet på det indexet. -1 när alla vikter är 0.",
       "in": {
+        "weights": {
+          "label": "Vikter",
+          "help": "Vikter: en lista med tal. Behöver en koppling."
+        },
         "items": {
-          "label": "Föremål"
+          "label": "Element",
+          "help": "Element: en lista av typen som är vald under ”Innehåller”. Valfritt."
         }
       },
       "out": {
@@ -17743,7 +18080,7 @@
           "help": "Index: ett tal."
         },
         "item": {
-          "label": "Föremål",
+          "label": "Element",
           "help": "Element: typen som är vald under ”Innehåller”."
         }
       },
@@ -17755,10 +18092,29 @@
       }
     },
     "math~map_range": {
+      "title": "Omvandla intervall",
+      "help": "Ett värde från ett intervall flyttat till ett annat: ”In min”..”In max” blir ”Ut min”..”Ut max” (”Begränsa” håller det innanför).",
+      "example": "När en rond startar läses ”Omvandla intervall” och skrivs ut till serverkonsolen.",
       "in": {
         "a": {
           "label": "Värde",
           "help": "Värde: ett tal. Lämna tomt för att använda inställningen."
+        },
+        "in_min": {
+          "label": "In min",
+          "help": "In min: ett tal. Lämna tomt för att använda inställningen."
+        },
+        "in_max": {
+          "label": "In max",
+          "help": "In max: ett tal. Lämna tomt för att använda inställningen."
+        },
+        "out_min": {
+          "label": "Ut min",
+          "help": "Ut min: ett tal. Lämna tomt för att använda inställningen."
+        },
+        "out_max": {
+          "label": "Ut max",
+          "help": "Ut max: ett tal. Lämna tomt för att använda inställningen."
         }
       },
       "out": {
@@ -17770,26 +18126,40 @@
       "params": {
         "a": {
           "label": "Värde",
-          "help": "Ett tal från -100000 till 100000. En koppling till stiftet med samma namn används i stället."
+          "help": "Ett tal från -100 000 till 100 000. En koppling till stiftet med samma namn används i stället."
         },
         "in_min": {
-          "help": "Ett tal från -100000 till 100000. En koppling till stiftet med samma namn används i stället."
+          "label": "In min",
+          "help": "Ett tal från -100 000 till 100 000. En koppling till stiftet med samma namn används i stället."
         },
         "in_max": {
-          "help": "Ett tal från -100000 till 100000. En koppling till stiftet med samma namn används i stället."
+          "label": "In max",
+          "help": "Ett tal från -100 000 till 100 000. En koppling till stiftet med samma namn används i stället."
         },
         "out_min": {
-          "help": "Ett tal från -100000 till 100000. En koppling till stiftet med samma namn används i stället."
+          "label": "Ut min",
+          "help": "Ett tal från -100 000 till 100 000. En koppling till stiftet med samma namn används i stället."
         },
         "out_max": {
-          "help": "Ett tal från -100000 till 100000. En koppling till stiftet med samma namn används i stället."
+          "label": "Ut max",
+          "help": "Ett tal från -100 000 till 100 000. En koppling till stiftet med samma namn används i stället."
         },
         "clamp": {
+          "label": "Begränsa",
           "help": "På eller av."
         }
       }
     },
     "math~trig": {
+      "title": "Sin / Cos / Tan",
+      "help": "Sinus, cosinus eller tangens för en vinkel (grader eller radianer).",
+      "example": "När en rond startar läses ”Sin / Cos / Tan” och skrivs ut till serverkonsolen.",
+      "in": {
+        "a": {
+          "label": "Vinkel",
+          "help": "Vinkel: ett tal. Lämna tomt för att använda inställningen."
+        }
+      },
       "out": {
         "out": {
           "label": "Resultat",
@@ -17798,14 +18168,32 @@
       },
       "params": {
         "a": {
-          "help": "Ett tal från -100000 till 100000. En koppling till stiftet med samma namn används i stället."
+          "label": "Vinkel",
+          "help": "Ett tal från -100 000 till 100 000. En koppling till stiftet med samma namn används i stället."
         },
         "op": {
-          "label": "Gör"
+          "label": "Gör",
+          "help": "Välj en: sin, cos, tan.",
+          "choices": {
+            "sin": "Sin",
+            "cos": "Cos",
+            "tan": "Tan"
+          }
+        },
+        "unit": {
+          "label": "Vinklar i",
+          "help": "Välj en: grader, radianer.",
+          "choices": {
+            "deg": "Grader",
+            "rad": "Radianer"
+          }
         }
       }
     },
     "math~atan2": {
+      "title": "Atan2",
+      "help": "Vinkeln för riktningen X, Y (från X-axeln, -180..180 grader, eller radianer).",
+      "example": "När en rond startar läses ”Atan2” och skrivs ut till serverkonsolen.",
       "in": {
         "y": {
           "label": "Y",
@@ -17816,18 +18204,41 @@
           "help": "X: ett tal. Lämna tomt för att använda inställningen."
         }
       },
+      "out": {
+        "out": {
+          "label": "Vinkel",
+          "help": "Vinkel: ett tal."
+        }
+      },
       "params": {
         "y": {
           "label": "Y",
-          "help": "Ett tal från -100000 till 100000. En koppling till stiftet med samma namn används i stället."
+          "help": "Ett tal från -100 000 till 100 000. En koppling till stiftet med samma namn används i stället."
         },
         "x": {
           "label": "X",
-          "help": "Ett tal från -100000 till 100000. En koppling till stiftet med samma namn används i stället."
+          "help": "Ett tal från -100 000 till 100 000. En koppling till stiftet med samma namn används i stället."
+        },
+        "unit": {
+          "label": "Vinklar i",
+          "help": "Välj en: grader, radianer.",
+          "choices": {
+            "deg": "Grader",
+            "rad": "Radianer"
+          }
         }
       }
     },
     "math~angle_convert": {
+      "title": "Grader / radianer",
+      "help": "Grader till radianer eller radianer till grader.",
+      "example": "När en rond startar läses ”Grader / radianer” och skrivs ut till serverkonsolen.",
+      "in": {
+        "a": {
+          "label": "Vinkel",
+          "help": "Vinkel: ett tal. Lämna tomt för att använda inställningen."
+        }
+      },
       "out": {
         "out": {
           "label": "Resultat",
@@ -17836,14 +18247,23 @@
       },
       "params": {
         "a": {
-          "help": "Ett tal från -100000 till 100000. En koppling till stiftet med samma namn används i stället."
+          "label": "Vinkel",
+          "help": "Ett tal från -100 000 till 100 000. En koppling till stiftet med samma namn används i stället."
         },
         "op": {
-          "label": "Gör"
+          "label": "Gör",
+          "help": "Välj en: grader till radianer, radianer till grader.",
+          "choices": {
+            "to_rad": "Grader till radianer",
+            "to_deg": "Radianer till grader"
+          }
         }
       }
     },
     "flow~nearly_equal": {
+      "title": "Nästan lika",
+      "help": "Ligger A och B inom ”Tolerans” från varandra (för tal som kommit ur beräkningar, som sällan är exakt lika)?",
+      "example": "När en rond startar läses ”Nästan lika” och skrivs ut till serverkonsolen.",
       "in": {
         "a": {
           "label": "A",
@@ -17852,43 +18272,75 @@
         "b": {
           "label": "B",
           "help": "B: ett tal. Lämna tomt för att använda inställningen."
+        },
+        "tol": {
+          "label": "Tolerans",
+          "help": "Tolerans: ett tal. Lämna tomt för att använda inställningen."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Nästan lika",
+          "help": "Nästan lika: ja eller nej."
         }
       },
       "params": {
         "a": {
           "label": "A",
-          "help": "Ett tal från -100000 till 100000. En koppling till stiftet med samma namn används i stället."
+          "help": "Ett tal från -100 000 till 100 000. En koppling till stiftet med samma namn används i stället."
         },
         "b": {
           "label": "B",
-          "help": "Ett tal från -100000 till 100000. En koppling till stiftet med samma namn används i stället."
+          "help": "Ett tal från -100 000 till 100 000. En koppling till stiftet med samma namn används i stället."
         },
         "tol": {
+          "label": "Tolerans",
           "help": "Ett tal från 0 till 100 000. En koppling till stiftet med samma namn används i stället."
         }
       }
     },
     "text~split": {
+      "title": "Dela text",
+      "help": "Text som delas vid varje ”Avgränsare”, som en array med texter (högst 64 bitar; tomma bitar behålls).",
       "in": {
         "a": {
           "label": "Text",
           "help": "Texten. Behöver en koppling."
+        },
+        "sep": {
+          "label": "Avgränsare",
+          "help": "Avgränsare: text. Lämna tomt för att använda inställningen."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Bitar",
+          "help": "Bitar: en lista med textbitar."
         }
       },
       "params": {
         "sep": {
+          "label": "Avgränsare",
           "help": "Text: bokstäver, siffror, mellanslag och vanliga skiljetecken. En koppling till stiftet med samma namn används i stället."
         }
       }
     },
     "text~replace": {
+      "title": "Ersätt text",
+      "help": "Texten med varje ”Sök” ersatt med ”Med” (stora och små bokstäver spelar roll).",
+      "example": "När en rond startar läses ”Ersätt text” och skrivs ut till serverkonsolen.",
       "in": {
         "a": {
           "label": "Text",
           "help": "Texten. Behöver en koppling."
         },
         "find": {
+          "label": "Sök",
           "help": "Sök: text. Lämna tomt för att använda inställningen."
+        },
+        "with": {
+          "label": "Med",
+          "help": "Med: text. Lämna tomt för att använda inställningen."
         }
       },
       "out": {
@@ -17899,18 +18351,31 @@
       },
       "params": {
         "find": {
+          "label": "Sök",
           "help": "Text: bokstäver, siffror, mellanslag och vanliga skiljetecken. En koppling till stiftet med samma namn används i stället."
         },
         "with": {
+          "label": "Med",
           "help": "Text: bokstäver, siffror, mellanslag och vanliga skiljetecken. En koppling till stiftet med samma namn används i stället."
         }
       }
     },
     "text~substring": {
+      "title": "Deltext",
+      "help": "En del av texten: ”Längd” tecken från ”Start” (det första är 0).",
+      "example": "När en rond startar läses ”Deltext” och skrivs ut till serverkonsolen.",
       "in": {
         "a": {
           "label": "Text",
           "help": "Texten. Behöver en koppling."
+        },
+        "start": {
+          "label": "Start",
+          "help": "Start: ett tal. Lämna tomt för att använda inställningen."
+        },
+        "len": {
+          "label": "Längd",
+          "help": "Längd: ett tal. Lämna tomt för att använda inställningen."
         }
       },
       "out": {
@@ -17918,9 +18383,22 @@
           "label": "Text",
           "help": "Texten."
         }
+      },
+      "params": {
+        "start": {
+          "label": "Start",
+          "help": "Ett tal från 0 till 127. En koppling till stiftet med samma namn används i stället."
+        },
+        "len": {
+          "label": "Längd",
+          "help": "Ett tal från 0 till 127. En koppling till stiftet med samma namn används i stället."
+        }
       }
     },
     "text~upper": {
+      "title": "Versaler",
+      "help": "TEXTEN MED VERSALER.",
+      "example": "När en rond startar läses ”Versaler” och skrivs ut till serverkonsolen.",
       "in": {
         "a": {
           "label": "Text",
@@ -17935,6 +18413,9 @@
       }
     },
     "text~lower": {
+      "title": "Gemener",
+      "help": "texten med gemener.",
+      "example": "När en rond startar läses ”Gemener” och skrivs ut till serverkonsolen.",
       "in": {
         "a": {
           "label": "Text",
@@ -17949,6 +18430,9 @@
       }
     },
     "text~trim": {
+      "title": "Trimma text",
+      "help": "Texten utan mellanslag i början och slutet.",
+      "example": "När en rond startar läses ”Trimma text” och skrivs ut till serverkonsolen.",
       "in": {
         "a": {
           "label": "Text",
@@ -17963,32 +18447,72 @@
       }
     },
     "text~starts_with": {
+      "title": "Börjar med",
+      "help": "Börjar texten med det här (stora och små bokstäver spelar ingen roll)?",
+      "example": "När en rond startar läses ”Börjar med” och skrivs ut till serverkonsolen.",
       "in": {
         "a": {
           "label": "Text",
           "help": "Texten. Behöver en koppling."
+        },
+        "b": {
+          "label": "Start",
+          "help": "Start: text. Lämna tomt för att använda inställningen."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Börjar med",
+          "help": "Börjar med: ja eller nej."
         }
       },
       "params": {
         "b": {
+          "label": "Start",
           "help": "Text: bokstäver, siffror, mellanslag och vanliga skiljetecken. En koppling till stiftet med samma namn används i stället."
         }
       }
     },
     "text~ends_with": {
+      "title": "Slutar med",
+      "help": "Slutar texten med det här (stora och små bokstäver spelar ingen roll)?",
+      "example": "När en rond startar läses ”Slutar med” och skrivs ut till serverkonsolen.",
       "in": {
         "a": {
           "label": "Text",
           "help": "Texten. Behöver en koppling."
+        },
+        "b": {
+          "label": "Slut",
+          "help": "Slut: text. Lämna tomt för att använda inställningen."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Slutar med",
+          "help": "Slutar med: ja eller nej."
         }
       },
       "params": {
         "b": {
+          "label": "Slut",
           "help": "Text: bokstäver, siffror, mellanslag och vanliga skiljetecken. En koppling till stiftet med samma namn används i stället."
         }
       }
     },
     "text~join": {
+      "title": "Slå ihop array",
+      "help": "En arrays texter i en enda, med ”Avgränsare” mellan dem (så mycket som får plats på 127 tecken).",
+      "in": {
+        "array": {
+          "label": "Texter",
+          "help": "Texter: en lista med textbitar. Behöver en koppling."
+        },
+        "sep": {
+          "label": "Avgränsare",
+          "help": "Avgränsare: text. Lämna tomt för att använda inställningen."
+        }
+      },
       "out": {
         "out": {
           "label": "Text",
@@ -17997,14 +18521,19 @@
       },
       "params": {
         "sep": {
+          "label": "Avgränsare",
           "help": "Text: bokstäver, siffror, mellanslag och vanliga skiljetecken. En koppling till stiftet med samma namn används i stället."
         }
       }
     },
     "text~format_time": {
+      "title": "Formatera tid",
+      "help": "Sekunder som en klocka: 1:05, eller 1:02:05 (”Auto”: timmar bara när det finns några).",
+      "example": "När en rond startar läses ”Formatera tid” och skrivs ut till serverkonsolen.",
       "in": {
         "secs": {
-          "label": "Sekunder"
+          "label": "Sekunder",
+          "help": "Sekunder: ett tal. Behöver en koppling."
         }
       },
       "out": {
@@ -18012,9 +18541,29 @@
           "label": "Text",
           "help": "Texten."
         }
+      },
+      "params": {
+        "style": {
+          "label": "Stil",
+          "help": "Välj en: auto, m:ss, h:mm:ss.",
+          "choices": {
+            "auto": "Auto",
+            "ms": "m:ss",
+            "hms": "h:mm:ss"
+          }
+        }
       }
     },
     "text~format_number": {
+      "title": "Formatera tal",
+      "help": "Ett tal som text med ett bestämt antal decimaler, och tusental åtskilda med komman om du vill (12,345.6).",
+      "example": "När en rond startar läses ”Formatera tal” och skrivs ut till serverkonsolen.",
+      "in": {
+        "a": {
+          "label": "Tal",
+          "help": "Talet. Behöver en koppling."
+        }
+      },
       "out": {
         "out": {
           "label": "Text",
@@ -18023,15 +18572,45 @@
       },
       "params": {
         "decimals": {
+          "label": "Decimaler",
           "help": "Ett tal från 0 till 4."
         },
         "thousands": {
+          "label": "Tusentalsavgränsare",
           "help": "På eller av."
         }
       }
     },
-    "array~min": {
+    "array~sum": {
+      "title": "Summa",
+      "help": "Alla tal adderade (0 för en tom array).",
+      "in": {
+        "array": {
+          "label": "Tal",
+          "help": "Tal: en lista med tal. Behöver en koppling."
+        }
+      },
       "out": {
+        "out": {
+          "label": "Summa",
+          "help": "Summa: ett tal."
+        }
+      }
+    },
+    "array~min": {
+      "title": "Minsta i array",
+      "help": "Det minsta talet, och dess index (-1 för en tom array).",
+      "in": {
+        "array": {
+          "label": "Tal",
+          "help": "Tal: en lista med tal. Behöver en koppling."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Min",
+          "help": "Min: ett tal."
+        },
         "index": {
           "label": "Index",
           "help": "Index: ett tal."
@@ -18039,6 +18618,14 @@
       }
     },
     "array~max": {
+      "title": "Största i array",
+      "help": "Det största talet, och dess index (-1 för en tom array).",
+      "in": {
+        "array": {
+          "label": "Tal",
+          "help": "Tal: en lista med tal. Behöver en koppling."
+        }
+      },
       "out": {
         "out": {
           "label": "Max",
@@ -18050,7 +18637,25 @@
         }
       }
     },
+    "array~average": {
+      "title": "Medelvärde",
+      "help": "Talens medelvärde (0 för en tom array).",
+      "in": {
+        "array": {
+          "label": "Tal",
+          "help": "Tal: en lista med tal. Behöver en koppling."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Medelvärde",
+          "help": "Medelvärde: ett tal."
+        }
+      }
+    },
     "array~reverse": {
+      "title": "Vänd ordning",
+      "help": "Vänder på en array: det sista elementet först.",
       "in": {
         "exec": {
           "help": "Kör den här noden."
@@ -18073,13 +18678,20 @@
       }
     },
     "array~slice": {
+      "title": "Utsnitt",
+      "help": "En ny array med ”Antal” element från ”Start” (det första är 0).",
       "in": {
         "array": {
           "label": "Array",
           "help": "Array: en lista av typen som är vald under ”Innehåller”. Behöver en koppling."
         },
+        "start": {
+          "label": "Start",
+          "help": "Start: ett tal. Lämna tomt för att använda inställningen."
+        },
         "count": {
-          "label": "Antal"
+          "label": "Antal",
+          "help": "Antal: ett tal. Lämna tomt för att använda inställningen."
         }
       },
       "out": {
@@ -18094,6 +18706,7 @@
           "help": "Vilken sorts värden den innehåller."
         },
         "start": {
+          "label": "Start",
           "help": "Ett tal från 0 till 10 000. En koppling till stiftet med samma namn används i stället."
         },
         "count": {
@@ -18103,6 +18716,9 @@
       }
     },
     "vec~dot": {
+      "title": "Skalärprodukt",
+      "help": "A·B: hur mycket två riktningar pekar åt samma håll (med båda längd 1: 1 samma, 0 vinkelrätt, -1 motsatt).",
+      "example": "När en rond startar läses ”Skalärprodukt” och skrivs ut till serverkonsolen.",
       "in": {
         "a": {
           "label": "A",
@@ -18111,10 +18727,19 @@
         "b": {
           "label": "B",
           "help": "B: en position eller riktning (X, Y, Z). Behöver en koppling."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Skalärprodukt",
+          "help": "Skalärprodukt: ett tal."
         }
       }
     },
     "vec~cross": {
+      "title": "Kryssprodukt",
+      "help": "A×B: riktningen vinkelrät mot båda (dess längd är hur mycket de pekar isär).",
+      "example": "När en rond startar läses ”Kryssprodukt” och skrivs ut till serverkonsolen.",
       "in": {
         "a": {
           "label": "A",
@@ -18124,26 +18749,65 @@
           "label": "B",
           "help": "B: en position eller riktning (X, Y, Z). Behöver en koppling."
         }
+      },
+      "out": {
+        "out": {
+          "label": "Kryssprodukt",
+          "help": "Kryssprodukt: en position eller riktning (X, Y, Z)."
+        }
       }
     },
     "vec~random_in_radius": {
+      "title": "Slumpad punkt inom radie",
+      "help": "En slumpad punkt inom ”Radie” från ”Mittpunkt”: på en platt cirkel (2D, Z behålls) eller i ett klot (3D).",
+      "example": "När en rond startar läses ”Slumpad punkt inom radie” och skrivs ut till serverkonsolen.",
       "in": {
+        "c": {
+          "label": "Mittpunkt",
+          "help": "Mittpunkt: en position eller riktning (X, Y, Z). Behöver en koppling."
+        },
         "radius": {
           "label": "Radie",
           "help": "Radie: ett tal. Lämna tomt för att använda inställningen."
         }
       },
+      "out": {
+        "out": {
+          "label": "Punkt",
+          "help": "Punkt: en position eller riktning (X, Y, Z)."
+        }
+      },
       "params": {
         "radius": {
-          "label": "Radie"
+          "label": "Radie",
+          "help": "Ett tal från 0 till 8192. En koppling till stiftet med samma namn används i stället."
+        },
+        "mode": {
+          "label": "Form",
+          "help": "Välj en: cirkel (2D), klot (3D).",
+          "choices": {
+            "2d": "Cirkel (2D)",
+            "3d": "Klot (3D)"
+          }
         }
       }
     },
     "vec~rotate": {
+      "title": "Rotera vektor",
+      "help": "Vrider en vektor runt lodlinjen med ”Yaw” grader (och upp eller ned med ”Pitch”).",
+      "example": "När en rond startar läses ”Rotera vektor” och skrivs ut till serverkonsolen.",
       "in": {
         "a": {
           "label": "Vektor",
           "help": "Vektor: en position eller riktning (X, Y, Z). Behöver en koppling."
+        },
+        "yaw": {
+          "label": "Yaw",
+          "help": "Yaw: ett tal. Lämna tomt för att använda inställningen."
+        },
+        "pitch": {
+          "label": "Pitch",
+          "help": "Pitch: ett tal. Lämna tomt för att använda inställningen."
         }
       },
       "out": {
@@ -18151,9 +18815,22 @@
           "label": "Resultat",
           "help": "Resultat: en position eller riktning (X, Y, Z)."
         }
+      },
+      "params": {
+        "yaw": {
+          "label": "Yaw",
+          "help": "Ett tal från -360 till 360. En koppling till stiftet med samma namn används i stället."
+        },
+        "pitch": {
+          "label": "Pitch",
+          "help": "Ett tal från -90 till 90. En koppling till stiftet med samma namn används i stället."
+        }
       }
     },
     "vec~lerp": {
+      "title": "Lerpa vektor",
+      "help": "En punkt mellan A och B: ”Alfa” 0 är A, 1 är B, 0,5 mittemellan.",
+      "example": "När en rond startar läses ”Lerpa vektor” och skrivs ut till serverkonsolen.",
       "in": {
         "a": {
           "label": "A",
@@ -18182,13 +18859,32 @@
       }
     },
     "vec~to_angles": {
+      "title": "Riktning till vinklar",
+      "help": "En riktning som vinklar (pitch, yaw, 0), för sikte och beräkningar för ”Titta på”.",
+      "example": "När en rond startar läses ”Riktning till vinklar” och skrivs ut till serverkonsolen.",
+      "in": {
+        "a": {
+          "label": "Riktning",
+          "help": "Riktning: en position eller riktning (X, Y, Z). Behöver en koppling."
+        }
+      },
       "out": {
         "out": {
+          "label": "Vinklar",
           "help": "Vinklar: vinklar i grader (pitch, yaw, roll)."
         }
       }
     },
     "vec~forward": {
+      "title": "Vinklar till framåtvektor",
+      "help": "Vinklar (pitch, yaw, roll) som riktningen de pekar åt, längd 1.",
+      "example": "När en rond startar läses ”Vinklar till framåtvektor” och skrivs ut till serverkonsolen.",
+      "in": {
+        "a": {
+          "label": "Vinklar",
+          "help": "Vinklar: vinklar i grader (pitch, yaw, roll). Behöver en koppling."
+        }
+      },
       "out": {
         "out": {
           "label": "Riktning",
@@ -18197,75 +18893,172 @@
       }
     },
     "rel~to_local": {
+      "title": "Till lokala koordinater",
+      "help": "En världsposition sedd från en spelare eller entitet: X framåt, Y höger, Z upp (enligt dess riktning; en spelares vy-yaw).",
+      "example": "När en rond startar läses ”Till lokala koordinater” och skrivs ut till serverkonsolen.",
       "in": {
         "thing": {
           "label": "Spelare eller entitet",
           "help": "Spelare eller entitet: en entitet (en sak på banan). Behöver en koppling."
+        },
+        "pos": {
+          "label": "Världsposition",
+          "help": "Världsposition: en position eller riktning (X, Y, Z). Behöver en koppling."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Lokal förskjutning",
+          "help": "Lokal förskjutning: en position eller riktning (X, Y, Z)."
         }
       }
     },
     "rel~to_world": {
+      "title": "Till världskoordinater",
+      "help": "En förskjutning från en spelare eller entitet (X framåt, Y höger, Z upp, enligt dess riktning) som en världsposition.",
+      "example": "När en rond startar läses ”Till världskoordinater” och skrivs ut till serverkonsolen.",
       "in": {
         "thing": {
           "label": "Spelare eller entitet",
           "help": "Spelare eller entitet: en entitet (en sak på banan). Behöver en koppling."
+        },
+        "off": {
+          "label": "Lokal förskjutning",
+          "help": "Lokal förskjutning: en position eller riktning (X, Y, Z). Behöver en koppling."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Världsposition",
+          "help": "Världsposition: en position eller riktning (X, Y, Z)."
         }
       }
     },
     "rel~position_of": {
+      "title": "Relativ position",
+      "help": "Hur långt B är framför, till höger om och ovanför A (enligt A:s riktning; bakom och vänster är negativa).",
+      "example": "När en rond startar läses ”Relativ position” och skrivs ut till serverkonsolen.",
       "in": {
         "a": {
-          "label": "A"
+          "label": "A",
+          "help": "A: en entitet (en sak på banan). Behöver en koppling."
         },
         "b": {
-          "label": "B"
+          "label": "B",
+          "help": "B: en entitet (en sak på banan). Behöver en koppling."
         }
       },
       "out": {
         "forward": {
-          "label": "Framåt"
+          "label": "Framåt",
+          "help": "Framåt: ett tal."
+        },
+        "right": {
+          "label": "Höger",
+          "help": "Höger: ett tal."
+        },
+        "up": {
+          "label": "Upp",
+          "help": "Upp: ett tal."
         }
       }
     },
     "rel~angle_to": {
+      "title": "Vinkel till",
+      "help": "Hur mycket A skulle behöva vrida sig för att vara vänd mot B: skillnaden i yaw, -180..180 grader (positivt: åt vänster).",
+      "example": "När en rond startar läses ”Vinkel till” och skrivs ut till serverkonsolen.",
       "in": {
         "a": {
-          "label": "A"
+          "label": "A",
+          "help": "A: en entitet (en sak på banan). Behöver en koppling."
         },
         "b": {
-          "label": "B"
+          "label": "B",
+          "help": "B: en entitet (en sak på banan). Behöver en koppling."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Vinkel",
+          "help": "Vinkel: ett tal."
         }
       }
     },
     "rel~is_in_front": {
+      "title": "Är framför",
+      "help": "Är B framför A, inne i en kon med så här många grader runt A:s riktning?",
+      "example": "När en rond startar läses ”Är framför” och skrivs ut till serverkonsolen.",
       "in": {
         "a": {
-          "label": "A"
+          "label": "A",
+          "help": "A: en entitet (en sak på banan). Behöver en koppling."
         },
         "b": {
-          "label": "B"
+          "label": "B",
+          "help": "B: en entitet (en sak på banan). Behöver en koppling."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Framför",
+          "help": "Framför: ja eller nej."
+        }
+      },
+      "params": {
+        "cone": {
+          "label": "Kon (grader)",
+          "help": "Ett tal från 1 till 360."
         }
       }
     },
     "rel~is_behind": {
+      "title": "Är bakom",
+      "help": "Är B bakom A, inne i en kon med så här många grader runt A:s rygg (knivhugg i ryggen, smyga)?",
+      "example": "När en rond startar läses ”Är bakom” och skrivs ut till serverkonsolen.",
       "in": {
         "a": {
-          "label": "A"
+          "label": "A",
+          "help": "A: en entitet (en sak på banan). Behöver en koppling."
         },
         "b": {
-          "label": "B"
+          "label": "B",
+          "help": "B: en entitet (en sak på banan). Behöver en koppling."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Bakom",
+          "help": "Bakom: ja eller nej."
+        }
+      },
+      "params": {
+        "cone": {
+          "label": "Kon (grader)",
+          "help": "Ett tal från 1 till 360."
         }
       }
     },
     "aim~eye_pos": {
+      "title": "Ögonposition",
+      "help": "Var en spelares ögon är (positionen plus ögonhöjden).",
+      "example": "När en spelare spawnar läses ”Ögonposition” och skrivs ut till serverkonsolen.",
       "in": {
         "player": {
           "label": "Spelare",
           "help": "Spelaren. Behöver en koppling."
         }
+      },
+      "out": {
+        "out": {
+          "label": "Ögon",
+          "help": "Ögon: en position eller riktning (X, Y, Z)."
+        }
       }
     },
     "aim~dir": {
+      "title": "Siktriktning",
+      "help": "Åt vilket håll en spelare siktar, längd 1 (från vyvinklarna).",
+      "example": "När en spelare spawnar läses ”Siktriktning” och skrivs ut till serverkonsolen.",
       "in": {
         "player": {
           "label": "Spelare",
@@ -18280,6 +19073,9 @@
       }
     },
     "aim~point": {
+      "title": "Siktpunkt",
+      "help": "Vad en spelare siktar på, upp till maxavståndet: där linjen från ögonen träffar, entiteten som träffas, ytans normal, och om den träffade något (spelaren själv ignoreras).",
+      "example": "När en spelare spawnar läses ”Siktpunkt” och skrivs ut till serverkonsolen.",
       "in": {
         "player": {
           "label": "Spelare",
@@ -18291,13 +19087,31 @@
           "label": "Träffposition",
           "help": "Träffposition: en position eller riktning (X, Y, Z)."
         },
+        "ent": {
+          "label": "Träffad entitet",
+          "help": "Träffad entitet: en entitet (en sak på banan)."
+        },
+        "normal": {
+          "label": "Träffnormal",
+          "help": "Träffnormal: en position eller riktning (X, Y, Z)."
+        },
         "hit": {
-          "label": "Träff"
+          "label": "Träff",
+          "help": "Träff: ja eller nej."
+        }
+      },
+      "params": {
+        "max": {
+          "label": "Maxavstånd",
+          "help": "Ett tal från 16 till 32 768."
         }
       }
     },
     "flow~multi_gate": {
+      "title": "Multi Gate",
+      "help": "Varje gång flöde kommer in går det ut genom nästa utgång (i ordning, eller slumpvis); efter den sista slutar den, eller börjar om med ”Loopa”. ”Återställ” börjar om från ”Startindex”.",
       "more": "Upp till 32 utgångar: tryck på ”+ Lägg till stift” på noden (eller sätt ”Utgångar” i ”Detaljer”); minuset bredvid tar bort den sista när inget är kopplat till den.",
+      "example": "När en rond startar körs ”Multi Gate”.",
       "in": {
         "exec": {
           "help": "Kör den här noden."
@@ -18307,21 +19121,39 @@
           "help": "Låter den köras igen."
         }
       },
+      "out": {
+        "then0": {
+          "label": "Utgång 0",
+          "help": "Körs när det är den här utgångens tur."
+        },
+        "then1": {
+          "label": "Utgång 1",
+          "help": "Körs när det är den här utgångens tur."
+        }
+      },
       "params": {
         "count": {
           "label": "Utgångar",
           "help": "Ett tal från 1 till 32."
         },
         "random": {
+          "label": "Slumpvis",
           "help": "På eller av."
         },
         "loop": {
           "label": "Loopa",
           "help": "På eller av."
+        },
+        "start": {
+          "label": "Startindex",
+          "help": "Ett tal från 0 till 7."
         }
       }
     },
     "flow~do_once_per_player": {
+      "title": "Kör en gång per spelare",
+      "help": "Släpper igenom flödet en gång för varje spelare, tills ”Återställ” (alla) eller ”Återställ spelare” (den spelare som då är inkopplad).",
+      "example": "När en spelare spawnar körs ”Kör en gång per spelare”.",
       "in": {
         "exec": {
           "help": "Kör den här noden."
@@ -18329,6 +19161,10 @@
         "reset": {
           "label": "Återställ",
           "help": "Låter den köras igen."
+        },
+        "reset_player": {
+          "label": "Återställ spelare",
+          "help": "Kör ”Återställ spelare”."
         },
         "player": {
           "label": "Spelare",
@@ -18343,6 +19179,8 @@
       }
     },
     "var~toggle": {
+      "title": "Växla variabel",
+      "help": "Vänder på en ja/nej-variabel (ja blir nej, nej blir ja); ”Nytt värde” är vad den är nu. En per spelare behöver en ”Spelare”, en per lag ett ”Lag”.",
       "in": {
         "exec": {
           "help": "Kör den här noden."
@@ -18359,6 +19197,10 @@
       "out": {
         "then": {
           "help": "Fortsätter när den är klar."
+        },
+        "value": {
+          "label": "Nytt värde",
+          "help": "Nytt värde: ja eller nej."
         }
       },
       "params": {
@@ -18369,13 +19211,29 @@
       }
     },
     "event~on_tick": {
+      "title": "Varje tick",
+      "help": "Körs om och om igen, var ”Intervall” sekund (0,1: tio gånger i sekunden; 0: så ofta som lägets inställning under ”Gränser” tillåter, 100 i sekunden från början), under hela banan. ”Delta” är sekunderna sedan förra gången.",
+      "example": "”Varje tick” skriver ut det den ger till serverkonsolen.",
       "out": {
         "then": {
           "help": "Fortsätter när den är klar."
+        },
+        "delta": {
+          "label": "Delta",
+          "help": "Delta: ett tal."
+        }
+      },
+      "params": {
+        "interval": {
+          "label": "Intervall (sekunder)",
+          "help": "Ett tal från 0 till 60."
         }
       }
     },
     "debug~draw_line": {
+      "title": "Rita felsökningslinje",
+      "help": "Ritar en linje från A till B i några sekunder, för att se var saker är. Visas bara under testning (”Speltesta” och ”Testkörning”); ett färdigt läge ritar inget.",
+      "example": "När en rond startar körs ”Rita felsökningslinje”.",
       "in": {
         "exec": {
           "help": "Kör den här noden."
@@ -18397,12 +19255,14 @@
       "params": {
         "color": {
           "label": "Färg",
+          "help": "Välj en: röd, grön, blå, gul, vit, orange, lila.",
           "choices": {
             "red": "Röd",
             "green": "Grön",
             "blue": "Blå",
             "yellow": "Gul",
             "white": "Vit",
+            "orange": "Orange",
             "purple": "Lila"
           }
         },
@@ -18413,9 +19273,20 @@
       }
     },
     "debug~draw_box": {
+      "title": "Rita felsökningslåda",
+      "help": "Ritar en låda mellan två motsatta hörn i några sekunder. Visas bara under testning (”Speltesta” och ”Testkörning”); ett färdigt läge ritar inget.",
+      "example": "När en rond startar körs ”Rita felsökningslåda”.",
       "in": {
         "exec": {
           "help": "Kör den här noden."
+        },
+        "a": {
+          "label": "Hörn",
+          "help": "Hörn: en position eller riktning (X, Y, Z). Behöver en koppling."
+        },
+        "b": {
+          "label": "Motsatt hörn",
+          "help": "Motsatt hörn: en position eller riktning (X, Y, Z). Behöver en koppling."
         }
       },
       "out": {
@@ -18426,12 +19297,14 @@
       "params": {
         "color": {
           "label": "Färg",
+          "help": "Välj en: röd, grön, blå, gul, vit, orange, lila.",
           "choices": {
             "red": "Röd",
             "green": "Grön",
             "blue": "Blå",
             "yellow": "Gul",
             "white": "Vit",
+            "orange": "Orange",
             "purple": "Lila"
           }
         },
@@ -18442,6 +19315,9 @@
       }
     },
     "debug~draw_point": {
+      "title": "Rita felsökningspunkt",
+      "help": "Ritar en liten låda runt en punkt i några sekunder. Visas bara under testning (”Speltesta” och ”Testkörning”); ett färdigt läge ritar inget.",
+      "example": "När en rond startar körs ”Rita felsökningspunkt”.",
       "in": {
         "exec": {
           "help": "Kör den här noden."
@@ -18459,12 +19335,14 @@
       "params": {
         "color": {
           "label": "Färg",
+          "help": "Välj en: röd, grön, blå, gul, vit, orange, lila.",
           "choices": {
             "red": "Röd",
             "green": "Grön",
             "blue": "Blå",
             "yellow": "Gul",
             "white": "Vit",
+            "orange": "Orange",
             "purple": "Lila"
           }
         },
@@ -18473,11 +19351,15 @@
           "help": "Ett tal från 0,1 till 60."
         },
         "size": {
-          "label": "Storlek"
+          "label": "Storlek",
+          "help": "Ett tal från 1 till 256."
         }
       }
     },
     "debug~log_line": {
+      "title": "Loggrad",
+      "help": "Skriver en rad till AMX Mod X-loggen (addons/amxmodx/logs), upp till ”Högst per sekund” (inställningens antal rader) från den här noden; resten räknas i nästa rad.",
+      "example": "När en rond startar körs ”Loggrad”.",
       "in": {
         "exec": {
           "help": "Kör den här noden."
@@ -18498,11 +19380,15 @@
           "help": "Text: bokstäver, siffror, mellanslag och vanliga skiljetecken. En koppling till stiftet med samma namn används i stället."
         },
         "most": {
+          "label": "Högst per sekund",
           "help": "Ett tal från 1 till 100."
         }
       }
     },
     "math~bitwise": {
+      "title": "Bitvis",
+      "help": "Bitar i heltal (decimalerna stryks): And, Or, Xor, Not (av A), eller A skiftat åt vänster eller höger med B bitar. Exakt upp till 16 777 216.",
+      "example": "När en rond startar läses ”Bitvis” och skrivs ut till serverkonsolen.",
       "in": {
         "a": {
           "label": "A",
@@ -18522,18 +19408,36 @@
       "params": {
         "a": {
           "label": "A",
-          "help": "Ett tal från -100000 till 100000. En koppling till stiftet med samma namn används i stället."
+          "help": "Ett tal från -100 000 till 100 000. En koppling till stiftet med samma namn används i stället."
         },
         "b": {
           "label": "B",
-          "help": "Ett tal från -100000 till 100000. En koppling till stiftet med samma namn används i stället."
+          "help": "Ett tal från -100 000 till 100 000. En koppling till stiftet med samma namn används i stället."
         },
         "op": {
-          "label": "Gör"
+          "label": "Gör",
+          "help": "Välj en: And (&), Or (|), Xor (^), Not (~A), skifta vänster (<<), skifta höger (>>).",
+          "choices": {
+            "and": "And (&)",
+            "or": "Or (|)",
+            "xor": "Xor (^)",
+            "not": "Not (~A)",
+            "shl": "Skifta vänster (<<)",
+            "shr": "Skifta höger (>>)"
+          }
         }
       }
     },
     "spatial~free_spot": {
+      "title": "Hitta ledig plats nära",
+      "help": "En plats nära en punkt där en spelare (eller den storlek du väljer) får plats: själva punkten om den är ledig, annars den närmaste lediga i ringar runt den, upp till maxavståndet (högst lägets inställning för antal försök under ”Gränser”, 64 från början). ”Hittad” är nej när det inte finns någon (”Position” är då punkten).",
+      "example": "När en rond startar läses ”Hitta ledig plats nära” och skrivs ut till serverkonsolen.",
+      "in": {
+        "pos": {
+          "label": "Nära",
+          "help": "Nära: en position eller riktning (X, Y, Z). Behöver en koppling."
+        }
+      },
       "out": {
         "found": {
           "label": "Hittad",
@@ -18543,17 +19447,55 @@
           "label": "Position",
           "help": "Positionen."
         }
+      },
+      "params": {
+        "hull": {
+          "label": "Storlek",
+          "help": "Välj en: spelare stående, spelare duckande, stor (stora varelser), en punkt.",
+          "choices": {
+            "stand": "Spelare stående",
+            "duck": "Spelare duckande",
+            "large": "Stor (stora varelser)",
+            "point": "En punkt"
+          }
+        },
+        "max": {
+          "label": "Maxavstånd",
+          "help": "Ett tal från 0 till 4096."
+        }
       }
     },
     "player~language": {
+      "title": "Spelarens språk",
+      "help": "En spelares språk: AMX Mod X:s för spelaren (spelarens lang-inställning, annars serverns, som en), eller spelets (cl_language, som english: tomt för bottar, och en kort stund tills spelarens spel svarar).",
+      "example": "När en spelare spawnar läses ”Spelarens språk” och skrivs ut till serverkonsolen.",
       "in": {
         "player": {
           "label": "Spelare",
           "help": "Spelaren. Behöver en koppling."
         }
+      },
+      "out": {
+        "out": {
+          "label": "Språk",
+          "help": "Språk: text."
+        }
+      },
+      "params": {
+        "source": {
+          "label": "Från",
+          "help": "Välj en: AMX Mod X (en, de…), spelet (english…).",
+          "choices": {
+            "amxx": "AMX Mod X (en, de…)",
+            "game": "Spelet (english…)"
+          }
+        }
       }
     },
     "cast~npc": {
+      "title": "Som NPC",
+      "help": "Casting: är den här entiteten en NPC (ls_npc, gm_components)? ”Lyckades” med den som den typen, annars ”Misslyckades”. Snabbfixen med ett klick där en entitetskoppling går in i ett stift av den typen.",
+      "example": "När en rond startar körs ”Som NPC”.",
       "in": {
         "exec": {
           "help": "Kör den här noden."
@@ -18573,74 +19515,15 @@
           "help": "Körs när den inte är en."
         },
         "out": {
-          "label": "NPC"
+          "label": "NPC",
+          "help": "NPC: en NPC-entitet (ett NPC-handtag)."
         }
       }
     },
     "cast~projectile": {
-      "in": {
-        "exec": {
-          "help": "Kör den här noden."
-        },
-        "in": {
-          "label": "Entitet",
-          "help": "Entiteten. Behöver en koppling."
-        }
-      },
-      "out": {
-        "ok": {
-          "label": "Lyckades",
-          "help": "Körs när den är en."
-        },
-        "fail": {
-          "label": "Misslyckades",
-          "help": "Körs när den inte är en."
-        }
-      }
-    },
-    "cast~volume": {
-      "in": {
-        "exec": {
-          "help": "Kör den här noden."
-        },
-        "in": {
-          "label": "Entitet",
-          "help": "Entiteten. Behöver en koppling."
-        }
-      },
-      "out": {
-        "ok": {
-          "label": "Lyckades",
-          "help": "Körs när den är en."
-        },
-        "fail": {
-          "label": "Misslyckades",
-          "help": "Körs när den inte är en."
-        }
-      }
-    },
-    "cast~objmarker": {
-      "in": {
-        "exec": {
-          "help": "Kör den här noden."
-        },
-        "in": {
-          "label": "Entitet",
-          "help": "Entiteten. Behöver en koppling."
-        }
-      },
-      "out": {
-        "ok": {
-          "label": "Lyckades",
-          "help": "Körs när den är en."
-        },
-        "fail": {
-          "label": "Misslyckades",
-          "help": "Körs när den inte är en."
-        }
-      }
-    },
-    "cast~component": {
+      "title": "Som projektil",
+      "help": "Casting: är den här entiteten en projektil (från ”Spawna projektil”)? ”Lyckades” med den som den typen, annars ”Misslyckades”. Snabbfixen med ett klick där en entitetskoppling går in i ett stift av den typen.",
+      "example": "När en rond startar körs ”Som projektil”.",
       "in": {
         "exec": {
           "help": "Kör den här noden."
@@ -18660,11 +19543,98 @@
           "help": "Körs när den inte är en."
         },
         "out": {
-          "label": "Komponent"
+          "label": "Projektil",
+          "help": "Projektilen."
+        }
+      }
+    },
+    "cast~volume": {
+      "title": "Som triggervolym",
+      "help": "Casting: är den här entiteten en triggervolym (från ”Spawna triggervolym”)? ”Lyckades” med den som den typen, annars ”Misslyckades”. Snabbfixen med ett klick där en entitetskoppling går in i ett stift av den typen.",
+      "example": "När en rond startar körs ”Som triggervolym”.",
+      "in": {
+        "exec": {
+          "help": "Kör den här noden."
+        },
+        "in": {
+          "label": "Entitet",
+          "help": "Entiteten. Behöver en koppling."
+        }
+      },
+      "out": {
+        "ok": {
+          "label": "Lyckades",
+          "help": "Körs när den är en."
+        },
+        "fail": {
+          "label": "Misslyckades",
+          "help": "Körs när den inte är en."
+        },
+        "out": {
+          "label": "Triggervolym",
+          "help": "Triggervolymen."
+        }
+      }
+    },
+    "cast~objmarker": {
+      "title": "Som målmarkör",
+      "help": "Casting: är den här entiteten en målmarkör? ”Lyckades” med den som den typen, annars ”Misslyckades”. Snabbfixen med ett klick där en entitetskoppling går in i ett stift av den typen.",
+      "example": "När en rond startar körs ”Som målmarkör”.",
+      "in": {
+        "exec": {
+          "help": "Kör den här noden."
+        },
+        "in": {
+          "label": "Entitet",
+          "help": "Entiteten. Behöver en koppling."
+        }
+      },
+      "out": {
+        "ok": {
+          "label": "Lyckades",
+          "help": "Körs när den är en."
+        },
+        "fail": {
+          "label": "Misslyckades",
+          "help": "Körs när den inte är en."
+        },
+        "out": {
+          "label": "Målmarkör",
+          "help": "Målmarkören."
+        }
+      }
+    },
+    "cast~component": {
+      "title": "Som komponent",
+      "help": "Casting: är den här entiteten en av komponenterna i gm_components (vilken typ som helst)? ”Lyckades” med den som den typen, annars ”Misslyckades”. Snabbfixen med ett klick där en entitetskoppling går in i ett stift av den typen.",
+      "example": "När en rond startar körs ”Som komponent”.",
+      "in": {
+        "exec": {
+          "help": "Kör den här noden."
+        },
+        "in": {
+          "label": "Entitet",
+          "help": "Entiteten. Behöver en koppling."
+        }
+      },
+      "out": {
+        "ok": {
+          "label": "Lyckades",
+          "help": "Körs när den är en."
+        },
+        "fail": {
+          "label": "Misslyckades",
+          "help": "Körs när den inte är en."
+        },
+        "out": {
+          "label": "Komponent",
+          "help": "Komponenten."
         }
       }
     },
     "ent~set_transform": {
+      "title": "Sätt entitetens transform",
+      "help": "Placerar en entitet där en transform säger: dess ”Position”, ”Rotation”, ”Skala” (props och sprites; spelare kan inte ändra storlek) och ”Hastighetsvektor”.",
       "in": {
         "exec": {
           "help": "Kör den här noden."
@@ -18674,7 +19644,8 @@
           "help": "Entiteten. Behöver en koppling."
         },
         "transform": {
-          "label": "Transform"
+          "label": "Transform",
+          "help": "Transformen. Behöver en koppling."
         }
       },
       "out": {
@@ -18684,25 +19655,46 @@
       }
     },
     "color~literal": {
+      "title": "Färg",
+      "help": "En färg vald med färgväljaren (och hur ogenomskinlig: alfa).",
+      "out": {
+        "out": {
+          "label": "Färg",
+          "help": "Färgen."
+        }
+      },
       "params": {
         "value": {
+          "label": "Färg",
           "help": "Väljs bland lägets egna delar."
         }
       }
     },
     "color~make": {
+      "title": "Skapa färg",
+      "help": "En färg från rött, grönt, blått och alfa (0 till 255 var).",
       "in": {
         "r": {
-          "label": "Röd"
+          "label": "Röd",
+          "help": "Röd: ett tal. Lämna tomt för att använda inställningen."
         },
         "g": {
-          "label": "Grön"
+          "label": "Grön",
+          "help": "Grön: ett tal. Lämna tomt för att använda inställningen."
         },
         "b": {
-          "label": "Blå"
+          "label": "Blå",
+          "help": "Blå: ett tal. Lämna tomt för att använda inställningen."
         },
         "a": {
+          "label": "Alfa",
           "help": "Alfa: ett tal. Lämna tomt för att använda inställningen."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Färg",
+          "help": "Färgen."
         }
       },
       "params": {
@@ -18719,63 +19711,164 @@
           "help": "Ett tal från 0 till 255. En koppling till stiftet med samma namn används i stället."
         },
         "a": {
+          "label": "Alfa",
           "help": "Ett tal från 0 till 255. En koppling till stiftet med samma namn används i stället."
         }
       }
     },
     "color~break": {
+      "title": "Dela upp färg",
+      "help": "En färgs rött, grönt, blått och alfa (0 till 255 var).",
+      "in": {
+        "in": {
+          "label": "Färg",
+          "help": "Färgen. Behöver en koppling."
+        }
+      },
       "out": {
         "r": {
-          "label": "Röd"
+          "label": "Röd",
+          "help": "Röd: ett tal."
         },
         "g": {
-          "label": "Grön"
+          "label": "Grön",
+          "help": "Grön: ett tal."
         },
         "b": {
-          "label": "Blå"
+          "label": "Blå",
+          "help": "Blå: ett tal."
+        },
+        "a": {
+          "label": "Alfa",
+          "help": "Alfa: ett tal."
         }
       }
     },
     "color~lerp": {
+      "title": "Blanda färger",
+      "help": "Mellan färg A (”Andel” 0) och färg B (”Andel” 1): 0,5 är mittemellan.",
       "in": {
         "a": {
-          "label": "A"
+          "label": "A",
+          "help": "A: en färg (en ”Färg”-nod med dess färgväljare, ”Skapa färg” eller en färgvariabel). Behöver en koppling."
         },
         "b": {
-          "label": "B"
+          "label": "B",
+          "help": "B: en färg (en ”Färg”-nod med dess färgväljare, ”Skapa färg” eller en färgvariabel). Behöver en koppling."
         },
         "t": {
+          "label": "Andel",
           "help": "Mängd: ett tal. Lämna tomt för att använda inställningen."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Färg",
+          "help": "Färgen."
+        }
+      },
+      "params": {
+        "t": {
+          "label": "Andel",
+          "help": "Ett tal från 0 till 1. En koppling till stiftet med samma namn används i stället."
+        }
+      }
+    },
+    "color~hsv": {
+      "title": "Färg från nyans",
+      "help": "En färg från nyans (0 till 360: röd, gul, grön, cyan, blå, magenta), mättnad och ljusstyrka (0 till 1).",
+      "in": {
+        "h": {
+          "label": "Nyans",
+          "help": "Nyans: ett tal. Lämna tomt för att använda inställningen."
+        },
+        "s": {
+          "label": "Mättnad",
+          "help": "Mättnad: ett tal. Lämna tomt för att använda inställningen."
+        },
+        "v": {
+          "label": "Ljusstyrka",
+          "help": "Ljusstyrka: ett tal. Lämna tomt för att använda inställningen."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Färg",
+          "help": "Färgen."
+        }
+      },
+      "params": {
+        "h": {
+          "label": "Nyans",
+          "help": "Ett tal från 0 till 360. En koppling till stiftet med samma namn används i stället."
+        },
+        "s": {
+          "label": "Mättnad",
+          "help": "Ett tal från 0 till 1. En koppling till stiftet med samma namn används i stället."
+        },
+        "v": {
+          "label": "Ljusstyrka",
+          "help": "Ett tal från 0 till 1. En koppling till stiftet med samma namn används i stället."
         }
       }
     },
     "asset~model": {
+      "title": "Modell",
+      "help": "En modellfil (models/....mdl), laddad med banan. Filer väljs, skapas aldrig från text: spelet laddar alla filer som ett läge kan använda innan banan startar. Spara den i en variabel, en array eller en funktions ingång som vilket värde som helst.",
       "out": {
         "out": {
-          "label": "Modell"
+          "label": "Modell",
+          "help": "Modellen."
         }
       },
       "params": {
         "file": {
+          "label": "Modell",
           "help": "Väljs bland lägets egna delar."
         }
       }
     },
     "asset~sprite": {
+      "title": "Sprite",
+      "help": "En spritefil (sprites/....spr), laddad med banan. Filer väljs, skapas aldrig från text: spelet laddar alla filer som ett läge kan använda innan banan startar. Spara den i en variabel, en array eller en funktions ingång som vilket värde som helst.",
+      "out": {
+        "out": {
+          "label": "Sprite",
+          "help": "Spriten."
+        }
+      },
       "params": {
         "file": {
+          "label": "Sprite",
           "help": "Väljs bland lägets egna delar."
         }
       }
     },
     "asset~sound": {
+      "title": "Ljud",
+      "help": "En ljudfil (en .wav inifrån sound/), laddad med banan. Filer väljs, skapas aldrig från text: spelet laddar alla filer som ett läge kan använda innan banan startar. Spara den i en variabel, en array eller en funktions ingång som vilket värde som helst.",
+      "out": {
+        "out": {
+          "label": "Ljud",
+          "help": "Ljudet."
+        }
+      },
       "params": {
         "file": {
+          "label": "Ljud",
           "help": "Väljs bland lägets egna delar."
         }
       }
     },
     "asset~file_name": {
+      "title": "Filnamn",
+      "help": "Filnamnet för en modell, sprite eller ett ljud som text (models/....mdl; ett ljud inifrån sound/), för att visa eller logga det. Tomt när det inte finns något.",
+      "in": {
+        "file": {
+          "label": "Fil",
+          "help": "Fil: valfritt värde. Behöver en koppling."
+        }
+      },
       "out": {
         "out": {
           "label": "Namn",
@@ -18784,9 +19877,18 @@
       }
     },
     "asset~decal": {
+      "title": "Decal",
+      "help": "En sorts decal från spelets decals.wad (kulhål, brännmärke, blod…): spara den i en variabel eller en array, och koppla in den i ”Placera decal”, som väljer en av den sorten.",
+      "out": {
+        "out": {
+          "label": "Decal",
+          "help": "Decalen."
+        }
+      },
       "params": {
         "decal": {
           "label": "Decal",
+          "help": "Välj en: kulhål, stort kulhål, brännmärke, litet brännmärke, blod, gult blod, krossat glas, lambda.",
           "choices": {
             "shot": "Kulhål",
             "bigshot": "Stort kulhål",
