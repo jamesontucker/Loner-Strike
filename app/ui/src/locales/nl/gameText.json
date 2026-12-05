@@ -1,0 +1,126 @@
+{
+  "modes": {
+    "classic": "Bom defusen & gijzelaars redden",
+    "csdm": "Teams, direct respawnen, kies je wapens",
+    "csdm_ffa": "Ieder voor zich, direct respawnen",
+    "gungame": "Kill om door de wapens te levelen",
+    "gungame_team": "Teams delen een level",
+    "gungame_solo": "Twee teams, iedereen levelt alleen",
+    "zombie": "Overleef de infectie",
+    "match": "Scrims: /ready, mesronde, MR15, wissel bij rust",
+    "knife": "Alleen messen",
+    "pistols": "Geen primaire wapens",
+    "deagle": "Gratis Deagle bij elke spawn",
+    "awp": "Gratis AWP bij elke spawn",
+    "scoutz": "Scouts, lage zwaartekracht, sturen in de lucht",
+    "grenadewar": "Alleen HE-granaten: na elke worp een nieuwe",
+    "surf": "Sturen in de lucht, gratis wapens, lange rondes",
+    "war3": "Volken, skills, items & ultimates; XP blijft bewaard",
+    "hns": "T's verstoppen zich, CT's zoeken met messen",
+    "paintball": "Eén hit en je ligt eruit, terug als je killer eruit ligt",
+    "kreedz": "Solo klimmen: timer, checkpoints, top 15",
+    "deathrun": "Eén valactivator, de rest rent het parcours",
+    "jailbreak": "Gevangenen en bewakers: bevelen van de warden, rebellen, last requests",
+    "fun": "Funmaps: de eigen knoppen, teleports, arena's en wapens van de map",
+    "basebuilder": "Bouw een basis, overleef de zombies",
+    "soccerjam": "Mesvoetbal: trap de bal in het doel van de tegenstander",
+    "zp5": "Sniper, Assassin, Nemesis, Survivor & meer",
+    "ze": "Mensen rennen naar de uitgang, zombies jagen op ze",
+    "race": "Kart- en racemaps: naar de finish of rondjes, de finishvolgorde op de HUD",
+    "shero": "Level omhoog en kies superhelden; XP blijft bewaard",
+    "laststand": "Houd de basis tegen golven wezens",
+    "br": "Loot, overleef de krimpende zone, blijf als laatste over",
+    "br_duo": "Battle Royale in duo's: ga je neer, dan helpt je partner je overeind",
+    "br_squads": "Battle Royale in squads van vier: vorm een team in de lobby"
+  },
+  "modeNames": {
+    "classic": "Klassiek",
+    "csdm": "Deathmatch",
+    "csdm_ffa": "Free for all",
+    "gungame": "Gun Game",
+    "gungame_team": "Gun Game (teams)",
+    "gungame_solo": "Gun Game (solo)",
+    "zombie": "Zombie Plague",
+    "match": "Match (5v5)",
+    "knife": "Mesarena",
+    "pistols": "Alleen pistolen",
+    "deagle": "Alleen Deagle",
+    "awp": "Alleen AWP",
+    "scoutz": "Scoutz & Knivez",
+    "grenadewar": "Granatenoorlog",
+    "surf": "Surf",
+    "war3": "Warcraft 3",
+    "hns": "Hide and Seek",
+    "paintball": "Paintball",
+    "kreedz": "Kreedz (klimmen)",
+    "deathrun": "Deathrun",
+    "jailbreak": "Jailbreak",
+    "fun": "Fun",
+    "basebuilder": "Base Builder",
+    "soccerjam": "SoccerJam",
+    "zp5": "Zombie Plague Advanced",
+    "ze": "Zombie Escape",
+    "race": "Racen",
+    "shero": "SuperHero",
+    "laststand": "Last Stand",
+    "br": "Battle Royale",
+    "br_duo": "Battle Royale: Duo's",
+    "br_squads": "Battle Royale: Squads"
+  },
+  "addons": {
+    "hook": {
+      "name": "Grappling hook",
+      "desc": "Bind een toets aan +hook"
+    },
+    "quakesounds": {
+      "name": "Quake-sounds",
+      "desc": "First blood, multi kill..."
+    },
+    "gore": {
+      "name": "Ultimate gore",
+      "desc": "Bloed, gibs en spetters"
+    },
+    "dice": {
+      "name": "Roll the Dice",
+      "desc": "Typ /rtd voor een willekeurige buff of vloek"
+    },
+    "parachute": {
+      "name": "Parachute",
+      "desc": "Houd springen ingedrukt tijdens het vallen"
+    },
+    "roundmusic": {
+      "name": "Rondemuziek",
+      "desc": "Winmuziek, zet mp3's in sound/roundsound"
+    }
+  },
+  "presets": {
+    "competitive": {
+      "name": "Competitief 5v5",
+      "desc": "Expertbots, starten met $800, korte rondes"
+    },
+    "arcade": {
+      "name": "Arcadechaos",
+      "desc": "Deathmatch, lasers, schadegetallen, bunnyhop"
+    },
+    "sniperduel": {
+      "name": "Sniperduel",
+      "desc": "AWP's, alleen headshots, drie expertbots"
+    },
+    "moonknife": {
+      "name": "Mesgevecht op de maan",
+      "desc": "Messen, scoutzknivez-zwaartekracht, bunnyhop"
+    },
+    "zombienight": {
+      "name": "Zombienacht",
+      "desc": "Zombie Plague in het donker, een volle server"
+    },
+    "surf": {
+      "name": "Surfsessie",
+      "desc": "surf_ski_2 met sturen in de lucht en gratis wapens"
+    },
+    "practice": {
+      "name": "Relaxed oefenen",
+      "desc": "Makkelijke bots, $16000, onbeperkte munitie"
+    }
+  }
+}

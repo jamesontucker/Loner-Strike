@@ -1,0 +1,1628 @@
+{
+  "bot_quota": {
+    "name": "Aantal bots"
+  },
+  "gm_mappresets": {
+    "name": "Mappresets",
+    "options": {
+      "0": "Uit",
+      "1": "Aan"
+    }
+  },
+  "bot_difficulty": {
+    "name": "Niveau",
+    "options": {
+      "0": "Makkelijk",
+      "1": "Normaal",
+      "2": "Moeilijk",
+      "3": "Expert"
+    }
+  },
+  "gm_bot_weapons": {
+    "name": "Wapens van bots",
+    "options": {
+      "0": "Elk",
+      "1": "Pistolen",
+      "2": "Snipers",
+      "3": "Messen"
+    }
+  },
+  "bot_chatter": {
+    "name": "Spraakcallouts",
+    "options": {
+      "0": "Normaal",
+      "1": "Minimaal",
+      "2": "Alleen radio",
+      "3": "Uit"
+    }
+  },
+  "bot_join_team": {
+    "name": "Bots joinen",
+    "options": {
+      "0": "Elk team",
+      "1": "Terroristen",
+      "2": "CT's"
+    }
+  },
+  "gm_botstyle": {
+    "name": "Botstijl",
+    "options": {
+      "0": "Origineel",
+      "1": "Beginnerslobby",
+      "2": "Pubserver",
+      "3": "Gemengde lobby",
+      "4": "LAN-party",
+      "5": "Matchmaking",
+      "6": "Veteranen",
+      "7": "Oudgedienden",
+      "8": "Locked in",
+      "9": "Gods",
+      "10": "Hackers"
+    }
+  },
+  "gm_mood": {
+    "name": "Sfeer in de lobby",
+    "options": {
+      "0": "Vriendelijk",
+      "1": "Normaal",
+      "2": "Toxisch"
+    }
+  },
+  "gm_hb_reaction": {
+    "name": "Menselijke reactietijden",
+    "options": {
+      "0": "Aan",
+      "1": "Uit"
+    }
+  },
+  "gm_hb_aim": {
+    "name": "Menselijke aim & bursts",
+    "options": {
+      "0": "Aan",
+      "1": "Uit"
+    }
+  },
+  "gm_hb_mistakes": {
+    "name": "Fouten van bots",
+    "options": {
+      "0": "Aan",
+      "1": "Uit"
+    }
+  },
+  "gm_hb_bhop": {
+    "name": "Probots bunnyhoppen",
+    "options": {
+      "0": "Aan",
+      "1": "Uit"
+    }
+  },
+  "gm_hack_level": {
+    "name": "Hoe opvallend",
+    "options": {
+      "0": "Closet",
+      "1": "Gemengd",
+      "2": "Rage"
+    }
+  },
+  "gm_hack_wall": {
+    "name": "Wallhack en ESP",
+    "options": {
+      "0": "Aan",
+      "1": "Uit"
+    }
+  },
+  "gm_hack_aim": {
+    "name": "Aimbot",
+    "options": {
+      "0": "Aan",
+      "1": "Uit"
+    }
+  },
+  "gm_hack_trigger": {
+    "name": "Triggerbot",
+    "options": {
+      "0": "Aan",
+      "1": "Uit"
+    }
+  },
+  "gm_hack_spin": {
+    "name": "Spinbot",
+    "options": {
+      "0": "Aan",
+      "1": "Uit"
+    }
+  },
+  "gm_hack_recoil": {
+    "name": "No recoil",
+    "options": {
+      "0": "Aan",
+      "1": "Uit"
+    }
+  },
+  "gm_hack_spread": {
+    "name": "No spread",
+    "options": {
+      "0": "Aan",
+      "1": "Uit"
+    }
+  },
+  "gm_hack_noflash": {
+    "name": "No flash of smoke",
+    "options": {
+      "0": "Aan",
+      "1": "Uit"
+    }
+  },
+  "gm_hack_wallbang": {
+    "name": "Wallbangs",
+    "options": {
+      "0": "Aan",
+      "1": "Uit"
+    }
+  },
+  "gm_hack_bhop": {
+    "name": "Bhop-script",
+    "options": {
+      "0": "Aan",
+      "1": "Uit"
+    }
+  },
+  "gm_hack_backtrack": {
+    "name": "Backtrack",
+    "options": {
+      "0": "Aan",
+      "1": "Uit"
+    }
+  },
+  "gm_hack_occasional": {
+    "name": "Af en toe een hacker",
+    "options": {
+      "0": "Uit",
+      "1": "Aan"
+    }
+  },
+  "gm_personality": {
+    "name": "Persoonlijkheid",
+    "options": {
+      "0": "Neutraal",
+      "1": "Mild",
+      "2": "Normaal",
+      "3": "Sterk",
+      "4": "Overdreven"
+    }
+  },
+  "gm_hb_hold": {
+    "name": "Bots houden hoeken vast",
+    "options": {
+      "0": "Aan",
+      "1": "Uit"
+    }
+  },
+  "bot_profile_db": {
+    "name": "Botselectie",
+    "options": {
+      "0": "Klassiek",
+      "1": "Uitgebreid (volgende map)"
+    }
+  },
+  "bot_stop": {
+    "name": "Bots bevriezen",
+    "options": {
+      "0": "Nee",
+      "1": "Ja"
+    }
+  },
+  "gm_autodiff": {
+    "name": "Automatisch niveau",
+    "options": {
+      "0": "Uit",
+      "1": "Aan (bots passen zich aan jou aan)"
+    }
+  },
+  "gm_regulars": {
+    "name": "Botnamen",
+    "options": {
+      "0": "Vaste spelers & clantags",
+      "1": "Klassieke CZ-namen"
+    }
+  },
+  "gm_churn": {
+    "name": "Spelers komen & gaan",
+    "options": {
+      "0": "Uit",
+      "1": "Af en toe",
+      "2": "Drukke server"
+    }
+  },
+  "gm_hb_habits": {
+    "name": "Bots spelen hun karakter",
+    "options": {
+      "0": "Aan",
+      "1": "Uit"
+    }
+  },
+  "gm_hb_tilt": {
+    "name": "Bots tilten & panikeren",
+    "options": {
+      "0": "Aan",
+      "1": "Uit"
+    }
+  },
+  "gm_hb_showoff": {
+    "name": "Bots scheppen op",
+    "options": {
+      "0": "Aan",
+      "1": "Uit"
+    }
+  },
+  "gm_hb_afk": {
+    "name": "Bots gaan AFK",
+    "options": {
+      "0": "Aan",
+      "1": "Uit"
+    }
+  },
+  "gm_hb_sprays": {
+    "name": "Bots sprayen",
+    "options": {
+      "0": "Aan",
+      "1": "Uit"
+    }
+  },
+  "gm_hb_radio": {
+    "name": "Extra radioberichten",
+    "options": {
+      "0": "Aan",
+      "1": "Uit"
+    }
+  },
+  "gm_hb_disrespect": {
+    "name": "Bots mogen grof zijn",
+    "options": {
+      "0": "Aan",
+      "1": "Uit"
+    }
+  },
+  "gm_bf_weapons": {
+    "name": "Bots friemelen met wapens",
+    "options": {
+      "0": "Aan",
+      "1": "Uit"
+    }
+  },
+  "gm_bf_spawn": {
+    "name": "Bots klooien in de spawn",
+    "options": {
+      "0": "Aan",
+      "1": "Uit"
+    }
+  },
+  "gm_bf_flashlight": {
+    "name": "Bots klikken met zaklampen",
+    "options": {
+      "0": "Aan",
+      "1": "Uit"
+    }
+  },
+  "gm_bf_salute": {
+    "name": "Bots groeten teamgenoten",
+    "options": {
+      "0": "Aan",
+      "1": "Uit"
+    }
+  },
+  "gm_bf_look": {
+    "name": "Bots kijken rond",
+    "options": {
+      "0": "Aan",
+      "1": "Uit"
+    }
+  },
+  "gm_bf_celebrate": {
+    "name": "Bots vieren winst",
+    "options": {
+      "0": "Aan",
+      "1": "Uit"
+    }
+  },
+  "gm_bf_breakables": {
+    "name": "Bots schieten dingen kapot",
+    "options": {
+      "0": "Aan",
+      "1": "Uit"
+    }
+  },
+  "gm_bf_drop": {
+    "name": "Bots droppen wapens",
+    "options": {
+      "0": "Aan",
+      "1": "Uit"
+    }
+  },
+  "gm_bf_bad": {
+    "name": "Slechte beginnersgewoontes",
+    "options": {
+      "0": "Aan",
+      "1": "Uit"
+    }
+  },
+  "gm_bf_cheeky": {
+    "name": "Brutale bots",
+    "options": {
+      "0": "Aan",
+      "1": "Uit"
+    }
+  },
+  "gm_botchat": {
+    "name": "Getypte chat",
+    "options": {
+      "0": "Uit",
+      "1": "Af en toe",
+      "2": "Normaal",
+      "3": "Kletserig"
+    }
+  },
+  "gm_botchat_humans": {
+    "name": "Bots antwoorden je",
+    "options": {
+      "0": "Aan",
+      "1": "Uit"
+    }
+  },
+  "gm_botchat_deadchat": {
+    "name": "Chat van dode bots",
+    "options": {
+      "0": "Iedereen ziet het",
+      "1": "Alleen de doden"
+    }
+  },
+  "gm_botchat_stop": {
+    "name": "Bots stoppen om te typen",
+    "options": {
+      "0": "Aan",
+      "1": "Uit"
+    }
+  },
+  "gm_botchat_obey": {
+    "name": "Bots volgen bevelen",
+    "options": {
+      "0": "Zelden",
+      "1": "Op hun eigen manier",
+      "2": "Meestal",
+      "3": "Altijd"
+    }
+  },
+  "gm_clans": {
+    "name": "Clans blijven samen",
+    "options": {
+      "0": "Aan",
+      "1": "Uit"
+    }
+  },
+  "gm_botjoin": {
+    "name": "Bots druppelen binnen",
+    "options": {
+      "0": "Aan",
+      "1": "Uit"
+    }
+  },
+  "gm_botvotes": {
+    "name": "Bots stemmen op maps",
+    "options": {
+      "0": "Aan",
+      "1": "Uit"
+    }
+  },
+  "gm_botping": {
+    "name": "Bots tonen een ping",
+    "options": {
+      "0": "Aan",
+      "1": "Uit"
+    }
+  },
+  "gm_rtv": {
+    "name": "Rock the vote",
+    "options": {
+      "0": "Aan",
+      "1": "Uit"
+    }
+  },
+  "gm_modevote": {
+    "name": "Stemmen op modi",
+    "options": {
+      "0": "Aan",
+      "1": "Uit"
+    }
+  },
+  "gm_modevote_every": {
+    "name": "Moduswissel aan eind van map",
+    "options": {
+      "0": "Uit",
+      "1": "Elke 2 maps",
+      "2": "Elke 3 maps",
+      "3": "Elke 5 maps"
+    }
+  },
+  "gm_moderotate": {
+    "name": "Hoe de modus wisselt",
+    "options": {
+      "0": "Spelers stemmen",
+      "1": "Volgende op de lijst",
+      "2": "Willekeurig uit de lijst"
+    }
+  },
+  "gm_welcome": {
+    "name": "Welkomstscherm",
+    "options": {
+      "0": "Eén keer per sessie",
+      "1": "Elke map",
+      "2": "Uit"
+    }
+  },
+  "gm_atmo_adverts": {
+    "name": "Serveradverts",
+    "options": {
+      "0": "Aan",
+      "1": "Uit"
+    }
+  },
+  "gm_atmo_spec": {
+    "name": "Bots zitten uit in spec",
+    "options": {
+      "0": "Aan",
+      "1": "Uit"
+    }
+  },
+  "wc3_xp_multiplier": {
+    "name": "Levelsnelheid",
+    "options": {
+      "0": "Heel snel",
+      "1": "Snel",
+      "2": "Normaal",
+      "3": "Traag (origineel)"
+    }
+  },
+  "wc3_start_level": {
+    "name": "Startlevel",
+    "options": {
+      "0": "0",
+      "1": "2",
+      "2": "4",
+      "3": "6"
+    }
+  },
+  "wc3_races": {
+    "name": "Volken",
+    "options": {
+      "0": "Standaard 8",
+      "1": "Plus Chameleon"
+    }
+  },
+  "wc3_ult_cooldown": {
+    "name": "Cooldown van ultimate",
+    "options": {
+      "0": "Kort",
+      "1": "Normaal",
+      "2": "Lang"
+    }
+  },
+  "wc3_bot_buy_item": {
+    "name": "Bots kopen items",
+    "options": {
+      "0": "Nooit",
+      "1": "Soms",
+      "2": "Vaak",
+      "3": "Altijd"
+    }
+  },
+  "zp_sniper_chance": {
+    "name": "Sniperrondes",
+    "options": {
+      "0": "Vaak",
+      "1": "Soms",
+      "2": "Zelden"
+    }
+  },
+  "zp_assassin_enable": {
+    "name": "Assassinrondes",
+    "options": {
+      "0": "Aan",
+      "1": "Uit"
+    }
+  },
+  "zp_starting_ammo_packs": {
+    "name": "Ammo packs bij start",
+    "options": {
+      "0": "5",
+      "1": "20",
+      "2": "100"
+    }
+  },
+  "hns_hidetime": {
+    "name": "Verstoptijd",
+    "options": {
+      "0": "5 s",
+      "1": "10 s",
+      "2": "15 s",
+      "3": "20 s"
+    }
+  },
+  "hns_hiders_flashbangs": {
+    "name": "Flashbangs voor verstoppers",
+    "options": {
+      "0": "Geen",
+      "1": "Eén",
+      "2": "Twee"
+    }
+  },
+  "hns_semiclip": {
+    "name": "Door spelers lopen",
+    "options": {
+      "0": "Uit",
+      "1": "Teamgenoten",
+      "2": "Iedereen"
+    }
+  },
+  "pbr_deathmatch": {
+    "name": "Respawn bij paintball",
+    "options": {
+      "0": "Eliminatie",
+      "1": "Respawn na 3 s"
+    }
+  },
+  "pbmoves_enabled": {
+    "name": "Sprinten (rechtermuisklik)",
+    "options": {
+      "0": "Aan",
+      "1": "Uit"
+    }
+  },
+  "kz_hook_prize": {
+    "name": "Hook na de finish",
+    "options": {
+      "0": "Aan",
+      "1": "Uit"
+    }
+  },
+  "deathrun_lifesystem": {
+    "name": "Extra levens",
+    "options": {
+      "0": "Geen",
+      "1": "Eén",
+      "2": "Twee"
+    }
+  },
+  "lst_waves": {
+    "name": "Golven",
+    "options": {
+      "0": "5",
+      "1": "10",
+      "2": "15",
+      "3": "Eindeloos"
+    }
+  },
+  "lst_difficulty": {
+    "name": "Niveau van golven",
+    "options": {
+      "0": "Makkelijk",
+      "1": "Normaal",
+      "2": "Moeilijk",
+      "3": "Nachtmerrie"
+    }
+  },
+  "lst_revive": {
+    "name": "Revivetijd",
+    "options": {
+      "0": "Uit",
+      "1": "15 s",
+      "2": "30 s",
+      "3": "60 s"
+    }
+  },
+  "br_squad": {
+    "name": "Squads",
+    "options": {
+      "0": "Solo",
+      "1": "Duo's",
+      "2": "Squads van 4"
+    }
+  },
+  "br_start": {
+    "name": "Starten met",
+    "options": {
+      "0": "Mes",
+      "1": "Mes en een pistool"
+    }
+  },
+  "br_drop": {
+    "name": "Loottijd",
+    "options": {
+      "0": "10 s",
+      "1": "20 s",
+      "2": "40 s"
+    }
+  },
+  "br_zone_start": {
+    "name": "Zone begint na",
+    "options": {
+      "0": "20 s",
+      "1": "40 s",
+      "2": "90 s"
+    }
+  },
+  "lst_overrun": {
+    "name": "Basis onder de voet na",
+    "options": {
+      "0": "10 s",
+      "1": "15 s",
+      "2": "25 s",
+      "3": "Nooit"
+    }
+  },
+  "lst_last_chance": {
+    "name": "Laatste kans van bots",
+    "options": {
+      "0": "15 s",
+      "1": "30 s",
+      "2": "60 s",
+      "3": "Bots gaan alleen door"
+    }
+  },
+  "lst_lives": {
+    "name": "Levens bij nachtmerrie",
+    "options": {
+      "0": "3",
+      "1": "5",
+      "2": "10"
+    }
+  },
+  "lst_shopkeeper": {
+    "name": "Winkelier",
+    "options": {
+      "0": "Barney",
+      "1": "G-Man",
+      "2": "Niemand (volgende map)"
+    }
+  },
+  "lst_buy_anywhere": {
+    "name": "Overal kopen",
+    "options": {
+      "0": "Uit",
+      "1": "Tussen golven"
+    }
+  },
+  "lst_creatures": {
+    "name": "Vijanden",
+    "options": {
+      "0": "Wezens (volgende map)",
+      "1": "Zombiebots"
+    }
+  },
+  "deathrun_giveusp": {
+    "name": "Lopers krijgen een USP",
+    "options": {
+      "0": "Nee",
+      "1": "Ja"
+    }
+  },
+  "dr_bot_traps": {
+    "name": "Bot activeert vallen",
+    "options": {
+      "0": "Aan",
+      "1": "Uit"
+    }
+  },
+  "dr_bot_trap_chance": {
+    "name": "Valgretigheid van bot",
+    "options": {
+      "0": "Laag",
+      "1": "Normaal",
+      "2": "Hoog"
+    }
+  },
+  "bb_build_time": {
+    "name": "Bouwtijd",
+    "options": {
+      "0": "45 s",
+      "1": "90 s",
+      "2": "145 s"
+    }
+  },
+  "bb_bot_zombie_classes": {
+    "name": "Zombieklassen van bots",
+    "options": {
+      "0": "Basis",
+      "1": "3",
+      "2": "6",
+      "3": "Alle"
+    }
+  },
+  "sj_score": {
+    "name": "Goals om te winnen",
+    "options": {
+      "0": "5",
+      "1": "10",
+      "2": "15",
+      "3": "25"
+    }
+  },
+  "sj_random": {
+    "name": "Teams husselen",
+    "options": {
+      "0": "Nee",
+      "1": "Ja"
+    }
+  },
+  "sj_bots": {
+    "name": "Bots jagen op de bal",
+    "options": {
+      "0": "Aan",
+      "1": "Uit"
+    }
+  },
+  "sh_maxpowers": {
+    "name": "Max. helden",
+    "options": {
+      "0": "3",
+      "1": "5",
+      "2": "10",
+      "3": "15"
+    }
+  },
+  "sh_minlevel": {
+    "name": "Startlevel",
+    "options": {
+      "0": "0",
+      "1": "1",
+      "2": "3",
+      "3": "5"
+    }
+  },
+  "sh_maxbinds": {
+    "name": "Helden met krachttoets",
+    "options": {
+      "0": "1",
+      "1": "2",
+      "2": "3"
+    }
+  },
+  "sh_bot_powers": {
+    "name": "Bots gebruiken krachten",
+    "options": {
+      "0": "Aan",
+      "1": "Uit"
+    }
+  },
+  "gm_jb_ratio": {
+    "name": "Gevangenen per bewaker",
+    "options": {
+      "0": "2",
+      "1": "3",
+      "2": "4",
+      "3": "5"
+    }
+  },
+  "gm_jb_warden_wait": {
+    "name": "Warden gekozen na",
+    "options": {
+      "0": "3 s",
+      "1": "6 s",
+      "2": "10 s",
+      "3": "15 s"
+    }
+  },
+  "gm_jb_autoopen": {
+    "name": "Cellen automatisch open",
+    "options": {
+      "0": "Na 30 s",
+      "1": "Na 60 s",
+      "2": "Na 90 s",
+      "3": "Nooit"
+    }
+  },
+  "gm_jb_first_freeday": {
+    "name": "Dag 1 is een freeday",
+    "options": {
+      "0": "Ja",
+      "1": "Nee"
+    }
+  },
+  "gm_jb_warn": {
+    "name": "Waarschuwing voor KOS",
+    "options": {
+      "0": "Aan",
+      "1": "Uit"
+    }
+  },
+  "gm_jb_restricted": {
+    "name": "Verboden gebieden",
+    "options": {
+      "0": "Aan",
+      "1": "Uit"
+    }
+  },
+  "gm_jb_freekill_limit": {
+    "name": "Freekills voor wissel",
+    "options": {
+      "0": "2",
+      "1": "3",
+      "2": "5",
+      "3": "Nooit"
+    }
+  },
+  "gm_jb_games": {
+    "name": "Spelletjes van de warden",
+    "options": {
+      "0": "Aan",
+      "1": "Uit"
+    }
+  },
+  "gm_jb_game_streak": {
+    "name": "Zelfde spel achter elkaar",
+    "options": {
+      "0": "Tot 1",
+      "1": "Tot 2",
+      "2": "Tot 3",
+      "3": "Tot 5"
+    }
+  },
+  "gm_jb_auto_fd": {
+    "name": "Automatische freedays",
+    "options": {
+      "0": "Aan",
+      "1": "Uit"
+    }
+  },
+  "gm_jb_order_deadline": {
+    "name": "Eerste bevel binnen",
+    "options": {
+      "0": "30 s",
+      "1": "60 s",
+      "2": "90 s",
+      "3": "Geen limiet"
+    }
+  },
+  "gm_jb_takeover": {
+    "name": "Overnametijd warden",
+    "options": {
+      "0": "5 s",
+      "1": "10 s",
+      "2": "20 s"
+    }
+  },
+  "gm_jb_lr": {
+    "name": "Last request",
+    "options": {
+      "0": "Aan",
+      "1": "Uit"
+    }
+  },
+  "gm_jb_lr_max": {
+    "name": "Last-request-duels",
+    "options": {
+      "0": "1",
+      "1": "3",
+      "2": "5"
+    }
+  },
+  "gm_jb_lr_types": {
+    "name": "Soorten duels",
+    "options": {
+      "0": "Alle",
+      "1": "Alleen klassiek"
+    }
+  },
+  "gm_jb_special": {
+    "name": "Speciale dagen",
+    "options": {
+      "0": "Aan",
+      "1": "Uit"
+    }
+  },
+  "gm_jb_special_chance": {
+    "name": "Kans op speciale dag",
+    "options": {
+      "0": "Zelden",
+      "1": "Normaal",
+      "2": "Vaak"
+    }
+  },
+  "gm_jb_special_max": {
+    "name": "Speciale dagen per map",
+    "options": {
+      "0": "1",
+      "1": "2",
+      "2": "4"
+    }
+  },
+  "gm_jb_rebels": {
+    "name": "Gevangene-bots rebelleren",
+    "options": {
+      "0": "Nooit",
+      "1": "Minder",
+      "2": "Normaal",
+      "3": "Meer"
+    }
+  },
+  "gm_jb_escort": {
+    "name": "Bewaker-bots escorteren",
+    "options": {
+      "0": "Aan",
+      "1": "Uit"
+    }
+  },
+  "gm_jb_posts": {
+    "name": "Bewaker-bots blijven op post",
+    "options": {
+      "0": "Aan",
+      "1": "Uit"
+    }
+  },
+  "gm_race_laps": {
+    "name": "Rondjes",
+    "options": {
+      "0": "1",
+      "1": "3",
+      "2": "5",
+      "3": "10"
+    }
+  },
+  "gm_race_pvp": {
+    "name": "Racers mogen vechten",
+    "options": {
+      "0": "Nee",
+      "1": "Ja"
+    }
+  },
+  "gm_race_wait": {
+    "name": "Wachten na de winnaar",
+    "options": {
+      "0": "15 s",
+      "1": "30 s",
+      "2": "60 s"
+    }
+  },
+  "gm_ze_zombie_health": {
+    "name": "Health van zombies",
+    "options": {
+      "0": "2500",
+      "1": "5000",
+      "2": "10000"
+    }
+  },
+  "gm_ze_knockback": {
+    "name": "Knockback",
+    "options": {
+      "0": "1,5x",
+      "1": "2,5x",
+      "2": "4x"
+    }
+  },
+  "gm_ze_first_per": {
+    "name": "Eerste zombies",
+    "options": {
+      "0": "1 per 6 spelers",
+      "1": "1 per 8 spelers",
+      "2": "1 per 12 spelers"
+    }
+  },
+  "amx_language": {
+    "name": "Servertaal",
+    "options": {
+      "0": "English",
+      "1": "Русский",
+      "2": "Українська",
+      "3": "Polski",
+      "4": "Deutsch",
+      "5": "Español",
+      "6": "Português (BR)",
+      "7": "Türkçe",
+      "8": "Latviešu",
+      "9": "简体中文"
+    }
+  },
+  "bot_allow_pistols": {
+    "name": "Bots gebruiken pistolen",
+    "options": {
+      "0": "Ja",
+      "1": "Nee"
+    }
+  },
+  "bot_allow_shotguns": {
+    "name": "Bots gebruiken shotguns",
+    "options": {
+      "0": "Ja",
+      "1": "Nee"
+    }
+  },
+  "bot_allow_sub_machine_guns": {
+    "name": "Bots gebruiken SMG's",
+    "options": {
+      "0": "Ja",
+      "1": "Nee"
+    }
+  },
+  "bot_allow_rifles": {
+    "name": "Bots gebruiken geweren",
+    "options": {
+      "0": "Ja",
+      "1": "Nee"
+    }
+  },
+  "bot_allow_machine_guns": {
+    "name": "Bots gebruiken machinegeweren",
+    "options": {
+      "0": "Ja",
+      "1": "Nee"
+    }
+  },
+  "bot_allow_snipers": {
+    "name": "Bots gebruiken snipers",
+    "options": {
+      "0": "Ja",
+      "1": "Nee"
+    }
+  },
+  "bot_allow_grenades": {
+    "name": "Bots gebruiken granaten",
+    "options": {
+      "0": "Ja",
+      "1": "Nee"
+    }
+  },
+  "bot_defer_to_human": {
+    "name": "Doel aan mij overlaten",
+    "options": {
+      "0": "Uit",
+      "1": "Aan"
+    }
+  },
+  "bot_walk": {
+    "name": "Bots lopen alleen",
+    "options": {
+      "0": "Uit",
+      "1": "Aan"
+    }
+  },
+  "bot_allow_rogues": {
+    "name": "Eigenwijze bots",
+    "options": {
+      "0": "Enkele",
+      "1": "Geen"
+    }
+  },
+  "bot_quota_mode": {
+    "name": "Modus voor aantal bots",
+    "options": {
+      "0": "Vast",
+      "1": "Server vullen",
+      "2": "Per mens"
+    }
+  },
+  "bot_zombie": {
+    "name": "Vreedzame bots",
+    "options": {
+      "0": "Uit",
+      "1": "Aan (ze bewegen en schieten niet)"
+    }
+  },
+  "mp_roundtime": {
+    "name": "Rondetijd",
+    "options": {
+      "0": "1:45",
+      "1": "3:00",
+      "2": "5:00",
+      "3": "6:00",
+      "4": "9:00"
+    }
+  },
+  "mp_freezetime": {
+    "name": "Freezetime",
+    "options": {
+      "0": "0 s",
+      "1": "3 s",
+      "2": "6 s",
+      "3": "10 s"
+    }
+  },
+  "mp_buytime": {
+    "name": "Kooptijd",
+    "options": {
+      "0": "Geen",
+      "1": "0:15",
+      "2": "0:30",
+      "3": "1:30",
+      "4": "3:00",
+      "5": "9:00"
+    }
+  },
+  "mp_startmoney": {
+    "name": "Startgeld",
+    "options": {
+      "0": "$800",
+      "1": "$3000",
+      "2": "$8000",
+      "3": "$16000"
+    }
+  },
+  "mp_friendlyfire": {
+    "name": "Friendly fire",
+    "options": {
+      "0": "Uit",
+      "1": "Aan"
+    }
+  },
+  "mp_autoteambalance": {
+    "name": "Teambalans",
+    "options": {
+      "0": "Auto",
+      "1": "Uit"
+    }
+  },
+  "mp_limitteams": {
+    "name": "Max. verschil tussen teams",
+    "options": {
+      "0": "2 spelers",
+      "1": "1 speler",
+      "2": "3 spelers",
+      "3": "Geen limiet"
+    }
+  },
+  "mp_forcerespawn": {
+    "name": "Respawn",
+    "options": {
+      "0": "Uit",
+      "1": "Na 1 s",
+      "2": "Na 3 s",
+      "3": "Na 5 s"
+    }
+  },
+  "mp_respawn_immunitytime": {
+    "name": "Spawnbescherming",
+    "options": {
+      "0": "Uit",
+      "1": "2 s",
+      "2": "3 s",
+      "3": "5 s"
+    }
+  },
+  "mp_timelimit": {
+    "name": "Tijdslimiet van de map",
+    "options": {
+      "0": "Geen",
+      "1": "10 min",
+      "2": "20 min",
+      "3": "30 min",
+      "4": "45 min",
+      "5": "60 min"
+    }
+  },
+  "mp_maxrounds": {
+    "name": "Rondelimiet",
+    "options": {
+      "0": "Geen",
+      "1": "10",
+      "2": "16",
+      "3": "30"
+    }
+  },
+  "mp_buy_anywhere": {
+    "name": "Overal kopen",
+    "options": {
+      "0": "Uit",
+      "1": "Aan"
+    }
+  },
+  "mp_round_infinite": {
+    "name": "Eindeloze rondes",
+    "options": {
+      "0": "Uit",
+      "1": "Aan"
+    }
+  },
+  "mp_falldamage": {
+    "name": "Valschade",
+    "options": {
+      "0": "Aan",
+      "1": "Uit"
+    }
+  },
+  "mp_footsteps": {
+    "name": "Voetstappen",
+    "options": {
+      "0": "Aan",
+      "1": "Uit"
+    }
+  },
+  "mp_free_armor": {
+    "name": "Gratis armor",
+    "options": {
+      "0": "Uit",
+      "1": "Kevlar",
+      "2": "Kevlar + helm"
+    }
+  },
+  "mp_auto_reload_weapons": {
+    "name": "Automatisch herladen",
+    "options": {
+      "0": "Uit",
+      "1": "Aan"
+    }
+  },
+  "mp_weapons_allow_map_placed": {
+    "name": "Wapens op de map",
+    "options": {
+      "0": "Houden",
+      "1": "Verwijderen"
+    }
+  },
+  "mp_scoreboard_showhealth": {
+    "name": "Health op scoreboard",
+    "options": {
+      "0": "Zichtbaar",
+      "1": "Verborgen"
+    }
+  },
+  "mp_scoreboard_showmoney": {
+    "name": "Geld op scoreboard",
+    "options": {
+      "0": "Zichtbaar",
+      "1": "Verborgen"
+    }
+  },
+  "gm_nobomb": {
+    "name": "Bom planten",
+    "options": {
+      "0": "Toegestaan",
+      "1": "Uit"
+    }
+  },
+  "gg_block_objectives": {
+    "name": "Bom & gijzelaars",
+    "options": {
+      "0": "Aan",
+      "1": "Uit"
+    }
+  },
+  "mp_c4timer": {
+    "name": "C4-timer",
+    "options": {
+      "0": "25 s",
+      "1": "35 s",
+      "2": "45 s"
+    }
+  },
+  "gmdm_random_spawns": {
+    "name": "Spawnpunten",
+    "options": {
+      "0": "Willekeurig",
+      "1": "Teamspawns"
+    }
+  },
+  "gmdm_respawn_delay": {
+    "name": "Respawnvertraging",
+    "options": {
+      "0": "0,5 s",
+      "1": "1,5 s",
+      "2": "3 s",
+      "3": "5 s"
+    }
+  },
+  "gmdm_protect": {
+    "name": "Spawnbescherming",
+    "options": {
+      "0": "Uit",
+      "1": "2 s",
+      "2": "4 s"
+    }
+  },
+  "gmdm_guns": {
+    "name": "Wapenmenu",
+    "options": {
+      "0": "Alles",
+      "1": "Geweren",
+      "2": "SMG's & shotguns",
+      "3": "Snipers",
+      "4": "Alleen pistolen"
+    }
+  },
+  "gmdm_grenade": {
+    "name": "Gratis granaat",
+    "options": {
+      "0": "Ja",
+      "1": "Nee"
+    }
+  },
+  "gg_dm": {
+    "name": "Respawn",
+    "options": {
+      "0": "Direct",
+      "1": "Volgende ronde"
+    }
+  },
+  "gg_dm_spawn_random": {
+    "name": "Spawnpunten",
+    "options": {
+      "0": "Willekeurig",
+      "1": "Teamspawns"
+    }
+  },
+  "gg_dm_spawn_delay": {
+    "name": "Respawnvertraging",
+    "options": {
+      "0": "0,5 s",
+      "1": "1,5 s",
+      "2": "3 s",
+      "3": "5 s"
+    }
+  },
+  "gg_dm_sp_time": {
+    "name": "Spawnbescherming",
+    "options": {
+      "0": "Uit",
+      "1": "2 s",
+      "2": "4 s"
+    }
+  },
+  "gm_gg_order": {
+    "name": "Wapenvolgorde",
+    "options": {
+      "0": "Klassiek",
+      "1": "Geen shotguns",
+      "2": "Kort spel",
+      "3": "Zware wapens eerst",
+      "4": "Pistolen & snipers"
+    }
+  },
+  "gg_warmup_timer_setting": {
+    "name": "Warmup",
+    "options": {
+      "0": "Uit",
+      "1": "30 s",
+      "2": "60 s"
+    }
+  },
+  "gg_ignore_bots": {
+    "name": "Bots kunnen winnen",
+    "options": {
+      "0": "Ja",
+      "1": "Nee"
+    }
+  },
+  "gg_kills_per_lvl": {
+    "name": "Kills per wapen",
+    "options": {
+      "0": "1",
+      "1": "2",
+      "2": "3",
+      "3": "5"
+    }
+  },
+  "gg_kills_botmod": {
+    "name": "Kills op bots tellen",
+    "options": {
+      "0": "Volledig",
+      "1": "Half"
+    }
+  },
+  "gg_turbo": {
+    "name": "Nieuw wapen",
+    "options": {
+      "0": "Meteen",
+      "1": "Volgende spawn"
+    }
+  },
+  "gg_knife_pro": {
+    "name": "Mes steelt een level",
+    "options": {
+      "0": "Ja",
+      "1": "Nee"
+    }
+  },
+  "gg_nade_glock": {
+    "name": "Pistool bij granaat",
+    "options": {
+      "0": "Ja",
+      "1": "Nee"
+    }
+  },
+  "zp_deathmatch": {
+    "name": "Respawn",
+    "options": {
+      "0": "Uit",
+      "1": "Als mens",
+      "2": "Als zombie",
+      "3": "Willekeurig",
+      "4": "Gebalanceerd"
+    }
+  },
+  "zp_spawn_delay": {
+    "name": "Respawnvertraging",
+    "options": {
+      "0": "2 s",
+      "1": "5 s",
+      "2": "10 s"
+    }
+  },
+  "zp_zombie_health_scale": {
+    "name": "Health van zombies",
+    "options": {
+      "0": "Half",
+      "1": "Normaal",
+      "2": "1,5x",
+      "3": "Dubbel"
+    }
+  },
+  "zp_zombie_speed_scale": {
+    "name": "Snelheid van zombies",
+    "options": {
+      "0": "Trager",
+      "1": "Normaal",
+      "2": "Sneller",
+      "3": "Veel sneller"
+    }
+  },
+  "zp_zombie_first_hp": {
+    "name": "Health eerste zombie",
+    "options": {
+      "0": "Normaal",
+      "1": "Dubbel",
+      "2": "Driedubbel"
+    }
+  },
+  "zp_human_speed": {
+    "name": "Snelheid van mensen",
+    "options": {
+      "0": "Wapensnelheid",
+      "1": "Normaal",
+      "2": "Snel"
+    }
+  },
+  "zp_nvg_give": {
+    "name": "Nachtzicht",
+    "options": {
+      "0": "Automatisch aan",
+      "1": "In inventaris",
+      "2": "Geen"
+    }
+  },
+  "zp_human_health": {
+    "name": "Health van mensen",
+    "options": {
+      "0": "100",
+      "1": "200",
+      "2": "500"
+    }
+  },
+  "gm_zp_specials": {
+    "name": "Speciale rondes",
+    "options": {
+      "0": "Vaak",
+      "1": "Soms",
+      "2": "Zelden"
+    }
+  },
+  "zp_nem_enabled": {
+    "name": "Nemesisrondes",
+    "options": {
+      "0": "Aan",
+      "1": "Uit"
+    }
+  },
+  "zp_surv_enabled": {
+    "name": "Survivorrondes",
+    "options": {
+      "0": "Aan",
+      "1": "Uit"
+    }
+  },
+  "gm_weapons": {
+    "name": "Wapens",
+    "options": {
+      "0": "Alle",
+      "1": "Messen",
+      "2": "Pistolen",
+      "3": "Deagle",
+      "4": "AWP",
+      "5": "Scout",
+      "6": "Granaten"
+    }
+  },
+  "sv_gravity": {
+    "name": "Zwaartekracht",
+    "options": {
+      "0": "Normaal",
+      "1": "Laag",
+      "2": "Lager",
+      "3": "Scoutz & Knivez"
+    }
+  },
+  "sv_airaccelerate": {
+    "name": "Sturen in de lucht",
+    "options": {
+      "0": "Normaal",
+      "1": "Surf / bhop"
+    }
+  },
+  "gm_infammo": {
+    "name": "Onbeperkte munitie",
+    "options": {
+      "0": "Uit",
+      "1": "Aan"
+    }
+  },
+  "gm_hsonly": {
+    "name": "Alleen headshots",
+    "options": {
+      "0": "Uit",
+      "1": "Aan"
+    }
+  },
+  "zp_lighting": {
+    "name": "Zombieduisternis",
+    "options": {
+      "0": "Pikdonker",
+      "1": "Heel donker",
+      "2": "Donker",
+      "3": "Schemerig",
+      "4": "Normaal licht"
+    }
+  },
+  "gm_autobhop": {
+    "name": "Automatisch bunnyhoppen",
+    "options": {
+      "0": "Uit",
+      "1": "Aan"
+    }
+  },
+  "gm_tracers": {
+    "name": "Kogelsporen",
+    "options": {
+      "0": "Uit",
+      "1": "Tracers",
+      "2": "Lasers"
+    }
+  },
+  "gm_dmgnumbers": {
+    "name": "Schadegetallen",
+    "options": {
+      "0": "Uit",
+      "1": "Aan"
+    }
+  },
+  "mp_infinite_grenades": {
+    "name": "Oneindig granaten",
+    "options": {
+      "0": "Uit",
+      "1": "Aan"
+    }
+  },
+  "gm_impacts": {
+    "name": "Kogelinslagen tonen",
+    "options": {
+      "0": "Uit",
+      "1": "Aan"
+    }
+  },
+  "gm_nadetrail": {
+    "name": "Granaatsporen",
+    "options": {
+      "0": "Uit",
+      "1": "Aan"
+    }
+  },
+  "gm_autorespawn": {
+    "name": "Mij direct respawnen",
+    "options": {
+      "0": "Uit",
+      "1": "Aan"
+    }
+  },
+  "gm_infmoney": {
+    "name": "Onbeperkt geld",
+    "options": {
+      "0": "Uit",
+      "1": "Aan"
+    }
+  }
+}
