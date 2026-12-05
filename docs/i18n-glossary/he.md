@@ -488,3 +488,79 @@ Scoutz & Knivez. Translated: קלאסי, כולם נגד כולם (Free for all)
 (Knife Arena), אקדחים בלבד (Pistols Only), דיגל בלבד, AWP בלבד, מלחמת רימונים, כיף (Fun),
 מרוצים (Racing), עמידה אחרונה (Last Stand), מחבואים (Hide and Seek), זוגות (Duos), סקוואדים
 (Squads), (קבוצות) / (סולו) for (Teams) / (Solo).
+
+## More settled terms (from the full translation)
+
+- Stock help phrases = as glossary; "Pick one: a, b." = "אחד מאלה: a, b."; "and N more" = "ועוד N"; "A number from X to Y." = "מספר בין X ל־Y."
+- "X: a player/an entity (a thing in the map)/a position or direction (X, Y, Z)" = "X: שחקן / אנטיטי (משהו במפה) / מיקום או כיוון (X, Y, Z)"
+- "X prints what it gives to the server console." = 'הנוד "X" מדפיס לקונסולת השרת את מה שהוא מוציא.'
+- "When a round starts / a player spawns, X runs." = 'כשסיבוב מתחיל / כששחקן עושה ספאון, הנוד "X" רץ.'
+- handle (entity handle) = הפניה (an Objective Marker handle = מסוג "סמן יעד")
+- Casting = המרה (Cast); As Player / As Creature = כשחקן / כיצור
+- Holds (array type setting) = מכיל; "the type set in Holds" = 'מהסוג שנבחר ב"מכיל"'
+- For Each (array) = לכל איבר; Arrays > For Each = "מערכים > לכל איבר"
+- Item (array) = איבר; Item (game item, loot, shop) = פריט
+- Map (collection) nodes = Map Add הוספה ל־Map, Map Find חיפוש ב־Map, Map Keys מפתחות Map...
+- Switch on Number / Text / Enum = Switch לפי מספר / טקסט / Enum
+- Then 0 / Out 0 (Sequence / Multi Gate pins) = אחר כך 0 / פלט 0
+- Completed / Loop Body / Exit (Do N) = הושלם / גוף הלולאה / יציאה
+- Is Valid / If Valid = תקין? / אם תקין (pins: תקין, לא תקין)
+- Get Transform / Get Entity Transform = קריאת טרנספורמציה / קריאת טרנספורמציית אנטיטי; Transform = טרנספורמציה
+- Spawn X (node titles) = יצירת X (Spawn Prop = יצירת אובייקט; prop = אובייקט)
+- At entity / At position / Local offset / Rotation offset = באנטיטי / במיקום / היסט מקומי / היסט סיבוב
+- Spawned / Failed / Moved / Failure reason = נוצר / נכשל / הוזז / סיבת כישלון
+- If the spot is blocked = אם המקום חסום (choices: תמיד ליצור, להתעלם מהתנגשויות; לנסות מקום קרוב...)
+- Velocity = וקטור מהירות; Scale = קנה מידה; Falloff = דעיכה; Normal (surface) = נורמל
+- Trigger Volume = אזור טריגר; Begin / End Overlap = תחילת חפיפה / סוף חפיפה
+- Volume (sound) = עוצמה; Pitch (sound) = גובה צליל; Pitch/Yaw (angle) = Pitch / Yaw
+- On Tick = בכל טיק (note: studio.json limits.tick_rate keeps "On Tick" in English; align one way)
+- Cooldown = קולדאון; Ability = יכולת; Is Ready = מוכן?
+- Personality influence = השפעת אישיות; Bots: X = "בוטים: X"; Bot Go To = "בוט: ללכת אל"; Creature Go To = "יצור: ללכת אל"
+- Creature State = סטטוס היצור (not "מצב", which is a game mode)
+- Perk names: קשוח, ידיים מהירות, דאבל טאפ, החייאה מהירה, רגליים קלות
+- Knocked Down On = הפעלת הפלות; Knock Down = הפלה; Get Up = הקמה; Make Downed = הפיכה למופל
+- Supply drop = הצנחת אספקה; Spawner = ספאונר; Pickup = פריט לאיסוף; Interactable = אובייקט אינטראקטיבי
+- Meeting (Among-Us style) = אסיפה; Ejected = מודח
+- Say and Choose = אמירה ובחירה; Walked away / Timed out / Picked = התרחקות / נגמר הזמן / בחירה
+- Timeline pins: Play / Play from Start / Reverse / Update / Finished = ניגון / ניגון מההתחלה / לאחור / עדכון / הסתיים
+- Curves: Linear, Constant, Custom = ליניארי, קבוע, מותאם; Ease In/Out kept English
+- Radio lines and soundtrack track names stay English; "Radio: X" = "רדיו: X"; "Announcer: X" = "קריין: X"
+- Print String = הדפסת טקסט; Format Text = עיצוב טקסט; Append = שרשור; Lerp kept; Alpha = אלפא
+- Retriggerable Delay = השהיה מתחדשת; Set Timer by Function / Event = טיימר לפי פונקציה / אירוע
+- Kill Feed Line = שורה בפיד ההריגות; Match HUD = HUD של המשחק
+- Tracer = נותב; Gibs = התנפצות לחלקים; Decal = דקאל; Dynamic Light = תאורה דינמית
+- Fire Rate = קצב אש; Recoil = רתע; Infinite Ammo = תחמושת אינסופית
+- Admin flags (has_flag choices): חסינות (a), סלוט שמור (b), קיק (c)...; Custom level A = רמה מותאמת A
+- Bot people (tool) = טיפוסי בוטים
+- Map doctor = רופא מפות
+- Map simulator = סימולטור מפות
+- Textures & models = טקסטורות ומודלים
+- scope (variable, Studio) = טווח
+- Get / Set (node, in running text) = "קריאה" / "הגדרה"; nodeName.get "קריאת {{name}}", set "הגדרת {{name}}"
+- Make / Break (struct) = יצירה / פירוק; Set Field = הגדרת שדה; Find Marker = חיפוש סמן
+- Set Timer by Event = הגדרת טיימר לפי אירוע; Call {{name}} = קריאה ל־{{name}}
+- Switch on X = סוויץ' לפי X
+- Get Row / Get Cell / For Each Row = קריאת שורה / קריאת תא / לכל שורה
+- Do N / Print String = N פעמים / הדפסת טקסט
+- stand-in (creature) = מחליף
+- enraged / enrage = בזעם / זעם; tier = דרגה; mix (wave) = תמהיל
+- lettering (spray) = כיתוב; font = גופן
+- attachment (model) = נקודת חיבור; bone = עצם
+- drop (nav, one-way) = נפילה; one way = חד־כיווני; reach check = בדיקת הגעה; hiding spot = מקום מסתור
+- duck/crouch (hint) = כריעה
+- examples: King of the Hill = מלך הגבעה, One in the Chamber = כדור אחד בקנה, Juggernaut = ג'אגרנוט, The Quest Giver = נותן המשימה (Infection, Gun Game Lite, Rifle Reward kept)
+- Map doctor = רופא המפות
+- mirror (FastDL) = מראה (mirror)
+- listen address = כתובת האזנה
+- start options = אפשרויות הפעלה
+- install record = רשומת ההתקנה
+- hidden server = שרת מוסתר (as glossary); test/sim server copy = עותק מוסתר
+- (un)claim a server = לקיחת בעלות / ביטול בעלות; "Claimed" badge = בבעלותך
+- application (moderator) = בקשה; applicant = מבקש
+- swear-filter example word: מניאק / מניאקים (for fuck / fucking)
+- Warden (Jailbreak) = הסוהר הראשי; freeday/KOS/freekill kept as Freeday / KOS / פריקילים
+- "You, the host" role sentences: המארח (3rd person) or "אותך"; "You get the perks too" = ההטבות גם לך
+- "Are you sure?" second confirm = "רגע לפני: … להמשיך?" (avoids gendered בטוח/ה)
+- Gods (bot style, per lead) = אלי המשחק
+- Wipe = מחיקה (busy: מחיקה…)
+- bot-minute = דקת בוט / דקות בוט
