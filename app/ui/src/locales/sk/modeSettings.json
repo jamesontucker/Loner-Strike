@@ -392,6 +392,48 @@
       "3": "Vždy"
     }
   },
+  "gm_botlang": {
+    "name": "Jazyk botov",
+    "options": {
+      "0": "Ako aplikácia",
+      "1": "Angličtina",
+      "2": "Deutsch",
+      "3": "Español",
+      "4": "Latviešu",
+      "5": "Polski",
+      "6": "Português (BR)",
+      "7": "Русский",
+      "8": "Türkçe",
+      "9": "Українська",
+      "10": "中文"
+    }
+  },
+  "gm_botlang_mix": {
+    "name": "Boti odinakiaľ",
+    "options": {
+      "0": "Žiadni",
+      "1": "Pár",
+      "2": "Niekoľko",
+      "3": "Veľa",
+      "4": "Polovica"
+    }
+  },
+  "gm_botlang_other": {
+    "name": "Ich jazyk",
+    "options": {
+      "0": "Angličtina",
+      "1": "Akýkoľvek",
+      "2": "Deutsch",
+      "3": "Español",
+      "4": "Latviešu",
+      "5": "Polski",
+      "6": "Português (BR)",
+      "7": "Русский",
+      "8": "Türkçe",
+      "9": "Українська",
+      "10": "中文"
+    }
+  },
   "gm_clans": {
     "name": "Klany držia spolu",
     "options": {

@@ -392,6 +392,48 @@
       "3": "Mindig"
     }
   },
+  "gm_botlang": {
+    "name": "Botok nyelve",
+    "options": {
+      "0": "Ahogy az app",
+      "1": "Angol",
+      "2": "Deutsch",
+      "3": "Español",
+      "4": "Latviešu",
+      "5": "Polski",
+      "6": "Português (BR)",
+      "7": "Русский",
+      "8": "Türkçe",
+      "9": "Українська",
+      "10": "中文"
+    }
+  },
+  "gm_botlang_mix": {
+    "name": "Máshonnan jött botok",
+    "options": {
+      "0": "Nincs",
+      "1": "Pár",
+      "2": "Néhány",
+      "3": "Sok",
+      "4": "Fele"
+    }
+  },
+  "gm_botlang_other": {
+    "name": "Az ő nyelvük",
+    "options": {
+      "0": "Angol",
+      "1": "Bármelyik",
+      "2": "Deutsch",
+      "3": "Español",
+      "4": "Latviešu",
+      "5": "Polski",
+      "6": "Português (BR)",
+      "7": "Русский",
+      "8": "Türkçe",
+      "9": "Українська",
+      "10": "中文"
+    }
+  },
   "gm_clans": {
     "name": "Klánok együtt maradnak",
     "options": {

@@ -392,6 +392,48 @@
       "3": "Sempre"
     }
   },
+  "gm_botlang": {
+    "name": "Lingua dei bot",
+    "options": {
+      "0": "Come l'app",
+      "1": "Inglese",
+      "2": "Deutsch",
+      "3": "Español",
+      "4": "Latviešu",
+      "5": "Polski",
+      "6": "Português (BR)",
+      "7": "Русский",
+      "8": "Türkçe",
+      "9": "Українська",
+      "10": "中文"
+    }
+  },
+  "gm_botlang_mix": {
+    "name": "Bot da fuori",
+    "options": {
+      "0": "Nessuno",
+      "1": "Pochi",
+      "2": "Alcuni",
+      "3": "Molti",
+      "4": "Metà"
+    }
+  },
+  "gm_botlang_other": {
+    "name": "La loro lingua",
+    "options": {
+      "0": "Inglese",
+      "1": "Qualsiasi",
+      "2": "Deutsch",
+      "3": "Español",
+      "4": "Latviešu",
+      "5": "Polski",
+      "6": "Português (BR)",
+      "7": "Русский",
+      "8": "Türkçe",
+      "9": "Українська",
+      "10": "中文"
+    }
+  },
   "gm_clans": {
     "name": "I clan restano uniti",
     "options": {

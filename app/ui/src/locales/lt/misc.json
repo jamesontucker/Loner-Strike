@@ -248,7 +248,9 @@
       "models": "Į serverį atsisiunčiami modeliai… {{pct}} % iš {{size}}",
       "start": "Serveryje paleidžiamas balsas…",
       "off": "Balsas šalinamas iš serverio…"
-    }
+    },
+    "outdated": "Balsas šiame serveryje vis dar naudoja anksčiau pasirinktą kalbą arba kalbos modelį.",
+    "update": "Atnaujinti serverį"
   },
   "playVoice": {
     "use": "Kalbėtis su botais",
@@ -290,6 +292,21 @@
     "askFirstPtt": "„Spausk ir kalbėk“ įrašo klavišo priskyrimą į tavo userconfig.cfg.",
     "askInstall": "Pirmiausia reikia kalbos modelių ({{size}}), įdiegiamų vieną kartą šiam kompiuteriui ir bendrų su tavo serverių balsu.",
     "turnOn": "Įjungti"
+  },
+  "voiceChoice": {
+    "language": "Kalba, kuria kalbi",
+    "languageInfo": "Balso komandos supranta šią kalbą. „Automatiškai“ seka programos kalbą. Ji nustatyta, o ne spėjama kiekvienai eilutei, nes spėjimas iš kelių žodžių dažnai klaidingas. Vienas pasirinkimas tavo žaidimams ir serveriams šiame kompiuteryje; Linux serveris jį gauna, kai jame nustatomas balsas.",
+    "auto": "Automatiškai ({{name}})",
+    "asSaid": "Šia kalba pasakytos eilutės botams perduodamos taip, kaip jas pasakai.",
+    "model": "Kalbos modelis",
+    "base": "Base",
+    "small": "Small",
+    "baseInfo": "Greitas: daugumoje kompiuterių trumpą eilutę išgirsta gerokai greičiau nei per sekundę, ir atsisiųsti reikia mažiau. Tinkamas pasirinkimas daugumai žaidėjų.",
+    "smallInfo": "Tikslesnis, ypač kai fone girdėti žaidimo triukšmas, ir kalbose, kuriose Base dažnai klysta, bet maždaug tris kartus lėtesnis ir atsisiųsti reikia daugiau. Galingiems kompiuteriams.",
+    "smallSlow": "Šiame kompiuteryje Small kiekvienai eilutei išgirsti gali užtrukti kelias sekundes. Base greitesnis.",
+    "recommended": "Rekomenduojama šiam kompiuteriui",
+    "downloaded": "Atsisiųsta",
+    "notDownloaded": "Atsisiunčiama pasirinkus"
   },
   "files": {
     "parts_one": "{{count}} dalis",

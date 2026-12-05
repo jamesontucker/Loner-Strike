@@ -248,7 +248,9 @@
       "models": "Sťahovanie modelov na server… {{pct}} % z {{size}}",
       "start": "Spúšťanie hlasu na serveri…",
       "off": "Odstraňovanie hlasu zo servera…"
-    }
+    },
+    "outdated": "Hlas na tomto serveri ešte používa jazyk alebo model reči vybraný predtým.",
+    "update": "Aktualizovať server"
   },
   "playVoice": {
     "use": "Hovoriť s botmi",
@@ -290,6 +292,21 @@
     "askFirstPtt": "„Stlač a hovor“ pridá bind klávesu do tvojho userconfig.cfg.",
     "askInstall": "Najprv potrebuje modely reči ({{size}}), nainštalované raz pre tento počítač a zdieľané s hlasom tvojich serverov.",
     "turnOn": "Zapnúť"
+  },
+  "voiceChoice": {
+    "language": "Jazyk, ktorým hovoríš",
+    "languageInfo": "Hlasové príkazy rozumejú tomuto jazyku. „Automaticky“ sa riadi jazykom aplikácie. Je pevne nastavený, nehádá sa pri každom riadku, pretože odhad z pár slov často nesedí. Jedna voľba pre tvoje hry aj servery na tomto počítači; linuxový server ju dostane, keď sa na ňom nastaví hlas.",
+    "auto": "Automaticky ({{name}})",
+    "asSaid": "Riadky v tomto jazyku idú botom tak, ako ich povieš.",
+    "model": "Model reči",
+    "base": "Base",
+    "small": "Small",
+    "baseInfo": "Rýchly: krátky riadok na väčšine počítačov zachytí za oveľa menej ako sekundu a sťahuje sa menej. Správna voľba pre väčšinu hráčov.",
+    "smallInfo": "Presnejší, hlavne s hlukom hry v pozadí a v jazykoch, v ktorých sa Base často mýli, ale asi trikrát pomalší a sťahuje sa viac. Pre silné počítače.",
+    "smallSlow": "Na tomto počítači môže Small potrebovať na každý riadok pár sekúnd. Base je rýchlejší.",
+    "recommended": "Odporúčané pre toto PC",
+    "downloaded": "Stiahnuté",
+    "notDownloaded": "Stiahne sa po výbere"
   },
   "files": {
     "parts_one": "{{count}} časť",

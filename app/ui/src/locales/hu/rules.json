@@ -80,7 +80,10 @@
     "gm_modevote": "A játékosok beírják a chatbe: rtv vagy rtm, hogy másik módra szavazzanak. Ha átmegy, kiválasztják a módot, aztán egy pályát hozzá.",
     "gm_modevote_every": "Néhány pályánként a mód a pálya vége felé megváltozik: szavazással vagy a rotáció szerint, ahogy lent beállítod.",
     "gm_moderotate": "„A játékosok szavaznak” esetén egy szavazás választja ki a módot, aztán egy pályát hozzá (ehhez be kell kapcsolni a módszavazást). „Következő a listán” vagy „Véletlen a listáról” esetén a mód magától változik, akkor is, ha senki nincs fent, a szavazásban lévő módok egyikére, egy hozzá illő pályával. A rock the vote emellett is működik.",
-    "sh_maxbinds": "Hány olyan hőst választhat minden játékos, amelynek a képességét billentyűvel kell indítani. A többi hőse magától működik."
+    "sh_maxbinds": "Hány olyan hőst választhat minden játékos, amelynek a képességét billentyűvel kell indítani. A többi hőse magától működik.",
+    "gm_botlang": "Amit a botok a chatben írnak és értenek. Az „Ahogy az app” az app nyelvét követi (a dedikált szerver a sajátját használja). A bot azon a nyelven válaszol, amin írsz, ha beszéli, különben a sajátján, néha tört angolsággal.",
+    "gm_botlang_mix": "A botok egy része máshonnan jön, mint egy igazi vegyes pub szerveren: a saját nyelvükön chatelnek, és néhányan elboldogulnak angolul.",
+    "gm_botlang_other": "Milyen nyelven beszélnek a máshonnan jött botok. A „Bármelyik” keveri a nyelveket, nagyjából a felük angolul beszél."
   },
   "thisMode": "ez a mód",
   "savedFor": "Mentve ehhez: {{mode}}.",

@@ -80,7 +80,10 @@
     "gm_modevote": "Hráči napíšu do chatu rtv alebo rtm a hlasujú o inom režime. Ak hlasovanie prejde, vyberú režim a potom k nemu mapu.",
     "gm_modevote_every": "Každých pár máp sa režim zmení ku koncu mapy: hlasovaním alebo rotáciou, podľa nastavenia nižšie.",
     "gm_moderotate": "Pri „Hráči hlasujú“ hlasovanie vyberie režim a potom k nemu mapu (treba zapnuté hlasovanie o režime). Pri „Ďalší v zozname“ alebo „Náhodný zo zoznamu“ sa režim mení sám, aj keď nikto nehrá, na jeden z režimov v hlasovaní s mapou, ktorá mu sedí. Rock the vote funguje aj tak.",
-    "sh_maxbinds": "Koľko hrdinov so schopnosťou na kláves si môže každý hráč vybrať. Ostatní jeho hrdinovia fungujú sami."
+    "sh_maxbinds": "Koľko hrdinov so schopnosťou na kláves si môže každý hráč vybrať. Ostatní jeho hrdinovia fungujú sami.",
+    "gm_botlang": "Čo boti píšu do chatu a čomu v ňom rozumejú. „Ako aplikácia“ sa riadi jazykom nastaveným v aplikácii (dedikovaný server používa svoj). Bot ti odpovie v jazyku, ktorým píšeš, ak ho ovláda, inak vo svojom, občas lámanou angličtinou.",
+    "gm_botlang_mix": "Časť botov odinakiaľ, ako na skutočnom zmiešanom pub serveri: v chate píšu svojím jazykom a niektorí sa dohovoria po anglicky.",
+    "gm_botlang_other": "Akým jazykom hovoria boti odinakiaľ. „Akýkoľvek“ mieša jazyky, asi polovica z nich po anglicky."
   },
   "thisMode": "tento režim",
   "savedFor": "Uložené pre režim {{mode}}.",

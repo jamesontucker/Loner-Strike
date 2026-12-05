@@ -1804,6 +1804,7 @@
     "stillSettingUp": "La voix est encore en cours d'installation sur le serveur. Attends que ce soit terminé.",
     "theVoiceProgramDidntArrive": "Le programme vocal n'est pas arrivé entier sur le serveur ({{details}}). Réessaie.",
     "turnOffFailed": "Impossible de désactiver la voix sur le serveur ({{reason}}). Réessaie ; si ça échoue encore, vérifie le panneau « Sécurité et état » du serveur.",
+    "unknownLanguage": "Les commandes vocales ne connaissent pas cette langue.",
     "voiceDidntStartTryTurning": "La voix n'a pas démarré ({{reason}}). Essaie de la désactiver puis réactiver, ou de la retirer et la réinstaller.",
     "voiceOnALinuxServer": "Sur un serveur Linux, la voix s'installe depuis sa page."
   },

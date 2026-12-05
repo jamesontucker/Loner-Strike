@@ -246,7 +246,9 @@
       "models": "Download dei modelli sul server… {{pct}}% di {{size}}",
       "start": "Avvio della voce sul server…",
       "off": "Rimozione della voce dal server…"
-    }
+    },
+    "outdated": "La voce su questo server usa ancora la lingua o il modello vocale scelti prima.",
+    "update": "Aggiorna il server"
   },
   "playVoice": {
     "use": "Parla con i bot",
@@ -288,6 +290,21 @@
     "askFirstPtt": "«Premi per parlare» aggiunge un bind nel tuo userconfig.cfg.",
     "askInstall": "Prima servono i modelli vocali ({{size}}), installati una volta per questo computer e condivisi con la voce dei tuoi server.",
     "turnOn": "Attiva"
+  },
+  "voiceChoice": {
+    "language": "Lingua in cui parli",
+    "languageInfo": "I comandi vocali capiscono questa lingua. «Automatica» segue la lingua dell'app. È fissata, non indovinata a ogni frase, perché indovinarla da poche parole spesso sbaglia. Una sola scelta per le tue partite e i tuoi server su questo computer; un server Linux la riceve quando ci configuri la voce.",
+    "auto": "Automatica ({{name}})",
+    "asSaid": "Le frasi in questa lingua arrivano ai bot così come le dici.",
+    "model": "Modello vocale",
+    "base": "Base",
+    "small": "Small",
+    "baseInfo": "Veloce: sente una frase breve in molto meno di un secondo sulla maggior parte dei computer, e il download è più piccolo. La scelta giusta per la maggior parte dei giocatori.",
+    "smallInfo": "Più preciso, soprattutto con il rumore del gioco in sottofondo e nelle lingue che Base sbaglia spesso, ma circa tre volte più lento e con un download più grande. Per computer potenti.",
+    "smallSlow": "Su questo computer Small potrebbe metterci qualche secondo a sentire ogni frase. Base è più veloce.",
+    "recommended": "Consigliato per questo PC",
+    "downloaded": "Scaricato",
+    "notDownloaded": "Si scarica quando lo scegli"
   },
   "files": {
     "parts_one": "{{count}} parte",

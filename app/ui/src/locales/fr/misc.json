@@ -246,7 +246,9 @@
       "models": "Téléchargement des modèles sur le serveur… {{pct}} % de {{size}}",
       "start": "Démarrage de la voix sur le serveur…",
       "off": "Retrait de la voix du serveur…"
-    }
+    },
+    "outdated": "Sur ce serveur, la voix utilise encore la langue ou le modèle de parole choisis avant.",
+    "update": "Mettre à jour le serveur"
   },
   "playVoice": {
     "use": "Parler aux bots",
@@ -288,6 +290,21 @@
     "askFirstPtt": "« Appuyer pour parler » ajoute un bind de touche dans ton userconfig.cfg.",
     "askInstall": "Il faut d'abord les modèles de parole ({{size}}), installés une seule fois pour cet ordinateur et partagés avec la voix de tes serveurs.",
     "turnOn": "Activer"
+  },
+  "voiceChoice": {
+    "language": "Langue que tu parles",
+    "languageInfo": "Les commandes vocales comprennent cette langue. « Automatique » suit la langue de l'app. Elle est fixée, pas devinée à chaque phrase, car deviner à partir de quelques mots se trompe souvent. Un seul choix pour tes propres parties et tes serveurs sur cet ordinateur ; un serveur Linux la reçoit quand la voix y est installée.",
+    "auto": "Automatique ({{name}})",
+    "asSaid": "Les phrases dans cette langue partent aux bots telles que tu les dis.",
+    "model": "Modèle de parole",
+    "base": "Base",
+    "small": "Small",
+    "baseInfo": "Rapide : entend une phrase courte en bien moins d'une seconde sur la plupart des ordinateurs, et le téléchargement est plus léger. Le bon choix pour la plupart des joueurs.",
+    "smallInfo": "Plus précis, surtout avec le bruit du jeu en fond et dans les langues où Base se trompe souvent, mais environ trois fois plus lent et un téléchargement plus gros. Pour les ordinateurs puissants.",
+    "smallSlow": "Sur cet ordinateur, Small peut mettre quelques secondes à entendre chaque phrase. Base est plus rapide.",
+    "recommended": "Recommandé pour ce PC",
+    "downloaded": "Téléchargé",
+    "notDownloaded": "Se télécharge une fois choisi"
   },
   "files": {
     "parts_one": "{{count}} partie",

@@ -392,6 +392,48 @@
       "3": "Toujours"
     }
   },
+  "gm_botlang": {
+    "name": "Langue des bots",
+    "options": {
+      "0": "Comme l'app",
+      "1": "Anglais",
+      "2": "Deutsch",
+      "3": "Español",
+      "4": "Latviešu",
+      "5": "Polski",
+      "6": "Português (BR)",
+      "7": "Русский",
+      "8": "Türkçe",
+      "9": "Українська",
+      "10": "中文"
+    }
+  },
+  "gm_botlang_mix": {
+    "name": "Bots d'ailleurs",
+    "options": {
+      "0": "Aucun",
+      "1": "Quelques-uns",
+      "2": "Certains",
+      "3": "Beaucoup",
+      "4": "La moitié"
+    }
+  },
+  "gm_botlang_other": {
+    "name": "Leur langue",
+    "options": {
+      "0": "Anglais",
+      "1": "Toutes",
+      "2": "Deutsch",
+      "3": "Español",
+      "4": "Latviešu",
+      "5": "Polski",
+      "6": "Português (BR)",
+      "7": "Русский",
+      "8": "Türkçe",
+      "9": "Українська",
+      "10": "中文"
+    }
+  },
   "gm_clans": {
     "name": "Les clans restent groupés",
     "options": {

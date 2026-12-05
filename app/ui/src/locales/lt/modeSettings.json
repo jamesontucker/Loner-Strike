@@ -392,6 +392,48 @@
       "3": "Visada"
     }
   },
+  "gm_botlang": {
+    "name": "Botų kalba",
+    "options": {
+      "0": "Kaip programoje",
+      "1": "Anglų",
+      "2": "Deutsch",
+      "3": "Español",
+      "4": "Latviešu",
+      "5": "Polski",
+      "6": "Português (BR)",
+      "7": "Русский",
+      "8": "Türkçe",
+      "9": "Українська",
+      "10": "中文"
+    }
+  },
+  "gm_botlang_mix": {
+    "name": "Botai iš kitur",
+    "options": {
+      "0": "Nėra",
+      "1": "Keli",
+      "2": "Nemažai",
+      "3": "Daug",
+      "4": "Pusė"
+    }
+  },
+  "gm_botlang_other": {
+    "name": "Jų kalba",
+    "options": {
+      "0": "Anglų",
+      "1": "Bet kokia",
+      "2": "Deutsch",
+      "3": "Español",
+      "4": "Latviešu",
+      "5": "Polski",
+      "6": "Português (BR)",
+      "7": "Русский",
+      "8": "Türkçe",
+      "9": "Українська",
+      "10": "中文"
+    }
+  },
   "gm_clans": {
     "name": "Klanai laikosi kartu",
     "options": {
