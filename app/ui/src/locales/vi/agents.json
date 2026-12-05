@@ -1,0 +1,62 @@
+{
+  "aiAgents": "AI agent",
+  "changeFailed": "Không đổi được cài đặt đó.",
+  "changes": {
+    "ask": "Cho AI agent thay đổi mọi thứ? Khi đó chúng có thể sửa map và nav trong công cụ, và bật, dừng, thay đổi server của bạn. Bạn sẽ được hỏi ở đây trước bất cứ việc gì ghi đè file hoặc làm gián đoạn người đang chơi.",
+    "label": "Cho phép AI agent thay đổi",
+    "note": "Sửa map và nav, bật và dừng server. Bạn sẽ được hỏi trước bất cứ việc gì ghi đè file hoặc làm gián đoạn người đang chơi.",
+    "title": "Cho phép thay đổi"
+  },
+  "clear": "Xóa",
+  "clearing": "Đang xóa…",
+  "connect": {
+    "note": "Tắt cho đến khi bạn bật. Agent chỉ xem được cho đến khi bạn cho phép thay đổi.",
+    "title": "Cho AI agent kết nối"
+  },
+  "copiedInto": "Đã sao chép. Dán vào {{where}}.",
+  "copiedTerminal": "Đã sao chép. Dán vào terminal.",
+  "copy": "Sao chép",
+  "copyFailed": "Không sao chép được. Hãy chọn đoạn chữ và sao chép thủ công.",
+  "didnTWork": "Không thành công",
+  "done": "Xong",
+  "intro": "Cho các coding agent như Claude Code dùng Công cụ (Beta) của Loner-Strike: đọc map, kiểm tra map cho bot, dựng trong Trình sửa map, sửa nav, chạy server của bạn. Chỉ chương trình trên máy tính này có token mới kết nối được.",
+  "limits": {
+    "secrets": "Mật khẩu, token và khóa không bao giờ được hiện cho agent.",
+    "text": "Agent làm được những gì bạn làm được trong app, theo cùng quy tắc của các trang. Bạn sẽ được hỏi ở đây trước bất cứ việc gì xóa, gỡ, kick hay ban, dừng server đang có người chơi, đóng game của bạn, hoặc công khai lên mạng. Những thứ sau chỉ bạn được làm:",
+    "title": "Những gì agent không làm được"
+  },
+  "loadFailed": "Không tải được cài đặt này.",
+  "log": {
+    "note": "Từ lúc Loner-Strike khởi động, mới nhất ở trên.",
+    "title": "Agent đã làm gì"
+  },
+  "making": "Đang tạo…",
+  "notAllowed": "Không được phép",
+  "nothingYet": "Chưa có gì.",
+  "saving": "Đang lưu cài đặt…",
+  "setup": {
+    "agent": "Agent của bạn",
+    "http": "Cho agent không khởi chạy được chương trình, hoặc nếu bạn thích HTTP. Địa chỉ và token có trong phần thiết lập: giữ cùng một token qua các lần khởi động lại ở bên dưới, hoặc sao chép lại sau mỗi lần khởi động lại.",
+    "movingPort": "Đang chuyển sang cổng mới…",
+    "note": "Thiết lập một lần. Cách thiết lập thông thường sẽ khởi chạy bridge của Loner-Strike, bridge tự tìm app, nên vẫn chạy sau khi khởi động lại.",
+    "port": "Cổng cho AI agent",
+    "portRange": "Chọn cổng từ 1024 đến 65535.",
+    "title": "Kết nối agent",
+    "httpInstead": "Kết nối qua HTTP bằng token"
+  },
+  "token": {
+    "keep": "Giữ cùng token qua các lần khởi động lại",
+    "keepNote": "Cho thiết lập HTTP. Tắt: mỗi lần Loner-Strike khởi động có token mới, nên token cũ tự hết hiệu lực.",
+    "made": "Đã tạo token mới.",
+    "makingLong": "Đang tạo token mới…",
+    "new": "Token mới",
+    "newAsk": "Tạo token mới? Thiết lập HTTP dùng token cũ sẽ ngừng chạy cho đến khi bạn sao chép lại thiết lập. Bridge stdio tự nhận token mới.",
+    "portLabel": "Cổng",
+    "tokenLabel": "Token:",
+    "hide": "Ẩn",
+    "show": "Hiện"
+  },
+  "turningOff": "Đang tắt AI agent…",
+  "turningOn": "Đang bật AI agent…",
+  "unreachable": "Không kết nối được với app."
+}
