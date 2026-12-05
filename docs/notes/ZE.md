@@ -1203,3 +1203,29 @@ Brain ls-ze2 `3ef7479`, `1ceb098`:
   still goes over the bridge (cost 48318), so that ladder-behind-a-breakable part probably isn't in the nav as a way.
   Next: check `*102` against the nav (a ladder behind a breakable, linked when the breakable is a gate).
 - Not done: nuke.
+
+## Round 48: the glacial regression found and fixed, merged
+
+- 75-minute glacial_dp arms (about 30 rounds each):
+  - Candidate `5199cae` all on: 4/29. Every new switch off: 12/29. Link cuts and ladder queue off: 5/37.
+  - What the switch-off arms had in common was the first switch ("multi_moaz_alaa"), pressed in most rounds with the
+    link cuts off and in few with them on. The clip check fired at the way out of the spawn, (-331 -184), a low gap a
+    standing body can't pass but a crouched one can. A line goes through, so it read as a clip, and the way out was
+    taken out for two minutes at a time. Behind it, the 12-second stuck rule fired at the same spot.
+  - Fix (ls-ze3 `617ed84`): the clip check leaves walkable slopes alone (a clip ramp over stairs) and low gaps a
+    crouched body gets through. At a low gap the human now crouches through it instead.
+- Results with the fix: ls-ze3 alone (v180) 11/25. The candidate (ls-24 `e5b5bcb` + ls-ze3, `92e8fa0`) 15/25.
+  Base `e5b5bcb`: 10/33 + 8/33 = 18/66 (27%).
+- Classic de_dust2, third pair: candidate 6 rounds, 44 kills, 0 stuck spells over 10 s; base 7 rounds, 42 kills, 0.
+  The stuck spells in the first two pairs were noise.
+- `bot_ls_tele_dropin` is now Zombie Escape only (it changed teleport links in Fun too).
+- Merged: origin/ls-24 `92e8fa0`. ls-allmodes (on `3ccfc9f`) conflicts with it in cs_bot_ls_ze.cpp (the clip check
+  changed under its refactor), so it needs a rebase before the combined glacial check.
+- Also in ls-ze3 since then, not merged: flat nav ladders get their func_ladder's height back at nav load
+  (`bot_ls_ze_ladder_mend`, `948fcba`). Mario's hidden ladder behind "ladder_mario_001" was flat in the nav (top at
+  its bottom). Mended, but the route to the far side still goes over the bridge (cost 48458).
+- blackmesa's heli: the ride is read right (starter: the button 'mhe' at (2806 2022), 40 s to go). In v177 a single
+  human reached it late (382 s into a 480 s round), boarded alone, then got off ("there, off") after a minute
+  without the start ever being pressed: one human near, nobody else coming, and the clock not yet short.
+  Next: a lone human at an escape ride with nobody else able to come presses it, and the "there" for a ride that
+  hasn't moved.
