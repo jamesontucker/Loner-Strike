@@ -82,6 +82,6 @@
     "theMachineIsAarch64": "Masin on aarch64",
     "itsAnArmMachineMake": "See on Arm-masin. Tee x86 (AMD või Intel) masin.",
     "setupStoppedPartWay": "Seadistus peatus poolel teel",
-    "tryAgainCarriesOnWhere": "„Proovi uuesti“ jätkab sealt, kus see peatus. „Puhasta ja ehita uuesti“ kustutab masinast serveri kausta ja alustab otsast."
+    "tryAgainCarriesOnWhere": "„Proovi uuesti“ jätkab sealt, kus see peatus. „Tühjenda ja ehita uuesti“ kustutab masinast serveri kausta ja alustab otsast."
   }
 }
