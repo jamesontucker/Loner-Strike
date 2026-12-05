@@ -193,7 +193,7 @@
     "wordCantStart": "Μια λέξη δεν μπορεί να ξεκινά με ;."
   },
   "connect": {
-    "routerDidntAnswerUpnp": "Ο router σου δεν απάντησε. Ίσως το UPnP είναι κλειστό στις ρυθμίσεις του: κάνε μόνος σου port forward ή χρησιμοποίησε εικονικό LAN.",
+    "routerDidntAnswerUpnp": "Ο router σου δεν απάντησε. Ίσως το UPnP είναι κλειστό στις ρυθμίσεις του: κάνε εσύ port forward ή χρησιμοποίησε εικονικό LAN.",
     "routerDidntSayInternet": "Ο router σου δεν είπε ποια είναι η διεύθυνσή του στο internet. Δοκίμασε το playit.gg.",
     "routerDidntSayInternetAddress": "Ο router σου δεν είπε ποια είναι η διεύθυνσή του στο internet.",
     "routerRefusedOpenPort": "Ο router σου αρνήθηκε να ανοίξει τη θύρα ({{reason}}). Κάνε forward το TCP {{port}} σε αυτόν τον υπολογιστή ή χρησιμοποίησε εικονικό LAN.",
