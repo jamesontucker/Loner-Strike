@@ -1794,11 +1794,13 @@
       "closeTheGame": "Sulge kõigepealt mäng: klippi salvestab demot esitav mäng.",
       "gameDidntStart": "Mäng ei käivitunud. Käivita see korra Steamist (võib tahta uuendust) ja proovi uuesti.",
       "gone": "Seda klippi enam pole.",
-      "noFfmpeg": "ffmpeg'i pole siin, seega klippe teha ei saa. Installi rakendus uuesti.",
       "noRoom": "Mängu draivil pole klipi piltide jaoks ruumi (see vajab mõneks ajaks umbes {{gb}} GB vaba ruumi).",
       "nothingRecorded": "Mäng sulgus klippi salvestamata. Vaata demot korra, et näha, kas see mängib, ja proovi uuesti.",
       "oneAtATime": "Üht klippi tehakse juba. Oota ära või peata see.",
-      "tookTooLong": "Mängul kulus demo esitamiseks liiga kaua, seega see suleti."
+      "tookTooLong": "Mängul kulus demo esitamiseks liiga kaua, seega see suleti.",
+      "ffmpegUnpack": "ffmpeg laaditi alla, kuid seda ei saanud lahti pakkida ({{reason}}). Proovi uuesti.",
+      "ffmpegWontRun": "ffmpeg laaditi alla, kuid see ei tööta selles arvutis, seega ei saa klippe teha.",
+      "noFfmpegHere": "Seda tüüpi arvutis ei saa klippe veel teha."
     }
   },
   "voice": {

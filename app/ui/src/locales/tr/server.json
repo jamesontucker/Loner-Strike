@@ -1722,11 +1722,13 @@
       "closeTheGame": "Önce oyunu kapat: klibi demoyu oynatan oyun kaydeder.",
       "gameDidntStart": "Oyun başlamadı. Steam'den bir kez başlat (güncelleme isteyebilir), sonra tekrar dene.",
       "gone": "O klip artık yok.",
-      "noFfmpeg": "ffmpeg burada yok, bu yüzden klip yapılamıyor. Uygulamayı yeniden kur.",
       "noRoom": "Oyunun diskinde klibin görüntüleri için yer yok (bir süre yaklaşık {{gb}} GB boş yer gerekir).",
       "nothingRecorded": "Oyun klibi kaydetmeden kapandı. Demonun oynadığını kontrol etmek için bir kez izle, sonra tekrar dene.",
       "oneAtATime": "Bir klip zaten yapılıyor. Bekle ya da durdur.",
-      "tookTooLong": "Oyun demoyu oynatmak için çok uzun sürdü, bu yüzden kapatıldı."
+      "tookTooLong": "Oyun demoyu oynatmak için çok uzun sürdü, bu yüzden kapatıldı.",
+      "ffmpegUnpack": "ffmpeg indirildi ama açılamadı ({{reason}}). Tekrar dene.",
+      "ffmpegWontRun": "ffmpeg indirildi ama bu bilgisayarda çalışmıyor, bu yüzden klip yapılamaz.",
+      "noFfmpegHere": "Bu tür bir bilgisayarda henüz klip yapılamıyor."
     }
   },
   "voice": {

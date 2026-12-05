@@ -99,5 +99,8 @@
   "clipStopping": "Menghentikan…",
   "clipSaved": "{{file}} disimpan ({{size}} MB)",
   "clipTooBig": "Melebihi 10 MB Discord: pilih bahagian yang lebih pendek.",
-  "clipNoFfmpeg": "Klip memerlukan ffmpeg, yang tiada di sini. Pasang semula aplikasi."
+  "clipDownloading": "Memuat turun ffmpeg… {{got}} daripada {{total}} MB",
+  "clipFirstTime": "Klip pertama memuat turun ffmpeg sekali (kira-kira 30 MB).",
+  "clipRetry": "Cuba lagi",
+  "clipUsingInstalled": "Menggunakan ffmpeg yang sudah anda pasang."
 }

@@ -9,6 +9,7 @@ import { clipStatus, makeClip, revealClip, stopClip, type ClipStatus, type Demo 
 import { fmtNumber, serverText, tr, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "demos");
 
+const mb = (n: number) => fmtNumber(n / 1e6, { maximumFractionDigits: 0 });
 const mmss = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 /** "1:23" or "83" to seconds; null when it isn't a time */
 const seconds = (t: string): number | null => {
@@ -57,13 +58,14 @@ export function ClipBox({ demo, gameOpen, folder }: { demo: Demo; gameOpen: bool
     if (r.error) toast(serverText(r), true);
   };
 
-  if (st.data && !st.data.ffmpeg) return <p className="muted small-note">{tx("clipNoFfmpeg")}</p>;
   const phase = job?.phase;
   const doing = active && mine;
   const status =
     phase === "recording" && job
       ? tx("clipRecording", { n: job.frames, of: job.expected })
-      : phase === "seeking"
+      : phase === "downloading" && job
+        ? tx("clipDownloading", { got: mb(job.got), total: mb(job.total) })
+        : phase === "seeking"
         ? tx("clipSeeking")
         : phase === "encoding"
           ? tx("clipEncoding")
@@ -79,7 +81,7 @@ export function ClipBox({ demo, gameOpen, folder }: { demo: Demo; gameOpen: bool
             <span className="spinner" aria-hidden="true" />
             {status}
           </span>
-          <span className="muted small-note">{tx("clipGameWindow")}</span>
+          <span className="muted small-note">{tx(phase === "downloading" ? "clipFirstTime" : "clipGameWindow")}</span>
           <BusyButton className="btn small" busy={busy === "stop"} label={tx("clipStop")} busyLabel={tx("clipStopping")} onClick={stop} />
         </div>
       ) : (
@@ -99,7 +101,7 @@ export function ClipBox({ demo, gameOpen, folder }: { demo: Demo; gameOpen: bool
           )}
           {problem && <span className="dm-bad small-note">{problem}</span>}
           <Segmented label={tx("clipFormat")} values="mp4 gif" labels="MP4|GIF" current={format} onPick={(v) => setFormat(v as typeof format)} />
-          <BusyButton className="btn" busy={busy === "start"} disabled={active || gameOpen || !!problem || !!demo.problem || !demo.playable || len < 1} label={tx("clipMake")} busyLabel={tx("clipStartingBtn")} title={gameOpen ? tx("clipCloseGame") : undefined} onClick={go} />
+          <BusyButton className="btn" busy={busy === "start"} disabled={active || gameOpen || !!problem || !!demo.problem || !demo.playable || len < 1} label={mine && phase === "failed" ? tx("clipRetry") : tx("clipMake")} busyLabel={tx("clipStartingBtn")} title={gameOpen ? tx("clipCloseGame") : undefined} onClick={go} />
           {mine && phase === "done" && job?.file && (
             <span className="dm-clip-done" role="status">
               <span>{tx("clipSaved", { file: job.file, size: sizeMb })}</span>
@@ -108,6 +110,7 @@ export function ClipBox({ demo, gameOpen, folder }: { demo: Demo; gameOpen: bool
             </span>
           )}
           {mine && phase === "failed" && job?.error && <span className="dm-bad small-note">{job.error}</span>}
+          {st.data && !(mine && phase === "failed") && (st.data.ffmpeg === "installed" ? <span className="muted small-note">{tx("clipUsingInstalled")}</span> : !st.data.ffmpeg && <span className="muted small-note">{tx("clipFirstTime")}</span>)}
         </>
       )}
     </div>

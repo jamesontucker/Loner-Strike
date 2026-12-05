@@ -1850,11 +1850,13 @@
       "closeTheGame": "Închide mai întâi jocul: clipul e înregistrat de joc, care redă demo-ul.",
       "gameDidntStart": "Jocul nu a pornit. Pornește-l o dată din Steam (poate vrea o actualizare), apoi încearcă din nou.",
       "gone": "Clipul acela nu mai există.",
-      "noFfmpeg": "Lipsește ffmpeg, așa că nu se pot face clipuri. Reinstalează aplicația.",
       "noRoom": "Nu e loc pentru imaginile clipului pe discul jocului (are nevoie de cam {{gb}} GB liberi o vreme).",
       "nothingRecorded": "Jocul s-a închis fără să înregistreze clipul. Urmărește demo-ul o dată să vezi că rulează, apoi încearcă din nou.",
       "oneAtATime": "Se face deja un clip. Așteaptă-l sau oprește-l.",
-      "tookTooLong": "Jocului i-a luat prea mult să redea demo-ul, așa că a fost închis."
+      "tookTooLong": "Jocului i-a luat prea mult să redea demo-ul, așa că a fost închis.",
+      "ffmpegUnpack": "ffmpeg a fost descărcat, dar nu a putut fi dezarhivat ({{reason}}). Încearcă din nou.",
+      "ffmpegWontRun": "ffmpeg a fost descărcat, dar nu rulează pe acest calculator, așa că nu se pot face clipuri.",
+      "noFfmpegHere": "Pe acest tip de calculator nu se pot face încă clipuri."
     }
   },
   "voice": {

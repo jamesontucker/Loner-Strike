@@ -100,5 +100,8 @@
   "clipStopping": "A parar…",
   "clipSaved": "{{file}} guardado ({{size}} MB)",
   "clipTooBig": "Passa dos 10 MB do Discord: escolhe uma parte mais curta.",
-  "clipNoFfmpeg": "Os clips precisam do ffmpeg, que não está aqui. Reinstala a app."
+  "clipDownloading": "A transferir o ffmpeg… {{got}} de {{total}} MB",
+  "clipFirstTime": "O primeiro clip transfere o ffmpeg (cerca de 30 MB) uma única vez.",
+  "clipRetry": "Tentar novamente",
+  "clipUsingInstalled": "A usar o ffmpeg que já tens instalado."
 }

@@ -1850,11 +1850,13 @@
       "closeTheGame": "Najprv zatvor hru: klip nahráva hra, ktorá prehráva demo.",
       "gameDidntStart": "Hra sa nespustila. Spusti ju raz zo Steamu (možno chce aktualizáciu) a skús to znova.",
       "gone": "Tento klip už neexistuje.",
-      "noFfmpeg": "ffmpeg tu nie je, takže klipy sa nedajú vytvárať. Nainštaluj aplikáciu znova.",
       "noRoom": "Na disku hry nie je miesto pre snímky klipu (chvíľu potrebuje asi {{gb}} GB voľného miesta).",
       "nothingRecorded": "Hra sa zatvorila bez nahratia klipu. Pusti si demo raz, over, či sa prehráva, a skús to znova.",
       "oneAtATime": "Jeden klip sa už vytvára. Počkaj naň, alebo ho zastav.",
-      "tookTooLong": "Hre trvalo prehrávanie dema príliš dlho, tak bola zatvorená."
+      "tookTooLong": "Hre trvalo prehrávanie dema príliš dlho, tak bola zatvorená.",
+      "ffmpegUnpack": "ffmpeg sa stiahol, ale nepodarilo sa ho rozbaliť ({{reason}}). Skús to znova.",
+      "ffmpegWontRun": "ffmpeg sa stiahol, ale na tomto počítači nefunguje, takže klipy sa nedajú vytvoriť.",
+      "noFfmpegHere": "Na tomto type počítača sa zatiaľ nedajú vytvárať klipy."
     }
   },
   "voice": {

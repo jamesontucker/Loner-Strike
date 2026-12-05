@@ -99,5 +99,8 @@
   "clipStopping": "Durduruluyor…",
   "clipSaved": "Kaydedildi: {{file}} ({{size}} MB)",
   "clipTooBig": "Discord'un 10 MB sınırını aştı: daha kısa bir kısım seç.",
-  "clipNoFfmpeg": "Klipler için ffmpeg gerekir, ama burada yok. Uygulamayı yeniden kur."
+  "clipDownloading": "ffmpeg indiriliyor… {{got}} / {{total}} MB",
+  "clipFirstTime": "İlk klip ffmpeg'i bir kez indirir (yaklaşık 30 MB).",
+  "clipRetry": "Tekrar dene",
+  "clipUsingInstalled": "Yüklü olan ffmpeg'in kullanılıyor."
 }

@@ -1794,11 +1794,13 @@
       "closeTheGame": "Əvvəlcə oyunu bağlayın: klipi demonu oynadan oyun yazır.",
       "gameDidntStart": "Oyun başlamadı. Onu Steam-dən bir dəfə işə salın (yenilənmə istəyə bilər), sonra yenidən cəhd edin.",
       "gone": "Bu klip artıq yoxdur.",
-      "noFfmpeg": "ffmpeg yoxdur, ona görə klip yaratmaq olmur. Tətbiqi yenidən quraşdırın.",
       "noRoom": "Oyunun diskində klipin şəkilləri üçün yer yoxdur (bir müddət təxminən {{gb}} GB boş yer lazımdır).",
       "nothingRecorded": "Oyun klipi yazmadan bağlandı. Demonun oynadığını yoxlamaq üçün onu bir dəfə izləyin, sonra yenidən cəhd edin.",
       "oneAtATime": "Klip artıq hazırlanır. Gözləyin və ya dayandırın.",
-      "tookTooLong": "Oyun demonu oynatmaq üçün çox vaxt apardı, ona görə bağlandı."
+      "tookTooLong": "Oyun demonu oynatmaq üçün çox vaxt apardı, ona görə bağlandı.",
+      "ffmpegUnpack": "ffmpeg endirildi, amma açıla bilmədi ({{reason}}). Yenidən cəhd edin.",
+      "ffmpegWontRun": "ffmpeg endirildi, amma bu kompüterdə işləmir, ona görə klip hazırlamaq olmur.",
+      "noFfmpegHere": "Bu cür kompüterdə klip hazırlamaq hələlik mümkün deyil."
     }
   },
   "voice": {

@@ -1850,11 +1850,13 @@
       "closeTheGame": "Prvo zatvori igru: klip snima igra koja pušta demo.",
       "gameDidntStart": "Igra se nije pokrenula. Jednom je pokreni iz Steama (možda traži ažuriranje) pa probaj ponovo.",
       "gone": "Tog klipa više nema.",
-      "noFfmpeg": "Ovde nema ffmpeg-a, pa se klipovi ne mogu praviti. Ponovo instaliraj aplikaciju.",
       "noRoom": "Na disku igre nema mesta za slike klipa (privremeno treba oko {{gb}} GB slobodnog).",
       "nothingRecorded": "Igra se zatvorila bez snimanja klipa. Pogledaj demo jednom da proveriš da li se pušta, pa probaj ponovo.",
       "oneAtATime": "Klip se već pravi. Sačekaj ga ili ga zaustavi.",
-      "tookTooLong": "Igra je predugo puštala demo, pa je zatvorena."
+      "tookTooLong": "Igra je predugo puštala demo, pa je zatvorena.",
+      "ffmpegUnpack": "ffmpeg je preuzet, ali nije mogao da se raspakuje ({{reason}}). Pokušaj ponovo.",
+      "ffmpegWontRun": "ffmpeg je preuzet, ali ne radi na ovom računaru, pa klipovi ne mogu da se prave.",
+      "noFfmpegHere": "Na ovakvom računaru klipovi još ne mogu da se prave."
     }
   },
   "voice": {

@@ -1794,11 +1794,13 @@
       "closeTheGame": "Sluit eerst het spel: de clip wordt opgenomen door het spel dat de demo afspeelt.",
       "gameDidntStart": "Het spel startte niet. Start het één keer vanuit Steam (misschien wil het een update) en probeer het dan opnieuw.",
       "gone": "Die clip is er niet meer.",
-      "noFfmpeg": "ffmpeg ontbreekt, dus er kunnen geen clips gemaakt worden. Installeer de app opnieuw.",
       "noRoom": "Er is geen ruimte voor de beelden van de clip op de schijf van het spel (even ongeveer {{gb}} GB vrij nodig).",
       "nothingRecorded": "Het spel sloot zonder de clip op te nemen. Bekijk de demo één keer om te checken of hij afspeelt en probeer het dan opnieuw.",
       "oneAtATime": "Er wordt al een clip gemaakt. Wacht erop, of stop hem.",
-      "tookTooLong": "Het spel deed te lang over het afspelen van de demo en is gesloten."
+      "tookTooLong": "Het spel deed te lang over het afspelen van de demo en is gesloten.",
+      "ffmpegUnpack": "ffmpeg is gedownload maar kon niet worden uitgepakt ({{reason}}). Probeer het opnieuw.",
+      "ffmpegWontRun": "ffmpeg is gedownload maar werkt niet op deze computer, dus er kunnen geen clips worden gemaakt.",
+      "noFfmpegHere": "Op dit soort computer kunnen nog geen clips worden gemaakt."
     }
   },
   "voice": {
