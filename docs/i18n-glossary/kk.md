@@ -44,8 +44,8 @@ where players really say them, never a Russian sentence.
   helper noun that takes the suffix: «{{map}} картасын», «{{name}} ойыншысына», «{{game}}
   ойынында», «{{mode}} режимін», «{{file}} файлын»; or a «Noun: {{x}}» form: «Карта: {{map}}»,
   «Ойыншы: {{name}}». Postpositions that are separate words are fine: «{{game}} үшін»,
-  «{{name}} арқылы», «{{map}} туралы», «{{name}} бірге» → «{{name}} мен» is NOT fine (мен/пен/
-  бен changes), use «және».
+  «{{name}} арқылы», «{{map}} туралы». «мен/пен/бен» (with) changes by the last sound:
+  never after a placeholder; use «және» or «{{name}} ойыншысымен».
 - Numbers: put them before a noun, which takes the suffix: «{{count}} ботты», «{{n}} секундтан
   кейін», «{{n}} мин бұрын».
 - In game (`%s`, `%n`), same rule: «%s ойыншысы», «Карта: %s».
@@ -66,12 +66,11 @@ where players really say them, never a Russian sentence.
 - Sentence case for buttons, titles and tabs (only the first word capitalized), as in Kazakh.
 - `common:listSep` «, », `listLastSep` « және », `sentenceSep` «. ».
 - **UI names inside sentences** (pages, tabs, buttons, settings, nodes, pins, choices) in «»,
-  the suffix on a helper noun after the closing quote: «"Баптаулар" бетінде» → «Баптаулар»
-  бетінде, «Орнату» батырмасын бас, «Демо жазу» баптауын қос, «Кім кіре алады» қойындысында,
+  the suffix on a helper noun after the closing quote: «Баптаулар» бетінде, «Орнату» батырмасын бас, «Демо жазу» баптауын қос, «Кім кіре алады» қойындысында,
   «Жоқ» нұсқасы. Paths: «Баптаулар» → «Көмек». Button = «батырма», tab = «қойынды», page =
   «бет», setting = «баптау», option/choice = «нұсқа», field = «өріс», panel = «панель».
 - Kazakh keyboards print the English key labels (Ctrl, Shift, Alt, Enter, Esc, Tab,
-  Backspace, Delete, Space → «Бос орын» only in prose; keyNames keep English labels), mouse
+  Backspace, Delete, Space; keyNames keep those labels; «бос орын пернесі» only in prose), mouse
   buttons: «Тінтуірдің сол/оң/орта батырмасы», wheel «Тінтуір дөңгелегі».
 - In game: a Cyrillic letter is 2 bytes; chat ~190 bytes ≈ 85 letters, toasts 128 bytes ≈ 55
   letters. Prefer the short word.
