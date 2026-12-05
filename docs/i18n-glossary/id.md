@@ -1,0 +1,495 @@
+# Glossary: Indonesian (id)
+
+AMX Mod X code `id` (file `loner_id.txt`). Readers are Indonesian CS 1.6 / CZ players: the warnet
+generation that grew up on LAN and public servers (CS 1.6 never died in Indonesian warnets), today's
+public servers, mix teams, Facebook groups ("CS 1.6 Indonesia"), Discord, Kaskus threads and YouTube.
+They write Indonesian with many English CS words left as they are: bot, map, round, frag, kill,
+headshot, respawn, spawn, camp, rush, clutch, eco, AWP, server, ping, admin, kick, ban, setting,
+config, mod, plugin. We write the UI in plain, casual Indonesian (grammar, verbs, everyday words)
+and keep those words in English where players really say them; never word for word.
+
+**Indonesian, not Malay.** A Malay translation comes separately. Never use Malay forms: "kemas
+kini" (→ perbarui / update), "muat turun / muat naik" (→ unduh / unggah), "fail" (→ file),
+"tetapan" (→ pengaturan), "pelayan" (→ server), "padam" (→ hapus), "papar" (→ tampilkan), "cipta"
+(→ buat), "pemain-pemain" only where needed, "anda" (→ kamu), "sila" (→ silakan), "boleh" for
+"can" (→ bisa), "kerana" (→ karena), "sahaja" (→ saja), "nombor" (→ nomor), "kata laluan"
+(→ password / kata sandi).
+
+## Tone and address
+
+- **"kamu"**, casual, like a teammate in a warnet; never "Anda", never "lo/gue" (Jakarta slang
+  reads too local). Possessive "-mu" on Indonesian words ("temanmu", "komputermu"), "kamu" after
+  English words ("server kamu", "map kamu", "config kamu"). Most short UI text needs no pronoun.
+- The app never says "saya/aku" about itself: "Loner-Strike akan…", or no subject.
+- Short, friendly, direct: "Beres.", "Belum ada apa-apa di sini.", "Ada yang error." No "Mohon"
+  or "Harap" in short UI text (bank tone); "Silakan" only in rare polite requests.
+- **Buttons and menu items: a bare verb (base form, imperative), sentence case**: Simpan, Batal,
+  Tutup, Kembali, Coba lagi, Instal, Hapus, Buka, Mulai, Stop, Main, Tambah, Salin.
+- **Busy labels: me- verb + "…"**: Menyimpan…, Memuat…, Menginstal…, Mengunduh…, Memeriksa…,
+  Memproses… (Working…). Where the code adds "…" itself, don't add it.
+- **Errors**: "Gagal …" for a failed action ("Gagal menyimpan file ({{reason}})."), "Tidak bisa …"
+  for can't ("Tidak bisa terhubung ke app."). The reason in parentheses stays at the end.
+- **Done / OK**: "Selesai." / "OK".
+- **Lost track of X**: "Tidak bisa lagi memantau proses X." ("Tidak bisa lagi memantau proses
+  unduhan."), never a literal "kehilangan jejak".
+- Descriptions say what something does ("Menambahkan bot ke match."), not orders to the reader.
+- No gender in Indonesian grammar: other players are "pemain", "dia", "mereka". Fine as is.
+- Instructions: imperative base verb ("Pilih map.", "Tekan F3.", "Coba lagi nanti.").
+  Passive "di-" forms are natural for states ("Disimpan", "Diunduh", "Dihapus: {{name}}").
+
+## Placeholders and inserted names
+
+- Indonesian has no case endings, so names drop in unchanged. Still put a noun in front where it
+  helps: "map {{map}}", "game {{game}}", "mode {{mode}}", "pemain {{name}}"; or a colon form:
+  "Dihapus: {{name}}".
+- Never attach a suffix to a placeholder ("{{name}}-mu", "{{map}}nya"): write "milik {{name}}",
+  "map {{map}} itu".
+
+## Plurals and numbers
+
+- **No plural forms: write `_other` only** (and `_ordinal_other`; in game `_OTHER`). A number
+  goes before the noun with no change and **no reduplication**: "1 bot", "5 bot", "{{count}} file",
+  "3 map" (never "5 bot-bot", never "5 pemain-pemain").
+- Unspecified groups: "para pemain", "semua bot", "bot-bot" only in casual lines; prefer "semua".
+- English "s" plurals of kept words drop the s: "3 map", "plugin", "10 round", "Add-on".
+- Ordinals: "ke-" + number: "round ke-3", "gelombang ke-2", "tiap gelombang ke-3"; race place
+  `RC_PLACE` = "ke-%d"; "pertama" for 1st in prose.
+- **Decimal comma, thousands dot**: 1,5 detik; 16.000; 0,5x. Studio number examples typed into
+  fields stay as typed (0.1 to 60: the field reads a point). Money as the game prints it ($16,000).
+- Units: detik, menit, jam, hari; "dtk"/"s" and "ms" in tight labels; MB/GB/KB, kHz, FPS kept.
+- Times: "5 menit lalu", "dalam 10 detik", "barusan" (just now).
+
+## Typography
+
+- Quotes **“…”** (U+201C/U+201D), inner ‘…’. UI names inside a sentence are quoted: Klik
+  “Simpan”. Menu paths as “Pengaturan > App” (written `&gt;` inside markup texts).
+- `common:listSep` ", ", `listLastSep` " dan ", `sentenceSep` ". ", `quoted` “{{text}}”.
+- Sentence case everywhere (titles too): "Pengaturan server", not "Pengaturan Server".
+- No space before : ? ! ; ellipsis "…" (one character).
+- Examples: "contoh: …" / "mis. …".
+- In game (loner_id.txt): straight quotes "…" to save bytes (curly quotes are 3 bytes each).
+
+## Key names
+
+Indonesian keyboards are US layout and print the English labels: Ctrl, Shift, Alt, Tab, Enter,
+Esc, Delete, Backspace, Insert, Home, End, Page Up, Page Down, Caps Lock, Pause, F1–F12. Space
+= "Spasi" (what Indonesian Windows and typing tutors call it). Arrows: Atas, Bawah, Kiri, Kanan.
+Mouse: "Mouse kiri", "Mouse kanan", "Mouse tengah", "Mouse 4/5", "Scroll atas", "Scroll bawah";
+"Enter keypad", "Keypad {{key}}". In sentences: "tekan Ctrl+Z", "tahan Shift", "klik kanan",
+"seret dengan klik kanan".
+
+## In game (bytes)
+
+Indonesian is plain ASCII (1 byte a letter) but about 1,2–1,4× longer than English: be concise.
+Chat stops at ~190 bytes, toasts at 128, a menu page at 512. Keep `%s %d` order, `^1..^4`, `^n`,
+`\y \r \w \d`; single line. Use short forms in tight lines: "dtk" (detik), "yg" never (no chat
+abbreviations in UI text, write "yang").
+
+## Names that stay as they are
+
+Loner-Strike, Counter-Strike, Condition Zero, Tour of Duty, Steam, CrossOver, AMX Mod X, Metamod,
+ReHLDS, ReGameDLL, GameBanana, Discord, YaPB, PODBot, map names (de_dust2), console commands,
+cvars, file names and extensions, Half-Life soundtrack names, CS radio/announcer lines (as the
+game says them), bot command examples (go b, rush a: the bots' parser reads English), Tick, Update
+(Studio pin names), Roll the Dice.
+
+## CS gameplay
+
+| English | id | Notes |
+|---|---|---|
+| round | round | what Indonesian CS players say and write ("round pistol", "menang round"); "ronde" only in casual chat lines |
+| match | match / pertandingan | "match" in UI (Match mode = Kompetitif (5v5)); "pertandingan" in longer prose |
+| game (a running session) | game | "start a game" = mulai game; the program is also "game" |
+| map | map | never "peta" in UI (peta = a real map); map names untranslated |
+| mode / game mode | mode / mode game | |
+| bot | bot | "semua bot", "5 bot" |
+| difficulty | tingkat kesulitan | Easy Mudah · Normal Normal · Hard Sulit · Expert Ahli |
+| Terrorists / T | Teroris / T | team names; short "T" |
+| Counter-Terrorists / CT | Counter-Teroris / CT | short "CT" (what everyone says) |
+| team / side | tim / sisi | "sisi T", "sisi CT"; pick a side = pilih tim |
+| kill / frag | kill / frag | "membunuh" as the verb in sentences; stats "Kill" |
+| death | mati / kematian | stats column "Mati" |
+| headshot | headshot | HS in tight columns |
+| spawn / spawn point | spawn / titik spawn | spawn protection = proteksi spawn |
+| respawn | respawn | verb "respawn" ("bot respawn setelah 3 detik") |
+| revive (teammate up) | bangkitkan / dibangkitkan | never "respawn" (different thing) |
+| bomb / C4 | bom / C4 | |
+| plant | tanam bom / plant | "menanam bom"; "bom sudah ditanam" |
+| defuse | defuse | "men-defuse bom", "bom di-defuse"; defuse kit = defuse kit |
+| bomb site | bombsite / site | "site A", "site B" |
+| hostage | sandera | rescue = selamatkan |
+| VIP (as_ maps) | VIP | |
+| buy / buy menu / buy zone | beli / menu beli / buy zone | buy time = waktu beli |
+| money | uang | |
+| freeze time | freeze time | |
+| round time / time limit | waktu round / batas waktu | |
+| warmup | warmup | "pemanasan" only in prose where clearer |
+| friendly fire | friendly fire (FF) | "tembak teman" in explanations |
+| knife | pisau | knife round = round pisau; knife arena = Arena pisau |
+| AWP / Scout / Deagle / AK / M4 | AWP / Scout / Deagle / AK / M4 | weapon names as in game |
+| HE grenade / flashbang / smoke | granat HE / flash / smoke | nade(s) = granat |
+| Kevlar / helmet | armor / helm | Kevlar + Helmet = armor + helm |
+| primary / secondary weapon | senjata utama / pistol (senjata sekunder) | |
+| bunnyhop / bhop | bhop | |
+| camp / camper | camp, nge-camp (chat) / camper | UI: "camping" |
+| rush | rush | |
+| eco / force buy | eco / force buy | |
+| clutch | clutch | |
+| spray (logo) / spray (bullets) | spray / spray | |
+| half-time / overtime | ganti sisi (half-time) / overtime | |
+| ready / pause | siap / jeda | `/ready` kept; tactical pause = jeda taktis |
+| scrim / mix | scrim / mix | |
+| draw | seri | |
+| scoreboard | papan skor | the TAB scoreboard |
+| spectate / spectator | nonton / penonton | spectator mode = mode penonton |
+| ping / FPS / lag | ping / FPS / lag | |
+| AFK | AFK | |
+| lobby (players on a server) | lobi | |
+| teabag / trash talk / tilt | teabag / trash talk / tilt | "kesal" in prose |
+| hacker / cheats | cheater / cheat | wallhack, aimbot, spinbot, triggerbot kept; closet = cheat halus, rage = cheat brutal |
+| God mode / noclip | god mode / noclip | |
+| callouts | callout | Indonesian players say "callout" |
+| rock the vote / rtv | vote ganti map (rtv) | rtm = vote ganti mode; keep `rtv`, `rtm` as typed |
+| nominate / vote / map vote | nominasi / vote / vote map | next map = map berikutnya |
+| map restart | restart map | |
+| demo | demo | record a demo = rekam demo |
+| crosshair | crosshair | what players say |
+| radar / HUD | radar / HUD | |
+| nav / navigation mesh | nav / mesh navigasi (nav) | the bots' .nav file |
+| waypoint | waypoint | |
+| kick / ban / unban | kick / ban / unban | "nge-kick" only in chat lines; UI: "kick pemain" |
+| mute (voice) / gag (chat) | mute / gag | mute + gag = mute chat dan suara |
+| slay / slap / freeze | slay / slap / bekukan | AMXX command names kept |
+| admin / owner / moderator / VIP | admin / pemilik / moderator / VIP | never "mod" for moderator (Mod = Mods page) |
+| regular (player/bot) | pemain tetap | "the regulars" = para pemain tetap |
+| player slot | slot | |
+| kill feed | kill feed | |
+| personality | kepribadian | Plain Polos · Mild Ringan · Normal Normal · Strong Kuat · Exaggerated Berlebihan |
+
+## Game modes
+
+Translated: Classic Klasik · Free for all Semua lawan semua · (Teams) (Tim) · (Solo) (Solo) ·
+Match (5v5) Kompetitif (5v5) ("mode Kompetitif") · Knife Arena Arena pisau · Pistols Only Pistol
+saja · Deagle Only Deagle saja · AWP Only AWP saja · Grenade War Perang granat · Fun Seru-seruan
+· Racing Balapan · Last Stand Bertahan terakhir · Hide and Seek Petak umpet · Duos Duo · Squads
+Skuad · Kreedz (climb) Kreedz (panjat) · Quake sounds Suara Quake (lines stay English).
+Kept (Indonesian players use these names): Deathmatch, Gun Game, Zombie Plague (Advanced), Zombie
+Escape, Surf, Warcraft 3, Paintball, Kreedz, Deathrun, Jailbreak, Base Builder, SoccerJam,
+SuperHero, Battle Royale, Scoutz & Knivez, Nemesis, Survivor. "zombie modes" = mode zombie.
+
+## Bot styles and options
+
+Bot styles: Original Original · Newbie lobby Lobi pemula · Pub server Server publik · Mixed lobby
+Lobi campuran · LAN party Warnet (the warnet where Indonesia played CS 1.6) · Matchmaking
+Matchmaking · Old-timers Pemain lawas · Veterans Veteran · Locked in Fokus penuh · Gods Dewa ·
+Hackers Hacker. Mood: Toxic Toxic · Friendly Ramah. Often / Sometimes / Rarely = Sering / Kadang /
+Jarang. Fixed Tetap · Fill server Penuhi server · Per human Per manusia · Minimal Minimal · None
+Tidak ada · Players vote Pemain vote · Next on the list Berikutnya di daftar · Random from the
+list Acak dari daftar · Always Selalu · Mostly Hampir selalu · Their own way Gaya masing-masing.
+
+## App terms
+
+| English | id | Notes |
+|---|---|---|
+| app | app | "the app" = app; desktop app = app desktop |
+| computer / phone | komputer / HP | HP is what Indonesians call a phone; phone panel = panel HP |
+| Play (page / button) | Main | |
+| Servers / server | Server / server | never "peladen" (no player says it) |
+| dedicated server | dedicated server | |
+| host (person) / host a game | host / bikin server, nge-host | "a game you host" = game yang kamu host |
+| machine (rented Linux) | mesin | |
+| Settings / setting | Pengaturan / setting | "a setting" = setting / opsi; mode settings = setting mode |
+| install / reinstall / uninstall | instal / instal ulang / uninstal | busy Menginstal… |
+| setup (first run) / set up | setup / siapkan | Run full setup = Jalankan setup lengkap |
+| update (noun / verb) | pembaruan, update / perbarui | button "Perbarui"; "Update tersedia" in short badges |
+| download / upload | unduh / unggah | busy Mengunduh… / Mengunggah… |
+| Repair | Perbaiki | |
+| file / folder | file / folder | never "berkas"/"map" (map = CS map!) |
+| log | log | game log = log game; activity log = log aktivitas |
+| backup / back up / restore | backup / backup / pulihkan | "Backup & restore" = Backup & pulihkan |
+| defaults | bawaan | "Restore defaults" = Kembalikan ke bawaan |
+| Reset / Refresh | Reset / Muat ulang | never mix them |
+| Rules (page) | Aturan | |
+| Mods (page) / mode | Mod / mode | |
+| Add-ons | Add-on (kept) | |
+| plugin | plugin | |
+| preset | preset (kept) | |
+| rotation | rotasi map | Rotation & extras = Rotasi & ekstra |
+| Get more | Cari lagi | the downloads page (maps, mods, packs) |
+| Community | Komunitas | |
+| Moderation / Stats | Moderasi / Statistik | |
+| Players / Friends / Admins | Pemain / Teman / Admin | |
+| Tools | Alat | |
+| editor / map editor | editor / editor map | |
+| Studio | Studio | |
+| node / pin / wire | node / pin / kabel | |
+| entity / brush / texture / sprite | entity / brush / texture / sprite | Indonesian mappers keep these |
+| skin / player model | skin / model pemain | |
+| sound pack / track | paket suara / lagu | |
+| pack (maps) | paket | "map pack" = paket map |
+| favorite / hidden | favorit / tersembunyi | |
+| Delete / Remove / Clear | Hapus / Lepas (from a list or server; keeps files) / Bersihkan | |
+| Save / Cancel / Close / Back | Simpan / Batal / Tutup / Kembali | |
+| Try again / Retry | Coba lagi | |
+| Start / Stop / Restart | Mulai / Stop / Restart | Indonesians say "restart" (server, map) |
+| Open / Add / Copy / Copied | Buka / Tambah / Salin / Disalin | |
+| Undo / Redo | Urungkan / Ulangi | |
+| Import / Export | Impor / Ekspor | |
+| Rename | Ganti nama | |
+| Search / Look again | Cari / Cari lagi | |
+| Show / Hide / Sort | Tampilkan / Sembunyikan / Urutkan | |
+| Switch / Pick / Choose | Ganti / Pilih / Pilih | |
+| Got it | Oke, paham | |
+| Leave them (discard) | Buang perubahan | |
+| Loading… / Saving… / Working… | Memuat… / Menyimpan… / Memproses… | |
+| Couldn't reach the app | Tidak bisa terhubung ke app | |
+| on / off (state) | aktif / nonaktif | turn on/off = aktifkan / matikan; toggles in menus "On/Off" fine where tight |
+| Welcome screen / page | Layar sambutan / Halaman sambutan | |
+| Play with friends | Main bareng teman | |
+| Who can join | Siapa yang bisa masuk | join = masuk / gabung (button "Gabung") |
+| Overview (tab) | Ringkasan | |
+| Health (tab) | Kesehatan | server/map Health tab only; HP of a player/creature is "darah" (HP) |
+| just now | barusan | |
+| side by side | berdampingan | |
+| My library | Pustakaku | |
+| AI agent | agen AI | |
+| AI Conversation | Obrolan AI | |
+| AI & voice (server tab) | AI & suara | |
+| token, QR code, port, router, firewall, relay | token, kode QR, port, router, firewall, relay | |
+| password | password | Join password = password masuk; console password (RCON) = password konsol |
+| CrossOver bottle | bottle CrossOver | |
+| Find servers | Cari server | |
+| sign out | keluar | |
+| invite | undangan / undang | Make an invite = Buat undangan |
+
+## Servers, sharing and moderation
+
+| English | id | Notes |
+|---|---|---|
+| run (server runs) | jalan / berjalan | badge "Berjalan"; keeps running = tetap jalan |
+| run (a program/command) | jalankan | |
+| listed / unlisted | terdaftar / tidak terdaftar | Listed on Steam = Terdaftar di Steam |
+| This network / Anyone with the address | Jaringan ini / Siapa pun yang punya alamatnya | |
+| Spectators & demos | Penonton & demo | |
+| Website, downloads & Discord | Website, unduhan & Discord | |
+| Shared control | Kontrol bersama | helper / owner = pembantu / pemilik |
+| take away access | cabut akses | |
+| start options | opsi start | |
+| tick rate | tick rate | |
+| bot brain | otak bot | |
+| Wipe and rebuild | Hapus & bangun ulang | |
+| Can't reach (badge) | Tidak terjangkau | |
+| crash | crash | "server crash" |
+| fast downloads / mirror | unduhan cepat (FastDL) / mirror | |
+| webhook / link / unlink | webhook / tautkan / lepas tautan | |
+| SSH key / fingerprint / passphrase | SSH key / fingerprint / passphrase | |
+| provider (hosting) | provider | |
+| Browse (file picker) | Telusuri | |
+| Daily restart | Restart harian | |
+| vote kick / vote ban | vote kick / vote ban | |
+| chat log / swear filter | log chat / filter kata kasar | star it out = sensor dengan bintang |
+| report / handled | laporan / beres | |
+| for good | permanen | |
+| claim / unclaim (a server) | klaim / lepas klaim | |
+| application / applicant | lamaran / pelamar | |
+| supporter | supporter | supporter VIP = VIP supporter |
+| DM (Discord) | DM | |
+| VIP perks / reserved slot | keuntungan VIP / slot cadangan | |
+| Grappling hook / Double jump | Grappling hook / Lompat ganda | |
+| Stats & ranks / rank | Statistik & rank / rank | K/D, HS kept; Acc. = Akurasi |
+| tag (chat / clan) | tag | |
+| activity log lines | verb, base form with me- | "Started the server" = Memulai server |
+| delay (HLTV) / broadcast | delay / siaran | |
+| Cloudflare / provider UI names | kept in English | Zero Trust, Tunnels, droplet, instance |
+
+## Backend messages and map editor (server, editor namespaces)
+
+| English | id | Notes |
+|---|---|---|
+| Couldn't X ({{reason}}). | Gagal X ({{reason}}). | |
+| Couldn't reach {{host}} | Tidak bisa terhubung ke {{host}} | |
+| hidden server | server tersembunyi | |
+| put back (files) | kembalikan | |
+| locked with a password | dikunci dengan password | |
+| unpack | ekstrak | |
+| package (community) | paket | |
+| remix | remix | |
+| creature / NPC | makhluk / NPC | |
+| graph (Studio) | graph | Event Graph kept |
+| map kit / mode kit | kit map / kit mode | |
+| screenshot | screenshot | |
+| source (.sma) | source / kode sumber | editable source = source yang bisa diedit |
+| include (.inc) | include | |
+| brush / face / entity | brush / sisi (face) / entity | classname, key kept |
+| vertex | vertex | |
+| grid | grid | snap to grid = snap ke grid |
+| shear / extrude / hollow / carve / merge | miringkan / extrude / lubangi (hollow) / potong (carve) / gabungkan | |
+| prefab, visgroup, WAD, decal | prefab, visgroup, WAD, decal | |
+| overview (map image) | overview | |
+| place name (nav) | nama tempat | BombsiteA etc. kept |
+| map knowledge | pengetahuan map | |
+| leak / pointfile | leak / pointfile | "map-nya bocor (leak)" |
+| compile / playtest / publish | compile / tes main / publikasikan | busy "Meng-compile…"; noun "compile" |
+| point entity / brush entity | point entity / brush entity | |
+| key / value (entity) | key / value | keyboard key = tombol |
+| set off / triggered by | memicu / dipicu oleh | |
+| Budget (limits panel) | Batas | precache kept |
+| Checks (panel) | Pemeriksaan | levels Masalah / Peringatan / Catatan |
+| Inspect / Outline / History | Inspektor / Struktur / Riwayat | |
+| Content browser | Browser konten | Mine = Punyaku |
+| pane / dock / float | panel / tempel (dock) / lepas (float) | |
+| Top / Front / Side views | Atas / Depan / Samping | |
+| tools Select, Move, Rotate, Scale, Vertex, Box, Clip, Entity, Texture, Measure, Hint | Pilih, Pindah, Putar, Skala, Vertex, Kotak, Clip, Entity, Texture, Ukur, Hint | |
+| flip / turn / snap | balik / putar / snap | |
+| texture lock | kunci texture | |
+| roll / pitch / yaw | roll / pitch / yaw | 3D angle names kept |
+| wireframe / textured / flat | wireframe / bertekstur / datar | |
+| mouse, right-drag, scroll | mouse, seret kanan, scroll | |
+
+## Tools (tools, toolsCommon, panels, viewer, navfix, doctor...)
+
+| English | id | Notes |
+|---|---|---|
+| Map editor / Map doctor / Map simulator | Editor map / Dokter map / Simulator map | |
+| recording (Replay) | rekaman | |
+| bot thoughts / trace | pikiran bot / trace | |
+| History & restore / version | Riwayat & pulihkan / versi | |
+| focus mode | mode fokus | |
+| spot / Go to / link | titik / Pergi ke / tautan (nav link = koneksi) | |
+| bookmark | bookmark | |
+| frame (sprite) / frame (camera, verb) | frame / bingkai (pas-kan kamera) | |
+| hint kinds | Titik camp, Titik sniper, Titik bertahan, Tombol, Lompat, Jongkok, Hindari area, Rute pilihan | |
+| layers / heat map / hiding spot / cover | layer / heat map / tempat sembunyi / perlindungan | |
+| island / one-way link | pulau (terisolasi) / koneksi satu arah | |
+| Orbit / Fly / Top-down | Orbit / Terbang / Dari atas | |
+| units (game units) | unit | |
+| area (nav) | area | |
+| both ways / one way / drop | dua arah / satu arah / jatuh | |
+| check passed | lolos | "3 masalah · 2 peringatan · 10 lolos" |
+| Fix all safe | Perbaiki yang aman | |
+| get stuck / fights | nyangkut / pertarungan | |
+| hurt area / crusher | area damage / penghancur | |
+| crosshair / sensitivity / duck | crosshair / sensitivitas / jongkok | |
+| Take out / Put back | Keluarkan / Kembalikan | |
+| template / debug mode | template / mode debug | My plugins = Plugin-ku |
+| native, forward, stock | native, forward, stock | kept |
+| brush (Callouts paint tool) | kuas | not the map-editor brush |
+| Zoom in / Zoom out | Perbesar / Perkecil | |
+
+## Community, Creature Studio, spray maker, bot people
+
+| English | id | Notes |
+|---|---|---|
+| creation / entry | karya / entri | |
+| publish / unlist / list again | publikasikan / sembunyikan dari daftar / tampilkan lagi di daftar | |
+| Must fix / Worth a look | Wajib diperbaiki / Layak dicek | Works with bots = Jalan dengan bot; Featured = Unggulan |
+| Try it / Get | Coba / Ambil | |
+| Browse / Installed / Yours | Jelajahi / Terinstal / Punyamu | |
+| credits / permission / ported | kredit / izin / di-port | |
+| GameBanana UI words | kept in English | Technical, Tags, Authors, Credits |
+| creature type / built in / health | jenis / bawaan / darah (HP) | HL names kept: headcrab, houndeye, snark, gonarch, vortigaunt |
+| wave / weight / lineup | gelombang / bobot / susunan gelombang | "tiap gelombang ke-3" |
+| boss / pack round | bos / round kawanan | |
+| tier / enraged | tingkat / mengamuk | |
+| aggression / hunt / guard / patrol / wander / keep away / flee | agresi / buru / jaga / patroli / keliling / jaga jarak / kabur | |
+| design / layer / canvas / sticker | desain / layer / kanvas / stiker | spray maker |
+| one color / full color | satu warna / warna penuh | |
+| kind of people / trait | tipe orang / sifat | bot people |
+| play styles | Rusher, Roamer, Lurker, Camper kept; Hati-hati, Jago pisau, Tukang granat, Main objektif | |
+
+## Studio (studio, studio/nodes)
+
+Blueprint words as Indonesian Unreal users say them: node · pin · kabel (wire) · alur (flow; flow
+pins = pin alur) · Event Graph · fungsi (function) · fungsi murni (pure function) · macro ·
+variabel, variabel lokal · struct · enum · array · map (collection) "map (kunci → nilai)", written
+"Map dari {{key}} ke {{type}}" so it reads apart from game maps · tabel data · Timeline · key
+(Timeline keyframe) · compile · breakpoint · debugger · snippet · pustaka (library) · kanvas ·
+komentar · titik reroute.
+
+- **Titles** translated, short, sentence case; quoted “…” in running text exactly as titled.
+- **Events** as noun + passive/participle: Round Started "Round dimulai", Round Ended "Round
+  berakhir", Player Killed "Pemain terbunuh", Player Spawned "Pemain spawn", Player Joined/Left
+  "Pemain masuk/keluar", Player Hurt "Pemain terluka", Bomb Planted/Defused "Bom ditanam/di-defuse",
+  Wave Started "Gelombang dimulai", Creature Killed "Makhluk terbunuh", Map Started "Map dimulai".
+- **Actions** base verb + object: Set X "Atur X" (Atur darah, Atur variabel), Get X "Ambil X",
+  Give X "Beri X", Spawn/Create/Make X "Buat X", Remove X "Hapus X", Find X "Cari X", Add Score
+  "Tambah skor", Call Function "Panggil fungsi", Respawn "Respawn", Kill "Bunuh", Freeze
+  "Bekukan", Teleport "Teleport", Play Sound "Putar suara", Show Message "Tampilkan pesan",
+  Delay "Tunggu", Repeat "Ulangi", Countdown "Hitung mundur".
+- **Getters** a noun: Health Of "Darah pemain", Team Of "Tim pemain", Name Of "Nama pemain",
+  Money Of "Uang pemain", Score Of "Skor pemain".
+- **Questions** end with "?": Is Alive "Masih hidup?", Is Bot "Bot?", Is Valid "Valid?", Is Team
+  "Tim ini?", Has Perk "Punya perk?".
+- **Pins**: Then "Lalu" · True/False "Ya"/"Tidak" (type Yes/No "Ya/Tidak") · Each "Tiap kali" ·
+  Break "Hentikan" · Index "Indeks" · Done "Selesai" · Result "Hasil" · Value "Nilai" · Item
+  (array) "Elemen" · Condition "Syarat" · Who "Siapa" · Attacker "Penyerang" · Victim "Korban".
+- **Pin types**: Alur, Pemain, Entity, Tim, Angka, Ya/Tidak, Teks, Vektor, Timer, Enum, Struct,
+  Apa saja, Model, Sprite, Suara, Decal, Warna, NPC, Makhluk, Proyektil, Komponen, Variabel.
+- **Word-sense traps**: Round (math) "Bulatkan" vs round (CS) "round"; Volume (sound) "Volume"
+  vs volume (zone) "Volume trigger / zona"; Pitch (sound) "Nada" vs pitch (angle) "Pitch"; Dot /
+  Cross (math) "Dot product / Cross product" (Hasil kali titik / silang); Clear (array) "Kosongkan"
+  vs Clear (weather) "Cerah"; Item (array) "Elemen" vs item (game) "item"; Key (keyboard) "tombol"
+  vs key (table) "kunci" vs key (entity) "key"; Times (multiplier) "Pengali"; Normal (vector)
+  "Normal".
+- **Stock phrases**: "Runs this node." "Menjalankan node ini." · "Goes on when it's done." "Lanjut
+  setelah selesai." · "Optional." "Opsional." · "Needs a wire." "Butuh kabel." · "On or off."
+  "Aktif atau nonaktif." · "Pick one: a, b." "Pilih satu: a, b." · "Leave it empty to use the
+  setting." "Kosongkan untuk memakai setting node."
+- **Mode words**: role "peran" · perk "perk" · pickup "pickup" · supply drop "supply drop" ·
+  spawner "spawner" · turret "turret" · knocked down "tumbang" (knock down "jatuhkan") vs downed
+  (components) "terkapar" · bleed out "kehabisan darah" · mystery box "kotak misteri" · squad
+  "skuad" · HUD slot "slot HUD".
+
+## In game (loner_id.txt)
+
+| English | id | Notes |
+|---|---|---|
+| On / Off (GM_ON/OFF, setting values) | Aktif / Nonaktif | Yes / No = Ya / Tidak |
+| seconds in values | `5 dtk`, `0,5 dtk` | decimal comma; `1,5x` |
+| USE (the use key) | USE | "tahan USE"; key letters E, F, B kept |
+| ultimate / cooldown (WC3) | ultimate / cooldown | race names kept |
+| Jailbreak | tahanan (prisoner), sipir (guard), Simon (warden), pemberontak (rebel) | freeday, freekill, warday, LR kept; last request = permintaan terakhir (`/lr`) |
+| Simon Says / red light green light | Simon bilang / lampu merah, lampu hijau | |
+| wave / armory / barricade / power-up | gelombang / gudang senjata / barikade / power-up | |
+| down / out (LST, BR) | tumbang (TUMBANG) / keluar | revive = bangkitkan |
+| loot / crate / squad | loot / peti / skuad | Solo, Duo, Skuad 4 orang |
+| supply drop / zone / safe zone | supply drop / zona / zona aman | |
+| rarity | Biasa, Tidak biasa, Langka, Epik, Legendaris | |
+| compass | U, TL, T, TG, S, BD, B, BL | Utara, Timur Laut, Timur, Tenggara, Selatan, Barat Daya, Barat, Barat Laut |
+| race place | `ke-%d` | lap kept, checkpoint kept |
+| healing items | perban, medkit, minuman energi | |
+| bot chatter (voice) / bot chat (text) | suara bot / chat bot | |
+
+## Feature names
+
+Follows docs/i18n-glossary/feature-names.md.
+
+| English | id | |
+|---|---|---|
+| Game Mode Studio | Studio mode game | |
+| Studio (short) | Studio | |
+| Creature Studio | Studio makhluk | |
+| Plugin Studio | Studio plugin | |
+| Game Mode Menu | Menu mode | in game `\yMenu mode \d> ...` |
+| Tools | Alat | |
+| Map viewer | Penampil map | |
+| Radar maker | Pembuat radar | |
+| Spray maker | Pembuat spray | |
+| Nav fixer | Perbaikan nav | |
+| Callouts | **Callout** (kept) | |
+| Crosshair & config | **Crosshair & config** (kept) | |
+| Replay (tool) | **Replay** (kept) | "replay" for recordings too |
+| Demo / Demos | **demo** (kept) | |
+| Timeline (Studio) | **Timeline** (kept) | |
+| Custom Event | Event kustom | |
+| Community (tool) | Komunitas | |
+| Add-ons | **Add-on** (kept) | |
+| Presets | **Preset** (kept) | |
+| Kit | **kit** (kept) | defuse kit, kit mode, kit turret |
+| Badges | Lencana | |
+| Beta | **Beta** (kept) | |
+| Effects / Rotation / Overview / Mods / Skins | Efek / Rotasi / Ringkasan / Mod / Skin | |
+
+Why kept: Indonesian gamers write these words in English in every Facebook group, Kaskus thread and
+YouTube title (callout, crosshair, config, replay, demo, preset, addon, timeline, kit, beta); the
+Indonesian forms ("tayangan ulang", "rekaman demo", "prasetel", "pengaya") read like a manual.
