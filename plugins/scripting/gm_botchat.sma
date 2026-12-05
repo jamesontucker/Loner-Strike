@@ -415,6 +415,7 @@ new g_WarmedFor[33][400], g_WarmNext
 #define MODEL_SLOTS clamp(get_pcvar_num(g_pAiSlots), 1, 32)
 #define TASK_WARM 2100000
 new g_HumanMsg[128]                 // what the person typed, as they typed it
+new g_HeardMsg[192]                 // the same as the rest reads it: lowercase, in English (understand, normalize)
 // (round 3) a line to a bot that was still answering someone: it waits for that bot (one per person)
 #define TASK_DEFER 8830
 #define DEFER_MAX  10.0
@@ -5190,6 +5191,10 @@ new const HEARD[][][] =
 	{ "camp", "r_camping" }, { "camper", "r_camping" }, { "camping", "r_camping" }, { "campers", "r_camping" },
 	{ "gg", "r_gg" }, { "ggs", "r_gg" }, { "ggwp", "r_gg" }, { "good game", "r_gg" },
 	{ "gl", "r_gl" }, { "hf", "r_gl" }, { "glhf", "r_gl" }, { "good luck", "r_gl" },
+	{ "bye", "r_bye" }, { "bye all", "r_bye" }, { "cya", "r_bye" }, { "see ya", "r_bye" }, { "see you", "r_bye" },
+	{ "gtg", "r_bye" }, { "g2g", "r_bye" }, { "got to go", "r_bye" }, { "gotta go", "r_bye" }, { "good night", "r_bye" },
+	{ "night all", "r_bye" }, { "gn", "r_bye" }, { "gn all", "r_bye" }, { "im off", "r_bye" }, { "laters", "r_bye" },
+	{ "cu", "r_bye" }, { "bb", "r_bye" }, { "byebye", "r_bye" },
 	{ "hi", "r_hi" }, { "hey", "r_hi" }, { "yo", "r_hi" }, { "sup", "r_hi" }, { "hello", "r_hi" }, { "hiya", "r_hi" },
 	{ "heya", "r_hi" }, { "hola", "r_hi" }, { "howdy", "r_hi" }, { "evening", "r_hi" }, { "whats up", "r_hi" },
 	{ "wassup", "r_hi" }, { "hai", "r_hi" }, { "ello", "r_hi" },
@@ -5242,6 +5247,7 @@ reply_style(const section[], &Float:chance, &who, &Float:second)
 	else if (equal(section, "r_gg"))        { chance = 0.5;  second = 0.3; }
 	else if (equal(section, "r_gl"))        { chance = 0.35; second = 0.15; }
 	else if (equal(section, "r_hi"))        { chance = 0.45; second = 0.2; }
+	else if (equal(section, "r_bye"))       { chance = 0.4;  second = 0.25; }
 	else if (equal(section, "r_lag"))       { chance = 0.3; }
 	else if (equal(section, "r_wait"))      { chance = 0.35; who = WHO_TEAM; }
 	else if (equal(section, "r_plan"))      { chance = 0.45; who = WHO_TEAM; }
@@ -5437,7 +5443,7 @@ bool:group_section(const section[])
 	if (equal(section, "r_irl_", 6))
 		return true
 	static const G[][] = { "r_group", "r_group_here", "r_here", "r_howru", "r_age", "r_from", "r_weather", "r_job", "r_irl", "r_tease",
-		"r_crude", "r_question", "r_hi", "r_bot", "r_gg", "r_gl", "r_map_good", "r_map_bad", "r_wb", "r_story", "r_life", "r_fun", "r_vibe" }
+		"r_crude", "r_question", "r_hi", "r_bye", "r_bot", "r_gg", "r_gl", "r_map_good", "r_map_bad", "r_wb", "r_story", "r_life", "r_fun", "r_vibe" }
 	for (new i = 0; i < sizeof G; i++)
 		if (equal(section, G[i]))
 			return true
@@ -6236,6 +6242,26 @@ bool:human_named(const part[])
 
 // How sure it is that msg is talking to this bot: 4 its first name, 3 another word of its
 // name, 2 the first five letters or more of a long one, 1 one letter off; 0 not at all
+// `part` in msg as the start of a word followed by an ending of up to four bytes (letters, an
+// apostrophe: "lamb'ı", "lambę", "lambam"), nothing after it but a space or the end
+bool:name_stem_in(const msg[], const part[])
+{
+	new pl = strlen(part), from = 0, at
+	while ((at = contain(msg[from], part)) != -1)
+	{
+		new s = from + at
+		from = s + 1
+		if (s > 0 && (isalnum(msg[s - 1]) || (msg[s - 1] & 0xFF) >= 0x80))
+			continue
+		new e = s + pl, k = 0
+		while (msg[e + k] && (isalpha(msg[e + k]) || msg[e + k] == 39 || (msg[e + k] & 0xFF) >= 0x80) && k <= 4)
+			k++
+		if (k >= 1 && k <= 4 && (!msg[e + k] || !isalnum(msg[e + k])))
+			return true
+	}
+	return false
+}
+
 name_score(const msg[], id)
 {
 	new parts[4][24], sec[24], best
@@ -6256,6 +6282,13 @@ name_score(const msg[], id)
 			if (common_word(parts[p]) && (p > 0 || !at_name(msg, parts[p])))
 				continue
 			best = max(best, p == 0 ? 4 : 3)
+			continue
+		}
+		// the name with a case ending, as most of the other languages put it ("lamba", "lamb'i",
+		// "lambam"): a few letters more, not a longer word
+		if (l >= 4 && !common_word(parts[p]) && name_stem_in(msg, parts[p]))
+		{
+			best = max(best, 3)
 			continue
 		}
 		// the start of the name as a word ("jor" for "jordan", "hunt" for "hunter"): counts when no
@@ -8731,7 +8764,9 @@ clause_intent(id, const c[], &arg, place[], plen)
 		return I_CONGA
 	static const SHOOTS[][] = { "shoot that", "shoot the", "shoot this", "shoot there", "shoot it", "shoot at that", "shoot at the",
 		"shoot here", "shoot where", "blow up the", "break the" }
-	if (any_in(c, SHOOTS, sizeof SHOOTS) || phrase_is(c, "shoot"))
+	// (languages that put the verb last: "lamb'i vur" reads "lambi shoot")
+	new cl = strlen(c)
+	if (any_in(c, SHOOTS, sizeof SHOOTS) || phrase_is(c, "shoot") || (cl > 6 && equal(c[cl - 6], " shoot")))
 		return I_SHOOT
 	static const PAIRS[][] = { "stick together", "stay together", "pair up", "buddy up", "team up", "go together", "stay with each other" }
 	if (any_in(c, PAIRS, sizeof PAIRS))
@@ -10653,25 +10688,7 @@ bool:fun_active(id)
 // "raj shoot lamb": the player named after "shoot" (not `not`), 0 none
 shoot_named(id, not)
 {
-	new m[128]
-	copy(m, charsmax(m), g_HumanMsg)
-	strtolower(m)
-	new at = contain(m, "shoot")
-	if (at < 0)
-		return 0
-	new best, score
-	for (new i = 1; i <= MaxClients; i++)
-	{
-		if (i == id || i == not || !is_user_alive(i))
-			continue
-		new sc = name_score(m[at + 5], i)
-		if (sc > score)
-		{
-			score = sc
-			best = i
-		}
-	}
-	return score >= 2 ? best : 0
+	return named_player(id, "shoot", not, true)
 }
 
 // Friendly fire's off (harmless), or they asked again within 30 s after "ff is on, you sure?"
@@ -10900,9 +10917,8 @@ Float:pair_heard(id, to, bool:team, bool:typed, Float:extra)
 		set_task(0.3, "task_pair_single", 0, data, 3)
 		return 0.5
 	}
-	new low[128]
-	copy(low, charsmax(low), g_HumanMsg)
-	normalize(low)
+	new low[192]
+	copy(low, charsmax(low), g_HeardMsg)
 	if (two_said(low))
 	{
 		new done[33], nd
@@ -11670,25 +11686,48 @@ public task_clan_pairs()
 // The player named after a word ("roast lamb", "something nice about raj"), 0 none
 named_after(id, const word[], not = 0)
 {
-	new m[128]
-	copy(m, charsmax(m), g_HumanMsg)
-	strtolower(m)
-	new at = contain(m, word)
-	if (at < 0)
-		return 0
-	new best, score
-	for (new i = 1; i <= MaxClients; i++)
+	return named_player(id, word, not, false)
+}
+
+// The player named after `word` in what was said ("roast lamb"), else anywhere in it: languages that
+// put the name first ("lamb'i giydir", "lamb 夸一下") and names with a case ending ("zjedź lamba").
+// Read in English first (g_HeardMsg), then as typed. alive: only the living
+named_player(id, const word[], not, bool:alive)
+{
+	new m[192]
+	for (new pass = 0; pass < 4; pass++)
 	{
-		if (i == not || i == id || !is_user_connected(i))
-			continue
-		new sc = name_score(m[at + strlen(word)], i)
-		if (sc > score)
+		if (pass < 2)
+			copy(m, charsmax(m), g_HeardMsg)
+		else
 		{
-			score = sc
-			best = i
+			copy(m, charsmax(m), g_HumanMsg)
+			utf8_lower(m, charsmax(m))
 		}
+		new from = 0
+		if (!(pass & 1))
+		{
+			new at = contain(m, word)
+			if (at < 0)
+				continue
+			from = at + strlen(word)
+		}
+		new best, score
+		for (new i = 1; i <= MaxClients; i++)
+		{
+			if (i == not || i == id || !is_user_connected(i) || (alive && !is_user_alive(i)))
+				continue
+			new sc = name_score(m[from], i)
+			if (sc > score)
+			{
+				score = sc
+				best = i
+			}
+		}
+		if (score >= 2)
+			return best
 	}
-	return score >= 2 ? best : 0
+	return 0
 }
 
 // "roast lamb", "raj say something nice about lamb": banter about someone, on demand (the
@@ -11698,11 +11737,17 @@ Float:roast_heard(id, to, it, bool:team, Float:extra)
 	new target = named_after(id, it == I_ROAST ? "roast" : "about", to)
 	if (!target)
 		target = named_after(id, it == I_ROAST ? "of" : "nice", to)
-	new low[128]
-	copy(low, charsmax(low), g_HumanMsg)
-	strtolower(low)
+	new low[192]
+	copy(low, charsmax(low), g_HeardMsg)
 	if (!target && (word_in(low, "me") || word_in(low, "myself")))
 		target = id
+	// the only name in it is the one it's about ("roast caleb", "calebi giydir"), not who's asked:
+	// another bot says it
+	if (!target && to)
+	{
+		target = to
+		to = 0
+	}
 	new speaker = to && is_user_connected(to) && can_answer(to, id) ? to : 0
 	if (!speaker)
 		speaker = talker_mate(id)
@@ -12123,9 +12168,8 @@ Float:rule_heard(id, to, rule, bool:team, Float:extra)
 {
 	if (teams_off() && !to)
 		return -1.0
-	new low[128]
-	copy(low, charsmax(low), g_HumanMsg)
-	normalize(low)
+	new low[192]
+	copy(low, charsmax(low), g_HeardMsg)
 	new bool:next = word_in(low, "next round") || word_in(low, "next")
 	new bool:one = rule == RULE_AWP && (word_in(low, "1v1") || word_in(low, "me"))
 	new list[32]
@@ -13261,18 +13305,17 @@ Float:request(id, to, it, arg, const place[], bool:team, bool:typed, Float:extra
 	// ones close by; "follow me", "come here" maybe one more. The first one being busy doesn't
 	// stop the rest, and if it didn't take it, the first that does may say so
 	// (the silly ones to the whole team, "everybody dance", "everyone line up": every one may)
-	new bool:teamfun = fun && it != I_KYS && it != I_SPRAY && (it == I_LINEUP || it == I_GUNPILE || team_asked(g_HumanMsg))
+	new bool:teamfun = fun && it != I_KYS && it != I_SPRAY && (it == I_LINEUP || it == I_GUNPILE || team_asked(g_HeardMsg))
 	if (!to && (it == I_GOTO || it == I_HOLD || it == I_FOLLOW || it == I_COME || it == I_GUARD || teamfun))
 	{
 		// (a call to the team: every teammate hears it and decides for itself)
 		new more = (it == I_GOTO || it == I_HOLD || teamfun) ? 31 : it == I_GUARD ? 3 : (random_float(0.0, 1.0) < 0.35 ? 1 : 0)
 		// ("can you guys follow me", "everyone come here": the whole team, not one or two)
-		if ((it == I_FOLLOW || it == I_COME) && team_asked(g_HumanMsg))
+		if ((it == I_FOLLOW || it == I_COME) && team_asked(g_HeardMsg))
 			more = 31
 		// ("you two follow me", "both of you hold here": the two nearest; "anyone come here": one or two)
-		new low[128]
-		copy(low, charsmax(low), g_HumanMsg)
-		normalize(low)
+		new low[192]
+		copy(low, charsmax(low), g_HeardMsg)
 		if (two_said(low) && !count)
 			more = 1
 		// ("one of you go long": that many, the closest; the one asked first counts)
@@ -13361,9 +13404,8 @@ Float:request(id, to, it, arg, const place[], bool:team, bool:typed, Float:extra
 	}
 	// "fake b with the nades": the ones faking throw what they have at it on the way; "dont peek,
 	// wait for me": held till they swing, then they swing with them
-	new low[128]
-	copy(low, charsmax(low), g_HumanMsg)
-	normalize(low)
+	new low[192]
+	copy(low, charsmax(low), g_HeardMsg)
 	new bool:nades = fakeTo && (word_in(low, "nade") || word_in(low, "nades") || word_in(low, "util") || word_in(low, "utility")
 		|| word_in(low, "smokes") || word_in(low, "flashes"))
 	new bool:swing = it == I_HOLD && (contain(low, "peek") != -1 || word_in(low, "wait for me") || word_in(low, "swing"))
@@ -13897,6 +13939,7 @@ heard_line(id, const said[], bool:team, bool:typed)
 	g_SaidLang[id] = said_lang
 	g_SaidLangAt[id] = get_gametime()
 	normalize(msg)
+	copy(g_HeardMsg, charsmax(g_HeardMsg), msg)
 	// "timeleft", "nextmap": the server answers those itself
 	new first[16]
 	copyc(first, charsmax(first), msg, ' ')
@@ -17333,6 +17376,40 @@ public cmd_selftest()
 			new bool:ok = equal(LS_LANG_DIR[l], LT[i][0]) && (!want[0] || contain(m, want) != -1) && (LS[i] == 0.0 || floatabs(secs - LS[i]) < 0.01)
 			ok ? pass++ : fail++
 			server_print("[selftest] %s %s ^"%s^" -> %s ^"%s^" %.0f", ok ? "PASS" : "FAIL", LT[i][0], LT[i][1], LS_LANG_DIR[l], m, secs)
+		}
+	}
+	// someone named in another language's order, before or after the verb, with or without a case
+	// ending ("lamb'i giydir", "zjedź lamba", "lamb 夸一下"): the order, and the name found in it
+	{
+		static const NT[][] = { "tr", "lamb'i giydir", "tr", "lamb hakkında güzel bir şey söyle", "tr", "lamb'i vur", "de", "lamb rösten",
+			"pl", "zjedź lamba", "ru", "obosri lamb", "ru", "похвали lamba", "uk", "підколи lamb", "zh-CN", "lamb 夸一下",
+			"es", "búrlate de lamb", "pt-BR", "zoa o lamb", "lv", "lamba izsmej", "en", "say something nice about lamb" }
+		static const NI[] = { I_ROAST, I_PRAISE, I_SHOOT, I_ROAST, I_ROAST, I_ROAST, I_PRAISE, I_ROAST, I_PRAISE, I_ROAST, I_ROAST, I_ROAST, I_PRAISE }
+		for (new i = 0; i < sizeof NI; i++)
+		{
+			new m[192], list[3], args[3], places[3][32], targets[3][4], ntargets[3]
+			copy(m, charsmax(m), NT[i * 2 + 1])
+			new l = understand(0, m, charsmax(m))
+			normalize(m)
+			new n = parse_intents(0, m, list, args, places, targets, ntargets)
+			new bool:ok = equal(LS_LANG_DIR[l], NT[i * 2]) && n > 0 && list[0] == NI[i] && (word_in(m, "lamb") || name_stem_in(m, "lamb"))
+			ok ? pass++ : fail++
+			server_print("[selftest] %s named %s ^"%s^" -> ^"%s^" %d (want %d)", ok ? "PASS" : "FAIL", NT[i * 2], NT[i * 2 + 1], m, n > 0 ? list[0] : 0, NI[i])
+		}
+	}
+	// a goodbye in any language is a goodbye ([r_bye])
+	{
+		static const BY[][] = { "bye all", "gtg", "пока всем", "tschüss leute", "chau", "nara", "do zobaczenia", "tchau galera", "görüşürüz", "бувайте", "拜拜", "atā" }
+		for (new i = 0; i < sizeof BY; i++)
+		{
+			new m[192], sec[24]
+			copy(m, charsmax(m), BY[i])
+			understand(0, m, charsmax(m))
+			normalize(m)
+			classify(m, sec, charsmax(sec))
+			new bool:ok = bool:equal(sec, "r_bye")
+			ok ? pass++ : fail++
+			server_print("[selftest] %s bye ^"%s^" -> ^"%s^" %s", ok ? "PASS" : "FAIL", BY[i], m, sec[0] ? sec : "-")
 		}
 	}
 	// orders said by voice or typed: what each is taken as (none of them small talk); I_ values,
