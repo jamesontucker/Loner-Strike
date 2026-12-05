@@ -694,7 +694,7 @@
   "dockPanels": {
     "content": "Sisu",
     "inspect": "Inspektor",
-    "outline": "Ülevaade",
+    "outline": "Struktuur",
     "textures": "Tekstuurid",
     "gameplay": "Mängulisus",
     "budget": "Eelarve",
@@ -1527,7 +1527,7 @@
     "keyDragToSplit": "{{key}}+lohista serva või tahu keskkohta, et see poolitada."
   },
   "commands": {
-    "lockedItCantBePicked": "Lukus: seda ei saa vaadetes valida, kuni lukust avad (paneel „Ülevaade“ või kõigi jaoks Shift+L).",
+    "lockedItCantBePicked": "Lukus: seda ei saa vaadetes valida, kuni lukust avad (paneel „Struktuur“ või kõigi jaoks Shift+L).",
     "newMap": "Uus kaart",
     "openAProject": "Ava projekt…",
     "importAMap": "Impordi .map…",
@@ -1650,7 +1650,7 @@
     "loadPointfile": "Laadi pointfile…",
     "showOrHideTheLeak": "Näita või peida lekkejoon",
     "compileAndPlay": "Kompileeri ja mängi…",
-    "outline": "Ülevaade",
+    "outline": "Struktuur",
     "textures": "Tekstuurid",
     "propertiesOfWhatsPicked": "Valitu omadused",
     "findACommand": "Otsi käsku…",
@@ -2062,7 +2062,7 @@
     "rightLower": "Parem, alumine",
     "bottom": "All",
     "defaultUnrealLike": "Vaikimisi (Unreali sarnane)",
-    "outlineAboveInspect": "Ülevaade inspektori kohal paremal; sisu, mängulisus ja ülejäänu all",
+    "outlineAboveInspect": "Struktuur inspektori kohal paremal; sisu, mängulisus ja ülejäänu all",
     "hammer": "Hammer",
     "propertiesAndTextures": "Omadused ja tekstuurid paremal, kontrollid ja kompileerimine all, koos nelja vaatega",
     "allOnTheRight": "Kõik paremal",

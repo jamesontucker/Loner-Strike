@@ -389,7 +389,7 @@
     "usedByNodes_one": "Kasutab {{count}} sõlm.",
     "usedByNodes_other": "Kasutab {{count}} sõlme.",
     "startsAt00": "Algab väärtusest 0 0 0",
-    "drag": "Lohista see vasakult lõuendile, et saada „Koosta“; „Lahuta“, „Määra väli“ ja selle massiivid on sõlmede otsingus.",
+    "drag": "Lohista see vasakult lõuendile, et saada „Loo“; „Lahuta“, „Määra väli“ ja selle massiivid on sõlmede otsingus.",
     "makeANewOne": {
       "struct": "Tee uus ja kasuta seda siin (ka: + „Struktuurid“ kõrval, vasakul paneelis „Minu režiim“)",
       "enum": "Tee uus ja kasuta seda siin (ka: + „Loendid“ kõrval, vasakul paneelis „Minu režiim“)",
@@ -1239,7 +1239,7 @@
   "nodeName": {
     "get": "Loe {{name}}",
     "set": "Määra {{name}}",
-    "make": "Koosta {{name}}",
+    "make": "Loo {{name}}",
     "break": "Lahuta {{name}}",
     "macroIn": "{{name}}: sisse",
     "macroOut": "{{name}}: välja",
@@ -1258,7 +1258,7 @@
       "tline": "selle ajajoone sõlm (või see, mis on juba paigutatud)",
       "table": "„Loe rida“ · Alt (⌥): „Iga rea kohta“",
       "enum": "Lüliti selle järgi · Ctrl (⌘): üks selle väärtustest",
-      "struct": "„Koosta“ · Alt (⌥): „Lahuta“"
+      "struct": "„Loo“ · Alt (⌥): „Lahuta“"
     },
     "varGone": "Seda muutujat pole enam olemas.",
     "fnGone": "Seda funktsiooni pole enam olemas.",
