@@ -290,9 +290,9 @@ export function fmtList(items: string[], type: "conjunction" | "unit" = "conjunc
   if (LF) return new LF(locale(), { type, style: "long" }).format(items);
   return items.join(tr("common:listSep"));
 }
-/** A list the user typed: split at commas, semicolons and their full-width/CJK forms (， 、 ；),
+/** A list the user typed: split at commas, semicolons and their full-width/CJK and Arabic-script forms (， 、 ； ، ؛),
  *  trimmed, empties dropped. Nobody has to switch to an English comma. */
-export const LIST_SEPARATORS = /[,，、;；]/;
+export const LIST_SEPARATORS = /[,，、;；،؛]/;
 export const splitList = (text: string) => text.split(LIST_SEPARATORS).map((x) => x.trim()).filter(Boolean);
 /** A name in the current language's quotation marks (common:quoted). */
 export const quoted = (text: string) => tr("common:quoted", { text });
