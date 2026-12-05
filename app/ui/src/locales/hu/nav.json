@@ -1,0 +1,183 @@
+{
+  "sections": "Részek",
+  "section": {
+    "play": "Játék",
+    "bots": "Botok",
+    "match": "Szabályok",
+    "fun": "Effektek",
+    "addons": "Kiegészítők",
+    "extras": "Rotáció és extrák",
+    "players": "Játékosok",
+    "community": "Moderálás",
+    "stats": "Statisztika",
+    "admins": "Adminok",
+    "welcome": "Üdvözlőoldal",
+    "friends": "Haverokkal",
+    "browser": "Szerverkereső",
+    "maps": "Pályák",
+    "mods": "Modok",
+    "skins": "Skinek és modellek",
+    "sounds": "Hangok",
+    "more": "Továbbiak",
+    "servers": "Szerverek",
+    "tools": "Eszközök",
+    "settings": "Beállítások"
+  },
+  "group": {
+    "game": "Játék",
+    "people": "Emberek",
+    "online": "Online",
+    "library": "Gyűjteményem",
+    "hosting": "Hosting",
+    "tools": "Eszközök",
+    "app": "App"
+  },
+  "beta": "Béta",
+  "funTitle": "Fun és effektek",
+  "needsHostedGame": "Saját hostolt játék kell hozzá",
+  "needsGame": "Futó játék kell hozzá",
+  "yourGame": "Saját játékod",
+  "gameSwitch": {
+    "back": "Vissza a saját játékodhoz",
+    "backThenSwitch": "Vissza a saját játékodhoz, majd váltás erre: {{game}}"
+  },
+  "mine": {
+    "head": "Saját játékom",
+    "title": "Ezek az oldalak a saját játékodhoz tartoznak, nem ehhez: {{server}}",
+    "titleGame": "Ezek az oldalak a saját játékodhoz ({{game}}) tartoznak, nem ehhez: {{server}}",
+    "theServer": "a szerver"
+  },
+  "switchGame": {
+    "unsaved": "Játékot váltasz a módosítások mentése nélkül?",
+    "ok": "Váltás",
+    "whileOpen": "Váltasz erre: {{game}}? A megnyitott játék tovább fut, de az app ezt mutatja ({{game}}), amíg vissza nem váltasz.",
+    "busy": "Váltás: {{game}}…"
+  },
+  "leave": {
+    "unsaved": "Kilépsz a módosítások mentése nélkül?",
+    "ok": "Kilépés"
+  },
+  "update": {
+    "checkFailed": "Nem sikerült frissítést keresni.",
+    "outInstall": "Megjelent a Loner-Strike {{version}}. Telepítsd a „Beállítások” oldalon.",
+    "latest": "A legújabb verziót használod.",
+    "checking": "Frissítések keresése…",
+    "didntInstall": "A frissítés nem települt.",
+    "installedRestarting": "Telepítve. Újraindítás…",
+    "installingVersion": "Loner-Strike {{version}} telepítése…",
+    "out": "Megjelent a Loner-Strike {{version}}",
+    "details": "Részletek",
+    "install": "Telepítés",
+    "restarting": "Újraindítás…",
+    "installing": "Telepítés…",
+    "hide": "Elrejtés a következő frissítésig"
+  },
+  "attention": {
+    "servers": "{{n}} megnézendő: szerverek, amelyekre frissítés vár, nem válaszolnak, összeomlás miatt leálltak, nincs befejezve a beállításuk vagy újraindításra várnak",
+    "mods": "{{n}} frissítendő: a Loner-Strike részei, amelyekre frissítés vár",
+    "community": "{{n}} elolvasandó: játékosjelentések, amelyeket még senki nem nézett meg",
+    "settings": "{{n}} frissítés a Loner-Strike-hoz"
+  },
+  "splash": {
+    "signedOut": "Nem vagy bejelentkezve",
+    "notAnswering": "A Loner-Strike nem válaszol",
+    "serverDidntStart": "Az app saját szervere nem indult el. Indítsd újra a Loner-Strike-ot.",
+    "cantReachComputer": "Nem érem el a gépedet. Nézd meg, hogy be van-e kapcsolva, és ugyanazon a wifin van-e, mint ez a telefon.",
+    "loading": "Betöltés…",
+    "cantReach": "Nem érem el a Loner-Strike-ot"
+  },
+  "phoneSetup": {
+    "title": "Fejezd be a beállítást a gépeden",
+    "text": "A Loner-Strike még nincs beállítva. Nyisd meg azon a gépen, amelyiken a játék van, állítsd be ott, és ez az oldal megtelik.",
+    "checkAgain": "Ellenőrzés újra",
+    "useAnyway": "Használat így is"
+  },
+  "foot": {
+    "website": "Weboldal",
+    "docs": "Dokumentáció",
+    "madeBy": "Készítette: <link>nanoshrine</link>"
+  },
+  "more": {
+    "tab": "Továbbiak",
+    "toLookAt": "{{n}} megnézendő",
+    "sheet": "További részek",
+    "mine": "Ezek a saját játékodat nyitják meg, nem ezt: {{server}}."
+  },
+  "serverState": {
+    "unreachable": "nem érhető el",
+    "running": "fut",
+    "settingUp": "beállítás alatt",
+    "failed": "nincs befejezve",
+    "crashed": "összeomlott",
+    "stopped": "leállítva"
+  },
+  "servers": {
+    "all": "Minden szerver",
+    "allCount": "Minden szerver ({{n}})",
+    "shared": "Megosztott",
+    "sharedWithYou": "megosztva veled",
+    "admin": "Admin",
+    "moderator": "Moderátor",
+    "new": "Új szerver"
+  },
+  "tools": {
+    "overview": "Áttekintés",
+    "updatesReady_one": "{{count}} frissítés kész",
+    "updatesReady_other": "{{count}} frissítés kész",
+    "communityUpdatesReady_one": "{{count}} közösségi frissítés kész",
+    "communityUpdatesReady_other": "{{count}} közösségi frissítés kész"
+  },
+  "working": {
+    "more": "(+{{n}} további)"
+  },
+  "strip": {
+    "cantReach": "Nem érhető el",
+    "notHosting": "Nincs hostolt játék",
+    "notRunning": "Nem fut",
+    "players_one": "{{n}}/{{max}} játékos",
+    "players_other": "{{n}}/{{max}} játékos",
+    "bots_one": "({{count}} bot)",
+    "bots_other": "({{count}} bot)",
+    "left": "még {{time}}",
+    "next": "következő: {{map}}",
+    "paused": "Szüneteltetve",
+    "recording": "Felvétel",
+    "scoreRounds": "Megnyert körök: T {{t}}, CT {{ct}}",
+    "scoreKills": "Killek: T {{t}}, CT {{ct}}",
+    "scoreKillsByTeam": "Killek csapatonként: T {{t}}, CT {{ct}}",
+    "rounds": "kör",
+    "kills": "kill",
+    "updating": "Frissítés…",
+    "healthTab": "Az „Állapot” fül",
+    "updateWaiting": "Frissítés vár",
+    "reconnecting": "Újracsatlakozás…",
+    "live": "Élő"
+  },
+  "uptime": {
+    "justStarted": "most indult",
+    "min": "{{m}} perce fut",
+    "hours": "{{h}} ó {{m}} perce fut",
+    "days": "{{d}} nap {{h}} órája fut"
+  },
+  "where": {
+    "server": "Szerver: <b>{{name}}</b>",
+    "sharedAdmin": "megosztva veled adminként",
+    "sharedModerator": "megosztva veled moderátorként",
+    "back": "Vissza a saját játékomhoz",
+    "yourGame": "Saját játékod"
+  },
+  "waiting": {
+    "gameOpenComputer": "Ez egy általad hostolt játékban működik. A(z) {{game}} nyitva van, de nem hostol játékot: indíts egyet a „New Game” menüjéből, vagy válassz egyet a „Játék” oldalon, és a Loner-Strike újraindítja.",
+    "gameOpenPhone": "Ez egy általad hostolt játékban működik. A(z) {{game}} nyitva van, de nem hostol játékot: indíts egyet a „New Game” menüjéből, vagy zárd be a gépen, és indíts egyet a „Játék” oldalon.",
+    "start": "Ez egy általad hostolt játékban működik. Indíts egyet a „Játék” oldalon, és ez az oldal megtelik.",
+    "goToPlay": "Irány a Játék",
+    "startGame": "Játék indítása",
+    "notSetUp": "A Loner-Strike még nincs beállítva ehhez a játékhoz, így nincs mit irányítani.",
+    "setUp": "Beállítás"
+  },
+  "homeHint": {
+    "ios": "Tedd a Loner-Strike-ot a kezdőképernyőre: koppints a <b>Megosztás</b> gombra, majd a <b>Főképernyőhöz adás</b> lehetőségre. Úgy nyílik meg, mint egy app.",
+    "android": "Tedd a Loner-Strike-ot a kezdőképernyőre: koppints a <b>⋮</b> ikonra, majd a <b>Hozzáadás a kezdőképernyőhöz</b> lehetőségre.",
+    "gotIt": "Értem"
+  }
+}
