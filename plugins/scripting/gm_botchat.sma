@@ -1159,23 +1159,24 @@ public plugin_cfg()
 // gm_botchat_reload re-reads them.
 
 #define ORDER_LEN 112
-// a phrase: its byte length, then the phrase and its English
-#define OE_LEN  0
-#define OE_FROM 1
-#define OE_TO   (OE_FROM + ORDER_LEN)
-#define OE_SIZE (OE_TO + ORDER_LEN)
+#define ORD_SHORT 20
+#define ORD_LONG  72
+#define ORD_ENG   48
+// a phrase while the tables load: the phrase, then its byte length and its English (g_OrdEng)
+#define OE_LEN  ORD_LONG
+#define OE_ENG  (ORD_LONG + 1)
+#define OE_SIZE (ORD_LONG + 2)
 new Array:g_Ord[LS_LANGS], Array:g_OrdWords[LS_LANGS]
+// (at most this many phrases in one language's table)
+#define ORDER_MAX 16384
 // a language whose distress lines are really caught (lang_guard): only those may go to the model
-new bool:g_LangGuard[LS_LANGS], g_LangGuardN[LS_LANGS]
+new bool:g_LangGuard[LS_LANGS], g_LangGuardN[LS_LANGS], bool:g_LangGuardDone[LS_LANGS]
 #define LANG_GUARD_MIN 8
 // the same phrases, sorted, kept small (38 tables, some of thousands of phrases): a phrase of up to
 // ORD_SHORT bytes in g_OrdShort, a longer one in g_OrdLong, and its English once in g_OrdEng (the
 // tables share a few thousand English phrases); g_OrdKey has, for each phrase in order, its first
 // two bytes as a key into a line's byte pairs (PAIR_KEYS: always looked at, so the 38 tables
 // aren't all searched for every line), which array it's in and where, and g_OrdTo its English's index
-#define ORD_SHORT 20
-#define ORD_LONG  72
-#define ORD_ENG   48
 new Array:g_OrdShort[LS_LANGS], Array:g_OrdLong[LS_LANGS], Array:g_OrdTo[LS_LANGS], Array:g_OrdKey[LS_LANGS]
 new Array:g_OrdEng, Trie:g_OrdEngAt
 #define PAIR_KEYS 4096
@@ -1257,12 +1258,25 @@ orders_load()
 	}
 	while (next_file(h, file, charsmax(file)))
 	close_dir(h)
-	// longest first, so "go b slow" wins over "go b"
-	new e[OE_SIZE], from[ORDER_LEN], to[ORDER_LEN]
+	// longest first, so "go b slow" wins over "go b" (counted out by length: a sort with a
+	// callback is slow on tables of thousands)
+	new from[ORDER_LEN]
+	static order[ORDER_MAX], at_len[ORD_LONG + 1]
 	for (new l = 0; l < LS_LANGS; l++)
 	{
-		if (ArraySize(g_Ord[l]) > 1)
-			ArraySort(g_Ord[l], "order_longer")
+		new n = min(ArraySize(g_Ord[l]), ORDER_MAX)
+		for (new k = 0; k <= ORD_LONG; k++)
+			at_len[k] = 0
+		for (new i = 0; i < n; i++)
+			at_len[ArrayGetCell(g_Ord[l], i, OE_LEN)]++
+		for (new k = ORD_LONG, pos = 0; k >= 0; k--)
+		{
+			new c = at_len[k]
+			at_len[k] = pos
+			pos += c
+		}
+		for (new i = 0; i < n; i++)
+			order[at_len[ArrayGetCell(g_Ord[l], i, OE_LEN)]++] = i
 		if (g_OrdKey[l] == Invalid_Array)
 		{
 			g_OrdShort[l] = ArrayCreate(ORD_SHORT + 1)
@@ -1274,23 +1288,11 @@ orders_load()
 		ArrayClear(g_OrdLong[l])
 		ArrayClear(g_OrdTo[l])
 		ArrayClear(g_OrdKey[l])
-		for (new i = 0; i < ArraySize(g_Ord[l]); i++)
+		for (new k = 0; k < n; k++)
 		{
-			ArrayGetArray(g_Ord[l], i, e)
-			for (new k = 0; k < ORDER_LEN; k++)
-			{
-				from[k] = e[OE_FROM + k]
-				to[k] = e[OE_TO + k]
-			}
-			from[ORD_LONG - 1] = 0
-			to[ORD_ENG - 1] = 0
-			new at
-			if (!TrieGetCell(g_OrdEngAt, to, at))
-			{
-				at = ArrayPushString(g_OrdEng, to)
-				TrieSetCell(g_OrdEngAt, to, at)
-			}
-			ArrayPushCell(g_OrdTo[l], at)
+			new i = order[k]
+			ArrayGetString(g_Ord[l], i, from, ORD_LONG - 1)
+			ArrayPushCell(g_OrdTo[l], ArrayGetCell(g_Ord[l], i, OE_ENG))
 			new bool:long = strlen(from) > ORD_SHORT
 			new idx = ArrayPushString(long ? g_OrdLong[l] : g_OrdShort[l], from)
 			new key = (from[0] == '#' || !from[1] || from[1] == '#') ? PAIR_KEYS : pair_key(from[0], from[1])
@@ -1308,46 +1310,53 @@ orders_load()
 // LANG_GUARD_MIN or more that work, or the language keeps its written lines (ai_lang_ok).
 lang_guard()
 {
-	g_LangGuard[0] = true
-	for (new l = 1; l < LS_LANGS; l++)
+	// (worked out when a language is first asked about, lang_guard_ok: reading a table's distress
+	// phrases means a language check against all the tables for each, too slow for every map start)
+	for (new l = 0; l < LS_LANGS; l++)
 	{
-		g_LangGuard[l] = false
+		g_LangGuardDone[l] = l == 0
+		g_LangGuard[l] = l == 0
 		g_LangGuardN[l] = 0
-		if (g_OrdKey[l] == Invalid_Array)
-			continue
-		new from[ORDER_LEN], to[ORDER_LEN], m[192], tried
-		for (new i = 0; i < ord_count(l); i++)
-		{
-			ord_to(l, i, to, charsmax(to))
-			if (!distress_line(to))
-				continue
-			ord_from(l, i, from, charsmax(from))
-			copy(m, charsmax(m), from)
-			tried++
-			if (understand(0, m, charsmax(m)) != l)
-				continue
-			normalize(m)
-			if (distress_line(m))
-				g_LangGuardN[l]++
-		}
-		g_LangGuard[l] = g_LangGuardN[l] >= LANG_GUARD_MIN
-		if (!g_LangGuard[l] && tried)
-			log_amx("[botchat] %s: only %d of %d distress phrases are caught, so the model isn't used in it", LS_LANG_DIR[l], g_LangGuardN[l], tried)
 	}
 }
 
-public order_longer(Array:a, i1, i2, const data[], size)
+bool:lang_guard_ok(l)
 {
-	new l1 = ArrayGetCell(a, i1, OE_LEN), l2 = ArrayGetCell(a, i2, OE_LEN)
-	return l1 > l2 ? -1 : l1 < l2 ? 1 : 0
+	if (l < 0 || l >= LS_LANGS)
+		return false
+	if (g_LangGuardDone[l])
+		return g_LangGuard[l]
+	g_LangGuardDone[l] = true
+	if (g_OrdKey[l] == Invalid_Array)
+		return false
+	new from[ORDER_LEN], to[ORDER_LEN], m[192], tried
+	for (new i = 0; i < ord_count(l) && g_LangGuardN[l] < LANG_GUARD_MIN; i++)
+	{
+		ord_to(l, i, to, charsmax(to))
+		if (!distress_line(to))
+			continue
+		ord_from(l, i, from, charsmax(from))
+		copy(m, charsmax(m), from)
+		tried++
+		if (understand(0, m, charsmax(m)) != l)
+			continue
+		normalize(m)
+		if (distress_line(m))
+			g_LangGuardN[l]++
+	}
+	g_LangGuard[l] = g_LangGuardN[l] >= LANG_GUARD_MIN
+	if (!g_LangGuard[l] && tried)
+		log_amx("[botchat] %s: only %d of %d distress phrases are caught, so the model isn't used in it", LS_LANG_DIR[l], g_LangGuardN[l], tried)
+	return g_LangGuard[l]
 }
+
 
 orders_load_from(const path[], l)
 {
 	new f = fopen(path, "rt")
 	if (!f)
 		return
-	new line[256], e[OE_SIZE], from[ORDER_LEN], to[ORDER_LEN], bool:words
+	new line[256], from[ORDER_LEN], to[ORDER_LEN], bool:words
 	while (!feof(f))
 	{
 		fgets(f, line, charsmax(line))
@@ -1384,13 +1393,17 @@ orders_load_from(const path[], l)
 			utf8_fold(from, charsmax(from))
 		if (!from[0] || !to[0])
 			continue
-		e[OE_LEN] = strlen(from)
-		for (new i = 0; i < ORDER_LEN; i++)
+		from[ORD_LONG - 1] = 0
+		to[ORD_ENG - 1] = 0
+		new at
+		if (!TrieGetCell(g_OrdEngAt, to, at))
 		{
-			e[OE_FROM + i] = from[i]
-			e[OE_TO + i] = to[i]
+			at = ArrayPushString(g_OrdEng, to)
+			TrieSetCell(g_OrdEngAt, to, at)
 		}
-		ArrayPushArray(g_Ord[l], e)
+		new idx = ArrayPushString(g_Ord[l], from)
+		ArraySetCell(g_Ord[l], idx, strlen(from), OE_LEN)
+		ArraySetCell(g_Ord[l], idx, at, OE_ENG)
 	}
 	fclose(f)
 }
@@ -14613,11 +14626,11 @@ json_field(out[], len, const key[], const value[], bool:comma = true)
 bool:ai_lang_ok(bot, human)
 {
 	new l = speak_lang(bot, human)
-	if (!g_LangGuard[l])
-		return false
 	new list[64]
 	get_pcvar_string(g_pAiLangs, list, charsmax(list))
-	return word_in(list, LS_LANG_CODE[l]) || word_in(list, LS_LANG_DIR[l])
+	if (!word_in(list, LS_LANG_CODE[l]) && !word_in(list, LS_LANG_DIR[l]))
+		return false
+	return lang_guard_ok(l)
 }
 
 // The language a model's reply is written in, read the way a player's line is (its letters, then
@@ -17645,7 +17658,7 @@ public cmd_selftest()
 		for (new i = 0; i < sizeof GL; i++)
 		{
 			new l = ls_lang_index(GL[i])
-			new bool:ok = l > 0 && g_LangGuard[l]
+			new bool:ok = l > 0 && lang_guard_ok(l)
 			ok ? pass++ : fail++
 			server_print("[selftest] %s guard %s: %d distress phrases caught", ok ? "PASS" : "FAIL", GL[i], l > 0 ? g_LangGuardN[l] : 0)
 		}
@@ -17819,7 +17832,7 @@ public cmd_selftest()
 		{ "pt-PT", "fica cá até plantarem a bomba", "" },
 		{ "kk", "соңымнан ер", "follow me" },
 		{ "kk", "бәрің секіріңдер", "everyone" },
-		{ "kk", "2 минут мені жап", "cover me" },
+		{ "kk", "мені 2 минут қорға", "cover me" },
 		{ "kk", "биле", "dance" },
 		{ "kk", "бомба қайда", "bomb" },
 		{ "kk", "sonymnan er", "follow me" },
@@ -17843,7 +17856,7 @@ public cmd_selftest()
 		{ "vi", "theo toi", "follow me" },
 		{ "id", "ikuti aku", "follow me" },
 		{ "id", "semuanya lompat", "everyone" },
-		{ "id", "lindungi aku selama 2 menit", "cover me" },
+		{ "id", "lindungin gue 2 menit", "cover me" },
 		{ "id", "joget dong", "dance" },
 		{ "id", "bomnya di mana", "bomb" },
 		{ "id", "ikutin gue", "follow me" },
