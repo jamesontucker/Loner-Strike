@@ -215,7 +215,7 @@ list Acak dari daftar · Always Selalu · Mostly Hampir selalu · Their own way 
 | plugin | plugin | |
 | preset | preset (kept) | |
 | rotation | rotasi map | Rotation & extras = Rotasi & ekstra |
-| Get more | Cari lagi | the downloads page (maps, mods, packs) |
+| Get more | Tambah konten | the downloads page (maps, mods, packs); "Cari lagi" is Look again |
 | Community | Komunitas | |
 | Moderation / Stats | Moderasi / Statistik | |
 | Players / Friends / Admins | Pemain / Teman / Admin | |
@@ -493,3 +493,73 @@ Follows docs/i18n-glossary/feature-names.md.
 Why kept: Indonesian gamers write these words in English in every Facebook group, Kaskus thread and
 YouTube title (callout, crosshair, config, replay, demo, preset, addon, timeline, kit, beta); the
 Indonesian forms ("tayangan ulang", "rekaman demo", "prasetel", "pengaya") read like a manual.
+
+## Settled while translating (2026-12)
+
+### Studio nodes
+- Runs when X = Berjalan saat X · Runs this node = Menjalankan node ini · Goes on when it's done = Lanjut setelah selesai
+- "X prints what it gives to the server console." = “X” menampilkan apa yang diberikannya di konsol server.
+- "When a round starts, X runs / is read and printed..." = Saat round dimulai, “X” berjalan / dibaca dan ditampilkan di konsol server.
+- Leave it empty to use the setting = Kosongkan untuk memakai setting node · A wire into the pin of the same name is used instead = Kalau ada kabel di pin dengan nama yang sama, kabel itu yang dipakai.
+- an entity (a thing in the map) = entity (benda di map) · Picked from this mode's own pieces = Dipilih dari bagian-bagian milik mode ini.
+- nobody (empty player) = kosong
+- Branch = Percabangan · Compare = Bandingkan · And / Or = Dan / Atau · Not = Bukan · Math = Matematika · Random Number = Angka acak
+- For Each Player = Untuk tiap pemain · For Each Creature = Untuk tiap makhluk · Strip Weapons = Lucuti senjata · Count Alive = Hitung yang hidup
+- Get/Set Variable = Ambil/Atur variabel · Add To Variable = Tambah ke variabel · Stop Timers = Stop timer
+- Zone Hurt Player = Zona melukai pemain · Point Captured/Lost = Titik direbut/lepas · capture point = titik rebut
+- Spawn collision: Selalu spawn, abaikan tabrakan · Coba tempat terdekat, tapi tetap spawn · Coba tempat terdekat, jangan spawn kalau masih terhalang · Jangan spawn kalau terhalang · Coba lagi tiap N detik, sampai M percobaan; If the spot is blocked = Kalau tempatnya terhalang; Face the way At entity faces = Ikuti arah hadap entity
+- Pins: At entity Di entity · At position Di posisi · Local offset (forward, right, up) Offset lokal (depan, kanan, atas) · Rotation offset Offset rotasi · Spawned Muncul · Failed Gagal · Success Berhasil · Moved Dipindah · Failure reason Alasan gagal · Max distance Jarak maks · Do (op) Operasi · In Masuk
+- Times (repeat count) label = Berapa kali; Every (s) = Setiap (dtk)
+- Knock Down (kd node) = Tumbangkan (not "Jatuhkan": clashes with Drop Weapon "Jatuhkan senjata"); Knocked Down event = Pemain tumbang; Got Up = Pemain bangun; Get Up = Bangunkan; Bled Out = Kehabisan darah; Is Knocked Down = Tumbang?; Knocked Down On = Aktifkan tumbang
+- Get Transform = Ambil transform · Get Entity Transform = Ambil transform entity · Select = Pilih nilai · Players In Radius = Pemain dalam radius · Entities In Radius = Entity dalam radius · Find Entities = Cari entity · Arrays > For Each = Array > Untuk tiap
+- Player About To Be Hurt = Pemain akan terluka · Play Sound 2D = Putar suara 2D · Remove Weapon = Hapus senjata · Switch To Weapon = Ganti ke senjata · Color (node) = Warna · Make Color = Buat warna
+- modifier = modifier · Times (multiplier) = Pengali · percent written 40% (no space)
+- Casting = Casting (kept, programming term) · As Player/Creature = Sebagai pemain/makhluk · Kind Of = Jenis entity · Component Kind Of = Jenis komponen · Switch on Enum = Switch pada enum
+- View From = Lihat dari · Return View = Kembalikan pandangan · Set Camera = Atur kamera · interactable = benda interaktif
+- Fire Custom Event = Picu event kustom · On Custom Event = Saat event kustom · Call Plugin Function = Panggil fungsi plugin
+- Objective Marker = Penanda objektif · Remove Marker = Hapus penanda · Kill Feed Line = Baris kill feed · Play Sound at Location = Putar suara di lokasi
+- Bots: X (group nodes) = Bot: <lowercase> (Bot: fase, Bot: tag, Bot: tujuan...); Personality influence = Pengaruh kepribadian; layer (map level) = layer; goal = tujuan; offer = tawaran
+- single-bot nodes: Bot pergi ke · Bot bertahan · Bot ikuti · Bebaskan bot · Bot Nature = Watak bot · Bot Trait = Sifat bot? · downed (components) = terkapar (Make Downed = Buat terkapar); Damage nodes: Block/Scale/Set Damage = Blokir/Skalakan/Atur damage
+- Function Entry = Entri fungsi · Return Node = Node return · Call = Panggil · Call Pure = Panggil murni · Macro Entry/Exit = Entri/Keluar macro · Sequence = Berurutan (pins Lalu 0, Lalu 1) · Details panel = “Detail” · + Add pin = “+ Tambah pin” · Saved Value = Nilai tersimpan · round clock = jam round
+- Do Once = Sekali saja · Do N = Lakukan N kali · Gate = Gerbang · Flip Flop = Flip flop · For Loop = Loop for · While Loop = Loop while · For Each (array) = Untuk tiap · Switch on Number/Text/Enum = Switch pada angka/teks/enum · If Valid = Jika valid (pins Valid / Tidak valid) · Retriggerable Delay = Tunggu ulang · Set Timer by Function/Event = Atur timer lewat fungsi/event · Call Custom Event = Panggil event kustom · pins: Loop Body = Isi loop, Completed = Selesai, Holds = Berisi, Selection = Pilihan, Cases = Kasus, Default = Default, Looping = Berulang · My mode panel = “Mode-ku”
+- Creature verbs: Makhluk: pergi ke / serang / bertahan / kembali ke AI / kabur ke · Creature Idle = Makhluk diam · Data table: Ambil baris, Ambil sel, Untuk tiap baris, Cari baris, Jumlah baris, Kunci baris; key (table) = Kunci · Timeline pins: Putar, Putar dari awal, Stop, Mundur, Mundur dari akhir, Atur waktu baru, Waktu baru, Update (kept), Selesai; curve names Linear/Constant/Ease In... kept English
+- Print String = Cetak teks · Select = Pilih nilai · Is Valid = Valid? · Math Function = Fungsi matematika · Clamp = Batasi · Lerp = Lerp · Append = Gabung teks · Format Text = Format teks · To Text = Ke teks · Clear Timer = Hapus timer
+- Map (collection) nodes = "Map: tambah/hapus/kosongkan/cari/berisi?/panjang/kunci/nilai"; help says "map (kunci → nilai)" · Array: Buat array, Array pemain, Tambah, Sisipkan, Hapus elemen, Hapus indeks, Atur elemen array, Kosongkan, Acak urutan, Urutkan, Ambil, Panjang, Berisi?, Cari, Elemen acak · Make/Break Struct = Buat/Pecah struct · field = field · Reroute = Titik reroute · Set Field of View = Atur FOV
+- Player Command = Perintah pemain · Tell Player To Bind = Suruh pemain bind · cooldown kept: Mulai cooldown, Siap?, Sisa cooldown, Reset cooldown · Limits settings referenced as “Pemakaian Perintah pemain per detik”, “Jumlah peringkat Pemain teratas” in group “Batas” (check against studio.json limits.*) · Top Players = Pemain teratas · On Tick = Saat tick
+- Trigger volume: Spawn volume trigger · Hapus volume trigger · Overlap? · Mulai overlap · Selesai overlap (overlap kept, Unreal term) · Players Pass Through Each Other = Pemain saling tembus · bone/attachment kept (Ambil posisi bone / attachment) · Bullet Hit = Peluru kena · Entity Touched = Entity disentuh
+
+### Servers, game, community
+- warden (Jailbreak) = Simon (as glossary); kill on sight (KOS) = KOS, explained once as "KOS (tembak di tempat)" in JB_RULES_2
+- Simon Says = Simon bilang; shot for shot = Gantian tembak; gun toss = Lempar senjata; Russian roulette = Rolet Rusia
+- link code (/link) = kode tautan
+- Get more (page) = “Tambah konten”
+- Direct (join option) = Langsung
+- Remove (from list, keeps files) = Lepas; removed toast = "{{name}} dilepas"
+- Keep running after I close Loner-Strike = Tetap jalan setelah Loner-Strike ditutup
+- crash-prone module = Modul rawan crash; uptime "up 5 min" = "nyala 5 mnt"
+- in game: perk names Tangguh/Tangan cepat/Double tap/Bangkit cepat/Kaki ringan; rarity tags B/TB/L/E/LG
+
+### Tools, editor, Studio panels
+- cordon (editor) = Cordon (kept, mapper term); seal = penutup (penutup langit / hitam)
+- Playtest (editor button) = Tes main; Mine (content) = Punyaku; Content drawer = Laci konten
+- teach bots (the map) = ajari bot (map ini)
+- My mode (Studio left panel) = Mode-ku; sections: Graph, Fungsi, Variabel, Event kustom, Event, Macro, Timeline, Tabel data, Struct, Enum, Penanda map, Snippet
+- Promote to Variable = Jadikan variabel; Break (wire/link) = putuskan; Make/Break struct node words = Buat / Pecah
+- map marker = penanda map; map advice = saran map; reroute point = titik reroute
+- Studio names used in studio.json (for nodes agent): Set Timer by {{name}} = Atur timer lewat {{name}}; Switch on {{name}} = Switch pada {{name}}; Call {{name}} = Panggil {{name}}; Find Marker = Cari penanda; Collapse to Function/Macro = Ringkas jadi fungsi/macro; Context Sensitive = Sesuai konteks
+- Test run (Studio) = Uji coba; Quick check / Full check = Cek cepat / Cek penuh; server cost = beban server
+- Studio node words used in studio.json: Make/Break {{name}} = Buat/Pecah {{name}}; Macro In/Out = Masuk/Keluar; Multi Gate "Out n" = Keluar n; Get Row = Ambil baris; For Each Row = Untuk tiap baris; Player Command = Perintah pemain; Aim Point = Titik bidik; On Tick = Tiap tick; Top Players = Pemain teratas; (aligned to nodes.json: Loop for, Loop while, Berurutan, Atur timer lewat event)
+
+### App pages
+- Restart labels: Restart / Me-restart… (busy) · Repair = Perbaiki · Run full setup = Jalankan setup lengkap
+- Backups & defaults (page) = Backup & bawaan · Light / Everything included = Ringan / Lengkap
+- AI Conversation = Obrolan AI · bot voice commands = perintah suara bot · Push to talk = Tekan untuk bicara · Always on = Selalu aktif
+- Who can join = Siapa yang bisa masuk · People who can run it = Orang yang bisa mengelolanya · Shared control › Loner-Strike roles = Kontrol bersama › Peran Loner-Strike
+- Add a shared server = Tambah server bersama · invite = undangan · take away access = cabut akses
+- Swear filter = Filter kata kasar · Star it out / Don't send it = Sensor dengan bintang / Jangan kirim
+- Rotation & extras tabs: Rotasi map, Pesan chat, Masuk & vote, Saat kosong, Unduhan cepat · Daily restart = Restart harian
+- Map doctor = Dokter map; check passed = lolos; Fix all safe = Perbaiki yang aman
+- Bot styles card notes and archetypes: Budak AWP (AWP whore), Bucin (girlfriend guy), Anak warnet (LAN rat), Kalong (night owl), Wibu (anime fan), Polisi grammar
+- Replay fall height: "jatuh dari ketinggian {{drop}}" (never "dijatuhkan")
+- Bot command example lines (misc botCommands.lines.*) stay English; the note says bots only understand English
+- Mac/Windows menu paths in Indonesian: “Pengaturan Sistem > Privasi & Keamanan > Mikrofon”, “Pengaturan > Jaringan & internet”, “Jaringan pribadi”, Tong Sampah, “Izinkan”
