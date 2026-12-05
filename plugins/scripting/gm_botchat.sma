@@ -1576,6 +1576,12 @@ understand(id, msg[], len)
 	new l = detect_lang(id, msg, folded)
 	if (lang_latin(l))
 		copy(msg, len, folded)
+	// (Greek asks with ";" - and the Greek question mark, U+037E)
+	if (l == 27)
+	{
+		replace_all(msg, len, "^xCD;^xBE;", "?")
+		replace_all(msg, len, ";", "?")
+	}
 	if (l > 0)
 		orders_translate(msg, len, l)
 	return l
