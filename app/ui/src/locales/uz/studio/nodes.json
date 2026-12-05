@@ -8180,18 +8180,34 @@
     "fun~swap": {
       "title": "Joy almashish",
       "help": "Ikki tirik o‘yinchi joyi, qarash yo‘nalishi va tezligini almashadi. Ulardan biri devorga tiqilib qoladigan bo‘lsa, almashmaydi (unda «Almashdi» — «Yo‘q»).",
+      "example": "O‘yinchi respawn bo‘lganda «Joy almashish» ishga tushadi va natijasi yoziladi.",
       "in": {
         "exec": {
           "help": "Bu tugunni ishga tushiradi."
+        },
+        "a": {
+          "label": "A o‘yinchi",
+          "help": "A o‘yinchi: o‘yinchi. Sim ulanishi kerak."
+        },
+        "b": {
+          "label": "B o‘yinchi",
+          "help": "B o‘yinchi: o‘yinchi. Sim ulanishi kerak."
         }
       },
       "out": {
         "then": {
           "help": "Tugagach davom etadi."
+        },
+        "ok": {
+          "label": "Almashdi",
+          "help": "Almashdi: ha yoki yo‘q."
         }
       }
     },
     "fun~bury": {
+      "title": "Ko‘mish",
+      "help": "Tirik o‘yinchini ko‘kragigacha polga botiradi; u yura olmaydi, lekin atrofga qarashi va otishi mumkin. «Ko‘mishdan chiqarish» uni chiqaradi (o‘lim va yangi raund ham).",
+      "example": "O‘yinchi respawn bo‘lganda «Ko‘mish» ishga tushadi.",
       "in": {
         "exec": {
           "help": "Bu tugunni ishga tushiradi."
@@ -8208,6 +8224,9 @@
       }
     },
     "fun~unbury": {
+      "title": "Ko‘mishdan chiqarish",
+      "help": "Ko‘milgan o‘yinchini poldan chiqarib, ustiga qo‘yadi (hech qachon devor ichiga emas).",
+      "example": "O‘yinchi respawn bo‘lganda «Ko‘mishdan chiqarish» ishga tushadi.",
       "in": {
         "exec": {
           "help": "Bu tugunni ishga tushiradi."
@@ -8224,6 +8243,9 @@
       }
     },
     "fun~camera": {
+      "title": "Kamerani o‘rnatish",
+      "help": "O‘yinchining ko‘rinishi: uchinchi shaxs (orqadan), birinchi shaxsga qaytish yoki ikkalasidan boshqasi. «O‘lim/respawnda birinchi shaxsga qaytish»: yoqiq bo‘lsa, o‘lim uni tugatadi; o‘chiq bo‘lsa, o‘lim va respawnlardan keyin ham uchinchi shaxsda qoladi. Serverdan chiqish doim tugatadi.",
+      "example": "O‘yinchi respawn bo‘lganda «Kamerani o‘rnatish» ishga tushadi.",
       "in": {
         "exec": {
           "help": "Bu tugunni ishga tushiradi."
@@ -8239,20 +8261,42 @@
         }
       },
       "params": {
+        "view": {
+          "label": "Ko‘rinish",
+          "help": "Bittasini tanlang: Uchinchi shaxs, Birinchi shaxs, Almashtirish.",
+          "choices": {
+            "third": "Uchinchi shaxs",
+            "first": "Birinchi shaxs",
+            "toggle": "Almashtirish"
+          }
+        },
         "reset": {
+          "label": "O‘lim/respawnda birinchi shaxsga qaytish",
           "help": "Yoqilgan yoki o‘chirilgan."
         }
       }
     },
     "fun~is_third": {
+      "title": "Uchinchi shaxsdami?",
+      "help": "O‘yinchining ko‘rinishi uchinchi shaxsdami («Kamerani o‘rnatish»)?",
+      "example": "O‘yinchi respawn bo‘lganda «Uchinchi shaxsdami?» o‘qiladi va server konsoliga yoziladi.",
       "in": {
         "player": {
           "label": "O‘yinchi",
           "help": "O‘yinchi. Sim ulanishi kerak."
         }
+      },
+      "out": {
+        "out": {
+          "label": "Uchinchi shaxs",
+          "help": "Uchinchi shaxs: ha yoki yo‘q."
+        }
       }
     },
     "fun~view_from": {
+      "title": "Boshqa joydan ko‘rish",
+      "help": "Kinematik ko‘rinish: tanlangan o‘yinchilar (ulangani, jamoa yoki hamma; har biriga o‘z kamerasi) bir necha soniya joylashuv va burchaklardan yoki entitydan (unga ergashib, ustidan «Yuqoriga siljish» qadar) ko‘radi (0: «Ko‘rinishni qaytarish» tuguniga qadar). «Qarash nishoni»: kamera doim qarab turadigan entity yoki joylashuv (burchaklari hisoblanadi, «Burchaklar» o‘rniga). «Qayerga surilish»: «Surilish vaqti» davomida u yerga silliq suriladi. «Suhbatni kadrga olish»: «Qarash nishoni» pinida ulangan o‘yinchi va NPC bo‘lsa, kamera ikkalasining yonida turib NPCga qaraydi («Gapirish va tanlash» uchun); «Suhbat tugaguncha» suhbat tugaganda ko‘rinishni qaytaradi. O‘lim, chiqib ketish va yangi raund ko‘rinishni o‘zi qaytaradi. Muzlatish: shu vaqt davomida ular harakatlana va ota olmaydi. Kartaning o‘z trigger_camera si ham ishlayveradi.",
+      "example": "Raund boshlanganda «Boshqa joydan ko‘rish» ishga tushadi.",
       "in": {
         "exec": {
           "help": "Bu tugunni ishga tushiradi."
@@ -8261,9 +8305,33 @@
           "label": "O‘yinchi",
           "help": "O‘yinchi. Ixtiyoriy."
         },
+        "from": {
+          "label": "Qaysi entitydan",
+          "help": "Qaysi entitydan: entity (kartadagi obyekt). Ixtiyoriy."
+        },
         "pos": {
           "label": "Joylashuv",
           "help": "Joylashuv. Ixtiyoriy."
+        },
+        "angles": {
+          "label": "Burchaklar",
+          "help": "Burchaklar: gradusdagi burchaklar (pitch, yaw, roll). Ixtiyoriy."
+        },
+        "to": {
+          "label": "Qayerga surilish",
+          "help": "Qayerga surilish: joylashuv yoki yo‘nalish (X, Y, Z). Ixtiyoriy."
+        },
+        "to_angles": {
+          "label": "Surilishdagi burchaklar",
+          "help": "Surilishdagi burchaklar: gradusdagi burchaklar (pitch, yaw, roll). Ixtiyoriy."
+        },
+        "look": {
+          "label": "Qarash nishoni",
+          "help": "Qarash nishoni: entity (kartadagi obyekt). Ixtiyoriy."
+        },
+        "look_pos": {
+          "label": "Qarash joylashuvi",
+          "help": "Qarash joylashuvi: joylashuv yoki yo‘nalish (X, Y, Z). Ixtiyoriy."
         }
       },
       "out": {
@@ -8274,6 +8342,7 @@
       "params": {
         "who": {
           "label": "Kim",
+          "help": "Bittasini tanlang: Ulangan o‘yinchi, Terroristlar, Kontr-terroristlar, Hamma.",
           "choices": {
             "player": "Ulangan o‘yinchi",
             "t": "Terroristlar",
@@ -8281,21 +8350,36 @@
             "all": "Hamma"
           }
         },
+        "secs": {
+          "label": "Soniya (0: «Ko‘rinishni qaytarish» tuguniga qadar)",
+          "help": "0 dan 120 gacha son."
+        },
+        "offset": {
+          "label": "Yuqoriga siljish (entitydan)",
+          "help": "-256 dan 512 gacha son."
+        },
         "move": {
+          "label": "Surilish vaqti",
           "help": "0,1 dan 60 gacha son."
         },
         "freeze": {
+          "label": "Ko‘rish paytida o‘yinchini muzlatish",
           "help": "Yoqilgan yoki o‘chirilgan."
         },
         "frame": {
+          "label": "Suhbatni kadrga olish",
           "help": "Yoqilgan yoki o‘chirilgan."
         },
         "talk": {
+          "label": "Suhbat tugaguncha",
           "help": "Yoqilgan yoki o‘chirilgan."
         }
       }
     },
     "fun~view_return": {
+      "title": "Ko‘rinishni qaytarish",
+      "help": "«Boshqa joydan ko‘rish» tugunidan keyin odatiy ko‘rinishni («Kamerani o‘rnatish» qoldirgandek birinchi yoki uchinchi shaxs) qaytaradi: ulangan o‘yinchiga yoki ko‘rayotgan hammaga.",
+      "example": "Raund boshlanganda «Ko‘rinishni qaytarish» ishga tushadi.",
       "in": {
         "exec": {
           "help": "Bu tugunni ishga tushiradi."
@@ -8312,6 +8396,9 @@
       }
     },
     "fun~drunk": {
+      "title": "Mast ko‘rinish",
+      "help": "O‘yinchining ko‘rinishini bir necha soniya chayqatadi, yengil (1) dan kuchli (10) gacha; toza to‘xtaydi (o‘limda ham).",
+      "example": "O‘yinchi respawn bo‘lganda «Mast ko‘rinish» ishga tushadi.",
       "in": {
         "exec": {
           "help": "Bu tugunni ishga tushiradi."
@@ -8332,11 +8419,15 @@
           "help": "1 dan 60 gacha son."
         },
         "strength": {
+          "label": "Kuchi",
           "help": "1 dan 10 gacha son."
         }
       }
     },
     "cast~player": {
+      "title": "O‘yinchi sifatida",
+      "help": "Kasting: bu entity o‘yinchimi (ulangan 1-32 slot, botlar ham)? Shunday bo‘lsa, u «O‘yinchi» sifatida «Muvaffaqiyat» chiqishiga, aks holda «Bo‘lmadi» chiqishiga o‘tadi. Entity simini «O‘yinchi» piniga ulash kerak bo‘lgan joyda ishlating.",
+      "example": "Raund boshlanganda «O‘yinchi sifatida» ishga tushadi va natijasi yoziladi.",
       "in": {
         "exec": {
           "help": "Bu tugunni ishga tushiradi."
@@ -8348,7 +8439,12 @@
       },
       "out": {
         "ok": {
-          "label": "Muvaffaqiyat"
+          "label": "Muvaffaqiyat",
+          "help": "Entity shu turda bo‘lsa ishga tushadi."
+        },
+        "fail": {
+          "label": "Bo‘lmadi",
+          "help": "Entity shu turda bo‘lmasa ishga tushadi."
         },
         "out": {
           "label": "O‘yinchi",
@@ -8357,6 +8453,9 @@
       }
     },
     "cast~creature": {
+      "title": "Maxluq sifatida",
+      "help": "Kasting: bu entity bot miyasining maxluqlaridan birimi? Shunday bo‘lsa, u «Maxluq» sifatida (turi bilan) «Muvaffaqiyat» chiqishiga, aks holda «Bo‘lmadi» chiqishiga o‘tadi.",
+      "example": "Raund boshlanganda «Maxluq sifatida» ishga tushadi va natijasi yoziladi.",
       "in": {
         "exec": {
           "help": "Bu tugunni ishga tushiradi."
@@ -8368,72 +8467,156 @@
       },
       "out": {
         "ok": {
-          "label": "Muvaffaqiyat"
+          "label": "Muvaffaqiyat",
+          "help": "Entity shu turda bo‘lsa ishga tushadi."
+        },
+        "fail": {
+          "label": "Bo‘lmadi",
+          "help": "Entity shu turda bo‘lmasa ishga tushadi."
+        },
+        "out": {
+          "label": "Maxluq",
+          "help": "Maxluq."
         },
         "type": {
-          "label": "Tur"
+          "label": "Tur",
+          "help": "Tur: matn."
         }
       }
     },
     "ent~is_npc": {
+      "title": "NPCmi?",
+      "help": "Kasting: entity NPCmi (ls_npc)?",
+      "example": "Raund boshlanganda «NPCmi?» o‘qiladi va server konsoliga yoziladi.",
       "in": {
         "in": {
-          "label": "Entity"
+          "label": "Entity",
+          "help": "Entity. Ixtiyoriy."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "NPC",
+          "help": "NPC: ha yoki yo‘q."
         }
       }
     },
     "ent~is_interactable": {
+      "title": "Interaktiv obyektmi?",
+      "help": "Kasting: entity interaktiv obyektmi (ls_interactable, nuqta yoki brush)?",
+      "example": "Raund boshlanganda «Interaktiv obyektmi?» o‘qiladi va server konsoliga yoziladi.",
       "in": {
         "in": {
-          "label": "Entity"
+          "label": "Entity",
+          "help": "Entity. Ixtiyoriy."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Interaktiv obyekt",
+          "help": "Interaktiv obyekt: ha yoki yo‘q."
         }
       }
     },
     "ent~kind_of": {
+      "title": "Entity turi",
+      "help": "Kasting: entity nima ekanligi, o‘rnatilgan «Entity turi» enumi ko‘rinishida: O‘yinchi, Bot, Maxluq, NPC, Interaktiv obyekt, Komponent, Prop («Prop yaratish» yaratgani), Karta entitysi yoki Yo‘q. Uni «Enum bo‘yicha Switch» tuguniga ulang: har bir tur uchun bitta chiqish, hech narsa yozish shart emas.",
       "in": {
         "in": {
-          "label": "Entity"
+          "label": "Entity",
+          "help": "Entity. Ixtiyoriy."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Tur",
+          "help": "Tur: entity turi (o‘yinchi, bot, maxluq, NPC...)."
         }
       }
     },
     "ent~comp_kind": {
+      "title": "Komponent turi",
+      "help": "Kasting: entity o‘yin rejimi komponentining qaysi turi ekanligi, o‘rnatilgan «Komponent turi» enumi ko‘rinishida (egallash nuqtasi, do‘kon, barrikada, taymerli eshik...) yoki Yo‘q. Har bir tur uchun bitta chiqish olish uchun uni «Enum bo‘yicha Switch» tuguniga ulang.",
       "in": {
         "in": {
-          "label": "Entity"
+          "label": "Entity",
+          "help": "Entity. Ixtiyoriy."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Komponent turi",
+          "help": "Komponent turi."
         }
       }
     },
     "ent~is_component": {
+      "title": "Komponentmi?",
+      "help": "Kasting: entity o‘yin rejimi komponentimi (istalgani yoki bir turi: egallash nuqtasi, do‘kon, barrikada...)?",
+      "example": "Raund boshlanganda «Komponentmi?» o‘qiladi va server konsoliga yoziladi.",
       "in": {
         "in": {
-          "label": "Entity"
+          "label": "Entity",
+          "help": "Entity. Ixtiyoriy."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Komponent",
+          "help": "Komponent: ha yoki yo‘q."
         }
       },
       "params": {
         "kind": {
           "label": "Tur",
+          "help": "Bittasini tanlang: Istalgan komponent, Egallash nuqtasi, Evakuatsiya zonasi, Nazorat nuqtasi, Do‘kon, Barrikada, Tuzoq, Lut yashigi, Yordam yuki, Yordam yashigi, Perk avtomati, Yaxshilash dastgohi va yana 14 ta.",
           "choices": {
+            "any": "Istalgan komponent",
             "ls_capture_point": "Egallash nuqtasi",
+            "ls_extraction_zone": "Evakuatsiya zonasi",
             "ls_checkpoint": "Nazorat nuqtasi",
+            "ls_shop": "Do‘kon",
+            "ls_barricade": "Barrikada",
+            "ls_trigger_trap": "Tuzoq",
             "ls_loot_container": "Lut yashigi",
             "ls_supply_drop": "Yordam yuki",
+            "ls_supply_crate": "Yordam yashigi",
             "ls_perk_machine": "Perk avtomati",
             "ls_upgrade_bench": "Yaxshilash dastgohi",
             "ls_mystery_box": "Sirli quti",
+            "ls_meeting_point": "Yig‘ilish joyi",
+            "ls_moving_platform": "Harakatlanuvchi platforma",
+            "ls_timed_door": "Taymerli eshik",
             "ls_wave_spawner": "To‘lqin spawneri",
             "ls_safe_zone": "Xavfsiz zona",
             "ls_zone_shrinker": "Torayuvchi zona",
             "ls_damage_zone": "Zarar zonasi",
             "ls_weapon_spawner": "Qurol spawneri",
-            "ls_respawn_point": "Respawn nuqtasi"
+            "ls_respawn_point": "Respawn nuqtasi",
+            "ls_player_class": "O‘yinchi klassi",
+            "ls_pickup": "Bonus",
+            "ls_npc": "NPC",
+            "ls_interactable": "Interaktiv obyekt"
           }
         }
       }
     },
     "amx~call": {
+      "title": "Plagin funksiyasini chaqirish",
+      "help": "Boshqa AMX Mod X plaginidagi public funksiyani (fayli bo‘yicha, masalan gm_components.amxx) ikkitagacha son bilan chaqiradi; «Natija» — u qaytargan qiymat. Buni ishlatadigan hamjamiyat rejimlarida «boshqa plaginlarni chaqiradi» belgisi chiqadi.",
+      "risk": "Boshqa plaginga murojaat qiladi. U plagin yoki funksiya bo‘lmasa, «Chaqirildi» qiymati «Yo‘q» bo‘ladi va hech narsa bo‘lmaydi. Shu tugun bor hamjamiyat rejimida «boshqa plaginlarni chaqiradi» belgisi chiqadi.",
+      "example": "Raund boshlanganda «Plagin funksiyasini chaqirish» ishga tushadi va natijasi yoziladi.",
       "in": {
         "exec": {
           "help": "Bu tugunni ishga tushiradi."
+        },
+        "a": {
+          "label": "1-argument",
+          "help": "1-argument: son. Bo‘sh qoldirilsa, sozlamadagi qiymat ishlatiladi."
+        },
+        "b": {
+          "label": "2-argument",
+          "help": "2-argument: son. Bo‘sh qoldirilsa, sozlamadagi qiymat ishlatiladi."
         }
       },
       "out": {
@@ -8443,10 +8626,15 @@
         "out": {
           "label": "Natija",
           "help": "Natija: son."
+        },
+        "ok": {
+          "label": "Chaqirildi",
+          "help": "Chaqirildi: ha yoki yo‘q."
         }
       },
       "params": {
         "plugin": {
+          "label": "Plagin fayli",
           "help": "Karta yoki o‘yin biladigan nom (harflar, raqamlar, _ . -)."
         },
         "func": {
@@ -8455,26 +8643,44 @@
         },
         "args": {
           "label": "Argumentlar",
+          "help": "Bittasini tanlang: Yo‘q, Bitta, Ikkita.",
           "choices": {
-            "0": "Yo‘q"
+            "0": "Yo‘q",
+            "1": "Bitta",
+            "2": "Ikkita"
           }
         },
         "a": {
+          "label": "1-argument",
           "help": "-100 000 dan 100 000 gacha son. Shu nomli pinga sim ulangan bo‘lsa, o‘sha qiymat ishlatiladi."
         },
         "b": {
+          "label": "2-argument",
           "help": "-100 000 dan 100 000 gacha son. Shu nomli pinga sim ulangan bo‘lsa, o‘sha qiymat ishlatiladi."
         }
       }
     },
     "amx~plugin_running": {
+      "title": "Plagin ishlayaptimi?",
+      "help": "Shu AMX Mod X plagini yuklanganmi va ishlayaptimi?",
+      "example": "Raund boshlanganda «Plagin ishlayaptimi?» o‘qiladi va server konsoliga yoziladi.",
+      "out": {
+        "out": {
+          "label": "Ishlayapti",
+          "help": "Ishlayapti: ha yoki yo‘q."
+        }
+      },
       "params": {
         "plugin": {
+          "label": "Plagin fayli",
           "help": "Karta yoki o‘yin biladigan nom (harflar, raqamlar, _ . -)."
         }
       }
     },
     "amx~fire": {
+      "title": "Maxsus hodisa yuborish",
+      "help": "Nom va ikkita son bilan hodisa yuboradi, uni boshqa plaginlar (va «Maxsus hodisa kelganda» bilan boshqa Studiya rejimlari) tinglashi mumkin (forward ls_studio_event(name[], a, b)).",
+      "example": "Raund boshlanganda «Maxsus hodisa yuborish» ishga tushadi.",
       "in": {
         "exec": {
           "help": "Bu tugunni ishga tushiradi."
@@ -8495,6 +8701,7 @@
       },
       "params": {
         "name": {
+          "label": "Hodisa nomi",
           "help": "Karta yoki o‘yin biladigan nom (harflar, raqamlar, _ . -)."
         },
         "a": {
@@ -8508,24 +8715,34 @@
       }
     },
     "amx~on_event": {
+      "title": "Maxsus hodisa kelganda",
+      "help": "Shu rejim yoki boshqa plagin shu nomli maxsus hodisa yuborganda ishga tushadi.",
+      "example": "«Maxsus hodisa kelganda» o‘z chiqishlarini server konsoliga yozadi.",
       "out": {
         "then": {
           "help": "Tugagach davom etadi."
         },
         "a": {
-          "label": "A"
+          "label": "A",
+          "help": "A: son."
         },
         "b": {
-          "label": "B"
+          "label": "B",
+          "help": "B: son."
         }
       },
       "params": {
         "name": {
+          "label": "Hodisa nomi",
           "help": "Karta yoki o‘yin biladigan nom (harflar, raqamlar, _ . -)."
         }
       }
     },
     "event~player_said": {
+      "title": "O‘yinchi yozdi",
+      "help": "O‘yinchi chatga yozganda ishga tushadi (istalgan narsa; jamoa chatida «Faqat jamoaga» — ha).",
+      "cost": "Har bir chat qatorida ishlaydi. Bir nechta tekshiruv uchun bemalol.",
+      "example": "«O‘yinchi yozdi» o‘z chiqishlarini server konsoliga yozadi.",
       "out": {
         "then": {
           "help": "Tugagach davom etadi."
@@ -8537,10 +8754,16 @@
         "text": {
           "label": "Matn",
           "help": "Matn."
+        },
+        "team": {
+          "label": "Faqat jamoaga",
+          "help": "Faqat jamoaga: ha yoki yo‘q."
         }
       }
     },
     "event~freeze_ended": {
+      "title": "Muzlash vaqti tugadi",
+      "help": "Muzlash vaqti tugab, o‘yinchilar harakatlana olganda ishga tushadi.",
       "out": {
         "then": {
           "help": "Tugagach davom etadi."
@@ -8548,6 +8771,8 @@
       }
     },
     "event~map_ending": {
+      "title": "Karta tugayapti",
+      "help": "Karta tugaganda (hisob jadvali chiqqanda), keyingi kartadan sal oldin ishga tushadi.",
       "out": {
         "then": {
           "help": "Tugagach davom etadi."
@@ -8555,6 +8780,10 @@
       }
     },
     "event~weapon_fired": {
+      "title": "O‘q uzildi",
+      "help": "O‘yinchi otganda ishga tushadi (har bir o‘yinchi uchun soniyasiga ko‘pi bilan 10 marta). Tez-tez ishlaydi: oqimni qisqa tuting.",
+      "cost": "Har bir o‘qda ishlaydi (har bir o‘yinchi uchun soniyasiga ko‘pi bilan o‘n marta). Undan keyingi qismni kichik saqlang, aks holda band server sekinlashadi.",
+      "example": "«O‘q uzildi» o‘z chiqishlarini server konsoliga yozadi.",
       "out": {
         "then": {
           "help": "Tugagach davom etadi."
@@ -8564,11 +8793,15 @@
           "help": "O‘yinchi."
         },
         "weapon": {
-          "label": "Qurol"
+          "label": "Qurol",
+          "help": "Qurol: matn."
         }
       }
     },
     "event~reloaded": {
+      "title": "Qayta o‘qladi",
+      "help": "O‘yinchi qayta o‘qlashni boshlaganda ishga tushadi.",
+      "example": "«Qayta o‘qladi» o‘z chiqishlarini server konsoliga yozadi.",
       "out": {
         "then": {
           "help": "Tugagach davom etadi."
@@ -8578,11 +8811,15 @@
           "help": "O‘yinchi."
         },
         "weapon": {
-          "label": "Qurol"
+          "label": "Qurol",
+          "help": "Qurol: matn."
         }
       }
     },
     "event~hostage_rescued": {
+      "title": "Garovdagi qutqarildi",
+      "help": "O‘yinchi garovdagini qutqarganda ishga tushadi.",
+      "example": "«Garovdagi qutqarildi» o‘z chiqishlarini server konsoliga yozadi.",
       "out": {
         "then": {
           "help": "Tugagach davom etadi."
@@ -8594,6 +8831,9 @@
       }
     },
     "event~vip_escaped": {
+      "title": "VIP qochib ketdi",
+      "help": "VIP qochib ketganda ishga tushadi.",
+      "example": "«VIP qochib ketdi» o‘z chiqishlarini server konsoliga yozadi.",
       "out": {
         "then": {
           "help": "Tugagach davom etadi."
@@ -8605,9 +8845,16 @@
       }
     },
     "bots~phase": {
+      "title": "Botlar: bosqich",
+      "help": "Botlarga o‘yinning qaysi qismi ekanini aytadi: Lut (hech kim dushman emas: jihozlanadi va bir-biridan uzoq yuradi), Jang yoki yana odatiy. Xarakter ta’siri: 0 — aynan bajaradi; 50 — odatdagidek; 100 — har bir botning xarakteri va mahorati hal qiladi (ehtiyotkori xavfli ishdan bosh tortishi, sekini kechroq boshlashi mumkin).",
+      "example": "Raund boshlanganda «Botlar: bosqich» ishga tushadi.",
       "in": {
         "exec": {
           "help": "Bu tugunni ishga tushiradi."
+        },
+        "influence": {
+          "label": "Xarakter ta’siri",
+          "help": "Xarakter ta’siri: son. Bo‘sh qoldirilsa, sozlamadagi qiymat ishlatiladi."
         }
       },
       "out": {
@@ -8616,15 +8863,32 @@
         }
       },
       "params": {
+        "phase": {
+          "label": "Bosqich",
+          "help": "Bittasini tanlang: Lut (dushman yo‘q), Jang, Odatiy.",
+          "choices": {
+            "loot": "Lut (dushman yo‘q)",
+            "fight": "Jang",
+            "off": "Odatiy"
+          }
+        },
         "influence": {
+          "label": "Xarakter ta’siri (0-100)",
           "help": "0 dan 100 gacha son. Shu nomli pinga sim ulangan bo‘lsa, o‘sha qiymat ishlatiladi."
         }
       }
     },
     "bots~no_buy": {
+      "title": "Botlar: xarid qilmaslik",
+      "help": "Botlar xariddan voz kechadi (xarid vaqtini darhol tark etib, rejim bilan shug‘ullanadi) yoki yana xarid qiladi.",
+      "example": "Raund boshlanganda «Botlar: xarid qilmaslik» ishga tushadi.",
       "in": {
         "exec": {
           "help": "Bu tugunni ishga tushiradi."
+        },
+        "on": {
+          "label": "Xarid qilmaslik",
+          "help": "Xarid qilmaslik: ha yoki yo‘q. Bo‘sh qoldirilsa, sozlamadagi qiymat ishlatiladi."
         }
       },
       "out": {
@@ -8634,14 +8898,30 @@
       },
       "params": {
         "on": {
+          "label": "Xarid qilmaslik",
           "help": "Yoqilgan yoki o‘chirilgan. Shu nomli pinga sim ulangan bo‘lsa, o‘sha qiymat ishlatiladi."
         }
       }
     },
     "bots~friends": {
+      "title": "Botlar: do‘stlar",
+      "help": "Botlar uchun ikki guruhni do‘st qiladi (bir-biriga hujum qilmaydi va birga yurishi mumkin) yoki yo‘q. Teg «Botlar: teg» bilan beriladi.",
+      "example": "Raund boshlanganda «Botlar: do‘stlar» ishga tushadi.",
       "in": {
         "exec": {
           "help": "Bu tugunni ishga tushiradi."
+        },
+        "a_player": {
+          "label": "A o‘yinchi",
+          "help": "A o‘yinchi: o‘yinchi. Ixtiyoriy."
+        },
+        "b_player": {
+          "label": "B o‘yinchi",
+          "help": "B o‘yinchi: o‘yinchi. Ixtiyoriy."
+        },
+        "on": {
+          "label": "Do‘stlar",
+          "help": "Do‘stlar: ha yoki yo‘q. Bo‘sh qoldirilsa, sozlamadagi qiymat ishlatiladi."
         }
       },
       "out": {
@@ -8651,31 +8931,45 @@
       },
       "params": {
         "a": {
+          "label": "A guruh",
+          "help": "Bittasini tanlang: Hamma, Kontr-terroristlar, Terroristlar, A o‘yinchi (ulangan), Teglanganlar.",
           "choices": {
             "all": "Hamma",
             "ct": "Kontr-terroristlar",
-            "t": "Terroristlar"
+            "t": "Terroristlar",
+            "player": "A o‘yinchi (ulangan)",
+            "tag": "Teglanganlar"
           }
         },
         "a_tag": {
+          "label": "A tegi",
           "help": "Karta yoki o‘yin biladigan nom (harflar, raqamlar, _ . -)."
         },
         "b": {
+          "label": "B guruh",
+          "help": "Bittasini tanlang: Hamma, Kontr-terroristlar, Terroristlar, B o‘yinchi (ulangan), Teglanganlar.",
           "choices": {
             "all": "Hamma",
             "ct": "Kontr-terroristlar",
-            "t": "Terroristlar"
+            "t": "Terroristlar",
+            "player": "B o‘yinchi (ulangan)",
+            "tag": "Teglanganlar"
           }
         },
         "b_tag": {
+          "label": "B tegi",
           "help": "Karta yoki o‘yin biladigan nom (harflar, raqamlar, _ . -)."
         },
         "on": {
+          "label": "Do‘stlar",
           "help": "Yoqilgan yoki o‘chirilgan. Shu nomli pinga sim ulangan bo‘lsa, o‘sha qiymat ishlatiladi."
         }
       }
     },
     "bots~tag": {
+      "title": "Botlar: teg",
+      "help": "O‘yinchiga teg beradi (otryad, vazifa), shunda boshqa «Botlar» tugunlari ularning hammasini birdan ko‘rsata oladi.",
+      "example": "O‘yinchi respawn bo‘lganda «Botlar: teg» ishga tushadi.",
       "in": {
         "exec": {
           "help": "Bu tugunni ishga tushiradi."
@@ -8692,14 +8986,26 @@
       },
       "params": {
         "tag": {
+          "label": "Teg",
           "help": "Karta yoki o‘yin biladigan nom (harflar, raqamlar, _ . -)."
         }
       }
     },
     "bots~layer": {
+      "title": "Botlar: afzal qatlam",
+      "help": "Botlar lutni shu qatlamda qidiradi va shu yerda turadi: pastda (tunnellar, yerto‘lalar), sirtda yoki balandda (tomlar, tizmalar); yoki yana o‘z tanlovi. Xarakter ta’siri: 0 — aynan bajaradi; 50 — odatdagidek; 100 — har bir botning xarakteri va mahorati hal qiladi (ehtiyotkori xavfli ishdan bosh tortishi, sekini kechroq boshlashi mumkin).",
+      "example": "Raund boshlanganda «Botlar: afzal qatlam» ishga tushadi.",
       "in": {
         "exec": {
           "help": "Bu tugunni ishga tushiradi."
+        },
+        "player": {
+          "label": "Bot",
+          "help": "Bot: o‘yinchi. Ixtiyoriy."
+        },
+        "influence": {
+          "label": "Xarakter ta’siri",
+          "help": "Xarakter ta’siri: son. Bo‘sh qoldirilsa, sozlamadagi qiymat ishlatiladi."
         }
       },
       "out": {
@@ -8708,18 +9014,48 @@
         }
       },
       "params": {
+        "who": {
+          "label": "Qaysi botlar",
+          "help": "Bittasini tanlang: Barcha botlar, Kontr-terrorist botlar, Terrorist botlar, Ulangan bot, Shu tegli botlar.",
+          "choices": {
+            "all": "Barcha botlar",
+            "ct": "Kontr-terrorist botlar",
+            "t": "Terrorist botlar",
+            "player": "Ulangan bot",
+            "tag": "Shu tegli botlar"
+          }
+        },
         "tag": {
+          "label": "Teg",
           "help": "Karta yoki o‘yin biladigan nom (harflar, raqamlar, _ . -)."
         },
+        "layer": {
+          "label": "Qatlam",
+          "help": "Bittasini tanlang: Pastda, Sirtda, Balandda, O‘z tanlovi.",
+          "choices": {
+            "below": "Pastda",
+            "surface": "Sirtda",
+            "high": "Balandda",
+            "-": "O‘z tanlovi"
+          }
+        },
         "influence": {
+          "label": "Xarakter ta’siri (0-100)",
           "help": "0 dan 100 gacha son. Shu nomli pinga sim ulangan bo‘lsa, o‘sha qiymat ishlatiladi."
         }
       }
     },
     "bots~creature_enemies": {
+      "title": "Botlar: maxluqlar bilan jang",
+      "help": "Botlar rejim maxluqlarini dushman deb biladi (maxluqlar hujum qiladigan joyda standart bo‘yicha yoqiq) yoki yo‘q.",
+      "example": "Raund boshlanganda «Botlar: maxluqlar bilan jang» ishga tushadi.",
       "in": {
         "exec": {
           "help": "Bu tugunni ishga tushiradi."
+        },
+        "on": {
+          "label": "Ular bilan jang",
+          "help": "Ular bilan jang: ha yoki yo‘q. Bo‘sh qoldirilsa, sozlamadagi qiymat ishlatiladi."
         }
       },
       "out": {
@@ -8729,18 +9065,38 @@
       },
       "params": {
         "on": {
+          "label": "Ular bilan jang",
           "help": "Yoqilgan yoki o‘chirilgan. Shu nomli pinga sim ulangan bo‘lsa, o‘sha qiymat ishlatiladi."
         }
       }
     },
     "bots~goal": {
+      "title": "Botlar: maqsad",
+      "help": "Botlarga entity yonida vazifa beradi: uni himoya qilish yoki egallash, ishlatish (USE ni bosib turish), lut qilish yoki borib o‘sha yerda turish, ustuvorlik (0-100) bilan, bir necha soniyaga, radius ichida. Xarakter ta’siri: 0 — aynan bajaradi; 50 — odatdagidek; 100 — har bir botning xarakteri va mahorati hal qiladi (ehtiyotkori xavfli ishdan bosh tortishi, sekini kechroq boshlashi mumkin).",
+      "example": "Raund boshlanganda «Botlar: maqsad» ishga tushadi.",
       "in": {
         "exec": {
           "help": "Bu tugunni ishga tushiradi."
         },
+        "player": {
+          "label": "Bot",
+          "help": "Bot: o‘yinchi. Ixtiyoriy."
+        },
         "at": {
           "label": "Joyi",
           "help": "Joyi: entity (kartadagi obyekt). Sim ulanishi kerak."
+        },
+        "prio": {
+          "label": "Ustuvorlik",
+          "help": "Ustuvorlik: son. Bo‘sh qoldirilsa, sozlamadagi qiymat ishlatiladi."
+        },
+        "secs": {
+          "label": "Muddati (soniya)",
+          "help": "Muddati (soniya): son. Bo‘sh qoldirilsa, sozlamadagi qiymat ishlatiladi."
+        },
+        "influence": {
+          "label": "Xarakter ta’siri",
+          "help": "Xarakter ta’siri: son. Bo‘sh qoldirilsa, sozlamadagi qiymat ishlatiladi."
         }
       },
       "out": {
@@ -8749,24 +9105,62 @@
         }
       },
       "params": {
+        "who": {
+          "label": "Qaysi botlar",
+          "help": "Bittasini tanlang: Barcha botlar, Kontr-terrorist botlar, Terrorist botlar, Ulangan bot, Shu tegli botlar.",
+          "choices": {
+            "all": "Barcha botlar",
+            "ct": "Kontr-terrorist botlar",
+            "t": "Terrorist botlar",
+            "player": "Ulangan bot",
+            "tag": "Shu tegli botlar"
+          }
+        },
         "tag": {
+          "label": "Teg",
           "help": "Karta yoki o‘yin biladigan nom (harflar, raqamlar, _ . -)."
         },
+        "kind": {
+          "label": "Maqsad",
+          "help": "Bittasini tanlang: Himoya qilish, Egallash, Ishlatish, Lut qilish, Borib o‘sha yerda turish, Ov qilish (o‘yinchi yoki maxluq, qayerga borsa ham).",
+          "choices": {
+            "defend": "Himoya qilish",
+            "capture": "Egallash",
+            "use": "Ishlatish",
+            "loot": "Lut qilish",
+            "go_hold": "Borib o‘sha yerda turish",
+            "hunt": "Ov qilish (o‘yinchi yoki maxluq, qayerga borsa ham)"
+          }
+        },
         "prio": {
+          "label": "Ustuvorlik",
           "help": "0 dan 100 gacha son. Shu nomli pinga sim ulangan bo‘lsa, o‘sha qiymat ishlatiladi."
         },
         "secs": {
+          "label": "Muddati (soniya)",
           "help": "1 dan 3600 gacha son. Shu nomli pinga sim ulangan bo‘lsa, o‘sha qiymat ishlatiladi."
         },
+        "radius": {
+          "label": "Radius (birlik)",
+          "help": "8 dan 4000 gacha son."
+        },
         "influence": {
+          "label": "Xarakter ta’siri (0-100)",
           "help": "0 dan 100 gacha son. Shu nomli pinga sim ulangan bo‘lsa, o‘sha qiymat ishlatiladi."
         }
       }
     },
     "bots~goal_clear": {
+      "title": "Botlar: maqsadlarni tozalash",
+      "help": "«Botlar: maqsad» bilan berilgan maqsadlarni qaytarib oladi (hammasini yoki bir turini).",
+      "example": "Raund boshlanganda «Botlar: maqsadlarni tozalash» ishga tushadi.",
       "in": {
         "exec": {
           "help": "Bu tugunni ishga tushiradi."
+        },
+        "player": {
+          "label": "Bot",
+          "help": "Bot: o‘yinchi. Ixtiyoriy."
         }
       },
       "out": {
@@ -8775,19 +9169,58 @@
         }
       },
       "params": {
+        "who": {
+          "label": "Qaysi botlar",
+          "help": "Bittasini tanlang: Barcha botlar, Kontr-terrorist botlar, Terrorist botlar, Ulangan bot, Shu tegli botlar.",
+          "choices": {
+            "all": "Barcha botlar",
+            "ct": "Kontr-terrorist botlar",
+            "t": "Terrorist botlar",
+            "player": "Ulangan bot",
+            "tag": "Shu tegli botlar"
+          }
+        },
         "tag": {
+          "label": "Teg",
           "help": "Karta yoki o‘yin biladigan nom (harflar, raqamlar, _ . -)."
+        },
+        "kind": {
+          "label": "Maqsadlar",
+          "help": "Bittasini tanlang: Hammasi, Himoya, Egallash, Ishlatish, Lut, Borib turish.",
+          "choices": {
+            "0": "Hammasi",
+            "defend": "Himoya",
+            "capture": "Egallash",
+            "use": "Ishlatish",
+            "loot": "Lut",
+            "go_hold": "Borib turish"
+          }
         }
       }
     },
     "bots~offer": {
+      "title": "Botlar: taklif",
+      "help": "Botlarga bu yerda nimanidir narxiga sotib olish yoki ishlatish mumkinligini aytadi (perk, yaxshilash dastgohi, sirli quti, tuzoq, turel joyi); ular buni odamdek, puli yetganda va tinch bo‘lganda oladi. Xarakter ta’siri: 0 — aynan bajaradi; 50 — odatdagidek; 100 — har bir botning xarakteri va mahorati hal qiladi (ehtiyotkori xavfli ishdan bosh tortishi, sekini kechroq boshlashi mumkin).",
+      "example": "Raund boshlanganda «Botlar: taklif» ishga tushadi.",
       "in": {
         "exec": {
           "help": "Bu tugunni ishga tushiradi."
         },
+        "player": {
+          "label": "Bot",
+          "help": "Bot: o‘yinchi. Ixtiyoriy."
+        },
         "at": {
           "label": "Joyi",
           "help": "Joyi: entity (kartadagi obyekt). Sim ulanishi kerak."
+        },
+        "cost": {
+          "label": "Narx",
+          "help": "Narx: son. Bo‘sh qoldirilsa, sozlamadagi qiymat ishlatiladi."
+        },
+        "influence": {
+          "label": "Xarakter ta’siri",
+          "help": "Xarakter ta’siri: son. Bo‘sh qoldirilsa, sozlamadagi qiymat ishlatiladi."
         }
       },
       "out": {
@@ -8796,24 +9229,59 @@
         }
       },
       "params": {
+        "who": {
+          "label": "Qaysi botlar",
+          "help": "Bittasini tanlang: Barcha botlar, Kontr-terrorist botlar, Terrorist botlar, Ulangan bot, Shu tegli botlar.",
+          "choices": {
+            "all": "Barcha botlar",
+            "ct": "Kontr-terrorist botlar",
+            "t": "Terrorist botlar",
+            "player": "Ulangan bot",
+            "tag": "Shu tegli botlar"
+          }
+        },
         "tag": {
+          "label": "Teg",
           "help": "Karta yoki o‘yin biladigan nom (harflar, raqamlar, _ . -)."
         },
         "kind": {
-          "label": "Tur"
+          "label": "Tur",
+          "help": "Bittasini tanlang: Perk, Yaxshilash dastgohi, Sirli quti, Tuzoq tugmasi, Turel joyi, Interaktiv obyekt (unda E ni bosadi), Bonus (ustidan yuradi; «Narx» — uning vazni 0-100, «Tartib» 0 — buyum, 1 — qurol, 2 — jon).",
+          "choices": {
+            "perk": "Perk",
+            "bench": "Yaxshilash dastgohi",
+            "box": "Sirli quti",
+            "trap": "Tuzoq tugmasi",
+            "turret": "Turel joyi",
+            "use": "Interaktiv obyekt (unda E ni bosadi)",
+            "pickup": "Bonus (ustidan yuradi; «Narx» — uning vazni 0-100, «Tartib» 0 — buyum, 1 — qurol, 2 — jon)"
+          }
         },
         "cost": {
+          "label": "Narx",
           "help": "0 dan 100 000 gacha son. Shu nomli pinga sim ulangan bo‘lsa, o‘sha qiymat ishlatiladi."
         },
+        "order": {
+          "label": "Tartib (perklar: eng kichigi birinchi)",
+          "help": "0 dan 20 gacha son."
+        },
         "influence": {
+          "label": "Xarakter ta’siri (0-100)",
           "help": "0 dan 100 gacha son. Shu nomli pinga sim ulangan bo‘lsa, o‘sha qiymat ishlatiladi."
         }
       }
     },
     "bots~offer_clear": {
+      "title": "Botlar: taklifni olib tashlash",
+      "help": "Taklifni (sotib olingan yoki tugagan bo‘lsa) yoki hammasini qaytarib oladi.",
+      "example": "Raund boshlanganda «Botlar: taklifni olib tashlash» ishga tushadi.",
       "in": {
         "exec": {
           "help": "Bu tugunni ishga tushiradi."
+        },
+        "player": {
+          "label": "Bot",
+          "help": "Bot: o‘yinchi. Ixtiyoriy."
         },
         "at": {
           "label": "Joyi",
@@ -8826,15 +9294,34 @@
         }
       },
       "params": {
+        "who": {
+          "label": "Qaysi botlar",
+          "help": "Bittasini tanlang: Barcha botlar, Kontr-terrorist botlar, Terrorist botlar, Ulangan bot, Shu tegli botlar.",
+          "choices": {
+            "all": "Barcha botlar",
+            "ct": "Kontr-terrorist botlar",
+            "t": "Terrorist botlar",
+            "player": "Ulangan bot",
+            "tag": "Shu tegli botlar"
+          }
+        },
         "tag": {
+          "label": "Teg",
           "help": "Karta yoki o‘yin biladigan nom (harflar, raqamlar, _ . -)."
         }
       }
     },
     "bot~goto": {
+      "title": "Botni yuborish",
+      "help": "Botni shu nomdagi entityga yuboradi (yo‘lda baribir jang qiladi), bir necha soniyaga (0: qo‘yib yuborilguncha).",
+      "example": "O‘yinchi respawn bo‘lganda «Botni yuborish» ishga tushadi.",
       "in": {
         "exec": {
           "help": "Bu tugunni ishga tushiradi."
+        },
+        "bot": {
+          "label": "Bot",
+          "help": "Bot: o‘yinchi. Sim ulanishi kerak."
         }
       },
       "out": {
@@ -8846,13 +9333,24 @@
         "name": {
           "label": "Shu nomli entityga",
           "help": "Karta yoki o‘yin biladigan nom (harflar, raqamlar, _ . -)."
+        },
+        "secs": {
+          "label": "Muddati (soniya, 0 — qo‘yib yuborilguncha)",
+          "help": "0 dan 600 gacha son."
         }
       }
     },
     "bot~hold": {
+      "title": "Botni ushlab turish",
+      "help": "Botni bir necha soniya turgan joyida ushlab turadi.",
+      "example": "O‘yinchi respawn bo‘lganda «Botni ushlab turish» ishga tushadi.",
       "in": {
         "exec": {
           "help": "Bu tugunni ishga tushiradi."
+        },
+        "bot": {
+          "label": "Bot",
+          "help": "Bot: o‘yinchi. Sim ulanishi kerak."
         },
         "secs": {
           "label": "Soniya",
@@ -8866,14 +9364,30 @@
       },
       "params": {
         "secs": {
-          "label": "Soniya"
+          "label": "Soniya",
+          "help": "1 dan 600 gacha son. Shu nomli pinga sim ulangan bo‘lsa, o‘sha qiymat ishlatiladi."
         }
       }
     },
     "bot~follow": {
+      "title": "Botni ergashtirish",
+      "help": "Botni bir necha soniya o‘yinchiga ergashtiradi. Xarakter ta’siri: 0 — aynan bajaradi; 50 — odatdagidek; 100 — har bir botning xarakteri va mahorati hal qiladi (ehtiyotkori xavfli ishdan bosh tortishi, sekini kechroq boshlashi mumkin).",
+      "example": "O‘yinchi respawn bo‘lganda «Botni ergashtirish» ishga tushadi.",
       "in": {
         "exec": {
           "help": "Bu tugunni ishga tushiradi."
+        },
+        "bot": {
+          "label": "Bot",
+          "help": "Bot: o‘yinchi. Sim ulanishi kerak."
+        },
+        "who": {
+          "label": "Kimga ergashsin",
+          "help": "Kimga ergashsin: o‘yinchi. Sim ulanishi kerak."
+        },
+        "influence": {
+          "label": "Xarakter ta’siri",
+          "help": "Xarakter ta’siri: son. Bo‘sh qoldirilsa, sozlamadagi qiymat ishlatiladi."
         }
       },
       "out": {
@@ -8887,22 +9401,87 @@
           "help": "1 dan 600 gacha son."
         },
         "influence": {
+          "label": "Xarakter ta’siri (0-100)",
           "help": "0 dan 100 gacha son. Shu nomli pinga sim ulangan bo‘lsa, o‘sha qiymat ishlatiladi."
         }
       }
     },
+    "bot~skill": {
+      "title": "Bot tabiati",
+      "help": "Botning tabiati, bot miyasi o‘ynaganidek: Mahorat, Tajovuzkorlik, Jamoaviylik va Ochko‘zlik (0-100) va o‘yin uslubi (rasher, lurker, ehtiyotkor, kemper...). Odamlar uchun 0 va bo‘sh.",
+      "example": "O‘yinchi respawn bo‘lganda «Bot tabiati» o‘qiladi va server konsoliga yoziladi.",
+      "in": {
+        "bot": {
+          "label": "Bot",
+          "help": "Bot: o‘yinchi. Sim ulanishi kerak."
+        }
+      },
+      "out": {
+        "skill": {
+          "label": "Mahorat",
+          "help": "Mahorat: son."
+        },
+        "aggression": {
+          "label": "Tajovuzkorlik",
+          "help": "Tajovuzkorlik: son."
+        },
+        "teamwork": {
+          "label": "Jamoaviylik",
+          "help": "Jamoaviylik: son."
+        },
+        "greed": {
+          "label": "Ochko‘zlik",
+          "help": "Ochko‘zlik: son."
+        },
+        "style": {
+          "label": "O‘yin uslubi",
+          "help": "O‘yin uslubi: matn."
+        }
+      }
+    },
     "bot~trait": {
+      "title": "Bot xususiyati",
+      "help": "Bot jasurmi, ehtiyotkormi, jamoaviymi, yolg‘izmi, ochko‘zmi, mohirmi yoki yangi boshlovchimi (bot miyasi ko‘rganidek)? Odamlar uchun «Yo‘q».",
+      "example": "O‘yinchi respawn bo‘lganda «Bot xususiyati» o‘qiladi va server konsoliga yoziladi.",
+      "in": {
+        "bot": {
+          "label": "Bot",
+          "help": "Bot: o‘yinchi. Sim ulanishi kerak."
+        }
+      },
       "out": {
         "out": {
           "label": "Bor",
           "help": "Bor: ha yoki yo‘q."
         }
+      },
+      "params": {
+        "trait": {
+          "label": "Xususiyat",
+          "help": "Bittasini tanlang: Jasur, Ehtiyotkor, Jamoaviy, Yolg‘iz, Ochko‘z, Mohir, Yangi boshlovchi.",
+          "choices": {
+            "bold": "Jasur",
+            "cautious": "Ehtiyotkor",
+            "team": "Jamoaviy",
+            "loner": "Yolg‘iz",
+            "greedy": "Ochko‘z",
+            "skilled": "Mohir",
+            "novice": "Yangi boshlovchi"
+          }
+        }
       }
     },
     "bot~release": {
+      "title": "Botni qo‘yib yuborish",
+      "help": "Botga yana o‘zi xohlaganini qilishga imkon beradi.",
+      "example": "O‘yinchi respawn bo‘lganda «Botni qo‘yib yuborish» ishga tushadi.",
       "in": {
         "exec": {
           "help": "Bu tugunni ishga tushiradi."
+        },
+        "bot": {
+          "label": "Bot",
+          "help": "Bot: o‘yinchi. Sim ulanishi kerak."
         }
       },
       "out": {
@@ -8912,6 +9491,9 @@
       }
     },
     "comp~load_pack": {
+      "title": "Karta to‘plamini yuklash",
+      "help": "Shu karta uchun boshqa rejimning karta to‘plamini yuklaydi (configs/gamemodes/components/<map>.<pack>.ini): br, laststand...",
+      "example": "Raund boshlanganda «Karta to‘plamini yuklash» ishga tushadi.",
       "in": {
         "exec": {
           "help": "Bu tugunni ishga tushiradi."
@@ -8924,14 +9506,22 @@
       },
       "params": {
         "pack": {
+          "label": "To‘plam",
           "help": "Karta yoki o‘yin biladigan nom (harflar, raqamlar, _ . -)."
         }
       }
     },
     "comp~start": {
+      "title": "Komponentni ishga tushirish",
+      "help": "Ishga tushirilishini kutayotgan komponentni ishga tushiradi (start_delay -1 bo‘lgan zona toraytirgich).",
+      "example": "Raund boshlanganda «Komponentni ishga tushirish» ishga tushadi.",
       "in": {
         "exec": {
           "help": "Bu tugunni ishga tushiradi."
+        },
+        "comp": {
+          "label": "Komponent",
+          "help": "Komponent: entity (kartadagi obyekt). Sim ulanishi kerak."
         }
       },
       "out": {
@@ -8941,9 +9531,16 @@
       }
     },
     "comp~stop": {
+      "title": "Komponentni to‘xtatish",
+      "help": "Komponentni to‘xtatadi.",
+      "example": "Raund boshlanganda «Komponentni to‘xtatish» ishga tushadi.",
       "in": {
         "exec": {
           "help": "Bu tugunni ishga tushiradi."
+        },
+        "comp": {
+          "label": "Komponent",
+          "help": "Komponent: entity (kartadagi obyekt). Sim ulanishi kerak."
         }
       },
       "out": {
@@ -8953,6 +9550,9 @@
       }
     },
     "comp~barricade_hp": {
+      "title": "Barrikadaning joni",
+      "help": "Barrikadaning hozirgi joni.",
+      "example": "Raund boshlanganda «Barrikadaning joni» o‘qiladi va server konsoliga yoziladi.",
       "in": {
         "barricade": {
           "label": "Barrikada",
@@ -8967,6 +9567,9 @@
       }
     },
     "comp~zone_stage": {
+      "title": "Zonaning bosqichi",
+      "help": "Torayuvchi zonaning bosqichi (zona yoki uning toraytirgichi); birinchisidan oldin 0.",
+      "example": "Raund boshlanganda «Zonaning bosqichi» o‘qiladi va server konsoliga yoziladi.",
       "in": {
         "zone": {
           "label": "Zona",
@@ -8975,11 +9578,15 @@
       },
       "out": {
         "out": {
+          "label": "Bosqich",
           "help": "Bosqich: son."
         }
       }
     },
     "comp~zone_next": {
+      "title": "Zonaning keyingi harakati",
+      "help": "Zona keyin qachon harakatlanadi: boshlanishiga necha soniya (yoki torayayotgan bo‘lsa, to‘xtashiga), keyingi radiusi, hozir torayayaptimi. Hech narsa rejalashtirilmagan bo‘lsa, soniya -1.",
+      "example": "Raund boshlanganda «Zonaning keyingi harakati» o‘qiladi va server konsoliga yoziladi.",
       "in": {
         "zone": {
           "label": "Zona",
@@ -8990,10 +9597,21 @@
         "secs": {
           "label": "Soniya",
           "help": "Soniya: son."
+        },
+        "radius": {
+          "label": "Keyingi radius",
+          "help": "Keyingi radius: son."
+        },
+        "closing": {
+          "label": "Torayapti",
+          "help": "Torayapti: ha yoki yo‘q."
         }
       }
     },
     "comp~in_zone": {
+      "title": "Zona ichidami?",
+      "help": "O‘yinchi zona ichidami?",
+      "example": "O‘yinchi respawn bo‘lganda «Zona ichidami?» o‘qiladi va server konsoliga yoziladi.",
       "in": {
         "zone": {
           "label": "Zona",
@@ -9003,9 +9621,18 @@
           "label": "O‘yinchi",
           "help": "O‘yinchi. Sim ulanishi kerak."
         }
+      },
+      "out": {
+        "out": {
+          "label": "Ichida",
+          "help": "Ichida: ha yoki yo‘q."
+        }
       }
     },
     "comp~respawn_at": {
+      "title": "Nuqtada respawn qilish",
+      "help": "O‘lgan o‘yinchini respawn nuqtasida (ls_respawn_point) qaytaradi yoki tirigini o‘sha yerga ko‘chiradi.",
+      "example": "O‘yinchi respawn bo‘lganda «Nuqtada respawn qilish» ishga tushadi.",
       "in": {
         "exec": {
           "help": "Bu tugunni ishga tushiradi."
@@ -9022,11 +9649,15 @@
       }
     },
     "comp~drop_call": {
+      "title": "Yordam yukini chaqirish",
+      "help": "Yordam yukini entity ustiga chaqiradi («Joyi» piniga ulangan yoki shu nomdagi entity).",
+      "example": "Raund boshlanganda «Yordam yukini chaqirish» ishga tushadi.",
       "in": {
         "exec": {
           "help": "Bu tugunni ishga tushiradi."
         },
         "at_ent": {
+          "label": "Joyi",
           "help": "Joyi: entity (kartadagi obyekt). Ixtiyoriy."
         }
       },
@@ -9043,6 +9674,9 @@
       }
     },
     "creature~count": {
+      "title": "Tirik maxluqlar soni",
+      "help": "Nechta maxluq tirik.",
+      "example": "Raund boshlanganda «Tirik maxluqlar soni» o‘qiladi va server konsoliga yoziladi.",
       "out": {
         "out": {
           "label": "Tirik",
@@ -9051,6 +9685,11 @@
       }
     },
     "event~player_about_hurt": {
+      "title": "O‘yinchiga zarar yetmoqchi",
+      "help": "O‘yinchi zarar olishidan sal oldin ishga tushadi. Zararni shu yerda to‘sing, ko‘paytiring yoki o‘rnating (u shu oqimdan so‘ng darhol yetkaziladi).",
+      "more": "Zarar yetishidan oldin ishlaydi, shuning uchun undan keyingi «Zarar» tugunlari uni ko‘paytirishi yoki to‘sishi mumkin.",
+      "cost": "Har bir zarbada ishlaydi. Undan keyingi qismni kichik saqlang.",
+      "example": "«O‘yinchiga zarar yetmoqchi» o‘z chiqishlarini server konsoliga yozadi.",
       "out": {
         "then": {
           "help": "Tugagach davom etadi."
@@ -9076,15 +9715,23 @@
           "help": "Headshot: ha yoki yo‘q."
         },
         "hitgroup": {
-          "label": "Qayerga tegdi"
+          "label": "Qayerga tegdi",
+          "help": "Qayerga tegdi: matn."
         },
         "zone": {
           "label": "Tegish zonasi",
           "help": "Tegish zonasi: zarba tekkan joy (head, chest, stomach...)."
+        },
+        "dmg_kind": {
+          "label": "Zarar turi",
+          "help": "Zarar turi: zararning turi (o‘q, kesish, portlash, kuyish, yiqilish...)."
         }
       }
     },
     "dmg~block": {
+      "title": "Zararni to‘sish",
+      "help": "Zarar yetmaydi. Faqat «O‘yinchiga zarar yetmoqchi» oqimida.",
+      "example": "O‘yinchiga zarar yetmoqchi bo‘lganda «Zararni to‘sish» ishga tushadi.",
       "in": {
         "exec": {
           "help": "Bu tugunni ishga tushiradi."
@@ -9097,11 +9744,15 @@
       }
     },
     "dmg~scale": {
+      "title": "Zararni ko‘paytirish",
+      "help": "Zararni ko‘paytiradi (0,5 uni yarmiga tushiradi). Faqat «O‘yinchiga zarar yetmoqchi» oqimida.",
+      "example": "O‘yinchiga zarar yetmoqchi bo‘lganda «Zararni ko‘paytirish» ishga tushadi.",
       "in": {
         "exec": {
           "help": "Bu tugunni ishga tushiradi."
         },
         "factor": {
+          "label": "Koeffitsiyent",
           "help": "Koeffitsiyent: son. Bo‘sh qoldirilsa, sozlamadagi qiymat ishlatiladi."
         }
       },
@@ -9112,16 +9763,21 @@
       },
       "params": {
         "factor": {
+          "label": "Koeffitsiyent",
           "help": "0 dan 100 gacha son. Shu nomli pinga sim ulangan bo‘lsa, o‘sha qiymat ishlatiladi."
         }
       }
     },
     "dmg~set": {
+      "title": "Zararni o‘rnatish",
+      "help": "Zararni shu qiymatga o‘rnatadi. Faqat «O‘yinchiga zarar yetmoqchi» oqimida.",
+      "example": "O‘yinchiga zarar yetmoqchi bo‘lganda «Zararni o‘rnatish» ishga tushadi.",
       "in": {
         "exec": {
           "help": "Bu tugunni ishga tushiradi."
         },
         "amount": {
+          "label": "Zarar",
           "help": "Zarar: son. Bo‘sh qoldirilsa, sozlamadagi qiymat ishlatiladi."
         }
       },
@@ -9132,11 +9788,15 @@
       },
       "params": {
         "amount": {
+          "label": "Zarar",
           "help": "0 dan 10 000 gacha son. Shu nomli pinga sim ulangan bo‘lsa, o‘sha qiymat ishlatiladi."
         }
       }
     },
     "player~no_fall": {
+      "title": "Yiqilishdan zarar yo‘q",
+      "help": "O‘yinchi yiqilishdan zarar olmaydi: doim yoki faqat keyingi qo‘nishida (havodan tushish).",
+      "example": "O‘yinchi respawn bo‘lganda «Yiqilishdan zarar yo‘q» ishga tushadi.",
       "in": {
         "exec": {
           "help": "Bu tugunni ishga tushiradi."
@@ -9150,9 +9810,23 @@
         "then": {
           "help": "Tugagach davom etadi."
         }
+      },
+      "params": {
+        "mode": {
+          "label": "Qachon",
+          "help": "Bittasini tanlang: Keyingi qo‘nishida, Doim, O‘chirish (odatiyga qaytish).",
+          "choices": {
+            "once": "Keyingi qo‘nishida",
+            "on": "Doim",
+            "off": "O‘chirish (odatiyga qaytish)"
+          }
+        }
       }
     },
     "player~down": {
+      "title": "Yiqitilgan qilish",
+      "help": "Hozirgina o‘lgan o‘yinchi yiqilgan joyida yotadi: jamoadoshi (yoki otryaddoshi) unda bir necha soniya USE ni bosib tursa, uni qaytaradi; vaqtida hech kim qilmasa, u chiqib ketadi. Botlar yordamga keladi.",
+      "example": "O‘yinchi respawn bo‘lganda «Yiqitilgan qilish» ishga tushadi.",
       "in": {
         "exec": {
           "help": "Bu tugunni ishga tushiradi."
@@ -9169,17 +9843,30 @@
       },
       "params": {
         "secs": {
+          "label": "Chiqib ketish vaqti (soniya)",
           "help": "3 dan 300 gacha son."
         },
         "hold": {
+          "label": "USE ni bosib turish (soniya)",
           "help": "1 dan 20 gacha son."
+        },
+        "health": {
+          "label": "Tiriltirilgandagi jon",
+          "help": "1 dan 255 gacha son."
         }
       }
     },
     "comp~revive_pay": {
+      "title": "Tiriltirish haqi",
+      "help": "Jamoadoshni turg‘azgani uchun pul (komponentlarning yiqilgan o‘yinchilari: Last Stand, Battle Royale), har yiqilishga bir marta, o‘zini turg‘azgani uchun hech qachon; botlar ham oladi. 0: o‘chiq.",
+      "example": "Raund boshlanganda «Tiriltirish haqi» ishga tushadi.",
       "in": {
         "exec": {
           "help": "Bu tugunni ishga tushiradi."
+        },
+        "amount": {
+          "label": "Miqdor ($)",
+          "help": "Miqdor ($): son. Bo‘sh qoldirilsa, sozlamadagi qiymat ishlatiladi."
         }
       },
       "out": {
@@ -9189,19 +9876,32 @@
       },
       "params": {
         "amount": {
+          "label": "Miqdor ($)",
           "help": "0 dan 16 000 gacha son. Shu nomli pinga sim ulangan bo‘lsa, o‘sha qiymat ishlatiladi."
         }
       }
     },
     "player~is_downed": {
+      "title": "Yiqitilganmi?",
+      "help": "O‘yinchi yiqitilganmi (tiriltirishni kutyapti)?",
+      "example": "O‘yinchi respawn bo‘lganda «Yiqitilganmi?» o‘qiladi va server konsoliga yoziladi.",
       "in": {
         "player": {
           "label": "O‘yinchi",
           "help": "O‘yinchi. Sim ulanishi kerak."
         }
+      },
+      "out": {
+        "out": {
+          "label": "Yiqitilgan",
+          "help": "Yiqitilgan: ha yoki yo‘q."
+        }
       }
     },
     "event~player_revived": {
+      "title": "O‘yinchi tiriltirildi",
+      "help": "Yiqitilgan o‘yinchi qaytarilganda ishga tushadi.",
+      "example": "«O‘yinchi tiriltirildi» o‘z chiqishlarini server konsoliga yozadi.",
       "out": {
         "then": {
           "help": "Tugagach davom etadi."
@@ -9209,10 +9909,17 @@
         "player": {
           "label": "O‘yinchi",
           "help": "O‘yinchi."
+        },
+        "by": {
+          "label": "Tiriltirgan",
+          "help": "Tiriltirgan: o‘yinchi."
         }
       }
     },
     "event~down_timeout": {
+      "title": "Yiqitilgan o‘yinchi chiqib ketdi",
+      "help": "Yiqitilgan o‘yinchini vaqtida hech kim tiriltirmaganda ishga tushadi.",
+      "example": "«Yiqitilgan o‘yinchi chiqib ketdi» o‘z chiqishlarini server konsoliga yozadi.",
       "out": {
         "then": {
           "help": "Tugagach davom etadi."
@@ -9224,6 +9931,9 @@
       }
     },
     "squad~set": {
+      "title": "Otryadni o‘rnatish",
+      "help": "O‘yinchini otryadga qo‘yadi (1 dan 32 gacha; 0 — yo‘q). Otryaddoshlar botlar uchun bir tomonda va otryad ichida o‘zinikilarga zarar yoqilmagan bo‘lsa, bir-biriga zarar bera olmaydi.",
+      "example": "O‘yinchi respawn bo‘lganda «Otryadni o‘rnatish» ishga tushadi.",
       "in": {
         "exec": {
           "help": "Bu tugunni ishga tushiradi."
@@ -9231,36 +9941,63 @@
         "player": {
           "label": "O‘yinchi",
           "help": "O‘yinchi. Sim ulanishi kerak."
+        },
+        "squad": {
+          "label": "Otryad",
+          "help": "Otryad: son. Bo‘sh qoldirilsa, sozlamadagi qiymat ishlatiladi."
         }
       },
       "out": {
         "then": {
           "help": "Tugagach davom etadi."
         }
+      },
+      "params": {
+        "squad": {
+          "label": "Otryad",
+          "help": "0 dan 32 gacha son. Shu nomli pinga sim ulangan bo‘lsa, o‘sha qiymat ishlatiladi."
+        }
       }
     },
     "squad~get": {
+      "title": "O‘yinchining otryadi",
+      "help": "O‘yinchi qaysi otryadda (0 — yo‘q).",
+      "example": "O‘yinchi respawn bo‘lganda «O‘yinchining otryadi» o‘qiladi va server konsoliga yoziladi.",
       "in": {
         "player": {
           "label": "O‘yinchi",
           "help": "O‘yinchi. Sim ulanishi kerak."
         }
+      },
+      "out": {
+        "out": {
+          "label": "Otryad",
+          "help": "Otryad: son."
+        }
       }
     },
     "squad~alive": {
+      "title": "Qolgan otryadlar",
+      "help": "Nechta otryadda hali tirik odam bor (hech qaysi otryadda bo‘lmagan tirik o‘yinchi bitta hisoblanadi).",
+      "example": "Raund boshlanganda «Qolgan otryadlar» o‘qiladi va server konsoliga yoziladi.",
       "out": {
         "out": {
+          "label": "Otryadlar",
           "help": "Otryadlar: son."
         }
       }
     },
     "squad~friendly_fire": {
+      "title": "Otryad ichida o‘zinikilarga zarar",
+      "help": "Otryaddoshlar bir-biriga zarar bera oladimi.",
+      "example": "Raund boshlanganda «Otryad ichida o‘zinikilarga zarar» ishga tushadi.",
       "in": {
         "exec": {
           "help": "Bu tugunni ishga tushiradi."
         },
         "on": {
-          "label": "Yoqiq"
+          "label": "Yoqiq",
+          "help": "Yoqiq: ha yoki yo‘q. Bo‘sh qoldirilsa, sozlamadagi qiymat ishlatiladi."
         }
       },
       "out": {
@@ -9276,6 +10013,9 @@
       }
     },
     "buy~where": {
+      "title": "Xarid joyi",
+      "help": "O‘yinchilar qayerda xarid qila oladi: hamma joyda, faqat xarid zonalarida yoki hech qayerda.",
+      "example": "Raund boshlanganda «Xarid joyi» ishga tushadi.",
       "in": {
         "exec": {
           "help": "Bu tugunni ishga tushiradi."
@@ -9284,10 +10024,24 @@
       "out": {
         "then": {
           "help": "Tugagach davom etadi."
+        }
+      },
+      "params": {
+        "where": {
+          "label": "Qayerda",
+          "help": "Bittasini tanlang: Hamma joyda, Faqat xarid zonalarida, Hech qayerda (xarid o‘chiq).",
+          "choices": {
+            "anywhere": "Hamma joyda",
+            "zones": "Faqat xarid zonalarida",
+            "nowhere": "Hech qayerda (xarid o‘chiq)"
+          }
         }
       }
     },
     "buy~allow": {
+      "title": "Xaridga ruxsat",
+      "help": "O‘yinchilarga faqat ba’zi narsalarni (yoki yana hammasini) sotib olishga ruxsat beradi.",
+      "example": "Raund boshlanganda «Xaridga ruxsat» ishga tushadi.",
       "in": {
         "exec": {
           "help": "Bu tugunni ishga tushiradi."
@@ -9297,9 +10051,28 @@
         "then": {
           "help": "Tugagach davom etadi."
         }
+      },
+      "params": {
+        "allow": {
+          "label": "Nima",
+          "help": "Bittasini tanlang: Hammasi, To‘pponchalar, zirh va granatalar, Snayper miltiqlaridan boshqa hammasi, AWP dan boshqa hammasi, Granatalardan boshqa hammasi, Pulemyotlardan boshqa hammasi, Faqat zirh, Hech narsa (spawn to‘pponchasi qoladi).",
+          "choices": {
+            "all": "Hammasi",
+            "pistols": "To‘pponchalar, zirh va granatalar",
+            "no_snipers": "Snayper miltiqlaridan boshqa hammasi",
+            "no_awp": "AWP dan boshqa hammasi",
+            "no_grenades": "Granatalardan boshqa hammasi",
+            "no_mg": "Pulemyotlardan boshqa hammasi",
+            "armor": "Faqat zirh",
+            "knife": "Hech narsa (spawn to‘pponchasi qoladi)"
+          }
+        }
       }
     },
     "save~get": {
+      "title": "Saqlangan qiymat",
+      "help": "Shu o‘yinchi uchun kartalar, restartlar va qulashlar osha saqlanadigan son (o‘rnatilmaguncha 0). Har bir rejimning o‘z fayli bor.",
+      "example": "O‘yinchi respawn bo‘lganda «Saqlangan qiymat» o‘qiladi va server konsoliga yoziladi.",
       "in": {
         "player": {
           "label": "O‘yinchi",
@@ -9308,16 +10081,21 @@
       },
       "out": {
         "out": {
-          "label": "Qiymat"
+          "label": "Qiymat",
+          "help": "Qiymat: son."
         }
       },
       "params": {
         "key": {
+          "label": "Nom",
           "help": "Karta yoki o‘yin biladigan nom (harflar, raqamlar, _ . -)."
         }
       }
     },
     "save~set": {
+      "title": "Qiymatni saqlash",
+      "help": "Shu o‘yinchi uchun sonni kartalar va restartlar osha saqlaydi.",
+      "example": "O‘yinchi respawn bo‘lganda «Qiymatni saqlash» ishga tushadi.",
       "in": {
         "exec": {
           "help": "Bu tugunni ishga tushiradi."
@@ -9338,6 +10116,7 @@
       },
       "params": {
         "key": {
+          "label": "Nom",
           "help": "Karta yoki o‘yin biladigan nom (harflar, raqamlar, _ . -)."
         },
         "value": {
@@ -9347,6 +10126,9 @@
       }
     },
     "save~add": {
+      "title": "Saqlanganga qo‘shish",
+      "help": "Saqlangan songa qo‘shadi (minus ayiradi).",
+      "example": "O‘yinchi respawn bo‘lganda «Saqlanganga qo‘shish» ishga tushadi.",
       "in": {
         "exec": {
           "help": "Bu tugunni ishga tushiradi."
@@ -9367,6 +10149,7 @@
       },
       "params": {
         "key": {
+          "label": "Nom",
           "help": "Karta yoki o‘yin biladigan nom (harflar, raqamlar, _ . -)."
         },
         "amount": {
@@ -9376,6 +10159,9 @@
       }
     },
     "clock~set": {
+      "title": "Raund soatini o‘rnatish",
+      "help": "Rejimning o‘z raund soatini ishga tushiradi: shuncha soniya, hammaning raund taymerida ko‘rinadi. 0 ga yetganda «Raund vaqti tugadi» ishga tushadi (u ishlayotganda o‘yinning o‘z vaqt chegarasi o‘chiriladi).",
+      "example": "Raund boshlanganda «Raund soatini o‘rnatish» ishga tushadi.",
       "in": {
         "exec": {
           "help": "Bu tugunni ishga tushiradi."
@@ -9392,11 +10178,15 @@
       },
       "params": {
         "secs": {
-          "label": "Soniya"
+          "label": "Soniya",
+          "help": "1 dan 7200 gacha son. Shu nomli pinga sim ulangan bo‘lsa, o‘sha qiymat ishlatiladi."
         }
       }
     },
     "clock~add": {
+      "title": "Raund vaqtini qo‘shish",
+      "help": "Rejimning raund soatiga soniya qo‘shadi (minus ayiradi).",
+      "example": "Raund boshlanganda «Raund vaqtini qo‘shish» ishga tushadi.",
       "in": {
         "exec": {
           "help": "Bu tugunni ishga tushiradi."
@@ -9413,11 +10203,15 @@
       },
       "params": {
         "secs": {
-          "label": "Soniya"
+          "label": "Soniya",
+          "help": "-7200 dan 7200 gacha son. Shu nomli pinga sim ulangan bo‘lsa, o‘sha qiymat ishlatiladi."
         }
       }
     },
     "clock~pause": {
+      "title": "Raund soatini pauza qilish",
+      "help": "Rejimning raund soatini to‘xtatadi yoki qayta yurgizadi.",
+      "example": "Raund boshlanganda «Raund soatini pauza qilish» ishga tushadi.",
       "in": {
         "exec": {
           "help": "Bu tugunni ishga tushiradi."
@@ -9430,11 +10224,19 @@
       },
       "params": {
         "do": {
-          "label": "Amal"
+          "label": "Amal",
+          "help": "Bittasini tanlang: Pauza, Davom ettirish.",
+          "choices": {
+            "pause": "Pauza",
+            "resume": "Davom ettirish"
+          }
         }
       }
     },
     "clock~left": {
+      "title": "Raunddan qolgan vaqt",
+      "help": "Rejimning raund soatida qolgan soniyalar (ishlamayotgan bo‘lsa 0).",
+      "example": "Raund boshlanganda «Raunddan qolgan vaqt» o‘qiladi va server konsoliga yoziladi.",
       "out": {
         "out": {
           "label": "Soniya",
@@ -9443,6 +10245,9 @@
       }
     },
     "player~launch": {
+      "title": "Yuqoriga otish",
+      "help": "Tirik o‘yinchini to‘g‘ri yuqoriga otadi (past gravitatsiya va «Yiqilishdan zarar yo‘q» bilan — osmondan tushish).",
+      "example": "O‘yinchi respawn bo‘lganda «Yuqoriga otish» ishga tushadi.",
       "in": {
         "exec": {
           "help": "Bu tugunni ishga tushiradi."
@@ -9463,11 +10268,14 @@
       },
       "params": {
         "speed": {
-          "label": "Tezlik"
+          "label": "Tezlik",
+          "help": "50 dan 3000 gacha son. Shu nomli pinga sim ulangan bo‘lsa, o‘sha qiymat ishlatiladi."
         }
       }
     },
     "event~time_up": {
+      "title": "Raund vaqti tugadi",
+      "help": "Rejimning raund soati 0 ga yetganda ishga tushadi.",
       "out": {
         "then": {
           "help": "Tugagach davom etadi."
@@ -9475,6 +10283,8 @@
       }
     },
     "fn~entry": {
+      "title": "Funksiyaga kirish",
+      "help": "Funksiya boshlanadigan joy. Uning chiqishlari — Funksiyaning kirishlari («Tafsilotlar» panelida qo‘shing).",
       "out": {
         "then": {
           "help": "Tugagach davom etadi."
@@ -9482,6 +10292,8 @@
       }
     },
     "fn~return": {
+      "title": "Qaytarish tuguni",
+      "help": "Funksiyani tugatadi va chiqishlarini qaytaradi («Tafsilotlar» panelida qo‘shing).",
       "in": {
         "exec": {
           "help": "Bu tugunni ishga tushiradi."
@@ -9489,6 +10301,8 @@
       }
     },
     "fn~call": {
+      "title": "Chaqirish",
+      "help": "Funksiyani (o‘z grafi bilan) ishga tushiradi, keyin uning chiqishlari bilan davom etadi.",
       "in": {
         "exec": {
           "help": "Bu tugunni ishga tushiradi."
@@ -9507,6 +10321,8 @@
       }
     },
     "fn~call_pure": {
+      "title": "Pure chaqirish",
+      "help": "Pure funksiya chiqishlarini ular ishlatilgan joyda hisoblaydi (oqim pinlari yo‘q).",
       "params": {
         "func": {
           "label": "Funksiya",
@@ -9514,75 +10330,150 @@
         }
       }
     },
+    "macro~entry": {
+      "title": "Makrosga kirish",
+      "help": "Makros boshlanadigan joy: uning kirishlari (oqim va qiymatlar)."
+    },
+    "macro~exit": {
+      "title": "Makrosdan chiqish",
+      "help": "Makros tugaydigan joy: uning chiqishlari (oqim va qiymatlar)."
+    },
     "macro~use": {
+      "title": "Makros",
+      "help": "Makros grafi, rejim yig‘ilganda shu yerga ko‘chiriladi.",
       "params": {
         "macro": {
+          "label": "Makros",
           "help": "Shu rejimning o‘z qismlaridan tanlanadi."
         }
       }
     },
     "flow~sequence": {
-      "in": {
-        "exec": {
-          "help": "Bu tugunni ishga tushiradi."
-        }
-      }
-    },
-    "flow~do_once": {
+      "title": "Ketma-ketlik",
+      "help": "Har bir chiqishni navbat bilan, yuqoridan pastga ishga tushiradi.",
+      "more": "32 tagacha chiqish: tugundagi «+ Pin qo‘shish» ni bosing (yoki «Tafsilotlar» panelida «Chiqishlar» ni o‘rnating); yonidagi minus oxirgisini, unga hech narsa ulanmagan bo‘lsa, olib tashlaydi.",
+      "example": "Raund boshlanganda «Ketma-ketlik» ishga tushadi.",
       "in": {
         "exec": {
           "help": "Bu tugunni ishga tushiradi."
         }
       },
       "out": {
+        "then0": {
+          "label": "Keyin 0",
+          "help": "Navbat bilan, yuqoridagi chiqishlardan keyin ishga tushadi."
+        },
+        "then1": {
+          "label": "Keyin 1",
+          "help": "Navbat bilan, yuqoridagi chiqishlardan keyin ishga tushadi."
+        }
+      },
+      "params": {
+        "count": {
+          "label": "Chiqishlar",
+          "help": "1 dan 32 gacha son."
+        }
+      }
+    },
+    "flow~do_once": {
+      "title": "Bir marta",
+      "help": "Oqimni faqat birinchi marta o‘tkazadi, «Tiklash» pini ishlaguncha.",
+      "example": "Raund boshlanganda «Bir marta» ishga tushadi.",
+      "in": {
+        "exec": {
+          "help": "Bu tugunni ishga tushiradi."
+        },
+        "reset": {
+          "label": "Tiklash",
+          "help": "Uni yana ishlashga qo‘yadi."
+        }
+      },
+      "out": {
         "then": {
+          "label": "Tugadi",
           "help": "Tugagach davom etadi."
         }
       },
       "params": {
         "closed": {
+          "label": "Yopiq holda boshlash",
           "help": "Yoqilgan yoki o‘chirilgan."
         }
       }
     },
     "flow~do_n": {
+      "title": "N marta",
+      "help": "Oqimni N marta o‘tkazadi, «Tiklash» pini ishlaguncha.",
+      "example": "Raund boshlanganda «N marta» ishga tushadi va natijasi yoziladi.",
       "in": {
         "exec": {
           "help": "Bu tugunni ishga tushiradi."
+        },
+        "reset": {
+          "label": "Tiklash",
+          "help": "Uni yana ishlashga qo‘yadi."
+        },
+        "n": {
+          "label": "N",
+          "help": "Oqimni necha marta o‘tkazishi. Bo‘sh qoldirilsa, sozlamadagi qiymat ishlatiladi."
         }
       },
       "out": {
         "then": {
+          "label": "Chiqish",
           "help": "Tugagach davom etadi."
+        },
+        "counter": {
+          "label": "Hisoblagich",
+          "help": "Hisoblagich: son."
         }
       },
       "params": {
         "n": {
+          "label": "N",
           "help": "1 dan 10 000 gacha son. Shu nomli pinga sim ulangan bo‘lsa, o‘sha qiymat ishlatiladi."
         }
       }
     },
     "flow~gate": {
+      "title": "Darvoza",
+      "help": "«Kirish» piniga kelgan oqim faqat darvoza ochiq bo‘lganda o‘tadi.",
+      "example": "Raund boshlanganda «Darvoza» ishga tushadi.",
       "in": {
         "exec": {
+          "label": "Kirish",
           "help": "Bu tugunni ishga tushiradi."
         },
         "open": {
-          "label": "Ochiq"
+          "label": "Ochiq",
+          "help": "Darvozani ochadi."
+        },
+        "close": {
+          "label": "Yopish",
+          "help": "Darvozani yopadi."
+        },
+        "toggle": {
+          "label": "Almashtirish",
+          "help": "Darvozani ochadi yoki yopadi."
         }
       },
       "out": {
         "then": {
+          "label": "Chiqish",
           "help": "Tugagach davom etadi."
         }
       },
       "params": {
         "closed": {
+          "label": "Yopiq holda boshlash",
           "help": "Yoqilgan yoki o‘chirilgan."
         }
       }
     },
     "flow~flipflop": {
+      "title": "Flip Flop",
+      "help": "A ga, keyin B ga, keyin yana A ga o‘tadi... «A mi» hozirgina qaysi biri bo‘lganini aytadi.",
+      "example": "Raund boshlanganda «Flip Flop» ishga tushadi va natijasi yoziladi.",
       "in": {
         "exec": {
           "help": "Bu tugunni ishga tushiradi."
@@ -9590,132 +10481,281 @@
       },
       "out": {
         "a": {
-          "label": "A"
+          "label": "A",
+          "help": "Birinchi marta, keyin har ikkinchi marta ishga tushadi."
         },
         "b": {
-          "label": "B"
+          "label": "B",
+          "help": "Ikkinchi marta, keyin har ikkinchi marta ishga tushadi."
+        },
+        "is_a": {
+          "label": "A mi",
+          "help": "A mi: ha yoki yo‘q."
         }
       }
     },
     "flow~for_loop": {
+      "title": "For sikli",
+      "help": "«Birinchi» dan «Oxirgi» gacha har bir son uchun «Sikl tanasi» chiqishini bir marta ishga tushiradi (ko‘pi bilan 10 000 marta), keyin «Tugadi».",
+      "cost": "Har bir qadam «Sikl tanasi» chiqishiga ulangan hamma narsani ishga tushiradi. Bir yo‘la minglab qadam serverni bir lahza to‘xtatib qo‘yishi mumkin.",
+      "example": "Raund boshlanganda «For sikli» ishga tushadi va natijasi yoziladi.",
       "in": {
         "exec": {
           "help": "Bu tugunni ishga tushiradi."
+        },
+        "first": {
+          "label": "Birinchi",
+          "help": "Birinchi: son. Bo‘sh qoldirilsa, sozlamadagi qiymat ishlatiladi."
+        },
+        "last": {
+          "label": "Oxirgi",
+          "help": "Oxirgi: son. Bo‘sh qoldirilsa, sozlamadagi qiymat ishlatiladi."
         }
       },
       "out": {
+        "body": {
+          "label": "Sikl tanasi",
+          "help": "Har bir qadam uchun bir marta ishga tushadi."
+        },
         "index": {
-          "label": "Indeks"
+          "label": "Indeks",
+          "help": "Indeks: son."
         },
         "then": {
+          "label": "Tugadi",
           "help": "Tugagach davom etadi."
         }
       },
       "params": {
         "first": {
+          "label": "Birinchi",
           "help": "-100 000 dan 100 000 gacha son. Shu nomli pinga sim ulangan bo‘lsa, o‘sha qiymat ishlatiladi."
         },
         "last": {
+          "label": "Oxirgi",
           "help": "-100 000 dan 100 000 gacha son. Shu nomli pinga sim ulangan bo‘lsa, o‘sha qiymat ishlatiladi."
         }
       }
     },
     "flow~for_loop_break": {
+      "title": "Break bilan For sikli",
+      "help": "«Sikldan chiqish» piniga oqim kelganda erta to‘xtaydigan For sikli.",
+      "example": "Raund boshlanganda «Break bilan For sikli» ishga tushadi va natijasi yoziladi.",
       "in": {
         "exec": {
           "help": "Bu tugunni ishga tushiradi."
         },
         "break": {
-          "label": "Sikldan chiqish"
+          "label": "Sikldan chiqish",
+          "help": "Siklni to‘xtatadi."
+        },
+        "first": {
+          "label": "Birinchi",
+          "help": "Birinchi: son. Bo‘sh qoldirilsa, sozlamadagi qiymat ishlatiladi."
+        },
+        "last": {
+          "label": "Oxirgi",
+          "help": "Oxirgi: son. Bo‘sh qoldirilsa, sozlamadagi qiymat ishlatiladi."
         }
       },
       "out": {
+        "body": {
+          "label": "Sikl tanasi",
+          "help": "Har bir qadam uchun bir marta ishga tushadi."
+        },
         "index": {
-          "label": "Indeks"
+          "label": "Indeks",
+          "help": "Indeks: son."
         },
         "then": {
+          "label": "Tugadi",
           "help": "Tugagach davom etadi."
         }
       },
       "params": {
         "first": {
+          "label": "Birinchi",
           "help": "-100 000 dan 100 000 gacha son. Shu nomli pinga sim ulangan bo‘lsa, o‘sha qiymat ishlatiladi."
         },
         "last": {
+          "label": "Oxirgi",
           "help": "-100 000 dan 100 000 gacha son. Shu nomli pinga sim ulangan bo‘lsa, o‘sha qiymat ishlatiladi."
         }
       }
     },
     "flow~while": {
+      "title": "While sikli",
+      "help": "Shart rost bo‘lguncha «Sikl tanasi» chiqishini ishga tushiradi (har safar tekshiriladi; ko‘pi bilan «Chegara» marta), keyin «Tugadi».",
+      "more": "Shart rost bo‘lguncha tanani takrorlaydi. «Chegara» uni shuncha martadan keyin to‘xtatadi, shuning uchun hech qachon yolg‘onga aylanmaydigan shart serverni qotira olmaydi.",
+      "risk": "Hech qachon tugamaydigan siklni «Chegara» to‘xtatadi; bu qachon bo‘lganini «Muammolar» paneli aytadi.",
+      "example": "Raund boshlanganda «While sikli» ishga tushadi.",
       "in": {
         "exec": {
           "help": "Bu tugunni ishga tushiradi."
         },
         "cond": {
-          "label": "Shart"
+          "label": "Shart",
+          "help": "Shart: ha yoki yo‘q. Sim ulanishi kerak."
         }
       },
       "out": {
+        "body": {
+          "label": "Sikl tanasi",
+          "help": "Har bir qadam uchun bir marta ishga tushadi."
+        },
         "then": {
+          "label": "Tugadi",
           "help": "Tugagach davom etadi."
+        }
+      },
+      "params": {
+        "limit": {
+          "label": "Chegara",
+          "help": "1 dan 10 000 gacha son."
         }
       }
     },
     "flow~for_each_array": {
+      "title": "Har biri uchun",
+      "help": "Massivning har bir elementi uchun «Sikl tanasi» chiqishini bir marta ishga tushiradi («Sikldan chiqish» erta to‘xtatadi), keyin «Tugadi».",
       "in": {
         "exec": {
           "help": "Bu tugunni ishga tushiradi."
         },
         "break": {
-          "label": "Sikldan chiqish"
+          "label": "Sikldan chiqish",
+          "help": "Siklni to‘xtatadi."
+        },
+        "array": {
+          "label": "Massiv",
+          "help": "Massiv: «Tarkibi» sozlamasida tanlangan turdagi ro‘yxat. Sim ulanishi kerak."
         }
       },
       "out": {
+        "body": {
+          "label": "Sikl tanasi",
+          "help": "Har bir qadam uchun bir marta ishga tushadi."
+        },
         "item": {
-          "label": "Buyum"
+          "label": "Buyum",
+          "help": "Element: «Tarkibi» sozlamasida tanlangan tur."
         },
         "index": {
-          "label": "Indeks"
+          "label": "Indeks",
+          "help": "Indeks: son."
         },
         "then": {
+          "label": "Tugadi",
           "help": "Tugagach davom etadi."
+        }
+      },
+      "params": {
+        "of": {
+          "label": "Tarkibi",
+          "help": "Qanday qiymatlarni saqlaydi."
         }
       }
     },
     "flow~switch_num": {
+      "title": "Son bo‘yicha Switch",
+      "help": "Holati shu songa teng chiqishga (holatlar vergul bilan ajratiladi) yoki «Standart» chiqishiga o‘tadi.",
+      "example": "Raund boshlanganda «Son bo‘yicha Switch» ishga tushadi.",
       "in": {
         "exec": {
           "help": "Bu tugunni ishga tushiradi."
+        },
+        "in": {
+          "label": "Tanlov",
+          "help": "Tanlov: son. Sim ulanishi kerak."
+        }
+      },
+      "out": {
+        "default": {
+          "label": "Standart",
+          "help": "Hech qaysi holat mos kelmasa ishga tushadi."
+        }
+      },
+      "params": {
+        "cases": {
+          "label": "Holatlar",
+          "help": "Holatlar, vergul bilan ajratilgan; har biri o‘z oqim pinini oladi."
         }
       }
     },
     "flow~switch_text": {
+      "title": "Matn bo‘yicha Switch",
+      "help": "Holati shu matnga teng chiqishga (katta-kichik harf farqi yo‘q; holatlar vergul bilan ajratiladi) yoki «Standart» chiqishiga o‘tadi.",
+      "example": "Raund boshlanganda «Matn bo‘yicha Switch» ishga tushadi.",
       "in": {
         "exec": {
           "help": "Bu tugunni ishga tushiradi."
+        },
+        "in": {
+          "label": "Tanlov",
+          "help": "Tanlov: matn. Sim ulanishi kerak."
+        }
+      },
+      "out": {
+        "default": {
+          "label": "Standart",
+          "help": "Hech qaysi holat mos kelmasa ishga tushadi."
+        }
+      },
+      "params": {
+        "cases": {
+          "label": "Holatlar",
+          "help": "Holatlar, vergul bilan ajratilgan; har biri o‘z oqim pinini oladi."
         }
       }
     },
     "flow~switch_enum": {
+      "title": "Enum bo‘yicha Switch",
+      "help": "Enum qiymatiga mos chiqishga o‘tadi.",
       "in": {
         "exec": {
           "help": "Bu tugunni ishga tushiradi."
+        },
+        "in": {
+          "label": "Tanlov",
+          "help": "Tanlov: enum qiymati. Sim ulanishi kerak."
         }
       },
       "params": {
         "enum": {
+          "label": "Enum",
           "help": "Shu rejimning o‘z qismlaridan tanlanadi."
         }
       }
     },
     "flow~if_valid": {
+      "title": "Yaroqli bo‘lsa",
+      "help": "Entity mavjud bo‘lsa «Yaroqli», aks holda «Yaroqsiz» chiqishiga o‘tadi. Istalgan entity havolasi ishlaydi: o‘yinchi yoki bot, prop, maxluq, NPC, interaktiv obyekt, komponent, yaratilgan entity yoki qurol (yaratish tugunining «Entity» chiqishi), karta entitysi. Olib tashlangani yaroqsiz.",
+      "example": "Raund boshlanganda «Yaroqli bo‘lsa» ishga tushadi.",
       "in": {
         "exec": {
           "help": "Bu tugunni ishga tushiradi."
+        },
+        "in": {
+          "label": "Obyekt",
+          "help": "Obyekt: entity (kartadagi obyekt). Ixtiyoriy."
+        }
+      },
+      "out": {
+        "valid": {
+          "label": "Yaroqli",
+          "help": "U mavjud bo‘lsa ishga tushadi."
+        },
+        "invalid": {
+          "label": "Yaroqsiz",
+          "help": "U mavjud bo‘lmasa ishga tushadi."
         }
       }
     },
     "timer~retrigger": {
+      "title": "Qayta ishga tushadigan kechikish",
+      "help": "Kutadi, keyin davom etadi; kutish paytida yana oqim kelsa, kutish boshidan boshlanadi.",
+      "more": "«Kechikish» kabi, lekin qayta ishga tushirilsa kutish qaytadan boshlanadi, shuning uchun «Keyin» hammasi tinchigach ishlaydi.",
+      "example": "Raund boshlanganda «Qayta ishga tushadigan kechikish» ishga tushadi.",
       "in": {
         "exec": {
           "help": "Bu tugunni ishga tushiradi."
@@ -9742,6 +10782,8 @@
       }
     },
     "timer~by_function": {
+      "title": "Funksiya bo‘yicha taymer",
+      "help": "Funksiyani (o‘z grafi bilan) bir necha soniyadan keyin ishga tushiradi, «Takrorlanuvchi» bo‘lsa qayta-qayta. Uning kirishlariga hech narsa berilmaydi (0, bo‘sh).",
       "in": {
         "exec": {
           "help": "Bu tugunni ishga tushiradi."
@@ -9770,11 +10812,14 @@
           "help": "0,1 dan 3600 gacha son. Shu nomli pinga sim ulangan bo‘lsa, o‘sha qiymat ishlatiladi."
         },
         "loop": {
+          "label": "Takrorlanuvchi",
           "help": "Yoqilgan yoki o‘chirilgan."
         }
       }
     },
     "timer~by_event": {
+      "title": "Hodisa bo‘yicha taymer",
+      "help": "Maxsus hodisani (kirishlarsiz) bir necha soniyadan keyin ishga tushiradi, «Takrorlanuvchi» bo‘lsa qayta-qayta.",
       "in": {
         "exec": {
           "help": "Bu tugunni ishga tushiradi."
@@ -9795,6 +10840,7 @@
       },
       "params": {
         "event": {
+          "label": "Maxsus hodisa",
           "help": "Shu rejimning o‘z qismlaridan tanlanadi."
         },
         "secs": {
@@ -9802,11 +10848,13 @@
           "help": "0,1 dan 3600 gacha son. Shu nomli pinga sim ulangan bo‘lsa, o‘sha qiymat ishlatiladi."
         },
         "loop": {
+          "label": "Takrorlanuvchi",
           "help": "Yoqilgan yoki o‘chirilgan."
         }
       }
     },
     "event~custom": {
+      "title": "Maxsus hodisa",
       "out": {
         "then": {
           "help": "Tugagach davom etadi."
@@ -9814,6 +10862,7 @@
       },
       "params": {
         "event": {
+          "label": "Maxsus hodisa",
           "help": "Shu rejimning o‘z qismlaridan tanlanadi."
         }
       }
@@ -9831,6 +10880,7 @@
       },
       "params": {
         "event": {
+          "label": "Maxsus hodisa",
           "help": "Shu rejimning o‘z qismlaridan tanlanadi."
         }
       }
@@ -9871,6 +10921,7 @@
     "creature~nearest": {
       "out": {
         "out": {
+          "label": "Maxluq",
           "help": "Maxluq: entity (kartadagi obyekt)."
         }
       },
@@ -10297,6 +11348,10 @@
         }
       },
       "params": {
+        "of": {
+          "label": "Tarkibi",
+          "help": "Qanday qiymatlarni saqlaydi."
+        },
         "op": {
           "label": "Taqqoslash"
         }
@@ -10317,15 +11372,28 @@
         }
       },
       "params": {
+        "of": {
+          "label": "Tarkibi",
+          "help": "Qanday qiymatlarni saqlaydi."
+        },
         "cond": {
           "help": "Yoqilgan yoki o‘chirilgan. Shu nomli pinga sim ulangan bo‘lsa, o‘sha qiymat ishlatiladi."
+        }
+      }
+    },
+    "cond~is_valid": {
+      "in": {
+        "in": {
+          "label": "Obyekt",
+          "help": "Obyekt: entity (kartadagi obyekt). Ixtiyoriy."
         }
       }
     },
     "player~is_player": {
       "in": {
         "in": {
-          "label": "Entity"
+          "label": "Entity",
+          "help": "Entity. Ixtiyoriy."
         }
       },
       "out": {
@@ -10337,7 +11405,13 @@
     "creature~is": {
       "in": {
         "in": {
-          "label": "Entity"
+          "label": "Entity",
+          "help": "Entity. Ixtiyoriy."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Maxluq"
         }
       }
     },
@@ -10521,6 +11595,14 @@
         "out": {
           "label": "Son",
           "help": "Son."
+        }
+      }
+    },
+    "text~from": {
+      "params": {
+        "of": {
+          "label": "Tarkibi",
+          "help": "Qanday qiymatlarni saqlaydi."
         }
       }
     },
@@ -10864,6 +11946,7 @@
       },
       "params": {
         "enum": {
+          "label": "Enum",
           "help": "Shu rejimning o‘z qismlaridan tanlanadi."
         },
         "value": {
@@ -10881,7 +11964,16 @@
       },
       "params": {
         "enum": {
+          "label": "Enum",
           "help": "Shu rejimning o‘z qismlaridan tanlanadi."
+        }
+      }
+    },
+    "array~make": {
+      "params": {
+        "of": {
+          "label": "Tarkibi",
+          "help": "Qanday qiymatlarni saqlaydi."
         }
       }
     },
@@ -10914,6 +12006,10 @@
         "exec": {
           "help": "Bu tugunni ishga tushiradi."
         },
+        "array": {
+          "label": "Massiv",
+          "help": "Massiv: «Tarkibi» sozlamasida tanlangan turdagi ro‘yxat. Sim ulanishi kerak."
+        },
         "item": {
           "label": "Buyum"
         }
@@ -10923,7 +12019,14 @@
           "help": "Tugagach davom etadi."
         },
         "index": {
-          "label": "Indeks"
+          "label": "Indeks",
+          "help": "Indeks: son."
+        }
+      },
+      "params": {
+        "of": {
+          "label": "Tarkibi",
+          "help": "Qanday qiymatlarni saqlaydi."
         }
       }
     },
@@ -10931,6 +12034,10 @@
       "in": {
         "exec": {
           "help": "Bu tugunni ishga tushiradi."
+        },
+        "array": {
+          "label": "Massiv",
+          "help": "Massiv: «Tarkibi» sozlamasida tanlangan turdagi ro‘yxat. Sim ulanishi kerak."
         },
         "item": {
           "label": "Buyum"
@@ -10942,6 +12049,10 @@
         }
       },
       "params": {
+        "of": {
+          "label": "Tarkibi",
+          "help": "Qanday qiymatlarni saqlaydi."
+        },
         "at": {
           "help": "0 dan 10 000 gacha son. Shu nomli pinga sim ulangan bo‘lsa, o‘sha qiymat ishlatiladi."
         }
@@ -10952,37 +12063,9 @@
         "exec": {
           "help": "Bu tugunni ishga tushiradi."
         },
-        "item": {
-          "label": "Buyum"
-        }
-      },
-      "out": {
-        "then": {
-          "help": "Tugagach davom etadi."
-        }
-      }
-    },
-    "array~remove_index": {
-      "in": {
-        "exec": {
-          "help": "Bu tugunni ishga tushiradi."
-        }
-      },
-      "out": {
-        "then": {
-          "help": "Tugagach davom etadi."
-        }
-      },
-      "params": {
-        "at": {
-          "help": "0 dan 10 000 gacha son. Shu nomli pinga sim ulangan bo‘lsa, o‘sha qiymat ishlatiladi."
-        }
-      }
-    },
-    "array~set": {
-      "in": {
-        "exec": {
-          "help": "Bu tugunni ishga tushiradi."
+        "array": {
+          "label": "Massiv",
+          "help": "Massiv: «Tarkibi» sozlamasida tanlangan turdagi ro‘yxat. Sim ulanishi kerak."
         },
         "item": {
           "label": "Buyum"
@@ -10994,6 +12077,60 @@
         }
       },
       "params": {
+        "of": {
+          "label": "Tarkibi",
+          "help": "Qanday qiymatlarni saqlaydi."
+        }
+      }
+    },
+    "array~remove_index": {
+      "in": {
+        "exec": {
+          "help": "Bu tugunni ishga tushiradi."
+        },
+        "array": {
+          "label": "Massiv",
+          "help": "Massiv: «Tarkibi» sozlamasida tanlangan turdagi ro‘yxat. Sim ulanishi kerak."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Tugagach davom etadi."
+        }
+      },
+      "params": {
+        "of": {
+          "label": "Tarkibi",
+          "help": "Qanday qiymatlarni saqlaydi."
+        },
+        "at": {
+          "help": "0 dan 10 000 gacha son. Shu nomli pinga sim ulangan bo‘lsa, o‘sha qiymat ishlatiladi."
+        }
+      }
+    },
+    "array~set": {
+      "in": {
+        "exec": {
+          "help": "Bu tugunni ishga tushiradi."
+        },
+        "array": {
+          "label": "Massiv",
+          "help": "Massiv: «Tarkibi» sozlamasida tanlangan turdagi ro‘yxat. Sim ulanishi kerak."
+        },
+        "item": {
+          "label": "Buyum"
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Tugagach davom etadi."
+        }
+      },
+      "params": {
+        "of": {
+          "label": "Tarkibi",
+          "help": "Qanday qiymatlarni saqlaydi."
+        },
         "at": {
           "help": "0 dan 10 000 gacha son. Shu nomli pinga sim ulangan bo‘lsa, o‘sha qiymat ishlatiladi."
         }
@@ -11003,11 +12140,21 @@
       "in": {
         "exec": {
           "help": "Bu tugunni ishga tushiradi."
+        },
+        "array": {
+          "label": "Massiv",
+          "help": "Massiv: «Tarkibi» sozlamasida tanlangan turdagi ro‘yxat. Sim ulanishi kerak."
         }
       },
       "out": {
         "then": {
           "help": "Tugagach davom etadi."
+        }
+      },
+      "params": {
+        "of": {
+          "label": "Tarkibi",
+          "help": "Qanday qiymatlarni saqlaydi."
         }
       }
     },
@@ -11015,11 +12162,21 @@
       "in": {
         "exec": {
           "help": "Bu tugunni ishga tushiradi."
+        },
+        "array": {
+          "label": "Massiv",
+          "help": "Massiv: «Tarkibi» sozlamasida tanlangan turdagi ro‘yxat. Sim ulanishi kerak."
         }
       },
       "out": {
         "then": {
           "help": "Tugagach davom etadi."
+        }
+      },
+      "params": {
+        "of": {
+          "label": "Tarkibi",
+          "help": "Qanday qiymatlarni saqlaydi."
         }
       }
     },
@@ -11027,6 +12184,10 @@
       "in": {
         "exec": {
           "help": "Bu tugunni ishga tushiradi."
+        },
+        "array": {
+          "label": "Massiv",
+          "help": "Massiv: «Tarkibi» sozlamasida tanlangan turdagi ro‘yxat. Sim ulanishi kerak."
         }
       },
       "out": {
@@ -11035,29 +12196,106 @@
         }
       },
       "params": {
+        "of": {
+          "label": "Tarkibi",
+          "help": "Qanday qiymatlarni saqlaydi."
+        },
         "order": {
           "label": "Tartib raqami"
         }
       }
     },
     "array~get": {
+      "in": {
+        "array": {
+          "label": "Massiv",
+          "help": "Massiv: «Tarkibi» sozlamasida tanlangan turdagi ro‘yxat. Sim ulanishi kerak."
+        }
+      },
+      "out": {
+        "out": {
+          "help": "Element: «Tarkibi» sozlamasida tanlangan tur."
+        }
+      },
       "params": {
+        "of": {
+          "label": "Tarkibi",
+          "help": "Qanday qiymatlarni saqlaydi."
+        },
         "at": {
           "help": "0 dan 10 000 gacha son. Shu nomli pinga sim ulangan bo‘lsa, o‘sha qiymat ishlatiladi."
         }
       }
     },
+    "array~length": {
+      "in": {
+        "array": {
+          "label": "Massiv",
+          "help": "Massiv: «Tarkibi» sozlamasida tanlangan turdagi ro‘yxat. Sim ulanishi kerak."
+        }
+      },
+      "params": {
+        "of": {
+          "label": "Tarkibi",
+          "help": "Qanday qiymatlarni saqlaydi."
+        }
+      }
+    },
     "array~contains": {
       "in": {
+        "array": {
+          "label": "Massiv",
+          "help": "Massiv: «Tarkibi» sozlamasida tanlangan turdagi ro‘yxat. Sim ulanishi kerak."
+        },
         "item": {
           "label": "Buyum"
+        }
+      },
+      "params": {
+        "of": {
+          "label": "Tarkibi",
+          "help": "Qanday qiymatlarni saqlaydi."
         }
       }
     },
     "array~find": {
       "in": {
+        "array": {
+          "label": "Massiv",
+          "help": "Massiv: «Tarkibi» sozlamasida tanlangan turdagi ro‘yxat. Sim ulanishi kerak."
+        },
         "item": {
           "label": "Buyum"
+        }
+      },
+      "out": {
+        "out": {
+          "help": "Indeks: son."
+        }
+      },
+      "params": {
+        "of": {
+          "label": "Tarkibi",
+          "help": "Qanday qiymatlarni saqlaydi."
+        }
+      }
+    },
+    "array~random": {
+      "in": {
+        "array": {
+          "label": "Massiv",
+          "help": "Massiv: «Tarkibi» sozlamasida tanlangan turdagi ro‘yxat. Sim ulanishi kerak."
+        }
+      },
+      "out": {
+        "out": {
+          "help": "Element: «Tarkibi» sozlamasida tanlangan tur."
+        }
+      },
+      "params": {
+        "of": {
+          "label": "Tarkibi",
+          "help": "Qanday qiymatlarni saqlaydi."
         }
       }
     },
@@ -11077,6 +12315,12 @@
         "then": {
           "help": "Tugagach davom etadi."
         }
+      },
+      "params": {
+        "of": {
+          "label": "Tarkibi",
+          "help": "Qanday qiymatlarni saqlaydi."
+        }
       }
     },
     "map~remove": {
@@ -11092,6 +12336,12 @@
         "then": {
           "help": "Tugagach davom etadi."
         }
+      },
+      "params": {
+        "of": {
+          "label": "Tarkibi",
+          "help": "Qanday qiymatlarni saqlaydi."
+        }
       }
     },
     "map~clear": {
@@ -11106,6 +12356,12 @@
       "out": {
         "then": {
           "help": "Tugagach davom etadi."
+        }
+      },
+      "params": {
+        "of": {
+          "label": "Tarkibi",
+          "help": "Qanday qiymatlarni saqlaydi."
         }
       }
     },
@@ -11123,12 +12379,24 @@
           "label": "Topildi",
           "help": "Topildi: ha yoki yo‘q."
         }
+      },
+      "params": {
+        "of": {
+          "label": "Tarkibi",
+          "help": "Qanday qiymatlarni saqlaydi."
+        }
       }
     },
     "map~contains": {
       "in": {
         "map": {
           "label": "Karta"
+        }
+      },
+      "params": {
+        "of": {
+          "label": "Tarkibi",
+          "help": "Qanday qiymatlarni saqlaydi."
         }
       }
     },
@@ -11137,6 +12405,12 @@
         "map": {
           "label": "Karta"
         }
+      },
+      "params": {
+        "of": {
+          "label": "Tarkibi",
+          "help": "Qanday qiymatlarni saqlaydi."
+        }
       }
     },
     "map~keys": {
@@ -11144,12 +12418,24 @@
         "map": {
           "label": "Karta"
         }
+      },
+      "params": {
+        "of": {
+          "label": "Tarkibi",
+          "help": "Qanday qiymatlarni saqlaydi."
+        }
       }
     },
     "map~values": {
       "in": {
         "map": {
           "label": "Karta"
+        }
+      },
+      "params": {
+        "of": {
+          "label": "Tarkibi",
+          "help": "Qanday qiymatlarni saqlaydi."
         }
       }
     },
@@ -11342,6 +12628,9 @@
         }
       },
       "params": {
+        "tag": {
+          "label": "Teg"
+        },
         "reset": {
           "help": "Yoqilgan yoki o‘chirilgan."
         }
@@ -11671,6 +12960,7 @@
       },
       "params": {
         "key": {
+          "label": "Nom",
           "help": "Karta yoki o‘yin biladigan nom (harflar, raqamlar, _ . -)."
         }
       }
@@ -11696,6 +12986,7 @@
       },
       "params": {
         "key": {
+          "label": "Nom",
           "help": "Karta yoki o‘yin biladigan nom (harflar, raqamlar, _ . -)."
         },
         "text": {
@@ -11715,6 +13006,7 @@
       },
       "params": {
         "key": {
+          "label": "Nom",
           "help": "Karta yoki o‘yin biladigan nom (harflar, raqamlar, _ . -)."
         }
       }
@@ -11738,6 +13030,7 @@
       },
       "params": {
         "key": {
+          "label": "Nom",
           "help": "Karta yoki o‘yin biladigan nom (harflar, raqamlar, _ . -)."
         }
       }
@@ -11785,6 +13078,9 @@
           "label": "Joylashuv",
           "help": "Joylashuv."
         },
+        "angles": {
+          "label": "Burchaklar"
+        },
         "found": {
           "label": "Topildi"
         }
@@ -11806,6 +13102,9 @@
         "pos": {
           "label": "Joylashuv",
           "help": "Joylashuv."
+        },
+        "angles": {
+          "label": "Burchaklar"
         },
         "found": {
           "label": "Topildi"
@@ -12068,10 +13367,12 @@
           "help": "Dunyoga tegdi: ha yoki yo‘q."
         },
         "weapon": {
-          "label": "Qurol"
+          "label": "Qurol",
+          "help": "Qurol: matn."
         },
         "hitgroup": {
-          "label": "Qayerga tegdi"
+          "label": "Qayerga tegdi",
+          "help": "Qayerga tegdi: matn."
         }
       }
     },
@@ -12096,16 +13397,24 @@
       },
       "params": {
         "tag": {
+          "label": "Teg",
           "help": "Karta yoki o‘yin biladigan nom (harflar, raqamlar, _ . -)."
         },
         "radius": {
           "label": "Radius"
         },
         "strength": {
+          "label": "Kuchi",
           "help": "1 dan 10 gacha son."
         },
         "secs": {
           "help": "0 dan 3600 gacha son."
+        },
+        "team": {
+          "choices": {
+            "t": "Terrorist botlar",
+            "ct": "Kontr-terrorist botlar"
+          }
         }
       }
     },
@@ -12122,6 +13431,7 @@
       },
       "params": {
         "tag": {
+          "label": "Teg",
           "help": "Karta yoki o‘yin biladigan nom (harflar, raqamlar, _ . -)."
         }
       }
@@ -12193,7 +13503,8 @@
       },
       "out": {
         "value": {
-          "label": "Qiymat"
+          "label": "Qiymat",
+          "help": "Qiymat: son."
         },
         "color": {
           "label": "Rang"
@@ -12294,6 +13605,7 @@
       },
       "params": {
         "tag": {
+          "label": "Teg",
           "help": "Matn: harflar, raqamlar, probellar va oddiy tinish belgilari."
         },
         "text": {
@@ -12338,6 +13650,9 @@
         "dir": {
           "label": "Yo‘nalish",
           "help": "Yo‘nalish: joylashuv yoki yo‘nalish (X, Y, Z). Ixtiyoriy."
+        },
+        "strength": {
+          "label": "Kuchi"
         }
       },
       "out": {
@@ -12346,6 +13661,9 @@
         }
       },
       "params": {
+        "strength": {
+          "label": "Kuchi"
+        },
         "lift": {
           "help": "0 dan 1000 gacha son."
         }
@@ -12570,7 +13888,8 @@
     "game~map_type": {
       "out": {
         "type": {
-          "label": "Tur"
+          "label": "Tur",
+          "help": "Tur: matn."
         }
       }
     },
@@ -13023,6 +14342,9 @@
           "label": "Sprayt",
           "help": "Shu rejimning o‘z qismlaridan tanlanadi."
         },
+        "secs": {
+          "help": "0 dan 600 gacha son."
+        },
         "height": {
           "label": "Balandligi"
         },
@@ -13467,7 +14789,8 @@
           "help": "Bu tugunni ishga tushiradi."
         },
         "ent": {
-          "label": "Entity"
+          "label": "Entity",
+          "help": "Entity. Ixtiyoriy."
         },
         "player": {
           "label": "O‘yinchi",
@@ -13833,10 +15156,18 @@
       },
       "out": {
         "index": {
-          "label": "Indeks"
+          "label": "Indeks",
+          "help": "Indeks: son."
         },
         "item": {
-          "label": "Buyum"
+          "label": "Buyum",
+          "help": "Element: «Tarkibi» sozlamasida tanlangan tur."
+        }
+      },
+      "params": {
+        "of": {
+          "label": "Tarkibi",
+          "help": "Qanday qiymatlarni saqlaydi."
         }
       }
     },
@@ -14054,7 +15385,8 @@
     "array~min": {
       "out": {
         "index": {
-          "label": "Indeks"
+          "label": "Indeks",
+          "help": "Indeks: son."
         }
       }
     },
@@ -14065,7 +15397,8 @@
           "help": "Maks.: son."
         },
         "index": {
-          "label": "Indeks"
+          "label": "Indeks",
+          "help": "Indeks: son."
         }
       }
     },
@@ -14073,21 +15406,39 @@
       "in": {
         "exec": {
           "help": "Bu tugunni ishga tushiradi."
+        },
+        "array": {
+          "label": "Massiv",
+          "help": "Massiv: «Tarkibi» sozlamasida tanlangan turdagi ro‘yxat. Sim ulanishi kerak."
         }
       },
       "out": {
         "then": {
           "help": "Tugagach davom etadi."
         }
+      },
+      "params": {
+        "of": {
+          "label": "Tarkibi",
+          "help": "Qanday qiymatlarni saqlaydi."
+        }
       }
     },
     "array~slice": {
       "in": {
+        "array": {
+          "label": "Massiv",
+          "help": "Massiv: «Tarkibi» sozlamasida tanlangan turdagi ro‘yxat. Sim ulanishi kerak."
+        },
         "count": {
           "label": "Soni"
         }
       },
       "params": {
+        "of": {
+          "label": "Tarkibi",
+          "help": "Qanday qiymatlarni saqlaydi."
+        },
         "start": {
           "help": "0 dan 10 000 gacha son. Shu nomli pinga sim ulangan bo‘lsa, o‘sha qiymat ishlatiladi."
         },
@@ -14238,12 +15589,21 @@
       }
     },
     "flow~multi_gate": {
+      "more": "32 tagacha chiqish: tugundagi «+ Pin qo‘shish» ni bosing (yoki «Tafsilotlar» panelida «Chiqishlar» ni o‘rnating); yonidagi minus oxirgisini, unga hech narsa ulanmagan bo‘lsa, olib tashlaydi.",
       "in": {
         "exec": {
           "help": "Bu tugunni ishga tushiradi."
+        },
+        "reset": {
+          "label": "Tiklash",
+          "help": "Uni yana ishlashga qo‘yadi."
         }
       },
       "params": {
+        "count": {
+          "label": "Chiqishlar",
+          "help": "1 dan 32 gacha son."
+        },
         "random": {
           "help": "Yoqilgan yoki o‘chirilgan."
         },
@@ -14257,6 +15617,10 @@
         "exec": {
           "help": "Bu tugunni ishga tushiradi."
         },
+        "reset": {
+          "label": "Tiklash",
+          "help": "Uni yana ishlashga qo‘yadi."
+        },
         "player": {
           "label": "O‘yinchi",
           "help": "O‘yinchi. Sim ulanishi kerak."
@@ -14264,6 +15628,7 @@
       },
       "out": {
         "then": {
+          "label": "Tugadi",
           "help": "Tugagach davom etadi."
         }
       }
@@ -14484,7 +15849,15 @@
       },
       "out": {
         "ok": {
-          "label": "Muvaffaqiyat"
+          "label": "Muvaffaqiyat",
+          "help": "Entity shu turda bo‘lsa ishga tushadi."
+        },
+        "fail": {
+          "label": "Bo‘lmadi",
+          "help": "Entity shu turda bo‘lmasa ishga tushadi."
+        },
+        "out": {
+          "label": "NPC"
         }
       }
     },
@@ -14500,7 +15873,12 @@
       },
       "out": {
         "ok": {
-          "label": "Muvaffaqiyat"
+          "label": "Muvaffaqiyat",
+          "help": "Entity shu turda bo‘lsa ishga tushadi."
+        },
+        "fail": {
+          "label": "Bo‘lmadi",
+          "help": "Entity shu turda bo‘lmasa ishga tushadi."
         }
       }
     },
@@ -14516,7 +15894,12 @@
       },
       "out": {
         "ok": {
-          "label": "Muvaffaqiyat"
+          "label": "Muvaffaqiyat",
+          "help": "Entity shu turda bo‘lsa ishga tushadi."
+        },
+        "fail": {
+          "label": "Bo‘lmadi",
+          "help": "Entity shu turda bo‘lmasa ishga tushadi."
         }
       }
     },
@@ -14532,7 +15915,12 @@
       },
       "out": {
         "ok": {
-          "label": "Muvaffaqiyat"
+          "label": "Muvaffaqiyat",
+          "help": "Entity shu turda bo‘lsa ishga tushadi."
+        },
+        "fail": {
+          "label": "Bo‘lmadi",
+          "help": "Entity shu turda bo‘lmasa ishga tushadi."
         }
       }
     },
@@ -14548,7 +15936,15 @@
       },
       "out": {
         "ok": {
-          "label": "Muvaffaqiyat"
+          "label": "Muvaffaqiyat",
+          "help": "Entity shu turda bo‘lsa ishga tushadi."
+        },
+        "fail": {
+          "label": "Bo‘lmadi",
+          "help": "Entity shu turda bo‘lmasa ishga tushadi."
+        },
+        "out": {
+          "label": "Komponent"
         }
       }
     },
