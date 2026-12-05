@@ -181,7 +181,7 @@
     "note": "สิ่งที่ผู้เล่นเห็นตอนเข้า ถ้าจะปิดหรือแสดงทุกแมพ ใช้การตั้งค่า “หน้าต้อนรับ” ในหน้า “กติกา” ตรงการตั้งค่ารอบ ผู้เล่นพิมพ์ /welcome เพื่อดูอีกครั้งได้",
     "noteServer": "สิ่งที่ผู้เล่นเห็นตอนเข้า ถ้าจะปิดหรือแสดงทุกแมพ ใช้การตั้งค่า “หน้าต้อนรับ” ในแท็บ “กติกา” ของเซิร์ฟ ตรงการตั้งค่ารอบ ผู้เล่นพิมพ์ /welcome เพื่อดูอีกครั้งได้",
     "message": "ข้อความของคุณ",
-    "messagePlaceholder": "เล่นแฟร์ๆ สนุกกันนะ gl hf",
+    "messagePlaceholder": "Play fair, have fun. gl hf",
     "page": "หน้า",
     "pageInfo": "HTML ที่แสดงในหน้าต่างต้อนรับของเกม ชิปด้านล่างเพิ่มข้อมูลสดอย่าง {map} ที่เกมเติมให้ผู้เล่นแต่ละคน",
     "example": "เริ่มจากตัวอย่าง",
@@ -199,9 +199,9 @@
     "previewTitle": "ตัวอย่าง",
     "sampleServer": "Friday night frags",
     "starter": {
-      "greeting": "ยินดีต้อนรับ {player} ตอนนี้เล่น {mode} ที่แมพ {map}",
-      "rule": "ห้ามโกง ห้ามแคมป์จุดเกิด",
-      "rtv": "พิมพ์ <b>rtv</b> เพื่อโหวตเปลี่ยนแมพ"
+      "greeting": "Welcome, {player}. Now playing {mode} on {map}.",
+      "rule": "No cheating, no spawn camping",
+      "rtv": "Say <b>rtv</b> to vote for a new map"
     }
   },
   "voice": {
