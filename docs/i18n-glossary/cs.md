@@ -32,9 +32,11 @@ comes separately; don't use Slovak forms.
   don't make adjectives or past-tense verbs agree with them. Add a noun that takes the case (režim
   {{modeName}}, na mapě {{map}}, na server {{server}}, hra {{game}}) or use a colon / parentheses form
   („Mazání: {{name}}…“, „Hlášení (%s)“).
-- Loner-Strike as a subject: write „Loner-Strike“ with verbs that don't show gender (present tense:
-  „Loner-Strike běží“) or „aplikace Loner-Strike“ when an adjective/participle is needed („aplikace
-  Loner-Strike je zavřená“). {{game}} with a participle: „hra {{game}} je spuštěná“.
+- Loner-Strike as a subject: prefer verbs that don't show gender (present tense: „Loner-Strike
+  běží“) or „aplikace Loner-Strike“ when an adjective/participle is needed („aplikace Loner-Strike je
+  zavřená“). Where that reads badly, Loner-Strike is treated as masculine (like „program“):
+  „Loner-Strike nenašel…“, „Loner-Strike není nastavený“. Never feminine/neuter for the bare name.
+  {{game}} with a participle: „hra {{game}} je spuštěná“.
 - "Lost track of X": „Stav X už není známý.“ / „Nevíme, jak dopadla tahle úloha.“ "Lost touch with the compiler": „Kompilátor neodpovídá.“ "and N more": „a dalších N“.
 - Plurals (CLDR, the tool asks for `_one`, `_few`, `_other`): `_one` 1 (1 bot), `_few` 2-4 (2 boti,
   3 mapy, 4 kola), `_other` 0, 5+ (5 botů, 0 map, 10 kol). Few form is nominative plural: „2 hráči“,
@@ -201,3 +203,46 @@ map (collection) mapa (kolekce) · entity entita · brush brush (brushe) · face
 textura · classname classname · WAD WAD · prefab prefab · grid mřížka · vertex vrchol · creature tvor
 (tvorové, tvorů) · wave vlna · turret věž (kulometná věž) · perk perk · loot loot · crate bedna ·
 compile kompilovat / kompilace · breakpoint breakpoint · overview overview (radar).
+
+## Settled terms (used across the app; keep them)
+
+App areas: Hrát · Pravidla · Doplňky · Módy · Získat další · Komunita · Moderace · Admini · Servery ·
+Nástroje · Nastavení · Předvolby · Rotace a doplňky. Server tabs: Přehled · Kdo se může připojit ·
+Stav · Web, stahování a Discord · Společná správa · Diváci a dema · AI a hlas. Visibility: Tato síť /
+Kdokoli s adresou / Na seznamu Steamu / Napřímo. Heslo k serveru · Heslo konzole · mozek botů ·
+skrytý server · stroj · AI konverzace (feature name) · „Nastavení > Zálohy a výchozí“.
+
+Tools: Editor map · Doktor map · Simulátor map · Opravář navu · Callouty · Tvůrce radaru · Zaměřovač a
+config · Lidé botů · Tvůrce sprejů · Prohlížeč map · Přehrávání (Replay) · Dema · Textury a modely ·
+Prohlížeč obsahu; groups Tvořit / Nástroje map / Přizpůsobení / Sledování a průzkum / Sdílení.
+
+Bot styles: Původní, Lobby nováčků, Pub server, Smíšené lobby, LAN party, Matchmaking, Staří kozáci,
+Veteráni, Plné soustředění, Bohové, Cheateři. Quota Pevný / Doplnit server / Na člověka. Obey
+Málokdy / Po svém / Většinou / Vždy. Mood Přátelská / Normální / Toxická. Jak okatě: Skrytě /
+Smíšeně / Rage. Personas: štamgast, kempař, nožař, granátník, Starý kozák.
+
+Modes: Klasický · Každý sám za sebe · Zápas (5v5) · Nožová aréna · Jen pistole/Deagle/AWP · Granátová
+válka · Schovávaná · Kreedz (šplhání) · Zábava · Závody · Poslední vzdor · Battle Royale: Dvojice/Squady
+· Gun Game. Example Studio modes keep their English names (Infection, Gun Game Lite, King of the Hill,
+One in the Chamber, Juggernaut, The Quest Giver, Rifle Reward). Jailbreak: velitel, vězeň, dozorce,
+freeday, freekill, k odstřelu (KOS), poslední přání, Simon říká, zbrojnice, velín, warday.
+
+Perks: Tvrďák · Rychlé ruce · Double tap · Quick revive · Lehký krok. Rarity: Běžný / Neobvyklý /
+Vzácný / Epický / Legendární. In game ON/OFF „Zap.“/„Vyp.“.
+
+Editor: kvádr (box tool, box-select rámeček) · Vydlabat (Hollow) · Vyřezat (Carve) · Sloučit · Řez
+(Clip) · Kordon · Struktura (Outline panel) · Inspektor · Rozpočet · Kontroly · Nápovědy (Hints) ·
+Zobrazit (Frame) · Přichytávání · Zámek textur · Ukotvit / Uvolnit (dock / float) · linie leaku ·
+Visgroupy · Prefaby · Hratelnost (Gameplay) · Sady režimů (Mode kits) · Značky mapy.
+
+Studio node titles (nodes.json; the Studio text names nodes by these): Kolo začalo · Hráč zabit ·
+Hráč se spawnul · Hráč zraněn · Hráč bude zraněn · Větvení · Sekvence · Zpoždění · Opakuj · Odpočet ·
+Udělej jednou · Udělej N× · Brána · Cyklus For · Cyklus While · Pro každého hráče · Pro každý (pole) ·
+Pro každý řádek · Přepínač podle čísla/textu/enumu · Pokud je platný / Je platný · Vypiš text ·
+Získat / Nastavit {{name}} · Sestavit / Rozložit (Make / Break) · Zavolat Funkci · Vlastní událost ·
+Zavolat vlastní událost · Nastavit časovač podle události/Funkce · Získat řádek / Získat buňku ·
+Najít značku · Jako hráč / Jako tvor (casting = přetypování). Pins: Ano/Ne (True/False), Pak, Pokaždé,
+Hotovo, Spawnuto/Selhalo/Úspěch/Posunuto/Důvod selhání. Set-cvar-style world nodes: „Nastavit
+gravitaci“ etc. Help fragments: „Nech prázdné a použije se nastavení.“, „Potřebuje kabel.“,
+„Volitelné.“, „Místo toho se použije kabel do stejnojmenného pinu.“, „X: entita (věc v mapě).“
+Radio lines and announcer words stay English (that's what the game plays); soundtrack track names too.
