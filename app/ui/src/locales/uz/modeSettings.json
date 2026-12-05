@@ -392,6 +392,48 @@
       "3": "Doim"
     }
   },
+  "gm_botlang": {
+    "name": "Botlar tili",
+    "options": {
+      "0": "Ilovadagidek",
+      "1": "Inglizcha",
+      "2": "Deutsch",
+      "3": "Español",
+      "4": "Latviešu",
+      "5": "Polski",
+      "6": "Português (BR)",
+      "7": "Русский",
+      "8": "Türkçe",
+      "9": "Українська",
+      "10": "中文"
+    }
+  },
+  "gm_botlang_mix": {
+    "name": "Boshqa joylardan botlar",
+    "options": {
+      "0": "Yo‘q",
+      "1": "Bir nechta",
+      "2": "Ba’zilari",
+      "3": "Ko‘p",
+      "4": "Yarmi"
+    }
+  },
+  "gm_botlang_other": {
+    "name": "Ularning tili",
+    "options": {
+      "0": "Inglizcha",
+      "1": "Har qanday",
+      "2": "Deutsch",
+      "3": "Español",
+      "4": "Latviešu",
+      "5": "Polski",
+      "6": "Português (BR)",
+      "7": "Русский",
+      "8": "Türkçe",
+      "9": "Українська",
+      "10": "中文"
+    }
+  },
   "gm_clans": {
     "name": "Klanlar birga yuradi",
     "options": {

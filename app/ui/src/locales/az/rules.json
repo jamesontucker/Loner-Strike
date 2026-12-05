@@ -80,7 +80,10 @@
     "gm_modevote": "Başqa rejimə səs vermək üçün oyunçular çatda rtv və ya rtm yazır. Keçərsə, rejimi, sonra onun üçün xəritəni seçirlər.",
     "gm_modevote_every": "Bir neçə xəritədən bir xəritənin sonuna yaxın rejim dəyişir: aşağıdakı ayara görə səsvermə ilə və ya rotasiya ilə.",
     "gm_moderotate": "«Oyunçular səs verir» seçiləndə rejimi, sonra onun üçün xəritəni səsvermə seçir (rejim səsverməsi açıq olmalıdır). «Siyahıda növbəti» və ya «Siyahıdan təsadüfi» seçiləndə rejim heç kim olmasa da özü dəyişir: səsvermədəki rejimlərdən birinə, ona uyğun xəritə ilə. Rock the vote bunun üstündən yenə işləyir.",
-    "sh_maxbinds": "Hər oyunçu düymə ilə işə salınan qabiliyyəti olan neçə qəhrəman seçə bilər. Qalan qəhrəmanları özləri işləyir."
+    "sh_maxbinds": "Hər oyunçu düymə ilə işə salınan qabiliyyəti olan neçə qəhrəman seçə bilər. Qalan qəhrəmanları özləri işləyir.",
+    "gm_botlang": "Botların çatda yazdığı və başa düşdüyü dil. «Tətbiqdəki kimi» tətbiqdə seçilmiş dili izləyir (ayrıca server öz dilini işlədir). Bot sizin yazdığınız dili bilirsə, həmin dildə cavab verir, bilmirsə öz dilində, arabir də yarımçıq ingiliscə.",
+    "gm_botlang_mix": "Botların bir hissəsi başqa yerlərdəndir, əsl qarışıq pablikdəki kimi: çatda öz dillərində yazırlar, bəziləri ingiliscə də birtəhər anlaşır.",
+    "gm_botlang_other": "Başqa yerlərdən gələn botların danışdığı dil. «İstənilən» dilləri qarışdırır, təxminən yarısı ingiliscə."
   },
   "thisMode": "bu rejim",
   "savedFor": "Yadda saxlanıldı, rejim: {{mode}}.",

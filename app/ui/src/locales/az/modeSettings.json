@@ -392,6 +392,48 @@
       "3": "Həmişə"
     }
   },
+  "gm_botlang": {
+    "name": "Botların dili",
+    "options": {
+      "0": "Tətbiqdəki kimi",
+      "1": "İngiliscə",
+      "2": "Deutsch",
+      "3": "Español",
+      "4": "Latviešu",
+      "5": "Polski",
+      "6": "Português (BR)",
+      "7": "Русский",
+      "8": "Türkçe",
+      "9": "Українська",
+      "10": "中文"
+    }
+  },
+  "gm_botlang_mix": {
+    "name": "Başqa yerlərdən botlar",
+    "options": {
+      "0": "Yox",
+      "1": "Az",
+      "2": "Bir qədər",
+      "3": "Çox",
+      "4": "Yarısı"
+    }
+  },
+  "gm_botlang_other": {
+    "name": "Onların dili",
+    "options": {
+      "0": "İngiliscə",
+      "1": "İstənilən",
+      "2": "Deutsch",
+      "3": "Español",
+      "4": "Latviešu",
+      "5": "Polski",
+      "6": "Português (BR)",
+      "7": "Русский",
+      "8": "Türkçe",
+      "9": "Українська",
+      "10": "中文"
+    }
+  },
   "gm_clans": {
     "name": "Klanlar bir yerdə oynayır",
     "options": {

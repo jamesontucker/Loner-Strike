@@ -392,6 +392,48 @@
       "3": "Sempre"
     }
   },
+  "gm_botlang": {
+    "name": "Língua dos bots",
+    "options": {
+      "0": "Igual à app",
+      "1": "Inglês",
+      "2": "Deutsch",
+      "3": "Español",
+      "4": "Latviešu",
+      "5": "Polski",
+      "6": "Português (BR)",
+      "7": "Русский",
+      "8": "Türkçe",
+      "9": "Українська",
+      "10": "中文"
+    }
+  },
+  "gm_botlang_mix": {
+    "name": "Bots de fora",
+    "options": {
+      "0": "Nenhum",
+      "1": "Poucos",
+      "2": "Alguns",
+      "3": "Muitos",
+      "4": "Metade"
+    }
+  },
+  "gm_botlang_other": {
+    "name": "A língua deles",
+    "options": {
+      "0": "Inglês",
+      "1": "Qualquer",
+      "2": "Deutsch",
+      "3": "Español",
+      "4": "Latviešu",
+      "5": "Polski",
+      "6": "Português (BR)",
+      "7": "Русский",
+      "8": "Türkçe",
+      "9": "Українська",
+      "10": "中文"
+    }
+  },
   "gm_clans": {
     "name": "Clãs andam juntos",
     "options": {

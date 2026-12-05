@@ -1804,6 +1804,7 @@
     "stillSettingUp": "A voz ainda está a ser configurada no servidor. Espera que termine.",
     "theVoiceProgramDidntArrive": "O programa de voz não chegou inteiro ao servidor ({{details}}). Tenta novamente.",
     "turnOffFailed": "Não foi possível desligar a voz no servidor ({{reason}}). Tenta novamente; se continuar a falhar, vê o painel «Segurança e saúde» do servidor.",
+    "unknownLanguage": "Os comandos de voz não conhecem essa língua.",
     "voiceDidntStartTryTurning": "A voz não arrancou ({{reason}}). Experimenta desligar e voltar a ligar, ou «Remover» e instalar outra vez.",
     "voiceOnALinuxServer": "A voz num servidor Linux é configurada na página dele."
   },

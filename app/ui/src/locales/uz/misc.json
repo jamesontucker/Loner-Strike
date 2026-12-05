@@ -232,7 +232,7 @@
     "heard": "U nimani eshitdi (logi)",
     "removeOnComputer": "Olib tashlash uchun Loner-Strike ishlayotgan kompyuterdan foydalaning.",
     "models": "Nutq va tushunish modellari",
-    "limits": "Hozircha faqat ingliz tili. Botlarga faqat jamoadoshlar ovozi yetadi.",
+    "limits": "Botlarga faqat jamoadoshlar ovozi yetadi.",
     "installSize": "O‘rnatish ({{size}})",
     "installingPct": "O‘rnatilmoqda… {{pct}}% (jami {{size}})",
     "installedShort": "Botlarga ovozli buyruqlar o‘rnatildi.",
@@ -246,7 +246,9 @@
       "models": "Modellar serverga yuklab olinmoqda… {{pct}}% (jami {{size}})",
       "start": "Serverda ovoz ishga tushirilmoqda…",
       "off": "Ovoz serverdan olib tashlanmoqda…"
-    }
+    },
+    "outdated": "Bu serverdagi ovoz hali ham avval tanlangan til yoki nutq modelidan foydalanmoqda.",
+    "update": "Serverni yangilash"
   },
   "playVoice": {
     "use": "Botlar bilan gaplashish",
@@ -288,6 +290,21 @@
     "askFirstPtt": "«Bosib gapirish» userconfig.cfg faylingizga tugma bind’ini qo‘yadi.",
     "askInstall": "Avval nutq modellari kerak ({{size}}), ular bu kompyuter uchun bir marta o‘rnatiladi va serverlaringiz ovozi bilan birgalikda ishlatiladi.",
     "turnOn": "Yoqish"
+  },
+  "voiceChoice": {
+    "language": "Siz gapiradigan til",
+    "languageInfo": "Ovozli buyruqlar shu tilni tushunadi. «Avtomatik» ilova tiliga ergashadi. Til har bir gap uchun taxmin qilinmaydi, oldindan tanlanadi, chunki bir necha so‘zdan taxmin ko‘pincha xato chiqadi. Bu kompyuterdagi o‘z o‘yinlaringiz va serverlaringiz uchun bitta tanlov; Linux server uni o‘sha yerda ovoz sozlanganda oladi.",
+    "auto": "Avtomatik ({{name}})",
+    "asSaid": "Shu tildagi gaplar botlarga siz aytgandek boradi.",
+    "model": "Nutq modeli",
+    "base": "Base",
+    "small": "Small",
+    "baseInfo": "Tez: ko‘p kompyuterlarda qisqa gapni bir soniyadan ancha kam vaqtda eshitadi, yuklab olinishi ham kichikroq. Ko‘pchilik o‘yinchilar uchun to‘g‘ri tanlov.",
+    "smallInfo": "Aniqroq, ayniqsa orqada o‘yin shovqini bo‘lganda va Base ko‘p adashadigan tillarda, lekin taxminan uch barobar sekinroq va yuklab olinishi kattaroq. Kuchli kompyuterlar uchun.",
+    "smallSlow": "Bu kompyuterda Small har bir gapni eshitishga bir necha soniya sarflashi mumkin. Base tezroq.",
+    "recommended": "Bu kompyuter uchun tavsiya etiladi",
+    "downloaded": "Yuklab olingan",
+    "notDownloaded": "Tanlanganda yuklab olinadi"
   },
   "files": {
     "parts_one": "{{count}} ta qism",

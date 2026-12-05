@@ -80,7 +80,10 @@
     "gm_modevote": "Boshqa rejim uchun ovoz berish uchun o‘yinchilar chatda rtv yoki rtm deb yozadi. Ovoz o‘tsa, rejimni, keyin unga karta tanlaydi.",
     "gm_modevote_every": "Har bir necha kartada karta oxiriga yaqin rejim almashadi: ovoz yoki rotatsiya orqali, quyida belgilanganidek.",
     "gm_moderotate": "«O‘yinchilar ovoz beradi» tanlansa, ovoz rejimni, keyin unga kartani tanlaydi (rejim uchun ovoz berish yoqilgan bo‘lishi kerak). «Ro‘yxatdagi keyingisi» yoki «Ro‘yxatdan tasodifiy» tanlansa, rejim hech kim bo‘lmasa ham o‘zi almashadi — ovozdagi rejimlardan biriga, unga mos karta bilan. Rock the vote baribir ishlayveradi.",
-    "sh_maxbinds": "Har bir o‘yinchi tugma bilan ishga tushiriladigan qobiliyatli nechta qahramon tanlay oladi. Qolgan qahramonlari o‘zi ishlaydi."
+    "sh_maxbinds": "Har bir o‘yinchi tugma bilan ishga tushiriladigan qobiliyatli nechta qahramon tanlay oladi. Qolgan qahramonlari o‘zi ishlaydi.",
+    "gm_botlang": "Botlar chatda qaysi tilda yozishi va qaysi tilni tushunishi. «Ilovadagidek» ilovada tanlangan tilga ergashadi (alohida server o‘z tilini ishlatadi). Bot siz yozgan tilni bilsa, o‘sha tilda javob beradi, bilmasa o‘z tilida, ba’zan chala-chulpa inglizcha.",
+    "gm_botlang_mix": "Botlarning bir qismi boshqa joylardan, xuddi haqiqiy aralash pablikdagidek: chatda o‘z tilida yozadi, ba’zilari inglizchada ham arang gaplasha oladi.",
+    "gm_botlang_other": "Boshqa joylardan kelgan botlar gapiradigan til. «Har qanday» tillarni aralashtiradi, taxminan yarmi inglizcha."
   },
   "thisMode": "shu rejim",
   "savedFor": "{{mode}} uchun saqlandi.",
