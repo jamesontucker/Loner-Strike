@@ -164,7 +164,7 @@ a dictionary. Started 2026-12-05 (batch 3); terms settled by the first translato
 | docs | مستندات | |
 | bot −/+ buttons | حذف یک بات / افزودن یک بات | |
 | Game Mode Menu (in game) | منوی حالت‌ها (F3) | |
-| nav / nav file | nav / فایل ‎.nav | |
+| nav / nav file | nav / فایل .nav | |
 | learn (a map) | یاد گرفتن | Re-learn = یادگیری دوباره |
 | waypoint | ویپوینت | |
 | build / compile | کامپایل کردن | "didn't build" = کامپایل نشد |
