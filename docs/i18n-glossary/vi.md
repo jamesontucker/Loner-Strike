@@ -109,6 +109,7 @@ command examples (go b, rush a), Mod+Z style shortcuts, Tick.
 | spawn / spawn point | spawn / điểm spawn | spawn protection = bảo vệ khi spawn |
 | respawn | hồi sinh | "respawn" in chat lines is fine; UI says hồi sinh |
 | revive (team mate up) | cứu dậy | never hồi sinh (that is respawn) |
+| knocked down / downed | gục / bị đánh gục | never “hạ gục” (that is a kill); bleed out = mất máu |
 | bomb / C4 | bom / C4 | |
 | plant | cài bom | |
 | defuse | gỡ bom | defuse kit = bộ gỡ bom |
@@ -117,7 +118,7 @@ command examples (go b, rush a), Mod+Z style shortcuts, Tick.
 | VIP (as_ maps) | VIP | |
 | buy / buy menu / buy zone | mua / menu mua đồ / khu mua đồ | buy time = thời gian mua đồ |
 | money | tiền | |
-| freeze time | thời gian chờ đầu round | short label: Freeze time |
+| freeze time | freeze time | kept: VN players say it (“từ freeze time kế tiếp”) |
 | round time / time limit | thời gian round / giới hạn thời gian | |
 | warmup | khởi động | "warmup" heard; UI says khởi động |
 | friendly fire | bắn đồng đội | |
@@ -291,3 +292,67 @@ Pitch (sound) Cao độ vs pitch (angle) Góc ngẩng; Dot / Cross product Tích
 
 brush · face mặt · entity · texture · prefab · lưới (grid) · đỉnh (vertex) · hollow làm rỗng · carve
 khoét · clip cắt · snap bám lưới · leak lỗ hở · compile biên dịch · Playtest Chơi thử · Publish Đăng.
+
+## Settled while translating (2026-12)
+
+App pages and tabs: Health tab Tình trạng · Overview tab Tổng quan · Shared control Cùng quản lý ·
+Who can join Ai được vào (This network / Anyone with the address / Listed on Steam = Mạng này / Ai có
+địa chỉ / Hiện trên Steam) · Welcome page Trang chào mừng · Stats Thống kê · My library Thư viện của tôi ·
+Hosting (group) Mở server · Find servers Tìm server · AI & voice tab AI & giọng nói · Backups & defaults
+Sao lưu & mặc định · Rotation & extras Xoay vòng & bổ sung · Fast downloads Tải nhanh · Phone access Truy
+cập từ điện thoại · Use on your phone Dùng trên điện thoại. The game's own English UI (New Game, Find
+Servers, LAN, Create network) is quoted in English: CS 1.6 has no Vietnamese menus.
+
+Actions: Repair Sửa lỗi · Run full setup Chạy thiết lập đầy đủ · Remove everything Gỡ toàn bộ · Forget (a
+folder) Bỏ khỏi danh sách · Look again Tìm lại · Kill all / Kick all Giết hết / Kick hết · Restart round
+Chơi lại round · Restart map Chơi lại map (restart game/server/app = khởi động lại) · Make room Dọn chỗ ·
+Bring to me Kéo về chỗ tôi · Wipe and rebuild Xóa sạch và dựng lại · Publish Đăng · unlist / list again Ẩn
+khỏi danh sách / Hiện lại · Lost track of X: Không còn theo dõi được tiến trình X.
+
+People and roles: Owner chủ server · Moderator điều hành viên · Host (person) chủ phòng · supporter người
+ủng hộ · regular bots / regulars bot quen mặt · Loner-Strike moderators người kiểm duyệt.
+
+Bots: personality Nhạt · Nhẹ · Bình thường · Mạnh · Cường điệu · AI Conversation Trò chuyện AI · model
+(AI) model · bot brain bộ não bot · server code (ReGameDLL) server code · learn a map học map · Teach bots
+maps Dạy bot học map · Re-learn Học lại · bot map knowledge kiến thức map của bot · nav for bots nav cho
+bot · bot people / kinds of people nhân vật bot / kiểu người (trait đặc điểm, weight trọng số).
+
+Option labels (must match the game's GMS_* values): Fixed Cố định · Fill server Lấp đầy server · Per human
+Theo mỗi người · Normal / Minimal / Radio only / Off Thường / Tối thiểu / Chỉ radio / Tắt · Players vote
+Người chơi vote · Next on the list Tiếp theo trong danh sách · Random from the list Ngẫu nhiên trong danh
+sách · Toxic / Normal / Friendly Toxic / Bình thường / Thân thiện · Bots can be rude Bot được phép thô lỗ ·
+Spawn protection Bảo vệ khi spawn · Rarely / Their own way / Mostly / Always Hiếm khi / Tùy bot / Phần lớn /
+Luôn luôn · Closet / Mixed / Rage Hack ngầm / Lẫn lộn / Hack lộ · Welcome screen Màn hình chào.
+
+Match: Match mode chế độ thi đấu · knife round round dao · first half / second half hiệp một / hiệp hai ·
+half-time đổi phe giữa trận · overtime hiệp phụ · captain đội trưởng · tactical pause tạm dừng chiến thuật ·
+LIVE, gl hf kept.
+
+Jailbreak: prisoner tù nhân · guard cai ngục · warden quản ngục · cells buồng giam · the ring võ đài ·
+rebel kẻ nổi loạn · kill on sight KOS (rules line explains “giết ngay khi thấy”; “X bị KOS” is a status) ·
+freeday, freekill, last request, warday kept · Simon Says Simon bảo (every JB_SIMON_* starts with “Simon
+bảo”) · Red light, green light Đèn đỏ, đèn xanh · armory kho vũ khí · control room phòng điều khiển · vent
+lỗ thông gió · duels: Bắn lần lượt · Ném súng · No-scope · Né bóng (HE) · Cò quay Nga · Chạy đua.
+
+Last Stand / Battle Royale / components: wave đợt · boss boss · armory kho vũ khí · barricade rào chắn ·
+overrun thất thủ · turret súng máy (turret kit bộ súng máy) · perk kỹ năng (Lì đòn, Tay nhanh, Bắn kép, Cứu
+nhanh, Nhẹ chân) · zone / safe zone vùng / vùng an toàn · loot up nhặt đồ · crate thùng · supply drop thùng
+tiếp tế · squad tổ đội (Solo / Duos / Squads of 4 = Một mình / Đôi / Tổ đội 4) · extraction điểm thoát ·
+capture point điểm (chiếm đóng) · meeting họp · rarity Phổ thông / Tốt / Hiếm / Sử thi / Huyền thoại · compass
+B ĐB Đ ĐN N TN T TB · grappling hook móc kéo · parachute dù · double jump nhảy đôi · USE key kept · race
+place “hạng %d”.
+
+Tools: Map editor Trình sửa map · Map doctor Bác sĩ map · Map simulator Mô phỏng map · Map viewer Trình xem
+map · Radar maker Tạo radar · Nav fixer Sửa nav · Callouts Callout · Bot people Nhân vật bot · Spray maker
+Tạo spray · Textures & models Texture & model · overview overview (players say radar; “ảnh radar” for the
+picture) · place (nav) khu vực · area (nav) vùng · creation tác phẩm · package gói · credits ghi công ·
+Must fix Phải sửa · Works with bots Chơi được với bot · Checked with bots Đã kiểm tra với bot · Featured Nổi
+bật · prefab, decal, WAD, entity, brush, texture kept.
+
+Studio: node · chân (pin) · dây nối · hàm / hàm thuần · biến · mảng · struct / enum / macro / graph / Event
+Graph / snippet kept · Branch Rẽ nhánh · Switch on X Phân nhánh theo X · Sequence Tuần tự · Delay Chờ ·
+casting ép kiểu · Quick check / Full check Kiểm tra nhanh / Kiểm tra đầy đủ · Test run Chạy thử · Playtest
+Chơi thử · breakpoint điểm dừng · debugger trình gỡ lỗi · tier bậc · modifier hệ số · projectile vật thể bay ·
+stock help: “Runs this node.” Chạy node này. · “Goes on when it's done.” Chạy tiếp khi xong. · “Needs a
+wire.” Cần nối dây. Example modes: Infection Lây nhiễm · King of the Hill Vua ngọn đồi · One in the Chamber
+Một viên trong nòng · Juggernaut kept.
