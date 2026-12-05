@@ -411,4 +411,77 @@ Cheats (bot people, mode settings): ВХ (волхак), аімбот, трыг�
 
 ## Settled while translating
 
-(Add new terms here.)
+
+| English | Belarusian | Notes |
+|---|---|---|
+| Map doctor / Map simulator | Доктар мап / Сімулятар мап | tool names in «…»: у «Доктары мап» |
+| Activity log lines ("Started the server", "Banned X for 5 minutes") | noun forms: «Запуск сервера», «Бан на 5 хвілін: {{who}}», «Змена налад сервера: …» | never a gendered past verb |
+| Busy labels with a name | colon form: «Кік: {{name}}…», «Выдаленне: {{name}}…» | |
+| Results with a name | «Выдалена: {{name}}», «Бан на 1 гадзіну: {{name}}» | |
+| verb + inserted player name | add a noun: «Забаніць гульца {{player}}», «Зрабіць памочніка {{name}} адмінам» | |
+| yourself / by hand | уручную / самастойна / уласнаручна | never «сам», «самому», «аднаму» for the user |
+| Are you sure? | Дакладна? | not «Упэўнены?» |
+| You're set / done | Усё гатова | |
+| alone (tagline) | у адзіночку | |
+| Lost track of X | Не ўдалося адсачыць X | |
+| player events in feeds / logs | present tense or noun: «{{killer}} забівае {{victim}}», «{{victim}}: падзенне з вышыні {{drop}} юн.», «смерць» | dead tag = «смерць» |
+| joined (chat example) | «Alex (Германія) заходзіць» | present tense |
+| Live (badge) / LIVE (match start) | Наўжыва / LIVE | in game «LIVE^nУдачы і добрай гульні» |
+| Windows / Mac UI names | «Параметры > Сетка і інтэрнэт», «Прыватная сетка», «Сістэмныя налады > Сетка > Брандмаўэр», «Дазволіць», Кошык, Праваднік (Explorer), Finder | iOS: «Абагуліць» > «На экран „Дадому“» |
+| CrossOver bottle | «бутэлька» CrossOver | |
+| Find Servers / LAN / New Game (game window) | Find Servers / LAN / New Game | CS 1.6 has no Belarusian UI |
+| swear filter example | «бля» ловіць і «блядзь» | authentic, not sanitized |
+| push to talk | голас па кнопцы | |
+| quick switch / rates | квік-світч / рэйты | |
+| Tools UI labels quoted on server pages | «Новы сервер», «Linux-сервер (VPS)», «Праверыць машыну», «Наладзіць як», «Мая гульня», «З нуля», «Сцерці і перасабраць», «Бяспека і стан», «Аднавіць з копіі», «Дадаць агульны сервер», «Абнавіць зараз» | |
+| locked in (bot style) | У патоку | |
+| Pause / tactical pause | паўза / тактычная паўза | |
+| scoreboard columns K/D, HS, Acc. | K/D, HS, Дакл. | |
+
+### Game Mode Studio nodes (helper notes, studio/nodes)
+
+| English | Belarusian | Notes |
+|---|---|---|
+| Runs this node. / Goes on when it's done. | Запускае гэты вузел. / Ідзе далей, калі гатова. | |
+| Leave it empty to use the setting. | Калі пуста, бярэцца налада вузла. | |
+| A wire into the pin of the same name is used instead. | Калі да аднайменнага піна падведзена сувязь, бярэцца значэнне з яе. | |
+| Needs a wire. / Optional. / Pick one: / On or off. | Патрэбна сувязь. / Неабавязкова. / Выберы: / Укл. ці выкл. | |
+| X: a number / yes or no / text / a player / an entity | X: лік / так ці не / тэкст / гулец / энтыці (аб'ект на мапе) | |
+| pin types | Паток, Так/Не, Што заўгодна, Структура, Пералік, Зона-трыгер, Маркер мэты, Гукавы цыкл, Снарад, Дэкаль | |
+| Attacker / Victim / Killer / Headshot / Team kill | Нападнік / Ахвяра / Забойца / Хэдшот / Тымкіл | |
+| Spawned / Failed / Success / Failure reason | Заспаўнена / Не ўдалося / Поспех / Прычына няўдачы | reason values stay English |
+| flow pins Each, Then, Done, Found, None, Break, True/False | Кожны раз, Далей, Гатова, Знойдзена, Няма, Перапыніць, Так/Не | |
+| Item (array) / Item (game) | Элемент / Прадмет | |
+| X Of (player getters) | Здароўе гульца, Каманда гульца, Грошы гульца… | |
+| questions | Жывы?, Бот?, У камандзе?, Мае ролю?, Існуе? | |
+| Strip / Give / Drop / Remove / Switch To Weapon | Раззброіць / Даць зброю / Выкінуць зброю / Забраць зброю / Пераключыць на зброю | |
+| Respawn / Kill / Freeze / Teleport | Адрадзіць / Забіць / Замарозіць / Тэлепартаваць | |
+| knocked down / downed / bleed out / revive | збіты з ног / ляжыць / сцякае крывёй / рэанімаваць, падняць | |
+| Custom Event nodes | Свая падзея / Выклікаць сваю падзею / Запусціць сваю падзею / Таймер на функцыю | |
+| Sequence, Do Once, Do N, Gate, Flip Flop, Multi Gate, For Loop, While Loop, Switch on X | Паслядоўнасць, Адзін раз, N разоў, Шлюз, Перамыкач, Мультышлюз, Цыкл For, Цыкл While, Switch па … | |
+| map (collection) / data table cell, column | Слоўнік / ячэйка, слупок | |
+| trigger volume / sound Volume / sound Pitch / rotation Pitch, Yaw | зона-трыгер / Гучнасць / Вышыня / Тангаж, Рыск | |
+| cooldown / ability | кулдаўн / здольнасць | |
+| Dot / Cross Product | Скалярны / Вектарны здабытак; pins A·B / A×B | |
+| Round (math) / Truncate | Акругліць / Адкінуць дробавую частку | |
+| Handle | Спасылка | |
+| Voice Override | Голас: асобнае правіла | |
+| Limits named in node help | as `studio:limits.*`: «Выкарыстанняў „Каманды гульца“ ў секунду», «Месцаў у „Топе гульцоў“», «Зон-трыгераў адначасова», «Зацыкленых гукаў адначасова» | |
+
+### Map editor and in game (helper notes)
+
+| English | Belarusian | Notes |
+|---|---|---|
+| Content browser / drawer; Mine | Браўзер кантэнту / Шуфляда кантэнту; Маё | |
+| Budget / Precache | Бюджэт / Прэкэш | |
+| seal (cordon) / texture lock / scale lock | заглушка / фіксацыя тэкстур / фіксацыя маштабу | |
+| dock / float; box select | замацаваць / адкрапіць; рамка | Box tool «Скрыня» |
+| gap / hole (leak) | шчыліна / дзірка | |
+| keys cheat sheet / props | шпаргалка клавіш / аб'екты | |
+| creature guard (reserve) | ахоўнік істот | |
+| Simon Says / KOS / warday / ring (Jailbreak) | Сайман кажа / забіваць на месцы (HUD «Забіваць: %s») / вардэй / рынг | |
+| downed HUD tags | ЛЯЖЫЦЬ / па-за | |
+| gear / vest / bandage / energy drink (BR) | рыштунак / камізэлька / бінт / энергетык | |
+| extraction / meeting; armory; shopkeeper | эвакуацыя / сход; збраёўня; гандляр | |
+| rarity tags C U R E L | З Н Р Э Л | |
+| perks Tough / Quick hands / Double tap / Quick revive / Light feet | Трывалы / Хуткія рукі / Двайны стрэл / Хуткі ўздым / Лёгкія ногі | tags ТРВ ХР ДС ХУ ЛН |
