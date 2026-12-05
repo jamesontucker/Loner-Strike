@@ -1050,7 +1050,7 @@
     "saveAndInstall": "Simpan dan pasang",
     "help": "Bantuan",
     "eachBoxIsANode": "Setiap kotak ialah node dan wayar membawa aliran (putih) dan nilai (berwarna mengikut jenis) di antaranya. Pin segi empat memegang fail, huruf pada pin menunjukkan jenis benda itu (C untuk makhluk), dan wayar Entity yang dilepaskan pada pin Makhluk menawarkan cast (Sebagai makhluk). Seret untuk alih, scroll untuk zum, seret ruang kosong untuk pan. Kotak berwarna ialah nota yang menerangkan setiap bahagian.",
-    "rightClickEmptySpacePress": "Klik kanan ruang kosong, tekan Space, atau seret wayar keluar dari pin dan lepaskan: senarai node terbuka, dan anda boleh mencarinya. Melepaskan wayar hanya menyenaraikan node yang sesuai. Pintasan: tahan B (Cabang), S (Berturutan), D (Tunggu) atau F (Untuk setiap pemain) dan klik ruang kosong.",
+    "rightClickEmptySpacePress": "Klik kanan ruang kosong, tekan Space, atau seret wayar keluar dari pin dan lepaskan: senarai node terbuka, dan anda boleh mencarinya. Melepaskan wayar hanya menyenaraikan node yang sesuai. Pintasan: tahan B (Cabang), S (Urutan), D (Tunggu) atau F (Untuk setiap pemain) dan klik ruang kosong.",
     "pickANodeToSee": "Pilih node untuk melihat dan mengubah tetapannya di sini. Nama, penerangan dan tetapan game mode ada di sini bila tiada apa-apa dipilih.",
     "saveKeepsTheGraphInstall": "“Simpan” menyimpan graf. “Pasang” meng-compile-nya dan menambahnya ke mode game, jadi ia ada di halaman “Main” dan dalam menu dalam game.",
     "nodeHelpExplainsEveryNode": "“Bantuan node” menerangkan setiap node, dengan contoh yang boleh anda masukkan (atau tekan F1 pada node yang dipilih). Lawatan ini juga ada di situ. Selamat membuat mode!",

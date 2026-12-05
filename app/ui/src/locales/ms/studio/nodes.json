@@ -11582,7 +11582,7 @@
     "debug~print": {
       "title": "Cetak teks",
       "help": "Mencetak teks (dan nilai yang diwayarkan) ke konsol server dan output Studio, dan ke chat jika mahu.",
-      "more": "Menulis satu baris ke konsol server (dan chat, jika “Juga dalam chat” dihidupkan). Berguna semasa membina: log “Uji jalan” memaparkan baris-baris ini.",
+      "more": "Menulis satu baris ke konsol server (dan chat, jika “Juga dalam chat” dihidupkan). Berguna semasa membina: log “Larian ujian” memaparkan baris-baris ini.",
       "example": "Apabila round bermula, “Cetak teks” berjalan.",
       "in": {
         "exec": {
@@ -17408,7 +17408,7 @@
     },
     "snd~loop": {
       "title": "Gelung bunyi",
-      "help": "Bunyi yang terus dimainkan di satu tempat, atau menumpang pada entity, sehingga “Henti bunyi” menerima “Pemegang”-nya (atau round tamat bersama entity itu). Fail .wav dengan titik gelung akan bergelung sendiri; untuk yang tiada, tetapkan “Main semula setiap (saat)”. Berapa yang dimainkan serentak ialah tetapan mode (Had: “Gelung bunyi serentak”, 16 pada mulanya). Guna fail .wav mono: fail stereo kedengaran di dalam kepala pemain, bukan dari tempat ia dimainkan. Bunyi anda sendiri (sound/custom/...wav) dimuatkan bersama map dan dibawa bersama mode apabila anda menerbitkannya.",
+      "help": "Bunyi yang terus dimainkan di satu tempat, atau menumpang pada entity, sehingga “Henti bunyi” menerima “Pemegang”-nya (atau round tamat bersama entity itu). Fail .wav dengan titik gelung akan bergelung sendiri; untuk yang tiada, tetapkan “Main semula setiap (saat)”. Berapa yang dimainkan serentak ialah tetapan mode (Had: “Bunyi berulang serentak”, 16 pada mulanya). Guna fail .wav mono: fail stereo kedengaran di dalam kepala pemain, bukan dari tempat ia dimainkan. Bunyi anda sendiri (sound/custom/...wav) dimuatkan bersama map dan dibawa bersama mode apabila anda menerbitkannya.",
       "example": "Apabila round bermula, “Gelung bunyi” berjalan.",
       "in": {
         "exec": {
@@ -19232,7 +19232,7 @@
     },
     "debug~draw_line": {
       "title": "Lukis garisan debug",
-      "help": "Melukis garisan dari A ke B selama beberapa saat, untuk melihat di mana benda berada. Hanya dipaparkan semasa menguji (Playtest dan Uji jalan); mode yang siap tidak melukis apa-apa.",
+      "help": "Melukis garisan dari A ke B selama beberapa saat, untuk melihat di mana benda berada. Hanya dipaparkan semasa menguji (Uji main dan Larian ujian); mode yang siap tidak melukis apa-apa.",
       "example": "Apabila round bermula, “Lukis garisan debug” berjalan.",
       "in": {
         "exec": {
@@ -19274,7 +19274,7 @@
     },
     "debug~draw_box": {
       "title": "Lukis kotak debug",
-      "help": "Melukis kotak antara dua bucu bertentangan selama beberapa saat. Hanya dipaparkan semasa menguji (Playtest dan Uji jalan); mode yang siap tidak melukis apa-apa.",
+      "help": "Melukis kotak antara dua bucu bertentangan selama beberapa saat. Hanya dipaparkan semasa menguji (Uji main dan Larian ujian); mode yang siap tidak melukis apa-apa.",
       "example": "Apabila round bermula, “Lukis kotak debug” berjalan.",
       "in": {
         "exec": {
@@ -19316,7 +19316,7 @@
     },
     "debug~draw_point": {
       "title": "Lukis titik debug",
-      "help": "Melukis kotak kecil mengelilingi satu titik selama beberapa saat. Hanya dipaparkan semasa menguji (Playtest dan Uji jalan); mode yang siap tidak melukis apa-apa.",
+      "help": "Melukis kotak kecil mengelilingi satu titik selama beberapa saat. Hanya dipaparkan semasa menguji (Uji main dan Larian ujian); mode yang siap tidak melukis apa-apa.",
       "example": "Apabila round bermula, “Lukis titik debug” berjalan.",
       "in": {
         "exec": {
