@@ -13,7 +13,7 @@
   "back": "Буцах",
   "bitDepth": "Битийн гүн",
   "both": "Хоёулаа",
-  "builtIn": "Суулгагдсан",
+  "builtIn": "Суурилуулсан",
   "button": "Товч",
   "cancel": "Цуцлах",
   "cards": "Карт",
@@ -27,7 +27,7 @@
   "downloaded": "Татсан",
   "errors": {
     "unreachable": "Апптай холбогдож чадсангүй.",
-    "somethingWrong": "Ямар нэг юм буруу боллоо. Дахин оролд."
+    "somethingWrong": "Алдаа гарлаа. Дахин оролд."
   },
   "exitFocus": "Фокусаас гарах",
   "faces": "Гадаргуу",
@@ -125,7 +125,7 @@
   "whatsThis": "Энэ юу вэ?",
   "width": "Өргөн",
   "working": "Боловсруулж байна…",
-  "yours": "Чиний",
+  "yours": "Чинийх",
   "units": {
     "kb": "{{n}} КБ",
     "mb": "{{n}} МБ",
@@ -176,8 +176,8 @@
   "listLastSep": " болон ",
   "quoted": "«{{text}}»",
   "sentenceSep": ". ",
-  "charsLeft_one": "{{count}} байт үлдлээ",
-  "charsLeft_other": "{{count}} байт үлдлээ",
+  "charsLeft_one": "{{count}} байт үлдсэн",
+  "charsLeft_other": "{{count}} байт үлдсэн",
   "optionsInfo": {
     "label": "{{name}}: сонголт бүрийн утга",
     "current": "Сонгосон"

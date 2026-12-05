@@ -133,7 +133,7 @@
   "strip": {
     "cantReach": "Холбогдохгүй байна",
     "notHosting": "Хост хийгээгүй",
-    "notRunning": "Ажиллахгүй байна",
+    "notRunning": "Асаагүй байна",
     "players_one": "{{n}}/{{max}} тоглогч",
     "players_other": "{{n}}/{{max}} тоглогч",
     "bots_one": "({{count}} бот)",

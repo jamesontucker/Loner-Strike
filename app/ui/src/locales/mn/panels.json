@@ -198,7 +198,7 @@
   "areaCount_other": "{{count}} хэсэг",
   "unitsValue": "{{n}} юнит",
   "range": "{{from}}–{{to}}",
-  "andMore": "болон бас {{count}}",
+  "andMore": "болон өөр {{count}}",
   "deadTag": "үхсэн",
   "copied": {
     "point": "Цэгийг хуулсан: {{xyz}}",

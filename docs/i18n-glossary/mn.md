@@ -374,7 +374,7 @@ GameBanana UI labels, programming keywords in node titles (For, While, Switch, L
 | hint (map hints) | тэмдэг | «Тэмдэг хадгалах» |
 | nav area | бүс | «Nav бүс {{id}}» |
 | link (nav) / one way / both ways | холбоос / нэг чиглэлтэй / хоёр чиглэлд | |
-| drop (nav) | үсрэлт | |
+| drop (nav) | уналт | «нэг чиглэлтэй (уналт)»; «үсрэлт» is the Jump hint |
 | reach check | хүрэх шалгалт | |
 | bot knowledge | ботын мэдлэг | |
 | Map doctor / Map simulator / Bot people / Textures & models | Мап эмч / Мап симулятор / Бот хүмүүс / Текстур ба модель | as in existing files |
@@ -397,3 +397,49 @@ GameBanana UI labels, programming keywords in node titles (For, While, Switch, L
 | Mine (content tree) | Миний | |
 | Budget (editor panel) | «Ачаалал» | kept apart from the Studio's Limits «Хязгаар» |
 | Hacker cheat (no flash / smoke) | Флаш, смок нөлөөлөхгүй | GMS_GM_HACK_NOFLASH |
+
+## Settled by the validation (2026-12)
+
+| English | Mongolian | Note |
+|---|---|---|
+| Something went wrong | Алдаа гарлаа | never «Ямар нэг юм буруу боллоо» |
+| another (port, key, project…) | «өөр X» / «өөр нэгийг» | never bare «өөрийг» (reads "yourself") |
+| your own (add your own) | «Өөрийн файл нэмэх», «өөрийнхийгөө» as object | never «өөрийнхөө нэмэх» |
+| built-in | суурилуулсан | «Суулгагдсан» is Installed |
+| god mode | Годмод | app, game and Studio; «годмодыг» |
+| role / claim | үүрэг / бүртгүүлэх; tab «Loner-Strike үүргүүд» | «эрх» is permission |
+| application (moderator) | өргөдөл / өргөдөл гаргагч | |
+| Refresh | Шинэчлэх (Шинэчилж байна…) | «Сэргээх» is Restore only |
+| revive (downed teammate) | босгох | Last Stand, BR |
+| unmute / muted | мут цуцлах / мут хийгдсэн | «мут авах» was ambiguous |
+| recommended (badge) | тохиромжтой / санал болгосон / (зөвлөмж) | never the verbal noun «санал болгох» |
+| how often | хэр байнга | «хэр олон» is how many |
+| ping column | Пинг | |
+| player slot | слот | «суудал» is a chair |
+| double-click | давхар товших | |
+| A to Z sort, ranges | A–Z, Z–A; 27015-27019, 20-32 | or «-аас … хүртэл» in full sentences |
+| in N seconds | «%d секундын дараа» | never «%d сек дараа» |
+| duration | хугацаа / үргэлжлэх хугацаа | «урт» is physical length |
+| median | медиан | «дундаж» is the average |
+| WC3 race | арьс угсаа | «уралдаан» is Racing |
+| Hide and Seek in sentences | Нуугдаж тоглох | |
+| vote (start a vote) | санал хураалт | «санал асуулга» is a survey |
+| magazine (clip) | магазин | «сумны хайрцаг» is an ammo box |
+| third / first person view | араас харах (3rd person) / нүднээс харах (1st person) | not «гуравдагч этгээд» |
+| Attacker (hurt, damage, barricade) | Довтлогч | «Алагч» only on kill events |
+| Viewer (icon, radar blip) | Харах тоглогч | «Үзэгч» is spectator |
+| From (radio sender) | Хэнээс | «Хаанаас» stays for positions |
+| keyframe | түлхүүр кадр | |
+| trail | ул мөр | «мөр» is a text line |
+| loot container | лутны хайрцаг | |
+| rarity tier (pin) | ховорын зэрэг | «Ховор» is the tier Rare |
+| Break (loop pin) | Зогсоох | keyword kept in node titles |
+| enum (pin type) | жагсаалт (enum) | |
+| decal | декал | |
+| fog density | өтгөрөл | |
+| makes X do (causative) | causee in instrumental/dative: «Ботоор … дагуулна», «Тоглогчид … гаргуулна» | never «…-хад хүргэнэ» or two accusatives |
+| allow someone | dative: «Багийнханд … зөвшөөрнө» | |
+| loanword endings | компьютерийн/-ээр/-ээс, баныг/баны, CT-үүд, VIP-үүд, Loner-Strike-аас/-аар, хөтчийн, сумны, тэмдгүүд, моделиуд/моделийг, импортлох/экспортлох | |
+| old-timer | хуучны тоглогч | «хөгшин» is elderly |
+| draw (match) | тэнцээ (noun), тэнцлээ (verb) | |
+
