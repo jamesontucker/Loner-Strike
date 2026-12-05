@@ -288,6 +288,9 @@ jobs:
 
       - uses: tauri-apps/tauri-action@1deb371b0cd8bd54025b384f1cd735e725c4060f # action-v1.0.0
         env:
+          # the UI build (beforeBuildCommand: npm ci && npm run build) needs more than Node's
+          # default heap since 25 languages: vite ran out at ~3.3 GB (npm run build asks for it too)
+          NODE_OPTIONS: --max-old-space-size=8192
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           # Mac signing and notarization
           APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
