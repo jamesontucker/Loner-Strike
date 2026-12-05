@@ -2069,6 +2069,252 @@
     "setUpTheGame": "Podesi igru na ovom računaru da vidiš njene teksture.",
     "clickToPickDrag": "Klikni da izabereš. Prevuci stranu izabranog da je guraš ili vučeš.",
     "dragACornerYellow": "Prevuci teme (žuto), ivicu (plavo) ili stranu (ljubičasto) izabranog brusha. Shift-klik bira više, strelice ih pomeraju malo. Brushevi ostaju konveksni.",
-    "dragOnTheFloor": "Prevuci po podu (ili po vrhu brusha) da nacrtaš kutiju."
+    "dragOnTheFloor": "Prevuci po podu (ili po vrhu brusha) da nacrtaš kutiju.",
+    "dragBetweenTwoPoints": "Prevuci između dve tačke da izmeriš udaljenost.",
+    "putEveryCorner": "Stavi svako teme na mrežu od {{grid}} jedinica",
+    "turn90RoundShift": "Rotiraj 90° oko {{axis}} (Shift: na drugu stranu)",
+    "worksWithTextureLock": "Radi sa uključenim zaključavanjem tekstura",
+    "dragFromOnePoint": "Prevuci od jedne tačke do druge.",
+    "clickTheSecondPoint": "Klikni drugu tačku (rez prati kursor).",
+    "clickTwoPoints": "Prvo klikni dve tačke u 2D prikazu: rez ide duž te linije",
+    "oneBrushAroundAll": "Jedan brush oko svih izabranih",
+    "pickExactlyOneBrush": "Izaberi tačno jedan brush: njegov oblik se iseca iz ostalih",
+    "pickTheThings_one": "Izaberi {{count}} stvar u njoj",
+    "pickTheThings_few": "Izaberi {{count}} stvari u njoj",
+    "pickTheThings_other": "Izaberi {{count}} stvari u njoj",
+    "clickAFloor": "Oznake mape za botove, kao waypointi: klikni pod da postaviš vrstu izabranu u panelu Oznake, klikni oznaku da je izabereš.",
+    "facetsRoundTheMiddle": "Strane oko sredine (4-32)",
+    "howManyPieces3": "Koliko delova (3-64)",
+    "showEverythingBrings": "Privremeno sakrij izabrano („Prikaži sve“ ga vraća)",
+    "brush": "Brush",
+    "worldBrushesCount": "Brushevi sveta ({{count}})",
+    "sides364": "Strane (3-64)"
+  },
+  "sceneExtras": {
+    "cameraStoredPressToCome": "Kamera {{number}} sačuvana. Pritisni {{number}} da se vratiš ovde.",
+    "noCameraYetCtrlStores": "Još nema kamere {{number}}. Ctrl+{{number}} je čuva."
+  },
+  "inspectMenu": {
+    "copyAndPaste": "Kopiraj i nalepi"
+  },
+  "viewportMenu": {
+    "editWhatsPicked": "Uredi izabrano"
+  },
+  "panes": {
+    "oneView": "Jedan prikaz",
+    "n3dTopFrontAndSide": "3D, odozgo, spreda i sa strane odjednom, kao Hammer",
+    "oneBigViewAndThree": "Jedan veliki prikaz i tri mala",
+    "twoViewsSideBySide": "Dva prikaza jedan pored drugog",
+    "single": "Jedan",
+    "quad": "Četiri",
+    "two": "Dva"
+  },
+  "extrude": {
+    "dragOutwardsToPullOut": "Prevuci napolje da izvučeš novi brush",
+    "newCorner": "Novo teme na {{map}}",
+    "pickTwoOrMoreCorners": "Izaberi dva ili više temena jednog brusha za spajanje.",
+    "extrudeUnits": "Izvlačenje {{units}} jedinica"
+  },
+  "dockState": {
+    "left": "Levo",
+    "right": "Desno",
+    "rightLower": "Desno, dole",
+    "bottom": "Dole",
+    "defaultUnrealLike": "Podrazumevano (kao Unreal)",
+    "outlineAboveInspect": "Struktura iznad Inspektora desno; Sadržaj, Gameplay i ostalo duž dna",
+    "hammer": "Hammer",
+    "propertiesAndTextures": "Svojstva i teksture desno, provere i kompajliranje dole, sa četiri prikaza",
+    "allOnTheRight": "Sve desno",
+    "everyPanelAsATab": "Svaki panel kao kartica desno (stari raspored)"
+  },
+  "dropToFloor": {
+    "pickSomethingToDrop": "Izaberi nešto za spuštanje.",
+    "theresNothingUnder": "Ispod nema ničeg na šta može da se spusti.",
+    "onTheFloorAlready": "Već je na podu."
+  },
+  "extras": {
+    "dropItOnTheMap": "Spusti ga na mapu u prikazu.",
+    "modesKitIsntInstalled": "Komplet tog moda više nije instaliran."
+  },
+  "cheatSheet": {
+    "fixed": {
+      "arrowsPageUpDown": "Strelice, Page Up/Down",
+      "nudgeWhatsPickedOne": "Pomeri izabrano za jedan korak mreže (temena u alatu Temena, teksture u alatu Tekstura)",
+      "altHold": "Alt (drži)",
+      "ignoreTheGridWhile": "Ignoriši mrežu dok prevlačiš",
+      "esc": "Esc",
+      "clearWhatsPicked": "Poništi izbor ili zaboravi započete tačke reza",
+      "goToKeep": "Idi na / sačuvaj oznaku kamere (3D prikaz)",
+      "tabEnter": "Tab / Enter",
+      "clipToolWhichSide": "Alat Rez: koja strana ostaje / seci",
+      "shiftDragTheGizmo": "Shift-prevlačenje gizmoa",
+      "dragCopiesLeave": "Prevlačenje kopira, originali ostaju",
+      "doubleClickAPanes": "Dvoklik na zaglavlje prikaza",
+      "maximizeItPut": "Uvećaj ga / vrati ga",
+      "dragOnEmptySpace": "Prevlačenje po praznom prostoru",
+      "boxSelectFlatViews": "Izbor okvirom (ravni prikazi: odasvud osim sa izabranog brusha). Udesno: potpuno unutra, ulevo: dodirnuto",
+      "shiftCtrlBox": "Shift / Ctrl+okvir",
+      "addToTakeAway": "Dodaj u / oduzmi od izbora",
+      "escWhileBoxing": "Esc tokom okvira",
+      "cancelTheBox": "Otkaži okvir",
+      "textureToolBox": "Alat Tekstura, okvir",
+      "pickFaces": "Biraj strane",
+      "dragAContent": "Prevlačenje kartice iz Sadržaja ili Gameplaya",
+      "placeAModelSprite": "Postavi model, sprajt, zvuk, prefab ili komponentu (Alt: van mreže)",
+      "shiftClickPlace": "Shift+klik (Postavi)",
+      "keepPlacingEscStops": "Nastavi postavljanje; Esc prekida",
+      "vertexTool": "Alat Temena",
+      "dragCornersYellowEdges": "Prevuci temena (žuto), ivice (plavo), strane (ljubičasto)",
+      "cameraMarkKeys": "1-9 / Ctrl+1-9"
+    }
+  },
+  "navHelp": {
+    "rightMouseHoldMouse": "Desni taster (drži) + miš",
+    "lookAround": "Osvrtanje",
+    "rightMouseW": "Desni taster + W A S D",
+    "flyQDownE": "Let (Q dole, E gore, Shift brže)",
+    "rightMouseScroll": "Desni taster + točkić",
+    "cameraSpeedShown": "Brzina kamere (prikazana u prikazu)",
+    "leftDragOnEmpty": "Levo prevlačenje po praznom prostoru",
+    "moveForwardBack": "Napred/nazad i okretanje",
+    "altLeftDrag": "Alt + levo prevlačenje",
+    "orbitRoundWhatsPicked": "Orbita oko izabranog (ili tačke ispred)",
+    "altRightDrag": "Alt + desno prevlačenje",
+    "moveCloserFurther": "Bliže / dalje",
+    "middleDrag": "Srednje prevlačenje",
+    "pan": "Pomeranje pogleda",
+    "scroll": "Točkić",
+    "moveForwardBack2": "Napred / nazad",
+    "f": "F",
+    "frameSelection": "Prikaži izbor",
+    "leftDrag": "Levo prevlačenje",
+    "orbit": "Orbita",
+    "rightDrag": "Desno prevlačenje",
+    "zoom": "Zum",
+    "flyCameraWasdEsc": "Kamera za let (WASD, Esc pušta)",
+    "z": "Z",
+    "mouseLookOnOff": "Gledanje mišem uklj. / isklj. (W A S D za kretanje dok je uključeno)"
+  },
+  "count": {
+    "brushes_one": "{{count}} brush",
+    "brushes_few": "{{count}} brusha",
+    "brushes_other": "{{count}} brusheva",
+    "entities_one": "{{count}} entitet",
+    "entities_few": "{{count}} entiteta",
+    "entities_other": "{{count}} entiteta",
+    "faces_one": "{{count}} strana",
+    "faces_few": "{{count}} strane",
+    "faces_other": "{{count}} strana",
+    "links_one": "{{count}} veza",
+    "links_few": "{{count}} veze",
+    "links_other": "{{count}} veza",
+    "textures_one": "{{count}} tekstura",
+    "textures_few": "{{count}} teksture",
+    "textures_other": "{{count}} tekstura"
+  },
+  "flatHandles": {
+    "shear": "Iskošavanje {{units}} jedinica",
+    "size": "Veličina {{width}} × {{height}} ({{mod}}prevuci sredinu ivice za iskošavanje)",
+    "moveBy": "Pomeranje {{du}}, {{dv}}"
+  },
+  "unsaved": {
+    "newMap": "„{{name}}“ ima nesačuvane izmene. Ostaviti ih i početi novu mapu?",
+    "openAnother": "„{{name}}“ ima nesačuvane izmene. Ostaviti ih i otvoriti drugu?"
+  },
+  "ioGraph": {
+    "fires": "aktivira",
+    "kills": "uklanja",
+    "waits": "čeka na",
+    "points": "pokazuje na"
+  },
+  "store": {
+    "busy": {
+      "new": "Pokretanje nove mape…",
+      "open": "Otvaranje…",
+      "import": "Uvoz…",
+      "save": "Čuvanje…",
+      "export": "Izvoz…",
+      "recover": "Vraćanje…"
+    },
+    "queued": "Prvo {{now}}. Odmah zatim {{next}}.",
+    "exported": "Izvezeno: {{file}}. Otvori ga u bilo kom GoldSrc kompajleru mapa.",
+    "theMap": ".map",
+    "task": {
+      "new": "pokretanje nove mape",
+      "open": "otvaranje",
+      "import": "uvoz",
+      "save": "čuvanje",
+      "export": "izvoz",
+      "recover": "vraćanje"
+    },
+    "saved": "Sačuvano: {{file}}",
+    "savedNoName": "Sačuvano",
+    "imported": "Uvezeno. {{notes}}",
+    "undid": "Poništeno: {{what}}",
+    "redid": "Ponovljeno: {{what}}"
+  },
+  "editorApi": {
+    "shapesUnreadable": "Čitanje oblika mape nije uspelo.",
+    "shapesUnreadableReply": "Oblici mape nisu mogli da se pročitaju."
+  },
+  "compileApi": {
+    "notReached": "Nema veze sa aplikacijom. Pokušaj ponovo."
+  },
+  "classes": {
+    "info_player_start": "CT spawn",
+    "info_player_deathmatch": "T spawn",
+    "light": "Svetlo",
+    "light_spot": "Reflektor",
+    "light_environment": "Sunce",
+    "hostage_entity": "Taoc",
+    "info_vip_start": "VIP start",
+    "armoury_entity": "Oružje na podu",
+    "ambient_generic": "Zvuk",
+    "env_sprite": "Sprajt",
+    "info_target": "Ciljna tačka",
+    "info_map_parameters": "Pravila mape",
+    "brush_func_buyzone": "(brush) Buy zona",
+    "func_wall": "Zid (čvrst entitet)",
+    "func_illusionary": "Nije čvrsto",
+    "func_breakable": "Lomljivo",
+    "func_door": "Vrata",
+    "func_door_rotating": "Rotirajuća vrata",
+    "func_button": "Dugme",
+    "func_water": "Voda",
+    "func_ladder": "Merdevine",
+    "func_buyzone": "Buy zona",
+    "func_bomb_target": "Bombsajt",
+    "func_hostage_rescue": "Spasavanje taoca",
+    "trigger_multiple": "Trigger",
+    "trigger_hurt": "Zona povrede",
+    "trigger_push": "Zona guranja",
+    "trigger_teleport": "Teleport"
+  },
+  "mapNameCheck": {
+    "characters": "Imena mapa mogu da sadrže samo slova, brojeve, _ i - (do {{max}}).",
+    "needsLetter": "Ime mape mora da ima bar jedno slovo ili broj.",
+    "windowsDevice": "Windows to ime čuva za uređaj (kao CON, NUL, AUX ili COM1), pa mapa nije mogla da se sačuva. Izaberi drugo ime."
+  },
+  "kits": {
+    "marks": "Označava",
+    "marksHelp": "Marker kompleta (ili ls_ komponenta koju komponente moda prave od njega).",
+    "forMode": "Za mod",
+    "forModeHelp": "Koristi ga samo ovaj mod; Bilo koji: svaki mod sa ovim markerom.",
+    "anyMode": "Bilo koji mod",
+    "yes": "Da",
+    "no": "Ne",
+    "range": "{{min}} do {{max}}.",
+    "boxSize": "Veličina kutije (x y z)",
+    "boxSizeHelp": "Oblast: kutija oko markera. Ostavi prazno za radijus.",
+    "radius": "Radijus",
+    "radiusHelp": "Oblast: okrugla, ovoliko daleko od markera (umesto kutije).",
+    "path": "Putanja",
+    "pathHelp": "Na kojoj putanji je ovo mesto (1, 2, …).",
+    "order": "Redosled",
+    "orderHelp": "Njegovo mesto duž putanje (1, 2, 3, …).",
+    "name": "Ime",
+    "nameHelp": "Opciono, za plugin moda.",
+    "facingHelp": "U kom smeru gleda.",
+    "markerDescription": "Mesto koje mod igre koristi (kompleti mapa za modove)."
   }
 }
