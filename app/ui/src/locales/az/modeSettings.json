@@ -1,0 +1,1628 @@
+{
+  "bot_quota": {
+    "name": "Bot sayı"
+  },
+  "gm_mappresets": {
+    "name": "Xəritə hazır ayarları",
+    "options": {
+      "0": "Bağlı",
+      "1": "Açıq"
+    }
+  },
+  "bot_difficulty": {
+    "name": "Çətinlik",
+    "options": {
+      "0": "Asan",
+      "1": "Normal",
+      "2": "Çətin",
+      "3": "Ekspert"
+    }
+  },
+  "gm_bot_weapons": {
+    "name": "Bot silahları",
+    "options": {
+      "0": "İstənilən",
+      "1": "Tapançalar",
+      "2": "Snayperlər",
+      "3": "Bıçaqlar"
+    }
+  },
+  "bot_chatter": {
+    "name": "Səsli callout-lar",
+    "options": {
+      "0": "Normal",
+      "1": "Minimal",
+      "2": "Yalnız radio",
+      "3": "Bağlı"
+    }
+  },
+  "bot_join_team": {
+    "name": "Botlar qoşulur",
+    "options": {
+      "0": "İstənilən",
+      "1": "Terrorçular",
+      "2": "CT-lər"
+    }
+  },
+  "gm_botstyle": {
+    "name": "Bot stili",
+    "options": {
+      "0": "Orijinal",
+      "1": "Yeni başlayanlar lobbisi",
+      "2": "Pablik server",
+      "3": "Qarışıq lobbi",
+      "4": "LAN-parti",
+      "5": "Matchmaking",
+      "6": "Veteranlar",
+      "7": "Köhnə oyunçular",
+      "8": "Tam fokus",
+      "9": "Tanrılar",
+      "10": "Çiterlər"
+    }
+  },
+  "gm_mood": {
+    "name": "Lobbinin ab-havası",
+    "options": {
+      "0": "Mehriban",
+      "1": "Normal",
+      "2": "Toksik"
+    }
+  },
+  "gm_hb_reaction": {
+    "name": "İnsan kimi reaksiya",
+    "options": {
+      "0": "Açıq",
+      "1": "Bağlı"
+    }
+  },
+  "gm_hb_aim": {
+    "name": "İnsan kimi nişan və seriyalar",
+    "options": {
+      "0": "Açıq",
+      "1": "Bağlı"
+    }
+  },
+  "gm_hb_mistakes": {
+    "name": "Bot səhvləri",
+    "options": {
+      "0": "Açıq",
+      "1": "Bağlı"
+    }
+  },
+  "gm_hb_bhop": {
+    "name": "Pro botlar bunnyhop edir",
+    "options": {
+      "0": "Açıq",
+      "1": "Bağlı"
+    }
+  },
+  "gm_hack_level": {
+    "name": "Nə qədər açıq",
+    "options": {
+      "0": "Gizli",
+      "1": "Qarışıq",
+      "2": "Rage"
+    }
+  },
+  "gm_hack_wall": {
+    "name": "Wallhack və ESP",
+    "options": {
+      "0": "Açıq",
+      "1": "Bağlı"
+    }
+  },
+  "gm_hack_aim": {
+    "name": "Aimbot",
+    "options": {
+      "0": "Açıq",
+      "1": "Bağlı"
+    }
+  },
+  "gm_hack_trigger": {
+    "name": "Triggerbot",
+    "options": {
+      "0": "Açıq",
+      "1": "Bağlı"
+    }
+  },
+  "gm_hack_spin": {
+    "name": "Spinbot",
+    "options": {
+      "0": "Açıq",
+      "1": "Bağlı"
+    }
+  },
+  "gm_hack_recoil": {
+    "name": "No recoil",
+    "options": {
+      "0": "Açıq",
+      "1": "Bağlı"
+    }
+  },
+  "gm_hack_spread": {
+    "name": "No spread",
+    "options": {
+      "0": "Açıq",
+      "1": "Bağlı"
+    }
+  },
+  "gm_hack_noflash": {
+    "name": "No flash / no smoke",
+    "options": {
+      "0": "Açıq",
+      "1": "Bağlı"
+    }
+  },
+  "gm_hack_wallbang": {
+    "name": "Wallbang",
+    "options": {
+      "0": "Açıq",
+      "1": "Bağlı"
+    }
+  },
+  "gm_hack_bhop": {
+    "name": "Bhop skripti",
+    "options": {
+      "0": "Açıq",
+      "1": "Bağlı"
+    }
+  },
+  "gm_hack_backtrack": {
+    "name": "Backtrack",
+    "options": {
+      "0": "Açıq",
+      "1": "Bağlı"
+    }
+  },
+  "gm_hack_occasional": {
+    "name": "Arabir çiter",
+    "options": {
+      "0": "Bağlı",
+      "1": "Açıq"
+    }
+  },
+  "gm_personality": {
+    "name": "Xarakter",
+    "options": {
+      "0": "Sadə",
+      "1": "Yüngül",
+      "2": "Normal",
+      "3": "Güclü",
+      "4": "Şişirdilmiş"
+    }
+  },
+  "gm_hb_hold": {
+    "name": "Botlar bucaq tutur",
+    "options": {
+      "0": "Açıq",
+      "1": "Bağlı"
+    }
+  },
+  "bot_profile_db": {
+    "name": "Bot heyəti",
+    "options": {
+      "0": "Klassik",
+      "1": "Genişləndirilmiş (növbəti xəritə)"
+    }
+  },
+  "bot_stop": {
+    "name": "Botları dondur",
+    "options": {
+      "0": "Xeyr",
+      "1": "Bəli"
+    }
+  },
+  "gm_autodiff": {
+    "name": "Avto çətinlik",
+    "options": {
+      "0": "Bağlı",
+      "1": "Açıq (botlar oyununuza uyğunlaşır)"
+    }
+  },
+  "gm_regulars": {
+    "name": "Bot adları",
+    "options": {
+      "0": "Daimi oyunçular və klan teqləri",
+      "1": "Klassik CZ adları"
+    }
+  },
+  "gm_churn": {
+    "name": "Oyunçular gəlib-gedir",
+    "options": {
+      "0": "Bağlı",
+      "1": "Arabir",
+      "2": "Qələbəlik server"
+    }
+  },
+  "gm_hb_habits": {
+    "name": "Botlar xarakterinə uyğun oynayır",
+    "options": {
+      "0": "Açıq",
+      "1": "Bağlı"
+    }
+  },
+  "gm_hb_tilt": {
+    "name": "Botlar tilt olur və panikaya düşür",
+    "options": {
+      "0": "Açıq",
+      "1": "Bağlı"
+    }
+  },
+  "gm_hb_showoff": {
+    "name": "Botlar şou edir",
+    "options": {
+      "0": "Açıq",
+      "1": "Bağlı"
+    }
+  },
+  "gm_hb_afk": {
+    "name": "Botlar AFK olur",
+    "options": {
+      "0": "Açıq",
+      "1": "Bağlı"
+    }
+  },
+  "gm_hb_sprays": {
+    "name": "Botlar sprey vurur",
+    "options": {
+      "0": "Açıq",
+      "1": "Bağlı"
+    }
+  },
+  "gm_hb_radio": {
+    "name": "Əlavə radio əmrləri",
+    "options": {
+      "0": "Açıq",
+      "1": "Bağlı"
+    }
+  },
+  "gm_hb_disrespect": {
+    "name": "Botlar kobud ola bilər",
+    "options": {
+      "0": "Açıq",
+      "1": "Bağlı"
+    }
+  },
+  "gm_bf_weapons": {
+    "name": "Botlar silahla oynayır",
+    "options": {
+      "0": "Açıq",
+      "1": "Bağlı"
+    }
+  },
+  "gm_bf_spawn": {
+    "name": "Botlar spawn-da əylənir",
+    "options": {
+      "0": "Açıq",
+      "1": "Bağlı"
+    }
+  },
+  "gm_bf_flashlight": {
+    "name": "Botlar fənəri yandırıb-söndürür",
+    "options": {
+      "0": "Açıq",
+      "1": "Bağlı"
+    }
+  },
+  "gm_bf_salute": {
+    "name": "Botlar komanda yoldaşlarına salam verir",
+    "options": {
+      "0": "Açıq",
+      "1": "Bağlı"
+    }
+  },
+  "gm_bf_look": {
+    "name": "Botlar ətrafa baxır",
+    "options": {
+      "0": "Açıq",
+      "1": "Bağlı"
+    }
+  },
+  "gm_bf_celebrate": {
+    "name": "Botlar qələbəni bayram edir",
+    "options": {
+      "0": "Açıq",
+      "1": "Bağlı"
+    }
+  },
+  "gm_bf_breakables": {
+    "name": "Botlar sınan əşyalara atəş açır",
+    "options": {
+      "0": "Açıq",
+      "1": "Bağlı"
+    }
+  },
+  "gm_bf_drop": {
+    "name": "Botlar silah atır",
+    "options": {
+      "0": "Açıq",
+      "1": "Bağlı"
+    }
+  },
+  "gm_bf_bad": {
+    "name": "Yeni başlayanın pis vərdişləri",
+    "options": {
+      "0": "Açıq",
+      "1": "Bağlı"
+    }
+  },
+  "gm_bf_cheeky": {
+    "name": "Dəcəl botlar",
+    "options": {
+      "0": "Açıq",
+      "1": "Bağlı"
+    }
+  },
+  "gm_botchat": {
+    "name": "Yazılı çat",
+    "options": {
+      "0": "Bağlı",
+      "1": "Arabir",
+      "2": "Normal",
+      "3": "Çox danışan"
+    }
+  },
+  "gm_botchat_humans": {
+    "name": "Botlar çatınıza cavab verir",
+    "options": {
+      "0": "Açıq",
+      "1": "Bağlı"
+    }
+  },
+  "gm_botchat_deadchat": {
+    "name": "Ölü botların çatı",
+    "options": {
+      "0": "Hamı görür",
+      "1": "Yalnız ölülər"
+    }
+  },
+  "gm_botchat_stop": {
+    "name": "Botlar yazmaq üçün dayanır",
+    "options": {
+      "0": "Açıq",
+      "1": "Bağlı"
+    }
+  },
+  "gm_botchat_obey": {
+    "name": "Botlar əmrlərə tabe olur",
+    "options": {
+      "0": "Nadir hallarda",
+      "1": "Öz bildiyi kimi",
+      "2": "Əsasən",
+      "3": "Həmişə"
+    }
+  },
+  "gm_clans": {
+    "name": "Klanlar bir yerdə oynayır",
+    "options": {
+      "0": "Açıq",
+      "1": "Bağlı"
+    }
+  },
+  "gm_botjoin": {
+    "name": "Botlar tədricən qoşulur",
+    "options": {
+      "0": "Açıq",
+      "1": "Bağlı"
+    }
+  },
+  "gm_botvotes": {
+    "name": "Botlar xəritəyə səs verir",
+    "options": {
+      "0": "Açıq",
+      "1": "Bağlı"
+    }
+  },
+  "gm_botping": {
+    "name": "Botlarda ping görünür",
+    "options": {
+      "0": "Açıq",
+      "1": "Bağlı"
+    }
+  },
+  "gm_rtv": {
+    "name": "Rock the vote (rtv)",
+    "options": {
+      "0": "Açıq",
+      "1": "Bağlı"
+    }
+  },
+  "gm_modevote": {
+    "name": "Rejim səsverməsi",
+    "options": {
+      "0": "Açıq",
+      "1": "Bağlı"
+    }
+  },
+  "gm_modevote_every": {
+    "name": "Xəritə sonunda rejim dəyişir",
+    "options": {
+      "0": "Bağlı",
+      "1": "Hər 2 xəritədən bir",
+      "2": "Hər 3 xəritədən bir",
+      "3": "Hər 5 xəritədən bir"
+    }
+  },
+  "gm_moderotate": {
+    "name": "Rejim necə dəyişir",
+    "options": {
+      "0": "Oyunçular səs verir",
+      "1": "Siyahıda növbəti",
+      "2": "Siyahıdan təsadüfi"
+    }
+  },
+  "gm_welcome": {
+    "name": "Xoş gəlmisiniz ekranı",
+    "options": {
+      "0": "Sessiyada bir dəfə",
+      "1": "Hər xəritədə",
+      "2": "Bağlı"
+    }
+  },
+  "gm_atmo_adverts": {
+    "name": "Server reklamları",
+    "options": {
+      "0": "Açıq",
+      "1": "Bağlı"
+    }
+  },
+  "gm_atmo_spec": {
+    "name": "Botlar spec-də oturur",
+    "options": {
+      "0": "Açıq",
+      "1": "Bağlı"
+    }
+  },
+  "wc3_xp_multiplier": {
+    "name": "Səviyyə sürəti",
+    "options": {
+      "0": "Çox sürətli",
+      "1": "Sürətli",
+      "2": "Normal",
+      "3": "Yavaş (orijinal)"
+    }
+  },
+  "wc3_start_level": {
+    "name": "Başlanğıc səviyyə",
+    "options": {
+      "0": "0",
+      "1": "2",
+      "2": "4",
+      "3": "6"
+    }
+  },
+  "wc3_races": {
+    "name": "İrqlər",
+    "options": {
+      "0": "Standart 8",
+      "1": "Üstəgəl Buqələmun"
+    }
+  },
+  "wc3_ult_cooldown": {
+    "name": "Ultimate cooldown",
+    "options": {
+      "0": "Qısa",
+      "1": "Normal",
+      "2": "Uzun"
+    }
+  },
+  "wc3_bot_buy_item": {
+    "name": "Botlar əşya alır",
+    "options": {
+      "0": "Heç vaxt",
+      "1": "Bəzən",
+      "2": "Tez-tez",
+      "3": "Həmişə"
+    }
+  },
+  "zp_sniper_chance": {
+    "name": "Sniper raundları",
+    "options": {
+      "0": "Tez-tez",
+      "1": "Bəzən",
+      "2": "Nadir"
+    }
+  },
+  "zp_assassin_enable": {
+    "name": "Assassin raundları",
+    "options": {
+      "0": "Açıq",
+      "1": "Bağlı"
+    }
+  },
+  "zp_starting_ammo_packs": {
+    "name": "Başlanğıc ammo pack",
+    "options": {
+      "0": "5",
+      "1": "20",
+      "2": "100"
+    }
+  },
+  "hns_hidetime": {
+    "name": "Gizlənmə vaxtı",
+    "options": {
+      "0": "5 s",
+      "1": "10 s",
+      "2": "15 s",
+      "3": "20 s"
+    }
+  },
+  "hns_hiders_flashbangs": {
+    "name": "Gizlənənlərin fləşləri",
+    "options": {
+      "0": "Yoxdur",
+      "1": "Bir",
+      "2": "İki"
+    }
+  },
+  "hns_semiclip": {
+    "name": "Oyunçuların içindən keçmək",
+    "options": {
+      "0": "Bağlı",
+      "1": "Komanda yoldaşları",
+      "2": "Hamı"
+    }
+  },
+  "pbr_deathmatch": {
+    "name": "Paintball respawn",
+    "options": {
+      "0": "Eliminasiya",
+      "1": "3 s sonra respawn"
+    }
+  },
+  "pbmoves_enabled": {
+    "name": "Sprint (sağ klik)",
+    "options": {
+      "0": "Açıq",
+      "1": "Bağlı"
+    }
+  },
+  "kz_hook_prize": {
+    "name": "Finişdən sonra hook",
+    "options": {
+      "0": "Açıq",
+      "1": "Bağlı"
+    }
+  },
+  "deathrun_lifesystem": {
+    "name": "Əlavə həyatlar",
+    "options": {
+      "0": "Yoxdur",
+      "1": "Bir",
+      "2": "İki"
+    }
+  },
+  "lst_waves": {
+    "name": "Dalğalar",
+    "options": {
+      "0": "5",
+      "1": "10",
+      "2": "15",
+      "3": "Sonsuz"
+    }
+  },
+  "lst_difficulty": {
+    "name": "Dalğa çətinliyi",
+    "options": {
+      "0": "Asan",
+      "1": "Normal",
+      "2": "Çətin",
+      "3": "Kabus"
+    }
+  },
+  "lst_revive": {
+    "name": "Diriltmə vaxtı",
+    "options": {
+      "0": "Bağlı",
+      "1": "15 s",
+      "2": "30 s",
+      "3": "60 s"
+    }
+  },
+  "br_squad": {
+    "name": "Dəstələr",
+    "options": {
+      "0": "Tək",
+      "1": "Cütlər",
+      "2": "4 nəfərlik dəstə"
+    }
+  },
+  "br_start": {
+    "name": "Başlanğıc silah",
+    "options": {
+      "0": "Bıçaq",
+      "1": "Bıçaq və tapança"
+    }
+  },
+  "br_drop": {
+    "name": "Qənimət vaxtı",
+    "options": {
+      "0": "10 s",
+      "1": "20 s",
+      "2": "40 s"
+    }
+  },
+  "br_zone_start": {
+    "name": "Zona başlayır",
+    "options": {
+      "0": "20 s sonra",
+      "1": "40 s sonra",
+      "2": "90 s sonra"
+    }
+  },
+  "lst_overrun": {
+    "name": "Baza düşür",
+    "options": {
+      "0": "10 s sonra",
+      "1": "15 s sonra",
+      "2": "25 s sonra",
+      "3": "Heç vaxt"
+    }
+  },
+  "lst_last_chance": {
+    "name": "Botların son şansı",
+    "options": {
+      "0": "15 s",
+      "1": "30 s",
+      "2": "60 s",
+      "3": "Botlar təkbaşına davam edir"
+    }
+  },
+  "lst_lives": {
+    "name": "Kabus rejimində həyat sayı",
+    "options": {
+      "0": "3",
+      "1": "5",
+      "2": "10"
+    }
+  },
+  "lst_shopkeeper": {
+    "name": "Satıcı",
+    "options": {
+      "0": "Barney",
+      "1": "G-Man",
+      "2": "Heç kim (növbəti xəritə)"
+    }
+  },
+  "lst_buy_anywhere": {
+    "name": "Hər yerdə almaq",
+    "options": {
+      "0": "Bağlı",
+      "1": "Dalğalar arasında"
+    }
+  },
+  "lst_creatures": {
+    "name": "Düşmənlər",
+    "options": {
+      "0": "Məxluqlar (növbəti xəritə)",
+      "1": "Zombi botlar"
+    }
+  },
+  "deathrun_giveusp": {
+    "name": "Qaçanlara USP verilir",
+    "options": {
+      "0": "Xeyr",
+      "1": "Bəli"
+    }
+  },
+  "dr_bot_traps": {
+    "name": "Bot tələləri işə salır",
+    "options": {
+      "0": "Açıq",
+      "1": "Bağlı"
+    }
+  },
+  "dr_bot_trap_chance": {
+    "name": "Botun tələ həvəsi",
+    "options": {
+      "0": "Aşağı",
+      "1": "Normal",
+      "2": "Yüksək"
+    }
+  },
+  "bb_build_time": {
+    "name": "Tikinti vaxtı",
+    "options": {
+      "0": "45 s",
+      "1": "90 s",
+      "2": "145 s"
+    }
+  },
+  "bb_bot_zombie_classes": {
+    "name": "Bot zombi sinifləri",
+    "options": {
+      "0": "Əsas",
+      "1": "3",
+      "2": "6",
+      "3": "Hamısı"
+    }
+  },
+  "sj_score": {
+    "name": "Qələbə üçün qol",
+    "options": {
+      "0": "5",
+      "1": "10",
+      "2": "15",
+      "3": "25"
+    }
+  },
+  "sj_random": {
+    "name": "Komandaları qarışdır",
+    "options": {
+      "0": "Xeyr",
+      "1": "Bəli"
+    }
+  },
+  "sj_bots": {
+    "name": "Botlar topun dalınca qaçır",
+    "options": {
+      "0": "Açıq",
+      "1": "Bağlı"
+    }
+  },
+  "sh_maxpowers": {
+    "name": "Maks. qəhrəman",
+    "options": {
+      "0": "3",
+      "1": "5",
+      "2": "10",
+      "3": "15"
+    }
+  },
+  "sh_minlevel": {
+    "name": "Başlanğıc səviyyə",
+    "options": {
+      "0": "0",
+      "1": "1",
+      "2": "3",
+      "3": "5"
+    }
+  },
+  "sh_maxbinds": {
+    "name": "Düyməli qəhrəmanlar",
+    "options": {
+      "0": "1",
+      "1": "2",
+      "2": "3"
+    }
+  },
+  "sh_bot_powers": {
+    "name": "Botlar gücləri işlədir",
+    "options": {
+      "0": "Açıq",
+      "1": "Bağlı"
+    }
+  },
+  "gm_jb_ratio": {
+    "name": "Bir gözətçiyə məhbus",
+    "options": {
+      "0": "2",
+      "1": "3",
+      "2": "4",
+      "3": "5"
+    }
+  },
+  "gm_jb_warden_wait": {
+    "name": "Komandir seçilir",
+    "options": {
+      "0": "3 s sonra",
+      "1": "6 s sonra",
+      "2": "10 s sonra",
+      "3": "15 s sonra"
+    }
+  },
+  "gm_jb_autoopen": {
+    "name": "Kameralar avtomatik açılır",
+    "options": {
+      "0": "30 s sonra",
+      "1": "60 s sonra",
+      "2": "90 s sonra",
+      "3": "Heç vaxt"
+    }
+  },
+  "gm_jb_first_freeday": {
+    "name": "1-ci gün freeday",
+    "options": {
+      "0": "Bəli",
+      "1": "Xeyr"
+    }
+  },
+  "gm_jb_warn": {
+    "name": "KOS-dan əvvəl xəbərdarlıq",
+    "options": {
+      "0": "Açıq",
+      "1": "Bağlı"
+    }
+  },
+  "gm_jb_restricted": {
+    "name": "Qadağan zonalar",
+    "options": {
+      "0": "Açıq",
+      "1": "Bağlı"
+    }
+  },
+  "gm_jb_freekill_limit": {
+    "name": "Dəyişmədən əvvəl freekill",
+    "options": {
+      "0": "2",
+      "1": "3",
+      "2": "5",
+      "3": "Heç vaxt"
+    }
+  },
+  "gm_jb_games": {
+    "name": "Komandirin oyunları",
+    "options": {
+      "0": "Açıq",
+      "1": "Bağlı"
+    }
+  },
+  "gm_jb_game_streak": {
+    "name": "Eyni oyun ardıcıl",
+    "options": {
+      "0": "1-ə qədər",
+      "1": "2-yə qədər",
+      "2": "3-ə qədər",
+      "3": "5-ə qədər"
+    }
+  },
+  "gm_jb_auto_fd": {
+    "name": "Avtomatik freeday",
+    "options": {
+      "0": "Açıq",
+      "1": "Bağlı"
+    }
+  },
+  "gm_jb_order_deadline": {
+    "name": "İlk əmr müddəti",
+    "options": {
+      "0": "30 s",
+      "1": "60 s",
+      "2": "90 s",
+      "3": "Limitsiz"
+    }
+  },
+  "gm_jb_takeover": {
+    "name": "Komandirliyi götürmə vaxtı",
+    "options": {
+      "0": "5 s",
+      "1": "10 s",
+      "2": "20 s"
+    }
+  },
+  "gm_jb_lr": {
+    "name": "Son istək",
+    "options": {
+      "0": "Açıq",
+      "1": "Bağlı"
+    }
+  },
+  "gm_jb_lr_max": {
+    "name": "Son istək duelləri",
+    "options": {
+      "0": "1",
+      "1": "3",
+      "2": "5"
+    }
+  },
+  "gm_jb_lr_types": {
+    "name": "Duel növləri",
+    "options": {
+      "0": "Hamısı",
+      "1": "Yalnız klassik"
+    }
+  },
+  "gm_jb_special": {
+    "name": "Xüsusi günlər",
+    "options": {
+      "0": "Açıq",
+      "1": "Bağlı"
+    }
+  },
+  "gm_jb_special_chance": {
+    "name": "Xüsusi gün şansı",
+    "options": {
+      "0": "Nadir",
+      "1": "Normal",
+      "2": "Tez-tez"
+    }
+  },
+  "gm_jb_special_max": {
+    "name": "Xəritədə xüsusi gün",
+    "options": {
+      "0": "1",
+      "1": "2",
+      "2": "4"
+    }
+  },
+  "gm_jb_rebels": {
+    "name": "Məhbus botlar üsyan edir",
+    "options": {
+      "0": "Heç vaxt",
+      "1": "Az",
+      "2": "Normal",
+      "3": "Çox"
+    }
+  },
+  "gm_jb_escort": {
+    "name": "Gözətçi botlar müşayiət edir",
+    "options": {
+      "0": "Açıq",
+      "1": "Bağlı"
+    }
+  },
+  "gm_jb_posts": {
+    "name": "Gözətçi botlar postda durur",
+    "options": {
+      "0": "Açıq",
+      "1": "Bağlı"
+    }
+  },
+  "gm_race_laps": {
+    "name": "Dövrələr",
+    "options": {
+      "0": "1",
+      "1": "3",
+      "2": "5",
+      "3": "10"
+    }
+  },
+  "gm_race_pvp": {
+    "name": "Yarışçılar döyüşə bilər",
+    "options": {
+      "0": "Xeyr",
+      "1": "Bəli"
+    }
+  },
+  "gm_race_wait": {
+    "name": "Qalibdən sonra gözləmə",
+    "options": {
+      "0": "15 s",
+      "1": "30 s",
+      "2": "60 s"
+    }
+  },
+  "gm_ze_zombie_health": {
+    "name": "Zombi canı",
+    "options": {
+      "0": "2500",
+      "1": "5000",
+      "2": "10000"
+    }
+  },
+  "gm_ze_knockback": {
+    "name": "Geri itələmə",
+    "options": {
+      "0": "1,5x",
+      "1": "2,5x",
+      "2": "4x"
+    }
+  },
+  "gm_ze_first_per": {
+    "name": "İlk zombilər",
+    "options": {
+      "0": "6 oyunçuya 1",
+      "1": "8 oyunçuya 1",
+      "2": "12 oyunçuya 1"
+    }
+  },
+  "amx_language": {
+    "name": "Server dili",
+    "options": {
+      "0": "English",
+      "1": "Русский",
+      "2": "Українська",
+      "3": "Polski",
+      "4": "Deutsch",
+      "5": "Español",
+      "6": "Português (BR)",
+      "7": "Türkçe",
+      "8": "Latviešu",
+      "9": "简体中文"
+    }
+  },
+  "bot_allow_pistols": {
+    "name": "Botlar tapança işlədir",
+    "options": {
+      "0": "Bəli",
+      "1": "Xeyr"
+    }
+  },
+  "bot_allow_shotguns": {
+    "name": "Botlar drobovik işlədir",
+    "options": {
+      "0": "Bəli",
+      "1": "Xeyr"
+    }
+  },
+  "bot_allow_sub_machine_guns": {
+    "name": "Botlar SMG işlədir",
+    "options": {
+      "0": "Bəli",
+      "1": "Xeyr"
+    }
+  },
+  "bot_allow_rifles": {
+    "name": "Botlar avtomat işlədir",
+    "options": {
+      "0": "Bəli",
+      "1": "Xeyr"
+    }
+  },
+  "bot_allow_machine_guns": {
+    "name": "Botlar pulemyot işlədir",
+    "options": {
+      "0": "Bəli",
+      "1": "Xeyr"
+    }
+  },
+  "bot_allow_snipers": {
+    "name": "Botlar snayper işlədir",
+    "options": {
+      "0": "Bəli",
+      "1": "Xeyr"
+    }
+  },
+  "bot_allow_grenades": {
+    "name": "Botlar qumbara işlədir",
+    "options": {
+      "0": "Bəli",
+      "1": "Xeyr"
+    }
+  },
+  "bot_defer_to_human": {
+    "name": "Tapşırığı mənə buraxsınlar",
+    "options": {
+      "0": "Bağlı",
+      "1": "Açıq"
+    }
+  },
+  "bot_walk": {
+    "name": "Botlar yalnız yeriyir",
+    "options": {
+      "0": "Bağlı",
+      "1": "Açıq"
+    }
+  },
+  "bot_allow_rogues": {
+    "name": "Özbaşına botlar",
+    "options": {
+      "0": "Bəziləri",
+      "1": "Yoxdur"
+    }
+  },
+  "bot_quota_mode": {
+    "name": "Bot sayı rejimi",
+    "options": {
+      "0": "Sabit",
+      "1": "Serveri doldur",
+      "2": "Hər insana"
+    }
+  },
+  "bot_zombie": {
+    "name": "Dinc botlar",
+    "options": {
+      "0": "Bağlı",
+      "1": "Açıq (nə yeriyir, nə atəş açır)"
+    }
+  },
+  "mp_roundtime": {
+    "name": "Raund vaxtı",
+    "options": {
+      "0": "1:45",
+      "1": "3:00",
+      "2": "5:00",
+      "3": "6:00",
+      "4": "9:00"
+    }
+  },
+  "mp_freezetime": {
+    "name": "Donma vaxtı",
+    "options": {
+      "0": "0 s",
+      "1": "3 s",
+      "2": "6 s",
+      "3": "10 s"
+    }
+  },
+  "mp_buytime": {
+    "name": "Alış vaxtı",
+    "options": {
+      "0": "Yoxdur",
+      "1": "0:15",
+      "2": "0:30",
+      "3": "1:30",
+      "4": "3:00",
+      "5": "9:00"
+    }
+  },
+  "mp_startmoney": {
+    "name": "Başlanğıc pul",
+    "options": {
+      "0": "$800",
+      "1": "$3000",
+      "2": "$8000",
+      "3": "$16000"
+    }
+  },
+  "mp_friendlyfire": {
+    "name": "Öz komandasına atəş (FF)",
+    "options": {
+      "0": "Bağlı",
+      "1": "Açıq"
+    }
+  },
+  "mp_autoteambalance": {
+    "name": "Komanda balansı",
+    "options": {
+      "0": "Avto",
+      "1": "Bağlı"
+    }
+  },
+  "mp_limitteams": {
+    "name": "Komandalar arası maks. fərq",
+    "options": {
+      "0": "2 oyunçu",
+      "1": "1 oyunçu",
+      "2": "3 oyunçu",
+      "3": "Limitsiz"
+    }
+  },
+  "mp_forcerespawn": {
+    "name": "Respawn",
+    "options": {
+      "0": "Bağlı",
+      "1": "1 s sonra",
+      "2": "3 s sonra",
+      "3": "5 s sonra"
+    }
+  },
+  "mp_respawn_immunitytime": {
+    "name": "Spawn qoruması",
+    "options": {
+      "0": "Bağlı",
+      "1": "2 s",
+      "2": "3 s",
+      "3": "5 s"
+    }
+  },
+  "mp_timelimit": {
+    "name": "Xəritə vaxt limiti",
+    "options": {
+      "0": "Yoxdur",
+      "1": "10 dəq",
+      "2": "20 dəq",
+      "3": "30 dəq",
+      "4": "45 dəq",
+      "5": "60 dəq"
+    }
+  },
+  "mp_maxrounds": {
+    "name": "Raund limiti",
+    "options": {
+      "0": "Yoxdur",
+      "1": "10",
+      "2": "16",
+      "3": "30"
+    }
+  },
+  "mp_buy_anywhere": {
+    "name": "Hər yerdə almaq",
+    "options": {
+      "0": "Bağlı",
+      "1": "Açıq"
+    }
+  },
+  "mp_round_infinite": {
+    "name": "Sonsuz raundlar",
+    "options": {
+      "0": "Bağlı",
+      "1": "Açıq"
+    }
+  },
+  "mp_falldamage": {
+    "name": "Yıxılma zərəri",
+    "options": {
+      "0": "Açıq",
+      "1": "Bağlı"
+    }
+  },
+  "mp_footsteps": {
+    "name": "Ayaq səsləri",
+    "options": {
+      "0": "Açıq",
+      "1": "Bağlı"
+    }
+  },
+  "mp_free_armor": {
+    "name": "Pulsuz zireh",
+    "options": {
+      "0": "Bağlı",
+      "1": "Kevlar",
+      "2": "Kevlar + dəbilqə"
+    }
+  },
+  "mp_auto_reload_weapons": {
+    "name": "Avto doldurma",
+    "options": {
+      "0": "Bağlı",
+      "1": "Açıq"
+    }
+  },
+  "mp_weapons_allow_map_placed": {
+    "name": "Xəritədəki silahlar",
+    "options": {
+      "0": "Saxla",
+      "1": "Götür"
+    }
+  },
+  "mp_scoreboard_showhealth": {
+    "name": "Cədvəldə can",
+    "options": {
+      "0": "Görünür",
+      "1": "Gizli"
+    }
+  },
+  "mp_scoreboard_showmoney": {
+    "name": "Cədvəldə pul",
+    "options": {
+      "0": "Görünür",
+      "1": "Gizli"
+    }
+  },
+  "gm_nobomb": {
+    "name": "Bomba qoymaq",
+    "options": {
+      "0": "İcazəli",
+      "1": "Bağlı"
+    }
+  },
+  "gg_block_objectives": {
+    "name": "Bomba və girovlar",
+    "options": {
+      "0": "Açıq",
+      "1": "Bağlı"
+    }
+  },
+  "mp_c4timer": {
+    "name": "C4 taymeri",
+    "options": {
+      "0": "25 s",
+      "1": "35 s",
+      "2": "45 s"
+    }
+  },
+  "gmdm_random_spawns": {
+    "name": "Spawn nöqtələri",
+    "options": {
+      "0": "Təsadüfi",
+      "1": "Komanda spawn-ları"
+    }
+  },
+  "gmdm_respawn_delay": {
+    "name": "Respawn gecikməsi",
+    "options": {
+      "0": "0,5 s",
+      "1": "1,5 s",
+      "2": "3 s",
+      "3": "5 s"
+    }
+  },
+  "gmdm_protect": {
+    "name": "Spawn qoruması",
+    "options": {
+      "0": "Bağlı",
+      "1": "2 s",
+      "2": "4 s"
+    }
+  },
+  "gmdm_guns": {
+    "name": "Silah menyusu",
+    "options": {
+      "0": "Hər şey",
+      "1": "Avtomatlar",
+      "2": "SMG və drobovik",
+      "3": "Snayperlər",
+      "4": "Yalnız tapança"
+    }
+  },
+  "gmdm_grenade": {
+    "name": "Pulsuz qumbara",
+    "options": {
+      "0": "Bəli",
+      "1": "Xeyr"
+    }
+  },
+  "gg_dm": {
+    "name": "Respawn",
+    "options": {
+      "0": "Dərhal",
+      "1": "Növbəti raund"
+    }
+  },
+  "gg_dm_spawn_random": {
+    "name": "Spawn nöqtələri",
+    "options": {
+      "0": "Təsadüfi",
+      "1": "Komanda spawn-ları"
+    }
+  },
+  "gg_dm_spawn_delay": {
+    "name": "Respawn gecikməsi",
+    "options": {
+      "0": "0,5 s",
+      "1": "1,5 s",
+      "2": "3 s",
+      "3": "5 s"
+    }
+  },
+  "gg_dm_sp_time": {
+    "name": "Spawn qoruması",
+    "options": {
+      "0": "Bağlı",
+      "1": "2 s",
+      "2": "4 s"
+    }
+  },
+  "gm_gg_order": {
+    "name": "Silah ardıcıllığı",
+    "options": {
+      "0": "Klassik",
+      "1": "Drobovik yox",
+      "2": "Qısa oyun",
+      "3": "Əvvəl ağır silahlar",
+      "4": "Tapança və snayper"
+    }
+  },
+  "gg_warmup_timer_setting": {
+    "name": "İsinmə",
+    "options": {
+      "0": "Bağlı",
+      "1": "30 s",
+      "2": "60 s"
+    }
+  },
+  "gg_ignore_bots": {
+    "name": "Botlar qalib gələ bilər",
+    "options": {
+      "0": "Bəli",
+      "1": "Xeyr"
+    }
+  },
+  "gg_kills_per_lvl": {
+    "name": "Hər silaha öldürmə",
+    "options": {
+      "0": "1",
+      "1": "2",
+      "2": "3",
+      "3": "5"
+    }
+  },
+  "gg_kills_botmod": {
+    "name": "Bot öldürmələri sayılır",
+    "options": {
+      "0": "Tam",
+      "1": "Yarım"
+    }
+  },
+  "gg_turbo": {
+    "name": "Yeni silah",
+    "options": {
+      "0": "Dərhal",
+      "1": "Növbəti spawn"
+    }
+  },
+  "gg_knife_pro": {
+    "name": "Bıçaq səviyyə oğurlayır",
+    "options": {
+      "0": "Bəli",
+      "1": "Xeyr"
+    }
+  },
+  "gg_nade_glock": {
+    "name": "Qumbara ilə tapança",
+    "options": {
+      "0": "Bəli",
+      "1": "Xeyr"
+    }
+  },
+  "zp_deathmatch": {
+    "name": "Respawn",
+    "options": {
+      "0": "Bağlı",
+      "1": "İnsan kimi",
+      "2": "Zombi kimi",
+      "3": "Təsadüfi",
+      "4": "Balanslı"
+    }
+  },
+  "zp_spawn_delay": {
+    "name": "Respawn gecikməsi",
+    "options": {
+      "0": "2 s",
+      "1": "5 s",
+      "2": "10 s"
+    }
+  },
+  "zp_zombie_health_scale": {
+    "name": "Zombi canı",
+    "options": {
+      "0": "Yarı",
+      "1": "Normal",
+      "2": "1,5x",
+      "3": "İki qat"
+    }
+  },
+  "zp_zombie_speed_scale": {
+    "name": "Zombi sürəti",
+    "options": {
+      "0": "Yavaş",
+      "1": "Normal",
+      "2": "Sürətli",
+      "3": "Çox sürətli"
+    }
+  },
+  "zp_zombie_first_hp": {
+    "name": "İlk zombinin canı",
+    "options": {
+      "0": "Normal",
+      "1": "İki qat",
+      "2": "Üç qat"
+    }
+  },
+  "zp_human_speed": {
+    "name": "İnsan sürəti",
+    "options": {
+      "0": "Silaha görə",
+      "1": "Normal",
+      "2": "Sürətli"
+    }
+  },
+  "zp_nvg_give": {
+    "name": "Gecə görmə cihazı",
+    "options": {
+      "0": "Avtomatik açıq",
+      "1": "İnventarda",
+      "2": "Yoxdur"
+    }
+  },
+  "zp_human_health": {
+    "name": "İnsan canı",
+    "options": {
+      "0": "100",
+      "1": "200",
+      "2": "500"
+    }
+  },
+  "gm_zp_specials": {
+    "name": "Xüsusi raundlar",
+    "options": {
+      "0": "Tez-tez",
+      "1": "Bəzən",
+      "2": "Nadir hallarda"
+    }
+  },
+  "zp_nem_enabled": {
+    "name": "Nemesis raundları",
+    "options": {
+      "0": "Açıq",
+      "1": "Bağlı"
+    }
+  },
+  "zp_surv_enabled": {
+    "name": "Survivor raundları",
+    "options": {
+      "0": "Açıq",
+      "1": "Bağlı"
+    }
+  },
+  "gm_weapons": {
+    "name": "Silahlar",
+    "options": {
+      "0": "Hamısı",
+      "1": "Bıçaqlar",
+      "2": "Tapançalar",
+      "3": "Deagle",
+      "4": "AWP",
+      "5": "Scout",
+      "6": "Qumbaralar"
+    }
+  },
+  "sv_gravity": {
+    "name": "Qravitasiya",
+    "options": {
+      "0": "Normal",
+      "1": "Aşağı",
+      "2": "Daha aşağı",
+      "3": "Scoutz & Knivez"
+    }
+  },
+  "sv_airaccelerate": {
+    "name": "Havada idarə",
+    "options": {
+      "0": "Normal",
+      "1": "Surf / bhop"
+    }
+  },
+  "gm_infammo": {
+    "name": "Sonsuz patron",
+    "options": {
+      "0": "Bağlı",
+      "1": "Açıq"
+    }
+  },
+  "gm_hsonly": {
+    "name": "Yalnız headshot",
+    "options": {
+      "0": "Bağlı",
+      "1": "Açıq"
+    }
+  },
+  "zp_lighting": {
+    "name": "Zombi qaranlığı",
+    "options": {
+      "0": "Zil qaranlıq",
+      "1": "Çox qaranlıq",
+      "2": "Qaranlıq",
+      "3": "Tutqun",
+      "4": "Normal işıq"
+    }
+  },
+  "gm_autobhop": {
+    "name": "Avto bunnyhop",
+    "options": {
+      "0": "Bağlı",
+      "1": "Açıq"
+    }
+  },
+  "gm_tracers": {
+    "name": "Güllə izləri",
+    "options": {
+      "0": "Bağlı",
+      "1": "İzlər",
+      "2": "Lazerlər"
+    }
+  },
+  "gm_dmgnumbers": {
+    "name": "Zərər rəqəmləri",
+    "options": {
+      "0": "Bağlı",
+      "1": "Açıq"
+    }
+  },
+  "mp_infinite_grenades": {
+    "name": "Sonsuz qumbaralar",
+    "options": {
+      "0": "Bağlı",
+      "1": "Açıq"
+    }
+  },
+  "gm_impacts": {
+    "name": "Güllə dəymələrini göstər",
+    "options": {
+      "0": "Bağlı",
+      "1": "Açıq"
+    }
+  },
+  "gm_nadetrail": {
+    "name": "Qumbara izləri",
+    "options": {
+      "0": "Bağlı",
+      "1": "Açıq"
+    }
+  },
+  "gm_autorespawn": {
+    "name": "Məni dərhal respawn et",
+    "options": {
+      "0": "Bağlı",
+      "1": "Açıq"
+    }
+  },
+  "gm_infmoney": {
+    "name": "Sonsuz pul",
+    "options": {
+      "0": "Bağlı",
+      "1": "Açıq"
+    }
+  }
+}

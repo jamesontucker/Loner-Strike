@@ -1,0 +1,140 @@
+{
+  "post": {
+    "couldntReachTheApp": "Hindi makakonekta sa app."
+  },
+  "webStatus": {
+    "theServiceMovedToPort": "Lumipat ang service sa port {{port}}. Sa Cloudflare, ituro ang hostname sa http://localhost:{{port}}.",
+    "theServiceIsUpdated": "Na-update na ang service",
+    "theServiceIsSetUp": "Naka-set up na ang service. Baka abutin ng isang minuto ang HTTPS certificate.",
+    "theServiceIsSetUp2": "Naka-set up na ang service",
+    "updatingTheServiceOn": "Ina-update ang service sa {{name}}…",
+    "settingUpTheServiceOn": "Sine-set up ang service sa {{name}}…",
+    "turnOffTheServiceFast": "I-off ang service? Titigil din ang fast download, ang mga mensahe sa Discord at ang Shared control para sa mga helper.",
+    "turnItOff": "I-off",
+    "theServiceIsOffYour": "Naka-off ang service. Hindi pa naka-save ang iba mong binago.",
+    "theServiceIsOff": "Naka-off ang service",
+    "turningOffTheServiceOn": "Ino-off ang service sa {{name}}…",
+    "settingUp": "Sine-set up",
+    "turningOff": "Ino-off",
+    "notAnswering": "Hindi sumasagot",
+    "aSmallServiceOnThe": "Isang maliit na service sa server. Mag-isa, nagpo-post ito sa Discord kung sino ang naglalaro. Kapag may address sa domain na pagmamay-ari mo, nagbibigay din ito sa mga player ng fast download, pinapagamit sa mga helper ang Shared control habang naka-off ang computer mo, at sinasabi sa website mo ang pangalan, map at mga player ng server.",
+    "cantReachTheAppShowing": "Hindi makakonekta sa app. Ipinapakita ang huli nitong report.",
+    "service": "Service",
+    "itsOffFillInThe": "Naka-off ito. Punan ang settings at pindutin ang “I-install”.",
+    "runningOnTheServerIt": "Tumatakbo sa server. Ito ang nagpapadala ng mga mensahe sa Discord. Magdagdag ng address para sa fast download, Shared control para sa mga helper at sa website mo.",
+    "game": "Game",
+    "thePageWorksTheGame": "Gumagana ang page. Hindi ito sinasagot ng game server ngayon, kaya offline ito sa site mo.",
+    "statusPageAddress": "Address ng status page",
+    "visitCounterAddress": "Address ng visit counter",
+    "fastDownloads": "Fast download",
+    "pasteTheStatusPageAddress": "I-paste ang address ng status page kung saan ito hinihingi ng site mo.",
+    "checkedFromThisComputerEvery": "Chine-check mula sa computer na ito bawat 15 segundo.",
+    "turnOff": "I-off",
+    "settings": "Settings",
+    "discord": "Discord",
+    "keepsAMessageInA": "Pinapanatiling updated ang isang mensahe sa channel kung sino ang naglalaro, at nagpo-post kapag may dumating para maglaro, hanggang isang beses bawat oras. Gumagana kahit walang address. {{hookHowto}}",
+    "setAPublicAddressFor": "Mag-set muna ng public address para sa server, sa <TabLink>Sino ang pwedeng sumali</TabLink>, para masabi ng mga mensahe kung paano sumali.",
+    "liveStatusMessage": "Live status message",
+    "theChannelForTheLive": "ang channel para sa live message",
+    "whenPeopleComeOn": "Kapag may dumating",
+    "theChannelPeopleChatIn": "ang channel kung saan nagcha-chat ang mga tao",
+    "address": "Address",
+    "aNameOnADomain": "Pangalan sa domain na pagmamay-ari mo, hiwalay sa kinokonektahan ng mga player. Iwanang blangko kung mga mensahe sa Discord lang ang gusto mo.",
+    "neededForFastDownloadsShared": "Kailangan para sa fast download, Shared control para sa mga helper at sa website mo. Hindi kailangan para sa Discord.",
+    "howItsReached": "Paano ito naaabot",
+    "itsOwnHttpsCaddy": "Sariling HTTPS (Caddy)",
+    "cloudflareTunnel": "Cloudflare Tunnel",
+    "cloudflareCarriesTheAddressTo": "Dinadala ng Cloudflare ang address papunta sa server sa pamamagitan ng tunnel, kaya walang port na binubuksan.",
+    "theServerAnswersOnIts": "Sumasagot ang server nang mag-isa, may libreng HTTPS certificate. Binubuksan ang TCP port 80 at 443.",
+    "theAppOpensTcp80": "Binubuksan ng app ang TCP 80 at 443 sa machine. Kung may sariling firewall ang provider mo (halimbawa, ang Cloud Firewall ng Hetzner), payagan din doon ang TCP 80 at 443. Kusang kukunin ng Caddy ang certificate kapag nakaturo na sa server ang pangalan.",
+    "usingTheCloudflareTunnelAlready": "Ginagamit ang Cloudflare Tunnel na nasa machine na ito.",
+    "inCloudflareTheTunnelsPublic": "Sa Cloudflare, dapat nakaturo sa <code>{{service}}</code> ang public hostname na {{domain}} ng tunnel.",
+    "theresACloudflareTunnelOn": "May Cloudflare Tunnel sa machine na ito, pero hindi ito tumatakbo. Simulan ulit ito sa SSH gamit ang sudo systemctl start cloudflared, o mag-paste ng token sa ibaba para gumawa ng bago.",
+    "inCloudflareOpenZeroTrust": "Sa Cloudflare, buksan ang Zero Trust, tapos Networks, tapos Tunnels, at gumawa ng tunnel na type Cloudflared.",
+    "addAPublicHostnameWith": "Magdagdag ng public hostname: {{domain}}, na may service na <code>{{service}}</code>.",
+    "onTheInstallConnectorPage": "Sa Install connector page, kopyahin ang token (ang mahabang text pagkatapos ng cloudflared service install) at i-paste dito.",
+    "tunnelToken": "Tunnel token",
+    "keptOnThisComputerAnd": "Nakatabi sa computer na ito at sa server, nababasa lang ng mga administrator nila. Hindi na ito ipapakita ulit pagka-save.",
+    "saved": "Na-save",
+    "pasteTheToken": "I-paste ang token",
+    "playersGetMissingMapsSounds": "Nakukuha ng mga player dito ang kulang na map, sound at model sa loob ng ilang segundo, sa halip na mabagal mula sa game. Ise-set nito ang download address ng server para sa iyo",
+    "playersGetMissingMapsSounds2": "Nakukuha ng mga player ang kulang na map, sound at model sa loob ng ilang segundo, sa halip na mabagal mula sa game. Maglagay muna ng address sa itaas",
+    "sitesThatMayShowIt": "Mga site na pwedeng magpakita nito (opsyonal)",
+    "yourSitesAddressBrowsersOnly": "Address ng site mo. Ang mga site lang na ito ang pinapayagan ng browser na magbasa ng live status ng server. Isa bawat linya.",
+    "enterAnAddressAboveFirst": "Maglagay muna ng address sa itaas",
+    "sitesThatMayShowIt2": "Mga site na pwedeng magpakita nito",
+    "onlyForShowingTheServers": "Para lang sa pagpapakita ng pangalan, map at mga player ng server sa sarili mong site. Iwanang blangko kung wala ka nito.",
+    "visitCounterCountsEachVisit": "Visit counter<span>Binibilang ang bawat bisita sa site mo. Walang itinatabing address at walang cookie. Kailangan ng site sa itaas</span>",
+    "visitCounter": "Visit counter",
+    "savedTokensAndLinksShow": "Lumalabas ang mga naka-save na token at link sa computer kung saan tumatakbo ang Loner-Strike. Dito, mapapalitan mo sila.",
+    "saveAndUpdate": "I-save at i-update",
+    "install": "I-install",
+    "updatingTheService": "Ina-update ang service…",
+    "settingUpTheService": "Sine-set up ang service…",
+    "unsavedChanges": "May hindi pa naka-save",
+    "settingUpInstalls": "Baka abutin ng isa o dalawang minuto ang setup sa unang beses, habang ini-install nito ang {{name}}.",
+    "playingOn": "{{name}}, {{players}} sa {{max_players}} ang naglalaro sa {{map}}",
+    "playingOnBots_one": "{{name}}, {{players}} sa {{max_players}} ang naglalaro sa {{map}} ({{count}} bot)",
+    "playingOnBots_other": "{{name}}, {{players}} sa {{max_players}} ang naglalaro sa {{map}} ({{count}} bot)",
+    "yourAddress": "address mo",
+    "running": "Tumatakbo",
+    "off": "Off",
+    "turningOffBusy": "Ino-off…",
+    "settingUpInstallsService": "Baka abutin ng isa o dalawang minuto ang setup sa unang beses, habang ini-install nito ang service.",
+    "dnsRecordAt": "Magdagdag ng DNS record para sa {{domain}}: type A, nakaturo sa {{ip}}. Sa Cloudflare, gamitin ang gray cloud (DNS only), o ang orange cloud na naka-Full ang SSL/TLS mode.",
+    "dnsRecordAtServer": "Magdagdag ng DNS record para sa {{domain}}: type A, nakaturo sa IP address ng server. Sa Cloudflare, gamitin ang gray cloud (DNS only), o ang orange cloud na naka-Full ang SSL/TLS mode.",
+    "pasteStatusAndCounter": "I-paste ang address ng status page kung saan ito hinihingi ng site mo. Ilagay ang address ng counter kung saan ito humihingi ng visit counter."
+  },
+  "hookField": {
+    "removedWhenYouSave": "Aalisin kapag nag-save ka",
+    "saved": "Na-save",
+    "webhookUrlFor": "Webhook URL para sa {{what}}",
+    "keep": "Panatilihin",
+    "remove": "Alisin"
+  },
+  "secretInput": {
+    "hide": "Itago",
+    "show": "Ipakita"
+  },
+  "portNote": {
+    "portInUse": "Gamit na ang port {{usualPort}} sa machine na ito, kaya port {{port}} ang gamit ng server na ito. Gamitin ang <code>http://localhost:{{port}}</code> sa Cloudflare."
+  },
+  "pagesPreviews": {
+    "addCloudflarePagesPreviews": "Magdagdag ng Cloudflare Pages preview",
+    "pagesProjectName": "Pangalan ng Pages project",
+    "add": "Idagdag",
+    "cancel": "Kanselahin"
+  },
+  "health": {
+    "sharedControl": "Shared control",
+    "fastDownloads": "Fast download",
+    "discordLiveMessage": "Live message sa Discord",
+    "discordPosts": "Mga post sa Discord",
+    "checkingTheRestFromOutside": "Tinitingnan ang iba mula sa labas…",
+    "working": "Gumagana",
+    "notWorking": "Hindi gumagana: {{why}}",
+    "checkAgain": "I-check ulit",
+    "checking": "Tinitingnan…"
+  },
+  "copyRow": {
+    "copied": "Nakopya",
+    "couldntCopySelectTheText": "Hindi makopya. Piliin na lang ang text.",
+    "copy": "Kopyahin"
+  },
+  "hookHelp": {
+    "keptOnThisComputerAnd": "Nakatabi sa computer na ito at sa server, nababasa lang ng mga administrator nila. Hindi na ipapakita ulit pagka-save."
+  },
+  "title": {
+    "websiteDownloadsDiscord": "Website, downloads at Discord"
+  },
+  "secretShow": {
+    "token": "Ipakita ang tunnel token",
+    "live": "Ipakita ang live status message",
+    "busy": "Ipakita ang “Kapag may dumating”"
+  },
+  "secretHide": {
+    "token": "Itago ang tunnel token",
+    "live": "Itago ang live status message",
+    "busy": "Itago ang “Kapag may dumating”"
+  }
+}

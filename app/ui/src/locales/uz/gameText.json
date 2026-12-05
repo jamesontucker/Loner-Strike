@@ -1,0 +1,126 @@
+{
+  "modes": {
+    "classic": "Bombani zararsizlantirish va garovdagilarni qutqarish",
+    "csdm": "Jamoaviy, darhol respawn, qurolni o‘zingiz tanlaysiz",
+    "csdm_ffa": "Hamma hammaga qarshi, darhol respawn",
+    "gungame": "O‘ldirib, qurollar bo‘yicha level oshiring",
+    "gungame_team": "Jamoaning leveli umumiy",
+    "gungame_solo": "Ikki jamoa, har kim o‘zi level oshiradi",
+    "zombie": "Infeksiyadan omon qoling",
+    "match": "Klanvarlar: /ready, pichoq raundi, MR15, taym almashuvi",
+    "knife": "Faqat pichoq",
+    "pistols": "Asosiy qurollarsiz",
+    "deagle": "Har spawnda bepul deagle",
+    "awp": "Har spawnda bepul AWP",
+    "scoutz": "Scout, past gravitatsiya, havoda boshqaruv",
+    "grenadewar": "Faqat HE granata: har otishdan keyin yangisi",
+    "surf": "Havoda boshqaruv, bepul qurollar, uzun raundlar",
+    "war3": "Irqlar, skillar, buyumlar va ultimatelar; XP saqlanadi",
+    "hns": "T’lar berkinadi, CT’lar pichoq bilan qidiradi",
+    "paintball": "Bir tegsa chiqasiz, sizni o‘ldirgan chiqqanda qaytasiz",
+    "kreedz": "Yakka tirmashish: taymer, chekpointlar, top 15",
+    "deathrun": "Bitta odam tuzoqlarni ishga tushiradi, qolganlar trassadan yuguradi",
+    "jailbreak": "Mahbuslar va soqchilar: boshliq buyruqlari, isyonchilar, so‘nggi istaklar",
+    "fun": "Fan kartalar: kartaning o‘z tugmalari, teleportlari, arenalari va qurollari",
+    "basebuilder": "Baza quring, zombilardan omon qoling",
+    "soccerjam": "Pichoqli futbol: to‘pni raqib darvozasiga tepib kiriting",
+    "zp5": "Sniper, Assassin, Nemesis, Survivor va boshqalar",
+    "ze": "Odamlar qochishga yuguradi, zombilar ularni ovlaydi",
+    "race": "Kart va poyga kartalari: marragacha yoki aylanalar, marra tartibi HUD’da",
+    "shero": "Level oshiring va superqahramonlarni tanlang; XP saqlanadi",
+    "laststand": "Bazani maxluqlar to‘lqinlaridan himoya qiling",
+    "br": "Lut yig‘ing, torayayotgan zonadan omon qoling, oxirgi bo‘lib qoling",
+    "br_duo": "Juftlikda Battle Royale: yiqilsangiz, sherigingiz turg‘izadi",
+    "br_squads": "To‘rt kishilik otryadlarda Battle Royale: lobbida jamoa tuzing"
+  },
+  "modeNames": {
+    "classic": "Klassika",
+    "csdm": "Deathmatch",
+    "csdm_ffa": "Hamma hammaga qarshi",
+    "gungame": "Gun Game",
+    "gungame_team": "Gun Game (jamoaviy)",
+    "gungame_solo": "Gun Game (yakka)",
+    "zombie": "Zombie Plague",
+    "match": "Match (5v5)",
+    "knife": "Pichoq arenasi",
+    "pistols": "Faqat to‘pponcha",
+    "deagle": "Faqat Deagle",
+    "awp": "Faqat AWP",
+    "scoutz": "Scoutz & Knivez",
+    "grenadewar": "Granata urushi",
+    "surf": "Surf",
+    "war3": "Warcraft 3",
+    "hns": "Berkinmachoq",
+    "paintball": "Paintball",
+    "kreedz": "Kreedz (tirmashish)",
+    "deathrun": "Deathrun",
+    "jailbreak": "Jailbreak",
+    "fun": "Fan",
+    "basebuilder": "Base Builder",
+    "soccerjam": "SoccerJam",
+    "zp5": "Zombie Plague Advanced",
+    "ze": "Zombie Escape",
+    "race": "Poyga",
+    "shero": "SuperHero",
+    "laststand": "So‘nggi marra",
+    "br": "Battle Royale",
+    "br_duo": "Battle Royale: Juftliklar",
+    "br_squads": "Battle Royale: Otryadlar"
+  },
+  "addons": {
+    "hook": {
+      "name": "Ilmoq (hook)",
+      "desc": "Biror tugmaga +hook buyrug‘ini bog‘lang"
+    },
+    "quakesounds": {
+      "name": "Quake ovozlari",
+      "desc": "First blood, multi kill..."
+    },
+    "gore": {
+      "name": "Ultimate gore",
+      "desc": "Qon, go‘sht parchalari va sachrashlar"
+    },
+    "dice": {
+      "name": "Zar tashlash",
+      "desc": "Tasodifiy bonus yoki la’nat uchun /rtd yozing"
+    },
+    "parachute": {
+      "name": "Parashyut",
+      "desc": "Tushayotganda sakrashni bosib turing"
+    },
+    "roundmusic": {
+      "name": "Raund oxiri musiqasi",
+      "desc": "G‘alaba musiqasi, mp3 fayllarni sound/roundsound jildiga tashlang"
+    }
+  },
+  "presets": {
+    "competitive": {
+      "name": "Raqobatli 5v5",
+      "desc": "Ekspert botlar, boshida $800, qisqa raundlar"
+    },
+    "arcade": {
+      "name": "Arkada xaosi",
+      "desc": "Deathmatch, lazerlar, zarar raqamlari, bhop"
+    },
+    "sniperduel": {
+      "name": "Snayper dueli",
+      "desc": "AWP, faqat headshot, uchta ekspert bot"
+    },
+    "moonknife": {
+      "name": "Oydagi pichoq jangi",
+      "desc": "Pichoqlar, scoutzknivez gravitatsiyasi, bhop"
+    },
+    "zombienight": {
+      "name": "Zombi kechasi",
+      "desc": "Qorong‘ida Zombie Plague, to‘la server"
+    },
+    "surf": {
+      "name": "Surf seansi",
+      "desc": "surf_ski_2, havoda boshqaruv va bepul qurollar"
+    },
+    "practice": {
+      "name": "Bemalol mashq",
+      "desc": "Oson botlar, $16000, cheksiz o‘q"
+    }
+  }
+}

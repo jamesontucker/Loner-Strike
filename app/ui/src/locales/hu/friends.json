@@ -1,0 +1,196 @@
+{
+  "method": {
+    "lan": {
+      "name": "Ez a hálózat",
+      "blurb": "Haverok ugyanabban a szobában vagy ugyanazon a wifin",
+      "tag": "LAN-parti"
+    },
+    "direct": {
+      "name": "Közvetlen",
+      "blurb": "A routered maga nyitja meg a portot. A legjobb ping, semmit nem kell telepíteni",
+      "tag": "UPnP"
+    },
+    "playit": {
+      "blurb": "Ingyenes továbbító. A haveroknak semmit nem kell telepíteniük"
+    },
+    "tailscale": {
+      "blurb": "Privát hálózat, amihez mindenki csatlakozik"
+    },
+    "zerotier": {
+      "blurb": "Virtuális LAN, amihez mindenki csatlakozik"
+    },
+    "radmin": {
+      "blurb": "Virtuális LAN gamereknek",
+      "tag": "Csak Windows"
+    },
+    "hamachi": {
+      "blurb": "Egy régebbi virtuális LAN. 5 főig ingyenes"
+    }
+  },
+  "busy": {
+    "connect": "Csatlakozás a playit.gg-hez…",
+    "disconnect": "Lecsatlakozás a playit.gg-ről…",
+    "cancel": "Megszakítás…",
+    "start": "Megosztás indítása…",
+    "stop": "Megosztás leállítása…",
+    "server": "A szervered mentése…",
+    "method": "A csatlakozási mód váltása…",
+    "other": "Feldolgozás…"
+  },
+  "vlanInfo": {
+    "zerotier": "A ZeroTier az interneten át egy privát hálózatba köti a gépeiteket, így a játékod úgy jelenik meg a haverok LAN fülén, mintha egy szobában lennétek. Mindenki telepíti, és csatlakozik a hálózatodhoz.",
+    "radmin": "A Radmin VPN ingyenes virtuális LAN Windowsra, régi játékokhoz népszerű. Mindenki telepíti, és csatlakozik a hálózatodhoz, aztán a játékod megjelenik a LAN fülükön.",
+    "hamachi": "A Hamachi egy régebbi virtuális LAN, amit sokan még mindig használnak játékhoz. Mindenki az azonosítójával és jelszavával csatlakozik a hálózatodhoz; az ingyenes hálózatokba 5 ember fér."
+  },
+  "invite": {
+    "join": "Gyere be a játékomba ({{game}}).",
+    "joinNamed": "Gyere be a játékomba ({{game}}): „{{name}}”.",
+    "lanTab": "A játékban nyisd meg a Find Servers ablakot, aztán a LAN fület, és csatlakozz. Vagy nyisd meg a konzolt (~), és írd be:",
+    "browser": "Illeszd be ezt a böngésződ címsorába, és a Steam megnyitja a játékot, és csatlakozik:",
+    "console": "Vagy a játékban nyisd meg a konzolt (~), és írd be:",
+    "password": "Jelszó: {{pw}}",
+    "firstTime": "Az első csatlakozáskor letölti a pályáimat, ez eltarthat egy percig."
+  },
+  "copied": "Kimásolva",
+  "copyFailed": "Nem sikerült kimásolni. Jelöld ki a szöveget, és másold ki magad.",
+  "noAddress": "Nem található ennek a gépnek a hálózati címe.",
+  "which": {
+    "title": "A játékod vagy egy dedikált szerver",
+    "yours": "A haverok ahhoz a játékhoz csatlakoznak, amivel te játszol: a játékod a szerver. Ha kilépsz, játékot váltasz, vagy összeomlik a játékod, mindenki kiesik.",
+    "dedicated": "Nagyobb társasághoz vagy egy egész estéhez futtass dedikált szervert: magától megy tovább, ezen a gépen vagy egy bérelt gépen, miközben te is úgy játszol, mint bárki más.",
+    "make": "Dedikált szerver létrehozása",
+    "which": "Melyiket használjam?"
+  },
+  "changeFailed": "Nem sikerült módosítani a megosztást. Próbáld újra.",
+  "unreachable": "Nem sikerült elérni az appot.",
+  "opening": "A routered megkérése a port megnyitására…",
+  "closing": "A port lezárása a routereden…",
+  "titleServer": "Ki csatlakozhat",
+  "title": "Haverokkal",
+  "notInVersion": "A megosztás még nincs benne az app ezen verziójában.",
+  "loadFailed": "Nem sikerült betölteni, hogyan csatlakoznak a haverok.",
+  "vlan": {
+    "intro": "Előbb indítsd el a(z) {{app}} programot, és csatlakozz a hálózatomhoz ({{site}}).",
+    "install": "{{app}} telepítése",
+    "running": "Fut.",
+    "download": "<link>Töltsd le: {{app}}</link> (ingyenes), erre a gépre és minden haverod gépére.",
+    "make": "Hozz létre egy hálózatot, és oszd meg",
+    "start": "Indítsd el a játékodat",
+    "seeLan": "Ugyanazon a(z) {{app}} hálózaton a haverok a <b>Find Servers</b> ablak <b>LAN</b> fülén látják a szerveredet, vagy használhatják a lenti címet.",
+    "zerotierHint": "Hozz létre egy ingyenes hálózatot a my.zerotier.com oldalon, csatlakozz hozzá a ZeroTier appból a Network ID-val, és küldd el a haveroknak az azonosítót. Hagyd jóvá őket a hálózat taglistájában, amikor csatlakoznak.",
+    "radminMac": "A Radmin VPN csak Windowson fut, így Macről nem fog működni.",
+    "radminHint": "A Radmin VPN-ben válaszd a Network menü Create network pontját, adj neki nevet és jelszót, és küldd el mindkettőt a haveroknak, hogy csatlakozhassanak.",
+    "hamachiFree": "Az ingyenes csomag hálózatonként 5 embert enged.",
+    "hamachiHint": "A Hamachiban hozz létre egy új hálózatot azonosítóval és jelszóval, és küldd el mindkettőt a haveroknak, hogy csatlakozhassanak."
+  },
+  "lan": {
+    "same": "Mindenki legyen ugyanazon a hálózaton",
+    "sameNote": "Ugyanaz a wifi, vagy ugyanabba a routerbe dugva.",
+    "startServer": "Indítsd el a szervert",
+    "startGame": "Indítsd el a játékodat",
+    "mac": "Amikor egy haver először csatlakozik, a Mac megkérdezheti, engedélyezi-e a bejövő kapcsolatokat a játéknak (CrossOver): kattints az „Engedélyezés” gombra.",
+    "windows": "Első alkalommal a Windows megkérdezheti, átengedje-e a játékot a tűzfalon: engedélyezd magánhálózatokon. Ha a haverok így sem látják, lehet, hogy a Windows nyilvánosnak hiszi ezt a wifit: a Gépházban, a „Hálózat és internet” részben nyisd meg a wifidet, és válaszd a „Magánhálózat” lehetőséget.",
+    "join": "A haverok a LAN fülről csatlakoznak",
+    "joinNote": "A Counter-Strike-ban nyisd meg a <b>Find Servers</b> ablakot és a <b>LAN</b> fület, és ott a szervered.",
+    "joinNoteNamed": "A Counter-Strike-ban nyisd meg a <b>Find Servers</b> ablakot és a <b>LAN</b> fület, és ott a szervered „{{name}}” néven."
+  },
+  "direct": {
+    "open": "Nyisd meg a portot a routereden",
+    "openInfo": "A haverok közvetlenül a gépedhez csatlakoznak, így a ping a lehető legalacsonyabb. Ehhez be kell kapcsolni a UPnP-t a routereden, és nem működik, ha az internetszolgáltatód egy címet oszt meg több ügyfél között.",
+    "note": "A Loner-Strike megkéri a routeredet, hogy a játékforgalmat erre a gépre küldje (UPnP), és újra lezárja, amikor leállítod vagy kilépsz.",
+    "elsewhereServer": "A „Közvetlen” most a(z) {{port}} portra van nyitva. Ha itt indítod, erre a szerverre kerül át.",
+    "elsewhereGame": "A „Közvetlen” most a(z) {{port}} portra van nyitva. Ha itt indítod, erre a játékra kerül át.",
+    "stop": "Leállítás",
+    "stopping": "Leállítás…",
+    "start": "Indítás",
+    "asking": "A router megkérdezése…",
+    "shared": "Az internetkapcsolatod más ügyfelekkel osztozik a címén (mobilnetnél és néhány optikai szolgáltatónál gyakori), így a haverok nem érnek el közvetlenül. Használd inkább a playit.gg-t.",
+    "send": "Küldd el a haveroknak a címedet",
+    "sendNoteWho": "Ez az otthoni internetcímed, úgyhogy csak haverokkal oszd meg. Állíts be csatlakozási jelszót a „Ki csatlakozhat” részben.",
+    "sendNoteServer": "Ez az otthoni internetcímed, úgyhogy csak haverokkal oszd meg. Állíts be csatlakozási jelszót a „Szervered” részben."
+  },
+  "playit": {
+    "account": "Hozz létre egy ingyenes playit.gg fiókot",
+    "accountInfo": "A playit.gg a saját szerverein vezeti át a játékforgalmat, így a routeredhez nem kell nyúlnod, és a haveroknak semmit nem kell telepíteniük. A ping kicsit magasabb, mint a „Közvetlen” esetén, attól függően, milyen messze van a továbbító.",
+    "done": "Kész.",
+    "signUp": "<link>Regisztrálj a playit.gg-n</link>, aztán erősítsd meg az e-mailt, amit küldenek. Az ingyenes csomag elég.",
+    "connect": "Kapcsold ezt a gépet a fiókodhoz",
+    "disconnect": "Lecsatlakozás",
+    "disconnecting": "Lecsatlakozás…",
+    "disconnectAsk": "Lecsatlakozol a playit.gg-ről? Újra jóvá kell hagynod.",
+    "retry": "Újra",
+    "connecting": "Csatlakozás…",
+    "approve": "Nyisd meg a playit.gg-t, és hagyd jóvá ezt a gépet",
+    "comeBack": ", aztán gyere vissza.",
+    "waitingApprove": "Várakozás a jóváhagyásodra…",
+    "waitingPage": "Várakozás az oldal megnyílására…",
+    "cancel": "Mégse",
+    "canceling": "Megszakítás…",
+    "connectBtn": "Csatlakozás a playit.gg-hez",
+    "share": "Oszd meg a játékot",
+    "onlyOpen": "A megosztás csak akkor fut, amikor a Loner-Strike nyitva van.",
+    "onceConnected": "Akkor érhető el, ha ez a gép csatlakozott.",
+    "elsewhereServer": "A playit.gg most a játékodat vagy egy másik szervert oszt meg. Ha itt indítod, áthelyezi.",
+    "elsewhereGame": "A playit.gg most egy szervert oszt meg. Ha itt indítod, áthelyezi.",
+    "stopSharing": "Megosztás leállítása",
+    "stopping": "Leállítás…",
+    "startSharing": "Megosztás indítása",
+    "starting": "Indítás…"
+  },
+  "tailscale": {
+    "intro": "Előbb indítsd el a Tailscale-t, és jelentkezz be a hálózatba, amit megosztottam veled (tailscale.com/download).",
+    "install": "Telepítsd a Tailscale-t erre a gépre",
+    "installInfo": "A Tailscale privát hálózat az eszközeidnek és a meghívott haveroknak. Csak a rajta lévők érik el a játékodat; minden haver szintén telepíti a Tailscale-t.",
+    "installed": "Telepítve.",
+    "download": "Töltsd le a Tailscale-t (ingyenes), és jelentkezz be.",
+    "turnOn": "Kapcsold be",
+    "connectedAs": "Csatlakozva, név: {{name}}.",
+    "openApp": "Nyisd meg a Tailscale appot, és csatlakozz.",
+    "openAppMac": "Nyisd meg a Tailscale appot a menüsorból, és csatlakozz.",
+    "openAppWindows": "Nyisd meg a Tailscale appot a tálcáról, és csatlakozz.",
+    "after": "Telepítés után.",
+    "letIn": "Engedd be a haverodat",
+    "letInNote": "A haverod is telepíti a Tailscale-t. Aztán oszd meg vele ezt a gépet, vagy hívd meg a hálózatodba a <link>Tailscale admin konzolban</link>."
+  },
+  "server": {
+    "pwRule": "A jelszóban betűk, számok, - és _ lehetnek.",
+    "savedFor": "Mentve ehhez: {{name}}",
+    "savedServer": "Mentve. A szerver indulásakor lép életbe.",
+    "savedApplied": "Mentve, és alkalmazva a játékra",
+    "savedGame": "Mentve. A játék indításakor lép életbe.",
+    "title": "Szervered",
+    "name": "Szervernév",
+    "nameInfo": "A szerverböngészőben és az eredménytáblán látszik.",
+    "namePlaceholder": "Pl. Péntek esti fragek",
+    "pw": "Csatlakozási jelszó",
+    "pwInfo": "Mindenkinek kell, aki csatlakozik, akárhogy csatlakozik. A meghívó üzenet tartalmazza.",
+    "pwPlaceholder": "Nincs jelszó",
+    "makeOne": "Generálás",
+    "pwNote": "Betűk, számok, - és _. Hagyd üresen, hogy bárki bejöhessen, akinél megvan a cím.",
+    "save": "Mentés",
+    "saving": "Mentés…"
+  },
+  "vps": {
+    "note": "A(z) {{name}} itt fut: {{host}}, így a haverok közvetlenül hozzá csatlakoznak. Steames Counter-Strike kell nekik.",
+    "canJoin": "A haverok már csatlakozhatnak",
+    "startServer": "Indítsd el a szervert, és a haverok csatlakozhatnak",
+    "copyAddress": "Cím másolása",
+    "firewall": "Ha a haverok nem tudnak csatlakozni, ellenőrizd, hogy a(z) {{port}} UDP-port nyitva van-e a szolgáltatód tűzfalán (security list, security group vagy firewall group). A telepítő a gépen megnyitotta, de a szolgáltatónál nem."
+  },
+  "sendThis": "Küldd el ezt a haveroknak",
+  "copyMessage": "Üzenet másolása",
+  "note": "Steames Counter-Strike kell nekik. Válaszd ki, hogyan csatlakoznak.",
+  "noteServer": "A haverok ide csatlakoznak: {{name}}. Steames Counter-Strike kell nekik. Válaszd ki, hogyan csatlakoznak.",
+  "lanOnly": "Ez a szerver csak a hálózatodon lévőket engedi be. Ehhez a „Ki csatlakozhat” részben válaszd a „Bárki a címmel” vagy a „Listázva a Steamen” lehetőséget, aztán ments.",
+  "how": "Hogyan csatlakoznak a haverok",
+  "cantGetIn": "A haverok nem tudnak bejönni? <link>Mit ellenőrizz</link>.",
+  "startGame": "Indítsd el a játékot, és a haverok csatlakozhatnak",
+  "fullServer": "A szerver tele van, így nincs hely a haveroknak. Adj hozzá játékoshelyeket az <tab>Áttekintés</tab> fülön.",
+  "fullGame": "A játékod tele van, így nincs hely a haveroknak.",
+  "fullBots": "A szerver tele van botokkal, így nincs hely a haveroknak.",
+  "makeRoom": "Hely felszabadítása",
+  "makingRoom": "Hely felszabadítása…",
+  "kicking": "Botok kirúgása, hogy legyen hely…",
+  "inGame": "A játékodban: {{names}}",
+  "inviteHere": "A meghívód itt jelenik meg, amint a haverok csatlakozhatnak."
+}

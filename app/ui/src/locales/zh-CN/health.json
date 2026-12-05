@@ -58,6 +58,7 @@
   "noBotCame": "{{round}} {{round2}}：没有机器人来过",
   "nobodyWentTo": "没人去过：{{join}}。",
   "noneYetRunSimulation": "还没有。在上面运行一次模拟，它的报告就会出现在这里，还附带可以在回放里观看的录像。",
+  "loaded": "已载入",
   "notLoaded": "未载入",
   "nothingRecordedLayerReport": "这个图层没有记录（报告早于这个图层加入的时候，或者没有交火）。",
   "of": "{{botsSeen}} / {{botsWanted}}",

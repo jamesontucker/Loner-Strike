@@ -46,6 +46,9 @@
    with a fallback letter by letter (docs/TRANSLATING.md, Scripts other than Latin). Names
    (the logo, maps, addresses) keep it. */
 html:not(:lang(en)) :is(h1, h2, .game-title) { font-family: "Play", "Big Shoulders Stencil Display", Impact, sans-serif; font-weight: 700; }
+/* Play has no schwa (ə), which Azerbaijani uses everywhere: its headings use Barlow's bold instead of
+   mixing fonts letter by letter */
+html:lang(az) :is(h1, h2, .game-title) { font-family: var(--text); font-weight: 700; }
 
 * { box-sizing: border-box; }
 html, body, #root { height: 100%; }
@@ -706,7 +709,9 @@ input[type="checkbox"]:disabled { opacity: .5; cursor: default; }
   .slider-row { grid-template-columns: auto 1fr 40px; }
   .slider-row .row { grid-column: 1 / -1; }
   .slider-row.wide-out { grid-template-columns: auto 1fr 56px; }
-  .slider-row.wide-out > .muted { grid-column: 1 / -1; }
+  /* the status beside a slider ("6 of 8 playing") takes its own line: in the first column it widened
+     the label column and squeezed the slider to a dot in longer languages (Malay, Kazakh) */
+  .slider-row > .muted { grid-column: 1 / -1; }
   .teams { grid-template-columns: 1fr; }
   .prow { grid-template-columns: 1fr 56px 52px; min-height: 44px; }
   .prow .num:not(.kd) { display: none; }

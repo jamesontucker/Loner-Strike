@@ -1,0 +1,183 @@
+{
+  "sections": "Mga seksyon",
+  "section": {
+    "play": "Maglaro",
+    "bots": "Mga bot",
+    "match": "Patakaran",
+    "fun": "Effects",
+    "addons": "Add-ons",
+    "extras": "Rotation at extras",
+    "players": "Mga player",
+    "community": "Moderation",
+    "stats": "Stats",
+    "admins": "Mga admin",
+    "welcome": "Welcome page",
+    "friends": "Kasama ang barkada",
+    "browser": "Maghanap ng server",
+    "maps": "Mga map",
+    "mods": "Mods",
+    "skins": "Skins at models",
+    "sounds": "Mga sound",
+    "more": "Kumuha pa",
+    "servers": "Mga server",
+    "tools": "Tools",
+    "settings": "Settings"
+  },
+  "group": {
+    "game": "Game",
+    "people": "Mga tao",
+    "online": "Online",
+    "library": "Library ko",
+    "hosting": "Hosting",
+    "tools": "Tools",
+    "app": "App"
+  },
+  "beta": "Beta",
+  "funTitle": "Katuwaan at effects",
+  "needsHostedGame": "Kailangan ng game na hino-host mo",
+  "needsGame": "Kailangan ng game",
+  "yourGame": "Game mo",
+  "gameSwitch": {
+    "back": "Bumalik sa game mo",
+    "backThenSwitch": "Bumalik sa game mo, tapos lumipat sa {{game}}"
+  },
+  "mine": {
+    "head": "Game ko",
+    "title": "Para sa sarili mong game ang mga page na ito, hindi para sa {{server}}",
+    "titleGame": "Para sa sarili mong game ({{game}}) ang mga page na ito, hindi para sa {{server}}",
+    "theServer": "server"
+  },
+  "switchGame": {
+    "unsaved": "Lumipat ng game nang hindi sine-save ang mga binago mo?",
+    "ok": "Lumipat",
+    "whileOpen": "Lumipat sa {{game}}? Tuloy lang ang game na bukas, pero {{game}} ang ipapakita ng app hanggang bumalik ka.",
+    "busy": "Lumilipat sa {{game}}…"
+  },
+  "leave": {
+    "unsaved": "Umalis nang hindi sine-save ang mga binago mo?",
+    "ok": "Umalis"
+  },
+  "update": {
+    "checkFailed": "Hindi ma-check kung may update.",
+    "outInstall": "Labas na ang Loner-Strike {{version}}. I-install ito sa Settings.",
+    "latest": "Nasa pinakabagong bersyon ka na.",
+    "checking": "Tinitingnan kung may update…",
+    "didntInstall": "Hindi na-install ang update.",
+    "installedRestarting": "Na-install na. Nire-restart…",
+    "installingVersion": "Ini-install ang Loner-Strike {{version}}…",
+    "out": "Labas na ang Loner-Strike {{version}}",
+    "details": "Detalye",
+    "install": "I-install",
+    "restarting": "Nire-restart…",
+    "installing": "Ini-install…",
+    "hide": "Itago hanggang sa susunod na update"
+  },
+  "attention": {
+    "servers": "{{n}} na dapat tingnan: mga server na may naghihintay na update, hindi sumasagot, huminto dahil sa crash, hindi pa tapos i-set up, o naghihintay ng restart",
+    "mods": "{{n}} na dapat i-update: mga parte ng Loner-Strike na may naghihintay na update",
+    "community": "{{n}} na dapat basahin: mga report ng player na wala pang tumitingin",
+    "settings": "{{n}} update para sa Loner-Strike"
+  },
+  "splash": {
+    "signedOut": "Hindi naka-sign in",
+    "notAnswering": "Hindi sumasagot ang Loner-Strike",
+    "serverDidntStart": "Hindi nagsimula ang sariling server ng app. I-restart ang Loner-Strike.",
+    "cantReachComputer": "Hindi maabot ang computer mo. Siguraduhing naka-on ito at nasa parehong Wi-Fi ng phone na ito.",
+    "loading": "Nilo-load…",
+    "cantReach": "Hindi maabot ang Loner-Strike"
+  },
+  "phoneSetup": {
+    "title": "Tapusin ang setup sa computer mo",
+    "text": "Hindi pa naka-set up ang Loner-Strike. Buksan ito sa computer kung nasaan ang game, i-set up doon, at mapupuno ang page na ito.",
+    "checkAgain": "Tingnan ulit",
+    "useAnyway": "Gamitin pa rin"
+  },
+  "foot": {
+    "website": "Website",
+    "docs": "Docs",
+    "madeBy": "Gawa ni <link>nanoshrine</link>"
+  },
+  "more": {
+    "tab": "Iba pa",
+    "toLookAt": "{{n}} na dapat tingnan",
+    "sheet": "Iba pang seksyon",
+    "mine": "Binubuksan ng mga ito ang sarili mong game, hindi ang {{server}}."
+  },
+  "serverState": {
+    "unreachable": "hindi maabot",
+    "running": "tumatakbo",
+    "settingUp": "sine-set up",
+    "failed": "hindi natapos",
+    "crashed": "nag-crash",
+    "stopped": "nakahinto"
+  },
+  "servers": {
+    "all": "Lahat ng server",
+    "allCount": "Lahat ng server ({{n}})",
+    "shared": "Shared",
+    "sharedWithYou": "shared sa iyo",
+    "admin": "Admin",
+    "moderator": "Moderator",
+    "new": "Bagong server"
+  },
+  "tools": {
+    "overview": "Overview",
+    "updatesReady_one": "{{count}} update na handa na",
+    "updatesReady_other": "{{count}} update na handa na",
+    "communityUpdatesReady_one": "{{count}} update mula sa komunidad na handa na",
+    "communityUpdatesReady_other": "{{count}} update mula sa komunidad na handa na"
+  },
+  "working": {
+    "more": "(+{{n}} pa)"
+  },
+  "strip": {
+    "cantReach": "Hindi maabot",
+    "notHosting": "Hindi nagho-host",
+    "notRunning": "Hindi tumatakbo",
+    "players_one": "{{n}}/{{max}} player",
+    "players_other": "{{n}}/{{max}} player",
+    "bots_one": "({{count}} bot)",
+    "bots_other": "({{count}} bot)",
+    "left": "{{time}} pa",
+    "next": "susunod: {{map}}",
+    "paused": "Naka-pause",
+    "recording": "Nire-record",
+    "scoreRounds": "Round na panalo: T {{t}}, CT {{ct}}",
+    "scoreKills": "Kill: T {{t}}, CT {{ct}}",
+    "scoreKillsByTeam": "Kill bawat team: T {{t}}, CT {{ct}}",
+    "rounds": "round",
+    "kills": "kill",
+    "updating": "Ina-update…",
+    "healthTab": "Ang tab na “Health” nito",
+    "updateWaiting": "May naghihintay na update",
+    "reconnecting": "Kumokonekta ulit…",
+    "live": "Live"
+  },
+  "uptime": {
+    "justStarted": "kakasimula lang",
+    "min": "tumatakbo nang {{m}} min",
+    "hours": "tumatakbo nang {{h}} oras {{m}} min",
+    "days": "tumatakbo nang {{d}} araw {{h}} oras"
+  },
+  "where": {
+    "server": "Server: <b>{{name}}</b>",
+    "sharedAdmin": "shared sa iyo bilang admin",
+    "sharedModerator": "shared sa iyo bilang moderator",
+    "back": "Bumalik sa game ko",
+    "yourGame": "Game mo"
+  },
+  "waiting": {
+    "gameOpenComputer": "Gumagana ito sa game na hino-host mo. Bukas ang {{game}}, pero hindi ito nagho-host ng game: magsimula ng game mula sa New Game menu nito, o pumili ng isa sa “Maglaro” at ire-restart ito ng Loner-Strike.",
+    "gameOpenPhone": "Gumagana ito sa game na hino-host mo. Bukas ang {{game}}, pero hindi ito nagho-host ng game: magsimula ng game mula sa New Game menu nito, o isara ito sa computer at magsimula ng isa mula sa “Maglaro”.",
+    "start": "Gumagana ito sa game na hino-host mo. Magsimula ng isa mula sa “Maglaro” at mapupuno ang page na ito.",
+    "goToPlay": "Pumunta sa “Maglaro”",
+    "startGame": "Magsimula ng game",
+    "notSetUp": "Hindi pa naka-set up ang Loner-Strike sa game na ito, kaya wala pang makokontrol.",
+    "setUp": "I-set up"
+  },
+  "homeHint": {
+    "ios": "Ilagay ang Loner-Strike sa home screen mo: i-tap ang <b>Share</b>, tapos <b>Add to Home Screen</b>. Bubukas ito na parang app.",
+    "android": "Ilagay ang Loner-Strike sa home screen mo: i-tap ang <b>⋮</b>, tapos <b>Add to Home screen</b>.",
+    "gotIt": "Sige, gets ko"
+  }
+}

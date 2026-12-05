@@ -1,0 +1,126 @@
+{
+  "modes": {
+    "classic": "Defuse bom & selamatkan sandera",
+    "csdm": "Tim, respawn instan, pilih senjatamu",
+    "csdm_ffa": "Semua lawan semua, respawn instan",
+    "gungame": "Kill untuk naik level senjata",
+    "gungame_team": "Satu tim berbagi level",
+    "gungame_solo": "Dua tim, tiap orang naik level sendiri",
+    "zombie": "Bertahan dari infeksi",
+    "match": "Scrim: /ready, round pisau, MR15, tukar sisi saat half-time",
+    "knife": "Pisau saja",
+    "pistols": "Tanpa senjata utama",
+    "deagle": "Deagle gratis tiap spawn",
+    "awp": "AWP gratis tiap spawn",
+    "scoutz": "Scout, gravitasi rendah, kontrol di udara",
+    "grenadewar": "Hanya granat HE: dapat baru tiap habis lempar",
+    "surf": "Kontrol di udara, senjata gratis, round panjang",
+    "war3": "Ras, skill, item & ultimate; XP disimpan",
+    "hns": "T sembunyi, CT mencari dengan pisau",
+    "paintball": "Sekali kena keluar, balik saat pembunuhmu kena",
+    "kreedz": "Panjat solo: timer, checkpoint, top 15",
+    "deathrun": "Satu pemicu jebakan, sisanya lari melewati rintangan",
+    "jailbreak": "Tahanan dan sipir: perintah Simon, pemberontak, permintaan terakhir",
+    "fun": "Map seru: tombol, teleport, arena dan senjata bawaan map",
+    "basebuilder": "Bangun base, bertahan dari zombie",
+    "soccerjam": "Sepak bola pisau: tendang bola ke gawang lawan",
+    "zp5": "Sniper, Assassin, Nemesis, Survivor & lainnya",
+    "ze": "Manusia lari ke titik kabur, zombie memburu mereka",
+    "race": "Map kart dan balap: sampai finish atau lap, urutan finish di HUD",
+    "shero": "Naik level dan pilih superhero; XP disimpan",
+    "laststand": "Pertahankan base dari gelombang makhluk",
+    "br": "Loot, bertahan dari zona yang menyempit, jadi yang terakhir hidup",
+    "br_duo": "Battle Royale berdua: kalau tumbang, partner membangkitkanmu",
+    "br_squads": "Battle Royale skuad 4 orang: bentuk tim di lobi"
+  },
+  "modeNames": {
+    "classic": "Klasik",
+    "csdm": "Deathmatch",
+    "csdm_ffa": "Semua lawan semua",
+    "gungame": "Gun Game",
+    "gungame_team": "Gun Game (Tim)",
+    "gungame_solo": "Gun Game (Solo)",
+    "zombie": "Zombie Plague",
+    "match": "Kompetitif (5v5)",
+    "knife": "Arena pisau",
+    "pistols": "Pistol saja",
+    "deagle": "Deagle saja",
+    "awp": "AWP saja",
+    "scoutz": "Scoutz & Knivez",
+    "grenadewar": "Perang granat",
+    "surf": "Surf",
+    "war3": "Warcraft 3",
+    "hns": "Petak umpet",
+    "paintball": "Paintball",
+    "kreedz": "Kreedz (panjat)",
+    "deathrun": "Deathrun",
+    "jailbreak": "Jailbreak",
+    "fun": "Seru-seruan",
+    "basebuilder": "Base Builder",
+    "soccerjam": "SoccerJam",
+    "zp5": "Zombie Plague Advanced",
+    "ze": "Zombie Escape",
+    "race": "Balapan",
+    "shero": "SuperHero",
+    "laststand": "Bertahan terakhir",
+    "br": "Battle Royale",
+    "br_duo": "Battle Royale: Duo",
+    "br_squads": "Battle Royale: Skuad"
+  },
+  "addons": {
+    "hook": {
+      "name": "Grappling hook",
+      "desc": "Bind tombol ke +hook"
+    },
+    "quakesounds": {
+      "name": "Suara Quake",
+      "desc": "First blood, multi kill..."
+    },
+    "gore": {
+      "name": "Gore ekstrem",
+      "desc": "Darah, potongan tubuh dan cipratan"
+    },
+    "dice": {
+      "name": "Roll the Dice",
+      "desc": "Ketik /rtd untuk buff atau kutukan acak"
+    },
+    "parachute": {
+      "name": "Parasut",
+      "desc": "Tahan lompat saat jatuh"
+    },
+    "roundmusic": {
+      "name": "Musik akhir round",
+      "desc": "Musik menang, taruh mp3 di sound/roundsound"
+    }
+  },
+  "presets": {
+    "competitive": {
+      "name": "Kompetitif 5v5",
+      "desc": "Bot ahli, mulai $800, round pendek"
+    },
+    "arcade": {
+      "name": "Arcade rusuh",
+      "desc": "Deathmatch, laser, angka damage, bhop"
+    },
+    "sniperduel": {
+      "name": "Duel sniper",
+      "desc": "AWP, headshot saja, tiga bot ahli"
+    },
+    "moonknife": {
+      "name": "Duel pisau di bulan",
+      "desc": "Pisau, gravitasi scoutzknivez, bhop"
+    },
+    "zombienight": {
+      "name": "Malam zombie",
+      "desc": "Zombie Plague dalam gelap, server penuh"
+    },
+    "surf": {
+      "name": "Sesi surf",
+      "desc": "surf_ski_2 dengan kontrol udara dan senjata gratis"
+    },
+    "practice": {
+      "name": "Latihan santai",
+      "desc": "Bot mudah, $16000, peluru tak terbatas"
+    }
+  }
+}

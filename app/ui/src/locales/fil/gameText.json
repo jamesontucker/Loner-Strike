@@ -1,0 +1,126 @@
+{
+  "modes": {
+    "classic": "Bomb defusal at hostage rescue",
+    "csdm": "May team, instant respawn, pili ng baril",
+    "csdm_ffa": "Kanya-kanya, instant respawn",
+    "gungame": "Pumatay para umakyat sa susunod na baril",
+    "gungame_team": "Iisang level ang buong team",
+    "gungame_solo": "Dalawang team, kanya-kanyang level",
+    "zombie": "Makaligtas sa infection",
+    "match": "Scrim: /ready, knife round, MR15, palit side sa half-time",
+    "knife": "Knife lang",
+    "pistols": "Walang primary",
+    "deagle": "Libreng deagle bawat spawn",
+    "awp": "Libreng AWP bawat spawn",
+    "scoutz": "Scout, mababang gravity, air control",
+    "grenadewar": "HE grenade lang: may bago pagkatapos ng bawat hagis",
+    "surf": "Air control, libreng baril, mahabang round",
+    "war3": "Race, skill, item at ultimate; naka-save ang XP",
+    "hns": "Nagtatago ang T, naghahanap ang CT gamit ang knife",
+    "paintball": "Isang tama, out; balik pag na-out ang pumatay sa'yo",
+    "kreedz": "Solo na akyatan: timer, checkpoint, top 15",
+    "deathrun": "Isang taga-trap, tatakbuhin ng iba ang course",
+    "jailbreak": "Preso at guard: utos ni Simon, rebelde, last request",
+    "fun": "Fun maps: sariling button, teleport, arena at baril ng map",
+    "basebuilder": "Gumawa ng base, makaligtas sa mga zombie",
+    "soccerjam": "Football gamit ang knife: sipain ang bola sa goal ng kalaban",
+    "zp5": "Sniper, Assassin, Nemesis, Survivor at iba pa",
+    "ze": "Tumatakbo ang tao papunta sa escape, hinahabol sila ng zombie",
+    "race": "Kart at race map: hanggang finish o lap, nasa HUD ang ayos ng pagtapos",
+    "shero": "Mag-level up at pumili ng superhero; naka-save ang XP",
+    "laststand": "Ipagtanggol ang base laban sa mga wave ng creature",
+    "br": "Mag-loot, takasan ang sumisikip na zone, maging huling buhay",
+    "br_duo": "Battle Royale na dalawahan: pag bagsak ka, itatayo ka ng partner",
+    "br_squads": "Battle Royale na squad ng apat: magbuo ng team sa lobby"
+  },
+  "modeNames": {
+    "classic": "Klasiko",
+    "csdm": "Deathmatch",
+    "csdm_ffa": "Free for all",
+    "gungame": "Gun Game",
+    "gungame_team": "Gun Game (Team)",
+    "gungame_solo": "Gun Game (Solo)",
+    "zombie": "Zombie Plague",
+    "match": "Competitive (5v5)",
+    "knife": "Knife Arena",
+    "pistols": "Pistol lang",
+    "deagle": "Deagle lang",
+    "awp": "AWP lang",
+    "scoutz": "Scoutz & Knivez",
+    "grenadewar": "Giyera ng granada",
+    "surf": "Surf",
+    "war3": "Warcraft 3",
+    "hns": "Taguan",
+    "paintball": "Paintball",
+    "kreedz": "Kreedz (akyatan)",
+    "deathrun": "Deathrun",
+    "jailbreak": "Jailbreak",
+    "fun": "Katuwaan",
+    "basebuilder": "Base Builder",
+    "soccerjam": "SoccerJam",
+    "zp5": "Zombie Plague Advanced",
+    "ze": "Zombie Escape",
+    "race": "Karera",
+    "shero": "SuperHero",
+    "laststand": "Huling laban",
+    "br": "Battle Royale",
+    "br_duo": "Battle Royale: Duo",
+    "br_squads": "Battle Royale: Squad"
+  },
+  "addons": {
+    "hook": {
+      "name": "Grappling hook",
+      "desc": "Mag-bind ng key sa +hook"
+    },
+    "quakesounds": {
+      "name": "Quake sounds",
+      "desc": "First blood, multi kill..."
+    },
+    "gore": {
+      "name": "Ultimate gore",
+      "desc": "Dugo, gibs at talsik"
+    },
+    "dice": {
+      "name": "Roll the Dice",
+      "desc": "I-type ang /rtd para sa random na buff o sumpa"
+    },
+    "parachute": {
+      "name": "Parachute",
+      "desc": "I-hold ang jump habang nahuhulog"
+    },
+    "roundmusic": {
+      "name": "Music sa dulo ng round",
+      "desc": "Music pag nanalo, ilagay ang mp3 sa sound/roundsound"
+    }
+  },
+  "presets": {
+    "competitive": {
+      "name": "Competitive 5v5",
+      "desc": "Expert na bot, $800 sa simula, maikling round"
+    },
+    "arcade": {
+      "name": "Arcade na gulo",
+      "desc": "Deathmatch, laser, damage numbers, bunnyhop"
+    },
+    "sniperduel": {
+      "name": "Sniper duel",
+      "desc": "AWP, headshot lang, tatlong expert na bot"
+    },
+    "moonknife": {
+      "name": "Knife fight sa buwan",
+      "desc": "Knife, gravity ng scoutzknivez, bunnyhop"
+    },
+    "zombienight": {
+      "name": "Gabi ng zombie",
+      "desc": "Zombie Plague sa dilim, puno ang server"
+    },
+    "surf": {
+      "name": "Surf session",
+      "desc": "surf_ski_2 na may air control at libreng baril"
+    },
+    "practice": {
+      "name": "Chill na practice",
+      "desc": "Madaling bot, $16000, walang limit na bala"
+    }
+  }
+}

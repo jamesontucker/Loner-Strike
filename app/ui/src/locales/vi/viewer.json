@@ -1,0 +1,18 @@
+{
+  "anglesWatched": "Các góc được canh",
+  "sees": "Nhìn thấy",
+  "corners": "Góc khuất",
+  "areas_other": "{{count}} vùng",
+  "hp": "{{name}} · {{hp}} HP",
+  "likeGameLightColors": "Như trong game: ánh sáng, màu sắc, bầu trời, nước và phần nhìn xuyên qua như Counter-Strike vẽ, theo độ sáng và gamma trong game của bạn. Sáng: y như vậy nhưng sáng hơn, để nhìn vào góc tối.",
+  "look": "Hiển thị",
+  "openAround": "Độ thoáng xung quanh",
+  "reading": "Đang đọc map {{map}}…",
+  "preparedNewerLonerStrike": "Dữ liệu này được tạo bởi bản Loner-Strike mới hơn. Cập nhật app để xem.",
+  "unitsAverage": "Trung bình {{round}} đơn vị",
+  "damagedMap": "Không đọc được dữ liệu 3D của map này. File map có thể bị hỏng.",
+  "navArea": "Vùng nav {{id}}",
+  "navAreaPlace": "Vùng nav {{id}} · {{place}}",
+  "lookGame": "Như trong game",
+  "lookBright": "Sáng"
+}

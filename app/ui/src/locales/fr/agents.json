@@ -1,0 +1,62 @@
+{
+  "aiAgents": "Agents IA",
+  "changeFailed": "Impossible de modifier ce paramètre.",
+  "changes": {
+    "ask": "Autoriser les agents IA à modifier des choses ? Ils pourront alors modifier des maps et des navs dans les outils, et démarrer, arrêter et modifier tes serveurs. On te demande ici avant tout ce qui écrase un fichier ou interrompt des joueurs.",
+    "label": "Autoriser les agents IA à modifier des choses",
+    "note": "Modifier des maps et des navs, démarrer et arrêter des serveurs. On te demande avant tout ce qui écrase un fichier ou interrompt des joueurs.",
+    "title": "Autoriser les modifications"
+  },
+  "clear": "Effacer",
+  "clearing": "Effacement…",
+  "connect": {
+    "note": "Désactivé tant que tu ne l'actives pas. Les agents peuvent seulement regarder tant que tu n'autorises pas aussi les modifications.",
+    "title": "Autoriser les agents IA à se connecter"
+  },
+  "copiedInto": "Copié. Colle-le dans {{where}}.",
+  "copiedTerminal": "Copié. Colle-le dans un terminal.",
+  "copy": "Copier",
+  "copyFailed": "Impossible de copier. Sélectionne le texte et copie-le à la main.",
+  "didnTWork": "Échec",
+  "done": "Terminé",
+  "intro": "Permet aux agents de code comme Claude Code d'utiliser les Outils (Bêta) de Loner-Strike : lire des maps, les vérifier pour les bots, construire dans l'éditeur de maps, réparer des navs, gérer tes serveurs. Seuls les programmes de cet ordinateur qui ont le jeton peuvent se connecter.",
+  "limits": {
+    "secrets": "Les mots de passe, jetons et clés ne sont jamais montrés aux agents.",
+    "text": "Les agents peuvent faire ce que tu fais dans l'app, avec les mêmes règles que les pages. On te demande ici d'abord avant tout ce qui supprime, retire, kicke ou bannit, arrête un serveur où des gens jouent, ferme ton jeu, ou rend quelque chose public ou en ligne. Ceci t'est réservé :",
+    "title": "Ce que les agents ne peuvent pas faire"
+  },
+  "loadFailed": "Impossible de charger ce paramètre.",
+  "log": {
+    "note": "Depuis le démarrage de Loner-Strike, les plus récents d'abord.",
+    "title": "Ce qu'ont fait les agents"
+  },
+  "making": "Création…",
+  "notAllowed": "Non autorisé",
+  "nothingYet": "Rien pour l'instant.",
+  "saving": "Enregistrement du paramètre…",
+  "setup": {
+    "agent": "Ton agent",
+    "http": "Pour les agents qui ne peuvent pas lancer de programmes, ou si tu préfères HTTP. L'adresse et le jeton sont dans la configuration : garde le même jeton entre les redémarrages ci-dessous, ou recopie-le après chaque redémarrage.",
+    "movingPort": "Passage au nouveau port…",
+    "note": "Configure-le une fois. La configuration habituelle lance le pont de Loner-Strike, qui trouve l'app tout seul, donc ça continue de marcher après les redémarrages.",
+    "port": "Port pour les agents IA",
+    "portRange": "Choisis un port entre 1024 et 65535.",
+    "title": "Connecter un agent",
+    "httpInstead": "Se connecter plutôt en HTTP avec le jeton"
+  },
+  "token": {
+    "keep": "Garder le même jeton entre les redémarrages",
+    "keepNote": "Pour les configurations HTTP. Désactivé : un nouveau jeton à chaque démarrage de Loner-Strike, l'ancien cesse donc de fonctionner tout seul.",
+    "made": "Nouveau jeton créé.",
+    "makingLong": "Création d'un nouveau jeton…",
+    "new": "Nouveau jeton",
+    "newAsk": "Créer un nouveau jeton ? Les configurations HTTP avec l'ancien cessent de fonctionner jusqu'à ce que tu recopies la configuration. Le pont stdio prend le nouveau tout seul.",
+    "portLabel": "Port",
+    "tokenLabel": "Jeton :",
+    "hide": "Masquer",
+    "show": "Afficher"
+  },
+  "turningOff": "Désactivation des agents IA…",
+  "turningOn": "Activation des agents IA…",
+  "unreachable": "Impossible de joindre l'app."
+}

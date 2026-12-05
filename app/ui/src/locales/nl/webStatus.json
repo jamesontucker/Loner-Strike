@@ -1,0 +1,140 @@
+{
+  "post": {
+    "couldntReachTheApp": "Kon de app niet bereiken."
+  },
+  "webStatus": {
+    "theServiceMovedToPort": "De service is verhuisd naar poort {{port}}. Laat de hostname in Cloudflare naar http://localhost:{{port}} wijzen.",
+    "theServiceIsUpdated": "De service is bijgewerkt",
+    "theServiceIsSetUp": "De service is ingesteld. Het HTTPS-certificaat kan een minuut duren.",
+    "theServiceIsSetUp2": "De service is ingesteld",
+    "updatingTheServiceOn": "Service op {{name}} wordt bijgewerkt…",
+    "settingUpTheServiceOn": "Service op {{name}} wordt ingesteld…",
+    "turnOffTheServiceFast": "De service uitzetten? Snelle downloads, de Discord-berichten en gedeeld beheer voor helpers werken dan ook niet meer.",
+    "turnItOff": "Uitzetten",
+    "theServiceIsOffYour": "De service staat uit. Je andere wijzigingen zijn nog niet opgeslagen.",
+    "theServiceIsOff": "De service staat uit",
+    "turningOffTheServiceOn": "Service op {{name}} wordt uitgezet…",
+    "settingUp": "Wordt ingesteld",
+    "turningOff": "Gaat uit",
+    "notAnswering": "Antwoordt niet",
+    "aSmallServiceOnThe": "Een kleine service op de server. Op zichzelf post hij in Discord wie er speelt. Met een adres op een eigen domein geeft hij spelers ook snelle downloads, kunnen helpers gedeeld beheer gebruiken terwijl je computer uit staat, en vertelt hij je website de naam, map en spelers van de server.",
+    "cantReachTheAppShowing": "Kan de app niet bereiken. Dit is wat ze het laatst doorgaf.",
+    "service": "Service",
+    "itsOffFillInThe": "Staat uit. Vul de instellingen in en klik op “Installeren”.",
+    "runningOnTheServerIt": "Draait op de server. Hij verstuurt de Discord-berichten. Voeg een adres toe voor snelle downloads, gedeeld beheer voor helpers en je website.",
+    "game": "Spel",
+    "thePageWorksTheGame": "De pagina werkt. De gameserver antwoordt er nu niet op, dus je site toont hem als offline.",
+    "statusPageAddress": "Adres van de statuspagina",
+    "visitCounterAddress": "Adres van de bezoekersteller",
+    "fastDownloads": "Snelle downloads",
+    "pasteTheStatusPageAddress": "Plak het adres van de statuspagina waar je site erom vraagt.",
+    "checkedFromThisComputerEvery": "Elke 15 seconden gecontroleerd vanaf deze computer.",
+    "turnOff": "Uitzetten",
+    "settings": "Instellingen",
+    "discord": "Discord",
+    "keepsAMessageInA": "Houdt een bericht in een kanaal actueel met wie er speelt, en post als er mensen komen spelen, maximaal eens per uur. Werkt zonder adres. {{hookHowto}}",
+    "setAPublicAddressFor": "Stel eerst een openbaar adres in voor de server, onder <TabLink>Wie mag joinen</TabLink>, zodat de berichten kunnen zeggen hoe je joint.",
+    "liveStatusMessage": "Live statusbericht",
+    "theChannelForTheLive": "het kanaal voor het live bericht",
+    "whenPeopleComeOn": "Als er mensen komen spelen",
+    "theChannelPeopleChatIn": "het kanaal waarin mensen chatten",
+    "address": "Adres",
+    "aNameOnADomain": "Een naam op een domein van jezelf, los van het adres waarmee spelers verbinden. Laat leeg als je alleen de Discord-berichten wilt.",
+    "neededForFastDownloadsShared": "Nodig voor snelle downloads, gedeeld beheer voor helpers en je website. Niet nodig voor Discord.",
+    "howItsReached": "Hoe hij bereikt wordt",
+    "itsOwnHttpsCaddy": "Eigen HTTPS (Caddy)",
+    "cloudflareTunnel": "Cloudflare Tunnel",
+    "cloudflareCarriesTheAddressTo": "Cloudflare brengt het adres via een tunnel naar de server, dus er worden geen poorten geopend.",
+    "theServerAnswersOnIts": "De server antwoordt zelf, met een gratis HTTPS-certificaat. Opent TCP-poorten 80 en 443.",
+    "theAppOpensTcp80": "De app opent TCP 80 en 443 op de machine. Heeft je provider een eigen firewall (bijvoorbeeld de Cloud Firewall van Hetzner), sta TCP 80 en 443 daar dan ook toe. Caddy haalt het certificaat zelf op zodra de naam naar de server wijst.",
+    "usingTheCloudflareTunnelAlready": "Gebruikt de Cloudflare Tunnel die al op deze machine staat.",
+    "inCloudflareTheTunnelsPublic": "In Cloudflare moet de public hostname {{domain}} van de tunnel naar <code>{{service}}</code> wijzen.",
+    "theresACloudflareTunnelOn": "Er staat een Cloudflare Tunnel op deze machine, maar die draait niet. Start hem opnieuw via SSH met sudo systemctl start cloudflared, of plak hieronder een token om een nieuwe te maken.",
+    "inCloudflareOpenZeroTrust": "Open in Cloudflare “Zero Trust”, dan “Networks”, dan “Tunnels”, en maak een tunnel van het type Cloudflared.",
+    "addAPublicHostnameWith": "Voeg een public hostname toe: {{domain}}, met de service <code>{{service}}</code>.",
+    "onTheInstallConnectorPage": "Kopieer op de pagina “Install connector” de token (de lange tekst na cloudflared service install) en plak hem hier.",
+    "tunnelToken": "Tunneltoken",
+    "keptOnThisComputerAnd": "Bewaard op deze computer en op de server, alleen leesbaar voor hun beheerders. Na het opslaan wordt hij niet meer getoond.",
+    "saved": "Opgeslagen",
+    "pasteTheToken": "Plak de token",
+    "playersGetMissingMapsSounds": "Spelers halen ontbrekende maps, geluiden en models hier in een paar seconden op, in plaats van langzaam via het spel. Stelt het downloadadres van de server voor je in",
+    "playersGetMissingMapsSounds2": "Spelers halen ontbrekende maps, geluiden en models in een paar seconden op, in plaats van langzaam via het spel. Vul eerst hierboven een adres in",
+    "sitesThatMayShowIt": "Sites die het mogen tonen (optioneel)",
+    "yourSitesAddressBrowsersOnly": "Het adres van je site. Browsers laten alleen deze sites de live status van de server lezen. Eén per regel.",
+    "enterAnAddressAboveFirst": "Vul eerst hierboven een adres in",
+    "sitesThatMayShowIt2": "Sites die het mogen tonen",
+    "onlyForShowingTheServers": "Alleen om de naam, map en spelers van de server op je eigen site te tonen. Laat leeg als je geen site hebt.",
+    "visitCounterCountsEachVisit": "Bezoekersteller<span>Telt elk bezoek aan je site. Bewaart geen adressen en plaatst geen cookies. Vereist hierboven een site</span>",
+    "visitCounter": "Bezoekersteller",
+    "savedTokensAndLinksShow": "Opgeslagen tokens en links zijn te zien op de computer waarop Loner-Strike draait. Hier kun je ze vervangen.",
+    "saveAndUpdate": "Opslaan en bijwerken",
+    "install": "Installeren",
+    "updatingTheService": "Service wordt bijgewerkt…",
+    "settingUpTheService": "Service wordt ingesteld…",
+    "unsavedChanges": "Niet-opgeslagen wijzigingen",
+    "settingUpInstalls": "Instellen kan de eerste keer een minuut of twee duren, omdat {{name}} dan geïnstalleerd wordt.",
+    "playingOn": "{{name}}, {{players}} van {{max_players}} spelers op {{map}}",
+    "playingOnBots_one": "{{name}}, {{players}} van {{max_players}} spelers op {{map}} ({{count}} bot)",
+    "playingOnBots_other": "{{name}}, {{players}} van {{max_players}} spelers op {{map}} ({{count}} bots)",
+    "yourAddress": "je adres",
+    "running": "Draait",
+    "off": "Uit",
+    "turningOffBusy": "Bezig met uitzetten…",
+    "settingUpInstallsService": "Instellen kan de eerste keer een minuut of twee duren, omdat de service dan geïnstalleerd wordt.",
+    "dnsRecordAt": "Voeg een DNS-record toe voor {{domain}}: type A, wijzend naar {{ip}}. Gebruik bij Cloudflare de grijze wolk (DNS only), of de oranje wolk met SSL/TLS-modus op Full.",
+    "dnsRecordAtServer": "Voeg een DNS-record toe voor {{domain}}: type A, wijzend naar het IP-adres van de server. Gebruik bij Cloudflare de grijze wolk (DNS only), of de oranje wolk met SSL/TLS-modus op Full.",
+    "pasteStatusAndCounter": "Plak het adres van de statuspagina waar je site erom vraagt. Het adres van de teller hoort waar om een bezoekersteller gevraagd wordt."
+  },
+  "hookField": {
+    "removedWhenYouSave": "Verwijderd als je opslaat",
+    "saved": "Opgeslagen",
+    "webhookUrlFor": "Webhook-URL voor {{what}}",
+    "keep": "Behouden",
+    "remove": "Verwijderen"
+  },
+  "secretInput": {
+    "hide": "Verbergen",
+    "show": "Tonen"
+  },
+  "portNote": {
+    "portInUse": "Poort {{usualPort}} wordt al gebruikt op deze machine, dus deze server gebruikt poort {{port}}. Gebruik <code>http://localhost:{{port}}</code> in Cloudflare."
+  },
+  "pagesPreviews": {
+    "addCloudflarePagesPreviews": "Cloudflare Pages-previews toevoegen",
+    "pagesProjectName": "Naam van Pages-project",
+    "add": "Toevoegen",
+    "cancel": "Annuleren"
+  },
+  "health": {
+    "sharedControl": "Gedeeld beheer",
+    "fastDownloads": "Snelle downloads",
+    "discordLiveMessage": "Live bericht in Discord",
+    "discordPosts": "Posts in Discord",
+    "checkingTheRestFromOutside": "De rest wordt van buitenaf gecontroleerd…",
+    "working": "Werkt",
+    "notWorking": "Werkt niet: {{why}}",
+    "checkAgain": "Opnieuw controleren",
+    "checking": "Bezig met controleren…"
+  },
+  "copyRow": {
+    "copied": "Gekopieerd",
+    "couldntCopySelectTheText": "Kon niet kopiëren. Selecteer de tekst zelf.",
+    "copy": "Kopiëren"
+  },
+  "hookHelp": {
+    "keptOnThisComputerAnd": "Bewaard op deze computer en op de server, alleen leesbaar voor hun beheerders. Na het opslaan niet meer getoond."
+  },
+  "title": {
+    "websiteDownloadsDiscord": "Website, downloads & Discord"
+  },
+  "secretShow": {
+    "token": "Tunneltoken tonen",
+    "live": "Live statusbericht tonen",
+    "busy": "“Als er mensen komen spelen” tonen"
+  },
+  "secretHide": {
+    "token": "Tunneltoken verbergen",
+    "live": "Live statusbericht verbergen",
+    "busy": "“Als er mensen komen spelen” verbergen"
+  }
+}

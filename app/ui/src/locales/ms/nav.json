@@ -1,0 +1,179 @@
+{
+  "sections": "Bahagian",
+  "section": {
+    "play": "Main",
+    "bots": "Bot",
+    "match": "Peraturan",
+    "fun": "Kesan",
+    "addons": "Add-on",
+    "extras": "Putaran & tambahan",
+    "players": "Pemain",
+    "community": "Moderasi",
+    "stats": "Statistik",
+    "admins": "Admin",
+    "welcome": "Halaman alu-aluan",
+    "friends": "Main dengan kawan",
+    "browser": "Cari server",
+    "maps": "Map",
+    "mods": "Mod",
+    "skins": "Skin & model",
+    "sounds": "Bunyi",
+    "more": "Tambah kandungan",
+    "servers": "Server",
+    "tools": "Alatan",
+    "settings": "Tetapan"
+  },
+  "group": {
+    "game": "Game",
+    "people": "Orang",
+    "online": "Online",
+    "library": "Pustaka saya",
+    "hosting": "Hosting",
+    "tools": "Alatan",
+    "app": "Aplikasi"
+  },
+  "beta": "Beta",
+  "funTitle": "Suka-suka & kesan",
+  "needsHostedGame": "Perlu game yang anda host",
+  "needsGame": "Perlu game",
+  "yourGame": "Game anda",
+  "gameSwitch": {
+    "back": "Kembali ke game anda",
+    "backThenSwitch": "Kembali ke game anda, kemudian tukar ke {{game}}"
+  },
+  "mine": {
+    "head": "Game saya",
+    "title": "Halaman ini untuk game anda sendiri, bukan {{server}}",
+    "titleGame": "Halaman ini untuk game anda sendiri ({{game}}), bukan {{server}}",
+    "theServer": "server itu"
+  },
+  "switchGame": {
+    "unsaved": "Tukar game tanpa menyimpan perubahan anda?",
+    "ok": "Tukar",
+    "whileOpen": "Tukar ke {{game}}? Game yang sedang dibuka terus berjalan, tetapi aplikasi menunjukkan {{game}} sehingga anda tukar balik.",
+    "busy": "Menukar ke {{game}}…"
+  },
+  "leave": {
+    "unsaved": "Keluar tanpa menyimpan perubahan anda?",
+    "ok": "Keluar"
+  },
+  "update": {
+    "checkFailed": "Gagal menyemak kemas kini.",
+    "outInstall": "Loner-Strike {{version}} sudah keluar. Pasang dari Tetapan.",
+    "latest": "Anda sudah guna versi terkini.",
+    "checking": "Menyemak kemas kini…",
+    "didntInstall": "Kemas kini gagal dipasang.",
+    "installedRestarting": "Dipasang. Memulakan semula…",
+    "installingVersion": "Memasang Loner-Strike {{version}}…",
+    "out": "Loner-Strike {{version}} sudah keluar",
+    "details": "Butiran",
+    "install": "Pasang",
+    "restarting": "Memulakan semula…",
+    "installing": "Memasang…",
+    "hide": "Sorok sehingga kemas kini seterusnya"
+  },
+  "attention": {
+    "servers": "{{n}} perlu dilihat: server dengan kemas kini menunggu, tidak menjawab, terhenti kerana crash, persediaan belum siap atau menunggu mula semula",
+    "mods": "{{n}} perlu dikemas kini: bahagian Loner-Strike yang ada kemas kini menunggu",
+    "community": "{{n}} perlu dibaca: laporan pemain yang belum dilihat sesiapa",
+    "settings": "{{n}} kemas kini untuk Loner-Strike"
+  },
+  "splash": {
+    "signedOut": "Belum log masuk",
+    "notAnswering": "Loner-Strike tidak menjawab",
+    "serverDidntStart": "Server dalaman aplikasi gagal bermula. Mula semula Loner-Strike.",
+    "cantReachComputer": "Tidak dapat menghubungi komputer anda. Pastikan ia hidup dan guna Wi-Fi yang sama dengan telefon ini.",
+    "loading": "Memuatkan…",
+    "cantReach": "Tidak dapat menghubungi Loner-Strike"
+  },
+  "phoneSetup": {
+    "title": "Siapkan persediaan pada komputer anda",
+    "text": "Loner-Strike belum disediakan. Buka pada komputer yang ada game itu, sediakan di sana, dan halaman ini akan terisi.",
+    "checkAgain": "Semak semula",
+    "useAnyway": "Guna juga"
+  },
+  "foot": {
+    "website": "Laman web",
+    "docs": "Dokumentasi",
+    "madeBy": "Dibuat oleh <link>nanoshrine</link>"
+  },
+  "more": {
+    "tab": "Lagi",
+    "toLookAt": "{{n}} perlu dilihat",
+    "sheet": "Bahagian lain",
+    "mine": "Ini membuka game anda sendiri, bukan {{server}}."
+  },
+  "serverState": {
+    "unreachable": "tak dapat dihubungi",
+    "running": "berjalan",
+    "settingUp": "sedang disediakan",
+    "failed": "belum siap",
+    "crashed": "crash",
+    "stopped": "dihentikan"
+  },
+  "servers": {
+    "all": "Semua server",
+    "allCount": "Semua server ({{n}})",
+    "shared": "Dikongsi",
+    "sharedWithYou": "dikongsi dengan anda",
+    "admin": "Admin",
+    "moderator": "Moderator",
+    "new": "Server baharu"
+  },
+  "tools": {
+    "overview": "Ringkasan",
+    "updatesReady_other": "{{count}} kemas kini sedia",
+    "communityUpdatesReady_other": "{{count}} kemas kini komuniti sedia"
+  },
+  "working": {
+    "more": "(+{{n}} lagi)"
+  },
+  "strip": {
+    "cantReach": "Tak dapat dihubungi",
+    "notHosting": "Tidak host",
+    "notRunning": "Tidak berjalan",
+    "players_other": "{{n}}/{{max}} pemain",
+    "bots_other": "({{count}} bot)",
+    "left": "{{time}} lagi",
+    "next": "seterusnya {{map}}",
+    "paused": "Dijeda",
+    "recording": "Merakam",
+    "scoreRounds": "Round dimenangi: T {{t}}, CT {{ct}}",
+    "scoreKills": "Kill: T {{t}}, CT {{ct}}",
+    "scoreKillsByTeam": "Kill ikut pasukan: T {{t}}, CT {{ct}}",
+    "rounds": "round",
+    "kills": "kill",
+    "updating": "Mengemas kini…",
+    "healthTab": "Tab Kesihatannya",
+    "updateWaiting": "Kemas kini menunggu",
+    "reconnecting": "Menyambung semula…",
+    "live": "Live"
+  },
+  "uptime": {
+    "justStarted": "baru bermula",
+    "min": "hidup {{m}} min",
+    "hours": "hidup {{h}} jam {{m}} min",
+    "days": "hidup {{d}} hari {{h}} jam"
+  },
+  "where": {
+    "server": "Server: <b>{{name}}</b>",
+    "sharedAdmin": "dikongsi dengan anda sebagai admin",
+    "sharedModerator": "dikongsi dengan anda sebagai moderator",
+    "back": "Kembali ke game saya",
+    "yourGame": "Game anda"
+  },
+  "waiting": {
+    "gameOpenComputer": "Ini berfungsi dalam game yang anda host. {{game}} sedang dibuka, tetapi tidak host game: mulakan game dari menu New Game, atau pilih satu di “Main” dan Loner-Strike akan memulakannya semula.",
+    "gameOpenPhone": "Ini berfungsi dalam game yang anda host. {{game}} sedang dibuka, tetapi tidak host game: mulakan game dari menu New Game, atau tutupnya pada komputer dan mulakan dari “Main”.",
+    "start": "Ini berfungsi dalam game yang anda host. Mulakan satu dari “Main” dan halaman ini akan terisi.",
+    "goToPlay": "Pergi ke “Main”",
+    "startGame": "Mula game",
+    "notSetUp": "Loner-Strike belum disediakan untuk game ini, jadi tiada apa untuk dikawal.",
+    "setUp": "Sediakan"
+  },
+  "homeHint": {
+    "ios": "Letak Loner-Strike di skrin utama: ketik <b>Kongsi</b>, kemudian <b>Tambah ke Skrin Utama</b>. Ia dibuka seperti aplikasi.",
+    "android": "Letak Loner-Strike di skrin utama: ketik <b>⋮</b>, kemudian <b>Tambah ke skrin utama</b>.",
+    "gotIt": "Faham"
+  }
+}

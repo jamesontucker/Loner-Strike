@@ -1,0 +1,196 @@
+{
+  "method": {
+    "lan": {
+      "name": "Esta rede",
+      "blurb": "Amigos na mesma sala ou na mesma rede Wi-Fi",
+      "tag": "LAN party"
+    },
+    "direct": {
+      "name": "Direto",
+      "blurb": "O teu router abre a porta sozinho. Melhor ping, nada para instalar",
+      "tag": "UPnP"
+    },
+    "playit": {
+      "blurb": "Um relay gratuito. Os amigos não instalam nada"
+    },
+    "tailscale": {
+      "blurb": "Uma rede privada onde todos entram"
+    },
+    "zerotier": {
+      "blurb": "Uma LAN virtual onde todos entram"
+    },
+    "radmin": {
+      "blurb": "Uma LAN virtual para gamers",
+      "tag": "Só Windows"
+    },
+    "hamachi": {
+      "blurb": "Uma LAN virtual mais antiga. Até 5 pessoas grátis"
+    }
+  },
+  "busy": {
+    "connect": "A ligar ao playit.gg…",
+    "disconnect": "A desligar do playit.gg…",
+    "cancel": "A cancelar…",
+    "start": "A começar a partilha…",
+    "stop": "A parar a partilha…",
+    "server": "A guardar o teu servidor…",
+    "method": "A mudar a forma como os amigos se ligam…",
+    "other": "A trabalhar…"
+  },
+  "vlanInfo": {
+    "zerotier": "O ZeroTier junta os teus computadores numa rede privada através da internet, para o teu jogo aparecer no separador LAN dos amigos como se estivessem na mesma sala. Todos o instalam e entram na tua rede.",
+    "radmin": "O Radmin VPN é uma LAN virtual gratuita para Windows, popular para jogos antigos. Todos o instalam e entram na tua rede, e depois o teu jogo aparece no separador LAN deles.",
+    "hamachi": "O Hamachi é uma LAN virtual mais antiga que muita gente ainda usa para jogos. Todos entram na tua rede com o ID e a palavra-passe dela; as redes gratuitas levam 5 pessoas."
+  },
+  "invite": {
+    "join": "Entra no meu jogo de {{game}}.",
+    "joinNamed": "Entra no meu jogo de {{game}} «{{name}}».",
+    "lanTab": "No jogo, abre «Find Servers», depois «LAN», e entra. Ou abre a consola (~) e escreve:",
+    "browser": "Cola isto na barra de endereço do navegador e a Steam abre o jogo e entra:",
+    "console": "Ou, no jogo, abre a consola (~) e escreve:",
+    "password": "Palavra-passe: {{pw}}",
+    "firstTime": "Da primeira vez que entrares, o jogo transfere os meus mapas, o que pode demorar um minuto."
+  },
+  "copied": "Copiado",
+  "copyFailed": "Não foi possível copiar. Seleciona o texto e copia-o tu.",
+  "noAddress": "Não foi possível encontrar o endereço de rede deste computador.",
+  "which": {
+    "title": "O teu jogo ou um servidor dedicado",
+    "yours": "Os amigos entram no jogo que estás a jogar: o teu jogo é o servidor. Quando sais, mudas de jogo ou o teu jogo crasha, todos caem.",
+    "dedicated": "Para um grupo maior ou uma noite inteira, corre um servidor dedicado: continua a funcionar sozinho, neste computador ou numa máquina alugada, enquanto jogas como os outros.",
+    "make": "Criar um servidor dedicado",
+    "which": "Qual devo usar?"
+  },
+  "changeFailed": "Não foi possível mudar a partilha. Tenta novamente.",
+  "unreachable": "Não foi possível ligar à app.",
+  "opening": "A pedir ao router para abrir a porta…",
+  "closing": "A fechar a porta no router…",
+  "titleServer": "Quem pode entrar",
+  "title": "Jogar com amigos",
+  "notInVersion": "A partilha ainda não está nesta versão da app.",
+  "loadFailed": "Não foi possível carregar a forma como os amigos se ligam.",
+  "vlan": {
+    "intro": "Primeiro tem o {{app}} a correr e entra na minha rede ({{site}}).",
+    "install": "Instalar o {{app}}",
+    "running": "A correr.",
+    "download": "<link>Transfere o {{app}}</link> (grátis) neste computador e no de cada amigo.",
+    "make": "Cria uma rede e partilha-a",
+    "start": "Inicia o teu jogo",
+    "seeLan": "Na mesma rede {{app}}, os amigos veem o teu servidor no separador <b>LAN</b> de <b>Find Servers</b>, ou usam o endereço abaixo.",
+    "zerotierHint": "Cria uma rede gratuita em my.zerotier.com, entra nela a partir da app ZeroTier com o Network ID e envia o ID aos amigos. Aprova-os na lista de membros da rede quando entrarem.",
+    "radminMac": "O Radmin VPN só corre em Windows, por isso não funciona num Mac.",
+    "radminHint": "No Radmin VPN, escolhe «Create network» no menu «Network», dá-lhe um nome e uma palavra-passe e envia os dois aos teus amigos para poderem entrar.",
+    "hamachiFree": "O plano gratuito permite 5 pessoas por rede.",
+    "hamachiHint": "No Hamachi, cria uma rede nova com um ID e uma palavra-passe e envia os dois aos teus amigos para poderem entrar nela."
+  },
+  "lan": {
+    "same": "Põe toda a gente na mesma rede",
+    "sameNote": "A mesma rede Wi-Fi, ou ligados ao mesmo router.",
+    "startServer": "Inicia o servidor",
+    "startGame": "Inicia o teu jogo",
+    "mac": "Da primeira vez que um amigo entrar, o Mac pode perguntar se permite ligações de entrada para o jogo (CrossOver): clica em «Permitir».",
+    "windows": "Da primeira vez, o Windows pode perguntar se deixa o jogo passar pela firewall: permite em redes privadas. Se os amigos continuarem sem o ver, o Windows pode achar que esta rede Wi-Fi é pública: em «Definições > Rede e Internet», abre a tua rede Wi-Fi e escolhe «Rede privada».",
+    "join": "Os amigos entram pelo separador LAN",
+    "joinNote": "No Counter-Strike, abre <b>Find Servers</b> e o separador <b>LAN</b>, e o teu servidor está lá.",
+    "joinNoteNamed": "No Counter-Strike, abre <b>Find Servers</b> e o separador <b>LAN</b>, e o teu servidor está lá como «{{name}}»."
+  },
+  "direct": {
+    "open": "Abre a porta no router",
+    "openInfo": "Os amigos ligam-se diretamente ao teu computador, por isso o ping é o mais baixo possível. Precisa do UPnP ligado no router e não funciona se o teu fornecedor de internet partilhar um endereço entre clientes.",
+    "note": "O Loner-Strike pede ao router para enviar o tráfego do jogo para este computador (UPnP) e fecha-o outra vez quando paras ou sais.",
+    "elsewhereServer": "O modo direto está aberto agora para a porta {{port}}. Iniciá-lo aqui passa-o para este servidor.",
+    "elsewhereGame": "O modo direto está aberto agora para a porta {{port}}. Iniciá-lo aqui passa-o para este jogo.",
+    "stop": "Parar",
+    "stopping": "A parar…",
+    "start": "Iniciar",
+    "asking": "A perguntar ao router…",
+    "shared": "A tua ligação à internet partilha o endereço com outros clientes (comum em redes móveis e em alguns fornecedores de fibra), por isso os amigos não te conseguem alcançar diretamente. Usa antes o playit.gg.",
+    "send": "Envia o teu endereço aos amigos",
+    "sendNoteWho": "É o endereço de internet da tua casa, por isso partilha-o só com amigos. Define uma palavra-passe de entrada em «Quem pode entrar».",
+    "sendNoteServer": "É o endereço de internet da tua casa, por isso partilha-o só com amigos. Define uma palavra-passe de entrada em «O teu servidor»."
+  },
+  "playit": {
+    "account": "Cria uma conta gratuita no playit.gg",
+    "accountInfo": "O playit.gg passa o tráfego do jogo pelos seus próprios servidores, por isso não mexes no router e os amigos não instalam nada. O ping é um pouco mais alto do que no modo direto, conforme a distância do relay.",
+    "done": "Feito.",
+    "signUp": "<link>Regista-te no playit.gg</link> e depois confirma o email que te enviarem. O plano gratuito chega.",
+    "connect": "Liga este computador à tua conta",
+    "disconnect": "Desligar",
+    "disconnecting": "A desligar…",
+    "disconnectAsk": "Desligar do playit.gg? Vais ter de aprovar outra vez.",
+    "retry": "Tentar novamente",
+    "connecting": "A ligar…",
+    "approve": "Abre o playit.gg para aprovar este computador",
+    "comeBack": " e depois volta.",
+    "waitingApprove": "À espera da tua aprovação…",
+    "waitingPage": "À espera que a página abra…",
+    "cancel": "Cancelar",
+    "canceling": "A cancelar…",
+    "connectBtn": "Ligar ao playit.gg",
+    "share": "Partilha o jogo",
+    "onlyOpen": "A partilha só funciona enquanto o Loner-Strike estiver aberto.",
+    "onceConnected": "Disponível quando este computador estiver ligado.",
+    "elsewhereServer": "O playit.gg está agora a partilhar o teu jogo ou outro servidor. Iniciá-lo aqui passa-o para cá.",
+    "elsewhereGame": "O playit.gg está agora a partilhar um servidor. Iniciá-lo aqui passa-o para cá.",
+    "stopSharing": "Parar a partilha",
+    "stopping": "A parar…",
+    "startSharing": "Começar a partilha",
+    "starting": "A iniciar…"
+  },
+  "tailscale": {
+    "intro": "Primeiro tem o Tailscale a correr, com sessão iniciada na rede que partilhei contigo (tailscale.com/download).",
+    "install": "Instala o Tailscale neste computador",
+    "installInfo": "O Tailscale é uma rede privada para os teus dispositivos e para os amigos que convidares. Só quem está nela chega ao teu jogo; cada amigo também instala o Tailscale.",
+    "installed": "Instalado.",
+    "download": "Transfere o Tailscale (grátis) e inicia sessão.",
+    "turnOn": "Liga-o",
+    "connectedAs": "Ligado como {{name}}.",
+    "openApp": "Abre a app Tailscale e liga-te.",
+    "openAppMac": "Abre a app Tailscale na barra de menus e liga-te.",
+    "openAppWindows": "Abre a app Tailscale na área de notificação e liga-te.",
+    "after": "Depois de instalar.",
+    "letIn": "Deixa o teu amigo entrar",
+    "letInNote": "O teu amigo também instala o Tailscale. Depois partilha este computador com ele, ou convida-o para a tua rede, na <link>consola de administração do Tailscale</link>."
+  },
+  "server": {
+    "pwRule": "As palavras-passe podem ter letras, números, - e _.",
+    "savedFor": "Guardado para {{name}}",
+    "savedServer": "Guardado. Aplica-se quando o servidor arrancar.",
+    "savedApplied": "Guardado e aplicado ao jogo",
+    "savedGame": "Guardado. Aplica-se quando começares um jogo.",
+    "title": "O teu servidor",
+    "name": "Nome do servidor",
+    "nameInfo": "Aparece na lista de servidores e na tabela de pontuação.",
+    "namePlaceholder": "Por ex. Frags de sexta à noite",
+    "pw": "Palavra-passe de entrada",
+    "pwInfo": "Todos os que entram precisam dela, seja como for que se liguem. A mensagem de convite inclui-a.",
+    "pwPlaceholder": "Sem palavra-passe",
+    "makeOne": "Criar uma",
+    "pwNote": "Letras, números, - e _. Deixa vazio para deixar entrar qualquer pessoa que tenha o endereço.",
+    "save": "Guardar",
+    "saving": "A guardar…"
+  },
+  "vps": {
+    "note": "O servidor {{name}} corre em {{host}}, por isso os amigos ligam-se diretamente a ele. Precisam do Counter-Strike na Steam.",
+    "canJoin": "Os amigos já podem entrar",
+    "startServer": "Inicia o servidor e os amigos podem entrar",
+    "copyAddress": "Copiar endereço",
+    "firewall": "Se os amigos não se conseguirem ligar, confirma que a porta UDP {{port}} está aberta na firewall do teu fornecedor (security list, security group ou firewall group). A instalação abriu-a na própria máquina, mas não no fornecedor."
+  },
+  "sendThis": "Envia isto aos teus amigos",
+  "copyMessage": "Copiar mensagem",
+  "note": "Precisam do Counter-Strike na Steam. Escolhe como se ligam.",
+  "noteServer": "Os amigos entram em {{name}}. Precisam do Counter-Strike na Steam. Escolhe como se ligam.",
+  "lanOnly": "Este servidor só deixa entrar pessoas da tua rede. Para usar isto, escolhe «Qualquer pessoa com o endereço» ou «Listado na Steam» em «Quem pode entrar» e guarda.",
+  "how": "Como os amigos se ligam",
+  "cantGetIn": "Os amigos não conseguem entrar? <link>O que verificar</link>.",
+  "startGame": "Inicia o jogo e os amigos podem entrar",
+  "fullServer": "O servidor está cheio, por isso não há lugar para amigos. Adiciona mais slots de jogadores no separador <tab>Visão geral</tab>.",
+  "fullGame": "O teu jogo está cheio, por isso não há lugar para amigos.",
+  "fullBots": "O servidor está cheio de bots, por isso não há lugar para amigos.",
+  "makeRoom": "Arranjar lugar",
+  "makingRoom": "A arranjar lugar…",
+  "kicking": "A kickar bots para arranjar lugar…",
+  "inGame": "No teu jogo: {{names}}",
+  "inviteHere": "O teu convite aparece aqui quando os amigos se puderem ligar."
+}

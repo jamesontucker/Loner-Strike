@@ -1,0 +1,196 @@
+{
+  "method": {
+    "lan": {
+      "name": "Network na ito",
+      "blurb": "Barkada sa iisang kwarto o sa parehong Wi-Fi",
+      "tag": "LAN party"
+    },
+    "direct": {
+      "name": "Direkta",
+      "blurb": "Ang router mo mismo ang magbubukas ng port. Pinakamagandang ping, walang i-install",
+      "tag": "UPnP"
+    },
+    "playit": {
+      "blurb": "Libreng relay. Walang i-install ang barkada"
+    },
+    "tailscale": {
+      "blurb": "Private network na sinasalihan ng lahat"
+    },
+    "zerotier": {
+      "blurb": "Virtual LAN na sinasalihan ng lahat"
+    },
+    "radmin": {
+      "blurb": "Virtual LAN para sa mga gamer",
+      "tag": "Windows lang"
+    },
+    "hamachi": {
+      "blurb": "Mas lumang virtual LAN. Libre hanggang 5 tao"
+    }
+  },
+  "busy": {
+    "connect": "Kumokonekta sa playit.gg…",
+    "disconnect": "Dinidiskonekta sa playit.gg…",
+    "cancel": "Kinakansela…",
+    "start": "Sinisimulan ang sharing…",
+    "stop": "Hinihinto ang sharing…",
+    "server": "Sine-save ang server mo…",
+    "method": "Pinapalitan kung paano kumokonekta ang barkada…",
+    "other": "Pinoproseso…"
+  },
+  "vlanInfo": {
+    "zerotier": "Pinag-uugnay ng ZeroTier ang mga computer ninyo sa iisang private network sa internet, kaya lumalabas ang game mo sa LAN tab ng barkada na parang nasa iisang kwarto kayo. Lahat ay mag-i-install nito at sasali sa network mo.",
+    "radmin": "Ang Radmin VPN ay libreng virtual LAN para sa Windows, sikat sa mga lumang game. Lahat ay mag-i-install nito at sasali sa network mo, tapos lalabas ang game mo sa LAN tab nila.",
+    "hamachi": "Ang Hamachi ay mas lumang virtual LAN na ginagamit pa rin ng marami sa mga game. Sumasali ang lahat sa network mo gamit ang ID at password nito; 5 tao ang kasya sa libreng network."
+  },
+  "invite": {
+    "join": "Sali ka sa {{game}} game ko.",
+    "joinNamed": "Sali ka sa {{game}} game ko na “{{name}}”.",
+    "lanTab": "Sa game, buksan ang Find Servers, tapos LAN, at sumali. O buksan ang console (~) at i-type:",
+    "browser": "I-paste ito sa address bar ng browser mo at bubuksan ng Steam ang game at sasali:",
+    "console": "O sa game, buksan ang console (~) at i-type:",
+    "password": "Password: {{pw}}",
+    "firstTime": "Sa unang pagsali mo, ida-download nito ang mga map ko, na baka abutin ng isang minuto."
+  },
+  "copied": "Nakopya",
+  "copyFailed": "Hindi makopya. Piliin ang text at kopyahin mo mismo.",
+  "noAddress": "Hindi mahanap ang network address ng computer na ito.",
+  "which": {
+    "title": "Game mo o dedicated server",
+    "yours": "Sumasali ang barkada sa game na nilalaro mo: ang game mo ang server. Kapag umalis ka, nagpalit ng game o nag-crash ang game mo, matatanggal ang lahat.",
+    "dedicated": "Para sa mas malaking grupo o buong gabi, magpatakbo ng dedicated server: tuloy-tuloy itong tumatakbo nang mag-isa, sa computer na ito o sa nirentahang machine, habang naglalaro ka gaya ng iba.",
+    "make": "Gumawa ng dedicated server",
+    "which": "Alin ang dapat kong gamitin?"
+  },
+  "changeFailed": "Hindi mabago ang sharing. Subukan ulit.",
+  "unreachable": "Hindi makakonekta sa app.",
+  "opening": "Pinapabuksan sa router mo ang port…",
+  "closing": "Isinasara ang port sa router mo…",
+  "titleServer": "Sino ang pwedeng sumali",
+  "title": "Maglaro kasama ang barkada",
+  "notInVersion": "Wala pa ang sharing sa bersyon na ito ng app.",
+  "loadFailed": "Hindi ma-load kung paano kumokonekta ang barkada.",
+  "vlan": {
+    "intro": "Patakbuhin muna ang {{app}} at sumali sa network ko ({{site}}).",
+    "install": "I-install ang {{app}}",
+    "running": "Tumatakbo.",
+    "download": "<link>I-download ang {{app}}</link> (libre) sa computer na ito at sa computer ng bawat kaibigan.",
+    "make": "Gumawa ng network at i-share ito",
+    "start": "Simulan ang game mo",
+    "seeLan": "Sa parehong {{app}} network, makikita ng barkada ang server mo sa <b>LAN</b> tab ng <b>Find Servers</b>, o gamitin ang address sa ibaba.",
+    "zerotierHint": "Gumawa ng libreng network sa my.zerotier.com, sumali dito mula sa ZeroTier app gamit ang Network ID nito, at ipadala ang ID sa barkada. I-approve sila sa member list ng network kapag sumali sila.",
+    "radminMac": "Sa Windows lang tumatakbo ang Radmin VPN, kaya hindi ito gagana mula sa Mac.",
+    "radminHint": "Sa Radmin VPN, piliin ang Create network mula sa Network menu, bigyan ito ng pangalan at password, at ipadala pareho sa barkada para makasali sila.",
+    "hamachiFree": "5 tao bawat network ang pinapayagan ng libreng plan.",
+    "hamachiHint": "Sa Hamachi, gumawa ng bagong network na may ID at password, at ipadala pareho sa barkada para makasali sila."
+  },
+  "lan": {
+    "same": "Ilagay ang lahat sa iisang network",
+    "sameNote": "Parehong Wi-Fi, o nakasaksak sa parehong router.",
+    "startServer": "Simulan ang server",
+    "startGame": "Simulan ang game mo",
+    "mac": "Sa unang pagsali ng kaibigan, baka itanong ng Mac mo kung papayagan ang papasok na koneksyon para sa game (CrossOver): i-click ang Allow.",
+    "windows": "Sa unang beses, baka itanong ng Windows kung papayagan ang game sa firewall nito: payagan ito sa mga private network. Kung hindi pa rin ito makita ng barkada, baka akala ng Windows ay public ang Wi-Fi na ito: sa “Settings > Network & internet”, buksan ang Wi-Fi mo at piliin ang “Private network”.",
+    "join": "Sasali ang barkada mula sa LAN tab",
+    "joinNote": "Sa Counter-Strike, buksan ang <b>Find Servers</b> at ang <b>LAN</b> tab, at nandoon ang server mo.",
+    "joinNoteNamed": "Sa Counter-Strike, buksan ang <b>Find Servers</b> at ang <b>LAN</b> tab, at nandoon ang server mo bilang “{{name}}”."
+  },
+  "direct": {
+    "open": "Buksan ang port sa router mo",
+    "openInfo": "Direktang kumokonekta ang barkada sa computer mo, kaya pinakamababa ang ping. Kailangang naka-on ang UPnP sa router mo, at hindi gagana kung iisang address ang hinahati ng internet provider mo sa mga customer.",
+    "note": "Pinapakiusapan ng Loner-Strike ang router mo na ipadala ang game traffic sa computer na ito (UPnP), at isinasara ulit ito kapag huminto o umalis ka.",
+    "elsewhereServer": "Bukas ngayon ang Direkta para sa port {{port}}. Kapag sinimulan dito, ililipat ito sa server na ito.",
+    "elsewhereGame": "Bukas ngayon ang Direkta para sa port {{port}}. Kapag sinimulan dito, ililipat ito sa game na ito.",
+    "stop": "Ihinto",
+    "stopping": "Hinihinto…",
+    "start": "Simulan",
+    "asking": "Tinatanong ang router mo…",
+    "shared": "Hinahati ng internet connection mo ang address nito sa ibang customer (karaniwan sa mobile at ilang fiber provider), kaya hindi ka direktang maaabot ng barkada. Gamitin na lang ang playit.gg.",
+    "send": "Ipadala sa barkada ang address mo",
+    "sendNoteWho": "Ito ang internet address ng bahay mo, kaya sa barkada mo lang ito ibahagi. Magtakda ng password sa pagsali sa “Sino ang pwedeng sumali”.",
+    "sendNoteServer": "Ito ang internet address ng bahay mo, kaya sa barkada mo lang ito ibahagi. Magtakda ng password sa pagsali sa “Server mo”."
+  },
+  "playit": {
+    "account": "Gumawa ng libreng playit.gg account",
+    "accountInfo": "Pinapadaan ng playit.gg ang game traffic sa sarili nitong mga server, kaya hindi mo gagalawin ang router mo at walang i-install ang barkada. Medyo mas mataas ang ping kaysa sa Direkta, depende sa layo ng relay.",
+    "done": "Tapos na.",
+    "signUp": "<link>Mag-sign up sa playit.gg</link>, tapos i-confirm ang email na ipapadala nila. Sapat na ang libreng plan.",
+    "connect": "Ikonekta ang computer na ito sa account mo",
+    "disconnect": "Idiskonekta",
+    "disconnecting": "Dinidiskonekta…",
+    "disconnectAsk": "Idiskonekta sa playit.gg? Kailangan mo itong i-approve ulit.",
+    "retry": "Subukan ulit",
+    "connecting": "Kumokonekta…",
+    "approve": "Buksan ang playit.gg para i-approve ang computer na ito",
+    "comeBack": ", tapos bumalik dito.",
+    "waitingApprove": "Hinihintay ang approval mo…",
+    "waitingPage": "Hinihintay na bumukas ang page…",
+    "cancel": "Kanselahin",
+    "canceling": "Kinakansela…",
+    "connectBtn": "Kumonekta sa playit.gg",
+    "share": "I-share ang game",
+    "onlyOpen": "Tumatakbo lang ang sharing habang bukas ang Loner-Strike.",
+    "onceConnected": "Magagamit kapag nakakonekta na ang computer na ito.",
+    "elsewhereServer": "Sine-share ngayon ng playit.gg ang game mo o ibang server. Kapag sinimulan dito, ililipat ito.",
+    "elsewhereGame": "Nagse-share ngayon ng server ang playit.gg. Kapag sinimulan dito, ililipat ito.",
+    "stopSharing": "Ihinto ang sharing",
+    "stopping": "Hinihinto…",
+    "startSharing": "Simulan ang sharing",
+    "starting": "Sinisimulan…"
+  },
+  "tailscale": {
+    "intro": "Patakbuhin muna ang Tailscale at mag-sign in sa network na shinare ko sa iyo (tailscale.com/download).",
+    "install": "I-install ang Tailscale sa computer na ito",
+    "installInfo": "Ang Tailscale ay private network para sa mga device mo at sa mga kaibigang iimbitahin mo. Ang mga nasa loob lang nito ang makakaabot sa game mo; mag-i-install din ng Tailscale ang bawat kaibigan.",
+    "installed": "Naka-install.",
+    "download": "I-download ang Tailscale (libre) at mag-sign in.",
+    "turnOn": "I-on ito",
+    "connectedAs": "Nakakonekta bilang {{name}}.",
+    "openApp": "Buksan ang Tailscale app at kumonekta.",
+    "openAppMac": "Buksan ang Tailscale app mula sa menu bar at kumonekta.",
+    "openAppWindows": "Buksan ang Tailscale app mula sa system tray at kumonekta.",
+    "after": "Pagkatapos i-install.",
+    "letIn": "Papasukin ang kaibigan mo",
+    "letInNote": "Mag-i-install din ng Tailscale ang kaibigan mo. Tapos i-share sa kanya ang computer na ito, o imbitahin siya sa network mo, mula sa <link>Tailscale admin console</link>."
+  },
+  "server": {
+    "pwRule": "Pwedeng gumamit ang password ng letra, numero, - at _.",
+    "savedFor": "Na-save para sa {{name}}",
+    "savedServer": "Na-save. Ilalapat ito kapag nagsimula ang server.",
+    "savedApplied": "Na-save at nailapat sa game",
+    "savedGame": "Na-save. Ilalapat ito kapag nagsimula ka ng game.",
+    "title": "Server mo",
+    "name": "Pangalan ng server",
+    "nameInfo": "Lumalabas sa server browser at sa scoreboard.",
+    "namePlaceholder": "Hal. Friday night frags",
+    "pw": "Password sa pagsali",
+    "pwInfo": "Kailangan ito ng lahat ng sasali, kahit paano sila kumonekta. Kasama ito sa invite message.",
+    "pwPlaceholder": "Walang password",
+    "makeOne": "Gumawa ng isa",
+    "pwNote": "Letra, numero, - at _. Iwanang blangko para papasukin ang kahit sinong may address.",
+    "save": "I-save",
+    "saving": "Sine-save…"
+  },
+  "vps": {
+    "note": "Tumatakbo ang {{name}} sa {{host}}, kaya direktang kumokonekta dito ang barkada. Kailangan nila ng Counter-Strike sa Steam.",
+    "canJoin": "Pwede nang sumali ang barkada",
+    "startServer": "Simulan ang server at makakasali na ang barkada",
+    "copyAddress": "Kopyahin ang address",
+    "firewall": "Kung hindi makakonekta ang barkada, i-check kung bukas ang UDP port {{port}} sa firewall ng provider mo (security list, security group o firewall group). Binuksan ito ng setup sa machine mismo, pero hindi sa provider."
+  },
+  "sendThis": "Ipadala ito sa barkada mo",
+  "copyMessage": "Kopyahin ang mensahe",
+  "note": "Kailangan nila ng Counter-Strike sa Steam. Piliin kung paano sila kokonekta.",
+  "noteServer": "Sasali ang barkada sa {{name}}. Kailangan nila ng Counter-Strike sa Steam. Piliin kung paano sila kokonekta.",
+  "lanOnly": "Ang mga nasa network mo lang ang pinapapasok ng server na ito. Para gamitin ito, piliin ang “Kahit sino na may address” o “Nakalista sa Steam” sa “Sino ang pwedeng sumali”, tapos i-save.",
+  "how": "Paano kumokonekta ang barkada",
+  "cantGetIn": "Hindi makapasok ang barkada? <link>Ano ang dapat i-check</link>.",
+  "startGame": "Simulan ang game at makakasali na ang barkada",
+  "fullServer": "Puno na ang server, kaya walang puwang para sa barkada. Magdagdag ng player slot sa tab na <tab>Overview</tab> nito.",
+  "fullGame": "Puno na ang game mo, kaya walang puwang para sa barkada.",
+  "fullBots": "Puno ng bot ang server, kaya walang puwang para sa barkada.",
+  "makeRoom": "Gumawa ng puwang",
+  "makingRoom": "Gumagawa ng puwang…",
+  "kicking": "Kini-kick ang mga bot para magkapuwang…",
+  "inGame": "Nasa game mo: {{names}}",
+  "inviteHere": "Lalabas dito ang invite mo kapag makakakonekta na ang barkada."
+}

@@ -1,0 +1,39 @@
+{
+  "botNote": {
+    "great": "Bots spelen dit goed",
+    "ok": "Bots zijn matig",
+    "weak": "Het best met een vriend",
+    "none": "Solo, geen bots"
+  },
+  "botRatingInfo": "Hoe goed bots elke modus spelen. Sommige modi zijn voor mensen gemaakt, dus daar zijn bots zwak of ontbreken ze.",
+  "botStyle": {
+    "0": "Origineel",
+    "4": "Beginnerslobby",
+    "1": "Pubserver",
+    "8": "Gemengde lobby",
+    "9": "LAN-party",
+    "2": "Matchmaking",
+    "10": "Oudgedienden",
+    "3": "Veteranen",
+    "5": "Locked in",
+    "7": "Gods",
+    "6": "Hackers"
+  },
+  "botStyleNote": {
+    "0": "De standaardbots van het spel, onveranderd: robotachtig en voorspelbaar",
+    "4": "Nieuwe spelers: ze reageren traag, sprayen en missen veel",
+    "1": "Een typische pubserver: een paar scherpe spelers, de meeste gemiddeld, sommige slecht",
+    "8": "Iedereen anders, van beginner tot heel goed. Een vaste speler houdt zijn niveau",
+    "9": "Vrienden op een LAN: elk niveau, veel geouwehoer, en ze spelen samen",
+    "2": "Degelijke spelers die als team werken",
+    "3": "Ervaren: snel, precies, korte bursts",
+    "10": "Goede aim, traag en methodisch. Ze campen veel en praten zelden",
+    "5": "Heel goed en gefocust. Ze bunnyhoppen tussen gevechten door",
+    "6": "Een hackserver: iedereen cheat (wallhacks, aimbots, spinbots, triggerbots), elk op zijn eigen manier",
+    "7": "Alles op max. Bijna elke kogel in je buurt is een headshot"
+  },
+  "botsNote": {
+    "waiting": "Bots joinen zodra iemand joint",
+    "playing": "{{bots}} van {{target}} spelen"
+  }
+}

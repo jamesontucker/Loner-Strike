@@ -31,6 +31,9 @@ export type LangMeta = {
   dir?: "ltr" | "rtl";
   /** the language code AMX Mod X uses for it in game (data/lang), when it isn't the same */
   amxx?: string;
+  /** the locale for dates and numbers (Intl) when the folder's code would pick another script
+   *  (Serbian: sr-Latn, since players write Latin and plain "sr" formats months in Cyrillic) */
+  intl?: string;
 };
 
 // ---- the files ------------------------------------------------------------------------
@@ -284,7 +287,7 @@ export const quoted = (text: string) => tr("common:quoted", { text });
 export const fmtDate = (d: Date | number, o?: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(locale(), o).format(d);
 const locale = () => {
   const l = useLang.getState().lang;
-  return isPseudo(l) ? SOURCE : l;
+  return isPseudo(l) ? SOURCE : (LANGUAGES[l]?.intl ?? l);
 };
 
 /** Markup text writes a literal < > & as &lt; &gt; &amp; (`connect &lt;address&gt;`). */

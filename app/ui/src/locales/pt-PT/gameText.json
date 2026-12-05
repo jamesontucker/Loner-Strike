@@ -1,0 +1,126 @@
+{
+  "modes": {
+    "classic": "Desarmar a bomba e resgatar reféns",
+    "csdm": "Equipas, respawn instantâneo, escolhes as armas",
+    "csdm_ffa": "Cada um por si, respawn instantâneo",
+    "gungame": "Mata para subir de nível pelas armas",
+    "gungame_team": "A equipa partilha o nível",
+    "gungame_solo": "Duas equipas, cada um sobe sozinho",
+    "zombie": "Sobrevive à infeção",
+    "match": "Scrims: /ready, ronda de facas, MR15, troca ao intervalo",
+    "knife": "Só facas",
+    "pistols": "Sem armas principais",
+    "deagle": "Deagle grátis em cada spawn",
+    "awp": "AWP grátis em cada spawn",
+    "scoutz": "Scouts, gravidade baixa, controlo no ar",
+    "grenadewar": "Só granadas HE: uma nova após cada lançamento",
+    "surf": "Controlo no ar, armas grátis, rondas longas",
+    "war3": "Raças, skills, itens e ultimates; o XP fica guardado",
+    "hns": "Os T escondem-se, os CT procuram com facas",
+    "paintball": "Um tiro e estás fora; voltas quando quem te matou cair",
+    "kreedz": "Escalada a solo: cronómetro, checkpoints, top 15",
+    "deathrun": "Um ativa as armadilhas, os outros correm o percurso",
+    "jailbreak": "Presos e guardas: ordens do warden, rebeldes, last requests",
+    "fun": "Mapas de diversão: botões, teletransportes, arenas e armas do próprio mapa",
+    "basebuilder": "Constrói uma base, sobrevive aos zombies",
+    "soccerjam": "Futebol de faca: chuta a bola para a baliza adversária",
+    "zp5": "Sniper, Assassin, Nemesis, Survivor e mais",
+    "ze": "Os humanos correm para a fuga, os zombies caçam-nos",
+    "race": "Mapas de karts e corridas: até à meta ou por voltas, ordem de chegada no HUD",
+    "shero": "Sobe de nível e escolhe super-heróis; o XP fica guardado",
+    "laststand": "Defende a base contra vagas de criaturas",
+    "br": "Apanha loot, foge da zona a fechar, sobrevive até ao fim",
+    "br_duo": "Battle Royale em duplas: se caíres, o parceiro levanta-te",
+    "br_squads": "Battle Royale em squads de quatro: junta-te no lobby"
+  },
+  "modeNames": {
+    "classic": "Clássico",
+    "csdm": "Deathmatch",
+    "csdm_ffa": "Todos contra todos",
+    "gungame": "Gun Game",
+    "gungame_team": "Gun Game (Equipas)",
+    "gungame_solo": "Gun Game (Solo)",
+    "zombie": "Zombie Plague",
+    "match": "Partida (5v5)",
+    "knife": "Arena de facas",
+    "pistols": "Só pistolas",
+    "deagle": "Só Deagle",
+    "awp": "Só AWP",
+    "scoutz": "Scoutz & Knivez",
+    "grenadewar": "Guerra de granadas",
+    "surf": "Surf",
+    "war3": "Warcraft 3",
+    "hns": "Escondidas",
+    "paintball": "Paintball",
+    "kreedz": "Kreedz (escalada)",
+    "deathrun": "Deathrun",
+    "jailbreak": "Jailbreak",
+    "fun": "Diversão",
+    "basebuilder": "Base Builder",
+    "soccerjam": "SoccerJam",
+    "zp5": "Zombie Plague Advanced",
+    "ze": "Zombie Escape",
+    "race": "Corridas",
+    "shero": "SuperHero",
+    "laststand": "Última resistência",
+    "br": "Battle Royale",
+    "br_duo": "Battle Royale: Duplas",
+    "br_squads": "Battle Royale: Esquadrões"
+  },
+  "addons": {
+    "hook": {
+      "name": "Gancho",
+      "desc": "Associa uma tecla a +hook"
+    },
+    "quakesounds": {
+      "name": "Sons do Quake",
+      "desc": "First blood, multi kill..."
+    },
+    "gore": {
+      "name": "Gore extremo",
+      "desc": "Sangue, vísceras e salpicos"
+    },
+    "dice": {
+      "name": "Roll the Dice",
+      "desc": "Escreve /rtd para um bónus ou maldição ao acaso"
+    },
+    "parachute": {
+      "name": "Paraquedas",
+      "desc": "Mantém o salto premido ao cair"
+    },
+    "roundmusic": {
+      "name": "Música de fim de ronda",
+      "desc": "Música de vitória, põe mp3 em sound/roundsound"
+    }
+  },
+  "presets": {
+    "competitive": {
+      "name": "Competitivo 5v5",
+      "desc": "Bots peritos, início com $800, rondas curtas"
+    },
+    "arcade": {
+      "name": "Caos arcade",
+      "desc": "Deathmatch, lasers, números de dano, bunny hop"
+    },
+    "sniperduel": {
+      "name": "Duelo de snipers",
+      "desc": "AWPs, só headshots, três bots peritos"
+    },
+    "moonknife": {
+      "name": "Facas na lua",
+      "desc": "Facas, gravidade de scoutzknivez, bunny hop"
+    },
+    "zombienight": {
+      "name": "Noite de zombies",
+      "desc": "Zombie Plague no escuro, servidor cheio"
+    },
+    "surf": {
+      "name": "Sessão de surf",
+      "desc": "surf_ski_2 com controlo no ar e armas grátis"
+    },
+    "practice": {
+      "name": "Treino tranquilo",
+      "desc": "Bots fáceis, $16000, munição infinita"
+    }
+  }
+}

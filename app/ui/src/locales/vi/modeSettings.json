@@ -1,0 +1,1628 @@
+{
+  "bot_quota": {
+    "name": "Số bot"
+  },
+  "gm_mappresets": {
+    "name": "Preset theo map",
+    "options": {
+      "0": "Tắt",
+      "1": "Bật"
+    }
+  },
+  "bot_difficulty": {
+    "name": "Độ khó",
+    "options": {
+      "0": "Dễ",
+      "1": "Thường",
+      "2": "Khó",
+      "3": "Chuyên gia"
+    }
+  },
+  "gm_bot_weapons": {
+    "name": "Vũ khí của bot",
+    "options": {
+      "0": "Bất kỳ",
+      "1": "Súng lục",
+      "2": "Súng tỉa",
+      "3": "Dao"
+    }
+  },
+  "bot_chatter": {
+    "name": "Bot nói radio",
+    "options": {
+      "0": "Thường",
+      "1": "Tối thiểu",
+      "2": "Chỉ radio",
+      "3": "Tắt"
+    }
+  },
+  "bot_join_team": {
+    "name": "Bot vào đội",
+    "options": {
+      "0": "Bất kỳ",
+      "1": "Khủng bố",
+      "2": "CT"
+    }
+  },
+  "gm_botstyle": {
+    "name": "Phong cách bot",
+    "options": {
+      "0": "Nguyên bản",
+      "1": "Phòng gà mờ",
+      "2": "Server công cộng",
+      "3": "Phòng hỗn hợp",
+      "4": "LAN quán net",
+      "5": "Đấu xếp hạng",
+      "6": "Cựu binh",
+      "7": "Lão làng",
+      "8": "Tập trung cao độ",
+      "9": "Thánh",
+      "10": "Hacker"
+    }
+  },
+  "gm_mood": {
+    "name": "Không khí phòng",
+    "options": {
+      "0": "Thân thiện",
+      "1": "Bình thường",
+      "2": "Toxic"
+    }
+  },
+  "gm_hb_reaction": {
+    "name": "Phản xạ như người",
+    "options": {
+      "0": "Bật",
+      "1": "Tắt"
+    }
+  },
+  "gm_hb_aim": {
+    "name": "Ngắm & xả như người",
+    "options": {
+      "0": "Bật",
+      "1": "Tắt"
+    }
+  },
+  "gm_hb_mistakes": {
+    "name": "Bot mắc lỗi",
+    "options": {
+      "0": "Bật",
+      "1": "Tắt"
+    }
+  },
+  "gm_hb_bhop": {
+    "name": "Bot giỏi bhop",
+    "options": {
+      "0": "Bật",
+      "1": "Tắt"
+    }
+  },
+  "gm_hack_level": {
+    "name": "Lộ liễu đến đâu",
+    "options": {
+      "0": "Hack ngầm",
+      "1": "Lẫn lộn",
+      "2": "Hack lộ"
+    }
+  },
+  "gm_hack_wall": {
+    "name": "Wallhack và ESP",
+    "options": {
+      "0": "Bật",
+      "1": "Tắt"
+    }
+  },
+  "gm_hack_aim": {
+    "name": "Aimbot",
+    "options": {
+      "0": "Bật",
+      "1": "Tắt"
+    }
+  },
+  "gm_hack_trigger": {
+    "name": "Triggerbot",
+    "options": {
+      "0": "Bật",
+      "1": "Tắt"
+    }
+  },
+  "gm_hack_spin": {
+    "name": "Spinbot",
+    "options": {
+      "0": "Bật",
+      "1": "Tắt"
+    }
+  },
+  "gm_hack_recoil": {
+    "name": "No recoil",
+    "options": {
+      "0": "Bật",
+      "1": "Tắt"
+    }
+  },
+  "gm_hack_spread": {
+    "name": "No spread",
+    "options": {
+      "0": "Bật",
+      "1": "Tắt"
+    }
+  },
+  "gm_hack_noflash": {
+    "name": "Không dính flash, khói",
+    "options": {
+      "0": "Bật",
+      "1": "Tắt"
+    }
+  },
+  "gm_hack_wallbang": {
+    "name": "Bắn xuyên tường",
+    "options": {
+      "0": "Bật",
+      "1": "Tắt"
+    }
+  },
+  "gm_hack_bhop": {
+    "name": "Script bhop",
+    "options": {
+      "0": "Bật",
+      "1": "Tắt"
+    }
+  },
+  "gm_hack_backtrack": {
+    "name": "Backtrack",
+    "options": {
+      "0": "Bật",
+      "1": "Tắt"
+    }
+  },
+  "gm_hack_occasional": {
+    "name": "Thỉnh thoảng có hacker",
+    "options": {
+      "0": "Tắt",
+      "1": "Bật"
+    }
+  },
+  "gm_personality": {
+    "name": "Tính cách",
+    "options": {
+      "0": "Nhạt",
+      "1": "Nhẹ",
+      "2": "Bình thường",
+      "3": "Mạnh",
+      "4": "Cường điệu"
+    }
+  },
+  "gm_hb_hold": {
+    "name": "Bot giữ góc",
+    "options": {
+      "0": "Bật",
+      "1": "Tắt"
+    }
+  },
+  "bot_profile_db": {
+    "name": "Đội hình bot",
+    "options": {
+      "0": "Cổ điển",
+      "1": "Nâng cấp (map sau)"
+    }
+  },
+  "bot_stop": {
+    "name": "Đóng băng bot",
+    "options": {
+      "0": "Không",
+      "1": "Có"
+    }
+  },
+  "gm_autodiff": {
+    "name": "Độ khó tự động",
+    "options": {
+      "0": "Tắt",
+      "1": "Bật (bot theo phong độ của bạn)"
+    }
+  },
+  "gm_regulars": {
+    "name": "Tên bot",
+    "options": {
+      "0": "Quen mặt & clan tag",
+      "1": "Tên CZ cổ điển"
+    }
+  },
+  "gm_churn": {
+    "name": "Người ra người vào",
+    "options": {
+      "0": "Tắt",
+      "1": "Thỉnh thoảng",
+      "2": "Server đông"
+    }
+  },
+  "gm_hb_habits": {
+    "name": "Bot chơi đúng tính cách",
+    "options": {
+      "0": "Bật",
+      "1": "Tắt"
+    }
+  },
+  "gm_hb_tilt": {
+    "name": "Bot cay cú & hoảng",
+    "options": {
+      "0": "Bật",
+      "1": "Tắt"
+    }
+  },
+  "gm_hb_showoff": {
+    "name": "Bot khoe mẽ",
+    "options": {
+      "0": "Bật",
+      "1": "Tắt"
+    }
+  },
+  "gm_hb_afk": {
+    "name": "Bot AFK",
+    "options": {
+      "0": "Bật",
+      "1": "Tắt"
+    }
+  },
+  "gm_hb_sprays": {
+    "name": "Bot xịt spray",
+    "options": {
+      "0": "Bật",
+      "1": "Tắt"
+    }
+  },
+  "gm_hb_radio": {
+    "name": "Thêm câu radio",
+    "options": {
+      "0": "Bật",
+      "1": "Tắt"
+    }
+  },
+  "gm_hb_disrespect": {
+    "name": "Bot được phép thô lỗ",
+    "options": {
+      "0": "Bật",
+      "1": "Tắt"
+    }
+  },
+  "gm_bf_weapons": {
+    "name": "Bot nghịch súng",
+    "options": {
+      "0": "Bật",
+      "1": "Tắt"
+    }
+  },
+  "gm_bf_spawn": {
+    "name": "Bot quậy ở spawn",
+    "options": {
+      "0": "Bật",
+      "1": "Tắt"
+    }
+  },
+  "gm_bf_flashlight": {
+    "name": "Bot bật tắt đèn pin",
+    "options": {
+      "0": "Bật",
+      "1": "Tắt"
+    }
+  },
+  "gm_bf_salute": {
+    "name": "Bot chào đồng đội",
+    "options": {
+      "0": "Bật",
+      "1": "Tắt"
+    }
+  },
+  "gm_bf_look": {
+    "name": "Bot nhìn quanh",
+    "options": {
+      "0": "Bật",
+      "1": "Tắt"
+    }
+  },
+  "gm_bf_celebrate": {
+    "name": "Bot ăn mừng thắng",
+    "options": {
+      "0": "Bật",
+      "1": "Tắt"
+    }
+  },
+  "gm_bf_breakables": {
+    "name": "Bot bắn đồ vỡ được",
+    "options": {
+      "0": "Bật",
+      "1": "Tắt"
+    }
+  },
+  "gm_bf_drop": {
+    "name": "Bot drop súng cho đồng đội",
+    "options": {
+      "0": "Bật",
+      "1": "Tắt"
+    }
+  },
+  "gm_bf_bad": {
+    "name": "Tật xấu của gà mới",
+    "options": {
+      "0": "Bật",
+      "1": "Tắt"
+    }
+  },
+  "gm_bf_cheeky": {
+    "name": "Bot láu cá",
+    "options": {
+      "0": "Bật",
+      "1": "Tắt"
+    }
+  },
+  "gm_botchat": {
+    "name": "Chat chữ",
+    "options": {
+      "0": "Tắt",
+      "1": "Thỉnh thoảng",
+      "2": "Thường",
+      "3": "Nói nhiều"
+    }
+  },
+  "gm_botchat_humans": {
+    "name": "Bot trả lời chat",
+    "options": {
+      "0": "Bật",
+      "1": "Tắt"
+    }
+  },
+  "gm_botchat_deadchat": {
+    "name": "Chat của bot đã chết",
+    "options": {
+      "0": "Ai cũng thấy",
+      "1": "Chỉ người chết"
+    }
+  },
+  "gm_botchat_stop": {
+    "name": "Bot dừng lại để gõ",
+    "options": {
+      "0": "Bật",
+      "1": "Tắt"
+    }
+  },
+  "gm_botchat_obey": {
+    "name": "Bot nghe lệnh",
+    "options": {
+      "0": "Hiếm khi",
+      "1": "Tùy bot",
+      "2": "Phần lớn",
+      "3": "Luôn luôn"
+    }
+  },
+  "gm_clans": {
+    "name": "Clan đi cùng nhau",
+    "options": {
+      "0": "Bật",
+      "1": "Tắt"
+    }
+  },
+  "gm_botjoin": {
+    "name": "Bot vào lác đác",
+    "options": {
+      "0": "Bật",
+      "1": "Tắt"
+    }
+  },
+  "gm_botvotes": {
+    "name": "Bot vote map",
+    "options": {
+      "0": "Bật",
+      "1": "Tắt"
+    }
+  },
+  "gm_botping": {
+    "name": "Bot hiện ping",
+    "options": {
+      "0": "Bật",
+      "1": "Tắt"
+    }
+  },
+  "gm_rtv": {
+    "name": "Vote đổi map (rtv)",
+    "options": {
+      "0": "Bật",
+      "1": "Tắt"
+    }
+  },
+  "gm_modevote": {
+    "name": "Vote chế độ",
+    "options": {
+      "0": "Bật",
+      "1": "Tắt"
+    }
+  },
+  "gm_modevote_every": {
+    "name": "Đổi chế độ cuối map",
+    "options": {
+      "0": "Tắt",
+      "1": "Mỗi 2 map",
+      "2": "Mỗi 3 map",
+      "3": "Mỗi 5 map"
+    }
+  },
+  "gm_moderotate": {
+    "name": "Cách đổi chế độ",
+    "options": {
+      "0": "Người chơi vote",
+      "1": "Tiếp theo trong danh sách",
+      "2": "Ngẫu nhiên trong danh sách"
+    }
+  },
+  "gm_welcome": {
+    "name": "Màn hình chào",
+    "options": {
+      "0": "Mỗi lần vào",
+      "1": "Mỗi map",
+      "2": "Tắt"
+    }
+  },
+  "gm_atmo_adverts": {
+    "name": "Quảng cáo server",
+    "options": {
+      "0": "Bật",
+      "1": "Tắt"
+    }
+  },
+  "gm_atmo_spec": {
+    "name": "Bot ngồi xem",
+    "options": {
+      "0": "Bật",
+      "1": "Tắt"
+    }
+  },
+  "wc3_xp_multiplier": {
+    "name": "Tốc độ lên cấp",
+    "options": {
+      "0": "Rất nhanh",
+      "1": "Nhanh",
+      "2": "Thường",
+      "3": "Chậm (gốc)"
+    }
+  },
+  "wc3_start_level": {
+    "name": "Cấp khởi đầu",
+    "options": {
+      "0": "0",
+      "1": "2",
+      "2": "4",
+      "3": "6"
+    }
+  },
+  "wc3_races": {
+    "name": "Chủng tộc",
+    "options": {
+      "0": "8 chuẩn",
+      "1": "Thêm Chameleon"
+    }
+  },
+  "wc3_ult_cooldown": {
+    "name": "Hồi chiêu cuối",
+    "options": {
+      "0": "Ngắn",
+      "1": "Thường",
+      "2": "Dài"
+    }
+  },
+  "wc3_bot_buy_item": {
+    "name": "Bot mua vật phẩm",
+    "options": {
+      "0": "Không bao giờ",
+      "1": "Đôi khi",
+      "2": "Thường xuyên",
+      "3": "Luôn luôn"
+    }
+  },
+  "zp_sniper_chance": {
+    "name": "Round Sniper",
+    "options": {
+      "0": "Thường xuyên",
+      "1": "Đôi khi",
+      "2": "Hiếm"
+    }
+  },
+  "zp_assassin_enable": {
+    "name": "Round Assassin",
+    "options": {
+      "0": "Bật",
+      "1": "Tắt"
+    }
+  },
+  "zp_starting_ammo_packs": {
+    "name": "Ammo pack khởi đầu",
+    "options": {
+      "0": "5",
+      "1": "20",
+      "2": "100"
+    }
+  },
+  "hns_hidetime": {
+    "name": "Thời gian trốn",
+    "options": {
+      "0": "5 giây",
+      "1": "10 giây",
+      "2": "15 giây",
+      "3": "20 giây"
+    }
+  },
+  "hns_hiders_flashbangs": {
+    "name": "Flash cho người trốn",
+    "options": {
+      "0": "Không",
+      "1": "Một",
+      "2": "Hai"
+    }
+  },
+  "hns_semiclip": {
+    "name": "Đi xuyên người chơi",
+    "options": {
+      "0": "Tắt",
+      "1": "Đồng đội",
+      "2": "Mọi người"
+    }
+  },
+  "pbr_deathmatch": {
+    "name": "Hồi sinh Paintball",
+    "options": {
+      "0": "Loại trực tiếp",
+      "1": "Hồi sinh sau 3 giây"
+    }
+  },
+  "pbmoves_enabled": {
+    "name": "Chạy nhanh (chuột phải)",
+    "options": {
+      "0": "Bật",
+      "1": "Tắt"
+    }
+  },
+  "kz_hook_prize": {
+    "name": "Móc kéo khi về đích",
+    "options": {
+      "0": "Bật",
+      "1": "Tắt"
+    }
+  },
+  "deathrun_lifesystem": {
+    "name": "Mạng thêm",
+    "options": {
+      "0": "Không",
+      "1": "Một",
+      "2": "Hai"
+    }
+  },
+  "lst_waves": {
+    "name": "Số đợt",
+    "options": {
+      "0": "5",
+      "1": "10",
+      "2": "15",
+      "3": "Vô tận"
+    }
+  },
+  "lst_difficulty": {
+    "name": "Độ khó đợt",
+    "options": {
+      "0": "Dễ",
+      "1": "Thường",
+      "2": "Khó",
+      "3": "Ác mộng"
+    }
+  },
+  "lst_revive": {
+    "name": "Thời gian cứu dậy",
+    "options": {
+      "0": "Tắt",
+      "1": "15 giây",
+      "2": "30 giây",
+      "3": "60 giây"
+    }
+  },
+  "br_squad": {
+    "name": "Tổ đội",
+    "options": {
+      "0": "Một mình",
+      "1": "Đôi",
+      "2": "Tổ đội 4"
+    }
+  },
+  "br_start": {
+    "name": "Khởi đầu với",
+    "options": {
+      "0": "Dao",
+      "1": "Dao và súng lục"
+    }
+  },
+  "br_drop": {
+    "name": "Thời gian nhặt đồ",
+    "options": {
+      "0": "10 giây",
+      "1": "20 giây",
+      "2": "40 giây"
+    }
+  },
+  "br_zone_start": {
+    "name": "Vùng bắt đầu sau",
+    "options": {
+      "0": "20 giây",
+      "1": "40 giây",
+      "2": "90 giây"
+    }
+  },
+  "lst_overrun": {
+    "name": "Căn cứ thất thủ sau",
+    "options": {
+      "0": "10 giây",
+      "1": "15 giây",
+      "2": "25 giây",
+      "3": "Không bao giờ"
+    }
+  },
+  "lst_last_chance": {
+    "name": "Cơ hội cuối của bot",
+    "options": {
+      "0": "15 giây",
+      "1": "30 giây",
+      "2": "60 giây",
+      "3": "Bot tự đánh tiếp"
+    }
+  },
+  "lst_lives": {
+    "name": "Mạng ở Ác mộng",
+    "options": {
+      "0": "3",
+      "1": "5",
+      "2": "10"
+    }
+  },
+  "lst_shopkeeper": {
+    "name": "Người bán hàng",
+    "options": {
+      "0": "Barney",
+      "1": "G-Man",
+      "2": "Không ai (map sau)"
+    }
+  },
+  "lst_buy_anywhere": {
+    "name": "Mua ở mọi nơi",
+    "options": {
+      "0": "Tắt",
+      "1": "Giữa các đợt"
+    }
+  },
+  "lst_creatures": {
+    "name": "Kẻ địch",
+    "options": {
+      "0": "Sinh vật (map sau)",
+      "1": "Bot zombie"
+    }
+  },
+  "deathrun_giveusp": {
+    "name": "Người chạy có USP",
+    "options": {
+      "0": "Không",
+      "1": "Có"
+    }
+  },
+  "dr_bot_traps": {
+    "name": "Bot bật bẫy",
+    "options": {
+      "0": "Bật",
+      "1": "Tắt"
+    }
+  },
+  "dr_bot_trap_chance": {
+    "name": "Độ hăng bật bẫy",
+    "options": {
+      "0": "Thấp",
+      "1": "Thường",
+      "2": "Cao"
+    }
+  },
+  "bb_build_time": {
+    "name": "Thời gian xây",
+    "options": {
+      "0": "45 giây",
+      "1": "90 giây",
+      "2": "145 giây"
+    }
+  },
+  "bb_bot_zombie_classes": {
+    "name": "Class zombie của bot",
+    "options": {
+      "0": "Cơ bản",
+      "1": "3",
+      "2": "6",
+      "3": "Tất cả"
+    }
+  },
+  "sj_score": {
+    "name": "Số bàn để thắng",
+    "options": {
+      "0": "5",
+      "1": "10",
+      "2": "15",
+      "3": "25"
+    }
+  },
+  "sj_random": {
+    "name": "Xáo đội",
+    "options": {
+      "0": "Không",
+      "1": "Có"
+    }
+  },
+  "sj_bots": {
+    "name": "Bot đuổi bóng",
+    "options": {
+      "0": "Bật",
+      "1": "Tắt"
+    }
+  },
+  "sh_maxpowers": {
+    "name": "Số hero tối đa",
+    "options": {
+      "0": "3",
+      "1": "5",
+      "2": "10",
+      "3": "15"
+    }
+  },
+  "sh_minlevel": {
+    "name": "Cấp khởi đầu",
+    "options": {
+      "0": "0",
+      "1": "1",
+      "2": "3",
+      "3": "5"
+    }
+  },
+  "sh_maxbinds": {
+    "name": "Hero dùng phím",
+    "options": {
+      "0": "1",
+      "1": "2",
+      "2": "3"
+    }
+  },
+  "sh_bot_powers": {
+    "name": "Bot dùng sức mạnh",
+    "options": {
+      "0": "Bật",
+      "1": "Tắt"
+    }
+  },
+  "gm_jb_ratio": {
+    "name": "Tù nhân mỗi cai ngục",
+    "options": {
+      "0": "2",
+      "1": "3",
+      "2": "4",
+      "3": "5"
+    }
+  },
+  "gm_jb_warden_wait": {
+    "name": "Chọn quản ngục sau",
+    "options": {
+      "0": "3 giây",
+      "1": "6 giây",
+      "2": "10 giây",
+      "3": "15 giây"
+    }
+  },
+  "gm_jb_autoopen": {
+    "name": "Tự mở buồng giam",
+    "options": {
+      "0": "Sau 30 giây",
+      "1": "Sau 60 giây",
+      "2": "Sau 90 giây",
+      "3": "Không bao giờ"
+    }
+  },
+  "gm_jb_first_freeday": {
+    "name": "Ngày 1 là freeday",
+    "options": {
+      "0": "Có",
+      "1": "Không"
+    }
+  },
+  "gm_jb_warn": {
+    "name": "Cảnh báo trước KOS",
+    "options": {
+      "0": "Bật",
+      "1": "Tắt"
+    }
+  },
+  "gm_jb_restricted": {
+    "name": "Khu vực cấm",
+    "options": {
+      "0": "Bật",
+      "1": "Tắt"
+    }
+  },
+  "gm_jb_freekill_limit": {
+    "name": "Freekill trước khi bị đổi phe",
+    "options": {
+      "0": "2",
+      "1": "3",
+      "2": "5",
+      "3": "Không bao giờ"
+    }
+  },
+  "gm_jb_games": {
+    "name": "Trò chơi của quản ngục",
+    "options": {
+      "0": "Bật",
+      "1": "Tắt"
+    }
+  },
+  "gm_jb_game_streak": {
+    "name": "Cùng trò liên tiếp",
+    "options": {
+      "0": "Tối đa 1",
+      "1": "Tối đa 2",
+      "2": "Tối đa 3",
+      "3": "Tối đa 5"
+    }
+  },
+  "gm_jb_auto_fd": {
+    "name": "Freeday tự động",
+    "options": {
+      "0": "Bật",
+      "1": "Tắt"
+    }
+  },
+  "gm_jb_order_deadline": {
+    "name": "Lệnh đầu tiên trong",
+    "options": {
+      "0": "30 giây",
+      "1": "60 giây",
+      "2": "90 giây",
+      "3": "Không giới hạn"
+    }
+  },
+  "gm_jb_takeover": {
+    "name": "Thời gian giành quản ngục",
+    "options": {
+      "0": "5 giây",
+      "1": "10 giây",
+      "2": "20 giây"
+    }
+  },
+  "gm_jb_lr": {
+    "name": "Last request",
+    "options": {
+      "0": "Bật",
+      "1": "Tắt"
+    }
+  },
+  "gm_jb_lr_max": {
+    "name": "Số trận last request",
+    "options": {
+      "0": "1",
+      "1": "3",
+      "2": "5"
+    }
+  },
+  "gm_jb_lr_types": {
+    "name": "Loại đấu",
+    "options": {
+      "0": "Tất cả",
+      "1": "Chỉ cổ điển"
+    }
+  },
+  "gm_jb_special": {
+    "name": "Ngày đặc biệt",
+    "options": {
+      "0": "Bật",
+      "1": "Tắt"
+    }
+  },
+  "gm_jb_special_chance": {
+    "name": "Tỉ lệ ngày đặc biệt",
+    "options": {
+      "0": "Hiếm",
+      "1": "Thường",
+      "2": "Hay có"
+    }
+  },
+  "gm_jb_special_max": {
+    "name": "Ngày đặc biệt mỗi map",
+    "options": {
+      "0": "1",
+      "1": "2",
+      "2": "4"
+    }
+  },
+  "gm_jb_rebels": {
+    "name": "Bot tù nhân nổi loạn",
+    "options": {
+      "0": "Không bao giờ",
+      "1": "Ít",
+      "2": "Thường",
+      "3": "Nhiều"
+    }
+  },
+  "gm_jb_escort": {
+    "name": "Bot cai ngục áp giải",
+    "options": {
+      "0": "Bật",
+      "1": "Tắt"
+    }
+  },
+  "gm_jb_posts": {
+    "name": "Bot cai ngục giữ vị trí",
+    "options": {
+      "0": "Bật",
+      "1": "Tắt"
+    }
+  },
+  "gm_race_laps": {
+    "name": "Số vòng",
+    "options": {
+      "0": "1",
+      "1": "3",
+      "2": "5",
+      "3": "10"
+    }
+  },
+  "gm_race_pvp": {
+    "name": "Tay đua được đánh nhau",
+    "options": {
+      "0": "Không",
+      "1": "Có"
+    }
+  },
+  "gm_race_wait": {
+    "name": "Chờ sau người thắng",
+    "options": {
+      "0": "15 giây",
+      "1": "30 giây",
+      "2": "60 giây"
+    }
+  },
+  "gm_ze_zombie_health": {
+    "name": "Máu zombie",
+    "options": {
+      "0": "2500",
+      "1": "5000",
+      "2": "10000"
+    }
+  },
+  "gm_ze_knockback": {
+    "name": "Độ đẩy lùi",
+    "options": {
+      "0": "1,5x",
+      "1": "2,5x",
+      "2": "4x"
+    }
+  },
+  "gm_ze_first_per": {
+    "name": "Zombie đầu tiên",
+    "options": {
+      "0": "1 mỗi 6 người",
+      "1": "1 mỗi 8 người",
+      "2": "1 mỗi 12 người"
+    }
+  },
+  "amx_language": {
+    "name": "Ngôn ngữ server",
+    "options": {
+      "0": "English",
+      "1": "Русский",
+      "2": "Українська",
+      "3": "Polski",
+      "4": "Deutsch",
+      "5": "Español",
+      "6": "Português (BR)",
+      "7": "Türkçe",
+      "8": "Latviešu",
+      "9": "简体中文"
+    }
+  },
+  "bot_allow_pistols": {
+    "name": "Bot dùng súng lục",
+    "options": {
+      "0": "Có",
+      "1": "Không"
+    }
+  },
+  "bot_allow_shotguns": {
+    "name": "Bot dùng shotgun",
+    "options": {
+      "0": "Có",
+      "1": "Không"
+    }
+  },
+  "bot_allow_sub_machine_guns": {
+    "name": "Bot dùng tiểu liên",
+    "options": {
+      "0": "Có",
+      "1": "Không"
+    }
+  },
+  "bot_allow_rifles": {
+    "name": "Bot dùng súng trường",
+    "options": {
+      "0": "Có",
+      "1": "Không"
+    }
+  },
+  "bot_allow_machine_guns": {
+    "name": "Bot dùng súng máy",
+    "options": {
+      "0": "Có",
+      "1": "Không"
+    }
+  },
+  "bot_allow_snipers": {
+    "name": "Bot dùng súng tỉa",
+    "options": {
+      "0": "Có",
+      "1": "Không"
+    }
+  },
+  "bot_allow_grenades": {
+    "name": "Bot dùng lựu đạn",
+    "options": {
+      "0": "Có",
+      "1": "Không"
+    }
+  },
+  "bot_defer_to_human": {
+    "name": "Để nhiệm vụ cho tôi",
+    "options": {
+      "0": "Tắt",
+      "1": "Bật"
+    }
+  },
+  "bot_walk": {
+    "name": "Bot chỉ đi bộ",
+    "options": {
+      "0": "Tắt",
+      "1": "Bật"
+    }
+  },
+  "bot_allow_rogues": {
+    "name": "Bot tự tung tự tác",
+    "options": {
+      "0": "Vài bot",
+      "1": "Không"
+    }
+  },
+  "bot_quota_mode": {
+    "name": "Cách tính số bot",
+    "options": {
+      "0": "Cố định",
+      "1": "Lấp đầy server",
+      "2": "Theo mỗi người"
+    }
+  },
+  "bot_zombie": {
+    "name": "Bot hòa bình",
+    "options": {
+      "0": "Tắt",
+      "1": "Bật (không đi, không bắn)"
+    }
+  },
+  "mp_roundtime": {
+    "name": "Thời gian round",
+    "options": {
+      "0": "1:45",
+      "1": "3:00",
+      "2": "5:00",
+      "3": "6:00",
+      "4": "9:00"
+    }
+  },
+  "mp_freezetime": {
+    "name": "Freeze time",
+    "options": {
+      "0": "0 giây",
+      "1": "3 giây",
+      "2": "6 giây",
+      "3": "10 giây"
+    }
+  },
+  "mp_buytime": {
+    "name": "Thời gian mua đồ",
+    "options": {
+      "0": "Không",
+      "1": "0:15",
+      "2": "0:30",
+      "3": "1:30",
+      "4": "3:00",
+      "5": "9:00"
+    }
+  },
+  "mp_startmoney": {
+    "name": "Tiền khởi đầu",
+    "options": {
+      "0": "$800",
+      "1": "$3000",
+      "2": "$8000",
+      "3": "$16000"
+    }
+  },
+  "mp_friendlyfire": {
+    "name": "Bắn đồng đội",
+    "options": {
+      "0": "Tắt",
+      "1": "Bật"
+    }
+  },
+  "mp_autoteambalance": {
+    "name": "Cân bằng đội",
+    "options": {
+      "0": "Tự động",
+      "1": "Tắt"
+    }
+  },
+  "mp_limitteams": {
+    "name": "Chênh lệch đội tối đa",
+    "options": {
+      "0": "2 người",
+      "1": "1 người",
+      "2": "3 người",
+      "3": "Không giới hạn"
+    }
+  },
+  "mp_forcerespawn": {
+    "name": "Hồi sinh",
+    "options": {
+      "0": "Tắt",
+      "1": "Sau 1 giây",
+      "2": "Sau 3 giây",
+      "3": "Sau 5 giây"
+    }
+  },
+  "mp_respawn_immunitytime": {
+    "name": "Bảo vệ khi spawn",
+    "options": {
+      "0": "Tắt",
+      "1": "2 giây",
+      "2": "3 giây",
+      "3": "5 giây"
+    }
+  },
+  "mp_timelimit": {
+    "name": "Giới hạn thời gian map",
+    "options": {
+      "0": "Không",
+      "1": "10 phút",
+      "2": "20 phút",
+      "3": "30 phút",
+      "4": "45 phút",
+      "5": "60 phút"
+    }
+  },
+  "mp_maxrounds": {
+    "name": "Giới hạn round",
+    "options": {
+      "0": "Không",
+      "1": "10",
+      "2": "16",
+      "3": "30"
+    }
+  },
+  "mp_buy_anywhere": {
+    "name": "Mua ở mọi nơi",
+    "options": {
+      "0": "Tắt",
+      "1": "Bật"
+    }
+  },
+  "mp_round_infinite": {
+    "name": "Round vô tận",
+    "options": {
+      "0": "Tắt",
+      "1": "Bật"
+    }
+  },
+  "mp_falldamage": {
+    "name": "Sát thương khi rơi",
+    "options": {
+      "0": "Bật",
+      "1": "Tắt"
+    }
+  },
+  "mp_footsteps": {
+    "name": "Tiếng bước chân",
+    "options": {
+      "0": "Bật",
+      "1": "Tắt"
+    }
+  },
+  "mp_free_armor": {
+    "name": "Giáp miễn phí",
+    "options": {
+      "0": "Tắt",
+      "1": "Giáp",
+      "2": "Giáp + mũ"
+    }
+  },
+  "mp_auto_reload_weapons": {
+    "name": "Tự nạp đạn",
+    "options": {
+      "0": "Tắt",
+      "1": "Bật"
+    }
+  },
+  "mp_weapons_allow_map_placed": {
+    "name": "Súng có sẵn trên map",
+    "options": {
+      "0": "Giữ",
+      "1": "Gỡ bỏ"
+    }
+  },
+  "mp_scoreboard_showhealth": {
+    "name": "Máu trên bảng điểm",
+    "options": {
+      "0": "Hiện",
+      "1": "Ẩn"
+    }
+  },
+  "mp_scoreboard_showmoney": {
+    "name": "Tiền trên bảng điểm",
+    "options": {
+      "0": "Hiện",
+      "1": "Ẩn"
+    }
+  },
+  "gm_nobomb": {
+    "name": "Cài bom",
+    "options": {
+      "0": "Cho phép",
+      "1": "Tắt"
+    }
+  },
+  "gg_block_objectives": {
+    "name": "Bom & con tin",
+    "options": {
+      "0": "Bật",
+      "1": "Tắt"
+    }
+  },
+  "mp_c4timer": {
+    "name": "Hẹn giờ C4",
+    "options": {
+      "0": "25 giây",
+      "1": "35 giây",
+      "2": "45 giây"
+    }
+  },
+  "gmdm_random_spawns": {
+    "name": "Điểm spawn",
+    "options": {
+      "0": "Ngẫu nhiên",
+      "1": "Spawn theo đội"
+    }
+  },
+  "gmdm_respawn_delay": {
+    "name": "Chờ hồi sinh",
+    "options": {
+      "0": "0,5 giây",
+      "1": "1,5 giây",
+      "2": "3 giây",
+      "3": "5 giây"
+    }
+  },
+  "gmdm_protect": {
+    "name": "Bảo vệ khi spawn",
+    "options": {
+      "0": "Tắt",
+      "1": "2 giây",
+      "2": "4 giây"
+    }
+  },
+  "gmdm_guns": {
+    "name": "Menu súng",
+    "options": {
+      "0": "Tất cả",
+      "1": "Súng trường",
+      "2": "Tiểu liên & shotgun",
+      "3": "Súng tỉa",
+      "4": "Chỉ súng lục"
+    }
+  },
+  "gmdm_grenade": {
+    "name": "Lựu đạn miễn phí",
+    "options": {
+      "0": "Có",
+      "1": "Không"
+    }
+  },
+  "gg_dm": {
+    "name": "Hồi sinh",
+    "options": {
+      "0": "Ngay lập tức",
+      "1": "Round sau"
+    }
+  },
+  "gg_dm_spawn_random": {
+    "name": "Điểm spawn",
+    "options": {
+      "0": "Ngẫu nhiên",
+      "1": "Spawn theo đội"
+    }
+  },
+  "gg_dm_spawn_delay": {
+    "name": "Chờ hồi sinh",
+    "options": {
+      "0": "0,5 giây",
+      "1": "1,5 giây",
+      "2": "3 giây",
+      "3": "5 giây"
+    }
+  },
+  "gg_dm_sp_time": {
+    "name": "Bảo vệ khi spawn",
+    "options": {
+      "0": "Tắt",
+      "1": "2 giây",
+      "2": "4 giây"
+    }
+  },
+  "gm_gg_order": {
+    "name": "Thứ tự súng",
+    "options": {
+      "0": "Cổ điển",
+      "1": "Không shotgun",
+      "2": "Ván ngắn",
+      "3": "Súng to trước",
+      "4": "Súng lục & súng tỉa"
+    }
+  },
+  "gg_warmup_timer_setting": {
+    "name": "Khởi động",
+    "options": {
+      "0": "Tắt",
+      "1": "30 giây",
+      "2": "60 giây"
+    }
+  },
+  "gg_ignore_bots": {
+    "name": "Bot được thắng",
+    "options": {
+      "0": "Có",
+      "1": "Không"
+    }
+  },
+  "gg_kills_per_lvl": {
+    "name": "Kill mỗi khẩu",
+    "options": {
+      "0": "1",
+      "1": "2",
+      "2": "3",
+      "3": "5"
+    }
+  },
+  "gg_kills_botmod": {
+    "name": "Kill bot được tính",
+    "options": {
+      "0": "Đủ",
+      "1": "Một nửa"
+    }
+  },
+  "gg_turbo": {
+    "name": "Súng mới",
+    "options": {
+      "0": "Ngay lập tức",
+      "1": "Lần spawn sau"
+    }
+  },
+  "gg_knife_pro": {
+    "name": "Dao cướp cấp",
+    "options": {
+      "0": "Có",
+      "1": "Không"
+    }
+  },
+  "gg_nade_glock": {
+    "name": "Súng lục kèm lựu đạn",
+    "options": {
+      "0": "Có",
+      "1": "Không"
+    }
+  },
+  "zp_deathmatch": {
+    "name": "Hồi sinh",
+    "options": {
+      "0": "Tắt",
+      "1": "Thành người",
+      "2": "Thành zombie",
+      "3": "Ngẫu nhiên",
+      "4": "Cân bằng"
+    }
+  },
+  "zp_spawn_delay": {
+    "name": "Chờ hồi sinh",
+    "options": {
+      "0": "2 giây",
+      "1": "5 giây",
+      "2": "10 giây"
+    }
+  },
+  "zp_zombie_health_scale": {
+    "name": "Máu zombie",
+    "options": {
+      "0": "Một nửa",
+      "1": "Thường",
+      "2": "1,5x",
+      "3": "Gấp đôi"
+    }
+  },
+  "zp_zombie_speed_scale": {
+    "name": "Tốc độ zombie",
+    "options": {
+      "0": "Chậm hơn",
+      "1": "Thường",
+      "2": "Nhanh hơn",
+      "3": "Nhanh hơn nhiều"
+    }
+  },
+  "zp_zombie_first_hp": {
+    "name": "Máu zombie đầu tiên",
+    "options": {
+      "0": "Thường",
+      "1": "Gấp đôi",
+      "2": "Gấp ba"
+    }
+  },
+  "zp_human_speed": {
+    "name": "Tốc độ người",
+    "options": {
+      "0": "Theo súng",
+      "1": "Thường",
+      "2": "Nhanh"
+    }
+  },
+  "zp_nvg_give": {
+    "name": "Nhìn đêm",
+    "options": {
+      "0": "Tự bật",
+      "1": "Trong túi đồ",
+      "2": "Không"
+    }
+  },
+  "zp_human_health": {
+    "name": "Máu người",
+    "options": {
+      "0": "100",
+      "1": "200",
+      "2": "500"
+    }
+  },
+  "gm_zp_specials": {
+    "name": "Round đặc biệt",
+    "options": {
+      "0": "Thường xuyên",
+      "1": "Đôi khi",
+      "2": "Hiếm"
+    }
+  },
+  "zp_nem_enabled": {
+    "name": "Round Nemesis",
+    "options": {
+      "0": "Bật",
+      "1": "Tắt"
+    }
+  },
+  "zp_surv_enabled": {
+    "name": "Round Survivor",
+    "options": {
+      "0": "Bật",
+      "1": "Tắt"
+    }
+  },
+  "gm_weapons": {
+    "name": "Vũ khí",
+    "options": {
+      "0": "Tất cả",
+      "1": "Dao",
+      "2": "Súng lục",
+      "3": "Deagle",
+      "4": "AWP",
+      "5": "Scout",
+      "6": "Lựu đạn"
+    }
+  },
+  "sv_gravity": {
+    "name": "Trọng lực",
+    "options": {
+      "0": "Thường",
+      "1": "Thấp",
+      "2": "Thấp hơn",
+      "3": "Scoutz & Knivez"
+    }
+  },
+  "sv_airaccelerate": {
+    "name": "Điều khiển trên không",
+    "options": {
+      "0": "Thường",
+      "1": "Surf / bhop"
+    }
+  },
+  "gm_infammo": {
+    "name": "Đạn vô hạn",
+    "options": {
+      "0": "Tắt",
+      "1": "Bật"
+    }
+  },
+  "gm_hsonly": {
+    "name": "Chỉ tính headshot",
+    "options": {
+      "0": "Tắt",
+      "1": "Bật"
+    }
+  },
+  "zp_lighting": {
+    "name": "Độ tối zombie",
+    "options": {
+      "0": "Tối om",
+      "1": "Rất tối",
+      "2": "Tối",
+      "3": "Mờ",
+      "4": "Sáng bình thường"
+    }
+  },
+  "gm_autobhop": {
+    "name": "Bhop tự động",
+    "options": {
+      "0": "Tắt",
+      "1": "Bật"
+    }
+  },
+  "gm_tracers": {
+    "name": "Vệt đạn",
+    "options": {
+      "0": "Tắt",
+      "1": "Vệt đạn",
+      "2": "Laser"
+    }
+  },
+  "gm_dmgnumbers": {
+    "name": "Số sát thương",
+    "options": {
+      "0": "Tắt",
+      "1": "Bật"
+    }
+  },
+  "mp_infinite_grenades": {
+    "name": "Lựu đạn vô hạn",
+    "options": {
+      "0": "Tắt",
+      "1": "Bật"
+    }
+  },
+  "gm_impacts": {
+    "name": "Hiện vết đạn",
+    "options": {
+      "0": "Tắt",
+      "1": "Bật"
+    }
+  },
+  "gm_nadetrail": {
+    "name": "Vệt lựu đạn",
+    "options": {
+      "0": "Tắt",
+      "1": "Bật"
+    }
+  },
+  "gm_autorespawn": {
+    "name": "Hồi sinh tôi ngay",
+    "options": {
+      "0": "Tắt",
+      "1": "Bật"
+    }
+  },
+  "gm_infmoney": {
+    "name": "Tiền vô hạn",
+    "options": {
+      "0": "Tắt",
+      "1": "Bật"
+    }
+  }
+}

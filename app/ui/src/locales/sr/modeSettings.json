@@ -1,0 +1,1628 @@
+{
+  "bot_quota": {
+    "name": "Broj botova"
+  },
+  "gm_mappresets": {
+    "name": "Preseti mapa",
+    "options": {
+      "0": "Isklj.",
+      "1": "Uklj."
+    }
+  },
+  "bot_difficulty": {
+    "name": "Težina",
+    "options": {
+      "0": "Lako",
+      "1": "Normalno",
+      "2": "Teško",
+      "3": "Ekspert"
+    }
+  },
+  "gm_bot_weapons": {
+    "name": "Oružje botova",
+    "options": {
+      "0": "Bilo koje",
+      "1": "Pištolji",
+      "2": "Snajperi",
+      "3": "Noževi"
+    }
+  },
+  "bot_chatter": {
+    "name": "Glasovni callouti",
+    "options": {
+      "0": "Normalno",
+      "1": "Minimalno",
+      "2": "Samo radio",
+      "3": "Isklj."
+    }
+  },
+  "bot_join_team": {
+    "name": "Tim botova",
+    "options": {
+      "0": "Bilo koji",
+      "1": "Teroristi",
+      "2": "CT"
+    }
+  },
+  "gm_botstyle": {
+    "name": "Stil botova",
+    "options": {
+      "0": "Originalni",
+      "1": "Lobi za početnike",
+      "2": "Javni server",
+      "3": "Mešoviti lobi",
+      "4": "LAN žurka",
+      "5": "Matchmaking",
+      "6": "Veterani",
+      "7": "Stara garda",
+      "8": "Puna koncentracija",
+      "9": "Bogovi",
+      "10": "Hakeri"
+    }
+  },
+  "gm_mood": {
+    "name": "Raspoloženje lobija",
+    "options": {
+      "0": "Prijateljski",
+      "1": "Normalno",
+      "2": "Toksično"
+    }
+  },
+  "gm_hb_reaction": {
+    "name": "Ljudske reakcije",
+    "options": {
+      "0": "Uklj.",
+      "1": "Isklj."
+    }
+  },
+  "gm_hb_aim": {
+    "name": "Ljudski nišan i rafali",
+    "options": {
+      "0": "Uklj.",
+      "1": "Isklj."
+    }
+  },
+  "gm_hb_mistakes": {
+    "name": "Greške botova",
+    "options": {
+      "0": "Uklj.",
+      "1": "Isklj."
+    }
+  },
+  "gm_hb_bhop": {
+    "name": "Pro botovi bunnyhop",
+    "options": {
+      "0": "Uklj.",
+      "1": "Isklj."
+    }
+  },
+  "gm_hack_level": {
+    "name": "Koliko očigledno",
+    "options": {
+      "0": "Prikriveni",
+      "1": "Mešoviti",
+      "2": "Rage"
+    }
+  },
+  "gm_hack_wall": {
+    "name": "Wallhack i ESP",
+    "options": {
+      "0": "Uklj.",
+      "1": "Isklj."
+    }
+  },
+  "gm_hack_aim": {
+    "name": "Aimbot",
+    "options": {
+      "0": "Uklj.",
+      "1": "Isklj."
+    }
+  },
+  "gm_hack_trigger": {
+    "name": "Triggerbot",
+    "options": {
+      "0": "Uklj.",
+      "1": "Isklj."
+    }
+  },
+  "gm_hack_spin": {
+    "name": "Spinbot",
+    "options": {
+      "0": "Uklj.",
+      "1": "Isklj."
+    }
+  },
+  "gm_hack_recoil": {
+    "name": "No recoil",
+    "options": {
+      "0": "Uklj.",
+      "1": "Isklj."
+    }
+  },
+  "gm_hack_spread": {
+    "name": "No spread",
+    "options": {
+      "0": "Uklj.",
+      "1": "Isklj."
+    }
+  },
+  "gm_hack_noflash": {
+    "name": "No flash i smoke",
+    "options": {
+      "0": "Uklj.",
+      "1": "Isklj."
+    }
+  },
+  "gm_hack_wallbang": {
+    "name": "Wallbangovi",
+    "options": {
+      "0": "Uklj.",
+      "1": "Isklj."
+    }
+  },
+  "gm_hack_bhop": {
+    "name": "Bhop skripta",
+    "options": {
+      "0": "Uklj.",
+      "1": "Isklj."
+    }
+  },
+  "gm_hack_backtrack": {
+    "name": "Backtrack",
+    "options": {
+      "0": "Uklj.",
+      "1": "Isklj."
+    }
+  },
+  "gm_hack_occasional": {
+    "name": "Povremeni haker",
+    "options": {
+      "0": "Isklj.",
+      "1": "Uklj."
+    }
+  },
+  "gm_personality": {
+    "name": "Ličnost",
+    "options": {
+      "0": "Obična",
+      "1": "Blaga",
+      "2": "Normalna",
+      "3": "Jaka",
+      "4": "Preterana"
+    }
+  },
+  "gm_hb_hold": {
+    "name": "Botovi drže uglove",
+    "options": {
+      "0": "Uklj.",
+      "1": "Isklj."
+    }
+  },
+  "bot_profile_db": {
+    "name": "Postava botova",
+    "options": {
+      "0": "Klasična",
+      "1": "Poboljšana (sledeća mapa)"
+    }
+  },
+  "bot_stop": {
+    "name": "Zamrzni botove",
+    "options": {
+      "0": "Ne",
+      "1": "Da"
+    }
+  },
+  "gm_autodiff": {
+    "name": "Auto težina",
+    "options": {
+      "0": "Isklj.",
+      "1": "Uklj. (botovi se prilagođavaju tebi)"
+    }
+  },
+  "gm_regulars": {
+    "name": "Imena botova",
+    "options": {
+      "0": "Stalni igrači i klanski tagovi",
+      "1": "Klasična CZ imena"
+    }
+  },
+  "gm_churn": {
+    "name": "Igrači dolaze i odlaze",
+    "options": {
+      "0": "Isklj.",
+      "1": "Povremeno",
+      "2": "Prometan server"
+    }
+  },
+  "gm_hb_habits": {
+    "name": "Botovi igraju po karakteru",
+    "options": {
+      "0": "Uklj.",
+      "1": "Isklj."
+    }
+  },
+  "gm_hb_tilt": {
+    "name": "Botovi tiltuju i paniče",
+    "options": {
+      "0": "Uklj.",
+      "1": "Isklj."
+    }
+  },
+  "gm_hb_showoff": {
+    "name": "Botovi se prave važni",
+    "options": {
+      "0": "Uklj.",
+      "1": "Isklj."
+    }
+  },
+  "gm_hb_afk": {
+    "name": "Botovi idu AFK",
+    "options": {
+      "0": "Uklj.",
+      "1": "Isklj."
+    }
+  },
+  "gm_hb_sprays": {
+    "name": "Botovi sprejuju",
+    "options": {
+      "0": "Uklj.",
+      "1": "Isklj."
+    }
+  },
+  "gm_hb_radio": {
+    "name": "Dodatne radio poruke",
+    "options": {
+      "0": "Uklj.",
+      "1": "Isklj."
+    }
+  },
+  "gm_hb_disrespect": {
+    "name": "Botovi mogu biti bezobrazni",
+    "options": {
+      "0": "Uklj.",
+      "1": "Isklj."
+    }
+  },
+  "gm_bf_weapons": {
+    "name": "Botovi se igraju oružjem",
+    "options": {
+      "0": "Uklj.",
+      "1": "Isklj."
+    }
+  },
+  "gm_bf_spawn": {
+    "name": "Botovi se zezaju na spawnu",
+    "options": {
+      "0": "Uklj.",
+      "1": "Isklj."
+    }
+  },
+  "gm_bf_flashlight": {
+    "name": "Botovi pale lampu",
+    "options": {
+      "0": "Uklj.",
+      "1": "Isklj."
+    }
+  },
+  "gm_bf_salute": {
+    "name": "Botovi pozdravljaju saigrače",
+    "options": {
+      "0": "Uklj.",
+      "1": "Isklj."
+    }
+  },
+  "gm_bf_look": {
+    "name": "Botovi se osvrću",
+    "options": {
+      "0": "Uklj.",
+      "1": "Isklj."
+    }
+  },
+  "gm_bf_celebrate": {
+    "name": "Botovi slave pobede",
+    "options": {
+      "0": "Uklj.",
+      "1": "Isklj."
+    }
+  },
+  "gm_bf_breakables": {
+    "name": "Botovi pucaju u lomljivo",
+    "options": {
+      "0": "Uklj.",
+      "1": "Isklj."
+    }
+  },
+  "gm_bf_drop": {
+    "name": "Botovi bacaju oružje",
+    "options": {
+      "0": "Uklj.",
+      "1": "Isklj."
+    }
+  },
+  "gm_bf_bad": {
+    "name": "Loše navike početnika",
+    "options": {
+      "0": "Uklj.",
+      "1": "Isklj."
+    }
+  },
+  "gm_bf_cheeky": {
+    "name": "Drski botovi",
+    "options": {
+      "0": "Uklj.",
+      "1": "Isklj."
+    }
+  },
+  "gm_botchat": {
+    "name": "Kucani čet",
+    "options": {
+      "0": "Isklj.",
+      "1": "Povremeno",
+      "2": "Normalno",
+      "3": "Pričljivo"
+    }
+  },
+  "gm_botchat_humans": {
+    "name": "Botovi odgovaraju na čet",
+    "options": {
+      "0": "Uklj.",
+      "1": "Isklj."
+    }
+  },
+  "gm_botchat_deadchat": {
+    "name": "Čet mrtvih botova",
+    "options": {
+      "0": "Vide ga svi",
+      "1": "Samo mrtvi"
+    }
+  },
+  "gm_botchat_stop": {
+    "name": "Botovi staju da kucaju",
+    "options": {
+      "0": "Uklj.",
+      "1": "Isklj."
+    }
+  },
+  "gm_botchat_obey": {
+    "name": "Botovi slušaju naređenja",
+    "options": {
+      "0": "Retko",
+      "1": "Na svoj način",
+      "2": "Uglavnom",
+      "3": "Uvek"
+    }
+  },
+  "gm_clans": {
+    "name": "Klanovi se drže zajedno",
+    "options": {
+      "0": "Uklj.",
+      "1": "Isklj."
+    }
+  },
+  "gm_botjoin": {
+    "name": "Botovi ulaze postepeno",
+    "options": {
+      "0": "Uklj.",
+      "1": "Isklj."
+    }
+  },
+  "gm_botvotes": {
+    "name": "Botovi glasaju za mape",
+    "options": {
+      "0": "Uklj.",
+      "1": "Isklj."
+    }
+  },
+  "gm_botping": {
+    "name": "Botovi pokazuju ping",
+    "options": {
+      "0": "Uklj.",
+      "1": "Isklj."
+    }
+  },
+  "gm_rtv": {
+    "name": "Rock the vote",
+    "options": {
+      "0": "Uklj.",
+      "1": "Isklj."
+    }
+  },
+  "gm_modevote": {
+    "name": "Glasanje za mod",
+    "options": {
+      "0": "Uklj.",
+      "1": "Isklj."
+    }
+  },
+  "gm_modevote_every": {
+    "name": "Promena moda na kraju mape",
+    "options": {
+      "0": "Isklj.",
+      "1": "Na 2 mape",
+      "2": "Na 3 mape",
+      "3": "Na 5 mapa"
+    }
+  },
+  "gm_moderotate": {
+    "name": "Kako se mod menja",
+    "options": {
+      "0": "Igrači glasaju",
+      "1": "Sledeći sa liste",
+      "2": "Nasumično sa liste"
+    }
+  },
+  "gm_welcome": {
+    "name": "Ekran dobrodošlice",
+    "options": {
+      "0": "Jednom po sesiji",
+      "1": "Svaka mapa",
+      "2": "Isklj."
+    }
+  },
+  "gm_atmo_adverts": {
+    "name": "Reklame servera",
+    "options": {
+      "0": "Uklj.",
+      "1": "Isklj."
+    }
+  },
+  "gm_atmo_spec": {
+    "name": "Botovi sede u specu",
+    "options": {
+      "0": "Uklj.",
+      "1": "Isklj."
+    }
+  },
+  "wc3_xp_multiplier": {
+    "name": "Brzina napredovanja",
+    "options": {
+      "0": "Vrlo brzo",
+      "1": "Brzo",
+      "2": "Normalno",
+      "3": "Sporo (original)"
+    }
+  },
+  "wc3_start_level": {
+    "name": "Početni nivo",
+    "options": {
+      "0": "0",
+      "1": "2",
+      "2": "4",
+      "3": "6"
+    }
+  },
+  "wc3_races": {
+    "name": "Rase",
+    "options": {
+      "0": "Standardnih 8",
+      "1": "Plus Chameleon"
+    }
+  },
+  "wc3_ult_cooldown": {
+    "name": "Cooldown za ultimate",
+    "options": {
+      "0": "Kratak",
+      "1": "Normalan",
+      "2": "Dug"
+    }
+  },
+  "wc3_bot_buy_item": {
+    "name": "Botovi kupuju predmete",
+    "options": {
+      "0": "Nikad",
+      "1": "Ponekad",
+      "2": "Često",
+      "3": "Uvek"
+    }
+  },
+  "zp_sniper_chance": {
+    "name": "Sniper runde",
+    "options": {
+      "0": "Često",
+      "1": "Ponekad",
+      "2": "Retko"
+    }
+  },
+  "zp_assassin_enable": {
+    "name": "Assassin runde",
+    "options": {
+      "0": "Uklj.",
+      "1": "Isklj."
+    }
+  },
+  "zp_starting_ammo_packs": {
+    "name": "Početni ammo paketi",
+    "options": {
+      "0": "5",
+      "1": "20",
+      "2": "100"
+    }
+  },
+  "hns_hidetime": {
+    "name": "Vreme za skrivanje",
+    "options": {
+      "0": "5 s",
+      "1": "10 s",
+      "2": "15 s",
+      "3": "20 s"
+    }
+  },
+  "hns_hiders_flashbangs": {
+    "name": "Flashevi za skrivače",
+    "options": {
+      "0": "Bez",
+      "1": "Jedan",
+      "2": "Dva"
+    }
+  },
+  "hns_semiclip": {
+    "name": "Prolaz kroz igrače",
+    "options": {
+      "0": "Isklj.",
+      "1": "Saigrači",
+      "2": "Svi"
+    }
+  },
+  "pbr_deathmatch": {
+    "name": "Paintball respawn",
+    "options": {
+      "0": "Eliminacija",
+      "1": "Respawn posle 3 s"
+    }
+  },
+  "pbmoves_enabled": {
+    "name": "Sprint (desni klik)",
+    "options": {
+      "0": "Uklj.",
+      "1": "Isklj."
+    }
+  },
+  "kz_hook_prize": {
+    "name": "Kuka posle cilja",
+    "options": {
+      "0": "Uklj.",
+      "1": "Isklj."
+    }
+  },
+  "deathrun_lifesystem": {
+    "name": "Dodatni životi",
+    "options": {
+      "0": "Bez",
+      "1": "Jedan",
+      "2": "Dva"
+    }
+  },
+  "lst_waves": {
+    "name": "Talasi",
+    "options": {
+      "0": "5",
+      "1": "10",
+      "2": "15",
+      "3": "Beskonačno"
+    }
+  },
+  "lst_difficulty": {
+    "name": "Težina talasa",
+    "options": {
+      "0": "Lako",
+      "1": "Normalno",
+      "2": "Teško",
+      "3": "Košmar"
+    }
+  },
+  "lst_revive": {
+    "name": "Vreme za podizanje",
+    "options": {
+      "0": "Isklj.",
+      "1": "15 s",
+      "2": "30 s",
+      "3": "60 s"
+    }
+  },
+  "br_squad": {
+    "name": "Timovi",
+    "options": {
+      "0": "Solo",
+      "1": "Parovi",
+      "2": "Timovi od 4"
+    }
+  },
+  "br_start": {
+    "name": "Počni sa",
+    "options": {
+      "0": "Nož",
+      "1": "Nož i pištolj"
+    }
+  },
+  "br_drop": {
+    "name": "Vreme za opremu",
+    "options": {
+      "0": "10 s",
+      "1": "20 s",
+      "2": "40 s"
+    }
+  },
+  "br_zone_start": {
+    "name": "Zona kreće posle",
+    "options": {
+      "0": "20 s",
+      "1": "40 s",
+      "2": "90 s"
+    }
+  },
+  "lst_overrun": {
+    "name": "Baza pada posle",
+    "options": {
+      "0": "10 s",
+      "1": "15 s",
+      "2": "25 s",
+      "3": "Nikad"
+    }
+  },
+  "lst_last_chance": {
+    "name": "Poslednja šansa botova",
+    "options": {
+      "0": "15 s",
+      "1": "30 s",
+      "2": "60 s",
+      "3": "Botovi nastavljaju sami"
+    }
+  },
+  "lst_lives": {
+    "name": "Životi u košmaru",
+    "options": {
+      "0": "3",
+      "1": "5",
+      "2": "10"
+    }
+  },
+  "lst_shopkeeper": {
+    "name": "Prodavac",
+    "options": {
+      "0": "Barney",
+      "1": "G-Man",
+      "2": "Niko (sledeća mapa)"
+    }
+  },
+  "lst_buy_anywhere": {
+    "name": "Kupovina bilo gde",
+    "options": {
+      "0": "Isklj.",
+      "1": "Između talasa"
+    }
+  },
+  "lst_creatures": {
+    "name": "Protivnici",
+    "options": {
+      "0": "Stvorenja (sledeća mapa)",
+      "1": "Zombi botovi"
+    }
+  },
+  "deathrun_giveusp": {
+    "name": "Trkači dobijaju USP",
+    "options": {
+      "0": "Ne",
+      "1": "Da"
+    }
+  },
+  "dr_bot_traps": {
+    "name": "Bot aktivira zamke",
+    "options": {
+      "0": "Uklj.",
+      "1": "Isklj."
+    }
+  },
+  "dr_bot_trap_chance": {
+    "name": "Revnost bota za zamke",
+    "options": {
+      "0": "Niska",
+      "1": "Normalna",
+      "2": "Visoka"
+    }
+  },
+  "bb_build_time": {
+    "name": "Vreme gradnje",
+    "options": {
+      "0": "45 s",
+      "1": "90 s",
+      "2": "145 s"
+    }
+  },
+  "bb_bot_zombie_classes": {
+    "name": "Zombi klase botova",
+    "options": {
+      "0": "Osnovna",
+      "1": "3",
+      "2": "6",
+      "3": "Sve"
+    }
+  },
+  "sj_score": {
+    "name": "Golova za pobedu",
+    "options": {
+      "0": "5",
+      "1": "10",
+      "2": "15",
+      "3": "25"
+    }
+  },
+  "sj_random": {
+    "name": "Promešaj timove",
+    "options": {
+      "0": "Ne",
+      "1": "Da"
+    }
+  },
+  "sj_bots": {
+    "name": "Botovi jure loptu",
+    "options": {
+      "0": "Uklj.",
+      "1": "Isklj."
+    }
+  },
+  "sh_maxpowers": {
+    "name": "Najviše heroja",
+    "options": {
+      "0": "3",
+      "1": "5",
+      "2": "10",
+      "3": "15"
+    }
+  },
+  "sh_minlevel": {
+    "name": "Početni nivo",
+    "options": {
+      "0": "0",
+      "1": "1",
+      "2": "3",
+      "3": "5"
+    }
+  },
+  "sh_maxbinds": {
+    "name": "Heroji na taster",
+    "options": {
+      "0": "1",
+      "1": "2",
+      "2": "3"
+    }
+  },
+  "sh_bot_powers": {
+    "name": "Botovi koriste moći",
+    "options": {
+      "0": "Uklj.",
+      "1": "Isklj."
+    }
+  },
+  "gm_jb_ratio": {
+    "name": "Zatvorenika po čuvaru",
+    "options": {
+      "0": "2",
+      "1": "3",
+      "2": "4",
+      "3": "5"
+    }
+  },
+  "gm_jb_warden_wait": {
+    "name": "Upravnik se bira posle",
+    "options": {
+      "0": "3 s",
+      "1": "6 s",
+      "2": "10 s",
+      "3": "15 s"
+    }
+  },
+  "gm_jb_autoopen": {
+    "name": "Ćelije se same otvaraju",
+    "options": {
+      "0": "Posle 30 s",
+      "1": "Posle 60 s",
+      "2": "Posle 90 s",
+      "3": "Nikad"
+    }
+  },
+  "gm_jb_first_freeday": {
+    "name": "Dan 1 je freeday",
+    "options": {
+      "0": "Da",
+      "1": "Ne"
+    }
+  },
+  "gm_jb_warn": {
+    "name": "Upozorenje pre KOS",
+    "options": {
+      "0": "Uklj.",
+      "1": "Isklj."
+    }
+  },
+  "gm_jb_restricted": {
+    "name": "Zabranjene zone",
+    "options": {
+      "0": "Uklj.",
+      "1": "Isklj."
+    }
+  },
+  "gm_jb_freekill_limit": {
+    "name": "Freekillova pre zamene",
+    "options": {
+      "0": "2",
+      "1": "3",
+      "2": "5",
+      "3": "Nikad"
+    }
+  },
+  "gm_jb_games": {
+    "name": "Igre upravnika",
+    "options": {
+      "0": "Uklj.",
+      "1": "Isklj."
+    }
+  },
+  "gm_jb_game_streak": {
+    "name": "Ista igra zaredom",
+    "options": {
+      "0": "Do 1",
+      "1": "Do 2",
+      "2": "Do 3",
+      "3": "Do 5"
+    }
+  },
+  "gm_jb_auto_fd": {
+    "name": "Automatski freeday",
+    "options": {
+      "0": "Uklj.",
+      "1": "Isklj."
+    }
+  },
+  "gm_jb_order_deadline": {
+    "name": "Prvo naređenje u roku",
+    "options": {
+      "0": "30 s",
+      "1": "60 s",
+      "2": "90 s",
+      "3": "Bez roka"
+    }
+  },
+  "gm_jb_takeover": {
+    "name": "Vreme za preuzimanje",
+    "options": {
+      "0": "5 s",
+      "1": "10 s",
+      "2": "20 s"
+    }
+  },
+  "gm_jb_lr": {
+    "name": "Poslednja želja",
+    "options": {
+      "0": "Uklj.",
+      "1": "Isklj."
+    }
+  },
+  "gm_jb_lr_max": {
+    "name": "Dueli poslednje želje",
+    "options": {
+      "0": "1",
+      "1": "3",
+      "2": "5"
+    }
+  },
+  "gm_jb_lr_types": {
+    "name": "Vrste duela",
+    "options": {
+      "0": "Svi",
+      "1": "Samo klasični"
+    }
+  },
+  "gm_jb_special": {
+    "name": "Specijalni dani",
+    "options": {
+      "0": "Uklj.",
+      "1": "Isklj."
+    }
+  },
+  "gm_jb_special_chance": {
+    "name": "Šansa za specijalni dan",
+    "options": {
+      "0": "Retko",
+      "1": "Normalno",
+      "2": "Često"
+    }
+  },
+  "gm_jb_special_max": {
+    "name": "Specijalnih dana po mapi",
+    "options": {
+      "0": "1",
+      "1": "2",
+      "2": "4"
+    }
+  },
+  "gm_jb_rebels": {
+    "name": "Botovi zatvorenici se bune",
+    "options": {
+      "0": "Nikad",
+      "1": "Manje",
+      "2": "Normalno",
+      "3": "Više"
+    }
+  },
+  "gm_jb_escort": {
+    "name": "Botovi čuvari prate",
+    "options": {
+      "0": "Uklj.",
+      "1": "Isklj."
+    }
+  },
+  "gm_jb_posts": {
+    "name": "Botovi čuvari drže položaje",
+    "options": {
+      "0": "Uklj.",
+      "1": "Isklj."
+    }
+  },
+  "gm_race_laps": {
+    "name": "Krugovi",
+    "options": {
+      "0": "1",
+      "1": "3",
+      "2": "5",
+      "3": "10"
+    }
+  },
+  "gm_race_pvp": {
+    "name": "Trkači mogu da se bore",
+    "options": {
+      "0": "Ne",
+      "1": "Da"
+    }
+  },
+  "gm_race_wait": {
+    "name": "Čekanje posle pobednika",
+    "options": {
+      "0": "15 s",
+      "1": "30 s",
+      "2": "60 s"
+    }
+  },
+  "gm_ze_zombie_health": {
+    "name": "HP zombija",
+    "options": {
+      "0": "2500",
+      "1": "5000",
+      "2": "10000"
+    }
+  },
+  "gm_ze_knockback": {
+    "name": "Odbacivanje",
+    "options": {
+      "0": "1,5x",
+      "1": "2,5x",
+      "2": "4x"
+    }
+  },
+  "gm_ze_first_per": {
+    "name": "Prvi zombiji",
+    "options": {
+      "0": "1 na 6 igrača",
+      "1": "1 na 8 igrača",
+      "2": "1 na 12 igrača"
+    }
+  },
+  "amx_language": {
+    "name": "Jezik servera",
+    "options": {
+      "0": "English",
+      "1": "Русский",
+      "2": "Українська",
+      "3": "Polski",
+      "4": "Deutsch",
+      "5": "Español",
+      "6": "Português (BR)",
+      "7": "Türkçe",
+      "8": "Latviešu",
+      "9": "简体中文"
+    }
+  },
+  "bot_allow_pistols": {
+    "name": "Botovi koriste pištolje",
+    "options": {
+      "0": "Da",
+      "1": "Ne"
+    }
+  },
+  "bot_allow_shotguns": {
+    "name": "Botovi koriste sačmarice",
+    "options": {
+      "0": "Da",
+      "1": "Ne"
+    }
+  },
+  "bot_allow_sub_machine_guns": {
+    "name": "Botovi koriste SMG",
+    "options": {
+      "0": "Da",
+      "1": "Ne"
+    }
+  },
+  "bot_allow_rifles": {
+    "name": "Botovi koriste puške",
+    "options": {
+      "0": "Da",
+      "1": "Ne"
+    }
+  },
+  "bot_allow_machine_guns": {
+    "name": "Botovi koriste mitraljeze",
+    "options": {
+      "0": "Da",
+      "1": "Ne"
+    }
+  },
+  "bot_allow_snipers": {
+    "name": "Botovi koriste snajpere",
+    "options": {
+      "0": "Da",
+      "1": "Ne"
+    }
+  },
+  "bot_allow_grenades": {
+    "name": "Botovi koriste granate",
+    "options": {
+      "0": "Da",
+      "1": "Ne"
+    }
+  },
+  "bot_defer_to_human": {
+    "name": "Ostavi cilj meni",
+    "options": {
+      "0": "Isklj.",
+      "1": "Uklj."
+    }
+  },
+  "bot_walk": {
+    "name": "Botovi samo hodaju",
+    "options": {
+      "0": "Isklj.",
+      "1": "Uklj."
+    }
+  },
+  "bot_allow_rogues": {
+    "name": "Samovoljni botovi",
+    "options": {
+      "0": "Neki",
+      "1": "Bez"
+    }
+  },
+  "bot_quota_mode": {
+    "name": "Način broja botova",
+    "options": {
+      "0": "Fiksno",
+      "1": "Popuni server",
+      "2": "Po čoveku"
+    }
+  },
+  "bot_zombie": {
+    "name": "Mirni botovi",
+    "options": {
+      "0": "Isklj.",
+      "1": "Uklj. (ne kreću se i ne pucaju)"
+    }
+  },
+  "mp_roundtime": {
+    "name": "Vreme runde",
+    "options": {
+      "0": "1:45",
+      "1": "3:00",
+      "2": "5:00",
+      "3": "6:00",
+      "4": "9:00"
+    }
+  },
+  "mp_freezetime": {
+    "name": "Freezetime",
+    "options": {
+      "0": "0 s",
+      "1": "3 s",
+      "2": "6 s",
+      "3": "10 s"
+    }
+  },
+  "mp_buytime": {
+    "name": "Vreme za kupovinu",
+    "options": {
+      "0": "Bez",
+      "1": "0:15",
+      "2": "0:30",
+      "3": "1:30",
+      "4": "3:00",
+      "5": "9:00"
+    }
+  },
+  "mp_startmoney": {
+    "name": "Početne pare",
+    "options": {
+      "0": "$800",
+      "1": "$3000",
+      "2": "$8000",
+      "3": "$16000"
+    }
+  },
+  "mp_friendlyfire": {
+    "name": "Friendly fire",
+    "options": {
+      "0": "Isklj.",
+      "1": "Uklj."
+    }
+  },
+  "mp_autoteambalance": {
+    "name": "Balans timova",
+    "options": {
+      "0": "Auto",
+      "1": "Isklj."
+    }
+  },
+  "mp_limitteams": {
+    "name": "Najveća razlika timova",
+    "options": {
+      "0": "2 igrača",
+      "1": "1 igrač",
+      "2": "3 igrača",
+      "3": "Bez ograničenja"
+    }
+  },
+  "mp_forcerespawn": {
+    "name": "Respawn",
+    "options": {
+      "0": "Isklj.",
+      "1": "Posle 1 s",
+      "2": "Posle 3 s",
+      "3": "Posle 5 s"
+    }
+  },
+  "mp_respawn_immunitytime": {
+    "name": "Zaštita na spawnu",
+    "options": {
+      "0": "Isklj.",
+      "1": "2 s",
+      "2": "3 s",
+      "3": "5 s"
+    }
+  },
+  "mp_timelimit": {
+    "name": "Vreme mape",
+    "options": {
+      "0": "Bez",
+      "1": "10 min",
+      "2": "20 min",
+      "3": "30 min",
+      "4": "45 min",
+      "5": "60 min"
+    }
+  },
+  "mp_maxrounds": {
+    "name": "Ograničenje rundi",
+    "options": {
+      "0": "Bez",
+      "1": "10",
+      "2": "16",
+      "3": "30"
+    }
+  },
+  "mp_buy_anywhere": {
+    "name": "Kupovina bilo gde",
+    "options": {
+      "0": "Isklj.",
+      "1": "Uklj."
+    }
+  },
+  "mp_round_infinite": {
+    "name": "Beskonačne runde",
+    "options": {
+      "0": "Isklj.",
+      "1": "Uklj."
+    }
+  },
+  "mp_falldamage": {
+    "name": "Šteta od pada",
+    "options": {
+      "0": "Uklj.",
+      "1": "Isklj."
+    }
+  },
+  "mp_footsteps": {
+    "name": "Koraci",
+    "options": {
+      "0": "Uklj.",
+      "1": "Isklj."
+    }
+  },
+  "mp_free_armor": {
+    "name": "Besplatan pancir",
+    "options": {
+      "0": "Isklj.",
+      "1": "Pancir",
+      "2": "Pancir + kaciga"
+    }
+  },
+  "mp_auto_reload_weapons": {
+    "name": "Auto punjenje",
+    "options": {
+      "0": "Isklj.",
+      "1": "Uklj."
+    }
+  },
+  "mp_weapons_allow_map_placed": {
+    "name": "Oružje sa mape",
+    "options": {
+      "0": "Zadrži",
+      "1": "Ukloni"
+    }
+  },
+  "mp_scoreboard_showhealth": {
+    "name": "HP na tabeli",
+    "options": {
+      "0": "Prikazan",
+      "1": "Skriven"
+    }
+  },
+  "mp_scoreboard_showmoney": {
+    "name": "Pare na tabeli",
+    "options": {
+      "0": "Prikazane",
+      "1": "Skrivene"
+    }
+  },
+  "gm_nobomb": {
+    "name": "Postavljanje bombe",
+    "options": {
+      "0": "Dozvoljeno",
+      "1": "Isklj."
+    }
+  },
+  "gg_block_objectives": {
+    "name": "Bomba i taoci",
+    "options": {
+      "0": "Uklj.",
+      "1": "Isklj."
+    }
+  },
+  "mp_c4timer": {
+    "name": "C4 tajmer",
+    "options": {
+      "0": "25 s",
+      "1": "35 s",
+      "2": "45 s"
+    }
+  },
+  "gmdm_random_spawns": {
+    "name": "Spawn tačke",
+    "options": {
+      "0": "Nasumično",
+      "1": "Timski spawnovi"
+    }
+  },
+  "gmdm_respawn_delay": {
+    "name": "Kašnjenje respawna",
+    "options": {
+      "0": "0,5 s",
+      "1": "1,5 s",
+      "2": "3 s",
+      "3": "5 s"
+    }
+  },
+  "gmdm_protect": {
+    "name": "Zaštita na spawnu",
+    "options": {
+      "0": "Isklj.",
+      "1": "2 s",
+      "2": "4 s"
+    }
+  },
+  "gmdm_guns": {
+    "name": "Meni oružja",
+    "options": {
+      "0": "Sve",
+      "1": "Puške",
+      "2": "SMG i sačmarice",
+      "3": "Snajperi",
+      "4": "Samo pištolji"
+    }
+  },
+  "gmdm_grenade": {
+    "name": "Besplatna granata",
+    "options": {
+      "0": "Da",
+      "1": "Ne"
+    }
+  },
+  "gg_dm": {
+    "name": "Respawn",
+    "options": {
+      "0": "Odmah",
+      "1": "Sledeća runda"
+    }
+  },
+  "gg_dm_spawn_random": {
+    "name": "Spawn tačke",
+    "options": {
+      "0": "Nasumično",
+      "1": "Timski spawnovi"
+    }
+  },
+  "gg_dm_spawn_delay": {
+    "name": "Kašnjenje respawna",
+    "options": {
+      "0": "0,5 s",
+      "1": "1,5 s",
+      "2": "3 s",
+      "3": "5 s"
+    }
+  },
+  "gg_dm_sp_time": {
+    "name": "Zaštita na spawnu",
+    "options": {
+      "0": "Isklj.",
+      "1": "2 s",
+      "2": "4 s"
+    }
+  },
+  "gm_gg_order": {
+    "name": "Redosled oružja",
+    "options": {
+      "0": "Klasični",
+      "1": "Bez sačmarica",
+      "2": "Kratka igra",
+      "3": "Prvo jako oružje",
+      "4": "Pištolji i snajperi"
+    }
+  },
+  "gg_warmup_timer_setting": {
+    "name": "Zagrevanje",
+    "options": {
+      "0": "Isklj.",
+      "1": "30 s",
+      "2": "60 s"
+    }
+  },
+  "gg_ignore_bots": {
+    "name": "Botovi mogu da pobede",
+    "options": {
+      "0": "Da",
+      "1": "Ne"
+    }
+  },
+  "gg_kills_per_lvl": {
+    "name": "Fragova po oružju",
+    "options": {
+      "0": "1",
+      "1": "2",
+      "2": "3",
+      "3": "5"
+    }
+  },
+  "gg_kills_botmod": {
+    "name": "Frag na bota vredi",
+    "options": {
+      "0": "Ceo",
+      "1": "Pola"
+    }
+  },
+  "gg_turbo": {
+    "name": "Novo oružje",
+    "options": {
+      "0": "Odmah",
+      "1": "Sledeći spawn"
+    }
+  },
+  "gg_knife_pro": {
+    "name": "Nož krade nivo",
+    "options": {
+      "0": "Da",
+      "1": "Ne"
+    }
+  },
+  "gg_nade_glock": {
+    "name": "Pištolj uz granatu",
+    "options": {
+      "0": "Da",
+      "1": "Ne"
+    }
+  },
+  "zp_deathmatch": {
+    "name": "Respawn",
+    "options": {
+      "0": "Isklj.",
+      "1": "Kao čovek",
+      "2": "Kao zombi",
+      "3": "Nasumično",
+      "4": "Balansirano"
+    }
+  },
+  "zp_spawn_delay": {
+    "name": "Kašnjenje respawna",
+    "options": {
+      "0": "2 s",
+      "1": "5 s",
+      "2": "10 s"
+    }
+  },
+  "zp_zombie_health_scale": {
+    "name": "HP zombija",
+    "options": {
+      "0": "Pola",
+      "1": "Normalno",
+      "2": "1,5x",
+      "3": "Duplo"
+    }
+  },
+  "zp_zombie_speed_scale": {
+    "name": "Brzina zombija",
+    "options": {
+      "0": "Sporije",
+      "1": "Normalno",
+      "2": "Brže",
+      "3": "Mnogo brže"
+    }
+  },
+  "zp_zombie_first_hp": {
+    "name": "HP prvog zombija",
+    "options": {
+      "0": "Normalno",
+      "1": "Duplo",
+      "2": "Trostruko"
+    }
+  },
+  "zp_human_speed": {
+    "name": "Brzina ljudi",
+    "options": {
+      "0": "Po oružju",
+      "1": "Normalno",
+      "2": "Brzo"
+    }
+  },
+  "zp_nvg_give": {
+    "name": "Noćni vid",
+    "options": {
+      "0": "Auto uklj.",
+      "1": "U inventaru",
+      "2": "Bez"
+    }
+  },
+  "zp_human_health": {
+    "name": "HP ljudi",
+    "options": {
+      "0": "100",
+      "1": "200",
+      "2": "500"
+    }
+  },
+  "gm_zp_specials": {
+    "name": "Specijalne runde",
+    "options": {
+      "0": "Često",
+      "1": "Ponekad",
+      "2": "Retko"
+    }
+  },
+  "zp_nem_enabled": {
+    "name": "Nemesis runde",
+    "options": {
+      "0": "Uklj.",
+      "1": "Isklj."
+    }
+  },
+  "zp_surv_enabled": {
+    "name": "Survivor runde",
+    "options": {
+      "0": "Uklj.",
+      "1": "Isklj."
+    }
+  },
+  "gm_weapons": {
+    "name": "Oružje",
+    "options": {
+      "0": "Sve",
+      "1": "Noževi",
+      "2": "Pištolji",
+      "3": "Deagle",
+      "4": "AWP",
+      "5": "Scout",
+      "6": "Granate"
+    }
+  },
+  "sv_gravity": {
+    "name": "Gravitacija",
+    "options": {
+      "0": "Normalna",
+      "1": "Niska",
+      "2": "Niža",
+      "3": "Scoutz & Knivez"
+    }
+  },
+  "sv_airaccelerate": {
+    "name": "Kontrola u vazduhu",
+    "options": {
+      "0": "Normalna",
+      "1": "Surf / bhop"
+    }
+  },
+  "gm_infammo": {
+    "name": "Neograničena municija",
+    "options": {
+      "0": "Isklj.",
+      "1": "Uklj."
+    }
+  },
+  "gm_hsonly": {
+    "name": "Samo headshotovi",
+    "options": {
+      "0": "Isklj.",
+      "1": "Uklj."
+    }
+  },
+  "zp_lighting": {
+    "name": "Mrak za zombije",
+    "options": {
+      "0": "Potpun mrak",
+      "1": "Vrlo mračno",
+      "2": "Mračno",
+      "3": "Polumrak",
+      "4": "Normalno svetlo"
+    }
+  },
+  "gm_autobhop": {
+    "name": "Auto bunnyhop",
+    "options": {
+      "0": "Isklj.",
+      "1": "Uklj."
+    }
+  },
+  "gm_tracers": {
+    "name": "Traseri metaka",
+    "options": {
+      "0": "Isklj.",
+      "1": "Traseri",
+      "2": "Laseri"
+    }
+  },
+  "gm_dmgnumbers": {
+    "name": "Brojevi štete",
+    "options": {
+      "0": "Isklj.",
+      "1": "Uklj."
+    }
+  },
+  "mp_infinite_grenades": {
+    "name": "Beskonačne granate",
+    "options": {
+      "0": "Isklj.",
+      "1": "Uklj."
+    }
+  },
+  "gm_impacts": {
+    "name": "Prikaži pogotke metaka",
+    "options": {
+      "0": "Isklj.",
+      "1": "Uklj."
+    }
+  },
+  "gm_nadetrail": {
+    "name": "Tragovi granata",
+    "options": {
+      "0": "Isklj.",
+      "1": "Uklj."
+    }
+  },
+  "gm_autorespawn": {
+    "name": "Odmah me respawnuj",
+    "options": {
+      "0": "Isklj.",
+      "1": "Uklj."
+    }
+  },
+  "gm_infmoney": {
+    "name": "Neograničene pare",
+    "options": {
+      "0": "Isklj.",
+      "1": "Uklj."
+    }
+  }
+}

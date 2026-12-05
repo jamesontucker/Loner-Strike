@@ -1,0 +1,141 @@
+{
+  "post": {
+    "couldntReachTheApp": "Nepavyko pasiekti programos."
+  },
+  "webStatus": {
+    "theServiceMovedToPort": "Servisas perkeltas į prievadą {{port}}. Cloudflare skydelyje nukreipk hostname į http://localhost:{{port}}.",
+    "theServiceIsUpdated": "Servisas atnaujintas",
+    "theServiceIsSetUp": "Servisas nustatytas. HTTPS sertifikatas gali užtrukti minutę.",
+    "theServiceIsSetUp2": "Servisas nustatytas",
+    "updatingTheServiceOn": "Atnaujinamas servisas serveryje {{name}}…",
+    "settingUpTheServiceOn": "Nustatomas servisas serveryje {{name}}…",
+    "turnOffTheServiceFast": "Išjungti servisą? Greiti atsisiuntimai, Discord žinutės ir pagalbininkų bendras valdymas taip pat nustos veikti.",
+    "turnItOff": "Išjungti",
+    "theServiceIsOffYour": "Servisas išjungtas. Kiti tavo pakeitimai dar neišsaugoti.",
+    "theServiceIsOff": "Servisas išjungtas",
+    "turningOffTheServiceOn": "Išjungiamas servisas serveryje {{name}}…",
+    "settingUp": "Nustatoma",
+    "turningOff": "Išjungiama",
+    "notAnswering": "Neatsako",
+    "aSmallServiceOnThe": "Nedidelis servisas serveryje. Pats savaime jis skelbia Discord, kas žaidžia. Su adresu tavo domene jis taip pat duoda žaidėjams greitus atsisiuntimus, leidžia pagalbininkams naudoti bendrą valdymą, kai tavo kompiuteris išjungtas, ir praneša tavo svetainei serverio pavadinimą, žemėlapį ir žaidėjus.",
+    "cantReachTheAppShowing": "Nepavyksta pasiekti programos. Rodoma tai, ką ji pranešė paskutinį kartą.",
+    "service": "Servisas",
+    "itsOffFillInThe": "Išjungtas. Užpildyk nustatymus ir spausk „Įdiegti“.",
+    "runningOnTheServerIt": "Veikia serveryje. Siunčia Discord žinutes. Pridėk adresą greitiems atsisiuntimams, pagalbininkų bendram valdymui ir tavo svetainei.",
+    "game": "Žaidimas",
+    "thePageWorksTheGame": "Puslapis veikia. Žaidimo serveris jam šiuo metu neatsako, tad tavo svetainė rodo jį kaip neveikiantį.",
+    "statusPageAddress": "Būsenos puslapio adresas",
+    "visitCounterAddress": "Apsilankymų skaitiklio adresas",
+    "fastDownloads": "Greiti atsisiuntimai",
+    "pasteTheStatusPageAddress": "Įklijuok būsenos puslapio adresą ten, kur jo prašo tavo svetainė.",
+    "checkedFromThisComputerEvery": "Tikrinama iš šio kompiuterio kas 15 sekundžių.",
+    "turnOff": "Išjungti",
+    "settings": "Nustatymai",
+    "discord": "Discord",
+    "keepsAMessageInA": "Kanale palaiko atnaujinamą žinutę apie tai, kas žaidžia, ir praneša, kai žmonės ateina žaisti, ne dažniau kaip kartą per valandą. Veikia be adreso. {{hookHowto}}",
+    "setAPublicAddressFor": "Pirmiausia nustatyk serverio viešą adresą skirtuke „<TabLink>Kas gali prisijungti</TabLink>“, kad žinutės galėtų pasakyti, kaip prisijungti.",
+    "liveStatusMessage": "Tiesioginė būsenos žinutė",
+    "theChannelForTheLive": "kanalas tiesioginei žinutei",
+    "whenPeopleComeOn": "Kai žmonės ateina",
+    "theChannelPeopleChatIn": "kanalas, kuriame žmonės kalbasi",
+    "address": "Adresas",
+    "aNameOnADomain": "Vardas tavo domene, atskiras nuo to, prie kurio jungiasi žaidėjai. Palik tuščią, jei nori tik Discord žinučių.",
+    "neededForFastDownloadsShared": "Reikia greitiems atsisiuntimams, pagalbininkų bendram valdymui ir tavo svetainei. Discord nereikia.",
+    "howItsReached": "Kaip pasiekiamas",
+    "itsOwnHttpsCaddy": "Savas HTTPS (Caddy)",
+    "cloudflareTunnel": "Cloudflare Tunnel",
+    "cloudflareCarriesTheAddressTo": "Cloudflare per tunelį nukreipia adresą į serverį, tad jokie prievadai neatidaromi.",
+    "theServerAnswersOnIts": "Serveris atsako pats, su nemokamu HTTPS sertifikatu. Atidaro TCP prievadus 80 ir 443.",
+    "theAppOpensTcp80": "Programa mašinoje atidaro TCP 80 ir 443. Jei tavo tiekėjas turi savo užkardą (pvz., Hetzner Cloud Firewall), leisk TCP 80 ir 443 ir ten. Caddy sertifikatą gauna pats, kai tik vardas nukreipia į serverį.",
+    "usingTheCloudflareTunnelAlready": "Naudojamas šioje mašinoje jau esantis Cloudflare Tunnel.",
+    "inCloudflareTheTunnelsPublic": "Cloudflare skydelyje tunelio public hostname {{domain}} turi rodyti į <code>{{service}}</code>.",
+    "theresACloudflareTunnelOn": "Šioje mašinoje yra Cloudflare Tunnel, bet jis neveikia. Vėl jį paleisk per SSH komanda sudo systemctl start cloudflared arba įklijuok žetoną žemiau, kad sukurtum naują.",
+    "inCloudflareOpenZeroTrust": "Cloudflare skydelyje atidaryk Zero Trust, tada Networks, tada Tunnels ir sukurk Cloudflared tipo tunelį.",
+    "addAPublicHostnameWith": "Pridėk public hostname: {{domain}} su service <code>{{service}}</code>.",
+    "onTheInstallConnectorPage": "Puslapyje Install connector nukopijuok žetoną (ilgą tekstą po cloudflared service install) ir įklijuok čia.",
+    "tunnelToken": "Tunelio žetonas",
+    "keptOnThisComputerAnd": "Laikomas šiame kompiuteryje ir serveryje, jį gali skaityti tik jų administratoriai. Išsaugojus daugiau nerodomas.",
+    "saved": "Išsaugota",
+    "pasteTheToken": "Įklijuok žetoną",
+    "playersGetMissingMapsSounds": "Žaidėjai trūkstamus žemėlapius, garsus ir modelius gauna iš čia per kelias sekundes, o ne lėtai iš žaidimo. Serverio atsisiuntimų adresas nustatomas už tave",
+    "playersGetMissingMapsSounds2": "Žaidėjai trūkstamus žemėlapius, garsus ir modelius gauna per kelias sekundes, o ne lėtai iš žaidimo. Pirmiausia įvesk adresą aukščiau",
+    "sitesThatMayShowIt": "Svetainės, kurios gali jį rodyti (nebūtina)",
+    "yourSitesAddressBrowsersOnly": "Tavo svetainės adresas. Naršyklės leidžia tik šioms svetainėms skaityti serverio tiesioginę būseną. Po vieną eilutėje.",
+    "enterAnAddressAboveFirst": "Pirmiausia įvesk adresą aukščiau",
+    "sitesThatMayShowIt2": "Svetainės, kurios gali jį rodyti",
+    "onlyForShowingTheServers": "Tik serverio pavadinimui, žemėlapiui ir žaidėjams rodyti tavo svetainėje. Palik tuščią, jei jos neturi.",
+    "visitCounterCountsEachVisit": "Apsilankymų skaitiklis<span>Skaičiuoja kiekvieną apsilankymą tavo svetainėje. Nesaugo adresų ir nenaudoja slapukų. Reikia svetainės aukščiau</span>",
+    "visitCounter": "Apsilankymų skaitiklis",
+    "savedTokensAndLinksShow": "Išsaugoti žetonai ir nuorodos rodomi kompiuteryje, kuriame veikia Loner-Strike. Čia juos gali pakeisti.",
+    "saveAndUpdate": "Išsaugoti ir atnaujinti",
+    "install": "Įdiegti",
+    "updatingTheService": "Atnaujinamas servisas…",
+    "settingUpTheService": "Nustatomas servisas…",
+    "unsavedChanges": "Neišsaugoti pakeitimai",
+    "settingUpInstalls": "Pirmą kartą nustatymas gali užtrukti minutę ar dvi, kol diegiama: {{name}}.",
+    "playingOn": "{{name}}, žaidžia {{players}} iš {{max_players}}, žemėlapis {{map}}",
+    "playingOnBots_one": "{{name}}, žaidžia {{players}} iš {{max_players}}, žemėlapis {{map}} ({{count}} botas)",
+    "playingOnBots_few": "{{name}}, žaidžia {{players}} iš {{max_players}}, žemėlapis {{map}} ({{count}} botai)",
+    "playingOnBots_other": "{{name}}, žaidžia {{players}} iš {{max_players}}, žemėlapis {{map}} ({{count}} botų)",
+    "yourAddress": "tavo adresas",
+    "running": "Veikia",
+    "off": "Išjungta",
+    "turningOffBusy": "Išjungiama…",
+    "settingUpInstallsService": "Pirmą kartą nustatymas gali užtrukti minutę ar dvi, kol diegiamas servisas.",
+    "dnsRecordAt": "Pridėk DNS įrašą domenui {{domain}}: tipas A, rodantis į {{ip}}. Su Cloudflare naudok pilką debesėlį (DNS only) arba oranžinį su SSL/TLS režimu Full.",
+    "dnsRecordAtServer": "Pridėk DNS įrašą domenui {{domain}}: tipas A, rodantis į serverio IP adresą. Su Cloudflare naudok pilką debesėlį (DNS only) arba oranžinį su SSL/TLS režimu Full.",
+    "pasteStatusAndCounter": "Įklijuok būsenos puslapio adresą ten, kur jo prašo tavo svetainė. Skaitiklio adresas eina ten, kur prašoma apsilankymų skaitiklio."
+  },
+  "hookField": {
+    "removedWhenYouSave": "Bus pašalinta išsaugojus",
+    "saved": "Išsaugota",
+    "webhookUrlFor": "Webhook URL: {{what}}",
+    "keep": "Palikti",
+    "remove": "Pašalinti"
+  },
+  "secretInput": {
+    "hide": "Slėpti",
+    "show": "Rodyti"
+  },
+  "portNote": {
+    "portInUse": "Prievadas {{usualPort}} šioje mašinoje jau užimtas, tad šis serveris naudoja prievadą {{port}}. Cloudflare skydelyje naudok <code>http://localhost:{{port}}</code>."
+  },
+  "pagesPreviews": {
+    "addCloudflarePagesPreviews": "Pridėti Cloudflare Pages peržiūras",
+    "pagesProjectName": "Pages projekto pavadinimas",
+    "add": "Pridėti",
+    "cancel": "Atšaukti"
+  },
+  "health": {
+    "sharedControl": "Bendras valdymas",
+    "fastDownloads": "Greiti atsisiuntimai",
+    "discordLiveMessage": "Discord tiesioginė žinutė",
+    "discordPosts": "Discord įrašai",
+    "checkingTheRestFromOutside": "Likusi dalis tikrinama iš išorės…",
+    "working": "Veikia",
+    "notWorking": "Neveikia: {{why}}",
+    "checkAgain": "Tikrinti dar kartą",
+    "checking": "Tikrinama…"
+  },
+  "copyRow": {
+    "copied": "Nukopijuota",
+    "couldntCopySelectTheText": "Nepavyko nukopijuoti. Pažymėk tekstą.",
+    "copy": "Kopijuoti"
+  },
+  "hookHelp": {
+    "keptOnThisComputerAnd": "Laikoma šiame kompiuteryje ir serveryje, gali skaityti tik jų administratoriai. Išsaugojus daugiau nerodoma."
+  },
+  "title": {
+    "websiteDownloadsDiscord": "Svetainė, atsisiuntimai ir Discord"
+  },
+  "secretShow": {
+    "token": "Rodyti tunelio žetoną",
+    "live": "Rodyti tiesioginę būsenos žinutę",
+    "busy": "Rodyti „Kai žmonės ateina“"
+  },
+  "secretHide": {
+    "token": "Slėpti tunelio žetoną",
+    "live": "Slėpti tiesioginę būsenos žinutę",
+    "busy": "Slėpti „Kai žmonės ateina“"
+  }
+}

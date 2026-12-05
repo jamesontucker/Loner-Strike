@@ -1,0 +1,76 @@
+{
+  "post": {
+    "couldntReachTheApp": "Kan de app niet bereiken."
+  },
+  "useCopy": {
+    "lostTrackOfTheCopy": "Het kopiëren is uit het oog verloren. Kijk bij de maps van de server wat er is aangekomen.",
+    "copied": "Gekopieerd.",
+    "couldntCopyThoseMaps": "Kon die maps niet kopiëren.",
+    "stopping": "Bezig met stoppen…"
+  },
+  "copyProgress": {
+    "copyingMaps": "Maps worden gekopieerd…",
+    "stop": "Stoppen",
+    "mapsAlreadyCopiedStayOn": "Maps die al gekopieerd zijn blijven op de server."
+  },
+  "copyToServers": {
+    "copyToAServer": "{{map}} naar een server kopiëren",
+    "theMapGoesWithWhat": "De map gaat samen met alles wat hij nodig heeft (textures, sky, models, geluiden, het botbestand). Bestanden die een server al heeft blijven zoals ze zijn.",
+    "lookingAtYourServers": "Je servers worden bekeken…",
+    "youHaveNoServersThat": "Je hebt nog geen servers die zijn ingesteld.",
+    "servers": "Servers",
+    "hasIt": "Heeft hem al",
+    "notInYourGame": "Niet in je spel",
+    "conditionZero": "Condition Zero",
+    "cs16": "CS 1.6",
+    "isAConditionZeroMap": "{{map}} is een Condition Zero-map. Werkt meestal op CS 1.6, maar controleer of hij laadt.",
+    "copy": "Kopiëren",
+    "close": "Sluiten",
+    "copyToServers_one": "Naar {{count}} server kopiëren",
+    "copyToServers_other": "Naar {{count}} servers kopiëren"
+  },
+  "copyFromGame": {
+    "copyingMapsTo": "Maps worden gekopieerd naar {{name}}…",
+    "copyMapsFromYourGame": "Maps uit je spel kopiëren",
+    "mapsInYourGameThat": "Maps in je spel die {{name}} nog niet heeft. Elke map gaat samen met alles wat hij nodig heeft; bestanden die de server al heeft blijven zoals ze zijn.",
+    "lookingAtYourMaps": "Je maps worden bekeken…",
+    "hasEveryMapYourGame": "{{name}} heeft elke map die je spel heeft.",
+    "searchYourMaps": "Je maps zoeken",
+    "searchMaps": "Maps zoeken",
+    "mapType": "Soort map",
+    "selectAll": "Alles kiezen",
+    "clear": "Wissen",
+    "noMapsPickedYet": "Nog geen maps gekozen",
+    "yourMaps": "Je maps",
+    "conditionZero": "Condition Zero · ",
+    "noMapsMatch": "Geen maps gevonden.",
+    "conditionZeroMapsUsuallyWork": "Condition Zero-maps werken meestal op CS 1.6, maar controleer of ze laden.",
+    "copy": "Kopiëren",
+    "copying": "Bezig met kopiëren…",
+    "close": "Sluiten",
+    "pickedSize_one": "{{count}} map, {{size}}",
+    "pickedSize_other": "{{count}} maps, {{size}}",
+    "copyMaps_one": "{{count}} map kopiëren",
+    "copyMaps_other": "{{count}} maps kopiëren"
+  },
+  "copyNote": {
+    "playersDownloadEachMapThe": "Spelers downloaden elke map de eerste keer dat hij wordt gespeeld. Grote collecties downloaden traag, tenzij de server snelle downloads heeft (“Rotatie & extra's > Snelle downloads”)."
+  },
+  "cats": {
+    "recentlyPlayed": "Recent gespeeld",
+    "bombDefusal": "Bom defusen",
+    "hostageRescue": "Gijzelaars redden",
+    "jailbreak": "Jailbreak",
+    "zombie": "Zombie",
+    "racing": "Racen",
+    "arenaFun": "Arena & fun",
+    "all": "Alle",
+    "favorites": "Favorieten",
+    "objectives": "Doelen",
+    "surf": "Surf",
+    "other": "Overig"
+  },
+  "busy": {
+    "copyingMap": "{{map}} wordt gekopieerd…"
+  }
+}

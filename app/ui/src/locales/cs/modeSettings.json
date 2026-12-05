@@ -1,0 +1,1628 @@
+{
+  "bot_quota": {
+    "name": "Počet botů"
+  },
+  "gm_mappresets": {
+    "name": "Předvolby map",
+    "options": {
+      "0": "Vypnuto",
+      "1": "Zapnuto"
+    }
+  },
+  "bot_difficulty": {
+    "name": "Obtížnost",
+    "options": {
+      "0": "Lehká",
+      "1": "Normální",
+      "2": "Těžká",
+      "3": "Expert"
+    }
+  },
+  "gm_bot_weapons": {
+    "name": "Zbraně botů",
+    "options": {
+      "0": "Jakékoli",
+      "1": "Pistole",
+      "2": "Sniperky",
+      "3": "Nože"
+    }
+  },
+  "bot_chatter": {
+    "name": "Hlasové callouty",
+    "options": {
+      "0": "Normální",
+      "1": "Minimální",
+      "2": "Jen rádio",
+      "3": "Vypnuto"
+    }
+  },
+  "bot_join_team": {
+    "name": "Boti se přidávají",
+    "options": {
+      "0": "Kamkoli",
+      "1": "K teroristům",
+      "2": "K CT"
+    }
+  },
+  "gm_botstyle": {
+    "name": "Styl botů",
+    "options": {
+      "0": "Původní",
+      "1": "Lobby nováčků",
+      "2": "Pub server",
+      "3": "Smíšené lobby",
+      "4": "LAN party",
+      "5": "Matchmaking",
+      "6": "Veteráni",
+      "7": "Staří kozáci",
+      "8": "Plné soustředění",
+      "9": "Bohové",
+      "10": "Cheateři"
+    }
+  },
+  "gm_mood": {
+    "name": "Nálada lobby",
+    "options": {
+      "0": "Přátelská",
+      "1": "Normální",
+      "2": "Toxická"
+    }
+  },
+  "gm_hb_reaction": {
+    "name": "Lidské reakční doby",
+    "options": {
+      "0": "Zapnuto",
+      "1": "Vypnuto"
+    }
+  },
+  "gm_hb_aim": {
+    "name": "Lidské míření a dávky",
+    "options": {
+      "0": "Zapnuto",
+      "1": "Vypnuto"
+    }
+  },
+  "gm_hb_mistakes": {
+    "name": "Chyby botů",
+    "options": {
+      "0": "Zapnuto",
+      "1": "Vypnuto"
+    }
+  },
+  "gm_hb_bhop": {
+    "name": "Zkušení boti bunnyhopují",
+    "options": {
+      "0": "Zapnuto",
+      "1": "Vypnuto"
+    }
+  },
+  "gm_hack_level": {
+    "name": "Jak okatě",
+    "options": {
+      "0": "Skrytě",
+      "1": "Smíšeně",
+      "2": "Rage"
+    }
+  },
+  "gm_hack_wall": {
+    "name": "Wallhack a ESP",
+    "options": {
+      "0": "Zapnuto",
+      "1": "Vypnuto"
+    }
+  },
+  "gm_hack_aim": {
+    "name": "Aimbot",
+    "options": {
+      "0": "Zapnuto",
+      "1": "Vypnuto"
+    }
+  },
+  "gm_hack_trigger": {
+    "name": "Triggerbot",
+    "options": {
+      "0": "Zapnuto",
+      "1": "Vypnuto"
+    }
+  },
+  "gm_hack_spin": {
+    "name": "Spinbot",
+    "options": {
+      "0": "Zapnuto",
+      "1": "Vypnuto"
+    }
+  },
+  "gm_hack_recoil": {
+    "name": "No recoil",
+    "options": {
+      "0": "Zapnuto",
+      "1": "Vypnuto"
+    }
+  },
+  "gm_hack_spread": {
+    "name": "No spread",
+    "options": {
+      "0": "Zapnuto",
+      "1": "Vypnuto"
+    }
+  },
+  "gm_hack_noflash": {
+    "name": "No flash a smoke",
+    "options": {
+      "0": "Zapnuto",
+      "1": "Vypnuto"
+    }
+  },
+  "gm_hack_wallbang": {
+    "name": "Wallbangy",
+    "options": {
+      "0": "Zapnuto",
+      "1": "Vypnuto"
+    }
+  },
+  "gm_hack_bhop": {
+    "name": "Bhop skript",
+    "options": {
+      "0": "Zapnuto",
+      "1": "Vypnuto"
+    }
+  },
+  "gm_hack_backtrack": {
+    "name": "Backtrack",
+    "options": {
+      "0": "Zapnuto",
+      "1": "Vypnuto"
+    }
+  },
+  "gm_hack_occasional": {
+    "name": "Občasný cheater",
+    "options": {
+      "0": "Vypnuto",
+      "1": "Zapnuto"
+    }
+  },
+  "gm_personality": {
+    "name": "Povaha",
+    "options": {
+      "0": "Obyčejná",
+      "1": "Mírná",
+      "2": "Normální",
+      "3": "Silná",
+      "4": "Přehnaná"
+    }
+  },
+  "gm_hb_hold": {
+    "name": "Boti drží úhly",
+    "options": {
+      "0": "Zapnuto",
+      "1": "Vypnuto"
+    }
+  },
+  "bot_profile_db": {
+    "name": "Soupiska botů",
+    "options": {
+      "0": "Klasická",
+      "1": "Vylepšená (další mapa)"
+    }
+  },
+  "bot_stop": {
+    "name": "Zmrazit boty",
+    "options": {
+      "0": "Ne",
+      "1": "Ano"
+    }
+  },
+  "gm_autodiff": {
+    "name": "Automatická obtížnost",
+    "options": {
+      "0": "Vypnuto",
+      "1": "Zapnuto (boti se přizpůsobí, jak se ti daří)"
+    }
+  },
+  "gm_regulars": {
+    "name": "Jména botů",
+    "options": {
+      "0": "Štamgasti a klanové tagy",
+      "1": "Klasická jména z CZ"
+    }
+  },
+  "gm_churn": {
+    "name": "Hráči přicházejí a odcházejí",
+    "options": {
+      "0": "Vypnuto",
+      "1": "Občas",
+      "2": "Rušný server"
+    }
+  },
+  "gm_hb_habits": {
+    "name": "Boti hrají podle povahy",
+    "options": {
+      "0": "Zapnuto",
+      "1": "Vypnuto"
+    }
+  },
+  "gm_hb_tilt": {
+    "name": "Boti tiltují a panikaří",
+    "options": {
+      "0": "Zapnuto",
+      "1": "Vypnuto"
+    }
+  },
+  "gm_hb_showoff": {
+    "name": "Boti se předvádějí",
+    "options": {
+      "0": "Zapnuto",
+      "1": "Vypnuto"
+    }
+  },
+  "gm_hb_afk": {
+    "name": "Boti jdou AFK",
+    "options": {
+      "0": "Zapnuto",
+      "1": "Vypnuto"
+    }
+  },
+  "gm_hb_sprays": {
+    "name": "Boti sprejují",
+    "options": {
+      "0": "Zapnuto",
+      "1": "Vypnuto"
+    }
+  },
+  "gm_hb_radio": {
+    "name": "Rádiové cally navíc",
+    "options": {
+      "0": "Zapnuto",
+      "1": "Vypnuto"
+    }
+  },
+  "gm_hb_disrespect": {
+    "name": "Boti můžou být sprostí",
+    "options": {
+      "0": "Zapnuto",
+      "1": "Vypnuto"
+    }
+  },
+  "gm_bf_weapons": {
+    "name": "Boti si hrají se zbraněmi",
+    "options": {
+      "0": "Zapnuto",
+      "1": "Vypnuto"
+    }
+  },
+  "gm_bf_spawn": {
+    "name": "Boti blbnou na spawnu",
+    "options": {
+      "0": "Zapnuto",
+      "1": "Vypnuto"
+    }
+  },
+  "gm_bf_flashlight": {
+    "name": "Boti cvakají baterkou",
+    "options": {
+      "0": "Zapnuto",
+      "1": "Vypnuto"
+    }
+  },
+  "gm_bf_salute": {
+    "name": "Boti zdraví spoluhráče",
+    "options": {
+      "0": "Zapnuto",
+      "1": "Vypnuto"
+    }
+  },
+  "gm_bf_look": {
+    "name": "Boti se rozhlížejí",
+    "options": {
+      "0": "Zapnuto",
+      "1": "Vypnuto"
+    }
+  },
+  "gm_bf_celebrate": {
+    "name": "Boti slaví výhry",
+    "options": {
+      "0": "Zapnuto",
+      "1": "Vypnuto"
+    }
+  },
+  "gm_bf_breakables": {
+    "name": "Boti střílí rozbitné věci",
+    "options": {
+      "0": "Zapnuto",
+      "1": "Vypnuto"
+    }
+  },
+  "gm_bf_drop": {
+    "name": "Boti hází zbraně",
+    "options": {
+      "0": "Zapnuto",
+      "1": "Vypnuto"
+    }
+  },
+  "gm_bf_bad": {
+    "name": "Zlozvyky nováčků",
+    "options": {
+      "0": "Zapnuto",
+      "1": "Vypnuto"
+    }
+  },
+  "gm_bf_cheeky": {
+    "name": "Drzí boti",
+    "options": {
+      "0": "Zapnuto",
+      "1": "Vypnuto"
+    }
+  },
+  "gm_botchat": {
+    "name": "Psaný chat",
+    "options": {
+      "0": "Vypnuto",
+      "1": "Občas",
+      "2": "Normální",
+      "3": "Ukecaný"
+    }
+  },
+  "gm_botchat_humans": {
+    "name": "Boti ti odpovídají",
+    "options": {
+      "0": "Zapnuto",
+      "1": "Vypnuto"
+    }
+  },
+  "gm_botchat_deadchat": {
+    "name": "Chat mrtvých botů",
+    "options": {
+      "0": "Vidí ho všichni",
+      "1": "Jen mrtví"
+    }
+  },
+  "gm_botchat_stop": {
+    "name": "Boti při psaní zastaví",
+    "options": {
+      "0": "Zapnuto",
+      "1": "Vypnuto"
+    }
+  },
+  "gm_botchat_obey": {
+    "name": "Boti plní rozkazy",
+    "options": {
+      "0": "Málokdy",
+      "1": "Po svém",
+      "2": "Většinou",
+      "3": "Vždy"
+    }
+  },
+  "gm_clans": {
+    "name": "Klany drží spolu",
+    "options": {
+      "0": "Zapnuto",
+      "1": "Vypnuto"
+    }
+  },
+  "gm_botjoin": {
+    "name": "Boti se trousí postupně",
+    "options": {
+      "0": "Zapnuto",
+      "1": "Vypnuto"
+    }
+  },
+  "gm_botvotes": {
+    "name": "Boti hlasují o mapách",
+    "options": {
+      "0": "Zapnuto",
+      "1": "Vypnuto"
+    }
+  },
+  "gm_botping": {
+    "name": "Boti ukazují ping",
+    "options": {
+      "0": "Zapnuto",
+      "1": "Vypnuto"
+    }
+  },
+  "gm_rtv": {
+    "name": "Rock the vote",
+    "options": {
+      "0": "Zapnuto",
+      "1": "Vypnuto"
+    }
+  },
+  "gm_modevote": {
+    "name": "Hlasování o režimu",
+    "options": {
+      "0": "Zapnuto",
+      "1": "Vypnuto"
+    }
+  },
+  "gm_modevote_every": {
+    "name": "Změna režimu na konci mapy",
+    "options": {
+      "0": "Vypnuto",
+      "1": "Každé 2 mapy",
+      "2": "Každé 3 mapy",
+      "3": "Každých 5 map"
+    }
+  },
+  "gm_moderotate": {
+    "name": "Jak se režim mění",
+    "options": {
+      "0": "Hlasují hráči",
+      "1": "Další ze seznamu",
+      "2": "Náhodný ze seznamu"
+    }
+  },
+  "gm_welcome": {
+    "name": "Uvítací obrazovka",
+    "options": {
+      "0": "Jednou za relaci",
+      "1": "Každou mapu",
+      "2": "Vypnuto"
+    }
+  },
+  "gm_atmo_adverts": {
+    "name": "Reklamy serveru",
+    "options": {
+      "0": "Zapnuto",
+      "1": "Vypnuto"
+    }
+  },
+  "gm_atmo_spec": {
+    "name": "Boti vysedávají mezi diváky",
+    "options": {
+      "0": "Zapnuto",
+      "1": "Vypnuto"
+    }
+  },
+  "wc3_xp_multiplier": {
+    "name": "Rychlost levelování",
+    "options": {
+      "0": "Velmi rychlá",
+      "1": "Rychlá",
+      "2": "Normální",
+      "3": "Pomalá (původní)"
+    }
+  },
+  "wc3_start_level": {
+    "name": "Počáteční level",
+    "options": {
+      "0": "0",
+      "1": "2",
+      "2": "4",
+      "3": "6"
+    }
+  },
+  "wc3_races": {
+    "name": "Rasy",
+    "options": {
+      "0": "Standardních 8",
+      "1": "Plus Chameleon"
+    }
+  },
+  "wc3_ult_cooldown": {
+    "name": "Cooldown ultimatu",
+    "options": {
+      "0": "Krátký",
+      "1": "Normální",
+      "2": "Dlouhý"
+    }
+  },
+  "wc3_bot_buy_item": {
+    "name": "Boti kupují předměty",
+    "options": {
+      "0": "Nikdy",
+      "1": "Občas",
+      "2": "Často",
+      "3": "Vždy"
+    }
+  },
+  "zp_sniper_chance": {
+    "name": "Kola Sniper",
+    "options": {
+      "0": "Často",
+      "1": "Občas",
+      "2": "Vzácně"
+    }
+  },
+  "zp_assassin_enable": {
+    "name": "Kola Assassin",
+    "options": {
+      "0": "Zapnuto",
+      "1": "Vypnuto"
+    }
+  },
+  "zp_starting_ammo_packs": {
+    "name": "Počáteční ammo packy",
+    "options": {
+      "0": "5",
+      "1": "20",
+      "2": "100"
+    }
+  },
+  "hns_hidetime": {
+    "name": "Čas na schování",
+    "options": {
+      "0": "5 s",
+      "1": "10 s",
+      "2": "15 s",
+      "3": "20 s"
+    }
+  },
+  "hns_hiders_flashbangs": {
+    "name": "Flashky schovávačů",
+    "options": {
+      "0": "Žádné",
+      "1": "Jedna",
+      "2": "Dvě"
+    }
+  },
+  "hns_semiclip": {
+    "name": "Procházet skrz hráče",
+    "options": {
+      "0": "Vypnuto",
+      "1": "Spoluhráči",
+      "2": "Všichni"
+    }
+  },
+  "pbr_deathmatch": {
+    "name": "Respawn v paintballu",
+    "options": {
+      "0": "Eliminace",
+      "1": "Respawn po 3 s"
+    }
+  },
+  "pbmoves_enabled": {
+    "name": "Sprint (pravé tlačítko)",
+    "options": {
+      "0": "Zapnuto",
+      "1": "Vypnuto"
+    }
+  },
+  "kz_hook_prize": {
+    "name": "Hák po dokončení",
+    "options": {
+      "0": "Zapnuto",
+      "1": "Vypnuto"
+    }
+  },
+  "deathrun_lifesystem": {
+    "name": "Životy navíc",
+    "options": {
+      "0": "Žádné",
+      "1": "Jeden",
+      "2": "Dva"
+    }
+  },
+  "lst_waves": {
+    "name": "Vlny",
+    "options": {
+      "0": "5",
+      "1": "10",
+      "2": "15",
+      "3": "Bez konce"
+    }
+  },
+  "lst_difficulty": {
+    "name": "Obtížnost vln",
+    "options": {
+      "0": "Lehká",
+      "1": "Normální",
+      "2": "Těžká",
+      "3": "Noční můra"
+    }
+  },
+  "lst_revive": {
+    "name": "Čas na oživení",
+    "options": {
+      "0": "Vypnuto",
+      "1": "15 s",
+      "2": "30 s",
+      "3": "60 s"
+    }
+  },
+  "br_squad": {
+    "name": "Squady",
+    "options": {
+      "0": "Sólo",
+      "1": "Dvojice",
+      "2": "Čtyřčlenné squady"
+    }
+  },
+  "br_start": {
+    "name": "Začít s",
+    "options": {
+      "0": "Nožem",
+      "1": "Nožem a pistolí"
+    }
+  },
+  "br_drop": {
+    "name": "Čas na loot",
+    "options": {
+      "0": "10 s",
+      "1": "20 s",
+      "2": "40 s"
+    }
+  },
+  "br_zone_start": {
+    "name": "Zóna začne po",
+    "options": {
+      "0": "20 s",
+      "1": "40 s",
+      "2": "90 s"
+    }
+  },
+  "lst_overrun": {
+    "name": "Pád základny po",
+    "options": {
+      "0": "10 s",
+      "1": "15 s",
+      "2": "25 s",
+      "3": "Nikdy"
+    }
+  },
+  "lst_last_chance": {
+    "name": "Poslední šance botů",
+    "options": {
+      "0": "15 s",
+      "1": "30 s",
+      "2": "60 s",
+      "3": "Boti pokračují sami"
+    }
+  },
+  "lst_lives": {
+    "name": "Životy v Noční můře",
+    "options": {
+      "0": "3",
+      "1": "5",
+      "2": "10"
+    }
+  },
+  "lst_shopkeeper": {
+    "name": "Obchodník",
+    "options": {
+      "0": "Barney",
+      "1": "G-Man",
+      "2": "Nikdo (další mapa)"
+    }
+  },
+  "lst_buy_anywhere": {
+    "name": "Nákup kdekoli",
+    "options": {
+      "0": "Vypnuto",
+      "1": "Mezi vlnami"
+    }
+  },
+  "lst_creatures": {
+    "name": "Nepřátelé",
+    "options": {
+      "0": "Tvorové (další mapa)",
+      "1": "Zombie boti"
+    }
+  },
+  "deathrun_giveusp": {
+    "name": "Běžci dostanou USP",
+    "options": {
+      "0": "Ne",
+      "1": "Ano"
+    }
+  },
+  "dr_bot_traps": {
+    "name": "Bot spouští pasti",
+    "options": {
+      "0": "Zapnuto",
+      "1": "Vypnuto"
+    }
+  },
+  "dr_bot_trap_chance": {
+    "name": "Ochota bota spouštět pasti",
+    "options": {
+      "0": "Nízká",
+      "1": "Normální",
+      "2": "Vysoká"
+    }
+  },
+  "bb_build_time": {
+    "name": "Čas na stavění",
+    "options": {
+      "0": "45 s",
+      "1": "90 s",
+      "2": "145 s"
+    }
+  },
+  "bb_bot_zombie_classes": {
+    "name": "Zombie třídy botů",
+    "options": {
+      "0": "Základní",
+      "1": "3",
+      "2": "6",
+      "3": "Všechny"
+    }
+  },
+  "sj_score": {
+    "name": "Gólů k výhře",
+    "options": {
+      "0": "5",
+      "1": "10",
+      "2": "15",
+      "3": "25"
+    }
+  },
+  "sj_random": {
+    "name": "Zamíchat týmy",
+    "options": {
+      "0": "Ne",
+      "1": "Ano"
+    }
+  },
+  "sj_bots": {
+    "name": "Boti honí míč",
+    "options": {
+      "0": "Zapnuto",
+      "1": "Vypnuto"
+    }
+  },
+  "sh_maxpowers": {
+    "name": "Max. hrdinů",
+    "options": {
+      "0": "3",
+      "1": "5",
+      "2": "10",
+      "3": "15"
+    }
+  },
+  "sh_minlevel": {
+    "name": "Počáteční level",
+    "options": {
+      "0": "0",
+      "1": "1",
+      "2": "3",
+      "3": "5"
+    }
+  },
+  "sh_maxbinds": {
+    "name": "Hrdinové na klávesu",
+    "options": {
+      "0": "1",
+      "1": "2",
+      "2": "3"
+    }
+  },
+  "sh_bot_powers": {
+    "name": "Boti používají schopnosti",
+    "options": {
+      "0": "Zapnuto",
+      "1": "Vypnuto"
+    }
+  },
+  "gm_jb_ratio": {
+    "name": "Vězňů na dozorce",
+    "options": {
+      "0": "2",
+      "1": "3",
+      "2": "4",
+      "3": "5"
+    }
+  },
+  "gm_jb_warden_wait": {
+    "name": "Velitel vybrán po",
+    "options": {
+      "0": "3 s",
+      "1": "6 s",
+      "2": "10 s",
+      "3": "15 s"
+    }
+  },
+  "gm_jb_autoopen": {
+    "name": "Automaticky otevřít cely",
+    "options": {
+      "0": "Po 30 s",
+      "1": "Po 60 s",
+      "2": "Po 90 s",
+      "3": "Nikdy"
+    }
+  },
+  "gm_jb_first_freeday": {
+    "name": "1. den je freeday",
+    "options": {
+      "0": "Ano",
+      "1": "Ne"
+    }
+  },
+  "gm_jb_warn": {
+    "name": "Varování před KOS",
+    "options": {
+      "0": "Zapnuto",
+      "1": "Vypnuto"
+    }
+  },
+  "gm_jb_restricted": {
+    "name": "Zakázané oblasti",
+    "options": {
+      "0": "Zapnuto",
+      "1": "Vypnuto"
+    }
+  },
+  "gm_jb_freekill_limit": {
+    "name": "Freekillů před výměnou",
+    "options": {
+      "0": "2",
+      "1": "3",
+      "2": "5",
+      "3": "Nikdy"
+    }
+  },
+  "gm_jb_games": {
+    "name": "Hry velitele",
+    "options": {
+      "0": "Zapnuto",
+      "1": "Vypnuto"
+    }
+  },
+  "gm_jb_game_streak": {
+    "name": "Stejná hra za sebou",
+    "options": {
+      "0": "Nejvýš 1×",
+      "1": "Nejvýš 2×",
+      "2": "Nejvýš 3×",
+      "3": "Nejvýš 5×"
+    }
+  },
+  "gm_jb_auto_fd": {
+    "name": "Automatické freedaye",
+    "options": {
+      "0": "Zapnuto",
+      "1": "Vypnuto"
+    }
+  },
+  "gm_jb_order_deadline": {
+    "name": "První rozkaz do",
+    "options": {
+      "0": "30 s",
+      "1": "60 s",
+      "2": "90 s",
+      "3": "Bez limitu"
+    }
+  },
+  "gm_jb_takeover": {
+    "name": "Čas na převzetí velení",
+    "options": {
+      "0": "5 s",
+      "1": "10 s",
+      "2": "20 s"
+    }
+  },
+  "gm_jb_lr": {
+    "name": "Poslední přání",
+    "options": {
+      "0": "Zapnuto",
+      "1": "Vypnuto"
+    }
+  },
+  "gm_jb_lr_max": {
+    "name": "Duely posledního přání",
+    "options": {
+      "0": "1",
+      "1": "3",
+      "2": "5"
+    }
+  },
+  "gm_jb_lr_types": {
+    "name": "Typy duelů",
+    "options": {
+      "0": "Všechny",
+      "1": "Jen klasické"
+    }
+  },
+  "gm_jb_special": {
+    "name": "Speciální dny",
+    "options": {
+      "0": "Zapnuto",
+      "1": "Vypnuto"
+    }
+  },
+  "gm_jb_special_chance": {
+    "name": "Šance na speciální den",
+    "options": {
+      "0": "Vzácně",
+      "1": "Normálně",
+      "2": "Často"
+    }
+  },
+  "gm_jb_special_max": {
+    "name": "Speciálních dnů na mapu",
+    "options": {
+      "0": "1",
+      "1": "2",
+      "2": "4"
+    }
+  },
+  "gm_jb_rebels": {
+    "name": "Boti vězni se bouří",
+    "options": {
+      "0": "Nikdy",
+      "1": "Méně",
+      "2": "Normálně",
+      "3": "Víc"
+    }
+  },
+  "gm_jb_escort": {
+    "name": "Boti dozorci eskortují",
+    "options": {
+      "0": "Zapnuto",
+      "1": "Vypnuto"
+    }
+  },
+  "gm_jb_posts": {
+    "name": "Boti dozorci drží stanoviště",
+    "options": {
+      "0": "Zapnuto",
+      "1": "Vypnuto"
+    }
+  },
+  "gm_race_laps": {
+    "name": "Kola",
+    "options": {
+      "0": "1",
+      "1": "3",
+      "2": "5",
+      "3": "10"
+    }
+  },
+  "gm_race_pvp": {
+    "name": "Závodníci můžou bojovat",
+    "options": {
+      "0": "Ne",
+      "1": "Ano"
+    }
+  },
+  "gm_race_wait": {
+    "name": "Čekání po vítězi",
+    "options": {
+      "0": "15 s",
+      "1": "30 s",
+      "2": "60 s"
+    }
+  },
+  "gm_ze_zombie_health": {
+    "name": "Zdraví zombíků",
+    "options": {
+      "0": "2500",
+      "1": "5000",
+      "2": "10000"
+    }
+  },
+  "gm_ze_knockback": {
+    "name": "Odhoz",
+    "options": {
+      "0": "1,5×",
+      "1": "2,5×",
+      "2": "4×"
+    }
+  },
+  "gm_ze_first_per": {
+    "name": "První zombíci",
+    "options": {
+      "0": "1 na 6 hráčů",
+      "1": "1 na 8 hráčů",
+      "2": "1 na 12 hráčů"
+    }
+  },
+  "amx_language": {
+    "name": "Jazyk serveru",
+    "options": {
+      "0": "English",
+      "1": "Русский",
+      "2": "Українська",
+      "3": "Polski",
+      "4": "Deutsch",
+      "5": "Español",
+      "6": "Português (BR)",
+      "7": "Türkçe",
+      "8": "Latviešu",
+      "9": "简体中文"
+    }
+  },
+  "bot_allow_pistols": {
+    "name": "Boti používají pistole",
+    "options": {
+      "0": "Ano",
+      "1": "Ne"
+    }
+  },
+  "bot_allow_shotguns": {
+    "name": "Boti používají brokovnice",
+    "options": {
+      "0": "Ano",
+      "1": "Ne"
+    }
+  },
+  "bot_allow_sub_machine_guns": {
+    "name": "Boti používají samopaly",
+    "options": {
+      "0": "Ano",
+      "1": "Ne"
+    }
+  },
+  "bot_allow_rifles": {
+    "name": "Boti používají pušky",
+    "options": {
+      "0": "Ano",
+      "1": "Ne"
+    }
+  },
+  "bot_allow_machine_guns": {
+    "name": "Boti používají kulomety",
+    "options": {
+      "0": "Ano",
+      "1": "Ne"
+    }
+  },
+  "bot_allow_snipers": {
+    "name": "Boti používají sniperky",
+    "options": {
+      "0": "Ano",
+      "1": "Ne"
+    }
+  },
+  "bot_allow_grenades": {
+    "name": "Boti používají granáty",
+    "options": {
+      "0": "Ano",
+      "1": "Ne"
+    }
+  },
+  "bot_defer_to_human": {
+    "name": "Nechat cíl na mně",
+    "options": {
+      "0": "Vypnuto",
+      "1": "Zapnuto"
+    }
+  },
+  "bot_walk": {
+    "name": "Boti jen chodí",
+    "options": {
+      "0": "Vypnuto",
+      "1": "Zapnuto"
+    }
+  },
+  "bot_allow_rogues": {
+    "name": "Boti samotáři",
+    "options": {
+      "0": "Pár",
+      "1": "Žádní"
+    }
+  },
+  "bot_quota_mode": {
+    "name": "Režim počtu botů",
+    "options": {
+      "0": "Pevný",
+      "1": "Doplnit server",
+      "2": "Na člověka"
+    }
+  },
+  "bot_zombie": {
+    "name": "Mírumilovní boti",
+    "options": {
+      "0": "Vypnuto",
+      "1": "Zapnuto (nehýbou se a nestřílí)"
+    }
+  },
+  "mp_roundtime": {
+    "name": "Čas kola",
+    "options": {
+      "0": "1:45",
+      "1": "3:00",
+      "2": "5:00",
+      "3": "6:00",
+      "4": "9:00"
+    }
+  },
+  "mp_freezetime": {
+    "name": "Freezetime",
+    "options": {
+      "0": "0 s",
+      "1": "3 s",
+      "2": "6 s",
+      "3": "10 s"
+    }
+  },
+  "mp_buytime": {
+    "name": "Čas na nákup",
+    "options": {
+      "0": "Žádný",
+      "1": "0:15",
+      "2": "0:30",
+      "3": "1:30",
+      "4": "3:00",
+      "5": "9:00"
+    }
+  },
+  "mp_startmoney": {
+    "name": "Peníze na start",
+    "options": {
+      "0": "$800",
+      "1": "$3000",
+      "2": "$8000",
+      "3": "$16000"
+    }
+  },
+  "mp_friendlyfire": {
+    "name": "Friendly fire",
+    "options": {
+      "0": "Vypnuto",
+      "1": "Zapnuto"
+    }
+  },
+  "mp_autoteambalance": {
+    "name": "Vyvažování týmů",
+    "options": {
+      "0": "Automaticky",
+      "1": "Vypnuto"
+    }
+  },
+  "mp_limitteams": {
+    "name": "Max. rozdíl týmů",
+    "options": {
+      "0": "2 hráči",
+      "1": "1 hráč",
+      "2": "3 hráči",
+      "3": "Bez limitu"
+    }
+  },
+  "mp_forcerespawn": {
+    "name": "Respawn",
+    "options": {
+      "0": "Vypnuto",
+      "1": "Po 1 s",
+      "2": "Po 3 s",
+      "3": "Po 5 s"
+    }
+  },
+  "mp_respawn_immunitytime": {
+    "name": "Ochrana na spawnu",
+    "options": {
+      "0": "Vypnuto",
+      "1": "2 s",
+      "2": "3 s",
+      "3": "5 s"
+    }
+  },
+  "mp_timelimit": {
+    "name": "Časový limit mapy",
+    "options": {
+      "0": "Žádný",
+      "1": "10 min",
+      "2": "20 min",
+      "3": "30 min",
+      "4": "45 min",
+      "5": "60 min"
+    }
+  },
+  "mp_maxrounds": {
+    "name": "Limit kol",
+    "options": {
+      "0": "Žádný",
+      "1": "10",
+      "2": "16",
+      "3": "30"
+    }
+  },
+  "mp_buy_anywhere": {
+    "name": "Nákup kdekoli",
+    "options": {
+      "0": "Vypnuto",
+      "1": "Zapnuto"
+    }
+  },
+  "mp_round_infinite": {
+    "name": "Nekonečná kola",
+    "options": {
+      "0": "Vypnuto",
+      "1": "Zapnuto"
+    }
+  },
+  "mp_falldamage": {
+    "name": "Poškození pádem",
+    "options": {
+      "0": "Zapnuto",
+      "1": "Vypnuto"
+    }
+  },
+  "mp_footsteps": {
+    "name": "Kroky",
+    "options": {
+      "0": "Zapnuto",
+      "1": "Vypnuto"
+    }
+  },
+  "mp_free_armor": {
+    "name": "Vesta zdarma",
+    "options": {
+      "0": "Vypnuto",
+      "1": "Vesta",
+      "2": "Vesta + helma"
+    }
+  },
+  "mp_auto_reload_weapons": {
+    "name": "Automatické přebíjení",
+    "options": {
+      "0": "Vypnuto",
+      "1": "Zapnuto"
+    }
+  },
+  "mp_weapons_allow_map_placed": {
+    "name": "Zbraně z mapy",
+    "options": {
+      "0": "Ponechat",
+      "1": "Odebrat"
+    }
+  },
+  "mp_scoreboard_showhealth": {
+    "name": "Zdraví v tabulce",
+    "options": {
+      "0": "Zobrazené",
+      "1": "Skryté"
+    }
+  },
+  "mp_scoreboard_showmoney": {
+    "name": "Peníze v tabulce",
+    "options": {
+      "0": "Zobrazené",
+      "1": "Skryté"
+    }
+  },
+  "gm_nobomb": {
+    "name": "Pokládání bomby",
+    "options": {
+      "0": "Povoleno",
+      "1": "Vypnuto"
+    }
+  },
+  "gg_block_objectives": {
+    "name": "Bomba a rukojmí",
+    "options": {
+      "0": "Zapnuto",
+      "1": "Vypnuto"
+    }
+  },
+  "mp_c4timer": {
+    "name": "Časovač C4",
+    "options": {
+      "0": "25 s",
+      "1": "35 s",
+      "2": "45 s"
+    }
+  },
+  "gmdm_random_spawns": {
+    "name": "Spawny",
+    "options": {
+      "0": "Náhodné",
+      "1": "Týmové spawny"
+    }
+  },
+  "gmdm_respawn_delay": {
+    "name": "Zpoždění respawnu",
+    "options": {
+      "0": "0,5 s",
+      "1": "1,5 s",
+      "2": "3 s",
+      "3": "5 s"
+    }
+  },
+  "gmdm_protect": {
+    "name": "Ochrana na spawnu",
+    "options": {
+      "0": "Vypnuto",
+      "1": "2 s",
+      "2": "4 s"
+    }
+  },
+  "gmdm_guns": {
+    "name": "Menu zbraní",
+    "options": {
+      "0": "Všechno",
+      "1": "Pušky",
+      "2": "Samopaly a brokovnice",
+      "3": "Sniperky",
+      "4": "Jen pistole"
+    }
+  },
+  "gmdm_grenade": {
+    "name": "Granát zdarma",
+    "options": {
+      "0": "Ano",
+      "1": "Ne"
+    }
+  },
+  "gg_dm": {
+    "name": "Respawn",
+    "options": {
+      "0": "Okamžitě",
+      "1": "Další kolo"
+    }
+  },
+  "gg_dm_spawn_random": {
+    "name": "Spawny",
+    "options": {
+      "0": "Náhodné",
+      "1": "Týmové spawny"
+    }
+  },
+  "gg_dm_spawn_delay": {
+    "name": "Zpoždění respawnu",
+    "options": {
+      "0": "0,5 s",
+      "1": "1,5 s",
+      "2": "3 s",
+      "3": "5 s"
+    }
+  },
+  "gg_dm_sp_time": {
+    "name": "Ochrana na spawnu",
+    "options": {
+      "0": "Vypnuto",
+      "1": "2 s",
+      "2": "4 s"
+    }
+  },
+  "gm_gg_order": {
+    "name": "Pořadí zbraní",
+    "options": {
+      "0": "Klasické",
+      "1": "Bez brokovnic",
+      "2": "Krátká hra",
+      "3": "Nejdřív velké zbraně",
+      "4": "Pistole a sniperky"
+    }
+  },
+  "gg_warmup_timer_setting": {
+    "name": "Rozehřívačka",
+    "options": {
+      "0": "Vypnuto",
+      "1": "30 s",
+      "2": "60 s"
+    }
+  },
+  "gg_ignore_bots": {
+    "name": "Boti můžou vyhrát",
+    "options": {
+      "0": "Ano",
+      "1": "Ne"
+    }
+  },
+  "gg_kills_per_lvl": {
+    "name": "Zabití na zbraň",
+    "options": {
+      "0": "1",
+      "1": "2",
+      "2": "3",
+      "3": "5"
+    }
+  },
+  "gg_kills_botmod": {
+    "name": "Zabití botů se počítají",
+    "options": {
+      "0": "Naplno",
+      "1": "Napůl"
+    }
+  },
+  "gg_turbo": {
+    "name": "Nová zbraň",
+    "options": {
+      "0": "Hned",
+      "1": "Při dalším spawnu"
+    }
+  },
+  "gg_knife_pro": {
+    "name": "Nůž ukradne level",
+    "options": {
+      "0": "Ano",
+      "1": "Ne"
+    }
+  },
+  "gg_nade_glock": {
+    "name": "Pistole ke granátu",
+    "options": {
+      "0": "Ano",
+      "1": "Ne"
+    }
+  },
+  "zp_deathmatch": {
+    "name": "Respawn",
+    "options": {
+      "0": "Vypnuto",
+      "1": "Jako člověk",
+      "2": "Jako zombík",
+      "3": "Náhodně",
+      "4": "Vyváženě"
+    }
+  },
+  "zp_spawn_delay": {
+    "name": "Zpoždění respawnu",
+    "options": {
+      "0": "2 s",
+      "1": "5 s",
+      "2": "10 s"
+    }
+  },
+  "zp_zombie_health_scale": {
+    "name": "Zdraví zombíků",
+    "options": {
+      "0": "Poloviční",
+      "1": "Normální",
+      "2": "1,5×",
+      "3": "Dvojnásobné"
+    }
+  },
+  "zp_zombie_speed_scale": {
+    "name": "Rychlost zombíků",
+    "options": {
+      "0": "Pomalejší",
+      "1": "Normální",
+      "2": "Rychlejší",
+      "3": "Mnohem rychlejší"
+    }
+  },
+  "zp_zombie_first_hp": {
+    "name": "Zdraví prvního zombíka",
+    "options": {
+      "0": "Normální",
+      "1": "Dvojnásobné",
+      "2": "Trojnásobné"
+    }
+  },
+  "zp_human_speed": {
+    "name": "Rychlost lidí",
+    "options": {
+      "0": "Podle zbraně",
+      "1": "Normální",
+      "2": "Rychlá"
+    }
+  },
+  "zp_nvg_give": {
+    "name": "Noční vidění",
+    "options": {
+      "0": "Automaticky zapnuté",
+      "1": "V inventáři",
+      "2": "Žádné"
+    }
+  },
+  "zp_human_health": {
+    "name": "Zdraví lidí",
+    "options": {
+      "0": "100",
+      "1": "200",
+      "2": "500"
+    }
+  },
+  "gm_zp_specials": {
+    "name": "Speciální kola",
+    "options": {
+      "0": "Často",
+      "1": "Občas",
+      "2": "Vzácně"
+    }
+  },
+  "zp_nem_enabled": {
+    "name": "Kola Nemesis",
+    "options": {
+      "0": "Zapnuto",
+      "1": "Vypnuto"
+    }
+  },
+  "zp_surv_enabled": {
+    "name": "Kola Survivor",
+    "options": {
+      "0": "Zapnuto",
+      "1": "Vypnuto"
+    }
+  },
+  "gm_weapons": {
+    "name": "Zbraně",
+    "options": {
+      "0": "Všechny",
+      "1": "Nože",
+      "2": "Pistole",
+      "3": "Deagle",
+      "4": "AWP",
+      "5": "Scout",
+      "6": "Granáty"
+    }
+  },
+  "sv_gravity": {
+    "name": "Gravitace",
+    "options": {
+      "0": "Normální",
+      "1": "Nízká",
+      "2": "Nižší",
+      "3": "Scoutz & Knivez"
+    }
+  },
+  "sv_airaccelerate": {
+    "name": "Ovládání ve vzduchu",
+    "options": {
+      "0": "Normální",
+      "1": "Surf / bhop"
+    }
+  },
+  "gm_infammo": {
+    "name": "Nekonečné náboje",
+    "options": {
+      "0": "Vypnuto",
+      "1": "Zapnuto"
+    }
+  },
+  "gm_hsonly": {
+    "name": "Jen headshoty",
+    "options": {
+      "0": "Vypnuto",
+      "1": "Zapnuto"
+    }
+  },
+  "zp_lighting": {
+    "name": "Tma v zombie režimu",
+    "options": {
+      "0": "Černočerná",
+      "1": "Velmi tmavá",
+      "2": "Tmavá",
+      "3": "Šero",
+      "4": "Normální světlo"
+    }
+  },
+  "gm_autobhop": {
+    "name": "Automatický bunnyhop",
+    "options": {
+      "0": "Vypnuto",
+      "1": "Zapnuto"
+    }
+  },
+  "gm_tracers": {
+    "name": "Stopovky kulek",
+    "options": {
+      "0": "Vypnuto",
+      "1": "Stopovky",
+      "2": "Lasery"
+    }
+  },
+  "gm_dmgnumbers": {
+    "name": "Čísla poškození",
+    "options": {
+      "0": "Vypnuto",
+      "1": "Zapnuto"
+    }
+  },
+  "mp_infinite_grenades": {
+    "name": "Nekonečné granáty",
+    "options": {
+      "0": "Vypnuto",
+      "1": "Zapnuto"
+    }
+  },
+  "gm_impacts": {
+    "name": "Zobrazit zásahy kulek",
+    "options": {
+      "0": "Vypnuto",
+      "1": "Zapnuto"
+    }
+  },
+  "gm_nadetrail": {
+    "name": "Stopy granátů",
+    "options": {
+      "0": "Vypnuto",
+      "1": "Zapnuto"
+    }
+  },
+  "gm_autorespawn": {
+    "name": "Respawnout mě hned",
+    "options": {
+      "0": "Vypnuto",
+      "1": "Zapnuto"
+    }
+  },
+  "gm_infmoney": {
+    "name": "Nekonečné peníze",
+    "options": {
+      "0": "Vypnuto",
+      "1": "Zapnuto"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "anglesWatched": "İzlənilən bucaqlar",
+  "sees": "Görür",
+  "corners": "Künclər",
+  "areas_one": "{{count}} sahə",
+  "areas_other": "{{count}} sahə",
+  "hp": "{{name}} · {{hp}} HP",
+  "likeGameLightColors": "Oyundakı kimi: işıq, rənglər, səma, su və şəffaf hissələr Counter-Strike-ın çəkdiyi kimi, oyununuzun öz parlaqlıq və qamma ayarları ilə. Parlaq: eynisi, qaranlıq künclərə baxmaq üçün işıqlandırılmış.",
+  "look": "Görünüş",
+  "openAround": "Ətrafın açıqlığı",
+  "reading": "Oxunur: {{map}}…",
+  "preparedNewerLonerStrike": "Bu, Loner-Strike-ın daha yeni versiyası ilə hazırlanıb. Baxmaq üçün tətbiqi yeniləyin.",
+  "unitsAverage": "orta hesabla {{round}} vahid",
+  "damagedMap": "Bu xəritənin 3D məlumatlarını oxumaq alınmadı. Xəritə faylı zədələnmiş ola bilər.",
+  "navArea": "Nav sahəsi {{id}}",
+  "navAreaPlace": "Nav sahəsi {{id}} · {{place}}",
+  "lookGame": "Oyundakı kimi",
+  "lookBright": "Parlaq"
+}

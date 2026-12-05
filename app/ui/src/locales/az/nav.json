@@ -1,0 +1,183 @@
+{
+  "sections": "Bölmələr",
+  "section": {
+    "play": "Oyna",
+    "bots": "Botlar",
+    "match": "Qaydalar",
+    "fun": "Effektlər",
+    "addons": "Əlavələr",
+    "extras": "Rotasiya və digərləri",
+    "players": "Oyunçular",
+    "community": "Moderasiya",
+    "stats": "Statistika",
+    "admins": "Adminlər",
+    "welcome": "Xoş gəlmisiniz səhifəsi",
+    "friends": "Dostlarla oyna",
+    "browser": "Server tap",
+    "maps": "Xəritələr",
+    "mods": "Modlar",
+    "skins": "Skinlər və modellər",
+    "sounds": "Səslər",
+    "more": "Daha çox",
+    "servers": "Serverlər",
+    "tools": "Alətlər",
+    "settings": "Ayarlar"
+  },
+  "group": {
+    "game": "Oyun",
+    "people": "İnsanlar",
+    "online": "Onlayn",
+    "library": "Kitabxanam",
+    "hosting": "Hostinq",
+    "tools": "Alətlər",
+    "app": "Tətbiq"
+  },
+  "beta": "Beta",
+  "funTitle": "Əyləncə və effektlər",
+  "needsHostedGame": "Sizin açdığınız oyun lazımdır",
+  "needsGame": "Oyun lazımdır",
+  "yourGame": "Sizin oyununuz",
+  "gameSwitch": {
+    "back": "Öz oyunuma qayıt",
+    "backThenSwitch": "Öz oyununuza qayıdın, sonra bu oyuna keçin: {{game}}"
+  },
+  "mine": {
+    "head": "Mənim oyunum",
+    "title": "Bu səhifələr {{server}} deyil, sizin öz oyununuzdur",
+    "titleGame": "Bu səhifələr {{server}} deyil, sizin öz oyununuzdur ({{game}})",
+    "theServer": "server"
+  },
+  "switchGame": {
+    "unsaved": "Dəyişiklikləri yadda saxlamadan oyun dəyişilsin?",
+    "ok": "Keç",
+    "whileOpen": "Bu oyuna keçilsin: {{game}}? Açıq olan oyun davam edir, amma geri qayıdana qədər tətbiq {{game}} oyununu göstərir.",
+    "busy": "Keçid: {{game}}…"
+  },
+  "leave": {
+    "unsaved": "Dəyişiklikləri yadda saxlamadan çıxırsınız?",
+    "ok": "Çıx"
+  },
+  "update": {
+    "checkFailed": "Yeniləmələri yoxlamaq alınmadı.",
+    "outInstall": "Loner-Strike {{version}} çıxdı. «Ayarlar» bölməsindən quraşdırın.",
+    "latest": "Sizdə ən son versiyadır.",
+    "checking": "Yeniləmələr yoxlanılır…",
+    "didntInstall": "Yeniləmə quraşdırılmadı.",
+    "installedRestarting": "Quraşdırıldı. Yenidən başladılır…",
+    "installingVersion": "Loner-Strike {{version}} quraşdırılır…",
+    "out": "Loner-Strike {{version}} çıxdı",
+    "details": "Ətraflı",
+    "install": "Quraşdır",
+    "restarting": "Yenidən başladılır…",
+    "installing": "Quraşdırılır…",
+    "hide": "Növbəti yeniləməyə qədər gizlət"
+  },
+  "attention": {
+    "servers": "Baxmaq lazımdır: {{n}}. Yeniləmə gözləyən, cavab verməyən, çökmə ilə dayanmış, qurulması bitməmiş və ya yenidən başlatma gözləyən serverlər",
+    "mods": "Yeniləmək lazımdır: {{n}}. Loner-Strike-ın yeniləmə gözləyən hissələri",
+    "community": "Oxumaq lazımdır: {{n}}. Hələ heç kimin baxmadığı oyunçu şikayətləri",
+    "settings": "Loner-Strike üçün yeniləmə: {{n}}"
+  },
+  "splash": {
+    "signedOut": "Daxil olunmayıb",
+    "notAnswering": "Loner-Strike cavab vermir",
+    "serverDidntStart": "Tətbiqin öz serveri başlamadı. Loner-Strike-ı yenidən başladın.",
+    "cantReachComputer": "Kompüterinizə qoşulmaq olmur. Onun açıq olduğunu və bu telefonla eyni Wi-Fi şəbəkəsində olduğunu yoxlayın.",
+    "loading": "Yüklənir…",
+    "cantReach": "Loner-Strike-a qoşulmaq olmur"
+  },
+  "phoneSetup": {
+    "title": "Quraşdırmanı kompüterinizdə bitirin",
+    "text": "Loner-Strike hələ qurulmayıb. Onu oyunun olduğu kompüterdə açın, orada qurun, bu səhifə özü dolacaq.",
+    "checkAgain": "Yenidən yoxla",
+    "useAnyway": "Yenə də istifadə et"
+  },
+  "foot": {
+    "website": "Sayt",
+    "docs": "Sənədlər",
+    "madeBy": "Müəllif: <link>nanoshrine</link>"
+  },
+  "more": {
+    "tab": "Daha çox",
+    "toLookAt": "Baxmaq lazımdır: {{n}}",
+    "sheet": "Digər bölmələr",
+    "mine": "Bunlar {{server}} deyil, sizin öz oyununuzu açır."
+  },
+  "serverState": {
+    "unreachable": "qoşulmaq olmur",
+    "running": "işləyir",
+    "settingUp": "qurulur",
+    "failed": "bitməyib",
+    "crashed": "çökdü",
+    "stopped": "dayanıb"
+  },
+  "servers": {
+    "all": "Bütün serverlər",
+    "allCount": "Bütün serverlər ({{n}})",
+    "shared": "Paylaşılan",
+    "sharedWithYou": "sizinlə paylaşılıb",
+    "admin": "Admin",
+    "moderator": "Moderator",
+    "new": "Yeni server"
+  },
+  "tools": {
+    "overview": "Ümumi baxış",
+    "updatesReady_one": "{{count}} yeniləmə hazırdır",
+    "updatesReady_other": "{{count}} yeniləmə hazırdır",
+    "communityUpdatesReady_one": "İcmadan {{count}} yeniləmə hazırdır",
+    "communityUpdatesReady_other": "İcmadan {{count}} yeniləmə hazırdır"
+  },
+  "working": {
+    "more": "(daha {{n}})"
+  },
+  "strip": {
+    "cantReach": "Qoşulmaq olmur",
+    "notHosting": "Oyun açılmayıb",
+    "notRunning": "İşləmir",
+    "players_one": "{{n}}/{{max}} oyunçu",
+    "players_other": "{{n}}/{{max}} oyunçu",
+    "bots_one": "({{count}} bot)",
+    "bots_other": "({{count}} bot)",
+    "left": "Qalıb: {{time}}",
+    "next": "növbəti: {{map}}",
+    "paused": "Pauza",
+    "recording": "Yazılır",
+    "scoreRounds": "Qazanılan raundlar: T {{t}}, CT {{ct}}",
+    "scoreKills": "Fraglar: T {{t}}, CT {{ct}}",
+    "scoreKillsByTeam": "Komandaların fragları: T {{t}}, CT {{ct}}",
+    "rounds": "raund",
+    "kills": "frag",
+    "updating": "Yenilənir…",
+    "healthTab": "Onun «Sağlamlıq» tabı",
+    "updateWaiting": "Yeniləmə gözləyir",
+    "reconnecting": "Yenidən qoşulur…",
+    "live": "Canlı"
+  },
+  "uptime": {
+    "justStarted": "indicə başladı",
+    "min": "{{m}} dəq işləyir",
+    "hours": "{{h}} saat {{m}} dəq işləyir",
+    "days": "{{d}} gün {{h}} saat işləyir"
+  },
+  "where": {
+    "server": "Server: <b>{{name}}</b>",
+    "sharedAdmin": "sizinlə admin kimi paylaşılıb",
+    "sharedModerator": "sizinlə moderator kimi paylaşılıb",
+    "back": "Öz oyunuma qayıt",
+    "yourGame": "Sizin oyununuz"
+  },
+  "waiting": {
+    "gameOpenComputer": "Bu, sizin açdığınız oyunda işləyir. {{game}} açıqdır, amma oyun açılmayıb: oyunun «New Game» menyusundan oyun başladın və ya «Oyna» səhifəsində birini seçin, Loner-Strike onu yenidən başladacaq.",
+    "gameOpenPhone": "Bu, sizin açdığınız oyunda işləyir. {{game}} açıqdır, amma oyun açılmayıb: oyunun «New Game» menyusundan oyun başladın və ya onu kompüterdə bağlayıb «Oyna» səhifəsindən oyun başladın.",
+    "start": "Bu, sizin açdığınız oyunda işləyir. «Oyna» səhifəsindən oyun başladın, bu səhifə özü dolacaq.",
+    "goToPlay": "«Oyna» səhifəsinə keç",
+    "startGame": "Oyun başlat",
+    "notSetUp": "Loner-Strike bu oyunda hələ qurulmayıb, ona görə idarə ediləcək bir şey yoxdur.",
+    "setUp": "Qur"
+  },
+  "homeHint": {
+    "ios": "Loner-Strike-ı əsas ekrana çıxarın: <b>Paylaş</b>, sonra <b>Əsas ekrana əlavə et</b> düyməsinə toxunun. Tətbiq kimi açılacaq.",
+    "android": "Loner-Strike-ı əsas ekrana çıxarın: <b>⋮</b>, sonra <b>Əsas ekrana əlavə et</b> düyməsinə toxunun.",
+    "gotIt": "Aydındır"
+  }
+}

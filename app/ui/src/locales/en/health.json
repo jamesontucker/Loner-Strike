@@ -63,6 +63,7 @@
   "noBotCame": "{{round}} {{round2}}: no bot came here",
   "nobodyWentTo": "Nobody went to: {{join}}.",
   "noneYetRunSimulation": "None yet. Run a simulation above and its report shows up here, with a recording you can watch in Replay.",
+  "loaded": "Loaded",
   "notLoaded": "Not loaded",
   "nothingRecordedLayerReport": "Nothing recorded for this layer (a report from before this layer was added, or no fights).",
   "of": "{{botsSeen}} of {{botsWanted}}",

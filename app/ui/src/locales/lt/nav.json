@@ -1,0 +1,187 @@
+{
+  "sections": "Skiltys",
+  "section": {
+    "play": "Žaisti",
+    "bots": "Botai",
+    "match": "Taisyklės",
+    "fun": "Efektai",
+    "addons": "Priedai",
+    "extras": "Rotacija ir kita",
+    "players": "Žaidėjai",
+    "community": "Moderavimas",
+    "stats": "Statistika",
+    "admins": "Adminai",
+    "welcome": "Pasveikinimo puslapis",
+    "friends": "Žaisti su draugais",
+    "browser": "Rasti serverius",
+    "maps": "Žemėlapiai",
+    "mods": "Modai",
+    "skins": "Skinai ir modeliai",
+    "sounds": "Garsai",
+    "more": "Gauti daugiau",
+    "servers": "Serveriai",
+    "tools": "Įrankiai",
+    "settings": "Nustatymai"
+  },
+  "group": {
+    "game": "Žaidimas",
+    "people": "Žmonės",
+    "online": "Internete",
+    "library": "Mano biblioteka",
+    "hosting": "Hostingas",
+    "tools": "Įrankiai",
+    "app": "Programa"
+  },
+  "beta": "Beta",
+  "funTitle": "Pramogos ir efektai",
+  "needsHostedGame": "Reikia tavo hostinamo žaidimo",
+  "needsGame": "Reikia žaidimo",
+  "yourGame": "Tavo žaidimas",
+  "gameSwitch": {
+    "back": "Atgal į tavo žaidimą",
+    "backThenSwitch": "Atgal į tavo žaidimą, tada perjungti į žaidimą {{game}}"
+  },
+  "mine": {
+    "head": "Mano žaidimas",
+    "title": "Šie puslapiai – tavo žaidimas, ne {{server}}",
+    "titleGame": "Šie puslapiai – tavo žaidimas ({{game}}), ne {{server}}",
+    "theServer": "serveris"
+  },
+  "switchGame": {
+    "unsaved": "Perjungti žaidimą neišsaugojus pakeitimų?",
+    "ok": "Perjungti",
+    "whileOpen": "Perjungti į žaidimą {{game}}? Atidarytas žaidimas veiks toliau, bet programa rodys žaidimą {{game}}, kol perjungsi atgal.",
+    "busy": "Perjungiama į žaidimą {{game}}…"
+  },
+  "leave": {
+    "unsaved": "Išeiti neišsaugojus pakeitimų?",
+    "ok": "Išeiti"
+  },
+  "update": {
+    "checkFailed": "Nepavyko patikrinti atnaujinimų.",
+    "outInstall": "Išleista Loner-Strike {{version}}. Įdiek ją skiltyje „Nustatymai“.",
+    "latest": "Naudoji naujausią versiją.",
+    "checking": "Tikrinami atnaujinimai…",
+    "didntInstall": "Atnaujinimas neįdiegtas.",
+    "installedRestarting": "Įdiegta. Paleidžiama iš naujo…",
+    "installingVersion": "Diegiama Loner-Strike {{version}}…",
+    "out": "Išleista Loner-Strike {{version}}",
+    "details": "Išsamiau",
+    "install": "Įdiegti",
+    "restarting": "Paleidžiama iš naujo…",
+    "installing": "Diegiama…",
+    "hide": "Slėpti iki kito atnaujinimo"
+  },
+  "attention": {
+    "servers": "Reikia peržiūrėti: {{n}}. Serveriai, kurių laukia atnaujinimai, kurie neatsako, sustojo dėl lūžio, nebaigti nustatyti arba laukia paleidimo iš naujo",
+    "mods": "Reikia atnaujinti: {{n}}. Loner-Strike dalys, kurių laukia atnaujinimai",
+    "community": "Reikia perskaityti: {{n}}. Žaidėjų skundai, kurių dar niekas nežiūrėjo",
+    "settings": "Loner-Strike atnaujinimai: {{n}}"
+  },
+  "splash": {
+    "signedOut": "Neprisijungta",
+    "notAnswering": "Loner-Strike neatsako",
+    "serverDidntStart": "Programos vidinis serveris nepasileido. Paleisk Loner-Strike iš naujo.",
+    "cantReachComputer": "Nepavyksta pasiekti tavo kompiuterio. Patikrink, ar jis įjungtas ir prisijungęs prie to paties Wi-Fi kaip šis telefonas.",
+    "loading": "Įkeliama…",
+    "cantReach": "Nepavyksta pasiekti Loner-Strike"
+  },
+  "phoneSetup": {
+    "title": "Baik sąranką kompiuteryje",
+    "text": "Programa Loner-Strike dar nenustatyta. Atidaryk ją kompiuteryje, kuriame yra žaidimas, nustatyk ten, ir šis puslapis prisipildys.",
+    "checkAgain": "Tikrinti dar kartą",
+    "useAnyway": "Vis tiek naudoti"
+  },
+  "foot": {
+    "website": "Svetainė",
+    "docs": "Dokumentacija",
+    "madeBy": "Sukūrė <link>nanoshrine</link>"
+  },
+  "more": {
+    "tab": "Daugiau",
+    "toLookAt": "Reikia peržiūrėti: {{n}}",
+    "sheet": "Daugiau skilčių",
+    "mine": "Šie atidaro tavo žaidimą, ne {{server}}."
+  },
+  "serverState": {
+    "unreachable": "nepasiekiamas",
+    "running": "veikia",
+    "settingUp": "nustatomas",
+    "failed": "nebaigtas",
+    "crashed": "nulūžo",
+    "stopped": "sustabdytas"
+  },
+  "servers": {
+    "all": "Visi serveriai",
+    "allCount": "Visi serveriai ({{n}})",
+    "shared": "Bendrinami",
+    "sharedWithYou": "bendrinamas su tavimi",
+    "admin": "Adminas",
+    "moderator": "Moderatorius",
+    "new": "Naujas serveris"
+  },
+  "tools": {
+    "overview": "Apžvalga",
+    "updatesReady_one": "Paruoštas {{count}} atnaujinimas",
+    "updatesReady_few": "Paruošti {{count}} atnaujinimai",
+    "updatesReady_other": "Paruošta {{count}} atnaujinimų",
+    "communityUpdatesReady_one": "Paruoštas {{count}} bendruomenės atnaujinimas",
+    "communityUpdatesReady_few": "Paruošti {{count}} bendruomenės atnaujinimai",
+    "communityUpdatesReady_other": "Paruošta {{count}} bendruomenės atnaujinimų"
+  },
+  "working": {
+    "more": "(dar {{n}})"
+  },
+  "strip": {
+    "cantReach": "Nepasiekiamas",
+    "notHosting": "Nehostina",
+    "notRunning": "Neveikia",
+    "players_one": "{{n}}/{{max}} žaidėjas",
+    "players_few": "{{n}}/{{max}} žaidėjai",
+    "players_other": "{{n}}/{{max}} žaidėjų",
+    "bots_one": "({{count}} botas)",
+    "bots_few": "({{count}} botai)",
+    "bots_other": "({{count}} botų)",
+    "left": "Liko {{time}}",
+    "next": "kitas žemėlapis: {{map}}",
+    "paused": "Pristabdyta",
+    "recording": "Įrašoma",
+    "scoreRounds": "Laimėti raundai: T {{t}}, CT {{ct}}",
+    "scoreKills": "Nužudymai: T {{t}}, CT {{ct}}",
+    "scoreKillsByTeam": "Komandų nužudymai: T {{t}}, CT {{ct}}",
+    "rounds": "raundai",
+    "kills": "nužudymai",
+    "updating": "Atnaujinama…",
+    "healthTab": "Jo skirtukas „Būsena“",
+    "updateWaiting": "Laukia atnaujinimas",
+    "reconnecting": "Jungiamasi iš naujo…",
+    "live": "Gyvai"
+  },
+  "uptime": {
+    "justStarted": "ką tik paleistas",
+    "min": "veikia {{m}} min",
+    "hours": "veikia {{h}} val. {{m}} min",
+    "days": "veikia {{d}} d. {{h}} val."
+  },
+  "where": {
+    "server": "Serveris: <b>{{name}}</b>",
+    "sharedAdmin": "bendrinamas su tavimi kaip adminu",
+    "sharedModerator": "bendrinamas su tavimi kaip moderatoriumi",
+    "back": "Atgal į mano žaidimą",
+    "yourGame": "Tavo žaidimas"
+  },
+  "waiting": {
+    "gameOpenComputer": "Tai veikia tavo hostinamame žaidime. Žaidimas {{game}} atidarytas, bet žaidimo nehostina: pradėk žaidimą jo meniu „New Game“ arba pasirink žaidimą skiltyje „Žaisti“, ir Loner-Strike jį paleis iš naujo.",
+    "gameOpenPhone": "Tai veikia tavo hostinamame žaidime. Žaidimas {{game}} atidarytas, bet žaidimo nehostina: pradėk žaidimą jo meniu „New Game“ arba uždaryk jį kompiuteryje ir pradėk žaidimą skiltyje „Žaisti“.",
+    "start": "Tai veikia tavo hostinamame žaidime. Pradėk žaidimą skiltyje „Žaisti“, ir šis puslapis prisipildys.",
+    "goToPlay": "Eiti į skiltį „Žaisti“",
+    "startGame": "Pradėti žaidimą",
+    "notSetUp": "Programa Loner-Strike šiame žaidime dar nenustatyta, tad nėra ką valdyti.",
+    "setUp": "Nustatyti"
+  },
+  "homeHint": {
+    "ios": "Pridėk Loner-Strike prie pradžios ekrano: bakstelk <b>Share</b>, tada <b>Add to Home Screen</b>. Atsidarys kaip programa.",
+    "android": "Pridėk Loner-Strike prie pradžios ekrano: bakstelk <b>⋮</b>, tada <b>Pridėti prie pagrindinio ekrano</b>.",
+    "gotIt": "Supratau"
+  }
+}

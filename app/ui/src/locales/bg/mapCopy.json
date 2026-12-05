@@ -1,0 +1,76 @@
+{
+  "post": {
+    "couldntReachTheApp": "Няма връзка с приложението."
+  },
+  "useCopy": {
+    "lostTrackOfTheCopy": "Състоянието на копирането вече не е известно. Провери картите на сървъра какво е пристигнало.",
+    "copied": "Копирано.",
+    "couldntCopyThoseMaps": "Тези карти не можаха да се копират.",
+    "stopping": "Спиране…"
+  },
+  "copyProgress": {
+    "copyingMaps": "Копиране на карти…",
+    "stop": "Спри",
+    "mapsAlreadyCopiedStayOn": "Вече копираните карти остават на сървъра."
+  },
+  "copyToServers": {
+    "copyToAServer": "Копирай {{map}} на сървър",
+    "theMapGoesWithWhat": "Картата отива с това, от което има нужда (текстури, небе, модели, звуци, файла за ботовете). Файловете, които сървърът вече има, остават, каквито са.",
+    "lookingAtYourServers": "Преглед на сървърите ти…",
+    "youHaveNoServersThat": "Още нямаш инсталирани сървъри.",
+    "servers": "Сървъри",
+    "hasIt": "Има я",
+    "notInYourGame": "Не е в играта ти",
+    "conditionZero": "Condition Zero",
+    "cs16": "CS 1.6",
+    "isAConditionZeroMap": "{{map}} е карта за Condition Zero. Обикновено работи на CS 1.6, но провери дали се зарежда.",
+    "copy": "Копирай",
+    "close": "Затвори",
+    "copyToServers_one": "Копирай на {{count}} сървър",
+    "copyToServers_other": "Копирай на {{count}} сървъра"
+  },
+  "copyFromGame": {
+    "copyingMapsTo": "Копиране на карти в {{name}}…",
+    "copyMapsFromYourGame": "Копирай карти от играта си",
+    "mapsInYourGameThat": "Карти от играта ти, които {{name}} още няма. Всяка отива с това, от което има нужда; файловете, които сървърът вече има, остават, каквито са.",
+    "lookingAtYourMaps": "Преглед на картите ти…",
+    "hasEveryMapYourGame": "{{name}} има всички карти, които има играта ти.",
+    "searchYourMaps": "Търси в картите си",
+    "searchMaps": "Търси карти",
+    "mapType": "Тип карта",
+    "selectAll": "Избери всички",
+    "clear": "Изчисти",
+    "noMapsPickedYet": "Още няма избрани карти",
+    "yourMaps": "Твоите карти",
+    "conditionZero": "Condition Zero · ",
+    "noMapsMatch": "Няма такива карти.",
+    "conditionZeroMapsUsuallyWork": "Картите за Condition Zero обикновено работят на CS 1.6, но провери дали се зареждат.",
+    "copy": "Копирай",
+    "copying": "Копиране…",
+    "close": "Затвори",
+    "pickedSize_one": "{{count}} карта, {{size}}",
+    "pickedSize_other": "{{count}} карти, {{size}}",
+    "copyMaps_one": "Копирай {{count}} карта",
+    "copyMaps_other": "Копирай {{count}} карти"
+  },
+  "copyNote": {
+    "playersDownloadEachMapThe": "Играчите изтеглят всяка карта първия път, когато се играе. Големите колекции се изтеглят бавно, ако сървърът няма бързи изтегляния („Ротация и още“, „Бързи изтегляния“)."
+  },
+  "cats": {
+    "recentlyPlayed": "Играни наскоро",
+    "bombDefusal": "Обезвреждане на бомба",
+    "hostageRescue": "Спасяване на заложници",
+    "jailbreak": "Jailbreak",
+    "zombie": "Зомби",
+    "racing": "Състезания",
+    "arenaFun": "Арени и забава",
+    "all": "Всички",
+    "favorites": "Любими",
+    "objectives": "Цели",
+    "surf": "Surf",
+    "other": "Други"
+  },
+  "busy": {
+    "copyingMap": "Копиране на {{map}}…"
+  }
+}

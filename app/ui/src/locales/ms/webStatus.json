@@ -1,0 +1,139 @@
+{
+  "post": {
+    "couldntReachTheApp": "Tidak dapat menghubungi aplikasi."
+  },
+  "webStatus": {
+    "theServiceMovedToPort": "Servis berpindah ke port {{port}}. Dalam Cloudflare, halakan hostname ke http://localhost:{{port}}.",
+    "theServiceIsUpdated": "Servis sudah dikemas kini",
+    "theServiceIsSetUp": "Servis sudah disediakan. Sijil HTTPS mungkin ambil masa seminit.",
+    "theServiceIsSetUp2": "Servis sudah disediakan",
+    "updatingTheServiceOn": "Mengemas kini servis di {{name}}…",
+    "settingUpTheServiceOn": "Menyediakan servis di {{name}}…",
+    "turnOffTheServiceFast": "Matikan servis? Muat turun pantas, mesej Discord dan Kawalan bersama untuk helper juga akan berhenti berfungsi.",
+    "turnItOff": "Matikan",
+    "theServiceIsOffYour": "Servis dimatikan. Perubahan lain anda belum disimpan.",
+    "theServiceIsOff": "Servis dimatikan",
+    "turningOffTheServiceOn": "Mematikan servis di {{name}}…",
+    "settingUp": "Sedang disediakan",
+    "turningOff": "Sedang dimatikan",
+    "notAnswering": "Tidak menjawab",
+    "aSmallServiceOnThe": "Servis kecil di server. Tanpa alamat pun, ia menghantar ke Discord siapa yang sedang main. Dengan alamat pada domain milik anda, ia juga beri pemain muat turun pantas, membolehkan helper guna Kawalan bersama semasa komputer anda dimatikan, dan memberitahu laman web anda nama, map dan pemain server.",
+    "cantReachTheAppShowing": "Tidak dapat menghubungi aplikasi. Memaparkan laporan terakhirnya.",
+    "service": "Servis",
+    "itsOffFillInThe": "Ia dimatikan. Isi tetapan dan tekan “Pasang”.",
+    "runningOnTheServerIt": "Berjalan di server. Ia menghantar mesej Discord. Tambah alamat untuk muat turun pantas, Kawalan bersama untuk helper dan laman web anda.",
+    "game": "Game",
+    "thePageWorksTheGame": "Halaman berfungsi. Server game tidak menjawabnya sekarang, jadi laman anda paparkannya sebagai offline.",
+    "statusPageAddress": "Alamat halaman status",
+    "visitCounterAddress": "Alamat pengira lawatan",
+    "fastDownloads": "Muat turun pantas",
+    "pasteTheStatusPageAddress": "Tampal alamat halaman status di tempat laman anda memintanya.",
+    "checkedFromThisComputerEvery": "Disemak dari komputer ini setiap 15 saat.",
+    "turnOff": "Matikan",
+    "settings": "Tetapan",
+    "discord": "Discord",
+    "keepsAMessageInA": "Mengemas kini satu mesej dalam channel dengan siapa yang sedang main, dan menghantar mesej bila orang mula main, paling kerap sejam sekali. Berfungsi tanpa alamat. {{hookHowto}}",
+    "setAPublicAddressFor": "Tetapkan alamat awam untuk server dulu, di bawah <TabLink>Siapa boleh masuk</TabLink>, supaya mesej boleh beritahu cara masuk.",
+    "liveStatusMessage": "Mesej status live",
+    "theChannelForTheLive": "channel untuk mesej live",
+    "whenPeopleComeOn": "Bila orang mula main",
+    "theChannelPeopleChatIn": "channel tempat orang berbual",
+    "address": "Alamat",
+    "aNameOnADomain": "Nama pada domain milik anda, berasingan daripada alamat yang pemain sambung. Biarkan kosong jika anda hanya mahu mesej Discord.",
+    "neededForFastDownloadsShared": "Diperlukan untuk muat turun pantas, Kawalan bersama untuk helper dan laman web anda. Tidak perlu untuk Discord.",
+    "howItsReached": "Cara ia dicapai",
+    "itsOwnHttpsCaddy": "HTTPS sendiri (Caddy)",
+    "cloudflareTunnel": "Cloudflare Tunnel",
+    "cloudflareCarriesTheAddressTo": "Cloudflare membawa alamat ke server melalui tunnel, jadi tiada port dibuka.",
+    "theServerAnswersOnIts": "Server menjawab sendiri, dengan sijil HTTPS percuma. Membuka port TCP 80 dan 443.",
+    "theAppOpensTcp80": "Aplikasi membuka TCP 80 dan 443 di mesin. Jika provider anda ada firewall sendiri (contohnya Cloud Firewall Hetzner), benarkan TCP 80 dan 443 di situ juga. Caddy dapatkan sijil sendiri sebaik nama itu menghala ke server.",
+    "usingTheCloudflareTunnelAlready": "Menggunakan Cloudflare Tunnel yang sudah ada di mesin ini.",
+    "inCloudflareTheTunnelsPublic": "Dalam Cloudflare, public hostname tunnel {{domain}} patut menghala ke <code>{{service}}</code>.",
+    "theresACloudflareTunnelOn": "Ada Cloudflare Tunnel di mesin ini, tetapi ia tidak berjalan. Mulakan semula melalui SSH dengan sudo systemctl start cloudflared, atau tampal token di bawah untuk buat yang baharu.",
+    "inCloudflareOpenZeroTrust": "Dalam Cloudflare, buka Zero Trust, kemudian Networks, kemudian Tunnels, dan cipta tunnel jenis Cloudflared.",
+    "addAPublicHostnameWith": "Tambah public hostname: {{domain}}, dengan servis <code>{{service}}</code>.",
+    "onTheInstallConnectorPage": "Di halaman Install connector, salin token (teks panjang selepas cloudflared service install) dan tampal di sini.",
+    "tunnelToken": "Token tunnel",
+    "keptOnThisComputerAnd": "Disimpan di komputer ini dan di server, hanya boleh dibaca oleh admin sistem masing-masing. Tidak dipaparkan lagi selepas disimpan.",
+    "saved": "Disimpan",
+    "pasteTheToken": "Tampal token",
+    "playersGetMissingMapsSounds": "Pemain dapat map, bunyi dan model yang tiada dari sini dalam beberapa saat, bukan perlahan-lahan dari game. Menetapkan alamat muat turun server untuk anda",
+    "playersGetMissingMapsSounds2": "Pemain dapat map, bunyi dan model yang tiada dalam beberapa saat, bukan perlahan-lahan dari game. Masukkan alamat di atas dulu",
+    "sitesThatMayShowIt": "Laman yang boleh memaparkannya (pilihan)",
+    "yourSitesAddressBrowsersOnly": "Alamat laman anda. Pelayar hanya benarkan laman ini membaca status live server. Satu setiap baris.",
+    "enterAnAddressAboveFirst": "Masukkan alamat di atas dulu",
+    "sitesThatMayShowIt2": "Laman yang boleh memaparkannya",
+    "onlyForShowingTheServers": "Hanya untuk memaparkan nama, map dan pemain server di laman anda sendiri. Biarkan kosong jika anda tiada laman.",
+    "visitCounterCountsEachVisit": "Pengira lawatan<span>Mengira setiap lawatan ke laman anda. Tidak simpan alamat dan tidak guna cookie. Perlukan laman di atas</span>",
+    "visitCounter": "Pengira lawatan",
+    "savedTokensAndLinksShow": "Token dan pautan yang disimpan dipaparkan di komputer yang menjalankan Loner-Strike. Di sini anda boleh menggantikannya.",
+    "saveAndUpdate": "Simpan dan kemas kini",
+    "install": "Pasang",
+    "updatingTheService": "Mengemas kini servis…",
+    "settingUpTheService": "Menyediakan servis…",
+    "unsavedChanges": "Perubahan belum disimpan",
+    "settingUpInstalls": "Persediaan boleh ambil masa seminit dua kali pertama, semasa ia memasang {{name}}.",
+    "playingOn": "{{name}}, {{players}} daripada {{max_players}} main di {{map}}",
+    "playingOnBots_other": "{{name}}, {{players}} daripada {{max_players}} main di {{map}} ({{count}} bot)",
+    "yourAddress": "alamat anda",
+    "running": "Berjalan",
+    "off": "Mati",
+    "turningOffBusy": "Mematikan…",
+    "settingUpInstallsService": "Persediaan boleh ambil masa seminit dua kali pertama, semasa ia memasang servis.",
+    "dnsRecordAt": "Tambah rekod DNS untuk {{domain}}: jenis A, menghala ke {{ip}}. Dengan Cloudflare, guna awan kelabu (DNS only), atau awan oren dengan mode SSL/TLS ditetapkan ke Full.",
+    "dnsRecordAtServer": "Tambah rekod DNS untuk {{domain}}: jenis A, menghala ke alamat IP server. Dengan Cloudflare, guna awan kelabu (DNS only), atau awan oren dengan mode SSL/TLS ditetapkan ke Full.",
+    "pasteStatusAndCounter": "Tampal alamat halaman status di tempat laman anda memintanya. Alamat pengira pula di tempat ia minta pengira lawatan."
+  },
+  "hookField": {
+    "removedWhenYouSave": "Dibuang bila anda simpan",
+    "saved": "Disimpan",
+    "webhookUrlFor": "URL webhook untuk {{what}}",
+    "keep": "Kekalkan",
+    "remove": "Buang"
+  },
+  "secretInput": {
+    "hide": "Sorok",
+    "show": "Tunjuk"
+  },
+  "portNote": {
+    "portInUse": "Port {{usualPort}} sudah digunakan di mesin ini, jadi server ini guna port {{port}}. Guna <code>http://localhost:{{port}}</code> dalam Cloudflare."
+  },
+  "pagesPreviews": {
+    "addCloudflarePagesPreviews": "Tambah Cloudflare Pages previews",
+    "pagesProjectName": "Nama projek Pages",
+    "add": "Tambah",
+    "cancel": "Batal"
+  },
+  "health": {
+    "sharedControl": "Kawalan bersama",
+    "fastDownloads": "Muat turun pantas",
+    "discordLiveMessage": "Mesej live Discord",
+    "discordPosts": "Hantaran Discord",
+    "checkingTheRestFromOutside": "Menyemak yang lain dari luar…",
+    "working": "Berfungsi",
+    "notWorking": "Tidak berfungsi: {{why}}",
+    "checkAgain": "Semak lagi",
+    "checking": "Menyemak…"
+  },
+  "copyRow": {
+    "copied": "Disalin",
+    "couldntCopySelectTheText": "Gagal menyalin. Pilih teks dan salin secara manual.",
+    "copy": "Salin"
+  },
+  "hookHelp": {
+    "keptOnThisComputerAnd": "Disimpan di komputer ini dan di server, hanya boleh dibaca oleh admin sistem masing-masing. Tidak dipaparkan lagi selepas disimpan."
+  },
+  "title": {
+    "websiteDownloadsDiscord": "Laman web, muat turun & Discord"
+  },
+  "secretShow": {
+    "token": "Tunjuk token tunnel",
+    "live": "Tunjuk mesej status live",
+    "busy": "Tunjuk “Bila orang mula main”"
+  },
+  "secretHide": {
+    "token": "Sorok token tunnel",
+    "live": "Sorok mesej status live",
+    "busy": "Sorok “Bila orang mula main”"
+  }
+}

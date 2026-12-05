@@ -1,0 +1,179 @@
+{
+  "sections": "Mục",
+  "section": {
+    "play": "Chơi",
+    "bots": "Bot",
+    "match": "Luật chơi",
+    "fun": "Hiệu ứng",
+    "addons": "Add-on",
+    "extras": "Xoay vòng & bổ sung",
+    "players": "Người chơi",
+    "community": "Quản lý",
+    "stats": "Thống kê",
+    "admins": "Admin",
+    "welcome": "Trang chào mừng",
+    "friends": "Chơi với bạn bè",
+    "browser": "Tìm server",
+    "maps": "Map",
+    "mods": "Mod",
+    "skins": "Skin & model",
+    "sounds": "Âm thanh",
+    "more": "Tải thêm",
+    "servers": "Server",
+    "tools": "Công cụ",
+    "settings": "Cài đặt"
+  },
+  "group": {
+    "game": "Game",
+    "people": "Mọi người",
+    "online": "Online",
+    "library": "Thư viện của tôi",
+    "hosting": "Mở server",
+    "tools": "Công cụ",
+    "app": "App"
+  },
+  "beta": "Beta",
+  "funTitle": "Vui nhộn & hiệu ứng",
+  "needsHostedGame": "Cần một trận do bạn mở",
+  "needsGame": "Cần mở game",
+  "yourGame": "Game của bạn",
+  "gameSwitch": {
+    "back": "Quay lại game của bạn",
+    "backThenSwitch": "Quay lại game của bạn, rồi chuyển sang {{game}}"
+  },
+  "mine": {
+    "head": "Game của tôi",
+    "title": "Các trang này là game của bạn, không phải {{server}}",
+    "titleGame": "Các trang này là game của bạn ({{game}}), không phải {{server}}",
+    "theServer": "server"
+  },
+  "switchGame": {
+    "unsaved": "Chuyển game mà không lưu thay đổi?",
+    "ok": "Chuyển",
+    "whileOpen": "Chuyển sang {{game}}? Game đang mở vẫn chạy tiếp, nhưng app sẽ hiện {{game}} cho đến khi bạn chuyển lại.",
+    "busy": "Đang chuyển sang {{game}}…"
+  },
+  "leave": {
+    "unsaved": "Rời đi mà không lưu thay đổi?",
+    "ok": "Rời đi"
+  },
+  "update": {
+    "checkFailed": "Không kiểm tra được bản cập nhật.",
+    "outInstall": "Đã có Loner-Strike {{version}}. Cài trong “Cài đặt”.",
+    "latest": "Bạn đang dùng phiên bản mới nhất.",
+    "checking": "Đang kiểm tra cập nhật…",
+    "didntInstall": "Bản cập nhật chưa cài được.",
+    "installedRestarting": "Đã cài. Đang khởi động lại…",
+    "installingVersion": "Đang cài Loner-Strike {{version}}…",
+    "out": "Đã có Loner-Strike {{version}}",
+    "details": "Chi tiết",
+    "install": "Cài",
+    "restarting": "Đang khởi động lại…",
+    "installing": "Đang cài…",
+    "hide": "Ẩn đến bản cập nhật sau"
+  },
+  "attention": {
+    "servers": "{{n}} mục cần xem: server có bản cập nhật đang chờ, không phản hồi, bị dừng do crash, chưa thiết lập xong hoặc đang chờ khởi động lại",
+    "mods": "{{n}} mục cần cập nhật: các phần của Loner-Strike có bản cập nhật đang chờ",
+    "community": "{{n}} mục cần đọc: báo cáo người chơi chưa ai xem",
+    "settings": "{{n}} bản cập nhật cho Loner-Strike"
+  },
+  "splash": {
+    "signedOut": "Chưa đăng nhập",
+    "notAnswering": "Loner-Strike không phản hồi",
+    "serverDidntStart": "Server nội bộ của app không khởi động được. Hãy khởi động lại Loner-Strike.",
+    "cantReachComputer": "Không kết nối được với máy tính. Kiểm tra máy đang bật và dùng chung Wi-Fi với điện thoại này.",
+    "loading": "Đang tải…",
+    "cantReach": "Không kết nối được với Loner-Strike"
+  },
+  "phoneSetup": {
+    "title": "Hoàn tất thiết lập trên máy tính",
+    "text": "Loner-Strike chưa được thiết lập. Mở nó trên máy tính có cài game, thiết lập ở đó, rồi trang này sẽ hiện nội dung.",
+    "checkAgain": "Kiểm tra lại",
+    "useAnyway": "Vẫn dùng"
+  },
+  "foot": {
+    "website": "Website",
+    "docs": "Tài liệu",
+    "madeBy": "Tạo bởi <link>nanoshrine</link>"
+  },
+  "more": {
+    "tab": "Thêm",
+    "toLookAt": "{{n}} mục cần xem",
+    "sheet": "Các mục khác",
+    "mine": "Các mục này mở game của bạn, không phải {{server}}."
+  },
+  "serverState": {
+    "unreachable": "không kết nối được",
+    "running": "đang chạy",
+    "settingUp": "đang thiết lập",
+    "failed": "chưa xong",
+    "crashed": "bị crash",
+    "stopped": "đã dừng"
+  },
+  "servers": {
+    "all": "Tất cả server",
+    "allCount": "Tất cả server ({{n}})",
+    "shared": "Được chia sẻ",
+    "sharedWithYou": "được chia sẻ với bạn",
+    "admin": "Admin",
+    "moderator": "Điều hành viên",
+    "new": "Server mới"
+  },
+  "tools": {
+    "overview": "Tổng quan",
+    "updatesReady_other": "{{count}} bản cập nhật sẵn sàng",
+    "communityUpdatesReady_other": "{{count}} bản cập nhật từ cộng đồng sẵn sàng"
+  },
+  "working": {
+    "more": "(+{{n}} việc nữa)"
+  },
+  "strip": {
+    "cantReach": "Không kết nối được",
+    "notHosting": "Chưa mở trận",
+    "notRunning": "Không chạy",
+    "players_other": "{{n}}/{{max}} người chơi",
+    "bots_other": "({{count}} bot)",
+    "left": "còn {{time}}",
+    "next": "tiếp theo: {{map}}",
+    "paused": "Tạm dừng",
+    "recording": "Đang ghi",
+    "scoreRounds": "Round thắng: T {{t}}, CT {{ct}}",
+    "scoreKills": "Kill: T {{t}}, CT {{ct}}",
+    "scoreKillsByTeam": "Kill theo đội: T {{t}}, CT {{ct}}",
+    "rounds": "round",
+    "kills": "kill",
+    "updating": "Đang cập nhật…",
+    "healthTab": "Tab “Tình trạng” của server",
+    "updateWaiting": "Có bản cập nhật đang chờ",
+    "reconnecting": "Đang kết nối lại…",
+    "live": "Trực tiếp"
+  },
+  "uptime": {
+    "justStarted": "vừa khởi động",
+    "min": "chạy {{m}} phút",
+    "hours": "chạy {{h}} giờ {{m}} phút",
+    "days": "chạy {{d}} ngày {{h}} giờ"
+  },
+  "where": {
+    "server": "Server: <b>{{name}}</b>",
+    "sharedAdmin": "được chia sẻ cho bạn, vai trò admin",
+    "sharedModerator": "được chia sẻ cho bạn, vai trò điều hành viên",
+    "back": "Quay lại game của tôi",
+    "yourGame": "Game của bạn"
+  },
+  "waiting": {
+    "gameOpenComputer": "Mục này dùng trong trận do bạn mở. {{game}} đang mở nhưng chưa mở trận: bắt đầu một trận từ menu “New Game” của game, hoặc chọn trận ở “Chơi” và Loner-Strike sẽ khởi động lại game.",
+    "gameOpenPhone": "Mục này dùng trong trận do bạn mở. {{game}} đang mở nhưng chưa mở trận: bắt đầu một trận từ menu “New Game” của game, hoặc đóng game trên máy tính rồi bắt đầu từ “Chơi”.",
+    "start": "Mục này dùng trong trận do bạn mở. Bắt đầu một trận từ “Chơi” và trang này sẽ hiện nội dung.",
+    "goToPlay": "Đến “Chơi”",
+    "startGame": "Bắt đầu trận",
+    "notSetUp": "Loner-Strike chưa được thiết lập cho game này, nên chưa có gì để điều khiển.",
+    "setUp": "Thiết lập"
+  },
+  "homeHint": {
+    "ios": "Đưa Loner-Strike ra màn hình chính: chạm <b>Chia sẻ</b>, rồi <b>Thêm vào MH chính</b>. Nó sẽ mở như một app.",
+    "android": "Đưa Loner-Strike ra màn hình chính: chạm <b>⋮</b>, rồi <b>Thêm vào màn hình chính</b>.",
+    "gotIt": "Đã hiểu"
+  }
+}

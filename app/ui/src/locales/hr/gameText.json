@@ -1,0 +1,126 @@
+{
+  "modes": {
+    "classic": "Deaktivacija bombe i spašavanje talaca",
+    "csdm": "Timovi, trenutni respawn, biraš oružje",
+    "csdm_ffa": "Svatko za sebe, trenutni respawn",
+    "gungame": "Ubijaj i napreduj kroz oružja",
+    "gungame_team": "Timovi dijele razinu",
+    "gungame_solo": "Dva tima, svatko napreduje sam",
+    "zombie": "Preživi zarazu",
+    "match": "Scrimovi: /ready, runda noževa, MR15, zamjena na poluvremenu",
+    "knife": "Samo noževi",
+    "pistols": "Bez primarnog oružja",
+    "deagle": "Besplatan deagle na svakom spawnu",
+    "awp": "Besplatan AWP na svakom spawnu",
+    "scoutz": "Scoutovi, niska gravitacija, kontrola u zraku",
+    "grenadewar": "Samo HE granate: nova nakon svakog bacanja",
+    "surf": "Kontrola u zraku, besplatno oružje, duge runde",
+    "war3": "Rase, vještine, predmeti i ultimatei; XP se sprema",
+    "hns": "T se skrivaju, CT traže s noževima",
+    "paintball": "Jedan pogodak i van, natrag kad padne tvoj ubojica",
+    "kreedz": "Solo penjanje: timer, checkpointi, top 15",
+    "deathrun": "Jedan okida zamke, svi ostali trče stazom",
+    "jailbreak": "Zatvorenici i čuvari: naredbe upravitelja, pobunjenici, zadnje želje",
+    "fun": "Fun mape: vlastiti gumbi mape, teleporti, arene i oružja",
+    "basebuilder": "Izgradi bazu, preživi zombije",
+    "soccerjam": "Nogomet s nožem: šutni loptu u protivnički gol",
+    "zp5": "Sniper, Assassin, Nemesis, Survivor i drugi",
+    "ze": "Ljudi bježe prema izlazu, zombiji ih love",
+    "race": "Kart i trkaće mape: do cilja ili krugovi, poredak na HUD-u",
+    "shero": "Napreduj i biraj superheroje; XP se sprema",
+    "laststand": "Brani bazu od valova stvorenja",
+    "br": "Skupljaj loot, preživi zonu koja se sužava, ostani zadnji",
+    "br_duo": "Battle Royale u parovima: kad padneš, partner te podiže",
+    "br_squads": "Battle Royale u ekipama od četiri: složi ekipu u lobbyju"
+  },
+  "modeNames": {
+    "classic": "Klasični",
+    "csdm": "Deathmatch",
+    "csdm_ffa": "Svi protiv svih",
+    "gungame": "Gun Game",
+    "gungame_team": "Gun Game (timovi)",
+    "gungame_solo": "Gun Game (solo)",
+    "zombie": "Zombie Plague",
+    "match": "Meč (5v5)",
+    "knife": "Arena noževa",
+    "pistols": "Samo pištolji",
+    "deagle": "Samo Deagle",
+    "awp": "Samo AWP",
+    "scoutz": "Scoutz & Knivez",
+    "grenadewar": "Rat granatama",
+    "surf": "Surf",
+    "war3": "Warcraft 3",
+    "hns": "Skrivača",
+    "paintball": "Paintball",
+    "kreedz": "Kreedz (penjanje)",
+    "deathrun": "Deathrun",
+    "jailbreak": "Jailbreak",
+    "fun": "Zabava",
+    "basebuilder": "Base Builder",
+    "soccerjam": "SoccerJam",
+    "zp5": "Zombie Plague Advanced",
+    "ze": "Zombie Escape",
+    "race": "Utrke",
+    "shero": "SuperHero",
+    "laststand": "Posljednji otpor",
+    "br": "Battle Royale",
+    "br_duo": "Battle Royale: Duo",
+    "br_squads": "Battle Royale: Ekipe"
+  },
+  "addons": {
+    "hook": {
+      "name": "Kuka za penjanje",
+      "desc": "Veži tipku na +hook"
+    },
+    "quakesounds": {
+      "name": "Quake zvukovi",
+      "desc": "First blood, multi kill..."
+    },
+    "gore": {
+      "name": "Ultimate gore",
+      "desc": "Krv, komadići i prskanje"
+    },
+    "dice": {
+      "name": "Bacanje kocke",
+      "desc": "Napiši /rtd za nasumični buff ili kletvu"
+    },
+    "parachute": {
+      "name": "Padobran",
+      "desc": "Drži skok dok padaš"
+    },
+    "roundmusic": {
+      "name": "Glazba na kraju runde",
+      "desc": "Glazba pobjede, mp3-ove ubaci u sound/roundsound"
+    }
+  },
+  "presets": {
+    "competitive": {
+      "name": "Natjecateljski 5v5",
+      "desc": "Botovi stručnjaci, start s $800, kratke runde"
+    },
+    "arcade": {
+      "name": "Arkadni kaos",
+      "desc": "Deathmatch, laseri, brojevi štete, bunnyhop"
+    },
+    "sniperduel": {
+      "name": "Snajperski dvoboj",
+      "desc": "AWP-ovi, samo headshotovi, tri bota stručnjaka"
+    },
+    "moonknife": {
+      "name": "Noževi na Mjesecu",
+      "desc": "Noževi, gravitacija kao scoutzknivez, bunnyhop"
+    },
+    "zombienight": {
+      "name": "Zombie noć",
+      "desc": "Zombie Plague u mraku, pun server"
+    },
+    "surf": {
+      "name": "Surf sesija",
+      "desc": "surf_ski_2 s kontrolom u zraku i besplatnim oružjem"
+    },
+    "practice": {
+      "name": "Opušteni trening",
+      "desc": "Laki botovi, $16000, neograničena municija"
+    }
+  }
+}

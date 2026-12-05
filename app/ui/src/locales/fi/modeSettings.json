@@ -1,0 +1,1628 @@
+{
+  "bot_quota": {
+    "name": "Bottien määrä"
+  },
+  "gm_mappresets": {
+    "name": "Karttojen esiasetukset",
+    "options": {
+      "0": "Pois",
+      "1": "Päällä"
+    }
+  },
+  "bot_difficulty": {
+    "name": "Vaikeustaso",
+    "options": {
+      "0": "Helppo",
+      "1": "Normaali",
+      "2": "Vaikea",
+      "3": "Asiantuntija"
+    }
+  },
+  "gm_bot_weapons": {
+    "name": "Bottien aseet",
+    "options": {
+      "0": "Mitkä tahansa",
+      "1": "Pistoolit",
+      "2": "Kiikarikiväärit",
+      "3": "Puukot"
+    }
+  },
+  "bot_chatter": {
+    "name": "Äänicallit",
+    "options": {
+      "0": "Normaali",
+      "1": "Vähäinen",
+      "2": "Vain radio",
+      "3": "Pois"
+    }
+  },
+  "bot_join_team": {
+    "name": "Botit liittyvät",
+    "options": {
+      "0": "Mihin tahansa",
+      "1": "Terroristit",
+      "2": "CT:t"
+    }
+  },
+  "gm_botstyle": {
+    "name": "Bottityyli",
+    "options": {
+      "0": "Alkuperäinen",
+      "1": "Aloittelijalobby",
+      "2": "Pubiserveri",
+      "3": "Sekalobby",
+      "4": "LAN-bileet",
+      "5": "Matchmaking",
+      "6": "Veteraanit",
+      "7": "Vanhat konkarit",
+      "8": "Täysi keskittyminen",
+      "9": "Jumalat",
+      "10": "Hakkerit"
+    }
+  },
+  "gm_mood": {
+    "name": "Lobbyn tunnelma",
+    "options": {
+      "0": "Ystävällinen",
+      "1": "Normaali",
+      "2": "Toksinen"
+    }
+  },
+  "gm_hb_reaction": {
+    "name": "Inhimilliset reaktioajat",
+    "options": {
+      "0": "Päällä",
+      "1": "Pois"
+    }
+  },
+  "gm_hb_aim": {
+    "name": "Inhimillinen tähtäys ja sarjat",
+    "options": {
+      "0": "Päällä",
+      "1": "Pois"
+    }
+  },
+  "gm_hb_mistakes": {
+    "name": "Bottien virheet",
+    "options": {
+      "0": "Päällä",
+      "1": "Pois"
+    }
+  },
+  "gm_hb_bhop": {
+    "name": "Pro-botit bunnyhoppaavat",
+    "options": {
+      "0": "Päällä",
+      "1": "Pois"
+    }
+  },
+  "gm_hack_level": {
+    "name": "Kuinka räikeästi",
+    "options": {
+      "0": "Piilo",
+      "1": "Sekalainen",
+      "2": "Rage"
+    }
+  },
+  "gm_hack_wall": {
+    "name": "Wallhack ja ESP",
+    "options": {
+      "0": "Päällä",
+      "1": "Pois"
+    }
+  },
+  "gm_hack_aim": {
+    "name": "Aimbot",
+    "options": {
+      "0": "Päällä",
+      "1": "Pois"
+    }
+  },
+  "gm_hack_trigger": {
+    "name": "Triggerbot",
+    "options": {
+      "0": "Päällä",
+      "1": "Pois"
+    }
+  },
+  "gm_hack_spin": {
+    "name": "Spinbot",
+    "options": {
+      "0": "Päällä",
+      "1": "Pois"
+    }
+  },
+  "gm_hack_recoil": {
+    "name": "No recoil",
+    "options": {
+      "0": "Päällä",
+      "1": "Pois"
+    }
+  },
+  "gm_hack_spread": {
+    "name": "No spread",
+    "options": {
+      "0": "Päällä",
+      "1": "Pois"
+    }
+  },
+  "gm_hack_noflash": {
+    "name": "No flash / no smoke",
+    "options": {
+      "0": "Päällä",
+      "1": "Pois"
+    }
+  },
+  "gm_hack_wallbang": {
+    "name": "Wallbangit",
+    "options": {
+      "0": "Päällä",
+      "1": "Pois"
+    }
+  },
+  "gm_hack_bhop": {
+    "name": "Bhop-skripti",
+    "options": {
+      "0": "Päällä",
+      "1": "Pois"
+    }
+  },
+  "gm_hack_backtrack": {
+    "name": "Backtrack",
+    "options": {
+      "0": "Päällä",
+      "1": "Pois"
+    }
+  },
+  "gm_hack_occasional": {
+    "name": "Satunnainen hakkeri",
+    "options": {
+      "0": "Pois",
+      "1": "Päällä"
+    }
+  },
+  "gm_personality": {
+    "name": "Persoonallisuus",
+    "options": {
+      "0": "Pelkistetty",
+      "1": "Lievä",
+      "2": "Normaali",
+      "3": "Vahva",
+      "4": "Liioiteltu"
+    }
+  },
+  "gm_hb_hold": {
+    "name": "Botit pitävät kulmia",
+    "options": {
+      "0": "Päällä",
+      "1": "Pois"
+    }
+  },
+  "bot_profile_db": {
+    "name": "Bottien kokoonpano",
+    "options": {
+      "0": "Klassinen",
+      "1": "Parannettu (seur. kartta)"
+    }
+  },
+  "bot_stop": {
+    "name": "Jäädytä botit",
+    "options": {
+      "0": "Ei",
+      "1": "Kyllä"
+    }
+  },
+  "gm_autodiff": {
+    "name": "Automaattinen vaikeustaso",
+    "options": {
+      "0": "Pois",
+      "1": "Päällä (botit mukautuvat menoosi)"
+    }
+  },
+  "gm_regulars": {
+    "name": "Bottien nimet",
+    "options": {
+      "0": "Vakiopelaajat ja klaanitagit",
+      "1": "Klassiset CZ-nimet"
+    }
+  },
+  "gm_churn": {
+    "name": "Pelaajia tulee ja menee",
+    "options": {
+      "0": "Pois",
+      "1": "Silloin tällöin",
+      "2": "Vilkas palvelin"
+    }
+  },
+  "gm_hb_habits": {
+    "name": "Botit pelaavat luonteensa mukaan",
+    "options": {
+      "0": "Päällä",
+      "1": "Pois"
+    }
+  },
+  "gm_hb_tilt": {
+    "name": "Botit tilttaavat ja panikoivat",
+    "options": {
+      "0": "Päällä",
+      "1": "Pois"
+    }
+  },
+  "gm_hb_showoff": {
+    "name": "Botit leveilevät",
+    "options": {
+      "0": "Päällä",
+      "1": "Pois"
+    }
+  },
+  "gm_hb_afk": {
+    "name": "Botit menevät AFK:ksi",
+    "options": {
+      "0": "Päällä",
+      "1": "Pois"
+    }
+  },
+  "gm_hb_sprays": {
+    "name": "Botit sprayaavat",
+    "options": {
+      "0": "Päällä",
+      "1": "Pois"
+    }
+  },
+  "gm_hb_radio": {
+    "name": "Ylimääräiset radiokomennot",
+    "options": {
+      "0": "Päällä",
+      "1": "Pois"
+    }
+  },
+  "gm_hb_disrespect": {
+    "name": "Botit saavat olla töykeitä",
+    "options": {
+      "0": "Päällä",
+      "1": "Pois"
+    }
+  },
+  "gm_bf_weapons": {
+    "name": "Botit näpräävät aseita",
+    "options": {
+      "0": "Päällä",
+      "1": "Pois"
+    }
+  },
+  "gm_bf_spawn": {
+    "name": "Botit pelleilevät spawnissa",
+    "options": {
+      "0": "Päällä",
+      "1": "Pois"
+    }
+  },
+  "gm_bf_flashlight": {
+    "name": "Botit räpsivät taskulamppuja",
+    "options": {
+      "0": "Päällä",
+      "1": "Pois"
+    }
+  },
+  "gm_bf_salute": {
+    "name": "Botit tervehtivät tovereita",
+    "options": {
+      "0": "Päällä",
+      "1": "Pois"
+    }
+  },
+  "gm_bf_look": {
+    "name": "Botit katselevat ympärilleen",
+    "options": {
+      "0": "Päällä",
+      "1": "Pois"
+    }
+  },
+  "gm_bf_celebrate": {
+    "name": "Botit juhlivat voittoja",
+    "options": {
+      "0": "Päällä",
+      "1": "Pois"
+    }
+  },
+  "gm_bf_breakables": {
+    "name": "Botit ampuvat rikottavia esineitä",
+    "options": {
+      "0": "Päällä",
+      "1": "Pois"
+    }
+  },
+  "gm_bf_drop": {
+    "name": "Botit pudottavat aseita",
+    "options": {
+      "0": "Päällä",
+      "1": "Pois"
+    }
+  },
+  "gm_bf_bad": {
+    "name": "Aloittelijan huonot tavat",
+    "options": {
+      "0": "Päällä",
+      "1": "Pois"
+    }
+  },
+  "gm_bf_cheeky": {
+    "name": "Röyhkeät botit",
+    "options": {
+      "0": "Päällä",
+      "1": "Pois"
+    }
+  },
+  "gm_botchat": {
+    "name": "Kirjoitettu chat",
+    "options": {
+      "0": "Pois",
+      "1": "Silloin tällöin",
+      "2": "Normaali",
+      "3": "Puhelias"
+    }
+  },
+  "gm_botchat_humans": {
+    "name": "Botit vastaavat chattiisi",
+    "options": {
+      "0": "Päällä",
+      "1": "Pois"
+    }
+  },
+  "gm_botchat_deadchat": {
+    "name": "Kuolleiden bottien chat",
+    "options": {
+      "0": "Kaikki näkevät",
+      "1": "Vain kuolleet"
+    }
+  },
+  "gm_botchat_stop": {
+    "name": "Botit pysähtyvät kirjoittamaan",
+    "options": {
+      "0": "Päällä",
+      "1": "Pois"
+    }
+  },
+  "gm_botchat_obey": {
+    "name": "Botit tottelevat käskyjä",
+    "options": {
+      "0": "Harvoin",
+      "1": "Omalla tavallaan",
+      "2": "Useimmiten",
+      "3": "Aina"
+    }
+  },
+  "gm_clans": {
+    "name": "Klaanit pysyvät yhdessä",
+    "options": {
+      "0": "Päällä",
+      "1": "Pois"
+    }
+  },
+  "gm_botjoin": {
+    "name": "Botit valuvat sisään",
+    "options": {
+      "0": "Päällä",
+      "1": "Pois"
+    }
+  },
+  "gm_botvotes": {
+    "name": "Botit äänestävät karttoja",
+    "options": {
+      "0": "Päällä",
+      "1": "Pois"
+    }
+  },
+  "gm_botping": {
+    "name": "Botit näyttävät pingin",
+    "options": {
+      "0": "Päällä",
+      "1": "Pois"
+    }
+  },
+  "gm_rtv": {
+    "name": "Rock the vote",
+    "options": {
+      "0": "Päällä",
+      "1": "Pois"
+    }
+  },
+  "gm_modevote": {
+    "name": "Tilaäänestys",
+    "options": {
+      "0": "Päällä",
+      "1": "Pois"
+    }
+  },
+  "gm_modevote_every": {
+    "name": "Tilan vaihto kartan lopussa",
+    "options": {
+      "0": "Pois",
+      "1": "Joka 2. kartta",
+      "2": "Joka 3. kartta",
+      "3": "Joka 5. kartta"
+    }
+  },
+  "gm_moderotate": {
+    "name": "Miten tila vaihtuu",
+    "options": {
+      "0": "Pelaajat äänestävät",
+      "1": "Seuraava listalta",
+      "2": "Satunnainen listalta"
+    }
+  },
+  "gm_welcome": {
+    "name": "Tervetuloruutu",
+    "options": {
+      "0": "Kerran per sessio",
+      "1": "Joka kartalla",
+      "2": "Pois"
+    }
+  },
+  "gm_atmo_adverts": {
+    "name": "Palvelimen mainokset",
+    "options": {
+      "0": "Päällä",
+      "1": "Pois"
+    }
+  },
+  "gm_atmo_spec": {
+    "name": "Botit istuvat katsojina",
+    "options": {
+      "0": "Päällä",
+      "1": "Pois"
+    }
+  },
+  "wc3_xp_multiplier": {
+    "name": "Tasojen nousunopeus",
+    "options": {
+      "0": "Erittäin nopea",
+      "1": "Nopea",
+      "2": "Normaali",
+      "3": "Hidas (alkuperäinen)"
+    }
+  },
+  "wc3_start_level": {
+    "name": "Aloitustaso",
+    "options": {
+      "0": "0",
+      "1": "2",
+      "2": "4",
+      "3": "6"
+    }
+  },
+  "wc3_races": {
+    "name": "Rodut",
+    "options": {
+      "0": "Vakio 8",
+      "1": "Lisäksi Chameleon"
+    }
+  },
+  "wc3_ult_cooldown": {
+    "name": "Ultimaten latausaika",
+    "options": {
+      "0": "Lyhyt",
+      "1": "Normaali",
+      "2": "Pitkä"
+    }
+  },
+  "wc3_bot_buy_item": {
+    "name": "Botit ostavat esineitä",
+    "options": {
+      "0": "Ei koskaan",
+      "1": "Joskus",
+      "2": "Usein",
+      "3": "Aina"
+    }
+  },
+  "zp_sniper_chance": {
+    "name": "Sniper-kierrokset",
+    "options": {
+      "0": "Usein",
+      "1": "Joskus",
+      "2": "Harvoin"
+    }
+  },
+  "zp_assassin_enable": {
+    "name": "Assassin-kierrokset",
+    "options": {
+      "0": "Päällä",
+      "1": "Pois"
+    }
+  },
+  "zp_starting_ammo_packs": {
+    "name": "Aloitusammuspaketit",
+    "options": {
+      "0": "5",
+      "1": "20",
+      "2": "100"
+    }
+  },
+  "hns_hidetime": {
+    "name": "Piiloutumisaika",
+    "options": {
+      "0": "5 s",
+      "1": "10 s",
+      "2": "15 s",
+      "3": "20 s"
+    }
+  },
+  "hns_hiders_flashbangs": {
+    "name": "Piiloutujien flashit",
+    "options": {
+      "0": "Ei yhtään",
+      "1": "Yksi",
+      "2": "Kaksi"
+    }
+  },
+  "hns_semiclip": {
+    "name": "Pelaajien läpi kävely",
+    "options": {
+      "0": "Pois",
+      "1": "Joukkuetoverit",
+      "2": "Kaikki"
+    }
+  },
+  "pbr_deathmatch": {
+    "name": "Paintballin respawn",
+    "options": {
+      "0": "Eliminointi",
+      "1": "Respawn 3 s jälkeen"
+    }
+  },
+  "pbmoves_enabled": {
+    "name": "Spurtti (hiiren oikea)",
+    "options": {
+      "0": "Päällä",
+      "1": "Pois"
+    }
+  },
+  "kz_hook_prize": {
+    "name": "Koukku maaliin pääsyn jälkeen",
+    "options": {
+      "0": "Päällä",
+      "1": "Pois"
+    }
+  },
+  "deathrun_lifesystem": {
+    "name": "Lisäelämät",
+    "options": {
+      "0": "Ei yhtään",
+      "1": "Yksi",
+      "2": "Kaksi"
+    }
+  },
+  "lst_waves": {
+    "name": "Aallot",
+    "options": {
+      "0": "5",
+      "1": "10",
+      "2": "15",
+      "3": "Loputon"
+    }
+  },
+  "lst_difficulty": {
+    "name": "Aaltojen vaikeus",
+    "options": {
+      "0": "Helppo",
+      "1": "Normaali",
+      "2": "Vaikea",
+      "3": "Painajainen"
+    }
+  },
+  "lst_revive": {
+    "name": "Elvytysaika",
+    "options": {
+      "0": "Pois",
+      "1": "15 s",
+      "2": "30 s",
+      "3": "60 s"
+    }
+  },
+  "br_squad": {
+    "name": "Ryhmät",
+    "options": {
+      "0": "Yksin",
+      "1": "Kaksin",
+      "2": "4 hengen ryhmät"
+    }
+  },
+  "br_start": {
+    "name": "Aloitusvarusteet",
+    "options": {
+      "0": "Puukko",
+      "1": "Puukko ja pistooli"
+    }
+  },
+  "br_drop": {
+    "name": "Keräilyaika",
+    "options": {
+      "0": "10 s",
+      "1": "20 s",
+      "2": "40 s"
+    }
+  },
+  "br_zone_start": {
+    "name": "Alue alkaa kutistua",
+    "options": {
+      "0": "20 s",
+      "1": "40 s",
+      "2": "90 s"
+    }
+  },
+  "lst_overrun": {
+    "name": "Tukikohta kaatuu",
+    "options": {
+      "0": "10 s",
+      "1": "15 s",
+      "2": "25 s",
+      "3": "Ei koskaan"
+    }
+  },
+  "lst_last_chance": {
+    "name": "Bottien viimeinen mahdollisuus",
+    "options": {
+      "0": "15 s",
+      "1": "30 s",
+      "2": "60 s",
+      "3": "Botit jatkavat yksin"
+    }
+  },
+  "lst_lives": {
+    "name": "Painajaisen elämät",
+    "options": {
+      "0": "3",
+      "1": "5",
+      "2": "10"
+    }
+  },
+  "lst_shopkeeper": {
+    "name": "Kauppias",
+    "options": {
+      "0": "Barney",
+      "1": "G-Man",
+      "2": "Ei ketään (seur. kartta)"
+    }
+  },
+  "lst_buy_anywhere": {
+    "name": "Osta missä vain",
+    "options": {
+      "0": "Pois",
+      "1": "Aaltojen välissä"
+    }
+  },
+  "lst_creatures": {
+    "name": "Viholliset",
+    "options": {
+      "0": "Olennot (seur. kartta)",
+      "1": "Zombibotit"
+    }
+  },
+  "deathrun_giveusp": {
+    "name": "Juoksijat saavat USP:n",
+    "options": {
+      "0": "Ei",
+      "1": "Kyllä"
+    }
+  },
+  "dr_bot_traps": {
+    "name": "Botti laukaisee ansat",
+    "options": {
+      "0": "Päällä",
+      "1": "Pois"
+    }
+  },
+  "dr_bot_trap_chance": {
+    "name": "Botin ansainnokkuus",
+    "options": {
+      "0": "Matala",
+      "1": "Normaali",
+      "2": "Korkea"
+    }
+  },
+  "bb_build_time": {
+    "name": "Rakennusaika",
+    "options": {
+      "0": "45 s",
+      "1": "90 s",
+      "2": "145 s"
+    }
+  },
+  "bb_bot_zombie_classes": {
+    "name": "Bottien zombiluokat",
+    "options": {
+      "0": "Perus",
+      "1": "3",
+      "2": "6",
+      "3": "Kaikki"
+    }
+  },
+  "sj_score": {
+    "name": "Maaleja voittoon",
+    "options": {
+      "0": "5",
+      "1": "10",
+      "2": "15",
+      "3": "25"
+    }
+  },
+  "sj_random": {
+    "name": "Sekoita joukkueet",
+    "options": {
+      "0": "Ei",
+      "1": "Kyllä"
+    }
+  },
+  "sj_bots": {
+    "name": "Botit jahtaavat palloa",
+    "options": {
+      "0": "Päällä",
+      "1": "Pois"
+    }
+  },
+  "sh_maxpowers": {
+    "name": "Sankareita enintään",
+    "options": {
+      "0": "3",
+      "1": "5",
+      "2": "10",
+      "3": "15"
+    }
+  },
+  "sh_minlevel": {
+    "name": "Aloitustaso",
+    "options": {
+      "0": "0",
+      "1": "1",
+      "2": "3",
+      "3": "5"
+    }
+  },
+  "sh_maxbinds": {
+    "name": "Voimanäppäinsankarit",
+    "options": {
+      "0": "1",
+      "1": "2",
+      "2": "3"
+    }
+  },
+  "sh_bot_powers": {
+    "name": "Botit käyttävät voimia",
+    "options": {
+      "0": "Päällä",
+      "1": "Pois"
+    }
+  },
+  "gm_jb_ratio": {
+    "name": "Vankeja per vartija",
+    "options": {
+      "0": "2",
+      "1": "3",
+      "2": "4",
+      "3": "5"
+    }
+  },
+  "gm_jb_warden_wait": {
+    "name": "Warden valitaan",
+    "options": {
+      "0": "3 s",
+      "1": "6 s",
+      "2": "10 s",
+      "3": "15 s"
+    }
+  },
+  "gm_jb_autoopen": {
+    "name": "Sellit aukeavat itse",
+    "options": {
+      "0": "30 s jälkeen",
+      "1": "60 s jälkeen",
+      "2": "90 s jälkeen",
+      "3": "Ei koskaan"
+    }
+  },
+  "gm_jb_first_freeday": {
+    "name": "Päivä 1 on freeday",
+    "options": {
+      "0": "Kyllä",
+      "1": "Ei"
+    }
+  },
+  "gm_jb_warn": {
+    "name": "Varoitus ennen KOS:ia",
+    "options": {
+      "0": "Päällä",
+      "1": "Pois"
+    }
+  },
+  "gm_jb_restricted": {
+    "name": "Kielletyt alueet",
+    "options": {
+      "0": "Päällä",
+      "1": "Pois"
+    }
+  },
+  "gm_jb_freekill_limit": {
+    "name": "Freekillit ennen vaihtoa",
+    "options": {
+      "0": "2",
+      "1": "3",
+      "2": "5",
+      "3": "Ei koskaan"
+    }
+  },
+  "gm_jb_games": {
+    "name": "Wardenin pelit",
+    "options": {
+      "0": "Päällä",
+      "1": "Pois"
+    }
+  },
+  "gm_jb_game_streak": {
+    "name": "Sama peli peräkkäin",
+    "options": {
+      "0": "Enintään 1",
+      "1": "Enintään 2",
+      "2": "Enintään 3",
+      "3": "Enintään 5"
+    }
+  },
+  "gm_jb_auto_fd": {
+    "name": "Automaattiset freedayt",
+    "options": {
+      "0": "Päällä",
+      "1": "Pois"
+    }
+  },
+  "gm_jb_order_deadline": {
+    "name": "Ensimmäisen käskyn aikaraja",
+    "options": {
+      "0": "30 s",
+      "1": "60 s",
+      "2": "90 s",
+      "3": "Ei rajaa"
+    }
+  },
+  "gm_jb_takeover": {
+    "name": "Wardenin vaihtoaika",
+    "options": {
+      "0": "5 s",
+      "1": "10 s",
+      "2": "20 s"
+    }
+  },
+  "gm_jb_lr": {
+    "name": "Viimeinen toive",
+    "options": {
+      "0": "Päällä",
+      "1": "Pois"
+    }
+  },
+  "gm_jb_lr_max": {
+    "name": "Viimeisen toiveen kaksintaistelut",
+    "options": {
+      "0": "1",
+      "1": "3",
+      "2": "5"
+    }
+  },
+  "gm_jb_lr_types": {
+    "name": "Kaksintaistelutyypit",
+    "options": {
+      "0": "Kaikki",
+      "1": "Vain klassiset"
+    }
+  },
+  "gm_jb_special": {
+    "name": "Erikoispäivät",
+    "options": {
+      "0": "Päällä",
+      "1": "Pois"
+    }
+  },
+  "gm_jb_special_chance": {
+    "name": "Erikoispäivän todennäköisyys",
+    "options": {
+      "0": "Harvoin",
+      "1": "Normaali",
+      "2": "Usein"
+    }
+  },
+  "gm_jb_special_max": {
+    "name": "Erikoispäiviä per kartta",
+    "options": {
+      "0": "1",
+      "1": "2",
+      "2": "4"
+    }
+  },
+  "gm_jb_rebels": {
+    "name": "Vankibotit kapinoivat",
+    "options": {
+      "0": "Ei koskaan",
+      "1": "Vähemmän",
+      "2": "Normaali",
+      "3": "Enemmän"
+    }
+  },
+  "gm_jb_escort": {
+    "name": "Vartijabotit saattavat",
+    "options": {
+      "0": "Päällä",
+      "1": "Pois"
+    }
+  },
+  "gm_jb_posts": {
+    "name": "Vartijabotit pysyvät vartiopaikoilla",
+    "options": {
+      "0": "Päällä",
+      "1": "Pois"
+    }
+  },
+  "gm_race_laps": {
+    "name": "Kierrokset",
+    "options": {
+      "0": "1",
+      "1": "3",
+      "2": "5",
+      "3": "10"
+    }
+  },
+  "gm_race_pvp": {
+    "name": "Kilpailijat voivat taistella",
+    "options": {
+      "0": "Ei",
+      "1": "Kyllä"
+    }
+  },
+  "gm_race_wait": {
+    "name": "Odotus voittajan jälkeen",
+    "options": {
+      "0": "15 s",
+      "1": "30 s",
+      "2": "60 s"
+    }
+  },
+  "gm_ze_zombie_health": {
+    "name": "Zombien terveys",
+    "options": {
+      "0": "2500",
+      "1": "5000",
+      "2": "10000"
+    }
+  },
+  "gm_ze_knockback": {
+    "name": "Takaisku",
+    "options": {
+      "0": "1,5x",
+      "1": "2,5x",
+      "2": "4x"
+    }
+  },
+  "gm_ze_first_per": {
+    "name": "Ensimmäiset zombit",
+    "options": {
+      "0": "1 per 6 pelaajaa",
+      "1": "1 per 8 pelaajaa",
+      "2": "1 per 12 pelaajaa"
+    }
+  },
+  "amx_language": {
+    "name": "Palvelimen kieli",
+    "options": {
+      "0": "English",
+      "1": "Русский",
+      "2": "Українська",
+      "3": "Polski",
+      "4": "Deutsch",
+      "5": "Español",
+      "6": "Português (BR)",
+      "7": "Türkçe",
+      "8": "Latviešu",
+      "9": "简体中文"
+    }
+  },
+  "bot_allow_pistols": {
+    "name": "Botit käyttävät pistooleja",
+    "options": {
+      "0": "Kyllä",
+      "1": "Ei"
+    }
+  },
+  "bot_allow_shotguns": {
+    "name": "Botit käyttävät haulikoita",
+    "options": {
+      "0": "Kyllä",
+      "1": "Ei"
+    }
+  },
+  "bot_allow_sub_machine_guns": {
+    "name": "Botit käyttävät konepistooleja",
+    "options": {
+      "0": "Kyllä",
+      "1": "Ei"
+    }
+  },
+  "bot_allow_rifles": {
+    "name": "Botit käyttävät kiväärejä",
+    "options": {
+      "0": "Kyllä",
+      "1": "Ei"
+    }
+  },
+  "bot_allow_machine_guns": {
+    "name": "Botit käyttävät konekiväärejä",
+    "options": {
+      "0": "Kyllä",
+      "1": "Ei"
+    }
+  },
+  "bot_allow_snipers": {
+    "name": "Botit käyttävät kiikarikiväärejä",
+    "options": {
+      "0": "Kyllä",
+      "1": "Ei"
+    }
+  },
+  "bot_allow_grenades": {
+    "name": "Botit käyttävät kranaatteja",
+    "options": {
+      "0": "Kyllä",
+      "1": "Ei"
+    }
+  },
+  "bot_defer_to_human": {
+    "name": "Jätä tavoite minulle",
+    "options": {
+      "0": "Pois",
+      "1": "Päällä"
+    }
+  },
+  "bot_walk": {
+    "name": "Botit vain kävelevät",
+    "options": {
+      "0": "Pois",
+      "1": "Päällä"
+    }
+  },
+  "bot_allow_rogues": {
+    "name": "Omapäiset botit",
+    "options": {
+      "0": "Muutama",
+      "1": "Ei mitään"
+    }
+  },
+  "bot_quota_mode": {
+    "name": "Bottimäärän tapa",
+    "options": {
+      "0": "Kiinteä",
+      "1": "Täytä palvelin",
+      "2": "Ihmistä kohden"
+    }
+  },
+  "bot_zombie": {
+    "name": "Rauhalliset botit",
+    "options": {
+      "0": "Pois",
+      "1": "Päällä (eivät liiku eivätkä ammu)"
+    }
+  },
+  "mp_roundtime": {
+    "name": "Kierroksen aika",
+    "options": {
+      "0": "1:45",
+      "1": "3:00",
+      "2": "5:00",
+      "3": "6:00",
+      "4": "9:00"
+    }
+  },
+  "mp_freezetime": {
+    "name": "Jäädytysaika",
+    "options": {
+      "0": "0 s",
+      "1": "3 s",
+      "2": "6 s",
+      "3": "10 s"
+    }
+  },
+  "mp_buytime": {
+    "name": "Ostoaika",
+    "options": {
+      "0": "Ei mitään",
+      "1": "0:15",
+      "2": "0:30",
+      "3": "1:30",
+      "4": "3:00",
+      "5": "9:00"
+    }
+  },
+  "mp_startmoney": {
+    "name": "Aloitusrahat",
+    "options": {
+      "0": "$800",
+      "1": "$3000",
+      "2": "$8000",
+      "3": "$16000"
+    }
+  },
+  "mp_friendlyfire": {
+    "name": "Friendly fire",
+    "options": {
+      "0": "Pois",
+      "1": "Päällä"
+    }
+  },
+  "mp_autoteambalance": {
+    "name": "Joukkueiden tasaus",
+    "options": {
+      "0": "Automaattinen",
+      "1": "Pois"
+    }
+  },
+  "mp_limitteams": {
+    "name": "Suurin joukkue-ero",
+    "options": {
+      "0": "2 pelaajaa",
+      "1": "1 pelaaja",
+      "2": "3 pelaajaa",
+      "3": "Ei rajaa"
+    }
+  },
+  "mp_forcerespawn": {
+    "name": "Respawn",
+    "options": {
+      "0": "Pois",
+      "1": "1 s jälkeen",
+      "2": "3 s jälkeen",
+      "3": "5 s jälkeen"
+    }
+  },
+  "mp_respawn_immunitytime": {
+    "name": "Spawnisuoja",
+    "options": {
+      "0": "Pois",
+      "1": "2 s",
+      "2": "3 s",
+      "3": "5 s"
+    }
+  },
+  "mp_timelimit": {
+    "name": "Kartan aikaraja",
+    "options": {
+      "0": "Ei mitään",
+      "1": "10 min",
+      "2": "20 min",
+      "3": "30 min",
+      "4": "45 min",
+      "5": "60 min"
+    }
+  },
+  "mp_maxrounds": {
+    "name": "Kierrosraja",
+    "options": {
+      "0": "Ei mitään",
+      "1": "10",
+      "2": "16",
+      "3": "30"
+    }
+  },
+  "mp_buy_anywhere": {
+    "name": "Osta missä vain",
+    "options": {
+      "0": "Pois",
+      "1": "Päällä"
+    }
+  },
+  "mp_round_infinite": {
+    "name": "Loputtomat kierrokset",
+    "options": {
+      "0": "Pois",
+      "1": "Päällä"
+    }
+  },
+  "mp_falldamage": {
+    "name": "Putoamisvahinko",
+    "options": {
+      "0": "Päällä",
+      "1": "Pois"
+    }
+  },
+  "mp_footsteps": {
+    "name": "Askeleet",
+    "options": {
+      "0": "Päällä",
+      "1": "Pois"
+    }
+  },
+  "mp_free_armor": {
+    "name": "Ilmainen panssari",
+    "options": {
+      "0": "Pois",
+      "1": "Kevlar",
+      "2": "Kevlar + kypärä"
+    }
+  },
+  "mp_auto_reload_weapons": {
+    "name": "Automaattinen lataus",
+    "options": {
+      "0": "Pois",
+      "1": "Päällä"
+    }
+  },
+  "mp_weapons_allow_map_placed": {
+    "name": "Kartan aseet",
+    "options": {
+      "0": "Pidä",
+      "1": "Poista"
+    }
+  },
+  "mp_scoreboard_showhealth": {
+    "name": "Terveys tulostaululla",
+    "options": {
+      "0": "Näkyvissä",
+      "1": "Piilossa"
+    }
+  },
+  "mp_scoreboard_showmoney": {
+    "name": "Rahat tulostaululla",
+    "options": {
+      "0": "Näkyvissä",
+      "1": "Piilossa"
+    }
+  },
+  "gm_nobomb": {
+    "name": "Pommin asettaminen",
+    "options": {
+      "0": "Sallittu",
+      "1": "Pois"
+    }
+  },
+  "gg_block_objectives": {
+    "name": "Pommi ja panttivangit",
+    "options": {
+      "0": "Päällä",
+      "1": "Pois"
+    }
+  },
+  "mp_c4timer": {
+    "name": "C4-ajastin",
+    "options": {
+      "0": "25 s",
+      "1": "35 s",
+      "2": "45 s"
+    }
+  },
+  "gmdm_random_spawns": {
+    "name": "Spawnipisteet",
+    "options": {
+      "0": "Satunnainen",
+      "1": "Joukkueiden spawnit"
+    }
+  },
+  "gmdm_respawn_delay": {
+    "name": "Respawn-viive",
+    "options": {
+      "0": "0,5 s",
+      "1": "1,5 s",
+      "2": "3 s",
+      "3": "5 s"
+    }
+  },
+  "gmdm_protect": {
+    "name": "Spawnisuoja",
+    "options": {
+      "0": "Pois",
+      "1": "2 s",
+      "2": "4 s"
+    }
+  },
+  "gmdm_guns": {
+    "name": "Asevalikko",
+    "options": {
+      "0": "Kaikki",
+      "1": "Kiväärit",
+      "2": "Konepistoolit ja haulikot",
+      "3": "Kiikarikiväärit",
+      "4": "Vain pistoolit"
+    }
+  },
+  "gmdm_grenade": {
+    "name": "Ilmainen kranaatti",
+    "options": {
+      "0": "Kyllä",
+      "1": "Ei"
+    }
+  },
+  "gg_dm": {
+    "name": "Respawn",
+    "options": {
+      "0": "Välitön",
+      "1": "Seuraava kierros"
+    }
+  },
+  "gg_dm_spawn_random": {
+    "name": "Spawnipisteet",
+    "options": {
+      "0": "Satunnainen",
+      "1": "Joukkueiden spawnit"
+    }
+  },
+  "gg_dm_spawn_delay": {
+    "name": "Respawn-viive",
+    "options": {
+      "0": "0,5 s",
+      "1": "1,5 s",
+      "2": "3 s",
+      "3": "5 s"
+    }
+  },
+  "gg_dm_sp_time": {
+    "name": "Spawnisuoja",
+    "options": {
+      "0": "Pois",
+      "1": "2 s",
+      "2": "4 s"
+    }
+  },
+  "gm_gg_order": {
+    "name": "Asejärjestys",
+    "options": {
+      "0": "Klassinen",
+      "1": "Ei haulikoita",
+      "2": "Lyhyt peli",
+      "3": "Isot aseet ensin",
+      "4": "Pistoolit ja kiikarit"
+    }
+  },
+  "gg_warmup_timer_setting": {
+    "name": "Lämmittely",
+    "options": {
+      "0": "Pois",
+      "1": "30 s",
+      "2": "60 s"
+    }
+  },
+  "gg_ignore_bots": {
+    "name": "Botit voivat voittaa",
+    "options": {
+      "0": "Kyllä",
+      "1": "Ei"
+    }
+  },
+  "gg_kills_per_lvl": {
+    "name": "Tappoja per ase",
+    "options": {
+      "0": "1",
+      "1": "2",
+      "2": "3",
+      "3": "5"
+    }
+  },
+  "gg_kills_botmod": {
+    "name": "Bottitappojen arvo",
+    "options": {
+      "0": "Täysi",
+      "1": "Puolikas"
+    }
+  },
+  "gg_turbo": {
+    "name": "Uusi ase",
+    "options": {
+      "0": "Heti",
+      "1": "Seuraavassa spawnissa"
+    }
+  },
+  "gg_knife_pro": {
+    "name": "Puukko varastaa tason",
+    "options": {
+      "0": "Kyllä",
+      "1": "Ei"
+    }
+  },
+  "gg_nade_glock": {
+    "name": "Pistooli kranaatin kanssa",
+    "options": {
+      "0": "Kyllä",
+      "1": "Ei"
+    }
+  },
+  "zp_deathmatch": {
+    "name": "Respawn",
+    "options": {
+      "0": "Pois",
+      "1": "Ihmisenä",
+      "2": "Zombina",
+      "3": "Satunnainen",
+      "4": "Tasattu"
+    }
+  },
+  "zp_spawn_delay": {
+    "name": "Respawn-viive",
+    "options": {
+      "0": "2 s",
+      "1": "5 s",
+      "2": "10 s"
+    }
+  },
+  "zp_zombie_health_scale": {
+    "name": "Zombien terveys",
+    "options": {
+      "0": "Puolet",
+      "1": "Normaali",
+      "2": "1,5x",
+      "3": "Tupla"
+    }
+  },
+  "zp_zombie_speed_scale": {
+    "name": "Zombien nopeus",
+    "options": {
+      "0": "Hitaampi",
+      "1": "Normaali",
+      "2": "Nopeampi",
+      "3": "Paljon nopeampi"
+    }
+  },
+  "zp_zombie_first_hp": {
+    "name": "Ensimmäisen zombin terveys",
+    "options": {
+      "0": "Normaali",
+      "1": "Tupla",
+      "2": "Kolminkertainen"
+    }
+  },
+  "zp_human_speed": {
+    "name": "Ihmisten nopeus",
+    "options": {
+      "0": "Aseen nopeus",
+      "1": "Normaali",
+      "2": "Nopea"
+    }
+  },
+  "zp_nvg_give": {
+    "name": "Pimeänäkö",
+    "options": {
+      "0": "Automaattisesti päällä",
+      "1": "Varusteissa",
+      "2": "Ei mitään"
+    }
+  },
+  "zp_human_health": {
+    "name": "Ihmisten terveys",
+    "options": {
+      "0": "100",
+      "1": "200",
+      "2": "500"
+    }
+  },
+  "gm_zp_specials": {
+    "name": "Erikoiskierrokset",
+    "options": {
+      "0": "Usein",
+      "1": "Joskus",
+      "2": "Harvoin"
+    }
+  },
+  "zp_nem_enabled": {
+    "name": "Nemesis-kierrokset",
+    "options": {
+      "0": "Päällä",
+      "1": "Pois"
+    }
+  },
+  "zp_surv_enabled": {
+    "name": "Survivor-kierrokset",
+    "options": {
+      "0": "Päällä",
+      "1": "Pois"
+    }
+  },
+  "gm_weapons": {
+    "name": "Aseet",
+    "options": {
+      "0": "Kaikki",
+      "1": "Puukot",
+      "2": "Pistoolit",
+      "3": "Deagle",
+      "4": "AWP",
+      "5": "Scout",
+      "6": "Kranaatit"
+    }
+  },
+  "sv_gravity": {
+    "name": "Painovoima",
+    "options": {
+      "0": "Normaali",
+      "1": "Matala",
+      "2": "Matalampi",
+      "3": "Scoutz & Knivez"
+    }
+  },
+  "sv_airaccelerate": {
+    "name": "Ilmaohjaus",
+    "options": {
+      "0": "Normaali",
+      "1": "Surf / bhop"
+    }
+  },
+  "gm_infammo": {
+    "name": "Loputtomat ammukset",
+    "options": {
+      "0": "Pois",
+      "1": "Päällä"
+    }
+  },
+  "gm_hsonly": {
+    "name": "Vain headshotit",
+    "options": {
+      "0": "Pois",
+      "1": "Päällä"
+    }
+  },
+  "zp_lighting": {
+    "name": "Zombipimeys",
+    "options": {
+      "0": "Pilkkopimeä",
+      "1": "Hyvin pimeä",
+      "2": "Pimeä",
+      "3": "Hämärä",
+      "4": "Normaali valaistus"
+    }
+  },
+  "gm_autobhop": {
+    "name": "Automaattinen bunnyhop",
+    "options": {
+      "0": "Pois",
+      "1": "Päällä"
+    }
+  },
+  "gm_tracers": {
+    "name": "Luotijäljet",
+    "options": {
+      "0": "Pois",
+      "1": "Valojuovat",
+      "2": "Laserit"
+    }
+  },
+  "gm_dmgnumbers": {
+    "name": "Vahinkonumerot",
+    "options": {
+      "0": "Pois",
+      "1": "Päällä"
+    }
+  },
+  "mp_infinite_grenades": {
+    "name": "Loputtomat kranaatit",
+    "options": {
+      "0": "Pois",
+      "1": "Päällä"
+    }
+  },
+  "gm_impacts": {
+    "name": "Näytä osumakohdat",
+    "options": {
+      "0": "Pois",
+      "1": "Päällä"
+    }
+  },
+  "gm_nadetrail": {
+    "name": "Kranaattien vanat",
+    "options": {
+      "0": "Pois",
+      "1": "Päällä"
+    }
+  },
+  "gm_autorespawn": {
+    "name": "Respawnaa minut heti",
+    "options": {
+      "0": "Pois",
+      "1": "Päällä"
+    }
+  },
+  "gm_infmoney": {
+    "name": "Loputtomat rahat",
+    "options": {
+      "0": "Pois",
+      "1": "Päällä"
+    }
+  }
+}

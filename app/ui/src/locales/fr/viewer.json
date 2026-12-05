@@ -1,0 +1,19 @@
+{
+  "anglesWatched": "Angles surveillés",
+  "sees": "Voit",
+  "corners": "Coins",
+  "areas_one": "{{count}} zone",
+  "areas_other": "{{count}} zones",
+  "hp": "{{name}} · {{hp}} PV",
+  "likeGameLightColors": "Comme le jeu : la lumière, les couleurs, le ciel, l'eau et les parties transparentes comme Counter-Strike les affiche, avec les réglages de luminosité et de gamma de ton jeu. Lumineux : la même chose, éclaircie, pour regarder dans les coins sombres.",
+  "look": "Rendu",
+  "openAround": "Dégagé autour",
+  "reading": "Lecture de {{map}}…",
+  "preparedNewerLonerStrike": "Ceci a été préparé par une version plus récente de Loner-Strike. Mets l'app à jour pour le voir.",
+  "unitsAverage": "{{round}} unités en moyenne",
+  "damagedMap": "Les données 3D de cette map n'ont pas pu être lues. Le fichier de la map est peut-être endommagé.",
+  "navArea": "Zone de nav {{id}}",
+  "navAreaPlace": "Zone de nav {{id}} · {{place}}",
+  "lookGame": "Comme le jeu",
+  "lookBright": "Lumineux"
+}

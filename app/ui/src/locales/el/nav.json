@@ -1,0 +1,183 @@
+{
+  "sections": "Ενότητες",
+  "section": {
+    "play": "Παιχνίδι",
+    "bots": "Bots",
+    "match": "Κανόνες",
+    "fun": "Εφέ",
+    "addons": "Πρόσθετα",
+    "extras": "Εναλλαγή και extra",
+    "players": "Παίκτες",
+    "community": "Συντονισμός",
+    "stats": "Στατιστικά",
+    "admins": "Admins",
+    "welcome": "Καλωσόρισμα",
+    "friends": "Με φίλους",
+    "browser": "Εύρεση servers",
+    "maps": "Maps",
+    "mods": "Mods",
+    "skins": "Skins και μοντέλα",
+    "sounds": "Ήχοι",
+    "more": "Βρες κι άλλα",
+    "servers": "Servers",
+    "tools": "Εργαλεία",
+    "settings": "Ρυθμίσεις"
+  },
+  "group": {
+    "game": "Παιχνίδι",
+    "people": "Άτομα",
+    "online": "Online",
+    "library": "Η βιβλιοθήκη μου",
+    "hosting": "Hosting",
+    "tools": "Εργαλεία",
+    "app": "Εφαρμογή"
+  },
+  "beta": "Beta",
+  "funTitle": "Διασκέδαση και εφέ",
+  "needsHostedGame": "Θέλει ένα παιχνίδι που κάνεις host",
+  "needsGame": "Θέλει ανοιχτό παιχνίδι",
+  "yourGame": "Το παιχνίδι σου",
+  "gameSwitch": {
+    "back": "Πίσω στο παιχνίδι σου",
+    "backThenSwitch": "Πίσω στο παιχνίδι σου και μετά αλλαγή στο {{game}}"
+  },
+  "mine": {
+    "head": "Το παιχνίδι μου",
+    "title": "Αυτές οι σελίδες αφορούν το δικό σου παιχνίδι, όχι {{server}}",
+    "titleGame": "Αυτές οι σελίδες αφορούν το δικό σου παιχνίδι ({{game}}), όχι {{server}}",
+    "theServer": "τον server"
+  },
+  "switchGame": {
+    "unsaved": "Αλλαγή παιχνιδιού χωρίς αποθήκευση των αλλαγών;",
+    "ok": "Αλλαγή",
+    "whileOpen": "Αλλαγή στο {{game}}; Το ανοιχτό παιχνίδι συνεχίζει, αλλά η εφαρμογή δείχνει το {{game}} μέχρι να γυρίσεις πίσω.",
+    "busy": "Αλλαγή στο {{game}}…"
+  },
+  "leave": {
+    "unsaved": "Έξοδος χωρίς αποθήκευση των αλλαγών;",
+    "ok": "Έξοδος"
+  },
+  "update": {
+    "checkFailed": "Δεν ήταν δυνατός ο έλεγχος για ενημερώσεις.",
+    "outInstall": "Βγήκε το Loner-Strike {{version}}. Εγκατάστησέ το από τις «Ρυθμίσεις».",
+    "latest": "Έχεις την τελευταία έκδοση.",
+    "checking": "Έλεγχος για ενημερώσεις…",
+    "didntInstall": "Η ενημέρωση δεν εγκαταστάθηκε.",
+    "installedRestarting": "Εγκαταστάθηκε. Επανεκκίνηση…",
+    "installingVersion": "Εγκατάσταση του Loner-Strike {{version}}…",
+    "out": "Βγήκε το Loner-Strike {{version}}",
+    "details": "Λεπτομέρειες",
+    "install": "Εγκατάσταση",
+    "restarting": "Επανεκκίνηση…",
+    "installing": "Γίνεται εγκατάσταση…",
+    "hide": "Απόκρυψη ως την επόμενη ενημέρωση"
+  },
+  "attention": {
+    "servers": "Για έλεγχο: {{n}}. Servers με ενημερώσεις σε αναμονή, που δεν απαντούν, που σταμάτησαν από crash, που δεν ολοκλήρωσαν το στήσιμο ή περιμένουν επανεκκίνηση",
+    "mods": "Για ενημέρωση: {{n}}. Μέρη του Loner-Strike με ενημερώσεις σε αναμονή",
+    "community": "Για διάβασμα: {{n}}. Αναφορές παικτών που δεν έχει δει κανείς ακόμα",
+    "settings": "Ενημερώσεις για το Loner-Strike: {{n}}"
+  },
+  "splash": {
+    "signedOut": "Δεν έχει γίνει σύνδεση",
+    "notAnswering": "Το Loner-Strike δεν απαντά",
+    "serverDidntStart": "Ο server της εφαρμογής δεν ξεκίνησε. Κάνε επανεκκίνηση του Loner-Strike.",
+    "cantReachComputer": "Ο υπολογιστής σου δεν απαντά. Έλεγξε ότι είναι ανοιχτός και στο ίδιο Wi-Fi με αυτό το κινητό.",
+    "loading": "Φόρτωση…",
+    "cantReach": "Το Loner-Strike δεν απαντά"
+  },
+  "phoneSetup": {
+    "title": "Ολοκλήρωσε το στήσιμο στον υπολογιστή σου",
+    "text": "Το Loner-Strike δεν έχει στηθεί ακόμα. Άνοιξέ το στον υπολογιστή όπου είναι το παιχνίδι, στήσ' το εκεί και αυτή η σελίδα θα γεμίσει.",
+    "checkAgain": "Έλεγχος ξανά",
+    "useAnyway": "Χρήση παρ' όλα αυτά"
+  },
+  "foot": {
+    "website": "Ιστότοπος",
+    "docs": "Τεκμηρίωση",
+    "madeBy": "Δημιουργία: <link>nanoshrine</link>"
+  },
+  "more": {
+    "tab": "Περισσότερα",
+    "toLookAt": "Για έλεγχο: {{n}}",
+    "sheet": "Περισσότερες ενότητες",
+    "mine": "Αυτά ανοίγουν το δικό σου παιχνίδι, όχι {{server}}."
+  },
+  "serverState": {
+    "unreachable": "δεν απαντά",
+    "running": "τρέχει",
+    "settingUp": "στήνεται",
+    "failed": "στήσιμο ημιτελές",
+    "crashed": "crash",
+    "stopped": "σταμάτησε"
+  },
+  "servers": {
+    "all": "Όλοι οι servers",
+    "allCount": "Όλοι οι servers ({{n}})",
+    "shared": "Μοιρασμένοι",
+    "sharedWithYou": "μοιρασμένος μαζί σου",
+    "admin": "Admin",
+    "moderator": "Συντονιστής",
+    "new": "Νέος server"
+  },
+  "tools": {
+    "overview": "Επισκόπηση",
+    "updatesReady_one": "{{count}} ενημέρωση έτοιμη",
+    "updatesReady_other": "{{count}} ενημερώσεις έτοιμες",
+    "communityUpdatesReady_one": "{{count}} ενημέρωση κοινότητας έτοιμη",
+    "communityUpdatesReady_other": "{{count}} ενημερώσεις κοινότητας έτοιμες"
+  },
+  "working": {
+    "more": "(+{{n}} ακόμα)"
+  },
+  "strip": {
+    "cantReach": "Δεν απαντά",
+    "notHosting": "Δεν κάνεις host",
+    "notRunning": "Δεν τρέχει",
+    "players_one": "{{n}}/{{max}} παίκτης",
+    "players_other": "{{n}}/{{max}} παίκτες",
+    "bots_one": "({{count}} bot)",
+    "bots_other": "({{count}} bots)",
+    "left": "απομένουν {{time}}",
+    "next": "επόμενο: {{map}}",
+    "paused": "Σε παύση",
+    "recording": "Εγγραφή",
+    "scoreRounds": "Νίκες γύρων: T {{t}}, CT {{ct}}",
+    "scoreKills": "Kills: T {{t}}, CT {{ct}}",
+    "scoreKillsByTeam": "Kills ανά ομάδα: T {{t}}, CT {{ct}}",
+    "rounds": "γύροι",
+    "kills": "kills",
+    "updating": "Ενημέρωση…",
+    "healthTab": "Η καρτέλα «Υγεία» του",
+    "updateWaiting": "Ενημέρωση σε αναμονή",
+    "reconnecting": "Επανασύνδεση…",
+    "live": "Live"
+  },
+  "uptime": {
+    "justStarted": "μόλις ξεκίνησε",
+    "min": "σε λειτουργία {{m}} λεπ.",
+    "hours": "σε λειτουργία {{h}} ώρ. {{m}} λεπ.",
+    "days": "σε λειτουργία {{d}} ημ. {{h}} ώρ."
+  },
+  "where": {
+    "server": "Server: <b>{{name}}</b>",
+    "sharedAdmin": "μοιρασμένος μαζί σου ως admin",
+    "sharedModerator": "μοιρασμένος μαζί σου ως συντονιστή",
+    "back": "Πίσω στο παιχνίδι μου",
+    "yourGame": "Το παιχνίδι σου"
+  },
+  "waiting": {
+    "gameOpenComputer": "Αυτό λειτουργεί σε παιχνίδι που κάνεις host. Το {{game}} είναι ανοιχτό, αλλά δεν κάνει host: ξεκίνα ένα παιχνίδι από το μενού New Game του ή διάλεξε ένα στο «Παιχνίδι» και το Loner-Strike θα το ξεκινήσει ξανά.",
+    "gameOpenPhone": "Αυτό λειτουργεί σε παιχνίδι που κάνεις host. Το {{game}} είναι ανοιχτό, αλλά δεν κάνει host: ξεκίνα ένα παιχνίδι από το μενού New Game του ή κλείσ' το στον υπολογιστή και ξεκίνα ένα από το «Παιχνίδι».",
+    "start": "Αυτό λειτουργεί σε παιχνίδι που κάνεις host. Ξεκίνα ένα από το «Παιχνίδι» και αυτή η σελίδα θα γεμίσει.",
+    "goToPlay": "Πήγαινε στο «Παιχνίδι»",
+    "startGame": "Έναρξη παιχνιδιού",
+    "notSetUp": "Το Loner-Strike δεν έχει στηθεί ακόμα σε αυτό το παιχνίδι, οπότε δεν υπάρχει κάτι να ελέγξεις.",
+    "setUp": "Στήσιμο"
+  },
+  "homeHint": {
+    "ios": "Βάλε το Loner-Strike στην αρχική οθόνη: πάτα <b>Κοινοποίηση</b> και μετά <b>Προσθήκη στην οθόνη Αφετηρίας</b>. Ανοίγει σαν εφαρμογή.",
+    "android": "Βάλε το Loner-Strike στην αρχική οθόνη: πάτα <b>⋮</b> και μετά <b>Προσθήκη στην αρχική οθόνη</b>.",
+    "gotIt": "Εντάξει"
+  }
+}

@@ -1,0 +1,1628 @@
+{
+  "bot_quota": {
+    "name": "Botų skaičius"
+  },
+  "gm_mappresets": {
+    "name": "Žemėlapių šablonai",
+    "options": {
+      "0": "Išj.",
+      "1": "Įj."
+    }
+  },
+  "bot_difficulty": {
+    "name": "Sunkumas",
+    "options": {
+      "0": "Lengvas",
+      "1": "Normalus",
+      "2": "Sunkus",
+      "3": "Ekspertas"
+    }
+  },
+  "gm_bot_weapons": {
+    "name": "Botų ginklai",
+    "options": {
+      "0": "Bet kokie",
+      "1": "Pistoletai",
+      "2": "Snaiperinės",
+      "3": "Peiliai"
+    }
+  },
+  "bot_chatter": {
+    "name": "Balso callout'ai",
+    "options": {
+      "0": "Normalus",
+      "1": "Minimalus",
+      "2": "Tik radijas",
+      "3": "Išj."
+    }
+  },
+  "bot_join_team": {
+    "name": "Botai jungiasi",
+    "options": {
+      "0": "Bet kur",
+      "1": "Teroristai",
+      "2": "CT"
+    }
+  },
+  "gm_botstyle": {
+    "name": "Botų stilius",
+    "options": {
+      "0": "Originalus",
+      "1": "Naujokų lobis",
+      "2": "Viešas serveris",
+      "3": "Mišrus lobis",
+      "4": "LAN vakarėlis",
+      "5": "Matchmakingas",
+      "6": "Veteranai",
+      "7": "Senbuviai",
+      "8": "Visiškai susikaupę",
+      "9": "Dievai",
+      "10": "Čiteriai"
+    }
+  },
+  "gm_mood": {
+    "name": "Lobio nuotaika",
+    "options": {
+      "0": "Draugiškas",
+      "1": "Normalus",
+      "2": "Toksiškas"
+    }
+  },
+  "gm_hb_reaction": {
+    "name": "Žmogiškas reakcijos laikas",
+    "options": {
+      "0": "Įj.",
+      "1": "Išj."
+    }
+  },
+  "gm_hb_aim": {
+    "name": "Žmogiškas taikymasis ir serijos",
+    "options": {
+      "0": "Įj.",
+      "1": "Išj."
+    }
+  },
+  "gm_hb_mistakes": {
+    "name": "Botų klaidos",
+    "options": {
+      "0": "Įj.",
+      "1": "Išj."
+    }
+  },
+  "gm_hb_bhop": {
+    "name": "Pro botai bhopina",
+    "options": {
+      "0": "Įj.",
+      "1": "Išj."
+    }
+  },
+  "gm_hack_level": {
+    "name": "Kaip akivaizdžiai",
+    "options": {
+      "0": "Slaptas",
+      "1": "Mišrus",
+      "2": "Rage"
+    }
+  },
+  "gm_hack_wall": {
+    "name": "Wallhack ir ESP",
+    "options": {
+      "0": "Įj.",
+      "1": "Išj."
+    }
+  },
+  "gm_hack_aim": {
+    "name": "Aimbot",
+    "options": {
+      "0": "Įj.",
+      "1": "Išj."
+    }
+  },
+  "gm_hack_trigger": {
+    "name": "Triggerbot",
+    "options": {
+      "0": "Įj.",
+      "1": "Išj."
+    }
+  },
+  "gm_hack_spin": {
+    "name": "Spinbot",
+    "options": {
+      "0": "Įj.",
+      "1": "Išj."
+    }
+  },
+  "gm_hack_recoil": {
+    "name": "No recoil",
+    "options": {
+      "0": "Įj.",
+      "1": "Išj."
+    }
+  },
+  "gm_hack_spread": {
+    "name": "No spread",
+    "options": {
+      "0": "Įj.",
+      "1": "Išj."
+    }
+  },
+  "gm_hack_noflash": {
+    "name": "No flash ir no smoke",
+    "options": {
+      "0": "Įj.",
+      "1": "Išj."
+    }
+  },
+  "gm_hack_wallbang": {
+    "name": "Wallbangai",
+    "options": {
+      "0": "Įj.",
+      "1": "Išj."
+    }
+  },
+  "gm_hack_bhop": {
+    "name": "Bhop scriptas",
+    "options": {
+      "0": "Įj.",
+      "1": "Išj."
+    }
+  },
+  "gm_hack_backtrack": {
+    "name": "Backtrack",
+    "options": {
+      "0": "Įj.",
+      "1": "Išj."
+    }
+  },
+  "gm_hack_occasional": {
+    "name": "Retkarčiais čiteris",
+    "options": {
+      "0": "Išj.",
+      "1": "Įj."
+    }
+  },
+  "gm_personality": {
+    "name": "Charakteris",
+    "options": {
+      "0": "Paprastas",
+      "1": "Švelnus",
+      "2": "Normalus",
+      "3": "Stiprus",
+      "4": "Perdėtas"
+    }
+  },
+  "gm_hb_hold": {
+    "name": "Botai laiko kampus",
+    "options": {
+      "0": "Įj.",
+      "1": "Išj."
+    }
+  },
+  "bot_profile_db": {
+    "name": "Botų sąrašas",
+    "options": {
+      "0": "Klasikinis",
+      "1": "Patobulintas (kitas žemėlapis)"
+    }
+  },
+  "bot_stop": {
+    "name": "Užšaldyti botus",
+    "options": {
+      "0": "Ne",
+      "1": "Taip"
+    }
+  },
+  "gm_autodiff": {
+    "name": "Automatinis sunkumas",
+    "options": {
+      "0": "Išj.",
+      "1": "Įj. (botai prisitaiko prie tavo žaidimo)"
+    }
+  },
+  "gm_regulars": {
+    "name": "Botų vardai",
+    "options": {
+      "0": "Nuolatiniai ir klanų tagai",
+      "1": "Klasikiniai CZ vardai"
+    }
+  },
+  "gm_churn": {
+    "name": "Žaidėjai ateina ir išeina",
+    "options": {
+      "0": "Išj.",
+      "1": "Retkarčiais",
+      "2": "Judrus serveris"
+    }
+  },
+  "gm_hb_habits": {
+    "name": "Botai žaidžia pagal charakterį",
+    "options": {
+      "0": "Įj.",
+      "1": "Išj."
+    }
+  },
+  "gm_hb_tilt": {
+    "name": "Botai tiltina ir panikuoja",
+    "options": {
+      "0": "Įj.",
+      "1": "Išj."
+    }
+  },
+  "gm_hb_showoff": {
+    "name": "Botai puikuojasi",
+    "options": {
+      "0": "Įj.",
+      "1": "Išj."
+    }
+  },
+  "gm_hb_afk": {
+    "name": "Botai būna AFK",
+    "options": {
+      "0": "Įj.",
+      "1": "Išj."
+    }
+  },
+  "gm_hb_sprays": {
+    "name": "Botai deda sprayus",
+    "options": {
+      "0": "Įj.",
+      "1": "Išj."
+    }
+  },
+  "gm_hb_radio": {
+    "name": "Papildomos radijo komandos",
+    "options": {
+      "0": "Įj.",
+      "1": "Išj."
+    }
+  },
+  "gm_hb_disrespect": {
+    "name": "Botai gali būti grubūs",
+    "options": {
+      "0": "Įj.",
+      "1": "Išj."
+    }
+  },
+  "gm_bf_weapons": {
+    "name": "Botai žaidžia su ginklais",
+    "options": {
+      "0": "Įj.",
+      "1": "Išj."
+    }
+  },
+  "gm_bf_spawn": {
+    "name": "Botai kvailioja spawne",
+    "options": {
+      "0": "Įj.",
+      "1": "Išj."
+    }
+  },
+  "gm_bf_flashlight": {
+    "name": "Botai mirksi žibintuvėliais",
+    "options": {
+      "0": "Įj.",
+      "1": "Išj."
+    }
+  },
+  "gm_bf_salute": {
+    "name": "Botai sveikina komandos draugus",
+    "options": {
+      "0": "Įj.",
+      "1": "Išj."
+    }
+  },
+  "gm_bf_look": {
+    "name": "Botai dairosi",
+    "options": {
+      "0": "Įj.",
+      "1": "Išj."
+    }
+  },
+  "gm_bf_celebrate": {
+    "name": "Botai švenčia pergales",
+    "options": {
+      "0": "Įj.",
+      "1": "Išj."
+    }
+  },
+  "gm_bf_breakables": {
+    "name": "Botai šaudo dūžtančius daiktus",
+    "options": {
+      "0": "Įj.",
+      "1": "Išj."
+    }
+  },
+  "gm_bf_drop": {
+    "name": "Botai meta ginklus",
+    "options": {
+      "0": "Įj.",
+      "1": "Išj."
+    }
+  },
+  "gm_bf_bad": {
+    "name": "Naujokų blogi įpročiai",
+    "options": {
+      "0": "Įj.",
+      "1": "Išj."
+    }
+  },
+  "gm_bf_cheeky": {
+    "name": "Įžūlūs botai",
+    "options": {
+      "0": "Įj.",
+      "1": "Išj."
+    }
+  },
+  "gm_botchat": {
+    "name": "Rašomas čatas",
+    "options": {
+      "0": "Išj.",
+      "1": "Retkarčiais",
+      "2": "Normaliai",
+      "3": "Dažnai"
+    }
+  },
+  "gm_botchat_humans": {
+    "name": "Botai tau atsako",
+    "options": {
+      "0": "Įj.",
+      "1": "Išj."
+    }
+  },
+  "gm_botchat_deadchat": {
+    "name": "Mirusių botų čatas",
+    "options": {
+      "0": "Mato visi",
+      "1": "Tik mirusieji"
+    }
+  },
+  "gm_botchat_stop": {
+    "name": "Botai sustoja parašyti",
+    "options": {
+      "0": "Įj.",
+      "1": "Išj."
+    }
+  },
+  "gm_botchat_obey": {
+    "name": "Botai vykdo įsakymus",
+    "options": {
+      "0": "Retai",
+      "1": "Savaip",
+      "2": "Dažniausiai",
+      "3": "Visada"
+    }
+  },
+  "gm_clans": {
+    "name": "Klanai laikosi kartu",
+    "options": {
+      "0": "Įj.",
+      "1": "Išj."
+    }
+  },
+  "gm_botjoin": {
+    "name": "Botai ateina po vieną",
+    "options": {
+      "0": "Įj.",
+      "1": "Išj."
+    }
+  },
+  "gm_botvotes": {
+    "name": "Botai balsuoja už žemėlapius",
+    "options": {
+      "0": "Įj.",
+      "1": "Išj."
+    }
+  },
+  "gm_botping": {
+    "name": "Botai rodo pingą",
+    "options": {
+      "0": "Įj.",
+      "1": "Išj."
+    }
+  },
+  "gm_rtv": {
+    "name": "Rock the vote",
+    "options": {
+      "0": "Įj.",
+      "1": "Išj."
+    }
+  },
+  "gm_modevote": {
+    "name": "Balsavimas už režimą",
+    "options": {
+      "0": "Įj.",
+      "1": "Išj."
+    }
+  },
+  "gm_modevote_every": {
+    "name": "Režimo keitimas žemėlapio pabaigoje",
+    "options": {
+      "0": "Išj.",
+      "1": "Kas 2 žemėlapius",
+      "2": "Kas 3 žemėlapius",
+      "3": "Kas 5 žemėlapius"
+    }
+  },
+  "gm_moderotate": {
+    "name": "Kaip keičiasi režimas",
+    "options": {
+      "0": "Balsuoja žaidėjai",
+      "1": "Kitas sąraše",
+      "2": "Atsitiktinis iš sąrašo"
+    }
+  },
+  "gm_welcome": {
+    "name": "Pasveikinimo ekranas",
+    "options": {
+      "0": "Kartą per sesiją",
+      "1": "Kiekvieną žemėlapį",
+      "2": "Išj."
+    }
+  },
+  "gm_atmo_adverts": {
+    "name": "Serverio reklamos",
+    "options": {
+      "0": "Įj.",
+      "1": "Išj."
+    }
+  },
+  "gm_atmo_spec": {
+    "name": "Botai pasėdi spec",
+    "options": {
+      "0": "Įj.",
+      "1": "Išj."
+    }
+  },
+  "wc3_xp_multiplier": {
+    "name": "Lygio kėlimo greitis",
+    "options": {
+      "0": "Labai greitas",
+      "1": "Greitas",
+      "2": "Normalus",
+      "3": "Lėtas (originalus)"
+    }
+  },
+  "wc3_start_level": {
+    "name": "Pradinis lygis",
+    "options": {
+      "0": "0",
+      "1": "2",
+      "2": "4",
+      "3": "6"
+    }
+  },
+  "wc3_races": {
+    "name": "Rasės",
+    "options": {
+      "0": "Standartinės 8",
+      "1": "Su Chameleonu"
+    }
+  },
+  "wc3_ult_cooldown": {
+    "name": "Ultimate atvėsimas",
+    "options": {
+      "0": "Trumpas",
+      "1": "Normalus",
+      "2": "Ilgas"
+    }
+  },
+  "wc3_bot_buy_item": {
+    "name": "Botai perka daiktus",
+    "options": {
+      "0": "Niekada",
+      "1": "Kartais",
+      "2": "Dažnai",
+      "3": "Visada"
+    }
+  },
+  "zp_sniper_chance": {
+    "name": "Sniper raundai",
+    "options": {
+      "0": "Dažnai",
+      "1": "Kartais",
+      "2": "Retai"
+    }
+  },
+  "zp_assassin_enable": {
+    "name": "Assassin raundai",
+    "options": {
+      "0": "Įj.",
+      "1": "Išj."
+    }
+  },
+  "zp_starting_ammo_packs": {
+    "name": "Pradiniai ammo packai",
+    "options": {
+      "0": "5",
+      "1": "20",
+      "2": "100"
+    }
+  },
+  "hns_hidetime": {
+    "name": "Laikas pasislėpti",
+    "options": {
+      "0": "5 s",
+      "1": "10 s",
+      "2": "15 s",
+      "3": "20 s"
+    }
+  },
+  "hns_hiders_flashbangs": {
+    "name": "Besislepiančiųjų flešai",
+    "options": {
+      "0": "Nėra",
+      "1": "Vienas",
+      "2": "Du"
+    }
+  },
+  "hns_semiclip": {
+    "name": "Eiti kiaurai žaidėjus",
+    "options": {
+      "0": "Išj.",
+      "1": "Komandos draugus",
+      "2": "Visus"
+    }
+  },
+  "pbr_deathmatch": {
+    "name": "Paintball respawnas",
+    "options": {
+      "0": "Eliminacija",
+      "1": "Respawnas po 3 s"
+    }
+  },
+  "pbmoves_enabled": {
+    "name": "Sprintas (dešinysis pelės klavišas)",
+    "options": {
+      "0": "Įj.",
+      "1": "Išj."
+    }
+  },
+  "kz_hook_prize": {
+    "name": "Kabliukas po finišo",
+    "options": {
+      "0": "Įj.",
+      "1": "Išj."
+    }
+  },
+  "deathrun_lifesystem": {
+    "name": "Papildomos gyvybės",
+    "options": {
+      "0": "Nėra",
+      "1": "Viena",
+      "2": "Dvi"
+    }
+  },
+  "lst_waves": {
+    "name": "Bangos",
+    "options": {
+      "0": "5",
+      "1": "10",
+      "2": "15",
+      "3": "Be galo"
+    }
+  },
+  "lst_difficulty": {
+    "name": "Bangų sunkumas",
+    "options": {
+      "0": "Lengvas",
+      "1": "Normalus",
+      "2": "Sunkus",
+      "3": "Košmaras"
+    }
+  },
+  "lst_revive": {
+    "name": "Atgaivinimo laikas",
+    "options": {
+      "0": "Išj.",
+      "1": "15 s",
+      "2": "30 s",
+      "3": "60 s"
+    }
+  },
+  "br_squad": {
+    "name": "Būriai",
+    "options": {
+      "0": "Solo",
+      "1": "Poros",
+      "2": "Po 4"
+    }
+  },
+  "br_start": {
+    "name": "Pradėti su",
+    "options": {
+      "0": "Peiliu",
+      "1": "Peiliu ir pistoletu"
+    }
+  },
+  "br_drop": {
+    "name": "Laikas lootui",
+    "options": {
+      "0": "10 s",
+      "1": "20 s",
+      "2": "40 s"
+    }
+  },
+  "br_zone_start": {
+    "name": "Zona pradeda trauktis po",
+    "options": {
+      "0": "20 s",
+      "1": "40 s",
+      "2": "90 s"
+    }
+  },
+  "lst_overrun": {
+    "name": "Bazė krenta po",
+    "options": {
+      "0": "10 s",
+      "1": "15 s",
+      "2": "25 s",
+      "3": "Niekada"
+    }
+  },
+  "lst_last_chance": {
+    "name": "Paskutinė botų proga",
+    "options": {
+      "0": "15 s",
+      "1": "30 s",
+      "2": "60 s",
+      "3": "Botai tęsia vieni"
+    }
+  },
+  "lst_lives": {
+    "name": "Košmaro gyvybės",
+    "options": {
+      "0": "3",
+      "1": "5",
+      "2": "10"
+    }
+  },
+  "lst_shopkeeper": {
+    "name": "Prekeivis",
+    "options": {
+      "0": "Barney",
+      "1": "G-Man",
+      "2": "Niekas (kitas žemėlapis)"
+    }
+  },
+  "lst_buy_anywhere": {
+    "name": "Pirkti bet kur",
+    "options": {
+      "0": "Išj.",
+      "1": "Tarp bangų"
+    }
+  },
+  "lst_creatures": {
+    "name": "Priešai",
+    "options": {
+      "0": "Būtybės (kitas žemėlapis)",
+      "1": "Zombiai botai"
+    }
+  },
+  "deathrun_giveusp": {
+    "name": "Bėgikai gauna USP",
+    "options": {
+      "0": "Ne",
+      "1": "Taip"
+    }
+  },
+  "dr_bot_traps": {
+    "name": "Botas aktyvuoja spąstus",
+    "options": {
+      "0": "Įj.",
+      "1": "Išj."
+    }
+  },
+  "dr_bot_trap_chance": {
+    "name": "Boto noras naudoti spąstus",
+    "options": {
+      "0": "Mažas",
+      "1": "Normalus",
+      "2": "Didelis"
+    }
+  },
+  "bb_build_time": {
+    "name": "Statymo laikas",
+    "options": {
+      "0": "45 s",
+      "1": "90 s",
+      "2": "145 s"
+    }
+  },
+  "bb_bot_zombie_classes": {
+    "name": "Botų zombių klasės",
+    "options": {
+      "0": "Bazinės",
+      "1": "3",
+      "2": "6",
+      "3": "Visos"
+    }
+  },
+  "sj_score": {
+    "name": "Įvarčių pergalei",
+    "options": {
+      "0": "5",
+      "1": "10",
+      "2": "15",
+      "3": "25"
+    }
+  },
+  "sj_random": {
+    "name": "Maišyti komandas",
+    "options": {
+      "0": "Ne",
+      "1": "Taip"
+    }
+  },
+  "sj_bots": {
+    "name": "Botai vejasi kamuolį",
+    "options": {
+      "0": "Įj.",
+      "1": "Išj."
+    }
+  },
+  "sh_maxpowers": {
+    "name": "Daugiausia herojų",
+    "options": {
+      "0": "3",
+      "1": "5",
+      "2": "10",
+      "3": "15"
+    }
+  },
+  "sh_minlevel": {
+    "name": "Pradinis lygis",
+    "options": {
+      "0": "0",
+      "1": "1",
+      "2": "3",
+      "3": "5"
+    }
+  },
+  "sh_maxbinds": {
+    "name": "Herojai su galių klavišu",
+    "options": {
+      "0": "1",
+      "1": "2",
+      "2": "3"
+    }
+  },
+  "sh_bot_powers": {
+    "name": "Botai naudoja galias",
+    "options": {
+      "0": "Įj.",
+      "1": "Išj."
+    }
+  },
+  "gm_jb_ratio": {
+    "name": "Kalinių vienam sargybiniui",
+    "options": {
+      "0": "2",
+      "1": "3",
+      "2": "4",
+      "3": "5"
+    }
+  },
+  "gm_jb_warden_wait": {
+    "name": "Prižiūrėtojas parenkamas po",
+    "options": {
+      "0": "3 s",
+      "1": "6 s",
+      "2": "10 s",
+      "3": "15 s"
+    }
+  },
+  "gm_jb_autoopen": {
+    "name": "Automatiškai atidaryti kameras",
+    "options": {
+      "0": "Po 30 s",
+      "1": "Po 60 s",
+      "2": "Po 90 s",
+      "3": "Niekada"
+    }
+  },
+  "gm_jb_first_freeday": {
+    "name": "1 diena – freeday",
+    "options": {
+      "0": "Taip",
+      "1": "Ne"
+    }
+  },
+  "gm_jb_warn": {
+    "name": "Įspėjimas prieš KOS",
+    "options": {
+      "0": "Įj.",
+      "1": "Išj."
+    }
+  },
+  "gm_jb_restricted": {
+    "name": "Draudžiamos zonos",
+    "options": {
+      "0": "Įj.",
+      "1": "Išj."
+    }
+  },
+  "gm_jb_freekill_limit": {
+    "name": "Freekillai iki keitimo",
+    "options": {
+      "0": "2",
+      "1": "3",
+      "2": "5",
+      "3": "Niekada"
+    }
+  },
+  "gm_jb_games": {
+    "name": "Prižiūrėtojo žaidimai",
+    "options": {
+      "0": "Įj.",
+      "1": "Išj."
+    }
+  },
+  "gm_jb_game_streak": {
+    "name": "Tas pats žaidimas iš eilės",
+    "options": {
+      "0": "Iki 1",
+      "1": "Iki 2",
+      "2": "Iki 3",
+      "3": "Iki 5"
+    }
+  },
+  "gm_jb_auto_fd": {
+    "name": "Automatinės freeday",
+    "options": {
+      "0": "Įj.",
+      "1": "Išj."
+    }
+  },
+  "gm_jb_order_deadline": {
+    "name": "Pirmas įsakymas per",
+    "options": {
+      "0": "30 s",
+      "1": "60 s",
+      "2": "90 s",
+      "3": "Be limito"
+    }
+  },
+  "gm_jb_takeover": {
+    "name": "Prižiūrėtojo perėmimo laikas",
+    "options": {
+      "0": "5 s",
+      "1": "10 s",
+      "2": "20 s"
+    }
+  },
+  "gm_jb_lr": {
+    "name": "Paskutinis noras",
+    "options": {
+      "0": "Įj.",
+      "1": "Išj."
+    }
+  },
+  "gm_jb_lr_max": {
+    "name": "Paskutinio noro dvikovos",
+    "options": {
+      "0": "1",
+      "1": "3",
+      "2": "5"
+    }
+  },
+  "gm_jb_lr_types": {
+    "name": "Dvikovų tipai",
+    "options": {
+      "0": "Visi",
+      "1": "Tik klasikiniai"
+    }
+  },
+  "gm_jb_special": {
+    "name": "Specialios dienos",
+    "options": {
+      "0": "Įj.",
+      "1": "Išj."
+    }
+  },
+  "gm_jb_special_chance": {
+    "name": "Specialios dienos tikimybė",
+    "options": {
+      "0": "Retai",
+      "1": "Normaliai",
+      "2": "Dažnai"
+    }
+  },
+  "gm_jb_special_max": {
+    "name": "Specialių dienų žemėlapiui",
+    "options": {
+      "0": "1",
+      "1": "2",
+      "2": "4"
+    }
+  },
+  "gm_jb_rebels": {
+    "name": "Kaliniai botai maištauja",
+    "options": {
+      "0": "Niekada",
+      "1": "Mažiau",
+      "2": "Normaliai",
+      "3": "Daugiau"
+    }
+  },
+  "gm_jb_escort": {
+    "name": "Sargybiniai botai lydi",
+    "options": {
+      "0": "Įj.",
+      "1": "Išj."
+    }
+  },
+  "gm_jb_posts": {
+    "name": "Sargybiniai botai saugo postus",
+    "options": {
+      "0": "Įj.",
+      "1": "Išj."
+    }
+  },
+  "gm_race_laps": {
+    "name": "Ratai",
+    "options": {
+      "0": "1",
+      "1": "3",
+      "2": "5",
+      "3": "10"
+    }
+  },
+  "gm_race_pvp": {
+    "name": "Lenktynininkai gali kautis",
+    "options": {
+      "0": "Ne",
+      "1": "Taip"
+    }
+  },
+  "gm_race_wait": {
+    "name": "Laukti po nugalėtojo",
+    "options": {
+      "0": "15 s",
+      "1": "30 s",
+      "2": "60 s"
+    }
+  },
+  "gm_ze_zombie_health": {
+    "name": "Zombių gyvybės",
+    "options": {
+      "0": "2500",
+      "1": "5000",
+      "2": "10000"
+    }
+  },
+  "gm_ze_knockback": {
+    "name": "Atmušimas",
+    "options": {
+      "0": "1,5x",
+      "1": "2,5x",
+      "2": "4x"
+    }
+  },
+  "gm_ze_first_per": {
+    "name": "Pirmieji zombiai",
+    "options": {
+      "0": "1 iš 6 žaidėjų",
+      "1": "1 iš 8 žaidėjų",
+      "2": "1 iš 12 žaidėjų"
+    }
+  },
+  "amx_language": {
+    "name": "Serverio kalba",
+    "options": {
+      "0": "English",
+      "1": "Русский",
+      "2": "Українська",
+      "3": "Polski",
+      "4": "Deutsch",
+      "5": "Español",
+      "6": "Português (BR)",
+      "7": "Türkçe",
+      "8": "Latviešu",
+      "9": "简体中文"
+    }
+  },
+  "bot_allow_pistols": {
+    "name": "Botai naudoja pistoletus",
+    "options": {
+      "0": "Taip",
+      "1": "Ne"
+    }
+  },
+  "bot_allow_shotguns": {
+    "name": "Botai naudoja šratinius",
+    "options": {
+      "0": "Taip",
+      "1": "Ne"
+    }
+  },
+  "bot_allow_sub_machine_guns": {
+    "name": "Botai naudoja SMG",
+    "options": {
+      "0": "Taip",
+      "1": "Ne"
+    }
+  },
+  "bot_allow_rifles": {
+    "name": "Botai naudoja automatus",
+    "options": {
+      "0": "Taip",
+      "1": "Ne"
+    }
+  },
+  "bot_allow_machine_guns": {
+    "name": "Botai naudoja kulkosvaidžius",
+    "options": {
+      "0": "Taip",
+      "1": "Ne"
+    }
+  },
+  "bot_allow_snipers": {
+    "name": "Botai naudoja snaiperines",
+    "options": {
+      "0": "Taip",
+      "1": "Ne"
+    }
+  },
+  "bot_allow_grenades": {
+    "name": "Botai naudoja granatas",
+    "options": {
+      "0": "Taip",
+      "1": "Ne"
+    }
+  },
+  "bot_defer_to_human": {
+    "name": "Užduotį palikti man",
+    "options": {
+      "0": "Išj.",
+      "1": "Įj."
+    }
+  },
+  "bot_walk": {
+    "name": "Botai nebėga",
+    "options": {
+      "0": "Išj.",
+      "1": "Įj."
+    }
+  },
+  "bot_allow_rogues": {
+    "name": "Savavališki botai",
+    "options": {
+      "0": "Keli",
+      "1": "Nėra"
+    }
+  },
+  "bot_quota_mode": {
+    "name": "Botų skaičiaus režimas",
+    "options": {
+      "0": "Fiksuotas",
+      "1": "Užpildyti serverį",
+      "2": "Kiekvienam žmogui"
+    }
+  },
+  "bot_zombie": {
+    "name": "Taikūs botai",
+    "options": {
+      "0": "Išj.",
+      "1": "Įj. (nejuda ir nešaudo)"
+    }
+  },
+  "mp_roundtime": {
+    "name": "Raundo laikas",
+    "options": {
+      "0": "1:45",
+      "1": "3:00",
+      "2": "5:00",
+      "3": "6:00",
+      "4": "9:00"
+    }
+  },
+  "mp_freezetime": {
+    "name": "Užšalimo laikas",
+    "options": {
+      "0": "0 s",
+      "1": "3 s",
+      "2": "6 s",
+      "3": "10 s"
+    }
+  },
+  "mp_buytime": {
+    "name": "Pirkimo laikas",
+    "options": {
+      "0": "Nėra",
+      "1": "0:15",
+      "2": "0:30",
+      "3": "1:30",
+      "4": "3:00",
+      "5": "9:00"
+    }
+  },
+  "mp_startmoney": {
+    "name": "Pradiniai pinigai",
+    "options": {
+      "0": "$800",
+      "1": "$3000",
+      "2": "$8000",
+      "3": "$16000"
+    }
+  },
+  "mp_friendlyfire": {
+    "name": "Šaudymas į savus",
+    "options": {
+      "0": "Išj.",
+      "1": "Įj."
+    }
+  },
+  "mp_autoteambalance": {
+    "name": "Komandų balansas",
+    "options": {
+      "0": "Automatinis",
+      "1": "Išj."
+    }
+  },
+  "mp_limitteams": {
+    "name": "Maks. komandų skirtumas",
+    "options": {
+      "0": "2 žaidėjai",
+      "1": "1 žaidėjas",
+      "2": "3 žaidėjai",
+      "3": "Be limito"
+    }
+  },
+  "mp_forcerespawn": {
+    "name": "Respawnas",
+    "options": {
+      "0": "Išj.",
+      "1": "Po 1 s",
+      "2": "Po 3 s",
+      "3": "Po 5 s"
+    }
+  },
+  "mp_respawn_immunitytime": {
+    "name": "Apsauga po spawno",
+    "options": {
+      "0": "Išj.",
+      "1": "2 s",
+      "2": "3 s",
+      "3": "5 s"
+    }
+  },
+  "mp_timelimit": {
+    "name": "Žemėlapio laiko limitas",
+    "options": {
+      "0": "Nėra",
+      "1": "10 min",
+      "2": "20 min",
+      "3": "30 min",
+      "4": "45 min",
+      "5": "60 min"
+    }
+  },
+  "mp_maxrounds": {
+    "name": "Raundų limitas",
+    "options": {
+      "0": "Nėra",
+      "1": "10",
+      "2": "16",
+      "3": "30"
+    }
+  },
+  "mp_buy_anywhere": {
+    "name": "Pirkti bet kur",
+    "options": {
+      "0": "Išj.",
+      "1": "Įj."
+    }
+  },
+  "mp_round_infinite": {
+    "name": "Begaliniai raundai",
+    "options": {
+      "0": "Išj.",
+      "1": "Įj."
+    }
+  },
+  "mp_falldamage": {
+    "name": "Kritimo žala",
+    "options": {
+      "0": "Įj.",
+      "1": "Išj."
+    }
+  },
+  "mp_footsteps": {
+    "name": "Žingsniai",
+    "options": {
+      "0": "Įj.",
+      "1": "Išj."
+    }
+  },
+  "mp_free_armor": {
+    "name": "Nemokami šarvai",
+    "options": {
+      "0": "Išj.",
+      "1": "Kevlaras",
+      "2": "Kevlaras + šalmas"
+    }
+  },
+  "mp_auto_reload_weapons": {
+    "name": "Automatinis užtaisymas",
+    "options": {
+      "0": "Išj.",
+      "1": "Įj."
+    }
+  },
+  "mp_weapons_allow_map_placed": {
+    "name": "Žemėlapio ginklai",
+    "options": {
+      "0": "Palikti",
+      "1": "Pašalinti"
+    }
+  },
+  "mp_scoreboard_showhealth": {
+    "name": "Gyvybės lentelėje",
+    "options": {
+      "0": "Rodomos",
+      "1": "Paslėptos"
+    }
+  },
+  "mp_scoreboard_showmoney": {
+    "name": "Pinigai lentelėje",
+    "options": {
+      "0": "Rodomi",
+      "1": "Paslėpti"
+    }
+  },
+  "gm_nobomb": {
+    "name": "Bombos padėjimas",
+    "options": {
+      "0": "Leidžiamas",
+      "1": "Išj."
+    }
+  },
+  "gg_block_objectives": {
+    "name": "Bomba ir įkaitai",
+    "options": {
+      "0": "Įj.",
+      "1": "Išj."
+    }
+  },
+  "mp_c4timer": {
+    "name": "C4 laikmatis",
+    "options": {
+      "0": "25 s",
+      "1": "35 s",
+      "2": "45 s"
+    }
+  },
+  "gmdm_random_spawns": {
+    "name": "Spawno taškai",
+    "options": {
+      "0": "Atsitiktinai",
+      "1": "Komandų spawnai"
+    }
+  },
+  "gmdm_respawn_delay": {
+    "name": "Respawno delsa",
+    "options": {
+      "0": "0,5 s",
+      "1": "1,5 s",
+      "2": "3 s",
+      "3": "5 s"
+    }
+  },
+  "gmdm_protect": {
+    "name": "Apsauga po spawno",
+    "options": {
+      "0": "Išj.",
+      "1": "2 s",
+      "2": "4 s"
+    }
+  },
+  "gmdm_guns": {
+    "name": "Ginklų meniu",
+    "options": {
+      "0": "Viskas",
+      "1": "Automatai",
+      "2": "SMG ir šratiniai",
+      "3": "Snaiperinės",
+      "4": "Tik pistoletai"
+    }
+  },
+  "gmdm_grenade": {
+    "name": "Nemokama granata",
+    "options": {
+      "0": "Taip",
+      "1": "Ne"
+    }
+  },
+  "gg_dm": {
+    "name": "Respawnas",
+    "options": {
+      "0": "Iškart",
+      "1": "Kitą raundą"
+    }
+  },
+  "gg_dm_spawn_random": {
+    "name": "Spawno taškai",
+    "options": {
+      "0": "Atsitiktinai",
+      "1": "Komandų spawnai"
+    }
+  },
+  "gg_dm_spawn_delay": {
+    "name": "Respawno delsa",
+    "options": {
+      "0": "0,5 s",
+      "1": "1,5 s",
+      "2": "3 s",
+      "3": "5 s"
+    }
+  },
+  "gg_dm_sp_time": {
+    "name": "Apsauga po spawno",
+    "options": {
+      "0": "Išj.",
+      "1": "2 s",
+      "2": "4 s"
+    }
+  },
+  "gm_gg_order": {
+    "name": "Ginklų tvarka",
+    "options": {
+      "0": "Klasikinė",
+      "1": "Be šratinių",
+      "2": "Trumpas žaidimas",
+      "3": "Pirma dideli ginklai",
+      "4": "Pistoletai ir snaiperinės"
+    }
+  },
+  "gg_warmup_timer_setting": {
+    "name": "Apšilimas",
+    "options": {
+      "0": "Išj.",
+      "1": "30 s",
+      "2": "60 s"
+    }
+  },
+  "gg_ignore_bots": {
+    "name": "Botai gali laimėti",
+    "options": {
+      "0": "Taip",
+      "1": "Ne"
+    }
+  },
+  "gg_kills_per_lvl": {
+    "name": "Killų vienam ginklui",
+    "options": {
+      "0": "1",
+      "1": "2",
+      "2": "3",
+      "3": "5"
+    }
+  },
+  "gg_kills_botmod": {
+    "name": "Botų killai skaičiuojami",
+    "options": {
+      "0": "Visi",
+      "1": "Perpus"
+    }
+  },
+  "gg_turbo": {
+    "name": "Naujas ginklas",
+    "options": {
+      "0": "Iškart",
+      "1": "Kitame spawne"
+    }
+  },
+  "gg_knife_pro": {
+    "name": "Peilis atima lygį",
+    "options": {
+      "0": "Taip",
+      "1": "Ne"
+    }
+  },
+  "gg_nade_glock": {
+    "name": "Pistoletas su granata",
+    "options": {
+      "0": "Taip",
+      "1": "Ne"
+    }
+  },
+  "zp_deathmatch": {
+    "name": "Respawnas",
+    "options": {
+      "0": "Išj.",
+      "1": "Žmogumi",
+      "2": "Zombiu",
+      "3": "Atsitiktinai",
+      "4": "Subalansuotai"
+    }
+  },
+  "zp_spawn_delay": {
+    "name": "Respawno delsa",
+    "options": {
+      "0": "2 s",
+      "1": "5 s",
+      "2": "10 s"
+    }
+  },
+  "zp_zombie_health_scale": {
+    "name": "Zombių gyvybės",
+    "options": {
+      "0": "Perpus",
+      "1": "Normalios",
+      "2": "1,5x",
+      "3": "Dvigubos"
+    }
+  },
+  "zp_zombie_speed_scale": {
+    "name": "Zombių greitis",
+    "options": {
+      "0": "Lėtesni",
+      "1": "Normalūs",
+      "2": "Greitesni",
+      "3": "Daug greitesni"
+    }
+  },
+  "zp_zombie_first_hp": {
+    "name": "Pirmojo zombio gyvybės",
+    "options": {
+      "0": "Normalios",
+      "1": "Dvigubos",
+      "2": "Trigubos"
+    }
+  },
+  "zp_human_speed": {
+    "name": "Žmonių greitis",
+    "options": {
+      "0": "Pagal ginklą",
+      "1": "Normalus",
+      "2": "Greitas"
+    }
+  },
+  "zp_nvg_give": {
+    "name": "Naktinis matymas",
+    "options": {
+      "0": "Įj. automatiškai",
+      "1": "Inventoriuje",
+      "2": "Nėra"
+    }
+  },
+  "zp_human_health": {
+    "name": "Žmonių gyvybės",
+    "options": {
+      "0": "100",
+      "1": "200",
+      "2": "500"
+    }
+  },
+  "gm_zp_specials": {
+    "name": "Specialūs raundai",
+    "options": {
+      "0": "Dažnai",
+      "1": "Kartais",
+      "2": "Retai"
+    }
+  },
+  "zp_nem_enabled": {
+    "name": "Nemesis raundai",
+    "options": {
+      "0": "Įj.",
+      "1": "Išj."
+    }
+  },
+  "zp_surv_enabled": {
+    "name": "Survivor raundai",
+    "options": {
+      "0": "Įj.",
+      "1": "Išj."
+    }
+  },
+  "gm_weapons": {
+    "name": "Ginklai",
+    "options": {
+      "0": "Visi",
+      "1": "Peiliai",
+      "2": "Pistoletai",
+      "3": "Deagle",
+      "4": "AWP",
+      "5": "Scout",
+      "6": "Granatos"
+    }
+  },
+  "sv_gravity": {
+    "name": "Gravitacija",
+    "options": {
+      "0": "Normali",
+      "1": "Maža",
+      "2": "Mažesnė",
+      "3": "Scoutz & Knivez"
+    }
+  },
+  "sv_airaccelerate": {
+    "name": "Valdymas ore",
+    "options": {
+      "0": "Normalus",
+      "1": "Surf / bhop"
+    }
+  },
+  "gm_infammo": {
+    "name": "Neribotos kulkos",
+    "options": {
+      "0": "Išj.",
+      "1": "Įj."
+    }
+  },
+  "gm_hsonly": {
+    "name": "Tik headshotai",
+    "options": {
+      "0": "Išj.",
+      "1": "Įj."
+    }
+  },
+  "zp_lighting": {
+    "name": "Zombių tamsa",
+    "options": {
+      "0": "Visiška tamsa",
+      "1": "Labai tamsu",
+      "2": "Tamsu",
+      "3": "Prieblanda",
+      "4": "Normalus apšvietimas"
+    }
+  },
+  "gm_autobhop": {
+    "name": "Automatinis bhop",
+    "options": {
+      "0": "Išj.",
+      "1": "Įj."
+    }
+  },
+  "gm_tracers": {
+    "name": "Kulkų trasos",
+    "options": {
+      "0": "Išj.",
+      "1": "Trasos",
+      "2": "Lazeriai"
+    }
+  },
+  "gm_dmgnumbers": {
+    "name": "Žalos skaičiai",
+    "options": {
+      "0": "Išj.",
+      "1": "Įj."
+    }
+  },
+  "mp_infinite_grenades": {
+    "name": "Begalinės granatos",
+    "options": {
+      "0": "Išj.",
+      "1": "Įj."
+    }
+  },
+  "gm_impacts": {
+    "name": "Rodyti kulkų pataikymus",
+    "options": {
+      "0": "Išj.",
+      "1": "Įj."
+    }
+  },
+  "gm_nadetrail": {
+    "name": "Granatų pėdsakai",
+    "options": {
+      "0": "Išj.",
+      "1": "Įj."
+    }
+  },
+  "gm_autorespawn": {
+    "name": "Respawninti mane iškart",
+    "options": {
+      "0": "Išj.",
+      "1": "Įj."
+    }
+  },
+  "gm_infmoney": {
+    "name": "Neriboti pinigai",
+    "options": {
+      "0": "Išj.",
+      "1": "Įj."
+    }
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "mapGameDoesnt": "kaart, mida sinu mängus pole",
+  "recordingCsvFilePer": "Salvestis on üks .csv-fail matši kohta, mille kirjutab plugin gm_simrec simulaatori töötamise ajal. Ava see nupuga „Ava salvestis…“.",
+  "recordingCsvFilePerFolder": "Salvestis on üks .csv-fail matši kohta, mille kirjutab plugin gm_simrec simulaatori töötamise ajal. Ava see nupuga „Ava salvestis…“ või pane need kausta <folder>{{folder}}</folder> ja need ilmuvad siia.",
+  "backRecordings": "Tagasi salvestiste juurde",
+  "beta": "Beeta",
+  "camera": "Kaamera",
+  "clickWatch": "{{file}}: klõpsa vaatamiseks",
+  "couldntListRecordings": "Salvestiste loetlemine ebaõnnestus.",
+  "couldntOpen": "Kaardi {{map}} avamine ebaõnnestus",
+  "couldntOpenFile": "Selle faili avamine ebaõnnestus.",
+  "couldntOpenRecording": "Selle salvestise avamine ebaõnnestus",
+  "facing": "{{xyz}} · suund {{degrees}}°",
+  "getMap": "Hangi kaart",
+  "groups": {
+    "create": {
+      "label": "Loo",
+      "blurb": "Ehita oma kaardid, mängurežiimid, olendid ja pluginad."
+    },
+    "mapTools": {
+      "label": "Kaarditööriistad",
+      "blurb": "Tee iga kaart bottidele ja mängijatele valmis: lisa puuduv, õpeta botte, nimeta kohad, tee kaardile radar."
+    },
+    "personalize": {
+      "label": "Isikupärasta",
+      "blurb": "Tee mäng enda omaks: sinu sihik ja klahvid, kes botid on, sinu spray."
+    },
+    "watch": {
+      "label": "Vaata ja uuri",
+      "blurb": "Vaata kaartidel ringi, jälgi bottide matše ja demosid, sirvi tekstuure ja mudeleid."
+    },
+    "share": {
+      "label": "Jaga",
+      "blurb": "Leia, mida teised on Loner-Strike'iga teinud, ja jaga enda tehtut."
+    }
+  },
+  "lonerStrikeCantFind": "Loner-Strike ei leia sinu mängust veel ühtegi kaarti. Lisa mõni lehelt „Hangi juurde“ või „Kaardid“, siis tule tagasi nende sisse vaatama.",
+  "makeOwnMapsModes": "Tee oma kaardid ja režiimid, tee iga kaart bottide jaoks valmis ja tee mäng enda omaks. Kaardiredaktor ja stuudiod on beetas.",
+  "min": "{{round}} min",
+  "minS": "{{floor}} min {{sec}} s",
+  "sec": "{{sec}} s",
+  "botsCount_one": "{{n}} bot",
+  "botsCount_other": "{{n}} botti",
+  "playersCount_one": "{{n}} mängija",
+  "playersCount_other": "{{n}} mängijat",
+  "killsPart_one": " · {{n}} tapp",
+  "killsPart_other": " · {{n}} tappu",
+  "noMapsMatch": "Otsingule „{{query}}“ ei vasta ükski kaart.",
+  "noMapsYet": "Kaarte veel pole",
+  "noRecordingsYet": "Salvestisi veel pole",
+  "notAvailable": "Pole saadaval.",
+  "nothingShow": "Pole midagi näidata",
+  "computer": "Ainult arvutis",
+  "openRecording": "Ava salvestis…",
+  "openMapSimulator": "Ava kaardisimulaator",
+  "opening": "Avamine…",
+  "openingRecording": "Salvestise avamine…",
+  "otherMap": "Muu kaart",
+  "otherRecording": "Muu salvestis",
+  "pickMapLookInside": "Vali kaart, mille sisse vaadata",
+  "readingMap": "Kaardi lugemine…",
+  "readingRecording": "Salvestise lugemine…",
+  "recordingNewestFirstClickOne_one": "{{count}} salvestis, uusimad eespool. Klõpsa ühel, et seda vaadata.",
+  "recordingNewestFirstClickOne_other": "{{count}} salvestist, uusimad eespool. Klõpsa ühel, et seda vaadata.",
+  "registry": {
+    "editor": {
+      "label": "Kaardiredaktor",
+      "blurb": "Ehita oma kaardid brushidest, nagu Hammeris, ühes 3D-vaates."
+    },
+    "studio": {
+      "label": "Režiimistuudio",
+      "blurb": "Tee sõlmedest ja juhtmetest mängurežiim, siis testi seda bottidega ja vaata, kuidas see töötab."
+    },
+    "creatures": {
+      "label": "Olendistuudio",
+      "blurb": "Tee olendid, mida režiimid sulle kaela saadavad: zombid, tulnukad, kahurtornid ja bossid koos nende lainetega."
+    },
+    "plugins": {
+      "label": "Pluginastuudio",
+      "blurb": "Kirjuta AMX Mod X pluginaid soovituste ja dokumentatsiooniga, siis proovi neid ühe klõpsuga oma mängus."
+    },
+    "doctor": {
+      "label": "Kaardiarst",
+      "blurb": "Leia kaardi puuduvad tekstuurid, mudelid, helid, allalaadimisloend või nav-fail ilma kaarti mängimata ja paranda need."
+    },
+    "health": {
+      "label": "Kaardisimulaator",
+      "blurb": "Botid mängivad kaardil mõne minuti matši; aruanne näitab, kus nad võitlevad, kukuvad, kinni jäävad või kuhu nad kunagi ei lähe."
+    },
+    "navfix": {
+      "label": "Nav-parandaja",
+      "blurb": "Paranda, kus botid käia saavad: lisa talad ja servad, mis neil kahe silma vahele jäid, ühenda alasid, märgi alla hüppeid."
+    },
+    "callouts": {
+      "label": "Calloutid",
+      "blurb": "Nimeta kaardil kohti, et botid ütleksid, kus nad on, ja saaksid aru, mida sa mõtled."
+    },
+    "radar": {
+      "label": "Radari looja",
+      "blurb": "Tee kaardi ülevaatekaart: ülaltvaate pilt, mida pealtvaatajad ja HLTV vaatajad näevad, joonistatud kaardist."
+    },
+    "playercfg": {
+      "label": "Sihik ja konfig",
+      "blurb": "Seadista oma sihik, klahvid, hiir ja ühenduse seaded, sihik joonistatakse reaalajas."
+    },
+    "people": {
+      "label": "Bottide isiksused",
+      "blurb": "Otsusta, kes botid on: mis tüüpi inimesed, kuidas nad mängivad ja räägivad ning püsimängijate nimed."
+    },
+    "spray": {
+      "label": "Spray looja",
+      "blurb": "Tee oma mängusisene spray piltidest, sõnadest ja kleepsudest ning vaata seda nii, nagu mäng selle joonistab."
+    },
+    "map": {
+      "label": "Kaardivaatur",
+      "blurb": "Jaluta kaardil ringi: spawnid, uksed, päästikud, bottide nav-fail ja see, mida nad õppisid."
+    },
+    "replay": {
+      "label": "Kordus",
+      "blurb": "Vaata salvestatud bottide matši: kuhu iga bot läks, miks ja kus ta kukkus."
+    },
+    "demos": {
+      "label": "Demod",
+      "blurb": "Sinu salvestatud demod ja sinu serverite HLTV demod: mis neis on, nimeta ümber, kustuta, vaata."
+    },
+    "assets": {
+      "label": "Tekstuurid ja mudelid",
+      "blurb": "Sirvi kõiki oma mängu tekstuure ja mudeleid, lisa enda omi või hangi juurde."
+    },
+    "community": {
+      "label": "Kogukond",
+      "blurb": "Leia Loner-Strike'iga tehtud kaarte, režiime ja muud ning proovi neid ühe klõpsuga; avalda enda omi."
+    }
+  },
+  "replaysComeMapSimulator": "Kordused tulevad kaardisimulaatorist: botid mängivad kaarti ja sina vaatad, kuhu nad läksid.",
+  "searchMaps": "Otsi kaarte",
+  "showMoreLeft": "Näita veel (jäänud {{left}})",
+  "somethingWentWrong": "Midagi läks valesti.",
+  "somethingWentWrongReading": "Selle kaardi lugemisel läks midagi valesti.",
+  "text": "{{players}} · {{mins}}{{thoughts}}",
+  "mapIsntGameMore": "Seda kaarti pole enam sinu mängus.",
+  "mapIsntComputer": "Seda kaarti pole selles arvutis",
+  "n3dViewStopped": "3D-vaade peatus",
+  "fileIsntGame": "Faili {{wads}} pole sinu mängus.",
+  "texturesMissingList_one": "{{count}} tekstuur puudub: {{list}}{{more}}. Selle asemel on lilla-must malelauamuster.",
+  "texturesMissingList_other": "{{count}} tekstuuri puudub: {{list}}{{more}}. Nende asemel on lilla-must malelauamuster.",
+  "testRoomNoNav": "Testiruumil pole nav-faili.",
+  "testRoomNoKnowledge": "Testiruumil pole kaarditeadmisi.",
+  "filesArentGame": "Neid faile pole sinu mängus: {{list}}.",
+  "mapFileNoSurfaces": "Selles kaardifailis pole joonistatavaid pindu. See võib olla pooleli või rikutud.",
+  "mapsEntitiesCouldntRead": "Selle kaardi olemeid ei õnnestunud lugeda, seega spawne ja uksi ei näidata.",
+  "recordingGetMapOpen": "See salvestis on kaardilt: {{map}}. Hangi kaart, siis ava salvestis uuesti.",
+  "tools": "Tööriistad",
+  "toolsWorkComputerRunning": "Tööriistad töötavad arvutis, kus Loner-Strike käib.",
+  "wasdMoveShiftFaster": "WASD liikumiseks · Shift kiiremaks · klõps valimiseks · Esc lahti laskmiseks",
+  "cameraGameUnitsX": "Kus kaamera on, mänguühikutes (x y z), ja kuhu see vaatab",
+  "botThoughts": " · bottide mõtetega",
+  "computersGraphicsStoppedDrawing": "Sinu arvuti graafika lõpetas kaardi joonistamise. See võib juhtuda pärast unerežiimi või draiveri uuendust.",
+  "systemCantShow3d": "Sinu süsteem ei suuda 3D-d näidata",
+  "lonerStrikeCouldntStart": "Loner-Strike ei saanud selles arvutis 3D-joonistamist käivitada. Tavaliselt aitab süsteemi või graafikadraiverite uuendamine.",
+  "dragTurnRightDrag": "Lohista pööramiseks · lohista parema nupuga liigutamiseks · keri suumimiseks · klõpsa valimiseks",
+  "clickViewLookAround": "Klõpsa vaatel, et ringi vaadata",
+  "dragMoveScrollZoom": "Lohista liigutamiseks · keri suumimiseks · klõpsa valimiseks",
+  "unknownMap": "tundmatu kaart",
+  "cameraOrbit": "Tiirle",
+  "cameraFly": "Lenda",
+  "cameraTop": "Ülaltvaade",
+  "atPoint": "punktis {{point}}",
+  "damagedKnowledge": "Selle kaardi kaarditeadmiste faili ei õnnestunud lugeda. See võib olla rikutud; kui kaarti bottidega mängid, ehitatakse see uuesti.",
+  "damagedRecording": "Seda salvestist ei õnnestunud lugeda. See võib olla katkenud või rikutud."
+}

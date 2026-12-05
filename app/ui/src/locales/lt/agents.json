@@ -1,0 +1,62 @@
+{
+  "aiAgents": "DI agentai",
+  "changeFailed": "Nepavyko pakeisti šio nustatymo.",
+  "changes": {
+    "ask": "Leisti DI agentams daryti pakeitimus? Tada jie galės redaguoti žemėlapius ir nav įrankiuose bei paleisti, sustabdyti ir keisti tavo serverius. Prieš bet ką, kas perrašo failą ar sustabdo žmonių žaidimą, čia bus paklausta.",
+    "label": "Leisti DI agentams daryti pakeitimus",
+    "note": "Redaguoti žemėlapius ir nav, paleisti ir sustabdyti serverius. Prieš bet ką, kas perrašo failą ar sustabdo žmonių žaidimą, klausiama.",
+    "title": "Leisti pakeitimus"
+  },
+  "clear": "Išvalyti",
+  "clearing": "Valoma…",
+  "connect": {
+    "note": "Išjungta, kol neįjungsi. Agentai gali tik žiūrėti, kol neleisi ir pakeitimų.",
+    "title": "Leisti DI agentams prisijungti"
+  },
+  "copiedInto": "Nukopijuota. Įklijuok į {{where}}.",
+  "copiedTerminal": "Nukopijuota. Įklijuok terminale.",
+  "copy": "Kopijuoti",
+  "copyFailed": "Nepavyko nukopijuoti. Pažymėk tekstą ir nukopijuok rankiniu būdu.",
+  "didnTWork": "Nepavyko",
+  "done": "Atlikta",
+  "intro": "Leisk programavimo agentams, tokiems kaip Claude Code, naudoti Loner-Strike įrankius (Beta): skaityti žemėlapius, tikrinti juos botams, kurti žemėlapių redaktoriuje, taisyti nav, valdyti tavo serverius. Prisijungti gali tik šio kompiuterio programos, turinčios žetoną.",
+  "limits": {
+    "secrets": "Slaptažodžiai, žetonai ir raktai agentams niekada nerodomi.",
+    "text": "Agentai gali daryti tai, ką gali tu programoje, pagal tų pačių puslapių taisykles. Prieš bet ką, kas ištrina, pašalina, išmeta ar užbanina, sustabdo serverį su žaidėjais, uždaro tavo žaidimą ar ką nors paskelbia viešai ar internete, pirmiausia klausiama čia. Tik tau lieka:",
+    "title": "Ko agentai negali"
+  },
+  "loadFailed": "Nepavyko įkelti šio nustatymo.",
+  "log": {
+    "note": "Nuo Loner-Strike paleidimo, naujausi pirmi.",
+    "title": "Ką darė agentai"
+  },
+  "making": "Kuriama…",
+  "notAllowed": "Neleidžiama",
+  "nothingYet": "Kol kas nieko.",
+  "saving": "Saugomas nustatymas…",
+  "setup": {
+    "agent": "Tavo agentas",
+    "http": "Agentams, kurie negali paleisti programų, arba jei nori HTTP. Adresas ir žetonas yra sąrankoje: žemiau išlaikyk tą patį žetoną po paleidimų iš naujo arba nukopijuok jį vėl po kiekvieno paleidimo.",
+    "movingPort": "Pereinama į naują prievadą…",
+    "note": "Nustatyk vieną kartą. Įprasta sąranka paleidžia Loner-Strike tiltą, kuris pats randa programą, todėl veikia ir po paleidimų iš naujo.",
+    "port": "Prievadas DI agentams",
+    "portRange": "Pasirink prievadą nuo 1024 iki 65535.",
+    "title": "Prijungti agentą",
+    "httpInstead": "Vietoj to jungtis per HTTP su žetonu"
+  },
+  "token": {
+    "keep": "Išlaikyti tą patį žetoną po paleidimų iš naujo",
+    "keepNote": "HTTP sąrankoms. Išjungta: kiekvieną kartą paleidus Loner-Strike – naujas žetonas, todėl senas pats nustoja veikti.",
+    "made": "Sukurtas naujas žetonas.",
+    "makingLong": "Kuriamas naujas žetonas…",
+    "new": "Naujas žetonas",
+    "newAsk": "Sukurti naują žetoną? HTTP sąrankos su senuoju nustos veikti, kol vėl nukopijuosi sąranką. Stdio tiltas naująjį pasiima pats.",
+    "portLabel": "Prievadas",
+    "tokenLabel": "Žetonas:",
+    "hide": "Slėpti",
+    "show": "Rodyti"
+  },
+  "turningOff": "Išjungiami DI agentai…",
+  "turningOn": "Įjungiami DI agentai…",
+  "unreachable": "Nepavyko pasiekti programos."
+}

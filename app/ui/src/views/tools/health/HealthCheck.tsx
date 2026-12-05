@@ -374,7 +374,7 @@ function SpotList({ title, spots, map, what, recording }: { title: string; spots
   );
 }
 
-const KNOWLEDGE = (): Record<string, string> => ({ loaded: "Loaded", rebuilt: tx("didntFit"), none: tx("notLoaded") });
+const KNOWLEDGE = (): Record<string, string> => ({ loaded: tx("loaded"), rebuilt: tx("didntFit"), none: tx("notLoaded") });
 const pct = (v: number | null | undefined) => (v == null ? "—" : fmtNumber(v / 100, { style: "percent", minimumFractionDigits: v < 10 ? 1 : 0, maximumFractionDigits: v < 10 ? 1 : 0 }));
 
 function ReportView({ id, onBack }: { id: string; onBack: () => void }) {

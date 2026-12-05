@@ -1,0 +1,196 @@
+{
+  "method": {
+    "lan": {
+      "name": "Tato síť",
+      "blurb": "Kamarádi ve stejné místnosti nebo na stejné Wi-Fi",
+      "tag": "LAN party"
+    },
+    "direct": {
+      "name": "Napřímo",
+      "blurb": "Router otevře port sám. Nejlepší ping, nic se neinstaluje",
+      "tag": "UPnP"
+    },
+    "playit": {
+      "blurb": "Bezplatný relay. Kamarádi nic neinstalují"
+    },
+    "tailscale": {
+      "blurb": "Soukromá síť, do které se všichni přidají"
+    },
+    "zerotier": {
+      "blurb": "Virtuální LAN, do které se všichni přidají"
+    },
+    "radmin": {
+      "blurb": "Virtuální LAN pro hráče",
+      "tag": "Jen Windows"
+    },
+    "hamachi": {
+      "blurb": "Starší virtuální LAN. Zdarma až pro 5 lidí"
+    }
+  },
+  "busy": {
+    "connect": "Připojování k playit.gg…",
+    "disconnect": "Odpojování od playit.gg…",
+    "cancel": "Rušení…",
+    "start": "Spouštění sdílení…",
+    "stop": "Zastavování sdílení…",
+    "server": "Ukládání tvého serveru…",
+    "method": "Přepínání způsobu připojení kamarádů…",
+    "other": "Pracuji…"
+  },
+  "vlanInfo": {
+    "zerotier": "ZeroTier propojí vaše počítače přes internet do jedné soukromé sítě, takže se tvoje hra kamarádům ukáže na kartě LAN, jako byste byli ve stejné místnosti. Každý si ho nainstaluje a přidá se do tvé sítě.",
+    "radmin": "Radmin VPN je bezplatná virtuální LAN pro Windows, oblíbená u starých her. Každý si ho nainstaluje a přidá se do tvé sítě, pak se jim tvoje hra ukáže na kartě LAN.",
+    "hamachi": "Hamachi je starší virtuální LAN, kterou spousta lidí pořád používá na hry. Každý se přidá do tvé sítě podle jejího ID a hesla; bezplatné sítě pojmou 5 lidí."
+  },
+  "invite": {
+    "join": "Pojď do mé hry ({{game}}).",
+    "joinNamed": "Pojď do mé hry „{{name}}“ ({{game}}).",
+    "lanTab": "Ve hře otevři Find Servers, pak LAN, a připoj se. Nebo otevři konzoli (~) a napiš:",
+    "browser": "Vlož tohle do adresního řádku prohlížeče a Steam otevře hru a připojí se:",
+    "console": "Nebo ve hře otevři konzoli (~) a napiš:",
+    "password": "Heslo: {{pw}}",
+    "firstTime": "Při prvním připojení se stáhnou moje mapy, což může minutu trvat."
+  },
+  "copied": "Zkopírováno",
+  "copyFailed": "Nepodařilo se zkopírovat. Označ text a zkopíruj ho ručně.",
+  "noAddress": "Síťovou adresu tohoto počítače se nepodařilo zjistit.",
+  "which": {
+    "title": "Tvoje hra, nebo dedikovaný server",
+    "yours": "Kamarádi se připojí do hry, kterou hraješ: tvoje hra je server. Když ji ukončíš, změníš hru nebo ti hra spadne, všichni vypadnou.",
+    "dedicated": "Pro větší partu nebo celý večer spusť dedikovaný server: běží sám, na tomto počítači nebo na pronajatém stroji, a ty hraješ jako všichni ostatní.",
+    "make": "Vytvořit dedikovaný server",
+    "which": "Co mám použít?"
+  },
+  "changeFailed": "Sdílení se nepodařilo změnit. Zkus to znovu.",
+  "unreachable": "Nepodařilo se spojit s aplikací.",
+  "opening": "Žádost routeru o otevření portu…",
+  "closing": "Zavírání portu na routeru…",
+  "titleServer": "Kdo se může připojit",
+  "title": "Hrát s přáteli",
+  "notInVersion": "Sdílení v této verzi aplikace ještě není.",
+  "loadFailed": "Způsob připojení kamarádů se nepodařilo načíst.",
+  "vlan": {
+    "intro": "Nejdřív si spusť {{app}} a přidej se do mé sítě ({{site}}).",
+    "install": "Nainstalovat {{app}}",
+    "running": "Běží.",
+    "download": "<link>Stáhni {{app}}</link> (zdarma) na tento počítač i ke každému kamarádovi.",
+    "make": "Vytvoř síť a sdílej ji",
+    "start": "Spusť svou hru",
+    "seeLan": "Ve stejné síti {{app}} kamarádi uvidí tvůj server na kartě <b>LAN</b> v okně <b>Find Servers</b>, nebo použijí adresu níže.",
+    "zerotierHint": "Vytvoř bezplatnou síť na my.zerotier.com, přidej se do ní z aplikace ZeroTier podle jejího Network ID a pošli to ID kamarádům. Až se připojí, schval je v seznamu členů sítě.",
+    "radminMac": "Radmin VPN běží jen ve Windows, takže z Macu fungovat nebude.",
+    "radminHint": "V Radmin VPN vyber v menu Síť položku Vytvořit síť, dej jí název a heslo a obojí pošli kamarádům, ať se můžou přidat.",
+    "hamachiFree": "Bezplatný tarif povoluje 5 lidí na síť.",
+    "hamachiHint": "V Hamachi vytvoř novou síť s ID a heslem a obojí pošli kamarádům, ať se do ní můžou přidat."
+  },
+  "lan": {
+    "same": "Dostaň všechny do stejné sítě",
+    "sameNote": "Stejná Wi-Fi, nebo zapojení do stejného routeru.",
+    "startServer": "Spusť server",
+    "startGame": "Spusť svou hru",
+    "mac": "Při prvním připojení kamaráda se tvůj Mac možná zeptá, jestli povolit příchozí spojení pro hru (CrossOver): klikni na Povolit.",
+    "windows": "Poprvé se Windows možná zeptají, jestli pustit hru přes firewall: povol to v soukromých sítích. Pokud ji kamarádi pořád nevidí, Windows si možná myslí, že je tahle Wi-Fi veřejná: v „Nastavení > Síť a internet“ otevři svou Wi-Fi a vyber „Soukromá síť“.",
+    "join": "Kamarádi se připojí z karty LAN",
+    "joinNote": "V Counter-Strike otevři <b>Find Servers</b> a kartu <b>LAN</b> a tvůj server tam bude.",
+    "joinNoteNamed": "V Counter-Strike otevři <b>Find Servers</b> a kartu <b>LAN</b> a tvůj server tam bude jako „{{name}}“."
+  },
+  "direct": {
+    "open": "Otevři port na routeru",
+    "openInfo": "Kamarádi se připojí přímo k tvému počítači, takže ping je co nejnižší. Potřebuje zapnuté UPnP na routeru a nefunguje, když poskytovatel internetu sdílí jednu adresu mezi zákazníky.",
+    "note": "Loner-Strike požádá router, ať posílá herní provoz na tento počítač (UPnP), a zase to zavře, až skončíš nebo aplikaci ukončíš.",
+    "elsewhereServer": "Napřímo je teď otevřené pro port {{port}}. Spuštěním tady se přesune na tento server.",
+    "elsewhereGame": "Napřímo je teď otevřené pro port {{port}}. Spuštěním tady se přesune na tuto hru.",
+    "stop": "Zastavit",
+    "stopping": "Zastavování…",
+    "start": "Spustit",
+    "asking": "Dotazování routeru…",
+    "shared": "Tvoje připojení k internetu sdílí adresu s dalšími zákazníky (běžné u mobilních a některých optických poskytovatelů), takže se k tobě kamarádi napřímo nedostanou. Použij místo toho playit.gg.",
+    "send": "Pošli kamarádům svoji adresu",
+    "sendNoteWho": "Je to internetová adresa tvé domácnosti, tak ji sdílej jen s kamarády. Heslo k serveru nastavíš v sekci „Kdo se může připojit“.",
+    "sendNoteServer": "Je to internetová adresa tvé domácnosti, tak ji sdílej jen s kamarády. Heslo k serveru nastavíš v sekci „Tvůj server“."
+  },
+  "playit": {
+    "account": "Vytvoř si bezplatný účet playit.gg",
+    "accountInfo": "playit.gg posílá herní provoz přes svoje servery, takže nemusíš sahat na router a kamarádi nic neinstalují. Ping je o něco vyšší než u Napřímo, podle toho, jak daleko je relay.",
+    "done": "Hotovo.",
+    "signUp": "<link>Zaregistruj se na playit.gg</link> a potvrď e-mail, který ti pošlou. Bezplatný tarif stačí.",
+    "connect": "Připoj tento počítač ke svému účtu",
+    "disconnect": "Odpojit",
+    "disconnecting": "Odpojování…",
+    "disconnectAsk": "Odpojit od playit.gg? Budeš to muset znovu schválit.",
+    "retry": "Zkusit znovu",
+    "connecting": "Připojování…",
+    "approve": "Otevři playit.gg a schval tento počítač",
+    "comeBack": ", pak se vrať.",
+    "waitingApprove": "Čekání na tvoje schválení…",
+    "waitingPage": "Čekání na otevření stránky…",
+    "cancel": "Zrušit",
+    "canceling": "Rušení…",
+    "connectBtn": "Připojit k playit.gg",
+    "share": "Sdílej hru",
+    "onlyOpen": "Sdílení běží, jen dokud je Loner-Strike otevřený.",
+    "onceConnected": "K dispozici, až bude tento počítač připojený.",
+    "elsewhereServer": "playit.gg teď sdílí tvoji hru nebo jiný server. Spuštěním tady se sdílení přesune.",
+    "elsewhereGame": "playit.gg teď sdílí server. Spuštěním tady se sdílení přesune.",
+    "stopSharing": "Zastavit sdílení",
+    "stopping": "Zastavování…",
+    "startSharing": "Spustit sdílení",
+    "starting": "Spouštění…"
+  },
+  "tailscale": {
+    "intro": "Nejdřív si spusť Tailscale a přihlas se do sítě, kterou s tebou sdílím (tailscale.com/download).",
+    "install": "Nainstaluj Tailscale na tento počítač",
+    "installInfo": "Tailscale je soukromá síť pro tvoje zařízení a kamarády, které pozveš. K tvé hře se dostanou jen lidé v ní; každý kamarád si Tailscale taky nainstaluje.",
+    "installed": "Nainstalováno.",
+    "download": "Stáhni Tailscale (zdarma) a přihlas se.",
+    "turnOn": "Zapni ho",
+    "connectedAs": "Připojeno jako {{name}}.",
+    "openApp": "Otevři aplikaci Tailscale a připoj se.",
+    "openAppMac": "Otevři aplikaci Tailscale z řádku nabídek a připoj se.",
+    "openAppWindows": "Otevři aplikaci Tailscale z oznamovací oblasti a připoj se.",
+    "after": "Po instalaci.",
+    "letIn": "Pusť kamaráda dovnitř",
+    "letInNote": "Kamarád si taky nainstaluje Tailscale. Pak mu nasdílej tento počítač, nebo ho pozvi do své sítě, v <link>administrační konzoli Tailscale</link>."
+  },
+  "server": {
+    "pwRule": "Hesla můžou obsahovat písmena, číslice, - a _.",
+    "savedFor": "Uloženo pro {{name}}",
+    "savedServer": "Uloženo. Použije se při spuštění serveru.",
+    "savedApplied": "Uloženo a použito ve hře",
+    "savedGame": "Uloženo. Použije se, až spustíš hru.",
+    "title": "Tvůj server",
+    "name": "Název serveru",
+    "nameInfo": "Zobrazí se v prohlížeči serverů a v tabulce skóre.",
+    "namePlaceholder": "Třeba Páteční fragování",
+    "pw": "Heslo k serveru",
+    "pwInfo": "Potřebuje ho každý, kdo se připojuje, ať už jakkoli. Pozvánka ho obsahuje.",
+    "pwPlaceholder": "Bez hesla",
+    "makeOne": "Vygenerovat",
+    "pwNote": "Písmena, číslice, - a _. Nech prázdné, aby se dostal dovnitř každý, kdo má adresu.",
+    "save": "Uložit",
+    "saving": "Ukládání…"
+  },
+  "vps": {
+    "note": "{{name}} běží na {{host}}, takže se kamarádi připojují přímo k němu. Potřebují Counter-Strike na Steamu.",
+    "canJoin": "Kamarádi se teď můžou připojit",
+    "startServer": "Spusť server a kamarádi se můžou připojit",
+    "copyAddress": "Kopírovat adresu",
+    "firewall": "Pokud se kamarádi nemůžou připojit, zkontroluj, že je UDP port {{port}} otevřený ve firewallu poskytovatele (security list, security group nebo firewall group). Instalace ho otevřela na samotném stroji, ale ne u poskytovatele."
+  },
+  "sendThis": "Pošli tohle kamarádům",
+  "copyMessage": "Kopírovat zprávu",
+  "note": "Potřebují Counter-Strike na Steamu. Vyber, jak se připojí.",
+  "noteServer": "Kamarádi se připojí na server {{name}}. Potřebují Counter-Strike na Steamu. Vyber, jak se připojí.",
+  "lanOnly": "Tenhle server pouští jen lidi z tvé sítě. Pro použití tohohle vyber v sekci „Kdo se může připojit“ volbu „Kdokoli s adresou“ nebo „Na seznamu Steamu“ a ulož.",
+  "how": "Jak se kamarádi připojí",
+  "cantGetIn": "Kamarádi se nedostanou dovnitř? <link>Co zkontrolovat</link>.",
+  "startGame": "Spusť hru a kamarádi se můžou připojit",
+  "fullServer": "Server je plný, takže pro kamarády není místo. Přidej sloty pro hráče na jeho kartě <tab>Přehled</tab>.",
+  "fullGame": "Tvoje hra je plná, takže pro kamarády není místo.",
+  "fullBots": "Server je plný botů, takže pro kamarády není místo.",
+  "makeRoom": "Uvolnit místo",
+  "makingRoom": "Uvolňování místa…",
+  "kicking": "Vyhazování botů kvůli místu…",
+  "inGame": "Ve tvé hře: {{names}}",
+  "inviteHere": "Tvoje pozvánka se tu ukáže, až se kamarádi budou moct připojit."
+}

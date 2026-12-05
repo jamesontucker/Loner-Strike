@@ -1,0 +1,19 @@
+{
+  "anglesWatched": "Jälgitavad nurgad",
+  "sees": "Näeb",
+  "corners": "Nurgad",
+  "areas_one": "{{count}} ala",
+  "areas_other": "{{count}} ala",
+  "hp": "{{name}} · {{hp}} HP",
+  "likeGameLightColors": "Nagu mängus: valgus, värvid, taevas, vesi ja läbipaistvad osad nii, nagu Counter-Strike need joonistab, sinu mängu enda heleduse ja gamma seadetega. Hele: sama, aga heledam, et pimedatesse nurkadesse vaadata.",
+  "look": "Välimus",
+  "openAround": "Avatud ümbrus",
+  "reading": "Kaardi {{map}} lugemine…",
+  "preparedNewerLonerStrike": "Selle valmistas ette uuem Loner-Strike. Vaatamiseks uuenda rakendust.",
+  "unitsAverage": "Keskmiselt {{round}} ühikut",
+  "damagedMap": "Selle kaardi 3D-andmeid ei õnnestunud lugeda. Kaardifail võib olla rikutud.",
+  "navArea": "Nav-ala {{id}}",
+  "navAreaPlace": "Nav-ala {{id}} · {{place}}",
+  "lookGame": "Nagu mängus",
+  "lookBright": "Hele"
+}

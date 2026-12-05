@@ -1,0 +1,39 @@
+{
+  "botNote": {
+    "great": "Botlar buni yaxshi o‘ynaydi",
+    "ok": "Botlar o‘rtacha",
+    "weak": "Do‘st bilan yaxshiroq",
+    "none": "Yakka, botsiz"
+  },
+  "botRatingInfo": "Botlar har bir rejimni qanchalik yaxshi o‘ynaydi. Ba’zi rejimlar odamlar uchun yasalgan, shuning uchun u yerda botlar kuchsiz yoki umuman yo‘q.",
+  "botStyle": {
+    "0": "Asl",
+    "4": "Yangi o‘yinchilar lobbisi",
+    "1": "Pablik server",
+    "8": "Aralash lobbi",
+    "9": "LAN pati",
+    "2": "Matchmaking",
+    "10": "Faxriylar",
+    "3": "Veteranlar",
+    "5": "To‘liq fokusda",
+    "7": "Xudolar",
+    "6": "Chiterlar"
+  },
+  "botStyleNote": {
+    "0": "O‘yinning o‘zgartirilmagan standart botlari: robotdek va oldindan bilinadigan",
+    "4": "Yangi o‘yinchilar: sekin reaksiya qiladi, ko‘p sprey qilib, ko‘p xato otadi",
+    "1": "Oddiy pablik server: bir nechta kuchli o‘yinchi, ko‘pchiligi o‘rtacha, ba’zilari yomon",
+    "8": "Hamma har xil, yangidan juda kuchligacha. Doimiy o‘yinchi o‘z darajasini saqlaydi",
+    "9": "LAN’dagi do‘stlar: har xil daraja, ko‘p hazil-mutoyiba va birga o‘ynaydi",
+    "2": "Jamoa bo‘lib ishlaydigan puxta o‘yinchilar",
+    "3": "Tajribali: tez, aniq, qisqa seriyalar",
+    "10": "Yaxshi nishon, sekin va puxta. Ko‘p kemp qiladi va kam gapiradi",
+    "5": "Juda kuchli va diqqatli. Janglar orasida bhop qiladi",
+    "6": "Chit server: hamma chit ishlatadi (wallhack, aimbot, spinbot, triggerbot), har kim o‘zicha",
+    "7": "Hammasi maksimumda. Yoningizdagi deyarli har bir o‘q headshot"
+  },
+  "botsNote": {
+    "waiting": "Kimdir kirsa, botlar ham kiradi",
+    "playing": "{{target}} tadan {{bots}} tasi o‘ynayapti"
+  }
+}

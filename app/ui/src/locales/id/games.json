@@ -1,0 +1,39 @@
+{
+  "botNote": {
+    "great": "Bot main bagus di sini",
+    "ok": "Bot biasa saja",
+    "weak": "Paling seru bareng teman",
+    "none": "Solo, tanpa bot"
+  },
+  "botRatingInfo": "Seberapa bagus bot memainkan tiap mode. Sebagian mode dibuat untuk manusia, jadi bot lemah atau tidak ada di sana.",
+  "botStyle": {
+    "0": "Original",
+    "4": "Lobi pemula",
+    "1": "Server publik",
+    "8": "Lobi campuran",
+    "9": "Warnet",
+    "2": "Matchmaking",
+    "10": "Pemain lawas",
+    "3": "Veteran",
+    "5": "Fokus penuh",
+    "7": "Dewa",
+    "6": "Hacker"
+  },
+  "botStyleNote": {
+    "0": "Bot bawaan game, tanpa perubahan: kaku dan gampang ditebak",
+    "4": "Pemain baru: lambat bereaksi, asal spray dan banyak meleset",
+    "1": "Server publik biasa: beberapa pemain jago, kebanyakan rata-rata, sebagian payah",
+    "8": "Semua beda, dari pemula sampai sangat jago. Pemain tetap mempertahankan levelnya",
+    "9": "Teman-teman di warnet: semua level, banyak ledekan, dan main bareng",
+    "2": "Pemain solid yang kerja sama sebagai tim",
+    "3": "Berpengalaman: cepat, akurat, burst pendek",
+    "10": "Aim bagus, pelan dan metodis. Banyak camping dan jarang ngomong",
+    "5": "Sangat jago dan fokus. Bhop di antara pertarungan",
+    "6": "Server cheater: semua pakai cheat (wallhack, aimbot, spinbot, triggerbot), masing-masing dengan gayanya",
+    "7": "Semuanya maksimal. Hampir tiap peluru di dekatmu headshot"
+  },
+  "botsNote": {
+    "waiting": "Bot masuk saat ada orang yang masuk",
+    "playing": "{{bots}} dari {{target}} sedang main"
+  }
+}

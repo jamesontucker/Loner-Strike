@@ -1,0 +1,183 @@
+{
+  "sections": "Osiot",
+  "section": {
+    "play": "Pelaa",
+    "bots": "Botit",
+    "match": "Säännöt",
+    "fun": "Efektit",
+    "addons": "Lisäosat",
+    "extras": "Kierto ja lisät",
+    "players": "Pelaajat",
+    "community": "Moderointi",
+    "stats": "Tilastot",
+    "admins": "Adminit",
+    "welcome": "Tervetulosivu",
+    "friends": "Pelaa kavereiden kanssa",
+    "browser": "Etsi palvelimia",
+    "maps": "Kartat",
+    "mods": "Modit",
+    "skins": "Skinit ja mallit",
+    "sounds": "Äänet",
+    "more": "Hae lisää",
+    "servers": "Palvelimet",
+    "tools": "Työkalut",
+    "settings": "Asetukset"
+  },
+  "group": {
+    "game": "Peli",
+    "people": "Ihmiset",
+    "online": "Verkossa",
+    "library": "Oma kirjasto",
+    "hosting": "Isännöinti",
+    "tools": "Työkalut",
+    "app": "Sovellus"
+  },
+  "beta": "Beta",
+  "funTitle": "Hauskanpito ja efektit",
+  "needsHostedGame": "Vaatii isännöimäsi pelin",
+  "needsGame": "Vaatii pelin",
+  "yourGame": "Oma peli",
+  "gameSwitch": {
+    "back": "Takaisin omaan peliin",
+    "backThenSwitch": "Takaisin omaan peliin ja vaihda sitten peliin {{game}}"
+  },
+  "mine": {
+    "head": "Oma peli",
+    "title": "Nämä sivut koskevat omaa peliäsi, eivät palvelinta {{server}}",
+    "titleGame": "Nämä sivut koskevat omaa peliäsi ({{game}}), eivät palvelinta {{server}}",
+    "theServer": "palvelin"
+  },
+  "switchGame": {
+    "unsaved": "Vaihdetaanko peliä tallentamatta muutoksia?",
+    "ok": "Vaihda",
+    "whileOpen": "Vaihdetaanko peliin {{game}}? Avoinna oleva peli jatkuu, mutta sovellus näyttää pelin {{game}}, kunnes vaihdat takaisin.",
+    "busy": "Vaihdetaan peliin {{game}}…"
+  },
+  "leave": {
+    "unsaved": "Poistutaanko tallentamatta muutoksia?",
+    "ok": "Poistu"
+  },
+  "update": {
+    "checkFailed": "Päivitysten tarkistus epäonnistui.",
+    "outInstall": "Loner-Strike {{version}} on julkaistu. Asenna se asetuksista.",
+    "latest": "Käytössäsi on uusin versio.",
+    "checking": "Tarkistetaan päivityksiä…",
+    "didntInstall": "Päivitys ei asentunut.",
+    "installedRestarting": "Asennettu. Käynnistetään uudelleen…",
+    "installingVersion": "Asennetaan Loner-Strike {{version}}…",
+    "out": "Loner-Strike {{version}} on julkaistu",
+    "details": "Lisätiedot",
+    "install": "Asenna",
+    "restarting": "Käynnistetään uudelleen…",
+    "installing": "Asennetaan…",
+    "hide": "Piilota seuraavaan päivitykseen asti"
+  },
+  "attention": {
+    "servers": "Katsottavaa: {{n}}. Palvelimia, joilla on päivitys odottamassa, jotka eivät vastaa, jotka kaatuivat, joiden käyttöönotto on kesken tai jotka odottavat uudelleenkäynnistystä",
+    "mods": "Päivitettävää: {{n}}. Loner-Striken osia, joille on päivitys odottamassa",
+    "community": "Luettavaa: {{n}}. Pelaajailmoituksia, joita kukaan ei ole vielä katsonut",
+    "settings": "Loner-Strike-päivityksiä: {{n}}"
+  },
+  "splash": {
+    "signedOut": "Ei kirjautuneena",
+    "notAnswering": "Loner-Strike ei vastaa",
+    "serverDidntStart": "Sovelluksen oma palvelin ei käynnistynyt. Käynnistä Loner-Strike uudelleen.",
+    "cantReachComputer": "Tietokoneeseesi ei saada yhteyttä. Tarkista, että se on päällä ja samassa Wi-Fi-verkossa kuin tämä puhelin.",
+    "loading": "Ladataan…",
+    "cantReach": "Loner-Strikeen ei saada yhteyttä"
+  },
+  "phoneSetup": {
+    "title": "Viimeistele käyttöönotto tietokoneella",
+    "text": "Loner-Strikea ei ole vielä otettu käyttöön. Avaa se tietokoneella, jolla peli on, ota se käyttöön siellä, niin tämä sivu täyttyy.",
+    "checkAgain": "Tarkista uudelleen",
+    "useAnyway": "Käytä silti"
+  },
+  "foot": {
+    "website": "Verkkosivu",
+    "docs": "Ohjeet",
+    "madeBy": "Tekijä: <link>nanoshrine</link>"
+  },
+  "more": {
+    "tab": "Lisää",
+    "toLookAt": "Katsottavaa: {{n}}",
+    "sheet": "Lisää osioita",
+    "mine": "Nämä avaavat oman pelisi, eivät palvelinta {{server}}."
+  },
+  "serverState": {
+    "unreachable": "ei yhteyttä",
+    "running": "käynnissä",
+    "settingUp": "otetaan käyttöön",
+    "failed": "kesken",
+    "crashed": "kaatui",
+    "stopped": "pysäytetty"
+  },
+  "servers": {
+    "all": "Kaikki palvelimet",
+    "allCount": "Kaikki palvelimet ({{n}})",
+    "shared": "Jaetut",
+    "sharedWithYou": "jaettu kanssasi",
+    "admin": "Admin",
+    "moderator": "Moderaattori",
+    "new": "Uusi palvelin"
+  },
+  "tools": {
+    "overview": "Yleiskatsaus",
+    "updatesReady_one": "{{count}} päivitys valmiina",
+    "updatesReady_other": "{{count}} päivitystä valmiina",
+    "communityUpdatesReady_one": "{{count}} yhteisöpäivitys valmiina",
+    "communityUpdatesReady_other": "{{count}} yhteisöpäivitystä valmiina"
+  },
+  "working": {
+    "more": "(+{{n}} muuta)"
+  },
+  "strip": {
+    "cantReach": "Ei yhteyttä",
+    "notHosting": "Ei isännöi",
+    "notRunning": "Ei käynnissä",
+    "players_one": "{{n}}/{{max}} pelaaja",
+    "players_other": "{{n}}/{{max}} pelaajaa",
+    "bots_one": "({{count}} botti)",
+    "bots_other": "({{count}} bottia)",
+    "left": "{{time}} jäljellä",
+    "next": "seuraava: {{map}}",
+    "paused": "Tauolla",
+    "recording": "Tallentaa",
+    "scoreRounds": "Voitetut kierrokset: T {{t}}, CT {{ct}}",
+    "scoreKills": "Tapot: T {{t}}, CT {{ct}}",
+    "scoreKillsByTeam": "Tapot joukkueittain: T {{t}}, CT {{ct}}",
+    "rounds": "kierrokset",
+    "kills": "tapot",
+    "updating": "Päivitetään…",
+    "healthTab": "Palvelimen Kunto-välilehti",
+    "updateWaiting": "Päivitys odottaa",
+    "reconnecting": "Yhdistetään uudelleen…",
+    "live": "Live"
+  },
+  "uptime": {
+    "justStarted": "juuri käynnistetty",
+    "min": "käynnissä {{m}} min",
+    "hours": "käynnissä {{h}} h {{m}} min",
+    "days": "käynnissä {{d}} pv {{h}} h"
+  },
+  "where": {
+    "server": "Palvelin: <b>{{name}}</b>",
+    "sharedAdmin": "jaettu kanssasi adminina",
+    "sharedModerator": "jaettu kanssasi moderaattorina",
+    "back": "Takaisin omaan peliin",
+    "yourGame": "Oma peli"
+  },
+  "waiting": {
+    "gameOpenComputer": "Tämä toimii isännöimässäsi pelissä. {{game}} on auki, mutta se ei isännöi peliä: aloita peli sen ”New Game”-valikosta tai valitse peli Pelaa-sivulla, niin Loner-Strike käynnistää sen uudelleen.",
+    "gameOpenPhone": "Tämä toimii isännöimässäsi pelissä. {{game}} on auki, mutta se ei isännöi peliä: aloita peli sen ”New Game”-valikosta tai sulje se tietokoneella ja aloita peli Pelaa-sivulta.",
+    "start": "Tämä toimii isännöimässäsi pelissä. Aloita peli Pelaa-sivulta, niin tämä sivu täyttyy.",
+    "goToPlay": "Siirry Pelaa-sivulle",
+    "startGame": "Aloita peli",
+    "notSetUp": "Loner-Strikea ei ole vielä otettu käyttöön tässä pelissä, joten ohjattavaa ei ole.",
+    "setUp": "Ota käyttöön"
+  },
+  "homeHint": {
+    "ios": "Lisää Loner-Strike kotivalikkoon: napauta <b>Jaa</b> ja sitten <b>Lisää Koti-valikkoon</b>. Se aukeaa kuin sovellus.",
+    "android": "Lisää Loner-Strike aloitusnäytölle: napauta <b>⋮</b> ja sitten <b>Lisää aloitusnäytölle</b>.",
+    "gotIt": "Selvä"
+  }
+}

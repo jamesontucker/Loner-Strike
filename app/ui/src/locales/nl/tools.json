@@ -1,0 +1,171 @@
+{
+  "mapGameDoesnt": "een map die je spel niet heeft",
+  "recordingCsvFilePer": "Een opname is één .csv-bestand per match, geschreven door de plugin gm_simrec terwijl de simulator draait. Open er een met de knop “Opname openen…”.",
+  "recordingCsvFilePerFolder": "Een opname is één .csv-bestand per match, geschreven door de plugin gm_simrec terwijl de simulator draait. Open er een met de knop “Opname openen…”, of zet ze in <folder>{{folder}}</folder> en ze verschijnen hier.",
+  "backRecordings": "Terug naar opnames",
+  "beta": "Bèta",
+  "camera": "Camera",
+  "clickWatch": "{{file}}: klik om te bekijken",
+  "couldntListRecordings": "Kon de opnames niet ophalen.",
+  "couldntOpen": "Kon {{map}} niet openen",
+  "couldntOpenFile": "Kon dat bestand niet openen.",
+  "couldntOpenRecording": "Kon deze opname niet openen",
+  "facing": "{{xyz}} · richting {{degrees}}°",
+  "getMap": "Map ophalen",
+  "groups": {
+    "create": {
+      "label": "Maken",
+      "blurb": "Bouw je eigen maps, spelmodi, wezens en plugins."
+    },
+    "mapTools": {
+      "label": "Maptools",
+      "blurb": "Maak elke map klaar voor bots en spelers: vul aan wat ontbreekt, leer de bots de map, geef plekken een naam, maak de radar."
+    },
+    "personalize": {
+      "label": "Personaliseren",
+      "blurb": "Maak het spel van jou: je crosshair en toetsen, wie de bots zijn, je spray."
+    },
+    "watch": {
+      "label": "Bekijken & inspecteren",
+      "blurb": "Kijk rond in maps, bekijk botmatches en demo's, blader door textures en models."
+    },
+    "share": {
+      "label": "Delen",
+      "blurb": "Vind wat anderen met Loner-Strike maakten en deel je eigen werk."
+    }
+  },
+  "lonerStrikeCantFind": "Loner-Strike vindt nog geen maps in je spel. Voeg er een paar toe via “Meer halen” of de pagina “Maps” en kom dan terug om erin te kijken.",
+  "makeOwnMapsModes": "Maak je eigen maps en modi, maak elke map klaar voor bots en maak het spel van jou. De mapeditor en de studio's zijn in bèta.",
+  "min": "{{round}} min",
+  "minS": "{{floor}} min {{sec}} s",
+  "sec": "{{sec}} s",
+  "botsCount_one": "{{n}} bot",
+  "botsCount_other": "{{n}} bots",
+  "playersCount_one": "{{n}} speler",
+  "playersCount_other": "{{n}} spelers",
+  "killsPart_one": " · {{n}} kill",
+  "killsPart_other": " · {{n}} kills",
+  "noMapsMatch": "Geen maps gevonden voor “{{query}}”.",
+  "noMapsYet": "Nog geen maps",
+  "noRecordingsYet": "Nog geen opnames",
+  "notAvailable": "Niet beschikbaar.",
+  "nothingShow": "Niets te tonen",
+  "computer": "Alleen op de computer",
+  "openRecording": "Opname openen…",
+  "openMapSimulator": "Mapsimulator openen",
+  "opening": "Bezig met openen…",
+  "openingRecording": "Opname wordt geopend…",
+  "otherMap": "Andere map",
+  "otherRecording": "Andere opname",
+  "pickMapLookInside": "Kies een map om in te kijken",
+  "readingMap": "Bezig met lezen van de map…",
+  "readingRecording": "Bezig met lezen van de opname…",
+  "recordingNewestFirstClickOne_one": "{{count}} opname, nieuwste eerst. Klik erop om te kijken.",
+  "recordingNewestFirstClickOne_other": "{{count}} opnames, nieuwste eerst. Klik op een opname om te kijken.",
+  "registry": {
+    "editor": {
+      "label": "Mapeditor",
+      "blurb": "Bouw je eigen maps met brushes, zoals in Hammer, in één 3D-weergave."
+    },
+    "studio": {
+      "label": "Spelmodusstudio",
+      "blurb": "Maak een spelmodus van nodes en verbindingen, playtest hem met bots en zie hem draaien."
+    },
+    "creatures": {
+      "label": "Wezenstudio",
+      "blurb": "Maak de wezens die modi op je afsturen: zombies, aliens, turrets en bosses, met hun golven."
+    },
+    "plugins": {
+      "label": "Pluginstudio",
+      "blurb": "Schrijf AMX Mod X-plugins met suggesties en documentatie en probeer ze met één klik in je spel."
+    },
+    "doctor": {
+      "label": "Mapdokter",
+      "blurb": "Vind de ontbrekende textures, models, geluiden, downloadlijst of nav van een map zonder hem te spelen, en repareer ze."
+    },
+    "health": {
+      "label": "Mapsimulator",
+      "blurb": "Bots spelen een paar minuten een match op een map; een rapport toont waar ze vechten, vallen, vastlopen of nooit komen."
+    },
+    "navfix": {
+      "label": "Navreparatie",
+      "blurb": "Herstel waar bots kunnen lopen: voeg de balken en richels toe die ze misten, koppel gebieden, markeer drops."
+    },
+    "callouts": {
+      "label": "Callouts",
+      "blurb": "Geef plekken op een map een naam, zodat bots zeggen waar ze zijn en begrijpen welke plek je bedoelt."
+    },
+    "radar": {
+      "label": "Radarmaker",
+      "blurb": "Maak de overview van een map: het bovenaanzicht dat toeschouwers en HLTV-kijkers zien, getekend uit de map."
+    },
+    "playercfg": {
+      "label": "Crosshair & config",
+      "blurb": "Stel je crosshair, toetsen, muis en verbinding in, met de crosshair live getekend."
+    },
+    "people": {
+      "label": "Botmensen",
+      "blurb": "Bepaal wie de bots zijn: soorten mensen, hoe ze spelen en praten, en de namen van de vaste spelers."
+    },
+    "spray": {
+      "label": "Spraymaker",
+      "blurb": "Maak je spray van afbeeldingen, woorden en stickers, en zie hem zoals het spel hem tekent."
+    },
+    "map": {
+      "label": "Mapviewer",
+      "blurb": "Loop rond in een map: spawns, deuren, triggers, de nav van de bots en wat ze geleerd hebben."
+    },
+    "replay": {
+      "label": "Replay",
+      "blurb": "Bekijk een opgenomen botmatch: waar elke bot heen ging, waarom, en waar hij viel."
+    },
+    "demos": {
+      "label": "Demo's",
+      "blurb": "Je opgenomen demo's en de HLTV-demo's van je servers: wat erin zit, hernoemen, wissen, bekijken."
+    },
+    "assets": {
+      "label": "Textures & models",
+      "blurb": "Blader door elke texture en elk model in je spel, voeg je eigen toe of haal er meer."
+    },
+    "community": {
+      "label": "Community",
+      "blurb": "Vind maps, modi en meer gemaakt met Loner-Strike en probeer ze met één klik; publiceer je eigen werk."
+    }
+  },
+  "replaysComeMapSimulator": "Replays komen uit de Mapsimulator: bots spelen een map en jij ziet waar ze heen gingen.",
+  "searchMaps": "Maps zoeken",
+  "showMoreLeft": "Meer tonen (nog {{left}})",
+  "somethingWentWrong": "Er ging iets mis.",
+  "somethingWentWrongReading": "Er ging iets mis bij het lezen van deze map.",
+  "text": "{{players}} · {{mins}}{{thoughts}}",
+  "mapIsntGameMore": "Die map staat niet meer in je spel.",
+  "mapIsntComputer": "Die map staat niet op deze computer",
+  "n3dViewStopped": "De 3D-weergave is gestopt",
+  "fileIsntGame": "Het bestand {{wads}} staat niet in je spel.",
+  "texturesMissingList_one": "{{count}} texture ontbreekt: {{list}}{{more}}. Hij wordt getoond als magenta ruitjes.",
+  "texturesMissingList_other": "{{count}} textures ontbreken: {{list}}{{more}}. Ze worden getoond als magenta ruitjes.",
+  "testRoomNoNav": "De testruimte heeft geen nav.",
+  "testRoomNoKnowledge": "De testruimte heeft geen mapkennis.",
+  "filesArentGame": "Deze bestanden staan niet in je spel: {{list}}.",
+  "mapFileNoSurfaces": "Dit mapbestand heeft geen oppervlakken om te tekenen. Het is misschien onaf of beschadigd.",
+  "mapsEntitiesCouldntRead": "De entity's van deze map konden niet gelezen worden, dus spawns en deuren worden niet getoond.",
+  "recordingGetMapOpen": "Deze opname is van {{map}}. Haal de map op en open de opname opnieuw.",
+  "tools": "Tools",
+  "toolsWorkComputerRunning": "Tools werken op de computer waarop Loner-Strike draait.",
+  "wasdMoveShiftFaster": "WASD om te bewegen · Shift sneller · Klik om te selecteren · Esc om los te laten",
+  "cameraGameUnitsX": "Waar de camera is, in game-units (x y z), en welke kant hij op kijkt",
+  "botThoughts": " · met botgedachten",
+  "computersGraphicsStoppedDrawing": "De graphics van je computer zijn gestopt met het tekenen van de map. Dat kan gebeuren na de slaapstand of een driverupdate.",
+  "systemCantShow3d": "Je systeem kan geen 3D tonen",
+  "lonerStrikeCouldntStart": "Loner-Strike kon op deze computer niet beginnen met 3D-tekenen. Je systeem of grafische drivers bijwerken lost dit meestal op.",
+  "dragTurnRightDrag": "Slepen om te draaien · Rechts slepen om te verplaatsen · Scrollen om te zoomen · Klik om te selecteren",
+  "clickViewLookAround": "Klik op de weergave om rond te kijken",
+  "dragMoveScrollZoom": "Slepen om te verplaatsen · Scrollen om te zoomen · Klik om te selecteren",
+  "unknownMap": "onbekende map",
+  "cameraOrbit": "Orbit",
+  "cameraFly": "Vliegen",
+  "cameraTop": "Bovenaf",
+  "atPoint": "op {{point}}",
+  "damagedKnowledge": "Het kennisbestand van deze map kon niet gelezen worden. Het is misschien beschadigd; de map met bots spelen bouwt het opnieuw op.",
+  "damagedRecording": "Deze opname kon niet gelezen worden. Hij is misschien afgekapt of beschadigd."
+}

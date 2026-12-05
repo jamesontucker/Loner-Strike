@@ -104,6 +104,19 @@ differs. Codes AMX Mod X 1.10 ships with (data/lang/*.txt), and ours for new one
 | Japanese | ja | jp (ours) |
 | Korean | ko | ko |
 | Greek | el | gr (common in AMXX plugins) |
+| Italian | it | it |
+| Azerbaijani | az | az (ours) |
+| Uzbek | uz | uz (ours) |
+| Vietnamese | vi | vi (ours) |
+| Indonesian | id | id (ours) |
+| Mongolian | mn | mn (ours) |
+| Estonian | et | et (ours) |
+| Belarusian | be | be (ours) |
+| Filipino | fil | tl (ours: ISO 639-1 Tagalog, since AMXX codes are two letters) |
+| Malay | ms | ms (ours) |
+
+Serbian is written in Latin script (as Serbian players write); its `_meta.json` has
+`"intl": "sr-Latn"` so dates and numbers don't come out in Cyrillic.
 
 Before adding a code check it isn't taken (bp vs pt, cz vs cs): the player's `setinfo lang` must
 match it.
@@ -115,6 +128,20 @@ match it.
 - Menus (show_menu / newmenus) and HUD text (show_hudmessage) draw with the HUD font; non-Latin
   may show boxes. See the client checklist above.
 - Long chat lines are split (ls_chat_split); menus are capped at 512 bytes per page by the client.
+
+Batch 1 font check (2026-12-05, glyph coverage of the fonts the client's schemes name; not yet seen
+on a real client): the engine text (chat, console) uses "EngineFont" = Verdana, the HUD messages
+and menus "CreditsFont" = Trebuchet MS (valve/resource/TrackerScheme.res).
+- Windows 10/11 Verdana 5.x (also macOS's): every batch-1 letter (Romanian ș ț, Vietnamese stacked
+  marks, Kazakh ә ғ қ ң ө ұ ү һ і, Mongolian ө ү, Belarusian ў, Greek, Estonian õ, Azerbaijani ə).
+- Trebuchet MS 5.x: no Vietnamese stacked marks (ạ ấ ầ ơ ư...), no Kazakh/Mongolian ә ғ қ ң ө ұ ү һ,
+  no Azerbaijani ə. HUD messages and menus in vi, kk, mn, az may show boxes for those letters
+  unless the client falls back to another font. Romanian, Greek, Belarusian, Estonian are fine.
+- Old core fonts (Verdana 2.35 / Trebuchet 1.22, as in CrossOver bottles and Linux msttcorefonts)
+  lack ș ț (comma below), ə and the Kazakh letters even in chat.
+- Uzbek uses ‘ (U+2018) for o‘ g‘, which every font has (not ʻ U+02BB, missing in Verdana).
+On the server side every batch-1 dictionary loads (lang_exists, no invalid lines) and the plural
+rules give the right form for 0, 1, 2, 5, 11, 21, 22, 104 (checked on the bench).
 
 ## Converted / left
 
@@ -129,7 +156,8 @@ Helpers (ls_lang.inc):
   labels in its messages (`label_for`).
 - `ls_pkey(id, base, n)`: the plural key for a count in a person's language (2026-12-02):
   `base_ZERO/_ONE/_FEW/_MANY/_OTHER` by the CLDR rule of their language (`ls_plural_form`: en de
-  es tr one/other, bp 0-1 one, ru ua pl one/few/many, lv zero/one/other, cn other), falling back
+  es tr and most others one/other, bp fr 0-1 one, ru ua be pl one/few/many, sr hr cz sk lt ro one/few/other,
+  tl one/other (Filipino's rule), lv zero/one/other, cn vi id ms other), falling back
   to `base_OTHER`, then the older `base_1`/`base_N`. `%L` with `LANG_PLAYER` uses one key for
   everyone, so a count line to everyone loops over the players (pubserver's vote results,
   extras' restart warning). Used for the vote results, turrets, creatures left, restart, mute
