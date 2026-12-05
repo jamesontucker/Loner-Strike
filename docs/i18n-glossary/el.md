@@ -486,3 +486,7 @@ adjectives agreeing with "το bot" (Χαλαρό, Φλύαρο, Ψυχρό, Ζ�
 - Teach bots = Μάθε στα bots; Get more = «Βρες κι άλλα»; My plugins = «Τα plugins μου»; Plugin Studio = Στούντιο plugins
 - Security and health panel = «Ασφάλεια και υγεία»; Overview > Maintenance = «Επισκόπηση › Συντήρηση»
 - radio = Ραδιόφωνο; station = σταθμός; Quick actions = Γρήγορες ενέργειες
+- Map simulator (health): bot-minute = bot-λεπτό; simulation = προσομοίωση; run = εκτέλεση; hurt area / crusher = ζώνη ζημιάς / συνθλίπτης; choke points = σημεία συμφόρησης; Worth a look = Αξίζει μια ματιά
+- Map doctor: safe fix = ασφαλής διόρθωση; Fix all safe = Διόρθωση όλων των ασφαλών; download list (.res) = λίστα λήψεων (.res); Teach bots this map = Εκμάθηση του map στα bots; overview kept (overview (ραντάρ))
+- admins: abilities = ικανότητες; VIP perks = προνόμια VIP; admin powers = δικαιώματα admin; spawn gear = εξοπλισμός spawn; donate link = σύνδεσμος δωρεών; for good = μόνιμα / μόνιμο ban; Unban kept
+- moderation: report = αναφορά; handled = διευθετήθηκε; swear filter = φίλτρο βωμολοχιών; Star it out = Με αστεράκια; Don't send it = Να μη σταλεί; Acc. = Ακρ.; claim / unclaim = διεκδίκηση / αποδέσμευση; Loner-Strike roles = Ρόλοι Loner-Strike; applications = αιτήσεις; official server = επίσημος server
