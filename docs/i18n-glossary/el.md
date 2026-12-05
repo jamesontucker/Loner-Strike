@@ -384,3 +384,11 @@ Mostly = Σχεδόν πάντα, Always = Πάντα, Their own way = Με το
 spawn», "Hackers" = «Hackers», "How blatant" = «Πόσο φανερά», "Welcome screen" = «Οθόνη
 καλωσορίσματος», "Bots answer you" = «Τα bots σού απαντούν», "Every mode" = «Όλα τα modes»,
 Bot chatter = Φωνές bots, Normal = Κανονικό.
+
+## Bot styles
+
+Αυθεντικό (Original), Lobby αρχαρίων, Pub server, Μικτό lobby, LAN party, Matchmaking,
+Παλιοσειρά (Old-timers), Βετεράνοι, Συγκεντρωμένοι (Locked in), Θεοί (Gods), Hackers.
+Bot people archetypes: Greek slang nicknames, CS slang kept (Lurker, Camper, Tryhard, Rager,
+Rage quitter, Backseat gamer, Coach, Leetspeak, AWP whore); trait values are neuter
+adjectives agreeing with "το bot" (Χαλαρό, Φλύαρο, Ψυχρό, Ζεστό).
