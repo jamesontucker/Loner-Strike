@@ -1,0 +1,140 @@
+{
+  "post": {
+    "couldntReachTheApp": "აპთან დაკავშირება ვერ მოხერხდა."
+  },
+  "webStatus": {
+    "theServiceMovedToPort": "სერვისი პორტზე {{port}} გადავიდა. Cloudflare-ში hostname მიმართე http://localhost:{{port}}-ზე.",
+    "theServiceIsUpdated": "სერვისი განახლდა",
+    "theServiceIsSetUp": "სერვისი დაყენდა. HTTPS სერტიფიკატს შეიძლება ერთი წუთი დასჭირდეს.",
+    "theServiceIsSetUp2": "სერვისი დაყენდა",
+    "updatingTheServiceOn": "სერვისი ახლდება: {{name}}…",
+    "settingUpTheServiceOn": "სერვისი ყენდება: {{name}}…",
+    "turnOffTheServiceFast": "გამოვრთო სერვისი? სწრაფი ჩამოტვირთვები, Discord-ის შეტყობინებები და დამხმარეებისთვის „საერთო მართვა“ ასევე შეწყვეტს მუშაობას.",
+    "turnItOff": "გამორთვა",
+    "theServiceIsOffYour": "სერვისი გამორთულია. შენი სხვა ცვლილებები ჯერ არ არის შენახული.",
+    "theServiceIsOff": "სერვისი გამორთულია",
+    "turningOffTheServiceOn": "სერვისი ითიშება: {{name}}…",
+    "settingUp": "ყენდება",
+    "turningOff": "ითიშება",
+    "notAnswering": "არ პასუხობს",
+    "aSmallServiceOnThe": "პატარა სერვისი სერვერზე. თავისთავად Discord-ში წერს, ვინ თამაშობს. შენს დომენზე მისამართით ის მოთამაშეებს სწრაფ ჩამოტვირთვებსაც აძლევს, დამხმარეებს „საერთო მართვის“ გამოყენების საშუალებას აძლევს, როცა შენი კომპიუტერი გამორთულია, და შენს ვებსაიტს სერვერის სახელს, რუკას და მოთამაშეებს აწვდის.",
+    "cantReachTheAppShowing": "აპთან კავშირი ვერ ხერხდება. ჩანს ბოლოს მოწოდებული მონაცემები.",
+    "service": "სერვისი",
+    "itsOffFillInThe": "გამორთულია. შეავსე პარამეტრები და დააჭირე „დაყენებას“.",
+    "runningOnTheServerIt": "სერვერზე მუშაობს. Discord-ის შეტყობინებებს აგზავნის. დაამატე მისამართი სწრაფი ჩამოტვირთვებისთვის, დამხმარეების „საერთო მართვისთვის“ და შენი ვებსაიტისთვის.",
+    "game": "თამაში",
+    "thePageWorksTheGame": "გვერდი მუშაობს. თამაშის სერვერი მას ახლა არ პასუხობს, ამიტომ შენს საიტზე ოფლაინად ჩანს.",
+    "statusPageAddress": "სტატუსის გვერდის მისამართი",
+    "visitCounterAddress": "ვიზიტების მთვლელის მისამართი",
+    "fastDownloads": "სწრაფი ჩამოტვირთვები",
+    "pasteTheStatusPageAddress": "ჩასვი სტატუსის გვერდის მისამართი იქ, სადაც შენი საიტი ითხოვს.",
+    "checkedFromThisComputerEvery": "მოწმდება ამ კომპიუტერიდან ყოველ 15 წამში.",
+    "turnOff": "გამორთვა",
+    "settings": "პარამეტრები",
+    "discord": "Discord",
+    "keepsAMessageInA": "არხში ერთ შეტყობინებას განახლებულს ინახავს იმით, ვინ თამაშობს, და წერს, როცა ხალხი სათამაშოდ შემოდის, მაქსიმუმ საათში ერთხელ. მისამართის გარეშეც მუშაობს. {{hookHowto}}",
+    "setAPublicAddressFor": "ჯერ სერვერს საჯარო მისამართი მიეცი აქ: <TabLink>ვის შეუძლია შემოსვლა</TabLink>, რომ შეტყობინებებში ეწეროს, როგორ შემოვიდნენ.",
+    "liveStatusMessage": "ცოცხალი სტატუსის შეტყობინება",
+    "theChannelForTheLive": "ცოცხალი შეტყობინების არხი",
+    "whenPeopleComeOn": "როცა ხალხი შემოდის",
+    "theChannelPeopleChatIn": "არხი, სადაც ხალხი ჩატაობს",
+    "address": "მისამართი",
+    "aNameOnADomain": "სახელი შენს დომენზე, იმისგან ცალკე, რომლითაც მოთამაშეები უკავშირდებიან. დატოვე ცარიელი, თუ მხოლოდ Discord-ის შეტყობინებები გინდა.",
+    "neededForFastDownloadsShared": "საჭიროა სწრაფი ჩამოტვირთვებისთვის, დამხმარეების „საერთო მართვისთვის“ და შენი ვებსაიტისთვის. Discord-ისთვის საჭირო არ არის.",
+    "howItsReached": "როგორ მიიწვდომება",
+    "itsOwnHttpsCaddy": "საკუთარი HTTPS (Caddy)",
+    "cloudflareTunnel": "Cloudflare Tunnel",
+    "cloudflareCarriesTheAddressTo": "Cloudflare მისამართს სერვერამდე ტუნელით ატარებს, ამიტომ პორტები არ იხსნება.",
+    "theServerAnswersOnIts": "სერვერი თავად პასუხობს, უფასო HTTPS სერტიფიკატით. ხსნის TCP პორტებს 80 და 443.",
+    "theAppOpensTcp80": "აპი მანქანაზე TCP 80-ს და 443-ს ხსნის. თუ შენს პროვაიდერს საკუთარი ფაირვოლი აქვს (მაგ. Hetzner-ის Cloud Firewall), იქაც დაუშვი TCP 80 და 443. Caddy სერტიფიკატს თავად იღებს, როგორც კი სახელი სერვერზე მიუთითებს.",
+    "usingTheCloudflareTunnelAlready": "გამოიყენება Cloudflare Tunnel, რომელიც ამ მანქანაზე უკვე არის.",
+    "inCloudflareTheTunnelsPublic": "Cloudflare-ში ტუნელის public hostname {{domain}} უნდა მიუთითებდეს <code>{{service}}</code>-ზე.",
+    "theresACloudflareTunnelOn": "ამ მანქანაზე Cloudflare Tunnel არის, მაგრამ არ მუშაობს. ხელახლა გაუშვი SSH-ით ბრძანებით sudo systemctl start cloudflared, ან ქვემოთ ჩასვი ტოკენი ახლის შესაქმნელად.",
+    "inCloudflareOpenZeroTrust": "Cloudflare-ში გახსენი Zero Trust, მერე Networks, მერე Tunnels და შექმენი Cloudflared ტიპის ტუნელი.",
+    "addAPublicHostnameWith": "დაამატე public hostname: {{domain}}, სერვისით <code>{{service}}</code>.",
+    "onTheInstallConnectorPage": "Install connector გვერდზე დააკოპირე ტოკენი (გრძელი ტექსტი cloudflared service install-ის შემდეგ) და აქ ჩასვი.",
+    "tunnelToken": "ტუნელის ტოკენი",
+    "keptOnThisComputerAnd": "ინახება ამ კომპიუტერზე და სერვერზე, მხოლოდ მათ ადმინისტრატორებს შეუძლიათ წაკითხვა. შენახვის შემდეგ აღარ ჩანს.",
+    "saved": "შენახულია",
+    "pasteTheToken": "ჩასვი ტოკენი",
+    "playersGetMissingMapsSounds": "მოთამაშეები დაკლებულ რუკებს, ხმებს და მოდელებს აქედან წამებში იღებენ, თამაშიდან ნელა ჩამოტვირთვის ნაცვლად. სერვერის ჩამოტვირთვის მისამართს თავად აყენებს",
+    "playersGetMissingMapsSounds2": "მოთამაშეები დაკლებულ რუკებს, ხმებს და მოდელებს წამებში იღებენ, თამაშიდან ნელა ჩამოტვირთვის ნაცვლად. ჯერ ზემოთ მისამართი მიუთითე",
+    "sitesThatMayShowIt": "საიტები, რომლებსაც შეუძლიათ ჩვენება (არასავალდებულო)",
+    "yourSitesAddressBrowsersOnly": "შენი საიტის მისამართი. ბრაუზერები სერვერის ცოცხალ სტატუსს მხოლოდ ამ საიტებს აკითხებენ. თითო ხაზზე თითო.",
+    "enterAnAddressAboveFirst": "ჯერ ზემოთ მისამართი მიუთითე",
+    "sitesThatMayShowIt2": "საიტები, რომლებსაც შეუძლიათ ჩვენება",
+    "onlyForShowingTheServers": "მხოლოდ სერვერის სახელის, რუკისა და მოთამაშეების შენს საიტზე საჩვენებლად. დატოვე ცარიელი, თუ საიტი არ გაქვს.",
+    "visitCounterCountsEachVisit": "ვიზიტების მთვლელი<span>ითვლის შენი საიტის ყოველ ვიზიტს. მისამართებს არ ინახავს და cookie-ებს არ აყენებს. ზემოთ საიტი სჭირდება</span>",
+    "visitCounter": "ვიზიტების მთვლელი",
+    "savedTokensAndLinksShow": "შენახული ტოკენები და ბმულები ჩანს კომპიუტერზე, რომელზეც Loner-Strike მუშაობს. აქ მათი ჩანაცვლება შეგიძლია.",
+    "saveAndUpdate": "შენახვა და განახლება",
+    "install": "დაყენება",
+    "updatingTheService": "სერვისი ახლდება…",
+    "settingUpTheService": "სერვისი ყენდება…",
+    "unsavedChanges": "შეუნახავი ცვლილებები",
+    "settingUpInstalls": "პირველად დაყენებას შეიძლება ერთი-ორი წუთი დასჭირდეს, სანამ {{name}} ყენდება.",
+    "playingOn": "{{name}}: თამაშობს {{players}}/{{max_players}}, რუკა {{map}}",
+    "playingOnBots_one": "{{name}}: თამაშობს {{players}}/{{max_players}}, რუკა {{map}} ({{count}} ბოტი)",
+    "playingOnBots_other": "{{name}}: თამაშობს {{players}}/{{max_players}}, რუკა {{map}} ({{count}} ბოტი)",
+    "yourAddress": "შენი მისამართი",
+    "running": "მუშაობს",
+    "off": "გამორთულია",
+    "turningOffBusy": "ითიშება…",
+    "settingUpInstallsService": "პირველად დაყენებას შეიძლება ერთი-ორი წუთი დასჭირდეს, სანამ სერვისი ყენდება.",
+    "dnsRecordAt": "დაამატე DNS ჩანაწერი მისამართისთვის {{domain}}: ტიპი A, მიუთითებს {{ip}}-ზე. Cloudflare-ში გამოიყენე ნაცრისფერი ღრუბელი (DNS only), ან ნარინჯისფერი ღრუბელი SSL/TLS რეჟიმით Full.",
+    "dnsRecordAtServer": "დაამატე DNS ჩანაწერი მისამართისთვის {{domain}}: ტიპი A, მიუთითებს სერვერის IP მისამართზე. Cloudflare-ში გამოიყენე ნაცრისფერი ღრუბელი (DNS only), ან ნარინჯისფერი ღრუბელი SSL/TLS რეჟიმით Full.",
+    "pasteStatusAndCounter": "ჩასვი სტატუსის გვერდის მისამართი იქ, სადაც შენი საიტი ითხოვს. მთვლელის მისამართი ჩასვი იქ, სადაც ვიზიტების მთვლელს ითხოვს."
+  },
+  "hookField": {
+    "removedWhenYouSave": "წაიშლება შენახვისას",
+    "saved": "შენახულია",
+    "webhookUrlFor": "ვებჰუკის URL: {{what}}",
+    "keep": "დატოვება",
+    "remove": "წაშლა"
+  },
+  "secretInput": {
+    "hide": "დამალვა",
+    "show": "ჩვენება"
+  },
+  "portNote": {
+    "portInUse": "პორტი {{usualPort}} ამ მანქანაზე უკვე დაკავებულია, ამიტომ ეს სერვერი პორტს {{port}} იყენებს. Cloudflare-ში გამოიყენე <code>http://localhost:{{port}}</code>."
+  },
+  "pagesPreviews": {
+    "addCloudflarePagesPreviews": "Cloudflare Pages previews-ის დამატება",
+    "pagesProjectName": "Pages პროექტის სახელი",
+    "add": "დამატება",
+    "cancel": "გაუქმება"
+  },
+  "health": {
+    "sharedControl": "საერთო მართვა",
+    "fastDownloads": "სწრაფი ჩამოტვირთვები",
+    "discordLiveMessage": "Discord-ის ცოცხალი შეტყობინება",
+    "discordPosts": "Discord-ის პოსტები",
+    "checkingTheRestFromOutside": "დანარჩენი გარედან მოწმდება…",
+    "working": "მუშაობს",
+    "notWorking": "არ მუშაობს: {{why}}",
+    "checkAgain": "ხელახლა შემოწმება",
+    "checking": "მოწმდება…"
+  },
+  "copyRow": {
+    "copied": "დაკოპირდა",
+    "couldntCopySelectTheText": "კოპირება ვერ მოხერხდა. ამის ნაცვლად ტექსტი მონიშნე.",
+    "copy": "კოპირება"
+  },
+  "hookHelp": {
+    "keptOnThisComputerAnd": "ინახება ამ კომპიუტერზე და სერვერზე, მხოლოდ მათ ადმინისტრატორებს შეუძლიათ წაკითხვა. შენახვის შემდეგ აღარ ჩანს."
+  },
+  "title": {
+    "websiteDownloadsDiscord": "ვებსაიტი, ჩამოტვირთვები და Discord"
+  },
+  "secretShow": {
+    "token": "ტუნელის ტოკენის ჩვენება",
+    "live": "ცოცხალი სტატუსის შეტყობინების ჩვენება",
+    "busy": "„როცა ხალხი შემოდის“-ის ჩვენება"
+  },
+  "secretHide": {
+    "token": "ტუნელის ტოკენის დამალვა",
+    "live": "ცოცხალი სტატუსის შეტყობინების დამალვა",
+    "busy": "„როცა ხალხი შემოდის“-ის დამალვა"
+  }
+}
