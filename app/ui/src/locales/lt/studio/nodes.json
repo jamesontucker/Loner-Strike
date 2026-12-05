@@ -14830,9 +14830,15 @@
     },
     "vol~remove": {
       "title": "Pašalinti trigerio zoną",
+      "help": "Pašalina trigerio zoną (kas buvo viduje, gauna „Persidengimas baigėsi“).",
+      "example": "Kai prasideda raundas, paleidžiamas mazgas „Pašalinti trigerio zoną“.",
       "in": {
         "exec": {
           "help": "Paleidžia šį mazgą."
+        },
+        "volume": {
+          "label": "Zona",
+          "help": "Zona: esybė (objektas žemėlapyje). Reikia laido."
         }
       },
       "out": {
@@ -14842,44 +14848,78 @@
       }
     },
     "vol~is_overlapping": {
+      "title": "Ar trigerio zonoje",
+      "help": "Ar ši esybė (žaidėjas, būtybė...) būtent dabar yra trigerio zonos viduje (ir ar ją skaičiuoja zonos filtras)?",
+      "example": "Kai prasideda raundas, mazgas „Ar trigerio zonoje“ nuskaitomas ir išvedamas į serverio konsolę.",
       "in": {
+        "volume": {
+          "label": "Zona",
+          "help": "Zona: esybė (objektas žemėlapyje). Reikia laido."
+        },
         "ent": {
           "label": "Esybė",
           "help": "Esybė. Reikia laido."
         }
+      },
+      "out": {
+        "out": {
+          "label": "Persidengia",
+          "help": "Persidengia: taip arba ne."
+        }
       }
     },
     "vol~on_begin": {
+      "title": "Persidengimas prasidėjo",
+      "help": "Suveikia, kai kažkas, ką skaičiuoja filtras, įeina į trigerio zoną („Atspawninti trigerio zoną“). Pavadinimas: tik šio pavadinimo zonos (tuščia: bet kuri).",
+      "example": "Mazgas „Persidengimas prasidėjo“ išveda savo duomenis į serverio konsolę.",
       "out": {
         "then": {
           "help": "Tęsia, kai baigta."
         },
+        "volume": {
+          "label": "Zona",
+          "help": "Zona: esybė (objektas žemėlapyje)."
+        },
         "who": {
-          "label": "Kas"
+          "label": "Kas",
+          "help": "Kas: esybė (objektas žemėlapyje)."
         }
       },
       "params": {
         "name": {
+          "label": "Zonos pavadinimas",
           "help": "Pavadinimas, kaip jį žino žemėlapis ar žaidimas (raidės, skaitmenys, _ . -)."
         }
       }
     },
     "vol~on_end": {
+      "title": "Persidengimas baigėsi",
+      "help": "Suveikia, kai kažkas palieka trigerio zoną (arba zona pašalinama, arba jis viduje mirė ar išėjo iš serverio). Pavadinimas: tik šio pavadinimo zonos (tuščia: bet kuri).",
+      "example": "Mazgas „Persidengimas baigėsi“ išveda savo duomenis į serverio konsolę.",
       "out": {
         "then": {
           "help": "Tęsia, kai baigta."
         },
+        "volume": {
+          "label": "Zona",
+          "help": "Zona: esybė (objektas žemėlapyje)."
+        },
         "who": {
-          "label": "Kas"
+          "label": "Kas",
+          "help": "Kas: esybė (objektas žemėlapyje)."
         }
       },
       "params": {
         "name": {
+          "label": "Zonos pavadinimas",
           "help": "Pavadinimas, kaip jį žino žemėlapis ar žaidimas (raidės, skaitmenys, _ . -)."
         }
       }
     },
     "col~on_touch": {
+      "title": "Esybė paliesta",
+      "help": "Suveikia, kai esybė paliečia kitą (rekvizitai, sviediniai, NPC, būtybės, žaidėjai; ne pasaulio sienos ir grindys). Pavadinimas: tik šio pavadinimo esybė (tuščia: bet kuri). Pirmas prisilietimas per N sekundžių kiekvienai esybei (ant rekvizito stovintys žaidėjai jį liestų kiekviename kadre).",
+      "example": "Mazgas „Esybė paliesta“ išveda savo duomenis į serverio konsolę.",
       "out": {
         "then": {
           "help": "Tęsia, kai baigta."
@@ -14887,23 +14927,37 @@
         "entity": {
           "label": "Esybė",
           "help": "Esybė."
+        },
+        "other": {
+          "label": "Kita",
+          "help": "Kita: esybė (objektas žemėlapyje)."
         }
       },
       "params": {
         "name": {
+          "label": "Esybės pavadinimas",
           "help": "Pavadinimas, kaip jį žino žemėlapis ar žaidimas (raidės, skaitmenys, _ . -)."
         },
         "secs": {
+          "label": "Tik pirmas prisilietimas per (sekundžių)",
           "help": "Skaičius nuo 0,1 iki 60."
         }
       }
     },
     "col~on_bullet": {
+      "title": "Kulka pataikė",
+      "help": "Suveikia ten, kur nusileidžia šūvis: šaulys, pataikymo pozicija, paviršiaus normalė, į ką pataikė (esybė arba „Pasaulis“), ginklas ir, jei į žaidėją, kur (galva, krūtinė...). Daugiausia kartą per N sekundžių kiekvienam šauliui (automatiniai ginklai ir šratiniai jį užtvindytų).",
+      "example": "Mazgas „Kulka pataikė“ išveda savo duomenis į serverio konsolę.",
       "out": {
         "then": {
           "help": "Tęsia, kai baigta."
         },
+        "shooter": {
+          "label": "Šaulys",
+          "help": "Šaulys: žaidėjas."
+        },
         "pos": {
+          "label": "Pataikymo pozicija",
           "help": "Pataikymo pozicija: pozicija arba kryptis (X, Y, Z)."
         },
         "normal": {
@@ -14911,9 +14965,11 @@
           "help": "Normalė: pozicija arba kryptis (X, Y, Z)."
         },
         "hit": {
+          "label": "Pataikyta esybė",
           "help": "Pataikyta esybė: esybė (objektas žemėlapyje)."
         },
         "world": {
+          "label": "Pataikyta į pasaulį",
           "help": "Pataikyta į pasaulį: taip arba ne."
         },
         "weapon": {
@@ -14924,9 +14980,18 @@
           "label": "Kur pataikė",
           "help": "Kur pataikė: tekstas."
         }
+      },
+      "params": {
+        "secs": {
+          "label": "Daugiausia kartą vienam šauliui per (sekundžių)",
+          "help": "Skaičius nuo 0,05 iki 10."
+        }
       }
     },
     "bots~avoid": {
+      "title": "Botai vengia vietos",
+      "help": "Pažymi vietą, kurios botai vengia: „Pozicija“ su spinduliu arba „Prie esybės“ (keliauja kartu: nešikas, degantis žaidėjas, trigerio zona; baigiasi, kai jos nebelieka). Stiprumas 1–10: nuo 5 jie joje nestovės, mažiau – tik apeis ją. Sekundės: 0 – iki „Botai nustoja vengti“. Kurie botai: visi arba vienos komandos (nešiko komandą galima praleisti). Ta pati žyma dar kartą perkelia ar pakeičia vietą. Botų smegenys vienu metu laiko 32.",
+      "example": "Kai prasideda raundas, paleidžiamas mazgas „Botai vengia vietos“.",
       "in": {
         "exec": {
           "help": "Paleidžia šį mazgą."
@@ -14951,17 +15016,22 @@
           "help": "Pavadinimas, kaip jį žino žemėlapis ar žaidimas (raidės, skaitmenys, _ . -)."
         },
         "radius": {
-          "label": "Spindulys"
+          "label": "Spindulys",
+          "help": "Skaičius nuo 16 iki 4096."
         },
         "strength": {
           "label": "Stiprumas",
           "help": "Skaičius nuo 1 iki 10."
         },
         "secs": {
+          "label": "Sekundės (0: kol sustabdoma)",
           "help": "Skaičius nuo 0 iki 3600."
         },
         "team": {
+          "label": "Kurie botai",
+          "help": "Pasirink: Visi botai, Teroristų botai, Antiteroristų botai.",
           "choices": {
+            "all": "Visi botai",
             "t": "Teroristų botai",
             "ct": "Antiteroristų botai"
           }
@@ -14969,6 +15039,9 @@
       }
     },
     "bots~avoid_stop": {
+      "title": "Botai nustoja vengti",
+      "help": "Botai nustoja vengti vietos su šia žyma („Botai vengia vietos“).",
+      "example": "Kai prasideda raundas, paleidžiamas mazgas „Botai nustoja vengti“.",
       "in": {
         "exec": {
           "help": "Paleidžia šį mazgą."
@@ -14987,6 +15060,9 @@
       }
     },
     "col~on_landed": {
+      "title": "Žaidėjas nusileido",
+      "help": "Suveikia, kai žaidėjas nusileidžia po kritimo: kaip greitai krito (vienetais per sekundę; daugiau nei 580 žeidžia) ir kokią kritimo žalą už tai skiria žaidimas (0 su „Be kritimo žalos“ arba kai kritimo žala išjungta). Maži pašokimai neskaičiuojami.",
+      "example": "Mazgas „Žaidėjas nusileido“ išveda savo duomenis į serverio konsolę.",
       "out": {
         "then": {
           "help": "Tęsia, kai baigta."
@@ -14995,6 +15071,10 @@
           "label": "Žaidėjas",
           "help": "Žaidėjas."
         },
+        "speed": {
+          "label": "Kritimo greitis",
+          "help": "Kritimo greitis: skaičius."
+        },
         "damage": {
           "label": "Žala",
           "help": "Žala: skaičius."
@@ -15002,11 +15082,15 @@
       },
       "params": {
         "min": {
+          "label": "Tik kritimai greitesni nei",
           "help": "Skaičius nuo 0 iki 2000."
         }
       }
     },
     "damage~deal": {
+      "title": "Padaryti žalą",
+      "help": "Sužeidžia žaidėją ar bet kurią sužeidžiamą esybę (dūžtantį objektą, NPC, būtybę) dydžiu „Kiekis“, lyg tai būtų padaręs „Užpuolikas“: nužudymai, nužudymų juosta, rezultatai ir „Žaidėjas sužeistas“ / „Žaidėjas nužudytas“ skaičiuojami kaip įprasta. Be „Užpuolikas“: tai padarė pasaulis. „Rūšis“ – kuo tai laikoma (nudegimas, kritimas...); „Pataikymo zona“ – kur (pataikymas į galvą nužudymų juostoje rodomas kaip headshotas; kiekis nedauginamas). Šarvai sugeria savo dalį, nebent įjungta „Ignoruoti šarvus“.",
+      "example": "Kai prasideda raundas, paleidžiamas mazgas „Padaryti žalą“.",
       "in": {
         "exec": {
           "help": "Paleidžia šį mazgą."
@@ -15016,7 +15100,8 @@
           "help": "Taikinys: esybė (objektas žemėlapyje). Reikia laido."
         },
         "attacker": {
-          "label": "Užpuolikas"
+          "label": "Užpuolikas",
+          "help": "Užpuolikas: žaidėjas. Nebūtina."
         },
         "amount": {
           "label": "Kiekis",
@@ -15034,17 +15119,45 @@
           "help": "Skaičius nuo 0 iki 10000. Jei į to paties pavadinimo jungtį įeina laidas, naudojamas jis."
         },
         "kind": {
-          "label": "Rūšis"
+          "label": "Rūšis",
+          "help": "Pasirink: Bendra, Kulka, Pjūvis (peilis), Nudegimas, Sprogimas, Kritimas, Elektros smūgis, Sutraiškymas, Nuodai, Šaltis.",
+          "choices": {
+            "generic": "Bendra",
+            "bullet": "Kulka",
+            "slash": "Pjūvis (peilis)",
+            "burn": "Nudegimas",
+            "blast": "Sprogimas",
+            "fall": "Kritimas",
+            "shock": "Elektros smūgis",
+            "crush": "Sutraiškymas",
+            "poison": "Nuodai",
+            "freeze": "Šaltis"
+          }
         },
         "zone": {
-          "label": "Pataikymo zona"
+          "label": "Pataikymo zona",
+          "help": "Pasirink: Bet kur (bendra), Galva, Krūtinė, Pilvas, Kairė ranka, Dešinė ranka, Kairė koja, Dešinė koja.",
+          "choices": {
+            "generic": "Bet kur (bendra)",
+            "head": "Galva",
+            "chest": "Krūtinė",
+            "stomach": "Pilvas",
+            "leftarm": "Kairė ranka",
+            "rightarm": "Dešinė ranka",
+            "leftleg": "Kairė koja",
+            "rightleg": "Dešinė koja"
+          }
         },
         "armor": {
+          "label": "Ignoruoti šarvus",
           "help": "Įjungta arba išjungta."
         }
       }
     },
     "ent~prop_get": {
+      "title": "Gauti esybės savybę",
+      "help": "Nuskaito bet kurios esybės (rekvizito, NPC, žemėlapio esybės, žaidėjo) savybę: atvaizdavimo režimą, efektą, spalvą, kiekį, skiną, kūną, mastelį, gravitaciją, judėjimą, susidūrimus, gyvybes ar animacijos greitį. „Reikšmė“ – žaidimo saugomas skaičius (atvaizdavimo režimai ir pan. sunumeruoti kaip žemėlapių redaktoriuje); „Spalva“ – raudona, žalia, mėlyna.",
+      "example": "Kai prasideda raundas, mazgas „Gauti esybės savybę“ nuskaitomas ir išvedamas į serverio konsolę.",
       "in": {
         "ent": {
           "label": "Esybė",
@@ -15057,11 +15170,35 @@
           "help": "Reikšmė: skaičius."
         },
         "color": {
-          "label": "Spalva"
+          "label": "Spalva",
+          "help": "Spalva: pozicija arba kryptis (X, Y, Z)."
+        }
+      },
+      "params": {
+        "field": {
+          "label": "Savybė",
+          "help": "Pasirink: Atvaizdavimo režimas, Atvaizdavimo efektas, Spalva, Atvaizdavimo kiekis (0–255), Skinas, Kūnas (submodelis), Mastelis (spraitai, modeliai), Gravitacija, Judėjimas, Susidūrimai, Gyvybės, Animacijos greitis.",
+          "choices": {
+            "rendermode": "Atvaizdavimo režimas",
+            "renderfx": "Atvaizdavimo efektas",
+            "color": "Spalva",
+            "amount": "Atvaizdavimo kiekis (0–255)",
+            "skin": "Skinas",
+            "body": "Kūnas (submodelis)",
+            "scale": "Mastelis (spraitai, modeliai)",
+            "gravity": "Gravitacija",
+            "movetype": "Judėjimas",
+            "solid": "Susidūrimai",
+            "health": "Gyvybės",
+            "framerate": "Animacijos greitis"
+          }
         }
       }
     },
     "ent~prop_set": {
+      "title": "Nustatyti esybės savybę",
+      "help": "Pakeičia bet kurios esybės savybę: atvaizdavimo režimą, efektą ir spalvą (kad rekvizitai ir NPC galėtų švytėti ar išblukti), kiekį, skiną, kūną, mastelį, gravitaciją, judėjimą, susidūrimus, gyvybes ar animacijos greitį. „Reikšmė“ – skaitinėms savybėms; „Pasirinkimas“ – pavadintoms (atvaizdavimo režimas, efektas, judėjimas, susidūrimai); „Spalva“ – spalvai. Žaidėjams čia veikia atvaizdavimas, spalva, skinas, kūnas, gravitacija ir gyvybės; judėjimas ir susidūrimai lieka jų (naudok „Noclip“, „Užšaldyti“).",
+      "example": "Kai prasideda raundas, paleidžiamas mazgas „Nustatyti esybės savybę“.",
       "in": {
         "exec": {
           "help": "Paleidžia šį mazgą."
@@ -15075,7 +15212,8 @@
           "help": "Reikšmė: skaičius. Palik tuščią, kad būtų naudojamas nustatymas."
         },
         "color": {
-          "label": "Spalva"
+          "label": "Spalva",
+          "help": "Spalva: pozicija arba kryptis (X, Y, Z). Nebūtina."
         }
       },
       "out": {
@@ -15084,8 +15222,58 @@
         }
       },
       "params": {
+        "field": {
+          "label": "Savybė",
+          "help": "Pasirink: Atvaizdavimo režimas, Atvaizdavimo efektas, Spalva, Atvaizdavimo kiekis (0–255), Skinas, Kūnas (submodelis), Mastelis (spraitai, modeliai), Gravitacija, Judėjimas, Susidūrimai, Gyvybės, Animacijos greitis.",
+          "choices": {
+            "rendermode": "Atvaizdavimo režimas",
+            "renderfx": "Atvaizdavimo efektas",
+            "color": "Spalva",
+            "amount": "Atvaizdavimo kiekis (0–255)",
+            "skin": "Skinas",
+            "body": "Kūnas (submodelis)",
+            "scale": "Mastelis (spraitai, modeliai)",
+            "gravity": "Gravitacija",
+            "movetype": "Judėjimas",
+            "solid": "Susidūrimai",
+            "health": "Gyvybės",
+            "framerate": "Animacijos greitis"
+          }
+        },
         "value": {
-          "label": "Reikšmė"
+          "label": "Reikšmė",
+          "help": "Skaičius nuo -10000 iki 10000. Jei į to paties pavadinimo jungtį įeina laidas, naudojamas jis."
+        },
+        "pick": {
+          "label": "Pasirinkimas",
+          "help": "Pasirink: Atvaizdavimo režimas: Normal, Atvaizdavimo režimas: Color, Atvaizdavimo režimas: Texture (permatomas), Atvaizdavimo režimas: Glow (spraitai), Atvaizdavimo režimas: Solid (iškirptas), Atvaizdavimo režimas: Additive (šviesus, permatomas), Efektas: nėra, Efektas: pulsavimas, Efektas: greitas pulsavimas, Efektas: lėtas išblukimas, Efektas: stroboskopas, Efektas: mirgėjimas ir dar 13.",
+          "choices": {
+            "normal": "Atvaizdavimo režimas: Normal",
+            "color": "Atvaizdavimo režimas: Color",
+            "texture": "Atvaizdavimo režimas: Texture (permatomas)",
+            "glow": "Atvaizdavimo režimas: Glow (spraitai)",
+            "solid": "Atvaizdavimo režimas: Solid (iškirptas)",
+            "additive": "Atvaizdavimo režimas: Additive (šviesus, permatomas)",
+            "fx_none": "Efektas: nėra",
+            "fx_pulse": "Efektas: pulsavimas",
+            "fx_pulsefast": "Efektas: greitas pulsavimas",
+            "fx_fadeslow": "Efektas: lėtas išblukimas",
+            "fx_strobe": "Efektas: stroboskopas",
+            "fx_flicker": "Efektas: mirgėjimas",
+            "fx_hologram": "Efektas: holograma",
+            "fx_glowshell": "Efektas: švytintis apvalkalas",
+            "fx_distort": "Efektas: iškraipymas",
+            "mv_none": "Judėjimas: nėra (lieka vietoje)",
+            "mv_toss": "Judėjimas: krenta",
+            "mv_bounce": "Judėjimas: krenta ir atšoka",
+            "mv_fly": "Judėjimas: skrenda (be gravitacijos)",
+            "mv_flymissile": "Judėjimas: skrenda, atsitrenkia",
+            "mv_noclip": "Judėjimas: kiaurai sienas",
+            "mv_step": "Judėjimas: žingsniuoja grindimis",
+            "so_not": "Susidūrimai: nekietas",
+            "so_trigger": "Susidūrimai: tik prisilietimas",
+            "so_box": "Susidūrimai: kietas"
+          }
         },
         "r": {
           "label": "Raudona",
@@ -15102,6 +15290,9 @@
       }
     },
     "msg~big_hud": {
+      "title": "Didelis HUD tekstas",
+      "help": "Didelis tekstas ekrane (director HUD: didesnis nei HUD tekstas, savos vietos) vienam žaidėjui arba visiems, pozicijoje (X ir Y nuo 0 iki 1; -1 centruoja), tam tikra spalva, su efektu, kelias sekundes. Prijungta „Reikšmė“ rašoma po teksto.",
+      "example": "Kai prasideda raundas, paleidžiamas mazgas „Didelis HUD tekstas“.",
       "in": {
         "exec": {
           "help": "Paleidžia šį mazgą."
@@ -15125,6 +15316,14 @@
           "label": "Tekstas",
           "help": "Tekstas: raidės, skaitmenys, tarpai ir paprasti skyrybos ženklai."
         },
+        "x": {
+          "label": "X (-1: centras)",
+          "help": "Skaičius nuo -1 iki 1."
+        },
+        "y": {
+          "label": "Y (-1: centras)",
+          "help": "Skaičius nuo -1 iki 1."
+        },
         "r": {
           "label": "Raudona",
           "help": "Skaičius nuo 0 iki 255."
@@ -15137,12 +15336,25 @@
           "label": "Mėlyna",
           "help": "Skaičius nuo 0 iki 255."
         },
+        "effect": {
+          "label": "Efektas",
+          "help": "Pasirink: Išryškėja ir išblunka, Mirga, Spausdinamas.",
+          "choices": {
+            "fade": "Išryškėja ir išblunka",
+            "flicker": "Mirga",
+            "type": "Spausdinamas"
+          }
+        },
         "seconds": {
-          "label": "Sekundės"
+          "label": "Sekundės",
+          "help": "Skaičius nuo 0,5 iki 30."
         }
       }
     },
     "msg~color_chat": {
+      "title": "Spalvotas čatas",
+      "help": "Spalvota čato eilutė vienam žaidėjui arba visiems: pirmiausia žalia „Žyma“ (tuščia: be jos), tada tekstas komandos spalva (raudona, mėlyna, pilka arba žaidėjo, prijungto prie „Kieno spalva“, spalva), žalia arba įprasta geltona. Prijungta „Reikšmė“ rašoma po teksto; spalvų kodai žaidėjo varde ar tekste niekada nepraeina.",
+      "example": "Kai prasideda raundas, paleidžiamas mazgas „Spalvotas čatas“.",
       "in": {
         "exec": {
           "help": "Paleidžia šį mazgą."
@@ -15154,6 +15366,10 @@
         "value": {
           "label": "Reikšmė",
           "help": "Reikšmė. Nebūtina."
+        },
+        "of": {
+          "label": "Kieno spalva",
+          "help": "Kieno spalva: žaidėjas. Nebūtina."
         }
       },
       "out": {
@@ -15172,13 +15388,22 @@
         },
         "color": {
           "label": "Spalva",
+          "help": "Pasirink: Jo komandos spalva, Raudona (teroristai), Mėlyna (antiteroristai), Pilka, Žalia, Geltona (įprasta).",
           "choices": {
-            "green": "Žalia"
+            "team": "Jo komandos spalva",
+            "red": "Raudona (teroristai)",
+            "blue": "Mėlyna (antiteroristai)",
+            "gray": "Pilka",
+            "green": "Žalia",
+            "normal": "Geltona (įprasta)"
           }
         }
       }
     },
     "player~move_state": {
+      "title": "Žaidėjo judėjimo būsena",
+      "help": "Ką žaidėjas daro kojomis: stovi ant žemės, tupi, yra vandenyje (ir kaip giliai: 0 sausai, 1 kojos, 2 iki juosmens, 3 po vandeniu), ant kopėčių, ir kaip greitai juda (žeme ir aukštyn ar žemyn: kritimas neigiamas).",
+      "example": "Kai žaidėjas atsispawnina, mazgas „Žaidėjo judėjimo būsena“ nuskaitomas ir išvedamas į serverio konsolę.",
       "in": {
         "player": {
           "label": "Žaidėjas",
@@ -15194,13 +15419,32 @@
           "label": "Tupi",
           "help": "Tupi: taip arba ne."
         },
+        "water": {
+          "label": "Vandenyje",
+          "help": "Vandenyje: taip arba ne."
+        },
+        "level": {
+          "label": "Vandens lygis",
+          "help": "Vandens lygis: skaičius."
+        },
+        "ladder": {
+          "label": "Ant kopėčių",
+          "help": "Ant kopėčių: taip arba ne."
+        },
         "speed": {
           "label": "Greitis",
           "help": "Greitis: skaičius."
+        },
+        "vspeed": {
+          "label": "Vertikalus greitis",
+          "help": "Vertikalus greitis: skaičius."
         }
       }
     },
     "player~push": {
+      "title": "Pastumti",
+      "help": "Pastumia žaidėją ar esybę: kur jis taiko, kur žiūri (horizontaliai), prijungta „Kryptis“, nuo taško ar tiesiai aukštyn, jėga „Stiprumas“ (vienetais per sekundę). „Pridėti“ išlaiko jų greitį ir prideda; „Pakeisti“ jį nustato. „Kilstelėti“ prideda šiek tiek stūmimo aukštyn, kad ant žemės esančių nelaikytų trintis. Šuolių platformos, šuoliai į priekį, atmušimas.",
+      "example": "Kai prasideda raundas, paleidžiamas mazgas „Pastumti“.",
       "in": {
         "exec": {
           "help": "Paleidžia šį mazgą."
@@ -15213,8 +15457,13 @@
           "label": "Kryptis",
           "help": "Kryptis: pozicija arba kryptis (X, Y, Z). Nebūtina."
         },
+        "point": {
+          "label": "Nuo taško",
+          "help": "Nuo taško: pozicija arba kryptis (X, Y, Z). Nebūtina."
+        },
         "strength": {
-          "label": "Stiprumas"
+          "label": "Stiprumas",
+          "help": "Stiprumas: skaičius. Palik tuščią, kad būtų naudojamas nustatymas."
         }
       },
       "out": {
@@ -15223,18 +15472,39 @@
         }
       },
       "params": {
+        "along": {
+          "label": "Kryptimi",
+          "help": "Pasirink: Kur taiko, Kur žiūri (horizontaliai), „Kryptis“, Nuo taško, Tiesiai aukštyn.",
+          "choices": {
+            "aim": "Kur taiko",
+            "facing": "Kur žiūri (horizontaliai)",
+            "dir": "„Kryptis“",
+            "away": "Nuo taško",
+            "up": "Tiesiai aukštyn"
+          }
+        },
         "strength": {
-          "label": "Stiprumas"
+          "label": "Stiprumas",
+          "help": "Skaičius nuo 0 iki 3000. Jei į to paties pavadinimo jungtį įeina laidas, naudojamas jis."
         },
         "lift": {
+          "label": "Kilstelėti",
           "help": "Skaičius nuo 0 iki 1000."
         },
         "how": {
-          "label": "Kaip"
+          "label": "Kaip",
+          "help": "Pasirink: Pridėti prie greičio, Pakeisti greitį.",
+          "choices": {
+            "add": "Pridėti prie greičio",
+            "replace": "Pakeisti greitį"
+          }
         }
       }
     },
     "player~jump_rules": {
+      "title": "Šuolio taisyklės",
+      "help": "Šuolio taisyklės žaidėjui (ar visiems): blokuoti šuolius ar tupėjimą, papildomi šuoliai ore (dvigubas šuolis ir daugiau) ir automatinis bhop (laikai šuolį ir šokinėji nesulėtėdamas). Paties žaidėjo žaidimas nuspėja standartinius judesius, tad užblokuotas šuolis jo ekrane gali atrodyti kaip mažas pašokimas.",
+      "example": "Kai prasideda raundas, paleidžiamas mazgas „Šuolio taisyklės“.",
       "in": {
         "exec": {
           "help": "Paleidžia šį mazgą."
@@ -15251,29 +15521,50 @@
       },
       "params": {
         "nojump": {
+          "label": "Blokuoti šuolius",
           "help": "Įjungta arba išjungta."
         },
         "noduck": {
+          "label": "Blokuoti tupėjimą",
           "help": "Įjungta arba išjungta."
         },
         "air": {
+          "label": "Papildomi šuoliai ore",
           "help": "Skaičius nuo 0 iki 10."
         },
+        "power": {
+          "label": "Šuolio ore stiprumas",
+          "help": "Skaičius nuo 100 iki 1000."
+        },
         "bhop": {
+          "label": "Automatinis bhop",
           "help": "Įjungta arba išjungta."
         },
         "reset_death": {
+          "label": "Atgal į įprastą mirus",
           "help": "Įjungta arba išjungta."
         },
         "reset_round": {
+          "label": "Atgal į įprastą per naują raundą",
           "help": "Įjungta arba išjungta."
         }
       }
     },
     "event~grenade_thrown": {
+      "title": "Granata mesta",
+      "help": "Suveikia, kai žaidėjas meta granatą: kas, granata (esybė: jai veikia „Nustatyti granatos degiklį“, „Pastumti“, „Pašalinti esybę“), kokia rūšis ir kur. Tipas: tik ta rūšis.",
+      "example": "Mazgas „Granata mesta“ išveda savo duomenis į serverio konsolę.",
       "out": {
         "then": {
           "help": "Tęsia, kai baigta."
+        },
+        "player": {
+          "label": "Metikas",
+          "help": "Metikas: žaidėjas."
+        },
+        "grenade": {
+          "label": "Granata",
+          "help": "Granata: esybė (objektas žemėlapyje)."
         },
         "kind": {
           "label": "Rūšis",
@@ -15286,14 +15577,32 @@
       },
       "params": {
         "type": {
-          "label": "Tipas"
+          "label": "Tipas",
+          "help": "Pasirink: Bet kuri granata, HE granata, Apakinamoji granata, Dūminė granata.",
+          "choices": {
+            "any": "Bet kuri granata",
+            "he": "HE granata",
+            "flash": "Apakinamoji granata",
+            "smoke": "Dūminė granata"
+          }
         }
       }
     },
     "event~grenade_exploded": {
+      "title": "Granata sprogo",
+      "help": "Suveikia, kai mesta granata sprogsta (dūminė – kai pradeda rūkti): kas ją metė, granata, kokia rūšis ir kur. Tipas: tik ta rūšis.",
+      "example": "Mazgas „Granata sprogo“ išveda savo duomenis į serverio konsolę.",
       "out": {
         "then": {
           "help": "Tęsia, kai baigta."
+        },
+        "player": {
+          "label": "Metikas",
+          "help": "Metikas: žaidėjas."
+        },
+        "grenade": {
+          "label": "Granata",
+          "help": "Granata: esybė (objektas žemėlapyje)."
         },
         "kind": {
           "label": "Rūšis",
@@ -15306,14 +15615,28 @@
       },
       "params": {
         "type": {
-          "label": "Tipas"
+          "label": "Tipas",
+          "help": "Pasirink: Bet kuri granata, HE granata, Apakinamoji granata, Dūminė granata.",
+          "choices": {
+            "any": "Bet kuri granata",
+            "he": "HE granata",
+            "flash": "Apakinamoji granata",
+            "smoke": "Dūminė granata"
+          }
         }
       }
     },
     "ent~grenade_fuse": {
+      "title": "Nustatyti granatos degiklį",
+      "help": "Po kiek sekundžių nuo dabar mesta granata sprogs (0: iškart). Visa, kas nėra mesta granata, paliekama ramybėje.",
+      "example": "Kai prasideda raundas, paleidžiamas mazgas „Nustatyti granatos degiklį“.",
       "in": {
         "exec": {
           "help": "Paleidžia šį mazgą."
+        },
+        "grenade": {
+          "label": "Granata",
+          "help": "Granata: esybė (objektas žemėlapyje). Reikia laido."
         },
         "secs": {
           "label": "Sekundės",
@@ -15327,11 +15650,15 @@
       },
       "params": {
         "secs": {
-          "label": "Sekundės"
+          "label": "Sekundės",
+          "help": "Skaičius nuo 0 iki 60. Jei į to paties pavadinimo jungtį įeina laidas, naudojamas jis."
         }
       }
     },
     "ent~play_anim": {
+      "title": "Groti animaciją",
+      "help": "Groja animaciją (modelio seką, pagal pavadinimą ar numerį) rekvizitui, NPC ar bet kuriai modelio esybei, tam tikru greičiu (1 – įprastas), nuo pradžios ar ne; „Ciklu“ kas „Trukmė“ sekundžių pakartoja vienkartinę animaciją (ciklinės kartojasi pačios). Žaidėjus, būtybes ir einančius NPC animuoja žaidimas, tad jie grįš atgal.",
+      "example": "Kai prasideda raundas, paleidžiamas mazgas „Groti animaciją“.",
       "in": {
         "exec": {
           "help": "Paleidžia šį mazgą."
@@ -15339,6 +15666,10 @@
         "ent": {
           "label": "Esybė",
           "help": "Esybė. Reikia laido."
+        },
+        "number": {
+          "label": "Sekos numeris",
+          "help": "Sekos numeris: skaičius. Nebūtina."
         }
       },
       "out": {
@@ -15348,12 +15679,15 @@
       },
       "params": {
         "sequence": {
+          "label": "Sekos pavadinimas",
           "help": "Pavadinimas, kaip jį žino žemėlapis ar žaidimas (raidės, skaitmenys, _ . -)."
         },
         "rate": {
+          "label": "Greitis",
           "help": "Skaičius nuo 0 iki 10."
         },
         "restart": {
+          "label": "Nuo pradžios",
           "help": "Įjungta arba išjungta."
         },
         "loop": {
@@ -15361,11 +15695,15 @@
           "help": "Įjungta arba išjungta."
         },
         "length": {
+          "label": "Trukmė (sekundėmis, ciklui)",
           "help": "Skaičius nuo 0,1 iki 60."
         }
       }
     },
     "ent~attach": {
+      "title": "Pritvirtinti prie",
+      "help": "Priverčia esybę (rekvizitą, spraitą, NPC) sekti žaidėją ar kitą esybę, išlaikant poslinkį (X pirmyn – pagal pasaulį, ne pagal jų kryptį), arba tvirtinimo taške jų modelyje (nuo 0 iki 3), sekant tą tašką. Atkabinama, kai paleidžiamas „Atkabinti“, tėvinė esybė pašalinama ar miršta (jei paprašyta) arba pritvirtintoji pašalinama.",
+      "example": "Kai prasideda raundas, paleidžiamas mazgas „Pritvirtinti prie“.",
       "in": {
         "exec": {
           "help": "Paleidžia šį mazgą."
@@ -15373,6 +15711,14 @@
         "ent": {
           "label": "Esybė",
           "help": "Esybė. Reikia laido."
+        },
+        "to": {
+          "label": "Tėvinė",
+          "help": "Tėvinė: esybė (objektas žemėlapyje). Reikia laido."
+        },
+        "offset": {
+          "label": "Poslinkis",
+          "help": "Poslinkis: pozicija arba kryptis (X, Y, Z). Nebūtina."
         }
       },
       "out": {
@@ -15381,12 +15727,27 @@
         }
       },
       "params": {
+        "point": {
+          "label": "Sekti",
+          "help": "Pasirink: Jos poziciją (ir pasisukimą), Tvirtinimo taškas 0, Tvirtinimo taškas 1, Tvirtinimo taškas 2, Tvirtinimo taškas 3.",
+          "choices": {
+            "origin": "Jos poziciją (ir pasisukimą)",
+            "a0": "Tvirtinimo taškas 0",
+            "a1": "Tvirtinimo taškas 1",
+            "a2": "Tvirtinimo taškas 2",
+            "a3": "Tvirtinimo taškas 3"
+          }
+        },
         "on_death": {
+          "label": "Atkabinti, kai tėvinė miršta",
           "help": "Įjungta arba išjungta."
         }
       }
     },
     "ent~detach": {
+      "title": "Atkabinti",
+      "help": "Atkabina esybę, pritvirtintą su „Pritvirtinti prie“; ji lieka vietoje (arba krenta, jei įjungta „Kristi“).",
+      "example": "Kai prasideda raundas, paleidžiamas mazgas „Atkabinti“.",
       "in": {
         "exec": {
           "help": "Paleidžia šį mazgą."
@@ -15403,27 +15764,47 @@
       },
       "params": {
         "fall": {
+          "label": "Kristi",
           "help": "Įjungta arba išjungta."
         }
       }
     },
     "event~map_fired": {
+      "title": "Žemėlapio esybė suaktyvinta",
+      "help": "Suveikia, kai pavadinta žemėlapio esybė suaktyvinama (mygtuku, trigeriu, laikmačiu ar kita esybe) arba panaudojama: jos pavadinimas, esybė, kas ją sukėlė (žaidėjas arba niekas) ir ją suaktyvinusi esybė. Pavadinimas: tik ta esybė (tuščia: bet kuri pavadinta). Žemėlapio logika valdo režimą be ls_event.",
+      "example": "Mazgas „Žemėlapio esybė suaktyvinta“ išveda savo duomenis į serverio konsolę.",
       "out": {
         "then": {
           "help": "Tęsia, kai baigta."
         },
+        "name": {
+          "label": "Esybės pavadinimas",
+          "help": "Esybės pavadinimas: tekstas."
+        },
         "entity": {
           "label": "Esybė",
           "help": "Esybė."
+        },
+        "activator": {
+          "label": "Aktyvatorius",
+          "help": "Aktyvatorius: žaidėjas."
+        },
+        "caller": {
+          "label": "Iškvietėjas",
+          "help": "Iškvietėjas: esybė (objektas žemėlapyje)."
         }
       },
       "params": {
         "name": {
+          "label": "Esybės pavadinimas",
           "help": "Pavadinimas, kaip jį žino žemėlapis ar žaidimas (raidės, skaitmenys, _ . -)."
         }
       }
     },
     "game~remove_objectives": {
+      "title": "Pašalinti žemėlapio tikslus",
+      "help": "Pašalina žemėlapio tikslus (pažymėk, kuriuos): pirkimo zonas, bombos vietas, įkaitus, įkaitų gelbėjimo zonas, VIP saugumo zonas, pabėgimo zonas. Žaidimas tai pastebi kitą raundą (bomba neduodama, nėra įkaitų gelbėti); pašalinus pirkimo zonas, pirkimas nepersikelia į spawną. Geriausia per „Žemėlapis paleistas“.",
+      "example": "Kai prasideda raundas, paleidžiamas mazgas „Pašalinti žemėlapio tikslus“.",
       "in": {
         "exec": {
           "help": "Paleidžia šį mazgą."
@@ -15436,34 +15817,62 @@
       },
       "params": {
         "buy": {
+          "label": "Pirkimo zonos",
           "help": "Įjungta arba išjungta."
         },
         "bomb": {
+          "label": "Bombos vietos",
           "help": "Įjungta arba išjungta."
         },
         "hostages": {
+          "label": "Įkaitai",
           "help": "Įjungta arba išjungta."
         },
         "rescue": {
+          "label": "Gelbėjimo zonos",
           "help": "Įjungta arba išjungta."
         },
         "vip": {
+          "label": "VIP saugumo zonos",
           "help": "Įjungta arba išjungta."
         },
         "escape": {
+          "label": "Pabėgimo zonos",
           "help": "Įjungta arba išjungta."
         }
       }
     },
     "game~map_type": {
+      "title": "Žemėlapio tipas",
+      "help": "Koks tai dabar žemėlapis: bomb (de_), hostage (cs_), VIP (as_), escape (es_) ar kitas, pagal tai, ką jis turi; ir kiekvienas kaip taip arba ne.",
+      "example": "Kai prasideda raundas, mazgas „Žemėlapio tipas“ nuskaitomas ir išvedamas į serverio konsolę.",
       "out": {
         "type": {
           "label": "Tipas",
           "help": "Tipas: tekstas."
+        },
+        "bomb": {
+          "label": "Turi bombos vietų",
+          "help": "Turi bombos vietų: taip arba ne."
+        },
+        "hostage": {
+          "label": "Turi įkaitų",
+          "help": "Turi įkaitų: taip arba ne."
+        },
+        "vip": {
+          "label": "Turi VIP zoną",
+          "help": "Turi VIP zoną: taip arba ne."
+        },
+        "escape": {
+          "label": "Turi pabėgimo zoną",
+          "help": "Turi pabėgimo zoną: taip arba ne."
         }
       }
     },
     "event~weapon_switched": {
+      "title": "Ginklas perjungtas",
+      "help": "Suveikia, kai žaidėjas išsitraukia ginklą (perjungimas, paimtas ginklas, patenkantis į ranką, spawnas): žaidėjas, naujas ginklas ir ankstesnis (trumpi pavadinimai: ak47, knife; tuščia, kai nebuvo), ir ginklo esybė.",
+      "example": "Mazgas „Ginklas perjungtas“ išveda savo duomenis į serverio konsolę.",
       "out": {
         "then": {
           "help": "Tęsia, kai baigta."
@@ -15471,10 +15880,25 @@
         "player": {
           "label": "Žaidėjas",
           "help": "Žaidėjas."
+        },
+        "new": {
+          "label": "Naujas ginklas",
+          "help": "Naujas ginklas: tekstas."
+        },
+        "old": {
+          "label": "Senas ginklas",
+          "help": "Senas ginklas: tekstas."
+        },
+        "weapon": {
+          "label": "Ginklo esybė",
+          "help": "Ginklo esybė: esybė (objektas žemėlapyje)."
         }
       }
     },
     "game~voice_rules": {
+      "title": "Balso taisyklės",
+      "help": "Kas ką girdi balso pokalbyje: visi, tik komandos draugai, mirę tik mirusius ir gyvi tik gyvus arba tik esantys tam tikru atstumu (0: bet kokiu atstumu, su kitomis taisyklėmis). Stebėtojai girdi stebėtojus. „Balso išimtis“ tai pakeičia vienam žaidėjui; „Nutildyti balsą“ vis tiek nutildo.",
+      "example": "Kai prasideda raundas, paleidžiamas mazgas „Balso taisyklės“.",
       "in": {
         "exec": {
           "help": "Paleidžia šį mazgą."
@@ -15487,13 +15911,26 @@
       },
       "params": {
         "who": {
+          "label": "Kas girdi",
+          "help": "Pasirink: Visi girdi visus, Tik komandos draugai, Mirę su mirusiais, gyvi su gyvais, Komandos draugai, o mirę su mirusiais, Tik tam tikru atstumu.",
           "choices": {
-            "team": "Tik komandos draugai"
+            "all": "Visi girdi visus",
+            "team": "Tik komandos draugai",
+            "life": "Mirę su mirusiais, gyvi su gyvais",
+            "team_life": "Komandos draugai, o mirę su mirusiais",
+            "near": "Tik tam tikru atstumu"
           }
+        },
+        "dist": {
+          "label": "Atstumu (vienetais, 0: bet kokiu)",
+          "help": "Skaičius nuo 0 iki 8192."
         }
       }
     },
     "player~voice_override": {
+      "title": "Balso išimtis",
+      "help": "Pakeičia „Balso taisyklės“ vienam žaidėjui: jį girdi visi, niekas, jis girdi visus arba vėl pagal taisykles.",
+      "example": "Kai žaidėjas atsispawnina, paleidžiamas mazgas „Balso išimtis“.",
       "in": {
         "exec": {
           "help": "Paleidžia šį mazgą."
@@ -15507,9 +15944,24 @@
         "then": {
           "help": "Tęsia, kai baigta."
         }
+      },
+      "params": {
+        "how": {
+          "label": "Išimtis",
+          "help": "Pasirink: Jį girdi visi, Jo negirdi niekas, Jis girdi visus, Vėl pagal taisykles.",
+          "choices": {
+            "heard": "Jį girdi visi",
+            "silent": "Jo negirdi niekas",
+            "hears": "Jis girdi visus",
+            "rules": "Vėl pagal taisykles"
+          }
+        }
       }
     },
     "msg~radio": {
+      "title": "Groti radiją",
+      "help": "Groja vieną iš žaidimo radijo frazių ar diktoriaus žodžių žaidėjui, komandai ar visiems, su radijo tekstu čate (kaip „Nuo“, jei prijungtas žaidėjas). Tik paties žaidimo garsai: nieko įkelti nereikia.",
+      "example": "Kai prasideda raundas, paleidžiamas mazgas „Groti radiją“.",
       "in": {
         "exec": {
           "help": "Paleidžia šį mazgą."
@@ -15519,7 +15971,8 @@
           "help": "Žaidėjas. Nebūtina."
         },
         "from": {
-          "label": "Iš"
+          "label": "Iš",
+          "help": "Nuo: žaidėjas. Nebūtina."
         }
       },
       "out": {
@@ -15528,29 +15981,83 @@
         }
       },
       "params": {
+        "line": {
+          "label": "Frazė",
+          "help": "Pasirink: Go go go!, Team, fall back!, Stick together, team., Get in position and wait., Storm the front!, Report in, team., Affirmative / Roger that., Roger that., Enemy spotted., Need backup., Sector clear., I'm in position. ir dar 20.",
+          "choices": {
+            "go": "Go go go!",
+            "fallback": "Team, fall back!",
+            "sticktog": "Stick together, team.",
+            "getinpos": "Get in position and wait.",
+            "stormfront": "Storm the front!",
+            "reportin": "Report in, team.",
+            "affirm": "Affirmative / Roger that.",
+            "roger": "Roger that.",
+            "enemyspot": "Enemy spotted.",
+            "backup": "Need backup.",
+            "clear": "Sector clear.",
+            "inpos": "I'm in position.",
+            "reportingin": "Reporting in.",
+            "blow": "Get out of there, it's gonna blow!",
+            "negative": "Negative.",
+            "enemydown": "Enemy down.",
+            "coverme": "Cover me!",
+            "takepoint": "You take the point.",
+            "position": "Hold this position.",
+            "regroup": "Regroup, team.",
+            "followme": "Follow me.",
+            "takingfire": "Taking fire, need assistance!",
+            "fireinhole": "Fire in the hole!",
+            "a_terwin": "Diktorius: Terrorists win!",
+            "a_ctwin": "Diktorius: Counter-Terrorists win!",
+            "a_draw": "Diktorius: Round draw.",
+            "a_bombpl": "Diktorius: The bomb has been planted.",
+            "a_bombdef": "Diktorius: The bomb has been defused.",
+            "a_rescued": "Diktorius: All hostages have been rescued.",
+            "a_letsgo": "Diktorius: Let's go! (raundo pradžia)",
+            "a_locknload": "Diktorius: Lock and load.",
+            "a_moveout": "Diktorius: Move out."
+          }
+        },
         "to": {
           "label": "Į",
+          "help": "Pasirink: Visi (arba „Žaidėjas“), Teroristai, Antiteroristai.",
           "choices": {
+            "all": "Visi (arba „Žaidėjas“)",
             "t": "Teroristai",
             "ct": "Antiteroristai"
           }
         },
         "text": {
+          "label": "Rodyti radijo tekstą",
           "help": "Įjungta arba išjungta."
         }
       }
     },
     "player~in_zone": {
+      "title": "Ar žemėlapio zonoje",
+      "help": "Ar žaidėjas dabar yra vienoje iš žemėlapio zonų: pirkimo zonoje, bombos vietoje, įkaitų gelbėjimo zonoje, pabėgimo zonoje ar VIP saugumo zonoje (paties žemėlapio, kaip jas mato žaidimas).",
+      "example": "Kai žaidėjas atsispawnina, mazgas „Ar žemėlapio zonoje“ nuskaitomas ir išvedamas į serverio konsolę.",
       "in": {
         "player": {
           "label": "Žaidėjas",
           "help": "Žaidėjas. Reikia laido."
         }
       },
+      "out": {
+        "out": {
+          "label": "Joje",
+          "help": "Joje: taip arba ne."
+        }
+      },
       "params": {
         "zone": {
           "label": "Zona",
+          "help": "Pasirink: Pirkimo zona, Bombos vieta, Įkaitų gelbėjimo zona, Pabėgimo zona, VIP saugumo zona.",
           "choices": {
+            "buy": "Pirkimo zona",
+            "bomb": "Bombos vieta",
+            "rescue": "Įkaitų gelbėjimo zona",
             "escape": "Pabėgimo zona",
             "vip": "VIP saugumo zona"
           }
@@ -15558,6 +16065,9 @@
       }
     },
     "event~zone_enter": {
+      "title": "Įeita į žemėlapio zoną",
+      "help": "Suveikia, kai gyvas žaidėjas įeina į vieną iš žemėlapio zonų (tikrinama keturis kartus per sekundę).",
+      "example": "Mazgas „Įeita į žemėlapio zoną“ išveda savo duomenis į serverio konsolę.",
       "out": {
         "then": {
           "help": "Tęsia, kai baigta."
@@ -15570,7 +16080,11 @@
       "params": {
         "zone": {
           "label": "Zona",
+          "help": "Pasirink: Pirkimo zona, Bombos vieta, Įkaitų gelbėjimo zona, Pabėgimo zona, VIP saugumo zona.",
           "choices": {
+            "buy": "Pirkimo zona",
+            "bomb": "Bombos vieta",
+            "rescue": "Įkaitų gelbėjimo zona",
             "escape": "Pabėgimo zona",
             "vip": "VIP saugumo zona"
           }
@@ -15578,6 +16092,9 @@
       }
     },
     "event~zone_leave": {
+      "title": "Išeita iš žemėlapio zonos",
+      "help": "Suveikia, kai gyvas žaidėjas išeina iš vienos iš žemėlapio zonų (tikrinama keturis kartus per sekundę).",
+      "example": "Mazgas „Išeita iš žemėlapio zonos“ išveda savo duomenis į serverio konsolę.",
       "out": {
         "then": {
           "help": "Tęsia, kai baigta."
@@ -15590,7 +16107,11 @@
       "params": {
         "zone": {
           "label": "Zona",
+          "help": "Pasirink: Pirkimo zona, Bombos vieta, Įkaitų gelbėjimo zona, Pabėgimo zona, VIP saugumo zona.",
           "choices": {
+            "buy": "Pirkimo zona",
+            "bomb": "Bombos vieta",
+            "rescue": "Įkaitų gelbėjimo zona",
             "escape": "Pabėgimo zona",
             "vip": "VIP saugumo zona"
           }
@@ -15598,6 +16119,9 @@
       }
     },
     "msg~info_window": {
+      "title": "Rodyti informacijos langą",
+      "help": "Atidaro žaidėjui žaidimo informacijos langą (tą, kurį naudoja serverio dienos žinutė) su antrašte ir tekstu: pirmiausia tekstas iš čia, tada prijungtas „Tekstas“ (iš duomenų lentelės ar „Formatuoti tekstą“). [br] pradeda naują eilutę, [b]...[b] paryškina žodžius. Tik paprastas tekstas: niekada ne tinklalapis ar nuoroda.",
+      "example": "Kai žaidėjas atsispawnina, paleidžiamas mazgas „Rodyti informacijos langą“.",
       "in": {
         "exec": {
           "help": "Paleidžia šį mazgą."
@@ -15607,6 +16131,7 @@
           "help": "Žaidėjas. Reikia laido."
         },
         "more": {
+          "label": "Tekstas",
           "help": "Tekstas. Nebūtina."
         }
       },
@@ -15627,6 +16152,9 @@
       }
     },
     "npc~move_to": {
+      "title": "NPC eina į",
+      "help": "Iškart pasiunčia NPC eiti (ar bėgti) prie esybės ar taško žemėlapio botų navigacija (tiesiai, kai žemėlapis jos neturi), žiūrint ten, kur eina. „Atvyko“ paleidžiama, kai pasiekia, „Nepavyko“ – kai negali (nėra kelio, įstrigo ar per ilgai). Tada grįžta prie to, ką darė, arba lieka ten.",
+      "example": "Kai prasideda raundas, paleidžiamas mazgas „NPC eina į“.",
       "in": {
         "exec": {
           "help": "Paleidžia šį mazgą."
@@ -15638,11 +16166,19 @@
         "to": {
           "label": "Iki esybės",
           "help": "Iki esybės: esybė (objektas žemėlapyje). Nebūtina."
+        },
+        "pos": {
+          "label": "Arba taškas",
+          "help": "Arba taškas: pozicija arba kryptis (X, Y, Z)."
         }
       },
       "out": {
         "then": {
           "help": "Tęsia, kai baigta."
+        },
+        "arrived": {
+          "label": "Atvyko",
+          "help": "Paleidžiama, kai pasiekia."
         },
         "failed": {
           "label": "Nepavyko",
@@ -15651,14 +16187,23 @@
       },
       "params": {
         "speed": {
-          "label": "Greitis"
+          "label": "Greitis",
+          "help": "Pasirink: Eiti, Bėgti.",
+          "choices": {
+            "walk": "Eiti",
+            "run": "Bėgti"
+          }
         },
         "stay": {
+          "label": "Po to likti ten",
           "help": "Įjungta arba išjungta."
         }
       }
     },
     "npc~follow_path": {
+      "title": "NPC seka kelią",
+      "help": "Siunčia NPC per taškus paeiliui: pozicijų masyvą arba žemėlapio path_track grandinę pagal pirmojo pavadinimą. „Taške“ paleidžiama kiekviename taške, „Baigta“ – pabaigoje (niekada su „Ciklu“), „Nepavyko“ – kai negali užeiti ant kelio. Tada grįžta prie to, ką darė, arba lieka ten.",
+      "example": "Kai prasideda raundas, paleidžiamas mazgas „NPC seka kelią“.",
       "in": {
         "exec": {
           "help": "Paleidžia šį mazgą."
@@ -15666,11 +16211,19 @@
         "npc": {
           "label": "NPC",
           "help": "NPC: esybė (objektas žemėlapyje). Reikia laido."
+        },
+        "points": {
+          "label": "Taškai",
+          "help": "Taškai: pozicijų ar krypčių (X, Y, Z) sąrašas. Nebūtina."
         }
       },
       "out": {
         "then": {
           "help": "Tęsia, kai baigta."
+        },
+        "point": {
+          "label": "Taške",
+          "help": "Paleidžiama kiekviename pasiektame taške."
         },
         "finished": {
           "label": "Baigta",
@@ -15683,21 +16236,31 @@
       },
       "params": {
         "track": {
+          "label": "Arba path_track (pirmojo pavadinimas)",
           "help": "Pavadinimas, kaip jį žino žemėlapis ar žaidimas (raidės, skaitmenys, _ . -)."
         },
         "speed": {
-          "label": "Greitis"
+          "label": "Greitis",
+          "help": "Pasirink: Eiti, Bėgti.",
+          "choices": {
+            "walk": "Eiti",
+            "run": "Bėgti"
+          }
         },
         "loop": {
           "label": "Ciklu",
           "help": "Įjungta arba išjungta."
         },
         "stay": {
+          "label": "Likti pabaigoje",
           "help": "Įjungta arba išjungta."
         }
       }
     },
     "npc~stop": {
+      "title": "NPC sustoja",
+      "help": "Sustabdo NPC „NPC eina į“ ar „NPC seka kelią“ ten, kur jis yra (nei „Atvyko“, nei „Nepavyko“ nepaleidžiama); jis grįžta prie to, ką darė, arba lieka.",
+      "example": "Kai prasideda raundas, paleidžiamas mazgas „NPC sustoja“.",
       "in": {
         "exec": {
           "help": "Paleidžia šį mazgą."
@@ -15714,11 +16277,15 @@
       },
       "params": {
         "stay": {
+          "label": "Likti ten",
           "help": "Įjungta arba išjungta."
         }
       }
     },
     "game~round_end_rules": {
+      "title": "Raundo pabaigos taisyklės",
+      "help": "Neleidžia raundams baigtis patiems: kai komanda išnaikinama, kai baigiasi laikas arba bet kuriuo iš šių atvejų (tada raundas baigiasi tik per „Baigti raundą“). „Baigiasi kaip įprasta“ tai atšaukia; naujas režimas prasideda kaip įprasta.",
+      "example": "Kai prasideda raundas, paleidžiamas mazgas „Raundo pabaigos taisyklės“.",
       "in": {
         "exec": {
           "help": "Paleidžia šį mazgą."
@@ -15728,9 +16295,24 @@
         "then": {
           "help": "Tęsia, kai baigta."
         }
+      },
+      "params": {
+        "rule": {
+          "label": "Raundai nesibaigia, kai",
+          "help": "Pasirink: (Baigiasi kaip įprasta), Komanda išnaikinama, Baigiasi laikas, Bet kuris (baigia tik „Baigti raundą“).",
+          "choices": {
+            "normal": "(Baigiasi kaip įprasta)",
+            "elim": "Komanda išnaikinama",
+            "time": "Baigiasi laikas",
+            "both": "Bet kuris (baigia tik „Baigti raundą“)"
+          }
+        }
       }
     },
     "player~has_flag": {
+      "title": "Ar turi admino vėliavėlę",
+      "help": "Ar žaidėjas turi šią admino vėliavėlę (iš serverio adminų sąrašo): kick, ban, žemėlapio keitimas, savas lygis ir pan.",
+      "example": "Kai žaidėjas atsispawnina, mazgas „Ar turi admino vėliavėlę“ nuskaitomas ir išvedamas į serverio konsolę.",
       "in": {
         "player": {
           "label": "Žaidėjas",
@@ -15742,9 +16324,41 @@
           "label": "Turi",
           "help": "Turi: taip arba ne."
         }
+      },
+      "params": {
+        "flag": {
+          "label": "Vėliavėlė",
+          "help": "Pasirink: Imunitetas (a), Rezervuota vieta (b), Išmesti (c), Užbaninti (d), Nužudyti ir pliaukštelėti (e), Keisti žemėlapį (f), Keisti nustatymus (g), Serverio konfigūracija (h), Adminų čatas (i), Pradėti balsavimus (j), Serverio slaptažodis (k), RCON (l) ir dar 9.",
+          "choices": {
+            "a": "Imunitetas (a)",
+            "b": "Rezervuota vieta (b)",
+            "c": "Išmesti (c)",
+            "d": "Užbaninti (d)",
+            "e": "Nužudyti ir pliaukštelėti (e)",
+            "f": "Keisti žemėlapį (f)",
+            "g": "Keisti nustatymus (g)",
+            "h": "Serverio konfigūracija (h)",
+            "i": "Adminų čatas (i)",
+            "j": "Pradėti balsavimus (j)",
+            "k": "Serverio slaptažodis (k)",
+            "l": "RCON (l)",
+            "m": "Savas lygis A (m)",
+            "n": "Savas lygis B (n)",
+            "o": "Savas lygis C (o)",
+            "p": "Savas lygis D (p)",
+            "q": "Savas lygis E (q)",
+            "r": "Savas lygis F (r)",
+            "s": "Savas lygis G (s)",
+            "t": "Savas lygis H (t)",
+            "u": "Meniu (u)"
+          }
+        }
       }
     },
     "game~start_vote": {
+      "title": "Pradėti balsavimą",
+      "help": "Kelioms sekundėms užduoda visiems (ar komandai, ar gyviesiems) klausimą su 2–8 atsakymais; tada paleidžia laimėjusio atsakymo išvestį, „Lygiosios“ arba „Nėra balsų“. Botai balsuoja atsitiktinai, jei įjungta „Botai balsuoja“. Vienu metu tik vienas balsavimas ir niekada per serverio žemėlapio ar režimo balsavimą (tada paleidžiama „Nėra balsų“). „Balsų skaičius“ nuskaito rezultatą.",
+      "example": "Kai prasideda raundas, paleidžiamas mazgas „Pradėti balsavimą“.",
       "in": {
         "exec": {
           "help": "Paleidžia šį mazgą."
@@ -15753,55 +16367,147 @@
       "out": {
         "then": {
           "help": "Tęsia, kai baigta."
+        },
+        "w1": {
+          "label": "1",
+          "help": "Paleidžiama, kai laimi 1 atsakymas."
+        },
+        "w2": {
+          "label": "2",
+          "help": "Paleidžiama, kai laimi 2 atsakymas."
+        },
+        "w3": {
+          "label": "3",
+          "help": "Paleidžiama, kai laimi 3 atsakymas."
+        },
+        "w4": {
+          "label": "4",
+          "help": "Paleidžiama, kai laimi 4 atsakymas."
+        },
+        "w5": {
+          "label": "5",
+          "help": "Paleidžiama, kai laimi 5 atsakymas."
+        },
+        "w6": {
+          "label": "6",
+          "help": "Paleidžiama, kai laimi 6 atsakymas."
+        },
+        "w7": {
+          "label": "7",
+          "help": "Paleidžiama, kai laimi 7 atsakymas."
+        },
+        "w8": {
+          "label": "8",
+          "help": "Paleidžiama, kai laimi 8 atsakymas."
+        },
+        "tie": {
+          "label": "Lygiosios",
+          "help": "Paleidžiama, kai geriausi atsakymai surenka po lygiai."
+        },
+        "none": {
+          "label": "Nėra balsų",
+          "help": "Paleidžiama, kai niekas nebalsavo arba jau vyko kitas balsavimas."
         }
       },
       "params": {
         "question": {
+          "label": "Klausimas",
           "help": "Tekstas: raidės, skaitmenys, tarpai ir paprasti skyrybos ženklai."
         },
+        "count": {
+          "label": "Atsakymai",
+          "help": "Skaičius nuo 2 iki 8."
+        },
         "o1": {
+          "label": "1 atsakymas",
           "help": "Tekstas: raidės, skaitmenys, tarpai ir paprasti skyrybos ženklai."
         },
         "o2": {
+          "label": "2 atsakymas",
           "help": "Tekstas: raidės, skaitmenys, tarpai ir paprasti skyrybos ženklai."
         },
         "o3": {
+          "label": "3 atsakymas",
           "help": "Tekstas: raidės, skaitmenys, tarpai ir paprasti skyrybos ženklai."
         },
         "o4": {
+          "label": "4 atsakymas",
           "help": "Tekstas: raidės, skaitmenys, tarpai ir paprasti skyrybos ženklai."
         },
         "o5": {
+          "label": "5 atsakymas",
           "help": "Tekstas: raidės, skaitmenys, tarpai ir paprasti skyrybos ženklai."
         },
         "o6": {
+          "label": "6 atsakymas",
           "help": "Tekstas: raidės, skaitmenys, tarpai ir paprasti skyrybos ženklai."
         },
         "o7": {
+          "label": "7 atsakymas",
           "help": "Tekstas: raidės, skaitmenys, tarpai ir paprasti skyrybos ženklai."
         },
         "o8": {
+          "label": "8 atsakymas",
           "help": "Tekstas: raidės, skaitmenys, tarpai ir paprasti skyrybos ženklai."
         },
         "secs": {
-          "label": "Sekundės"
+          "label": "Sekundės",
+          "help": "Skaičius nuo 5 iki 60."
         },
         "who": {
+          "label": "Kas balsuoja",
+          "help": "Pasirink: Visi, Teroristai, Antiteroristai, Gyvieji.",
           "choices": {
             "all": "Visi",
             "t": "Teroristai",
-            "ct": "Antiteroristai"
+            "ct": "Antiteroristai",
+            "alive": "Gyvieji"
           }
         },
         "bots": {
+          "label": "Botai balsuoja",
           "help": "Įjungta arba išjungta."
         }
       }
     },
+    "game~vote_count": {
+      "title": "Balsų skaičius",
+      "help": "Kiek balsų atsakymas gavo paskutiniame „Pradėti balsavimą“ (0: visi balsai).",
+      "example": "Kai prasideda raundas, mazgas „Balsų skaičius“ nuskaitomas ir išvedamas į serverio konsolę.",
+      "in": {
+        "option": {
+          "label": "Atsakymas",
+          "help": "Atsakymas: skaičius. Palik tuščią, kad būtų naudojamas nustatymas."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Balsai",
+          "help": "Balsai: skaičius."
+        }
+      },
+      "params": {
+        "option": {
+          "label": "Atsakymas (0: visi)",
+          "help": "Skaičius nuo 0 iki 8. Jei į to paties pavadinimo jungtį įeina laidas, naudojamas jis."
+        }
+      }
+    },
     "hostage~follow": {
+      "title": "Įkaitas seka",
+      "help": "Priverčia įkaitą sekti žaidėją (lyg šis būtų paspaudęs ant jo USE), bet kurios komandos.",
+      "example": "Kai žaidėjas atsispawnina, paleidžiamas mazgas „Įkaitas seka“.",
       "in": {
         "exec": {
           "help": "Paleidžia šį mazgą."
+        },
+        "hostage": {
+          "label": "Įkaitas",
+          "help": "Įkaitas: esybė (objektas žemėlapyje). Reikia laido."
+        },
+        "player": {
+          "label": "Vedlys",
+          "help": "Vedlys: žaidėjas. Reikia laido."
         }
       },
       "out": {
@@ -15811,9 +16517,16 @@
       }
     },
     "hostage~stop": {
+      "title": "Įkaitas sustoja",
+      "help": "Priverčia įkaitą nustoti sekti ir laukti vietoje.",
+      "example": "Kai prasideda raundas, paleidžiamas mazgas „Įkaitas sustoja“.",
       "in": {
         "exec": {
           "help": "Paleidžia šį mazgą."
+        },
+        "hostage": {
+          "label": "Įkaitas",
+          "help": "Įkaitas: esybė (objektas žemėlapyje). Reikia laido."
         }
       },
       "out": {
@@ -15822,12 +16535,37 @@
         }
       }
     },
+    "hostage~is_following": {
+      "title": "Ar seka",
+      "help": "Ar įkaitas ką nors seka, ir ką.",
+      "example": "Kai prasideda raundas, mazgas „Ar seka“ nuskaitomas ir išvedamas į serverio konsolę.",
+      "in": {
+        "hostage": {
+          "label": "Įkaitas",
+          "help": "Įkaitas: esybė (objektas žemėlapyje). Reikia laido."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Seka",
+          "help": "Seka: taip arba ne."
+        },
+        "leader": {
+          "label": "Vedlys",
+          "help": "Vedlys: žaidėjas."
+        }
+      }
+    },
     "botctl~add": {
+      "title": "Pridėti botų",
+      "help": "Prideda botų per pačių botų smegenų komandas: kiek, į kurią komandą, kokio lygio (tik naujiems botams). Niekada ne daugiau nei laisvų vietų (viena paliekama žmogui). Hosto botų skaičius grįžta per kitą žemėlapį.",
+      "example": "Kai prasideda raundas, paleidžiamas mazgas „Pridėti botų“.",
       "in": {
         "exec": {
           "help": "Paleidžia šį mazgą."
         },
         "count": {
+          "label": "Kiek",
           "help": "Kiek: skaičius. Palik tuščią, kad būtų naudojamas nustatymas."
         }
       },
@@ -15837,21 +16575,42 @@
         }
       },
       "params": {
+        "count": {
+          "label": "Kiek",
+          "help": "Skaičius nuo 1 iki 31. Jei į to paties pavadinimo jungtį įeina laidas, naudojamas jis."
+        },
         "team": {
           "label": "Komanda",
+          "help": "Pasirink: Bet kuri (žaidimas subalansuoja), Teroristai, Antiteroristai.",
           "choices": {
+            "any": "Bet kuri (žaidimas subalansuoja)",
             "t": "Teroristai",
             "ct": "Antiteroristai"
+          }
+        },
+        "skill": {
+          "label": "Sunkumas",
+          "help": "Pasirink: Hosto nustatymas, Lengvas, Normalus, Sunkus, Ekspertas.",
+          "choices": {
+            "host": "Hosto nustatymas",
+            "0": "Lengvas",
+            "1": "Normalus",
+            "2": "Sunkus",
+            "3": "Ekspertas"
           }
         }
       }
     },
     "botctl~remove": {
+      "title": "Pašalinti botus",
+      "help": "Pašalina botus iš serverio (tam tikros komandos ar bet kurios), sumažindamas botų skaičių, kad šiame žemėlapyje jie negrįžtų. Hosto botų skaičius grįžta per kitą žemėlapį.",
+      "example": "Kai prasideda raundas, paleidžiamas mazgas „Pašalinti botus“.",
       "in": {
         "exec": {
           "help": "Paleidžia šį mazgą."
         },
         "count": {
+          "label": "Kiek",
           "help": "Kiek: skaičius. Palik tuščią, kad būtų naudojamas nustatymas."
         }
       },
@@ -15861,9 +16620,15 @@
         }
       },
       "params": {
+        "count": {
+          "label": "Kiek",
+          "help": "Skaičius nuo 1 iki 31. Jei į to paties pavadinimo jungtį įeina laidas, naudojamas jis."
+        },
         "team": {
           "label": "Komanda",
+          "help": "Pasirink: Bet kuri komanda, Teroristai, Antiteroristai.",
           "choices": {
+            "any": "Bet kuri komanda",
             "t": "Teroristai",
             "ct": "Antiteroristai"
           }
@@ -15871,15 +16636,21 @@
       }
     },
     "fx~beam_ents": {
+      "title": "Spindulys tarp esybių",
+      "help": "Kelias sekundes rodomas spindulys nuo vieno žaidėjo ar esybės iki kito, sekantis abu, kai jie juda. Efektai praleidžiami (derintuvas tai praneša), kai jų viename serverio kadre daugiau nei 24, kad daug iš karto negalėtų užtvindyti žaidėjų žaidimų.",
+      "risk": "Kiekvienas spindulys yra laikinas efektas kiekvieno žaidėjo žaidime, kuris turi bendrą ribą; viršijus 24 efektus viename serverio kadre, likę praleidžiami.",
+      "example": "Kai prasideda raundas, paleidžiamas mazgas „Spindulys tarp esybių“.",
       "in": {
         "exec": {
           "help": "Paleidžia šį mazgą."
         },
         "a": {
-          "label": "Iš"
+          "label": "Iš",
+          "help": "Iš: esybė (objektas žemėlapyje). Reikia laido."
         },
         "b": {
-          "label": "Į"
+          "label": "Į",
+          "help": "Į: esybė (objektas žemėlapyje). Reikia laido."
         }
       },
       "out": {
@@ -15904,14 +16675,20 @@
           "help": "Skaičius nuo 0,1 iki 25."
         },
         "width": {
-          "label": "Plotis"
+          "label": "Plotis",
+          "help": "Skaičius nuo 1 iki 100."
         },
         "noise": {
+          "label": "Virpėjimas",
           "help": "Skaičius nuo 0 iki 100."
         }
       }
     },
     "fx~icon_over": {
+      "title": "Piktograma virš žaidėjo",
+      "help": "Spraitas, plūduriuojantis virš žaidėjo galvos (paties žaidimo, pvz., sprites/iplayervip.spr, arba tavo), kelias sekundes arba kol pašalinamas (0), matomas visiems, komandai ar tik „Žiūrovas“. „Pašalinti“ nuima piktogramas nuo to žaidėjo.",
+      "more": "Piktograma seka žaidėjo galvą kiekvieno ją matančiojo ekrane. Matoma komandai – tai komandai, kuri yra rodymo momentu. Serveryje nesantis spraito failas praleidžiamas (nieko nerodoma).",
+      "example": "Kai žaidėjas atsispawnina, paleidžiamas mazgas „Piktograma virš žaidėjo“.",
       "in": {
         "exec": {
           "help": "Paleidžia šį mazgą."
@@ -15919,6 +16696,10 @@
         "player": {
           "label": "Žaidėjas",
           "help": "Žaidėjas. Reikia laido."
+        },
+        "viewer": {
+          "label": "Žiūrovas",
+          "help": "Žiūrovas: žaidėjas. Nebūtina."
         }
       },
       "out": {
@@ -15928,29 +16709,41 @@
       },
       "params": {
         "do": {
-          "label": "Veiksmas"
+          "label": "Veiksmas",
+          "help": "Pasirink: Rodyti, Pašalinti.",
+          "choices": {
+            "show": "Rodyti",
+            "remove": "Pašalinti"
+          }
         },
         "sprite": {
           "label": "Spraitas",
           "help": "Pasirenkama iš paties režimo dalių."
         },
         "secs": {
+          "label": "Sekundės (0: kol pašalinama)",
           "help": "Skaičius nuo 0 iki 600."
         },
         "height": {
-          "label": "Aukštis virš"
+          "label": "Aukštis virš",
+          "help": "Skaičius nuo 0 iki 200."
         },
         "who": {
           "label": "Kas mato",
+          "help": "Pasirink: Visi, Teroristai, Antiteroristai, Tik žiūrovas.",
           "choices": {
             "all": "Visi",
             "t": "Teroristai",
-            "ct": "Antiteroristai"
+            "ct": "Antiteroristai",
+            "player": "Tik žiūrovas"
           }
         }
       }
     },
     "fx~sprite_at": {
+      "title": "Spraitas vietoje",
+      "help": "Vieną kartą parodo spraitą pozicijoje ar ties esybe (paties žaidimo ar tavo), tam tikro dydžio ir ryškumo.",
+      "example": "Kai prasideda raundas, paleidžiamas mazgas „Spraitas vietoje“.",
       "in": {
         "exec": {
           "help": "Paleidžia šį mazgą."
@@ -15979,11 +16772,15 @@
           "help": "Skaičius nuo 0,1 iki 25."
         },
         "bright": {
+          "label": "Ryškumas",
           "help": "Skaičius nuo 0 iki 255."
         }
       }
     },
     "fx~tracer": {
+      "title": "Trasa",
+      "help": "Trasuojančios kulkos ruožas nuo vienos pozicijos iki kitos.",
+      "example": "Kai prasideda raundas, paleidžiamas mazgas „Trasa“.",
       "in": {
         "exec": {
           "help": "Paleidžia šį mazgą."
@@ -16004,6 +16801,10 @@
       }
     },
     "hud~radar_blip": {
+      "title": "Taškas radare",
+      "help": "Taškas žaidėjų radare pozicijoje ar ties esybe (visų, komandos ar tik „Žiūrovas“), arba jį nuima. Įkaitų taškai: keturios vietos, kiekvienoje po tašką (įkaitų žemėlapio tikrieji įkaitai dalijasi žaidimo taškais). Bombos taškas: vienas, išmestos bombos taškas (žaidimas jį perkelia, kai tikroji bomba išmetama ar paimama).",
+      "more": "Radare telpa tik keli taškai: keturi įkaitų taškai (vietos 1–4) ir vienas išmestos bombos taškas. Įkaitų žemėlapyje tikrieji įkaitai naudoja tokius pat taškus. Žaidimas perpiešia bombos tašką, kai tikroji bomba išmetama ar paimama.",
+      "example": "Kai prasideda raundas, paleidžiamas mazgas „Taškas radare“.",
       "in": {
         "exec": {
           "help": "Paleidžia šį mazgą."
@@ -16015,6 +16816,10 @@
         "pos": {
           "label": "Pozicija",
           "help": "Pozicija. Nebūtina."
+        },
+        "viewer": {
+          "label": "Žiūrovas",
+          "help": "Žiūrovas: žaidėjas. Nebūtina."
         }
       },
       "out": {
@@ -16024,22 +16829,49 @@
       },
       "params": {
         "do": {
-          "label": "Veiksmas"
+          "label": "Veiksmas",
+          "help": "Pasirink: Rodyti, Nuimti.",
+          "choices": {
+            "show": "Rodyti",
+            "clear": "Nuimti"
+          }
+        },
+        "kind": {
+          "label": "Taškas",
+          "help": "Pasirink: Įkaito taškas, Bombos taškas.",
+          "choices": {
+            "hostage": "Įkaito taškas",
+            "bomb": "Bombos taškas"
+          }
+        },
+        "slot": {
+          "label": "Vieta (įkaitų taškai)",
+          "help": "Pasirink: 1, 2, 3, 4."
         },
         "who": {
           "label": "Kas mato",
+          "help": "Pasirink: Visi, Teroristai, Antiteroristai, Tik žiūrovas.",
           "choices": {
             "all": "Visi",
             "t": "Teroristai",
-            "ct": "Antiteroristai"
+            "ct": "Antiteroristai",
+            "player": "Tik žiūrovas"
           }
         }
       }
     },
     "hud~team_score": {
+      "title": "Rodyti komandos rezultatą",
+      "help": "Rodo komandos rezultatą visų rezultatų lentelėje (tik skaičius: paties žaidimo laimėtų raundų skaičius nesikeičia ir vėl rodomas pasibaigus kitam raundui).",
+      "more": "Tik rodomas skaičius: žaidimas saugo savo laimėtų raundų skaičių ir vėl jį rodo kito raundo pabaigoje.",
+      "example": "Kai prasideda raundas, paleidžiamas mazgas „Rodyti komandos rezultatą“.",
       "in": {
         "exec": {
           "help": "Paleidžia šį mazgą."
+        },
+        "score": {
+          "label": "Rezultatas",
+          "help": "Rezultatas: skaičius. Palik tuščią, kad būtų naudojamas nustatymas."
         }
       },
       "out": {
@@ -16055,10 +16887,18 @@
             "t": "Teroristai",
             "ct": "Antiteroristai"
           }
+        },
+        "score": {
+          "label": "Rezultatas",
+          "help": "Skaičius nuo 0 iki 32767. Jei į to paties pavadinimo jungtį įeina laidas, naudojamas jis."
         }
       }
     },
     "world~weather": {
+      "title": "Nustatyti orus",
+      "help": "Lietus, sniegas ar giedra visiems arba vienam žaidėjui, išlieka per respawnus (Counter-Strike 1.6 ir Condition Zero tai piešia; kiek – priklauso nuo žaidėjo nustatymų).",
+      "more": "Žaidėjai, kurių nustatymuose orų efektai išjungti, nieko nemato; tai tik vaizdas (be garsų, be sulėtėjimo).",
+      "example": "Kai prasideda raundas, paleidžiamas mazgas „Nustatyti orus“.",
       "in": {
         "exec": {
           "help": "Paleidžia šį mazgą."
@@ -16072,9 +16912,25 @@
         "then": {
           "help": "Tęsia, kai baigta."
         }
+      },
+      "params": {
+        "kind": {
+          "label": "Orai",
+          "help": "Pasirink: Giedra, Lietus, Sniegas.",
+          "choices": {
+            "none": "Giedra",
+            "rain": "Lietus",
+            "snow": "Sniegas"
+          }
+        }
       }
     },
     "world~fog": {
+      "title": "Nustatyti rūką",
+      "help": "Tam tikros spalvos ir tankio rūkas visiems arba vienam žaidėjui (tankis 0: jokio), išlieka per respawnus. Priklauso nuo žaidėjo atvaizdavimo: OpenGL jį piešia, programinis režimas – ne.",
+      "more": "OpenGL piešia rūką; programinis atvaizdavimas – ne. Tankis nuo 0,001 iki 0,005 – lengva migla; nuo 0,02 slepia daiktus netoliese.",
+      "risk": "Tirštas rūkas slepia žaidėjus nuo žmonių, bet ne nuo botų.",
+      "example": "Kai prasideda raundas, paleidžiamas mazgas „Nustatyti rūką“.",
       "in": {
         "exec": {
           "help": "Paleidžia šį mazgą."
@@ -16101,13 +16957,24 @@
         "b": {
           "label": "Mėlyna",
           "help": "Skaičius nuo 0 iki 255."
+        },
+        "density": {
+          "label": "Tankis",
+          "help": "Skaičius nuo 0 iki 0,05."
         }
       }
     },
     "fx~dlight": {
+      "title": "Dinaminė šviesa",
+      "help": "Šviesa, akimirkai apšviečianti aplinką: pozicijoje arba sekanti esybę (žaidėją, sviedinį) nurodytas sekundes. „Blėsimas“ ją laikui bėgant pritemdo (vienetais per sekundę; 0 – šviesi iki pabaigos). Žaidėjai ją mato savo žaidime.",
+      "example": "Kai prasideda raundas, paleidžiamas mazgas „Dinaminė šviesa“.",
       "in": {
         "exec": {
           "help": "Paleidžia šį mazgą."
+        },
+        "follow": {
+          "label": "Sekti (nebūtina)",
+          "help": "Sekti (nebūtina): esybė (objektas žemėlapyje). Nebūtina."
         },
         "pos": {
           "label": "Pozicijoje",
@@ -16118,7 +16985,12 @@
           "help": "Spindulys: skaičius. Palik tuščią, kad būtų naudojamas nustatymas."
         },
         "life": {
+          "label": "Sekundės",
           "help": "Sekundės: skaičius. Palik tuščią, kad būtų naudojamas nustatymas."
+        },
+        "decay": {
+          "label": "Blėsimas (vienetais per sekundę)",
+          "help": "Blėsimas (vienetais per sekundę): skaičius. Palik tuščią, kad būtų naudojamas nustatymas."
         }
       },
       "out": {
@@ -16140,14 +17012,38 @@
           "help": "Skaičius nuo 0 iki 255."
         },
         "radius": {
-          "label": "Spindulys"
+          "label": "Spindulys",
+          "help": "Skaičius nuo 10 iki 2550. Jei į to paties pavadinimo jungtį įeina laidas, naudojamas jis."
+        },
+        "life": {
+          "label": "Sekundės",
+          "help": "Skaičius nuo 0,1 iki 25. Jei į to paties pavadinimo jungtį įeina laidas, naudojamas jis."
+        },
+        "decay": {
+          "label": "Blėsimas (vienetais per sekundę)",
+          "help": "Skaičius nuo 0 iki 2550. Jei į to paties pavadinimo jungtį įeina laidas, naudojamas jis."
         }
       }
     },
     "fx~decal": {
+      "title": "Padėti decal",
+      "help": "Padeda decal (nudegimą, kraują, kulkos skylę...) ant arčiausiai pozicijos esančio paviršiaus: iš taško žiūri šešiomis kryptimis „Siekis“ ribose ir nupiešia ant artimiausios sienos, grindų ar lubų, arba ant durų, į kurias atsitrenkia. Paties žaidimo decal; jie išblunka kaip bet kuris decal.",
+      "example": "Kai prasideda raundas, paleidžiamas mazgas „Padėti decal“.",
       "in": {
         "exec": {
           "help": "Paleidžia šį mazgą."
+        },
+        "pos": {
+          "label": "Prie pozicijos",
+          "help": "Prie pozicijos: pozicija arba kryptis (X, Y, Z). Reikia laido."
+        },
+        "reach": {
+          "label": "Siekis",
+          "help": "Siekis: skaičius. Palik tuščią, kad būtų naudojamas nustatymas."
+        },
+        "decal": {
+          "label": "Decal",
+          "help": "Decal. Palik tuščią, kad būtų naudojamas nustatymas."
         }
       },
       "out": {
@@ -16157,13 +17053,29 @@
       },
       "params": {
         "decal": {
+          "label": "Decal",
+          "help": "Pasirink: Kulkos skylė, Didelė kulkos skylė, Nudegimo žymė, Maža nudegimo žymė, Kraujas, Geltonas kraujas, Sudužęs stiklas, Lambda. Jei į to paties pavadinimo jungtį įeina laidas, naudojamas jis.",
           "choices": {
-            "blood": "Kraujas"
+            "shot": "Kulkos skylė",
+            "bigshot": "Didelė kulkos skylė",
+            "scorch": "Nudegimo žymė",
+            "smscorch": "Maža nudegimo žymė",
+            "blood": "Kraujas",
+            "yblood": "Geltonas kraujas",
+            "break": "Sudužęs stiklas",
+            "lambda": "Lambda"
           }
+        },
+        "reach": {
+          "label": "Siekis",
+          "help": "Skaičius nuo 8 iki 512. Jei į to paties pavadinimo jungtį įeina laidas, naudojamas jis."
         }
       }
     },
     "fx~gibs": {
+      "title": "Sudaužyti į skeveldras",
+      "help": "Iš pozicijos ar esybės vidurio išlekia gabalai, kaip kažkam sudužus: mediena, stiklas, metalas, akmenys, mėsa ar tavo modelio dalys („Savas modelis“). „Medžiaga“ – kokį garsą jie skleidžia. „Dydis“ – kokio dydžio erdvė, iš kurios jie lekia.",
+      "example": "Kai prasideda raundas, paleidžiamas mazgas „Sudaužyti į skeveldras“.",
       "in": {
         "exec": {
           "help": "Paleidžia šį mazgą."
@@ -16176,16 +17088,25 @@
           "label": "Pozicijoje",
           "help": "Pozicijoje: pozicija arba kryptis (X, Y, Z). Nebūtina."
         },
+        "count": {
+          "label": "Gabalai",
+          "help": "Gabalai: skaičius. Palik tuščią, kad būtų naudojamas nustatymas."
+        },
         "speed": {
           "label": "Greitis",
           "help": "Greitis: skaičius. Palik tuščią, kad būtų naudojamas nustatymas."
         },
         "life": {
+          "label": "Sekundės",
           "help": "Sekundės: skaičius. Palik tuščią, kad būtų naudojamas nustatymas."
         },
         "size": {
           "label": "Dydis",
           "help": "Dydis: skaičius. Palik tuščią, kad būtų naudojamas nustatymas."
+        },
+        "custom": {
+          "label": "Savas modelis (tuščia: aukščiau esantis)",
+          "help": "Savas modelis (tuščia: aukščiau esantis): modelio failas (.mdl). Palik tuščią, kad būtų naudojamas nustatymas."
         }
       },
       "out": {
@@ -16195,13 +17116,26 @@
       },
       "params": {
         "model": {
-          "label": "Modelis"
+          "label": "Modelis",
+          "help": "Pasirink: Medinės lentos, Stiklo šukės, Metalo plokštės, Betono gabalai, Lubų plytelės, Kompiuterio dalys, Akmenys, Mėsa.",
+          "choices": {
+            "wood": "Medinės lentos",
+            "glass": "Stiklo šukės"
+          }
         },
         "custom": {
+          "label": "Savas modelis (tuščia: aukščiau esantis)",
           "help": "Pasirenkama iš paties režimo dalių. Jei į to paties pavadinimo jungtį įeina laidas, naudojamas jis."
+        },
+        "count": {
+          "label": "Gabalai"
         },
         "speed": {
           "label": "Greitis"
+        },
+        "life": {
+          "label": "Sekundės",
+          "help": "Skaičius nuo 0,1 iki 25. Jei į to paties pavadinimo jungtį įeina laidas, naudojamas jis."
         },
         "size": {
           "label": "Dydis"
@@ -16226,6 +17160,7 @@
           "help": "Spindulys: skaičius. Palik tuščią, kad būtų naudojamas nustatymas."
         },
         "life": {
+          "label": "Sekundės",
           "help": "Sekundės: skaičius. Palik tuščią, kad būtų naudojamas nustatymas."
         },
         "width": {
@@ -16253,6 +17188,10 @@
         "radius": {
           "label": "Spindulys"
         },
+        "life": {
+          "label": "Sekundės",
+          "help": "Skaičius nuo 0,1 iki 25. Jei į to paties pavadinimo jungtį įeina laidas, naudojamas jis."
+        },
         "width": {
           "label": "Plotis"
         }
@@ -16266,6 +17205,9 @@
         "player": {
           "label": "Žaidėjas",
           "help": "Žaidėjas. Nebūtina."
+        },
+        "volume": {
+          "label": "Zona"
         },
         "sound": {
           "label": "Garsas",
@@ -16288,6 +17230,9 @@
         "sound": {
           "label": "Garsas",
           "help": "Pasirenkama iš paties režimo dalių. Jei į to paties pavadinimo jungtį įeina laidas, naudojamas jis."
+        },
+        "volume": {
+          "label": "Zona"
         }
       }
     },
@@ -16304,6 +17249,9 @@
           "label": "Pozicijoje",
           "help": "Pozicijoje: pozicija arba kryptis (X, Y, Z). Nebūtina."
         },
+        "volume": {
+          "label": "Zona"
+        },
         "sound": {
           "label": "Garsas",
           "help": "Garsas. Palik tuščią, kad būtų naudojamas nustatymas."
@@ -16318,6 +17266,9 @@
         "sound": {
           "label": "Garsas",
           "help": "Pasirenkama iš paties režimo dalių. Jei į to paties pavadinimo jungtį įeina laidas, naudojamas jis."
+        },
+        "volume": {
+          "label": "Zona"
         },
         "falloff": {
           "choices": {
@@ -16331,6 +17282,9 @@
         "exec": {
           "help": "Paleidžia šį mazgą."
         },
+        "volume": {
+          "label": "Zona"
+        },
         "sound": {
           "label": "Garsas",
           "help": "Garsas. Palik tuščią, kad būtų naudojamas nustatymas."
@@ -16345,6 +17299,9 @@
         "sound": {
           "label": "Garsas",
           "help": "Pasirenkama iš paties režimo dalių. Jei į to paties pavadinimo jungtį įeina laidas, naudojamas jis."
+        },
+        "volume": {
+          "label": "Zona"
         },
         "falloff": {
           "choices": {
@@ -16362,6 +17319,9 @@
           "label": "Pozicijoje",
           "help": "Pozicijoje: pozicija arba kryptis (X, Y, Z). Nebūtina."
         },
+        "volume": {
+          "label": "Zona"
+        },
         "sound": {
           "label": "Garsas",
           "help": "Garsas. Palik tuščią, kad būtų naudojamas nustatymas."
@@ -16376,6 +17336,9 @@
         "sound": {
           "label": "Garsas",
           "help": "Pasirenkama iš paties režimo dalių. Jei į to paties pavadinimo jungtį įeina laidas, naudojamas jis."
+        },
+        "volume": {
+          "label": "Zona"
         },
         "falloff": {
           "choices": {
@@ -16661,7 +17624,9 @@
         },
         "team": {
           "label": "Komanda",
+          "help": "Pasirink: Bet kuri komanda, Teroristai, Antiteroristai.",
           "choices": {
+            "any": "Bet kuri komanda",
             "t": "Teroristai",
             "ct": "Antiteroristai"
           }
@@ -16684,7 +17649,9 @@
         },
         "team": {
           "label": "Komanda",
+          "help": "Pasirink: Bet kuri komanda, Teroristai, Antiteroristai.",
           "choices": {
+            "any": "Bet kuri komanda",
             "t": "Teroristai",
             "ct": "Antiteroristai"
           }
@@ -17529,6 +18496,9 @@
         "text": {
           "label": "Tekstas",
           "help": "Tekstas: raidės, skaitmenys, tarpai ir paprasti skyrybos ženklai. Jei į to paties pavadinimo jungtį įeina laidas, naudojamas jis."
+        },
+        "most": {
+          "help": "Skaičius nuo 1 iki 100."
         }
       }
     },
@@ -17816,8 +18786,16 @@
     "asset~decal": {
       "params": {
         "decal": {
+          "label": "Decal",
           "choices": {
-            "blood": "Kraujas"
+            "shot": "Kulkos skylė",
+            "bigshot": "Didelė kulkos skylė",
+            "scorch": "Nudegimo žymė",
+            "smscorch": "Maža nudegimo žymė",
+            "blood": "Kraujas",
+            "yblood": "Geltonas kraujas",
+            "break": "Sudužęs stiklas",
+            "lambda": "Lambda"
           }
         }
       }
