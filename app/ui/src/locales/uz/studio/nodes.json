@@ -17617,8 +17617,8 @@
             "ambient_generic": "Ovoz (ambient_generic: message=ambience/x.wav)",
             "info_target": "Mo‘ljal nuqtasi (info_target)",
             "path_corner": "Yo‘l bekati (path_corner)",
-            "trigger_relay": "Relay (trigger_relay)",
-            "multi_manager": "Multi manager (multi_manager)",
+            "trigger_relay": "Rele (trigger_relay)",
+            "multi_manager": "Ko‘p menejer (multi_manager)",
             "armoury_entity": "Yerdagi qurol (armoury_entity: item=0..29)",
             "item_healthkit": "Aptechka (item_healthkit)",
             "item_battery": "Batareya (item_battery)"
