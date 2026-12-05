@@ -1,0 +1,20 @@
+{
+  "anglesWatched": "Čuvani uglovi",
+  "sees": "Vidi",
+  "corners": "Ćoškovi",
+  "areas_one": "{{count}} oblast",
+  "areas_few": "{{count}} oblasti",
+  "areas_other": "{{count}} oblasti",
+  "hp": "{{name}} · {{hp}} HP",
+  "likeGameLightColors": "Kao u igri: svetlo, boje, nebo, voda i providni delovi kako ih Counter-Strike crta, sa podešavanjima osvetljenosti i game iz tvoje igre. Svetlo: isto, posvetljeno, za gledanje u mračne ćoškove.",
+  "look": "Izgled",
+  "openAround": "Otvorenost okolo",
+  "reading": "Čitanje: {{map}}…",
+  "preparedNewerLonerStrike": "Ovo je pripremio noviji Loner-Strike. Ažuriraj aplikaciju da ga vidiš.",
+  "unitsAverage": "Prosečno {{round}} jedinica",
+  "damagedMap": "3D podaci ove mape nisu mogli da se pročitaju. Fajl mape je možda oštećen.",
+  "navArea": "Oblast nava {{id}}",
+  "navAreaPlace": "Oblast nava {{id}} · {{place}}",
+  "lookGame": "Kao u igri",
+  "lookBright": "Svetlo"
+}
