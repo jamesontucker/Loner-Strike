@@ -1,0 +1,196 @@
+{
+  "method": {
+    "lan": {
+      "name": "本網路",
+      "blurb": "在同一個房間或連同一個 Wi-Fi 的朋友",
+      "tag": "區網聚"
+    },
+    "direct": {
+      "name": "直連",
+      "blurb": "路由器自己開連接埠。延遲最低，什麼都不用裝",
+      "tag": "UPnP"
+    },
+    "playit": {
+      "blurb": "免費的中繼。朋友什麼都不用裝"
+    },
+    "tailscale": {
+      "blurb": "大家一起加入的私人網路"
+    },
+    "zerotier": {
+      "blurb": "大家一起加入的虛擬區域網路"
+    },
+    "radmin": {
+      "blurb": "給玩家用的虛擬區域網路",
+      "tag": "僅限 Windows"
+    },
+    "hamachi": {
+      "blurb": "比較舊的虛擬區域網路。免費最多 5 人"
+    }
+  },
+  "busy": {
+    "connect": "正在連線到 playit.gg…",
+    "disconnect": "正在中斷與 playit.gg 的連線…",
+    "cancel": "取消中…",
+    "start": "正在開始分享…",
+    "stop": "正在停止分享…",
+    "server": "正在儲存你的伺服器…",
+    "method": "正在切換朋友的連線方式…",
+    "other": "處理中…"
+  },
+  "vlanInfo": {
+    "zerotier": "ZeroTier 會透過網際網路把你們的電腦連成一個私人網路，所以你的遊戲會出現在朋友的「區域網路」分頁，就像大家在同一個房間。每個人都要安裝，並加入你的網路。",
+    "radmin": "Radmin VPN 是 Windows 上免費的虛擬區域網路，很多人用來玩老遊戲。每個人都安裝並加入你的網路後，你的遊戲就會出現在他們的「區域網路」分頁。",
+    "hamachi": "Hamachi 是比較舊的虛擬區域網路，很多人還在用它玩遊戲。每個人用網路 ID 和密碼加入你的網路；免費網路可容納 5 人。"
+  },
+  "invite": {
+    "join": "來玩我開的 {{game}}。",
+    "joinNamed": "來玩我開的 {{game}}，伺服器名稱「{{name}}」。",
+    "lanTab": "在遊戲裡開啟「尋找伺服器」，再到「區域網路」加入。或開啟主控台（~）輸入：",
+    "browser": "把這個貼到瀏覽器的網址列，Steam 就會開啟遊戲並加入：",
+    "console": "或在遊戲裡開啟主控台（~）輸入：",
+    "password": "密碼：{{pw}}",
+    "firstTime": "第一次加入時會下載我的地圖，可能要等一下。"
+  },
+  "copied": "已複製",
+  "copyFailed": "無法複製。請選取文字自己複製。",
+  "noAddress": "找不到這台電腦的網路位址。",
+  "which": {
+    "title": "你的遊戲或專用伺服器",
+    "yours": "朋友會加入你正在玩的遊戲：你的遊戲就是伺服器。你一離開、換遊戲或遊戲當掉，所有人都會斷線。",
+    "dedicated": "人比較多或要玩一整晚的話，開一台專用伺服器：它會自己持續運作，可以在這台電腦或租來的主機上，你就和其他人一樣玩。",
+    "make": "建立專用伺服器",
+    "which": "我該用哪個？"
+  },
+  "changeFailed": "無法變更分享設定，請再試一次。",
+  "unreachable": "無法連線到 App。",
+  "opening": "正在請路由器開啟連接埠…",
+  "closing": "正在關閉路由器上的連接埠…",
+  "titleServer": "誰能加入",
+  "title": "和好友一起玩",
+  "notInVersion": "這個版本的 App 還沒有分享功能。",
+  "loadFailed": "無法載入朋友的連線方式。",
+  "vlan": {
+    "intro": "請先開啟 {{app}} 並加入我的網路（{{site}}）。",
+    "install": "安裝 {{app}}",
+    "running": "執行中。",
+    "download": "在這台電腦和每個朋友的電腦上<link>下載 {{app}}</link>（免費）。",
+    "make": "建立網路並分享",
+    "start": "開始你的遊戲",
+    "seeLan": "在同一個 {{app}} 網路上，朋友可以在<b>尋找伺服器</b>的<b>區域網路</b>分頁看到你的伺服器，或使用下面的位址。",
+    "zerotierHint": "在 my.zerotier.com 建立一個免費網路，用 ZeroTier App 輸入它的 Network ID 加入，再把 ID 傳給朋友。他們加入時，在網路的成員清單中核准即可。",
+    "radminMac": "Radmin VPN 只能在 Windows 上執行，所以 Mac 無法使用。",
+    "radminHint": "在 Radmin VPN 的「網路」選單選「建立網路」，取個名字並設定密碼，再把兩者傳給朋友讓他們加入。",
+    "hamachiFree": "免費方案每個網路可容納 5 人。",
+    "hamachiHint": "在 Hamachi 建立新網路並設定 ID 和密碼，再把兩者傳給朋友讓他們加入。"
+  },
+  "lan": {
+    "same": "讓大家連在同一個網路",
+    "sameNote": "同一個 Wi-Fi，或插在同一台路由器上。",
+    "startServer": "啟動伺服器",
+    "startGame": "開始你的遊戲",
+    "mac": "第一次有朋友加入時，Mac 可能會問是否允許遊戲（CrossOver）接受傳入連線：請按「允許」。",
+    "windows": "第一次時，Windows 可能會問是否讓遊戲通過防火牆：請允許在私人網路上使用。如果朋友還是看不到，可能是 Windows 把這個 Wi-Fi 當成公用網路：到「設定 > 網路和網際網路」，開啟你的 Wi-Fi，選「私人網路」。",
+    "join": "朋友從「區域網路」分頁加入",
+    "joinNote": "在 Counter-Strike 開啟<b>尋找伺服器</b>，到<b>區域網路</b>分頁，就會看到你的伺服器。",
+    "joinNoteNamed": "在 Counter-Strike 開啟<b>尋找伺服器</b>，到<b>區域網路</b>分頁，就會看到你的伺服器「{{name}}」。"
+  },
+  "direct": {
+    "open": "在路由器上開啟連接埠",
+    "openInfo": "朋友直接連到你的電腦，所以延遲最低。需要在路由器開啟 UPnP，而且如果你的網路業者讓多個用戶共用一個位址就不能用。",
+    "note": "Loner-Strike 會請路由器把遊戲流量轉送到這台電腦（UPnP），你停止或結束時會再關掉。",
+    "elsewhereServer": "直連目前開在連接埠 {{port}}。在這裡啟動會把它移到這台伺服器。",
+    "elsewhereGame": "直連目前開在連接埠 {{port}}。在這裡啟動會把它移到這個遊戲。",
+    "stop": "停止",
+    "stopping": "停止中…",
+    "start": "啟動",
+    "asking": "正在詢問路由器…",
+    "shared": "你的網路連線和其他用戶共用位址（行動網路和部分光纖業者很常見），所以朋友無法直接連到你。請改用 playit.gg。",
+    "send": "把你的位址傳給朋友",
+    "sendNoteWho": "這是你家的網路位址，只分享給朋友就好。可以在「誰能加入」設定加入密碼。",
+    "sendNoteServer": "這是你家的網路位址，只分享給朋友就好。可以在「你的伺服器」設定加入密碼。"
+  },
+  "playit": {
+    "account": "建立免費的 playit.gg 帳號",
+    "accountInfo": "playit.gg 會透過自己的伺服器轉送遊戲流量，所以你不用動路由器，朋友也什麼都不用裝。延遲會比直連稍高，視中繼伺服器的距離而定。",
+    "done": "完成。",
+    "signUp": "<link>到 playit.gg 註冊</link>，然後確認他們寄給你的電子郵件。免費方案就夠了。",
+    "connect": "把這台電腦連到你的帳號",
+    "disconnect": "中斷連線",
+    "disconnecting": "中斷連線中…",
+    "disconnectAsk": "要中斷與 playit.gg 的連線嗎？之後需要重新核准。",
+    "retry": "再試一次",
+    "connecting": "連線中…",
+    "approve": "開啟 playit.gg 核准這台電腦",
+    "comeBack": "，然後回來這裡。",
+    "waitingApprove": "等待你核准…",
+    "waitingPage": "等待頁面開啟…",
+    "cancel": "取消",
+    "canceling": "取消中…",
+    "connectBtn": "連線到 playit.gg",
+    "share": "分享遊戲",
+    "onlyOpen": "只有 Loner-Strike 開著時才會分享。",
+    "onceConnected": "這台電腦連線後才能使用。",
+    "elsewhereServer": "playit.gg 目前正在分享你的遊戲或另一台伺服器。在這裡啟動會把它移過來。",
+    "elsewhereGame": "playit.gg 目前正在分享一台伺服器。在這裡啟動會把它移過來。",
+    "stopSharing": "停止分享",
+    "stopping": "停止中…",
+    "startSharing": "開始分享",
+    "starting": "啟動中…"
+  },
+  "tailscale": {
+    "intro": "請先開啟 Tailscale，並登入我分享給你的網路（tailscale.com/download）。",
+    "install": "在這台電腦上安裝 Tailscale",
+    "installInfo": "Tailscale 是給你的裝置和你邀請的朋友用的私人網路。只有在網路上的人才能連到你的遊戲；每個朋友也都要安裝 Tailscale。",
+    "installed": "已安裝。",
+    "download": "下載 Tailscale（免費）並登入。",
+    "turnOn": "開啟它",
+    "connectedAs": "已用 {{name}} 的身分連線。",
+    "openApp": "開啟 Tailscale App 並連線。",
+    "openAppMac": "從選單列開啟 Tailscale App 並連線。",
+    "openAppWindows": "從系統匣開啟 Tailscale App 並連線。",
+    "after": "安裝之後。",
+    "letIn": "讓朋友進來",
+    "letInNote": "朋友也要安裝 Tailscale。然後在 <link>Tailscale 管理主控台</link>把這台電腦分享給對方，或邀請對方加入你的網路。"
+  },
+  "server": {
+    "pwRule": "密碼可以使用英文字母、數字、- 和 _。",
+    "savedFor": "已為 {{name}} 儲存",
+    "savedServer": "已儲存，伺服器啟動時套用。",
+    "savedApplied": "已儲存並套用到遊戲",
+    "savedGame": "已儲存，你開始遊戲時套用。",
+    "title": "你的伺服器",
+    "name": "伺服器名稱",
+    "nameInfo": "顯示在伺服器瀏覽器和計分板上。",
+    "namePlaceholder": "例如：週五晚上殺好殺滿",
+    "pw": "加入密碼",
+    "pwInfo": "不管用什麼方式連線，加入的人都需要這個密碼。邀請訊息裡會附上。",
+    "pwPlaceholder": "沒有密碼",
+    "makeOne": "產生一個",
+    "pwNote": "英文字母、數字、- 和 _。留空的話，任何知道位址的人都能進來。",
+    "save": "儲存",
+    "saving": "儲存中…"
+  },
+  "vps": {
+    "note": "{{name}} 在 {{host}} 上執行，所以朋友會直接連過去。他們需要 Steam 版的 Counter-Strike。",
+    "canJoin": "朋友現在可以加入了",
+    "startServer": "啟動伺服器，朋友就能加入",
+    "copyAddress": "複製位址",
+    "firewall": "如果朋友連不上，請確認服務商的防火牆（security list、security group 或 firewall group）有開啟 UDP 連接埠 {{port}}。安裝時已在主機本身開啟，但服務商那邊沒有。"
+  },
+  "sendThis": "把這段傳給你的朋友",
+  "copyMessage": "複製訊息",
+  "note": "他們需要 Steam 版的 Counter-Strike。選擇他們的連線方式。",
+  "noteServer": "朋友會加入 {{name}}。他們需要 Steam 版的 Counter-Strike。選擇他們的連線方式。",
+  "lanOnly": "這台伺服器只讓你網路上的人進來。要使用這個方式，請在「誰能加入」選「知道位址的任何人」或「在 Steam 上列出」，然後儲存。",
+  "how": "朋友的連線方式",
+  "cantGetIn": "朋友進不來？<link>要檢查什麼</link>。",
+  "startGame": "開始遊戲，朋友就能加入",
+  "fullServer": "伺服器滿了，朋友沒有位子。請到它的<tab>概覽</tab>分頁增加玩家名額。",
+  "fullGame": "你的遊戲滿了，朋友沒有位子。",
+  "fullBots": "伺服器被機器人塞滿了，朋友沒有位子。",
+  "makeRoom": "騰出位子",
+  "makingRoom": "騰出位子中…",
+  "kicking": "正在踢出機器人騰出位子…",
+  "inGame": "在你的遊戲裡：{{names}}",
+  "inviteHere": "朋友可以連線後，邀請訊息會顯示在這裡。"
+}
