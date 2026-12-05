@@ -7,7 +7,7 @@
   },
   "serverBrowser": {
     "lookingForGamesOnYour": "Քո ցանցում խաղեր են փնտրվում…",
-    "askingTheServers": "Սերվերները հարցվում են…",
+    "askingTheServers": "Սերվերներին հարցում ենք…",
     "joining": "Միանում ես՝ {{server}}",
     "addedToFavorites": "Ավելացվեց ընտրյալներին",
     "removedFromFavorites": "Հեռացվեց ընտրյալներից",
@@ -37,8 +37,8 @@
     "bots": "Բոտեր",
     "map": "Քարտեզ",
     "latency": "Փինգ",
-    "peopleOfSlots_one": "{{count}} մարդ՝ {{slots}} սլոթից",
-    "peopleOfSlots_other": "{{count}} մարդ՝ {{slots}} սլոթից",
+    "peopleOfSlots_one": "{{count}} խաղացող՝ {{slots}} սլոթի վրա",
+    "peopleOfSlots_other": "{{count}} խաղացող՝ {{slots}} սլոթի վրա",
     "joiningBusy": "Միանում ես՝ {{server}}…"
   },
   "filterBar": {
@@ -49,13 +49,13 @@
     "map": "Քարտեզ",
     "latency": "Փինգ",
     "lessThanMs": "{{ping}} ms-ից պակաս",
-    "hasPeoplePlaying": "Կան խաղացող մարդիկ",
+    "hasPeoplePlaying": "Կան խաղացողներ",
     "serverNotFull": "Սերվերը լիքը չէ",
     "noPassword": "Առանց գաղտնաբառի"
   },
   "serverInfo": {
     "couldntReachTheApp": "Չհաջողվեց կապ հաստատել հավելվածի հետ։",
-    "askingTheServer": "Սերվերը հարցվում է…",
+    "askingTheServer": "Սերվերին հարցում ենք…",
     "serverInfo": "Սերվերի տվյալներ՝ {{server}}",
     "address": "Հասցե",
     "game": "Խաղ",
@@ -88,8 +88,8 @@
   },
   "count_one": "{{count}} սերվեր",
   "count_other": "{{count}} սերվեր",
-  "hidden_one": ", {{count}}-ը թաքցված է ֆիլտրերով",
-  "hidden_other": ", {{count}}-ը թաքցված են ֆիլտրերով",
+  "hidden_one": ", ֆիլտրերով թաքցված՝ {{count}}",
+  "hidden_other": ", ֆիլտրերով թաքցված՝ {{count}}",
   "games": {
     "conditionZero": "Condition Zero"
   },

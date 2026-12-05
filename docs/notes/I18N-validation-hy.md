@@ -64,3 +64,39 @@ so game findings cover those only. Where A and B flagged the same string, the be
 - misc botCommands.note: removed the added "bots understand commands in English" sentence.
 - moderation supporter join-message sample stays English (the game draws no Armenian).
 - Editor Go-to example stays "entity 4".
+
+## Round 2: validator A, run 2 (repo loner-strike-test1205)
+
+Input: findings/hy-A2.md, 211 findings over every app row (5449) plus the app-read game keys.
+B's earlier decisions kept («թրիգեր», «ռադար», «գրանցում», «ծածկ», «նշիչ», «թուրետ», «Այնուամենայնիվ»).
+
+- **A2: 206 applied (some reworded, see below), 5 rejected as written.**
+
+### Rejected or changed, with reasons
+
+| Finding | Proposal | Why not | Done instead |
+|---|---|---|---|
+| nav phoneSetup.useAnyway, setup noGame.continue | «Միևնույն է՝ …» | Round 1 decision: Anyway = «Այնուամենայնիվ» | «Այնուամենայնիվ օգտագործել / շարունակել» |
+| serverExtras examples.rulesNoCheatingNoSpawn | Armenian rules line | It's an in-game server message sample; the game draws no Armenian | all 4 examples and the sample server name back to English (as ka, th, hi) |
+| setup review.how | «կոմպիլյացիա է անում» | «կոմպիլյացնել» is the app-wide verb (about 40 rows, buttons included); one row would break it | kept «կոմպիլյացնում է» |
+| serverExtras joinsVotes.afterOneVoteEndsBefore | «…մինչև հաջորդը կարող է սկսվել» | Indicative after մինչև, the very pattern flagged | «…՝ մինչև հաջորդի սկսվելը» |
+| overview checkMapDoctor, callouts checkMapMapDoctor / theresNothingNameTeach | «"Քարտեզի բժշկում"» | Case inside a quoted tool name | helper noun: «"Քարտեզի բժիշկ" գործիքում» |
+| match pauseLeft | «ԵՒս …» | Typo (capital Ւ) | «Եվս …» spelled right |
+| playercfg gameComesGreenCrosshair | «Ինչպես խաղում է լռելյայն» | Reads "how it plays by default" | «Խաղի ստանդարտը՝ կանաչ կրոսհեյր…» |
+| bots smartChat.nothingUsable | «Պիտանի բան չգրեց» | Adds a subject the English doesn't have | «Պիտանի բան չկա» |
+| hltv thisServersFolderDoesntHave2, addresses.setupOpenedUdp27015To; webStatus pasteStatusAndCounter | fixes kept «բաց» / «Տեղադրիր» | Same patterns the review flags | «բացիր», «Կպցրու» |
+
+### Patterns swept across all of hy (app, studio/nodes, loner_hy.txt)
+
+- paste → «կպցնել» everywhere English says paste (76 rows: editor, toolsCommon, studio, server, servers, community, agents, webStatus, hostingGuide, moderation, sharing).
+- Loop toggle → «Ցիկլով» (assets, studio timeline, 4 node options + 2 help texts quoting it); Redo/Repeat stay «Կրկնել».
+- opaque → «անթափանց» (spray 3); collision "solid" in editor/Studio stays «պինդ».
+- announcer → «դիկտոր» (sounds 5, server 1, Studio radio node 10).
+- clipped imperative «Բաց» → «Բացիր» (about 30 rows: friends, hltv, demos, plugins, community, match, misc, players, settings, sharing, play, maps, nav).
+- article ը → ն before a vowel (389 app rows, 9 game lines; modeSettings/gameText regenerated).
+- subjunctive after մինչև/նախքան: checked all; fixed match pauseLeft and the two serverExtras vote rows, the rest were already subjunctive or nominal.
+- callouts game-name pieces: «CS 1.6-ի» / «Condition Zero-ի» + «{{game}} nav-ից» (the only use).
+- also: «ընթացքը կորավ» → «Չհաջողվեց հետևել…» (8), «Վերցրու» → «Ներբեռնիր/Տեղադրիր» (6), «Միևնույն է» → «Այնուամենայնիվ» (servers/server 5),
+  impersonal «հարցվում է» → «Հարցում ենք…» (6), custom «սեփական» → «ոչ ստանդարտ» (11), show-off/old-timer/ninja/knifer/objective archetypes in people + rules,
+  "X of Y" → X/Y (match, creatures, editor, studio), «… կողմից» passive tags → «Իմ/Քո ստեղծածը» (maps, mods, community), «աշխատող խաղ» → «միացված խաղ».
+- Not swept: case endings on quoted UI names («…»-ում, about 80 rows) beyond the ones A listed; the glossary rule covers inserted placeholders only.
