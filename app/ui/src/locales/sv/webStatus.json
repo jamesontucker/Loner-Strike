@@ -1,0 +1,140 @@
+{
+  "post": {
+    "couldntReachTheApp": "Kunde inte nå appen."
+  },
+  "webStatus": {
+    "theServiceMovedToPort": "Tjänsten flyttades till port {{port}}. Peka hostname mot http://localhost:{{port}} i Cloudflare.",
+    "theServiceIsUpdated": "Tjänsten är uppdaterad",
+    "theServiceIsSetUp": "Tjänsten är konfigurerad. HTTPS-certifikatet kan ta en minut.",
+    "theServiceIsSetUp2": "Tjänsten är konfigurerad",
+    "updatingTheServiceOn": "Uppdaterar tjänsten på {{name}}…",
+    "settingUpTheServiceOn": "Konfigurerar tjänsten på {{name}}…",
+    "turnOffTheServiceFast": "Stänga av tjänsten? Snabba nedladdningar, Discord-meddelandena och delad kontroll för hjälpare slutar också fungera.",
+    "turnItOff": "Stäng av",
+    "theServiceIsOffYour": "Tjänsten är avstängd. Dina andra ändringar är inte sparade än.",
+    "theServiceIsOff": "Tjänsten är avstängd",
+    "turningOffTheServiceOn": "Stänger av tjänsten på {{name}}…",
+    "settingUp": "Konfigureras",
+    "turningOff": "Stängs av",
+    "notAnswering": "Svarar inte",
+    "aSmallServiceOnThe": "En liten tjänst på servern. På egen hand postar den på Discord vilka som spelar. Med en adress på en domän du äger ger den också spelare snabba nedladdningar, låter hjälpare använda delad kontroll medan din dator är avstängd och berättar för din webbplats serverns namn, bana och spelare.",
+    "cantReachTheAppShowing": "Kan inte nå appen. Visar det som senast rapporterades.",
+    "service": "Tjänst",
+    "itsOffFillInThe": "Den är avstängd. Fyll i inställningarna och tryck på ”Installera”.",
+    "runningOnTheServerIt": "Körs på servern. Den skickar Discord-meddelandena. Lägg till en adress för snabba nedladdningar, delad kontroll för hjälpare och din webbplats.",
+    "game": "Spel",
+    "thePageWorksTheGame": "Sidan fungerar. Spelservern svarar inte på den just nu, så din webbplats visar den som offline.",
+    "statusPageAddress": "Statussidans adress",
+    "visitCounterAddress": "Besöksräknarens adress",
+    "fastDownloads": "Snabba nedladdningar",
+    "pasteTheStatusPageAddress": "Klistra in statussidans adress där din webbplats frågar efter den.",
+    "checkedFromThisComputerEvery": "Kontrolleras från den här datorn var 15:e sekund.",
+    "turnOff": "Stäng av",
+    "settings": "Inställningar",
+    "discord": "Discord",
+    "keepsAMessageInA": "Håller ett meddelande i en kanal uppdaterat med vilka som spelar, och postar när folk kommer in för att spela, högst en gång i timmen. Fungerar utan adress. {{hookHowto}}",
+    "setAPublicAddressFor": "Ange först en offentlig adress för servern under <TabLink>Vem som får ansluta</TabLink>, så att meddelandena kan berätta hur man ansluter.",
+    "liveStatusMessage": "Live-statusmeddelande",
+    "theChannelForTheLive": "kanalen för live-meddelandet",
+    "whenPeopleComeOn": "När folk kommer in",
+    "theChannelPeopleChatIn": "kanalen där folk chattar",
+    "address": "Adress",
+    "aNameOnADomain": "Ett namn på en domän du äger, skilt från det som spelare ansluter till. Lämna tomt om du bara vill ha Discord-meddelandena.",
+    "neededForFastDownloadsShared": "Behövs för snabba nedladdningar, delad kontroll för hjälpare och din webbplats. Behövs inte för Discord.",
+    "howItsReached": "Hur den nås",
+    "itsOwnHttpsCaddy": "Egen HTTPS (Caddy)",
+    "cloudflareTunnel": "Cloudflare Tunnel",
+    "cloudflareCarriesTheAddressTo": "Cloudflare för adressen till servern genom en tunnel, så inga portar öppnas.",
+    "theServerAnswersOnIts": "Servern svarar på egen hand, med ett gratis HTTPS-certifikat. Öppnar TCP-portarna 80 och 443.",
+    "theAppOpensTcp80": "Appen öppnar TCP 80 och 443 på maskinen. Om din leverantör har en egen brandvägg (t.ex. Hetzners Cloud Firewall), tillåt TCP 80 och 443 där också. Caddy hämtar certifikatet själv när namnet pekar på servern.",
+    "usingTheCloudflareTunnelAlready": "Använder Cloudflare Tunnel som redan finns på den här maskinen.",
+    "inCloudflareTheTunnelsPublic": "I Cloudflare ska tunnelns public hostname {{domain}} peka mot <code>{{service}}</code>.",
+    "theresACloudflareTunnelOn": "Det finns en Cloudflare Tunnel på den här maskinen, men den körs inte. Starta den igen över SSH med sudo systemctl start cloudflared, eller klistra in en token nedan för att skapa en ny.",
+    "inCloudflareOpenZeroTrust": "Öppna Zero Trust i Cloudflare, sedan Networks och Tunnels, och skapa en tunnel av typen Cloudflared.",
+    "addAPublicHostnameWith": "Lägg till ett public hostname: {{domain}}, med tjänsten <code>{{service}}</code>.",
+    "onTheInstallConnectorPage": "På sidan Install connector, kopiera token (den långa texten efter cloudflared service install) och klistra in den här.",
+    "tunnelToken": "Tunneltoken",
+    "keptOnThisComputerAnd": "Sparas på den här datorn och på servern, läsbar bara för deras administratörer. Den visas inte igen efter att den har sparats.",
+    "saved": "Sparad",
+    "pasteTheToken": "Klistra in token",
+    "playersGetMissingMapsSounds": "Spelare hämtar saknade banor, ljud och modeller härifrån på några sekunder, i stället för långsamt från spelet. Ställer in serverns nedladdningsadress åt dig",
+    "playersGetMissingMapsSounds2": "Spelare hämtar saknade banor, ljud och modeller på några sekunder, i stället för långsamt från spelet. Ange en adress ovan först",
+    "sitesThatMayShowIt": "Webbplatser som får visa den (valfritt)",
+    "yourSitesAddressBrowsersOnly": "Din webbplats adress. Webbläsare låter bara de här webbplatserna läsa serverns live-status. En per rad.",
+    "enterAnAddressAboveFirst": "Ange en adress ovan först",
+    "sitesThatMayShowIt2": "Webbplatser som får visa den",
+    "onlyForShowingTheServers": "Bara för att visa serverns namn, bana och spelare på din egen webbplats. Lämna tomt om du inte har någon.",
+    "visitCounterCountsEachVisit": "Besöksräknare<span>Räknar varje besök på din webbplats. Sparar inga adresser och sätter inga cookies. Kräver en webbplats ovan</span>",
+    "visitCounter": "Besöksräknare",
+    "savedTokensAndLinksShow": "Sparade tokens och länkar visas på datorn där Loner-Strike körs. Här kan du ersätta dem.",
+    "saveAndUpdate": "Spara och uppdatera",
+    "install": "Installera",
+    "updatingTheService": "Uppdaterar tjänsten…",
+    "settingUpTheService": "Konfigurerar tjänsten…",
+    "unsavedChanges": "Osparade ändringar",
+    "settingUpInstalls": "Konfigurationen kan ta en minut eller två första gången, medan {{name}} installeras.",
+    "playingOn": "{{name}}, {{players}} av {{max_players}} spelar på {{map}}",
+    "playingOnBots_one": "{{name}}, {{players}} av {{max_players}} spelar på {{map}} ({{count}} bot)",
+    "playingOnBots_other": "{{name}}, {{players}} av {{max_players}} spelar på {{map}} ({{count}} bottar)",
+    "yourAddress": "din adress",
+    "running": "Körs",
+    "off": "Av",
+    "turningOffBusy": "Stänger av…",
+    "settingUpInstallsService": "Konfigurationen kan ta en minut eller två första gången, medan tjänsten installeras.",
+    "dnsRecordAt": "Lägg till en DNS-post för {{domain}}: typ A, som pekar på {{ip}}. Med Cloudflare, använd det gråa molnet (DNS only), eller det orange molnet med SSL/TLS-läget satt till Full.",
+    "dnsRecordAtServer": "Lägg till en DNS-post för {{domain}}: typ A, som pekar på serverns IP-adress. Med Cloudflare, använd det gråa molnet (DNS only), eller det orange molnet med SSL/TLS-läget satt till Full.",
+    "pasteStatusAndCounter": "Klistra in statussidans adress där din webbplats frågar efter den. Räknarens adress hamnar där den frågar efter en besöksräknare."
+  },
+  "hookField": {
+    "removedWhenYouSave": "Tas bort när du sparar",
+    "saved": "Sparad",
+    "webhookUrlFor": "Webhook-URL för {{what}}",
+    "keep": "Behåll",
+    "remove": "Ta bort"
+  },
+  "secretInput": {
+    "hide": "Dölj",
+    "show": "Visa"
+  },
+  "portNote": {
+    "portInUse": "Port {{usualPort}} används redan på den här maskinen, så den här servern använder port {{port}}. Använd <code>http://localhost:{{port}}</code> i Cloudflare."
+  },
+  "pagesPreviews": {
+    "addCloudflarePagesPreviews": "Lägg till Cloudflare Pages-förhandsvisningar",
+    "pagesProjectName": "Namn på Pages-projekt",
+    "add": "Lägg till",
+    "cancel": "Avbryt"
+  },
+  "health": {
+    "sharedControl": "Delad kontroll",
+    "fastDownloads": "Snabba nedladdningar",
+    "discordLiveMessage": "Discord-livemeddelande",
+    "discordPosts": "Discord-inlägg",
+    "checkingTheRestFromOutside": "Kontrollerar resten utifrån…",
+    "working": "Fungerar",
+    "notWorking": "Fungerar inte: {{why}}",
+    "checkAgain": "Kontrollera igen",
+    "checking": "Kontrollerar…"
+  },
+  "copyRow": {
+    "copied": "Kopierat",
+    "couldntCopySelectTheText": "Kunde inte kopiera. Markera texten i stället.",
+    "copy": "Kopiera"
+  },
+  "hookHelp": {
+    "keptOnThisComputerAnd": "Sparas på den här datorn och på servern, läsbar bara för deras administratörer. Visas inte igen efter att den har sparats."
+  },
+  "title": {
+    "websiteDownloadsDiscord": "Webbplats, nedladdningar & Discord"
+  },
+  "secretShow": {
+    "token": "Visa tunneltoken",
+    "live": "Visa live-statusmeddelande",
+    "busy": "Visa när folk kommer in"
+  },
+  "secretHide": {
+    "token": "Dölj tunneltoken",
+    "live": "Dölj live-statusmeddelande",
+    "busy": "Dölj när folk kommer in"
+  }
+}
