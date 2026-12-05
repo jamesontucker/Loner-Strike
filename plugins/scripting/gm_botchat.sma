@@ -1472,8 +1472,9 @@ detect_lang(id, const low[], const folded[])
 				// ә ғ қ ң ұ һ: Kazakh; ө ү: Kazakh or Mongolian
 				case 0x4D9, 0x493, 0x49B, 0x4A3, 0x4B1, 0x4BB: score[21] += 6
 				case 0x4E9, 0x4AF: { score[21] += 3; score[26] += 3; }
-				// ы э ё: Russian, Belarusian (and Mongolian, Kazakh); ъ: Russian or Bulgarian; щ: not Belarusian
-				case 0x44B, 0x44D, 0x451: { score[6] += 3; score[32] += 2; score[26] += 1; }
+				// ы: Russian, Belarusian, Kazakh (Mongolian); э ё: Russian, Belarusian (Mongolian); ъ: Russian or Bulgarian; щ: not Belarusian
+				case 0x44B: { score[6] += 3; score[32] += 2; score[21] += 2; score[26] += 1; }
+				case 0x44D, 0x451: { score[6] += 3; score[32] += 2; score[26] += 1; }
 				case 0x44A: { score[6] += 2; score[11] += 3; }
 				case 0x449: { score[6] += 1; score[11] += 1; score[8] += 1; }
 				// и: not Belarusian (they write і)
