@@ -126,6 +126,10 @@
     "community": {
       "label": "社群",
       "blurb": "尋找用 Loner-Strike 做的地圖、模式等作品，一鍵試玩；也能發佈你自己的。"
+    },
+    "balance": {
+      "label": "模式平衡",
+      "blurb": "機器人在每個難度把模式玩幾次，看哪一邊贏得比較多、多多少。"
     }
   },
   "replaysComeMapSimulator": "重播來自「地圖模擬器」：機器人在地圖上對戰，你觀看它們去了哪裡。",

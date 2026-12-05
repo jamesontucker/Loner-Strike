@@ -985,6 +985,17 @@
       "theNewNavDidntCome": "新的導航檔讀回後不一致，沒有儲存任何東西。",
       "theNewNavDidntRead": "新的導航檔無法讀回（{{reason}}），沒有儲存任何東西。"
     },
+    "clip": {
+      "badRange": "請選 1 秒到 1 分鐘長的片段。",
+      "closeTheGame": "請先關閉遊戲：短片是由播放錄影的遊戲錄下來的。",
+      "gameDidntStart": "遊戲沒有啟動。先從 Steam 啟動一次（可能需要更新），再試一次。",
+      "gone": "那段短片已經不在了。",
+      "noFfmpeg": "找不到 ffmpeg，無法製作短片。請重新安裝 App。",
+      "noRoom": "遊戲所在的磁碟沒有空間存放短片的畫面（暫時需要約 {{gb}} GB 可用空間）。",
+      "nothingRecorded": "遊戲關閉了，但沒有錄下短片。先看一次錄影，確認能正常播放，再試一次。",
+      "oneAtATime": "已經在製作一段短片了。請等它完成，或停止它。",
+      "tookTooLong": "遊戲播放錄影花太久了，所以已將遊戲關閉。"
+    },
     "community": {
       "atMostScreenshots": "最多 {{max}} 張截圖。",
       "bringsSharedCreaturesThose": "它包含共享的生物，而這些只能從 Loner-Strike 社群清單安裝（它不在清單上，或無法連上清單），所以沒有安裝。",
