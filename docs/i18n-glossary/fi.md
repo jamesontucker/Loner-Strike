@@ -35,7 +35,7 @@ before translating anything into Finnish, and add to it when you settle a new te
 - `common:listSep` ", ", `listLastSep` " ja ", `sentenceSep` ". ".
 - **UI names in sentences are quoted**: ”Asetukset”, välilehdellä ”Kunto”, paths as
   ”Asetukset > Sovellus > Kieli” (written `&gt;` inside markup texts). Game and OS menu labels
-  stay English in quotes (”Find Servers”, ”Options”, ”Allow”): CS 1.6 has no Finnish UI.
+  stay English in quotes (”Find Servers”, ”Options”, ”New Game”): CS 1.6 has no Finnish UI. OS labels use the Finnish OS wording (”Salli”, ”Järjestelmäasetukset > Verkko > Palomuuri”, ”Asetukset > Verkko ja Internet”, ”Resurssienhallinta”).
 - **Inserted names are never inflected**: no "{{map}}:lla", "{{name}}:n", "{{game}}issa". Put a
   noun in front that takes the case ("kartalla {{map}}", "palvelimelle {{name}}", "pelissä
   {{game}}", "tilassa {{mode}}", "pelaajalle {{player}}") or use a colon form ("Poistettu:
@@ -354,7 +354,7 @@ a config.
 | list service | listapalvelu |
 | status service | tilapalvelu |
 | catalog (setup) | luettelo |
-| mode map kit | tilan karttapaketti |
+| mode map kit | tilan karttasarja |
 | Backups & defaults | Varmuuskopiot ja oletukset |
 | announcer | kuuluttaja |
 | template (server) | pohja |
@@ -379,7 +379,7 @@ a config.
 | edicts / leaves / lightmap | edictit / lehdet / valokartta |
 | Replay (tool) | Uusinta |
 | component (ls_ entity) | komponentti |
-| kit (mode map kit) | paketti |
+| kit (mode map kit) | sarja (tilan karttasarja) |
 | leak line / pointfile | vuotoviiva / pointfile |
 | autosave | automaattitallennus |
 | carve | kaivertaa |
@@ -508,7 +508,7 @@ a config.
 
 | English | Finnish |
 |---|---|
-| Flow (pin type) | Kulku |
+| Flow (pin type) | Suoritusvirta |
 | Yes/No / Number / Text / Vector / Anything | Kyllä/Ei / Luku / Teksti / Vektori / Mikä tahansa |
 | Enum / Struct / Timer / Variable | Luettelo / Tietue / Ajastin / Muuttuja |
 | Creature / Projectile / Trigger Volume / Objective Marker / Sound Loop | Olento / Ammus / Laukaisualue / Tavoitemerkki / Äänisilmukka |
