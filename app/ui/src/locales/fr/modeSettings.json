@@ -1,0 +1,786 @@
+{
+  "bot_quota": {
+    "name": "Nombre de bots"
+  },
+  "gm_mappresets": {
+    "name": "Préréglages de map",
+    "options": {
+      "0": "Désactivé",
+      "1": "Activé"
+    }
+  },
+  "bot_difficulty": {
+    "name": "Difficulté",
+    "options": {
+      "0": "Facile",
+      "1": "Normal",
+      "2": "Difficile",
+      "3": "Expert"
+    }
+  },
+  "gm_bot_weapons": {
+    "name": "Armes des bots",
+    "options": {
+      "0": "Toutes",
+      "1": "Pistolets",
+      "2": "Snipers",
+      "3": "Couteaux"
+    }
+  },
+  "bot_chatter": {
+    "name": "Voix des bots",
+    "options": {
+      "0": "Normal",
+      "1": "Minimal",
+      "2": "Radio uniquement",
+      "3": "Désactivé"
+    }
+  },
+  "bot_join_team": {
+    "name": "Équipe des bots",
+    "options": {
+      "0": "Au choix",
+      "1": "Terroristes",
+      "2": "CT"
+    }
+  },
+  "gm_botstyle": {
+    "name": "Style des bots",
+    "options": {
+      "0": "Original",
+      "1": "Lobby de débutants",
+      "2": "Serveur public",
+      "3": "Lobby mixte",
+      "4": "LAN party",
+      "5": "Matchmaking",
+      "6": "Vétérans",
+      "7": "Vieille école",
+      "8": "Concentrés",
+      "9": "Dieux",
+      "10": "Hackers"
+    }
+  },
+  "gm_mood": {
+    "name": "Ambiance du lobby",
+    "options": {
+      "0": "Sympa",
+      "1": "Normal",
+      "2": "Toxique"
+    }
+  },
+  "gm_hb_reaction": {
+    "name": "Réflexes humains",
+    "options": {
+      "0": "Activé",
+      "1": "Désactivé"
+    }
+  },
+  "gm_hb_aim": {
+    "name": "Visée et rafales humaines",
+    "options": {
+      "0": "Activé",
+      "1": "Désactivé"
+    }
+  },
+  "gm_hb_mistakes": {
+    "name": "Erreurs des bots",
+    "options": {
+      "0": "Activé",
+      "1": "Désactivé"
+    }
+  },
+  "gm_hb_bhop": {
+    "name": "Bunny hop des bots pros",
+    "options": {
+      "0": "Activé",
+      "1": "Désactivé"
+    }
+  },
+  "gm_hack_level": {
+    "name": "Discrétion",
+    "options": {
+      "0": "Discret",
+      "1": "Mixte",
+      "2": "Rage"
+    }
+  },
+  "gm_hack_wall": {
+    "name": "Wallhack et ESP",
+    "options": {
+      "0": "Activé",
+      "1": "Désactivé"
+    }
+  },
+  "gm_hack_aim": {
+    "name": "Aimbot",
+    "options": {
+      "0": "Activé",
+      "1": "Désactivé"
+    }
+  },
+  "gm_hack_trigger": {
+    "name": "Triggerbot",
+    "options": {
+      "0": "Activé",
+      "1": "Désactivé"
+    }
+  },
+  "gm_hack_spin": {
+    "name": "Spinbot",
+    "options": {
+      "0": "Activé",
+      "1": "Désactivé"
+    }
+  },
+  "gm_hack_recoil": {
+    "name": "No recoil",
+    "options": {
+      "0": "Activé",
+      "1": "Désactivé"
+    }
+  },
+  "gm_hack_spread": {
+    "name": "No spread",
+    "options": {
+      "0": "Activé",
+      "1": "Désactivé"
+    }
+  },
+  "gm_hack_noflash": {
+    "name": "No flash / no smoke",
+    "options": {
+      "0": "Activé",
+      "1": "Désactivé"
+    }
+  },
+  "gm_hack_wallbang": {
+    "name": "Wallbangs",
+    "options": {
+      "0": "Activé",
+      "1": "Désactivé"
+    }
+  },
+  "gm_hack_bhop": {
+    "name": "Script bhop",
+    "options": {
+      "0": "Activé",
+      "1": "Désactivé"
+    }
+  },
+  "gm_hack_backtrack": {
+    "name": "Backtrack",
+    "options": {
+      "0": "Activé",
+      "1": "Désactivé"
+    }
+  },
+  "gm_hack_occasional": {
+    "name": "Cheateur occasionnel",
+    "options": {
+      "0": "Désactivé",
+      "1": "Activé"
+    }
+  },
+  "gm_personality": {
+    "name": "Personnalité",
+    "options": {
+      "0": "Simple",
+      "1": "Léger",
+      "2": "Normal",
+      "3": "Fort",
+      "4": "Exagéré"
+    }
+  },
+  "gm_hb_hold": {
+    "name": "Les bots tiennent les angles",
+    "options": {
+      "0": "Activé",
+      "1": "Désactivé"
+    }
+  },
+  "bot_profile_db": {
+    "name": "Liste des bots",
+    "options": {
+      "0": "Classique",
+      "1": "Améliorée (map suivante)"
+    }
+  },
+  "bot_stop": {
+    "name": "Geler les bots",
+    "options": {
+      "0": "Non",
+      "1": "Oui"
+    }
+  },
+  "gm_autodiff": {
+    "name": "Difficulté auto",
+    "options": {
+      "0": "Désactivé",
+      "1": "Activé (les bots s'adaptent à ton niveau)"
+    }
+  },
+  "gm_regulars": {
+    "name": "Noms des bots",
+    "options": {
+      "0": "Habitués et tags de clan",
+      "1": "Noms CZ classiques"
+    }
+  },
+  "gm_churn": {
+    "name": "Des joueurs vont et viennent",
+    "options": {
+      "0": "Désactivé",
+      "1": "De temps en temps",
+      "2": "Serveur animé"
+    }
+  },
+  "gm_hb_habits": {
+    "name": "Bots fidèles à leur perso",
+    "options": {
+      "0": "Activé",
+      "1": "Désactivé"
+    }
+  },
+  "gm_hb_tilt": {
+    "name": "Bots tilt et paniquent",
+    "options": {
+      "0": "Activé",
+      "1": "Désactivé"
+    }
+  },
+  "gm_hb_showoff": {
+    "name": "Bots qui frimen",
+    "options": {
+      "0": "Activé",
+      "1": "Désactivé"
+    }
+  },
+  "gm_hb_afk": {
+    "name": "Bots AFK",
+    "options": {
+      "0": "Activé",
+      "1": "Désactivé"
+    }
+  },
+  "gm_hb_sprays": {
+    "name": "Bots qui sprayent",
+    "options": {
+      "0": "Activé",
+      "1": "Désactivé"
+    }
+  },
+  "gm_hb_radio": {
+    "name": "Plus de messages radio",
+    "options": {
+      "0": "Activé",
+      "1": "Désactivé"
+    }
+  },
+  "gm_hb_disrespect": {
+    "name": "Bots grossiers autorisés",
+    "options": {
+      "0": "Activé",
+      "1": "Désactivé"
+    }
+  },
+  "gm_bf_weapons": {
+    "name": "Bots qui jouent avec leurs armes",
+    "options": {
+      "0": "Activé",
+      "1": "Désactivé"
+    }
+  },
+  "gm_bf_spawn": {
+    "name": "Bots qui font les idiots au spawn",
+    "options": {
+      "0": "Activé",
+      "1": "Désactivé"
+    }
+  },
+  "gm_bf_flashlight": {
+    "name": "Bots qui jouent de la lampe",
+    "options": {
+      "0": "Activé",
+      "1": "Désactivé"
+    }
+  },
+  "gm_bf_salute": {
+    "name": "Bots qui saluent leurs mates",
+    "options": {
+      "0": "Activé",
+      "1": "Désactivé"
+    }
+  },
+  "gm_bf_look": {
+    "name": "Bots qui regardent autour",
+    "options": {
+      "0": "Activé",
+      "1": "Désactivé"
+    }
+  },
+  "gm_bf_celebrate": {
+    "name": "Bots qui fêtent les victoires",
+    "options": {
+      "0": "Activé",
+      "1": "Désactivé"
+    }
+  },
+  "gm_bf_breakables": {
+    "name": "Bots qui tirent dans le décor",
+    "options": {
+      "0": "Activé",
+      "1": "Désactivé"
+    }
+  },
+  "gm_bf_drop": {
+    "name": "Bots qui droppent des armes",
+    "options": {
+      "0": "Activé",
+      "1": "Désactivé"
+    }
+  },
+  "gm_bf_bad": {
+    "name": "Mauvaises habitudes de débutant",
+    "options": {
+      "0": "Activé",
+      "1": "Désactivé"
+    }
+  },
+  "gm_bf_cheeky": {
+    "name": "Bots chambreurs",
+    "options": {
+      "0": "Activé",
+      "1": "Désactivé"
+    }
+  },
+  "gm_botchat": {
+    "name": "Chat écrit",
+    "options": {
+      "0": "Désactivé",
+      "1": "De temps en temps",
+      "2": "Normal",
+      "3": "Bavard"
+    }
+  },
+  "gm_botchat_humans": {
+    "name": "Les bots te répondent",
+    "options": {
+      "0": "Activé",
+      "1": "Désactivé"
+    }
+  },
+  "gm_botchat_deadchat": {
+    "name": "Chat des bots morts",
+    "options": {
+      "0": "Visible par tous",
+      "1": "Morts uniquement"
+    }
+  },
+  "gm_botchat_stop": {
+    "name": "Bots s'arrêtent pour écrire",
+    "options": {
+      "0": "Activé",
+      "1": "Désactivé"
+    }
+  },
+  "gm_botchat_obey": {
+    "name": "Bots suivent les ordres",
+    "options": {
+      "0": "Rarement",
+      "1": "À leur façon",
+      "2": "Presque toujours",
+      "3": "Toujours"
+    }
+  },
+  "gm_clans": {
+    "name": "Les clans restent groupés",
+    "options": {
+      "0": "Activé",
+      "1": "Désactivé"
+    }
+  },
+  "gm_botjoin": {
+    "name": "Bots arrivent peu à peu",
+    "options": {
+      "0": "Activé",
+      "1": "Désactivé"
+    }
+  },
+  "gm_botvotes": {
+    "name": "Bots votent pour les maps",
+    "options": {
+      "0": "Activé",
+      "1": "Désactivé"
+    }
+  },
+  "gm_botping": {
+    "name": "Bots affichent un ping",
+    "options": {
+      "0": "Activé",
+      "1": "Désactivé"
+    }
+  },
+  "gm_rtv": {
+    "name": "Rock the Vote",
+    "options": {
+      "0": "Activé",
+      "1": "Désactivé"
+    }
+  },
+  "gm_modevote": {
+    "name": "Vote de mode",
+    "options": {
+      "0": "Activé",
+      "1": "Désactivé"
+    }
+  },
+  "gm_modevote_every": {
+    "name": "Changement de mode en fin de map",
+    "options": {
+      "0": "Désactivé",
+      "1": "Toutes les 2 maps",
+      "2": "Toutes les 3 maps",
+      "3": "Toutes les 5 maps"
+    }
+  },
+  "gm_moderotate": {
+    "name": "Choix du mode suivant",
+    "options": {
+      "0": "Les joueurs votent",
+      "1": "Suivante dans la liste",
+      "2": "Au hasard dans la liste"
+    }
+  },
+  "gm_welcome": {
+    "name": "Écran d'accueil",
+    "options": {
+      "0": "Une fois par session",
+      "1": "À chaque map",
+      "2": "Désactivé"
+    }
+  },
+  "gm_atmo_adverts": {
+    "name": "Annonces du serveur",
+    "options": {
+      "0": "Activé",
+      "1": "Désactivé"
+    }
+  },
+  "gm_atmo_spec": {
+    "name": "Bots en spec par moments",
+    "options": {
+      "0": "Activé",
+      "1": "Désactivé"
+    }
+  },
+  "wc3_xp_multiplier": {
+    "name": "Vitesse de progression",
+    "options": {
+      "0": "Très rapide",
+      "1": "Rapide",
+      "2": "Normale",
+      "3": "Lente (originale)"
+    }
+  },
+  "wc3_start_level": {
+    "name": "Niveau de départ",
+    "options": {
+      "0": "0",
+      "1": "2",
+      "2": "4",
+      "3": "6"
+    }
+  },
+  "wc3_races": {
+    "name": "Races",
+    "options": {
+      "0": "Les 8 standard",
+      "1": "Plus Chameleon"
+    }
+  },
+  "wc3_ult_cooldown": {
+    "name": "Cooldown de l'ultime"
+  },
+  "zp_assassin_enable": {
+    "options": {
+      "0": "Activé",
+      "1": "Désactivé"
+    }
+  },
+  "pbmoves_enabled": {
+    "options": {
+      "0": "Activé",
+      "1": "Désactivé"
+    }
+  },
+  "kz_hook_prize": {
+    "options": {
+      "0": "Activé",
+      "1": "Désactivé"
+    }
+  },
+  "deathrun_giveusp": {
+    "options": {
+      "0": "Non",
+      "1": "Oui"
+    }
+  },
+  "dr_bot_traps": {
+    "options": {
+      "0": "Activé",
+      "1": "Désactivé"
+    }
+  },
+  "sj_random": {
+    "options": {
+      "0": "Non",
+      "1": "Oui"
+    }
+  },
+  "sj_bots": {
+    "options": {
+      "0": "Activé",
+      "1": "Désactivé"
+    }
+  },
+  "sh_bot_powers": {
+    "options": {
+      "0": "Activé",
+      "1": "Désactivé"
+    }
+  },
+  "gm_jb_first_freeday": {
+    "options": {
+      "0": "Oui",
+      "1": "Non"
+    }
+  },
+  "gm_jb_warn": {
+    "options": {
+      "0": "Activé",
+      "1": "Désactivé"
+    }
+  },
+  "gm_jb_restricted": {
+    "options": {
+      "0": "Activé",
+      "1": "Désactivé"
+    }
+  },
+  "gm_jb_games": {
+    "options": {
+      "0": "Activé",
+      "1": "Désactivé"
+    }
+  },
+  "gm_jb_auto_fd": {
+    "options": {
+      "0": "Activé",
+      "1": "Désactivé"
+    }
+  },
+  "gm_jb_lr": {
+    "options": {
+      "0": "Activé",
+      "1": "Désactivé"
+    }
+  },
+  "gm_jb_special": {
+    "options": {
+      "0": "Activé",
+      "1": "Désactivé"
+    }
+  },
+  "gm_jb_escort": {
+    "options": {
+      "0": "Activé",
+      "1": "Désactivé"
+    }
+  },
+  "gm_jb_posts": {
+    "options": {
+      "0": "Activé",
+      "1": "Désactivé"
+    }
+  },
+  "gm_race_pvp": {
+    "options": {
+      "0": "Non",
+      "1": "Oui"
+    }
+  },
+  "bot_allow_pistols": {
+    "options": {
+      "0": "Oui",
+      "1": "Non"
+    }
+  },
+  "bot_allow_shotguns": {
+    "options": {
+      "0": "Oui",
+      "1": "Non"
+    }
+  },
+  "bot_allow_sub_machine_guns": {
+    "options": {
+      "0": "Oui",
+      "1": "Non"
+    }
+  },
+  "bot_allow_rifles": {
+    "options": {
+      "0": "Oui",
+      "1": "Non"
+    }
+  },
+  "bot_allow_machine_guns": {
+    "options": {
+      "0": "Oui",
+      "1": "Non"
+    }
+  },
+  "bot_allow_snipers": {
+    "options": {
+      "0": "Oui",
+      "1": "Non"
+    }
+  },
+  "bot_allow_grenades": {
+    "options": {
+      "0": "Oui",
+      "1": "Non"
+    }
+  },
+  "bot_defer_to_human": {
+    "options": {
+      "0": "Désactivé",
+      "1": "Activé"
+    }
+  },
+  "bot_walk": {
+    "options": {
+      "0": "Désactivé",
+      "1": "Activé"
+    }
+  },
+  "mp_friendlyfire": {
+    "options": {
+      "0": "Désactivé",
+      "1": "Activé"
+    }
+  },
+  "mp_buy_anywhere": {
+    "options": {
+      "0": "Désactivé",
+      "1": "Activé"
+    }
+  },
+  "mp_round_infinite": {
+    "options": {
+      "0": "Désactivé",
+      "1": "Activé"
+    }
+  },
+  "mp_falldamage": {
+    "options": {
+      "0": "Activé",
+      "1": "Désactivé"
+    }
+  },
+  "mp_footsteps": {
+    "options": {
+      "0": "Activé",
+      "1": "Désactivé"
+    }
+  },
+  "mp_auto_reload_weapons": {
+    "options": {
+      "0": "Désactivé",
+      "1": "Activé"
+    }
+  },
+  "gg_block_objectives": {
+    "options": {
+      "0": "Activé",
+      "1": "Désactivé"
+    }
+  },
+  "gmdm_grenade": {
+    "options": {
+      "0": "Oui",
+      "1": "Non"
+    }
+  },
+  "gg_ignore_bots": {
+    "options": {
+      "0": "Oui",
+      "1": "Non"
+    }
+  },
+  "gg_knife_pro": {
+    "options": {
+      "0": "Oui",
+      "1": "Non"
+    }
+  },
+  "gg_nade_glock": {
+    "options": {
+      "0": "Oui",
+      "1": "Non"
+    }
+  },
+  "zp_nem_enabled": {
+    "options": {
+      "0": "Activé",
+      "1": "Désactivé"
+    }
+  },
+  "zp_surv_enabled": {
+    "options": {
+      "0": "Activé",
+      "1": "Désactivé"
+    }
+  },
+  "gm_infammo": {
+    "options": {
+      "0": "Désactivé",
+      "1": "Activé"
+    }
+  },
+  "gm_hsonly": {
+    "options": {
+      "0": "Désactivé",
+      "1": "Activé"
+    }
+  },
+  "gm_autobhop": {
+    "options": {
+      "0": "Désactivé",
+      "1": "Activé"
+    }
+  },
+  "gm_dmgnumbers": {
+    "options": {
+      "0": "Désactivé",
+      "1": "Activé"
+    }
+  },
+  "mp_infinite_grenades": {
+    "options": {
+      "0": "Désactivé",
+      "1": "Activé"
+    }
+  },
+  "gm_impacts": {
+    "options": {
+      "0": "Désactivé",
+      "1": "Activé"
+    }
+  },
+  "gm_nadetrail": {
+    "options": {
+      "0": "Désactivé",
+      "1": "Activé"
+    }
+  }
+}

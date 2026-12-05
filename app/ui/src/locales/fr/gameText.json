@@ -1,0 +1,126 @@
+{
+  "modes": {
+    "classic": "Désamorçage de bombe et sauvetage d'otages",
+    "csdm": "En équipes, respawn immédiat, armes au choix",
+    "csdm_ffa": "Chacun pour soi, respawn immédiat",
+    "gungame": "Tue pour monter de niveau d'arme en arme",
+    "gungame_team": "L'équipe partage un niveau",
+    "gungame_solo": "Deux équipes, chacun monte seul",
+    "zombie": "Survis à l'infection",
+    "match": "Scrims : /ready, round au couteau, MR15, changement à la mi-temps",
+    "knife": "Couteaux uniquement",
+    "pistols": "Pas d'armes principales",
+    "deagle": "Deagle offert à chaque spawn",
+    "awp": "AWP offerte à chaque spawn",
+    "scoutz": "Scouts, gravité basse, air control",
+    "grenadewar": "Grenades HE uniquement : une nouvelle après chaque lancer",
+    "surf": "Air control, armes offertes, rounds longs",
+    "war3": "Races, compétences, objets et ultimes ; l'XP est sauvegardée",
+    "hns": "Les T se cachent, les CT cherchent au couteau",
+    "paintball": "Une touche et tu sors, retour quand ton tueur sort",
+    "kreedz": "Escalade en solo : chrono, checkpoints, top 15",
+    "deathrun": "Un poseur de pièges, tous les autres font le parcours",
+    "jailbreak": "Prisonniers et gardiens : ordres du chef, rebelles, dernières volontés",
+    "fun": "Maps fun : boutons, téléporteurs, arènes et armes de la map",
+    "basebuilder": "Construis une base, survis aux zombies",
+    "soccerjam": "Foot au couteau : envoie le ballon dans le but adverse",
+    "zp5": "Sniper, Assassin, Nemesis, Survivor et plus",
+    "ze": "Les humains fuient vers la sortie, les zombies les traquent",
+    "race": "Maps de kart et de course : jusqu'à l'arrivée ou en tours, classement sur le HUD",
+    "shero": "Monte de niveau et choisis des super-héros ; l'XP est sauvegardée",
+    "laststand": "Tiens la base face aux vagues de créatures",
+    "br": "Loote, survis à la zone qui se resserre, sois le dernier debout",
+    "br_duo": "Battle Royale en duo : à terre, ton partenaire te relève",
+    "br_squads": "Battle Royale en escouades de quatre : formez-les dans le lobby"
+  },
+  "modeNames": {
+    "classic": "Classique",
+    "csdm": "Deathmatch",
+    "csdm_ffa": "Chacun pour soi",
+    "gungame": "Gun Game",
+    "gungame_team": "Gun Game (Équipes)",
+    "gungame_solo": "Gun Game (Solo)",
+    "zombie": "Zombie Plague",
+    "match": "Match (5v5)",
+    "knife": "Arène au couteau",
+    "pistols": "Pistolets uniquement",
+    "deagle": "Deagle uniquement",
+    "awp": "AWP uniquement",
+    "scoutz": "Scoutz & Knivez",
+    "grenadewar": "Guerre de grenades",
+    "surf": "Surf",
+    "war3": "Warcraft 3",
+    "hns": "Cache-cache",
+    "paintball": "Paintball",
+    "kreedz": "Kreedz (escalade)",
+    "deathrun": "Deathrun",
+    "jailbreak": "Jailbreak",
+    "fun": "Fun",
+    "basebuilder": "Base Builder",
+    "soccerjam": "SoccerJam",
+    "zp5": "Zombie Plague Advanced",
+    "ze": "Zombie Escape",
+    "race": "Course",
+    "shero": "SuperHero",
+    "laststand": "Dernier rempart",
+    "br": "Battle Royale",
+    "br_duo": "Battle Royale : Duos",
+    "br_squads": "Battle Royale : Escouades"
+  },
+  "addons": {
+    "hook": {
+      "name": "Grappin",
+      "desc": "Assigne une touche à +hook"
+    },
+    "quakesounds": {
+      "name": "Sons Quake",
+      "desc": "First blood, multi kill..."
+    },
+    "gore": {
+      "name": "Gore ultime",
+      "desc": "Sang, gibs et éclaboussures"
+    },
+    "dice": {
+      "name": "Roll the Dice",
+      "desc": "Tape /rtd pour un bonus ou une malédiction au hasard"
+    },
+    "parachute": {
+      "name": "Parachute",
+      "desc": "Maintiens saut pendant la chute"
+    },
+    "roundmusic": {
+      "name": "Musique de fin de round",
+      "desc": "Musique de victoire, mets des mp3 dans sound/roundsound"
+    }
+  },
+  "presets": {
+    "competitive": {
+      "name": "Compétitif 5v5",
+      "desc": "Bots experts, départ à $800, rounds courts"
+    },
+    "arcade": {
+      "name": "Chaos arcade",
+      "desc": "Deathmatch, lasers, dégâts affichés, bunny hop"
+    },
+    "sniperduel": {
+      "name": "Duel de snipers",
+      "desc": "AWP, headshots uniquement, trois bots experts"
+    },
+    "moonknife": {
+      "name": "Couteau sur la lune",
+      "desc": "Couteaux, gravité scoutzknivez, bunny hop"
+    },
+    "zombienight": {
+      "name": "Nuit des zombies",
+      "desc": "Zombie Plague dans le noir, serveur plein"
+    },
+    "surf": {
+      "name": "Session surf",
+      "desc": "surf_ski_2 avec air control et armes offertes"
+    },
+    "practice": {
+      "name": "Entraînement tranquille",
+      "desc": "Bots faciles, $16000, munitions illimitées"
+    }
+  }
+}
