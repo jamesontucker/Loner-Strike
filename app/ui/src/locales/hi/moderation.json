@@ -195,7 +195,7 @@
     "theServerHasToBe": "सर्वर चालू और इंटरनेट से पहुँचने लायक होना चाहिए (सिर्फ़ LAN नहीं)।",
     "oneMoreStep": "<b>एक और कदम:</b> <link>Loner-Strike Discord</link> में नीचे वाली लाइन लिखें, ताकि आवेदन आप तक DM से पहुँचें।",
     "copy": "कॉपी करें",
-    "worksOnceEnds": "एक बार चलता है, {{when}} खत्म।",
+    "worksOnceEnds": "एक बार चलेगा, {{when}} खत्म होगा।",
     "worksOnceFor10Minutes": "एक बार चलता है, 10 मिनट के लिए।",
     "newCode": "नया कोड",
     "making": "बनाया जा रहा है…",
@@ -205,7 +205,7 @@
     "playersCanApplyToModerate": "खिलाड़ी Loner-Strike Discord से इस सर्वर को मॉडरेट करने के लिए आवेदन कर सकते हैं।",
     "letLonerStrikeDiscordModerators": "Loner-Strike Discord के मॉडरेटर को फ़ैसला करने दें",
     "applicationsAlsoGoToThe": "आवेदन Discord के मॉडरेटर के पास भी जाते हैं, जो उन्हें मंज़ूर या नामंज़ूर कर सकते हैं। फ़ैसला हमेशा आपके हाथ में भी रहता है।",
-    "honorLonerStrikeSupporters": "Loner-Strike सपोर्टर्स को सम्मान दें",
+    "honorLonerStrikeSupporters": "Loner-Strike सपोर्टर्स का VIP मानें",
     "supportersOnThisServerGet": "इस सर्वर पर सपोर्टर्स को सपोर्टर VIP मिलता है (“एडमिन › VIP और डोनेशन”)। आपका ऐप सिर्फ़ अभी सर्वर पर मौजूद खिलाड़ियों के बारे में पूछता है।"
   },
   "applications": {
@@ -247,8 +247,8 @@
     "theSupportersVipSettingsDidnt": "सपोर्टर्स की VIP सेटिंग्स लोड नहीं हुईं",
     "lonerStrikeDidntAnswerIf": "Loner-Strike ने जवाब नहीं दिया। अगर यह अभी शुरू हो रहा है, तो थोड़ा रुकें, फिर से कोशिश करें।",
     "lonerStrikeSupporters": "Loner-Strike सपोर्टर्स",
-    "peopleWhoSupportLonerStrike": "Loner-Strike को सपोर्ट करने वालों को ऑफ़िशियल सर्वरों पर दिखावटी VIP मिलता है। आपके सर्वरों पर भी इसे सम्मान दिया जा सकता है: आपका ऐप Loner-Strike से सिर्फ़ अभी सर्वर पर मौजूद खिलाड़ियों के बारे में पूछता है। यह कभी एडमिन पावर, गियर, पैसे या एबिलिटी नहीं देता।",
-    "offUnlessYouTurnIt": "चालू किए बिना बंद रहता है।",
+    "peopleWhoSupportLonerStrike": "Loner-Strike को सपोर्ट करने वालों को ऑफ़िशियल सर्वरों पर दिखावटी VIP मिलता है। आप अपने सर्वरों पर भी इसे चालू कर सकते हैं: आपका ऐप Loner-Strike से सिर्फ़ अभी सर्वर पर मौजूद खिलाड़ियों के बारे में पूछता है। यह कभी एडमिन पावर, गियर, पैसे या एबिलिटी नहीं देता।",
+    "offUnlessYouTurnIt": "जब तक आप चालू न करें, बंद रहता है।",
     "claimTheServerFirstUnder": "पहले “साझा कंट्रोल › Loner-Strike रोल” में सर्वर क्लेम करें।",
     "thisIsAnOfficialServer": "यह ऑफ़िशियल सर्वर है: यहाँ सपोर्टर्स को हमेशा उनका VIP मिलता है।",
     "vipTag": "[VIP] टैग",
@@ -259,7 +259,7 @@
     "reservedSlotsKeptFreeFor": "रिज़र्व स्लॉट <span>सपोर्टर्स और आपके अपने VIP के लिए खाली रखे जाते हैं। कोई और इनमें आए तो उसे बाहर किया जाता है, या जगह बनाने के लिए एक बॉट चला जाता है।</span>",
     "reservedSlots": "रिज़र्व स्लॉट",
     "none": "कोई नहीं",
-    "joinMessageExample": "“सर्वर पर Loner-Strike सपोर्टर <नाम> का स्वागत है।”",
+    "joinMessageExample": "“<name>, a Loner-Strike supporter, joined.”",
     "supportersLabel": "सपोर्टर्स: {{label}}"
   },
   "timeLeft": {

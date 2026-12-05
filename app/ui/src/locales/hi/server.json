@@ -13,7 +13,7 @@
     "noGameFound": "कोई गेम नहीं मिला।",
     "noGameRunning": "कोई गेम नहीं चल रहा।",
     "someoneSteamidAlreadyList": "इस SteamID वाला कोई पहले से लिस्ट में है।",
-    "supportersCanHonoredYour": "सर्वर क्लेम करने के बाद उन पर सपोर्टर्स को सम्मान दिया जा सकता है (“साझा कंट्रोल › Loner-Strike रोल”)।",
+    "supportersCanHonoredYour": "सर्वर क्लेम करने के बाद आप उन पर सपोर्टर्स का VIP चालू कर सकते हैं (“साझा कंट्रोल › Loner-Strike रोल”)।",
     "supportersOnALinuxServer": "Linux सर्वर पर सपोर्टर्स उसकी अपनी साझा कंट्रोल सर्विस से आते हैं।",
     "thatEndDateIsntA": "यह खत्म होने की तारीख असली तारीख नहीं है।",
     "thatHasCharactersTheGames": "इसमें ऐसे अक्षर हैं जो गेम का कंसोल नहीं ले सकता।",
@@ -92,8 +92,8 @@
     "leftOutAsYouChose": "आपकी पसंद के मुताबिक छोड़ा गया: {{skipped}}।",
     "lonerStrikesInstallRecordHere": "यहाँ Loner-Strike का इंस्टॉल रिकॉर्ड खराब है, इसलिए मॉड वापस नहीं लगाए जा सके।",
     "lookingUpOnGamebanana": "GameBanana पर {{name}} खोजा जा रहा है",
-    "mapsDownloadsGamebananaDownloadingAgain_one": "GameBanana से {{count}} मैप और डाउनलोड बैकग्राउंड में फिर से डाउनलोड हो रहा है (“मैप्स” और “और पाएँ” में दिखता है)।",
-    "mapsDownloadsGamebananaDownloadingAgain_other": "GameBanana से {{count}} मैप और डाउनलोड बैकग्राउंड में फिर से डाउनलोड हो रहे हैं (“मैप्स” और “और पाएँ” में दिखते हैं)।",
+    "mapsDownloadsGamebananaDownloadingAgain_one": "GameBanana से {{count}} मैप और डाउनलोड बैकग्राउंड में फिर से डाउनलोड हो रहा है (“मैप” और “और पाएँ” में दिखता है)।",
+    "mapsDownloadsGamebananaDownloadingAgain_other": "GameBanana से {{count}} मैप और डाउनलोड बैकग्राउंड में फिर से डाउनलोड हो रहे हैं (“मैप” और “और पाएँ” में दिखते हैं)।",
     "modFilesBackupWerent_one": "बैकअप की {{count}} मॉड फ़ाइल इस्तेमाल नहीं की गई: प्रोग्राम फ़ाइलें, और जो कुछ सेटअप के रिकॉर्ड में नहीं है, वह हमेशा सिर्फ़ सेटअप से आता है।",
     "modFilesBackupWerent_other": "बैकअप की {{count}} मॉड फ़ाइलें इस्तेमाल नहीं की गईं: प्रोग्राम फ़ाइलें, और जो कुछ सेटअप के रिकॉर्ड में नहीं है, वह हमेशा सिर्फ़ सेटअप से आता है।",
     "modFilesCouldntPut_one": "{{count}} मॉड फ़ाइल वापस नहीं लगाई जा सकी, इसलिए सेटअप उसका मॉड फिर से इंस्टॉल करेगा: {{files}}।",
@@ -133,8 +133,8 @@
     "keepItToFavorites": "ज़्यादा से ज़्यादा {{max}} फ़ेवरेट रखें।",
     "lonerStrikeHitAnInternal": "Loner-Strike में एक अंदरूनी गड़बड़ी हो गई। फिर से कोशिश करें।",
     "passwordsCanUseLettersNumbers": "पासवर्ड में अक्षर, नंबर, - और _ हो सकते हैं (24 तक)।",
-    "serverListSentSomething": "सर्वर लिस्ट से कुछ अनपेक्षित आया। एक मिनट बाद फिर से कोशिश करें।",
-    "serverListSentSomething2": "सर्वर लिस्ट से कुछ अनपेक्षित आया।",
+    "serverListSentSomething": "सर्वर लिस्ट ने कुछ गड़बड़ जवाब भेजा। एक मिनट बाद फिर से कोशिश करें।",
+    "serverListSentSomething2": "सर्वर लिस्ट ने कुछ गड़बड़ जवाब भेजा।",
     "thatIsntAServerAddress": "यह सर्वर का पता नहीं है।",
     "theServerDidntAnswer": "सर्वर ने जवाब नहीं दिया।",
     "thisServerRunsWhichIsnt": "इस सर्वर पर {{game}} चलता है, जो यहाँ इंस्टॉल नहीं है।",
@@ -159,7 +159,7 @@
       "fastDownloadManifest": "फ़ास्ट डाउनलोड मैनिफ़ेस्ट",
       "file": "फ़ाइल",
       "include": "include फ़ाइल",
-      "knowledgeFile": "नॉलेज फ़ाइल",
+      "knowledgeFile": "मैप की जानकारी वाली फ़ाइल",
       "map": "मैप",
       "mapProject": "मैप प्रोजेक्ट",
       "modeGraph": "मोड ग्राफ़",
@@ -364,9 +364,9 @@
       "thatFaceIsTooSmall": "यह फ़ेस खींचकर निकालने के लिए बहुत छोटा है।"
     },
     "fgd": {
-      "aBracketIsNeverClosed": "एक ब्रैकेट कभी बंद नहीं होता।",
+      "aBracketIsNeverClosed": "एक ब्रैकेट बंद नहीं किया गया।",
       "entityDefinitionFileToo": "यह एंटिटी डेफ़िनिशन फ़ाइल बहुत बड़ी है।",
-      "lineAQuoteIsNever": "लाइन {{start}}: एक कोट कभी बंद नहीं होता।",
+      "lineAQuoteIsNever": "लाइन {{start}}: एक कोट बंद नहीं किया गया।",
       "lineExpected": "लाइन {{line}}: “{{expected}}” होना चाहिए था।",
       "lineExpectedAClassName": "लाइन {{line}}: क्लास का नाम होना चाहिए था।",
       "lineExpectedAClassType": "लाइन {{line}}: @ के बाद क्लास टाइप होना चाहिए था।",
@@ -378,7 +378,7 @@
       "lineExpectedTextQuotes": "लाइन {{line}}: कोट्स में कुछ टेक्स्ट होना चाहिए था।",
       "lineExpectedTheKeysType": "लाइन {{line}}: की का टाइप होना चाहिए था।",
       "lineFlagMustNumber": "लाइन {{line}}: फ़्लैग एक नंबर होना चाहिए।",
-      "listChoicesNeverClosed": "विकल्पों की एक लिस्ट कभी बंद नहीं होती।"
+      "listChoicesNeverClosed": "विकल्पों की एक लिस्ट बंद नहीं की गई।"
     },
     "history": {
       "fileCalledAlready": "वहाँ {{file}} नाम की फ़ाइल पहले से है।",
@@ -397,15 +397,15 @@
       "expectedEntityStart": "लाइन {{line}}: एंटिटी शुरू करने के लिए '{' होना चाहिए था, पर {{found}} मिला।",
       "fileEndsMiddleBrush": "फ़ाइल एक ब्रश के बीच में ही खत्म हो जाती है।",
       "fileEndsMiddleEntity": "फ़ाइल एक एंटिटी के बीच में ही खत्म हो जाती है।",
-      "lineAQuoteIsNever": "लाइन {{line}}: एक कोट कभी बंद नहीं होता।",
+      "lineAQuoteIsNever": "लाइन {{line}}: एक कोट बंद नहीं किया गया।",
       "lineExpectedANumberBut": "लाइन {{line}}: नंबर होना चाहिए था, पर {{found}} मिला।",
       "lineExpectedATextureName": "लाइन {{line}}: टेक्सचर का नाम होना चाहिए था, पर {{found}} मिला।",
       "lineExpectedButFound": "लाइन {{line}}: '{{expected}}' होना चाहिए था, पर {{found}} मिला।",
       "lineIsAQuakeDoom": "लाइन {{line}}: '{{word}}' Quake 3 / Doom 3 का फ़ीचर है, GoldSrc का नहीं।",
       "lineIsntANumber": "लाइन {{line}}: '{{word}}' नंबर नहीं है।",
       "lineKeyHasNoValue": "लाइन {{line}}: की “{{key}}” की कोई वैल्यू नहीं है ({{found}} मिला)।",
-      "lineUnexpectedInABrush": "लाइन {{line}}: ब्रश में अनपेक्षित {{found}}।",
-      "lineUnexpectedInAnEntity": "लाइन {{line}}: एंटिटी में अनपेक्षित {{found}}।",
+      "lineUnexpectedInABrush": "लाइन {{line}}: ब्रश में अनजान {{found}}।",
+      "lineUnexpectedInAnEntity": "लाइन {{line}}: एंटिटी में अनजान {{found}}।",
       "textureNameCantWritten": "टेक्सचर का नाम “{{texture}}” .map फ़ाइल में नहीं लिखा जा सकता।",
       "theFileEndsEarlyExpected": "फ़ाइल जल्दी खत्म हो जाती है ('{{expected}}' होना चाहिए था)।",
       "thisMapFileHasNo": "इस .map फ़ाइल में कोई एंटिटी नहीं है।",
@@ -533,8 +533,8 @@
     "theGameIsRunningBut": "गेम चल रहा है, पर उसमें Loner-Strike जवाब नहीं दे रहा। मैप रीस्टार्ट करें; अगर इससे बात न बने, तो “मॉड्स” खोलें और “ठीक करें” पर क्लिक करें।"
   },
   "gamebanana": {
-    "installedFilesReplacingOriginalsCome_one": "{{name}} इंस्टॉल हुआ ({{count}} फ़ाइल, {{replaced}} की जगह; इसे हटाने पर असली फ़ाइलें वापस आ जाती हैं)।",
-    "installedFilesReplacingOriginalsCome_other": "{{name}} इंस्टॉल हुआ ({{count}} फ़ाइलें, {{replaced}} की जगह; इसे हटाने पर असली फ़ाइलें वापस आ जाती हैं)।",
+    "installedFilesReplacingOriginalsCome_one": "{{name}} इंस्टॉल हुआ ({{count}} फ़ाइल, {{replaced}} की जगह; इसे हटाने पर ओरिजिनल फ़ाइलें वापस आ जाती हैं)।",
+    "installedFilesReplacingOriginalsCome_other": "{{name}} इंस्टॉल हुआ ({{count}} फ़ाइलें, {{replaced}} की जगह; इसे हटाने पर ओरिजिनल फ़ाइलें वापस आ जाती हैं)।",
     "installedFiles_one": "{{name}} इंस्टॉल हुआ ({{count}} फ़ाइल)।",
     "installedFiles_other": "{{name}} इंस्टॉल हुआ ({{count}} फ़ाइलें)।"
   },
@@ -593,8 +593,8 @@
   },
   "mcp": {
     "studio_tools": {
-      "aiAgentWantsWritePlace_one": "एक AI एजेंट मैप {{map}} की nav (बॉट्स का मैप) में {{count}} जगह का नाम लिखना चाहता है। पुरानी nav “हिस्ट्री” में रखी जाती है। अनुमति दें?",
-      "aiAgentWantsWritePlace_other": "एक AI एजेंट मैप {{map}} की nav (बॉट्स का मैप) में {{count}} जगहों के नाम लिखना चाहता है। पुरानी nav “हिस्ट्री” में रखी जाती है। अनुमति दें?"
+      "aiAgentWantsWritePlace_one": "एक AI एजेंट मैप {{map}} की nav (बॉट का मैप) में {{count}} जगह का नाम लिखना चाहता है। पुरानी nav “हिस्ट्री” में रखी जाती है। अनुमति दें?",
+      "aiAgentWantsWritePlace_other": "एक AI एजेंट मैप {{map}} की nav (बॉट का मैप) में {{count}} जगहों के नाम लिखना चाहता है। पुरानी nav “हिस्ट्री” में रखी जाती है। अनुमति दें?"
     }
   },
   "modevote": {
@@ -616,8 +616,8 @@
     "noFreePortHidden": "छिपे सर्वर के लिए कोई खाली पोर्ट नहीं है।",
     "noServers": "आपके पास अभी कोई सर्वर नहीं है।",
     "setUpTheGameFirst": "पहले गेम सेट अप करें।",
-    "stoppedBotsLearnedMaps_one": "रोका गया। बॉट्स ने {{count}} में से {{learned}} मैप सीखा।",
-    "stoppedBotsLearnedMaps_other": "रोका गया। बॉट्स ने {{count}} में से {{learned}} मैप सीखे।",
+    "stoppedBotsLearnedMaps_one": "रोका गया। बॉट ने {{count}} में से {{learned}} मैप सीखा।",
+    "stoppedBotsLearnedMaps_other": "रोका गया। बॉट ने {{count}} में से {{learned}} मैप सीखे।",
     "theHiddenServerDidntStart": "छिपा सर्वर शुरू नहीं हुआ ({{reason}})।",
     "theHiddenServersStartFile": "छिपे सर्वर की स्टार्ट फ़ाइल लिखी नहीं जा सकी ({{reason}})।",
     "valvesServerForCameWithout": "गेम {{game}} के लिए Valve का सर्वर बिना बॉट के आया, और आपके गेम के पास भी उसे देने को बॉट नहीं हैं। “मॉड्स” खोलें और “ठीक करें” पर क्लिक करें, फिर से कोशिश करें।"
@@ -630,10 +630,10 @@
     "portBusy": "पोर्ट {{port}} कोई दूसरा प्रोग्राम इस्तेमाल कर रहा है, शायद Loner-Strike की दूसरी कॉपी। उसे बंद करें, फिर “फ़ोन एक्सेस” बंद करके दोबारा चालू करें।"
   },
   "playvoice": {
-    "couldntSaveKey": "userconfig.cfg में पुश-टू-टॉक की सहेजी नहीं जा सकी ({{reason}})।",
+    "couldntSaveKey": "userconfig.cfg में पुश-टू-टॉक बटन सहेजा नहीं जा सका ({{reason}})।",
     "didntStart": "वॉइस शुरू नहीं हुआ ({{reason}})।",
-    "keyCantBeBound": "गेम इस की को पुश-टू-टॉक के लिए इस्तेमाल नहीं कर सकता। कोई दूसरी चुनें।",
-    "keyTaken": "यह की पहले से इस्तेमाल में है (गोली चलाना, या Loner-Strike के अपने मेन्यू)। कोई दूसरी चुनें।",
+    "keyCantBeBound": "गेम इस बटन को पुश-टू-टॉक के लिए इस्तेमाल नहीं कर सकता। कोई दूसरा चुनें।",
+    "keyTaken": "यह बटन पहले से इस्तेमाल में है (गोली चलाना, या Loner-Strike के अपने मेन्यू)। कोई दूसरा चुनें।",
     "noProgram": "Loner-Strike की इस कॉपी में वॉइस प्रोग्राम नहीं है। ऐप फिर से इंस्टॉल करने से यह ठीक हो जाना चाहिए।",
     "stopped": "वॉइस रुक गया ({{reason}})।"
   },
@@ -685,17 +685,17 @@
     "sshDidntStart": "SSH शुरू नहीं हुआ ({{reason}})।",
     "thatsAPuttyKeyPpk": "यह PuTTY की (.ppk) है। PuTTYgen में इसे OpenSSH की के रूप में एक्सपोर्ट करें (“Conversions”, फिर “Export OpenSSH key”) और वह चुनें।",
     "theConnectionToKeptStalling": "फ़ाइलें भेजते समय {{host}} से कनेक्शन बार-बार अटकता रहा ({{reason}})। हो सकता है आपके इंटरनेट और सर्वर के बीच के रास्ते में दिक्कत हो: बाद में फिर से कोशिश करें।",
-    "theLogUpkeepDidntRun": "लॉग की देखभाल नहीं चली ({{details}})।"
+    "theLogUpkeepDidntRun": "लॉग की सफ़ाई नहीं चली ({{details}})।"
   },
   "roles": {
     "applicationIsntServerAny": "यह आवेदन अब इस सर्वर के लिए नहीं है।",
-    "claimServerFirstShared": "पहले यह सर्वर क्लेम करें (“साझा कंट्रोल › Loner-Strike रोल”), फिर यहाँ सपोर्टर्स को सम्मान दिया जा सकता है।",
+    "claimServerFirstShared": "पहले यह सर्वर क्लेम करें (“साझा कंट्रोल › Loner-Strike रोल”), फिर यहाँ सपोर्टर्स का VIP चालू किया जा सकता है।",
     "couldntReachLonerStrikes": "Loner-Strike की लिस्ट सर्विस तक पहुँचा नहीं जा सका। इंटरनेट कनेक्शन जाँचें।",
     "couldntSaveTheClaim": "क्लेम सहेजा नहीं जा सका ({{reason}})।",
     "helpersReachLinuxServer": "हेल्पर Linux सर्वर तक उसकी स्टेटस सर्विस से पहुँचते हैं। पहले सर्वर के “वेबसाइट, डाउनलोड और Discord” टैब में इसे सेट अप करें।",
     "isntApplication": "यह आवेदन नहीं है।",
     "isntOneYourServers": "यह आपके सर्वरों में से नहीं है।",
-    "listServiceSentSomething": "लिस्ट सर्विस से कुछ अनपेक्षित आया। फिर से कोशिश करें।",
+    "listServiceSentSomething": "लिस्ट सर्विस ने कुछ गड़बड़ जवाब भेजा। फिर से कोशिश करें।",
     "serverDidntAnswerConsole": "सर्वर ने अपने कंसोल पर जवाब नहीं दिया। क्या वह चल रहा है?",
     "serverIsntSetUp": "यह सर्वर सेट अप नहीं है।",
     "serversConsolePasswordIsnt": "सर्वर का कंसोल पासवर्ड अभी नहीं है। सर्वर एक बार शुरू करें।",
@@ -766,7 +766,7 @@
     "crossoverIsntInstalledApplications": "CrossOver “Applications” में इंस्टॉल नहीं है। सर्वर गेम की तरह उसी के ज़रिए चलता है।",
     "crossoverIsntInstalledApplications2": "CrossOver “Applications” में इंस्टॉल नहीं है। सर्वर के प्लगइन बिल्ड करने के लिए यहाँ यह ज़रूरी है।",
     "didntFinish": "यह पूरा नहीं हुआ।",
-    "didntWorkMachine": "मशीन पर यह काम नहीं किया ({{last}})।",
+    "didntWorkMachine": "मशीन पर यह नहीं चला ({{last}})।",
     "enterMachinesAddressLike": "मशीन का पता डालें, जैसे 146.235.20.10 या myserver.example.com।",
     "everyGamePortMachine": "इस मशीन का हर गेम पोर्ट (27015 से 27019) पहले से किसी दूसरे सर्वर के इस्तेमाल में है।",
     "folderHasNoPick": "इस फ़ोल्डर में {{file}} नहीं है। वह फ़ोल्डर चुनें जिसमें डेडिकेटेड सर्वर है।",
@@ -950,7 +950,7 @@
     "packIsnt": "यह पैक जुड़ा नहीं है।",
     "somethingWentWrongAdding": "पैक जोड़ते समय कुछ गड़बड़ हो गई।",
     "thatAddOnIsntInstalled": "यह ऐड-ऑन इंस्टॉल नहीं है।",
-    "theDownloadWasRedirectedSomewhere": "डाउनलोड किसी अनपेक्षित जगह पर भेज दिया गया ({{host}})।",
+    "theDownloadWasRedirectedSomewhere": "डाउनलोड किसी अनजान जगह पर भेज दिया गया ({{host}})।",
     "trackIsntThereAny": "यह ट्रैक अब वहाँ नहीं है।",
     "unknownAdd": "अनजान ऐड-ऑन।",
     "unknownPack": "अनजान पैक।",
@@ -1014,7 +1014,7 @@
       "savedAreaNames_one": "{{count}} एरिया का नाम सहेजा गया।",
       "savedAreaNames_other": "{{count}} एरिया के नाम सहेजे गए।",
       "thatsPlacesNavHold": "यह {{places}} जगहें हैं; एक nav में {{max}} तक आ सकती हैं।",
-      "theNavCouldntBeSaved": "nav मैप्स फ़ोल्डर में सहेजी नहीं जा सकी ({{reason}})।",
+      "theNavCouldntBeSaved": "nav maps फ़ोल्डर में सहेजी नहीं जा सकी ({{reason}})।",
       "theNewNavDidntCome": "नई nav दोबारा पढ़ने पर वैसी नहीं निकली। कुछ नहीं सहेजा गया।",
       "theNewNavDidntRead": "नई nav दोबारा पढ़ी नहीं जा सकी ({{reason}})। कुछ नहीं सहेजा गया।"
     },
@@ -1127,7 +1127,7 @@
       "couldntMakeCompileFolder": "कंपाइल फ़ोल्डर नहीं बन सका ({{reason}})।",
       "couldntMakeCompilersFolder": "कंपाइलर का फ़ोल्डर नहीं बन सका ({{reason}})।",
       "couldntOpenLog": "लॉग खुल नहीं सका।",
-      "couldntPutMapGames": "मैप गेम के मैप्स फ़ोल्डर में नहीं रखा जा सका ({{reason}})।",
+      "couldntPutMapGames": "मैप गेम के maps फ़ोल्डर में नहीं रखा जा सका ({{reason}})।",
       "couldntPutSDHLTsLinux": "SDHLT के Linux प्रोग्राम उनकी जगह नहीं रखे जा सके ({{reason}})।",
       "couldntPutSdhltInPlace": "SDHLT उसकी जगह नहीं रखा जा सका ({{reason}})।",
       "couldntReadCompiledMap": "कंपाइल किया मैप पढ़ा नहीं जा सका ({{reason}})।",
@@ -1226,7 +1226,7 @@
       "couldntRenameWhy": "नाम नहीं बदला जा सका ({{reason}})।",
       "couldntShowTheFolder": "फ़ोल्डर दिखाया नहीं जा सका ({{reason}})।",
       "deleted": "डिलीट किया गया: {{name}}।",
-      "demoRecordedIsntGame": "यह डेमो मैप {{map}} पर रिकॉर्ड हुआ था, जो आपके गेम में नहीं है। पहले वह मैप लें (“मैप्स” या “और पाएँ”), फिर इसे देखें।",
+      "demoRecordedIsntGame": "यह डेमो मैप {{map}} पर रिकॉर्ड हुआ था, जो आपके गेम में नहीं है। पहले वह मैप लें (“मैप” या “और पाएँ”), फिर इसे देखें।",
       "demosNameMapCant": "इस डेमो का नाम या मैप फ़ाइल के लिए इस्तेमाल नहीं हो सकता।",
       "gameAlreadyDifferentDemo": "आपके गेम में {{name}} नाम का एक दूसरा डेमो पहले से है। पहले उनमें से एक का नाम बदलें।",
       "hltvMayStillBeRecording": "हो सकता है HLTV अभी भी यह डेमो रिकॉर्ड कर रहा हो। पहले सर्वर का HLTV बंद करें।",
@@ -1239,7 +1239,7 @@
       "startingGameDemo": "आपके डेमो के साथ गेम शुरू हो रहा है…",
       "switchedGameDemo": "गेम को आपके डेमो पर स्विच किया गया।",
       "theGameCantBeTold": "ऐसे अक्षरों वाले नाम का डेमो चलाने के लिए गेम को कहा नहीं जा सकता। पहले इसका नाम बदलें (जैसे {{name}})।",
-      "theGameIsOpenAlready": "गेम पहले से खुला है। उसका कंसोल खोलें (~ की) और लिखें: {{command}}",
+      "theGameIsOpenAlready": "गेम पहले से खुला है। उसका कंसोल खोलें (~ बटन) और लिखें: {{command}}",
       "theresAlreadyADemoCalled": "{{name}} नाम का डेमो पहले से है।",
       "thisDemoHasNoPlayer": "इस डेमो में कोई खिलाड़ी घूमता नहीं दिखता (HLTV डेमो कैमरा को फ़ॉलो करता है, खिलाड़ी को नहीं)।",
       "thisDemoIsTooBig": "यह डेमो अंदर देखने के लिए बहुत बड़ा है।",
@@ -1250,12 +1250,12 @@
       "couldntMakeFolderWhy": "{{path}} के लिए फ़ोल्डर नहीं बन सका ({{reason}})।",
       "filesCopied_one": "गेम {{game}} में {{count}} फ़ाइल कॉपी की गई।",
       "filesCopied_other": "गेम {{game}} में {{count}} फ़ाइलें कॉपी की गईं।",
-      "itIsntAMapKnowledge": "यह ऐसी मैप नॉलेज फ़ाइल नहीं है जिसे बॉट पढ़ सकें।",
+      "itIsntAMapKnowledge": "यह मैप की जानकारी वाली ऐसी फ़ाइल नहीं है जिसे बॉट पढ़ सकें।",
       "mapFileCantRead": "मैप फ़ाइल पढ़ी नहीं जा सकती: {{reason}}",
       "nothingNeededCopyingThoseFiles": "कुछ भी कॉपी करने की ज़रूरत नहीं थी: वे फ़ाइलें पहले से वहीं हैं जहाँ गेम देखता है, या इस कंप्यूटर पर नहीं हैं।",
       "savedResPlayersJoiningGet_one": "{{name}}.res सहेजी गई: जुड़ने वाले खिलाड़ियों को मैप के साथ {{count}} फ़ाइल मिलती है।",
       "savedResPlayersJoiningGet_other": "{{name}}.res सहेजी गई: जुड़ने वाले खिलाड़ियों को मैप के साथ {{count}} फ़ाइलें मिलती हैं।",
-      "theFileCouldntBeSaved": "फ़ाइल मैप्स फ़ोल्डर में सहेजी नहीं जा सकी ({{reason}})।"
+      "theFileCouldntBeSaved": "फ़ाइल maps फ़ोल्डर में सहेजी नहीं जा सकी ({{reason}})।"
     },
     "editor": {
       "assets": {
@@ -1465,11 +1465,11 @@
       }
     },
     "health": {
-      "aSimulationIsAlreadyRunning": "एक सिमुलेशन पहले से चल रहा है। उसका इंतज़ार करें, या पहले उसे रोकें।",
-      "botsDontKnowNo": "बॉट अभी मैप {{name}} नहीं जानते: इसकी कोई nav नहीं है। पहले उन्हें मैप सिखाएँ (“मैप्स”, फिर “बॉट को सिखाएँ”), फिर इसे जाँचें।",
+      "aSimulationIsAlreadyRunning": "एक सिम्युलेशन पहले से चल रहा है। उसका इंतज़ार करें, या पहले उसे रोकें।",
+      "botsDontKnowNo": "बॉट अभी मैप {{name}} नहीं जानते: इसकी कोई nav नहीं है। पहले उन्हें मैप सिखाएँ (“मैप”, फिर “बॉट को सिखाएँ”), फिर इसे जाँचें।",
       "couldntClearTheOldHidden": "पुराना छिपा सर्वर साफ़ नहीं हो सका ({{reason}})।",
       "couldntCopyIntoTheHidden": "{{path}} छिपे सर्वर में कॉपी नहीं हो सका ({{reason}})।",
-      "couldntMakeHiddenServers": "छिपे सर्वर का मैप्स फ़ोल्डर नहीं बन सका ({{reason}})।",
+      "couldntMakeHiddenServers": "छिपे सर्वर का maps फ़ोल्डर नहीं बन सका ({{reason}})।",
       "couldntMakeTheHiddenServers": "छिपे सर्वर के फ़ोल्डर नहीं बन सके ({{reason}})।",
       "couldntSaveTheReport": "रिपोर्ट सहेजी नहीं जा सकी ({{reason}})।",
       "couldntWriteTheHiddenServers": "छिपे सर्वर की {{file}} लिखी नहीं जा सकी ({{reason}})।",
@@ -1486,10 +1486,10 @@
       "thatIsntAReport": "यह रिपोर्ट नहीं है।",
       "thatReportCouldntBeRead": "यह रिपोर्ट पढ़ी नहीं जा सकी।",
       "theMapCouldntBeCopied": "मैप कॉपी नहीं हो सका ({{reason}})।",
-      "theresNoSimulationRunning": "कोई सिमुलेशन नहीं चल रहा।"
+      "theresNoSimulationRunning": "कोई सिम्युलेशन नहीं चल रहा।"
     },
     "hints": {
-      "couldntMakeTheMapsFolder": "मैप्स फ़ोल्डर नहीं बन सका ({{reason}})।",
+      "couldntMakeTheMapsFolder": "maps फ़ोल्डर नहीं बन सका ({{reason}})।",
       "couldntRemoveTheHintsFile": "हिंट फ़ाइल हटाई नहीं जा सकी ({{reason}})।",
       "couldntSaveTheHints": "हिंट सहेजे नहीं जा सके ({{reason}})।",
       "mapHints": "एक मैप में {{max}} तक हिंट हो सकते हैं।",
@@ -1517,7 +1517,7 @@
       "areasAndArentLinked": "एरिया {{first}} और {{second}} जुड़े हुए नहीं हैं।",
       "botBrainIsntInstalled": "बॉट ब्रेन आपके गेम में इंस्टॉल नहीं है। “मॉड्स” खोलें और “ठीक करें” पर क्लिक करें, फिर से कोशिश करें।",
       "editIsntOneNav": "nav फ़िक्सर इस बदलाव को नहीं जानता।",
-      "knowledgeCameIsntNav": "जो नॉलेज बनी, वह इस nav की नहीं है। फिर से कोशिश करें।",
+      "knowledgeCameIsntNav": "जो जानकारी बनी, वह इस nav की नहीं है। फिर से कोशिश करें।",
       "navAreasMostFixer": "इस nav में {{max}} एरिया हैं, जितने फ़िक्सर ज़्यादा से ज़्यादा बनाता है।",
       "navsAreaNumbersHave": "इस nav के एरिया नंबर खत्म हो गए हैं।",
       "noAreaNavMay": "इस nav में एरिया {{id}} नहीं है (हो सकता है वह डिलीट हो गया हो)।",
@@ -1529,11 +1529,11 @@
       "thatAreaIsTooSmall": "यह एरिया बहुत छोटा है: इसे हर तरफ़ कम से कम एक यूनिट चौड़ा बनाएँ।",
       "thatsOutsideTheMap": "यह मैप के बाहर है।",
       "theHiddenServersFilesCouldnt": "छिपे सर्वर की फ़ाइलें बदली नहीं जा सकीं ({{reason}})।",
-      "theKnowledgeCameOutDamaged": "नॉलेज खराब बनी ({{reason}})।",
-      "theKnowledgeCouldntBeBuilt": "नॉलेज बिल्ड नहीं हो सकी: {{reason}}",
+      "theKnowledgeCameOutDamaged": "मैप की जानकारी खराब बनी ({{reason}})।",
+      "theKnowledgeCouldntBeBuilt": "मैप की जानकारी नहीं बन सकी: {{reason}}",
       "theNavCouldntBeCopied": "nav कॉपी नहीं हो सकी ({{reason}})।",
       "thisNavHasTooMany": "इस nav में जगहों के नाम बहुत ज़्यादा हैं।",
-      "yourGameHasADifferent": "आपके गेम में Loner-Strike के बॉट ब्रेन से अलग सर्वर DLL है, इसलिए यह मैप नॉलेज नहीं बना सकता। “मॉड्स” खोलें और “ठीक करें” पर क्लिक करें, फिर से कोशिश करें।"
+      "yourGameHasADifferent": "आपके गेम में Loner-Strike के बॉट ब्रेन से अलग सर्वर DLL है, इसलिए यह मैप की जानकारी नहीं बना सकता। “मॉड्स” खोलें और “ठीक करें” पर क्लिक करें, फिर से कोशिश करें।"
     },
     "overview": {
       "couldntMakeTheOverviewsFolder": "ओवरव्यू फ़ोल्डर नहीं बन सका ({{reason}})।",
@@ -1558,7 +1558,7 @@
       "nameYear": "नाम {{name}} में एक साल (1950 से 2039) है, जिसे गेम छोड़ देता है।",
       "nothingChanged": "कुछ नहीं बदला।",
       "saved": "{{file}} के रूप में सहेजा गया।",
-      "thatFileHasNoKinds": "इस फ़ाइल में किरदारों के कोई टाइप नहीं हैं ([archetypes] सेक्शन)। क्या यह people.ini है?",
+      "thatFileHasNoKinds": "इस फ़ाइल में लोगों की कोई किस्म नहीं है ([archetypes] सेक्शन)। क्या यह people.ini है?",
       "theresNoEarlierPeopleIni": "कोई पुरानी people.ini रखी नहीं गई है।",
       "thisServerIsOnAnother": "यह सर्वर दूसरे कंप्यूटर पर है: इसके बॉट किरदार वहीं एडिट करें।"
     },
@@ -1595,8 +1595,8 @@
       "couldntRemoveTheOldName": "पुराना नाम हटाया नहीं जा सका ({{reason}})।",
       "couldntSaveWhy": "इसे वहाँ सहेजा नहीं जा सका ({{reason}})।",
       "crossoverIsntInstalledInApplications": "CrossOver “Applications” में इंस्टॉल नहीं है, इसलिए इस Mac पर प्लगइन कंपाइल नहीं हो सकते।",
-      "didntCompileErrorsFix_one": "यह कंपाइल नहीं हुआ: ठीक करने के लिए {{count}} गलती।",
-      "didntCompileErrorsFix_other": "यह कंपाइल नहीं हुआ: ठीक करने के लिए {{count}} गलतियाँ।",
+      "didntCompileErrorsFix_one": "यह कंपाइल नहीं हुआ: ठीक करने के लिए {{count}} एरर।",
+      "didntCompileErrorsFix_other": "यह कंपाइल नहीं हुआ: ठीक करने के लिए {{count}} एरर।",
       "fileIsntGameNothing": "यह फ़ाइल आपके गेम में नहीं है, इसलिए रीसेट करने को कुछ नहीं: Loner-Strike की अपनी कॉपी इस्तेमाल होती है।",
       "filesMyPluginsRenamed": "यहाँ सिर्फ़ “मेरे प्लगइन” की फ़ाइलों का नाम बदला जा सकता है।",
       "folderIsntOnePlugin": "यह फ़ोल्डर प्लगइन स्टूडियो के इस्तेमाल वाला नहीं है।",
@@ -1660,14 +1660,14 @@
     },
     "spritemaker": {
       "aPictureCouldntBeRead": "एक तस्वीर पढ़ी नहीं जा सकी।",
-      "clearColorIsntColor": "पारदर्शी रंग असली रंग (#rrggbb) नहीं है।",
-      "colorIsntColorRrggbb": "यह रंग असली रंग (#rrggbb) नहीं है।",
+      "clearColorIsntColor": "पारदर्शी रंग सही कलर कोड (#rrggbb) नहीं है।",
+      "colorIsntColorRrggbb": "यह रंग सही कलर कोड (#rrggbb) नहीं है।",
       "isntPictureSpriteMaker": "यह ऐसी तस्वीर नहीं है जिसे स्प्राइट मेकर पढ़ता हो। PNG, JPEG, BMP, TGA या WebP इस्तेमाल करें।",
       "pickARenderFormatNormal": "रेंडर फ़ॉर्मेट चुनें: normal, additive, index alpha या alpha test।",
       "pickHowFaces": "चुनें कि यह किस तरफ़ मुँह करे: 0 से 4।",
       "pickHowPicturesFitContain": "चुनें कि तस्वीरें कैसे फ़िट हों: contain, cover या stretch।",
-      "spriteCameOutWrong": "स्प्राइट गलत बना।",
-      "theSpriteCameOutWrong": "स्प्राइट गलत बना ({{reason}})।",
+      "spriteCameOutWrong": "स्प्राइट ग़लत बना।",
+      "theSpriteCameOutWrong": "स्प्राइट ग़लत बना ({{reason}})।",
       "theSpriteCouldntBeMade": "स्प्राइट नहीं बन सका।"
     },
     "studio": {
@@ -1769,8 +1769,8 @@
         "theDataTablesHaveCells": "डेटा टेबल में कुल {{cells}} सेल हैं; एक मोड में ज़्यादा से ज़्यादा {{max}} आ सकते हैं। डेटा बाँटें, या कम रो रखें।"
       },
       "testrun": {
-        "runTimeErrorsMode_one": "मोड में {{count}} रन-टाइम गलती।",
-        "runTimeErrorsMode_other": "मोड में {{count}} रन-टाइम गलतियाँ।",
+        "runTimeErrorsMode_one": "मोड में {{count}} रन-टाइम एरर।",
+        "runTimeErrorsMode_other": "मोड में {{count}} रन-टाइम एरर।",
         "theHiddenServerDidntCome": "छिपा सर्वर समय पर चालू नहीं हुआ।"
       },
       "theresNoMapKit": "उस मोड के लिए कोई मैप किट नहीं है।",

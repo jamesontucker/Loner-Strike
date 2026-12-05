@@ -121,7 +121,7 @@
   "damagedModel": "यह मॉडल पढ़ा नहीं जा सका। फ़ाइल शायद खराब है।",
   "modelCount_one": "{{count}} मॉडल",
   "modelCount_other": "{{count}} मॉडल",
-  "andMoreSuffix": " और {{count}} और",
+  "andMoreSuffix": " और {{count}} दूसरे",
   "tabTextures": "टेक्सचर",
   "tabModels": "मॉडल",
   "tabGet": "और पाएँ",
@@ -134,5 +134,5 @@
   "textureCountMatchingMaps_one": "मैप में “{{query}}” से मिलता {{count}} टेक्सचर",
   "textureCountMatchingMaps_other": "मैप में “{{query}}” से मिलते {{count}} टेक्सचर",
   "mapsScopeSuffix": " · वे टेक्सचर जो मैप अपने अंदर रखते हैं",
-  "andMore": "और {{count}} और"
+  "andMore": "और {{count}} दूसरे"
 }

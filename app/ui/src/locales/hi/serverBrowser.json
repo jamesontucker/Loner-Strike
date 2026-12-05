@@ -8,7 +8,7 @@
   "serverBrowser": {
     "lookingForGamesOnYour": "आपके नेटवर्क पर गेम खोजे जा रहे हैं…",
     "askingTheServers": "सर्वरों से पूछा जा रहा है…",
-    "joining": "{{server}} से जुड़ा जा रहा है",
+    "joining": "{{server}} से कनेक्ट हो रहा है",
     "addedToFavorites": "फ़ेवरेट में जोड़ा गया",
     "removedFromFavorites": "फ़ेवरेट से हटाया गया",
     "addingToFavorites": "फ़ेवरेट में जोड़ा जा रहा है…",
@@ -39,7 +39,7 @@
     "latency": "पिंग",
     "peopleOfSlots_one": "{{slots}} स्लॉट में से {{count}} व्यक्ति",
     "peopleOfSlots_other": "{{slots}} स्लॉट में से {{count}} लोग",
-    "joiningBusy": "{{server}} से जुड़ा जा रहा है…"
+    "joiningBusy": "{{server}} से कनेक्ट हो रहा है…"
   },
   "filterBar": {
     "game": "गेम",
@@ -73,7 +73,7 @@
     "nobodysOnRightNow": "अभी कोई नहीं है।",
     "password": "पासवर्ड",
     "join": "जुड़ें",
-    "joining": "जुड़ा जा रहा है…",
+    "joining": "कनेक्ट हो रहा है…",
     "refresh": "रीफ़्रेश करें",
     "refreshing": "रीफ़्रेश हो रहा है…",
     "close": "बंद करें"
@@ -96,7 +96,7 @@
   "empty": {
     "noServersAreOnThe": "अभी लिस्ट में कोई सर्वर नहीं है। “सर्वर” में एक होस्ट करें और उसके “कौन जुड़ सकता है” टैब पर “Loner-Strike सर्वर लिस्ट में” चालू करें।",
     "noFavoritesYetAddA": "अभी कोई फ़ेवरेट नहीं। पते से सर्वर जोड़ें, या किसी दूसरे टैब में एक चुनकर “फ़ेवरेट में जोड़ें” दबाएँ।",
-    "serversYouJoinFromHere": "यहाँ से जिन सर्वरों से जुड़ा जाए, वे यहाँ दिखते हैं।",
+    "serversYouJoinFromHere": "यहाँ से आप जिन सर्वरों से जुड़ते हैं, वे यहाँ दिखते हैं।",
     "noGamesFoundOnYour": "आपके नेटवर्क पर कोई गेम नहीं मिला। जाँचें कि दूसरे कंप्यूटर पर गेम चल रहा है और दोनों एक ही Wi-Fi पर हैं, फिर “सब रीफ़्रेश करें” पर क्लिक करें।"
   },
   "tabs": {

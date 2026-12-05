@@ -1,6 +1,6 @@
 {
   "admins": {
-    "leaveWithoutSavingYourChanges": "इस व्यक्ति के बदलाव सहेजे बिना छोड़ें?",
+    "leaveWithoutSavingYourChanges": "इस व्यक्ति के लिए किए गए बदलाव सहेजे बिना निकलें?",
     "leaveWithoutSaving": "बिना सहेजे छोड़ें",
     "couldntReachTheApp": "ऐप तक पहुँचा नहीं जा सका।",
     "couldntSaveThatTryAgain": "यह सहेजा नहीं जा सका। फिर से कोशिश करें।",
@@ -52,9 +52,9 @@
     "forVipsOnTheCt": "CT साइड वाले VIP के लिए।",
     "freeGrenades": "फ़्री ग्रेनेड",
     "heFlashAndSmokeEach": "हर स्पॉन पर HE, फ़्लैश और स्मोक।",
-    "extraMoneyAddedAtThe": "अतिरिक्त पैसे<span>हर राउंड की शुरुआत में जोड़े जाते हैं।</span>",
+    "extraMoneyAddedAtThe": "एक्स्ट्रा पैसे<span>हर राउंड की शुरुआत में जोड़े जाते हैं।</span>",
     "addedAtTheStartOf": "हर राउंड की शुरुआत में जोड़े जाते हैं।",
-    "extraMoney": "अतिरिक्त पैसे",
+    "extraMoney": "एक्स्ट्रा पैसे",
     "off": "बंद",
     "vipOnTheScoreboard": "स्कोरबोर्ड पर VIP",
     "theScoreboardsVipColumn": "स्कोरबोर्ड का VIP कॉलम।",
@@ -178,7 +178,7 @@
     "theArmorDefuseKitGrenades": "“VIP और डोनेशन” में सेट किए गए आर्मर, डिफ़्यूज़ किट, ग्रेनेड और पैसे।",
     "givenAutomatically": "अपने आप मिलता है",
     "shootsARopeAndPulls": "रस्सी फेंककर उन्हें वहाँ खींच लेता है जहाँ वे निशाना लगाएँ।",
-    "bindAKeyToHook": "किसी की को +hook पर बाइंड करें",
+    "bindAKeyToHook": "किसी बटन पर +hook बाइंड करें",
     "oneMoreJumpInMid": "हवा में एक और जंप।",
     "pressJumpAgainInThe": "हवा में फिर से जंप दबाएँ",
     "comeBackOnceARound": "मरने के बाद राउंड में एक बार वापस आना।",
@@ -231,7 +231,7 @@
     "vipDonations": "VIP और डोनेशन"
   },
   "busy": {
-    "saving": "{{player}} सहेजा जा रहा है…",
+    "saving": "{{player}} की एंट्री सहेजी जा रही है…",
     "savingThem": "सहेजा जा रहा है…",
     "banning": "{{player}} को बैन किया जा रहा है…",
     "givingRole": "{{player}} को रोल दिया जा रहा है…",
@@ -239,7 +239,7 @@
   },
   "roleUntil": "{{role}}, {{date}} तक",
   "expired": "खत्म हो गया",
-  "removingName": "{{name}} हटाया जा रहा है…",
+  "removingName": "{{name}} को हटाया जा रहा है…",
   "nameForRole": "{{role}} के लिए {{name}}",
   "unbanningName": "{{name}} को अनबैन किया जा रहा है…"
 }

@@ -77,7 +77,7 @@
     "savingTheMessageOrder": "मैसेज का क्रम सहेजा जा रहा है…",
     "random": "रैंडम",
     "prefix": "प्रीफ़िक्स",
-    "server": "[सर्वर]",
+    "server": "[Server]",
     "shownInGreenBeforeEvery": "हर मैसेज से पहले हरे रंग में दिखता है। न चाहिए तो खाली छोड़ें।",
     "noMessagesYetStartFrom": "अभी कोई मैसेज नहीं। किसी उदाहरण से शुरू करें, या अपना लिखें।",
     "messages": "मैसेज",
@@ -105,7 +105,7 @@
     "awayPing": "AFK और पिंग",
     "keepSlotsFreeForPeople": "स्लॉट उन लोगों के लिए खाली रखें जो सच में खेल रहे हैं। बॉट को कभी हटाया या किक नहीं किया जाता, न ही इम्युनिटी वाले किसी को (ओनर)।{{host}}",
     "awayPlayers": "AFK खिलाड़ी",
-    "someoneWhoDoesntPressA": "जो कुछ देर तक न कोई की दबाए न माउस हिलाए, उसे स्पेक्टेटर में भेज दिया जाता है, फिर किक किया जा सकता है।",
+    "someoneWhoDoesntPressA": "जो कुछ देर तक न कोई बटन दबाए न माउस हिलाए, उसे स्पेक्टेटर में भेज दिया जाता है, फिर किक किया जा सकता है।",
     "moveToSpectatorAfter": "स्पेक्टेटर में भेजें, इतनी देर बाद",
     "ofDoingNothingWhileAlive": "ज़िंदा रहते कुछ न करने के बाद। पहले उन्हें चेतावनी मिलती है।",
     "thenKickAfter": "फिर किक करें, इतनी देर बाद",
@@ -120,7 +120,7 @@
   },
   "joinsVotes": {
     "joinMessages": "जुड़ने के मैसेज",
-    "aLineInChatWhen": "कोई जुड़े या जाए तो चैट में एक लाइन, जैसे “Alex (Germany) जुड़ गया”।",
+    "aLineInChatWhen": "कोई जुड़े या जाए तो चैट में एक लाइन, जैसे “Alex (Germany) joined”।",
     "joinAndLeaveMessages": "जुड़ने और जाने के मैसेज",
     "notOnMapChangesOnly": "मैप बदलने पर नहीं, सिर्फ़ तब जब कोई सच में आए या जाए।",
     "showTheCountry": "देश दिखाएँ",
@@ -210,10 +210,10 @@
     "fridayNightFrags": "Friday night frags"
   },
   "examples": {
-    "joinOurDiscordDiscordGg": "हमारे Discord से जुड़ें: discord.gg/yourserver",
-    "rulesNoCheatingNoSpawn": "नियम: चीटिंग नहीं, स्पॉन कैंपिंग नहीं, अच्छे से खेलें।",
-    "sayRtvToVoteFor": "नए मैप के लिए वोट करने को rtv लिखें। अगला मैप: {nextmap}",
-    "likeTheServerSayDonate": "सर्वर पसंद आया? इसे चालू रखने में मदद के लिए /donate लिखें।"
+    "joinOurDiscordDiscordGg": "Join our Discord: discord.gg/yourserver",
+    "rulesNoCheatingNoSpawn": "Rules: no cheating, no spawn camping, be nice.",
+    "sayRtvToVoteFor": "Say rtv to vote for a new map. Next up: {nextmap}",
+    "likeTheServerSayDonate": "Like the server? Say /donate to help keep it running."
   },
   "extrasTabs": {
     "mapRotation": "मैप रोटेशन",

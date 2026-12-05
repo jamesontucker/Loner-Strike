@@ -14,7 +14,8 @@ translator the same day.
   मानचित्र, स्वचालित खिलाड़ी). Native words where they're the everyday ones: खेल/गेम, खिलाड़ी,
   सहेजें, हटाएँ, रद्द करें.
 - **Address: आप**, as Indian apps and games do; short and friendly verbs (चुनें, फिर से कोशिश
-  करें). Not तुम (sounds rude in UI), not तू.
+  करें). Not तुम (sounds rude in UI), not तू. One exception: the invite text the user
+  sends to friends (friends:invite.*, vlan.intro, tailscale.intro) uses तुम forms, as friends write.
 - **Buttons, tabs, menu items**: short imperative or noun: सहेजें, रद्द करें, हटाएँ, फिर से शुरू
   करें, जुड़ें. Busy labels: सहेजा जा रहा है…, लोड हो रहा है…
 - **Typography**: sentences end with the पूर्ण विराम "।"; "?" and "!" as in English. Latin digits
@@ -61,7 +62,7 @@ translator the same day.
 - **Numbers without a plural key**: colon form or unit ("खिलाड़ी: {{n}}", "{{n}} सेकंड").
 - **Plurals**: `_one` and `_other`; 0 and 1 are "one" (Hindi says "0 बॉट", "1 फ़ाइल"). Most
   loanwords don't change (बॉट, मैप, राउंड, सर्वर, खिलाड़ी, मिनट, सेकंड, दिन); native/feminine
-  ones do: फ़ाइल/फ़ाइलें, चीज़/चीज़ें, घंटा/घंटे, बार (times) same, गलती/गलतियाँ, समस्या/समस्याएँ.
+  ones do: फ़ाइल/फ़ाइलें, चीज़/चीज़ें, घंटा/घंटे, बार (times) same, ग़लती/ग़लतियाँ, समस्या/समस्याएँ.
   Ordinals: `_ordinal_other` only, written so no gendered -वाँ/-वीं suffix is needed: "वेव
   {{count}}", "#{{count}}", "{{count}}. स्थान".
 - **Dates/times**: "5 मिनट पहले", "अभी-अभी", "कल". Digits 0-9 only.
@@ -306,7 +307,7 @@ gargantua गार्गेंटुआ · bullsquid बुलस्क्व�
 Runner रनर · Brute ब्रूट · Spitter स्पिटर · Assassin हत्यारा (Assassin) · Soldier सैनिक · Turret टरेट.
 Spray maker: design डिज़ाइन · layer लेयर · sticker स्टिकर · canvas कैनवस · lettering लिखावट · one color /
 full color एक रंग / फ़ुल कलर · opacity अपारदर्शिता (opacity) · YOUR TAG आपका टैग.
-Bot people: trait आदत / खूबी · fixed / random तय / रैंडम · weight वज़न · regular रेगुलर · play styles
+Bot people: trait गुण · fixed / random तय / रैंडम · weight वज़न · regular रेगुलर · play styles
 Rusher रशर · Roamer रोमर · Lurker लर्कर · Careful सावधान · Camper कैंपर · Knifer नाइफ़र · Nade thrower
 ग्रेनेड फेंकने वाला · Ex-clan pro पूर्व क्लैन प्रो.
 
@@ -350,7 +351,10 @@ game. On / Off चालू / बंद. Setting values "5 सेकंड", mul
 | Spawn collision choices | हमेशा स्पॉन करें, टकराव अनदेखा करें · पास की जगह आज़माएँ, पर स्पॉन ज़रूर करें · पास की जगह आज़माएँ, फिर भी रुकावट हो तो स्पॉन न करें · रुकावट हो तो स्पॉन न करें · हर N सेकंड में दोबारा कोशिश, ज़्यादा से ज़्यादा M बार | Unreal names kept in brackets |
 | At entity / At position / Local offset / Rotation offset | एंटिटी पर / पोज़िशन पर / लोकल ऑफ़सेट / रोटेशन ऑफ़सेट |
 | Spawned / Failed / Success / Moved / Failure reason | स्पॉन हुआ / फ़ेल हुआ / सफल / खिसकाया गया / फ़ेल होने की वजह |
-| Key (data table, Map collection) / Keys | की / कीज़ | key=value settings lists = सेटिंग्स (key=value) |
+| Key (data table, Map collection) / Keys | की / कीज़ | key=value settings lists = सेटिंग्स (key=value); never write “X की की” |
+| entity keys (map editor) | की-वैल्यू (a single key: की) | “एंटिटी के की-वैल्यू” |
+| keyboard key | बटन (never की) | key set / keys sheet / shortcuts = शॉर्टकट सेट / शॉर्टकट शीट / शॉर्टकट; “(~ बटन)” |
+| key (timeline) | कीफ़्रेम | |
 | Holds (array/map element type) | रखता है |
 | Casting "As X" | X के रूप में |
 | Who (enum/param) / Only these | कौन / सिर्फ़ ये |
@@ -363,11 +367,11 @@ game. On / Off चालू / बंद. Setting values "5 सेकंड", mul
 | Stop Timer / Stop Timers / Clear Timer | टाइमर रोकें / सारे टाइमर रोकें / टाइमर साफ़ करें |
 | Limits setting "Player Command uses a second" | खिलाड़ी कमांड प्रति सेकंड | studio.json limits.command_rate has "Player Command प्रति सेकंड": align to node title खिलाड़ी कमांड |
 | Playtest (button) | टेस्ट खेलें | as editor glossary; in sentences the noun प्लेटेस्ट |
-| Get {{name}} (Get Variable node) | {{name}} पाएँ | studio nodeName.get; nodes.json "Get Variable" should be वेरिएबल पाएँ |
+| Get {{name}} (Get Variable node) | {{name}} पढ़ें | Get Variable = वेरिएबल पढ़ें; in prose the node names are quoted: “पढ़ें” नोड, “सेट करें” नोड |
 | Then {{n}} / Out {{n}} (Sequence / Multi Gate pins) | फिर {{n}} / आउट {{n}} |
 | Call {{name}} / Set Timer by {{name}} | {{name}} कॉल करें / {{name}} से टाइमर सेट करें |
 | Details (Studio panel) | डिटेल्स | My mode मेरा मोड |
-| row (data table) | पंक्ति | column कॉलम |
+| row (data table) | रो (f, no plural change) | column कॉलम; node titles “रो पढ़ें”, “हर रो के लिए” |
 | Quick add | क्विक ऐड |
 | Frame (camera, verb) | फ़्रेम करें | sprite frame (noun) फ़्रेम |
 | pick / picked (= select) | चुनें / चुना हुआ |
@@ -380,7 +384,7 @@ game. On / Off चालू / बंद. Setting values "5 सेकंड", mul
 | hint kinds | कैंप स्पॉट · स्नाइपर स्पॉट · होल्ड पॉइंट · बटन · जंप · क्राउच · बचने वाला ज़ोन · पसंदीदा रास्ता |
 | Infection / One in the Chamber / The Quest Giver (example modes) | संक्रमण / एक गोली / काम देने वाला | Gun Game Lite and Rifle Reward kept |
 | hidden server (bot training/test) | छिपा सर्वर | server, health, navfix |
-| Couldn't reach X | X तक पहुँचा नहीं जा सका | errors |
+| Couldn't reach X | X से कनेक्ट नहीं हो सका | errors; lost connection X से कनेक्शन टूट गया; never संपर्क |
 | X isn't there any more | X अब वहाँ नहीं है |
 | damaged (file) | खराब |
 | unknown X | अनजान X |
@@ -406,3 +410,57 @@ game. On / Off चालू / बंद. Setting values "5 सेकंड", mul
 | "You can …" | आप … सकते हैं, or passive "… किया जा सकता है" where it reads better | style |
 | "Are you sure?" | पक्का? | style |
 | fall height ("dropped {{drop}}") | गिरने की ऊँचाई | panels |
+
+## Settled by the validation (2026-12-05)
+
+- **One spelling per word**: वर्ज़न (never वर्शन) · ग़लत / ग़लती (nukta) · ग्रैविटी · वार्डन ·
+  सिलेक्ट · फ़ेवरेट · सिम्युलेशन / सिम्युलेटर · घंटे (never the short “घं”) · पूरब (east).
+- **Plural loanwords don't change**: बॉट, मैप (never बॉट्स, मैप्स). The Maps page is “मैप”; the game
+  folder is “maps फ़ोल्डर”.
+- **Gender of tech words**: nav (= nav फ़ाइल) feminine (“nav पढ़ी जा रही है”, “दूसरी nav”); SteamID
+  feminine (“उनकी SteamID”); सर्विस feminine (“सेट अप हो रही है”).
+- **No helper noun before के/की/का when the code may insert a phrase**: nav mine.* gets the fallback
+  “सर्वर”, rules {{mode}} gets “इस मोड”, so “{{server}} के नहीं”, “{{mode}} के लिए”. A helper noun is
+  still needed where a verb agrees with a bare name: “मशीन {{host}} रीस्टार्ट हो रही है”,
+  “मॉडल {{name}} डाउनलोड हो रहा है…”, “फ़ाइल {{name}} को … वापस लाएँ?”, or the colon form
+  “बदला जा रहा है: {{name}}…”.
+- **In-game sample text stays English** (the game can't draw Devanagari): server message examples,
+  the “[Server]” prefix, join/leave line examples, welcome page starter text and placeholder,
+  supporter join message.
+
+| English | हिन्दी | Notes |
+|---|---|---|
+| error (plugin, compile, run-time) | एरर | ग़लती is a person's mistake |
+| map knowledge / bot knowledge | मैप की जानकारी / बॉट की जानकारी | never नॉलेज |
+| and {{count}} more | और {{count}} दूसरे | never “और N और” |
+| one (a thing, “removing one”) | कोई स्प्रे / कोई चीज़ / किसी ऐड-ऑन को | never bare किसी को (= someone) |
+| Dismiss (toast) | बंद करें | |
+| Leave (without saving) | निकलें | |
+| Got it | ठीक है | |
+| Details | डिटेल्स | |
+| Strong (personality) | ज़्यादा | Mild हल्का |
+| Habits & quirks | आदतें और अजीब हरकतें | |
+| Sideways (picture) | आड़ा | |
+| honor supporters | सपोर्टर्स का VIP मानें / चालू करें | never सम्मान देना |
+| spare PC / extra | एक्स्ट्रा | never फ़ालतू, अतिरिक्त |
+| unexpected | अनजान / गड़बड़ (जवाब) | never अनपेक्षित |
+| originals (replaced files) | ओरिजिनल फ़ाइलें | असली = genuine |
+| Optional | ज़रूरी नहीं | never वैकल्पिक |
+| inappropriate (report) | अनुचित | |
+| server adverts (chat tips) | सर्वर के टिप्स मैसेज | never विज्ञापन |
+| Joining… | कनेक्ट हो रहा है… | |
+| orphaned (wire / setting) | लटकता वायर / बची हुई बेकार सेटिंग | |
+| dead (player state) | डेड | gender-free |
+| Adult (age) / Night owl / Whiner | बड़ा / रात भर जागने वाला / रोंदू | |
+| duck / crouch | क्राउच | |
+| Moves (navfix) | मूवमेंट | |
+| Split (camera layout) | स्प्लिट | |
+| Spiral | स्पाइरल | |
+| Times (multiplier) / Multiplier | कितने गुना / मल्टीप्लायर | studio nodes |
+| "Yes when X" | X हो तो हाँ। | studio nodes |
+| Victim (Player Hurt) | घायल खिलाड़ी | Player Killed keeps मरने वाला |
+| as usual | हमेशा की तरह | |
+| Separator / Pulse / Distort | सेपरेटर / पल्स / डिस्टॉर्ट | studio nodes |
+| (wins over the setting) / (separate pins win) | (सेटिंग की जगह) / (अलग पिन को प्राथमिकता) | studio nodes |
+| Follow (sticks to) / Follow (NPC escort) | किसके साथ / किसके पीछे | studio nodes |
+| Thickness (fog) | कितना घना | studio nodes |

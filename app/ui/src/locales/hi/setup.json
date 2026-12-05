@@ -36,8 +36,8 @@
     "alreadySetUp": "पहले से सेट है; चुनने पर अपडेट होगा",
     "foreign": "इसमें दूसरे मॉड इंस्टॉल हैं; Loner-Strike उनके साथ काम करता है",
     "ready": "सेट करने के लिए तैयार",
-    "same": "दोनों में एक ही बॉट हैं। Condition Zero में बॉट की और आवाज़ें और मैप के अपने वर्शन हैं।",
-    "mac": "Mac पर Counter-Strike CrossOver के ज़रिए चलता है (CrossOver बॉटल में Windows वाला Steam), और Loner-Strike को आपके गेम वहीं मिले। अगर आप Parallels इस्तेमाल करते हैं, तो Windows के अंदर Loner-Strike का Windows वर्शन इस्तेमाल करें।"
+    "same": "दोनों में एक ही बॉट हैं। Condition Zero में बॉट की और आवाज़ें और मैप के अपने वर्ज़न हैं।",
+    "mac": "Mac पर Counter-Strike CrossOver के ज़रिए चलता है (CrossOver बॉटल में Windows वाला Steam), और Loner-Strike को आपके गेम वहीं मिले। अगर आप Parallels इस्तेमाल करते हैं, तो Windows के अंदर Loner-Strike का Windows वर्ज़न इस्तेमाल करें।"
   },
   "content": {
     "title": "क्या इंस्टॉल करें",
@@ -73,7 +73,7 @@
     "starting": "शुरू हो रहा है…"
   },
   "install": {
-    "lost": "सेटअप से संपर्क टूट गया",
+    "lost": "सेटअप से कनेक्शन टूट गया",
     "lostText": "Loner-Strike ने जवाब देना बंद कर दिया, इसलिए पता नहीं कि सेटअप कहाँ तक पहुँचा।",
     "lostHelp": "जाँचने के लिए फिर से कोशिश करें। अगर ऐप रीस्टार्ट हो गया, तो सेटअप दोबारा चलाएँ: जो पूरा हो चुका है वह बना रहेगा।",
     "tryAgain": "फिर से कोशिश करें",
@@ -105,7 +105,7 @@
     "links": "साथ खेलने वाले लोग <discord>हमारे Discord</discord> पर ढूँढें, और नया क्या है वह <site>lonerstrike.com</site> पर।"
   },
   "brain": {
-    "unreachable": "ऐप से संपर्क नहीं हो सका।",
+    "unreachable": "ऐप से कनेक्ट नहीं हो सका।",
     "failed": "इसे बदला नहीं जा सका।",
     "done": "हो गया।",
     "replacing": "सर्वर कोड बदला जा रहा है…",
@@ -122,11 +122,11 @@
   },
   "noGame": {
     "pickerFailed": "फ़ोल्डर पिकर नहीं खुल सका।",
-    "unreachable": "ऐप से संपर्क नहीं हो सका।",
+    "unreachable": "ऐप से कनेक्ट नहीं हो सका।",
     "found": "मिल गया। फिर से देखा जा रहा है…",
     "title": "कोई गेम नहीं मिला",
-    "nativeMac": "आपके पास Half-Life का Mac वर्शन है, जिस पर मॉड नहीं चलते। CrossOver में Windows वाला Steam इंस्टॉल करें, वहाँ Counter-Strike 1.6 या Condition Zero इंस्टॉल करें, फिर “फिर से खोजें” पर क्लिक करें (<how>कैसे</how>)। Parallels के साथ Windows के अंदर Loner-Strike का Windows वर्शन इस्तेमाल करें।",
-    "needsMac": "Loner-Strike को Steam से Counter-Strike 1.6 या Condition Zero चाहिए, जो CrossOver में Steam के ज़रिए इंस्टॉल हो (या Parallels के साथ Windows के अंदर Loner-Strike का Windows वर्शन इस्तेमाल करें)। कोई एक इंस्टॉल करें, फिर “फिर से खोजें” पर क्लिक करें (<how>कैसे</how>)।",
+    "nativeMac": "आपके पास Half-Life का Mac वर्ज़न है, जिस पर मॉड नहीं चलते। CrossOver में Windows वाला Steam इंस्टॉल करें, वहाँ Counter-Strike 1.6 या Condition Zero इंस्टॉल करें, फिर “फिर से खोजें” पर क्लिक करें (<how>कैसे</how>)। Parallels के साथ Windows के अंदर Loner-Strike का Windows वर्ज़न इस्तेमाल करें।",
+    "needsMac": "Loner-Strike को Steam से Counter-Strike 1.6 या Condition Zero चाहिए, जो CrossOver में Steam के ज़रिए इंस्टॉल हो (या Parallels के साथ Windows के अंदर Loner-Strike का Windows वर्ज़न इस्तेमाल करें)। कोई एक इंस्टॉल करें, फिर “फिर से खोजें” पर क्लिक करें (<how>कैसे</how>)।",
     "needs": "Loner-Strike को Steam से Counter-Strike 1.6 या Condition Zero चाहिए। कोई एक इंस्टॉल करें, फिर “फिर से खोजें” पर क्लिक करें।",
     "lookAgain": "फिर से खोजें",
     "looking": "खोजा जा रहा है…",
