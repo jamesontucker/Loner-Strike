@@ -173,7 +173,7 @@
     "bindAKeyToHook": "キーを+hookにバインド",
     "oneMoreJumpInMid": "空中でもう1回ジャンプできます。",
     "pressJumpAgainInThe": "空中でもう一度ジャンプを押す",
-    "comeBackOnceARound": "死んだ後、1ラウンドに1回復活できます。",
+    "comeBackOnceARound": "死んだ後、1ラウンドに1回リスポーンできます。",
     "sayRespawnWhileDead": "死亡中に/respawnと発言",
     "flyThroughWallsEndsWhen": "壁をすり抜けて飛べます。死ぬかラウンドがリスタートすると終わります。",
     "sayNoclipToSwitchIt": "/noclipと発言してオン・オフ",
