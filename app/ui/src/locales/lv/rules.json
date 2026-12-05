@@ -80,7 +80,10 @@
     "gm_modevote": "Spēlētāji čatā raksta rtv vai rtm, lai balsotu par citu režīmu. Ja balsojums pieņemts, viņi izvēlas režīmu, tad karti tam.",
     "gm_modevote_every": "Ik pēc dažām kartēm režīms mainās tuvu kartes beigām: ar balsojumu vai rotāciju, kā iestatīts zemāk.",
     "gm_moderotate": "Ar „Spēlētāji balso” balsojums izvēlas režīmu un tad karti tam (vajag ieslēgtu režīmu balsošanu). Ar „Nākamā sarakstā” vai „Nejauša no saraksta” režīms mainās pats, pat ja neviena nav, uz kādu no balsojuma režīmiem ar tam piemērotu karti. rtv tik un tā darbojas papildus.",
-    "sh_maxbinds": "Cik varoņus ar spēju, ko aktivizē ar taustiņu, katrs spēlētājs var izvēlēties. Pārējie viņa varoņi darbojas paši."
+    "sh_maxbinds": "Cik varoņus ar spēju, ko aktivizē ar taustiņu, katrs spēlētājs var izvēlēties. Pārējie viņa varoņi darbojas paši.",
+    "gm_botlang": "Ko boti raksta un saprot čatā. Kā lietotnē seko lietotnes valodai (dedicated serveris izmanto savu). Bots tev atbild valodā, kurā raksti, ja to runā, citādi savējā, reizēm lauzītā angļu valodā.",
+    "gm_botlang_mix": "Daļa botu ir no citurienes, kā īstā jauktā pabā: viņi čato savā valodā, un daži tiek galā ar angļu valodu.",
+    "gm_botlang_other": "Kādā valodā runā boti no citurienes. Jebkura sajauc valodas, apmēram puse angliski."
   },
   "thisMode": "šim režīmam",
   "savedFor": "Saglabāts režīmam {{mode}}.",

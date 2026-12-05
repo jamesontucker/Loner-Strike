@@ -37,6 +37,7 @@
 #include <amxmisc>
 #include <nvault>
 #include <hamsandwich>
+#include <ls_botlang>
 
 // gm_humanbots (optional): the aim style a bot plays with (its skill follows it)
 native hb_bot_style(id)
@@ -61,12 +62,12 @@ new const TRAIT_VALUES[T_COUNT][] = {
 	"kid teen adult old",
 	"newbie average good pro",
 	"regular drifter admin clan afk",
-	"us uk de se pl ru br fr nl es au fi dk",
+	"us uk de se pl ru br fr nl es au fi dk lv tr ua cn",
 	"rusher roamer lurker careful camper awper knifer nader ninja objective weirdgun"
 }
 new const HOBBIES[] = "wc3 wow halo school work cars music lan cz source awp sleep food girlfriend footy metal"
 #define HOBBY_COUNT 16
-#define MAX_VALUES  16
+#define MAX_VALUES  20
 
 #define MAX_ARCH      200
 #define MAX_CONFLICTS 64
@@ -622,6 +623,7 @@ person_rest(id, a, &rnd, mood, style, const name[], const bare[], seed)
 	lean_with_mood(id, a, mood, seed)
 	lean_with_style(id, a, style, seed)
 	lean_with_home(id, a, seed)
+	lean_with_lang(id, name)
 	lean_with_clan(id, a, name, bare, seed)
 	align_skill(id, a, seed)
 }
@@ -690,6 +692,20 @@ lean_with_home(id, a, seed)
 	if (equal(home, "eu"))
 		copy(home, charsmax(home), EU[(seed / 13) % sizeof EU])
 	new v = value_index(TRAIT_VALUES[T_REGION], home)
+	if (v >= 0)
+		g_Trait[id][T_REGION] = v
+}
+
+// A bot that types another language (ls_botlang.inc: the server's bot language and its mix) is
+// from where that's spoken; an English one keeps the region it rolled
+lean_with_lang(id, const name[])
+{
+	if (!is_user_bot(id))
+		return
+	new l = ls_bot_lang(name)
+	if (l <= 0 || !LS_LANG_REGION[l][0])
+		return
+	new v = value_index(TRAIT_VALUES[T_REGION], LS_LANG_REGION[l])
 	if (v >= 0)
 		g_Trait[id][T_REGION] = v
 }

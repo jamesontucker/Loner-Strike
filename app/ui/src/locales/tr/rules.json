@@ -80,7 +80,10 @@
     "gm_modevote": "Oyuncular farklı bir mod oylamak için sohbete rtv veya rtm yazar. Geçerse önce modu, sonra o modun haritasını seçerler.",
     "gm_modevote_every": "Birkaç haritada bir, haritanın sonuna doğru mod değişir: aşağıdaki ayara göre oylamayla ya da döngüyle.",
     "gm_moderotate": "\"Oyuncular oylar\" seçiliyse bir oylama önce modu, sonra onun haritasını seçer (mod oylamasının açık olması gerekir). \"Listedeki sonraki\" ya da \"Listeden rastgele\" seçiliyse mod, kimse yokken bile, \"Oylamadaki modlar\" listesinden birine, ona uyan bir haritayla kendiliğinden geçer. rtv bunların üstüne yine çalışır.",
-    "sh_maxbinds": "Her oyuncunun, gücü bir tuşla tetiklenen kaç kahraman seçebileceği. Diğer kahramanları kendi başına çalışır."
+    "sh_maxbinds": "Her oyuncunun, gücü bir tuşla tetiklenen kaç kahraman seçebileceği. Diğer kahramanları kendi başına çalışır.",
+    "gm_botlang": "Botların sohbette ne yazdığı ve neyi anladığı. Uygulamayla aynı, uygulamanın diline uyar (dedicated sunucu kendi dilini kullanır). Bot, konuşuyorsa sana yazdığın dilde cevap verir; yoksa kendi dilinde, arada bir de bozuk İngilizceyle.",
+    "gm_botlang_mix": "Botların bir kısmı başka yerden, gerçek karışık bir pub gibi: kendi dillerinde yazarlar, bazıları İngilizceyle idare eder.",
+    "gm_botlang_other": "Başka yerden gelen botların konuştuğu dil. Herhangi, dilleri karıştırır; yaklaşık yarısı İngilizce."
   },
   "thisMode": "bu mod",
   "savedFor": "Bu ayarlar {{mode}} için kaydedildi.",

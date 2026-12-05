@@ -392,6 +392,48 @@
       "3": "Her zaman"
     }
   },
+  "gm_botlang": {
+    "name": "Botların dili",
+    "options": {
+      "0": "Uygulamayla aynı",
+      "1": "English",
+      "2": "Deutsch",
+      "3": "Español",
+      "4": "Latviešu",
+      "5": "Polski",
+      "6": "Português (BR)",
+      "7": "Русский",
+      "8": "Türkçe",
+      "9": "Українська",
+      "10": "中文"
+    }
+  },
+  "gm_botlang_mix": {
+    "name": "Başka yerden botlar",
+    "options": {
+      "0": "Yok",
+      "1": "Birkaç",
+      "2": "Biraz",
+      "3": "Çok",
+      "4": "Yarısı"
+    }
+  },
+  "gm_botlang_other": {
+    "name": "Onların dili",
+    "options": {
+      "0": "English",
+      "1": "Herhangi",
+      "2": "Deutsch",
+      "3": "Español",
+      "4": "Latviešu",
+      "5": "Polski",
+      "6": "Português (BR)",
+      "7": "Русский",
+      "8": "Türkçe",
+      "9": "Українська",
+      "10": "中文"
+    }
+  },
   "gm_clans": {
     "name": "Klanlar bir arada",
     "options": {

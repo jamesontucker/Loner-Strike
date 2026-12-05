@@ -80,7 +80,10 @@
     "gm_modevote": "Players type rtv or rtm in chat to vote for a different mode. If it passes they pick the mode, then a map for it.",
     "gm_modevote_every": "Every few maps, the mode changes near the end of the map: by a vote or by the rotation, as set below.",
     "gm_moderotate": "With Players vote, a vote picks the mode and then a map for it (needs mode voting on). With Next on the list or Random from the list, the mode changes on its own, even with nobody on, to one of the Modes in the vote with a map that suits it. Rock the vote still works on top.",
-    "sh_maxbinds": "How many heroes with a power you trigger with a key each player can pick. The rest of their heroes work on their own."
+    "sh_maxbinds": "How many heroes with a power you trigger with a key each player can pick. The rest of their heroes work on their own.",
+    "gm_botlang": "What the bots type and understand in chat. Same as the app follows the language the app is set to (a dedicated server uses its own). A bot answers you in the language you write in when it speaks it, otherwise in its own, now and then in broken English.",
+    "gm_botlang_mix": "A share of bots from somewhere else, like a real mixed pub: they chat in their own language and some get by in English.",
+    "gm_botlang_other": "What the bots from elsewhere speak. Any mixes languages, about half of them English."
   },
   "thisMode": "this mode",
   "savedFor": "Saved for {{mode}}.",

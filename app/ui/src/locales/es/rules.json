@@ -80,7 +80,10 @@
     "gm_modevote": "Los jugadores escriben rtv o rtm en el chat para votar otro modo. Si pasa, eligen el modo y luego un mapa para él.",
     "gm_modevote_every": "Cada tantos mapas, el modo cambia cerca del final del mapa: por votación o por la rotación, según lo que pongas abajo.",
     "gm_moderotate": "Con Votan los jugadores, una votación elige el modo y luego un mapa para él (necesita la votación de modos activada). Con Siguiente de la lista o Aleatorio de la lista, el modo cambia solo, aunque no haya nadie, a uno de los Modos en la votación con un mapa que le quede bien. El rtv sigue funcionando además.",
-    "sh_maxbinds": "Cuántos héroes con un poder que se activa con una tecla puede elegir cada jugador. El resto de sus héroes funcionan solos."
+    "sh_maxbinds": "Cuántos héroes con un poder que se activa con una tecla puede elegir cada jugador. El resto de sus héroes funcionan solos.",
+    "gm_botlang": "Lo que los bots escriben y entienden en el chat. Igual que la app sigue el idioma de la app (un servidor dedicado usa el suyo). Un bot te contesta en el idioma en que escribes si lo habla; si no, en el suyo, y a veces en inglés chapurreado.",
+    "gm_botlang_mix": "Una parte de los bots viene de otros lados, como en un pub mezclado de verdad: chatean en su idioma y algunos se defienden en inglés.",
+    "gm_botlang_other": "Qué idioma hablan los bots de otros lados. Cualquiera mezcla idiomas, más o menos la mitad en inglés."
   },
   "thisMode": "este modo",
   "savedFor": "Guardado para {{mode}}.",

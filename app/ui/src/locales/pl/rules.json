@@ -80,7 +80,10 @@
     "gm_modevote": "Gracze wpisują rtv albo rtm na czacie, żeby głosować na inny tryb. Jeśli przejdzie, wybierają tryb, a potem mapę do niego.",
     "gm_modevote_every": "Co kilka map tryb zmienia się pod koniec mapy: przez głosowanie albo rotację, zgodnie z ustawieniem poniżej.",
     "gm_moderotate": "Przy „Głosują gracze” głosowanie wybiera tryb, a potem mapę do niego (wymaga włączonego głosowania na tryb). Przy „Następny z listy” albo „Losowy z listy” tryb zmienia się sam, nawet gdy nikogo nie ma, na jeden z „Trybów w głosowaniu” z pasującą mapą. Rtv dalej działa niezależnie od tego.",
-    "sh_maxbinds": "Ilu bohaterów z mocą odpalaną klawiszem może wybrać każdy gracz. Reszta jego bohaterów działa sama."
+    "sh_maxbinds": "Ilu bohaterów z mocą odpalaną klawiszem może wybrać każdy gracz. Reszta jego bohaterów działa sama.",
+    "gm_botlang": "Co boty piszą i rozumieją na czacie. Jak w aplikacji to język ustawiony w aplikacji (serwer dedykowany używa swojego). Bot odpowiada ci w języku, w którym piszesz, jeśli go zna, a jeśli nie, w swoim, czasem łamanym angielskim.",
+    "gm_botlang_mix": "Część botów jest z innych stron, jak na prawdziwym mieszanym pubie: piszą po swojemu, a niektórzy dogadają się po angielsku.",
+    "gm_botlang_other": "Jakim językiem mówią boty z innych stron. Dowolny miesza języki, mniej więcej połowa po angielsku."
   },
   "thisMode": "ten tryb",
   "savedFor": "Zapisano dla trybu {{mode}}.",

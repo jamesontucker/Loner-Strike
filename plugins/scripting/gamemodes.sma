@@ -108,6 +108,10 @@ new const SETTINGS[][SettingData] =
 	{ "gm_botchat",         "Typed chat",       "0 1 2 3",                  "Off|Now and then|Normal|Chatty",      CAT_BOT,    SC_GLOBAL, "" },
 	{ "gm_botchat_humans",  "Bots answer your chat", "1 0",                      "On Off",                              CAT_BOT,    SC_GLOBAL, "" },
 	{ "gm_botchat_obey",    "Bots follow orders", "0 1 2 3",                "Rarely|Their own way|Mostly|Always",  CAT_BOT,    SC_GLOBAL, "" },
+	// the bots' language (ls_botlang.inc): auto is the host's (the app's language); some from elsewhere
+	{ "gm_botlang",         "Bots' language",   "auto en de es lv pl bp ru tr ua cn", "Same as the app|English|Deutsch|Español|Latviešu|Polski|Português (BR)|Русский|Türkçe|Українська|中文", CAT_BOT, SC_GLOBAL, "" },
+	{ "gm_botlang_mix",     "Bots from elsewhere", "0 10 20 35 50",         "None|A few|Some|Many|Half",           CAT_BOT,    SC_GLOBAL, "" },
+	{ "gm_botlang_other",   "Their language",   "en any de es lv pl bp ru tr ua cn", "English|Any|Deutsch|Español|Latviešu|Polski|Português (BR)|Русский|Türkçe|Українська|中文", CAT_BOT, SC_GLOBAL, "" },
 	{ "gm_botchat_deadchat", "Dead bots' chat", "1 0",                      "Everyone sees it|Only the dead",      CAT_BOT,    SC_GLOBAL, "" },
 	{ "gm_botchat_stop",    "Bots stop to type", "1 0",                     "On Off",                              CAT_BOT,    SC_GLOBAL, "" },
 	{ "gm_hb_reaction",     "Human reaction times", "1 0",                  "On Off",                              CAT_BOT,    SC_GLOBAL, "" },
