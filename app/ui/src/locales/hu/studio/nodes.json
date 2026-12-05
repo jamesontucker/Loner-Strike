@@ -5132,6 +5132,10 @@
         "count": {
           "label": "Darabszám szorzó",
           "help": "Darabszám szorzó: egy szám. Hagyd üresen a beállítás használatához."
+        },
+        "hp": {
+          "label": "Életerő szorzó",
+          "help": "Életerő szorzó: egy szám. Hagyd üresen a beállítás használatához."
         }
       },
       "out": {
@@ -5145,14 +5149,22 @@
           "help": "Szám 0,1 és 10 között. Az azonos nevű pinbe kötött vezeték felülírja."
         },
         "hp": {
+          "label": "Életerő szorzó",
           "help": "Szám 0,1 és 10 között. Az azonos nevű pinbe kötött vezeték felülírja."
         }
       }
     },
     "wave~cap": {
+      "title": "Élő lények korlátja",
+      "help": "Hány lény lehet egyszerre (0: 16 + 2 védőnként, 20–48; soha nem több a játék saját korlátjánál).",
+      "example": "Amikor elindul egy kör, lefut az „Élő lények korlátja”.",
       "in": {
         "exec": {
           "help": "Lefuttatja ezt a csomópontot."
+        },
+        "n": {
+          "label": "Egyszerre",
+          "help": "Egyszerre: egy szám. Hagyd üresen a beállítás használatához."
         }
       },
       "out": {
@@ -5162,11 +5174,15 @@
       },
       "params": {
         "n": {
+          "label": "Egyszerre",
           "help": "Szám 0 és 64 között. Az azonos nevű pinbe kötött vezeték felülírja."
         }
       }
     },
     "wave~tiers": {
+      "title": "Lényszintek",
+      "help": "Szintek be (sárga a 15. körtől, vörösnarancs a 20.-tól) vagy ki.",
+      "example": "Amikor elindul egy kör, lefut a „Lényszintek”.",
       "in": {
         "exec": {
           "help": "Lefuttatja ezt a csomópontot."
@@ -5184,7 +5200,41 @@
         }
       }
     },
+    "wave~info": {
+      "title": "Ez a kör",
+      "help": "Ennek a körnek a terve: hány, eddig hány készült, az életerő szorzója, és hogy boss- vagy falkakör-e (és a típus).",
+      "example": "Amikor elindul egy kör, az „Ez a kör” értéke kiolvasódik, és kiíródik a szerverkonzolra.",
+      "out": {
+        "planned": {
+          "label": "Tervezett",
+          "help": "Tervezett: egy szám."
+        },
+        "spawned": {
+          "label": "Eddig készült",
+          "help": "Eddig készült: egy szám."
+        },
+        "hp": {
+          "label": "Életerő szorzó",
+          "help": "Életerő szorzó: egy szám."
+        },
+        "boss": {
+          "label": "Bosskör",
+          "help": "Bosskör: igen vagy nem."
+        },
+        "pack": {
+          "label": "Falkakör",
+          "help": "Falkakör: igen vagy nem."
+        },
+        "type": {
+          "label": "Boss vagy falka típusa",
+          "help": "Boss vagy falka típusa: szöveg."
+        }
+      }
+    },
     "wave~type_pay": {
+      "title": "Kill-jutalom",
+      "help": "Mennyit fizet a körtábla ennek a lénytípusnak a megöléséért.",
+      "example": "Amikor elindul egy kör, a „Kill-jutalom” értéke kiolvasódik, és kiíródik a szerverkonzolra.",
       "in": {
         "type": {
           "label": "Típus",
@@ -5198,7 +5248,21 @@
         }
       }
     },
+    "wave~creatures_ok": {
+      "title": "Lények működnek?",
+      "help": "Hamis, ha ezen a szerveren a lények nem tudnak spawnolni (a tábla a halott játékosokra váltott).",
+      "example": "Amikor elindul egy kör, a „Lények működnek?” értéke kiolvasódik, és kiíródik a szerverkonzolra.",
+      "out": {
+        "out": {
+          "label": "Működik",
+          "help": "Működik: igen vagy nem."
+        }
+      }
+    },
     "turret~setup": {
+      "title": "Lövegtornyok",
+      "help": "Lövegtornyok: barátságos lények, amelyek a hordára lőnek. Egy készletet („Lövegtoronykészlet adása”, vagy egy give=turret bolti sor) USE-zal oda lehet tenni, ahová a játékos néz; a botoknak ezen az áron ajánl fel lövegtoronyhelyeket. 0 ár: ki.",
+      "example": "Amikor elindul egy kör, lefut a „Lövegtornyok”.",
       "in": {
         "exec": {
           "help": "Lefuttatja ezt a csomópontot."
@@ -5215,20 +5279,27 @@
           "help": "Szám 0 és 100 000 között."
         },
         "life": {
+          "label": "Időtartam (másodperc, 0: amíg el nem pusztul)",
           "help": "Szám 0 és 3600 között."
         },
         "per": {
+          "label": "Egyszerre játékosonként",
           "help": "Szám 1 és 8 között."
         },
         "type": {
+          "label": "Lénytípus",
           "help": "Egy név, ahogy a pálya vagy a játék ismeri (betűk, számjegyek, _ . -)."
         },
         "bots": {
+          "label": "A botok is vesznek",
           "help": "Be vagy ki."
         }
       }
     },
     "turret~give": {
+      "title": "Lövegtoronykészlet adása",
+      "help": "Lerakható lövegtoronykészleteket ad egy játékosnak.",
+      "example": "Amikor egy játékos spawnol, lefut a „Lövegtoronykészlet adása”.",
       "in": {
         "exec": {
           "help": "Lefuttatja ezt a csomópontot."
@@ -5255,6 +5326,9 @@
       }
     },
     "turret~place": {
+      "title": "Lövegtorony lerakása",
+      "help": "Lerak egy lövegtornyot oda, ahová a játékos néz: egy készletből, vagy a lövegtornyok árán megfizetve.",
+      "example": "Amikor egy játékos spawnol, lefut a „Lövegtorony lerakása”, és kiíródik az eredménye.",
       "in": {
         "exec": {
           "help": "Lefuttatja ezt a csomópontot."
@@ -5267,34 +5341,64 @@
       "out": {
         "then": {
           "help": "Továbblép, ha végzett."
+        },
+        "out": {
+          "label": "Lövegtorony",
+          "help": "Lövegtorony: egy entitás (egy dolog a pályán)."
         }
       },
       "params": {
         "pay": {
+          "label": "Fizetés érte (nem: készlet használata)",
           "help": "Be vagy ki."
         }
       }
     },
     "turret~kits": {
+      "title": "Lövegtoronykészletek",
+      "help": "Hány lövegtoronykészlete van egy játékosnak.",
+      "example": "Amikor egy játékos spawnol, a „Lövegtoronykészletek” értéke kiolvasódik, és kiíródik a szerverkonzolra.",
       "in": {
         "player": {
           "label": "Játékos",
           "help": "A játékos. Vezeték kell bele."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Készletek",
+          "help": "Készletek: egy szám."
         }
       }
     },
     "turret~count": {
+      "title": "Lerakott lövegtornyok",
+      "help": "Hány lövegtornya van lerakva egy játékosnak.",
+      "example": "Amikor egy játékos spawnol, a „Lerakott lövegtornyok” értéke kiolvasódik, és kiíródik a szerverkonzolra.",
       "in": {
         "player": {
           "label": "Játékos",
           "help": "A játékos. Vezeték kell bele."
         }
+      },
+      "out": {
+        "out": {
+          "label": "Lövegtornyok",
+          "help": "Lövegtornyok: egy szám."
+        }
       }
     },
     "turret~on_placed": {
+      "title": "Lövegtorony lerakva",
+      "help": "Lerakták egy lövegtornyot.",
+      "example": "A „Lövegtorony lerakva” kiírja a szerverkonzolra, amit ad.",
       "out": {
         "then": {
           "help": "Továbblép, ha végzett."
+        },
+        "turret": {
+          "label": "Lövegtorony",
+          "help": "Lövegtorony: egy entitás (egy dolog a pályán)."
         },
         "owner": {
           "label": "Tulajdonos",
@@ -5302,7 +5406,32 @@
         }
       }
     },
+    "game~map_name": {
+      "title": "Jelenlegi pálya neve",
+      "help": "A játszott pálya (de_dust2).",
+      "example": "Amikor elindul egy kör, a „Jelenlegi pálya neve” értéke kiolvasódik, és kiíródik a szerverkonzolra.",
+      "out": {
+        "out": {
+          "label": "Pálya",
+          "help": "Pálya: szöveg."
+        }
+      }
+    },
+    "game~next_map": {
+      "title": "Következő pálya",
+      "help": "A pálya, amelyre a szerver legközelebb vált (a pályarotációból vagy szavazásból); üres, ha nem tudja.",
+      "example": "Amikor elindul egy kör, a „Következő pálya” értéke kiolvasódik, és kiíródik a szerverkonzolra.",
+      "out": {
+        "out": {
+          "label": "Pálya",
+          "help": "Pálya: szöveg."
+        }
+      }
+    },
     "game~server_name": {
+      "title": "Szerver neve",
+      "help": "A szerver neve (hostname).",
+      "example": "Amikor elindul egy kör, a „Szerver neve” értéke kiolvasódik, és kiíródik a szerverkonzolra.",
       "out": {
         "out": {
           "label": "Név",
@@ -5311,6 +5440,9 @@
       }
     },
     "game~max_players": {
+      "title": "Max. játékos",
+      "help": "Hány játékost fogad a szerver.",
+      "example": "Amikor elindul egy kör, a „Max. játékos” értéke kiolvasódik, és kiíródik a szerverkonzolra.",
       "out": {
         "out": {
           "label": "Max",
@@ -5319,20 +5451,35 @@
       }
     },
     "game~player_count": {
+      "title": "Játékosok száma",
+      "help": "Hány játékos van: mindenki, emberek, botok, egy csapat vagy nézők.",
+      "example": "Amikor elindul egy kör, a „Játékosok száma” értéke kiolvasódik, és kiíródik a szerverkonzolra.",
+      "out": {
+        "out": {
+          "label": "Játékosok",
+          "help": "Játékosok: egy szám."
+        }
+      },
       "params": {
         "which": {
           "label": "Ki",
+          "help": "Válassz: Mindenki, Emberek, Botok, Terroristák, Terroristaelhárítók, Nézők, Él.",
           "choices": {
             "all": "Mindenki",
+            "humans": "Emberek",
             "bots": "Botok",
             "t": "Terroristák",
             "ct": "Terroristaelhárítók",
+            "spec": "Nézők",
             "alive": "Él"
           }
         }
       }
     },
     "game~time": {
+      "title": "Játékidő",
+      "help": "A pálya indulása óta eltelt másodpercek (időzítéshez: tedd el egy változóba, és később hasonlítsd össze).",
+      "example": "Amikor elindul egy kör, a „Játékidő” értéke kiolvasódik, és kiíródik a szerverkonzolra.",
       "out": {
         "out": {
           "label": "Másodperc",
@@ -5341,14 +5488,59 @@
       }
     },
     "game~clock": {
+      "title": "Valódi dátum és idő",
+      "help": "A szervergép dátuma és ideje, szövegként (2026-11-13, 21:30, péntek) és 1970 óta eltelt másodpercekként.",
+      "example": "Amikor elindul egy kör, a „Valódi dátum és idő” értéke kiolvasódik, és kiíródik a szerverkonzolra.",
       "out": {
         "text": {
           "label": "Szöveg",
           "help": "A szöveg."
+        },
+        "unix": {
+          "label": "Másodpercek 1970 óta",
+          "help": "Másodpercek 1970 óta: egy szám."
+        }
+      },
+      "params": {
+        "format": {
+          "label": "Formátum",
+          "help": "Válassz: Dátum és idő, Dátum, Idő, A hét napja, Óra (0-23).",
+          "choices": {
+            "datetime": "Dátum és idő",
+            "date": "Dátum",
+            "time": "Idő",
+            "weekday": "A hét napja",
+            "hour": "Óra (0-23)"
+          }
+        }
+      }
+    },
+    "game~mode_id": {
+      "title": "Jelenlegi mód",
+      "help": "Ennek a módnak az azonosítója (ahogy a Játékmód-menü és a modes.ini ismeri).",
+      "example": "Amikor elindul egy kör, a „Jelenlegi mód” értéke kiolvasódik, és kiíródik a szerverkonzolra.",
+      "out": {
+        "out": {
+          "label": "Mód azonosítója",
+          "help": "Mód azonosítója: szöveg."
+        }
+      }
+    },
+    "game~round_number": {
+      "title": "Kör száma",
+      "help": "Hányadik kör ez ezen a pályán (az elsőnél 1).",
+      "example": "Amikor elindul egy kör, a „Kör száma” értéke kiolvasódik, és kiíródik a szerverkonzolra.",
+      "out": {
+        "out": {
+          "label": "Kör",
+          "help": "Kör: egy szám."
         }
       }
     },
     "game~team_score": {
+      "title": "Csapat pontszáma",
+      "help": "Egy csapat megnyert körei ezen a pályán (ahogy az eredménytábla mutatja).",
+      "example": "Amikor elindul egy kör, a „Csapat pontszáma” értéke kiolvasódik, és kiíródik a szerverkonzolra.",
       "out": {
         "out": {
           "label": "Pontszám",
@@ -5366,7 +5558,21 @@
         }
       }
     },
+    "game~freeze_time": {
+      "title": "Freezetime van?",
+      "help": "A kör eleji freezetime van most (senki sem mozoghat)?",
+      "example": "Amikor elindul egy kör, a „Freezetime van?” értéke kiolvasódik, és kiíródik a szerverkonzolra.",
+      "out": {
+        "out": {
+          "label": "Freezetime",
+          "help": "Freezetime: igen vagy nem."
+        }
+      }
+    },
     "game~get_setting": {
+      "title": "Beállítás lekérése",
+      "help": "Beolvas egy szerverbeállítást (cvart), számként és szövegként: a „Beállítás módosítása” párja. Jelszavakat és hasonlókat nem lehet beolvasni.",
+      "example": "Amikor elindul egy kör, a „Beállítás lekérése” értéke kiolvasódik, és kiíródik a szerverkonzolra.",
       "out": {
         "num": {
           "label": "Szám",
@@ -5379,11 +5585,16 @@
       },
       "params": {
         "cvar": {
+          "label": "Beállítás (cvar)",
           "help": "Egy név, ahogy a pálya vagy a játék ismeri (betűk, számjegyek, _ . -)."
         }
       }
     },
     "game~change_map": {
+      "title": "Pályaváltás",
+      "help": "Pályát vált (ha a szerveren megvan). A mód csak akkor vált vele, ha a következő pálya presetje ezt mondja. Ha egy ügynök csinálja, előbb rákérdez.",
+      "risk": "Mindenkinek véget vet a játéknak ezen a pályán. Csak a szerveren meglévő pályák engedélyezettek.",
+      "example": "Amikor elindul egy kör, lefut a „Pályaváltás”.",
       "in": {
         "exec": {
           "help": "Lefuttatja ezt a csomópontot."
@@ -5396,11 +5607,16 @@
       },
       "params": {
         "map": {
+          "label": "Pálya",
           "help": "Egy név, ahogy a pálya vagy a játék ismeri (betűk, számjegyek, _ . -)."
         }
       }
     },
     "game~restart_round": {
+      "title": "Kör újraindítása",
+      "help": "Most újraindítja a kört (a pontok maradnak).",
+      "risk": "Mindenkinek újraindítja a kört, mint az sv_restartround.",
+      "example": "Amikor elindul egy kör, lefut a „Kör újraindítása”.",
       "in": {
         "exec": {
           "help": "Lefuttatja ezt a csomópontot."
@@ -5413,41 +5629,68 @@
       }
     },
     "game~run_command": {
+      "title": "Szerverparancs futtatása",
+      "help": "Lefuttat egy szerverkonzol-parancsot, például sv_gravity 400 vagy mp_restartgame 1. A jelszavakhoz, fájlokhoz, pluginokhoz nyúló vagy a szervert leállító parancsokat elutasítja, és egyszerre csak egy parancs lehet (nincs ; ). Az ezt használó közösségi módoknál ez látszik: „Szerverparancsokat futtat”.",
+      "risk": "Csak játékmenet-beállítások és néhány biztonságos parancs engedélyezett; minden mást elutasít, és a „Lefutott” nem lesz. Az ezt tartalmazó közösségi módoknál ez látszik: „Szerverparancsokat futtat”.",
+      "example": "Amikor elindul egy kör, lefut a „Szerverparancs futtatása”, és kiíródik az eredménye.",
       "in": {
         "exec": {
           "help": "Lefuttatja ezt a csomópontot."
+        },
+        "cmd": {
+          "label": "Parancs",
+          "help": "Parancs: szöveg. Hagyd üresen a beállítás használatához."
         }
       },
       "out": {
         "then": {
           "help": "Továbblép, ha végzett."
+        },
+        "ok": {
+          "label": "Lefutott",
+          "help": "Lefutott: igen vagy nem."
         }
       },
       "params": {
         "cmd": {
+          "label": "Parancs",
           "help": "Szöveg: betűk, számjegyek, szóközök és egyszerű írásjelek. Az azonos nevű pinbe kötött vezeték felülírja."
         }
       }
     },
     "game~amx_command": {
+      "title": "AMX-parancs futtatása",
+      "help": "Lefuttat egy AMX Mod X adminparancsot (amx_slay, amx_slap…). Az amx_rcon, a jelszavakra irányuló amx_cvar, a pluginbetöltés, a kitiltások és az adminszerkesztés tiltott.",
+      "risk": "Csak a slap, slay, kick, a say parancsok, a valódi pályákra váltás és az engedélyezett beállítások mennek át. Az ezt tartalmazó közösségi módoknál ez látszik: „AMX Mod X parancsokat futtat”.",
+      "example": "Amikor elindul egy kör, lefut az „AMX-parancs futtatása”, és kiíródik az eredménye.",
       "in": {
         "exec": {
           "help": "Lefuttatja ezt a csomópontot."
+        },
+        "cmd": {
+          "label": "Parancs",
+          "help": "Parancs: szöveg. Hagyd üresen a beállítás használatához."
         }
       },
       "out": {
         "then": {
           "help": "Továbblép, ha végzett."
+        },
+        "ok": {
+          "label": "Lefutott",
+          "help": "Lefutott: igen vagy nem."
         }
       },
       "params": {
         "cmd": {
+          "label": "Parancs",
           "help": "Szöveg: betűk, számjegyek, szóközök és egyszerű írásjelek. Az azonos nevű pinbe kötött vezeték felülírja."
         }
       }
     },
     "world~gravity": {
       "title": "Gravitáció",
+      "help": "Milyen erősen esik mindenki (800 a normál). (sv_gravity)",
       "example": "Amikor elindul egy kör, a „Gravitáció” értéke kiolvasódik, és kiíródik a szerverkonzolra.",
       "out": {
         "out": {
@@ -5457,6 +5700,9 @@
       }
     },
     "world~set_gravity": {
+      "title": "Gravitáció beállítása",
+      "help": "Beállítja, milyen erősen esik mindenki (800 a normál). (sv_gravity)",
+      "example": "Amikor elindul egy kör, lefut a „Gravitáció beállítása”.",
       "in": {
         "exec": {
           "help": "Lefuttatja ezt a csomópontot."
@@ -5478,10 +5724,28 @@
         }
       }
     },
+    "world~friction": {
+      "title": "Súrlódás",
+      "help": "Milyen gyorsan áll meg a játékosok csúszása (4 a normál). (sv_friction)",
+      "example": "Amikor elindul egy kör, a „Súrlódás” értéke kiolvasódik, és kiíródik a szerverkonzolra.",
+      "out": {
+        "out": {
+          "label": "Súrlódás",
+          "help": "Súrlódás: egy szám."
+        }
+      }
+    },
     "world~set_friction": {
+      "title": "Súrlódás beállítása",
+      "help": "Beállítja, milyen gyorsan áll meg a játékosok csúszása (4 a normál). (sv_friction)",
+      "example": "Amikor elindul egy kör, lefut a „Súrlódás beállítása”.",
       "in": {
         "exec": {
           "help": "Lefuttatja ezt a csomópontot."
+        },
+        "v": {
+          "label": "Súrlódás",
+          "help": "Súrlódás: egy szám. Hagyd üresen a beállítás használatához."
         }
       },
       "out": {
@@ -5491,14 +5755,33 @@
       },
       "params": {
         "v": {
+          "label": "Súrlódás",
           "help": "Szám 0 és 100 000 között. Az azonos nevű pinbe kötött vezeték felülírja."
+        }
+      }
+    },
+    "world~max_speed": {
+      "title": "Max. sebesség",
+      "help": "A leggyorsabb futás, amire bárki képes (320 a normál). (sv_maxspeed)",
+      "example": "Amikor elindul egy kör, a „Max. sebesség” értéke kiolvasódik, és kiíródik a szerverkonzolra.",
+      "out": {
+        "out": {
+          "label": "Max. sebesség",
+          "help": "Max. sebesség: egy szám."
         }
       }
     },
     "world~set_max_speed": {
+      "title": "Max. sebesség beállítása",
+      "help": "Beállítja a leggyorsabb futást, amire bárki képes (320 a normál). (sv_maxspeed)",
+      "example": "Amikor elindul egy kör, lefut a „Max. sebesség beállítása”.",
       "in": {
         "exec": {
           "help": "Lefuttatja ezt a csomópontot."
+        },
+        "v": {
+          "label": "Max. sebesség",
+          "help": "Max. sebesség: egy szám. Hagyd üresen a beállítás használatához."
         }
       },
       "out": {
@@ -5508,14 +5791,33 @@
       },
       "params": {
         "v": {
+          "label": "Max. sebesség",
           "help": "Szám 0 és 100 000 között. Az azonos nevű pinbe kötött vezeték felülírja."
+        }
+      }
+    },
+    "world~round_time": {
+      "title": "Köridő",
+      "help": "Hány percig tart egy kör. (mp_roundtime)",
+      "example": "Amikor elindul egy kör, a „Köridő” értéke kiolvasódik, és kiíródik a szerverkonzolra.",
+      "out": {
+        "out": {
+          "label": "Köridő",
+          "help": "Köridő: egy szám."
         }
       }
     },
     "world~set_round_time": {
+      "title": "Köridő beállítása",
+      "help": "Beállítja, hány percig tart egy kör. (mp_roundtime)",
+      "example": "Amikor elindul egy kör, lefut a „Köridő beállítása”.",
       "in": {
         "exec": {
           "help": "Lefuttatja ezt a csomópontot."
+        },
+        "v": {
+          "label": "Köridő",
+          "help": "Köridő: egy szám. Hagyd üresen a beállítás használatához."
         }
       },
       "out": {
@@ -5525,14 +5827,33 @@
       },
       "params": {
         "v": {
+          "label": "Köridő",
           "help": "Szám 0 és 100 000 között. Az azonos nevű pinbe kötött vezeték felülírja."
+        }
+      }
+    },
+    "world~freeze_time": {
+      "title": "Freezetime",
+      "help": "A kör elején lefagyasztott másodpercek. (mp_freezetime)",
+      "example": "Amikor elindul egy kör, a „Freezetime” értéke kiolvasódik, és kiíródik a szerverkonzolra.",
+      "out": {
+        "out": {
+          "label": "Freezetime",
+          "help": "Freezetime: egy szám."
         }
       }
     },
     "world~set_freeze_time": {
+      "title": "Freezetime beállítása",
+      "help": "Beállítja, hány másodpercre fagy le mindenki a kör elején. (mp_freezetime)",
+      "example": "Amikor elindul egy kör, lefut a „Freezetime beállítása”.",
       "in": {
         "exec": {
           "help": "Lefuttatja ezt a csomópontot."
+        },
+        "v": {
+          "label": "Freezetime",
+          "help": "Freezetime: egy szám. Hagyd üresen a beállítás használatához."
         }
       },
       "out": {
@@ -5542,14 +5863,33 @@
       },
       "params": {
         "v": {
+          "label": "Freezetime",
           "help": "Szám 0 és 100 000 között. Az azonos nevű pinbe kötött vezeték felülírja."
+        }
+      }
+    },
+    "world~buy_time": {
+      "title": "Vásárlási idő",
+      "help": "Hány percig vásárolhatnak a játékosok a kör kezdete után. (mp_buytime)",
+      "example": "Amikor elindul egy kör, a „Vásárlási idő” értéke kiolvasódik, és kiíródik a szerverkonzolra.",
+      "out": {
+        "out": {
+          "label": "Vásárlási idő",
+          "help": "Vásárlási idő: egy szám."
         }
       }
     },
     "world~set_buy_time": {
+      "title": "Vásárlási idő beállítása",
+      "help": "Beállítja, hány percig vásárolhatnak a játékosok a kör kezdete után. (mp_buytime)",
+      "example": "Amikor elindul egy kör, lefut a „Vásárlási idő beállítása”.",
       "in": {
         "exec": {
           "help": "Lefuttatja ezt a csomópontot."
+        },
+        "v": {
+          "label": "Vásárlási idő",
+          "help": "Vásárlási idő: egy szám. Hagyd üresen a beállítás használatához."
         }
       },
       "out": {
@@ -5559,14 +5899,33 @@
       },
       "params": {
         "v": {
+          "label": "Vásárlási idő",
           "help": "Szám 0 és 100 000 között. Az azonos nevű pinbe kötött vezeték felülírja."
+        }
+      }
+    },
+    "world~friendly_fire": {
+      "title": "Friendly fire",
+      "help": "Sebezhetik egymást a csapattársak? (mp_friendlyfire)",
+      "example": "Amikor elindul egy kör, a „Friendly fire” értéke kiolvasódik, és kiíródik a szerverkonzolra.",
+      "out": {
+        "out": {
+          "label": "Friendly fire",
+          "help": "Friendly fire: igen vagy nem."
         }
       }
     },
     "world~set_friendly_fire": {
+      "title": "Friendly fire beállítása",
+      "help": "A csapattársak sebezhetik egymást (be), vagy nem (ki). (mp_friendlyfire)",
+      "example": "Amikor elindul egy kör, lefut a „Friendly fire beállítása”.",
       "in": {
         "exec": {
           "help": "Lefuttatja ezt a csomópontot."
+        },
+        "v": {
+          "label": "Friendly fire",
+          "help": "Friendly fire: igen vagy nem. Hagyd üresen a beállítás használatához."
         }
       },
       "out": {
@@ -5576,14 +5935,33 @@
       },
       "params": {
         "v": {
+          "label": "Friendly fire",
           "help": "Be vagy ki. Az azonos nevű pinbe kötött vezeték felülírja."
+        }
+      }
+    },
+    "world~team_balance": {
+      "title": "Csapatkiegyenlítés",
+      "help": "Átrakja a játék a játékosokat, hogy kiegyenlítse a csapatokat? (mp_autoteambalance)",
+      "example": "Amikor elindul egy kör, a „Csapatkiegyenlítés” értéke kiolvasódik, és kiíródik a szerverkonzolra.",
+      "out": {
+        "out": {
+          "label": "Csapatkiegyenlítés",
+          "help": "Csapatkiegyenlítés: igen vagy nem."
         }
       }
     },
     "world~set_team_balance": {
+      "title": "Csapatkiegyenlítés beállítása",
+      "help": "A játék átrakhatja a játékosokat a csapatok kiegyenlítéséhez (be), vagy nem (ki). (mp_autoteambalance)",
+      "example": "Amikor elindul egy kör, lefut a „Csapatkiegyenlítés beállítása”.",
       "in": {
         "exec": {
           "help": "Lefuttatja ezt a csomópontot."
+        },
+        "v": {
+          "label": "Csapatkiegyenlítés",
+          "help": "Csapatkiegyenlítés: igen vagy nem. Hagyd üresen a beállítás használatához."
         }
       },
       "out": {
@@ -5593,14 +5971,33 @@
       },
       "params": {
         "v": {
+          "label": "Csapatkiegyenlítés",
           "help": "Be vagy ki. Az azonos nevű pinbe kötött vezeték felülírja."
+        }
+      }
+    },
+    "world~team_limit": {
+      "title": "Csapatlétszám-különbség",
+      "help": "Hány játékossal lehet több az egyik csapatban (0: nincs korlát). (mp_limitteams)",
+      "example": "Amikor elindul egy kör, a „Csapatlétszám-különbség” értéke kiolvasódik, és kiíródik a szerverkonzolra.",
+      "out": {
+        "out": {
+          "label": "Csapatlétszám-különbség",
+          "help": "Csapatlétszám-különbség: egy szám."
         }
       }
     },
     "world~set_team_limit": {
+      "title": "Csapatlétszám-különbség beállítása",
+      "help": "Beállítja, hány játékossal lehet több az egyik csapatban (0: nincs korlát). (mp_limitteams)",
+      "example": "Amikor elindul egy kör, lefut a „Csapatlétszám-különbség beállítása”.",
       "in": {
         "exec": {
           "help": "Lefuttatja ezt a csomópontot."
+        },
+        "v": {
+          "label": "Csapatlétszám-különbség",
+          "help": "Csapatlétszám-különbség: egy szám. Hagyd üresen a beállítás használatához."
         }
       },
       "out": {
@@ -5610,14 +6007,33 @@
       },
       "params": {
         "v": {
+          "label": "Csapatlétszám-különbség",
           "help": "Szám 0 és 100 000 között. Az azonos nevű pinbe kötött vezeték felülírja."
+        }
+      }
+    },
+    "world~start_money": {
+      "title": "Kezdőpénz",
+      "help": "Pénz az elején. (mp_startmoney)",
+      "example": "Amikor elindul egy kör, a „Kezdőpénz” értéke kiolvasódik, és kiíródik a szerverkonzolra.",
+      "out": {
+        "out": {
+          "label": "Kezdőpénz",
+          "help": "Kezdőpénz: egy szám."
         }
       }
     },
     "world~set_start_money": {
+      "title": "Kezdőpénz beállítása",
+      "help": "Beállítja, mennyi pénzzel kezdenek a játékosok. (mp_startmoney)",
+      "example": "Amikor elindul egy kör, lefut a „Kezdőpénz beállítása”.",
       "in": {
         "exec": {
           "help": "Lefuttatja ezt a csomópontot."
+        },
+        "v": {
+          "label": "Kezdőpénz",
+          "help": "Kezdőpénz: egy szám. Hagyd üresen a beállítás használatához."
         }
       },
       "out": {
@@ -5627,14 +6043,33 @@
       },
       "params": {
         "v": {
+          "label": "Kezdőpénz",
           "help": "Szám 0 és 100 000 között. Az azonos nevű pinbe kötött vezeték felülírja."
+        }
+      }
+    },
+    "world~c4_timer": {
+      "title": "C4 időzítő",
+      "help": "Hány másodperc múlva robban fel egy élesített bomba. (mp_c4timer)",
+      "example": "Amikor elindul egy kör, a „C4 időzítő” értéke kiolvasódik, és kiíródik a szerverkonzolra.",
+      "out": {
+        "out": {
+          "label": "C4 időzítő",
+          "help": "C4 időzítő: egy szám."
         }
       }
     },
     "world~set_c4_timer": {
+      "title": "C4 időzítő beállítása",
+      "help": "Beállítja, hány másodperc alatt robban fel egy élesített bomba. (mp_c4timer)",
+      "example": "Amikor elindul egy kör, lefut a „C4 időzítő beállítása”.",
       "in": {
         "exec": {
           "help": "Lefuttatja ezt a csomópontot."
+        },
+        "v": {
+          "label": "C4 időzítő",
+          "help": "C4 időzítő: egy szám. Hagyd üresen a beállítás használatához."
         }
       },
       "out": {
@@ -5644,14 +6079,33 @@
       },
       "params": {
         "v": {
+          "label": "C4 időzítő",
           "help": "Szám 0 és 100 000 között. Az azonos nevű pinbe kötött vezeték felülírja."
+        }
+      }
+    },
+    "world~fall_damage": {
+      "title": "Esési sebzés",
+      "help": "Az esés sebez (valósághű), vagy nem. (mp_falldamage)",
+      "example": "Amikor elindul egy kör, az „Esési sebzés” értéke kiolvasódik, és kiíródik a szerverkonzolra.",
+      "out": {
+        "out": {
+          "label": "Esési sebzés",
+          "help": "Esési sebzés: igen vagy nem."
         }
       }
     },
     "world~set_fall_damage": {
+      "title": "Esési sebzés beállítása",
+      "help": "Az esés sebez (be, valósághű), vagy nem (ki). (mp_falldamage)",
+      "example": "Amikor elindul egy kör, lefut az „Esési sebzés beállítása”.",
       "in": {
         "exec": {
           "help": "Lefuttatja ezt a csomópontot."
+        },
+        "v": {
+          "label": "Esési sebzés",
+          "help": "Esési sebzés: igen vagy nem. Hagyd üresen a beállítás használatához."
         }
       },
       "out": {
@@ -5661,14 +6115,33 @@
       },
       "params": {
         "v": {
+          "label": "Esési sebzés",
           "help": "Be vagy ki. Az azonos nevű pinbe kötött vezeték felülírja."
+        }
+      }
+    },
+    "world~footsteps": {
+      "title": "Léptek",
+      "help": "Hallhatók a léptek? (mp_footsteps)",
+      "example": "Amikor elindul egy kör, a „Léptek” értéke kiolvasódik, és kiíródik a szerverkonzolra.",
+      "out": {
+        "out": {
+          "label": "Léptek",
+          "help": "Léptek: igen vagy nem."
         }
       }
     },
     "world~set_footsteps": {
+      "title": "Léptek beállítása",
+      "help": "A léptek hallhatók (be), vagy némák (ki). (mp_footsteps)",
+      "example": "Amikor elindul egy kör, lefut a „Léptek beállítása”.",
       "in": {
         "exec": {
           "help": "Lefuttatja ezt a csomópontot."
+        },
+        "v": {
+          "label": "Léptek",
+          "help": "Léptek: igen vagy nem. Hagyd üresen a beállítás használatához."
         }
       },
       "out": {
@@ -5678,14 +6151,33 @@
       },
       "params": {
         "v": {
+          "label": "Léptek",
           "help": "Be vagy ki. Az azonos nevű pinbe kötött vezeték felülírja."
+        }
+      }
+    },
+    "world~alltalk": {
+      "title": "All talk",
+      "help": "Mindenki hallja mindenki hangját? (sv_alltalk)",
+      "example": "Amikor elindul egy kör, az „All talk” értéke kiolvasódik, és kiíródik a szerverkonzolra.",
+      "out": {
+        "out": {
+          "label": "All talk",
+          "help": "All talk: igen vagy nem."
         }
       }
     },
     "world~set_alltalk": {
+      "title": "All talk beállítása",
+      "help": "Mindenki hallja mindenki hangját (be), vagy csak a saját csapatáét (ki). (sv_alltalk)",
+      "example": "Amikor elindul egy kör, lefut az „All talk beállítása”.",
       "in": {
         "exec": {
           "help": "Lefuttatja ezt a csomópontot."
+        },
+        "v": {
+          "label": "All talk",
+          "help": "All talk: igen vagy nem. Hagyd üresen a beállítás használatához."
         }
       },
       "out": {
@@ -5695,14 +6187,33 @@
       },
       "params": {
         "v": {
+          "label": "All talk",
           "help": "Be vagy ki. Az azonos nevű pinbe kötött vezeték felülírja."
         }
       }
     },
+    "world~time_limit": {
+      "title": "Időkorlát",
+      "help": "Hány perc múlva vált pályát (0: nincs). (mp_timelimit)",
+      "example": "Amikor elindul egy kör, az „Időkorlát” értéke kiolvasódik, és kiíródik a szerverkonzolra.",
+      "out": {
+        "out": {
+          "label": "Időkorlát",
+          "help": "Időkorlát: egy szám."
+        }
+      }
+    },
     "world~set_time_limit": {
+      "title": "Időkorlát beállítása",
+      "help": "Beállítja, hány perc múlva vált pályát (0: nincs). (mp_timelimit)",
+      "example": "Amikor elindul egy kör, lefut az „Időkorlát beállítása”.",
       "in": {
         "exec": {
           "help": "Lefuttatja ezt a csomópontot."
+        },
+        "v": {
+          "label": "Időkorlát",
+          "help": "Időkorlát: egy szám. Hagyd üresen a beállítás használatához."
         }
       },
       "out": {
@@ -5712,14 +6223,33 @@
       },
       "params": {
         "v": {
+          "label": "Időkorlát",
           "help": "Szám 0 és 100 000 között. Az azonos nevű pinbe kötött vezeték felülírja."
+        }
+      }
+    },
+    "world~win_limit": {
+      "title": "Győzelmi korlát",
+      "help": "Megnyert körök a pályaváltásig (0: nincs). (mp_winlimit)",
+      "example": "Amikor elindul egy kör, a „Győzelmi korlát” értéke kiolvasódik, és kiíródik a szerverkonzolra.",
+      "out": {
+        "out": {
+          "label": "Győzelmi korlát",
+          "help": "Győzelmi korlát: egy szám."
         }
       }
     },
     "world~set_win_limit": {
+      "title": "Győzelmi korlát beállítása",
+      "help": "Beállítja, hány kört kell egy csapatnak megnyernie a pályaváltásig (0: nincs). (mp_winlimit)",
+      "example": "Amikor elindul egy kör, lefut a „Győzelmi korlát beállítása”.",
       "in": {
         "exec": {
           "help": "Lefuttatja ezt a csomópontot."
+        },
+        "v": {
+          "label": "Győzelmi korlát",
+          "help": "Győzelmi korlát: egy szám. Hagyd üresen a beállítás használatához."
         }
       },
       "out": {
@@ -5729,14 +6259,33 @@
       },
       "params": {
         "v": {
+          "label": "Győzelmi korlát",
           "help": "Szám 0 és 100 000 között. Az azonos nevű pinbe kötött vezeték felülírja."
         }
       }
     },
+    "world~frag_limit": {
+      "title": "Fragkorlát",
+      "help": "Killek a pályaváltásig (0: nincs). (mp_fraglimit)",
+      "example": "Amikor elindul egy kör, a „Fragkorlát” értéke kiolvasódik, és kiíródik a szerverkonzolra.",
+      "out": {
+        "out": {
+          "label": "Fragkorlát",
+          "help": "Fragkorlát: egy szám."
+        }
+      }
+    },
     "world~set_frag_limit": {
+      "title": "Fragkorlát beállítása",
+      "help": "Beállítja, hány kill után vált pályát (0: nincs). (mp_fraglimit)",
+      "example": "Amikor elindul egy kör, lefut a „Fragkorlát beállítása”.",
       "in": {
         "exec": {
           "help": "Lefuttatja ezt a csomópontot."
+        },
+        "v": {
+          "label": "Fragkorlát",
+          "help": "Fragkorlát: egy szám. Hagyd üresen a beállítás használatához."
         }
       },
       "out": {
@@ -5746,27 +6295,15 @@
       },
       "params": {
         "v": {
+          "label": "Fragkorlát",
           "help": "Szám 0 és 100 000 között. Az azonos nevű pinbe kötött vezeték felülírja."
         }
       }
     },
     "player~armor": {
-      "in": {
-        "player": {
-          "label": "Játékos",
-          "help": "A játékos. Vezeték kell bele."
-        }
-      }
-    },
-    "player~has_helmet": {
-      "in": {
-        "player": {
-          "label": "Játékos",
-          "help": "A játékos. Vezeték kell bele."
-        }
-      }
-    },
-    "player~weapon_held": {
+      "title": "Páncélja",
+      "help": "Egy játékos páncélpontjai.",
+      "example": "Amikor egy játékos spawnol, a „Páncélja” értéke kiolvasódik, és kiíródik a szerverkonzolra.",
       "in": {
         "player": {
           "label": "Játékos",
@@ -5774,20 +6311,75 @@
         }
       },
       "out": {
-        "weapon": {
-          "help": "Fegyverfajta: egy fegyver (ak47, awp, knife…)."
+        "out": {
+          "label": "Páncél",
+          "help": "Páncél: egy szám."
         }
       }
     },
-    "player~ammo": {
+    "player~has_helmet": {
+      "title": "Van sisakja?",
+      "help": "Van sisakja a játékosnak?",
+      "example": "Amikor egy játékos spawnol, a „Van sisakja?” értéke kiolvasódik, és kiíródik a szerverkonzolra.",
       "in": {
         "player": {
           "label": "Játékos",
           "help": "A játékos. Vezeték kell bele."
         }
+      },
+      "out": {
+        "out": {
+          "label": "Sisak",
+          "help": "Sisak: igen vagy nem."
+        }
+      }
+    },
+    "player~weapon_held": {
+      "title": "Kézben lévő fegyver",
+      "help": "A fegyver a játékos kezében (ak47, knife…).",
+      "example": "Amikor egy játékos spawnol, a „Kézben lévő fegyver” értéke kiolvasódik, és kiíródik a szerverkonzolra.",
+      "in": {
+        "player": {
+          "label": "Játékos",
+          "help": "A játékos. Vezeték kell bele."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Fegyver",
+          "help": "Fegyver: szöveg."
+        },
+        "weapon": {
+          "label": "Fegyverfajta",
+          "help": "Fegyverfajta: egy fegyver (ak47, awp, knife…)."
+        }
+      }
+    },
+    "player~ammo": {
+      "title": "Lőszere",
+      "help": "A kézben lévő fegyver tárában lévő és a tartalék golyók.",
+      "example": "Amikor egy játékos spawnol, a „Lőszere” értéke kiolvasódik, és kiíródik a szerverkonzolra.",
+      "in": {
+        "player": {
+          "label": "Játékos",
+          "help": "A játékos. Vezeték kell bele."
+        }
+      },
+      "out": {
+        "clip": {
+          "label": "A tárban",
+          "help": "A tárban: egy szám."
+        },
+        "reserve": {
+          "label": "Tartalék",
+          "help": "Tartalék: egy szám."
+        }
       }
     },
     "player~has_weapon": {
+      "title": "Van ilyen fegyvere?",
+      "help": "Van a játékosnál ilyen fegyver?",
+      "example": "Amikor egy játékos spawnol, a „Van ilyen fegyvere?” értéke kiolvasódik, és kiíródik a szerverkonzolra.",
       "in": {
         "player": {
           "label": "Játékos",
@@ -5803,6 +6395,7 @@
       "params": {
         "weapon": {
           "label": "Fegyver",
+          "help": "Válassz: AK-47, M4A1, AWP, Scout, FAMAS, Galil, AUG, SG 552, MP5, P90, UMP 45, MAC-10 és még 13.",
           "choices": {
             "ak47": "AK-47",
             "m4a1": "M4A1",
@@ -5834,46 +6427,94 @@
       }
     },
     "player~is_admin": {
+      "title": "Admin?",
+      "help": "Admin a játékos (az app adminjai: AMX Mod X kick jog)?",
+      "example": "Amikor egy játékos spawnol, az „Admin?” értéke kiolvasódik, és kiíródik a szerverkonzolra.",
       "in": {
         "player": {
           "label": "Játékos",
           "help": "A játékos. Vezeték kell bele."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Admin",
+          "help": "Admin: igen vagy nem."
         }
       }
     },
     "player~is_vip": {
+      "title": "VIP?",
+      "help": "VIP a játékos (fenntartott slot)?",
+      "example": "Amikor egy játékos spawnol, a „VIP?” értéke kiolvasódik, és kiíródik a szerverkonzolra.",
       "in": {
         "player": {
           "label": "Játékos",
           "help": "A játékos. Vezeték kell bele."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "VIP",
+          "help": "VIP: igen vagy nem."
         }
       }
     },
     "player~ping": {
+      "title": "Ping",
+      "help": "A játékos pingje ezredmásodpercben.",
+      "example": "Amikor egy játékos spawnol, a „Ping” értéke kiolvasódik, és kiíródik a szerverkonzolra.",
       "in": {
         "player": {
           "label": "Játékos",
           "help": "A játékos. Vezeték kell bele."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Ping",
+          "help": "Ping: egy szám."
         }
       }
     },
     "player~steam_id": {
+      "title": "Steam ID",
+      "help": "A játékos Steam ID-je (STEAM_0:1:2345): minden látogatáskor ugyanaz, játékosonkénti adatok tárolásához. A botoknak és a LAN-játékosoknak nincs (üres).",
+      "example": "Amikor egy játékos spawnol, a „Steam ID” értéke kiolvasódik, és kiíródik a szerverkonzolra.",
       "in": {
         "player": {
           "label": "Játékos",
           "help": "A játékos. Vezeték kell bele."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Steam ID",
+          "help": "Steam ID: szöveg."
         }
       }
     },
     "player~is_spectator": {
+      "title": "Néző?",
+      "help": "Néző a játékos (nincs csapatban)?",
+      "example": "Amikor egy játékos spawnol, a „Néző?” értéke kiolvasódik, és kiíródik a szerverkonzolra.",
       "in": {
         "player": {
           "label": "Játékos",
           "help": "A játékos. Vezeték kell bele."
         }
+      },
+      "out": {
+        "out": {
+          "label": "Néző",
+          "help": "Néző: igen vagy nem."
+        }
       }
     },
     "player~time_connected": {
+      "title": "Csatlakozás óta",
+      "help": "A játékos csatlakozása óta eltelt másodpercek.",
+      "example": "Amikor egy játékos spawnol, a „Csatlakozás óta” értéke kiolvasódik, és kiíródik a szerverkonzolra.",
       "in": {
         "player": {
           "label": "Játékos",
@@ -5888,33 +6529,99 @@
       }
     },
     "player~by_steam": {
+      "title": "Játékos Steam ID alapján",
+      "help": "Az ezzel a Steam ID-vel (STEAM_0:1:2345, ahogy a „Steam ID” adja) csatlakozott játékos, vagy senki; a „Találat” megmondja, melyik. A kis- és nagybetű és a STEAM_0 / STEAM_1 számjegy nem számít (mindkét esetben ugyanaz a játékos). A botoknak és a LAN-játékosoknak nincs Steam ID-jük.",
+      "example": "Amikor elindul egy kör, a „Játékos Steam ID alapján” értéke kiolvasódik, és kiíródik a szerverkonzolra.",
+      "in": {
+        "id": {
+          "label": "Steam ID",
+          "help": "Steam ID: szöveg. Hagyd üresen a beállítás használatához."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Játékos",
+          "help": "A játékos."
+        },
+        "found": {
+          "label": "Találat",
+          "help": "Találat: igen vagy nem."
+        }
+      },
       "params": {
         "id": {
+          "label": "Steam ID",
           "help": "Szöveg: betűk, számjegyek, szóközök és egyszerű írásjelek. Az azonos nevű pinbe kötött vezeték felülírja."
         }
       }
     },
     "player~is_supporter": {
+      "title": "Támogató?",
+      "help": "Megvan a játékosnak a Loner-Strike támogatói szerepe (a Loner-Strike Discordról, az app szinkronban tartja: s hozzáférési jelző)? Nem ugyanaz, mint a „VIP?” (fenntartott slot ezen a szerveren). Botok: nem.",
+      "example": "Amikor egy játékos spawnol, a „Támogató?” értéke kiolvasódik, és kiíródik a szerverkonzolra.",
       "in": {
         "player": {
           "label": "Játékos",
           "help": "A játékos. Vezeték kell bele."
         }
+      },
+      "out": {
+        "out": {
+          "label": "Támogató",
+          "help": "Támogató: igen vagy nem."
+        }
       }
     },
     "player~by_name": {
+      "title": "Játékos név alapján",
+      "help": "A játékos, akinek a nevében szerepel ez a szöveg (senki: nincs ilyen játékos).",
+      "example": "Amikor elindul egy kör, a „Játékos név alapján” értéke kiolvasódik, és kiíródik a szerverkonzolra.",
       "in": {
         "name": {
-          "label": "Név"
+          "label": "Név",
+          "help": "Név: szöveg. Hagyd üresen a beállítás használatához."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Játékos",
+          "help": "A játékos."
         }
       },
       "params": {
         "name": {
+          "label": "A név tartalmazza",
           "help": "Szöveg: betűk, számjegyek, szóközök és egyszerű írásjelek. Az azonos nevű pinbe kötött vezeték felülírja."
         }
       }
     },
+    "player~by_index": {
+      "title": "Játékos slot alapján",
+      "help": "A játékos ebben a slotban (1-től a „Max. játékos” értékig; senki, ha üres).",
+      "example": "Amikor elindul egy kör, a „Játékos slot alapján” értéke kiolvasódik, és kiíródik a szerverkonzolra.",
+      "in": {
+        "i": {
+          "label": "Slot",
+          "help": "Slot: egy szám. Hagyd üresen a beállítás használatához."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Játékos",
+          "help": "A játékos."
+        }
+      },
+      "params": {
+        "i": {
+          "label": "Slot",
+          "help": "Szám 1 és 32 között. Az azonos nevű pinbe kötött vezeték felülírja."
+        }
+      }
+    },
     "player~gravity": {
+      "title": "Gravitációja",
+      "help": "Egy játékos saját gravitációja (1 a normál; a „Játékos gravitációjának beállítása” módosítja).",
+      "example": "Amikor egy játékos spawnol, a „Gravitációja” értéke kiolvasódik, és kiíródik a szerverkonzolra.",
       "in": {
         "player": {
           "label": "Játékos",
@@ -5929,22 +6636,9 @@
       }
     },
     "player~speed": {
-      "in": {
-        "player": {
-          "label": "Játékos",
-          "help": "A játékos. Vezeték kell bele."
-        }
-      }
-    },
-    "player~model": {
-      "in": {
-        "player": {
-          "label": "Játékos",
-          "help": "A játékos. Vezeték kell bele."
-        }
-      }
-    },
-    "player~transform": {
+      "title": "Sebessége",
+      "help": "Egy játékos jelenlegi végsebessége (a „Sebesség beállítása” módosítja).",
+      "example": "Amikor egy játékos spawnol, a „Sebessége” értéke kiolvasódik, és kiíródik a szerverkonzolra.",
       "in": {
         "player": {
           "label": "Játékos",
@@ -5952,13 +6646,70 @@
         }
       },
       "out": {
+        "out": {
+          "label": "Sebesség",
+          "help": "Sebesség: egy szám."
+        }
+      }
+    },
+    "player~model": {
+      "title": "Modellje",
+      "help": "Egy játékos modellje (a „Modell beállítása” módosítja).",
+      "example": "Amikor egy játékos spawnol, a „Modellje” értéke kiolvasódik, és kiíródik a szerverkonzolra.",
+      "in": {
+        "player": {
+          "label": "Játékos",
+          "help": "A játékos. Vezeték kell bele."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Modell",
+          "help": "Modell: szöveg."
+        }
+      }
+    },
+    "player~transform": {
+      "title": "Transzformáció",
+      "help": "Hol van egy játékos, merre néz (pitch, yaw), milyen gyorsan mozog, és hogy a földön áll-e vagy guggol-e.",
+      "example": "Amikor egy játékos spawnol, a „Transzformáció” értéke kiolvasódik, és kiíródik a szerverkonzolra.",
+      "in": {
+        "player": {
+          "label": "Játékos",
+          "help": "A játékos. Vezeték kell bele."
+        }
+      },
+      "out": {
+        "pos": {
+          "label": "Pozíció",
+          "help": "A pozíció."
+        },
+        "angles": {
+          "label": "Forgatás",
+          "help": "Forgatás: szögek fokban (pitch, yaw, roll)."
+        },
         "vel": {
           "label": "Sebességvektor",
           "help": "Sebességvektor: pozíció vagy irány (X, Y, Z)."
+        },
+        "ground": {
+          "label": "A földön",
+          "help": "A földön: igen vagy nem."
+        },
+        "duck": {
+          "label": "Guggol",
+          "help": "Guggol: igen vagy nem."
+        },
+        "transform": {
+          "label": "Transzformáció",
+          "help": "A transzformáció."
         }
       }
     },
     "player~set_transform": {
+      "title": "Transzformáció beállítása",
+      "help": "Egyszerre mozgat egy játékost, fordítja a nézetét (pitch, yaw) és állítja be a sebességvektorát (a be nem kötött részek maradnak).",
+      "example": "Amikor egy játékos spawnol, lefut a „Transzformáció beállítása”.",
       "in": {
         "exec": {
           "help": "Lefuttatja ezt a csomópontot."
@@ -5967,9 +6718,21 @@
           "label": "Játékos",
           "help": "A játékos. Vezeték kell bele."
         },
+        "pos": {
+          "label": "Pozíció",
+          "help": "A pozíció. Nem kötelező."
+        },
+        "angles": {
+          "label": "Forgatás",
+          "help": "Forgatás: szögek fokban (pitch, yaw, roll). Nem kötelező."
+        },
         "vel": {
           "label": "Sebességvektor",
           "help": "Sebességvektor: pozíció vagy irány (X, Y, Z). Nem kötelező."
+        },
+        "transform": {
+          "label": "Transzformáció (a külön pinek nyernek)",
+          "help": "Transzformáció (a külön pinek nyernek): transzformáció (pozíció, szögek és méretarány). Nem kötelező."
         }
       },
       "out": {
@@ -5979,6 +6742,9 @@
       }
     },
     "player~set_rotation": {
+      "title": "Forgatás beállítása",
+      "help": "Elfordítja egy játékos nézetét (pitch, yaw).",
+      "example": "Amikor egy játékos spawnol, lefut a „Forgatás beállítása”.",
       "in": {
         "exec": {
           "help": "Lefuttatja ezt a csomópontot."
@@ -5986,6 +6752,10 @@
         "player": {
           "label": "Játékos",
           "help": "A játékos. Vezeték kell bele."
+        },
+        "angles": {
+          "label": "Forgatás",
+          "help": "Forgatás: szögek fokban (pitch, yaw, roll). Vezeték kell bele."
         }
       },
       "out": {
@@ -5995,6 +6765,9 @@
       }
     },
     "player~look_at": {
+      "title": "Odanézés",
+      "help": "Egy játékos nézetét egy entitás vagy pozíció felé fordítja.",
+      "example": "Amikor egy játékos spawnol, lefut az „Odanézés”.",
       "in": {
         "exec": {
           "help": "Lefuttatja ezt a csomópontot."
@@ -6006,6 +6779,10 @@
         "at": {
           "label": "Hol",
           "help": "Hol: egy entitás (egy dolog a pályán). Nem kötelező."
+        },
+        "pos": {
+          "label": "Pozíció",
+          "help": "A pozíció. Nem kötelező."
         }
       },
       "out": {
@@ -6015,6 +6792,9 @@
       }
     },
     "player~slap": {
+      "title": "Slap",
+      "help": "Megslapol egy játékost: némi sebzés és egy lökés.",
+      "example": "Amikor egy játékos spawnol, lefut a „Slap”.",
       "in": {
         "exec": {
           "help": "Lefuttatja ezt a csomópontot."
@@ -6024,6 +6804,7 @@
           "help": "A játékos. Vezeték kell bele."
         },
         "dmg": {
+          "label": "Sebzés",
           "help": "Sebzés: egy szám. Hagyd üresen a beállítás használatához."
         }
       },
@@ -6031,9 +6812,18 @@
         "then": {
           "help": "Továbblép, ha végzett."
         }
+      },
+      "params": {
+        "dmg": {
+          "label": "Sebzés",
+          "help": "Szám 0 és 100 között. Az azonos nevű pinbe kötött vezeték felülírja."
+        }
       }
     },
     "player~fade": {
+      "title": "Képernyő elszínezése",
+      "help": "Néhány másodpercre egy színnel tölti ki a játékos képernyőjét (fehér: elvakítva).",
+      "example": "Amikor egy játékos spawnol, lefut a „Képernyő elszínezése”.",
       "in": {
         "exec": {
           "help": "Lefuttatja ezt a csomópontot."
@@ -6055,18 +6845,28 @@
       "params": {
         "colour": {
           "label": "Szín",
+          "help": "Válassz: Fehér, Fekete, Piros, Zöld.",
           "choices": {
             "white": "Fehér",
+            "black": "Fekete",
             "red": "Piros",
             "green": "Zöld"
           }
         },
         "secs": {
-          "label": "Másodperc"
+          "label": "Másodperc",
+          "help": "Szám 0,1 és 30 között."
+        },
+        "alpha": {
+          "label": "Erősség (0-255)",
+          "help": "Szám 0 és 255 között."
         }
       }
     },
     "player~shake": {
+      "title": "Képernyőrázás",
+      "help": "Megrázza a játékos képernyőjét.",
+      "example": "Amikor egy játékos spawnol, lefut a „Képernyőrázás”.",
       "in": {
         "exec": {
           "help": "Lefuttatja ezt a csomópontot."
@@ -6082,12 +6882,20 @@
         }
       },
       "params": {
+        "amp": {
+          "label": "Erősség (1-16)",
+          "help": "Szám 1 és 16 között."
+        },
         "secs": {
-          "label": "Másodperc"
+          "label": "Másodperc",
+          "help": "Szám 0,1 és 30 között."
         }
       }
     },
     "player~godmode": {
+      "title": "God mode",
+      "help": "Semmi sem sebzi a játékost (vagy vissza a normálishoz).",
+      "example": "Amikor egy játékos spawnol, lefut a „God mode”.",
       "in": {
         "exec": {
           "help": "Lefuttatja ezt a csomópontot."
@@ -6110,6 +6918,9 @@
       }
     },
     "player~noclip": {
+      "title": "Noclip",
+      "help": "A játékos átrepül a falakon (vagy vissza a normálishoz).",
+      "example": "Amikor egy játékos spawnol, lefut a „Noclip”.",
       "in": {
         "exec": {
           "help": "Lefuttatja ezt a csomópontot."
@@ -6132,6 +6943,9 @@
       }
     },
     "player~render": {
+      "title": "Láthatóság beállítása",
+      "help": "Hogyan rajzolódik ki egy játékos: normál, áttetsző (adott mértékben) vagy láthatatlan.",
+      "example": "Amikor egy játékos spawnol, lefut a „Láthatóság beállítása”.",
       "in": {
         "exec": {
           "help": "Lefuttatja ezt a csomópontot."
@@ -6144,10 +6958,28 @@
       "out": {
         "then": {
           "help": "Továbblép, ha végzett."
+        }
+      },
+      "params": {
+        "mode": {
+          "label": "Kinézet",
+          "help": "Válassz: Normális, Áttetsző, Láthatatlan.",
+          "choices": {
+            "normal": "Normális",
+            "see": "Áttetsző",
+            "invisible": "Láthatatlan"
+          }
+        },
+        "amount": {
+          "label": "Áttetszőség mértéke (0-255)",
+          "help": "Szám 0 és 255 között."
         }
       }
     },
     "player~set_ammo": {
+      "title": "Lőszer beállítása",
+      "help": "Beállítja a kézben lévő fegyver tárját és tartalék golyóit.",
+      "example": "Amikor egy játékos spawnol, lefut a „Lőszer beállítása”.",
       "in": {
         "exec": {
           "help": "Lefuttatja ezt a csomópontot."
@@ -6155,15 +6987,36 @@
         "player": {
           "label": "Játékos",
           "help": "A játékos. Vezeték kell bele."
+        },
+        "clip": {
+          "label": "Tár",
+          "help": "Tár: egy szám. Hagyd üresen a beállítás használatához."
+        },
+        "reserve": {
+          "label": "Tartalék",
+          "help": "Tartalék: egy szám. Hagyd üresen a beállítás használatához."
         }
       },
       "out": {
         "then": {
           "help": "Továbblép, ha végzett."
+        }
+      },
+      "params": {
+        "clip": {
+          "label": "Tár",
+          "help": "Szám 0 és 200 között. Az azonos nevű pinbe kötött vezeték felülírja."
+        },
+        "reserve": {
+          "label": "Tartalék",
+          "help": "Szám 0 és 255 között. Az azonos nevű pinbe kötött vezeték felülírja."
         }
       }
     },
     "player~give_ammo": {
+      "title": "Lőszer adása",
+      "help": "Tartalék golyókat ad a kézben lévő fegyverhez (mínusszal elvesz).",
+      "example": "Amikor egy játékos spawnol, lefut a „Lőszer adása”.",
       "in": {
         "exec": {
           "help": "Lefuttatja ezt a csomópontot."
@@ -6171,15 +7024,29 @@
         "player": {
           "label": "Játékos",
           "help": "A játékos. Vezeték kell bele."
+        },
+        "n": {
+          "label": "Golyók",
+          "help": "Golyók: egy szám. Hagyd üresen a beállítás használatához."
         }
       },
       "out": {
         "then": {
           "help": "Továbblép, ha végzett."
         }
+      },
+      "params": {
+        "n": {
+          "label": "Golyók",
+          "help": "Szám -255 és 255 között. Az azonos nevű pinbe kötött vezeték felülírja."
+        }
       }
     },
     "player~take_weapon": {
+      "title": "Fegyver eltávolítása",
+      "help": "Elvesz egy fegyvert egy játékostól (a többi marad).",
+      "more": "Elvesz egy fegyvert; a C4 választás a bombát veszi el (egy bombahelyek nélküli módnak ezt kell tennie a „Kör elindult” eseménynél: a bombát beállítással nem lehet kikapcsolni).",
+      "example": "Amikor egy játékos spawnol, lefut a „Fegyver eltávolítása”.",
       "in": {
         "exec": {
           "help": "Lefuttatja ezt a csomópontot."
@@ -6197,6 +7064,7 @@
       "params": {
         "weapon": {
           "label": "Fegyver",
+          "help": "Válassz: AK-47, M4A1, AWP, Scout, FAMAS, Galil, AUG, SG 552, MP5, P90, UMP 45, MAC-10 és még 14.",
           "choices": {
             "ak47": "AK-47",
             "m4a1": "M4A1",
@@ -6222,12 +7090,16 @@
             "elite": "Dual Elites",
             "hegrenade": "HE gránát",
             "flashbang": "Vakítógránát",
-            "smokegrenade": "Füstgránát"
+            "smokegrenade": "Füstgránát",
+            "c4": "C4 (a bomba)"
           }
         }
       }
     },
     "player~switch_weapon": {
+      "title": "Váltás fegyverre",
+      "help": "A játékos előveszi ezt a fegyvert (ha nála van).",
+      "example": "Amikor egy játékos spawnol, lefut a „Váltás fegyverre”.",
       "in": {
         "exec": {
           "help": "Lefuttatja ezt a csomópontot."
@@ -6245,6 +7117,7 @@
       "params": {
         "weapon": {
           "label": "Fegyver",
+          "help": "Válassz: AK-47, M4A1, AWP, Scout, FAMAS, Galil, AUG, SG 552, MP5, P90, UMP 45, MAC-10 és még 14.",
           "choices": {
             "ak47": "AK-47",
             "m4a1": "M4A1",
@@ -6270,12 +7143,16 @@
             "elite": "Dual Elites",
             "hegrenade": "HE gránát",
             "flashbang": "Vakítógránát",
-            "smokegrenade": "Füstgránát"
+            "smokegrenade": "Füstgránát",
+            "knife": "Kés"
           }
         }
       }
     },
     "player~set_frags": {
+      "title": "Killek beállítása",
+      "help": "Beállítja egy játékos killjeit az eredménytáblán.",
+      "example": "Amikor egy játékos spawnol, lefut a „Killek beállítása”.",
       "in": {
         "exec": {
           "help": "Lefuttatja ezt a csomópontot."
@@ -6283,15 +7160,28 @@
         "player": {
           "label": "Játékos",
           "help": "A játékos. Vezeték kell bele."
+        },
+        "n": {
+          "label": "Killek",
+          "help": "Killek: egy szám. Hagyd üresen a beállítás használatához."
         }
       },
       "out": {
         "then": {
           "help": "Továbblép, ha végzett."
+        }
+      },
+      "params": {
+        "n": {
+          "label": "Killek",
+          "help": "Szám -1000 és 10 000 között. Az azonos nevű pinbe kötött vezeték felülírja."
         }
       }
     },
     "player~set_deaths": {
+      "title": "Halálok beállítása",
+      "help": "Beállítja egy játékos halálait az eredménytáblán.",
+      "example": "Amikor egy játékos spawnol, lefut a „Halálok beállítása”.",
       "in": {
         "exec": {
           "help": "Lefuttatja ezt a csomópontot."
@@ -6299,15 +7189,29 @@
         "player": {
           "label": "Játékos",
           "help": "A játékos. Vezeték kell bele."
+        },
+        "n": {
+          "label": "Halálok",
+          "help": "Halálok: egy szám. Hagyd üresen a beállítás használatához."
         }
       },
       "out": {
         "then": {
           "help": "Továbblép, ha végzett."
         }
+      },
+      "params": {
+        "n": {
+          "label": "Halálok",
+          "help": "Szám 0 és 10 000 között. Az azonos nevű pinbe kötött vezeték felülírja."
+        }
       }
     },
     "player~to_spectators": {
+      "title": "Nézőkhöz mozgatás",
+      "help": "Kiveszi a játékost a játékból, hogy nézzen.",
+      "more": "A nézők közé teszi a játékost. Ha vissza akar jönni, újra csapatot választ.",
+      "example": "Amikor egy játékos spawnol, lefut a „Nézőkhöz mozgatás”.",
       "in": {
         "exec": {
           "help": "Lefuttatja ezt a csomópontot."
@@ -6324,6 +7228,10 @@
       }
     },
     "player~kick": {
+      "title": "Kirúgás",
+      "help": "Indoklással kirúg egy játékost a szerverről. Ha egy ügynök csinálja, előbb rákérdez; az ezt használó közösségi módoknál ez látszik: „Kirúghat játékosokat”. (A kitiltás az app adminjainál marad: használd az „Adminok értesítése” csomópontot.)",
+      "risk": "Leveszi a játékost a szerverről. Az ezt tartalmazó közösségi módoknál ez látszik: „Kirúghat játékosokat”, ezért csak akkor használd, ha a módnak szüksége van rá.",
+      "example": "Amikor egy játékos spawnol, lefut a „Kirúgás”.",
       "in": {
         "exec": {
           "help": "Lefuttatja ezt a csomópontot."
@@ -6340,11 +7248,15 @@
       },
       "params": {
         "reason": {
+          "label": "Indok",
           "help": "Szöveg: betűk, számjegyek, szóközök és egyszerű írásjelek."
         }
       }
     },
     "player~mute": {
+      "title": "Hang némítása",
+      "help": "A játékos hangja néhány másodpercig nem hallatszik (0: a pálya végéig).",
+      "example": "Amikor egy játékos spawnol, lefut a „Hang némítása”.",
       "in": {
         "exec": {
           "help": "Lefuttatja ezt a csomópontot."
@@ -6367,6 +7279,9 @@
       }
     },
     "player~gag": {
+      "title": "Chat letiltása",
+      "help": "A játékos chatje néhány másodpercig nem jelenik meg (0: a pálya végéig).",
+      "example": "Amikor egy játékos spawnol, lefut a „Chat letiltása”.",
       "in": {
         "exec": {
           "help": "Lefuttatja ezt a csomópontot."
@@ -6389,6 +7304,9 @@
       }
     },
     "msg~team_chat": {
+      "title": "Csapatchat",
+      "help": "Egy chatsor, amelyet csak az egyik csapat lát.",
+      "example": "Amikor elindul egy kör, lefut a „Csapatchat”.",
       "in": {
         "exec": {
           "help": "Lefuttatja ezt a csomópontot."
@@ -6419,6 +7337,9 @@
       }
     },
     "msg~notify_admins": {
+      "title": "Adminok értesítése",
+      "help": "Egy chatsor, amelyet csak az adminok látnak (olyan dolgokhoz, amelyeket egy mód nem tud megtenni, például kitiltás).",
+      "example": "Amikor elindul egy kör, lefut az „Adminok értesítése”.",
       "in": {
         "exec": {
           "help": "Lefuttatja ezt a csomópontot."
@@ -6441,15 +7362,29 @@
       }
     },
     "ent~class": {
+      "title": "Entitás osztálya",
+      "help": "Egy entitás osztálya (func_door, ls_creature…).",
+      "example": "Amikor elindul egy kör, az „Entitás osztálya” értéke kiolvasódik, és kiíródik a szerverkonzolra.",
       "in": {
         "in": {
+          "label": "Entitás",
           "help": "Az entitás. Vezeték kell bele."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Osztály",
+          "help": "Osztály: szöveg."
         }
       }
     },
     "ent~name": {
+      "title": "Entitás neve",
+      "help": "Egy entitás neve (targetname), ahogy a pálya megadja.",
+      "example": "Amikor elindul egy kör, az „Entitás neve” értéke kiolvasódik, és kiíródik a szerverkonzolra.",
       "in": {
         "in": {
+          "label": "Entitás",
           "help": "Az entitás. Vezeték kell bele."
         }
       },
@@ -6461,21 +7396,42 @@
       }
     },
     "ent~find_all": {
+      "title": "Entitások keresése",
+      "help": "Egy osztály vagy név összes entitása, tömbként (legfeljebb 512). Az egész pályán keres: tartsd egy változóban, ne ciklusban hívd.",
+      "cost": "Az egész pályán keres. Keress egyszer (a kör elején), és tartsd a listát egy változóban, ahelyett hogy újra és újra keresnél.",
+      "out": {
+        "out": {
+          "label": "Entitások",
+          "help": "Entitások: entitások listája (dolgok a pályán)."
+        }
+      },
       "params": {
         "by": {
-          "label": "Ki által"
+          "label": "Ki által",
+          "help": "Válassz: Osztály, Név.",
+          "choices": {
+            "class": "Osztály",
+            "name": "Név"
+          }
         },
         "name": {
+          "label": "Osztály vagy név",
           "help": "Egy név, ahogy a pálya vagy a játék ismeri (betűk, számjegyek, _ . -)."
         }
       }
     },
     "ent~spawn_prop": {
+      "title": "Tárgy spawnolása",
+      "help": "Egy modell (models/...mdl, a pályával töltődik be) egy entitás helyén; szilárd vagy nem. Ha a hely foglalt (az Unreal Spawn Collision Handlingje): „Mindig spawnol, az ütközéseket figyelmen kívül hagyja” (az Unreal Always Spawnja: beragadhat); „Közeli helyet próbál, de mindig spawnol” (Adjust If Possible But Always Spawn); „Közeli helyet próbál, nem spawnol, ha még mindig foglalt” (Adjust If Possible But Don't Spawn If Colliding); „Nem spawnol, ha foglalt” (Do Not Spawn); vagy „Újrapróbálás N másodpercenként, legfeljebb M alkalommal” (0: amíg szabad nem lesz). A közeli a „Max. távolság a közeli helyhez” értéken belülit jelenti; az „Elmozdítva” jelzi, ha arrébb került. Kimenetek: az „Utána” azonnal továbblép; a „Spawnolt” akkor fut, amikor létrejött, a „Sikertelen”, amikor feladta (újrapróbálással ezek később is jöhetnek); az „Entitás”, a „Siker”, az „Elmozdítva” és a „Hiba oka” (Foglalt, Elfogytak az entitáshelyek, Korlát elérve, Hiányzó fájl, Elfogytak a próbálkozások, Hibás bemenet) segítségével tartalékmegoldást próbálhatsz, például egy másik helyet. Hol: „Entitásnál” (a helye, a „Helyi eltolás” szerint elmozdítva az entitás saját előre, jobbra és fel irányában; az entitás irányába néz, ha az „Irány átvétele az entitástól” be van kapcsolva, a „Forgatási eltolás” szerint elforgatva) vagy „Pozíción”. A „Forgatás” (pitch, yaw, roll) közvetlenül beállítja az irányt; a „Sebességvektor” mozgásba hozza (egy álló dolog aztán leesik és csúszik); a „Méretarány” a modellek és sprite-ok méretét adja meg. Ütközés: ahogy a „Szilárd” mondja (32 egységes doboz), „Nincs” (át lehet sétálni), „Doboz, csak játékosoknak”, vagy „Doboz, játékosoknak és golyóknak”: a modell saját méretű doboza. Futás közben mindkét doboz a golyókat is megállítja (a motorban nincs csak játékosokra ható szilárdság egy entitásnál; a pályaszerkesztőben a csak játékosoknak szóló egy láthatatlan CLIP brush).",
+      "more": "Egy modellt tesz a világba egy entitás helyére. A modell a pálya betöltésekor töltődik be, ezért olyan fájlnak kell lennie, amely a szervernél és a játékosoknál is megvan.",
+      "risk": "Minden tárgy egy entitás; a játéknak van korlátja (kb. 900). Távolítsd el a már nem kellő tárgyakat.",
+      "example": "Amikor elindul egy kör, lefut a „Tárgy spawnolása”, és kiíródik az eredménye.",
       "in": {
         "exec": {
           "help": "Lefuttatja ezt a csomópontot."
         },
         "at": {
+          "label": "Entitásnál",
           "help": "Entitásnál: egy entitás (egy dolog a pályán). Nem kötelező."
         },
         "pos": {
@@ -6542,6 +7498,7 @@
           "help": "A mód saját részei közül választva. Az azonos nevű pinbe kötött vezeték felülírja."
         },
         "solid": {
+          "label": "Szilárd",
           "help": "Be vagy ki."
         },
         "blocked": {
@@ -6574,15 +7531,30 @@
         "scale": {
           "label": "Méretarány",
           "help": "Szám 0,05 és 10 között. Az azonos nevű pinbe kötött vezeték felülírja."
+        },
+        "collision": {
+          "label": "Ütközés",
+          "help": "Válassz: Ahogy a „Szilárd” mondja (32 egységes doboz); Nincs (át lehet sétálni); Doboz, csak játékosoknak; Doboz, játékosoknak és golyóknak.",
+          "choices": {
+            "solid": "Ahogy a „Szilárd” mondja (32 egységes doboz)",
+            "none": "Nincs (át lehet sétálni)",
+            "box": "Doboz, csak játékosoknak",
+            "box_bullets": "Doboz, játékosoknak és golyóknak"
+          }
         }
       }
     },
     "ent~remove": {
+      "title": "Entitás eltávolítása",
+      "help": "Eltávolít egy entitást (játékost soha).",
+      "risk": "A játéknak szükséges pályaentitások (spawnok, bombahelyek, vásárlózónák) eltávolítása tönkreteheti a kört.",
+      "example": "Amikor elindul egy kör, lefut az „Entitás eltávolítása”.",
       "in": {
         "exec": {
           "help": "Lefuttatja ezt a csomópontot."
         },
         "in": {
+          "label": "Entitás",
           "help": "Az entitás. Vezeték kell bele."
         }
       },
@@ -6593,12 +7565,20 @@
       }
     },
     "ent~set_position": {
+      "title": "Entitás pozíciójának beállítása",
+      "help": "Elmozdít egy entitást.",
+      "example": "Amikor elindul egy kör, lefut az „Entitás pozíciójának beállítása”.",
       "in": {
         "exec": {
           "help": "Lefuttatja ezt a csomópontot."
         },
         "in": {
+          "label": "Entitás",
           "help": "Az entitás. Vezeték kell bele."
+        },
+        "pos": {
+          "label": "Pozíció",
+          "help": "A pozíció. Vezeték kell bele."
         }
       },
       "out": {
@@ -6608,12 +7588,20 @@
       }
     },
     "ent~set_angles": {
+      "title": "Entitás forgatásának beállítása",
+      "help": "Elforgat egy entitást (pitch, yaw, roll).",
+      "example": "Amikor elindul egy kör, lefut az „Entitás forgatásának beállítása”.",
       "in": {
         "exec": {
           "help": "Lefuttatja ezt a csomópontot."
         },
         "in": {
+          "label": "Entitás",
           "help": "Az entitás. Vezeték kell bele."
+        },
+        "angles": {
+          "label": "Forgatás",
+          "help": "Forgatás: szögek fokban (pitch, yaw, roll). Vezeték kell bele."
         }
       },
       "out": {
@@ -6623,11 +7611,15 @@
       }
     },
     "ent~set_visible": {
+      "title": "Entitás láthatóságának beállítása",
+      "help": "Megjelenít vagy elrejt egy entitást.",
+      "example": "Amikor elindul egy kör, lefut az „Entitás láthatóságának beállítása”.",
       "in": {
         "exec": {
           "help": "Lefuttatja ezt a csomópontot."
         },
         "in": {
+          "label": "Entitás",
           "help": "Az entitás. Vezeték kell bele."
         }
       },
@@ -6638,14 +7630,27 @@
       },
       "params": {
         "on": {
+          "label": "Látható",
           "help": "Be vagy ki."
         }
       }
     },
     "fx~explosion": {
+      "title": "Robbanás",
+      "help": "Robbanás egy pozíción: a látvány és a hang, és sebzés a sugáron belüli játékosoknak (0: nincs).",
+      "risk": "Sebzéssel megölhet játékosokat, és ezek a világ okozta halálnak számítanak.",
+      "example": "Amikor elindul egy kör, lefut a „Robbanás”.",
       "in": {
         "exec": {
           "help": "Lefuttatja ezt a csomópontot."
+        },
+        "pos": {
+          "label": "Pozíció",
+          "help": "A pozíció. Vezeték kell bele."
+        },
+        "dmg": {
+          "label": "Sebzés",
+          "help": "Mennyire sebzi a közeli játékosokat (0: csak a látvány és a hang)."
         }
       },
       "out": {
@@ -6654,15 +7659,31 @@
         }
       },
       "params": {
+        "dmg": {
+          "label": "Sebzés",
+          "help": "Szám 0 és 500 között. Az azonos nevű pinbe kötött vezeték felülírja."
+        },
         "radius": {
-          "label": "Sugár"
+          "label": "Sugár",
+          "help": "Szám 16 és 2000 között."
         }
       }
     },
     "fx~beam": {
+      "title": "Sugár",
+      "help": "Fénysugár egyik pozícióból a másikba néhány másodpercig.",
+      "example": "Amikor elindul egy kör, lefut a „Sugár”.",
       "in": {
         "exec": {
           "help": "Lefuttatja ezt a csomópontot."
+        },
+        "a": {
+          "label": "Honnan",
+          "help": "Honnan: pozíció vagy irány (X, Y, Z). Vezeték kell bele."
+        },
+        "b": {
+          "label": "Cél",
+          "help": "Cél: pozíció vagy irány (X, Y, Z). Vezeték kell bele."
         },
         "color": {
           "label": "Szín (felülírja a beállítást)",
@@ -6677,6 +7698,7 @@
       "params": {
         "colour": {
           "label": "Szín",
+          "help": "Válassz: Piros, Zöld, Kék, Fehér, Arany.",
           "choices": {
             "red": "Piros",
             "green": "Zöld",
@@ -6686,17 +7708,26 @@
           }
         },
         "secs": {
-          "label": "Másodperc"
+          "label": "Másodperc",
+          "help": "Szám 0,1 és 25 között."
         }
       }
     },
     "fx~sound_at": {
+      "title": "Hang lejátszása pozíción (régi)",
+      "help": "Egy hang (sound/...wav, a pályával töltődik be), amely egy pozíció körül hallatszik. Leváltotta a „Hang lejátszása helyszínen” (hangerő, hangmagasság, lecsengés); ez is működik még.",
+      "example": "Amikor elindul egy kör, lefut a „Hang lejátszása pozíción (régi)”.",
       "in": {
         "exec": {
           "help": "Lefuttatja ezt a csomópontot."
         },
+        "pos": {
+          "label": "Pozíció",
+          "help": "A pozíció. Vezeték kell bele."
+        },
         "sound": {
-          "label": "Hang"
+          "label": "Hang",
+          "help": "A hang. Hagyd üresen a beállítás használatához."
         }
       },
       "out": {
@@ -6712,6 +7743,9 @@
       }
     },
     "fx~sound_to": {
+      "title": "Hang lejátszása játékosnak",
+      "help": "Egy hang, amelyet csak egy játékos hall (a játék saját hangjaiból). Leváltotta a „2D hang lejátszása” (hangerő, hangmagasság, lecsengés); ez is működik még.",
+      "example": "Amikor egy játékos spawnol, lefut a „Hang lejátszása játékosnak”.",
       "in": {
         "exec": {
           "help": "Lefuttatja ezt a csomópontot."
@@ -6721,7 +7755,8 @@
           "help": "A játékos. Vezeték kell bele."
         },
         "sound": {
-          "label": "Hang"
+          "label": "Hang",
+          "help": "A hang. Hagyd üresen a beállítás használatához."
         }
       },
       "out": {
@@ -6737,6 +7772,10 @@
       }
     },
     "fx~lights": {
+      "title": "Fénystílus beállítása",
+      "help": "Milyen világos az egész pálya: normál, sötét, legsötétebb, világos vagy villódzó.",
+      "more": "Mindenkinek megváltoztatja az egész pálya fényét, amíg vissza nem állítod „Normál”-ra, vagy pályát nem váltanak.",
+      "example": "Amikor elindul egy kör, lefut a „Fénystílus beállítása”.",
       "in": {
         "exec": {
           "help": "Lefuttatja ezt a csomópontot."
@@ -6746,9 +7785,25 @@
         "then": {
           "help": "Továbblép, ha végzett."
         }
+      },
+      "params": {
+        "style": {
+          "label": "Fény",
+          "help": "Válassz: Normális, Sötét, Legsötétebb, Világos, Villódzó.",
+          "choices": {
+            "normal": "Normális",
+            "dark": "Sötét",
+            "darkest": "Legsötétebb",
+            "bright": "Világos",
+            "flicker": "Villódzó"
+          }
+        }
       }
     },
     "msg~status_icon": {
+      "title": "Állapotikon",
+      "help": "Megjeleníti, villogtatja vagy elrejti a játék egyik saját HUD-állapotikonját (a vásárlózóna kocsija, C4, a hatástalanító, a mentési zóna…) egy játékosnak vagy mindenkinek (ha nincs „Játékos”), adott színben. Csak az összes játékos játékában meglévő ikonok (a hud.txt-ből): saját képekhez használd a „Céljelölő” vagy a „HUD-szöveg megjelenítése” csomópontot. „Halálig”: eltűnik, amikor meghal vagy kilép.",
+      "example": "Amikor elindul egy kör, lefut az „Állapotikon”.",
       "in": {
         "exec": {
           "help": "Lefuttatja ezt a csomópontot."
@@ -6758,7 +7813,8 @@
           "help": "A játékos. Nem kötelező."
         },
         "color": {
-          "label": "Szín (felülírja a beállítást)"
+          "label": "Szín (felülírja a beállítást)",
+          "help": "A „Piros”, „Zöld” és „Kék” beállítás helyett használt szín: köss be egy „Szín” csomópontot (a színválasztójával választva), „Szín létrehozása” csomópontot vagy egy szín változót. Bekötés nélkül: a „Piros”, „Zöld” és „Kék” beállítás."
         }
       },
       "out": {
@@ -6767,48 +7823,154 @@
         }
       },
       "params": {
+        "icon": {
+          "label": "Ikon",
+          "help": "Válassz: Vásárlózóna (kocsi), C4, Hatástalanító, Mentési zóna, Menekülési zóna, VIP biztonsági zóna, Stopper, Koponya, Kis C4, Kis VIP, Túsz, Dollárjel és még 13.",
+          "choices": {
+            "buyzone": "Vásárlózóna (kocsi)",
+            "c4": "C4",
+            "defuser": "Hatástalanító",
+            "rescue": "Mentési zóna",
+            "escape": "Menekülési zóna",
+            "vipsafety": "VIP biztonsági zóna",
+            "stopwatch": "Stopper",
+            "smallskull": "Koponya",
+            "smallc4": "Kis C4",
+            "smallvip": "Kis VIP",
+            "hostage": "Túsz",
+            "dollar": "Dollárjel",
+            "cross": "Kereszt",
+            "item_healthkit": "Elsősegélycsomag",
+            "item_battery": "Akkumulátor",
+            "item_longjump": "Távolugrás",
+            "dmg_poison": "Méreg",
+            "dmg_bio": "Biológiai veszély",
+            "dmg_chem": "Vegyi",
+            "dmg_drown": "Fulladás",
+            "dmg_gas": "Gáz",
+            "dmg_cold": "Hideg",
+            "dmg_heat": "Hőség",
+            "dmg_rad": "Sugárzás",
+            "dmg_shock": "Áramütés"
+          }
+        },
+        "show": {
+          "label": "Megjelenítés",
+          "help": "Válassz: Be, Villogó, Ki.",
+          "choices": {
+            "on": "Be",
+            "flash": "Villogó",
+            "off": "Ki"
+          }
+        },
+        "r": {
+          "label": "Piros",
+          "help": "Szám 0 és 255 között."
+        },
+        "g": {
+          "label": "Zöld",
+          "help": "Szám 0 és 255 között."
+        },
+        "b": {
+          "label": "Kék",
+          "help": "Szám 0 és 255 között."
+        },
         "death": {
+          "label": "Halálig",
           "help": "Be vagy ki."
         }
       }
     },
     "fx~marker": {
+      "title": "Céljelölő",
+      "help": "Egy sprite, amely egy entitás fölött lebeg (a „Követés” pinbe kötve: játékos, NPC, interaktív tárgy, komponens; követi azt), vagy egy pozíción, mindenkinek, egy csapatnak vagy egy játékosnak. A sprite a játéké (sprites/arrow1.spr) vagy a sajátod (sprites/...spr: a móddal együtt megy, mint a többi fájlja). A „Jelölő eltávolítása” csomóponttal veheted le; magától eltűnik, ha az, amit követ, megszűnik.",
+      "example": "Amikor elindul egy kör, lefut a „Céljelölő”.",
       "in": {
         "exec": {
           "help": "Lefuttatja ezt a csomópontot."
         },
         "follow": {
-          "label": "Követés"
+          "label": "Követés",
+          "help": "Követés: egy entitás (egy dolog a pályán)."
+        },
+        "pos": {
+          "label": "Pozíció",
+          "help": "A pozíció. Nem kötelező."
+        },
+        "player": {
+          "label": "Játékos (egy játékosnak)",
+          "help": "Játékos (egy játékosnak): egy játékos. Nem kötelező."
         },
         "color": {
-          "label": "Szín (felülírja a beállítást)"
+          "label": "Szín (felülírja a beállítást)",
+          "help": "A „Piros”, „Zöld” és „Kék” beállítás helyett használt szín: köss be egy „Szín” csomópontot (a színválasztójával választva), „Szín létrehozása” csomópontot vagy egy szín változót. Bekötés nélkül: a „Piros”, „Zöld” és „Kék” beállítás."
+        },
+        "sprite": {
+          "label": "Sprite",
+          "help": "A sprite. Hagyd üresen a beállítás használatához."
         }
       },
       "out": {
         "then": {
           "help": "Továbblép, ha végzett."
+        },
+        "out": {
+          "label": "Jelölő",
+          "help": "Jelölő: céljelölő (céljelölő-leíró)."
         }
       },
       "params": {
         "sprite": {
+          "label": "Sprite",
           "help": "A mód saját részei közül választva. Az azonos nevű pinbe kötött vezeték felülírja."
         },
         "who": {
+          "label": "Ki látja",
+          "help": "Válassz: Mindenki, Terroristák, Terroristaelhárítók, A bekötött játékos.",
           "choices": {
             "all": "Mindenki",
             "t": "Terroristák",
-            "ct": "Terroristaelhárítók"
+            "ct": "Terroristaelhárítók",
+            "player": "A bekötött játékos"
           }
         },
+        "height": {
+          "label": "Magasság fölötte",
+          "help": "Szám 0 és 512 között."
+        },
+        "scale": {
+          "label": "Méret",
+          "help": "Szám 0,05 és 5 között."
+        },
+        "r": {
+          "label": "Piros",
+          "help": "Szám 0 és 255 között."
+        },
+        "g": {
+          "label": "Zöld",
+          "help": "Szám 0 és 255 között."
+        },
+        "b": {
+          "label": "Kék",
+          "help": "Szám 0 és 255 között."
+        },
         "pulse": {
+          "label": "Pulzálás",
           "help": "Be vagy ki."
         }
       }
     },
     "fx~marker_remove": {
+      "title": "Jelölő eltávolítása",
+      "help": "Levesz egy céljelölőt (a bekötöttet, vagy ha nincs, mindet).",
+      "example": "Amikor elindul egy kör, lefut a „Jelölő eltávolítása”.",
       "in": {
         "exec": {
           "help": "Lefuttatja ezt a csomópontot."
+        },
+        "marker": {
+          "label": "Jelölő",
+          "help": "A levevendő céljelölő (céljelölő-leíró). Bekötés nélkül: mind."
         }
       },
       "out": {
@@ -6818,15 +7980,24 @@
       }
     },
     "msg~killfeed": {
+      "title": "Killfeed-sor",
+      "help": "Egy sor a jobb felső killfeedben mindenkinek: „Gyilkos” (vagy senki: a világ), a fegyver ikonja, „Áldozat” és a headshot jel. Csak a feed: senki sem hal meg, semmi sem számolódik (a „Játékos meghalt” nem fut).",
+      "example": "Amikor egy játékos spawnol, lefut a „Killfeed-sor”.",
       "in": {
         "exec": {
           "help": "Lefuttatja ezt a csomópontot."
         },
         "killer": {
-          "label": "Gyilkos"
+          "label": "Gyilkos",
+          "help": "Gyilkos: egy játékos. Nem kötelező."
         },
         "victim": {
-          "label": "Áldozat"
+          "label": "Áldozat",
+          "help": "Áldozat: egy játékos. Vezeték kell bele."
+        },
+        "hs": {
+          "label": "Headshot",
+          "help": "Headshot: igen vagy nem. Hagyd üresen a beállítás használatához."
         }
       },
       "out": {
@@ -6835,12 +8006,19 @@
         }
       },
       "params": {
+        "weapon": {
+          "label": "Fegyverikon"
+        },
         "hs": {
+          "label": "Headshot",
           "help": "Be vagy ki. Az azonos nevű pinbe kötött vezeték felülírja."
         }
       }
     },
     "fun~burn": {
+      "title": "Felgyújtás",
+      "help": "Néhány másodpercre felgyújt egy élő játékost: másodpercenként sebzés (a killt a „Felgyújtotta” kapja), lángok rajta. A víz vagy az idő lejárta eloltja; ugyanígy az „Oltás”, a halál vagy egy új kör.",
+      "example": "Amikor egy játékos spawnol, lefut a „Felgyújtás”.",
       "in": {
         "exec": {
           "help": "Lefuttatja ezt a csomópontot."
@@ -6848,6 +8026,10 @@
         "player": {
           "label": "Játékos",
           "help": "A játékos. Vezeték kell bele."
+        },
+        "by": {
+          "label": "Felgyújtotta",
+          "help": "Felgyújtotta: egy játékos. Nem kötelező."
         }
       },
       "out": {
@@ -6859,10 +8041,17 @@
         "secs": {
           "label": "Másodperc",
           "help": "Szám 1 és 60 között."
+        },
+        "dps": {
+          "label": "Sebzés másodpercenként",
+          "help": "Szám 0 és 100 között."
         }
       }
     },
     "fun~extinguish": {
+      "title": "Oltás",
+      "help": "Eloltja a „Felgyújtás” csomóponttal felgyújtott játékost.",
+      "example": "Amikor egy játékos spawnol, lefut az „Oltás”.",
       "in": {
         "exec": {
           "help": "Lefuttatja ezt a csomópontot."
@@ -6879,12 +8068,20 @@
       }
     },
     "fun~trail": {
+      "title": "Csóva",
+      "help": "Színes csóva egy játékos vagy entitás mögött, ahogy mozog (be), vagy semmi (ki). Respawn után, és amikor újra mozogni kezd, visszajön.",
+      "example": "Amikor elindul egy kör, lefut a „Csóva”.",
       "in": {
         "exec": {
           "help": "Lefuttatja ezt a csomópontot."
         },
+        "ent": {
+          "label": "Be",
+          "help": "Be: egy entitás (egy dolog a pályán). Vezeték kell bele."
+        },
         "color": {
-          "label": "Szín (felülírja a beállítást)"
+          "label": "Szín (felülírja a beállítást)",
+          "help": "A „Piros”, „Zöld” és „Kék” beállítás helyett használt szín: köss be egy „Szín” csomópontot (a színválasztójával választva), „Szín létrehozása” csomópontot vagy egy szín változót. Bekötés nélkül: a „Piros”, „Zöld” és „Kék” beállítás."
         }
       },
       "out": {
@@ -6896,40 +8093,120 @@
         "on": {
           "label": "Be",
           "help": "Be vagy ki."
+        },
+        "r": {
+          "label": "Piros",
+          "help": "Szám 0 és 255 között."
+        },
+        "g": {
+          "label": "Zöld",
+          "help": "Szám 0 és 255 között."
+        },
+        "b": {
+          "label": "Kék",
+          "help": "Szám 0 és 255 között."
+        },
+        "width": {
+          "label": "Szélesség",
+          "help": "Szám 1 és 50 között."
+        },
+        "life": {
+          "label": "Hossz (másodperc)",
+          "help": "Szám 0,1 és 25 között."
         }
       }
     },
     "fun~burst": {
+      "title": "Effektkitörés",
+      "help": "Kitörés egy pozíción vagy entitásnál: szikrák, füst, vér, tűzijáték, implózió, kátrányrobbanás, teleportvillanás, lávafröccs vagy színes villanás. A „Darab” megismétli (legfeljebb 10-szer); a „Szín” a tűzijátékhoz és a villanáshoz kell.",
+      "example": "Amikor elindul egy kör, lefut az „Effektkitörés”.",
       "in": {
         "exec": {
           "help": "Lefuttatja ezt a csomópontot."
         },
         "at": {
-          "label": "Hol"
+          "label": "Hol",
+          "help": "Hol: egy entitás (egy dolog a pályán)."
+        },
+        "pos": {
+          "label": "Pozíció",
+          "help": "A pozíció. Nem kötelező."
         },
         "color": {
-          "label": "Szín (felülírja a beállítást)"
+          "label": "Szín (felülírja a beállítást)",
+          "help": "A „Piros”, „Zöld” és „Kék” beállítás helyett használt szín: köss be egy „Szín” csomópontot (a színválasztójával választva), „Szín létrehozása” csomópontot vagy egy szín változót. Bekötés nélkül: a „Piros”, „Zöld” és „Kék” beállítás."
         }
       },
       "out": {
         "then": {
           "help": "Továbblép, ha végzett."
+        }
+      },
+      "params": {
+        "kind": {
+          "label": "Effekt",
+          "help": "Válassz: Szikrák, Füst, Vér, Tűzijáték, Implózió, Kátrányrobbanás, Teleportvillanás, Lávafröccs, Színes villanás (fény).",
+          "choices": {
+            "sparks": "Szikrák",
+            "smoke": "Füst",
+            "blood": "Vér",
+            "firework": "Tűzijáték",
+            "implosion": "Implózió",
+            "tar": "Kátrányrobbanás",
+            "teleport": "Teleportvillanás",
+            "lava": "Lávafröccs",
+            "flash": "Színes villanás (fény)"
+          }
+        },
+        "count": {
+          "label": "Darab",
+          "help": "Szám 1 és 10 között."
+        },
+        "r": {
+          "label": "Piros",
+          "help": "Szám 0 és 255 között."
+        },
+        "g": {
+          "label": "Zöld",
+          "help": "Szám 0 és 255 között."
+        },
+        "b": {
+          "label": "Kék",
+          "help": "Szám 0 és 255 között."
         }
       }
     },
     "fun~swap": {
+      "title": "Helycsere",
+      "help": "Két élő játékos helyet cserél, a nézési irányukkal és sebességükkel együtt. Nem történik meg, ha bármelyikük falba ragadna (ilyenkor a „Felcserélve” nem).",
+      "example": "Amikor egy játékos spawnol, lefut a „Helycsere”, és kiíródik az eredménye.",
       "in": {
         "exec": {
           "help": "Lefuttatja ezt a csomópontot."
+        },
+        "a": {
+          "label": "A játékos",
+          "help": "A játékos: egy játékos. Vezeték kell bele."
+        },
+        "b": {
+          "label": "B játékos",
+          "help": "B játékos: egy játékos. Vezeték kell bele."
         }
       },
       "out": {
         "then": {
           "help": "Továbblép, ha végzett."
+        },
+        "ok": {
+          "label": "Felcserélve",
+          "help": "Felcserélve: igen vagy nem."
         }
       }
     },
     "fun~bury": {
+      "title": "Elásás",
+      "help": "Egy élő játékost mellkasig a padlóba süllyeszt; nem tud járni, de körülnézhet és lőhet. A „Kiásás” kiszedi (a halál és egy új kör is).",
+      "example": "Amikor egy játékos spawnol, lefut az „Elásás”.",
       "in": {
         "exec": {
           "help": "Lefuttatja ezt a csomópontot."
@@ -6946,6 +8223,9 @@
       }
     },
     "fun~unbury": {
+      "title": "Kiásás",
+      "help": "Egy elásott játékost kiszed a padlóból, a padlóra (soha nem falba).",
+      "example": "Amikor egy játékos spawnol, lefut a „Kiásás”.",
       "in": {
         "exec": {
           "help": "Lefuttatja ezt a csomópontot."
@@ -6962,6 +8242,9 @@
       }
     },
     "fun~camera": {
+      "title": "Kamera beállítása",
+      "help": "Egy játékos nézete: külső nézet (hátulról), vissza belső nézetbe, vagy a kettő közül a másik. „Vissza belső nézetbe halálkor/respawnkor”: be, a halál befejezi; ki, halálokon és respawnokon át külső nézetben marad. A kilépés mindig befejezi.",
+      "example": "Amikor egy játékos spawnol, lefut a „Kamera beállítása”.",
       "in": {
         "exec": {
           "help": "Lefuttatja ezt a csomópontot."
@@ -6977,20 +8260,42 @@
         }
       },
       "params": {
+        "view": {
+          "label": "Nézet",
+          "help": "Válassz: Külső nézet, Belső nézet, Váltás.",
+          "choices": {
+            "third": "Külső nézet",
+            "first": "Belső nézet",
+            "toggle": "Váltás"
+          }
+        },
         "reset": {
+          "label": "Vissza belső nézetbe halálkor/respawnkor",
           "help": "Be vagy ki."
         }
       }
     },
     "fun~is_third": {
+      "title": "Külső nézet?",
+      "help": "Külső nézetben van a játékos („Kamera beállítása”)?",
+      "example": "Amikor egy játékos spawnol, a „Külső nézet?” értéke kiolvasódik, és kiíródik a szerverkonzolra.",
       "in": {
         "player": {
           "label": "Játékos",
           "help": "A játékos. Vezeték kell bele."
         }
+      },
+      "out": {
+        "out": {
+          "label": "Külső nézet",
+          "help": "Külső nézet: igen vagy nem."
+        }
       }
     },
     "fun~view_from": {
+      "title": "Nézet innen",
+      "help": "Filmes nézet: a választott játékosok (a bekötött, egy csapat vagy mindenki; mindegyik saját kamerát kap) egy pozícióból és szögekből, vagy egy entitásból (azt követve, „Eltolás fölötte” magasan) látnak néhány másodpercig (0: a „Nézet visszaadása” csomópontig). „Rá néz”: egy entitás vagy pozíció, amely felé végig mutat (a szögeit kiszámolja, a „Szögek” helyett). „Mozgás ide”: odasiklik a „Mozgás ideje” alatt. „Beszélgetés keretezése”: ha a bekötött játékos és egy NPC van a „Rá néz” pinben, a kamera mindkettőjük mellé áll, az NPC-re nézve (a „Mondás és választás” csomóponthoz); a „Beszélgetés végéig” akkor adja vissza a nézetet, amikor az véget ér. A halál, a kilépés és egy új kör magától visszaadja a nézetet. „Fagyasztás”: közben nem tudnak mozogni vagy lőni. A pálya saját trigger_camera-ja továbbra is működik.",
+      "example": "Amikor elindul egy kör, lefut a „Nézet innen”.",
       "in": {
         "exec": {
           "help": "Lefuttatja ezt a csomópontot."
@@ -6998,6 +8303,34 @@
         "player": {
           "label": "Játékos",
           "help": "A játékos. Nem kötelező."
+        },
+        "from": {
+          "label": "Entitásból",
+          "help": "Entitásból: egy entitás (egy dolog a pályán). Nem kötelező."
+        },
+        "pos": {
+          "label": "Pozíció",
+          "help": "A pozíció. Nem kötelező."
+        },
+        "angles": {
+          "label": "Szögek",
+          "help": "Szögek: szögek fokban (pitch, yaw, roll). Nem kötelező."
+        },
+        "to": {
+          "label": "Mozgás ide",
+          "help": "Mozgás ide: pozíció vagy irány (X, Y, Z). Nem kötelező."
+        },
+        "to_angles": {
+          "label": "Mozgás ezekre a szögekre",
+          "help": "Mozgás ezekre a szögekre: szögek fokban (pitch, yaw, roll). Nem kötelező."
+        },
+        "look": {
+          "label": "Rá néz",
+          "help": "Rá néz: egy entitás (egy dolog a pályán). Nem kötelező."
+        },
+        "look_pos": {
+          "label": "Erre a pozícióra néz",
+          "help": "Erre a pozícióra néz: pozíció vagy irány (X, Y, Z). Nem kötelező."
         }
       },
       "out": {
@@ -7008,27 +8341,44 @@
       "params": {
         "who": {
           "label": "Ki",
+          "help": "Válassz: A bekötött játékos, Terroristák, Terroristaelhárítók, Mindenki.",
           "choices": {
+            "player": "A bekötött játékos",
             "t": "Terroristák",
             "ct": "Terroristaelhárítók",
             "all": "Mindenki"
           }
         },
+        "secs": {
+          "label": "Másodperc (0: a „Nézet visszaadása” csomópontig)",
+          "help": "Szám 0 és 120 között."
+        },
+        "offset": {
+          "label": "Eltolás fölötte (entitásból)",
+          "help": "Szám -256 és 512 között."
+        },
         "move": {
+          "label": "Mozgás ideje",
           "help": "Szám 0,1 és 60 között."
         },
         "freeze": {
+          "label": "Játékos fagyasztása nézés közben",
           "help": "Be vagy ki."
         },
         "frame": {
+          "label": "Beszélgetés keretezése",
           "help": "Be vagy ki."
         },
         "talk": {
+          "label": "Beszélgetés végéig",
           "help": "Be vagy ki."
         }
       }
     },
     "fun~view_return": {
+      "title": "Nézet visszaadása",
+      "help": "A „Nézet innen” után visszaadja a normál nézetet (belső vagy külső, ahogy a „Kamera beállítása” hagyta): a bekötött játékosnak, vagy mindenkinek, aki néz.",
+      "example": "Amikor elindul egy kör, lefut a „Nézet visszaadása”.",
       "in": {
         "exec": {
           "help": "Lefuttatja ezt a csomópontot."
@@ -7045,6 +8395,9 @@
       }
     },
     "fun~drunk": {
+      "title": "Részeg nézet",
+      "help": "Néhány másodpercig imbolyogtatja egy játékos nézetét, enyhén (1) vagy vadul (10); tisztán áll le (halálkor is).",
+      "example": "Amikor egy játékos spawnol, lefut a „Részeg nézet”.",
       "in": {
         "exec": {
           "help": "Lefuttatja ezt a csomópontot."
@@ -7063,68 +8416,206 @@
         "secs": {
           "label": "Másodperc",
           "help": "Szám 1 és 60 között."
+        },
+        "strength": {
+          "label": "Erősség",
+          "help": "Szám 1 és 10 között."
         }
       }
     },
     "cast~player": {
+      "title": "Játékosként",
+      "help": "Casting: játékos ez az entitás (egy csatlakozott 1–32-es slot, botok is)? „Siker” játékosként, különben „Sikertelen”. Ott használd, ahol egy entitásvezetéknek „Játékos” pinbe kell mennie.",
+      "example": "Amikor elindul egy kör, lefut a „Játékosként”, és kiíródik az eredménye.",
       "in": {
         "exec": {
           "help": "Lefuttatja ezt a csomópontot."
         },
         "in": {
+          "label": "Entitás",
           "help": "Az entitás. Vezeték kell bele."
         }
       },
       "out": {
         "ok": {
-          "label": "Siker"
+          "label": "Siker",
+          "help": "Akkor fut, ha az."
+        },
+        "fail": {
+          "label": "Sikertelen",
+          "help": "Akkor fut, ha nem az."
+        },
+        "out": {
+          "label": "Játékos",
+          "help": "A játékos."
         }
       }
     },
     "cast~creature": {
+      "title": "Lényként",
+      "help": "Casting: ez az entitás a botagy egyik lénye? „Siker” lényként (és a típusával), különben „Sikertelen”.",
+      "example": "Amikor elindul egy kör, lefut a „Lényként”, és kiíródik az eredménye.",
       "in": {
         "exec": {
           "help": "Lefuttatja ezt a csomópontot."
         },
         "in": {
+          "label": "Entitás",
           "help": "Az entitás. Vezeték kell bele."
         }
       },
       "out": {
         "ok": {
-          "label": "Siker"
+          "label": "Siker",
+          "help": "Akkor fut, ha az."
+        },
+        "fail": {
+          "label": "Sikertelen",
+          "help": "Akkor fut, ha nem az."
+        },
+        "out": {
+          "label": "Lény",
+          "help": "A lény."
         },
         "type": {
-          "label": "Típus"
+          "label": "Típus",
+          "help": "Típus: szöveg."
+        }
+      }
+    },
+    "ent~is_npc": {
+      "title": "NPC?",
+      "help": "Casting: NPC az entitás (ls_npc)?",
+      "example": "Amikor elindul egy kör, a „NPC?” értéke kiolvasódik, és kiíródik a szerverkonzolra.",
+      "in": {
+        "in": {
+          "label": "Entitás",
+          "help": "Az entitás. Nem kötelező."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "NPC",
+          "help": "NPC: igen vagy nem."
+        }
+      }
+    },
+    "ent~is_interactable": {
+      "title": "Interaktív tárgy?",
+      "help": "Casting: interaktív tárgy az entitás (ls_interactable, pont vagy brush)?",
+      "example": "Amikor elindul egy kör, az „Interaktív tárgy?” értéke kiolvasódik, és kiíródik a szerverkonzolra.",
+      "in": {
+        "in": {
+          "label": "Entitás",
+          "help": "Az entitás. Nem kötelező."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Interaktív tárgy",
+          "help": "Interaktív tárgy: igen vagy nem."
+        }
+      }
+    },
+    "ent~kind_of": {
+      "title": "Fajtája",
+      "help": "Casting: mi az entitás, a beépített „Entitásfajta” enumként: Játékos, Bot, Lény, NPC, Interaktív tárgy, Komponens, Tárgy (a „Tárgy spawnolása” csomópontból), Pályaentitás vagy Nincs. Kösd egy „Switch (enum)” csomópontba: fajtánként egy kimenet, semmit sem kell begépelni.",
+      "in": {
+        "in": {
+          "label": "Entitás",
+          "help": "Az entitás. Nem kötelező."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Fajta",
+          "help": "Fajta: entitásfajta (játékos, bot, lény, NPC…)."
+        }
+      }
+    },
+    "ent~comp_kind": {
+      "title": "Komponens fajtája",
+      "help": "Casting: milyen fajta játékmód-komponens az entitás, a beépített „Komponensfajta” enumként (elfoglalási pont, bolt, barikád, időzített ajtó…), vagy Nincs. Kösd egy „Switch (enum)” csomópontba, hogy fajtánként egy kimeneted legyen.",
+      "in": {
+        "in": {
+          "label": "Entitás",
+          "help": "Az entitás. Nem kötelező."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Komponensfajta",
+          "help": "A komponens fajtája."
         }
       }
     },
     "ent~is_component": {
+      "title": "Komponens?",
+      "help": "Casting: játékmód-komponens az entitás (bármilyen, vagy egy adott fajta: elfoglalási pont, bolt, barikád…)?",
+      "example": "Amikor elindul egy kör, a „Komponens?” értéke kiolvasódik, és kiíródik a szerverkonzolra.",
+      "in": {
+        "in": {
+          "label": "Entitás",
+          "help": "Az entitás. Nem kötelező."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Komponens",
+          "help": "Komponens: igen vagy nem."
+        }
+      },
       "params": {
         "kind": {
           "label": "Fajta",
+          "help": "Válassz: Bármilyen komponens, Elfoglalási pont, Kimenekítési zóna, Checkpoint, Bolt, Barikád, Csapda, Lootos tároló, Ellátmány, Ellátmányláda, Perkautomata, Fejlesztőpad és még 14.",
           "choices": {
+            "any": "Bármilyen komponens",
             "ls_capture_point": "Elfoglalási pont",
+            "ls_extraction_zone": "Kimenekítési zóna",
             "ls_checkpoint": "Checkpoint",
+            "ls_shop": "Bolt",
+            "ls_barricade": "Barikád",
+            "ls_trigger_trap": "Csapda",
             "ls_loot_container": "Lootos tároló",
             "ls_supply_drop": "Ellátmány",
+            "ls_supply_crate": "Ellátmányláda",
             "ls_perk_machine": "Perkautomata",
             "ls_upgrade_bench": "Fejlesztőpad",
             "ls_mystery_box": "Rejtélyes doboz",
+            "ls_meeting_point": "Gyülekezőpont",
+            "ls_moving_platform": "Mozgó platform",
+            "ls_timed_door": "Időzített ajtó",
             "ls_wave_spawner": "Hullámspawnoló",
             "ls_safe_zone": "Biztonságos zóna",
             "ls_zone_shrinker": "Szűkülő zóna",
             "ls_damage_zone": "Sebző zóna",
             "ls_weapon_spawner": "Fegyverspawnoló",
-            "ls_respawn_point": "Respawnpont"
+            "ls_respawn_point": "Respawnpont",
+            "ls_player_class": "Játékoskaszt",
+            "ls_pickup": "Felvehető tárgy",
+            "ls_npc": "NPC",
+            "ls_interactable": "Interaktív tárgy"
           }
         }
       }
     },
     "amx~call": {
+      "title": "Pluginfüggvény hívása",
+      "help": "Meghív egy public függvényt egy másik AMX Mod X pluginban (a fájlja alapján, például gm_components.amxx) legfeljebb két számmal; az „Eredmény” az, amit visszaad. Az ezt használó közösségi módoknál ez látszik: „más pluginokat hív”.",
+      "risk": "Egy másik pluginba hív. Ha az a plugin vagy függvény nincs meg, a „Meghívva” nem, és nem történik semmi. Az ezt tartalmazó közösségi módoknál ez látszik: „más pluginokat hív”.",
+      "example": "Amikor elindul egy kör, lefut a „Pluginfüggvény hívása”, és kiíródik az eredménye.",
       "in": {
         "exec": {
           "help": "Lefuttatja ezt a csomópontot."
+        },
+        "a": {
+          "label": "1. argumentum",
+          "help": "1. argumentum: egy szám. Hagyd üresen a beállítás használatához."
+        },
+        "b": {
+          "label": "2. argumentum",
+          "help": "2. argumentum: egy szám. Hagyd üresen a beállítás használatához."
         }
       },
       "out": {
@@ -7134,10 +8625,15 @@
         "out": {
           "label": "Eredmény",
           "help": "Eredmény: egy szám."
+        },
+        "ok": {
+          "label": "Meghívva",
+          "help": "Meghívva: igen vagy nem."
         }
       },
       "params": {
         "plugin": {
+          "label": "Pluginfájl",
           "help": "Egy név, ahogy a pálya vagy a játék ismeri (betűk, számjegyek, _ . -)."
         },
         "func": {
@@ -7146,26 +8642,44 @@
         },
         "args": {
           "label": "Argumentumok",
+          "help": "Válassz: Nincs, Egy, Kettő.",
           "choices": {
-            "0": "Nincs"
+            "0": "Nincs",
+            "1": "Egy",
+            "2": "Kettő"
           }
         },
         "a": {
+          "label": "1. argumentum",
           "help": "Szám -100 000 és 100 000 között. Az azonos nevű pinbe kötött vezeték felülírja."
         },
         "b": {
+          "label": "2. argumentum",
           "help": "Szám -100 000 és 100 000 között. Az azonos nevű pinbe kötött vezeték felülírja."
         }
       }
     },
     "amx~plugin_running": {
+      "title": "Plugin fut?",
+      "help": "Be van töltve és fut ez az AMX Mod X plugin?",
+      "example": "Amikor elindul egy kör, a „Plugin fut?” értéke kiolvasódik, és kiíródik a szerverkonzolra.",
+      "out": {
+        "out": {
+          "label": "Fut",
+          "help": "Fut: igen vagy nem."
+        }
+      },
       "params": {
         "plugin": {
+          "label": "Pluginfájl",
           "help": "Egy név, ahogy a pálya vagy a játék ismeri (betűk, számjegyek, _ . -)."
         }
       }
     },
     "amx~fire": {
+      "title": "Egyéni esemény küldése",
+      "help": "Küld egy eseményt egy névvel és két számmal, amelyre más pluginok (és más stúdiós módok, az „Egyéni eseménykor” csomóponttal) figyelhetnek (forward ls_studio_event(name[], a, b)).",
+      "example": "Amikor elindul egy kör, lefut az „Egyéni esemény küldése”.",
       "in": {
         "exec": {
           "help": "Lefuttatja ezt a csomópontot."
@@ -7186,6 +8700,7 @@
       },
       "params": {
         "name": {
+          "label": "Esemény neve",
           "help": "Egy név, ahogy a pálya vagy a játék ismeri (betűk, számjegyek, _ . -)."
         },
         "a": {
@@ -7204,14 +8719,17 @@
           "help": "Továbblép, ha végzett."
         },
         "a": {
-          "label": "A"
+          "label": "A",
+          "help": "A: egy szám."
         },
         "b": {
-          "label": "B"
+          "label": "B",
+          "help": "B: egy szám."
         }
       },
       "params": {
         "name": {
+          "label": "Esemény neve",
           "help": "Egy név, ahogy a pálya vagy a játék ismeri (betűk, számjegyek, _ . -)."
         }
       }
@@ -7255,7 +8773,8 @@
           "help": "A játékos."
         },
         "weapon": {
-          "label": "Fegyver"
+          "label": "Fegyver",
+          "help": "Fegyver: szöveg."
         }
       }
     },
@@ -7269,7 +8788,8 @@
           "help": "A játékos."
         },
         "weapon": {
-          "label": "Fegyver"
+          "label": "Fegyver",
+          "help": "Fegyver: szöveg."
         }
       }
     },
@@ -7305,6 +8825,16 @@
         "then": {
           "help": "Továbblép, ha végzett."
         }
+      },
+      "params": {
+        "phase": {
+          "choices": {
+            "off": "Normális"
+          }
+        },
+        "influence": {
+          "help": "Szám 0 és 100 között. Az azonos nevű pinbe kötött vezeték felülírja."
+        }
       }
     },
     "bots~no_buy": {
@@ -7328,6 +8858,14 @@
       "in": {
         "exec": {
           "help": "Lefuttatja ezt a csomópontot."
+        },
+        "a_player": {
+          "label": "A játékos",
+          "help": "A játékos: egy játékos. Nem kötelező."
+        },
+        "b_player": {
+          "label": "B játékos",
+          "help": "B játékos: egy játékos. Nem kötelező."
         }
       },
       "out": {
@@ -7386,6 +8924,10 @@
       "in": {
         "exec": {
           "help": "Lefuttatja ezt a csomópontot."
+        },
+        "player": {
+          "label": "Bot",
+          "help": "Bot: egy játékos. Nem kötelező."
         }
       },
       "out": {
@@ -7396,6 +8938,9 @@
       "params": {
         "tag": {
           "help": "Egy név, ahogy a pálya vagy a játék ismeri (betűk, számjegyek, _ . -)."
+        },
+        "influence": {
+          "help": "Szám 0 és 100 között. Az azonos nevű pinbe kötött vezeték felülírja."
         }
       }
     },
@@ -7421,6 +8966,10 @@
         "exec": {
           "help": "Lefuttatja ezt a csomópontot."
         },
+        "player": {
+          "label": "Bot",
+          "help": "Bot: egy játékos. Nem kötelező."
+        },
         "at": {
           "label": "Hol",
           "help": "Hol: egy entitás (egy dolog a pályán). Vezeték kell bele."
@@ -7435,8 +8984,17 @@
         "tag": {
           "help": "Egy név, ahogy a pálya vagy a játék ismeri (betűk, számjegyek, _ . -)."
         },
+        "prio": {
+          "help": "Szám 0 és 100 között. Az azonos nevű pinbe kötött vezeték felülírja."
+        },
         "secs": {
           "help": "Szám 1 és 3600 között. Az azonos nevű pinbe kötött vezeték felülírja."
+        },
+        "radius": {
+          "help": "Szám 8 és 4000 között."
+        },
+        "influence": {
+          "help": "Szám 0 és 100 között. Az azonos nevű pinbe kötött vezeték felülírja."
         }
       }
     },
@@ -7444,6 +9002,10 @@
       "in": {
         "exec": {
           "help": "Lefuttatja ezt a csomópontot."
+        },
+        "player": {
+          "label": "Bot",
+          "help": "Bot: egy játékos. Nem kötelező."
         }
       },
       "out": {
@@ -7462,9 +9024,17 @@
         "exec": {
           "help": "Lefuttatja ezt a csomópontot."
         },
+        "player": {
+          "label": "Bot",
+          "help": "Bot: egy játékos. Nem kötelező."
+        },
         "at": {
           "label": "Hol",
           "help": "Hol: egy entitás (egy dolog a pályán). Vezeték kell bele."
+        },
+        "cost": {
+          "label": "Ár",
+          "help": "Ár: egy szám. Hagyd üresen a beállítás használatához."
         }
       },
       "out": {
@@ -7480,7 +9050,14 @@
           "label": "Fajta"
         },
         "cost": {
+          "label": "Ár",
           "help": "Szám 0 és 100 000 között. Az azonos nevű pinbe kötött vezeték felülírja."
+        },
+        "order": {
+          "help": "Szám 0 és 20 között."
+        },
+        "influence": {
+          "help": "Szám 0 és 100 között. Az azonos nevű pinbe kötött vezeték felülírja."
         }
       }
     },
@@ -7488,6 +9065,10 @@
       "in": {
         "exec": {
           "help": "Lefuttatja ezt a csomópontot."
+        },
+        "player": {
+          "label": "Bot",
+          "help": "Bot: egy játékos. Nem kötelező."
         },
         "at": {
           "label": "Hol",
@@ -7509,6 +9090,10 @@
       "in": {
         "exec": {
           "help": "Lefuttatja ezt a csomópontot."
+        },
+        "bot": {
+          "label": "Bot",
+          "help": "Bot: egy játékos. Vezeték kell bele."
         }
       },
       "out": {
@@ -7520,6 +9105,9 @@
         "name": {
           "label": "Az entitás neve",
           "help": "Egy név, ahogy a pálya vagy a játék ismeri (betűk, számjegyek, _ . -)."
+        },
+        "secs": {
+          "help": "Szám 0 és 600 között."
         }
       }
     },
@@ -7527,6 +9115,10 @@
       "in": {
         "exec": {
           "help": "Lefuttatja ezt a csomópontot."
+        },
+        "bot": {
+          "label": "Bot",
+          "help": "Bot: egy játékos. Vezeték kell bele."
         },
         "secs": {
           "label": "Másodperc",
@@ -7540,7 +9132,8 @@
       },
       "params": {
         "secs": {
-          "label": "Másodperc"
+          "label": "Másodperc",
+          "help": "Szám 1 és 600 között. Az azonos nevű pinbe kötött vezeték felülírja."
         }
       }
     },
@@ -7548,6 +9141,14 @@
       "in": {
         "exec": {
           "help": "Lefuttatja ezt a csomópontot."
+        },
+        "bot": {
+          "label": "Bot",
+          "help": "Bot: egy játékos. Vezeték kell bele."
+        },
+        "who": {
+          "label": "Követés",
+          "help": "Követés: egy játékos. Vezeték kell bele."
         }
       },
       "out": {
@@ -7559,10 +9160,27 @@
         "secs": {
           "label": "Másodperc",
           "help": "Szám 1 és 600 között."
+        },
+        "influence": {
+          "help": "Szám 0 és 100 között. Az azonos nevű pinbe kötött vezeték felülírja."
+        }
+      }
+    },
+    "bot~skill": {
+      "in": {
+        "bot": {
+          "label": "Bot",
+          "help": "Bot: egy játékos. Vezeték kell bele."
         }
       }
     },
     "bot~trait": {
+      "in": {
+        "bot": {
+          "label": "Bot",
+          "help": "Bot: egy játékos. Vezeték kell bele."
+        }
+      },
       "out": {
         "out": {
           "label": "Megvan",
@@ -7574,6 +9192,10 @@
       "in": {
         "exec": {
           "help": "Lefuttatja ezt a csomópontot."
+        },
+        "bot": {
+          "label": "Bot",
+          "help": "Bot: egy játékos. Vezeték kell bele."
         }
       },
       "out": {
@@ -7603,6 +9225,10 @@
       "in": {
         "exec": {
           "help": "Lefuttatja ezt a csomópontot."
+        },
+        "comp": {
+          "label": "Komponens",
+          "help": "Komponens: egy entitás (egy dolog a pályán). Vezeték kell bele."
         }
       },
       "out": {
@@ -7615,6 +9241,10 @@
       "in": {
         "exec": {
           "help": "Lefuttatja ezt a csomópontot."
+        },
+        "comp": {
+          "label": "Komponens",
+          "help": "Komponens: egy entitás (egy dolog a pályán). Vezeték kell bele."
         }
       },
       "out": {
@@ -7646,6 +9276,7 @@
       },
       "out": {
         "out": {
+          "label": "Szakasz",
           "help": "Szakasz: egy szám."
         }
       }
@@ -7698,6 +9329,7 @@
           "help": "Lefuttatja ezt a csomópontot."
         },
         "at_ent": {
+          "label": "Hol",
           "help": "Hol: egy entitás (egy dolog a pályán). Nem kötelező."
         }
       },
@@ -7747,7 +9379,8 @@
           "help": "Headshot: igen vagy nem."
         },
         "hitgroup": {
-          "label": "Találat helye"
+          "label": "Találat helye",
+          "help": "Találat helye: szöveg."
         },
         "zone": {
           "label": "Találati zóna",
@@ -7773,12 +9406,19 @@
           "help": "Lefuttatja ezt a csomópontot."
         },
         "factor": {
+          "label": "Szorzó",
           "help": "Szorzó: egy szám. Hagyd üresen a beállítás használatához."
         }
       },
       "out": {
         "then": {
           "help": "Továbblép, ha végzett."
+        }
+      },
+      "params": {
+        "factor": {
+          "label": "Szorzó",
+          "help": "Szám 0 és 100 között. Az azonos nevű pinbe kötött vezeték felülírja."
         }
       }
     },
@@ -7788,12 +9428,19 @@
           "help": "Lefuttatja ezt a csomópontot."
         },
         "amount": {
+          "label": "Sebzés",
           "help": "Sebzés: egy szám. Hagyd üresen a beállítás használatához."
         }
       },
       "out": {
         "then": {
           "help": "Továbblép, ha végzett."
+        }
+      },
+      "params": {
+        "amount": {
+          "label": "Sebzés",
+          "help": "Szám 0 és 10 000 között. Az azonos nevű pinbe kötött vezeték felülírja."
         }
       }
     },
@@ -7834,6 +9481,9 @@
         },
         "hold": {
           "help": "Szám 1 és 20 között."
+        },
+        "health": {
+          "help": "Szám 1 és 255 között."
         }
       }
     },
@@ -7898,6 +9548,11 @@
         "then": {
           "help": "Továbblép, ha végzett."
         }
+      },
+      "params": {
+        "squad": {
+          "help": "Szám 0 és 32 között. Az azonos nevű pinbe kötött vezeték felülírja."
+        }
       }
     },
     "squad~get": {
@@ -7911,6 +9566,7 @@
     "squad~alive": {
       "out": {
         "out": {
+          "label": "Osztagok",
           "help": "Osztagok: egy szám."
         }
       }
@@ -7921,7 +9577,8 @@
           "help": "Lefuttatja ezt a csomópontot."
         },
         "on": {
-          "label": "Be"
+          "label": "Be",
+          "help": "Be: igen vagy nem. Hagyd üresen a beállítás használatához."
         }
       },
       "out": {
@@ -7946,6 +9603,11 @@
         "then": {
           "help": "Továbblép, ha végzett."
         }
+      },
+      "params": {
+        "where": {
+          "label": "Hol"
+        }
       }
     },
     "buy~allow": {
@@ -7958,6 +9620,11 @@
         "then": {
           "help": "Továbblép, ha végzett."
         }
+      },
+      "params": {
+        "allow": {
+          "label": "Mit"
+        }
       }
     },
     "save~get": {
@@ -7969,11 +9636,13 @@
       },
       "out": {
         "out": {
-          "label": "Érték"
+          "label": "Érték",
+          "help": "Érték: egy szám."
         }
       },
       "params": {
         "key": {
+          "label": "Név",
           "help": "Egy név, ahogy a pálya vagy a játék ismeri (betűk, számjegyek, _ . -)."
         }
       }
@@ -7999,6 +9668,7 @@
       },
       "params": {
         "key": {
+          "label": "Név",
           "help": "Egy név, ahogy a pálya vagy a játék ismeri (betűk, számjegyek, _ . -)."
         },
         "value": {
@@ -8028,6 +9698,7 @@
       },
       "params": {
         "key": {
+          "label": "Név",
           "help": "Egy név, ahogy a pálya vagy a játék ismeri (betűk, számjegyek, _ . -)."
         },
         "amount": {
@@ -8532,6 +10203,7 @@
     "creature~nearest": {
       "out": {
         "out": {
+          "label": "Lény",
           "help": "Lény: egy entitás (egy dolog a pályán)."
         }
       },
@@ -8797,6 +10469,11 @@
       }
     },
     "table~get_row": {
+      "out": {
+        "found": {
+          "label": "Találat"
+        }
+      },
       "params": {
         "table": {
           "label": "Tábla",
@@ -8817,6 +10494,9 @@
         },
         "column": {
           "help": "A mód saját részei közül választva."
+        },
+        "row": {
+          "help": "Szám 0 és 255 között. Az azonos nevű pinbe kötött vezeték felülírja."
         }
       }
     },
@@ -8972,6 +10652,32 @@
       "params": {
         "cond": {
           "help": "Be vagy ki. Az azonos nevű pinbe kötött vezeték felülírja."
+        }
+      }
+    },
+    "player~is_player": {
+      "in": {
+        "in": {
+          "label": "Entitás",
+          "help": "Az entitás. Nem kötelező."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Játékos"
+        }
+      }
+    },
+    "creature~is": {
+      "in": {
+        "in": {
+          "label": "Entitás",
+          "help": "Az entitás. Nem kötelező."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Lény"
         }
       }
     },
@@ -9159,8 +10865,22 @@
       }
     },
     "marker~find": {
+      "out": {
+        "out": {
+          "label": "Jelölő"
+        },
+        "pos": {
+          "label": "Pozíció",
+          "help": "A pozíció."
+        },
+        "found": {
+          "label": "Találat",
+          "help": "Találat: igen vagy nem."
+        }
+      },
       "params": {
         "marker": {
+          "label": "Jelölő",
           "help": "A mód saját részei közül választva."
         }
       }
@@ -9174,6 +10894,7 @@
       },
       "params": {
         "marker": {
+          "label": "Jelölő",
           "help": "A mód saját részei közül választva."
         }
       }
@@ -9213,6 +10934,7 @@
       },
       "params": {
         "marker": {
+          "label": "Jelölő",
           "help": "A mód saját részei közül választva."
         }
       }
@@ -9283,8 +11005,12 @@
     },
     "vec~direction": {
       "in": {
+        "from": {
+          "help": "Honnan: pozíció vagy irány (X, Y, Z). Vezeték kell bele."
+        },
         "to": {
-          "label": "Cél"
+          "label": "Cél",
+          "help": "Cél: pozíció vagy irány (X, Y, Z). Vezeték kell bele."
         }
       },
       "out": {
@@ -9316,19 +11042,33 @@
     "ent~transform": {
       "in": {
         "in": {
+          "label": "Entitás",
           "help": "Az entitás. Vezeték kell bele."
         }
       },
       "out": {
+        "pos": {
+          "label": "Pozíció",
+          "help": "A pozíció."
+        },
+        "angles": {
+          "label": "Forgatás",
+          "help": "Forgatás: szögek fokban (pitch, yaw, roll)."
+        },
         "vel": {
           "label": "Sebességvektor",
           "help": "Sebességvektor: pozíció vagy irány (X, Y, Z)."
+        },
+        "transform": {
+          "label": "Transzformáció",
+          "help": "A transzformáció."
         }
       }
     },
     "ent~position": {
       "in": {
         "in": {
+          "label": "Entitás",
           "help": "Az entitás. Vezeték kell bele."
         }
       }
@@ -9336,7 +11076,13 @@
     "ent~rotation": {
       "in": {
         "in": {
+          "label": "Entitás",
           "help": "Az entitás. Vezeték kell bele."
+        }
+      },
+      "out": {
+        "out": {
+          "help": "Forgatás: szögek fokban (pitch, yaw, roll)."
         }
       }
     },
@@ -9352,7 +11098,11 @@
     },
     "ent~direction": {
       "in": {
+        "a": {
+          "label": "Honnan"
+        },
         "b": {
+          "label": "Cél",
           "help": "Cél: egy entitás (egy dolog a pályán). Nem kötelező."
         }
       },
@@ -9365,6 +11115,7 @@
     "vec~entity": {
       "in": {
         "in": {
+          "label": "Entitás",
           "help": "Az entitás. Vezeték kell bele."
         }
       }
@@ -9377,6 +11128,9 @@
         "player": {
           "label": "Játékos",
           "help": "A játékos. Vezeték kell bele."
+        },
+        "at": {
+          "help": "A pozíció. Vezeték kell bele."
         }
       },
       "out": {
@@ -9472,6 +11226,11 @@
       }
     },
     "array~players": {
+      "out": {
+        "out": {
+          "label": "Játékosok"
+        }
+      },
       "params": {
         "which": {
           "label": "Ki",
@@ -9521,6 +11280,11 @@
         "then": {
           "help": "Továbblép, ha végzett."
         }
+      },
+      "params": {
+        "at": {
+          "help": "Szám 0 és 10 000 között. Az azonos nevű pinbe kötött vezeték felülírja."
+        }
       }
     },
     "array~remove": {
@@ -9548,6 +11312,11 @@
         "then": {
           "help": "Továbblép, ha végzett."
         }
+      },
+      "params": {
+        "at": {
+          "help": "Szám 0 és 10 000 között. Az azonos nevű pinbe kötött vezeték felülírja."
+        }
       }
     },
     "array~set": {
@@ -9562,6 +11331,11 @@
       "out": {
         "then": {
           "help": "Továbblép, ha végzett."
+        }
+      },
+      "params": {
+        "at": {
+          "help": "Szám 0 és 10 000 között. Az azonos nevű pinbe kötött vezeték felülírja."
         }
       }
     },
@@ -9606,6 +11380,13 @@
         }
       }
     },
+    "array~get": {
+      "params": {
+        "at": {
+          "help": "Szám 0 és 10 000 között. Az azonos nevű pinbe kötött vezeték felülírja."
+        }
+      }
+    },
     "array~contains": {
       "in": {
         "item": {
@@ -9625,6 +11406,9 @@
         "exec": {
           "help": "Lefuttatja ezt a csomópontot."
         },
+        "map": {
+          "label": "Pálya"
+        },
         "value": {
           "label": "Érték"
         }
@@ -9639,6 +11423,9 @@
       "in": {
         "exec": {
           "help": "Lefuttatja ezt a csomópontot."
+        },
+        "map": {
+          "label": "Pálya"
         }
       },
       "out": {
@@ -9651,6 +11438,9 @@
       "in": {
         "exec": {
           "help": "Lefuttatja ezt a csomópontot."
+        },
+        "map": {
+          "label": "Pálya"
         }
       },
       "out": {
@@ -9660,9 +11450,46 @@
       }
     },
     "map~find": {
+      "in": {
+        "map": {
+          "label": "Pálya"
+        }
+      },
       "out": {
         "out": {
           "label": "Érték"
+        },
+        "found": {
+          "label": "Találat",
+          "help": "Találat: igen vagy nem."
+        }
+      }
+    },
+    "map~contains": {
+      "in": {
+        "map": {
+          "label": "Pálya"
+        }
+      }
+    },
+    "map~length": {
+      "in": {
+        "map": {
+          "label": "Pálya"
+        }
+      }
+    },
+    "map~keys": {
+      "in": {
+        "map": {
+          "label": "Pálya"
+        }
+      }
+    },
+    "map~values": {
+      "in": {
+        "map": {
+          "label": "Pálya"
         }
       }
     },
@@ -9737,6 +11564,7 @@
         "weapon": {
           "label": "Fegyver",
           "choices": {
+            "knife": "Kés",
             "ak47": "AK-47",
             "m4a1": "M4A1",
             "awp": "AWP",
@@ -10183,6 +12011,7 @@
       },
       "params": {
         "key": {
+          "label": "Név",
           "help": "Egy név, ahogy a pálya vagy a játék ismeri (betűk, számjegyek, _ . -)."
         }
       }
@@ -10208,6 +12037,7 @@
       },
       "params": {
         "key": {
+          "label": "Név",
           "help": "Egy név, ahogy a pálya vagy a játék ismeri (betűk, számjegyek, _ . -)."
         },
         "text": {
@@ -10227,6 +12057,7 @@
       },
       "params": {
         "key": {
+          "label": "Név",
           "help": "Egy név, ahogy a pálya vagy a játék ismeri (betűk, számjegyek, _ . -)."
         }
       }
@@ -10250,6 +12081,7 @@
       },
       "params": {
         "key": {
+          "label": "Név",
           "help": "Egy név, ahogy a pálya vagy a játék ismeri (betűk, számjegyek, _ . -)."
         }
       }
@@ -10292,6 +12124,18 @@
           "help": "Az entitás. Vezeték kell bele."
         }
       },
+      "out": {
+        "pos": {
+          "label": "Pozíció",
+          "help": "A pozíció."
+        },
+        "angles": {
+          "label": "Szögek"
+        },
+        "found": {
+          "label": "Találat"
+        }
+      },
       "params": {
         "bone": {
           "help": "A mód saját részei közül választva."
@@ -10303,6 +12147,18 @@
         "ent": {
           "label": "Entitás",
           "help": "Az entitás. Vezeték kell bele."
+        }
+      },
+      "out": {
+        "pos": {
+          "label": "Pozíció",
+          "help": "A pozíció."
+        },
+        "angles": {
+          "label": "Szögek"
+        },
+        "found": {
+          "label": "Találat"
         }
       },
       "params": {
@@ -10430,6 +12286,14 @@
         "exec": {
           "help": "Lefuttatja ezt a csomópontot."
         },
+        "pos": {
+          "label": "Pozíció",
+          "help": "A pozíció."
+        },
+        "angles": {
+          "label": "Forgatás",
+          "help": "Forgatás: szögek fokban (pitch, yaw, roll). Nem kötelező."
+        },
         "at_ent": {
           "label": "Entitásnál",
           "help": "Entitásnál: egy entitás (egy dolog a pályán). Nem kötelező."
@@ -10554,10 +12418,12 @@
           "help": "Világot talált: igen vagy nem."
         },
         "weapon": {
-          "label": "Fegyver"
+          "label": "Fegyver",
+          "help": "Fegyver: szöveg."
         },
         "hitgroup": {
-          "label": "Találat helye"
+          "label": "Találat helye",
+          "help": "Találat helye: szöveg."
         }
       }
     },
@@ -10565,6 +12431,10 @@
       "in": {
         "exec": {
           "help": "Lefuttatja ezt a csomópontot."
+        },
+        "pos": {
+          "label": "Pozíció",
+          "help": "A pozíció."
         },
         "at_ent": {
           "label": "Entitásnál",
@@ -10582,6 +12452,10 @@
         },
         "radius": {
           "label": "Sugár"
+        },
+        "strength": {
+          "label": "Erősség",
+          "help": "Szám 1 és 10 között."
         },
         "secs": {
           "help": "Szám 0 és 3600 között."
@@ -10649,7 +12523,8 @@
       },
       "params": {
         "amount": {
-          "label": "Mennyiség"
+          "label": "Mennyiség",
+          "help": "Szám 0 és 10 000 között. Az azonos nevű pinbe kötött vezeték felülírja."
         },
         "kind": {
           "label": "Fajta"
@@ -10671,7 +12546,8 @@
       },
       "out": {
         "value": {
-          "label": "Érték"
+          "label": "Érték",
+          "help": "Érték: egy szám."
         },
         "color": {
           "label": "Szín"
@@ -10703,6 +12579,18 @@
       "params": {
         "value": {
           "label": "Érték"
+        },
+        "r": {
+          "label": "Piros",
+          "help": "Szám 0 és 255 között."
+        },
+        "g": {
+          "label": "Zöld",
+          "help": "Szám 0 és 255 között."
+        },
+        "b": {
+          "label": "Kék",
+          "help": "Szám 0 és 255 között."
         }
       }
     },
@@ -10725,6 +12613,18 @@
         "text": {
           "label": "Szöveg",
           "help": "Szöveg: betűk, számjegyek, szóközök és egyszerű írásjelek."
+        },
+        "r": {
+          "label": "Piros",
+          "help": "Szám 0 és 255 között."
+        },
+        "g": {
+          "label": "Zöld",
+          "help": "Szám 0 és 255 között."
+        },
+        "b": {
+          "label": "Kék",
+          "help": "Szám 0 és 255 között."
         },
         "seconds": {
           "label": "Másodperc"
@@ -10770,8 +12670,17 @@
         }
       },
       "out": {
+        "ground": {
+          "label": "A földön",
+          "help": "A földön: igen vagy nem."
+        },
+        "duck": {
+          "label": "Guggol",
+          "help": "Guggol: igen vagy nem."
+        },
         "speed": {
-          "label": "Sebesség"
+          "label": "Sebesség",
+          "help": "Sebesség: egy szám."
         }
       }
     },
@@ -10783,6 +12692,9 @@
         "dir": {
           "label": "Irány",
           "help": "Irány: pozíció vagy irány (X, Y, Z). Nem kötelező."
+        },
+        "strength": {
+          "label": "Erősség"
         }
       },
       "out": {
@@ -10791,6 +12703,9 @@
         }
       },
       "params": {
+        "strength": {
+          "label": "Erősség"
+        },
         "lift": {
           "help": "Szám 0 és 1000 között."
         }
@@ -10836,6 +12751,10 @@
         "kind": {
           "label": "Fajta",
           "help": "Fajta: szöveg."
+        },
+        "pos": {
+          "label": "Pozíció",
+          "help": "A pozíció."
         }
       },
       "params": {
@@ -10852,6 +12771,10 @@
         "kind": {
           "label": "Fajta",
           "help": "Fajta: szöveg."
+        },
+        "pos": {
+          "label": "Pozíció",
+          "help": "A pozíció."
         }
       },
       "params": {
@@ -11007,7 +12930,8 @@
     "game~map_type": {
       "out": {
         "type": {
-          "label": "Típus"
+          "label": "Típus",
+          "help": "Típus: szöveg."
         }
       }
     },
@@ -11087,7 +13011,11 @@
       },
       "params": {
         "zone": {
-          "label": "Zóna"
+          "label": "Zóna",
+          "choices": {
+            "escape": "Menekülési zóna",
+            "vip": "VIP biztonsági zóna"
+          }
         }
       }
     },
@@ -11103,7 +13031,11 @@
       },
       "params": {
         "zone": {
-          "label": "Zóna"
+          "label": "Zóna",
+          "choices": {
+            "escape": "Menekülési zóna",
+            "vip": "VIP biztonsági zóna"
+          }
         }
       }
     },
@@ -11119,7 +13051,11 @@
       },
       "params": {
         "zone": {
-          "label": "Zóna"
+          "label": "Zóna",
+          "choices": {
+            "escape": "Menekülési zóna",
+            "vip": "VIP biztonsági zóna"
+          }
         }
       }
     },
@@ -11388,6 +13324,12 @@
       "in": {
         "exec": {
           "help": "Lefuttatja ezt a csomópontot."
+        },
+        "a": {
+          "label": "Honnan"
+        },
+        "b": {
+          "label": "Cél"
         }
       },
       "out": {
@@ -11398,6 +13340,7 @@
       "params": {
         "colour": {
           "label": "Szín",
+          "help": "Válassz: Piros, Zöld, Kék, Fehér, Arany.",
           "choices": {
             "red": "Piros",
             "green": "Zöld",
@@ -11407,7 +13350,14 @@
           }
         },
         "secs": {
-          "label": "Másodperc"
+          "label": "Másodperc",
+          "help": "Szám 0,1 és 25 között."
+        },
+        "width": {
+          "label": "Szélesség"
+        },
+        "noise": {
+          "help": "Szám 0 és 100 között."
         }
       }
     },
@@ -11431,9 +13381,17 @@
           "label": "Művelet"
         },
         "sprite": {
+          "label": "Sprite",
           "help": "A mód saját részei közül választva."
         },
+        "secs": {
+          "help": "Szám 0 és 600 között."
+        },
+        "height": {
+          "label": "Magasság fölötte"
+        },
         "who": {
+          "label": "Ki látja",
           "choices": {
             "all": "Mindenki",
             "t": "Terroristák",
@@ -11450,6 +13408,10 @@
         "at": {
           "label": "Hol",
           "help": "Hol: egy entitás (egy dolog a pályán). Nem kötelező."
+        },
+        "pos": {
+          "label": "Pozíció",
+          "help": "A pozíció. Nem kötelező."
         }
       },
       "out": {
@@ -11459,7 +13421,15 @@
       },
       "params": {
         "sprite": {
+          "label": "Sprite",
           "help": "A mód saját részei közül választva."
+        },
+        "scale": {
+          "label": "Méret",
+          "help": "Szám 0,1 és 25 között."
+        },
+        "bright": {
+          "help": "Szám 0 és 255 között."
         }
       }
     },
@@ -11468,8 +13438,12 @@
         "exec": {
           "help": "Lefuttatja ezt a csomópontot."
         },
+        "from": {
+          "help": "Honnan: pozíció vagy irány (X, Y, Z). Vezeték kell bele."
+        },
         "to": {
-          "label": "Cél"
+          "label": "Cél",
+          "help": "Cél: pozíció vagy irány (X, Y, Z). Vezeték kell bele."
         }
       },
       "out": {
@@ -11486,6 +13460,10 @@
         "at": {
           "label": "Hol",
           "help": "Hol: egy entitás (egy dolog a pályán). Nem kötelező."
+        },
+        "pos": {
+          "label": "Pozíció",
+          "help": "A pozíció. Nem kötelező."
         }
       },
       "out": {
@@ -11498,6 +13476,7 @@
           "label": "Művelet"
         },
         "who": {
+          "label": "Ki látja",
           "choices": {
             "all": "Mindenki",
             "t": "Terroristák",
@@ -11550,6 +13529,20 @@
         "then": {
           "help": "Továbblép, ha végzett."
         }
+      },
+      "params": {
+        "r": {
+          "label": "Piros",
+          "help": "Szám 0 és 255 között."
+        },
+        "g": {
+          "label": "Zöld",
+          "help": "Szám 0 és 255 között."
+        },
+        "b": {
+          "label": "Kék",
+          "help": "Szám 0 és 255 között."
+        }
       }
     },
     "fx~dlight": {
@@ -11575,6 +13568,18 @@
         }
       },
       "params": {
+        "r": {
+          "label": "Piros",
+          "help": "Szám 0 és 255 között."
+        },
+        "g": {
+          "label": "Zöld",
+          "help": "Szám 0 és 255 között."
+        },
+        "b": {
+          "label": "Kék",
+          "help": "Szám 0 és 255 között."
+        },
         "radius": {
           "label": "Sugár"
         }
@@ -11590,6 +13595,13 @@
         "then": {
           "help": "Továbblép, ha végzett."
         }
+      },
+      "params": {
+        "decal": {
+          "choices": {
+            "blood": "Vér"
+          }
+        }
       }
     },
     "fx~gibs": {
@@ -11598,6 +13610,7 @@
           "help": "Lefuttatja ezt a csomópontot."
         },
         "at": {
+          "label": "Entitásnál",
           "help": "Entitásnál: egy entitás (egy dolog a pályán). Nem kötelező."
         },
         "pos": {
@@ -11642,6 +13655,7 @@
           "help": "Lefuttatja ezt a csomópontot."
         },
         "at": {
+          "label": "Entitásnál",
           "help": "Entitásnál: egy entitás (egy dolog a pályán). Nem kötelező."
         },
         "pos": {
@@ -11654,6 +13668,9 @@
         },
         "life": {
           "help": "Másodperc: egy szám. Hagyd üresen a beállítás használatához."
+        },
+        "width": {
+          "label": "Szélesség"
         }
       },
       "out": {
@@ -11662,8 +13679,23 @@
         }
       },
       "params": {
+        "r": {
+          "label": "Piros",
+          "help": "Szám 0 és 255 között."
+        },
+        "g": {
+          "label": "Zöld",
+          "help": "Szám 0 és 255 között."
+        },
+        "b": {
+          "label": "Kék",
+          "help": "Szám 0 és 255 között."
+        },
         "radius": {
           "label": "Sugár"
+        },
+        "width": {
+          "label": "Szélesség"
         }
       }
     },
@@ -11677,7 +13709,8 @@
           "help": "A játékos. Nem kötelező."
         },
         "sound": {
-          "label": "Hang"
+          "label": "Hang",
+          "help": "A hang. Hagyd üresen a beállítás használatához."
         }
       },
       "out": {
@@ -11705,6 +13738,7 @@
           "help": "Lefuttatja ezt a csomópontot."
         },
         "at": {
+          "label": "Entitásnál",
           "help": "Entitásnál: egy entitás (egy dolog a pályán). Nem kötelező."
         },
         "pos": {
@@ -11712,7 +13746,8 @@
           "help": "Pozíción: pozíció vagy irány (X, Y, Z). Nem kötelező."
         },
         "sound": {
-          "label": "Hang"
+          "label": "Hang",
+          "help": "A hang. Hagyd üresen a beállítás használatához."
         }
       },
       "out": {
@@ -11724,6 +13759,11 @@
         "sound": {
           "label": "Hang",
           "help": "A mód saját részei közül választva. Az azonos nevű pinbe kötött vezeték felülírja."
+        },
+        "falloff": {
+          "choices": {
+            "normal": "Normális"
+          }
         }
       }
     },
@@ -11733,7 +13773,8 @@
           "help": "Lefuttatja ezt a csomópontot."
         },
         "sound": {
-          "label": "Hang"
+          "label": "Hang",
+          "help": "A hang. Hagyd üresen a beállítás használatához."
         }
       },
       "out": {
@@ -11745,6 +13786,11 @@
         "sound": {
           "label": "Hang",
           "help": "A mód saját részei közül választva. Az azonos nevű pinbe kötött vezeték felülírja."
+        },
+        "falloff": {
+          "choices": {
+            "normal": "Normális"
+          }
         }
       }
     },
@@ -11758,7 +13804,8 @@
           "help": "Pozíción: pozíció vagy irány (X, Y, Z). Nem kötelező."
         },
         "sound": {
-          "label": "Hang"
+          "label": "Hang",
+          "help": "A hang. Hagyd üresen a beállítás használatához."
         }
       },
       "out": {
@@ -11770,6 +13817,11 @@
         "sound": {
           "label": "Hang",
           "help": "A mód saját részei közül választva. Az azonos nevű pinbe kötött vezeték felülírja."
+        },
+        "falloff": {
+          "choices": {
+            "normal": "Normális"
+          }
         }
       }
     },
@@ -11779,7 +13831,8 @@
           "help": "Lefuttatja ezt a csomópontot."
         },
         "ent": {
-          "label": "Entitás"
+          "label": "Entitás",
+          "help": "Az entitás. Nem kötelező."
         },
         "player": {
           "label": "Játékos",
@@ -11889,6 +13942,14 @@
         "retry_tries": {
           "label": "Próbálkozások (0: amíg szabad nem lesz)",
           "help": "Szám 0 és 1000 között."
+        },
+        "collision": {
+          "label": "Ütközés",
+          "choices": {
+            "none": "Nincs (át lehet sétálni)",
+            "box": "Doboz, csak játékosoknak",
+            "box_bullets": "Doboz, játékosoknak és golyóknak"
+          }
         }
       }
     },
@@ -12026,6 +14087,11 @@
           "help": "Sugár: egy szám. Hagyd üresen a beállítás használatához."
         }
       },
+      "out": {
+        "out": {
+          "label": "Játékosok"
+        }
+      },
       "params": {
         "radius": {
           "label": "Sugár"
@@ -12043,6 +14109,12 @@
       }
     },
     "spatial~nearest_player": {
+      "out": {
+        "out": {
+          "label": "Játékos",
+          "help": "A játékos."
+        }
+      },
       "params": {
         "alive": {
           "help": "Be vagy ki."
@@ -12061,6 +14133,12 @@
         "radius": {
           "label": "Sugár",
           "help": "Sugár: egy szám. Hagyd üresen a beállítás használatához."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Entitások",
+          "help": "Entitások: entitások listája (dolgok a pályán)."
         }
       },
       "params": {
@@ -12102,6 +14180,13 @@
       "params": {
         "monsters": {
           "help": "Be vagy ki."
+        }
+      }
+    },
+    "random~chance": {
+      "params": {
+        "pct": {
+          "help": "Szám 0 és 100 között. Az azonos nevű pinbe kötött vezeték felülírja."
         }
       }
     },
@@ -12361,6 +14446,22 @@
         }
       }
     },
+    "array~slice": {
+      "in": {
+        "count": {
+          "label": "Darab"
+        }
+      },
+      "params": {
+        "start": {
+          "help": "Szám 0 és 10 000 között. Az azonos nevű pinbe kötött vezeték felülírja."
+        },
+        "count": {
+          "label": "Darab",
+          "help": "Szám 0 és 10 000 között. Az azonos nevű pinbe kötött vezeték felülírja."
+        }
+      }
+    },
     "vec~dot": {
       "in": {
         "a": {
@@ -12569,6 +14670,14 @@
       "in": {
         "exec": {
           "help": "Lefuttatja ezt a csomópontot."
+        },
+        "a": {
+          "label": "Honnan",
+          "help": "Honnan: pozíció vagy irány (X, Y, Z). Vezeték kell bele."
+        },
+        "b": {
+          "label": "Cél",
+          "help": "Cél: pozíció vagy irány (X, Y, Z). Vezeték kell bele."
         }
       },
       "out": {
@@ -12627,6 +14736,10 @@
       "in": {
         "exec": {
           "help": "Lefuttatja ezt a csomópontot."
+        },
+        "pos": {
+          "label": "Pozíció",
+          "help": "A pozíció. Vezeték kell bele."
         }
       },
       "out": {
@@ -12708,6 +14821,14 @@
         }
       }
     },
+    "spatial~free_spot": {
+      "out": {
+        "found": {
+          "label": "Találat",
+          "help": "Találat: igen vagy nem."
+        }
+      }
+    },
     "player~language": {
       "in": {
         "player": {
@@ -12722,12 +14843,21 @@
           "help": "Lefuttatja ezt a csomópontot."
         },
         "in": {
+          "label": "Entitás",
           "help": "Az entitás. Vezeték kell bele."
         }
       },
       "out": {
         "ok": {
-          "label": "Siker"
+          "label": "Siker",
+          "help": "Akkor fut, ha az."
+        },
+        "fail": {
+          "label": "Sikertelen",
+          "help": "Akkor fut, ha nem az."
+        },
+        "out": {
+          "label": "NPC"
         }
       }
     },
@@ -12737,12 +14867,18 @@
           "help": "Lefuttatja ezt a csomópontot."
         },
         "in": {
+          "label": "Entitás",
           "help": "Az entitás. Vezeték kell bele."
         }
       },
       "out": {
         "ok": {
-          "label": "Siker"
+          "label": "Siker",
+          "help": "Akkor fut, ha az."
+        },
+        "fail": {
+          "label": "Sikertelen",
+          "help": "Akkor fut, ha nem az."
         }
       }
     },
@@ -12752,12 +14888,18 @@
           "help": "Lefuttatja ezt a csomópontot."
         },
         "in": {
+          "label": "Entitás",
           "help": "Az entitás. Vezeték kell bele."
         }
       },
       "out": {
         "ok": {
-          "label": "Siker"
+          "label": "Siker",
+          "help": "Akkor fut, ha az."
+        },
+        "fail": {
+          "label": "Sikertelen",
+          "help": "Akkor fut, ha nem az."
         }
       }
     },
@@ -12767,12 +14909,18 @@
           "help": "Lefuttatja ezt a csomópontot."
         },
         "in": {
+          "label": "Entitás",
           "help": "Az entitás. Vezeték kell bele."
         }
       },
       "out": {
         "ok": {
-          "label": "Siker"
+          "label": "Siker",
+          "help": "Akkor fut, ha az."
+        },
+        "fail": {
+          "label": "Sikertelen",
+          "help": "Akkor fut, ha nem az."
         }
       }
     },
@@ -12782,12 +14930,21 @@
           "help": "Lefuttatja ezt a csomópontot."
         },
         "in": {
+          "label": "Entitás",
           "help": "Az entitás. Vezeték kell bele."
         }
       },
       "out": {
         "ok": {
-          "label": "Siker"
+          "label": "Siker",
+          "help": "Akkor fut, ha az."
+        },
+        "fail": {
+          "label": "Sikertelen",
+          "help": "Akkor fut, ha nem az."
+        },
+        "out": {
+          "label": "Komponens"
         }
       }
     },
@@ -12797,7 +14954,11 @@
           "help": "Lefuttatja ezt a csomópontot."
         },
         "in": {
+          "label": "Entitás",
           "help": "Az entitás. Vezeték kell bele."
+        },
+        "transform": {
+          "label": "Transzformáció"
         }
       },
       "out": {
@@ -12810,6 +14971,49 @@
       "params": {
         "value": {
           "help": "A mód saját részei közül választva."
+        }
+      }
+    },
+    "color~make": {
+      "in": {
+        "r": {
+          "label": "Piros"
+        },
+        "g": {
+          "label": "Zöld"
+        },
+        "b": {
+          "label": "Kék"
+        }
+      },
+      "params": {
+        "r": {
+          "label": "Piros",
+          "help": "Szám 0 és 255 között. Az azonos nevű pinbe kötött vezeték felülírja."
+        },
+        "g": {
+          "label": "Zöld",
+          "help": "Szám 0 és 255 között. Az azonos nevű pinbe kötött vezeték felülírja."
+        },
+        "b": {
+          "label": "Kék",
+          "help": "Szám 0 és 255 között. Az azonos nevű pinbe kötött vezeték felülírja."
+        },
+        "a": {
+          "help": "Szám 0 és 255 között. Az azonos nevű pinbe kötött vezeték felülírja."
+        }
+      }
+    },
+    "color~break": {
+      "out": {
+        "r": {
+          "label": "Piros"
+        },
+        "g": {
+          "label": "Zöld"
+        },
+        "b": {
+          "label": "Kék"
         }
       }
     },
@@ -12827,6 +15031,11 @@
       }
     },
     "asset~model": {
+      "out": {
+        "out": {
+          "label": "Modell"
+        }
+      },
       "params": {
         "file": {
           "help": "A mód saját részei közül választva."
@@ -12852,6 +15061,15 @@
         "out": {
           "label": "Név",
           "help": "Név: szöveg."
+        }
+      }
+    },
+    "asset~decal": {
+      "params": {
+        "decal": {
+          "choices": {
+            "blood": "Vér"
+          }
         }
       }
     }
