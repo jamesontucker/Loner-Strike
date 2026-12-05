@@ -137,7 +137,7 @@
   "removingName": "Silinir: {{name}}…",
   "byAuthor": "müəllif: {{author}}",
   "notLearnedSuffix": " · Botlar bu xəritəni hələ öyrənməyib. İlk dəfə oynananda öyrənəcəklər (bir neçə dəqiqə).",
-  "remixUpdated": "Remiks, orijinal: {{original}}. Orijinal yenilənib.",
+  "remixUpdated": "{{original}} xəritəsinin remiksi. Orijinal yenilənib.",
   "yourMapStays": "Sizin xəritəniz olduğu kimi qalır.",
   "playName": "{{name}} oyna"
 }

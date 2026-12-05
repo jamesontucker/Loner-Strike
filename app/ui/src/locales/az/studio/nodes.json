@@ -24,13 +24,13 @@
     "volume": "Trigger zonası",
     "objmarker": "Hədəf markeri",
     "component": "Komponent",
-    "soundloop": "Səs dövrəsi",
+    "soundloop": "Təkrarlanan səs",
     "var": "Dəyişən"
   },
   "nodes": {
     "event~round_started": {
       "title": "Raund başladı",
-      "help": "Raund başlayanda işə düşür: dondurma vaxtı bitib və hamı hərəkət edə bilir.",
+      "help": "Raund başlayanda işə düşür: donma vaxtı bitib və hamı hərəkət edə bilir.",
       "more": "Raundu hazırlamaq üçün adi yer: silah verin, xalları sıfırlayın, mesaj göstərin. Raundda bir dəfə bütün server üçün işə düşür, hər oyunçu üçün ayrıca yox (bunun üçün «Hər oyunçu üçün» düyününü işlədin).",
       "out": {
         "then": {
@@ -58,8 +58,8 @@
     },
     "event~player_killed": {
       "title": "Oyunçu öldü",
-      "help": "Oyunçu öləndə işə düşür. Onu dünya öldürəndə (yıxılma, bomba) «Hücum edən» heç kim olur.",
-      "more": "Hər ölüm üçün bir dəfə işə düşür. Bunu dünya edəndə (yıxılma, bomba, trigger_hurt) «Hücum edən» heç kim olur; hücum edənə nəsə verməzdən əvvəl «Etibarlıdırmı?» ilə yoxlayın.",
+      "help": "Oyunçu öləndə işə düşür. Onu dünya öldürəndə (hündürdən düşmə, bomba) «Hücum edən» heç kim olur.",
+      "more": "Hər ölüm üçün bir dəfə işə düşür. Bunu dünya edəndə (hündürdən düşmə, bomba, trigger_hurt) «Hücum edən» heç kim olur; hücum edənə nəsə verməzdən əvvəl «Etibarlıdırmı?» ilə yoxlayın.",
       "example": "«Oyunçu öldü» düyünü verdiyi hər şeyi server konsoluna yazır.",
       "out": {
         "then": {
@@ -104,10 +104,10 @@
       }
     },
     "event~player_spawned": {
-      "title": "Oyunçu respawn oldu",
-      "help": "Oyunçu dirilib oyuna girəndə işə düşür (hər raund və ya respawn-da).",
-      "more": "Oyunçu hər dəfə oyuna girəndə işə düşür: hər raundda və «Respawn et» düyünündən sonra. Silah dəsti və hər oyunçunun hazırlığı üçün yer.",
-      "example": "«Oyunçu respawn oldu» düyünü verdiyi hər şeyi server konsoluna yazır.",
+      "title": "Oyunçu spawn oldu",
+      "help": "Oyunçu spawn olanda işə düşür (hər raund və ya respawn-dan sonra).",
+      "more": "Oyunçu hər dəfə spawn olanda işə düşür: hər raundda və «Respawn et» düyünündən sonra. Silah dəsti və hər oyunçunun hazırlığı üçün yer.",
+      "example": "«Oyunçu spawn oldu» düyünü verdiyi hər şeyi server konsoluna yazır.",
       "out": {
         "then": {
           "help": "Bitəndə davam edir."
@@ -514,7 +514,7 @@
     },
     "creature~on_killed": {
       "title": "Məxluq öldü",
-      "help": "Məxluq öldü. Məxluqlu Loner-Strike bot beyni lazımdır.",
+      "help": "Məxluq öldü. Məxluq dəstəkli Loner-Strike bot beyni lazımdır.",
       "example": "«Məxluq öldü» düyünü verdiyi hər şeyi server konsoluna yazır.",
       "out": {
         "then": {
@@ -629,12 +629,12 @@
         },
         "op": {
           "label": "Müqayisə",
-          "help": "Birini seçin: > çoxdur, ≥ ən azı, < azdır, ≤ ən çoxu, = bərabərdir, ≠ bərabər deyil.",
+          "help": "Birini seçin: > böyükdür, ≥ ən azı, < kiçikdir, ≤ ən çox, = bərabərdir, ≠ bərabər deyil.",
           "choices": {
-            "gt": "> çoxdur",
+            "gt": "> böyükdür",
             "ge": "≥ ən azı",
-            "lt": "< azdır",
-            "le": "≤ ən çoxu",
+            "lt": "< kiçikdir",
+            "le": "≤ ən çox",
             "eq": "= bərabərdir",
             "ne": "≠ bərabər deyil"
           }
@@ -648,7 +648,7 @@
         "0": "Böyükdür (A > B)",
         "1": "Ən azı (A ≥ B)",
         "2": "Kiçikdir (A < B)",
-        "3": "Ən çoxu (A ≤ B)",
+        "3": "Ən çox (A ≤ B)",
         "4": "Bərabərdir (A = B)",
         "5": "Bərabər deyil (A ≠ B)"
       }
@@ -736,7 +736,7 @@
         },
         "op": {
           "label": "Əməl",
-          "help": "Birini seçin: A + B, A - B, A × B, A ÷ B, kiçiyi, böyüyü, A ÷ B qalığı, A üstü B.",
+          "help": "Birini seçin: A + B, A - B, A × B, A ÷ B, kiçiyi, böyüyü, A ÷ B qalığı, A-nın B dərəcəsi.",
           "choices": {
             "add": "A + B",
             "sub": "A - B",
@@ -745,7 +745,7 @@
             "min": "kiçiyi",
             "max": "böyüyü",
             "mod": "A ÷ B qalığı",
-            "pow": "A üstü B"
+            "pow": "A-nın B dərəcəsi"
           }
         },
         "b": {
@@ -1132,7 +1132,7 @@
     "player~give_weapon": {
       "title": "Silah ver",
       "help": "Sağ oyunçuya silah və ehtiyat patron verir. Ölü oyunçuya və ya o silahı artıq olana heç nə etmir (debugger bunu qeyd edir). Silahın adı kabellə verilə bilər (məsələn, məlumat cədvəlindən): ak47, deagle, knife...",
-      "more": "Silahı ehtiyat patronla verir. O slotda artıq silahı olan oyunçu da onu alır; təmiz dəst üçün əvvəlcə «Silahları al» düyününü işlədin.",
+      "more": "Silahı ehtiyat patronla verir. O slotda artıq silahı olan oyunçu da onu alır; təmiz dəst üçün əvvəlcə «Silahları əlindən al» düyününü işlədin.",
       "example": "Oyunçu spawn olanda «Silah ver» işə düşür.",
       "in": {
         "exec": {
@@ -1195,10 +1195,10 @@
       }
     },
     "player~strip": {
-      "title": "Silahları al",
+      "title": "Silahları əlindən al",
       "help": "Oyunçunun silahlarını əlindən alır (istəsəniz bıçaq qalır).",
       "more": "Bütün silahları alır; «Bıçaq qalsın» açıqdırsa, bıçaq qalır.",
-      "example": "Oyunçu spawn olanda «Silahları al» işə düşür.",
+      "example": "Oyunçu spawn olanda «Silahları əlindən al» işə düşür.",
       "in": {
         "exec": {
           "help": "Bu düyünü işə salır."
@@ -1411,7 +1411,7 @@
     "msg~hud": {
       "title": "HUD mətni göstər",
       "help": "Mətni HUD yerində göstərir, bir oyunçuya və ya hamıya («Oyunçu» yoxdursa). Qoşulan «Dəyər» mətndən sonra gəlir.",
-      "more": "Oyunçunun ekranında bir neçə saniyəlik mətn sətri göstərir (oyunçu qoşulmayıbsa, hamının ekranında). Dörd yerin hər biri bir sətir tutur, ona görə eyni yerdə yeni mesaj köhnəsini əvəz edir.",
+      "more": "Oyunçunun ekranında bir neçə saniyəliyə mətn sətri göstərir (oyunçu qoşulmayıbsa, hamının ekranında). Dörd yerin hər biri bir sətir tutur, ona görə eyni yerdə yeni mesaj köhnəsini əvəz edir.",
       "example": "Raund başlayanda «HUD mətni göstər» işə düşür.",
       "in": {
         "exec": {
@@ -1496,7 +1496,7 @@
     },
     "comp~create": {
       "title": "Komponent yarat",
-      "help": "Entity-nin yanında («Entity-də» pininə qoşulan və ya bu adda olan) radius=160 capture_secs=8 kimi açarlarla komponent yaradır. Yer doludursa (Unreal-da Spawn Collision Handling): Həmişə yarat, toqquşmaya baxma (Unreal-da Always Spawn: ilişib qala bilər); Yaxında yer axtar, amma həmişə yarat (Adjust If Possible But Always Spawn); Yaxında yer axtar, yenə doludursa yaratma (Adjust If Possible But Don't Spawn If Colliding); Yer doludursa yaratma (Do Not Spawn); və ya Hər N saniyədən bir, ən çox M dəfə yenidən cəhd et (0: yer boşalana qədər). Yaxında — maks məsafə daxilində deməkdir; «Yeri dəyişdi» onun yerinin dəyişdiyini bildirir. Çıxışlar: «Sonra» dərhal davam edir; «Yarandı» o yarananda, «Alınmadı» cəhdlər dayananda işə düşür (təkrar cəhdlə bunlar gec gələ bilər); «Entity», «Uğurlu», «Yeri dəyişdi» və «Uğursuzluq səbəbi» (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) ehtiyat variant, məsələn başqa yer sınamağa imkan verir. Harada: «Entity-də» (onun yeri, «Lokal sürüşmə» ilə öz irəli, sağ və yuxarı istiqamətində sürüşdürülür; «Entity-nin baxdığı tərəfə çevril» açıqdırsa, entity ilə eyni tərəfə baxır, «Fırlanma sürüşməsi» qədər döndərilir) və ya «Mövqedə». «Fırlanma (pitch, yaw, roll)» baxış istiqamətini birbaşa təyin edir («Sürət vektoru» və «Miqyas» yoxdur: komponent zonadır).",
+      "help": "Entity-nin yanında («Entity-də» pininə qoşulan və ya bu adda olan) radius=160 capture_secs=8 kimi açarlarla komponent yaradır. Yer doludursa (Unreal-da Spawn Collision Handling): Həmişə yarat, toqquşmaya baxma (Unreal-da Always Spawn: ilişib qala bilər); Yaxında yer axtar, amma həmişə yarat (Adjust If Possible But Always Spawn); Yaxında yer axtar, yenə doludursa yaratma (Adjust If Possible But Don't Spawn If Colliding); Yer doludursa yaratma (Do Not Spawn); və ya Hər N saniyədən bir, ən çox M dəfə yenidən cəhd et (0: yer boşalana qədər). «Yaxında» — «Yaxın yer üçün maks məsafə» daxilində deməkdir; «Yeri dəyişdi» onun yerinin dəyişdiyini bildirir. Çıxışlar: «Sonra» dərhal davam edir; «Yarandı» o yarananda, «Alınmadı» cəhdlər dayananda işə düşür (təkrar cəhdlə bunlar gec gələ bilər); «Entity», «Uğurlu», «Yeri dəyişdi» və «Uğursuzluq səbəbi» (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) ilə ehtiyat variant sınaya bilərsiniz, məsələn, başqa yer. Harada: «Entity-də» (onun yeri, «Lokal sürüşmə» ilə öz irəli, sağ və yuxarı istiqamətində sürüşdürülür; «Entity-nin baxdığı tərəfə çevril» açıqdırsa, entity ilə eyni tərəfə baxır, «Fırlanma sürüşməsi» qədər döndərilir) və ya «Mövqedə». «Fırlanma (pitch, yaw, roll)» baxış istiqamətini birbaşa təyin edir («Sürət vektoru» və «Miqyas» yoxdur: komponent zonadır).",
       "risk": "Hər komponent bir entity-dir; işiniz bitənləri silin.",
       "example": "Raund başlayanda «Komponent yarat» işə düşür və nəticəsi yazılır.",
       "in": {
@@ -1845,7 +1845,7 @@
     },
     "comp~barricade_repair": {
       "title": "Barrikadanı təmir et",
-      "help": "Barrikadanı tam təmir edir və ya qoşulan «Oyunçu» onun üstündə USE saxlamış kimi bir pillə.",
+      "help": "Barrikadanı tam təmir edir və ya qoşulan «Oyunçu» onun üstündə USE-u basılı saxlamış kimi bir pillə.",
       "example": "Raund başlayanda «Barrikadanı təmir et» işə düşür.",
       "in": {
         "exec": {
@@ -1943,7 +1943,7 @@
     },
     "comp~capture_lock": {
       "title": "Nöqtəni kilidlə",
-      "help": "Ələ keçirmə nöqtəsini bir neçə saniyəlik kilidləyir.",
+      "help": "Ələ keçirmə nöqtəsini bir neçə saniyəliyə kilidləyir.",
       "example": "Raund başlayanda «Nöqtəni kilidlə» işə düşür.",
       "in": {
         "exec": {
@@ -2004,7 +2004,7 @@
     },
     "creature~spawn": {
       "title": "Məxluq yarat",
-      "help": "Entity-nin yanında («Entity-də» pininə qoşulan və ya bu adda olan) bu növdən məxluq yaradır. Məxluqlu Loner-Strike bot beyni lazımdır (yoxdursa, debugger bunu deyir). Yer doludursa (Unreal-da Spawn Collision Handling): Həmişə yarat, toqquşmaya baxma (Unreal-da Always Spawn: ilişib qala bilər); Yaxında yer axtar, amma həmişə yarat (Adjust If Possible But Always Spawn); Yaxında yer axtar, yenə doludursa yaratma (Adjust If Possible But Don't Spawn If Colliding); Yer doludursa yaratma (Do Not Spawn); və ya Hər N saniyədən bir, ən çox M dəfə yenidən cəhd et (0: yer boşalana qədər). Yaxında — maks məsafə daxilində deməkdir; «Yeri dəyişdi» onun yerinin dəyişdiyini bildirir. Çıxışlar: «Sonra» dərhal davam edir; «Yarandı» o yarananda, «Alınmadı» cəhdlər dayananda işə düşür (təkrar cəhdlə bunlar gec gələ bilər); «Entity», «Uğurlu», «Yeri dəyişdi» və «Uğursuzluq səbəbi» (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) ehtiyat variant, məsələn başqa yer sınamağa imkan verir. Harada: «Entity-də» (onun yeri, «Lokal sürüşmə» ilə öz irəli, sağ və yuxarı istiqamətində sürüşdürülür; «Entity-nin baxdığı tərəfə çevril» açıqdırsa, entity ilə eyni tərəfə baxır, «Fırlanma sürüşməsi» qədər döndərilir) və ya «Mövqedə». «Fırlanma (pitch, yaw, roll)» baxış istiqamətini birbaşa təyin edir; «Sürət vektoru» onu hərəkətə gətirir (hərəkətsiz şey sonra düşür və sürüşür); «Miqyas» modellərin və spraytların ölçüsünü təyin edir.",
+      "help": "Entity-nin yanında («Entity-də» pininə qoşulan və ya bu adda olan) bu növdən məxluq yaradır. Məxluq dəstəkli Loner-Strike bot beyni lazımdır (yoxdursa, debugger bunu deyir). Yer doludursa (Unreal-da Spawn Collision Handling): Həmişə yarat, toqquşmaya baxma (Unreal-da Always Spawn: ilişib qala bilər); Yaxında yer axtar, amma həmişə yarat (Adjust If Possible But Always Spawn); Yaxında yer axtar, yenə doludursa yaratma (Adjust If Possible But Don't Spawn If Colliding); Yer doludursa yaratma (Do Not Spawn); və ya Hər N saniyədən bir, ən çox M dəfə yenidən cəhd et (0: yer boşalana qədər). «Yaxında» — «Yaxın yer üçün maks məsafə» daxilində deməkdir; «Yeri dəyişdi» onun yerinin dəyişdiyini bildirir. Çıxışlar: «Sonra» dərhal davam edir; «Yarandı» o yarananda, «Alınmadı» cəhdlər dayananda işə düşür (təkrar cəhdlə bunlar gec gələ bilər); «Entity», «Uğurlu», «Yeri dəyişdi» və «Uğursuzluq səbəbi» (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) ilə ehtiyat variant sınaya bilərsiniz, məsələn, başqa yer. Harada: «Entity-də» (onun yeri, «Lokal sürüşmə» ilə öz irəli, sağ və yuxarı istiqamətində sürüşdürülür; «Entity-nin baxdığı tərəfə çevril» açıqdırsa, entity ilə eyni tərəfə baxır, «Fırlanma sürüşməsi» qədər döndərilir) və ya «Mövqedə». «Fırlanma (pitch, yaw, roll)» baxış istiqamətini birbaşa təyin edir; «Sürət vektoru» onu hərəkətə gətirir (hərəkətsiz şey sonra düşür və sürüşür); «Miqyas» modellərin və spraytların ölçüsünü təyin edir.",
       "example": "Raund başlayanda «Məxluq yarat» işə düşür və nəticəsi yazılır.",
       "in": {
         "exec": {
@@ -2168,7 +2168,7 @@
         },
         "hitgroup": {
           "label": "Harasına dəydi",
-          "help": "Güllənin dəydiyi yer: head, chest, stomach, arm, leg; qalan hər şey üçün body (qumbaralar, yıxılmalar)."
+          "help": "Güllənin dəydiyi yer: head, chest, stomach, arm, leg; qalan hər şey üçün body (qumbaralar, hündürdən düşmələr)."
         },
         "weapon": {
           "label": "Silah",
@@ -2217,8 +2217,8 @@
     },
     "event~new_round": {
       "title": "Yeni raund",
-      "help": "Yeni raund hazırlananda (dondurma vaxtı başlayanda), «Raund başladı» düyünündən əvvəl işə düşür.",
-      "more": "Yeni raund hazırlanarkən, dondurma vaxtından əvvəl işə düşür. Oyunçular bu an respawn olur, ona görə hər oyunçu üçün işi «Oyunçu respawn oldu» düyünündə görmək yaxşıdır.",
+      "help": "Yeni raund hazırlananda (donma vaxtı başlayanda), «Raund başladı» düyünündən əvvəl işə düşür.",
+      "more": "Yeni raund hazırlanarkən, donma vaxtından əvvəl işə düşür. Oyunçular bu an spawn olur, ona görə hər oyunçu üçün işi «Oyunçu spawn oldu» düyünündə görmək yaxşıdır.",
       "out": {
         "then": {
           "help": "Bitəndə davam edir."
@@ -2308,7 +2308,7 @@
       "title": "Hər oyunçu üçün",
       "help": "«Hər dəfə» çıxışını uyğun gələn hər oyunçu üçün bir dəfə, sonra «Sonra» çıxışını işə salır. «Kim» və «Komanda» kabellə verilə bilər (dəyişən, «Seç»); «Yalnız bunlar» isə axtarmaq əvəzinə oyunçu siyahısını gəzir («Radiusdakı oyunçular»...). «Dövrü dayandır» tez dayandırır. Öz siyahınız üçün «Massivlər > Hər biri üçün» düyününü işlədin.",
       "more": "«Hər dəfə» çıxışını uyğun gələn hər oyunçu üçün bir dəfə, sonra «Sonra» çıxışını işə salır. «Hər dəfə» daxilində «Oyunçu» pini cari oyunçudur. Ona nəsə qoşulmayana qədər «Kim» ayardır («Kim» enum-unun dəyişəni, «Seç»); «Komanda» qoşulanda isə o qərar verir. Özünüz yaratdığınız siyahı üçün «Massivlər > Hər biri üçün» düyününü işlədin.",
-      "cost": "Ən çox 32 oyunçu, ona görə ucuzdur. Tez-tez işləyən «Təkrarla» içində isə toplanır.",
+      "cost": "Ən çox 32 oyunçu, ona görə ucuzdur. Amma tez-tez işləyən «Təkrarla» içində yük yığılır.",
       "example": "Raund başlayanda «Hər oyunçu üçün» işə düşür və nəticəsi yazılır.",
       "in": {
         "exec": {
@@ -2352,11 +2352,11 @@
       "params": {
         "which": {
           "label": "Kim",
-          "help": "Birini seçin: Oyundakı hamı, Bütün sağlar, Bütün ölülər, Terrorçular, Antiterrorçular, Sağ terrorçular, Sağ antiterrorçular, Botlar, İnsanlar (bot deyil).",
+          "help": "Birini seçin: Oyundakı hamı, Bütün sağ oyunçular, Bütün ölü oyunçular, Terrorçular, Antiterrorçular, Sağ terrorçular, Sağ antiterrorçular, Botlar, İnsanlar (bot deyil).",
           "choices": {
             "all": "Oyundakı hamı",
-            "alive": "Bütün sağlar",
-            "dead": "Bütün ölülər",
+            "alive": "Bütün sağ oyunçular",
+            "dead": "Bütün ölü oyunçular",
             "t": "Terrorçular",
             "ct": "Antiterrorçular",
             "alive_t": "Sağ terrorçular",
@@ -2460,11 +2460,11 @@
       "params": {
         "which": {
           "label": "Kim",
-          "help": "Birini seçin: Oyundakı hamı, Bütün sağlar, Bütün ölülər, Terrorçular, Antiterrorçular, Sağ terrorçular, Sağ antiterrorçular, Botlar, İnsanlar (bot deyil).",
+          "help": "Birini seçin: Oyundakı hamı, Bütün sağ oyunçular, Bütün ölü oyunçular, Terrorçular, Antiterrorçular, Sağ terrorçular, Sağ antiterrorçular, Botlar, İnsanlar (bot deyil).",
           "choices": {
             "all": "Oyundakı hamı",
-            "alive": "Bütün sağlar",
-            "dead": "Bütün ölülər",
+            "alive": "Bütün sağ oyunçular",
+            "dead": "Bütün ölü oyunçular",
             "t": "Terrorçular",
             "ct": "Antiterrorçular",
             "alive_t": "Sağ terrorçular",
@@ -3076,7 +3076,7 @@
     },
     "game~play_sound": {
       "title": "Səs oxut",
-      "help": "Oyunun səslərindən birini bir oyunçuya və ya hamıya oxudur. Yerini «2D səs oxut» tutub (səs səviyyəsi, ton, sönmə); bu düyün hələ də işləyir.",
+      "help": "Oyunun səslərindən birini bir oyunçuya və ya hamıya oxudur. Yerini «2D səs oxut» tutub (səs səviyyəsi, ton, məsafə ilə zəifləmə); bu düyün hələ də işləyir.",
       "example": "Raund başlayanda «Səs oxut» işə düşür.",
       "in": {
         "exec": {
@@ -3115,7 +3115,7 @@
       "title": "Ayarı təyin et",
       "help": "Oyunun ayarlarından birini indi dəyişir.",
       "more": "Ayar xəritənin sonuna qədər dəyişir. Rejimin həmişə istədiyi ayarları isə bu rejimin «Oyun ayarları» bölməsinə əlavə edin (hər xəritədə təyin olunur).",
-      "risk": "Bəzi ayarları oyunun öz game.cfg faylı rejimdən sonra yenidən təyin edir, ona görə onlar qalmır: terrorçulara bomba (mp_give_player_c4) bunlardan biridir. Bombanı bunun əvəzinə «Raund başladı» düyünündə «Silahı sil» (c4) ilə alın.",
+      "risk": "Bəzi ayarları oyunun öz game.cfg faylı rejimdən sonra yenidən təyin edir, ona görə onlar qalmır: terrorçulara bomba (mp_give_player_c4) bunlardan biridir. Bombanı bunun əvəzinə «Raund başladı» düyünündə «Silahı götür» (c4) ilə alın.",
       "example": "Raund başlayanda «Ayarı təyin et» işə düşür.",
       "in": {
         "exec": {
@@ -3134,7 +3134,7 @@
       "params": {
         "cvar": {
           "label": "Ayar",
-          "help": "Birini seçin: Hamı hamıya qarşı (1 açıq), Öz komandasına atəş (1 açıq), Qravitasiya (800 normal), Alış vaxtı (dəqiqə), Başlanğıc pul, Havada idarə (10 normal), Raund vaxtı (dəqiqə, növbəti raund), Dondurma vaxtı (saniyə, növbəti raund), Raundlar yalnız rejim deyəndə bitir (1 açıq), Komanda balansı (1 açıq), Digər komandadan maks oyunçu fərqi (0 istənilən), Terrorçulara bomba (1 açıq) və daha 2 ayar.",
+          "help": "Birini seçin: Hamı hamıya qarşı (1 açıq), Öz komandasına atəş (1 açıq), Qravitasiya (800 normal), Alış vaxtı (dəqiqə), Başlanğıc pul, Havada idarə (10 normal), Raund vaxtı (dəqiqə, növbəti raund), Donma vaxtı (saniyə, növbəti raund), Raundlar yalnız rejim deyəndə bitir (1 açıq), Komanda balansı (1 açıq), Digər komandadan maks oyunçu fərqi (0 istənilən), Terrorçulara bomba (1 açıq) və daha 2 ayar.",
           "choices": {
             "mp_freeforall": "Hamı hamıya qarşı (1 açıq)",
             "mp_friendlyfire": "Öz komandasına atəş (1 açıq)",
@@ -3143,7 +3143,7 @@
             "mp_startmoney": "Başlanğıc pul",
             "sv_airaccelerate": "Havada idarə (10 normal)",
             "mp_roundtime": "Raund vaxtı (dəqiqə, növbəti raund)",
-            "mp_freezetime": "Dondurma vaxtı (saniyə, növbəti raund)",
+            "mp_freezetime": "Donma vaxtı (saniyə, növbəti raund)",
             "mp_round_infinite": "Raundlar yalnız rejim deyəndə bitir (1 açıq)",
             "mp_autoteambalance": "Komanda balansı (1 açıq)",
             "mp_limitteams": "Digər komandadan maks oyunçu fərqi (0 istənilən)",
@@ -3181,7 +3181,7 @@
     },
     "up~mod": {
       "title": "Oyunçu əmsalını təyin et",
-      "help": "Oyunçunun bir göstəricisini o ölənə qədər vurur: maks can, sürət, yenidən doldurma və ya silah dəyişmə vaxtı (0,6 = 40% tez), zərər, dirilmə vaxtı, atəş tempi (1,25 = 25% tez). Perklər üstəlik vurulur.",
+      "help": "Oyunçunun bir göstəricisini o ölənə qədər əmsala vurur: maks can, sürət, yenidən doldurma və ya silah dəyişmə vaxtı (0,6 = 40% daha tez), zərər, dirilmə vaxtı, atəş tempi (1,25 = 25% daha tez). Perklərin əmsalı da üstünə vurulur.",
       "example": "Oyunçu spawn olanda «Oyunçu əmsalını təyin et» işə düşür.",
       "in": {
         "exec": {
@@ -3223,7 +3223,7 @@
     },
     "up~mod_get": {
       "title": "Oyunçu əmsalı",
-      "help": "Oyunçunun əmsalı indi nədir (rejimin əmsalı vurulsun perklərinki).",
+      "help": "Oyunçunun indiki əmsalı (rejimin əmsalı × perklərin əmsalı).",
       "example": "Oyunçu spawn olanda «Oyunçu əmsalı» oxunur və server konsoluna yazılır.",
       "in": {
         "player": {
@@ -3274,13 +3274,13 @@
       "params": {
         "perk": {
           "label": "Perk",
-          "help": "Birini seçin: Möhkəm (+50% can), Cəld əllər (doldurma, dəyişmə), Double tap (+25% zərər), Tez dirilmə, Yüngül ayaqlar (+10% sürət).",
+          "help": "Birini seçin: Möhkəm (+50% can), Cəld əllər (doldurma, dəyişmə), İkiqat atəş (+25% zərər), Sürətli dirilmə, Yüngül addımlar (+10% sürət).",
           "choices": {
             "tough": "Möhkəm (+50% can)",
             "hands": "Cəld əllər (doldurma, dəyişmə)",
-            "doubletap": "Double tap (+25% zərər)",
-            "revive": "Tez dirilmə",
-            "feet": "Yüngül ayaqlar (+10% sürət)"
+            "doubletap": "İkiqat atəş (+25% zərər)",
+            "revive": "Sürətli dirilmə",
+            "feet": "Yüngül addımlar (+10% sürət)"
           }
         }
       }
@@ -3310,13 +3310,13 @@
       "params": {
         "perk": {
           "label": "Perk",
-          "help": "Birini seçin: Möhkəm (+50% can), Cəld əllər (doldurma, dəyişmə), Double tap (+25% zərər), Tez dirilmə, Yüngül ayaqlar (+10% sürət).",
+          "help": "Birini seçin: Möhkəm (+50% can), Cəld əllər (doldurma, dəyişmə), İkiqat atəş (+25% zərər), Sürətli dirilmə, Yüngül addımlar (+10% sürət).",
           "choices": {
             "tough": "Möhkəm (+50% can)",
             "hands": "Cəld əllər (doldurma, dəyişmə)",
-            "doubletap": "Double tap (+25% zərər)",
-            "revive": "Tez dirilmə",
-            "feet": "Yüngül ayaqlar (+10% sürət)"
+            "doubletap": "İkiqat atəş (+25% zərər)",
+            "revive": "Sürətli dirilmə",
+            "feet": "Yüngül addımlar (+10% sürət)"
           }
         }
       }
@@ -3340,13 +3340,13 @@
       "params": {
         "perk": {
           "label": "Perk",
-          "help": "Birini seçin: Möhkəm (+50% can), Cəld əllər (doldurma, dəyişmə), Double tap (+25% zərər), Tez dirilmə, Yüngül ayaqlar (+10% sürət).",
+          "help": "Birini seçin: Möhkəm (+50% can), Cəld əllər (doldurma, dəyişmə), İkiqat atəş (+25% zərər), Sürətli dirilmə, Yüngül addımlar (+10% sürət).",
           "choices": {
             "tough": "Möhkəm (+50% can)",
             "hands": "Cəld əllər (doldurma, dəyişmə)",
-            "doubletap": "Double tap (+25% zərər)",
-            "revive": "Tez dirilmə",
-            "feet": "Yüngül ayaqlar (+10% sürət)"
+            "doubletap": "İkiqat atəş (+25% zərər)",
+            "revive": "Sürətli dirilmə",
+            "feet": "Yüngül addımlar (+10% sürət)"
           }
         }
       }
@@ -3592,7 +3592,7 @@
     },
     "kd~enable": {
       "title": "Yıxılmanı aç",
-      "help": "Açıq: oyunçunu (bir komandanın və ya hər kəsin) öldürəcək zərbə onu yerə yıxır: o sürünür və bir neçə saniyədə qan itirib ölür; 4 s USE saxlayan komanda yoldaşı (dəstələr varsa, dəstə yoldaşı) onu 50 canla ayağa qaldırır. Bağlı: daha heç kim yıxılmır.",
+      "help": "Açıq: oyunçunu (bir komandanın və ya hər kəsin) öldürəcək zərbə onu yerə yıxır: o sürünür və bir neçə saniyədə qan itirib ölür; USE düyməsini 4 s basılı saxlayan komanda yoldaşı (dəstələr varsa, dəstə yoldaşı) onu 50 canla ayağa qaldırır. Bağlı: daha heç kim yıxılmır.",
       "example": "Raund başlayanda «Yıxılmanı aç» işə düşür.",
       "in": {
         "exec": {
@@ -3610,7 +3610,7 @@
           "help": "Açıq və ya bağlı."
         },
         "bleed": {
-          "label": "Qan itirib ölmə (saniyə sonra)",
+          "label": "Qan itirib ölənədək (saniyə)",
           "help": "3 ilə 300 arası ədəd."
         },
         "team": {
@@ -3724,7 +3724,7 @@
     },
     "kd~on_up": {
       "title": "Ayağa qalxdı",
-      "help": "Yerə yıxılmış oyunçu yenidən ayaqdadır («Qaldıran»: kim kömək etdi; «Tez dirilmə» ilə özü; rejim edibsə heç kim).",
+      "help": "Yerə yıxılmış oyunçu yenidən ayaqdadır («Qaldıran»: kim kömək etdi; «Sürətli dirilmə» ilə özü; rejim edibsə heç kim).",
       "example": "«Ayağa qalxdı» düyünü verdiyi hər şeyi server konsoluna yazır.",
       "out": {
         "then": {
@@ -4142,7 +4142,7 @@
     },
     "npc~spawn": {
       "title": "NPC yarat",
-      "help": "Entity-nin yanında («Entity-də» pininə qoşulan), nöqtədə və ya bu adda olan entity-nin yanında NPC yaradır. Onun modeli xəritə ilə yüklənir (models/...mdl). Yer doludursa (Unreal-da Spawn Collision Handling): Həmişə yarat, toqquşmaya baxma (Unreal-da Always Spawn: ilişib qala bilər); Yaxında yer axtar, amma həmişə yarat (Adjust If Possible But Always Spawn); Yaxında yer axtar, yenə doludursa yaratma (Adjust If Possible But Don't Spawn If Colliding); Yer doludursa yaratma (Do Not Spawn); və ya Hər N saniyədən bir, ən çox M dəfə yenidən cəhd et (0: yer boşalana qədər). Yaxında — maks məsafə daxilində deməkdir; «Yeri dəyişdi» onun yerinin dəyişdiyini bildirir. Çıxışlar: «Sonra» dərhal davam edir; «Yarandı» o yarananda, «Alınmadı» cəhdlər dayananda işə düşür (təkrar cəhdlə bunlar gec gələ bilər); «Entity», «Uğurlu», «Yeri dəyişdi» və «Uğursuzluq səbəbi» (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) ehtiyat variant, məsələn başqa yer sınamağa imkan verir. Harada: «Entity-də» (onun yeri, «Lokal sürüşmə» ilə öz irəli, sağ və yuxarı istiqamətində sürüşdürülür; «Entity-nin baxdığı tərəfə çevril» açıqdırsa, entity ilə eyni tərəfə baxır, «Fırlanma sürüşməsi» qədər döndərilir) və ya «Mövqedə». «Fırlanma (pitch, yaw, roll)» baxış istiqamətini birbaşa təyin edir; «Sürət vektoru» onu hərəkətə gətirir (hərəkətsiz şey sonra düşür və sürüşür); «Miqyas» modellərin və spraytların ölçüsünü təyin edir.",
+      "help": "Entity-nin yanında («Entity-də» pininə qoşulan), nöqtədə və ya bu adda olan entity-nin yanında NPC yaradır. Onun modeli xəritə ilə yüklənir (models/...mdl). Yer doludursa (Unreal-da Spawn Collision Handling): Həmişə yarat, toqquşmaya baxma (Unreal-da Always Spawn: ilişib qala bilər); Yaxında yer axtar, amma həmişə yarat (Adjust If Possible But Always Spawn); Yaxında yer axtar, yenə doludursa yaratma (Adjust If Possible But Don't Spawn If Colliding); Yer doludursa yaratma (Do Not Spawn); və ya Hər N saniyədən bir, ən çox M dəfə yenidən cəhd et (0: yer boşalana qədər). «Yaxında» — «Yaxın yer üçün maks məsafə» daxilində deməkdir; «Yeri dəyişdi» onun yerinin dəyişdiyini bildirir. Çıxışlar: «Sonra» dərhal davam edir; «Yarandı» o yarananda, «Alınmadı» cəhdlər dayananda işə düşür (təkrar cəhdlə bunlar gec gələ bilər); «Entity», «Uğurlu», «Yeri dəyişdi» və «Uğursuzluq səbəbi» (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) ilə ehtiyat variant sınaya bilərsiniz, məsələn, başqa yer. Harada: «Entity-də» (onun yeri, «Lokal sürüşmə» ilə öz irəli, sağ və yuxarı istiqamətində sürüşdürülür; «Entity-nin baxdığı tərəfə çevril» açıqdırsa, entity ilə eyni tərəfə baxır, «Fırlanma sürüşməsi» qədər döndərilir) və ya «Mövqedə». «Fırlanma (pitch, yaw, roll)» baxış istiqamətini birbaşa təyin edir; «Sürət vektoru» onu hərəkətə gətirir (hərəkətsiz şey sonra düşür və sürüşür); «Miqyas» modellərin və spraytların ölçüsünü təyin edir.",
       "example": "Raund başlayanda «NPC yarat» işə düşür və nəticəsi yazılır.",
       "in": {
         "exec": {
@@ -4274,7 +4274,7 @@
     },
     "npc~spawn_use": {
       "title": "İnteraktiv obyekt yarat",
-      "help": "Entity-nin yanında («Entity-də» pininə qoşulan), nöqtədə və ya bu adda olan entity-nin yanında interaktiv obyekt yaradır: oyunçuların işlətdiyi (E) model, ona baxanda göstəriş çıxır. «Raundda bir dəfə»: raundda bir dəfə işlədilir. Yer doludursa (Unreal-da Spawn Collision Handling): Həmişə yarat, toqquşmaya baxma (Unreal-da Always Spawn: ilişib qala bilər); Yaxında yer axtar, amma həmişə yarat (Adjust If Possible But Always Spawn); Yaxında yer axtar, yenə doludursa yaratma (Adjust If Possible But Don't Spawn If Colliding); Yer doludursa yaratma (Do Not Spawn); və ya Hər N saniyədən bir, ən çox M dəfə yenidən cəhd et (0: yer boşalana qədər). Yaxında — maks məsafə daxilində deməkdir; «Yeri dəyişdi» onun yerinin dəyişdiyini bildirir. Çıxışlar: «Sonra» dərhal davam edir; «Yarandı» o yarananda, «Alınmadı» cəhdlər dayananda işə düşür (təkrar cəhdlə bunlar gec gələ bilər); «Entity», «Uğurlu», «Yeri dəyişdi» və «Uğursuzluq səbəbi» (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) ehtiyat variant, məsələn başqa yer sınamağa imkan verir. Harada: «Entity-də» (onun yeri, «Lokal sürüşmə» ilə öz irəli, sağ və yuxarı istiqamətində sürüşdürülür; «Entity-nin baxdığı tərəfə çevril» açıqdırsa, entity ilə eyni tərəfə baxır, «Fırlanma sürüşməsi» qədər döndərilir) və ya «Mövqedə». «Fırlanma (pitch, yaw, roll)» baxış istiqamətini birbaşa təyin edir; «Sürət vektoru» onu hərəkətə gətirir (hərəkətsiz şey sonra düşür və sürüşür); «Miqyas» modellərin və spraytların ölçüsünü təyin edir.",
+      "help": "Entity-nin yanında («Entity-də» pininə qoşulan), nöqtədə və ya bu adda olan entity-nin yanında interaktiv obyekt yaradır: oyunçuların işlətdiyi (E) model, ona baxanda göstəriş çıxır. «Raundda bir dəfə»: raundda bir dəfə işlədilir. Yer doludursa (Unreal-da Spawn Collision Handling): Həmişə yarat, toqquşmaya baxma (Unreal-da Always Spawn: ilişib qala bilər); Yaxında yer axtar, amma həmişə yarat (Adjust If Possible But Always Spawn); Yaxında yer axtar, yenə doludursa yaratma (Adjust If Possible But Don't Spawn If Colliding); Yer doludursa yaratma (Do Not Spawn); və ya Hər N saniyədən bir, ən çox M dəfə yenidən cəhd et (0: yer boşalana qədər). «Yaxında» — «Yaxın yer üçün maks məsafə» daxilində deməkdir; «Yeri dəyişdi» onun yerinin dəyişdiyini bildirir. Çıxışlar: «Sonra» dərhal davam edir; «Yarandı» o yarananda, «Alınmadı» cəhdlər dayananda işə düşür (təkrar cəhdlə bunlar gec gələ bilər); «Entity», «Uğurlu», «Yeri dəyişdi» və «Uğursuzluq səbəbi» (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) ilə ehtiyat variant sınaya bilərsiniz, məsələn, başqa yer. Harada: «Entity-də» (onun yeri, «Lokal sürüşmə» ilə öz irəli, sağ və yuxarı istiqamətində sürüşdürülür; «Entity-nin baxdığı tərəfə çevril» açıqdırsa, entity ilə eyni tərəfə baxır, «Fırlanma sürüşməsi» qədər döndərilir) və ya «Mövqedə». «Fırlanma (pitch, yaw, roll)» baxış istiqamətini birbaşa təyin edir; «Sürət vektoru» onu hərəkətə gətirir (hərəkətsiz şey sonra düşür və sürüşür); «Miqyas» modellərin və spraytların ölçüsünü təyin edir.",
       "example": "Raund başlayanda «İnteraktiv obyekt yarat» işə düşür və nəticəsi yazılır.",
       "in": {
         "exec": {
@@ -4402,7 +4402,7 @@
     },
     "proj~spawn": {
       "title": "Mərmi yarat",
-      "help": "Model və ya sprayt atır (xəritə ilə yüklənir). Haradan: «Mövqedə», yoxsa «Entity-də» (oyunçunun gözləri), «Lokal sürüşmə» ilə öz irəli, sağ və yuxarı istiqamətində sürüşdürülür (ora heç nə qoşulmayıbsa 16 irəli), yoxsa sahibin gözləri. Hansı tərəfə: «İstiqamət», yoxsa «Fırlanma», yoxsa «Entity-nin baxdığı tərəfə çevril» açıqdırsa «Entity-də» olanın (və ya sahibin) baxdığı tərəf, «Fırlanma sürüşməsi» qədər döndərilir; «Sürət vektoru» qoşulanda hərəkəti birbaşa təyin edir. «Qravitasiya» 0 düz uçur; 1 qumbara kimi düşür. «Sıçrama sayı»: dayanana qədər divarlardan neçə dəfə sıçrayır. «Zərər»: dəydiyi şeyə və ya «Radius» daxilindəki hər şeyə («Məsafə ilə zəifləmə» ilə uzaqda daha az). Öldürmələr sahibə yazılır. «Dəyəndə» sonra yalnız bu mərmi üçün, dəydiyi şeylə işə düşür (hər sıçramada da); «Vaxtı bitəndə» ömrü bitəndə. Ən çox 64 mərmi uçur; yeni raund onları təmizləyir. Yer doludursa (Unreal-da Spawn Collision Handling): Həmişə yarat, toqquşmaya baxma (Unreal-da Always Spawn: ilişib qala bilər); Yaxında yer axtar, amma həmişə yarat (Adjust If Possible But Always Spawn); Yaxında yer axtar, yenə doludursa yaratma (Adjust If Possible But Don't Spawn If Colliding); Yer doludursa yaratma (Do Not Spawn); və ya Hər N saniyədən bir, ən çox M dəfə yenidən cəhd et (0: yer boşalana qədər). Yaxında — maks məsafə daxilində deməkdir; «Yeri dəyişdi» onun yerinin dəyişdiyini bildirir. Çıxışlar: «Sonra» dərhal davam edir; «Yarandı» o yarananda, «Alınmadı» cəhdlər dayananda işə düşür (təkrar cəhdlə bunlar gec gələ bilər); «Entity», «Uğurlu», «Yeri dəyişdi» və «Uğursuzluq səbəbi» (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) ehtiyat variant, məsələn başqa yer sınamağa imkan verir.",
+      "help": "Model və ya sprayt atır (xəritə ilə yüklənir). Haradan: «Mövqedə», yoxsa «Entity-də» (oyunçunun gözləri), «Lokal sürüşmə» ilə öz irəli, sağ və yuxarı istiqamətində sürüşdürülür (ora heç nə qoşulmayıbsa 16 irəli), yoxsa sahibin gözləri. Hansı tərəfə: «İstiqamət», yoxsa «Fırlanma», yoxsa «Entity-nin baxdığı tərəfə çevril» açıqdırsa «Entity-də» olanın (və ya sahibin) baxdığı tərəf, «Fırlanma sürüşməsi» qədər döndərilir; «Sürət vektoru» qoşulanda hərəkəti birbaşa təyin edir. «Qravitasiya» 0 düz uçur; 1 qumbara kimi düşür. «Sıçrama sayı»: dayanana qədər divarlardan neçə dəfə sıçrayır. «Zərər»: dəydiyi şeyə və ya «Radius» daxilindəki hər şeyə («Məsafə ilə zəifləmə» ilə uzaqda daha az). Öldürmələr sahibə yazılır. «Dəyəndə» sonra yalnız bu mərmi üçün, dəydiyi şeylə işə düşür (hər sıçramada da); «Vaxtı bitəndə» ömrü bitəndə. Ən çox 64 mərmi uçur; yeni raund onları təmizləyir. Yer doludursa (Unreal-da Spawn Collision Handling): Həmişə yarat, toqquşmaya baxma (Unreal-da Always Spawn: ilişib qala bilər); Yaxında yer axtar, amma həmişə yarat (Adjust If Possible But Always Spawn); Yaxında yer axtar, yenə doludursa yaratma (Adjust If Possible But Don't Spawn If Colliding); Yer doludursa yaratma (Do Not Spawn); və ya Hər N saniyədən bir, ən çox M dəfə yenidən cəhd et (0: yer boşalana qədər). «Yaxında» — «Yaxın yer üçün maks məsafə» daxilində deməkdir; «Yeri dəyişdi» onun yerinin dəyişdiyini bildirir. Çıxışlar: «Sonra» dərhal davam edir; «Yarandı» o yarananda, «Alınmadı» cəhdlər dayananda işə düşür (təkrar cəhdlə bunlar gec gələ bilər); «Entity», «Uğurlu», «Yeri dəyişdi» və «Uğursuzluq səbəbi» (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) ilə ehtiyat variant sınaya bilərsiniz, məsələn, başqa yer.",
       "example": "Raund başlayanda «Mərmi yarat» işə düşür və nəticəsi yazılır.",
       "in": {
         "exec": {
@@ -4909,7 +4909,7 @@
     },
     "br~feed": {
       "title": "Matç lentinə sətir",
-      "help": "Battle Royale-un matç HUD lentinə mətn sətri əlavə edir (eləmələr, zona xəbərləri). Yuxarı sağdakı öldürmə bildirişi deyil: o, «Kill feed sətri» düyünüdür (Mesajlar).",
+      "help": "Battle Royale-ın matç HUD lentinə mətn sətri əlavə edir (eləmələr, zona xəbərləri). Yuxarı sağdakı öldürmə bildirişi deyil: o, «Kill feed sətri» düyünüdür (Mesajlar).",
       "example": "Raund başlayanda «Matç lentinə sətir» işə düşür.",
       "in": {
         "exec": {
@@ -5063,7 +5063,7 @@
     },
     "wave~table": {
       "title": "Raund cədvəlini aç",
-      "help": "Bundan sonra hər «Dalğanı başlat» xəritənin dalğa spawner-lərində zombi-sağqalma raundu planlaşdırır: neçə məxluq (raunda və komanda ölçüsünə görə), hansı məxluq növləri (raundla açılır, əvəzedici modellərlə), onların canı, bosslar, sürülər, ağır məxluqlar, səviyyələr, eyni anda neçəsi sağ. waves.ini bölməsi daxili qarışığı əvəz edir. «Məxluqlar oyunçuları ovlayır»: açıqdırsa, müdafiəçilərin üstünə hər yerdən gəlirlər; bağlıdırsa, hər növ öz aqressivliyini saxlayır (hound yalnız yaxına gələnlə vuruşur). «Ağır yaralananda qaç»: «Heç vaxt» — gəlməyə davam edirlər; «Məxluqun özünə görə» — hər növ öz qaçış nöqtəsində qaçır. waves.ini bölməsi (hunt =, flee =) və ya bir dalğanın sətri (hunt=0 flee=own) öz dalğaları üçün yenə başqa cür deyə bilər.",
+      "help": "Bundan sonra hər «Dalğanı başlat» xəritənin dalğa spawner-lərində zombi survival raundu planlaşdırır: neçə məxluq (raunda və komanda ölçüsünə görə), hansı məxluq növləri (raundla açılır, əvəzedici modellərlə), onların canı, bosslar, sürülər, ağır məxluqlar, səviyyələr, eyni anda neçəsi sağ. waves.ini bölməsi daxili qarışığı əvəz edir. «Məxluqlar oyunçuları ovlayır»: açıqdırsa, müdafiəçilərin üstünə hər yerdən gəlirlər; bağlıdırsa, hər növ öz aqressivliyini saxlayır (hound yalnız yaxına gələnlə vuruşur). «Ağır yaralananda qaç»: «Heç vaxt» — gəlməyə davam edirlər; «Məxluqun özünə görə» — hər növ öz qaçış nöqtəsində qaçır. waves.ini bölməsi (hunt =, flee =) və ya bir dalğanın sətri (hunt=0 flee=own) öz dalğaları üçün yenə başqa cür deyə bilər.",
       "example": "Raund başlayanda «Raund cədvəlini aç» işə düşür.",
       "in": {
         "exec": {
@@ -5123,7 +5123,7 @@
     },
     "wave~scale": {
       "title": "Raund çətinliyi",
-      "help": "Raund cədvəlinin saylarını və canını vurur (rejimin çətinliyi).",
+      "help": "Raund cədvəlindəki sayları və canı əmsala vurur (rejimin çətinliyi).",
       "example": "Raund başlayanda «Raund çətinliyi» işə düşür.",
       "in": {
         "exec": {
@@ -5373,7 +5373,7 @@
     },
     "turret~count": {
       "title": "Qoyulmuş turellər",
-      "help": "Oyunçunun neçə turel qoyub.",
+      "help": "Oyunçu neçə turel qoyub.",
       "example": "Oyunçu spawn olanda «Qoyulmuş turellər» oxunur və server konsoluna yazılır.",
       "in": {
         "player": {
@@ -5419,7 +5419,7 @@
     },
     "game~next_map": {
       "title": "Növbəti xəritə",
-      "help": "Serverin növbəti keçəcəyi xəritə (xəritə dövründən və ya səsvermədən); bilmirsə boş.",
+      "help": "Serverin növbəti keçəcəyi xəritə (xəritə rotasiyasından və ya səsvermədən); bilmirsə boş.",
       "example": "Raund başlayanda «Növbəti xəritə» oxunur və server konsoluna yazılır.",
       "out": {
         "out": {
@@ -5559,13 +5559,13 @@
       }
     },
     "game~freeze_time": {
-      "title": "Dondurma vaxtıdırmı?",
-      "help": "Raundun əvvəlindəki dondurma vaxtıdırmı (heç kim hərəkət edə bilmir)?",
-      "example": "Raund başlayanda «Dondurma vaxtıdırmı?» oxunur və server konsoluna yazılır.",
+      "title": "Donma vaxtıdırmı?",
+      "help": "Raundun əvvəlindəki donma vaxtıdırmı (heç kim hərəkət edə bilmir)?",
+      "example": "Raund başlayanda «Donma vaxtıdırmı?» oxunur və server konsoluna yazılır.",
       "out": {
         "out": {
-          "label": "Dondurma vaxtı",
-          "help": "Dondurma vaxtı: bəli və ya xeyr."
+          "label": "Donma vaxtı",
+          "help": "Donma vaxtı: bəli və ya xeyr."
         }
       }
     },
@@ -5592,7 +5592,7 @@
     },
     "game~change_map": {
       "title": "Xəritəni dəyiş",
-      "help": "Xəritəni dəyişir (serverdə varsa). Rejim yalnız növbəti xəritənin hazır ayarı belə deyirsə dəyişir. Bunu agent edəndə əvvəlcə soruşur.",
+      "help": "Xəritəni dəyişir (serverdə varsa). Rejim yalnız növbəti xəritənin hazır ayarı belə deyirsə dəyişir. Bunu AI agenti edəndə əvvəlcə soruşur.",
       "risk": "Bu xəritədə oyunu hamı üçün bitirir. Yalnız serverdə olan xəritələrə icazə var.",
       "example": "Raund başlayanda «Xəritəni dəyiş» işə düşür.",
       "in": {
@@ -5762,7 +5762,7 @@
     },
     "world~max_speed": {
       "title": "Maks sürət",
-      "help": "Kiminsə qaça biləcəyi ən yüksək sürət (normal 320). (sv_maxspeed)",
+      "help": "Oyunçuların qaça biləcəyi ən yüksək sürət (normal 320). (sv_maxspeed)",
       "example": "Raund başlayanda «Maks sürət» oxunur və server konsoluna yazılır.",
       "out": {
         "out": {
@@ -5773,7 +5773,7 @@
     },
     "world~set_max_speed": {
       "title": "Maks sürəti təyin et",
-      "help": "Kiminsə qaça biləcəyi ən yüksək sürəti təyin edir (normal 320). (sv_maxspeed)",
+      "help": "Oyunçuların qaça biləcəyi ən yüksək sürəti təyin edir (normal 320). (sv_maxspeed)",
       "example": "Raund başlayanda «Maks sürəti təyin et» işə düşür.",
       "in": {
         "exec": {
@@ -5833,27 +5833,27 @@
       }
     },
     "world~freeze_time": {
-      "title": "Dondurma vaxtı",
-      "help": "Raundun əvvəlində donmuş qalınan saniyələr. (mp_freezetime)",
-      "example": "Raund başlayanda «Dondurma vaxtı» oxunur və server konsoluna yazılır.",
+      "title": "Donma vaxtı",
+      "help": "Raundun əvvəlində hamının donub qaldığı saniyələr. (mp_freezetime)",
+      "example": "Raund başlayanda «Donma vaxtı» oxunur və server konsoluna yazılır.",
       "out": {
         "out": {
-          "label": "Dondurma vaxtı",
-          "help": "Dondurma vaxtı: ədəd."
+          "label": "Donma vaxtı",
+          "help": "Donma vaxtı: ədəd."
         }
       }
     },
     "world~set_freeze_time": {
-      "title": "Dondurma vaxtını təyin et",
+      "title": "Donma vaxtını təyin et",
       "help": "Raundun əvvəlində hamının neçə saniyə donmuş qaldığını təyin edir. (mp_freezetime)",
-      "example": "Raund başlayanda «Dondurma vaxtını təyin et» işə düşür.",
+      "example": "Raund başlayanda «Donma vaxtını təyin et» işə düşür.",
       "in": {
         "exec": {
           "help": "Bu düyünü işə salır."
         },
         "v": {
-          "label": "Dondurma vaxtı",
-          "help": "Dondurma vaxtı: ədəd. Boş qalsa, ayardakı dəyər işlədilir."
+          "label": "Donma vaxtı",
+          "help": "Donma vaxtı: ədəd. Boş qalsa, ayardakı dəyər işlədilir."
         }
       },
       "out": {
@@ -5863,7 +5863,7 @@
       },
       "params": {
         "v": {
-          "label": "Dondurma vaxtı",
+          "label": "Donma vaxtı",
           "help": "0 ilə 100.000 arası ədəd. Eyni adlı pinə kabel qoşulubsa, onun dəyəri işlədilir."
         }
       }
@@ -6085,27 +6085,27 @@
       }
     },
     "world~fall_damage": {
-      "title": "Yıxılma zərəri",
-      "help": "Yıxılmalar zərər verir (realistik) və ya vermir. (mp_falldamage)",
-      "example": "Raund başlayanda «Yıxılma zərəri» oxunur və server konsoluna yazılır.",
+      "title": "Düşmə zərəri",
+      "help": "Hündürdən düşmək zərər verir (realistik) və ya vermir. (mp_falldamage)",
+      "example": "Raund başlayanda «Düşmə zərəri» oxunur və server konsoluna yazılır.",
       "out": {
         "out": {
-          "label": "Yıxılma zərəri",
-          "help": "Yıxılma zərəri: bəli və ya xeyr."
+          "label": "Düşmə zərəri",
+          "help": "Düşmə zərəri: bəli və ya xeyr."
         }
       }
     },
     "world~set_fall_damage": {
-      "title": "Yıxılma zərərini təyin et",
-      "help": "Yıxılmaları zərərli (açıq, realistik) və ya zərərsiz (bağlı) edir. (mp_falldamage)",
-      "example": "Raund başlayanda «Yıxılma zərərini təyin et» işə düşür.",
+      "title": "Düşmə zərərini təyin et",
+      "help": "Hündürdən düşməyi zərərli (açıq, realistik) və ya zərərsiz (bağlı) edir. (mp_falldamage)",
+      "example": "Raund başlayanda «Düşmə zərərini təyin et» işə düşür.",
       "in": {
         "exec": {
           "help": "Bu düyünü işə salır."
         },
         "v": {
-          "label": "Yıxılma zərəri",
-          "help": "Yıxılma zərəri: bəli və ya xeyr. Boş qalsa, ayardakı dəyər işlədilir."
+          "label": "Düşmə zərəri",
+          "help": "Düşmə zərəri: bəli və ya xeyr. Boş qalsa, ayardakı dəyər işlədilir."
         }
       },
       "out": {
@@ -6115,7 +6115,7 @@
       },
       "params": {
         "v": {
-          "label": "Yıxılma zərəri",
+          "label": "Düşmə zərəri",
           "help": "Açıq və ya bağlı. Eyni adlı pinə kabel qoşulubsa, onun dəyəri işlədilir."
         }
       }
@@ -6205,7 +6205,7 @@
     },
     "world~set_time_limit": {
       "title": "Vaxt limitini təyin et",
-      "help": "Xəritə dəyişənə qədər neçə dəqiqə keçdiyini təyin edir (0: yoxdur). (mp_timelimit)",
+      "help": "Xəritə dəyişənə qədər neçə dəqiqə keçməli olduğunu təyin edir (0: limit yoxdur). (mp_timelimit)",
       "example": "Raund başlayanda «Vaxt limitini təyin et» işə düşür.",
       "in": {
         "exec": {
@@ -6241,7 +6241,7 @@
     },
     "world~set_win_limit": {
       "title": "Qələbə limitini təyin et",
-      "help": "Xəritə dəyişənə qədər komandanın neçə raund qazandığını təyin edir (0: yoxdur). (mp_winlimit)",
+      "help": "Xəritənin dəyişməsi üçün komandanın neçə raund qazanmalı olduğunu təyin edir (0: limit yoxdur). (mp_winlimit)",
       "example": "Raund başlayanda «Qələbə limitini təyin et» işə düşür.",
       "in": {
         "exec": {
@@ -6357,7 +6357,7 @@
     },
     "player~ammo": {
       "title": "Oyunçunun patronu",
-      "help": "Əldəki silahın darağındakı və ehtiyatdakı güllələr.",
+      "help": "Əldəki silahın darağındakı və ehtiyatdakı patronlar.",
       "example": "Oyunçu spawn olanda «Oyunçunun patronu» oxunur və server konsoluna yazılır.",
       "in": {
         "player": {
@@ -6822,7 +6822,7 @@
     },
     "player~fade": {
       "title": "Ekranı rəngləndir",
-      "help": "Oyunçunun ekranını bir neçə saniyəlik rənglə doldurur (ağ: kor olur).",
+      "help": "Oyunçunun ekranını bir neçə saniyəliyə rənglə doldurur (ağ: kor olur).",
       "example": "Oyunçu spawn olanda «Ekranı rəngləndir» işə düşür.",
       "in": {
         "exec": {
@@ -6919,7 +6919,7 @@
     },
     "player~noclip": {
       "title": "Noclip",
-      "help": "Oyunçu divarların içindən uçur (və ya normala qayıdır).",
+      "help": "Oyunçu divarlardan keçib uçur (və ya normala qayıdır).",
       "example": "Oyunçu spawn olanda «Noclip» işə düşür.",
       "in": {
         "exec": {
@@ -6978,7 +6978,7 @@
     },
     "player~set_ammo": {
       "title": "Patronu təyin et",
-      "help": "Əldəki silahın darağını və ehtiyat güllələrini təyin edir.",
+      "help": "Əldəki silahın darağını və ehtiyat patronlarını təyin edir.",
       "example": "Oyunçu spawn olanda «Patronu təyin et» işə düşür.",
       "in": {
         "exec": {
@@ -7015,7 +7015,7 @@
     },
     "player~give_ammo": {
       "title": "Patron ver",
-      "help": "Əldəki silah üçün ehtiyat güllə əlavə edir (mənfi ilə götürür).",
+      "help": "Əldəki silah üçün ehtiyat patron əlavə edir (mənfi ilə götürür).",
       "example": "Oyunçu spawn olanda «Patron ver» işə düşür.",
       "in": {
         "exec": {
@@ -7026,8 +7026,8 @@
           "help": "Oyunçu. Kabel qoşulmalıdır."
         },
         "n": {
-          "label": "Güllə",
-          "help": "Güllə: ədəd. Boş qalsa, ayardakı dəyər işlədilir."
+          "label": "Patron",
+          "help": "Patron: ədəd. Boş qalsa, ayardakı dəyər işlədilir."
         }
       },
       "out": {
@@ -7037,16 +7037,16 @@
       },
       "params": {
         "n": {
-          "label": "Güllə",
+          "label": "Patron",
           "help": "-255 ilə 255 arası ədəd. Eyni adlı pinə kabel qoşulubsa, onun dəyəri işlədilir."
         }
       }
     },
     "player~take_weapon": {
-      "title": "Silahı sil",
+      "title": "Silahı götür",
       "help": "Oyunçudan bir silahı alır (qalanları qalır).",
       "more": "Bir silahı alır; C4 variantı bombanı alır (bomba nöqtəsi olmayan rejim bunu «Raund başladı» düyünündə etməlidir: bombanı ayarla söndürmək olmur).",
-      "example": "Oyunçu spawn olanda «Silahı sil» işə düşür.",
+      "example": "Oyunçu spawn olanda «Silahı götür» işə düşür.",
       "in": {
         "exec": {
           "help": "Bu düyünü işə salır."
@@ -7229,7 +7229,7 @@
     },
     "player~kick": {
       "title": "Kik et",
-      "help": "Oyunçunu səbəb göstərərək serverdən kik edir. Bunu agent edəndə əvvəlcə soruşur; bunu işlədən icma rejimlərində «Oyunçuları kik edə bilər» göstərilir. (Banlar tətbiqin adminlərində qalır: «Adminlərə bildir» düyününü işlədin.)",
+      "help": "Oyunçunu səbəb göstərərək serverdən kik edir. Bunu AI agenti edəndə əvvəlcə soruşur; bunu işlədən icma rejimlərində «Oyunçuları kik edə bilər» göstərilir. (Banlar tətbiqin adminlərində qalır: «Adminlərə bildir» düyününü işlədin.)",
       "risk": "Oyunçunu serverdən çıxarır. Bu düyünü olan icma rejimində «Oyunçuları kik edə bilər» göstərilir, ona görə onu yalnız rejimə lazım olanda işlədin.",
       "example": "Oyunçu spawn olanda «Kik et» işə düşür.",
       "in": {
@@ -7422,7 +7422,7 @@
     },
     "ent~spawn_prop": {
       "title": "Prop yarat",
-      "help": "Entity-nin yerində model (models/...mdl, xəritə ilə yüklənir); bərk və ya yox. Yer doludursa (Unreal-da Spawn Collision Handling): Həmişə yarat, toqquşmaya baxma (Unreal-da Always Spawn: ilişib qala bilər); Yaxında yer axtar, amma həmişə yarat (Adjust If Possible But Always Spawn); Yaxında yer axtar, yenə doludursa yaratma (Adjust If Possible But Don't Spawn If Colliding); Yer doludursa yaratma (Do Not Spawn); və ya Hər N saniyədən bir, ən çox M dəfə yenidən cəhd et (0: yer boşalana qədər). Yaxında — maks məsafə daxilində deməkdir; «Yeri dəyişdi» onun yerinin dəyişdiyini bildirir. Çıxışlar: «Sonra» dərhal davam edir; «Yarandı» o yarananda, «Alınmadı» cəhdlər dayananda işə düşür (təkrar cəhdlə bunlar gec gələ bilər); «Entity», «Uğurlu», «Yeri dəyişdi» və «Uğursuzluq səbəbi» (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) ehtiyat variant, məsələn başqa yer sınamağa imkan verir. Harada: «Entity-də» (onun yeri, «Lokal sürüşmə» ilə öz irəli, sağ və yuxarı istiqamətində sürüşdürülür; «Entity-nin baxdığı tərəfə çevril» açıqdırsa, entity ilə eyni tərəfə baxır, «Fırlanma sürüşməsi» qədər döndərilir) və ya «Mövqedə». «Fırlanma (pitch, yaw, roll)» baxış istiqamətini birbaşa təyin edir; «Sürət vektoru» onu hərəkətə gətirir (hərəkətsiz şey sonra düşür və sürüşür); «Miqyas» modellərin və spraytların ölçüsünü təyin edir. Toqquşma: «Bərk» ayarına görə (32 vahidlik qutu), Yox (içindən keçmək olar), Qutu, yalnız oyunçular və ya Qutu, oyunçular və güllələr: modelin öz ölçüsündə qutu. İşləyərkən hər iki qutu güllələri də saxlayır (mühərrikdə entity üçün yalnız oyunçulara bərk olan yoxdur; xəritə redaktorunda yalnız oyunçular üçün görünməz CLIP brush-dır).",
+      "help": "Entity-nin yerində model (models/...mdl, xəritə ilə yüklənir); bərk və ya yox. Yer doludursa (Unreal-da Spawn Collision Handling): Həmişə yarat, toqquşmaya baxma (Unreal-da Always Spawn: ilişib qala bilər); Yaxında yer axtar, amma həmişə yarat (Adjust If Possible But Always Spawn); Yaxında yer axtar, yenə doludursa yaratma (Adjust If Possible But Don't Spawn If Colliding); Yer doludursa yaratma (Do Not Spawn); və ya Hər N saniyədən bir, ən çox M dəfə yenidən cəhd et (0: yer boşalana qədər). «Yaxında» — «Yaxın yer üçün maks məsafə» daxilində deməkdir; «Yeri dəyişdi» onun yerinin dəyişdiyini bildirir. Çıxışlar: «Sonra» dərhal davam edir; «Yarandı» o yarananda, «Alınmadı» cəhdlər dayananda işə düşür (təkrar cəhdlə bunlar gec gələ bilər); «Entity», «Uğurlu», «Yeri dəyişdi» və «Uğursuzluq səbəbi» (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) ilə ehtiyat variant sınaya bilərsiniz, məsələn, başqa yer. Harada: «Entity-də» (onun yeri, «Lokal sürüşmə» ilə öz irəli, sağ və yuxarı istiqamətində sürüşdürülür; «Entity-nin baxdığı tərəfə çevril» açıqdırsa, entity ilə eyni tərəfə baxır, «Fırlanma sürüşməsi» qədər döndərilir) və ya «Mövqedə». «Fırlanma (pitch, yaw, roll)» baxış istiqamətini birbaşa təyin edir; «Sürət vektoru» onu hərəkətə gətirir (hərəkətsiz şey sonra düşür və sürüşür); «Miqyas» modellərin və spraytların ölçüsünü təyin edir. Toqquşma: «Bərk» ayarına görə (32 vahidlik qutu), Yox (içindən keçmək olar), Qutu, yalnız oyunçular və ya Qutu, oyunçular və güllələr: modelin öz ölçüsündə qutu. İşləyərkən hər iki qutu güllələri də saxlayır (mühərrikdə entity üçün yalnız oyunçulara bərk olan yoxdur; xəritə redaktorunda yalnız oyunçular üçün görünməz CLIP brush-dır).",
       "more": "Entity-nin yerində dünyaya model qoyur. Model xəritə yüklənəndə yüklənir, ona görə server və oyunçularda olan fayl olmalıdır.",
       "risk": "Hər prop bir entity-dir; oyunun limiti var (təxminən 900). Lazım olmayan propları silin.",
       "example": "Raund başlayanda «Prop yarat» işə düşür və nəticəsi yazılır.",
@@ -7671,7 +7671,7 @@
     },
     "fx~beam": {
       "title": "Şüa",
-      "help": "Bir neçə saniyəlik bir mövqedən digərinə işıq şüası.",
+      "help": "Bir mövqedən digərinə bir neçə saniyəlik işıq şüası.",
       "example": "Raund başlayanda «Şüa» işə düşür.",
       "in": {
         "exec": {
@@ -7715,7 +7715,7 @@
     },
     "fx~sound_at": {
       "title": "Mövqedə səs oxut (köhnə)",
-      "help": "Mövqe ətrafında eşidilən səs (sound/...wav, xəritə ilə yüklənir). Yerini «Mövqedə 3D səs oxut» tutub (səs səviyyəsi, ton, sönmə); bu düyün hələ də işləyir.",
+      "help": "Mövqe ətrafında eşidilən səs (sound/...wav, xəritə ilə yüklənir). Yerini «Mövqedə 3D səs oxut» tutub (səs səviyyəsi, ton, məsafə ilə zəifləmə); bu düyün hələ də işləyir.",
       "example": "Raund başlayanda «Mövqedə səs oxut (köhnə)» işə düşür.",
       "in": {
         "exec": {
@@ -7744,7 +7744,7 @@
     },
     "fx~sound_to": {
       "title": "Oyunçuya səs oxut",
-      "help": "Yalnız bir oyunçunun eşitdiyi səs (oyunun öz səslərindən). Yerini «2D səs oxut» tutub (səs səviyyəsi, ton, sönmə); bu düyün hələ də işləyir.",
+      "help": "Yalnız bir oyunçunun eşitdiyi səs (oyunun öz səslərindən). Yerini «2D səs oxut» tutub (səs səviyyəsi, ton, məsafə ilə zəifləmə); bu düyün hələ də işləyir.",
       "example": "Oyunçu spawn olanda «Oyunçuya səs oxut» işə düşür.",
       "in": {
         "exec": {
@@ -7839,8 +7839,8 @@
             "smallvip": "Kiçik VIP",
             "hostage": "Girov",
             "dollar": "Dollar işarəsi",
-            "cross": "Xaç",
-            "item_healthkit": "Aptek",
+            "cross": "Tibbi xaç",
+            "item_healthkit": "Tibbi çanta",
             "item_battery": "Batareya",
             "item_longjump": "Uzun tullanma",
             "dmg_poison": "Zəhər",
@@ -7962,7 +7962,7 @@
     },
     "fx~marker_remove": {
       "title": "Markeri sil",
-      "help": "hədəf markerini götürür (qoşulanı, heç biri qoşulmayıbsa hamısını).",
+      "help": "Hədəf markerini götürür (qoşulanı, heç biri qoşulmayıbsa hamısını).",
       "example": "Raund başlayanda «Markeri sil» işə düşür.",
       "in": {
         "exec": {
@@ -8018,7 +8018,7 @@
     },
     "fun~burn": {
       "title": "Yandır",
-      "help": "Sağ oyunçunu bir neçə saniyəlik yandırır: hər saniyə zərər (öldürmə «Yandıran» oyunçuya yazılır), üstündə alov. Su və ya vaxtın bitməsi yanğını söndürür; «Yanğını söndür», ölüm və ya yeni raund da.",
+      "help": "Sağ oyunçunu bir neçə saniyəliyə yandırır: hər saniyə zərər (öldürmə «Yandıran» oyunçuya yazılır), üstündə alov. Su və ya vaxtın bitməsi yanğını söndürür; «Yanğını söndür», ölüm və ya yeni raund da.",
       "example": "Oyunçu spawn olanda «Yandır» işə düşür.",
       "in": {
         "exec": {
@@ -8295,7 +8295,7 @@
     },
     "fun~view_from": {
       "title": "Kamera baxışı",
-      "help": "Kino baxışı: seçilən oyunçular (qoşulan, bir komanda və ya hamı; hər biri öz kamerasını alır) mövqedən və bucaqlardan və ya entity-dən (onu izləyərək, «Sürüşmə» qədər yuxarıda) bir neçə saniyə baxır (0: «Baxışı qaytar» düyününə qədər). «Baxış hədəfi»: daim tərəfinə baxdığı entity və ya mövqe (bucaqları hesablanır, «Bucaqlar» pininin üstündən). «Hərəkət yeri»: «Hərəkət vaxtı» ərzində ora sürüşür. «Söhbəti kadra al»: qoşulan oyunçu və «Baxış hədəfi» pinində NPC olanda kamera hər ikisinin yanında dayanıb NPC-yə baxır («Danış və seçdir» üçün); «Söhbət bitənə qədər» söhbət bitəndə baxışı qaytarır. Ölüm, çıxış və yeni raund baxışı özü qaytarır. «Dondur»: bu müddətdə hərəkət edə və atəş aça bilmirlər. Xəritənin öz trigger_camera-sı da işləyir.",
+      "help": "Kino baxışı: seçilən oyunçular (qoşulan, bir komanda və ya hamı; hər biri öz kamerasını alır) mövqedən və bucaqlardan və ya entity-dən (onu izləyərək, «Sürüşmə» qədər yuxarıda) bir neçə saniyə baxır (0: «Baxışı qaytar» düyününə qədər). «Baxış hədəfi»: daim tərəfinə baxdığı entity və ya mövqe (bucaqlar hesablanır və «Bucaqlar» pinindəkini əvəz edir). «Hərəkət yeri»: «Hərəkət vaxtı» ərzində ora sürüşür. «Söhbəti kadra al»: qoşulan oyunçu və «Baxış hədəfi» pinində NPC olanda kamera hər ikisinin yanında dayanıb NPC-yə baxır («Danış və seçdir» üçün); «Söhbət bitənə qədər» söhbət bitəndə baxışı qaytarır. Ölüm, çıxış və yeni raund baxışı özü qaytarır. «Dondur»: bu müddətdə hərəkət edə və atəş aça bilmirlər. Xəritənin öz trigger_camera-sı da işləyir.",
       "example": "Raund başlayanda «Kamera baxışı» işə düşür.",
       "in": {
         "exec": {
@@ -8426,7 +8426,7 @@
     },
     "cast~player": {
       "title": "Oyunçu kimi",
-      "help": "Cast: bu entity oyunçudurmu (qoşulmuş 1-32 slot, botlar da)? Oyunçu kimi «Uğurlu», yoxsa «Alınmadı». Entity kabelini «Oyunçu» pininə qoşmaq lazım olan yerdə işlədin.",
+      "help": "Cast: bu entity oyunçudurmu (qoşulmuş 1-32 slot, botlar da)? Elədirsə, onu «Oyunçu» kimi verib «Uğurlu» çıxışına, yoxsa «Alınmadı» çıxışına gedir. Entity kabelini «Oyunçu» pininə qoşmaq lazım olan yerdə işlədin.",
       "example": "Raund başlayanda «Oyunçu kimi» işə düşür və nəticəsi yazılır.",
       "in": {
         "exec": {
@@ -8454,7 +8454,7 @@
     },
     "cast~creature": {
       "title": "Məxluq kimi",
-      "help": "Cast: bu entity bot beyninin məxluqlarından biridirmi? Məxluq kimi (və növü ilə) «Uğurlu», yoxsa «Alınmadı».",
+      "help": "Cast: bu entity bot beyninin məxluqlarından biridirmi? Elədirsə, onu «Məxluq» kimi (növü ilə) verib «Uğurlu» çıxışına, yoxsa «Alınmadı» çıxışına gedir.",
       "example": "Raund başlayanda «Məxluq kimi» işə düşür və nəticəsi yazılır.",
       "in": {
         "exec": {
@@ -8762,8 +8762,8 @@
       }
     },
     "event~freeze_ended": {
-      "title": "Dondurma vaxtı bitdi",
-      "help": "Dondurma vaxtı bitəndə və oyunçular hərəkət edə biləndə işə düşür.",
+      "title": "Donma vaxtı bitdi",
+      "help": "Donma vaxtı bitəndə və oyunçular hərəkət edə biləndə işə düşür.",
       "out": {
         "then": {
           "help": "Bitəndə davam edir."
@@ -8968,7 +8968,7 @@
     },
     "bots~tag": {
       "title": "Botlar: etiket",
-      "help": "Oyunçuya etiket verir (dəstə, vəzifə) ki, digər «Botlar» düyünləri onların hamısını birdən adlandıra bilsin.",
+      "help": "Oyunçuya etiket verir (dəstə, vəzifə) ki, digər «Botlar» düyünləri onların hamısını birdən seçə bilsin.",
       "example": "Oyunçu spawn olanda «Botlar: etiket» işə düşür.",
       "in": {
         "exec": {
@@ -9072,7 +9072,7 @@
     },
     "bots~goal": {
       "title": "Botlar: məqsəd",
-      "help": "Botlara entity-nin yanında iş verir: onu müdafiə etmək və ya ələ keçirmək, işlətmək (USE saxlamaq), qənimətini götürmək və ya gedib orada mövqe tutmaq; prioritetlə (0-100), bir neçə saniyəlik, radius daxilində. «Xarakter təsiri»: 0 — tam tabe olurlar; 50 — adi qaydada; 100 — hər botun xarakteri və bacarığı qərar verir (ehtiyatlı bot riskli işdən imtina edə, yavaş bot gec başlaya bilər).",
+      "help": "Botlara entity-nin yanında iş verir: onu müdafiə etmək və ya ələ keçirmək, işlətmək (USE-u basılı saxlamaq), qənimətini götürmək və ya gedib orada mövqe tutmaq; prioritetlə (0-100), bir neçə saniyəliyə, radius daxilində. «Xarakter təsiri»: 0 — tam tabe olurlar; 50 — adi qaydada; 100 — hər botun xarakteri və bacarığı qərar verir (ehtiyatlı bot riskli işdən imtina edə, yavaş bot gec başlaya bilər).",
       "example": "Raund başlayanda «Botlar: məqsəd» işə düşür.",
       "in": {
         "exec": {
@@ -9313,7 +9313,7 @@
     },
     "bot~goto": {
       "title": "Botu göndər",
-      "help": "Botu bu adda entity-yə göndərir (yolda yenə vuruşur), bir neçə saniyəlik (0: sərbəst buraxılana qədər).",
+      "help": "Botu bir neçə saniyəliyə bu adda entity-yə göndərir (yolda yenə vuruşur; 0: sərbəst buraxılana qədər).",
       "example": "Oyunçu spawn olanda «Botu göndər» işə düşür.",
       "in": {
         "exec": {
@@ -9371,7 +9371,7 @@
     },
     "bot~follow": {
       "title": "Bota izlət",
-      "help": "Botu bir neçə saniyə oyunçunun arxasınca getdirir. «Xarakter təsiri»: 0 — tam tabe olurlar; 50 — adi qaydada; 100 — hər botun xarakteri və bacarığı qərar verir (ehtiyatlı bot riskli işdən imtina edə, yavaş bot gec başlaya bilər).",
+      "help": "Bot bir neçə saniyə oyunçunun arxasınca gedir. «Xarakter təsiri»: 0 — tam tabe olurlar; 50 — adi qaydada; 100 — hər botun xarakteri və bacarığı qərar verir (ehtiyatlı bot riskli işdən imtina edə, yavaş bot gec başlaya bilər).",
       "example": "Oyunçu spawn olanda «Bota izlət» işə düşür.",
       "in": {
         "exec": {
@@ -9744,9 +9744,9 @@
       }
     },
     "dmg~scale": {
-      "title": "Zərəri miqyasla",
-      "help": "Zərəri vurur (0,5 yarıya endirir). Yalnız «Oyunçu zərər almaq üzrədir» axınında.",
-      "example": "Oyunçu zərər almaq üzrə olanda «Zərəri miqyasla» işə düşür.",
+      "title": "Zərəri əmsalla dəyiş",
+      "help": "Zərəri əmsala vurur (0,5 onu yarıya endirir). Yalnız «Oyunçu zərər almaq üzrədir» axınında.",
+      "example": "Oyunçu zərər almaq üzrə olanda «Zərəri əmsalla dəyiş» işə düşür.",
       "in": {
         "exec": {
           "help": "Bu düyünü işə salır."
@@ -9794,9 +9794,9 @@
       }
     },
     "player~no_fall": {
-      "title": "Yıxılma zərərini söndür",
-      "help": "Oyunçunun yıxılmadan zərər almasının qarşısını alır: həmişə və ya yalnız növbəti enişində (havadan enmə).",
-      "example": "Oyunçu spawn olanda «Yıxılma zərərini söndür» işə düşür.",
+      "title": "Düşmə zərərini söndür",
+      "help": "Oyunçunun hündürdən düşəndə zərər almasının qarşısını alır: həmişə və ya yalnız növbəti enişində (havadan enmə).",
+      "example": "Oyunçu spawn olanda «Düşmə zərərini söndür» işə düşür.",
       "in": {
         "exec": {
           "help": "Bu düyünü işə salır."
@@ -9825,7 +9825,7 @@
     },
     "player~down": {
       "title": "Dirilməyə qədər yerə sal",
-      "help": "Yenicə ölən oyunçu yıxıldığı yerdə yatır: bir neçə saniyə onun üstündə USE saxlayan komanda yoldaşı (və ya dəstə yoldaşı) onu geri qaytarır; vaxtında heç kim etməsə, oyundan çıxır. Botlar köməyə gəlir.",
+      "help": "Yenicə ölən oyunçu yıxıldığı yerdə yatır: bir neçə saniyə onun üstündə USE düyməsini basılı saxlayan komanda yoldaşı (və ya dəstə yoldaşı) onu geri qaytarır; vaxtında heç kim etməsə, oyundan çıxır. Botlar köməyə gəlir.",
       "example": "Oyunçu spawn olanda «Dirilməyə qədər yerə sal» işə düşür.",
       "in": {
         "exec": {
@@ -9843,11 +9843,11 @@
       },
       "params": {
         "secs": {
-          "label": "Oyundan çıxma (saniyə sonra)",
+          "label": "Oyundan çıxanadək (saniyə)",
           "help": "3 ilə 300 arası ədəd."
         },
         "hold": {
-          "label": "USE saxlama (saniyə)",
+          "label": "USE basılı (saniyə)",
           "help": "1 ilə 20 arası ədəd."
         },
         "health": {
@@ -9858,7 +9858,7 @@
     },
     "comp~revive_pay": {
       "title": "Diriltmə mükafatı",
-      "help": "Komanda yoldaşını ayağa qaldırmağa görə pul (komponentlərin yerə düşən oyunçuları: Last Stand, Battle Royale), hər yıxılmaya bir dəfə, özünü qaldırmağa görə heç vaxt; botlar da alır. 0: bağlı.",
+      "help": "Komanda yoldaşını ayağa qaldırmağa görə pul (komponentlərin yerə yıxılan oyunçuları: Last Stand, Battle Royale), hər yıxılmaya bir dəfə, özünü qaldırmağa görə heç vaxt; botlar da alır. 0: bağlı.",
       "example": "Raund başlayanda «Diriltmə mükafatı» işə düşür.",
       "in": {
         "exec": {
@@ -10246,7 +10246,7 @@
     },
     "player~launch": {
       "title": "Yuxarı at",
-      "help": "Sağ oyunçunu düz yuxarı atır (aşağı qravitasiya və «Yıxılma zərərini söndür» ilə — göydən enmə).",
+      "help": "Sağ oyunçunu düz yuxarı atır (aşağı qravitasiya və «Düşmə zərərini söndür» ilə — göydən enmə).",
       "example": "Oyunçu spawn olanda «Yuxarı at» işə düşür.",
       "in": {
         "exec": {
@@ -10585,8 +10585,8 @@
     },
     "flow~while": {
       "title": "While dövrü",
-      "help": "Şərt doğru olduqca «Dövr gövdəsi» çıxışını işə salır (hər dəfə yoxlanılır; ən çox «Limit» qədər), sonra «Tamamlandı».",
-      "more": "Şərt doğru olduqca gövdəni təkrarlayır. «Limit» onu o qədər dəfədən sonra dayandırır, ona görə heç vaxt yalan olmayan şərt serveri dondura bilməz.",
+      "help": "Şərt «Bəli» olduqca «Dövr gövdəsi» çıxışını işə salır (hər dəfə yoxlanılır; ən çox «Limit» qədər), sonra «Tamamlandı».",
+      "more": "Şərt «Bəli» olduqca gövdəni təkrarlayır. «Limit» onu o qədər dəfədən sonra dayandırır, ona görə heç vaxt «Xeyr» olmayan şərt serveri dondura bilməz.",
       "risk": "Heç bitməyən dövrü «Limit» dayandırır; bu baş verəndə «Problemlər» paneli bunu deyir.",
       "example": "Raund başlayanda «While dövrü» işə düşür.",
       "in": {
@@ -11120,7 +11120,7 @@
     },
     "creature~state": {
       "title": "Məxluqun vəziyyəti",
-      "help": "Məxluqun indi nə etdiyi: 1 boşda, 2 gəzir, 3 patrul, 4 qoruyur, 5 təqib, 6 qaçır, 7 hücum, 8 axtarış, 9 ölü (0: məxluq deyil). «Ad» sözü verir (idle ... dead). Məxluq idarəsi 2 olan bot beyni lazımdır (ls_creature_ver 2); köhnədirsə, rejim bunu server logunda yazır.",
+      "help": "Məxluqun indi nə etdiyi: 1 hərəkətsiz durur, 2 gəzir, 3 patrul edir, 4 qoruyur, 5 təqib edir, 6 qaçır, 7 hücum edir, 8 axtarır, 9 ölüb (0: məxluq deyil). «Ad» sözü verir (idle ... dead). Məxluq idarəsi 2 olan bot beyni lazımdır (ls_creature_ver 2); köhnədirsə, rejim bunu server logunda yazır.",
       "example": "Raund başlayanda «Məxluqun vəziyyəti» oxunur və server konsoluna yazılır.",
       "in": {
         "creature": {
@@ -11158,7 +11158,7 @@
     },
     "creature~set_speed": {
       "title": "Məxluqun sürətini təyin et",
-      "help": "Məxluqun adi yeriş və qaçış sürətini o ölənə qədər vurur (0,2-dən 3-ə; 1 onun öz sürətidir). Qəzəb üstəlik gəlir. Məxluq idarəsi 2 olan bot beyni lazımdır (ls_creature_ver 2); köhnədirsə, rejim bunu server logunda yazır.",
+      "help": "Məxluqun adi yeriş və qaçış sürətini o ölənə qədər əmsala vurur (0,2-dən 3-ə; 1 onun öz sürətidir). Qəzəb üstəlik gəlir. Məxluq idarəsi 2 olan bot beyni lazımdır (ls_creature_ver 2); köhnədirsə, rejim bunu server logunda yazır.",
       "example": "Raund başlayanda «Məxluqun sürətini təyin et» işə düşür.",
       "in": {
         "exec": {
@@ -11187,7 +11187,7 @@
     },
     "creature~set_tier": {
       "title": "Məxluqun səviyyəsini təyin et",
-      "help": "Məxluqu 0-dan 3-ə səviyyəyə qaldırır (2: sarı qabıq, 3: qırmızı-narıncı və bir az böyük), spawn açarı tier kimi; canı öz payını saxlayır. Məxluq idarəsi 2 olan bot beyni lazımdır (ls_creature_ver 2); köhnədirsə, rejim bunu server logunda yazır.",
+      "help": "Məxluqun səviyyəsini 0-3 edir (2: sarı qabıq, 3: qırmızı-narıncı və bir az böyük), spawn açarı tier kimi; canının faizi dəyişmir. Məxluq idarəsi 2 olan bot beyni lazımdır (ls_creature_ver 2); köhnədirsə, rejim bunu server logunda yazır.",
       "example": "Raund başlayanda «Məxluqun səviyyəsini təyin et» işə düşür.",
       "in": {
         "exec": {
@@ -11215,9 +11215,9 @@
       }
     },
     "creature~flee_to": {
-      "title": "Məxluqu qaçır",
-      "help": "Məxluqu bir yerə qaçırdır (qoşulan entity, nöqtə və ya bu adda entity).",
-      "example": "Raund başlayanda «Məxluqu qaçır» işə düşür.",
+      "title": "Məxluqu qaçmağa göndər",
+      "help": "Məxluqu bir yerə qaçmağa məcbur edir (qoşulan entity, nöqtə və ya bu adda entity).",
+      "example": "Raund başlayanda «Məxluqu qaçmağa göndər» işə düşür.",
       "in": {
         "exec": {
           "help": "Bu düyünü işə salır."
@@ -11546,7 +11546,7 @@
       }
     },
     "timer~clear": {
-      "title": "Taymeri təmizlə",
+      "title": "Taymeri ləğv et",
       "help": "Taymeri dayandırır: «Gecikmə», «Təkrarla», «Geri sayım», «Funksiya ilə taymer qur» və ya «Hadisə ilə taymer qur» düyününün «Taymer» çıxışı.",
       "in": {
         "exec": {
@@ -11645,7 +11645,7 @@
     },
     "logic~select": {
       "title": "Seç",
-      "help": "Şərt doğrudursa A-nı, yoxsa B-ni seçir.",
+      "help": "Şərt «Bəli» olanda A-nı, yoxsa B-ni seçir.",
       "in": {
         "cond": {
           "label": "A-nı seç",
@@ -11766,9 +11766,9 @@
       }
     },
     "math~clamp": {
-      "title": "Hüdudla",
+      "title": "Məhdudlaşdır",
       "help": "Ədədi «Min» ilə «Maks» arasında saxlayır.",
-      "example": "Raund başlayanda «Hüdudla» oxunur və server konsoluna yazılır.",
+      "example": "Raund başlayanda «Məhdudlaşdır» oxunur və server konsoluna yazılır.",
       "in": {
         "a": {
           "label": "Dəyər",
@@ -11979,9 +11979,9 @@
       }
     },
     "text~contains": {
-      "title": "Mətn varmı?",
+      "title": "Mətndə varmı?",
       "help": "B A-nın içində haradasa varmı (böyük-kiçik hərf fərq etmir)?",
-      "example": "Raund başlayanda «Mətn varmı?» oxunur və server konsoluna yazılır.",
+      "example": "Raund başlayanda «Mətndə varmı?» oxunur və server konsoluna yazılır.",
       "in": {
         "a": {
           "label": "Mətn",
@@ -12601,7 +12601,7 @@
     },
     "struct~make": {
       "title": "Struktur yarat",
-      "help": "Sahələrindən struktur. Hər sahə bir dəyərdir (ədəd, bəli/xeyr, mətn, vektor, rəng, fayl (model, sprayt, səs və ya dekal), oyunçu, entity və ya entity tipi (NPC, məxluq, mərmi...), komanda, taymer, səs dövrəsi və ya enum); siyahı üçün strukturun massivi.",
+      "help": "Sahələrindən struktur. Hər sahə bir dəyərdir (ədəd, bəli/xeyr, mətn, vektor, rəng, fayl (model, sprayt, səs və ya dekal), oyunçu, entity və ya entity tipi (NPC, məxluq, mərmi...), komanda, taymer, təkrarlanan səs və ya enum); siyahı üçün strukturun massivi.",
       "out": {
         "out": {
           "label": "Struktur",
@@ -12745,11 +12745,11 @@
       "params": {
         "which": {
           "label": "Kim",
-          "help": "Birini seçin: Oyundakı hamı, Bütün sağlar, Bütün ölülər, Terrorçular, Antiterrorçular, Sağ terrorçular, Sağ antiterrorçular, Botlar, İnsanlar (bot deyil).",
+          "help": "Birini seçin: Oyundakı hamı, Bütün sağ oyunçular, Bütün ölü oyunçular, Terrorçular, Antiterrorçular, Sağ terrorçular, Sağ antiterrorçular, Botlar, İnsanlar (bot deyil).",
           "choices": {
             "all": "Oyundakı hamı",
-            "alive": "Bütün sağlar",
-            "dead": "Bütün ölülər",
+            "alive": "Bütün sağ oyunçular",
+            "dead": "Bütün ölü oyunçular",
             "t": "Terrorçular",
             "ct": "Antiterrorçular",
             "alive_t": "Sağ terrorçular",
@@ -13616,7 +13616,7 @@
     },
     "eng~nightvision": {
       "title": "Gecə görmə",
-      "help": "Oyunçuya gecə görmə cihazı verir və ya alır, yaxud onu yandırır və ya söndürür (lazımsa əvvəlcə verir). Counter-Strike və Condition Zero-da eynidir.",
+      "help": "Oyunçuya gecə görmə cihazı verir və ya geri alır, yaxud onu yandırır və ya söndürür (lazımsa əvvəlcə verir). Counter-Strike və Condition Zero-da eynidir.",
       "example": "Oyunçu spawn olanda «Gecə görmə» işə düşür.",
       "in": {
         "exec": {
@@ -13635,10 +13635,10 @@
       "params": {
         "do": {
           "label": "Əməl",
-          "help": "Birini seçin: Cihazı ver, Cihazı al, Yandır, Söndür.",
+          "help": "Birini seçin: Cihazı ver, Cihazı geri al, Yandır, Söndür.",
           "choices": {
             "give": "Cihazı ver",
-            "take": "Cihazı al",
+            "take": "Cihazı geri al",
             "on": "Yandır",
             "off": "Söndür"
           }
@@ -13776,7 +13776,7 @@
     },
     "eng~soundtrack": {
       "title": "Saundtrek oxut",
-      "help": "Half-Life saundtrekindən treki hamıya və ya bir oyunçuya oxudur (oyunun öz musiqi faylları, xəritənin trigger_cdaudio-su kimi), istənilsə dövrə ilə; və ya dayandırır. Oyunçular onu yalnız oyunlarında saundtrek varsa eşidir (Steam-in Half-Life faylları ilə var).",
+      "help": "Half-Life saundtrekindən treki hamıya və ya bir oyunçuya oxudur (oyunun öz musiqi faylları, xəritənin trigger_cdaudio-su kimi), istənilsə təkrarlayaraq; və ya dayandırır. Oyunçular onu yalnız oyunlarında saundtrek varsa eşidir (Steam-in Half-Life faylları ilə var).",
       "more": "Treklər Half-Life saundtrekinindir, oyunun nömrələdiyi kimi nömrələnib (birincisi 2-dir). Səs oyunçunun öz musiqi səviyyəsidir (ayarlarda MP3 volume).",
       "example": "Raund başlayanda «Saundtrek oxut» işə düşür.",
       "in": {
@@ -13836,7 +13836,7 @@
           }
         },
         "loop": {
-          "label": "Dövrə",
+          "label": "Təkrarlansın",
           "help": "Açıq və ya bağlı."
         }
       }
@@ -14269,7 +14269,7 @@
     },
     "wpn~recoil": {
       "title": "Geri təpmə",
-      "help": "Oyunçu atəş açanda baxışının nə qədər tullandığını dəyişir: 0 yox, 0,5 yarı, 1 normal, 2 iki qat. «Ölümdə sıfırla»: öləndə 1-ə qayıdır.",
+      "help": "Oyunçu atəş açanda baxışın nə qədər təkan aldığını dəyişir: 0 yox, 0,5 yarı, 1 normal, 2 iki qat. «Ölümdə sıfırla»: öləndə 1-ə qayıdır.",
       "more": "Hər atəşin verdiyi baxış təkanını dəyişir. Səpələnmə (güllələrin hara getdiyi) oyunun özününküdür və dəyişmir.",
       "example": "Oyunçu spawn olanda «Geri təpmə» işə düşür.",
       "in": {
@@ -14327,7 +14327,7 @@
     "save~text_set": {
       "title": "Mətni saxla",
       "help": "Bu oyunçu üçün mətni xəritələr və restartlar arasında saxlayır (63 hərfə qədər).",
-      "more": "Rejimin öz faylında, «Saxlanmış dəyər» düyününün dəyərləri ilə yanaşı saxlanılır (5 saniyə ərzində və xəritənin sonunda yazılır; çökmə bütöv bir fayl qoyur). Oyunçular Steam ID-ləri ilə, botlar və LAN oyunçuları adları ilə tanınır.",
+      "more": "Rejimin öz faylında, «Saxlanmış dəyər» düyününün dəyərləri ilə yanaşı saxlanılır (5 saniyə ərzində və xəritənin sonunda yazılır; çökmədə də fayl bütöv qalır). Oyunçular Steam ID-ləri ilə, botlar və LAN oyunçuları adları ilə tanınır.",
       "example": "Oyunçu spawn olanda «Mətni saxla» işə düşür.",
       "in": {
         "exec": {
@@ -14443,7 +14443,7 @@
         },
         "name": {
           "label": "Ad",
-          "help": "Son görüldüyü ad (botlar və LAN oyunçuları: saxlandıqları ad)."
+          "help": "Son görüldüyü ad (botlar və LAN oyunçuları: yadda saxlanıldıqları ad)."
         },
         "value": {
           "label": "Dəyər",
@@ -14990,7 +14990,7 @@
     },
     "bots~avoid": {
       "title": "Botlar sahədən qaçsın",
-      "help": "Botların uzaq durduğu yeri işarələyir: radiuslu «Mövqe» və ya «Entity-də» (onunla birlikdə hərəkət edir: daşıyıcı, yanan oyunçu, trigger zonası; o yox olanda bitir). «Güc» 1-10: 5 və yuxarı olanda orada dayanmırlar, aşağı olanda yalnız yanından yol salırlar. «Saniyə»: 0 — «Botlar qaçmağı dayandırsın» gələnə qədər. Hansı botlar: bütün botlar və ya bir komandanınkılar (daşıyıcının öz komandası çıxarıla bilər). Eyni etiket yenə onu yerindən tərpədir və ya dəyişir. Bot beyni eyni anda 32 sahə saxlayır.",
+      "help": "Botların uzaq durduğu yeri işarələyir: radiuslu «Mövqe» və ya «Entity-də» (onunla birlikdə hərəkət edir: daşıyıcı, yanan oyunçu, trigger zonası; o yox olanda bitir). «Güc» 1-10: 5 və yuxarı olanda orada dayanmırlar, aşağı olanda sadəcə onu yan keçirlər. «Saniyə»: 0 — «Botlar qaçmağı dayandırsın» gələnə qədər. Hansı botlar: bütün botlar və ya bir komandanınkılar (daşıyıcının öz komandası çıxarıla bilər). Eyni etiket yenə onu yerindən tərpədir və ya dəyişir. Bot beyni eyni anda 32 sahə saxlayır.",
       "example": "Raund başlayanda «Botlar sahədən qaçsın» işə düşür.",
       "in": {
         "exec": {
@@ -15061,7 +15061,7 @@
     },
     "col~on_landed": {
       "title": "Oyunçu yerə düşdü",
-      "help": "Oyunçu yıxılandan sonra yerə düşəndə işə düşür: nə qədər sürətlə düşürdü (saniyədə vahid; 580-dən çox olsa zərər verir) və oyunun buna görə verdiyi yıxılma zərəri («Yıxılma zərərini söndür» ilə və ya yıxılma zərəri bağlıdırsa 0). Kiçik tullanmalar sayılmır.",
+      "help": "Oyunçu hündürdən düşüb yerə enəndə işə düşür: nə qədər sürətlə düşürdü (saniyədə vahid; 580-dən çox olsa zərər verir) və oyunun buna görə verdiyi düşmə zərəri («Düşmə zərərini söndür» ilə və ya düşmə zərəri bağlıdırsa 0). Kiçik tullanmalar sayılmır.",
       "example": "«Oyunçu yerə düşdü» düyünü verdiyi hər şeyi server konsoluna yazır.",
       "out": {
         "then": {
@@ -15089,7 +15089,7 @@
     },
     "damage~deal": {
       "title": "Zərər vur",
-      "help": "Oyunçuya və ya zərər ala bilən istənilən entity-yə (sınan obyekt, NPC, məxluq) «Miqdar» qədər zərər vurur, sanki bunu «Hücum edən» edib: öldürmələr, kill feed, xallar və «Oyunçu zərər aldı» / «Oyunçu öldü» adi qaydada sayılır. «Hücum edən» yoxdursa: bunu dünya edib. «Növ» nə kimi sayıldığıdır (yanıq, yıxılma...); «Dəymə zonası» haradır (başa zərbə kill feed-də headshot kimi görünür; miqdar vurulmur). «Zirehə baxma» açıq deyilsə, zireh öz payını alır.",
+      "help": "Oyunçuya və ya zərər ala bilən istənilən entity-yə (sınan obyekt, NPC, məxluq) «Miqdar» qədər zərər vurur, sanki bunu «Hücum edən» edib: öldürmələr, kill feed, xallar və «Oyunçu zərər aldı» / «Oyunçu öldü» adi qaydada sayılır. «Hücum edən» yoxdursa: bunu dünya edib. «Növ» nə kimi sayıldığıdır (yanıq, düşmə...); «Dəymə zonası» haradır (başa zərbə kill feed-də headshot kimi görünür; miqdar artırılmır). «Zirehə baxma» açıq deyilsə, zireh öz payını alır.",
       "example": "Raund başlayanda «Zərər vur» işə düşür.",
       "in": {
         "exec": {
@@ -15120,14 +15120,14 @@
         },
         "kind": {
           "label": "Növ",
-          "help": "Birini seçin: Ümumi, Güllə, Kəsik (bıçaq), Yanıq, Partlayış, Yıxılma, Elektrik zərbəsi, Əzilmə, Zəhər, Donma.",
+          "help": "Birini seçin: Ümumi, Güllə, Kəsik (bıçaq), Yanıq, Partlayış, Düşmə, Elektrik zərbəsi, Əzilmə, Zəhər, Donma.",
           "choices": {
             "generic": "Ümumi",
             "bullet": "Güllə",
             "slash": "Kəsik (bıçaq)",
             "burn": "Yanıq",
             "blast": "Partlayış",
-            "fall": "Yıxılma",
+            "fall": "Düşmə",
             "shock": "Elektrik zərbəsi",
             "crush": "Əzilmə",
             "poison": "Zəhər",
@@ -15291,7 +15291,7 @@
     },
     "msg~big_hud": {
       "title": "Böyük HUD mətni",
-      "help": "Ekranda böyük mətn (director HUD: «HUD mətni göstər» düyünündəkindən böyük, öz yerləri var), bir oyunçuya və ya hamıya, mövqedə (X və Y 0-dan 1-ə; -1 mərkəzləyir), rəngdə, effektlə, bir neçə saniyəlik. Qoşulan «Dəyər» mətndən sonra gəlir.",
+      "help": "Ekranda böyük mətn (director HUD: «HUD mətni göstər» düyünündəkindən böyük, öz yerləri var), bir oyunçuya və ya hamıya, mövqedə (X və Y 0-dan 1-ə; -1 mərkəzləyir), rəngdə, effektlə, bir neçə saniyəliyə. Qoşulan «Dəyər» mətndən sonra gəlir.",
       "example": "Raund başlayanda «Böyük HUD mətni» işə düşür.",
       "in": {
         "exec": {
@@ -15443,7 +15443,7 @@
     },
     "player~push": {
       "title": "İtələ",
-      "help": "Oyunçunu və ya entity-ni itələyir: nişan aldığı, baxdığı (üfüqi) tərəfə, qoşulan «İstiqamət» üzrə, nöqtədən uzağa və ya düz yuxarı, «Güc» qədər (saniyədə vahid). «Əlavə et» sürətini saxlayıb üstünə gəlir; «Əvəz et» onu təyin edir. «Qaldır» bir az yuxarı təkan əlavə edir ki, yerdəkilər sürtünmədən ilişməsin. Tullanma platformaları, cəld sıçrayışlar, geri itələmə.",
+      "help": "Oyunçunu və ya entity-ni itələyir: nişan aldığı, baxdığı (üfüqi) tərəfə, qoşulan «İstiqamət» üzrə, nöqtədən uzağa və ya düz yuxarı, «Güc» qədər (saniyədə vahid). «Sürətinə əlavə et» indiki sürəti saxlayıb üstünə əlavə edir; «Sürətini əvəz et» onu yenisi ilə əvəz edir. «Qaldır» bir az yuxarı təkan əlavə edir ki, yerdəkilər sürtünmədən ilişməsin. Tullanma platformaları, cəld sıçrayışlar, geri itələmə.",
       "example": "Raund başlayanda «İtələ» işə düşür.",
       "in": {
         "exec": {
@@ -15657,7 +15657,7 @@
     },
     "ent~play_anim": {
       "title": "Animasiya oxut",
-      "help": "Propda, NPC-də və ya istənilən model entity-sində animasiya (modelinin adına və ya nömrəsinə görə sequence) oxudur, sürətlə (1 normal), əvvəldən və ya yox; «Dövrə» birdəfəlik animasiyanı hər «Uzunluq» saniyədən bir yenidən oxudur (dövrəli olanlar özləri dövr edir). Yeriyən oyunçuları, məxluqları və NPC-ləri oyun animasiya edir və onlar geri qayıdacaq.",
+      "help": "Propda, NPC-də və ya istənilən model entity-sində animasiya (modelinin adına və ya nömrəsinə görə sequence) oxudur, sürətlə (1 normal), əvvəldən və ya yox; «Təkrarlansın» birdəfəlik animasiyanı hər «Uzunluq» saniyədən bir yenidən oxudur (təkrarlanan animasiyalar özləri təkrarlanır). Yeriyən oyunçuları, məxluqları və NPC-ləri oyun animasiya edir və onlar geri qayıdacaq.",
       "example": "Raund başlayanda «Animasiya oxut» işə düşür.",
       "in": {
         "exec": {
@@ -15691,19 +15691,19 @@
           "help": "Açıq və ya bağlı."
         },
         "loop": {
-          "label": "Dövrə",
+          "label": "Təkrarlansın",
           "help": "Açıq və ya bağlı."
         },
         "length": {
-          "label": "Uzunluq (saniyə, «Dövrə» üçün)",
+          "label": "Uzunluq (saniyə, «Təkrarlansın» üçün)",
           "help": "0,1 ilə 60 arası ədəd."
         }
       }
     },
     "ent~attach": {
-      "title": "Bağla",
-      "help": "Entity-ni (prop, sprayt, NPC) oyunçunun və ya başqa entity-nin arxasınca getdirir, sürüşməni saxlayaraq (X irəli dünyaya görədir, onun baxışına görə yox) və ya modelinin bağlantı nöqtəsində (0-dan 3-ə) o nöqtəni izləyərək. «Bağlantını aç» işə düşəndə, valideyn silinəndə və ya öləndə (istənilibsə) və ya bağlanan silinəndə buraxılır.",
-      "example": "Raund başlayanda «Bağla» işə düşür.",
+      "title": "Bərkit",
+      "help": "Entity-ni (prop, sprayt, NPC) oyunçunun və ya başqa entity-nin ardınca hərəkət etdirir, sürüşməni saxlayaraq (X irəli dünyaya görədir, onun baxışına görə yox) və ya modelinin bağlantı nöqtəsində (0-dan 3-ə) o nöqtəni izləyərək. «Bağlantını aç» işə düşəndə, valideyn silinəndə və ya öləndə (istənilibsə) və ya bərkidilən silinəndə buraxılır.",
+      "example": "Raund başlayanda «Bərkit» işə düşür.",
       "in": {
         "exec": {
           "help": "Bu düyünü işə salır."
@@ -15746,7 +15746,7 @@
     },
     "ent~detach": {
       "title": "Bağlantını aç",
-      "help": "«Bağla» ilə bağlanmış entity-ni buraxır; olduğu yerdə qalır («Düşsün» açıqdırsa, düşür).",
+      "help": "«Bərkit» ilə bərkidilmiş entity-ni buraxır; olduğu yerdə qalır («Düşsün» açıqdırsa, düşür).",
       "example": "Raund başlayanda «Bağlantını aç» işə düşür.",
       "in": {
         "exec": {
@@ -15897,7 +15897,7 @@
     },
     "game~voice_rules": {
       "title": "Səsli çat qaydaları",
-      "help": "Səsli çatda kim kimi eşidir: hamı, yalnız komanda yoldaşları, ölülər yalnız ölüləri, sağlar yalnız sağları, və ya yalnız müəyyən məsafədəkilər (0: istənilən məsafə, digər qaydalarla). Tamaşaçılar tamaşaçıları eşidir. «Səs istisnası» bir oyunçu üçün bunu dəyişir; «Səsini bağla (mute)» yenə susdurur.",
+      "help": "Səsli çatda kim kimi eşidir: hamı, yalnız komanda yoldaşları, ölülər yalnız ölüləri, dirilər yalnız diriləri, və ya yalnız müəyyən məsafədəkilər (0: istənilən məsafə, digər qaydalarla). Tamaşaçılar tamaşaçıları eşidir. «Səs istisnası» bir oyunçu üçün bunu dəyişir; «Səsini bağla (mute)» yenə susdurur.",
       "example": "Raund başlayanda «Səsli çat qaydaları» işə düşür.",
       "in": {
         "exec": {
@@ -15912,11 +15912,11 @@
       "params": {
         "who": {
           "label": "Kim eşidir",
-          "help": "Birini seçin: Hamı hamını eşidir, Yalnız komanda yoldaşları, Ölülər ölülərlə, sağlar sağlarla; Komanda yoldaşları, ölülər də ölülərlə; Yalnız məsafə daxilində.",
+          "help": "Birini seçin: Hamı hamını eşidir, Yalnız komanda yoldaşları, Ölülər ölülərlə, dirilər dirilərlə; Komanda yoldaşları, ölülər də ölülərlə; Yalnız məsafə daxilində.",
           "choices": {
             "all": "Hamı hamını eşidir",
             "team": "Yalnız komanda yoldaşları",
-            "life": "Ölülər ölülərlə, sağlar sağlarla",
+            "life": "Ölülər ölülərlə, dirilər dirilərlə",
             "team_life": "Komanda yoldaşları, ölülər də ölülərlə",
             "near": "Yalnız məsafə daxilində"
           }
@@ -16357,7 +16357,7 @@
     },
     "game~start_vote": {
       "title": "Səsvermə başlat",
-      "help": "Hamıya (və ya komandaya, ya da sağlara) bir neçə saniyəlik 2-8 cavablı sual verir; sonra qalib cavabın çıxışı, «Bərabərlik» və ya «Səs yoxdur» işə düşür. «Botlar səs verir» açıqdırsa, botlar təsadüfi səs verir. Eyni anda yalnız bir səsvermə, heç vaxt serverin xəritə və ya rejim səsverməsinin üstündən yox (onda «Səs yoxdur» işə düşür). «Səs sayı» nəticəni oxuyur.",
+      "help": "Hamıya (və ya komandaya, ya da sağ qalanlara) bir neçə saniyəliyə 2-8 cavablı sual verir; sonra qalib cavabın çıxışı, «Bərabərlik» və ya «Səs yoxdur» işə düşür. «Botlar səs verir» açıqdırsa, botlar təsadüfi səs verir. Eyni anda yalnız bir səsvermə, heç vaxt serverin xəritə və ya rejim səsverməsinin üstündən yox (onda «Səs yoxdur» işə düşür). «Səs sayı» nəticəni oxuyur.",
       "example": "Raund başlayanda «Səsvermə başlat» işə düşür.",
       "in": {
         "exec": {
@@ -16495,7 +16495,7 @@
     },
     "hostage~follow": {
       "title": "Girov izləsin",
-      "help": "Girovu oyunçunun arxasınca getdirir (sanki onun üstündə USE basıb), istənilən komandadan.",
+      "help": "Girovu oyunçunun ardınca getməyə məcbur edir (sanki oyunçu onun üstündə USE basıb), istənilən komandadan.",
       "example": "Oyunçu spawn olanda «Girov izləsin» işə düşür.",
       "in": {
         "exec": {
@@ -16637,8 +16637,8 @@
     },
     "fx~beam_ents": {
       "title": "Entity-lər arasında şüa",
-      "help": "Bir oyunçudan və ya entity-dən digərinə, ikisi hərəkət etdikcə onları izləyən, bir neçə saniyəlik şüa. Bir server kadrında 24-dən çox effekt buraxılır (debugger bunu deyir), ona görə eyni anda çoxu oyunçuların oyununu boğa bilməz.",
-      "risk": "Hər şüa hər oyunçunun oyununda müvəqqəti effektdir, onların ortaq limiti var; bir server kadrında 24 effektdən sonra qalanları buraxılır.",
+      "help": "Bir oyunçudan və ya entity-dən digərinə, ikisi hərəkət etdikcə onları izləyən, bir neçə saniyəlik şüa. Bir server kadrında 24-dən sonrakı effektlər atlanır (debugger bunu deyir), ona görə eyni anda çoxu oyunçuların oyununu boğa bilməz.",
+      "risk": "Hər şüa hər oyunçunun oyununda müvəqqəti effektdir, onların ortaq limiti var; bir server kadrında 24 effektdən sonra qalanları atlanır.",
       "example": "Raund başlayanda «Entity-lər arasında şüa» işə düşür.",
       "in": {
         "exec": {
@@ -16686,7 +16686,7 @@
     },
     "fx~icon_over": {
       "title": "Oyunçunun üstündə ikon",
-      "help": "Oyunçunun başı üstündə üzən sprayt (oyunun özününkü, məsələn sprites/iplayervip.spr, və ya sizinki), bir neçə saniyəlik və ya silinənə qədər (0), hamı, bir komanda və ya yalnız «Baxan» görür. «Sil» o oyunçudan ikonları götürür.",
+      "help": "Oyunçunun başı üstündə üzən sprayt (oyunun özününkü, məsələn sprites/iplayervip.spr, və ya sizinki), bir neçə saniyəliyə və ya silinənə qədər (0), hamı, bir komanda və ya yalnız «Baxan» görür. «Sil» o oyunçudan ikonları götürür.",
       "more": "İkon onu görən hər kəsin ekranında oyunçunun başını izləyir. Komandanın görməsi — göstərildiyi andakı komanda deməkdir. Serverdə olmayan sprayt faylı buraxılır (heç nə görünmür).",
       "example": "Oyunçu spawn olanda «Oyunçunun üstündə ikon» işə düşür.",
       "in": {
@@ -16927,8 +16927,8 @@
     },
     "world~fog": {
       "title": "Duman təyin et",
-      "help": "Hamı və ya bir oyunçu üçün rəngli və qalınlıqlı duman (qalınlıq 0: yoxdur), respawn-larda qalır. Oyunçunun renderindən asılıdır: OpenGL onu çəkir, software rejimi yox.",
-      "more": "OpenGL dumanı çəkir; software render yox. Qalınlıq 0,001-dən 0,005-ə yüngül çən; 0,02 və yuxarı bir az aralıdakı şeyləri gizlədir.",
+      "help": "Hamı və ya bir oyunçu üçün seçilən rəngdə və sıxlıqda duman (sıxlıq 0: duman yoxdur), respawn-larda qalır. Oyunçunun renderindən asılıdır: OpenGL onu çəkir, software rejimi yox.",
+      "more": "OpenGL dumanı çəkir; software render yox. Sıxlıq 0,001-dən 0,005-ə yüngül çən; 0,02 və yuxarı bir az aralıdakı şeyləri gizlədir.",
       "risk": "Qalın duman oyunçuları insanlardan gizlədir, botlardan yox.",
       "example": "Raund başlayanda «Duman təyin et» işə düşür.",
       "in": {
@@ -16959,7 +16959,7 @@
           "help": "0 ilə 255 arası ədəd."
         },
         "density": {
-          "label": "Qalınlıq",
+          "label": "Sıxlıq",
           "help": "0 ilə 0,05 arası ədəd."
         }
       }
@@ -17407,9 +17407,9 @@
       }
     },
     "snd~loop": {
-      "title": "Səsi dövrə ilə oxut",
-      "help": "Bir yerdə və ya entity-nin üstündə, «Səsi dayandır» onun tutacağını alana qədər (və ya raund entity ilə bitənə qədər) oxumağa davam edən səs. Dövrə nöqtələri olan .wav özü dövr edir; olmayan üçün «Hər (saniyə) yenidən oxut» təyin edin. Eyni anda neçəsinin oxunduğu rejim ayarıdır («Limitlər»: Eyni anda dövrəli səslər, başlanğıcda 16). Mono .wav faylları işlədin: stereo fayl oxunduğu yerdən yox, oyunçunun başının içində eşidilir. Öz səsləriniz (sound/custom/...wav) xəritə ilə yüklənir və dərc edəndə rejimlə birlikdə gedir.",
-      "example": "Raund başlayanda «Səsi dövrə ilə oxut» işə düşür.",
+      "title": "Səsi təkrarlayaraq oxut",
+      "help": "Bir yerdə və ya entity-nin üstündə, «Səsi dayandır» onun tutacağını alana qədər (və ya raund entity ilə bitənə qədər) oxumağa davam edən səs. Loop nöqtələri olan .wav özü təkrarlanır; olmayan üçün «Hər (saniyə) yenidən oxut» təyin edin. Eyni anda neçəsinin oxunduğu rejim ayarıdır («Limitlər»: Eyni anda təkrarlanan səslər, başlanğıcda 16). Mono .wav faylları işlədin: stereo fayl oxunduğu yerdən yox, oyunçunun başının içində eşidilir. Öz səsləriniz (sound/custom/...wav) xəritə ilə yüklənir və dərc edəndə rejimlə birlikdə gedir.",
+      "example": "Raund başlayanda «Səsi təkrarlayaraq oxut» işə düşür.",
       "in": {
         "exec": {
           "help": "Bu düyünü işə salır."
@@ -17445,7 +17445,7 @@
         },
         "out": {
           "label": "Tutacaq",
-          "help": "Tutacaq: dövrəli səs («Səs dövrəsi» tipi, sonra dayandırmaq üçün)."
+          "help": "Tutacaq: təkrarlanan səs («Təkrarlanan səs» tipi, sonra dayandırmaq üçün)."
         }
       },
       "params": {
@@ -17472,22 +17472,22 @@
           }
         },
         "every": {
-          "label": "Hər (saniyə) yenidən oxut (0: özü dövr edir)",
+          "label": "Hər (saniyə) yenidən oxut (0: özü təkrarlanır)",
           "help": "0 ilə 600 arası ədəd. Eyni adlı pinə kabel qoşulubsa, onun dəyəri işlədilir."
         }
       }
     },
     "snd~stop": {
       "title": "Səsi dayandır",
-      "help": "«Səsi dövrə ilə oxut» səsini (tutacağı ilə), entity-nin kanalında oxunanı və ya oyunçunun indi eşitdiyi bütün səsləri dayandırır.",
+      "help": "«Səsi təkrarlayaraq oxut» səsini (tutacağı ilə), entity-nin kanalında oxunanı və ya oyunçunun indi eşitdiyi bütün səsləri dayandırır.",
       "example": "Raund başlayanda «Səsi dayandır» işə düşür.",
       "in": {
         "exec": {
           "help": "Bu düyünü işə salır."
         },
         "loop": {
-          "label": "Dövrə tutacağı",
-          "help": "Dövrə tutacağı: entity (xəritədəki obyekt). İstəyə bağlı."
+          "label": "Təkrarlanan səsin tutacağı",
+          "help": "Təkrarlanan səsin tutacağı: entity (xəritədəki obyekt). İstəyə bağlı."
         },
         "ent": {
           "label": "Entity",
@@ -17506,9 +17506,9 @@
       "params": {
         "what": {
           "label": "Dayandır",
-          "help": "Birini seçin: Dövrəli səs (tutacaq), Entity-nin kanalı, Oyunçunun eşitdiyi hər şey.",
+          "help": "Birini seçin: Təkrarlanan səs (tutacaq), Entity-nin kanalı, Oyunçunun eşitdiyi hər şey.",
           "choices": {
-            "loop": "Dövrəli səs (tutacaq)",
+            "loop": "Təkrarlanan səs (tutacaq)",
             "entity": "Entity-nin kanalı",
             "player": "Oyunçunun eşitdiyi hər şey"
           }
@@ -17530,7 +17530,7 @@
     },
     "ent~spawn_entity": {
       "title": "Entity yarat",
-      "help": "Oyunun entity-lərindən birini sizin açarlarınızla yaradır (xəritədəki kimi açar=dəyər cütləri, aralarında |: model=sprites/glow01.spr|rendercolor=255 0 0|targetname=door_fx). Yalnız oyun gedərkən yaratmaq təhlükəsiz olan siniflər siyahıdadır: effektlər, səslər, markerlər, relay-lər, götürülən əşyalar. Heç vaxt oyunçular, worldspawn, game_* server idarələri və ya əmr icra edən heç nə. Açarlarında adı çəkilən fayllar xəritə ilə yüklənir; serverdə olmayan buraxılır, heç vaxt çökmə olmur. Harada: «Entity-də» (onun yeri, «Lokal sürüşmə» ilə öz irəli, sağ və yuxarı istiqamətində sürüşdürülür; «Entity-nin baxdığı tərəfə çevril» açıqdırsa, entity ilə eyni tərəfə baxır, «Fırlanma sürüşməsi» qədər döndərilir) və ya «Mövqedə». «Fırlanma (pitch, yaw, roll)» baxış istiqamətini birbaşa təyin edir; «Sürət vektoru» onu hərəkətə gətirir (hərəkətsiz şey sonra düşür və sürüşür); «Miqyas» modellərin və sprite-ların ölçüsünü təyin edir. Yer doludursa (Unreal-da Spawn Collision Handling): Həmişə yarat, toqquşmaya baxma (Unreal-da Always Spawn: ilişib qala bilər); Yaxında yer axtar, amma həmişə yarat (Adjust If Possible But Always Spawn); Yaxında yer axtar, yenə doludursa yaratma (Adjust If Possible But Don't Spawn If Colliding); Yer doludursa yaratma (Do Not Spawn); və ya Hər N saniyədən bir, ən çox M dəfə yenidən cəhd et (0: yer boşalana qədər). Yaxında — maks məsafə daxilində deməkdir; «Yeri dəyişdi» onun yerinin dəyişdiyini bildirir. Çıxışlar: «Sonra» dərhal davam edir; «Yarandı» o yarananda, «Alınmadı» cəhdlər dayananda işə düşür (təkrar cəhdlə bunlar gec gələ bilər); «Entity», «Uğurlu», «Yeri dəyişdi» və «Uğursuzluq səbəbi» (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) ehtiyat variant, məsələn başqa yer sınamağa imkan verir. Toqquşma (model sinfi: cycler_sprite, cycler): Sinfin etdiyi kimi, Yox (içindən keçmək olar), Qutu, yalnız oyunçular və ya Qutu, oyunçular və güllələr: modelin öz ölçüsündə qutu. İşləyərkən hər iki qutu güllələri də saxlayır (mühərrikdə entity üçün yalnız oyunçulara bərk olan yoxdur; xəritə redaktorunda yalnız oyunçular üçün görünməz CLIP brush-dır).",
+      "help": "Oyunun entity-lərindən birini sizin açarlarınızla yaradır (xəritədəki kimi açar=dəyər cütləri, aralarında |: model=sprites/glow01.spr|rendercolor=255 0 0|targetname=door_fx). Yalnız oyun gedərkən yaratmaq təhlükəsiz olan siniflər siyahıdadır: effektlər, səslər, markerlər, relay-lər, götürülən əşyalar. Heç vaxt oyunçular, worldspawn, game_* server idarələri və ya əmr icra edən heç nə. Açarlarında adı çəkilən fayllar xəritə ilə yüklənir; serverdə olmayan buraxılır, heç vaxt çökmə olmur. Harada: «Entity-də» (onun yeri, «Lokal sürüşmə» ilə öz irəli, sağ və yuxarı istiqamətində sürüşdürülür; «Entity-nin baxdığı tərəfə çevril» açıqdırsa, entity ilə eyni tərəfə baxır, «Fırlanma sürüşməsi» qədər döndərilir) və ya «Mövqedə». «Fırlanma (pitch, yaw, roll)» baxış istiqamətini birbaşa təyin edir; «Sürət vektoru» onu hərəkətə gətirir (hərəkətsiz şey sonra düşür və sürüşür); «Miqyas» modellərin və spraytların ölçüsünü təyin edir. Yer doludursa (Unreal-da Spawn Collision Handling): Həmişə yarat, toqquşmaya baxma (Unreal-da Always Spawn: ilişib qala bilər); Yaxında yer axtar, amma həmişə yarat (Adjust If Possible But Always Spawn); Yaxında yer axtar, yenə doludursa yaratma (Adjust If Possible But Don't Spawn If Colliding); Yer doludursa yaratma (Do Not Spawn); və ya Hər N saniyədən bir, ən çox M dəfə yenidən cəhd et (0: yer boşalana qədər). «Yaxında» — «Yaxın yer üçün maks məsafə» daxilində deməkdir; «Yeri dəyişdi» onun yerinin dəyişdiyini bildirir. Çıxışlar: «Sonra» dərhal davam edir; «Yarandı» o yarananda, «Alınmadı» cəhdlər dayananda işə düşür (təkrar cəhdlə bunlar gec gələ bilər); «Entity», «Uğurlu», «Yeri dəyişdi» və «Uğursuzluq səbəbi» (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) ilə ehtiyat variant sınaya bilərsiniz, məsələn, başqa yer. Toqquşma (model sinfi: cycler_sprite, cycler): Sinfin etdiyi kimi, Yox (içindən keçmək olar), Qutu, yalnız oyunçular və ya Qutu, oyunçular və güllələr: modelin öz ölçüsündə qutu. İşləyərkən hər iki qutu güllələri də saxlayır (mühərrikdə entity üçün yalnız oyunçulara bərk olan yoxdur; xəritə redaktorunda yalnız oyunçular üçün görünməz CLIP brush-dır).",
       "example": "Raund başlayanda «Entity yarat» işə düşür və nəticəsi yazılır.",
       "in": {
         "exec": {
@@ -17620,7 +17620,7 @@
             "trigger_relay": "Relay (trigger_relay)",
             "multi_manager": "Multi manager (multi_manager)",
             "armoury_entity": "Yerdə silah (armoury_entity: item=0..29)",
-            "item_healthkit": "Aptek (item_healthkit)",
+            "item_healthkit": "Tibbi çanta (item_healthkit)",
             "item_battery": "Batareya (item_battery)"
           }
         },
@@ -17673,7 +17673,7 @@
     },
     "ent~spawn_weapon": {
       "title": "Yerə silah qoy",
-      "help": "Yerdə uzanan, xəritənin özününkü kimi götürülən silah və ya əşya: istənilən Counter-Strike silahı, qumbara, zireh və ya qalxan (qalxan və siyahıda M249-dan sonrakı silahlar Loner-Strike-ın game DLL-ini tələb edir). Ehtiyat patron götürəndə onunla verilir (-1: oyunun adi miqdarı). «Qayıtma (saniyə)» götürüləndən o qədər saniyə sonra onu qaytarır (0: növbəti raundda, oyun etdiyi kimi). Harada: «Entity-də» (onun yeri, «Lokal sürüşmə» ilə öz irəli, sağ və yuxarı istiqamətində sürüşdürülür; «Entity-nin baxdığı tərəfə çevril» açıqdırsa, entity ilə eyni tərəfə baxır, «Fırlanma sürüşməsi» qədər döndərilir) və ya «Mövqedə». «Fırlanma (pitch, yaw, roll)» baxış istiqamətini birbaşa təyin edir; «Sürət vektoru» onu hərəkətə gətirir (hərəkətsiz şey sonra düşür və sürüşür); «Miqyas» modellərin və sprite-ların ölçüsünü təyin edir. Yer doludursa (Unreal-da Spawn Collision Handling): Həmişə yarat, toqquşmaya baxma (Unreal-da Always Spawn: ilişib qala bilər); Yaxında yer axtar, amma həmişə yarat (Adjust If Possible But Always Spawn); Yaxında yer axtar, yenə doludursa yaratma (Adjust If Possible But Don't Spawn If Colliding); Yer doludursa yaratma (Do Not Spawn); və ya Hər N saniyədən bir, ən çox M dəfə yenidən cəhd et (0: yer boşalana qədər). Yaxında — maks məsafə daxilində deməkdir; «Yeri dəyişdi» onun yerinin dəyişdiyini bildirir. Çıxışlar: «Sonra» dərhal davam edir; «Yarandı» o yarananda, «Alınmadı» cəhdlər dayananda işə düşür (təkrar cəhdlə bunlar gec gələ bilər); «Entity», «Uğurlu», «Yeri dəyişdi» və «Uğursuzluq səbəbi» (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) ehtiyat variant, məsələn başqa yer sınamağa imkan verir.",
+      "help": "Yerdə uzanan, xəritənin özününkü kimi götürülən silah və ya əşya: istənilən Counter-Strike silahı, qumbara, zireh və ya qalxan (qalxan və siyahıda M249-dan sonrakı silahlar Loner-Strike-ın game DLL-ini tələb edir). Ehtiyat patron götürəndə onunla verilir (-1: oyunun adi miqdarı). «Qayıtma (saniyə)» götürüləndən o qədər saniyə sonra onu qaytarır (0: növbəti raundda, oyun etdiyi kimi). Harada: «Entity-də» (onun yeri, «Lokal sürüşmə» ilə öz irəli, sağ və yuxarı istiqamətində sürüşdürülür; «Entity-nin baxdığı tərəfə çevril» açıqdırsa, entity ilə eyni tərəfə baxır, «Fırlanma sürüşməsi» qədər döndərilir) və ya «Mövqedə». «Fırlanma (pitch, yaw, roll)» baxış istiqamətini birbaşa təyin edir; «Sürət vektoru» onu hərəkətə gətirir (hərəkətsiz şey sonra düşür və sürüşür); «Miqyas» modellərin və spraytların ölçüsünü təyin edir. Yer doludursa (Unreal-da Spawn Collision Handling): Həmişə yarat, toqquşmaya baxma (Unreal-da Always Spawn: ilişib qala bilər); Yaxında yer axtar, amma həmişə yarat (Adjust If Possible But Always Spawn); Yaxında yer axtar, yenə doludursa yaratma (Adjust If Possible But Don't Spawn If Colliding); Yer doludursa yaratma (Do Not Spawn); və ya Hər N saniyədən bir, ən çox M dəfə yenidən cəhd et (0: yer boşalana qədər). «Yaxında» — «Yaxın yer üçün maks məsafə» daxilində deməkdir; «Yeri dəyişdi» onun yerinin dəyişdiyini bildirir. Çıxışlar: «Sonra» dərhal davam edir; «Yarandı» o yarananda, «Alınmadı» cəhdlər dayananda işə düşür (təkrar cəhdlə bunlar gec gələ bilər); «Entity», «Uğurlu», «Yeri dəyişdi» və «Uğursuzluq səbəbi» (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) ilə ehtiyat variant sınaya bilərsiniz, məsələn, başqa yer.",
       "example": "Raund başlayanda «Yerə silah qoy» işə düşür və nəticəsi yazılır.",
       "in": {
         "exec": {
@@ -17852,7 +17852,7 @@
           "help": "1 ilə 8192 arası ədəd. Eyni adlı pinə kabel qoşulubsa, onun dəyəri işlədilir."
         },
         "alive": {
-          "label": "Yalnız sağlar",
+          "label": "Yalnız sağ olanlar",
           "help": "Açıq və ya bağlı."
         },
         "team": {
@@ -17896,7 +17896,7 @@
           "help": "1 ilə 16.384 arası ədəd."
         },
         "alive": {
-          "label": "Yalnız sağlar",
+          "label": "Yalnız sağ olanlar",
           "help": "Açıq və ya bağlı."
         },
         "team": {
@@ -18093,7 +18093,7 @@
     },
     "math~map_range": {
       "title": "Aralığı köçür",
-      "help": "Bir aralıqdakı dəyər başqasına köçürülür: «Giriş min»..«Giriş maks» «Çıxış min»..«Çıxış maks» olur («Hüdudla» onu içəridə saxlayır).",
+      "help": "Bir aralıqdakı dəyər başqasına köçürülür: «Giriş min»..«Giriş maks» «Çıxış min»..«Çıxış maks» olur («Məhdudlaşdır» onu içəridə saxlayır).",
       "example": "Raund başlayanda «Aralığı köçür» oxunur və server konsoluna yazılır.",
       "in": {
         "a": {
@@ -18145,7 +18145,7 @@
           "help": "-100.000 ilə 100.000 arası ədəd. Eyni adlı pinə kabel qoşulubsa, onun dəyəri işlədilir."
         },
         "clamp": {
-          "label": "Hüdudla",
+          "label": "Məhdudlaşdır",
           "help": "Açıq və ya bağlı."
         }
       }
@@ -18262,7 +18262,7 @@
     },
     "flow~nearly_equal": {
       "title": "Təxminən bərabərdirmi?",
-      "help": "A ilə B arasındakı fərq «Dözümlülük» daxilindədirmi (riyazi hesablamadan çıxan, nadir hallarda tam bərabər olan ədədlər üçün)?",
+      "help": "A ilə B arasındakı fərq «Yol verilən fərq» daxilindədirmi (riyazi hesablamadan çıxan, nadir hallarda tam bərabər olan ədədlər üçün)?",
       "example": "Raund başlayanda «Təxminən bərabərdirmi?» oxunur və server konsoluna yazılır.",
       "in": {
         "a": {
@@ -18274,8 +18274,8 @@
           "help": "B: ədəd. Boş qalsa, ayardakı dəyər işlədilir."
         },
         "tol": {
-          "label": "Dözümlülük",
-          "help": "Dözümlülük: ədəd. Boş qalsa, ayardakı dəyər işlədilir."
+          "label": "Yol verilən fərq",
+          "help": "Yol verilən fərq: ədəd. Boş qalsa, ayardakı dəyər işlədilir."
         }
       },
       "out": {
@@ -18294,7 +18294,7 @@
           "help": "-100.000 ilə 100.000 arası ədəd. Eyni adlı pinə kabel qoşulubsa, onun dəyəri işlədilir."
         },
         "tol": {
-          "label": "Dözümlülük",
+          "label": "Yol verilən fərq",
           "help": "0 ilə 100.000 arası ədəd. Eyni adlı pinə kabel qoşulubsa, onun dəyəri işlədilir."
         }
       }
@@ -19232,7 +19232,7 @@
     },
     "debug~draw_line": {
       "title": "Debug xətti çək",
-      "help": "Nəyin harada olduğunu görmək üçün bir neçə saniyəlik A-dan B-yə xətt çəkir. Yalnız test zamanı göstərilir («Test oyunu» və sınaq oyunu); hazır rejim heç nə çəkmir.",
+      "help": "Nəyin harada olduğunu görmək üçün A-dan B-yə bir neçə saniyəlik xətt çəkir. Yalnız test zamanı göstərilir («Test oyunu» və sınaq oyunu); hazır rejim heç nə çəkmir.",
       "example": "Raund başlayanda «Debug xətti çək» işə düşür.",
       "in": {
         "exec": {
@@ -19274,7 +19274,7 @@
     },
     "debug~draw_box": {
       "title": "Debug qutusu çək",
-      "help": "Bir neçə saniyəlik iki qarşı künc arasında qutu çəkir. Yalnız test zamanı göstərilir («Test oyunu» və sınaq oyunu); hazır rejim heç nə çəkmir.",
+      "help": "İki qarşı künc arasında bir neçə saniyəlik qutu çəkir. Yalnız test zamanı göstərilir («Test oyunu» və sınaq oyunu); hazır rejim heç nə çəkmir.",
       "example": "Raund başlayanda «Debug qutusu çək» işə düşür.",
       "in": {
         "exec": {
@@ -19316,7 +19316,7 @@
     },
     "debug~draw_point": {
       "title": "Debug nöqtəsi çək",
-      "help": "Bir neçə saniyəlik nöqtə ətrafında kiçik qutu çəkir. Yalnız test zamanı göstərilir («Test oyunu» və sınaq oyunu); hazır rejim heç nə çəkmir.",
+      "help": "Nöqtə ətrafında bir neçə saniyəlik kiçik qutu çəkir. Yalnız test zamanı göstərilir («Test oyunu» və sınaq oyunu); hazır rejim heç nə çəkmir.",
       "example": "Raund başlayanda «Debug nöqtəsi çək» işə düşür.",
       "in": {
         "exec": {
@@ -19494,7 +19494,7 @@
     },
     "cast~npc": {
       "title": "NPC kimi",
-      "help": "Cast: bu entity NPC-dirmi (ls_npc, gm_components)? Bu növ kimi «Uğurlu», yoxsa «Alınmadı». Entity kabeli bu növdən pinə gedəndə bir kliklə düzəliş.",
+      "help": "Cast: bu entity NPC-dirmi (ls_npc, gm_components)? Elədirsə, onu bu növ kimi verib «Uğurlu» çıxışına, yoxsa «Alınmadı» çıxışına gedir. Entity kabeli bu növ pinə qoşulanda bir kliklə düzəliş budur.",
       "example": "Raund başlayanda «NPC kimi» işə düşür.",
       "in": {
         "exec": {
@@ -19522,7 +19522,7 @@
     },
     "cast~projectile": {
       "title": "Mərmi kimi",
-      "help": "Cast: bu entity mərmidirmi («Mərmi yarat» düyünününkü)? Bu növ kimi «Uğurlu», yoxsa «Alınmadı». Entity kabeli bu növdən pinə gedəndə bir kliklə düzəliş.",
+      "help": "Cast: bu entity mərmidirmi («Mərmi yarat» düyünününkü)? Elədirsə, onu bu növ kimi verib «Uğurlu» çıxışına, yoxsa «Alınmadı» çıxışına gedir. Entity kabeli bu növ pinə qoşulanda bir kliklə düzəliş budur.",
       "example": "Raund başlayanda «Mərmi kimi» işə düşür.",
       "in": {
         "exec": {
@@ -19550,7 +19550,7 @@
     },
     "cast~volume": {
       "title": "Trigger zonası kimi",
-      "help": "Cast: bu entity trigger zonasıdırmı («Trigger zonası yarat» düyünününkü)? Bu növ kimi «Uğurlu», yoxsa «Alınmadı». Entity kabeli bu növdən pinə gedəndə bir kliklə düzəliş.",
+      "help": "Cast: bu entity trigger zonasıdırmı («Trigger zonası yarat» düyünününkü)? Elədirsə, onu bu növ kimi verib «Uğurlu» çıxışına, yoxsa «Alınmadı» çıxışına gedir. Entity kabeli bu növ pinə qoşulanda bir kliklə düzəliş budur.",
       "example": "Raund başlayanda «Trigger zonası kimi» işə düşür.",
       "in": {
         "exec": {
@@ -19578,7 +19578,7 @@
     },
     "cast~objmarker": {
       "title": "Hədəf markeri kimi",
-      "help": "Cast: bu entity hədəf markeridirmi? Bu növ kimi «Uğurlu», yoxsa «Alınmadı». Entity kabeli bu növdən pinə gedəndə bir kliklə düzəliş.",
+      "help": "Cast: bu entity hədəf markeridirmi? Elədirsə, onu bu növ kimi verib «Uğurlu» çıxışına, yoxsa «Alınmadı» çıxışına gedir. Entity kabeli bu növ pinə qoşulanda bir kliklə düzəliş budur.",
       "example": "Raund başlayanda «Hədəf markeri kimi» işə düşür.",
       "in": {
         "exec": {
@@ -19606,7 +19606,7 @@
     },
     "cast~component": {
       "title": "Komponent kimi",
-      "help": "Cast: bu entity gm_components komponentlərindən biridirmi (istənilən növ)? Bu növ kimi «Uğurlu», yoxsa «Alınmadı». Entity kabeli bu növdən pinə gedəndə bir kliklə düzəliş.",
+      "help": "Cast: bu entity gm_components komponentlərindən biridirmi (istənilən növ)? Elədirsə, onu bu növ kimi verib «Uğurlu» çıxışına, yoxsa «Alınmadı» çıxışına gedir. Entity kabeli bu növ pinə qoşulanda bir kliklə düzəliş budur.",
       "example": "Raund başlayanda «Komponent kimi» işə düşür.",
       "in": {
         "exec": {

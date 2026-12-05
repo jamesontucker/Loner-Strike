@@ -6,7 +6,7 @@
   "reset": "Sıfırla",
   "resetting": "Sıfırlanır…",
   "resettingShared": "Bot və əyləncə ayarları sıfırlanır…",
-  "note": "Çətinlik dəyişəndə botlar yenidən əlavə olunur ki, onu dərhal götürsünlər.",
+  "note": "Çətinlik dəyişəndə botlar yenidən əlavə olunur ki, yeni çətinlik dərhal tətbiq olunsun.",
   "learn": "Bu xəritəni öyrən",
   "starting": "Başladılır…",
   "unknownMap": "Botlar {{map}} xəritəsini hələ tanımır. Öyrənmək bir neçə dəqiqə çəkir. Oyun dayana bilər, sonra xəritə yenidən başlayır.",
@@ -98,7 +98,7 @@
     "removeAskShared": "{{name}} bu kompüterdən silinsin? {{size}} boşalacaq. Yenidən endirənə qədər oyununuz və lokal serverləriniz «AI ilə söhbət» funksiyasını itirəcək.",
     "playNote": "Burada oynadığınız oyunlar üçün. Hər serverin öz açarı onun «AI və səs» tabındadır.",
     "voiceNote": "Botlara səsli əmrlər bir az aşağıdadır.",
-    "messagePlaceholder": "sen botsan?",
+    "messagePlaceholder": "sən botsan?",
     "modelChoice": "Model",
     "tierLight": "Yüngül",
     "tierFull": "Tam",
@@ -161,6 +161,6 @@
     "habits": "Vərdişlər və qəribəliklər",
     "team": "Komanda və heyət",
     "voting": "Xəritə səsverməsi",
-    "advanced": "Ətraflı"
+    "advanced": "Əlavə ayarlar"
   }
 }

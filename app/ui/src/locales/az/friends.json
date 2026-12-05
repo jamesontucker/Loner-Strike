@@ -43,8 +43,8 @@
     "hamachi": "Hamachi köhnə virtual LAN-dır, çoxları hələ də oyunlar üçün işlədir. Hamı şəbəkənizə ID və parolla qoşulur; pulsuz şəbəkələr 5 nəfər tutur."
   },
   "invite": {
-    "join": "{{game}} oyunumuza qoşul.",
-    "joinNamed": "{{game}} oyunumuza qoşul: «{{name}}».",
+    "join": "{{game}} oyunuma qoşul.",
+    "joinNamed": "{{game}} oyunuma qoşul: «{{name}}».",
     "lanTab": "Oyunda «Find Servers», sonra «LAN» aç və qoşul. Ya da konsolu (~) açıb yaz:",
     "browser": "Bunu brauzerin ünvan sətrinə yapışdır, Steam oyunu açıb qoşulacaq:",
     "console": "Ya da oyunda konsolu (~) açıb yaz:",
@@ -55,11 +55,11 @@
   "copyFailed": "Kopyalamaq alınmadı. Mətni seçib özünüz kopyalayın.",
   "noAddress": "Bu kompüterin şəbəkə ünvanını tapmaq alınmadı.",
   "which": {
-    "title": "Sizin oyununuz və ya dedicated server",
+    "title": "Sizin oyununuz və ya ayrıca server",
     "yours": "Dostlar oynadığınız oyuna qoşulur: serveriniz sizin oyununuzdur. Çıxanda, oyunu dəyişəndə və ya oyununuz çökəndə hamı düşür.",
-    "dedicated": "Böyük qrup və ya bütöv axşam üçün dedicated server işə salın: o, bu kompüterdə və ya icarə maşında öz-özünə işləyir, siz isə hamı kimi oynayırsınız.",
-    "make": "Dedicated server yarat",
-    "which": "Hansını seçim?"
+    "dedicated": "Böyük qrup və ya bütöv axşam üçün ayrıca server (dedicated) işə salın: o, bu kompüterdə və ya icarə maşında öz-özünə işləyir, siz isə hamı kimi oynayırsınız.",
+    "make": "Ayrıca server yarat",
+    "which": "Hansını seçməli?"
   },
   "changeFailed": "Paylaşmanı dəyişmək alınmadı. Yenidən cəhd edin.",
   "unreachable": "Tətbiqə qoşulmaq alınmadı.",
@@ -88,7 +88,7 @@
     "sameNote": "Eyni Wi-Fi və ya eyni routerə kabellə qoşulma.",
     "startServer": "Serveri başladın",
     "startGame": "Oyununuzu başladın",
-    "mac": "Dost ilk dəfə qoşulanda Mac oyun (CrossOver) üçün gələn bağlantılara icazə verilsinmi deyə soruşa bilər: «Allow» basın.",
+    "mac": "Dost ilk dəfə qoşulanda Mac oyun (CrossOver) üçün gələn bağlantılara icazə verilsinmi deyə soruşa bilər: «Allow» düyməsini basın.",
     "windows": "İlk dəfə Windows oyunu firewall-dan buraxmağı soruşa bilər: şəxsi şəbəkələrdə icazə verin. Dostlar yenə görmürsə, Windows bu Wi-Fi-ı ictimai saya bilər: «Settings > Network & internet» bölməsində Wi-Fi-ı açıb «Private network» seçin.",
     "join": "Dostlar LAN tabından qoşulur",
     "joinNote": "Counter-Strike-da <b>Find Servers</b> və <b>LAN</b> tabını açın, serveriniz oradadır.",
@@ -111,13 +111,13 @@
   },
   "playit": {
     "account": "Pulsuz playit.gg hesabı yaradın",
-    "accountInfo": "playit.gg oyun trafikini öz serverlərindən keçirir, ona görə routerə toxunmursunuz və dostlar heç nə quraşdırmır. Ping relay-in məsafəsindən asılı olaraq «Birbaşa»dan bir az yüksəkdir.",
+    "accountInfo": "playit.gg oyun trafikini öz serverlərindən keçirir, ona görə routerə toxunmursunuz və dostlar heç nə quraşdırmır. Ping relay-in məsafəsindən asılı olaraq «Birbaşa» variantından bir az yüksəkdir.",
     "done": "Hazırdır.",
     "signUp": "<link>playit.gg-də qeydiyyatdan keçin</link>, sonra göndərdikləri e-poçtu təsdiqləyin. Pulsuz plan kifayətdir.",
     "connect": "Bu kompüteri hesabınıza qoşun",
     "disconnect": "Ayır",
     "disconnecting": "Ayrılır…",
-    "disconnectAsk": "playit.gg-dən ayrılsın? Yenidən təsdiqləməli olacaqsınız.",
+    "disconnectAsk": "Bu kompüter playit.gg-dən ayrılsın? Yenidən təsdiqləməli olacaqsınız.",
     "retry": "Yenidən cəhd et",
     "connecting": "Qoşulur…",
     "approve": "Bu kompüteri təsdiqləmək üçün playit.gg-ni açın",

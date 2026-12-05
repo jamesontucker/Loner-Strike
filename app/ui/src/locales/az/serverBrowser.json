@@ -68,7 +68,7 @@
     "secure": "Qorunur",
     "notSecure": "Qorunmur",
     "playerName": "Oyunçunun adı",
-    "score": "Hesab",
+    "score": "Frag",
     "time": "Vaxt",
     "nobodysOnRightNow": "Hazırda heç kim yoxdur.",
     "password": "Parol",
@@ -95,9 +95,9 @@
   },
   "empty": {
     "noServersAreOnThe": "Hazırda siyahıda server yoxdur. «Serverlər» bölməsində birini açın və onun «Kim qoşula bilər» tabında «Loner-Strike server siyahısında» ayarını açın.",
-    "noFavoritesYetAddA": "Hələ seçilmiş yoxdur. Serveri ünvanı ilə əlavə edin və ya başqa tabda birini seçib «Seçilmişlərə əlavə et» basın.",
+    "noFavoritesYetAddA": "Hələ seçilmiş yoxdur. Serveri ünvanı ilə əlavə edin və ya başqa tabda birini seçib «Seçilmişlərə əlavə et» düyməsini basın.",
     "serversYouJoinFromHere": "Buradan qoşulduğunuz serverlər burada görünür.",
-    "noGamesFoundOnYour": "Şəbəkənizdə oyun tapılmadı. Oyunun digər kompüterdə işlədiyini və hər ikinizin eyni Wi-Fi-da olduğunu yoxlayın, sonra «Hamısını yenilə» basın."
+    "noGamesFoundOnYour": "Şəbəkənizdə oyun tapılmadı. Oyunun digər kompüterdə işlədiyini və hər ikinizin eyni Wi-Fi-da olduğunu yoxlayın, sonra «Hamısını yenilə» düyməsini basın."
   },
   "tabs": {
     "internet": "İnternet",

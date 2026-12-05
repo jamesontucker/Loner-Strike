@@ -11,7 +11,7 @@
     "opening": "Açılır: {{game}}…",
     "closeAsk": "{{game}} açıqdır (menyuda və ya başqa serverdə). Bağlanıb oyun başladılsın?",
     "closeAskMap": "{{game}} açıqdır (menyuda və ya başqa serverdə). Bağlanıb {{map}} xəritəsində başladılsın?",
-    "restartAndStart": "Yenidən başlat və başla",
+    "restartAndStart": "Bağla və yenidən başlat",
     "starting": "Başladılır: {{game}}…",
     "startingOn": "Başladılır: {{game}}, xəritə {{map}}…",
     "restarting": "Yenidən başladılır: {{game}}…",
@@ -62,7 +62,7 @@
     "map": "Xəritə",
     "mapInfo": "Əvvəlcə son oynanılan və seçilmiş xəritələr, sonra bu rejim üçün hazırlanmış xəritələr gəlir. Siyahını açıb axtarmaq üçün yazın.",
     "timeLimit": "Vaxt limiti",
-    "timeLimitInfo": "Növbəti xəritəyə qədər bir xəritə nə qədər davam edir. «Yoxdur» seçilsə, siz dəyişənə qədər oynanılır.",
+    "timeLimitInfo": "Növbəti xəritəyə keçənə qədər bir xəritənin nə qədər oynanacağı. «Yoxdur» seçilsə, siz dəyişənə qədər eyni xəritə oynanılır.",
     "asMode": "Rejimdə olduğu kimi",
     "none": "Yoxdur",
     "noBots": "Yoxdur",
@@ -127,7 +127,7 @@
     "whichMaps": "Hansı xəritələr",
     "finding": "Bu rejim üçün xəritələr axtarılır…",
     "noneForMode": "Bu rejim üçün hazırlanmış xəritə hələ görünmür, ona görə bütün xəritələr göstərilir.",
-    "noMatch": "Burada «{{q}}» ilə uyğun xəritə yoxdur.",
+    "noMatch": "Burada «{{q}}» sorğusuna uyğun xəritə yoxdur.",
     "changeTo": "Bu xəritəyə keç: {{map}}",
     "changeToAny": "Xəritəyə keç"
   }

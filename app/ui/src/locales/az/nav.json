@@ -38,7 +38,7 @@
   "needsGame": "Oyun lazımdır",
   "yourGame": "Sizin oyununuz",
   "gameSwitch": {
-    "back": "Öz oyununuza qayıdın",
+    "back": "Öz oyunuma qayıt",
     "backThenSwitch": "Öz oyununuza qayıdın, sonra bu oyuna keçin: {{game}}"
   },
   "mine": {

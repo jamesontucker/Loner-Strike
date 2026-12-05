@@ -19,17 +19,17 @@
     "hns": "T-lər gizlənir, CT-lər bıçaqla axtarır",
     "paintball": "Bir dəymə - çıxırsınız; sizi vuran çıxanda qayıdırsınız",
     "kreedz": "Tək dırmanma: taymer, checkpoint-lər, top 15",
-    "deathrun": "Biri tələləri işə salır, qalanlar trassdan qaçır",
+    "deathrun": "Biri tələləri işə salır, qalanlar trassı keçir",
     "jailbreak": "Məhbuslar və gözətçilər: komandirin əmrləri, üsyançılar, son istəklər",
     "fun": "Əyləncə xəritələri: xəritənin öz düymələri, teleportları, arenaları və silahları",
     "basebuilder": "Baza tikin, zombilərdən sağ çıxın",
     "soccerjam": "Bıçaqla futbol: topu rəqibin qapısına vurun",
     "zp5": "Sniper, Assassin, Nemesis, Survivor və daha çoxu",
-    "ze": "İnsanlar qaçışa can atır, zombilər onları ovlayır",
+    "ze": "İnsanlar xilas olmağa qaçır, zombilər onları ovlayır",
     "race": "Kart və yarış xəritələri: finişə qədər və ya dövrələr, finiş sırası HUD-da",
     "shero": "Səviyyə qaldırın, superqəhrəman seçin; XP saxlanılır",
     "laststand": "Bazanı məxluq dalğalarına qarşı qoruyun",
-    "br": "Loot yığın, daralan zonadan sağ çıxın, axırıncı sağ qalan olun",
+    "br": "Qənimət yığın, daralan zonadan sağ çıxın, axırıncı sağ qalan olun",
     "br_duo": "Cütlərlə Battle Royale: yıxılsanız, partnyorunuz qaldırır",
     "br_squads": "Dörd nəfərlik dəstələrlə Battle Royale: lobbidə birləşin"
   },
@@ -78,7 +78,7 @@
     },
     "gore": {
       "name": "Ultimate gore",
-      "desc": "Qan, parçalar və sıçrayışlar"
+      "desc": "Qan, ət parçaları və qan ləkələri"
     },
     "dice": {
       "name": "Zər at",

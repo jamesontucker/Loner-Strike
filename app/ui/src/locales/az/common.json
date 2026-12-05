@@ -92,7 +92,7 @@
   "shared": {
     "onComputerOnly": "Bunu Loner-Strike işləyən kompüterdə edin.",
     "setupOnComputer": "Bunu Loner-Strike işləyən kompüterdə qurun.",
-    "signedOut": "Bu telefon artıq daxil olmayıb. Kompüterdə «Ayarlar» bölməsindəki QR kodu skan edin.",
+    "signedOut": "Bu telefonun girişi artıq keçərli deyil. Kompüterdə «Ayarlar» bölməsindəki QR kodu skan edin.",
     "unsafeValue": "Bu dəyəri oyuna göndərmək olmaz.",
     "gameUnreachable": "Oyuna qoşulmaq alınmadı.",
     "gameRefused": "Oyun bunu qəbul etmədi.",

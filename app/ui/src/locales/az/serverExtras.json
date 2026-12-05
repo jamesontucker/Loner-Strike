@@ -1,6 +1,6 @@
 {
   "serverExtras": {
-    "leaveWithoutSavingYourChanges": "Bu tabdakı dəyişiklikləri saxlamadan çıxılsın?",
+    "leaveWithoutSavingYourChanges": "Bu tabdakı dəyişiklikləri yadda saxlamadan çıxılsın?",
     "leave": "Çıx",
     "couldntReachTheApp": "Tətbiqə çatmaq alınmadı.",
     "rotationExtras": "Rotasiya və digərləri",
@@ -9,7 +9,7 @@
     "rotationAndChatSections": "Rotasiya və çat bölmələri"
   },
   "rotation": {
-    "leaveWithoutSavingYourChanges": "Bu rotasiyadakı dəyişiklikləri saxlamadan çıxılsın?",
+    "leaveWithoutSavingYourChanges": "Bu rotasiyadakı dəyişiklikləri yadda saxlamadan çıxılsın?",
     "leave": "Çıx",
     "rotationSavedItCountsFrom": "Rotasiya yadda saxlanıldı. Növbəti xəritə dəyişməsindən sayılır.",
     "removeSOwnListIt": "{{mode}} rejiminin öz siyahısı silinsin? O, buna qayıdır: {{fallback}}.",
@@ -56,8 +56,8 @@
     "missing_other": "Siyahıdakı {{count}} xəritə quraşdırılmayıb. Saxlamazdan əvvəl onları silin.",
     "removeMissing_one": "Quraşdırılmamış {{count}} xəritəni sil",
     "removeMissing_other": "Quraşdırılmamış {{count}} xəritəni sil",
-    "mapCount_one": "{{count}} xəritə. Siyahıdakı dəyişikliklər «Rotasiyanı yadda saxla» basanda saxlanılır; aşağıdakı açarlar dərhal saxlanılır.",
-    "mapCount_other": "{{count}} xəritə. Siyahıdakı dəyişikliklər «Rotasiyanı yadda saxla» basanda saxlanılır; aşağıdakı açarlar dərhal saxlanılır."
+    "mapCount_one": "{{count}} xəritə. Siyahıdakı dəyişikliklər «Rotasiyanı yadda saxla» düyməsini basanda saxlanılır; aşağıdakı açarlar dərhal saxlanılır.",
+    "mapCount_other": "{{count}} xəritə. Siyahıdakı dəyişikliklər «Rotasiyanı yadda saxla» düyməsini basanda saxlanılır; aşağıdakı açarlar dərhal saxlanılır."
   },
   "messages": {
     "messagesSaved": "Mesajlar yadda saxlanıldı",
@@ -78,7 +78,7 @@
     "random": "Təsadüfi",
     "prefix": "Prefiks",
     "server": "[Server]",
-    "shownInGreenBeforeEvery": "Hər mesajdan əvvəl yaşıl rəngdə göstərilir. Prefikssiz üçün boş qoyun.",
+    "shownInGreenBeforeEvery": "Hər mesajdan əvvəl yaşıl rəngdə göstərilir. Prefiks istəmirsinizsə, boş qoyun.",
     "noMessagesYetStartFrom": "Hələ mesaj yoxdur. Nümunədən başlayın və ya özünüz yazın.",
     "messages": "Mesajlar",
     "yourMessage": "Mesajınız",
@@ -101,20 +101,20 @@
     "count_other": "{{count}} mesaj."
   },
   "kickers": {
-    "youTheHostNeverAre": " Siz, host, heç vaxt.",
+    "youTheHostNeverAre": " Sizə (server sahibinə) də heç vaxt toxunulmur.",
     "awayPing": "AFK və ping",
     "keepSlotsFreeForPeople": "Slotları həqiqətən oynayanlar üçün boş saxlayın. Botlar heç vaxt köçürülmür və kik olunmur, immuniteti olanlar (sahiblər) da.{{host}}",
     "awayPlayers": "AFK oyunçular",
     "someoneWhoDoesntPressA": "Bir müddət düymə basmayan və siçanı tərpətməyən oyunçu tamaşaçılara keçir, sonra kik oluna bilər.",
-    "moveToSpectatorAfter": "Tamaşaçılara köçür",
+    "moveToSpectatorAfter": "Tamaşaçılara keçirmə vaxtı",
     "ofDoingNothingWhileAlive": "Sağ ikən heç nə etmədən keçən vaxt. Əvvəlcə xəbərdarlıq alırlar.",
-    "thenKickAfter": "Sonra kik et",
+    "thenKickAfter": "Sonra kik vaxtı",
     "unlessTheyJoinATeam": "Yenidən komandaya qoşulmasalar. Heç komanda seçməyən hər iki dəfə gözləyir.",
     "highPing": "Yüksək ping",
     "someoneWhoseConnectionStaysSlow": "Bağlantısı yavaş qalan oyunçu xəbərdarlıqlar, sonra kik alır. Xəritə yüklənəndə və ya qoşulandan dərhal sonra yox.",
     "pingLimit": "Ping limiti",
     "theirAveragePingOverThe": "Son 30 saniyədəki orta pingi.",
-    "kickAfter": "Kik et",
+    "kickAfter": "Kik: neçə yoxlamadan sonra",
     "checksInARowOver": "Limitdən yuxarı ardıcıl yoxlamalar, 10 saniyə aralıqla. Adminlər və moderatorlar ping üçün heç vaxt kik olunmur.",
     "never": "Heç vaxt"
   },
@@ -151,7 +151,7 @@
     "savingTheMapToGo": "Qayıdılacaq xəritə yadda saxlanılır…",
     "savingTheModeToGo": "Qayıdılacaq rejim yadda saxlanılır…",
     "whenTheServerEmpties": "Server boşalanda",
-    "onceTheLastRealPlayer": "Sonuncu real oyunçu çıxandan sonra bir az gözləyin, sonra seçdiyiniz xəritə və rejimə qayıdın. Botlar oyunçu sayılmır.",
+    "onceTheLastRealPlayer": "Sonuncu real oyunçu çıxandan sonra server bir az gözləyir, sonra seçdiyiniz xəritə və rejimə qayıdır. Botlar oyunçu sayılmır.",
     "goBackToASet": "Seçilmiş xəritəyə qayıt",
     "soTheNextPeopleTo": "Beləcə sonra qoşulanlar serveri sizin istədiyiniz kimi tapır.",
     "yourOwnGameClosesWhen": "Öz oyununuz siz çıxanda bağlanır, ona görə bu əsasən ayrıca serverdə önəmlidir.",
@@ -165,7 +165,7 @@
     "theDailyRestartIsOn": "Gündəlik restart <TabLink>Sağlamlıq</TabLink> tabındadır."
   },
   "dailyRestartSection": {
-    "theServerRestartsEveryDay": "Server hər gün {{time}} radələrində yenidən başlayır.",
+    "theServerRestartsEveryDay": "Server hər gün saat {{time}} olanda yenidən başlayır.",
     "dailyRestartIsOff": "Gündəlik restart bağlıdır",
     "dailyRestart": "Gündəlik restart",
     "runsFromThisComputerLoner": "Bu kompüterdən işləyir: həmin vaxt Loner-Strike açıq olmalıdır. Vaxt serverin yox, bu kompüterin vaxtıdır.",
@@ -207,7 +207,7 @@
     "savingTheSetting": "Ayar yadda saxlanılır…"
   },
   "sample": {
-    "fridayNightFrags": "Cümə axşamı fragları"
+    "fridayNightFrags": "Cümə gecəsi fragları"
   },
   "examples": {
     "joinOurDiscordDiscordGg": "Discord-umuza qoşulun: discord.gg/yourserver",
@@ -253,5 +253,5 @@
   },
   "savedUntilThen": "O vaxta qədər ayarlarınız burada saxlanılır, amma oyun onları işlətmir.",
   "rotationBack": "{{mode}} yenidən bunu işlədir: {{back}}.",
-  "youHostSuffix": ", siz (host)"
+  "youHostSuffix": ", siz (server sahibi)"
 }

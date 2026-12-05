@@ -20,12 +20,12 @@
     "6": "Çiterlər"
   },
   "botStyleNote": {
-    "0": "Oyunun standart botları, dəyişməz: robot kimi və proqnozlaşdırılan",
-    "4": "Yeni oyunçular: gec reaksiya verir, sprey edir və çox qaçırırlar",
+    "0": "Oyunun standart botları, olduğu kimi: robot kimi və hər addımı bəlli",
+    "4": "Yeni oyunçular: gec reaksiya verir, sprey edir və çox vura bilmirlər",
     "1": "Tipik pablik server: bir neçə güclü oyunçu, çoxu orta, bəziləri zəif",
     "8": "Hamı fərqlidir, yenidən çox yaxşıya qədər. Daimi oyunçu öz səviyyəsini saxlayır",
     "9": "LAN-da dostlar: hər səviyyə, çoxlu zarafat və birlikdə oynayırlar",
-    "2": "Komanda kimi işləyən möhkəm oyunçular",
+    "2": "Komanda kimi oynayan güclü oyunçular",
     "3": "Təcrübəli: cəld, dəqiq, qısa seriyalar",
     "10": "Yaxşı nişan, yavaş və metodik. Çox kemp edirlər və nadir danışırlar",
     "5": "Çox yaxşı və fokuslu. Döyüşlər arasında bunnyhop edirlər",

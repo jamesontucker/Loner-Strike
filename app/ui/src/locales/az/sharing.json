@@ -1,6 +1,6 @@
 {
   "post": {
-    "couldntReachTheApp": "Tətbiqə çatmaq alınmadı."
+    "couldntReachTheApp": "Tətbiqə qoşulmaq alınmadı."
   },
   "inviteBox": {
     "inviteCopied": "Dəvət kopyalandı",
@@ -61,14 +61,14 @@
     "dragAbove": "Sonra onu path-sız {{host}} route-unun üstünə sürüşdürün: Cloudflare uyğun gələn ilk route-u işlədir."
   },
   "serverReach": {
-    "helpersConnectToTheServer": "Köməkçilər serverin özünə qoşulur, beləcə bu kompüter sönülü ola bilər. Bunun üçün sizə məxsus domendə ünvan lazımdır: onu bu serverin «Sayt, endirmələr və Discord» tabında yazın.",
+    "helpersConnectToTheServer": "Köməkçilər serverin özünə qoşulur, beləcə bu kompüteri söndürə bilərsiniz. Bunun üçün sizə məxsus domendə ünvan lazımdır: onu bu serverin «Sayt, endirmələr və Discord» tabında yazın.",
     "setUpAnAddress": "Ünvan qur",
     "reachable": "Əlçatandır",
     "notReachableYet": "Hələ əlçatan deyil",
     "openWebsiteDownloadsDiscord": "«Sayt, endirmələr və Discord» aç",
     "theCloudflareRouteItUses": "İşlətdiyi Cloudflare route-u",
     "onlyInvitePeopleYouTrust": "Yalnız etibar etdiyiniz insanları dəvət edin.",
-    "helpersConnectAt": "Köməkçilər serverin özünə <code>{{url}}</code> ünvanında qoşulur, beləcə bu kompüter sönülü ola bilər.",
+    "helpersConnectAt": "Köməkçilər serverin özünə <code>{{url}}</code> ünvanında qoşulur, beləcə bu kompüteri söndürə bilərsiniz.",
     "cantReach": "Köməkçilərin tətbiqləri hələ ona orada çata bilmir. «Sayt, endirmələr və Discord» tabını yoxlayın, sonra bu tabı yenidən açın.",
     "cantReachWhy": "Köməkçilərin tətbiqləri hələ ona orada çata bilmir ({{error}}). «Sayt, endirmələr və Discord» tabını yoxlayın, sonra bu tabı yenidən açın."
   },
@@ -190,7 +190,7 @@
     "useTheSharedByThis": "{{servers}} tərəfindən paylaşılan «{{label}}» siyahısı işlədilsin? Bu serverinki onlarınkı ilə əvəz olunur.",
     "useTheSharedList": "Ortaq siyahını işlət",
     "sAreReplacedWithThis": "{{server}} serverinin «{{label}}» siyahısı bu serverinki ilə əvəz olunur. Davam edilsin?",
-    "shareThe": "«{{label}}» paylaş",
+    "shareThe": "«{{label}}» siyahısını paylaş",
     "shareAcrossServers": "Serverlər arasında paylaş",
     "changesToTheHereAre": "Buradakı «{{label}}» dəyişiklikləri işarələdiyiniz serverlərə kopyalanır, onlarınkı da bura gəlir. Modlar, plaginlər və digər ayarlar ayrı qalır.",
     "tickTheServersToShare": "Paylaşılacaq serverləri işarələyin.",
@@ -203,7 +203,7 @@
     "hours_other": "{{count}} saat əvvəl"
   },
   "shareList": {
-    "nowShares": "{{name}} indi «{{label}}» paylaşır",
+    "nowShares": "{{name}} indi «{{label}}» siyahısını paylaşır",
     "sharingWith": "«{{label}}» paylaşılır: {{name}}…",
     "keepsOwn": "{{name}} indi öz «{{label}}» siyahısını saxlayır",
     "stopping": "«{{list}}» paylaşması dayandırılır…",

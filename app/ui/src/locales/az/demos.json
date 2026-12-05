@@ -65,7 +65,7 @@
   "startingGame": "Oyun başladılır…",
   "nameCantUsedUse": "Bu adı işlətmək olmaz. Hərf, rəqəm, boşluq və - _ . ( ) [ ] işlədin.",
   "first": ", ilk 64",
-  "gameToldPlayDemo": "Oyuna yalnız sadə hərflər, rəqəmlər və - _ . ( ) [ ] ilə adlandırılmış demonu oxutmaq demək olar.",
+  "gameToldPlayDemo": "Oyun yalnız adı sadə hərf, rəqəm və - _ . ( ) [ ] ilə yazılmış demonu oxuda bilir.",
   "gameOpenOpenConsole": "Oyun açıqdır. Konsolunu açın (~ düyməsi) və yazın:",
   "gameOpenWatchTells": "Oyun açıqdır. «Bax» oyunu yenidən başlatmaq əvəzinə konsolda nə yazmalı olduğunuzu deyir.",
   "typeName": "Ad yazın.",

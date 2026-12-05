@@ -192,7 +192,7 @@
     }
   },
   "gm_hb_hold": {
-    "name": "Botlar bucaq saxlayır",
+    "name": "Botlar bucaq tutur",
     "options": {
       "0": "Açıq",
       "1": "Bağlı"
@@ -242,7 +242,7 @@
     }
   },
   "gm_hb_tilt": {
-    "name": "Botlar tilt olur və panikləyir",
+    "name": "Botlar tilt olur və panikaya düşür",
     "options": {
       "0": "Açıq",
       "1": "Bağlı"
@@ -305,7 +305,7 @@
     }
   },
   "gm_bf_salute": {
-    "name": "Botlar komandaya salam verir",
+    "name": "Botlar komanda yoldaşlarına salam verir",
     "options": {
       "0": "Açıq",
       "1": "Bağlı"
@@ -585,7 +585,7 @@
     }
   },
   "deathrun_lifesystem": {
-    "name": "Əlavə canlar",
+    "name": "Əlavə həyatlar",
     "options": {
       "0": "Yoxdur",
       "1": "Bir",
@@ -635,7 +635,7 @@
     }
   },
   "br_drop": {
-    "name": "Loot vaxtı",
+    "name": "Qənimət vaxtı",
     "options": {
       "0": "10 s",
       "1": "20 s",
@@ -669,7 +669,7 @@
     }
   },
   "lst_lives": {
-    "name": "Kabus canları",
+    "name": "Kabus rejimində həyat sayı",
     "options": {
       "0": "3",
       "1": "5",
@@ -1117,7 +1117,7 @@
     }
   },
   "mp_freezetime": {
-    "name": "Dondurma vaxtı",
+    "name": "Donma vaxtı",
     "options": {
       "0": "0 s",
       "1": "3 s",
