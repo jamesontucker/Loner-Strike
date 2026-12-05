@@ -26,6 +26,31 @@ impl PromptMode {
     }
 }
 
+/// Which of the two AI Conversation models a model is: the user picks one per computer (your own
+/// game) and per server, and the app recommends one from this computer's cores and memory.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum Tier {
+    /// Fast, works on most PCs (Qwen3.5 0.8B)
+    Light,
+    /// Better stories and conversation, needs a strong PC (Qwen3.5 2B)
+    Full,
+}
+
+impl Tier {
+    pub const ALL: [Tier; 2] = [Tier::Light, Tier::Full];
+
+    pub fn key(self) -> &'static str {
+        match self {
+            Tier::Light => "light",
+            Tier::Full => "full",
+        }
+    }
+
+    pub fn from_key(k: &str) -> Option<Tier> {
+        Tier::ALL.into_iter().find(|t| t.key() == k)
+    }
+}
+
 pub struct Model {
     pub id: &'static str,
     pub name: &'static str,
@@ -41,7 +66,19 @@ pub struct Model {
     pub url: &'static str,
     pub sha256: &'static str,
     pub mode: PromptMode,
+    /// Light or Full (what the user picks; the newest offered model of the tier is used)
+    pub tier: Tier,
+    /// The prompt layout it was trained on (gm_ai_model_fmt)
+    pub fmt: u32,
+    /// The confidence an order it writes needs (gm_ai_model_order_p)
+    pub order_p: f32,
+    /// For test builds: an environment variable naming a local .gguf (or a folder holding one)
+    /// used instead of the download, so a model can be tried before it's uploaded
+    pub local_env: Option<&'static str>,
 }
+
+/// Not uploaded yet: a model with this URL is only offered when its local_env points at a file.
+pub const NOT_UPLOADED: &str = "";
 
 pub const MODELS: &[Model] = &[
     Model {
@@ -55,6 +92,45 @@ pub const MODELS: &[Model] = &[
         url: "https://dl.lonerstrike.com/models/loner-chatty-run8-dpo-Q4_K_M.gguf",
         sha256: "08d7a643d1499bfa5856c92cdd0ab3098b024d0ca0becae6c2664708c6a47f61",
         mode: PromptMode::Trained,
+        tier: Tier::Light,
+        fmt: 8,
+        order_p: 0.7,
+        local_env: None,
+    },
+    // Light (run 9b). TODO release: upload to the mirror, put its URL here (the sha256 is the file's).
+    // Once it has a URL it replaces run 8 as Light (the newest offered model of a tier is used).
+    Model {
+        id: "loner-chatty-light-9",
+        name: "Loner-Strike Conversation Light",
+        size: 547_308_064,
+        speed: "Fast",
+        good_at: "Fast, works on most PCs.",
+        credit: "Loner-Strike's fine-tune (run 9b) of Qwen3.5 0.8B by Alibaba Cloud, Apache 2.0.",
+        page: "https://huggingface.co/Qwen/Qwen3.5-0.8B",
+        url: NOT_UPLOADED, // "https://dl.lonerstrike.com/models/loner-chatty-run9b-dpo150-Q4_K_M.gguf"
+        sha256: "42779c32b9b5bd5b893afb3df3503fef265299ff3c0e40e4b04eacebf17886a5",
+        mode: PromptMode::Trained,
+        tier: Tier::Light,
+        fmt: 9,
+        order_p: 0.8,
+        local_env: Some("LONER_STRIKE_AI_LIGHT_DIR"),
+    },
+    // Full (run 10). TODO release: upload to the mirror and put its URL here.
+    Model {
+        id: "loner-chatty-full-10",
+        name: "Loner-Strike Conversation Full",
+        size: 1_322_975_776,
+        speed: "Medium",
+        good_at: "Better stories and conversation, needs a strong PC.",
+        credit: "Loner-Strike's fine-tune (run 10) of Qwen3.5 2B by Alibaba Cloud, Apache 2.0.",
+        page: "https://huggingface.co/Qwen/Qwen3.5-2B",
+        url: NOT_UPLOADED, // "https://dl.lonerstrike.com/models/loner-chatty-run10-dpo150-Q4_K_M.gguf"
+        sha256: "c7fab55dc3fbd07c71ba3e66f22c1c953cf2f196e846f57f8d2495153b0c02ab",
+        mode: PromptMode::Trained,
+        tier: Tier::Full,
+        fmt: 9,
+        order_p: 0.8,
+        local_env: Some("LONER_STRIKE_AI_FULL_DIR"),
     },
 ];
 
@@ -62,15 +138,115 @@ pub fn model(id: &str) -> Option<&'static Model> {
     MODELS.iter().find(|m| m.id == id)
 }
 
-/// Loner-Strike's own model: the one used when the saved pick isn't in the list any more
-/// (the outside test models, removed in 1.1.1).
-pub fn trained() -> &'static Model {
-    MODELS.iter().find(|m| m.mode == PromptMode::Trained).expect("a trained model in the catalog")
+impl Model {
+    /// A test build's local file for it (local_env), when that names one: a .gguf, or a folder
+    /// with <id>.gguf, models/<id>.gguf, or a single .gguf (at the top or in models/).
+    pub fn local_file(&self) -> Option<std::path::PathBuf> {
+        let p = std::path::PathBuf::from(std::env::var_os(self.local_env?)?);
+        local_gguf(&p, self.id)
+    }
+
+    /// Whether it can be had: it's on the mirror, or a test build points at a local file.
+    pub fn offered(&self) -> bool {
+        self.url != NOT_UPLOADED || self.local_file().is_some()
+    }
+
+    /// On the mirror (what a Linux server downloads: it can't use this computer's test file).
+    pub fn uploaded(&self) -> bool {
+        self.url != NOT_UPLOADED
+    }
 }
 
-/// The model a saved pick means now: that one if it's still listed, else our own.
-pub fn picked(id: Option<&str>) -> &'static Model {
-    id.and_then(model).unwrap_or_else(trained)
+fn local_gguf(p: &std::path::Path, id: &str) -> Option<std::path::PathBuf> {
+    let is_gguf = |p: &std::path::Path| p.is_file() && p.extension().is_some_and(|x| x.eq_ignore_ascii_case("gguf"));
+    if is_gguf(p) {
+        return Some(p.to_path_buf());
+    }
+    if !p.is_dir() {
+        return None;
+    }
+    for c in [p.join(format!("{id}.gguf")), p.join("models").join(format!("{id}.gguf"))] {
+        if is_gguf(&c) {
+            return Some(c);
+        }
+    }
+    for d in [p.to_path_buf(), p.join("models")] {
+        let found: Vec<_> = std::fs::read_dir(&d).into_iter().flatten().flatten().map(|e| e.path()).filter(|x| is_gguf(x)).collect();
+        if found.len() == 1 {
+            return found.into_iter().next();
+        }
+    }
+    None
+}
+
+/// The model a tier means now: its newest offered model (`uploaded`: only ones on the mirror,
+/// for a Linux server). Light always has one (run 8 until the newer Light is uploaded).
+pub fn for_tier(t: Tier, uploaded: bool) -> Option<&'static Model> {
+    MODELS.iter().rev().find(|m| m.mode == PromptMode::Trained && m.tier == t && if uploaded { m.uploaded() } else { m.offered() })
+}
+
+/// The tiers there is a model for (both once Full is uploaded, or pointed at by a test build).
+pub fn tiers(uploaded: bool) -> Vec<Tier> {
+    Tier::ALL.into_iter().filter(|t| for_tier(*t, uploaded).is_some()).collect()
+}
+
+/// Loner-Strike's own model by default: Light's.
+pub fn trained() -> &'static Model {
+    for_tier(Tier::Light, false).or_else(|| MODELS.iter().find(|m| m.mode == PromptMode::Trained)).expect("a trained model in the catalog")
+}
+
+/// The tier a saved pick means: "light"/"full", or an older saved model id (its tier); None
+/// for nothing saved or something unknown.
+pub fn tier_of(saved: Option<&str>) -> Option<Tier> {
+    let s = saved?;
+    Tier::from_key(s).or_else(|| model(s).map(|m| m.tier))
+}
+
+/// The model a saved pick means now (`fallback`: the tier when nothing is saved): the tier's
+/// newest offered model, else Light's.
+pub fn picked_or(saved: Option<&str>, fallback: Tier) -> &'static Model {
+    let t = tier_of(saved).unwrap_or(fallback);
+    for_tier(t, false).unwrap_or_else(trained)
+}
+
+/// The model a saved pick means now, Light when nothing is saved.
+pub fn picked(saved: Option<&str>) -> &'static Model {
+    picked_or(saved, Tier::Light)
+}
+
+/// The machine a model runs on, for the recommendation.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Machine {
+    /// logical cores (threads)
+    pub cores: usize,
+    /// total memory in bytes (0: unknown)
+    pub ram: u64,
+}
+
+/// "16 GB" as a machine reports it: a little under 16 GiB (the firmware and graphics keep some).
+fn ram_at_least(ram: u64, gb: u64) -> bool {
+    ram == 0 || ram >= gb * 1024 * 1024 * 1024 * 15 / 16
+}
+
+impl Machine {
+    /// Full on 16+ logical cores and 16+ GB of memory (Full's -t 4 -tb 8 gets cores of its own,
+    /// train-run10.md section 5), otherwise Light.
+    pub fn recommended(&self) -> Tier {
+        if self.cores >= 16 && ram_at_least(self.ram, 16) {
+            Tier::Full
+        } else {
+            Tier::Light
+        }
+    }
+
+    /// Below what the tier needs (Full: 6 cores / 12 threads and 16 GB): it still works, but
+    /// replies may be slow.
+    pub fn slow_for(&self, t: Tier) -> bool {
+        match t {
+            Tier::Full => self.cores < 12 || !ram_at_least(self.ram, 16),
+            Tier::Light => self.cores < 4 || !ram_at_least(self.ram, 8),
+        }
+    }
 }
 
 /// llama.cpp's server, one build per platform, all from the same release.
@@ -131,13 +307,18 @@ mod tests {
             assert!(is_hex(m.sha256, 64), "{} sha256", m.id);
             assert!(m.size > 100_000_000 && m.size < 4_000_000_000, "{} size", m.id);
             if m.mode == PromptMode::Trained {
-                // our own models live on our mirror, one file name per version (never overwritten)
-                let file = m.url.strip_prefix("https://dl.lonerstrike.com/models/").expect("mirror URL");
-                assert!(file.ends_with(".gguf") && !file.contains('/'), "{}", m.url);
+                // our own models live on our mirror, one file name per version (never overwritten);
+                // one not uploaded yet has no URL, and only a test build's local file offers it
+                assert!(m.url != NOT_UPLOADED || m.local_env.is_some(), "{} has no URL and no local file", m.id);
+                assert!([8, 9].contains(&m.fmt) && m.order_p > 0.5 && m.order_p < 1.0, "{}", m.id);
                 assert!(m.page.starts_with("https://huggingface.co/"), "{}", m.page);
                 assert!(["Fast", "Medium", "Slower"].contains(&m.speed));
                 for s in [m.name, m.good_at, m.credit] {
                     assert!(!s.is_empty() && !s.contains('!') && !s.contains('\u{2014}'), "{s}");
+                }
+                if m.url != NOT_UPLOADED {
+                    let file = m.url.strip_prefix("https://dl.lonerstrike.com/models/").expect("mirror URL");
+                    assert!(file.ends_with(".gguf") && !file.contains('/'), "{}", m.url);
                 }
                 continue;
             }
@@ -156,6 +337,68 @@ mod tests {
         }
         assert!(model("llama32-1b").is_none(), "the outside test models are gone (1.1.1)");
         assert!(model("loner-chatty-8").is_some_and(|m| m.mode == PromptMode::Trained));
+    }
+
+    #[test]
+    fn tiers_and_picks() {
+        // Light always has a model; the shipped default stays run 8 until the newer ones have URLs
+        let light = for_tier(Tier::Light, true).expect("an uploaded Light");
+        assert!(light.uploaded() && light.tier == Tier::Light);
+        if !model("loner-chatty-light-9").unwrap().uploaded() && std::env::var_os("LONER_STRIKE_AI_LIGHT_DIR").is_none() {
+            assert_eq!(trained().id, "loner-chatty-8");
+        }
+        for m in MODELS.iter().filter(|m| m.tier == Tier::Full) {
+            assert!(m.size > 1_000_000_000 && m.fmt == 9, "{}", m.id);
+        }
+        // saved picks: a tier key, an older model id (its tier), or nothing (the fallback)
+        assert_eq!(tier_of(Some("full")), Some(Tier::Full));
+        assert_eq!(tier_of(Some("loner-chatty-8")), Some(Tier::Light));
+        assert_eq!(tier_of(Some("llama32-1b")), None);
+        assert_eq!(tier_of(None), None);
+        assert_eq!(picked(Some("light")).tier, Tier::Light);
+        // Full not offered: its pick falls back to Light's model
+        if for_tier(Tier::Full, false).is_none() {
+            assert_eq!(picked(Some("full")).tier, Tier::Light);
+            assert_eq!(tiers(false), vec![Tier::Light]);
+        }
+    }
+
+    #[test]
+    fn recommendation_by_hardware() {
+        const GB: u64 = 1024 * 1024 * 1024;
+        let m = |cores, gb: u64| Machine { cores, ram: gb * GB };
+        assert_eq!(m(16, 16).recommended(), Tier::Full);
+        assert_eq!(m(32, 64).recommended(), Tier::Full);
+        assert_eq!(Machine { cores: 16, ram: 16 * GB - 300 * 1024 * 1024 }.recommended(), Tier::Full, "16 GB as reported");
+        assert_eq!(m(12, 32).recommended(), Tier::Light);
+        assert_eq!(m(16, 8).recommended(), Tier::Light);
+        assert_eq!(m(8, 16).recommended(), Tier::Light);
+        // Full below its minimum: still allowed, with the slow note
+        assert!(!m(12, 16).slow_for(Tier::Full));
+        assert!(m(8, 32).slow_for(Tier::Full));
+        assert!(m(16, 8).slow_for(Tier::Full));
+        assert!(!m(4, 8).slow_for(Tier::Light));
+        // memory unknown: cores decide
+        assert_eq!(Machine { cores: 16, ram: 0 }.recommended(), Tier::Full);
+    }
+
+    #[test]
+    fn local_test_files() {
+        let d = std::env::temp_dir().join(format!("ls-ai-local-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&d);
+        std::fs::create_dir_all(d.join("models")).unwrap();
+        assert!(local_gguf(&d, "x").is_none());
+        // a single .gguf in models/ (a copy of the app's own folder)
+        std::fs::write(d.join("models").join("loner-chatty-8.gguf"), b"x").unwrap();
+        assert_eq!(local_gguf(&d, "x"), Some(d.join("models").join("loner-chatty-8.gguf")));
+        // its own name wins over others
+        std::fs::write(d.join("models").join("other.gguf"), b"x").unwrap();
+        assert!(local_gguf(&d, "x").is_none(), "two files and neither named: none");
+        std::fs::write(d.join("x.gguf"), b"x").unwrap();
+        assert_eq!(local_gguf(&d, "x"), Some(d.join("x.gguf")));
+        // a file named straight
+        assert_eq!(local_gguf(&d.join("models").join("other.gguf"), "x"), Some(d.join("models").join("other.gguf")));
+        let _ = std::fs::remove_dir_all(&d);
     }
 
     #[test]

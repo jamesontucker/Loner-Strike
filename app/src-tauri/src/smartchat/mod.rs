@@ -10,11 +10,18 @@
 //! page) and each dedicated server on this computer (its Entry::chatty, the server's Bots tab);
 //! a Linux server runs its own (linux.rs). llama-server only runs while a game that has it on
 //! is hosting a map (or while the Try it sheet is open), and stops when that ends or the app
-//! quits. One llama-server, with the model chosen on the Bots page, serves them all.
+//! quits. There are two models, Light and Full (catalog::Tier): your game and each server
+//! pick one (the app recommends one from this computer's cores and memory), and one
+//! llama-server runs per model in use, so switching one restarts it.
 //! When it's ready, the game's cvar gm_ai_url says where to ask ("127.0.0.1:<app port>");
 //! the plugin POSTs to /api/botchat/reply there, and gets {"text"} or 204 (use a written line).
 //! Loner-Strike's own trained model is asked by the plugin itself: gm_ai_model says where its
-//! llama-server is, gm_ai_model_slots how many slots it has (one per bot), gm_ai_model_fmt 8.
+//! llama-server is, gm_ai_model_slots how many slots it has (one per bot), gm_ai_model_fmt the
+//! prompt layout it was trained on and gm_ai_model_order_p its order gate (from the catalog).
+//!
+//! Testing: LONER_STRIKE_AI_DIR moves the whole folder, LONER_STRIKE_AI_FMT overrides the
+//! prompt layout, and LONER_STRIKE_AI_LIGHT_DIR / LONER_STRIKE_AI_FULL_DIR point Light and Full
+//! at a local .gguf (or a folder with one), so they can be tried before they're uploaded.
 
 pub mod catalog;
 pub mod linux;
@@ -44,13 +51,19 @@ const LOAD_TIMEOUT: Duration = Duration::from_secs(120);
 /// The Try it sheet keeps the server up while it's open; it says so every 20 s.
 const TRIAL_KEEPALIVE: Duration = Duration::from_secs(60);
 
+/// One llama-server: a model in use somewhere (your game or a server can each pick Light or
+/// Full, so up to one per model runs).
+struct Running {
+    server: runtime::Server,
+    started: Instant,
+    ready: bool,
+}
+
 #[derive(Default)]
 struct Runner {
-    server: Option<runtime::Server>,
-    started: Option<Instant>,
-    ready: bool,
-    /// the model that failed to run, and why (not retried until something changes)
-    failed: Option<(String, String)>,
+    running: Vec<Running>,
+    /// models that failed to run, and why (not retried until something changes)
+    failed: std::collections::HashMap<String, String>,
     /// the Try it sheet: its model and when it last said it's still open
     trial: Option<(&'static Model, Instant)>,
     /// what gm_ai_url was last seen or set to in each game, and when it was checked
@@ -60,6 +73,12 @@ struct Runner {
     /// games where this app set gm_ai_model (only those are cleared again: a server's own
     /// llama-server setting is left alone)
     model_set: std::collections::HashSet<String>,
+}
+
+impl Runner {
+    fn get(&self, id: &str) -> Option<&Running> {
+        self.running.iter().find(|r| r.server.model.id == id)
+    }
 }
 
 static RUN: Mutex<Option<Runner>> = Mutex::new(None);
@@ -81,6 +100,9 @@ struct Download {
     /// what to switch on once it's downloaded: "play" (your own game) or a local server's id
     /// (the switch turned on before the model was there)
     turn_on: Vec<String>,
+    /// what switches to this model once it's downloaded ("play" or a local server's id): it was
+    /// picked (Light or Full) before it was there, and the one in use stays until then
+    choose: Vec<String>,
 }
 
 static DOWNLOAD: Mutex<Option<Download>> = Mutex::new(None);
@@ -88,14 +110,15 @@ static DOWNLOAD: Mutex<Option<Download>> = Mutex::new(None);
 fn download_json() -> Value {
     match DOWNLOAD.lock().unwrap_or_else(|e| e.into_inner()).as_ref() {
         Some(d) => json!({"id": d.id, "percent": if d.total > 0 { (d.got * 100 / d.total).min(100) } else { 0 }, "got": d.got, "total": d.total,
-                          "done": d.done, "error": d.error, "turn_on": d.turn_on}),
+                          "done": d.done, "error": d.error, "turn_on": d.turn_on, "choose": d.choose}),
         None => Value::Null,
     }
 }
 
-/// Downloads `m` (and llama.cpp) in the background; `turn_on` is switched on when it's done.
-/// Asked again while the same model is downloading, it only adds `turn_on` to that download.
-fn start_download(m: &'static Model, turn_on: Option<String>) -> Result<(), String> {
+/// Downloads `m` (and llama.cpp) in the background; `turn_on` is switched on and `choose`
+/// switched to it when it's done. Asked again while the same model is downloading, it only adds
+/// them to that download.
+fn start_download(m: &'static Model, turn_on: Option<String>, choose: Option<String>) -> Result<(), String> {
     {
         let mut d = DOWNLOAD.lock().unwrap_or_else(|e| e.into_inner());
         if let Some(x) = d.as_mut().filter(|d| !d.done) {
@@ -105,10 +128,13 @@ fn start_download(m: &'static Model, turn_on: Option<String>) -> Result<(), Stri
             if let Some(t) = turn_on.filter(|t| !x.turn_on.contains(t)) {
                 x.turn_on.push(t);
             }
+            if let Some(t) = choose.filter(|t| !x.choose.contains(t)) {
+                x.choose.push(t);
+            }
             return Ok(());
         }
         let rt = if runtime::server_exe().is_some() { 0 } else { catalog::runtime().map(|r| r.size).unwrap_or(0) };
-        *d = Some(Download { id: m.id.into(), got: 0, total: m.size + rt, done: false, error: None, turn_on: turn_on.into_iter().collect() });
+        *d = Some(Download { id: m.id.into(), got: 0, total: m.size + rt, done: false, error: None, turn_on: turn_on.into_iter().collect(), choose: choose.into_iter().collect() });
     }
     std::thread::spawn(move || {
         let set = |f: &dyn Fn(&mut Download)| {
@@ -120,7 +146,7 @@ fn start_download(m: &'static Model, turn_on: Option<String>) -> Result<(), Stri
             runtime::ensure_server(&|n| set(&|d| d.got = n))?;
             let base = DOWNLOAD.lock().unwrap_or_else(|e| e.into_inner()).as_ref().map(|d| d.total - m.size).unwrap_or(0);
             if !runtime::has_model(m) {
-                runtime::download(m.url, m.sha256, &runtime::model_path(m), m.name, &|n| set(&|d| d.got = base + n))?;
+                runtime::download(m.url, m.sha256, &runtime::download_path(m), m.name, &|n| set(&|d| d.got = base + n))?;
             }
             Ok::<(), String>(())
         })();
@@ -129,45 +155,82 @@ fn start_download(m: &'static Model, turn_on: Option<String>) -> Result<(), Stri
             d.got = if result.is_ok() { d.total } else { d.got };
             d.error = result.clone().err();
         });
-        // the first model downloaded is the one used, and what waited for it is switched on
-        // (the watch loop starts it from there)
+        // what waited for it switches to it (its tier), and what was to be switched on is (the
+        // watch loop starts it from there)
         if result.is_ok() {
-            let turn_on = DOWNLOAD.lock().unwrap_or_else(|e| e.into_inner()).as_ref().map(|d| d.turn_on.clone()).unwrap_or_default();
+            let (turn_on, choose) = DOWNLOAD.lock().unwrap_or_else(|e| e.into_inner()).as_ref().map(|d| (d.turn_on.clone(), d.choose.clone())).unwrap_or_default();
+            let mut targets: Vec<String> = turn_on.iter().chain(choose.iter()).cloned().collect();
+            targets.dedup();
+            let tier = Some(m.tier.key().to_string());
             edit_settings(|s| {
-                if !runtime::has_model(catalog::picked(s.smart_chat_model.as_deref())) {
-                    s.smart_chat_model = Some(m.id.into());
+                if targets.iter().any(|t| t == "play") || s.smart_chat_model.is_none() && !runtime::has_model(play_model_in(s)) {
+                    s.smart_chat_model = tier.clone();
                 }
                 if turn_on.iter().any(|t| t == "play") {
                     s.smart_chat = true;
                 }
             });
-            let servers: Vec<String> = turn_on.into_iter().filter(|t| t != "play").collect();
+            let servers: Vec<String> = targets.into_iter().filter(|t| t != "play").collect();
             if !servers.is_empty() {
                 let _ = crate::servers::edit(|l| {
                     for x in l.iter_mut().filter(|x| x.remote.is_none() && servers.contains(&x.id)) {
-                        x.chatty.enabled = true;
+                        x.chatty.model = tier.clone();
+                        if turn_on.contains(&x.id) {
+                            x.chatty.enabled = true;
+                        }
                     }
                 });
             }
-            with_run(|r| r.failed = None);
+            with_run(|r| r.failed.clear());
         }
     });
     Ok(())
 }
 
-// ---- running llama-server -----------------------------------------------------------
+// ---- which model ----------------------------------------------------------------------
 
-/// The model the feature uses, downloaded or not (only Loner-Strike's own one is offered).
-pub(crate) fn picked_model() -> &'static Model {
-    catalog::picked(load_settings().smart_chat_model.as_deref())
+/// This computer's cores and memory (read once).
+pub(crate) fn machine() -> catalog::Machine {
+    static M: std::sync::OnceLock<catalog::Machine> = std::sync::OnceLock::new();
+    *M.get_or_init(runtime::machine)
 }
 
-/// The model the feature uses: the chosen one, if it's downloaded.
+/// The model your own game uses: the pick saved on this computer (Light or Full), or the one
+/// recommended for it while nothing's picked.
+fn play_model_in(s: &crate::app_api::Settings) -> &'static Model {
+    catalog::picked_or(s.smart_chat_model.as_deref(), machine().recommended())
+}
+
+/// The model your own game uses, downloaded or not.
+pub(crate) fn picked_model() -> &'static Model {
+    play_model_in(&load_settings())
+}
+
+/// The model a server on this computer uses: its own pick, else this computer's.
+pub(crate) fn server_model(e: &crate::servers::Entry, s: &crate::app_api::Settings) -> &'static Model {
+    catalog::picked_or(e.chatty.model.as_deref().or(s.smart_chat_model.as_deref()), machine().recommended())
+}
+
+/// The model your own game uses: the chosen one, if it's downloaded.
 pub(crate) fn chosen() -> Option<&'static Model> {
     Some(picked_model()).filter(|m| runtime::has_model(m))
 }
 
-type Hosted = Vec<(String, std::sync::Arc<crate::game::Game>)>;
+/// The choice for one place (your game or a server): each tier there's a model for, with its
+/// model, whether it's recommended for this computer and whether replies may be slow here.
+/// Only one tier (Full not uploaded yet): no choice is shown.
+pub(crate) fn tiers_json(current: &'static Model, m: catalog::Machine, uploaded: bool) -> Value {
+    let rec = m.recommended();
+    let list: Vec<Value> = catalog::tiers(uploaded)
+        .into_iter()
+        .filter_map(|t| catalog::for_tier(t, uploaded).map(|x| (t, x)))
+        .map(|(t, x)| json!({"tier": t.key(), "model": x.id, "name": x.name, "size": x.size, "downloaded": runtime::has_model(x),
+                             "recommended": t == rec, "slow": m.slow_for(t)}))
+        .collect();
+    json!({"current": current.tier.key(), "tiers": list, "cores": m.cores, "ram": m.ram})
+}
+
+type Hosted = Vec<(String, std::sync::Arc<crate::game::Game>, &'static Model)>;
 
 /// Dedicated servers on this computer with AI Conversation switched on (their Bots tab).
 pub(crate) fn local_servers_on() -> Vec<String> {
@@ -179,17 +242,19 @@ fn wanted_anywhere(play: bool) -> bool {
     play || !local_servers_on().is_empty()
 }
 
-/// Games on this computer hosting a map, and whether each has AI Conversation on: the
-/// player's own game (`play`, the Bots page's switch) and dedicated servers running here
-/// (each its own switch). Never a server on another machine (127.0.0.1 there is that machine).
-fn hosting(st: &Shared, play: bool) -> Vec<(String, std::sync::Arc<crate::game::Game>, bool)> {
+/// Games on this computer hosting a map, whether each has AI Conversation on, and the model it
+/// picked: the player's own game (`play`, the Bots page's switch) and dedicated servers running
+/// here (each its own switch and pick). Never a server on another machine (127.0.0.1 there is
+/// that machine).
+fn hosting(st: &Shared, s: &crate::app_api::Settings) -> Vec<(String, std::sync::Arc<crate::game::Game>, bool, &'static Model)> {
     let mut out = Vec::new();
     if let Some(g) = st.local_game().filter(|g| !g.dedicated && g.remote.is_none() && g.state()["online"] == true) {
-        out.push(("local".to_string(), g, play));
+        out.push(("local".to_string(), g, s.smart_chat, play_model_in(s)));
     }
     for e in crate::servers::load().into_iter().filter(|e| e.ready && e.remote.is_none() && crate::servers::running(&e.id)) {
         if let Some(g) = crate::servers::game_for(&e.id, || None).filter(|g| g.remote.is_none() && g.state()["online"] == true) {
-            out.push((e.id.clone(), g, e.chatty.enabled));
+            let m = server_model(&e, s);
+            out.push((e.id.clone(), g, e.chatty.enabled, m));
         }
     }
     out
@@ -200,16 +265,15 @@ fn app_addr(st: &Shared) -> Option<String> {
     st.hosts.read().unwrap().iter().find(|h| h.starts_with("127.0.0.1:")).cloned()
 }
 
-/// Starts, checks or stops llama-server to match what's wanted now, and tells the game.
-/// Called every couple of seconds and right after a change.
+/// Starts, checks or stops the llama-servers to match what's wanted now (one per model in use),
+/// and tells the games. Called every couple of seconds and right after a change.
 pub fn tick(st: &Shared) {
     let settings = load_settings();
     let told_any = with_run(|r| !r.cvar.is_empty() || !r.model_set.is_empty());
-    let all = if told_any || wanted_anywhere(settings.smart_chat) { hosting(st, settings.smart_chat) } else { Vec::new() };
+    let all = if told_any || wanted_anywhere(settings.smart_chat) { hosting(st, &settings) } else { Vec::new() };
     // games hosting with it off: told there's nothing to ask, once, if this app told them before
-    let off: Hosted = all.iter().filter(|(_, _, on)| !on).map(|(id, g, _)| (id.clone(), g.clone())).collect();
-    let games: Hosted = all.into_iter().filter(|(_, _, on)| *on).map(|(id, g, _)| (id, g)).collect();
-    let mut want: Option<&'static Model> = None;
+    let off: Hosted = all.iter().filter(|(_, _, on, _)| !on).map(|(id, g, _, m)| (id.clone(), g.clone(), *m)).collect();
+    let games: Hosted = all.into_iter().filter(|(_, _, on, _)| *on).map(|(id, g, _, m)| (id, g, m)).collect();
     let exe = runtime::server_exe();
     with_run(|r| {
         if r.trial.is_some_and(|(_, at)| at.elapsed() > TRIAL_KEEPALIVE) {
@@ -219,72 +283,75 @@ pub fn tick(st: &Shared) {
         if !games.is_empty() != r.game_on {
             r.game_on = !games.is_empty();
             if r.game_on {
-                r.failed = None;
+                r.failed.clear();
             }
         }
-        want = r.trial.map(|(m, _)| m).or_else(|| if games.is_empty() { None } else { chosen() });
-        if want.is_some_and(|m| r.failed.as_ref().is_some_and(|(id, _)| id == m.id)) {
-            want = None;
-        }
-        // stop what's not wanted (or is the wrong model)
-        if r.server.as_ref().is_some_and(|s| want.map_or(true, |m| m.id != s.model.id)) {
-            if let Some(s) = r.server.take() {
-                s.stop();
+        // the models wanted: the Try it sheet's, and each hosting game's (when it's downloaded)
+        let mut want: Vec<&'static Model> = Vec::new();
+        for m in r.trial.map(|(m, _)| m).into_iter().chain(games.iter().map(|(_, _, m)| *m).filter(|m| runtime::has_model(m))) {
+            if !want.iter().any(|w| w.id == m.id) && !r.failed.contains_key(m.id) {
+                want.push(m);
             }
-            r.ready = false;
+        }
+        // stop what's not wanted (a switch to the other model restarts it)
+        let (keep, stop): (Vec<Running>, Vec<Running>) = std::mem::take(&mut r.running).into_iter().partition(|x| want.iter().any(|m| m.id == x.server.model.id));
+        r.running = keep;
+        for x in stop {
+            x.server.stop();
         }
         // check on what's running
-        if let Some(s) = r.server.as_mut() {
-            if let Err(why) = s.alive() {
-                r.failed = Some((s.model.id.into(), why));
-                r.server = None;
-                r.ready = false;
-            } else if !r.ready {
-                if s.healthy() {
-                    r.ready = true;
-                } else if r.started.is_some_and(|t| t.elapsed() > LOAD_TIMEOUT) {
-                    r.failed = Some((s.model.id.into(), "The model took too long to load.".into()));
-                    if let Some(s) = r.server.take() {
-                        s.stop();
-                    }
+        let mut gone = Vec::new();
+        for (i, x) in r.running.iter_mut().enumerate() {
+            if let Err(why) = x.server.alive() {
+                r.failed.insert(x.server.model.id.into(), why);
+                gone.push(i);
+            } else if !x.ready {
+                if x.server.healthy() {
+                    x.ready = true;
+                } else if x.started.elapsed() > LOAD_TIMEOUT {
+                    r.failed.insert(x.server.model.id.into(), "The model took too long to load.".into());
+                    gone.push(i);
                 }
             }
         }
-        if let (None, Some(m)) = (&r.server, want) {
-            if r.failed.is_none() {
-                let slots = runtime::trained_slots(bot_count(&games));
-                match exe.as_ref().ok_or_else(|| "llama.cpp isn't downloaded. Download the model again.".to_string()).and_then(|e| runtime::Server::start(e, m, slots)) {
-                    Ok(s) => {
-                        r.server = Some(s);
-                        r.started = Some(Instant::now());
-                        r.ready = false;
-                    }
-                    Err(e) => r.failed = Some((m.id.into(), e)),
+        for i in gone.into_iter().rev() {
+            let x = r.running.remove(i);
+            x.server.stop();
+        }
+        // start what's wanted and not running
+        for m in want {
+            if r.get(m.id).is_some() || r.failed.contains_key(m.id) {
+                continue;
+            }
+            let slots = runtime::trained_slots(bot_count(games.iter().filter(|(_, _, x)| x.id == m.id)));
+            match exe.as_ref().ok_or_else(|| "llama.cpp isn't downloaded. Download the model again.".to_string()).and_then(|e| runtime::Server::start(e, m, slots)) {
+                Ok(server) => r.running.push(Running { server, started: Instant::now(), ready: false }),
+                Err(e) => {
+                    r.failed.insert(m.id.into(), e);
                 }
             }
         }
     });
     // turned off (Play's switch, or a server's): gm_ai_model and gm_ai_url cleared where this app
     // set them, then forgotten, so the watch loop can go idle
-    for (id, g) in &off {
+    for (id, g, _) in &off {
         if with_run(|r| told_by_us(r, id)) {
-            sync_cvar(st, id, g, false);
+            sync_cvar(st, id, g, None);
         }
     }
     // (a game that stopped hosting can't be told: its cvars go with it)
-    with_run(|r| r.model_set.retain(|k| off.iter().chain(games.iter()).any(|(id, _)| id == k)));
-    with_run(|r| r.cvar.retain(|k, _| games.iter().any(|(id, _)| id == k)));
-    for (id, g) in &games {
-        sync_cvar(st, id, g, true);
+    with_run(|r| r.model_set.retain(|k| off.iter().chain(games.iter()).any(|(id, _, _)| id == k)));
+    with_run(|r| r.cvar.retain(|k, _| games.iter().any(|(id, _, _)| id == k)));
+    for (id, g, m) in &games {
+        sync_cvar(st, id, g, Some(m));
     }
 }
 
-/// The bots the trained model's slots are sized for: the most any hosted game has or is set to
-/// (bot_quota), 10 when no game says.
-fn bot_count(games: &Hosted) -> usize {
+/// The bots the trained model's slots are sized for: the most any of these games has or is set
+/// to (bot_quota), 10 when no game says.
+fn bot_count<'a>(games: impl Iterator<Item = &'a (String, std::sync::Arc<crate::game::Game>, &'static Model)>) -> usize {
     games
-        .iter()
-        .filter_map(|(_, g)| {
+        .filter_map(|(_, g, _)| {
             let s = &g.state()["state"];
             let n = s["bots"].as_u64().unwrap_or(0).max(s["quota"].as_u64().unwrap_or(0));
             (n > 0).then_some(n as usize)
@@ -293,13 +360,31 @@ fn bot_count(games: &Hosted) -> usize {
         .unwrap_or(10)
 }
 
-/// What the game should be told: gm_ai_url (this app, for catalog models) and gm_ai_model
-/// (llama-server itself, for the trained model, with its slots).
-fn wanted_cvars(st: &Shared, on: bool) -> (String, String, usize) {
-    with_run(|r| match (&r.server, r.ready && on) {
-        (Some(s), true) if s.model.mode == catalog::PromptMode::Trained => (String::new(), format!("127.0.0.1:{}", s.port), s.slots),
-        (Some(_), true) => (app_addr(st).unwrap_or_default(), String::new(), 0),
-        _ => (String::new(), String::new(), 0),
+/// What the plugin is told for the trained model: its address, slots, prompt layout and order gate.
+#[derive(Clone, Debug, PartialEq, Default)]
+struct ModelCvars {
+    addr: String,
+    slots: usize,
+    fmt: u32,
+    order_p: f32,
+}
+
+/// The prompt layout the plugin asks `m` in: the model's own, or LONER_STRIKE_AI_FMT (testing a
+/// newer model under an older id).
+fn fmt_for(m: &Model) -> u32 {
+    std::env::var("LONER_STRIKE_AI_FMT").ok().and_then(|v| v.trim().parse::<u32>().ok()).unwrap_or(m.fmt)
+}
+
+/// What the game should be told: gm_ai_url (this app, for catalog models) and the trained
+/// model's llama-server (`m`: the model this game picked, None when it's off here).
+fn wanted_cvars(st: &Shared, m: Option<&'static Model>) -> (String, ModelCvars) {
+    with_run(|r| match m.and_then(|m| r.get(m.id)).filter(|x| x.ready) {
+        Some(x) if x.server.model.mode == catalog::PromptMode::Trained => {
+            let m = x.server.model;
+            (String::new(), ModelCvars { addr: format!("127.0.0.1:{}", x.server.port), slots: x.server.slots, fmt: fmt_for(m), order_p: m.order_p })
+        }
+        Some(_) => (app_addr(st).unwrap_or_default(), ModelCvars::default()),
+        None => (String::new(), ModelCvars::default()),
     })
 }
 
@@ -311,9 +396,9 @@ fn read_cvar(g: &crate::game::Game, name: &str) -> Option<String> {
 
 /// gm_ai_url / gm_ai_model in the game, as wanted_cvars says. Asked every 10 s (a map change
 /// or a plugin reload may reset them) or when they should change.
-fn sync_cvar(st: &Shared, id: &str, g: &crate::game::Game, on: bool) {
-    let (url, model, slots) = wanted_cvars(st, on);
-    let key = format!("{url}|{model}|{slots}");
+fn sync_cvar(st: &Shared, id: &str, g: &crate::game::Game, m: Option<&'static Model>) {
+    let (url, want) = wanted_cvars(st, m);
+    let key = format!("{url}|{}|{}|{}|{}", want.addr, want.slots, want.fmt, want.order_p);
     let fresh = with_run(|r| r.cvar.get(id).is_some_and(|(v, at)| *v == key && at.elapsed() < Duration::from_secs(10)));
     if fresh {
         return;
@@ -323,17 +408,22 @@ fn sync_cvar(st: &Shared, id: &str, g: &crate::game::Game, on: bool) {
         let _ = g.rcon.send(&format!("gm_ai_url \"{url}\""));
     }
     let ours = with_run(|r| r.model_set.contains(id));
-    if !model.is_empty() || ours {
+    if !want.addr.is_empty() || ours {
         match read_cvar(g, "gm_ai_model") {
             Some(now) => {
-                // (the format and slots are read first: only what differs is sent, so the
+                // (the format, slots and gate are read first: only what differs is sent, so the
                 // console isn't filled with the same lines every 10 s)
-                let (fmt, have_slots) = if model.is_empty() { (None, None) } else { (read_cvar(g, "gm_ai_model_fmt"), read_cvar(g, "gm_ai_model_slots")) };
-                for cmd in model_commands(&now, fmt.as_deref(), have_slots.as_deref(), &model, slots) {
+                let have = if want.addr.is_empty() {
+                    [None, None, None]
+                } else {
+                    [read_cvar(g, "gm_ai_model_fmt"), read_cvar(g, "gm_ai_model_slots"), read_cvar(g, "gm_ai_model_order_p")]
+                };
+                let [fmt, slots, order_p] = have;
+                for cmd in model_commands(&now, fmt.as_deref(), slots.as_deref(), order_p.as_deref(), &want) {
                     let _ = g.rcon.send(&cmd);
                 }
                 with_run(|r| {
-                    if model.is_empty() {
+                    if want.addr.is_empty() {
                         r.model_set.remove(id);
                     } else {
                         r.model_set.insert(id.to_string());
@@ -341,7 +431,7 @@ fn sync_cvar(st: &Shared, id: &str, g: &crate::game::Game, on: bool) {
                 });
             }
             // (a plugin without the cvar: nothing of ours to clear there)
-            None if model.is_empty() => {
+            None if want.addr.is_empty() => {
                 with_run(|r| r.model_set.remove(id));
             }
             None => {}
@@ -351,30 +441,33 @@ fn sync_cvar(st: &Shared, id: &str, g: &crate::game::Game, on: bool) {
 }
 
 /// The console commands that bring a game's trained-model cvars to what's wanted, given what
-/// they are now (None: the plugin doesn't have that cvar, so it isn't sent). The layout run 8
-/// was trained on (fmt 8) and one slot per bot go before the address, so the first ask already
-/// uses them; with no model wanted only the address is cleared.
-fn model_commands(now_model: &str, now_fmt: Option<&str>, now_slots: Option<&str>, model: &str, slots: usize) -> Vec<String> {
+/// they are now (None: the plugin doesn't have that cvar, so it isn't sent). The model's prompt
+/// layout (fmt 8 for run 8, 9 for Light and Full), its order gate and one slot per bot go before
+/// the address, so the first ask already uses them; with no model wanted only the address is
+/// cleared.
+fn model_commands(now_model: &str, now_fmt: Option<&str>, now_slots: Option<&str>, now_order_p: Option<&str>, want: &ModelCvars) -> Vec<String> {
     let mut out = Vec::new();
-    if !model.is_empty() {
-        // (testing a newer model: LONER_STRIKE_AI_FMT=9 asks in the layout it was trained on)
-        let fmt = std::env::var("LONER_STRIKE_AI_FMT").ok().and_then(|v| v.trim().parse::<u32>().ok()).unwrap_or(8);
-        if now_fmt.is_some_and(|v| v.trim().parse::<f64>().ok() != Some(fmt as f64)) {
-            out.push(format!("gm_ai_model_fmt {fmt}"));
+    let num = |v: &str| v.trim().parse::<f64>().ok();
+    if !want.addr.is_empty() {
+        if now_fmt.is_some_and(|v| num(v) != Some(want.fmt as f64)) {
+            out.push(format!("gm_ai_model_fmt {}", want.fmt));
         }
-        if now_slots.is_some_and(|v| v.trim().parse::<f64>().ok() != Some(slots as f64)) {
-            out.push(format!("gm_ai_model_slots {slots}"));
+        if now_order_p.is_some_and(|v| num(v).map_or(true, |p| (p - want.order_p as f64).abs() > 0.001)) {
+            out.push(format!("gm_ai_model_order_p {}", want.order_p));
+        }
+        if now_slots.is_some_and(|v| num(v) != Some(want.slots as f64)) {
+            out.push(format!("gm_ai_model_slots {}", want.slots));
         }
     }
-    if now_model != model {
-        out.push(format!("gm_ai_model \"{model}\""));
+    if now_model != want.addr {
+        out.push(format!("gm_ai_model \"{}\"", want.addr));
     }
     out
 }
 
 /// Whether this app told a game where to ask (so turning it off there has something to clear).
 fn told_by_us(r: &Runner, id: &str) -> bool {
-    r.model_set.contains(id) || r.cvar.get(id).is_some_and(|(v, _)| v != "||0")
+    r.model_set.contains(id) || r.cvar.get(id).is_some_and(|(v, _)| !v.starts_with("||"))
 }
 
 /// Every 2 seconds, from app start. Costs nothing while the feature is off and the Try
@@ -383,7 +476,7 @@ pub fn watch(st: Shared) {
     std::thread::spawn(drop_unlisted_models);
     std::thread::spawn(move || loop {
         std::thread::sleep(Duration::from_secs(2));
-        let idle = with_run(|r| r.server.is_none() && r.trial.is_none() && r.cvar.is_empty() && r.model_set.is_empty()) && !wanted_anywhere(load_settings().smart_chat);
+        let idle = with_run(|r| r.running.is_empty() && r.trial.is_none() && r.cvar.is_empty() && r.model_set.is_empty()) && !wanted_anywhere(load_settings().smart_chat);
         if !idle {
             tick(&st);
         }
@@ -403,18 +496,18 @@ fn drop_unlisted_models() {
             }
         }
     }
-    if load_settings().smart_chat_model.as_deref().is_some_and(|id| catalog::model(id).is_none()) {
-        edit_settings(|s| s.smart_chat_model = Some(catalog::trained().id.to_string()));
+    if load_settings().smart_chat_model.as_deref().is_some_and(|id| catalog::tier_of(Some(id)).is_none()) {
+        edit_settings(|s| s.smart_chat_model = Some(catalog::Tier::Light.key().to_string()));
     }
 }
 
 /// When the app quits: stop llama-server, and tell the game there's nothing to ask.
 pub fn shutdown(st: &Shared) {
-    let (server, told, models) = with_run(|r| {
-        (r.server.take(), r.cvar.iter().filter(|(_, (v, _))| v.split('|').next().is_some_and(|u| !u.is_empty())).map(|(k, _)| k.clone()).collect::<Vec<_>>(), r.model_set.drain().collect::<Vec<_>>())
+    let (running, told, models) = with_run(|r| {
+        (std::mem::take(&mut r.running), r.cvar.iter().filter(|(_, (v, _))| v.split('|').next().is_some_and(|u| !u.is_empty())).map(|(k, _)| k.clone()).collect::<Vec<_>>(), r.model_set.drain().collect::<Vec<_>>())
     });
-    if let Some(s) = server {
-        s.stop();
+    for x in running {
+        x.server.stop();
     }
     for id in told {
         let g = if id == "local" { st.local_game() } else { crate::servers::game_for(&id, || None) };
@@ -430,22 +523,33 @@ pub fn shutdown(st: &Shared) {
     }
 }
 
-pub(crate) fn status_json() -> Value {
-    let s = load_settings();
+/// The state of `m`'s llama-server (`wanted`: something that uses it has AI Conversation on).
+pub(crate) fn status_for(m: &'static Model, wanted: bool) -> Value {
     with_run(|r| {
-        let (state, reason) = if let Some((id, why)) = &r.failed {
-            ("failed", Some(format!("{}: {why}", catalog::model(id).map(|m| m.name).unwrap_or("The model"))))
-        } else if r.server.is_some() && r.ready {
+        let x = r.get(m.id);
+        let (state, reason) = if let Some(why) = r.failed.get(m.id) {
+            ("failed", Some(format!("{}: {why}", m.name)))
+        } else if x.is_some_and(|x| x.ready) {
             ("ready", None)
-        } else if r.server.is_some() {
+        } else if x.is_some() {
             ("starting", None)
-        } else if wanted_anywhere(s.smart_chat) && chosen().is_some() {
+        } else if wanted && runtime::has_model(m) {
             ("waiting", None)
         } else {
             ("off", None)
         };
-        json!({"state": state, "reason": reason, "running": r.server.as_ref().map(|s| s.model.id), "trial": r.trial.is_some()})
+        json!({"state": state, "reason": reason, "running": x.map(|x| x.server.model.id), "trial": r.trial.is_some_and(|(t, _)| t.id == m.id)})
     })
+}
+
+/// Your own game's model's state, or the Try it sheet's while it's open.
+pub(crate) fn status_json() -> Value {
+    let s = load_settings();
+    let trial = with_run(|r| r.trial.map(|(m, _)| m));
+    match trial {
+        Some(m) => status_for(m, true),
+        None => status_for(play_model_in(&s), s.smart_chat),
+    }
 }
 
 // ---- writing a reply ------------------------------------------------------------------
@@ -464,12 +568,18 @@ pub struct Written {
 
 /// One reply from the running model (blocking: call from a worker thread).
 fn write_reply(req: &ReplyReq) -> Result<Written, String> {
-    let (port, model) = with_run(|r| match (&r.server, r.ready) {
+    let (port, model) = with_run(|r| {
         // (in a game the plugin asks the trained model itself, with the game's own prompt; the
         // Try it sheet still comes here)
-        (Some(s), true) if s.model.mode == catalog::PromptMode::Trained && r.trial.is_none() => Err("asked by the game".to_string()),
-        (Some(s), true) => Ok((s.port, s.model)),
-        _ => Err("not ready".to_string()),
+        let x = match r.trial {
+            Some((t, _)) => r.get(t.id),
+            None => r.running.iter().find(|x| x.server.model.mode != catalog::PromptMode::Trained),
+        };
+        match x {
+            Some(x) if x.ready => Ok((x.server.port, x.server.model)),
+            None if r.trial.is_none() && !r.running.is_empty() => Err("asked by the game".to_string()),
+            _ => Err("not ready".to_string()),
+        }
     })?;
     if IN_FLIGHT.fetch_add(1, Ordering::SeqCst) >= 4 {
         IN_FLIGHT.fetch_sub(1, Ordering::SeqCst);
@@ -533,20 +643,27 @@ async fn api_reply(headers: HeaderMap, body: axum::body::Bytes) -> Response {
 
 // ---- the Bots page --------------------------------------------------------------------
 
+/// The catalog's models that can be had (on the mirror, or a test build's local file).
+pub(crate) fn models_json() -> Vec<Value> {
+    MODELS
+        .iter()
+        .filter(|m| m.offered())
+        .map(|m| {
+            json!({"id": m.id, "name": m.name, "size": m.size, "speed": m.speed, "good_at": m.good_at, "tier": m.tier.key(),
+                   "credit": m.credit, "page": m.page, "mode": m.mode.key(), "downloaded": runtime::has_model(m), "local": m.local_file().is_some()})
+        })
+        .collect()
+}
+
 async fn api_status() -> Json<Value> {
     let s = load_settings();
-    let models: Vec<Value> = MODELS
-        .iter()
-        .map(|m| {
-            json!({"id": m.id, "name": m.name, "size": m.size, "speed": m.speed, "good_at": m.good_at,
-                   "credit": m.credit, "page": m.page, "mode": m.mode.key(), "downloaded": runtime::has_model(m)})
-        })
-        .collect();
+    let m = play_model_in(&s);
     Json(json!({
         "enabled": s.smart_chat,
         "servers": local_servers_on(),
-        "model": catalog::picked(s.smart_chat_model.as_deref()).id,
-        "models": models,
+        "model": m.id,
+        "choice": tiers_json(m, machine(), false),
+        "models": models_json(),
         "supported": catalog::runtime().is_some(),
         "download": download_json(),
         "status": status_json(),
@@ -567,25 +684,54 @@ async fn api_set(State(st): State<Shared>, headers: HeaderMap, on: Option<axum::
     if !from_panel(&headers) || !crate::server::owner(&on, &phone) {
         return forbidden();
     }
+    // the model: "light" or "full" (or a model's id, its tier); one that isn't downloaded yet is
+    // downloaded first, and your game switches to it when that's done
+    let mut pick = None;
     if let Some(id) = &req.model {
-        match catalog::model(id) {
-            Some(m) if runtime::has_model(m) => {}
-            Some(_) => return (StatusCode::OK, Json(json!({"error": crate::i18n::Msg::new("smartchat.downloadThatModelFirst", "Download that model first.").en()}))),
-            None => return (StatusCode::OK, Json(json!({"error": crate::i18n::Msg::new("smartchat.modelIsntList", "That model isn't in the list.").en()}))),
+        match pick_model(id) {
+            Ok(m) if runtime::has_model(m) => pick = Some(m.tier.key().to_string()),
+            Ok(m) => {
+                if let Err(e) = start_download(m, None, Some("play".into())) {
+                    return (StatusCode::OK, Json(json!({"error": e})));
+                }
+            }
+            Err(e) => return (StatusCode::OK, Json(json!({"error": e}))),
         }
     }
     edit_settings(|s| {
         if let Some(v) = req.enabled {
             s.smart_chat = v;
         }
-        if let Some(m) = &req.model {
-            s.smart_chat_model = Some(m.clone());
+        if let Some(t) = &pick {
+            s.smart_chat_model = Some(t.clone());
         }
     });
     // a change is a new try
-    with_run(|r| r.failed = None);
+    with_run(|r| r.failed.clear());
     let _ = tokio::task::spawn_blocking(move || tick(&st)).await;
     (StatusCode::OK, api_status().await)
+}
+
+/// The model a pick means ("light", "full" or a model's id): the tier's newest offered model.
+pub(crate) fn pick_model(id: &str) -> Result<&'static Model, String> {
+    let t = catalog::tier_of(Some(id)).ok_or_else(|| crate::i18n::Msg::new("smartchat.modelIsntList", "That model isn't in the list.").en())?;
+    catalog::for_tier(t, false).filter(|m| m.tier == t).ok_or_else(|| crate::i18n::Msg::new("smartchat.modelIsntList", "That model isn't in the list.").en())
+}
+
+/// Picks `id` ("light"/"full") for a server on this computer: saved when it's downloaded, else
+/// downloaded first and switched to when that's done. (A Linux server's pick is linux.rs's.)
+pub(crate) fn pick_for_server(server: &str, id: &str) -> Result<(), String> {
+    let m = pick_model(id)?;
+    if !runtime::has_model(m) {
+        return start_download(m, None, Some(server.to_string()));
+    }
+    crate::servers::edit(|l| {
+        if let Some(x) = l.iter_mut().find(|x| x.id == server) {
+            x.chatty.model = Some(m.tier.key().to_string());
+        }
+    })?;
+    with_run(|r| r.failed.clear());
+    Ok(())
 }
 
 #[derive(Deserialize)]
@@ -601,6 +747,9 @@ struct DownloadReq {
     /// switched on once it's downloaded: "play" or a server on this computer
     #[serde(default)]
     turn_on: Option<String>,
+    /// switched to it (its tier) once it's downloaded: "play" or a server on this computer
+    #[serde(default)]
+    choose: Option<String>,
 }
 
 async fn api_download(headers: HeaderMap, on: Option<axum::Extension<crate::server::OnComputer>>, phone: Option<axum::Extension<crate::server::OnPhone>>, Json(req): Json<DownloadReq>) -> (StatusCode, Json<Value>) {
@@ -608,7 +757,7 @@ async fn api_download(headers: HeaderMap, on: Option<axum::Extension<crate::serv
         return forbidden();
     }
     let m = match req.id.as_deref() {
-        Some(id) => catalog::model(id),
+        Some(id) => catalog::model(id).filter(|m| m.offered()),
         None => Some(picked_model()),
     };
     let Some(m) = m else { return (StatusCode::OK, Json(json!({"error": crate::i18n::Msg::new("smartchat.modelIsntList", "That model isn't in the list.").en()}))) };
@@ -616,12 +765,12 @@ async fn api_download(headers: HeaderMap, on: Option<axum::Extension<crate::serv
         return (StatusCode::OK, Json(json!({"error": crate::i18n::Msg::new("smartchat.smarterChatDoesntRun", "AI Conversation doesn't run on this kind of computer yet.").en()})));
     }
     // (only your own game or a dedicated server on this computer: a Linux server gets its own copy)
-    if let Some(t) = req.turn_on.as_deref().filter(|t| *t != "play") {
+    for t in [req.turn_on.as_deref(), req.choose.as_deref()].into_iter().flatten().filter(|t| *t != "play") {
         if !crate::servers::load().iter().any(|e| e.id == t && e.remote.is_none()) {
             return (StatusCode::OK, Json(json!({"error": crate::i18n::Msg::new("smartchat.noSuchServer", "No such server.").en()})));
         }
     }
-    match start_download(m, req.turn_on) {
+    match start_download(m, req.turn_on, req.choose) {
         Ok(()) => (StatusCode::OK, Json(json!({"ok": true}))),
         Err(e) => (StatusCode::OK, Json(json!({"error": e}))),
     }
@@ -632,6 +781,10 @@ async fn api_remove(State(st): State<Shared>, headers: HeaderMap, Json(req): Jso
         return forbidden();
     }
     let Some(m) = catalog::model(&req.id) else { return (StatusCode::OK, Json(json!({"error": crate::i18n::Msg::new("smartchat.modelIsntList", "That model isn't in the list.").en()}))) };
+    // (a test build's own file is never deleted)
+    if m.local_file().is_some() {
+        return (StatusCode::OK, Json(json!({"error": crate::i18n::Msg::new("smartchat.localTestFile", "That model is a local test file. It isn't removed here.").en()})));
+    }
     if DOWNLOAD.lock().unwrap_or_else(|e| e.into_inner()).as_ref().is_some_and(|d| d.id == m.id && !d.done) {
         return (StatusCode::OK, Json(json!({"error": crate::i18n::Msg::new("smartchat.itsStillDownloading", "It's still downloading.").en()})));
     }
@@ -641,24 +794,22 @@ async fn api_remove(State(st): State<Shared>, headers: HeaderMap, Json(req): Jso
             if r.trial.is_some_and(|(t, _)| t.id == m.id) {
                 r.trial = None;
             }
-            if r.server.as_ref().is_some_and(|s| s.model.id == m.id) {
-                r.ready = false;
-                r.server.take()
-            } else {
-                None
-            }
+            r.running.iter().position(|x| x.server.model.id == m.id).map(|i| r.running.remove(i))
         });
-        if let Some(s) = running {
-            s.stop();
+        if let Some(x) = running {
+            x.server.stop();
         }
-        let r = std::fs::remove_file(runtime::model_path(m));
+        let r = std::fs::remove_file(runtime::download_path(m));
         // nothing left to run: llama.cpp goes too
         if MODELS.iter().all(|x| !runtime::has_model(x)) {
             let _ = std::fs::remove_dir_all(runtime::dir());
         }
+        // your game's pick goes to a model that's still here, if there is one
         edit_settings(|s| {
-            if s.smart_chat_model.as_deref() == Some(m.id) {
-                s.smart_chat_model = MODELS.iter().find(|x| runtime::has_model(x)).map(|x| x.id.to_string());
+            if play_model_in(s).id == m.id {
+                if let Some(x) = MODELS.iter().find(|x| x.offered() && runtime::has_model(x)) {
+                    s.smart_chat_model = Some(x.tier.key().to_string());
+                }
             }
         });
         tick(&st);
@@ -686,12 +837,12 @@ async fn api_try_start(State(st): State<Shared>, headers: HeaderMap, on: Option<
     if !from_panel(&headers) || !crate::server::owner(&on, &phone) {
         return forbidden();
     }
-    let m = req.model.as_deref().and_then(catalog::model).filter(|m| runtime::has_model(m)).or_else(chosen);
+    let m = req.model.as_deref().and_then(catalog::model).filter(|m| m.offered() && runtime::has_model(m)).or_else(chosen);
     let Some(m) = m else { return (StatusCode::OK, Json(json!({"error": crate::i18n::Msg::new("smartchat.downloadAModelFirst", "Download a model first.").en()}))) };
     let changed = with_run(|r| {
         let changed = r.trial.map_or(true, |(t, _)| t.id != m.id);
         if changed {
-            r.failed = None;
+            r.failed.remove(m.id);
         }
         r.trial = Some((m, Instant::now()));
         changed
@@ -795,26 +946,61 @@ mod sync_tests {
     #[test]
     fn model_cvars_only_sent_when_they_differ() {
         let m = "127.0.0.1:27716";
+        let w = |slots, fmt, order_p| ModelCvars { addr: m.into(), slots, fmt, order_p };
+        let run8 = w(11, 8, 0.7);
         // all set already: nothing (it used to send fmt and slots every 10 s)
-        assert!(model_commands(m, Some("8"), Some("11"), m, 11).is_empty());
-        assert!(model_commands(m, Some("8.000000"), Some("11.000000"), m, 11).is_empty(), "the same numbers written another way");
-        // what differs, fmt and slots before the address
-        assert_eq!(model_commands("", Some("0"), Some("4"), m, 11), vec!["gm_ai_model_fmt 8".to_string(), "gm_ai_model_slots 11".into(), format!("gm_ai_model \"{m}\"")]);
-        assert_eq!(model_commands(m, Some("8"), Some("4"), m, 11), vec!["gm_ai_model_slots 11".to_string()]);
+        assert!(model_commands(m, Some("8"), Some("11"), Some("0.7"), &run8).is_empty());
+        assert!(model_commands(m, Some("8.000000"), Some("11.000000"), Some("0.700000"), &run8).is_empty(), "the same numbers written another way");
+        // what differs, fmt, gate and slots before the address
+        assert_eq!(
+            model_commands("", Some("0"), Some("4"), Some("0.5"), &run8),
+            vec!["gm_ai_model_fmt 8".to_string(), "gm_ai_model_order_p 0.7".into(), "gm_ai_model_slots 11".into(), format!("gm_ai_model \"{m}\"")]
+        );
+        assert_eq!(model_commands(m, Some("8"), Some("4"), Some("0.7"), &run8), vec!["gm_ai_model_slots 11".to_string()]);
+        // switching to Light or Full (fmt 9, gate 0.8)
+        assert_eq!(model_commands(m, Some("8"), Some("11"), Some("0.7"), &w(11, 9, 0.8)), vec!["gm_ai_model_fmt 9".to_string(), "gm_ai_model_order_p 0.8".into()]);
         // a plugin without those cvars: not sent
-        assert_eq!(model_commands("", None, None, m, 6), vec![format!("gm_ai_model \"{m}\"")]);
+        assert_eq!(model_commands("", None, None, None, &w(6, 8, 0.7)), vec![format!("gm_ai_model \"{m}\"")]);
         // turned off: only the address is cleared
-        assert_eq!(model_commands(m, Some("8"), Some("11"), "", 0), vec!["gm_ai_model \"\"".to_string()]);
-        assert!(model_commands("", None, None, "", 0).is_empty());
+        assert_eq!(model_commands(m, Some("8"), Some("11"), Some("0.7"), &ModelCvars::default()), vec!["gm_ai_model \"\"".to_string()]);
+        assert!(model_commands("", None, None, None, &ModelCvars::default()).is_empty());
+    }
+
+    #[test]
+    fn fmt_comes_from_the_model() {
+        if std::env::var_os("LONER_STRIKE_AI_FMT").is_none() {
+            assert_eq!(fmt_for(catalog::model("loner-chatty-8").unwrap()), 8);
+            assert_eq!(fmt_for(catalog::model("loner-chatty-full-10").unwrap()), 9);
+        }
+    }
+
+    #[test]
+    fn the_choice_shows_each_tier_with_its_recommendation() {
+        let big = catalog::Machine { cores: 32, ram: 64 << 30 };
+        let small = catalog::Machine { cores: 8, ram: 16 << 30 };
+        let light = catalog::trained();
+        let v = tiers_json(light, small, false);
+        assert_eq!(v["current"], "light");
+        let tiers = v["tiers"].as_array().unwrap();
+        assert_eq!(tiers[0]["tier"], "light");
+        assert_eq!(tiers[0]["recommended"], true);
+        if let Some(full) = tiers.iter().find(|t| t["tier"] == "full") {
+            assert_eq!(full["recommended"], false);
+            assert_eq!(full["slow"], true, "8 threads is below Full's minimum");
+            let v = tiers_json(light, big, false);
+            let full = v["tiers"].as_array().unwrap().iter().find(|t| t["tier"] == "full").cloned().unwrap();
+            assert_eq!(full["recommended"], true);
+            assert_eq!(full["slow"], false);
+        }
     }
 
     #[test]
     fn turning_off_clears_only_where_this_app_told() {
         let mut r = Runner::default();
         assert!(!told_by_us(&r, "local"));
-        r.cvar.insert("local".into(), ("127.0.0.1:8027||0".into(), Instant::now()));
+        r.cvar.insert("local".into(), ("127.0.0.1:8027||0|0|0".into(), Instant::now()));
         assert!(told_by_us(&r, "local"), "gm_ai_url was set");
-        r.cvar.insert("s1".into(), ("||0".into(), Instant::now()));
+        r.cvar.insert("s1".into(), ("||0|0|0".into(), Instant::now()));
         assert!(!told_by_us(&r, "s1"), "told nothing");
         r.model_set.insert("s2".into());
         assert!(told_by_us(&r, "s2"), "gm_ai_model was set");
@@ -936,6 +1122,7 @@ mod tests {
             }
         };
         println!("start: {}", call("/api/smartchat/try/start", r#"{"model":"loner-chatty-8"}"#).await);
+        // (LONER_STRIKE_AI_FULL_DIR=<folder> tries Full the same way: {"model":"loner-chatty-full-10"})
         let t = std::time::Instant::now();
         loop {
             let st2 = st.clone();

@@ -18,14 +18,24 @@ pub fn dir() -> PathBuf {
     crate::localdata::dir("smarter-chat")
 }
 
+/// Where the model is: its download in <dir>/models, or a test build's local file (local_env).
 pub fn model_path(m: &Model) -> PathBuf {
+    m.local_file().unwrap_or_else(|| download_path(m))
+}
+
+/// Where its download goes (never a test build's local file).
+pub fn download_path(m: &Model) -> PathBuf {
     dir().join("models").join(format!("{}.gguf", m.id))
 }
 
 /// Downloaded and complete (the checksum is checked when it's downloaded; a file of the
-/// right size is trusted after that, so the check doesn't hash gigabytes every time).
+/// right size is trusted after that, so the check doesn't hash gigabytes every time). A test
+/// build's local file is used as it is.
 pub fn has_model(m: &Model) -> bool {
-    std::fs::metadata(model_path(m)).map(|md| md.len() == m.size).unwrap_or(false)
+    if m.local_file().is_some() {
+        return true;
+    }
+    std::fs::metadata(download_path(m)).map(|md| md.len() == m.size).unwrap_or(false)
 }
 
 fn runtime_dir() -> PathBuf {
@@ -216,15 +226,65 @@ fn cores() -> usize {
     std::thread::available_parallelism().map(|n| n.get()).unwrap_or(4)
 }
 
-/// Threads for (generating, reading the prompt), leaving the rest for the game. The trained
-/// model generates on 2 and reads its prompt (a short burst per reply) on 4 when the computer
-/// has 8 or more logical cores; the others use half the cores (2-6) for both.
-pub fn threads(mode: catalog::PromptMode, cores: usize) -> (usize, usize) {
-    if mode == catalog::PromptMode::Trained {
-        (2, if cores >= 8 { 4 } else { 2 })
-    } else {
-        let t = (cores / 2).clamp(2, 6);
-        (t, t)
+/// This computer's total memory in bytes (0 when it can't be read).
+pub fn total_ram() -> u64 {
+    #[cfg(windows)]
+    {
+        use windows_sys::Win32::System::SystemInformation::{GlobalMemoryStatusEx, MEMORYSTATUSEX};
+        let mut st: MEMORYSTATUSEX = unsafe { std::mem::zeroed() };
+        st.dwLength = std::mem::size_of::<MEMORYSTATUSEX>() as u32;
+        if unsafe { GlobalMemoryStatusEx(&mut st) } != 0 {
+            return st.ullTotalPhys;
+        }
+        0
+    }
+    #[cfg(target_os = "macos")]
+    {
+        let mut v: u64 = 0;
+        let mut len = std::mem::size_of::<u64>();
+        let name = b"hw.memsize\0";
+        let r = unsafe { libc::sysctlbyname(name.as_ptr() as *const libc::c_char, &mut v as *mut u64 as *mut libc::c_void, &mut len, std::ptr::null_mut(), 0) };
+        if r == 0 {
+            v
+        } else {
+            0
+        }
+    }
+    #[cfg(all(unix, not(target_os = "macos")))]
+    {
+        std::fs::read_to_string("/proc/meminfo")
+            .ok()
+            .and_then(|s| s.lines().find(|l| l.starts_with("MemTotal:")).and_then(|l| l.split_whitespace().nth(1)).and_then(|kb| kb.parse::<u64>().ok()))
+            .map(|kb| kb * 1024)
+            .unwrap_or(0)
+    }
+}
+
+/// This computer, for the Light/Full recommendation.
+pub fn machine() -> catalog::Machine {
+    catalog::Machine { cores: cores(), ram: total_ram() }
+}
+
+/// Threads for (generating, reading the prompt), leaving the rest for the game.
+/// - Light (and run 8): generates on 2 and reads its prompt (a short burst per reply) on 4 when
+///   the computer has 8 or more logical cores, else 2
+/// - Full: twice Light's work per token, so 4 and 8 on 16+ logical cores (as fast as Light on 2
+///   and 2, train-run10.md); 4 and 6 on 12+, 3 and 4 on 8+, 2 and 2 below that (slow there,
+///   which the app says when it's picked)
+/// - the outside models: half the cores (2-6) for both
+pub fn threads(m: &Model, cores: usize) -> (usize, usize) {
+    match (m.mode, m.tier) {
+        (catalog::PromptMode::Trained, catalog::Tier::Full) => match cores {
+            16.. => (4, 8),
+            12.. => (4, 6),
+            8.. => (3, 4),
+            _ => (2, 2),
+        },
+        (catalog::PromptMode::Trained, catalog::Tier::Light) => (2, if cores >= 8 { 4 } else { 2 }),
+        _ => {
+            let t = (cores / 2).clamp(2, 6);
+            (t, t)
+        }
     }
 }
 
@@ -251,7 +311,7 @@ impl Server {
     /// `slots` is used by the trained model only (see trained_slots); the others run two.
     pub fn start(exe: &Path, m: &'static Model, slots: usize) -> Result<Server, String> {
         let port = free_port().ok_or_else(|| crate::i18n::Msg::new("smartchat.runtime.couldntFindFreePort", "Couldn't find a free port on this computer.").en())?;
-        let (t, tb) = threads(m.mode, cores());
+        let (t, tb) = threads(m, cores());
         let slots = if m.mode == catalog::PromptMode::Trained { slots.clamp(1, 12) } else { 2 };
         let mut cmd = crate::sys::command(exe);
         cmd.args(["-m"])
@@ -332,14 +392,27 @@ mod tests {
 
     #[test]
     fn trained_model_threads() {
+        let light = catalog::model("loner-chatty-8").unwrap();
         // generation stays on 2; the prompt burst gets 4 only with 8 or more logical cores
-        assert_eq!(threads(PromptMode::Trained, 4), (2, 2));
-        assert_eq!(threads(PromptMode::Trained, 6), (2, 2));
-        assert_eq!(threads(PromptMode::Trained, 8), (2, 4));
-        assert_eq!(threads(PromptMode::Trained, 32), (2, 4));
-        // the other models as before: half the cores, 2 to 6, for both
-        assert_eq!(threads(PromptMode::Chat, 4), (2, 2));
-        assert_eq!(threads(PromptMode::Continue, 16), (6, 6));
+        assert_eq!(threads(light, 4), (2, 2));
+        assert_eq!(threads(light, 6), (2, 2));
+        assert_eq!(threads(light, 8), (2, 4));
+        assert_eq!(threads(light, 32), (2, 4));
+        assert_eq!(threads(catalog::model("loner-chatty-light-9").unwrap(), 16), (2, 4));
+        // Full: 4 and 8 on 16+, less on smaller machines
+        let full = catalog::model("loner-chatty-full-10").unwrap();
+        assert_eq!(threads(full, 32), (4, 8));
+        assert_eq!(threads(full, 16), (4, 8));
+        assert_eq!(threads(full, 12), (4, 6));
+        assert_eq!(threads(full, 8), (3, 4));
+        assert_eq!(threads(full, 4), (2, 2));
+    }
+
+    #[test]
+    fn reads_memory() {
+        // every platform the app runs on can say how much memory it has
+        assert!(total_ram() > 1024 * 1024 * 1024, "{}", total_ram());
+        assert!(machine().cores >= 1);
     }
 
     #[test]
