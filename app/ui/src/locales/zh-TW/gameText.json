@@ -1,0 +1,126 @@
+{
+  "modes": {
+    "classic": "拆彈與人質救援",
+    "csdm": "分隊、立即重生、自選武器",
+    "csdm_ffa": "人人為敵，立即重生",
+    "gungame": "靠擊殺一路升級武器",
+    "gungame_team": "全隊共用等級",
+    "gungame_solo": "分兩隊，各自升級",
+    "zombie": "在感染中活下來",
+    "match": "練習賽：/ready、刀局、MR15、半場換邊",
+    "knife": "只能用刀",
+    "pistols": "沒有主武器",
+    "deagle": "每次出生送沙鷹",
+    "awp": "每次出生送 AWP",
+    "scoutz": "鳥狙、低重力、空中控制",
+    "grenadewar": "只有手榴彈：每丟一顆就補一顆",
+    "surf": "空中控制、免費武器、長回合",
+    "war3": "種族、技能、道具與終極技；經驗值會保存",
+    "hns": "T 躲藏，CT 拿刀找人",
+    "paintball": "中一發就出局，擊殺你的人出局時你就回來",
+    "kreedz": "單人攀爬：計時、檢查點、前 15 名",
+    "deathrun": "一人啟動陷阱，其他人闖關",
+    "jailbreak": "囚犯與獄警：典獄長的命令、叛亂者、最後請求",
+    "fun": "娛樂地圖：地圖自帶的按鈕、傳送點、競技場和槍",
+    "basebuilder": "蓋基地，撐過殭屍",
+    "soccerjam": "拿刀踢足球：把球踢進對方球門",
+    "zp5": "Sniper、Assassin、Nemesis、Survivor 等",
+    "ze": "人類往出口逃，殭屍追殺",
+    "race": "賽車與競速地圖：衝終點或跑圈，名次顯示在 HUD",
+    "shero": "升級並選擇超級英雄；經驗值會保存",
+    "laststand": "守住基地，抵擋一波波生物",
+    "br": "撿裝備、躲過縮圈，活到最後",
+    "br_duo": "雙人大逃殺：倒地時隊友能把你救起",
+    "br_squads": "四人小隊大逃殺：在大廳組隊"
+  },
+  "modeNames": {
+    "classic": "經典",
+    "csdm": "死鬥",
+    "csdm_ffa": "個人混戰",
+    "gungame": "Gun Game",
+    "gungame_team": "Gun Game（團隊）",
+    "gungame_solo": "Gun Game（個人）",
+    "zombie": "Zombie Plague",
+    "match": "比賽（5v5）",
+    "knife": "刀戰",
+    "pistols": "限手槍",
+    "deagle": "限沙鷹",
+    "awp": "限 AWP",
+    "scoutz": "Scoutz & Knivez",
+    "grenadewar": "手榴彈大戰",
+    "surf": "衝浪",
+    "war3": "Warcraft 3",
+    "hns": "躲貓貓",
+    "paintball": "Paintball",
+    "kreedz": "Kreedz（攀爬）",
+    "deathrun": "Deathrun",
+    "jailbreak": "越獄",
+    "fun": "娛樂",
+    "basebuilder": "Base Builder",
+    "soccerjam": "SoccerJam",
+    "zp5": "Zombie Plague Advanced",
+    "ze": "Zombie Escape",
+    "race": "競速",
+    "shero": "SuperHero",
+    "laststand": "堅守到底",
+    "br": "大逃殺",
+    "br_duo": "大逃殺：雙人",
+    "br_squads": "大逃殺：四人小隊"
+  },
+  "addons": {
+    "hook": {
+      "name": "鉤爪",
+      "desc": "把一個按鍵綁定到 +hook"
+    },
+    "quakesounds": {
+      "name": "Quake 音效",
+      "desc": "First blood、multi kill…"
+    },
+    "gore": {
+      "name": "極致血腥",
+      "desc": "血液、碎屍和噴濺"
+    },
+    "dice": {
+      "name": "擲骰子",
+      "desc": "輸入 /rtd 隨機獲得增益或詛咒"
+    },
+    "parachute": {
+      "name": "降落傘",
+      "desc": "下墜時按住跳躍"
+    },
+    "roundmusic": {
+      "name": "回合結束音樂",
+      "desc": "勝利音樂，把 mp3 放進 sound/roundsound"
+    }
+  },
+  "presets": {
+    "competitive": {
+      "name": "競技 5v5",
+      "desc": "專家機器人、起始 $800、短回合"
+    },
+    "arcade": {
+      "name": "街機混戰",
+      "desc": "死鬥、雷射、傷害數字、連跳"
+    },
+    "sniperduel": {
+      "name": "狙擊對決",
+      "desc": "AWP、只算爆頭、三個專家機器人"
+    },
+    "moonknife": {
+      "name": "月球刀戰",
+      "desc": "刀、scoutzknivez 重力、連跳"
+    },
+    "zombienight": {
+      "name": "殭屍之夜",
+      "desc": "黑暗中的 Zombie Plague，伺服器全滿"
+    },
+    "surf": {
+      "name": "衝浪時光",
+      "desc": "surf_ski_2，含空中控制和免費武器"
+    },
+    "practice": {
+      "name": "輕鬆練習",
+      "desc": "簡單機器人、$16000、無限子彈"
+    }
+  }
+}

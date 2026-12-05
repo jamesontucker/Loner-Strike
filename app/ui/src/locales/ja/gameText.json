@@ -1,0 +1,126 @@
+{
+  "modes": {
+    "classic": "爆弾解除＆人質救出",
+    "csdm": "チーム戦、即リスポーン、武器選択",
+    "csdm_ffa": "全員が敵、即リスポーン",
+    "gungame": "キルで武器がレベルアップ",
+    "gungame_team": "チームでレベル共有",
+    "gungame_solo": "2チーム、レベルは個人ごと",
+    "zombie": "感染を生き延びろ",
+    "match": "スクリム：/ready、ナイフラウンド、MR15、ハーフでサイド交代",
+    "knife": "ナイフのみ",
+    "pistols": "メイン武器なし",
+    "deagle": "毎スポーンでデグル支給",
+    "awp": "毎スポーンでAWP支給",
+    "scoutz": "スカウト、低重力、空中制御",
+    "grenadewar": "HEのみ：投げるたびに補充",
+    "surf": "空中制御、武器無料、長いラウンド",
+    "war3": "種族・スキル・アイテム・アルティメット。XPは保存",
+    "hns": "Tが隠れ、CTがナイフで探す",
+    "paintball": "1発で退場、自分を倒した敵がやられると復帰",
+    "kreedz": "ソロでクライム：タイマー、チェックポイント、トップ15",
+    "deathrun": "1人がトラップ係、残りはコースを走る",
+    "jailbreak": "囚人と看守：看守長の命令、反逆者、ラストリクエスト",
+    "fun": "お楽しみマップ：マップ固有のボタン、テレポート、アリーナ、武器",
+    "basebuilder": "基地を作ってゾンビから生き残れ",
+    "soccerjam": "ナイフでサッカー：敵ゴールにボールを蹴り込め",
+    "zp5": "Sniper、Assassin、Nemesis、Survivorなど",
+    "ze": "人間は脱出へ走り、ゾンビが追う",
+    "race": "カート＆レースマップ：ゴールか周回、順位はHUDに表示",
+    "shero": "レベルを上げてヒーローを選ぶ。XPは保存",
+    "laststand": "クリーチャーの波から基地を守り抜け",
+    "br": "物資を集め、縮む安全地帯を生き延び、最後の1人になれ",
+    "br_duo": "2人1組のバトルロイヤル：ダウンしても相棒が起こせる",
+    "br_squads": "4人スクワッドのバトルロイヤル：ロビーでチームを組む"
+  },
+  "modeNames": {
+    "classic": "クラシック",
+    "csdm": "デスマッチ",
+    "csdm_ffa": "個人戦",
+    "gungame": "Gun Game",
+    "gungame_team": "Gun Game（チーム）",
+    "gungame_solo": "Gun Game（個人）",
+    "zombie": "Zombie Plague",
+    "match": "マッチ（5v5）",
+    "knife": "ナイフアリーナ",
+    "pistols": "ピストルのみ",
+    "deagle": "デザートイーグルのみ",
+    "awp": "AWPのみ",
+    "scoutz": "Scoutz & Knivez",
+    "grenadewar": "グレネード合戦",
+    "surf": "サーフ",
+    "war3": "Warcraft 3",
+    "hns": "かくれんぼ",
+    "paintball": "Paintball",
+    "kreedz": "Kreedz（クライム）",
+    "deathrun": "Deathrun",
+    "jailbreak": "Jailbreak",
+    "fun": "お楽しみ",
+    "basebuilder": "Base Builder",
+    "soccerjam": "SoccerJam",
+    "zp5": "Zombie Plague Advanced",
+    "ze": "Zombie Escape",
+    "race": "レース",
+    "shero": "SuperHero",
+    "laststand": "ラストスタンド",
+    "br": "バトルロイヤル",
+    "br_duo": "バトルロイヤル：デュオ",
+    "br_squads": "バトルロイヤル：スクワッド"
+  },
+  "addons": {
+    "hook": {
+      "name": "グラップリングフック",
+      "desc": "キーに+hookを割り当て"
+    },
+    "quakesounds": {
+      "name": "Quake効果音",
+      "desc": "First blood、multi kill…"
+    },
+    "gore": {
+      "name": "アルティメットゴア",
+      "desc": "血しぶき、肉片、飛び散り"
+    },
+    "dice": {
+      "name": "Roll the Dice",
+      "desc": "/rtdでランダムなバフか呪い"
+    },
+    "parachute": {
+      "name": "パラシュート",
+      "desc": "落下中にジャンプ長押し"
+    },
+    "roundmusic": {
+      "name": "ラウンド終了BGM",
+      "desc": "勝利BGM。mp3はsound/roundsoundへ"
+    }
+  },
+  "presets": {
+    "competitive": {
+      "name": "競技5v5",
+      "desc": "エキスパートボット、初期$800、短いラウンド"
+    },
+    "arcade": {
+      "name": "アーケード大混戦",
+      "desc": "デスマッチ、レーザー、ダメージ表示、バニホ"
+    },
+    "sniperduel": {
+      "name": "スナイパー対決",
+      "desc": "AWP、ヘッドショットのみ、エキスパートボット3体"
+    },
+    "moonknife": {
+      "name": "月面ナイフバトル",
+      "desc": "ナイフ、scoutzknivez重力、バニホ"
+    },
+    "zombienight": {
+      "name": "ゾンビナイト",
+      "desc": "暗闇のZombie Plague、満員サーバー"
+    },
+    "surf": {
+      "name": "サーフセッション",
+      "desc": "surf_ski_2、空中制御と武器無料"
+    },
+    "practice": {
+      "name": "まったり練習",
+      "desc": "イージーボット、$16000、弾無限"
+    }
+  }
+}
