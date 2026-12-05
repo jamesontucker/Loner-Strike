@@ -1153,3 +1153,26 @@ Brain ls-ze2 `3ef7479`, `1ceb098`:
   - Humans get further: furthest route points 13 and 11 (the catwalk gap is 12-13), with 9% of human time at (2338 1050).
 - Regression arm: glacial_dp 2/13 (v171), against 2/11.
 - No merge: no wins yet.
+
+## Round 46: mario's teleports, blackmesa's catwalk
+
+- mario, the full flood way: the far side of the clip wall is reached through two teleports. First the thin ones at
+  the west end of the upper walkways (x -3832, y 3584..3968, z 1536..1792, reached at z 1424-1544 from (-2590 3095
+  1280)), which land at (-1080 400 1104). Then a corridor east at z 1280 and a drop onto the floor teleports at z 1152
+  (x 832..1344), which land at (2824 3200).
+  - `ls_io` shows all of these linked already (the 2 "not reached" teleports are the fall catchers under the map). So
+    the nav has the way. It's just dearer than the bridge plus the clip, and the walk into the west teleports ends in a
+    256-unit climb from the 1280 floor, which a body can't make; the real way is along the 1536 walkways.
+  - Tried: a nav-load pass that makes level links dear where a body's hull is blocked but a line isn't (clips),
+    `bot_ls_ze_clip_cost`. On mario it marked 243 links and still didn't change the route. On blackmesa it marked 780,
+    most of them good, and humans no longer got past route point 3 (15 rounds, 7 first-minute infections a round).
+    It's off by default now.
+  - Also added: drop-in links into a floor-wide teleport even when there's a floor under it (`bot_ls_tele_dropin`).
+    Mario's teleports were already linked, so it changed nothing there.
+  - c323bd4 still untested: humans still take the bridge and fall.
+- blackmesa's catwalk: the nav has the right way. The catwalk (`*116`, y 1024..1088) turns north through a gap in its
+  railing at x 2642..2742 onto the north catwalk (`*115`), linked (areas 468 -> 3471). But the bot route takes a
+  167-unit gap jump from the block beside it (3305 -> 3473), and humans jiggle there.
+  - Added: any link a human has been at for 12 s getting nowhere is taken out (not when holding, riding, boosting or
+    fighting). v176, 14 rounds: 5 cuts, none at the gap, and no crossings yet (6 rows past it in v171, 0 now).
+- No merge: no wins.
