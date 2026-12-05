@@ -15031,6 +15031,7 @@
           "label": "Koji botovi",
           "help": "Izaberi: Svaki bot, T botovi, CT botovi.",
           "choices": {
+            "all": "Svaki bot",
             "t": "T botovi",
             "ct": "CT botovi"
           }
@@ -15038,6 +15039,9 @@
       }
     },
     "bots~avoid_stop": {
+      "title": "Botovi prestani da izbegavaš",
+      "help": "Botovi prestaju da izbegavaju mesto sa ovom oznakom („Botovi izbegavaju oblast“).",
+      "example": "Kad runda počne, pokreće se „Botovi prestani da izbegavaš“.",
       "in": {
         "exec": {
           "help": "Pokreće ovaj nod."
@@ -15056,6 +15060,9 @@
       }
     },
     "col~on_landed": {
+      "title": "Igrač doskočio",
+      "help": "Pokreće se kad igrač doskoči posle pada: koliko brzo je padao (jedinica u sekundi; preko 580 boli) i šteta od pada koju igra daje za to (0 uz „Bez štete od pada“, ili kad je šteta od pada isključena). Mali skokovi se ne računaju.",
+      "example": "„Igrač doskočio“ ispisuje u konzolu servera ono što daje.",
       "out": {
         "then": {
           "help": "Nastavlja kad završi."
@@ -15064,6 +15071,10 @@
           "label": "Igrač",
           "help": "Igrač."
         },
+        "speed": {
+          "label": "Brzina pada",
+          "help": "Brzina pada: broj."
+        },
         "damage": {
           "label": "Šteta",
           "help": "Šteta: broj."
@@ -15071,11 +15082,15 @@
       },
       "params": {
         "min": {
+          "label": "Samo padovi brži od",
           "help": "Broj od 0 do 2000."
         }
       }
     },
     "damage~deal": {
+      "title": "Nanesi štetu",
+      "help": "Povređuje igrača ili bilo koji entitet koji može da bude povređen (lomljivo, NPC, stvorenje) za Iznos, kao da je to uradio Napadač: fragovi, killfeed, rezultati i „Igrač povređen“ / „Igrač ubijen“ računaju se kao i obično. Bez Napadača: uradio je svet. Vrsta je ono kao šta se računa (opekotina, pad...); Zona pogotka je gde (pogodak u glavu se u killfeedu prikazuje kao hedšot; iznos se ne množi). Pancir prima svoj deo osim uz Ignoriši pancir.",
+      "example": "Kad runda počne, pokreće se „Nanesi štetu“.",
       "in": {
         "exec": {
           "help": "Pokreće ovaj nod."
@@ -15085,7 +15100,8 @@
           "help": "Meta: entitet (stvar na mapi). Treba veza."
         },
         "attacker": {
-          "label": "Napadač"
+          "label": "Napadač",
+          "help": "Napadač: igrač. Opciono."
         },
         "amount": {
           "label": "Iznos",
@@ -15103,17 +15119,45 @@
           "help": "Broj od 0 do 10000. Ako je veza uključena u istoimeni pin, koristi se ona."
         },
         "kind": {
-          "label": "Vrsta"
+          "label": "Vrsta",
+          "help": "Izaberi: Opšte, Metak, Posekotina (nož), Opekotina, Eksplozija, Pad, Strujni udar, Gnječenje, Otrov, Smrzavanje.",
+          "choices": {
+            "generic": "Opšte",
+            "bullet": "Metak",
+            "slash": "Posekotina (nož)",
+            "burn": "Opekotina",
+            "blast": "Eksplozija",
+            "fall": "Pad",
+            "shock": "Strujni udar",
+            "crush": "Gnječenje",
+            "poison": "Otrov",
+            "freeze": "Smrzavanje"
+          }
         },
         "zone": {
-          "label": "Zona pogotka"
+          "label": "Zona pogotka",
+          "help": "Izaberi: Bilo gde (opšte), Glava, Grudi, Stomak, Leva ruka, Desna ruka, Leva noga, Desna noga.",
+          "choices": {
+            "generic": "Bilo gde (opšte)",
+            "head": "Glava",
+            "chest": "Grudi",
+            "stomach": "Stomak",
+            "leftarm": "Leva ruka",
+            "rightarm": "Desna ruka",
+            "leftleg": "Leva noga",
+            "rightleg": "Desna noga"
+          }
         },
         "armor": {
+          "label": "Ignoriši pancir",
           "help": "Uključeno ili isključeno."
         }
       }
     },
     "ent~prop_get": {
+      "title": "Pročitaj svojstvo entiteta",
+      "help": "Čita svojstvo bilo kog entiteta (propa, NPC-a, entiteta mape, igrača): render mode, efekat, boju, količinu, skin, body, skalu, gravitaciju, kretanje, koliziju, helti ili brzinu animacije. Vrednost je broj koji igra čuva (render modovi i slično su numerisani kao u editoru mapa); Boja je crvena, zelena, plava.",
+      "example": "Kad runda počne, „Pročitaj svojstvo entiteta“ se čita i ispisuje u konzolu servera.",
       "in": {
         "ent": {
           "label": "Entitet",
@@ -15126,11 +15170,35 @@
           "help": "Vrednost: broj."
         },
         "color": {
-          "label": "Boja"
+          "label": "Boja",
+          "help": "Boja: položaj ili smer (X, Y, Z)."
+        }
+      },
+      "params": {
+        "field": {
+          "label": "Svojstvo",
+          "help": "Izaberi: Render mode, Render efekat, Boja, Render količina (0-255), Skin, Body (podmodel), Skala (sprajtovi, modeli), Gravitacija, Kretanje, Kolizija, Helti, Brzina animacije.",
+          "choices": {
+            "rendermode": "Render mode",
+            "renderfx": "Render efekat",
+            "color": "Boja",
+            "amount": "Render količina (0-255)",
+            "skin": "Skin",
+            "body": "Body (podmodel)",
+            "scale": "Skala (sprajtovi, modeli)",
+            "gravity": "Gravitacija",
+            "movetype": "Kretanje",
+            "solid": "Kolizija",
+            "health": "Helti",
+            "framerate": "Brzina animacije"
+          }
         }
       }
     },
     "ent~prop_set": {
+      "title": "Postavi svojstvo entiteta",
+      "help": "Menja svojstvo bilo kog entiteta: render mode, efekat i boju (da propovi i NPC-ovi svetle ili blede), količinu, skin, body, skalu, gravitaciju, kretanje, koliziju, helti ili brzinu animacije. Vrednost je za brojčana svojstva; Izbor za imenovana (render mode, efekat, kretanje, kolizija); Boja za boju. Igrači: render, boja, skin, body, gravitacija i helti rade ovde; kretanje i kolizija ostaju njihovi (koristi Noclip, Zamrzni).",
+      "example": "Kad runda počne, pokreće se „Postavi svojstvo entiteta“.",
       "in": {
         "exec": {
           "help": "Pokreće ovaj nod."
@@ -15144,7 +15212,8 @@
           "help": "Vrednost: broj. Ostavi prazno da se koristi podešavanje."
         },
         "color": {
-          "label": "Boja"
+          "label": "Boja",
+          "help": "Boja: položaj ili smer (X, Y, Z). Opciono."
         }
       },
       "out": {
@@ -15153,8 +15222,58 @@
         }
       },
       "params": {
+        "field": {
+          "label": "Svojstvo",
+          "help": "Izaberi: Render mode, Render efekat, Boja, Render količina (0-255), Skin, Body (podmodel), Skala (sprajtovi, modeli), Gravitacija, Kretanje, Kolizija, Helti, Brzina animacije.",
+          "choices": {
+            "rendermode": "Render mode",
+            "renderfx": "Render efekat",
+            "color": "Boja",
+            "amount": "Render količina (0-255)",
+            "skin": "Skin",
+            "body": "Body (podmodel)",
+            "scale": "Skala (sprajtovi, modeli)",
+            "gravity": "Gravitacija",
+            "movetype": "Kretanje",
+            "solid": "Kolizija",
+            "health": "Helti",
+            "framerate": "Brzina animacije"
+          }
+        },
         "value": {
-          "label": "Vrednost"
+          "label": "Vrednost",
+          "help": "Broj od -10000 do 10000. Ako je veza uključena u istoimeni pin, koristi se ona."
+        },
+        "pick": {
+          "label": "Izbor",
+          "help": "Izaberi: Render mode: Normalno, Render mode: Boja, Render mode: Tekstura (providno), Render mode: Sjaj (sprajtovi), Render mode: Čvrsto (isečeno), Render mode: Aditivno (svetlo, providno), Efekat: Bez, Efekat: Pulsiranje, Efekat: Brzo pulsiranje, Efekat: Polako bledi, Efekat: Stroboskop, Efekat: Treperenje i još 13.",
+          "choices": {
+            "normal": "Render mode: Normalno",
+            "color": "Render mode: Boja",
+            "texture": "Render mode: Tekstura (providno)",
+            "glow": "Render mode: Sjaj (sprajtovi)",
+            "solid": "Render mode: Čvrsto (isečeno)",
+            "additive": "Render mode: Aditivno (svetlo, providno)",
+            "fx_none": "Efekat: Bez",
+            "fx_pulse": "Efekat: Pulsiranje",
+            "fx_pulsefast": "Efekat: Brzo pulsiranje",
+            "fx_fadeslow": "Efekat: Polako bledi",
+            "fx_strobe": "Efekat: Stroboskop",
+            "fx_flicker": "Efekat: Treperenje",
+            "fx_hologram": "Efekat: Hologram",
+            "fx_glowshell": "Efekat: Svetleći omotač",
+            "fx_distort": "Efekat: Izobličenje",
+            "mv_none": "Kretanje: Bez (stoji)",
+            "mv_toss": "Kretanje: Pada",
+            "mv_bounce": "Kretanje: Pada i odskače",
+            "mv_fly": "Kretanje: Leti (bez gravitacije)",
+            "mv_flymissile": "Kretanje: Leti, udara u stvari",
+            "mv_noclip": "Kretanje: Kroz zidove",
+            "mv_step": "Kretanje: Hoda po podu",
+            "so_not": "Kolizija: Nije čvrsto",
+            "so_trigger": "Kolizija: Samo dodir",
+            "so_box": "Kolizija: Čvrsto"
+          }
         },
         "r": {
           "label": "Crvena",
@@ -15171,6 +15290,9 @@
       }
     },
     "msg~big_hud": {
+      "title": "Veliki HUD tekst",
+      "help": "Veliki tekst na ekranu (director HUD: veći od HUD teksta, sopstveni slotovi), jednom igraču ili svima, na položaju (X i Y od 0 do 1; -1 centrira), u boji, sa efektom, nekoliko sekundi. Povezana Vrednost ide posle teksta.",
+      "example": "Kad runda počne, pokreće se „Veliki HUD tekst“.",
       "in": {
         "exec": {
           "help": "Pokreće ovaj nod."
@@ -15194,6 +15316,14 @@
           "label": "Tekst",
           "help": "Tekst: slova, cifre, razmaci i obični znaci interpunkcije."
         },
+        "x": {
+          "label": "X (-1: centar)",
+          "help": "Broj od -1 do 1."
+        },
+        "y": {
+          "label": "Y (-1: centar)",
+          "help": "Broj od -1 do 1."
+        },
         "r": {
           "label": "Crvena",
           "help": "Broj od 0 do 255."
@@ -15206,12 +15336,25 @@
           "label": "Plava",
           "help": "Broj od 0 do 255."
         },
+        "effect": {
+          "label": "Efekat",
+          "help": "Izaberi: Pojavi se i nestani, Treperenje, Kucanje.",
+          "choices": {
+            "fade": "Pojavi se i nestani",
+            "flicker": "Treperenje",
+            "type": "Kucanje"
+          }
+        },
         "seconds": {
-          "label": "Sekunde"
+          "label": "Sekunde",
+          "help": "Broj od 0,5 do 30."
         }
       }
     },
     "msg~color_chat": {
+      "title": "Čet u boji",
+      "help": "Linija u četu u boji, jednom igraču ili svima: prvo zeleni Tag (prazno: bez), pa tekst u boji tima (crvena, plava, siva, ili boja igrača povezanog u Boja od), zelena ili uobičajena žuta. Povezana Vrednost ide posle teksta; kodovi boja u imenu igrača ili tekstu nikad ne prolaze.",
+      "example": "Kad runda počne, pokreće se „Čet u boji“.",
       "in": {
         "exec": {
           "help": "Pokreće ovaj nod."
@@ -15223,6 +15366,10 @@
         "value": {
           "label": "Vrednost",
           "help": "Vrednost. Opciono."
+        },
+        "of": {
+          "label": "Boja od",
+          "help": "Boja od: igrač. Opciono."
         }
       },
       "out": {
@@ -15241,13 +15388,22 @@
         },
         "color": {
           "label": "Boja",
+          "help": "Izaberi: Boja njegovog tima, Crvena (terorista), Plava (kontra-terorista), Siva, Zelena, Žuta (normalno).",
           "choices": {
-            "green": "Zelena"
+            "team": "Boja njegovog tima",
+            "red": "Crvena (terorista)",
+            "blue": "Plava (kontra-terorista)",
+            "gray": "Siva",
+            "green": "Zelena",
+            "normal": "Žuta (normalno)"
           }
         }
       }
     },
     "player~move_state": {
+      "title": "Stanje kretanja igrača",
+      "help": "Šta igrač radi nogama: na zemlji, čuči, u vodi (i koliko duboko: 0 suvo, 1 stopala, 2 struk, 3 ispod), na merdevinama, i koliko brzo (po zemlji, i gore ili dole: pad je negativan).",
+      "example": "Kad se igrač spawnuje, „Stanje kretanja igrača“ se čita i ispisuje u konzolu servera.",
       "in": {
         "player": {
           "label": "Igrač",
@@ -15263,13 +15419,32 @@
           "label": "Čuči",
           "help": "Čuči: da ili ne."
         },
+        "water": {
+          "label": "U vodi",
+          "help": "U vodi: da ili ne."
+        },
+        "level": {
+          "label": "Nivo vode",
+          "help": "Nivo vode: broj."
+        },
+        "ladder": {
+          "label": "Na merdevinama",
+          "help": "Na merdevinama: da ili ne."
+        },
         "speed": {
           "label": "Brzina",
           "help": "Brzina: broj."
+        },
+        "vspeed": {
+          "label": "Vertikalna brzina",
+          "help": "Vertikalna brzina: broj."
         }
       }
     },
     "player~push": {
+      "title": "Gurni",
+      "help": "Gura igrača ili entitet: duž nišana, duž smera gledanja (ravno), duž povezanog Smera, od Tačke ili pravo uvis, Jačinom (jedinica u sekundi). Dodaj zadržava brzinu i dodaje na nju; Zameni je postavlja. Podizanje dodaje malo guranja nagore da ljude na zemlji ne drži trenje. Jump padovi, dashevi, knockback.",
+      "example": "Kad runda počne, pokreće se „Gurni“.",
       "in": {
         "exec": {
           "help": "Pokreće ovaj nod."
@@ -15282,8 +15457,13 @@
           "label": "Smer",
           "help": "Smer: položaj ili smer (X, Y, Z). Opciono."
         },
+        "point": {
+          "label": "Od tačke",
+          "help": "Od tačke: položaj ili smer (X, Y, Z). Opciono."
+        },
         "strength": {
-          "label": "Jačina"
+          "label": "Jačina",
+          "help": "Jačina: broj. Ostavi prazno da se koristi podešavanje."
         }
       },
       "out": {
@@ -15292,18 +15472,39 @@
         }
       },
       "params": {
+        "along": {
+          "label": "Duž",
+          "help": "Izaberi: Kuda nišani, Kuda gleda (ravno), Smer, Od Tačke, Pravo uvis.",
+          "choices": {
+            "aim": "Kuda nišani",
+            "facing": "Kuda gleda (ravno)",
+            "dir": "Smer",
+            "away": "Od Tačke",
+            "up": "Pravo uvis"
+          }
+        },
         "strength": {
-          "label": "Jačina"
+          "label": "Jačina",
+          "help": "Broj od 0 do 3000. Ako je veza uključena u istoimeni pin, koristi se ona."
         },
         "lift": {
+          "label": "Podizanje",
           "help": "Broj od 0 do 1000."
         },
         "how": {
-          "label": "Kako"
+          "label": "Kako",
+          "help": "Izaberi: Dodaj na brzinu, Zameni brzinu.",
+          "choices": {
+            "add": "Dodaj na brzinu",
+            "replace": "Zameni brzinu"
+          }
         }
       }
     },
     "player~jump_rules": {
+      "title": "Pravila skakanja",
+      "help": "Pravila skakanja za igrača (ili sve): blokiraj skakanje ili čučanje, dodatni skokovi u vazduhu (duplo skakanje i više) i automatski bunny hop (drži skok da skakućeš bez usporavanja). Njegova igra predviđa standardne pokrete, pa blokiran skok na njegovom ekranu može da izgleda kao mali skok.",
+      "example": "Kad runda počne, pokreće se „Pravila skakanja“.",
       "in": {
         "exec": {
           "help": "Pokreće ovaj nod."
@@ -15320,29 +15521,50 @@
       },
       "params": {
         "nojump": {
+          "label": "Blokiraj skakanje",
           "help": "Uključeno ili isključeno."
         },
         "noduck": {
+          "label": "Blokiraj čučanje",
           "help": "Uključeno ili isključeno."
         },
         "air": {
+          "label": "Dodatni skokovi u vazduhu",
           "help": "Broj od 0 do 10."
         },
+        "power": {
+          "label": "Jačina skoka u vazduhu",
+          "help": "Broj od 100 do 1000."
+        },
         "bhop": {
+          "label": "Automatski bunny hop",
           "help": "Uključeno ili isključeno."
         },
         "reset_death": {
+          "label": "Nazad na normalno pri smrti",
           "help": "Uključeno ili isključeno."
         },
         "reset_round": {
+          "label": "Nazad na normalno u novoj rundi",
           "help": "Uključeno ili isključeno."
         }
       }
     },
     "event~grenade_thrown": {
+      "title": "Granata bačena",
+      "help": "Pokreće se kad igrač baci granatu: ko, granata (entitet: na njoj rade „Postavi fitilj granate“, „Gurni“, „Ukloni entitet“), koja vrsta i gde. Tip: samo ta vrsta.",
+      "example": "„Granata bačena“ ispisuje u konzolu servera ono što daje.",
       "out": {
         "then": {
           "help": "Nastavlja kad završi."
+        },
+        "player": {
+          "label": "Bacač",
+          "help": "Bacač: igrač."
+        },
+        "grenade": {
+          "label": "Granata",
+          "help": "Granata: entitet (stvar na mapi)."
         },
         "kind": {
           "label": "Vrsta",
@@ -15355,14 +15577,32 @@
       },
       "params": {
         "type": {
-          "label": "Tip"
+          "label": "Tip",
+          "help": "Izaberi: Bilo koja granata, HE granata, Flešbeng, Dimna bomba.",
+          "choices": {
+            "any": "Bilo koja granata",
+            "he": "HE granata",
+            "flash": "Flešbeng",
+            "smoke": "Dimna bomba"
+          }
         }
       }
     },
     "event~grenade_exploded": {
+      "title": "Granata eksplodirala",
+      "help": "Pokreće se kad bačena granata eksplodira (dimna kad počne da se dimi): ko ju je bacio, granata, koja vrsta i gde. Tip: samo ta vrsta.",
+      "example": "„Granata eksplodirala“ ispisuje u konzolu servera ono što daje.",
       "out": {
         "then": {
           "help": "Nastavlja kad završi."
+        },
+        "player": {
+          "label": "Bacač",
+          "help": "Bacač: igrač."
+        },
+        "grenade": {
+          "label": "Granata",
+          "help": "Granata: entitet (stvar na mapi)."
         },
         "kind": {
           "label": "Vrsta",
@@ -15375,14 +15615,28 @@
       },
       "params": {
         "type": {
-          "label": "Tip"
+          "label": "Tip",
+          "help": "Izaberi: Bilo koja granata, HE granata, Flešbeng, Dimna bomba.",
+          "choices": {
+            "any": "Bilo koja granata",
+            "he": "HE granata",
+            "flash": "Flešbeng",
+            "smoke": "Dimna bomba"
+          }
         }
       }
     },
     "ent~grenade_fuse": {
+      "title": "Postavi fitilj granate",
+      "help": "Za koliko sekundi od sada bačena granata eksplodira (0: odmah). Sve što nije bačena granata se ne dira.",
+      "example": "Kad runda počne, pokreće se „Postavi fitilj granate“.",
       "in": {
         "exec": {
           "help": "Pokreće ovaj nod."
+        },
+        "grenade": {
+          "label": "Granata",
+          "help": "Granata: entitet (stvar na mapi). Treba veza."
         },
         "secs": {
           "label": "Sekunde",
@@ -15396,11 +15650,15 @@
       },
       "params": {
         "secs": {
-          "label": "Sekunde"
+          "label": "Sekunde",
+          "help": "Broj od 0 do 60. Ako je veza uključena u istoimeni pin, koristi se ona."
         }
       }
     },
     "ent~play_anim": {
+      "title": "Pusti animaciju",
+      "help": "Pušta animaciju (sekvencu njegovog modela, po imenu ili broju) na propu, NPC-u ili bilo kom entitetu sa modelom, brzinom (1 normalno), od početka ili ne; Petlja pušta jednokratnu animaciju ponovo na svakih Dužina sekundi (one u petlji se ponavljaju same). Igrače, stvorenja i NPC-ove koji hodaju animira igra i vratiće se.",
+      "example": "Kad runda počne, pokreće se „Pusti animaciju“.",
       "in": {
         "exec": {
           "help": "Pokreće ovaj nod."
@@ -15408,6 +15666,10 @@
         "ent": {
           "label": "Entitet",
           "help": "Entitet. Treba veza."
+        },
+        "number": {
+          "label": "Broj sekvence",
+          "help": "Broj sekvence: broj. Opciono."
         }
       },
       "out": {
@@ -15417,12 +15679,15 @@
       },
       "params": {
         "sequence": {
+          "label": "Ime sekvence",
           "help": "Ime, kako ga mapa ili igra zna (slova, cifre, _ . -)."
         },
         "rate": {
+          "label": "Brzina",
           "help": "Broj od 0 do 10."
         },
         "restart": {
+          "label": "Od početka",
           "help": "Uključeno ili isključeno."
         },
         "loop": {
@@ -15430,11 +15695,15 @@
           "help": "Uključeno ili isključeno."
         },
         "length": {
+          "label": "Dužina (sekundi, za Petlju)",
           "help": "Broj od 0,1 do 60."
         }
       }
     },
     "ent~attach": {
+      "title": "Zakači za",
+      "help": "Entitet (prop, sprajt, NPC) prati igrača ili drugi entitet, uz pomak (X napred je duž sveta, ne njegovog smera) ili, na attachment tački njegovog modela (0 do 3), prateći tu tačku. Pušta se kad se pokrene „Otkači“, roditelj bude uklonjen ili pogine (ako je traženo), ili kad se zakačeni ukloni.",
+      "example": "Kad runda počne, pokreće se „Zakači za“.",
       "in": {
         "exec": {
           "help": "Pokreće ovaj nod."
@@ -15442,6 +15711,14 @@
         "ent": {
           "label": "Entitet",
           "help": "Entitet. Treba veza."
+        },
+        "to": {
+          "label": "Roditelj",
+          "help": "Roditelj: entitet (stvar na mapi). Treba veza."
+        },
+        "offset": {
+          "label": "Pomak",
+          "help": "Pomak: položaj ili smer (X, Y, Z). Opciono."
         }
       },
       "out": {
@@ -15450,12 +15727,27 @@
         }
       },
       "params": {
+        "point": {
+          "label": "Prati",
+          "help": "Izaberi: Njegov položaj (i okretanje), Attachment 0, Attachment 1, Attachment 2, Attachment 3.",
+          "choices": {
+            "origin": "Njegov položaj (i okretanje)",
+            "a0": "Attachment 0",
+            "a1": "Attachment 1",
+            "a2": "Attachment 2",
+            "a3": "Attachment 3"
+          }
+        },
         "on_death": {
+          "label": "Pusti kad roditelj pogine",
           "help": "Uključeno ili isključeno."
         }
       }
     },
     "ent~detach": {
+      "title": "Otkači",
+      "help": "Pušta entitet zakačen sa „Zakači za“; ostaje gde jeste (ili pada, ako je Pad uključen).",
+      "example": "Kad runda počne, pokreće se „Otkači“.",
       "in": {
         "exec": {
           "help": "Pokreće ovaj nod."
@@ -15472,21 +15764,34 @@
       },
       "params": {
         "fall": {
+          "label": "Pad",
           "help": "Uključeno ili isključeno."
         }
       }
     },
     "event~map_fired": {
+      "title": "Entitet mape aktiviran",
+      "help": "Pokreće se kad se imenovani entitet mape aktivira (dugmetom, triggerom, tajmerom ili drugim entitetom) ili upotrebi: njegovo ime, entitet, ko ga je pokrenuo (igrač, ili niko) i entitet koji ga je aktivirao. Ime: samo taj entitet (prazno: bilo koji imenovani). Logika mape pokreće mod bez ls_event.",
+      "example": "„Entitet mape aktiviran“ ispisuje u konzolu servera ono što daje.",
       "out": {
         "then": {
           "help": "Nastavlja kad završi."
         },
         "name": {
-          "label": "Ime entiteta"
+          "label": "Ime entiteta",
+          "help": "Ime entiteta: tekst."
         },
         "entity": {
           "label": "Entitet",
           "help": "Entitet."
+        },
+        "activator": {
+          "label": "Aktivator",
+          "help": "Aktivator: igrač."
+        },
+        "caller": {
+          "label": "Pozivalac",
+          "help": "Pozivalac: entitet (stvar na mapi)."
         }
       },
       "params": {
@@ -15497,6 +15802,9 @@
       }
     },
     "game~remove_objectives": {
+      "title": "Ukloni ciljeve mape",
+      "help": "Uklanja ciljeve mape (štikliraj koje): buy zone, bombsajtove, taoce, zone spasavanja taoca, VIP sigurne zone, zone bekstva. Igra to primeti u sledećoj rundi (bomba se ne daje, nema taoca za spasavanje); uklonjene buy zone ne prelaze na kupovinu na spawnu. Najbolje u „Mapa počela“.",
+      "example": "Kad runda počne, pokreće se „Ukloni ciljeve mape“.",
       "in": {
         "exec": {
           "help": "Pokreće ovaj nod."
@@ -15509,34 +15817,62 @@
       },
       "params": {
         "buy": {
+          "label": "Buy zone",
           "help": "Uključeno ili isključeno."
         },
         "bomb": {
+          "label": "Bombsajtovi",
           "help": "Uključeno ili isključeno."
         },
         "hostages": {
+          "label": "Taoci",
           "help": "Uključeno ili isključeno."
         },
         "rescue": {
+          "label": "Zone spasavanja",
           "help": "Uključeno ili isključeno."
         },
         "vip": {
+          "label": "VIP sigurne zone",
           "help": "Uključeno ili isključeno."
         },
         "escape": {
+          "label": "Zone bekstva",
           "help": "Uključeno ili isključeno."
         }
       }
     },
     "game~map_type": {
+      "title": "Tip mape",
+      "help": "Kakva je ovo mapa sada: bomba (de_), taoci (cs_), VIP (as_), bekstvo (es_) ili drugo, po onome što ima u sebi; i svaka kao da ili ne.",
+      "example": "Kad runda počne, „Tip mape“ se čita i ispisuje u konzolu servera.",
       "out": {
         "type": {
           "label": "Tip",
           "help": "Tip: tekst."
+        },
+        "bomb": {
+          "label": "Ima bombsajtove",
+          "help": "Ima bombsajtove: da ili ne."
+        },
+        "hostage": {
+          "label": "Ima taoce",
+          "help": "Ima taoce: da ili ne."
+        },
+        "vip": {
+          "label": "Ima VIP zonu",
+          "help": "Ima VIP zonu: da ili ne."
+        },
+        "escape": {
+          "label": "Ima zonu bekstva",
+          "help": "Ima zonu bekstva: da ili ne."
         }
       }
     },
     "event~weapon_switched": {
+      "title": "Oružje promenjeno",
+      "help": "Pokreće se kad igrač izvadi oružje (promena, podizanje koje ide u ruku, spawn): igrač, novo oružje i prethodno (kratka imena: ak47, knife; prazno kad ga nije bilo) i entitet oružja.",
+      "example": "„Oružje promenjeno“ ispisuje u konzolu servera ono što daje.",
       "out": {
         "then": {
           "help": "Nastavlja kad završi."
@@ -15544,10 +15880,25 @@
         "player": {
           "label": "Igrač",
           "help": "Igrač."
+        },
+        "new": {
+          "label": "Novo oružje",
+          "help": "Novo oružje: tekst."
+        },
+        "old": {
+          "label": "Staro oružje",
+          "help": "Staro oružje: tekst."
+        },
+        "weapon": {
+          "label": "Entitet oružja",
+          "help": "Entitet oružja: entitet (stvar na mapi)."
         }
       }
     },
     "game~voice_rules": {
+      "title": "Pravila glasa",
+      "help": "Ko koga čuje u glasovnom četu: svi, samo saigrači, mrtvi samo mrtve i živi samo žive, ili samo oni na određenoj udaljenosti (0: bilo koja udaljenost, uz ostala pravila). Posmatrači čuju posmatrače. „Izuzetak za glas“ to menja za jednog igrača; „Utišaj glas“ i dalje utišava.",
+      "example": "Kad runda počne, pokreće se „Pravila glasa“.",
       "in": {
         "exec": {
           "help": "Pokreće ovaj nod."
@@ -15560,13 +15911,26 @@
       },
       "params": {
         "who": {
+          "label": "Ko čuje",
+          "help": "Izaberi: Svi čuju sve, Samo saigrači, Mrtvi sa mrtvima, živi sa živima, Saigrači, i mrtvi sa mrtvima, Samo na udaljenosti.",
           "choices": {
-            "team": "Samo saigrači"
+            "all": "Svi čuju sve",
+            "team": "Samo saigrači",
+            "life": "Mrtvi sa mrtvima, živi sa živima",
+            "team_life": "Saigrači, i mrtvi sa mrtvima",
+            "near": "Samo na udaljenosti"
           }
+        },
+        "dist": {
+          "label": "Unutar (jedinica, 0: bilo koliko)",
+          "help": "Broj od 0 do 8192."
         }
       }
     },
     "player~voice_override": {
+      "title": "Izuzetak za glas",
+      "help": "Menja Pravila glasa za jednog igrača: svi ga čuju, niko ga ne čuje, on čuje sve, ili nazad na pravila.",
+      "example": "Kad se igrač spawnuje, pokreće se „Izuzetak za glas“.",
       "in": {
         "exec": {
           "help": "Pokreće ovaj nod."
@@ -15580,9 +15944,24 @@
         "then": {
           "help": "Nastavlja kad završi."
         }
+      },
+      "params": {
+        "how": {
+          "label": "Izuzetak",
+          "help": "Izaberi: Svi ga čuju, Niko ga ne čuje, On čuje sve, Nazad na pravila.",
+          "choices": {
+            "heard": "Svi ga čuju",
+            "silent": "Niko ga ne čuje",
+            "hears": "On čuje sve",
+            "rules": "Nazad na pravila"
+          }
+        }
       }
     },
     "msg~radio": {
+      "title": "Pusti radio",
+      "help": "Pušta jednu od radio linija igre ili reči najavljivača igraču, timu ili svima, sa radio tekstom u četu (kao Od, ako je igrač povezan). Samo zvuci same igre: ništa ne treba učitavati.",
+      "example": "Kad runda počne, pokreće se „Pusti radio“.",
       "in": {
         "exec": {
           "help": "Pokreće ovaj nod."
@@ -15592,7 +15971,8 @@
           "help": "Igrač. Opciono."
         },
         "from": {
-          "label": "Od"
+          "label": "Od",
+          "help": "Od: igrač. Opciono."
         }
       },
       "out": {
@@ -15601,29 +15981,83 @@
         }
       },
       "params": {
+        "line": {
+          "label": "Linija",
+          "help": "Izaberi: Go go go!, Team, fall back!, Stick together, team., Get in position and wait., Storm the front!, Report in, team., Affirmative / Roger that., Roger that., Enemy spotted., Need backup., Sector clear., I'm in position. i još 20.",
+          "choices": {
+            "go": "Go go go!",
+            "fallback": "Team, fall back!",
+            "sticktog": "Stick together, team.",
+            "getinpos": "Get in position and wait.",
+            "stormfront": "Storm the front!",
+            "reportin": "Report in, team.",
+            "affirm": "Affirmative / Roger that.",
+            "roger": "Roger that.",
+            "enemyspot": "Enemy spotted.",
+            "backup": "Need backup.",
+            "clear": "Sector clear.",
+            "inpos": "I'm in position.",
+            "reportingin": "Reporting in.",
+            "blow": "Get out of there, it's gonna blow!",
+            "negative": "Negative.",
+            "enemydown": "Enemy down.",
+            "coverme": "Cover me!",
+            "takepoint": "You take the point.",
+            "position": "Hold this position.",
+            "regroup": "Regroup, team.",
+            "followme": "Follow me.",
+            "takingfire": "Taking fire, need assistance!",
+            "fireinhole": "Fire in the hole!",
+            "a_terwin": "Najavljivač: Terrorists win!",
+            "a_ctwin": "Najavljivač: Counter-Terrorists win!",
+            "a_draw": "Najavljivač: Round draw.",
+            "a_bombpl": "Najavljivač: The bomb has been planted.",
+            "a_bombdef": "Najavljivač: The bomb has been defused.",
+            "a_rescued": "Najavljivač: All hostages have been rescued.",
+            "a_letsgo": "Najavljivač: Let's go! (početak runde)",
+            "a_locknload": "Najavljivač: Lock and load.",
+            "a_moveout": "Najavljivač: Move out."
+          }
+        },
         "to": {
           "label": "Do",
+          "help": "Izaberi: Svi (ili Igrač), Teroristi, Kontra-teroristi.",
           "choices": {
+            "all": "Svi (ili Igrač)",
             "t": "Teroristi",
             "ct": "Kontra-teroristi"
           }
         },
         "text": {
+          "label": "Prikaži radio tekst",
           "help": "Uključeno ili isključeno."
         }
       }
     },
     "player~in_zone": {
+      "title": "U zoni mape",
+      "help": "Da li je igrač sada u nekoj od zona mape: buy zona, bombsajt, zona spasavanja taoca, zona bekstva ili VIP sigurna zona (sopstvene zone mape, kako ih igra vidi).",
+      "example": "Kad se igrač spawnuje, „U zoni mape“ se čita i ispisuje u konzolu servera.",
       "in": {
         "player": {
           "label": "Igrač",
           "help": "Igrač. Treba veza."
         }
       },
+      "out": {
+        "out": {
+          "label": "U njoj",
+          "help": "U njoj: da ili ne."
+        }
+      },
       "params": {
         "zone": {
           "label": "Zona",
+          "help": "Izaberi: Buy zona, Bombsajt, Zona spasavanja taoca, Zona bekstva, VIP sigurna zona.",
           "choices": {
+            "buy": "Buy zona",
+            "bomb": "Bombsajt",
+            "rescue": "Zona spasavanja taoca",
             "escape": "Zona bekstva",
             "vip": "VIP sigurna zona"
           }
@@ -15631,6 +16065,9 @@
       }
     },
     "event~zone_enter": {
+      "title": "Ušao u zonu mape",
+      "help": "Pokreće se kad živ igrač uđe u neku od zona mape (proverava se četiri puta u sekundi).",
+      "example": "„Ušao u zonu mape“ ispisuje u konzolu servera ono što daje.",
       "out": {
         "then": {
           "help": "Nastavlja kad završi."
@@ -15643,7 +16080,11 @@
       "params": {
         "zone": {
           "label": "Zona",
+          "help": "Izaberi: Buy zona, Bombsajt, Zona spasavanja taoca, Zona bekstva, VIP sigurna zona.",
           "choices": {
+            "buy": "Buy zona",
+            "bomb": "Bombsajt",
+            "rescue": "Zona spasavanja taoca",
             "escape": "Zona bekstva",
             "vip": "VIP sigurna zona"
           }
@@ -15651,6 +16092,9 @@
       }
     },
     "event~zone_leave": {
+      "title": "Izašao iz zone mape",
+      "help": "Pokreće se kad živ igrač izađe iz neke od zona mape (proverava se četiri puta u sekundi).",
+      "example": "„Izašao iz zone mape“ ispisuje u konzolu servera ono što daje.",
       "out": {
         "then": {
           "help": "Nastavlja kad završi."
@@ -15663,7 +16107,11 @@
       "params": {
         "zone": {
           "label": "Zona",
+          "help": "Izaberi: Buy zona, Bombsajt, Zona spasavanja taoca, Zona bekstva, VIP sigurna zona.",
           "choices": {
+            "buy": "Buy zona",
+            "bomb": "Bombsajt",
+            "rescue": "Zona spasavanja taoca",
             "escape": "Zona bekstva",
             "vip": "VIP sigurna zona"
           }
@@ -15671,6 +16119,9 @@
       }
     },
     "msg~info_window": {
+      "title": "Prikaži info prozor",
+      "help": "Otvara info prozor igre (onaj koji koristi poruka dana servera) za igrača, sa naslovom i tekstom: Tekst odavde, pa bilo koji povezani Tekst (iz tabele podataka ili „Formatiraj tekst“). [br] počinje novi red, [b]...[b] podebljava reči. Samo običan tekst: nikad veb stranica ili link.",
+      "example": "Kad se igrač spawnuje, pokreće se „Prikaži info prozor“.",
       "in": {
         "exec": {
           "help": "Pokreće ovaj nod."
@@ -15680,6 +16131,7 @@
           "help": "Igrač. Treba veza."
         },
         "more": {
+          "label": "Tekst",
           "help": "Tekst. Opciono."
         }
       },
@@ -15700,6 +16152,9 @@
       }
     },
     "npc~move_to": {
+      "title": "NPC idi do",
+      "help": "Šalje NPC-a da odmah hoda (ili trči) do entiteta ili tačke, po navigaciji botova na mapi (pravo kad je mapa nema), gledajući kuda ide. Stigao se pokreće kad stigne, Nije uspelo kad ne može (nema puta, zaglavio se, ili predugo). Zatim se vraća onome što je radio, ili ostaje tamo.",
+      "example": "Kad runda počne, pokreće se „NPC idi do“.",
       "in": {
         "exec": {
           "help": "Pokreće ovaj nod."
@@ -15711,11 +16166,19 @@
         "to": {
           "label": "Do entiteta",
           "help": "Do entiteta: entitet (stvar na mapi). Opciono."
+        },
+        "pos": {
+          "label": "Ili tačka",
+          "help": "Ili tačka: položaj ili smer (X, Y, Z)."
         }
       },
       "out": {
         "then": {
           "help": "Nastavlja kad završi."
+        },
+        "arrived": {
+          "label": "Stigao",
+          "help": "Pokreće se kad stigne."
         },
         "failed": {
           "label": "Nije uspelo",
@@ -15724,14 +16187,23 @@
       },
       "params": {
         "speed": {
-          "label": "Brzina"
+          "label": "Brzina",
+          "help": "Izaberi: Hod, Trk.",
+          "choices": {
+            "walk": "Hod",
+            "run": "Trk"
+          }
         },
         "stay": {
+          "label": "Ostani tamo posle",
           "help": "Uključeno ili isključeno."
         }
       }
     },
     "npc~follow_path": {
+      "title": "NPC prati putanju",
+      "help": "Šalje NPC-a redom kroz tačke: niz položaja, ili path_track lanac mape po imenu prvog. Na tački se pokreće na svakoj, Završeno na kraju (nikad uz Petlju), Nije uspelo kad ne može da krene. Zatim se vraća onome što je radio, ili ostaje tamo.",
+      "example": "Kad runda počne, pokreće se „NPC prati putanju“.",
       "in": {
         "exec": {
           "help": "Pokreće ovaj nod."
@@ -15739,11 +16211,18 @@
         "npc": {
           "label": "NPC",
           "help": "NPC: entitet (stvar na mapi). Treba veza."
+        },
+        "points": {
+          "label": "Tačke",
+          "help": "Tačke: lista položaja ili smerova (X, Y, Z). Opciono."
         }
       },
       "out": {
         "then": {
           "help": "Nastavlja kad završi."
+        },
+        "point": {
+          "label": "Na tački"
         },
         "finished": {
           "label": "Završeno",
@@ -15759,7 +16238,12 @@
           "help": "Ime, kako ga mapa ili igra zna (slova, cifre, _ . -)."
         },
         "speed": {
-          "label": "Brzina"
+          "label": "Brzina",
+          "help": "Izaberi: Hod, Trk.",
+          "choices": {
+            "walk": "Hod",
+            "run": "Trk"
+          }
         },
         "loop": {
           "label": "U petlji",
