@@ -109,7 +109,7 @@
     "done": "완료.",
     "replacing": "서버 코드 교체하는 중…",
     "label": "{{game}}: 서버 코드",
-    "title": "{{game}}: 봇에 Loner-Strike의 두뇌가 없어요.",
+    "title": "{{game}}: 봇에 Loner-Strike 봇 브레인이 없어요.",
     "text": "이 게임에는 이미 다른 ReGameDLL(서버 코드)이 있어서 설치 프로그램이 그대로 뒀어요. Loner-Strike 것으로 교체할 때까지 봇은 예전 방식으로 플레이해요. 지금 있는 건 먼저 백업돼요.",
     "use": "Loner-Strike 것 사용",
     "busy": "교체하는 중…"

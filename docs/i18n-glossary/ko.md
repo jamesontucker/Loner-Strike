@@ -279,7 +279,7 @@ Health 상태 · AI & voice AI & 음성 · Who can join 접속 허용 대상 (Th
 Add a shared server 공유받은 서버 추가 · Backups & defaults 백업 & 기본값 · Stats 전적 · Welcome page 환영 페이지 ·
 Find servers 서버 찾기 · Play with friends 친구와 플레이 · Rotation & extras 로테이션 & 기타 · Skins & models 스킨 & 모델 ·
 My library 내 라이브러리 · New Game menu (game) ‘새 게임’ · Forget (a folder) 목록에서 빼기 · Wipe and rebuild 초기화 후 재구축 ·
-claim (a server) 등록 / 등록 해제 · moderator application 지원 (지원자, 지원서) · Phone access 휴대폰 접근 · bot brain 봇 두뇌 ·
+claim (a server) 등록 / 등록 해제 · moderator application 지원 (지원자, 지원서) · Phone access 휴대폰 접근 · bot brain 봇 브레인 ·
 push to talk 누르고 말하기 · fill-ins 자동 입력 항목 · swear filter 욕설 필터 (Star it out 별표로 가리기 · Don't send it 보내지 않기) ·
 mute (chat) 채팅 금지 in the Players menu, 음소거 elsewhere · reserved slot 예약 슬롯 · donate link 후원 링크 · supporter 서포터 ·
 fast downloads 빠른 다운로드 · daily restart 매일 재시작 · hidden server 숨은 서버 · bot-minute 봇-분 · map knowledge 맵 지식 ·

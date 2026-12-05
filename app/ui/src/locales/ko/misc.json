@@ -310,7 +310,7 @@
     "modsNoFix_other": "봇 수정이 없는 모드 {{count}}개",
     "and": "{{list}}, {{last}}",
     "core": "Loner-Strike 자체 플러그인",
-    "foundation": "봇 두뇌 (ReGameDLL)",
+    "foundation": "봇 브레인 (ReGameDLL)",
     "unreachable": "앱에 연결할 수 없어요.",
     "updating": "{{name}} 업데이트 중…",
     "updated": "업데이트됨: {{names}}",
