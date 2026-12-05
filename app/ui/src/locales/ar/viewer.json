@@ -1,0 +1,23 @@
+{
+  "anglesWatched": "الزوايا المراقَبة",
+  "sees": "يرى",
+  "corners": "الزوايا",
+  "areas_zero": "لا مناطق",
+  "areas_one": "منطقة واحدة",
+  "areas_two": "منطقتان",
+  "areas_few": "{{count}} مناطق",
+  "areas_many": "{{count}} منطقة",
+  "areas_other": "{{count}} منطقة",
+  "hp": "{{name}} · {{hp}} hp",
+  "likeGameLightColors": "مثل اللعبة: الإضاءة والألوان والسماء والماء والأجزاء الشفافة كما يرسمها Counter-Strike، مع إعدادات السطوع وغاما الخاصة بلعبتك. ساطع: الشيء نفسه لكن أفتح، للنظر في الزوايا المظلمة.",
+  "look": "المظهر",
+  "openAround": "الانفتاح حوله",
+  "reading": "جارٍ قراءة {{map}}…",
+  "preparedNewerLonerStrike": "أُعدّ هذا بإصدار أحدث من Loner-Strike. حدّث التطبيق لعرضه.",
+  "unitsAverage": "المتوسط: {{round}} وحدة",
+  "damagedMap": "تعذّرت قراءة بيانات الأبعاد الثلاثية لهذه الخريطة. قد يكون ملف الخريطة تالفًا.",
+  "navArea": "منطقة nav رقم {{id}}",
+  "navAreaPlace": "منطقة nav رقم {{id}} · {{place}}",
+  "lookGame": "مثل اللعبة",
+  "lookBright": "ساطع"
+}
