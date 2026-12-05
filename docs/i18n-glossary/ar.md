@@ -259,13 +259,13 @@ Seek الغميضة، Duos ثنائيات، Squads فرق رباعية، Infecti
 ## Bot styles and setting labels
 
 Bot styles: Original أصلي، Noob lobby لوبي المبتدئين، Public server خادم عام، Mixed lobby
-لوبي مختلط، Internet café (LAN party) مقهى إنترنت، Matchmaking ماتشميكنغ، Old-timers القدامى،
+لوبي مختلط، LAN party سهرة LAN، Matchmaking ماتشميكنغ، Old-timers القدامى،
 Veterans المخضرمون، Locked in تركيز تام، Gods الأساطير (never "الآلهة")، Hackers الهاكرز.
 
 Setting choices: Off/On إيقاف/تشغيل، Fixed ثابت، Fill server ملء الخادم، Per human لكل لاعب
 حقيقي، Minimal الحد الأدنى، Radio الراديو، None لا شيء، Players vote تصويت اللاعبين، Next on
 the list التالي في القائمة، Random from the list عشوائي من القائمة، Toxic سامّ، Friendly ودود،
-Plain عادي، Always دائمًا، Mostly غالبًا.
+Plain (personality) محايدة، Always دائمًا، Mostly غالبًا.
 
 ## Map editor
 
