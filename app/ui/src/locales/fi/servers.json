@@ -486,7 +486,7 @@
     "useAJoinPasswordFor": "Käytä liittymissalasanaa yksityisissä peleissä. Vaihda se, kun jonkun ei enää pidä päästä sisään.",
     "onlyInstallModsMapsAnd": "Asenna modeja, karttoja ja plugineja vain luotettavista lähteistä: plugin pyörii tietokoneellasi tai koneellasi.",
     "letTheRightPeopleIn": "Päästä oikeat ihmiset sisään",
-    "thisNetworkOnlyYourWi": "Tämä verkko: vain Wi-Fi tai lähiverkkosi. Kuka tahansa, jolla on osoite: kaverit, joille lähetät sen. Steamin listalla: kuka tahansa, ja palvelimen osoite näkyy julkisesti (kotikoneella olevalle palvelimelle se on kotiosoitteesi).",
+    "thisNetworkOnlyYourWi": "Tämä verkko: vain Wi-Fi tai lähiverkkosi. Kuka tahansa, jolla on osoite: kaverit, joille lähetät sen. Listattu Steamissa: kuka tahansa, ja palvelimen osoite näkyy julkisesti (kotikoneella olevalle palvelimelle se on kotiosoitteesi).",
     "friendsOutsideYourNetworkNeed": "Verkkosi ulkopuolella olevat kaverit tarvitsevat reitin sisään: ohjaa palvelimen UDP-portti reitittimessäsi tai pelatkaa kaikki virtuaalisen lähiverkon kautta (ZeroTier, Radmin VPN, Tailscale). Katso palvelimen ”Kuka voi liittyä” -välilehti.",
     "onWindowsAllowLonerStrike": "Salli Windowsissa Loner-Strike ja palvelin palomuurin läpi, kun se kysyy, tai muut eivät voi yhdistää. Painoitko ”Peruuta”? ”Windowsin suojaus › Salli sovellus palomuurin läpi › hlds.exe”: valitse ”Yksityinen” ja ”Julkinen”.",
     "shareTheWorkSharedControl": "Jaa työ (jaettu hallinta)",
@@ -603,8 +603,8 @@
     "notInSteamsServerList": "Ei Steamin palvelinlistassa",
     "inTheGamesOwnServer": "Pelin omassa palvelinselaimessa kaikille Steamin käyttäjille",
     "thisNetwork": "Tämä verkko",
-    "anyoneWithTheAddress": "Kuka tahansa osoitteella",
-    "listedOnSteam": "Steamin listalla"
+    "anyoneWithTheAddress": "Kuka tahansa, jolla on osoite",
+    "listedOnSteam": "Listattu Steamissa"
   },
   "state": {
     "stoppedCrashed": "Pysähtynyt (kaatui)",
@@ -624,7 +624,7 @@
     "aDomainNameThatPoints": "Verkkotunnus, joka osoittaa tähän palvelimeen. Sovellus näyttää sen IP-osoitteen sijaan: kutsuissa, HLTV-osoitteessa ja liittymislinkeissä. Osoita nimi palvelimen IP-osoitteeseen DNS-palveluntarjoajasi kautta; Cloudflaressa aseta se tilaan DNS only (harmaa pilvi), koska pelin liikenne ei kulje sen välityspalvelimen läpi."
   },
   "whoCanJoin": {
-    "thisNetworkOnlyPeopleOn": "Tämä verkko: vain Wi-Fi-verkkosi käyttäjät. Kuka tahansa osoitteella: kaverit liittyvät lähettämälläsi osoitteella, tuntemattomat eivät löydä sitä. Steamin listalla: kuka tahansa löytää sen ”Internet”-välilehdeltä."
+    "thisNetworkOnlyPeopleOn": "Tämä verkko: vain Wi-Fi-verkkosi käyttäjät. Kuka tahansa, jolla on osoite: kaverit liittyvät lähettämälläsi osoitteella, tuntemattomat eivät löydä sitä. Listattu Steamissa: kuka tahansa löytää sen ”Internet”-välilehdeltä."
   },
   "actionLabel": {
     "settingUp": "Otetaan käyttöön {{name}}…",
