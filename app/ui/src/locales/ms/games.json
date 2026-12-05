@@ -1,0 +1,39 @@
+{
+  "botNote": {
+    "great": "Bot main mode ini dengan baik",
+    "ok": "Bot biasa-biasa sahaja",
+    "weak": "Lebih seronok dengan kawan",
+    "none": "Solo, tiada bot"
+  },
+  "botRatingInfo": "Sejauh mana bot pandai main setiap mode. Sesetengah mode dibuat untuk manusia, jadi bot lemah atau tiada langsung di situ.",
+  "botStyle": {
+    "0": "Asal",
+    "4": "Lobi budak baru",
+    "1": "Server awam",
+    "8": "Lobi campur",
+    "9": "Geng CC",
+    "2": "Matchmaking",
+    "10": "Pemain lama",
+    "3": "Veteran",
+    "5": "Fokus habis",
+    "7": "Dewa",
+    "6": "Hacker"
+  },
+  "botStyleNote": {
+    "0": "Bot asal game, tanpa perubahan: macam robot dan mudah dijangka",
+    "4": "Pemain baru: lambat bertindak, spray dan banyak tersasar",
+    "1": "Server awam biasa: beberapa pemain hebat, kebanyakannya sederhana, ada yang teruk",
+    "8": "Semua berbeza, dari budak baru hingga sangat hebat. Pemain tetap kekal pada levelnya",
+    "9": "Geng lepak CC: semua level, banyak bergurau, dan main bersama",
+    "2": "Pemain mantap yang main sebagai satu pasukan",
+    "3": "Berpengalaman: pantas, tepat, burst pendek",
+    "10": "Aim bagus, perlahan dan teratur. Banyak camp dan jarang bercakap",
+    "5": "Sangat hebat dan fokus. Mereka bhop antara pertempuran",
+    "6": "Server hacker: semua orang cheat (wallhack, aimbot, spinbot, triggerbot), masing-masing ikut cara sendiri",
+    "7": "Semuanya maksimum. Hampir setiap peluru dekat anda ialah headshot"
+  },
+  "botsNote": {
+    "waiting": "Bot masuk bila ada orang masuk",
+    "playing": "{{bots}} daripada {{target}} sedang main"
+  }
+}
