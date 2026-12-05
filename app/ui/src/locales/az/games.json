@@ -1,0 +1,39 @@
+{
+  "botNote": {
+    "great": "Botlar bunu yaxşı oynayır",
+    "ok": "Botlar orta səviyyədədir",
+    "weak": "Dostla daha yaxşıdır",
+    "none": "Tək, botsuz"
+  },
+  "botRatingInfo": "Botlar hər rejimi nə qədər yaxşı oynayır. Bəzi rejimlər insanlar üçündür, ona görə orada botlar zəifdir və ya yoxdur.",
+  "botStyle": {
+    "0": "Orijinal",
+    "4": "Yeni başlayanlar lobbisi",
+    "1": "Pablik server",
+    "8": "Qarışıq lobbi",
+    "9": "LAN-parti",
+    "2": "Matchmaking",
+    "10": "Köhnə oyunçular",
+    "3": "Veteranlar",
+    "5": "Tam fokus",
+    "7": "Tanrılar",
+    "6": "Çiterlər"
+  },
+  "botStyleNote": {
+    "0": "Oyunun standart botları, dəyişməz: robot kimi və proqnozlaşdırılan",
+    "4": "Yeni oyunçular: gec reaksiya verir, sprey edir və çox qaçırırlar",
+    "1": "Tipik pablik server: bir neçə güclü oyunçu, çoxu orta, bəziləri zəif",
+    "8": "Hamı fərqlidir, yenidən çox yaxşıya qədər. Daimi oyunçu öz səviyyəsini saxlayır",
+    "9": "LAN-da dostlar: hər səviyyə, çoxlu zarafat və birlikdə oynayırlar",
+    "2": "Komanda kimi işləyən möhkəm oyunçular",
+    "3": "Təcrübəli: cəld, dəqiq, qısa seriyalar",
+    "10": "Yaxşı nişan, yavaş və metodik. Çox kemp edirlər və nadir danışırlar",
+    "5": "Çox yaxşı və fokuslu. Döyüşlər arasında bunnyhop edirlər",
+    "6": "Çit serveri: hamı çit işlədir (wallhack, aimbot, spinbot, triggerbot), hər kəs öz tərzində",
+    "7": "Hər şey maksimumda. Yanınızdan keçən demək olar hər güllə headshot-dur"
+  },
+  "botsNote": {
+    "waiting": "Kimsə qoşulanda botlar da qoşulur",
+    "playing": "Oynayır: {{bots}} / {{target}}"
+  }
+}
