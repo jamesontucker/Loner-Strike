@@ -1,0 +1,304 @@
+# Glossary: Romanian (ro)
+
+AMX Mod X code `ro`. Readers are Romanian (and Moldovan) CS 1.6 / CZ players: the generation
+that grew up in internet cafés ("la net", "la sală"), the public servers that never died
+(classic, zombie, deathrun, jailbreak, furien, respawn servers with VIP and ranks), clan
+scrims, and the forums and Discords around them. They write Romanian with plenty of English
+CS words kept and Romanian grammar on top: boți, rundă, frag, respawn, campează, dă rush,
+banat, plantează bomba, mapa următoare. Write what they would write, not textbook Romanian
+and not machine-translated software Romanian.
+
+## Tone and typography
+
+- **tu**, informal and direct ("Alege o hartă", "Ai salvat", "Poți să…"); never "dumneavoastră"
+  and never 2nd person plural for one user. When the text speaks to all players in a server
+  (in-game announcements, Jailbreak orders) use the plural imperative ("Ghemuiți-vă!",
+  "Săriți!").
+- Letters: **ș ț with comma below** (U+0219 ș, U+021B ț, U+0218 Ș, U+021A Ț), never cedilla
+  ş ţ. Always full diacritics (ă â î ș ț), also in game: modern GoldSrc shows UTF-8. "â" inside
+  words (România, când, pâine), "î" at the start/end and in compounds (înapoi, a urî, neîncetat).
+- Buttons and menu items: imperative singular (Salvează, Anulează, Închide, Instalează,
+  Joacă, Șterge). Tabs and section titles: nouns (Setări, Servere, Jucători).
+- Busy labels: impersonal "Se …" with "…" (Se salvează…, Se instalează…, Se încarcă…,
+  Se caută…, Se pornește…); short noun forms only where space is tiny (Încărcare…). Where the
+  code adds "…" itself (match `busy.*`), don't add it.
+- "Couldn't X": "Nu s-a putut X" (Nu s-a putut salva harta., Nu s-au putut copia fișierele.
+  for a plural subject); reason stays at the end in parentheses as in English.
+- Quotes: „…” (U+201E … U+201D), inner «…». Quote UI names inside a sentence: apasă pe
+  „Salvează”, din „Setări > Aplicație”. A UI tab is "fila" ("în fila Jucători"), a page
+  "pagina" ("pe pagina Joacă"), a button "butonul". Menu paths always quoted.
+- Sentence case for labels, headings and buttons (only the first word capitalized), as
+  Romanian UIs do. Mode names and feature names keep their own capitals.
+- Inserted names ({{name}}, {{map}}, {{modeName}}, {{server}}, {{game}}, {{player}}): never
+  add case endings or articles to them; put a noun before them that carries the grammar
+  (harta {{map}}, modul {{modeName}}, serverul {{server}}, jucătorul {{name}}) or use the
+  colon / parentheses form ("Se ascunde: {{name}}…"). {{game}} (Counter-Strike / Condition
+  Zero) is treated as masculine/neuter ("jocul {{game}}" when grammar needs it).
+- Loner-Strike as a subject: "aplicația" or "Loner-Strike" (neuter, verb in singular:
+  "Loner-Strike pornește jocul").
+- Gender of the user: Romanian past tense (perfect compus) doesn't change with gender (ai
+  salvat), but adjectives do: avoid "ești conectat/sigur/gata?" forms that need a gender; use
+  verbs or nouns ("Te-ai conectat", "Sigur vrei…?", "Totul e gata").
+- Numbers: decimal comma (1,5 GB; 0,5 s), thousands with a dot or a narrow space in prose
+  (16.000) but money stays as the game prints it ($16,000, $800). Space before units (5 min,
+  12 MB, 30 FPS); "%" after the number without space as Romanian software writes it (50%).
+- Separators: `common:listSep` ", ", `listLastSep` " și " (no comma before "și"),
+  `sentenceSep` ". ".
+- Times: "acum 5 min", "acum o oră", "chiar acum" (just now), "ieri".
+- "Lost track of X" = "Nu mai știu ce se întâmplă cu X" / "Am pierdut legătura cu X";
+  "Lost touch with the compiler" = "Compilatorul nu mai răspunde."; "and N more" = "și încă N".
+- "Got it" = "Am înțeles"; "OK" stays OK.
+- Key names: Romanian keyboards print the English labels: Ctrl, Shift, Alt, Delete (Del),
+  Enter, Esc, Tab, Backspace, Page Up, Home, End; Space = "Spațiu"; arrows "Săgeată sus/jos/
+  stânga/dreapta"; mouse buttons "Click stânga", "Click dreapta", "Click mijloc" / "Rotița".
+  Drag = "trage" (tragere cu click dreapta = right-drag).
+
+## Plurals (CLDR: one / few / other)
+
+- `_one`: exactly 1 → "1 bot", "1 rundă", "1 fișier".
+- `_few`: 0, 2-19 and anything ending in 01-19 (101, 119) → plural without "de": "2 boți",
+  "0 runde", "19 fișiere".
+- `_other`: 20 and up (except the few endings) → plural **with "de"**: "20 de boți",
+  "100 de runde", "25 de fișiere". Always write all three.
+- When the sentence doesn't show the number, `_few` and `_other` are the same text
+  ("Șterge boții selectați").
+- A number with no plural keys of its own never gets a noun that needs "de" or not: use the
+  colon form ("unități: {{units}}", "daune: {{damage}}") or a unit abbreviation (s, min, h,
+  u. (unități), FPS, px, °).
+- Ordinals: `_ordinal_other` only. Romanian ordinals agree with the noun: masculine/neuter
+  "al {{count}}-lea", feminine "a {{count}}-a"; for "every 3rd wave" use the noun form that
+  fits all numbers: "la fiecare {{count}} valuri" if the meaning holds, or "valul nr.
+  {{count}}". Avoid "1-lea": write the noun form instead.
+
+## CS gameplay
+
+| English | ro | Notes |
+|---|---|---|
+| round | rundă / runde | "5 runde", "20 de runde"; "runda următoare" |
+| match | meci | Match (5v5) = Meci (5v5), "modul Meci" |
+| game (session) | joc / meci | "start a game" = pornește un joc; the program = jocul |
+| map | hartă / hărți | UI, editor, settings, in-game messages ("Harta următoare: %s", like AMX Mod X's own Romanian). "mapă/mape" is what players type in chat: used only in bot chat/orders and casual chat-style lines |
+| next map / map vote / map restart | harta următoare / vot pentru hartă / restart la hartă | |
+| game mode / mode | mod de joc / mod (moduri) | "modul Zombie Plague" |
+| bot / bots | bot / boți (boții, boților) | "20 de boți"; never "roboți" |
+| bot style / difficulty | stilul boților / dificultate | Ușor, Normal, Greu, Expert |
+| team / side | echipă / parte | "schimbă partea" (switch sides) |
+| Terrorists / T | Teroriști / T | players say "tero" in chat |
+| Counter-Terrorists / CT | Antiteroriști / CT | "CT" in short labels |
+| bomb / C4 | bombă / C4 | "plantează bomba", "bomba a fost plantată" |
+| plant / defuse | a planta / a dezamorsa | "defuse" kept in casual chat; defuse kit = kit de dezamorsare |
+| bomb site | bombsite (A/B) / zona A | "pe A", "plant B" in chat |
+| hostage / rescue | ostatic / a salva | |
+| frag / kill | frag / kill | scores and feeds: "fraguri" / "kill-uri" (both used by RO players; "kill-uri" in stats, "fraguri" in frag limit); verb "a omorî" ("te-a omorât") |
+| death / deaths | moarte / morți | K/D kept |
+| headshot | headshot (HS) | "HS-uri" |
+| spawn / respawn | spawn / respawn | "dă respawn", "la spawn"; spawn protection = protecție la spawn; "reapare" in plain sentences |
+| freeze time | freeze time | |
+| buy menu / buy time | meniul de cumpărare / timp de cumpărare | |
+| money | bani | $16,000 kept |
+| knife | cuțit | knife round = rundă de cuțite; Knife arena = Arena de cuțite |
+| primaries | arme principale | |
+| HE grenade, flashbang, smoke | grenadă HE, flash, smoke | "grenade" in general; "aruncă un flash" |
+| AWP, Scout, Deagle, AK, M4 | AWP, Scout, Deagle, AK, M4 | weapon names as the game shows |
+| Kevlar / helmet | vestă (kevlar) / cască | |
+| friendly fire | friendly fire (FF) | "foc prietenesc" only in explanations |
+| bunnyhop | bhop / bunny hop | |
+| clutch, eco, rush, camp | clutch, eco, rush ("dă rush"), a campa ("campează", camper) | |
+| lurker / entry | lurker / entry | |
+| spray (logo) / spray (bullets) | spray / a spraya | |
+| callouts | callout-uri | "dă call-uri" in chat |
+| tilt | tilt / tiltat | |
+| teabag, trash talk | teabag, trash talk | |
+| AFK, ping, lag, FPS | AFK, ping, lag, FPS | |
+| scoreboard | tabela de scor (TAB) | |
+| warmup | warmup | what RO players say; "încălzire" only in explanations |
+| half-time / overtime | pauză (schimbare de parte) / prelungiri | |
+| tactical pause | pauză tactică | |
+| ready / not ready | gata / nu e gata | `/ready` kept |
+| scrim / mix | scrim / mix | |
+| draw | egal | |
+| pub server | server public | |
+| God mode / noclip | God mode / noclip | |
+| wallhack, aimbot, spinbot, triggerbot | wallhack (WH), aimbot, spinbot, triggerbot | |
+| hacker / cheats | hacker / cheaturi ("cheater") | |
+| rock the vote / rtv | vot de schimbare a hărții (rtv) | `rtv`, `rtm` kept as typed |
+| nominate | a nominaliza | |
+| demo | demo / demo-uri | |
+| kill feed | kill feed | |
+| spectator / spectate | spectator / a fi spectator ("spec") | |
+| lobby | lobby | the players on a server |
+| regular (player/bot) | obișnuit | "obișnuiții serverului" |
+| player slot | slot | sloturi |
+
+## Admin actions
+
+| English | ro | Notes |
+|---|---|---|
+| kick | kick ("a da kick", "i-a dat kick") | noun "kick" |
+| ban / unban | ban / a bana ("banat"), unban ("a scoate banul") | "ban permanent" = for good |
+| mute / gag | mute / gag ("a da mute", "fără voce/chat") | amx_gag kept |
+| slay / slap | slay / slap ("îl omoară", "o palmă") | as AMXX's Romanian lines |
+| freeze / unfreeze | îngheață / dezgheață | |
+| roles | Proprietar, Admin, Moderator, VIP | |
+
+## App terms
+
+| English | ro | Notes |
+|---|---|---|
+| app | aplicația | |
+| Play (page/button) | Joacă | |
+| server / dedicated server | server / server dedicat | servere, serverul |
+| host / hosting | a hosta / hosting | "un joc pe care îl hostezi" |
+| machine (rented Linux) | mașină / server închiriat | "mașina" |
+| set up / setup | a instala / instalare | Run full setup = Rulează instalarea completă |
+| Repair | Repară | |
+| Mods (page) / mod | Moduri / mod | game modes + add-ons |
+| Add-ons | Addon-uri | kept: RO AMXX players say addon / addon-uri |
+| Rules (page) | Reguli | |
+| Fun & effects | Distracție și efecte; sidebar "Distracție" | |
+| Settings | Setări | a setting = o setare |
+| preset | presetare / presetări | Presets = Presetări |
+| Moderation | Moderare | |
+| Players / Admins | Jucători / Admini | |
+| Stats & ranks | Statistici și rankuri | rank = rank (RO servers say rank) |
+| Get more | Descarcă mai mult | |
+| Community | Comunitate | |
+| plugin | plugin / pluginuri | |
+| build / compile | a compila | "didn't build" = nu s-a compilat |
+| nav | nav / fișier .nav | "nav-ul" |
+| learn / teach (a map) | a învăța | "Învață boții harta" |
+| hint, waypoint, sprite | hint, waypoint, sprite | |
+| skin / player model | skin / model de jucător | |
+| sound pack / track | pachet de sunete / melodie | |
+| pack (maps) | pachet | |
+| favorite / hidden | favorit / ascuns | |
+| backup / restore | backup / a restaura | "Backup și restaurare"; "copie de rezervă" in plain sentences |
+| defaults / reset | implicite / a reseta | Restore defaults = Revino la implicite |
+| update / download / upload | actualizare / descărcare / încărcare | "Actualizează", "Descarcă", "Încarcă" |
+| file / folder / log | fișier / folder / log | "logul jocului" |
+| phone panel | panoul de pe telefon | |
+| sign out | deconectează | |
+| token, QR code, port, router, firewall, relay | token, cod QR, port, router, firewall, relay | |
+| CrossOver bottle | bottle CrossOver | CrossOver's own term |
+| invite | invitație | |
+| on / off (state) | pornit / oprit | turn on/off = pornește/oprește; in setting values Activat/Dezactivat |
+| join (a game) | a intra | join a team = a intra în echipă |
+| AI agent / AI Conversation | agent AI / Conversație AI | "AI Conversation" = "Conversație AI" (the name), "conversații cu AI" in prose |
+| AI & voice (tab) | AI și voce | |
+| the computer running Loner-Strike | calculatorul pe care rulează Loner-Strike | |
+| Often / Sometimes / Rarely | Des / Uneori / Rar | |
+| just now | chiar acum | |
+
+## UI verbs
+
+| English | ro |
+|---|---|
+| Save / Saving… | Salvează / Se salvează… |
+| Cancel / Close / Back | Anulează / Închide / Înapoi |
+| Try again / Retry | Încearcă din nou |
+| Delete / Remove / Clear | Șterge / Elimină / Golește |
+| Install / Reinstall | Instalează / Reinstalează |
+| Start / Stop / Restart | Pornește / Oprește / Repornește |
+| Open / Add / Edit | Deschide / Adaugă / Editează |
+| Copy / Copied | Copiază / Copiat |
+| Undo / Redo | Anulează / Refă (Undo button in a toast: Anulează) |
+| Import / Export | Importă / Exportă |
+| Rename / Search / Show / Hide | Redenumește / Caută / Arată / Ascunde |
+| Pick / Choose | Alege |
+| Browse (file picker) | Răsfoiește |
+
+## Feature names (feature-names.md row)
+
+Studio de moduri (Game Mode Studio; "Studioul de moduri", "în Studioul de moduri") ·
+Studio (short; "Studioul") · Studio de creaturi · Studio de pluginuri · Meniul de moduri (in
+game, F3) · Instrumente · Vizualizator de hărți · Creator de radar · Creator de spray-uri ·
+Reparator nav · Callout-uri · Crosshair și config · Replay · demo / demo-uri (tool: Demo-uri) ·
+Cronologie (Timeline) · Eveniment personalizat · Comunitate · Addon-uri · Presetări · kit ·
+Insigne · Beta.
+
+Kept in English, and why:
+- **Callout-uri, Replay, demo, kit, Beta, Crosshair, config, Addon-uri**: what Romanian CS
+  players say and write ("callout-urile de pe dust2", "un replay", "demo-ul", "configul",
+  "addon-urile de pe server"); English loans take a hyphen before Romanian endings
+  (demo-uri, callout-uri, addon-uri, kill-uri, spray-uri).
+
+## Mode names
+
+Kept (worldwide names): Deathmatch, Gun Game, Zombie Plague (Advanced), Zombie Escape, Surf,
+Warcraft 3, Paintball, Kreedz, Deathrun, Jailbreak, Base Builder, SoccerJam, SuperHero, Battle
+Royale, Scoutz & Knivez, Roll the Dice, Nemesis, Survivor. Translated: Clasic, Toți contra
+toți (Free for all; "FFA" in chat), Gun Game (echipe) / Gun Game (solo), Meci (5v5), Arena de
+cuțite, Doar pistoale, Doar Deagle, Doar AWP, Războiul grenadelor, Distracție, Curse (Racing),
+Ultima rezistență (Last Stand), De-a v-ați ascunselea (Hide and Seek), Kreedz (escaladă),
+Battle Royale: Duo / Echipe de 4 (Squads; "Squad" = echipă), Sunete Quake.
+
+## Bot styles
+
+Original, Lobby de începători (Newbie lobby), Server public (Pub server), Lobby mixt, LAN
+party ("ca la net"), Matchmaking, Old school (Old-timers), Veterani, Concentrați (Locked in),
+Zei (Gods), Hackeri.
+
+## Servers, sharing and moderation
+
+| English | ro | Notes |
+|---|---|---|
+| run (server runs) | a rula / pornit | "Running" badge = Pornit; "keeps running" = rămâne pornit |
+| Join (button) / joining | Intră / Se intră pe {{name}}… | "intră pe server" |
+| Join password / console password (RCON) | parolă de intrare / parolă RCON (de consolă) | never mix them |
+| listed / unlisted | listat / nelistat | |
+| Overview / Who can join / Health (tabs) | Prezentare / Cine poate intra / Stare | Health = Stare (server/map health tab only); HP is "viață" |
+| Rotation & extras | Rotație și extra | |
+| Spectators & demos | Spectatori și demo-uri | |
+| Shared control / helper / owner | Control comun / ajutor / proprietar | |
+| take away access | a retrage accesul | |
+| start options | opțiuni de pornire | |
+| tick rate | tickrate | |
+| bot brain | creierul boților | |
+| crash | crash / a crăpa ("a dat crash") | |
+| fast downloads / mirror | descărcări rapide (FastDL) / mirror | |
+| report / handled | raport (reclamație) / rezolvat | player reports = reclamații |
+| vote kick / vote ban | votekick / voteban | |
+| chat log / swear filter | log de chat / filtru de înjurături | |
+| supporter | susținător | supporter VIP = VIP de susținător |
+| reserved slot | slot rezervat | |
+| activity log lines | 3rd person perfect compus | "A pornit serverul" |
+| provider / Cloudflare UI names | furnizor / kept in English | |
+
+## Tools, editor, Studio
+
+| English | ro | Notes |
+|---|---|---|
+| Map editor / Map doctor / Map simulator | Editor de hărți / Doctor de hărți / Simulator de hărți | |
+| brush / face / entity / point entity | brush / față / entitate / entitate punct | brush-uri; classname, key kept |
+| key / value (entity) | cheie / valoare | keyboard key = tastă |
+| vertex / grid / texture | vertex (vârf) / grilă / textură | |
+| compile / playtest / publish | Compilează / Testează / Publică | |
+| leak / pointfile | leak / pointfile | |
+| prefab, visgroup, WAD | prefab, visgroup, WAD | |
+| snap to grid | aliniere la grilă | |
+| node / pin / wire / flow | nod / pin (pini) / fir / flux | |
+| canvas / graph | canvas / graf | |
+| variable / function / macro / struct / enum / array | variabilă / funcție / macro / struct / enum / array | |
+| snippet / library | snippet / bibliotecă | |
+| breakpoint / debugger | breakpoint / debugger | |
+| area (nav) / link | zonă / legătură | |
+| creature / wave / boss | creatură / val / boss | "la fiecare 3 valuri" |
+| simulation | simulare | |
+| spray maker words: layer, sticker, template | strat, sticker, șablon | |
+| recording (Replay) | înregistrare | |
+| hint kinds | Punct de campat, Punct de sniper, Punct de apărare, Buton, Săritură, Ghemuire, Zonă de evitat, Rută preferată | |
+| Orbit / Fly / Top-down | Orbită / Zbor / De sus | |
+| units (game units) | unități | |
+
+## In game (loner_ro.txt)
+
+- ă â î ș ț are 2 bytes in UTF-8: chat lines stop at ~190 bytes, toasts 128, a menu page 512.
+  Be short.
+- On / Off (setting values) = Activat / Dezactivat; Yes / No = Da / Nu.
+- seconds in values `5 s`, `0,5 s`; `1,5x`.
+- USE key = USE ("ține apăsat USE"); key letters E, F, B kept.
+- Jailbreak: deținuți, gardieni, Simon (warden: what RO JB servers say), rebel, freeday,
+  freekill, LR / ultima dorință (`/lr` kept), duel names translated plainly.
+- Battle Royale: loot ("a lua loot"), ladă, zonă sigură, airdrop / pachet de provizii.
+- rarity: Comun, Neobișnuit, Rar, Epic, Legendar. Compass: N, NE, E, SE, S, SV, V, NV.
+- bot chatter (voice) / bot chat (text) = vocile boților / chatul boților.
