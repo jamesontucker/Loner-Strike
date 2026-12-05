@@ -319,7 +319,7 @@ Plan:
   uk and tr now translate the Game Mode Menu (Меню режимів, Mod Menüsü), in the app too.
 - Not done: adverts.ini (host text); in game, mode and preset names still show as modes.ini / presets.ini write them.
 
-Server language (amx_language, the Game Mode Menu's match settings): its 35 choices are too long for
+Server language (amx_language, the Game Mode Menu's match settings): its 38 choices are too long for
 the SETTINGS table's fields, so the row says "@lang" and setting_choices() fills in LANG_VALUES /
 LANG_LABELS (gamemodes.sma). Adding a language the game can draw: add its code and native name
 there and to GMS_AMX_LANGUAGE_V in every loner_*.txt (same order), then run i18n-game-to-app.py.
