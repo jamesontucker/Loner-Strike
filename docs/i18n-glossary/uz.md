@@ -356,7 +356,7 @@ these words; the native alternatives read like a textbook).
 | English | Uzbek |
 |---|---|
 | player actions in chat | «%s matchni boshladi» (no ending on %s) |
-| warden / prisoner / guard | nazoratchi (boshliq) / mahbus / soqchi |
+| warden / prisoner / guard | boshliq / mahbus / soqchi |
 | last request (LR) | so‘nggi istak (LR) |
 | freeday / freekill | fridey / frikill |
 | rarity: Common…Legendary | Oddiy / Noodatiy / Nodir / Epik / Afsonaviy |

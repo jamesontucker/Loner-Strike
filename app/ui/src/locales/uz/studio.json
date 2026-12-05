@@ -389,7 +389,7 @@
     "usedByNodes_one": "{{count}} ta tugun ishlatadi.",
     "usedByNodes_other": "{{count}} ta tugun ishlatadi.",
     "startsAt00": "0 0 0 dan boshlanadi",
-    "drag": "«Struktura yaratish» uchun uni chapdan kanvasga sudrang; «Strukturani ajratish», «Maydonni o‘rnatish» va uning massivlari tugunlar qidiruvida.",
+    "drag": "«Struktura yasash» uchun uni chapdan kanvasga sudrang; «Strukturani ajratish», «Maydonni o‘rnatish» va uning massivlari tugunlar qidiruvida.",
     "makeANewOne": {
       "struct": "Yangisini yaratib, shu yerda ishlatish (yana: chapdagi «Mening rejimim» panelida «Strukturalar» yonidagi +)",
       "enum": "Yangisini yaratib, shu yerda ishlatish (yana: chapdagi «Mening rejimim» panelida «Enumlar» yonidagi +)",
