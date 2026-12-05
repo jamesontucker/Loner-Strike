@@ -1,9 +1,9 @@
 {
   "ago": {
     "justNow": "À l'instant",
-    "min": "il y a {{count}} min",
-    "h": "il y a {{count}} h",
-    "d": "il y a {{count}} j"
+    "min": "il y a {{count}} min",
+    "h": "il y a {{count}} h",
+    "d": "il y a {{count}} j"
   },
   "serverBrowser": {
     "lookingForGamesOnYour": "Recherche de parties sur ton réseau…",
@@ -21,7 +21,7 @@
     "valveAntiCheat": "Valve Anti-Cheat",
     "lastPlayed": "Dernière partie",
     "noServersMatchTheFilters": "Aucun serveur ne correspond aux filtres.",
-    "ms": "{{ping}} ms",
+    "ms": "{{ping}} ms",
     "noReply": "Pas de réponse",
     "hideFilters": "Masquer les filtres",
     "changeFilters": "Modifier les filtres",
@@ -48,7 +48,7 @@
     "conditionZero": "Condition Zero",
     "map": "Map",
     "latency": "Latence",
-    "lessThanMs": "Moins de {{ping}} ms",
+    "lessThanMs": "Moins de {{ping}} ms",
     "hasPeoplePlaying": "Avec des joueurs",
     "serverNotFull": "Serveur pas plein",
     "noPassword": "Sans mot de passe"
@@ -63,7 +63,7 @@
     "players": "Joueurs",
     "bots": "Bots",
     "latency": "Latence",
-    "ms": "{{ping}} ms",
+    "ms": "{{ping}} ms",
     "valveAntiCheat": "Valve Anti-Cheat",
     "secure": "Sécurisé",
     "notSecure": "Non sécurisé",

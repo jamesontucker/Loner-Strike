@@ -65,9 +65,9 @@
     "modesBasics": "l'essentiel",
     "modesPlus": "l'essentiel, plus {{list}}",
     "how": "Il télécharge depuis les projets d'origine (GameBanana pour les maps), compile les plugins et sauvegarde chaque fichier qu'il remplace.",
-    "sizeBasics": "Environ 15 Mo, plus les maps populaires que tu n'as pas encore. En général 2 à 4 minutes.",
-    "sizeAll": "Environ 100 Mo, plus les maps populaires que tu n'as pas encore. En général 4 à 8 minutes.",
-    "sizePick": "Entre 15 et 100 Mo, plus les maps populaires que tu n'as pas encore, selon ce que tu as choisi. En général 2 à 8 minutes.",
+    "sizeBasics": "Environ 15 Mo, plus les maps populaires que tu n'as pas encore. En général 2 à 4 minutes.",
+    "sizeAll": "Environ 100 Mo, plus les maps populaires que tu n'as pas encore. En général 4 à 8 minutes.",
+    "sizePick": "Entre 15 et 100 Mo, plus les maps populaires que tu n'as pas encore, selon ce que tu as choisi. En général 2 à 8 minutes.",
     "gameOpen": "Counter-Strike est ouvert. Ferme-le pour continuer : l'installation ne peut pas modifier les fichiers du jeu pendant qu'il tourne.",
     "install": "Installer",
     "starting": "Démarrage…"

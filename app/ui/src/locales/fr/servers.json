@@ -506,7 +506,7 @@
     "whereToHost2": "où héberger",
     "whatYouDo": "Ce que tu fais :",
     "howBigAServerYou": "Quelle taille de serveur il te faut",
-    "theGameUsesOneCore": "Le jeu utilise un seul cœur, donc un cœur plus rapide vaut mieux que plusieurs. Les bots consomment du CPU ; un serveur plein de bots demande la grosse offre. Chaque joueur utilise environ 25 Ko/s. Disque : environ 2 Go plus tes maps. Il faut une adresse IPv4 publique (les serveurs uniquement IPv6 ne marchent pas). Un hébergement web mutualisé ne peut pas faire tourner de serveurs de jeu.",
+    "theGameUsesOneCore": "Le jeu utilise un seul cœur, donc un cœur plus rapide vaut mieux que plusieurs. Les bots consomment du CPU ; un serveur plein de bots demande la grosse offre. Chaque joueur utilise environ 25 Ko/s. Disque : environ 2 Go plus tes maps. Il faut une adresse IPv4 publique (les serveurs uniquement IPv6 ne marchent pas). Un hébergement web mutualisé ne peut pas faire tourner de serveurs de jeu.",
     "portsUdpServersOnThis": "Ports (UDP) : les serveurs sur cet ordinateur ou un PC à la maison utilisent 27016 et plus, puisque ton propre jeu a le 27015. Un serveur Linux (VPS) utilise 27015 à 27019, un par serveur, et 27020 pour HLTV."
   },
   "crashBadge": {
@@ -575,10 +575,10 @@
     "andMore_one": "…et {{count}} autre.",
     "andMore_other": "…et {{count}} autres.",
     "cloudflareCache": "Cache Cloudflare : {{status}}.",
-    "ready_one": "{{count}} fichier ({{mb}} Mo) prêt, copiés à l'instant : {{copied}}.",
-    "ready_other": "{{count}} fichiers ({{mb}} Mo) prêts, copiés à l'instant : {{copied}}.",
-    "readyRemoved_one": "{{count}} fichier ({{mb}} Mo) prêt, copiés à l'instant : {{copied}}, disparus du serveur : {{removed}}.",
-    "readyRemoved_other": "{{count}} fichiers ({{mb}} Mo) prêts, copiés à l'instant : {{copied}}, disparus du serveur : {{removed}}.",
+    "ready_one": "{{count}} fichier ({{mb}} Mo) prêt, copiés à l'instant : {{copied}}.",
+    "ready_other": "{{count}} fichiers ({{mb}} Mo) prêts, copiés à l'instant : {{copied}}.",
+    "readyRemoved_one": "{{count}} fichier ({{mb}} Mo) prêt, copiés à l'instant : {{copied}}, disparus du serveur : {{removed}}.",
+    "readyRemoved_other": "{{count}} fichiers ({{mb}} Mo) prêts, copiés à l'instant : {{copied}}, disparus du serveur : {{removed}}.",
     "needsCzero_one": "Fichiers Condition Zero nécessaires : {{count}} map ({{maps}}). Le miroir n'a jamais les fichiers de Valve, les joueurs CS 1.6 y voient donc des textures manquantes.",
     "needsCzero_other": "Fichiers Condition Zero nécessaires : {{count}} maps ({{maps}}). Le miroir n'a jamais les fichiers de Valve, les joueurs CS 1.6 y voient donc des textures manquantes.",
     "allMatch_one": "Le fichier correspond au serveur et se télécharge comme le jeu l'attend (vérifiés : {{checked}}).",
@@ -690,8 +690,8 @@
     "wiping": "Effacement de {{name}}…",
     "wrongArch": "Cette machine est en {{arch}}. Le serveur Counter-Strike ne tourne que sur des machines x86 (AMD ou Intel)."
   },
-  "upMin": "en ligne depuis {{min}} min",
-  "upHMin": "en ligne depuis {{h}} h {{min}} min",
+  "upMin": "en ligne depuis {{min}} min",
+  "upHMin": "en ligne depuis {{h}} h {{min}} min",
   "sectionsOf": "Sections : {{name}}",
   "portNumber": "port {{port}}",
   "security": {

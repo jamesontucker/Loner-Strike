@@ -234,7 +234,7 @@
     "models": "Modèles de parole et de compréhension",
     "limits": "Anglais uniquement pour l'instant. Seule la voix des coéquipiers parvient aux bots.",
     "installSize": "Installer ({{size}})",
-    "installingPct": "Installation… {{pct}} % de {{size}}",
+    "installingPct": "Installation… {{pct}} % de {{size}}",
     "installedShort": "Commandes vocales des bots installées.",
     "installedTag": "Installé",
     "sharedNote": "Installé une seule fois pour cet ordinateur, partagé par tous les serveurs ici.",
@@ -243,7 +243,7 @@
     "turnsOnAfter": "Installation des modèles. Elle s'active une fois terminé.",
     "step": {
       "program": "Copie des programmes vocaux sur le serveur…",
-      "models": "Téléchargement des modèles sur le serveur… {{pct}} % de {{size}}",
+      "models": "Téléchargement des modèles sur le serveur… {{pct}} % de {{size}}",
       "start": "Démarrage de la voix sur le serveur…",
       "off": "Retrait de la voix du serveur…"
     }
@@ -332,7 +332,7 @@
     "removingBot": "Retrait d'un bot…",
     "restartRound": "Redémarrer le round",
     "endRound": "Terminer le round",
-    "addTime": "Ajouter 10 min",
+    "addTime": "Ajouter 10 min",
     "modeVote": "Lancer un vote de mode",
     "startingVote": "Lancement d'un vote de mode…",
     "modeVoteInfo": "Tout le monde vote pour le prochain mode, puis une map pour ce mode",

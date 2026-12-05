@@ -6,7 +6,7 @@
   "appliesNextStart": "Les changements s'appliquent au prochain démarrage du jeu.",
   "czAlsoPlays_one": "Condition Zero joue aussi {{count}} piste du dossier de Counter-Strike 1.6.",
   "czAlsoPlays_other": "Condition Zero joue aussi {{count}} pistes du dossier de Counter-Strike 1.6.",
-  "formats": "Le mp3 marche le mieux. Un wav doit être mono, 8 ou 16 bits, à 11025 ou 22050 Hz. Les pistes jusqu'à {{size}} sont acceptées.",
+  "formats": "Le mp3 marche le mieux. Un wav doit être mono, 8 ou 16 bits, à 11025 ou 22050 Hz. Les pistes jusqu'à {{size}} sont acceptées.",
   "friendsDownload": "Tes amis les téléchargent en rejoignant : des mp3 de moins de {{size}} chacun gardent ça rapide.",
   "getSounds": "Obtenir des sons",
   "gettingReady": "Préparation…",
@@ -57,14 +57,14 @@
     "title": "Packs de sons classiques",
     "tracksDeleted": "Ses pistes sont supprimées.",
     "about": {
-      "14773": "Six extraits de Rammstein d'environ 20 secondes (2010) : trois pour la victoire de chaque équipe. Environ 0,5 Mo chacun.",
-      "82836": "Six jingles musicaux de 8 secondes, trois pour chaque équipe. Environ 0,3 Mo chacun.",
-      "57946": "Cinq chansons non liées à une équipe, jouées pour l'un ou l'autre camp. Environ 0,5 Mo chacune.",
+      "14773": "Six extraits de Rammstein d'environ 20 secondes (2010) : trois pour la victoire de chaque équipe. Environ 0,5 Mo chacun.",
+      "82836": "Six jingles musicaux de 8 secondes, trois pour chaque équipe. Environ 0,3 Mo chacun.",
+      "57946": "Cinq chansons non liées à une équipe, jouées pour l'un ou l'autre camp. Environ 0,5 Mo chacune.",
       "90672": "Annonceur façon Unreal Tournament. Remplace les sons Quake que le jeu a déjà sous les mêmes noms : first blood, double kill, killing spree, rampage, monster kill, godlike et headshot.",
       "36543": "Remplace les lignes radio « Counter-Terrorists win » et « Terrorists win » par la musique de fin de round de CS:GO.",
       "21823": "Remplace la ligne radio « Counter-Terrorists win » par « SWAT team wins ».",
       "25095": "Une nouvelle voix pour les commandes radio (comme Go go go, Enemy spotted et Fire in the hole).",
-      "31143": "Les commandes radio et les voix des bots de CS:GO. Un gros téléchargement (environ 18 Mo)."
+      "31143": "Les commandes radio et les voix des bots de CS:GO. Un gros téléchargement (environ 18 Mo)."
     },
     "noQuakeFiles": "Ton jeu n'a pas les fichiers de sons Quake que ceci remplace, il risque donc de ne rien trouver à installer."
   },

@@ -155,9 +155,9 @@
   },
   "uptime": {
     "justStarted": "vient de démarrer",
-    "min": "en ligne depuis {{m}} min",
-    "hours": "en ligne depuis {{h}} h {{m}} min",
-    "days": "en ligne depuis {{d}} j {{h}} h"
+    "min": "en ligne depuis {{m}} min",
+    "hours": "en ligne depuis {{h}} h {{m}} min",
+    "days": "en ligne depuis {{d}} j {{h}} h"
   },
   "where": {
     "server": "Serveur : <b>{{name}}</b>",

@@ -54,7 +54,7 @@
   "sizeFailed": "Impossible de calculer la taille : {{error}}",
   "sizeWorking": "Calcul de la taille…",
   "sizeAbout": "Environ {{size}}.",
-  "noValve": "Les fichiers serveur de Valve ne sont jamais inclus : un nouveau serveur les télécharge quand même (environ 1 Go).",
+  "noValve": "Les fichiers serveur de Valve ne sont jamais inclus : un nouveau serveur les télécharge quand même (environ 1 Go).",
   "includePrefs": "Inclure les préférences de l'app",
   "includePw": "Inclure les mots de passe et webhooks",
   "pwFor": "Mot de passe de la sauvegarde",

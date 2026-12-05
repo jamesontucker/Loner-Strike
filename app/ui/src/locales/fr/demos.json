@@ -20,18 +20,18 @@
   "deleting": "Suppression…",
   "demoMap": "Démo et map",
   "goServers": "Aller à « Serveurs »",
-  "hMin": "{{floor}} h {{min}} min",
+  "hMin": "{{floor}} h {{min}} min",
   "howWatch": "Comment la regarder",
   "watchGameOpen": "Comment la regarder (le jeu est ouvert)",
   "game": "En jeu",
-  "kb": "{{n}} Ko",
+  "kb": "{{n}} Ko",
   "length": "Durée",
   "lookAgain": "Chercher à nouveau",
   "lookedInServersOnOther": "Recherche dans : {{join}}. Les serveurs sur d'autres ordinateurs gardent leurs démos HLTV là-bas : copies-en une dans ton jeu depuis la page HLTV du serveur.",
   "looking": "Recherche…",
   "lookingDemos": "Recherche des démos…",
   "lookingInside": "Examen du contenu…",
-  "mb": "{{n}} Mo",
+  "mb": "{{n}} Mo",
   "empty": "Vide",
   "name": "Nom",
   "noDemosMatch": "Aucune démo ne correspond.",
@@ -79,5 +79,5 @@
   "demoCount_one": "{{count}} démo",
   "demoCount_other": "{{count}} démos",
   "theFolder": "le dossier",
-  "seconds": "{{n}} s"
+  "seconds": "{{n}} s"
 }

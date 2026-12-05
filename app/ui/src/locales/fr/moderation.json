@@ -263,8 +263,8 @@
     "supportersLabel": "Supporters : {{label}}"
   },
   "timeLeft": {
-    "min": "reste {{minutes}} min",
-    "hMin": "reste {{hours}} h {{minutes}} min",
+    "min": "reste {{minutes}} min",
+    "hMin": "reste {{hours}} h {{minutes}} min",
     "days_one": "reste {{count}} jour",
     "days_other": "reste {{count}} jours"
   },

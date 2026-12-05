@@ -53,7 +53,7 @@
     "theMostPeopleWhoCan": "Le nombre maximum de personnes qui peuvent regarder en même temps, sans prendre de slots joueurs. À 0, personne ne peut regarder, mais HLTV enregistre quand même les démos.",
     "port": "Port",
     "hltvListensOnItsOwn": "HLTV écoute sur son propre port, distinct de celui du serveur. Ne le change que si autre chose l'utilise déjà.",
-    "eachSpectatorUsesAbout3": "Chaque spectateur utilise environ 3 Ko/s de débit montant. Le port est {{default_port}}, sauf si tu le changes.",
+    "eachSpectatorUsesAbout3": "Chaque spectateur utilise environ 3 Ko/s de débit montant. Le port est {{default_port}}, sauf si tu le changes.",
     "spectatorPassword": "Mot de passe spectateur",
     "watchersTypeThisToConnect": "Les spectateurs le tapent pour se connecter. Il est distinct du mot de passe pour rejoindre le serveur.",
     "noneAnyoneWithTheAddress": "Aucun : toute personne ayant l'adresse peut regarder",
@@ -112,7 +112,7 @@
   "wholeNumber": "{{what}} : un nombre entier de {{min}} à {{max}}.",
   "delayText": {
     "none": "Aucun",
-    "sec": "{{n}} s",
-    "minSec": "{{min}} min {{sec}} s"
+    "sec": "{{n}} s",
+    "minSec": "{{min}} min {{sec}} s"
   }
 }
