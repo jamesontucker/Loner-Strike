@@ -183,7 +183,7 @@
     "note": "מה ששחקנים רואים כשהם מצטרפים. כדי לכבות או להציג בכל מפה, להשתמש בהגדרה \"מסך פתיחה\" בדף \"חוקים\", עם הגדרות הסיבוב. שחקנים יכולים לכתוב /welcome כדי לראות שוב.",
     "noteServer": "מה ששחקנים רואים כשהם מצטרפים. כדי לכבות או להציג בכל מפה, להשתמש בהגדרה \"מסך פתיחה\" בלשונית \"חוקים\" של השרת, עם הגדרות הסיבוב. שחקנים יכולים לכתוב /welcome כדי לראות שוב.",
     "message": "ההודעה שלך",
-    "messagePlaceholder": "לשחק הוגן, ליהנות. gl hf",
+    "messagePlaceholder": "Play fair, have fun. gl hf",
     "page": "דף",
     "pageInfo": "ה־HTML שמוצג בחלון הפתיחה של המשחק. הצ'יפים למטה מוסיפים פרטים חיים כמו {map}, שהמשחק ממלא לכל שחקן.",
     "example": "התחלה מדוגמה",
@@ -201,11 +201,11 @@
     "size": "{{size}} מתוך {{max}} בייטים.",
     "sizeTooLong": "{{size}} מתוך {{max}} בייטים. המשחק חותך דפים ארוכים יותר, אז כדאי לקצר, או לארח את זה כדף אינטרנט במקום.",
     "previewTitle": "תצוגה מקדימה",
-    "sampleServer": "פראגים של שישי בערב",
+    "sampleServer": "Friday night frags",
     "starter": {
-      "greeting": "ברוכים הבאים, {player}. עכשיו משחקים {mode} במפה {map}.",
-      "rule": "בלי צ'יטים, בלי ספאון קמפינג",
-      "rtv": "לכתוב <b>rtv</b> כדי להצביע על מפה חדשה"
+      "greeting": "Welcome, {player}. Now playing {mode} on {map}.",
+      "rule": "No cheating, no spawn camping",
+      "rtv": "Say <b>rtv</b> to vote for a new map"
     }
   },
   "voice": {

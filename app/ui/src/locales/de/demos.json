@@ -100,5 +100,8 @@
   "clipStopping": "Stoppt…",
   "clipSaved": "{{file}} gespeichert ({{size}} MB)",
   "clipTooBig": "Über Discords 10 MB: Wähle einen kürzeren Teil.",
-  "clipNoFfmpeg": "Für Clips braucht es ffmpeg, und das fehlt hier. Installiere die App neu."
+  "clipDownloading": "Lade ffmpeg herunter… {{got}} von {{total}} MB",
+  "clipFirstTime": "Wenn ffmpeg nicht installiert ist, lädt der erste Clip es herunter (etwa 30 MB).",
+  "clipRetry": "Erneut versuchen",
+  "clipUsingInstalled": "Dein installiertes ffmpeg wird verwendet."
 }

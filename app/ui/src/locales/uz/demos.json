@@ -100,5 +100,8 @@
   "clipStopping": "To‘xtatilmoqda…",
   "clipSaved": "Saqlandi: {{file}} ({{size}} MB)",
   "clipTooBig": "Discord'ning 10 MB chegarasidan oshdi: qisqaroq qism tanlang.",
-  "clipNoFfmpeg": "Klip uchun ffmpeg kerak, u esa bu yerda yo‘q. Ilovani qayta o‘rnating."
+  "clipDownloading": "ffmpeg yuklanmoqda… {{got}} / {{total}} MB",
+  "clipFirstTime": "ffmpeg o'rnatilmagan bo'lsa, birinchi klip uni yuklab oladi (taxminan 30 MB).",
+  "clipRetry": "Qayta urinish",
+  "clipUsingInstalled": "O'rnatilgan ffmpeg'ingiz ishlatilmoqda."
 }

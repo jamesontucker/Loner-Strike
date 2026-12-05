@@ -316,3 +316,18 @@ English. Bot command examples (go b, rush a) stay English.
 | Crosshair builder words | կրոսհեյր, զգայունություն, net graph, rate (kept) | |
 | units in game settings | 5 վրկ, 10 րոպ, «… անց» for "after" | |
 | AWP whore / AWPer | AWP-ամոլ / AWP-շնիկ | pub slang kept, not sanitized |
+| paste (clipboard) | կպցնել (Կպցրու, Կպցնել, Հատուկ կպցնում) | տեղադրել is install only |
+| Loop (toggle, node option) | Ցիկլով; a loop = ցիկլ | Կրկնել stays Redo / the Repeat node |
+| opaque (spray pixels) | անթափանց | պինդ only for solid/collision |
+| announcer | դիկտոր | not հաղորդավար (TV host) |
+| show-off / old-timer / ninja / overconfident / knifer | պոնտավոր / հին խաղացող / նինջա / գերինքնավստահ / դանակով խաղացող | |
+| custom (maps, sounds, files) | ոչ ստանդարտ | սեփական is "own"; Custom Event stays սեփական իրադարձություն |
+| came with the game / game's own (preset) | խաղի ստանդարտ | |
+| Lost track of … | Չհաջողվեց հետևել …-ին | not «ընթացքը կորավ» |
+| Anyway (buttons, questions) | Այնուամենայնիվ … | not Միևնույն է, not այդպես էլ |
+| Asking … (busy) | Հարցում ենք …-ին… | not impersonal հարցվում է |
+| open (imperative) | բացիր | never the clipped «բաց» (reads as the adjective) |
+| X of Y counts | X/Y | not «X՝ Y-ից» |
+| FPS / Advanced / Live (match) | FPS / Ընդլայնված / Լայվ | |
+| article before a vowel | -ն (կապն ընդհատվել, Loner-Strike-ն այս) | swept 2026-12-05 |
+| in-game server message examples, sample server name | stay English | the game draws no Armenian |

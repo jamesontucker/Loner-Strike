@@ -1794,11 +1794,13 @@
       "closeTheGame": "Isara muna ang laro: ang clip ay ni-re-record ng larong nagpapatugtog ng demo.",
       "gameDidntStart": "Hindi nagsimula ang laro. Simulan ito nang isang beses mula sa Steam (baka kailangan nito ng update), tapos subukan ulit.",
       "gone": "Wala na ang clip na iyon.",
-      "noFfmpeg": "Wala rito ang ffmpeg, kaya hindi makakagawa ng clip. I-install ulit ang app.",
       "noRoom": "Walang sapat na espasyo para sa mga larawan ng clip sa drive ng laro (kailangan ng mga {{gb}} GB na libre sa ilang sandali).",
       "nothingRecorded": "Nagsara ang laro nang walang na-record na clip. Panoorin muna ang demo para matiyak na tumutugtog ito, tapos subukan ulit.",
       "oneAtATime": "May ginagawa nang clip. Hintayin itong matapos, o ihinto ito.",
-      "tookTooLong": "Masyadong natagalan ang laro sa pagpapatugtog ng demo, kaya isinara ito."
+      "tookTooLong": "Masyadong natagalan ang laro sa pagpapatugtog ng demo, kaya isinara ito.",
+      "ffmpegUnpack": "Na-download ang ffmpeg pero hindi ito ma-unpack ({{reason}}). Subukan ulit.",
+      "ffmpegWontRun": "Na-download ang ffmpeg pero hindi ito tumatakbo sa computer na ito, kaya hindi makakagawa ng clip.",
+      "noFfmpegHere": "Hindi pa makakagawa ng clip sa ganitong klase ng computer."
     }
   },
   "voice": {

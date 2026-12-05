@@ -1794,11 +1794,13 @@
       "closeTheGame": "Schließ zuerst das Spiel: Der Clip wird vom Spiel aufgenommen, das die Demo abspielt.",
       "gameDidntStart": "Das Spiel ist nicht gestartet. Starte es einmal über Steam (vielleicht will es ein Update) und versuch es dann nochmal.",
       "gone": "Dieser Clip ist nicht mehr da.",
-      "noFfmpeg": "ffmpeg fehlt, deshalb können keine Clips erstellt werden. Installiere die App neu.",
       "noRoom": "Auf dem Laufwerk des Spiels ist kein Platz für die Bilder des Clips (kurzzeitig werden etwa {{gb}} GB frei gebraucht).",
       "nothingRecorded": "Das Spiel wurde geschlossen, ohne den Clip aufzunehmen. Sieh dir die Demo einmal an, ob sie läuft, und versuch es dann nochmal.",
       "oneAtATime": "Es wird schon ein Clip erstellt. Warte darauf oder stoppe ihn.",
-      "tookTooLong": "Das Spiel hat zu lange gebraucht, um die Demo abzuspielen, und wurde geschlossen."
+      "tookTooLong": "Das Spiel hat zu lange gebraucht, um die Demo abzuspielen, und wurde geschlossen.",
+      "ffmpegUnpack": "ffmpeg wurde heruntergeladen, konnte aber nicht entpackt werden ({{reason}}). Versuch es nochmal.",
+      "ffmpegWontRun": "ffmpeg wurde heruntergeladen, läuft aber auf diesem Computer nicht, deshalb können keine Clips erstellt werden.",
+      "noFfmpegHere": "Auf dieser Art von Computer können noch keine Clips erstellt werden."
     }
   },
   "voice": {

@@ -99,5 +99,8 @@
   "clipStopping": "正在停止…",
   "clipSaved": "已保存 {{file}}（{{size}} MB）",
   "clipTooBig": "超过了 Discord 的 10 MB：请选更短的片段。",
-  "clipNoFfmpeg": "制作短片需要 ffmpeg，但这里没有。请重新安装应用。"
+  "clipDownloading": "正在下载 ffmpeg… {{got}} / {{total}} MB",
+  "clipFirstTime": "如果没有安装 ffmpeg，第一次制作短片时会下载它（约 30 MB）。",
+  "clipRetry": "重试",
+  "clipUsingInstalled": "正在使用你已安装的 ffmpeg。"
 }

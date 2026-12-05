@@ -1834,11 +1834,13 @@
       "closeTheGame": "Feche o jogo primeiro: o clipe é gravado pelo jogo reproduzindo a demo.",
       "gameDidntStart": "O jogo não iniciou. Abra-o uma vez pela Steam (ele pode querer uma atualização) e tente de novo.",
       "gone": "Esse clipe não está mais lá.",
-      "noFfmpeg": "O ffmpeg não está aqui, então não dá para criar clipes. Reinstale o app.",
       "noRoom": "Não há espaço para as imagens do clipe no disco do jogo (precisa de cerca de {{gb}} GB livres por um tempo).",
       "nothingRecorded": "O jogo fechou sem gravar o clipe. Assista à demo uma vez para ver se ela roda e tente de novo.",
       "oneAtATime": "Um clipe já está sendo criado. Espere por ele, ou pare-o.",
-      "tookTooLong": "O jogo demorou demais para reproduzir a demo e foi fechado."
+      "tookTooLong": "O jogo demorou demais para reproduzir a demo e foi fechado.",
+      "ffmpegUnpack": "O ffmpeg foi baixado, mas não pôde ser descompactado ({{reason}}). Tente de novo.",
+      "ffmpegWontRun": "O ffmpeg foi baixado, mas não funciona neste computador, então não dá para criar clipes.",
+      "noFfmpegHere": "Ainda não dá para criar clipes neste tipo de computador."
     }
   },
   "voice": {

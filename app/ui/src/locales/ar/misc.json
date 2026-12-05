@@ -209,9 +209,9 @@
     "previewTitle": "معاينة",
     "sampleServer": "Friday night frags",
     "starter": {
-      "greeting": "أهلًا بك يا {player}. يُلعب الآن {mode} على {map}.",
-      "rule": "ممنوع الغش، ممنوع التخييم عند الظهور",
-      "rtv": "اكتب <b>rtv</b> للتصويت على خريطة جديدة"
+      "greeting": "Welcome, {player}. Now playing {mode} on {map}.",
+      "rule": "No cheating, no spawn camping",
+      "rtv": "Say <b>rtv</b> to vote for a new map"
     }
   },
   "voice": {

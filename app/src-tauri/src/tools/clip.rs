@@ -16,7 +16,7 @@
 //! they were (the window size and the volume would otherwise stick), and the pictures, the
 //! copy and the cfgs go.
 //!
-//! - `GET  /api/tools/demos/clip`          the clip in progress (or the last), and whether ffmpeg is here
+//! - `GET  /api/tools/demos/clip`          the clip in progress (or the last), and whether ffmpeg is downloaded yet
 //! - `POST /api/tools/demos/clip`          `{at, name, from, to, format}` (seconds into the demo; "mp4" or "gif")
 //! - `POST /api/tools/demos/clip/cancel`   closes the game and tidies up
 //! - `POST /api/tools/demos/clip/reveal`   shows the last clip in the file manager
@@ -215,13 +215,6 @@ pub fn with_commands<R: Read + Seek, W: Write + Seek>(r: &mut R, h: &Header, out
 
 // ---- ffmpeg ---------------------------------------------------------------------------------
 
-/// ffmpeg: the copy the app ships next to its own program (release.yml, checked against a
-/// sha256 there), else one on the system (a dev build).
-pub fn ffmpeg() -> Option<PathBuf> {
-    let exe = if cfg!(windows) { "ffmpeg.exe" } else { "ffmpeg" };
-    crate::sys::bundled_places(exe).into_iter().find(|p| p.is_file()).or_else(|| crate::sys::find_tool("ffmpeg"))
-}
-
 /// The H.264 encoder to use, best first, and its rate options for `kbps`.
 fn h264_args(encoders: &str, kbps: u32) -> Vec<String> {
     let rate = |v: &mut Vec<String>| v.extend(["-b:v".into(), format!("{kbps}k"), "-maxrate".into(), format!("{}k", kbps * 5 / 4), "-bufsize".into(), format!("{}k", kbps * 2)]);
@@ -306,11 +299,14 @@ fn encode(exe: &Path, dir: &Path, wav: Option<&Path>, frames: usize, gif: bool, 
 struct Clip {
     demo: String,
     format: String,
-    /// "preparing", "starting" (the game), "seeking" (the part before the clip), "recording",
+    /// "preparing", "downloading" (ffmpeg, the first time), "starting" (the game), "seeking" (the part before the clip), "recording",
     /// "encoding"; then "done", "failed" or "stopped"
     phase: &'static str,
     /// pictures recorded so far, of how many
     frames: usize,
+    /// "downloading" (ffmpeg, the first time): bytes so far, of how many
+    got: u64,
+    total: u64,
     expected: usize,
     error: Option<String>,
     /// the clip's file name and size, when done
@@ -322,12 +318,21 @@ struct Clip {
 
 impl Clip {
     fn active(&self) -> bool {
-        matches!(self.phase, "preparing" | "starting" | "seeking" | "recording" | "encoding")
+        matches!(self.phase, "preparing" | "downloading" | "starting" | "seeking" | "recording" | "encoding")
     }
 }
 
 static CLIP: Mutex<Option<Clip>> = Mutex::new(None);
 static STOP: AtomicBool = AtomicBool::new(false);
+/// Which ffmpeg the last clip used ("installed" or "downloaded"), for the clip box.
+static USED: Mutex<Option<&'static str>> = Mutex::new(None);
+
+/// What the clip box says about ffmpeg, without running anything: the last clip's, else
+/// "downloaded" when the app's copy is here, else None (the first clip may download it).
+fn used_ffmpeg() -> Option<&'static str> {
+    let used = *USED.lock().unwrap_or_else(|e| e.into_inner());
+    used.or_else(|| super::ffmpeg::ready().map(|_| "downloaded"))
+}
 
 fn update(f: impl FnOnce(&mut Clip)) {
     if let Some(c) = CLIP.lock().unwrap_or_else(|e| e.into_inner()).as_mut() {
@@ -401,7 +406,6 @@ struct Plan {
     from: f32,
     to: f32,
     gif: bool,
-    ffmpeg: PathBuf,
     out: PathBuf,
 }
 
@@ -427,6 +431,23 @@ fn tidy(p: &Plan) {
 }
 
 fn job(p: &Plan) -> Result<(), String> {
+    // ffmpeg first (the first clip downloads it), so a failed download costs no game start
+    // (an installed one is looked for, and run, only here: making a clip)
+    let installed = super::ffmpeg::installed();
+    *USED.lock().unwrap_or_else(|e| e.into_inner()) = Some(if installed.is_some() { "installed" } else { "downloaded" });
+    let ffmpeg = match installed.or_else(super::ffmpeg::ready) {
+        Some(f) => f,
+        None => {
+            update(|c| c.phase = "downloading");
+            super::ffmpeg::ensure(&|got, total| update(|c| {
+                c.got = got;
+                c.total = total;
+            }))?
+        }
+    };
+    if STOP.load(Ordering::SeqCst) {
+        return Err("stopped".into());
+    }
     // the copy with its commands
     let mut src = std::fs::File::open(&p.demo).map_err(|_| demos::GONE.to_string())?;
     let mut cmds = Vec::new();
@@ -531,7 +552,7 @@ fn job(p: &Plan) -> Result<(), String> {
             let _ = std::fs::rename(seq.join(format!("{:06}.tga", i + 1)), seq.join(format!("{:06}.bmp", i + 1)));
         }
     }
-    encode(&p.ffmpeg, &seq, wav.as_deref(), frames.len(), p.gif, &p.out)?;
+    encode(&ffmpeg, &seq, wav.as_deref(), frames.len(), p.gif, &p.out)?;
     Ok(())
 }
 
@@ -558,7 +579,6 @@ fn start(st: &Shared, places: &[Place], req: StartReq) -> Result<Value, String> 
     if crate::sys::game_running() {
         return Err(crate::i18n::Msg::new("tools.clip.closeTheGame", "Close the game first: the clip is recorded by the game playing the demo.").en());
     }
-    let ffmpeg = ffmpeg().ok_or_else(|| crate::i18n::Msg::new("tools.clip.noFfmpeg", "ffmpeg isn't here, so clips can't be made. Reinstall the app.").en())?;
     let (place, path) = demos::find(places, &req.at, &req.name).ok_or(demos::GONE)?;
     let header = demos::header_of(&path)?;
     if header.cut_short() {
@@ -584,7 +604,7 @@ fn start(st: &Shared, places: &[Place], req: StartReq) -> Result<Value, String> 
     let gif = req.format.eq_ignore_ascii_case("gif");
     let stem = demos::file_part(req.name.trim_end_matches(".dem").trim_end_matches(".DEM"), true, "demo");
     let out = free_name(&clips_dir(), &format!("{stem}-{}s", from.round() as u32), if gif { "gif" } else { "mp4" });
-    let plan = Plan { hl: game.hl.clone(), game: place.game.clone(), dir, demo: path, header, from, to, gif, ffmpeg, out };
+    let plan = Plan { hl: game.hl.clone(), game: place.game.clone(), dir, demo: path, header, from, to, gif, out };
     *CLIP.lock().unwrap_or_else(|e| e.into_inner()) = Some(Clip {
         demo: req.name.clone(),
         format: if gif { "gif" } else { "mp4" }.into(),
@@ -616,7 +636,7 @@ fn start(st: &Shared, places: &[Place], req: StartReq) -> Result<Value, String> 
 fn status() -> Value {
     let c = CLIP.lock().unwrap_or_else(|e| e.into_inner()).clone();
     let active = c.as_ref().is_some_and(Clip::active);
-    json!({"clip": c, "active": active, "ffmpeg": ffmpeg().is_some(), "maxSeconds": MAX_CLIP, "seconds": DEFAULT_CLIP, "limit": DISCORD})
+    json!({"clip": c, "active": active, "ffmpeg": used_ffmpeg(), "maxSeconds": MAX_CLIP, "seconds": DEFAULT_CLIP, "limit": DISCORD})
 }
 
 fn reveal() -> Result<Value, String> {
@@ -700,14 +720,23 @@ mod tests {
         assert_eq!(&nb[before_end - 64..before_end - 64 + 19], b"exec lsclip_end.cfg");
     }
 
-    /// On a computer with ffmpeg (1.1.1): LS_CLIP_FFMPEG (its path), LS_CLIP_DEMO (a real demo, put
+    /// On a computer with ffmpeg (1.1.1): LS_CLIP_FFMPEG (its path) or LS_CLIP_DOWNLOAD=1, LS_CLIP_DEMO (a real demo, put
     /// through with_commands and read back) and LS_CLIP_OUT (a folder for the test clips). Makes
     /// 3 s of test pictures and a tone the way the engine writes them, then an MP4 and a GIF.
     /// `cargo test real_clip -- --ignored --nocapture`
     #[test]
     #[ignore]
     fn real_clip() {
-        let Some(ff) = std::env::var_os("LS_CLIP_FFMPEG").map(PathBuf::from) else { return };
+        // (LS_CLIP_DOWNLOAD=1: the first-use download into LS_APP_DIR's data folder instead)
+        let ff = if std::env::var_os("LS_CLIP_DOWNLOAD").is_some() {
+            let t = Instant::now();
+            let p = super::super::ffmpeg::ensure(&|_, _| {}).unwrap();
+            println!("ffmpeg ready at {} in {:?}", p.display(), t.elapsed());
+            p
+        } else {
+            let Some(f) = std::env::var_os("LS_CLIP_FFMPEG").map(PathBuf::from) else { return };
+            f
+        };
         let out = PathBuf::from(std::env::var("LS_CLIP_OUT").unwrap());
         std::fs::create_dir_all(&out).unwrap();
         if let Ok(demo) = std::env::var("LS_CLIP_DEMO") {

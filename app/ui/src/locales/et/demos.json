@@ -100,5 +100,8 @@
   "clipStopping": "Peatamine…",
   "clipSaved": "Salvestatud {{file}} ({{size}} MB)",
   "clipTooBig": "Üle Discordi 10 MB: vali lühem osa.",
-  "clipNoFfmpeg": "Klippide jaoks on vaja ffmpeg'i, mida siin pole. Installi rakendus uuesti."
+  "clipDownloading": "Laen alla ffmpeg'i… {{got}} / {{total}} MB",
+  "clipFirstTime": "Kui ffmpeg pole installitud, laeb esimene klipp selle alla (umbes 30 MB).",
+  "clipRetry": "Proovi uuesti",
+  "clipUsingInstalled": "Kasutatakse sinu installitud ffmpeg'i."
 }

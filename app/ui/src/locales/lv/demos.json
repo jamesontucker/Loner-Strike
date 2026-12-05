@@ -101,5 +101,8 @@
   "clipStopping": "Aptur…",
   "clipSaved": "Saglabāts {{file}} ({{size}} MB)",
   "clipTooBig": "Pārsniedz Discord 10 MB robežu: izvēlies īsāku daļu.",
-  "clipNoFfmpeg": "Klipiem vajag ffmpeg, kura šeit nav. Pārinstalē lietotni."
+  "clipDownloading": "Lejupielādē ffmpeg… {{got}} no {{total}} MB",
+  "clipFirstTime": "Ja ffmpeg nav instalēts, pirmais klips to lejupielādē (apmēram 30 MB).",
+  "clipRetry": "Mēģināt vēlreiz",
+  "clipUsingInstalled": "Tiek izmantots tavs instalētais ffmpeg."
 }

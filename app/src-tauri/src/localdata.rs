@@ -25,6 +25,7 @@ pub const BIG: &[&str] = &[
     "voice",
     "tools/community/packages",
     "tools/compile",
+    "tools/ffmpeg",
     "tools/recordings",
     "tools/sdhlt",
     "tools/wad-backups",

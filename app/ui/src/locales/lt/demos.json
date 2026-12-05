@@ -101,5 +101,8 @@
   "clipStopping": "Stabdoma…",
   "clipSaved": "Išsaugota {{file}} ({{size}} MB)",
   "clipTooBig": "Viršija Discord 10 MB ribą: pasirink trumpesnę dalį.",
-  "clipNoFfmpeg": "Klipams reikia ffmpeg, kurio čia nėra. Įdiek programą iš naujo."
+  "clipDownloading": "Atsisiunčiama ffmpeg… {{got}} iš {{total}} MB",
+  "clipFirstTime": "Jei ffmpeg neįdiegtas, pirmasis klipas jį atsisiunčia (apie 30 MB).",
+  "clipRetry": "Bandyti dar kartą",
+  "clipUsingInstalled": "Naudojamas tavo įdiegtas ffmpeg."
 }

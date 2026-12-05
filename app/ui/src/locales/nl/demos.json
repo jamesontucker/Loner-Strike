@@ -100,5 +100,8 @@
   "clipStopping": "Stoppen…",
   "clipSaved": "{{file}} opgeslagen ({{size}} MB)",
   "clipTooBig": "Boven Discords 10 MB: kies een korter deel.",
-  "clipNoFfmpeg": "Voor clips is ffmpeg nodig, en dat ontbreekt. Installeer de app opnieuw."
+  "clipDownloading": "ffmpeg downloaden… {{got}} van {{total}} MB",
+  "clipFirstTime": "Als ffmpeg niet is geïnstalleerd, downloadt de eerste clip het (ongeveer 30 MB).",
+  "clipRetry": "Opnieuw proberen",
+  "clipUsingInstalled": "Je geïnstalleerde ffmpeg wordt gebruikt."
 }

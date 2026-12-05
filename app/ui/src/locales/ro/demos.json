@@ -101,5 +101,8 @@
   "clipStopping": "Opresc…",
   "clipSaved": "{{file}} salvat ({{size}} MB)",
   "clipTooBig": "Peste cei 10 MB ai Discord: alege o parte mai scurtă.",
-  "clipNoFfmpeg": "Clipurile au nevoie de ffmpeg, care lipsește. Reinstalează aplicația."
+  "clipDownloading": "Se descarcă ffmpeg… {{got}} din {{total}} MB",
+  "clipFirstTime": "Dacă ffmpeg nu este instalat, primul clip îl descarcă (circa 30 MB).",
+  "clipRetry": "Încearcă din nou",
+  "clipUsingInstalled": "Se folosește ffmpeg-ul tău instalat."
 }
