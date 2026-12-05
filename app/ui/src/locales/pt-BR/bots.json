@@ -108,7 +108,7 @@
     "recommendedServer": "Recomendado para este servidor",
     "notDownloaded": "Ainda não baixado",
     "switching": "Trocando de modelo…",
-    "switchesAfter": "Baixando {{name}}… {{pct}}% de {{size}}. Troca quando terminar.",
+    "switchesAfter": "Baixando o modelo {{name}}… {{pct}}% de {{size}}. Troca quando terminar.",
     "fullSlow": "As respostas podem ficar lentas neste PC.",
     "fullSlowServer": "As respostas podem ficar lentas neste servidor.",
     "needsFull": "Precisa de cerca de 3 GB de memória livre e vários núcleos de CPU enquanto os bots respondem.",

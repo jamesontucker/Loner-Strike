@@ -108,7 +108,7 @@
     "recommendedServer": "Ieteicams šim serverim",
     "notDownloaded": "Vēl nav lejupielādēts",
     "switching": "Maina modeli…",
-    "switchesAfter": "Lejupielādē {{name}}… {{pct}}% no {{size}}. Pārslēgsies, kad lejupielāde būs pabeigta.",
+    "switchesAfter": "Lejupielādē modeli „{{name}}”… {{pct}}% no {{size}}. Pārslēgsies, kad lejupielāde būs pabeigta.",
     "fullSlow": "Šajā datorā atbildes var būt lēnas.",
     "fullSlowServer": "Šajā serverī atbildes var būt lēnas.",
     "needsFull": "Vajag ap 3 GB brīvas atmiņas un vairākus procesora kodolus, kamēr boti atbild.",

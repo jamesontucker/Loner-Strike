@@ -108,7 +108,7 @@
     "recommendedServer": "Empfohlen für diesen Server",
     "notDownloaded": "Noch nicht heruntergeladen",
     "switching": "Modell wird gewechselt…",
-    "switchesAfter": "{{name}} wird heruntergeladen… {{pct}} % von {{size}}. Danach wird gewechselt.",
+    "switchesAfter": "Modell „{{name}}“ wird heruntergeladen… {{pct}} % von {{size}}. Danach wird gewechselt.",
     "fullSlow": "Antworten können auf diesem PC langsam sein.",
     "fullSlowServer": "Antworten können auf diesem Server langsam sein.",
     "needsFull": "Braucht etwa 3 GB freien Arbeitsspeicher und mehrere CPU-Kerne, während Bots antworten.",

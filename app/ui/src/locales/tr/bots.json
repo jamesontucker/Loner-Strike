@@ -108,7 +108,7 @@
     "recommendedServer": "Bu sunucu için önerilir",
     "notDownloaded": "Henüz indirilmedi",
     "switching": "Model değiştiriliyor…",
-    "switchesAfter": "{{name}} indiriliyor… {{size}} içinden %{{pct}}. Bitince geçiş yapılacak.",
+    "switchesAfter": "{{name}} model indiriliyor… {{size}} içinden %{{pct}}. Bitince geçiş yapılacak.",
     "fullSlow": "Bu bilgisayarda cevaplar yavaş olabilir.",
     "fullSlowServer": "Bu sunucuda cevaplar yavaş olabilir.",
     "needsFull": "Botlar cevap verirken yaklaşık 3 GB boş bellek ve birkaç CPU çekirdeği ister.",
