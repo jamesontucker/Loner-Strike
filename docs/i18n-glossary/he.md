@@ -265,6 +265,7 @@ old-timer = ותיק.
 | join password | סיסמת כניסה | |
 | console password (RCON) | סיסמת קונסולה (RCON) | |
 | Overview / Health (tabs) | סקירה / תקינות | |
+| overview (map picture, overviews/*.bmp) | אוברוויו (רדאר) | the tool "Radar maker" = יוצר רדאר; the round radar = רדאר |
 | Rotation & extras | סבב ותוספות | |
 | Website, downloads & Discord | אתר, הורדות ו־Discord | |
 | Spectators & demos | צופים ודמואים | |
