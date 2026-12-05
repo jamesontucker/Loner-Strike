@@ -232,7 +232,7 @@
     "heard": "Ang narinig nito (log nito)",
     "removeOnComputer": "Para alisin ito, gamitin ang computer kung saan tumatakbo ang Loner-Strike.",
     "models": "Mga model sa salita at pag-unawa",
-    "limits": "English lang sa ngayon. Boses lang ng mga kakampi ang umaabot sa mga bot.",
+    "limits": "Boses lang ng mga kakampi ang umaabot sa mga bot.",
     "installSize": "I-install ({{size}})",
     "installingPct": "Ini-install… {{pct}}% ng {{size}}",
     "installedShort": "Na-install ang voice command sa bot.",

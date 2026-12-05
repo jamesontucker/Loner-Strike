@@ -230,7 +230,7 @@
     "heard": "Những gì nó nghe được (log)",
     "removeOnComputer": "Muốn gỡ, hãy dùng máy tính chạy Loner-Strike.",
     "models": "Model nhận dạng giọng nói và hiểu lệnh",
-    "limits": "Hiện chỉ hỗ trợ tiếng Anh. Chỉ giọng của đồng đội mới đến được bot.",
+    "limits": "Chỉ giọng của đồng đội mới đến được bot.",
     "installSize": "Cài ({{size}})",
     "installingPct": "Đang cài… {{pct}}% của {{size}}",
     "installedShort": "Đã cài lệnh giọng nói cho bot.",

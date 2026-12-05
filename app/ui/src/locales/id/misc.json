@@ -230,7 +230,7 @@
     "heard": "Yang didengar (log-nya)",
     "removeOnComputer": "Untuk menghapusnya, pakai komputer yang menjalankan Loner-Strike.",
     "models": "Model ucapan dan pemahaman",
-    "limits": "Sementara cuma bahasa Inggris. Cuma suara teman satu tim yang sampai ke bot.",
+    "limits": "Cuma suara teman satu tim yang sampai ke bot.",
     "installSize": "Instal ({{size}})",
     "installingPct": "Menginstal… {{pct}}% dari {{size}}",
     "installedShort": "Perintah suara bot terinstal.",
