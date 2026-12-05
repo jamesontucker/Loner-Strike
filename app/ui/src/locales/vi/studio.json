@@ -631,7 +631,7 @@
     "theSelectedNodesBecome": "Các node đang chọn trở thành một hàm riêng, được gọi từ đây.",
     "runsWhenIsCalled": "Chạy khi {{name}} được gọi (hoặc map kích hoạt nó).",
     "setTimer": "Hẹn giờ theo {{name}}",
-    "switch": "Rẽ nhánh theo {{name}}",
+    "switch": "Phân nhánh theo {{name}}",
     "goesToTheOutput": "Đi tới đầu ra tương ứng với {{name}}.",
     "runsNowWithThese": "Chạy {{name}} ngay với các giá trị này.",
     "selectedNodesBecome": "Các node đang chọn trở thành một macro (nhiều luồng vào và ra, cho phép Delay).",
@@ -682,7 +682,7 @@
       "battleRoyale": "Battle Royale",
       "creatures": "Sinh vật",
       "dataTables": "Bảng dữ liệu",
-      "projectiles": "Đạn bay",
+      "projectiles": "Vật thể bay",
       "hudView": "HUD & góc nhìn",
       "collision": "Va chạm",
       "timelines": "Timeline",
@@ -1089,7 +1089,7 @@
       "color": "Màu",
       "npc": "NPC",
       "creature": "Sinh vật",
-      "projectile": "Đạn bay",
+      "projectile": "Vật thể bay",
       "volume": "Khối kích hoạt",
       "objmarker": "Dấu mục tiêu",
       "component": "Component",
@@ -1184,7 +1184,7 @@
   "pins": {
     "array": "Mảng {{type}}",
     "map": "Bảng ánh xạ {{key}} sang {{type}}",
-    "switch": "Rẽ nhánh theo {{name}}",
+    "switch": "Phân nhánh theo {{name}}",
     "thenN": "Tiếp {{n}}",
     "outN": "Ra {{n}}",
     "enum": "Enum",
@@ -1222,7 +1222,7 @@
       "event": "node sự kiện của nó ở đây (hoặc cái đã có trên graph này)",
       "tline": "node Timeline của nó (hoặc cái đã đặt)",
       "table": "Lấy hàng · Alt (⌥): Lặp mỗi hàng",
-      "enum": "Rẽ nhánh theo nó · Ctrl (⌘): một giá trị của nó",
+      "enum": "Phân nhánh theo nó · Ctrl (⌘): một giá trị của nó",
       "struct": "Tạo · Alt (⌥): Tách"
     },
     "varGone": "Biến đó không còn nữa.",
@@ -1255,7 +1255,7 @@
     "volume_members": "Số vật trong một khối kích hoạt",
     "avoid_areas": "Vùng bot né cùng lúc",
     "visible_things": "Vật hiển thị cùng lúc",
-    "projectiles": "Đạn bay cùng lúc",
+    "projectiles": "Vật thể bay cùng lúc",
     "messages": "Tin nhắn hiệu ứng mỗi frame"
   },
   "debugValue": {
