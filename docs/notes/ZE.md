@@ -1069,3 +1069,23 @@ Brain ls-ze2 `3ef7479`, `1ceb098`:
 - Classic, de_dust2, 10 min: v164 8 rounds, 46 kills, 56% moving, 2 stuck spells over 10 s; the pushed ls-24 build 8 rounds,
   45 kills, 60% moving, 4 stuck spells. No difference (the new code only runs with Zombie Escape on).
 - Not merged into ls24: no win gained yet, and ls28 is being cut from ls-24 `3447001`.
+
+## Round 42: mario's link to the end, blackmesa's first minute
+
+- mario, the link from the lower level (-1475 1275 384) to the end (-20 -1649 -2432) is a teleport link to the fall
+  catcher under the whole map (`lg_tele_oa`, x -1664..1664, y -3840..1792, z -3584, out to y -3712 by the end).
+  The nav takes it as "fall off here". But the spot is under a player clip (a hull starts solid there, a point doesn't),
+  so no body gets to the edge.
+  - Now a human standing still for 6 s with a teleport's link next (the next point over 600 away) takes it out for
+    everyone, unless it's holding, on a ride or at a boost (`bot_ls_ze_off` 536870912 off). ls-ze3 `c323bd4`.
+  - In the 25-min batch nobody got that far (the wall broke in only 1 of 3 rounds). In play it fired once, elsewhere.
+- blackmesa (v165, 9 rounds, 0 wins): with the clip check (8 cuts in the batch) the humans get further, to (2538
+  -3175) 17% of the time against 4%.
+  - Of 105 infections, most happen in the first minute around the spawn. The worst place is right where the way
+    goes down from 1600 to the water at 888 (-3450 680). The nav drops there over a railing (func_walls `*91`/`*82`),
+    and humans jiggle at it ("the jump") until a zombie gets them. The map's way down is an invisible ladder a few
+    steps east (`*12`, x -3304 y 690, z 888-1605).
+  - Next: take out a drop a human jiggles at (the clip check skips it, because the next point is 26 up, a railing,
+    more than the 20 it allows), so the ladder becomes the way.
+- Regression arm: glacial_dp 1/11 (v165).
+- No merge: no wins added this round.
