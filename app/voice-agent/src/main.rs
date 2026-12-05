@@ -462,6 +462,11 @@ fn files(v: &[String]) {
         i += 2;
     }
     let mut how = Hearing::new(&model, threads, &language, &intent, &intent_model);
+    // (any language Whisper knows, for measuring ones the app doesn't ship: "kk", "mn")
+    let raw = language.trim().to_ascii_lowercase();
+    if how.lang == "en" && raw.len() == 2 && raw != "en" && raw.chars().all(|c| c.is_ascii_lowercase()) {
+        how.lang = Box::leak(raw.into_boxed_str());
+    }
     if any && !intent.is_empty() {
         how.intent = Some((intent.clone(), intent_model.clone()));
     }
