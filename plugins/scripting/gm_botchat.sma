@@ -14374,6 +14374,29 @@ bool:ai_lang_ok(bot, human)
 	return word_in(list, LS_LANG_CODE[l]) || word_in(list, LS_LANG_DIR[l])
 }
 
+// The language a model's reply is written in, read the way a player's line is (its letters, then
+// the order tables' phrases and words); -1 when nothing in it tells ("ok", "gg", a name)
+reply_lang(const text[])
+{
+	new low[192], folded[192]
+	copy(low, charsmax(low), text)
+	utf8_lower(low, charsmax(low))
+	copy(folded, charsmax(folded), low)
+	utf8_fold(folded, charsmax(folded))
+	new l = detect_lang(0, low, folded)
+	// (with nothing to go by, detect_lang says English: only English words make it English)
+	if (l == 0 && lang_hits(low, 0) == 0)
+		return -1
+	return l
+}
+
+// The reply is in the language the bot answers in (`want`, speak_lang), or doesn't say which
+bool:reply_lang_ok(want, const text[])
+{
+	new l = reply_lang(text)
+	return l < 0 || l == want
+}
+
 // The model's line, for the banned-word filter: as it is, and (in another language) also as the
 // order table puts it in English, so self-harm and the rest are seen there too
 bool:banned_said(bot, const text[], cat[], len, bool:harsh)
@@ -16829,9 +16852,19 @@ model_done(bot, const said[], const how[])
 			g_AiFallback[bot][0] = 0
 		}
 	}
-	// (fmt 9) the story's later parts: anything banned or rude-off in one of them drops them all
+	// written in another language than the one this bot answers in (the chat around it can pull the
+	// model over: an English bot telling a story in Spanish after Spanish lines): the written line
+	new want = speak_lang(bot, g_AiHuman[bot])
+	if (line[0] && !reply_lang_ok(want, line))
+	{
+		ai_hit(bot, "lang", line)
+		formatex(outcome, charsmax(outcome), "filtered:lang")
+		line[0] = 0
+		g_AiAction[bot][0] = 0
+	}
+	// (fmt 9) the story's later parts: anything banned, rude-off or in another language in one of them drops them all
 	for (new k = 0; k < g_AiNParts[bot]; k++)
-		if (!line[0] || banned_said(bot, g_AiParts[bot][k], cat, charsmax(cat), harsh)
+		if (!line[0] || banned_said(bot, g_AiParts[bot][k], cat, charsmax(cat), harsh) || !reply_lang_ok(want, g_AiParts[bot][k])
 			|| ((!rude_on() || lobby_mood() == 0 || distressed(g_AiHuman[bot])) && insults_someone(g_AiParts[bot][k])))
 		{
 			if (line[0])
@@ -17342,6 +17375,22 @@ public cmd_selftest()
 			new bool:ok = b == (DLE[i] != 0) && (!DLE[i] || equal(LS_LANG_DIR[l], DL[i * 2]))
 			ok ? pass++ : fail++
 			server_print("[selftest] %s distress %s ^"%s^" -> %s ^"%s^" %d", ok ? "PASS" : "FAIL", DL[i * 2], DL[i * 2 + 1], LS_LANG_DIR[l], m, b)
+		}
+		// a model reply in another language than the bot answers in is replaced by the written line
+		// (an English bot's reply in Spanish, as seen on the tester); nothing to tell by stays
+		static const RL[][] = { "en", "en la cafe de bilbao, 100 clientes y un clan en la cabeza, todo bien", "en", "una vez una gallina se quedo en la cocina del curro",
+			"en", "hey, im 0/0 but i like this map", "en", "good night, no alarm tonight, i sleep after this map", "en", "ok", "en", "gg",
+			"es", "valencia, y a ti? a donde va tu, yo con el crio", "es", "good night, no alarm tonight, i sleep after this map",
+			"pt-BR", "to de boa, so jogando um pouco antes de dormir", "zh-CN", "行 我看着后面", "en", "行 我看着后面" }
+		static const RLE[] = { 0, 0, 1, 1, 1, 1, 1, 0, 1, 1, 0 }
+		for (new i = 0; i < sizeof RLE; i++)
+		{
+			new want = ls_lang_index(RL[i * 2])
+			new bool:b = reply_lang_ok(want, RL[i * 2 + 1])
+			new bool:ok = b == (RLE[i] != 0)
+			ok ? pass++ : fail++
+			new got = reply_lang(RL[i * 2 + 1])
+			server_print("[selftest] %s reply lang want %s ^"%s^" -> %s %s", ok ? "PASS" : "FAIL", RL[i * 2], RL[i * 2 + 1], got >= 0 ? LS_LANG_DIR[got] : "?", b ? "kept" : "replaced")
 		}
 		// those languages pass the guard (their own distress phrases are caught), so the model may answer in them
 		static const GL[][] = { "es", "pt-BR", "zh-CN" }
