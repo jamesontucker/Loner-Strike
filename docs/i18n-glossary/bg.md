@@ -355,3 +355,38 @@ nouns („Здраве на играча“), questions end with „?“ („Ж�
 | compass | С СИ И ЮИ Ю ЮЗ З СЗ; zone „Зн“ | |
 | place (race) | `RC_PLACE = №%d` | |
 | mode settings values | „Вкл.|Изкл.“, seconds „5 с“, decimals „1,5x“ | |
+
+## Settled while translating (Studio and its nodes)
+
+Stock phrases in node help: "Runs this node." „Изпълнява този нод.“ · "Goes on when it's done."
+„Продължава, когато е готово.“ · "Needs a wire." „Трябва жица.“ · "Optional." „По желание.“ ·
+"Leave it empty to use the setting." „Остави празно, за да се ползва настройката.“ · "A wire into the
+pin of the same name is used instead." „Ако има жица в едноименния пин, се ползва тя.“ · "Pick one: a,
+b." „Избери: a, b.“ · "On or off." „Вкл. или изкл.“ · "A number from 0.1 to 60." „Число от 0,1 до 60.“ ·
+"X: an entity (a thing in the map)" „X: ентити (нещо в картата)“ · examples „Когато започне рунд, се
+изпълнява „X“.“, „Когато играч се спауне, „X“ се прочита и извежда в конзолата на сървъра.“, „„X“
+извежда в конзолата на сървъра всичко, което дава.“
+
+| English | Български | Notes |
+|---|---|---|
+| Round Started / Ended, Player Killed / Spawned / Joined / Left / Hurt | Рундът започна / свърши, Играч е убит / се спауна / влезе / излезе / е ранен | events as statements |
+| Get / Set / Add To (variable) | Вземи / Задай / Прибави към | `nodeName.get` „Вземи {{name}}“ |
+| Make X / Break X | Създай X / Разглоби X | |
+| Call / Custom Event / Set Timer by Event | Извикай / Собствено събитие / Таймер за събитие | |
+| Branch, Sequence, Delay, Repeat, Do Once, Do N, Gate, Flip Flop, Multi Gate | Разклонение, Последователност, Забавяне, Повтаряй, Веднъж, N пъти, Порта, Флип-флоп, Мулти порта | |
+| For Each Player / Entity / Creature / Row / (array) | За всеки играч / За всяко ентити / За всяко същество / За всеки ред / За всеки | |
+| Switch on X | Превключвател по X | |
+| Is X (questions) | „Жив ли е?“, „Бот ли е?“, „Валиден ли е?“ | getters end with „?“ |
+| pins Then / True / False / Each / Done / Completed / Loop Body / Index / Break | След това / Да / Не / Всеки път / Готово / Завършено / Тяло на цикъла / Индекс / Прекъсни | Sequence pins „След това 0“, Multi Gate „Изход 0“ |
+| Spawned / Failed / Success / Moved / Failure reason | Спаунато / Неуспех / Успех / Преместено / Причина за неуспеха | Failure reason values stay English |
+| At entity / At position / Local offset | При ентити / На позиция / Локално отместване | |
+| spawn collision choices | Спауни винаги, без значение от колизии · Опитай място наблизо, но спауни винаги · Опитай място наблизо, не спаунвай, ако пак е заето · Не спаунвай, ако е заето · Опитвай пак на всеки N секунди, до M опита | Unreal names stay in parentheses |
+| casting / handle | проверка на типа / указател | „Като играч“, „Като същество“ |
+| Bots: X / Bot X / Creature X / NPC X | Ботове: x / Бот: x / Същество: x / NPC: x | „Бот: иди до“, „Същество: свой ИИ“ |
+| knocked down / downed / revive | повален / повален (чака вдигане) / вдигни | „Повали“, „Вдигни“, „Играч стана“ |
+| pickup / perk / cooldown / trigger volume / objective marker | бонус / пърк / кулдаун / тригер зона / маркер на цел | |
+| Personality influence | Влияние на характера | |
+| test run / quick check / full check | пробно пускане / бърза проверка / пълна проверка | |
+| snippet | фрагмент | |
+| Pitch (sound) / Volume | височина / сила | |
+| Radio lines, soundtrack track names | kept in English | the game's radio VO is English; „Говорител:“ prefix for announcer lines |
