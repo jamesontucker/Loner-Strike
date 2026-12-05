@@ -30,7 +30,7 @@
     "changedTheSkinsAndModels": "變更了造型與模型",
     "markedAReportHandledOr": "把一則檢舉標為已處理或重新開啟",
     "changedStatsAndModeration": "變更了統計與管理設定",
-    "changedAMapsFavoriteOr": "變更了地圖的最愛或隱藏標記",
+    "changedAMapsFavoriteOr": "變更了地圖的收藏或隱藏標記",
     "acceptedAnInvite": "接受了邀請",
     "madeAnInviteForA": "建立了協管邀請",
     "typedInTheConsole": "在主控台輸入：{{command}}",
@@ -192,7 +192,7 @@
     "shareAcrossServers": "在伺服器間共用",
     "changesToTheHereAre": "這裡對「{{label}}」的變更會複製到你勾選的伺服器，它們的變更也會傳過來。模組、插件和其他設定各自獨立。",
     "tickTheServersToShare": "請勾選要共用的伺服器。",
-    "sharedBy": "共用者：{{servers}}。"
+    "sharedBy": "共用的伺服器：{{servers}}。"
   },
   "timeAgo": {
     "minutes_other": "{{count}} 分鐘前",

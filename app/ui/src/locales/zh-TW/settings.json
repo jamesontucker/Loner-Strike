@@ -83,15 +83,15 @@
     "switchToNotSetUp": "切換到 {{game}}（未安裝）",
     "switching": "切換中…",
     "switchOnComputer": "只能在執行 Loner-Strike 的電腦上切換遊戲。",
-    "forget": "忘記",
-    "forgetting": "忘記中…",
-    "forgettingFolder": "正在忘記資料夾…",
-    "forgotten": "已忘記，沒有刪除任何東西。",
+    "forget": "移除",
+    "forgetting": "移除中…",
+    "forgettingFolder": "正在從清單移除資料夾…",
+    "forgotten": "已從清單移除，沒有刪除任何東西。",
     "notFoundAsk": "找不到遊戲？<pick/>（裡面有 cstrike 或 czero 的那個）。",
     "pickFolder": "選擇它的 Half-Life 資料夾",
     "choosing": "選擇中…",
     "choosingFolder": "正在選擇資料夾…",
-    "pickInfo": "用於 Loner-Strike 自己找不到的遊戲，例如裝在其他磁碟上的。你加入的資料夾會列在上方；「忘記」只會把它從清單移除，不會刪除任何東西。",
+    "pickInfo": "用於 Loner-Strike 自己找不到的遊戲，例如裝在其他磁碟上的。你加入的資料夾會列在上方；「移除」只會把它從清單移除，不會刪除任何東西。",
     "added": "已加入。執行完整安裝來安裝裡面的遊戲。"
   },
   "serversDir": {
@@ -184,7 +184,7 @@
   },
   "about": {
     "title": "關於",
-    "text": "像 2004 年那樣玩 Counter-Strike，一個人玩，或和你沒有的朋友一起玩。與 Valve 無關。<site>lonerstrike.com</site>、<discord>我們的 Discord</discord>，以及 <github>GitHub 上的原始碼和致謝</github>。由 <maker>nanoshrine</maker> 製作。<terms>條款</terms> · <privacy>隱私權</privacy>"
+    "text": "像 2004 年那樣玩 Counter-Strike，一個人玩，或和你不存在的朋友一起玩。與 Valve 無關。<site>lonerstrike.com</site>、<discord>我們的 Discord</discord>，以及 <github>GitHub 上的原始碼和致謝</github>。由 <maker>nanoshrine</maker> 製作。<terms>條款</terms> · <privacy>隱私權</privacy>"
   },
   "nuke": {
     "title": "移除全部",

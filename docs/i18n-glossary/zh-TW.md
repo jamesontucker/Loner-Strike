@@ -166,7 +166,7 @@ Written 2026-12-05 (batch 2) from the prep notes; same structure as zh-CN.md.
 | font | 字型 | |
 | tag / category | 標籤 / 類別 | |
 | report (a player) | 檢舉 | a written report (tool output) 報告 |
-| kick / ban / mute / gag | 踢出 / 封鎖 / 禁言 / 禁語音 | unban 解除封鎖; for good 永久 |
+| kick / ban / mute, gag | 踢出 / 封鎖 / 禁言 | mute (chat, or the app's general mute) 禁言; voice mute 禁語音 (Mute Voice node 禁語音, Gag Chat node 禁言); unban 解除封鎖; for good 永久 |
 | slay / slap / freeze | 處死 / 甩巴掌 / 凍結 | |
 | roles | 服主、管理員、協管、VIP | helper 幫手 |
 | invite | 邀請 | |
@@ -210,7 +210,7 @@ Chamber 一發入魂 · Juggernaut 主宰者.
 ## Bot styles and option labels
 
 Bot styles: Original 原版 · Newbie lobby 新手房 · Pub server 路人伺服器 · Mixed lobby 混合房 · LAN party
-網咖開黑 · Matchmaking 天梯配對 · Old-timers 老玩家 · Veterans 老兵 · Locked in 全神貫注 · Gods 神仙 ·
+網咖揪團 (never 開黑, mainland slang) · Matchmaking 天梯配對 · Old-timers 老玩家 · Veterans 老兵 · Locked in 全神貫注 · Gods 神仙 ·
 Hackers 外掛.
 Options: Fixed 固定 · Fill server 填滿伺服器 · Per human 每位真人 · Minimal 精簡 · Radio 無線電 · None 無 ·
 Players vote 玩家投票 · Next on the list 清單中的下一個 · Random from the list 從清單隨機 · Toxic 嘴砲 ·
@@ -281,7 +281,7 @@ Jailbreak: warden 典獄長 · prisoner 囚犯 · guard 獄警 · rebel 叛亂�
   push to talk 按鍵說話 · Direct (friends method) 直連 · waypoints 路徑點 · map hint 提示點 · Replay 重播 ·
   recording (Map simulator) 錄製檔 · Who can join options 本網路 / 知道位址的任何人 / 在 Steam 上列出 ·
   On the Loner-Strike server list 列在 Loner-Strike 伺服器清單上 · Website, downloads & Discord 網站、下載與 Discord ·
-  Rotation & extras 地圖輪替與額外 · Spectators & demos 觀戰與錄影 · Security and health 安全與運作狀態 ·
+  Rotation & extras 地圖輪替與其他 (額外 can't stand alone as a noun) · Spectators & demos 觀戰與錄影 · Security and health 安全與運作狀態 ·
   Check the machine 檢查主機 · Set it up like 設定方式 (我的遊戲 / 從頭開始) · tunnel token 通道權杖 · visit
   counter 瀏覽計數器 · daily restart 每日重新啟動 · fill-ins 插入項 · join messages 進出提示 · package 資源包 ·
   Quick add node names (toolsCommon) match studio/nodes titles: 分支 · 延遲 · 執行 N 次 · 只執行一次 · 對每位玩家 ·
@@ -296,3 +296,21 @@ Jailbreak: warden 典獄長 · prisoner 囚犯 · guard 獄警 · rebel 叛亂�
 - In game: freekill 濫殺 · Simon Says 老師說 · red light, green light 紅燈綠燈 · warday 戰爭日 · armory 軍械庫 ·
   the ring 擂台 · mystery box 神秘箱 · extraction 撤離點 · capture point 據點 · class 職業 · loot up 搜刮.
 - Servers: checksum 總和檢查碼 · manifest 清單檔 · listen address 監聽位址 · announcer 播報員 · People (tab group) 人員.
+- Settled by the validation (2026-12-05), one word each, swept: shotgun 霰彈槍 (auto shotgun 連發霰彈槍) ·
+  grappling hook 鉤索 · crosshair 準星 (never 準心) · hold an angle 架槍 · respawn 重生 (never 復活) ·
+  revive / revive time / Quick revive 救起 / 救起時間 / 快速救起 · Double tap (perk) 連發 (雙擊 = double-click) ·
+  favorite maps 收藏 (app and game); the server browser's and file browsers' Favorites stay 我的最愛 ·
+  the Loner-Strike list / community listing 清單 (never 列表) · Sounds (page, sidebar, tab) 音效 ·
+  talk back (bots reply) 回話 (回嘴 = sass back) · internet bots / scanners 自動程式 (機器人 = game bots only) ·
+  recover unsaved work 救回 (復原 is Undo) · copy (noun, duplicates) 副本 · cordon box 隔離區方框 (方塊 = Box tool) ·
+  stretch 拉伸 · map hint file 提示點檔 · sprite frame 影格 (frames 個影格), frame rate FPS · Not solid 非實心 ·
+  player slot (number) 編號, (capacity) 名額; entity limit 實體數量 (never 欄位, a form/table field) ·
+  Forget (take off a list) 移除 · keep a view / camera 記住視角 / 記住攝影機位置 · creature home spot 原位
+  (據點 = capture point) · extraction point pin 撤離點 · hiding spot 藏身點 · cover (nav) 掩護 · push zone 推力區 ·
+  Taiwan words: 搜尋 / 尋找 (not 搜索 / 查找), 點一下 (not 點擊), 在玩 / 線上 (not 在線), 重新啟動 (not 重啟),
+  3D 檢視 for a viewer pane, 熱度圖, 碎嘴王 / 美食控 / 英國小子 for the bot kinds.
+- Players and bots are never 他 or 牠: 對方 / 該玩家 / 玩家 / 機器人; 牠 only for creatures. Plural 他們 for
+  people in general is fine; for players on a server prefer 玩家.
+- Studio short labels on a pin take the sense of their own node (not of the node that shares the English):
+  Volume on sound nodes 音量, Pitch on Rotate Vector 俯仰, Item on array nodes 項目, Players (list pin) 玩家,
+  Forward 前方, Hit (yes/no) 是否命中, Count (how many) 數量. Win limit (mp_winlimit) 勝利回合上限.

@@ -241,8 +241,8 @@
     "inviteWasAlreadyUsed": "這個邀請已被使用、取消或過期。",
     "ipv6AddressesCantUsed": "共享目前還不能使用 IPv6 位址。請用 IPv4 位址、主機名稱或通道的 https:// 位址。",
     "isntSteamIDLooksLike": "這不是 SteamID。格式像 STEAM_0:1:12345。",
-    "lonerStrikeIsntListening": "Loner-Strike 沒有在接聽連線。",
-    "moderatorsCantKickUnknown": "協管無法踢出 SteamID 尚未知的玩家。請稍後再試，或找管理員。",
+    "lonerStrikeIsntListening": "Loner-Strike 沒有在監聽連線。",
+    "moderatorsCantKickUnknown": "協管無法踢出還沒取得 SteamID 的玩家。請稍後再試，或找管理員。",
     "ownerHasntSetPublic": "服主還沒設定遊戲的公開位址。請服主設定（「概覽 > 公開位址」）。",
     "ownersLonerStrikeAnswered": "服主的 Loner-Strike 回應異常。",
     "ownersLonerStrikeRefused": "服主的 Loner-Strike 拒絕了。",
@@ -262,7 +262,7 @@
       "startWithTheCommandsPlain": "請以指令的名稱開頭（不加引號）。",
       "thatCommandCantBeSent": "這個指令無法送出。"
     },
-    "sayWhereFriendsReach": "請先說明朋友要從哪裡連到這台電腦。",
+    "sayWhereFriendsReach": "請先設定朋友要用哪個位址連到這台電腦。",
     "serverDidntAnswerRunning": "伺服器沒有回應。請確認它正在執行。",
     "serverIsntSetUp": "伺服器還沒設定好。",
     "sharingCertificateDamaged": "共享憑證已損壞（{{reason}}）。",
@@ -305,7 +305,7 @@
       "thatGroupNoLongerExists": "那個群組已不存在。",
       "thatNameIsTooLong": "名稱太長（最多 63 個字元）。",
       "thatValueIsTooLong": "值太長（最多 1023 個字元）。",
-      "thatsTooFarToMove": "複本移動的距離太遠了。",
+      "thatsTooFarToMove": "副本移動的距離太遠了。",
       "thatsTooManyKeys": "一次的鍵太多了。",
       "typeWhatToFindFirst": "請先輸入要尋找的內容。"
     },
@@ -364,7 +364,7 @@
     "history": {
       "fileCalledAlready": "那裡已經有名為 {{file}} 的檔案。",
       "keysAndValuesCantContain": "鍵和值不能包含引號。",
-      "makeBetweenAndCopies": "請建立 1 到 256 個複本。",
+      "makeBetweenAndCopies": "請建立 1 到 256 個副本。",
       "pickSomeBrushesFirst": "請先選取一些筆刷。",
       "pickSomethingToCopyFirst": "請先選取要複製的東西。",
       "pickTheTextureToUse": "請先選取要改用的材質。",
@@ -420,7 +420,7 @@
     "rmf": {
       "brushesCouldntReadClosed_other": "{{count}} 個筆刷無法讀取為封閉形狀，已略過。",
       "curvedSurfacesJCK_other": "{{count}} 個曲面（J.A.C.K. patch）無法用在 GoldSrc 地圖中，已略過。",
-      "fileImpossibleTextLength": "這個 {{format}} 檔在第 {{byte}} 位元組有不可能的文字長度。",
+      "fileImpossibleTextLength": "這個 {{format}} 檔在第 {{byte}} 位元組的文字長度不合理。",
       "isntHammerRmfFile": "這不是 Hammer 的 .rmf 檔（沒有 RMF 標記）。",
       "pathsBecamePathCornerPath_other": "{{count}} 條路徑已轉成以 target 相連的 path_corner/path_track 實體。",
       "rmfFileBrushThings": "這個 .rmf 檔有筆刷裡面還包著東西，Hammer 從不會這樣寫。",
@@ -430,7 +430,7 @@
       "rmfFileInsideEntity": "這個 .rmf 檔的實體中含有 {{kind}}，這個編輯器無法讀取。",
       "rmfFileListsVisgroups": "這個 .rmf 檔列出了 {{count}} 個可見群組，可能已損壞。",
       "thisFileHasABroken": "這個 {{format}} 檔在第 {{byte}} 位元組有損壞的數字。",
-      "thisFileHasAnImpossible": "這個 {{format}} 檔在第 {{byte}} 位元組有不可能的數量（{{count}}）。",
+      "thisFileHasAnImpossible": "這個 {{format}} 檔在第 {{byte}} 位元組的數量（{{count}}）不合理。",
       "thisIsntAHammerRmf": "這不是這個編輯器認得的 Hammer .rmf 檔（版本 {{version}}）。",
       "thisIsntAJA": "這不是 J.A.C.K. 的 .jmf 檔（沒有 JHMF 標記）。",
       "thisJmfFileHasGroups": "這個 .jmf 檔有 {{count}} 個群組（超過 {{max}}），可能已損壞。",
@@ -759,7 +759,7 @@
     "machineCounterStrikeServer": "那台主機是 {{arch}}。Counter-Strike 伺服器只能在 x86（AMD 或 Intel）主機上執行。",
     "noCounterStrike1": "裡面沒有 Counter-Strike 1.6 或 Condition Zero 資料夾。",
     "onlyServerWhoseSetup": "只有安裝沒完成的伺服器才能重試。",
-    "peopleArePlayingRestart": "有人正在上面玩。等他們離開後再重新啟動主機。",
+    "peopleArePlayingRestart": "有人正在上面玩。等玩家離開後再重新啟動主機。",
     "pickCS16": "請選擇 CS 1.6 或 Condition Zero。",
     "pickCounterStrike1": "請選擇 Counter-Strike 1.6 或 Condition Zero。",
     "pickFolderNotRelative": "請選擇資料夾，不要用相對路徑。",
@@ -972,8 +972,8 @@
       "unknownLog": "未知的記錄。"
     },
     "callouts": {
-      "namedFromCstrikeNav_other": "已依照 CS 1.6 這張地圖的導航檔為 {{count}} 個區域命名。檢查一遍後再儲存。",
-      "namedFromCzeroNav_other": "已依照 Condition Zero 這張地圖的導航檔為 {{count}} 個區域命名。檢查一遍後再儲存。",
+      "namedFromCstrikeNav_other": "已依照 這張地圖在 CS 1.6 中的導航檔為 {{count}} 個區域命名。檢查一遍後再儲存。",
+      "namedFromCzeroNav_other": "已依照 這張地圖在 Condition Zero 中的導航檔為 {{count}} 個區域命名。檢查一遍後再儲存。",
       "namedFromMarks_other": "已依照地圖的包點、出生點和區域為 {{count}} 個區域命名。檢查一遍後再儲存。",
       "namedFromUsual_other": "已依照這張地圖常用的報點為 {{count}} 個區域命名。檢查一遍後再儲存。",
       "no": "{{game_dir}} 中沒有 {{file}}。",
@@ -1080,7 +1080,7 @@
       "thisServerHasNoGame": "這個伺服器還沒有模式選單。請先設定（「模組」）。"
     },
     "compile": {
-      "addCordonBoxFirst": "請先加入隔離區方塊。",
+      "addCordonBoxFirst": "請先新增隔離區方框。",
       "compileMapFirst": "請先編譯地圖。",
       "compiledMapIsntThere": "編譯後的地圖已經不在了。請重新編譯。",
       "compilerDidntMakeBsp": "編譯器沒有產生 .bsp。記錄中有它找到的問題。",
@@ -1172,8 +1172,8 @@
     },
     "creaturesend": {
       "modeServerLoadsEvery": "伺服器上的那個模式已經會載入所有類型。",
-      "removedFromServers_other": "已從 {{count}} 個伺服器移除。從它們的下一張地圖起生效。",
-      "sentToServers_other": "已送到 {{count}} 個伺服器。從它們的下一張地圖起生效。",
+      "removedFromServers_other": "已從 {{count}} 台伺服器移除。從它們的下一張地圖起生效。",
+      "sentToServers_other": "已送到 {{count}} 台伺服器。從它們的下一張地圖起生效。",
       "serverIsntListMore": "那個伺服器已不在你的清單上。"
     },
     "credits": {
@@ -1277,7 +1277,7 @@
         "thereAreNoComponentsLs": "地圖中沒有可儲存的元件（ls_ 實體）。請從「元件」拖曳一些進來。",
         "theresNoComponentFile": "那張地圖還沒有元件檔。"
       },
-      "cordonBoxTooSmall": "有隔離區方塊太小或太遠。",
+      "cordonBoxTooSmall": "有隔離區方框太小或太遠。",
       "couldntMakeAutosaveFolder": "無法建立自動儲存資料夾。",
       "couldntWriteAutosave": "無法寫入自動儲存。",
       "couldntWriteFilePick": "無法在那裡寫入檔案。請選擇其他資料夾。",
@@ -1363,7 +1363,7 @@
         "thatsTooMuchToSelect": "一次要選取的東西太多了。"
       },
       "soundIsntGamesFolders": "那個音效不在遊戲的資料夾中。",
-      "stretchRange": "伸展量超出範圍。",
+      "stretchRange": "拉伸量超出範圍。",
       "textureScaleCant": "材質縮放不能是 0。",
       "thatEntityNoLongerExists": "那個實體已不存在。",
       "thatFileCouldntBeOpened": "無法開啟那個檔案。",
@@ -1379,9 +1379,9 @@
       "theBoxIsTooThin": "方塊太薄了：請拖曳出大一點的。",
       "theClipboardDoesntHoldMap": "剪貼簿中沒有地圖部件。請先複製一些筆刷或實體。",
       "theIsOutOfRange": "{{what}}超出範圍。",
-      "theresNothingRecover": "沒有可以復原的內容。",
+      "theresNothingRecover": "沒有可以救回的內容。",
       "thoseClipPointsAre": "這些裁切點在同一直線上：請選擇相隔較遠的點。",
-      "useMost32Cordon": "最多使用 32 個隔離區方塊。",
+      "useMost32Cordon": "最多只能有 32 個隔離區方框。",
       "what": {
         "addHeight": "增加高度",
         "angle": "角度",
@@ -1440,12 +1440,12 @@
     },
     "hints": {
       "couldntMakeTheMapsFolder": "無法建立 maps 資料夾（{{reason}}）。",
-      "couldntRemoveTheHintsFile": "無法移除提示檔（{{reason}}）。",
-      "couldntSaveTheHints": "無法儲存提示（{{reason}}）。",
-      "mapHints": "一張地圖最多 {{max}} 個提示。",
-      "savedHints_other": "已為 {{name}} 儲存 {{count}} 個提示。",
-      "thatHintsFileHasNo": "那個提示檔沒有版本。",
-      "thatIsntALonerStrike": "這不是 Loner-Strike 提示檔。"
+      "couldntRemoveTheHintsFile": "無法移除提示點檔（{{reason}}）。",
+      "couldntSaveTheHints": "無法儲存提示點（{{reason}}）。",
+      "mapHints": "一張地圖最多 {{max}} 個提示點。",
+      "savedHints_other": "已為 {{name}} 儲存 {{count}} 個提示點。",
+      "thatHintsFileHasNo": "那個提示點檔沒有版本。",
+      "thatIsntALonerStrike": "這不是 Loner-Strike 提示點檔。"
     },
     "mapsource": {
       "couldntMakeTheRemixFolder": "無法建立改編資料夾（{{reason}}）。",
@@ -1567,7 +1567,7 @@
     },
     "replay": {
       "couldntReadTheFile": "無法讀取檔案：{{reason}}",
-      "thisFileIsntARecording": "這個檔案不是記錄（裡面沒有玩家、擊殺或回合）。記錄是 gm_simrec 寫出的 CSV 檔。",
+      "thisFileIsntARecording": "這個檔案不是錄製檔（裡面沒有玩家、擊殺或回合）。錄製檔是 gm_simrec 寫出的 CSV 檔。",
       "thisTraceFileHasNo": "這個追蹤檔中沒有機器人資料。"
     },
     "requirements": {

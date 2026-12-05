@@ -6,7 +6,7 @@
   "all": {
     "heal": "全員補血",
     "healing": "正在幫全員補血…",
-    "respawn": "復活陣亡的人",
+    "respawn": "讓陣亡的人重生",
     "respawning": "正在讓陣亡的人重生…",
     "swap": "交換隊伍",
     "swapAsk": "要把所有人換到另一隊嗎？回合會重新開始。",
@@ -37,7 +37,7 @@
     "timed": "遊戲或伺服器重新啟動時，限時封鎖也會結束。"
   },
   "banning": "封鎖中…",
-  "bringing": "拉過來中…",
+  "bringing": "拉人中…",
   "busy": {
     "god": "正在切換玩家 {{name}} 的無敵模式…",
     "noclip": "正在切換玩家 {{name}} 的穿牆…",
@@ -93,8 +93,8 @@
     "bring": "拉到我這裡",
     "copySteamId": "複製 SteamID",
     "goTo": "傳送到對方那裡",
-    "heal": "補血和防具",
-    "help": "幫忙與娛樂",
+    "heal": "補血和護甲",
+    "help": "輔助與娛樂",
     "money": "給 $16,000",
     "team": "切換隊伍",
     "slay": "處死",
@@ -166,10 +166,10 @@
   "weapon": "武器",
   "weapons": {
     "armor": "防彈衣和頭盔",
-    "autoShotgun": "連發散彈槍",
+    "autoShotgun": "連發霰彈槍",
     "deagle": "沙鷹",
     "elites": "雙槍（Dual Elites）",
-    "grenades": "手榴彈包"
+    "grenades": "手榴彈組"
   },
   "whoPeople": "真人",
   "whoBots": "機器人",

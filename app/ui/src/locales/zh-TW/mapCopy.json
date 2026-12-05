@@ -51,7 +51,7 @@
     "copyMaps_other": "複製 {{count}} 張地圖"
   },
   "copyNote": {
-    "playersDownloadEachMapThe": "每張地圖第一次輪到時，玩家都要下載。大量地圖下載會很慢，除非伺服器有快速下載（「地圖輪替與附加功能 > 快速下載」）。"
+    "playersDownloadEachMapThe": "每張地圖第一次輪到時，玩家都要下載。大量地圖下載會很慢，除非伺服器有快速下載（「地圖輪替與其他 > 快速下載」）。"
   },
   "cats": {
     "recentlyPlayed": "最近玩過",
@@ -62,7 +62,7 @@
     "racing": "競速",
     "arenaFun": "競技場與娛樂",
     "all": "全部",
-    "favorites": "我的最愛",
+    "favorites": "收藏",
     "objectives": "目標模式",
     "surf": "衝浪",
     "other": "其他"

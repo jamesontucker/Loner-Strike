@@ -5,7 +5,7 @@
     "aSoundFromInsideSound": "sound/ 裡的音效，結尾為 .wav",
     "aSpriteSpritesSpr": "Sprite：sprites/….spr",
     "aModelModelsMdl": "模型：models/….mdl",
-    "firstFrame": "{{path}} 的第一格"
+    "firstFrame": "{{path}} 的第一個影格"
   },
   "bookmarksMenu": {
     "view": "檢視",
@@ -17,7 +17,7 @@
     "bookmarks": "書籤",
     "allNineAreKeptClear": "九個都用掉了：請先清除一個。",
     "name": "名稱",
-    "keepThisView": "保留這個畫面",
+    "keepThisView": "記住這個視角",
     "showTheMinimap": "顯示小地圖",
     "nameBookmark": "為書籤 {{number}} 命名",
     "bookmarkN": "書籤 {{number}}",
@@ -25,7 +25,7 @@
     "aGraph": "一個圖表",
     "eventGraph": "事件圖表",
     "clear": "清除",
-    "tidyUpTheMinimap": "整理、小地圖和書籤（{{mod}}Shift+1-9 保留畫面，{{mod}}1-9 跳回去）",
+    "tidyUpTheMinimap": "整理、小地圖和書籤（{{mod}}Shift+1-9 記住視角，{{mod}}1-9 跳回去）",
     "bookmark": "把這個畫面存成書籤…"
   },
   "canvas": {
@@ -47,7 +47,7 @@
     "spaceEvenlyDown": "垂直平均分布",
     "straightenWires": "拉直連線",
     "everythingWiredUpstream": "上游所有連線的節點",
-    "selectWhatItFeeds": "選取它餵給的節點",
+    "selectWhatItFeeds": "選取它輸出到的節點",
     "everythingWiredDownstream": "下游所有連線的節點",
     "selectEverythingLinked": "選取所有相連的節點",
     "openItsGraph": "開啟它的圖表",
@@ -77,14 +77,14 @@
     "castFirst": "先用 {{node}} 確認它是什麼（型別轉換）。",
     "insertNode": "插入 {{node}}",
     "bookmarkSet": "已設定書籤 {{number}}（{{mod}}{{number}} 會回到這裡）。",
-    "noBookmark": "還沒有書籤 {{number}}：{{mod}}Shift+{{number}} 可以保留畫面。",
+    "noBookmark": "還沒有書籤 {{number}}：{{mod}}Shift+{{number}} 可以記住視角。",
     "start": {
       "roundStarted": "回合開始",
       "playerKilled": "玩家被擊殺",
       "playerSpawned": "玩家出生"
     },
     "thatCantGo": "那個不能放到畫布上。",
-    "selectWhatFeeds": "選取餵給它的節點",
+    "selectWhatFeeds": "選取輸入到它的節點",
     "startsWithAnEvent": "「{{name}}」以事件開頭，所以放到了事件圖表上。",
     "aNewVariableRead": "新變數，讀進這個接腳",
     "aNewVariableSet": "新變數，由這個接腳設定",
@@ -161,7 +161,7 @@
         "replaceWhich": "要用哪個變數取代",
         "noOther": "沒有其他合適的變數（類型和範圍都相同）。",
         "switch": "它的「取得」、「設定」和「加值」節點會換成你挑的那個，連線也一起保留。",
-        "goToo": "它的「取得」、「設定」和「加值」節點也會一起移除。執行流程會在它們周圍接起來；它們原本餵給的輸入會顯示需要修正的問題。"
+        "goToo": "它的「取得」、「設定」和「加值」節點也會一起移除。執行流程會在它們周圍接起來；它們原本接到的輸入會顯示需要修正的問題。"
       },
       "fn": {
         "title": "刪除函式",
@@ -169,7 +169,7 @@
         "replaceWhich": "要用哪個函式取代",
         "noOther": "沒有其他合適的函式（類型、範圍和接腳都相同）。",
         "switch": "呼叫它的地方會換成你挑的那個，連線也一起保留。",
-        "goToo": "呼叫它的地方也會一起移除。執行流程會在它們周圍接起來；它們原本餵給的輸入會顯示需要修正的問題。"
+        "goToo": "呼叫它的地方也會一起移除。執行流程會在它們周圍接起來；它們原本接到的輸入會顯示需要修正的問題。"
       },
       "cevent": {
         "title": "刪除自訂事件",
@@ -177,7 +177,7 @@
         "replaceWhich": "要用哪個自訂事件取代",
         "noOther": "沒有其他合適的自訂事件（類型、範圍和接腳都相同）。",
         "switch": "它的「呼叫」節點、計時器和「自訂事件」節點會換成你挑的那個，連線也一起保留。",
-        "goToo": "它的「呼叫」節點、計時器和「自訂事件」節點也會一起移除。執行流程會在它們周圍接起來；它們原本餵給的輸入會顯示需要修正的問題。"
+        "goToo": "它的「呼叫」節點、計時器和「自訂事件」節點也會一起移除。執行流程會在它們周圍接起來；它們原本接到的輸入會顯示需要修正的問題。"
       }
     },
     "whatHappens": "它們會怎麼樣",
@@ -191,7 +191,7 @@
     "nodeHelp": "節點說明",
     "keyboardShortcuts": "鍵盤快速鍵",
     "studioGuideOnline": "工作室指南（線上）",
-    "takeTheStudioTour": "參加工作室導覽",
+    "takeTheStudioTour": "開始工作室導覽",
     "whyWontItCompile": "為什麼無法編譯？"
   },
   "inspector": {
@@ -765,7 +765,7 @@
     "warning": "警告",
     "serverCost": "伺服器成本：",
     "framesASecondAndCpu_other": "有模式時每秒 {{count}} 影格、CPU {{cpu}}%，沒有時為 {{baseFps}} 影格和 {{baseCpu}}%；",
-    "nodeRunsASecond": "次/秒的節點執行。",
+    "nodeRunsASecond": "次節點執行/秒。",
     "hide": "隱藏",
     "copied": "已複製",
     "problems": "問題",
@@ -816,7 +816,7 @@
     "yourModes": "你的模式",
     "noneYetStartABlank": "還沒有：開始一個「空白模式」，或打開範例並按「改成我的」。",
     "blankMode": "空白模式",
-    "takeTheTour": "參加導覽",
+    "takeTheTour": "開始導覽",
     "exampleModes": "範例模式",
     "startFromATemplate": "從範本開始",
     "modeSettings": "模式設定",
@@ -989,7 +989,7 @@
     "itEndsAtItsLast": "在最後一個關鍵影格結束，而不是在長度結束時",
     "howOftenTheServerWorks": "伺服器多久計算一次數值：越小越平滑，但伺服器負擔越大。0.1 秒是 AMX Mod X 最快的速度",
     "tick": "Tick",
-    "fitTheWholeLengthF": "符合整個長度（F）",
+    "fitTheWholeLengthF": "顯示完整長度（F）",
     "deleteThisTimelineTheNodes": "刪除這個時間軸（播放它的節點在修改前會顯示問題）",
     "keyTime": "關鍵影格時間",
     "keyValue": "關鍵影格數值",
@@ -1034,7 +1034,7 @@
   "tour": {
     "studioTour": "工作室導覽",
     "newToTheStudio": "第一次使用工作室？",
-    "takeTheTour": "參加導覽",
+    "takeTheTour": "開始導覽",
     "notNow": "以後再說",
     "dontShowAgain": "不再顯示",
     "back": "返回",
@@ -1292,7 +1292,7 @@
     },
     "juggernaut": {
       "name": "主宰者",
-      "blurb": "殺掉大傢伙就能變成他。用到玩家外觀、獎勵，以及叫機器人去追殺。"
+      "blurb": "殺掉大傢伙就能取而代之。用到玩家外觀、獎勵，以及叫機器人去追殺。"
     },
     "quest": {
       "name": "任務委託人",
@@ -1358,7 +1358,7 @@
       "emptyNumber": "是空的（需要數字）",
       "notNumber": "「{{text}}」不是數字",
       "outOfRange": "{{text}} 超出範圍（-1,000,000 到 1,000,000）",
-      "notYesNo": "「{{text}}」不是是或否",
+      "notYesNo": "「{{text}}」不是「是」或「否」",
       "notOneOf": "「{{text}}」不是 {{values}} 之一",
       "notItsValue": "「{{text}}」不是它的值之一",
       "notWeapon": "「{{text}}」不是武器名稱（ak47、awp、knife…）",

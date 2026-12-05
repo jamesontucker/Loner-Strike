@@ -149,7 +149,7 @@
   "toolsWorkComputerRunning": "工具只能在執行 Loner-Strike 的電腦上使用。",
   "wasdMoveShiftFaster": "WASD 移動 · Shift 加速 · 點一下選取 · Esc 放開",
   "cameraGameUnitsX": "攝影機的位置（遊戲單位 x y z）和朝向",
-  "botThoughts": " · 含機器人想法",
+  "botThoughts": " · 含機器人思路",
   "computersGraphicsStoppedDrawing": "你電腦的顯示卡停止繪製地圖了。這可能發生在睡眠或更新驅動程式之後。",
   "systemCantShow3d": "你的系統無法顯示 3D",
   "lonerStrikeCouldntStart": "Loner-Strike 無法在這台電腦上啟動 3D 繪製。通常更新系統或顯示卡驅動程式就能解決。",

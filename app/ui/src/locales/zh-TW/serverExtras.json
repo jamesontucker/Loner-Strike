@@ -3,7 +3,7 @@
     "leaveWithoutSavingYourChanges": "不儲存這個分頁的變更就離開嗎？",
     "leave": "離開",
     "couldntReachTheApp": "無法連線到 App。",
-    "rotationExtras": "地圖輪替與額外",
+    "rotationExtras": "地圖輪替與其他",
     "mapRotationChatMessagesAway": "地圖輪替、聊天訊息、掛機和延遲踢人、進出提示和玩家投票、伺服器空了之後怎麼辦，以及快速下載。",
     "thisGameIsMissingThe": "這個遊戲缺少這些設定需要的 Loner-Strike 插件。",
     "rotationAndChatSections": "輪替和聊天區塊"
@@ -16,7 +16,7 @@
     "remove": "移除",
     "removingSOwnRotation": "正在移除 {{modeName}} 自己的輪替…",
     "mapRotation": "地圖輪替",
-    "aMapVoteStillWins": "地圖投票仍然優先，地圖預設仍會決定模式（surf_ 地圖會玩衝浪）。玩家可以輸入 <b>nextmap</b> 看下一張是什麼。",
+    "aMapVoteStillWins": "地圖投票仍然優先，地圖預設集仍會決定模式（surf_ 地圖會玩衝浪）。玩家可以輸入 <b>nextmap</b> 看下一張是什麼。",
     "whenAMapsTimeRuns": "地圖時間到時，會從這個清單隨機選下一張（已開啟「隨機順序」）。",
     "whenAMapsTimeRuns2": "地圖時間到時，會依序從這個清單選下一張。",
     "whichRotation": "哪個輪替",
@@ -214,7 +214,7 @@
     "mapRotation": "地圖輪替",
     "chatMessages": "聊天訊息",
     "joinsVotes": "進出與投票",
-    "whenItEmpties": "空服時",
+    "whenItEmpties": "沒人時",
     "fastDownloads": "快速下載"
   },
   "restartNote": {

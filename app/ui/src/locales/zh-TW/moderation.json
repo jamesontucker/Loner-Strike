@@ -2,7 +2,7 @@
   "community": {
     "leaveWithoutSavingYourChanges": "要放棄對字詞清單的修改並離開嗎？",
     "leave": "離開",
-    "thisGameIsMissingThe": "這款遊戲缺少 Loner-Strike 的統計與管理插件。"
+    "thisGameIsMissingThe": "這個遊戲缺少 Loner-Strike 的統計與管理插件。"
   },
   "useBan": {
     "onlyPlayersWithASteamid": "只有有 SteamID 的玩家能被封鎖。區域網路玩家和機器人不行。",
@@ -29,7 +29,7 @@
     "refresh": "重新整理",
     "refreshing": "重新整理中…",
     "statsClearWhenTheMap": "統計會在換地圖時清除。在那之前這裡會顯示舊的統計。",
-    "statsNeedAmxModXs": "統計需要 AMX Mod X 的統計模組，這款遊戲缺少它。",
+    "statsNeedAmxModXs": "統計需要 AMX Mod X 的統計模組，這個遊戲缺少它。",
     "searchNamesOrSteamids": "搜尋名字或 SteamID",
     "searchPlayers": "搜尋玩家",
     "sortBy": "排序方式",
@@ -42,9 +42,9 @@
     "kills": "擊殺",
     "deaths": "死亡",
     "kD": "K/D",
-    "hs": "爆頭",
-    "acc": "命中",
-    "played": "遊玩",
+    "hs": "爆頭率",
+    "acc": "命中率",
+    "played": "遊玩時間",
     "showMoreLeft_other": "顯示更多（還有 {{count}} 個）",
     "updated": "更新於 {{time}}。",
     "ranksGoByPlayerName": "排名依玩家名字計算，所以改名會產生新的一筆。",
@@ -254,7 +254,7 @@
     "reservedSlotsKeptFreeFor": "保留名額 <span>保留給支持者和你自己的 VIP。其他人占用時會被移出，或由機器人離開騰出位子。</span>",
     "reservedSlots": "保留名額",
     "none": "無",
-    "joinMessageExample": "「<名字>，一位 Loner-Strike 支持者，加入了。」",
+    "joinMessageExample": "「Loner-Strike 支持者 <名字> 加入了。」",
     "supportersLabel": "支持者：{{label}}"
   },
   "timeLeft": {

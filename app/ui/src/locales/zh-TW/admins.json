@@ -173,7 +173,7 @@
     "bindAKeyToHook": "把按鍵綁定到 +hook",
     "oneMoreJumpInMid": "在空中再跳一次。",
     "pressJumpAgainInThe": "在空中再按一次跳躍",
-    "comeBackOnceARound": "死後每回合可以復活一次。",
+    "comeBackOnceARound": "死後每回合可以重生一次。",
     "sayRespawnWhileDead": "死亡時輸入 /respawn",
     "flyThroughWallsEndsWhen": "穿牆飛行。死亡或回合重開時結束。",
     "sayNoclipToSwitchIt": "輸入 /noclip 開關",

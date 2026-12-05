@@ -37,8 +37,8 @@
     "updatesAfterTheOneGoing": "{{name}} 會在目前的更新完成後更新",
     "updating": "正在更新 {{name}}",
     "updatingBusy": "正在更新 {{name}}…",
-    "playingUnknown": "Loner-Strike 無法得知誰在 {{name}} 上玩。還是要立即更新嗎？它會停止並重新啟動，玩家會斷線幾分鐘。否則等他們離開後會自動更新。",
-    "playing_other": "{{name}} 上有 {{count}} 人正在玩。還是要立即更新嗎？它會停止並重新啟動，玩家會斷線幾分鐘。否則等他們離開後會自動更新。"
+    "playingUnknown": "Loner-Strike 無法得知誰在 {{name}} 上玩。還是要立即更新嗎？它會停止並重新啟動，玩家會斷線幾分鐘。否則等玩家離開後會自動更新。",
+    "playing_other": "{{name}} 上有 {{count}} 人正在玩。還是要立即更新嗎？它會停止並重新啟動，玩家會斷線幾分鐘。否則等玩家離開後會自動更新。"
   },
   "unreachable": {
     "tryAgain": "再試一次",
@@ -175,8 +175,8 @@
     "modsCopiedTo": "已將模組複製到 {{name}}",
     "startingIn": "正在以 {{mode}} 啟動 {{name}}…",
     "itsOwnersLonerStrike": "服主的 Loner-Strike",
-    "playingAskStop_other": "{{name}} 上有 {{count}} 人正在玩。要停止嗎？他們會斷線。",
-    "playingAskRestart_other": "{{name}} 上有 {{count}} 人正在玩。要重新啟動嗎？他們會斷線。",
+    "playingAskStop_other": "{{name}} 上有 {{count}} 人正在玩。要停止嗎？玩家會斷線。",
+    "playingAskRestart_other": "{{name}} 上有 {{count}} 人正在玩。要重新啟動嗎？玩家會斷線。",
     "restartServer": "重新啟動伺服器",
     "youreAdminShared": "你是這個共享伺服器的管理員。你做的變更會發生在服主的伺服器上，服主會在活動記錄中看到。",
     "youreModeratorShared": "你是這個共享伺服器的協管。你做的變更會發生在服主的伺服器上，服主會在活動記錄中看到。",
@@ -205,7 +205,7 @@
     "theMapTheServerLoads": "伺服器啟動時載入的地圖。之後由地圖輪替決定下一張。",
     "theMostPlayersTheServer": "伺服器同時容納的玩家上限，包含機器人。每個機器人占一個名額，記得留位子給真人。",
     "botsPlayOnAnEmpty": "沒人時機器人也在玩",
-    "keepsBotsPlayingWhenNobodys": "沒人在線時讓機器人繼續玩，這樣伺服器在 Steam 清單中就會顯示有玩家。會全天候使用伺服器的 CPU。",
+    "keepsBotsPlayingWhenNobodys": "沒人在玩時讓機器人繼續玩，這樣伺服器在 Steam 清單中就會顯示有玩家。會全天候使用伺服器的 CPU。",
     "tellMeWhenSomeoneJoins": "有人加入時通知我",
     "aNotificationOnWhenA": "Loner-Strike 在背景時，有人加入這個伺服器就在這台電腦上通知",
     "aNotificationOnWhenARemote": "Loner-Strike 在背景時，有人加入這個伺服器就在執行它的電腦上通知",
@@ -429,7 +429,7 @@
     "nothingElseOfYoursRuns": "這台主機上沒有你的其他伺服器，所以用一般的 27015。",
     "pickAFreePortFrom": "請選擇 27015 到 27019 之間沒被使用的連接埠。",
     "name": "名稱",
-    "likeFridayNightFrags": "例如 週五夜殺戮場",
+    "likeFridayNightFrags": "例如：週五晚上殺好殺滿",
     "shownInTheServerBrowser": "顯示在伺服器瀏覽器和歡迎頁面上。",
     "game": "遊戲",
     "setItUpLike": "設定方式",
@@ -462,7 +462,7 @@
     "bansMapsAndYourPlugins": "封鎖、地圖和你的插件維持原樣",
     "serverFolder": "伺服器資料夾",
     "browse": "瀏覽",
-    "onAMacTheFolder": "在 Mac 上，資料夾必須位於 CrossOver bottle 中才能執行。Linux VPS 上的伺服器請改用「新增伺服器」。",
+    "onAMacTheFolder": "在 Mac 上，資料夾必須位於 CrossOver 容器（bottle）中才能執行。Linux VPS 上的伺服器請改用「新增伺服器」。",
     "addServer": "加入伺服器",
     "cancel": "取消",
     "addedMoved_other": "已加入。{{count}} 名管理員和 VIP 已移到「管理員」頁面。"
@@ -497,7 +497,7 @@
     "whereToHost2": "在哪裡架設",
     "whatYouDo": "你要做的事：",
     "howBigAServerYou": "你需要多大的伺服器",
-    "theGameUsesOneCore": "遊戲只用一個核心，所以單核越快越好，核心多沒用。機器人吃 CPU；滿場機器人需要較大的方案。每名玩家約用 25 KB/s。磁碟：約 2 GB 加上你的地圖。需要公開的 IPv4 位址（只有 IPv6 的伺服器不行）。共享網站主機無法執行遊戲伺服器。",
+    "theGameUsesOneCore": "遊戲只用一個核心，所以單核效能比核心數量重要。機器人吃 CPU；滿場機器人需要較大的方案。每名玩家約用 25 KB/s。磁碟：約 2 GB 加上你的地圖。需要公開的 IPv4 位址（只有 IPv6 的伺服器不行）。共享網站主機無法執行遊戲伺服器。",
     "portsUdpServersOnThis": "連接埠（UDP）：這台電腦或家裡電腦上的伺服器從 27016 開始用，因為你自己的遊戲占了 27015。Linux 伺服器（VPS）用 27015 到 27019，每個伺服器一個，27020 給 HLTV。"
   },
   "crashBadge": {
@@ -623,7 +623,7 @@
     "overview": "概覽",
     "whoCanJoin": "誰能加入",
     "health": "運作狀態",
-    "rotationExtras": "地圖輪替與額外",
+    "rotationExtras": "地圖輪替與其他",
     "spectatorsDemos": "觀戰與錄影",
     "websiteDownloadsDiscord": "網站、下載與 Discord",
     "modes": "模式",
@@ -696,7 +696,7 @@
     },
     "fail2ban": {
       "label": "用 fail2ban 減緩登入猜測",
-      "why": "機器人整天都在嘗試 SSH 登入。fail2ban 會在幾次失敗後封鎖該位址。"
+      "why": "網路上的自動攻擊程式整天都在嘗試 SSH 登入。fail2ban 會在幾次失敗後封鎖該位址。"
     },
     "reboot": {
       "label": "沒有等待中的重新啟動",

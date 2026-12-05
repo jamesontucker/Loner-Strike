@@ -15,7 +15,7 @@
     "install": "安裝"
   },
   "welcome": {
-    "tagline": "像 2004 年那樣玩 Counter-Strike，<br/>一個人玩，或和你沒有的朋友一起玩。",
+    "tagline": "像 2004 年那樣玩 Counter-Strike，<br/>一個人玩，或和你不存在的朋友一起玩。",
     "intro": "安裝程式會加入打起來像真人的機器人、22 個經典社群模式、堅守到底和大逃殺。這個 App 也能製作地圖和遊戲模式。它修改的所有東西都會備份，之後也能再移除。",
     "closeGame": "開始前請先關閉 Counter-Strike。",
     "start": "開始安裝",
@@ -72,7 +72,7 @@
     "starting": "啟動中…"
   },
   "install": {
-    "lost": "和安裝程式失去聯繫",
+    "lost": "和安裝程式的連線中斷了",
     "lostText": "Loner-Strike 沒有回應了，所以不知道安裝進行到哪裡。",
     "lostHelp": "按「再試一次」檢查狀況。如果 App 重新啟動了，請再執行一次安裝：已完成的部分會保留。",
     "tryAgain": "再試一次",

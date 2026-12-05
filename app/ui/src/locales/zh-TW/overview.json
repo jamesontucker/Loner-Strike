@@ -72,7 +72,7 @@
   "putOldOverviewBackAlt": "要還原舊的俯視圖：見下方「更多」。",
   "turn": "方向",
   "vipEscape": "VIP 逃脫區",
-  "whoSeesItSpectatorsOverview": "<strong>誰看得到：</strong>觀戰者（俯視圖模式和角落的小地圖），以及觀看這張地圖 HLTV 錄影的人。不是玩家活著時看到的回合雷達：在 CS 1.6 和 Condition Zero 中那只是一個圓圈。加入你伺服器的玩家，只有在還沒有這張地圖的俯視圖時，才會隨地圖一起下載。",
+  "whoSeesItSpectatorsOverview": "<strong>誰看得到：</strong>觀戰者（俯視圖模式和角落的小地圖），以及觀看這張地圖 HLTV 錄影的人。不是玩家活著時看到的圓形雷達：在 CS 1.6 和 Condition Zero 中那只是一個圓圈。加入你伺服器的玩家，只有在還沒有這張地圖的俯視圖時，才會隨地圖一起下載。",
   "zoom": "縮放",
   "zoomAlt": "放大",
   "zoomNote": "放大（+）",
