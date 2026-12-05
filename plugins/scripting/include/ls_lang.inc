@@ -288,9 +288,9 @@ stock LsPlural:ls_plural_form(const lang[], n)
 	if (n < 0)
 		n = -n
 	new m10 = n % 10, m100 = n % 100
-	if (equali(lang, "cn") || equali(lang, "jp") || equali(lang, "ko"))
+	if (equali(lang, "cn") || equali(lang, "jp") || equali(lang, "ko") || equali(lang, "vi") || equali(lang, "id") || equali(lang, "ms"))
 		return LS_OTHER
-	if (equali(lang, "ru") || equali(lang, "ua"))
+	if (equali(lang, "ru") || equali(lang, "ua") || equali(lang, "be"))
 	{
 		if (m10 == 1 && m100 != 11)
 			return LS_ONE
@@ -314,9 +314,39 @@ stock LsPlural:ls_plural_form(const lang[], n)
 			return LS_ONE
 		return LS_OTHER
 	}
-	if (equali(lang, "bp"))
-		return n <= 1 ? LS_ONE : LS_OTHER	// (pt: 0 and 1 are "one")
-	return n == 1 ? LS_ONE : LS_OTHER	// en, de, es, tr and the rest
+	if (equali(lang, "sr") || equali(lang, "hr"))
+	{
+		if (m10 == 1 && m100 != 11)
+			return LS_ONE
+		if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14))
+			return LS_FEW
+		return LS_OTHER
+	}
+	if (equali(lang, "cz") || equali(lang, "sk"))
+	{
+		if (n == 1)
+			return LS_ONE
+		return (n >= 2 && n <= 4) ? LS_FEW : LS_OTHER
+	}
+	if (equali(lang, "lt"))
+	{
+		if (m100 >= 11 && m100 <= 19)
+			return LS_OTHER
+		if (m10 == 1)
+			return LS_ONE
+		return m10 >= 2 ? LS_FEW : LS_OTHER
+	}
+	if (equali(lang, "ro"))
+	{
+		if (n == 1)
+			return LS_ONE
+		return (n == 0 || (m100 >= 2 && m100 <= 19)) ? LS_FEW : LS_OTHER
+	}
+	if (equali(lang, "tl"))	// Filipino: 1-3 and endings other than 4, 6, 9 are "one"
+		return (n <= 3 || (m10 != 4 && m10 != 6 && m10 != 9)) ? LS_ONE : LS_OTHER
+	if (equali(lang, "bp") || equali(lang, "fr"))
+		return n <= 1 ? LS_ONE : LS_OTHER	// (pt-BR and fr: 0 and 1 are "one")
+	return n == 1 ? LS_ONE : LS_OTHER	// en, de, es, tr, pt, it, nl, sv, fi, et, el (gr), hu, bg, kk (kz), az, uz, mn and the rest
 }
 
 /* The key to use for a count: base + _ZERO/_ONE/_FEW/_MANY/_OTHER for the person's language,

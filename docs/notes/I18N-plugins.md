@@ -104,6 +104,19 @@ differs. Codes AMX Mod X 1.10 ships with (data/lang/*.txt), and ours for new one
 | Japanese | ja | jp (ours) |
 | Korean | ko | ko |
 | Greek | el | gr (common in AMXX plugins) |
+| Italian | it | it |
+| Azerbaijani | az | az (ours) |
+| Uzbek | uz | uz (ours) |
+| Vietnamese | vi | vi (ours) |
+| Indonesian | id | id (ours) |
+| Mongolian | mn | mn (ours) |
+| Estonian | et | et (ours) |
+| Belarusian | be | be (ours) |
+| Filipino | fil | tl (ours: ISO 639-1 Tagalog, since AMXX codes are two letters) |
+| Malay | ms | ms (ours) |
+
+Serbian is written in Latin script (as Serbian players write); its `_meta.json` has
+`"intl": "sr-Latn"` so dates and numbers don't come out in Cyrillic.
 
 Before adding a code check it isn't taken (bp vs pt, cz vs cs): the player's `setinfo lang` must
 match it.
@@ -129,7 +142,8 @@ Helpers (ls_lang.inc):
   labels in its messages (`label_for`).
 - `ls_pkey(id, base, n)`: the plural key for a count in a person's language (2026-12-02):
   `base_ZERO/_ONE/_FEW/_MANY/_OTHER` by the CLDR rule of their language (`ls_plural_form`: en de
-  es tr one/other, bp 0-1 one, ru ua pl one/few/many, lv zero/one/other, cn other), falling back
+  es tr and most others one/other, bp fr 0-1 one, ru ua be pl one/few/many, sr hr cz sk lt ro one/few/other,
+  tl one/other (Filipino's rule), lv zero/one/other, cn vi id ms other), falling back
   to `base_OTHER`, then the older `base_1`/`base_N`. `%L` with `LANG_PLAYER` uses one key for
   everyone, so a count line to everyone loops over the players (pubserver's vote results,
   extras' restart warning). Used for the vote results, turrets, creatures left, restart, mute
