@@ -1,0 +1,20 @@
+{
+  "anglesWatched": "Stebimi kampai",
+  "sees": "Mato",
+  "corners": "Kampai",
+  "areas_one": "{{count}} zona",
+  "areas_few": "{{count}} zonos",
+  "areas_other": "{{count}} zonų",
+  "hp": "{{name}} · {{hp}} hp",
+  "likeGameLightColors": "Kaip žaidime: šviesa, spalvos, dangus, vanduo ir permatomos dalys taip, kaip jas piešia Counter-Strike, su tavo žaidimo ryškumo ir gamos nustatymais. Šviesus: tas pats, tik pašviesintas, kad matytum tamsius kampus.",
+  "look": "Vaizdas",
+  "openAround": "Atvira aplink",
+  "reading": "Skaitomas žemėlapis {{map}}…",
+  "preparedNewerLonerStrike": "Tai paruošė naujesnė Loner-Strike versija. Atnaujink programą, kad galėtum peržiūrėti.",
+  "unitsAverage": "Vidutiniškai {{round}} vnt.",
+  "damagedMap": "Nepavyko perskaityti šio žemėlapio 3D duomenų. Žemėlapio failas gali būti sugadintas.",
+  "navArea": "Nav zona {{id}}",
+  "navAreaPlace": "Nav zona {{id}} · {{place}}",
+  "lookGame": "Kaip žaidime",
+  "lookBright": "Šviesus"
+}
