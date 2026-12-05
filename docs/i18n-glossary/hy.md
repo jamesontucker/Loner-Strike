@@ -2,7 +2,7 @@
 
 AMX Mod X code: `hy`. Readers: Armenian CS 1.6 players (Armenia and the diaspora; the club
 generation, local private servers). Eastern Armenian, reformed spelling (as in Armenia).
-Started 2026-12-05 (batch 2 prep); the first translator settles open terms (marked "check").
+Started 2026-12-05 (batch 2 prep); settled 2026-12-05 by the first translator.
 
 ## Notes for translators
 
@@ -11,8 +11,11 @@ Started 2026-12-05 (batch 2 prep); the first translator settles open terms (mark
 - **Buttons, tabs, menu items: infinitive or noun**, as Armenian software does: Պահպանել,
   Չեղարկել, Ջնջել, Վերագործարկել, Միանալ. Busy labels: Պահպանվում է…, Բեռնվում է…
 - **Punctuation, Armenian marks**: the full stop is **։** (U+0589), not "." or ":"; the comma
-  is ","; the question mark **՞** and the exclamation mark **՜** go over the stressed vowel of
-  the word they belong to (Ի՞նչ), not at the end; quotes « ». Latin digits.
+  is ","; **՝** (բութ, U+055D) marks the pause where English writes a label colon
+  ("Քարտեզ՝ {{map}}", "Հեռացվեց՝ {{name}}"); the question mark **՞** (U+055E) and the
+  exclamation mark **՜** / emphasis mark **՛** (U+055B, for commands: "Սպասի՛ր") go over the
+  stressed (last) vowel of the word they belong to (Ի՞նչ, Ջնջե՞լ), and the sentence still ends
+  with ։; quotes « ». Latin digits. Use ՜ ՛ sparingly (UI rarely shouts).
 - Loanwords players use stay, in Armenian letters (ռաունդ, հեդշոթ, ռեսփաուն) or Latin where
   they're names (CT/T, AWP).
 - **Plurals**: one/other (0 and 1 take "one"); Armenian uses the singular after numbers ("5
@@ -29,7 +32,7 @@ Started 2026-12-05 (batch 2 prep); the first translator settles open terms (mark
 |---|---|---|
 | round | ռաունդ | |
 | match | խաղ / մատչ | |
-| map | քարտեզ | players also say մափ (check) |
+| map | քարտեզ | players also say կարտա; the UI writes քարտեզ |
 | mode / game mode | ռեժիմ / խաղի ռեժիմ | |
 | bot | բոտ | |
 | difficulty | բարդություն | Easy Հեշտ, Normal Սովորական, Hard Դժվար, Expert Փորձագետ |
@@ -61,6 +64,35 @@ Started 2026-12-05 (batch 2 prep); the first translator settles open terms (mark
 | cheater | չիթեր | |
 | rock the vote | քարտեզի քվեարկություն (rtv) | |
 | demo | դեմո | |
+| frag | ֆրագ | scoreboards: ֆրագեր |
+| assist | ասիստ | |
+| scrim / clan war | միքս / կլանվար | community words |
+| half-time / side switch | կես / կողմերի փոխում | |
+| draw | ոչ-ոքի | |
+| captain | կապիտան | |
+| bot style / personality | բոտերի ոճ / բնավորություն | |
+| tilt | թիլթ | |
+| nav / nav file | nav / nav ֆայլ | kept |
+| waypoint | վեյփոինթ | |
+| hint (bot hint) | հուշում | |
+| spawn protection | պաշտպանություն հայտնվելիս | |
+| buy time | գնումների ժամանակ | |
+| primary / secondary weapon | հիմնական / երկրորդական զենք | pistol ատրճանակ |
+| grenade | նռնակ | HE: HE նռնակ |
+| defuse kit | դեֆյուզ քիթ (վնասազերծման հավաքածու) | |
+| lurker / rusher / camper | լարքեր / ռաշեր / քեմփեր | |
+| teabag | թիբեգ | |
+| clan tag | կլանի թեգ | |
+| pub server | փաբլիկ / հանրային սերվեր | |
+| lobby | լոբբի | |
+| wallhack / aimbot | վոլհաք (WH) / այմբոտ | |
+| God mode / noclip | անմահություն (god mode) / noclip | |
+| nominate | առաջադրել | |
+| vote | քվեարկություն / քվեարկել | |
+| alive / dead | ողջ / մահացած | |
+| weapon / ammo | զենք / փամփուշտ | |
+| health / armor | առողջություն (HP) / զրահ | |
+| zombie / human (zombie mode) | զոմբի / մարդ | |
 
 ## The app
 
@@ -68,12 +100,170 @@ Started 2026-12-05 (batch 2 prep); the first translator settles open terms (mark
 |---|---|---|
 | Play | Խաղալ | |
 | Settings | Կարգավորումներ | |
+| app | հավելված | |
+| game (your game) | խաղ (քո խաղը) | |
 | server / dedicated server | սերվեր / առանձին սերվեր | |
-| setup | տեղադրում | Repair Վերականգնել |
-| preset | նախադրված կարգ (check) / պրեսեթ | |
+| host / hosting | հոսթ / սերվերի հոսթինգ | |
+| machine (rented Linux) | մեքենա (սերվեր) | |
+| player slot | սլոթ | |
+| setup | տեղադրում | |
+| install / reinstall / remove | տեղադրել / վերատեղադրել / հեռացնել | |
+| Repair | Վերականգնել | |
+| build / compile | կառուցել (բիլդ) / կոմպիլյացիա | |
+| preset | պրեսեթ | |
 | add-on / plugin / mod | հավելում / փլագին / մոդ | |
 | Tools / map editor | Գործիքներ / քարտեզների խմբագրիչ | |
-| Game Mode Studio | Խաղային ռեժիմների ստուդիա | |
-| kick / ban / mute | հեռացնել / արգելափակել / լռեցնել | |
-| update / backup / restore | թարմացում / պահուստային պատճեն / վերականգնում | |
+| Rules (page) | Կանոններ | |
+| Fun & effects | Զվարճանք և էֆեկտներ | |
+| admin / moderator / owner / VIP | ադմին / մոդերատոր / սեփականատեր / VIP | |
+| role | դեր | |
+| kick | դուրս հանել (քիք) | button «Դուրս հանել» |
+| ban / unban | բան / բան տալ / հանել բանը | button «Բան տալ», «Հանել բանը»; banned: բանված |
+| mute / gag | լռեցնել, լռեցված / չաթի արգելք (gag) | |
+| slay / slap | սպանել (slay) / ապտակ (slap) | |
+| freeze | սառեցնել | |
+| spectator | հանդիսատես (սփեքթեյթոր) | |
+| report | բողոք | |
+| Moderation | Մոդերացիա | |
+| rotation (map) | քարտեզների ռոտացիա | |
+| next map | հաջորդ քարտեզ | |
+| map restart | քարտեզի ռեստարտ | |
+| Quick bar | Արագ վահանակ | |
+| Play (playback: replay, sounds) | Նվագարկել | not «Խաղալ» |
+| human / real player | իրական խաղացող | «ողջ» means alive |
+| player | խաղացող | |
+| Get more | Ավելին | page name |
+| Community | Համայնք | |
+| defaults | լռելյայն | «Լռելյայն արժեքներ» |
+| phone panel | հեռախոսի վահանակ | |
+| sign out (phones) | անջատել | not an account logout |
+| skin / player model | սկին / խաղացողի մոդել | |
+| sound pack | ձայների փաթեթ | |
+| favorite | ընտրյալ | |
+| hidden | թաքնված | |
+| download / upload | ներբեռնել / վերբեռնել | |
+| folder / file | թղթապանակ / ֆայլ | |
+| port / router / firewall / relay | պորտ / ռաութեր / ֆայրվոլ / ռելե (relay) | |
+| AI agent / model | AI գործակալ / մոդել | |
+| Shared control | Ընդհանուր կառավարում | |
+| helper | օգնական | |
+| invite | հրավեր / հրավիրել | |
+| Who can join | Ով կարող է միանալ | |
+| Join (server) | Միանալ | |
+| Overview / Health (tabs) | Ակնարկ / Վիճակ | |
+| join password / RCON password | մուտքի գաղտնաբառ / RCON գաղտնաբառ | |
+| start options | գործարկման պարամետրեր | |
+| tick rate | թիքրեյթ | |
+| crash | քրաշ, խափանում («Կանգնեց (քրաշ)») | |
+| webhook | վեբհուկ | |
+| creation (community) | ստեղծագործություն | |
+| supporter | աջակից | |
+| update / backup / restore | թարմացում / պահուստային պատճեն (բեքափ) / վերականգնում | |
+| log | լոգ / մատյան | |
+| console | կոնսոլ | |
 | AI Conversation | AI զրույց | feature name (feature-names.md) |
+
+## Tone and typography (settled)
+
+- **դու, imperatives in sentences**: «Ընտրիր քարտեզը», «Սեղմիր F3»։ Armenian has no grammatical
+  gender, so the gendered-past problems of other languages don't exist; log lines stay impersonal
+  («Սերվերը գործարկվեց», «Քարտեզը փոխվեց»).
+- **Buttons / menu items / tabs: infinitive** (Պահպանել, Չեղարկել, Փակել, Ջնջել, Ավելացնել,
+  Բացել, Գործարկել, Կանգնեցնել, Վերագործարկել, Ցույց տալ, Թաքցնել, Որոնել, Կիրառել, Տեղադրել,
+  Ուղարկել, Ներմուծել, Արտահանել, Խմբագրել, Վերանվանել, Պատճենել, Ընտրել, Փոխել). Back «Հետ»,
+  OK «Լավ», Try again «Կրկին փորձել», Undo «Հետարկել», Redo «Կրկնել», Reset «Վերակայել»,
+  Refresh «Թարմացնել» (Update an app/server «Թարմացնել» too; when both sit together: Refresh
+  «Վերաբեռնել»). Tabs and titles: nouns.
+- **Busy labels**: «…վում է…»: Պահպանվում է…, Բեռնվում է…, Ստուգվում է…, Գործարկվում է…,
+  Ջնջվում է…, Թարգմանվում է…; with a name: «Դուրս է հանվում՝ {{name}}…».
+- **Inserted names never take suffixes** (no «{{map}}-ում», «{{name}}-ը»): put the noun after
+  the name and let the noun take the ending («de_dust2 քարտեզում» → «{{map}} քարտեզում»,
+  «{{name}} խաղացողին»), or the բութ form «Հեռացվեց՝ {{name}}». Brand names written in the text
+  itself take the hyphen ending as Armenian does (Steam-ը, Discord-ում).
+- **UI names in sentences** in «…», paths «Կարգավորումներ > Հավելված» (`&gt;` in markup texts).
+- **Plurals**: one/other (0 and 1 are "one"), both with the singular noun after the number:
+  «{{count}} բոտ», «{{count}} սերվեր»; the verb may still be plural («5 բոտ միացան»).
+- **Numbers without a plural key**: unit or բութ form («Բոտեր՝ {{n}}»).
+- Units: վրկ (seconds), րոպ (minutes), ժ (hours), օր, ms, KB, MB, GB, Hz, kHz (Latin as on
+  Armenian systems). Decimal comma in prose («4,2 MB»).
+- Questions: ՞ on the last vowel of the asked word, sentence ends with ։ («Ջնջե՞լ քարտեզը։»).
+  Em dash — with spaces, ellipsis …, Latin digits, quotes « » (inner „…“).
+- Key names: Ctrl, Shift, Alt, Enter, Esc, Tab, Delete, Backspace, Space stay as printed (Latin);
+  mouse buttons «մկնիկի ձախ / աջ / միջին կոճակ», wheel «անիվ».
+
+## Feature names (feature-names.md)
+
+| English | Հայերեն |
+|---|---|
+| Game Mode Studio / Studio | Խաղային ռեժիմների ստուդիա / Ստուդիա |
+| Creature Studio / Plugin Studio | Արարածների ստուդիա / Փլագինների ստուդիա |
+| Game Mode Menu (in game) | ռեժիմների մենյու |
+| Tools | Գործիքներ |
+| Map viewer / Radar maker / Spray maker / Nav fixer | Քարտեզների դիտիչ / Ռադարի ստեղծիչ / Սփրեյի ստեղծիչ / Nav-ի ուղղիչ |
+| Callouts / Crosshair & config | Քոլաութներ / Կրոսհեյր և կոնֆիգ |
+| Replay / Demos | Ռիփլեյ / Դեմոներ |
+| Timeline / Custom Event / Event Graph | Ժամանակագիծ / Սեփական իրադարձություն / Իրադարձությունների գրաֆ |
+| Community / Add-ons / Presets / Kit / Badges / Beta | Համայնք / Հավելումներ / Պրեսեթներ / Հավաքածու / Կրծքանշաններ / Բետա |
+| Map doctor / Map simulator | Քարտեզի բժիշկ / Քարտեզի սիմուլյատոր |
+| Bot people | Բոտ-կերպարներ |
+| Textures & models | Տեքստուրաներ և մոդելներ |
+
+Nothing kept in Latin except brands, cvars, commands, file/map names and `nav`.
+
+Mode names kept: Deathmatch, Gun Game, Zombie Plague, Zombie Escape, Surf, Warcraft 3, Paintball,
+Kreedz, Deathrun, Jailbreak, Base Builder, SoccerJam, SuperHero, Battle Royale, Scoutz & Knivez.
+Translated: Դասական, Բոլորը բոլորի դեմ, (Թիմային) / (Սոլո), Մատչ (5v5), Դանակների արենա,
+Միայն ատրճանակներ, Միայն Deagle, Միայն AWP, Նռնակների պատերազմ, Պահմտոցի, Զվարճանք, Մրցարշավ,
+Վերջին մարտ, Զույգեր, Ջոկատներ.
+
+Bot styles: Օրիգինալ, Սկսնակների լոբբի, Փաբլիկ, Խառը լոբբի, LAN-խնջույք, Մատչմեյքինգ,
+Հին գվարդիա (Oldies), Վետերաններ, Կենտրոնացած (Locked in), Աստվածներ, Չիթերներ (Hackers).
+Difficulty: Հեշտ / Սովորական / Դժվար / Փորձագետ.
+
+## Studio, Tools, editor
+
+| English | Հայերեն | Notes |
+|---|---|---|
+| node / pin / wire | հանգույց / փին / լար | |
+| flow pin | հոսքի փին | |
+| event / Custom Event | իրադարձություն / սեփական իրադարձություն | |
+| function / pure / macro | ֆունկցիա / մաքուր ֆունկցիա / մակրո | |
+| variable / local variable | փոփոխական / տեղային փոփոխական | |
+| struct / enum / array / map (collection) | կառուցվածք / թվարկում / զանգված / բառարան | «բառարան» so it never reads as a game map |
+| array item / game item | տարր / առարկա | |
+| data table / snippet / library | տվյալների աղյուսակ / սնիպեթ / գրադարան | |
+| track / keyframe / tangent | թրեք / առանցքային կադր (key) / շոշափող | |
+| reroute / comment / bookmark / minimap | վերաուղղման կետ / մեկնաբանություն / էջանիշ / մինիքարտեզ | |
+| canvas | կտավ | |
+| breakpoint / debugger | կանգառակետ / դեբագեր | |
+| test run / playtest | փորձնական գործարկում / փլեյթեսթ | |
+| brush / entity / point entity | բրաշ / էնթիթի / կետային էնթիթի | |
+| face / edge / corner (vertex) | նիստ / կող / գագաթ | |
+| texture / grid / snap | տեքստուրա / ցանց / կպցնել ցանցին | |
+| leak / pointfile | ճեղք (leak) / pointfile | |
+| prefab / visgroup / WAD | պրեֆաբ / visgroup / WAD | |
+| cordon | կորդոն | |
+| roll / pitch / yaw | գլորում (roll) / թեքում (pitch) / պտույտ (yaw) | sound pitch «տոնի բարձրություն» |
+| unit(s) | միավոր | |
+| precache | պրեքեշ | |
+| Volume (sound) / volume (zone) | ձայնի ուժգնություն / ծավալ (գոտի) | |
+| Round (math) / round (CS) | կլորացնել / ռաունդ | |
+| Dot / Cross (vectors) | սկալյար արտադրյալ / վեկտորական արտադրյալ | |
+| Clear | մաքրել | |
+| creature / NPC | արարած / NPC | |
+| wave / tier / spawner | ալիք / մակարդակ (tier) / սփաուներ | |
+| knocked down / revive / respawn | տապալված / կենդանացնել / ռեսփաուն | revive ≠ respawn |
+| capture point / safe zone | գրավման կետ / անվտանգ գոտի | |
+| loot / supply drop / extraction | լութ / պաշարների արկղ / էվակուացիա | |
+| perk / ability / cooldown | փերք / ունակություն / քուլդաուն | |
+| projectile / hitgroup | արկ / հիթխումբ | |
+| heat map / layer / trace | ջերմային քարտեզ / շերտ / թրեյս | |
+| sprite / frame | սփրայթ / կադր | |
+| crosshair / sensitivity | կրոսհեյր / զգայունություն (սենսա) | |
+
+Studio node titles: events as short statements («Ռաունդը սկսվեց», «Խաղացողին սպանեցին»), actions as
+infinitive («Սահմանել առողջությունը», «Տալ զենք», «Սահմանել փոփոխական»), getters as nouns
+(«Խաղացողի առողջությունը»), questions as «Ողջ է՞», «Բո՞տ է». Pins: Then «Հետո», True/False «Այո» /
+«Ոչ», Each «Յուրաքանչյուրի համար», Done «Ավարտված», Result «Արդյունք», Value «Արժեք». Programming
+keywords stay (For, While, Switch, Lerp, sin/cos). Radio lines and Half-Life track names stay
+English. Bot command examples (go b, rush a) stay English.
