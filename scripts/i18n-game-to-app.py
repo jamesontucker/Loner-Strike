@@ -139,6 +139,11 @@ def sma_rows():
             q = line.split('"')[1::2]
             if len(q) >= 4:
                 rows[q[0]] = (q[1], q[3].split("|") if "|" in q[3] else q[3].split())
+    # amx_language's choices live in LANG_LABELS ("@lang" in the table: too long for its row)
+    for cvar, (name, labels) in rows.items():
+        if labels == ["@lang"]:
+            i = src.find("new const LANG_LABELS[] = ")
+            rows[cvar] = (name, src[i:].split('"')[1].split("|"))
     return rows
 
 

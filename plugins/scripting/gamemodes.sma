@@ -93,6 +93,12 @@ enum _:SettingData
 	SD_NeedFlag[4]
 }
 
+// amx_language's choices: too long for the table's SD_Values/SD_Labels, so its row says "@lang" and
+// setting_choices() fills these in. Every language with a dictionary whose letters the game can draw
+// (docs/notes/I18N-plugins.md); GMS_AMX_LANGUAGE_V in each loner_*.txt has the same names in order.
+new const LANG_VALUES[] = "en ru ua pl de es bp tr lv cn ro bg sr hr cz sk hu lt fr it pt kz az uz vi id mn gr nl sv fi et be tl ms"
+new const LANG_LABELS[] = "English|Русский|Українська|Polski|Deutsch|Español|Português (BR)|Türkçe|Latviešu|简体中文|Română|Български|Srpski|Hrvatski|Čeština|Slovenčina|Magyar|Lietuvių|Français|Italiano|Português (PT)|Қазақша|Azərbaycanca|O‘zbekcha|Tiếng Việt|Bahasa Indonesia|Монгол|Ελληνικά|Nederlands|Svenska|Suomi|Eesti|Беларуская|Filipino|Bahasa Melayu"
+
 new const SETTINGS[][SettingData] =
 {
 	{ "bot_quota",          "Bot count",        "",                         "",                                    CAT_HIDDEN, SC_GLOBAL, "" },
@@ -233,7 +239,7 @@ new const SETTINGS[][SettingData] =
 	{ "gm_ze_knockback", "Knockback", "1.5 2.5 4", "1.5x|2.5x|4x", CAT_MATCH, SC_MODE, "" },
 	{ "gm_ze_first_per", "First zombies", "6 8 12", "1 per 6 players|1 per 8 players|1 per 12 players", CAT_MATCH, SC_MODE, "" },
 	// players whose game doesn't say its language (setinfo lang) read this one: dedicated servers only
-	{ "amx_language", "Server language", "en ru ua pl de es bp tr lv cn", "English|Русский|Українська|Polski|Deutsch|Español|Português (BR)|Türkçe|Latviešu|简体中文", CAT_MATCH, SC_GLOBAL, "" },
+	{ "amx_language", "Server language", "@lang", "@lang", CAT_MATCH, SC_GLOBAL, "" },
 	{ "bot_allow_pistols",  "Bots use pistols", "1 0",                      "Yes No",                              CAT_BOT,    SC_MODE,   "" },
 	{ "bot_allow_shotguns", "Bots use shotguns", "1 0",                     "Yes No",                              CAT_BOT,    SC_MODE,   "" },
 	{ "bot_allow_sub_machine_guns", "Bots use SMGs", "1 0",                 "Yes No",                              CAT_BOT,    SC_MODE,   "" },
@@ -2979,7 +2985,7 @@ stock diff_name(id, d)
 // has one per value (values ""/llen 0: just the name).
 setting_lang(id, s, const values[], name[], nlen, labels[], llen)
 {
-	new up[40], key[48], t[192]
+	new up[40], key[48], t[512]
 	copy(up, charsmax(up), SETTINGS[s][SD_Cvar])
 	strtoupper(up)
 	formatex(key, charsmax(key), "GMS_%s", up)
@@ -3941,6 +3947,11 @@ setting_choices(s, values[], vlen, labels[], llen)
 {
 	copy(values, vlen, SETTINGS[s][SD_Values])
 	copy(labels, llen, SETTINGS[s][SD_Labels])
+	if (equal(SETTINGS[s][SD_Values], "@lang"))
+	{
+		copy(values, vlen, LANG_VALUES)
+		copy(labels, llen, LANG_LABELS)
+	}
 	if (equal(SETTINGS[s][SD_Cvar], "bot_profile_db") && !file_exists("BotProfileEnhanced.db", true))
 	{
 		copy(values, vlen, "BotProfile.db")
@@ -4044,7 +4055,7 @@ show_settings(id, cat, page)
 	else
 		formatex(title, charsmax(title), "%L", id, "GM_SET_SAVED_MODE", head, mode_shown(id, g_Cur))
 	new menu = gm_menu(title, "settings_handler")
-	new text[128], info[16], label[48], cur[40], svals[64], slabels[192]
+	new text[128], info[16], label[48], cur[40], svals[128], slabels[512]
 
 	if (cat == CAT_BOT)
 	{
@@ -4116,7 +4127,7 @@ public settings_handler(id, menu, item)
 	parse(info, scat, charsmax(scat), sidx, charsmax(sidx))
 	new cat = str_to_num(scat), s = str_to_num(sidx)
 
-	new cur[40], val[40], svals[64], slabels[128]
+	new cur[40], val[40], svals[128], slabels[512]
 	get_cvar_string(SETTINGS[s][SD_Cvar], cur, charsmax(cur))
 	setting_choices(s, svals, charsmax(svals), slabels, charsmax(slabels))
 	next_value(svals, cur, val, charsmax(val))
@@ -4786,7 +4797,7 @@ public srv_status()
 	}
 	check_addon_settings()
 
-	new map[32], esc[128], esc2[128], esc3[160], cur[40]
+	new map[32], esc[128], esc2[128], esc3[1024], cur[40]
 	get_mapname(map, charsmax(map))
 
 	new plabel[48], pesc[96]
@@ -4810,7 +4821,7 @@ public srv_status()
 			g_ModeId[i], esc, esc2, g_ModeFlags[i], g_ModeCmd[i][0] != 0)
 	}
 
-	new svals[64], slabels[128]
+	new svals[128], slabels[512]
 	for (new s = 0; s < sizeof SETTINGS; s++)
 	{
 		if (SETTINGS[s][SD_Cat] == CAT_HIDDEN)
