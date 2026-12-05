@@ -38,14 +38,36 @@ LETTERS = {
     "de": set("ß"),
     "pt-BR": set("ãõ"),
     "es": set("ñ¿¡"),
+    "ro": set("șță"),
+    "cs": set("ěřů"),
+    "hu": set("őű"),
+    "lt": set("ėįų"),
+    "az": set("ə"),
+    "vi": set("ơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹđ"),
 }
-# languages where a letter of another set is normal (Turkish and German share ö ü; Latvian
-# and Polish/Czech share š ž č... not in the sets above)
+# letters a language uses itself, though another set above has them (Lithuanian ą ę ū, Azerbaijani
+# ğ ı ş, Estonian and Vietnamese õ, Vietnamese ă ã, Croatian/Serbian/Polish ć, Slovak ľ ĺ...)
+OWN = {
+    "pl": LETTERS["pl"], "tr": LETTERS["tr"], "lv": LETTERS["lv"], "de": LETTERS["de"], "pt-BR": LETTERS["pt-BR"],
+    "pt-PT": LETTERS["pt-BR"], "es": LETTERS["es"], "ro": LETTERS["ro"], "cs": LETTERS["cs"], "sk": set(),
+    "hu": LETTERS["hu"], "lt": LETTERS["lt"] | set("ąęū"), "az": LETTERS["az"] | LETTERS["tr"],
+    "vi": LETTERS["vi"] | set("ãõă"), "et": set("õ"), "hr": set("ć"), "sr": set("ć"), "fil": set("ñ"),
+    "uz": set("ğ"),
+}
+# Cyrillic-script languages; letters each never uses (Russian ы э ъ ё in Ukrainian, и щ ъ in Belarusian...)
+CYR_LANGS = {"ru", "uk", "bg", "kk", "mn", "be"}
+NOT_IN = {
+    "ru": set("іїєґўәғқңөұүһ"),
+    "uk": set("ыэъёўәғқңөұүһ"),
+    "be": set("ищъїєґәғқңөұүһ"),
+    "bg": set("ыэёіїєґўәғқңөұүһ"),
+    "mn": set("іїєґўәғқңұһ"),
+    "kk": set("їєґў"),
+}
 CYR = re.compile(r"[Ѐ-ӿ]")
 HAN = re.compile(r"[㐀-鿿]")
-UK_ONLY = set("іїєґІЇЄҐ")
-RU_ONLY = set("ыэъёЫЭЪЁ")
-AMXX = {"uk": "ua", "pt-BR": "bp", "zh-CN": "cn"}
+GREEK = re.compile(r"[Ͱ-Ͽἀ-῿]")
+AMXX = {"uk": "ua", "pt-BR": "bp", "zh-CN": "cn", "cs": "cz", "pt-PT": "pt", "kk": "kz", "el": "gr", "fil": "tl"}
 
 
 def flat(d, pre=""):
@@ -92,19 +114,25 @@ def problems(lang, text, en):
         return f"English words: {' '.join(sorted(set(eng)))}"
     if lang == "zh-CN" and not HAN.search(plain) and len(words) >= 3:
         return "no Chinese characters"
-    if lang in ("ru", "uk") and not CYR.search(plain) and len(words) >= 3:
-        return "no Cyrillic"
-    if lang == "ru" and UK_ONLY & set(plain):
-        return "Ukrainian letters in Russian"
-    if lang == "uk" and RU_ONLY & set(plain):
-        return "Russian letters in Ukrainian"
-    if lang not in ("ru", "uk", "zh-CN"):
+    if lang in CYR_LANGS:
+        if not CYR.search(plain) and len(words) >= 3:
+            return "no Cyrillic"
+        bad = NOT_IN.get(lang, set()) & set(plain.lower())
+        if bad:
+            return f"letters {lang} doesn't use ({''.join(sorted(bad))})"
+        return None
+    if lang == "el":
+        if not GREEK.search(plain) and len(words) >= 3:
+            return "no Greek"
+        return None
+    if lang != "zh-CN":
+        own = OWN.get(lang, set())
         for other, letters in LETTERS.items():
-            if other != lang and letters & set(plain.lower()):
-                # Turkish ş also in nothing else we have; Latvian/Polish share none above
-                return f"{other} letters ({''.join(sorted(letters & set(plain.lower())))})"
-        if CYR.search(plain) or HAN.search(plain):
-            return "Cyrillic or Chinese in a Latin-script language"
+            hit = (letters & set(plain.lower())) - own
+            if other != lang and hit:
+                return f"{other} letters ({''.join(sorted(hit))})"
+        if CYR.search(plain) or HAN.search(plain) or GREEK.search(plain):
+            return "Cyrillic, Greek or Chinese in a Latin-script language"
     return None
 
 

@@ -53,7 +53,12 @@ Read first: `docs/TRANSLATING.md` (rules), the context note of every namespace y
 
 Codes: Ukrainian `uk` (amxx `ua`), Russian `ru` (`ru`), Brazilian Portuguese `pt-BR` (`bp`),
 Polish `pl` (`pl`), Turkish `tr` (`tr`), Spanish `es` (`es`), German `de` (`de`), Latvian `lv`
-(`lv`), Simplified Chinese `zh-CN` (`cn`).
+(`lv`), Simplified Chinese `zh-CN` (`cn`). Batch 1 (2026-12): Romanian `ro`, Bulgarian `bg`, Serbian
+`sr` (Latin script), Croatian `hr`, Czech `cs` (`cz`), Slovak `sk`, Hungarian `hu`, Lithuanian `lt`,
+French `fr`, Italian `it`, Portuguese (Portugal) `pt-PT` (`pt`), Kazakh `kk` (`kz`), Azerbaijani `az`,
+Uzbek `uz` (Latin; o‘ g‘ with ‘ U+2018), Vietnamese `vi`, Indonesian `id`, Mongolian `mn` (Cyrillic),
+Greek `el` (`gr`), Dutch `nl`, Swedish `sv`, Finnish `fi`, Estonian `et`, Belarusian `be`,
+Filipino `fil` (`tl`), Malay `ms`.
 
 ## Check and commit
 
