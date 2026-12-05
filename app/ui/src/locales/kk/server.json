@@ -195,6 +195,250 @@
   "connect": {
     "routerDidntAnswerUpnp": "Роутерің жауап бермеді. Оның баптауларында UPnP өшірулі болуы мүмкін: портты өзің бағытта немесе виртуалды LAN қолдан.",
     "routerDidntSayInternet": "Роутерің интернет мекенжайын айтпады. Оның орнына playit.gg қолданып көр.",
-    "routerDidntSayInternetAddress": "Роутерің интернет мекенжайын айтпады."
+    "routerDidntSayInternetAddress": "Роутерің интернет мекенжайын айтпады.",
+    "routerRefusedOpenPort": "Роутерің портты ашудан бас тартты ({{reason}}). TCP {{port}} портын осы компьютерге өзің бағытта немесе виртуалды LAN қолдан.",
+    "yourRouterDidntAnswerUpnp": "Роутерің жауап бермеді. Оның баптауларында UPnP өшірулі болуы не ол оны қолдамауы мүмкін. Оның орнына playit.gg қолданып көр.",
+    "yourRouterRefusedToOpen": "Роутерің портты ашудан бас тартты ({{reason}}). Оның орнына playit.gg қолданып көр."
+  },
+  "consolehints": {
+    "serverDidntListCommands": "Сервер командаларын тізбеді. Сәлден соң қайталап көр.",
+    "theServerDidntAnswerCheck": "Сервер жауап бермеді. Оның жұмыс істеп тұрғанын тексер."
+  },
+  "content": {
+    "couldntBackWhy": "Көшірмесін жасау мүмкін болмады: {{file}} ({{reason}}).",
+    "couldntWrite": "Жазу мүмкін болмады: {{file}} ({{reason}}).",
+    "downloadIsntInstalledApp": "Бұл жүктеу қолданбадан орнатылмаған."
+  },
+  "control": {
+    "agent": {
+      "couldntMakeSharedControlsFolder": "Серверде ортақ басқару бумасы жасалмады ({{details}}).",
+      "couldntRemoveClaimServer": "Сервердегі тіркеуді алып тастау мүмкін болмады ({{details}}).",
+      "couldntSaveClaimServer": "Серверде тіркеу сақталмады ({{details}}).",
+      "couldntSaveSharedControlsSettings": "Серверде ортақ басқару баптаулары сақталмады ({{details}}).",
+      "couldntSetUpSharedControl": "Серверде ортақ басқаруды баптау мүмкін болмады ({{reason}}).",
+      "serverIsntLinuxMachine": "Бұл сервер Linux машинасында емес.",
+      "sharedControlServerServers": "Сервердегі ортақ басқару Linux машинасындағы серверлерге арналған.",
+      "thatIsntAClaimToken": "Бұл тіркеу токені емес.",
+      "theAppsCopyOfLs": "Қолданбадағы ls-control көшірмесі бақылау сомасына сәйкес келмейді. Қолданбаны қайта орнатсаң, түзелуі керек."
+    },
+    "applicantsSteamIDIsntOne": "Өтініш берушінің SteamID-ін шақыруға салуға болмайды.",
+    "bothYouNeedSame": "Серверді бөлісу үшін екеуіңде де Loner-Strike-тың бірдей нұсқасы (алғашқы екі саны) болуы керек. Иесінде {{version}}.",
+    "changeCantUndone": "Бұл өзгерісті қайтару мүмкін емес.",
+    "changeIsntLogAny": "Бұл өзгеріс журналда енді жоқ.",
+    "client": {
+      "couldntReadListShared": "Ортақ серверлер тізімің оқылмады ({{reason}}).",
+      "couldntSaveTheSharedServer": "Ортақ сервер сақталмады ({{reason}}).",
+      "ipvAddressesArentUsed": "IPv6 мекенжайлары бөлісу үшін әзірге қолданылмайды.",
+      "isntLonerStrikeInvite": "Бұл Loner-Strike шақыруы емес. Иесі жібергенді түгел көшір (ол LS1. деп басталады).",
+      "lonerStrikeHitAnInternal": "Loner-Strike ішкі қатеге тап болды.",
+      "notAllowed": "Рұқсат жоқ.",
+      "ownersLonerStrikeDidnt": "{{address}} мекенжайындағы иесінің Loner-Strike-ы уақытында жауап бермеді. Олардан тізімінде бар-жоғыңды сұра; жоқ болса, жаңа шақыру сұра.",
+      "ownersLonerStrikeDidntAnswer": "{{name}} иесінің Loner-Strike-ы уақытында жауап бермеді.",
+      "sharedServerIsntList": "Бұл ортақ сервер тізіміңде жоқ.",
+      "sharedServerIsntListMore": "Бұл ортақ сервер тізіміңде енді жоқ.",
+      "thatInviteHasAnAddress": "Бұл шақырудағы мекенжай компьютер атауы да, IP да емес.",
+      "thatsTooBigToSend": "Бұл жіберуге тым үлкен.",
+      "theOwnersLonerStrikeAnswered": "Иесінің Loner-Strike-ы оғаш жауап берді. Қайталап көр.",
+      "yourListOfSharedServers": "Ортақ серверлер тізімің бүлінген."
+    },
+    "couldntMakeSharingCertificate": "Бөлісу сертификаты жасалмады ({{reason}}).",
+    "couldntReadSharingCertificate": "Бөлісу сертификаты оқылмады ({{reason}}).",
+    "couldntReadSharingSettings": "Бөлісу баптаулары оқылмады ({{reason}}).",
+    "couldntSaveSharingCertificate": "Бөлісу сертификаты сақталмады ({{reason}}).",
+    "couldntSaveSharingSettings": "Бөлісу баптаулары сақталмады ({{reason}}).",
+    "couldntUndo": "Оны қайтару мүмкін болмады ({{reason}}).",
+    "inviteDoesntWorkAny": "Бұл шақыру енді жұмыс істемейді. Жаңасын сұра.",
+    "inviteWasAlreadyUsed": "Бұл шақыру бұрын қолданылған, болдырылмаған немесе мерзімі біткен.",
+    "ipv6AddressesCantUsed": "IPv6 мекенжайларын бөлісуге әзірге қолдануға болмайды. IPv4 мекенжайын, хост атауын немесе туннельдің https:// мекенжайын қолдан.",
+    "isntSteamIDLooksLike": "Бұл SteamID емес. Ол STEAM_0:1:12345 сияқты болады.",
+    "lonerStrikeIsntListening": "Loner-Strike тыңдап тұрған жоқ.",
+    "moderatorsCantKickUnknown": "Модераторлар SteamID-і әлі белгісіз ойыншыға кик бере алмайды. Сәлден соң қайталап көр немесе Админнен сұра.",
+    "ownerHasntSetPublic": "Иесі ойынға ашық мекенжай қоймаған. Одан қоюды сұра («Шолу», «Ашық мекенжай»).",
+    "ownersLonerStrikeAnswered": "Иесінің Loner-Strike-ы оғаш жауап берді.",
+    "ownersLonerStrikeRefused": "Иесінің Loner-Strike-ы бас тартты.",
+    "ownersLonerStrikeSent": "Иесінің Loner-Strike-ы мекенжай емес нәрсе жіберді.",
+    "ownersLonerStrikeSent2": "Иесінің Loner-Strike-ы ойын қолдана алмайтын құпиясөз жіберді.",
+    "pickAdminModerator": "Админ не Модератор таңда.",
+    "pickPort102465535": "Ойын порты емес (27015–27020), 1024-тен 65535-ке дейінгі порт таңда.",
+    "playerIsntInGameAnyMore": "Бұл ойыншы енді ойында жоқ.",
+    "rules": {
+      "moderatorsBanMinuteDays": "Модераторлар 1 минуттан 7 күнге (10080 минут) дейін бан салады.",
+      "moderatorsBanMuteSteamid": "Мұнда модераторлар SteamID бойынша бан мен мут салады (STEAM_0:1:12345). Ойындағы ойыншыға «Ойыншылар» бетін қолдан.",
+      "moderatorsKickSlapAndSlay": "Мұнда модераторлар SteamID бойынша kick, slap және slay береді (STEAM_0:1:12345). Ойындағы ойыншыға «Ойыншылар» бетін қолдан.",
+      "moderatorsSendCommandsWithoutQuotes": "Модераторлар командаларды тырнақшасыз жібереді.",
+      "oneCommandAtATime": "Бір уақытта бір команда (; жоқ).",
+      "passwordsKeysStayServers": "Құпиясөздер мен кілттер сервер иесінде қалады.",
+      "plainLettersNumbersSymbols": "Тек қарапайым әріптер, сандар мен таңбаларды жіберуге болады.",
+      "startWithTheCommandsPlain": "Команданың жай атауынан баста (тырнақшасыз).",
+      "thatCommandCantBeSent": "Бұл команданы жіберуге болмайды."
+    },
+    "sayWhereFriendsReach": "Алдымен достар бұл компьютерге қай жерден қосылатынын көрсет.",
+    "serverDidntAnswerRunning": "Сервер жауап бермеді. Оның жұмыс істеп тұрғанын тексер.",
+    "serverIsntSetUp": "Сервер әлі бапталмаған.",
+    "sharingCertificateDamaged": "Бөлісу сертификаты бүлінген ({{reason}}).",
+    "sharingCertificateFileDamaged": "Бөлісу сертификатының файлы бүлінген.",
+    "sharingSettingsFileDamaged": "Бөлісу баптауларының файлы бүлінген.",
+    "thatsAlreadyUndone": "Ол бұрын қайтарылған.",
+    "thereAreAlreadyUnused": "Бұл серверге қолданылмаған {{max}} шақыру бұрыннан бар. Олардың қолданылуын не мерзімінің бітуін (бір күн) күт.",
+    "theresNothingUndo": "Қайтаратын ештеңе жоқ.",
+    "theyDontHaveAccess": "Оларда енді қолжетімділік жоқ.",
+    "yourRoutersInternetAddress": "Роутеріңнің интернет мекенжайын ({{ip}}) провайдерің басқалармен бөлісіп тұр (CGNAT), сондықтан достар оған сырттан қосыла алмайды. Оның орнына виртуалды LAN не туннель қолдан."
+  },
+  "crashes": {
+    "couldntReadTheServersCrash": "Сервердің құлау файлдары оқылмады ({{details}}).",
+    "couldntSaveSettingWhy": "Баптау сақталмады ({{reason}}).",
+    "couldntSaveTheSetting": "Баптау сақталмады.",
+    "linkThisServersDiscordChannel": "Бұл сервердің Discord арнасын «Сайт, жүктеулер және Discord» ішінде байла.",
+    "serverIsntMore": "Бұл сервер енді жоқ.",
+    "thatDidntFinish": "Ол аяқталмады.",
+    "theCheckDidntFinish": "Тексеру аяқталмады.",
+    "thisServerRunsAHam": "Бұл серверде Loner-Strike түзеткен модуль емес, басқа Ham Sandwich модулі жұмыс істейді. Ресми модуль карта ауысқанда босатылған жадты қолданады, сондықтан серверлер одан құлайды."
+  },
+  "editor": {
+    "bulk": {
+      "aGroupCantGoInside": "Топ өз ішіне кіре алмайды.",
+      "aKeyIsToCharacters": "Кілт — бос орынсыз және тырнақшасыз 1–63 таңба.",
+      "aValueIsAtMost": "Мән — тырнақшасыз және жол ауыстырусыз ең көбі 1023 таңба.",
+      "everyEntityNeedsAClassname": "Әр энтитиге classname керек.",
+      "groupNameCharactersWithout": "Топ атауы — тырнақшасыз 1–64 таңба.",
+      "namesCantEmptySpaces": "Атаулар бос болмауы және бос орынсыз болуы керек.",
+      "namesValuesCantQuotes": "Атаулар мен мәндерде тырнақша не жол ауыстыру болмауы керек.",
+      "nothingToPaste": "Қоятын ештеңе жоқ.",
+      "pasteDoesntChangeEntity": "Қою энтитидің не екенін (оның classname-ін) өзгертпейді.",
+      "pickSomeEntitiesFirst": "Алдымен бірнеше энтити белгіле.",
+      "pickSomethingToDuplicateFirst": "Алдымен көшірмесін жасайтын нәрсені белгіле.",
+      "pickThreeOrMoreThings": "Тарату үшін үш не одан көп нәрсені белгіле.",
+      "pickTwoOrMoreThings": "Түзету үшін екі не одан көп нәрсені белгіле.",
+      "somethingPickedHasNo": "Белгіленгендердің бірінің картада орны жоқ.",
+      "textureNameLettersDigits": "Текстура атауы — бос орынсыз 1–15 әріп, сан не таңба.",
+      "thatEditWasntUnderstood": "Бұл өңдеу түсінілмеді.",
+      "thatGroupNoLongerExists": "Бұл топ енді жоқ.",
+      "thatNameIsTooLong": "Бұл атау тым ұзын (ең көбі 63 таңба).",
+      "thatValueIsTooLong": "Бұл мән тым ұзын (ең көбі 1023 таңба).",
+      "thatsTooFarToMove": "Көшірмені жылжытуға тым алыс.",
+      "thatsTooManyKeys": "Бір мезетте кілттер тым көп.",
+      "typeWhatToFindFirst": "Алдымен не табу керегін жаз."
+    },
+    "checks": {
+      "fixes": {
+        "spotOutsideMap": "Бұл нүкте картадан тыс.",
+        "thatProblemCantBeFixed": "Бұл мәселені мұнда түзету мүмкін емес."
+      },
+      "surfaces": {
+        "hiddenSavesOne_one": "Ешкім көрмейтін {{count}} жақ NULL емес. Оны NULL етсең, шамамен {{kb}} КБ жарықтандыру және компилятор қалдыратын 1 жақ үнемделеді.",
+        "hiddenSavesOne_other": "Ешкім көрмейтін {{count}} жақ NULL емес. Оларды NULL етсең, шамамен {{kb}} КБ жарықтандыру және компилятор қалдыратын 1 жақ үнемделеді.",
+        "hiddenSaves_one": "Ешкім көрмейтін {{count}} жақ NULL емес. Оны NULL етсең, шамамен {{kb}} КБ жарықтандыру және компилятор қалдыратын {{kept}} жақ үнемделеді.",
+        "hiddenSaves_other": "Ешкім көрмейтін {{count}} жақ NULL емес. Оларды NULL етсең, шамамен {{kb}} КБ жарықтандыру және компилятор қалдыратын {{kept}} жақ үнемделеді.",
+        "hiddenTidy_one": "Ешкім көрмейтін {{count}} жақ NULL емес. Компилятор оны өзі алып тастайды, сондықтан NULL тек картаны реттейді.",
+        "hiddenTidy_other": "Ешкім көрмейтін {{count}} жақ NULL емес. Компилятор оларды өзі алып тастайды, сондықтан NULL тек картаны реттейді.",
+        "hiddenVoidSavesOne_one": "Ешкім көрмейтін {{count}} жақ (картадан тыс бостыққа қараған: {{void}}) NULL емес. Оны NULL етсең, шамамен {{kb}} КБ жарықтандыру және компилятор қалдыратын 1 жақ үнемделеді.",
+        "hiddenVoidSavesOne_other": "Ешкім көрмейтін {{count}} жақ (картадан тыс бостыққа қараған: {{void}}) NULL емес. Оларды NULL етсең, шамамен {{kb}} КБ жарықтандыру және компилятор қалдыратын 1 жақ үнемделеді.",
+        "hiddenVoidSaves_one": "Ешкім көрмейтін {{count}} жақ (картадан тыс бостыққа қараған: {{void}}) NULL емес. Оны NULL етсең, шамамен {{kb}} КБ жарықтандыру және компилятор қалдыратын {{kept}} жақ үнемделеді.",
+        "hiddenVoidSaves_other": "Ешкім көрмейтін {{count}} жақ (картадан тыс бостыққа қараған: {{void}}) NULL емес. Оларды NULL етсең, шамамен {{kb}} КБ жарықтандыру және компилятор қалдыратын {{kept}} жақ үнемделеді.",
+        "hiddenVoidTidy_one": "Ешкім көрмейтін {{count}} жақ (картадан тыс бостыққа қараған: {{void}}) NULL емес. Компилятор оны өзі алып тастайды, сондықтан NULL тек картаны реттейді.",
+        "hiddenVoidTidy_other": "Ешкім көрмейтін {{count}} жақ (картадан тыс бостыққа қараған: {{void}}) NULL емес. Компилятор оларды өзі алып тастайды, сондықтан NULL тек картаны реттейді."
+      },
+      "textureIsntMapsWads_one": "«{{name}}» текстурасы картаның бірде-бір WAD файлында жоқ ({{count}} браш).",
+      "textureIsntMapsWads_other": "«{{name}}» текстурасы картаның бірде-бір WAD файлында жоқ ({{count}} браш).",
+      "things": {
+        "onlySpawnsAboutMoreUsual_one": "{{team}} спавндары тек {{count}} ({{classname}}); әдетте шамамен 10 не одан көп болады.",
+        "onlySpawnsAboutMoreUsual_other": "{{team}} спавндары тек {{count}} ({{classname}}); әдетте шамамен 10 не одан көп болады.",
+        "spawnsOutsideEveryBuyZone_one": "{{team}} командасының {{count}} спавны оның барлық сатып алу аймақтарынан тыс.",
+        "spawnsOutsideEveryBuyZone_other": "{{team}} командасының {{count}} спавны оның барлық сатып алу аймақтарынан тыс."
+      },
+      "views": {
+        "theCompiledMapsLeavesCant": "Компиляцияланған картаның листтері (leafs) оқылмайды."
+      }
+    },
+    "doc": {
+      "thisDoesntLookLikeA": "Бұл Loner-Strike карта жобасына ұқсамайды.",
+      "thisProjectFileIsDamaged": "Бұл жоба файлы бүлінген: {{reason}}",
+      "thisProjectFileIsntValid": "Бұл жоба файлы жарамды JSON емес: {{reason}}"
+    },
+    "extrude": {
+      "dragOutwardsFromTheFace": "Жаңа браш шығару үшін жақтан сыртқа қарай сүйре.",
+      "faceBroken": "Бұл жақ бұзылған.",
+      "faceDoesntExist": "Бұл жақ жоқ.",
+      "faceDoesntTouchBrush": "Бұл жақ брашқа тимейді.",
+      "thatDistanceIsntANumber": "Бұл қашықтық сан емес.",
+      "thatFaceIsTooSmall": "Бұл жақ шығаруға тым кішкентай."
+    },
+    "fgd": {
+      "aBracketIsNeverClosed": "Жақша жабылмаған.",
+      "entityDefinitionFileToo": "Бұл энтити анықтамалары файлы тым үлкен.",
+      "lineAQuoteIsNever": "{{start}}-жол: тырнақша жабылмаған.",
+      "lineExpected": "{{line}}-жол: «{{expected}}» күтілген.",
+      "lineExpectedAClassName": "{{line}}-жол: класс атауы күтілген.",
+      "lineExpectedAClassType": "{{line}}-жол: @ кейін класс түрі күтілген.",
+      "lineExpectedAKeyName": "{{line}}-жол: кілт атауы күтілген.",
+      "lineExpectedAValue": "{{line}}-жол: мән күтілген.",
+      "lineExpectedAnClass": "{{line}}-жол: @ класы күтілген.",
+      "lineExpectedAndAClass": "{{line}}-жол: «=» және класс атауы күтілген.",
+      "lineExpectedTextAfter": "{{line}}-жол: «+» кейін мәтін күтілген.",
+      "lineExpectedTextQuotes": "{{line}}-жол: тырнақшадағы мәтін күтілген.",
+      "lineExpectedTheKeysType": "{{line}}-жол: кілт түрі күтілген.",
+      "lineFlagMustNumber": "{{line}}-жол: жалау сан болуы керек.",
+      "listChoicesNeverClosed": "Нұсқалар тізімі жабылмаған."
+    },
+    "history": {
+      "fileCalledAlready": "Онда {{file}} деген файл бұрыннан бар.",
+      "keysAndValuesCantContain": "Кілттер мен мәндерде тырнақша болмауы керек.",
+      "makeBetweenAndCopies": "1 және 256 аралығында көшірме жаса.",
+      "pickSomeBrushesFirst": "Алдымен бірнеше браш белгіле.",
+      "pickSomethingToCopyFirst": "Алдымен көшіретін нәрсені белгіле.",
+      "pickTheTextureToUse": "Алдымен оның орнына қолданатын текстураны таңда.",
+      "thatBrushNoLongerExists": "Бұл браш енді жоқ.",
+      "thatPrefabIsEmpty": "Бұл префаб бос.",
+      "thatPrefabIsTooBig": "Бұл префаб қоюға тым үлкен.",
+      "thatsTooMuchToPaste": "Бір мезетте қоюға тым көп.",
+      "theresNothingToPaste": "Қоятын ештеңе жоқ."
+    },
+    "mapfile": {
+      "expectedEntityStart": "{{line}}-жол: энтитиді бастау үшін '{' күтілген, бірақ {{found}} табылды.",
+      "fileEndsMiddleBrush": "Файл браштың ортасында бітеді.",
+      "fileEndsMiddleEntity": "Файл энтитидің ортасында бітеді.",
+      "lineAQuoteIsNever": "{{line}}-жол: тырнақша жабылмаған.",
+      "lineExpectedANumberBut": "{{line}}-жол: сан күтілген, бірақ {{found}} табылды.",
+      "lineExpectedATextureName": "{{line}}-жол: текстура атауы күтілген, бірақ {{found}} табылды.",
+      "lineExpectedButFound": "{{line}}-жол: '{{expected}}' күтілген, бірақ {{found}} табылды.",
+      "lineIsAQuakeDoom": "{{line}}-жол: '{{word}}' — GoldSrc емес, Quake 3 / Doom 3 мүмкіндігі.",
+      "lineIsntANumber": "{{line}}-жол: '{{word}}' сан емес.",
+      "lineKeyHasNoValue": "{{line}}-жол: «{{key}}» кілтінің мәні жоқ ({{found}} табылды).",
+      "lineUnexpectedInABrush": "{{line}}-жол: браштағы күтпеген {{found}}.",
+      "lineUnexpectedInAnEntity": "{{line}}-жол: энтитидегі күтпеген {{found}}.",
+      "textureNameCantWritten": "«{{texture}}» текстура атауын .map файлына жазуға болмайды.",
+      "theFileEndsEarlyExpected": "Файл ерте бітеді ('{{expected}}' күтілген).",
+      "thisMapFileHasNo": "Бұл .map файлында энтити жоқ.",
+      "thisMapFileIsToo": "Бұл .map файлы ашуға тым үлкен."
+    },
+    "ops": {
+      "aFaceCollapsed": "Жақ жабысып қалды.",
+      "cylinderNeedsBetweenSides": "Цилиндрге 3 және 64 аралығында жақ керек.",
+      "faceCantGoFar": "Жақ соншалықты алысқа бара алмайды: браш ішіне қарай аударылып кетеді.",
+      "faceCantGoThatFar": "Жақ соншалықты алысқа бара алмайды.",
+      "hollowingLeftNothing": "Қуыстағаннан кейін ештеңе қалмады.",
+      "pickAtLeastTwoBrushes": "Біріктіру үшін кемінде екі браш белгіле.",
+      "roundingBentTheCylinder": "Дөңгелектеу цилиндрді майыстырды.",
+      "roundingMergedTwoCorners": "Дөңгелектеу екі төбені біріктіріп жіберді.",
+      "snappingToTheGridBreaks": "{{grid}} торына тарту бұл брашты бұзады: {{reason}}",
+      "snappingToTheGridFlattens": "{{grid}} торына тарту бұл брашты жалпайтады: {{reason}}",
+      "thatWouldFlattenTheBrush": "Бұл брашты жалпайтып жібереді.",
+      "theBrushHasABroken": "Браштың бір жағы бұзылған.",
+      "theCylinderIsTooSmall": "Цилиндр тым кішкентай.",
+      "theWallsAreTooThick": "Бұл брашқа қабырғалар тым қалың.",
+      "wallThicknessMustBeMore": "Қабырға қалыңдығы 0-ден көп болуы керек."
+    },
+    "prefab": {
+      "prefabTooBig": "Бұл префаб тым үлкен.",
+      "prefabsDetailsCouldntRead": "Бұл префабтың мәліметтері оқылмады: {{reason}}",
+      "prefabsMapCouldntRead": "Бұл префабтың .map файлы оқылмады: {{reason}}",
+      "thatPrefabIsTooBig": "Бұл префаб тым үлкен (8 МБ-тан асады).",
+      "theThumbnailIsTooBig": "Нобай тым үлкен.",
+      "theThumbnailIsntAPng": "Нобай 1 МБ-тан кіші PNG сурет емес."
+    },
+    "rmf": {
+      "brushesCouldntReadClosed_one": "{{count}} браш тұйық пішін ретінде оқылмады және алынбады.",
+      "brushesCouldntReadClosed_other": "{{count}} браш тұйық пішін ретінде оқылмады және алынбады."
+    }
   }
 }
