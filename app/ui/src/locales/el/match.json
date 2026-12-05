@@ -15,7 +15,7 @@
     "title": "Εντολές μέσα στο παιχνίδι",
     "ready": "έτοιμος για έναρξη (το /notready το παίρνει πίσω)",
     "score": "το σκορ μέχρι στιγμής",
-    "pause": "αρχηγοί και admins· η παύση ξεκινά στο επόμενο freeze time",
+    "pause": "αρχηγοί και admins. Η παύση ξεκινά στο επόμενο freeze time",
     "start": "admins: έναρξη χωρίς αναμονή για όλους",
     "restart": "admins: το match ξανά από 0 - 0",
     "warmup": "admins: διακοπή του match"
@@ -48,7 +48,7 @@
   "notRunningServer": "Ο server δεν τρέχει ή το mode Match δεν έχει απαντήσει ακόμα.",
   "now": "Τώρα",
   "off": {
-    "text": "Το mode Match δεν είναι ενεργό. Άλλαξε σε αυτό όταν οι παίκτες σου είναι στον server· όλοι έχουν warmup μέχρι να γράψουν /ready."
+    "text": "Το mode Match δεν είναι ενεργό. Άλλαξε σε αυτό όταν οι παίκτες σου είναι στον server. Όλοι έχουν warmup μέχρι να γράψουν /ready."
   },
   "openMods": "Άνοιγμα Mods",
   "overtime": "Παράταση",

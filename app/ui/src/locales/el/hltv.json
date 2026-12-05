@@ -37,7 +37,7 @@
     "recording": "Εγγραφή",
     "startsWithTheNextMap": "Ξεκινά με το επόμενο map",
     "waitingForTheServerTo": "Αναμονή να τελειώσει ο server τη φόρτωση του map. Το HLTV ξεκινά αμέσως μετά.",
-    "theServerIsRunningBut": "Ο server τρέχει, αλλά το HLTV όχι. Ξεκίνα το παρακάτω· αν σταματήσει ξανά, η κονσόλα HLTV στο κάτω μέρος λέει γιατί.",
+    "theServerIsRunningBut": "Ο server τρέχει, αλλά το HLTV όχι. Ξεκίνα το παρακάτω. Αν σταματήσει ξανά, η κονσόλα HLTV στο κάτω μέρος λέει γιατί.",
     "itStartsWithTheServer": "Ξεκινά μαζί με τον server.",
     "restartHltv": "Επανεκκίνηση HLTV",
     "stopHltv": "Διακοπή HLTV",

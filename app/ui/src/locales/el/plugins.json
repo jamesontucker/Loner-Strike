@@ -141,7 +141,7 @@
   "renaming": "Μετονομασία…",
   "deleteNote": "Διαγραφή",
   "myPlugins": "Τα plugins μου",
-  "ctrlSSavesCtrl": "Το Ctrl/⌘+S αποθηκεύει, το Ctrl/⌘+Enter μεταγλωττίζει. Πέρνα τον κέρσορα πάνω από μια συνάρτηση για να δεις τι κάνει· γράψε για προτάσεις.",
+  "ctrlSSavesCtrl": "Το Ctrl/⌘+S αποθηκεύει, το Ctrl/⌘+Enter μεταγλωττίζει. Πέρνα τον κέρσορα πάνω από μια συνάρτηση για να δεις τι κάνει. Γράψε για προτάσεις.",
   "smaFilePostYourself": "Το αρχείο .sma, για να το δημοσιεύσεις εσύ",
   "emptyPlugin": "Κενό plugin",
   "basicsNamePluginInit": "Μόνο τα βασικά: ένα όνομα και plugin_init.",
@@ -176,7 +176,7 @@
     "game": "Plugins του παιχνιδιού",
     "include": "Include αρχεία"
   },
-  "barInfo": "Η αποθήκευση κρατά την προηγούμενη έκδοση («Ιστορικό»). Η «Μεταγλώττιση» το ελέγχει· το «Δοκίμασέ το στο παιχνίδι μου» το βάζει στο παιχνίδι σου και ξεκινά ξανά το map. Το Ctrl/⌘+S αποθηκεύει, το Ctrl/⌘+Enter μεταγλωττίζει.",
+  "barInfo": "Η αποθήκευση κρατά την προηγούμενη έκδοση («Ιστορικό»). Η «Μεταγλώττιση» το ελέγχει. Το «Δοκίμασέ το στο παιχνίδι μου» το βάζει στο παιχνίδι σου και ξεκινά ξανά το map. Το Ctrl/⌘+S αποθηκεύει, το Ctrl/⌘+Enter μεταγλωττίζει.",
   "noHistory": "Καμία προηγούμενη έκδοση ακόμα: κρατιούνται από την πρώτη φορά που το αρχείο αποθηκεύεται εδώ.",
   "communityShareNote": "Η Κοινότητα δεν δέχεται plugins. Για να μοιραστείς ένα, δημοσίευσε το .sma του στο GameBanana ή στο AlliedModders εσύ ({{show}} στο «Περισσότερα»). Για να μοιραστείς ένα mode εδώ, φτιάξ' το στο <studio>Στούντιο modes</studio>.",
   "wholePlugin": "ολόκληρο plugin",
@@ -189,7 +189,7 @@
     "articles": "Οι σελίδες scripting του wiki του AlliedModders: βελτιστοποίηση, μεταφράσεις, SQL και άλλα.",
     "gameEvents": "Τα μηνύματα και τα events που μπορείς να πιάσεις (DeathMsg, ResetHUD, …) και τι περιέχουν.",
     "amxxDocs": "Εγκατάσταση, ρύθμιση, plugins.ini, ο compiler και οι επιλογές του.",
-    "forums": "Ρώτα στο AMX Mod X ▸ Scripting Help· το Code Snippets/Tutorials έχει έτοιμα παραδείγματα.",
+    "forums": "Ρώτα στο AMX Mod X ▸ Scripting Help. Το Code Snippets/Tutorials έχει έτοιμα παραδείγματα.",
     "pawnManual": "Το εγχειρίδιο της ίδιας της Pawn. Το AMX Mod X χρησιμοποιεί παλαιότερη Pawn (3.x) με το ^ ως χαρακτήρα escape.",
     "regamedll": "Η βιβλιοθήκη παιχνιδιού που τρέχει το Loner-Strike: τα cvars και οι εντολές της. Χρησιμοποίησε RegisterHamPlayer, όχι RegisterHam(…, \"player\"), ώστε να πιάνονται και τα bots.",
     "reapi": "Hooks και members του ReGameDLL από plugins (δεν εγκαθίσταται ακόμα από το Loner-Strike)."

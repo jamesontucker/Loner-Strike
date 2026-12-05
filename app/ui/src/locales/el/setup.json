@@ -29,12 +29,12 @@
   "games": {
     "title": "Ποιο παιχνίδι;",
     "steam": "Εγκατάσταση Steam",
-    "steamInfo": "Το Loner-Strike βρήκε περισσότερα από ένα Steam σε αυτόν τον υπολογιστή· σε Mac μετράει κάθε bottle του CrossOver με Steam. Διάλεξε αυτό όπου βρίσκεται το Counter-Strike σου.",
+    "steamInfo": "Το Loner-Strike βρήκε περισσότερα από ένα Steam σε αυτόν τον υπολογιστή. Σε Mac μετράει κάθε bottle του CrossOver με Steam. Διάλεξε αυτό όπου βρίσκεται το Counter-Strike σου.",
     "bottle": "Bottle του CrossOver «{{bottle}}»: {{path}}",
     "plainSteam": "Steam: {{path}}",
     "notInstalled": "Δεν είναι εγκατεστημένο σε αυτό το Steam",
-    "alreadySetUp": "Έχει ήδη στηθεί· αν το διαλέξεις, ενημερώνεται",
-    "foreign": "Έχει άλλα mods εγκατεστημένα· το Loner-Strike δουλεύει μαζί τους",
+    "alreadySetUp": "Έχει ήδη στηθεί. Αν το διαλέξεις, ενημερώνεται",
+    "foreign": "Έχει άλλα mods εγκατεστημένα. Το Loner-Strike δουλεύει μαζί τους",
     "ready": "Έτοιμο για στήσιμο",
     "same": "Και τα δύο χρησιμοποιούν τα ίδια bots. Το Condition Zero προσθέτει περισσότερες φωνές bots και τις δικές του εκδόσεις των maps.",
     "mac": "Σε Mac, το Counter-Strike τρέχει μέσω CrossOver (Steam για Windows σε bottle του CrossOver), και εκεί βρήκε το Loner-Strike τα παιχνίδια σου. Με Parallels, χρησιμοποίησε την έκδοση Windows του Loner-Strike μέσα στα Windows."
