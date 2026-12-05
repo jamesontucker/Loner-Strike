@@ -120,13 +120,13 @@
       "fun": "Suka-suka"
     },
     "lines": {
-      "moving": "go b, rush a, split a, everyone mid, go b slow, fake b, fall back, watch flank, follow me, trade me, come here, wait here, nvm",
-      "buying": "eco, force, full buy, someone buy me an awp, drop me an ak, give me the bomb",
-      "grenades": "flash for me, flash long, smoke mid, nade them",
-      "callouts": "two long, awp mid, they're all b, bomb b, one short he's low",
-      "bomb": "plant b, plant here, go defuse, where's the bomb",
-      "questions": "money?, what gun?, hp?, how many kills?, got armor?, how many left?, where are they?, where are you?, who has awp?, are they eco?",
-      "fun": "jump, crouch spam, spray that wall"
+      "moving": "pergi b, serbu a, pecah a, semua pergi mid, pergi b perlahan, acah b, undur, jaga flank, ikut aku, trade aku, mari sini, tunggu sini, tak jadi",
+      "buying": "eco, force, full buy, sape nak belanja aku awp, drop ak aku, bagi bom",
+      "grenades": "flash untuk aku, flash kat long, smoke mid, campak bom tangan kat diorang",
+      "callouts": "dua kat long, awp kat mid, diorang semua kat b, bom kat b, satu short dia low",
+      "bomb": "plant b, plant kat sini, pergi defuse, bom kat mana",
+      "questions": "duit berapa?, ko guna senjata apa?, hp ko berapa?, kill berapa?, ada armor tak?, tinggal berapa?, diorang kat mana?, ko kat mana?, sape pegang awp?, diorang eco ke?",
+      "fun": "lompat, cangkung-cangkung, spray dinding tu"
     }
   },
   "docs": {
