@@ -43,8 +43,8 @@
   },
   "mine": {
     "head": "Το παιχνίδι μου",
-    "title": "Αυτές οι σελίδες αφορούν το δικό σου παιχνίδι, όχι: {{server}}",
-    "titleGame": "Αυτές οι σελίδες αφορούν το δικό σου παιχνίδι ({{game}}), όχι: {{server}}",
+    "title": "Αυτές οι σελίδες αφορούν το δικό σου παιχνίδι, όχι {{server}}",
+    "titleGame": "Αυτές οι σελίδες αφορούν το δικό σου παιχνίδι ({{game}}), όχι {{server}}",
     "theServer": "τον server"
   },
   "switchGame": {
@@ -90,18 +90,18 @@
     "title": "Ολοκλήρωσε το στήσιμο στον υπολογιστή σου",
     "text": "Το Loner-Strike δεν έχει στηθεί ακόμα. Άνοιξέ το στον υπολογιστή όπου είναι το παιχνίδι, στήσ' το εκεί και αυτή η σελίδα θα γεμίσει.",
     "checkAgain": "Έλεγχος ξανά",
-    "useAnyway": "Χρήση έτσι κι αλλιώς"
+    "useAnyway": "Χρήση παρ' όλα αυτά"
   },
   "foot": {
     "website": "Ιστότοπος",
-    "docs": "Οδηγοί",
+    "docs": "Τεκμηρίωση",
     "madeBy": "Δημιουργία: <link>nanoshrine</link>"
   },
   "more": {
     "tab": "Περισσότερα",
     "toLookAt": "Για έλεγχο: {{n}}",
     "sheet": "Περισσότερες ενότητες",
-    "mine": "Αυτά ανοίγουν το δικό σου παιχνίδι, όχι: {{server}}."
+    "mine": "Αυτά ανοίγουν το δικό σου παιχνίδι, όχι {{server}}."
   },
   "serverState": {
     "unreachable": "δεν απαντά",
@@ -114,8 +114,8 @@
   "servers": {
     "all": "Όλοι οι servers",
     "allCount": "Όλοι οι servers ({{n}})",
-    "shared": "Κοινόχρηστοι",
-    "sharedWithYou": "κοινόχρηστος μαζί σου",
+    "shared": "Μοιρασμένοι",
+    "sharedWithYou": "μοιρασμένος μαζί σου",
     "admin": "Admin",
     "moderator": "Συντονιστής",
     "new": "Νέος server"
@@ -132,7 +132,7 @@
   },
   "strip": {
     "cantReach": "Δεν απαντά",
-    "notHosting": "Χωρίς host",
+    "notHosting": "Δεν κάνεις host",
     "notRunning": "Δεν τρέχει",
     "players_one": "{{n}}/{{max}} παίκτης",
     "players_other": "{{n}}/{{max}} παίκτες",
@@ -142,7 +142,7 @@
     "next": "επόμενο: {{map}}",
     "paused": "Σε παύση",
     "recording": "Εγγραφή",
-    "scoreRounds": "Γύροι που κερδήθηκαν: T {{t}}, CT {{ct}}",
+    "scoreRounds": "Νίκες γύρων: T {{t}}, CT {{ct}}",
     "scoreKills": "Kills: T {{t}}, CT {{ct}}",
     "scoreKillsByTeam": "Kills ανά ομάδα: T {{t}}, CT {{ct}}",
     "rounds": "γύροι",
@@ -161,8 +161,8 @@
   },
   "where": {
     "server": "Server: <b>{{name}}</b>",
-    "sharedAdmin": "κοινόχρηστος μαζί σου ως admin",
-    "sharedModerator": "κοινόχρηστος μαζί σου ως συντονιστή",
+    "sharedAdmin": "μοιρασμένος μαζί σου ως admin",
+    "sharedModerator": "μοιρασμένος μαζί σου ως συντονιστή",
     "back": "Πίσω στο παιχνίδι μου",
     "yourGame": "Το παιχνίδι σου"
   },

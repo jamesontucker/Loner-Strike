@@ -47,6 +47,9 @@ katharevousa-style officialese, never Greeklish.
   never make an article or adjective agree with them. Put a noun in front: "το map {{map}}",
   "ο server {{name}}", "το παιχνίδι {{game}}", "το mode {{mode}}", "ο παίκτης {{name}}"
   (only when it really is a player), or a colon form: "Αφαιρέθηκε: {{name}}".
+- **Inserted names, settled by review**: "Ban/Kick στον παίκτη %s", "από τον server «{{server}}»",
+  "Θα μπεις στον server <b>{{server}}</b>", "του ίδιου του mode {{modeName}}" (never "τα δικά του
+  {{modeName}}"); "όχι {{server}}" without a colon. Killer/victim lines: "%s σήκωσε: %s".
 - **Lost track of X**: "Χάθηκε η επαφή με το X" / "Το X δεν παρακολουθείται πλέον".
 - **Numbers**: decimal comma (0,5 s, 1,5x, 4,2 MB), thousands with a dot in prose (16.000);
   money as the game prints it ($16000, $800). Units: KB, MB, GB, ms, s (δευτ. in prose: "5
@@ -441,7 +444,7 @@ adjectives agreeing with "το bot" (Χαλαρό, Φλύαρο, Ψυχρό, Ζ�
 - Tool names: Επιλογή, Μετακίνηση, Περιστροφή, Κλίμακα, Κορυφή, Κουτί, Κοπή, Entity, Υφή, Μέτρηση, Hint
 - tie to entity / move to world = Δέσιμο σε entity / Μεταφορά στον κόσμο; Ungroup = Κατάργηση ομάδας
 - texture lock / scale lock = κλείδωμα υφής / κλείδωμα κλίμακας; across / down = οριζόντια / κάθετα; Justify = Στοίχιση
-- shear = στρέβλωση; extrude = εξώθηση; nudge = μικρή μετακίνηση
+- shear = shear (not στρέβλωση); extrude = εξώθηση; nudge = μικρή μετακίνηση
 - pan / orbit / zoom = μετατόπιση / τροχιά / ζουμ; right-drag = δεξί σύρσιμο; scroll = ροδέλα
 - remix = remix (το remix)
 - Collision (render mode) = Σύγκρουση; Wireframe = Συρμάτινο
@@ -490,3 +493,21 @@ adjectives agreeing with "το bot" (Χαλαρό, Φλύαρο, Ψυχρό, Ζ�
 - Map doctor: safe fix = ασφαλής διόρθωση; Fix all safe = Διόρθωση όλων των ασφαλών; download list (.res) = λίστα λήψεων (.res); Teach bots this map = Εκμάθηση του map στα bots; overview kept (overview (ραντάρ))
 - admins: abilities = ικανότητες; VIP perks = προνόμια VIP; admin powers = δικαιώματα admin; spawn gear = εξοπλισμός spawn; donate link = σύνδεσμος δωρεών; for good = μόνιμα / μόνιμο ban; Unban kept
 - moderation: report = αναφορά; handled = διευθετήθηκε; swear filter = φίλτρο βωμολοχιών; Star it out = Με αστεράκια; Don't send it = Να μη σταλεί; Acc. = Ακρ.; claim / unclaim = διεκδίκηση / αποδέσμευση; Loner-Strike roles = Ρόλοι Loner-Strike; applications = αιτήσεις; official server = επίσημος server
+- settled by the validation round (2026-12): Duplicate = Διπλότυπο (one word everywhere, also
+  "Διπλότυπο στη θέση του"; never Διπλασιασμός = doubling); Docs = Τεκμηρίωση, Guides = Οδηγοί;
+  Latency (column) = Ping; shared with you = μοιρασμένος μαζί σου (not κοινόχρηστος μαζί σου);
+  anyway = παρ' όλα αυτά; Website (server tab) = «Ιστότοπος, λήψεις και Discord»; install
+  record = καταγραφή εγκατάστασης; My plugins after a preposition = στον φάκελο «Τα plugins μου»;
+  rifle = rifle in settings and descriptions, τουφέκια for pictures; sniper rifles = τα sniper;
+  zombie in prose = ζόμπι (type ids such as "zombie 10" stay); Expert stays Expert; Zoom = Ζουμ;
+  Kill all = Σκότωσέ τα όλα; Heal me / Respawn me = Γέμισε τη ζωή μου / Κάνε μου respawn;
+  editable source = επεξεργάσιμη πηγή; screenshot = στιγμιότυπο everywhere
+- Studio nodes, settled per pin (short labels are not shared across nodes): sound Volume =
+  Ένταση (Volume only for trigger volumes), rotation Pitch = Pitch (sound pitch = Τόνος); dot
+  product = Εσωτερικό γινόμενο; array item = Στοιχείο; Do = Ενέργεια (Πράξη only for math
+  operators); keyboard key = Πλήκτρο; Killer / Caller kept; count of living = Ζωντανοί / Ζωντανά;
+  Done (yes/no) = Έγινε; push Strength = Δύναμη; beam = δέσμη (ακτίνα = radius); loot container
+  = κιβώτιο loot; medkit = Φαρμακείο; picked up = μάζεμα (σήκωμα = revive); Hit (yes/no) =
+  Χτύπησε κάτι, Hit (entity) = Τι χτύπησε; Lit by = Φωτιά από; Attack (fire) = Επίθεση (βολή)
+- editor: Tops / Bottoms (line up) = Πάνω άκρες / Κάτω άκρες (κορυφή is the vertex); In / From
+  (content details) = Φάκελος / Προέλευση

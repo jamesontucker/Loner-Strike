@@ -1,6 +1,6 @@
 {
   "post": {
-    "couldntReachTheApp": "Δεν ήταν δυνατή η επικοινωνία με την εφαρμογή."
+    "couldntReachTheApp": "Δεν ήταν δυνατή η σύνδεση με την εφαρμογή."
   },
   "useCopy": {
     "lostTrackOfTheCopy": "Χάθηκε η επαφή με την αντιγραφή. Δες στα maps του server τι έφτασε.",
@@ -46,7 +46,7 @@
     "noMapsMatch": "Κανένα map δεν ταιριάζει.",
     "conditionZeroMapsUsuallyWork": "Τα maps του Condition Zero συνήθως δουλεύουν στο CS 1.6, αλλά έλεγξε ότι φορτώνουν.",
     "copy": "Αντιγραφή",
-    "copying": "Αντιγραφή…",
+    "copying": "Γίνεται αντιγραφή…",
     "close": "Κλείσιμο",
     "pickedSize_one": "{{count}} map, {{size}}",
     "pickedSize_other": "{{count}} maps, {{size}}",

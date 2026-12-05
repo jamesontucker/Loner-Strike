@@ -37,9 +37,9 @@
     "updatesAfterTheOneGoing": "Ο server {{name}} ενημερώνεται μετά από αυτόν που ενημερώνεται τώρα",
     "updating": "Ενημέρωση: {{name}}",
     "updatingBusy": "Ενημέρωση: {{name}}…",
-    "playingUnknown": "Το Loner-Strike δεν μπορεί να δει ποιος παίζει στον server {{name}}. Ενημέρωση τώρα έτσι κι αλλιώς; Σταματά και ξαναξεκινά, οπότε οι παίκτες αποσυνδέονται για μερικά λεπτά. Αλλιώς ενημερώνεται μόνος του μόλις φύγουν.",
-    "playing_one": "{{count}} άτομο παίζει στον server {{name}}. Ενημέρωση τώρα έτσι κι αλλιώς; Σταματά και ξαναξεκινά, οπότε αποσυνδέεται για μερικά λεπτά. Αλλιώς ενημερώνεται μόνος του μόλις φύγει.",
-    "playing_other": "{{count}} άτομα παίζουν στον server {{name}}. Ενημέρωση τώρα έτσι κι αλλιώς; Σταματά και ξαναξεκινά, οπότε αποσυνδέονται για μερικά λεπτά. Αλλιώς ενημερώνεται μόνος του μόλις φύγουν."
+    "playingUnknown": "Το Loner-Strike δεν μπορεί να δει ποιος παίζει στον server {{name}}. Ενημέρωση τώρα παρ' όλα αυτά; Σταματά και ξαναξεκινά, οπότε οι παίκτες αποσυνδέονται για μερικά λεπτά. Αλλιώς ενημερώνεται μόνος του μόλις φύγουν.",
+    "playing_one": "{{count}} άτομο παίζει στον server {{name}}. Ενημέρωση τώρα παρ' όλα αυτά; Σταματά και ξαναξεκινά, οπότε αποσυνδέεται για μερικά λεπτά. Αλλιώς ενημερώνεται μόνος του μόλις φύγει.",
+    "playing_other": "{{count}} άτομα παίζουν στον server {{name}}. Ενημέρωση τώρα παρ' όλα αυτά; Σταματά και ξαναξεκινά, οπότε αποσυνδέονται για μερικά λεπτά. Αλλιώς ενημερώνεται μόνος του μόλις φύγουν."
   },
   "unreachable": {
     "tryAgain": "Δοκίμασε ξανά",
@@ -70,7 +70,7 @@
     "serverRemoved": "Αφαιρέθηκε: {{name}}",
     "serverDeleted": "Διαγράφηκε: {{name}}",
     "updateAllNow": "Ενημέρωση όλων τώρα",
-    "updating": "Ενημέρωση…",
+    "updating": "Γίνεται ενημέρωση…",
     "on": "στο {{serverHost}}",
     "at": "διεύθυνση {{serverAddress}}",
     "port": "θύρα {{port}}",
@@ -85,15 +85,15 @@
     "wiping": "Σβήσιμο…",
     "remove": "Αφαίρεση",
     "delete": "Διαγραφή",
-    "removing": "Αφαίρεση…",
-    "deleting": "Διαγραφή…",
+    "removing": "Γίνεται αφαίρεση…",
+    "deleting": "Γίνεται διαγραφή…",
     "join": "Μπες",
     "joinOnTheComputer": "Σύνδεση από τον υπολογιστή",
     "stop": "Διακοπή",
-    "stopping": "Διακοπή…",
+    "stopping": "Γίνεται διακοπή…",
     "start": "Έναρξη",
     "starting": "Εκκίνηση…",
-    "sharedWithYou": "Κοινόχρηστοι μαζί σου",
+    "sharedWithYou": "Μοιρασμένοι μαζί σου",
     "theseRunOnTheirOwners": "Αυτοί τρέχουν στους υπολογιστές ή στα μηχανήματα των ιδιοκτητών τους. Κάνεις ό,τι επιτρέπει ο ρόλος σου εκεί. Ο ιδιοκτήτης βλέπει τι αλλάζεις.",
     "addOneYouAlreadyRun": "Προσθήκη ενός που ήδη τρέχεις",
     "backUpServers": "Backup servers",
@@ -101,7 +101,7 @@
     "settingUpALinuxServer": "Στήσιμο Linux server",
     "stepByStepFromRenting": "Βήμα βήμα, από την ενοικίαση μηχανήματος μέχρι το πρώτο παιχνίδι",
     "settingUpALinuxServer2": "στήσιμο Linux server",
-    "joiningBusy": "Σύνδεση…"
+    "joiningBusy": "Γίνεται σύνδεση…"
   },
   "lockedFor": {
     "adminsOnly": "Μόνο για admins",
@@ -116,7 +116,7 @@
     "isOffYourList": "Βγήκε από τη λίστα σου: {{name}}",
     "admin": "Admin",
     "moderator": "Συντονιστής",
-    "sharedWithYou": "· κοινόχρηστος μαζί σου",
+    "sharedWithYou": "· μοιρασμένος μαζί σου",
     "cantReachIt": "Δεν απαντά",
     "open": "Άνοιγμα",
     "join": "Μπες",
@@ -145,7 +145,7 @@
     "dedicatedServer": "Dedicated server",
     "join": "Μπες",
     "restart": "Επανεκκίνηση",
-    "restarting": "Επανεκκίνηση…",
+    "restarting": "Γίνεται επανεκκίνηση…",
     "stop": "Διακοπή",
     "startTheServer": "Έναρξη του server",
     "tryAgain": "Δοκίμασε ξανά",
@@ -175,7 +175,7 @@
     "rules": "Κανόνες",
     "funEffects": "Διασκέδαση και εφέ",
     "modsCopiedTo": "Τα mods αντιγράφηκαν στον server {{name}}",
-    "startingIn": "Εκκίνηση του server {{name}} με {{mode}}…",
+    "startingIn": "Εκκίνηση του server {{name}} στο mode {{mode}}…",
     "itsOwnersLonerStrike": "το Loner-Strike του ιδιοκτήτη του",
     "playingAskStop_one": "{{count}} άτομο παίζει στον server {{name}}. Διακοπή; Θα αποσυνδεθεί.",
     "playingAskStop_other": "{{count}} άτομα παίζουν στον server {{name}}. Διακοπή; Θα αποσυνδεθούν.",
@@ -191,11 +191,11 @@
     "addingLonerStrikeTo": "Προσθήκη του Loner-Strike στον server {{name}}…",
     "addLonerStrikeToThis": "Προσθήκη του Loner-Strike σε αυτόν τον server; Εγκαθιστά Metamod-P, AMX Mod X, ReGameDLL και το Μενού modes. Κάθε αρχείο που αντικαθιστά κρατιέται σε backup και η αφαίρεσή του από τα «Mods» τα επαναφέρει.",
     "addLonerStrike": "Προσθήκη Loner-Strike",
-    "addingLonerStrike": "Προσθήκη Loner-Strike…",
+    "addingLonerStrike": "Γίνεται προσθήκη του Loner-Strike…",
     "lonerStrikeIsOnThe": "Το Loner-Strike είναι στον server",
     "addingLonerStrikeStoppedThe": "Η προσθήκη του Loner-Strike σταμάτησε. Η μπάρα δείχνει γιατί.",
     "thisServerDoesntHaveLoner": "Αυτός ο server δεν έχει ακόμα Loner-Strike, οπότε εδώ μπορείς μόνο να τον ξεκινήσεις, να τον σταματήσεις και να διαχειριστείς admins. Πρόσθεσε το Loner-Strike για modes, bots και τα υπόλοιπα.",
-    "adding": "Προσθήκη…",
+    "adding": "Γίνεται προσθήκη…",
     "stopTheServerFirst": "Σταμάτησε πρώτα τον server."
   },
   "serverDetails": {
@@ -265,7 +265,7 @@
   },
   "healthTab": {
     "health": "Υγεία",
-    "keepingTheServerUpTo": "Ο server ενημερωμένος, ασφαλής και με backup, και επιδιόρθωση όταν κάτι πάει στραβά.",
+    "keepingTheServerUpTo": "Εδώ κρατάς τον server ενημερωμένο, ασφαλή και με backup, και τον επιδιορθώνεις όταν κάτι πάει στραβά.",
     "backingUpToAFile": "Το backup σε αρχείο, η επαναφορά backup, οι επιδιορθώσεις και η διαγραφή του server γίνονται στον υπολογιστή που τρέχει το Loner-Strike."
   },
   "updates": {
@@ -292,10 +292,10 @@
     "toSeeItOrType": "Για να τον δεις ή να γράψεις δικό σου, χρησιμοποίησε τον υπολογιστή που τρέχει το Loner-Strike.",
     "show": "Εμφάνιση",
     "hide": "Απόκρυψη",
-    "showing": "Εμφάνιση…",
+    "showing": "Γίνεται εμφάνιση…",
     "orTypeYourOwn8": "Ή γράψε δικό σου (8 έως 32 χαρακτήρες)",
     "set": "Ορισμός",
-    "setting": "Ορισμός…"
+    "setting": "Γίνεται ορισμός…"
   },
   "copyMods": {
     "alreadyHasEverythingHas": "Ο server {{server}} έχει ήδη ό,τι έχει ο server {{source}}.",
@@ -339,7 +339,7 @@
     "good": "Εντάξει",
     "needsALook": "Θέλει έλεγχο",
     "cleaningUp": "Καθαρισμός…",
-    "fixing": "Διόρθωση…",
+    "fixing": "Γίνεται διόρθωση…",
     "needLook_one": "{{count}} πράγμα θέλει έλεγχο.",
     "needLook_other": "{{count}} πράγματα θέλουν έλεγχο."
   },
@@ -359,7 +359,7 @@
     "delete": "Διαγραφή",
     "stopToRebuild": "Σταμάτησε πρώτα τον server για να τον ξαναστήσεις.",
     "stopToReinstall": "Σταμάτησε πρώτα τον server για να κάνεις επανεγκατάσταση.",
-    "reinstallsExtra_one": "Επανεγκαθιστά Metamod-P, AMX Mod X, ReGameDLL και το {{count}} έξτρα mode και τα πρόσθετα που έχει. Διορθώνει server που δεν ξεκινά ή έχασε τα mods του. Ρυθμίσεις, admins και maps μένουν.",
+    "reinstallsExtra_one": "Επανεγκαθιστά Metamod-P, AMX Mod X, ReGameDLL και το έξτρα mode και τα πρόσθετα που έχει. Διορθώνει server που δεν ξεκινά ή έχασε τα mods του. Ρυθμίσεις, admins και maps μένουν.",
     "reinstallsExtra_other": "Επανεγκαθιστά Metamod-P, AMX Mod X, ReGameDLL και τα {{count}} έξτρα modes και πρόσθετα που έχει. Διορθώνει server που δεν ξεκινά ή έχασε τα mods του. Ρυθμίσεις, admins και maps μένουν.",
     "reinstallsBuiltIn": "Επανεγκαθιστά Metamod-P, AMX Mod X, ReGameDLL και τα ενσωματωμένα modes. Διορθώνει server που δεν ξεκινά ή έχασε τα mods του. Ρυθμίσεις, admins και maps μένουν."
   },
@@ -382,11 +382,11 @@
     "startTheServerFirst": "Ξεκίνα πρώτα τον server"
   },
   "consoleLine": {
-    "dead": "νεκρό",
+    "dead": "εκτός",
     "ct": "CT",
     "t": "T",
     "spec": "Spec",
-    "killed": "σκότωσε τον/την"
+    "killed": "σκότωσε:"
   },
   "newServer": {
     "closeWithoutMakingTheServer": "Κλείσιμο χωρίς δημιουργία του server; Ό,τι έγραψες εδώ χάνεται.",
@@ -425,9 +425,9 @@
     "pickYourKeyFile": "Διάλεξε το αρχείο κλειδιού σου",
     "browse": "Αναζήτηση",
     "machinesIdentity": "Ταυτότητα μηχανήματος",
-    "everySshServerHasA": "Κάθε SSH server έχει ένα αποτύπωμα (fingerprint). Αν το ελέγξεις μία φορά, είσαι σίγουρα συνδεδεμένος στο μηχάνημά σου και όχι σε κάτι που προσποιείται ότι είναι αυτό. Μετά η εφαρμογή αρνείται τη σύνδεση αν αλλάξει ποτέ.",
+    "everySshServerHasA": "Κάθε SSH server έχει ένα αποτύπωμα (fingerprint). Αν το ελέγξεις μία φορά, ξέρεις σίγουρα ότι συνδέεσαι στο μηχάνημά σου και όχι σε κάτι που το παριστάνει. Μετά η εφαρμογή αρνείται τη σύνδεση αν αλλάξει ποτέ.",
     "checkTheMachine": "Έλεγχος μηχανήματος",
-    "connecting": "Σύνδεση…",
+    "connecting": "Γίνεται σύνδεση…",
     "fillInTheAddressUser": "Συμπλήρωσε πρώτα διεύθυνση, χρήστη και κλειδί.",
     "matchesWhatThisComputersSsh": "Ταιριάζει με ό,τι έχει καταγράψει το SSH αυτού του υπολογιστή για το {{host}}.",
     "firstTimeFingerprint": "Πρώτη φορά που αυτός ο υπολογιστής βλέπει το {{host}}. Για να βεβαιωθείς ότι είναι δικό σου, σύγκρινε με ό,τι δείχνει το μηχάνημα για το <code>{{command}}</code> (η web κονσόλα του παρόχου σου μπορεί να το τρέξει): μία από εκείνες τις γραμμές πρέπει να ταιριάζει.",
@@ -455,8 +455,8 @@
     "openTheGuide": "Άνοιγμα οδηγού",
     "myGame": "Το παιχνίδι μου",
     "startFresh": "Από την αρχή",
-    "portUsedBy": "{{port}} από τον «{{server}}»",
-    "portUsedByHltv": "{{port}} από το HLTV στον «{{server}}»"
+    "portUsedBy": "{{port}} από τον server «{{server}}»",
+    "portUsedByHltv": "{{port}} από το HLTV του server «{{server}}»"
   },
   "importServer": {
     "closeWithoutAddingTheServer": "Κλείσιμο χωρίς προσθήκη του server;",
@@ -535,8 +535,8 @@
     "readingTheServersCrashFiles": "Ανάγνωση των αρχείων crash του server…",
     "noCrashesRecorded": "Δεν έχει καταγραφεί κανένα crash.",
     "showTheNewest10": "Εμφάνιση των 10 πιο πρόσφατων",
-    "showAll_one": "Εμφάνιση του {{count}}",
-    "showAll_other": "Εμφάνιση και των {{count}}",
+    "showAll_one": "Εμφάνιση όλων ({{count}})",
+    "showAll_other": "Εμφάνιση όλων ({{count}})",
     "postCrashesToDiscord": "Δημοσίευση crashes στο Discord",
     "pasteAChannelsWebhookUrl": "Επικόλλησε πρώτα παρακάτω το webhook URL ενός καναλιού.",
     "pasteAWebhookForThe": "Επικόλλησε πρώτα ένα webhook για το μήνυμα ζωντανής κατάστασης, στο <TabLink>Ιστότοπος, λήψεις και Discord</TabLink>.",
@@ -579,8 +579,8 @@
     "ready_other": "{{count}} αρχεία ({{mb}} MB) έτοιμα, μόλις αντιγράφηκαν: {{copied}}.",
     "readyRemoved_one": "{{count}} αρχείο ({{mb}} MB) έτοιμο, μόλις αντιγράφηκαν: {{copied}}, έφυγαν από τον server: {{removed}}.",
     "readyRemoved_other": "{{count}} αρχεία ({{mb}} MB) έτοιμα, μόλις αντιγράφηκαν: {{copied}}, έφυγαν από τον server: {{removed}}.",
-    "needsCzero_one": "Θέλει αρχεία του Condition Zero: {{count}} map ({{maps}}). Το mirror δεν έχει ποτέ τα αρχεία της ίδιας της Valve, οπότε οι παίκτες CS 1.6 βλέπουν textures που λείπουν σε αυτό.",
-    "needsCzero_other": "Θέλει αρχεία του Condition Zero: {{count}} maps ({{maps}}). Το mirror δεν έχει ποτέ τα αρχεία της ίδιας της Valve, οπότε οι παίκτες CS 1.6 βλέπουν textures που λείπουν σε αυτά.",
+    "needsCzero_one": "Θέλει αρχεία του Condition Zero: {{count}} map ({{maps}}). Το mirror δεν έχει ποτέ τα αρχεία της ίδιας της Valve, οπότε οι παίκτες CS 1.6 βλέπουν υφές που λείπουν σε αυτό.",
+    "needsCzero_other": "Θέλει αρχεία του Condition Zero: {{count}} maps ({{maps}}). Το mirror δεν έχει ποτέ τα αρχεία της ίδιας της Valve, οπότε οι παίκτες CS 1.6 βλέπουν υφές που λείπουν σε αυτά.",
     "allMatch_one": "Το μοναδικό αρχείο ταιριάζει με τον server και κατεβαίνει όπως περιμένει το παιχνίδι (ελεγμένα: {{checked}}).",
     "allMatch_other": "Και τα {{count}} αρχεία ταιριάζουν με τον server και κατεβαίνουν όπως περιμένει το παιχνίδι (ελεγμένα: {{checked}}).",
     "allMatchExtra_one": "Το μοναδικό αρχείο ταιριάζει με τον server και κατεβαίνει όπως περιμένει το παιχνίδι (ελεγμένα: {{checked}}, έξτρα στο mirror: {{extra}}).",

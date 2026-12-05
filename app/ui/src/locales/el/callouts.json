@@ -27,7 +27,7 @@
   "floors": "Όροφοι",
   "from": "Από",
   "bombSitesSpawns": "Από sites βόμβας και spawns",
-  "nav": "Από το nav {{game}}",
+  "nav": "Από το nav του {{game}}",
   "radioVoiceLine": "έχει φωνή στο radio",
   "highestFloorShown": "Ψηλότερος όροφος που φαίνεται",
   "chatOnly": "Μόνο στο chat",

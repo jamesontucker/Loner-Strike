@@ -44,7 +44,7 @@
     "kD": "K/D",
     "hs": "HS",
     "acc": "Ακρ.",
-    "played": "Παιχνίδι",
+    "played": "Χρόνος",
     "showMoreLeft_one": "Περισσότερα (απομένει {{count}})",
     "showMoreLeft_other": "Περισσότερα (απομένουν {{count}})",
     "updated": "Ενημερώθηκε στις {{time}}. ",
@@ -93,7 +93,7 @@
   "reportsTab": {
     "removingHandledReports": "Αφαίρεση των αναφορών που διευθετήθηκαν…",
     "markingTheReportHandled": "Σήμανση της αναφοράς ως διευθετημένης…",
-    "reopeningTheReport": "Επαναφορά της αναφοράς σε ανοιχτή…",
+    "reopeningTheReport": "Γίνεται άνοιγμα της αναφοράς ξανά…",
     "reports": "Αναφορές",
     "playersReportSomeoneWithReport": "Οι παίκτες κάνουν αναφορά για κάποιον με /report <όνομα> <τι συνέβη>. Κάθε αναφορά εμφανίζεται και ως ειδοποίηση στον υπολογιστή που τρέχει το Loner-Strike.",
     "letPlayersReport": "Οι παίκτες κάνουν αναφορές",
@@ -104,12 +104,12 @@
     "noReasonGiven": "Δεν δόθηκε αιτία.",
     "theirChat": "Το chat του",
     "muteOrBan": "Mute ή ban",
-    "reopen": "Επαναφορά σε ανοιχτή",
+    "reopen": "Άνοιγμα ξανά",
     "markHandled": "Σήμανση ως διευθετημένης",
     "removeHandledReports": "Αφαίρεση των αναφορών που διευθετήθηκαν",
     "removing": "Γίνεται αφαίρεση…",
     "remove": "Αφαίρεση",
-    "removeHandled_one": "Αφαίρεση της {{count}} αναφοράς που διευθετήθηκε;",
+    "removeHandled_one": "Αφαίρεση της αναφοράς που διευθετήθηκε;",
     "removeHandled_other": "Αφαίρεση των {{count}} αναφορών που διευθετήθηκαν;"
   },
   "modTab": {
@@ -117,7 +117,7 @@
     "unmute2": "Unmute",
     "canTalkAgain": "Μπορεί να μιλήσει ξανά: {{player}}",
     "unmuting": "Unmute: {{player}}…",
-    "isTooShortOrToo": "Το \"{{word}}\" είναι πολύ μικρό ή πολύ μεγάλο. Οι λέξεις έχουν 2 έως 31 γράμματα.",
+    "isTooShortOrToo": "Το «{{word}}» είναι πολύ μικρό ή πολύ μεγάλο. Οι λέξεις έχουν 2 έως 31 γράμματα.",
     "wordListSaved": "Η λίστα λέξεων αποθηκεύτηκε",
     "mutedPlayers": "Παίκτες σε mute",
     "aMutedPlayerCantUse": "Ένας παίκτης σε mute δεν μπορεί να χρησιμοποιήσει chat, φωνή ή και τα δύο μέχρι να λήξει, ακόμα κι αν βγει και ξαναμπεί. Εντολές όπως το /rtv λειτουργούν κανονικά. Τα bots δεν μπαίνουν ποτέ σε mute.",
@@ -167,13 +167,13 @@
     "removedApplication": "Αφαίρεσε αίτηση: {{who}}"
   },
   "get": {
-    "couldntReachTheApp": "Δεν ήταν δυνατή η επικοινωνία με την εφαρμογή."
+    "couldntReachTheApp": "Δεν ήταν δυνατή η σύνδεση με την εφαρμογή."
   },
   "linkHelp": {
     "linkYourSteamAccountTo": "Σύνδεσε τον λογαριασμό σου Steam με το Discord",
     "onAnyLonerStrikeServer": "Σε οποιονδήποτε server Loner-Strike, γράψε <b>/link</b> στο chat του παιχνιδιού. Παίρνεις έναν κωδικό όπως <code>ABCD-EFGH</code>, που ισχύει για 10 λεπτά.",
     "inTheDiscord": "Στον server <link>Discord του Loner-Strike</link>, γράψε <code>/link code:ABCD-EFGH</code> σε οποιοδήποτε κανάλι (όχι σε DM στο bot). Μόνο εσύ βλέπεις την απάντηση.",
-    "thatTiesYourDiscordAccount": "Έτσι ο λογαριασμός σου Discord δένεται με το SteamID σου, ένα προς ένα. Το χρειάζονται το VIP υποστηρικτή και η αίτηση για συντονισμό server. Το <code>/link</code> σκέτο στο Discord λέει με τι είσαι συνδεδεμένος. Το <code2>/unlink</code2> το αναιρεί. Ένας server που δεν έχει διεκδικηθεί ή που το Loner-Strike του ιδιοκτήτη του είναι κλειστό δεν μπορεί να φτιάξει κωδικούς: χρησιμοποίησε τότε έναν επίσημο server. Για να συντονίσεις επίσημο server, κάνε τη σύνδεση σε επίσημο server."
+    "thatTiesYourDiscordAccount": "Έτσι ο λογαριασμός σου Discord δένεται με το SteamID σου, ένα προς ένα. Το χρειάζονται το VIP υποστηρικτή και η αίτηση για συντονισμό server. Το <code>/link</code> σκέτο στο Discord λέει με τι έχεις συνδεθεί. Το <code2>/unlink</code2> το αναιρεί. Ένας server που δεν έχει διεκδικηθεί ή που το Loner-Strike του ιδιοκτήτη του είναι κλειστό δεν μπορεί να φτιάξει κωδικούς: χρησιμοποίησε τότε έναν επίσημο server. Για να συντονίσεις επίσημο server, κάνε τη σύνδεση σε επίσημο server."
   },
   "rolesCard": {
     "claimedFinishItInThe": "Διεκδικήθηκε. Ολοκλήρωσέ το στο Discord του Loner-Strike με τον παρακάτω κωδικό.",
@@ -224,7 +224,7 @@
     "checkAgain": "Νέος έλεγχος",
     "checking": "Γίνεται έλεγχος…",
     "checkingApplications": "Έλεγχος αιτήσεων…",
-    "peopleWhoAppliedInThe": "Άτομα που έκαναν αίτηση στο Discord του Loner-Strike για συντονισμό αυτού του server. Μόλις εγκριθεί κάποια, το <b>Δημιουργία πρόσκλησης συντονιστή</b> φτιάχνει πρόσκληση Συντονιστή για το SteamID του (μίας χρήσης, 24 ώρες) και το bot του Discord του τη στέλνει.",
+    "peopleWhoAppliedInThe": "Άτομα που έκαναν αίτηση στο Discord του Loner-Strike για συντονισμό αυτού του server. Μόλις εγκριθεί μια αίτηση, το <b>Δημιουργία πρόσκλησης συντονιστή</b> φτιάχνει πρόσκληση Συντονιστή για το SteamID του ατόμου (μίας χρήσης, 24 ώρες) και το bot του Discord τού τη στέλνει.",
     "createModeratorInvite": "Δημιουργία πρόσκλησης συντονιστή",
     "readingApplications": "Ανάγνωση αιτήσεων…",
     "noApplicationsYet": "Δεν υπάρχουν ακόμα αιτήσεις.",
@@ -240,7 +240,7 @@
     "decidedBy": "Απόφαση: {{decided_by}}.",
     "theirDiscordDmsAreClosed": "Τα DM του στο Discord είναι κλειστά: στείλ' την με άλλο τρόπο. Λειτουργεί μία φορά, για το SteamID του, για 24 ώρες.",
     "theirApplication": "Η αίτησή του",
-    "whenTheyreAround": "Πότε είναι διαθέσιμος"
+    "whenTheyreAround": "Διαθεσιμότητα"
   },
   "supporterVip": {
     "savingSupporterVip": "Αποθήκευση VIP υποστηρικτών…",
@@ -259,7 +259,7 @@
     "reservedSlotsKeptFreeFor": "Δεσμευμένες θέσεις <span>Μένουν ελεύθερες για υποστηρικτές και τους δικούς σου VIP. Αν τις πιάσει κάποιος άλλος, μετακινείται έξω ή φεύγει ένα bot για να κάνει χώρο.</span>",
     "reservedSlots": "Δεσμευμένες θέσεις",
     "none": "Καμία",
-    "joinMessageExample": "\"Μπήκε ο <όνομα>, υποστηρικτής του Loner-Strike.\"",
+    "joinMessageExample": "\"<όνομα> μπήκε. Στηρίζει το Loner-Strike, ευχαριστούμε!\"",
     "supportersLabel": "Υποστηρικτές: {{label}}"
   },
   "timeLeft": {

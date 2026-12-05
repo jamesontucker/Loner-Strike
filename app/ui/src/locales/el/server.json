@@ -56,7 +56,7 @@
     "backupMadeNewerLoner": "Αυτό το backup φτιάχτηκε από νεότερο Loner-Strike. Ενημέρωσε την εφαρμογή για να το επαναφέρεις.",
     "backupMissing": "Από το backup λείπει το {{file}}.",
     "backupPasswordsWebhooksLocked": "Αυτό το backup έχει κωδικούς και webhooks κλειδωμένα με κωδικό. Γράψε τον ή κάνε επαναφορά χωρίς αυτά.",
-    "backupRunsPickServer": "Αυτό το backup είναι για το {{game}} και ο server {{name}} τρέχει {{game2}}. Διάλεξε server για το ίδιο παιχνίδι.",
+    "backupRunsPickServer": "Αυτό το backup είναι για το {{game}} και ο server {{name}} τρέχει το {{game2}}. Διάλεξε server για το ίδιο παιχνίδι.",
     "compiledPluginsBackupWerent_one": "{{count}} μεταγλωττισμένο plugin του backup δεν επαναφέρθηκε, όπως διάλεξες. Ο κώδικάς του (.sma) επέστρεψε αν ήταν στο backup: κάνε ξανά compile στη σελίδα «Mods».",
     "compiledPluginsBackupWerent_other": "{{count}} μεταγλωττισμένα plugins του backup δεν επαναφέρθηκαν, όπως διάλεξες. Ο κώδικάς τους (.sma) επέστρεψε αν ήταν στο backup: κάνε ξανά compile στη σελίδα «Mods».",
     "copyBeforeUndoRestore": "Αντίγραφο όσων υπήρχαν πριν βρίσκεται στο {{saved}}. Για αναίρεση, επανάφερε αυτό το αρχείο («Ρυθμίσεις», «Backup και επαναφορά». Επιστρέφουν και οι κωδικοί του).",
@@ -86,11 +86,11 @@
     "files_other": "{{part}} ({{count}} αρχεία)",
     "gameIsntInstalledComputer": "Αυτό το παιχνίδι δεν είναι εγκατεστημένο σε αυτόν τον υπολογιστή.",
     "hltvIsntSetMachine": "Το HLTV δεν έχει στηθεί ακόμα στο μηχάνημα: {{reason}}",
-    "installRecordBackupDamaged": "Το αρχείο εγκατάστασης στο backup είναι χαλασμένο, οπότε τα mods δεν επέστρεψαν.",
+    "installRecordBackupDamaged": "Η καταγραφή εγκατάστασης στο backup είναι χαλασμένη, οπότε τα mods δεν επαναφέρθηκαν.",
     "isntBackup": "Αυτό δεν υπάρχει στο backup.",
     "itSharedSomeListsAdmins": "Μοιραζόταν κάποιες λίστες (admins, bans...) με άλλους servers. Το {{game}} δεν είναι το παιχνίδι που χρησιμοποιεί τώρα η εφαρμογή, οπότε δεν προστέθηκαν ξανά: άλλαξε σε αυτό και στήσ' το ξανά στους «Admins» αν θέλεις.",
     "leftOutAsYouChose": "Παραλείφθηκαν, όπως διάλεξες: {{skipped}}.",
-    "lonerStrikesInstallRecordHere": "Το αρχείο εγκατάστασης του Loner-Strike εδώ είναι χαλασμένο, οπότε τα mods δεν επέστρεψαν.",
+    "lonerStrikesInstallRecordHere": "Η καταγραφή εγκατάστασης του Loner-Strike εδώ είναι χαλασμένη, οπότε τα mods δεν επέστρεψαν.",
     "lookingUpOnGamebanana": "Αναζήτηση του {{name}} στο GameBanana",
     "mapsDownloadsGamebananaDownloadingAgain_one": "{{count}} map ή λήψη από το GameBanana κατεβαίνει ξανά στο παρασκήνιο (φαίνεται στα «Maps» και «Βρες κι άλλα»).",
     "mapsDownloadsGamebananaDownloadingAgain_other": "{{count}} maps και λήψεις από το GameBanana κατεβαίνουν ξανά στο παρασκήνιο (φαίνονται στα «Maps» και «Βρες κι άλλα»).",
@@ -98,8 +98,8 @@
     "modFilesBackupWerent_other": "{{count}} αρχεία mod του backup δεν χρησιμοποιήθηκαν: τα αρχεία προγραμμάτων και ό,τι δεν καταγράφει η εγκατάσταση έρχονται μόνο από την εγκατάσταση.",
     "modFilesCouldntPut_one": "{{count}} αρχείο mod δεν επέστρεψε, οπότε η εγκατάσταση βάζει ξανά το mod του: {{files}}.",
     "modFilesCouldntPut_other": "{{count}} αρχεία mod δεν επέστρεψαν, οπότε η εγκατάσταση βάζει ξανά τα mods τους: {{files}}.",
-    "modFilesPutBack_one": "Επέστρεψε {{count}} αρχείο mod από το backup, χωρίς λήψη.",
-    "modFilesPutBack_other": "Επέστρεψαν {{count}} αρχεία mod από το backup, χωρίς λήψη.",
+    "modFilesPutBack_one": "Επαναφέρθηκε {{count}} αρχείο mod από το backup, χωρίς λήψη.",
+    "modFilesPutBack_other": "Επαναφέρθηκαν {{count}} αρχεία mod από το backup, χωρίς λήψη.",
     "notAvailable": "Μη διαθέσιμο.",
     "notPutBackVersion": "Δεν επέστρεψαν, γιατί αυτή η έκδοση του Loner-Strike δεν μπορεί να τα εγκαταστήσει: {{names}}.",
     "olderVersionLonerStrike": "Από παλαιότερη έκδοση του Loner-Strike, έμειναν όπως ήταν: {{names}}. Το «Ενημέρωση όλων» στη σελίδα τους τα ενημερώνει.",
@@ -124,7 +124,7 @@
     "thePasswordsInThisBackup": "Οι κωδικοί σε αυτό το backup κλειδώθηκαν από νεότερο Loner-Strike. Ενημέρωσε την εφαρμογή ή κάνε επαναφορά χωρίς αυτούς.",
     "thereIsntEnoughFreeSpace": "Δεν υπάρχει αρκετός ελεύθερος χώρος για την επαναφορά: θέλει περίπου {{want}} και ο δίσκος έχει {{free}} ελεύθερα. Κάνε λίγο χώρο και δοκίμασε ξανά.",
     "updatedVersionBackupOlder": "Ενημερώθηκαν σε αυτή την έκδοση, γιατί το backup είχε παλαιότερες: {{names}}.",
-    "websiteDownloadsDiscordIsntSet": "Το «Website, λήψεις και Discord» δεν έχει στηθεί ακόμα στο μηχάνημα: {{reason}}"
+    "websiteDownloadsDiscordIsntSet": "Το «Ιστότοπος, λήψεις και Discord» δεν έχει στηθεί ακόμα στο μηχάνημα: {{reason}}"
   },
   "browser": {
     "couldntReachLonerStrike": "Δεν ήταν δυνατή η σύνδεση με τη λίστα servers του Loner-Strike.",
@@ -137,7 +137,7 @@
     "serverListSentSomething2": "Η λίστα servers έστειλε κάτι απροσδόκητο.",
     "thatIsntAServerAddress": "Αυτό δεν είναι διεύθυνση server.",
     "theServerDidntAnswer": "Ο server δεν απάντησε.",
-    "thisServerRunsWhichIsnt": "Αυτός ο server τρέχει {{game}}, που δεν είναι εγκατεστημένο εδώ.",
+    "thisServerRunsWhichIsnt": "Αυτός ο server τρέχει το {{game}}, που δεν είναι εγκατεστημένο εδώ.",
     "typeAnAddressLikePlay": "Γράψε μια διεύθυνση όπως play.example.com ή 1.2.3.4:27015.",
     "unknownTab": "Άγνωστη καρτέλα."
   },
@@ -161,7 +161,7 @@
       "include": "include",
       "knowledgeFile": "αρχείο γνώσης",
       "map": "map",
-      "mapProject": "project map",
+      "mapProject": "project του map",
       "modeGraph": "γράφος του mode",
       "nav": "nav",
       "picture": "εικόνα",
@@ -288,11 +288,11 @@
     "couldntReadTheServersCrash": "Δεν ήταν δυνατή η ανάγνωση των αρχείων crash του server ({{details}}).",
     "couldntSaveSettingWhy": "Δεν ήταν δυνατή η αποθήκευση της ρύθμισης ({{reason}}).",
     "couldntSaveTheSetting": "Δεν ήταν δυνατή η αποθήκευση της ρύθμισης.",
-    "linkThisServersDiscordChannel": "Σύνδεσε το κανάλι Discord αυτού του server στο «Website, λήψεις και Discord».",
+    "linkThisServersDiscordChannel": "Σύνδεσε το κανάλι Discord αυτού του server στο «Ιστότοπος, λήψεις και Discord».",
     "serverIsntMore": "Αυτός ο server δεν υπάρχει πια.",
     "thatDidntFinish": "Αυτό δεν ολοκληρώθηκε.",
     "theCheckDidntFinish": "Ο έλεγχος δεν ολοκληρώθηκε.",
-    "thisServerRunsAHam": "Ο server τρέχει module Ham Sandwich που δεν είναι το διορθωμένο του Loner-Strike. Το επίσημο module χρησιμοποιεί ελευθερωμένη μνήμη στην αλλαγή map και οι servers κρασάρουν."
+    "thisServerRunsAHam": "Ο server τρέχει module Ham Sandwich που δεν είναι το διορθωμένο του Loner-Strike. Το επίσημο module χρησιμοποιεί ελευθερωμένη μνήμη στην αλλαγή map και οι servers κάνουν crash."
   },
   "editor": {
     "bulk": {
@@ -338,8 +338,8 @@
         "hiddenVoidTidy_one": "{{count}} έδρα που δεν φαίνεται από πουθενά (προς το κενό έξω από το map: {{void}}) δεν είναι NULL. Ο compiler την πετάει μόνος του, οπότε το NULL απλώς τακτοποιεί το map.",
         "hiddenVoidTidy_other": "{{count}} έδρες που δεν φαίνονται από πουθενά (προς το κενό έξω από το map: {{void}}) δεν είναι NULL. Ο compiler τις πετάει μόνος του, οπότε το NULL απλώς τακτοποιεί το map."
       },
-      "textureIsntMapsWads_one": "Η υφή \"{{name}}\" δεν υπάρχει σε κανένα WAD του map ({{count}} brush).",
-      "textureIsntMapsWads_other": "Η υφή \"{{name}}\" δεν υπάρχει σε κανένα WAD του map ({{count}} brushes).",
+      "textureIsntMapsWads_one": "Η υφή «{{name}}» δεν υπάρχει σε κανένα WAD του map ({{count}} brush).",
+      "textureIsntMapsWads_other": "Η υφή «{{name}}» δεν υπάρχει σε κανένα WAD του map ({{count}} brushes).",
       "things": {
         "onlySpawnsAboutMoreUsual_one": "Μόνο {{count}} spawn {{team}} ({{classname}}). Συνήθως υπάρχουν περίπου 10 ή περισσότερα.",
         "onlySpawnsAboutMoreUsual_other": "Μόνο {{count}} spawns {{team}} ({{classname}}). Συνήθως υπάρχουν περίπου 10 ή περισσότερα.",
@@ -351,7 +351,7 @@
       }
     },
     "doc": {
-      "thisDoesntLookLikeA": "Αυτό δεν μοιάζει με project map του Loner-Strike.",
+      "thisDoesntLookLikeA": "Αυτό δεν μοιάζει με project του επεξεργαστή maps του Loner-Strike.",
       "thisProjectFileIsDamaged": "Αυτό το αρχείο project είναι χαλασμένο: {{reason}}",
       "thisProjectFileIsntValid": "Αυτό το αρχείο project δεν είναι έγκυρο JSON: {{reason}}"
     },
@@ -406,7 +406,7 @@
       "lineKeyHasNoValue": "Γραμμή {{line}}: το key \"{{key}}\" δεν έχει τιμή (βρέθηκε {{found}}).",
       "lineUnexpectedInABrush": "Γραμμή {{line}}: απροσδόκητο {{found}} σε brush.",
       "lineUnexpectedInAnEntity": "Γραμμή {{line}}: απροσδόκητο {{found}} σε entity.",
-      "textureNameCantWritten": "Το όνομα υφής \"{{texture}}\" δεν μπορεί να γραφτεί σε αρχείο .map.",
+      "textureNameCantWritten": "Το όνομα υφής «{{texture}}» δεν μπορεί να γραφτεί σε αρχείο .map.",
       "theFileEndsEarlyExpected": "Το αρχείο τελειώνει νωρίς (αναμενόταν '{{expected}}').",
       "thisMapFileHasNo": "Αυτό το αρχείο .map δεν έχει entities.",
       "thisMapFileIsToo": "Αυτό το αρχείο .map είναι πολύ μεγάλο για άνοιγμα."
@@ -484,7 +484,7 @@
       "tubeNeedsBetweenSides": "Ο σωλήνας θέλει από 3 έως 32 πλευρές."
     },
     "shear": {
-      "pickEdgeSelectionShear": "Διάλεξε μια ακμή της επιλογής για λοξή παραμόρφωση (shear).",
+      "pickEdgeSelectionShear": "Διάλεξε μια ακμή της επιλογής για shear.",
       "thatShearIsntANumber": "Αυτή η τιμή shear δεν είναι αριθμός.",
       "thatsTooSteepToShear": "Πολύ απότομο για shear (πάνω από {{max}} μονάδες κατά μήκος για κάθε μονάδα κατά πλάτος). Κάνε μικρότερο shear ή περίστρεψε το brush."
     },
@@ -529,7 +529,7 @@
   },
   "game": {
     "offline": "Δεν έχει φορτώσει παιχνίδι. Ξεκίνα ένα από το «Παιχνίδι».",
-    "serverUsingGamesPort": "Ο server \"{{name}}\" χρησιμοποιεί τη θύρα του παιχνιδιού σου ({{port}}). Σταμάτησέ τον για να κάνεις host από το παιχνίδι σου.",
+    "serverUsingGamesPort": "Ο server «{{name}}» χρησιμοποιεί τη θύρα του παιχνιδιού σου ({{port}}). Σταμάτησέ τον για να κάνεις host από το παιχνίδι σου.",
     "theGameIsRunningBut": "Το παιχνίδι τρέχει αλλά το Loner-Strike δεν απαντά μέσα σε αυτό. Κάνε restart το map. Αν δεν βοηθήσει, άνοιξε τα «Mods» και πάτα «Επισκευή»."
   },
   "gamebanana": {
@@ -562,7 +562,7 @@
     "hltvDidntStart": "Το HLTV δεν ξεκίνησε ({{reason}}).",
     "hltvIsntInThisServers": "Το HLTV δεν υπάρχει στα αρχεία του server. Σταμάτησε τον server, πάτα «Ενημέρωση» στο «Επισκόπηση › Συντήρηση» και δοκίμασε ξανά.",
     "hltvNeedsPortOwn": "Το HLTV θέλει δική του θύρα, όχι του server.",
-    "hltvOnUsesPortPick": "Το HLTV στο \"{{name}}\" χρησιμοποιεί τη θύρα {{port}}. Διάλεξε άλλη.",
+    "hltvOnUsesPortPick": "Το HLTV στον server «{{name}}» χρησιμοποιεί τη θύρα {{port}}. Διάλεξε άλλη.",
     "hltvSetServerBut": "Το HLTV στήθηκε στον server, αλλά οι ρυθμίσεις του δεν αποθηκεύτηκαν εδώ ({{reason}}).",
     "hltvStillRecordingDemo": "Το HLTV γράφει ακόμα αυτό το demo. Σταμάτησε πρώτα το HLTV.",
     "hltvTakesAtMostSpectators": "Το HLTV δέχεται έως 255 θεατές.",
@@ -683,7 +683,7 @@
     "serverDidntStop": "Ο server δεν σταμάτησε ({{details}}).",
     "serversIdentityHasntBeen": "Η ταυτότητα του server δεν έχει επιβεβαιωθεί.",
     "sshDidntStart": "Το SSH δεν ξεκίνησε ({{reason}}).",
-    "thatsAPuttyKeyPpk": "Αυτό είναι κλειδί PuTTY (.ppk). Κάνε το εξαγωγή ως κλειδί OpenSSH στο PuTTYgen (Conversions, μετά Export OpenSSH key) και διάλεξε εκείνο.",
+    "thatsAPuttyKeyPpk": "Αυτό είναι κλειδί PuTTY (.ppk). Κάνε εξαγωγή του ως κλειδί OpenSSH στο PuTTYgen (Conversions, μετά Export OpenSSH key) και διάλεξε εκείνο.",
     "theConnectionToKeptStalling": "Η σύνδεση με το {{host}} κολλούσε συνέχεια στην αποστολή αρχείων ({{reason}}). Ίσως η διαδρομή ανάμεσα στο internet σου και τον server έχει πρόβλημα: δοκίμασε αργότερα.",
     "theLogUpkeepDidntRun": "Η συντήρηση των logs δεν έτρεξε ({{details}})."
   },
@@ -692,7 +692,7 @@
     "claimServerFirstShared": "Διεκδίκησε πρώτα αυτόν τον server («Κοινός έλεγχος › Ρόλοι Loner-Strike») και μετά οι υποστηρικτές μπορούν να τιμηθούν εδώ.",
     "couldntReachLonerStrikes": "Δεν ήταν δυνατή η σύνδεση με την υπηρεσία λίστας του Loner-Strike. Έλεγξε τη σύνδεση στο internet.",
     "couldntSaveTheClaim": "Δεν ήταν δυνατή η αποθήκευση της διεκδίκησης ({{reason}}).",
-    "helpersReachLinuxServer": "Οι βοηθοί φτάνουν σε server Linux μέσω της υπηρεσίας κατάστασής του. Στήσ' την πρώτα στην καρτέλα «Website, λήψεις και Discord» του server.",
+    "helpersReachLinuxServer": "Οι βοηθοί φτάνουν σε server Linux μέσω της υπηρεσίας κατάστασής του. Στήσ' την πρώτα στην καρτέλα «Ιστότοπος, λήψεις και Discord» του server.",
     "isntApplication": "Αυτό δεν είναι αίτηση.",
     "isntOneYourServers": "Αυτός δεν είναι ένας από τους servers σου.",
     "listServiceSentSomething": "Η υπηρεσία λίστας έστειλε κάτι απροσδόκητο. Δοκίμασε ξανά.",
@@ -784,7 +784,7 @@
     "macServersHaveInside": "Σε Mac οι servers πρέπει να είναι μέσα στο ίδιο bottle του CrossOver με το παιχνίδι (στον φάκελο drive_c του).",
     "machineCounterStrikeServer": "Αυτό το μηχάνημα είναι {{arch}}. Ο server του Counter-Strike τρέχει μόνο σε μηχανήματα x86 (AMD ή Intel).",
     "noCounterStrike1": "Δεν υπάρχει εκεί φάκελος Counter-Strike 1.6 ή Condition Zero.",
-    "onlyServerWhoseSetup": "Ξανά δοκιμή γίνεται μόνο για server που δεν ολοκλήρωσε το στήσιμο.",
+    "onlyServerWhoseSetup": "Νέα δοκιμή γίνεται μόνο για server που δεν ολοκλήρωσε το στήσιμο.",
     "peopleArePlayingRestart": "Παίζει κόσμος εκεί. Κάνε restart το μηχάνημα όταν φύγουν.",
     "pickCS16": "Διάλεξε CS 1.6 ή Condition Zero.",
     "pickCounterStrike1": "Διάλεξε Counter-Strike 1.6 ή Condition Zero.",
@@ -792,8 +792,8 @@
     "pickPort65000No": "Διάλεξε θύρα από {{lowest}} έως 65000 που δεν χρησιμοποιεί άλλος server.",
     "pickPortHltv": "Διάλεξε θύρα από 27015 έως 27019 (η 27020 είναι για το HLTV).",
     "portUseAnotherProgram": "Η θύρα {{port}} χρησιμοποιείται από άλλο πρόγραμμα σε αυτόν τον υπολογιστή. Κλείσ' το ή άλλαξε τη θύρα αυτού του server.",
-    "portUsedByHltv": "Η θύρα {{port}} χρησιμοποιείται ήδη σε αυτό το μηχάνημα από το HLTV του “{{server}}”. Διάλεξε άλλη.",
-    "portUsedByServer": "Η θύρα {{port}} χρησιμοποιείται ήδη σε αυτό το μηχάνημα από τον “{{server}}”. Διάλεξε άλλη.",
+    "portUsedByHltv": "Η θύρα {{port}} χρησιμοποιείται ήδη σε αυτό το μηχάνημα από το HLTV του server «{{server}}». Διάλεξε άλλη.",
+    "portUsedByServer": "Η θύρα {{port}} χρησιμοποιείται ήδη σε αυτό το μηχάνημα από τον server «{{server}}». Διάλεξε άλλη.",
     "portUsedHLTVPick": "Η θύρα {{port}} χρησιμοποιείται από το HLTV. Διάλεξε άλλη.",
     "rebuildScratchServersAnother": "Το «Νέο στήσιμο από το μηδέν» είναι για servers σε άλλο μηχάνημα.",
     "rehldsDownloadMissingEngine": "Από τη λήψη του ReHLDS λείπει η μηχανή. Δοκίμασε ξανά.",
@@ -842,8 +842,8 @@
       "lonerStrikesFilesAreIncomplete": "Τα αρχεία του Loner-Strike είναι ελλιπή (λείπει το {{vendor}}). Μια επανεγκατάσταση της εφαρμογής θα το διορθώσει."
     },
     "core": {
-      "compilerCrashed": "Απέτυχε η μεταγλώττιση του {{path}}: ο compiler κράσαρε. Τρέξε ξανά την πλήρη εγκατάσταση για να δοκιμαστεί άλλη μία φορά.",
-      "compilerCrashedCrossover": "Απέτυχε η μεταγλώττιση του {{path}}: ο compiler κράσαρε (συμβαίνει πού και πού στο CrossOver). Τρέξε ξανά την πλήρη εγκατάσταση για να δοκιμαστεί άλλη μία φορά.",
+      "compilerCrashed": "Απέτυχε η μεταγλώττιση του {{path}}: ο compiler έκανε crash. Τρέξε ξανά την πλήρη εγκατάσταση για να δοκιμαστεί άλλη μία φορά.",
+      "compilerCrashedCrossover": "Απέτυχε η μεταγλώττιση του {{path}}: ο compiler έκανε crash (συμβαίνει πού και πού στο CrossOver). Τρέξε ξανά την πλήρη εγκατάσταση για να δοκιμαστεί άλλη μία φορά.",
       "compiling": "Μεταγλώττιση {{name}} ({{number}} από {{total}})",
       "couldntCompile": "Απέτυχε η μεταγλώττιση του {{path}}: {{reason}}",
       "couldntCompileCrossoverIsntInstalled": "Απέτυχε η μεταγλώττιση του {{path}}: το CrossOver δεν είναι εγκατεστημένο στις Εφαρμογές.",
@@ -967,7 +967,7 @@
       "pickerTakesModel": "Αυτός ο επιλογέας δέχεται μοντέλο (.mdl).",
       "pickerTakesSound": "Αυτός ο επιλογέας δέχεται ήχο (.wav).",
       "pickerTakesSprite": "Αυτός ο επιλογέας δέχεται sprite (.spr).",
-      "projectIsntYourRecent": "Αυτό το project δεν είναι πια στα πρόσφατα projects maps σου.",
+      "projectIsntYourRecent": "Αυτό το project δεν είναι πια στα πρόσφατα projects σου του επεξεργαστή maps.",
       "projectsFolderCantRead": "Ο φάκελος αυτού του project δεν διαβάζεται.",
       "thatsMoreThanMb": "Είναι πάνω από {{maxMb}} MB.",
       "theFilePickerIsntAvailable": "Η επιλογή αρχείων δεν είναι διαθέσιμη.",
@@ -1000,13 +1000,13 @@
       "unknownLog": "Άγνωστο log."
     },
     "callouts": {
-      "namedFromCstrikeNav_one": "{{count}} περιοχή πήρε όνομα από το nav του CS 1.6 για αυτό το map. Έλεγξέ το και αποθήκευσε.",
+      "namedFromCstrikeNav_one": "{{count}} περιοχή πήρε όνομα από το nav του CS 1.6 για αυτό το map. Έλεγξέ τη και αποθήκευσε.",
       "namedFromCstrikeNav_other": "{{count}} περιοχές πήραν όνομα από το nav του CS 1.6 για αυτό το map. Έλεγξέ τες και αποθήκευσε.",
-      "namedFromCzeroNav_one": "{{count}} περιοχή πήρε όνομα από το nav του Condition Zero για αυτό το map. Έλεγξέ το και αποθήκευσε.",
+      "namedFromCzeroNav_one": "{{count}} περιοχή πήρε όνομα από το nav του Condition Zero για αυτό το map. Έλεγξέ τη και αποθήκευσε.",
       "namedFromCzeroNav_other": "{{count}} περιοχές πήραν όνομα από το nav του Condition Zero για αυτό το map. Έλεγξέ τες και αποθήκευσε.",
-      "namedFromMarks_one": "{{count}} περιοχή πήρε όνομα από τα bomb sites, τα spawns και τις ζώνες του map. Έλεγξέ το και αποθήκευσε.",
+      "namedFromMarks_one": "{{count}} περιοχή πήρε όνομα από τα bomb sites, τα spawns και τις ζώνες του map. Έλεγξέ τη και αποθήκευσε.",
       "namedFromMarks_other": "{{count}} περιοχές πήραν όνομα από τα bomb sites, τα spawns και τις ζώνες του map. Έλεγξέ τες και αποθήκευσε.",
-      "namedFromUsual_one": "{{count}} περιοχή πήρε όνομα από τα συνηθισμένα callouts του map. Έλεγξέ το και αποθήκευσε.",
+      "namedFromUsual_one": "{{count}} περιοχή πήρε όνομα από τα συνηθισμένα callouts του map. Έλεγξέ τη και αποθήκευσε.",
       "namedFromUsual_other": "{{count}} περιοχές πήραν όνομα από τα συνηθισμένα callouts του map. Έλεγξέ τες και αποθήκευσε.",
       "no": "Δεν υπάρχει {{file}} στο {{game_dir}}.",
       "noAreaNav": "Δεν υπάρχει περιοχή {{id}} σε αυτό το nav.",
@@ -1061,13 +1061,13 @@
       "remixFolderCouldntFound": "Ο φάκελος του remix δεν βρέθηκε.",
       "sayMadeGamebananaName": "Πες ποιος το έφτιαξε (το όνομά σου στο GameBanana).",
       "shotDamaged": "Το στιγμιότυπο είναι χαλασμένο.",
-      "shotDamagedNamed": "Το στιγμιότυπο \"{{name}}\" είναι χαλασμένο.",
+      "shotDamagedNamed": "Το στιγμιότυπο «{{name}}» είναι χαλασμένο.",
       "shotNotPicture": "Το στιγμιότυπο δεν είναι εικόνα PNG ή JPEG.",
-      "shotNotPictureNamed": "Το στιγμιότυπο \"{{name}}\" δεν είναι εικόνα PNG ή JPEG.",
+      "shotNotPictureNamed": "Το στιγμιότυπο «{{name}}» δεν είναι εικόνα PNG ή JPEG.",
       "shotTooBig": "Το στιγμιότυπο ξεπερνά τα 8 MB.",
-      "shotTooBigNamed": "Το στιγμιότυπο \"{{name}}\" ξεπερνά τα 8 MB.",
+      "shotTooBigNamed": "Το στιγμιότυπο «{{name}}» ξεπερνά τα 8 MB.",
       "shotUnreadable": "Δεν ήταν δυνατή η ανάγνωση του στιγμιότυπου.",
-      "shotUnreadableNamed": "Δεν ήταν δυνατή η ανάγνωση του στιγμιότυπου \"{{name}}\".",
+      "shotUnreadableNamed": "Δεν ήταν δυνατή η ανάγνωση του στιγμιότυπου «{{name}}».",
       "thatDownloadIsOverMb": "Η λήψη ξεπερνά τα {{maxMb}} MB.",
       "thatIsntAGamebananaPage": "Αυτή δεν είναι σελίδα του GameBanana.",
       "thatPageIsntInGamebananas": "Αυτή η σελίδα δεν είναι στην ενότητα Counter-Strike 1.6 του GameBanana.",
@@ -1091,7 +1091,7 @@
       "couldntReachGamebanana": "Δεν ήταν δυνατή η σύνδεση με το GameBanana.",
       "couldntSaveTheChoice": "Δεν ήταν δυνατή η αποθήκευση της επιλογής ({{reason}}).",
       "couldntSaveYourCopy": "Δεν ήταν δυνατή η αποθήκευση του αντιγράφου σου ({{reason}}).",
-      "earlierVersionCouldntBuilt": "Η προηγούμενη έκδοση δεν μπόρεσε να γίνει ξανά build.",
+      "earlierVersionCouldntBuilt": "Δεν ήταν δυνατή η νέα μεταγλώττιση της προηγούμενης έκδοσης.",
       "gameFolderIsntThere": "Ο φάκελος του παιχνιδιού δεν υπάρχει.",
       "gamebananaSentSomethingTheApp": "Το GameBanana έστειλε κάτι που η εφαρμογή δεν μπόρεσε να διαβάσει.",
       "gamebananasAnswerWasCutOff": "Η απάντηση του GameBanana κόπηκε.",
@@ -1107,7 +1107,7 @@
       "serverIsntSetMore": "Αυτός ο server δεν έχει στηθεί (πια).",
       "thatIsntInstalledFromCommunity": "Αυτό δεν είναι (πια) εγκατεστημένο από την «Κοινότητα».",
       "theEarlierVersionsGraphIsnt": "Ο γράφος της προηγούμενης έκδοσης δεν κρατήθηκε.",
-      "theModeCouldntBeBuilt": "Το mode δεν μπόρεσε να γίνει build σε αυτόν τον υπολογιστή ({{reason}}).",
+      "theModeCouldntBeBuilt": "Δεν ήταν δυνατή η μεταγλώττιση του mode σε αυτόν τον υπολογιστή ({{reason}}).",
       "theresNoEarlierVersion": "Δεν έχει κρατηθεί προηγούμενη έκδοση.",
       "theresNoGameModeStudio": "Δεν περιέχει γράφο του Στούντιο modes.",
       "theresNoNewerVersion": "Δεν υπάρχει νεότερη έκδοση στη λίστα.",
@@ -1149,7 +1149,7 @@
       "couldntNoteWhereItCame": "Δεν ήταν δυνατή η καταγραφή της προέλευσής του ({{reason}}).",
       "couldntSaveThePreview": "Δεν ήταν δυνατή η αποθήκευση της προεπισκόπησης ({{reason}}).",
       "downloadHasNoCreature": "Αυτή η λήψη δεν έχει πλάσμα (creatures/creatures.ini).",
-      "madeOwnCopyShare": "Φτιάχτηκε το {{name}}, δικό σου αντίγραφο του {{name2}}. Μοιράσου το όταν το κάνεις δικό σου.",
+      "madeOwnCopyShare": "Φτιάχτηκε το πλάσμα {{name}}, δικό σου αντίγραφο του πλάσματος {{name2}}. Μοιράσου το όταν το κάνεις δικό σου.",
       "noTypeCalledCreatures": "Δεν υπάρχει τύπος {{name}} στα πλάσματά σου. Αποθήκευσέ τον πρώτα στο Στούντιο πλασμάτων."
     },
     "creaturepack": {
@@ -1242,7 +1242,7 @@
       "theGameIsOpenAlready": "Το παιχνίδι είναι ήδη ανοιχτό. Άνοιξε την κονσόλα του (πλήκτρο ~) και γράψε: {{command}}",
       "theresAlreadyADemoCalled": "Υπάρχει ήδη demo με όνομα {{name}}.",
       "thisDemoHasNoPlayer": "Σε αυτό το demo δεν περπατά κανένας παίκτης (ένα demo HLTV ακολουθεί κάμερα, όχι παίκτη).",
-      "thisDemoIsTooBig": "Αυτό το demo είναι πολύ μεγάλο για να το εξετάσουμε.",
+      "thisDemoIsTooBig": "Αυτό το demo είναι πολύ μεγάλο για να δεις τι έχει μέσα.",
       "tooShortDemo": "Είναι πολύ μικρό για να είναι demo."
     },
     "doctor": {
@@ -1267,9 +1267,9 @@
         "copyThemWhere": "Πού να αντιγραφούν;",
         "couldntMake": "Δεν ήταν δυνατή η δημιουργία του {{parent}} ({{reason}}).",
         "filesNameIsntModel": "Το όνομα του αρχείου δεν είναι διαδρομή μοντέλου, sprite, ήχου ή ουρανού.",
-        "foundAllIntoGame_one": "Βρέθηκε το {{count}} αρχείο που έλειπε και αντιγράφηκε στο παιχνίδι.",
+        "foundAllIntoGame_one": "Βρέθηκε το αρχείο που έλειπε και αντιγράφηκε στο παιχνίδι.",
         "foundAllIntoGame_other": "Βρέθηκαν και τα {{count}} αρχεία που έλειπαν και αντιγράφηκαν στο παιχνίδι.",
-        "foundAllNextToProject_one": "Βρέθηκε το {{count}} αρχείο που έλειπε και αντιγράφηκε δίπλα στο project.",
+        "foundAllNextToProject_one": "Βρέθηκε το αρχείο που έλειπε και αντιγράφηκε δίπλα στο project.",
         "foundAllNextToProject_other": "Βρέθηκαν και τα {{count}} αρχεία που έλειπαν και αντιγράφηκαν δίπλα στο project.",
         "gameIsntSetUp": "Το παιχνίδι δεν έχει στηθεί, οπότε δεν υπάρχει φάκελος παιχνιδιού για αντιγραφή.",
         "noFolderCopy": "Δεν υπάρχει φάκελος για αντιγραφή.",
@@ -1358,7 +1358,7 @@
       "keysValuesCantEmpty": "Τα keys και οι τιμές δεν μπορούν να είναι κενά, πολύ μεγάλα ή να έχουν εισαγωγικά.",
       "kits": {
         "aCreatureNameIsntPlain": "Ένα όνομα πλάσματος δεν είναι απλό.",
-        "componentNotAnLsClassname": "Component “{{classname}}”: δεν είναι classname ls_ ή τα min/max είναι εκτός ορίων.",
+        "componentNotAnLsClassname": "Component «{{classname}}»: δεν είναι classname ls_ ή τα min/max είναι εκτός ορίων.",
         "itCouldntBeRead": "Δεν ήταν δυνατή η ανάγνωσή του.",
         "itDoesntFollowTheKit": "Δεν ακολουθεί τη μορφή κιτ ({{reason}}).",
         "itHasTooManyMarkers": "Έχει πάρα πολλούς δείκτες, components ή πλάσματα.",
@@ -1407,7 +1407,7 @@
         "updateIsntMore": "Αυτή η ενημέρωση δεν υπάρχει πια.",
         "yourPrefabLibraryIsFull": "Η βιβλιοθήκη prefabs σου είναι γεμάτη (2000). Διάγραψε πρώτα μερικά."
       },
-      "scaleWouldSquashFlat": "Αυτή η κλίμακα θα το ίσιωνε εντελώς.",
+      "scaleWouldSquashFlat": "Αυτή η κλίμακα θα το πατίκωνε εντελώς (μηδενικό πάχος).",
       "selection": {
         "thatsTooMuchToSelect": "Πάρα πολλά για επιλογή με τη μία."
       },
@@ -1466,7 +1466,7 @@
     },
     "health": {
       "aSimulationIsAlreadyRunning": "Τρέχει ήδη μια προσομοίωση. Περίμενέ την ή σταμάτησέ την πρώτα.",
-      "botsDontKnowNo": "Τα bots δεν ξέρουν ακόμα το {{name}}: δεν έχει nav. Μάθε πρώτα το map στα bots («Maps», μετά «Μάθε στα bots») και μετά έλεγξέ το.",
+      "botsDontKnowNo": "Τα bots δεν ξέρουν ακόμα το map {{name}}: δεν έχει nav. Μάθε πρώτα το map στα bots («Maps», μετά «Μάθε στα bots») και μετά έλεγξέ το.",
       "couldntClearTheOldHidden": "Δεν ήταν δυνατός ο καθαρισμός του παλιού κρυφού server ({{reason}}).",
       "couldntCopyIntoTheHidden": "Δεν ήταν δυνατή η αντιγραφή του {{path}} στον κρυφό server ({{reason}}).",
       "couldntMakeHiddenServers": "Δεν ήταν δυνατή η δημιουργία του φακέλου maps του κρυφού server ({{reason}}).",
@@ -1560,7 +1560,7 @@
       "saved": "Αποθηκεύτηκε ως {{file}}.",
       "thatFileHasNoKinds": "Αυτό το αρχείο δεν έχει είδη ανθρώπων (ενότητα [archetypes]). Είναι people.ini;",
       "theresNoEarlierPeopleIni": "Δεν έχει κρατηθεί προηγούμενο people.ini.",
-      "thisServerIsOnAnother": "Αυτός ο server είναι σε άλλον υπολογιστή: επεξεργάσου τους ανθρώπους των bots του από εκεί."
+      "thisServerIsOnAnother": "Αυτός ο server είναι σε άλλον υπολογιστή: άλλαξε τα «Άτομα bots» του από εκεί."
     },
     "playercfg": {
       "couldntKeepCopyOld": "Δεν ήταν δυνατό να κρατηθεί αντίγραφο του παλιού σου {{file}}: {{reason}}",
@@ -1576,7 +1576,7 @@
       "thatScreenshotCouldntBeTurned": "Δεν ήταν δυνατή η μετατροπή του στιγμιότυπου σε PNG."
     },
     "plugins": {
-      "alreadyFileCalledMy": "Υπάρχει ήδη αρχείο {{file}} στα «Τα plugins μου».",
+      "alreadyFileCalledMy": "Υπάρχει ήδη αρχείο {{file}} στον φάκελο «Τα plugins μου».",
       "alreadyFileCalledPick": "Υπάρχει ήδη αρχείο {{file}}. Διάλεξε άλλο όνομα.",
       "amxModXIsnt": "Το AMX Mod X δεν είναι ακόμα εγκατεστημένο στο παιχνίδι σου. Εγκατάστησε πρώτα τα βασικά (σελίδα «Mods»).",
       "amxModXIsntInstalled": "Το AMX Mod X δεν είναι ακόμα εγκατεστημένο στο παιχνίδι σου. Εγκατάστησε πρώτα τα βασικά.",
@@ -1587,7 +1587,7 @@
       "compilerStoppedCrossover": "Ο compiler σταμάτησε στη μέση (συμβαίνει πού και πού στο CrossOver). Δοκίμασε ξανά.",
       "couldntAdd": "Δεν ήταν δυνατή η προσθήκη του {{file}} ({{reason}}).",
       "couldntFindYourGames": "Δεν βρέθηκε η εγκατάσταση του παιχνιδιού σου για να τρέξει ο compiler. Στήσε πρώτα το παιχνίδι στη σελίδα «Εγκατάσταση».",
-      "couldntMakeMyPlugins": "Δεν ήταν δυνατή η δημιουργία του «Τα plugins μου» ({{reason}}).",
+      "couldntMakeMyPlugins": "Δεν ήταν δυνατή η δημιουργία του φακέλου «Τα plugins μου» ({{reason}}).",
       "couldntMakeTheBuildFolder": "Δεν ήταν δυνατή η δημιουργία του φακέλου build ({{reason}}).",
       "couldntMakeTheFolder": "Δεν ήταν δυνατή η δημιουργία του φακέλου ({{reason}}).",
       "couldntRead": "Δεν ήταν δυνατή η ανάγνωση του {{path}} ({{reason}}).",
@@ -1598,14 +1598,14 @@
       "didntCompileErrorsFix_one": "Απέτυχε η μεταγλώττιση: {{count}} σφάλμα για διόρθωση.",
       "didntCompileErrorsFix_other": "Απέτυχε η μεταγλώττιση: {{count}} σφάλματα για διόρθωση.",
       "fileIsntGameNothing": "Αυτό το αρχείο δεν είναι στο παιχνίδι σου, οπότε δεν υπάρχει κάτι για επαναφορά: χρησιμοποιείται το αντίγραφο του Loner-Strike.",
-      "filesMyPluginsRenamed": "Εδώ μετονομάζονται μόνο αρχεία στο «Τα plugins μου».",
+      "filesMyPluginsRenamed": "Εδώ μετονομάζονται μόνο αρχεία στον φάκελο «Τα plugins μου».",
       "folderIsntOnePlugin": "Αυτός ο φάκελος δεν είναι από αυτούς που χρησιμοποιεί το Στούντιο plugins.",
       "gameAlreadyPluginCalled": "Το παιχνίδι σου έχει ήδη plugin {{name}}.amxx που δεν το έβαλε το Στούντιο plugins. Αποθήκευσε το δικό σου με άλλο όνομα για να το δοκιμάσεις.",
       "includeFileIsnt": "Αυτό το αρχείο include δεν υπάρχει.",
       "includeNotSaved": "Δεν ήταν δυνατή η αποθήκευση του {{inc}} εκεί ({{reason}}).",
       "keepTheSameEndingSma": "Κράτα την ίδια κατάληξη (.sma ή .inc).",
       "lonerStrikeDoesntShip": "Το Loner-Strike δεν έχει έκδοση αυτού του αρχείου για επιστροφή.",
-      "onlyFilesInMyPlugins": "Εδώ διαγράφονται μόνο αρχεία στο «Τα plugins μου».",
+      "onlyFilesInMyPlugins": "Εδώ διαγράφονται μόνο αρχεία στον φάκελο «Τα plugins μου».",
       "onlyPluginSourcesSmaCompile": "Compile γίνεται μόνο σε κώδικα plugins (.sma). Τα αρχεία include γίνονται compile μαζί με τα plugins που τα χρησιμοποιούν.",
       "pickFilesAgain": "Διάλεξε ξανά τα αρχεία.",
       "saveTheFileFirst": "Αποθήκευσε πρώτα το αρχείο.",
@@ -1693,7 +1693,7 @@
         "textUpToLettersDigits": "Κείμενο: έως 60 γράμματα, ψηφία, κενά και απλά σημεία στίξης.",
         "yesNo": "Μόνο ναι ή όχι."
       },
-      "gameAlreadyHasModeId": "Το παιχνίδι έχει ήδη mode με όνομα “{{id}}” που δεν φτιάχτηκε στο Στούντιο. Δώσε άλλο id σε αυτό το mode.",
+      "gameAlreadyHasModeId": "Το παιχνίδι έχει ήδη mode με όνομα «{{id}}» που δεν φτιάχτηκε στο Στούντιο. Δώσε άλλο id σε αυτό το mode.",
       "gameHasNoAMX": "Το παιχνίδι δεν έχει compiler του AMX Mod X. Τρέξε ξανά την εγκατάσταση («Ρυθμίσεις») και μετά κάνε compile.",
       "gameModeMenuHolds": "Το Μενού modes χωράει {{max}} modes και αυτό το παιχνίδι έχει ήδη τόσα. Αφαίρεσε πρώτα ένα.",
       "gameModeMenuIsnt": "Το Μενού modes δεν έχει στηθεί σε αυτό το παιχνίδι (δεν υπάρχει modes.ini). Τρέξε πρώτα ξανά την εγκατάσταση.",
@@ -1828,14 +1828,14 @@
     "useHttps": "Χρησιμοποίησε https:// για το {{host}}.",
     "useHttpsSiteOwn": "Χρησιμοποίησε https:// για το {{host}}. Μόνο ένα site στον δικό σου υπολογιστή (localhost) μπορεί να χρησιμοποιεί http://.",
     "waitForTheServersSetup": "Περίμενε πρώτα να ολοκληρωθεί το στήσιμο του server.",
-    "websiteDownloadsDiscordServers": "Το «Website, λήψεις και Discord» είναι για servers σε μηχάνημα Linux."
+    "websiteDownloadsDiscordServers": "Το «Ιστότοπος, λήψεις και Discord» είναι για servers σε μηχάνημα Linux."
   },
   "welcome": {
     "enterWebAddressStarts": "Γράψε διεύθυνση web που ξεκινά με https://.",
     "keepTheMessageUnderCharacters": "Κράτα το μήνυμα κάτω από {{max}} χαρακτήρες.",
-    "pageBytesGameShows": "Η σελίδα έχει {{html}} bytes και το παιχνίδι δείχνει μόνο {{max}}. Κόψε την ή φιλοξένησέ τη ως ιστοσελίδα.",
+    "pageBytesGameShows": "Η σελίδα έχει {{html}} bytes και το παιχνίδι δείχνει μόνο {{max}}. Μίκρυνέ τη ή φιλοξένησέ τη ως ιστοσελίδα.",
     "thatWebAddressDoesntLook": "Αυτή η διεύθυνση web δεν φαίνεται σωστή.",
-    "unknownStyle": "Άγνωστο στυλ.",
+    "unknownStyle": "Άγνωστο στιλ.",
     "writePageFirstPick": "Γράψε πρώτα τη σελίδα ή διάλεξε την ενσωματωμένη."
   }
 }

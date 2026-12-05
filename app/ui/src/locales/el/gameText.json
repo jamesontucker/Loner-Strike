@@ -96,7 +96,7 @@
   "presets": {
     "competitive": {
       "name": "Ανταγωνιστικό 5v5",
-      "desc": "Bots Ειδικοί, εκκίνηση με $800, σύντομοι γύροι"
+      "desc": "Bots Expert, εκκίνηση με $800, σύντομοι γύροι"
     },
     "arcade": {
       "name": "Arcade χάος",
@@ -104,7 +104,7 @@
     },
     "sniperduel": {
       "name": "Μονομαχία sniper",
-      "desc": "AWP, μόνο headshots, τρία bots Ειδικοί"
+      "desc": "AWP, μόνο headshots, τρία bots Expert"
     },
     "moonknife": {
       "name": "Μαχαιρομαχία στο φεγγάρι",
@@ -115,7 +115,7 @@
       "desc": "Zombie Plague στο σκοτάδι, γεμάτος server"
     },
     "surf": {
-      "name": "Session surf",
+      "name": "Surf session",
       "desc": "surf_ski_2 με έλεγχο στον αέρα και δωρεάν όπλα"
     },
     "practice": {

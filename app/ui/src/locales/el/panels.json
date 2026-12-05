@@ -192,7 +192,7 @@
   "hp": " · {{hp}} hp",
   "dead": " · εκτός",
   "attacking": " (επιτίθεται)",
-  "dropped": " · πέταξε {{drop}}",
+  "dropped": " · πτώση {{drop}}",
   "placeNamesNone": "Ονόματα τοποθεσιών (κανένα)",
   "areaCount_one": "{{count}} περιοχή",
   "areaCount_other": "{{count}} περιοχές",
