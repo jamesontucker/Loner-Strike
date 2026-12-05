@@ -1,0 +1,126 @@
+{
+  "modes": {
+    "classic": "폭탄 해체 & 인질 구출",
+    "csdm": "팀전, 즉시 리스폰, 무기 선택",
+    "csdm_ffa": "모두가 적, 즉시 리스폰",
+    "gungame": "킬로 무기 레벨 업",
+    "gungame_team": "팀이 레벨을 공유",
+    "gungame_solo": "두 팀, 레벨은 각자",
+    "zombie": "감염에서 살아남기",
+    "match": "스크림: /ready, 칼전, MR15, 하프 타임 진영 교체",
+    "knife": "칼만 사용",
+    "pistols": "주무기 없음",
+    "deagle": "스폰마다 데글 무료",
+    "awp": "스폰마다 AWP 무료",
+    "scoutz": "스카웃, 저중력, 공중 제어",
+    "grenadewar": "수류탄만: 던질 때마다 새로 지급",
+    "surf": "공중 제어, 무료 무기, 긴 라운드",
+    "war3": "종족, 스킬, 아이템 & 궁극기; XP 저장",
+    "hns": "T는 숨고, CT는 칼로 찾기",
+    "paintball": "한 방에 아웃, 날 죽인 사람이 죽으면 복귀",
+    "kreedz": "솔로 점프맵: 타이머, 체크포인트, 상위 15위",
+    "deathrun": "함정 작동자 한 명, 나머지는 코스를 달려요",
+    "jailbreak": "죄수와 간수: 간수장의 명령, 반란자, 마지막 요청",
+    "fun": "펀 맵: 맵 자체의 버튼, 텔레포트, 아레나, 무기",
+    "basebuilder": "기지를 짓고 좀비에게서 살아남기",
+    "soccerjam": "칼 축구: 공을 상대 골대에 차 넣기",
+    "zp5": "Sniper, Assassin, Nemesis, Survivor 등",
+    "ze": "인간은 탈출하고, 좀비는 쫓아가요",
+    "race": "카트·레이스 맵: 결승선 또는 바퀴 수, 순위는 HUD에",
+    "shero": "레벨 업해서 슈퍼히어로 선택; XP 저장",
+    "laststand": "크리처 웨이브에 맞서 기지 사수",
+    "br": "파밍하고, 자기장을 버티고, 최후의 1인이 되기",
+    "br_duo": "2인 배틀로얄: 기절하면 파트너가 일으켜요",
+    "br_squads": "4인 스쿼드 배틀로얄: 로비에서 팀 구성"
+  },
+  "modeNames": {
+    "classic": "클래식",
+    "csdm": "데스매치",
+    "csdm_ffa": "개인전",
+    "gungame": "Gun Game",
+    "gungame_team": "Gun Game (팀)",
+    "gungame_solo": "Gun Game (개인)",
+    "zombie": "Zombie Plague",
+    "match": "매치 (5v5)",
+    "knife": "칼전",
+    "pistols": "권총전",
+    "deagle": "데글전",
+    "awp": "AWP전",
+    "scoutz": "Scoutz & Knivez",
+    "grenadewar": "수류탄전",
+    "surf": "서핑",
+    "war3": "Warcraft 3",
+    "hns": "숨바꼭질",
+    "paintball": "Paintball",
+    "kreedz": "Kreedz (점프맵)",
+    "deathrun": "Deathrun",
+    "jailbreak": "탈옥",
+    "fun": "펀 모드",
+    "basebuilder": "Base Builder",
+    "soccerjam": "SoccerJam",
+    "zp5": "Zombie Plague Advanced",
+    "ze": "Zombie Escape",
+    "race": "레이싱",
+    "shero": "SuperHero",
+    "laststand": "최후의 저항",
+    "br": "배틀로얄",
+    "br_duo": "배틀로얄: 듀오",
+    "br_squads": "배틀로얄: 스쿼드"
+  },
+  "addons": {
+    "hook": {
+      "name": "갈고리 훅",
+      "desc": "키에 +hook 바인드"
+    },
+    "quakesounds": {
+      "name": "퀘이크 사운드",
+      "desc": "퍼스트 블러드, 멀티 킬..."
+    },
+    "gore": {
+      "name": "얼티밋 고어",
+      "desc": "피, 살점, 튀는 피"
+    },
+    "dice": {
+      "name": "주사위 굴리기",
+      "desc": "/rtd 입력 시 무작위 버프나 저주"
+    },
+    "parachute": {
+      "name": "낙하산",
+      "desc": "떨어질 때 점프 키 누르고 있기"
+    },
+    "roundmusic": {
+      "name": "라운드 종료 음악",
+      "desc": "승리 음악, mp3를 sound/roundsound에 넣기"
+    }
+  },
+  "presets": {
+    "competitive": {
+      "name": "경쟁전 5v5",
+      "desc": "전문가 봇, 시작 $800, 짧은 라운드"
+    },
+    "arcade": {
+      "name": "아케이드 난장판",
+      "desc": "데스매치, 레이저, 대미지 숫자, 버니합"
+    },
+    "sniperduel": {
+      "name": "저격 결투",
+      "desc": "AWP, 헤드샷만, 전문가 봇 3명"
+    },
+    "moonknife": {
+      "name": "달나라 칼전",
+      "desc": "칼, scoutzknivez 중력, 버니합"
+    },
+    "zombienight": {
+      "name": "좀비의 밤",
+      "desc": "어둠 속 Zombie Plague, 꽉 찬 서버"
+    },
+    "surf": {
+      "name": "서핑 세션",
+      "desc": "surf_ski_2, 공중 제어, 무료 무기"
+    },
+    "practice": {
+      "name": "느긋한 연습",
+      "desc": "쉬운 봇, $16000, 무한 탄약"
+    }
+  }
+}
