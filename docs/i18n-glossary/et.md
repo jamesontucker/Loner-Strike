@@ -331,3 +331,19 @@ Estonian players call a config.
 
 | English | Estonian |
 |---|---|
+| AI & voice (server tab) | TI ja hääl |
+| chat (in game) | chat (gen. chati, ill. chatti: "kirjutab chatti"); chat verb = chattima |
+| personality (bots) | iseloom (levels Lihtne / Mahe / Tavaline / Tugev / Liialdatud) |
+| written lines (bot chat) | kirjutatud laused |
+| voice callouts | hääl-callid |
+| Kill all / Kick all | Tapa kõik / Kicki kõik |
+| tilt | tilt (tiltima) |
+| Jailbreak prisoners / guards / warden | vangid / valvurid / vanglaülem |
+| Kevlar and helmet / auto shotgun | Kevlar ja kiiver / automaatne haavlipüss |
+| god mode | jumalarežiim |
+| slay / slap / freeze / unfreeze (menu) | Tapa / Laksa / Külmuta / Sulata |
+| ban lengths | Bänni 1 tunniks / 1 päevaks / 1 nädalaks / igaveseks |
+| owner / VIP | omanik / VIP (VIP-iks) |
+| kind of people / trait / weight / regular | inimese tüüp / omadus / kaal / püsimängija (bot: püsibot) |
+| salty / tilty / chill / show-off | soolane / tiltiv / rahulik / eputaja |
+| rusher / roamer / lurker / camper / knifer | rusher / rändur / lurker / kämper / noamees |
