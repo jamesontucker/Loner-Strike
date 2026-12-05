@@ -1117,7 +1117,7 @@
     }
   },
   "mp_freezetime": {
-    "name": "Freeze time",
+    "name": "Време за замразяване",
     "options": {
       "0": "0 с",
       "1": "3 с",

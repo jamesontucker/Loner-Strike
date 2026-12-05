@@ -103,7 +103,7 @@ file names, key names in `{{...}}`, MR12/MR15, HLTV, RCON, UPnP, SteamID, FastDL
 | spawn protection | защита при респаун | |
 | buy / buy time / buy menu | купуване / време за купуване / меню за купуване | |
 | money | пари | $16,000 kept |
-| freeze time | време за замразяване (freeze time) | `mp_freezetime` |
+| freeze time | време за замразяване (freeze time) | `mp_freezetime`. Labels (the setting, Studio nodes): „Време за замразяване“; in running text players say „freeze time“ (Latin), as in „при следващото freeze time“ |
 | round time / time limit | време на рунда / лимит на времето | |
 | warmup | загрявка | |
 | knife / knife round | нож / рунд на нож | Knife arena „Арена с ножове“ |
