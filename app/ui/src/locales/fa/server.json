@@ -252,7 +252,7 @@
     "ipv6AddressesCantUsed": "آدرس‌های IPv6 هنوز برای اشتراک قابل استفاده نیستند. از آدرس IPv4، نام میزبان یا آدرس https:// یک تونل استفاده کن.",
     "isntSteamIDLooksLike": "این SteamID نیست. شکلش این‌طور است: STEAM_0:1:12345.",
     "lonerStrikeIsntListening": "Loner-Strike گوش نمی‌دهد.",
-    "moderatorsCantKickUnknown": "ناظرها نمی‌توانند بازیکنی را که SteamID‌اش هنوز معلوم نیست کیک کنند. چند لحظهٔ دیگر دوباره امتحان کن، یا از یک ادمین بخواه.",
+    "moderatorsCantKickUnknown": "ناظرها نمی‌توانند بازیکنی را که هنوز SteamID او معلوم نیست کیک کنند. چند لحظهٔ دیگر دوباره امتحان کن، یا از یک ادمین بخواه.",
     "ownerHasntSetPublic": "مالک هنوز آدرس عمومی برای بازی تعیین نکرده. از او بخواه یکی تعیین کند («نمای کلی»، «آدرس عمومی»).",
     "ownersLonerStrikeAnswered": "Loner-Strike مالک جواب عجیبی داد.",
     "ownersLonerStrikeRefused": "Loner-Strike مالک رد کرد.",
