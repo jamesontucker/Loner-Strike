@@ -101,7 +101,7 @@
   "clipSaved": "Mentve: {{file}} ({{size}} MB)",
   "clipTooBig": "A Discord 10 MB-os határa fölött: válassz rövidebb részt.",
   "clipDownloading": "ffmpeg letöltése… {{got}} / {{total}} MB",
-  "clipFirstTime": "Az első klip egyszer letölti az ffmpeg-et (kb. 30 MB).",
+  "clipFirstTime": "Ha az ffmpeg nincs telepítve, az első klip letölti (kb. 30 MB).",
   "clipRetry": "Próbáld újra",
   "clipUsingInstalled": "A már telepített ffmpeg-et használja."
 }

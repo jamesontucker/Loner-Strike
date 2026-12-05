@@ -102,7 +102,7 @@
   "clipSaved": "Guardado {{file}} ({{size}} MB)",
   "clipTooBig": "Pasa de los 10 MB de Discord: elige una parte más corta.",
   "clipDownloading": "Descargando ffmpeg… {{got}} de {{total}} MB",
-  "clipFirstTime": "El primer clip descarga ffmpeg (unos 30 MB) una sola vez.",
+  "clipFirstTime": "Si ffmpeg no está instalado, el primer clip lo descarga (unos 30 MB).",
   "clipRetry": "Intentar de nuevo",
   "clipUsingInstalled": "Usando el ffmpeg que ya tienes instalado."
 }

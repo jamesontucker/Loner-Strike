@@ -101,7 +101,7 @@
   "clipSaved": "Sparade {{file}} ({{size}} MB)",
   "clipTooBig": "Över Discords 10 MB: välj en kortare del.",
   "clipDownloading": "Laddar ner ffmpeg… {{got}} av {{total}} MB",
-  "clipFirstTime": "Det första klippet laddar ner ffmpeg (cirka 30 MB), bara en gång.",
+  "clipFirstTime": "Om ffmpeg inte är installerat laddar det första klippet ner det (cirka 30 MB).",
   "clipRetry": "Försök igen",
   "clipUsingInstalled": "Använder din installerade ffmpeg."
 }

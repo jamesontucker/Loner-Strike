@@ -324,6 +324,15 @@ impl Clip {
 
 static CLIP: Mutex<Option<Clip>> = Mutex::new(None);
 static STOP: AtomicBool = AtomicBool::new(false);
+/// Which ffmpeg the last clip used ("installed" or "downloaded"), for the clip box.
+static USED: Mutex<Option<&'static str>> = Mutex::new(None);
+
+/// What the clip box says about ffmpeg, without running anything: the last clip's, else
+/// "downloaded" when the app's copy is here, else None (the first clip may download it).
+fn used_ffmpeg() -> Option<&'static str> {
+    let used = *USED.lock().unwrap_or_else(|e| e.into_inner());
+    used.or_else(|| super::ffmpeg::ready().map(|_| "downloaded"))
+}
 
 fn update(f: impl FnOnce(&mut Clip)) {
     if let Some(c) = CLIP.lock().unwrap_or_else(|e| e.into_inner()).as_mut() {
@@ -423,7 +432,10 @@ fn tidy(p: &Plan) {
 
 fn job(p: &Plan) -> Result<(), String> {
     // ffmpeg first (the first clip downloads it), so a failed download costs no game start
-    let ffmpeg = match super::ffmpeg::installed().or_else(super::ffmpeg::ready) {
+    // (an installed one is looked for, and run, only here: making a clip)
+    let installed = super::ffmpeg::installed();
+    *USED.lock().unwrap_or_else(|e| e.into_inner()) = Some(if installed.is_some() { "installed" } else { "downloaded" });
+    let ffmpeg = match installed.or_else(super::ffmpeg::ready) {
         Some(f) => f,
         None => {
             update(|c| c.phase = "downloading");
@@ -624,7 +636,7 @@ fn start(st: &Shared, places: &[Place], req: StartReq) -> Result<Value, String> 
 fn status() -> Value {
     let c = CLIP.lock().unwrap_or_else(|e| e.into_inner()).clone();
     let active = c.as_ref().is_some_and(Clip::active);
-    json!({"clip": c, "active": active, "ffmpeg": super::ffmpeg::source(), "maxSeconds": MAX_CLIP, "seconds": DEFAULT_CLIP, "limit": DISCORD})
+    json!({"clip": c, "active": active, "ffmpeg": used_ffmpeg(), "maxSeconds": MAX_CLIP, "seconds": DEFAULT_CLIP, "limit": DISCORD})
 }
 
 fn reveal() -> Result<Value, String> {

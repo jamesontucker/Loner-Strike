@@ -64,7 +64,10 @@ pub fn major(version_text: &str) -> Option<u32> {
     digits.parse().ok()
 }
 
-/// Where an installed ffmpeg may be: PATH first, then the package managers' usual places.
+/// Where an installed ffmpeg may be, only places another account can't plant one: the user's
+/// PATH, their own profile (winget's per-user links and packages, Scoop), and on a Mac
+/// Homebrew's folders and on Linux /usr/bin. Not C:\ffmpeg or any other folder an ordinary
+/// user could make outside their own profile.
 fn installed_places() -> Vec<PathBuf> {
     let mut v: Vec<PathBuf> = crate::sys::find_tool("ffmpeg").into_iter().collect();
     let env = |k: &str| std::env::var_os(k).map(PathBuf::from);
@@ -80,25 +83,50 @@ fn installed_places() -> Vec<PathBuf> {
                 }
             }
         }
-        if let Some(p) = env("ProgramData") {
-            v.push(p.join(r"chocolatey\bin\ffmpeg.exe"));
-        }
         if let Some(h) = env("USERPROFILE") {
             v.push(h.join(r"scoop\apps\ffmpeg\current\bin\ffmpeg.exe"));
             v.push(h.join(r"scoop\shims\ffmpeg.exe"));
         }
-        v.push(PathBuf::from(r"C:\ffmpeg\bin\ffmpeg.exe"));
+    } else if cfg!(target_os = "macos") {
+        v.push(PathBuf::from("/opt/homebrew/bin/ffmpeg"));
+        v.push(PathBuf::from("/usr/local/bin/ffmpeg"));
     } else {
-        for d in ["/opt/homebrew/bin", "/usr/local/bin", "/usr/bin", "/snap/bin", "/opt/local/bin"] {
-            v.push(Path::new(d).join("ffmpeg"));
-        }
+        v.push(PathBuf::from("/usr/bin/ffmpeg"));
     }
     let mut seen = Vec::new();
     v.retain(|p| p.is_file() && !seen.contains(p) && {
         seen.push(p.clone());
         true
     });
+    v.retain(|p| trusted(p));
     v
+}
+
+/// On a Mac and Linux: a program file owned by this user or root that nobody else can write
+/// (no group or world write), in a folder owned by this user or root that isn't
+/// world-writable. Elsewhere (Windows): the places above are the user's own or on PATH.
+fn trusted(p: &Path) -> bool {
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::MetadataExt;
+        // SAFETY: getuid has no preconditions
+        let me = unsafe { libc::getuid() };
+        // (a symlink, as Homebrew's: what it points at, and the folder it's listed in)
+        let (Ok(file), Some(Ok(dir))) = (std::fs::metadata(p), p.parent().map(std::fs::metadata)) else { return false };
+        let real_dir = std::fs::canonicalize(p).ok().and_then(|r| r.parent().map(std::fs::metadata)).and_then(Result::ok);
+        owner_ok(file.uid(), file.mode(), me, 0o022) && owner_ok(dir.uid(), dir.mode(), me, 0o002) && real_dir.is_some_and(|d| owner_ok(d.uid(), d.mode(), me, 0o002))
+    }
+    #[cfg(not(unix))]
+    {
+        let _ = p;
+        true
+    }
+}
+
+/// Owned by `me` or root, and none of the `forbidden` write bits (0o022: group and world;
+/// 0o002: world) set in `mode`.
+pub fn owner_ok(uid: u32, mode: u32, me: u32, forbidden: u32) -> bool {
+    (uid == me || uid == 0) && mode & forbidden == 0
 }
 
 /// Fit for clips: runs, version 5 or newer, GIF and an H.264 encoder.
@@ -113,35 +141,14 @@ fn fit(p: &Path) -> bool {
     has("gif") && ["libx264", "h264_videotoolbox", "h264_mf", "h264_nvenc", "h264_qsv", "h264_amf", "libopenh264"].iter().any(|n| has(n))
 }
 
-/// The installed ffmpeg to use, if there's a fit one (looked for at most once a minute: it
-/// runs each candidate). LS_FFMPEG_NO_SYSTEM=1 leaves it out (tests of the download).
+/// The installed ffmpeg to use, if there's a fit one. It runs each candidate, so it's only
+/// called when a clip is being made, never from a status or listing route.
+/// LS_FFMPEG_NO_SYSTEM=1 leaves it out (tests of the download).
 pub fn installed() -> Option<PathBuf> {
-    use std::sync::Mutex;
-    use std::time::Instant;
-    static SEEN: Mutex<Option<(Instant, Option<PathBuf>)>> = Mutex::new(None);
     if std::env::var_os("LS_FFMPEG_NO_SYSTEM").is_some() {
         return None;
     }
-    let mut g = SEEN.lock().unwrap_or_else(|e| e.into_inner());
-    if let Some((t, p)) = g.as_ref() {
-        if t.elapsed() < Duration::from_secs(60) {
-            return p.clone();
-        }
-    }
-    let found = installed_places().into_iter().find(|p| fit(p));
-    *g = Some((Instant::now(), found.clone()));
-    found
-}
-
-/// Which ffmpeg a clip would use now: "installed", "downloaded", or None (it'll download).
-pub fn source() -> Option<&'static str> {
-    if installed().is_some() {
-        Some("installed")
-    } else if ready().is_some() {
-        Some("downloaded")
-    } else {
-        None
-    }
+    installed_places().into_iter().find(|p| fit(p))
 }
 
 /// The downloaded ffmpeg, when it's here and was checked.
@@ -201,5 +208,39 @@ mod tests {
         assert_eq!(major("ffmpeg version N-112345-gabc"), None);
         assert_eq!(major("something else"), None);
         assert!(build().is_some());
+    }
+
+    #[test]
+    fn only_files_nobody_else_can_write() {
+        // the user's own, or root's
+        assert!(owner_ok(501, 0o100755, 501, 0o022));
+        assert!(owner_ok(0, 0o100755, 501, 0o022));
+        // another account's
+        assert!(!owner_ok(502, 0o100755, 501, 0o022));
+        // group- or world-writable file
+        assert!(!owner_ok(501, 0o100775, 501, 0o022));
+        assert!(!owner_ok(0, 0o100757, 501, 0o022));
+        // a folder may be group-writable (Homebrew's admin group), not world-writable
+        assert!(owner_ok(501, 0o40775, 501, 0o002));
+        assert!(!owner_ok(0, 0o41777, 501, 0o002));
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn permissions_on_real_files() {
+        use std::os::unix::fs::PermissionsExt;
+        let dir = crate::sys::make_temp_dir(&std::env::temp_dir(), "ls-ffmpeg-perm").unwrap();
+        std::fs::set_permissions(&dir, std::fs::Permissions::from_mode(0o755)).unwrap();
+        let f = dir.join("ffmpeg");
+        std::fs::write(&f, b"#!/bin/sh\n").unwrap();
+        std::fs::set_permissions(&f, std::fs::Permissions::from_mode(0o755)).unwrap();
+        assert!(trusted(&f));
+        std::fs::set_permissions(&f, std::fs::Permissions::from_mode(0o775)).unwrap();
+        assert!(!trusted(&f));
+        std::fs::set_permissions(&f, std::fs::Permissions::from_mode(0o755)).unwrap();
+        std::fs::set_permissions(&dir, std::fs::Permissions::from_mode(0o777)).unwrap();
+        assert!(!trusted(&f));
+        std::fs::set_permissions(&dir, std::fs::Permissions::from_mode(0o755)).unwrap();
+        let _ = std::fs::remove_dir_all(&dir);
     }
 }

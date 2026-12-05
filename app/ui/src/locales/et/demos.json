@@ -101,7 +101,7 @@
   "clipSaved": "Salvestatud {{file}} ({{size}} MB)",
   "clipTooBig": "Üle Discordi 10 MB: vali lühem osa.",
   "clipDownloading": "Laen alla ffmpeg'i… {{got}} / {{total}} MB",
-  "clipFirstTime": "Esimene klipp laeb ffmpeg'i alla (umbes 30 MB) ainult üks kord.",
+  "clipFirstTime": "Kui ffmpeg pole installitud, laeb esimene klipp selle alla (umbes 30 MB).",
   "clipRetry": "Proovi uuesti",
   "clipUsingInstalled": "Kasutatakse sinu installitud ffmpeg'i."
 }

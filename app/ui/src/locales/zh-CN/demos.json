@@ -100,7 +100,7 @@
   "clipSaved": "已保存 {{file}}（{{size}} MB）",
   "clipTooBig": "超过了 Discord 的 10 MB：请选更短的片段。",
   "clipDownloading": "正在下载 ffmpeg… {{got}} / {{total}} MB",
-  "clipFirstTime": "第一次制作短片时会下载一次 ffmpeg（约 30 MB）。",
+  "clipFirstTime": "如果没有安装 ffmpeg，第一次制作短片时会下载它（约 30 MB）。",
   "clipRetry": "重试",
   "clipUsingInstalled": "正在使用你已安装的 ffmpeg。"
 }

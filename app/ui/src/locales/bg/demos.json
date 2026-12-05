@@ -101,7 +101,7 @@
   "clipSaved": "Запазено: {{file}} ({{size}} MB)",
   "clipTooBig": "Над 10 MB за Discord: избери по-кратка част.",
   "clipDownloading": "Изтеглям ffmpeg… {{got}} от {{total}} MB",
-  "clipFirstTime": "Първият клип изтегля ffmpeg веднъж (около 30 MB).",
+  "clipFirstTime": "Ако ffmpeg не е инсталиран, първият клип го изтегля (около 30 MB).",
   "clipRetry": "Опитай пак",
   "clipUsingInstalled": "Използва се инсталираният у теб ffmpeg."
 }

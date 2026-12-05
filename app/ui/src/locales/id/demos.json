@@ -100,7 +100,7 @@
   "clipSaved": "{{file}} disimpan ({{size}} MB)",
   "clipTooBig": "Lebih dari 10 MB milik Discord: pilih bagian yang lebih pendek.",
   "clipDownloading": "Mengunduh ffmpeg… {{got}} dari {{total}} MB",
-  "clipFirstTime": "Klip pertama mengunduh ffmpeg sekali (sekitar 30 MB).",
+  "clipFirstTime": "Jika ffmpeg belum terpasang, klip pertama akan mengunduhnya (sekitar 30 MB).",
   "clipRetry": "Coba lagi",
   "clipUsingInstalled": "Menggunakan ffmpeg yang sudah kamu instal."
 }
