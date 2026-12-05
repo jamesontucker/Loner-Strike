@@ -98,7 +98,7 @@ present" where Croatian uses the infinitive: „moraš spremiti“, not „mora�
 | Kevlar | pancir (Kevlar) | Kevlar + helmet = pancir + kaciga |
 | primary weapons | primarno oružje | |
 | bunnyhop | bhop / bunny hop | |
-| camp | kampati / kamper | camping spot = mjesto za kampanje |
+| camp | kampati / kamper / kampiranje | camping spot = mjesto za kampiranje (never „kampanja“, that's a campaign) |
 | rush | rush / rushati | |
 | eco | eco | eco round = eco runda |
 | clutch | clutch | |
@@ -226,7 +226,74 @@ Veterani · Locked in Puna koncentracija · Gods Bogovi · Hackers Čiteri.
 
 Use on your phone Koristi na mobitelu · Run full setup Pokreni potpuno postavljanje · Who can join Tko
 se može pridružiti (Anyone with the address Svatko s adresom · Listed on Steam Na popisu Steama) ·
-Backups & defaults Kopije i zadano · Learn this map Nauči botove ovu mapu · bot brain mozak botova ·
+Backups & defaults Kopije i zadano · Learn this map Nauči botove ovoj mapi (naučiti koga čemu: dative) · Teach bots maps Nauči botove mape · bot brain mozak botova ·
 Valve's server files Valveove datoteke servera · crash rušenje (crash) · listed / unlisted na popisu /
 izvan popisa · report prijava · chat log zapisnik chata · creation kreacija · creature stvorenje ·
 wave val · Shared control Zajedničko upravljanje · Health (tab) Stanje · Overview Pregled.
+
+## Settled while translating, batch 2 (keep consistent)
+
+- **Loner-Strike** declines like a masculine noun where natural (Loner-Strikea, Loner-Strikeu, s
+  Loner-Strikeom); prefer „aplikacija Loner-Strike“ or a genitive („datoteke Loner-Strikea“). Treated as
+  masculine (program): „Loner-Strike je otvoren“.
+- **Gender-neutral checklist** (re-check every namespace): no „si spremio/dodao/napravio/instalirao“,
+  „siguran“, „sam“ (alone), „prijavljen“ for the user; use „ručno dodane“, „tvoje djelo“, „nakon tvoje
+  instalacije“, „Sigurno?“, „ručno“, passive („Spremljeno“, „Izbrisano: X“). For other people too:
+  activity log lines are nominal/passive („Server pokrenut“, „Ban na 5 minuta: X“, „Igrač izbačen“);
+  invite text in 1st person avoids past tense („mreža koju dijelim s tobom“).
+- Toasts with a name: colon form „Brisanje: {{name}}…“, „Uklonjeno: {{name}}“, „Spremljeno: {{name}}“.
+- Busy: Obrada… (Working), Pokretanje…, Zaustavljanje…, Restartanje…, Pridruživanje…, Upit ruteru…
+- Couldn't X ({{reason}}) = „X nije uspjelo ({{reason}}).“ with a verbal noun subject: „Spremanje
+  postavke nije uspjelo (…)“, „Čitanje {{path}} nije uspjelo (…)“; Couldn't reach X = „X nije dostupan“.
+- `{{what}}` nouns (caps.what.*, tools.editor.what.*) in colon form: „{{what}}: čitanje nije uspjelo.“,
+  „{{what}}: vrijednost je izvan raspona.“
+- restart = restart / restartati (Restartaj, Restartanje…); reinstall = ponovno instaliraj; repair =
+  Popravi; rebuild = ponovno izgradi; wipe and rebuild = Obriši i izgradi ponovno.
+- server terms: machine stroj · provider pružatelj usluge · join password lozinka za ulaz · console
+  password lozinka konzole · start options opcije pokretanja · listen address adresa slušanja · tick rate
+  tickrate · Valve's server files Valveove datoteke servera · daily restart dnevni restart · uptime radi
+  {{m}} min · crash rušenje · Health (tab) Stanje · Who can join Tko se može pridružiti · Direct Izravno ·
+  This network Ova mreža · Anyone with the address Svatko s adresom · Listed on Steam Na popisu Steama ·
+  Website, downloads & Discord Web stranica, preuzimanja i Discord · Fast downloads Brza preuzimanja ·
+  mirror mirror · relay relej · webhook webhook · Rotation & extras Rotacija i dodaci · fill-ins umetci.
+- sharing: Shared control Zajedničko upravljanje · helper pomoćnik · invite pozivnica · take away access
+  oduzmi pristup · What people changed Što su ljudi promijenili · activity log zapisnik aktivnosti ·
+  claim preuzimanje (server) · supporters podržavatelji · Loner-Strike roles Uloge Loner-Strikea.
+- roles in sentences: „ima ulogu admina“, „Dati {{name}} ulogu admina?“ (no declined placeholders).
+- moderation: report prijava · chat log zapisnik chata · mute utišaj / utišavanje · gag (chat+voice)
+  utišavanje chata i glasa · unban ukloni ban · vote kick / vote ban Votekick / Voteban · Away & ping AFK i
+  ping · Join messages Poruke o ulasku.
+- community: creation kreacija · publish objavi / Objava (tab) · package paket · remix remiks (remiksaj) ·
+  credits zasluge · permission dopuštenje · badges značke: Works with bots Radi s botovima, Checked with
+  bots Provjereno s botovima, Featured Istaknuto, Made with Loner-Strike Napravljeno u Loner-Strikeu,
+  Must fix Obavezno popraviti, Worth a look Vrijedi pogledati · unlist / list again Makni s popisa / Vrati
+  na popis · Try it Isprobaj · Get Nabavi · Installed Instalirano · Yours Tvoje · "by X" „ · autor: X“ ·
+  likes lajkovi · GameBanana UI words (Technical, Tags, Custom Tag, Authors, Credits, Prefabs, Skins) kept.
+- maps: favorite omiljena · hidden skrivena · pack paket · Re-learn Nauči ponovno · cover card naslovna
+  kartica · overview overview (radar) · nav for bots nav za botove · map knowledge znanje o mapi.
+- editor: face ploha · corner/vertex vrh · brush brush (brushevi) · entity entitet · prefab prefab
+  (prefabi) · visgroup visgrupa · cordon box kordon okvir · leak leak · shear naginjanje · extrude
+  izvući · hollow izdubiti · grid mreža · snap poravnanje na mrežu · carve izrezati · merge spojiti ·
+  Line {{line}}: Redak {{line}}: · expected očekivano · compile kompajliraj / kompajler.
+- Studio: node čvor · Function Funkcija · Macro Makro · struct struktura · enum enum · data table tablica
+  podataka · variable varijabla · snippet isječak · library (Studio/prefabs) zbirka, library item
+  stavka zbirke · My mode (panel) Moj način · Details Detalji · Custom Event vlastiti događaj · Timeline
+  vremenska crta · map marker oznaka mape · map kit komplet za mape · debugger debugger · Tick Tick ·
+  Update (pin) Ažuriranje.
+- tools: Map doctor Doktor mapa · Map simulator Simulator mapa · Sprite maker Izrada spriteova · hidden
+  server skriveni server · simulation simulacija · bot-minute bot-minuta · stuck zapeli · fall pad.
+- Plugin Studio: My plugins Moji plugini · include file include datoteka · native/forward/stock kept ·
+  template predložak · game log log igre · Try it in my game Isprobaj u mojoj igri.
+- people: kind of people vrsta ljudi · trait osobina · weight težina · regular stalni (igrač) · Never
+  together Nikad zajedno · archetype names masculine generic nouns (Kamper, Nožar, Stari mačak, AWP kurva).
+- Option labels (match GMS_* in the game file): bot_quota_mode Fiksno / Popuni server / Po čovjeku ·
+  bot_chatter Minimalno / Radio / Bez · Remove Ukloni · gm_moderotate Igrači glasaju / Sljedeći s popisa /
+  Nasumično s popisa · gm_mood Toksično / Prijateljski · personality Obična (Blaga, Normalna, Jaka,
+  Pretjerana) · „Botovi smiju biti bezobrazni“ · „Zaštita na spawnu“ · gm_botchat_obey Na svoj način /
+  Uglavnom / Uvijek · gm_hack_level Prikriveno / Miješano / Rage · How blatant Koliko očito · Random
+  (spawns) Nasumično.
+- getMore: section `.lower` forms are nominative plural, used in colon forms („Traži: {{what}}“).
+- Windows/macOS UI in Croatian: Postavke, Mreža i internet, Privatna mreža · Sigurnost sustava Windows ›
+  Dopusti aplikaciji prolaz kroz vatrozid · Postavke sustava, Mreža, Vatrozid · Dopusti · Smeće (Trash) ·
+  Postavke sustava Windows, Aplikacije · iOS: Dijeli, Dodaj na početni zaslon.
+- The game's own English menus stay English: New Game, Find Servers, LAN.
