@@ -1,0 +1,19 @@
+{
+  "anglesWatched": "Bekeken hoeken",
+  "sees": "Ziet",
+  "corners": "Hoeken",
+  "areas_one": "{{count}} gebied",
+  "areas_other": "{{count}} gebieden",
+  "hp": "{{name}} · {{hp}} HP",
+  "likeGameLightColors": "Zoals het spel: het licht, de kleuren, de lucht, het water en de doorzichtige delen zoals Counter-Strike ze tekent, met de eigen helderheid- en gamma-instellingen van je spel. Helder: hetzelfde, maar lichter, om in donkere hoeken te kijken.",
+  "look": "Weergave",
+  "openAround": "Ruimte rondom",
+  "reading": "Bezig met lezen van {{map}}…",
+  "preparedNewerLonerStrike": "Dit is voorbereid door een nieuwere Loner-Strike. Werk de app bij om het te bekijken.",
+  "unitsAverage": "Gemiddeld {{round}} units",
+  "damagedMap": "De 3D-gegevens van deze map konden niet gelezen worden. Het mapbestand is misschien beschadigd.",
+  "navArea": "Navgebied {{id}}",
+  "navAreaPlace": "Navgebied {{id}} · {{place}}",
+  "lookGame": "Zoals het spel",
+  "lookBright": "Helder"
+}
