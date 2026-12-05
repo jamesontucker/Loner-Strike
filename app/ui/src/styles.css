@@ -73,6 +73,10 @@ html:is(:lang(ar), :lang(fa), :lang(hi)) * { letter-spacing: normal; }
    still breaks (overflow-wrap) */
 html:lang(ko) body { word-break: keep-all; overflow-wrap: anywhere; }
 html:lang(ka) * { text-transform: none; }
+/* Georgian and Armenian have no condensed UI font (the system's is wide): the sidebar's labels a
+   size smaller, so they stay on one line and the Hosting group still fits */
+html:is(:lang(ka), :lang(hy)) .nav-item { font-size: 13.5px; gap: 8px; }
+html:lang(ka) .nav-item { font-size: 13px; letter-spacing: -0.01em; }
 
 * { box-sizing: border-box; }
 html, body, #root { height: 100%; }
@@ -1192,7 +1196,8 @@ a.btn.primary { color: var(--signal-ink); }
 
 /* ---- mods: filters and sort ------------------------------------------------------ */
 .mods-toolbar { justify-content: space-between; margin-bottom: 4px; }
-.sort { display: inline-flex; align-items: center; gap: 8px; color: var(--bone-faint); font-weight: 600; font-size: 14px; }
+.sort { display: inline-flex; flex-wrap: wrap; max-width: 100%; align-items: center; gap: 8px; color: var(--bone-faint); font-weight: 600; font-size: 14px; }
+.sort select { max-width: 100%; }
 .sort select { font: inherit; color: var(--bone); background: var(--bg); box-shadow: var(--sunken); border: 0; border-radius: 2px; padding: 5px 8px; }
 
 /* ---- get more: items without a picture, sound previews ------------------------------ */
@@ -1207,6 +1212,8 @@ a.btn.primary { color: var(--signal-ink); }
 .start-box select { min-width: 220px; font-size: 16px; padding: 8px 10px; color: var(--bone); background-color: var(--bg); box-shadow: var(--sunken); border: 0; border-radius: 2px; }
 @media (max-width: 760px), (pointer: coarse) and (max-height: 500px) { .start-box select { min-width: 0; width: 100%; } .start-box .field { flex: 1 1 100%; } }
 @media (max-width: 760px), (pointer: coarse) and (max-height: 500px) { .start-box .seg, .first-row .seg { display: grid; grid-template-columns: repeat(4, 1fr); } }
+/* Georgian and Armenian choices are too wide for four equal columns on a phone: they wrap instead */
+@media (max-width: 760px), (pointer: coarse) and (max-height: 500px) { html:is(:lang(ka), :lang(hy)) :is(.start-box, .first-row) .seg { display: flex; flex-wrap: wrap; } html:is(:lang(ka), :lang(hy)) :is(.start-box, .first-row) .seg > * { flex: 1 1 auto; } }
 
 /* ---- admins: tabs ------------------------------------------------------------------- */
 .admin-tabs { margin-bottom: -8px; } /* 24px to the section below, inside a .stack */
