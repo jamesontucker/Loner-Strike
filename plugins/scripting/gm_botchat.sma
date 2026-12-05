@@ -1369,12 +1369,16 @@ lang_hits(const msg[], l)
 	static bool:none[256]
 	if (g_OrdFrom[l] == Invalid_Array)
 		return 0
-	new n = ArraySize(g_OrdFrom[l])
+	new n = ArraySize(g_OrdFrom[l]), to[ORDER_LEN]
 	for (new i = 0; i < n; i++)
 	{
 		ArrayGetString(g_OrdFrom[l], i, from, charsmax(from))
-		// (one letter on its own says little: "a", "b", "б")
-		if (utf8_chars(from) < 2 && (from[0] & 0xFF) < 0xE0)
+		// (a word of one or two letters says little: "a", "б", "to", "da"; nor does English kept as
+		// it is)
+		if (utf8_chars(from) < 3 && (from[0] & 0xFF) < 0xE0)
+			continue
+		ArrayGetString(g_OrdTo[l], i, to, charsmax(to))
+		if (equal(from, to) || word_in(to, from))
 			continue
 		if (order_find(msg, 0, from, none, mlen, num, charsmax(num)) >= 0)
 			score += utf8_chars(from)
@@ -17241,6 +17245,80 @@ public cmd_selftest()
 		new bool:ok = contain(m, want) != -1
 		ok ? pass++ : fail++
 		server_print("[selftest] %s orders ^"%s^" -> ^"%s^" (want %s)", ok ? "PASS" : "FAIL", O[i], m, want)
+	}
+	// each language (configs/gamemodes/orders/<lang>.ini): which one it's taken as, the English it
+	// reads (an order, a group word, a fun ask, a question) and the time on a timed order
+	{
+		static const LT[][][] = {
+		{ "de", "folgt mir alle", "follow me" },
+		{ "de", "alle springen", "everyone" },
+		{ "de", "deck mich 2 minuten lang", "cover me" },
+		{ "de", "tanz mal", "dance" },
+		{ "de", "wo ist die bombe", "bomb" },
+		{ "de", "halt hier bis die bombe gelegt ist", "" },
+		{ "es", "síganme", "follow me" },
+		{ "es", "todos salten", "everyone" },
+		{ "es", "cubrime por 2 minutos", "cover me" },
+		{ "es", "bailá", "dance" },
+		{ "es", "dónde está la bomba", "bomb" },
+		{ "es", "esperá hasta que planten la bomba", "" },
+		{ "lv", "nāc līdzi", "follow me" },
+		{ "lv", "visi lēkājiet", "everyone" },
+		{ "lv", "sedz mani 2 minūtes", "cover me" },
+		{ "lv", "dejo", "dance" },
+		{ "lv", "kur ir bumba", "bomb" },
+		{ "lv", "nac lidzi", "follow me" },
+		{ "pl", "za mną", "follow me" },
+		{ "pl", "wszyscy skaczcie", "everyone" },
+		{ "pl", "osłaniaj mnie przez 2 minuty", "cover me" },
+		{ "pl", "zatańcz", "dance" },
+		{ "pl", "gdzie jest bomba", "bomb" },
+		{ "pl", "oslaniaj mnie", "cover me" },
+		{ "pt-BR", "me segue", "follow me" },
+		{ "pt-BR", "todo mundo pula", "everyone" },
+		{ "pt-BR", "me cobre por 2 minutos", "cover me" },
+		{ "pt-BR", "dança", "dance" },
+		{ "pt-BR", "cadê a bomba", "bomb" },
+		{ "pt-BR", "segura aqui até plantar a bomba", "" },
+		{ "ru", "за мной", "follow me" },
+		{ "ru", "все прыгайте", "everyone" },
+		{ "ru", "прикрой меня 2 минуты", "cover me" },
+		{ "ru", "потанцуй", "dance" },
+		{ "ru", "где бомба", "bomb" },
+		{ "ru", "za mnoy", "follow me" },
+		{ "ru", "стой тут пока не поставят бомбу", "" },
+		{ "tr", "beni takip et", "follow me" },
+		{ "tr", "herkes zıplasın", "everyone" },
+		{ "tr", "2 dakika beni koru", "cover me" },
+		{ "tr", "dans et", "dance" },
+		{ "tr", "bomba nerede", "bomb" },
+		{ "tr", "beni koru", "cover me" },
+		{ "uk", "за мною", "follow me" },
+		{ "uk", "всі стрибайте", "everyone" },
+		{ "uk", "прикрий мене 2 хвилини", "cover me" },
+		{ "uk", "потанцюй", "dance" },
+		{ "uk", "де бомба", "bomb" },
+		{ "uk", "za mnoyu", "follow me" },
+		{ "zh-CN", "跟我", "follow me" },
+		{ "zh-CN", "大家跳", "everyone" },
+		{ "zh-CN", "掩护我2分钟", "cover me" },
+		{ "zh-CN", "跳舞", "dance" },
+		{ "zh-CN", "包在哪", "bomb" },
+		{ "zh-CN", "守住直到下包", "" } }
+		static const Float:LS[] = { 0.0, 0.0, 120.0, 0.0, 0.0, -3.0, 0.0, 0.0, 120.0, 0.0, 0.0, -3.0, 0.0, 0.0, 120.0, 0.0, 0.0, 0.0, 0.0, 0.0, 120.0, 0.0, 0.0, 0.0, 0.0, 0.0, 120.0, 0.0, 0.0, -3.0, 0.0, 0.0, 120.0, 0.0, 0.0, 0.0, -3.0, 0.0, 0.0, 120.0, 0.0, 0.0, 0.0, 0.0, 0.0, 120.0, 0.0, 0.0, 0.0, 0.0, 0.0, 120.0, 0.0, 0.0, -3.0 }
+		for (new i = 0; i < sizeof LT; i++)
+		{
+			new m[192], want[64]
+			copy(m, charsmax(m), LT[i][1])
+			new l = understand(0, m, charsmax(m))
+			normalize(m)
+			copy(want, charsmax(want), LT[i][2])
+			normalize(want)
+			new Float:secs = order_secs(m)
+			new bool:ok = equal(LS_LANG_DIR[l], LT[i][0]) && (!want[0] || contain(m, want) != -1) && (LS[i] == 0.0 || floatabs(secs - LS[i]) < 0.01)
+			ok ? pass++ : fail++
+			server_print("[selftest] %s %s ^"%s^" -> %s ^"%s^" %.0f", ok ? "PASS" : "FAIL", LT[i][0], LT[i][1], LS_LANG_DIR[l], m, secs)
+		}
 	}
 	// orders said by voice or typed: what each is taken as (none of them small talk); I_ values,
 	// up to three, 0 for none
