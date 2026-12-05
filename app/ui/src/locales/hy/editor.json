@@ -2011,6 +2011,246 @@
     "setUpTheGame": "Տեղադրիր խաղը այս համակարգչում՝ դրա տեքստուրաները տեսնելու համար։",
     "clickToPickDrag": "Սեղմիր՝ ընտրելու համար։ Քաշիր ընտրվածի նիստը՝ այն հրելու կամ քաշելու համար։",
     "dragACornerYellow": "Քաշիր ընտրված բրաշի գագաթը (դեղին), կողը (կապույտ) կամ նիստը (մանուշակագույն)։ Shift+սեղմումն ընտրում է մի քանիսը, սլաքները տեղաշարժում են դրանք։ Բրաշները մնում են ուռուցիկ։",
-    "dragOnTheFloor": "Քաշիր հատակի վրա (կամ բրաշի վրա)՝ տուփ նկարելու համար։"
+    "dragOnTheFloor": "Քաշիր հատակի վրա (կամ բրաշի վրա)՝ տուփ նկարելու համար։",
+    "dragBetweenTwoPoints": "Քաշիր երկու կետի միջև՝ հեռավորությունը չափելու համար։",
+    "putEveryCorner": "Բոլոր գագաթները դնել {{grid}} միավորանոց ցանցի վրա",
+    "turn90RoundShift": "Պտտել 90° {{axis}}-ի շուրջ (Shift՝ հակառակ ուղղությամբ)",
+    "worksWithTextureLock": "Աշխատում է միացված տեքստուրայի կողպումով",
+    "dragFromOnePoint": "Քաշիր մի կետից մյուսը։",
+    "clickTheSecondPoint": "Սեղմիր երկրորդ կետի վրա (կտրվածքը հետևում է կուրսորին)։",
+    "clickTwoPoints": "Նախ սեղմիր երկու կետի վրա 2D տեսքում․ կտրվածքը գնում է այդ գծով",
+    "oneBrushAroundAll": "Մեկ բրաշ բոլոր ընտրվածների շուրջ",
+    "pickExactlyOneBrush": "Ընտրիր ուղիղ մեկ բրաշ․ դրա ձևը կտրվում է մյուսներից",
+    "pickTheThings_one": "Ընտրել դրա {{count}} տարրը",
+    "pickTheThings_other": "Ընտրել դրա {{count}} տարրերը",
+    "clickAFloor": "Քարտեզի հուշումներ բոտերի համար, ինչպես վեյփոինթները․ սեղմիր հատակի վրա՝ «Հուշումներ» վահանակում ընտրված տեսակը տեղադրելու համար, սեղմիր հուշման վրա՝ այն ընտրելու համար։",
+    "facetsRoundTheMiddle": "Նիստեր կենտրոնի շուրջ (4-32)",
+    "howManyPieces3": "Քանի կտոր (3-64)",
+    "showEverythingBrings": "Առայժմ թաքցնել ընտրվածը («Ցույց տալ ամեն ինչ»-ը հետ կբերի)",
+    "brush": "Բրաշ",
+    "worldBrushesCount": "World բրաշներ ({{count}})",
+    "sides364": "Կողմեր (3-64)"
+  },
+  "sceneExtras": {
+    "cameraStoredPressToCome": "№ {{number}} տեսախցիկը պահված է։ Սեղմիր {{number}}՝ այստեղ վերադառնալու համար։",
+    "noCameraYetCtrlStores": "№ {{number}} տեսախցիկ դեռ չկա։ Ctrl+{{number}}-ը պահում է այն։"
+  },
+  "inspectMenu": {
+    "copyAndPaste": "Պատճենել և տեղադրել"
+  },
+  "viewportMenu": {
+    "editWhatsPicked": "Խմբագրել ընտրվածը"
+  },
+  "panes": {
+    "oneView": "Մեկ տեսք",
+    "n3dTopFrontAndSide": "3D, վերևից, առջևից և կողքից՝ միաժամանակ, ինչպես Hammer-ում",
+    "oneBigViewAndThree": "Մեկ մեծ և երեք փոքր տեսք",
+    "twoViewsSideBySide": "Երկու տեսք կողք կողքի",
+    "single": "Մեկ",
+    "quad": "Չորս",
+    "two": "Երկու"
+  },
+  "extrude": {
+    "dragOutwardsToPullOut": "Քաշիր դուրս՝ նոր բրաշ դուրս քաշելու համար",
+    "newCorner": "Նոր գագաթ՝ {{map}}",
+    "pickTwoOrMoreCorners": "Ընտրիր մեկ բրաշի երկու կամ ավելի գագաթ՝ միավորելու համար։",
+    "extrudeUnits": "Արտամղել {{units}} միավոր"
+  },
+  "dockState": {
+    "left": "Ձախ",
+    "right": "Աջ",
+    "rightLower": "Աջ, ներքև",
+    "bottom": "Ներքև",
+    "defaultUnrealLike": "Լռելյայն (Unreal-ի պես)",
+    "outlineAboveInspect": "«Կառուցվածք»-ը «Ինսպեկտոր»-ի վերևում՝ աջ կողմում, «Բովանդակություն»-ը, «Խաղընթաց»-ը և մնացածը՝ ներքևում",
+    "hammer": "Hammer",
+    "propertiesAndTextures": "Հատկություններն ու տեքստուրաները՝ աջում, ստուգումներն ու կոմպիլյացիան՝ ներքևում, չորս տեսքերով",
+    "allOnTheRight": "Բոլորը աջում",
+    "everyPanelAsATab": "Յուրաքանչյուր վահանակ՝ որպես ներդիր աջում (հին դասավորությունը)"
+  },
+  "dropToFloor": {
+    "pickSomethingToDrop": "Ընտրիր ինչ-որ բան՝ իջեցնելու համար։",
+    "theresNothingUnder": "Դրա տակ ոչինչ չկա, որի վրա իջնի։",
+    "onTheFloorAlready": "Այն արդեն հատակին է։"
+  },
+  "extras": {
+    "dropItOnTheMap": "Գցիր այն քարտեզի վրա տեսքում։",
+    "modesKitIsntInstalled": "Այդ ռեժիմի հավաքածուն այլևս տեղադրված չէ։"
+  },
+  "cheatSheet": {
+    "fixed": {
+      "arrowsPageUpDown": "Սլաքներ, Page Up/Down",
+      "nudgeWhatsPickedOne": "Տեղաշարժել ընտրվածը ցանցի մեկ քայլով («Գագաթ» գործիքում՝ գագաթները, «Տեքստուրա» գործիքում՝ տեքստուրաները)",
+      "altHold": "Alt (պահել)",
+      "ignoreTheGridWhile": "Անտեսել ցանցը քաշելիս",
+      "esc": "Esc",
+      "clearWhatsPicked": "Մաքրել ընտրվածը կամ մոռանալ կիսատ կտրման կետերը",
+      "goToKeep": "Անցնել տեսախցիկի նշանին / պահել այն (3D տեսք)",
+      "tabEnter": "Tab / Enter",
+      "clipToolWhichSide": "«Կտրում» գործիք՝ որ կողմն է մնում / կտրել",
+      "shiftDragTheGizmo": "Shift+քաշել գիզմոն",
+      "dragCopiesLeave": "Քաշելով պատճենել, բնօրինակները թողնել",
+      "doubleClickAPanes": "Կրկնակի սեղմում պատուհանի վերնագրին",
+      "maximizeItPut": "Մեծացնել / վերադարձնել",
+      "dragOnEmptySpace": "Քաշել դատարկ տեղում",
+      "boxSelectFlatViews": "Ընտրել տուփով (հարթ տեսքերում՝ ցանկացած տեղից, բացի ընտրված բրաշից)։ Աջ՝ ամբողջովին ներսում, ձախ՝ դիպչող",
+      "shiftCtrlBox": "Shift / Ctrl+տուփ",
+      "addToTakeAway": "Ավելացնել ընտրությանը / հանել ընտրությունից",
+      "escWhileBoxing": "Esc՝ տուփ նկարելիս",
+      "cancelTheBox": "Չեղարկել տուփը",
+      "textureToolBox": "«Տեքստուրա» գործիք, տուփ",
+      "pickFaces": "Ընտրել նիստեր",
+      "dragAContent": "Քաշել «Բովանդակություն»-ի կամ «Խաղընթաց»-ի քարտը",
+      "placeAModelSprite": "Տեղադրել մոդել, սփրայթ, ձայն, պրեֆաբ կամ կոմպոնենտ (Alt՝ առանց ցանցի)",
+      "shiftClickPlace": "Shift+սեղմում (Տեղադրել)",
+      "keepPlacingEscStops": "Շարունակել տեղադրել․ Esc-ը կանգնեցնում է",
+      "vertexTool": "«Գագաթ» գործիք",
+      "dragCornersYellowEdges": "Քաշել գագաթները (դեղին), կողերը (կապույտ), նիստերը (մանուշակագույն)",
+      "cameraMarkKeys": "1-9 / Ctrl+1-9"
+    }
+  },
+  "navHelp": {
+    "rightMouseHoldMouse": "Մկնիկի աջ կոճակ (պահել) + մկնիկ",
+    "lookAround": "Նայել շուրջը",
+    "rightMouseW": "Մկնիկի աջ կոճակ + W A S D",
+    "flyQDownE": "Թռչել (Q՝ ներքև, E՝ վեր, Shift՝ ավելի արագ)",
+    "rightMouseScroll": "Մկնիկի աջ կոճակ + անիվ",
+    "cameraSpeedShown": "Տեսախցիկի արագություն (ցույց է տրվում տեսքում)",
+    "leftDragOnEmpty": "Ձախ քաշում դատարկ տեղում",
+    "moveForwardBack": "Առաջ/հետ շարժվել և պտտվել",
+    "altLeftDrag": "Alt + ձախ քաշում",
+    "orbitRoundWhatsPicked": "Պտտվել ընտրվածի շուրջ (կամ դիմացի կետի)",
+    "altRightDrag": "Alt + աջ քաշում",
+    "moveCloserFurther": "Մոտենալ / հեռանալ",
+    "middleDrag": "Միջին քաշում",
+    "pan": "Տեղաշարժ",
+    "scroll": "Անիվ",
+    "moveForwardBack2": "Առաջ / հետ շարժվել",
+    "f": "F",
+    "frameSelection": "Ցույց տալ ընտրվածը",
+    "leftDrag": "Ձախ քաշում",
+    "orbit": "Պտտվել",
+    "rightDrag": "Աջ քաշում",
+    "zoom": "Մոտեցնել",
+    "flyCameraWasdEsc": "Թռչող տեսախցիկ (WASD, Esc-ը ազատում է)",
+    "z": "Z",
+    "mouseLookOnOff": "Մկնիկով նայել՝ միացնել / անջատել (միացված վիճակում W A S D՝ շարժվել)"
+  },
+  "count": {
+    "brushes_one": "{{count}} բրաշ",
+    "brushes_other": "{{count}} բրաշ",
+    "entities_one": "{{count}} էնթիթի",
+    "entities_other": "{{count}} էնթիթի",
+    "faces_one": "{{count}} նիստ",
+    "faces_other": "{{count}} նիստ",
+    "links_one": "{{count}} կապ",
+    "links_other": "{{count}} կապ",
+    "textures_one": "{{count}} տեքստուրա",
+    "textures_other": "{{count}} տեքստուրա"
+  },
+  "flatHandles": {
+    "shear": "Շեղել {{units}} միավոր",
+    "size": "Չափ՝ {{width}} × {{height}} ({{mod}}քաշիր կողի կենտրոնը՝ շեղելու համար)",
+    "moveBy": "Տեղաշարժ՝ {{du}}, {{dv}}"
+  },
+  "unsaved": {
+    "newMap": "«{{name}}» քարտեզն ունի չպահպանված փոփոխություններ։ Թողնե՞լ դրանք և սկսել նոր քարտեզ։",
+    "openAnother": "«{{name}}» քարտեզն ունի չպահպանված փոփոխություններ։ Թողնե՞լ դրանք և բացել մեկ այլը։"
+  },
+  "ioGraph": {
+    "fires": "գործարկում է",
+    "kills": "հեռացնում է",
+    "waits": "սպասում է",
+    "points": "ուղղված է"
+  },
+  "store": {
+    "busy": {
+      "new": "Նոր քարտեզ է սկսվում…",
+      "open": "Բացվում է…",
+      "import": "Ներմուծվում է…",
+      "save": "Պահպանվում է…",
+      "export": "Արտահանվում է…",
+      "recover": "Վերականգնվում է…"
+    },
+    "queued": "Նախ՝ {{now}} Անմիջապես հետո՝ {{next}}",
+    "exported": "{{file}} ֆայլն արտահանվեց։ Բացիր այն ցանկացած GoldSrc կոմպիլյատորով։",
+    "theMap": ".map ֆայլը",
+    "task": {
+      "new": "Նոր քարտեզի սկիզբ",
+      "open": "Բացում",
+      "import": "Ներմուծում",
+      "save": "Պահպանում",
+      "export": "Արտահանում",
+      "recover": "Վերականգնում"
+    },
+    "saved": "Պահպանվեց՝ {{file}}",
+    "savedNoName": "Պահպանվեց",
+    "imported": "Ներմուծվեց։ {{notes}}",
+    "undid": "Հետարկվեց՝ {{what}}",
+    "redid": "Կրկնվեց՝ {{what}}"
+  },
+  "editorApi": {
+    "shapesUnreadable": "Քարտեզի ձևերը հնարավոր չեղավ կարդալ։",
+    "shapesUnreadableReply": "Քարտեզի ձևերը հնարավոր չեղավ կարդալ։"
+  },
+  "compileApi": {
+    "notReached": "Հավելվածին կապվել չհաջողվեց։ Կրկին փորձիր։"
+  },
+  "classes": {
+    "info_player_start": "CT-ի սփաուն",
+    "info_player_deathmatch": "T-ի սփաուն",
+    "light": "Լույս",
+    "light_spot": "Լուսարձակ",
+    "light_environment": "Արև",
+    "hostage_entity": "Պատանդ",
+    "info_vip_start": "VIP-ի մեկնարկ",
+    "armoury_entity": "Զենք հատակին",
+    "ambient_generic": "Ձայն",
+    "env_sprite": "Սփրայթ",
+    "info_target": "Թիրախային կետ",
+    "info_map_parameters": "Քարտեզի կանոններ",
+    "brush_func_buyzone": "(բրաշ) Գնումների գոտի",
+    "func_wall": "Պատ (պինդ էնթիթի)",
+    "func_illusionary": "Ոչ պինդ",
+    "func_breakable": "Կոտրվող",
+    "func_door": "Դուռ",
+    "func_door_rotating": "Պտտվող դուռ",
+    "func_button": "Կոճակ",
+    "func_water": "Ջուր",
+    "func_ladder": "Սանդուղք",
+    "func_buyzone": "Գնումների գոտի",
+    "func_bomb_target": "Ռումբի կետ",
+    "func_hostage_rescue": "Պատանդների փրկություն",
+    "trigger_multiple": "Տրիգեր",
+    "trigger_hurt": "Վնասի գոտի",
+    "trigger_push": "Հրման գոտի",
+    "trigger_teleport": "Տելեպորտ"
+  },
+  "mapNameCheck": {
+    "characters": "Քարտեզի անունը կարող է պարունակել միայն տառեր, թվեր, _ և - (մինչև {{max}})։",
+    "needsLetter": "Քարտեզի անունը պետք է ունենա առնվազն մեկ տառ կամ թիվ։",
+    "windowsDevice": "Windows-ը այդ անունը պահում է սարքի համար (օրինակ՝ CON, NUL, AUX կամ COM1), ուստի քարտեզը հնարավոր չեղավ պահպանել։ Ընտրիր այլ անուն։"
+  },
+  "kits": {
+    "marks": "Նշում է",
+    "marksHelp": "Հավաքածուի մարկերը (կամ ls_ կոմպոնենտ, որ ռեժիմի կոմպոնենտները ստեղծում են դրանից)։",
+    "forMode": "Ռեժիմի համար",
+    "forModeHelp": "Միայն այս ռեժիմն է այն օգտագործում․ «Ցանկացած»՝ այս մարկերով բոլոր ռեժիմները։",
+    "anyMode": "Ցանկացած ռեժիմ",
+    "yes": "Այո",
+    "no": "Ոչ",
+    "range": "{{min}}-ից {{max}}։",
+    "boxSize": "Տուփի չափ (x y z)",
+    "boxSizeHelp": "Տարածքը՝ տուփ մարկերի շուրջ։ Թող դատարկ՝ շառավիղ օգտագործելու համար։",
+    "radius": "Շառավիղ",
+    "radiusHelp": "Տարածքը՝ կլոր, մարկերից այսքան հեռավորությամբ (տուփի փոխարեն)։",
+    "path": "Ուղի",
+    "pathHelp": "Որ ուղու վրա է այս կետը (1, 2, …)։",
+    "order": "Հերթականություն",
+    "orderHelp": "Դրա տեղը ուղու երկայնքով (1, 2, 3, …)։",
+    "name": "Անուն",
+    "nameHelp": "Ըստ ցանկության, ռեժիմի փլագինի համար։",
+    "facingHelp": "Որ ուղղությամբ է նայում։",
+    "markerDescription": "Կետ, որ օգտագործում է խաղային ռեժիմը (ռեժիմների քարտեզային հավաքածուներ)։"
   }
 }
