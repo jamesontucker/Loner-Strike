@@ -1221,7 +1221,7 @@
     "map": "Map van {{key}} naar {{type}}",
     "switch": "Switch op {{name}}",
     "thenN": "Dan {{n}}",
-    "outN": "Uit {{n}}",
+    "outN": "Uitgang {{n}}",
     "enum": "Enum",
     "struct": "Struct",
     "default": "Standaard"
@@ -1419,7 +1419,7 @@
     "in": "In",
     "out": "Uit",
     "inN": "In {{number}}",
-    "outN": "Uit {{number}}",
+    "outN": "Uitgang {{number}}",
     "newStruct": "Nieuwe struct",
     "value": "Waarde",
     "valueN": "Waarde {{number}}",

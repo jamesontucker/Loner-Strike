@@ -400,9 +400,84 @@ most of them); „Hulpmiddelen“, „Vizier“, „Gemeenschap“ read like a m
 
 ## In game (loner_nl.txt)
 
-Lines are short; ë, é, ï are 2 bytes each. Mode names: Klassiek, Free for all, Mesarena,
-Alleen pistolen, Alleen Deagle, Alleen AWP, Granatenoorlog, Verstoppertje,
-Kreedz (klimmen), Racen. Kept: Deathmatch, Gun Game, Zombie Plague (Advanced), Match (5v5),
-Scoutz & Knivez, Surf, Warcraft 3, Paintball, Deathrun, Jailbreak, Fun, Base Builder,
-SoccerJam, Zombie Escape, SuperHero, Last Stand, Battle Royale (Duo's, Squads).
-Jailbreak: warden / bewaker / gevangene / rebel; freeday, freekill, last request (LR) stay.
+Lines are short; ë, é, ï are 2 bytes each. Chat says „typ /rtv“ (not „zeg“). Ellipsis in game
+lines stays ASCII „...“ like the English.
+
+Mode names (GM_MODE_NAME_*, also app `mods`, `setup`): Klassiek, Mesarena, Alleen pistolen,
+Alleen Deagle, Alleen AWP, Granatenoorlog, Kreedz (klimmen), Racen. Kept: Deathmatch, Free for
+all, Gun Game (teams/solo), Zombie Plague (Advanced), Match (5v5), Scoutz & Knivez, Surf,
+Warcraft 3, Hide and Seek (Dutch servers say HNS / Hide and Seek), Paintball, Deathrun,
+Jailbreak, Fun, Base Builder, SoccerJam, Zombie Escape, SuperHero, Last Stand, Battle Royale
+(Duo's, Squads). Presets: Competitief 5v5, Arcadechaos, Sniperduel, Mesgevecht op de maan,
+Zombienacht, Surfsessie, Relaxed oefenen.
+
+| English | Dutch | Note |
+|---|---|---|
+| Game Mode (chat tag) / quick actions | Spelmodus / snelle acties | F3 / F4 |
+| spot (saved position) | plek | „Mijn plek opslaan“ |
+| warden / guard / prisoner / rebel | warden / bewaker / gevangene / rebel | Jailbreak |
+| freeday / freekill / last request (LR) / kill on sight (KOS) | kept English | „gefreekilld“, „is kill on sight“ |
+| Simon Says | **Jantje zegt** | the Dutch children's game; JB_SIMON_* start with „Jantje zegt“ |
+| red light, green light / hide and seek | Rood licht, groen licht / Verstoppertje | JB games; HNS day: Verstopdag |
+| last to react is out | Wie het laatst reageert, ligt eruit | „ligt eruit“ = out |
+| duels | Schot om schot / Wapen gooien / No-scope / Trefbal (HE) / Russische roulette / Race | |
+| JB_WHY_* reasons | finite past verbs: „raakte een bewaker“, „sprong als laatste“ | |
+| armory / control room / vent / restricted area | wapenkamer / controlekamer / vent / verboden gebied | |
+| wave / held / cleared | golf / doorstaan / verslagen | |
+| down / out (tags) | DOWN / eruit | |
+| power-ups | Volledige bevoorrading, Dubbel loon, One-hit kills, Luchtaanval | |
+| loot up / crate / supply drop | looten / kist / supply drop | |
+| zone / safe zone / extraction | zone / veilige zone / evacuatie | |
+| squad | squad, mv. squads; „Squads van 4“ | |
+| rarity | Gewoon, Ongewoon, Zeldzaam, Episch, Legendarisch (G O Z E L) | |
+| compass | N, NO, O, ZO, Z, ZW, W, NW; zone marker „ZN“ (Z is south) | |
+| healing items | Verband, Medkit, Energydrank; „heelitems“ | |
+| perks | Taai (TAA), Snelle handen (SH), Double tap, Quick revive, Lichtvoetig (LV) | |
+| shopkeeper | winkelier; Barney / G-Man lines keep G-Man's pauses | |
+| race place | RC_PLACE „%de“ → „3e“ | |
+| seconds in values | „5 s“, „0,5 s“, „1,5x“ | |
+| setting options (GMS_*) | Vast / Server vullen / Per mens; Normaal / Minimaal / Alleen radio / Uit; Vriendelijk / Normaal / Toxisch; Closet / Gemengd / Rage; Neutraal / Mild / Normaal / Sterk / Overdreven; Zelden / Op hun eigen manier / Meestal / Altijd; Spelers stemmen / Volgende op de lijst / Willekeurig uit de lijst; Geen / Verwijderen / Willekeurig | same words in rules notes |
+| setting names quoted in the app | „Bots mogen grof zijn“, „Bots antwoorden je“, „Spawnbescherming“, „Welkomstscherm“, „Hoe opvallend“, „Hackers“ | |
+| bot styles | Origineel, Beginnerslobby, Pubserver, Gemengde lobby, LAN-party, Matchmaking, Veteranen, Oudgedienden, Locked in, Gods, Hackers | |
+
+## Settled while translating (app)
+
+| English | Dutch | Note |
+|---|---|---|
+| Run full setup | „Volledige installatie“ | settings, mods, match |
+| Backups & defaults | „Back-ups & standaard“ | |
+| the game's menus (New Game, Find Servers, LAN) | kept English in quotes: „New Game“, „Find Servers“ | CS 1.6 has no Dutch UI |
+| Windows / macOS paths | „Instellingen > Netwerk en internet“, „Privénetwerk“, „Systeeminstellingen > Privacy en beveiliging > Microfoon“, „Sta toe“, prullenmand, Verkenner | |
+| Kill all / Kick all (bots) | Alle doden / Alle kicken | kept apart |
+| AI Conversation | AI-gesprekken (verb plural: „AI-gesprekken staan aan“) | |
+| bot voice commands | spraakopdrachten voor bots; voice chat stays „voice“ | |
+| written lines (bot chat) | vaste zinnen | |
+| creature | wezen (het), mv. wezens; tier = tier, enraged = woedend | |
+| Must fix / Worth a look | Moet opgelost / Even bekijken | community checks |
+| badges | Werkt met bots / Gecontroleerd met bots / Uitgelicht / Gemaakt met Loner-Strike | |
+| permissions | Ja / Eerst vragen / Alleen als je dezelfde rechten biedt / Nee | |
+| Make it mine (Studio) | Eigen kopie maken | |
+| Out N (Sequence/Multi Gate pins) | Uitgang N | never „Uit“ (= Off) |
+| Then N | Dan N | |
+| Branch / Sequence / Print String | Vertakking / Reeks / Tekst printen | |
+| Loop Body / Completed / Break | Lusinhoud / Voltooid / Afbreken | |
+| Velocity vs Speed | Snelheidsvector vs Snelheid | |
+| True / False | Waar / Onwaar | |
+| knocked down | neergeschoten / down; Knock Down „Neerschieten“, Get Up „Opstaan“ | |
+| extraction / capture point / objective marker | evacuatie / veroveringspunt / doelmarker | |
+| dock / float / frame (camera) | vastzetten / zwevend / in beeld brengen | editor |
+| set off (trigger) | triggeren; Triggert / Getriggerd door | editor I/O |
+| Content browser / Mine | contentbrowser / Van mij | editor |
+| cordon / seal | cordon (kader) / afsluiting | |
+| camp spot / sniper spot / hold point / avoid zone / preferred route | campplek / sniperplek / houdpunt / mijdzone / voorkeursroute | hints |
+| nav area / drop / reach check | area / drop / bereikcontrole | navfix |
+| paint / erase (callouts) | penseel / gum | |
+| spray design / template / font | ontwerp / sjabloon / lettertype | |
+| focus mode / bookmark | focusmodus / bladwijzer | |
+| activity log / gag | activiteitenlog / gaggen | |
+| bot-minute / choke point | botminuut / chokepoint | |
+| claim token / thumbnail | claimtoken / miniatuur | |
+| Maintenance (Overview section) | Onderhoud | |
+| Security and health | Beveiliging en status | |
+| inserted {{what}} words that would need de/het | colon form: „{{what}}: te groot“ | |
+| Bot command examples (misc botCommands.lines.*) | stay English | bots read English |

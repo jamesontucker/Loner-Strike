@@ -17408,7 +17408,7 @@
     },
     "snd~loop": {
       "title": "Geluidsloop afspelen",
-      "help": "Een geluid dat blijft spelen op een plek, of meerijdt op een entity, tot “Geluid stoppen” zijn “Handle” krijgt (of de ronde eindigt met de entity). Een .wav met looppunten loopt vanzelf; stel voor een bestand zonder looppunten “Opnieuw afspelen elke (seconden)” in. Hoeveel er tegelijk spelen is een instelling van de modus (“Limieten”: “Geluidsloops tegelijk”, standaard 16). Gebruik mono-.wav-bestanden: een stereobestand klinkt in het hoofd van de speler, niet vanaf de plek waar het speelt. Eigen geluiden (sound/custom/...wav) worden met de map geladen en gaan mee met de modus als je hem publiceert.",
+      "help": "Een geluid dat blijft spelen op een plek, of meerijdt op een entity, tot “Geluid stoppen” zijn “Handle” krijgt (of de ronde eindigt met de entity). Een .wav met looppunten loopt vanzelf; stel voor een bestand zonder looppunten “Opnieuw afspelen elke (seconden)” in. Hoeveel er tegelijk spelen is een instelling van de modus (“Limieten”: “Loopgeluiden tegelijk”, standaard 16). Gebruik mono-.wav-bestanden: een stereobestand klinkt in het hoofd van de speler, niet vanaf de plek waar het speelt. Eigen geluiden (sound/custom/...wav) worden met de map geladen en gaan mee met de modus als je hem publiceert.",
       "example": "Als een ronde start, wordt “Geluidsloop afspelen” uitgevoerd.",
       "in": {
         "exec": {
@@ -19123,11 +19123,11 @@
       },
       "out": {
         "then0": {
-          "label": "Uit 0",
+          "label": "Uitgang 0",
           "help": "Wordt uitgevoerd als deze uitgang aan de beurt is."
         },
         "then1": {
-          "label": "Uit 1",
+          "label": "Uitgang 1",
           "help": "Wordt uitgevoerd als deze uitgang aan de beurt is."
         }
       },
