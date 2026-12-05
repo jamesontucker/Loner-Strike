@@ -354,3 +354,29 @@ help is looked up in nodes.json (`lstr.py ro get studio/nodes nodes.<id>.title`)
   „spawner” · turret „turetă” · knocked down „doborât”, downed „căzut” (components' revive) ·
   bleed out „a sângera până moare” → „moare din sângerare” · mystery box „cutia misterioasă” ·
   tier „nivel” · cooldown „cooldown” · trigger volume „volum trigger” · squad „echipă”.
+
+## Settled while translating (2026-12-04)
+
+- Badges: Must fix „De reparat”, Worth a look „Merită o privire”, Works with bots „Merge cu
+  boți”, Checked with bots „Verificat cu boți”, Featured „Recomandat”, Made with Loner-Strike
+  „Făcut cu Loner-Strike”.
+- Community: Try it „Încearcă”, Get „Ia-l”, Browse (tab) „Răsfoiește”, Installed „Instalate”,
+  Yours „Ale tale”, unlist „Scoate din listă”, cover card „copertă”, credits „credite”,
+  permission „permisiune”, remix „remix”.
+- Moderation: report „reclamație”, claim / unclaim „revendică / renunță la revendicare”,
+  application „candidatură”, applicant „candidat”, Star it out „Ascunde cu steluțe”, Acc.
+  „Prec.”.
+- Sharing: People who can run it „Cine îl poate administra”, helper „ajutor” (pl. „ajutoarele”).
+- Settings section Backups & defaults „Backup și implicite”; Bot people „Personajele boților”;
+  spawn gear „echipament la spawn”; VIP perks „avantaje VIP”; for good „permanent”.
+- Tools: Map doctor „Doctor de hărți”, Map simulator „Simulator de hărți”, Fix all safe „Repară
+  tot ce e sigur”, Teach bots this map „Învață boții harta asta”, My plugins „Pluginurile mele”,
+  template „șablon”.
+- Sidebar „Efecte” (section.fun); page title Fun & effects „Distracție și efecte”.
+- Join (button) „Intră”; Running (badge) „Pornit”; Can't reach „Nu răspunde”; console password
+  „parolă RCON (de consolă)”; Who finds it „Cine îl găsește”; visibility This network / Anyone
+  with the address / Listed on Steam „Rețeaua asta / Oricine are adresa / Listat pe Steam”;
+  machine „mașină”; hidden server „server ascuns”; install record „registru de instalare”;
+  claim token „token de revendicare”; the basics „baza”.
+- `caps.what.*` / `tools.editor.what.*` nouns are inserted in parentheses: „Prea mare
+  ({{what}}) — maximul e {{max}}.”
