@@ -1,0 +1,293 @@
+# Vietnamese (vi) glossary
+
+AMX Mod X code `vi` (file `loner_vi.txt`). Readers are Vietnamese CS 1.6 / CZ players: the
+quán net generation that grew up on LAN and Garena-era servers, today's public servers, mix teams,
+Facebook groups ("Hội CS 1.6"), Discord and YouTube. They write Vietnamese with a lot of English CS
+words left as they are: bot, map, round, kill, frag, headshot, respawn, spawn, camp, rush, clutch,
+eco, AWP, server, ping, admin, kick, ban, config, mod, plugin. We write the UI in plain Vietnamese
+(grammar, verbs, everyday words) and keep those words in English where players really say them,
+never a word-for-word translation from English.
+
+## Spelling
+
+- Full tone marks, Unicode NFC (precomposed: "ế" is U+1EBF, never e + combining marks).
+- Tone placement: the common modern-software style **hòa, hóa, hủy, thủy, khỏe, lũy** (as Facebook,
+  Google and Windows in Vietnamese write "Hủy"), never "hoà/huỷ". Same in every file.
+- Latin loanwords keep their English spelling (server, map, bot, plugin, config, file); no
+  Vietnamized respellings (never "sơ-vơ", "mát").
+
+## Tone and address
+
+- **"bạn" only where a sentence needs a subject or owner; most sentences have no pronoun.**
+  Instructions are bare imperatives ("Chọn map.", "Nhấn F3.", "Thử lại sau."). Possessives use
+  "của bạn" ("server của bạn"). Never "anh/chị/em", "quý khách", "ông/bà", "mày/tao": "bạn" is
+  what Vietnamese games, Steam and Facebook say to players, and "anh/em" would gender the reader.
+  The app never says "tôi/mình" about itself: "Loner-Strike sẽ…", or no subject.
+- Casual, short, friendly, like a teammate: "Xong.", "Chưa có gì ở đây.", "Có lỗi rồi." No
+  "Vui lòng" in short UI text (it reads like a bank); use it only in rare formal requests. "Hãy"
+  sparingly, for emphasis.
+- **Buttons and menu items: a verb or verb phrase, no subject, sentence case**: Lưu, Hủy, Đóng,
+  Quay lại, Thử lại, Cài, Gỡ, Xóa, Mở, Bắt đầu, Dừng, Chơi.
+- **Busy labels: "Đang" + verb + "…"**: Đang lưu…, Đang tải…, Đang đọc…, Đang xử lý… (Working…),
+  Đang cài…, Đang kiểm tra…. Where the code adds "…" itself, don't add it.
+- **Errors**: "Không thể …" or "Không … được", no first person: "Không kết nối được với app.",
+  "Không thể mở link ({{reason}})." The reason in parentheses stays as the system gave it.
+- **Done / OK**: "Xong." / "OK".
+- **Lost track of X**: "Không còn theo dõi được tiến trình X." ("Không còn theo dõi được tiến
+  trình tải."), never a literal "mất dấu".
+- Descriptions say what something does ("Thêm bot vào trận."), not orders to the reader.
+- No gender: Vietnamese has none in grammar; for other players say "người chơi", "họ" (never
+  "anh ấy/cô ấy").
+
+## Placeholders
+
+- Inserted names (`{{name}} {{map}} {{game}} {{mode}}`, `%s`) never take a classifier or
+  adjective that would agree with them; put a noun in front: "map {{map}}", "game {{game}}",
+  "chế độ {{mode}}", "người chơi {{name}}", or a colon form: "Đã xóa: {{name}}".
+- Vietnamese has no case endings, so names drop in as they are.
+
+## Plurals and numbers
+
+- **No plural forms: write `_other` only** (and `_ordinal_other`; in game `_OTHER`). Numbers
+  go before the noun with no change: "1 bot", "5 bot", "{{count}} file". Don't add "các" after a
+  number. "các" / "những" only for an unspecified group ("các bot", "những người chơi khác").
+- English "s" plurals of kept words drop the s: "3 map", "các plugin", "10 round".
+- Ordinals: "thứ" + number after the noun: "round thứ 3", "đợt thứ 2"; ranking "hạng %d"
+  (`RC_PLACE`); "thứ nhất" for 1st in prose.
+- Decimal comma, thousands dot: 1,5 giây; 16.000. Money as the game prints it ($16,000, $800).
+- Units: giây, phút, giờ, ngày; "s" / "ms" in tight labels; MB/GB/KB, kHz, FPS kept.
+- Times: "5 phút trước", "sau 10 giây".
+
+## Typography
+
+- Quotes **“…”** (U+201C/U+201D), inner ‘…’. UI names inside a sentence are quoted:
+  Nhấn “Lưu”. Menu paths as “Cài đặt > App” (written `&gt;` inside markup texts).
+- `common:listSep` ", ", `listLastSep` " và ", `sentenceSep` ". ".
+- Sentence case everywhere (titles too): "Cài đặt server", not "Cài Đặt Server".
+- Colon and question/exclamation marks with no space before them, one after ("Lỗi: …").
+- Ellipsis "…" (one character).
+- Example text: "ví dụ: …" / "VD: …" only where very tight.
+
+## Key names
+
+Vietnamese keyboards are US layout and print the English labels: Ctrl, Shift, Alt, Tab, Enter,
+Esc, Delete, Backspace, Space, Page Up, Page Down, Home, End, Insert, F1–F12. Mouse: "Chuột trái",
+"Chuột phải", "Chuột giữa", "Lăn chuột". In sentences: "nhấn Ctrl+Z", "giữ Shift".
+
+## In game (bytes)
+
+- Vietnamese letters: a, d, e… are 1 byte; â ă ê ô ơ ư đ and á à ã é è í ì ó ò õ ú ù ý are 2
+  bytes; most toned letters (ạ ả ấ ầ ẩ ẫ ậ ắ ằ ẳ ẵ ặ ẹ ẻ ẽ ế ề ể ễ ệ ỉ ị ọ ỏ ố ồ ổ ỗ ộ ớ ờ ở ỡ ợ ụ ủ ứ ừ
+  ử ữ ự ỳ ỵ ỷ ỹ) are 3 bytes. A Vietnamese line is about 1,5–2× the English bytes: be short. Chat
+  stops at ~190 bytes, toasts at 128, a menu page at 512.
+- Keep `%s %d` order, `^1..^4`, `^n`, `\y \r \w \d`; single line.
+
+## Names that stay as they are
+
+Loner-Strike, Counter-Strike, Condition Zero, Tour of Duty, Steam, CrossOver, AMX Mod X, Metamod,
+ReHLDS, ReGameDLL, GameBanana, Discord, YaPB, PODBot, map names (de_dust2), console commands,
+cvars, file names and extensions, Half-Life soundtrack names, CS radio/announcer lines, bot
+command examples (go b, rush a), Mod+Z style shortcuts, Tick.
+
+## CS gameplay
+
+| English | vi | Notes |
+|---|---|---|
+| round | round | what VN players say ("thắng round", "round súng lục"); "ván" only in casual chat |
+| match | trận / trận đấu | Match mode (5v5) = Thi đấu (5v5) |
+| game (a running session) | ván / trận | "start a game" = bắt đầu trận; the program is "game" |
+| map | map | never "bản đồ" in UI; map names untranslated |
+| mode / game mode | chế độ / chế độ chơi | players also say "mod" (mod zombie) for installed mods |
+| bot | bot | "các bot" for a group |
+| difficulty | độ khó | Easy Dễ · Normal Thường · Hard Khó · Expert Chuyên gia |
+| Terrorists / T | Khủng bố / T | team names as the game prints them in VN talk; short "T" |
+| Counter-Terrorists / CT | Chống khủng bố / CT | short "CT" |
+| team / side | đội / phe | "phe T", "phe CT"; pick a side = chọn phe |
+| kill / frag | kill / hạ gục | stats: "kill", "chết", "headshot"; sentences: hạ gục |
+| death | chết / lần chết | stats column "Chết" |
+| headshot | headshot | HS in tight columns |
+| spawn / spawn point | spawn / điểm spawn | spawn protection = bảo vệ khi spawn |
+| respawn | hồi sinh | "respawn" in chat lines is fine; UI says hồi sinh |
+| revive (team mate up) | cứu dậy | never hồi sinh (that is respawn) |
+| bomb / C4 | bom / C4 | |
+| plant | cài bom | |
+| defuse | gỡ bom | defuse kit = bộ gỡ bom |
+| bomb site | điểm đặt bom / site | "site A", "site B" |
+| hostage | con tin | rescue = giải cứu |
+| VIP (as_ maps) | VIP | |
+| buy / buy menu / buy zone | mua / menu mua đồ / khu mua đồ | buy time = thời gian mua đồ |
+| money | tiền | |
+| freeze time | thời gian chờ đầu round | short label: Freeze time |
+| round time / time limit | thời gian round / giới hạn thời gian | |
+| warmup | khởi động | "warmup" heard; UI says khởi động |
+| friendly fire | bắn đồng đội | |
+| knife | dao | knife round = round dao; knife arena = Đấu dao |
+| AWP / Scout / Deagle | AWP / Scout / Deagle | weapon names as in game |
+| HE grenade / flashbang / smoke | lựu đạn / flash / khói | nade(s) = lựu đạn |
+| Kevlar / helmet | áo giáp / mũ | Kevlar + Helmet = giáp + mũ |
+| primary / secondary weapon | súng chính / súng phụ | |
+| bunnyhop / bhop | bhop | |
+| camp | camp | camper = dân camp |
+| rush | rush | |
+| eco / force buy | eco / force | |
+| clutch | clutch | |
+| spray (logo) | spray | spraying bullets = xả đạn |
+| half-time / overtime | đổi phe giữa trận / hiệp phụ | overtime only; adding map time = thêm thời gian |
+| ready / pause | sẵn sàng / tạm dừng | `/ready` kept |
+| scrim / mix | scrim / mix | |
+| draw | hòa | |
+| scoreboard | bảng điểm | |
+| spectate / spectators | xem / người xem | spectator mode = chế độ xem |
+| ping / FPS | ping / FPS | |
+| AFK | AFK | |
+| lobby (players on a server) | phòng | |
+| teabag | teabag | |
+| tilt | cay / tilt | "cay cú" = tilted |
+| hacker / cheater | hack / hacker | wallhack, aimbot, triggerbot kept; closet = hack ngầm, rage = hack lộ |
+| God mode / noclip | bất tử (god mode) / noclip | |
+| callouts | callout | VN CS players say "callout map Mirage" |
+| rock the vote / rtv | vote đổi map (rtv) | rtm = vote đổi chế độ |
+| nominate / vote / map vote | đề cử / vote / vote map | next map = map tiếp theo |
+| map restart | chơi lại map | |
+| demo | demo | record a demo = ghi demo |
+| crosshair | tâm ngắm | |
+| radar / HUD | radar / HUD | |
+| nav / navigation mesh | nav / lưới di chuyển (nav) | the bots' .nav file |
+| waypoint | waypoint | other bot programs' path files |
+| kick / ban / unban | kick / ban / gỡ ban | |
+| mute (voice) / gag (chat) | cấm mic / cấm chat | both = cấm chat và mic |
+| slay / slap / freeze | slay / slap / đóng băng | AMXX command names |
+| admin / owner / moderator / VIP | admin / chủ server / điều hành viên / VIP | never "mod" for a moderator (Mod = the Mods page) |
+
+## Game modes
+
+Translated: Classic Cổ điển · Free for all Hỗn chiến · (Teams) (Đồng đội) · (Solo) (Cá nhân) ·
+Match (5v5) Thi đấu (5v5) · Knife Arena Đấu dao · Pistols Only Chỉ súng lục · Deagle Only Chỉ
+Deagle · AWP Only Chỉ AWP · Grenade War Đại chiến lựu đạn · Fun Vui nhộn · Racing Đua · Last Stand
+Tử thủ · Hide and Seek Trốn tìm · Duos Đôi · Squads Tổ đội · Kreedz (climb) Kreedz (leo).
+Kept (VN players use these names): Deathmatch, Gun Game, Zombie Plague (Advanced), Zombie Escape,
+Surf, Warcraft 3, Paintball, Kreedz, Deathrun, Jailbreak, Base Builder, SoccerJam, SuperHero,
+Battle Royale, Scoutz & Knivez, Nemesis, Survivor. "zombie modes" = các chế độ zombie.
+
+## App terms
+
+| English | vi | Notes |
+|---|---|---|
+| app | app | "the app" = app; desktop app = app trên máy tính |
+| computer / phone | máy tính / điện thoại | phone panel = bảng điều khiển trên điện thoại |
+| Play (page / button) | Chơi | |
+| Servers / server | Server / server | VN players say server (sv); never "máy chủ" in game context. A rented Linux box = máy |
+| dedicated server | dedicated server / server riêng | |
+| host (person) / host a game | chủ phòng / mở server, tổ chức | "your game" = trận bạn mở |
+| machine (rented Linux) | máy | |
+| Settings | Cài đặt | |
+| install / reinstall / uninstall | cài / cài lại / gỡ | "Cài đặt" is Settings, so install is "cài" |
+| setup (first run) | thiết lập | Run full setup = Chạy thiết lập đầy đủ |
+| update | cập nhật | |
+| download / upload | tải về / tải lên | |
+| Repair | Sửa lỗi | |
+| file / folder | file / thư mục | |
+| log | log / nhật ký | game log = log game; activity log = nhật ký hoạt động |
+| backup / restore | bản sao lưu, sao lưu / khôi phục | |
+| defaults | mặc định | |
+| Rules (page) | Luật chơi | |
+| Mods (page) | Mod | modes + add-ons installed |
+| mode | chế độ | |
+| Add-ons | Add-on | kept: VN modders say addon; translated "tiện ích bổ sung" reads like a browser |
+| plugin | plugin | |
+| preset | preset | kept: VN users say preset (apps, games) |
+| rotation | xoay vòng map | Rotation & extras = Xoay vòng & bổ sung |
+| Get more | Tải thêm | |
+| Community | Cộng đồng | |
+| Moderation | Quản lý | reports, bans, mutes |
+| Players | Người chơi | |
+| Admins | Admin | |
+| Tools | Công cụ | |
+| editor / map editor | trình sửa / trình sửa map | |
+| Studio | Studio | |
+| node | node | |
+| pin (Studio) | chân | never "pin" (= battery in Vietnamese) |
+| wire | dây nối | |
+| entity | entity | VN mappers say entity |
+| brush | brush | |
+| texture | texture | sprite stays sprite |
+| skin / player model | skin / model nhân vật | |
+| sound pack / texture pack | gói âm thanh / gói texture | |
+| track (music) | bài nhạc | |
+| personality | tính cách | |
+| AI Conversation | Trò chuyện AI | |
+| AI agent | AI agent | |
+| token | token | |
+| port / router / firewall | cổng (port) / router / tường lửa | |
+| invite | lời mời / mời | |
+| player slots | slot | |
+| password | mật khẩu | Join password = mật khẩu vào server |
+| Save / Cancel / Close / Back | Lưu / Hủy / Đóng / Quay lại | |
+| Undo / Redo | Hoàn tác / Làm lại | |
+| Try again | Thử lại | |
+| Remove / Delete | Gỡ / Xóa | Remove keeps files elsewhere (gỡ khỏi); Delete deletes (xóa) |
+| Reset / Refresh | Đặt lại / Làm mới | |
+| Show / Hide / Sort / Search / Copy | Hiện / Ẩn / Sắp xếp / Tìm / Sao chép | |
+| Leave them (discard) | Bỏ thay đổi | Leave (a page) = Rời đi |
+| Loading… / Saving… / Working… | Đang tải… / Đang lưu… / Đang xử lý… | |
+
+## Feature names
+
+Follows docs/i18n-glossary/feature-names.md.
+
+| English | vi | |
+|---|---|---|
+| Game Mode Studio | Studio chế độ chơi | |
+| Studio (short) | Studio | |
+| Creature Studio | Studio sinh vật | |
+| Plugin Studio | Studio plugin | |
+| Game Mode Menu | Menu chế độ | |
+| Tools | Công cụ | |
+| Map viewer | Trình xem map | |
+| Radar maker | Tạo radar | |
+| Spray maker | Tạo spray | |
+| Nav fixer | Sửa nav | |
+| Callouts | **Callout** (kept) | VN CS talk: "callout", "báo vị trí" in sentences |
+| Crosshair & config | Tâm ngắm & config | |
+| Replay (tool) | **Replay** (kept) | VN gamers say replay; "xem lại" as a verb |
+| Demo / Demos | **demo** (kept) | |
+| Timeline (Studio) | **Timeline** (kept) | VN video editors and Unreal users say timeline |
+| Custom Event | Sự kiện tùy chỉnh | |
+| Community (tool) | Cộng đồng | |
+| Add-ons | **Add-on** (kept) | |
+| Presets | **Preset** (kept) | |
+| Kit | bộ | defuse kit bộ gỡ bom · mode kit bộ chế độ · turret kit bộ súng máy |
+| Badges | Huy hiệu | |
+| Beta | **Beta** (kept) | |
+| Effects / Rotation / Overview / Mods / Skins | Hiệu ứng / Xoay vòng / Tổng quan / Mod / Skin | |
+
+Why kept: Vietnamese gamers write these words in English in every Facebook group and YouTube
+title (demo CS, replay, preset, addon, callout, beta); the Vietnamese forms ("bản ghi", "phát lại",
+"thiết lập sẵn", "tiện ích bổ sung") read like a manual.
+
+## Bot styles and options
+
+Bot styles: Original Nguyên bản · Newbie lobby Phòng gà mờ · Pub server Server công cộng · Mixed lobby
+Phòng hỗn hợp · LAN party LAN quán net · Matchmaking Đấu xếp hạng · Old-timers Lão làng · Veterans
+Cựu binh · Locked in Tập trung cao độ · Gods Thánh · Hackers Hacker.
+Mood: Toxic Toxic · Friendly Thân thiện. Personality strength: Plain Nhạt · Mild Nhẹ · Normal Bình
+thường · Strong Mạnh · Exaggerated Cường điệu.
+
+## Studio (studio, studio/nodes)
+
+Blueprint words as Vietnamese Unreal users say them: node · chân (pin) · dây nối (wire) · luồng
+thực thi (flow; flow pins = chân thực thi) · Event Graph · hàm (function) · hàm thuần (pure function) ·
+macro · biến (variable), biến cục bộ · struct · enum · mảng (array) · map (collection) → "bảng ánh
+xạ" · bảng dữ liệu (data table) · Timeline · khóa (Timeline key) · biên dịch (compile) · điểm dừng
+(breakpoint). Pins: True/False Đúng/Sai · Then Tiếp · Each Mỗi lần · Break Dừng · Index Chỉ số ·
+Done Xong · Result Kết quả · Value Giá trị · Item (array) Phần tử. Node titles translated and
+short; quoted “…” in running text. Events as statements (Round Started = Round bắt đầu), actions
+as verbs (Set X = Đặt X, Give X = Cho X), getters as nouns (Health Of = Máu của), questions as
+"Có… không" / "Là…?" short form "Đang sống?" (Is Alive), "Là bot?" (Is Bot), "Hợp lệ?" (Is Valid).
+Round (math) = Làm tròn vs round (CS) = round; Volume (sound) Âm lượng vs volume (zone) Khối;
+Pitch (sound) Cao độ vs pitch (angle) Góc ngẩng; Dot / Cross product Tích vô hướng / Tích có hướng.
+
+## Map editor
+
+brush · face mặt · entity · texture · prefab · lưới (grid) · đỉnh (vertex) · hollow làm rỗng · carve
+khoét · clip cắt · snap bám lưới · leak lỗ hở · compile biên dịch · Playtest Chơi thử · Publish Đăng.
