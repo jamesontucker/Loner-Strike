@@ -1763,6 +1763,15 @@ utf8_lower(s[], len)
 		if (n == 3)
 		{
 			new cp = ((c & 0x0F) << 12) | ((s[i + 1] & 0x3F) << 6) | (s[i + 2] & 0x3F)
+			// fullwidth letters, digits and marks (ＡＢ２ｗ typed with a Chinese, Japanese or Korean
+			// input method) and the wide space: plain ASCII
+			if ((cp >= 0xFF01 && cp <= 0xFF5E) || cp == 0x3000)
+			{
+				new a = cp == 0x3000 ? ' ' : cp - 0xFEE0
+				out[k++] = (a >= 'A' && a <= 'Z') ? a + 32 : a
+				i += 3
+				continue
+			}
 			if (cp >= 0x1E00 && cp <= 0x1EFF && (cp & 1) == 0)
 			{
 				cp++
