@@ -1,0 +1,126 @@
+{
+  "modes": {
+    "classic": "خنثی کردن بمب و نجات گروگان",
+    "csdm": "تیمی، ریسپاون فوری، اسلحه‌ات را انتخاب کن",
+    "csdm_ffa": "هر کس برای خودش، ریسپاون فوری",
+    "gungame": "با کیل گرفتن اسلحه‌ها را بالا برو",
+    "gungame_team": "مرحلهٔ تیم مشترک است",
+    "gungame_solo": "دو تیم، هر کس جدا بالا می‌رود",
+    "zombie": "از آلودگی جان سالم به در ببر",
+    "match": "اسکریم: /ready، راند چاقو، MR15، عوض شدن سمت در پایان نیمه",
+    "knife": "فقط چاقو",
+    "pistols": "بدون اسلحهٔ اصلی",
+    "deagle": "دیگل رایگان در هر اسپاون",
+    "awp": "AWP رایگان در هر اسپاون",
+    "scoutz": "اسکات، جاذبهٔ کم، کنترل در هوا",
+    "grenadewar": "فقط نارنجک HE: بعد از هر پرتاب یکی تازه",
+    "surf": "کنترل در هوا، اسلحهٔ رایگان، راندهای طولانی",
+    "war3": "نژادها، مهارت‌ها، آیتم‌ها و آلتیمیت‌ها؛ XP ذخیره می‌شود",
+    "hns": "Tها قایم می‌شوند، CTها با چاقو می‌گردند",
+    "paintball": "با یک تیر بیرون، وقتی قاتلت بیرون برود برمی‌گردی",
+    "kreedz": "پارکور تکی: تایمر، چک‌پوینت، top 15",
+    "deathrun": "یک نفر تله‌ها را فعال می‌کند، بقیه مسیر را می‌دوند",
+    "jailbreak": "زندانی‌ها و نگهبان‌ها: دستورهای رئیس زندان، شورشی‌ها، آخرین درخواست‌ها",
+    "fun": "نقشه‌های فان: دکمه‌ها، تله‌پورت‌ها، میدان‌ها و اسلحه‌های خود نقشه",
+    "basebuilder": "پایگاه بساز، از دست زامبی‌ها زنده بمان",
+    "soccerjam": "فوتبال با چاقو: توپ را به دروازهٔ حریف بزن",
+    "zp5": "Sniper، Assassin، Nemesis، Survivor و بیشتر",
+    "ze": "آدم‌ها به سمت راه فرار می‌دوند، زامبی‌ها شکارشان می‌کنند",
+    "race": "نقشه‌های کارت و مسابقه: تا خط پایان یا چند دور، ترتیب رسیدن روی HUD",
+    "shero": "لول بگیر و سوپرقهرمان انتخاب کن؛ XP ذخیره می‌شود",
+    "laststand": "در برابر موج‌های موجودات از پایگاه دفاع کن",
+    "br": "لوت جمع کن، از منطقهٔ در حال بسته شدن جان به در ببر، آخرین نفر زنده باش",
+    "br_duo": "Battle Royale دونفره: زمین‌گیر که شوی، هم‌تیمی‌ات بلندت می‌کند",
+    "br_squads": "Battle Royale با اسکوادهای چهارنفره: در لابی تیم شو"
+  },
+  "modeNames": {
+    "classic": "کلاسیک",
+    "csdm": "Deathmatch",
+    "csdm_ffa": "همه علیه همه",
+    "gungame": "Gun Game",
+    "gungame_team": "Gun Game (تیمی)",
+    "gungame_solo": "Gun Game (تکی)",
+    "zombie": "Zombie Plague",
+    "match": "مسابقه (5v5)",
+    "knife": "میدان چاقو",
+    "pistols": "فقط کمری",
+    "deagle": "فقط دیگل",
+    "awp": "فقط AWP",
+    "scoutz": "Scoutz & Knivez",
+    "grenadewar": "جنگ نارنجک",
+    "surf": "Surf",
+    "war3": "Warcraft 3",
+    "hns": "قایم‌باشک",
+    "paintball": "Paintball",
+    "kreedz": "Kreedz (پارکور)",
+    "deathrun": "Deathrun",
+    "jailbreak": "Jailbreak",
+    "fun": "سرگرمی",
+    "basebuilder": "Base Builder",
+    "soccerjam": "SoccerJam",
+    "zp5": "Zombie Plague Advanced",
+    "ze": "Zombie Escape",
+    "race": "مسابقهٔ سرعت",
+    "shero": "SuperHero",
+    "laststand": "آخرین مقاومت",
+    "br": "Battle Royale",
+    "br_duo": "Battle Royale: دونفره",
+    "br_squads": "Battle Royale: اسکوادها"
+  },
+  "addons": {
+    "hook": {
+      "name": "قلاب",
+      "desc": "یک کلید را به +hook بایند کن"
+    },
+    "quakesounds": {
+      "name": "صداهای Quake",
+      "desc": "First blood، multi kill..."
+    },
+    "gore": {
+      "name": "Ultimate gore",
+      "desc": "خون، تکه‌تکه شدن و پاشیدن"
+    },
+    "dice": {
+      "name": "تاس بینداز",
+      "desc": "برای یک قدرت یا نفرین تصادفی /rtd بنویس"
+    },
+    "parachute": {
+      "name": "چتر نجات",
+      "desc": "موقع سقوط پرش را نگه دار"
+    },
+    "roundmusic": {
+      "name": "موسیقی پایان راند",
+      "desc": "موسیقی برد، mp3ها را در sound/roundsound بگذار"
+    }
+  },
+  "presets": {
+    "competitive": {
+      "name": "رقابتی 5v5",
+      "desc": "بات‌های حرفه‌ای، شروع با $800، راندهای کوتاه"
+    },
+    "arcade": {
+      "name": "آشوب آرکید",
+      "desc": "Deathmatch، لیزر، عدد آسیب، بانی‌هاپ"
+    },
+    "sniperduel": {
+      "name": "دوئل اسنایپر",
+      "desc": "AWP، فقط هدشات، سه بات حرفه‌ای"
+    },
+    "moonknife": {
+      "name": "چاقوکشی روی ماه",
+      "desc": "چاقو، جاذبهٔ scoutzknivez، بانی‌هاپ"
+    },
+    "zombienight": {
+      "name": "شب زامبی",
+      "desc": "Zombie Plague در تاریکی، سرور پر"
+    },
+    "surf": {
+      "name": "جلسهٔ Surf",
+      "desc": "surf_ski_2 با کنترل در هوا و اسلحهٔ رایگان"
+    },
+    "practice": {
+      "name": "تمرین آرام",
+      "desc": "بات‌های آسان، $16000، مهمات نامحدود"
+    }
+  }
+}
