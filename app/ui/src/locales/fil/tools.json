@@ -1,0 +1,171 @@
+{
+  "mapGameDoesnt": "map na wala sa game mo",
+  "recordingCsvFilePer": "Ang recording ay .csv file bawat match, isinusulat ng gm_simrec plugin habang tumatakbo ang simulator. Buksan ang isa gamit ang button na “Magbukas ng recording…”.",
+  "recordingCsvFilePerFolder": "Ang recording ay .csv file bawat match, isinusulat ng gm_simrec plugin habang tumatakbo ang simulator. Buksan ang isa gamit ang button na “Magbukas ng recording…”, o ilagay sila sa <folder>{{folder}}</folder> at lalabas sila dito.",
+  "backRecordings": "Bumalik sa mga recording",
+  "beta": "Beta",
+  "camera": "Camera",
+  "clickWatch": "{{file}}: i-click para panoorin",
+  "couldntListRecordings": "Hindi mailista ang mga recording.",
+  "couldntOpen": "Hindi mabuksan ang {{map}}",
+  "couldntOpenFile": "Hindi mabuksan ang file na iyon.",
+  "couldntOpenRecording": "Hindi mabuksan ang recording na ito",
+  "facing": "{{xyz}} · nakaharap sa {{degrees}}°",
+  "getMap": "Kunin ang map",
+  "groups": {
+    "create": {
+      "label": "Gumawa",
+      "blurb": "Gumawa ng sarili mong map, game mode, creature at plugin."
+    },
+    "mapTools": {
+      "label": "Mga tool sa map",
+      "blurb": "Ihanda ang kahit anong map para sa bot at player: ayusin ang kulang, turuan ang mga bot, pangalanan ang mga lugar, gawin ang radar nito."
+    },
+    "personalize": {
+      "label": "I-personalize",
+      "blurb": "Gawing sa iyo ang game: crosshair at key mo, kung sino ang mga bot, spray mo."
+    },
+    "watch": {
+      "label": "Manood at sumilip",
+      "blurb": "Silipin ang mga map, panoorin ang mga bot match at demo, mag-browse ng texture at model."
+    },
+    "share": {
+      "label": "I-share",
+      "blurb": "Hanapin ang ginawa ng iba gamit ang Loner-Strike at i-share ang sa iyo."
+    }
+  },
+  "lonerStrikeCantFind": "Wala pang mahanap na map ang Loner-Strike sa game mo. Magdagdag mula sa “Kumuha pa” o sa page na “Mga map”, tapos bumalik para silipin ang loob nila.",
+  "makeOwnMapsModes": "Gumawa ng sarili mong map at mode, ihanda ang kahit anong map para sa bot, at gawing sa iyo ang game. Nasa beta ang map editor at ang mga studio.",
+  "min": "{{round}} min",
+  "minS": "{{floor}} min {{sec}} seg",
+  "sec": "{{sec}} seg",
+  "botsCount_one": "{{n}} bot",
+  "botsCount_other": "{{n}} bot",
+  "playersCount_one": "{{n}} player",
+  "playersCount_other": "{{n}} player",
+  "killsPart_one": " · {{n}} kill",
+  "killsPart_other": " · {{n}} kill",
+  "noMapsMatch": "Walang map na tugma sa “{{query}}”.",
+  "noMapsYet": "Wala pang map",
+  "noRecordingsYet": "Wala pang recording",
+  "notAvailable": "Hindi available.",
+  "nothingShow": "Walang maipapakita",
+  "computer": "Sa computer lang",
+  "openRecording": "Magbukas ng recording…",
+  "openMapSimulator": "Buksan ang Map simulator",
+  "opening": "Binubuksan…",
+  "openingRecording": "Nagbubukas ng recording…",
+  "otherMap": "Ibang map",
+  "otherRecording": "Ibang recording",
+  "pickMapLookInside": "Pumili ng map na sisilipin",
+  "readingMap": "Binabasa ang map…",
+  "readingRecording": "Binabasa ang recording…",
+  "recordingNewestFirstClickOne_one": "{{count}} recording, pinakabago muna. I-click ang isa para panoorin.",
+  "recordingNewestFirstClickOne_other": "{{count}} recording, pinakabago muna. I-click ang isa para panoorin.",
+  "registry": {
+    "editor": {
+      "label": "Map editor",
+      "blurb": "Gumawa ng sarili mong map gamit ang mga brush, gaya ng sa Hammer, sa iisang 3D view."
+    },
+    "studio": {
+      "label": "Game Mode Studio",
+      "blurb": "Gumawa ng game mode mula sa mga node at wire, tapos i-playtest ito kasama ang mga bot at panoorin itong tumakbo."
+    },
+    "creatures": {
+      "label": "Creature Studio",
+      "blurb": "Gawin ang mga creature na ibinabato sa iyo ng mga mode: zombie, alien, turret at boss, kasama ang mga wave nila."
+    },
+    "plugins": {
+      "label": "Plugin Studio",
+      "blurb": "Magsulat ng AMX Mod X plugin na may mga suhestiyon at docs, tapos subukan sila sa game mo sa isang click."
+    },
+    "doctor": {
+      "label": "Map doctor",
+      "blurb": "Hanapin ang kulang na texture, model, sound, download list o nav ng map nang hindi ito nilalaro, at ayusin sila."
+    },
+    "health": {
+      "label": "Map simulator",
+      "blurb": "Maglalaro ang mga bot ng match sa map nang ilang minuto; ipapakita ng report kung saan sila lumalaban, nahuhulog, naiipit o hindi kailanman pumupunta."
+    },
+    "navfix": {
+      "label": "Nav fixer",
+      "blurb": "Ayusin kung saan pwedeng maglakad ang mga bot: idagdag ang mga beam at ledge na hindi nila napansin, ikonekta ang mga area, markahan ang mga hulugan."
+    },
+    "callouts": {
+      "label": "Callouts",
+      "blurb": "Pangalanan ang mga lugar sa map, para masabi ng mga bot kung nasaan sila at maintindihan nila kung saan ang tinutukoy mo."
+    },
+    "radar": {
+      "label": "Radar maker",
+      "blurb": "Gawin ang overview ng map: ang larawang tanaw mula sa itaas na nakikita ng mga spectator at nanonood sa HLTV, iginuhit mula sa map."
+    },
+    "playercfg": {
+      "label": "Crosshair at config",
+      "blurb": "Gawin ang crosshair, key, mouse at settings ng koneksyon mo, na live na iginuguhit ang crosshair."
+    },
+    "people": {
+      "label": "Bot people",
+      "blurb": "Pagpasyahan kung sino ang mga bot: mga uri ng tao, paano sila maglaro at magsalita, at ang pangalan ng mga suki."
+    },
+    "spray": {
+      "label": "Spray maker",
+      "blurb": "Gawin ang spray mo sa game mula sa mga larawan, salita at sticker, at tingnan ito gaya ng pagguhit ng game."
+    },
+    "map": {
+      "label": "Map viewer",
+      "blurb": "Libutin ang map: mga spawn, pinto, trigger, nav ng mga bot at ang natutunan nila."
+    },
+    "replay": {
+      "label": "Replay",
+      "blurb": "Panoorin ang na-record na bot match: saan pumunta ang bawat bot, bakit, at saan ito nahulog."
+    },
+    "demos": {
+      "label": "Mga demo",
+      "blurb": "Ang mga na-record mong demo at ang mga HLTV demo ng mga server mo: ano ang laman, palitan ang pangalan, i-delete, panoorin."
+    },
+    "assets": {
+      "label": "Textures at models",
+      "blurb": "I-browse ang bawat texture at model sa game mo, idagdag ang sa iyo o kumuha pa."
+    },
+    "community": {
+      "label": "Komunidad",
+      "blurb": "Maghanap ng mga map, mode at iba pang gawa gamit ang Loner-Strike at subukan sila sa isang click; i-publish ang sa iyo."
+    }
+  },
+  "replaysComeMapSimulator": "Galing sa Map simulator ang mga replay: naglalaro ang mga bot sa map at pinapanood mo kung saan sila pumunta.",
+  "searchMaps": "Maghanap ng map",
+  "showMoreLeft": "Ipakita pa ({{left}} pa)",
+  "somethingWentWrong": "May nagka-problema.",
+  "somethingWentWrongReading": "May nagka-problema sa pagbasa ng map na ito.",
+  "text": "{{players}} · {{mins}}{{thoughts}}",
+  "mapIsntGameMore": "Wala na sa game mo ang map na iyon.",
+  "mapIsntComputer": "Wala sa computer na ito ang map na iyon",
+  "n3dViewStopped": "Huminto ang 3D view",
+  "fileIsntGame": "Wala sa game mo ang file na {{wads}}.",
+  "texturesMissingList_one": "{{count}} texture ang nawawala: {{list}}{{more}}. Lumalabas sila bilang magenta na checker.",
+  "texturesMissingList_other": "{{count}} texture ang nawawala: {{list}}{{more}}. Lumalabas sila bilang magenta na checker.",
+  "testRoomNoNav": "Walang nav ang test room.",
+  "testRoomNoKnowledge": "Walang kaalaman ang test room.",
+  "filesArentGame": "Wala sa game mo ang mga file na ito: {{list}}.",
+  "mapFileNoSurfaces": "Walang surface na maiguguhit ang map file na ito. Baka hindi pa tapos o sira ito.",
+  "mapsEntitiesCouldntRead": "Hindi mabasa ang mga entity ng map na ito, kaya hindi ipinapakita ang mga spawn at pinto.",
+  "recordingGetMapOpen": "Recording ito ng {{map}}. Kunin ang map, tapos buksan ulit ang recording.",
+  "tools": "Tools",
+  "toolsWorkComputerRunning": "Gumagana ang Tools sa computer kung saan tumatakbo ang Loner-Strike.",
+  "wasdMoveShiftFaster": "WASD para gumalaw · Shift mas mabilis · Click para pumili · Esc para bumitaw",
+  "cameraGameUnitsX": "Kung nasaan ang camera, sa game unit (x y z), at saan ito nakaharap",
+  "botThoughts": " · may iniisip ng bot",
+  "computersGraphicsStoppedDrawing": "Huminto sa pagguhit ng map ang graphics ng computer mo. Pwede itong mangyari pagkatapos ng sleep o update ng driver.",
+  "systemCantShow3d": "Hindi kaya ng system mo ang 3D",
+  "lonerStrikeCouldntStart": "Hindi masimulan ng Loner-Strike ang 3D drawing sa computer na ito. Karaniwang naaayos ito ng pag-update ng system o graphics driver mo.",
+  "dragTurnRightDrag": "I-drag para umikot · Right-drag para gumalaw · Scroll para mag-zoom · Click para pumili",
+  "clickViewLookAround": "I-click ang view para tumingin sa paligid",
+  "dragMoveScrollZoom": "I-drag para gumalaw · Scroll para mag-zoom · Click para pumili",
+  "unknownMap": "hindi kilalang map",
+  "cameraOrbit": "Orbit",
+  "cameraFly": "Lipad",
+  "cameraTop": "Top-down",
+  "atPoint": "sa {{point}}",
+  "damagedKnowledge": "Hindi mabasa ang knowledge file ng map na ito. Baka sira ito; bubuuin itong ulit kapag nilaro ang map kasama ang mga bot.",
+  "damagedRecording": "Hindi mabasa ang recording na ito. Baka putol o sira ito."
+}
