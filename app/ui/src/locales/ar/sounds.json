@@ -113,6 +113,7 @@
   "setUpInMods": "الإعداد في «المودات»",
   "soundPacks": "حزم الأصوات",
   "sounds": "الأصوات",
+  "tracksOn_zero": "لا مقطوعات مفعّلة، {{size}} إجمالًا.",
   "tracksOn_one": "مقطوعة واحدة مفعّلة، {{size}} إجمالًا.",
   "tracksOn_two": "مقطوعتان مفعّلتان، {{size}} إجمالًا.",
   "tracksOn_few": "{{count}} مقطوعات مفعّلة، {{size}} إجمالًا.",
