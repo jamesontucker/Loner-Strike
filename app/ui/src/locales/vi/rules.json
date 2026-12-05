@@ -58,12 +58,12 @@
     "mp_limitteams": "Một đội được hơn đội kia bao nhiêu người trước khi bị chặn vào",
     "mp_respawn_immunitytime": "Người chơi không bị sát thương một lúc sau khi spawn; hợp với deathmatch",
     "mp_forcerespawn": "Mọi người, cả bot, sẽ hồi sinh sau ngần này thời gian kể từ khi chết thay vì chờ round sau. Nên dùng cùng “Bảo vệ khi spawn”",
-    "gmdm_random_spawns": "“Ngẫu nhiên” rải điểm spawn khắp map, dựa trên hiểu biết về map của bot. Map bot đang học thì dùng spawn theo đội cho đến khi học xong, rồi spawn ngẫu nhiên mới thay vào",
-    "gg_dm_spawn_random": "“Ngẫu nhiên” rải điểm spawn khắp map, dựa trên hiểu biết về map của bot. Map bot đang học thì dùng spawn theo đội cho đến khi học xong, rồi spawn ngẫu nhiên mới thay vào"
+    "gmdm_random_spawns": "“Ngẫu nhiên” rải điểm spawn khắp map, dựa trên kiến thức map của bot. Map bot đang học thì dùng spawn theo đội cho đến khi học xong, rồi spawn ngẫu nhiên mới thay vào",
+    "gg_dm_spawn_random": "“Ngẫu nhiên” rải điểm spawn khắp map, dựa trên kiến thức map của bot. Map bot đang học thì dùng spawn theo đội cho đến khi học xong, rồi spawn ngẫu nhiên mới thay vào"
   },
   "info": {
     "bot_quota_mode": "“Cố định” giữ đúng số bot bạn đặt. “Lấp đầy server” tính cả người chơi, nên mỗi khi có người vào thì một bot rời đi. “Theo mỗi người” thêm ngần ấy bot cho mỗi người đang chơi.",
-    "bot_chatter": "Câu thoại giọng nói của bot, như báo vị trí địch. “Tối thiểu” chỉ giữ câu quan trọng. “Radio” chỉ giữ các tin nhắn radio chuẩn.",
+    "bot_chatter": "Câu thoại giọng nói của bot, như báo vị trí địch. “Tối thiểu” chỉ giữ câu quan trọng. “Chỉ radio” chỉ giữ các tin nhắn radio chuẩn.",
     "bot_stop": "Mọi bot đứng im tại chỗ cho đến khi bạn tắt mục này. Tiện để xem quanh map hoặc canh một phát bắn.",
     "bot_defer_to_human": "Khi có người chơi trong đội, bot để nhiệm vụ cho người đó: cài bom, gỡ bom và giải cứu con tin.",
     "bot_walk": "Bot không bao giờ chạy, nên chậm hơn và êm hơn. Hợp để luyện tập.",

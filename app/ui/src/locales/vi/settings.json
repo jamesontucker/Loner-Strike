@@ -70,7 +70,7 @@
   },
   "notifications": {
     "title": "Thông báo",
-    "note": "Hiện trên máy tính đang chạy Loner-Strike khi app chạy nền. Mỗi dedicated server có cài đặt riêng: trong tab “Tổng quan” (người vào) và tab “Chia sẻ quyền điều khiển” (người giúp). Báo cáo người chơi (gõ /report) luôn có thông báo.",
+    "note": "Hiện trên máy tính đang chạy Loner-Strike khi app chạy nền. Mỗi dedicated server có cài đặt riêng: trong tab “Tổng quan” (người vào) và tab “Cùng quản lý” (người giúp). Báo cáo người chơi (gõ /report) luôn có thông báo.",
     "joins": "Báo khi có người vào trận của bạn",
     "joinsNote": "Khi một người (không phải bot) vào trận bạn mở từ “Chơi”. Dedicated server không có cài đặt riêng cũng theo cài đặt này.",
     "joinsLabel": "Báo khi có người vào"
