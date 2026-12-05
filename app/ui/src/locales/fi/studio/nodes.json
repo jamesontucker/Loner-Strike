@@ -1,6 +1,6 @@
 {
   "pinTypes": {
-    "exec": "Kulku",
+    "exec": "Suoritusvirta",
     "player": "Pelaaja",
     "entity": "Entiteetti",
     "team": "Joukkue",
@@ -8781,7 +8781,7 @@
     },
     "event~weapon_fired": {
       "title": "Ase laukaistu",
-      "help": "Käynnistyy, kun pelaaja ampuu (enintään 10 kertaa sekunnissa pelaajaa kohden). Tiheä: pidä kulku lyhyenä.",
+      "help": "Käynnistyy, kun pelaaja ampuu (enintään 10 kertaa sekunnissa pelaajaa kohden). Tiheä: pidä suoritusvirta lyhyenä.",
       "cost": "Käynnistyy jokaisesta laukauksesta (enintään kymmenen kertaa sekunnissa pelaajaa kohden). Pidä sen perässä tuleva kevyenä, tai kiireinen palvelin hidastuu.",
       "example": "Solmu ”Ase laukaistu” tulostaa antamansa arvot palvelimen konsoliin.",
       "out": {
@@ -10322,7 +10322,7 @@
     },
     "fn~call_pure": {
       "title": "Kutsu Pure",
-      "help": "Laskee pure-funktion tulosteet siellä, missä niitä käytetään (ei kulkuliittimiä).",
+      "help": "Laskee pure-funktion tulosteet siellä, missä niitä käytetään (ei suoritusliittimiä).",
       "params": {
         "func": {
           "label": "Funktio",
@@ -10332,11 +10332,11 @@
     },
     "macro~entry": {
       "title": "Makron alku",
-      "help": "Kohta, josta makro alkaa: sen syötteet (kulku ja arvot)."
+      "help": "Kohta, josta makro alkaa: sen syötteet (suoritusvirta ja arvot)."
     },
     "macro~exit": {
       "title": "Makron loppu",
-      "help": "Kohta, johon makro päättyy: sen tulosteet (kulku ja arvot)."
+      "help": "Kohta, johon makro päättyy: sen tulosteet (suoritusvirta ja arvot)."
     },
     "macro~use": {
       "title": "Makro",
@@ -10437,7 +10437,7 @@
     },
     "flow~gate": {
       "title": "Portti",
-      "help": "Sisään-liittimeen tuleva kulku pääsee läpi vain, kun portti on auki.",
+      "help": "Sisään-liittimeen tuleva suoritusvirta pääsee läpi vain, kun portti on auki.",
       "example": "Kun kierros alkaa, solmu ”Portti” suoritetaan.",
       "in": {
         "exec": {
@@ -10539,7 +10539,7 @@
     },
     "flow~for_loop_break": {
       "title": "For-silmukka keskeytyksellä",
-      "help": "For-silmukka, joka loppuu aikaisin, kun kulku tulee Keskeytä-liittimeen.",
+      "help": "For-silmukka, joka loppuu aikaisin, kun suoritusvirta tulee Keskeytä-liittimeen.",
       "example": "Kun kierros alkaa, solmu ”For-silmukka keskeytyksellä” suoritetaan ja sen tulos tulostetaan.",
       "in": {
         "exec": {
@@ -10678,7 +10678,7 @@
       "params": {
         "cases": {
           "label": "Tapaukset",
-          "help": "Tapaukset pilkuilla erotettuina; jokainen saa oman kulkuliittimensä."
+          "help": "Tapaukset pilkuilla erotettuina; jokainen saa oman suoritusliittimensä."
         }
       }
     },
@@ -10704,7 +10704,7 @@
       "params": {
         "cases": {
           "label": "Tapaukset",
-          "help": "Tapaukset pilkuilla erotettuina; jokainen saa oman kulkuliittimensä."
+          "help": "Tapaukset pilkuilla erotettuina; jokainen saa oman suoritusliittimensä."
         }
       }
     },
@@ -10753,7 +10753,7 @@
     },
     "timer~retrigger": {
       "title": "Uudelleenlaukaistava viive",
-      "help": "Odottaa ja jatkaa sitten; odotuksen aikana uudelleen tuleva kulku aloittaa odotuksen alusta.",
+      "help": "Odottaa ja jatkaa sitten; odotuksen aikana uudelleen tuleva suoritusvirta aloittaa odotuksen alusta.",
       "more": "Kuten ”Viive”, mutta uudelleen suorittaminen aloittaa odotuksen alusta, joten Sitten suoritetaan, kun asiat rauhoittuvat.",
       "example": "Kun kierros alkaa, solmu ”Uudelleenlaukaistava viive” suoritetaan.",
       "in": {
@@ -13845,7 +13845,7 @@
       "title": "Pelaaja painoi näppäintä",
       "help": "Käynnistyy, kun pelaaja painaa (tai päästää irti) pelin tuntemaa näppäintä: ammu, oikea klikkaus, käytä, hyppää, kyykky, lataa, kävele tai liikenäppäin. Se saapuu pelaajan pingin viiveellä, kuten kaikki mitä hän tekee. Vain: tuo johdolla pelaaja (muuttujasta) kuunnellaksesi vain yhtä pelaajaa. Botit mukaan: botitkin painavat näppäimiä.",
       "more": "Toimii samoin omassa pelissäsi, listen-palvelimella ja dedikoidulla Linux-palvelimella: palvelin näkee näppäimen, kun pelaajan peli lähettää sen, joten se saapuu pingin viiveellä (100 ms:n pelaajan painallus näkyy noin 100 ms painamisen jälkeen). Vain pelin omat näppäimet: ammu, oikea klikkaus, käytä, hyppää, kyykky, lataa, kävele ja liikenäppäimet. Muille näppäimille käytä solmua ”Pelaajan konsolikomento” (pelaajat bindaavat näppäimen siihen). Botit mukaan: botitkin painavat näppäimiä (oletuksena päällä); poista valinta, jos asian pitäisi laueta vain ihmisistä.",
-      "cost": "Jokaisen pelaajan näppäinten tarkistus joka palvelinruudulla, vain kun tilassa on tämä solmu; kulku suoritetaan vain painalluksesta.",
+      "cost": "Jokaisen pelaajan näppäinten tarkistus joka palvelinruudulla, vain kun tilassa on tämä solmu; suoritusvirta jatkuu vain painalluksesta.",
       "example": "Solmu ”Pelaaja painoi näppäintä” tulostaa antamansa arvot palvelimen konsoliin.",
       "in": {
         "only": {
@@ -19109,7 +19109,7 @@
     },
     "flow~multi_gate": {
       "title": "Moniportti",
-      "help": "Joka kerta, kun kulku tulee sisään, menee ulos seuraavasta lähdöstä (järjestyksessä tai satunnaisesti); viimeisen jälkeen se pysähtyy tai aloittaa alusta Silmukan kanssa. Nollaa aloittaa taas Aloitusindeksistä.",
+      "help": "Joka kerta, kun suoritusvirta tulee sisään, menee ulos seuraavasta lähdöstä (järjestyksessä tai satunnaisesti); viimeisen jälkeen se pysähtyy tai aloittaa alusta Silmukan kanssa. Nollaa aloittaa taas Aloitusindeksistä.",
       "more": "Enintään 32 lähtöä: paina solmun ”+ Lisää liitin” (tai aseta Lähdöt Tiedoissa); sen vieressä oleva miinus poistaa viimeisen, kun siihen ei ole kytketty mitään.",
       "example": "Kun kierros alkaa, solmu ”Moniportti” suoritetaan.",
       "in": {

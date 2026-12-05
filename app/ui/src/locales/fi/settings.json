@@ -70,7 +70,7 @@
   },
   "notifications": {
     "title": "Ilmoitukset",
-    "note": "Näytetään tietokoneella, jolla Loner-Strike on käynnissä, kun sovellus on taustalla. Jokaisella dedikoidulla palvelimella on omansa: välilehdellä ”Yleiskatsaus” (liittymiset) ja välilehdellä ”Jaettu hallinta” (apulaiset). Pelaajailmoitukset (/report) ilmoitetaan aina.",
+    "note": "Näytetään tietokoneella, jolla Loner-Strike on käynnissä, kun sovellus on taustalla. Jokaisella dedikoidulla palvelimella on omansa: välilehdellä ”Yleiskatsaus” (liittymiset) ja välilehdellä ”Jaettu hallinta” (auttajat). Pelaajailmoitukset (/report) ilmoitetaan aina.",
     "joins": "Kerro, kun joku liittyy peliini",
     "joinsNote": "Kun ihminen (ei botti) liittyy peliin, jota isännöit Pelaa-sivulta. Myös dedikoidut palvelimet ilman omaa asetusta noudattavat tätä.",
     "joinsLabel": "Kerro, kun joku liittyy"

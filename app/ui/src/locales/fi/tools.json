@@ -145,7 +145,7 @@
   "texturesMissingList_one": "{{count}} tekstuuri puuttuu: {{list}}{{more}}. Se näkyy magentana ruudukkona.",
   "texturesMissingList_other": "{{count}} tekstuuria puuttuu: {{list}}{{more}}. Ne näkyvät magentana ruudukkona.",
   "testRoomNoNav": "Testihuoneella ei ole nav-tiedostoa.",
-  "testRoomNoKnowledge": "Testihuoneella ei ole karttatuntemusta.",
+  "testRoomNoKnowledge": "Testihuoneella ei ole karttatietoja.",
   "filesArentGame": "Näitä tiedostoja ei ole pelissäsi: {{list}}.",
   "mapFileNoSurfaces": "Tässä karttatiedostossa ei ole piirrettäviä pintoja. Se voi olla keskeneräinen tai vioittunut.",
   "mapsEntitiesCouldntRead": "Kartan entiteettejä ei voitu lukea, joten spawneja ja ovia ei näytetä.",
@@ -166,6 +166,6 @@
   "cameraFly": "Lento",
   "cameraTop": "Ylhäältä",
   "atPoint": "kohdassa {{point}}",
-  "damagedKnowledge": "Kartan karttatuntemustiedostoa ei voitu lukea. Se voi olla vioittunut; kartan pelaaminen bottien kanssa rakentaa sen uudelleen.",
+  "damagedKnowledge": "Kartan karttatietotiedostoa ei voitu lukea. Se voi olla vioittunut; kartan pelaaminen bottien kanssa rakentaa sen uudelleen.",
   "damagedRecording": "Tallennetta ei voitu lukea. Se voi olla katkennut tai vioittunut."
 }

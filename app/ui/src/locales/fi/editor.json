@@ -251,7 +251,7 @@
     "theGameWasLeftOpen": "Peli jätettiin auki.",
     "stoppedBeforeTeachingBots": "Pysäytetty ennen bottien opetusta.",
     "teachingBotsWasStopped": "Bottien opetus pysäytettiin.",
-    "mapKnowledgeTheBotsBuild": "Karttatuntemus: botit rakentavat sen jokaisella palvelimella, kun kartta pyörii ensimmäistä kertaa (minuutti tai kaksi). Simulaattoriajoa ei käynnistetty.",
+    "mapKnowledgeTheBotsBuild": "Karttatiedot: botit rakentavat ne jokaisella palvelimella, kun kartta pyörii ensimmäistä kertaa (minuutti tai kaksi). Simulaattoriajoa ei käynnistetty.",
     "youHaveNoServersSet": "Sinulla ei ole palvelimia, joten mitään ei lähetetty.",
     "onlyThisOnce": "Vain tämän kerran.",
     "gettingAHiddenServerReady": "Valmistellaan piilopalvelinta",
