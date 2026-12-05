@@ -1,0 +1,196 @@
+{
+  "method": {
+    "lan": {
+      "name": "Ova mreža",
+      "blurb": "Prijatelji u istoj sobi ili na istom Wi-Fiju",
+      "tag": "LAN party"
+    },
+    "direct": {
+      "name": "Izravno",
+      "blurb": "Tvoj ruter sam otvara port. Najbolji ping, ništa za instalirati",
+      "tag": "UPnP"
+    },
+    "playit": {
+      "blurb": "Besplatni relej. Prijatelji ništa ne instaliraju"
+    },
+    "tailscale": {
+      "blurb": "Privatna mreža kojoj se svi pridruže"
+    },
+    "zerotier": {
+      "blurb": "Virtualni LAN kojem se svi pridruže"
+    },
+    "radmin": {
+      "blurb": "Virtualni LAN za gamere",
+      "tag": "Samo Windows"
+    },
+    "hamachi": {
+      "blurb": "Stariji virtualni LAN. Do 5 ljudi besplatno"
+    }
+  },
+  "busy": {
+    "connect": "Spajanje na playit.gg…",
+    "disconnect": "Odspajanje s playit.gg…",
+    "cancel": "Otkazivanje…",
+    "start": "Pokretanje dijeljenja…",
+    "stop": "Zaustavljanje dijeljenja…",
+    "server": "Spremanje tvog servera…",
+    "method": "Promjena načina spajanja prijatelja…",
+    "other": "Obrada…"
+  },
+  "vlanInfo": {
+    "zerotier": "ZeroTier povezuje vaša računala u jednu privatnu mrežu preko interneta, pa se tvoja igra prijateljima prikazuje na kartici LAN kao da ste u istoj sobi. Svi ga instaliraju i pridruže se tvojoj mreži.",
+    "radmin": "Radmin VPN je besplatni virtualni LAN za Windows, popularan za stare igre. Svi ga instaliraju i pridruže se tvojoj mreži, a onda se tvoja igra pojavi na njihovoj kartici LAN.",
+    "hamachi": "Hamachi je stariji virtualni LAN koji mnogi još koriste za igre. Svi se pridruže tvojoj mreži preko njezina ID-a i lozinke; besplatne mreže primaju 5 ljudi."
+  },
+  "invite": {
+    "join": "Upadni u moju igru ({{game}}).",
+    "joinNamed": "Upadni u moju igru ({{game}}) „{{name}}“.",
+    "lanTab": "U igri otvori Find Servers, zatim LAN, i uđi. Ili otvori konzolu (~) i upiši:",
+    "browser": "Zalijepi ovo u adresnu traku preglednika i Steam otvara igru i ulazi:",
+    "console": "Ili u igri otvori konzolu (~) i upiši:",
+    "password": "Lozinka: {{pw}}",
+    "firstTime": "Prvi put kad uđeš preuzimaju se moje mape, što može potrajati minutu."
+  },
+  "copied": "Kopirano",
+  "copyFailed": "Kopiranje nije uspjelo. Označi tekst i kopiraj ga ručno.",
+  "noAddress": "Mrežna adresa ovog računala nije pronađena.",
+  "which": {
+    "title": "Tvoja igra ili dedicirani server",
+    "yours": "Prijatelji ulaze u igru koju igraš: tvoja igra je server. Kad izađeš, promijeniš igru ili ti se igra sruši, svi ispadnu.",
+    "dedicated": "Za veću ekipu ili cijelu večer pokreni dedicirani server: radi sam, na ovom računalu ili unajmljenom stroju, dok ti igraš kao i svi ostali.",
+    "make": "Napravi dedicirani server",
+    "which": "Što koristiti?"
+  },
+  "changeFailed": "Promjena dijeljenja nije uspjela. Pokušaj ponovno.",
+  "unreachable": "Aplikacija nije dostupna.",
+  "opening": "Traženje od rutera da otvori port…",
+  "closing": "Zatvaranje porta na ruteru…",
+  "titleServer": "Tko se može pridružiti",
+  "title": "Igraj s prijateljima",
+  "notInVersion": "Dijeljenje još nije u ovoj verziji aplikacije.",
+  "loadFailed": "Načini spajanja prijatelja nisu se učitali.",
+  "vlan": {
+    "intro": "Prvo pokreni {{app}} i pridruži se mojoj mreži ({{site}}).",
+    "install": "Instaliraj {{app}}",
+    "running": "Radi.",
+    "download": "<link>Preuzmi {{app}}</link> (besplatno) na ovo računalo i računalo svakog prijatelja.",
+    "make": "Napravi mrežu i podijeli je",
+    "start": "Pokreni svoju igru",
+    "seeLan": "Na istoj {{app}} mreži prijatelji vide tvoj server na kartici <b>LAN</b> u <b>Find Servers</b> ili koriste adresu ispod.",
+    "zerotierHint": "Napravi besplatnu mrežu na my.zerotier.com, pridruži joj se iz aplikacije ZeroTier s njezinim Network ID-jem i pošalji ID prijateljima. Odobri ih na popisu članova mreže kad se pridruže.",
+    "radminMac": "Radmin VPN radi samo na Windowsima, pa neće raditi s Maca.",
+    "radminHint": "U Radmin VPN-u odaberi Create network iz izbornika Network, daj joj naziv i lozinku i pošalji oboje prijateljima da se mogu pridružiti.",
+    "hamachiFree": "Besplatni paket dopušta 5 ljudi po mreži.",
+    "hamachiHint": "U Hamachiju napravi novu mrežu s ID-om i lozinkom i pošalji oboje prijateljima da joj se mogu pridružiti."
+  },
+  "lan": {
+    "same": "Neka svi budu na istoj mreži",
+    "sameNote": "Isti Wi-Fi ili spojeni na isti ruter.",
+    "startServer": "Pokreni server",
+    "startGame": "Pokreni svoju igru",
+    "mac": "Prvi put kad prijatelj uđe, tvoj Mac može pitati da dopusti dolazne veze za igru (CrossOver): klikni Dopusti.",
+    "windows": "Prvi put Windows može pitati da pusti igru kroz vatrozid: dopusti na privatnim mrežama. Ako je prijatelji i dalje ne vide, Windows možda misli da je ovaj Wi-Fi javan: u Postavkama, Mreža i internet, otvori svoj Wi-Fi i odaberi Privatna mreža.",
+    "join": "Prijatelji ulaze s kartice LAN",
+    "joinNote": "U Counter-Strikeu otvori <b>Find Servers</b> i karticu <b>LAN</b>, i tvoj server je ondje.",
+    "joinNoteNamed": "U Counter-Strikeu otvori <b>Find Servers</b> i karticu <b>LAN</b>, i tvoj server je ondje kao „{{name}}“."
+  },
+  "direct": {
+    "open": "Otvori port na ruteru",
+    "openInfo": "Prijatelji se spajaju izravno na tvoje računalo, pa je ping najniži mogući. Treba uključen UPnP na ruteru i ne radi ako tvoj pružatelj interneta dijeli jednu adresu među korisnicima.",
+    "note": "Loner-Strike traži od rutera da promet igre šalje na ovo računalo (UPnP) i ponovno ga zatvara kad zaustaviš ili izađeš.",
+    "elsewhereServer": "Izravno je trenutno otvoreno za port {{port}}. Pokretanje ovdje premješta ga na ovaj server.",
+    "elsewhereGame": "Izravno je trenutno otvoreno za port {{port}}. Pokretanje ovdje premješta ga na ovu igru.",
+    "stop": "Zaustavi",
+    "stopping": "Zaustavljanje…",
+    "start": "Pokreni",
+    "asking": "Upit ruteru…",
+    "shared": "Tvoja internetska veza dijeli adresu s drugim korisnicima (često kod mobilnih i nekih optičkih pružatelja), pa prijatelji ne mogu doći izravno do tebe. Koristi playit.gg.",
+    "send": "Pošalji prijateljima svoju adresu",
+    "sendNoteWho": "To je internetska adresa tvog doma, pa je dijeli samo s prijateljima. Postavi lozinku za ulaz u „Tko se može pridružiti“.",
+    "sendNoteServer": "To je internetska adresa tvog doma, pa je dijeli samo s prijateljima. Postavi lozinku za ulaz u „Tvoj server“."
+  },
+  "playit": {
+    "account": "Napravi besplatan playit.gg račun",
+    "accountInfo": "playit.gg propušta promet igre kroz vlastite servere, pa ne diraš ruter, a prijatelji ništa ne instaliraju. Ping je malo veći nego kod opcije Izravno, ovisno o udaljenosti releja.",
+    "done": "Gotovo.",
+    "signUp": "<link>Registriraj se na playit.gg</link>, zatim potvrdi e-mail koji ti pošalju. Besplatni paket je dovoljan.",
+    "connect": "Poveži ovo računalo sa svojim računom",
+    "disconnect": "Odspoji",
+    "disconnecting": "Odspajanje…",
+    "disconnectAsk": "Odspojiti se s playit.gg? Morat ćeš ga ponovno odobriti.",
+    "retry": "Pokušaj ponovno",
+    "connecting": "Spajanje…",
+    "approve": "Otvori playit.gg i odobri ovo računalo",
+    "comeBack": ", zatim se vrati.",
+    "waitingApprove": "Čeka se tvoje odobrenje…",
+    "waitingPage": "Čeka se otvaranje stranice…",
+    "cancel": "Odustani",
+    "canceling": "Otkazivanje…",
+    "connectBtn": "Spoji se na playit.gg",
+    "share": "Podijeli igru",
+    "onlyOpen": "Dijeljenje radi samo dok je Loner-Strike otvoren.",
+    "onceConnected": "Dostupno kad se ovo računalo poveže.",
+    "elsewhereServer": "playit.gg trenutno dijeli tvoju igru ili drugi server. Pokretanje ovdje ga premješta.",
+    "elsewhereGame": "playit.gg trenutno dijeli server. Pokretanje ovdje ga premješta.",
+    "stopSharing": "Zaustavi dijeljenje",
+    "stopping": "Zaustavljanje…",
+    "startSharing": "Pokreni dijeljenje",
+    "starting": "Pokretanje…"
+  },
+  "tailscale": {
+    "intro": "Prvo pokreni Tailscale i prijavi se u mrežu koju dijelim s tobom (tailscale.com/download).",
+    "install": "Instaliraj Tailscale na ovo računalo",
+    "installInfo": "Tailscale je privatna mreža za tvoje uređaje i prijatelje koje pozoveš. Do tvoje igre mogu doći samo ljudi na njoj; svaki prijatelj također instalira Tailscale.",
+    "installed": "Instalirano.",
+    "download": "Preuzmi Tailscale (besplatno) i prijavi se.",
+    "turnOn": "Uključi ga",
+    "connectedAs": "Spojeno kao {{name}}.",
+    "openApp": "Otvori aplikaciju Tailscale i spoji se.",
+    "openAppMac": "Otvori aplikaciju Tailscale iz trake izbornika i spoji se.",
+    "openAppWindows": "Otvori aplikaciju Tailscale iz programske trake i spoji se.",
+    "after": "Nakon instalacije.",
+    "letIn": "Pusti prijatelja unutra",
+    "letInNote": "Tvoj prijatelj također instalira Tailscale. Zatim s njim podijeli ovo računalo ili ga pozovi u svoju mrežu iz <link>Tailscale admin konzole</link>."
+  },
+  "server": {
+    "pwRule": "Lozinke mogu sadržavati slova, brojke, - i _.",
+    "savedFor": "Spremljeno za {{name}}",
+    "savedServer": "Spremljeno. Primjenjuje se kad se server pokrene.",
+    "savedApplied": "Spremljeno i primijenjeno u igri",
+    "savedGame": "Spremljeno. Primjenjuje se kad pokreneš igru.",
+    "title": "Tvoj server",
+    "name": "Naziv servera",
+    "nameInfo": "Prikazuje se u pregledniku servera i na tablici rezultata.",
+    "namePlaceholder": "Npr. Petkom navečer fragovi",
+    "pw": "Lozinka za ulaz",
+    "pwInfo": "Treba je svatko tko ulazi, bez obzira na način spajanja. Poruka pozivnice je sadrži.",
+    "pwPlaceholder": "Bez lozinke",
+    "makeOne": "Napravi je",
+    "pwNote": "Slova, brojke, - i _. Ostavi prazno da pustiš svakoga tko ima adresu.",
+    "save": "Spremi",
+    "saving": "Spremanje…"
+  },
+  "vps": {
+    "note": "{{name}} radi na {{host}}, pa se prijatelji spajaju izravno na njega. Treba im Counter-Strike na Steamu.",
+    "canJoin": "Prijatelji sada mogu ući",
+    "startServer": "Pokreni server i prijatelji mogu ući",
+    "copyAddress": "Kopiraj adresu",
+    "firewall": "Ako se prijatelji ne mogu spojiti, provjeri je li UDP port {{port}} otvoren u vatrozidu pružatelja usluge (security list, security group ili firewall group). Postavljanje ga je otvorilo na samom stroju, ali ne i kod pružatelja."
+  },
+  "sendThis": "Pošalji ovo prijateljima",
+  "copyMessage": "Kopiraj poruku",
+  "note": "Treba im Counter-Strike na Steamu. Odaberi kako se spajaju.",
+  "noteServer": "Prijatelji ulaze na {{name}}. Treba im Counter-Strike na Steamu. Odaberi kako se spajaju.",
+  "lanOnly": "Ovaj server pušta samo ljude na tvojoj mreži. Da ovo koristiš, u „Tko se može pridružiti“ odaberi „Svatko s adresom“ ili „Na popisu Steama“, zatim spremi.",
+  "how": "Kako se prijatelji spajaju",
+  "cantGetIn": "Prijatelji ne mogu ući? <link>Što provjeriti</link>.",
+  "startGame": "Pokreni igru i prijatelji mogu ući",
+  "fullServer": "Server je pun, pa nema mjesta za prijatelje. Dodaj još slotova za igrače na njegovoj kartici <tab>Pregled</tab>.",
+  "fullGame": "Tvoja igra je puna, pa nema mjesta za prijatelje.",
+  "fullBots": "Server je pun botova, pa nema mjesta za prijatelje.",
+  "makeRoom": "Napravi mjesta",
+  "makingRoom": "Pravljenje mjesta…",
+  "kicking": "Izbacivanje botova da se napravi mjesta…",
+  "inGame": "U tvojoj igri: {{names}}",
+  "inviteHere": "Tvoja pozivnica pojavljuje se ovdje kad se prijatelji mogu spojiti."
+}
