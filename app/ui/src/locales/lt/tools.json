@@ -1,0 +1,176 @@
+{
+  "mapGameDoesnt": "žemėlapis, kurio tavo žaidime nėra",
+  "recordingCsvFilePer": "Įrašas – tai .csv failas kiekvienam mačui, kurį rašo gm_simrec pluginas veikiant simuliatoriui. Atidaryk jį mygtuku „Atidaryti įrašą…“.",
+  "recordingCsvFilePerFolder": "Įrašas – tai .csv failas kiekvienam mačui, kurį rašo gm_simrec pluginas veikiant simuliatoriui. Atidaryk jį mygtuku „Atidaryti įrašą…“ arba įdėk juos į <folder>{{folder}}</folder> ir jie atsiras čia.",
+  "backRecordings": "Atgal į įrašus",
+  "beta": "Beta",
+  "camera": "Kamera",
+  "clickWatch": "{{file}}: spustelėk, kad žiūrėtum",
+  "couldntListRecordings": "Nepavyko išvardyti įrašų.",
+  "couldntOpen": "Nepavyko atidaryti žemėlapio {{map}}",
+  "couldntOpenFile": "Nepavyko atidaryti to failo.",
+  "couldntOpenRecording": "Nepavyko atidaryti šio įrašo",
+  "facing": "{{xyz}} · kryptis {{degrees}}°",
+  "getMap": "Gauti žemėlapį",
+  "groups": {
+    "create": {
+      "label": "Kurti",
+      "blurb": "Kurk savo žemėlapius, žaidimo režimus, būtybes ir pluginus."
+    },
+    "mapTools": {
+      "label": "Žemėlapių įrankiai",
+      "blurb": "Paruošk bet kurį žemėlapį botams ir žaidėjams: pataisyk, ko trūksta, išmokyk botus, pavadink vietas, sukurk radarą."
+    },
+    "personalize": {
+      "label": "Asmeninimas",
+      "blurb": "Pasidaryk žaidimą savą: taikiklis ir klavišai, kas yra botai, tavo sprayus."
+    },
+    "watch": {
+      "label": "Žiūrėti ir tirti",
+      "blurb": "Apžiūrėk žemėlapius, žiūrėk botų mačus ir demo, naršyk tekstūras ir modelius."
+    },
+    "share": {
+      "label": "Bendrinti",
+      "blurb": "Rask, ką kiti sukūrė su Loner-Strike, ir pasidalyk savo kūriniais."
+    }
+  },
+  "lonerStrikeCantFind": "Loner-Strike kol kas neranda jokių žemėlapių tavo žaidime. Pridėk jų per „Gauti daugiau“ arba puslapį „Žemėlapiai“, tada grįžk jų apžiūrėti.",
+  "makeOwnMapsModes": "Kurk savo žemėlapius ir režimus, paruošk bet kurį žemėlapį botams ir pasidaryk žaidimą savą. Žemėlapių redaktorius ir studijos yra beta versijos.",
+  "min": "{{round}} min",
+  "minS": "{{floor}} min {{sec}} s",
+  "sec": "{{sec}} s",
+  "botsCount_one": "{{n}} botas",
+  "botsCount_few": "{{n}} botai",
+  "botsCount_other": "{{n}} botų",
+  "playersCount_one": "{{n}} žaidėjas",
+  "playersCount_few": "{{n}} žaidėjai",
+  "playersCount_other": "{{n}} žaidėjų",
+  "killsPart_one": " · {{n}} nužudymas",
+  "killsPart_few": " · {{n}} nužudymai",
+  "killsPart_other": " · {{n}} nužudymų",
+  "noMapsMatch": "Joks žemėlapis neatitinka „{{query}}“.",
+  "noMapsYet": "Žemėlapių dar nėra",
+  "noRecordingsYet": "Įrašų dar nėra",
+  "notAvailable": "Nepasiekiama.",
+  "nothingShow": "Nėra ką rodyti",
+  "computer": "Tik kompiuteryje",
+  "openRecording": "Atidaryti įrašą…",
+  "openMapSimulator": "Atidaryti žemėlapių simuliatorių",
+  "opening": "Atidaroma…",
+  "openingRecording": "Atidaromas įrašas…",
+  "otherMap": "Kitas žemėlapis",
+  "otherRecording": "Kitas įrašas",
+  "pickMapLookInside": "Pasirink žemėlapį, kurį apžiūrėti",
+  "readingMap": "Skaitomas žemėlapis…",
+  "readingRecording": "Skaitomas įrašas…",
+  "recordingNewestFirstClickOne_one": "{{count}} įrašas, naujausi pirmi. Spustelėk, kad žiūrėtum.",
+  "recordingNewestFirstClickOne_few": "{{count}} įrašai, naujausi pirmi. Spustelėk vieną, kad žiūrėtum.",
+  "recordingNewestFirstClickOne_other": "{{count}} įrašų, naujausi pirmi. Spustelėk vieną, kad žiūrėtum.",
+  "registry": {
+    "editor": {
+      "label": "Žemėlapių redaktorius",
+      "blurb": "Kurk savo žemėlapius iš brushų, kaip Hammer, viename 3D vaizde."
+    },
+    "studio": {
+      "label": "Režimų studija",
+      "blurb": "Sukurk žaidimo režimą iš mazgų ir laidų, tada išbandyk jį su botais ir stebėk, kaip jis veikia."
+    },
+    "creatures": {
+      "label": "Būtybių studija",
+      "blurb": "Kurk būtybes, kurias režimai siunčia prieš tave: zombius, ateivius, bokštelius ir bosus, su jų bangomis."
+    },
+    "plugins": {
+      "label": "Pluginų studija",
+      "blurb": "Rašyk AMX Mod X pluginus su pasiūlymais ir dokumentacija, tada išbandyk juos žaidime vienu spustelėjimu."
+    },
+    "doctor": {
+      "label": "Žemėlapių gydytojas",
+      "blurb": "Rask žemėlapio trūkstamas tekstūras, modelius, garsus, atsisiuntimų sąrašą ar nav jo nežaidęs ir pataisyk."
+    },
+    "health": {
+      "label": "Žemėlapių simuliatorius",
+      "blurb": "Botai kelias minutes žaidžia mačą žemėlapyje; ataskaita rodo, kur jie kaunasi, krenta, įstringa ar niekada neina."
+    },
+    "navfix": {
+      "label": "Nav failų taisymas",
+      "blurb": "Pataisyk, kur botai gali vaikščioti: pridėk praleistas sijas ir atbrailas, sujunk zonas, pažymėk kritimus."
+    },
+    "callouts": {
+      "label": "Callout'ai",
+      "blurb": "Pavadink vietas žemėlapyje, kad botai sakytų, kur yra, ir suprastų, kur turi omenyje tu."
+    },
+    "radar": {
+      "label": "Radarų kūrėjas",
+      "blurb": "Sukurk žemėlapio apžvalgą: vaizdą iš viršaus, kurį mato stebėtojai ir HLTV žiūrovai, nupieštą iš žemėlapio."
+    },
+    "playercfg": {
+      "label": "Taikiklis ir configas",
+      "blurb": "Susikurk taikiklį, klavišus, pelės ir ryšio nustatymus, o taikiklis piešiamas gyvai."
+    },
+    "people": {
+      "label": "Botų asmenybės",
+      "blurb": "Nuspręsk, kas yra botai: žmonių tipai, kaip jie žaidžia ir kalba, nuolatinių žaidėjų vardai."
+    },
+    "spray": {
+      "label": "Sprayų kūrėjas",
+      "blurb": "Sukurk savo sprayų iš paveikslėlių, žodžių ir lipdukų ir pamatyk jį taip, kaip piešia žaidimas."
+    },
+    "map": {
+      "label": "Žemėlapių peržiūra",
+      "blurb": "Pasivaikščiok po žemėlapį: spawnai, durys, trigeriai, botų nav ir ką jie išmoko."
+    },
+    "replay": {
+      "label": "Pakartojimas",
+      "blurb": "Žiūrėk įrašytą botų mačą: kur ėjo kiekvienas botas, kodėl ir kur nukrito."
+    },
+    "demos": {
+      "label": "Demo įrašai",
+      "blurb": "Tavo įrašyti demo ir tavo serverių HLTV įrašai: kas juose, pervadinti, ištrinti, žiūrėti."
+    },
+    "assets": {
+      "label": "Tekstūros ir modeliai",
+      "blurb": "Naršyk visas savo žaidimo tekstūras ir modelius, pridėk savų ar gauk daugiau."
+    },
+    "community": {
+      "label": "Bendruomenė",
+      "blurb": "Rask žemėlapius, režimus ir daugiau, sukurtų su Loner-Strike, ir išbandyk vienu spustelėjimu; paskelbk savo."
+    }
+  },
+  "replaysComeMapSimulator": "Pakartojimai gaunami iš žemėlapių simuliatoriaus: botai žaidžia žemėlapį, o tu žiūri, kur jie ėjo.",
+  "searchMaps": "Ieškoti žemėlapių",
+  "showMoreLeft": "Rodyti daugiau (liko {{left}})",
+  "somethingWentWrong": "Kažkas nepavyko.",
+  "somethingWentWrongReading": "Skaitant šį žemėlapį kažkas nepavyko.",
+  "text": "{{players}} · {{mins}}{{thoughts}}",
+  "mapIsntGameMore": "To žemėlapio tavo žaidime nebėra.",
+  "mapIsntComputer": "To žemėlapio šiame kompiuteryje nėra",
+  "n3dViewStopped": "3D vaizdas sustojo",
+  "fileIsntGame": "Failo {{wads}} tavo žaidime nėra.",
+  "texturesMissingList_one": "Trūksta {{count}} tekstūros: {{list}}{{more}}. Ji rodoma kaip rausvai violetiniai langeliai.",
+  "texturesMissingList_few": "Trūksta {{count}} tekstūrų: {{list}}{{more}}. Jos rodomos kaip rausvai violetiniai langeliai.",
+  "texturesMissingList_other": "Trūksta {{count}} tekstūrų: {{list}}{{more}}. Jos rodomos kaip rausvai violetiniai langeliai.",
+  "testRoomNoNav": "Bandomasis kambarys neturi nav.",
+  "testRoomNoKnowledge": "Bandomasis kambarys neturi žinių.",
+  "filesArentGame": "Šių failų tavo žaidime nėra: {{list}}.",
+  "mapFileNoSurfaces": "Šiame žemėlapio faile nėra paviršių, kuriuos piešti. Jis gali būti nebaigtas ar sugadintas.",
+  "mapsEntitiesCouldntRead": "Nepavyko perskaityti šio žemėlapio esybių, todėl spawnai ir durys nerodomi.",
+  "recordingGetMapOpen": "Šis įrašas yra iš: {{map}}. Gauk žemėlapį, tada atidaryk įrašą dar kartą.",
+  "tools": "Įrankiai",
+  "toolsWorkComputerRunning": "Įrankiai veikia kompiuteryje, kuriame paleista Loner-Strike.",
+  "wasdMoveShiftFaster": "WASD – judėti · Shift – greičiau · Spustelėk – pažymėti · Esc – paleisti",
+  "cameraGameUnitsX": "Kur yra kamera žaidimo vienetais (x y z) ir kuria kryptimi ji atsukta",
+  "botThoughts": " · su botų mintimis",
+  "computersGraphicsStoppedDrawing": "Tavo kompiuterio grafika nustojo piešti žemėlapį. Taip gali nutikti po miego režimo ar tvarkyklės atnaujinimo.",
+  "systemCantShow3d": "Tavo sistema negali rodyti 3D",
+  "lonerStrikeCouldntStart": "Loner-Strike nepavyko paleisti 3D piešimo šiame kompiuteryje. Paprastai padeda sistemos ar grafikos tvarkyklių atnaujinimas.",
+  "dragTurnRightDrag": "Vilk – sukti · Vilk dešiniuoju – judėti · Ratukas – artinti · Spustelėk – pažymėti",
+  "clickViewLookAround": "Spustelėk vaizdą, kad apsidairytum",
+  "dragMoveScrollZoom": "Vilk – judėti · Ratukas – artinti · Spustelėk – pažymėti",
+  "unknownMap": "nežinomas žemėlapis",
+  "cameraOrbit": "Sukti aplink",
+  "cameraFly": "Skristi",
+  "cameraTop": "Iš viršaus",
+  "atPoint": "ties {{point}}",
+  "damagedKnowledge": "Nepavyko perskaityti šio žemėlapio žinių failo. Jis gali būti sugadintas; žaidžiant žemėlapį su botais jis sukuriamas iš naujo.",
+  "damagedRecording": "Nepavyko perskaityti šio įrašo. Jis gali būti nukirstas ar sugadintas."
+}
