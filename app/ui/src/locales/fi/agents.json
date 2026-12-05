@@ -1,0 +1,62 @@
+{
+  "aiAgents": "Tekoälyagentit",
+  "changeFailed": "Asetuksen muuttaminen ei onnistunut.",
+  "changes": {
+    "ask": "Annetaanko tekoälyagenttien muuttaa asioita? Ne voivat silloin muokata karttoja ja nav-tiedostoja työkaluissa sekä käynnistää, pysäyttää ja muuttaa palvelimiasi. Sinulta kysytään täällä ennen mitään, mikä korvaa tiedoston tai keskeyttää muiden pelaamisen.",
+    "label": "Salli tekoälyagenttien muuttaa asioita",
+    "note": "Muokkaa karttoja ja nav-tiedostoja, käynnistä ja pysäytä palvelimia. Sinulta kysytään ennen mitään, mikä korvaa tiedoston tai keskeyttää muiden pelaamisen.",
+    "title": "Salli muutokset"
+  },
+  "clear": "Tyhjennä",
+  "clearing": "Tyhjennetään…",
+  "connect": {
+    "note": "Pois päältä, ellet kytke sitä päälle. Agentit voivat vain katsoa, kunnes sallit myös muutokset.",
+    "title": "Anna tekoälyagenttien yhdistää"
+  },
+  "copiedInto": "Kopioitu. Liitä se kohteeseen {{where}}.",
+  "copiedTerminal": "Kopioitu. Liitä se päätteeseen.",
+  "copy": "Kopioi",
+  "copyFailed": "Kopiointi ei onnistunut. Valitse teksti ja kopioi se käsin.",
+  "didnTWork": "Ei onnistunut",
+  "done": "Valmis",
+  "intro": "Anna Claude Coden kaltaisten koodausagenttien käyttää Loner-Striken työkaluja (beta): lukea karttoja, tarkistaa ne boteille, rakentaa karttaeditorissa, korjata nav-tiedostoja, ajaa palvelimiasi. Vain tämän tietokoneen ohjelmat, joilla on tunnus (token), voivat yhdistää.",
+  "limits": {
+    "secrets": "Salasanoja, tunnuksia ja avaimia ei koskaan näytetä agenteille.",
+    "text": "Agentit voivat tehdä sovelluksessa samaa kuin sinä, samojen sivujen sääntöjen mukaan. Sinulta kysytään täällä ensin ennen mitään, mikä poistaa, potkaisee tai bännää, pysäyttää palvelimen, jolla on pelaajia, sulkee pelisi tai menee julkiseksi tai verkkoon. Nämä jäävät vain sinulle:",
+    "title": "Mitä agentit eivät voi tehdä"
+  },
+  "loadFailed": "Asetusta ei voitu ladata.",
+  "log": {
+    "note": "Loner-Striken käynnistyksen jälkeen, uusin ensin.",
+    "title": "Mitä agentit tekivät"
+  },
+  "making": "Tehdään…",
+  "notAllowed": "Ei sallittu",
+  "nothingYet": "Ei vielä mitään.",
+  "saving": "Tallennetaan asetusta…",
+  "setup": {
+    "agent": "Agenttisi",
+    "http": "Agenteille, jotka eivät voi käynnistää ohjelmia, tai jos pidät HTTP:stä. Osoite ja tunnus ovat asetuksissa: pidä sama tunnus uudelleenkäynnistysten yli alla tai kopioi se uudelleen jokaisen uudelleenkäynnistyksen jälkeen.",
+    "movingPort": "Siirrytään uuteen porttiin…",
+    "note": "Ota se käyttöön kerran. Tavallinen käyttöönotto käynnistää Loner-Striken sillan, joka löytää sovelluksen itse, joten se toimii uudelleenkäynnistysten jälkeenkin.",
+    "port": "Portti tekoälyagenteille",
+    "portRange": "Valitse portti väliltä 1024–65535.",
+    "title": "Yhdistä agentti",
+    "httpInstead": "Yhdistä sen sijaan HTTP:n kautta tunnuksella"
+  },
+  "token": {
+    "keep": "Pidä sama tunnus uudelleenkäynnistysten yli",
+    "keepNote": "HTTP-käyttöönotoille. Pois: uusi tunnus aina, kun Loner-Strike käynnistyy, joten vanha lakkaa toimimasta itsestään.",
+    "made": "Uusi tunnus tehty.",
+    "makingLong": "Tehdään uutta tunnusta…",
+    "new": "Uusi tunnus",
+    "newAsk": "Tehdäänkö uusi tunnus? Vanhaa käyttävät HTTP-käyttöönotot lakkaavat toimimasta, kunnes kopioit asetukset uudelleen. stdio-silta ottaa uuden käyttöön itse.",
+    "portLabel": "Portti",
+    "tokenLabel": "Tunnus:",
+    "hide": "Piilota",
+    "show": "Näytä"
+  },
+  "turningOff": "Poistetaan tekoälyagentteja käytöstä…",
+  "turningOn": "Otetaan tekoälyagentteja käyttöön…",
+  "unreachable": "Sovellukseen ei saatu yhteyttä."
+}
