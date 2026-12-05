@@ -55,7 +55,7 @@ export function Menu({
   const running = shown.find((i) => i.busy);
 
   // keep the list on screen: under the button (over it when there's more room there),
-  // moved left if it would run off the edge, and no taller than the window. It's drawn
+  // moved over if it would run off the edge, and no taller than the window. It's drawn
   // over the whole page (a portal), so nothing around the button can cut it off or cover it.
   const place = () => {
     const l = list.current;
@@ -65,13 +65,15 @@ export function Menu({
     const r = b.getBoundingClientRect();
     const height = window.innerHeight / z;
     const width = window.innerWidth / z;
-    const btn = { left: r.left / z, top: r.top / z, bottom: r.bottom / z };
+    const btn = { left: r.left / z, right: r.right / z, top: r.top / z, bottom: r.bottom / z };
     const below = height - btn.bottom - 12;
     const above = btn.top - 12;
     l.style.maxHeight = "";
     const up = l.scrollHeight > below && above > below;
     l.style.maxHeight = `${Math.max(160, up ? above : below)}px`;
-    l.style.left = `${Math.max(8, Math.min(btn.left, width - 8 - l.offsetWidth))}px`;
+    // (right to left: lined up with the button's right edge, opening leftward)
+    const start = document.documentElement.dir === "rtl" ? btn.right - l.offsetWidth : btn.left;
+    l.style.left = `${Math.max(8, Math.min(start, width - 8 - l.offsetWidth))}px`;
     l.style.top = `${up ? Math.max(8, btn.top - 4 - l.offsetHeight) : btn.bottom + 4}px`;
   };
   useLayoutEffect(() => {

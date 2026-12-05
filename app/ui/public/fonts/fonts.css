@@ -36,3 +36,11 @@
 @font-face { font-family: "Roboto Condensed"; font-style: normal; font-weight: 700; font-display: swap; src: url("roboto-condensed-700-cyrillic.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
 @font-face { font-family: "Roboto Condensed"; font-style: normal; font-weight: 700; font-display: swap; src: url("roboto-condensed-700-greek-ext.woff2") format("woff2"); unicode-range: U+1F00-1FFF; }
 @font-face { font-family: "Roboto Condensed"; font-style: normal; font-weight: 700; font-display: swap; src: url("roboto-condensed-700-greek.woff2") format("woff2"); unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF; }
+/* Noto Sans Georgian, Armenian, Thai and Devanagari (The Noto Project Authors, SIL Open Font License 1.1, OFL-Noto.txt;
+   variable, from @fontsource-variable 5.3.0): the last fallback for those scripts, for a Linux without them (a minimal
+   Arch, say). The system's own fonts come first (styles.css, Scripts); these load only when a page shows such letters
+   and no font before them in the list has them. */
+@font-face { font-family: "LS Noto Sans Georgian"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("noto-sans-georgian-wght.woff2") format("woff2"); unicode-range: U+0589, U+10A0-10FF, U+1C90-1CBA, U+1CBD-1CBF, U+205A, U+2D00-2D2F, U+2E31; }
+@font-face { font-family: "LS Noto Sans Armenian"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("noto-sans-armenian-wght.woff2") format("woff2"); unicode-range: U+0530-058F, U+FB13-FB17; }
+@font-face { font-family: "LS Noto Sans Thai"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("noto-sans-thai-wght.woff2") format("woff2"); unicode-range: U+0E01-0E5B, U+200C-200D, U+25CC; }
+@font-face { font-family: "LS Noto Sans Devanagari"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("noto-sans-devanagari-wght.woff2") format("woff2"); unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20B9, U+25CC, U+A8E0-A8FF; }

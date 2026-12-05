@@ -69,7 +69,7 @@ export const MapCard = memo(function MapCard({ map, onClick, current, onFav, sel
         {map.thumb && !broken && <img src={withTarget(`/thumb/${encodeURIComponent(map.name)}.png?v=${map.thumb}`)} alt="" loading="lazy" onError={() => setBrokenFor(map.thumb)} />}
         {!onFav && map.fav && <span className="fav-star" aria-label={tr("maps:favorite")}>★</span>}
       </div>
-      <span className="map-label">{map.name}</span>
+      <span className="map-label"><bdi>{map.name}</bdi></span>
       {map.other && <span className="map-sub" title={otherNote(map)[1]}>{otherNote(map)[0]}</span>}
       {cm && <span className="map-sub" title={cm.author ? tr("maps:fromCommunityBy", { name: cm.name, author: cm.author }) : tr("maps:fromCommunityName", { name: cm.name })}>{cm.author ? tr("maps:communityBy", { author: cm.author }) : tr("maps:community")}</span>}
       {!cm && mine && <span className="map-sub" title={tr("maps:card.madeByMe")}>{tr("maps:madeByMe")}</span>}
@@ -392,7 +392,7 @@ export function Maps({ current: currentMap, live, maps, loading, reload: reloadP
             {picked.thumb && <img src={withTarget(`/thumb/${encodeURIComponent(picked.name)}.png?v=${picked.thumb}`)} alt="" onError={(e) => (e.currentTarget.style.display = "none")} />}
           </div>
           <div className="sheet-body">
-            <h2 className="map-title">{picked.name}</h2>
+            <h2 className="map-title"><bdi>{picked.name}</bdi></h2>
             <p className="muted">
               {picked.title && picked.title !== picked.name ? `${picked.title} · ` : ""}
               {picked.by !== "Other" ? t("byAuthor", { author: picked.by }) : ""} <CommunityChip chip={communityMap(community, picked.name)} />

@@ -326,7 +326,7 @@ export function Players({ data, refresh }: { data: Online; refresh: () => void }
                     <div className="prow-line">
                       <button className="prow" aria-expanded={open === p.uid} onClick={() => setOpen(open === p.uid ? null : p.uid)}>
                         <span className="pname">
-                          {p.name}
+                          <bdi>{p.name}</bdi>
                           {p.host ? <small>{t("tag.you")}</small> : null}
                           {p.bot ? <i className="flag bot" title={t("aBot")}>{t("tag.bot")}</i> : null}
                           {p.warden ? <i className="flag">{t("tag.warden")}</i> : null}

@@ -2752,10 +2752,18 @@ public fw_prethink(id)
 public client_putinserver(id)
 {
 	g_God[id] = g_Noclip[id] = false
+	ls_fix_game_lang(id)
 	if (!is_user_bot(id))
 		set_task(8.0, "task_hint", id + TASK_HINT)
 	else if (!g_BotHams && get_cvar_pointer("bot_quota"))
 		set_task(0.1, "task_bot_hams", id)
+}
+
+// a game language the client can't draw (Arabic, Hebrew, Thai...) reads English (ls_lang.inc)
+public client_infochanged(id)
+{
+	if (is_user_connected(id))
+		ls_fix_game_lang(id)
 }
 
 // Who joined, for the app's Players list (the app folds seen.log into its own list).
