@@ -74,6 +74,6 @@
     "other": "Altele"
   },
   "busy": {
-    "copyingMap": "Se copiază {{map}}…"
+    "copyingMap": "Se copiază harta {{map}}…"
   }
 }

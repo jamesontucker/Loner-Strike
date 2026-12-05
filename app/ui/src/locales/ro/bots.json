@@ -21,8 +21,8 @@
   "addingT": "Se adaugă un bot terorist…",
   "addingCT": "Se adaugă un bot antiterorist…",
   "killAll": "Omoară-i pe toți",
-  "killing": "Se omoară…",
-  "killingAll": "Se omoară toți boții…",
+  "killing": "Se dă slay…",
+  "killingAll": "Se dă slay la toți boții…",
   "kickAll": "Kick la toți",
   "kicking": "Se dă kick…",
   "kickAsk": "Dai kick la toți boții? Rămân afară până adaugi alții.",
@@ -79,7 +79,7 @@
     "loadingModel": "Se încarcă modelul…",
     "yourMessage": "Mesajul tău",
     "send": "Trimite",
-    "asking": "Se întreabă…",
+    "asking": "Se trimite întrebarea…",
     "nothingUsable": "Nimic utilizabil, așa că s-ar folosi o replică scrisă.",
     "itWrote": "A scris: {{text}}",
     "experimental": "Experimental",
@@ -151,7 +151,7 @@
     "movedHint": "Conversația AI și comenzile vocale pentru boți sunt în fila AI și voce a serverului."
   },
   "talking": {
-    "title": "Vorbit",
+    "title": "Voce și chat",
     "note": "Callout-urile vocale se aud cu voce tare; chatul scris e ce scriu boții pe chat."
   },
   "sections": {

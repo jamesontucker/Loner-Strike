@@ -326,7 +326,7 @@
     }
   },
   "gm_bf_breakables": {
-    "name": "Boții trag în obiecte spargibile",
+    "name": "Boții sparg obiecte",
     "options": {
       "0": "Activat",
       "1": "Dezactivat"
@@ -598,7 +598,7 @@
       "0": "5",
       "1": "10",
       "2": "15",
-      "3": "Nesfârșit"
+      "3": "Infinite"
     }
   },
   "lst_difficulty": {
@@ -713,7 +713,7 @@
     }
   },
   "dr_bot_trap_chance": {
-    "name": "Cât de des dă botul capcane",
+    "name": "Cât de des activează botul capcanele",
     "options": {
       "0": "Rar",
       "1": "Normal",
@@ -779,7 +779,7 @@
     }
   },
   "sh_maxbinds": {
-    "name": "Eroi pe taste de putere",
+    "name": "Eroi cu tastă de putere",
     "options": {
       "0": "1",
       "1": "2",
@@ -1456,10 +1456,10 @@
   "zp_zombie_speed_scale": {
     "name": "Viteza zombilor",
     "options": {
-      "0": "Mai lenți",
+      "0": "Mai mică",
       "1": "Normală",
-      "2": "Mai rapizi",
-      "3": "Mult mai rapizi"
+      "2": "Mai mare",
+      "3": "Mult mai mare"
     }
   },
   "zp_zombie_first_hp": {

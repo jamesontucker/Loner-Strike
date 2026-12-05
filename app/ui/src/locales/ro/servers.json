@@ -80,7 +80,7 @@
     "theDailyRestartOnlyHappens": "Restartul zilnic are loc doar cât Loner-Strike e deschis pe calculatorul ăsta.",
     "theDailyRestartOnlyHappensRemote": "Restartul zilnic are loc doar cât Loner-Strike e deschis pe calculatorul care îl rulează.",
     "isReady": "{{name}} e gata",
-    "settingUpStoppedItSays": "Instalarea lui {{name}} s-a oprit. Mai jos scrie de ce.",
+    "settingUpStoppedItSays": "Instalarea serverului {{name}} s-a oprit. Mai jos scrie de ce.",
     "tryAgain": "Încearcă din nou",
     "tryingAgain": "Se încearcă din nou…",
     "open": "Deschide",
@@ -211,7 +211,7 @@
     "name": "Nume",
     "startingMap": "Harta de pornire",
     "theMapTheServerLoads": "Harta pe care o încarcă serverul la pornire. După aceea, rotația de hărți decide ce urmează.",
-    "theMostPlayersTheServer": "Numărul maxim de jucători pe care îl ține serverul odată, inclusiv boții. Fiecare bot ocupă un slot, așa că lasă loc pentru oameni.",
+    "theMostPlayersTheServer": "Numărul maxim de jucători pe care îi poate ține serverul în același timp, inclusiv boții. Fiecare bot ocupă un slot, așa că lasă loc pentru oameni.",
     "botsPlayOnAnEmpty": "Boții joacă pe serverul gol",
     "keepsBotsPlayingWhenNobodys": "Boții joacă și când nu e nimeni, ca serverul să apară cu jucători în lista Steam. Folosește procesorul serverului non-stop.",
     "tellMeWhenSomeoneJoins": "Anunță-mă când intră cineva",
@@ -278,7 +278,7 @@
     "saving": "Se salvează…",
     "updates": "Actualizări",
     "itsLonerStrikePluginsAnd": "Pluginurile Loner-Strike și creierul boților sunt la zi.",
-    "updateByItselfWhenNobodys": "Se actualizează singur când nu joacă nimeni<span>După ce actualizezi Loner-Strike, serverul primește pluginurile noi și creierul boților când e gol (boții nu se pun). Dezactivat: doar când apeși „Actualizează acum”</span>",
+    "updateByItselfWhenNobodys": "Se actualizează singur când nu joacă nimeni<span>După ce actualizezi Loner-Strike, serverul primește pluginurile noi și creierul boților când e gol (boții nu se pun la socoteală). Dezactivat: doar când apeși „Actualizează acum”</span>",
     "updateByItselfWhenNobodys2": "Se actualizează singur când nu joacă nimeni",
     "updateValvesServerFiles": "Actualizează fișierele serverului de la Valve",
     "getsTheLatestVersionOf": "Ia cea mai nouă versiune a serverului de la Valve. Modurile și setările rămân.",
@@ -286,7 +286,7 @@
     "update": "Actualizează"
   },
   "consolePassword": {
-    "gettingSConsolePassword": "Se ia parola RCON a lui {{name}}…",
+    "gettingSConsolePassword": "Se citește parola RCON pentru {{name}}…",
     "consolePasswordChanged": "Parola RCON a fost schimbată",
     "changingSConsolePassword": "Se schimbă parola RCON a lui {{name}}…",
     "consolePassword": "Parolă RCON (de consolă)",
@@ -352,7 +352,7 @@
   },
   "maintenance": {
     "repairOrRemove": "Repară sau elimină",
-    "itsLonerStrikeUpdatesAre": "Actualizările lui Loner-Strike se instalează acum.",
+    "itsLonerStrikeUpdatesAre": "Actualizările Loner-Strike ale serverului se instalează acum.",
     "reinstallLonerStrikeAndIts": "Reinstalează Loner-Strike și modurile lui",
     "reinstall": "Reinstalează",
     "reinstalling": "Se reinstalează…",
@@ -433,12 +433,12 @@
     "pickYourKeyFile": "Alege fișierul cheii",
     "browse": "Răsfoiește",
     "machinesIdentity": "Identitatea mașinii",
-    "everySshServerHasA": "Fiecare server SSH are o amprentă. Dacă o verifici o dată, te asiguri că ești conectat la mașina ta și nu la ceva care se dă drept ea; apoi aplicația refuză să se conecteze dacă amprenta se schimbă vreodată.",
+    "everySshServerHasA": "Fiecare server SSH are o amprentă. Dacă o verifici o dată, te asiguri că te-ai conectat la mașina ta și nu la ceva care se dă drept ea; apoi aplicația refuză să se conecteze dacă amprenta se schimbă vreodată.",
     "checkTheMachine": "Verifică mașina",
     "connecting": "Se conectează…",
     "fillInTheAddressUser": "Completează întâi adresa, utilizatorul și cheia.",
     "matchesWhatThisComputersSsh": "Se potrivește cu ce are SSH-ul calculatorului ăstuia salvat pentru {{host}}.",
-    "firstTimeFingerprint": "E prima dată când calculatorul ăsta vede {{host}}. Ca să fii sigur că e a ta, compară cu ce arată mașina la <code>{{command}}</code> (o poate rula consola web a furnizorului): una dintre linii trebuie să se potrivească.",
+    "firstTimeFingerprint": "E prima dată când calculatorul ăsta vede {{host}}. Ca să te asiguri că e mașina ta, compară cu ce arată la <code>{{command}}</code> (o poate rula consola web a furnizorului): una dintre linii trebuie să se potrivească.",
     "port": "Port",
     "thePortPlayersConnectTo": "Portul la care se conectează jucătorii. Fiecare server de pe o mașină are nevoie de portul lui, între 27015 și 27019 (27020 e pentru HLTV). Instalarea verifică dacă e liber pe mașină înainte să schimbe ceva.",
     "usedOnThisMachine": "Folosite pe mașina asta: {{ports}}.",
@@ -463,8 +463,8 @@
     "openTheGuide": "Deschide ghidul",
     "myGame": "Jocul meu",
     "startFresh": "De la zero",
-    "portUsedBy": "{{port}} de „{{server}}”",
-    "portUsedByHltv": "{{port}} de HLTV-ul de pe „{{server}}”"
+    "portUsedBy": "{{port}} (folosit de „{{server}}”)",
+    "portUsedByHltv": "{{port}} (folosit de HLTV-ul de pe „{{server}}”)"
   },
   "importServer": {
     "closeWithoutAddingTheServer": "Închizi fără să adaugi serverul?",
@@ -526,7 +526,7 @@
     "crashes_other": "{{count}} de crash-uri în 24 h"
   },
   "crashRow": {
-    "atAStopNotCounted": "La o oprire: nu se pune.",
+    "atAStopNotCounted": "La o oprire: nu se pune la socoteală.",
     "hide": "Ascunde",
     "details": "Detalii",
     "copy": "Copiază",
@@ -565,7 +565,7 @@
     "fastDownloadsAreOff": "Descărcările rapide sunt oprite",
     "savedPlayersDownloadFromThe": "Salvat. Jucătorii descarcă de pe mirror de la harta următoare.",
     "turningTheMirrorOff": "Se oprește mirrorul…",
-    "pointingTheServerAtThe": "Serverul se îndreaptă spre mirror…",
+    "pointingTheServerAtThe": "Se setează serverul să folosească mirrorul…",
     "collectingTheServersCustomFiles": "Se adună fișierele custom ale serverului…",
     "checkingTheMirrorAgainstThe": "Se compară mirrorul cu serverul…",
     "copied": "Copiat",
@@ -724,7 +724,7 @@
     "rcon": {
       "label": "RCON închis spre internet",
       "why": "Oricine poate încerca parola RCON de pe internet. Doar mașina asta are nevoie de ea (Loner-Strike ajunge la ea prin SSH).",
-      "whyShared": "Lăsat deschis pentru că pe mașina asta mai rulează un server de joc, iar proprietarul lui îl poate administra prin RCON de la distanță (HLSW sau un panou web). Închiderea acoperă toate serverele de joc de aici (UDP 27015-27020): serverele Loner-Strike nu au nevoie să fie deschis."
+      "whyShared": "Lăsat deschis pentru că pe mașina asta mai rulează un server de joc, iar proprietarul lui îl poate administra prin RCON de la distanță (HLSW sau un panou web). Închiderea acoperă toate serverele de joc de aici (UDP 27015-27020): serverele Loner-Strike nu au nevoie ca RCON să fie deschis."
     },
     "updates": {
       "label": "Actualizări de securitate automate",

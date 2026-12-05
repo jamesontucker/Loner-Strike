@@ -11,7 +11,7 @@
   "rotation": {
     "leaveWithoutSavingYourChanges": "Pleci fără să salvezi schimbările din rotație?",
     "leave": "Pleacă",
-    "rotationSavedItCountsFrom": "Rotație salvată. Contează de la următoarea schimbare de hartă.",
+    "rotationSavedItCountsFrom": "Rotație salvată. Se aplică de la următoarea schimbare de hartă.",
     "removeSOwnListIt": "Elimini lista proprie a modului {{mode}}? Revine la {{fallback}}.",
     "remove": "Elimină",
     "removingSOwnRotation": "Se elimină rotația proprie a modului {{modeName}}…",
@@ -160,7 +160,7 @@
     "soTheNextPeopleTo": "Ca următorii care intră să găsească serverul cum îți place.",
     "yourOwnGameClosesWhen": "Jocul tău se închide când ieși din el, deci asta contează mai ales pe un server dedicat.",
     "after": "După",
-    "withNobodyPlaying": "Fără nimeni care joacă.",
+    "withNobodyPlaying": "Fără niciun jucător pe server.",
     "map": "Hartă",
     "mapToGoBackTo": "Harta la care se revine",
     "modeKeepTheModeOr": "Mod<span>Păstrează modul sau schimbă pe altul.</span>",

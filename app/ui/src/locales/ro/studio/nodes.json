@@ -40,7 +40,7 @@
     },
     "event~round_ended": {
       "title": "Rundă terminată",
-      "help": "Rulează când se termină o rundă. Câștigătorul e nicio echipă la egal.",
+      "help": "Rulează când se termină o rundă. La egal, „Câștigător” e „nicio echipă”.",
       "example": "„Rundă terminată” afișează în consola serverului ce dă.",
       "out": {
         "then": {
@@ -58,8 +58,8 @@
     },
     "event~player_killed": {
       "title": "Jucător omorât",
-      "help": "Rulează când moare un jucător. Atacatorul e nimeni când l-a omorât lumea (o cădere, bomba).",
-      "more": "Rulează o dată pentru fiecare moarte. Atacatorul e nimeni când a făcut-o lumea (o cădere, bomba, un trigger_hurt); verifică cu „E valid” înainte să-i dai ceva atacatorului.",
+      "help": "Rulează când moare un jucător. „Atacator” e nimeni când l-a omorât harta (o cădere, bomba).",
+      "more": "Rulează o dată pentru fiecare moarte. „Atacator” e nimeni când a omorât harta (o cădere, bomba, un trigger_hurt); verifică cu „E valid” înainte să-i dai ceva atacatorului.",
       "example": "„Jucător omorât” afișează în consola serverului ce dă.",
       "out": {
         "then": {
@@ -71,7 +71,7 @@
         },
         "attacker": {
           "label": "Atacator",
-          "help": "Cine l-a omorât; nimeni pentru lume, iar victima însăși la sinucidere."
+          "help": "Cine l-a omorât; nimeni dacă l-a omorât harta, iar victima însăși la sinucidere."
         },
         "headshot": {
           "label": "Headshot",
@@ -94,7 +94,7 @@
           "help": "Da când victima s-a omorât singură (o grenadă, nodul Omoară, comanda kill)."
         },
         "world": {
-          "label": "Omorât de lume",
+          "label": "Omorât de hartă",
           "help": "Da când n-a făcut-o niciun jucător."
         },
         "weapon_kind": {
@@ -186,9 +186,9 @@
       }
     },
     "event~player_used": {
-      "title": "Jucător a apăsat",
+      "title": "Buton apăsat",
       "help": "Rulează când un jucător apasă un buton (func_button) cu numele ăsta. Lasă numele gol pentru orice buton.",
-      "example": "„Jucător a apăsat” afișează în consola serverului ce dă.",
+      "example": "„Buton apăsat” afișează în consola serverului ce dă.",
       "out": {
         "then": {
           "help": "Continuă când termină."
@@ -210,10 +210,10 @@
       }
     },
     "event~player_touched": {
-      "title": "Jucător a atins",
+      "title": "Trigger atins",
       "help": "Rulează când un jucător intră într-un trigger (trigger_multiple) cu numele ăsta, cel mult o dată pe secundă fiecare. Nume gol: oricare.",
       "cost": "Rulează cel mult o dată pe secundă pe jucător, ca un trigger să nu poată inunda modul.",
-      "example": "„Jucător a atins” afișează în consola serverului ce dă.",
+      "example": "„Trigger atins” afișează în consola serverului ce dă.",
       "out": {
         "then": {
           "help": "Continuă când termină."
@@ -735,7 +735,7 @@
           "help": "Un număr de la -100000 la 100000. Dacă pinul cu același nume are un fir, se folosește acela."
         },
         "op": {
-          "label": "Acțiune",
+          "label": "Operație",
           "help": "Alege una: A + B, A - B, A × B, A ÷ B, mai mic, mai mare, restul lui A ÷ B, A la puterea B.",
           "choices": {
             "add": "A + B",
@@ -1003,7 +1003,7 @@
     },
     "timer~delay": {
       "title": "Așteaptă",
-      "help": "Așteaptă, apoi continuă. Se oprește odată cu lumea când depanezi.",
+      "help": "Așteaptă, apoi continuă. Când depanezi, intră pe pauză odată cu jocul.",
       "more": "Așteaptă, apoi continuă. Restul lucrurilor merg mai departe cât așteaptă. Dacă îl rulezi din nou înainte să termine, pornește încă o așteptare.",
       "example": "Când începe o rundă, rulează „Așteaptă”.",
       "in": {
@@ -1322,7 +1322,7 @@
     "player~set_speed": {
       "title": "Setează viteza",
       "help": "Setează cât de repede aleargă un jucător (250 e normal) până schimbă arma.",
-      "more": "Jocul setează din nou viteza când un jucător schimbă arma, așa că set-o după „Schimbă pe armă” sau într-un „Repetă” ca s-o păstrezi.",
+      "more": "Jocul resetează viteza când un jucător schimbă arma, așa că seteaz-o după „Schimbă pe armă” sau într-un „Repetă” ca s-o păstrezi.",
       "example": "Când un jucător dă spawn, rulează „Setează viteza”.",
       "in": {
         "exec": {
@@ -1496,7 +1496,7 @@
     },
     "comp~create": {
       "title": "Creează componentă",
-      "help": "Creează o componentă la o entitate (cea legată la „La entitate” sau cea cu numele ăsta), cu chei ca radius=160 capture_secs=8. Dacă locul e ocupat (Spawn Collision Handling din Unreal): Creează mereu, ignoră coliziunile (Always Spawn din Unreal: se poate bloca); Încearcă un loc apropiat, dar creează mereu (Adjust If Possible But Always Spawn); Încearcă un loc apropiat, nu crea dacă tot e ocupat (Adjust If Possible But Don't Spawn If Colliding); Nu crea dacă e ocupat (Do Not Spawn); sau Reîncearcă la fiecare N secunde, de cel mult M ori (0: până se eliberează). Apropiat înseamnă în limita distanței maxime; „Mutat” spune că a fost mutat. Ieșiri: „Apoi” continuă imediat; „Creat” când există, „Eșuat” când renunță (cu reîncercare pot veni mai târziu); „Entitate”, „Succes”, „Mutat” și „Motivul eșecului” (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) îți permit o variantă de rezervă, de exemplu alt loc. Unde: „La entitate” (locul ei, mutat cu „Decalaj local” spre propria ei față, dreapta și sus; e orientat cum e entitatea dacă „Orientat ca entitatea de la «La entitate»” e activat, rotit cu „Decalaj de rotație”) sau „La poziție”. „Rotație” (pitch, yaw, roll) setează direct orientarea (fără Velocity sau Scale: o componentă e o zonă).",
+      "help": "Creează o componentă la o entitate (cea legată la „La entitate” sau cea cu numele ăsta), cu chei ca radius=160 capture_secs=8. Dacă locul e ocupat (Spawn Collision Handling din Unreal): Creează mereu, ignoră coliziunile (Always Spawn din Unreal: se poate bloca); Încearcă un loc apropiat, dar creează mereu (Adjust If Possible But Always Spawn); Încearcă un loc apropiat, nu crea dacă tot e ocupat (Adjust If Possible But Don't Spawn If Colliding); Nu crea dacă e ocupat (Do Not Spawn); sau Reîncearcă la fiecare N secunde, de cel mult M ori (0: până se eliberează). Apropiat înseamnă în limita distanței maxime; „Mutat” spune că a fost mutat. Ieșiri: „Apoi” continuă imediat; „Creat” când există, „Eșuat” când renunță (cu reîncercare pot veni mai târziu); „Entitate”, „Succes”, „Mutat” și „Motivul eșecului” (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) îți permit o variantă de rezervă, de exemplu alt loc. Unde: „La entitate” (locul ei, mutat cu „Decalaj local” spre propria ei față, dreapta și sus; e orientat cum e entitatea dacă „Orientat ca entitatea de la «La entitate»” e activat, rotit cu „Decalaj de rotație”) sau „La poziție”. „Rotație” (pitch, yaw, roll) setează direct orientarea (fără „Viteză” sau „Scală”: o componentă e o zonă).",
       "risk": "Fiecare componentă e o entitate; elimină-le pe cele de care nu mai ai nevoie.",
       "example": "Când începe o rundă, rulează „Creează componentă” și se afișează rezultatul.",
       "in": {
@@ -1530,7 +1530,7 @@
         },
         "out": {
           "label": "Entitate",
-          "help": "Entitate: o entitate componentă (un handle Componentă)."
+          "help": "Entitate: o entitate componentă (o referință Componentă)."
         },
         "spawned": {
           "label": "Creat",
@@ -1769,7 +1769,7 @@
           "help": "Punct: o entitate (ceva din hartă). Are nevoie de un fir."
         },
         "open": {
-          "label": "Deschide",
+          "label": "Deschis",
           "help": "Deschis: da sau nu. Lasă gol ca să folosești setarea."
         }
       },
@@ -1780,7 +1780,7 @@
       },
       "params": {
         "open": {
-          "label": "Deschide",
+          "label": "Deschis",
           "help": "Pornit sau oprit. Dacă pinul cu același nume are un fir, se folosește acela."
         }
       }
@@ -1884,7 +1884,7 @@
           "help": "Continuă când termină."
         },
         "item": {
-          "label": "Element",
+          "label": "Obiect",
           "help": "Obiect: text."
         },
         "rolled": {
@@ -2011,8 +2011,8 @@
           "help": "Rulează acest nod."
         },
         "at_ent": {
-          "label": "La entitatea",
-          "help": "La entitatea: o entitate (ceva din hartă). Opțional."
+          "label": "La entitate",
+          "help": "La entitate: o entitate (ceva din hartă). Opțional."
         },
         "health": {
           "label": "Viață",
@@ -2053,7 +2053,7 @@
         },
         "out": {
           "label": "Entitate",
-          "help": "Entitate: o entitate creatură (un handle Creatură)."
+          "help": "Entitate: o entitate creatură (o referință Creatură)."
         },
         "spawned": {
           "label": "Creat",
@@ -2138,9 +2138,9 @@
     },
     "event~player_hurt": {
       "title": "Jucător rănit",
-      "help": "Rulează când un jucător primește daune, cu viața pierdută (daunele blocate nu se pun). „Poziția loviturii”: unde a lovit un glonț sau cuțitul (altfel mijlocul victimei); „Direcție”: încotro mergea lovitura (de la atacator). Folosește „Ia transformul” pe Victimă/Atacator ca să afli unde erau.",
+      "help": "Rulează când un jucător primește daune, cu viața pierdută (daunele blocate nu se pun la socoteală). „Poziția loviturii”: unde a lovit un glonț sau cuțitul (altfel mijlocul victimei); „Direcție”: încotro mergea lovitura (de la atacator). Folosește „Ia transformul” pe Victimă/Atacator ca să afli unde erau.",
       "more": "Rulează după ce s-au aplicat daunele, cu ce s-a pierdut de fapt: nimic când au fost blocate, mai puțin când vesta a luat o parte. Ca să schimbi daunele înainte să ajungă, folosește „Jucător pe cale să fie rănit”.",
-      "cost": "Rulează la fiecare lovitură, des de multe ori pe secundă într-un schimb de focuri. Ține mic ce urmează după el.",
+      "cost": "Rulează la fiecare lovitură, adesea de mai multe ori pe secundă într-un schimb de focuri. Pune cât mai puțin după el.",
       "example": "„Jucător rănit” afișează în consola serverului ce dă.",
       "out": {
         "then": {
@@ -2306,7 +2306,7 @@
     },
     "flow~for_each_player": {
       "title": "Pentru fiecare jucător",
-      "help": "Rulează „La fiecare” o dată pentru fiecare jucător care se potrivește, apoi „Apoi”. „Cine” și „Echipă” pot fi legate (o variabilă, un Selectează); „Doar ăștia” parcurge în schimb o listă de jucători („Jucători pe o rază”...). „Oprește” termină mai devreme. Pentru orice listă proprie, folosește Arrayuri > Pentru fiecare.",
+      "help": "Rulează „La fiecare” o dată pentru fiecare jucător care se potrivește, apoi „Apoi”. „Cine” și „Echipă” pot fi legate (o variabilă, un Selectează); „Doar ăștia” parcurge în schimb o listă de jucători („Jucători în rază”...). „Oprește” termină mai devreme. Pentru orice listă proprie, folosește Arrayuri > Pentru fiecare.",
       "more": "Rulează „La fiecare” o dată pentru fiecare jucător care se potrivește, apoi „Apoi”. Pinul Jucător e jucătorul curent în „La fiecare”. „Cine” e setarea până se leagă ceva la el (o variabilă de tip enum Cine, un Selectează); „Echipă”, când e legată, decide în locul lui. Pentru o listă făcută de tine, folosește Arrayuri > Pentru fiecare.",
       "cost": "Cel mult 32 de jucători, deci e ieftin. Într-un „Repetă” care rulează des, se adună.",
       "example": "Când începe o rundă, rulează „Pentru fiecare jucător” și se afișează rezultatul.",
@@ -2328,7 +2328,7 @@
         },
         "only": {
           "label": "Doar ăștia",
-          "help": "Parcurge jucătorii ăștia în loc să caute (din „Jucători pe o rază”, o variabilă...). Jucătorii care au ieșit sunt săriți."
+          "help": "Parcurge jucătorii ăștia în loc să caute (din „Jucători în rază”, o variabilă...). Jucătorii care au ieșit sunt săriți."
         }
       },
       "out": {
@@ -2385,8 +2385,8 @@
           "help": "Tipul (classname) sau numele de căutat, după setarea „Care”. Nelegat: setarea „Tip sau nume”."
         },
         "only": {
-          "label": "Doar ăștia",
-          "help": "Parcurge entitățile astea în loc să caute (din „Caută entități”, „Entități pe o rază”...). Cele eliminate sunt sărite."
+          "label": "Doar astea",
+          "help": "Parcurge entitățile astea în loc să caute (din „Caută entități”, „Entități în rază”...). Cele eliminate sunt sărite."
         }
       },
       "out": {
@@ -2423,9 +2423,9 @@
       }
     },
     "flow~pick_player": {
-      "title": "Jucător aleatoriu",
+      "title": "Alege jucător aleatoriu",
       "help": "Alege la întâmplare un jucător care se potrivește („Găsit”) sau rulează „Niciunul”. „Cine” și „Echipă” pot fi legate; „Doar ăștia” alege în schimb dintr-o listă de jucători.",
-      "example": "Când începe o rundă, rulează „Jucător aleatoriu” și se afișează rezultatul.",
+      "example": "Când începe o rundă, rulează „Alege jucător aleatoriu” și se afișează rezultatul.",
       "in": {
         "exec": {
           "help": "Rulează acest nod."
@@ -2476,9 +2476,9 @@
       }
     },
     "flow~pick_entity": {
-      "title": "Entitate aleatorie",
+      "title": "Alege entitate aleatorie",
       "help": "Alege la întâmplare o entitate de un tip sau cu un nume („Găsit”) sau rulează „Niciunul”. Tipul sau numele pot fi legate; „Doar astea” alege în schimb dintr-o listă de entități.",
-      "example": "Când începe o rundă, rulează „Entitate aleatorie” și se afișează rezultatul.",
+      "example": "Când începe o rundă, rulează „Alege entitate aleatorie” și se afișează rezultatul.",
       "in": {
         "exec": {
           "help": "Rulează acest nod."
@@ -2488,7 +2488,7 @@
           "help": "Tipul (classname) sau numele de căutat, după setarea „Care”. Nelegat: setarea „Tip sau nume”."
         },
         "only": {
-          "label": "Doar ăștia",
+          "label": "Doar astea",
           "help": "Alege dintre entitățile astea în loc să caute."
         }
       },
@@ -2697,7 +2697,7 @@
       },
       "params": {
         "item": {
-          "label": "Element",
+          "label": "Obiect",
           "help": "Alege una: Kevlar, Kevlar și cască, Kit de dezamorsare, Night vision.",
           "choices": {
             "vest": "Kevlar",
@@ -3112,11 +3112,11 @@
       }
     },
     "game~set_cvar": {
-      "title": "Setează setarea",
+      "title": "Schimbă setarea",
       "help": "Schimbă acum una dintre setările jocului.",
-      "more": "O setare schimbată pentru restul hărții. Pentru setările pe care modul le vrea mereu, adaugă-le în schimb în Setările modului ale modului ăstuia (setate pe fiecare hartă).",
+      "more": "O setare schimbată pentru restul hărții. Setările pe care modul le vrea mereu adaugă-le mai bine la „Setările modului” din „Modul ăsta” (se aplică pe fiecare hartă).",
       "risk": "Câteva setări sunt puse din nou de game.cfg-ul jocului după cele ale modului, deci nu rămân: bomba pentru teroriști (mp_give_player_c4) e una dintre ele. Ia bomba cu „Elimină arma” (c4) la „Rundă începută”.",
-      "example": "Când începe o rundă, rulează „Setează setarea”.",
+      "example": "Când începe o rundă, rulează „Schimbă setarea”.",
       "in": {
         "exec": {
           "help": "Rulează acest nod."
@@ -3181,7 +3181,7 @@
     },
     "up~mod": {
       "title": "Setează modificatorul jucătorului",
-      "help": "Înmulțește ceva la un jucător până moare: viața maximă, viteza, timpul de reîncărcare sau de schimbare a armei (0.6 = cu 40 % mai rapid), damage-ul, timpul de revive, cadența de foc (1.25 = cu 25 % mai rapid). Perkurile se înmulțesc peste.",
+      "help": "Înmulțește ceva la un jucător până moare: viața maximă, viteza, timpul de reîncărcare sau de schimbare a armei (0.6 = cu 40% mai rapid), daunele, timpul de ridicare, cadența de foc (1.25 = cu 25% mai rapid). Perkurile se înmulțesc peste.",
       "example": "Când un jucător dă spawn, rulează „Setează modificatorul jucătorului”.",
       "in": {
         "exec": {
@@ -3204,14 +3204,14 @@
       "params": {
         "what": {
           "label": "Ce",
-          "help": "Alege una: Viață maximă, Viteză, Timp de reîncărcare, Timp de schimbare a armei, Damage, Timp de revive, Cadență de foc.",
+          "help": "Alege una: Viață maximă, Viteză, Timp de reîncărcare, Timp de schimbare a armei, Daune, Timp de ridicare, Cadență de foc.",
           "choices": {
             "health_max": "Viață maximă",
             "speed": "Viteză",
             "reload": "Timp de reîncărcare",
             "deploy": "Timp de schimbare a armei",
             "damage": "Daune",
-            "revive_time": "Timp de revive",
+            "revive_time": "Timp de ridicare",
             "fire_rate": "Cadență de foc"
           }
         },
@@ -3240,14 +3240,14 @@
       "params": {
         "what": {
           "label": "Ce",
-          "help": "Alege una: Viață maximă, Viteză, Timp de reîncărcare, Timp de schimbare a armei, Damage, Timp de revive, Cadență de foc.",
+          "help": "Alege una: Viață maximă, Viteză, Timp de reîncărcare, Timp de schimbare a armei, Daune, Timp de ridicare, Cadență de foc.",
           "choices": {
             "health_max": "Viață maximă",
             "speed": "Viteză",
             "reload": "Timp de reîncărcare",
             "deploy": "Timp de schimbare a armei",
             "damage": "Daune",
-            "revive_time": "Timp de revive",
+            "revive_time": "Timp de ridicare",
             "fire_rate": "Cadență de foc"
           }
         }
@@ -3274,13 +3274,13 @@
       "params": {
         "perk": {
           "label": "Perk",
-          "help": "Alege una: Rezistent (+50 % viață), Mâini rapide (reîncărcare, schimbare), Double tap (+25 % damage), Revive rapid, Pas ușor (+10 % viteză).",
+          "help": "Alege una: Rezistent (+50% viață), Mâini rapide (reîncărcare, schimbare), Double tap (+25% daune), Quick revive, Pas ușor (+10% viteză).",
           "choices": {
-            "tough": "Rezistent (+50 % viață)",
+            "tough": "Rezistent (+50% viață)",
             "hands": "Mâini rapide (reîncărcare, schimbare)",
             "doubletap": "Double tap (+25% daune)",
-            "revive": "Revive rapid",
-            "feet": "Pas ușor (+10 % viteză)"
+            "revive": "Quick revive",
+            "feet": "Pas ușor (+10% viteză)"
           }
         }
       }
@@ -3310,13 +3310,13 @@
       "params": {
         "perk": {
           "label": "Perk",
-          "help": "Alege una: Rezistent (+50 % viață), Mâini rapide (reîncărcare, schimbare), Double tap (+25 % damage), Revive rapid, Pas ușor (+10 % viteză).",
+          "help": "Alege una: Rezistent (+50% viață), Mâini rapide (reîncărcare, schimbare), Double tap (+25% daune), Quick revive, Pas ușor (+10% viteză).",
           "choices": {
-            "tough": "Rezistent (+50 % viață)",
+            "tough": "Rezistent (+50% viață)",
             "hands": "Mâini rapide (reîncărcare, schimbare)",
             "doubletap": "Double tap (+25% daune)",
-            "revive": "Revive rapid",
-            "feet": "Pas ușor (+10 % viteză)"
+            "revive": "Quick revive",
+            "feet": "Pas ușor (+10% viteză)"
           }
         }
       }
@@ -3340,13 +3340,13 @@
       "params": {
         "perk": {
           "label": "Perk",
-          "help": "Alege una: Rezistent (+50 % viață), Mâini rapide (reîncărcare, schimbare), Double tap (+25 % damage), Revive rapid, Pas ușor (+10 % viteză).",
+          "help": "Alege una: Rezistent (+50% viață), Mâini rapide (reîncărcare, schimbare), Double tap (+25% daune), Quick revive, Pas ușor (+10% viteză).",
           "choices": {
-            "tough": "Rezistent (+50 % viață)",
+            "tough": "Rezistent (+50% viață)",
             "hands": "Mâini rapide (reîncărcare, schimbare)",
             "doubletap": "Double tap (+25% daune)",
-            "revive": "Revive rapid",
-            "feet": "Pas ușor (+10 % viteză)"
+            "revive": "Quick revive",
+            "feet": "Pas ușor (+10% viteză)"
           }
         }
       }
@@ -3591,9 +3591,9 @@
       }
     },
     "kd~enable": {
-      "title": "Doborâre activată",
-      "help": "Activat: o lovitură care ar omorî un jucător (dintr-o echipă sau oricare) îl doboară în schimb: se târăște și sângerează câteva secunde; un coechipier (din același squad, când sunt squaduri) care ține USE 4 s îl ridică cu 50 de viață. Dezactivat: nu mai cade nimeni nou.",
-      "example": "Când începe o rundă, rulează „Doborâre activată”.",
+      "title": "Activează doborârea",
+      "help": "Activat: o lovitură care ar omorî un jucător (dintr-o echipă sau oricare) îl doboară în schimb: se târăște și sângerează câteva secunde; un coechipier (din aceeași echipă, când se joacă pe squad-uri) care ține USE 4 s îl ridică cu 50 de viață. Dezactivat: nu mai cade nimeni nou.",
+      "example": "Când începe o rundă, rulează „Activează doborârea”.",
       "in": {
         "exec": {
           "help": "Rulează acest nod."
@@ -3724,7 +3724,7 @@
     },
     "kd~on_up": {
       "title": "S-a ridicat",
-      "help": "Un jucător doborât s-a ridicat („De”: cine a ajutat; el însuși la Revive rapid; nimeni când a făcut-o modul).",
+      "help": "Un jucător doborât s-a ridicat („De”: cine a ajutat; el însuși la Quick revive; nimeni când a făcut-o modul).",
       "example": "„S-a ridicat” afișează în consola serverului ce dă.",
       "out": {
         "then": {
@@ -3790,7 +3790,7 @@
           "help": "Magazin: o entitate (ceva din hartă). Are nevoie de un fir."
         },
         "open": {
-          "label": "Deschide",
+          "label": "Deschis",
           "help": "Deschis: da sau nu. Lasă gol ca să folosești setarea."
         }
       },
@@ -3801,7 +3801,7 @@
       },
       "params": {
         "open": {
-          "label": "Deschide",
+          "label": "Deschis",
           "help": "Pornit sau oprit. Dacă pinul cu același nume are un fir, se folosește acela."
         }
       }
@@ -3824,7 +3824,7 @@
       },
       "params": {
         "item": {
-          "label": "Element",
+          "label": "Obiect",
           "help": "Text: litere, cifre, spații și punctuație simplă."
         }
       }
@@ -3846,7 +3846,7 @@
           "help": "Jucătorul."
         },
         "item": {
-          "label": "Element",
+          "label": "Obiect",
           "help": "Obiect: text."
         },
         "price": {
@@ -4095,7 +4095,7 @@
           "help": "NPC: o entitate (ceva din hartă). Are nevoie de un fir."
         },
         "follow": {
-          "label": "Urmărește",
+          "label": "Urmează",
           "help": "Urmează: un jucător. Opțional."
         }
       },
@@ -4112,7 +4112,7 @@
             "stand": "Stă",
             "wander": "Se plimbă",
             "patrol": "Patrulează",
-            "follow": "Urmărește"
+            "follow": "Urmează"
           }
         }
       }
@@ -4149,8 +4149,8 @@
           "help": "Rulează acest nod."
         },
         "at_ent": {
-          "label": "La entitatea",
-          "help": "La entitatea: o entitate (ceva din hartă). Opțional."
+          "label": "La entitate",
+          "help": "La entitate: o entitate (ceva din hartă). Opțional."
         },
         "pos": {
           "label": "La poziție",
@@ -4187,7 +4187,7 @@
         },
         "out": {
           "label": "Entitate",
-          "help": "Entitate: o entitate NPC (un handle NPC)."
+          "help": "Entitate: o entitate NPC (o referință NPC)."
         },
         "spawned": {
           "label": "Creat",
@@ -4281,8 +4281,8 @@
           "help": "Rulează acest nod."
         },
         "at_ent": {
-          "label": "La entitatea",
-          "help": "La entitatea: o entitate (ceva din hartă). Opțional."
+          "label": "La entitate",
+          "help": "La entitate: o entitate (ceva din hartă). Opțional."
         },
         "pos": {
           "label": "La poziție",
@@ -4319,7 +4319,7 @@
         },
         "out": {
           "label": "Entitate",
-          "help": "Entitate: o entitate componentă (un handle Componentă)."
+          "help": "Entitate: o entitate componentă (o referință Componentă)."
         },
         "spawned": {
           "label": "Creat",
@@ -4402,7 +4402,7 @@
     },
     "proj~spawn": {
       "title": "Creează proiectil",
-      "help": "Lansează un model sau un sprite (încărcat odată cu harta). De unde: „La poziție”, altfel „La entitate” (ochii unui jucător) mutat cu „Decalaj local” spre propria față, dreapta și sus (16 în față când nu e nimic legat acolo), altfel ochii proprietarului. Încotro: „Direcție”, altfel „Rotație”, altfel încotro privește „La entitate” (sau proprietarul) când „Orientat ca entitatea de la «La entitate»” e activat, rotit cu „Decalaj de rotație”; „Viteză”, când e legată, setează direct mișcarea. Gravitație 0 zboară drept; 1 cade ca o grenadă. Ricoșeuri: din pereți, înainte să se oprească. Damage: celui lovit sau tuturor din „Rază” (mai puțin mai departe, cu „Atenuare”). Kill-urile se pun proprietarului. „La impact” rulează mai târziu doar pentru proiectilul ăsta, cu ce a lovit (și la fiecare ricoșeu); „La expirare” când i se termină timpul. Zboară cel mult 64; o rundă nouă le șterge. Dacă locul e ocupat (Spawn Collision Handling din Unreal): Creează mereu, ignoră coliziunile (Always Spawn din Unreal: se poate bloca); Încearcă un loc apropiat, dar creează mereu (Adjust If Possible But Always Spawn); Încearcă un loc apropiat, nu crea dacă tot e ocupat (Adjust If Possible But Don't Spawn If Colliding); Nu crea dacă e ocupat (Do Not Spawn); sau Reîncearcă la fiecare N secunde, de cel mult M ori (0: până se eliberează). Apropiat înseamnă în limita distanței maxime; „Mutat” spune că a fost mutat. Ieșiri: „Apoi” continuă imediat; „Creat” când există, „Eșuat” când renunță (cu reîncercare pot veni mai târziu); „Entitate”, „Succes”, „Mutat” și „Motivul eșecului” (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) îți permit o variantă de rezervă, de exemplu alt loc.",
+      "help": "Lansează un model sau un sprite (încărcat odată cu harta). De unde: „La poziție”, altfel „La entitate” (ochii unui jucător) mutat cu „Decalaj local” spre propria față, dreapta și sus (16 în față când nu e nimic legat acolo), altfel ochii proprietarului. Încotro: „Direcție”, altfel „Rotație”, altfel încotro privește „La entitate” (sau proprietarul) când „Orientat ca entitatea de la «La entitate»” e activat, rotit cu „Decalaj de rotație”; „Viteză”, când e legată, setează direct mișcarea. Gravitație 0 zboară drept; 1 cade ca o grenadă. Ricoșeuri: din pereți, înainte să se oprească. „Daune”: celui lovit sau tuturor din „Rază” (mai puțin mai departe, cu „Atenuare”). Kill-urile îi revin proprietarului. „La impact” rulează mai târziu doar pentru proiectilul ăsta, cu ce a lovit (și la fiecare ricoșeu); „La expirare” când i se termină timpul. Zboară cel mult 64; o rundă nouă le șterge. Dacă locul e ocupat (Spawn Collision Handling din Unreal): Creează mereu, ignoră coliziunile (Always Spawn din Unreal: se poate bloca); Încearcă un loc apropiat, dar creează mereu (Adjust If Possible But Always Spawn); Încearcă un loc apropiat, nu crea dacă tot e ocupat (Adjust If Possible But Don't Spawn If Colliding); Nu crea dacă e ocupat (Do Not Spawn); sau Reîncearcă la fiecare N secunde, de cel mult M ori (0: până se eliberează). Apropiat înseamnă în limita distanței maxime; „Mutat” spune că a fost mutat. Ieșiri: „Apoi” continuă imediat; „Creat” când există, „Eșuat” când renunță (cu reîncercare pot veni mai târziu); „Entitate”, „Succes”, „Mutat” și „Motivul eșecului” (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) îți permit o variantă de rezervă, de exemplu alt loc.",
       "example": "Când începe o rundă, rulează „Creează proiectil” și se afișează rezultatul.",
       "in": {
         "exec": {
@@ -4413,8 +4413,8 @@
           "help": "Proprietar: un jucător. Opțional."
         },
         "at_ent": {
-          "label": "La entitatea",
-          "help": "La entitatea: o entitate (ceva din hartă). Opțional."
+          "label": "La entitate",
+          "help": "La entitate: o entitate (ceva din hartă). Opțional."
         },
         "pos": {
           "label": "La poziție",
@@ -4463,7 +4463,7 @@
         },
         "out": {
           "label": "Entitate",
-          "help": "Entitate: o entitate proiectil (un handle Proiectil)."
+          "help": "Entitate: o entitate proiectil (o referință Proiectil)."
         },
         "on_hit": {
           "label": "La impact",
@@ -4490,8 +4490,8 @@
           "help": "Entitate lovită: o entitate (ceva din hartă)."
         },
         "hit_world": {
-          "label": "World lovit",
-          "help": "World lovit: da sau nu."
+          "label": "A lovit harta",
+          "help": "A lovit harta: da sau nu."
         },
         "hit_zone": {
           "label": "Zona lovită",
@@ -4605,9 +4605,9 @@
       }
     },
     "proj~on_hit": {
-      "title": "Proiectil a lovit",
-      "help": "Rulează când un proiectil lovește ceva: unde, normala suprafeței acolo, ce a lovit (Lume: un perete sau podeaua) și hitgroupul unui jucător (1 cap, 2 piept, 3 stomac, 4-5 brațe, 6-7 picioare; 0 necunoscut).",
-      "example": "„Proiectil a lovit” afișează în consola serverului ce dă.",
+      "title": "Impact de proiectil",
+      "help": "Rulează când un proiectil lovește ceva: unde, normala suprafeței acolo, ce a lovit („Hartă”: un perete sau podeaua) și hitgroupul unui jucător (1 cap, 2 piept, 3 stomac, 4-5 brațe, 6-7 picioare; 0 necunoscut).",
+      "example": "„Impact de proiectil” afișează în consola serverului ce dă.",
       "out": {
         "then": {
           "help": "Continuă când termină."
@@ -4633,8 +4633,8 @@
           "help": "Lovit: o entitate (ceva din hartă)."
         },
         "world": {
-          "label": "Lume",
-          "help": "Lume: da sau nu."
+          "label": "Hartă",
+          "help": "Hartă: da sau nu."
         },
         "hitgroup": {
           "label": "Hitgroup",
@@ -4648,7 +4648,7 @@
     },
     "proj~remove": {
       "title": "Elimină proiectilul",
-      "help": "Scoate imediat un proiectil (fără impact, fără damage).",
+      "help": "Scoate imediat un proiectil (fără impact, fără daune).",
       "example": "Când începe o rundă, rulează „Elimină proiectilul”.",
       "in": {
         "exec": {
@@ -4718,8 +4718,8 @@
           "help": "Jucătorul. Are nevoie de un fir."
         },
         "n": {
-          "label": "Câți",
-          "help": "Câți: un număr. Lasă gol ca să folosești setarea."
+          "label": "Câte",
+          "help": "Câte: un număr. Lasă gol ca să folosești setarea."
         }
       },
       "out": {
@@ -4729,7 +4729,7 @@
       },
       "params": {
         "kind": {
-          "label": "Element",
+          "label": "Obiect",
           "help": "Alege una: Bandaj, Trusă medicală, Băutură.",
           "choices": {
             "bandage": "Bandaj",
@@ -4738,7 +4738,7 @@
           }
         },
         "n": {
-          "label": "Câți",
+          "label": "Câte",
           "help": "Un număr de la 1 la 10. Dacă pinul cu același nume are un fir, se folosește acela."
         }
       }
@@ -4755,7 +4755,7 @@
       },
       "out": {
         "out": {
-          "label": "Câți",
+          "label": "Câte",
           "help": "Câte: un număr."
         }
       }
@@ -4784,7 +4784,7 @@
           "help": "Alege una: Păstrează, Niciunul, Nivel 1, Nivel 2, Nivel 3.",
           "choices": {
             "-1": "Păstrează",
-            "0": "Niciunul",
+            "0": "Fără",
             "1": "Nivel 1",
             "2": "Nivel 2",
             "3": "Nivel 3"
@@ -4795,7 +4795,7 @@
           "help": "Alege una: Păstrează, Niciunul, Nivel 1, Nivel 2, Nivel 3.",
           "choices": {
             "-1": "Păstrează",
-            "0": "Niciunul",
+            "0": "Fără",
             "1": "Nivel 1",
             "2": "Nivel 2",
             "3": "Nivel 3"
@@ -4827,7 +4827,7 @@
       },
       "params": {
         "items": {
-          "label": "Elemente",
+          "label": "Obiecte",
           "help": "Setările componentei, ca perechi cheie=valoare."
         }
       }
@@ -5062,9 +5062,9 @@
       }
     },
     "wave~table": {
-      "title": "Tabel de runde activat",
+      "title": "Activează tabelul de runde",
       "help": "Fiecare „Pornește valul” de acum planifică o rundă de supraviețuire cu zombi pe spawnerele de valuri ale hărții: câți (după rundă și mărimea echipei), ce tipuri de creaturi (deblocate pe runde, cu înlocuitori), viața lor, bossi, haite, grei, niveluri, câți în viață deodată. O secțiune din waves.ini înlocuiește amestecul inclus. Creaturile vânează jucătorii: activat, merg după apărători de oriunde; dezactivat, fiecare tip își păstrează agresivitatea (un hound se luptă doar cu ce vine aproape). Fug când sunt rănite grav: Niciodată, vin în continuare; După creatură, fiecare tip fuge la pragul lui. O secțiune din waves.ini (hunt =, flee =) sau linia unui val (hunt=0 flee=own) poate totuși decide altfel pentru valurile ei.",
-      "example": "Când începe o rundă, rulează „Tabel de runde activat”.",
+      "example": "Când începe o rundă, rulează „Activează tabelul de runde”.",
       "in": {
         "exec": {
           "help": "Rulează acest nod."
@@ -5107,9 +5107,9 @@
       }
     },
     "wave~table_off": {
-      "title": "Tabel de runde dezactivat",
+      "title": "Dezactivează tabelul de runde",
       "help": "Valurile revin la setările proprii ale spawnerelor.",
-      "example": "Când începe o rundă, rulează „Tabel de runde dezactivat”.",
+      "example": "Când începe o rundă, rulează „Dezactivează tabelul de runde”.",
       "in": {
         "exec": {
           "help": "Rulează acest nod."
@@ -5309,8 +5309,8 @@
           "help": "Jucătorul. Are nevoie de un fir."
         },
         "n": {
-          "label": "Câți",
-          "help": "Câți: un număr. Lasă gol ca să folosești setarea."
+          "label": "Câte",
+          "help": "Câte: un număr. Lasă gol ca să folosești setarea."
         }
       },
       "out": {
@@ -5320,7 +5320,7 @@
       },
       "params": {
         "n": {
-          "label": "Câți",
+          "label": "Câte",
           "help": "Un număr de la 1 la 8. Dacă pinul cu același nume are un fir, se folosește acela."
         }
       }
@@ -5412,7 +5412,7 @@
       "example": "Când începe o rundă, se citește „Numele hărții curente” și se afișează în consola serverului.",
       "out": {
         "out": {
-          "label": "Map",
+          "label": "Hartă",
           "help": "Hartă: text."
         }
       }
@@ -5423,7 +5423,7 @@
       "example": "Când începe o rundă, se citește „Harta următoare” și se afișează în consola serverului.",
       "out": {
         "out": {
-          "label": "Map",
+          "label": "Hartă",
           "help": "Hartă: text."
         }
       }
@@ -5440,9 +5440,9 @@
       }
     },
     "game~max_players": {
-      "title": "Jucători maximi",
+      "title": "Număr maxim de jucători",
       "help": "Câți jucători primește serverul.",
-      "example": "Când începe o rundă, se citește „Jucători maximi” și se afișează în consola serverului.",
+      "example": "Când începe o rundă, se citește „Număr maxim de jucători” și se afișează în consola serverului.",
       "out": {
         "out": {
           "label": "Max",
@@ -5508,7 +5508,7 @@
           "choices": {
             "datetime": "Dată și oră",
             "date": "Dată",
-            "time": "Timp",
+            "time": "Oră",
             "weekday": "Ziua săptămânii",
             "hour": "Ora (0-23)"
           }
@@ -5532,7 +5532,7 @@
       "example": "Când începe o rundă, se citește „Numărul rundei” și se afișează în consola serverului.",
       "out": {
         "out": {
-          "label": "Rotunjește",
+          "label": "Rundă",
           "help": "Rundă: un număr."
         }
       }
@@ -5571,7 +5571,7 @@
     },
     "game~get_setting": {
       "title": "Ia setarea",
-      "help": "Citește o setare a serverului (un cvar), ca număr și ca text: perechea lui „Setează setarea”. Parolele și altele de genul ăsta nu pot fi citite.",
+      "help": "Citește o setare a serverului (un cvar), ca număr și ca text: perechea lui „Schimbă setarea”. Parolele și altele de genul ăsta nu pot fi citite.",
       "example": "Când începe o rundă, se citește „Ia setarea” și se afișează în consola serverului.",
       "out": {
         "num": {
@@ -5607,7 +5607,7 @@
       },
       "params": {
         "map": {
-          "label": "Map",
+          "label": "Hartă",
           "help": "Un nume, așa cum îl știe harta sau jocul (litere, cifre, _ . -)."
         }
       }
@@ -5736,9 +5736,9 @@
       }
     },
     "world~set_friction": {
-      "title": "Setează frecare",
+      "title": "Setează frecarea",
       "help": "Setează cât de repede se opresc jucătorii din alunecat (4 normal). (sv_friction)",
-      "example": "Când începe o rundă, rulează „Setează frecare”.",
+      "example": "Când începe o rundă, rulează „Setează frecarea”.",
       "in": {
         "exec": {
           "help": "Rulează acest nod."
@@ -5762,7 +5762,7 @@
     },
     "world~max_speed": {
       "title": "Viteză maximă",
-      "help": "Cel mai repede poate alerga oricine (320 normal). (sv_maxspeed)",
+      "help": "Viteza maximă cu care poate alerga oricine (320 normal). (sv_maxspeed)",
       "example": "Când începe o rundă, se citește „Viteză maximă” și se afișează în consola serverului.",
       "out": {
         "out": {
@@ -5772,9 +5772,9 @@
       }
     },
     "world~set_max_speed": {
-      "title": "Setează viteză maximă",
-      "help": "Setează cel mai repede poate alerga oricine (320 normal). (sv_maxspeed)",
-      "example": "Când începe o rundă, rulează „Setează viteză maximă”.",
+      "title": "Setează viteza maximă",
+      "help": "Setează viteza maximă cu care poate alerga oricine (320 normal). (sv_maxspeed)",
+      "example": "Când începe o rundă, rulează „Setează viteza maximă”.",
       "in": {
         "exec": {
           "help": "Rulează acest nod."
@@ -5808,9 +5808,9 @@
       }
     },
     "world~set_round_time": {
-      "title": "Setează timp de rundă",
+      "title": "Setează timpul de rundă",
       "help": "Setează câte minute durează o rundă. (mp_roundtime)",
-      "example": "Când începe o rundă, rulează „Setează timp de rundă”.",
+      "example": "Când începe o rundă, rulează „Setează timpul de rundă”.",
       "in": {
         "exec": {
           "help": "Rulează acest nod."
@@ -5942,7 +5942,7 @@
     },
     "world~team_balance": {
       "title": "Echilibrare echipe",
-      "help": "Mută jocul jucători ca să egaleze echipele? (mp_autoteambalance)",
+      "help": "Jocul mută jucătorii ca să echilibreze echipele? (mp_autoteambalance)",
       "example": "Când începe o rundă, se citește „Echilibrare echipe” și se afișează în consola serverului.",
       "out": {
         "out": {
@@ -5952,9 +5952,9 @@
       }
     },
     "world~set_team_balance": {
-      "title": "Setează echilibrare echipe",
+      "title": "Setează echilibrarea echipelor",
       "help": "Lasă jocul să mute jucători ca să egaleze echipele (activat) sau nu (dezactivat). (mp_autoteambalance)",
-      "example": "Când începe o rundă, rulează „Setează echilibrare echipe”.",
+      "example": "Când începe o rundă, rulează „Setează echilibrarea echipelor”.",
       "in": {
         "exec": {
           "help": "Rulează acest nod."
@@ -5988,9 +5988,9 @@
       }
     },
     "world~set_team_limit": {
-      "title": "Setează limită de echipă",
+      "title": "Setează limita de echipă",
       "help": "Setează cu câți jucători mai mulți poate avea o echipă (0: fără limită). (mp_limitteams)",
-      "example": "Când începe o rundă, rulează „Setează limită de echipă”.",
+      "example": "Când începe o rundă, rulează „Setează limita de echipă”.",
       "in": {
         "exec": {
           "help": "Rulează acest nod."
@@ -6024,9 +6024,9 @@
       }
     },
     "world~set_start_money": {
-      "title": "Setează bani la start",
+      "title": "Setează banii de start",
       "help": "Setează banii cu care pornesc jucătorii. (mp_startmoney)",
-      "example": "Când începe o rundă, rulează „Setează bani la start”.",
+      "example": "Când începe o rundă, rulează „Setează banii de start”.",
       "in": {
         "exec": {
           "help": "Rulează acest nod."
@@ -6096,9 +6096,9 @@
       }
     },
     "world~set_fall_damage": {
-      "title": "Setează daune la cădere",
+      "title": "Setează daunele la cădere",
       "help": "Face căderile să rănească (activat, realist) sau nu (dezactivat). (mp_falldamage)",
-      "example": "Când începe o rundă, rulează „Setează daune la cădere”.",
+      "example": "Când începe o rundă, rulează „Setează daunele la cădere”.",
       "in": {
         "exec": {
           "help": "Rulează acest nod."
@@ -6496,7 +6496,7 @@
     },
     "player~is_spectator": {
       "title": "E spectator?",
-      "help": "Se uită jucătorul (nu e în nicio echipă)?",
+      "help": "Jucătorul e spectator (nu e în nicio echipă)?",
       "example": "Când un jucător dă spawn, se citește „E spectator?” și se afișează în consola serverului.",
       "in": {
         "player": {
@@ -6597,7 +6597,7 @@
     },
     "player~by_index": {
       "title": "Jucător după index",
-      "help": "Jucătorul din slotul ăsta (de la 1 la Jucători maximi; niciunul dacă e gol).",
+      "help": "Jucătorul din slotul ăsta (de la 1 la „Număr maxim de jucători”; niciunul dacă e gol).",
       "example": "Când începe o rundă, se citește „Jucător după index” și se afișează în consola serverului.",
       "in": {
         "i": {
@@ -6965,7 +6965,7 @@
           "label": "Aspect",
           "help": "Alege una: Normal, Transparent, Invizibil.",
           "choices": {
-            "normal": "Normală",
+            "normal": "Normal",
             "see": "Transparent",
             "invisible": "Invizibil"
           }
@@ -7407,7 +7407,7 @@
       },
       "params": {
         "by": {
-          "label": "De",
+          "label": "După",
           "help": "Alege una: Clasă, Nume.",
           "choices": {
             "class": "Clasă",
@@ -7423,7 +7423,7 @@
     "ent~spawn_prop": {
       "title": "Creează prop",
       "help": "Un model (models/...mdl, încărcat odată cu harta) în locul unei entități; solid sau nu. Dacă locul e ocupat (Spawn Collision Handling din Unreal): Creează mereu, ignoră coliziunile (Always Spawn din Unreal: se poate bloca); Încearcă un loc apropiat, dar creează mereu (Adjust If Possible But Always Spawn); Încearcă un loc apropiat, nu crea dacă tot e ocupat (Adjust If Possible But Don't Spawn If Colliding); Nu crea dacă e ocupat (Do Not Spawn); sau Reîncearcă la fiecare N secunde, de cel mult M ori (0: până se eliberează). Apropiat înseamnă în limita distanței maxime; „Mutat” spune că a fost mutat. Ieșiri: „Apoi” continuă imediat; „Creat” când există, „Eșuat” când renunță (cu reîncercare pot veni mai târziu); „Entitate”, „Succes”, „Mutat” și „Motivul eșecului” (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) îți permit o variantă de rezervă, de exemplu alt loc. Unde: „La entitate” (locul ei, mutat cu „Decalaj local” spre propria ei față, dreapta și sus; e orientat cum e entitatea dacă „Orientat ca entitatea de la «La entitate»” e activat, rotit cu „Decalaj de rotație”) sau „La poziție”. „Rotație” (pitch, yaw, roll) setează direct orientarea; „Viteză” îl pune în mișcare (un obiect nemișcat apoi cade și alunecă); „Scală” dimensionează modelele și spriteurile. Coliziune: Cum zice Solid (o cutie de 32 de unități), Fără (treci prin el), Cutie, doar jucători, sau Cutie, jucători și gloanțe: o cutie de mărimea modelului. La rulare, ambele cutii opresc și gloanțele (engine-ul nu are solid doar pentru jucători la o entitate; în editorul de hărți, doar jucători e un brush CLIP invizibil).",
-      "more": "Pune un model în lume, în locul unei entități. Modelul se încarcă la încărcarea hărții, deci trebuie să fie un fișier pe care îl au serverul și jucătorii.",
+      "more": "Pune un model pe hartă, în locul unei entități. Modelul se încarcă la încărcarea hărții, deci trebuie să fie un fișier pe care îl au serverul și jucătorii.",
       "risk": "Fiecare prop e o entitate; jocul are o limită (cam 900). Elimină propurile de care nu mai ai nevoie.",
       "example": "Când începe o rundă, rulează „Creează prop” și se afișează rezultatul.",
       "in": {
@@ -7431,8 +7431,8 @@
           "help": "Rulează acest nod."
         },
         "at": {
-          "label": "La entitatea",
-          "help": "La entitatea: o entitate (ceva din hartă). Opțional."
+          "label": "La entitate",
+          "help": "La entitate: o entitate (ceva din hartă). Opțional."
         },
         "pos": {
           "label": "La poziție",
@@ -7537,7 +7537,7 @@
           "help": "Alege una: Cum zice Solid (o cutie de 32 de unități), Fără (treci prin el), Cutie, doar jucători, Cutie, jucători și gloanțe.",
           "choices": {
             "solid": "Cum zice Solid (o cutie de 32 de unități)",
-            "none": "Fără (treci prin ea)",
+            "none": "Fără (treci prin el)",
             "box": "Cutie, doar jucători",
             "box_bullets": "Cutie, jucători și gloanțe"
           }
@@ -7638,7 +7638,7 @@
     "fx~explosion": {
       "title": "Explozie",
       "help": "O explozie la o poziție: aspectul și sunetul, plus daune jucătorilor din rază (0: fără).",
-      "risk": "Cu daune, poate omorî jucători, iar morțile se pun ca omorâți de lume.",
+      "risk": "Cu daune, poate omorî jucători, iar morțile se pun pe seama hărții.",
       "example": "Când începe o rundă, rulează „Explozie”.",
       "in": {
         "exec": {
@@ -7789,20 +7789,20 @@
       "params": {
         "style": {
           "label": "Lumină",
-          "help": "Alege una: Normal, Întunecat, Foarte întunecat, Luminos, Pâlpâie.",
+          "help": "Alege una: Normal, Întunecat, Foarte întunecat, Luminos, Pâlpâitor.",
           "choices": {
-            "normal": "Normală",
+            "normal": "Normal",
             "dark": "Întunecat",
             "darkest": "Foarte întunecat",
             "bright": "Luminos",
-            "flicker": "Pâlpâie"
+            "flicker": "Pâlpâitor"
           }
         }
       }
     },
     "msg~status_icon": {
       "title": "Iconiță de stare",
-      "help": "Arată, face să clipească sau ascunde una dintre iconițele de stare din HUD-ul jocului (căruțul din buy zone, C4, kitul de dezamorsare, zona de salvare...) pentru un jucător sau pentru toți (fără Jucător), într-o culoare. Doar iconițele pe care le are jocul fiecărui jucător (hud.txt-ul lui): pentru imaginile tale folosește „Marcaj de obiectiv” sau „Arată text în HUD”. Până la moarte: dispare când moare sau iese.",
+      "help": "Arată, face să clipească sau ascunde una dintre iconițele de stare din HUD-ul jocului (căruciorul din buy zone, C4, kitul de dezamorsare, zona de salvare...) pentru un jucător sau pentru toți (fără Jucător), într-o culoare. Doar iconițele pe care le are jocul fiecărui jucător (hud.txt-ul lui): pentru imaginile tale folosește „Marcaj de obiectiv” sau „Arată text în HUD”. Până la moarte: dispare când moare sau iese.",
       "example": "Când începe o rundă, rulează „Iconiță de stare”.",
       "in": {
         "exec": {
@@ -7825,11 +7825,11 @@
       "params": {
         "icon": {
           "label": "Iconiță",
-          "help": "Alege una: Buy zone (căruț), C4, Kit de dezamorsare, Zonă de salvare, Zonă de evadare, Zonă sigură VIP, Cronometru, Craniu, C4 mic, VIP mic, Ostatic, Semnul dolarului și încă 13.",
+          "help": "Alege una: Buy zone (cărucior), C4, Kit de dezamorsare, Zonă de salvare, Zonă de evadare, Zonă de siguranță VIP, Cronometru, Craniu, C4 mic, VIP mic, Ostatic, Semnul dolarului și încă 13.",
           "choices": {
-            "buyzone": "Buy zone (căruț)",
+            "buyzone": "Buy zone (cărucior)",
             "c4": "C4",
-            "defuser": "Cine a dezamorsat",
+            "defuser": "Kit de dezamorsare",
             "rescue": "Zonă de salvare",
             "escape": "Zonă de evadare",
             "vipsafety": "Zonă de siguranță VIP",
@@ -7839,7 +7839,7 @@
             "smallvip": "VIP mic",
             "hostage": "Ostatic",
             "dollar": "Semnul dolarului",
-            "cross": "Vectorial",
+            "cross": "Cruce",
             "item_healthkit": "Trusă medicală",
             "item_battery": "Baterie",
             "item_longjump": "Long jump",
@@ -7883,7 +7883,7 @@
     },
     "fx~marker": {
       "title": "Marcaj de obiectiv",
-      "help": "Un sprite care plutește deasupra unei entități (legată la „Urmărește”: un jucător, un NPC, un interactabil, o componentă; o urmărește) sau la o poziție, pentru toți, o echipă sau un jucător. Spriteul e unul din joc (sprites/arrow1.spr) sau unul al tău (sprites/...spr: pleacă împreună cu modul, ca celelalte fișiere ale lui). Elimină-l cu „Elimină marcajul”; dispare singur când nu mai există ce urmărește.",
+      "help": "Un sprite care plutește deasupra unei entități (legată la „Urmărește”: un jucător, un NPC, un obiect interactiv, o componentă; o urmărește) sau la o poziție, pentru toți, o echipă sau un jucător. Spriteul e unul din joc (sprites/arrow1.spr) sau unul al tău (sprites/...spr: pleacă împreună cu modul, ca celelalte fișiere ale lui). Elimină-l cu „Elimină marcajul”; dispare singur când nu mai există ce urmărește.",
       "example": "Când începe o rundă, rulează „Marcaj de obiectiv”.",
       "in": {
         "exec": {
@@ -7981,7 +7981,7 @@
     },
     "msg~killfeed": {
       "title": "Linie în kill feed",
-      "help": "O linie în kill feedul din dreapta sus pentru toți: Ucigașul (sau niciunul: lumea), iconița armei, Victima și semnul de headshot. Doar feedul: nu moare nimeni, nu se numără nimic („Jucător omorât” nu rulează).",
+      "help": "O linie în kill feedul din dreapta sus pentru toți: Ucigașul (sau niciunul: harta), iconița armei, Victima și semnul de headshot. Doar feedul: nu moare nimeni, nu se numără nimic („Jucător omorât” nu rulează).",
       "example": "Când un jucător dă spawn, rulează „Linie în kill feed”.",
       "in": {
         "exec": {
@@ -8077,7 +8077,7 @@
           "help": "Rulează acest nod."
         },
         "ent": {
-          "label": "Activat",
+          "label": "Pe",
           "help": "Pe: o entitate (ceva din hartă). Are nevoie de un fir."
         },
         "color": {
@@ -8295,7 +8295,7 @@
     },
     "fun~view_from": {
       "title": "Vedere din",
-      "help": "O vedere cinematică: jucătorii aleși (cel legat, o echipă sau toți; fiecare primește camera lui) văd dintr-o poziție și din niște unghiuri sau de la o entitate (urmărind-o, cu „Deplasare în sus” deasupra ei) câteva secunde (0: până la „Readă vederea”). Privește spre: o entitate sau o poziție spre care rămâne îndreptată (unghiurile se calculează, peste „Unghiuri”). Mută la: alunecă acolo în „Timp de mișcare”. Încadrează o conversație: cu jucătorul legat și un NPC în „Privește spre”, camera stă lateral față de amândoi, uitându-se la NPC (pentru „Spune” și „Alege”); „Până se termină conversația” redă vederea când se termină. Moartea, plecarea și o rundă nouă redau singure vederea. Îngheață: între timp nu se pot mișca și nu pot trage. Un trigger_camera al hărții merge în continuare.",
+      "help": "O vedere cinematică: jucătorii aleși (cel legat, o echipă sau toți; fiecare primește camera lui) văd dintr-o poziție și din niște unghiuri sau de la o entitate (urmărind-o, cu „Deplasare în sus” deasupra ei) câteva secunde (0: până la „Redă vederea”). Privește spre: o entitate sau o poziție spre care rămâne îndreptată (unghiurile se calculează, peste „Unghiuri”). Mută la: alunecă acolo în „Timp de mișcare”. Încadrează o conversație: cu jucătorul legat și un NPC în „Privește spre”, camera stă lateral față de amândoi, uitându-se la NPC (pentru „Spune și alege”); „Până se termină conversația” redă vederea când se termină. Moartea, plecarea și o rundă nouă redau singure vederea. Îngheață: între timp nu se pot mișca și nu pot trage. Un trigger_camera al hărții merge în continuare.",
       "example": "Când începe o rundă, rulează „Vedere din”.",
       "in": {
         "exec": {
@@ -8306,8 +8306,8 @@
           "help": "Jucătorul. Opțional."
         },
         "from": {
-          "label": "De la entitatea",
-          "help": "De la entitatea: o entitate (ceva din hartă). Opțional."
+          "label": "De la entitate",
+          "help": "De la entitate: o entitate (ceva din hartă). Opțional."
         },
         "pos": {
           "label": "Poziție",
@@ -8351,7 +8351,7 @@
           }
         },
         "secs": {
-          "label": "Secunde (0: până la „Readă vederea”)",
+          "label": "Secunde (0: până la „Redă vederea”)",
           "help": "Un număr de la 0 la 120."
         },
         "offset": {
@@ -8377,9 +8377,9 @@
       }
     },
     "fun~view_return": {
-      "title": "Readă vederea",
+      "title": "Redă vederea",
       "help": "Redă vederea normală (persoana întâi sau a treia, cum a lăsat-o „Setează camera”) după „Vedere din”: jucătorului legat sau tuturor celor care privesc.",
-      "example": "Când începe o rundă, rulează „Readă vederea”.",
+      "example": "Când începe o rundă, rulează „Redă vederea”.",
       "in": {
         "exec": {
           "help": "Rulează acest nod."
@@ -8427,7 +8427,7 @@
     "cast~player": {
       "title": "Ca jucător",
       "help": "Casting: entitatea asta e un jucător (un slot 1-32 conectat, inclusiv boți)? „Succes” cu ea ca Jucător, altfel „Eșuat”. Folosește-l unde un fir de Entitate trebuie să intre într-un pin de Jucător.",
-      "example": "Când începe o rundă, rulează „Ca jucător” și i se afișează rezultatul.",
+      "example": "Când începe o rundă, rulează „Ca jucător” și se afișează rezultatul.",
       "in": {
         "exec": {
           "help": "Rulează acest nod."
@@ -8455,7 +8455,7 @@
     "cast~creature": {
       "title": "Ca creatură",
       "help": "Casting: entitatea asta e una dintre creaturile creierului boților? „Succes” cu ea ca Creatură (și tipul ei), altfel „Eșuat”.",
-      "example": "Când începe o rundă, rulează „Ca creatură” și i se afișează rezultatul.",
+      "example": "Când începe o rundă, rulează „Ca creatură” și se afișează rezultatul.",
       "in": {
         "exec": {
           "help": "Rulează acest nod."
@@ -8502,9 +8502,9 @@
       }
     },
     "ent~is_interactable": {
-      "title": "E interactabil?",
-      "help": "Casting: entitatea e un interactabil (ls_interactable, punct sau brush)?",
-      "example": "Când începe o rundă, se citește „E interactabil?” și se afișează în consola serverului.",
+      "title": "E obiect interactiv?",
+      "help": "Casting: entitatea e un obiect interactiv (ls_interactable, punct sau brush)?",
+      "example": "Când începe o rundă, se citește „E obiect interactiv?” și se afișează în consola serverului.",
       "in": {
         "in": {
           "label": "Entitate",
@@ -8514,7 +8514,7 @@
       "out": {
         "out": {
           "label": "Obiect interactiv",
-          "help": "Interactabil: da sau nu."
+          "help": "Obiect interactiv: da sau nu."
         }
       }
     },
@@ -8605,7 +8605,7 @@
       "title": "Apelează funcție de plugin",
       "help": "Apelează o funcție publică din alt plugin AMX Mod X (după fișierul lui, de exemplu gm_components.amxx) cu până la două numere; „Rezultat” e ce returnează. Modurile din comunitate care îl folosesc arată „apelează alte pluginuri”.",
       "risk": "Apelează în alt plugin. Dacă pluginul sau funcția nu există, „S-a apelat” e Nu și nu se întâmplă nimic. Un mod din comunitate care are asta arată „apelează alte pluginuri”.",
-      "example": "Când începe o rundă, rulează „Apelează funcție de plugin” și i se afișează rezultatul.",
+      "example": "Când începe o rundă, rulează „Apelează funcție de plugin” și se afișează rezultatul.",
       "in": {
         "exec": {
           "help": "Rulează acest nod."
@@ -8739,10 +8739,10 @@
       }
     },
     "event~player_said": {
-      "title": "Jucător a scris",
+      "title": "Mesaj pe chat",
       "help": "Rulează când un jucător scrie pe chat (orice; „Doar echipa” e da pentru chatul de echipă).",
       "cost": "Rulează la fiecare linie de chat. E în regulă pentru câteva verificări.",
-      "example": "„Jucător a scris” afișează în consola serverului ce dă.",
+      "example": "„Mesaj pe chat” afișează în consola serverului ce dă.",
       "out": {
         "then": {
           "help": "Continuă când termină."
@@ -8780,10 +8780,10 @@
       }
     },
     "event~weapon_fired": {
-      "title": "Armă trasă",
+      "title": "Foc tras",
       "help": "Rulează când un jucător trage (cel mult de 10 ori pe secundă pentru fiecare jucător). Frecvent: ține fluxul scurt.",
       "cost": "Rulează la fiecare glonț (cel mult de zece ori pe secundă pentru fiecare jucător). Ține mic ce urmează după el, altfel un server aglomerat încetinește.",
-      "example": "„Armă trasă” afișează în consola serverului ce dă.",
+      "example": "„Foc tras” afișează în consola serverului ce dă.",
       "out": {
         "then": {
           "help": "Continuă când termină."
@@ -9246,14 +9246,14 @@
         },
         "kind": {
           "label": "Tip",
-          "help": "Alege una: Un perk, Un banc de upgrade, O cutie misterioasă, Butonul unei capcane, Un loc de turetă, Un interactabil (apasă E pe el), Un pickup (trec peste el; Prețul e greutatea lui 0-100, Ordinea 0 un item, 1 o armă, 2 viață).",
+          "help": "Alege una: Un perk, Un banc de upgrade, O cutie misterioasă, Butonul unei capcane, Un loc de turetă, Un obiect interactiv (apasă E pe el), Un pickup (trec peste el; Prețul e greutatea lui 0-100, Ordinea 0 un item, 1 o armă, 2 viață).",
           "choices": {
             "perk": "Un perk",
             "bench": "Un banc de upgrade",
             "box": "O cutie misterioasă",
             "trap": "Butonul unei capcane",
             "turret": "Un loc de turetă",
-            "use": "Un interactabil (apasă E pe el)",
+            "use": "Un obiect interactiv (apasă E pe el)",
             "pickup": "Un pickup (trec peste el; Prețul e greutatea lui 0-100, Ordinea 0 un item, 1 o armă, 2 viață)"
           }
         },
@@ -9408,7 +9408,7 @@
     },
     "bot~skill": {
       "title": "Natura botului",
-      "help": "Natura unui bot, așa cum o joacă creierul boților: Skill, Agresivitate, Joc de echipă și Lăcomie (0-100) și stilul lui de joc (rusher, lurker, atent, camper...). Oamenii dau 0 și gol.",
+      "help": "Natura unui bot, așa cum o joacă creierul boților: Skill, Agresivitate, Joc de echipă și Lăcomie (0-100) și stilul lui de joc (rusher, lurker, atent, camper...). Pentru oameni: 0 și gol.",
       "example": "Când un jucător dă spawn, se citește „Natura botului” și se afișează în consola serverului.",
       "in": {
         "bot": {
@@ -9441,7 +9441,7 @@
     },
     "bot~trait": {
       "title": "Trăsătura botului",
-      "help": "Botul e îndrăzneț, prudent, jucător de echipă, singuratic, lacom, priceput sau începător (așa cum îl vede creierul boților)? Nu pentru oameni.",
+      "help": "Botul e îndrăzneț, prudent, jucător de echipă, singuratic, lacom, priceput sau începător (așa cum îl vede creierul boților)? Pentru oameni: „Nu”.",
       "example": "Când un jucător dă spawn, se citește „Trăsătura botului” și se afișează în consola serverului.",
       "in": {
         "bot": {
@@ -9795,7 +9795,7 @@
     },
     "player~no_fall": {
       "title": "Fără daune la cădere",
-      "help": "Jucătorul nu mai primește daune la cădere: mereu sau doar la următoarea aterizare (o intrare în joc).",
+      "help": "Jucătorul nu mai primește daune la cădere: mereu sau doar la următoarea aterizare (după „Aruncă din aer”).",
       "example": "Când un jucător dă spawn, rulează „Fără daune la cădere”.",
       "in": {
         "exec": {
@@ -9858,7 +9858,7 @@
     },
     "comp~revive_pay": {
       "title": "Bani pentru ridicare",
-      "help": "Bani pentru ridicarea unui coechipier (jucătorii căzuți ai componentelor: Ultima rezistență, Battle Royale), o dată pe căzătură, niciodată pentru ridicarea ta; îi primesc și boții. 0: oprit.",
+      "help": "Bani pentru ridicarea unui coechipier (jucătorii căzuți ai componentelor: Ultima rezistență, Battle Royale), o singură dată pentru fiecare doborâre, niciodată pentru ridicarea ta; îi primesc și boții. 0: oprit.",
       "example": "Când începe o rundă, rulează „Bani pentru ridicare”.",
       "in": {
         "exec": {
@@ -9931,9 +9931,9 @@
       }
     },
     "squad~set": {
-      "title": "Setează echipa",
+      "title": "Setează echipa (squad)",
       "help": "Pune un jucător într-o echipă (squad) de la 1 la 32; 0 = niciuna. Colegii de echipă sunt de aceeași parte pentru boți și nu se pot răni între ei, decât dacă friendly fire-ul în echipă e activat.",
-      "example": "Când un jucător dă spawn, rulează „Setează echipa”.",
+      "example": "Când un jucător dă spawn, rulează „Setează echipa (squad)”.",
       "in": {
         "exec": {
           "help": "Rulează acest nod."
@@ -9978,7 +9978,7 @@
     },
     "squad~alive": {
       "title": "Echipe rămase",
-      "help": "Câte echipe mai au pe cineva în viață (un jucător în viață fără echipă se pune ca una).",
+      "help": "Câte echipe mai au pe cineva în viață (un jucător în viață fără echipă contează ca una).",
       "example": "Când începe o rundă, se citește „Echipe rămase” și se afișează în consola serverului.",
       "out": {
         "out": {
@@ -10055,11 +10055,11 @@
       "params": {
         "allow": {
           "label": "Ce",
-          "help": "Alege una: Tot, Pistoale, vestă și grenade, Tot în afară de lunete, Tot în afară de AWP, Tot în afară de grenade, Tot în afară de mitraliere, Doar vestă, Nimic (pistolul de la spawn rămâne).",
+          "help": "Alege una: Tot, Pistoale, vestă și grenade, Tot în afară de snipere, Tot în afară de AWP, Tot în afară de grenade, Tot în afară de mitraliere, Doar vestă, Nimic (pistolul de la spawn rămâne).",
           "choices": {
             "all": "Tot",
             "pistols": "Pistoale, vestă și grenade",
-            "no_snipers": "Tot în afară de lunete",
+            "no_snipers": "Tot în afară de snipere",
             "no_awp": "Tot în afară de AWP",
             "no_grenades": "Tot în afară de grenade",
             "no_mg": "Tot în afară de mitraliere",
@@ -10729,7 +10729,7 @@
     },
     "flow~if_valid": {
       "title": "Dacă e valid",
-      "help": "Merge la „E valid” când entitatea există, altfel la „Nu e valid”. Merge orice referință de entitate: un jucător sau bot, un prop, o creatură, un NPC, un interactiv, o componentă, o entitate sau armă creată (pinul „Entitate” al unui nod de creare), o entitate din hartă. Una eliminată nu e validă.",
+      "help": "Merge la „E valid” când entitatea există, altfel la „Nu e valid”. Merge orice referință de entitate: un jucător sau bot, un prop, o creatură, un NPC, un obiect interactiv, o componentă, o entitate sau armă creată (pinul „Entitate” al unui nod de creare), o entitate din hartă. Una eliminată nu e validă.",
       "example": "Când începe o rundă, rulează „Dacă e valid”.",
       "in": {
         "exec": {
@@ -10940,12 +10940,12 @@
       "example": "Când începe o rundă, se citește „Cea mai apropiată creatură” și se afișează în consola serverului.",
       "in": {
         "pos": {
-          "label": "De punctul",
-          "help": "De punctul: o poziție sau direcție (X, Y, Z). Opțional."
+          "label": "Spre punct",
+          "help": "Spre punct: o poziție sau direcție (X, Y, Z). Opțional."
         },
         "to": {
-          "label": "De entitatea",
-          "help": "De entitatea: o entitate (ceva din hartă). Opțional."
+          "label": "Spre entitate",
+          "help": "Spre entitate: o entitate (ceva din hartă). Opțional."
         }
       },
       "out": {
@@ -11029,12 +11029,12 @@
           "help": "Creatură: o entitate (ceva din hartă). Are nevoie de un fir."
         },
         "to": {
-          "label": "De entitatea",
-          "help": "De entitatea: o entitate (ceva din hartă). Opțional."
+          "label": "Spre entitate",
+          "help": "Spre entitate: o entitate (ceva din hartă). Opțional."
         },
         "pos": {
-          "label": "De punctul",
-          "help": "De punctul: o poziție sau direcție (X, Y, Z). Opțional."
+          "label": "Spre punct",
+          "help": "Spre punct: o poziție sau direcție (X, Y, Z). Opțional."
         }
       },
       "out": {
@@ -11227,12 +11227,12 @@
           "help": "Creatură: o entitate (ceva din hartă). Are nevoie de un fir."
         },
         "to": {
-          "label": "De entitatea",
-          "help": "De entitatea: o entitate (ceva din hartă). Opțional."
+          "label": "Spre entitate",
+          "help": "Spre entitate: o entitate (ceva din hartă). Opțional."
         },
         "pos": {
-          "label": "De punctul",
-          "help": "De punctul: o poziție sau direcție (X, Y, Z). Opțional."
+          "label": "Spre punct",
+          "help": "Spre punct: o poziție sau direcție (X, Y, Z). Opțional."
         }
       },
       "out": {
@@ -11297,9 +11297,9 @@
       "params": {
         "how": {
           "label": "Cum",
-          "help": "Alege una: Omoară (se pune ca moarte), Elimină discret.",
+          "help": "Alege una: Omoară (contează ca moarte), Elimină discret.",
           "choices": {
-            "kill": "Omoară (se pune ca moarte)",
+            "kill": "Omoară (contează ca moarte)",
             "remove": "Elimină discret"
           }
         }
@@ -11546,7 +11546,7 @@
       }
     },
     "timer~clear": {
-      "title": "Oprește timerul",
+      "title": "Anulează timerul",
       "help": "Oprește un timer: pinul „Timer” de la „Așteaptă”, „Repetă”, „Numărătoare inversă”, „Setează timer după funcție” sau „Setează timer după eveniment”.",
       "in": {
         "exec": {
@@ -11679,8 +11679,8 @@
     },
     "cond~is_valid": {
       "title": "E valid",
-      "help": "Există entitatea? Merge orice referință de entitate: un jucător sau bot, un prop, o creatură, un NPC, un interactiv, o componentă, o entitate sau armă creată (pinul „Entitate” al unui nod de creare), o entitate din hartă. Una eliminată nu e validă.",
-      "example": "Când începe o rundă, se citește „E valid?” și se afișează în consola serverului.",
+      "help": "Există entitatea? Merge orice referință de entitate: un jucător sau bot, un prop, o creatură, un NPC, un obiect interactiv, o componentă, o entitate sau armă creată (pinul „Entitate” al unui nod de creare), o entitate din hartă. Una eliminată nu e validă.",
+      "example": "Când începe o rundă, se citește „E valid” și se afișează în consola serverului.",
       "in": {
         "in": {
           "label": "Obiect",
@@ -11750,7 +11750,7 @@
           "help": "Un număr de la -100000 la 100000. Dacă pinul cu același nume are un fir, se folosește acela."
         },
         "op": {
-          "label": "Acțiune",
+          "label": "Operație",
           "help": "Alege una: Absolut (fără minus), Rotunjește, Rotunjește în jos, Rotunjește în sus, Radical, Minus, Semn (-1, 0, 1), Trunchiază (spre zero).",
           "choices": {
             "abs": "Absolut (fără minus)",
@@ -12063,7 +12063,7 @@
     },
     "marker~find": {
       "title": "Caută marcajul",
-      "help": "Marcajul hărții de tipul ăsta (al 1-lea, al 2-lea... în ordinea hărții; punctele unui traseu în ordinea lor), unde e și dacă harta îl are.",
+      "help": "Marcajul hărții de tipul ăsta (primul, al doilea... în ordinea hărții; punctele unui traseu în ordinea lor), unde e și dacă harta îl are.",
       "in": {
         "n": {
           "label": "Care",
@@ -12257,7 +12257,7 @@
       },
       "params": {
         "op": {
-          "label": "Acțiune",
+          "label": "Operație",
           "help": "Alege una: A + B, A - B.",
           "choices": {
             "add": "A + B",
@@ -12388,12 +12388,12 @@
       "params": {
         "what": {
           "label": "Ce",
-          "help": "Alege una: Poziție, Poziția ochilor, Direcția țintirii, Ținta (unde lovește ținta), Viteză.",
+          "help": "Alege una: Poziție, Poziția ochilor, Direcția țintirii, Punctul țintit (unde ajunge ținta), Viteză.",
           "choices": {
             "origin": "Poziție",
             "eyes": "Poziția ochilor",
             "aim": "Direcția țintirii",
-            "aim_point": "Ținta (unde lovește ținta)",
+            "aim_point": "Punctul țintit (unde ajunge ținta)",
             "velocity": "Viteză"
           }
         }
@@ -12577,9 +12577,9 @@
       }
     },
     "player~set_velocity": {
-      "title": "Setează viteza",
+      "title": "Setează vectorul vitezei",
       "help": "Aruncă un jucător în viață: viteza și direcția lui ca vector.",
-      "example": "Când un jucător dă spawn, rulează „Setează viteza”.",
+      "example": "Când un jucător dă spawn, rulează „Setează vectorul vitezei”.",
       "in": {
         "exec": {
           "help": "Rulează acest nod."
@@ -13741,10 +13741,10 @@
       }
     },
     "eng~spectate": {
-      "title": "Spectate forțat",
+      "title": "Spec forțat",
       "help": "Face un jucător mort sau un spectator să privească prin ochii țintei și îl ține pe țintă până la „Eliberează” (sau până iese ținta). Un jucător în viață e refuzat.",
       "more": "Privitorul vede prin ochii țintei și nu poate schimba cât ține. Când ținta moare, se uită în continuare la corp până la „Eliberează” sau o țintă nouă.",
-      "example": "Când un jucător dă spawn, rulează „Spectate forțat”.",
+      "example": "Când un jucător dă spawn, rulează „Spec forțat”.",
       "in": {
         "exec": {
           "help": "Rulează acest nod."
@@ -13842,11 +13842,11 @@
       }
     },
     "in~pressed": {
-      "title": "Jucător a apăsat un buton",
+      "title": "Tastă apăsată",
       "help": "Rulează când un jucător apasă (sau eliberează) un buton pe care îl știe jocul: foc, click dreapta, use, săritură, ghemuire, reîncărcare, mers sau o tastă de mișcare. Ajunge cu pingul jucătorului, ca tot ce face. „Doar acest jucător”: leagă un jucător (dintr-o variabilă) ca să asculți doar unul. „Include boții”: și boții apasă butoane.",
       "more": "Merge la fel în jocul tău, pe un listen server și pe un server dedicat Linux: serverul vede un buton când jocul jucătorului îl trimite, deci ajunge cu pingul lui (apăsarea unui jucător cu 100 ms apare cam la 100 ms după ce a apăsat). Doar butoanele pe care le are jocul: foc, click dreapta, use, săritură, ghemuire, reîncărcare, mers și tastele de mișcare. Pentru orice altă tastă, folosește „Comandă de jucător” (jucătorii își leagă tasta de ea). „Include boții”: și boții apasă butoane (activat implicit); debifează-l pentru ceva ce ar trebui declanșat doar de oameni.",
       "cost": "O verificare a butoanelor fiecărui jucător la fiecare cadru al serverului, doar când un mod are nodul ăsta; fluxul rulează doar la o apăsare.",
-      "example": "„Jucător a apăsat un buton” afișează în consola serverului ce dă.",
+      "example": "„Tastă apăsată” afișează în consola serverului ce dă.",
       "in": {
         "only": {
           "label": "Doar acest jucător",
@@ -13938,8 +13938,8 @@
     },
     "in~command": {
       "title": "Comandă de jucător",
-      "help": "Rulează când un jucător folosește o comandă de consolă numită de mod (ls_ și litere, ca ls_dash): o poate lega de orice tastă (bind f \"ls_dash\"). „Argumente” e restul liniei, doar ca text: nu se rulează niciodată. Fiecare jucător o poate folosi de cel mult câteva ori pe secundă („Comenzi de jucător pe secundă”, în setările Limite ale modului).",
-      "more": "O tastă pentru care jocul n-are buton (F, G, un buton de mouse) tot poate porni un flux: numește o comandă (ls_ și litere, ca ls_dash), iar jucătorii leagă o tastă de ea în consolă (bind f \"ls_dash\"); „Spune-i jucătorului să lege tasta” le arată linia. „Argumente” e ce a venit după comandă, doar ca text: modul îl poate citi, dar nu e rulat niciodată ca o comandă. „Comenzi de jucător pe secundă” (pentru fiecare jucător) împiedică o tastă ținută sau scriptată să inunde serverul: o setare din grupul Limite al modului, 5 la început (verificările avertizează peste 20).",
+      "help": "Rulează când un jucător folosește o comandă de consolă numită de mod (ls_ și litere, ca ls_dash): o poate lega de orice tastă (bind f \"ls_dash\"). „Argumente” e restul liniei, doar ca text: nu se rulează niciodată. Fiecare jucător o poate folosi de cel mult câteva ori pe secundă („Utilizări Comandă de jucător pe secundă”, în setările Limite ale modului).",
+      "more": "O tastă pentru care jocul n-are buton (F, G, un buton de mouse) tot poate porni un flux: numește o comandă (ls_ și litere, ca ls_dash), iar jucătorii leagă o tastă de ea în consolă (bind f \"ls_dash\"); „Spune-i jucătorului să lege tasta” le arată linia. „Argumente” e ce a venit după comandă, doar ca text: modul îl poate citi, dar nu e rulat niciodată ca o comandă. „Utilizări Comandă de jucător pe secundă” (pentru fiecare jucător) împiedică o tastă ținută sau scriptată să inunde serverul: o setare din grupul Limite al modului, 5 la început (verificările avertizează peste 20).",
       "risk": "Sigur din construcție: numele comenzii poate fi doar ls_ și litere (niciodată una a jocului), iar argumentele nu se rulează niciodată.",
       "example": "„Comandă de jucător” afișează în consola serverului ce dă.",
       "out": {
@@ -14164,7 +14164,7 @@
           "help": "Cine l-a ridicat."
         },
         "item": {
-          "label": "Element",
+          "label": "Obiect",
           "help": "Numele lui scurt: ak47, deagle, hegrenade, kevlar."
         }
       }
@@ -14233,11 +14233,11 @@
       }
     },
     "wpn~fire_rate": {
-      "title": "Cadență de tragere",
+      "title": "Cadență de foc",
       "help": "Face armele unui jucător să tragă mai repede (2 = de două ori mai repede) sau mai încet (0.5 = la jumătate). 1 e normal. „Resetează la moarte”: revine la 1 când moare.",
       "more": "Schimbă timpul dintre focuri după fiecare foc, deci urmează viteza proprie a fiecărei arme (2 face un AK-47 să tragă de două ori mai repede). Valorile foarte mari pot arăta ciudat: animațiile sunt ale armei.",
       "cost": "Un hook la focul fiecărei arme, doar când un mod are un nod de reglaj al armelor.",
-      "example": "Când un jucător dă spawn, rulează „Cadență de tragere”.",
+      "example": "Când un jucător dă spawn, rulează „Cadență de foc”.",
       "in": {
         "exec": {
           "help": "Rulează acest nod."
@@ -14270,7 +14270,7 @@
     "wpn~recoil": {
       "title": "Recul",
       "help": "Scalează cât de tare sare privirea unui jucător când trage: 0 deloc, 0.5 la jumătate, 1 normal, 2 dublu. „Resetează la moarte”: revine la 1 când moare.",
-      "more": "Scalează săritura privirii la fiecare foc. Spray-ul (unde merg gloanțele) e al jocului și nu se schimbă.",
+      "more": "Scalează săritura privirii la fiecare foc. Împrăștierea (unde merg gloanțele) e a jocului și nu se schimbă.",
       "example": "Când un jucător dă spawn, rulează „Recul”.",
       "in": {
         "exec": {
@@ -14423,8 +14423,8 @@
     },
     "save~top": {
       "title": "Top jucători",
-      "help": "Cei mai buni jucători după o valoare salvată (numele din „Valoare salvată”), de la cea mai mare sau de la cea mai mică, inclusiv jucătorii offline (fișierul de salvare le ține numele): „La fiecare” rulează o dată pe loc cu „Rank”, „Nume” și „Valoare”, apoi „Apoi”. Câte locuri: „Locuri în top”, în setările Limite ale modului (10 la început).",
-      "more": "Citește din fișierul de salvare valoarea fiecărui jucător pentru o „Valoare salvată” (după nume), deci contează și jucătorii care nu sunt pe server, cu numele sub care au fost văzuți ultima dată. „La fiecare” rulează o dată pe loc, cel mai bun primul. Câte locuri: „Locuri în top”, o setare din grupul Limite al modului, 10 la început (verificările avertizează peste 50).",
+      "help": "Cei mai buni jucători după o valoare salvată (numele din „Valoare salvată”), de la cea mai mare sau de la cea mai mică, inclusiv jucătorii offline (fișierul de salvare le ține numele): „La fiecare” rulează o dată pe loc cu „Rank”, „Nume” și „Valoare”, apoi „Apoi”. Câte locuri: „Locuri în Top jucători”, în setările Limite ale modului (10 la început).",
+      "more": "Citește din fișierul de salvare valoarea fiecărui jucător pentru o „Valoare salvată” (după nume), deci contează și jucătorii care nu sunt pe server, cu numele sub care au fost văzuți ultima dată. „La fiecare” rulează o dată pe loc, cel mai bun primul. Câte locuri: „Locuri în Top jucători”, o setare din grupul Limite al modului, 10 la început (verificările avertizează peste 50).",
       "cost": "Parcurge tot fișierul de salvare de fiecare dată când rulează: rulează-l din când în când (la începutul unei runde, la o comandă de chat), nu la fiecare tick.",
       "example": "Când începe o rundă, rulează „Top jucători” și se afișează rezultatul.",
       "in": {
@@ -14740,7 +14740,7 @@
     },
     "vol~spawn": {
       "title": "Creează volum trigger",
-      "help": "O cutie sau o sferă invizibilă care îți spune cine intră și iese („Început de suprapunere”, „Sfârșit de suprapunere”). Unde: o poziție sau „La entitatea” plus un „Offset local” (X înainte, Y la dreapta, Z în sus după orientarea ei) - atașat, urmărește entitatea și se rotește cu ea. „Rotație” (pitch, yaw, roll) rotește o cutie; o sferă o ignoră. Mărimea e setarea lui; „Viteză” și „Scală” nu se aplică (un volum nu se mișcă singur). Cine contează: jucători, creaturi sau orice. Verificat de zece ori pe secundă (o căutare pentru fiecare volum). Un nume îl face recognoscibil pentru „Jucător a atins” și pentru evenimentele de suprapunere. „Apoi” rulează imediat orice s-ar fi întâmplat; „Creat” sau „Eșuat” spune care, iar „Motivul eșecului” de ce (Out of entity slots, Limit reached: „Volume trigger simultan” din Limite, sau Bad input: „La entitatea” a dispărut și nu e nicio poziție). Nu e solid, deci nu verifică niciodată locul.",
+      "help": "O cutie sau o sferă invizibilă care îți spune cine intră și iese („Început de suprapunere”, „Sfârșit de suprapunere”). Unde: o poziție sau „La entitate” plus un „Decalaj local” (X înainte, Y la dreapta, Z în sus după orientarea ei) - atașat, urmărește entitatea și se rotește cu ea. „Rotație” (pitch, yaw, roll) rotește o cutie; o sferă o ignoră. Mărimea e setarea lui; „Viteză” și „Scală” nu se aplică (un volum nu se mișcă singur). Cine contează: jucători, creaturi sau orice. Verificat de zece ori pe secundă (o căutare pentru fiecare volum). Un nume îl face recognoscibil pentru „Trigger atins” și pentru evenimentele de suprapunere. „Apoi” rulează imediat orice s-ar fi întâmplat; „Creat” sau „Eșuat” spune care, iar „Motivul eșecului” de ce (Out of entity slots, Limit reached: „Volume trigger simultan” din Limite, sau Bad input: „La entitate” a dispărut și nu e nicio poziție). Nu e solid, deci nu verifică niciodată locul.",
       "example": "Când începe o rundă, rulează „Creează volum trigger” și se afișează rezultatul.",
       "in": {
         "exec": {
@@ -14755,12 +14755,12 @@
           "help": "Rotație: unghiuri în grade (pitch, yaw, roll). Opțional."
         },
         "at_ent": {
-          "label": "La entitatea",
-          "help": "La entitatea: o entitate (ceva din hartă). Opțional."
+          "label": "La entitate",
+          "help": "La entitate: o entitate (ceva din hartă). Opțional."
         },
         "offset": {
-          "label": "Offset local",
-          "help": "Offset local: o poziție sau direcție (X, Y, Z). Opțional."
+          "label": "Decalaj local",
+          "help": "Decalaj local: o poziție sau direcție (X, Y, Z). Opțional."
         }
       },
       "out": {
@@ -14918,7 +14918,7 @@
     },
     "col~on_touch": {
       "title": "Entitate atinsă",
-      "help": "Rulează când o entitate atinge alta (propuri, proiectile, NPC-uri, creaturi, jucători; nu pereții și podelele worldului). „Nume”: doar o entitate cu numele ăsta (gol: oricare). Prima atingere la fiecare N secunde pentru fiecare entitate (jucătorii care stau pe un prop l-ar atinge la fiecare cadru).",
+      "help": "Rulează când o entitate atinge alta (propuri, proiectile, NPC-uri, creaturi, jucători; nu pereții și podelele hărții). „Nume”: doar o entitate cu numele ăsta (gol: oricare). Prima atingere la fiecare N secunde pentru fiecare entitate (jucătorii care stau pe un prop l-ar atinge la fiecare cadru).",
       "example": "„Entitate atinsă” afișează în consola serverului ce dă.",
       "out": {
         "then": {
@@ -14945,9 +14945,9 @@
       }
     },
     "col~on_bullet": {
-      "title": "Glonț a lovit",
-      "help": "Rulează unde ajunge un foc: trăgătorul, poziția loviturii, normala suprafeței, ce a lovit (o entitate sau worldul), arma și, pe un jucător, unde (head, chest...). Cel mult o dată pe trăgător la fiecare N secunde (armele automate și shotgunurile l-ar inunda).",
-      "example": "„Glonț a lovit” afișează în consola serverului ce dă.",
+      "title": "Impact de glonț",
+      "help": "Rulează unde ajunge un foc: trăgătorul, poziția loviturii, normala suprafeței, ce a lovit (o entitate sau harta), arma și, pe un jucător, unde (head, chest...). Cel mult o dată pe trăgător la fiecare N secunde (armele automate și shotgunurile l-ar inunda).",
+      "example": "„Impact de glonț” afișează în consola serverului ce dă.",
       "out": {
         "then": {
           "help": "Continuă când termină."
@@ -14969,8 +14969,8 @@
           "help": "Entitate lovită: o entitate (ceva din hartă)."
         },
         "world": {
-          "label": "World lovit",
-          "help": "World lovit: da sau nu."
+          "label": "A lovit harta",
+          "help": "A lovit harta: da sau nu."
         },
         "weapon": {
           "label": "Armă",
@@ -14990,7 +14990,7 @@
     },
     "bots~avoid": {
       "title": "Boți: evitați zona",
-      "help": "Marchează un loc de care boții se țin departe: o poziție cu o rază sau „La entitatea” (merge odată cu ea: un purtător, un jucător care arde, un volum trigger; se termină când aceea dispare). Putere 1-10: de la 5 în sus nu stau în ea, sub 5 doar o ocolesc. Secunde: 0 până la „Boți: nu mai evitați”. Ce boți: toți boții sau cei ai unei echipe (echipa purtătorului poate fi lăsată deoparte). Același tag din nou o mută sau o schimbă. Creierul boților ține 32 deodată.",
+      "help": "Marchează un loc de care boții se țin departe: o poziție cu o rază sau „La entitate” (merge odată cu ea: un purtător, un jucător care arde, un volum trigger; se termină când aceea dispare). Putere 1-10: de la 5 în sus nu stau în ea, sub 5 doar o ocolesc. Secunde: 0 până la „Boți: nu mai evitați”. Ce boți: toți boții sau cei ai unei echipe (echipa purtătorului poate fi lăsată deoparte). Același tag din nou o mută sau o schimbă. Creierul boților ține 32 deodată.",
       "example": "Când începe o rundă, rulează „Boți: evitați zona”.",
       "in": {
         "exec": {
@@ -15001,8 +15001,8 @@
           "help": "Poziția."
         },
         "at_ent": {
-          "label": "La entitatea",
-          "help": "La entitatea: o entitate (ceva din hartă). Opțional."
+          "label": "La entitate",
+          "help": "La entitate: o entitate (ceva din hartă). Opțional."
         }
       },
       "out": {
@@ -15060,9 +15060,9 @@
       }
     },
     "col~on_landed": {
-      "title": "Jucător a aterizat",
-      "help": "Rulează când un jucător aterizează după o cădere: cât de repede cădea (unități pe secundă; peste 580 doare) și daunele de cădere pe care le dă jocul pentru asta (0 cu „Fără daune la cădere” sau când daunele de cădere sunt oprite). Săriturile mici nu se pun.",
-      "example": "„Jucător a aterizat” afișează în consola serverului ce dă.",
+      "title": "Jucător aterizat",
+      "help": "Rulează când un jucător aterizează după o cădere: cât de repede cădea (unități pe secundă; peste 580 doare) și daunele de cădere pe care le dă jocul pentru asta (0 cu „Fără daune la cădere” sau când daunele de cădere sunt oprite). Săriturile mici nu contează.",
+      "example": "„Jucător aterizat” afișează în consola serverului ce dă.",
       "out": {
         "then": {
           "help": "Continuă când termină."
@@ -15089,7 +15089,7 @@
     },
     "damage~deal": {
       "title": "Dă daune",
-      "help": "Rănește un jucător sau orice entitate care poate fi rănită (un obiect spart, un NPC, o creatură) cu „Cantitate”, ca și cum ar fi făcut-o „Atacator”: kill-urile, kill feedul, scorurile și „Jucător rănit” / „Jucător omorât” merg ca de obicei. Fără atacator: a făcut-o worldul. „Tip” e ce se pune (o arsură, o cădere...); „Zona lovită” e unde (o lovitură în cap apare ca headshot în kill feed; cantitatea nu se înmulțește). Vesta își ia partea, dacă nu e bifat „Ignoră vesta”.",
+      "help": "Rănește un jucător sau orice entitate care poate fi rănită (un obiect care se poate sparge, un NPC, o creatură) cu „Cantitate”, ca și cum ar fi făcut-o „Atacator”: kill-urile, kill feedul, scorurile și „Jucător rănit” / „Jucător omorât” merg ca de obicei. Fără „Atacator”: a făcut-o harta. „Tip” e felul daunei (o arsură, o cădere...); „Zona lovită” e unde (o lovitură în cap apare ca headshot în kill feed; cantitatea nu se înmulțește). Vesta își ia partea, dacă nu e bifat „Ignoră vesta”.",
       "example": "Când începe o rundă, rulează „Dă daune”.",
       "in": {
         "exec": {
@@ -15248,7 +15248,7 @@
           "label": "Alegere",
           "help": "Alege una: Render mode: Normal, Render mode: Culoare, Render mode: Textură (transparent), Render mode: Glow (sprite-uri), Render mode: Solid (decupat), Render mode: Aditiv (luminos, transparent), Efect: Niciunul, Efect: Puls, Efect: Puls rapid, Efect: Dispare încet, Efect: Stroboscop, Efect: Pâlpâire și încă 13.",
           "choices": {
-            "normal": "Mod de randare: Normal",
+            "normal": "Render mode: Normal",
             "color": "Render mode: Culoare",
             "texture": "Render mode: Textură (transparent)",
             "glow": "Render mode: Glow (sprite-uri)",
@@ -15291,7 +15291,7 @@
     },
     "msg~big_hud": {
       "title": "Text mare în HUD",
-      "help": "Text mare pe ecran (director HUD: mai mare decât „Text în HUD”, cu sloturile lui), pentru un jucător sau pentru toți, într-o poziție (X și Y de la 0 la 1; -1 centrează), într-o culoare, cu un efect, câteva secunde. O valoare legată vine după text.",
+      "help": "Text mare pe ecran (director HUD: mai mare decât „Arată text în HUD”, cu sloturile lui), pentru un jucător sau pentru toți, într-o poziție (X și Y de la 0 la 1; -1 centrează), într-o culoare, cu un efect, câteva secunde. O valoare legată vine după text.",
       "example": "Când începe o rundă, rulează „Text mare în HUD”.",
       "in": {
         "exec": {
@@ -15443,7 +15443,7 @@
     },
     "player~push": {
       "title": "Împinge",
-      "help": "Împinge un jucător sau o entitate: încotro țintește, încotro e întors (pe orizontală), pe direcția legată, departe de un punct sau drept în sus, cu „Putere” (unități pe secundă). „Adună” îi păstrează viteza și adaugă la ea; „Înlocuiește” o setează. „Ridicare” adaugă o mică împingere în sus ca cei de pe sol să nu fie ținuți de frecare. Jump pad-uri, dash-uri, knockback.",
+      "help": "Împinge un jucător sau o entitate: încotro țintește, încotro e întors (pe orizontală), pe direcția legată, departe de un punct sau drept în sus, cu „Putere” (unități pe secundă). „Adună la viteza lui” îi păstrează viteza și adaugă la ea; „Înlocuiește-i viteza” o setează. „Ridicare” adaugă o mică împingere în sus ca cei de pe sol să nu fie ținuți de frecare. Jump pad-uri, dash-uri, knockback.",
       "example": "Când începe o rundă, rulează „Împinge”.",
       "in": {
         "exec": {
@@ -15458,8 +15458,8 @@
           "help": "Direcție: o poziție sau direcție (X, Y, Z). Opțional."
         },
         "point": {
-          "label": "Departe de punctul",
-          "help": "Departe de punctul: o poziție sau direcție (X, Y, Z). Opțional."
+          "label": "Departe de punct",
+          "help": "Departe de punct: o poziție sau direcție (X, Y, Z). Opțional."
         },
         "strength": {
           "label": "Putere",
@@ -15702,7 +15702,7 @@
     },
     "ent~attach": {
       "title": "Atașează de",
-      "help": "Face o entitate (un prop, un sprite, un NPC) să urmărească un jucător sau altă entitate, păstrând un offset (X înainte e după world, nu după orientarea lui) sau, la un punct de attachment al modelului lui (0-3), urmărind punctul ăla. E eliberată când rulează „Detașează”, când părintele e eliminat sau moare (dacă ceri) sau când e eliminată cea atașată.",
+      "help": "Face o entitate (un prop, un sprite, un NPC) să urmărească un jucător sau altă entitate, păstrând un decalaj (X înainte e după axele hărții, nu după orientarea lui) sau, la un punct de attachment al modelului lui (0-3), urmărind punctul ăla. E eliberată când rulează „Detașează”, când părintele e eliminat sau moare (dacă ceri) sau când e eliminată cea atașată.",
       "example": "Când începe o rundă, rulează „Atașează de”.",
       "in": {
         "exec": {
@@ -15717,8 +15717,8 @@
           "help": "Părinte: o entitate (ceva din hartă). Are nevoie de un fir."
         },
         "offset": {
-          "label": "Offset",
-          "help": "Offset: o poziție sau direcție (X, Y, Z). Opțional."
+          "label": "Decalaj",
+          "help": "Decalaj: o poziție sau direcție (X, Y, Z). Opțional."
         }
       },
       "out": {
@@ -15746,7 +15746,7 @@
     },
     "ent~detach": {
       "title": "Detașează",
-      "help": "Eliberează o entitate atașată cu „Atașează de”; rămâne unde e (sau cade, dacă „Cade” e activat).",
+      "help": "Eliberează o entitate atașată cu „Atașează de”; rămâne unde e (sau cade, dacă „Cădere” e activat).",
       "example": "Când începe o rundă, rulează „Detașează”.",
       "in": {
         "exec": {
@@ -15897,7 +15897,7 @@
     },
     "game~voice_rules": {
       "title": "Reguli de voce",
-      "help": "Cine pe cine aude pe voice chat: toți, doar coechipierii, morții doar pe morți și cei vii doar pe cei vii, sau doar cei aflați la o anumită distanță (0: orice distanță, cu celelalte reguli). Spectatorii îi aud pe spectatori. „Excepție de voce” o schimbă pentru un jucător; „Mute la voce” tot dă mute.",
+      "help": "Cine pe cine aude pe voice chat: toți, doar coechipierii, morții doar pe morți și cei vii doar pe cei vii, sau doar cei aflați la o anumită distanță (0: orice distanță, cu celelalte reguli). Spectatorii îi aud pe spectatori. „Excepție de voce” o schimbă pentru un jucător; „Mute pe voce” tot dă mute.",
       "example": "Când începe o rundă, rulează „Reguli de voce”.",
       "in": {
         "exec": {
@@ -15960,7 +15960,7 @@
     },
     "msg~radio": {
       "title": "Redă radio",
-      "help": "Redă una dintre replicile radio sau cuvintele crainicului din joc pentru un jucător, o echipă sau toți, cu textul radio pe chat (ca „Expeditor”, dacă e legat un jucător). Doar sunetele jocului: nimic de încărcat.",
+      "help": "Redă una dintre replicile radio sau cuvintele crainicului din joc pentru un jucător, o echipă sau toți, cu textul radio pe chat (ca „De la”, dacă e legat un jucător). Doar sunetele jocului: nimic de încărcat.",
       "example": "Când începe o rundă, rulează „Redă radio”.",
       "in": {
         "exec": {
@@ -15983,10 +15983,10 @@
       "params": {
         "line": {
           "label": "Replică",
-          "help": "Alege una: Go go go!, Echipă, retragerea!, Rămâneți împreună, echipă., Luați poziții și așteptați., Atacați frontal!, Raportați, echipă., Afirmativ / Recepționat., Recepționat., Inamic reperat., Am nevoie de ajutor., Sector curat., Sunt pe poziție. și încă 20.",
+          "help": "Alege una: Go go go!, Echipă, retrageți-vă!, Rămâneți împreună, echipă., Luați poziții și așteptați., Atacați frontal!, Raportați, echipă., Afirmativ / Recepționat., Recepționat., Inamic reperat., Am nevoie de ajutor., Sector curat., Sunt pe poziție. și încă 20.",
           "choices": {
             "go": "Go go go!",
-            "fallback": "Echipă, retragerea!",
+            "fallback": "Echipă, retrageți-vă!",
             "sticktog": "Rămâneți împreună, echipă.",
             "getinpos": "Luați poziții și așteptați.",
             "stormfront": "Atacați frontal!",
@@ -16164,8 +16164,8 @@
           "help": "NPC: o entitate (ceva din hartă). Are nevoie de un fir."
         },
         "to": {
-          "label": "De entitatea",
-          "help": "De entitatea: o entitate (ceva din hartă). Opțional."
+          "label": "Spre entitate",
+          "help": "Spre entitate: o entitate (ceva din hartă). Opțional."
         },
         "pos": {
           "label": "Sau punctul",
@@ -16594,7 +16594,7 @@
           "choices": {
             "host": "Setarea hostului",
             "0": "Ușor",
-            "1": "Normală",
+            "1": "Normal",
             "2": "Greu",
             "3": "Expert"
           }
@@ -16918,7 +16918,7 @@
           "label": "Vreme",
           "help": "Alege una: Senin, Ploaie, Ninsoare.",
           "choices": {
-            "none": "Golește",
+            "none": "Senin",
             "rain": "Ploaie",
             "snow": "Ninsoare"
           }
@@ -17074,15 +17074,15 @@
     },
     "fx~gibs": {
       "title": "Sparge în bucăți",
-      "help": "Bucăți care zboară dintr-o poziție sau din mijlocul unei entități, ca atunci când se sparge ceva: lemn, sticlă, metal, pietre, carne sau părțile modelului tău („Model propriu”). „Material” e sunetul pe care îl fac. „Mărime” e cât de mare e spațiul din care zboară.",
+      "help": "Bucăți care zboară dintr-o poziție sau din mijlocul unei entități, ca atunci când se sparge ceva: lemn, sticlă, metal, pietre, carne sau părțile modelului tău („Model propriu”). „Sunetul materialului” e ce sunet fac bucățile. „Mărime” e cât de mare e spațiul din care zboară.",
       "example": "Când începe o rundă, rulează „Sparge în bucăți”.",
       "in": {
         "exec": {
           "help": "Rulează acest nod."
         },
         "at": {
-          "label": "La entitatea",
-          "help": "La entitatea: o entitate (ceva din hartă). Opțional."
+          "label": "La entitate",
+          "help": "La entitate: o entitate (ceva din hartă). Opțional."
         },
         "pos": {
           "label": "La poziție",
@@ -17172,8 +17172,8 @@
           "help": "Rulează acest nod."
         },
         "at": {
-          "label": "La entitatea",
-          "help": "La entitatea: o entitate (ceva din hartă). Opțional."
+          "label": "La entitate",
+          "help": "La entitate: o entitate (ceva din hartă). Opțional."
         },
         "pos": {
           "label": "La poziție",
@@ -17288,8 +17288,8 @@
           "help": "Rulează acest nod."
         },
         "at": {
-          "label": "La entitatea",
-          "help": "La entitatea: o entitate (ceva din hartă). Opțional."
+          "label": "La entitate",
+          "help": "La entitate: o entitate (ceva din hartă). Opțional."
         },
         "pos": {
           "label": "La poziție",
@@ -17332,7 +17332,7 @@
           "choices": {
             "everywhere": "Peste tot",
             "large": "Departe (mare)",
-            "normal": "Normală",
+            "normal": "Normal",
             "small": "Aproape (mic)"
           }
         }
@@ -17400,7 +17400,7 @@
           "choices": {
             "everywhere": "Peste tot",
             "large": "Departe (mare)",
-            "normal": "Normală",
+            "normal": "Normal",
             "small": "Aproape (mic)"
           }
         }
@@ -17415,8 +17415,8 @@
           "help": "Rulează acest nod."
         },
         "on": {
-          "label": "Pe entitatea",
-          "help": "Pe entitatea: o entitate (ceva din hartă). Opțional."
+          "label": "Pe entitate",
+          "help": "Pe entitate: o entitate (ceva din hartă). Opțional."
         },
         "pos": {
           "label": "La poziție",
@@ -17467,7 +17467,7 @@
           "choices": {
             "everywhere": "Peste tot",
             "large": "Departe (mare)",
-            "normal": "Normală",
+            "normal": "Normal",
             "small": "Aproape (mic)"
           }
         },
@@ -17520,7 +17520,7 @@
             "auto": "Orice canal liber",
             "weapon": "Armă",
             "voice": "Voce",
-            "item": "Element",
+            "item": "Obiect",
             "body": "Corp",
             "stream": "Stream",
             "static": "Static"
@@ -17530,15 +17530,15 @@
     },
     "ent~spawn_entity": {
       "title": "Creează entitate",
-      "help": "Creează una dintre entitățile jocului cu cheile tale (perechi key=value ca într-o hartă, cu | între ele: model=sprites/glow01.spr|rendercolor=255 0 0|targetname=door_fx). Sunt listate doar clasele care pot fi create în siguranță cât rulează jocul: efecte, sunete, marcaje, relee, pickupuri. Niciodată jucători, worldspawn, controale de server game_* sau ceva ce rulează comenzi. Fișierele numite de chei se încarcă odată cu harta; dacă unul nu e pe server, e sărit, niciodată un crash. Unde: „La entitatea” (locul ei, mutat cu „Offset local” spre propriul ei înainte, dreapta și sus; privește încotro privește entitatea dacă „Privește încotro privește „La entitatea”” e activat, rotit cu „Offset de rotație”) sau „La poziția”. „Rotație” (pitch, yaw, roll) setează direct orientarea; „Viteză” îl pune în mișcare (un lucru nemișcat apoi cade și alunecă); „Scală” dimensionează modelele și sprite-urile. Dacă locul e ocupat (Spawn Collision Handling din Unreal): „Creează mereu, ignoră coliziunile” (Always Spawn din Unreal: se poate bloca); „Încearcă un loc apropiat, dar creează mereu” (Adjust If Possible But Always Spawn); „Încearcă un loc apropiat, nu crea dacă e tot ocupat” (Adjust If Possible But Don't Spawn If Colliding); „Nu crea dacă e ocupat” (Do Not Spawn); sau „Reîncearcă la fiecare N secunde, până la M încercări” (0: până se eliberează). Apropiat înseamnă în limita „Distanță maximă”; „Mutat” spune că a fost mutat. Ieșiri: „Apoi” continuă imediat; „Creat” după ce există, „Eșuat” când renunță (reîncercarea le poate amâna); „Entitate”, „Succes”, „Mutat” și „Motivul eșecului” (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) te lasă să încerci o variantă de rezervă, de exemplu alt loc. Coliziune (o clasă cu model: cycler_sprite, cycler): Cum o face clasa, Fără (treci prin ea), Cutie, doar jucători, sau Cutie, jucători și gloanțe: o cutie de mărimea modelului. La rulare ambele cutii opresc și gloanțele (engine-ul n-are solid doar pentru jucători la o entitate; în editorul de hărți, „doar jucători” e un brush CLIP invizibil).",
+      "help": "Creează una dintre entitățile jocului cu cheile tale (perechi key=value ca într-o hartă, cu | între ele: model=sprites/glow01.spr|rendercolor=255 0 0|targetname=door_fx). Sunt listate doar clasele care pot fi create în siguranță cât rulează jocul: efecte, sunete, marcaje, relee, pickupuri. Niciodată jucători, worldspawn, controale de server game_* sau ceva ce rulează comenzi. Fișierele numite de chei se încarcă odată cu harta; dacă unul nu e pe server, e sărit, niciodată un crash. Unde: „La entitate” (locul ei, mutat cu „Decalaj local” spre propria ei față, dreapta și sus; e orientat cum e entitatea dacă „Orientat ca entitatea de la «La entitate»” e activat, rotit cu „Decalaj de rotație”) sau „La poziție”. „Rotație” (pitch, yaw, roll) setează direct orientarea; „Viteză” îl pune în mișcare (un lucru nemișcat apoi cade și alunecă); „Scală” dimensionează modelele și sprite-urile. Dacă locul e ocupat (Spawn Collision Handling din Unreal): „Creează mereu, ignoră coliziunile” (Always Spawn din Unreal: se poate bloca); „Încearcă un loc apropiat, dar creează mereu” (Adjust If Possible But Always Spawn); „Încearcă un loc apropiat, nu crea dacă tot e ocupat” (Adjust If Possible But Don't Spawn If Colliding); „Nu crea dacă e ocupat” (Do Not Spawn); sau „Reîncearcă la fiecare N secunde, de cel mult M ori” (0: până se eliberează). Apropiat înseamnă în limita distanței maxime; „Mutat” spune că a fost mutat. Ieșiri: „Apoi” continuă imediat; „Creat” după ce există, „Eșuat” când renunță (reîncercarea le poate amâna); „Entitate”, „Succes”, „Mutat” și „Motivul eșecului” (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) te lasă să încerci o variantă de rezervă, de exemplu alt loc. Coliziune (o clasă cu model: cycler_sprite, cycler): Cum o face clasa, Fără (treci prin ea), Cutie, doar jucători, sau Cutie, jucători și gloanțe: o cutie de mărimea modelului. La rulare ambele cutii opresc și gloanțele (engine-ul n-are solid doar pentru jucători la o entitate; în editorul de hărți, „doar jucători” e un brush CLIP invizibil).",
       "example": "Când începe o rundă, rulează „Creează entitate” și se afișează rezultatul.",
       "in": {
         "exec": {
           "help": "Rulează acest nod."
         },
         "at_ent": {
-          "label": "La entitatea",
-          "help": "La entitatea: o entitate (ceva din hartă). Opțional."
+          "label": "La entitate",
+          "help": "La entitate: o entitate (ceva din hartă). Opțional."
         },
         "pos": {
           "label": "La poziție",
@@ -17673,15 +17673,15 @@
     },
     "ent~spawn_weapon": {
       "title": "Creează armă pe jos",
-      "help": "O armă sau un obiect pe jos, care se ridică la fel ca cele din hartă: orice armă din Counter-Strike, grenadă, vestă sau scutul (scutul și armele de după M249 din listă au nevoie de DLL-ul de joc Loner-Strike). Muniția de rezervă se dă odată cu ea la ridicare (-1: cât dă de obicei jocul). „Revine după” o aduce înapoi la atâtea secunde după ce e luată (0: la runda următoare, ca jocul). Unde: „La entitatea” (locul ei, mutat cu „Offset local” spre propriul ei înainte, dreapta și sus; privește încotro privește entitatea dacă „Privește încotro privește „La entitatea”” e activat, rotit cu „Offset de rotație”) sau „La poziția”. „Rotație” (pitch, yaw, roll) setează direct orientarea; „Viteză” îl pune în mișcare (un lucru nemișcat apoi cade și alunecă); „Scală” dimensionează modelele și sprite-urile. Dacă locul e ocupat (Spawn Collision Handling din Unreal): „Creează mereu, ignoră coliziunile” (Always Spawn din Unreal: se poate bloca); „Încearcă un loc apropiat, dar creează mereu” (Adjust If Possible But Always Spawn); „Încearcă un loc apropiat, nu crea dacă e tot ocupat” (Adjust If Possible But Don't Spawn If Colliding); „Nu crea dacă e ocupat” (Do Not Spawn); sau „Reîncearcă la fiecare N secunde, până la M încercări” (0: până se eliberează). Apropiat înseamnă în limita „Distanță maximă”; „Mutat” spune că a fost mutat. Ieșiri: „Apoi” continuă imediat; „Creat” după ce există, „Eșuat” când renunță (reîncercarea le poate amâna); „Entitate”, „Succes”, „Mutat” și „Motivul eșecului” (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) te lasă să încerci o variantă de rezervă, de exemplu alt loc.",
+      "help": "O armă sau un obiect pe jos, care se ridică la fel ca cele din hartă: orice armă din Counter-Strike, grenadă, vestă sau scutul (scutul și armele de după M249 din listă au nevoie de DLL-ul de joc Loner-Strike). Muniția de rezervă se dă odată cu ea la ridicare (-1: cât dă de obicei jocul). „Revine după” o aduce înapoi la atâtea secunde după ce e luată (0: la runda următoare, ca jocul). Unde: „La entitate” (locul ei, mutat cu „Decalaj local” spre propria ei față, dreapta și sus; e orientat cum e entitatea dacă „Orientat ca entitatea de la «La entitate»” e activat, rotit cu „Decalaj de rotație”) sau „La poziție”. „Rotație” (pitch, yaw, roll) setează direct orientarea; „Viteză” îl pune în mișcare (un lucru nemișcat apoi cade și alunecă); „Scală” dimensionează modelele și sprite-urile. Dacă locul e ocupat (Spawn Collision Handling din Unreal): „Creează mereu, ignoră coliziunile” (Always Spawn din Unreal: se poate bloca); „Încearcă un loc apropiat, dar creează mereu” (Adjust If Possible But Always Spawn); „Încearcă un loc apropiat, nu crea dacă tot e ocupat” (Adjust If Possible But Don't Spawn If Colliding); „Nu crea dacă e ocupat” (Do Not Spawn); sau „Reîncearcă la fiecare N secunde, de cel mult M ori” (0: până se eliberează). Apropiat înseamnă în limita distanței maxime; „Mutat” spune că a fost mutat. Ieșiri: „Apoi” continuă imediat; „Creat” după ce există, „Eșuat” când renunță (reîncercarea le poate amâna); „Entitate”, „Succes”, „Mutat” și „Motivul eșecului” (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) te lasă să încerci o variantă de rezervă, de exemplu alt loc.",
       "example": "Când începe o rundă, rulează „Creează armă pe jos” și se afișează rezultatul.",
       "in": {
         "exec": {
           "help": "Rulează acest nod."
         },
         "at_ent": {
-          "label": "La entitatea",
-          "help": "La entitatea: o entitate (ceva din hartă). Opțional."
+          "label": "La entitate",
+          "help": "La entitate: o entitate (ceva din hartă). Opțional."
         },
         "pos": {
           "label": "La poziție",
@@ -17825,7 +17825,7 @@
     },
     "spatial~players_in_radius": {
       "title": "Jucători în rază",
-      "help": "Toți jucătorii aflați în „Rază” de un punct sau de o entitate, ca array (o entitate legată nu se pune ea însăși).",
+      "help": "Toți jucătorii aflați în „Rază” de un punct sau de o entitate, ca array (o entitate legată nu e inclusă).",
       "in": {
         "pos": {
           "label": "În jurul punctului",
@@ -17955,7 +17955,7 @@
     },
     "spatial~nearest_entity": {
       "title": "Cea mai apropiată entitate",
-      "help": "Entitatea dintr-o clasă cea mai apropiată de un punct sau de o entitate, în limita „Distanță maximă”; nimic dacă nu e niciuna. Jucătorii nu se pun.",
+      "help": "Entitatea dintr-o clasă cea mai apropiată de un punct sau de o entitate, în limita „Distanță maximă”; nimic dacă nu e niciuna. Jucătorii nu contează.",
       "example": "Când începe o rundă, se citește „Cea mai apropiată entitate” și se afișează în consola serverului.",
       "in": {
         "pos": {
@@ -18012,7 +18012,7 @@
       },
       "out": {
         "clear": {
-          "label": "Golește",
+          "label": "Liberă",
           "help": "Liberă: da sau nu."
         },
         "hit": {
@@ -18172,7 +18172,7 @@
           "help": "Un număr de la -100000 la 100000. Dacă pinul cu același nume are un fir, se folosește acela."
         },
         "op": {
-          "label": "Acțiune",
+          "label": "Operație",
           "help": "Alege una: Sin, Cos, Tan.",
           "choices": {
             "sin": "Sin",
@@ -18251,7 +18251,7 @@
           "help": "Un număr de la -100000 la 100000. Dacă pinul cu același nume are un fir, se folosește acela."
         },
         "op": {
-          "label": "Acțiune",
+          "label": "Operație",
           "help": "Alege una: Grade în radiani, Radiani în grade.",
           "choices": {
             "to_rad": "Grade în radiani",
@@ -18654,7 +18654,7 @@
       }
     },
     "array~reverse": {
-      "title": "Invers",
+      "title": "Inversează",
       "help": "Întoarce un array pe dos: ultimul element primul.",
       "in": {
         "exec": {
@@ -18678,7 +18678,7 @@
       }
     },
     "array~slice": {
-      "title": "Felie",
+      "title": "Secțiune",
       "help": "Un array nou cu „Număr” elemente de la „Început” (primul e 0).",
       "in": {
         "array": {
@@ -18731,7 +18731,7 @@
       },
       "out": {
         "out": {
-          "label": "Punct",
+          "label": "Scalar",
           "help": "Scalar: un număr."
         }
       }
@@ -18806,8 +18806,8 @@
           "help": "Yaw: un număr. Lasă gol ca să folosești setarea."
         },
         "pitch": {
-          "label": "Ton",
-          "help": "Ton: un număr. Lasă gol ca să folosești setarea."
+          "label": "Pitch",
+          "help": "Pitch: un număr. Lasă gol ca să folosești setarea."
         }
       },
       "out": {
@@ -18822,7 +18822,7 @@
           "help": "Un număr de la -360 la 360. Dacă pinul cu același nume are un fir, se folosește acela."
         },
         "pitch": {
-          "label": "Ton",
+          "label": "Pitch",
           "help": "Un număr de la -90 la 90. Dacă pinul cu același nume are un fir, se folosește acela."
         }
       }
@@ -18893,44 +18893,44 @@
       }
     },
     "rel~to_local": {
-      "title": "În spațiu local",
-      "help": "O poziție din world văzută dinspre un jucător sau o entitate: X înainte, Y la dreapta, Z în sus (după orientarea lui; la un jucător, yaw-ul privirii).",
-      "example": "Când începe o rundă, se citește „În spațiu local” și se afișează în consola serverului.",
+      "title": "În spațiul local",
+      "help": "O poziție globală văzută dinspre un jucător sau o entitate: X înainte, Y la dreapta, Z în sus (după orientarea lui; la un jucător, yaw-ul privirii).",
+      "example": "Când începe o rundă, se citește „În spațiul local” și se afișează în consola serverului.",
       "in": {
         "thing": {
           "label": "Jucător sau entitate",
           "help": "Jucător sau entitate: o entitate (ceva din hartă). Are nevoie de un fir."
         },
         "pos": {
-          "label": "Poziție în world",
-          "help": "Poziție în world: o poziție sau direcție (X, Y, Z). Are nevoie de un fir."
+          "label": "Poziție globală",
+          "help": "Poziție globală: o poziție sau direcție (X, Y, Z). Are nevoie de un fir."
         }
       },
       "out": {
         "out": {
-          "label": "Offset local",
-          "help": "Offset local: o poziție sau direcție (X, Y, Z)."
+          "label": "Decalaj local",
+          "help": "Decalaj local: o poziție sau direcție (X, Y, Z)."
         }
       }
     },
     "rel~to_world": {
-      "title": "În spațiul worldului",
-      "help": "Un offset față de un jucător sau o entitate (X înainte, Y la dreapta, Z în sus, după orientarea lui) ca poziție în world.",
-      "example": "Când începe o rundă, se citește „În spațiul worldului” și se afișează în consola serverului.",
+      "title": "În spațiul global",
+      "help": "Un decalaj față de un jucător sau o entitate (X înainte, Y la dreapta, Z în sus, după orientarea lui) ca poziție globală.",
+      "example": "Când începe o rundă, se citește „În spațiul global” și se afișează în consola serverului.",
       "in": {
         "thing": {
           "label": "Jucător sau entitate",
           "help": "Jucător sau entitate: o entitate (ceva din hartă). Are nevoie de un fir."
         },
         "off": {
-          "label": "Offset local",
-          "help": "Offset local: o poziție sau direcție (X, Y, Z). Are nevoie de un fir."
+          "label": "Decalaj local",
+          "help": "Decalaj local: o poziție sau direcție (X, Y, Z). Are nevoie de un fir."
         }
       },
       "out": {
         "out": {
-          "label": "Poziție în world",
-          "help": "Poziție în world: o poziție sau direcție (X, Y, Z)."
+          "label": "Poziție globală",
+          "help": "Poziție globală: o poziție sau direcție (X, Y, Z)."
         }
       }
     },
@@ -19212,7 +19212,7 @@
     },
     "event~on_tick": {
       "title": "La fiecare tick",
-      "help": "Rulează iar și iar, la fiecare „Interval” secunde (0.1: de zece ori pe secundă; 0: cât de des permite setarea din Limite a modului, 100 pe secundă la început), pe toată harta. „Delta” e numărul de secunde de data trecută.",
+      "help": "Rulează iar și iar, la fiecare „Interval” secunde (0.1: de zece ori pe secundă; 0: cât de des permite setarea din Limite a modului, 100 pe secundă la început), pe toată harta. „Delta” e numărul de secunde de la rularea anterioară.",
       "example": "„La fiecare tick” afișează în consola serverului ce dă.",
       "out": {
         "then": {
@@ -19415,7 +19415,7 @@
           "help": "Un număr de la -100000 la 100000. Dacă pinul cu același nume are un fir, se folosește acela."
         },
         "op": {
-          "label": "Acțiune",
+          "label": "Operație",
           "help": "Alege una: ȘI (&), SAU (|), XOR (^), NU (~A), Deplasare la stânga (<<), Deplasare la dreapta (>>).",
           "choices": {
             "and": "ȘI (&)",

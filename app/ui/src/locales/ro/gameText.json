@@ -70,7 +70,7 @@
   "addons": {
     "hook": {
       "name": "Cârlig (hook)",
-      "desc": "Pune o tastă pe +hook"
+      "desc": "Dă bind la +hook pe o tastă"
     },
     "quakesounds": {
       "name": "Sunete Quake",
@@ -86,7 +86,7 @@
     },
     "parachute": {
       "name": "Parașută",
-      "desc": "Ține apăsat săritura când cazi"
+      "desc": "Ține apăsată tasta de săritură când cazi"
     },
     "roundmusic": {
       "name": "Muzică la final de rundă",

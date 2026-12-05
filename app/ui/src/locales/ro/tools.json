@@ -63,9 +63,9 @@
   "pickMapLookInside": "Alege o hartă în care să te uiți",
   "readingMap": "Se citește harta…",
   "readingRecording": "Se citește înregistrarea…",
-  "recordingNewestFirstClickOne_one": "{{count}} înregistrare, cele noi primele. Dă click pe ea ca s-o urmărești.",
-  "recordingNewestFirstClickOne_few": "{{count}} înregistrări, cele noi primele. Dă click pe una ca s-o urmărești.",
-  "recordingNewestFirstClickOne_other": "{{count}} de înregistrări, cele noi primele. Dă click pe una ca s-o urmărești.",
+  "recordingNewestFirstClickOne_one": "{{count}} înregistrare, cele mai noi primele. Dă click pe ea ca s-o urmărești.",
+  "recordingNewestFirstClickOne_few": "{{count}} înregistrări, cele mai noi primele. Dă click pe una ca s-o urmărești.",
+  "recordingNewestFirstClickOne_other": "{{count}} de înregistrări, cele mai noi primele. Dă click pe una ca s-o urmărești.",
   "registry": {
     "editor": {
       "label": "Editor de hărți",

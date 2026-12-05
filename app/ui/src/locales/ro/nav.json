@@ -101,7 +101,7 @@
     "tab": "Mai mult",
     "toLookAt": "De verificat: {{n}}",
     "sheet": "Mai multe secțiuni",
-    "mine": "Astea deschid jocul tău, nu {{server}}."
+    "mine": "Astea deschid jocul tău, nu pe cel de pe {{server}}."
   },
   "serverState": {
     "unreachable": "nu răspunde",
@@ -161,7 +161,7 @@
     "justStarted": "abia pornit",
     "min": "pornit de {{m}} min",
     "hours": "pornit de {{h}} h {{m}} min",
-    "days": "pornit de {{d}} z {{h}} h"
+    "days": "pornit de {{d}} zile {{h}} h"
   },
   "where": {
     "server": "Server: <b>{{name}}</b>",

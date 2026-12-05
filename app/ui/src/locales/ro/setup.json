@@ -29,7 +29,7 @@
   "games": {
     "title": "Ce joc?",
     "steam": "Instalarea Steam",
-    "steamInfo": "Loner-Strike a găsit mai multe Steam-uri pe calculatorul ăsta; pe Mac se pune fiecare bottle CrossOver cu Steam. Alege-l pe cel în care e Counter-Strike-ul tău.",
+    "steamInfo": "Loner-Strike a găsit mai multe Steam-uri pe calculatorul ăsta; pe Mac, fiecare bottle CrossOver cu Steam se numără separat. Alege-l pe cel în care e Counter-Strike-ul tău.",
     "bottle": "Bottle CrossOver „{{bottle}}”: {{path}}",
     "plainSteam": "Steam: {{path}}",
     "notInstalled": "Nu e instalat în Steam-ul ăsta",
@@ -112,8 +112,8 @@
     "replacing": "Se înlocuiește codul serverului…",
     "label": "{{game}}: codul serverului",
     "title": "{{game}}: boții nu vor avea creierul Loner-Strike.",
-    "text": "Jocul ăsta avea deja alt ReGameDLL (codul serverului), așa că instalarea l-a păstrat. Boții joacă după vechiul stil până îl înlocuiești cu cel Loner-Strike. Cel de acum primește întâi backup.",
-    "use": "Folosește-l pe cel Loner-Strike",
+    "text": "Jocul ăsta avea deja alt ReGameDLL (codul serverului), așa că instalarea l-a păstrat. Boții joacă ca înainte până îl înlocuiești cu cel de la Loner-Strike. Pentru cel de acum se face întâi backup.",
+    "use": "Folosește-l pe cel de la Loner-Strike",
     "busy": "Se înlocuiește…"
   },
   "nav": {

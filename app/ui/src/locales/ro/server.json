@@ -13,7 +13,7 @@
     "noGameFound": "Nu s-a găsit niciun joc.",
     "noGameRunning": "Nu rulează niciun joc.",
     "someoneSteamidAlreadyList": "Cineva cu SteamID-ul ăsta e deja în listă.",
-    "supportersCanHonoredYour": "Susținătorii pot fi onorați pe serverele tale, după ce le revendici („Control comun › Roluri Loner-Strike”).",
+    "supportersCanHonoredYour": "Susținătorii pot fi recunoscuți pe serverele tale, după ce le revendici („Control comun › Roluri Loner-Strike”).",
     "supportersOnALinuxServer": "Susținătorii de pe un server Linux vin din serviciul lui propriu de control comun.",
     "thatEndDateIsntA": "Data de sfârșit nu e o dată reală.",
     "thatHasCharactersTheGames": "Are caractere pe care consola jocului nu le acceptă.",
@@ -93,7 +93,7 @@
     "hltvIsntSetMachine": "HLTV nu e configurat încă pe mașină: {{reason}}",
     "installRecordBackupDamaged": "Registrul de instalare din backup e deteriorat, așa că modurile nu au putut fi puse înapoi.",
     "isntBackup": "Asta nu e în backup.",
-    "itSharedSomeListsAdmins": "Partaja unele liste (admini, banuri...) cu alte servere. {{game}} nu e jocul pe care îl folosește acum aplicația, așa că nu s-a adăugat înapoi: treci pe el și configurează din nou din Admini, dacă vrei.",
+    "itSharedSomeListsAdmins": "Serverul partaja unele liste (admini, banuri…) cu alte servere. {{game}} nu e jocul pe care îl folosește acum aplicația, așa că partajarea nu s-a refăcut: treci pe el și configureaz-o din nou din Admini, dacă vrei.",
     "leftOutAsYouChose": "Lăsate deoparte, cum ai ales: {{skipped}}.",
     "lonerStrikesInstallRecordHere": "Registrul de instalare Loner-Strike de aici e deteriorat, așa că modurile nu au putut fi puse înapoi.",
     "lookingUpOnGamebanana": "Se caută {{name}} pe GameBanana",
@@ -126,7 +126,7 @@
     "setUpGameComputer": "Instalează întâi jocul pe calculatorul ăsta: serverele se creează din el, iar pluginurile lor se compilează cu el.",
     "setupInstallsLs": "Instalarea pune Loner-Strike din propriile descărcări verificate (fișierele de program nu vin niciodată dintr-un backup).",
     "setupInstallsParts": "Instalarea pune {{names}} din propriile descărcări verificate (fișierele de program nu vin niciodată dintr-un backup).",
-    "sharedListsNotHere": "Partaja unele liste (admini, banuri...) cu alte servere, dar cu niciunul de aici, așa că le păstrează pe ale lui. Configurează din nou partajarea din Admini, dacă vrei.",
+    "sharedListsNotHere": "Serverul partaja unele liste (admini, banuri…) cu alte servere, dar cu niciunul de aici, așa că le păstrează pe ale lui. Configurează din nou partajarea din Admini, dacă vrei.",
     "somethingElseIsBeingSet": "Se instalează altceva. Așteaptă să termine, apoi restaurează.",
     "stopFirstThenRestore": "Oprește întâi {{name}}, apoi restaurează.",
     "thatsBeingRestoredAlready": "Se restaurează deja.",
@@ -140,7 +140,7 @@
     "couldntReachLonerStrike": "Nu s-a putut contacta lista de servere Loner-Strike.",
     "couldntReachTheLonerStrike": "Nu s-a putut contacta lista de servere Loner-Strike. Verifică-ți conexiunea la internet.",
     "couldntSaveWhy": "Nu s-a putut salva ({{reason}}).",
-    "keepItToFavorites": "Maximum {{max}} favorite.",
+    "keepItToFavorites": "Favorite: maximum {{max}}.",
     "lonerStrikeHitAnInternal": "Loner-Strike a dat de o eroare internă. Încearcă din nou.",
     "passwordsCanUseLettersNumbers": "Parolele pot avea litere, cifre, - și _ (maximum 24).",
     "serverListSentSomething": "Lista de servere a trimis ceva neașteptat. Încearcă din nou peste un minut.",
@@ -152,7 +152,7 @@
     "unknownTab": "Filă necunoscută."
   },
   "caps": {
-    "answerTooBig": "Răspunsul ({{what}}) a fost prea mare — maximul e {{max}}.",
+    "answerTooBig": "Prea mare ({{what}}) — maximul e {{max}}.",
     "fileTooBig": "Prea mare ({{what}}) — maximul e {{max}}.",
     "fileTooBigSize": "Prea mare ({{what}}): {{size}} — maximul e {{max}}.",
     "thatCouldntBeOpened": "Nu s-a putut deschide ({{what}}).",
@@ -194,7 +194,7 @@
     "couldntWriteCommunityCfg": "Nu s-a putut scrie community.cfg ({{reason}}).",
     "couldntWriteTheWordList": "Nu s-a putut scrie lista de cuvinte ({{reason}}).",
     "isntSteamidLooksLike": "Asta nu e un SteamID. Arată așa: STEAM_0:1:12345. Boții și jucătorii de LAN nu pot primi mute de aici.",
-    "keepTheListToWords": "Maximum {{max}} cuvinte în listă.",
+    "keepTheListToWords": "Cuvinte în listă: maximum {{max}}.",
     "pickChatVoiceOrBoth": "Alege chat, voce sau ambele.",
     "startTheServerToReset": "Pornește serverul ca să-i resetezi statisticile: le golește singur când se schimbă harta.",
     "statsClearWhenTheMap": "Statisticile se golesc când se schimbă harta.",
@@ -261,7 +261,7 @@
     "inviteWasAlreadyUsed": "Invitația asta a fost deja folosită, anulată sau a expirat.",
     "ipv6AddressesCantUsed": "Adresele IPv6 nu pot fi folosite încă pentru partajare. Folosește o adresă IPv4, un nume de host sau adresa https:// a unui tunel.",
     "isntSteamIDLooksLike": "Asta nu e un SteamID. Arată așa: STEAM_0:1:12345.",
-    "lonerStrikeIsntListening": "Loner-Strike nu ascultă.",
+    "lonerStrikeIsntListening": "Loner-Strike nu acceptă conexiuni.",
     "moderatorsCantKickUnknown": "Moderatorii nu pot da kick unui jucător al cărui SteamID nu se știe încă. Încearcă din nou peste puțin timp sau cere-i unui admin.",
     "ownerHasntSetPublic": "Proprietarul n-a setat o adresă publică pentru joc. Roagă-l să seteze una (Prezentare, Adresă publică).",
     "ownersLonerStrikeAnswered": "Loner-Strike-ul proprietarului a răspuns ciudat.",
@@ -383,9 +383,9 @@
       "thatFaceIsTooSmall": "Fața e prea mică ca să fie scoasă."
     },
     "fgd": {
-      "aBracketIsNeverClosed": "O paranteză nu e închisă niciodată.",
+      "aBracketIsNeverClosed": "O paranteză nu e închisă.",
       "entityDefinitionFileToo": "Fișierul de definiții de entități e prea mare.",
-      "lineAQuoteIsNever": "Linia {{start}}: ghilimelele nu sunt închise niciodată.",
+      "lineAQuoteIsNever": "Linia {{start}}: ghilimelele nu sunt închise.",
       "lineExpected": "Linia {{line}}: se aștepta „{{expected}}”.",
       "lineExpectedAClassName": "Linia {{line}}: se aștepta un nume de clasă.",
       "lineExpectedAClassType": "Linia {{line}}: se aștepta un tip de clasă după @.",
@@ -397,7 +397,7 @@
       "lineExpectedTextQuotes": "Linia {{line}}: se aștepta un text între ghilimele.",
       "lineExpectedTheKeysType": "Linia {{line}}: se aștepta tipul cheii.",
       "lineFlagMustNumber": "Linia {{line}}: un flag trebuie să fie număr.",
-      "listChoicesNeverClosed": "O listă de opțiuni nu e închisă niciodată."
+      "listChoicesNeverClosed": "O listă de opțiuni nu e închisă."
     },
     "history": {
       "fileCalledAlready": "Există deja acolo un fișier numit {{file}}.",
@@ -416,7 +416,7 @@
       "expectedEntityStart": "Linia {{line}}: se aștepta '{' la începutul unei entități, dar s-a găsit {{found}}.",
       "fileEndsMiddleBrush": "Fișierul se termină în mijlocul unui brush.",
       "fileEndsMiddleEntity": "Fișierul se termină în mijlocul unei entități.",
-      "lineAQuoteIsNever": "Linia {{line}}: ghilimelele nu sunt închise niciodată.",
+      "lineAQuoteIsNever": "Linia {{line}}: ghilimelele nu sunt închise.",
       "lineExpectedANumberBut": "Linia {{line}}: se aștepta un număr, dar s-a găsit {{found}}.",
       "lineExpectedATextureName": "Linia {{line}}: se aștepta un nume de textură, dar s-a găsit {{found}}.",
       "lineExpectedButFound": "Linia {{line}}: se aștepta '{{expected}}', dar s-a găsit {{found}}.",
@@ -432,7 +432,7 @@
     },
     "ops": {
       "aFaceCollapsed": "O față s-a turtit.",
-      "cylinderNeedsBetweenSides": "Un cilindru are nevoie de între 3 și 64 de laturi.",
+      "cylinderNeedsBetweenSides": "Un cilindru trebuie să aibă între 3 și 64 de laturi.",
       "faceCantGoFar": "Fața nu poate merge atât de departe: brush-ul s-ar întoarce pe dos.",
       "faceCantGoThatFar": "Fața nu poate merge atât de departe.",
       "hollowingLeftNothing": "După golire n-a mai rămas nimic.",
@@ -494,7 +494,7 @@
       "roundingBentPieceArch": "Rotunjirea a îndoit o bucată din arc.",
       "roundingBentTheCone": "Rotunjirea a îndoit conul.",
       "roundingBentTheSpike": "Rotunjirea a îndoit țepușa.",
-      "sphereNeedsBetweenSides": "O sferă are nevoie de între 4 și 32 de laturi.",
+      "sphereNeedsBetweenSides": "O sferă trebuie să aibă între 4 și 32 de laturi.",
       "thatShapeIsFlatDrag": "Forma e plată: trage una mai mare.",
       "theArchIsTooSmall": "Arcul e prea mic.",
       "theArchMustGoBetween": "Arcul trebuie să aibă între 1 și 360 de grade.",
@@ -503,7 +503,7 @@
       "theShapeIsTooThin": "Forma e prea subțire: trage una mai mare.",
       "theTubeMustBeThinner": "Tubul trebuie să fie mai subțire decât lățimea inelului.",
       "theWallMustBeThinner": "Peretele trebuie să fie mai subțire decât lățimea arcului.",
-      "tubeNeedsBetweenSides": "Tubul are nevoie de între 3 și 32 de laturi."
+      "tubeNeedsBetweenSides": "Tubul trebuie să aibă între 3 și 32 de laturi."
     },
     "shear": {
       "pickEdgeSelectionShear": "Alege o margine a selecției de-a lungul căreia să înclini.",
@@ -527,8 +527,8 @@
     "dedicatedServersRestartSchedule": "Doar serverele dedicate repornesc după program.",
     "downloadAddressStartHttp": "Adresa de descărcare trebuie să înceapă cu http:// sau https://, fără spații sau ghilimele.",
     "keepAtLeastOneMap": "Lasă cel puțin o hartă în rotație.",
-    "keepItToMessages": "Maximum {{max}} mesaje.",
-    "keepTheRotationToMaps": "Maximum {{max}} hărți în rotație.",
+    "keepItToMessages": "Mesaje: maximum {{max}}.",
+    "keepTheRotationToMaps": "Hărți în rotație: maximum {{max}}.",
     "lonerStrikeHitAnInternal": "Loner-Strike a dat de o eroare internă. Încearcă din nou și copiază diagnosticul din Setări dacă se tot întâmplă.",
     "pickATimeLike": "Alege o oră, de exemplu 05:00.",
     "pickFolderOutsideGames": "Alege un folder din afara folderului jocului.",
@@ -659,7 +659,7 @@
     "couldntSaveKey": "Nu s-a putut salva tasta push-to-talk în userconfig.cfg ({{reason}}).",
     "didntStart": "Vocea nu a pornit ({{reason}}).",
     "keyCantBeBound": "Jocul nu poate folosi tasta asta pentru push-to-talk. Alege alta.",
-    "keyTaken": "Tasta asta e ocupată (tras sau meniurile Loner-Strike). Alege alta.",
+    "keyTaken": "Tasta asta e ocupată (e pentru tras sau pentru meniurile Loner-Strike). Alege alta.",
     "noProgram": "Copia asta de Loner-Strike nu include programul de voce. Reinstalarea aplicației ar trebui să rezolve.",
     "stopped": "Vocea s-a oprit ({{reason}})."
   },
@@ -714,12 +714,12 @@
     "theLogUpkeepDidntRun": "Întreținerea logurilor nu a rulat ({{details}})."
   },
   "roles": {
-    "applicationIsntServerAny": "Cererea asta nu mai e pentru serverul ăsta.",
-    "claimServerFirstShared": "Revendică întâi serverul („Control comun › Roluri Loner-Strike”), apoi susținătorii pot fi onorați aici.",
+    "applicationIsntServerAny": "Candidatura asta nu mai e pentru serverul ăsta.",
+    "claimServerFirstShared": "Revendică întâi serverul („Control comun › Roluri Loner-Strike”), apoi susținătorii pot fi recunoscuți aici.",
     "couldntReachLonerStrikes": "Nu s-a putut contacta serviciul de liste Loner-Strike. Verifică-ți conexiunea la internet.",
     "couldntSaveTheClaim": "Nu s-a putut salva revendicarea ({{reason}}).",
     "helpersReachLinuxServer": "Ajutoarele ajung la un server Linux prin serviciul lui de stare. Configurează-l întâi în fila „Site, descărcări și Discord” a serverului.",
-    "isntApplication": "Asta nu e o cerere.",
+    "isntApplication": "Asta nu e o candidatură.",
     "isntOneYourServers": "Ăsta nu e unul dintre serverele tale.",
     "listServiceSentSomething": "Serviciul de liste a trimis ceva neașteptat. Încearcă din nou.",
     "serverDidntAnswerConsole": "Serverul n-a răspuns în consolă. Rulează?",
@@ -1052,7 +1052,7 @@
       "theNewNavDidntRead": "Nav-ul nou nu s-a putut reciti ({{reason}}). Nu s-a salvat nimic."
     },
     "community": {
-      "atMostScreenshots": "Maximum {{max}} capturi de ecran.",
+      "atMostScreenshots": "Capturi de ecran: maximum {{max}}.",
       "bringsSharedCreaturesThose": "Aduce creaturi partajate, iar acelea se instalează doar din lista comunității Loner-Strike (nu e listat acolo sau lista nu a putut fi contactată). Nu s-a instalat.",
       "communityListCouldntRead": "Lista comunității nu a putut fi citită.",
       "confirmFirst": "Confirmă întâi.",
@@ -1183,7 +1183,7 @@
       "couldntNoteWhereItCame": "Nu s-a putut nota de unde vine ({{reason}}).",
       "couldntSaveThePreview": "Nu s-a putut salva previzualizarea ({{reason}}).",
       "downloadHasNoCreature": "Descărcarea asta nu are nicio creatură (creatures/creatures.ini).",
-      "madeOwnCopyShare": "S-a creat {{name}}, copia ta de {{name2}}. Partaj-o după ce o faci a ta.",
+      "madeOwnCopyShare": "S-a creat {{name}}, copia ta de {{name2}}. Partajeaz-o după ce o faci a ta.",
       "noTypeCalledCreatures": "Nu există niciun tip numit {{name}} printre creaturile tale. Salvează-l întâi în Studioul de creaturi."
     },
     "creaturepack": {
@@ -1343,9 +1343,9 @@
         "fromLastCompile": "de la ultima compilare",
         "geometryFix": "Leagă detaliile mici de func_detail ca să nu despartă leaf-urile worldului; mai puține laturi la formele rotunde; NULL pe fețele pe care nu le vede nimeni.",
         "lightingFix": "Scală mai mare a texturii pe fețele mari (mai puține eșantioane de lightmap); NULL sau SKY pe fețele pe care nu le vede nimeni.",
-        "liveEdictsFix": "Mai puține entități vii: luminile fără nume, func_detail și func_group nu se pun; env_sprite, cycler_sprite și ambient_generic se pun fiecare.",
+        "liveEdictsFix": "Mai puține entități vii: luminile fără nume, func_detail și func_group nu se pun la socoteală; env_sprite, cycler_sprite și ambient_generic contează fiecare.",
         "liveEntitiesFix": "Luminile fără nume dispar la compilare; folosește mai puține ajutoare info_ și env_ sau un singur multi_manager pentru mai multe ținte.",
-        "liveModelsFix": "Unește într-unul singur func_wall-urile care nu se mișcă și nu se schimbă (sau fă-le func_detail); fiecare ușă, trigger și obiect spart e un model.",
+        "liveModelsFix": "Unește într-unul singur func_wall-urile care nu se mișcă și nu se schimbă (sau fă-le func_detail); fiecare ușă, trigger și obiect care se sparge e un model.",
         "liveTexturesFix": "Înlocuiește texturile folosite rar cu unele care sunt deja în hartă (Editare > Caută și înlocuiește).",
         "modelsFix": "Unește într-unul singur func_wall-urile care nu se mișcă și nu se schimbă sau fă-le func_detail.",
         "modelsName": "Entități brush (modele)",
@@ -1396,7 +1396,7 @@
       "folderCantUsed": "Folderul ăsta nu poate fi folosit.",
       "importexport": {
         "fileCantCopied": "Fișierul ăsta nu poate fi copiat.",
-        "importMostFilesOnce": "Importă maximum {{max}} fișiere deodată.",
+        "importMostFilesOnce": "Fișiere importate deodată: maximum {{max}}.",
         "importedFiles_one": "S-a importat {{count}} fișier.",
         "importedFiles_few": "S-au importat {{count}} fișiere.",
         "importedFiles_other": "S-au importat {{count}} de fișiere.",
@@ -1410,12 +1410,12 @@
         "componentNotAnLsClassname": "Componenta „{{classname}}”: nu e un classname ls_ sau min/max e în afara intervalului.",
         "itCouldntBeRead": "Nu a putut fi citit.",
         "itDoesntFollowTheKit": "Nu respectă formatul de kit ({{reason}}).",
-        "itHasTooManyMarkers": "Are prea mulți markeri, prea multe componente sau creaturi.",
+        "itHasTooManyMarkers": "Are prea multe marcaje, componente sau creaturi.",
         "itIsntAModeMap": "Nu e un kit de hartă pentru mod.",
         "itIsntAPlainFile": "Nu e un fișier simplu.",
         "itIsntValidJson": "Nu e JSON valid ({{reason}}).",
         "itsModeUidIsntA": "Uid-ul modului nu e un UUID.",
-        "modeIdIsntZ": "Id-ul modului nu are 2–24 de caractere a-z, 0-9 și _ care încep cu o literă.",
+        "modeIdIsntZ": "Id-ul modului nu are 2–24 de caractere (a-z, 0-9 și _), cu o literă la început.",
         "modeNameDescriptionNotes": "Numele, descrierea sau notele modului sunt prea lungi.",
         "tooBigKit": "E prea mare pentru un kit.",
         "tooManyKits": "Prea multe kituri."
@@ -1542,7 +1542,7 @@
       "couldntMakeTheMapsFolder": "Nu s-a putut crea folderul de hărți ({{reason}}).",
       "couldntRemoveTheHintsFile": "Nu s-a putut elimina fișierul de hinturi ({{reason}}).",
       "couldntSaveTheHints": "Nu s-au putut salva hinturile ({{reason}}).",
-      "mapHints": "O hartă poate avea maximum {{max}} hinturi.",
+      "mapHints": "Hinturi pe o hartă: maximum {{max}}.",
       "savedHints_one": "S-a salvat {{count}} hint pentru {{name}}.",
       "savedHints_few": "S-au salvat {{count}} hinturi pentru {{name}}.",
       "savedHints_other": "S-au salvat {{count}} de hinturi pentru {{name}}.",
@@ -1619,7 +1619,7 @@
       "noEarlierKept": "Nu e păstrat niciun {{file}} mai vechi pentru {{label}}.",
       "nothingToChangeTheGame": "Nimic de schimbat: jocul folosește deja setările astea.",
       "ownGameIsntComputer": "Jocul tău nu e pe calculatorul ăsta.",
-      "previousBack": "{{file}}-ul tău anterior a revenit pentru {{label}}.",
+      "previousBack": "Fișierul tău {{file}} anterior a revenit pentru {{label}}.",
       "tookBuildersSettingsRestart": "Setările din constructor au fost scoase din {{file}} al lui {{label}}. Repornește jocul ca să revină la ale lui."
     },
     "playshots": {
@@ -1639,7 +1639,7 @@
       "compilerStoppedCrossover": "Compilatorul s-a oprit la jumătate (se mai întâmplă sub CrossOver). Încearcă din nou.",
       "couldntAdd": "Nu s-a putut adăuga {{file}} ({{reason}}).",
       "couldntFindYourGames": "Nu s-a găsit instalarea jocului tău în care să ruleze compilatorul. Instalează întâi jocul de pe pagina Instalare.",
-      "couldntMakeMyPlugins": "Nu s-a putut crea Pluginurile mele ({{reason}}).",
+      "couldntMakeMyPlugins": "Nu s-a putut crea folderul „Pluginurile mele” ({{reason}}).",
       "couldntMakeTheBuildFolder": "Nu s-a putut crea folderul de compilare ({{reason}}).",
       "couldntMakeTheFolder": "Nu s-a putut crea folderul ({{reason}}).",
       "couldntRead": "Nu s-a putut citi {{path}} ({{reason}}).",
@@ -1678,7 +1678,7 @@
     },
     "requirements": {
       "aLinkIsAGamebanana": "Un link e o pagină de Mod sau Spray de pe GameBanana.",
-      "atMostRecommendedMaps": "Maximum {{max}} hărți recomandate.",
+      "atMostRecommendedMaps": "Hărți recomandate: maximum {{max}}.",
       "couldntSaveTheRequirements": "Nu s-au putut salva cerințele ({{reason}}).",
       "linkNeedsPagesNumber": "Un link are nevoie de numărul paginii.",
       "noGraphId": "Nu există niciun graf cu id-ul ăsta.",
@@ -1760,7 +1760,7 @@
         "pickCustomEventDetails": "Alege un Eveniment personalizat pentru {{title}} în Detalii (n-ai încă niciunul? + de lângă Evenimente personalizate, în panoul Modul meu din stânga).",
         "pickDataTableDetails": "Alege un tabel de date pentru {{title}} în Detalii: „Tabel de date nou…” sau + de lângă Tabele de date, în panoul Modul meu din stânga.",
         "pickEnumDetailsNew": "Alege un enum pentru {{title}} în Detalii: „Enum nou…” sau + de lângă Enumuri, în panoul Modul meu din stânga.",
-        "pickMapMarkerAdd": "Alege un marker de hartă pentru {{title}} (adaugă unul la Markeri de hartă).",
+        "pickMapMarkerAdd": "Alege un marcaj de hartă pentru {{title}} (adaugă unul la „Marcaje de hartă”).",
         "pickOneChoices": "Alege una dintre opțiunile pentru {{label}}.",
         "pickOneEnumsValues": "Alege una dintre valorile enumului pentru {{title}}.",
         "pickStructDetailsNew": "Alege un struct pentru {{title}} în Detalii: „Struct nou…” sau + de lângă Structuri, în panoul Modul meu din stânga.",
@@ -1790,7 +1790,7 @@
       "isntSnippet": "Ăsta nu e un snippet.",
       "kit": {
         "couldntKeepTheModesMap": "Nu s-a putut păstra kitul de hartă al modului ({{reason}}).",
-        "modeMapKitIsnt": "Kitul ăsta de hartă pentru mod nu poate fi folosit de aplicație: câmpurile unui marker nu pot fi citite.",
+        "modeMapKitIsnt": "Kitul ăsta de hartă pentru mod nu poate fi folosit de aplicație: câmpurile unui marcaj nu pot fi citite.",
         "thatModeMapKitIsnt": "Kitul ăsta de hartă pentru mod nu poate fi folosit de aplicație: {{reason}}."
       },
       "libraryItemDoesntHold": "Elementul de bibliotecă nu conține partea după care e numit.",
@@ -1820,8 +1820,8 @@
       "snippetTooBig": "Snippetul e prea mare.",
       "snippetsId224": "Id-ul unui snippet are între 2 și 24 de litere mici, cifre sau _.",
       "tables": {
-        "modeMostDataTables": "Un mod poate avea maximum {{max}} tabele de date.",
-        "theDataTablesHaveCells": "Tabelele de date au împreună {{cells}} celule; un mod poate ține maximum {{max}}. Împarte datele sau păstrează mai puține rânduri."
+        "modeMostDataTables": "Tabele de date într-un mod: maximum {{max}}.",
+        "theDataTablesHaveCells": "Celule în tabelele de date: {{cells}}; un mod poate ține maximum {{max}}. Împarte datele sau păstrează mai puține rânduri."
       },
       "testrun": {
         "runTimeErrorsMode_one": "{{count}} eroare de rulare în mod.",
@@ -1860,7 +1860,7 @@
     "stillSettingUp": "Vocea încă se instalează pe server. Așteaptă să termine.",
     "theVoiceProgramDidntArrive": "Programul de voce nu a ajuns complet pe server ({{details}}). Încearcă din nou.",
     "turnOffFailed": "Nu s-a putut opri vocea pe server ({{reason}}). Încearcă din nou; dacă tot nu merge, verifică panoul Securitate și stare al serverului.",
-    "voiceDidntStartTryTurning": "Vocea nu a pornit ({{reason}}). Încearcă s-o oprești și s-o pornești din nou, sau Elimină și instaleaz-o din nou.",
+    "voiceDidntStartTryTurning": "Vocea nu a pornit ({{reason}}). Încearcă s-o oprești și s-o pornești din nou sau apasă „Elimină” și instaleaz-o din nou.",
     "voiceOnALinuxServer": "Vocea pe un server Linux se configurează de pe pagina lui."
   },
   "webstatus": {
@@ -1869,7 +1869,7 @@
     "couldntTurnTheStatusPage": "Nu s-a putut opri pagina de stare pe server.",
     "discordAnsweredHttpDiscordMay": "Discord a răspuns HTTP {{status}}. Poate Discord are probleme: verifică din nou peste câteva minute.",
     "discordSaysWebhookDeleted": "Discord spune că webhookul a fost șters. Creează unul nou și lipește-l aici.",
-    "enterAtMostSites": "Scrie maximum {{max}} site-uri.",
+    "enterAtMostSites": "Site-uri: maximum {{max}}.",
     "everyPortStatusService": "Toate porturile pe care le poate folosi serviciul de stare pe mașina asta sunt ocupate.",
     "fastDownloadsNeedAnAddress": "Descărcările rapide au nevoie de o adresă, de exemplu files.example.com. Jocurile jucătorilor descarcă de acolo.",
     "nothingSetPasteDiscord": "Încă nu e nimic de configurat. Lipește un webhook de Discord sau scrie o adresă pentru descărcări rapide sau pentru site-ul tău.",

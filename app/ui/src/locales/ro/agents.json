@@ -2,9 +2,9 @@
   "aiAgents": "Agenți AI",
   "changeFailed": "Nu s-a putut schimba setarea.",
   "changes": {
-    "ask": "Le permiți agenților AI să schimbe lucruri? Atunci pot edita hărți și nav-uri în instrumente și pot porni, opri și schimba serverele tale. Ești întrebat aici înainte de orice suprascrie un fișier sau oprește oameni din joc.",
+    "ask": "Le permiți agenților AI să schimbe lucruri? Atunci pot edita hărți și nav-uri în instrumente și pot porni, opri și schimba serverele tale. Te întrebăm aici înainte de orice acțiune care suprascrie un fișier sau scoate oameni din joc.",
     "label": "Permite agenților AI să schimbe lucruri",
-    "note": "Editează hărți și nav-uri, pornește și oprește servere. Ești întrebat înainte de orice suprascrie un fișier sau oprește oameni din joc.",
+    "note": "Editează hărți și nav-uri, pornește și oprește servere. Te întrebăm înainte de orice acțiune care suprascrie un fișier sau scoate oameni din joc.",
     "title": "Permite schimbări"
   },
   "clear": "Golește",
@@ -22,7 +22,7 @@
   "intro": "Lasă agenți de programare precum Claude Code să folosească Instrumentele (Beta) Loner-Strike: să citească hărți, să le verifice pentru boți, să construiască în editorul de hărți, să repare nav-uri, să-ți ruleze serverele. Se pot conecta doar programele de pe calculatorul ăsta care au tokenul.",
   "limits": {
     "secrets": "Parolele, tokenurile și cheile nu le sunt arătate niciodată agenților.",
-    "text": "Agenții pot face ce poți face tu în aplicație, după regulile acelorași pagini. Ești întrebat întâi aici înainte de orice șterge, elimină, dă kick sau ban, oprește un server pe care sunt oameni, îți închide jocul sau devine public ori online. Astea rămân doar ale tale:",
+    "text": "Agenții pot face ce poți face tu în aplicație, după regulile acelorași pagini. Te întrebăm întâi aici înainte de orice acțiune care șterge, elimină, dă kick sau ban, oprește un server pe care sunt oameni, îți închide jocul sau face ceva public ori online. Astea rămân doar ale tale:",
     "title": "Ce nu pot face agenții"
   },
   "loadFailed": "Nu s-a putut încărca setarea.",

@@ -85,7 +85,7 @@
   "oldNavKeptBak": "Nav-ul vechi se păstrează ca {{file}}.bak prima dată și fiecare salvare e în Istoric. Numele nu mută zonele, deci cunoștințele boților despre hartă se potrivesc în continuare.",
   "usualCallouts": "Callout-urile obișnuite",
   "theresNothingNameTeach": "Nu e nimic de numit. Învață din nou boții harta în Doctorul de hărți.",
-  "to": "Spre",
+  "to": "Până la",
   "typePickNameFirst": "Scrie sau alege întâi un nume: ăla e ce pictează pensula.",
   "undo": "Anulează",
   "undoModZ": "Anulează: {{what}} (Mod+Z)",

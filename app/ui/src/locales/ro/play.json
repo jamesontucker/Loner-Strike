@@ -91,7 +91,7 @@
   "live": {
     "changingMap": "Se schimbă harta pe {{map}}…",
     "switching": "Se trece pe {{mode}}…",
-    "switchingOn": "Se trece pe {{mode}} pe {{map}}…",
+    "switchingOn": "Se trece pe {{mode}}, pe harta {{map}}…",
     "presets": "Presetări",
     "presetsNote": "Un click setează modul, setările lui și boții.",
     "presetAsk": "Joci „{{name}}”? Setările modului respectiv revin la cele din presetare.",

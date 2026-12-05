@@ -439,3 +439,38 @@ help is looked up in nodes.json (`lstr.py ro get studio/nodes nodes.<id>.title`)
   Structuri / Enumuri / Arrayuri / Mapuri, data table „tabel de date”, track „pistă”; spawn pins
   At entity / At position „La entitate / La poziție”, Local offset „Decalaj local”; knocked down
   „doborât”, Knock Down „Doboară”, Get Up „Ridică”.
+
+## Settled by the validation review (2026-12-04)
+
+- world: as a killer or level geometry „harta” („Omorât de hartă”, pin „Hartă”, „pereții și
+  podelele hărții”); world / local space „global / local” („În spațiul global”, „Poziție
+  globală”, „Decalaj local”); the paused game in the Studio debugger „jocul”; worldspawn stays
+  „world / worldul”; network "world" (cl_updaterate) „starea jocului”. Never „lume”, never
+  „worldul” for space.
+- Studio short labels get the sense of their node, not one shared word: Round „Rundă” (pin) vs
+  „Rotunjește” (math); Item(s) „Obiect(e)” for game items, „Element” for arrays; Open „Deschis”
+  for yes/no state pins, „Deschide” for doors and gates; Clear „Senin” (weather), „Liberă”
+  (line of sight), „Golește” (arrays); Normal „Normal” for choices, „Normală” for surface normals;
+  Cross „Cruce” (HUD icon); Defuser icon „Kit de dezamorsare”; Dot product „Scalar”.
+- Break: a loop break „Oprește”; a wire „Desfă” („Desfă firul”, „Desfă-l”); Break Struct
+  „Desparte structul”.
+- Make / making: „Creează / Se creează” (plugins, packages, invites, copies), „Generează / Se
+  generează” (codes, passwords, download lists). „Fă-l admin / VIP / proprietar” stays.
+- Busy labels that read wrong as reflexives are out: Killing „Se dă slay…”, Forgetting (a game
+  or folder) „Se scoate din listă…”, Asking „Se trimite întrebarea…” / router „Se verifică
+  routerul…”, Getting (a download) „Se descarcă…”, Looking inside „Se verifică conținutul…”.
+- "counts" = „se pune la socoteală” / „se aplică” (changes) / „se numără” (each bottle); never a
+  bare „contează” or „se pun”. "left out" = „nu sunt incluse” / „excluse”, not „lăsate afară”.
+- Limits with no plural key: colon form („Mesaje: maximum {{max}}.”, „Hărți în rotație: maximum
+  {{max}}.”); days „zile” (no „z”); byte „octet / octeți”; seconds in game chat „%d s”.
+- Talking (key groups, bot section) „Voce și chat”; Buying „Cumpărare”; Watching (count)
+  „Spectatori”; Spectate (button) „Treci spectator”; Props „Obiecte decor”; Weight (bot people)
+  „Pondere”; Warmth „Amabilitate”; Talk (trait) „Cât vorbește”; Objective player „Joacă pe
+  obiectiv”; breakable „obiect care se sparge”; Entry (Community) „Listare”; Bot rating „Rating
+  cu boți”; bot map knowledge „cunoștințele boților despre hartă”; honor supporters „recunoaște”;
+  map marker „marcaj de hartă” everywhere (no „marker”); Add a shared server „Adaugă un server
+  partajat”; Find servers „Caută servere”; not listening (network) „nu acceptă conexiuni”.
+- Voice examples stay in English: speech recognition is English only.
+- "You're asked before…" = „Aplicația te întreabă înainte de orice acțiune care…” (no „Ești
+  întrebat”).
+- Jailbreak "out" „a pierdut”; kill feed "out" „e eliminat”; vote to keep „Rămânem pe %s”.

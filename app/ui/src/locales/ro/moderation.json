@@ -25,7 +25,7 @@
     "statsReset": "Statistici resetate",
     "resettingStats": "Se resetează statisticile…",
     "statsRanks": "Statistici și rankuri",
-    "everyoneWhoHasPlayedHere": "Toți cei care au jucat aici, clasați la fel ca /rank și /top15 din joc. Boții sunt lăsați afară.",
+    "everyoneWhoHasPlayedHere": "Toți cei care au jucat aici, clasați la fel ca /rank și /top15 din joc. Boții nu sunt incluși.",
     "refresh": "Reîmprospătează",
     "refreshing": "Se reîmprospătează…",
     "statsClearWhenTheMap": "Statisticile se golesc când se schimbă harta. Până atunci apar aici cele vechi.",
@@ -35,7 +35,7 @@
     "sortBy": "Sortează după",
     "rankIsTheOrderRank": "Rankul e ordinea folosită de /rank și /top15: kill-uri minus morți și team kill-uri. HS e procentul de kill-uri care au fost headshot, Prec. procentul de gloanțe care au lovit.",
     "nobodyMatchesThat": "Nimeni nu se potrivește.",
-    "noRankedPlayersYetStats": "Încă niciun jucător clasat. Statisticile contează după ce cineva a jucat o rundă.",
+    "noRankedPlayersYetStats": "Încă niciun jucător clasat. Statisticile se adună după ce cineva joacă o rundă.",
     "noStatsYetTheyShow": "Încă nicio statistică. Apar după ce se termină o hartă sau când apeși „Reîmprospătează” cât rulează jocul.",
     "playersByRank": "Jucători după rank",
     "player": "Jucător",
@@ -54,9 +54,9 @@
     "killsAndDeathsAgainstBots": "Kill-urile și morțile contra boților intră în statisticile tuturor. Oprește-l ca să clasezi doar jocurile dintre oameni. De la harta următoare.",
     "startOverClearsEveryPlayers": "Ia-o de la zero<span>Șterge statisticile și rankul fiecărui jucător, aici și în /rank și /top15 din joc.</span>",
     "resetting": "Se resetează…",
-    "botsLeftOut_one": ", {{count}} intrare de bot lăsată afară",
-    "botsLeftOut_few": ", {{count}} intrări de boți lăsate afară",
-    "botsLeftOut_other": ", {{count}} de intrări de boți lăsate afară",
+    "botsLeftOut_one": ", {{count}} intrare de bot exclusă",
+    "botsLeftOut_few": ", {{count}} intrări de boți excluse",
+    "botsLeftOut_other": ", {{count}} de intrări de boți excluse",
     "players_one": "{{count}} jucător",
     "players_few": "{{count}} jucători",
     "players_other": "{{count}} de jucători",
@@ -153,8 +153,8 @@
     "saving": "Se salvează…",
     "undoChanges": "Anulează schimbările",
     "removeAll": "Elimină tot",
-    "clickAWordToRemove": "Dă click pe un cuvânt ca să-l scoți de pe listă. Schimbările contează de cum salvezi, fără schimbare de hartă.",
-    "tapAWordToRemove": "Atinge un cuvânt ca să-l scoți de pe listă. Schimbările contează de cum salvezi, fără schimbare de hartă.",
+    "clickAWordToRemove": "Dă click pe un cuvânt ca să-l scoți de pe listă. Schimbările se aplică de cum salvezi, fără schimbare de hartă.",
+    "tapAWordToRemove": "Atinge un cuvânt ca să-l scoți de pe listă. Schimbările se aplică de cum salvezi, fără schimbare de hartă.",
     "onList_one": "{{count}} cuvânt pe listă.",
     "onList_few": "{{count}} cuvinte pe listă.",
     "onList_other": "{{count}} de cuvinte pe listă.",
@@ -162,11 +162,11 @@
     "unmutingBusy": "Se scoate mute-ul…"
   },
   "describeRoles": {
-    "madeAModeratorInviteFor": "A făcut o invitație de Moderator pentru {{who}}",
+    "madeAModeratorInviteFor": "A creat o invitație de Moderator pentru {{who}}",
     "changedTheLonerStrikeRoles": "A schimbat setările de roluri Loner-Strike",
     "claimedTheServerForLoner": "A revendicat serverul pentru rolurile Loner-Strike",
     "unclaimedTheServer": "A renunțat la revendicarea serverului",
-    "madeANewDiscordOwner": "A făcut un cod nou de proprietar pe Discord",
+    "madeANewDiscordOwner": "A generat un cod nou de proprietar pe Discord",
     "anApplicant": "un candidat",
     "aModerator": "un Moderator",
     "removedApplication": "A eliminat {{who}} (candidatură)"
@@ -178,13 +178,13 @@
     "linkYourSteamAccountTo": "Leagă-ți contul Steam de Discord",
     "onAnyLonerStrikeServer": "Pe orice server Loner-Strike, scrie <b>/link</b> în chatul jocului. Primești un cod ca <code>ABCD-EFGH</code>, valabil 10 minute.",
     "inTheDiscord": "Pe serverul de <link>Discord Loner-Strike</link>, scrie <code>/link code:ABCD-EFGH</code> în orice canal (nu în DM la bot). Doar tu vezi răspunsul.",
-    "thatTiesYourDiscordAccount": "Asta îți leagă contul de Discord de SteamID, unul la unul. VIP-ul de susținător și candidatura de moderator au nevoie de asta. <code>/link</code> singur pe Discord îți spune de ce ești legat; <code2>/unlink</code2> anulează legătura. Un server nerevendicat sau al cărui proprietar are Loner-Strike închis nu poate face coduri: folosește atunci un server oficial. Ca să moderezi un server oficial, leagă contul pe un server oficial."
+    "thatTiesYourDiscordAccount": "Asta îți leagă contul de Discord de SteamID, unul la unul. VIP-ul de susținător și candidatura de moderator au nevoie de asta. <code>/link</code> singur pe Discord îți spune cu ce cont ești legat; <code2>/unlink</code2> anulează legătura. Un server nerevendicat sau al cărui proprietar are Loner-Strike închis nu poate genera coduri: folosește atunci un server oficial. Ca să moderezi un server oficial, leagă contul pe un server oficial."
   },
   "rolesCard": {
     "claimedFinishItInThe": "Revendicat. Termină pe Discordul Loner-Strike cu codul de mai jos.",
     "claimingTheServer": "Se revendică serverul…",
-    "makingACode": "Se face un cod…",
-    "unclaimOpenApplicationsCloseAnd": "Renunți la revendicarea {{name}}? Candidaturile deschise se închid și jucătorii nu mai pot face coduri de legătură aici. Moderatorii adăugați de tine își păstrează accesul până îi elimini din „Cine îl poate administra”.",
+    "makingACode": "Se generează un cod…",
+    "unclaimOpenApplicationsCloseAnd": "Renunți la revendicarea serverului {{name}}? Candidaturile deschise se închid și jucătorii nu mai pot genera coduri de legătură aici. Moderatorii adăugați de tine își păstrează accesul până îi elimini din „Cine îl poate administra”.",
     "unclaim": "Renunță la revendicare",
     "isUnclaimed": "{{name}} nu mai e revendicat.",
     "unclaiming": "Se renunță la revendicare…",
@@ -203,7 +203,7 @@
     "worksOnceEnds": "Merge o dată, expiră {{when}}.",
     "worksOnceFor10Minutes": "Merge o dată, timp de 10 minute.",
     "newCode": "Cod nou",
-    "making": "Se face…",
+    "making": "Se generează…",
     "getACode": "Ia un cod",
     "yourDiscordAccountIsLinked": "Contul tău de Discord e legat ca proprietar: candidaturile îți vin pe DM.",
     "takeModeratorApplications": "Primește candidaturi de moderator",
@@ -229,7 +229,7 @@
     "checkAgain": "Verifică din nou",
     "checking": "Se verifică…",
     "checkingApplications": "Se verifică candidaturile…",
-    "peopleWhoAppliedInThe": "Oameni care au candidat pe Discordul Loner-Strike ca să modereze acest server. După ce unul e aprobat, <b>Creează invitație de moderator</b> face o invitație de Moderator pentru SteamID-ul lui (o folosire, 24 de ore), iar botul de Discord i-o trimite.",
+    "peopleWhoAppliedInThe": "Oameni care au candidat pe Discordul Loner-Strike ca să modereze acest server. După ce unul e aprobat, <b>Creează invitație de moderator</b> creează o invitație de Moderator pentru SteamID-ul lui (o folosire, 24 de ore), iar botul de Discord i-o trimite.",
     "createModeratorInvite": "Creează invitație de moderator",
     "readingApplications": "Se citesc candidaturile…",
     "noApplicationsYet": "Încă nicio candidatură.",
@@ -241,11 +241,11 @@
     "cancelInvite": "Anulează invitația",
     "waitingForThemToAccept": "Se așteaptă să accepte; invitația expiră {{when}}.",
     "waitingForThemToAccept2": "Se așteaptă să accepte.",
-    "theirLastInviteRanOut": "Ultima invitație a expirat nefolosită. Poți face alta.",
+    "theirLastInviteRanOut": "Ultima invitație a expirat nefolosită. Poți crea alta.",
     "decidedBy": "Decis de {{decided_by}}.",
     "theirDiscordDmsAreClosed": "Are DM-urile de Discord închise: trimite-o altfel. Merge o dată, pentru SteamID-ul lui, timp de 24 de ore.",
     "theirApplication": "Candidatura lui",
-    "whenTheyreAround": "Când e prin preajmă"
+    "whenTheyreAround": "Când e online"
   },
   "supporterVip": {
     "savingSupporterVip": "Se salvează VIP-ul de susținător…",
@@ -261,7 +261,7 @@
     "scoreboardMark": "Marcaj în tabela de scor",
     "theScoreboardsVipColumn": "Coloana VIP din tabela de scor.",
     "joinMessage": "Mesaj la intrare",
-    "reservedSlotsKeptFreeFor": "Sloturi rezervate <span>Păstrate libere pentru susținători și VIP-urile tale. Altcineva care ocupă unul e mutat sau pleacă un bot ca să facă loc.</span>",
+    "reservedSlotsKeptFreeFor": "Sloturi rezervate <span>Păstrate libere pentru susținători și VIP-urile tale. Dacă altcineva ocupă unul, e scos de pe server sau pleacă un bot ca să facă loc.</span>",
     "reservedSlots": "Sloturi rezervate",
     "none": "Niciunul",
     "joinMessageExample": "„<nume>, susținător Loner-Strike, a intrat.”",
@@ -338,5 +338,5 @@
     "removeWord": "Elimină {{word}}"
   },
   "savedUntilThen": "Până atunci setările tale sunt salvate aici, dar jocul nu le folosește.",
-  "sectionsOf": "Secțiunile {{area}}"
+  "sectionsOf": "Secțiuni: {{area}}"
 }

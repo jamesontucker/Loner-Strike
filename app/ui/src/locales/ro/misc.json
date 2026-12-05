@@ -114,7 +114,7 @@
     "note": "Merge orice formulare apropiată de astea, pe chatul echipei, cu „Boții îți răspund” activat. Începe cu numele unui bot ca să-l întrebi doar pe el. Fiecare bot decide după personalitate: un lurker poate ignora un call, unul cu bani îți poate lua AWP-ul ăla și de cele mai multe ori cineva răspunde.",
     "group": {
       "moving": "Mișcare",
-      "buying": "Cumpărat",
+      "buying": "Cumpărare",
       "grenades": "Grenade",
       "callouts": "Callout-uri",
       "bomb": "Bomba",
@@ -126,7 +126,7 @@
       "buying": "eco, force, full buy, ia-mi cineva un awp, da-mi un ak, da-mi bomba",
       "grenades": "da-mi un flash, flash long, smoke mid, baga o grenada",
       "callouts": "doi long, awp mid, sunt toti pe b, bomba pe b, unu short e low",
-      "bomb": "planteaza pe b, planteaza aici, du-te defuse, unde e bomba",
+      "bomb": "planteaza pe b, planteaza aici, da defuse, unde e bomba",
       "questions": "bani?, ce arma?, hp?, cate kill-uri?, ai vesta?, cati au ramas?, unde sunt?, unde esti?, cine are awp?, sunt eco?",
       "fun": "sari, spam crouch, sprayaza peretele ala"
     }
@@ -183,7 +183,7 @@
     "note": "Ce văd jucătorii când intră. Ca s-o oprești sau s-o arăți la fiecare hartă, folosește setarea „Ecran de bun venit” de pe pagina Reguli, la setările de rundă. Jucătorii pot scrie /welcome ca s-o vadă din nou.",
     "noteServer": "Ce văd jucătorii când intră. Ca s-o oprești sau s-o arăți la fiecare hartă, folosește setarea „Ecran de bun venit” din fila Reguli a serverului, la setările de rundă. Jucătorii pot scrie /welcome ca s-o vadă din nou.",
     "message": "Mesajul tău",
-    "messagePlaceholder": "Joc corect, distracție plăcută. gl hf",
+    "messagePlaceholder": "Joacă fair și distrează-te. gl hf",
     "page": "Pagină",
     "pageInfo": "HTML-ul afișat în fereastra de bun venit a jocului. Etichetele de mai jos adaugă detalii live ca {map}, pe care jocul le completează pentru fiecare jucător.",
     "example": "Pornește de la un exemplu",
@@ -220,7 +220,7 @@
     "turningOn": "Se pornește vocea…",
     "turningOff": "Se oprește vocea…",
     "title": "Comenzi vocale pentru boți",
-    "note": "Boții aud ce spun oamenii pe voice și răspund, la fel ca la chatul scris al echipei: „rush b”, „doi long”, „da-mi un flash”, „ia-mi cineva un AWP”.",
+    "note": "Boții aud ce spun oamenii pe voice și răspund, la fel ca la chatul scris al echipei: „rush b”, „two long”, „flash for me”, „someone buy me an AWP”.",
     "privacy": "Vorbirea e transformată în text pe calculatorul ăsta și dată boților. Nu se păstrează și nu se trimite niciun audio nicăieri; liniile auzite ajung în logul serverului. Doar vocea coechipierilor ajunge la boți, ca în joc.",
     "privacyRemote": "Vorbirea e transformată în text pe mașina serverului și dată boților. Nu se păstrează și nu se trimite niciun audio nicăieri; liniile auzite ajung în logul serverului. Doar vocea coechipierilor ajunge la boți, ca în joc.",
     "downloading": "Se descarcă…",
@@ -252,7 +252,7 @@
   },
   "playVoice": {
     "use": "Vorbește cu boții",
-    "note": "Vorbește cu boții tăi la microfon, ca pe voice-ul echipei: „rush b”, „da-mi un flash”, „aruncă-mi un AWP”. Cu Conversația AI activată, îți răspund.",
+    "note": "Vorbește cu boții tăi la microfon, ca pe voice-ul echipei: „rush b”, „flash for me”, „drop me an AWP”. Cu Conversația AI activată, îți răspund.",
     "privacy": "Cât hostezi un joc de pe pagina Joacă, Loner-Strike ascultă microfonul și transformă ce spui în text pe calculatorul ăsta, apoi îl dă boților din echipa ta ca pe chatul scris al echipei. „Mereu pornit” trimite modelului de vorbire doar momentele în care vorbești; push-to-talk doar ce spui cât ții tasta apăsată. Nu se păstrează și nu se trimite niciun sunet nicăieri.",
     "off": "Oprit",
     "always": "Mereu pornit",
@@ -352,7 +352,7 @@
       "3": "Expert"
     },
     "theDifficulty": "dificultatea boților",
-    "readds": "Schimbarea readaugă boții",
+    "readds": "Dacă o schimbi, boții sunt adăugați din nou",
     "theStyle": "stilul boților",
     "restartMap": "Restart la hartă",
     "restartingMap": "Se repornește harta…",

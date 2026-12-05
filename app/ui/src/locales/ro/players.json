@@ -150,7 +150,7 @@
   "show": "Arată",
   "slapping": "Se dă slap…",
   "slaying": "Se dă slay…",
-  "spectate": "Spectator",
+  "spectate": "Treci spectator",
   "steamidCopied": "SteamID copiat",
   "teamName": {
     "t": "Teroriști",
@@ -202,7 +202,7 @@
     "god": "god",
     "noclip": "noclip",
     "frozen": "înghețat",
-    "warden": "simon"
+    "warden": "Simon"
   },
   "killFeed": {
     "died": "a murit",
