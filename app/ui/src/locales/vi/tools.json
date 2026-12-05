@@ -1,0 +1,166 @@
+{
+  "mapGameDoesnt": "một map game của bạn chưa có",
+  "recordingCsvFilePer": "Mỗi bản ghi là một file .csv cho mỗi trận, do plugin gm_simrec ghi khi trình mô phỏng chạy. Mở bằng nút “Mở bản ghi…”.",
+  "recordingCsvFilePerFolder": "Mỗi bản ghi là một file .csv cho mỗi trận, do plugin gm_simrec ghi khi trình mô phỏng chạy. Mở bằng nút “Mở bản ghi…”, hoặc đặt chúng vào <folder>{{folder}}</folder> để chúng hiện ở đây.",
+  "backRecordings": "Quay lại danh sách bản ghi",
+  "beta": "Beta",
+  "camera": "Camera",
+  "clickWatch": "{{file}}: nhấp để xem",
+  "couldntListRecordings": "Không liệt kê được bản ghi.",
+  "couldntOpen": "Không mở được map {{map}}",
+  "couldntOpenFile": "Không mở được file đó.",
+  "couldntOpenRecording": "Không mở được bản ghi này",
+  "facing": "{{xyz}} · hướng {{degrees}}°",
+  "getMap": "Tải map",
+  "groups": {
+    "create": {
+      "label": "Sáng tạo",
+      "blurb": "Tự làm map, chế độ chơi, sinh vật và plugin."
+    },
+    "mapTools": {
+      "label": "Công cụ map",
+      "blurb": "Chuẩn bị map bất kỳ cho bot và người chơi: sửa phần thiếu, dạy bot, đặt tên các khu vực, làm radar."
+    },
+    "personalize": {
+      "label": "Cá nhân hóa",
+      "blurb": "Biến game thành của bạn: tâm ngắm và phím, bot là ai, spray của bạn."
+    },
+    "watch": {
+      "label": "Xem & kiểm tra",
+      "blurb": "Xem quanh map, xem trận đấu của bot và demo, duyệt texture và model."
+    },
+    "share": {
+      "label": "Chia sẻ",
+      "blurb": "Tìm những gì người khác làm bằng Loner-Strike và chia sẻ tác phẩm của bạn."
+    }
+  },
+  "lonerStrikeCantFind": "Loner-Strike chưa tìm thấy map nào trong game của bạn. Thêm vài map từ “Tải thêm” hoặc trang Map, rồi quay lại để xem bên trong.",
+  "makeOwnMapsModes": "Tự làm map và chế độ, chuẩn bị map bất kỳ cho bot, và biến game thành của bạn. Trình sửa map và các studio đang ở bản beta.",
+  "min": "{{round}} phút",
+  "minS": "{{floor}} phút {{sec}} giây",
+  "sec": "{{sec}} giây",
+  "botsCount_other": "{{n}} bot",
+  "playersCount_other": "{{n}} người chơi",
+  "killsPart_other": " · {{n}} kill",
+  "noMapsMatch": "Không có map nào khớp “{{query}}”.",
+  "noMapsYet": "Chưa có map",
+  "noRecordingsYet": "Chưa có bản ghi",
+  "notAvailable": "Không khả dụng.",
+  "nothingShow": "Không có gì để hiện",
+  "computer": "Chỉ trên máy tính",
+  "openRecording": "Mở bản ghi…",
+  "openMapSimulator": "Mở Mô phỏng map",
+  "opening": "Đang mở…",
+  "openingRecording": "Đang mở bản ghi…",
+  "otherMap": "Map khác",
+  "otherRecording": "Bản ghi khác",
+  "pickMapLookInside": "Chọn một map để xem bên trong",
+  "readingMap": "Đang đọc map…",
+  "readingRecording": "Đang đọc bản ghi…",
+  "recordingNewestFirstClickOne_other": "{{count}} bản ghi, mới nhất trước. Nhấp vào một bản để xem.",
+  "registry": {
+    "editor": {
+      "label": "Trình sửa map",
+      "blurb": "Tự dựng map bằng brush, giống Hammer, trong một khung nhìn 3D."
+    },
+    "studio": {
+      "label": "Studio chế độ chơi",
+      "blurb": "Làm chế độ chơi từ node và dây nối, rồi chơi thử cùng bot và xem nó chạy."
+    },
+    "creatures": {
+      "label": "Studio sinh vật",
+      "blurb": "Tạo sinh vật mà các chế độ tung ra: zombie, alien, súng máy và boss, cùng các đợt tấn công."
+    },
+    "plugins": {
+      "label": "Studio plugin",
+      "blurb": "Viết plugin AMX Mod X có gợi ý và tài liệu, rồi thử trong game chỉ bằng một cú nhấp."
+    },
+    "doctor": {
+      "label": "Bác sĩ map",
+      "blurb": "Tìm texture, model, âm thanh, danh sách tải về hoặc nav bị thiếu của map mà không cần chơi, rồi sửa."
+    },
+    "health": {
+      "label": "Mô phỏng map",
+      "blurb": "Bot chơi một trận trên map trong vài phút; báo cáo cho thấy chúng đánh nhau, rơi, kẹt ở đâu hay không bao giờ tới đâu."
+    },
+    "navfix": {
+      "label": "Sửa nav",
+      "blurb": "Sửa chỗ bot đi được: thêm xà và gờ chúng bỏ sót, nối các vùng, đánh dấu chỗ rơi."
+    },
+    "callouts": {
+      "label": "Callout",
+      "blurb": "Đặt tên các khu vực trên map, để bot báo được mình ở đâu và hiểu bạn nói chỗ nào."
+    },
+    "radar": {
+      "label": "Tạo radar",
+      "blurb": "Làm overview của map: hình nhìn từ trên mà người xem và người xem HLTV thấy, vẽ từ chính map."
+    },
+    "playercfg": {
+      "label": "Tâm ngắm & config",
+      "blurb": "Chỉnh tâm ngắm, phím, chuột và kết nối, có tâm ngắm vẽ trực tiếp."
+    },
+    "people": {
+      "label": "Nhân vật bot",
+      "blurb": "Quyết định bot là ai: kiểu người, cách chơi và nói chuyện, và tên của những người quen mặt."
+    },
+    "spray": {
+      "label": "Tạo spray",
+      "blurb": "Làm spray trong game từ hình, chữ và sticker, và xem nó như game vẽ."
+    },
+    "map": {
+      "label": "Trình xem map",
+      "blurb": "Đi quanh một map: spawn, cửa, trigger, nav của bot và những gì chúng đã học."
+    },
+    "replay": {
+      "label": "Replay",
+      "blurb": "Xem lại một trận bot đã ghi: mỗi bot đi đâu, vì sao, và rơi ở đâu."
+    },
+    "demos": {
+      "label": "Demo",
+      "blurb": "Demo bạn ghi và demo HLTV của server bạn: bên trong có gì, đổi tên, xóa, xem."
+    },
+    "assets": {
+      "label": "Texture & model",
+      "blurb": "Duyệt mọi texture và model trong game, thêm của bạn hoặc tải thêm."
+    },
+    "community": {
+      "label": "Cộng đồng",
+      "blurb": "Tìm map, chế độ và nhiều thứ khác làm bằng Loner-Strike và thử chỉ bằng một cú nhấp; đăng tác phẩm của bạn."
+    }
+  },
+  "replaysComeMapSimulator": "Replay đến từ Mô phỏng map: bot chơi một map và bạn xem chúng đã đi đâu.",
+  "searchMaps": "Tìm map",
+  "showMoreLeft": "Hiện thêm (còn {{left}})",
+  "somethingWentWrong": "Có lỗi rồi.",
+  "somethingWentWrongReading": "Có lỗi khi đọc map này.",
+  "text": "{{players}} · {{mins}}{{thoughts}}",
+  "mapIsntGameMore": "Map đó không còn trong game của bạn.",
+  "mapIsntComputer": "Map đó không có trên máy tính này",
+  "n3dViewStopped": "Khung 3D đã dừng",
+  "fileIsntGame": "File {{wads}} không có trong game của bạn.",
+  "texturesMissingList_other": "Thiếu {{count}} texture: {{list}}{{more}}. Chúng hiện thành ô caro hồng tím.",
+  "testRoomNoNav": "Phòng thử không có nav.",
+  "testRoomNoKnowledge": "Phòng thử không có kiến thức map.",
+  "filesArentGame": "Các file này không có trong game của bạn: {{list}}.",
+  "mapFileNoSurfaces": "File map này không có bề mặt nào để vẽ. Có thể nó chưa xong hoặc bị hỏng.",
+  "mapsEntitiesCouldntRead": "Không đọc được entity của map này, nên spawn và cửa không được hiện.",
+  "recordingGetMapOpen": "Bản ghi này là của {{map}}. Tải map đó, rồi mở lại bản ghi.",
+  "tools": "Công cụ",
+  "toolsWorkComputerRunning": "Công cụ chạy trên máy tính đang chạy Loner-Strike.",
+  "wasdMoveShiftFaster": "WASD để di chuyển · Shift nhanh hơn · Nhấp để chọn · Esc để thả",
+  "cameraGameUnitsX": "Vị trí camera theo đơn vị game (x y z), và hướng nó nhìn",
+  "botThoughts": " · kèm suy nghĩ của bot",
+  "computersGraphicsStoppedDrawing": "Đồ họa của máy tính đã ngừng vẽ map. Chuyện này có thể xảy ra sau khi máy ngủ hoặc cập nhật driver.",
+  "systemCantShow3d": "Hệ thống của bạn không hiển thị được 3D",
+  "lonerStrikeCouldntStart": "Loner-Strike không khởi động được phần vẽ 3D trên máy tính này. Cập nhật hệ thống hoặc driver đồ họa thường sẽ khắc phục được.",
+  "dragTurnRightDrag": "Kéo để xoay · Kéo chuột phải để di chuyển · Lăn chuột để phóng to · Nhấp để chọn",
+  "clickViewLookAround": "Nhấp vào khung nhìn để nhìn quanh",
+  "dragMoveScrollZoom": "Kéo để di chuyển · Lăn chuột để phóng to · Nhấp để chọn",
+  "unknownMap": "map không rõ",
+  "cameraOrbit": "Xoay quanh",
+  "cameraFly": "Bay",
+  "cameraTop": "Nhìn từ trên",
+  "atPoint": "tại {{point}}",
+  "damagedKnowledge": "Không đọc được file kiến thức map của map này. Có thể nó bị hỏng; chơi map cùng bot sẽ dựng lại nó.",
+  "damagedRecording": "Không đọc được bản ghi này. Có thể nó bị cắt cụt hoặc hỏng."
+}
