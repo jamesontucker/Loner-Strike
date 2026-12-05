@@ -475,7 +475,7 @@ adjectives agreeing with "το bot" (Χαλαρό, Φλύαρο, Ψυχρό, Ζ�
 - point (capture) = σημείο; contested = υπό αμφισβήτηση
 - dead tag in player list = ", εκτός"
 - RC_PLACE = %dη (θέση); race standings "%s: τερματισμός, 1η θέση"
-- bot styles: Αρχικό|Lobby αρχαρίων|Pub server|Μικτό lobby|LAN party|Matchmaking|Βετεράνοι|Παλιοσειρές|Locked In|Θεοί|Hackers
+- bot styles: see "Bot styles" above (Αυθεντικό … Συγκεντρωμένοι, Θεοί, Hackers)
 - Couldn't X = Δεν ήταν δυνατή η/το <noun> (...); didn't compile = Απέτυχε η μεταγλώττιση
 - hidden server = κρυφός server; bot brain = εγκέφαλος των bots; knowledge (map) = γνώση map
 - face = έδρα; corner (vertex) = κορυφή; texture = υφή; shear = shear; cordon box kept
