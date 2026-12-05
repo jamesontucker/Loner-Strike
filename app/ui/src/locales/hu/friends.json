@@ -96,7 +96,7 @@
   },
   "direct": {
     "open": "Nyisd meg a portot a routereden",
-    "openInfo": "A haverok közvetlenül a gépedhez csatlakoznak, így a ping a lehető legalacsonyabb. Ehhez be kell kapcsolni a UPnP-t a routereden, és nem működik, ha az internetszolgáltatód egy címen osztoztat több ügyfelet.",
+    "openInfo": "A haverok közvetlenül a gépedhez csatlakoznak, így a ping a lehető legalacsonyabb. Ehhez be kell kapcsolni a UPnP-t a routereden, és nem működik, ha az internetszolgáltatód egy címet oszt meg több ügyfél között.",
     "note": "A Loner-Strike megkéri a routeredet, hogy a játékforgalmat erre a gépre küldje (UPnP), és újra lezárja, amikor leállítod vagy kilépsz.",
     "elsewhereServer": "A „Közvetlen” most a(z) {{port}} portra van nyitva. Ha itt indítod, erre a szerverre kerül át.",
     "elsewhereGame": "A „Közvetlen” most a(z) {{port}} portra van nyitva. Ha itt indítod, erre a játékra kerül át.",
@@ -188,8 +188,8 @@
   "fullServer": "A szerver tele van, így nincs hely a haveroknak. Adj hozzá játékoshelyeket az <tab>Áttekintés</tab> fülön.",
   "fullGame": "A játékod tele van, így nincs hely a haveroknak.",
   "fullBots": "A szerver tele van botokkal, így nincs hely a haveroknak.",
-  "makeRoom": "Hely csinálása",
-  "makingRoom": "Hely csinálása…",
+  "makeRoom": "Hely felszabadítása",
+  "makingRoom": "Hely felszabadítása…",
   "kicking": "Botok kirúgása, hogy legyen hely…",
   "inGame": "A játékodban: {{names}}",
   "inviteHere": "A meghívód itt jelenik meg, amint a haverok csatlakozhatnak."

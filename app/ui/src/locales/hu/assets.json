@@ -1,6 +1,6 @@
 {
   "decal": "· decal",
-  "pictureBecomesTextureWad": "Egy képből textúra lesz egy saját WAD-odban a cstrike mappában, az általad készített pályákhoz. Kezdd a nevét { jellel, hogy az átlátszó részei átlátszók legyenek.",
+  "pictureBecomesTextureWad": "Egy képből textúra lesz egy saját WAD-odban a cstrike mappában, az általad készített pályákhoz. Kezdd a nevét { jellel, hogy a kép átlátszó részei a játékban is átlátszók legyenek.",
   "wadMadeNewOne": "Egy itt készített WAD, vagy egy új",
   "addModel": "Modell hozzáadása…",
   "addWad": "WAD hozzáadása…",

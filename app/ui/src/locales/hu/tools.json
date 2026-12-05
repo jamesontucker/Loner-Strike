@@ -45,7 +45,7 @@
   "playersCount_other": "{{n}} játékos",
   "killsPart_one": " · {{n}} kill",
   "killsPart_other": " · {{n}} kill",
-  "noMapsMatch": "Nincs a keresésnek („{{query}}”) megfelelő pálya.",
+  "noMapsMatch": "Egy pálya sem felel meg ennek: „{{query}}”.",
   "noMapsYet": "Még nincs pálya",
   "noRecordingsYet": "Még nincs felvétel",
   "notAvailable": "Nem érhető el.",
@@ -97,7 +97,7 @@
     },
     "radar": {
       "label": "Radarkészítő",
-      "blurb": "Készítsd el a pálya overview-ját: a felülnézeti képet, amit a nézők és a HLTV-nézők látnak, a pályából rajzolva."
+      "blurb": "Készítsd el a pálya áttekintőjét: a felülnézeti képet, amit a nézők és a HLTV-nézők látnak, a pályából rajzolva."
     },
     "playercfg": {
       "label": "Célkereszt és config",
@@ -109,7 +109,7 @@
     },
     "spray": {
       "label": "Spraykészítő",
-      "blurb": "Készítsd el a játékbeli sprayed képekből, szövegekből és matricákból, és lásd úgy, ahogy a játék rajzolja."
+      "blurb": "Készítsd el a játékbeli sprayedet képekből, szövegekből és matricákból, és lásd úgy, ahogy a játék rajzolja."
     },
     "map": {
       "label": "Pályanéző",
@@ -134,7 +134,7 @@
   },
   "replaysComeMapSimulator": "A visszajátszások a Pályaszimulátorból jönnek: a botok játszanak egy pályán, te pedig megnézed, merre mentek.",
   "searchMaps": "Pályák keresése",
-  "showMoreLeft": "Több mutatása (még {{left}})",
+  "showMoreLeft": "Továbbiak ({{left}} maradt)",
   "somethingWentWrong": "Hiba történt.",
   "somethingWentWrongReading": "Hiba történt a pálya beolvasásakor.",
   "text": "{{players}} · {{mins}}{{thoughts}}",

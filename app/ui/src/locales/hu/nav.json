@@ -88,7 +88,7 @@
   },
   "phoneSetup": {
     "title": "Fejezd be a beállítást a gépeden",
-    "text": "A Loner-Strike még nincs beállítva. Nyisd meg azon a gépen, amelyiken a játék van, állítsd be ott, és ez az oldal megtelik.",
+    "text": "A Loner-Strike még nincs beállítva. Nyisd meg azon a gépen, amelyiken a játék van, állítsd be ott, és itt is megjelenik minden.",
     "checkAgain": "Ellenőrzés újra",
     "useAnyway": "Használat így is"
   },
@@ -169,7 +169,7 @@
   "waiting": {
     "gameOpenComputer": "Ez egy általad hostolt játékban működik. A(z) {{game}} nyitva van, de nem hostol játékot: indíts egyet a „New Game” menüjéből, vagy válassz egyet a „Játék” oldalon, és a Loner-Strike újraindítja.",
     "gameOpenPhone": "Ez egy általad hostolt játékban működik. A(z) {{game}} nyitva van, de nem hostol játékot: indíts egyet a „New Game” menüjéből, vagy zárd be a gépen, és indíts egyet a „Játék” oldalon.",
-    "start": "Ez egy általad hostolt játékban működik. Indíts egyet a „Játék” oldalon, és ez az oldal megtelik.",
+    "start": "Ez egy általad hostolt játékban működik. Indíts egyet a „Játék” oldalon, és itt megjelenik minden.",
     "goToPlay": "Irány a Játék",
     "startGame": "Játék indítása",
     "notSetUp": "A Loner-Strike még nincs beállítva ehhez a játékhoz, így nincs mit irányítani.",

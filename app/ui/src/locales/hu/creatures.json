@@ -322,7 +322,7 @@
   "theresAlreadyTypeCalled": "Már van {{cleanName}} nevű típus.",
   "theresNoTypeCalled": "{{rowLabel}}: nincs {{t}} nevű típus.",
   "theresNoTypeCalledAlt": "Nincs {{boss}} nevű típus a bosshoz.",
-  "theseModesOnOnlyLoad_one": "Ez a mód a(z) {{name}} szerveren csak a listájában szereplő lénytípusokat tölti be: {{join}}. Add hozzá a listájához: {{join2}}, hogy ott is használhasd.",
+  "theseModesOnOnlyLoad_one": "Ezek a módok a(z) {{name}} szerveren csak a listájukban szereplő lénytípusokat töltik be: {{join}}. Add hozzá a listájukhoz: {{join2}}, hogy ott is használhasd.",
   "theseModesOnOnlyLoad_other": "Ezek a módok a(z) {{name}} szerveren csak a listájukban szereplő lénytípusokat töltik be: {{join}}. Add hozzá a listájukhoz: {{join2}}, hogy ott is használhasd.",
   "theseWaves": "Ezek a hullámok",
   "goDefendersAnywhere": "Bárhonnan a védőkre mennek",

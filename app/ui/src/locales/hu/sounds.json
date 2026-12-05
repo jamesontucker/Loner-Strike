@@ -62,7 +62,7 @@
       "57946": "Öt dal, ami nincs csapathoz kötve, így bármelyik oldalnak szól. Darabonként kb. 0,5 MB.",
       "90672": "Unreal Tournament stílusú bemondó. Lecseréli a játékban már meglévő, azonos nevű Quake hangokat: first blood, double kill, killing spree, rampage, monster kill, godlike és headshot.",
       "36543": "A rádió „Counter-Terrorists win” és „Terrorists win” sorait a CS:GO kör végi zenéjére cseréli.",
-      "21823": "A rádió „Counter-Terrorists win” sorát „SWAT team wins”-re cseréli.",
+      "21823": "A rádió „Counter-Terrorists win” sorát erre cseréli: „SWAT team wins”.",
       "25095": "Új hang a rádióparancsokhoz (pl. Go go go, Enemy spotted és Fire in the hole).",
       "31143": "A CS:GO rádióparancsai és botbeszéde. Nagy letöltés (kb. 18 MB)."
     },
@@ -78,7 +78,7 @@
     "announcerNote": "A klasszikus felvételek, vagy minden sor egy másik felvétele (mindkettő az Advanced Quake Soundsból)",
     "changingAnnouncer": "A bemondó módosítása…",
     "takesClassic": "Klasszikus",
-    "takesAlt": "Másik felvételek"
+    "takesAlt": "Alternatív felvételek"
   },
   "quakeIntro": "A bemondó a régi pub szerverekről: First blood, Headshot, Double kill, Killing spree, Monster kill, Godlike és még több.",
   "quakeNextMap": "A módosítás a következő pályától érvényes.",

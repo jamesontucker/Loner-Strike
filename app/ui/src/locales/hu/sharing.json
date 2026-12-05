@@ -79,7 +79,7 @@
     "makeAnAdminTheyCan": "Adminná teszed: {{name}}? Módosíthatja a beállításokat, módokat, pályákat, és újraindíthatja a szervert.",
     "makeThemAnAdmin": "Adminná tétel",
     "changingSRole": "Szerepváltás: {{name}}…",
-    "takeAwaySAccessTo": "Elveszed a hozzáférését ({{helper}}) ehhez: {{server}}? Az appja azonnal nem működik rajta.",
+    "takeAwaySAccessTo": "Elveszed {{helper}} hozzáférését ehhez: {{server}}? Az appja azonnal leáll rajta.",
     "takeAwayAccess": "Hozzáférés elvétele",
     "noLongerHasAccessStopped": "{{helper}}: már nincs hozzáférése. A(z) {{server}} leállította a banok megosztását a többi szervereddel, így a segítők által végzett módosítások ott maradnak; a megosztást a „Moderálás”, „Banok” részben kapcsolhatod vissza.",
     "noLongerHasAccess": "{{name}}: már nincs hozzáférése",

@@ -110,12 +110,12 @@
   },
   "botCommands": {
     "title": "Mit mondhatsz a botoknak",
-    "note": "Bármilyen ehhez hasonló megfogalmazás működik a csapatchatben, ha a „A botok válaszolnak neked” be van kapcsolva. Kezdd egy bot nevével, hogy csak őt kérd. Minden bot a személyisége szerint dönt: egy lurker figyelmen kívül hagyhat egy hívást, egy gazdag megveheti neked azt az AWP-t, és legtöbbször valaki válaszol. A botok angolul értenek, úgy írd, ahogy chatben szokás.",
+    "note": "Bármilyen ehhez hasonló megfogalmazás működik a csapatchatben, ha be van kapcsolva „A botok válaszolnak neked” beállítás. Kezdd egy bot nevével, hogy csak őt kérd. Minden bot a személyisége szerint dönt: egy lurker figyelmen kívül hagyhat egy hívást, egy gazdag megveheti neked azt az AWP-t, és legtöbbször valaki válaszol. A botok angolul értenek, úgy írd, ahogy chatben szokás.",
     "group": {
       "moving": "Mozgás",
       "buying": "Vásárlás",
       "grenades": "Gránátok",
-      "callouts": "Callok",
+      "callouts": "Callout-ok",
       "bomb": "A bomba",
       "questions": "Kérdések",
       "fun": "Csak poénból"

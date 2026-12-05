@@ -65,8 +65,8 @@
     "latency": "Ping",
     "ms": "{{ping}} ms",
     "valveAntiCheat": "Valve Anti-Cheat",
-    "secure": "Védett",
-    "notSecure": "Nem védett",
+    "secure": "Biztonságos",
+    "notSecure": "Nem biztonságos",
     "playerName": "Játékosnév",
     "score": "Pontszám",
     "time": "Idő",
@@ -96,7 +96,7 @@
   "empty": {
     "noServersAreOnThe": "Most egy szerver sincs a listán. Hostolj egyet a „Szerverek” oldalon, és kapcsold be „A Loner-Strike szerverlistáján” beállítást a „Ki csatlakozhat” fülén.",
     "noFavoritesYetAddA": "Még nincsenek kedvencek. Adj hozzá egy szervert a címével, vagy válassz egyet egy másik fülön, és nyomd meg a „Hozzáadás a kedvencekhez” gombot.",
-    "serversYouJoinFromHere": "Az innen csatlakozott szerverek itt jelennek meg.",
+    "serversYouJoinFromHere": "Azok a szerverek, amelyekhez innen csatlakozol, itt jelennek meg.",
     "noGamesFoundOnYour": "Nem található játék a hálózatodon. Ellenőrizd, hogy fut-e a játék a másik gépen, és hogy ugyanazon a wifin vagytok-e, aztán kattints a „Mind frissítése” gombra."
   },
   "tabs": {

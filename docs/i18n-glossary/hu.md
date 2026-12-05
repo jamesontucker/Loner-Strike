@@ -138,7 +138,7 @@ SteamID, Quake announcer lines (First blood, Headshot, Godlike), mode names play
 | callouts | callout-ok (helynevek) | |
 | demo | demó (demót, demók) | |
 | God mode / noclip | God mode / noclip | |
-| kick / ban | kirúg (kick), kitilt (ban); kickel / bannol in chat-like lines | menu items: „Kirúgás”, „Kitiltás 1 órára” |
+| kick / ban / unban | kirúg (kick; kickel in chat-like lines) / ban, bannol, bannolás / ban feloldása | Hungarian players say ban/bannol, never „kitilt”: „Ban 1 órára”, „Végleg bannolva: {{name}}”, „Bannolás (d)” admin flag, in game „%s bannolása %d percre?”. Kick menu item „Kirúgás” |
 | mute | némít | |
 | slay / slap | slay / slap | |
 | skin / player model | skin / játékosmodell (modell) | |
@@ -155,12 +155,12 @@ SteamID, Quake announcer lines (First blood, Headshot, Godlike), mode names play
 
 Kept as players say them: Deathmatch (DM), Gun Game, Zombie Plague, Zombie Escape, Surf,
 Warcraft 3, Paintball, Kreedz, Deathrun, Jailbreak (JB), Base Builder, SoccerJam, SuperHero,
-Battle Royale, Scoutz & Knivez, Match (5v5) → „Meccs (5v5)”. Hungarian players say „zombi
+Battle Royale, Last Stand (a mode name like Zombie Escape; never „Utolsó védvonal”;
+„Last Standet”), Scoutz & Knivez, Match (5v5) → „Meccs (5v5)”. Hungarian players say „zombi
 szerver”, „JB szerver”, „surf pálya”. Translated: Classic „Klasszikus”, Free for all „Mindenki
 mindenki ellen”, (Teams) „(csapatok)”, (Solo) „(egyéni)”, Knife Arena „Késaréna”, Pistols Only
 „Csak pisztoly”, Deagle Only „Csak Deagle”, AWP Only „Csak AWP”, Grenade War „Gránátháború”,
-Fun „Fun” (Hungarian servers call it fun szerver), Racing „Verseny”, Last Stand „Utolsó
-védvonal”, Hide and Seek „Bújócska”, Duos „Párosok”, Squads „Osztagok”.
+Fun „Fun” (Hungarian servers call it fun szerver), Racing „Verseny”, Hide and Seek „Bújócska”, Duos „Párosok”, Squads „Osztagok”.
 
 ## App terms
 
@@ -294,7 +294,7 @@ Jobb egérgomb, Középső egérgomb, Egér 4, Egér 5, Görgő fel, Görgő le;
 | report (/report) | jelentés, jelent | |
 | chat log | chatnapló | |
 | swear filter | káromkodásszűrő | |
-| ban for good / timed ban | végleges kitiltás / időszakos kitiltás | |
+| ban for good / timed ban | végleges ban / időszakos ban | |
 | player history | játékoselőzmények | |
 | stats & ranks | statisztika és rangok | K/D, HS stay |
 | claim (a server) | igénylés, igényel | |
@@ -315,15 +315,15 @@ Jobb egérgomb, Középső egérgomb, Egér 4, Egér 5, Görgő fel, Görgő le;
 | face | lap (face) | |
 | texture / WAD | textúra / WAD | |
 | compile | fordítás (lefordít) | |
-| Playtest / Publish | Teszt játék / Közzététel | |
+| Playtest / Publish | Tesztjáték / Közzététel | same word in the editor and the Studio |
 | leak / pointfile | leak / pointfile | |
 | prefab / visgroup / grid | prefab / visgroup / rács | |
 | snap to grid | rácshoz igazítás | |
-| hollow / carve / merge / clip | Kivájás / Kivágás / Összevonás / Vágás | |
+| hollow / carve / merge / clip | Kivájás / Kivonás / Összevonás / Vágás | carve is CSG subtract; „Kivágás” is only the clipboard Cut |
 | unit (map) | egység | „32 egységes doboz” |
 | vertex | csúcs (vertex) | |
 | wireframe / collision | drótváz / ütközés | |
-| orbit / pan | körbeforgatás / mozgatás | |
+| orbit / pan | körbeforgatás / pásztázás (map editor), mozgatás elsewhere | |
 | right-drag / left-drag | jobb gombos húzás / bal gombos húzás | |
 | Outline / Inspect / Checks / History | Szerkezet / Tulajdonságok / Ellenőrzések / Előzmények | |
 | button (map entity) | gomb (pályán) | |
@@ -476,7 +476,7 @@ questions („Bot?”, „Él?”, „Érvényes?”). „{{name}}” never take
 | minimap | minitérkép | |
 | canvas | vászon | |
 | Quick check / Full check | Gyors ellenőrzés / Teljes ellenőrzés | |
-| Test run / Playtest / Install | Tesztfutás / Játékteszt / Telepítés | |
+| Test run / Playtest / Install | Tesztfutás / Tesztjáték / Telepítés | |
 | map marker / map kit / map advice | pályajelölő / pályakészlet / pályaajánlás | |
 | My mode (panel) / Your modes / Make it mine | Saját mód / Módjaid / Legyen az enyém | |
 | casting | típusellenőrzés (casting) | |
@@ -484,7 +484,7 @@ questions („Bot?”, „Él?”, „Érvényes?”). „{{name}}” never take
 | host setting (Setting) | beállítás (hostok által módosítható) | |
 | Get Variable / Get {{name}} | Változó lekérése / {{name}} lekérése | Set: {{name}} beállítása; Add: hozzáadás |
 | Debugging / Resume | hibakeresés / Folytatás | |
-| Playtest build | játékteszt-build | |
+| Playtest build | tesztjáték-build | |
 | scope (variable) | hatókör | |
 | Call {{name}} / Set Timer by {{name}} | {{name}} hívása / Időzítő beállítása: {{name}} | |
 | Find Marker | Jelölő keresése | |
@@ -506,19 +506,19 @@ questions („Bot?”, „Él?”, „Érvényes?”). „{{name}}” never take
 | Trigger Volume / Objective Marker / Sound Loop | Triggerzóna / Céljelölő / Hangloop | types |
 | As Creature (cast) | Lényként | |
 | Set Timer by Event | Időzítő beállítása eseménnyel | |
-| example names | Fertőzés, Gun Game Lite, A domb királya, Egy a csőben, Juggernaut, A küldetésadó; Puskajutalom, Utolsó védvonal | |
+| example names | Fertőzés, Gun Game Lite, A domb királya, Egy a csőben, Juggernaut, A küldetésadó; Puskajutalom, Last Stand | |
 | ease curves | Lineáris / Állandó / Gyorsuló / Lassuló / Gyorsuló-lassuló | |
 | keyframe | kulcskocka | |
 | Handles (type group) | Leírók | |
-| X Of (getter on a player/entity) | possessive noun: Életereje, Csapata, Neve | plain world values stay nouns |
+| X Of (getter on a player/entity) | owner + possessive: Játékos életereje, Játékos neve, Játékos osztaga, Entitás fajtája, Fájl neve | a bare „Neve” has no owner; plain world values stay nouns |
 | Is Alive / Is Bot / Is Team / Is Valid | Él? / Bot? / Csapatban van? / Érvényes? | |
 | Compare / And / Or / Not / Math / Random Number | Összehasonlítás / És / Vagy / Nem / Számítás / Véletlen szám | |
-| Each (Repeat pin) / Done | Minden alkalommal / Kész | |
+| Each (Repeat pin) / Done | Minden alkalommal / Kész | Done as a yes/no result (did it work) = „Sikerült” |
 | Give Weapon / Strip Weapons / Switch To Weapon | Fegyver adása / Fegyverek elvétele / Váltás fegyverre | |
 | stock help | „Továbblép, ha végzett.” „Lefuttatja ezt a csomópontot.” „Hagyd üresen a beállítás használatához.” „Vezeték kell bele.” „Nem kötelező.” „Az azonos nevű pinbe kötött vezeték felülírja.” „Válassz: …” „X: egy entitás (egy dolog a pályán).” | |
 | examples | „Amikor elindul egy kör, lefut a(z) „T”.” / „… a(z) „T” értéke kiolvasódik, és kiíródik a szerverkonzolra.” / „A(z) „T” kiírja a szerverkonzolra, amit ad.” | article chosen by title |
 | Holds (array type pin) | Tartalom | |
-| To (teleport target) | Cél | |
+| To (teleport target) / To (radio recipients) / From (radio sender) | Cél / Kinek / Feladó | |
 | Get Transform / Get Entity Transform | Transzformáció / Entitás transzformációja | Set: … beállítása |
 | At entity / At position / Local offset / Rotation offset | Entitásnál / Pozíción / Helyi eltolás / Forgatási eltolás | |
 | Velocity / Speed / Scale | Sebességvektor / Sebesség / Méretarány | |
@@ -534,10 +534,60 @@ questions („Bot?”, „Él?”, „Érvényes?”). „{{name}}” never take
 | Kill Feed Line | Killfeed-sor | |
 | radio lines / soundtrack track names | kept in English (as the game plays them) | |
 | Bots orders | „Botok: …” (Fázis, Cél, Ajánlat, Terület elkerülése); one bot „Bot: Odamenés/Pozíció tartása/Követés/Szabadon engedés”; „Lény: Odamenés/Támadás/Helyben marad/MI folytatása/Menekülés ide” | |
-| Map collection nodes | „Map: Hozzáadás/Eltávolítás/Keresés/Kulcsok/Értékek” | array item = elem |
+| Map collection nodes | „Map: Hozzáadás/Eltávolítás/Keresés/Kulcsok/Értékek”; the map pin is „Map” (never „Pálya”) | array item = elem / items = elemek (never „Tárgy”, that's a game item) |
 | Trigger volume / Begin/End Overlap | Triggerzóna / Átfedés kezdődik / Átfedés véget ér | |
-| cooldown | újratöltődés („Kész?”) | |
+| cooldown | cooldown (cooldownt, cooldownja; „Kész?”) | gamers say cooldown/CD; „újratöltődés” clashes with reload „újratöltés” |
 | Personality influence | Személyiség befolyása | |
+
+### Settled by the validation review
+
+Studio pins share English words with different senses; translate each node's pin by its own meaning:
+
+| English | Hungarian | Note |
+|---|---|---|
+| Map (collection pin) / Map (level) | Map / Pálya | |
+| Round (rounding) / Round (CS) | Kerekítés / Kör | |
+| Clear (line of sight) / Clear (weather) / Clear (empty a list) | Szabad / Tiszta idő / Ürítés | |
+| Volume (sound loudness) / Volume (trigger) | Hangerő / Zóna | |
+| Pitch (rotation) / Pitch (sound) | Pitch / Hangmagasság | |
+| Key (keyboard) / Key (map, table) | Billentyű / Kulcs | |
+| Dot / Cross (vector product results) | Szorzat | radar dot „Pötty”, icon „Kereszt” |
+| By (search criterion) / By (who did it) | Mi alapján / Ki által | |
+| On (entity a trail goes on) / On (switch) | Entitás / Be | |
+| Normal (default level, look, difficulty) / normal (surface) | Normál / Normális | |
+| Viewer (the one player who sees it) / Only Viewer | Címzett / Csak a „Címzett” | „Néző” is a spectator |
+| Alive (count, group choice) / Is Alive | Élők / Él? | |
+| Left / Right (HUD slot choices, direction pins) | Balra / Jobbra | |
+| Beam (effect) / Radius | Fénysugár / Sugár | |
+| prop (spawned model) | prop (propok) | „Tárgy” is a pickup/shop item |
+| Reset on death / Back to normal on death | Visszaállítás halálkor | not „Nullázás”, not „Vissza normálba” |
+| Open (gate input) | Nyitás | state toggles stay „Nyitva” |
+| Amount (money) / Amount (blend 0–1) | Összeg / Mérték | |
+| Reloaded (event title) | Újratöltés indult | event titles are statements |
+| Is Valid (title) | Érvényes? | |
+| Unkillable | Halhatatlan | |
+| C4 Timer | C4-időzítő | |
+| m:ss / h:mm:ss | p:mp / ó:pp:mp | |
+
+| English | Hungarian | Note |
+|---|---|---|
+| banter / trash talk | ugratás / oltogatás | „szívatás” is pranking someone |
+| salty / get salty | sós / besózik („Sós veterán”) | never „sózós”, „elsózza” |
+| caller (team) | caller („a csapat callere”) | never „hívó” |
+| a well-off bot | pénzes bot | |
+| overview (map picture) | áttekintő (áttekintője) | never „overview” in text |
+| debugger | hibakereső | |
+| Secure / Not secure (VAC, server browser) | Biztonságos / Nem biztonságos | as Steam says |
+| Show more ({{left}} left) | Továbbiak ({{left}} maradt) | |
+| Which maps / demos | Mely pályák / Mely demók | „melyik” takes a singular noun |
+| fills in (a page waiting for data) | itt megjelenik minden | never „megtelik” |
+| replace (a value, a sound) | lecserél / felülír | never „felvált” |
+| compiled away | fordításkor kiesik | |
+| score 0 - 0 | 0:0 („0:0-ról”) | |
+| Keep {{map}} | Marad: {{map}} | |
+| Spectating (game) | Néző vagy. | |
+| Arcade (preset) | Arcade | not „Árkád” |
+| a quoted name starting with a vowel or with F L M N R S X as a letter | az: „az „Összes megölése””, „az „NPC spawnolása”” | |
 
 ## Map editor and tools (settled while translating)
 
@@ -586,7 +636,7 @@ menus File Edit Brush View Select Map Tools Help | Fájl Szerkesztés Brush Néz
 key set | billentyűkiosztás |
 leak (verb) | leakel |
 world (entity 0) | world (a worldbe, a worldben) |
-First map tour | Első pálya bemutató |
+First map tour | Bemutató: az első pályád |
 
 ## In game and creatures (settled while translating)
 

@@ -1,5 +1,5 @@
 {
-  "roofSeenAboveHides": "A felülről látott tető elrejti az alatta lévő termeket. A botok navjával a játékosok által bejárt helyek feletti tetők kimaradnak. Nav nélkül válassz magasságot: ami ennél magasabb, nem lesz kirajzolva.",
+  "roofSeenAboveHides": "A felülről látott tető eltakarja az alatta lévő helyiségeket. A botok navjával a játékosok által bejárt helyek feletti tetők kimaradnak. Nav nélkül válassz magasságot: ami ennél magasabb, nem lesz kirajzolva.",
   "aroundMap": "A pálya körül",
   "autoTurnsPictureMap": "Az „Automatikus” úgy forgatja a képet, hogy a pálya a legjobban kitöltse. A játék így is, úgy is jó irányban mutatja.",
   "black": "Fekete",
@@ -28,7 +28,7 @@
   "installReplacingOldOne": "Telepítés, a régi lecserélésével",
   "installed": "Telepítve",
   "installedAlt": "✓ Telepítve",
-  "installedNow": "Most telepített",
+  "installedNow": "Jelenleg telepített",
   "installing": "Telepítés…",
   "leaveRoofs": "Tetők kihagyása",
   "likeGameMapsOwn": "Mint a játékban: a pálya saját textúrái, úgy megvilágítva, ahogy a játék",
@@ -87,13 +87,13 @@
   "addsResPlayersJoining": "Hozzáadja a(z) {{map}}.res fájlhoz, így a szerveredre csatlakozó játékosok letöltik (ha még nincs áttekintőjük ehhez a pályához).",
   "showNew": "Új",
   "showSplit": "Egymás mellett",
-  "showInstalled": "Most telepített",
+  "showInstalled": "Jelenleg telepített",
   "turnAuto": "Automatikus",
   "turnNorth": "Észak felül",
   "turnSideways": "Oldalra",
   "writesFiles": "{{game}}/overviews/{{map}}.txt és .{{format}}",
   "wayAuto": "{{way}} (Automatikus)",
-  "writes": "Ír: {{what}}",
-  "writesZoom": "Ír: {{what}} · nagyítás: {{zoom}}",
+  "writes": "Kimenet: {{what}}",
+  "writesZoom": "Kimenet: {{what}} · nagyítás: {{zoom}}",
   "installedDone": "Telepítve."
 }

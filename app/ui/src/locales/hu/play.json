@@ -1,6 +1,6 @@
 {
   "modes": {
-    "show": "Megjelenítés",
+    "show": "Módok megjelenítése",
     "playingNow": "Most fut",
     "note": "Minden mód megjegyzi a saját beállításait. Minden kártyán látod, mennyire jól <nowrap>játsszák a botok.</nowrap>",
     "getMore": "További módok",
@@ -29,7 +29,7 @@
     "text": "A Loner-Strike hozzáadja a botokat, a módokat és a Játékmód-menüt ehhez: {{game}}. A beállítás általában 2–8 percig tart attól függően, mit választasz, és mindenről, amit módosít, mentés készül.",
     "setUp": "Beállítás",
     "stillNotOpen": "Még mindig nem nyílt meg? <start>Indítsd újra</start>.",
-    "startWithout": "Vagy <start>indítsd el nélküle: {{game}}</start>.",
+    "startWithout": "Vagy <start>indítsd el a(z) {{game}} játékot nélküle</start>.",
     "starting": "{{game}} indítása…"
   },
   "noGame": {
@@ -50,7 +50,7 @@
     "fineTune": "Finomhangold a <bots>Botok</bots>, a <rules>Szabályok</rules> vagy a <addons>Kiegészítők</addons> oldalon, és később bármit módosíthatsz, itt vagy játék közben az F3-mal.",
     "or": "Vagy",
     "openingLower": "{{game}} megnyitása…",
-    "openMenu": "nyisd meg a főmenüjéig: {{game}}"
+    "openMenu": "nyisd meg a(z) {{game}} főmenüjét"
   },
   "field": {
     "mode": "Mód",
@@ -121,10 +121,10 @@
     "label": "Játék: {{mode}}",
     "same": "Most is ezt a módot játszod. Válassz pályát a váltáshoz.",
     "pick": "Válaszd ki, melyik pályán játszanád. A mód megjegyzi a saját beállításait.",
-    "keep": "Maradás itt: {{map}}",
-    "keepOtherMode": "Maradás itt: {{map}} (másik módhoz készült)",
-    "keepMayNotSuit": "Maradás itt: {{map}} (lehet, hogy nem illik ehhez a módhoz)",
-    "whichMaps": "Melyik pályák",
+    "keep": "Marad: {{map}}",
+    "keepOtherMode": "Marad: {{map}} (másik módhoz készült)",
+    "keepMayNotSuit": "Marad: {{map}} (lehet, hogy nem illik ehhez a módhoz)",
+    "whichMaps": "Mely pályák",
     "finding": "Pályák keresése ehhez a módhoz…",
     "noneForMode": "Még egy pálya sem tűnik ehhez a módhoz készültnek, ezért itt van az összes.",
     "noMatch": "Itt egy pálya sem felel meg ennek: „{{q}}”.",

@@ -17,7 +17,7 @@
     "score": "az eddigi állás",
     "pause": "csapatkapitányok és adminok; a szünet a következő freezetime-ban kezdődik",
     "start": "adminok: indítás anélkül, hogy mindenkire várna",
-    "restart": "adminok: a meccs újra 0 - 0-ról",
+    "restart": "adminok: a meccs újra 0:0-ról",
     "warmup": "adminok: a meccs leállítása"
   },
   "counterTerrorists": "Terroristaelhárítók",
@@ -62,7 +62,7 @@
   "pausing": "Szünet…",
   "pickingSides": "Oldalválasztás",
   "restart": {
-    "ask": "Újraindítod a meccset 0 - 0-ról?",
+    "ask": "Újraindítod a meccset 0:0-ról?",
     "knife": "A késes kör újrajátszása",
     "title": "A meccs újraindítása"
   },

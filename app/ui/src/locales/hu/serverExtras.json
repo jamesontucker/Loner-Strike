@@ -107,7 +107,7 @@
     "awayPlayers": "AFK játékosok",
     "someoneWhoDoesntPressA": "Aki egy ideig nem nyom meg egy billentyűt, és nem mozdítja az egeret, nézőbe kerül, aztán ki is rúgható.",
     "moveToSpectatorAfter": "Nézőbe tétel ennyi után",
-    "ofDoingNothingWhileAlive": "Élve, semmittevéssel. Előbb figyelmeztetést kap.",
+    "ofDoingNothingWhileAlive": "Élő játékosként töltött tétlen idő után. Előbb figyelmeztetést kap.",
     "thenKickAfter": "Aztán kirúgás ennyi után",
     "unlessTheyJoinATeam": "Hacsak nem csatlakozik újra egy csapathoz. Aki soha nem választ csapatot, mindkét időt kivárja.",
     "highPing": "Magas ping",
@@ -165,7 +165,7 @@
     "theDailyRestartIsOn": "A napi újraindítás az <TabLink>Állapot</TabLink> fülön van."
   },
   "dailyRestartSection": {
-    "theServerRestartsEveryDay": "A szerver minden nap {{time}}-kor újraindul.",
+    "theServerRestartsEveryDay": "A szerver minden nap ekkor újraindul: {{time}}.",
     "dailyRestartIsOff": "A napi újraindítás ki van kapcsolva",
     "dailyRestart": "Napi újraindítás",
     "runsFromThisComputerLoner": "Erről a gépről fut: a Loner-Strike-nak nyitva kell lennie abban az időpontban. Az idő ennek a gépnek az ideje, nem a szerveré.",

@@ -52,7 +52,7 @@
     "signingOutAll": "Minden telefon kijelentkeztetése…",
     "signOutAsk": "Minden telefont kijelentkeztetsz? Mindegyiknek be kell olvasnia az új kódot az újracsatlakozáshoz.",
     "signedOut": "Minden telefon kijelentkeztetve. Olvasd be az új kódot az újracsatlakozáshoz.",
-    "connected": "Ez a telefon csatlakozva van",
+    "connected": "Ez a telefon csatlakozott",
     "connectedNote": "A telefonos hozzáférés és a többi telefonnak szóló kód csak azon a gépen érhető el, amin a Loner-Strike fut.",
     "changeFailed": "Nem sikerült módosítani a telefonos hozzáférést.",
     "turningOn": "Telefonos hozzáférés bekapcsolása…",
@@ -70,7 +70,7 @@
   },
   "notifications": {
     "title": "Értesítések",
-    "note": "Azon a gépen jelennek meg, amin a Loner-Strike fut, amíg az app a háttérben van. Minden dedikált szervernek saját van: az „Áttekintés” fülén (csatlakozások) és a „Közös irányítás” fülén (segítők). A játékosjelentések (say /report) mindig értesítenek.",
+    "note": "Azon a gépen jelennek meg, amin a Loner-Strike fut, amíg az app a háttérben van. Minden dedikált szervernek saját beállítása van: az „Áttekintés” fülén (csatlakozások) és a „Közös irányítás” fülén (segítők). A játékosjelentések (say /report) mindig értesítenek.",
     "joins": "Szólj, ha valaki csatlakozik a játékodhoz",
     "joinsNote": "Amikor egy ember (nem bot) csatlakozik a „Játék” oldalról hostolt játékodhoz. A saját beállítás nélküli dedikált szerverek is ezt követik.",
     "joinsLabel": "Szólj, ha valaki csatlakozik"
@@ -104,7 +104,7 @@
     "info": "Bármelyik mappa ezen a gépen, ahol van hely a szerverfájloknak (kb. 1 GB szerverenként).",
     "backToUsual": "Az új szerverek újra a szokásos helyre kerülnek",
     "picked": "Az új szerverek abba a mappába kerülnek",
-    "goingBack": "Vissza a szokásos szervermappára…"
+    "goingBack": "Visszaállás a szokásos szervermappára…"
   },
   "setup": {
     "title": "Telepítés",
@@ -185,7 +185,7 @@
   },
   "about": {
     "title": "Névjegy",
-    "text": "Játssz Counter-Strike-ot, mintha 2004 lenne, egyedül vagy azokkal a haverokkal, akik nincsenek. Nem áll kapcsolatban a Valve-val. <site>lonerstrike.com</site>, <discord>a Discordunk</discord> és <github>forráskód és közreműködők a GitHubon</github>. Készítette: <maker>nanoshrine</maker>. <terms>Feltételek</terms> · <privacy>Adatvédelem</privacy>"
+    "text": "Játssz Counter-Strike-ot, mintha 2004 lenne, egyedül vagy a nem létező haverjaiddal. Nem áll kapcsolatban a Valve-val. <site>lonerstrike.com</site>, <discord>a Discordunk</discord> és <github>forráskód és közreműködők a GitHubon</github>. Készítette: <maker>nanoshrine</maker>. <terms>Feltételek</terms> · <privacy>Adatvédelem</privacy>"
   },
   "nuke": {
     "title": "Minden eltávolítása",

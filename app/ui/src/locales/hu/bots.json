@@ -27,7 +27,7 @@
   "kicking": "Kirúgás…",
   "kickAsk": "Kirúgsz minden botot? Kint maradnak, amíg újakat nem adsz hozzá.",
   "kickingAll": "Minden bot kirúgása…",
-  "killInfo": "A „Összes megölése” csak megöli a botokat, a következő körben visszajönnek. A „Összes kirúgása” minden botot eltávolít, amíg újakat nem adsz hozzá.",
+  "killInfo": "Az „Összes megölése” gomb csak megöli a botokat, a következő körben visszajönnek. Az „Összes kirúgása” gomb minden botot kivesz a játékból, amíg újakat nem adsz hozzá.",
   "resetTitle": "Bot- és fun beállítások visszaállítása",
   "resetNote": "Minden, az összes mód által közösen használt bot- és fun beállítás visszaáll alapértelmezésre. A botszám megmarad.",
   "personality": {
@@ -150,7 +150,7 @@
   },
   "talking": {
     "title": "Beszéd",
-    "note": "A hangos callokat kimondják; a gépelt chat az, amit a botok a chatbe írnak."
+    "note": "A hangos callout-okat a botok ki is mondják; a gépelt chat az, amit a chatbe írnak."
   },
   "sections": {
     "style": "Nehézség és stílus",

@@ -621,7 +621,7 @@
     "aServerOnThisComputer": "Az ezen a gépen lévő szerver akkor fut, amikor a Loner-Strike nyitva van, vagy kilépés után is, ha bekapcsolod a „Fusson tovább, ha bezárom a Loner-Strike-ot” beállítást az „Áttekintés” fülön."
   },
   "publicAddressInfo": {
-    "aDomainNameThatPoints": "Egy domainnév, ami erre a szerverre mutat. Az app az IP helyett ezt mutatja: a meghívókban, a HLTV-címben és a csatlakozási linkekben. Irányítsd a nevet a szerver IP-jére a DNS-szolgáltatódnál; Cloudflare-nél állítsd „DNS only”-ra (szürke felhő), mert a játék forgalma nem mehet át a proxyján."
+    "aDomainNameThatPoints": "Egy domainnév, ami erre a szerverre mutat. Az app az IP helyett ezt mutatja: a meghívókban, a HLTV-címben és a csatlakozási linkekben. Irányítsd a nevet a szerver IP-jére a DNS-szolgáltatódnál; Cloudflare-nél állítsd „DNS only” módra (szürke felhő), mert a játék forgalma nem mehet át a proxyján."
   },
   "whoCanJoin": {
     "thisNetworkOnlyPeopleOn": "Ez a hálózat: csak a wifiden lévők. Bárki a címmel: a haverok az általad küldött címmel csatlakoznak, idegenek nem találják meg. Listázva a Steamen: bárki megtalálja az „Internet” fülön."

@@ -80,7 +80,7 @@
   "oldNavKeptBak": "A régi nav első alkalommal {{file}}.bak néven megmarad, és minden mentés az Előzmények között van. A nevek nem mozdítják el a területeket, így a botok pályatudása továbbra is illik.",
   "usualCallouts": "A szokásos callout-ok",
   "theresNothingNameTeach": "Nincs mit elnevezni. Tanítsd meg újra a pályát a botoknak a Pályadoktorban.",
-  "to": "Ehhez",
+  "to": "Eddig",
   "typePickNameFirst": "Előbb írj be vagy válassz egy nevet: azt festi az ecset.",
   "undo": "Visszavonás",
   "undoModZ": "Visszavonás: {{what}} (Mod+Z)",

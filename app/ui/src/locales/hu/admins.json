@@ -1,6 +1,6 @@
 {
   "admins": {
-    "leaveWithoutSavingYourChanges": "Kilépsz a személy módosításainak mentése nélkül?",
+    "leaveWithoutSavingYourChanges": "Kilépsz anélkül, hogy mentenéd az ennél a személynél végzett módosításokat?",
     "leaveWithoutSaving": "Kilépés mentés nélkül",
     "couldntReachTheApp": "Nem sikerült elérni az appot.",
     "couldntSaveThatTryAgain": "Nem sikerült menteni. Próbáld újra.",

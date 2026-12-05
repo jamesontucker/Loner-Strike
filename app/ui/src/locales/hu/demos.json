@@ -1,6 +1,6 @@
 {
-  "newName": "Új név neki: {{name}}",
-  "about": "Róla: {{name}}",
+  "newName": "{{name}} új neve",
+  "about": "Infó: {{name}}",
   "actions": "Műveletek",
   "cantRead": "Nem olvasható",
   "close": "Bezárás",
@@ -72,7 +72,7 @@
   "watch": "{{name}} megnézése",
   "watchAlt": "Megnézés",
   "where": "Hol",
-  "demos": "Melyik demók",
+  "demos": "Mely demók",
   "kindAll": "Mind",
   "kindMine": "Játékban rögzítve",
   "kindHltv": "HLTV",
