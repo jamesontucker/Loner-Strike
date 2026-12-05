@@ -1,0 +1,76 @@
+{
+  "post": {
+    "couldntReachTheApp": "Sovellukseen ei saatu yhteyttä."
+  },
+  "useCopy": {
+    "lostTrackOfTheCopy": "Kopioinnin tilaa ei enää tiedetä. Tarkista palvelimen kartoista, mitä saapui.",
+    "copied": "Kopioitu.",
+    "couldntCopyThoseMaps": "Karttojen kopiointi ei onnistunut.",
+    "stopping": "Pysäytetään…"
+  },
+  "copyProgress": {
+    "copyingMaps": "Kopioidaan karttoja…",
+    "stop": "Pysäytä",
+    "mapsAlreadyCopiedStayOn": "Jo kopioidut kartat jäävät palvelimelle."
+  },
+  "copyToServers": {
+    "copyToAServer": "Kopioi kartta {{map}} palvelimelle",
+    "theMapGoesWithWhat": "Kartta kulkee tarvitsemiensa tiedostojen kanssa (tekstuurit, taivas, mallit, äänet, bottien tiedosto). Palvelimella jo olevat tiedostot pysyvät ennallaan.",
+    "lookingAtYourServers": "Tutkitaan palvelimiasi…",
+    "youHaveNoServersThat": "Sinulla ei ole vielä valmiiksi asennettuja palvelimia.",
+    "servers": "Palvelimet",
+    "hasIt": "On jo",
+    "notInYourGame": "Ei pelissäsi",
+    "conditionZero": "Condition Zero",
+    "cs16": "CS 1.6",
+    "isAConditionZeroMap": "{{map}} on Condition Zero -kartta. Se toimii yleensä CS 1.6:ssa, mutta tarkista, että se latautuu.",
+    "copy": "Kopioi",
+    "close": "Sulje",
+    "copyToServers_one": "Kopioi {{count}} palvelimelle",
+    "copyToServers_other": "Kopioi {{count}} palvelimelle"
+  },
+  "copyFromGame": {
+    "copyingMapsTo": "Kopioidaan karttoja palvelimelle {{name}}…",
+    "copyMapsFromYourGame": "Kopioi karttoja pelistäsi",
+    "mapsInYourGameThat": "Pelisi kartat, joita palvelimella {{name}} ei vielä ole. Jokainen kulkee tarvitsemiensa tiedostojen kanssa; palvelimella jo olevat tiedostot pysyvät ennallaan.",
+    "lookingAtYourMaps": "Tutkitaan karttojasi…",
+    "hasEveryMapYourGame": "Palvelimella {{name}} on kaikki pelisi kartat.",
+    "searchYourMaps": "Hae karttojasi",
+    "searchMaps": "Hae karttoja",
+    "mapType": "Karttatyyppi",
+    "selectAll": "Valitse kaikki",
+    "clear": "Tyhjennä",
+    "noMapsPickedYet": "Karttoja ei ole vielä valittu",
+    "yourMaps": "Omat karttasi",
+    "conditionZero": "Condition Zero · ",
+    "noMapsMatch": "Mikään kartta ei vastaa.",
+    "conditionZeroMapsUsuallyWork": "Condition Zero -kartat toimivat yleensä CS 1.6:ssa, mutta tarkista, että ne latautuvat.",
+    "copy": "Kopioi",
+    "copying": "Kopioidaan…",
+    "close": "Sulje",
+    "pickedSize_one": "{{count}} kartta, {{size}}",
+    "pickedSize_other": "{{count}} karttaa, {{size}}",
+    "copyMaps_one": "Kopioi {{count}} kartta",
+    "copyMaps_other": "Kopioi {{count}} karttaa"
+  },
+  "copyNote": {
+    "playersDownloadEachMapThe": "Pelaajat lataavat jokaisen kartan, kun se pyörii ensimmäistä kertaa. Isot kokoelmat latautuvat hitaasti, ellei palvelimella ole pikalatauksia (”Kierto ja lisät > Pikalataukset”)."
+  },
+  "cats": {
+    "recentlyPlayed": "Viime aikoina pelatut",
+    "bombDefusal": "Pommin purku",
+    "hostageRescue": "Panttivankien pelastus",
+    "jailbreak": "Jailbreak",
+    "zombie": "Zombi",
+    "racing": "Kilpa-ajo",
+    "arenaFun": "Areena ja hauskanpito",
+    "all": "Kaikki",
+    "favorites": "Suosikit",
+    "objectives": "Tehtävät",
+    "surf": "Surf",
+    "other": "Muut"
+  },
+  "busy": {
+    "copyingMap": "Kopioidaan karttaa {{map}}…"
+  }
+}
