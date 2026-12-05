@@ -3,7 +3,7 @@
     "leaveWithoutSavingYourChanges": "هل تريد المغادرة دون حفظ تغييراتك في هذا التبويب؟",
     "leave": "مغادرة",
     "couldntReachTheApp": "تعذّر الوصول إلى التطبيق.",
-    "rotationExtras": "الدورة والإضافات",
+    "rotationExtras": "الدورة والملحقات",
     "mapRotationChatMessagesAway": "دورة الخرائط، ورسائل الدردشة، وطرد الغائبين وأصحاب البينغ العالي، ورسائل الانضمام وتصويت اللاعبين، وما يحدث عندما يفرغ الخادم، والتنزيل السريع.",
     "thisGameIsMissingThe": "هذه اللعبة ينقصها بلجن Loner-Strike الخاص بهذه الإعدادات.",
     "rotationAndChatSections": "أقسام الدورة والدردشة"
@@ -75,21 +75,21 @@
     "messagesSaved": "تم حفظ الرسائل",
     "savingChatMessages": "جارٍ حفظ رسائل الدردشة…",
     "chatMessages": "رسائل الدردشة",
-    "messagesThatShowUpIn": "رسائل تظهر في الدردشة كل بضع دقائق، كما في الخوادم الحقيقية: سيرفر Discord الخاص بك، والقواعد، وتذكير بالتبرع. فقط عندما يكون أحد يلعب.",
+    "messagesThatShowUpIn": "رسائل تظهر في الدردشة كل بضع دقائق، كما في الخوادم الحقيقية: رابط Discord الخاص بك، والقواعد، وتذكير بالتبرع. فقط عندما يكون أحد يلعب.",
     "showMessages": "إظهار الرسائل",
     "writeSomeBelowFirst": "اكتب بعضها في الأسفل أولًا.",
     "mentionLonerStrike": "ذكر Loner-Strike",
-    "every20MinutesWhileOther": "كل 20 دقيقة أثناء لعب أشخاص آخرين: “This server runs on Loner-Strike, free for CS 1.6 and Condition Zero at lonerstrike.com”. منفصلة عن رسائلك الخاصة.",
-    "howOftenOneMessageEach": "عدد المرات<span>رسالة واحدة في كل مرة.</span>",
-    "howOften": "عدد المرات",
+    "every20MinutesWhileOther": "كل 20 دقيقة أثناء لعب أشخاص آخرين: «This server runs on Loner-Strike, free for CS 1.6 and Condition Zero at lonerstrike.com». منفصلة عن رسائلك الخاصة.",
+    "howOftenOneMessageEach": "التكرار<span>رسالة واحدة في كل مرة.</span>",
+    "howOften": "التكرار",
     "min": "{{minutes}} د",
-    "savingHowOftenMessagesShow": "جارٍ حفظ عدد مرات ظهور الرسائل…",
+    "savingHowOftenMessagesShow": "جارٍ حفظ تكرار ظهور الرسائل…",
     "order": "الترتيب",
     "inOrder": "بالترتيب",
     "savingTheMessageOrder": "جارٍ حفظ ترتيب الرسائل…",
     "random": "عشوائي",
     "prefix": "البادئة",
-    "server": "[الخادم]",
+    "server": "[Server]",
     "shownInGreenBeforeEvery": "تظهر باللون الأخضر قبل كل رسالة. اتركها فارغة لعدم وجود بادئة.",
     "noMessagesYetStartFrom": "لا توجد رسائل بعد. ابدأ من مثال، أو اكتب رسائلك الخاصة.",
     "messages": "الرسائل",
@@ -119,7 +119,7 @@
   "kickers": {
     "youTheHostNeverAre": " وأنت، المضيف، لن تُطرد أبدًا.",
     "awayPing": "الغياب والبينغ",
-    "keepSlotsFreeForPeople": "أبقِ الخانات متاحة لمن يلعبون فعلًا. البوتات لا تُنقل ولا تُطرد أبدًا، ولا كل من يملك الحصانة (المالكون).{{host}}",
+    "keepSlotsFreeForPeople": "أبقِ الخانات متاحة لمن يلعبون فعلًا. البوتات لا تُنقل ولا تُطرد أبدًا، ولا أي شخص يملك الحصانة (المالكون).{{host}}",
     "awayPlayers": "اللاعبون الغائبون (AFK)",
     "someoneWhoDoesntPressA": "من لا يضغط أي زر أو يحرّك الفأرة لفترة يُنقل إلى المشاهدة، ثم يمكن طرده.",
     "moveToSpectatorAfter": "النقل إلى المشاهدة بعد",
@@ -182,7 +182,7 @@
   },
   "dailyRestartSection": {
     "theServerRestartsEveryDay": "يُعاد تشغيل الخادم كل يوم الساعة {{time}}.",
-    "dailyRestartIsOff": "إعادة التشغيل اليومية متوقفة",
+    "dailyRestartIsOff": "إعادة التشغيل اليومية معطّلة",
     "dailyRestart": "إعادة تشغيل يومية",
     "runsFromThisComputerLoner": "تعمل من هذا الكمبيوتر: يجب أن يكون Loner-Strike مفتوحًا في ذلك الوقت. الوقت هو وقت هذا الكمبيوتر، لا وقت الخادم.",
     "restartEveryDay": "إعادة التشغيل كل يوم",
@@ -197,7 +197,7 @@
   },
   "fastDownloads": {
     "savedItsUsedFromThe": "تم الحفظ. سيُستخدم بدءًا من الخريطة التالية.",
-    "fastDownloadsAreOff": "التنزيل السريع متوقف",
+    "fastDownloadsAreOff": "التنزيل السريع معطّل",
     "savingTheFastDownloadAddress": "جارٍ حفظ عنوان التنزيل السريع…",
     "copiedFilesMbUploadThat_zero": "لم يُنسخ أي ملف ({{mb}} MB).",
     "copiedFilesMbUploadThat_one": "تم نسخ ملف واحد ({{mb}} MB). ارفع محتويات ذلك المجلد إلى خادم الويب الخاص بك.",
@@ -227,13 +227,13 @@
     "savingTheSetting": "جارٍ حفظ الإعداد…"
   },
   "sample": {
-    "fridayNightFrags": "فراغات ليلة الجمعة"
+    "fridayNightFrags": "Friday night frags"
   },
   "examples": {
-    "joinOurDiscordDiscordGg": "انضم إلى سيرفرنا على Discord: discord.gg/yourserver",
-    "rulesNoCheatingNoSpawn": "القواعد: ممنوع الغش، ممنوع التخييم عند الظهور، احترم الجميع.",
-    "sayRtvToVoteFor": "اكتب rtv للتصويت على خريطة جديدة. التالية: {nextmap}",
-    "likeTheServerSayDonate": "أعجبك السيرفر؟ اكتب /donate لتساعد في استمراره."
+    "joinOurDiscordDiscordGg": "Join our Discord: discord.gg/yourserver",
+    "rulesNoCheatingNoSpawn": "Rules: no cheating, no spawn camping, be nice.",
+    "sayRtvToVoteFor": "Say rtv to vote for a new map. Next up: {nextmap}",
+    "likeTheServerSayDonate": "Like the server? Say /donate to help keep it running."
   },
   "extrasTabs": {
     "mapRotation": "دورة الخرائط",

@@ -7,7 +7,7 @@
   },
   "serverBrowser": {
     "lookingForGamesOnYour": "جارٍ البحث عن ألعاب على شبكتك…",
-    "askingTheServers": "جارٍ سؤال الخوادم…",
+    "askingTheServers": "جارٍ الاستعلام من الخوادم…",
     "joining": "جارٍ الانضمام إلى {{server}}",
     "addedToFavorites": "أُضيف إلى المفضلة",
     "removedFromFavorites": "أُزيل من المفضلة",
@@ -37,12 +37,12 @@
     "bots": "البوتات",
     "map": "الخريطة",
     "latency": "البينغ",
-    "peopleOfSlots_zero": "لا أحد من {{slots}} خانة",
-    "peopleOfSlots_one": "شخص واحد من {{slots}} خانة",
-    "peopleOfSlots_two": "شخصان من {{slots}} خانة",
-    "peopleOfSlots_few": "{{count}} أشخاص من {{slots}} خانة",
-    "peopleOfSlots_many": "{{count}} شخصًا من {{slots}} خانة",
-    "peopleOfSlots_other": "{{count}} شخص من {{slots}} خانة",
+    "peopleOfSlots_zero": "لا أحد من أصل {{slots}}",
+    "peopleOfSlots_one": "شخص واحد من أصل {{slots}}",
+    "peopleOfSlots_two": "شخصان من أصل {{slots}}",
+    "peopleOfSlots_few": "{{count}} أشخاص من أصل {{slots}}",
+    "peopleOfSlots_many": "{{count}} شخصًا من أصل {{slots}}",
+    "peopleOfSlots_other": "{{count}} شخص من أصل {{slots}}",
     "joiningBusy": "جارٍ الانضمام إلى {{server}}…"
   },
   "filterBar": {
@@ -59,7 +59,7 @@
   },
   "serverInfo": {
     "couldntReachTheApp": "تعذّر الوصول إلى التطبيق.",
-    "askingTheServer": "جارٍ سؤال الخادم…",
+    "askingTheServer": "جارٍ الاستعلام من الخادم…",
     "serverInfo": "معلومات الخادم: {{server}}",
     "address": "العنوان",
     "game": "اللعبة",

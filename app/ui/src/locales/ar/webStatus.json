@@ -11,8 +11,8 @@
     "settingUpTheServiceOn": "جارٍ إعداد الخدمة على {{name}}…",
     "turnOffTheServiceFast": "إيقاف الخدمة؟ سيتوقف أيضًا التنزيل السريع ورسائل Discord و«التحكم المشترك» للمساعدين.",
     "turnItOff": "إيقافها",
-    "theServiceIsOffYour": "الخدمة متوقفة. تغييراتك الأخرى لم تُحفظ بعد.",
-    "theServiceIsOff": "الخدمة متوقفة",
+    "theServiceIsOffYour": "الخدمة معطّلة. تغييراتك الأخرى لم تُحفظ بعد.",
+    "theServiceIsOff": "الخدمة معطّلة",
     "turningOffTheServiceOn": "جارٍ إيقاف الخدمة على {{name}}…",
     "settingUp": "قيد الإعداد",
     "turningOff": "جارٍ الإيقاف",
@@ -20,10 +20,10 @@
     "aSmallServiceOnThe": "خدمة صغيرة على الخادم. وحدها تنشر في Discord من يلعب. ومع عنوان على نطاق تملكه، تعطي اللاعبين أيضًا تنزيلًا سريعًا، وتتيح للمساعدين «التحكم المشترك» وكمبيوترك مطفأ، وتخبر موقعك باسم الخادم وخريطته ولاعبيه.",
     "cantReachTheAppShowing": "تعذّر الوصول إلى التطبيق. يُعرض آخر ما أبلغ عنه.",
     "service": "الخدمة",
-    "itsOffFillInThe": "متوقفة. املأ الإعدادات واضغط «تثبيت».",
+    "itsOffFillInThe": "معطّلة. املأ الإعدادات واضغط «تثبيت».",
     "runningOnTheServerIt": "تعمل على الخادم. ترسل رسائل Discord. أضف عنوانًا للتنزيل السريع و«التحكم المشترك» للمساعدين وموقعك.",
     "game": "اللعبة",
-    "thePageWorksTheGame": "الصفحة تعمل. خادم اللعبة لا يجيبها الآن، فيُظهره موقعك غير متصل.",
+    "thePageWorksTheGame": "الصفحة تعمل. خادم اللعبة لا يستجيب لها الآن، لذا يظهر في موقعك غير متصل.",
     "statusPageAddress": "عنوان صفحة الحالة",
     "visitCounterAddress": "عنوان عدّاد الزيارات",
     "fastDownloads": "التنزيل السريع",
@@ -33,10 +33,10 @@
     "settings": "الإعدادات",
     "discord": "Discord",
     "keepsAMessageInA": "تُبقي رسالة في قناة محدّثة بمن يلعب، وتنشر عندما يأتي الناس للعب، مرة في الساعة على الأكثر. تعمل بلا عنوان. {{hookHowto}}",
-    "setAPublicAddressFor": "عيّن «عنوانًا عامًا» للخادم أولًا، في <TabLink>من يمكنه الانضمام</TabLink>، لتقول الرسائل كيف يُنضم.",
+    "setAPublicAddressFor": "عيّن «العنوان العام» للخادم أولًا، في <TabLink>من يمكنه الانضمام</TabLink>، لتوضح الرسائل طريقة الانضمام.",
     "liveStatusMessage": "رسالة الحالة المباشرة",
     "theChannelForTheLive": "قناة الرسالة المباشرة",
-    "whenPeopleComeOn": "عندما يأتي الناس",
+    "whenPeopleComeOn": "عند دخول اللاعبين",
     "theChannelPeopleChatIn": "القناة التي يدردش فيها الناس",
     "address": "العنوان",
     "aNameOnADomain": "اسم على نطاق تملكه، منفصل عن العنوان الذي يتصل به اللاعبون. اتركه فارغًا إذا كنت تريد رسائل Discord فقط.",
@@ -82,17 +82,17 @@
     "playingOnBots_other": "{{name}}، {{players}} من {{max_players}} يلعبون على {{map}} ({{count}} بوت)",
     "yourAddress": "عنوانك",
     "running": "تعمل",
-    "off": "متوقفة",
+    "off": "معطّلة",
     "turningOffBusy": "جارٍ الإيقاف…",
     "settingUpInstallsService": "قد يستغرق الإعداد دقيقة أو اثنتين في المرة الأولى، أثناء تثبيت الخدمة.",
-    "dnsRecordAt": "أضف سجل DNS لـ {{domain}}: من النوع A، يشير إلى {{ip}}. مع Cloudflare، استخدم السحابة الرمادية (DNS only)، أو السحابة البرتقالية مع ضبط SSL/TLS على Full.",
-    "dnsRecordAtServer": "أضف سجل DNS لـ {{domain}}: من النوع A، يشير إلى عنوان IP الخادم. مع Cloudflare، استخدم السحابة الرمادية (DNS only)، أو السحابة البرتقالية مع ضبط SSL/TLS على Full.",
+    "dnsRecordAt": "أضف سجل DNS للنطاق {{domain}}: من النوع A، يشير إلى {{ip}}. مع Cloudflare، استخدم السحابة الرمادية (DNS only)، أو السحابة البرتقالية مع ضبط SSL/TLS على Full.",
+    "dnsRecordAtServer": "أضف سجل DNS للنطاق {{domain}}: من النوع A، يشير إلى عنوان IP الخادم. مع Cloudflare، استخدم السحابة الرمادية (DNS only)، أو السحابة البرتقالية مع ضبط SSL/TLS على Full.",
     "pasteStatusAndCounter": "الصق عنوان صفحة الحالة حيث يطلبه موقعك. وعنوان العدّاد حيث يطلب عدّاد زيارات."
   },
   "hookField": {
     "removedWhenYouSave": "يُزال عند الحفظ",
     "saved": "محفوظ",
-    "webhookUrlFor": "رابط Webhook لـ {{what}}",
+    "webhookUrlFor": "رابط Webhook ({{what}})",
     "keep": "إبقاء",
     "remove": "إزالة"
   },
@@ -134,11 +134,11 @@
   "secretShow": {
     "token": "إظهار رمز النفق",
     "live": "إظهار رسالة الحالة المباشرة",
-    "busy": "إظهار «عندما يأتي الناس»"
+    "busy": "إظهار «عند دخول اللاعبين»"
   },
   "secretHide": {
     "token": "إخفاء رمز النفق",
     "live": "إخفاء رسالة الحالة المباشرة",
-    "busy": "إخفاء «عندما يأتي الناس»"
+    "busy": "إخفاء «عند دخول اللاعبين»"
   }
 }

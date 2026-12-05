@@ -5,9 +5,9 @@
   "hltv": {
     "savedRestartHltvToUse": "تم الحفظ. أعد تشغيل HLTV لاستخدام الإعدادات الجديدة.",
     "saved": "تم الحفظ",
-    "savingHltvSettingsFor": "جارٍ حفظ إعدادات HLTV لـ {{name}}…",
+    "savingHltvSettingsFor": "جارٍ حفظ إعدادات HLTV للخادم {{name}}…",
     "hltvIsOnItStarts": "HLTV مفعّل. يبدأ ويتوقف مع الخادم.",
-    "hltvIsOff": "HLTV متوقف",
+    "hltvIsOff": "HLTV معطّل",
     "hltvStopped": "توقف HLTV",
     "startingHltv": "جارٍ تشغيل HLTV…",
     "spectatorsDemos": "المشاهدون والديمو",
@@ -111,7 +111,7 @@
   },
   "wholeNumber": "{{what}}: عدد صحيح من {{min}} إلى {{max}}.",
   "delayText": {
-    "none": "بلا",
+    "none": "بلا تأخير",
     "sec": "{{n}} ث",
     "minSec": "{{min}} د {{sec}} ث"
   }

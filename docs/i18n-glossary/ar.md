@@ -23,9 +23,17 @@ settled 2026-12-05 with the first translation (all namespaces).
 - **Plurals**: six forms; write all of them, naturally: zero "لا توجد خرائط", one "خريطة واحدة",
   two "خريطتان", few (3-10) "{{count}} خرائط", many (11-99) "{{count}} خريطة", other (100, 101,
   102...) "{{count}} خريطة". In game the same: `_ZERO _ONE _TWO _FEW _MANY _OTHER`.
-- **Right to left**: arrows in text point the other way (← for "next", "more"); keep
+- **Right to left**: arrows in Arabic text point the other way (← for "next", "more"); keep
   `{{placeholders}}` where the sentence needs them; bidi keeps a Latin name or number inside
-  Arabic text in order. Don't insert direction marks (RLM/LRM) by hand.
+  Arabic text in order. An arrow or ▸ **between two Latin words** (`target → targetname`,
+  `AMX Mod X ▸ Scripting Help`) or two numbers in a left-to-right Tools hint stays as in
+  English: bidi lays that run out left to right, so a turned arrow points back. Player names
+  are usually Latin, so "{{killer}} → {{victim}}" becomes words: "{{killer}}: قتل {{victim}}".
+  English curly quotes “ ” show reversed: use « ». A sign before a Latin letter or number in an
+  Arabic line ("(+Z)", "-90") lands on the wrong side: put one LRM (U+200E) right before the
+  sign ("(‎+Z)", "‎-90"); otherwise no direction marks by hand.
+- **In-game sample text** (sample server names like "Friday night frags", chat/join message
+  examples, swear-filter examples) stays English: the game can't draw Arabic.
 - Names stay in Latin: Loner-Strike, Counter-Strike, Condition Zero, Steam, CrossOver, AMX Mod
   X, ReGameDLL, GameBanana, Discord, map names, cvars, console commands, file names, CT/T, AWP.
 - **In game**: the game draws Arabic backwards and unjoined (notes/I18N-SCRIPTS.md), so Arabic
@@ -129,7 +137,7 @@ settled 2026-12-05 with the first translation (all namespaces).
   - `_zero`, `_one` and `_two` may drop {{count}} (the word says it). A label that is only a
     counter ("{{count}} selected") keeps the number in every form where it reads better:
     zero "لا شيء محدد", one "عنصر واحد محدد", two "عنصران محددان", few "{{count}} عناصر محددة"...
-  - Ordinals: `_ordinal_other` only; no prefix glued to the number: "كل موجة رقم {{count}}"،
+  - Ordinals: `_ordinal_other` only; no prefix glued to the number: "يقود موجة واحدة من كل {{count}} موجات" (every Nth), "المركز {{count}}" (not "كل موجة رقم {{count}}", which reads as wave N only)،
     "المركز {{count}}".
 - **Separators**: listSep "، ", listLastSep " و", sentenceSep ". ".
 - **Key names**: Arab keyboards print the English labels: Ctrl, Shift, Alt, Enter, Esc, Tab,
@@ -141,7 +149,7 @@ settled 2026-12-05 with the first translation (all namespaces).
 
 | English | العربية | Notes |
 |---|---|---|
-| frag / kills (stats) | فراغ / قتلات | |
+| frag / kills (stats) | قتلة / قتلات (players also say كيل / كيلات) | never فراغ (reads as "void, blank"); frag limit حد القتلات |
 | kill feed | شريط القتلات | |
 | defuse kit | عدة التفكيك | kit = عدة |
 | bomb site A / B | الموقع A / الموقع B | |
@@ -237,7 +245,7 @@ Seek الغميضة، Duos ثنائيات، Squads فرق رباعية، Infecti
 | Who can join | من يمكنه الانضمام | This network / Anyone with the address / Listed on Steam = هذه الشبكة / أي شخص لديه العنوان / مدرج في Steam |
 | join password | كلمة مرور الدخول | |
 | Overview / Health | نظرة عامة / الحالة | |
-| Rotation & extras | الدورة والإضافات | |
+| Rotation & extras | الدورة والملحقات | الإضافات is the Add-ons section |
 | Spectators & demos | المشاهدون والديمو | |
 | Fast downloads / Daily restart | التنزيل السريع / إعادة تشغيل يومية | |
 | machine / provider | جهاز / مزوّد | Linux server = خادم Linux |
@@ -262,7 +270,7 @@ Bot styles: Original أصلي، Noob lobby لوبي المبتدئين، Public 
 لوبي مختلط، LAN party سهرة LAN، Matchmaking ماتشميكنغ، Old-timers القدامى،
 Veterans المخضرمون، Locked in تركيز تام، Gods الأساطير (never "الآلهة")، Hackers الهاكرز.
 
-Setting choices: Off/On إيقاف/تشغيل، Fixed ثابت، Fill server ملء الخادم، Per human لكل لاعب
+Off as a state ("is off", "{{name}} off") معطّل / معطّلة (with مفعّل), never متوقف / موقوف (those are Stopped). Setting choices: Off/On إيقاف/تشغيل، Fixed ثابت، Fill server ملء الخادم، Per human لكل لاعب
 حقيقي، Minimal الحد الأدنى، Radio الراديو، None لا شيء، Players vote تصويت اللاعبين، Next on
 the list التالي في القائمة، Random from the list عشوائي من القائمة، Toxic سامّ، Friendly ودود،
 Plain (personality) محايدة، Always دائمًا، Mostly غالبًا.
@@ -387,7 +395,7 @@ Nothing kept in Latin letters: Arab players write these words in Arabic letters 
 | reach check | فحص الوصول | |
 | link / unlink (nav) | ربط / فك الربط | both ways / one way = بالاتجاهين / باتجاه واحد |
 | hiding spot | مكان اختباء | |
-| place (callout area) | منطقة | place name = اسم المنطقة |
+| place (callout) | مكان | place name = اسم المكان (أسماء الأماكن); منطقة stays the nav area |
 | paint / erase / brush (Callouts) | رسم / مسح / فرشاة | |
 | choke point | نقطة اختناق | |
 | sensitivity | الحساسية | |
@@ -433,3 +441,29 @@ Nothing kept in Latin letters: Arab players write these words in Arabic letters 
 | drop (nav one-way) | نزول | |
 | arrows | → ← and ↗ ↖ are turned for RTL | `>` and `›` mirror by themselves |
 | Example modes | العدوى، ملك التل، رصاصة في المخزن، الجبّار، صاحب المهمة، مكافأة البندقية | |
+
+## Settled by the validation (2026-12-05)
+
+| English | العربية | Notes |
+|---|---|---|
+| Kevlar | درع | also in game choices (درع + خوذة) |
+| grenade (setting labels) | قنبلة يدوية | القنبلة alone is the C4 |
+| machine guns vs SMGs | الرشاشات الثقيلة / الرشاشات الخفيفة | |
+| map restart / map reload | إعادة تشغيل الخريطة / إعادة تحميل الخريطة | never تُعاد الخريطة |
+| updates (server, by itself) | يُحدَّث | يتحدّث means "talks" |
+| Needs a look / to look at | يحتاج إلى مراجعة / للمراجعة | "worth a look" يستحق نظرة is fine |
+| Start value (Studio) | القيمة الأولية | never بدائية (primitive) |
+| Number (type) | عدد | not رقم |
+| downed / Make Downed | مطروح أرضًا / طرح اللاعب أرضًا | never ساقط |
+| Mystery box | الصندوق الغامض | Roll = سحب |
+| Scale (spawn pins) / Size | المقياس / الحجم | |
+| Hue | درجة اللون | التدرّج is gradient |
+| Holds (array type) | نوع العناصر | |
+| action node titles | verbal nouns: إرسال البوت إلى، تمركز المخلوق | not "البوت يذهب إلى" |
+| event node titles | verb first, past: وصل لاعب إلى نقطة تفتيش، أظهرت الموجة عدوًا | |
+| instrumental (music) | بلا غناء | آلي is mechanical |
+| Extreme (persona) | حتى النخاع | never متطرف |
+| Yours (tab, tag) | أعمالك / من صنعك | not a bare لك or خاصتك |
+| Stuck (heat map, sim) | مواضع الانحشار / الانحشار | |
+| internet attack bots | برامج آلية | البوتات are the game bots |
+

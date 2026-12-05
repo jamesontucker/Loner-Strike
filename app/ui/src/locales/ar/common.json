@@ -63,7 +63,7 @@
   "note": "ملاحظة",
   "original": "الأصلي",
   "pageFailed": {
-    "title": "لم يتم تحميل هذه الصفحة",
+    "title": "تعذّر تحميل هذه الصفحة",
     "text": "ربما تم تحديث Loner-Strike منذ فتح هذه الصفحة، أو انقطع الاتصال."
   },
   "pickedHint": "التلميح المحدد",
@@ -91,7 +91,7 @@
   "seeThroughColor": "اللون الشفاف",
   "shared": {
     "onComputerOnly": "يمكن فعل ذلك على الكمبيوتر الذي يشغّل Loner-Strike فقط.",
-    "setupOnComputer": "يمكن إعداده على الكمبيوتر الذي يشغّل Loner-Strike.",
+    "setupOnComputer": "يمكنك إعداده من الكمبيوتر الذي يشغّل Loner-Strike.",
     "signedOut": "لم يعد هذا الهاتف مسجّلًا. امسح رمز QR من «الإعدادات» على الكمبيوتر.",
     "unsafeValue": "لا يمكن إرسال هذه القيمة إلى اللعبة.",
     "gameUnreachable": "تعذّر الوصول إلى اللعبة.",

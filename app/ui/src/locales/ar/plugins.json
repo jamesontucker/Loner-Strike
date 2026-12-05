@@ -7,7 +7,7 @@
   "clear": "مسح",
   "close": "إغلاق",
   "compile": "تجميع",
-  "compilePutGameRestart": "تجميعه ووضعه في لعبتك وإعادة الخريطة",
+  "compilePutGameRestart": "تجميعه ووضعه في لعبتك وإعادة تشغيل الخريطة",
   "compileCheckPluginProblems": "جمّع لفحص البلجن. تظهر المشكلات هنا وعلى أسطرها.",
   "compileSeeCompilerSaid": "جمّع لترى ما قاله المُجمِّع.",
   "compiler": "{{plain}}\n(المُجمِّع: {{severity}} {{code}}: {{message}})",
@@ -192,7 +192,7 @@
     "game": "بلجنات اللعبة",
     "include": "ملفات include"
   },
-  "barInfo": "الحفظ يحتفظ بالنسخة السابقة («السجل»). «تجميع» يفحصه؛ و«تجربة في لعبتي» تضعه في لعبتك وتعيد الخريطة. Ctrl/⌘+S للحفظ، وCtrl/⌘+Enter للتجميع.",
+  "barInfo": "الحفظ يحتفظ بالنسخة السابقة («السجل»). «تجميع» يفحصه؛ و«تجربة في لعبتي» تضعه في لعبتك وتعيد تشغيل الخريطة. Ctrl/⌘+S للحفظ، وCtrl/⌘+Enter للتجميع.",
   "noHistory": "لا توجد نسخ سابقة بعد: تُحفظ بدءًا من أول مرة يُحفظ فيها الملف هنا.",
   "communityShareNote": "«المجتمع» لا يقبل البلجنات. لمشاركة بلجن، انشر ملف .sma الخاص به على GameBanana أو AlliedModders بنفسك ({{show}} في «المزيد»). لمشاركة وضع هنا، اصنعه في <studio>استوديو أوضاع اللعب</studio>.",
   "wholePlugin": "بلجن كامل",
@@ -205,7 +205,7 @@
     "articles": "صفحات البرمجة في ويكي AlliedModders: التحسين، والترجمات، وSQL، والمزيد.",
     "gameEvents": "الرسائل والأحداث التي يمكنك ربطها (DeathMsg، ResetHUD، …) وما تحمله.",
     "amxxDocs": "التثبيت، والإعداد، وplugins.ini، والمُجمِّع وخياراته.",
-    "forums": "اسأل في AMX Mod X ◂ Scripting Help؛ وفي Code Snippets/Tutorials أمثلة جاهزة.",
+    "forums": "اسأل في AMX Mod X ▸ Scripting Help؛ وفي Code Snippets/Tutorials أمثلة جاهزة.",
     "pawnManual": "دليل Pawn نفسه. يستخدم AMX Mod X نسخة أقدم من Pawn (3.x) مع ^ كحرف الهروب.",
     "regamedll": "مكتبة اللعبة التي يشغّلها Loner-Strike: الـ cvars والأوامر الخاصة بها. استخدم RegisterHamPlayer، لا RegisterHam(…, \"player\")، لتُربط البوتات أيضًا.",
     "reapi": "روابط ReGameDLL وأعضاؤها من البلجنات (لا يثبّته Loner-Strike بعد)."
@@ -257,7 +257,7 @@
       "stock": "stock",
       "macro": "ماكرو",
       "constant": "ثابت",
-      "enum": "enum"
+      "enum": "تعداد"
     },
     "deprecated": "مُهمل.",
     "returns": "يُرجع",

@@ -21,7 +21,7 @@
   "updateNote": {
     "updatesWaitingTheirTurnAnother": "التحديثات تنتظر دورها: يجري الآن تثبيت تحديثات خادم آخر.",
     "updatesWaiting": "تحديثات بانتظار التثبيت: {{what}}. ",
-    "automaticUpdatesAreOffFor": "التحديثات التلقائية متوقفة لهذا الخادم.",
+    "automaticUpdatesAreOffFor": "التحديثات التلقائية معطّلة لهذا الخادم.",
     "theyDidntGoInBy": "لم تُثبَّت تلقائيًا بعد 3 محاولات، لذا تنتظر الضغط على «تحديث الآن».",
     "theyGoInByThemselves": "تُثبَّت تلقائيًا عندما لا يكون أحد يلعب.",
     "uploadsOtherThanItsSettings": " عمليات الرفع (باستثناء إعداداته) تنتظر حتى يُثبَّت تحديثه.",
@@ -120,7 +120,7 @@
     "stopped": "توقف الخادم {{name}}",
     "restarting": "جارٍ إعادة تشغيل الخادم {{name}}…",
     "takeOffYourListTo": "هل تريد إزالة الخادم {{name}} من قائمتك؟ لاستعادته ستحتاج إلى دعوة جديدة من مالكه.",
-    "takeItOff": "إزالته",
+    "takeItOff": "إزالة",
     "isOffYourList": "أُزيل الخادم {{name}} من قائمتك",
     "admin": "أدمن",
     "moderator": "مشرف",
@@ -140,7 +140,7 @@
     "leaveWithoutSaving": "المغادرة دون حفظ",
     "updatingValvesServerFiles": "جارٍ تحديث ملفات خادم Valve…",
     "valvesServerFilesAreUp": "ملفات خادم Valve محدّثة",
-    "startIn": "البدء في",
+    "startIn": "وضع البدء",
     "modeTheServerStartsIn": "الوضع الذي يبدأ به الخادم",
     "reinstallLonerStrikeAndIts": "هل تريد إعادة تثبيت Loner-Strike ومودّاته على الخادم {{name}}؟ تبقى الإعدادات والأدمنية والخرائط.",
     "reinstall": "إعادة التثبيت",
@@ -178,7 +178,7 @@
     "onlyTheServersOwnerAnd": "هذا لمالك الخادم والأدمنية فقط.",
     "whatYouCanDo2": "ما يمكنك فعله:",
     "lonerStrikeUpdatesAreWaiting": "هناك تحديثات Loner-Strike بانتظار هذا الخادم. راجع <TabLink>الحالة</TabLink>.",
-    "getMaps": "الحصول على خرائط",
+    "getMaps": "تنزيل خرائط",
     "backToMaps": "العودة إلى الخرائط",
     "rules": "القواعد",
     "funEffects": "المرح والمؤثرات",
@@ -205,7 +205,7 @@
   },
   "addLoner": {
     "addingLonerStrikeTo": "جارٍ إضافة Loner-Strike إلى الخادم {{name}}…",
-    "addLonerStrikeToThis": "هل تريد إضافة Loner-Strike إلى هذا الخادم؟ سيتم تثبيت Metamod-P وAMX Mod X وReGameDLL وGame Mode Menu. كل ملف يُستبدَل يُنسخ احتياطيًا، وإزالته من «المودات» تعيدها كما كانت.",
+    "addLonerStrikeToThis": "هل تريد إضافة Loner-Strike إلى هذا الخادم؟ سيتم تثبيت Metamod-P وAMX Mod X وReGameDLL و«قائمة الأوضاع». كل ملف يُستبدَل يُنسخ احتياطيًا، وإزالته من «المودات» تعيدها كما كانت.",
     "addLonerStrike": "إضافة Loner-Strike",
     "addingLonerStrike": "جارٍ إضافة Loner-Strike…",
     "lonerStrikeIsOnThe": "Loner-Strike مثبّت على الخادم",
@@ -285,8 +285,8 @@
     "backingUpToAFile": "النسخ الاحتياطي إلى ملف واستعادة النسخ الاحتياطية والإصلاحات وحذف الخادم تتم على الكمبيوتر الذي يعمل عليه Loner-Strike."
   },
   "updates": {
-    "itUpdatesByItselfWhen": "يتحدّث تلقائيًا عندما لا يكون أحد يلعب",
-    "itUpdatesOnlyWhenYou": "لا يتحدّث إلا عند الضغط على «تحديث الآن»",
+    "itUpdatesByItselfWhen": "يُحدَّث تلقائيًا عندما لا يكون أحد يلعب",
+    "itUpdatesOnlyWhenYou": "لا يُحدَّث إلا عند الضغط على «تحديث الآن»",
     "saving": "جارٍ الحفظ…",
     "updates": "التحديثات",
     "itsLonerStrikePluginsAnd": "بلجنات Loner-Strike وعقل البوتات عليه محدّثة.",
@@ -361,15 +361,15 @@
     "checkingTheMachine": "جارٍ فحص الجهاز…",
     "everythingLonerStrikeChecksLooks": "كل ما يفحصه Loner-Strike يبدو سليمًا.",
     "good": "سليم",
-    "needsALook": "يحتاج إلى نظرة",
+    "needsALook": "يحتاج إلى مراجعة",
     "cleaningUp": "جارٍ التنظيف…",
     "fixing": "جارٍ الإصلاح…",
-    "needLook_zero": "لا شيء يحتاج إلى نظرة.",
-    "needLook_one": "أمر واحد يحتاج إلى نظرة.",
-    "needLook_two": "أمران يحتاجان إلى نظرة.",
-    "needLook_few": "{{count}} أمور تحتاج إلى نظرة.",
-    "needLook_many": "{{count}} أمرًا تحتاج إلى نظرة.",
-    "needLook_other": "{{count}} أمر تحتاج إلى نظرة."
+    "needLook_zero": "لا شيء يحتاج إلى مراجعة.",
+    "needLook_one": "أمر واحد يحتاج إلى مراجعة.",
+    "needLook_two": "أمران يحتاجان إلى مراجعة.",
+    "needLook_few": "{{count}} أمور تحتاج إلى مراجعة.",
+    "needLook_many": "{{count}} أمرًا يحتاج إلى مراجعة.",
+    "needLook_other": "{{count}} أمر يحتاج إلى مراجعة."
   },
   "maintenance": {
     "repairOrRemove": "الإصلاح أو الإزالة",
@@ -469,7 +469,7 @@
     "nothingElseOfYoursRuns": "لا يعمل شيء آخر لك على هذا الجهاز، لذا المنفذ المعتاد 27015.",
     "pickAFreePortFrom": " اختر منفذًا متاحًا من 27015 إلى 27019.",
     "name": "الاسم",
-    "likeFridayNightFrags": "مثل: فراغات ليلة الجمعة",
+    "likeFridayNightFrags": "مثل: Friday night frags",
     "shownInTheServerBrowser": "يظهر في قائمة الخوادم وفي صفحة الترحيب.",
     "game": "اللعبة",
     "setItUpLike": "الإعداد مثل",
@@ -524,7 +524,7 @@
     "letTheRightPeopleIn": "أدخِل الأشخاص المناسبين",
     "thisNetworkOnlyYourWi": "«هذه الشبكة»: شبكة Wi-Fi أو LAN الخاصة بك فقط. «أي شخص لديه العنوان»: الأصدقاء الذين ترسله إليهم. «مدرج في Steam»: أي شخص، ويُظهر عنوان الخادم علنًا (للخادم على كمبيوترك، هذا عنوان منزلك).",
     "friendsOutsideYourNetworkNeed": "الأصدقاء من خارج شبكتك يحتاجون إلى طريقة للدخول: وجّه منفذ UDP الخاص بالخادم على الراوتر، أو العبوا جميعًا عبر شبكة LAN افتراضية (ZeroTier أو Radmin VPN أو Tailscale). راجع تبويب «من يمكنه الانضمام» في الخادم.",
-    "onWindowsAllowLonerStrike": "على Windows، اسمح لـ Loner-Strike والخادم بالمرور عبر جدار الحماية عندما يُطلب ذلك، وإلا فلن يتمكن أحد من الاتصال. ضغطت «إلغاء»؟ «أمن Windows › السماح لتطبيق عبر جدار الحماية › hlds.exe»: فعّل «خاص» و«عام».",
+    "onWindowsAllowLonerStrike": "على Windows، اسمح لـ Loner-Strike والخادم بالمرور عبر جدار الحماية عندما يُطلب ذلك، وإلا فلن يتمكن أحد من الاتصال. ضغطت «إلغاء»؟ «أمان Windows › السماح لتطبيق عبر جدار الحماية › hlds.exe»: فعّل «خاص» و«عام».",
     "shareTheWorkSharedControl": "تقاسم العمل (التحكم المشترك)",
     "inviteOnlyPeopleYouTrust": "لا تدعُ إلا من تثق بهم، وابدأ بهم كمشرفين: الطرد والكتم والحظر القصير وتغيير الخريطة تكفي معظم الليالي.",
     "makeSomeoneAnAdminWhen": "اجعل أحدهم أدمن عندما يحتاج إلى تغيير الإعدادات والأوضاع والخرائط وإعادة التشغيل. «من يمكنه الانضمام» وكلمات المرور والجهاز والحذف تبقى بيدك.",
@@ -533,7 +533,7 @@
     "keepItRunningSmoothly": "أبقِه يعمل بسلاسة",
     "backUpAServerBefore": "انسخ الخادم احتياطيًا قبل التغييرات الكبيرة («الحالة» ثم «نسخ هذا الخادم احتياطيًا»)، واحتفظ بنسخة في مكان آخر. «الإعدادات › النسخ الاحتياطي والاستعادة» يحفظ كل شيء دفعة واحدة.",
     "botsCostCpuOnA": "البوتات تستهلك المعالج: على جهاز صغير، قلّل البوتات أو ألغِها حين لا يلعب أحد («البوتات تلعب على الخادم الفارغ»).",
-    "aDailyRestartKeepsA": "إعادة التشغيل اليومية تُبقي الخادم الذي يعمل طويلًا منتعشًا («الحالة» ثم «إعادة تشغيل يومية»).",
+    "aDailyRestartKeepsA": "إعادة التشغيل اليومية تُبقي الخادم الذي يعمل لفترات طويلة سلسًا ومستقرًا («الحالة» ثم «إعادة تشغيل يومية»).",
     "dontGiveEveryoneAdminA": "لا تعطِ الجميع صلاحية أدمن: قلة موثوقة بالدور المناسب أفضل من حشد يملك كل الصلاحيات."
   },
   "whereToHost": {
@@ -595,7 +595,7 @@
     "inLast24hBrain": "في آخر 24 ساعة: {{recent}}، والمسجّل إجمالًا: {{total}} (من سجل انهيارات عقل البوتات)."
   },
   "fastdlMirror": {
-    "fastDownloadsAreOff": "التنزيل السريع متوقف",
+    "fastDownloadsAreOff": "التنزيل السريع معطّل",
     "savedPlayersDownloadFromThe": "تم الحفظ. سينزّل اللاعبون من المرآة بدءًا من الخريطة التالية.",
     "turningTheMirrorOff": "جارٍ إيقاف المرآة…",
     "pointingTheServerAtThe": "جارٍ توجيه الخادم إلى المرآة…",
@@ -713,7 +713,7 @@
     "overview": "نظرة عامة",
     "whoCanJoin": "من يمكنه الانضمام",
     "health": "الحالة",
-    "rotationExtras": "الدورة والإضافات",
+    "rotationExtras": "الدورة والملحقات",
     "spectatorsDemos": "المشاهدون والديمو",
     "websiteDownloadsDiscord": "الموقع والتنزيلات وDiscord",
     "modes": "الأوضاع",
@@ -735,7 +735,7 @@
     "communityContent": "محتوى المجتمع",
     "server": "الخادم",
     "game": "اللعبة",
-    "people": "الأشخاص",
+    "people": "الناس",
     "library": "المكتبة",
     "aiVoice": "الذكاء الاصطناعي والصوت"
   },
@@ -786,7 +786,7 @@
     },
     "fail2ban": {
       "label": "fail2ban يبطئ تخمين تسجيل الدخول",
-      "why": "البوتات تحاول الدخول عبر SSH طوال اليوم. يحظر fail2ban العنوان بعد بضع محاولات فاشلة."
+      "why": "برامج آلية على الإنترنت تحاول الدخول عبر SSH طوال اليوم. يحظر fail2ban العنوان بعد بضع محاولات فاشلة."
     },
     "reboot": {
       "label": "لا إعادة تشغيل معلّقة",
