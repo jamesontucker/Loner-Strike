@@ -9,6 +9,7 @@ import { getJsonAt, ON_THIS_COMPUTER, postJson, useActions } from "../api";
 import { Info, Segmented, useConfirm, useToast } from "../ui";
 import { serverText, tr, type Vars } from "../i18n";
 import { ModelLine, Progress, size, type Line } from "./SmarterChat";
+import { VoiceChoice, type VoiceChoiceInfo } from "./VoiceChoice";
 import { keyFromCode, keyLabel, MOUSE } from "./tools/playercfg/catalog";
 import "./PlayVoice.css";
 
@@ -42,6 +43,8 @@ type Status = {
   log: string[];
   silent: boolean;
   error: { error: string } | null;
+  /** the language and speech model (voice.rs), shared with servers' voice */
+  choice?: VoiceChoiceInfo;
 };
 type Mic = { name: string; default: boolean };
 type Reply = Omit<Partial<Status>, "error"> & { error?: string | { error: string } | null };
@@ -228,11 +231,13 @@ function PlayVoiceBlock() {
         </div>
 
         {(!st.installed || st.installing) && (
-          <ModelLine name={tr("misc:voice.models")} bytes={st.model_bytes} needs={tx("englishOnly")}>
+          <ModelLine name={tr("misc:voice.models")} bytes={st.model_bytes}>
             {st.installing && <Progress percent={Math.round(st.progress * 100)} text={tr("misc:voice.installingPct", { pct: Math.round(st.progress * 100), size: size(st.model_bytes) })} />}
             <p className="muted small-note">{tr("misc:voice.sharedNote")}</p>
           </ModelLine>
         )}
+
+        <VoiceChoice choice={st.choice} onChange={load} disabled={saving} />
 
         {st.mode === "ptt" && (
           <div className="row between setting-line pv-row">

@@ -35,6 +35,7 @@ in-game Quick bar (quick actions while playing), and the built-in Radio.
 - `welcome.messagePlaceholder`: "gl hf" = good luck, have fun; use the gamer greeting of your language.
 - `welcome.messageNote_*`: `{{count}}` characters left. `welcome.size`: bytes.
 - `voice.note`: the quoted lines are examples of spoken commands bots understand (English speech).
+- `voiceChoice.*`: the language a player talks to the bots in, and the speech model (Whisper). "Base" and "Small" are the models' names: keep them. `auto` shows the app's language name in `{{name}}`. `recommended` is the same tag as AI Conversation's Light/Full choice. `voice.outdated` / `voice.update`: a Linux server whose voice was set up with the language or model picked before, and the button that sets it up again.
 - `files.and`: joins a list; `{{list}}` = comma list, `{{last}}` = last item. `files.ofN`: "(2 of 5)". `files.waiting`: `{{whose}}` = names of games/servers.
 - `files.core` / `files.foundation`: names of updatable parts.
 - `quick.*`: compact Quick bar buttons; keep very short. `quick.stopRec` keeps the ● dot. `quick.more2`: "More" button. `quick.you`/`round`/`map`/`bots`: tiny group labels. `quick.theDifficulty`/`theStyle` fill `{{what}}` in `quick.changing`.

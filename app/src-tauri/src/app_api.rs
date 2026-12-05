@@ -73,6 +73,9 @@ pub struct Settings {
     /// Play voice: voice commands to the bots from the host's microphone (playvoice.rs)
     #[serde(default)]
     pub play_voice: crate::playvoice::Prefs,
+    /// voice commands' language and speech model, for Play voice and servers here (voice.rs)
+    #[serde(default)]
+    pub voice: crate::voice::Prefs,
 }
 
 /// A new phone access key.

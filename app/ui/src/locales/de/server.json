@@ -1805,7 +1805,8 @@
     "turnOffFailed": "Konnte Voice auf dem Server nicht ausschalten ({{reason}}). Versuch es nochmal; klappt es weiterhin nicht, schau dir das Panel „Sicherheit und Zustand“ des Servers an.",
     "voiceDidntStartTryTurning": "Voice ist nicht gestartet ({{reason}}). Schalte es aus und wieder ein oder entferne es und installier es neu.",
     "voiceOnALinuxServer": "Voice auf einem Linux-Server wird auf seiner Seite eingerichtet.",
-    "stillSettingUp": "Sprache wird auf dem Server noch eingerichtet. Warte, bis das fertig ist."
+    "stillSettingUp": "Sprache wird auf dem Server noch eingerichtet. Warte, bis das fertig ist.",
+    "unknownLanguage": "Diese Sprache kennen die Sprachbefehle nicht."
   },
   "webstatus": {
     "couldntSaveTheDiscordLink": "Konnte die Discord-Verknüpfung nicht speichern ({{reason}}).",

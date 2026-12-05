@@ -232,7 +232,7 @@
     "heard": "What it heard (its log)",
     "removeOnComputer": "To remove it, use the computer running Loner-Strike.",
     "models": "Speech and understanding models",
-    "limits": "English only for now. Only teammates' voice reaches the bots.",
+    "limits": "Only teammates' voice reaches the bots.",
     "installSize": "Install ({{size}})",
     "installingPct": "Installing… {{pct}}% of {{size}}",
     "installedShort": "Bot voice commands installed.",
@@ -246,7 +246,9 @@
       "models": "Downloading the models to the server… {{pct}}% of {{size}}",
       "start": "Starting voice on the server…",
       "off": "Removing voice from the server…"
-    }
+    },
+    "outdated": "Voice on this server still uses the language or speech model picked before.",
+    "update": "Update the server"
   },
   "playVoice": {
     "use": "Talk to the bots",
@@ -268,7 +270,6 @@
     "silentWindows": "No sound from the microphone. Check it isn't muted, and that Windows lets apps use it (Settings, Privacy, Microphone).",
     "unsupported": "Voice commands from your microphone work in the Windows and Mac apps.",
     "noProgram": "This copy of Loner-Strike doesn't include the voice program. Reinstalling the app should fix it.",
-    "englishOnly": "English only for now.",
     "key": "Push-to-talk key",
     "keyIsVoice": "Your voice key in the game, so it feels the same (it still talks to other players too).",
     "keyOther": "Your voice key in the game is {{key}}; this one talks to other players too.",
@@ -289,6 +290,21 @@
     "askFirstPtt": "Push to talk puts a key bind in your userconfig.cfg.",
     "askInstall": "It needs the speech models first ({{size}}), installed once for this computer and shared with your servers' voice.",
     "turnOn": "Turn on"
+  },
+  "voiceChoice": {
+    "language": "Language you speak",
+    "languageInfo": "Voice commands understand this language. Automatic follows the app's language. It's set, not guessed for each line, because a guess from a few words is often wrong. One choice for your own games and your servers on this computer; a Linux server gets it when voice is set up there.",
+    "auto": "Automatic ({{name}})",
+    "asSaid": "Lines in this language go to the bots as you say them.",
+    "model": "Speech model",
+    "base": "Base",
+    "small": "Small",
+    "baseInfo": "Fast: hears a short line in well under a second on most computers, and the smaller download. The right pick for most players.",
+    "smallInfo": "More accurate, mostly with game noise in the background and in languages Base often gets wrong, but about three times slower and a bigger download. For strong computers.",
+    "smallSlow": "On this computer Small may take a few seconds to hear each line. Base is faster.",
+    "recommended": "Recommended for this PC",
+    "downloaded": "Downloaded",
+    "notDownloaded": "Downloads when picked"
   },
   "files": {
     "parts_one": "{{count}} part",

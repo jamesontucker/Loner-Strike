@@ -1,6 +1,10 @@
 //! What Whisper heard, tidied for the bots: site letters it writes as words ("rush be"), bot
 //! names it hears a little wrong ("Derrick" for Derek), fillers ("uh", "yo bro"), the same call
 //! said three times. The bot chat (gm_botchat) does the understanding.
+//!
+//! In every language (lang.rs): fillers, the same call said again, bot names put right (written
+//! in Cyrillic too: "Дерек" is Derek). English only: the site letters and the understanding
+//! model's commands (with_intent), which are English; other languages go to the bots as said.
 
 use regex::Regex;
 use std::sync::OnceLock;
@@ -12,29 +16,52 @@ struct Fixes {
     tail: Regex,
 }
 
-fn fixes() -> &'static Fixes {
-    static F: OnceLock<Fixes> = OnceLock::new();
-    F.get_or_init(|| {
+/// A language's fixes (English's for a language it doesn't know).
+fn fixes(lang: &str) -> &'static Fixes {
+    static F: OnceLock<Vec<(&'static str, Fixes)>> = OnceLock::new();
+    let all = F.get_or_init(|| {
         let r = |p: &str| Regex::new(p).unwrap();
         let verbs = "to|rush|go|at|on|in|hit|take|rotate|site|bombsite|stack|push|retake|plant|smoke|flash|fake";
-        Fixes {
-            rules: vec![
-                (r(r"(?i)\brush(?:ay|a)\b"), "rush A"),
-                (r(&format!(r"(?i)\b({verbs})\s+(?:be|bee)\b")), "$1 B"),
-                (r(&format!(r"(?i)\b({verbs})\s+(?:a|ay|eh)(\s*(?:[.,!?]|$))")), "$1 A$2"),
-                (r(r"(?i)\bbomb ?sight\b"), "bombsite"),
-                (r(r"(?i)\bbon ?sight\b"), "bombsite"),
-            ],
-            filler: r(r"(?i)\b(?:uh+|um+|erm+|uhm+|hmm+)\b,?\s*|\b(?:like|you know|i mean),\s*"),
-            lead: r(r"(?i)^(?:(?:yo|bro|dude|ok so|okay so|so|hey|man)\b[\s,]*)+"),
-            tail: r(r"(?i)(?:[\s,]+(?:bro|dude|man|yo))+$"),
-        }
-    })
+        crate::lang::ALL
+            .iter()
+            .map(|&l| {
+                // (Chinese has no spaces between words: no word edges to look for)
+                let (b, sep) = if l == "zh" { ("", r"[\s,，、]") } else { (r"\b", r"[\s,]") };
+                let fixes = Fixes {
+                    rules: if l == "en" {
+                        vec![
+                            (r(r"(?i)\brush(?:ay|a)\b"), "rush A"),
+                            (r(&format!(r"(?i)\b({verbs})\s+(?:be|bee)\b")), "$1 B"),
+                            (r(&format!(r"(?i)\b({verbs})\s+(?:a|ay|eh)(\s*(?:[.,!?]|$))")), "$1 A$2"),
+                            (r(r"(?i)\bbomb ?sight\b"), "bombsite"),
+                            (r(r"(?i)\bbon ?sight\b"), "bombsite"),
+                        ]
+                    } else {
+                        Vec::new()
+                    },
+                    filler: if l == "en" {
+                        r(r"(?i)\b(?:uh+|um+|erm+|uhm+|hmm+)\b,?\s*|\b(?:like|you know|i mean),\s*")
+                    } else {
+                        r(&format!(r"(?i){b}(?:{}){b}[,，]?\s*", crate::lang::fillers(l)))
+                    },
+                    lead: r(&format!(r"(?i)^(?:(?:{}){b}{sep}*)+", crate::lang::lead_words(l))),
+                    // (a clause that's only one of them goes too: "..., né.")
+                    tail: r(&format!(r"(?i)(?:(?:^|{sep}+)(?:{}){b})+$", crate::lang::tail_words(l))),
+                };
+                (l, fixes)
+            })
+            .collect()
+    });
+    all.iter().find(|(l, _)| *l == lang).or_else(|| all.first()).map(|(_, f)| f).unwrap()
 }
 
 /// Whisper's empty or made-up lines on silence and noise: dropped.
-pub fn junk(text: &str) -> bool {
-    let t = text.trim().trim_matches(|c: char| ".!?,".contains(c)).to_lowercase();
+pub fn junk(text: &str, lang: &str) -> bool {
+    // (Turkish's İ lowercases with a dot over it: dropped, so "izlediğiniz" matches)
+    let t = text.trim().trim_matches(|c: char| ".!?,¡¿。！？，…".contains(c)).to_lowercase().replace('\u{307}', "");
+    if crate::lang::made_up(lang).contains(&t.as_str()) || crate::lang::CREDITS.iter().any(|c| t.contains(c)) {
+        return true;
+    }
     // (a sound, not words: "Mm-.", "Hmm", "Uh")
     let letters: String = t.chars().filter(|c| c.is_alphabetic()).collect();
     let mumble = !letters.is_empty() && letters.len() <= 4 && ["m", "h", "u", "a", "e", "o"].iter().any(|s| letters.starts_with(s))
@@ -47,9 +74,9 @@ pub fn junk(text: &str) -> bool {
         || ["you", "thank you", "thanks for watching", "bye", "blank_audio", "silence", "music"].contains(&t.as_str())
 }
 
-fn callouts(text: &str) -> String {
+fn callouts(text: &str, lang: &str) -> String {
     let mut t = text.to_string();
-    for (re, to) in &fixes().rules {
+    for (re, to) in &fixes(lang).rules {
         t = re.replace_all(&t, *to).into_owned();
     }
     t
@@ -125,14 +152,16 @@ fn fix_names(text: &str, parts: &[String]) -> String {
             if seen > 2 {
                 break;
             }
-            let lw = core.to_lowercase();
-            if COMMON.contains(&lw.as_str()) || core.len() < 3 || parts.iter().any(|p| p.eq_ignore_ascii_case(&core)) {
+            // (a name Whisper wrote in Cyrillic is matched as Latin letters: "Дерек", Derek)
+            let lw = crate::lang::latin(&core);
+            if COMMON.contains(&lw.as_str()) || lw.chars().count() < 3 || parts.iter().any(|p| p.eq_ignore_ascii_case(&core)) {
                 continue;
             }
             let hit = parts.iter().find(|p| {
                 let pl = p.to_lowercase();
                 pl.chars().next() == lw.chars().next()
-                    && (sound_key(&core) == sound_key(p) || edits(&lw, &pl) <= if p.len() <= 5 { 1 } else { 2 })
+                    // (by sound only from 4 letters: Turkish "gel" sounds like Gill)
+                    && ((lw.chars().count() >= 4 && sound_key(&lw) == sound_key(p)) || edits(&lw, &pl) <= if p.len() <= 5 { 1 } else { 2 })
             });
             if let Some(p) = hit {
                 *w = w.replace(&core, p);
@@ -143,7 +172,7 @@ fn fix_names(text: &str, parts: &[String]) -> String {
     let mut out = String::new();
     let mut clause = String::new();
     for ch in text.chars() {
-        if ",.!?".contains(ch) {
+        if ",.!?，。！？、".contains(ch) {
             out.push_str(&fix_clause(&clause));
             out.push(ch);
             clause.clear();
@@ -162,19 +191,22 @@ fn key(c: &str) -> String {
 }
 
 /// Fillers out, repeats said once: "Uh, rush be, rush be, rush be, guys." -> "Rush B."
-fn tidy(text: &str) -> String {
-    let f = fixes();
+fn tidy(text: &str, lang: &str) -> String {
+    let f = fixes(lang);
     let text = f.filler.replace_all(text, "").into_owned();
+    const ENDS: [char; 6] = ['.', '!', '?', '。', '！', '？'];
+    // (Chinese: its own commas, and no space after them)
+    let (commas, join): (&[char], &str) = if lang == "zh" { (&[',', '，', '、'], "，") } else { (&[','], ", ") };
     let mut sentences: Vec<String> = Vec::new();
     let mut rest = text.trim();
     while !rest.is_empty() {
-        let cut = rest.find(['.', '!', '?']).map(|i| i + 1).unwrap_or(rest.len());
+        let cut = rest.find(ENDS).map(|i| i + rest[i..].chars().next().map_or(1, char::len_utf8)).unwrap_or(rest.len());
         let s = &rest[..cut];
         rest = rest[cut..].trim_start();
-        let body = s.trim_end_matches(['.', '!', '?', ' ']);
+        let body = s.trim_end_matches(|c: char| ENDS.contains(&c) || c == ' ');
         let end = s[body.len()..].trim().chars().next().map(String::from).unwrap_or_default();
         let mut clauses: Vec<String> = Vec::new();
-        for c in body.split(',') {
+        for c in body.split(commas) {
             let c = f.lead.replace(c.trim(), "").into_owned();
             let c = f.tail.replace(c.trim(), "").trim().to_string();
             if !c.is_empty() && clauses.last().map(|l| key(l) != key(&c)).unwrap_or(true) {
@@ -184,23 +216,32 @@ fn tidy(text: &str) -> String {
         if clauses.is_empty() {
             continue;
         }
-        let sent = format!("{}{}", clauses.join(", "), end);
+        let sent = format!("{}{}", clauses.join(join), end);
         if sentences.last().map(|l| key(l) != key(&sent)).unwrap_or(true) {
             sentences.push(sent);
         }
     }
-    let t = sentences.join(" ");
+    let t = sentences.join(if lang == "zh" { "" } else { " " });
     let mut c = t.chars();
     match c.next() {
-        Some(first) => first.to_uppercase().collect::<String>() + c.as_str(),
-        None => t,
+        // (not in Turkish, whose capital i is İ)
+        Some(first) if lang != "tr" => first.to_uppercase().collect::<String>() + c.as_str(),
+        _ => t,
     }
 }
 
-/// The whole tidy-up, and safe to put in quotes on a console line.
-pub fn clean(text: &str, name_parts: &[String]) -> String {
-    let t = tidy(&fix_names(&callouts(text.trim()), name_parts));
-    t.replace('"', "'").replace(';', ",").chars().filter(|c| !c.is_control()).take(120).collect()
+/// The whole tidy-up, and safe to put in quotes on a console line: at most 120 letters and 190
+/// bytes (about what chat shows: 85 Cyrillic letters, 60 Chinese).
+pub fn clean(text: &str, name_parts: &[String], lang: &str) -> String {
+    let t = tidy(&fix_names(&callouts(text.trim(), lang), name_parts), lang);
+    let mut out = String::new();
+    for c in t.replace('"', "'").replace(';', ",").chars().filter(|c| !c.is_control()).take(120) {
+        if out.len() + c.len_utf8() > 190 {
+            break;
+        }
+        out.push(c);
+    }
+    out
 }
 
 // ---- the understanding model's answers ---------------------------------------------------------
@@ -228,7 +269,12 @@ fn command_re() -> &'static Regex {
 /// What goes to the bots for a line, given the understanding model's answer: its command
 /// when it's one the bot chat knows (names put right, "release" said as "nvm"); otherwise,
 /// and for "nothing" (chatter, trash talk), the words as heard, so the bots still react.
-pub fn with_intent(heard: &str, answer: Option<&str>, name_parts: &[String]) -> String {
+/// Only for English: the model and the checks below know English words, so in any other
+/// language the words go as heard (the bot chat understands them there).
+pub fn with_intent(heard: &str, answer: Option<&str>, name_parts: &[String], lang: &str) -> String {
+    if lang != "en" {
+        return heard.to_string();
+    }
     let Some(a) = answer.map(|a| a.trim().to_lowercase()) else { return heard.to_string() };
     if a == "nothing" || a.is_empty() || !command_re().is_match(&a) {
         return heard.to_string();
@@ -357,41 +403,110 @@ mod tests {
             ("Okay so, Andray, drop me your gun.", "Andre, drop me your gun."),
             ("Bomb sight A.", "Bombsite A."),
         ] {
-            assert_eq!(clean(heard, &n), want, "{heard}");
+            assert_eq!(clean(heard, &n, "en"), want, "{heard}");
         }
     }
 
     #[test]
     fn uses_the_models_command_only_when_it_is_one() {
         let n = names();
-        assert_eq!(with_intent("Can somebody get over to B real quick", Some("go b"), &n), "go b");
-        assert_eq!(with_intent("Yo Gil hold mid for me", Some("gil, go mid"), &n), "Gill, go mid");
-        assert_eq!(with_intent("Never mind", Some("release"), &n), "nvm");
-        assert_eq!(with_intent("You're trash", Some("nothing"), &n), "You're trash");
-        assert_eq!(with_intent("Anyone play Warcraft 3", Some("fake warcraft"), &n), "Anyone play Warcraft 3");
-        assert_eq!(with_intent("Money and HP?", Some("money? and hp?"), &n), "money? and hp?");
-        assert_eq!(with_intent("Two long", Some("2 long"), &n), "2 long");
-        assert_eq!(with_intent("Rush B", None, &n), "Rush B");
+        assert_eq!(with_intent("Can somebody get over to B real quick", Some("go b"), &n, "en"), "go b");
+        assert_eq!(with_intent("Yo Gil hold mid for me", Some("gil, go mid"), &n, "en"), "Gill, go mid");
+        assert_eq!(with_intent("Never mind", Some("release"), &n, "en"), "nvm");
+        assert_eq!(with_intent("You're trash", Some("nothing"), &n, "en"), "You're trash");
+        assert_eq!(with_intent("Anyone play Warcraft 3", Some("fake warcraft"), &n, "en"), "Anyone play Warcraft 3");
+        assert_eq!(with_intent("Money and HP?", Some("money? and hp?"), &n, "en"), "money? and hp?");
+        assert_eq!(with_intent("Two long", Some("2 long"), &n, "en"), "2 long");
+        assert_eq!(with_intent("Rush B", None, &n, "en"), "Rush B");
         // ("guys" says it's for everyone: kept, so more than one answers)
-        assert_eq!(clean("Yo, what's up guys?", &n), "What's up guys?");
+        assert_eq!(clean("Yo, what's up guys?", &n, "en"), "What's up guys?");
         // (small talk the model took for an order stays as it was said)
-        assert_eq!(with_intent("Don't be shy, Kale, tell me.", Some("kale, drop me your gun"), &n), "Don't be shy, Kale, tell me.");
-        assert_eq!(with_intent("What time is it where you guys are", Some("where are you?"), &n), "What time is it where you guys are");
-        assert_eq!(with_intent("Kale, where are you at", Some("kale, where are you?"), &n), "kale, where are you?");
-        assert_eq!(with_intent("Someone throw me a rifle", Some("drop me your gun"), &n), "drop me your gun");
-        assert_eq!(with_intent("Tell me a bedtime story", Some("come here"), &n), "Tell me a bedtime story");
-        assert_eq!(with_intent("The fuck through that flash?", Some("flash for me"), &n), "The fuck through that flash?");
-        assert_eq!(with_intent("Use good maxing.", Some("go defuse"), &n), "Use good maxing.");
-        assert_eq!(with_intent("Do a little dance, jump up and down and be silly.", Some("go a slow and jump and the bomb"), &n), "Do a little dance, jump up and down and be silly.");
-        assert_eq!(with_intent("Can someone flash for me?", Some("flash for me"), &n), "flash for me");
+        assert_eq!(with_intent("Don't be shy, Kale, tell me.", Some("kale, drop me your gun"), &n, "en"), "Don't be shy, Kale, tell me.");
+        assert_eq!(with_intent("What time is it where you guys are", Some("where are you?"), &n, "en"), "What time is it where you guys are");
+        assert_eq!(with_intent("Kale, where are you at", Some("kale, where are you?"), &n, "en"), "kale, where are you?");
+        assert_eq!(with_intent("Someone throw me a rifle", Some("drop me your gun"), &n, "en"), "drop me your gun");
+        assert_eq!(with_intent("Tell me a bedtime story", Some("come here"), &n, "en"), "Tell me a bedtime story");
+        assert_eq!(with_intent("The fuck through that flash?", Some("flash for me"), &n, "en"), "The fuck through that flash?");
+        assert_eq!(with_intent("Use good maxing.", Some("go defuse"), &n, "en"), "Use good maxing.");
+        assert_eq!(with_intent("Do a little dance, jump up and down and be silly.", Some("go a slow and jump and the bomb"), &n, "en"), "Do a little dance, jump up and down and be silly.");
+        assert_eq!(with_intent("Can someone flash for me?", Some("flash for me"), &n, "en"), "flash for me");
     }
 
     #[test]
     fn drops_junk() {
-        assert!(junk(" [BLANK_AUDIO]"));
-        assert!(junk("Thank you."));
-        assert!(junk("Mm-.") && junk("Hmm") && junk("Uh."));
-        assert!(!junk("Ok") && !junk("Go") && !junk("Eco"));
-        assert!(!junk("Rush B."));
+        assert!(junk(" [BLANK_AUDIO]", "en"));
+        assert!(junk("Thank you.", "en"));
+        assert!(junk("Mm-.", "en") && junk("Hmm", "en") && junk("Uh.", "en"));
+        assert!(!junk("Ok", "en") && !junk("Go", "en") && !junk("Eco", "en"));
+        assert!(!junk("Rush B.", "en"));
+    }
+
+    #[test]
+    fn other_languages_get_a_light_cleanup() {
+        let n = names();
+        for (lang, heard, want) in [
+            ("de", "Äh, Derrick, folg mir, folg mir.", "Derek, folg mir."),
+            ("de", "Alter, kommt her, Digga.", "Kommt her."),
+            ("es", "Eh, Gil, ven aquí, tío.", "Gill, ven aquí."),
+            ("lv", "Nu, sekojiet man, sekojiet man.", "Sekojiet man."),
+            ("pl", "Yyy, Kale, chodź tu, ziom.", "Kale, chodź tu."),
+            ("pt", "Mano, me passa a AWP, né.", "Me passa a AWP."),
+            ("ru", "Ну, Дерек, иди сюда.", "Derek, иди сюда."),
+            ("tr", "Kanka, buraya gel, buraya gel.", "buraya gel."),
+            ("uk", "Ну, Гілл, всі за мною.", "Gill, всі за мною."),
+            ("zh", "嗯，大家跟我走，大家跟我走。", "大家跟我走。"),
+        ] {
+            assert_eq!(clean(heard, &n, lang), want, "{lang}: {heard}");
+        }
+        // (English's own fixes stay English: "be" is a word in other languages' lines)
+        assert_eq!(clean("Rush be.", &n, "de"), "Rush be.");
+        // (long lines stop at what chat shows, between letters)
+        let long = "Все за мной на точку Б, быстро, ".repeat(10);
+        let c = clean(&long, &n, "ru");
+        assert!(c.len() <= 190 && c.chars().count() <= 120, "{c}");
+    }
+
+    #[test]
+    fn no_model_orders_outside_english() {
+        let n = names();
+        // (whatever the understanding model answers, a line in another language goes as said)
+        for (lang, heard) in [
+            ("de", "Erzähl mir eine Geschichte"),
+            ("es", "Cuéntame una historia"),
+            ("lv", "Pastāsti man stāstu"),
+            ("pl", "Opowiedz mi historię"),
+            ("pt", "Me conta uma história"),
+            ("ru", "Расскажи мне историю"),
+            ("tr", "Bana bir hikaye anlat"),
+            ("uk", "Розкажи мені історію"),
+            ("zh", "给我讲个故事"),
+        ] {
+            for answer in [Some("come here"), Some("follow me"), Some("kale, drop me your gun"), Some("go b"), Some("nothing"), None] {
+                assert_eq!(with_intent(heard, answer, &n, lang), heard, "{lang}: {answer:?}");
+            }
+        }
+    }
+
+    #[test]
+    fn drops_made_up_lines_in_every_language() {
+        for (lang, line) in [
+            ("de", "Untertitel im Auftrag des ZDF, 2021"),
+            ("de", "Danke fürs Zuschauen!"),
+            ("es", "¡Gracias por ver el video!"),
+            ("pl", "Napisy stworzone przez społeczność Amara.org"),
+            ("pt", "Obrigado por assistir."),
+            ("ru", "Субтитры сделал DimaTorzok"),
+            ("ru", "Продолжение следует..."),
+            ("tr", "İzlediğiniz için teşekkürler."),
+            ("uk", "Дякую за перегляд!"),
+            ("zh", "字幕由Amara.org社区提供"),
+            ("zh", "谢谢观看。"),
+            ("lv", "Paldies par uzmanību!"),
+        ] {
+            assert!(junk(line, lang), "{lang}: {line}");
+        }
+        for (lang, line) in [("de", "Folgt mir"), ("ru", "Иди сюда"), ("zh", "过来"), ("tr", "Buraya gel"), ("es", "Ven aquí")] {
+            assert!(!junk(line, lang), "{lang}: {line}");
+        }
     }
 }

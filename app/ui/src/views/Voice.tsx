@@ -9,6 +9,7 @@ import type { ServerInfo } from "../types";
 import { BusyButton, Info, LoadError, SectionHead, Skeleton, useConfirm, useToast } from "../ui";
 import { tr, serverText } from "../i18n";
 import { AiConvPanel, ModelLine, Progress, size, type Line } from "./SmarterChat";
+import { VoiceChoice, type VoiceChoiceInfo } from "./VoiceChoice";
 
 /** A Linux server's voice setup while it runs: its step and how far the downloads are. */
 type Setup = { on: boolean; step: string; percent: number | null };
@@ -30,6 +31,10 @@ type Status = {
   setup_failed?: { error: string } | null;
   /** this computer: servers that turn on when the install is done */
   turn_on?: string[];
+  /** a Linux server set up with another language or speech model than the one picked now */
+  outdated?: boolean;
+  /** the language and speech model (voice.rs), one choice for this computer */
+  choice?: VoiceChoiceInfo;
 };
 type Reply = Partial<Status> & { ok?: boolean; error?: string };
 
@@ -182,6 +187,15 @@ export function Voice({ server }: { server: ServerInfo }) {
         }
         footer={
           <>
+            <VoiceChoice choice={st.choice} onChange={load} disabled={!!setup || saving} />
+            {st.outdated && !setup && (
+              <div className="row between setting-line">
+                <p className="sc-status warn">{tr("misc:voice.outdated")}</p>
+                <button type="button" className="btn small" disabled={saving} onClick={() => save(true)}>
+                  {tr("misc:voice.update")}
+                </button>
+              </div>
+            )}
             {(st.enabled || st.error) && st.log.length > 0 && (
               <details className="advanced">
                 <summary>{tr("misc:voice.heard")}</summary>

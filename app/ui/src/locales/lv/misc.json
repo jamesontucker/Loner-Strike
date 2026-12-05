@@ -234,7 +234,7 @@
     "heard": "Ko tas dzirdēja (žurnāls)",
     "removeOnComputer": "Lai to noņemtu, izmanto datoru, kurā darbojas Loner-Strike.",
     "models": "Runas un izpratnes modeļi",
-    "limits": "Pagaidām tikai angliski. Botus sasniedz tikai komandas biedru balss.",
+    "limits": "Botus sasniedz tikai komandas biedru balss.",
     "installSize": "Instalēt ({{size}})",
     "installingPct": "Instalē… {{pct}}% no {{size}}",
     "installedShort": "Botu balss komandas instalētas.",
@@ -248,7 +248,9 @@
       "models": "Lejupielādē modeļus serverī… {{pct}}% no {{size}}",
       "start": "Palaiž balsi serverī…",
       "off": "Noņem balsi no servera…"
-    }
+    },
+    "outdated": "Balss šajā serverī joprojām izmanto iepriekš izvēlēto valodu vai runas modeli.",
+    "update": "Atjaunināt serveri"
   },
   "playVoice": {
     "use": "Runāt ar botiem",
@@ -270,7 +272,6 @@
     "silentWindows": "No mikrofona nenāk skaņa. Pārbaudi, vai tas nav izslēgts un vai Windows ļauj lietotnēm to izmantot (Iestatījumi > Konfidencialitāte > Mikrofons).",
     "unsupported": "Balss komandas ar mikrofonu darbojas Windows un Mac lietotnēs.",
     "noProgram": "Šajā Loner-Strike kopijā nav balss programmas. Lietotnes pārinstalēšanai vajadzētu to salabot.",
-    "englishOnly": "Pagaidām tikai angliski.",
     "key": "Runāšanas taustiņš",
     "keyIsVoice": "Tavs balss taustiņš spēlē, lai sajūta būtu tāda pati (tas joprojām runā arī ar citiem spēlētājiem).",
     "keyOther": "Tavs balss taustiņš spēlē ir {{key}}; šis arī runā ar citiem spēlētājiem.",
@@ -291,6 +292,21 @@
     "askFirstPtt": "\"Nospied, lai runātu\" ieraksta taustiņa piesaisti tavā userconfig.cfg.",
     "askInstall": "Vispirms vajag runas modeļus ({{size}}), ko instalē vienreiz šim datoram un kas kopīgi ar tavu serveru balss funkciju.",
     "turnOn": "Ieslēgt"
+  },
+  "voiceChoice": {
+    "language": "Valoda, kurā runā",
+    "languageInfo": "Balss komandas saprot šo valodu. Automātiski seko lietotnes valodai. Tā ir iestatīta, nevis minēta katrai frāzei, jo minējums pēc dažiem vārdiem bieži ir kļūdains. Viena izvēle tavām spēlēm un taviem serveriem šajā datorā; Linux serveris to saņem, kad tajā iestata balsi.",
+    "auto": "Automātiski ({{name}})",
+    "asSaid": "Frāzes šajā valodā nonāk pie botiem tieši tā, kā tu tās saki.",
+    "model": "Runas modelis",
+    "base": "Base",
+    "small": "Small",
+    "baseInfo": "Ātrs: saprot īsu frāzi krietni zem sekundes lielākajā daļā datoru, un mazāka lejupielāde. Piemērotākais vairumam spēlētāju.",
+    "smallInfo": "Precīzāks, īpaši ar spēles troksni fonā un valodās, kurās Base bieži kļūdās, bet apmēram trīs reizes lēnāks un lielāka lejupielāde. Jaudīgiem datoriem.",
+    "smallSlow": "Šajā datorā Small katras frāzes saprašanai var vajadzēt dažas sekundes. Base ir ātrāks.",
+    "recommended": "Ieteicams šim datoram",
+    "downloaded": "Lejupielādēts",
+    "notDownloaded": "Lejupielādē, kad izvēlas"
   },
   "files": {
     "parts_zero": "{{count}} daļas",

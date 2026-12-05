@@ -14,6 +14,7 @@ import { Addons } from "./views/Addons";
 import { AppSettings, noteUpdateChecked } from "./views/AppSettings";
 import { Bots } from "./views/Bots";
 import { SmarterChat } from "./views/SmarterChat";
+import { useVoiceAppLang } from "./views/VoiceChoice";
 import { Radio, RadioButton } from "./views/Radio";
 import { Friends } from "./views/Friends";
 import { Maps, NoPicture } from "./views/Maps";
@@ -93,6 +94,8 @@ export default function App() {
 }
 
 function Shell() {
+  // (voice commands on Automatic follow the app's language: voice.rs is told it)
+  useVoiceAppLang();
   const { t } = useT("nav");
   const { state, reconnecting, lost, refresh } = useGameState();
   const { section, server: openServer, moreOpen, setupOpen, setupIntro, setupLater, go, openServer: enterServer, openServerTab, setMoreOpen, setSetupOpen, laterSetup } = useNav();

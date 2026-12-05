@@ -230,7 +230,7 @@
     "heard": "它听到了什么（日志）",
     "removeOnComputer": "要移除它，请使用运行 Loner-Strike 的电脑。",
     "models": "语音识别和理解模型",
-    "limits": "目前只支持英语。只有队友的语音会传给机器人。",
+    "limits": "只有队友的语音会传给机器人。",
     "installSize": "安装（{{size}}）",
     "installingPct": "安装中… {{pct}}%，共 {{size}}",
     "installedShort": "机器人语音命令已安装。",
@@ -244,7 +244,9 @@
       "models": "正在把模型下载到服务器… {{pct}}%，共 {{size}}",
       "start": "正在服务器上启动语音…",
       "off": "正在从服务器移除语音…"
-    }
+    },
+    "outdated": "这个服务器的语音仍在使用之前选的语言或语音识别模型。",
+    "update": "更新服务器"
   },
   "playVoice": {
     "use": "和机器人说话",
@@ -266,7 +268,6 @@
     "silentWindows": "麦克风没有声音。请检查它没有静音，并且 Windows 允许应用使用它（设置 > 隐私 > 麦克风）。",
     "unsupported": "用麦克风发语音指令只在 Windows 和 Mac 版应用里可用。",
     "noProgram": "这份 Loner-Strike 缺少语音程序。重新安装应用应该能解决。",
-    "englishOnly": "目前只支持英语。",
     "key": "按键说话的键",
     "keyIsVoice": "就是你游戏里的语音键，用起来一样（它照样也会对其他玩家说话）。",
     "keyOther": "你游戏里的语音键是 {{key}}；这个键也会对其他玩家说话。",
@@ -287,6 +288,21 @@
     "askFirstPtt": "“按键说话”会在你的 userconfig.cfg 里加一个按键绑定。",
     "askInstall": "需要先安装语音模型（{{size}}），这台电脑只装一次，和你服务器的语音功能共用。",
     "turnOn": "开启"
+  },
+  "voiceChoice": {
+    "language": "你说的语言",
+    "languageInfo": "语音指令会按这个语言来识别。“自动”跟随应用的语言。语言是事先设定的，不会每句话都去猜，因为只凭几个词猜语言经常猜错。这台电脑上你自己的游戏和服务器共用这一个设置；Linux 服务器在设置语音时获得它。",
+    "auto": "自动（{{name}}）",
+    "asSaid": "这个语言的话会按你说的原样发给机器人。",
+    "model": "语音识别模型",
+    "base": "Base",
+    "small": "Small",
+    "baseInfo": "快：在大多数电脑上识别一句短话远不到一秒，下载也更小。适合大多数玩家。",
+    "smallInfo": "更准，尤其是背景有游戏噪音时，以及 Base 常常听错的语言，但大约慢三倍，下载也更大。适合性能强的电脑。",
+    "smallSlow": "在这台电脑上，Small 识别每句话可能要几秒钟。Base 更快。",
+    "recommended": "推荐这台电脑使用",
+    "downloaded": "已下载",
+    "notDownloaded": "选中后下载"
   },
   "files": {
     "parts_other": "{{count}} 个部分",

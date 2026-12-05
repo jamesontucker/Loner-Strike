@@ -1804,6 +1804,7 @@
     "stillSettingUp": "Voice is still being set up on the server. Wait for that to finish.",
     "theVoiceProgramDidntArrive": "The voice program didn't arrive whole on the server ({{details}}). Try again.",
     "turnOffFailed": "Couldn't turn off voice on the server ({{reason}}). Try again; if it keeps failing, check the server's Security and health panel.",
+    "unknownLanguage": "Voice commands don't know that language.",
     "voiceDidntStartTryTurning": "Voice didn't start ({{reason}}). Try turning it off and on again, or Remove and install it again.",
     "voiceOnALinuxServer": "Voice on a Linux server is set up from its page."
   },
