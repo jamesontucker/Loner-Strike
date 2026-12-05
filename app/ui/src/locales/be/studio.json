@@ -807,7 +807,7 @@
     "framesASecondAndCpu_few": "{{count}} кадры/с і {{cpu}}% CPU з рэжымам, {{baseFps}} і {{baseCpu}}% без яго; ",
     "framesASecondAndCpu_many": "{{count}} кадраў/с і {{cpu}}% CPU з рэжымам, {{baseFps}} і {{baseCpu}}% без яго; ",
     "framesASecondAndCpu_other": "{{count}} кадра/с і {{cpu}}% CPU з рэжымам, {{baseFps}} і {{baseCpu}}% без яго; ",
-    "nodeRunsASecond": "запуск. вузлоў/с.",
+    "nodeRunsASecond": "раз/с — частата запуску вузлоў.",
     "hide": "Схаваць",
     "copied": "Скапіявана",
     "problems": "Праблемы",
