@@ -1,0 +1,141 @@
+{
+  "post": {
+    "couldntReachTheApp": "אין חיבור לאפליקציה."
+  },
+  "webStatus": {
+    "theServiceMovedToPort": "השירות עבר לפורט {{port}}. ב־Cloudflare, יש להפנות את ה־hostname אל http://localhost:{{port}}.",
+    "theServiceIsUpdated": "השירות עודכן",
+    "theServiceIsSetUp": "השירות הוגדר. תעודת ה־HTTPS יכולה לקחת דקה.",
+    "theServiceIsSetUp2": "השירות הוגדר",
+    "updatingTheServiceOn": "עדכון השירות ב־{{name}}…",
+    "settingUpTheServiceOn": "הגדרת השירות ב־{{name}}…",
+    "turnOffTheServiceFast": "לכבות את השירות? גם ההורדות המהירות, הודעות ה־Discord והשליטה המשותפת לעוזרים יפסיקו לעבוד.",
+    "turnItOff": "כיבוי",
+    "theServiceIsOffYour": "השירות כבוי. השינויים האחרים שלך עוד לא נשמרו.",
+    "theServiceIsOff": "השירות כבוי",
+    "turningOffTheServiceOn": "כיבוי השירות ב־{{name}}…",
+    "settingUp": "בהגדרה",
+    "turningOff": "בכיבוי",
+    "notAnswering": "לא עונה",
+    "aSmallServiceOnThe": "שירות קטן בשרת. לבד הוא מפרסם ב־Discord מי משחק. עם כתובת בדומיין שבבעלותך, הוא גם נותן לשחקנים הורדות מהירות, מאפשר לעוזרים להשתמש בשליטה משותפת כשהמחשב שלך כבוי, ומעביר לאתר שלך את השם, המפה והשחקנים של השרת.",
+    "cantReachTheAppShowing": "אין חיבור לאפליקציה. מוצג מה שהיא דיווחה לאחרונה.",
+    "service": "שירות",
+    "itsOffFillInThe": "הוא כבוי. יש למלא את ההגדרות וללחוץ על \"התקנה\".",
+    "runningOnTheServerIt": "רץ בשרת. הוא שולח את הודעות ה־Discord. אפשר להוסיף כתובת בשביל הורדות מהירות, שליטה משותפת לעוזרים והאתר שלך.",
+    "game": "משחק",
+    "thePageWorksTheGame": "הדף עובד. שרת המשחק לא עונה לו כרגע, ולכן האתר שלך מציג אותו כלא מקוון.",
+    "statusPageAddress": "כתובת דף הסטטוס",
+    "visitCounterAddress": "כתובת מונה הביקורים",
+    "fastDownloads": "הורדות מהירות",
+    "pasteTheStatusPageAddress": "יש להדביק את כתובת דף הסטטוס במקום שבו האתר שלך מבקש אותה.",
+    "checkedFromThisComputerEvery": "נבדק מהמחשב הזה כל 15 שניות.",
+    "turnOff": "כיבוי",
+    "settings": "הגדרות",
+    "discord": "Discord",
+    "keepsAMessageInA": "שומר הודעה בערוץ מעודכנת לגבי מי משחק, ומפרסם כשאנשים מגיעים לשחק, לכל היותר פעם בשעה. עובד בלי כתובת. {{hookHowto}}",
+    "setAPublicAddressFor": "קודם יש להגדיר כתובת ציבורית לשרת, ב<TabLink>מי יכול להצטרף</TabLink>, כדי שההודעות יוכלו להגיד איך להצטרף.",
+    "liveStatusMessage": "הודעת סטטוס חיה",
+    "theChannelForTheLive": "הערוץ של ההודעה החיה",
+    "whenPeopleComeOn": "כשאנשים מגיעים",
+    "theChannelPeopleChatIn": "הערוץ שבו אנשים מדברים",
+    "address": "כתובת",
+    "aNameOnADomain": "שם בדומיין שבבעלותך, נפרד מזה ששחקנים מתחברים אליו. ריק = רק הודעות Discord.",
+    "neededForFastDownloadsShared": "נחוץ להורדות מהירות, לשליטה משותפת לעוזרים ולאתר שלך. לא נחוץ ל־Discord.",
+    "howItsReached": "איך מגיעים אליו",
+    "itsOwnHttpsCaddy": "HTTPS משלו (Caddy)",
+    "cloudflareTunnel": "Cloudflare Tunnel",
+    "cloudflareCarriesTheAddressTo": "Cloudflare מעביר את הכתובת לשרת דרך מנהרה, כך שלא נפתחים פורטים.",
+    "theServerAnswersOnIts": "השרת עונה בעצמו, עם תעודת HTTPS חינמית. פותח את פורטי TCP 80 ו־443.",
+    "theAppOpensTcp80": "האפליקציה פותחת את TCP 80 ו־443 במכונה. אם לספק יש חומת אש משלו (למשל Cloud Firewall של Hetzner), צריך לאפשר שם גם את TCP 80 ו־443. Caddy מקבל את התעודה לבד ברגע שהשם מצביע על השרת.",
+    "usingTheCloudflareTunnelAlready": "שימוש ב־Cloudflare Tunnel שכבר נמצא במכונה הזו.",
+    "inCloudflareTheTunnelsPublic": "ב־Cloudflare, ה־public hostname של המנהרה {{domain}} צריך להצביע על <code>{{service}}</code>.",
+    "theresACloudflareTunnelOn": "יש Cloudflare Tunnel במכונה הזו, אבל הוא לא רץ. אפשר להפעיל אותו שוב דרך SSH עם sudo systemctl start cloudflared, או להדביק טוקן למטה כדי ליצור חדש.",
+    "inCloudflareOpenZeroTrust": "ב־Cloudflare, לפתוח את \"Zero Trust\", ואז \"Networks\", ואז \"Tunnels\", וליצור מנהרה מסוג Cloudflared.",
+    "addAPublicHostnameWith": "להוסיף public hostname: {{domain}}, עם השירות <code>{{service}}</code>.",
+    "onTheInstallConnectorPage": "בעמוד \"Install connector\", להעתיק את הטוקן (הטקסט הארוך אחרי cloudflared service install) ולהדביק אותו כאן.",
+    "tunnelToken": "טוקן מנהרה",
+    "keptOnThisComputerAnd": "נשמר במחשב הזה ובשרת, וקריא רק למנהלי המערכת שלהם. הוא לא מוצג שוב אחרי השמירה.",
+    "saved": "נשמר",
+    "pasteTheToken": "הדבקת הטוקן",
+    "playersGetMissingMapsSounds": "שחקנים מקבלים מכאן מפות, סאונדים ומודלים חסרים תוך שניות, במקום לאט מהמשחק. מגדיר את כתובת ההורדה של השרת בשבילך",
+    "playersGetMissingMapsSounds2": "שחקנים מקבלים מפות, סאונדים ומודלים חסרים תוך שניות, במקום לאט מהמשחק. קודם יש להזין כתובת למעלה",
+    "sitesThatMayShowIt": "אתרים שיכולים להציג אותו (לא חובה)",
+    "yourSitesAddressBrowsersOnly": "כתובת האתר שלך. דפדפנים מאפשרים רק לאתרים האלה לקרוא את הסטטוס החי של השרת. אחד בכל שורה.",
+    "enterAnAddressAboveFirst": "קודם יש להזין כתובת למעלה",
+    "sitesThatMayShowIt2": "אתרים שיכולים להציג אותו",
+    "onlyForShowingTheServers": "רק להצגת השם, המפה והשחקנים של השרת באתר שלך. ריק אם אין לך אתר.",
+    "visitCounterCountsEachVisit": "מונה ביקורים<span>סופר כל ביקור באתר שלך. לא שומר כתובות ולא מגדיר עוגיות. צריך אתר למעלה</span>",
+    "visitCounter": "מונה ביקורים",
+    "savedTokensAndLinksShow": "טוקנים וקישורים שמורים מוצגים במחשב שמריץ את Loner-Strike. כאן אפשר להחליף אותם.",
+    "saveAndUpdate": "שמירה ועדכון",
+    "install": "התקנה",
+    "updatingTheService": "עדכון השירות…",
+    "settingUpTheService": "הגדרת השירות…",
+    "unsavedChanges": "שינויים שלא נשמרו",
+    "settingUpInstalls": "ההגדרה יכולה לקחת דקה־שתיים בפעם הראשונה, בזמן ההתקנה של {{name}}.",
+    "playingOn": "{{name}}, {{players}} מתוך {{max_players}} משחקים ב־{{map}}",
+    "playingOnBots_one": "{{name}}, {{players}} מתוך {{max_players}} משחקים ב־{{map}} (בוט אחד)",
+    "playingOnBots_two": "{{name}}, {{players}} מתוך {{max_players}} משחקים ב־{{map}} ({{count}} בוטים)",
+    "playingOnBots_other": "{{name}}, {{players}} מתוך {{max_players}} משחקים ב־{{map}} ({{count}} בוטים)",
+    "yourAddress": "הכתובת שלך",
+    "running": "רץ",
+    "off": "כבוי",
+    "turningOffBusy": "כיבוי…",
+    "settingUpInstallsService": "ההגדרה יכולה לקחת דקה־שתיים בפעם הראשונה, בזמן התקנת השירות.",
+    "dnsRecordAt": "יש להוסיף רשומת DNS ל־{{domain}}: מסוג A, שמצביעה על {{ip}}. ב־Cloudflare, להשתמש בענן האפור (DNS only), או בענן הכתום עם מצב SSL/TLS Full.",
+    "dnsRecordAtServer": "יש להוסיף רשומת DNS ל־{{domain}}: מסוג A, שמצביעה על כתובת ה־IP של השרת. ב־Cloudflare, להשתמש בענן האפור (DNS only), או בענן הכתום עם מצב SSL/TLS Full.",
+    "pasteStatusAndCounter": "יש להדביק את כתובת דף הסטטוס במקום שבו האתר שלך מבקש אותה. כתובת המונה נכנסת למקום שבו הוא מבקש מונה ביקורים."
+  },
+  "hookField": {
+    "removedWhenYouSave": "יוסר בשמירה",
+    "saved": "נשמר",
+    "webhookUrlFor": "כתובת webhook בשביל {{what}}",
+    "keep": "השארה",
+    "remove": "הסרה"
+  },
+  "secretInput": {
+    "hide": "הסתרה",
+    "show": "הצגה"
+  },
+  "portNote": {
+    "portInUse": "פורט {{usualPort}} כבר תפוס במכונה הזו, ולכן השרת הזה משתמש בפורט {{port}}. ב־Cloudflare יש להשתמש ב־<code>http://localhost:{{port}}</code>."
+  },
+  "pagesPreviews": {
+    "addCloudflarePagesPreviews": "הוספת תצוגות מקדימות של Cloudflare Pages",
+    "pagesProjectName": "שם פרויקט ה־Pages",
+    "add": "הוספה",
+    "cancel": "ביטול"
+  },
+  "health": {
+    "sharedControl": "שליטה משותפת",
+    "fastDownloads": "הורדות מהירות",
+    "discordLiveMessage": "הודעה חיה ב־Discord",
+    "discordPosts": "פרסומים ב־Discord",
+    "checkingTheRestFromOutside": "בדיקת השאר מבחוץ…",
+    "working": "עובד",
+    "notWorking": "לא עובד: {{why}}",
+    "checkAgain": "בדיקה חוזרת",
+    "checking": "בדיקה…"
+  },
+  "copyRow": {
+    "copied": "הועתק",
+    "couldntCopySelectTheText": "לא ניתן להעתיק. אפשר לסמן את הטקסט במקום.",
+    "copy": "העתקה"
+  },
+  "hookHelp": {
+    "keptOnThisComputerAnd": "נשמר במחשב הזה ובשרת, וקריא רק למנהלי המערכת שלהם. לא מוצג שוב אחרי השמירה."
+  },
+  "title": {
+    "websiteDownloadsDiscord": "אתר, הורדות ו־Discord"
+  },
+  "secretShow": {
+    "token": "הצגת טוקן המנהרה",
+    "live": "הצגת הודעת הסטטוס החיה",
+    "busy": "הצגת \"כשאנשים מגיעים\""
+  },
+  "secretHide": {
+    "token": "הסתרת טוקן המנהרה",
+    "live": "הסתרת הודעת הסטטוס החיה",
+    "busy": "הסתרת \"כשאנשים מגיעים\""
+  }
+}
