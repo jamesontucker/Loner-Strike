@@ -186,11 +186,18 @@ pub fn plugins(rec: &mut Record, ctx: &Ctx) -> Result<Vec<String>, String> {
     for name in OUR_PLUGINS {
         rec.copy(&src.join(format!("{name}.sma")), &format!("addons/amxmodx/scripting/{name}.sma"))?;
     }
-    // our own includes (loner.inc, ls_components.inc, ls_bots.inc, ls_navspawns.inc, ls_lang.inc and
-    // the ls_modenames.inc it includes):
-    // the modes' sources #include them
-    for inc in ["loner.inc", "ls_components.inc", "ls_bots.inc", "ls_navspawns.inc", "ls_lang.inc", "ls_modenames.inc"] {
-        rec.copy(&src.join("include").join(inc), &format!("addons/amxmodx/scripting/include/{inc}"))?;
+    // our own includes (loner.inc, ls_lang.inc, ls_botlang.inc, ...): the modes' sources #include
+    // them. Every .inc in plugins/scripting/include goes, so a new one can't be left out (bot-lang's
+    // ls_botlang.inc was, and gm_botchat then didn't compile on servers: the old one stayed)
+    let mut incs: Vec<String> = std::fs::read_dir(src.join("include"))
+        .map_err(|e| format!("Couldn't read Loner-Strike's plugin includes ({e})."))?
+        .flatten()
+        .filter_map(|e| e.file_name().to_str().map(String::from))
+        .filter(|n| n.ends_with(".inc"))
+        .collect();
+    incs.sort();
+    for inc in incs {
+        rec.copy(&src.join("include").join(&inc), &format!("addons/amxmodx/scripting/include/{inc}"))?;
     }
     // files the plugins use in the game itself (the bots' spray), at the same place there
     for (full, rel) in tree(&ctx.res.join("plugins").join("game")) {
