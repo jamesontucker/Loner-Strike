@@ -1,0 +1,176 @@
+{
+  "mapGameDoesnt": "koju tvoja igra nema",
+  "recordingCsvFilePer": "Snimka je .csv datoteka po meču koju piše plugin gm_simrec dok simulator radi. Otvori jednu gumbom „Otvori snimku…“.",
+  "recordingCsvFilePerFolder": "Snimka je .csv datoteka po meču koju piše plugin gm_simrec dok simulator radi. Otvori jednu gumbom „Otvori snimku…“ ili ih stavi u <folder>{{folder}}</folder> i pojavit će se ovdje.",
+  "backRecordings": "Natrag na snimke",
+  "beta": "Beta",
+  "camera": "Kamera",
+  "clickWatch": "{{file}}: klikni za gledanje",
+  "couldntListRecordings": "Snimke se nisu mogle izlistati.",
+  "couldntOpen": "Otvaranje nije uspjelo: {{map}}",
+  "couldntOpenFile": "Otvaranje te datoteke nije uspjelo.",
+  "couldntOpenRecording": "Otvaranje ove snimke nije uspjelo",
+  "facing": "{{xyz}} · smjer {{degrees}}°",
+  "getMap": "Nabavi mapu",
+  "groups": {
+    "create": {
+      "label": "Izrada",
+      "blurb": "Gradi vlastite mape, načine igre, stvorenja i plugine."
+    },
+    "mapTools": {
+      "label": "Alati za mape",
+      "blurb": "Pripremi bilo koju mapu za botove i igrače: popravi što nedostaje, nauči botove, imenuj mjesta, napravi radar."
+    },
+    "personalize": {
+      "label": "Personalizacija",
+      "blurb": "Prilagodi igru sebi: nišan i tipke, tko su botovi, tvoj spray."
+    },
+    "watch": {
+      "label": "Gledanje i istraživanje",
+      "blurb": "Razgledaj mape, gledaj mečeve botova i demo snimke, pregledaj teksture i modele."
+    },
+    "share": {
+      "label": "Dijeljenje",
+      "blurb": "Pronađi što su drugi napravili u Loner-Strikeu i podijeli svoje."
+    }
+  },
+  "lonerStrikeCantFind": "Loner-Strike još ne može pronaći nijednu mapu u tvojoj igri. Dodaj neke na stranici Nabavi još ili Mape, zatim se vrati da ih pogledaš iznutra.",
+  "makeOwnMapsModes": "Napravi vlastite mape i načine, pripremi bilo koju mapu za botove i prilagodi igru sebi. Uređivač mapa i studiji su u beti.",
+  "min": "{{round}} min",
+  "minS": "{{floor}} min {{sec}} s",
+  "sec": "{{sec}} s",
+  "botsCount_one": "{{n}} bot",
+  "botsCount_few": "{{n}} bota",
+  "botsCount_other": "{{n}} botova",
+  "playersCount_one": "{{n}} igrač",
+  "playersCount_few": "{{n}} igrača",
+  "playersCount_other": "{{n}} igrača",
+  "killsPart_one": " · {{n}} kill",
+  "killsPart_few": " · {{n}} killa",
+  "killsPart_other": " · {{n}} killova",
+  "noMapsMatch": "Nijedna mapa ne odgovara upitu „{{query}}“.",
+  "noMapsYet": "Još nema mapa",
+  "noRecordingsYet": "Još nema snimki",
+  "notAvailable": "Nije dostupno.",
+  "nothingShow": "Nema ničega za prikazati",
+  "computer": "Samo na računalu",
+  "openRecording": "Otvori snimku…",
+  "openMapSimulator": "Otvori Simulator mapa",
+  "opening": "Otvaranje…",
+  "openingRecording": "Otvaranje snimke…",
+  "otherMap": "Druga mapa",
+  "otherRecording": "Druga snimka",
+  "pickMapLookInside": "Odaberi mapu da je pogledaš iznutra",
+  "readingMap": "Čitanje mape…",
+  "readingRecording": "Čitanje snimke…",
+  "recordingNewestFirstClickOne_one": "{{count}} snimka, najnovije prvo. Klikni jednu za gledanje.",
+  "recordingNewestFirstClickOne_few": "{{count}} snimke, najnovije prvo. Klikni jednu za gledanje.",
+  "recordingNewestFirstClickOne_other": "{{count}} snimki, najnovije prvo. Klikni jednu za gledanje.",
+  "registry": {
+    "editor": {
+      "label": "Uređivač mapa",
+      "blurb": "Gradi vlastite mape brushevima, kao u Hammeru, u jednom 3D prikazu."
+    },
+    "studio": {
+      "label": "Studio načina igre",
+      "blurb": "Napravi način igre od čvorova i žica, zatim ga isprobaj s botovima i gledaj kako radi."
+    },
+    "creatures": {
+      "label": "Studio stvorenja",
+      "blurb": "Napravi stvorenja koja ti načini bacaju: zombije, vanzemaljce, turrete i bossove, s njihovim valovima."
+    },
+    "plugins": {
+      "label": "Studio plugina",
+      "blurb": "Piši AMX Mod X plugine s prijedlozima i dokumentacijom, zatim ih jednim klikom isprobaj u igri."
+    },
+    "doctor": {
+      "label": "Doktor mapa",
+      "blurb": "Pronađi teksture, modele, zvukove, popis za preuzimanje ili nav koji mapi nedostaju bez igranja i popravi ih."
+    },
+    "health": {
+      "label": "Simulator mapa",
+      "blurb": "Botovi nekoliko minuta igraju meč na mapi; izvještaj pokazuje gdje se bore, padaju, zapinju ili nikad ne idu."
+    },
+    "navfix": {
+      "label": "Popravak nava",
+      "blurb": "Popravi gdje botovi mogu hodati: dodaj grede i rubove koje su propustili, poveži područja, označi skokove."
+    },
+    "callouts": {
+      "label": "Callouti",
+      "blurb": "Imenuj mjesta na mapi, da botovi govore gdje su i razumiju na što misliš."
+    },
+    "radar": {
+      "label": "Izrada radara",
+      "blurb": "Napravi overview mape: sliku odozgo koju vide gledatelji i HLTV gledatelji, nacrtanu iz mape."
+    },
+    "playercfg": {
+      "label": "Nišan i config",
+      "blurb": "Napravi svoj nišan, tipke, miš i postavke veze, s nišanom nacrtanim uživo."
+    },
+    "people": {
+      "label": "Ljudi botova",
+      "blurb": "Odluči tko su botovi: vrste ljudi, kako igraju i pričaju te imena stalnih igrača."
+    },
+    "spray": {
+      "label": "Izrada sprayeva",
+      "blurb": "Napravi svoj spray iz slika, teksta i naljepnica i vidi ga kako ga igra crta."
+    },
+    "map": {
+      "label": "Preglednik mapa",
+      "blurb": "Prošetaj mapom: spawnovi, vrata, triggeri, nav botova i što su naučili."
+    },
+    "replay": {
+      "label": "Replay",
+      "blurb": "Gledaj snimljeni meč botova: kamo je svaki bot išao, zašto i gdje je pao."
+    },
+    "demos": {
+      "label": "Demo snimke",
+      "blurb": "Tvoje snimljene demo snimke i HLTV snimke tvojih servera: što je u njima, preimenuj, izbriši, gledaj."
+    },
+    "assets": {
+      "label": "Teksture i modeli",
+      "blurb": "Pregledaj svaku teksturu i model u svojoj igri, dodaj svoje ili nabavi još."
+    },
+    "community": {
+      "label": "Zajednica",
+      "blurb": "Pronađi mape, načine i još toga napravljeno u Loner-Strikeu i isprobaj jednim klikom; objavi svoje."
+    }
+  },
+  "replaysComeMapSimulator": "Replayi dolaze iz Simulatora mapa: botovi igraju mapu, a ti gledaš kamo su išli.",
+  "searchMaps": "Traži mape",
+  "showMoreLeft": "Prikaži još (preostalo: {{left}})",
+  "somethingWentWrong": "Nešto je pošlo po zlu.",
+  "somethingWentWrongReading": "Nešto je pošlo po zlu pri čitanju ove mape.",
+  "text": "{{players}} · {{mins}}{{thoughts}}",
+  "mapIsntGameMore": "Te mape više nema u tvojoj igri.",
+  "mapIsntComputer": "Te mape nema na ovom računalu",
+  "n3dViewStopped": "3D prikaz se zaustavio",
+  "fileIsntGame": "Datoteka {{wads}} nije u tvojoj igri.",
+  "texturesMissingList_one": "Nedostaje {{count}} tekstura: {{list}}{{more}}. Prikazuje se kao magenta šahovnica.",
+  "texturesMissingList_few": "Nedostaju {{count}} teksture: {{list}}{{more}}. Prikazuju se kao magenta šahovnica.",
+  "texturesMissingList_other": "Nedostaje {{count}} tekstura: {{list}}{{more}}. Prikazuju se kao magenta šahovnica.",
+  "testRoomNoNav": "Testna soba nema nav.",
+  "testRoomNoKnowledge": "Testna soba nema znanje.",
+  "filesArentGame": "Ove datoteke nisu u tvojoj igri: {{list}}.",
+  "mapFileNoSurfaces": "Ova datoteka mape nema površina za crtanje. Možda je nedovršena ili oštećena.",
+  "mapsEntitiesCouldntRead": "Entiteti ove mape nisu se mogli pročitati, pa spawnovi i vrata nisu prikazani.",
+  "recordingGetMapOpen": "Ova snimka je s mape {{map}}. Nabavi mapu, zatim ponovno otvori snimku.",
+  "tools": "Alati",
+  "toolsWorkComputerRunning": "Alati rade na računalu na kojem radi Loner-Strike.",
+  "wasdMoveShiftFaster": "WASD za kretanje · Shift brže · Klik za odabir · Esc za otpuštanje",
+  "cameraGameUnitsX": "Gdje je kamera, u jedinicama igre (x y z), i kamo gleda",
+  "botThoughts": " · s mislima botova",
+  "computersGraphicsStoppedDrawing": "Grafika tvog računala prestala je crtati mapu. To se može dogoditi nakon spavanja ili ažuriranja upravljačkog programa.",
+  "systemCantShow3d": "Tvoj sustav ne može prikazati 3D",
+  "lonerStrikeCouldntStart": "Loner-Strike nije mogao pokrenuti 3D crtanje na ovom računalu. Ažuriranje sustava ili grafičkih upravljačkih programa obično to popravi.",
+  "dragTurnRightDrag": "Povuci za okretanje · Desni klik i povuci za pomicanje · Kotačić za zum · Klik za odabir",
+  "clickViewLookAround": "Klikni prikaz za razgledavanje",
+  "dragMoveScrollZoom": "Povuci za pomicanje · Kotačić za zum · Klik za odabir",
+  "unknownMap": "nepoznata mapa",
+  "cameraOrbit": "Orbita",
+  "cameraFly": "Let",
+  "cameraTop": "Odozgo",
+  "atPoint": "na {{point}}",
+  "damagedKnowledge": "Datoteka znanja ove mape nije se mogla pročitati. Možda je oštećena; igranje mape s botovima je ponovno gradi.",
+  "damagedRecording": "Ova snimka nije se mogla pročitati. Možda je odrezana ili oštećena."
+}
