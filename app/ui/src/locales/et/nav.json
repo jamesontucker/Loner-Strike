@@ -1,0 +1,183 @@
+{
+  "sections": "Jaotised",
+  "section": {
+    "play": "Mängi",
+    "bots": "Botid",
+    "match": "Reeglid",
+    "fun": "Efektid",
+    "addons": "Lisad",
+    "extras": "Ringlus ja muu",
+    "players": "Mängijad",
+    "community": "Modereerimine",
+    "stats": "Statistika",
+    "admins": "Adminid",
+    "welcome": "Tervitusleht",
+    "friends": "Mängi sõpradega",
+    "browser": "Leia servereid",
+    "maps": "Kaardid",
+    "mods": "Modid",
+    "skins": "Skinid ja mudelid",
+    "sounds": "Helid",
+    "more": "Hangi juurde",
+    "servers": "Serverid",
+    "tools": "Tööriistad",
+    "settings": "Seaded"
+  },
+  "group": {
+    "game": "Mäng",
+    "people": "Inimesed",
+    "online": "Võrgus",
+    "library": "Minu kogu",
+    "hosting": "Hostimine",
+    "tools": "Tööriistad",
+    "app": "Rakendus"
+  },
+  "beta": "Beeta",
+  "funTitle": "Lõbu ja efektid",
+  "needsHostedGame": "Vajab sinu hostitud mängu",
+  "needsGame": "Vajab mängu",
+  "yourGame": "Sinu mäng",
+  "gameSwitch": {
+    "back": "Tagasi oma mängu",
+    "backThenSwitch": "Tagasi oma mängu, siis vaheta mängule {{game}}"
+  },
+  "mine": {
+    "head": "Minu mäng",
+    "title": "Need lehed on sinu enda mäng, mitte {{server}}",
+    "titleGame": "Need lehed on sinu enda mäng ({{game}}), mitte {{server}}",
+    "theServer": "server"
+  },
+  "switchGame": {
+    "unsaved": "Vahetada mängu muudatusi salvestamata?",
+    "ok": "Vaheta",
+    "whileOpen": "Vahetada mängule {{game}}? Avatud mäng jätkab, aga rakendus näitab mängu {{game}}, kuni tagasi vahetad.",
+    "busy": "Vahetamine: {{game}}…"
+  },
+  "leave": {
+    "unsaved": "Lahkuda muudatusi salvestamata?",
+    "ok": "Lahku"
+  },
+  "update": {
+    "checkFailed": "Uuendusi ei õnnestunud kontrollida.",
+    "outInstall": "Loner-Strike {{version}} on väljas. Installi see „Seadetest“.",
+    "latest": "Sul on uusim versioon.",
+    "checking": "Uuenduste kontrollimine…",
+    "didntInstall": "Uuendus ei installinud.",
+    "installedRestarting": "Installitud. Taaskäivitamine…",
+    "installingVersion": "Loner-Strike {{version}} installimine…",
+    "out": "Loner-Strike {{version}} on väljas",
+    "details": "Üksikasjad",
+    "install": "Installi",
+    "restarting": "Taaskäivitamine…",
+    "installing": "Installimine…",
+    "hide": "Peida järgmise uuenduseni"
+  },
+  "attention": {
+    "servers": "Vaadata: {{n}} – serverid, millel ootab uuendus, mis ei vasta, mis krahhi tõttu seiskusid, mille seadistus jäi pooleli või mis ootavad taaskäivitust",
+    "mods": "Uuendada: {{n}} – Loner-Strike'i osad, millel ootab uuendus",
+    "community": "Lugeda: {{n}} – mängijate kaebused, mida keegi pole veel vaadanud",
+    "settings": "Loner-Strike'i uuendusi: {{n}}"
+  },
+  "splash": {
+    "signedOut": "Pole sisse logitud",
+    "notAnswering": "Loner-Strike ei vasta",
+    "serverDidntStart": "Rakenduse enda server ei käivitunud. Taaskäivita Loner-Strike.",
+    "cantReachComputer": "Arvutiga ei saa ühendust. Kontrolli, et see oleks sees ja samas WiFi-võrgus kui see telefon.",
+    "loading": "Laadimine…",
+    "cantReach": "Loner-Strike'iga ei saa ühendust"
+  },
+  "phoneSetup": {
+    "title": "Lõpeta seadistus arvutis",
+    "text": "Loner-Strike pole veel seadistatud. Ava see arvutis, kus mäng on, seadista seal ja see leht täitub ise.",
+    "checkAgain": "Kontrolli uuesti",
+    "useAnyway": "Kasuta ikkagi"
+  },
+  "foot": {
+    "website": "Veebileht",
+    "docs": "Juhendid",
+    "madeBy": "Tegija: <link>nanoshrine</link>"
+  },
+  "more": {
+    "tab": "Veel",
+    "toLookAt": "Vaadata: {{n}}",
+    "sheet": "Veel jaotisi",
+    "mine": "Need avavad sinu enda mängu, mitte {{server}}."
+  },
+  "serverState": {
+    "unreachable": "ühendust pole",
+    "running": "töötab",
+    "settingUp": "seadistamisel",
+    "failed": "pooleli",
+    "crashed": "krahhis",
+    "stopped": "peatatud"
+  },
+  "servers": {
+    "all": "Kõik serverid",
+    "allCount": "Kõik serverid ({{n}})",
+    "shared": "Jagatud",
+    "sharedWithYou": "sinuga jagatud",
+    "admin": "Admin",
+    "moderator": "Moderaator",
+    "new": "Uus server"
+  },
+  "tools": {
+    "overview": "Ülevaade",
+    "updatesReady_one": "{{count}} uuendus valmis",
+    "updatesReady_other": "{{count}} uuendust valmis",
+    "communityUpdatesReady_one": "{{count}} kogukonna uuendus valmis",
+    "communityUpdatesReady_other": "{{count}} kogukonna uuendust valmis"
+  },
+  "working": {
+    "more": "(+{{n}} veel)"
+  },
+  "strip": {
+    "cantReach": "Ühendust pole",
+    "notHosting": "Ei hosti",
+    "notRunning": "Ei tööta",
+    "players_one": "{{n}}/{{max}} mängija",
+    "players_other": "{{n}}/{{max}} mängijat",
+    "bots_one": "({{count}} bot)",
+    "bots_other": "({{count}} botti)",
+    "left": "jäänud {{time}}",
+    "next": "järgmine: {{map}}",
+    "paused": "Pausil",
+    "recording": "Salvestab",
+    "scoreRounds": "Võidetud raundid: T {{t}}, CT {{ct}}",
+    "scoreKills": "Tapud: T {{t}}, CT {{ct}}",
+    "scoreKillsByTeam": "Tapud tiimiti: T {{t}}, CT {{ct}}",
+    "rounds": "raundi",
+    "kills": "tappu",
+    "updating": "Uuendamine…",
+    "healthTab": "Selle vahekaart „Seisund“",
+    "updateWaiting": "Uuendus ootab",
+    "reconnecting": "Uuesti ühendamine…",
+    "live": "Reaalajas"
+  },
+  "uptime": {
+    "justStarted": "just käivitatud",
+    "min": "töötab {{m}} min",
+    "hours": "töötab {{h}} h {{m}} min",
+    "days": "töötab {{d}} p {{h}} h"
+  },
+  "where": {
+    "server": "Server: <b>{{name}}</b>",
+    "sharedAdmin": "sinuga jagatud adminina",
+    "sharedModerator": "sinuga jagatud moderaatorina",
+    "back": "Tagasi minu mängu",
+    "yourGame": "Sinu mäng"
+  },
+  "waiting": {
+    "gameOpenComputer": "See töötab sinu hostitud mängus. {{game}} on avatud, kuid ei hosti mängu: alusta mängu selle menüüst „New Game“ või vali üks lehel „Mängi“ ja Loner-Strike taaskäivitab selle.",
+    "gameOpenPhone": "See töötab sinu hostitud mängus. {{game}} on avatud, kuid ei hosti mängu: alusta mängu selle menüüst „New Game“ või sulge see arvutis ja alusta mängu lehelt „Mängi“.",
+    "start": "See töötab sinu hostitud mängus. Alusta mängu lehelt „Mängi“ ja see leht täitub.",
+    "goToPlay": "Mine lehele „Mängi“",
+    "startGame": "Alusta mängu",
+    "notSetUp": "Loner-Strike pole selles mängus veel seadistatud, seega pole midagi juhtida.",
+    "setUp": "Seadista"
+  },
+  "homeHint": {
+    "ios": "Pane Loner-Strike avakuvale: puuduta <b>Share</b>, siis <b>Add to Home Screen</b>. See avaneb nagu rakendus.",
+    "android": "Pane Loner-Strike avakuvale: puuduta <b>⋮</b>, siis <b>Add to Home screen</b>.",
+    "gotIt": "Selge"
+  }
+}
