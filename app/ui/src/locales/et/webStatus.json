@@ -1,0 +1,140 @@
+{
+  "post": {
+    "couldntReachTheApp": "Rakendusega ei saanud ühendust."
+  },
+  "webStatus": {
+    "theServiceMovedToPort": "Teenus kolis porti {{port}}. Suuna Cloudflare'is hostname aadressile http://localhost:{{port}}.",
+    "theServiceIsUpdated": "Teenus on uuendatud",
+    "theServiceIsSetUp": "Teenus on seadistatud. HTTPS-sertifikaat võib võtta minuti.",
+    "theServiceIsSetUp2": "Teenus on seadistatud",
+    "updatingTheServiceOn": "Teenuse uuendamine: {{name}}…",
+    "settingUpTheServiceOn": "Teenuse seadistamine: {{name}}…",
+    "turnOffTheServiceFast": "Lülitada teenus välja? Ka kiired allalaadimised, Discordi sõnumid ja abiliste jagatud juhtimine lakkavad töötamast.",
+    "turnItOff": "Lülita välja",
+    "theServiceIsOffYour": "Teenus on väljas. Sinu teised muudatused pole veel salvestatud.",
+    "theServiceIsOff": "Teenus on väljas",
+    "turningOffTheServiceOn": "Teenuse väljalülitamine: {{name}}…",
+    "settingUp": "Seadistamine",
+    "turningOff": "Väljalülitamine",
+    "notAnswering": "Ei vasta",
+    "aSmallServiceOnThe": "Väike teenus serveris. Iseenesest postitab see Discordi, kes mängivad. Sinu enda domeenil oleva aadressiga annab see mängijatele ka kiired allalaadimised, laseb abilistel kasutada jagatud juhtimist, kui sinu arvuti on väljas, ja ütleb sinu veebilehele serveri nime, kaardi ja mängijad.",
+    "cantReachTheAppShowing": "Rakendusega ei saa ühendust. Näidatakse viimati teatatut.",
+    "service": "Teenus",
+    "itsOffFillInThe": "See on väljas. Täida seaded ja vajuta „Installi“.",
+    "runningOnTheServerIt": "Töötab serveris. See saadab Discordi sõnumeid. Lisa aadress kiirete allalaadimiste, abiliste jagatud juhtimise ja oma veebilehe jaoks.",
+    "game": "Mäng",
+    "thePageWorksTheGame": "Leht töötab. Mänguserver ei vasta sellele praegu, seega sinu sait näitab seda võrguühenduseta.",
+    "statusPageAddress": "Olekulehe aadress",
+    "visitCounterAddress": "Külastusloenduri aadress",
+    "fastDownloads": "Kiired allalaadimised",
+    "pasteTheStatusPageAddress": "Kleebi olekulehe aadress sinna, kus sinu sait seda küsib.",
+    "checkedFromThisComputerEvery": "Kontrollitakse sellest arvutist iga 15 sekundi järel.",
+    "turnOff": "Lülita välja",
+    "settings": "Seaded",
+    "discord": "Discord",
+    "keepsAMessageInA": "Hoiab kanalis sõnumit ajakohasena selle kohta, kes mängib, ja postitab, kui inimesed mängima tulevad, kõige rohkem kord tunnis. Töötab ilma aadressita. {{hookHowto}}",
+    "setAPublicAddressFor": "Määra esmalt serverile avalik aadress jaotises „<TabLink>Kes saab liituda</TabLink>“, et sõnumid saaksid öelda, kuidas liituda.",
+    "liveStatusMessage": "Reaalajas olekusõnum",
+    "theChannelForTheLive": "reaalajas sõnumi kanal",
+    "whenPeopleComeOn": "Kui inimesed mängima tulevad",
+    "theChannelPeopleChatIn": "kanal, kus inimesed vestlevad",
+    "address": "Aadress",
+    "aNameOnADomain": "Nimi sinu enda domeenil, eraldi sellest, millega mängijad ühenduvad. Jäta tühjaks, kui tahad ainult Discordi sõnumeid.",
+    "neededForFastDownloadsShared": "Vajalik kiirete allalaadimiste, abiliste jagatud juhtimise ja sinu veebilehe jaoks. Discordi jaoks pole vaja.",
+    "howItsReached": "Kuidas sellele ligi pääseb",
+    "itsOwnHttpsCaddy": "Oma HTTPS (Caddy)",
+    "cloudflareTunnel": "Cloudflare Tunnel",
+    "cloudflareCarriesTheAddressTo": "Cloudflare viib aadressi tunneli kaudu serverini, seega porte ei avata.",
+    "theServerAnswersOnIts": "Server vastab ise, tasuta HTTPS-sertifikaadiga. Avab TCP-pordid 80 ja 443.",
+    "theAppOpensTcp80": "Rakendus avab masinas TCP 80 ja 443. Kui sinu teenusepakkujal on oma tulemüür (näiteks Hetzneri Cloud Firewall), luba TCP 80 ja 443 ka seal. Caddy hangib sertifikaadi ise, kui nimi osutab serverile.",
+    "usingTheCloudflareTunnelAlready": "Kasutatakse selles masinas juba olevat Cloudflare Tunnelit.",
+    "inCloudflareTheTunnelsPublic": "Cloudflare'is peaks tunneli public hostname {{domain}} osutama aadressile <code>{{service}}</code>.",
+    "theresACloudflareTunnelOn": "Selles masinas on Cloudflare Tunnel, aga see ei tööta. Käivita see uuesti SSH kaudu käsuga sudo systemctl start cloudflared või kleebi allpool token, et teha uus.",
+    "inCloudflareOpenZeroTrust": "Ava Cloudflare'is Zero Trust, siis Networks, siis Tunnels ja loo Cloudflared-tüüpi tunnel.",
+    "addAPublicHostnameWith": "Lisa public hostname: {{domain}}, teenusega <code>{{service}}</code>.",
+    "onTheInstallConnectorPage": "Kopeeri lehel Install connector token (pikk tekst pärast cloudflared service install) ja kleebi see siia.",
+    "tunnelToken": "Tunneli token",
+    "keptOnThisComputerAnd": "Hoitakse selles arvutis ja serveris, loetav ainult nende administraatoritele. Pärast salvestamist seda enam ei näidata.",
+    "saved": "Salvestatud",
+    "pasteTheToken": "Kleebi token",
+    "playersGetMissingMapsSounds": "Mängijad saavad puuduvad kaardid, helid ja mudelid siit sekunditega, mitte aeglaselt mängust. Määrab serveri allalaadimisaadressi sinu eest",
+    "playersGetMissingMapsSounds2": "Mängijad saavad puuduvad kaardid, helid ja mudelid sekunditega, mitte aeglaselt mängust. Sisesta esmalt ülal aadress",
+    "sitesThatMayShowIt": "Saidid, mis võivad seda näidata (valikuline)",
+    "yourSitesAddressBrowsersOnly": "Sinu saidi aadress. Brauserid lasevad ainult neil saitidel serveri reaalajas olekut lugeda. Üks rea kohta.",
+    "enterAnAddressAboveFirst": "Sisesta esmalt ülal aadress",
+    "sitesThatMayShowIt2": "Saidid, mis võivad seda näidata",
+    "onlyForShowingTheServers": "Ainult serveri nime, kaardi ja mängijate näitamiseks sinu enda saidil. Jäta tühjaks, kui sul seda pole.",
+    "visitCounterCountsEachVisit": "Külastusloendur<span>Loeb iga külastust sinu saidil. Ei hoia aadresse ega sea küpsiseid. Vajab ülal saiti</span>",
+    "visitCounter": "Külastusloendur",
+    "savedTokensAndLinksShow": "Salvestatud tokenid ja lingid on näha arvutis, kus Loner-Strike töötab. Siin saad neid asendada.",
+    "saveAndUpdate": "Salvesta ja uuenda",
+    "install": "Installi",
+    "updatingTheService": "Teenuse uuendamine…",
+    "settingUpTheService": "Teenuse seadistamine…",
+    "unsavedChanges": "Salvestamata muudatused",
+    "settingUpInstalls": "Seadistamine võib esimesel korral võtta minuti või kaks, kuni installitakse {{name}}.",
+    "playingOn": "{{name}}, mängib {{players}} / {{max_players}}, kaart {{map}}",
+    "playingOnBots_one": "{{name}}, mängib {{players}} / {{max_players}}, kaart {{map}} ({{count}} bot)",
+    "playingOnBots_other": "{{name}}, mängib {{players}} / {{max_players}}, kaart {{map}} ({{count}} botti)",
+    "yourAddress": "sinu aadress",
+    "running": "Töötab",
+    "off": "Väljas",
+    "turningOffBusy": "Väljalülitamine…",
+    "settingUpInstallsService": "Seadistamine võib esimesel korral võtta minuti või kaks, kuni teenus installitakse.",
+    "dnsRecordAt": "Lisa DNS-kirje domeenile {{domain}}: tüüp A, osutab aadressile {{ip}}. Cloudflare'iga kasuta halli pilve (DNS only) või oranži pilve, kus SSL/TLS-režiim on Full.",
+    "dnsRecordAtServer": "Lisa DNS-kirje domeenile {{domain}}: tüüp A, osutab serveri IP-aadressile. Cloudflare'iga kasuta halli pilve (DNS only) või oranži pilve, kus SSL/TLS-režiim on Full.",
+    "pasteStatusAndCounter": "Kleebi olekulehe aadress sinna, kus sinu sait seda küsib. Loenduri aadress läheb sinna, kus küsitakse külastusloendurit."
+  },
+  "hookField": {
+    "removedWhenYouSave": "Eemaldatakse salvestamisel",
+    "saved": "Salvestatud",
+    "webhookUrlFor": "Webhooki URL: {{what}}",
+    "keep": "Jäta",
+    "remove": "Eemalda"
+  },
+  "secretInput": {
+    "hide": "Peida",
+    "show": "Näita"
+  },
+  "portNote": {
+    "portInUse": "Port {{usualPort}} on selles masinas juba kasutusel, seega see server kasutab porti {{port}}. Kasuta Cloudflare'is aadressi <code>http://localhost:{{port}}</code>."
+  },
+  "pagesPreviews": {
+    "addCloudflarePagesPreviews": "Lisa Cloudflare Pagesi eelvaated",
+    "pagesProjectName": "Pagesi projekti nimi",
+    "add": "Lisa",
+    "cancel": "Loobu"
+  },
+  "health": {
+    "sharedControl": "Jagatud juhtimine",
+    "fastDownloads": "Kiired allalaadimised",
+    "discordLiveMessage": "Discordi reaalajas sõnum",
+    "discordPosts": "Discordi postitused",
+    "checkingTheRestFromOutside": "Ülejäänu kontrollimine väljastpoolt…",
+    "working": "Töötab",
+    "notWorking": "Ei tööta: {{why}}",
+    "checkAgain": "Kontrolli uuesti",
+    "checking": "Kontrollimine…"
+  },
+  "copyRow": {
+    "copied": "Kopeeritud",
+    "couldntCopySelectTheText": "Kopeerimine ebaõnnestus. Vali hoopis tekst.",
+    "copy": "Kopeeri"
+  },
+  "hookHelp": {
+    "keptOnThisComputerAnd": "Hoitakse selles arvutis ja serveris, loetav ainult nende administraatoritele. Pärast salvestamist seda enam ei näidata."
+  },
+  "title": {
+    "websiteDownloadsDiscord": "Veebileht, allalaadimised ja Discord"
+  },
+  "secretShow": {
+    "token": "Näita tunneli tokenit",
+    "live": "Näita reaalajas olekusõnumit",
+    "busy": "Näita, kui inimesed mängima tulevad"
+  },
+  "secretHide": {
+    "token": "Peida tunneli token",
+    "live": "Peida reaalajas olekusõnum",
+    "busy": "Peida, kui inimesed mängima tulevad"
+  }
+}
