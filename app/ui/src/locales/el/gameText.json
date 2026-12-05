@@ -1,0 +1,126 @@
+{
+  "modes": {
+    "classic": "Βόμβα και διάσωση ομήρων",
+    "csdm": "Ομάδες, άμεσο respawn, διαλέγεις όπλα",
+    "csdm_ffa": "Όλοι εναντίον όλων, άμεσο respawn",
+    "gungame": "Kills για να ανεβαίνεις όπλα",
+    "gungame_team": "Η ομάδα μοιράζεται επίπεδο",
+    "gungame_solo": "Δύο ομάδες, ο καθένας ανεβαίνει χωριστά",
+    "zombie": "Επίζησε από τη μόλυνση",
+    "match": "Scrims: /ready, γύρος μαχαιριών, MR15, αλλαγή στο ημίχρονο",
+    "knife": "Μόνο μαχαίρια",
+    "pistols": "Χωρίς κύρια όπλα",
+    "deagle": "Δωρεάν deagle σε κάθε spawn",
+    "awp": "Δωρεάν AWP σε κάθε spawn",
+    "scoutz": "Scouts, χαμηλή βαρύτητα, έλεγχος στον αέρα",
+    "grenadewar": "Μόνο HE: νέα μετά από κάθε ρίψη",
+    "surf": "Έλεγχος στον αέρα, δωρεάν όπλα, μεγάλοι γύροι",
+    "war3": "Φυλές, ικανότητες, αντικείμενα και ultimates. Το XP αποθηκεύεται",
+    "hns": "Οι T κρύβονται, οι CT ψάχνουν με μαχαίρια",
+    "paintball": "Μια βολή και βγαίνεις, γυρνάς όταν πέσει αυτός που σε σκότωσε",
+    "kreedz": "Αναρρίχηση solo: χρονόμετρο, checkpoints, top 15",
+    "deathrun": "Ένας ενεργοποιεί τις παγίδες, όλοι οι άλλοι τρέχουν τη διαδρομή",
+    "jailbreak": "Φυλακισμένοι και φύλακες: εντολές του Simon, επαναστάτες, LR",
+    "fun": "Fun maps: τα κουμπιά, τα teleports, οι αρένες και τα όπλα του ίδιου του map",
+    "basebuilder": "Χτίσε βάση, επίζησε από τα ζόμπι",
+    "soccerjam": "Ποδόσφαιρο με μαχαίρια: στείλε την μπάλα στο αντίπαλο τέρμα",
+    "zp5": "Sniper, Assassin, Nemesis, Survivor και άλλα",
+    "ze": "Οι άνθρωποι τρέχουν για τη διαφυγή, τα ζόμπι τους κυνηγούν",
+    "race": "Maps kart και αγώνων: ως το τέρμα ή γύροι, η σειρά στο HUD",
+    "shero": "Ανέβα επίπεδο και διάλεξε υπερήρωες. Το XP αποθηκεύεται",
+    "laststand": "Κράτα τη βάση απέναντι σε κύματα πλασμάτων",
+    "br": "Μάζεψε loot, άντεξε τη ζώνη που κλείνει, επίζησε ως το τέλος",
+    "br_duo": "Battle Royale σε ζευγάρια: αν πέσεις, ο συμπαίκτης σε σηκώνει",
+    "br_squads": "Battle Royale σε squads των τεσσάρων: φτιάξε ομάδα στο lobby"
+  },
+  "modeNames": {
+    "classic": "Κλασικό",
+    "csdm": "Deathmatch",
+    "csdm_ffa": "Free for all",
+    "gungame": "Gun Game",
+    "gungame_team": "Gun Game (Ομάδες)",
+    "gungame_solo": "Gun Game (Solo)",
+    "zombie": "Zombie Plague",
+    "match": "Match (5v5)",
+    "knife": "Αρένα μαχαιριών",
+    "pistols": "Μόνο πιστόλια",
+    "deagle": "Μόνο Deagle",
+    "awp": "Μόνο AWP",
+    "scoutz": "Scoutz & Knivez",
+    "grenadewar": "Πόλεμος χειροβομβίδων",
+    "surf": "Surf",
+    "war3": "Warcraft 3",
+    "hns": "Κρυφτό",
+    "paintball": "Paintball",
+    "kreedz": "Kreedz (αναρρίχηση)",
+    "deathrun": "Deathrun",
+    "jailbreak": "Jailbreak",
+    "fun": "Διασκέδαση",
+    "basebuilder": "Base Builder",
+    "soccerjam": "SoccerJam",
+    "zp5": "Zombie Plague Advanced",
+    "ze": "Zombie Escape",
+    "race": "Αγώνες ταχύτητας",
+    "shero": "SuperHero",
+    "laststand": "Τελευταία άμυνα",
+    "br": "Battle Royale",
+    "br_duo": "Battle Royale: Duos",
+    "br_squads": "Battle Royale: Squads"
+  },
+  "addons": {
+    "hook": {
+      "name": "Γάντζος",
+      "desc": "Κάνε bind ένα πλήκτρο στο +hook"
+    },
+    "quakesounds": {
+      "name": "Ήχοι Quake",
+      "desc": "First blood, multi kill..."
+    },
+    "gore": {
+      "name": "Ultimate gore",
+      "desc": "Αίμα, κομμάτια και πιτσιλιές"
+    },
+    "dice": {
+      "name": "Roll the Dice",
+      "desc": "Γράψε /rtd για τυχαίο buff ή κατάρα"
+    },
+    "parachute": {
+      "name": "Αλεξίπτωτο",
+      "desc": "Κράτα το άλμα όσο πέφτεις"
+    },
+    "roundmusic": {
+      "name": "Μουσική τέλους γύρου",
+      "desc": "Μουσική νίκης, βάλε mp3 στο sound/roundsound"
+    }
+  },
+  "presets": {
+    "competitive": {
+      "name": "Ανταγωνιστικό 5v5",
+      "desc": "Bots Expert, εκκίνηση με $800, σύντομοι γύροι"
+    },
+    "arcade": {
+      "name": "Arcade χάος",
+      "desc": "Deathmatch, laser, αριθμοί ζημιάς, bunnyhop"
+    },
+    "sniperduel": {
+      "name": "Μονομαχία sniper",
+      "desc": "AWP, μόνο headshots, τρία bots Expert"
+    },
+    "moonknife": {
+      "name": "Μαχαιρομαχία στο φεγγάρι",
+      "desc": "Μαχαίρια, βαρύτητα scoutzknivez, bunnyhop"
+    },
+    "zombienight": {
+      "name": "Νύχτα ζόμπι",
+      "desc": "Zombie Plague στο σκοτάδι, γεμάτος server"
+    },
+    "surf": {
+      "name": "Surf session",
+      "desc": "surf_ski_2 με έλεγχο στον αέρα και δωρεάν όπλα"
+    },
+    "practice": {
+      "name": "Χαλαρή εξάσκηση",
+      "desc": "Εύκολα bots, $16000, απεριόριστα πυρομαχικά"
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "aiAgents": "AI agenti",
+  "changeFailed": "To nastavení se nepodařilo změnit.",
+  "changes": {
+    "ask": "Povolit AI agentům měnit věci? Pak můžou upravovat mapy a navy v nástrojích a spouštět, zastavovat a měnit tvoje servery. Před čímkoli, co přepíše soubor nebo zastaví lidem hru, se tě tady zeptáme.",
+    "label": "Povolit AI agentům měnit věci",
+    "note": "Úpravy map a navů, spouštění a zastavování serverů. Před čímkoli, co přepíše soubor nebo zastaví lidem hru, se zeptáme.",
+    "title": "Povolit změny"
+  },
+  "clear": "Vymazat",
+  "clearing": "Mazání…",
+  "connect": {
+    "note": "Vypnuto, dokud to nezapneš. Agenti se můžou jen dívat, dokud nepovolíš i změny.",
+    "title": "Povolit AI agentům připojení"
+  },
+  "copiedInto": "Zkopírováno. Vlož to do {{where}}.",
+  "copiedTerminal": "Zkopírováno. Vlož to do terminálu.",
+  "copy": "Kopírovat",
+  "copyFailed": "Nepodařilo se zkopírovat. Označ text a zkopíruj ho ručně.",
+  "didnTWork": "Nepovedlo se",
+  "done": "Hotovo",
+  "intro": "Nech kódovací agenty jako Claude Code používat Nástroje Loner-Strike (Beta): číst mapy, kontrolovat je pro boty, stavět v editoru map, opravovat navy, spravovat tvoje servery. Připojit se můžou jen programy na tomto počítači s tokenem.",
+  "limits": {
+    "secrets": "Hesla, tokeny a klíče se agentům nikdy neukazují.",
+    "text": "Agenti můžou dělat to, co ty v aplikaci, podle pravidel stejných stránek. Před čímkoli, co maže, odebírá, kickuje nebo banuje, zastavuje server, na kterém jsou lidi, zavírá tvoji hru nebo jde veřejně či online, se tě tady nejdřív zeptáme. Tohle zůstává jen tobě:",
+    "title": "Co agenti nemůžou"
+  },
+  "loadFailed": "Tohle nastavení se nepodařilo načíst.",
+  "log": {
+    "note": "Od spuštění Loner-Strike, nejnovější nahoře.",
+    "title": "Co agenti udělali"
+  },
+  "making": "Vytváření…",
+  "notAllowed": "Nepovoleno",
+  "nothingYet": "Zatím nic.",
+  "saving": "Ukládání nastavení…",
+  "setup": {
+    "agent": "Tvůj agent",
+    "http": "Pro agenty, kteří neumí spouštět programy, nebo když dáváš přednost HTTP. Adresa a token jsou v nastavení: ponech níže stejný token i po restartech, nebo ho po každém restartu zkopíruj znovu.",
+    "movingPort": "Přesun na nový port…",
+    "note": "Nastav to jednou. Obvyklé nastavení spustí most Loner-Strike, který si aplikaci najde sám, takže to funguje i po restartech.",
+    "port": "Port pro AI agenty",
+    "portRange": "Vyber port od 1024 do 65535.",
+    "title": "Připojit agenta",
+    "httpInstead": "Připojit místo toho přes HTTP s tokenem"
+  },
+  "token": {
+    "keep": "Ponechat stejný token i po restartech",
+    "keepNote": "Pro nastavení přes HTTP. Vypnuto: nový token při každém spuštění Loner-Strike, takže starý sám přestane fungovat.",
+    "made": "Nový token vytvořen.",
+    "makingLong": "Vytváření nového tokenu…",
+    "new": "Nový token",
+    "newAsk": "Vytvořit nový token? Nastavení přes HTTP se starým přestanou fungovat, dokud nastavení znovu nezkopíruješ. Most přes stdio si nový převezme sám.",
+    "portLabel": "Port",
+    "tokenLabel": "Token:",
+    "hide": "Skrýt",
+    "show": "Zobrazit"
+  },
+  "turningOff": "Vypínání AI agentů…",
+  "turningOn": "Zapínání AI agentů…",
+  "unreachable": "Nepodařilo se spojit s aplikací."
+}

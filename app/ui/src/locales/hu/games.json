@@ -1,0 +1,39 @@
+{
+  "botNote": {
+    "great": "A botok jól játsszák",
+    "ok": "A botok közepesek",
+    "weak": "Haverral a legjobb",
+    "none": "Egyedül, botok nélkül"
+  },
+  "botRatingInfo": "Mennyire jól játsszák a botok az egyes módokat. Néhány mód embereknek készült, így ott a botok gyengék, vagy nincsenek.",
+  "botStyle": {
+    "0": "Eredeti",
+    "4": "Kezdő lobbi",
+    "1": "Pub szerver",
+    "8": "Vegyes lobbi",
+    "9": "LAN-parti",
+    "2": "Matchmaking",
+    "10": "Öreg motorosok",
+    "3": "Veteránok",
+    "5": "Fókuszált",
+    "7": "Istenek",
+    "6": "Hackerek"
+  },
+  "botStyleNote": {
+    "0": "A játék gyári botjai, változatlanul: robotszerűek és kiszámíthatók",
+    "4": "Új játékosok: lassan reagálnak, szórnak, és sokat hibáznak",
+    "1": "Egy tipikus publikus szerver: néhány éles játékos, a legtöbb átlagos, néhány gyenge",
+    "8": "Mindenki más, a kezdőtől a nagyon jóig. A törzsjátékos megtartja a szintjét",
+    "9": "Haverok egy LAN-on: minden szint, sok ugratás, és együtt játszanak",
+    "2": "Stabil játékosok, akik csapatként működnek",
+    "3": "Tapasztaltak: gyorsak, pontosak, rövid sorozatok",
+    "10": "Jó célzás, lassú és módszeres. Sokat kempelnek, és ritkán beszélnek",
+    "5": "Nagyon jók és fókuszáltak. Harcok között bhopolnak",
+    "6": "Hackszerver: mindenki csal (wallhack, aimbot, spinbot, triggerbot), mindenki a maga módján",
+    "7": "Minden maxon. Szinte minden golyó, ami a közeledbe ér, headshot"
+  },
+  "botsNote": {
+    "waiting": "A botok akkor csatlakoznak, amikor valaki más is",
+    "playing": "{{bots}} / {{target}} játszik"
+  }
+}

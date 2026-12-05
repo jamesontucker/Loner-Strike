@@ -73,6 +73,7 @@
   "noBotCame": "{{round}} {{round2}}: żaden bot tu nie dotarł",
   "nobodyWentTo": "Nikt nie poszedł do: {{join}}.",
   "noneYetRunSimulation": "Na razie brak. Uruchom symulację powyżej, a jej raport pojawi się tutaj, z nagraniem do obejrzenia w Powtórce.",
+  "loaded": "Wczytana",
   "notLoaded": "Niewczytana",
   "nothingRecordedLayerReport": "Nic nie nagrano dla tej warstwy (raport sprzed dodania tej warstwy albo brak walk).",
   "of": "{{botsSeen}} z {{botsWanted}}",

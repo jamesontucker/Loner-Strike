@@ -1,0 +1,1695 @@
+{
+  "bot_quota": {
+    "name": "Antal bottar"
+  },
+  "gm_mappresets": {
+    "name": "Banförinställningar",
+    "options": {
+      "0": "Av",
+      "1": "På"
+    }
+  },
+  "bot_difficulty": {
+    "name": "Svårighet",
+    "options": {
+      "0": "Lätt",
+      "1": "Normal",
+      "2": "Svår",
+      "3": "Expert"
+    }
+  },
+  "gm_bot_weapons": {
+    "name": "Botvapen",
+    "options": {
+      "0": "Alla",
+      "1": "Pistoler",
+      "2": "Snipers",
+      "3": "Knivar"
+    }
+  },
+  "bot_chatter": {
+    "name": "Röst-callouts",
+    "options": {
+      "0": "Normal",
+      "1": "Minimal",
+      "2": "Bara radio",
+      "3": "Av"
+    }
+  },
+  "bot_join_team": {
+    "name": "Bottar går med i",
+    "options": {
+      "0": "Valfritt",
+      "1": "Terrorister",
+      "2": "CT"
+    }
+  },
+  "gm_botstyle": {
+    "name": "Botstil",
+    "options": {
+      "0": "Original",
+      "1": "Nybörjarlobby",
+      "2": "Pubserver",
+      "3": "Blandad lobby",
+      "4": "LAN-party",
+      "5": "Matchmaking",
+      "6": "Veteraner",
+      "7": "Gamlingar",
+      "8": "Fokuserade",
+      "9": "Gudar",
+      "10": "Hackare"
+    }
+  },
+  "gm_mood": {
+    "name": "Stämning i lobbyn",
+    "options": {
+      "0": "Vänlig",
+      "1": "Normal",
+      "2": "Toxisk"
+    }
+  },
+  "gm_hb_reaction": {
+    "name": "Mänskliga reaktionstider",
+    "options": {
+      "0": "På",
+      "1": "Av"
+    }
+  },
+  "gm_hb_aim": {
+    "name": "Mänskligt sikte & skurar",
+    "options": {
+      "0": "På",
+      "1": "Av"
+    }
+  },
+  "gm_hb_mistakes": {
+    "name": "Botmisstag",
+    "options": {
+      "0": "På",
+      "1": "Av"
+    }
+  },
+  "gm_hb_bhop": {
+    "name": "Proffsbottar bunnyhoppar",
+    "options": {
+      "0": "På",
+      "1": "Av"
+    }
+  },
+  "gm_hack_level": {
+    "name": "Hur uppenbart",
+    "options": {
+      "0": "Closet",
+      "1": "Blandat",
+      "2": "Rage"
+    }
+  },
+  "gm_hack_wall": {
+    "name": "Wallhack och ESP",
+    "options": {
+      "0": "På",
+      "1": "Av"
+    }
+  },
+  "gm_hack_aim": {
+    "name": "Aimbot",
+    "options": {
+      "0": "På",
+      "1": "Av"
+    }
+  },
+  "gm_hack_trigger": {
+    "name": "Triggerbot",
+    "options": {
+      "0": "På",
+      "1": "Av"
+    }
+  },
+  "gm_hack_spin": {
+    "name": "Spinbot",
+    "options": {
+      "0": "På",
+      "1": "Av"
+    }
+  },
+  "gm_hack_recoil": {
+    "name": "No recoil",
+    "options": {
+      "0": "På",
+      "1": "Av"
+    }
+  },
+  "gm_hack_spread": {
+    "name": "No spread",
+    "options": {
+      "0": "På",
+      "1": "Av"
+    }
+  },
+  "gm_hack_noflash": {
+    "name": "No flash eller smoke",
+    "options": {
+      "0": "På",
+      "1": "Av"
+    }
+  },
+  "gm_hack_wallbang": {
+    "name": "Wallbangs",
+    "options": {
+      "0": "På",
+      "1": "Av"
+    }
+  },
+  "gm_hack_bhop": {
+    "name": "Bhop-script",
+    "options": {
+      "0": "På",
+      "1": "Av"
+    }
+  },
+  "gm_hack_backtrack": {
+    "name": "Backtrack",
+    "options": {
+      "0": "På",
+      "1": "Av"
+    }
+  },
+  "gm_hack_occasional": {
+    "name": "Hackare ibland",
+    "options": {
+      "0": "Av",
+      "1": "På"
+    }
+  },
+  "gm_personality": {
+    "name": "Personlighet",
+    "options": {
+      "0": "Neutral",
+      "1": "Mild",
+      "2": "Normal",
+      "3": "Stark",
+      "4": "Överdriven"
+    }
+  },
+  "gm_hb_hold": {
+    "name": "Bottar håller vinklar",
+    "options": {
+      "0": "På",
+      "1": "Av"
+    }
+  },
+  "bot_profile_db": {
+    "name": "Botuppställning",
+    "options": {
+      "0": "Klassisk",
+      "1": "Förbättrad (nästa bana)"
+    }
+  },
+  "bot_stop": {
+    "name": "Frys bottar",
+    "options": {
+      "0": "Nej",
+      "1": "Ja"
+    }
+  },
+  "gm_autodiff": {
+    "name": "Automatisk svårighet",
+    "options": {
+      "0": "Av",
+      "1": "På (bottarna anpassar sig efter hur det går för dig)"
+    }
+  },
+  "gm_regulars": {
+    "name": "Botnamn",
+    "options": {
+      "0": "Stammisar & klantaggar",
+      "1": "Klassiska CZ-namn"
+    }
+  },
+  "gm_churn": {
+    "name": "Spelare kommer & går",
+    "options": {
+      "0": "Av",
+      "1": "Då och då",
+      "2": "Livlig server"
+    }
+  },
+  "gm_hb_habits": {
+    "name": "Bottar spelar sin roll",
+    "options": {
+      "0": "På",
+      "1": "Av"
+    }
+  },
+  "gm_hb_tilt": {
+    "name": "Bottar tiltar & får panik",
+    "options": {
+      "0": "På",
+      "1": "Av"
+    }
+  },
+  "gm_hb_showoff": {
+    "name": "Bottar visar upp sig",
+    "options": {
+      "0": "På",
+      "1": "Av"
+    }
+  },
+  "gm_hb_afk": {
+    "name": "Bottar går AFK",
+    "options": {
+      "0": "På",
+      "1": "Av"
+    }
+  },
+  "gm_hb_sprays": {
+    "name": "Bottar sprayar",
+    "options": {
+      "0": "På",
+      "1": "Av"
+    }
+  },
+  "gm_hb_radio": {
+    "name": "Extra radioanrop",
+    "options": {
+      "0": "På",
+      "1": "Av"
+    }
+  },
+  "gm_hb_disrespect": {
+    "name": "Bottar får vara otrevliga",
+    "options": {
+      "0": "På",
+      "1": "Av"
+    }
+  },
+  "gm_bf_weapons": {
+    "name": "Bottar pillar med vapnen",
+    "options": {
+      "0": "På",
+      "1": "Av"
+    }
+  },
+  "gm_bf_spawn": {
+    "name": "Bottar larvar sig i spawn",
+    "options": {
+      "0": "På",
+      "1": "Av"
+    }
+  },
+  "gm_bf_flashlight": {
+    "name": "Bottar blinkar med ficklampan",
+    "options": {
+      "0": "På",
+      "1": "Av"
+    }
+  },
+  "gm_bf_salute": {
+    "name": "Bottar gör honnör åt lagkamrater",
+    "options": {
+      "0": "På",
+      "1": "Av"
+    }
+  },
+  "gm_bf_look": {
+    "name": "Bottar ser sig omkring",
+    "options": {
+      "0": "På",
+      "1": "Av"
+    }
+  },
+  "gm_bf_celebrate": {
+    "name": "Bottar firar vinster",
+    "options": {
+      "0": "På",
+      "1": "Av"
+    }
+  },
+  "gm_bf_breakables": {
+    "name": "Bottar skjuter sönder saker",
+    "options": {
+      "0": "På",
+      "1": "Av"
+    }
+  },
+  "gm_bf_drop": {
+    "name": "Bottar droppar vapen",
+    "options": {
+      "0": "På",
+      "1": "Av"
+    }
+  },
+  "gm_bf_bad": {
+    "name": "Nybörjarovanor",
+    "options": {
+      "0": "På",
+      "1": "Av"
+    }
+  },
+  "gm_bf_cheeky": {
+    "name": "Fräcka bottar",
+    "options": {
+      "0": "På",
+      "1": "Av"
+    }
+  },
+  "gm_botchat": {
+    "name": "Skriven chatt",
+    "options": {
+      "0": "Av",
+      "1": "Då och då",
+      "2": "Normal",
+      "3": "Pratig"
+    }
+  },
+  "gm_botchat_humans": {
+    "name": "Bottar svarar dig",
+    "options": {
+      "0": "På",
+      "1": "Av"
+    }
+  },
+  "gm_botchat_deadchat": {
+    "name": "Döda bottars chatt",
+    "options": {
+      "0": "Alla ser den",
+      "1": "Bara de döda"
+    }
+  },
+  "gm_botchat_stop": {
+    "name": "Bottar stannar för att skriva",
+    "options": {
+      "0": "På",
+      "1": "Av"
+    }
+  },
+  "gm_botchat_obey": {
+    "name": "Bottar lyder order",
+    "options": {
+      "0": "Sällan",
+      "1": "På sitt eget sätt",
+      "2": "Oftast",
+      "3": "Alltid"
+    }
+  },
+  "gm_botlang": {
+    "name": "Bottarnas språk",
+    "options": {
+      "0": "Samma som appen",
+      "1": "Engelska",
+      "2": "Deutsch",
+      "3": "Español",
+      "4": "Latviešu",
+      "5": "Polski",
+      "6": "Português (BR)",
+      "7": "Русский",
+      "8": "Türkçe",
+      "9": "Українська",
+      "10": "中文"
+    }
+  },
+  "gm_botlang_mix": {
+    "name": "Bottar från annat håll",
+    "options": {
+      "0": "Inga",
+      "1": "Några få",
+      "2": "En del",
+      "3": "Många",
+      "4": "Hälften"
+    }
+  },
+  "gm_botlang_other": {
+    "name": "Deras språk",
+    "options": {
+      "0": "Engelska",
+      "1": "Alla",
+      "2": "Deutsch",
+      "3": "Español",
+      "4": "Latviešu",
+      "5": "Polski",
+      "6": "Português (BR)",
+      "7": "Русский",
+      "8": "Türkçe",
+      "9": "Українська",
+      "10": "中文"
+    }
+  },
+  "gm_clans": {
+    "name": "Klaner håller ihop",
+    "options": {
+      "0": "På",
+      "1": "Av"
+    }
+  },
+  "gm_botjoin": {
+    "name": "Bottar droppar in",
+    "options": {
+      "0": "På",
+      "1": "Av"
+    }
+  },
+  "gm_botvotes": {
+    "name": "Bottar röstar på banor",
+    "options": {
+      "0": "På",
+      "1": "Av"
+    }
+  },
+  "gm_botping": {
+    "name": "Bottar visar ping",
+    "options": {
+      "0": "På",
+      "1": "Av"
+    }
+  },
+  "gm_rtv": {
+    "name": "Rock the vote",
+    "options": {
+      "0": "På",
+      "1": "Av"
+    }
+  },
+  "gm_modevote": {
+    "name": "Lägesomröstning",
+    "options": {
+      "0": "På",
+      "1": "Av"
+    }
+  },
+  "gm_modevote_every": {
+    "name": "Lägesbyte vid banslut",
+    "options": {
+      "0": "Av",
+      "1": "Var 2:a bana",
+      "2": "Var 3:e bana",
+      "3": "Var 5:e bana"
+    }
+  },
+  "gm_moderotate": {
+    "name": "Hur läget byts",
+    "options": {
+      "0": "Spelarna röstar",
+      "1": "Nästa i listan",
+      "2": "Slumpad från listan"
+    }
+  },
+  "gm_welcome": {
+    "name": "Välkomstskärm",
+    "options": {
+      "0": "En gång per session",
+      "1": "Varje bana",
+      "2": "Av"
+    }
+  },
+  "gm_atmo_adverts": {
+    "name": "Serverreklam",
+    "options": {
+      "0": "På",
+      "1": "Av"
+    }
+  },
+  "gm_atmo_spec": {
+    "name": "Bottar sitter över i spec",
+    "options": {
+      "0": "På",
+      "1": "Av"
+    }
+  },
+  "wc3_xp_multiplier": {
+    "name": "Levlingstakt",
+    "options": {
+      "0": "Mycket snabb",
+      "1": "Snabb",
+      "2": "Normal",
+      "3": "Långsam (original)"
+    }
+  },
+  "wc3_start_level": {
+    "name": "Startnivå",
+    "options": {
+      "0": "0",
+      "1": "2",
+      "2": "4",
+      "3": "6"
+    }
+  },
+  "wc3_races": {
+    "name": "Raser",
+    "options": {
+      "0": "Standard 8",
+      "1": "Med Chameleon"
+    }
+  },
+  "wc3_ult_cooldown": {
+    "name": "Ultimate-cooldown",
+    "options": {
+      "0": "Kort",
+      "1": "Normal",
+      "2": "Lång"
+    }
+  },
+  "wc3_bot_buy_item": {
+    "name": "Bottar köper föremål",
+    "options": {
+      "0": "Aldrig",
+      "1": "Ibland",
+      "2": "Ofta",
+      "3": "Alltid"
+    }
+  },
+  "zp_sniper_chance": {
+    "name": "Sniper-ronder",
+    "options": {
+      "0": "Ofta",
+      "1": "Ibland",
+      "2": "Sällan"
+    }
+  },
+  "zp_assassin_enable": {
+    "name": "Assassin-ronder",
+    "options": {
+      "0": "På",
+      "1": "Av"
+    }
+  },
+  "zp_starting_ammo_packs": {
+    "name": "Ammo packs vid start",
+    "options": {
+      "0": "5",
+      "1": "20",
+      "2": "100"
+    }
+  },
+  "hns_hidetime": {
+    "name": "Gömtid",
+    "options": {
+      "0": "5 s",
+      "1": "10 s",
+      "2": "15 s",
+      "3": "20 s"
+    }
+  },
+  "hns_hiders_flashbangs": {
+    "name": "Flashbangs för gömmare",
+    "options": {
+      "0": "Inga",
+      "1": "En",
+      "2": "Två"
+    }
+  },
+  "hns_semiclip": {
+    "name": "Gå genom spelare",
+    "options": {
+      "0": "Av",
+      "1": "Lagkamrater",
+      "2": "Alla"
+    }
+  },
+  "pbr_deathmatch": {
+    "name": "Paintball-respawn",
+    "options": {
+      "0": "Elimination",
+      "1": "Respawn efter 3 s"
+    }
+  },
+  "pbmoves_enabled": {
+    "name": "Spurt (högerklick)",
+    "options": {
+      "0": "På",
+      "1": "Av"
+    }
+  },
+  "kz_hook_prize": {
+    "name": "Änterhake efter målgång",
+    "options": {
+      "0": "På",
+      "1": "Av"
+    }
+  },
+  "deathrun_lifesystem": {
+    "name": "Extraliv",
+    "options": {
+      "0": "Inga",
+      "1": "Ett",
+      "2": "Två"
+    }
+  },
+  "lst_waves": {
+    "name": "Vågor",
+    "options": {
+      "0": "5",
+      "1": "10",
+      "2": "15",
+      "3": "Oändligt"
+    }
+  },
+  "lst_difficulty": {
+    "name": "Vågornas svårighet",
+    "options": {
+      "0": "Lätt",
+      "1": "Normal",
+      "2": "Svår",
+      "3": "Mardröm"
+    }
+  },
+  "lst_revive": {
+    "name": "Återupplivningstid",
+    "options": {
+      "0": "Av",
+      "1": "15 s",
+      "2": "30 s",
+      "3": "60 s"
+    }
+  },
+  "br_squad": {
+    "name": "Squads",
+    "options": {
+      "0": "Solo",
+      "1": "Duos",
+      "2": "Squads om 4"
+    }
+  },
+  "br_start": {
+    "name": "Starta med",
+    "options": {
+      "0": "Kniv",
+      "1": "Kniv och en pistol"
+    }
+  },
+  "br_drop": {
+    "name": "Loottid",
+    "options": {
+      "0": "10 s",
+      "1": "20 s",
+      "2": "40 s"
+    }
+  },
+  "br_zone_start": {
+    "name": "Zonen startar efter",
+    "options": {
+      "0": "20 s",
+      "1": "40 s",
+      "2": "90 s"
+    }
+  },
+  "lst_overrun": {
+    "name": "Basen faller efter",
+    "options": {
+      "0": "10 s",
+      "1": "15 s",
+      "2": "25 s",
+      "3": "Aldrig"
+    }
+  },
+  "lst_last_chance": {
+    "name": "Bottarnas sista chans",
+    "options": {
+      "0": "15 s",
+      "1": "30 s",
+      "2": "60 s",
+      "3": "Bottarna kör vidare själva"
+    }
+  },
+  "lst_lives": {
+    "name": "Liv i Mardröm",
+    "options": {
+      "0": "3",
+      "1": "5",
+      "2": "10"
+    }
+  },
+  "lst_shopkeeper": {
+    "name": "Butiksägare",
+    "options": {
+      "0": "Barney",
+      "1": "G-Man",
+      "2": "Ingen (nästa bana)"
+    }
+  },
+  "lst_buy_anywhere": {
+    "name": "Köp var som helst",
+    "options": {
+      "0": "Av",
+      "1": "Mellan vågorna"
+    }
+  },
+  "lst_creatures": {
+    "name": "Fiender",
+    "options": {
+      "0": "Varelser (nästa bana)",
+      "1": "Zombiebottar"
+    }
+  },
+  "deathrun_giveusp": {
+    "name": "Löparna får en USP",
+    "options": {
+      "0": "Nej",
+      "1": "Ja"
+    }
+  },
+  "dr_bot_traps": {
+    "name": "Bot utlöser fällor",
+    "options": {
+      "0": "På",
+      "1": "Av"
+    }
+  },
+  "dr_bot_trap_chance": {
+    "name": "Botens fällsugenhet",
+    "options": {
+      "0": "Låg",
+      "1": "Normal",
+      "2": "Hög"
+    }
+  },
+  "bb_build_time": {
+    "name": "Byggtid",
+    "options": {
+      "0": "45 s",
+      "1": "90 s",
+      "2": "145 s"
+    }
+  },
+  "bb_bot_zombie_classes": {
+    "name": "Bottarnas zombieklasser",
+    "options": {
+      "0": "Bas",
+      "1": "3",
+      "2": "6",
+      "3": "Alla"
+    }
+  },
+  "sj_score": {
+    "name": "Mål för vinst",
+    "options": {
+      "0": "5",
+      "1": "10",
+      "2": "15",
+      "3": "25"
+    }
+  },
+  "sj_random": {
+    "name": "Blanda lagen",
+    "options": {
+      "0": "Nej",
+      "1": "Ja"
+    }
+  },
+  "sj_bots": {
+    "name": "Bottar jagar bollen",
+    "options": {
+      "0": "På",
+      "1": "Av"
+    }
+  },
+  "sh_maxpowers": {
+    "name": "Max antal hjältar",
+    "options": {
+      "0": "3",
+      "1": "5",
+      "2": "10",
+      "3": "15"
+    }
+  },
+  "sh_minlevel": {
+    "name": "Startnivå",
+    "options": {
+      "0": "0",
+      "1": "1",
+      "2": "3",
+      "3": "5"
+    }
+  },
+  "sh_maxbinds": {
+    "name": "Hjältar med krafttangent",
+    "options": {
+      "0": "1",
+      "1": "2",
+      "2": "3"
+    }
+  },
+  "sh_bot_powers": {
+    "name": "Bottar använder krafter",
+    "options": {
+      "0": "På",
+      "1": "Av"
+    }
+  },
+  "gm_jb_ratio": {
+    "name": "Fångar per vakt",
+    "options": {
+      "0": "2",
+      "1": "3",
+      "2": "4",
+      "3": "5"
+    }
+  },
+  "gm_jb_warden_wait": {
+    "name": "Warden väljs efter",
+    "options": {
+      "0": "3 s",
+      "1": "6 s",
+      "2": "10 s",
+      "3": "15 s"
+    }
+  },
+  "gm_jb_autoopen": {
+    "name": "Öppna celler automatiskt",
+    "options": {
+      "0": "Efter 30 s",
+      "1": "Efter 60 s",
+      "2": "Efter 90 s",
+      "3": "Aldrig"
+    }
+  },
+  "gm_jb_first_freeday": {
+    "name": "Dag 1 är freeday",
+    "options": {
+      "0": "Ja",
+      "1": "Nej"
+    }
+  },
+  "gm_jb_warn": {
+    "name": "Varning före KOS",
+    "options": {
+      "0": "På",
+      "1": "Av"
+    }
+  },
+  "gm_jb_restricted": {
+    "name": "Spärrade områden",
+    "options": {
+      "0": "På",
+      "1": "Av"
+    }
+  },
+  "gm_jb_freekill_limit": {
+    "name": "Freekills före byte",
+    "options": {
+      "0": "2",
+      "1": "3",
+      "2": "5",
+      "3": "Aldrig"
+    }
+  },
+  "gm_jb_games": {
+    "name": "Wardens lekar",
+    "options": {
+      "0": "På",
+      "1": "Av"
+    }
+  },
+  "gm_jb_game_streak": {
+    "name": "Samma lek i rad",
+    "options": {
+      "0": "Upp till 1",
+      "1": "Upp till 2",
+      "2": "Upp till 3",
+      "3": "Upp till 5"
+    }
+  },
+  "gm_jb_auto_fd": {
+    "name": "Automatiska freedays",
+    "options": {
+      "0": "På",
+      "1": "Av"
+    }
+  },
+  "gm_jb_order_deadline": {
+    "name": "Första order inom",
+    "options": {
+      "0": "30 s",
+      "1": "60 s",
+      "2": "90 s",
+      "3": "Ingen gräns"
+    }
+  },
+  "gm_jb_takeover": {
+    "name": "Tid för att ta över som warden",
+    "options": {
+      "0": "5 s",
+      "1": "10 s",
+      "2": "20 s"
+    }
+  },
+  "gm_jb_lr": {
+    "name": "Last request",
+    "options": {
+      "0": "På",
+      "1": "Av"
+    }
+  },
+  "gm_jb_lr_max": {
+    "name": "Last request-dueller",
+    "options": {
+      "0": "1",
+      "1": "3",
+      "2": "5"
+    }
+  },
+  "gm_jb_lr_types": {
+    "name": "Dueltyper",
+    "options": {
+      "0": "Alla",
+      "1": "Bara klassiska"
+    }
+  },
+  "gm_jb_special": {
+    "name": "Specialdagar",
+    "options": {
+      "0": "På",
+      "1": "Av"
+    }
+  },
+  "gm_jb_special_chance": {
+    "name": "Chans för specialdag",
+    "options": {
+      "0": "Sällan",
+      "1": "Normal",
+      "2": "Ofta"
+    }
+  },
+  "gm_jb_special_max": {
+    "name": "Specialdagar per bana",
+    "options": {
+      "0": "1",
+      "1": "2",
+      "2": "4"
+    }
+  },
+  "gm_jb_rebels": {
+    "name": "Fångbottar gör uppror",
+    "options": {
+      "0": "Aldrig",
+      "1": "Mindre",
+      "2": "Normal",
+      "3": "Mer"
+    }
+  },
+  "gm_jb_escort": {
+    "name": "Vaktbottar eskorterar",
+    "options": {
+      "0": "På",
+      "1": "Av"
+    }
+  },
+  "gm_jb_posts": {
+    "name": "Vaktbottar håller sina poster",
+    "options": {
+      "0": "På",
+      "1": "Av"
+    }
+  },
+  "gm_race_laps": {
+    "name": "Varv",
+    "options": {
+      "0": "1",
+      "1": "3",
+      "2": "5",
+      "3": "10"
+    }
+  },
+  "gm_race_pvp": {
+    "name": "Förare kan slåss",
+    "options": {
+      "0": "Nej",
+      "1": "Ja"
+    }
+  },
+  "gm_race_wait": {
+    "name": "Vänta efter vinnaren",
+    "options": {
+      "0": "15 s",
+      "1": "30 s",
+      "2": "60 s"
+    }
+  },
+  "gm_ze_zombie_health": {
+    "name": "Zombiehälsa",
+    "options": {
+      "0": "2500",
+      "1": "5000",
+      "2": "10000"
+    }
+  },
+  "gm_ze_knockback": {
+    "name": "Knockback",
+    "options": {
+      "0": "1,5x",
+      "1": "2,5x",
+      "2": "4x"
+    }
+  },
+  "gm_ze_first_per": {
+    "name": "Första zombierna",
+    "options": {
+      "0": "1 per 6 spelare",
+      "1": "1 per 8 spelare",
+      "2": "1 per 12 spelare"
+    }
+  },
+  "amx_language": {
+    "name": "Serverns språk",
+    "options": {
+      "0": "English",
+      "1": "Русский",
+      "2": "Українська",
+      "3": "Polski",
+      "4": "Deutsch",
+      "5": "Español",
+      "6": "Português (BR)",
+      "7": "Türkçe",
+      "8": "Latviešu",
+      "9": "简体中文",
+      "10": "Română",
+      "11": "Български",
+      "12": "Srpski",
+      "13": "Hrvatski",
+      "14": "Čeština",
+      "15": "Slovenčina",
+      "16": "Magyar",
+      "17": "Lietuvių",
+      "18": "Français",
+      "19": "Italiano",
+      "20": "Português (PT)",
+      "21": "Қазақша",
+      "22": "Azərbaycanca",
+      "23": "O‘zbekcha",
+      "24": "Tiếng Việt",
+      "25": "Bahasa Indonesia",
+      "26": "Монгол",
+      "27": "Ελληνικά",
+      "28": "Nederlands",
+      "29": "Svenska",
+      "30": "Suomi",
+      "31": "Eesti",
+      "32": "Беларуская",
+      "33": "Filipino",
+      "34": "Bahasa Melayu"
+    }
+  },
+  "bot_allow_pistols": {
+    "name": "Bottar använder pistoler",
+    "options": {
+      "0": "Ja",
+      "1": "Nej"
+    }
+  },
+  "bot_allow_shotguns": {
+    "name": "Bottar använder hagelgevär",
+    "options": {
+      "0": "Ja",
+      "1": "Nej"
+    }
+  },
+  "bot_allow_sub_machine_guns": {
+    "name": "Bottar använder SMG",
+    "options": {
+      "0": "Ja",
+      "1": "Nej"
+    }
+  },
+  "bot_allow_rifles": {
+    "name": "Bottar använder gevär",
+    "options": {
+      "0": "Ja",
+      "1": "Nej"
+    }
+  },
+  "bot_allow_machine_guns": {
+    "name": "Bottar använder kulsprutor",
+    "options": {
+      "0": "Ja",
+      "1": "Nej"
+    }
+  },
+  "bot_allow_snipers": {
+    "name": "Bottar använder snipers",
+    "options": {
+      "0": "Ja",
+      "1": "Nej"
+    }
+  },
+  "bot_allow_grenades": {
+    "name": "Bottar använder granater",
+    "options": {
+      "0": "Ja",
+      "1": "Nej"
+    }
+  },
+  "bot_defer_to_human": {
+    "name": "Lämna uppdraget åt mig",
+    "options": {
+      "0": "Av",
+      "1": "På"
+    }
+  },
+  "bot_walk": {
+    "name": "Bottar går bara",
+    "options": {
+      "0": "Av",
+      "1": "På"
+    }
+  },
+  "bot_allow_rogues": {
+    "name": "Egensinniga bottar",
+    "options": {
+      "0": "Några",
+      "1": "Inga"
+    }
+  },
+  "bot_quota_mode": {
+    "name": "Läge för antal bottar",
+    "options": {
+      "0": "Fast",
+      "1": "Fyll servern",
+      "2": "Per människa"
+    }
+  },
+  "bot_zombie": {
+    "name": "Fredliga bottar",
+    "options": {
+      "0": "Av",
+      "1": "På (de rör sig inte och skjuter inte)"
+    }
+  },
+  "mp_roundtime": {
+    "name": "Rondtid",
+    "options": {
+      "0": "1:45",
+      "1": "3:00",
+      "2": "5:00",
+      "3": "6:00",
+      "4": "9:00"
+    }
+  },
+  "mp_freezetime": {
+    "name": "Freezetime",
+    "options": {
+      "0": "0 s",
+      "1": "3 s",
+      "2": "6 s",
+      "3": "10 s"
+    }
+  },
+  "mp_buytime": {
+    "name": "Köptid",
+    "options": {
+      "0": "Ingen",
+      "1": "0:15",
+      "2": "0:30",
+      "3": "1:30",
+      "4": "3:00",
+      "5": "9:00"
+    }
+  },
+  "mp_startmoney": {
+    "name": "Startpengar",
+    "options": {
+      "0": "$800",
+      "1": "$3000",
+      "2": "$8000",
+      "3": "$16000"
+    }
+  },
+  "mp_friendlyfire": {
+    "name": "Friendly fire",
+    "options": {
+      "0": "Av",
+      "1": "På"
+    }
+  },
+  "mp_autoteambalance": {
+    "name": "Lagbalans",
+    "options": {
+      "0": "Auto",
+      "1": "Av"
+    }
+  },
+  "mp_limitteams": {
+    "name": "Max skillnad mellan lagen",
+    "options": {
+      "0": "2 spelare",
+      "1": "1 spelare",
+      "2": "3 spelare",
+      "3": "Ingen gräns"
+    }
+  },
+  "mp_forcerespawn": {
+    "name": "Respawn",
+    "options": {
+      "0": "Av",
+      "1": "Efter 1 s",
+      "2": "Efter 3 s",
+      "3": "Efter 5 s"
+    }
+  },
+  "mp_respawn_immunitytime": {
+    "name": "Spawnskydd",
+    "options": {
+      "0": "Av",
+      "1": "2 s",
+      "2": "3 s",
+      "3": "5 s"
+    }
+  },
+  "mp_timelimit": {
+    "name": "Banans tidsgräns",
+    "options": {
+      "0": "Ingen",
+      "1": "10 min",
+      "2": "20 min",
+      "3": "30 min",
+      "4": "45 min",
+      "5": "60 min"
+    }
+  },
+  "mp_maxrounds": {
+    "name": "Rondgräns",
+    "options": {
+      "0": "Ingen",
+      "1": "10",
+      "2": "16",
+      "3": "30"
+    }
+  },
+  "mp_buy_anywhere": {
+    "name": "Köp var som helst",
+    "options": {
+      "0": "Av",
+      "1": "På"
+    }
+  },
+  "mp_round_infinite": {
+    "name": "Oändliga ronder",
+    "options": {
+      "0": "Av",
+      "1": "På"
+    }
+  },
+  "mp_falldamage": {
+    "name": "Fallskada",
+    "options": {
+      "0": "På",
+      "1": "Av"
+    }
+  },
+  "mp_footsteps": {
+    "name": "Fotsteg",
+    "options": {
+      "0": "På",
+      "1": "Av"
+    }
+  },
+  "mp_free_armor": {
+    "name": "Gratis rustning",
+    "options": {
+      "0": "Av",
+      "1": "Kevlar",
+      "2": "Kevlar + hjälm"
+    }
+  },
+  "mp_auto_reload_weapons": {
+    "name": "Automatisk omladdning",
+    "options": {
+      "0": "Av",
+      "1": "På"
+    }
+  },
+  "mp_weapons_allow_map_placed": {
+    "name": "Banans vapen",
+    "options": {
+      "0": "Behåll",
+      "1": "Ta bort"
+    }
+  },
+  "mp_scoreboard_showhealth": {
+    "name": "Hälsa på scoreboarden",
+    "options": {
+      "0": "Visas",
+      "1": "Dold"
+    }
+  },
+  "mp_scoreboard_showmoney": {
+    "name": "Pengar på scoreboarden",
+    "options": {
+      "0": "Visas",
+      "1": "Dolda"
+    }
+  },
+  "gm_nobomb": {
+    "name": "Planta bomben",
+    "options": {
+      "0": "Tillåtet",
+      "1": "Av"
+    }
+  },
+  "gg_block_objectives": {
+    "name": "Bomb & gisslan",
+    "options": {
+      "0": "På",
+      "1": "Av"
+    }
+  },
+  "mp_c4timer": {
+    "name": "C4-timer",
+    "options": {
+      "0": "25 s",
+      "1": "35 s",
+      "2": "45 s"
+    }
+  },
+  "gmdm_random_spawns": {
+    "name": "Spawnpunkter",
+    "options": {
+      "0": "Slumpad",
+      "1": "Lagens spawnpunkter"
+    }
+  },
+  "gmdm_respawn_delay": {
+    "name": "Respawnfördröjning",
+    "options": {
+      "0": "0,5 s",
+      "1": "1,5 s",
+      "2": "3 s",
+      "3": "5 s"
+    }
+  },
+  "gmdm_protect": {
+    "name": "Spawnskydd",
+    "options": {
+      "0": "Av",
+      "1": "2 s",
+      "2": "4 s"
+    }
+  },
+  "gmdm_guns": {
+    "name": "Vapenmeny",
+    "options": {
+      "0": "Allt",
+      "1": "Gevär",
+      "2": "SMG & hagelgevär",
+      "3": "Snipers",
+      "4": "Bara pistoler"
+    }
+  },
+  "gmdm_grenade": {
+    "name": "Gratis granat",
+    "options": {
+      "0": "Ja",
+      "1": "Nej"
+    }
+  },
+  "gg_dm": {
+    "name": "Respawn",
+    "options": {
+      "0": "Direkt",
+      "1": "Nästa rond"
+    }
+  },
+  "gg_dm_spawn_random": {
+    "name": "Spawnpunkter",
+    "options": {
+      "0": "Slumpad",
+      "1": "Lagens spawnpunkter"
+    }
+  },
+  "gg_dm_spawn_delay": {
+    "name": "Respawnfördröjning",
+    "options": {
+      "0": "0,5 s",
+      "1": "1,5 s",
+      "2": "3 s",
+      "3": "5 s"
+    }
+  },
+  "gg_dm_sp_time": {
+    "name": "Spawnskydd",
+    "options": {
+      "0": "Av",
+      "1": "2 s",
+      "2": "4 s"
+    }
+  },
+  "gm_gg_order": {
+    "name": "Vapenordning",
+    "options": {
+      "0": "Klassisk",
+      "1": "Inga hagelgevär",
+      "2": "Kort spel",
+      "3": "Stora vapen först",
+      "4": "Pistoler & sniper"
+    }
+  },
+  "gg_warmup_timer_setting": {
+    "name": "Warmup",
+    "options": {
+      "0": "Av",
+      "1": "30 s",
+      "2": "60 s"
+    }
+  },
+  "gg_ignore_bots": {
+    "name": "Bottar kan vinna",
+    "options": {
+      "0": "Ja",
+      "1": "Nej"
+    }
+  },
+  "gg_kills_per_lvl": {
+    "name": "Kills per vapen",
+    "options": {
+      "0": "1",
+      "1": "2",
+      "2": "3",
+      "3": "5"
+    }
+  },
+  "gg_kills_botmod": {
+    "name": "Kills på bottar räknas",
+    "options": {
+      "0": "Helt",
+      "1": "Halvt"
+    }
+  },
+  "gg_turbo": {
+    "name": "Nytt vapen",
+    "options": {
+      "0": "Direkt",
+      "1": "Nästa spawn"
+    }
+  },
+  "gg_knife_pro": {
+    "name": "Kniven stjäl en nivå",
+    "options": {
+      "0": "Ja",
+      "1": "Nej"
+    }
+  },
+  "gg_nade_glock": {
+    "name": "Pistol med granat",
+    "options": {
+      "0": "Ja",
+      "1": "Nej"
+    }
+  },
+  "zp_deathmatch": {
+    "name": "Respawn",
+    "options": {
+      "0": "Av",
+      "1": "Som människa",
+      "2": "Som zombie",
+      "3": "Slumpad",
+      "4": "Balanserad"
+    }
+  },
+  "zp_spawn_delay": {
+    "name": "Respawnfördröjning",
+    "options": {
+      "0": "2 s",
+      "1": "5 s",
+      "2": "10 s"
+    }
+  },
+  "zp_zombie_health_scale": {
+    "name": "Zombiehälsa",
+    "options": {
+      "0": "Halv",
+      "1": "Normal",
+      "2": "1,5x",
+      "3": "Dubbel"
+    }
+  },
+  "zp_zombie_speed_scale": {
+    "name": "Zombiefart",
+    "options": {
+      "0": "Långsammare",
+      "1": "Normal",
+      "2": "Snabbare",
+      "3": "Mycket snabbare"
+    }
+  },
+  "zp_zombie_first_hp": {
+    "name": "Första zombiens hälsa",
+    "options": {
+      "0": "Normal",
+      "1": "Dubbel",
+      "2": "Trippel"
+    }
+  },
+  "zp_human_speed": {
+    "name": "Människornas fart",
+    "options": {
+      "0": "Vapnets fart",
+      "1": "Normal",
+      "2": "Snabb"
+    }
+  },
+  "zp_nvg_give": {
+    "name": "Mörkerseende",
+    "options": {
+      "0": "Auto på",
+      "1": "I inventariet",
+      "2": "Inget"
+    }
+  },
+  "zp_human_health": {
+    "name": "Människornas hälsa",
+    "options": {
+      "0": "100",
+      "1": "200",
+      "2": "500"
+    }
+  },
+  "gm_zp_specials": {
+    "name": "Specialronder",
+    "options": {
+      "0": "Ofta",
+      "1": "Ibland",
+      "2": "Sällan"
+    }
+  },
+  "zp_nem_enabled": {
+    "name": "Nemesis-ronder",
+    "options": {
+      "0": "På",
+      "1": "Av"
+    }
+  },
+  "zp_surv_enabled": {
+    "name": "Survivor-ronder",
+    "options": {
+      "0": "På",
+      "1": "Av"
+    }
+  },
+  "gm_weapons": {
+    "name": "Vapen",
+    "options": {
+      "0": "Alla",
+      "1": "Knivar",
+      "2": "Pistoler",
+      "3": "Deagle",
+      "4": "AWP",
+      "5": "Scout",
+      "6": "Granater"
+    }
+  },
+  "sv_gravity": {
+    "name": "Gravitation",
+    "options": {
+      "0": "Normal",
+      "1": "Låg",
+      "2": "Lägre",
+      "3": "Scoutz & Knivez"
+    }
+  },
+  "sv_airaccelerate": {
+    "name": "Luftkontroll",
+    "options": {
+      "0": "Normal",
+      "1": "Surf / bhop"
+    }
+  },
+  "gm_infammo": {
+    "name": "Obegränsad ammo",
+    "options": {
+      "0": "Av",
+      "1": "På"
+    }
+  },
+  "gm_hsonly": {
+    "name": "Bara headshots",
+    "options": {
+      "0": "Av",
+      "1": "På"
+    }
+  },
+  "zp_lighting": {
+    "name": "Zombiemörker",
+    "options": {
+      "0": "Kolsvart",
+      "1": "Mycket mörkt",
+      "2": "Mörkt",
+      "3": "Dunkelt",
+      "4": "Normal belysning"
+    }
+  },
+  "gm_autobhop": {
+    "name": "Auto-bunnyhop",
+    "options": {
+      "0": "Av",
+      "1": "På"
+    }
+  },
+  "gm_tracers": {
+    "name": "Kulspår",
+    "options": {
+      "0": "Av",
+      "1": "Spårljus",
+      "2": "Lasrar"
+    }
+  },
+  "gm_dmgnumbers": {
+    "name": "Skadesiffror",
+    "options": {
+      "0": "Av",
+      "1": "På"
+    }
+  },
+  "mp_infinite_grenades": {
+    "name": "Obegränsade granater",
+    "options": {
+      "0": "Av",
+      "1": "På"
+    }
+  },
+  "gm_impacts": {
+    "name": "Visa kulträffar",
+    "options": {
+      "0": "Av",
+      "1": "På"
+    }
+  },
+  "gm_nadetrail": {
+    "name": "Granatspår",
+    "options": {
+      "0": "Av",
+      "1": "På"
+    }
+  },
+  "gm_autorespawn": {
+    "name": "Respawna mig direkt",
+    "options": {
+      "0": "Av",
+      "1": "På"
+    }
+  },
+  "gm_infmoney": {
+    "name": "Obegränsat med pengar",
+    "options": {
+      "0": "Av",
+      "1": "På"
+    }
+  }
+}

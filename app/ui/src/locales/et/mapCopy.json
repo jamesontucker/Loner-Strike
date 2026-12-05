@@ -1,0 +1,76 @@
+{
+  "post": {
+    "couldntReachTheApp": "Rakendusega ei saanud ühendust."
+  },
+  "useCopy": {
+    "lostTrackOfTheCopy": "Kopeerimise olek pole enam teada. Vaata serveri kaartidest, mis kohale jõudis.",
+    "copied": "Kopeeritud.",
+    "couldntCopyThoseMaps": "Neid kaarte ei õnnestunud kopeerida.",
+    "stopping": "Peatamine…"
+  },
+  "copyProgress": {
+    "copyingMaps": "Kaartide kopeerimine…",
+    "stop": "Peata",
+    "mapsAlreadyCopiedStayOn": "Juba kopeeritud kaardid jäävad serverisse."
+  },
+  "copyToServers": {
+    "copyToAServer": "Kopeeri kaart {{map}} serverisse",
+    "theMapGoesWithWhat": "Kaart läheb koos sellega, mida see vajab (tekstuurid, taevas, mudelid, helid, bottide fail). Failid, mis serveris juba on, jäävad nagu on.",
+    "lookingAtYourServers": "Sinu serverite vaatamine…",
+    "youHaveNoServersThat": "Sul pole veel ühtegi seadistatud serverit.",
+    "servers": "Serverid",
+    "hasIt": "On olemas",
+    "notInYourGame": "Pole sinu mängus",
+    "conditionZero": "Condition Zero",
+    "cs16": "CS 1.6",
+    "isAConditionZeroMap": "{{map}} on Condition Zero kaart. Tavaliselt töötab see ka CS 1.6-s, aga kontrolli, kas see avaneb.",
+    "copy": "Kopeeri",
+    "close": "Sulge",
+    "copyToServers_one": "Kopeeri {{count}} serverisse",
+    "copyToServers_other": "Kopeeri {{count}} serverisse"
+  },
+  "copyFromGame": {
+    "copyingMapsTo": "Kaartide kopeerimine serverisse {{name}}…",
+    "copyMapsFromYourGame": "Kopeeri kaardid oma mängust",
+    "mapsInYourGameThat": "Sinu mängu kaardid, mida serveril {{name}} veel pole. Igaüks läheb koos sellega, mida vajab; failid, mis serveris juba on, jäävad nagu on.",
+    "lookingAtYourMaps": "Sinu kaartide vaatamine…",
+    "hasEveryMapYourGame": "Serveril {{name}} on kõik kaardid, mis sinu mängus on.",
+    "searchYourMaps": "Otsi oma kaarte",
+    "searchMaps": "Otsi kaarte",
+    "mapType": "Kaardi tüüp",
+    "selectAll": "Vali kõik",
+    "clear": "Tühjenda",
+    "noMapsPickedYet": "Kaarte pole veel valitud",
+    "yourMaps": "Sinu kaardid",
+    "conditionZero": "Condition Zero · ",
+    "noMapsMatch": "Kaarte ei leitud.",
+    "conditionZeroMapsUsuallyWork": "Condition Zero kaardid töötavad tavaliselt ka CS 1.6-s, aga kontrolli, kas need avanevad.",
+    "copy": "Kopeeri",
+    "copying": "Kopeerimine…",
+    "close": "Sulge",
+    "pickedSize_one": "{{count}} kaart, {{size}}",
+    "pickedSize_other": "{{count}} kaarti, {{size}}",
+    "copyMaps_one": "Kopeeri {{count}} kaart",
+    "copyMaps_other": "Kopeeri {{count}} kaarti"
+  },
+  "copyNote": {
+    "playersDownloadEachMapThe": "Mängijad laadivad iga kaardi alla, kui seda esimest korda mängitakse. Suured kogud laaditakse aeglaselt, kui serveril pole kiireid allalaadimisi („Ringlus ja muu“, „Kiired allalaadimised“)."
+  },
+  "cats": {
+    "recentlyPlayed": "Hiljuti mängitud",
+    "bombDefusal": "Pommi demineerimine",
+    "hostageRescue": "Pantvangide päästmine",
+    "jailbreak": "Jailbreak",
+    "zombie": "Zombi",
+    "racing": "Võidusõit",
+    "arenaFun": "Areen ja lõbu",
+    "all": "Kõik",
+    "favorites": "Lemmikud",
+    "objectives": "Eesmärgid",
+    "surf": "Surf",
+    "other": "Muu"
+  },
+  "busy": {
+    "copyingMap": "Kopeerimine: {{map}}…"
+  }
+}

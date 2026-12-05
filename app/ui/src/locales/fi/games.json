@@ -1,0 +1,39 @@
+{
+  "botNote": {
+    "great": "Botit pelaavat tätä hyvin",
+    "ok": "Botit ovat niin ja näin",
+    "weak": "Parhaimmillaan kaverin kanssa",
+    "none": "Yksin, ei botteja"
+  },
+  "botRatingInfo": "Kuinka hyvin botit pelaavat kutakin tilaa. Jotkin tilat on tehty ihmisille, joten botit ovat niissä heikkoja tai puuttuvat kokonaan.",
+  "botStyle": {
+    "0": "Alkuperäinen",
+    "4": "Aloittelijalobby",
+    "1": "Pubiserveri",
+    "8": "Sekalobby",
+    "9": "LAN-bileet",
+    "2": "Matchmaking",
+    "10": "Vanhat konkarit",
+    "3": "Veteraanit",
+    "5": "Täysi keskittyminen",
+    "7": "Jumalat",
+    "6": "Hakkerit"
+  },
+  "botStyleNote": {
+    "0": "Pelin alkuperäiset botit muuttamattomina: robottimaisia ja ennalta-arvattavia",
+    "4": "Uusia pelaajia: hitaat reaktiot, sprayaavat ja ampuvat paljon ohi",
+    "1": "Tyypillinen julkinen palvelin: muutama terävä pelaaja, useimmat keskivertoja, jotkut huonoja",
+    "8": "Jokainen erilainen, aloittelijasta todella hyvään. Vakiopelaaja pitää tasonsa",
+    "9": "Kaverit LANeilla: kaikkia tasoja, paljon läppää, ja he pelaavat yhdessä",
+    "2": "Vankkoja pelaajia, jotka toimivat tiiminä",
+    "3": "Kokeneita: nopeita, tarkkoja, lyhyitä sarjoja",
+    "10": "Hyvä tähtäys, hitaita ja järjestelmällisiä. Kemppaavat paljon ja puhuvat harvoin",
+    "5": "Todella hyviä ja keskittyneitä. Bunnyhoppaavat taistelujen välillä",
+    "6": "Hakkeriserveri: kaikki huijaavat (wallhackit, aimbotit, spinbotit, triggerbotit), kukin omalla tavallaan",
+    "7": "Kaikki tapissa. Lähes jokainen lähelläsi lentävä luoti on headshot"
+  },
+  "botsNote": {
+    "waiting": "Botit liittyvät, kun joku liittyy",
+    "playing": "{{bots}}/{{target}} pelaa"
+  }
+}

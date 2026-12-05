@@ -1,0 +1,140 @@
+{
+  "post": {
+    "couldntReachTheApp": "Апптай холбогдож чадсангүй."
+  },
+  "webStatus": {
+    "theServiceMovedToPort": "Сервис {{port}} порт руу шилжлээ. Cloudflare дээр hostname-ийг http://localhost:{{port}} руу чиглүүл.",
+    "theServiceIsUpdated": "Сервис шинэчлэгдлээ",
+    "theServiceIsSetUp": "Сервис тохируулагдлаа. HTTPS гэрчилгээ нэг минут орчим болж магадгүй.",
+    "theServiceIsSetUp2": "Сервис тохируулагдлаа",
+    "updatingTheServiceOn": "Сервисийг шинэчилж байна: {{name}}…",
+    "settingUpTheServiceOn": "Сервисийг тохируулж байна: {{name}}…",
+    "turnOffTheServiceFast": "Сервисийг унтраах уу? Хурдан татлага, Discord мессежүүд болон туслагчдын хамтын удирдлага ч бас ажиллахаа болино.",
+    "turnItOff": "Унтраах",
+    "theServiceIsOffYour": "Сервис унтарлаа. Бусад өөрчлөлт чинь хараахан хадгалагдаагүй.",
+    "theServiceIsOff": "Сервис унтарлаа",
+    "turningOffTheServiceOn": "Сервисийг унтрааж байна: {{name}}…",
+    "settingUp": "Тохируулж байна",
+    "turningOff": "Унтрааж байна",
+    "notAnswering": "Хариу өгөхгүй",
+    "aSmallServiceOnThe": "Сервер дээрх жижиг сервис. Ганцаараа Discord-д хэн тоглож байгааг нийтэлнэ. Өөрийн эзэмшдэг домэйн дээрх хаягтай бол тоглогчдод хурдан татлага өгч, компьютер чинь унтраалттай үед туслагчдад хамтын удирдлага ашиглуулж, вэбсайтад чинь серверийн нэр, мап, тоглогчдыг хэлнэ.",
+    "cantReachTheAppShowing": "Апптай холбогдож чадахгүй байна. Сүүлд мэдээлсэн байдлыг харуулж байна.",
+    "service": "Сервис",
+    "itsOffFillInThe": "Унтраалттай. Тохиргоогоо бөглөөд «Суулгах» дар.",
+    "runningOnTheServerIt": "Сервер дээр ажиллаж байна. Discord мессежүүдийг илгээнэ. Хурдан татлага, туслагчдын хамтын удирдлага, вэбсайтад зориулж хаяг нэм.",
+    "game": "Тоглоом",
+    "thePageWorksTheGame": "Хуудас ажиллаж байна. Тоглоомын сервер одоогоор түүнд хариу өгөхгүй байгаа тул сайт чинь офлайн гэж харуулна.",
+    "statusPageAddress": "Статус хуудасны хаяг",
+    "visitCounterAddress": "Зочлолтын тоолуурын хаяг",
+    "fastDownloads": "Хурдан татлага",
+    "pasteTheStatusPageAddress": "Статус хуудасны хаягийг сайт чинь асуудаг газарт буулга.",
+    "checkedFromThisComputerEvery": "Энэ компьютерээс 15 секунд тутамд шалгана.",
+    "turnOff": "Унтраах",
+    "settings": "Тохиргоо",
+    "discord": "Discord",
+    "keepsAMessageInA": "Суваг дахь нэг мессежийг хэн тоглож байгаагаар шинэчилж байх ба хүмүүс тоглохоор орж ирэхэд цагт хамгийн ихдээ нэг удаа нийтэлнэ. Хаяггүйгээр ажиллана. {{hookHowto}}",
+    "setAPublicAddressFor": "Мессежүүд хэрхэн нэгдэхийг хэлж чадахын тулд эхлээд <TabLink>Хэн нэгдэж болох</TabLink> хэсэгт серверийн нийтийн хаягийг тохируул.",
+    "liveStatusMessage": "Шууд статус мессеж",
+    "theChannelForTheLive": "шууд мессежийн суваг",
+    "whenPeopleComeOn": "Хүмүүс орж ирэхэд",
+    "theChannelPeopleChatIn": "хүмүүсийн чатладаг суваг",
+    "address": "Хаяг",
+    "aNameOnADomain": "Өөрийн эзэмшдэг домэйн дээрх нэр, тоглогчдын холбогддог хаягаас тусдаа. Зөвхөн Discord мессеж хүсвэл хоосон орхи.",
+    "neededForFastDownloadsShared": "Хурдан татлага, туслагчдын хамтын удирдлага, вэбсайтад хэрэгтэй. Discord-д хэрэггүй.",
+    "howItsReached": "Хэрхэн хүрэх",
+    "itsOwnHttpsCaddy": "Өөрийн HTTPS (Caddy)",
+    "cloudflareTunnel": "Cloudflare Tunnel",
+    "cloudflareCarriesTheAddressTo": "Cloudflare хаягийг туннелээр сервер рүү дамжуулах тул ямар ч порт нээгдэхгүй.",
+    "theServerAnswersOnIts": "Сервер үнэгүй HTTPS гэрчилгээтэйгээр өөрөө хариулна. TCP 80, 443 портуудыг нээнэ.",
+    "theAppOpensTcp80": "Апп машин дээр TCP 80, 443-г нээнэ. Үйлчилгээ үзүүлэгч чинь өөрийн галт ханатай бол (жишээ нь Hetzner-ийн Cloud Firewall) тэнд ч бас TCP 80, 443-г зөвшөөр. Нэр сервер рүү заамагц Caddy гэрчилгээгээ өөрөө авна.",
+    "usingTheCloudflareTunnelAlready": "Энэ машин дээр аль хэдийн байгаа Cloudflare Tunnel-ийг ашиглаж байна.",
+    "inCloudflareTheTunnelsPublic": "Cloudflare дээр туннелийн нийтийн hostname {{domain}} нь <code>{{service}}</code> руу заах ёстой.",
+    "theresACloudflareTunnelOn": "Энэ машин дээр Cloudflare Tunnel байгаа ч ажиллахгүй байна. SSH-ээр sudo systemctl start cloudflared командаар дахин эхлүүл, эсвэл шинийг үүсгэхийн тулд доор токен буулга.",
+    "inCloudflareOpenZeroTrust": "Cloudflare дээр Zero Trust, дараа нь Networks, дараа нь Tunnels-ийг нээж, Cloudflared төрлийн туннель үүсгэ.",
+    "addAPublicHostnameWith": "Нийтийн hostname нэм: {{domain}}, сервис нь <code>{{service}}</code>.",
+    "onTheInstallConnectorPage": "Install connector хуудаснаас токеныг (cloudflared service install-ийн дараах урт текст) хуулаад энд буулга.",
+    "tunnelToken": "Туннелийн токен",
+    "keptOnThisComputerAnd": "Энэ компьютер болон сервер дээр хадгалагдах бөгөөд зөвхөн тэдгээрийн администраторууд уншиж чадна. Хадгалсны дараа дахин харагдахгүй.",
+    "saved": "Хадгалсан",
+    "pasteTheToken": "Токеноо буулга",
+    "playersGetMissingMapsSounds": "Тоглогчид дутуу мап, дуу, моделийг тоглоомоос удаан биш, эндээс хэдхэн секундэд авна. Серверийн татах хаягийг чамд тохируулж өгнө",
+    "playersGetMissingMapsSounds2": "Тоглогчид дутуу мап, дуу, моделийг тоглоомоос удаан биш, хэдхэн секундэд авна. Эхлээд дээр хаяг оруул",
+    "sitesThatMayShowIt": "Харуулж болох сайтууд (заавал биш)",
+    "yourSitesAddressBrowsersOnly": "Сайтын чинь хаяг. Хөтчүүд зөвхөн эдгээр сайтад серверийн шууд статусыг уншихыг зөвшөөрнө. Мөр бүрт нэг.",
+    "enterAnAddressAboveFirst": "Эхлээд дээр хаяг оруул",
+    "sitesThatMayShowIt2": "Харуулж болох сайтууд",
+    "onlyForShowingTheServers": "Зөвхөн серверийн нэр, мап, тоглогчдыг өөрийн сайтад харуулахад. Сайтгүй бол хоосон орхи.",
+    "visitCounterCountsEachVisit": "Зочлолтын тоолуур<span>Сайтад чинь хийсэн зочлолт бүрийг тоолно. Хаяг хадгалахгүй, күүки тавихгүй. Дээр сайт хэрэгтэй</span>",
+    "visitCounter": "Зочлолтын тоолуур",
+    "savedTokensAndLinksShow": "Хадгалсан токен, холбоосууд Loner-Strike ажиллаж буй компьютер дээр харагдана. Эндээс сольж болно.",
+    "saveAndUpdate": "Хадгалж шинэчлэх",
+    "install": "Суулгах",
+    "updatingTheService": "Сервисийг шинэчилж байна…",
+    "settingUpTheService": "Сервисийг тохируулж байна…",
+    "unsavedChanges": "Хадгалаагүй өөрчлөлт",
+    "settingUpInstalls": "Анх удаа {{name}} суулгах тул тохируулга нэг хоёр минут болж магадгүй.",
+    "playingOn": "{{name}}, {{players}}/{{max_players}} тоглож байна · {{map}}",
+    "playingOnBots_one": "{{name}}, {{players}}/{{max_players}} тоглож байна · {{map}} ({{count}} бот)",
+    "playingOnBots_other": "{{name}}, {{players}}/{{max_players}} тоглож байна · {{map}} ({{count}} бот)",
+    "yourAddress": "чиний хаяг",
+    "running": "Ажиллаж байна",
+    "off": "Унтраалттай",
+    "turningOffBusy": "Унтрааж байна…",
+    "settingUpInstallsService": "Анх удаа сервисийг суулгах тул тохируулга нэг хоёр минут болж магадгүй.",
+    "dnsRecordAt": "Хаяг {{domain}}: A төрлийн DNS бичлэг нэмж {{ip}} руу чиглүүл. Cloudflare-тэй бол саарал үүл (DNS only), эсвэл SSL/TLS горимыг Full болгосон улбар шар үүл ашигла.",
+    "dnsRecordAtServer": "Хаяг {{domain}}: A төрлийн DNS бичлэг нэмж серверийн IP хаяг руу чиглүүл. Cloudflare-тэй бол саарал үүл (DNS only), эсвэл SSL/TLS горимыг Full болгосон улбар шар үүл ашигла.",
+    "pasteStatusAndCounter": "Статус хуудасны хаягийг сайт чинь асуудаг газарт буулга. Тоолуурын хаягийг зочлолт тоолуур асуудаг газарт тавь."
+  },
+  "hookField": {
+    "removedWhenYouSave": "Хадгалахад хасагдана",
+    "saved": "Хадгалсан",
+    "webhookUrlFor": "Вэбхук URL: {{what}}",
+    "keep": "Үлдээх",
+    "remove": "Хасах"
+  },
+  "secretInput": {
+    "hide": "Нуух",
+    "show": "Харуулах"
+  },
+  "portNote": {
+    "portInUse": "Энэ машин дээр {{usualPort}} порт аль хэдийн ашиглагдаж байгаа тул энэ сервер {{port}} портыг ашиглана. Cloudflare дээр <code>http://localhost:{{port}}</code> ашигла."
+  },
+  "pagesPreviews": {
+    "addCloudflarePagesPreviews": "Cloudflare Pages-ийн урьдчилсан харагдацыг нэмэх",
+    "pagesProjectName": "Pages төслийн нэр",
+    "add": "Нэмэх",
+    "cancel": "Цуцлах"
+  },
+  "health": {
+    "sharedControl": "Хамтын удирдлага",
+    "fastDownloads": "Хурдан татлага",
+    "discordLiveMessage": "Discord шууд мессеж",
+    "discordPosts": "Discord нийтлэлүүд",
+    "checkingTheRestFromOutside": "Бусдыг гаднаас шалгаж байна…",
+    "working": "Ажиллаж байна",
+    "notWorking": "Ажиллахгүй байна: {{why}}",
+    "checkAgain": "Дахин шалгах",
+    "checking": "Шалгаж байна…"
+  },
+  "copyRow": {
+    "copied": "Хуулсан",
+    "couldntCopySelectTheText": "Хуулж чадсангүй. Оронд нь текстийг сонго.",
+    "copy": "Хуулах"
+  },
+  "hookHelp": {
+    "keptOnThisComputerAnd": "Энэ компьютер болон сервер дээр хадгалагдах бөгөөд зөвхөн тэдгээрийн администраторууд уншиж чадна. Хадгалсны дараа дахин харагдахгүй."
+  },
+  "title": {
+    "websiteDownloadsDiscord": "Вэбсайт, татлага ба Discord"
+  },
+  "secretShow": {
+    "token": "Туннелийн токеныг харуулах",
+    "live": "Шууд статус мессежийг харуулах",
+    "busy": "«Хүмүүс орж ирэхэд» вэбхукийг харуулах"
+  },
+  "secretHide": {
+    "token": "Туннелийн токеныг нуух",
+    "live": "Шууд статус мессежийг нуух",
+    "busy": "«Хүмүүс орж ирэхэд» вэбхукийг нуух"
+  }
+}

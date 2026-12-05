@@ -1,0 +1,196 @@
+{
+  "method": {
+    "lan": {
+      "name": "Rețeaua asta",
+      "blurb": "Prieteni din aceeași cameră sau de pe același Wi-Fi",
+      "tag": "LAN party"
+    },
+    "direct": {
+      "name": "Direct",
+      "blurb": "Routerul deschide singur portul. Cel mai bun ping, nimic de instalat",
+      "tag": "UPnP"
+    },
+    "playit": {
+      "blurb": "Un relay gratuit. Prietenii nu instalează nimic"
+    },
+    "tailscale": {
+      "blurb": "O rețea privată în care intră toți"
+    },
+    "zerotier": {
+      "blurb": "Un LAN virtual în care intră toți"
+    },
+    "radmin": {
+      "blurb": "Un LAN virtual pentru gameri",
+      "tag": "Doar Windows"
+    },
+    "hamachi": {
+      "blurb": "Un LAN virtual mai vechi. Până la 5 oameni gratuit"
+    }
+  },
+  "busy": {
+    "connect": "Se conectează la playit.gg…",
+    "disconnect": "Se deconectează de la playit.gg…",
+    "cancel": "Se anulează…",
+    "start": "Se pornește partajarea…",
+    "stop": "Se oprește partajarea…",
+    "server": "Se salvează serverul tău…",
+    "method": "Se schimbă felul în care se conectează prietenii…",
+    "other": "Se lucrează…"
+  },
+  "vlanInfo": {
+    "zerotier": "ZeroTier îți leagă calculatoarele într-o singură rețea privată prin internet, așa că jocul tău apare în fila LAN a prietenilor ca și cum ați fi în aceeași cameră. Toți îl instalează și intră în rețeaua ta.",
+    "radmin": "Radmin VPN e un LAN virtual gratuit pentru Windows, popular pentru jocurile vechi. Toți îl instalează și intră în rețeaua ta, apoi jocul tău apare în fila lor LAN.",
+    "hamachi": "Hamachi e un LAN virtual mai vechi pe care mulți îl folosesc încă pentru jocuri. Toți intră în rețeaua ta cu ID-ul și parola ei; rețelele gratuite țin 5 oameni."
+  },
+  "invite": {
+    "join": "Intră în jocul meu de {{game}}.",
+    "joinNamed": "Intră în jocul meu de {{game}}, „{{name}}”.",
+    "lanTab": "În joc, deschide Find Servers, apoi LAN, și intră. Sau deschide consola (~) și scrie:",
+    "browser": "Lipește asta în bara de adrese a browserului și Steam deschide jocul și intră:",
+    "console": "Sau în joc, deschide consola (~) și scrie:",
+    "password": "Parolă: {{pw}}",
+    "firstTime": "Prima dată când intri se descarcă hărțile mele, poate dura un minut."
+  },
+  "copied": "Copiat",
+  "copyFailed": "Nu s-a putut copia. Selectează textul și copiază-l tu.",
+  "noAddress": "Nu s-a găsit adresa de rețea a calculatorului ăstuia.",
+  "which": {
+    "title": "Jocul tău sau un server dedicat",
+    "yours": "Prietenii intră în jocul pe care îl joci: jocul tău e serverul. Când ieși, schimbi jocul sau îți dă crash jocul, toată lumea pică.",
+    "dedicated": "Pentru un grup mai mare sau o seară întreagă, pornește un server dedicat: merge singur, pe calculatorul ăsta sau pe o mașină închiriată, iar tu joci ca toți ceilalți.",
+    "make": "Creează un server dedicat",
+    "which": "Pe care să-l folosesc?"
+  },
+  "changeFailed": "Nu s-a putut schimba partajarea. Încearcă din nou.",
+  "unreachable": "Nu s-a putut contacta aplicația.",
+  "opening": "Se cere routerului să deschidă portul…",
+  "closing": "Se închide portul în router…",
+  "titleServer": "Cine poate intra",
+  "title": "Joacă cu prietenii",
+  "notInVersion": "Partajarea nu e încă în versiunea asta a aplicației.",
+  "loadFailed": "Nu s-a putut încărca felul în care se conectează prietenii.",
+  "vlan": {
+    "intro": "Pornește întâi {{app}} și intră în rețeaua mea ({{site}}).",
+    "install": "Instalează {{app}}",
+    "running": "Pornit.",
+    "download": "<link>Descarcă {{app}}</link> (gratuit) pe calculatorul ăsta și pe al fiecărui prieten.",
+    "make": "Creează o rețea și partajeaz-o",
+    "start": "Pornește jocul",
+    "seeLan": "Pe aceeași rețea {{app}}, prietenii îți văd serverul în fila <b>LAN</b> din <b>Find Servers</b> sau folosesc adresa de mai jos.",
+    "zerotierHint": "Creează o rețea gratuită pe my.zerotier.com, intră în ea din aplicația ZeroTier cu Network ID-ul ei și trimite-le prietenilor ID-ul. Aprobă-i în lista de membri a rețelei când intră.",
+    "radminMac": "Radmin VPN rulează doar pe Windows, deci nu merge de pe Mac.",
+    "radminHint": "În Radmin VPN, alege Create network din meniul Network, dă-i un nume și o parolă și trimite-le pe amândouă prietenilor ca să poată intra.",
+    "hamachiFree": "Planul gratuit permite 5 oameni pe rețea.",
+    "hamachiHint": "În Hamachi, creează o rețea nouă cu un ID și o parolă și trimite-le pe amândouă prietenilor ca să poată intra."
+  },
+  "lan": {
+    "same": "Pune-i pe toți în aceeași rețea",
+    "sameNote": "Același Wi-Fi sau conectați la același router.",
+    "startServer": "Pornește serverul",
+    "startGame": "Pornește jocul",
+    "mac": "Prima dată când intră un prieten, Mac-ul te poate întreba dacă permiți conexiuni de intrare pentru joc (CrossOver): apasă Permite.",
+    "windows": "Prima dată, Windows te poate întreba dacă lași jocul să treacă prin firewall: permite-l pe rețelele private. Dacă prietenii tot nu-l văd, poate Windows crede că Wi-Fi-ul ăsta e public: în Setări, Rețea și internet, deschide Wi-Fi-ul tău și alege Rețea privată.",
+    "join": "Prietenii intră din fila LAN",
+    "joinNote": "În Counter-Strike, deschide <b>Find Servers</b> și fila <b>LAN</b>, iar serverul tău e acolo.",
+    "joinNoteNamed": "În Counter-Strike, deschide <b>Find Servers</b> și fila <b>LAN</b>, iar serverul tău e acolo ca „{{name}}”."
+  },
+  "direct": {
+    "open": "Deschide portul în router",
+    "openInfo": "Prietenii se conectează direct la calculatorul tău, deci pingul e cât se poate de mic. Are nevoie de UPnP activat în router și nu merge dacă furnizorul de internet împarte o adresă între clienți.",
+    "note": "Loner-Strike îi cere routerului să trimită traficul jocului la calculatorul ăsta (UPnP) și închide portul la loc când oprești sau ieși.",
+    "elsewhereServer": "Direct e deschis acum pentru portul {{port}}. Dacă îl pornești aici, se mută pe serverul ăsta.",
+    "elsewhereGame": "Direct e deschis acum pentru portul {{port}}. Dacă îl pornești aici, se mută pe jocul ăsta.",
+    "stop": "Oprește",
+    "stopping": "Se oprește…",
+    "start": "Pornește",
+    "asking": "Se verifică routerul…",
+    "shared": "Conexiunea ta la internet își împarte adresa cu alți clienți (des la mobil și la unii furnizori de fibră), așa că prietenii nu pot ajunge direct la tine. Folosește playit.gg.",
+    "send": "Trimite-le prietenilor adresa ta",
+    "sendNoteWho": "E adresa de internet de acasă, deci dă-o doar prietenilor. Pune o parolă de intrare la Cine poate intra.",
+    "sendNoteServer": "E adresa de internet de acasă, deci dă-o doar prietenilor. Pune o parolă de intrare la Serverul tău."
+  },
+  "playit": {
+    "account": "Fă-ți un cont gratuit de playit.gg",
+    "accountInfo": "playit.gg trece traficul jocului prin serverele lui, așa că nu umbli la router, iar prietenii nu instalează nimic. Pingul e puțin mai mare decât la Direct, în funcție de cât de departe e relay-ul.",
+    "done": "Gata.",
+    "signUp": "<link>Înregistrează-te pe playit.gg</link>, apoi confirmă emailul pe care ți-l trimit. Planul gratuit e suficient.",
+    "connect": "Conectează calculatorul ăsta la contul tău",
+    "disconnect": "Deconectează",
+    "disconnecting": "Se deconectează…",
+    "disconnectAsk": "Te deconectezi de la playit.gg? Va trebui să-l aprobi din nou.",
+    "retry": "Încearcă din nou",
+    "connecting": "Se conectează…",
+    "approve": "Deschide playit.gg ca să aprobi calculatorul ăsta",
+    "comeBack": ", apoi revino.",
+    "waitingApprove": "Se așteaptă aprobarea ta…",
+    "waitingPage": "Se așteaptă deschiderea paginii…",
+    "cancel": "Anulează",
+    "canceling": "Se anulează…",
+    "connectBtn": "Conectează-te la playit.gg",
+    "share": "Partajează jocul",
+    "onlyOpen": "Partajarea merge doar cât Loner-Strike e deschis.",
+    "onceConnected": "Disponibil după ce calculatorul ăsta e conectat.",
+    "elsewhereServer": "playit.gg partajează acum jocul tău sau alt server. Dacă îl pornești aici, se mută.",
+    "elsewhereGame": "playit.gg partajează acum un server. Dacă îl pornești aici, se mută.",
+    "stopSharing": "Oprește partajarea",
+    "stopping": "Se oprește…",
+    "startSharing": "Pornește partajarea",
+    "starting": "Se pornește…"
+  },
+  "tailscale": {
+    "intro": "Pornește întâi Tailscale și conectează-te la rețeaua pe care ți-am partajat-o (tailscale.com/download).",
+    "install": "Instalează Tailscale pe calculatorul ăsta",
+    "installInfo": "Tailscale e o rețea privată pentru dispozitivele tale și prietenii pe care îi inviți. Doar cei din ea pot ajunge la jocul tău; fiecare prieten instalează și el Tailscale.",
+    "installed": "Instalat.",
+    "download": "Descarcă Tailscale (gratuit) și conectează-te.",
+    "turnOn": "Pornește-l",
+    "connectedAs": "Conectat ca {{name}}.",
+    "openApp": "Deschide aplicația Tailscale și conectează-te.",
+    "openAppMac": "Deschide aplicația Tailscale din bara de meniu și conectează-te.",
+    "openAppWindows": "Deschide aplicația Tailscale din zona de notificări și conectează-te.",
+    "after": "După instalare.",
+    "letIn": "Lasă-ți prietenul să intre",
+    "letInNote": "Prietenul tău instalează și el Tailscale. Apoi partajează-i calculatorul ăsta sau invită-l în rețeaua ta, din <link>consola de admin Tailscale</link>."
+  },
+  "server": {
+    "pwRule": "Parolele pot avea litere, cifre, - și _.",
+    "savedFor": "Salvat pentru {{name}}",
+    "savedServer": "Salvat. Se aplică la pornirea serverului.",
+    "savedApplied": "Salvat și aplicat în joc",
+    "savedGame": "Salvat. Se aplică când pornești un joc.",
+    "title": "Serverul tău",
+    "name": "Numele serverului",
+    "nameInfo": "Apare în lista de servere și în tabela de scor.",
+    "namePlaceholder": "De exemplu Fraguri de vineri seara",
+    "pw": "Parolă de intrare",
+    "pwInfo": "Oricine intră are nevoie de ea, indiferent cum se conectează. Mesajul de invitație o include.",
+    "pwPlaceholder": "Fără parolă",
+    "makeOne": "Generează una",
+    "pwNote": "Litere, cifre, - și _. Lasă gol ca să intre oricine are adresa.",
+    "save": "Salvează",
+    "saving": "Se salvează…"
+  },
+  "vps": {
+    "note": "{{name}} rulează pe {{host}}, așa că prietenii se conectează direct la el. Au nevoie de Counter-Strike pe Steam.",
+    "canJoin": "Prietenii pot intra acum",
+    "startServer": "Pornește serverul și prietenii pot intra",
+    "copyAddress": "Copiază adresa",
+    "firewall": "Dacă prietenii nu se pot conecta, verifică dacă portul UDP {{port}} e deschis în firewallul furnizorului (security list, security group sau firewall group). Instalarea l-a deschis pe mașină, dar nu la furnizor."
+  },
+  "sendThis": "Trimite asta prietenilor",
+  "copyMessage": "Copiază mesajul",
+  "note": "Au nevoie de Counter-Strike pe Steam. Alege cum se conectează.",
+  "noteServer": "Prietenii intră pe {{name}}. Au nevoie de Counter-Strike pe Steam. Alege cum se conectează.",
+  "lanOnly": "Serverul ăsta lasă să intre doar oamenii din rețeaua ta. Ca să folosești asta, alege „Oricine are adresa” sau „Listat pe Steam” la Cine poate intra, apoi salvează.",
+  "how": "Cum se conectează prietenii",
+  "cantGetIn": "Prietenii nu pot intra? <link>Ce să verifici</link>.",
+  "startGame": "Pornește jocul și prietenii pot intra",
+  "fullServer": "Serverul e plin, deci nu e loc pentru prieteni. Adaugă mai multe sloturi de jucători în fila <tab>Prezentare</tab>.",
+  "fullGame": "Jocul tău e plin, deci nu e loc pentru prieteni.",
+  "fullBots": "Serverul e plin de boți, deci nu e loc pentru prieteni.",
+  "makeRoom": "Fă loc",
+  "makingRoom": "Se face loc…",
+  "kicking": "Se dă kick la boți ca să se facă loc…",
+  "inGame": "În jocul tău: {{names}}",
+  "inviteHere": "Invitația ta apare aici după ce prietenii se pot conecta."
+}

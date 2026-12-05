@@ -1,0 +1,142 @@
+{
+  "post": {
+    "couldntReachTheApp": "Не ўдалося звязацца з праграмай."
+  },
+  "webStatus": {
+    "theServiceMovedToPort": "Служба пераехала на порт {{port}}. У Cloudflare накіруй hostname на http://localhost:{{port}}.",
+    "theServiceIsUpdated": "Служба абноўлена",
+    "theServiceIsSetUp": "Служба ўсталявана. HTTPS-сертыфікат можа заняць хвіліну.",
+    "theServiceIsSetUp2": "Служба ўсталявана",
+    "updatingTheServiceOn": "Абнаўленне службы на {{name}}…",
+    "settingUpTheServiceOn": "Усталёўка службы на {{name}}…",
+    "turnOffTheServiceFast": "Выключыць службу? Хуткія спампоўкі, паведамленні ў Discord і агульнае кіраванне для памочнікаў таксама перастануць працаваць.",
+    "turnItOff": "Выключыць",
+    "theServiceIsOffYour": "Служба выключана. Іншыя твае змены яшчэ не захаваны.",
+    "theServiceIsOff": "Служба выключана",
+    "turningOffTheServiceOn": "Выключэнне службы на {{name}}…",
+    "settingUp": "Усталёўка",
+    "turningOff": "Выключэнне",
+    "notAnswering": "Не адказвае",
+    "aSmallServiceOnThe": "Невялікая служба на серверы. Сама па сабе яна піша ў Discord, хто гуляе. З адрасам на тваім уласным дамене яна таксама дае гульцам хуткія спампоўкі, дазваляе памочнікам карыстацца агульным кіраваннем, калі твой камп'ютар выключаны, і паведамляе твайму сайту назву сервера, мапу і гульцоў.",
+    "cantReachTheAppShowing": "Не ўдаецца звязацца з праграмай. Паказваецца апошняе вядомае.",
+    "service": "Служба",
+    "itsOffFillInThe": "Выключана. Запоўні налады і націсні «Усталяваць».",
+    "runningOnTheServerIt": "Працуе на серверы. Адпраўляе паведамленні ў Discord. Дадай адрас для хуткіх спамповак, агульнага кіравання для памочнікаў і свайго сайта.",
+    "game": "Гульня",
+    "thePageWorksTheGame": "Старонка працуе. Гульнявы сервер зараз ёй не адказвае, таму твой сайт паказвае яго як афлайн.",
+    "statusPageAddress": "Адрас старонкі статусу",
+    "visitCounterAddress": "Адрас лічыльніка наведванняў",
+    "fastDownloads": "Хуткія спампоўкі",
+    "pasteTheStatusPageAddress": "Устаў адрас старонкі статусу туды, дзе твой сайт яго просіць.",
+    "checkedFromThisComputerEvery": "Правяраецца з гэтага камп'ютара кожныя 15 секунд.",
+    "turnOff": "Выключыць",
+    "settings": "Налады",
+    "discord": "Discord",
+    "keepsAMessageInA": "Трымае ў канале актуальнае паведамленне пра тое, хто гуляе, і піша, калі людзі заходзяць пагуляць, не часцей за раз на гадзіну. Працуе без адраса. {{hookHowto}}",
+    "setAPublicAddressFor": "Спачатку задай публічны адрас сервера на ўкладцы <TabLink>Хто можа зайсці</TabLink>, каб у паведамленнях было, як зайсці.",
+    "liveStatusMessage": "Жывое паведамленне пра статус",
+    "theChannelForTheLive": "канал для жывога паведамлення",
+    "whenPeopleComeOn": "Калі людзі заходзяць",
+    "theChannelPeopleChatIn": "канал, дзе людзі размаўляюць",
+    "address": "Адрас",
+    "aNameOnADomain": "Імя на тваім уласным дамене, асобна ад таго, па якім падключаюцца гульцы. Пакінь пустым, калі патрэбны толькі паведамленні ў Discord.",
+    "neededForFastDownloadsShared": "Патрэбны для хуткіх спамповак, агульнага кіравання для памочнікаў і твайго сайта. Для Discord не патрэбны.",
+    "howItsReached": "Як да яго дабрацца",
+    "itsOwnHttpsCaddy": "Уласны HTTPS (Caddy)",
+    "cloudflareTunnel": "Cloudflare Tunnel",
+    "cloudflareCarriesTheAddressTo": "Cloudflare праводзіць адрас да сервера праз тунэль, таму парты не адкрываюцца.",
+    "theServerAnswersOnIts": "Сервер адказвае сам, з бясплатным HTTPS-сертыфікатам. Адкрывае TCP-парты 80 і 443.",
+    "theAppOpensTcp80": "Праграма адкрывае TCP 80 і 443 на машыне. Калі ў правайдара свой брандмаўэр (напрыклад, Cloud Firewall у Hetzner), дазволь TCP 80 і 443 і там. Caddy сам атрымае сертыфікат, як толькі імя будзе накіравана на сервер.",
+    "usingTheCloudflareTunnelAlready": "Выкарыстоўваецца Cloudflare Tunnel, які ўжо ёсць на гэтай машыне.",
+    "inCloudflareTheTunnelsPublic": "У Cloudflare public hostname тунэля {{domain}} павінен паказваць на <code>{{service}}</code>.",
+    "theresACloudflareTunnelOn": "На гэтай машыне ёсць Cloudflare Tunnel, але ён не працуе. Запусці яго зноў па SSH камандай sudo systemctl start cloudflared або ўстаў токен ніжэй, каб стварыць новы.",
+    "inCloudflareOpenZeroTrust": "У Cloudflare адкрый Zero Trust, потым Networks, потым Tunnels, і ствары тунэль тыпу Cloudflared.",
+    "addAPublicHostnameWith": "Дадай public hostname: {{domain}}, з service <code>{{service}}</code>.",
+    "onTheInstallConnectorPage": "На старонцы Install connector скапіюй токен (доўгі тэкст пасля cloudflared service install) і ўстаў сюды.",
+    "tunnelToken": "Токен тунэля",
+    "keptOnThisComputerAnd": "Захоўваецца на гэтым камп'ютары і на серверы, чытаць яго могуць толькі іх адміністратары. Пасля захавання больш не паказваецца.",
+    "saved": "Захавана",
+    "pasteTheToken": "Устаў токен",
+    "playersGetMissingMapsSounds": "Гульцы атрымліваюць адсюль мапы, гукі і мадэлі, якіх не хапае, за секунды, а не павольна з гульні. Задае адрас спамповак сервера аўтаматычна",
+    "playersGetMissingMapsSounds2": "Гульцы атрымліваюць мапы, гукі і мадэлі, якіх не хапае, за секунды, а не павольна з гульні. Спачатку ўвядзі адрас вышэй",
+    "sitesThatMayShowIt": "Сайты, якія могуць яго паказваць (неабавязкова)",
+    "yourSitesAddressBrowsersOnly": "Адрас твайго сайта. Браўзеры дазваляюць чытаць жывы статус сервера толькі гэтым сайтам. Па адным у радку.",
+    "enterAnAddressAboveFirst": "Спачатку ўвядзі адрас вышэй",
+    "sitesThatMayShowIt2": "Сайты, якія могуць яго паказваць",
+    "onlyForShowingTheServers": "Толькі каб паказваць назву сервера, мапу і гульцоў на тваім сайце. Пакінь пустым, калі сайта няма.",
+    "visitCounterCountsEachVisit": "Лічыльнік наведванняў<span>Лічыць кожнае наведванне твайго сайта. Не захоўвае адрасоў і не ставіць cookies. Патрэбны сайт вышэй</span>",
+    "visitCounter": "Лічыльнік наведванняў",
+    "savedTokensAndLinksShow": "Захаваныя токены і спасылкі паказваюцца на камп'ютары, дзе працуе Loner-Strike. Тут іх можна замяніць.",
+    "saveAndUpdate": "Захаваць і абнавіць",
+    "install": "Усталяваць",
+    "updatingTheService": "Абнаўленне службы…",
+    "settingUpTheService": "Усталёўка службы…",
+    "unsavedChanges": "Незахаваныя змены",
+    "settingUpInstalls": "Першая ўсталёўка можа заняць хвіліну-дзве, пакуль ставіцца {{name}}.",
+    "playingOn": "{{name}}, гуляюць {{players}} з {{max_players}} на мапе {{map}}",
+    "playingOnBots_one": "{{name}}, гуляюць {{players}} з {{max_players}} на мапе {{map}} ({{count}} бот)",
+    "playingOnBots_few": "{{name}}, гуляюць {{players}} з {{max_players}} на мапе {{map}} ({{count}} боты)",
+    "playingOnBots_many": "{{name}}, гуляюць {{players}} з {{max_players}} на мапе {{map}} ({{count}} ботаў)",
+    "playingOnBots_other": "{{name}}, гуляюць {{players}} з {{max_players}} на мапе {{map}} ({{count}} бота)",
+    "yourAddress": "твой адрас",
+    "running": "Працуе",
+    "off": "Выкл.",
+    "turningOffBusy": "Выключэнне…",
+    "settingUpInstallsService": "Першая ўсталёўка можа заняць хвіліну-дзве, пакуль ставіцца служба.",
+    "dnsRecordAt": "Дадай DNS-запіс для {{domain}}: тып A, на {{ip}}. З Cloudflare выкарыстоўвай шэрае воблака (DNS only) або аранжавае з SSL/TLS mode Full.",
+    "dnsRecordAtServer": "Дадай DNS-запіс для {{domain}}: тып A, на IP-адрас сервера. З Cloudflare выкарыстоўвай шэрае воблака (DNS only) або аранжавае з SSL/TLS mode Full.",
+    "pasteStatusAndCounter": "Устаў адрас старонкі статусу туды, дзе твой сайт яго просіць. Адрас лічыльніка — туды, дзе ён просіць лічыльнік наведванняў."
+  },
+  "hookField": {
+    "removedWhenYouSave": "Выдаліцца пры захаванні",
+    "saved": "Захавана",
+    "webhookUrlFor": "URL вэбхука для: {{what}}",
+    "keep": "Пакінуць",
+    "remove": "Выдаліць"
+  },
+  "secretInput": {
+    "hide": "Схаваць",
+    "show": "Паказаць"
+  },
+  "portNote": {
+    "portInUse": "Порт {{usualPort}} на гэтай машыне ўжо заняты, таму гэты сервер выкарыстоўвае порт {{port}}. Пакажы <code>http://localhost:{{port}}</code> у Cloudflare."
+  },
+  "pagesPreviews": {
+    "addCloudflarePagesPreviews": "Дадаць прэв'ю Cloudflare Pages",
+    "pagesProjectName": "Назва праекта Pages",
+    "add": "Дадаць",
+    "cancel": "Скасаваць"
+  },
+  "health": {
+    "sharedControl": "Агульнае кіраванне",
+    "fastDownloads": "Хуткія спампоўкі",
+    "discordLiveMessage": "Жывое паведамленне ў Discord",
+    "discordPosts": "Паведамленні ў Discord",
+    "checkingTheRestFromOutside": "Праверка астатняга звонку…",
+    "working": "Працуе",
+    "notWorking": "Не працуе: {{why}}",
+    "checkAgain": "Праверыць зноў",
+    "checking": "Праверка…"
+  },
+  "copyRow": {
+    "copied": "Скапіявана",
+    "couldntCopySelectTheText": "Не ўдалося скапіяваць. Вылучы тэкст уручную.",
+    "copy": "Капіяваць"
+  },
+  "hookHelp": {
+    "keptOnThisComputerAnd": "Захоўваецца на гэтым камп'ютары і на серверы, чытаць могуць толькі іх адміністратары. Пасля захавання больш не паказваецца."
+  },
+  "title": {
+    "websiteDownloadsDiscord": "Сайт, спампоўкі і Discord"
+  },
+  "secretShow": {
+    "token": "Паказаць токен тунэля",
+    "live": "Паказаць жывое паведамленне",
+    "busy": "Паказаць «Калі людзі заходзяць»"
+  },
+  "secretHide": {
+    "token": "Схаваць токен тунэля",
+    "live": "Схаваць жывое паведамленне",
+    "busy": "Схаваць «Калі людзі заходзяць»"
+  }
+}

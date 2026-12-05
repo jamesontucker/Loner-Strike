@@ -1,0 +1,79 @@
+{
+  "post": {
+    "couldntReachTheApp": "Aplikacija nije dostupna."
+  },
+  "useCopy": {
+    "lostTrackOfTheCopy": "Ne zna se više što je s kopiranjem. Provjeri mape servera da vidiš što je stiglo.",
+    "copied": "Kopirano.",
+    "couldntCopyThoseMaps": "Kopiranje tih mapa nije uspjelo.",
+    "stopping": "Zaustavljanje…"
+  },
+  "copyProgress": {
+    "copyingMaps": "Kopiranje mapa…",
+    "stop": "Zaustavi",
+    "mapsAlreadyCopiedStayOn": "Već kopirane mape ostaju na serveru."
+  },
+  "copyToServers": {
+    "copyToAServer": "Kopiraj {{map}} na server",
+    "theMapGoesWithWhat": "Mapa ide sa svime što treba (teksture, nebo, modeli, zvukovi, datoteka za botove). Datoteke koje server već ima ostaju kakve jesu.",
+    "lookingAtYourServers": "Pregled tvojih servera…",
+    "youHaveNoServersThat": "Još nemaš postavljenih servera.",
+    "servers": "Serveri",
+    "hasIt": "Ima je",
+    "notInYourGame": "Nije u tvojoj igri",
+    "conditionZero": "Condition Zero",
+    "cs16": "CS 1.6",
+    "isAConditionZeroMap": "{{map}} je mapa za Condition Zero. Obično radi na CS-u 1.6, ali provjeri učitava li se.",
+    "copy": "Kopiraj",
+    "close": "Zatvori",
+    "copyToServers_one": "Kopiraj na {{count}} server",
+    "copyToServers_few": "Kopiraj na {{count}} servera",
+    "copyToServers_other": "Kopiraj na {{count}} servera"
+  },
+  "copyFromGame": {
+    "copyingMapsTo": "Kopiranje mapa na server {{name}}…",
+    "copyMapsFromYourGame": "Kopiraj mape iz svoje igre",
+    "mapsInYourGameThat": "Mape u tvojoj igri koje {{name}} još nema. Svaka ide sa svime što treba; datoteke koje server već ima ostaju kakve jesu.",
+    "lookingAtYourMaps": "Pregled tvojih mapa…",
+    "hasEveryMapYourGame": "{{name}} ima sve mape koje ima tvoja igra.",
+    "searchYourMaps": "Pretraži svoje mape",
+    "searchMaps": "Traži mape",
+    "mapType": "Vrsta mape",
+    "selectAll": "Odaberi sve",
+    "clear": "Očisti",
+    "noMapsPickedYet": "Još nije odabrana nijedna mapa",
+    "yourMaps": "Tvoje mape",
+    "conditionZero": "Condition Zero · ",
+    "noMapsMatch": "Nijedna mapa ne odgovara.",
+    "conditionZeroMapsUsuallyWork": "Mape za Condition Zero obično rade na CS-u 1.6, ali provjeri učitavaju li se.",
+    "copy": "Kopiraj",
+    "copying": "Kopiranje…",
+    "close": "Zatvori",
+    "pickedSize_one": "{{count}} mapa, {{size}}",
+    "pickedSize_few": "{{count}} mape, {{size}}",
+    "pickedSize_other": "{{count}} mapa, {{size}}",
+    "copyMaps_one": "Kopiraj {{count}} mapu",
+    "copyMaps_few": "Kopiraj {{count}} mape",
+    "copyMaps_other": "Kopiraj {{count}} mapa"
+  },
+  "copyNote": {
+    "playersDownloadEachMapThe": "Igrači preuzimaju svaku mapu kad se prvi put igra. Velike kolekcije preuzimaju se sporo osim ako server ima Brza preuzimanja (Rotacija i dodaci, Brza preuzimanja)."
+  },
+  "cats": {
+    "recentlyPlayed": "Nedavno igrane",
+    "bombDefusal": "Deaktivacija bombe",
+    "hostageRescue": "Spašavanje talaca",
+    "jailbreak": "Jailbreak",
+    "zombie": "Zombie",
+    "racing": "Utrke",
+    "arenaFun": "Arena i zabava",
+    "all": "Sve",
+    "favorites": "Omiljene",
+    "objectives": "Ciljevi",
+    "surf": "Surf",
+    "other": "Ostalo"
+  },
+  "busy": {
+    "copyingMap": "Kopiranje: {{map}}…"
+  }
+}

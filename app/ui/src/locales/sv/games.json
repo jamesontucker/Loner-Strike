@@ -1,0 +1,39 @@
+{
+  "botNote": {
+    "great": "Bottarna spelar det här bra",
+    "ok": "Bottarna är sådär",
+    "weak": "Bäst med en kompis",
+    "none": "Solo, inga bottar"
+  },
+  "botRatingInfo": "Hur bra bottarna spelar varje läge. Vissa lägen är gjorda för människor, så där är bottarna svaga eller saknas.",
+  "botStyle": {
+    "0": "Original",
+    "4": "Nybörjarlobby",
+    "1": "Pubserver",
+    "8": "Blandad lobby",
+    "9": "LAN-party",
+    "2": "Matchmaking",
+    "10": "Gamlingar",
+    "3": "Veteraner",
+    "5": "Fokuserade",
+    "7": "Gudar",
+    "6": "Hackare"
+  },
+  "botStyleNote": {
+    "0": "Spelets vanliga bottar, oförändrade: robotaktiga och förutsägbara",
+    "4": "Nya spelare: reagerar långsamt, sprayar och missar mycket",
+    "1": "En typisk publik server: några vassa spelare, de flesta medel, några dåliga",
+    "8": "Alla olika, från nybörjare till riktigt bra. En stammis behåller sin nivå",
+    "9": "Kompisar på ett LAN: alla nivåer, mycket snack, och de spelar tillsammans",
+    "2": "Stabila spelare som jobbar som ett lag",
+    "3": "Erfarna: snabba, träffsäkra, korta skurar",
+    "10": "Bra sikte, långsamma och metodiska. De campar mycket och pratar sällan",
+    "5": "Väldigt bra och fokuserade. De bunnyhoppar mellan striderna",
+    "6": "En hackserver: alla fuskar (wallhack, aimbot, spinbot, triggerbot), var och en på sitt sätt",
+    "7": "Allt på max. Nästan varje kula nära dig är en headshot"
+  },
+  "botsNote": {
+    "waiting": "Bottarna ansluter när en spelare gör det",
+    "playing": "{{bots}} av {{target}} spelar"
+  }
+}

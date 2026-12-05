@@ -1,0 +1,76 @@
+{
+  "post": {
+    "couldntReachTheApp": "Апптай холбогдож чадсангүй."
+  },
+  "useCopy": {
+    "lostTrackOfTheCopy": "Хуулах явцыг хянах боломжгүй болсон. Юу ирснийг серверийн мапуудаас шалга.",
+    "copied": "Хуулагдлаа.",
+    "couldntCopyThoseMaps": "Тэдгээр мапыг хуулж чадсангүй.",
+    "stopping": "Зогсоож байна…"
+  },
+  "copyProgress": {
+    "copyingMaps": "Мапуудыг хуулж байна…",
+    "stop": "Зогсоох",
+    "mapsAlreadyCopiedStayOn": "Аль хэдийн хуулсан мапууд сервер дээр үлдэнэ."
+  },
+  "copyToServers": {
+    "copyToAServer": "{{map}} мапыг сервер рүү хуулах",
+    "theMapGoesWithWhat": "Мап хэрэгтэй бүхэнтэйгээ (текстур, тэнгэр, модель, дуу, ботын файл) хамт явна. Серверт аль хэдийн байгаа файлууд хэвээр үлдэнэ.",
+    "lookingAtYourServers": "Серверүүдийг чинь харж байна…",
+    "youHaveNoServersThat": "Чамд тохируулагдсан сервер хараахан алга.",
+    "servers": "Серверүүд",
+    "hasIt": "Байгаа",
+    "notInYourGame": "Тоглоомд чинь алга",
+    "conditionZero": "Condition Zero",
+    "cs16": "CS 1.6",
+    "isAConditionZeroMap": "{{map}} бол Condition Zero-ийн мап. Ихэвчлэн CS 1.6 дээр ажилладаг ч ачаалагдаж байгааг шалга.",
+    "copy": "Хуулах",
+    "close": "Хаах",
+    "copyToServers_one": "{{count}} сервер рүү хуулах",
+    "copyToServers_other": "{{count}} сервер рүү хуулах"
+  },
+  "copyFromGame": {
+    "copyingMapsTo": "Мапуудыг {{name}} сервер рүү хуулж байна…",
+    "copyMapsFromYourGame": "Тоглоомоосоо мап хуулах",
+    "mapsInYourGameThat": "Тоглоомд чинь байгаа ч {{name}} серверт хараахан байхгүй мапууд. Тус бүр хэрэгтэй бүхэнтэйгээ явна; серверт аль хэдийн байгаа файлууд хэвээр үлдэнэ.",
+    "lookingAtYourMaps": "Мапуудыг чинь харж байна…",
+    "hasEveryMapYourGame": "{{name}} серверт тоглоомд чинь байгаа бүх мап бий.",
+    "searchYourMaps": "Мапуудаасаа хайх",
+    "searchMaps": "Мап хайх",
+    "mapType": "Мапын төрөл",
+    "selectAll": "Бүгдийг сонгох",
+    "clear": "Цэвэрлэх",
+    "noMapsPickedYet": "Мап хараахан сонгоогүй",
+    "yourMaps": "Чиний мапууд",
+    "conditionZero": "Condition Zero · ",
+    "noMapsMatch": "Тохирох мап алга.",
+    "conditionZeroMapsUsuallyWork": "Condition Zero-ийн мапууд ихэвчлэн CS 1.6 дээр ажилладаг ч ачаалагдаж байгааг шалга.",
+    "copy": "Хуулах",
+    "copying": "Хуулж байна…",
+    "close": "Хаах",
+    "pickedSize_one": "{{count}} мап, {{size}}",
+    "pickedSize_other": "{{count}} мап, {{size}}",
+    "copyMaps_one": "{{count}} мап хуулах",
+    "copyMaps_other": "{{count}} мап хуулах"
+  },
+  "copyNote": {
+    "playersDownloadEachMapThe": "Тоглогчид мап бүрийг анх тоглогдох үед татна. Серверт хурдан татлага («Ээлж ба нэмэлт», «Хурдан татлага») байхгүй бол том цуглуулга удаан татагдана."
+  },
+  "cats": {
+    "recentlyPlayed": "Сүүлд тоглосон",
+    "bombDefusal": "Бөмбөг задлах",
+    "hostageRescue": "Барьцаат аврах",
+    "jailbreak": "Jailbreak",
+    "zombie": "Зомби",
+    "racing": "Уралдаан",
+    "arenaFun": "Арена ба фан",
+    "all": "Бүгд",
+    "favorites": "Дуртай",
+    "objectives": "Зорилготой",
+    "surf": "Surf",
+    "other": "Бусад"
+  },
+  "busy": {
+    "copyingMap": "Хуулж байна: {{map}}…"
+  }
+}

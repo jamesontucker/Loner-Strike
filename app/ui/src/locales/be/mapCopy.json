@@ -1,0 +1,82 @@
+{
+  "post": {
+    "couldntReachTheApp": "Не ўдалося звязацца з праграмай."
+  },
+  "useCopy": {
+    "lostTrackOfTheCopy": "Страчана сувязь з капіяваннем. Правер мапы сервера, каб убачыць, што дайшло.",
+    "copied": "Скапіявана.",
+    "couldntCopyThoseMaps": "Не ўдалося скапіяваць гэтыя мапы.",
+    "stopping": "Спыненне…"
+  },
+  "copyProgress": {
+    "copyingMaps": "Капіяванне мап…",
+    "stop": "Спыніць",
+    "mapsAlreadyCopiedStayOn": "Ужо скапіяваныя мапы застаюцца на серверы."
+  },
+  "copyToServers": {
+    "copyToAServer": "Скапіяваць мапу {{map}} на сервер",
+    "theMapGoesWithWhat": "Мапа ідзе разам з усім патрэбным (тэкстуры, неба, мадэлі, гукі, файл ботаў). Файлы, якія ўжо ёсць на серверы, застаюцца як ёсць.",
+    "lookingAtYourServers": "Прагляд тваіх сервераў…",
+    "youHaveNoServersThat": "У цябе пакуль няма наладжаных сервераў.",
+    "servers": "Серверы",
+    "hasIt": "Ёсць",
+    "notInYourGame": "Няма ў тваёй гульні",
+    "conditionZero": "Condition Zero",
+    "cs16": "CS 1.6",
+    "isAConditionZeroMap": "Мапа {{map}} з Condition Zero. Звычайна яна працуе ў CS 1.6, але правер, ці загружаецца.",
+    "copy": "Капіяваць",
+    "close": "Закрыць",
+    "copyToServers_one": "Скапіяваць на {{count}} сервер",
+    "copyToServers_few": "Скапіяваць на {{count}} серверы",
+    "copyToServers_many": "Скапіяваць на {{count}} сервераў",
+    "copyToServers_other": "Скапіяваць на {{count}} сервера"
+  },
+  "copyFromGame": {
+    "copyingMapsTo": "Капіяванне мап на сервер {{name}}…",
+    "copyMapsFromYourGame": "Скапіяваць мапы з тваёй гульні",
+    "mapsInYourGameThat": "Мапы з тваёй гульні, якіх яшчэ няма на серверы {{name}}. Кожная ідзе разам з усім патрэбным; файлы, якія ўжо ёсць на серверы, застаюцца як ёсць.",
+    "lookingAtYourMaps": "Прагляд тваіх мап…",
+    "hasEveryMapYourGame": "На серверы {{name}} ужо ёсць усе мапы з тваёй гульні.",
+    "searchYourMaps": "Пошук тваіх мап",
+    "searchMaps": "Пошук мап",
+    "mapType": "Тып мапы",
+    "selectAll": "Выбраць усе",
+    "clear": "Ачысціць",
+    "noMapsPickedYet": "Мапы пакуль не выбраны",
+    "yourMaps": "Твае мапы",
+    "conditionZero": "Condition Zero · ",
+    "noMapsMatch": "Нічога не знойдзена.",
+    "conditionZeroMapsUsuallyWork": "Мапы Condition Zero звычайна працуюць у CS 1.6, але правер, ці загружаюцца.",
+    "copy": "Капіяваць",
+    "copying": "Капіяванне…",
+    "close": "Закрыць",
+    "pickedSize_one": "{{count}} мапа, {{size}}",
+    "pickedSize_few": "{{count}} мапы, {{size}}",
+    "pickedSize_many": "{{count}} мап, {{size}}",
+    "pickedSize_other": "{{count}} мапы, {{size}}",
+    "copyMaps_one": "Скапіяваць {{count}} мапу",
+    "copyMaps_few": "Скапіяваць {{count}} мапы",
+    "copyMaps_many": "Скапіяваць {{count}} мап",
+    "copyMaps_other": "Скапіяваць {{count}} мапы"
+  },
+  "copyNote": {
+    "playersDownloadEachMapThe": "Гульцы спампоўваюць кожную мапу, калі яна запускаецца ўпершыню. Вялікія калекцыі спампоўваюцца павольна, калі на серверы няма хуткіх спамповак («Ратацыя і іншае > Хуткія спампоўкі»)."
+  },
+  "cats": {
+    "recentlyPlayed": "Нядаўнія",
+    "bombDefusal": "Бомба",
+    "hostageRescue": "Закладнікі",
+    "jailbreak": "Jailbreak",
+    "zombie": "Zombie",
+    "racing": "Гонкі",
+    "arenaFun": "Арэна і фан",
+    "all": "Усе",
+    "favorites": "Абранае",
+    "objectives": "З задачамі",
+    "surf": "Surf",
+    "other": "Іншае"
+  },
+  "busy": {
+    "copyingMap": "Капіяванне мапы {{map}}…"
+  }
+}

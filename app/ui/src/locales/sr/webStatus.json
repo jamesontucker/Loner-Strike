@@ -1,0 +1,141 @@
+{
+  "post": {
+    "couldntReachTheApp": "Nema veze sa aplikacijom."
+  },
+  "webStatus": {
+    "theServiceMovedToPort": "Servis je premešten na port {{port}}. Na Cloudflare-u usmeri hostname na http://localhost:{{port}}.",
+    "theServiceIsUpdated": "Servis je ažuriran",
+    "theServiceIsSetUp": "Servis je podešen. HTTPS sertifikatu može da treba minut.",
+    "theServiceIsSetUp2": "Servis je podešen",
+    "updatingTheServiceOn": "Ažuriranje servisa na {{name}}…",
+    "settingUpTheServiceOn": "Podešavanje servisa na {{name}}…",
+    "turnOffTheServiceFast": "Isključiti servis? Brza preuzimanja, Discord poruke i zajedničko upravljanje za pomoćnike takođe prestaju da rade.",
+    "turnItOff": "Isključi",
+    "theServiceIsOffYour": "Servis je isključen. Tvoje ostale izmene još nisu sačuvane.",
+    "theServiceIsOff": "Servis je isključen",
+    "turningOffTheServiceOn": "Isključivanje servisa na {{name}}…",
+    "settingUp": "Podešavanje",
+    "turningOff": "Isključivanje",
+    "notAnswering": "Ne odgovara",
+    "aSmallServiceOnThe": "Mali servis na serveru. Sam po sebi objavljuje na Discordu ko igra. Sa adresom na domenu koji poseduješ, daje i brza preuzimanja igračima, omogućava pomoćnicima zajedničko upravljanje dok je tvoj računar ugašen i javlja tvom sajtu ime servera, mapu i igrače.",
+    "cantReachTheAppShowing": "Nema veze sa aplikacijom. Prikazuje se ono što je poslednje javila.",
+    "service": "Servis",
+    "itsOffFillInThe": "Isključen je. Popuni podešavanja i pritisni „Instaliraj“.",
+    "runningOnTheServerIt": "Radi na serveru. Šalje Discord poruke. Dodaj adresu za brza preuzimanja, zajedničko upravljanje za pomoćnike i tvoj sajt.",
+    "game": "Igra",
+    "thePageWorksTheGame": "Stranica radi. Server igre joj trenutno ne odgovara, pa ga tvoj sajt prikazuje kao offline.",
+    "statusPageAddress": "Adresa statusne stranice",
+    "visitCounterAddress": "Adresa brojača poseta",
+    "fastDownloads": "Brza preuzimanja",
+    "pasteTheStatusPageAddress": "Nalepi adresu statusne stranice tamo gde je tvoj sajt traži.",
+    "checkedFromThisComputerEvery": "Proverava se sa ovog računara na svakih 15 sekundi.",
+    "turnOff": "Isključi",
+    "settings": "Podešavanja",
+    "discord": "Discord",
+    "keepsAMessageInA": "Drži poruku u kanalu ažurnom sa onima koji igraju i objavljuje kad ljudi dođu da igraju, najviše jednom na sat. Radi bez adrese. {{hookHowto}}",
+    "setAPublicAddressFor": "Prvo postavi javnu adresu za server, u kartici <TabLink>Ko može da uđe</TabLink>, da poruke mogu da kažu kako se ulazi.",
+    "liveStatusMessage": "Poruka o stanju uživo",
+    "theChannelForTheLive": "kanal za poruku uživo",
+    "whenPeopleComeOn": "Kad ljudi dođu",
+    "theChannelPeopleChatIn": "kanal u kom ljudi pričaju",
+    "address": "Adresa",
+    "aNameOnADomain": "Ime na domenu koji poseduješ, odvojeno od onog na koje se igrači povezuju. Ostavi prazno ako hoćeš samo Discord poruke.",
+    "neededForFastDownloadsShared": "Potrebno za brza preuzimanja, zajedničko upravljanje za pomoćnike i tvoj sajt. Nije potrebno za Discord.",
+    "howItsReached": "Kako se do njega dolazi",
+    "itsOwnHttpsCaddy": "Sopstveni HTTPS (Caddy)",
+    "cloudflareTunnel": "Cloudflare Tunnel",
+    "cloudflareCarriesTheAddressTo": "Cloudflare nosi adresu do servera kroz tunel, pa se ne otvaraju portovi.",
+    "theServerAnswersOnIts": "Server odgovara sam, sa besplatnim HTTPS sertifikatom. Otvara TCP portove 80 i 443.",
+    "theAppOpensTcp80": "Aplikacija otvara TCP 80 i 443 na mašini. Ako tvoj provajder ima sopstveni firewall (npr. Hetzner Cloud Firewall), dozvoli i tamo TCP 80 i 443. Caddy sam dobija sertifikat kad ime pokazuje na server.",
+    "usingTheCloudflareTunnelAlready": "Koristi se Cloudflare Tunnel koji već postoji na ovoj mašini.",
+    "inCloudflareTheTunnelsPublic": "Na Cloudflare-u, public hostname tunela {{domain}} treba da pokazuje na <code>{{service}}</code>.",
+    "theresACloudflareTunnelOn": "Na ovoj mašini postoji Cloudflare Tunnel, ali ne radi. Ponovo ga pokreni preko SSH-a sa sudo systemctl start cloudflared ili nalepi token ispod da napraviš novi.",
+    "inCloudflareOpenZeroTrust": "Na Cloudflare-u otvori Zero Trust, pa Networks, pa Tunnels, i napravi tunel tipa Cloudflared.",
+    "addAPublicHostnameWith": "Dodaj public hostname: {{domain}}, sa servisom <code>{{service}}</code>.",
+    "onTheInstallConnectorPage": "Na stranici Install connector kopiraj token (dugačak tekst posle cloudflared service install) i nalepi ga ovde.",
+    "tunnelToken": "Token tunela",
+    "keptOnThisComputerAnd": "Čuva se na ovom računaru i na serveru, čitljivo samo njihovim administratorima. Posle čuvanja se više ne prikazuje.",
+    "saved": "Sačuvano",
+    "pasteTheToken": "Nalepi token",
+    "playersGetMissingMapsSounds": "Igrači odavde dobijaju mape, zvuke i modele koji im fale za par sekundi, umesto sporo iz igre. Postavlja adresu za preuzimanje servera umesto tebe",
+    "playersGetMissingMapsSounds2": "Igrači dobijaju mape, zvuke i modele koji im fale za par sekundi, umesto sporo iz igre. Prvo unesi adresu iznad",
+    "sitesThatMayShowIt": "Sajtovi koji smeju da ga prikazuju (opciono)",
+    "yourSitesAddressBrowsersOnly": "Adresa tvog sajta. Pregledači dozvoljavaju samo ovim sajtovima da čitaju stanje servera uživo. Jedna po liniji.",
+    "enterAnAddressAboveFirst": "Prvo unesi adresu iznad",
+    "sitesThatMayShowIt2": "Sajtovi koji smeju da ga prikazuju",
+    "onlyForShowingTheServers": "Samo za prikaz imena servera, mape i igrača na tvom sajtu. Ostavi prazno ako ga nemaš.",
+    "visitCounterCountsEachVisit": "Brojač poseta<span>Broji svaku posetu tvom sajtu. Ne čuva adrese i ne postavlja kolačiće. Treba sajt iznad</span>",
+    "visitCounter": "Brojač poseta",
+    "savedTokensAndLinksShow": "Sačuvani tokeni i linkovi se prikazuju na računaru na kom radi Loner-Strike. Ovde možeš da ih zameniš.",
+    "saveAndUpdate": "Sačuvaj i ažuriraj",
+    "install": "Instaliraj",
+    "updatingTheService": "Ažuriranje servisa…",
+    "settingUpTheService": "Podešavanje servisa…",
+    "unsavedChanges": "Nesačuvane izmene",
+    "settingUpInstalls": "Podešavanje prvi put može da traje minut-dva, dok instalira {{name}}.",
+    "playingOn": "{{name}}, igra {{players}} od {{max_players}} na mapi {{map}}",
+    "playingOnBots_one": "{{name}}, igra {{players}} od {{max_players}} na mapi {{map}} ({{count}} bot)",
+    "playingOnBots_few": "{{name}}, igra {{players}} od {{max_players}} na mapi {{map}} ({{count}} bota)",
+    "playingOnBots_other": "{{name}}, igra {{players}} od {{max_players}} na mapi {{map}} ({{count}} botova)",
+    "yourAddress": "tvoja adresa",
+    "running": "Radi",
+    "off": "Isključeno",
+    "turningOffBusy": "Isključivanje…",
+    "settingUpInstallsService": "Podešavanje prvi put može da traje minut-dva, dok instalira servis.",
+    "dnsRecordAt": "Dodaj DNS zapis za {{domain}}: tip A, koji pokazuje na {{ip}}. Sa Cloudflare-om koristi sivi oblak (DNS only) ili narandžasti oblak sa SSL/TLS režimom Full.",
+    "dnsRecordAtServer": "Dodaj DNS zapis za {{domain}}: tip A, koji pokazuje na IP adresu servera. Sa Cloudflare-om koristi sivi oblak (DNS only) ili narandžasti oblak sa SSL/TLS režimom Full.",
+    "pasteStatusAndCounter": "Nalepi adresu statusne stranice tamo gde je tvoj sajt traži. Adresa brojača ide tamo gde traži brojač poseta."
+  },
+  "hookField": {
+    "removedWhenYouSave": "Uklanja se kad sačuvaš",
+    "saved": "Sačuvano",
+    "webhookUrlFor": "Webhook URL za {{what}}",
+    "keep": "Zadrži",
+    "remove": "Ukloni"
+  },
+  "secretInput": {
+    "hide": "Sakrij",
+    "show": "Prikaži"
+  },
+  "portNote": {
+    "portInUse": "Port {{usualPort}} je već zauzet na ovoj mašini, pa ovaj server koristi port {{port}}. Koristi <code>http://localhost:{{port}}</code> na Cloudflare-u."
+  },
+  "pagesPreviews": {
+    "addCloudflarePagesPreviews": "Dodaj Cloudflare Pages previews",
+    "pagesProjectName": "Ime Pages projekta",
+    "add": "Dodaj",
+    "cancel": "Otkaži"
+  },
+  "health": {
+    "sharedControl": "Zajedničko upravljanje",
+    "fastDownloads": "Brza preuzimanja",
+    "discordLiveMessage": "Discord poruka uživo",
+    "discordPosts": "Discord objave",
+    "checkingTheRestFromOutside": "Provera ostalog spolja…",
+    "working": "Radi",
+    "notWorking": "Ne radi: {{why}}",
+    "checkAgain": "Proveri ponovo",
+    "checking": "Provera…"
+  },
+  "copyRow": {
+    "copied": "Kopirano",
+    "couldntCopySelectTheText": "Kopiranje nije uspelo. Označi tekst ručno.",
+    "copy": "Kopiraj"
+  },
+  "hookHelp": {
+    "keptOnThisComputerAnd": "Čuva se na ovom računaru i na serveru, čitljivo samo njihovim administratorima. Posle čuvanja se više ne prikazuje."
+  },
+  "title": {
+    "websiteDownloadsDiscord": "Sajt, preuzimanja i Discord"
+  },
+  "secretShow": {
+    "token": "Prikaži token tunela",
+    "live": "Prikaži poruku o stanju uživo",
+    "busy": "Prikaži „Kad ljudi dođu“"
+  },
+  "secretHide": {
+    "token": "Sakrij token tunela",
+    "live": "Sakrij poruku o stanju uživo",
+    "busy": "Sakrij „Kad ljudi dođu“"
+  }
+}

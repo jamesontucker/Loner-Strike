@@ -1,0 +1,1695 @@
+{
+  "bot_quota": {
+    "name": "Dami ng bot"
+  },
+  "gm_mappresets": {
+    "name": "Map preset",
+    "options": {
+      "0": "Off",
+      "1": "On"
+    }
+  },
+  "bot_difficulty": {
+    "name": "Difficulty",
+    "options": {
+      "0": "Madali",
+      "1": "Normal",
+      "2": "Mahirap",
+      "3": "Expert"
+    }
+  },
+  "gm_bot_weapons": {
+    "name": "Baril ng bot",
+    "options": {
+      "0": "Kahit ano",
+      "1": "Pistol",
+      "2": "Sniper",
+      "3": "Knife"
+    }
+  },
+  "bot_chatter": {
+    "name": "Voice callouts",
+    "options": {
+      "0": "Normal",
+      "1": "Minimal",
+      "2": "Radio lang",
+      "3": "Off"
+    }
+  },
+  "bot_join_team": {
+    "name": "Team ng bot",
+    "options": {
+      "0": "Kahit ano",
+      "1": "Terrorist",
+      "2": "CT"
+    }
+  },
+  "gm_botstyle": {
+    "name": "Style ng bot",
+    "options": {
+      "0": "Original",
+      "1": "Lobby ng mga baguhan",
+      "2": "Pub server",
+      "3": "Halo-halong lobby",
+      "4": "Comshop",
+      "5": "Matchmaking",
+      "6": "Mga beterano",
+      "7": "Mga oldies",
+      "8": "Seryoso",
+      "9": "Mga diyos",
+      "10": "Mga hacker"
+    }
+  },
+  "gm_mood": {
+    "name": "Mood ng lobby",
+    "options": {
+      "0": "Mabait",
+      "1": "Normal",
+      "2": "Toxic"
+    }
+  },
+  "gm_hb_reaction": {
+    "name": "Reaction time na parang tao",
+    "options": {
+      "0": "On",
+      "1": "Off"
+    }
+  },
+  "gm_hb_aim": {
+    "name": "Aim at burst na parang tao",
+    "options": {
+      "0": "On",
+      "1": "Off"
+    }
+  },
+  "gm_hb_mistakes": {
+    "name": "Pagkakamali ng bot",
+    "options": {
+      "0": "On",
+      "1": "Off"
+    }
+  },
+  "gm_hb_bhop": {
+    "name": "Nagba-bunnyhop ang pro na bot",
+    "options": {
+      "0": "On",
+      "1": "Off"
+    }
+  },
+  "gm_hack_level": {
+    "name": "Gaano kahalata",
+    "options": {
+      "0": "Closet",
+      "1": "Halo",
+      "2": "Rage"
+    }
+  },
+  "gm_hack_wall": {
+    "name": "Wallhack at ESP",
+    "options": {
+      "0": "On",
+      "1": "Off"
+    }
+  },
+  "gm_hack_aim": {
+    "name": "Aimbot",
+    "options": {
+      "0": "On",
+      "1": "Off"
+    }
+  },
+  "gm_hack_trigger": {
+    "name": "Triggerbot",
+    "options": {
+      "0": "On",
+      "1": "Off"
+    }
+  },
+  "gm_hack_spin": {
+    "name": "Spinbot",
+    "options": {
+      "0": "On",
+      "1": "Off"
+    }
+  },
+  "gm_hack_recoil": {
+    "name": "No recoil",
+    "options": {
+      "0": "On",
+      "1": "Off"
+    }
+  },
+  "gm_hack_spread": {
+    "name": "No spread",
+    "options": {
+      "0": "On",
+      "1": "Off"
+    }
+  },
+  "gm_hack_noflash": {
+    "name": "No flash o smoke",
+    "options": {
+      "0": "On",
+      "1": "Off"
+    }
+  },
+  "gm_hack_wallbang": {
+    "name": "Wallbang",
+    "options": {
+      "0": "On",
+      "1": "Off"
+    }
+  },
+  "gm_hack_bhop": {
+    "name": "Bhop script",
+    "options": {
+      "0": "On",
+      "1": "Off"
+    }
+  },
+  "gm_hack_backtrack": {
+    "name": "Backtrack",
+    "options": {
+      "0": "On",
+      "1": "Off"
+    }
+  },
+  "gm_hack_occasional": {
+    "name": "Paminsan-minsang hacker",
+    "options": {
+      "0": "Off",
+      "1": "On"
+    }
+  },
+  "gm_personality": {
+    "name": "Personalidad",
+    "options": {
+      "0": "Simple",
+      "1": "Banayad",
+      "2": "Normal",
+      "3": "Malakas",
+      "4": "OA"
+    }
+  },
+  "gm_hb_hold": {
+    "name": "Nagho-hold ng angle ang bot",
+    "options": {
+      "0": "On",
+      "1": "Off"
+    }
+  },
+  "bot_profile_db": {
+    "name": "Listahan ng bot",
+    "options": {
+      "0": "Klasiko",
+      "1": "Enhanced (susunod na map)"
+    }
+  },
+  "bot_stop": {
+    "name": "I-freeze ang bot",
+    "options": {
+      "0": "Hindi",
+      "1": "Oo"
+    }
+  },
+  "gm_autodiff": {
+    "name": "Auto difficulty",
+    "options": {
+      "0": "Off",
+      "1": "On (sumasabay ang bot sa laro mo)"
+    }
+  },
+  "gm_regulars": {
+    "name": "Pangalan ng bot",
+    "options": {
+      "0": "Mga suki at clan tag",
+      "1": "Klasikong pangalan ng CZ"
+    }
+  },
+  "gm_churn": {
+    "name": "Labas-pasok ang player",
+    "options": {
+      "0": "Off",
+      "1": "Paminsan-minsan",
+      "2": "Busy na server"
+    }
+  },
+  "gm_hb_habits": {
+    "name": "Sariling ugali ng bot",
+    "options": {
+      "0": "On",
+      "1": "Off"
+    }
+  },
+  "gm_hb_tilt": {
+    "name": "Nati-tilt at nagpapanic ang bot",
+    "options": {
+      "0": "On",
+      "1": "Off"
+    }
+  },
+  "gm_hb_showoff": {
+    "name": "Nagyayabang ang bot",
+    "options": {
+      "0": "On",
+      "1": "Off"
+    }
+  },
+  "gm_hb_afk": {
+    "name": "Nag-a-AFK ang bot",
+    "options": {
+      "0": "On",
+      "1": "Off"
+    }
+  },
+  "gm_hb_sprays": {
+    "name": "Nagsi-spray ang bot",
+    "options": {
+      "0": "On",
+      "1": "Off"
+    }
+  },
+  "gm_hb_radio": {
+    "name": "Dagdag na radio calls",
+    "options": {
+      "0": "On",
+      "1": "Off"
+    }
+  },
+  "gm_hb_disrespect": {
+    "name": "Pwedeng bastos ang bot",
+    "options": {
+      "0": "On",
+      "1": "Off"
+    }
+  },
+  "gm_bf_weapons": {
+    "name": "Kinakalikot ng bot ang baril",
+    "options": {
+      "0": "On",
+      "1": "Off"
+    }
+  },
+  "gm_bf_spawn": {
+    "name": "Naglolokohan ang bot sa spawn",
+    "options": {
+      "0": "On",
+      "1": "Off"
+    }
+  },
+  "gm_bf_flashlight": {
+    "name": "Ino-on/off ng bot ang flashlight",
+    "options": {
+      "0": "On",
+      "1": "Off"
+    }
+  },
+  "gm_bf_salute": {
+    "name": "Sumasaludo ang bot sa kakampi",
+    "options": {
+      "0": "On",
+      "1": "Off"
+    }
+  },
+  "gm_bf_look": {
+    "name": "Palinga-linga ang bot",
+    "options": {
+      "0": "On",
+      "1": "Off"
+    }
+  },
+  "gm_bf_celebrate": {
+    "name": "Nagdiriwang ang bot pag panalo",
+    "options": {
+      "0": "On",
+      "1": "Off"
+    }
+  },
+  "gm_bf_breakables": {
+    "name": "Binabaril ng bot ang nababasag",
+    "options": {
+      "0": "On",
+      "1": "Off"
+    }
+  },
+  "gm_bf_drop": {
+    "name": "Nagda-drop ng baril ang bot",
+    "options": {
+      "0": "On",
+      "1": "Off"
+    }
+  },
+  "gm_bf_bad": {
+    "name": "Bad habits ng baguhan",
+    "options": {
+      "0": "On",
+      "1": "Off"
+    }
+  },
+  "gm_bf_cheeky": {
+    "name": "Pilyong bot",
+    "options": {
+      "0": "On",
+      "1": "Off"
+    }
+  },
+  "gm_botchat": {
+    "name": "Typed chat",
+    "options": {
+      "0": "Off",
+      "1": "Paminsan-minsan",
+      "2": "Normal",
+      "3": "Madaldal"
+    }
+  },
+  "gm_botchat_humans": {
+    "name": "Sinasagot ng bot ang chat mo",
+    "options": {
+      "0": "On",
+      "1": "Off"
+    }
+  },
+  "gm_botchat_deadchat": {
+    "name": "Chat ng patay na bot",
+    "options": {
+      "0": "Kita ng lahat",
+      "1": "Patay lang"
+    }
+  },
+  "gm_botchat_stop": {
+    "name": "Humihinto ang bot para mag-type",
+    "options": {
+      "0": "On",
+      "1": "Off"
+    }
+  },
+  "gm_botchat_obey": {
+    "name": "Sumusunod ang bot sa utos",
+    "options": {
+      "0": "Bihira",
+      "1": "Sariling diskarte",
+      "2": "Kadalasan",
+      "3": "Palagi"
+    }
+  },
+  "gm_botlang": {
+    "name": "Wika ng bot",
+    "options": {
+      "0": "Kapareho ng app",
+      "1": "English",
+      "2": "Deutsch",
+      "3": "Español",
+      "4": "Latviešu",
+      "5": "Polski",
+      "6": "Português (BR)",
+      "7": "Русский",
+      "8": "Türkçe",
+      "9": "Українська",
+      "10": "中文"
+    }
+  },
+  "gm_botlang_mix": {
+    "name": "Bot mula sa iba",
+    "options": {
+      "0": "Wala",
+      "1": "Kaunti",
+      "2": "Ilan",
+      "3": "Marami",
+      "4": "Kalahati"
+    }
+  },
+  "gm_botlang_other": {
+    "name": "Wika nila",
+    "options": {
+      "0": "English",
+      "1": "Kahit ano",
+      "2": "Deutsch",
+      "3": "Español",
+      "4": "Latviešu",
+      "5": "Polski",
+      "6": "Português (BR)",
+      "7": "Русский",
+      "8": "Türkçe",
+      "9": "Українська",
+      "10": "中文"
+    }
+  },
+  "gm_clans": {
+    "name": "Magkakasama ang clan",
+    "options": {
+      "0": "On",
+      "1": "Off"
+    }
+  },
+  "gm_botjoin": {
+    "name": "Isa-isang pumapasok ang bot",
+    "options": {
+      "0": "On",
+      "1": "Off"
+    }
+  },
+  "gm_botvotes": {
+    "name": "Bumoboto ng map ang bot",
+    "options": {
+      "0": "On",
+      "1": "Off"
+    }
+  },
+  "gm_botping": {
+    "name": "May ping ang bot",
+    "options": {
+      "0": "On",
+      "1": "Off"
+    }
+  },
+  "gm_rtv": {
+    "name": "Rock the vote",
+    "options": {
+      "0": "On",
+      "1": "Off"
+    }
+  },
+  "gm_modevote": {
+    "name": "Botohan ng mode",
+    "options": {
+      "0": "On",
+      "1": "Off"
+    }
+  },
+  "gm_modevote_every": {
+    "name": "Palit mode sa dulo ng map",
+    "options": {
+      "0": "Off",
+      "1": "Bawat 2 map",
+      "2": "Bawat 3 map",
+      "3": "Bawat 5 map"
+    }
+  },
+  "gm_moderotate": {
+    "name": "Paano nagpapalit ng mode",
+    "options": {
+      "0": "Botohan ng player",
+      "1": "Susunod sa listahan",
+      "2": "Random sa listahan"
+    }
+  },
+  "gm_welcome": {
+    "name": "Welcome screen",
+    "options": {
+      "0": "Isang beses bawat session",
+      "1": "Bawat map",
+      "2": "Off"
+    }
+  },
+  "gm_atmo_adverts": {
+    "name": "Adverts ng server",
+    "options": {
+      "0": "On",
+      "1": "Off"
+    }
+  },
+  "gm_atmo_spec": {
+    "name": "May bot na nasa spec lang",
+    "options": {
+      "0": "On",
+      "1": "Off"
+    }
+  },
+  "wc3_xp_multiplier": {
+    "name": "Bilis ng pag-level",
+    "options": {
+      "0": "Sobrang bilis",
+      "1": "Mabilis",
+      "2": "Normal",
+      "3": "Mabagal (original)"
+    }
+  },
+  "wc3_start_level": {
+    "name": "Panimulang level",
+    "options": {
+      "0": "0",
+      "1": "2",
+      "2": "4",
+      "3": "6"
+    }
+  },
+  "wc3_races": {
+    "name": "Mga race",
+    "options": {
+      "0": "Standard 8",
+      "1": "May Chameleon"
+    }
+  },
+  "wc3_ult_cooldown": {
+    "name": "Cooldown ng ultimate",
+    "options": {
+      "0": "Maikli",
+      "1": "Normal",
+      "2": "Mahaba"
+    }
+  },
+  "wc3_bot_buy_item": {
+    "name": "Bumibili ng item ang bot",
+    "options": {
+      "0": "Hindi kailanman",
+      "1": "Minsan",
+      "2": "Madalas",
+      "3": "Palagi"
+    }
+  },
+  "zp_sniper_chance": {
+    "name": "Sniper round",
+    "options": {
+      "0": "Madalas",
+      "1": "Minsan",
+      "2": "Bihira"
+    }
+  },
+  "zp_assassin_enable": {
+    "name": "Assassin round",
+    "options": {
+      "0": "On",
+      "1": "Off"
+    }
+  },
+  "zp_starting_ammo_packs": {
+    "name": "Panimulang ammo pack",
+    "options": {
+      "0": "5",
+      "1": "20",
+      "2": "100"
+    }
+  },
+  "hns_hidetime": {
+    "name": "Oras ng pagtago",
+    "options": {
+      "0": "5 seg",
+      "1": "10 seg",
+      "2": "15 seg",
+      "3": "20 seg"
+    }
+  },
+  "hns_hiders_flashbangs": {
+    "name": "Flashbang ng nagtatago",
+    "options": {
+      "0": "Wala",
+      "1": "Isa",
+      "2": "Dalawa"
+    }
+  },
+  "hns_semiclip": {
+    "name": "Tagusan sa player",
+    "options": {
+      "0": "Off",
+      "1": "Kakampi",
+      "2": "Lahat"
+    }
+  },
+  "pbr_deathmatch": {
+    "name": "Respawn sa paintball",
+    "options": {
+      "0": "Elimination",
+      "1": "Respawn pagkatapos ng 3 seg"
+    }
+  },
+  "pbmoves_enabled": {
+    "name": "Sprint (right click)",
+    "options": {
+      "0": "On",
+      "1": "Off"
+    }
+  },
+  "kz_hook_prize": {
+    "name": "Hook kapag tapos na",
+    "options": {
+      "0": "On",
+      "1": "Off"
+    }
+  },
+  "deathrun_lifesystem": {
+    "name": "Dagdag na buhay",
+    "options": {
+      "0": "Wala",
+      "1": "Isa",
+      "2": "Dalawa"
+    }
+  },
+  "lst_waves": {
+    "name": "Mga wave",
+    "options": {
+      "0": "5",
+      "1": "10",
+      "2": "15",
+      "3": "Walang katapusan"
+    }
+  },
+  "lst_difficulty": {
+    "name": "Hirap ng wave",
+    "options": {
+      "0": "Madali",
+      "1": "Normal",
+      "2": "Mahirap",
+      "3": "Bangungot"
+    }
+  },
+  "lst_revive": {
+    "name": "Oras ng revive",
+    "options": {
+      "0": "Off",
+      "1": "15 seg",
+      "2": "30 seg",
+      "3": "60 seg"
+    }
+  },
+  "br_squad": {
+    "name": "Squad",
+    "options": {
+      "0": "Solo",
+      "1": "Duo",
+      "2": "Squad ng 4"
+    }
+  },
+  "br_start": {
+    "name": "Simula sa",
+    "options": {
+      "0": "Knife",
+      "1": "Knife at pistol"
+    }
+  },
+  "br_drop": {
+    "name": "Oras ng pag-loot",
+    "options": {
+      "0": "10 seg",
+      "1": "20 seg",
+      "2": "40 seg"
+    }
+  },
+  "br_zone_start": {
+    "name": "Magsisimula ang zone pagkalipas ng",
+    "options": {
+      "0": "20 seg",
+      "1": "40 seg",
+      "2": "90 seg"
+    }
+  },
+  "lst_overrun": {
+    "name": "Bagsak ang base pagkalipas ng",
+    "options": {
+      "0": "10 seg",
+      "1": "15 seg",
+      "2": "25 seg",
+      "3": "Hindi kailanman"
+    }
+  },
+  "lst_last_chance": {
+    "name": "Huling tsansa ng bot",
+    "options": {
+      "0": "15 seg",
+      "1": "30 seg",
+      "2": "60 seg",
+      "3": "Tuloy ang bot kahit sila lang"
+    }
+  },
+  "lst_lives": {
+    "name": "Buhay sa Bangungot",
+    "options": {
+      "0": "3",
+      "1": "5",
+      "2": "10"
+    }
+  },
+  "lst_shopkeeper": {
+    "name": "Tindero",
+    "options": {
+      "0": "Barney",
+      "1": "G-Man",
+      "2": "Wala (susunod na map)"
+    }
+  },
+  "lst_buy_anywhere": {
+    "name": "Bumili kahit saan",
+    "options": {
+      "0": "Off",
+      "1": "Sa pagitan ng wave"
+    }
+  },
+  "lst_creatures": {
+    "name": "Mga kalaban",
+    "options": {
+      "0": "Creature (susunod na map)",
+      "1": "Zombie bot"
+    }
+  },
+  "deathrun_giveusp": {
+    "name": "May USP ang runner",
+    "options": {
+      "0": "Hindi",
+      "1": "Oo"
+    }
+  },
+  "dr_bot_traps": {
+    "name": "Nagpapagana ng trap ang bot",
+    "options": {
+      "0": "On",
+      "1": "Off"
+    }
+  },
+  "dr_bot_trap_chance": {
+    "name": "Sipag ng bot sa trap",
+    "options": {
+      "0": "Mababa",
+      "1": "Normal",
+      "2": "Mataas"
+    }
+  },
+  "bb_build_time": {
+    "name": "Oras ng pagbuo",
+    "options": {
+      "0": "45 seg",
+      "1": "90 seg",
+      "2": "145 seg"
+    }
+  },
+  "bb_bot_zombie_classes": {
+    "name": "Zombie class ng bot",
+    "options": {
+      "0": "Basic",
+      "1": "3",
+      "2": "6",
+      "3": "Lahat"
+    }
+  },
+  "sj_score": {
+    "name": "Goal para manalo",
+    "options": {
+      "0": "5",
+      "1": "10",
+      "2": "15",
+      "3": "25"
+    }
+  },
+  "sj_random": {
+    "name": "I-shuffle ang team",
+    "options": {
+      "0": "Hindi",
+      "1": "Oo"
+    }
+  },
+  "sj_bots": {
+    "name": "Hinahabol ng bot ang bola",
+    "options": {
+      "0": "On",
+      "1": "Off"
+    }
+  },
+  "sh_maxpowers": {
+    "name": "Max na hero",
+    "options": {
+      "0": "3",
+      "1": "5",
+      "2": "10",
+      "3": "15"
+    }
+  },
+  "sh_minlevel": {
+    "name": "Panimulang level",
+    "options": {
+      "0": "0",
+      "1": "1",
+      "2": "3",
+      "3": "5"
+    }
+  },
+  "sh_maxbinds": {
+    "name": "Hero na may power key",
+    "options": {
+      "0": "1",
+      "1": "2",
+      "2": "3"
+    }
+  },
+  "sh_bot_powers": {
+    "name": "Gumagamit ng power ang bot",
+    "options": {
+      "0": "On",
+      "1": "Off"
+    }
+  },
+  "gm_jb_ratio": {
+    "name": "Preso bawat guard",
+    "options": {
+      "0": "2",
+      "1": "3",
+      "2": "4",
+      "3": "5"
+    }
+  },
+  "gm_jb_warden_wait": {
+    "name": "Pipili ng Simon pagkalipas ng",
+    "options": {
+      "0": "3 seg",
+      "1": "6 seg",
+      "2": "10 seg",
+      "3": "15 seg"
+    }
+  },
+  "gm_jb_autoopen": {
+    "name": "Kusang bubuksan ang selda",
+    "options": {
+      "0": "Sa 30 seg",
+      "1": "Sa 60 seg",
+      "2": "Sa 90 seg",
+      "3": "Hindi kailanman"
+    }
+  },
+  "gm_jb_first_freeday": {
+    "name": "Freeday ang Day 1",
+    "options": {
+      "0": "Oo",
+      "1": "Hindi"
+    }
+  },
+  "gm_jb_warn": {
+    "name": "Warning bago mag-KOS",
+    "options": {
+      "0": "On",
+      "1": "Off"
+    }
+  },
+  "gm_jb_restricted": {
+    "name": "Bawal na lugar",
+    "options": {
+      "0": "On",
+      "1": "Off"
+    }
+  },
+  "gm_jb_freekill_limit": {
+    "name": "Freekill bago ilipat",
+    "options": {
+      "0": "2",
+      "1": "3",
+      "2": "5",
+      "3": "Hindi kailanman"
+    }
+  },
+  "gm_jb_games": {
+    "name": "Mga laro ni Simon",
+    "options": {
+      "0": "On",
+      "1": "Off"
+    }
+  },
+  "gm_jb_game_streak": {
+    "name": "Parehong laro nang sunod-sunod",
+    "options": {
+      "0": "Hanggang 1",
+      "1": "Hanggang 2",
+      "2": "Hanggang 3",
+      "3": "Hanggang 5"
+    }
+  },
+  "gm_jb_auto_fd": {
+    "name": "Automatic na freeday",
+    "options": {
+      "0": "On",
+      "1": "Off"
+    }
+  },
+  "gm_jb_order_deadline": {
+    "name": "Unang utos sa loob ng",
+    "options": {
+      "0": "30 seg",
+      "1": "60 seg",
+      "2": "90 seg",
+      "3": "Walang limit"
+    }
+  },
+  "gm_jb_takeover": {
+    "name": "Oras ng pag-takeover bilang Simon",
+    "options": {
+      "0": "5 seg",
+      "1": "10 seg",
+      "2": "20 seg"
+    }
+  },
+  "gm_jb_lr": {
+    "name": "Last request",
+    "options": {
+      "0": "On",
+      "1": "Off"
+    }
+  },
+  "gm_jb_lr_max": {
+    "name": "Duel ng last request",
+    "options": {
+      "0": "1",
+      "1": "3",
+      "2": "5"
+    }
+  },
+  "gm_jb_lr_types": {
+    "name": "Uri ng duel",
+    "options": {
+      "0": "Lahat",
+      "1": "Klasiko lang"
+    }
+  },
+  "gm_jb_special": {
+    "name": "Special days",
+    "options": {
+      "0": "On",
+      "1": "Off"
+    }
+  },
+  "gm_jb_special_chance": {
+    "name": "Tsansa ng special day",
+    "options": {
+      "0": "Bihira",
+      "1": "Normal",
+      "2": "Madalas"
+    }
+  },
+  "gm_jb_special_max": {
+    "name": "Special day bawat map",
+    "options": {
+      "0": "1",
+      "1": "2",
+      "2": "4"
+    }
+  },
+  "gm_jb_rebels": {
+    "name": "Nagrerebelde ang presong bot",
+    "options": {
+      "0": "Hindi kailanman",
+      "1": "Mas kaunti",
+      "2": "Normal",
+      "3": "Mas madalas"
+    }
+  },
+  "gm_jb_escort": {
+    "name": "Nag-e-escort ang guard na bot",
+    "options": {
+      "0": "On",
+      "1": "Off"
+    }
+  },
+  "gm_jb_posts": {
+    "name": "May pwesto ang guard na bot",
+    "options": {
+      "0": "On",
+      "1": "Off"
+    }
+  },
+  "gm_race_laps": {
+    "name": "Mga lap",
+    "options": {
+      "0": "1",
+      "1": "3",
+      "2": "5",
+      "3": "10"
+    }
+  },
+  "gm_race_pvp": {
+    "name": "Pwedeng mag-away ang racer",
+    "options": {
+      "0": "Hindi",
+      "1": "Oo"
+    }
+  },
+  "gm_race_wait": {
+    "name": "Hintay pagkatapos ng nanalo",
+    "options": {
+      "0": "15 seg",
+      "1": "30 seg",
+      "2": "60 seg"
+    }
+  },
+  "gm_ze_zombie_health": {
+    "name": "HP ng zombie",
+    "options": {
+      "0": "2500",
+      "1": "5000",
+      "2": "10000"
+    }
+  },
+  "gm_ze_knockback": {
+    "name": "Knockback",
+    "options": {
+      "0": "1.5x",
+      "1": "2.5x",
+      "2": "4x"
+    }
+  },
+  "gm_ze_first_per": {
+    "name": "Unang zombie",
+    "options": {
+      "0": "1 bawat 6 player",
+      "1": "1 bawat 8 player",
+      "2": "1 bawat 12 player"
+    }
+  },
+  "amx_language": {
+    "name": "Wika ng server",
+    "options": {
+      "0": "English",
+      "1": "Русский",
+      "2": "Українська",
+      "3": "Polski",
+      "4": "Deutsch",
+      "5": "Español",
+      "6": "Português (BR)",
+      "7": "Türkçe",
+      "8": "Latviešu",
+      "9": "简体中文",
+      "10": "Română",
+      "11": "Български",
+      "12": "Srpski",
+      "13": "Hrvatski",
+      "14": "Čeština",
+      "15": "Slovenčina",
+      "16": "Magyar",
+      "17": "Lietuvių",
+      "18": "Français",
+      "19": "Italiano",
+      "20": "Português (PT)",
+      "21": "Қазақша",
+      "22": "Azərbaycanca",
+      "23": "O‘zbekcha",
+      "24": "Tiếng Việt",
+      "25": "Bahasa Indonesia",
+      "26": "Монгол",
+      "27": "Ελληνικά",
+      "28": "Nederlands",
+      "29": "Svenska",
+      "30": "Suomi",
+      "31": "Eesti",
+      "32": "Беларуская",
+      "33": "Filipino",
+      "34": "Bahasa Melayu"
+    }
+  },
+  "bot_allow_pistols": {
+    "name": "Gumagamit ng pistol ang bot",
+    "options": {
+      "0": "Oo",
+      "1": "Hindi"
+    }
+  },
+  "bot_allow_shotguns": {
+    "name": "Gumagamit ng shotgun ang bot",
+    "options": {
+      "0": "Oo",
+      "1": "Hindi"
+    }
+  },
+  "bot_allow_sub_machine_guns": {
+    "name": "Gumagamit ng SMG ang bot",
+    "options": {
+      "0": "Oo",
+      "1": "Hindi"
+    }
+  },
+  "bot_allow_rifles": {
+    "name": "Gumagamit ng rifle ang bot",
+    "options": {
+      "0": "Oo",
+      "1": "Hindi"
+    }
+  },
+  "bot_allow_machine_guns": {
+    "name": "Gumagamit ng machine gun ang bot",
+    "options": {
+      "0": "Oo",
+      "1": "Hindi"
+    }
+  },
+  "bot_allow_snipers": {
+    "name": "Gumagamit ng sniper ang bot",
+    "options": {
+      "0": "Oo",
+      "1": "Hindi"
+    }
+  },
+  "bot_allow_grenades": {
+    "name": "Gumagamit ng granada ang bot",
+    "options": {
+      "0": "Oo",
+      "1": "Hindi"
+    }
+  },
+  "bot_defer_to_human": {
+    "name": "Ako na sa objective",
+    "options": {
+      "0": "Off",
+      "1": "On"
+    }
+  },
+  "bot_walk": {
+    "name": "Lakad lang ang bot",
+    "options": {
+      "0": "Off",
+      "1": "On"
+    }
+  },
+  "bot_allow_rogues": {
+    "name": "Pasaway na bot",
+    "options": {
+      "0": "Meron",
+      "1": "Wala"
+    }
+  },
+  "bot_quota_mode": {
+    "name": "Paraan ng bilang ng bot",
+    "options": {
+      "0": "Nakapirmi",
+      "1": "Punuin ang server",
+      "2": "Bawat tao"
+    }
+  },
+  "bot_zombie": {
+    "name": "Mababait na bot",
+    "options": {
+      "0": "Off",
+      "1": "On (hindi gumagalaw o bumabaril)"
+    }
+  },
+  "mp_roundtime": {
+    "name": "Oras ng round",
+    "options": {
+      "0": "1:45",
+      "1": "3:00",
+      "2": "5:00",
+      "3": "6:00",
+      "4": "9:00"
+    }
+  },
+  "mp_freezetime": {
+    "name": "Freeze time",
+    "options": {
+      "0": "0 seg",
+      "1": "3 seg",
+      "2": "6 seg",
+      "3": "10 seg"
+    }
+  },
+  "mp_buytime": {
+    "name": "Buy time",
+    "options": {
+      "0": "Wala",
+      "1": "0:15",
+      "2": "0:30",
+      "3": "1:30",
+      "4": "3:00",
+      "5": "9:00"
+    }
+  },
+  "mp_startmoney": {
+    "name": "Panimulang pera",
+    "options": {
+      "0": "$800",
+      "1": "$3000",
+      "2": "$8000",
+      "3": "$16000"
+    }
+  },
+  "mp_friendlyfire": {
+    "name": "Friendly fire",
+    "options": {
+      "0": "Off",
+      "1": "On"
+    }
+  },
+  "mp_autoteambalance": {
+    "name": "Team balance",
+    "options": {
+      "0": "Auto",
+      "1": "Off"
+    }
+  },
+  "mp_limitteams": {
+    "name": "Max na lamang ng team",
+    "options": {
+      "0": "2 player",
+      "1": "1 player",
+      "2": "3 player",
+      "3": "Walang limit"
+    }
+  },
+  "mp_forcerespawn": {
+    "name": "Respawn",
+    "options": {
+      "0": "Off",
+      "1": "Sa 1 seg",
+      "2": "Sa 3 seg",
+      "3": "Sa 5 seg"
+    }
+  },
+  "mp_respawn_immunitytime": {
+    "name": "Spawn protection",
+    "options": {
+      "0": "Off",
+      "1": "2 seg",
+      "2": "3 seg",
+      "3": "5 seg"
+    }
+  },
+  "mp_timelimit": {
+    "name": "Time limit ng map",
+    "options": {
+      "0": "Wala",
+      "1": "10 min",
+      "2": "20 min",
+      "3": "30 min",
+      "4": "45 min",
+      "5": "60 min"
+    }
+  },
+  "mp_maxrounds": {
+    "name": "Limit ng round",
+    "options": {
+      "0": "Wala",
+      "1": "10",
+      "2": "16",
+      "3": "30"
+    }
+  },
+  "mp_buy_anywhere": {
+    "name": "Bumili kahit saan",
+    "options": {
+      "0": "Off",
+      "1": "On"
+    }
+  },
+  "mp_round_infinite": {
+    "name": "Walang katapusang round",
+    "options": {
+      "0": "Off",
+      "1": "On"
+    }
+  },
+  "mp_falldamage": {
+    "name": "Fall damage",
+    "options": {
+      "0": "On",
+      "1": "Off"
+    }
+  },
+  "mp_footsteps": {
+    "name": "Yabag",
+    "options": {
+      "0": "On",
+      "1": "Off"
+    }
+  },
+  "mp_free_armor": {
+    "name": "Libreng armor",
+    "options": {
+      "0": "Off",
+      "1": "Kevlar",
+      "2": "Kevlar + helmet"
+    }
+  },
+  "mp_auto_reload_weapons": {
+    "name": "Auto-reload",
+    "options": {
+      "0": "Off",
+      "1": "On"
+    }
+  },
+  "mp_weapons_allow_map_placed": {
+    "name": "Baril sa map",
+    "options": {
+      "0": "Iwan",
+      "1": "Alisin"
+    }
+  },
+  "mp_scoreboard_showhealth": {
+    "name": "HP sa scoreboard",
+    "options": {
+      "0": "Kita",
+      "1": "Nakatago"
+    }
+  },
+  "mp_scoreboard_showmoney": {
+    "name": "Pera sa scoreboard",
+    "options": {
+      "0": "Kita",
+      "1": "Nakatago"
+    }
+  },
+  "gm_nobomb": {
+    "name": "Pag-plant ng bomba",
+    "options": {
+      "0": "Pwede",
+      "1": "Off"
+    }
+  },
+  "gg_block_objectives": {
+    "name": "Bomba at hostage",
+    "options": {
+      "0": "On",
+      "1": "Off"
+    }
+  },
+  "mp_c4timer": {
+    "name": "Timer ng C4",
+    "options": {
+      "0": "25 seg",
+      "1": "35 seg",
+      "2": "45 seg"
+    }
+  },
+  "gmdm_random_spawns": {
+    "name": "Spawn point",
+    "options": {
+      "0": "Random",
+      "1": "Spawn ng team"
+    }
+  },
+  "gmdm_respawn_delay": {
+    "name": "Delay ng respawn",
+    "options": {
+      "0": "0.5 seg",
+      "1": "1.5 seg",
+      "2": "3 seg",
+      "3": "5 seg"
+    }
+  },
+  "gmdm_protect": {
+    "name": "Spawn protection",
+    "options": {
+      "0": "Off",
+      "1": "2 seg",
+      "2": "4 seg"
+    }
+  },
+  "gmdm_guns": {
+    "name": "Gun menu",
+    "options": {
+      "0": "Lahat",
+      "1": "Rifle",
+      "2": "SMG at shotgun",
+      "3": "Sniper",
+      "4": "Pistol lang"
+    }
+  },
+  "gmdm_grenade": {
+    "name": "Libreng granada",
+    "options": {
+      "0": "Oo",
+      "1": "Hindi"
+    }
+  },
+  "gg_dm": {
+    "name": "Respawn",
+    "options": {
+      "0": "Instant",
+      "1": "Susunod na round"
+    }
+  },
+  "gg_dm_spawn_random": {
+    "name": "Spawn point",
+    "options": {
+      "0": "Random",
+      "1": "Spawn ng team"
+    }
+  },
+  "gg_dm_spawn_delay": {
+    "name": "Delay ng respawn",
+    "options": {
+      "0": "0.5 seg",
+      "1": "1.5 seg",
+      "2": "3 seg",
+      "3": "5 seg"
+    }
+  },
+  "gg_dm_sp_time": {
+    "name": "Spawn protection",
+    "options": {
+      "0": "Off",
+      "1": "2 seg",
+      "2": "4 seg"
+    }
+  },
+  "gm_gg_order": {
+    "name": "Ayos ng baril",
+    "options": {
+      "0": "Klasiko",
+      "1": "Walang shotgun",
+      "2": "Maikling laro",
+      "3": "Malalaking baril muna",
+      "4": "Pistol at sniper"
+    }
+  },
+  "gg_warmup_timer_setting": {
+    "name": "Warmup",
+    "options": {
+      "0": "Off",
+      "1": "30 seg",
+      "2": "60 seg"
+    }
+  },
+  "gg_ignore_bots": {
+    "name": "Pwedeng manalo ang bot",
+    "options": {
+      "0": "Oo",
+      "1": "Hindi"
+    }
+  },
+  "gg_kills_per_lvl": {
+    "name": "Kill bawat baril",
+    "options": {
+      "0": "1",
+      "1": "2",
+      "2": "3",
+      "3": "5"
+    }
+  },
+  "gg_kills_botmod": {
+    "name": "Bilang ng kill sa bot",
+    "options": {
+      "0": "Buo",
+      "1": "Kalahati"
+    }
+  },
+  "gg_turbo": {
+    "name": "Bagong baril",
+    "options": {
+      "0": "Agad",
+      "1": "Susunod na spawn"
+    }
+  },
+  "gg_knife_pro": {
+    "name": "Nagnanakaw ng level ang knife",
+    "options": {
+      "0": "Oo",
+      "1": "Hindi"
+    }
+  },
+  "gg_nade_glock": {
+    "name": "Pistol kasama ng granada",
+    "options": {
+      "0": "Oo",
+      "1": "Hindi"
+    }
+  },
+  "zp_deathmatch": {
+    "name": "Respawn",
+    "options": {
+      "0": "Off",
+      "1": "Bilang tao",
+      "2": "Bilang zombie",
+      "3": "Random",
+      "4": "Balanse"
+    }
+  },
+  "zp_spawn_delay": {
+    "name": "Delay ng respawn",
+    "options": {
+      "0": "2 seg",
+      "1": "5 seg",
+      "2": "10 seg"
+    }
+  },
+  "zp_zombie_health_scale": {
+    "name": "HP ng zombie",
+    "options": {
+      "0": "Kalahati",
+      "1": "Normal",
+      "2": "1.5x",
+      "3": "Doble"
+    }
+  },
+  "zp_zombie_speed_scale": {
+    "name": "Bilis ng zombie",
+    "options": {
+      "0": "Mas mabagal",
+      "1": "Normal",
+      "2": "Mas mabilis",
+      "3": "Sobrang bilis"
+    }
+  },
+  "zp_zombie_first_hp": {
+    "name": "HP ng unang zombie",
+    "options": {
+      "0": "Normal",
+      "1": "Doble",
+      "2": "Triple"
+    }
+  },
+  "zp_human_speed": {
+    "name": "Bilis ng tao",
+    "options": {
+      "0": "Bilis ng baril",
+      "1": "Normal",
+      "2": "Mabilis"
+    }
+  },
+  "zp_nvg_give": {
+    "name": "Night vision",
+    "options": {
+      "0": "Kusang naka-on",
+      "1": "Nasa inventory",
+      "2": "Wala"
+    }
+  },
+  "zp_human_health": {
+    "name": "HP ng tao",
+    "options": {
+      "0": "100",
+      "1": "200",
+      "2": "500"
+    }
+  },
+  "gm_zp_specials": {
+    "name": "Special round",
+    "options": {
+      "0": "Madalas",
+      "1": "Minsan",
+      "2": "Bihira"
+    }
+  },
+  "zp_nem_enabled": {
+    "name": "Nemesis round",
+    "options": {
+      "0": "On",
+      "1": "Off"
+    }
+  },
+  "zp_surv_enabled": {
+    "name": "Survivor round",
+    "options": {
+      "0": "On",
+      "1": "Off"
+    }
+  },
+  "gm_weapons": {
+    "name": "Baril",
+    "options": {
+      "0": "Lahat",
+      "1": "Knife",
+      "2": "Pistol",
+      "3": "Deagle",
+      "4": "AWP",
+      "5": "Scout",
+      "6": "Granada"
+    }
+  },
+  "sv_gravity": {
+    "name": "Gravity",
+    "options": {
+      "0": "Normal",
+      "1": "Mababa",
+      "2": "Mas mababa",
+      "3": "Scoutz & Knivez"
+    }
+  },
+  "sv_airaccelerate": {
+    "name": "Air control",
+    "options": {
+      "0": "Normal",
+      "1": "Surf / bhop"
+    }
+  },
+  "gm_infammo": {
+    "name": "Walang limit na bala",
+    "options": {
+      "0": "Off",
+      "1": "On"
+    }
+  },
+  "gm_hsonly": {
+    "name": "Headshot lang",
+    "options": {
+      "0": "Off",
+      "1": "On"
+    }
+  },
+  "zp_lighting": {
+    "name": "Dilim sa zombie",
+    "options": {
+      "0": "Walang makita",
+      "1": "Sobrang dilim",
+      "2": "Madilim",
+      "3": "Malamlam",
+      "4": "Normal na ilaw"
+    }
+  },
+  "gm_autobhop": {
+    "name": "Auto bunnyhop",
+    "options": {
+      "0": "Off",
+      "1": "On"
+    }
+  },
+  "gm_tracers": {
+    "name": "Bullet tracer",
+    "options": {
+      "0": "Off",
+      "1": "Tracer",
+      "2": "Laser"
+    }
+  },
+  "gm_dmgnumbers": {
+    "name": "Damage numbers",
+    "options": {
+      "0": "Off",
+      "1": "On"
+    }
+  },
+  "mp_infinite_grenades": {
+    "name": "Walang limit na granada",
+    "options": {
+      "0": "Off",
+      "1": "On"
+    }
+  },
+  "gm_impacts": {
+    "name": "Ipakita ang tama ng bala",
+    "options": {
+      "0": "Off",
+      "1": "On"
+    }
+  },
+  "gm_nadetrail": {
+    "name": "Trail ng granada",
+    "options": {
+      "0": "Off",
+      "1": "On"
+    }
+  },
+  "gm_autorespawn": {
+    "name": "I-respawn agad ako",
+    "options": {
+      "0": "Off",
+      "1": "On"
+    }
+  },
+  "gm_infmoney": {
+    "name": "Walang limit na pera",
+    "options": {
+      "0": "Off",
+      "1": "On"
+    }
+  }
+}

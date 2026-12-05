@@ -1,0 +1,73 @@
+{
+  "post": {
+    "couldntReachTheApp": "Tidak dapat menghubungi aplikasi."
+  },
+  "useCopy": {
+    "lostTrackOfTheCopy": "Tidak dapat memantau salinan lagi. Semak map server untuk lihat apa yang sudah sampai.",
+    "copied": "Disalin.",
+    "couldntCopyThoseMaps": "Gagal menyalin map itu.",
+    "stopping": "Menghentikan…"
+  },
+  "copyProgress": {
+    "copyingMaps": "Menyalin map…",
+    "stop": "Henti",
+    "mapsAlreadyCopiedStayOn": "Map yang sudah disalin kekal di server."
+  },
+  "copyToServers": {
+    "copyToAServer": "Salin map {{map}} ke server",
+    "theMapGoesWithWhat": "Map dihantar bersama apa yang diperlukannya (texture, langit, model, bunyi, fail bot). Fail yang server sudah ada kekal seperti biasa.",
+    "lookingAtYourServers": "Melihat server anda…",
+    "youHaveNoServersThat": "Anda belum ada server yang sudah disediakan.",
+    "servers": "Server",
+    "hasIt": "Sudah ada",
+    "notInYourGame": "Tiada dalam game anda",
+    "conditionZero": "Condition Zero",
+    "cs16": "CS 1.6",
+    "isAConditionZeroMap": "Map {{map}} ialah map Condition Zero. Biasanya ia berfungsi di CS 1.6, tetapi semak ia boleh dimuatkan.",
+    "copy": "Salin",
+    "close": "Tutup",
+    "copyToServers_other": "Salin ke {{count}} server"
+  },
+  "copyFromGame": {
+    "copyingMapsTo": "Menyalin map ke {{name}}…",
+    "copyMapsFromYourGame": "Salin map dari game anda",
+    "mapsInYourGameThat": "Map dalam game anda yang {{name}} belum ada. Setiap satu dihantar bersama apa yang diperlukannya; fail yang server sudah ada kekal seperti biasa.",
+    "lookingAtYourMaps": "Melihat map anda…",
+    "hasEveryMapYourGame": "{{name}} sudah ada setiap map yang game anda ada.",
+    "searchYourMaps": "Cari map anda",
+    "searchMaps": "Cari map",
+    "mapType": "Jenis map",
+    "selectAll": "Pilih semua",
+    "clear": "Kosongkan",
+    "noMapsPickedYet": "Belum ada map dipilih",
+    "yourMaps": "Map anda",
+    "conditionZero": "Condition Zero · ",
+    "noMapsMatch": "Tiada map yang sepadan.",
+    "conditionZeroMapsUsuallyWork": "Map Condition Zero biasanya berfungsi di CS 1.6, tetapi semak ia boleh dimuatkan.",
+    "copy": "Salin",
+    "copying": "Menyalin…",
+    "close": "Tutup",
+    "pickedSize_other": "{{count}} map, {{size}}",
+    "copyMaps_other": "Salin {{count}} map"
+  },
+  "copyNote": {
+    "playersDownloadEachMapThe": "Pemain memuat turun setiap map kali pertama ia dimainkan. Koleksi besar dimuat turun perlahan kecuali server ada muat turun pantas (“Putaran & tambahan > Muat turun pantas”)."
+  },
+  "cats": {
+    "recentlyPlayed": "Baru dimainkan",
+    "bombDefusal": "Defuse bom",
+    "hostageRescue": "Selamatkan tebusan",
+    "jailbreak": "Jailbreak",
+    "zombie": "Zombie",
+    "racing": "Lumba",
+    "arenaFun": "Arena & suka-suka",
+    "all": "Semua",
+    "favorites": "Kegemaran",
+    "objectives": "Objektif",
+    "surf": "Surf",
+    "other": "Lain-lain"
+  },
+  "busy": {
+    "copyingMap": "Menyalin map {{map}}…"
+  }
+}

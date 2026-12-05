@@ -1,0 +1,76 @@
+{
+  "post": {
+    "couldntReachTheApp": "Δεν ήταν δυνατή η σύνδεση με την εφαρμογή."
+  },
+  "useCopy": {
+    "lostTrackOfTheCopy": "Χάθηκε η επαφή με την αντιγραφή. Δες στα maps του server τι έφτασε.",
+    "copied": "Αντιγράφηκε.",
+    "couldntCopyThoseMaps": "Δεν ήταν δυνατή η αντιγραφή αυτών των maps.",
+    "stopping": "Γίνεται διακοπή…"
+  },
+  "copyProgress": {
+    "copyingMaps": "Αντιγραφή maps…",
+    "stop": "Διακοπή",
+    "mapsAlreadyCopiedStayOn": "Τα maps που αντιγράφηκαν ήδη μένουν στον server."
+  },
+  "copyToServers": {
+    "copyToAServer": "Αντιγραφή του map {{map}} σε server",
+    "theMapGoesWithWhat": "Το map πηγαίνει μαζί με ό,τι χρειάζεται (υφές, ουρανό, μοντέλα, ήχους, το αρχείο των bots). Τα αρχεία που έχει ήδη ένας server μένουν ως έχουν.",
+    "lookingAtYourServers": "Έλεγχος των servers σου…",
+    "youHaveNoServersThat": "Δεν έχεις ακόμα servers που να είναι στημένοι.",
+    "servers": "Servers",
+    "hasIt": "Το έχει",
+    "notInYourGame": "Όχι στο παιχνίδι σου",
+    "conditionZero": "Condition Zero",
+    "cs16": "CS 1.6",
+    "isAConditionZeroMap": "Το {{map}} είναι map του Condition Zero. Συνήθως δουλεύει στο CS 1.6, αλλά έλεγξε ότι φορτώνει.",
+    "copy": "Αντιγραφή",
+    "close": "Κλείσιμο",
+    "copyToServers_one": "Αντιγραφή σε {{count}} server",
+    "copyToServers_other": "Αντιγραφή σε {{count}} servers"
+  },
+  "copyFromGame": {
+    "copyingMapsTo": "Αντιγραφή maps στον server {{name}}…",
+    "copyMapsFromYourGame": "Αντιγραφή maps από το παιχνίδι σου",
+    "mapsInYourGameThat": "Maps του παιχνιδιού σου που δεν έχει ακόμα ο server {{name}}. Το καθένα πηγαίνει μαζί με ό,τι χρειάζεται. Τα αρχεία που έχει ήδη ο server μένουν ως έχουν.",
+    "lookingAtYourMaps": "Έλεγχος των maps σου…",
+    "hasEveryMapYourGame": "Ο server {{name}} έχει όλα τα maps του παιχνιδιού σου.",
+    "searchYourMaps": "Αναζήτηση στα maps σου",
+    "searchMaps": "Αναζήτηση maps",
+    "mapType": "Τύπος map",
+    "selectAll": "Επιλογή όλων",
+    "clear": "Καθαρισμός",
+    "noMapsPickedYet": "Δεν επιλέχθηκαν maps ακόμα",
+    "yourMaps": "Τα maps σου",
+    "conditionZero": "Condition Zero · ",
+    "noMapsMatch": "Κανένα map δεν ταιριάζει.",
+    "conditionZeroMapsUsuallyWork": "Τα maps του Condition Zero συνήθως δουλεύουν στο CS 1.6, αλλά έλεγξε ότι φορτώνουν.",
+    "copy": "Αντιγραφή",
+    "copying": "Γίνεται αντιγραφή…",
+    "close": "Κλείσιμο",
+    "pickedSize_one": "{{count}} map, {{size}}",
+    "pickedSize_other": "{{count}} maps, {{size}}",
+    "copyMaps_one": "Αντιγραφή {{count}} map",
+    "copyMaps_other": "Αντιγραφή {{count}} maps"
+  },
+  "copyNote": {
+    "playersDownloadEachMapThe": "Οι παίκτες κατεβάζουν κάθε map την πρώτη φορά που παίζεται. Οι μεγάλες συλλογές κατεβαίνουν αργά, εκτός αν ο server έχει γρήγορες λήψεις («Εναλλαγή και extra», «Γρήγορες λήψεις»)."
+  },
+  "cats": {
+    "recentlyPlayed": "Παίχτηκαν πρόσφατα",
+    "bombDefusal": "Βόμβα",
+    "hostageRescue": "Διάσωση ομήρων",
+    "jailbreak": "Jailbreak",
+    "zombie": "Zombie",
+    "racing": "Αγώνες ταχύτητας",
+    "arenaFun": "Αρένα και διασκέδαση",
+    "all": "Όλα",
+    "favorites": "Αγαπημένα",
+    "objectives": "Στόχοι",
+    "surf": "Surf",
+    "other": "Άλλα"
+  },
+  "busy": {
+    "copyingMap": "Αντιγραφή του map {{map}}…"
+  }
+}

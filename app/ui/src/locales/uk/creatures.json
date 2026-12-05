@@ -1,5 +1,6 @@
 {
   "glowShellOverModel": "Світіння поверх моделі, як його малює гра",
+  "leadsWave_ordinal_few": "{{boss}} очолює кожну {{count}}-тю хвилю",
   "leadsWave_ordinal_other": "{{boss}} очолює кожну {{count}}-у хвилю",
   "leadsWaveUnset": "{{boss}} очолює хвилі з босом; нижче вкажи, як часто",
   "nameNewTypeSmall": "Назва нового типу: малі латинські літери, цифри й _ (спершу це копія {{from}}). Залиш порожнім — буде {{suggested}}.",

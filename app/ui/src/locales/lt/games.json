@@ -1,0 +1,39 @@
+{
+  "botNote": {
+    "great": "Botai šį režimą žaidžia gerai",
+    "ok": "Botai – vidutiniškai",
+    "weak": "Geriausia su draugu",
+    "none": "Solo, be botų"
+  },
+  "botRatingInfo": "Kaip gerai botai žaidžia kiekvieną režimą. Kai kurie režimai sukurti žmonėms, tad botai ten silpni arba jų nėra.",
+  "botStyle": {
+    "0": "Originalus",
+    "4": "Naujokų lobis",
+    "1": "Viešas serveris",
+    "8": "Mišrus lobis",
+    "9": "LAN vakarėlis",
+    "2": "Matchmakingas",
+    "10": "Senbuviai",
+    "3": "Veteranai",
+    "5": "Visiškai susikaupę",
+    "7": "Dievai",
+    "6": "Čiteriai"
+  },
+  "botStyleNote": {
+    "0": "Žaidimo standartiniai botai be pakeitimų: robotiški ir nuspėjami",
+    "4": "Nauji žaidėjai: lėtai reaguoja, spray'ina ir daug prašauna",
+    "1": "Tipiškas viešas serveris: keli stiprūs žaidėjai, dauguma vidutiniai, kai kurie prasti",
+    "8": "Visi skirtingi – nuo naujokų iki labai gerų. Nuolatinis išlaiko savo lygį",
+    "9": "Draugai LAN'e: visų lygių, daug juokų, ir jie žaidžia kartu",
+    "2": "Solidūs žaidėjai, žaidžiantys kaip komanda",
+    "3": "Patyrę: greiti, taiklūs, trumpos serijos",
+    "10": "Geras taiklumas, lėti ir metodiški. Daug kempina ir retai kalba",
+    "5": "Labai geri ir susikaupę. Tarp susišaudymų bunnyhopina",
+    "6": "Čiterių serveris: visi čitina (wallhack, aimbot, spinbot, triggerbot), kiekvienas savaip",
+    "7": "Viskas ant maksimumo. Beveik kiekviena kulka šalia tavęs – headshotas"
+  },
+  "botsNote": {
+    "waiting": "Botai prisijungia, kai kas nors prisijungia",
+    "playing": "Žaidžia {{bots}} iš {{target}}"
+  }
+}

@@ -1,0 +1,183 @@
+{
+  "sections": "Sektioner",
+  "section": {
+    "play": "Spela",
+    "bots": "Bottar",
+    "match": "Regler",
+    "fun": "Effekter",
+    "addons": "Tillägg",
+    "extras": "Rotation & extra",
+    "players": "Spelare",
+    "community": "Moderering",
+    "stats": "Statistik",
+    "admins": "Admins",
+    "welcome": "Välkomstsida",
+    "friends": "Spela med vänner",
+    "browser": "Hitta servrar",
+    "maps": "Banor",
+    "mods": "Moddar",
+    "skins": "Skins & modeller",
+    "sounds": "Ljud",
+    "more": "Skaffa mer",
+    "servers": "Servrar",
+    "tools": "Verktyg",
+    "settings": "Inställningar"
+  },
+  "group": {
+    "game": "Spel",
+    "people": "Folk",
+    "online": "Online",
+    "library": "Mitt bibliotek",
+    "hosting": "Hosting",
+    "tools": "Verktyg",
+    "app": "App"
+  },
+  "beta": "Beta",
+  "funTitle": "Kul & effekter",
+  "needsHostedGame": "Kräver ett spel som du hostar",
+  "needsGame": "Kräver ett spel",
+  "yourGame": "Ditt spel",
+  "gameSwitch": {
+    "back": "Tillbaka till ditt spel",
+    "backThenSwitch": "Tillbaka till ditt spel och byt sedan till {{game}}"
+  },
+  "mine": {
+    "head": "Mitt spel",
+    "title": "De här sidorna gäller ditt eget spel, inte {{server}}",
+    "titleGame": "De här sidorna gäller ditt eget spel ({{game}}), inte {{server}}",
+    "theServer": "servern"
+  },
+  "switchGame": {
+    "unsaved": "Byta spel utan att spara ändringarna?",
+    "ok": "Byt",
+    "whileOpen": "Byta till {{game}}? Spelet som är öppet fortsätter, men appen visar {{game}} tills du byter tillbaka.",
+    "busy": "Byter till {{game}}…"
+  },
+  "leave": {
+    "unsaved": "Lämna utan att spara ändringarna?",
+    "ok": "Lämna"
+  },
+  "update": {
+    "checkFailed": "Kunde inte söka efter uppdateringar.",
+    "outInstall": "Loner-Strike {{version}} är ute. Installera den under ”Inställningar”.",
+    "latest": "Du har den senaste versionen.",
+    "checking": "Söker efter uppdateringar…",
+    "didntInstall": "Uppdateringen installerades inte.",
+    "installedRestarting": "Installerad. Startar om…",
+    "installingVersion": "Installerar Loner-Strike {{version}}…",
+    "out": "Loner-Strike {{version}} är ute",
+    "details": "Detaljer",
+    "install": "Installera",
+    "restarting": "Startar om…",
+    "installing": "Installerar…",
+    "hide": "Dölj till nästa uppdatering"
+  },
+  "attention": {
+    "servers": "Att titta på: {{n}}. Servrar med väntande uppdateringar, som inte svarar, som stoppats av en krasch, som inte är färdiginstallerade eller som väntar på omstart",
+    "mods": "Att uppdatera: {{n}}. Delar av Loner-Strike med väntande uppdateringar",
+    "community": "Att läsa: {{n}}. Spelaranmälningar som ingen har tittat på än",
+    "settings": "Uppdateringar för Loner-Strike: {{n}}"
+  },
+  "splash": {
+    "signedOut": "Inte inloggad",
+    "notAnswering": "Loner-Strike svarar inte",
+    "serverDidntStart": "Appens egen server startade inte. Starta om Loner-Strike.",
+    "cantReachComputer": "Kan inte nå din dator. Kontrollera att den är på och på samma wifi som mobilen.",
+    "loading": "Laddar…",
+    "cantReach": "Kan inte nå Loner-Strike"
+  },
+  "phoneSetup": {
+    "title": "Slutför installationen på datorn",
+    "text": "Loner-Strike är inte installerat än. Öppna det på datorn där spelet finns och installera det där, så fylls den här sidan i.",
+    "checkAgain": "Kontrollera igen",
+    "useAnyway": "Använd ändå"
+  },
+  "foot": {
+    "website": "Webbplats",
+    "docs": "Dokumentation",
+    "madeBy": "Skapat av <link>nanoshrine</link>"
+  },
+  "more": {
+    "tab": "Mer",
+    "toLookAt": "Att titta på: {{n}}",
+    "sheet": "Fler sektioner",
+    "mine": "De här öppnar ditt eget spel, inte {{server}}."
+  },
+  "serverState": {
+    "unreachable": "går inte att nå",
+    "running": "körs",
+    "settingUp": "installeras",
+    "failed": "inte klar",
+    "crashed": "kraschade",
+    "stopped": "stoppad"
+  },
+  "servers": {
+    "all": "Alla servrar",
+    "allCount": "Alla servrar ({{n}})",
+    "shared": "Delade",
+    "sharedWithYou": "delad med dig",
+    "admin": "Admin",
+    "moderator": "Moderator",
+    "new": "Ny server"
+  },
+  "tools": {
+    "overview": "Översikt",
+    "updatesReady_one": "{{count}} uppdatering klar",
+    "updatesReady_other": "{{count}} uppdateringar klara",
+    "communityUpdatesReady_one": "{{count}} community-uppdatering klar",
+    "communityUpdatesReady_other": "{{count}} community-uppdateringar klara"
+  },
+  "working": {
+    "more": "(+{{n}} till)"
+  },
+  "strip": {
+    "cantReach": "Går inte att nå",
+    "notHosting": "Hostar inte",
+    "notRunning": "Körs inte",
+    "players_one": "{{n}}/{{max}} spelare",
+    "players_other": "{{n}}/{{max}} spelare",
+    "bots_one": "({{count}} bot)",
+    "bots_other": "({{count}} bottar)",
+    "left": "{{time}} kvar",
+    "next": "nästa: {{map}}",
+    "paused": "Pausad",
+    "recording": "Spelar in",
+    "scoreRounds": "Vunna ronder: T {{t}}, CT {{ct}}",
+    "scoreKills": "Kills: T {{t}}, CT {{ct}}",
+    "scoreKillsByTeam": "Kills per lag: T {{t}}, CT {{ct}}",
+    "rounds": "ronder",
+    "kills": "kills",
+    "updating": "Uppdaterar…",
+    "healthTab": "Fliken ”Hälsa”",
+    "updateWaiting": "Uppdatering väntar",
+    "reconnecting": "Återansluter…",
+    "live": "Live"
+  },
+  "uptime": {
+    "justStarted": "nyss startad",
+    "min": "uppe {{m}} min",
+    "hours": "uppe {{h}} h {{m}} min",
+    "days": "uppe {{d}} d {{h}} h"
+  },
+  "where": {
+    "server": "Server: <b>{{name}}</b>",
+    "sharedAdmin": "delad med dig som admin",
+    "sharedModerator": "delad med dig som moderator",
+    "back": "Tillbaka till mitt spel",
+    "yourGame": "Ditt spel"
+  },
+  "waiting": {
+    "gameOpenComputer": "Det här fungerar i ett spel som du hostar. {{game}} är öppet men hostar inget spel: starta ett från menyn ”New Game”, eller välj ett under ”Spela” så startar Loner-Strike om det.",
+    "gameOpenPhone": "Det här fungerar i ett spel som du hostar. {{game}} är öppet men hostar inget spel: starta ett från menyn ”New Game”, eller stäng det på datorn och starta ett från ”Spela”.",
+    "start": "Det här fungerar i ett spel som du hostar. Starta ett från ”Spela” så fylls den här sidan i.",
+    "goToPlay": "Gå till Spela",
+    "startGame": "Starta ett spel",
+    "notSetUp": "Loner-Strike är inte installerat i det här spelet än, så det finns inget att styra.",
+    "setUp": "Installera"
+  },
+  "homeHint": {
+    "ios": "Lägg Loner-Strike på hemskärmen: tryck på <b>Dela</b> och sedan <b>Lägg till på hemskärmen</b>. Det öppnas som en app.",
+    "android": "Lägg Loner-Strike på startskärmen: tryck på <b>⋮</b> och sedan <b>Lägg till på startskärmen</b>.",
+    "gotIt": "Uppfattat"
+  }
+}

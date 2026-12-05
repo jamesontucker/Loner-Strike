@@ -1,0 +1,20 @@
+{
+  "anglesWatched": "Hlídané úhly",
+  "sees": "Vidí",
+  "corners": "Rohy",
+  "areas_one": "{{count}} oblast",
+  "areas_few": "{{count}} oblasti",
+  "areas_other": "{{count}} oblastí",
+  "hp": "{{name}} · {{hp}} HP",
+  "likeGameLightColors": "Jako ve hře: světlo, barvy, obloha, voda a průhledné části tak, jak je kreslí Counter-Strike, s jasem a gamou podle nastavení tvé hry. Jasný: totéž, zesvětlené, pro pohled do tmavých koutů.",
+  "look": "Vzhled",
+  "openAround": "Otevřenost okolí",
+  "reading": "Čtení mapy {{map}}…",
+  "preparedNewerLonerStrike": "Tohle připravila novější verze Loner-Strike. Pro zobrazení aktualizuj aplikaci.",
+  "unitsAverage": "v průměru {{round}} j.",
+  "damagedMap": "3D data této mapy se nepodařilo přečíst. Soubor mapy může být poškozený.",
+  "navArea": "Oblast navu {{id}}",
+  "navAreaPlace": "Oblast navu {{id}} · {{place}}",
+  "lookGame": "Jako ve hře",
+  "lookBright": "Jasný"
+}

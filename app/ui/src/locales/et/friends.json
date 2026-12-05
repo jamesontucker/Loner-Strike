@@ -1,0 +1,196 @@
+{
+  "method": {
+    "lan": {
+      "name": "See võrk",
+      "blurb": "Sõbrad samas toas või samas WiFi-võrgus",
+      "tag": "LAN-pidu"
+    },
+    "direct": {
+      "name": "Otse",
+      "blurb": "Ruuter avab pordi ise. Parim ping, midagi pole vaja installida",
+      "tag": "UPnP"
+    },
+    "playit": {
+      "blurb": "Tasuta relee. Sõbrad ei pea midagi installima"
+    },
+    "tailscale": {
+      "blurb": "Privaatvõrk, millega kõik liituvad"
+    },
+    "zerotier": {
+      "blurb": "Virtuaalne LAN, millega kõik liituvad"
+    },
+    "radmin": {
+      "blurb": "Virtuaalne LAN mängijatele",
+      "tag": "Ainult Windows"
+    },
+    "hamachi": {
+      "blurb": "Vanem virtuaalne LAN. Kuni 5 inimest tasuta"
+    }
+  },
+  "busy": {
+    "connect": "playit.gg-ga ühendamine…",
+    "disconnect": "playit.gg-st lahtiühendamine…",
+    "cancel": "Tühistamine…",
+    "start": "Jagamise alustamine…",
+    "stop": "Jagamise peatamine…",
+    "server": "Serveri salvestamine…",
+    "method": "Ühendusviisi vahetamine…",
+    "other": "Töötlemine…"
+  },
+  "vlanInfo": {
+    "zerotier": "ZeroTier ühendab teie arvutid interneti kaudu üheks privaatvõrguks, nii et sinu mäng paistab sõprade LAN-vahekaardil, nagu oleksite samas toas. Kõik installivad selle ja liituvad sinu võrguga.",
+    "radmin": "Radmin VPN on tasuta virtuaalne LAN Windowsile, populaarne vanade mängude jaoks. Kõik installivad selle ja liituvad sinu võrguga, siis paistab sinu mäng nende LAN-vahekaardil.",
+    "hamachi": "Hamachi on vanem virtuaalne LAN, mida paljud ikka mängude jaoks kasutavad. Kõik liituvad sinu võrguga selle ID ja parooliga; tasuta võrku mahub 5 inimest."
+  },
+  "invite": {
+    "join": "Tule mu {{game}} mängu.",
+    "joinNamed": "Tule mu {{game}} mängu „{{name}}“.",
+    "lanTab": "Ava mängus „Find Servers“, siis „LAN“ ja liitu. Või ava konsool (~) ja kirjuta:",
+    "browser": "Kleebi see brauseri aadressiribale ja Steam avab mängu ning liitub:",
+    "console": "Või ava mängus konsool (~) ja kirjuta:",
+    "password": "Parool: {{pw}}",
+    "firstTime": "Esimesel liitumisel laaditakse alla minu kaardid, see võib võtta minuti."
+  },
+  "copied": "Kopeeritud",
+  "copyFailed": "Kopeerimine ebaõnnestus. Vali tekst ja kopeeri see ise.",
+  "noAddress": "Selle arvuti võrguaadressi ei õnnestunud leida.",
+  "which": {
+    "title": "Sinu mäng või dedikeeritud server",
+    "yours": "Sõbrad liituvad mänguga, mida sa mängid: sinu mäng on server. Kui väljud, vahetad mängu või sinu mäng krahhib, kukuvad kõik välja.",
+    "dedicated": "Suurema seltskonna või terve õhtu jaoks käivita dedikeeritud server: see töötab omaette, selles arvutis või renditud masinas, ja sina mängid nagu kõik teised.",
+    "make": "Tee dedikeeritud server",
+    "which": "Kumba kasutada?"
+  },
+  "changeFailed": "Jagamist ei õnnestunud muuta. Proovi uuesti.",
+  "unreachable": "Rakendusega ei saanud ühendust.",
+  "opening": "Pordi avamine ruuteris…",
+  "closing": "Ruuteris pordi sulgemine…",
+  "titleServer": "Kes saab liituda",
+  "title": "Mängi sõpradega",
+  "notInVersion": "Jagamist pole selles rakenduse versioonis veel.",
+  "loadFailed": "Sõprade ühendusviise ei õnnestunud laadida.",
+  "vlan": {
+    "intro": "Hoia {{app}} töös ja liitu esmalt minu võrguga ({{site}}).",
+    "install": "Installi {{app}}",
+    "running": "Töötab.",
+    "download": "<link>Laadi {{app}} alla</link> (tasuta) sellesse arvutisse ja iga sõbra omasse.",
+    "make": "Tee võrk ja jaga seda",
+    "start": "Käivita oma mäng",
+    "seeLan": "Samas {{app}} võrgus näevad sõbrad sinu serverit vahekaardil <b>LAN</b> aknas <b>Find Servers</b> või kasutavad allolevat aadressi.",
+    "zerotierHint": "Loo tasuta võrk aadressil my.zerotier.com, liitu sellega ZeroTieri rakendusest selle Network ID-ga ja saada ID sõpradele. Kui nad liituvad, kinnita nad võrgu liikmete loendis.",
+    "radminMac": "Radmin VPN töötab ainult Windowsis, seega Macis see ei toimi.",
+    "radminHint": "Vali Radmin VPN-is menüüst „Network“ „Create network“, anna sellele nimi ja parool ning saada mõlemad sõpradele, et nad saaksid liituda.",
+    "hamachiFree": "Tasuta pakett lubab võrgus 5 inimest.",
+    "hamachiHint": "Loo Hamachis uus võrk ID ja parooliga ning saada mõlemad sõpradele, et nad saaksid sellega liituda."
+  },
+  "lan": {
+    "same": "Pane kõik samasse võrku",
+    "sameNote": "Sama WiFi või ühendatud sama ruuteriga.",
+    "startServer": "Käivita server",
+    "startGame": "Käivita oma mäng",
+    "mac": "Kui sõber esimest korda liitub, võib Mac küsida, kas lubada mängule (CrossOver) sissetulevaid ühendusi: klõpsa „Allow“.",
+    "windows": "Esimesel korral võib Windows küsida, kas lasta mäng tulemüürist läbi: luba see privaatvõrkudes. Kui sõbrad ikka seda ei näe, võib Windows pidada seda WiFi-võrku avalikuks: ava „Sätted > Võrk ja Internet“, vali oma WiFi ja „Privaatvõrk“.",
+    "join": "Sõbrad liituvad LAN-vahekaardilt",
+    "joinNote": "Ava Counter-Strike'is <b>Find Servers</b> ja vahekaart <b>LAN</b> ning sinu server on seal.",
+    "joinNoteNamed": "Ava Counter-Strike'is <b>Find Servers</b> ja vahekaart <b>LAN</b> ning sinu server on seal nimega „{{name}}“."
+  },
+  "direct": {
+    "open": "Ava ruuteris port",
+    "openInfo": "Sõbrad ühenduvad otse sinu arvutiga, seega on ping nii madal kui võimalik. Vajab ruuteris sisselülitatud UPnP-d ega tööta, kui internetipakkuja jagab ühte aadressi mitme kliendi vahel.",
+    "note": "Loner-Strike palub ruuteril saata mänguliiklus sellesse arvutisse (UPnP) ja sulgeb selle uuesti, kui peatad või väljud.",
+    "elsewhereServer": "Otseühendus on praegu avatud pordile {{port}}. Siin käivitamine viib selle sellele serverile.",
+    "elsewhereGame": "Otseühendus on praegu avatud pordile {{port}}. Siin käivitamine viib selle sellele mängule.",
+    "stop": "Peata",
+    "stopping": "Peatamine…",
+    "start": "Käivita",
+    "asking": "Ruuterilt küsimine…",
+    "shared": "Sinu internetiühendus jagab aadressi teiste klientidega (tavaline mobiil- ja mõne valguskaabli pakkuja puhul), seega sõbrad ei saa sinuga otse ühendust. Kasuta hoopis playit.gg-d.",
+    "send": "Saada sõpradele oma aadress",
+    "sendNoteWho": "See on sinu kodu internetiaadress, seega jaga seda ainult sõpradega. Määra liitumisparool jaotises „Kes saab liituda“.",
+    "sendNoteServer": "See on sinu kodu internetiaadress, seega jaga seda ainult sõpradega. Määra liitumisparool jaotises „Sinu server“."
+  },
+  "playit": {
+    "account": "Tee tasuta playit.gg konto",
+    "accountInfo": "playit.gg suunab mänguliikluse läbi oma serverite, nii et ruuterit pole vaja puutuda ja sõbrad ei pea midagi installima. Ping on veidi kõrgem kui „Otse“ puhul, olenevalt sellest, kui kaugel relee on.",
+    "done": "Valmis.",
+    "signUp": "<link>Registreeru playit.gg-s</link> ja kinnita siis e-kiri, mille nad saadavad. Tasuta paketist piisab.",
+    "connect": "Ühenda see arvuti oma kontoga",
+    "disconnect": "Katkesta ühendus",
+    "disconnecting": "Lahtiühendamine…",
+    "disconnectAsk": "Katkestada ühendus playit.gg-ga? Pead selle uuesti kinnitama.",
+    "retry": "Proovi uuesti",
+    "connecting": "Ühendamine…",
+    "approve": "Ava playit.gg, et see arvuti kinnitada",
+    "comeBack": ", siis tule tagasi.",
+    "waitingApprove": "Sinu kinnituse ootamine…",
+    "waitingPage": "Lehe avanemise ootamine…",
+    "cancel": "Loobu",
+    "canceling": "Tühistamine…",
+    "connectBtn": "Ühenda playit.gg-ga",
+    "share": "Jaga mängu",
+    "onlyOpen": "Jagamine töötab ainult siis, kui Loner-Strike on avatud.",
+    "onceConnected": "Saadaval, kui see arvuti on ühendatud.",
+    "elsewhereServer": "playit.gg jagab praegu sinu mängu või teist serverit. Siin käivitamine viib selle siia.",
+    "elsewhereGame": "playit.gg jagab praegu serverit. Siin käivitamine viib selle siia.",
+    "stopSharing": "Lõpeta jagamine",
+    "stopping": "Peatamine…",
+    "startSharing": "Alusta jagamist",
+    "starting": "Käivitamine…"
+  },
+  "tailscale": {
+    "intro": "Hoia Tailscale töös ja logi esmalt sisse võrku, mida sinuga jagasin (tailscale.com/download).",
+    "install": "Installi sellesse arvutisse Tailscale",
+    "installInfo": "Tailscale on privaatvõrk sinu seadmetele ja kutsutud sõpradele. Sinu mänguni jõuavad ainult selle võrgu inimesed; iga sõber installib ka Tailscale'i.",
+    "installed": "Installitud.",
+    "download": "Laadi Tailscale alla (tasuta) ja logi sisse.",
+    "turnOn": "Lülita sisse",
+    "connectedAs": "Ühendatud kasutajana {{name}}.",
+    "openApp": "Ava Tailscale'i rakendus ja ühendu.",
+    "openAppMac": "Ava Tailscale'i rakendus menüüribalt ja ühendu.",
+    "openAppWindows": "Ava Tailscale'i rakendus süsteemisalvest ja ühendu.",
+    "after": "Pärast installimist.",
+    "letIn": "Lase sõber sisse",
+    "letInNote": "Sõber installib ka Tailscale'i. Siis jaga temaga seda arvutit või kutsu ta oma võrku <link>Tailscale'i halduskonsoolist</link>."
+  },
+  "server": {
+    "pwRule": "Paroolis võivad olla tähed, numbrid, - ja _.",
+    "savedFor": "Salvestatud: {{name}}",
+    "savedServer": "Salvestatud. Rakendub serveri käivitumisel.",
+    "savedApplied": "Salvestatud ja mängus rakendatud",
+    "savedGame": "Salvestatud. Rakendub, kui mängu alustad.",
+    "title": "Sinu server",
+    "name": "Serveri nimi",
+    "nameInfo": "Näidatakse serveribrauseris ja tulemustabelil.",
+    "namePlaceholder": "Näiteks Reede õhtu frägid",
+    "pw": "Liitumisparool",
+    "pwInfo": "Seda on vaja kõigil, kes liituvad, ükskõik kuidas nad ühenduvad. Kutsesõnumis on see olemas.",
+    "pwPlaceholder": "Parool puudub",
+    "makeOne": "Loo parool",
+    "pwNote": "Tähed, numbrid, - ja _. Jäta tühjaks, et lasta sisse igaüks, kellel on aadress.",
+    "save": "Salvesta",
+    "saving": "Salvestamine…"
+  },
+  "vps": {
+    "note": "{{name}} töötab masinas {{host}}, seega sõbrad ühenduvad otse sellega. Neil on vaja Steamis Counter-Strike'i.",
+    "canJoin": "Sõbrad saavad nüüd liituda",
+    "startServer": "Käivita server ja sõbrad saavad liituda",
+    "copyAddress": "Kopeeri aadress",
+    "firewall": "Kui sõbrad ei saa ühendust, kontrolli, et UDP-port {{port}} oleks teenusepakkuja tulemüüris avatud (security list, security group või firewall group). Seadistus avas selle masinas endas, aga mitte teenusepakkuja juures."
+  },
+  "sendThis": "Saada see sõpradele",
+  "copyMessage": "Kopeeri sõnum",
+  "note": "Neil on vaja Steamis Counter-Strike'i. Vali, kuidas nad ühenduvad.",
+  "noteServer": "Sõbrad liituvad serveriga {{name}}. Neil on vaja Steamis Counter-Strike'i. Vali, kuidas nad ühenduvad.",
+  "lanOnly": "See server laseb sisse ainult sinu võrgu inimesi. Selle kasutamiseks vali jaotises „Kes saab liituda“ „Igaüks, kellel on aadress“ või „Steamis nähtav“ ja salvesta.",
+  "how": "Kuidas sõbrad ühenduvad",
+  "cantGetIn": "Sõbrad ei saa sisse? <link>Mida kontrollida</link>.",
+  "startGame": "Käivita mäng ja sõbrad saavad liituda",
+  "fullServer": "Server on täis, seega sõpradele pole ruumi. Lisa vahekaardil „<tab>Ülevaade</tab>“ rohkem mängijakohti.",
+  "fullGame": "Sinu mäng on täis, seega sõpradele pole ruumi.",
+  "fullBots": "Server on botte täis, seega sõpradele pole ruumi.",
+  "makeRoom": "Tee ruumi",
+  "makingRoom": "Ruumi tegemine…",
+  "kicking": "Bottide kickimine, et ruumi teha…",
+  "inGame": "Sinu mängus: {{names}}",
+  "inviteHere": "Sinu kutse ilmub siia, kui sõbrad saavad ühenduda."
+}

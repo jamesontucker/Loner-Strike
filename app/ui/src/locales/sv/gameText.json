@@ -1,0 +1,126 @@
+{
+  "modes": {
+    "classic": "Bombdesarmering & gisslanräddning",
+    "csdm": "Lag, direkt respawn, välj dina vapen",
+    "csdm_ffa": "Alla mot alla, direkt respawn",
+    "gungame": "Döda för att levla genom vapnen",
+    "gungame_team": "Lagen delar nivå",
+    "gungame_solo": "Två lag, alla levlar själva",
+    "zombie": "Överlev smittan",
+    "match": "Scrims: /ready, knivrond, MR15, sidbyte vid halvtid",
+    "knife": "Bara knivar",
+    "pistols": "Inga primärvapen",
+    "deagle": "Gratis deagle vid varje spawn",
+    "awp": "Gratis AWP vid varje spawn",
+    "scoutz": "Scouts, låg gravitation, luftkontroll",
+    "grenadewar": "Bara HE-granater: en ny efter varje kast",
+    "surf": "Luftkontroll, gratis vapen, långa ronder",
+    "war3": "Raser, färdigheter, föremål & ultimates; XP sparas",
+    "hns": "T gömmer sig, CT söker med knivar",
+    "paintball": "En träff och du är ute, tillbaka när den som träffade dig åker ut",
+    "kreedz": "Klättring solo: timer, checkpoints, topp 15",
+    "deathrun": "En utlöser fällorna, alla andra springer banan",
+    "jailbreak": "Fångar och vakter: wardens order, rebeller, last requests",
+    "fun": "Fun-banor: banans egna knappar, teleporter, arenor och vapen",
+    "basebuilder": "Bygg en bas, överlev zombierna",
+    "soccerjam": "Knivfotboll: sparka bollen i motståndarnas mål",
+    "zp5": "Sniper, Assassin, Nemesis, Survivor & mer",
+    "ze": "Människorna springer mot flyktvägen, zombierna jagar dem",
+    "race": "Kart- och racebanor: till mål eller varv, målordningen på HUD:en",
+    "shero": "Levla upp och välj superhjältar; XP sparas",
+    "laststand": "Försvara basen mot vågor av varelser",
+    "br": "Loota, överlev den krympande zonen, var den sista som står kvar",
+    "br_duo": "Battle Royale i par: nedslagen? En partner hjälper dig upp",
+    "br_squads": "Battle Royale i squads om fyra: bilda lag i lobbyn"
+  },
+  "modeNames": {
+    "classic": "Klassiskt",
+    "csdm": "Deathmatch",
+    "csdm_ffa": "Alla mot alla",
+    "gungame": "Gun Game",
+    "gungame_team": "Gun Game (lag)",
+    "gungame_solo": "Gun Game (solo)",
+    "zombie": "Zombie Plague",
+    "match": "Match (5v5)",
+    "knife": "Knivarena",
+    "pistols": "Bara pistoler",
+    "deagle": "Bara Deagle",
+    "awp": "Bara AWP",
+    "scoutz": "Scoutz & Knivez",
+    "grenadewar": "Granatkrig",
+    "surf": "Surf",
+    "war3": "Warcraft 3",
+    "hns": "Kurragömma",
+    "paintball": "Paintball",
+    "kreedz": "Kreedz (klättring)",
+    "deathrun": "Deathrun",
+    "jailbreak": "Jailbreak",
+    "fun": "Kul",
+    "basebuilder": "Base Builder",
+    "soccerjam": "SoccerJam",
+    "zp5": "Zombie Plague Advanced",
+    "ze": "Zombie Escape",
+    "race": "Racing",
+    "shero": "SuperHero",
+    "laststand": "Sista striden",
+    "br": "Battle Royale",
+    "br_duo": "Battle Royale: Duos",
+    "br_squads": "Battle Royale: Squads"
+  },
+  "addons": {
+    "hook": {
+      "name": "Änterhake",
+      "desc": "Bind en tangent till +hook"
+    },
+    "quakesounds": {
+      "name": "Quake-ljud",
+      "desc": "First blood, multi kill..."
+    },
+    "gore": {
+      "name": "Ultimate gore",
+      "desc": "Blod, kroppsdelar och stänk"
+    },
+    "dice": {
+      "name": "Roll the Dice",
+      "desc": "Skriv /rtd för en slumpad buff eller förbannelse"
+    },
+    "parachute": {
+      "name": "Fallskärm",
+      "desc": "Håll inne hopp medan du faller"
+    },
+    "roundmusic": {
+      "name": "Musik vid rondslut",
+      "desc": "Vinstmusik, lägg mp3-filer i sound/roundsound"
+    }
+  },
+  "presets": {
+    "competitive": {
+      "name": "Kompetitiv 5v5",
+      "desc": "Expertbottar, $800 i start, korta ronder"
+    },
+    "arcade": {
+      "name": "Arkadkaos",
+      "desc": "Deathmatch, lasrar, skadesiffror, bunnyhop"
+    },
+    "sniperduel": {
+      "name": "Sniperduell",
+      "desc": "AWP, bara headshots, tre expertbottar"
+    },
+    "moonknife": {
+      "name": "Knivfight på månen",
+      "desc": "Knivar, scoutzknivez-gravitation, bunnyhop"
+    },
+    "zombienight": {
+      "name": "Zombienatt",
+      "desc": "Zombie Plague i mörkret, full server"
+    },
+    "surf": {
+      "name": "Surfsession",
+      "desc": "surf_ski_2 med luftkontroll och gratis vapen"
+    },
+    "practice": {
+      "name": "Lugn träning",
+      "desc": "Lätta bottar, $16000, obegränsad ammo"
+    }
+  }
+}

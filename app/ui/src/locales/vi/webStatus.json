@@ -1,0 +1,139 @@
+{
+  "post": {
+    "couldntReachTheApp": "Không kết nối được với app."
+  },
+  "webStatus": {
+    "theServiceMovedToPort": "Service đã chuyển sang cổng {{port}}. Trong Cloudflare, trỏ hostname tới http://localhost:{{port}}.",
+    "theServiceIsUpdated": "Đã cập nhật service",
+    "theServiceIsSetUp": "Đã thiết lập service. Chứng chỉ HTTPS có thể mất một phút.",
+    "theServiceIsSetUp2": "Đã thiết lập service",
+    "updatingTheServiceOn": "Đang cập nhật service trên {{name}}…",
+    "settingUpTheServiceOn": "Đang thiết lập service trên {{name}}…",
+    "turnOffTheServiceFast": "Tắt service? Tải nhanh, tin nhắn Discord và “Cùng quản lý” cho người cùng quản lý cũng ngừng hoạt động.",
+    "turnItOff": "Tắt",
+    "theServiceIsOffYour": "Service đã tắt. Các thay đổi khác của bạn chưa được lưu.",
+    "theServiceIsOff": "Service đã tắt",
+    "turningOffTheServiceOn": "Đang tắt service trên {{name}}…",
+    "settingUp": "Đang thiết lập",
+    "turningOff": "Đang tắt",
+    "notAnswering": "Không phản hồi",
+    "aSmallServiceOnThe": "Một service nhỏ trên server. Tự nó đăng lên Discord ai đang chơi. Khi có địa chỉ trên tên miền bạn sở hữu, nó còn cho người chơi tải nhanh, cho người cùng quản lý dùng “Cùng quản lý” khi máy tính của bạn tắt, và báo cho website của bạn tên, map và người chơi của server.",
+    "cantReachTheAppShowing": "Không kết nối được với app. Đang hiện thông tin báo cáo lần cuối.",
+    "service": "Service",
+    "itsOffFillInThe": "Đang tắt. Điền cài đặt và nhấn “Cài”.",
+    "runningOnTheServerIt": "Đang chạy trên server. Nó gửi tin nhắn Discord. Thêm địa chỉ để có tải nhanh, “Cùng quản lý” cho người cùng quản lý và website của bạn.",
+    "game": "Game",
+    "thePageWorksTheGame": "Trang hoạt động. Game server hiện không phản hồi nó, nên website của bạn hiện server là offline.",
+    "statusPageAddress": "Địa chỉ trang trạng thái",
+    "visitCounterAddress": "Địa chỉ bộ đếm lượt truy cập",
+    "fastDownloads": "Tải nhanh",
+    "pasteTheStatusPageAddress": "Dán địa chỉ trang trạng thái vào chỗ website của bạn yêu cầu.",
+    "checkedFromThisComputerEvery": "Kiểm tra từ máy tính này mỗi 15 giây.",
+    "turnOff": "Tắt",
+    "settings": "Cài đặt",
+    "discord": "Discord",
+    "keepsAMessageInA": "Giữ một tin nhắn trong kênh luôn cập nhật ai đang chơi, và đăng bài khi có người vào chơi, tối đa một lần mỗi giờ. Hoạt động không cần địa chỉ. {{hookHowto}}",
+    "setAPublicAddressFor": "Đặt địa chỉ công khai cho server trước, trong <TabLink>Ai được vào</TabLink>, để tin nhắn ghi được cách vào server.",
+    "liveStatusMessage": "Tin nhắn trạng thái trực tiếp",
+    "theChannelForTheLive": "kênh cho tin nhắn trực tiếp",
+    "whenPeopleComeOn": "Khi có người vào chơi",
+    "theChannelPeopleChatIn": "kênh mọi người trò chuyện",
+    "address": "Địa chỉ",
+    "aNameOnADomain": "Một tên trên tên miền bạn sở hữu, khác với địa chỉ người chơi kết nối. Để trống nếu bạn chỉ muốn tin nhắn Discord.",
+    "neededForFastDownloadsShared": "Cần cho tải nhanh, “Cùng quản lý” cho người cùng quản lý và website của bạn. Không cần cho Discord.",
+    "howItsReached": "Cách truy cập",
+    "itsOwnHttpsCaddy": "HTTPS riêng (Caddy)",
+    "cloudflareTunnel": "Cloudflare Tunnel",
+    "cloudflareCarriesTheAddressTo": "Cloudflare đưa địa chỉ tới server qua một tunnel, nên không cần mở cổng nào.",
+    "theServerAnswersOnIts": "Server tự phản hồi, với chứng chỉ HTTPS miễn phí. Mở cổng TCP 80 và 443.",
+    "theAppOpensTcp80": "App mở TCP 80 và 443 trên máy. Nếu nhà cung cấp có tường lửa riêng (như Cloud Firewall của Hetzner), hãy cho phép TCP 80 và 443 ở đó nữa. Caddy tự lấy chứng chỉ khi tên miền đã trỏ tới server.",
+    "usingTheCloudflareTunnelAlready": "Đang dùng Cloudflare Tunnel đã có sẵn trên máy này.",
+    "inCloudflareTheTunnelsPublic": "Trong Cloudflare, public hostname {{domain}} của tunnel phải trỏ tới <code>{{service}}</code>.",
+    "theresACloudflareTunnelOn": "Máy này có Cloudflare Tunnel, nhưng nó không chạy. Bật lại qua SSH bằng sudo systemctl start cloudflared, hoặc dán token bên dưới để tạo tunnel mới.",
+    "inCloudflareOpenZeroTrust": "Trong Cloudflare, mở Zero Trust, rồi Networks, rồi Tunnels, và tạo tunnel loại Cloudflared.",
+    "addAPublicHostnameWith": "Thêm một public hostname: {{domain}}, với service <code>{{service}}</code>.",
+    "onTheInstallConnectorPage": "Ở trang Install connector, sao chép token (đoạn chữ dài sau cloudflared service install) và dán vào đây.",
+    "tunnelToken": "Token của tunnel",
+    "keptOnThisComputerAnd": "Lưu trên máy tính này và trên server, chỉ quản trị viên của chúng đọc được. Không hiện lại sau khi lưu.",
+    "saved": "Đã lưu",
+    "pasteTheToken": "Dán token",
+    "playersGetMissingMapsSounds": "Người chơi lấy map, âm thanh và model còn thiếu từ đây trong vài giây, thay vì tải chậm từ game server. Tự đặt địa chỉ tải về của server cho bạn",
+    "playersGetMissingMapsSounds2": "Người chơi lấy map, âm thanh và model còn thiếu trong vài giây, thay vì tải chậm từ game server. Hãy nhập địa chỉ ở trên trước",
+    "sitesThatMayShowIt": "Trang được phép hiện nó (tùy chọn)",
+    "yourSitesAddressBrowsersOnly": "Địa chỉ website của bạn. Trình duyệt chỉ cho các trang này đọc trạng thái trực tiếp của server. Mỗi dòng một địa chỉ.",
+    "enterAnAddressAboveFirst": "Nhập địa chỉ ở trên trước",
+    "sitesThatMayShowIt2": "Trang được phép hiện nó",
+    "onlyForShowingTheServers": "Chỉ để hiện tên, map và người chơi của server trên website của bạn. Để trống nếu bạn không có website.",
+    "visitCounterCountsEachVisit": "Bộ đếm lượt truy cập<span>Đếm từng lượt vào website của bạn. Không lưu địa chỉ và không đặt cookie. Cần một trang ở trên</span>",
+    "visitCounter": "Bộ đếm lượt truy cập",
+    "savedTokensAndLinksShow": "Token và link đã lưu hiện trên máy tính chạy Loner-Strike. Ở đây bạn chỉ thay thế được.",
+    "saveAndUpdate": "Lưu và cập nhật",
+    "install": "Cài",
+    "updatingTheService": "Đang cập nhật service…",
+    "settingUpTheService": "Đang thiết lập service…",
+    "unsavedChanges": "Có thay đổi chưa lưu",
+    "settingUpInstalls": "Lần đầu thiết lập có thể mất một hai phút, trong lúc cài {{name}}.",
+    "playingOn": "{{name}}, {{players}}/{{max_players}} người đang chơi trên {{map}}",
+    "playingOnBots_other": "{{name}}, {{players}}/{{max_players}} người đang chơi trên {{map}} ({{count}} bot)",
+    "yourAddress": "địa chỉ của bạn",
+    "running": "Đang chạy",
+    "off": "Tắt",
+    "turningOffBusy": "Đang tắt…",
+    "settingUpInstallsService": "Lần đầu thiết lập có thể mất một hai phút, trong lúc cài service.",
+    "dnsRecordAt": "Thêm bản ghi DNS cho {{domain}}: loại A, trỏ tới {{ip}}. Với Cloudflare, dùng đám mây xám (DNS only), hoặc đám mây cam với chế độ SSL/TLS đặt là Full.",
+    "dnsRecordAtServer": "Thêm bản ghi DNS cho {{domain}}: loại A, trỏ tới địa chỉ IP của server. Với Cloudflare, dùng đám mây xám (DNS only), hoặc đám mây cam với chế độ SSL/TLS đặt là Full.",
+    "pasteStatusAndCounter": "Dán địa chỉ trang trạng thái vào chỗ website của bạn yêu cầu. Địa chỉ bộ đếm dán vào chỗ yêu cầu bộ đếm lượt truy cập."
+  },
+  "hookField": {
+    "removedWhenYouSave": "Sẽ gỡ khi bạn lưu",
+    "saved": "Đã lưu",
+    "webhookUrlFor": "URL webhook cho {{what}}",
+    "keep": "Giữ",
+    "remove": "Gỡ"
+  },
+  "secretInput": {
+    "hide": "Ẩn",
+    "show": "Hiện"
+  },
+  "portNote": {
+    "portInUse": "Cổng {{usualPort}} đã được dùng trên máy này, nên server này dùng cổng {{port}}. Dùng <code>http://localhost:{{port}}</code> trong Cloudflare."
+  },
+  "pagesPreviews": {
+    "addCloudflarePagesPreviews": "Thêm bản xem trước Cloudflare Pages",
+    "pagesProjectName": "Tên dự án Pages",
+    "add": "Thêm",
+    "cancel": "Hủy"
+  },
+  "health": {
+    "sharedControl": "Cùng quản lý",
+    "fastDownloads": "Tải nhanh",
+    "discordLiveMessage": "Tin nhắn trực tiếp trên Discord",
+    "discordPosts": "Bài đăng Discord",
+    "checkingTheRestFromOutside": "Đang kiểm tra phần còn lại từ bên ngoài…",
+    "working": "Hoạt động",
+    "notWorking": "Không hoạt động: {{why}}",
+    "checkAgain": "Kiểm tra lại",
+    "checking": "Đang kiểm tra…"
+  },
+  "copyRow": {
+    "copied": "Đã sao chép",
+    "couldntCopySelectTheText": "Không sao chép được. Hãy bôi đen đoạn chữ.",
+    "copy": "Sao chép"
+  },
+  "hookHelp": {
+    "keptOnThisComputerAnd": "Lưu trên máy tính này và trên server, chỉ quản trị viên của chúng đọc được. Không hiện lại sau khi lưu."
+  },
+  "title": {
+    "websiteDownloadsDiscord": "Website, tải về & Discord"
+  },
+  "secretShow": {
+    "token": "Hiện token của tunnel",
+    "live": "Hiện tin nhắn trạng thái trực tiếp",
+    "busy": "Hiện “Khi có người vào chơi”"
+  },
+  "secretHide": {
+    "token": "Ẩn token của tunnel",
+    "live": "Ẩn tin nhắn trạng thái trực tiếp",
+    "busy": "Ẩn “Khi có người vào chơi”"
+  }
+}

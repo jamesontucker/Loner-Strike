@@ -1,0 +1,62 @@
+{
+  "aiAgents": "AI-agents",
+  "changeFailed": "Kon die instelling niet wijzigen.",
+  "changes": {
+    "ask": "AI-agents dingen laten wijzigen? Ze kunnen dan maps en navs bewerken in de tools en je servers starten, stoppen en wijzigen. Hier word je eerst gevraagd voor alles wat een bestand overschrijft of mensen laat stoppen met spelen.",
+    "label": "AI-agents toestaan dingen te wijzigen",
+    "note": "Maps en navs bewerken, servers starten en stoppen. Je wordt gevraagd voor alles wat een bestand overschrijft of mensen laat stoppen met spelen.",
+    "title": "Wijzigingen toestaan"
+  },
+  "clear": "Wissen",
+  "clearing": "Bezig met wissen…",
+  "connect": {
+    "note": "Uit tenzij je het aanzet. Agents kunnen alleen kijken tot je ook wijzigingen toestaat.",
+    "title": "AI-agents laten verbinden"
+  },
+  "copiedInto": "Gekopieerd. Plak het in {{where}}.",
+  "copiedTerminal": "Gekopieerd. Plak het in een terminal.",
+  "copy": "Kopiëren",
+  "copyFailed": "Kopiëren lukte niet. Selecteer de tekst en kopieer hem zelf.",
+  "didnTWork": "Werkte niet",
+  "done": "Klaar",
+  "intro": "Laat coding agents zoals Claude Code de Tools (bèta) van Loner-Strike gebruiken: maps lezen, ze controleren op bots, bouwen in de mapeditor, navs repareren, je servers draaien. Alleen programma's op deze computer met de token kunnen verbinden.",
+  "limits": {
+    "secrets": "Wachtwoorden, tokens en sleutels worden nooit aan agents getoond.",
+    "text": "Agents kunnen wat jij in de app kunt, via de regels van dezelfde pagina's. Hier word je eerst gevraagd voor alles wat iets wist, verwijdert, kickt of bant, een server stopt waar mensen op zitten, je spel sluit, of openbaar of online gaat. Deze blijven alleen van jou:",
+    "title": "Wat agents niet kunnen"
+  },
+  "loadFailed": "Kon deze instelling niet laden.",
+  "log": {
+    "note": "Sinds Loner-Strike is gestart, nieuwste eerst.",
+    "title": "Wat agents hebben gedaan"
+  },
+  "making": "Bezig met maken…",
+  "notAllowed": "Niet toegestaan",
+  "nothingYet": "Nog niets.",
+  "saving": "Instelling wordt opgeslagen…",
+  "setup": {
+    "agent": "Je agent",
+    "http": "Voor agents die geen programma's kunnen starten, of als je liever HTTP gebruikt. Het adres en de token staan in de setup: houd hieronder dezelfde token over herstarts heen, of kopieer de setup na elke herstart opnieuw.",
+    "movingPort": "Bezig met verhuizen naar de nieuwe poort…",
+    "note": "Stel het één keer in. De gewone setup start de bridge van Loner-Strike, die de app zelf vindt, dus het blijft werken na herstarts.",
+    "port": "Poort voor AI-agents",
+    "portRange": "Kies een poort van 1024 tot 65535.",
+    "title": "Een agent verbinden",
+    "httpInstead": "In plaats daarvan via HTTP met de token verbinden"
+  },
+  "token": {
+    "keep": "Dezelfde token houden over herstarts heen",
+    "keepNote": "Voor HTTP-setups. Uit: een nieuwe token bij elke start van Loner-Strike, zodat een oude vanzelf ophoudt te werken.",
+    "made": "Nieuwe token gemaakt.",
+    "makingLong": "Nieuwe token wordt gemaakt…",
+    "new": "Nieuwe token",
+    "newAsk": "Een nieuwe token maken? HTTP-setups met de oude werken niet meer tot je de setup opnieuw kopieert. De stdio-bridge neemt de nieuwe vanzelf over.",
+    "portLabel": "Poort",
+    "tokenLabel": "Token:",
+    "hide": "Verbergen",
+    "show": "Tonen"
+  },
+  "turningOff": "AI-agents worden uitgezet…",
+  "turningOn": "AI-agents worden aangezet…",
+  "unreachable": "Kan de app niet bereiken."
+}

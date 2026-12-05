@@ -142,6 +142,20 @@ match it.
   may show boxes. See the client checklist above.
 - Long chat lines are split (ls_chat_split); menus are capped at 512 bytes per page by the client.
 
+Batch 1 font check (2026-12-05, glyph coverage of the fonts the client's schemes name; not yet seen
+on a real client): the engine text (chat, console) uses "EngineFont" = Verdana, the HUD messages
+and menus "CreditsFont" = Trebuchet MS (valve/resource/TrackerScheme.res).
+- Windows 10/11 Verdana 5.x (also macOS's): every batch-1 letter (Romanian ș ț, Vietnamese stacked
+  marks, Kazakh ә ғ қ ң ө ұ ү һ і, Mongolian ө ү, Belarusian ў, Greek, Estonian õ, Azerbaijani ə).
+- Trebuchet MS 5.x: no Vietnamese stacked marks (ạ ấ ầ ơ ư...), no Kazakh/Mongolian ә ғ қ ң ө ұ ү һ,
+  no Azerbaijani ə. HUD messages and menus in vi, kk, mn, az may show boxes for those letters
+  unless the client falls back to another font. Romanian, Greek, Belarusian, Estonian are fine.
+- Old core fonts (Verdana 2.35 / Trebuchet 1.22, as in CrossOver bottles and Linux msttcorefonts)
+  lack ș ț (comma below), ə and the Kazakh letters even in chat.
+- Uzbek uses ‘ (U+2018) for o‘ g‘, which every font has (not ʻ U+02BB, missing in Verdana).
+On the server side every batch-1 dictionary loads (lang_exists, no invalid lines) and the plural
+rules give the right form for 0, 1, 2, 5, 11, 21, 22, 104 (checked on the bench).
+
 ## Converted / left
 
 Helpers (ls_lang.inc):
@@ -304,3 +318,8 @@ Plan:
 - ru GM_MENU_PREV/NEXT are Предыдущая/Следующая (Back stays Назад); uk Попередня/Наступна;
   uk and tr now translate the Game Mode Menu (Меню режимів, Mod Menüsü), in the app too.
 - Not done: adverts.ini (host text); in game, mode and preset names still show as modes.ini / presets.ini write them.
+
+Server language (amx_language, the Game Mode Menu's match settings): its 35 choices are too long for
+the SETTINGS table's fields, so the row says "@lang" and setting_choices() fills in LANG_VALUES /
+LANG_LABELS (gamemodes.sma). Adding a language the game can draw: add its code and native name
+there and to GMS_AMX_LANGUAGE_V in every loner_*.txt (same order), then run i18n-game-to-app.py.

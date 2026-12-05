@@ -1,0 +1,62 @@
+{
+  "aiAgents": "MI-ügynökök",
+  "changeFailed": "Nem sikerült módosítani a beállítást.",
+  "changes": {
+    "ask": "Engeded, hogy az MI-ügynökök módosítsanak dolgokat? Ekkor szerkeszthetik a pályákat és a navokat az eszközökben, és elindíthatják, leállíthatják és módosíthatják a szervereidet. Itt rákérdezünk minden előtt, ami felülír egy fájlt, vagy megszakítja a játékosok játékát.",
+    "label": "Az MI-ügynökök módosíthatnak",
+    "note": "Pályák és navok szerkesztése, szerverek indítása és leállítása. Rákérdezünk minden előtt, ami felülír egy fájlt, vagy megszakítja a játékosok játékát.",
+    "title": "Módosítások engedélyezése"
+  },
+  "clear": "Törlés",
+  "clearing": "Törlés…",
+  "connect": {
+    "note": "Ki van kapcsolva, amíg be nem kapcsolod. Az ügynökök csak nézelődhetnek, amíg a módosításokat is nem engedélyezed.",
+    "title": "Az MI-ügynökök csatlakozhatnak"
+  },
+  "copiedInto": "Kimásolva. Illeszd be ide: {{where}}.",
+  "copiedTerminal": "Kimásolva. Illeszd be egy terminálba.",
+  "copy": "Másolás",
+  "copyFailed": "Nem sikerült kimásolni. Jelöld ki a szöveget, és másold ki kézzel.",
+  "didnTWork": "Nem sikerült",
+  "done": "Kész",
+  "intro": "Engedd, hogy az olyan kódolóügynökök, mint a Claude Code, használják a Loner-Strike eszközeit (béta): pályák olvasása, ellenőrzése botokhoz, építés a pályaszerkesztőben, navok javítása, a szervereid futtatása. Csak a tokennel rendelkező, ezen a gépen futó programok csatlakozhatnak.",
+  "limits": {
+    "secrets": "Jelszavakat, tokeneket és kulcsokat soha nem mutatunk az ügynököknek.",
+    "text": "Az ügynökök azt csinálhatják, amit te az appban, ugyanazon oldalak szabályai szerint. Itt előbb rákérdezünk mindenre, ami töröl, eltávolít, kirúg vagy bannol, leállít egy szervert, amin játszanak, bezárja a játékodat, vagy nyilvánossá tesz, illetve netre visz valamit. Ezek csak a tieid maradnak:",
+    "title": "Mit nem csinálhatnak az ügynökök"
+  },
+  "loadFailed": "Nem sikerült betölteni ezt a beállítást.",
+  "log": {
+    "note": "A Loner-Strike indulása óta, a legújabb elöl.",
+    "title": "Mit csináltak az ügynökök"
+  },
+  "making": "Készítés…",
+  "notAllowed": "Nem engedélyezett",
+  "nothingYet": "Még semmi.",
+  "saving": "A beállítás mentése…",
+  "setup": {
+    "agent": "Az ügynököd",
+    "http": "Olyan ügynökökhöz, amik nem tudnak programokat indítani, vagy ha inkább HTTP-t használnál. A cím és a token a beállításban van: lent tartsd meg ugyanazt a tokent újraindításokon át, vagy minden újraindítás után másold ki újra.",
+    "movingPort": "Áthelyezés az új portra…",
+    "note": "Egyszer kell beállítani. A szokásos beállítás a Loner-Strike hídját indítja, ami magától megtalálja az appot, így újraindítások után is működik.",
+    "port": "Port az MI-ügynököknek",
+    "portRange": "1024 és 65535 közötti portot válassz.",
+    "title": "Ügynök csatlakoztatása",
+    "httpInstead": "Inkább csatlakozás HTTP-n a tokennel"
+  },
+  "token": {
+    "keep": "Ugyanaz a token újraindításokon át",
+    "keepNote": "HTTP-s beállításokhoz. Ki: minden Loner-Strike-indításkor új token, így a régi magától megszűnik.",
+    "made": "Új token elkészült.",
+    "makingLong": "Új token készítése…",
+    "new": "Új token",
+    "newAsk": "Új tokent készítesz? A régit használó HTTP-s beállítások nem működnek, amíg újra ki nem másolod a beállítást. Az stdio-híd magától átveszi az újat.",
+    "portLabel": "Port",
+    "tokenLabel": "Token:",
+    "hide": "Elrejtés",
+    "show": "Megjelenítés"
+  },
+  "turningOff": "MI-ügynökök kikapcsolása…",
+  "turningOn": "MI-ügynökök bekapcsolása…",
+  "unreachable": "Nem sikerült elérni az appot."
+}

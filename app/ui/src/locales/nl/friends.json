@@ -1,0 +1,196 @@
+{
+  "method": {
+    "lan": {
+      "name": "Dit netwerk",
+      "blurb": "Vrienden in dezelfde kamer of op dezelfde wifi",
+      "tag": "LAN-party"
+    },
+    "direct": {
+      "name": "Direct",
+      "blurb": "Je router opent zelf de poort. Beste ping, niets te installeren",
+      "tag": "UPnP"
+    },
+    "playit": {
+      "blurb": "Een gratis relay. Vrienden hoeven niets te installeren"
+    },
+    "tailscale": {
+      "blurb": "Een privénetwerk waar iedereen in komt"
+    },
+    "zerotier": {
+      "blurb": "Een virtueel LAN waar iedereen in komt"
+    },
+    "radmin": {
+      "blurb": "Een virtueel LAN voor gamers",
+      "tag": "Alleen Windows"
+    },
+    "hamachi": {
+      "blurb": "Een ouder virtueel LAN. Gratis tot 5 mensen"
+    }
+  },
+  "busy": {
+    "connect": "Verbinding maken met playit.gg…",
+    "disconnect": "Verbinding met playit.gg wordt verbroken…",
+    "cancel": "Bezig met annuleren…",
+    "start": "Delen wordt gestart…",
+    "stop": "Delen wordt gestopt…",
+    "server": "Je server wordt opgeslagen…",
+    "method": "Manier van verbinden wordt gewisseld…",
+    "other": "Bezig…"
+  },
+  "vlanInfo": {
+    "zerotier": "ZeroTier koppelt jullie computers via internet tot één privénetwerk, zodat je spel bij vrienden in het tabblad LAN verschijnt alsof jullie in dezelfde kamer zitten. Iedereen installeert het en komt in je netwerk.",
+    "radmin": "Radmin VPN is een gratis virtueel LAN voor Windows, populair voor oude games. Iedereen installeert het en komt in je netwerk, en dan verschijnt je spel in hun tabblad LAN.",
+    "hamachi": "Hamachi is een ouder virtueel LAN dat veel mensen nog voor games gebruiken. Iedereen komt in je netwerk met de ID en het wachtwoord; gratis netwerken bieden plek aan 5 mensen."
+  },
+  "invite": {
+    "join": "Join mijn spel in {{game}}.",
+    "joinNamed": "Join mijn spel in {{game}}: “{{name}}”.",
+    "lanTab": "Open in het spel “Find Servers” en dan “LAN”, en join de server. Of open de console (~) en typ:",
+    "browser": "Plak dit in de adresbalk van je browser, dan opent Steam het spel en joint de server:",
+    "console": "Of open in het spel de console (~) en typ:",
+    "password": "Wachtwoord: {{pw}}",
+    "firstTime": "De eerste keer dat je joint worden mijn maps gedownload, dat kan even duren."
+  },
+  "copied": "Gekopieerd",
+  "copyFailed": "Kopiëren lukte niet. Selecteer de tekst en kopieer hem zelf.",
+  "noAddress": "Kon het netwerkadres van deze computer niet vinden.",
+  "which": {
+    "title": "Je eigen spel of een dedicated server",
+    "yours": "Vrienden joinen het spel dat je speelt: jouw spel is de server. Sluit je af, wissel je van spel of crasht je spel, dan ligt iedereen eruit.",
+    "dedicated": "Voor een grotere groep of een hele avond draai je een dedicated server: die loopt zelfstandig door, op deze computer of een gehuurde machine, terwijl jij speelt zoals iedereen.",
+    "make": "Dedicated server maken",
+    "which": "Wat moet ik gebruiken?"
+  },
+  "changeFailed": "Kon het delen niet wijzigen. Probeer het opnieuw.",
+  "unreachable": "Kan de app niet bereiken.",
+  "opening": "Je router wordt gevraagd de poort te openen…",
+  "closing": "De poort op je router wordt gesloten…",
+  "titleServer": "Wie mag joinen",
+  "title": "Met vrienden spelen",
+  "notInVersion": "Delen zit nog niet in deze versie van de app.",
+  "loadFailed": "Kon niet laden hoe vrienden verbinden.",
+  "vlan": {
+    "intro": "Zorg dat {{app}} draait en kom eerst in mijn netwerk ({{site}}).",
+    "install": "{{app}} installeren",
+    "running": "Draait.",
+    "download": "<link>Download {{app}}</link> (gratis) op deze computer en die van elke vriend.",
+    "make": "Maak een netwerk en deel het",
+    "start": "Start je spel",
+    "seeLan": "Op hetzelfde {{app}}-netwerk zien vrienden je server in het tabblad <b>LAN</b> van <b>Find Servers</b>, of ze gebruiken het adres hieronder.",
+    "zerotierHint": "Maak een gratis netwerk aan op my.zerotier.com, kom erin via de ZeroTier-app met de Network ID, en stuur vrienden die ID. Keur ze goed in de ledenlijst van het netwerk als ze erin komen.",
+    "radminMac": "Radmin VPN draait alleen op Windows, dus het werkt niet vanaf een Mac.",
+    "radminHint": "Kies in Radmin VPN “Create network” in het menu “Network”, geef het een naam en wachtwoord, en stuur beide naar je vrienden zodat ze erin kunnen.",
+    "hamachiFree": "Het gratis abonnement staat 5 mensen per netwerk toe.",
+    "hamachiHint": "Maak in Hamachi een nieuw netwerk met een ID en wachtwoord, en stuur beide naar je vrienden zodat ze erin kunnen."
+  },
+  "lan": {
+    "same": "Zorg dat iedereen op hetzelfde netwerk zit",
+    "sameNote": "Dezelfde wifi, of aangesloten op dezelfde router.",
+    "startServer": "Start de server",
+    "startGame": "Start je spel",
+    "mac": "De eerste keer dat een vriend joint, vraagt je Mac misschien of inkomende verbindingen voor het spel (CrossOver) zijn toegestaan: klik op “Sta toe”.",
+    "windows": "De eerste keer vraagt Windows misschien of het spel door de firewall mag: sta het toe op privénetwerken. Zien vrienden het nog steeds niet, dan denkt Windows misschien dat deze wifi openbaar is: open in “Instellingen > Netwerk en internet” je wifi en kies “Privénetwerk”.",
+    "join": "Vrienden joinen via het tabblad LAN",
+    "joinNote": "Open in Counter-Strike <b>Find Servers</b> en het tabblad <b>LAN</b>, en daar staat je server.",
+    "joinNoteNamed": "Open in Counter-Strike <b>Find Servers</b> en het tabblad <b>LAN</b>, en daar staat je server als “{{name}}”."
+  },
+  "direct": {
+    "open": "Open de poort op je router",
+    "openInfo": "Vrienden verbinden rechtstreeks met je computer, dus de ping is zo laag als het maar kan. UPnP moet aanstaan in je router, en het werkt niet als je internetprovider één adres deelt tussen klanten.",
+    "note": "Loner-Strike vraagt je router om spelverkeer naar deze computer te sturen (UPnP), en sluit het weer als je stopt of afsluit.",
+    "elsewhereServer": "Direct staat nu open voor poort {{port}}. Als je het hier start, gaat het naar deze server.",
+    "elsewhereGame": "Direct staat nu open voor poort {{port}}. Als je het hier start, gaat het naar dit spel.",
+    "stop": "Stoppen",
+    "stopping": "Bezig met stoppen…",
+    "start": "Starten",
+    "asking": "Bezig met vragen aan je router…",
+    "shared": "Je internetverbinding deelt haar adres met andere klanten (gebruikelijk bij mobiel en sommige glasvezelproviders), dus vrienden kunnen je niet direct bereiken. Gebruik in plaats daarvan playit.gg.",
+    "send": "Stuur vrienden je adres",
+    "sendNoteWho": "Het is het internetadres van je huis, dus deel het alleen met vrienden. Stel een joinwachtwoord in bij “Wie mag joinen”.",
+    "sendNoteServer": "Het is het internetadres van je huis, dus deel het alleen met vrienden. Stel een joinwachtwoord in bij “Jouw server”."
+  },
+  "playit": {
+    "account": "Maak een gratis account bij playit.gg",
+    "accountInfo": "playit.gg stuurt spelverkeer via de eigen servers, dus je hoeft niets aan je router te doen en vrienden installeren niets. De ping is iets hoger dan bij Direct, afhankelijk van hoe ver de relay is.",
+    "done": "Klaar.",
+    "signUp": "<link>Meld je aan bij playit.gg</link> en bevestig dan de e-mail die ze sturen. Het gratis abonnement is genoeg.",
+    "connect": "Koppel deze computer aan je account",
+    "disconnect": "Ontkoppelen",
+    "disconnecting": "Bezig met ontkoppelen…",
+    "disconnectAsk": "Ontkoppelen van playit.gg? Je moet het dan opnieuw goedkeuren.",
+    "retry": "Opnieuw proberen",
+    "connecting": "Verbinding maken…",
+    "approve": "Open playit.gg om deze computer goed te keuren",
+    "comeBack": " en kom dan terug.",
+    "waitingApprove": "Wachten tot je het goedkeurt…",
+    "waitingPage": "Wachten tot de pagina opent…",
+    "cancel": "Annuleren",
+    "canceling": "Bezig met annuleren…",
+    "connectBtn": "Verbinden met playit.gg",
+    "share": "Deel het spel",
+    "onlyOpen": "Delen werkt alleen zolang Loner-Strike openstaat.",
+    "onceConnected": "Beschikbaar zodra deze computer is gekoppeld.",
+    "elsewhereServer": "playit.gg deelt nu je spel of een andere server. Als je het hier start, gaat het hiernaartoe.",
+    "elsewhereGame": "playit.gg deelt nu een server. Als je het hier start, gaat het hiernaartoe.",
+    "stopSharing": "Stoppen met delen",
+    "stopping": "Bezig met stoppen…",
+    "startSharing": "Beginnen met delen",
+    "starting": "Bezig met starten…"
+  },
+  "tailscale": {
+    "intro": "Zorg dat Tailscale draait en aangemeld is bij het netwerk dat ik met je heb gedeeld (tailscale.com/download).",
+    "install": "Installeer Tailscale op deze computer",
+    "installInfo": "Tailscale is een privénetwerk voor je apparaten en de vrienden die je uitnodigt. Alleen mensen op dat netwerk kunnen je spel bereiken; elke vriend installeert Tailscale ook.",
+    "installed": "Geïnstalleerd.",
+    "download": "Download Tailscale (gratis) en meld je aan.",
+    "turnOn": "Zet het aan",
+    "connectedAs": "Verbonden als {{name}}.",
+    "openApp": "Open de Tailscale-app en maak verbinding.",
+    "openAppMac": "Open de Tailscale-app via de menubalk en maak verbinding.",
+    "openAppWindows": "Open de Tailscale-app via het systeemvak en maak verbinding.",
+    "after": "Na het installeren.",
+    "letIn": "Laat je vriend erin",
+    "letInNote": "Je vriend installeert ook Tailscale. Deel dan deze computer met diegene, of nodig je vriend uit voor je netwerk, via de <link>Tailscale-beheerconsole</link>."
+  },
+  "server": {
+    "pwRule": "Wachtwoorden mogen letters, cijfers, - en _ bevatten.",
+    "savedFor": "Opgeslagen voor {{name}}",
+    "savedServer": "Opgeslagen. Gaat in als de server start.",
+    "savedApplied": "Opgeslagen en toegepast op het spel",
+    "savedGame": "Opgeslagen. Gaat in als je een spel start.",
+    "title": "Jouw server",
+    "name": "Servernaam",
+    "nameInfo": "Zichtbaar in de serverbrowser en op het scoreboard.",
+    "namePlaceholder": "Bijvoorbeeld Vrijdagavond fraggen",
+    "pw": "Joinwachtwoord",
+    "pwInfo": "Iedereen die joint heeft dit nodig, hoe ze ook verbinden. Het staat in het uitnodigingsbericht.",
+    "pwPlaceholder": "Geen wachtwoord",
+    "makeOne": "Genereren",
+    "pwNote": "Letters, cijfers, - en _. Laat het leeg om iedereen met het adres binnen te laten.",
+    "save": "Opslaan",
+    "saving": "Bezig met opslaan…"
+  },
+  "vps": {
+    "note": "{{name}} draait op {{host}}, dus vrienden verbinden er rechtstreeks mee. Ze hebben Counter-Strike op Steam nodig.",
+    "canJoin": "Vrienden kunnen nu joinen",
+    "startServer": "Start de server en vrienden kunnen joinen",
+    "copyAddress": "Adres kopiëren",
+    "firewall": "Kunnen vrienden niet verbinden, controleer dan of UDP-poort {{port}} openstaat in de firewall van je provider (security list, security group of firewall group). De installatie heeft hem op de machine zelf geopend, maar niet bij de provider."
+  },
+  "sendThis": "Stuur dit naar je vrienden",
+  "copyMessage": "Bericht kopiëren",
+  "note": "Ze hebben Counter-Strike op Steam nodig. Kies hoe ze verbinden.",
+  "noteServer": "Vrienden joinen {{name}}. Ze hebben Counter-Strike op Steam nodig. Kies hoe ze verbinden.",
+  "lanOnly": "Deze server laat alleen mensen op je netwerk binnen. Kies om dit te gebruiken “Iedereen met het adres” of “Vermeld op Steam” bij “Wie mag joinen” en sla op.",
+  "how": "Hoe vrienden verbinden",
+  "cantGetIn": "Komen vrienden er niet in? <link>Wat je kunt controleren</link>.",
+  "startGame": "Start het spel en vrienden kunnen joinen",
+  "fullServer": "De server is vol, dus er is geen plek voor vrienden. Voeg meer spelerslots toe op het tabblad <tab>Overzicht</tab>.",
+  "fullGame": "Je spel is vol, dus er is geen plek voor vrienden.",
+  "fullBots": "De server zit vol met bots, dus er is geen plek voor vrienden.",
+  "makeRoom": "Plek maken",
+  "makingRoom": "Bezig met plek maken…",
+  "kicking": "Bots worden gekickt om plek te maken…",
+  "inGame": "In je spel: {{names}}",
+  "inviteHere": "Je uitnodiging verschijnt hier zodra vrienden kunnen verbinden."
+}

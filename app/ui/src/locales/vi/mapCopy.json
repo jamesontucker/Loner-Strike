@@ -1,0 +1,73 @@
+{
+  "post": {
+    "couldntReachTheApp": "Không kết nối được với app."
+  },
+  "useCopy": {
+    "lostTrackOfTheCopy": "Không còn theo dõi được tiến trình sao chép. Xem danh sách map của server để biết những gì đã tới.",
+    "copied": "Đã sao chép.",
+    "couldntCopyThoseMaps": "Không sao chép được các map đó.",
+    "stopping": "Đang dừng…"
+  },
+  "copyProgress": {
+    "copyingMaps": "Đang sao chép map…",
+    "stop": "Dừng",
+    "mapsAlreadyCopiedStayOn": "Map đã sao chép xong vẫn ở lại trên server."
+  },
+  "copyToServers": {
+    "copyToAServer": "Sao chép map {{map}} sang server",
+    "theMapGoesWithWhat": "Map đi kèm những gì nó cần (texture, sky, model, âm thanh, file của bot). File server đã có thì giữ nguyên.",
+    "lookingAtYourServers": "Đang xem các server của bạn…",
+    "youHaveNoServersThat": "Bạn chưa có server nào thiết lập xong.",
+    "servers": "Server",
+    "hasIt": "Đã có",
+    "notInYourGame": "Không có trong game của bạn",
+    "conditionZero": "Condition Zero",
+    "cs16": "CS 1.6",
+    "isAConditionZeroMap": "{{map}} là map Condition Zero. Thường chạy được trên CS 1.6, nhưng hãy kiểm tra xem nó có tải được không.",
+    "copy": "Sao chép",
+    "close": "Đóng",
+    "copyToServers_other": "Sao chép sang {{count}} server"
+  },
+  "copyFromGame": {
+    "copyingMapsTo": "Đang sao chép map sang server {{name}}…",
+    "copyMapsFromYourGame": "Sao chép map từ game của bạn",
+    "mapsInYourGameThat": "Map trong game của bạn mà server {{name}} chưa có. Mỗi map đi kèm những gì nó cần; file server đã có thì giữ nguyên.",
+    "lookingAtYourMaps": "Đang xem các map của bạn…",
+    "hasEveryMapYourGame": "Server {{name}} đã có đủ mọi map trong game của bạn.",
+    "searchYourMaps": "Tìm map của bạn",
+    "searchMaps": "Tìm map",
+    "mapType": "Loại map",
+    "selectAll": "Chọn tất cả",
+    "clear": "Bỏ chọn",
+    "noMapsPickedYet": "Chưa chọn map nào",
+    "yourMaps": "Map của bạn",
+    "conditionZero": "Condition Zero · ",
+    "noMapsMatch": "Không có map nào khớp.",
+    "conditionZeroMapsUsuallyWork": "Map Condition Zero thường chạy được trên CS 1.6, nhưng hãy kiểm tra xem chúng có tải được không.",
+    "copy": "Sao chép",
+    "copying": "Đang sao chép…",
+    "close": "Đóng",
+    "pickedSize_other": "{{count}} map, {{size}}",
+    "copyMaps_other": "Sao chép {{count}} map"
+  },
+  "copyNote": {
+    "playersDownloadEachMapThe": "Người chơi tải từng map về lần đầu map đó được chơi. Bộ sưu tập lớn sẽ tải chậm trừ khi server bật tải nhanh (“Xoay vòng & bổ sung > Tải nhanh”)."
+  },
+  "cats": {
+    "recentlyPlayed": "Chơi gần đây",
+    "bombDefusal": "Gỡ bom",
+    "hostageRescue": "Giải cứu con tin",
+    "jailbreak": "Jailbreak",
+    "zombie": "Zombie",
+    "racing": "Đua",
+    "arenaFun": "Đấu trường & vui",
+    "all": "Tất cả",
+    "favorites": "Yêu thích",
+    "objectives": "Nhiệm vụ",
+    "surf": "Surf",
+    "other": "Khác"
+  },
+  "busy": {
+    "copyingMap": "Đang sao chép map {{map}}…"
+  }
+}

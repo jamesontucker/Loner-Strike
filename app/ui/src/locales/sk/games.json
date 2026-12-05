@@ -1,0 +1,39 @@
+{
+  "botNote": {
+    "great": "Boti to hrajú dobre",
+    "ok": "Boti to hrajú obstojne",
+    "weak": "Najlepšie s kamošom",
+    "none": "Sólo, bez botov"
+  },
+  "botRatingInfo": "Ako dobre boti hrajú každý režim. Niektoré režimy sú robené pre ľudí, takže boti sú v nich slabí alebo chýbajú.",
+  "botStyle": {
+    "0": "Pôvodný",
+    "4": "Lobby nováčikov",
+    "1": "Pub server",
+    "8": "Zmiešané lobby",
+    "9": "LAN párty",
+    "2": "Matchmaking",
+    "10": "Starí harcovníci",
+    "3": "Veteráni",
+    "5": "Tryhardi",
+    "7": "Bohovia",
+    "6": "Hackeri"
+  },
+  "botStyleNote": {
+    "0": "Pôvodní boti hry bez zmien: robotickí a predvídateľní",
+    "4": "Noví hráči: pomaly reagujú, sprejujú a veľa minú",
+    "1": "Typický verejný server: pár ostrých hráčov, väčšina priemerných, niektorí slabí",
+    "8": "Každý iný, od nováčika po veľmi dobrého. Štamgast si drží svoju úroveň",
+    "9": "Kamoši na LAN-ke: každá úroveň, veľa doberania a hrajú spolu",
+    "2": "Solídni hráči, ktorí hrajú ako tím",
+    "3": "Skúsení: rýchli, presní, krátke dávky",
+    "10": "Dobré mierenie, pomalí a metodickí. Veľa kempia a málokedy hovoria",
+    "5": "Veľmi dobrí a sústredení. Medzi súbojmi bunnyhopujú",
+    "6": "Hackerský server: všetci cheatujú (wallhacky, aimboty, spinboty, triggerboty), každý po svojom",
+    "7": "Všetko na maxime. Skoro každá guľka pri tebe je headshot"
+  },
+  "botsNote": {
+    "waiting": "Boti sa pripoja, keď sa pripojí nejaký hráč",
+    "playing": "Hrá {{bots}} z {{target}}"
+  }
+}

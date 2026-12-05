@@ -1,0 +1,62 @@
+{
+  "aiAgents": "AI agenti",
+  "changeFailed": "Promjena te postavke nije uspjela.",
+  "changes": {
+    "ask": "Dopustiti AI agentima da mijenjaju stvari? Tada mogu uređivati mape i navove u alatima te pokretati, zaustavljati i mijenjati tvoje servere. Ovdje te se pita prije svega što prepisuje datoteku ili prekida ljude u igri.",
+    "label": "Dopusti AI agentima da mijenjaju stvari",
+    "note": "Uređivanje mapa i navova, pokretanje i zaustavljanje servera. Pita te se prije svega što prepisuje datoteku ili prekida ljude u igri.",
+    "title": "Dopusti promjene"
+  },
+  "clear": "Očisti",
+  "clearing": "Čišćenje…",
+  "connect": {
+    "note": "Isključeno dok ga ne uključiš. Agenti mogu samo gledati dok ne dopustiš i promjene.",
+    "title": "Dopusti AI agentima spajanje"
+  },
+  "copiedInto": "Kopirano. Zalijepi u {{where}}.",
+  "copiedTerminal": "Kopirano. Zalijepi u terminal.",
+  "copy": "Kopiraj",
+  "copyFailed": "Kopiranje nije uspjelo. Označi tekst i kopiraj ga ručno.",
+  "didnTWork": "Nije uspjelo",
+  "done": "Gotovo",
+  "intro": "Dopusti agentima za kodiranje poput Claude Codea da koriste Alate (Beta) Loner-Strikea: čitaju mape, provjeravaju jesu li spremne za botove, grade u uređivaču mapa, popravljaju navove, vode tvoje servere. Spojiti se mogu samo programi na ovom računalu s tokenom.",
+  "limits": {
+    "secrets": "Lozinke, tokeni i ključevi nikad se ne prikazuju agentima.",
+    "text": "Agenti mogu raditi ono što ti možeš u aplikaciji, prema pravilima istih stranica. Ovdje te se prvo pita prije svega što briše, uklanja, izbacuje ili bana, zaustavlja server na kojem su ljudi, zatvara tvoju igru ili postaje javno ili online. Ovo ostaje samo tebi:",
+    "title": "Što agenti ne mogu"
+  },
+  "loadFailed": "Ova postavka nije se učitala.",
+  "log": {
+    "note": "Od pokretanja Loner-Strikea, najnovije prvo.",
+    "title": "Što su agenti napravili"
+  },
+  "making": "Izrada…",
+  "notAllowed": "Nije dopušteno",
+  "nothingYet": "Još ništa.",
+  "saving": "Spremanje postavke…",
+  "setup": {
+    "agent": "Tvoj agent",
+    "http": "Za agente koji ne mogu pokretati programe ili ako više voliš HTTP. Adresa i token su u postavljanju: zadrži isti token kroz restarte ispod ili ga ponovno kopiraj nakon svakog restarta.",
+    "movingPort": "Prelazak na novi port…",
+    "note": "Postavi jednom. Uobičajeno postavljanje pokreće most Loner-Strikea, koji sam pronalazi aplikaciju, pa nastavlja raditi nakon restarta.",
+    "port": "Port za AI agente",
+    "portRange": "Odaberi port od 1024 do 65535.",
+    "title": "Spoji agenta",
+    "httpInstead": "Umjesto toga se spoji preko HTTP-a s tokenom"
+  },
+  "token": {
+    "keep": "Zadrži isti token kroz restarte",
+    "keepNote": "Za HTTP postavljanja. Isključeno: novi token pri svakom pokretanju Loner-Strikea, pa stari sam prestaje raditi.",
+    "made": "Napravljen novi token.",
+    "makingLong": "Izrada novog tokena…",
+    "new": "Novi token",
+    "newAsk": "Napraviti novi token? HTTP postavljanja sa starim prestaju raditi dok ponovno ne kopiraš postavljanje. Stdio most sam preuzima novi.",
+    "portLabel": "Port",
+    "tokenLabel": "Token:",
+    "hide": "Sakrij",
+    "show": "Prikaži"
+  },
+  "turningOff": "Isključivanje AI agenata…",
+  "turningOn": "Uključivanje AI agenata…",
+  "unreachable": "Aplikacija nije dostupna."
+}

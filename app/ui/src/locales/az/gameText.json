@@ -1,0 +1,126 @@
+{
+  "modes": {
+    "classic": "Bombanı zərərsizləşdirmə və girov xilası",
+    "csdm": "Komandalar, ani respawn, silahı özünüz seçin",
+    "csdm_ffa": "Hər kəs özü üçün, ani respawn",
+    "gungame": "Öldürün və silahdan silaha keçin",
+    "gungame_team": "Komandanın səviyyəsi ortaqdır",
+    "gungame_solo": "İki komanda, hər kəs təkbaşına səviyyə qaldırır",
+    "zombie": "İnfeksiyadan sağ çıxın",
+    "match": "Klan döyüşləri: /ready, bıçaq raundu, MR15, fasilədə tərəf dəyişmə",
+    "knife": "Yalnız bıçaq",
+    "pistols": "Əsas silah yoxdur",
+    "deagle": "Hər spawn-da pulsuz Deagle",
+    "awp": "Hər spawn-da pulsuz AWP",
+    "scoutz": "Scout-lar, aşağı qravitasiya, havada idarə",
+    "grenadewar": "Yalnız HE qumbaraları: hər atışdan sonra yenisi",
+    "surf": "Havada idarə, pulsuz silahlar, uzun raundlar",
+    "war3": "İrqlər, bacarıqlar, əşyalar və ultimate-lər; XP saxlanılır",
+    "hns": "T-lər gizlənir, CT-lər bıçaqla axtarır",
+    "paintball": "Bir dəymə - çıxırsınız; sizi vuran çıxanda qayıdırsınız",
+    "kreedz": "Tək dırmanma: taymer, checkpoint-lər, top 15",
+    "deathrun": "Biri tələləri işə salır, qalanlar trassı keçir",
+    "jailbreak": "Məhbuslar və gözətçilər: komandirin əmrləri, üsyançılar, son istəklər",
+    "fun": "Əyləncə xəritələri: xəritənin öz düymələri, teleportları, arenaları və silahları",
+    "basebuilder": "Baza tikin, zombilərdən sağ çıxın",
+    "soccerjam": "Bıçaqla futbol: topu rəqibin qapısına vurun",
+    "zp5": "Sniper, Assassin, Nemesis, Survivor və daha çoxu",
+    "ze": "İnsanlar xilas olmağa qaçır, zombilər onları ovlayır",
+    "race": "Kart və yarış xəritələri: finişə qədər və ya dövrələr, finiş sırası HUD-da",
+    "shero": "Səviyyə qaldırın, superqəhrəman seçin; XP saxlanılır",
+    "laststand": "Bazanı məxluq dalğalarına qarşı qoruyun",
+    "br": "Qənimət yığın, daralan zonadan sağ çıxın, axırıncı sağ qalan olun",
+    "br_duo": "Cütlərlə Battle Royale: yıxılsanız, partnyorunuz qaldırır",
+    "br_squads": "Dörd nəfərlik dəstələrlə Battle Royale: lobbidə birləşin"
+  },
+  "modeNames": {
+    "classic": "Klassik",
+    "csdm": "Deathmatch",
+    "csdm_ffa": "Hamı hamıya qarşı",
+    "gungame": "Gun Game",
+    "gungame_team": "Gun Game (komandalı)",
+    "gungame_solo": "Gun Game (tək)",
+    "zombie": "Zombie Plague",
+    "match": "Matç (5v5)",
+    "knife": "Bıçaq arenası",
+    "pistols": "Yalnız tapança",
+    "deagle": "Yalnız Deagle",
+    "awp": "Yalnız AWP",
+    "scoutz": "Scoutz & Knivez",
+    "grenadewar": "Qumbara müharibəsi",
+    "surf": "Surf",
+    "war3": "Warcraft 3",
+    "hns": "Gizlənpaç",
+    "paintball": "Paintball",
+    "kreedz": "Kreedz (dırmanma)",
+    "deathrun": "Deathrun",
+    "jailbreak": "Jailbreak",
+    "fun": "Əyləncə",
+    "basebuilder": "Base Builder",
+    "soccerjam": "SoccerJam",
+    "zp5": "Zombie Plague Advanced",
+    "ze": "Zombie Escape",
+    "race": "Yarış",
+    "shero": "SuperHero",
+    "laststand": "Son müdafiə",
+    "br": "Battle Royale",
+    "br_duo": "Battle Royale: Cütlər",
+    "br_squads": "Battle Royale: Dəstələr"
+  },
+  "addons": {
+    "hook": {
+      "name": "Qarmaq (hook)",
+      "desc": "Bir düyməyə +hook bağlayın"
+    },
+    "quakesounds": {
+      "name": "Quake səsləri",
+      "desc": "First blood, multi kill..."
+    },
+    "gore": {
+      "name": "Ultimate gore",
+      "desc": "Qan, ət parçaları və qan ləkələri"
+    },
+    "dice": {
+      "name": "Zər at",
+      "desc": "Təsadüfi bonus və ya lənət üçün /rtd yazın"
+    },
+    "parachute": {
+      "name": "Paraşüt",
+      "desc": "Düşərkən tullanma düyməsini basılı saxlayın"
+    },
+    "roundmusic": {
+      "name": "Raund sonu musiqisi",
+      "desc": "Qələbə musiqisi, mp3-ləri sound/roundsound qovluğuna atın"
+    }
+  },
+  "presets": {
+    "competitive": {
+      "name": "Rəqabətli 5v5",
+      "desc": "Ekspert botlar, start $800, qısa raundlar"
+    },
+    "arcade": {
+      "name": "Arcade xaosu",
+      "desc": "Deathmatch, lazerlər, zərər rəqəmləri, bunnyhop"
+    },
+    "sniperduel": {
+      "name": "Snayper dueli",
+      "desc": "AWP-lər, yalnız headshot, üç ekspert bot"
+    },
+    "moonknife": {
+      "name": "Ayda bıçaq döyüşü",
+      "desc": "Bıçaqlar, scoutzknivez qravitasiyası, bunnyhop"
+    },
+    "zombienight": {
+      "name": "Zombi gecəsi",
+      "desc": "Qaranlıqda Zombie Plague, dolu server"
+    },
+    "surf": {
+      "name": "Surf seansı",
+      "desc": "surf_ski_2, havada idarə və pulsuz silahlar"
+    },
+    "practice": {
+      "name": "Rahat məşq",
+      "desc": "Asan botlar, $16000, sonsuz patron"
+    }
+  }
+}

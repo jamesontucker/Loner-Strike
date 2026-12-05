@@ -1,0 +1,176 @@
+{
+  "mapGameDoesnt": "o hartă pe care jocul tău n-o are",
+  "recordingCsvFilePer": "O înregistrare e un fișier .csv pe meci, scris de pluginul gm_simrec cât rulează simulatorul. Deschide una cu butonul „Deschide o înregistrare…”.",
+  "recordingCsvFilePerFolder": "O înregistrare e un fișier .csv pe meci, scris de pluginul gm_simrec cât rulează simulatorul. Deschide una cu butonul „Deschide o înregistrare…” sau pune-le în <folder>{{folder}}</folder> și apar aici.",
+  "backRecordings": "Înapoi la înregistrări",
+  "beta": "Beta",
+  "camera": "Cameră",
+  "clickWatch": "{{file}}: click ca să-l urmărești",
+  "couldntListRecordings": "Nu s-au putut lista înregistrările.",
+  "couldntOpen": "Nu s-a putut deschide {{map}}",
+  "couldntOpenFile": "Nu s-a putut deschide fișierul.",
+  "couldntOpenRecording": "Nu s-a putut deschide înregistrarea",
+  "facing": "{{xyz}} · orientare {{degrees}}°",
+  "getMap": "Ia harta",
+  "groups": {
+    "create": {
+      "label": "Creează",
+      "blurb": "Construiește-ți hărțile, modurile de joc, creaturile și pluginurile."
+    },
+    "mapTools": {
+      "label": "Unelte pentru hărți",
+      "blurb": "Pregătește orice hartă pentru boți și jucători: repară ce lipsește, învață boții, numește locurile, fă-i radarul."
+    },
+    "personalize": {
+      "label": "Personalizează",
+      "blurb": "Fă jocul al tău: crosshairul și tastele, cine sunt boții, sprayul tău."
+    },
+    "watch": {
+      "label": "Privește și analizează",
+      "blurb": "Explorează hărți, urmărește meciuri de boți și demo-uri, răsfoiește texturi și modele."
+    },
+    "share": {
+      "label": "Partajează",
+      "blurb": "Găsește ce au făcut alții cu Loner-Strike și partajează ce ai făcut tu."
+    }
+  },
+  "lonerStrikeCantFind": "Loner-Strike nu găsește încă nicio hartă în jocul tău. Adaugă câteva din „Descarcă mai mult” sau de pe pagina Hărți, apoi revino să te uiți în ele.",
+  "makeOwnMapsModes": "Fă-ți propriile hărți și moduri, pregătește orice hartă pentru boți și fă jocul al tău. Editorul de hărți și studiourile sunt în beta.",
+  "min": "{{round}} min",
+  "minS": "{{floor}} min {{sec}} s",
+  "sec": "{{sec}} s",
+  "botsCount_one": "{{n}} bot",
+  "botsCount_few": "{{n}} boți",
+  "botsCount_other": "{{n}} de boți",
+  "playersCount_one": "{{n}} jucător",
+  "playersCount_few": "{{n}} jucători",
+  "playersCount_other": "{{n}} de jucători",
+  "killsPart_one": " · {{n}} kill",
+  "killsPart_few": " · {{n}} kill-uri",
+  "killsPart_other": " · {{n}} de kill-uri",
+  "noMapsMatch": "Nicio hartă nu se potrivește cu „{{query}}”.",
+  "noMapsYet": "Încă nicio hartă",
+  "noRecordingsYet": "Încă nicio înregistrare",
+  "notAvailable": "Indisponibil.",
+  "nothingShow": "Nimic de arătat",
+  "computer": "Doar pe calculator",
+  "openRecording": "Deschide o înregistrare…",
+  "openMapSimulator": "Deschide simulatorul de hărți",
+  "opening": "Se deschide…",
+  "openingRecording": "Se deschide o înregistrare…",
+  "otherMap": "Altă hartă",
+  "otherRecording": "Altă înregistrare",
+  "pickMapLookInside": "Alege o hartă în care să te uiți",
+  "readingMap": "Se citește harta…",
+  "readingRecording": "Se citește înregistrarea…",
+  "recordingNewestFirstClickOne_one": "{{count}} înregistrare, cele mai noi primele. Dă click pe ea ca s-o urmărești.",
+  "recordingNewestFirstClickOne_few": "{{count}} înregistrări, cele mai noi primele. Dă click pe una ca s-o urmărești.",
+  "recordingNewestFirstClickOne_other": "{{count}} de înregistrări, cele mai noi primele. Dă click pe una ca s-o urmărești.",
+  "registry": {
+    "editor": {
+      "label": "Editor de hărți",
+      "blurb": "Construiește-ți hărți din brush-uri, ca în Hammer, într-o singură vedere 3D."
+    },
+    "studio": {
+      "label": "Studio de moduri",
+      "blurb": "Fă un mod de joc din noduri și fire, apoi testează-l cu boți și urmărește-l cum rulează."
+    },
+    "creatures": {
+      "label": "Studio de creaturi",
+      "blurb": "Fă creaturile pe care ți le aruncă modurile: zombi, extratereștri, turete și bossi, cu valurile lor."
+    },
+    "plugins": {
+      "label": "Studio de pluginuri",
+      "blurb": "Scrie pluginuri AMX Mod X cu sugestii și documentație, apoi încearcă-le în joc dintr-un click."
+    },
+    "doctor": {
+      "label": "Doctor de hărți",
+      "blurb": "Găsește texturile, modelele, sunetele, lista de descărcare sau nav-ul care lipsesc unei hărți fără s-o joci și repară-le."
+    },
+    "health": {
+      "label": "Simulator de hărți",
+      "blurb": "Boții joacă un meci pe o hartă câteva minute; un raport arată unde se bat, cad, se blochează sau nu merg niciodată."
+    },
+    "navfix": {
+      "label": "Reparator nav",
+      "blurb": "Repară pe unde pot merge boții: adaugă grinzile și marginile pe care le-au ratat, leagă zone, marchează căderi."
+    },
+    "callouts": {
+      "label": "Callout-uri",
+      "blurb": "Numește locurile de pe o hartă, ca boții să spună unde sunt și să înțeleagă unde le zici."
+    },
+    "radar": {
+      "label": "Creator de radar",
+      "blurb": "Fă overview-ul unei hărți: imaginea de sus pe care o văd spectatorii și cei de pe HLTV, desenată din hartă."
+    },
+    "playercfg": {
+      "label": "Crosshair și config",
+      "blurb": "Fă-ți crosshairul, tastele, mouse-ul și setările de conexiune, cu crosshairul desenat live."
+    },
+    "people": {
+      "label": "Personajele boților",
+      "blurb": "Decide cine sunt boții: tipuri de oameni, cum joacă și cum vorbesc și numele obișnuiților."
+    },
+    "spray": {
+      "label": "Creator de spray-uri",
+      "blurb": "Fă-ți sprayul din joc din imagini, cuvinte și stickere și vezi-l cum îl desenează jocul."
+    },
+    "map": {
+      "label": "Vizualizator de hărți",
+      "blurb": "Plimbă-te pe o hartă: spawnuri, uși, triggere, nav-ul boților și ce au învățat."
+    },
+    "replay": {
+      "label": "Replay",
+      "blurb": "Urmărește un meci de boți înregistrat: unde a mers fiecare bot, de ce și unde a căzut."
+    },
+    "demos": {
+      "label": "Demo-uri",
+      "blurb": "Demo-urile tale și cele HLTV de pe servere: ce e în ele, redenumește, șterge, urmărește."
+    },
+    "assets": {
+      "label": "Texturi și modele",
+      "blurb": "Răsfoiește toate texturile și modelele din joc, adaugă-le pe ale tale sau ia altele."
+    },
+    "community": {
+      "label": "Comunitate",
+      "blurb": "Găsește hărți, moduri și altele făcute cu Loner-Strike și încearcă-le dintr-un click; publică-le pe ale tale."
+    }
+  },
+  "replaysComeMapSimulator": "Replay-urile vin din simulatorul de hărți: boții joacă o hartă și tu urmărești pe unde au mers.",
+  "searchMaps": "Caută hărți",
+  "showMoreLeft": "Arată mai mult (mai sunt {{left}})",
+  "somethingWentWrong": "Ceva n-a mers.",
+  "somethingWentWrongReading": "Ceva n-a mers la citirea hărții.",
+  "text": "{{players}} · {{mins}}{{thoughts}}",
+  "mapIsntGameMore": "Harta asta nu mai e în jocul tău.",
+  "mapIsntComputer": "Harta asta nu e pe calculatorul ăsta",
+  "n3dViewStopped": "Vederea 3D s-a oprit",
+  "fileIsntGame": "Fișierul {{wads}} nu e în jocul tău.",
+  "texturesMissingList_one": "Lipsește {{count}} textură: {{list}}{{more}}. Apare ca tablă de șah magenta.",
+  "texturesMissingList_few": "Lipsesc {{count}} texturi: {{list}}{{more}}. Apar ca tablă de șah magenta.",
+  "texturesMissingList_other": "Lipsesc {{count}} de texturi: {{list}}{{more}}. Apar ca tablă de șah magenta.",
+  "testRoomNoNav": "Camera de test n-are nav.",
+  "testRoomNoKnowledge": "Camera de test n-are cunoștințe.",
+  "filesArentGame": "Fișierele astea nu sunt în jocul tău: {{list}}.",
+  "mapFileNoSurfaces": "Fișierul hărții n-are suprafețe de desenat. Poate e neterminat sau deteriorat.",
+  "mapsEntitiesCouldntRead": "Entitățile hărții nu s-au putut citi, așa că spawnurile și ușile nu apar.",
+  "recordingGetMapOpen": "Înregistrarea e pe {{map}}. Ia harta, apoi deschide din nou înregistrarea.",
+  "tools": "Instrumente",
+  "toolsWorkComputerRunning": "Instrumentele merg pe calculatorul pe care rulează Loner-Strike.",
+  "wasdMoveShiftFaster": "WASD te miști · Shift mai repede · Click selectezi · Esc eliberezi",
+  "cameraGameUnitsX": "Unde e camera, în unități de joc (x y z), și încotro se uită",
+  "botThoughts": " · cu gândurile boților",
+  "computersGraphicsStoppedDrawing": "Placa video a calculatorului a încetat să deseneze harta. Se poate întâmpla după sleep sau după o actualizare de driver.",
+  "systemCantShow3d": "Sistemul tău nu poate afișa 3D",
+  "lonerStrikeCouldntStart": "Loner-Strike n-a putut porni desenarea 3D pe calculatorul ăsta. De obicei rezolvă o actualizare de sistem sau de drivere video.",
+  "dragTurnRightDrag": "Trage ca să rotești · Trage cu click dreapta ca să muți · Rotița pentru zoom · Click ca să selectezi",
+  "clickViewLookAround": "Dă click pe vedere ca să te uiți în jur",
+  "dragMoveScrollZoom": "Trage ca să muți · Rotița pentru zoom · Click ca să selectezi",
+  "unknownMap": "hartă necunoscută",
+  "cameraOrbit": "Orbită",
+  "cameraFly": "Zbor",
+  "cameraTop": "De sus",
+  "atPoint": "la {{point}}",
+  "damagedKnowledge": "Fișierul de cunoștințe al hărții nu s-a putut citi. Poate e deteriorat; dacă joci harta cu boți, se reface.",
+  "damagedRecording": "Înregistrarea nu s-a putut citi. Poate e trunchiată sau deteriorată."
+}

@@ -1,0 +1,62 @@
+{
+  "aiAgents": "Agen AI",
+  "changeFailed": "Gagal mengubah setting itu.",
+  "changes": {
+    "ask": "Izinkan agen AI mengubah sesuatu? Mereka jadi bisa mengedit map dan nav di Alat serta memulai, menghentikan dan mengubah server kamu. Kamu akan ditanya di sini sebelum apa pun yang menimpa file atau menghentikan orang yang sedang main.",
+    "label": "Izinkan agen AI mengubah sesuatu",
+    "note": "Mengedit map dan nav, memulai dan menghentikan server. Kamu ditanya dulu sebelum apa pun yang menimpa file atau menghentikan orang yang sedang main.",
+    "title": "Izinkan perubahan"
+  },
+  "clear": "Bersihkan",
+  "clearing": "Membersihkan…",
+  "connect": {
+    "note": "Nonaktif kecuali kamu mengaktifkannya. Agen cuma bisa melihat sampai kamu juga mengizinkan perubahan.",
+    "title": "Izinkan agen AI terhubung"
+  },
+  "copiedInto": "Disalin. Tempel ke {{where}}.",
+  "copiedTerminal": "Disalin. Tempel di terminal.",
+  "copy": "Salin",
+  "copyFailed": "Gagal menyalin. Pilih teksnya dan salin manual.",
+  "didnTWork": "Tidak berhasil",
+  "done": "Selesai",
+  "intro": "Izinkan agen coding seperti Claude Code memakai Alat (Beta) Loner-Strike: membaca map, mengecek apakah map cocok untuk bot, membangun di editor map, memperbaiki nav, menjalankan server kamu. Cuma program di komputer ini yang punya token yang bisa terhubung.",
+  "limits": {
+    "secrets": "Password, token dan key tidak pernah ditampilkan ke agen.",
+    "text": "Agen bisa melakukan apa yang bisa kamu lakukan di app, dengan aturan halaman yang sama. Kamu ditanya di sini dulu sebelum apa pun yang menghapus, melepas, kick atau ban pemain, menghentikan server yang ada pemainnya, menutup game kamu, atau membuat sesuatu jadi publik atau online. Ini tetap hanya bisa kamu lakukan:",
+    "title": "Yang tidak bisa dilakukan agen"
+  },
+  "loadFailed": "Gagal memuat setting ini.",
+  "log": {
+    "note": "Sejak Loner-Strike dibuka, yang terbaru di atas.",
+    "title": "Yang dilakukan agen"
+  },
+  "making": "Membuat…",
+  "notAllowed": "Tidak diizinkan",
+  "nothingYet": "Belum ada apa-apa.",
+  "saving": "Menyimpan setting…",
+  "setup": {
+    "agent": "Agen kamu",
+    "http": "Untuk agen yang tidak bisa menjalankan program, atau kalau kamu lebih suka HTTP. Alamat dan token-nya ada di setup: aktifkan “Pakai token yang sama setelah restart” di bawah, atau salin lagi setelah tiap restart.",
+    "movingPort": "Memindahkan ke port baru…",
+    "note": "Siapkan sekali saja. Setup biasa menjalankan bridge Loner-Strike, yang menemukan app sendiri, jadi tetap jalan setelah restart.",
+    "port": "Port untuk agen AI",
+    "portRange": "Pilih port dari 1024 sampai 65535.",
+    "title": "Hubungkan agen",
+    "httpInstead": "Hubungkan lewat HTTP dengan token sebagai gantinya"
+  },
+  "token": {
+    "keep": "Pakai token yang sama setelah restart",
+    "keepNote": "Untuk setup HTTP. Nonaktif: token baru tiap kali Loner-Strike dibuka, jadi token lama berhenti jalan sendiri.",
+    "made": "Token baru dibuat.",
+    "makingLong": "Membuat token baru…",
+    "new": "Token baru",
+    "newAsk": "Buat token baru? Setup HTTP dengan token lama berhenti jalan sampai kamu menyalin setup-nya lagi. Bridge stdio mengambil yang baru sendiri.",
+    "portLabel": "Port",
+    "tokenLabel": "Token:",
+    "hide": "Sembunyikan",
+    "show": "Tampilkan"
+  },
+  "turningOff": "Mematikan agen AI…",
+  "turningOn": "Mengaktifkan agen AI…",
+  "unreachable": "Tidak bisa terhubung ke app."
+}

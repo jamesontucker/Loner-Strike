@@ -1,0 +1,19 @@
+{
+  "anglesWatched": "Mga anggulong binabantayan",
+  "sees": "Nakikita",
+  "corners": "Mga kanto",
+  "areas_one": "{{count}} area",
+  "areas_other": "{{count}} area",
+  "hp": "{{name}} · {{hp}} hp",
+  "likeGameLightColors": "Gaya ng game: ang ilaw, kulay, langit, tubig at mga transparent na parte gaya ng pagguhit ng Counter-Strike, kasama ang sariling brightness at gamma settings ng game mo. Maliwanag: pareho, pero mas maliwanag, para masilip ang madidilim na sulok.",
+  "look": "Itsura",
+  "openAround": "Bukas sa paligid",
+  "reading": "Binabasa ang {{map}}…",
+  "preparedNewerLonerStrike": "Inihanda ito ng mas bagong Loner-Strike. I-update ang app para matingnan ito.",
+  "unitsAverage": "{{round}} unit ang average",
+  "damagedMap": "Hindi mabasa ang 3D data ng map na ito. Baka sira ang map file.",
+  "navArea": "Nav area {{id}}",
+  "navAreaPlace": "Nav area {{id}} · {{place}}",
+  "lookGame": "Gaya ng game",
+  "lookBright": "Maliwanag"
+}

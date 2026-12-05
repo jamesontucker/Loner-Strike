@@ -1,0 +1,76 @@
+{
+  "post": {
+    "couldntReachTheApp": "Tətbiqə qoşulmaq alınmadı."
+  },
+  "useCopy": {
+    "lostTrackOfTheCopy": "Kopyalamanın izi itdi. Nəyin çatdığını serverin xəritələrində yoxlayın.",
+    "copied": "Kopyalandı.",
+    "couldntCopyThoseMaps": "Həmin xəritələri kopyalamaq alınmadı.",
+    "stopping": "Dayandırılır…"
+  },
+  "copyProgress": {
+    "copyingMaps": "Xəritələr kopyalanır…",
+    "stop": "Dayandır",
+    "mapsAlreadyCopiedStayOn": "Artıq kopyalanmış xəritələr serverdə qalır."
+  },
+  "copyToServers": {
+    "copyToAServer": "{{map}} xəritəsini serverə kopyala",
+    "theMapGoesWithWhat": "Xəritə ona lazım olanlarla gedir (teksturlar, səma, modellər, səslər, botların faylı). Serverdə artıq olan fayllar olduğu kimi qalır.",
+    "lookingAtYourServers": "Serverlərinizə baxılır…",
+    "youHaveNoServersThat": "Hələ qurulmuş serveriniz yoxdur.",
+    "servers": "Serverlər",
+    "hasIt": "Var",
+    "notInYourGame": "Oyununuzda yoxdur",
+    "conditionZero": "Condition Zero",
+    "cs16": "CS 1.6",
+    "isAConditionZeroMap": "{{map}} Condition Zero xəritəsidir. Adətən CS 1.6-da işləyir, amma yükləndiyini yoxlayın.",
+    "copy": "Kopyala",
+    "close": "Bağla",
+    "copyToServers_one": "{{count}} serverə kopyala",
+    "copyToServers_other": "{{count}} serverə kopyala"
+  },
+  "copyFromGame": {
+    "copyingMapsTo": "Xəritələr kopyalanır: {{name}}…",
+    "copyMapsFromYourGame": "Oyununuzdan xəritələri kopyala",
+    "mapsInYourGameThat": "Oyununuzda olan, amma {{name}} serverində hələ olmayan xəritələr. Hər biri ona lazım olanlarla gedir; serverdə artıq olan fayllar olduğu kimi qalır.",
+    "lookingAtYourMaps": "Xəritələrinizə baxılır…",
+    "hasEveryMapYourGame": "{{name}} serverində oyununuzdakı bütün xəritələr var.",
+    "searchYourMaps": "Xəritələrinizdə axtar",
+    "searchMaps": "Xəritə axtar",
+    "mapType": "Xəritə növü",
+    "selectAll": "Hamısını seç",
+    "clear": "Təmizlə",
+    "noMapsPickedYet": "Hələ xəritə seçilməyib",
+    "yourMaps": "Xəritələriniz",
+    "conditionZero": "Condition Zero · ",
+    "noMapsMatch": "Uyğun xəritə yoxdur.",
+    "conditionZeroMapsUsuallyWork": "Condition Zero xəritələri adətən CS 1.6-da işləyir, amma yükləndiklərini yoxlayın.",
+    "copy": "Kopyala",
+    "copying": "Kopyalanır…",
+    "close": "Bağla",
+    "pickedSize_one": "{{count}} xəritə, {{size}}",
+    "pickedSize_other": "{{count}} xəritə, {{size}}",
+    "copyMaps_one": "{{count}} xəritəni kopyala",
+    "copyMaps_other": "{{count}} xəritəni kopyala"
+  },
+  "copyNote": {
+    "playersDownloadEachMapThe": "Oyunçular hər xəritəni ilk oynananda endirir. Serverdə «Sürətli endirmə» olmasa («Rotasiya və digərləri > Sürətli endirmə»), böyük kolleksiyalar yavaş endirilir."
+  },
+  "cats": {
+    "recentlyPlayed": "Son oynanılanlar",
+    "bombDefusal": "Bomba zərərsizləşdirmə",
+    "hostageRescue": "Girov xilası",
+    "jailbreak": "Jailbreak",
+    "zombie": "Zombi",
+    "racing": "Yarış",
+    "arenaFun": "Arena və əyləncə",
+    "all": "Hamısı",
+    "favorites": "Seçilmişlər",
+    "objectives": "Tapşırıqlar",
+    "surf": "Surf",
+    "other": "Digər"
+  },
+  "busy": {
+    "copyingMap": "Kopyalanır: {{map}}…"
+  }
+}

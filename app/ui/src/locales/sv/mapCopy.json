@@ -1,0 +1,76 @@
+{
+  "post": {
+    "couldntReachTheApp": "Kunde inte nå appen."
+  },
+  "useCopy": {
+    "lostTrackOfTheCopy": "Kan inte längre följa kopieringen. Kontrollera serverns banor för att se vad som kom fram.",
+    "copied": "Kopierat.",
+    "couldntCopyThoseMaps": "Kunde inte kopiera de banorna.",
+    "stopping": "Stoppar…"
+  },
+  "copyProgress": {
+    "copyingMaps": "Kopierar banor…",
+    "stop": "Stoppa",
+    "mapsAlreadyCopiedStayOn": "Banor som redan har kopierats blir kvar på servern."
+  },
+  "copyToServers": {
+    "copyToAServer": "Kopiera {{map}} till en server",
+    "theMapGoesWithWhat": "Banan kopieras med allt den behöver (texturer, himmel, modeller, ljud, bottarnas fil). Filer som en server redan har lämnas som de är.",
+    "lookingAtYourServers": "Tittar på dina servrar…",
+    "youHaveNoServersThat": "Du har inga servrar som är konfigurerade än.",
+    "servers": "Servrar",
+    "hasIt": "Har den",
+    "notInYourGame": "Inte i ditt spel",
+    "conditionZero": "Condition Zero",
+    "cs16": "CS 1.6",
+    "isAConditionZeroMap": "{{map}} är en Condition Zero-bana. Den brukar fungera på CS 1.6, men kontrollera att den laddar.",
+    "copy": "Kopiera",
+    "close": "Stäng",
+    "copyToServers_one": "Kopiera till {{count}} server",
+    "copyToServers_other": "Kopiera till {{count}} servrar"
+  },
+  "copyFromGame": {
+    "copyingMapsTo": "Kopierar banor till {{name}}…",
+    "copyMapsFromYourGame": "Kopiera banor från ditt spel",
+    "mapsInYourGameThat": "Banor i ditt spel som {{name}} inte har än. Varje bana kopieras med allt den behöver; filer som servern redan har lämnas som de är.",
+    "lookingAtYourMaps": "Tittar på dina banor…",
+    "hasEveryMapYourGame": "{{name}} har alla banor som ditt spel har.",
+    "searchYourMaps": "Sök bland dina banor",
+    "searchMaps": "Sök banor",
+    "mapType": "Bantyp",
+    "selectAll": "Markera alla",
+    "clear": "Rensa",
+    "noMapsPickedYet": "Inga banor valda än",
+    "yourMaps": "Dina banor",
+    "conditionZero": "Condition Zero · ",
+    "noMapsMatch": "Inga banor matchar.",
+    "conditionZeroMapsUsuallyWork": "Condition Zero-banor brukar fungera på CS 1.6, men kontrollera att de laddar.",
+    "copy": "Kopiera",
+    "copying": "Kopierar…",
+    "close": "Stäng",
+    "pickedSize_one": "{{count}} bana, {{size}}",
+    "pickedSize_other": "{{count}} banor, {{size}}",
+    "copyMaps_one": "Kopiera {{count}} bana",
+    "copyMaps_other": "Kopiera {{count}} banor"
+  },
+  "copyNote": {
+    "playersDownloadEachMapThe": "Spelarna laddar ner varje bana första gången den spelas. Stora samlingar laddas ner långsamt om inte servern har snabba nedladdningar (”Rotation & extra > Snabba nedladdningar”)."
+  },
+  "cats": {
+    "recentlyPlayed": "Nyligen spelade",
+    "bombDefusal": "Bombdesarmering",
+    "hostageRescue": "Gisslanräddning",
+    "jailbreak": "Jailbreak",
+    "zombie": "Zombie",
+    "racing": "Racing",
+    "arenaFun": "Arena & kul",
+    "all": "Alla",
+    "favorites": "Favoriter",
+    "objectives": "Uppdrag",
+    "surf": "Surf",
+    "other": "Övrigt"
+  },
+  "busy": {
+    "copyingMap": "Kopierar {{map}}…"
+  }
+}

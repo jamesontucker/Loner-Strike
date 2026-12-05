@@ -1,0 +1,79 @@
+{
+  "post": {
+    "couldntReachTheApp": "Nepodarilo sa spojiť s aplikáciou."
+  },
+  "useCopy": {
+    "lostTrackOfTheCopy": "Stav kopírovania už nie je známy. V mapách servera skontroluj, čo dorazilo.",
+    "copied": "Skopírované.",
+    "couldntCopyThoseMaps": "Tie mapy sa nepodarilo skopírovať.",
+    "stopping": "Zastavovanie…"
+  },
+  "copyProgress": {
+    "copyingMaps": "Kopírovanie máp…",
+    "stop": "Zastaviť",
+    "mapsAlreadyCopiedStayOn": "Už skopírované mapy na serveri zostanú."
+  },
+  "copyToServers": {
+    "copyToAServer": "Skopírovať mapu {{map}} na server",
+    "theMapGoesWithWhat": "Mapa sa skopíruje so všetkým, čo potrebuje (textúry, obloha, modely, zvuky, súbor botov). Súbory, ktoré server už má, zostanú, ako sú.",
+    "lookingAtYourServers": "Prezeranie tvojich serverov…",
+    "youHaveNoServersThat": "Zatiaľ nemáš žiadne nastavené servery.",
+    "servers": "Servery",
+    "hasIt": "Má ju",
+    "notInYourGame": "Nie je v tvojej hre",
+    "conditionZero": "Condition Zero",
+    "cs16": "CS 1.6",
+    "isAConditionZeroMap": "Mapa {{map}} je z Condition Zero. V CS 1.6 zvyčajne funguje, ale over, že sa načíta.",
+    "copy": "Kopírovať",
+    "close": "Zavrieť",
+    "copyToServers_one": "Skopírovať na {{count}} server",
+    "copyToServers_few": "Skopírovať na {{count}} servery",
+    "copyToServers_other": "Skopírovať na {{count}} serverov"
+  },
+  "copyFromGame": {
+    "copyingMapsTo": "Kopírovanie máp na server {{name}}…",
+    "copyMapsFromYourGame": "Skopírovať mapy z tvojej hry",
+    "mapsInYourGameThat": "Mapy v tvojej hre, ktoré server {{name}} ešte nemá. Každá sa skopíruje so všetkým, čo potrebuje; súbory, ktoré server už má, zostanú, ako sú.",
+    "lookingAtYourMaps": "Prezeranie tvojich máp…",
+    "hasEveryMapYourGame": "Server {{name}} má všetky mapy, ktoré má tvoja hra.",
+    "searchYourMaps": "Hľadať v tvojich mapách",
+    "searchMaps": "Hľadať mapy",
+    "mapType": "Typ mapy",
+    "selectAll": "Vybrať všetko",
+    "clear": "Vymazať",
+    "noMapsPickedYet": "Zatiaľ nie sú vybrané žiadne mapy",
+    "yourMaps": "Tvoje mapy",
+    "conditionZero": "Condition Zero · ",
+    "noMapsMatch": "Žiadna mapa nezodpovedá.",
+    "conditionZeroMapsUsuallyWork": "Mapy z Condition Zero v CS 1.6 zvyčajne fungujú, ale over, že sa načítajú.",
+    "copy": "Kopírovať",
+    "copying": "Kopírovanie…",
+    "close": "Zavrieť",
+    "pickedSize_one": "{{count}} mapa, {{size}}",
+    "pickedSize_few": "{{count}} mapy, {{size}}",
+    "pickedSize_other": "{{count}} máp, {{size}}",
+    "copyMaps_one": "Skopírovať {{count}} mapu",
+    "copyMaps_few": "Skopírovať {{count}} mapy",
+    "copyMaps_other": "Skopírovať {{count}} máp"
+  },
+  "copyNote": {
+    "playersDownloadEachMapThe": "Hráči si každú mapu stiahnu, keď sa prvýkrát hrá. Veľké zbierky sa sťahujú pomaly, ak server nemá zapnuté rýchle sťahovanie („Rotácia a extra > Rýchle sťahovanie“)."
+  },
+  "cats": {
+    "recentlyPlayed": "Nedávno hrané",
+    "bombDefusal": "Zneškodnenie bomby",
+    "hostageRescue": "Záchrana rukojemníkov",
+    "jailbreak": "Jailbreak",
+    "zombie": "Zombie",
+    "racing": "Preteky",
+    "arenaFun": "Arény a zábava",
+    "all": "Všetko",
+    "favorites": "Obľúbené",
+    "objectives": "Ciele",
+    "surf": "Surf",
+    "other": "Ostatné"
+  },
+  "busy": {
+    "copyingMap": "Kopírovanie mapy {{map}}…"
+  }
+}

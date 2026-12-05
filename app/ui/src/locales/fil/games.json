@@ -1,0 +1,39 @@
+{
+  "botNote": {
+    "great": "Magaling dito ang mga bot",
+    "ok": "Pwede na ang mga bot",
+    "weak": "Mas maganda kasama ang kaibigan",
+    "none": "Solo, walang bot"
+  },
+  "botRatingInfo": "Gaano kagaling maglaro ang mga bot sa bawat mode. May mga mode na gawa para sa tao, kaya mahina o wala ang mga bot doon.",
+  "botStyle": {
+    "0": "Original",
+    "4": "Lobby ng mga baguhan",
+    "1": "Pub server",
+    "8": "Halo-halong lobby",
+    "9": "Comshop",
+    "2": "Matchmaking",
+    "10": "Mga oldies",
+    "3": "Mga beterano",
+    "5": "Seryoso",
+    "7": "Mga diyos",
+    "6": "Mga hacker"
+  },
+  "botStyleNote": {
+    "0": "Ang stock na bot ng game, walang binago: parang robot at predictable",
+    "4": "Mga baguhan: mabagal mag-react, spray nang spray at madalas magmintis",
+    "1": "Karaniwang public server: ilang matalas, karamihan karaniwan, may ilang mahina",
+    "8": "Magkakaiba lahat, mula baguhan hanggang sobrang galing. Hawak ng suki ang level niya",
+    "9": "Barkada sa comshop: lahat ng level, maraming asaran, at sama-samang naglalaro",
+    "2": "Solidong player na nagtutulungan bilang team",
+    "3": "Bihasa: mabilis, tumpak, maiikling burst",
+    "10": "Magaling mag-aim, mabagal at sistematiko. Madalas mag-camp at bihirang magsalita",
+    "5": "Sobrang galing at nakatutok. Nagba-bunnyhop sa pagitan ng laban",
+    "6": "Server ng mga hacker: lahat nandadaya (wallhack, aimbot, spinbot, triggerbot), kanya-kanyang paraan",
+    "7": "Lahat naka-max. Halos bawat bala na malapit sa iyo ay headshot"
+  },
+  "botsNote": {
+    "waiting": "Sasali ang mga bot kapag may sumali",
+    "playing": "{{bots}} sa {{target}} ang naglalaro"
+  }
+}

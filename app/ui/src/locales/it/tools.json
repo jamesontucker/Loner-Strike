@@ -1,0 +1,171 @@
+{
+  "mapGameDoesnt": "una mappa che il tuo gioco non ha",
+  "recordingCsvFilePer": "Una registrazione è un file .csv per partita, scritto dal plugin gm_simrec mentre gira il simulatore. Aprine una con il pulsante «Apri una registrazione…».",
+  "recordingCsvFilePerFolder": "Una registrazione è un file .csv per partita, scritto dal plugin gm_simrec mentre gira il simulatore. Aprine una con il pulsante «Apri una registrazione…», oppure mettile in <folder>{{folder}}</folder> e compariranno qui.",
+  "backRecordings": "Torna alle registrazioni",
+  "beta": "Beta",
+  "camera": "Telecamera",
+  "clickWatch": "{{file}}: fai clic per guardarla",
+  "couldntListRecordings": "Impossibile elencare le registrazioni.",
+  "couldntOpen": "Impossibile aprire la mappa {{map}}",
+  "couldntOpenFile": "Impossibile aprire quel file.",
+  "couldntOpenRecording": "Impossibile aprire questa registrazione",
+  "facing": "{{xyz}} · rivolto a {{degrees}}°",
+  "getMap": "Scarica la mappa",
+  "groups": {
+    "create": {
+      "label": "Crea",
+      "blurb": "Costruisci le tue mappe, modalità di gioco, creature e plugin."
+    },
+    "mapTools": {
+      "label": "Strumenti per le mappe",
+      "blurb": "Prepara qualsiasi mappa per bot e giocatori: sistema quello che manca, insegnala ai bot, dai un nome alle zone, crea il suo radar."
+    },
+    "personalize": {
+      "label": "Personalizza",
+      "blurb": "Rendi tuo il gioco: il tuo mirino e i tuoi tasti, chi sono i bot, il tuo spray."
+    },
+    "watch": {
+      "label": "Guarda e analizza",
+      "blurb": "Esplora le mappe, guarda partite dei bot e demo, sfoglia texture e modelli."
+    },
+    "share": {
+      "label": "Condividi",
+      "blurb": "Trova quello che altri hanno creato con Loner-Strike e condividi il tuo."
+    }
+  },
+  "lonerStrikeCantFind": "Loner-Strike non trova ancora nessuna mappa nel tuo gioco. Aggiungine qualcuna da «Scarica altro» o dalla pagina «Mappe», poi torna qui per guardarci dentro.",
+  "makeOwnMapsModes": "Crea le tue mappe e modalità, prepara qualsiasi mappa per i bot e rendi tuo il gioco. L'editor di mappe e gli Studio sono in beta.",
+  "min": "{{round}} min",
+  "minS": "{{floor}} min {{sec}} s",
+  "sec": "{{sec}} s",
+  "botsCount_one": "{{n}} bot",
+  "botsCount_other": "{{n}} bot",
+  "playersCount_one": "{{n}} giocatore",
+  "playersCount_other": "{{n}} giocatori",
+  "killsPart_one": " · {{n}} kill",
+  "killsPart_other": " · {{n}} kill",
+  "noMapsMatch": "Nessuna mappa corrisponde a «{{query}}».",
+  "noMapsYet": "Ancora nessuna mappa",
+  "noRecordingsYet": "Ancora nessuna registrazione",
+  "notAvailable": "Non disponibile.",
+  "nothingShow": "Niente da mostrare",
+  "computer": "Solo sul computer",
+  "openRecording": "Apri una registrazione…",
+  "openMapSimulator": "Apri il simulatore mappe",
+  "opening": "Apertura…",
+  "openingRecording": "Apertura di una registrazione…",
+  "otherMap": "Altra mappa",
+  "otherRecording": "Altra registrazione",
+  "pickMapLookInside": "Scegli una mappa da esplorare",
+  "readingMap": "Lettura della mappa…",
+  "readingRecording": "Lettura della registrazione…",
+  "recordingNewestFirstClickOne_one": "{{count}} registrazione, dalla più recente. Fai clic su una per guardarla.",
+  "recordingNewestFirstClickOne_other": "{{count}} registrazioni, dalla più recente. Fai clic su una per guardarla.",
+  "registry": {
+    "editor": {
+      "label": "Editor di mappe",
+      "blurb": "Costruisci le tue mappe con i brush, come in Hammer, in un'unica vista 3D."
+    },
+    "studio": {
+      "label": "Studio delle modalità",
+      "blurb": "Crea una modalità di gioco con nodi e fili, poi provala con i bot e guardala in azione."
+    },
+    "creatures": {
+      "label": "Studio delle creature",
+      "blurb": "Crea le creature che le modalità ti lanciano contro: zombie, alieni, torrette e boss, con le loro ondate."
+    },
+    "plugins": {
+      "label": "Studio dei plugin",
+      "blurb": "Scrivi plugin AMX Mod X con suggerimenti e documentazione, poi provali nel tuo gioco con un clic."
+    },
+    "doctor": {
+      "label": "Dottore mappe",
+      "blurb": "Trova texture, modelli, suoni, lista dei download o nav mancanti di una mappa senza giocarla, e sistemali."
+    },
+    "health": {
+      "label": "Simulatore mappe",
+      "blurb": "I bot giocano una partita su una mappa per qualche minuto; un report mostra dove combattono, cadono, si bloccano o non vanno mai."
+    },
+    "navfix": {
+      "label": "Correttore nav",
+      "blurb": "Sistema dove possono camminare i bot: aggiungi le travi e le sporgenze che hanno mancato, collega le aree, segna le cadute."
+    },
+    "callouts": {
+      "label": "Callout",
+      "blurb": "Dai un nome alle zone di una mappa, così i bot dicono dove si trovano e capiscono dove intendi tu."
+    },
+    "radar": {
+      "label": "Creatore di radar",
+      "blurb": "Crea il radar (overview) di una mappa: l'immagine dall'alto che vedono gli spettatori e chi guarda via HLTV, disegnata dalla mappa."
+    },
+    "playercfg": {
+      "label": "Mirino e config",
+      "blurb": "Crea mirino, tasti, impostazioni del mouse e della connessione, con il mirino disegnato dal vivo."
+    },
+    "people": {
+      "label": "Personalità dei bot",
+      "blurb": "Decidi chi sono i bot: tipi di personalità, come giocano e parlano, e i nomi degli habitué."
+    },
+    "spray": {
+      "label": "Creatore di spray",
+      "blurb": "Crea il tuo spray in gioco da immagini, scritte e adesivi, e guardalo come lo disegna il gioco."
+    },
+    "map": {
+      "label": "Visualizzatore mappe",
+      "blurb": "Esplora una mappa: spawn, porte, trigger, il nav dei bot e quello che hanno imparato."
+    },
+    "replay": {
+      "label": "Replay",
+      "blurb": "Guarda una partita registrata dei bot: dove è andato ogni bot, perché e dove è caduto."
+    },
+    "demos": {
+      "label": "Demo",
+      "blurb": "Le tue demo registrate e quelle HLTV dei tuoi server: cosa contengono, rinomina, elimina, guarda."
+    },
+    "assets": {
+      "label": "Texture e modelli",
+      "blurb": "Sfoglia tutte le texture e i modelli del tuo gioco, aggiungi i tuoi o scaricane altri."
+    },
+    "community": {
+      "label": "Community",
+      "blurb": "Trova mappe, modalità e altro creati con Loner-Strike e provali con un clic; pubblica i tuoi."
+    }
+  },
+  "replaysComeMapSimulator": "I replay vengono dal Simulatore mappe: i bot giocano una mappa e tu guardi dove sono andati.",
+  "searchMaps": "Cerca mappe",
+  "showMoreLeft": "Mostra altro (ne restano: {{left}})",
+  "somethingWentWrong": "Qualcosa è andato storto.",
+  "somethingWentWrongReading": "Qualcosa è andato storto nella lettura di questa mappa.",
+  "text": "{{players}} · {{mins}}{{thoughts}}",
+  "mapIsntGameMore": "Quella mappa non è più nel tuo gioco.",
+  "mapIsntComputer": "Quella mappa non è su questo computer",
+  "n3dViewStopped": "La vista 3D si è fermata",
+  "fileIsntGame": "Il file {{wads}} non è nel tuo gioco.",
+  "texturesMissingList_one": "Manca {{count}} texture: {{list}}{{more}}. Compare come una scacchiera magenta.",
+  "texturesMissingList_other": "Mancano {{count}} texture: {{list}}{{more}}. Compaiono come una scacchiera magenta.",
+  "testRoomNoNav": "La stanza di prova non ha un nav.",
+  "testRoomNoKnowledge": "La stanza di prova non ha conoscenza della mappa.",
+  "filesArentGame": "Questi file non sono nel tuo gioco: {{list}}.",
+  "mapFileNoSurfaces": "Questo file di mappa non ha superfici da disegnare. Potrebbe essere incompleto o danneggiato.",
+  "mapsEntitiesCouldntRead": "Impossibile leggere le entità di questa mappa, quindi spawn e porte non vengono mostrati.",
+  "recordingGetMapOpen": "Questa registrazione è della mappa {{map}}. Scarica la mappa, poi apri di nuovo la registrazione.",
+  "tools": "Strumenti",
+  "toolsWorkComputerRunning": "Gli strumenti funzionano sul computer su cui gira Loner-Strike.",
+  "wasdMoveShiftFaster": "WASD per muoverti · Maiusc più veloce · Clic per selezionare · Esc per rilasciare",
+  "cameraGameUnitsX": "Dove si trova la telecamera, in unità di gioco (x y z), e in che direzione guarda",
+  "botThoughts": " · con i pensieri dei bot",
+  "computersGraphicsStoppedDrawing": "La grafica del tuo computer ha smesso di disegnare la mappa. Può succedere dopo la sospensione o un aggiornamento dei driver.",
+  "systemCantShow3d": "Il tuo sistema non può mostrare il 3D",
+  "lonerStrikeCouldntStart": "Loner-Strike non è riuscito ad avviare il disegno 3D su questo computer. Di solito si risolve aggiornando il sistema o i driver grafici.",
+  "dragTurnRightDrag": "Trascina per ruotare · Trascina col destro per spostarti · Rotella per lo zoom · Clic per selezionare",
+  "clickViewLookAround": "Fai clic sulla vista per guardarti intorno",
+  "dragMoveScrollZoom": "Trascina per spostarti · Rotella per lo zoom · Clic per selezionare",
+  "unknownMap": "mappa sconosciuta",
+  "cameraOrbit": "Orbita",
+  "cameraFly": "Volo",
+  "cameraTop": "Dall'alto",
+  "atPoint": "in {{point}}",
+  "damagedKnowledge": "Impossibile leggere il file di conoscenza di questa mappa. Potrebbe essere danneggiato; giocando la mappa con i bot viene ricostruito.",
+  "damagedRecording": "Impossibile leggere questa registrazione. Potrebbe essere troncata o danneggiata."
+}

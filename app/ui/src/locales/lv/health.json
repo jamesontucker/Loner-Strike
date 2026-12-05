@@ -68,6 +68,7 @@
   "noBotCame": "{{round}} {{round2}}: šeit neviens bots neatnāca",
   "nobodyWentTo": "Neviens negāja uz: {{join}}.",
   "noneYetRunSimulation": "Vēl nav. Palaid simulāciju augstāk, un tās atskaite parādīsies šeit kopā ar ierakstu, ko var skatīties rīkā „Atkārtojums”.",
+  "loaded": "Ielādēts",
   "notLoaded": "Nav ielādēts",
   "nothingRecordedLayerReport": "Šim slānim nekas nav ierakstīts (atskaite no laika pirms šī slāņa, vai nebija cīņu).",
   "of": "{{botsSeen}} no {{botsWanted}}",

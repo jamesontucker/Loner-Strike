@@ -1,0 +1,196 @@
+{
+  "method": {
+    "lan": {
+      "name": "Bu şəbəkə",
+      "blurb": "Eyni otaqda və ya eyni Wi-Fi-da olan dostlar",
+      "tag": "LAN-parti"
+    },
+    "direct": {
+      "name": "Birbaşa",
+      "blurb": "Routeriniz portu özü açır. Ən yaxşı ping, heç nə quraşdırmaq lazım deyil",
+      "tag": "UPnP"
+    },
+    "playit": {
+      "blurb": "Pulsuz relay. Dostlar heç nə quraşdırmır"
+    },
+    "tailscale": {
+      "blurb": "Hamının qoşulduğu şəxsi şəbəkə"
+    },
+    "zerotier": {
+      "blurb": "Hamının qoşulduğu virtual LAN"
+    },
+    "radmin": {
+      "blurb": "Geymerlər üçün virtual LAN",
+      "tag": "Yalnız Windows"
+    },
+    "hamachi": {
+      "blurb": "Köhnə virtual LAN. 5 nəfərə qədər pulsuz"
+    }
+  },
+  "busy": {
+    "connect": "playit.gg-yə qoşulur…",
+    "disconnect": "playit.gg-dən ayrılır…",
+    "cancel": "Ləğv edilir…",
+    "start": "Paylaşma başladılır…",
+    "stop": "Paylaşma dayandırılır…",
+    "server": "Serveriniz yadda saxlanılır…",
+    "method": "Dostların qoşulma üsulu dəyişdirilir…",
+    "other": "İşlənir…"
+  },
+  "vlanInfo": {
+    "zerotier": "ZeroTier kompüterlərinizi internet üzərindən bir şəxsi şəbəkədə birləşdirir, ona görə oyununuz dostların LAN tabında eyni otaqdaymışsınız kimi görünür. Hamı onu quraşdırıb şəbəkənizə qoşulur.",
+    "radmin": "Radmin VPN Windows üçün pulsuz virtual LAN-dır, köhnə oyunlar üçün populyardır. Hamı onu quraşdırıb şəbəkənizə qoşulur, sonra oyununuz onların LAN tabında görünür.",
+    "hamachi": "Hamachi köhnə virtual LAN-dır, çoxları hələ də oyunlar üçün işlədir. Hamı şəbəkənizə ID və parolla qoşulur; pulsuz şəbəkələr 5 nəfər tutur."
+  },
+  "invite": {
+    "join": "{{game}} oyunuma qoşul.",
+    "joinNamed": "{{game}} oyunuma qoşul: «{{name}}».",
+    "lanTab": "Oyunda «Find Servers», sonra «LAN» aç və qoşul. Ya da konsolu (~) açıb yaz:",
+    "browser": "Bunu brauzerin ünvan sətrinə yapışdır, Steam oyunu açıb qoşulacaq:",
+    "console": "Ya da oyunda konsolu (~) açıb yaz:",
+    "password": "Parol: {{pw}}",
+    "firstTime": "İlk qoşulanda xəritələrim endirilir, bir dəqiqə çəkə bilər."
+  },
+  "copied": "Kopyalandı",
+  "copyFailed": "Kopyalamaq alınmadı. Mətni seçib özünüz kopyalayın.",
+  "noAddress": "Bu kompüterin şəbəkə ünvanını tapmaq alınmadı.",
+  "which": {
+    "title": "Sizin oyununuz və ya ayrıca server",
+    "yours": "Dostlar oynadığınız oyuna qoşulur: serveriniz sizin oyununuzdur. Çıxanda, oyunu dəyişəndə və ya oyununuz çökəndə hamı düşür.",
+    "dedicated": "Böyük qrup və ya bütöv axşam üçün ayrıca server (dedicated) işə salın: o, bu kompüterdə və ya icarə maşında öz-özünə işləyir, siz isə hamı kimi oynayırsınız.",
+    "make": "Ayrıca server yarat",
+    "which": "Hansını seçməli?"
+  },
+  "changeFailed": "Paylaşmanı dəyişmək alınmadı. Yenidən cəhd edin.",
+  "unreachable": "Tətbiqə qoşulmaq alınmadı.",
+  "opening": "Routerdən portu açması istənilir…",
+  "closing": "Routerdə port bağlanır…",
+  "titleServer": "Kim qoşula bilər",
+  "title": "Dostlarla oyna",
+  "notInVersion": "Paylaşma tətbiqin bu versiyasında hələ yoxdur.",
+  "loadFailed": "Dostların qoşulma üsulunu yükləmək alınmadı.",
+  "vlan": {
+    "intro": "Əvvəlcə {{app}} açıq olsun və şəbəkəmə qoşul ({{site}}).",
+    "install": "{{app}} quraşdır",
+    "running": "İşləyir.",
+    "download": "Bu kompüterə və hər dostun kompüterinə <link>{{app}} endirin</link> (pulsuz).",
+    "make": "Şəbəkə yaradın və paylaşın",
+    "start": "Oyununuzu başladın",
+    "seeLan": "Eyni {{app}} şəbəkəsində dostlar serverinizi <b>Find Servers</b> pəncərəsinin <b>LAN</b> tabında görür və ya aşağıdakı ünvanı işlədir.",
+    "zerotierHint": "my.zerotier.com saytında pulsuz şəbəkə yaradın, ZeroTier tətbiqindən Network ID ilə ona qoşulun və ID-ni dostlara göndərin. Qoşulanda onları şəbəkənin üzv siyahısında təsdiqləyin.",
+    "radminMac": "Radmin VPN yalnız Windows-da işləyir, ona görə Mac-dan işləməyəcək.",
+    "radminHint": "Radmin VPN-də «Network» menyusundan «Create network» seçin, ad və parol verin və qoşulmaları üçün hər ikisini dostlarınıza göndərin.",
+    "hamachiFree": "Pulsuz plan hər şəbəkədə 5 nəfərə icazə verir.",
+    "hamachiHint": "Hamachi-də ID və parolla yeni şəbəkə yaradın və qoşulmaları üçün hər ikisini dostlarınıza göndərin."
+  },
+  "lan": {
+    "same": "Hamını eyni şəbəkəyə salın",
+    "sameNote": "Eyni Wi-Fi və ya eyni routerə kabellə qoşulma.",
+    "startServer": "Serveri başladın",
+    "startGame": "Oyununuzu başladın",
+    "mac": "Dost ilk dəfə qoşulanda Mac oyun (CrossOver) üçün gələn bağlantılara icazə verilsinmi deyə soruşa bilər: «Allow» düyməsini basın.",
+    "windows": "İlk dəfə Windows oyunu firewall-dan buraxmağı soruşa bilər: şəxsi şəbəkələrdə icazə verin. Dostlar yenə görmürsə, Windows bu Wi-Fi-ı ictimai saya bilər: «Settings > Network & internet» bölməsində Wi-Fi-ı açıb «Private network» seçin.",
+    "join": "Dostlar LAN tabından qoşulur",
+    "joinNote": "Counter-Strike-da <b>Find Servers</b> və <b>LAN</b> tabını açın, serveriniz oradadır.",
+    "joinNoteNamed": "Counter-Strike-da <b>Find Servers</b> və <b>LAN</b> tabını açın, serveriniz orada «{{name}}» adı ilə görünür."
+  },
+  "direct": {
+    "open": "Routerinizdə portu açın",
+    "openInfo": "Dostlar birbaşa kompüterinizə qoşulur, ona görə ping ən aşağı olur. Routerdə UPnP açıq olmalıdır və internet provayderiniz bir ünvanı müştərilər arasında bölürsə, işləmir.",
+    "note": "Loner-Strike routerinizdən oyun trafikini bu kompüterə yönləndirməyi istəyir (UPnP), dayandıranda və ya çıxanda yenidən bağlayır.",
+    "elsewhereServer": "Birbaşa qoşulma indi {{port}} portu üçün açıqdır. Burada başlatsanız, bu serverə keçəcək.",
+    "elsewhereGame": "Birbaşa qoşulma indi {{port}} portu üçün açıqdır. Burada başlatsanız, bu oyuna keçəcək.",
+    "stop": "Dayandır",
+    "stopping": "Dayandırılır…",
+    "start": "Başlat",
+    "asking": "Routerdən soruşulur…",
+    "shared": "İnternet bağlantınız ünvanını digər müştərilərlə bölür (mobil və bəzi fiber provayderlərdə tez-tez olur), ona görə dostlar sizə birbaşa qoşula bilmir. Əvəzində playit.gg işlədin.",
+    "send": "Ünvanınızı dostlara göndərin",
+    "sendNoteWho": "Bu, evinizin internet ünvanıdır, yalnız dostlarla paylaşın. «Kim qoşula bilər» bölməsində giriş parolu qoyun.",
+    "sendNoteServer": "Bu, evinizin internet ünvanıdır, yalnız dostlarla paylaşın. «Sizin serveriniz» bölməsində giriş parolu qoyun."
+  },
+  "playit": {
+    "account": "Pulsuz playit.gg hesabı yaradın",
+    "accountInfo": "playit.gg oyun trafikini öz serverlərindən keçirir, ona görə routerə toxunmursunuz və dostlar heç nə quraşdırmır. Ping relay-in məsafəsindən asılı olaraq «Birbaşa» variantından bir az yüksəkdir.",
+    "done": "Hazırdır.",
+    "signUp": "<link>playit.gg-də qeydiyyatdan keçin</link>, sonra göndərdikləri e-poçtu təsdiqləyin. Pulsuz plan kifayətdir.",
+    "connect": "Bu kompüteri hesabınıza qoşun",
+    "disconnect": "Ayır",
+    "disconnecting": "Ayrılır…",
+    "disconnectAsk": "Bu kompüter playit.gg-dən ayrılsın? Yenidən təsdiqləməli olacaqsınız.",
+    "retry": "Yenidən cəhd et",
+    "connecting": "Qoşulur…",
+    "approve": "Bu kompüteri təsdiqləmək üçün playit.gg-ni açın",
+    "comeBack": ", sonra geri qayıdın.",
+    "waitingApprove": "Təsdiqiniz gözlənilir…",
+    "waitingPage": "Səhifənin açılması gözlənilir…",
+    "cancel": "Ləğv et",
+    "canceling": "Ləğv edilir…",
+    "connectBtn": "playit.gg-yə qoşul",
+    "share": "Oyunu paylaşın",
+    "onlyOpen": "Paylaşma yalnız Loner-Strike açıq olanda işləyir.",
+    "onceConnected": "Bu kompüter qoşulandan sonra mövcuddur.",
+    "elsewhereServer": "playit.gg indi oyununuzu və ya başqa serveri paylaşır. Burada başlatsanız, bura keçəcək.",
+    "elsewhereGame": "playit.gg indi bir serveri paylaşır. Burada başlatsanız, bura keçəcək.",
+    "stopSharing": "Paylaşmanı dayandır",
+    "stopping": "Dayandırılır…",
+    "startSharing": "Paylaşmağa başla",
+    "starting": "Başladılır…"
+  },
+  "tailscale": {
+    "intro": "Əvvəlcə Tailscale açıq olsun və səninlə paylaşdığım şəbəkəyə daxil ol (tailscale.com/download).",
+    "install": "Bu kompüterə Tailscale quraşdırın",
+    "installInfo": "Tailscale cihazlarınız və dəvət etdiyiniz dostlar üçün şəxsi şəbəkədir. Oyununuza yalnız orada olanlar qoşula bilər; hər dost da Tailscale quraşdırır.",
+    "installed": "Quraşdırılıb.",
+    "download": "Tailscale-i endirin (pulsuz) və daxil olun.",
+    "turnOn": "Onu açın",
+    "connectedAs": "Qoşulub, ad: {{name}}.",
+    "openApp": "Tailscale tətbiqini açıb qoşulun.",
+    "openAppMac": "Tailscale tətbiqini menyu sətrindən açıb qoşulun.",
+    "openAppWindows": "Tailscale tətbiqini sistem trey-indən açıb qoşulun.",
+    "after": "Quraşdırandan sonra.",
+    "letIn": "Dostunuzu içəri buraxın",
+    "letInNote": "Dostunuz da Tailscale quraşdırır. Sonra <link>Tailscale admin konsolundan</link> bu kompüteri onunla paylaşın və ya onu şəbəkənizə dəvət edin."
+  },
+  "server": {
+    "pwRule": "Parollarda hərf, rəqəm, - və _ ola bilər.",
+    "savedFor": "Yadda saxlanıldı: {{name}}",
+    "savedServer": "Yadda saxlanıldı. Server başlayanda tətbiq olunur.",
+    "savedApplied": "Yadda saxlanıldı və oyuna tətbiq olundu",
+    "savedGame": "Yadda saxlanıldı. Oyun başlayanda tətbiq olunur.",
+    "title": "Sizin serveriniz",
+    "name": "Serverin adı",
+    "nameInfo": "Server siyahısında və hesab cədvəlində göstərilir.",
+    "namePlaceholder": "Məsələn, Cümə gecəsi fragları",
+    "pw": "Giriş parolu",
+    "pwInfo": "Necə qoşulmasından asılı olmayaraq qoşulan hər kəsə lazımdır. Dəvət mesajında var.",
+    "pwPlaceholder": "Parol yoxdur",
+    "makeOne": "Yarat",
+    "pwNote": "Hərflər, rəqəmlər, - və _. Ünvanı olan hər kəsi buraxmaq üçün boş saxlayın.",
+    "save": "Yadda saxla",
+    "saving": "Yadda saxlanılır…"
+  },
+  "vps": {
+    "note": "{{name}} bu maşında işləyir: {{host}}, ona görə dostlar birbaşa ona qoşulur. Onlara Steam-də Counter-Strike lazımdır.",
+    "canJoin": "Dostlar indi qoşula bilər",
+    "startServer": "Serveri başladın, dostlar qoşula bilsin",
+    "copyAddress": "Ünvanı kopyala",
+    "firewall": "Dostlar qoşula bilmirsə, provayderinizin firewall-unda (security list, security group və ya firewall group) UDP {{port}} portunun açıq olduğunu yoxlayın. Quraşdırma onu maşının özündə açdı, provayderdə yox."
+  },
+  "sendThis": "Bunu dostlarınıza göndərin",
+  "copyMessage": "Mesajı kopyala",
+  "note": "Onlara Steam-də Counter-Strike lazımdır. Necə qoşulacaqlarını seçin.",
+  "noteServer": "Dostlar bu serverə qoşulur: {{name}}. Onlara Steam-də Counter-Strike lazımdır. Necə qoşulacaqlarını seçin.",
+  "lanOnly": "Bu server yalnız şəbəkənizdəki insanları buraxır. Bunu işlətmək üçün «Kim qoşula bilər» bölməsində «Ünvanı olan hər kəs» və ya «Steam-də siyahıda» seçin və yadda saxlayın.",
+  "how": "Dostlar necə qoşulur",
+  "cantGetIn": "Dostlar girə bilmir? <link>Nəyi yoxlamalı</link>.",
+  "startGame": "Oyunu başladın, dostlar qoşula bilsin",
+  "fullServer": "Server doludur, dostlar üçün yer yoxdur. Onun <tab>Ümumi baxış</tab> tabında oyunçu slotlarını artırın.",
+  "fullGame": "Oyununuz doludur, dostlar üçün yer yoxdur.",
+  "fullBots": "Server botlarla doludur, dostlar üçün yer yoxdur.",
+  "makeRoom": "Yer aç",
+  "makingRoom": "Yer açılır…",
+  "kicking": "Yer açmaq üçün botlar kik edilir…",
+  "inGame": "Oyununuzda: {{names}}",
+  "inviteHere": "Dostlar qoşula bilən kimi dəvətiniz burada görünəcək."
+}

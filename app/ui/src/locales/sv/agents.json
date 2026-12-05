@@ -1,0 +1,62 @@
+{
+  "aiAgents": "AI-agenter",
+  "changeFailed": "Kunde inte ändra den inställningen.",
+  "changes": {
+    "ask": "Låta AI-agenter ändra saker? De kan då redigera banor och nav i verktygen och starta, stoppa och ändra dina servrar. Du får frågan här före allt som skriver över en fil eller stoppar folk från att spela.",
+    "label": "Låt AI-agenter ändra saker",
+    "note": "Redigera banor och nav, starta och stoppa servrar. Du får frågan före allt som skriver över en fil eller stoppar folk från att spela.",
+    "title": "Tillåt ändringar"
+  },
+  "clear": "Rensa",
+  "clearing": "Rensar…",
+  "connect": {
+    "note": "Av om du inte slår på det. Agenter kan bara titta tills du också tillåter ändringar.",
+    "title": "Låt AI-agenter ansluta"
+  },
+  "copiedInto": "Kopierat. Klistra in det i {{where}}.",
+  "copiedTerminal": "Kopierat. Klistra in det i en terminal.",
+  "copy": "Kopiera",
+  "copyFailed": "Kunde inte kopiera. Markera texten och kopiera den för hand.",
+  "didnTWork": "Fungerade inte",
+  "done": "Klart",
+  "intro": "Låt kodagenter som Claude Code använda Loner-Strikes verktyg (Beta): läsa banor, kontrollera om de fungerar med bottar, bygga i baneditorn, fixa nav, köra dina servrar. Bara program på den här datorn som har token kan ansluta.",
+  "limits": {
+    "secrets": "Lösenord, tokens och nycklar visas aldrig för agenter.",
+    "text": "Agenter kan göra det du kan i appen, enligt samma sidors regler. Du får frågan här först före allt som raderar, tar bort, kickar eller bannar, stoppar en server som folk spelar på, stänger ditt spel eller gör något offentligt eller tillgängligt på nätet. Det här kan bara du göra:",
+    "title": "Vad agenter inte kan göra"
+  },
+  "loadFailed": "Kunde inte läsa in inställningen.",
+  "log": {
+    "note": "Sedan Loner-Strike startade, nyaste först.",
+    "title": "Vad agenterna har gjort"
+  },
+  "making": "Skapar…",
+  "notAllowed": "Inte tillåtet",
+  "nothingYet": "Inget än.",
+  "saving": "Sparar inställningen…",
+  "setup": {
+    "agent": "Din agent",
+    "http": "För agenter som inte kan starta program, eller om du föredrar HTTP. Adressen och token finns i konfigurationen: behåll samma token mellan omstarter nedan, eller kopiera den igen efter varje omstart.",
+    "movingPort": "Flyttar till den nya porten…",
+    "note": "Konfigurera det en gång. Den vanliga konfigurationen startar Loner-Strikes brygga, som hittar appen själv, så den fortsätter fungera efter omstarter.",
+    "port": "Port för AI-agenter",
+    "portRange": "Välj en port från 1024 till 65535.",
+    "title": "Anslut en agent",
+    "httpInstead": "Anslut via HTTP med token i stället"
+  },
+  "token": {
+    "keep": "Behåll samma token mellan omstarter",
+    "keepNote": "För HTTP-konfigurationer. Av: en ny token varje gång Loner-Strike startar, så att en gammal slutar fungera av sig själv.",
+    "made": "Ny token skapad.",
+    "makingLong": "Skapar en ny token…",
+    "new": "Ny token",
+    "newAsk": "Skapa en ny token? HTTP-konfigurationer med den gamla slutar fungera tills du kopierar konfigurationen igen. Stdio-bryggan hämtar den nya av sig själv.",
+    "portLabel": "Port",
+    "tokenLabel": "Token:",
+    "hide": "Dölj",
+    "show": "Visa"
+  },
+  "turningOff": "Stänger av AI-agenter…",
+  "turningOn": "Slår på AI-agenter…",
+  "unreachable": "Kunde inte nå appen."
+}

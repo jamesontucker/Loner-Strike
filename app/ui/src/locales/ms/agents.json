@@ -1,0 +1,62 @@
+{
+  "aiAgents": "Ejen AI",
+  "changeFailed": "Gagal menukar tetapan itu.",
+  "changes": {
+    "ask": "Benarkan ejen AI mengubah sesuatu? Mereka kemudian boleh menyunting map dan nav dalam alatan, dan memulakan, menghentikan serta mengubah server anda. Anda akan ditanya di sini sebelum apa-apa yang menulis ganti fail atau menghentikan orang yang sedang main.",
+    "label": "Benarkan ejen AI mengubah sesuatu",
+    "note": "Sunting map dan nav, mula dan henti server. Anda akan ditanya sebelum apa-apa yang menulis ganti fail atau menghentikan orang yang sedang main.",
+    "title": "Benarkan perubahan"
+  },
+  "clear": "Kosongkan",
+  "clearing": "Mengosongkan…",
+  "connect": {
+    "note": "Mati kecuali anda hidupkan. Ejen hanya boleh melihat sehingga anda juga benarkan perubahan.",
+    "title": "Benarkan ejen AI bersambung"
+  },
+  "copiedInto": "Disalin. Tampal ke dalam {{where}}.",
+  "copiedTerminal": "Disalin. Tampal dalam terminal.",
+  "copy": "Salin",
+  "copyFailed": "Gagal menyalin. Pilih teks dan salin secara manual.",
+  "didnTWork": "Tidak berjaya",
+  "done": "Siap",
+  "intro": "Benarkan ejen coding seperti Claude Code guna Alatan (Beta) Loner-Strike: baca map, semak map untuk bot, bina dalam editor map, baiki nav, jalankan server anda. Hanya program di komputer ini yang ada token boleh bersambung.",
+  "limits": {
+    "secrets": "Kata laluan, token dan key tidak akan ditunjuk kepada ejen.",
+    "text": "Ejen boleh buat apa yang anda boleh buat dalam aplikasi, ikut peraturan halaman yang sama. Anda akan ditanya di sini dulu sebelum apa-apa yang memadam, membuang, meng-kick atau mem-ban, menghentikan server yang ada pemain, menutup game anda, atau membuka sesuatu kepada umum atau online. Yang ini hanya anda boleh buat:",
+    "title": "Apa yang ejen tidak boleh buat"
+  },
+  "loadFailed": "Gagal memuatkan tetapan ini.",
+  "log": {
+    "note": "Sejak Loner-Strike bermula, terbaharu dahulu.",
+    "title": "Apa yang ejen buat"
+  },
+  "making": "Membuat…",
+  "notAllowed": "Tidak dibenarkan",
+  "nothingYet": "Belum ada apa-apa.",
+  "saving": "Menyimpan tetapan…",
+  "setup": {
+    "agent": "Ejen anda",
+    "http": "Untuk ejen yang tidak boleh memulakan program, atau jika anda lebih suka HTTP. Alamat dan token ada dalam setup: hidupkan “Kekalkan token yang sama” di bawah, atau salin semula setiap kali aplikasi dimulakan semula.",
+    "movingPort": "Berpindah ke port baharu…",
+    "note": "Sediakan sekali sahaja. Setup biasa memulakan bridge Loner-Strike, yang mencari aplikasi sendiri, jadi ia terus berfungsi selepas mula semula.",
+    "port": "Port untuk ejen AI",
+    "portRange": "Pilih port dari 1024 hingga 65535.",
+    "title": "Sambungkan ejen",
+    "httpInstead": "Sambung melalui HTTP dengan token"
+  },
+  "token": {
+    "keep": "Kekalkan token yang sama walaupun aplikasi dimulakan semula",
+    "keepNote": "Untuk setup HTTP. Mati: token baharu setiap kali Loner-Strike bermula, jadi token lama berhenti berfungsi sendiri.",
+    "made": "Token baharu dibuat.",
+    "makingLong": "Membuat token baharu…",
+    "new": "Token baharu",
+    "newAsk": "Buat token baharu? Setup HTTP dengan token lama berhenti berfungsi sehingga anda salin setup semula. Bridge stdio mengambil token baharu sendiri.",
+    "portLabel": "Port",
+    "tokenLabel": "Token:",
+    "hide": "Sorok",
+    "show": "Tunjuk"
+  },
+  "turningOff": "Mematikan ejen AI…",
+  "turningOn": "Menghidupkan ejen AI…",
+  "unreachable": "Tidak dapat menghubungi aplikasi."
+}

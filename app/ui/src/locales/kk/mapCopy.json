@@ -1,0 +1,76 @@
+{
+  "post": {
+    "couldntReachTheApp": "Қолданбаға қосылу мүмкін болмады."
+  },
+  "useCopy": {
+    "lostTrackOfTheCopy": "Көшірудің бақылауы үзілді. Не жеткенін сервердің карталарынан тексер.",
+    "copied": "Көшірілді.",
+    "couldntCopyThoseMaps": "Бұл карталар көшірілмеді.",
+    "stopping": "Тоқтатылуда…"
+  },
+  "copyProgress": {
+    "copyingMaps": "Карталар көшірілуде…",
+    "stop": "Тоқтату",
+    "mapsAlreadyCopiedStayOn": "Көшіріліп қойған карталар серверде қалады."
+  },
+  "copyToServers": {
+    "copyToAServer": "{{map}} картасын серверге көшіру",
+    "theMapGoesWithWhat": "Карта өзіне керектімен бірге барады (текстуралар, аспан, модельдер, дыбыстар, боттар файлы). Серверде бар файлдар сол күйінде қалады.",
+    "lookingAtYourServers": "Серверлерің қаралуда…",
+    "youHaveNoServersThat": "Әзірге орнатылған серверің жоқ.",
+    "servers": "Серверлер",
+    "hasIt": "Бар",
+    "notInYourGame": "Ойыныңда жоқ",
+    "conditionZero": "Condition Zero",
+    "cs16": "CS 1.6",
+    "isAConditionZeroMap": "{{map}} — Condition Zero картасы. Әдетте CS 1.6-да жұмыс істейді, бірақ жүктелетінін тексер.",
+    "copy": "Көшіру",
+    "close": "Жабу",
+    "copyToServers_one": "{{count}} серверге көшіру",
+    "copyToServers_other": "{{count}} серверге көшіру"
+  },
+  "copyFromGame": {
+    "copyingMapsTo": "Карталар көшірілуде: {{name}}…",
+    "copyMapsFromYourGame": "Карталарды ойыныңнан көшіру",
+    "mapsInYourGameThat": "Ойыныңдағы {{name}} серверінде әлі жоқ карталар. Әрқайсысы өзіне керектімен бірге барады; серверде бар файлдар сол күйінде қалады.",
+    "lookingAtYourMaps": "Карталарың қаралуда…",
+    "hasEveryMapYourGame": "{{name}} серверінде ойыныңдағы барлық карта бар.",
+    "searchYourMaps": "Карталарыңнан іздеу",
+    "searchMaps": "Карта іздеу",
+    "mapType": "Карта түрі",
+    "selectAll": "Бәрін таңдау",
+    "clear": "Тазалау",
+    "noMapsPickedYet": "Әлі ешбір карта таңдалмаған",
+    "yourMaps": "Сенің карталарың",
+    "conditionZero": "Condition Zero · ",
+    "noMapsMatch": "Сәйкес карта жоқ.",
+    "conditionZeroMapsUsuallyWork": "Condition Zero карталары әдетте CS 1.6-да жұмыс істейді, бірақ жүктелетінін тексер.",
+    "copy": "Көшіру",
+    "copying": "Көшірілуде…",
+    "close": "Жабу",
+    "pickedSize_one": "{{count}} карта, {{size}}",
+    "pickedSize_other": "{{count}} карта, {{size}}",
+    "copyMaps_one": "{{count}} картаны көшіру",
+    "copyMaps_other": "{{count}} картаны көшіру"
+  },
+  "copyNote": {
+    "playersDownloadEachMapThe": "Ойыншылар әр картаны ол алғаш ойналғанда жүктейді. Серверде «Жылдам жүктеулер» болмаса («Ротация және басқалар», «Жылдам жүктеулер»), үлкен жинақтар баяу жүктеледі."
+  },
+  "cats": {
+    "recentlyPlayed": "Жақында ойналған",
+    "bombDefusal": "Бомбаны залалсыздандыру",
+    "hostageRescue": "Кепілдерді құтқару",
+    "jailbreak": "Jailbreak",
+    "zombie": "Зомби",
+    "racing": "Жарыс",
+    "arenaFun": "Арена және фан",
+    "all": "Барлығы",
+    "favorites": "Таңдаулылар",
+    "objectives": "Мақсаттар",
+    "surf": "Surf",
+    "other": "Басқа"
+  },
+  "busy": {
+    "copyingMap": "Көшірілуде: {{map}}…"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "aiAgents": "TI-agendid",
+  "changeFailed": "Seda seadet ei õnnestunud muuta.",
+  "changes": {
+    "ask": "Lubada TI-agentidel asju muuta? Siis saavad nad tööriistades kaarte ja nav-faile muuta ning sinu servereid käivitada, peatada ja muuta. Enne kõike, mis kirjutab faili üle või katkestab inimeste mängu, küsitakse siin sinult.",
+    "label": "Luba TI-agentidel asju muuta",
+    "note": "Kaartide ja nav-failide muutmine, serverite käivitamine ja peatamine. Enne kõike, mis kirjutab faili üle või katkestab inimeste mängu, küsitakse sinult.",
+    "title": "Luba muudatused"
+  },
+  "clear": "Tühjenda",
+  "clearing": "Tühjendamine…",
+  "connect": {
+    "note": "Väljas, kui sa seda sisse ei lülita. Agendid saavad ainult vaadata, kuni lubad ka muudatused.",
+    "title": "Luba TI-agentidel ühenduda"
+  },
+  "copiedInto": "Kopeeritud. Kleebi see: {{where}}.",
+  "copiedTerminal": "Kopeeritud. Kleebi see terminali.",
+  "copy": "Kopeeri",
+  "copyFailed": "Kopeerimine ebaõnnestus. Vali tekst ja kopeeri see käsitsi.",
+  "didnTWork": "Ei töötanud",
+  "done": "Valmis",
+  "intro": "Lase koodiagentidel nagu Claude Code kasutada Loner-Strike'i tööriistu (beeta): lugeda kaarte, kontrollida neid bottide jaoks, ehitada kaardiredaktoris, parandada nav-faile, juhtida sinu servereid. Ühenduda saavad ainult selle arvuti programmid, millel on token.",
+  "limits": {
+    "secrets": "Paroole, tokeneid ja võtmeid agentidele kunagi ei näidata.",
+    "text": "Agendid saavad teha seda, mida sina rakenduses, samade lehtede reeglite järgi. Enne kõike, mis kustutab, eemaldab, kickib või bännib, peatab serveri, kus inimesed on, sulgeb sinu mängu või läheb avalikuks või võrku, küsitakse siin sinult. Need jäävad ainult sulle:",
+    "title": "Mida agendid ei saa teha"
+  },
+  "loadFailed": "Seda seadet ei õnnestunud laadida.",
+  "log": {
+    "note": "Alates Loner-Strike'i käivitumisest, uuemad eespool.",
+    "title": "Mida agendid tegid"
+  },
+  "making": "Tegemine…",
+  "notAllowed": "Pole lubatud",
+  "nothingYet": "Veel pole midagi.",
+  "saving": "Seade salvestamine…",
+  "setup": {
+    "agent": "Sinu agent",
+    "http": "Agentidele, kes ei saa programme käivitada, või kui eelistad HTTP-d. Aadress ja token on seadistuses: jäta allpool token taaskäivitamisel samaks või kopeeri see pärast iga taaskäivitust uuesti.",
+    "movingPort": "Uuele pordile kolimine…",
+    "note": "Seadista üks kord. Tavaline seadistus käivitab Loner-Strike'i silla, mis leiab rakenduse ise, nii et see töötab ka pärast taaskäivitusi.",
+    "port": "Port TI-agentidele",
+    "portRange": "Vali port vahemikust 1024 kuni 65535.",
+    "title": "Ühenda agent",
+    "httpInstead": "Ühenda hoopis HTTP kaudu tokeniga"
+  },
+  "token": {
+    "keep": "Jäta token taaskäivitamisel samaks",
+    "keepNote": "HTTP-seadistuste jaoks. Väljas: iga Loner-Strike'i käivitumisel uus token, nii et vana lakkab ise töötamast.",
+    "made": "Uus token tehtud.",
+    "makingLong": "Uue tokeni tegemine…",
+    "new": "Uus token",
+    "newAsk": "Teha uus token? Vana tokeniga HTTP-seadistused ei tööta, kuni kopeerid seadistuse uuesti. Stdio-sild võtab uue ise üles.",
+    "portLabel": "Port",
+    "tokenLabel": "Token:",
+    "hide": "Peida",
+    "show": "Näita"
+  },
+  "turningOff": "TI-agentide väljalülitamine…",
+  "turningOn": "TI-agentide sisselülitamine…",
+  "unreachable": "Rakendusega ei saanud ühendust."
+}
