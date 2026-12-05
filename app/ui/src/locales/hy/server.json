@@ -33,7 +33,7 @@
     "somethingBeingSetRestoredWait": "Ինչ-որ բան տեղադրվում կամ վերականգնվում է։ Սպասիր, մինչև ավարտվի, հետո կրկին փորձիր։",
     "startDedicatedServersServers": "Առանձին սերվերները գործարկիր «Սերվերներ» ներդիրից։",
     "thatIsntASettingValue": "Սա կարգավորման արժեք չէ։",
-    "thatsTheModeBeingPlayed": "Այս ռեժիմն արդեն խաղարկվում է․ փոխիր այն ուղիղ խաղի ընթացքում։",
+    "thatsTheModeBeingPlayed": "Հենց այս ռեժիմով են հիմա խաղում․ կարգավորումը փոխիր ուղիղ խաղի մեջ։",
     "theUpdateDidntInstall": "Թարմացումը չտեղադրվեց ({{reason}})։"
   },
   "archive": {
@@ -416,7 +416,7 @@
       "cylinderNeedsBetweenSides": "Գլանը պետք է ունենա 3-ից 64 կող։",
       "faceCantGoFar": "Նիստը չի կարող այդքան հեռու գնալ․ բրաշը կշրջվի ներսից դուրս։",
       "faceCantGoThatFar": "Նիստը չի կարող այդքան հեռու գնալ։",
-      "hollowingLeftNothing": "Խոռոչացումից հետո ոչինչ չմնաց։",
+      "hollowingLeftNothing": "Դատարկելուց հետո ոչինչ չմնաց։",
       "pickAtLeastTwoBrushes": "Ընտրիր առնվազն երկու բրաշ՝ միավորելու համար։",
       "roundingBentTheCylinder": "Կլորացումը ծռեց գլանը։",
       "roundingMergedTwoCorners": "Կլորացումը միավորեց երկու գագաթ։",
@@ -700,7 +700,7 @@
     "serverIsntSetUp": "Այդ սերվերը կարգավորված չէ։",
     "serversConsolePasswordIsnt": "Սերվերի կոնսոլի գաղտնաբառը դեռ չկա։ Մեկ անգամ գործարկիր սերվերը։",
     "sharedControlServerMade": "Սերվերի ընդհանուր կառավարումը ստեղծեց չաշխատող հրավեր։ Կրկին փորձիր։",
-    "startServerFirstList": "Նախ գործարկիր սերվերը․ ցուցակների ծառայությունը ստուգում է, որ այն քոնն է՝ հարցնելով իրեն։"
+    "startServerFirstList": "Նախ գործարկիր սերվերը․ ցուցակների ծառայությունը հարցում է անում սերվերին՝ ստուգելու, որ այն քոնն է։"
   },
   "safety": {
     "couldntKeepCopy": "Չհաջողվեց պատճեն պահել ({{reason}})։",
@@ -789,7 +789,7 @@
     "pickCS16": "Ընտրիր CS 1.6 կամ Condition Zero։",
     "pickCounterStrike1": "Ընտրիր Counter-Strike 1.6 կամ Condition Zero։",
     "pickFolderNotRelative": "Ընտրիր թղթապանակ, ոչ թե հարաբերական ճանապարհ։",
-    "pickPort65000No": "Ընտրիր պորտ {{lowest}}-ից 65000, որը ոչ մի այլ սերվեր չի օգտագործում։",
+    "pickPort65000No": "Ընտրիր պորտ {{lowest}}-ից մինչև 65000, որը ոչ մի այլ սերվեր չի օգտագործում։",
     "pickPortHltv": "Ընտրիր պորտ 27015-ից 27019 (27020-ը HLTV-ի համար է)։",
     "portUseAnotherProgram": "{{port}} պորտն այս համակարգչում օգտագործում է մեկ այլ ծրագիր։ Փակիր այն կամ փոխիր այս սերվերի պորտը։",
     "portUsedByHltv": "{{port}} պորտն այս մեքենայում արդեն օգտագործում է «{{server}}» սերվերի HLTV-ն։ Ընտրիր ուրիշը։",
@@ -1084,7 +1084,7 @@
       "couldntCopyToTheServer": "Չհաջողվեց պատճենել սերվեր՝ {{name}} ({{reason}})։",
       "couldntKeepTheGraph": "Չհաջողվեց պահել գրաֆը ({{reason}})։",
       "couldntKeepVersionWhy": "Չհաջողվեց պահել քո ունեցած տարբերակը ({{reason}})։",
-      "couldntNoteTheCredit": "Չհաջողվեց նշել հեղինակությունը ({{reason}})։",
+      "couldntNoteTheCredit": "Չհաջողվեց պահել հեղինակային նշումը ({{reason}})։",
       "couldntNoteTheEarlierVersion": "Չհաջողվեց նշել նախորդ տարբերակը ({{reason}})։",
       "couldntNoteTheInstall": "Չհաջողվեց նշել տեղադրումը ({{reason}})։",
       "couldntPutTheEarlierVersion": "Չհաջողվեց վերադարձնել նախորդ տարբերակը ({{reason}})։",
@@ -1196,11 +1196,11 @@
       "notSaved": "Չպահպանվեց՝ {{text}}",
       "notSavedWouldCome": "Չպահպանվեց․ {{name}} արարածը խաղում այլ կերպ կստացվեր ({{setting}}՝ սպասվում էր {{wanted}}, ստացվեց {{got}})։ Ֆայլում այդ տեղում կարող է լինել մի բան, որը Ստուդիան չի հասկանում։",
       "notSavedWouldntGame": "Չպահպանվեց․ {{name}} արարածը խաղում չէր լինի (չափազանց շատ տեսակնե՞ր)։",
-      "spawnedAtSpawn": "{{kind}} արարածը խաղում է՝ ահաբեկիչների հայտնվելու կետում։",
-      "spawnedWhereLooking": "{{kind}} արարածը խաղում է՝ այնտեղ, ուր նայում ես։",
+      "spawnedAtSpawn": "{{kind}} արարածը հայտնվեց խաղում՝ ահաբեկիչների հայտնվելու կետում։",
+      "spawnedWhereLooking": "{{kind}} արարածը հայտնվեց խաղում՝ այնտեղ, ուր նայում ես։",
       "thatIsntACreatureTypes": "Սա արարածի տեսակի անուն չէ։",
       "thatIsntAModeId": "Սա ռեժիմի id չէ։",
-      "theGameReadYourCreature": "Խաղը նորից կարդաց արարածների քո տեսակները։ Նոր մոդելներն ու ձայները կսպասեն հաջորդ քարտեզին։",
+      "theGameReadYourCreature": "Խաղը նորից կարդաց արարածների քո տեսակները։ Նոր մոդելներն ու ձայները կբեռնվեն հաջորդ քարտեզից։",
       "thisServerIsOnAnother": "Այս սերվերը մեկ այլ համակարգչում է․ խմբագրիր նրա արարածներն այնտեղ։",
       "tooManyModels": "Չափազանց շատ մոդելներ։"
     },
@@ -1300,7 +1300,7 @@
         "lightingFix": "Ավելի մեծ տեքստուրայի մասշտաբ մեծ նիստերի վրա (lightmap-ի ավելի քիչ նմուշներ)․ NULL կամ SKY այն նիստերին, որոնք ոչ ոք չի տեսնում։",
         "liveEdictsFix": "Ավելի քիչ կենդանի էնթիթիներ․ անանուն լույսերը, func_detail-ը և func_group-ը չեն հաշվվում, իսկ env_sprite-ը, cycler_sprite-ը և ambient_generic-ը՝ հաշվվում են։",
         "liveEntitiesFix": "Անանուն լույսերը կոմպիլյացիայի ժամանակ վերանում են․ օգտագործիր ավելի քիչ info_ և env_ օգնական էնթիթիներ կամ մեկ multi_manager բազմաթիվ թիրախների համար։",
-        "liveModelsFix": "Միավորիր այն func_wall-երը, որոնք երբեք չեն շարժվում կամ փոխվում, մեկի մեջ (կամ դարձրու func_detail)․ յուրաքանչյուր դուռ, տրիգեր և կոտրվող օբյեկտ մեկ մոդել է։",
+        "liveModelsFix": "Միավորիր այն func_wall-երը, որոնք երբեք չեն շարժվում կամ փոխվում, մեկի մեջ (կամ դարձրու func_detail)․ յուրաքանչյուր դուռ, թրիգեր և կոտրվող օբյեկտ մեկ մոդել է։",
         "liveTexturesFix": "Հազվադեպ օգտագործվող տեքստուրաները փոխարինիր քարտեզում արդեն եղածներով («Խմբագրել > Գտնել և փոխարինել»)։",
         "modelsFix": "Միավորիր այն func_wall-երը, որոնք երբեք չեն շարժվում կամ փոխվում, մեկի մեջ, կամ դարձրու func_detail։",
         "modelsName": "Բրաշ էնթիթիներ (մոդելներ)",
@@ -1311,17 +1311,17 @@
         "texturesWhat": "նիստերի օգտագործած յուրաքանչյուր տեքստուրա՝ մեկ անգամ հաշված",
         "worldBrush": "աշխարհի բրաշ #{{brush}}"
       },
-      "carvedBrushes_one": "Փորագրվեց {{count}} բրաշ։",
-      "carvedBrushes_other": "Փորագրվեց {{count}} բրաշ։",
+      "carvedBrushes_one": "Փորվեց {{count}} բրաշ։",
+      "carvedBrushes_other": "Փորվեց {{count}} բրաշ։",
       "components": {
-        "couldntMakeTheComponentsFolder": "Չհաջողվեց ստեղծել բաղադրիչների թղթապանակը ({{reason}})։",
+        "couldntMakeTheComponentsFolder": "Չհաջողվեց ստեղծել կոմպոնենտների թղթապանակը ({{reason}})։",
         "couldntReadWhy": "Չհաջողվեց կարդալ ({{reason}})։",
-        "couldntWriteTheComponentFile": "Չհաջողվեց գրել բաղադրիչների ֆայլը ({{reason}})։",
-        "setUpGameFirst": "Նախ տեղադրիր խաղը․ բաղադրիչների ֆայլերը գնում են դրա թղթապանակ։",
-        "thatComponentFileIsToo": "Այդ բաղադրիչների ֆայլը չափազանց մեծ է։",
-        "thatFileHasNoComponents": "Այդ ֆայլում չկան բաղադրիչներ, որոնք խմբագրիչը կարող է կարդալ։",
-        "thereAreNoComponentsLs": "Քարտեզում պահպանելու բաղադրիչներ (ls_ էնթիթիներ) չկան։ Քաշիր մի քանիսը «Բաղադրիչներ» վահանակից։",
-        "theresNoComponentFile": "Այդ քարտեզի համար դեռ բաղադրիչների ֆայլ չկա։"
+        "couldntWriteTheComponentFile": "Չհաջողվեց գրել կոմպոնենտների ֆայլը ({{reason}})։",
+        "setUpGameFirst": "Նախ տեղադրիր խաղը․ կոմպոնենտների ֆայլերը գնում են դրա թղթապանակ։",
+        "thatComponentFileIsToo": "Այդ կոմպոնենտների ֆայլը չափազանց մեծ է։",
+        "thatFileHasNoComponents": "Այդ ֆայլում չկան կոմպոնենտներ, որոնք խմբագրիչը կարող է կարդալ։",
+        "thereAreNoComponentsLs": "Քարտեզում պահպանելու կոմպոնենտներ (ls_ էնթիթիներ) չկան։ Քաշիր մի քանիսը «Կոմպոնենտներ» վահանակից։",
+        "theresNoComponentFile": "Այդ քարտեզի համար դեռ կոմպոնենտների ֆայլ չկա։"
       },
       "cordonBoxTooSmall": "Կորդոնի տուփերից մեկը չափազանց փոքր է կամ չափազանց հեռու։",
       "couldntMakeAutosaveFolder": "Չհաջողվեց ստեղծել ինքնապահպանման թղթապանակը։",
@@ -1358,10 +1358,10 @@
       "keysValuesCantEmpty": "Բանալիներն ու արժեքները չեն կարող դատարկ լինել, շատ երկար լինել կամ չակերտներ պարունակել։",
       "kits": {
         "aCreatureNameIsntPlain": "Արարածի անուններից մեկը պարզ չէ։",
-        "componentNotAnLsClassname": "«{{classname}}» բաղադրիչ՝ ls_ classname չէ, կամ min/max-ը միջակայքից դուրս է։",
+        "componentNotAnLsClassname": "«{{classname}}» կոմպոնենտ՝ ls_ classname չէ, կամ min/max-ը միջակայքից դուրս է։",
         "itCouldntBeRead": "Այն հնարավոր չեղավ կարդալ։",
         "itDoesntFollowTheKit": "Այն չի համապատասխանում հավաքածուի ձևաչափին ({{reason}})։",
-        "itHasTooManyMarkers": "Այն ունի չափազանց շատ նշիչներ, բաղադրիչներ կամ արարածներ։",
+        "itHasTooManyMarkers": "Այն ունի չափազանց շատ նշիչներ, կոմպոնենտներ կամ արարածներ։",
         "itIsntAModeMap": "Սա ռեժիմի քարտեզների հավաքածու չէ։",
         "itIsntAPlainFile": "Սա սովորական ֆայլ չէ։",
         "itIsntValidJson": "Սա վավեր JSON չէ ({{reason}})։",
@@ -1536,12 +1536,12 @@
       "yourGameHasADifferent": "Քո խաղի սերվերային DLL-ը տարբերվում է Loner-Strike-ի բոտերի ուղեղից, ուստի այն չի կարող քարտեզի գիտելիքներ կառուցել։ Բացիր «Մոդեր» և սեղմիր «Վերականգնել», հետո կրկին փորձիր։"
     },
     "overview": {
-      "couldntMakeTheOverviewsFolder": "Չհաջողվեց ստեղծել overview-ների թղթապանակը ({{reason}})։",
+      "couldntMakeTheOverviewsFolder": "Չհաջողվեց ստեղծել ռադարների թղթապանակը ({{reason}})։",
       "couldntPutBack": "Չհաջողվեց վերադարձնել {{name}}.{{ext}} ֆայլը ({{reason}})։",
-      "couldntSaveTheOverviewFile": "Չհաջողվեց պահպանել overview ֆայլը ({{reason}})։",
+      "couldntSaveTheOverviewFile": "Չհաջողվեց պահպանել ռադարի ֆայլը ({{reason}})։",
       "couldntSaveThePicture": "Չհաջողվեց պահպանել նկարը ({{reason}})։",
-      "noOlderOverviewPut": "Վերադարձնելու ավելի հին overview չկա։",
-      "putTheOldOverviewBack": "Հին overview-ն վերադարձվեց։"
+      "noOlderOverviewPut": "Վերադարձնելու ավելի հին ռադար չկա։",
+      "putTheOldOverviewBack": "Հին ռադարը վերադարձվեց։"
     },
     "people": {
       "couldntFindLonerStrikes": "Չհաջողվեց գտնել Loner-Strike-ի սեփական people.ini ֆայլը։",
@@ -1642,7 +1642,7 @@
       "drawnSprayWasntPNG": "Նկարված սփրեյը PNG չէր։",
       "nothingToSave": "Պահպանելու բան չկա։",
       "savedDesignsTakeMb": "Քո պահպանված դիզայնները զբաղեցնում են {{maxMb}} MB՝ առավելագույնը, որ պահվում է։ Նախ ջնջիր մի քանիսը։",
-      "sprayInstalledPressGame": "Սփրեյը տեղադրվեց։ Խաղում սեղմիր T՝ այն նկարելու համար։",
+      "sprayInstalledPressGame": "Սփրեյը տեղադրվեց։ Խաղում սեղմիր T՝ այն դնելու համար։",
       "thatDesignsFileIsDamaged": "Այդ դիզայնի ֆայլը վնասված է։",
       "thatPictureIsTooBig": "Այդ նկարը չափազանց մեծ է ({{size}} MB)։ Ընտրիր {{maxMb}} MB-ից փոքրը։",
       "theDrawnSprayIsToo": "Նկարված սփրեյը չափազանց մեծ է։",
@@ -1717,7 +1717,7 @@
         "pickWhichFunctionCall": "Ընտրիր, թե որ ֆունկցիան կանչել (նախ ավելացրու ֆունկցիայի հանգույց)։",
         "pickWhichFunctionCall2": "Ընտրիր, թե որ ֆունկցիան կանչել։",
         "pickWhichMacroUse": "Ընտրիր, թե որ մակրոն օգտագործել։",
-        "pickWhichTimerStop": "Ընտրիր, թե որ թայմերը կանգնեցնել։",
+        "pickWhichTimerStop": "Ընտրիր, թե որ ժամաչափը կանգնեցնել։",
         "timelinePerPlayerTooBusy_one": "Այս ժամանակագիծն աշխատում է յուրաքանչյուր խաղացողի համար մեկ անգամ (մինչև 32 պատճեն)՝ յուրաքանչյուրը վայրկյանում {{rate}} թարմացումով․ ընդհանուր մինչև {{updates}} թարմացում վայրկյանում, ամեն մեկը՝ {{count}} հանգույցով։ Մեծացրու դրա Tick-ը (0,2 վրկ-ն էլ սահուն է թվում), կարճ պահիր Update-ը կամ բոլորի համար գործարկիր մեկ ժամանակագիծ։",
         "timelinePerPlayerTooBusy_other": "Այս ժամանակագիծն աշխատում է յուրաքանչյուր խաղացողի համար մեկ անգամ (մինչև 32 պատճեն)՝ յուրաքանչյուրը վայրկյանում {{rate}} թարմացումով․ ընդհանուր մինչև {{updates}} թարմացում վայրկյանում, ամեն մեկը՝ {{count}} հանգույցով։ Մեծացրու դրա Tick-ը (0,2 վրկ-ն էլ սահուն է թվում), կարճ պահիր Update-ը կամ բոլորի համար գործարկիր մեկ ժամանակագիծ։",
         "timelineTooBusy_one": "Այս ժամանակագիծը կատարում է {{updates}} թարմացում վայրկյանում, ամեն մեկը՝ {{count}} հանգույցով։ Մեծացրու դրա Tick-ը (0,2 վրկ-ն էլ սահուն է թվում), կարճ պահիր Update-ը կամ բոլորի համար գործարկիր մեկ ժամանակագիծ։",

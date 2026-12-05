@@ -274,7 +274,7 @@ English. Bot command examples (go b, rush a) stay English.
 | English | Հայերեն | Notes |
 |---|---|---|
 | demo recording / record | գրանցում / գրանցել | not ձայնագրում (that is audio: voice, announcer takes) |
-| Rules option names in sentences | quoted as the option shows | Ֆիքսված, Լրացնել սերվերը, Ամեն մարդու համար, Նվազագույն, Միայն ռադիո, Թունավոր, Ընկերական, Պարզ, Յուրովի, Հիմնականում, Միշտ, Թաքնված / Խառը / Բացահայտ (hack level), Ինչպես հավելվածում |
+| Rules option names in sentences | quoted as the option shows | Ֆիքսված, Լրացնել սերվերը, Ամեն մարդու համար, Նվազագույն, Միայն ռադիո, Տոքսիկ, Ընկերական, Պարզ, Յուրովի, Հիմնականում, Միշտ, Թաքնված / Խառը / Բացահայտ (hack level), Ինչպես հավելվածում |
 | Bots answer your chat / Welcome screen | Բոտերը պատասխանում են քո չաթին / Ողջույնի էկրան | setting names (GMS_*) |
 | Who can join / Anyone with the address / Listed on Steam | Ով կարող է միանալ / Հասցեն ունեցող ցանկացածը / Steam-ի ցուցակում | |
 | Website, downloads & Discord (tab) | Կայք, ներբեռնումներ և Discord | |
@@ -293,12 +293,26 @@ English. Bot command examples (go b, rush a) stay English.
 | dock / float (panels) | ամրացնել / առանձնացնել | |
 | shear | թեքել (shear) | |
 | Timer (Studio pin/type) | ժամաչափ | Countdown Հետհաշվարկ, Delay Ուշացում |
-| trigger | թրիգեր | trigger volume թրիգերի գոտի |
+| trigger | թրիգեր | trigger volume թրիգերի գոտի; never տրիգեր |
 | cast nodes (As Player) | Որպես խաղացող | |
 | Rotation (transform) | Կողմնորոշում | yaw stays պտույտ |
 | pickup | բոնուս | |
 | Ease In / Ease Out / Linear | Սահուն սկիզբ / Սահուն ավարտ / Գծային | |
-| Radar (overview picture) | ռադար (overview) | Radar maker Ռադարի ստեղծիչ |
+| Radar (overview picture) | ռադար (overview) | Radar maker Ռադարի ստեղծիչ; doctor and server messages say ռադար too |
+| turret | թուրետ | creatures, Studio, Tools; not տուրել |
+| cover (combat) | ծածկ | not ծածկոց (lid, blanket) |
+| Toxic (lobby mood) | Տոքսիկ | CS slang; not թունավոր |
+| inventory / SMGs / snipers | ինվենտար / SMG-ներ / սնայպերներ | ավտոմատ is a rifle to players; գույք is property |
+| bullet tracers | հետագծեր | հետք is an impact mark |
+| show off / goof off (bots) | պոնտ գալ / դուրակություն անել | pub slang |
+| fall (bot fell, counted) | անկում / անկումներ | not ընկնում(ներ) |
+| progress bar ("the bar shows why") | ընթացքի տող | not գոտի or գիծ |
+| share a game / sharing (playit, Tailscale) | կիսվել խաղով / կիսում | not տարածել (distribute) |
+| tab (GameBanana Technical tab) | ներդիր (ներդիրում) | ներդրում is an investment |
+| Components (editor panel, ls_ entities) | Կոմպոնենտներ | Loner-Strike's own parts/download pieces stay բաղադրիչներ |
+| handled (report) | մշակված | |
+| inserted names with a case | helper noun or ՝ form: {{key}} ստեղնը, {{host}} հոսթի, <b>{{file}}</b> ֆայլն, Քարտեզի հեղինակը՝ {{maker}} | never {{x}}-ը / -ի / -ն |
+| in-game sample lines (join message) | stay English | the game draws no Armenian |
 | Crosshair builder words | կրոսհեյր, զգայունություն, net graph, rate (kept) | |
 | units in game settings | 5 վրկ, 10 րոպ, «… անց» for "after" | |
 | AWP whore / AWPer | AWP-ամոլ / AWP-շնիկ | pub slang kept, not sanitized |
