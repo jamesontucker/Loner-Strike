@@ -38,8 +38,8 @@ pairs were merged.
   „Loner-Strike-ის ვერსიის“.
 - game GMS_GM_BOTLANG_MIX_V: B's order „ცოტა|რამდენიმე“. GM_MODE_DESC_ZE: B's „გასასვლელისკენ … კი
   მათზე“. GMS_GM_BOTCHAT_V: „ხშირად“ for Chatty (neither proposal).
-- misc welcome.starter.*: this is the MOTD HTML page, which the game can render, so it stays in
-  Georgian with A's wording, not English.
+- misc welcome.starter.*, messagePlaceholder, sampleServer: in-game text (the welcome page the game
+  draws), so English like the rest of the in-game text (decided after the review).
 - serverExtras kickers.youTheHostNeverAre: the sentence before it was rebuilt (bots and immune
   players „არასოდეს გადაიყვანენ და არ გააგდებენ“), so the appended part reads „შენ, როგორც
   ჰოსტს, არასოდეს გაგაგდებენ.“
