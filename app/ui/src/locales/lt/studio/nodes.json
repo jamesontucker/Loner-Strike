@@ -13844,7 +13844,7 @@
     "in~pressed": {
       "title": "Žaidėjas nuspaudė klavišą",
       "help": "Suveikia, kai žaidėjas nuspaudžia (ar atleidžia) žaidimui žinomą klavišą: šūvį, dešinįjį spustelėjimą, USE, šuolį, tupėjimą, perkrovimą, ėjimą ar judėjimo klavišą. Ateina su žaidėjo pingu, kaip ir viskas, ką jis daro. „Tik šis žaidėjas“: prijunk žaidėją (iš kintamojo), kad klausytumeisi tik vieno. „Įtraukti botus“: botai irgi spaudžia klavišus.",
-      "more": "Veikia vienodai tavo paties žaidime, listen serveryje ir dedikuotame Linux serveryje: serveris mato klavišą, kai žaidėjo žaidimas jį atsiunčia, tad jis ateina su pingu (100 ms pingo žaidėjo paspaudimas pasirodo maždaug po 100 ms). Tik paties žaidimo klavišai: šūvis, dešinysis spustelėjimas, USE, šuolis, tupėjimas, perkrovimas, ėjimas ir judėjimo klavišai. Bet kuriam kitam klavišui naudok „Žaidėjo komanda“ (žaidėjai susieja klavišą su ja). „Įtraukti botus“: botai irgi spaudžia klavišus (pagal numatymą įjungta); išjunk, jei kažką turi sukelti tik žmonės.",
+      "more": "Veikia vienodai tavo paties žaidime, listen serveryje ir dedikuotame Linux serveryje: serveris mato klavišą, kai žaidėjo žaidimas jį atsiunčia, tad jis ateina su pingu (100 ms pingo žaidėjo paspaudimas pasirodo maždaug po 100 ms). Tik paties žaidimo klavišai: šūvis, dešinysis spustelėjimas, USE, šuolis, tupėjimas, perkrovimas, ėjimas ir judėjimo klavišai. Bet kuriam kitam klavišui naudok „Žaidėjo konsolės komanda“ (žaidėjai susieja klavišą su ja). „Įtraukti botus“: botai irgi spaudžia klavišus (pagal numatymą įjungta); išjunk, jei kažką turi sukelti tik žmonės.",
       "cost": "Kiekvieno žaidėjo klavišų patikra kiekviename serverio kadre, tik kai režimas turi šį mazgą; srautas paleidžiamas tik paspaudus.",
       "example": "Mazgas „Žaidėjas nuspaudė klavišą“ išveda savo duomenis į serverio konsolę.",
       "in": {
@@ -13937,11 +13937,11 @@
       }
     },
     "in~command": {
-      "title": "Žaidėjo komanda",
+      "title": "Žaidėjo konsolės komanda",
       "help": "Suveikia, kai žaidėjas naudoja režimo nurodytą konsolės komandą (ls_ ir raidės, pvz., ls_dash): jis gali susieti su ja bet kurį klavišą (bind f \"ls_dash\"). „Argumentai“ – likusi eilutės dalis, tik kaip tekstas: ji niekada nevykdoma. Kiekvienas žaidėjas gali ja naudotis daugiausia kelis kartus per sekundę (nustatymas „Žaidėjo komandų per sekundę“ režimo skiltyje „Ribos“).",
       "more": "Klavišas, kuriam žaidimas neturi mygtuko (F, G, pelės mygtukas), vis tiek gali paleisti srautą: nurodyk komandą (ls_ ir raidės, pvz., ls_dash), o žaidėjai susieja su ja klavišą savo konsolėje (bind f \"ls_dash\"); „Paprašyti susieti klavišą“ parodo jiems eilutę. „Argumentai“ – visa, kas parašyta po komandos, tik kaip tekstas: režimas gali tai perskaityti, bet tai niekada nevykdoma kaip komanda. „Žaidėjo komandų per sekundę“ (kiekvienam žaidėjui) neleidžia laikomam ar skriptuotam klavišui užtvindyti serverio: tai nustatymas režimo grupėje „Ribos“, pradžioje 5 (patikros įspėja virš 20).",
       "risk": "Saugu iš principo: komandos pavadinimas gali būti tik ls_ ir raidės (niekada ne paties žaidimo komanda), o argumentai niekada nevykdomi.",
-      "example": "Mazgas „Žaidėjo komanda“ išveda savo duomenis į serverio konsolę.",
+      "example": "Mazgas „Žaidėjo konsolės komanda“ išveda savo duomenis į serverio konsolę.",
       "out": {
         "then": {
           "help": "Tęsia, kai baigta."
@@ -13964,7 +13964,7 @@
     },
     "in~tell_bind": {
       "title": "Paprašyti susieti klavišą",
-      "help": "Parodo, kaip susieti klavišą su „Žaidėjo komanda“: eilutę, kurią reikia įvesti konsolėje (bind f \"ls_dash\"). Nieko už žaidėją nesusiejama: žaidimas niekada neleidžia serveriui keisti žaidėjo klavišų.",
+      "help": "Parodo, kaip susieti klavišą su „Žaidėjo konsolės komanda“: eilutę, kurią reikia įvesti konsolėje (bind f \"ls_dash\"). Nieko už žaidėją nesusiejama: žaidimas niekada neleidžia serveriui keisti žaidėjo klavišų.",
       "more": "Žaidimas niekada neleidžia serveriui keisti žaidėjo klavišų, tad tai tik pasako, ką įvesti: eilutė parodoma čate. Nieko už žaidėją nesusiejama.",
       "example": "Kai prasideda raundas, paleidžiamas mazgas „Paprašyti susieti klavišą“.",
       "in": {
