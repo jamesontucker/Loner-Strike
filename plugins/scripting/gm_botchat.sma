@@ -1171,7 +1171,7 @@ new bool:g_LangGuard[LS_LANGS], g_LangGuardN[LS_LANGS]
 // the same phrases, sorted, apart (quicker to read one string than a whole entry)
 new Array:g_OrdFrom[LS_LANGS], Array:g_OrdTo[LS_LANGS]
 // each phrase's first two bytes as a key into a line's byte pairs (-1: always looked at), so the
-// 35 tables aren't all searched for every line
+// 38 tables aren't all searched for every line
 new Array:g_OrdKey[LS_LANGS]
 #define PAIR_KEYS 4096
 pair_key(a, b)
@@ -1189,10 +1189,10 @@ line_pairs(const msg[], bool:pairs[PAIR_KEYS])
 }
 
 // The languages read without their marks (Latin letters, and Greek's accents): all but English,
-// the Cyrillic ones (ru uk bg kk mn be) and Chinese
+// the Cyrillic ones (ru uk bg kk mn be), Chinese, Japanese and Korean
 bool:lang_latin(l)
 {
-	return l > 0 && l != 6 && l != 8 && l != 9 && l != 11 && l != 21 && l != 26 && l != 32
+	return l > 0 && l != 6 && l != 8 && l != 9 && l != 11 && l != 21 && l != 26 && l != 32 && l < 35
 }
 
 orders_load()
@@ -1431,8 +1431,8 @@ lang_hits(const msg[], l, const bool:pairs[PAIR_KEYS])
 	static bool:none[256]
 	if (g_OrdFrom[l] == Invalid_Array)
 		return 0
-	// (Chinese phrases can't be in a line without a three-byte letter)
-	if (l == 9)
+	// (Chinese, Japanese and Korean phrases can't be in a line without a three-byte letter)
+	if (l == 9 || l >= 35)
 	{
 		new bool:wide
 		for (new i = 0; msg[i] && !wide; i++)
@@ -1477,7 +1477,7 @@ lang_hits(const msg[], l, const bool:pairs[PAIR_KEYS])
 detect_lang(id, const low[], const folded[])
 {
 	new score[LS_LANGS]
-	new cyr, cjk, greek
+	new cyr, cjk, kana, hangul, greek
 	for (new i = 0; low[i]; )
 	{
 		new c = low[i] & 0xFF
@@ -1488,7 +1488,15 @@ detect_lang(id, const low[], const folded[])
 		}
 		if (c >= 0xE0)
 		{
-			if (c >= 0xE3 && c <= 0xE9)
+			// ぁ-ヿ: Japanese kana; ㄱ-ㆎ (ㅋㅋ) and 가-힣: Korean; CJK marks and 一-鿿: Chinese or Japanese
+			new c2 = low[i + 1] & 0xFF
+			if (c == 0xE3 && c2 >= 0x81 && c2 <= 0x83)
+				kana++
+			else if (c == 0xE3 && (c2 == 0x85 || c2 == 0x86 || (c2 == 0x84 && (low[i + 2] & 0xFF) >= 0xB1)))
+				hangul++
+			else if (c >= 0xEA && c <= 0xED)
+				hangul++
+			else if (c >= 0xE3 && c <= 0xE9)
 				cjk++
 			// Vietnamese letters (ạ ả ấ ầ ẩ ẫ ậ ắ... ỳ ỷ): U+1EA0-1EF9
 			else if (c == 0xE1 && (low[i + 1] & 0xFF) == 0xBA || c == 0xE1 && (low[i + 1] & 0xFF) == 0xBB)
@@ -1583,8 +1591,17 @@ detect_lang(id, const low[], const folded[])
 	}
 	if (greek)
 		score[27] += 3 * greek
+	// (Han letters: Chinese either way, Japanese a bit less, the kana settle it)
 	if (cjk)
+	{
 		score[9] += 3 * cjk
+		score[35] += 3 * cjk
+		score[36] += 2 * cjk
+	}
+	if (kana)
+		score[36] += 6 * kana
+	if (hangul)
+		score[37] += 6 * hangul
 	static bool:plow[PAIR_KEYS], bool:pfold[PAIR_KEYS]
 	line_pairs(low, plow)
 	line_pairs(folded, pfold)

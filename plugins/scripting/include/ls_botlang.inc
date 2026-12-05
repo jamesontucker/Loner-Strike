@@ -4,7 +4,7 @@
  * The server's settings (the app's Bots page, Talking):
  *   gm_botlang        the bots' language: auto (the host's: the language the app shows, which Play
  *                     passes to the game as setinfo lang; on a dedicated server amx_language),
- *                     or an AMX Mod X code of LS_LANG_CODE (en de es ... ms)
+ *                     or an AMX Mod X code of LS_LANG_CODE (en de es ... ko)
  *   gm_botlang_mix    percent of bots from elsewhere (0-100)
  *   gm_botlang_other  the language those speak: any, or one of the codes
  * A bot's language comes from its name, so a regular keeps the same one (as long as the
@@ -16,18 +16,18 @@
 #endif
 #define _ls_botlang_included
 
-#define LS_LANGS 35
+#define LS_LANGS 38
 // index 0 is English; the codes players' games use (setinfo lang), then the folders the lines
 // and phrase tables live in (configs/gamemodes/botchat/<dir>/, orders/<dir>.ini)
 stock const LS_LANG_CODE[LS_LANGS][] = { "en", "de", "es", "lv", "pl", "bp", "ru", "tr", "ua", "cn",
-	"ro", "bg", "sr", "hr", "cz", "sk", "hu", "lt", "fr", "it", "pt", "kz", "az", "uz", "vi", "id", "mn", "gr", "nl", "sv", "fi", "et", "be", "tl", "ms" }
+	"ro", "bg", "sr", "hr", "cz", "sk", "hu", "lt", "fr", "it", "pt", "kz", "az", "uz", "vi", "id", "mn", "gr", "nl", "sv", "fi", "et", "be", "tl", "ms", "tw", "jp", "ko" }
 stock const LS_LANG_DIR[LS_LANGS][] = { "en", "de", "es", "lv", "pl", "pt-BR", "ru", "tr", "uk", "zh-CN",
-	"ro", "bg", "sr", "hr", "cs", "sk", "hu", "lt", "fr", "it", "pt-PT", "kk", "az", "uz", "vi", "id", "mn", "el", "nl", "sv", "fi", "et", "be", "fil", "ms" }
+	"ro", "bg", "sr", "hr", "cs", "sk", "hu", "lt", "fr", "it", "pt-PT", "kk", "az", "uz", "vi", "id", "mn", "el", "nl", "sv", "fi", "et", "be", "fil", "ms", "zh-TW", "ja", "ko" }
 // what each language calls itself (the settings' choices)
-stock const LS_LANG_NAME[LS_LANGS][] = { "English", "Deutsch", "Español", "Latviešu", "Polski", "Português (Brasil)", "Русский", "Türkçe", "Українська", "简体中文", "Română", "Български", "Srpski", "Hrvatski", "Čeština", "Slovenčina", "Magyar", "Lietuvių", "Français", "Italiano", "Português (Portugal)", "Қазақша", "Azərbaycanca", "O‘zbekcha", "Tiếng Việt", "Bahasa Indonesia", "Монгол", "Ελληνικά", "Nederlands", "Svenska", "Suomi", "Eesti", "Беларуская", "Filipino", "Bahasa Melayu" }
+stock const LS_LANG_NAME[LS_LANGS][] = { "English", "Deutsch", "Español", "Latviešu", "Polski", "Português (Brasil)", "Русский", "Türkçe", "Українська", "简体中文", "Română", "Български", "Srpski", "Hrvatski", "Čeština", "Slovenčina", "Magyar", "Lietuvių", "Français", "Italiano", "Português (Portugal)", "Қазақша", "Azərbaycanca", "O‘zbekcha", "Tiếng Việt", "Bahasa Indonesia", "Монгол", "Ελληνικά", "Nederlands", "Svenska", "Suomi", "Eesti", "Беларуская", "Filipino", "Bahasa Melayu", "繁體中文", "日本語", "한국어" }
 // gm_people's region for a bot of that language ("" keeps the rolled one)
 stock const LS_LANG_REGION[LS_LANGS][] = { "", "de", "es", "lv", "pl", "br", "ru", "tr", "ua", "cn",
-	"ro", "bg", "rs", "hr", "cz", "sk", "hu", "lt", "fr", "it", "pt", "kz", "az", "uz", "vn", "id", "mn", "gr", "nl", "se", "fi", "ee", "by", "ph", "my" }
+	"ro", "bg", "rs", "hr", "cz", "sk", "hu", "lt", "fr", "it", "pt", "kz", "az", "uz", "vn", "id", "mn", "gr", "nl", "se", "fi", "ee", "by", "ph", "my", "tw", "jp", "kr" }
 
 /* A language's index from either code ("bp", "pt-BR", "pt", "ua", "uk", "zh", ...); -1 unknown */
 stock ls_lang_index(const code[])
@@ -40,9 +40,9 @@ stock ls_lang_index(const code[])
 	if (equali(code, "pt", 2))
 		return 5
 	if (equali(code, "zh", 2))
-		return 9
+		return containi(code, "hant") >= 0 || containi(code, "tw") >= 0 || containi(code, "hk") >= 0 ? 35 : 9
 	// (the other common spellings: ISO codes where AMX Mod X's differ)
-	static const ALT[][] = { "cs", "14", "el", "27", "kk", "21", "fil", "33", "sr-latn", "12", "be", "32" }
+	static const ALT[][] = { "cs", "14", "el", "27", "kk", "21", "fil", "33", "sr-latn", "12", "be", "32", "ja", "36", "kr", "37" }
 	for (new i = 0; i < sizeof ALT; i += 2)
 		if (equali(code, ALT[i]))
 			return str_to_num(ALT[i + 1])

@@ -430,7 +430,10 @@
       "32": "Eesti",
       "33": "Беларуская",
       "34": "Filipino",
-      "35": "Bahasa Melayu"
+      "35": "Bahasa Melayu",
+      "36": "繁體中文",
+      "37": "日本語",
+      "38": "한국어"
     }
   },
   "gm_botlang_mix": {
@@ -481,7 +484,10 @@
       "32": "Eesti",
       "33": "Беларуская",
       "34": "Filipino",
-      "35": "Bahasa Melayu"
+      "35": "Bahasa Melayu",
+      "36": "繁體中文",
+      "37": "日本語",
+      "38": "한국어"
     }
   },
   "gm_botlang_same": {
