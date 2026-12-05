@@ -1,0 +1,196 @@
+{
+  "method": {
+    "lan": {
+      "name": "Mạng này",
+      "blurb": "Bạn bè ở cùng phòng hoặc dùng chung Wi-Fi",
+      "tag": "Chơi LAN"
+    },
+    "direct": {
+      "name": "Trực tiếp",
+      "blurb": "Router tự mở cổng. Ping tốt nhất, không phải cài gì",
+      "tag": "UPnP"
+    },
+    "playit": {
+      "blurb": "Relay miễn phí. Bạn bè không phải cài gì"
+    },
+    "tailscale": {
+      "blurb": "Một mạng riêng mà mọi người cùng tham gia"
+    },
+    "zerotier": {
+      "blurb": "Một mạng LAN ảo mà mọi người cùng tham gia"
+    },
+    "radmin": {
+      "blurb": "Mạng LAN ảo cho game thủ",
+      "tag": "Chỉ Windows"
+    },
+    "hamachi": {
+      "blurb": "Mạng LAN ảo đời cũ. Miễn phí tối đa 5 người"
+    }
+  },
+  "busy": {
+    "connect": "Đang kết nối với playit.gg…",
+    "disconnect": "Đang ngắt kết nối khỏi playit.gg…",
+    "cancel": "Đang hủy…",
+    "start": "Đang bắt đầu chia sẻ…",
+    "stop": "Đang dừng chia sẻ…",
+    "server": "Đang lưu server của bạn…",
+    "method": "Đang đổi cách bạn bè kết nối…",
+    "other": "Đang xử lý…"
+  },
+  "vlanInfo": {
+    "zerotier": "ZeroTier nối các máy tính thành một mạng riêng qua internet, nên trận của bạn hiện trong tab LAN của bạn bè như thể đang ngồi cùng phòng. Mọi người đều cài nó và vào mạng của bạn.",
+    "radmin": "Radmin VPN là mạng LAN ảo miễn phí cho Windows, rất phổ biến với game cũ. Mọi người đều cài nó và vào mạng của bạn, rồi trận của bạn sẽ hiện trong tab LAN của họ.",
+    "hamachi": "Hamachi là mạng LAN ảo đời cũ mà nhiều người vẫn dùng để chơi game. Mọi người vào mạng của bạn bằng ID và mật khẩu; mạng miễn phí chứa được 5 người."
+  },
+  "invite": {
+    "join": "Vào trận {{game}} của mình nhé.",
+    "joinNamed": "Vào trận {{game}} “{{name}}” của mình nhé.",
+    "lanTab": "Trong game, mở “Find Servers”, rồi “LAN”, và vào server. Hoặc mở console (~) và gõ:",
+    "browser": "Dán cái này vào thanh địa chỉ trình duyệt, Steam sẽ mở game và vào luôn:",
+    "console": "Hoặc trong game, mở console (~) và gõ:",
+    "password": "Mật khẩu: {{pw}}",
+    "firstTime": "Lần đầu vào sẽ tải map của mình về, có thể mất một phút."
+  },
+  "copied": "Đã sao chép",
+  "copyFailed": "Không sao chép được. Hãy chọn đoạn chữ và tự sao chép.",
+  "noAddress": "Không tìm thấy địa chỉ mạng của máy tính này.",
+  "which": {
+    "title": "Game của bạn hay dedicated server",
+    "yours": "Bạn bè vào trận bạn đang chơi: game của bạn là server. Khi bạn thoát, đổi game hoặc game bị crash, mọi người đều văng ra.",
+    "dedicated": "Với nhóm đông hơn hoặc chơi cả buổi tối, hãy chạy dedicated server: nó tự chạy riêng, trên máy tính này hoặc máy thuê, còn bạn chơi như mọi người.",
+    "make": "Tạo dedicated server",
+    "which": "Nên dùng cái nào?"
+  },
+  "changeFailed": "Không đổi được chia sẻ. Thử lại nhé.",
+  "unreachable": "Không kết nối được với app.",
+  "opening": "Đang nhờ router mở cổng…",
+  "closing": "Đang đóng cổng trên router…",
+  "titleServer": "Ai được vào",
+  "title": "Chơi với bạn bè",
+  "notInVersion": "Phiên bản app này chưa có tính năng chia sẻ.",
+  "loadFailed": "Không tải được cách bạn bè kết nối.",
+  "vlan": {
+    "intro": "Mở {{app}} và vào mạng của mình trước nhé ({{site}}).",
+    "install": "Cài {{app}}",
+    "running": "Đang chạy.",
+    "download": "<link>Tải {{app}}</link> (miễn phí) về máy này và máy của từng người bạn.",
+    "make": "Tạo mạng và chia sẻ",
+    "start": "Bắt đầu trận",
+    "seeLan": "Khi cùng mạng {{app}}, bạn bè sẽ thấy server của bạn trong tab <b>LAN</b> của <b>Find Servers</b>, hoặc dùng địa chỉ bên dưới.",
+    "zerotierHint": "Tạo mạng miễn phí tại my.zerotier.com, vào mạng từ app ZeroTier bằng Network ID, và gửi ID cho bạn bè. Duyệt họ trong danh sách thành viên của mạng khi họ vào.",
+    "radminMac": "Radmin VPN chỉ chạy trên Windows, nên không dùng được từ Mac.",
+    "radminHint": "Trong Radmin VPN, chọn “Create network” từ menu “Network”, đặt tên và mật khẩu, rồi gửi cả hai cho bạn bè để họ vào.",
+    "hamachiFree": "Gói miễn phí cho 5 người mỗi mạng.",
+    "hamachiHint": "Trong Hamachi, tạo mạng mới với ID và mật khẩu, rồi gửi cả hai cho bạn bè để họ vào."
+  },
+  "lan": {
+    "same": "Cho mọi người vào cùng một mạng",
+    "sameNote": "Cùng Wi-Fi, hoặc cắm chung một router.",
+    "startServer": "Khởi động server",
+    "startGame": "Bắt đầu trận",
+    "mac": "Lần đầu có bạn vào, Mac có thể hỏi có cho game (CrossOver) nhận kết nối đến không: bấm “Cho phép”.",
+    "windows": "Lần đầu, Windows có thể hỏi có cho game qua tường lửa không: cho phép trên mạng riêng. Nếu bạn bè vẫn không thấy, có thể Windows đang coi Wi-Fi này là mạng công cộng: trong “Cài đặt > Mạng & Internet”, mở Wi-Fi của bạn và chọn “Mạng riêng”.",
+    "join": "Bạn bè vào từ tab LAN",
+    "joinNote": "Trong Counter-Strike, mở <b>Find Servers</b> rồi tab <b>LAN</b>, server của bạn sẽ ở đó.",
+    "joinNoteNamed": "Trong Counter-Strike, mở <b>Find Servers</b> rồi tab <b>LAN</b>, server của bạn sẽ ở đó với tên “{{name}}”."
+  },
+  "direct": {
+    "open": "Mở cổng trên router",
+    "openInfo": "Bạn bè kết nối thẳng tới máy tính của bạn, nên ping thấp nhất có thể. Cần bật UPnP trên router, và không dùng được nếu nhà mạng dùng chung một địa chỉ cho nhiều khách hàng.",
+    "note": "Loner-Strike nhờ router chuyển lưu lượng game tới máy tính này (UPnP), và đóng lại khi bạn dừng hoặc thoát.",
+    "elsewhereServer": "“Trực tiếp” đang mở cổng {{port}}. Bắt đầu ở đây sẽ chuyển nó sang server này.",
+    "elsewhereGame": "“Trực tiếp” đang mở cổng {{port}}. Bắt đầu ở đây sẽ chuyển nó sang game này.",
+    "stop": "Dừng",
+    "stopping": "Đang dừng…",
+    "start": "Bắt đầu",
+    "asking": "Đang hỏi router…",
+    "shared": "Kết nối internet của bạn dùng chung địa chỉ với khách hàng khác (thường gặp ở mạng di động và một số nhà mạng cáp quang), nên bạn bè không kết nối thẳng được. Hãy dùng playit.gg.",
+    "send": "Gửi địa chỉ cho bạn bè",
+    "sendNoteWho": "Đây là địa chỉ internet nhà bạn, nên chỉ chia sẻ với bạn bè. Đặt mật khẩu vào server ở mục “Ai được vào”.",
+    "sendNoteServer": "Đây là địa chỉ internet nhà bạn, nên chỉ chia sẻ với bạn bè. Đặt mật khẩu vào server ở mục “Server của bạn”."
+  },
+  "playit": {
+    "account": "Tạo tài khoản playit.gg miễn phí",
+    "accountInfo": "playit.gg chuyển lưu lượng game qua server của họ, nên bạn không phải đụng tới router và bạn bè không phải cài gì. Ping cao hơn “Trực tiếp” một chút, tùy relay xa đến đâu.",
+    "done": "Xong.",
+    "signUp": "<link>Đăng ký tại playit.gg</link>, rồi xác nhận email họ gửi. Gói miễn phí là đủ.",
+    "connect": "Kết nối máy tính này với tài khoản",
+    "disconnect": "Ngắt kết nối",
+    "disconnecting": "Đang ngắt kết nối…",
+    "disconnectAsk": "Ngắt kết nối khỏi playit.gg? Bạn sẽ phải duyệt lại.",
+    "retry": "Thử lại",
+    "connecting": "Đang kết nối…",
+    "approve": "Mở playit.gg để duyệt máy tính này",
+    "comeBack": ", rồi quay lại đây.",
+    "waitingApprove": "Đang chờ bạn duyệt…",
+    "waitingPage": "Đang chờ trang mở…",
+    "cancel": "Hủy",
+    "canceling": "Đang hủy…",
+    "connectBtn": "Kết nối với playit.gg",
+    "share": "Chia sẻ trận",
+    "onlyOpen": "Chia sẻ chỉ chạy khi Loner-Strike đang mở.",
+    "onceConnected": "Dùng được khi máy tính này đã kết nối.",
+    "elsewhereServer": "playit.gg đang chia sẻ game của bạn hoặc một server khác. Bắt đầu ở đây sẽ chuyển nó sang.",
+    "elsewhereGame": "playit.gg đang chia sẻ một server. Bắt đầu ở đây sẽ chuyển nó sang.",
+    "stopSharing": "Dừng chia sẻ",
+    "stopping": "Đang dừng…",
+    "startSharing": "Bắt đầu chia sẻ",
+    "starting": "Đang bắt đầu…"
+  },
+  "tailscale": {
+    "intro": "Mở Tailscale và đăng nhập vào mạng mình đã chia sẻ cho bạn trước nhé (tailscale.com/download).",
+    "install": "Cài Tailscale trên máy tính này",
+    "installInfo": "Tailscale là mạng riêng cho các thiết bị của bạn và những người bạn bạn mời. Chỉ người trong mạng mới vào được trận; mỗi người bạn cũng cài Tailscale.",
+    "installed": "Đã cài.",
+    "download": "Tải Tailscale (miễn phí) và đăng nhập.",
+    "turnOn": "Bật lên",
+    "connectedAs": "Đã kết nối với tên {{name}}.",
+    "openApp": "Mở app Tailscale và kết nối.",
+    "openAppMac": "Mở app Tailscale từ thanh menu và kết nối.",
+    "openAppWindows": "Mở app Tailscale từ khay hệ thống và kết nối.",
+    "after": "Sau khi cài.",
+    "letIn": "Cho bạn bè vào",
+    "letInNote": "Bạn bè cũng cài Tailscale. Rồi chia sẻ máy tính này cho họ, hoặc mời họ vào mạng của bạn, từ <link>trang quản trị Tailscale</link>."
+  },
+  "server": {
+    "pwRule": "Mật khẩu có thể dùng chữ cái, chữ số, - và _.",
+    "savedFor": "Đã lưu cho {{name}}",
+    "savedServer": "Đã lưu. Áp dụng khi server khởi động.",
+    "savedApplied": "Đã lưu và áp dụng vào game",
+    "savedGame": "Đã lưu. Áp dụng khi bạn bắt đầu trận.",
+    "title": "Server của bạn",
+    "name": "Tên server",
+    "nameInfo": "Hiện trong danh sách server và trên bảng điểm.",
+    "namePlaceholder": "Ví dụ: Frag tối thứ Sáu",
+    "pw": "Mật khẩu vào server",
+    "pwInfo": "Ai vào cũng cần mật khẩu này, dù kết nối kiểu gì. Tin nhắn mời đã kèm mật khẩu.",
+    "pwPlaceholder": "Không mật khẩu",
+    "makeOne": "Tạo mật khẩu",
+    "pwNote": "Chữ cái, chữ số, - và _. Để trống để ai có địa chỉ cũng vào được.",
+    "save": "Lưu",
+    "saving": "Đang lưu…"
+  },
+  "vps": {
+    "note": "{{name}} chạy trên {{host}}, nên bạn bè kết nối thẳng tới đó. Họ cần Counter-Strike trên Steam.",
+    "canJoin": "Bạn bè đã có thể vào",
+    "startServer": "Khởi động server là bạn bè vào được",
+    "copyAddress": "Sao chép địa chỉ",
+    "firewall": "Nếu bạn bè không kết nối được, kiểm tra cổng UDP {{port}} đã mở trong tường lửa của nhà cung cấp (security list, security group hoặc firewall group). Thiết lập đã mở cổng trên chính máy đó, nhưng chưa mở ở phía nhà cung cấp."
+  },
+  "sendThis": "Gửi cái này cho bạn bè",
+  "copyMessage": "Sao chép tin nhắn",
+  "note": "Họ cần Counter-Strike trên Steam. Chọn cách họ kết nối.",
+  "noteServer": "Bạn bè vào {{name}}. Họ cần Counter-Strike trên Steam. Chọn cách họ kết nối.",
+  "lanOnly": "Server này chỉ cho người trong mạng của bạn vào. Để dùng cách này, chọn “Ai có địa chỉ” hoặc “Hiện trên Steam” ở mục “Ai được vào”, rồi lưu.",
+  "how": "Cách bạn bè kết nối",
+  "cantGetIn": "Bạn bè không vào được? <link>Những thứ cần kiểm tra</link>.",
+  "startGame": "Bắt đầu trận là bạn bè vào được",
+  "fullServer": "Server đã đầy, không còn chỗ cho bạn bè. Thêm slot người chơi trong tab <tab>Tổng quan</tab> của server.",
+  "fullGame": "Trận của bạn đã đầy, không còn chỗ cho bạn bè.",
+  "fullBots": "Server đầy bot, không còn chỗ cho bạn bè.",
+  "makeRoom": "Dọn chỗ",
+  "makingRoom": "Đang dọn chỗ…",
+  "kicking": "Đang kick bot để dọn chỗ…",
+  "inGame": "Trong trận của bạn: {{names}}",
+  "inviteHere": "Lời mời sẽ hiện ở đây khi bạn bè có thể kết nối."
+}
