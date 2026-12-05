@@ -104,7 +104,7 @@
   "showFinder": "Zobraziť vo Finderi",
   "showFolder": "Zobraziť v priečinku",
   "showingSLinesAmx": "Zobrazujú sa riadky pluginu {{name}} z logov AMX Mod X, ako prichádzajú.",
-  "snippetsTemplatesDocsType": "Snippety, šablóny a dokumentácia (alebo napíš / na začiatok riadku)",
+  "snippetsTemplatesDocsType": "Úryvky, šablóny a dokumentácia (alebo napíš / na začiatok riadku)",
   "start": "Začať z",
   "suggestionsAndDocsArenT": "Návrhy a dokumentácia nie sú dostupné: {{message}}",
   "take": "Vybrať z hry",
@@ -116,7 +116,7 @@
   "thatAFunctionTookOver_other": "{{count}} poznámok, že funkcia trvala viac ako 1 ms, je skrytých. „Vyskúšať“ spúšťa pluginy v režime ladenia, aby chyby uvádzali riadok, a režim ladenia takéto poznámky píše. Sú neškodné.",
   "copyGameChangedLoner": " Kópia v tvojej hre je zmenená oproti verzii Loner-Strike.",
   "copyGamesIncludeFolder": "Kópia v priečinku include tvojej hry",
-  "editorCouldntLoadReload": "Editor sa nepodarilo načítať. Načítaj aplikáciu znova a skús to znova.",
+  "editorCouldntLoadReload": "Editor sa nepodarilo načítať. Znova načítaj aplikáciu a skús to ešte raz.",
   "file": "súbor",
   "sourcePluginGame": "Zdroj a plugin v tvojej hre",
   "theresAlreadyFileCalled": "Súbor s názvom {{n}} už existuje.",
@@ -254,7 +254,7 @@
     "fromFile": "zo súboru {{file}}",
     "f12OpensIt": "F12 ho tam otvorí",
     "openInDocs": "Otvoriť v dokumentácii AMX Mod X",
-    "snippet": "snippet",
+    "snippet": "úryvok",
     "searchEveryFunction": "hľadať vo všetkých funkciách",
     "definedOnLine": "Definované na riadku {{line}} tohto súboru."
   }

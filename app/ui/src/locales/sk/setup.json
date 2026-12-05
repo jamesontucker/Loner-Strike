@@ -4,7 +4,7 @@
   "startFailed": "Inštaláciu sa nepodarilo spustiť.",
   "starting": "Spúšťanie inštalácie…",
   "opening": "Otváranie Loner-Strike…",
-  "radioTip": "Toto potrvá pár minút. Skús rádio: klasické stanice od drum and bassu a trance po hernú hudbu a hity z 2000-tych rokov.",
+  "radioTip": "Toto potrvá pár minút. Skús rádio: klasické stanice od drum and bassu a trance po hernú hudbu a hity z nultých rokov.",
   "listen": "Počúvať",
   "noThanks": "Nie, ďakujem",
   "stepsLabel": "Kroky inštalácie",
@@ -76,7 +76,7 @@
   "install": {
     "lost": "Spojenie s inštaláciou sa stratilo",
     "lostText": "Loner-Strike prestal odpovedať, takže nevieme, kam sa inštalácia dostala.",
-    "lostHelp": "Skús to znova a skontroluj ju. Ak sa aplikácia reštartovala, spusti inštaláciu znova: čo sa dokončilo, zostane.",
+    "lostHelp": "Cez „Skúsiť znova“ zistíš, ako na tom je. Ak sa aplikácia reštartovala, spusti inštaláciu znova: čo sa dokončilo, zostane.",
     "tryAgain": "Skúsiť znova",
     "close": "Zavrieť",
     "stopped": "Inštalácia sa zastavila",

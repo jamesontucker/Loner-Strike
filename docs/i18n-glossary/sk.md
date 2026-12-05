@@ -162,9 +162,9 @@ na odstrel (KOS), posledné prianie, Simon hovorí, zbrojnica, velín, warday.
 | machine (rented Linux) | stroj | linuxový stroj / linuxový server in running text |
 | setup / set it up | inštalácia / nastaviť | Run full setup = Spustiť celú inštaláciu |
 | Repair | Opraviť | |
-| settings | nastavenia | Settings page = Nastavenia |
+| settings | nastavenia | Settings page = Nastavenia; app preferences = nastavenia aplikácie (never „predvoľby“: that is presets) |
 | preset | predvoľba | Presets Predvoľby |
-| rotation | rotácia | Rotation & extras = Rotácia a doplnky |
+| rotation | rotácia | Rotation & extras = Rotácia a extra (Doplnky is the Add-ons page) |
 | Tools | Nástroje | |
 | editor / map editor | editor / editor máp | |
 | Quick bar | Rýchla lišta | |
@@ -178,7 +178,7 @@ na odstrel (KOS), posledné prianie, Simon hovorí, zbrojnica, velín, warday.
 | folder / file / log | priečinok / súbor / log | |
 | role: Owner, Admin, Moderator, VIP | Vlastník, Admin, Moderátor, VIP | |
 | phone panel | panel v telefóne | |
-| personality | povaha | |
+| personality | povaha | temper (salty/chill trait) = temperament |
 | AI Conversation | AI konverzácia | feature name: „Zapnúť AI konverzáciu“ |
 | AI agent | AI agent | |
 | port / router / firewall | port / router / firewall | |
@@ -192,7 +192,7 @@ na odstrel (KOS), posledné prianie, Simon hovorí, zbrojnica, velín, warday.
 | Loading… / Saving… / Working… | Načítavanie… / Ukladanie… / Pracujem… | |
 | Dismiss | Zavrieť | |
 | Reset / Refresh / Restore | Resetovať / Obnoviť (refresh: Obnoviť zoznam) / Obnoviť | keep reset ≠ restore |
-| Rebuild | Prestavba / postaviť znova | |
+| Rebuild | Prestavba / postaviť znova | bot knowledge: Prepočítať znalosti botov; Restore over X = Prepísať X zálohou (never „obnoviť cez“) |
 | Worth a look | Stojí za kontrolu | |
 | Likes | lajk / lajky / lajkov | |
 | Recording (replay/sim .csv) | záznam | |
@@ -278,7 +278,7 @@ Revive: knock-down (BR, kd~ nodes, game) = zdvihnúť („Zdvihnúť“, „Hrá
 - Editor toolbar tools = Výber · Posun · Otočenie · Mierka · Vrchol · Kváder · Rez · Entita · Textúra · Meranie · Nápoveda
 - scale (texture/brush) = mierka
 - pane (layout view) = pohľad
-- Publish (editor) = Publikovať / Publikovanie
+- Publish (editor, Community tab, everywhere) = Publikovať / publikovanie / publikované; never „Zverejniť“; in sentences „na karte „Publikovať““
 - Playtest = Playtest
 - Undo in sentences = „Späť“ (quoted)
 - "Pick X first to Y" = „Najprv niečo vyber, potom to môžeš …“ (avoids gendered „aby si mohol“)
@@ -342,7 +342,7 @@ Revive: knock-down (BR, kd~ nodes, game) = zdvihnúť („Zdvihnúť“, „Hrá
 - Players In Radius = Hráči v okruhu; Entities In Radius = Entity v okruhu; Find Entities = Nájsť entity
 - Velocity = Rýchlosť; Scale = Mierka; Pay = Odmena; Hit Position = Pozícia zásahu; Hit zone = Zóna zásahu; Hit where = Kam zasiahnutý
 - downed = zrazený; finish (a downed player) = doraziť; Revive time = Čas zdvihnutia
-- Perks: Tough = Tvrďas; Quick hands = Rýchle ruky; Double tap / Quick revive kept; Light feet = Ľahký krok
+- Perks: same names as in game, see „perk names“ below (Odolnosť, Rýchle ruky, Dvojitý zásah, Rýchle zdvihnutie, Ľahké nohy)
 - Set Setting (set_cvar) = Zmeniť nastavenie; Glow = žiara (Set Glow = Nastaviť žiaru); Progress Bar = Ukazovateľ priebehu
 - Player Modifier = Modifikátor hráča; Times (multiplier) = Násobok; Has it = Má
 - Radio sound labels: „Rádio: Go go go“ kept, descriptions translated („Rádio: CT vyhrali“)
@@ -350,7 +350,7 @@ Revive: knock-down (BR, kd~ nodes, game) = zdvihnúť („Zdvihnúť“, „Hrá
 - By (knock-down) = Kto zrazil / Kto zdvíha / Kto zdvihol
 - pickup = pickup (Drop Pickup = Zhodiť pickup; Pickup Taken = Pickup zobratý)
 - Mystery box kept; Roll Mystery Box = Zatočiť Mystery boxom; upgrade bench = pracovný stôl
-- Say and Choose = Povedať a vybrať; Speaker = Hovorca; Line = Riadok; Reply = Odpoveď; Picked = Výber; Timed out = Čas vypršal; Walked away = Odchod
+- Say and Choose = Povedať a vybrať; Speaker = Kto hovorí („hovorca“ is a press spokesperson); Line = Riadok; Reply = Odpoveď; Picked = Výber; Timed out = Čas vypršal; Walked away = Odchod
 - interactable = interaktívny objekt
 - Follow (NPC behavior) = Nasledovať; Stand/Wander/Patrol = Stáť/Potulovať sa/Hliadkovať; Behavior = Správanie
 - NPC Look At = NPC: Pozrieť sa na; Target = Cieľ; Prompt = Výzva
@@ -424,7 +424,7 @@ Revive: knock-down (BR, kd~ nodes, game) = zdvihnúť („Zdvihnúť“, „Hrá
 - Start Vote = Spustiť hlasovanie; Vote Count = Počet hlasov; Tie = Nerozhodne; No votes = Bez hlasov; Who votes = Kto hlasuje
 - Hostage Follow / Stop = Rukojemník: Nasledovať / Rukojemník: Zastaviť; Leader = Vodca; Is Following = Nasleduje
 - Add/Remove Bots = Pridať/Odobrať botov; Beam Between Entities = Lúč medzi entitami; Wobble = Vlnenie; Icon Over Player = Ikona nad hráčom; Only Viewer = Len „Kto vidí“
-- Sprite At = Sprite na mieste; Tracer = Stopa guľky; Radar Blip = Bodka na radare; Take off = Zložiť; Show Team Score = Ukázať skóre tímu
+- Sprite At = Sprite na mieste; Tracer = Stopa guľky; Radar Blip = Bodka na radare; Take off (blip/icon) = Skryť / Odstrániť (never „zložiť“); Show Team Score = Ukázať skóre tímu
 - Set Weather / Set Fog = Nastaviť počasie / Nastaviť hmlu; Thickness = Hustota; Dynamic Light = Dynamické svetlo; Fade = Útlm
 - Place Decal = Umiestniť decal; Reach = Dosah; Break Into Gibs = Rozbiť na kusy; Pieces = Kusy
 - Beam Ring = Kruh z lúča; Play Sound 2D / at Location / on Entity = Prehrať zvuk 2D / na mieste / na entite; Heard (falloff) = Počuť; Loop Sound = Zvuková slučka; Stop Sound = Zastaviť zvuk; Handle = Odkaz; Channel = Kanál
@@ -468,3 +468,24 @@ Revive: knock-down (BR, kd~ nodes, game) = zdvihnúť („Zdvihnúť“, „Hrá
 - claim (roles) = prevziať / prevzatie (server), unclaim = zrušiť prevzatie
 - Away (AFK) = neaktivita / neaktívni hráči
 - Fill-ins (chat message tokens) = Vložky
+
+## Settled by the validation (2026-12)
+- keyboard key = **kláves** (masculine everywhere: „Vyber kláves“, „Druhý kláves“, „bez klávesu“, „klávesom T“, „Sada klávesov“, „{{count}} klávesov“); data/map key = kľúč
+- Studio shared short labels by node: Pitch on Rotate Vector = Pitch; Key on Tell Player To Bind = Kláves; Play Radio From/To = Od/Komu; None for plugin arguments = Žiadny; Fractions (Random Number) = Desatinné
+- Used by (lists of maps/modes using a thing) = Kde sa používa; editor content browser Used = Použitie + „{{count}} entity“
+- kill count in stats/scores = fragy (Fragy, fragy mínus smrti); team kills = teamkilly
+- „runs out / ends {{when}}“ ({{when}} = „o 5 minút“) = vyprší {{when}} (never „platí do {{when}}“)
+- Asking… busy labels = Čaká sa na odpoveď… / Čaká sa na odpoveď routera…
+- „Reinstalling the app should fix it“ = Malo by pomôcť preinštalovanie aplikácie (neuter)
+- name clash = kolidovať (never „biť sa“)
+- spare PC = nevyužitý PC; Made by X (credit) = Autor: X
+- Mystery box kept in game too (CP_*); upgrade bench in game = Pracovný stôl
+- War3 ultimate = ultimate (never „ultimát“ = ultimatum)
+- karts = motokáry; 2000s = nulté roky; splatter = fŕkance krvi
+- team names lowercase in running text (teroristi, protiteroristi); capitalized only as option labels
+- Teaching bots the map… = Boti sa učia mapu…
+- Paste special = Vložiť špeciálne; Bottoms/Tops (line up) = Spodné okraje / Horné okraje
+- downloaded archive in errors = stiahnutý balík (…preto sa nenainštaloval)
+- Hook add-on = Hák (as in game GM_ADDON_NAME_HOOK); in sentences „Doplnok „Hák““
+- status page (webStatus) = stavová stránka
+

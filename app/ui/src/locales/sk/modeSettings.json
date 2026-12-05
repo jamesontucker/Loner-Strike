@@ -37,10 +37,10 @@
     }
   },
   "bot_join_team": {
-    "name": "Boti idú za",
+    "name": "Tím botov",
     "options": {
-      "0": "Hocikoho",
-      "1": "Teroristov",
+      "0": "Ľubovoľný",
+      "1": "Teroristi",
       "2": "CT"
     }
   },
@@ -377,7 +377,7 @@
     }
   },
   "gm_botchat_stop": {
-    "name": "Boti zastanú a píšu",
+    "name": "Boti pri písaní zastanú",
     "options": {
       "0": "Zap.",
       "1": "Vyp."
@@ -460,7 +460,7 @@
     }
   },
   "gm_atmo_adverts": {
-    "name": "Reklamy servera",
+    "name": "Oznamy servera",
     "options": {
       "0": "Zap.",
       "1": "Vyp."
@@ -499,7 +499,7 @@
     }
   },
   "wc3_ult_cooldown": {
-    "name": "Cooldown ultimátu",
+    "name": "Cooldown ultimate",
     "options": {
       "0": "Krátky",
       "1": "Normálny",
@@ -779,7 +779,7 @@
     }
   },
   "sh_maxbinds": {
-    "name": "Hrdinovia na klávesu",
+    "name": "Hrdinovia na kláves",
     "options": {
       "0": "1",
       "1": "2",
@@ -883,7 +883,7 @@
     }
   },
   "gm_jb_takeover": {
-    "name": "Čas na prevzatie veliteľa",
+    "name": "Čas na prevzatie velenia",
     "options": {
       "0": "5 s",
       "1": "10 s",
@@ -936,7 +936,7 @@
     }
   },
   "gm_jb_rebels": {
-    "name": "Väzni boti sa búria",
+    "name": "Boti väzni sa búria",
     "options": {
       "0": "Nikdy",
       "1": "Menej",
@@ -945,14 +945,14 @@
     }
   },
   "gm_jb_escort": {
-    "name": "Dozorcovia boti eskortujú",
+    "name": "Boti dozorcovia eskortujú",
     "options": {
       "0": "Zap.",
       "1": "Vyp."
     }
   },
   "gm_jb_posts": {
-    "name": "Dozorcovia boti držia stanovištia",
+    "name": "Boti dozorcovia držia stanovištia",
     "options": {
       "0": "Zap.",
       "1": "Vyp."

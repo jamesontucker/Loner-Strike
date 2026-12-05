@@ -33,7 +33,7 @@
     "7": "Všetko na maxime. Skoro každá guľka pri tebe je headshot"
   },
   "botsNote": {
-    "waiting": "Boti sa pripoja, keď sa pripojí niekto iný",
+    "waiting": "Boti sa pripoja, keď sa pripojí nejaký hráč",
     "playing": "Hrá {{bots}} z {{target}}"
   }
 }

@@ -85,7 +85,7 @@
   },
   "lan": {
     "same": "Dostaň všetkých do tej istej siete",
-    "sameNote": "Tá istá Wi-Fi alebo káblom v tom istom routeri.",
+    "sameNote": "Tá istá Wi-Fi alebo kábel do toho istého routera.",
     "startServer": "Spusti server",
     "startGame": "Spusti svoju hru",
     "mac": "Keď sa kamoš pripojí prvýkrát, Mac sa môže spýtať, či povoliť prichádzajúce pripojenia pre hru (CrossOver): klikni na „Povoliť“.",
@@ -103,7 +103,7 @@
     "stop": "Zastaviť",
     "stopping": "Zastavovanie…",
     "start": "Spustiť",
-    "asking": "Pýtanie sa routera…",
+    "asking": "Čaká sa na odpoveď routera…",
     "shared": "Tvoje internetové pripojenie zdieľa adresu s inými zákazníkmi (bežné pri mobilnom a niektorom optickom pripojení), takže sa k tebe kamoši priamo nedostanú. Použi namiesto toho playit.gg.",
     "send": "Pošli kamošom svoju adresu",
     "sendNoteWho": "Je to internetová adresa tvojej domácnosti, tak ju zdieľaj len s kamošmi. Heslo na pripojenie nastavíš v sekcii „Kto sa môže pripojiť“.",
@@ -171,7 +171,7 @@
     "saving": "Ukladanie…"
   },
   "vps": {
-    "note": "Server {{name}} beží na {{host}}, takže sa naň kamoši pripájajú priamo. Potrebujú Counter-Strike zo Steamu.",
+    "note": "Server {{name}} beží na stroji {{host}}, takže sa naň kamoši pripájajú priamo. Potrebujú Counter-Strike zo Steamu.",
     "canJoin": "Kamoši sa môžu pripojiť",
     "startServer": "Spusti server a kamoši sa môžu pripojiť",
     "copyAddress": "Kopírovať adresu",

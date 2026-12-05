@@ -12,8 +12,8 @@
     "builtIn": "Vstavané",
     "builtInTitle": "Súčasť Loner-Strike",
     "afterRestart": "prejaví sa po reštarte mapy",
-    "onInSounds": "Zap. Zapína a vypína sa vo Zvukoch.",
-    "offInSounds": "Vyp. Zapína a vypína sa vo Zvukoch.",
+    "onInSounds": "Zap. Zapína a vypína sa na stránke Zvuky.",
+    "offInSounds": "Vyp. Zapína a vypína sa na stránke Zvuky.",
     "openSounds": "Otvoriť Zvuky",
     "turningOn": "Zapínanie: {{name}}…",
     "turningOff": "Vypínanie: {{name}}…",
@@ -48,7 +48,7 @@
     "suggests": "Autor režimu odporúča {{min}} – {{max}}",
     "reset": "Resetovať",
     "limitsGroup": "Limity",
-    "limitHelp": "Pohodlný limit (predvolene {{value}}). Vyššia hodnota môže na serveroch s veľa hráčmi lagovať."
+    "limitHelp": "Odporúčaný limit (predvolene {{value}}). Vyššia hodnota môže na serveroch s veľa hráčmi spôsobovať lagy."
   },
   "job": {
     "downloading": "Sťahovanie {{done}} z {{total}}",
@@ -76,15 +76,15 @@
     "phase": {
       "stopping": "najprv sa zastavuje",
       "preparing": "príprava",
-      "installing": "vkladanie nových súborov",
+      "installing": "kopírovanie nových súborov",
       "machine": "aktualizácia stroja",
       "engine": "aktualizácia súborov enginu",
       "uploading": "posielanie súborov na server",
       "starting": "opätovné spúšťanie",
       "working": "pracuje sa na tom"
     },
-    "updates": "Vkladanie aktualizácií Loner-Strike: {{what}}",
-    "restarts": "Keď budú vložené, znova sa spustí."
+    "updates": "Inštalácia aktualizácií Loner-Strike: {{what}}",
+    "restarts": "Po ich inštalácii sa znova spustí."
   },
   "mute": {
     "unreachable": "Nepodarilo sa spojiť s aplikáciou.",
@@ -106,8 +106,8 @@
     "howLong": "Ako dlho umlčať hráča {{name}}",
     "what": "Čo umlčať",
     "mute": "Umlčať",
-    "muting": "Umlčanie…",
-    "busy": "Umlčanie: {{name}}…"
+    "muting": "Umlčovanie…",
+    "busy": "Umlčovanie: {{name}}…"
   },
   "botCommands": {
     "title": "Čo môžeš botom povedať",
@@ -253,7 +253,7 @@
   "playVoice": {
     "use": "Hovoriť s botmi",
     "note": "Hovor s botmi cez mikrofón ako v tímovom voice: „rush b“, „flash for me“, „drop me an AWP“. So zapnutou AI konverzáciou odpovedajú.",
-    "privacy": "Kým hostuješ hru zo stránky Hrať, Loner-Strike počúva tvoj mikrofón a na tomto počítači prevádza, čo hovoríš, na text, ktorý potom dá botom tvojho tímu ako písaný tímový chat. Pri „Stále zapnuté“ sa modelu reči posielajú len chvíle, keď hovoríš; pri „Stlač a hovor“ len to, čo povieš počas držania klávesy. Žiadny zvuk sa neuchováva ani nikam neposiela.",
+    "privacy": "Kým hostuješ hru zo stránky Hrať, Loner-Strike počúva tvoj mikrofón a na tomto počítači prevádza, čo hovoríš, na text, ktorý potom dá botom tvojho tímu ako písaný tímový chat. Pri „Stále zapnuté“ sa modelu reči posielajú len chvíle, keď hovoríš; pri „Stlač a hovor“ len to, čo povieš počas držania klávesu. Žiadny zvuk sa neuchováva ani nikam neposiela.",
     "off": "Vyp.",
     "always": "Stále zapnuté",
     "ptt": "Stlač a hovor",
@@ -271,13 +271,13 @@
     "unsupported": "Hlasové príkazy z mikrofónu fungujú v aplikácii pre Windows a Mac.",
     "noProgram": "Táto kópia Loner-Strike neobsahuje hlasový program. Preinštalovanie aplikácie by to malo opraviť.",
     "englishOnly": "Zatiaľ len po anglicky.",
-    "key": "Klávesa „Stlač a hovor“",
-    "keyIsVoice": "Tvoja klávesa na hlas v hre, aby to bolo rovnaké (stále hovorí aj s ostatnými hráčmi).",
-    "keyOther": "Tvoja klávesa na hlas v hre je {{key}}; táto hovorí aj s ostatnými hráčmi.",
-    "keyWhere": "Loner-Strike ju zapíše do tvojho userconfig.cfg a keď je toto vypnuté, znova ju odtiaľ vyberie.",
-    "keyButton": "Klávesa „Stlač a hovor“: {{key}}. Klikni a potom stlač klávesu alebo tlačidlo myši",
-    "pressKey": "Stlač klávesu…",
-    "useVoiceKey": "Použiť moju klávesu na hlas ({{key}})",
+    "key": "Kláves „Stlač a hovor“",
+    "keyIsVoice": "Tvoj kláves na hlas v hre, aby to bolo rovnaké (stále hovorí aj s ostatnými hráčmi).",
+    "keyOther": "Tvoj kláves na hlas v hre je {{key}}; tento hovorí aj s ostatnými hráčmi.",
+    "keyWhere": "Loner-Strike ho zapíše do tvojho userconfig.cfg a keď je toto vypnuté, znova ho odtiaľ vyberie.",
+    "keyButton": "Kláves „Stlač a hovor“: {{key}}. Klikni a potom stlač kláves alebo tlačidlo myši",
+    "pressKey": "Stlač kláves…",
+    "useVoiceKey": "Použiť môj kláves na hlas ({{key}})",
     "mic": "Mikrofón",
     "micDefault": "Predvolený systémom",
     "micDefaultNamed": "Predvolený systémom ({{name}})",
@@ -288,7 +288,7 @@
     "testNote": "Povedz niečo: lišta by sa mala hýbať. Počas testu boti nič nepočujú.",
     "heard": "Počuté:",
     "askFirst": "Zapnúť hlasové príkazy pre botov? Kým hostuješ hru zo stránky Hrať, Loner-Strike počúva tvoj mikrofón a na tomto počítači prevádza, čo hovoríš, na text. Žiadny zvuk sa neuchováva ani nikam neposiela a rozumie sa len tvojmu vlastnému hlasu.",
-    "askFirstPtt": "„Stlač a hovor“ pridá bind klávesy do tvojho userconfig.cfg.",
+    "askFirstPtt": "„Stlač a hovor“ pridá bind klávesu do tvojho userconfig.cfg.",
     "askInstall": "Najprv potrebuje modely reči ({{size}}), nainštalované raz pre tento počítač a zdieľané s hlasom tvojich serverov.",
     "turnOn": "Zapnúť"
   },
@@ -366,7 +366,7 @@
     "noclipInfo": "Lietaj cez steny",
     "respawn": "Respawnúť ma",
     "heal": "Vyliečiť ma",
-    "money": "Daj mi $16,000",
+    "money": "Dať mi $16,000",
     "savePos": "Uložiť moju pozíciu",
     "loadPos": "Späť na moju pozíciu",
     "savePosFirst": "Najprv ulož svoju pozíciu",
@@ -420,7 +420,7 @@
       "6": "Hudba na hackovanie, z hackerskej konferencie DEF CON",
       "7": "Demoscéna a počítačová hudba",
       "8": "Hudba z videohier, vo vysielaní od roku 2003",
-      "9": "Hity z 2000-tych rokov",
+      "9": "Hity z nultých rokov",
       "10": "Nu metal, od Korn po Linkin Park",
       "11": "Ambient a downtempo",
       "12": "Ambientné textúry bez beatu",

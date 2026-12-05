@@ -60,7 +60,7 @@
     "hostname": "Hostname",
     "theServersAddress": "adresa servera",
     "path": "Path",
-    "dragAbove": "Potom ju presuň nad trasu {{host}} bez cesty: Cloudflare použije prvú trasu, ktorá sedí."
+    "dragAbove": "Potom ju presuň nad trasu {{host}} bez vyplneného poľa Path: Cloudflare použije prvú trasu, ktorá sedí."
   },
   "serverReach": {
     "helpersConnectToTheServer": "Pomocníci sa pripájajú priamo na server, takže tento počítač môže byť vypnutý. Na to treba adresu na doméne, ktorú vlastníš: zadaj ju na karte „Web, sťahovanie a Discord“ tohto servera.",
@@ -99,7 +99,7 @@
     "openTcpPortOnYour": "Otvoriť na routeri TCP port {{port}}? Dnu sa dostanú len ľudia s pozvánkou, ale pozývaj len tých, ktorým veríš. Zavrie sa do hodiny po ukončení Loner-Strike.",
     "openThePort": "Otvoriť port",
     "yourRouterForwardsPortTo": "Router presmeruje port {{port}} na tento počítač. Tvoja internetová adresa {{address}} je pridaná.",
-    "askingYourRouter": "Pýtanie sa routera…",
+    "askingYourRouter": "Čaká sa na odpoveď routera…",
     "pickAPortFrom1024": "Vyber port od 1024 do 65535, ktorý nie je herný (27015 až 27020).",
     "moveSharingToPortEveryone": "Presunúť zdieľanie na port {{port}}? Každý, kto má teraz prístup, ho stratí, kým mu nepošleš novú pozvánku.",
     "moveIt": "Presunúť",
@@ -128,7 +128,7 @@
     "theirLonerStrikeConnectsTo": "Ich Loner-Strike sa pripája k tomuto počítaču na TCP porte {{port}}. Použi svoju internetovú adresu (s týmto portom presmerovaným na routeri), adresu virtuálnej LAN, v ktorej ste obaja (ZeroTier, Radmin VPN, Hamachi), alebo https:// adresu tunela. Viac adries oddelených čiarkami sa skúša postupne.",
     "yourInternetAddressOrA": "Tvoja internetová adresa alebo adresa virtuálnej LAN",
     "openThePortOnMy": "Otvoriť port na mojom routeri",
-    "asking": "Pýtanie sa…",
+    "asking": "Čaká sa na odpoveď…",
     "port": "Port",
     "tcp": "(TCP)",
     "notListeningAnotherProgramMay": " · nepočúva: tento port možno používa iný program. Zmeň ho na iný.",
@@ -144,7 +144,7 @@
     "making": "Vytváranie…",
     "sendItToThemHowever": "Pošli ju, ako chceš. Funguje raz, pre jedného človeka, 24 hodín. Vloží ju v „Servery > Pridať zdieľaný server“. Zobrazuje sa len teraz: ak unikne, zruš ju nižšie.",
     "invitesNotUsedYet": "Zatiaľ nepoužité pozvánky",
-    "madeByRunsOut": "autor: {{by}} · platí do {{until}}",
+    "madeByRunsOut": "autor: {{by}} · vyprší {{until}}",
     "canceling": "Rušenie…",
     "whatPeopleChanged": "Čo ľudia zmenili",
     "nothingYet": "Zatiaľ nič.",
@@ -176,7 +176,7 @@
   },
   "inviteModerator": {
     "inviteAModerator": "Pozvať moderátora",
-    "asAnAdminYouCan": "Ako admin môžeš priviesť moderátorov na pomoc: vyhadzovať, banovať (až na 7 dní), umlčať chat a hlas hráčov, meniť alebo reštartovať mapu a vidieť konzolu a chat. Vlastník vidí, koho pozveš, a môže ich odobrať.",
+    "asAnAdminYouCan": "Ako admin môžeš priviesť moderátorov na pomoc: vyhadzovať, banovať (až na 7 dní), umlčovať chat a hlas hráčov, meniť alebo reštartovať mapu a vidieť konzolu a chat. Vlastník vidí, koho pozveš, a môže ich odobrať.",
     "makesThemAnInGame": "Urobí ho aj herným moderátorom na tomto serveri a ostatní moderátori ho nebudú môcť banovať, umlčať ani vyhodiť. Vyzerá ako STEAM_0:1:12345.",
     "steam0112345": "STEAM_0:1:12345",
     "itWorksOnceForOne": "Funguje raz, pre jedného človeka, 24 hodín. Vloží ju v „Servery > Pridať zdieľaný server“. Ak unikne, požiadaj vlastníka, aby ju zrušil."
@@ -223,21 +223,21 @@
   },
   "roleNote": {
     "settingsModesRulesAndBots": "Nastavenia, režimy, pravidlá a boti, mapy a zvuky, rotácia, reštarty, kicky a bany a pozývanie moderátorov",
-    "kickBanUpTo7": "Vyhadzovať, banovať (až na 7 dní), umlčať chat a hlas hráčov, meniť alebo reštartovať mapu a vidieť konzolu a chat"
+    "kickBanUpTo7": "Vyhadzovať, banovať (až na 7 dní), umlčovať chat a hlas hráčov, meniť alebo reštartovať mapu a vidieť konzolu a chat"
   },
   "roleCan": {
     "changeTheSettingsModesRules": "Meniť nastavenia, režimy, pravidlá a botov",
-    "addMapsAndSoundsAnd": "Pridávať mapy a zvuky a nastaviť rotáciu máp",
+    "addMapsAndSoundsAnd": "Pridávať mapy a zvuky a nastavovať rotáciu máp",
     "startStopAndRestartThe": "Spúšťať, zastavovať a reštartovať server",
-    "kickBanAndMutePlayers": "Vyhadzovať, banovať a umlčať hráčov a rušiť bany",
+    "kickBanAndMutePlayers": "Vyhadzovať, banovať a umlčovať hráčov a rušiť bany",
     "inviteModerators": "Pozývať moderátorov",
-    "kickPlayersAndBanOr": "Vyhadzovať hráčov a banovať či umlčať ich až na 7 dní",
+    "kickPlayersAndBanOr": "Vyhadzovať hráčov a banovať či umlčovať ich až na 7 dní",
     "readReportsTheChatLog": "Čítať nahlásenia, záznam chatu a bany",
     "changeOrRestartTheMap": "Meniť alebo reštartovať mapu",
     "seeTheConsoleAndSend": "Vidieť konzolu a posielať príkazy moderátora"
   },
   "ownerOnly": {
-    "passwordsAndWebhooksTheMachine": "Heslá a webhooky, stroj a jeho súbory, voľby spustenia, tvoje vlastné pluginy, zálohy a mazanie servera zostávajú vždy u teba."
+    "passwordsAndWebhooksTheMachine": "Heslá a webhooky, stroj a jeho súbory, štartovacie voľby, tvoje vlastné pluginy, zálohy a mazanie servera zostávajú vždy u teba."
   },
   "cmdWords": {
     "changedTheMapTo": "Zmena mapy na",

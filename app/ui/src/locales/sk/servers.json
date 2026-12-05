@@ -5,7 +5,7 @@
   "deleteQuestion": {
     "removeFromLonerStrikeIts": "Odobrať „{{name}}“ z Loner-Strike? Jeho priečinok zostane tam, kde je.",
     "deleteStopsItAndDeletes": "Odstrániť „{{name}}“? Zastaví ho a odstráni jeho priečinok na {{host}}. Samotný stroj u poskytovateľa ďalej beží (a stojí peniaze), kým ho tam neodstrániš.",
-    "deleteItsFolderMapsSettings": "Odstrániť „{{name}}“? Odstráni sa jeho priečinok, mapy, nastavenia a admini. Tvoja vlastná hra zostane nedotknutá."
+    "deleteItsFolderMapsSettings": "Odstrániť „{{name}}“? Odstránia sa jeho priečinok, mapy, nastavenia aj admini. Tvoja vlastná hra zostane nedotknutá."
   },
   "wipeQuestion": {
     "rebuildFromScratchEverythingIn": "Postaviť „{{name}}“ znova od nuly? Všetko v jeho priečinku na {{host}} sa odstráni (nastavenia, admini, bany, štatistiky a všetky pridané mapy) a nastaví sa znova ako pri vytvorení. Trvá to 5 až 15 minút."
@@ -113,7 +113,7 @@
     "starting": "Spúšťanie: {{name}}…",
     "stopped": "Zastavené: {{name}}",
     "restarting": "Reštart: {{name}}…",
-    "takeOffYourListTo": "Odobrať server {{name}} z tvojho zoznamu? Na jeho vrátenie bude treba novú pozvánku od vlastníka.",
+    "takeOffYourListTo": "Odobrať server {{name}} zo svojho zoznamu? Na jeho vrátenie bude treba novú pozvánku od vlastníka.",
     "takeItOff": "Odobrať",
     "isOffYourList": "Server {{name}} je odobraný z tvojho zoznamu",
     "admin": "Admin",
@@ -152,7 +152,7 @@
     "startTheServer": "Spustiť server",
     "tryAgain": "Skúsiť znova",
     "yourServer": "tvoj server",
-    "itsPlayingClassicNowPicking": "{{safemode}}. Teraz sa hrá Klasický; výberom režimu sa to zruší.",
+    "itsPlayingClassicNowPicking": "{{safemode}}. Teraz beží režim Klasický; výberom režimu sa to zruší.",
     "itsLonerStrikeUpdatesAre": "Jeho aktualizácie Loner-Strike čakajú, kým na ne príde rad: teraz sa inštalujú na inom serveri.",
     "whatYouCanDo": "Čo môžeš urobiť",
     "newFilesAndStartOptions": "Nové súbory a štartovacie voľby sú uložené. Použijú sa po reštarte.",
@@ -162,9 +162,9 @@
     "theServersSettingsWillBe": "Nastavenia servera sa na stroji použijú pred jeho ďalším štartom.",
     "thatStoppedTheBarShows": "Zastavilo sa to. Lišta ukazuje prečo.",
     "checkingWhetherTheServerIs": "Kontrola, či server beží…",
-    "thisNeedsTheServerRunning": "Toto potrebuje bežiaci server a {{host}} neodpovedá.",
-    "thisNeedsTheServerRunning2": "Toto potrebuje bežiaci server. Spustí ho vlastník alebo admin.",
-    "thisNeedsTheServerRunning3": "Toto potrebuje bežiaci server.",
+    "thisNeedsTheServerRunning": "Na toto musí server bežať, no {{host}} neodpovedá.",
+    "thisNeedsTheServerRunning2": "Na toto musí server bežať. Spustiť ho môže vlastník alebo admin.",
+    "thisNeedsTheServerRunning3": "Na toto musí server bežať.",
     "connectingToTheServer": "Pripájanie k serveru…",
     "theServerIsntAnsweringYet": "Server zatiaľ neodpovedá.",
     "openTheConsole": "Otvoriť konzolu",
@@ -269,7 +269,7 @@
   },
   "healthTab": {
     "health": "Stav",
-    "keepingTheServerUpTo": "Udržiavanie servera aktuálneho, bezpečného a zálohovaného a jeho oprava, keď je niečo zle.",
+    "keepingTheServerUpTo": "Aktualizácie, zabezpečenie a zálohy servera a jeho oprava, keď niečo nefunguje.",
     "backingUpToAFile": "Zálohovanie do súboru, obnova zálohy, opravy a odstránenie servera sa robia na počítači, na ktorom beží Loner-Strike."
   },
   "updates": {
@@ -278,8 +278,8 @@
     "saving": "Ukladanie…",
     "updates": "Aktualizácie",
     "itsLonerStrikePluginsAnd": "Jeho pluginy Loner-Strike a mozog botov sú aktuálne.",
-    "updateByItselfWhenNobodys": "Aktualizovať sám, keď nikto nehrá<span>Po aktualizácii Loner-Strike tento server dostane nové pluginy a mozog botov, keď bude prázdny (boti sa nerátajú). Vyp.: len po stlačení „Aktualizovať teraz“</span>",
-    "updateByItselfWhenNobodys2": "Aktualizovať sám, keď nikto nehrá",
+    "updateByItselfWhenNobodys": "Aktualizovať automaticky, keď nikto nehrá<span>Po aktualizácii Loner-Strike tento server dostane nové pluginy a mozog botov, keď bude prázdny (boti sa nerátajú). Vyp.: len po stlačení „Aktualizovať teraz“</span>",
+    "updateByItselfWhenNobodys2": "Aktualizovať automaticky, keď nikto nehrá",
     "updateValvesServerFiles": "Aktualizovať serverové súbory Valve",
     "getsTheLatestVersionOf": "Stiahne najnovšiu verziu servera od Valve. Tvoje módy a nastavenia zostanú.",
     "stopTheServerFirst": " Najprv zastav server.",
@@ -497,17 +497,17 @@
     "letTheRightPeopleIn": "Púšťaj dnu správnych ľudí",
     "thisNetworkOnlyYourWi": "Táto sieť: len tvoja Wi-Fi alebo LAN. Ktokoľvek s adresou: kamoši, ktorým ju pošleš. V zozname Steamu: ktokoľvek a adresa servera je verejne viditeľná (pre server na tvojom PC je to tvoja domáca adresa).",
     "friendsOutsideYourNetworkNeed": "Kamoši mimo tvojej siete potrebujú cestu dnu: presmeruj UDP port servera na routeri alebo hrajte všetci cez virtuálnu LAN (ZeroTier, Radmin VPN, Tailscale). Pozri kartu servera Kto sa môže pripojiť.",
-    "onWindowsAllowLonerStrike": "Na Windows povoľ Loner-Strike a server cez firewall, keď sa to pýta, inak sa ľudia nepripoja. Kliklo sa na „Zrušiť“? Zabezpečenie Windows › Povoliť aplikáciu cez bránu firewall › hlds.exe: zaškrtni Súkromné aj Verejné.",
+    "onWindowsAllowLonerStrike": "Na Windows povoľ Loner-Strike a server vo firewalle, keď sa Windows opýta, inak sa ľudia nepripoja. Stlačené „Zrušiť“? Zabezpečenie Windows › Povoliť aplikáciu cez bránu firewall › hlds.exe: zaškrtni Súkromné aj Verejné.",
     "shareTheWorkSharedControl": "Rozdeľ si prácu (Spoločná správa)",
     "inviteOnlyPeopleYouTrust": "Pozývaj len ľudí, ktorým veríš, a začni s nimi ako s moderátormi: kick, umlčanie, krátke bany a zmena mapy pokryjú väčšinu večerov.",
     "makeSomeoneAnAdminWhen": "Spraviť niekoho adminom sa oplatí, keď potrebuje meniť nastavenia, režimy, mapy a reštarty. Kto sa môže pripojiť, heslá, stroj a odstránenie zostávajú na tebe.",
     "lookAtWhatPeopleChanged": "Občas pozri „Čo ľudia zmenili“; „Vrátiť“ vráti nastavenia a zruší bany. Odober prístup, hneď ako niekto prestane pomáhať, a zmeň heslo servera, ak by mal zostať vonku.",
     "friendsReachYourAppOn": "Kamoši sa k tvojej aplikácii dostanú cez jeden TCP port (27030, ak ho nezmeníš): otvor ho na routeri tlačidlom alebo použi virtuálnu LAN. Tvoja aplikácia musí byť pre nich otvorená. Na linuxovom serveri sa pomocníci pripájajú priamo k serveru na jeho adrese (Web, sťahovanie a Discord), takže tvoj počítač môže byť vypnutý.",
     "keepItRunningSmoothly": "Udržuj ho v chode",
-    "backUpAServerBefore": "Pred veľkými zmenami server zálohuj („Stav“, „Zálohovať tento server“) a kópiu maj aj inde. „Nastavenia“, „Záloha a obnova“ uloží všetko naraz.",
+    "backUpAServerBefore": "Pred veľkými zmenami server zálohuj („Stav > Zálohovať tento server“) a kópiu maj aj inde. Sekcia „Nastavenia > Záloha a obnovenie“ uloží všetko naraz.",
     "botsCostCpuOnA": "Boti stoja CPU: na malom stroji menej botov alebo žiadni, keď nikto nehrá („Boti hrajú na prázdnom serveri“).",
     "aDailyRestartKeepsA": "Denný reštart udrží dlho bežiaci server svieži („Stav“, „Denný reštart“).",
-    "dontGiveEveryoneAdminA": "Nedávaj admina každému: pár dôveryhodných ľudí so správnou rolou je lepších než dav so všetkými právomocami."
+    "dontGiveEveryoneAdminA": "Nedávaj admina každému: pár dôveryhodných ľudí so správnou rolou je lepšie než dav so všetkými právomocami."
   },
   "whereToHost": {
     "whereToHost": "Kde hostovať",
@@ -696,7 +696,7 @@
     "buyAnUbuntuPlanOpen": "Kúp tarif s Ubuntu, otvor UDP porty 27015-27020 v jeho firewalle a potom ho pridaj tu: „Nový server“, „Linuxový server (VPS)“.",
     "thisComputer": "Tento počítač",
     "free": "Zadarmo",
-    "aSparePcAtHome": "Náhradný PC doma",
+    "aSparePcAtHome": "Nevyužitý PC doma",
     "freeCloudServers": "Bezplatné cloudové servery",
     "monthly": "Mesačne",
     "rentedServer": "Prenajatý server (VPS)"

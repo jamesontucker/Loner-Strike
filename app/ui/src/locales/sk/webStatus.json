@@ -24,10 +24,10 @@
     "runningOnTheServerIt": "Beží na serveri. Posiela správy na Discord. Pridaj adresu pre rýchle sťahovanie, Spoločnú správu pre pomocníkov a tvoj web.",
     "game": "Hra",
     "thePageWorksTheGame": "Stránka funguje. Herný server jej teraz neodpovedá, takže tvoj web ho ukazuje ako offline.",
-    "statusPageAddress": "Adresa stránky stavu",
+    "statusPageAddress": "Adresa stavovej stránky",
     "visitCounterAddress": "Adresa počítadla návštev",
     "fastDownloads": "Rýchle sťahovanie",
-    "pasteTheStatusPageAddress": "Vlož adresu stránky stavu tam, kde ju tvoj web pýta.",
+    "pasteTheStatusPageAddress": "Vlož adresu stavovej stránky tam, kde si ju tvoj web pýta.",
     "checkedFromThisComputerEvery": "Kontroluje sa z tohto počítača každých 15 sekúnd.",
     "turnOff": "Vypnúť",
     "settings": "Nastavenia",
@@ -84,7 +84,7 @@
     "settingUpInstallsService": "Nastavenie môže prvýkrát trvať minútu či dve, kým sa nainštaluje služba.",
     "dnsRecordAt": "Pridaj DNS záznam pre {{domain}}: typ A, smerujúci na {{ip}}. S Cloudflare použi sivý obláčik (DNS only) alebo oranžový obláčik s režimom SSL/TLS nastaveným na Full.",
     "dnsRecordAtServer": "Pridaj DNS záznam pre {{domain}}: typ A, smerujúci na IP adresu servera. S Cloudflare použi sivý obláčik (DNS only) alebo oranžový obláčik s režimom SSL/TLS nastaveným na Full.",
-    "pasteStatusAndCounter": "Vlož adresu stránky stavu tam, kde ju tvoj web pýta. Adresa počítadla ide tam, kde pýta počítadlo návštev."
+    "pasteStatusAndCounter": "Vlož adresu stavovej stránky tam, kde si ju tvoj web pýta. Adresa počítadla ide tam, kde si pýta počítadlo návštev."
   },
   "hookField": {
     "removedWhenYouSave": "Odstráni sa pri uložení",

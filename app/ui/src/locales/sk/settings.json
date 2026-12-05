@@ -90,7 +90,7 @@
     "pickFolder": "Vybrať jej priečinok Half-Life",
     "choosing": "Vyberanie…",
     "choosingFolder": "Vyberanie priečinka…",
-    "pickInfo": "Pre hru, ktorú Loner-Strike nenašiel sám, napríklad na inom disku. Pridané priečinky sú v zozname vyššie; „Zabudnúť“ ho len zoberie zo zoznamu a nič nezmaže.",
+    "pickInfo": "Pre hru, ktorú Loner-Strike nenašiel sám, napríklad na inom disku. Pridané priečinky sú v zozname vyššie; „Zabudnúť“ priečinok len odoberie zo zoznamu a nič nezmaže.",
     "added": "Pridané. Spusti celú inštaláciu, aby sa v ňom nastavila hra."
   },
   "serversDir": {
@@ -125,7 +125,7 @@
   },
   "backup": {
     "title": "Záloha a obnovenie",
-    "note": "Všetko v jednom súbore: nastavenia režimov tvojej hry, predvoľby, admini, bany, rotácia máp, tvoje vlastné pluginy a mapy a aké módy má; každý server; a predvoľby aplikácie. Na použitie po preinštalovaní alebo pri presune na iný počítač. Jeden server sa zálohuje na vlastnej stránke.",
+    "note": "Všetko v jednom súbore: nastavenia režimov tvojej hry, predvoľby, admini, bany, rotácia máp, tvoje vlastné pluginy a mapy a aké módy má; každý server; a nastavenia aplikácie. Na použitie po preinštalovaní alebo pri presune na iný počítač. Jeden server sa zálohuje na vlastnej stránke.",
     "toFile": "Zálohovať do súboru",
     "passwords": "Heslá sa pridajú, len ak zálohu zamkneš vlastným heslom.",
     "everything": "Zálohovať všetko",
@@ -187,7 +187,7 @@
   },
   "about": {
     "title": "O aplikácii",
-    "text": "Hraj Counter-Strike ako v roku 2004, osamote alebo s kamošmi, ktorých nemáš. Nie je spojené s Valve. <site>lonerstrike.com</site>, <discord>náš Discord</discord> a <github>zdrojový kód a poďakovania na GitHube</github>. Vytvoril <maker>nanoshrine</maker>. <terms>Podmienky</terms> · <privacy>Súkromie</privacy>"
+    "text": "Hraj Counter-Strike ako v roku 2004, osamote alebo s kamošmi, ktorých nemáš. Nie je spojené s Valve. <site>lonerstrike.com</site>, <discord>náš Discord</discord> a <github>zdrojový kód a poďakovania na GitHube</github>. Autor: <maker>nanoshrine</maker>. <terms>Podmienky</terms> · <privacy>Súkromie</privacy>"
   },
   "nuke": {
     "title": "Odstrániť všetko",

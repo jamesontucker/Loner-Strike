@@ -756,7 +756,7 @@
     },
     "math~random": {
       "title": "Náhodné číslo",
-      "help": "Náhodné číslo od Min do Max (celé čísla, ak nie sú zapnuté Zlomky).",
+      "help": "Náhodné číslo od Min do Max (celé čísla, ak nie sú zapnuté Desatinné).",
       "example": "Keď sa začne kolo, prečíta sa „Náhodné číslo“ a vypíše sa do konzoly servera.",
       "in": {
         "min": {
@@ -784,7 +784,7 @@
           "help": "Číslo od -100000 do 100000. Ak do rovnomenného pinu vedie kábel, použije sa ten."
         },
         "frac": {
-          "label": "Zlomky",
+          "label": "Desatinné",
           "help": "Zapnuté alebo vypnuté."
         }
       }
@@ -2138,7 +2138,7 @@
     },
     "event~player_hurt": {
       "title": "Hráč zranený",
-      "help": "Spustí sa, keď hráč dostane poškodenie, s uberaným zdravím (zablokované poškodenie sa nepočíta). Pozícia zásahu: kam trafila guľka alebo nôž (inak stred obete); Smer: ktorým smerom zásah išiel (od útočníka). Kde boli, zistíš cez „Získať transformáciu“ na Obeti/Útočníkovi.",
+      "help": "Spustí sa, keď hráč dostane poškodenie, a povie, koľko zdravia ubralo (zablokované poškodenie sa nepočíta). Pozícia zásahu: kam trafila guľka alebo nôž (inak stred obete); Smer: ktorým smerom zásah išiel (od útočníka). Kde boli, zistíš cez „Získať transformáciu“ na Obeti/Útočníkovi.",
       "more": "Spustí sa po udelení poškodenia, s tým, čo sa naozaj ubralo: nič, keď bolo zablokované, menej, keď časť zobrala vesta. Ak chceš poškodenie zmeniť ešte pred zásahom, použi „Hráč bude zranený“.",
       "cost": "Spúšťa sa pri každom zásahu, v prestrelke často mnohokrát za sekundu. To, čo nasleduje, drž malé.",
       "example": "Node „Hráč zranený“ vypíše do konzoly servera, čo dáva.",
@@ -3274,13 +3274,13 @@
       "params": {
         "perk": {
           "label": "Perk",
-          "help": "Vyber jedno: Tvrďas (+50 % zdravia), Rýchle ruky (prebíjanie, prepnutie), Double tap (+25 % poškodenia), Quick revive, Ľahký krok (+10 % rýchlosti).",
+          "help": "Vyber jedno: Odolnosť (+50 % zdravia), Rýchle ruky (prebíjanie, prepnutie), Dvojitý zásah (+25 % poškodenia), Rýchle zdvihnutie, Ľahké nohy (+10 % rýchlosti).",
           "choices": {
-            "tough": "Tvrďas (+50 % zdravia)",
+            "tough": "Odolnosť (+50 % zdravia)",
             "hands": "Rýchle ruky (prebíjanie, prepnutie)",
-            "doubletap": "Double tap (+25 % poškodenia)",
-            "revive": "Quick revive",
-            "feet": "Ľahký krok (+10 % rýchlosti)"
+            "doubletap": "Dvojitý zásah (+25 % poškodenia)",
+            "revive": "Rýchle zdvihnutie",
+            "feet": "Ľahké nohy (+10 % rýchlosti)"
           }
         }
       }
@@ -3310,13 +3310,13 @@
       "params": {
         "perk": {
           "label": "Perk",
-          "help": "Vyber jedno: Tvrďas (+50 % zdravia), Rýchle ruky (prebíjanie, prepnutie), Double tap (+25 % poškodenia), Quick revive, Ľahký krok (+10 % rýchlosti).",
+          "help": "Vyber jedno: Odolnosť (+50 % zdravia), Rýchle ruky (prebíjanie, prepnutie), Dvojitý zásah (+25 % poškodenia), Rýchle zdvihnutie, Ľahké nohy (+10 % rýchlosti).",
           "choices": {
-            "tough": "Tvrďas (+50 % zdravia)",
+            "tough": "Odolnosť (+50 % zdravia)",
             "hands": "Rýchle ruky (prebíjanie, prepnutie)",
-            "doubletap": "Double tap (+25 % poškodenia)",
-            "revive": "Quick revive",
-            "feet": "Ľahký krok (+10 % rýchlosti)"
+            "doubletap": "Dvojitý zásah (+25 % poškodenia)",
+            "revive": "Rýchle zdvihnutie",
+            "feet": "Ľahké nohy (+10 % rýchlosti)"
           }
         }
       }
@@ -3340,13 +3340,13 @@
       "params": {
         "perk": {
           "label": "Perk",
-          "help": "Vyber jedno: Tvrďas (+50 % zdravia), Rýchle ruky (prebíjanie, prepnutie), Double tap (+25 % poškodenia), Quick revive, Ľahký krok (+10 % rýchlosti).",
+          "help": "Vyber jedno: Odolnosť (+50 % zdravia), Rýchle ruky (prebíjanie, prepnutie), Dvojitý zásah (+25 % poškodenia), Rýchle zdvihnutie, Ľahké nohy (+10 % rýchlosti).",
           "choices": {
-            "tough": "Tvrďas (+50 % zdravia)",
+            "tough": "Odolnosť (+50 % zdravia)",
             "hands": "Rýchle ruky (prebíjanie, prepnutie)",
-            "doubletap": "Double tap (+25 % poškodenia)",
-            "revive": "Quick revive",
-            "feet": "Ľahký krok (+10 % rýchlosti)"
+            "doubletap": "Dvojitý zásah (+25 % poškodenia)",
+            "revive": "Rýchle zdvihnutie",
+            "feet": "Ľahké nohy (+10 % rýchlosti)"
           }
         }
       }
@@ -3429,7 +3429,7 @@
     },
     "up~pickup": {
       "title": "Zhodiť pickup",
-      "help": "Zhodí pri entite pickup; kto cezeň prejde, ten si ho vezme („Pickup zobratý“ povie, čo to bolo). Druh ako resupply, doublepay, onehit, airstrike alebo čokoľvek, čo si obslúžiš sám vo vlastnom grafe.",
+      "help": "Zhodí pri entite pickup; kto cezeň prejde, ten si ho vezme („Pickup zobratý“ povie, čo to bolo). Druh ako resupply, doublepay, onehit, airstrike alebo čokoľvek, čo spracuješ vo vlastnom grafe.",
       "example": "Keď sa začne kolo, spustí sa „Zhodiť pickup“ a vypíše sa jeho výsledok.",
       "in": {
         "exec": {
@@ -3724,7 +3724,7 @@
     },
     "kd~on_up": {
       "title": "Hráč zdvihnutý",
-      "help": "Zrazený hráč je späť na nohách (Kto zdvihol: kto pomohol; on sám pri Quick revive; nikto, keď to urobil režim).",
+      "help": "Zrazený hráč je späť na nohách (Kto zdvihol: kto pomohol; sám zrazený hráč pri Rýchlom zdvihnutí; nikto, keď to urobil režim).",
       "example": "Node „Hráč zdvihnutý“ vypíše do konzoly servera, čo dáva.",
       "out": {
         "then": {
@@ -3920,8 +3920,8 @@
           "help": "NPC: entita (vec v mape). Voliteľné."
         },
         "speaker": {
-          "label": "Hovorca",
-          "help": "Hovorca: text. Nechaj prázdne a použije sa nastavenie."
+          "label": "Kto hovorí",
+          "help": "Kto hovorí: text. Nechaj prázdne a použije sa nastavenie."
         },
         "text": {
           "label": "Riadok",
@@ -4000,7 +4000,7 @@
       },
       "params": {
         "speaker": {
-          "label": "Hovorca (prázdne: NPC)",
+          "label": "Kto hovorí (prázdne: NPC)",
           "help": "Text: písmená, číslice, medzery a bežná interpunkcia. Ak do rovnomenného pinu vedie kábel, použije sa ten."
         },
         "text": {
@@ -4058,8 +4058,8 @@
           "help": "NPC: entita (vec v mape). Voliteľné."
         },
         "speaker": {
-          "label": "Hovorca",
-          "help": "Hovorca: text. Nechaj prázdne a použije sa nastavenie."
+          "label": "Kto hovorí",
+          "help": "Kto hovorí: text. Nechaj prázdne a použije sa nastavenie."
         },
         "text": {
           "label": "Riadok",
@@ -4073,7 +4073,7 @@
       },
       "params": {
         "speaker": {
-          "label": "Hovorca (prázdne: NPC)",
+          "label": "Kto hovorí (prázdne: NPC)",
           "help": "Text: písmená, číslice, medzery a bežná interpunkcia. Ak do rovnomenného pinu vedie kábel, použije sa ten."
         },
         "text": {
@@ -8440,11 +8440,11 @@
       "out": {
         "ok": {
           "label": "Úspech",
-          "help": "Spustí sa, keď to ten typ je."
+          "help": "Spustí sa, keď entita je tohto typu."
         },
         "fail": {
           "label": "Zlyhalo",
-          "help": "Spustí sa, keď to ten typ nie je."
+          "help": "Spustí sa, keď entita nie je tohto typu."
         },
         "out": {
           "label": "Hráč",
@@ -8645,7 +8645,7 @@
           "label": "Argumenty",
           "help": "Vyber jedno: Žiadny, Jeden, Dva.",
           "choices": {
-            "0": "Žiadna",
+            "0": "Žiadny",
             "1": "Jeden",
             "2": "Dva"
           }
@@ -8831,9 +8831,9 @@
       }
     },
     "event~vip_escaped": {
-      "title": "VIP ušlo",
-      "help": "Spustí sa, keď VIP ujde.",
-      "example": "Node „VIP ušlo“ vypíše do konzoly servera, čo dáva.",
+      "title": "VIP utiekol",
+      "help": "Spustí sa, keď VIP utečie.",
+      "example": "Node „VIP utiekol“ vypíše do konzoly servera, čo dáva.",
       "out": {
         "then": {
           "help": "Pokračuje, keď je hotovo."
@@ -9630,9 +9630,9 @@
       }
     },
     "comp~respawn_at": {
-      "title": "Respawn na bode",
+      "title": "Respawnúť na bode",
       "help": "Vráti mŕtveho hráča späť na bod respawnu (ls_respawn_point) alebo tam presunie živého.",
-      "example": "Keď sa hráč spawne, spustí sa „Respawn na bode“.",
+      "example": "Keď sa hráč spawne, spustí sa „Respawnúť na bode“.",
       "in": {
         "exec": {
           "help": "Spustí tento node."
@@ -9843,7 +9843,7 @@
       },
       "params": {
         "secs": {
-          "label": "Vonku po (sekundách)",
+          "label": "Vypadne po (sekúnd)",
           "help": "Číslo od 3 do 300."
         },
         "hold": {
@@ -10855,7 +10855,7 @@
     },
     "event~custom": {
       "title": "Vlastná udalosť",
-      "help": "Spustí sa, keď túto Vlastnú udalosť niečo zavolá („Zavolať vlastnú udalosť“, „Nastaviť časovač podľa udalosti“ alebo mapa: entita ls_event alebo info_target s názvom lsev_ a za ním jej názvom v mape, pri spustení). Jej vstupy sú jej vlastné (Môj režim, Vlastné udalosti).",
+      "help": "Spustí sa, keď túto Vlastnú udalosť niečo zavolá („Zavolať vlastnú udalosť“, „Nastaviť časovač podľa udalosti“ alebo mapa: entita ls_event alebo info_target s názvom lsev_, za ktorým nasleduje jej názov v mape, keď sa spustí). Jej vstupy sú jej vlastné (Môj režim, Vlastné udalosti).",
       "out": {
         "then": {
           "help": "Pokračuje, keď je hotovo."
@@ -12063,7 +12063,7 @@
     },
     "marker~find": {
       "title": "Nájsť značku",
-      "help": "Značka mapy tohto druhu (1., 2.... v poradí mapy; miesta cesty v ich poradí), kde je a či ju mapa má.",
+      "help": "Značka mapy tohto druhu (1., 2., … v poradí mapy; miesta cesty v ich poradí), kde je a či ju mapa má.",
       "in": {
         "n": {
           "label": "Ktorá",
@@ -12090,7 +12090,7 @@
           "help": "Vyberá sa z vlastných častí tohto režimu."
         },
         "n": {
-          "label": "Ktorá (1., 2....)",
+          "label": "Ktorá (1., 2., …)",
           "help": "Číslo od 1 do 128. Ak do rovnomenného pinu vedie kábel, použije sa ten."
         }
       }
@@ -12480,7 +12480,7 @@
     },
     "ent~distance": {
       "title": "Vzdialenosť medzi",
-      "help": "Ako ďaleko od seba sú dve veci: každá entita (hráč, tvor...) alebo bod.",
+      "help": "Ako ďaleko od seba sú dve veci: každá je entita (hráč, tvor...) alebo bod.",
       "example": "Keď sa začne kolo, prečíta sa „Vzdialenosť medzi“ a vypíše sa do konzoly servera.",
       "in": {
         "a": {
@@ -12509,7 +12509,7 @@
     },
     "ent~direction": {
       "title": "Smer k",
-      "help": "Smer (dĺžka 1) od jednej veci k druhej: každá entita alebo bod.",
+      "help": "Smer (dĺžka 1) od jednej veci k druhej: každá je entita alebo bod.",
       "example": "Keď sa začne kolo, prečíta sa „Smer k“ a vypíše sa do konzoly servera.",
       "in": {
         "a": {
@@ -13844,7 +13844,7 @@
     "in~pressed": {
       "title": "Hráč stlačil tlačidlo",
       "help": "Spustí sa, keď hráč stlačí (alebo pustí) tlačidlo, ktoré hra pozná: streľba, pravé tlačidlo, použiť, skok, skrčenie, prebíjanie, chôdza alebo kláves pohybu. Príde s pingom hráča ako všetko, čo robí. Len: zapoj hráča (z premennej) a počúvaj len jeho. Vrátane botov: boti tlačidlá stláčajú tiež.",
-      "more": "Funguje rovnako v tvojej vlastnej hre, na listen serveri aj na dedikovanom linuxovom serveri: server vidí tlačidlo, keď ho hra hráča pošle, takže príde s jeho pingom (stlačenie hráča so 100 ms sa ukáže asi 100 ms po stlačení). Len tlačidlá, ktoré má samotná hra: streľba, pravé tlačidlo, použiť, skok, skrčenie, prebíjanie, chôdza a klávesy pohybu. Pre akýkoľvek iný kláves použi „Príkaz hráča“ (hráči si naň kláves nabindujú). Vrátane botov: boti tlačidlá stláčajú tiež (predvolene zap.); odškrtni to pre niečo, čo majú spúšťať len ľudia.",
+      "more": "Funguje rovnako v tvojej vlastnej hre, na listen serveri aj na dedikovanom linuxovom serveri: server vidí tlačidlo, keď ho hra hráča pošle, takže príde s jeho pingom (stlačenie hráča s pingom 100 ms sa ukáže asi 100 ms po stlačení). Len tlačidlá, ktoré má samotná hra: streľba, pravé tlačidlo, použiť, skok, skrčenie, prebíjanie, chôdza a klávesy pohybu. Pre akýkoľvek iný kláves použi „Príkaz hráča“ (hráči si naň kláves nabindujú). Vrátane botov: boti tlačidlá stláčajú tiež (predvolene zap.); odškrtni to pre niečo, čo majú spúšťať len ľudia.",
       "cost": "Kontrola tlačidiel každého hráča každý snímok servera, len keď má režim tento node; tok beží len pri stlačení.",
       "example": "Node „Hráč stlačil tlačidlo“ vypíše do konzoly servera, čo dáva.",
       "in": {
@@ -13983,7 +13983,7 @@
       },
       "params": {
         "key": {
-          "label": "Kľúč",
+          "label": "Kláves",
           "help": "Názov, ako ho pozná mapa alebo hra (písmená, číslice, _ . -)."
         },
         "command": {
@@ -14361,7 +14361,7 @@
     "save~server_get": {
       "title": "Hodnota servera",
       "help": "Hodnota uchovaná pre celý server (nie pre hráča) naprieč mapami a reštartmi: číslo a text (každé 0 alebo prázdne, kým sa nenastaví).",
-      "more": "Pre veci, ktoré patria serveru, nie hráčovi: rekordný čas a kto ho zajazdil, počítadlo kôl odohraných naprieč mapami.",
+      "more": "Pre veci, ktoré patria serveru, nie hráčovi: rekordný čas a kto ho dosiahol, počítadlo kôl odohraných naprieč mapami.",
       "example": "Keď sa začne kolo, prečíta sa „Hodnota servera“ a vypíše sa do konzoly servera.",
       "out": {
         "out": {
@@ -15971,7 +15971,7 @@
           "help": "Hráč. Voliteľné."
         },
         "from": {
-          "label": "Odkiaľ",
+          "label": "Od",
           "help": "Od: hráč. Voliteľné."
         }
       },
@@ -16020,7 +16020,7 @@
           }
         },
         "to": {
-          "label": "Kam",
+          "label": "Komu",
           "help": "Vyber jedno: Všetci (alebo Hráč), Teroristi, Protiteroristi.",
           "choices": {
             "all": "Všetci (alebo Hráč)",
@@ -16686,7 +16686,7 @@
     },
     "fx~icon_over": {
       "title": "Ikona nad hráčom",
-      "help": "Sprite vznášajúci sa nad hlavou hráča (herný, napríklad sprites/iplayervip.spr, alebo vlastný), na niekoľko sekúnd alebo do odstránenia (0), viditeľný pre všetkých, tím alebo len pre hráča v pine „Kto vidí“. Odstrániť zloží ikony z toho hráča.",
+      "help": "Sprite vznášajúci sa nad hlavou hráča (herný, napríklad sprites/iplayervip.spr, alebo vlastný), na niekoľko sekúnd alebo do odstránenia (0), viditeľný pre všetkých, tím alebo len pre hráča v pine „Kto vidí“. Odstrániť odstráni ikony z toho hráča.",
       "more": "Ikona nasleduje hlavu hráča na obrazovke každého, kto ju vidí. Viditeľná pre tím znamená tím v okamihu zobrazenia. Súbor spritu, ktorý na serveri nie je, sa vynechá (nič sa neukáže).",
       "example": "Keď sa hráč spawne, spustí sa „Ikona nad hráčom“.",
       "in": {
@@ -16802,7 +16802,7 @@
     },
     "hud~radar_blip": {
       "title": "Bodka na radare",
-      "help": "Bodka na radare hráčov na pozícii alebo pri entite (všetkých, tímu alebo len hráča v pine „Kto vidí“), alebo ju zloží. Bodky rukojemníkov: štyri sloty, každý jedna bodka (vlastní rukojemníci mapy s rukojemníkmi zdieľajú bodky hry). Bodka bomby: jedna, bodka zahodenej bomby (hra ju presunie, keď skutočná bomba spadne alebo ju niekto zoberie).",
+      "help": "Bodka na radare hráčov na pozícii alebo pri entite (všetkých, tímu alebo len hráča v pine „Kto vidí“), alebo ju skryje. Bodky rukojemníkov: štyri sloty, každý jedna bodka (vlastní rukojemníci mapy s rukojemníkmi zdieľajú bodky hry). Bodka bomby: jedna, bodka zahodenej bomby (hra ju presunie, keď skutočná bomba spadne alebo ju niekto zoberie).",
       "more": "Radar má miesto len pre pár bodiek: štyri bodky rukojemníkov (sloty 1 až 4) a jednu bodku zahodenej bomby. Na mape s rukojemníkmi používajú skutoční rukojemníci rovnaký druh bodiek. Hra bodku bomby prekreslí, keď skutočná bomba spadne alebo ju niekto zoberie.",
       "example": "Keď sa začne kolo, spustí sa „Bodka na radare“.",
       "in": {
@@ -16830,10 +16830,10 @@
       "params": {
         "do": {
           "label": "Akcia",
-          "help": "Vyber jedno: Zobraziť, Zložiť.",
+          "help": "Vyber jedno: Zobraziť, Skryť.",
           "choices": {
             "show": "Zobraziť",
-            "clear": "Zložiť"
+            "clear": "Skryť"
           }
         },
         "kind": {
@@ -17990,7 +17990,7 @@
     },
     "spatial~line_of_sight": {
       "title": "Priama viditeľnosť",
-      "help": "Vedie voľná priamka medzi A a B (každé entita alebo bod)? Zapojené entity ju neblokujú (pri hráčovi sa použijú oči). Pozícia zásahu je tam, kde niečo prekážalo.",
+      "help": "Vedie voľná priamka medzi A a B (každý z nich je entita alebo bod)? Zapojené entity ju neblokujú (pri hráčovi sa použijú oči). Pozícia zásahu je tam, kde niečo prekážalo.",
       "example": "Keď sa začne kolo, prečíta sa „Priama viditeľnosť“ a vypíše sa do konzoly servera.",
       "in": {
         "a": {
@@ -18029,7 +18029,7 @@
     },
     "random~chance": {
       "title": "Náhodná šanca",
-      "help": "Áno v Percentá % prípadov (zakaždým nový hod, keď sa počíta).",
+      "help": "Áno v toľkých percentách prípadov, koľko je v pine Percentá (zakaždým nový hod, keď sa počíta).",
       "example": "Keď sa začne kolo, prečíta sa „Náhodná šanca“ a vypíše sa do konzoly servera.",
       "in": {
         "pct": {
@@ -18679,7 +18679,7 @@
     },
     "array~slice": {
       "title": "Výrez",
-      "help": "Nové pole s Počet položkami od Začiatku (prvá je 0).",
+      "help": "Nové pole s toľkými položkami od Začiatku, koľko je v pine Počet (prvá je 0).",
       "in": {
         "array": {
           "label": "Pole",
@@ -18806,8 +18806,8 @@
           "help": "Yaw: číslo. Nechaj prázdne a použije sa nastavenie."
         },
         "pitch": {
-          "label": "Výška",
-          "help": "Výška: číslo. Nechaj prázdne a použije sa nastavenie."
+          "label": "Pitch",
+          "help": "Pitch: číslo. Nechaj prázdne a použije sa nastavenie."
         }
       },
       "out": {
@@ -18822,7 +18822,7 @@
           "help": "Číslo od -360 do 360. Ak do rovnomenného pinu vedie kábel, použije sa ten."
         },
         "pitch": {
-          "label": "Výška",
+          "label": "Pitch",
           "help": "Číslo od -90 do 90. Ak do rovnomenného pinu vedie kábel, použije sa ten."
         }
       }
@@ -19109,7 +19109,7 @@
     },
     "flow~multi_gate": {
       "title": "Multi Gate",
-      "help": "Zakaždým, keď príde tok, ide ďalším výstupom (po poradí alebo náhodne); po poslednom skončí, alebo so Slučkou začne znova. Reset začne znova od Počiatočný index.",
+      "help": "Zakaždým, keď príde tok, ide ďalším výstupom (po poradí alebo náhodne); po poslednom skončí, alebo so Slučkou začne znova. Reset začne znova od indexu v „Počiatočný index“.",
       "more": "Až 32 výstupov: stlač „+ Pridať pin“ na node (alebo nastav Výstupy v Podrobnostiach); mínus vedľa neho odoberie posledný, keď k nemu nič nie je zapojené.",
       "example": "Keď sa začne kolo, spustí sa „Multi Gate“.",
       "in": {
@@ -19180,7 +19180,7 @@
     },
     "var~toggle": {
       "title": "Prepnúť premennú",
-      "help": "Prevráti premennú áno/nie (z áno bude nie, z nie áno); Nová hodnota je to, aká je teraz. Premenná na hráča potrebuje Hráča, na tím Tím.",
+      "help": "Prevráti premennú áno/nie (z áno bude nie, z nie áno); Nová hodnota povie, aká je teraz. Premenná na hráča potrebuje Hráča, na tím Tím.",
       "in": {
         "exec": {
           "help": "Spustí tento node."

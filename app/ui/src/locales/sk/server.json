@@ -8,8 +8,8 @@
     "couldntWriteUsersIni": "Nepodarilo sa zapísať users.ini ({{reason}}).",
     "donateLinkWebAddress": "Odkaz na príspevky musí byť webová adresa začínajúca na https:// (bez úvodzoviek a medzier).",
     "isntSteamidIpAddress": "To nie je SteamID ani IP adresa.",
-    "isntSteamidLooksLike": "To nie je SteamID. Vyzerá ako STEAM_0:1:12345. LAN a botie ID sa použiť nedajú.",
-    "isntSteamidLooksLikeSteam": "To nie je SteamID. Vyzerá ako STEAM_0:1:12345. LAN a botie ID sa zabanovať nedajú.",
+    "isntSteamidLooksLike": "To nie je SteamID. Vyzerá ako STEAM_0:1:12345. ID z LAN a ID botov sa použiť nedajú.",
+    "isntSteamidLooksLikeSteam": "To nie je SteamID. Vyzerá ako STEAM_0:1:12345. ID z LAN a ID botov sa zabanovať nedajú.",
     "noGameFound": "Nenašla sa žiadna hra.",
     "noGameRunning": "Nebeží žiadna hra.",
     "someoneSteamidAlreadyList": "Niekto s týmto SteamID už v zozname je.",
@@ -38,21 +38,21 @@
   },
   "archive": {
     "couldntRunTheUnpacker": "Nepodarilo sa spustiť rozbaľovač ({{reason}}).",
-    "downloadFileNamedCould": "Toto stiahnutie obsahuje súbor s názvom, ktorý by mohol skončiť inde ({{file}}: {{reason}}), preto sa nenainštaloval.",
-    "downloadFilePointsOutside": "Toto stiahnutie obsahuje súbor, ktorý ukazuje mimo neho ({{file}}), preto sa nenainštaloval.",
-    "downloadFileWhoseName": "Toto stiahnutie obsahuje súbor s nezmyselným názvom ({{file}}: {{reason}}), preto sa nenainštaloval.",
-    "downloadTwoFilesUnpack": "Toto stiahnutie obsahuje dva súbory, ktoré sa rozbalia ako {{path}}, preto sa nenainštalovalo.",
-    "downloadUnpacksFileFar": "Toto stiahnutie sa zo súboru s veľkosťou {{packed}} rozbalí na {{unpacked}} — oveľa viac než skutočný herný obsah, preto sa nerozbalilo.",
+    "downloadFileNamedCould": "Stiahnutý balík obsahuje súbor s názvom, ktorý by mohol skončiť inde ({{file}}: {{reason}}), preto sa nenainštaloval.",
+    "downloadFilePointsOutside": "Stiahnutý balík obsahuje súbor, ktorý ukazuje mimo neho ({{file}}), preto sa nenainštaloval.",
+    "downloadFileWhoseName": "Stiahnutý balík obsahuje súbor s nezmyselným názvom ({{file}}: {{reason}}), preto sa nenainštaloval.",
+    "downloadTwoFilesUnpack": "Stiahnutý balík obsahuje dva súbory, ktoré sa rozbalia ako {{path}}, preto sa nenainštaloval.",
+    "downloadUnpacksFileFar": "Stiahnutý balík sa zo súboru s veľkosťou {{packed}} rozbalí na {{unpacked}} — oveľa viac než skutočný herný obsah, preto sa nerozbalil.",
     "lonerStrikeCreationsCome": "Výtvory Loner-Strike sú súbory .zip; tento nie je, preto sa nenainštaloval.",
     "lonerStrikePackagesCome": "Balíky Loner-Strike sú súbory .zip; tento nie je, preto sa nenainštaloval.",
-    "thisDownloadHasAFile": "Toto stiahnutie obsahuje súbor s názvom, ktorý by mohol skončiť inde ({{path}}), preto sa nenainštalovalo.",
-    "thisDownloadHasTwoFiles": "Toto stiahnutie obsahuje dva súbory, ktoré sa rozbalia ako ten istý, preto sa nenainštalovalo.",
+    "thisDownloadHasAFile": "Stiahnutý balík obsahuje súbor s názvom, ktorý by mohol skončiť inde ({{path}}), preto sa nenainštaloval.",
+    "thisDownloadHasTwoFiles": "Stiahnutý balík obsahuje dva súbory, ktoré sa rozbalia ako ten istý, preto sa nenainštaloval.",
     "unpackFailed": "Stiahnutý obsah sa nepodarilo úplne rozbaliť ({{reason}}).",
     "unpackFailedLinux": "Stiahnutý obsah sa nepodarilo úplne rozbaliť ({{reason}}). Ak z balíkov systému nainštaluješ unar alebo 7zip (7zz), Loner-Strike ho otvorí.",
     "unpackFailedMac": "Stiahnutý obsah sa nepodarilo úplne rozbaliť ({{reason}}). Ak nainštaluješ 7-Zip (brew install sevenzip), Loner-Strike ho otvorí."
   },
   "backup": {
-    "backupHasNoApp": "Táto záloha neobsahuje predvoľby aplikácie.",
+    "backupHasNoApp": "Táto záloha neobsahuje nastavenia aplikácie.",
     "backupMadeNewerLoner": "Táto záloha pochádza z novšieho Loner-Strike. Na obnovenie aktualizuj aplikáciu.",
     "backupMissing": "V zálohe chýba {{file}}.",
     "backupPasswordsWebhooksLocked": "Táto záloha má heslá a webhooky zamknuté heslom. Zadaj ho alebo obnov bez nich.",
@@ -60,7 +60,7 @@
     "compiledPluginsBackupWerent_one": "{{count}} skompilovaný plugin zo zálohy sa podľa tvojej voľby neobnovil. Jeho zdroják (.sma) je späť, ak bol v zálohe: skompiluj ho znova na stránke Módy.",
     "compiledPluginsBackupWerent_few": "{{count}} skompilované pluginy zo zálohy sa podľa tvojej voľby neobnovili. Ich zdrojáky (.sma) sú späť, ak boli v zálohe: skompiluj ich znova na stránke Módy.",
     "compiledPluginsBackupWerent_other": "{{count}} skompilovaných pluginov zo zálohy sa podľa tvojej voľby neobnovilo. Ich zdrojáky (.sma) sú späť, ak boli v zálohe: skompiluj ich znova na stránke Módy.",
-    "copyBeforeUndoRestore": "Kópia toho, čo tam bolo predtým, je v {{saved}}. Na vrátenie obnov tento súbor („Nastavenia“, „Záloha a obnova“; vrátia sa aj jeho heslá).",
+    "copyBeforeUndoRestore": "Kópia toho, čo tam bolo predtým, je v {{saved}}. Na vrátenie obnov tento súbor („Nastavenia > Záloha a obnovenie“; vrátia sa aj jeho heslá).",
     "couldntDownloadAgain": "Nepodarilo sa znova stiahnuť: {{names}}.",
     "couldntLockThePasswords": "Heslá sa nepodarilo zamknúť.",
     "couldntMake": "Nepodarilo sa vytvoriť {{path}} ({{reason}}).",
@@ -229,9 +229,9 @@
       "serverIsntLinuxMachine": "Tento server nie je na linuxovom stroji.",
       "sharedControlServerServers": "Spoločná správa na serveri je pre servery na linuxovom stroji.",
       "thatIsntAClaimToken": "To nie je token prevzatia.",
-      "theAppsCopyOfLs": "Kópia ls-control v aplikácii nesedí s kontrolným súčtom. Mala by pomôcť preinštalovanie aplikácie."
+      "theAppsCopyOfLs": "Kópia ls-control v aplikácii nesedí s kontrolným súčtom. Malo by pomôcť preinštalovanie aplikácie."
     },
-    "applicantsSteamIDIsntOne": "SteamID žiadateľa nie je také, aké pozvánka môže niesť.",
+    "applicantsSteamIDIsntOne": "SteamID žiadateľa sa do pozvánky nedá vložiť.",
     "bothYouNeedSame": "Na zdieľanie servera potrebujete obaja rovnakú verziu Loner-Strike (prvé dve čísla). Vlastník má {{version}}.",
     "changeCantUndone": "Túto zmenu nejde vrátiť.",
     "changeIsntLogAny": "Táto zmena už v logu nie je.",
@@ -268,7 +268,7 @@
     "ownersLonerStrikeRefused": "Loner-Strike vlastníka odmietol.",
     "ownersLonerStrikeSent": "Loner-Strike vlastníka poslal adresu, ktorá nie je adresou.",
     "ownersLonerStrikeSent2": "Loner-Strike vlastníka poslal heslo, ktoré hra nevie použiť.",
-    "pickAdminModerator": "Vyber Admin alebo Moderátor.",
+    "pickAdminModerator": "Vyber „Admin“ alebo „Moderátor“.",
     "pickPort102465535": "Vyber port od 1024 do 65535, ktorý nie je herný (27015 až 27020).",
     "playerIsntInGameAnyMore": "Tento hráč už nie je v hre.",
     "rules": {
@@ -501,9 +501,9 @@
       "theRingIsTooSmall": "Prstenec je príliš malý.",
       "theRingMustGoBetween": "Prstenec musí mať 1 až 360 stupňov.",
       "theShapeIsTooThin": "Tvar je príliš tenký: natiahni väčší.",
-      "theTubeMustBeThinner": "Trubica musí byť tenšia, než je šírka prstenca.",
+      "theTubeMustBeThinner": "Rúra musí byť tenšia, než je šírka prstenca.",
       "theWallMustBeThinner": "Stena musí byť tenšia, než je šírka oblúka.",
-      "tubeNeedsBetweenSides": "Trubica potrebuje 3 až 32 strán."
+      "tubeNeedsBetweenSides": "Rúra potrebuje 3 až 32 strán."
     },
     "shear": {
       "pickEdgeSelectionShear": "Vyber hranu výberu, pozdĺž ktorej skosiť.",
@@ -566,7 +566,7 @@
     "couldntKeepCopyHam": "Nepodarilo sa ponechať kópiu modulu Ham Sandwich, ktorý tam bol ({{reason}}).",
     "couldntPutFixedHam": "Nepodarilo sa vrátiť opravený Ham Sandwich ({{reason}}). Beží hra?",
     "couldntReadFixedHam": "Nepodarilo sa prečítať opravený Ham Sandwich ({{reason}}).",
-    "lonerStrikesFixedHam": "V aplikácii chýba opravený Ham Sandwich od Loner-Strike. Mala by pomôcť preinštalovanie aplikácie."
+    "lonerStrikesFixedHam": "V aplikácii chýba opravený Ham Sandwich od Loner-Strike. Malo by pomôcť preinštalovanie aplikácie."
   },
   "hlmodels": {
     "couldntPutMdlInPlace": "Nepodarilo sa umiestniť {{name}}.mdl ({{details}}).",
@@ -656,11 +656,11 @@
     "portBusy": "Port {{port}} používa iný program, možno druhá kópia Loner-Strike. Ukonči ho a potom vypni a znova zapni „Prístup z telefónu“."
   },
   "playvoice": {
-    "couldntSaveKey": "Nepodarilo sa uložiť klávesu push-to-talk do userconfig.cfg ({{reason}}).",
+    "couldntSaveKey": "Nepodarilo sa uložiť kláves push-to-talk do userconfig.cfg ({{reason}}).",
     "didntStart": "Hlas sa nespustil ({{reason}}).",
-    "keyCantBeBound": "Túto klávesu hra na push-to-talk použiť nevie. Vyber inú.",
-    "keyTaken": "Táto klávesa je obsadená (streľba alebo vlastné menu Loner-Strike). Vyber inú.",
-    "noProgram": "Táto kópia Loner-Strike neobsahuje hlasový program. Mala by pomôcť preinštalovanie aplikácie.",
+    "keyCantBeBound": "Tento kláves hra na push-to-talk použiť nevie. Vyber iný.",
+    "keyTaken": "Tento kláves je obsadený (streľba alebo vlastné menu Loner-Strike). Vyber iný.",
+    "noProgram": "Táto kópia Loner-Strike neobsahuje hlasový program. Malo by pomôcť preinštalovanie aplikácie.",
     "stopped": "Hlas sa zastavil ({{reason}})."
   },
   "plugins": {
@@ -671,7 +671,7 @@
     "didntCompile": "Kompilácia zlyhala: {{errors}}",
     "didntCompileNoReason": "Kompilácia zlyhala: kompilátor neuviedol dôvod",
     "pickAnAmxModX": "Vyber plugin AMX Mod X: súbor .amxx alebo jeho zdroják .sma.",
-    "pluginIsntOneAdded": "Tento plugin nie je medzi tými, ktoré pridávaš ty.",
+    "pluginIsntOneAdded": "Tento plugin nie je medzi tvojimi pridanými pluginmi.",
     "renameTheFileToUse": "Najprv premenuj súbor, aby obsahoval len písmená, čísla, - a _.",
     "theresAlreadyAPluginCalled": "Už existuje plugin {{name}}.amxx, ktorý tu nie je od teba. Ak chceš pridať svoj, premenuj ho."
   },
@@ -773,7 +773,7 @@
     "checkServerFirst": "Najprv skontroluj server.",
     "closeGameComputerFirst": "Najprv zatvor hru na počítači a potom stlač „Pripojiť sa“.",
     "commandCanOnlySent": "Tento príkaz sa dá poslať len z počítača, na ktorom beží Loner-Strike.",
-    "consolePasswordsAre8": "Heslá konzoly majú 8 až 32 písmen, čísel, - a _.",
+    "consolePasswordsAre8": "Heslo konzoly má 8 až 32 znakov: písmená, čísla, - a _.",
     "couldntClearComputersCopy": "Nepodarilo sa vymazať kópiu na tomto počítači ({{reason}}).",
     "couldntCopy": "Nepodarilo sa skopírovať {{rel}} ({{reason}}).",
     "couldntCopyIfServer": "Nepodarilo sa skopírovať {{file}} ({{reason}}). Ak server beží, zastav ho a skús to znova.",
@@ -805,7 +805,7 @@
     "isntServerFolderLoner": "Toto nie je priečinok servera, ktorý Loner-Strike vie použiť.",
     "isntSomethingAppCan": "Toto aplikácia opraviť nevie.",
     "listenAddressIPAddress": "Adresa na počúvanie je IP adresa ako 192.168.1.20, alebo prázdna pre všetky.",
-    "lonerStrikesModFiles": "V aplikácii chýbajú súbory módov Loner-Strike. Mala by pomôcť preinštalovanie aplikácie.",
+    "lonerStrikesModFiles": "V aplikácii chýbajú súbory módov Loner-Strike. Malo by pomôcť preinštalovanie aplikácie.",
     "macServerHasInside": "Na Macu musí byť server vo fľaši (bottle) CrossOver (v jej drive_c), aby mohol bežať.",
     "macServersHaveInside": "Na Macu musia byť servery v tej istej fľaši (bottle) CrossOver ako hra (v jej priečinku drive_c).",
     "machineCounterStrikeServer": "Tento stroj je {{arch}}. Server Counter-Strike beží len na strojoch x86 (AMD alebo Intel).",
@@ -838,7 +838,7 @@
     "serversFilesAreMissing": "Chýbajú súbory servera. Odstráň ho a vytvor znova.",
     "setUpGameComputer": "Najprv nastav hru na tomto počítači: pluginy servera sa kompilujú s ňou.",
     "setUpGameFirst": "Najprv nastav hru: servery sa vytvárajú z nej.",
-    "somethingElseBeingSet": "Práve sa nastavuje niečo iné. Počkaj, kým to skončí, a potom stavaj znova.",
+    "somethingElseBeingSet": "Práve sa nastavuje niečo iné. Počkaj, kým to skončí, a potom ho postav znova.",
     "startOptionsBeginLike": "Štartovacie voľby začínajú na - alebo +, napríklad -pingboost 2. Herné nastavenia (gravitácia, čas kola) patria do Menu režimov: server ich nastavuje znova na každej mape.",
     "steamcmdDidntStart": "SteamCMD sa nespustil ({{reason}}).",
     "steamcmdDidntUnpackProperly": "SteamCMD sa správne nerozbalil. Skús to znova.",
@@ -865,7 +865,7 @@
       "lonerStrikesCatalogIsDamaged": "Katalóg Loner-Strike je poškodený ({{reason}}).",
       "lonerStrikesCatalogIsMissing": "Katalóg Loner-Strike chýba ({{reason}}).",
       "lonerStrikesFilesAre": "Súbory Loner-Strike sú neúplné ({{file}}: {{reason}}).",
-      "lonerStrikesFilesAreIncomplete": "Súbory Loner-Strike sú neúplné (chýba {{vendor}}). Mala by pomôcť preinštalovanie aplikácie."
+      "lonerStrikesFilesAreIncomplete": "Súbory Loner-Strike sú neúplné (chýba {{vendor}}). Malo by pomôcť preinštalovanie aplikácie."
     },
     "core": {
       "compilerCrashed": "Nepodarilo sa skompilovať {{path}}: kompilátor spadol. Spusti celú inštaláciu znova a skúsi sa to ešte raz.",
@@ -1148,7 +1148,7 @@
       "thisServerHasNoGame": "Tento server ešte nemá Menu režimov. Najprv ho nastav (Módy)."
     },
     "compile": {
-      "addCordonBoxFirst": "Najprv pridaj kordón.",
+      "addCordonBoxFirst": "Najprv pridaj rámček kordónu.",
       "compileMapFirst": "Najprv skompiluj mapu.",
       "compiledMapIsntThere": "Skompilovaná mapa tam už nie je. Skompiluj ju znova.",
       "compilerDidntMakeBsp": "Kompilátor nevytvoril .bsp. V logu je, čo našiel.",
@@ -1230,7 +1230,7 @@
       "notSaved": "Neuložené: {{text}}",
       "notSavedWouldCome": "Neuložené: tvor {{name}} by v hre vyšiel inak ({{setting}}: {{got}} namiesto {{wanted}}). Súbor tam môže mať niečo, čomu Štúdio nerozumie.",
       "notSavedWouldntGame": "Neuložené: tvor {{name}} by v hre nebol (priveľa typov?).",
-      "spawnedAtSpawn": "V hre je tvor {{kind}} na spawne Teroristov.",
+      "spawnedAtSpawn": "V hre je tvor {{kind}} na spawne teroristov.",
       "spawnedWhereLooking": "V hre je tvor {{kind}} tam, kam sa pozeráš.",
       "thatIsntACreatureTypes": "To nie je názov typu tvora.",
       "thatIsntAModeId": "To nie je ID režimu.",
@@ -1262,7 +1262,7 @@
       "couldntRenameWhy": "Nepodarilo sa to premenovať ({{reason}}).",
       "couldntShowTheFolder": "Nepodarilo sa zobraziť priečinok ({{reason}}).",
       "deleted": "Odstránené: {{name}}.",
-      "demoRecordedIsntGame": "Toto demo je nahraté na mape {{map}}, ktorá v tvojej hre nie je. Najprv si ju zaobstaraj (Mapy alebo Získať ďalšie), potom ho pozeraj.",
+      "demoRecordedIsntGame": "Toto demo je nahraté na mape {{map}}, ktorá v tvojej hre nie je. Najprv si ju stiahni (Mapy alebo Získať ďalšie) a potom si ho pozri.",
       "demosNameMapCant": "Názov alebo mapa tohto dema sa nedá použiť pre súbor.",
       "gameAlreadyDifferentDemo": "Tvoja hra už má iné demo s názvom {{name}}. Najprv jedno z nich premenuj.",
       "hltvMayStillBeRecording": "HLTV toto demo možno ešte nahráva. Najprv zastav HLTV servera.",
@@ -1307,12 +1307,12 @@
         "copyThemWhere": "Kam ich skopírovať?",
         "couldntMake": "Nepodarilo sa vytvoriť {{parent}} ({{reason}}).",
         "filesNameIsntModel": "Názov súboru nie je cesta k modelu, spritu, zvuku ani oblohe.",
-        "foundAllIntoGame_one": "Nájdený {{count}} chýbajúci súbor a skopírovaný do hry.",
-        "foundAllIntoGame_few": "Nájdené všetky {{count}} chýbajúce súbory a skopírované do hry.",
-        "foundAllIntoGame_other": "Nájdených všetkých {{count}} chýbajúcich súborov a skopírovaných do hry.",
-        "foundAllNextToProject_one": "Nájdený {{count}} chýbajúci súbor a skopírovaný vedľa projektu.",
-        "foundAllNextToProject_few": "Nájdené všetky {{count}} chýbajúce súbory a skopírované vedľa projektu.",
-        "foundAllNextToProject_other": "Nájdených všetkých {{count}} chýbajúcich súborov a skopírovaných vedľa projektu.",
+        "foundAllIntoGame_one": "Chýbajúci súbor ({{count}}) sa našiel a skopíroval do hry.",
+        "foundAllIntoGame_few": "Všetky chýbajúce súbory ({{count}}) sa našli a skopírovali do hry.",
+        "foundAllIntoGame_other": "Všetky chýbajúce súbory ({{count}}) sa našli a skopírovali do hry.",
+        "foundAllNextToProject_one": "Chýbajúci súbor ({{count}}) sa našiel a skopíroval vedľa projektu.",
+        "foundAllNextToProject_few": "Všetky chýbajúce súbory ({{count}}) sa našli a skopírovali vedľa projektu.",
+        "foundAllNextToProject_other": "Všetky chýbajúce súbory ({{count}}) sa našli a skopírovali vedľa projektu.",
         "gameIsntSetUp": "Hra nie je nastavená, takže nie je priečinok hry, kam kopírovať.",
         "noFolderCopy": "Nie je priečinok, kam kopírovať.",
         "saveMapFirstFiles": "Najprv ulož mapu: súbory idú do priečinka projektu.",
@@ -1369,7 +1369,7 @@
         "thereAreNoComponentsLs": "V mape nie sú žiadne komponenty (entity ls_) na uloženie. Pretiahni nejaké z panela Komponenty.",
         "theresNoComponentFile": "Pre túto mapu ešte nie je súbor komponentov."
       },
-      "cordonBoxTooSmall": "Kordón je príliš malý alebo príliš ďaleko.",
+      "cordonBoxTooSmall": "Rámček kordónu je príliš malý alebo príliš ďaleko.",
       "couldntMakeAutosaveFolder": "Nepodarilo sa vytvoriť priečinok automatického ukladania.",
       "couldntWriteAutosave": "Nepodarilo sa zapísať automatické uloženie.",
       "couldntWriteFilePick": "Súbor sa tam nepodarilo zapísať. Vyber iný priečinok.",
@@ -1479,7 +1479,7 @@
       "theIsOutOfRange": "Mimo rozsahu: {{what}}.",
       "theresNothingRecover": "Nie je čo obnoviť.",
       "thoseClipPointsAre": "Tieto body rezu sú na priamke: vyber body ďalej od seba.",
-      "useMost32Cordon": "Použi najviac 32 kordónov.",
+      "useMost32Cordon": "Použi najviac 32 rámčekov kordónu.",
       "what": {
         "addHeight": "pridaná výška",
         "angle": "uhol",
@@ -1490,7 +1490,7 @@
         "radius": "polomer",
         "startAngle": "počiatočný uhol",
         "topSize": "veľkosť vrchu",
-        "tubeWidth": "šírka trubice",
+        "tubeWidth": "šírka rúry",
         "value": "hodnota",
         "wallThickness": "hrúbka steny"
       },
@@ -1757,8 +1757,8 @@
         "isntGameModeStudio": "To nie je graf zo Štúdia herných režimov.",
         "isntGraphFile": "To nie je súbor grafu ({{reason}}).",
         "pickColumn": "Vyber stĺpec pre {{title}}.",
-        "pickCustomEventDetails": "Vyber Vlastnú udalosť pre {{title}} v jeho „Podrobnosti“ (ešte žiadna nie je? + vedľa „Vlastné udalosti“ v paneli „Môj režim“ vľavo).",
-        "pickDataTableDetails": "Vyber dátovú tabuľku pre {{title}} v jeho „Podrobnosti“: „Nová dátová tabuľka…“ alebo + vedľa „Dátové tabuľky“ v paneli „Môj režim“ vľavo.",
+        "pickCustomEventDetails": "Vyber vlastnú udalosť pre node „{{title}}“ v paneli „Podrobnosti“ (ešte žiadna nie je? + vedľa „Vlastné udalosti“ v paneli „Môj režim“ vľavo).",
+        "pickDataTableDetails": "Vyber dátovú tabuľku pre node „{{title}}“ v paneli „Podrobnosti“: „Nová dátová tabuľka…“ alebo + vedľa „Dátové tabuľky“ v paneli „Môj režim“ vľavo.",
         "pickEnumDetailsNew": "Vyber enum pre {{title}} v jeho „Podrobnosti“: „Nový enum…“ alebo + vedľa „Enumy“ v paneli „Môj režim“ vľavo.",
         "pickMapMarkerAdd": "Vyber značku mapy pre {{title}} (pridaj ju v „Značky mapy“).",
         "pickOneChoices": "Vyber jednu z možností pre {{label}}.",
@@ -1771,12 +1771,12 @@
         "pickWhichFunctionCall2": "Vyber, ktorú Funkciu zavolať.",
         "pickWhichMacroUse": "Vyber, ktoré Makro použiť.",
         "pickWhichTimerStop": "Vyber, ktorý časovač zastaviť.",
-        "timelinePerPlayerTooBusy_one": "Táto Časová os beží raz pre každého hráča (až 32 kópií), každá {{rate}} aktualizácií za sekundu: spolu až {{updates}} aktualizácií za sekundu a každá spúšťa {{count}} node. Zvýš jej Tick (0,2 s stále vyzerá plynulo), drž „Aktualizácia“ krátku alebo prehraj jednu Časovú os pre všetkých.",
-        "timelinePerPlayerTooBusy_few": "Táto Časová os beží raz pre každého hráča (až 32 kópií), každá {{rate}} aktualizácií za sekundu: spolu až {{updates}} aktualizácií za sekundu a každá spúšťa {{count}} nody. Zvýš jej Tick (0,2 s stále vyzerá plynulo), drž „Aktualizácia“ krátku alebo prehraj jednu Časovú os pre všetkých.",
-        "timelinePerPlayerTooBusy_other": "Táto Časová os beží raz pre každého hráča (až 32 kópií), každá {{rate}} aktualizácií za sekundu: spolu až {{updates}} aktualizácií za sekundu a každá spúšťa {{count}} nodov. Zvýš jej Tick (0,2 s stále vyzerá plynulo), drž „Aktualizácia“ krátku alebo prehraj jednu Časovú os pre všetkých.",
-        "timelineTooBusy_one": "Táto Časová os robí {{updates}} aktualizácií za sekundu a každá spúšťa {{count}} node. Zvýš jej Tick (0,2 s stále vyzerá plynulo), drž „Aktualizácia“ krátku alebo prehraj jednu Časovú os pre všetkých.",
-        "timelineTooBusy_few": "Táto Časová os robí {{updates}} aktualizácií za sekundu a každá spúšťa {{count}} nody. Zvýš jej Tick (0,2 s stále vyzerá plynulo), drž „Aktualizácia“ krátku alebo prehraj jednu Časovú os pre všetkých.",
-        "timelineTooBusy_other": "Táto Časová os robí {{updates}} aktualizácií za sekundu a každá spúšťa {{count}} nodov. Zvýš jej Tick (0,2 s stále vyzerá plynulo), drž „Aktualizácia“ krátku alebo prehraj jednu Časovú os pre všetkých."
+        "timelinePerPlayerTooBusy_one": "Táto Časová os beží raz pre každého hráča (až 32 kópií), každá {{rate}} aktualizácií za sekundu: spolu až {{updates}} aktualizácií za sekundu a každá spúšťa {{count}} node. Zvýš jej Tick (0,2 s stále vyzerá plynulo), nech je „Aktualizácia“ krátka alebo prehraj jednu Časovú os pre všetkých.",
+        "timelinePerPlayerTooBusy_few": "Táto Časová os beží raz pre každého hráča (až 32 kópií), každá {{rate}} aktualizácií za sekundu: spolu až {{updates}} aktualizácií za sekundu a každá spúšťa {{count}} nody. Zvýš jej Tick (0,2 s stále vyzerá plynulo), nech je „Aktualizácia“ krátka alebo prehraj jednu Časovú os pre všetkých.",
+        "timelinePerPlayerTooBusy_other": "Táto Časová os beží raz pre každého hráča (až 32 kópií), každá {{rate}} aktualizácií za sekundu: spolu až {{updates}} aktualizácií za sekundu a každá spúšťa {{count}} nodov. Zvýš jej Tick (0,2 s stále vyzerá plynulo), nech je „Aktualizácia“ krátka alebo prehraj jednu Časovú os pre všetkých.",
+        "timelineTooBusy_one": "Táto Časová os robí {{updates}} aktualizácií za sekundu a každá spúšťa {{count}} node. Zvýš jej Tick (0,2 s stále vyzerá plynulo), nech je „Aktualizácia“ krátka alebo prehraj jednu Časovú os pre všetkých.",
+        "timelineTooBusy_few": "Táto Časová os robí {{updates}} aktualizácií za sekundu a každá spúšťa {{count}} nody. Zvýš jej Tick (0,2 s stále vyzerá plynulo), nech je „Aktualizácia“ krátka alebo prehraj jednu Časovú os pre všetkých.",
+        "timelineTooBusy_other": "Táto Časová os robí {{updates}} aktualizácií za sekundu a každá spúšťa {{count}} nodov. Zvýš jej Tick (0,2 s stále vyzerá plynulo), nech je „Aktualizácia“ krátka alebo prehraj jednu Časovú os pre všetkých."
       },
       "graphFileTooBig": "Tento súbor grafu je príliš veľký na to, aby bol grafom.",
       "graphIsntThereAny": "Tento graf tam už nie je.",
@@ -1836,18 +1836,18 @@
     },
     "waypoints": {
       "thatFileIsTooSmall": "Tento súbor je na súbor waypointov príliš malý.",
-      "thatIsntAWaypointFile": "Toto nie je súbor waypointov, ktorý to vie prečítať (YaPB .graph, PODBot / SyPB .pwf, E-Bot .ewp).",
+      "thatIsntAWaypointFile": "Toto nie je súbor waypointov, ktorý tento nástroj vie prečítať (YaPB .graph, PODBot / SyPB .pwf, E-Bot .ewp).",
       "thatWaypointFileHasNo": "Tento súbor waypointov nemá žiadne waypointy alebo je poškodený.",
       "thatWaypointFileIsCut": "Tento súbor waypointov je skrátený.",
-      "thatWaypointFileIsVersion": "Tento súbor waypointov má verziu {{version}}, ktorú to nevie prečítať (PODBot/SyPB 5-7, E-Bot 125-127).",
+      "thatWaypointFileIsVersion": "Tento súbor waypointov má verziu {{version}}, ktorú tento nástroj nevie prečítať (PODBot/SyPB 5-7, E-Bot 125-127).",
       "thatYapbFileIsntA": "Tento súbor YaPB nie je graf (môže to byť súbor practice alebo vis).",
       "theEBotWaypointFile": "Súbor waypointov E-Bot je skrátený alebo poškodený.",
       "theWaypointFileIsCut": "Súbor waypointov je skrátený.",
-      "theYapbGraphIsDamaged": "Graf YaPB je poškodený alebo z verzie, ktorú to nevie prečítať."
+      "theYapbGraphIsDamaged": "Graf YaPB je poškodený alebo z verzie, ktorú tento nástroj nevie prečítať."
     }
   },
   "voice": {
-    "appsCopyVoiceProgram": "Kópia hlasového programu v aplikácii nesedí s kontrolným súčtom. Mala by pomôcť preinštalovanie aplikácie.",
+    "appsCopyVoiceProgram": "Kópia hlasového programu v aplikácii nesedí s kontrolným súčtom. Malo by pomôcť preinštalovanie aplikácie.",
     "couldntDeleteTheModelsStop": "Nepodarilo sa odstrániť modely ({{reason}}). Zastav všetky servery, ktoré používajú hlas, a skús to znova.",
     "couldntMakeFolderModels": "Nepodarilo sa vytvoriť priečinok pre modely ({{reason}}). Skontroluj, či je na disku voľné miesto, a skús to znova.",
     "couldntSave": "Nepodarilo sa uložiť {{what}} ({{reason}}).",

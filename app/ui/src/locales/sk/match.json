@@ -71,10 +71,10 @@
   "restarting": "Reštartovanie…",
   "sending": "Odosielanie",
   "settings": {
-    "botsNote": "Zap.: boti hrajú podľa tvojich nastavení botov (koľko a či Pevný, Doplniť server alebo Na hráča), ako v každom inom režime, a vždy sa počítajú ako pripravení. Vyp.: len ľudia. Mení sa hneď.",
+    "botsNote": "Zap.: boti hrajú podľa tvojich nastavení botov (koľko a či „Pevný“, „Doplniť server“ alebo „Na hráča“), ako v každom inom režime, a vždy sa počítajú ako pripravení. Vyp.: len ľudia. Mení sa hneď.",
     "kept": "Tvoje nastavenia tu zostanú dovtedy uložené.",
     "knifeNote": "Pred zápasom len nože. Víťazi hlasujú, či zostanú, alebo vymenia strany.",
-    "lengthNote": "Kto prvý 16 (MR15) alebo kto prvý 13 (MR12). Tímy si v polčase vymenia strany.",
+    "lengthNote": "Hrá sa do 16 (MR15) alebo do 13 (MR12) vyhratých kôl. Tímy si v polčase vymenia strany.",
     "mr12": "MR12, 24 kôl",
     "note": "Platí od ďalšieho zápasu. Čas kola, štartovné peniaze, freezetime a friendly fire sú vlastné nastavenia režimu, ako v každom inom režime: na začiatok $800, 1:45 a friendly fire zap.",
     "overtimeNote": "Pri remíze: bloky po 6 kôl s $10,000, vyhráva, kto prvý získa 4. Vyp.: nerozhodný výsledok je remíza.",

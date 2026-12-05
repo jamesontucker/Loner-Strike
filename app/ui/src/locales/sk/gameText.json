@@ -15,7 +15,7 @@
     "scoutz": "Scouty, nízka gravitácia, ovládanie vo vzduchu",
     "grenadewar": "Len granáty HE: po každom hode nový",
     "surf": "Ovládanie vo vzduchu, zbrane zadarmo, dlhé kolá",
-    "war3": "Rasy, schopnosti, predmety a ultimáty; XP sa ukladá",
+    "war3": "Rasy, schopnosti, predmety a ultimate; XP sa ukladá",
     "hns": "T sa skrývajú, CT hľadajú s nožmi",
     "paintball": "Jeden zásah a si von, späť, keď vypadne tvoj vrah",
     "kreedz": "Sólo lezenie: časovač, checkpointy, top 15",
@@ -70,7 +70,7 @@
   "addons": {
     "hook": {
       "name": "Hák (hook)",
-      "desc": "Nabinduj klávesu na +hook"
+      "desc": "Nabinduj kláves na +hook"
     },
     "quakesounds": {
       "name": "Zvuky z Quaku",
@@ -78,7 +78,7 @@
     },
     "gore": {
       "name": "Ultimate gore",
-      "desc": "Krv, kusy tiel a špliechance"
+      "desc": "Krv, kusy tiel a fŕkance krvi"
     },
     "dice": {
       "name": "Hod kockou",

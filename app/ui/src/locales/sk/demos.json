@@ -55,8 +55,8 @@
   "searchNameMapPlace": "Hľadať podľa názvu, mapy alebo miesta",
   "searchDemos": "Hľadať demá",
   "server": "Server",
-  "show": "Zobraziť {{name}} v {{FOLDER}}",
-  "showAlt": "Zobraziť v {{FOLDER}}",
+  "show": "Zobraziť {{name}} ({{FOLDER}})",
+  "showAlt": "Zobraziť ({{FOLDER}})",
   "showMyPathReplay": "Ukázať moju trasu z {{name}} v Prehrávaní",
   "showMyPathReplayAlt": "Ukázať moju trasu v Prehrávaní",
   "size": "Veľkosť",
@@ -67,7 +67,7 @@
   "first": ", prvých 64",
   "gameToldPlayDemo": "Hre sa dá povedať, aby prehrala len demo pomenované obyčajnými písmenami, číslicami a - _ . ( ) [ ].",
   "gameOpenOpenConsole": "Hra je otvorená. Otvor jej konzolu (kláves ~) a napíš:",
-  "gameOpenWatchTells": "Hra je otvorená. Pozrieť ti povie, čo napísať do jej konzoly, namiesto opätovného spustenia.",
+  "gameOpenWatchTells": "Hra je otvorená. Tlačidlo „Pozrieť“ ti namiesto opätovného spustenia povie, čo napísať do jej konzoly.",
   "typeName": "Napíš názov.",
   "watch": "Pozrieť {{name}}",
   "watchAlt": "Pozrieť",
@@ -79,6 +79,6 @@
   "demoCount_one": "{{count}} demo",
   "demoCount_few": "{{count}} demá",
   "demoCount_other": "{{count}} dém",
-  "theFolder": "priečinku",
+  "theFolder": "priečinok",
   "seconds": "{{n}} s"
 }

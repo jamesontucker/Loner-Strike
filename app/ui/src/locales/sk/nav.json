@@ -95,7 +95,7 @@
   "foot": {
     "website": "Web",
     "docs": "Dokumentácia",
-    "madeBy": "Vytvoril <link>nanoshrine</link>"
+    "madeBy": "Autor: <link>nanoshrine</link>"
   },
   "more": {
     "tab": "Viac",
@@ -130,7 +130,7 @@
     "communityUpdatesReady_other": "{{count}} aktualizácií z komunity pripravených"
   },
   "working": {
-    "more": "(+{{n}} ďalšie)"
+    "more": "(ďalšie: +{{n}})"
   },
   "strip": {
     "cantReach": "Nedostupný",
@@ -143,7 +143,7 @@
     "bots_few": "({{count}} boti)",
     "bots_other": "({{count}} botov)",
     "left": "zostáva {{time}}",
-    "next": "ďalej {{map}}",
+    "next": "ďalšia: {{map}}",
     "paused": "Pozastavené",
     "recording": "Nahrávanie",
     "scoreRounds": "Vyhrané kolá: T {{t}}, CT {{ct}}",
@@ -152,7 +152,7 @@
     "rounds": "kolá",
     "kills": "zabitia",
     "updating": "Aktualizácia…",
-    "healthTab": "Jeho karta Stav",
+    "healthTab": "Karta Stav servera",
     "updateWaiting": "Čaká aktualizácia",
     "reconnecting": "Opätovné pripájanie…",
     "live": "Naživo"

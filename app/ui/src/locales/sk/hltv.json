@@ -28,7 +28,7 @@
     "letsPeopleWatchWithoutJoining": "Umožní ľuďom sledovať bez pridania sa do tímu a vie nahrávať demá. Spúšťa sa a zastavuje so serverom.",
     "savesStraightAwayItStarts": "Uloží sa hneď. Spúšťa sa a zastavuje so serverom",
     "hltvIsOffTurnIt": "HLTV je vypnuté. Zapni ho vyššie a bude sa spúšťať a zastavovať so serverom.",
-    "watching": "Sleduje",
+    "watching": "Diváci",
     "notKnownYet": "Zatiaľ neznáme",
     "of": "{{spectators}} z {{slots}}",
     "game": "Hra",

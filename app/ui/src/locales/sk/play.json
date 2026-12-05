@@ -42,7 +42,7 @@
   },
   "start": {
     "title": "Spustiť hru",
-    "openOnComputer": "Hra {{game}} je otvorená na počítači. Spusti hru z jej menu New Game tam, alebo ju zavri a spusti hru tu.",
+    "openOnComputer": "Hra {{game}} je otvorená na počítači. Tam spusti hru z jej menu New Game, alebo ju zavri a spusti hru tu.",
     "openNotHosting": "Hra {{game}} je otvorená, ale nehostuje hru. Vyber všetko tu a Loner-Strike ju reštartuje rovno do tvojej hry, alebo spusti hru z jej menu New Game.",
     "intro": "Vyber režim, mapu a botov. Loner-Strike spustí hru a sám sa pripojí.",
     "openMods": "Otvoriť Módy",
@@ -62,7 +62,7 @@
     "map": "Mapa",
     "mapInfo": "Najprv nedávno hrané a obľúbené mapy, potom mapy robené pre tento režim. Otvor zoznam a píš, ak chceš hľadať.",
     "timeLimit": "Časový limit",
-    "timeLimitInfo": "Ako dlho mapa trvá, kým príde ďalšia. „Žiadny“ hrá, kým to nezmeníš.",
+    "timeLimitInfo": "Ako dlho sa hrá jedna mapa, kým príde ďalšia. Pri voľbe „Žiadny“ sa hrá, kým mapu nezmeníš.",
     "asMode": "Podľa režimu",
     "none": "Žiadny",
     "noBots": "Žiadni",
@@ -126,7 +126,7 @@
     "keepMayNotSuit": "Ponechať mapu {{map}} (nemusí sa hodiť k režimu)",
     "whichMaps": "Ktoré mapy",
     "finding": "Hľadanie máp pre tento režim…",
-    "noneForMode": "Zatiaľ sa žiadne mapy nezdajú robené pre tento režim, tak tu sú všetky.",
+    "noneForMode": "Zatiaľ tu nie je žiadna mapa robená pre tento režim, tak tu máš všetky.",
     "noMatch": "Tu žiadna mapa nezodpovedá „{{q}}“.",
     "changeTo": "Prejsť na mapu {{map}}",
     "changeToAny": "Prejsť na mapu"

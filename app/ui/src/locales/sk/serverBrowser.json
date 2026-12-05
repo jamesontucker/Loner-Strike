@@ -37,9 +37,9 @@
     "bots": "Boti",
     "map": "Mapa",
     "latency": "Odozva",
-    "peopleOfSlots_one": "{{count}} človek zo slotov: {{slots}}",
-    "peopleOfSlots_few": "{{count}} ľudia zo slotov: {{slots}}",
-    "peopleOfSlots_other": "{{count}} ľudí zo slotov: {{slots}}",
+    "peopleOfSlots_one": "{{count}} človek, sloty: {{slots}}",
+    "peopleOfSlots_few": "{{count}} ľudia, sloty: {{slots}}",
+    "peopleOfSlots_other": "{{count}} ľudí, sloty: {{slots}}",
     "joiningBusy": "Pripájanie: {{server}}…"
   },
   "filterBar": {
