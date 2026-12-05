@@ -1,0 +1,126 @@
+{
+  "modes": {
+    "classic": "กู้ระเบิดและช่วยตัวประกัน",
+    "csdm": "เล่นเป็นทีม เกิดใหม่ทันที เลือกปืนเอง",
+    "csdm_ffa": "ตัวใครตัวมัน เกิดใหม่ทันที",
+    "gungame": "ฆ่าเพื่อเลื่อนเลเวลไล่ปืน",
+    "gungame_team": "ทั้งทีมใช้เลเวลร่วมกัน",
+    "gungame_solo": "สองทีม แต่เลื่อนเลเวลกันเอง",
+    "zombie": "เอาชีวิตรอดจากการติดเชื้อ",
+    "match": "แข่งซ้อม: /ready รอบมีด MR15 สลับฝั่งครึ่งเวลา",
+    "knife": "มีดอย่างเดียว",
+    "pistols": "ไม่มีปืนหลัก",
+    "deagle": "ได้ดีเกิ้ลฟรีทุกครั้งที่เกิด",
+    "awp": "ได้ AWP ฟรีทุกครั้งที่เกิด",
+    "scoutz": "สเกาต์ แรงโน้มถ่วงต่ำ บังคับทิศกลางอากาศได้",
+    "grenadewar": "ระเบิด HE อย่างเดียว: ปาแล้วได้ลูกใหม่ทุกครั้ง",
+    "surf": "บังคับทิศกลางอากาศ ปืนฟรี รอบยาว",
+    "war3": "เผ่า สกิล ไอเทม และอัลติ เก็บ XP ไว้",
+    "hns": "T ซ่อน CT ถือมีดตามหา",
+    "paintball": "โดนนัดเดียวออก กลับมาเมื่อคนที่ยิงคุณออก",
+    "kreedz": "ปีนเดี่ยว: จับเวลา เช็กพอยต์ ท็อป 15",
+    "deathrun": "คนกดกับดักหนึ่งคน ที่เหลือวิ่งฝ่าด่าน",
+    "jailbreak": "นักโทษกับผู้คุม: คำสั่งหัวหน้าผู้คุม กบฏ คำขอสุดท้าย",
+    "fun": "แมพสนุก: ปุ่ม วาร์ป สนาม และปืนของแมพเอง",
+    "basebuilder": "สร้างฐาน รอดจากซอมบี้",
+    "soccerjam": "ฟุตบอลมีด: เตะบอลเข้าประตูฝ่ายตรงข้าม",
+    "zp5": "Sniper, Assassin, Nemesis, Survivor และอื่นๆ",
+    "ze": "มนุษย์วิ่งหนีไปจุดหนี ซอมบี้ไล่ล่า",
+    "race": "แมพโกคาร์ตและแข่ง: ถึงเส้นชัยหรือนับรอบ ลำดับเข้าเส้นชัยบน HUD",
+    "shero": "อัปเลเวลและเลือกซูเปอร์ฮีโร่ เก็บ XP ไว้",
+    "laststand": "ป้องกันฐานจากครีเจอร์ที่บุกมาเป็นเวฟ",
+    "br": "เก็บของ รอดจากโซนที่หดลง อยู่รอดเป็นคนสุดท้าย",
+    "br_duo": "Battle Royale แบบคู่: ล้มแล้วคู่หูช่วยพยุงขึ้น",
+    "br_squads": "Battle Royale ทีมละสี่คน: จับทีมกันในล็อบบี้"
+  },
+  "modeNames": {
+    "classic": "คลาสสิก",
+    "csdm": "Deathmatch",
+    "csdm_ffa": "ตัวใครตัวมัน",
+    "gungame": "Gun Game",
+    "gungame_team": "Gun Game (ทีม)",
+    "gungame_solo": "Gun Game (เดี่ยว)",
+    "zombie": "Zombie Plague",
+    "match": "แมตช์ (5v5)",
+    "knife": "สังเวียนมีด",
+    "pistols": "ปืนพกเท่านั้น",
+    "deagle": "ดีเกิ้ลเท่านั้น",
+    "awp": "AWP เท่านั้น",
+    "scoutz": "Scoutz & Knivez",
+    "grenadewar": "สงครามระเบิด",
+    "surf": "Surf",
+    "war3": "Warcraft 3",
+    "hns": "ซ่อนแอบ",
+    "paintball": "Paintball",
+    "kreedz": "Kreedz (ปีน)",
+    "deathrun": "Deathrun",
+    "jailbreak": "Jailbreak",
+    "fun": "โหมดสนุก",
+    "basebuilder": "Base Builder",
+    "soccerjam": "SoccerJam",
+    "zp5": "Zombie Plague Advanced",
+    "ze": "Zombie Escape",
+    "race": "แข่งความเร็ว",
+    "shero": "SuperHero",
+    "laststand": "Last Stand",
+    "br": "Battle Royale",
+    "br_duo": "Battle Royale: คู่",
+    "br_squads": "Battle Royale: สควอด"
+  },
+  "addons": {
+    "hook": {
+      "name": "ตะขอเกี่ยว",
+      "desc": "ผูกปุ่มกับ +hook"
+    },
+    "quakesounds": {
+      "name": "เสียง Quake",
+      "desc": "First blood, multi kill..."
+    },
+    "gore": {
+      "name": "เลือดสาดสุดขีด",
+      "desc": "เลือด ชิ้นส่วน และรอยกระเซ็น"
+    },
+    "dice": {
+      "name": "ทอยลูกเต๋า",
+      "desc": "พิมพ์ /rtd เพื่อสุ่มบัฟหรือคำสาป"
+    },
+    "parachute": {
+      "name": "ร่มชูชีพ",
+      "desc": "กดกระโดดค้างไว้ตอนตก"
+    },
+    "roundmusic": {
+      "name": "เพลงจบรอบ",
+      "desc": "เพลงตอนชนะ ใส่ไฟล์ mp3 ใน sound/roundsound"
+    }
+  },
+  "presets": {
+    "competitive": {
+      "name": "แข่งจริงจัง 5v5",
+      "desc": "บอทระดับเซียน เริ่มที่ $800 รอบสั้น"
+    },
+    "arcade": {
+      "name": "อาร์เคดวุ่นวาย",
+      "desc": "Deathmatch เลเซอร์ ตัวเลขดาเมจ บันนี่ฮอป"
+    },
+    "sniperduel": {
+      "name": "ดวลสไนเปอร์",
+      "desc": "AWP เฮดช็อตเท่านั้น บอทเซียนสามตัว"
+    },
+    "moonknife": {
+      "name": "ดวลมีดบนดวงจันทร์",
+      "desc": "มีด แรงโน้มถ่วงแบบ scoutzknivez บันนี่ฮอป"
+    },
+    "zombienight": {
+      "name": "คืนซอมบี้",
+      "desc": "Zombie Plague ในความมืด เซิร์ฟเต็ม"
+    },
+    "surf": {
+      "name": "เซสชัน Surf",
+      "desc": "surf_ski_2 บังคับทิศกลางอากาศได้และปืนฟรี"
+    },
+    "practice": {
+      "name": "ซ้อมชิลๆ",
+      "desc": "บอทง่าย $16000 กระสุนไม่จำกัด"
+    }
+  }
+}
