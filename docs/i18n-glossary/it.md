@@ -555,7 +555,7 @@ Make X «Crea X», Get Row / Get Cell «Ottieni riga / cella», Set Timer by Fun
 | toast with a name | colon form: «Rimosso: {{name}}», «Ban eseguito: {{name}}» | never a participle agreeing with a player |
 | banned (badge) / is banned | Ban attivo / Ban attivo per {{player}} | avoids bannato/a |
 | muted (player) | silenziamento: «Silenziamento di {{name}} per 1 ora» | avoids silenziato/a |
-| dead (Replay tag) / died (kill feed) | senza vita / muore | present tense, neutral |
+| dead (Replay tag) / died (kill feed) | senza vita / muore | present tense, neutral; in game and server consoles "KO" |
 | frozen (player tag) | freeze | |
 | You're set (setup done) | Tutto pronto | |
 | alone (tagline) | in solitaria | "da solo" is gendered |
@@ -569,3 +569,32 @@ Make X «Crea X», Get Row / Get Cell «Ottieni riga / cella», Set Timer by Fun
 | Shared control / helpers | Controllo condiviso / aiutanti | |
 | claim / unclaim | rivendicare / rilasciare | |
 | bot command examples (misc botCommands.lines) | English | parser reads English |
+
+### Servers, backend messages and in game (settled while translating)
+
+| English | it | Notes |
+|---|---|---|
+| dead (tag after a name, console marker) | KO | ", KO" in GM_PLAYERS_TAG_DEAD, consoleLine.dead: avoids morto/morta |
+| X is ready / not ready (match) | %s ha dato il ready / ha tolto il ready | gender-neutral |
+| joined / left (chat) | %s entra nel server / lascia il server | present tense, neutral |
+| You're muted | La tua chat è silenziata | |
+| You need to be alive | devi essere in vita | |
+| kill on sight (JB) | da abbattere a vista | KOS kept in HUD |
+| JB reasons (JB_WHY_*) | "ha tardato a saltare", "ha messo piede in armeria", "nascondiglio scoperto" | avere/noun forms, neutral |
+| Simon Says / red light green light | Simon dice / Un, due, tre, stella! (VERDE / ROSSO) | calls in voi: Abbassatevi!, Saltate! |
+| gate (LST) | varco / Varchi | "Varco N" |
+| perks | Robustezza (ROB), Mani rapide (MR), Double tap (DT), Rianimazione rapida (RR), Passo leggero (PL) | |
+| vest / helmet | giubbotto / elmetto | |
+| power-ups | Rifornimento completo, Paga doppia, One-shot, Attacco aereo | |
+| winner (BR) | Vittoria: %s | avoids Vincitore |
+| caps.what.* | words WITH article (la demo, il file, l'immagine) | sentences "Impossibile aprire {{what}}." |
+| tools.editor.what.* | bare noun | sentence "Valore fuori intervallo: {{what}}." |
+| hidden server | server nascosto | |
+| map knowledge | conoscenza della mappa | |
+| claim (roles) | rivendicazione | |
+| Security and health (panel) | Sicurezza e stato | |
+| My game / Start fresh (new server) | Il mio gioco / Parti da zero | |
+| Listed on Steam | Visibile su Steam | |
+| On the Loner-Strike server list | Nella lista server di Loner-Strike | |
+| fill-ins (chat tokens) | Variabili | |
+| activity log lines | Ha avviato il server… | cmdWords: "Mappa cambiata in", "Ha detto a tutti:" |
