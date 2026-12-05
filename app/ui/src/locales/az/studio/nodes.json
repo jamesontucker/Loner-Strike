@@ -13,10 +13,10 @@
     "struct": "Struktur",
     "any": "İstənilən",
     "model": "Model",
-    "sprite": "Sprite",
+    "sprite": "Sprayt",
     "sound": "Səs",
     "decal": "Dekal",
-    "visual": "Model və ya sprite",
+    "visual": "Model və ya sprayt",
     "color": "Rəng",
     "npc": "NPC",
     "creature": "Məxluq",
@@ -24,7 +24,7 @@
     "volume": "Trigger zonası",
     "objmarker": "Hədəf markeri",
     "component": "Komponent",
-    "soundloop": "Təkrarlanan səs",
+    "soundloop": "Səs dövrəsi",
     "var": "Dəyişən"
   },
   "nodes": {
@@ -104,10 +104,10 @@
       }
     },
     "event~player_spawned": {
-      "title": "Oyunçu spawn oldu",
+      "title": "Oyunçu respawn oldu",
       "help": "Oyunçu dirilib oyuna girəndə işə düşür (hər raund və ya respawn-da).",
       "more": "Oyunçu hər dəfə oyuna girəndə işə düşür: hər raundda və «Respawn et» düyünündən sonra. Silah dəsti və hər oyunçunun hazırlığı üçün yer.",
-      "example": "«Oyunçu spawn oldu» düyünü verdiyi hər şeyi server konsoluna yazır.",
+      "example": "«Oyunçu respawn oldu» düyünü verdiyi hər şeyi server konsoluna yazır.",
       "out": {
         "then": {
           "help": "Bitəndə davam edir."
@@ -186,9 +186,9 @@
       }
     },
     "event~player_used": {
-      "title": "Oyunçu düyməni basdı",
+      "title": "Oyunçu xəritədəki düyməni basdı",
       "help": "Oyunçu bu adda düyməni (func_button) basanda işə düşür. İstənilən düymə üçün adı boş qoyun.",
-      "example": "«Oyunçu düyməni basdı» düyünü verdiyi hər şeyi server konsoluna yazır.",
+      "example": "«Oyunçu xəritədəki düyməni basdı» düyünü verdiyi hər şeyi server konsoluna yazır.",
       "out": {
         "then": {
           "help": "Bitəndə davam edir."
@@ -2004,7 +2004,7 @@
     },
     "creature~spawn": {
       "title": "Məxluq yarat",
-      "help": "Entity-nin yanında («Entity-də» pininə qoşulan və ya bu adda olan) bu növdən məxluq yaradır. Məxluqlu Loner-Strike bot beyni lazımdır (yoxdursa, debugger bunu deyir). Yer doludursa (Unreal-da Spawn Collision Handling): Həmişə yarat, toqquşmaya baxma (Unreal-da Always Spawn: ilişib qala bilər); Yaxında yer axtar, amma həmişə yarat (Adjust If Possible But Always Spawn); Yaxında yer axtar, yenə doludursa yaratma (Adjust If Possible But Don't Spawn If Colliding); Yer doludursa yaratma (Do Not Spawn); və ya Hər N saniyədən bir, ən çox M dəfə yenidən cəhd et (0: yer boşalana qədər). Yaxında — maks məsafə daxilində deməkdir; «Yeri dəyişdi» onun yerinin dəyişdiyini bildirir. Çıxışlar: «Sonra» dərhal davam edir; «Yarandı» o yarananda, «Alınmadı» cəhdlər dayananda işə düşür (təkrar cəhdlə bunlar gec gələ bilər); «Entity», «Uğurlu», «Yeri dəyişdi» və «Uğursuzluq səbəbi» (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) ehtiyat variant, məsələn başqa yer sınamağa imkan verir. Harada: «Entity-də» (onun yeri, «Lokal sürüşmə» ilə öz irəli, sağ və yuxarı istiqamətində sürüşdürülür; «Entity-nin baxdığı tərəfə çevril» açıqdırsa, entity ilə eyni tərəfə baxır, «Fırlanma sürüşməsi» qədər döndərilir) və ya «Mövqedə». «Fırlanma (pitch, yaw, roll)» baxış istiqamətini birbaşa təyin edir; «Sürət vektoru» onu hərəkətə gətirir (hərəkətsiz şey sonra düşür və sürüşür); «Miqyas» modellərin və sprite-ların ölçüsünü təyin edir.",
+      "help": "Entity-nin yanında («Entity-də» pininə qoşulan və ya bu adda olan) bu növdən məxluq yaradır. Məxluqlu Loner-Strike bot beyni lazımdır (yoxdursa, debugger bunu deyir). Yer doludursa (Unreal-da Spawn Collision Handling): Həmişə yarat, toqquşmaya baxma (Unreal-da Always Spawn: ilişib qala bilər); Yaxında yer axtar, amma həmişə yarat (Adjust If Possible But Always Spawn); Yaxında yer axtar, yenə doludursa yaratma (Adjust If Possible But Don't Spawn If Colliding); Yer doludursa yaratma (Do Not Spawn); və ya Hər N saniyədən bir, ən çox M dəfə yenidən cəhd et (0: yer boşalana qədər). Yaxında — maks məsafə daxilində deməkdir; «Yeri dəyişdi» onun yerinin dəyişdiyini bildirir. Çıxışlar: «Sonra» dərhal davam edir; «Yarandı» o yarananda, «Alınmadı» cəhdlər dayananda işə düşür (təkrar cəhdlə bunlar gec gələ bilər); «Entity», «Uğurlu», «Yeri dəyişdi» və «Uğursuzluq səbəbi» (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) ehtiyat variant, məsələn başqa yer sınamağa imkan verir. Harada: «Entity-də» (onun yeri, «Lokal sürüşmə» ilə öz irəli, sağ və yuxarı istiqamətində sürüşdürülür; «Entity-nin baxdığı tərəfə çevril» açıqdırsa, entity ilə eyni tərəfə baxır, «Fırlanma sürüşməsi» qədər döndərilir) və ya «Mövqedə». «Fırlanma (pitch, yaw, roll)» baxış istiqamətini birbaşa təyin edir; «Sürət vektoru» onu hərəkətə gətirir (hərəkətsiz şey sonra düşür və sürüşür); «Miqyas» modellərin və spraytların ölçüsünü təyin edir.",
       "example": "Raund başlayanda «Məxluq yarat» işə düşür və nəticəsi yazılır.",
       "in": {
         "exec": {
@@ -2218,7 +2218,7 @@
     "event~new_round": {
       "title": "Yeni raund",
       "help": "Yeni raund hazırlananda (dondurma vaxtı başlayanda), «Raund başladı» düyünündən əvvəl işə düşür.",
-      "more": "Yeni raund hazırlanarkən, dondurma vaxtından əvvəl işə düşür. Oyunçular bu an respawn olur, ona görə hər oyunçu üçün işi «Oyunçu spawn oldu» düyünündə görmək yaxşıdır.",
+      "more": "Yeni raund hazırlanarkən, dondurma vaxtından əvvəl işə düşür. Oyunçular bu an respawn olur, ona görə hər oyunçu üçün işi «Oyunçu respawn oldu» düyünündə görmək yaxşıdır.",
       "out": {
         "then": {
           "help": "Bitəndə davam edir."
@@ -4142,7 +4142,7 @@
     },
     "npc~spawn": {
       "title": "NPC yarat",
-      "help": "Entity-nin yanında («Entity-də» pininə qoşulan), nöqtədə və ya bu adda olan entity-nin yanında NPC yaradır. Onun modeli xəritə ilə yüklənir (models/...mdl). Yer doludursa (Unreal-da Spawn Collision Handling): Həmişə yarat, toqquşmaya baxma (Unreal-da Always Spawn: ilişib qala bilər); Yaxında yer axtar, amma həmişə yarat (Adjust If Possible But Always Spawn); Yaxında yer axtar, yenə doludursa yaratma (Adjust If Possible But Don't Spawn If Colliding); Yer doludursa yaratma (Do Not Spawn); və ya Hər N saniyədən bir, ən çox M dəfə yenidən cəhd et (0: yer boşalana qədər). Yaxında — maks məsafə daxilində deməkdir; «Yeri dəyişdi» onun yerinin dəyişdiyini bildirir. Çıxışlar: «Sonra» dərhal davam edir; «Yarandı» o yarananda, «Alınmadı» cəhdlər dayananda işə düşür (təkrar cəhdlə bunlar gec gələ bilər); «Entity», «Uğurlu», «Yeri dəyişdi» və «Uğursuzluq səbəbi» (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) ehtiyat variant, məsələn başqa yer sınamağa imkan verir. Harada: «Entity-də» (onun yeri, «Lokal sürüşmə» ilə öz irəli, sağ və yuxarı istiqamətində sürüşdürülür; «Entity-nin baxdığı tərəfə çevril» açıqdırsa, entity ilə eyni tərəfə baxır, «Fırlanma sürüşməsi» qədər döndərilir) və ya «Mövqedə». «Fırlanma (pitch, yaw, roll)» baxış istiqamətini birbaşa təyin edir; «Sürət vektoru» onu hərəkətə gətirir (hərəkətsiz şey sonra düşür və sürüşür); «Miqyas» modellərin və sprite-ların ölçüsünü təyin edir.",
+      "help": "Entity-nin yanında («Entity-də» pininə qoşulan), nöqtədə və ya bu adda olan entity-nin yanında NPC yaradır. Onun modeli xəritə ilə yüklənir (models/...mdl). Yer doludursa (Unreal-da Spawn Collision Handling): Həmişə yarat, toqquşmaya baxma (Unreal-da Always Spawn: ilişib qala bilər); Yaxında yer axtar, amma həmişə yarat (Adjust If Possible But Always Spawn); Yaxında yer axtar, yenə doludursa yaratma (Adjust If Possible But Don't Spawn If Colliding); Yer doludursa yaratma (Do Not Spawn); və ya Hər N saniyədən bir, ən çox M dəfə yenidən cəhd et (0: yer boşalana qədər). Yaxında — maks məsafə daxilində deməkdir; «Yeri dəyişdi» onun yerinin dəyişdiyini bildirir. Çıxışlar: «Sonra» dərhal davam edir; «Yarandı» o yarananda, «Alınmadı» cəhdlər dayananda işə düşür (təkrar cəhdlə bunlar gec gələ bilər); «Entity», «Uğurlu», «Yeri dəyişdi» və «Uğursuzluq səbəbi» (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) ehtiyat variant, məsələn başqa yer sınamağa imkan verir. Harada: «Entity-də» (onun yeri, «Lokal sürüşmə» ilə öz irəli, sağ və yuxarı istiqamətində sürüşdürülür; «Entity-nin baxdığı tərəfə çevril» açıqdırsa, entity ilə eyni tərəfə baxır, «Fırlanma sürüşməsi» qədər döndərilir) və ya «Mövqedə». «Fırlanma (pitch, yaw, roll)» baxış istiqamətini birbaşa təyin edir; «Sürət vektoru» onu hərəkətə gətirir (hərəkətsiz şey sonra düşür və sürüşür); «Miqyas» modellərin və spraytların ölçüsünü təyin edir.",
       "example": "Raund başlayanda «NPC yarat» işə düşür və nəticəsi yazılır.",
       "in": {
         "exec": {
@@ -4274,7 +4274,7 @@
     },
     "npc~spawn_use": {
       "title": "İnteraktiv obyekt yarat",
-      "help": "Entity-nin yanında («Entity-də» pininə qoşulan), nöqtədə və ya bu adda olan entity-nin yanında interaktiv obyekt yaradır: oyunçuların işlətdiyi (E) model, ona baxanda göstəriş çıxır. «Raundda bir dəfə»: raundda bir dəfə işlədilir. Yer doludursa (Unreal-da Spawn Collision Handling): Həmişə yarat, toqquşmaya baxma (Unreal-da Always Spawn: ilişib qala bilər); Yaxında yer axtar, amma həmişə yarat (Adjust If Possible But Always Spawn); Yaxında yer axtar, yenə doludursa yaratma (Adjust If Possible But Don't Spawn If Colliding); Yer doludursa yaratma (Do Not Spawn); və ya Hər N saniyədən bir, ən çox M dəfə yenidən cəhd et (0: yer boşalana qədər). Yaxında — maks məsafə daxilində deməkdir; «Yeri dəyişdi» onun yerinin dəyişdiyini bildirir. Çıxışlar: «Sonra» dərhal davam edir; «Yarandı» o yarananda, «Alınmadı» cəhdlər dayananda işə düşür (təkrar cəhdlə bunlar gec gələ bilər); «Entity», «Uğurlu», «Yeri dəyişdi» və «Uğursuzluq səbəbi» (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) ehtiyat variant, məsələn başqa yer sınamağa imkan verir. Harada: «Entity-də» (onun yeri, «Lokal sürüşmə» ilə öz irəli, sağ və yuxarı istiqamətində sürüşdürülür; «Entity-nin baxdığı tərəfə çevril» açıqdırsa, entity ilə eyni tərəfə baxır, «Fırlanma sürüşməsi» qədər döndərilir) və ya «Mövqedə». «Fırlanma (pitch, yaw, roll)» baxış istiqamətini birbaşa təyin edir; «Sürət vektoru» onu hərəkətə gətirir (hərəkətsiz şey sonra düşür və sürüşür); «Miqyas» modellərin və sprite-ların ölçüsünü təyin edir.",
+      "help": "Entity-nin yanında («Entity-də» pininə qoşulan), nöqtədə və ya bu adda olan entity-nin yanında interaktiv obyekt yaradır: oyunçuların işlətdiyi (E) model, ona baxanda göstəriş çıxır. «Raundda bir dəfə»: raundda bir dəfə işlədilir. Yer doludursa (Unreal-da Spawn Collision Handling): Həmişə yarat, toqquşmaya baxma (Unreal-da Always Spawn: ilişib qala bilər); Yaxında yer axtar, amma həmişə yarat (Adjust If Possible But Always Spawn); Yaxında yer axtar, yenə doludursa yaratma (Adjust If Possible But Don't Spawn If Colliding); Yer doludursa yaratma (Do Not Spawn); və ya Hər N saniyədən bir, ən çox M dəfə yenidən cəhd et (0: yer boşalana qədər). Yaxında — maks məsafə daxilində deməkdir; «Yeri dəyişdi» onun yerinin dəyişdiyini bildirir. Çıxışlar: «Sonra» dərhal davam edir; «Yarandı» o yarananda, «Alınmadı» cəhdlər dayananda işə düşür (təkrar cəhdlə bunlar gec gələ bilər); «Entity», «Uğurlu», «Yeri dəyişdi» və «Uğursuzluq səbəbi» (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) ehtiyat variant, məsələn başqa yer sınamağa imkan verir. Harada: «Entity-də» (onun yeri, «Lokal sürüşmə» ilə öz irəli, sağ və yuxarı istiqamətində sürüşdürülür; «Entity-nin baxdığı tərəfə çevril» açıqdırsa, entity ilə eyni tərəfə baxır, «Fırlanma sürüşməsi» qədər döndərilir) və ya «Mövqedə». «Fırlanma (pitch, yaw, roll)» baxış istiqamətini birbaşa təyin edir; «Sürət vektoru» onu hərəkətə gətirir (hərəkətsiz şey sonra düşür və sürüşür); «Miqyas» modellərin və spraytların ölçüsünü təyin edir.",
       "example": "Raund başlayanda «İnteraktiv obyekt yarat» işə düşür və nəticəsi yazılır.",
       "in": {
         "exec": {
@@ -4402,7 +4402,7 @@
     },
     "proj~spawn": {
       "title": "Mərmi yarat",
-      "help": "Model və ya sprite atır (xəritə ilə yüklənir). Haradan: «Mövqedə», yoxsa «Entity-də» (oyunçunun gözləri), «Lokal sürüşmə» ilə öz irəli, sağ və yuxarı istiqamətində sürüşdürülür (ora heç nə qoşulmayıbsa 16 irəli), yoxsa sahibin gözləri. Hansı tərəfə: «İstiqamət», yoxsa «Fırlanma», yoxsa «Entity-nin baxdığı tərəfə çevril» açıqdırsa «Entity-də» olanın (və ya sahibin) baxdığı tərəf, «Fırlanma sürüşməsi» qədər döndərilir; «Sürət vektoru» qoşulanda hərəkəti birbaşa təyin edir. «Qravitasiya» 0 düz uçur; 1 qumbara kimi düşür. «Sıçrama sayı»: dayanana qədər divarlardan neçə dəfə sıçrayır. «Zərər»: dəydiyi şeyə və ya «Radius» daxilindəki hər şeyə («Məsafə ilə zəifləmə» ilə uzaqda daha az). Öldürmələr sahibə yazılır. «Dəyəndə» sonra yalnız bu mərmi üçün, dəydiyi şeylə işə düşür (hər sıçramada da); «Vaxtı bitəndə» ömrü bitəndə. Ən çox 64 mərmi uçur; yeni raund onları təmizləyir. Yer doludursa (Unreal-da Spawn Collision Handling): Həmişə yarat, toqquşmaya baxma (Unreal-da Always Spawn: ilişib qala bilər); Yaxında yer axtar, amma həmişə yarat (Adjust If Possible But Always Spawn); Yaxında yer axtar, yenə doludursa yaratma (Adjust If Possible But Don't Spawn If Colliding); Yer doludursa yaratma (Do Not Spawn); və ya Hər N saniyədən bir, ən çox M dəfə yenidən cəhd et (0: yer boşalana qədər). Yaxında — maks məsafə daxilində deməkdir; «Yeri dəyişdi» onun yerinin dəyişdiyini bildirir. Çıxışlar: «Sonra» dərhal davam edir; «Yarandı» o yarananda, «Alınmadı» cəhdlər dayananda işə düşür (təkrar cəhdlə bunlar gec gələ bilər); «Entity», «Uğurlu», «Yeri dəyişdi» və «Uğursuzluq səbəbi» (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) ehtiyat variant, məsələn başqa yer sınamağa imkan verir.",
+      "help": "Model və ya sprayt atır (xəritə ilə yüklənir). Haradan: «Mövqedə», yoxsa «Entity-də» (oyunçunun gözləri), «Lokal sürüşmə» ilə öz irəli, sağ və yuxarı istiqamətində sürüşdürülür (ora heç nə qoşulmayıbsa 16 irəli), yoxsa sahibin gözləri. Hansı tərəfə: «İstiqamət», yoxsa «Fırlanma», yoxsa «Entity-nin baxdığı tərəfə çevril» açıqdırsa «Entity-də» olanın (və ya sahibin) baxdığı tərəf, «Fırlanma sürüşməsi» qədər döndərilir; «Sürət vektoru» qoşulanda hərəkəti birbaşa təyin edir. «Qravitasiya» 0 düz uçur; 1 qumbara kimi düşür. «Sıçrama sayı»: dayanana qədər divarlardan neçə dəfə sıçrayır. «Zərər»: dəydiyi şeyə və ya «Radius» daxilindəki hər şeyə («Məsafə ilə zəifləmə» ilə uzaqda daha az). Öldürmələr sahibə yazılır. «Dəyəndə» sonra yalnız bu mərmi üçün, dəydiyi şeylə işə düşür (hər sıçramada da); «Vaxtı bitəndə» ömrü bitəndə. Ən çox 64 mərmi uçur; yeni raund onları təmizləyir. Yer doludursa (Unreal-da Spawn Collision Handling): Həmişə yarat, toqquşmaya baxma (Unreal-da Always Spawn: ilişib qala bilər); Yaxında yer axtar, amma həmişə yarat (Adjust If Possible But Always Spawn); Yaxında yer axtar, yenə doludursa yaratma (Adjust If Possible But Don't Spawn If Colliding); Yer doludursa yaratma (Do Not Spawn); və ya Hər N saniyədən bir, ən çox M dəfə yenidən cəhd et (0: yer boşalana qədər). Yaxında — maks məsafə daxilində deməkdir; «Yeri dəyişdi» onun yerinin dəyişdiyini bildirir. Çıxışlar: «Sonra» dərhal davam edir; «Yarandı» o yarananda, «Alınmadı» cəhdlər dayananda işə düşür (təkrar cəhdlə bunlar gec gələ bilər); «Entity», «Uğurlu», «Yeri dəyişdi» və «Uğursuzluq səbəbi» (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) ehtiyat variant, məsələn başqa yer sınamağa imkan verir.",
       "example": "Raund başlayanda «Mərmi yarat» işə düşür və nəticəsi yazılır.",
       "in": {
         "exec": {
@@ -4453,8 +4453,8 @@
           "help": "Miqyas: ədəd. Boş qalsa, ayardakı dəyər işlədilir."
         },
         "model": {
-          "label": "Model və ya sprite",
-          "help": "Model və ya sprite. Boş qalsa, ayardakı dəyər işlədilir."
+          "label": "Model və ya sprayt",
+          "help": "Model və ya sprayt. Boş qalsa, ayardakı dəyər işlədilir."
         }
       },
       "out": {
@@ -4524,7 +4524,7 @@
       },
       "params": {
         "model": {
-          "label": "Model və ya sprite",
+          "label": "Model və ya sprayt",
           "help": "Bu rejimin öz hissələrindən seçilir. Eyni adlı pinə kabel qoşulubsa, onun dəyəri işlədilir."
         },
         "copy_rot": {
@@ -7422,7 +7422,7 @@
     },
     "ent~spawn_prop": {
       "title": "Prop yarat",
-      "help": "Entity-nin yerində model (models/...mdl, xəritə ilə yüklənir); bərk və ya yox. Yer doludursa (Unreal-da Spawn Collision Handling): Həmişə yarat, toqquşmaya baxma (Unreal-da Always Spawn: ilişib qala bilər); Yaxında yer axtar, amma həmişə yarat (Adjust If Possible But Always Spawn); Yaxında yer axtar, yenə doludursa yaratma (Adjust If Possible But Don't Spawn If Colliding); Yer doludursa yaratma (Do Not Spawn); və ya Hər N saniyədən bir, ən çox M dəfə yenidən cəhd et (0: yer boşalana qədər). Yaxında — maks məsafə daxilində deməkdir; «Yeri dəyişdi» onun yerinin dəyişdiyini bildirir. Çıxışlar: «Sonra» dərhal davam edir; «Yarandı» o yarananda, «Alınmadı» cəhdlər dayananda işə düşür (təkrar cəhdlə bunlar gec gələ bilər); «Entity», «Uğurlu», «Yeri dəyişdi» və «Uğursuzluq səbəbi» (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) ehtiyat variant, məsələn başqa yer sınamağa imkan verir. Harada: «Entity-də» (onun yeri, «Lokal sürüşmə» ilə öz irəli, sağ və yuxarı istiqamətində sürüşdürülür; «Entity-nin baxdığı tərəfə çevril» açıqdırsa, entity ilə eyni tərəfə baxır, «Fırlanma sürüşməsi» qədər döndərilir) və ya «Mövqedə». «Fırlanma (pitch, yaw, roll)» baxış istiqamətini birbaşa təyin edir; «Sürət vektoru» onu hərəkətə gətirir (hərəkətsiz şey sonra düşür və sürüşür); «Miqyas» modellərin və sprite-ların ölçüsünü təyin edir. Toqquşma: «Bərk» ayarına görə (32 vahidlik qutu), Yox (içindən keçmək olar), Qutu, yalnız oyunçular və ya Qutu, oyunçular və güllələr: modelin öz ölçüsündə qutu. İşləyərkən hər iki qutu güllələri də saxlayır (mühərrikdə entity üçün yalnız oyunçulara bərk olan yoxdur; xəritə redaktorunda yalnız oyunçular üçün görünməz CLIP brush-dır).",
+      "help": "Entity-nin yerində model (models/...mdl, xəritə ilə yüklənir); bərk və ya yox. Yer doludursa (Unreal-da Spawn Collision Handling): Həmişə yarat, toqquşmaya baxma (Unreal-da Always Spawn: ilişib qala bilər); Yaxında yer axtar, amma həmişə yarat (Adjust If Possible But Always Spawn); Yaxında yer axtar, yenə doludursa yaratma (Adjust If Possible But Don't Spawn If Colliding); Yer doludursa yaratma (Do Not Spawn); və ya Hər N saniyədən bir, ən çox M dəfə yenidən cəhd et (0: yer boşalana qədər). Yaxında — maks məsafə daxilində deməkdir; «Yeri dəyişdi» onun yerinin dəyişdiyini bildirir. Çıxışlar: «Sonra» dərhal davam edir; «Yarandı» o yarananda, «Alınmadı» cəhdlər dayananda işə düşür (təkrar cəhdlə bunlar gec gələ bilər); «Entity», «Uğurlu», «Yeri dəyişdi» və «Uğursuzluq səbəbi» (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) ehtiyat variant, məsələn başqa yer sınamağa imkan verir. Harada: «Entity-də» (onun yeri, «Lokal sürüşmə» ilə öz irəli, sağ və yuxarı istiqamətində sürüşdürülür; «Entity-nin baxdığı tərəfə çevril» açıqdırsa, entity ilə eyni tərəfə baxır, «Fırlanma sürüşməsi» qədər döndərilir) və ya «Mövqedə». «Fırlanma (pitch, yaw, roll)» baxış istiqamətini birbaşa təyin edir; «Sürət vektoru» onu hərəkətə gətirir (hərəkətsiz şey sonra düşür və sürüşür); «Miqyas» modellərin və spraytların ölçüsünü təyin edir. Toqquşma: «Bərk» ayarına görə (32 vahidlik qutu), Yox (içindən keçmək olar), Qutu, yalnız oyunçular və ya Qutu, oyunçular və güllələr: modelin öz ölçüsündə qutu. İşləyərkən hər iki qutu güllələri də saxlayır (mühərrikdə entity üçün yalnız oyunçulara bərk olan yoxdur; xəritə redaktorunda yalnız oyunçular üçün görünməz CLIP brush-dır).",
       "more": "Entity-nin yerində dünyaya model qoyur. Model xəritə yüklənəndə yüklənir, ona görə server və oyunçularda olan fayl olmalıdır.",
       "risk": "Hər prop bir entity-dir; oyunun limiti var (təxminən 900). Lazım olmayan propları silin.",
       "example": "Raund başlayanda «Prop yarat» işə düşür və nəticəsi yazılır.",
@@ -7883,7 +7883,7 @@
     },
     "fx~marker": {
       "title": "Hədəf markeri",
-      "help": "Entity-nin («İzlə» pininə qoşulan: oyunçu, NPC, interaktiv obyekt, komponent; onu izləyir) üstündə və ya mövqedə üzən sprite, hamı, bir komanda və ya bir oyunçu üçün. Sprite oyunun öz sprite-ı (sprites/arrow1.spr) və ya sizinki ola bilər (sprites/...spr: digər faylları kimi rejimlə birlikdə gedir). «Markeri sil» ilə silin; izlədiyi şey yox olanda özü də gedir.",
+      "help": "Entity-nin («İzlə» pininə qoşulan: oyunçu, NPC, interaktiv obyekt, komponent; onu izləyir) üstündə və ya mövqedə üzən sprayt, hamı, bir komanda və ya bir oyunçu üçün. Sprayt oyunun öz spraytı (sprites/arrow1.spr) və ya sizinki ola bilər (sprites/...spr: digər faylları kimi rejimlə birlikdə gedir). «Markeri sil» ilə silin; izlədiyi şey yox olanda özü də gedir.",
       "example": "Raund başlayanda «Hədəf markeri» işə düşür.",
       "in": {
         "exec": {
@@ -7906,8 +7906,8 @@
           "help": "«Qırmızı», «Yaşıl» və «Mavi» ayarları əvəzinə işlədiləcək rəng: «Rəng» düyününü (seçicisi ilə seçin), «Rəng yarat» düyününü və ya «Rəng» dəyişənini qoşun. Qoşulmayıbsa: «Qırmızı», «Yaşıl» və «Mavi» ayarları."
         },
         "sprite": {
-          "label": "Sprite",
-          "help": "Sprite. Boş qalsa, ayardakı dəyər işlədilir."
+          "label": "Sprayt",
+          "help": "Sprayt. Boş qalsa, ayardakı dəyər işlədilir."
         }
       },
       "out": {
@@ -7921,7 +7921,7 @@
       },
       "params": {
         "sprite": {
-          "label": "Sprite",
+          "label": "Sprayt",
           "help": "Bu rejimin öz hissələrindən seçilir. Eyni adlı pinə kabel qoşulubsa, onun dəyəri işlədilir."
         },
         "who": {
@@ -10301,6 +10301,8 @@
       }
     },
     "fn~call": {
+      "title": "Çağır",
+      "help": "Funksiyanı (öz qrafı ilə) işə salır, sonra onun çıxışları ilə davam edir.",
       "in": {
         "exec": {
           "help": "Bu düyünü işə salır."
@@ -10319,6 +10321,8 @@
       }
     },
     "fn~call_pure": {
+      "title": "Pure çağırış",
+      "help": "Pure funksiyanın çıxışlarını işlədildikləri yerdə hesablayır (axın pinləri yoxdur).",
       "params": {
         "func": {
           "label": "Funksiya",
@@ -10326,75 +10330,150 @@
         }
       }
     },
+    "macro~entry": {
+      "title": "Makros girişi",
+      "help": "Makrosun başladığı yer: onun girişləri (axın və dəyərlər)."
+    },
+    "macro~exit": {
+      "title": "Makros çıxışı",
+      "help": "Makrosun bitdiyi yer: onun çıxışları (axın və dəyərlər)."
+    },
     "macro~use": {
+      "title": "Makros",
+      "help": "Makrosun qrafı, rejim yığılanda bura köçürülür.",
       "params": {
         "macro": {
+          "label": "Makros",
           "help": "Bu rejimin öz hissələrindən seçilir."
         }
       }
     },
     "flow~sequence": {
-      "in": {
-        "exec": {
-          "help": "Bu düyünü işə salır."
-        }
-      }
-    },
-    "flow~do_once": {
+      "title": "Ardıcıllıq",
+      "help": "Hər çıxışı növbə ilə, yuxarıdan aşağı işə salır.",
+      "more": "32-yə qədər çıxış: düyündə «+ Pin əlavə et» basın (və ya «Təfərrüatlar» panelində «Çıxışlar» sayını təyin edin); yanındakı mənfi, ona heç nə qoşulmayıbsa, sonuncunu çıxarır.",
+      "example": "Raund başlayanda «Ardıcıllıq» işə düşür.",
       "in": {
         "exec": {
           "help": "Bu düyünü işə salır."
         }
       },
       "out": {
+        "then0": {
+          "label": "Sonra 0",
+          "help": "Növbə ilə, yuxarıdakı çıxışlardan sonra işə düşür."
+        },
+        "then1": {
+          "label": "Sonra 1",
+          "help": "Növbə ilə, yuxarıdakı çıxışlardan sonra işə düşür."
+        }
+      },
+      "params": {
+        "count": {
+          "label": "Çıxışlar",
+          "help": "1 ilə 32 arası ədəd."
+        }
+      }
+    },
+    "flow~do_once": {
+      "title": "Bir dəfə",
+      "help": "Axını yalnız birinci dəfə buraxır, «Sıfırla» gələnə qədər.",
+      "example": "Raund başlayanda «Bir dəfə» işə düşür.",
+      "in": {
+        "exec": {
+          "help": "Bu düyünü işə salır."
+        },
+        "reset": {
+          "label": "Sıfırla",
+          "help": "Yenidən işləməyə imkan verir."
+        }
+      },
+      "out": {
         "then": {
+          "label": "Tamamlandı",
           "help": "Bitəndə davam edir."
         }
       },
       "params": {
         "closed": {
+          "label": "Bağlı başla",
           "help": "Açıq və ya bağlı."
         }
       }
     },
     "flow~do_n": {
+      "title": "N dəfə",
+      "help": "Axını N dəfə buraxır, «Sıfırla» gələnə qədər.",
+      "example": "Raund başlayanda «N dəfə» işə düşür və nəticəsi yazılır.",
       "in": {
         "exec": {
           "help": "Bu düyünü işə salır."
+        },
+        "reset": {
+          "label": "Sıfırla",
+          "help": "Yenidən işləməyə imkan verir."
+        },
+        "n": {
+          "label": "N",
+          "help": "Axını neçə dəfə buraxır. Boş qalsa, ayardakı dəyər işlədilir."
         }
       },
       "out": {
         "then": {
+          "label": "Çıxış",
           "help": "Bitəndə davam edir."
+        },
+        "counter": {
+          "label": "Sayğac",
+          "help": "Sayğac: ədəd."
         }
       },
       "params": {
         "n": {
+          "label": "N",
           "help": "1 ilə 10.000 arası ədəd. Eyni adlı pinə kabel qoşulubsa, onun dəyəri işlədilir."
         }
       }
     },
     "flow~gate": {
+      "title": "Keçid",
+      "help": "«Giriş» pininə gələn axın yalnız keçid açıq olanda keçir.",
+      "example": "Raund başlayanda «Keçid» işə düşür.",
       "in": {
         "exec": {
+          "label": "Giriş",
           "help": "Bu düyünü işə salır."
         },
         "open": {
-          "label": "Açıq"
+          "label": "Aç",
+          "help": "Keçidi açır."
+        },
+        "close": {
+          "label": "Bağla",
+          "help": "Keçidi bağlayır."
+        },
+        "toggle": {
+          "label": "Aç/bağla",
+          "help": "Keçidi açır və ya bağlayır."
         }
       },
       "out": {
         "then": {
+          "label": "Çıxış",
           "help": "Bitəndə davam edir."
         }
       },
       "params": {
         "closed": {
+          "label": "Bağlı başla",
           "help": "Açıq və ya bağlı."
         }
       }
     },
     "flow~flipflop": {
+      "title": "Flip Flop",
+      "help": "A-ya, sonra B-yə, sonra yenə A-ya gedir... «A-dırmı» indicə hansının işlədiyini deyir.",
+      "example": "Raund başlayanda «Flip Flop» işə düşür və nəticəsi yazılır.",
       "in": {
         "exec": {
           "help": "Bu düyünü işə salır."
@@ -10402,132 +10481,281 @@
       },
       "out": {
         "a": {
-          "label": "A"
+          "label": "A",
+          "help": "Birinci dəfə, sonra hər ikinci dəfə işə düşür."
         },
         "b": {
-          "label": "B"
+          "label": "B",
+          "help": "İkinci dəfə, sonra hər ikinci dəfə işə düşür."
+        },
+        "is_a": {
+          "label": "A-dırmı",
+          "help": "A-dırmı: bəli və ya xeyr."
         }
       }
     },
     "flow~for_loop": {
+      "title": "For dövrü",
+      "help": "«Dövr gövdəsi» çıxışını «Birinci» dəyərindən «Sonuncu» dəyərinə qədər hər ədəd üçün bir dəfə (ən çox 10.000 dəfə), sonra «Tamamlandı» çıxışını işə salır.",
+      "cost": "Hər addım «Dövr gövdəsi» çıxışına qoşulan hər şeyi işə salır. Bir anda minlərlə addım serveri bir anlıq dondura bilər.",
+      "example": "Raund başlayanda «For dövrü» işə düşür və nəticəsi yazılır.",
       "in": {
         "exec": {
           "help": "Bu düyünü işə salır."
+        },
+        "first": {
+          "label": "Birinci",
+          "help": "Birinci: ədəd. Boş qalsa, ayardakı dəyər işlədilir."
+        },
+        "last": {
+          "label": "Sonuncu",
+          "help": "Sonuncu: ədəd. Boş qalsa, ayardakı dəyər işlədilir."
         }
       },
       "out": {
+        "body": {
+          "label": "Dövr gövdəsi",
+          "help": "Hər addım üçün bir dəfə işə düşür."
+        },
         "index": {
-          "label": "İndeks"
+          "label": "İndeks",
+          "help": "İndeks: ədəd."
         },
         "then": {
+          "label": "Tamamlandı",
           "help": "Bitəndə davam edir."
         }
       },
       "params": {
         "first": {
+          "label": "Birinci",
           "help": "-100.000 ilə 100.000 arası ədəd. Eyni adlı pinə kabel qoşulubsa, onun dəyəri işlədilir."
         },
         "last": {
+          "label": "Sonuncu",
           "help": "-100.000 ilə 100.000 arası ədəd. Eyni adlı pinə kabel qoşulubsa, onun dəyəri işlədilir."
         }
       }
     },
     "flow~for_loop_break": {
+      "title": "Dayandırıla bilən for dövrü",
+      "help": "«Dövrü dayandır» pininə axın gələndə tez dayanan «For dövrü».",
+      "example": "Raund başlayanda «Dayandırıla bilən for dövrü» işə düşür və nəticəsi yazılır.",
       "in": {
         "exec": {
           "help": "Bu düyünü işə salır."
         },
         "break": {
-          "label": "Dövrü dayandır"
+          "label": "Dövrü dayandır",
+          "help": "Dövrü dayandırır."
+        },
+        "first": {
+          "label": "Birinci",
+          "help": "Birinci: ədəd. Boş qalsa, ayardakı dəyər işlədilir."
+        },
+        "last": {
+          "label": "Sonuncu",
+          "help": "Sonuncu: ədəd. Boş qalsa, ayardakı dəyər işlədilir."
         }
       },
       "out": {
+        "body": {
+          "label": "Dövr gövdəsi",
+          "help": "Hər addım üçün bir dəfə işə düşür."
+        },
         "index": {
-          "label": "İndeks"
+          "label": "İndeks",
+          "help": "İndeks: ədəd."
         },
         "then": {
+          "label": "Tamamlandı",
           "help": "Bitəndə davam edir."
         }
       },
       "params": {
         "first": {
+          "label": "Birinci",
           "help": "-100.000 ilə 100.000 arası ədəd. Eyni adlı pinə kabel qoşulubsa, onun dəyəri işlədilir."
         },
         "last": {
+          "label": "Sonuncu",
           "help": "-100.000 ilə 100.000 arası ədəd. Eyni adlı pinə kabel qoşulubsa, onun dəyəri işlədilir."
         }
       }
     },
     "flow~while": {
+      "title": "While dövrü",
+      "help": "Şərt doğru olduqca «Dövr gövdəsi» çıxışını işə salır (hər dəfə yoxlanılır; ən çox «Limit» qədər), sonra «Tamamlandı».",
+      "more": "Şərt doğru olduqca gövdəni təkrarlayır. «Limit» onu o qədər dəfədən sonra dayandırır, ona görə heç vaxt yalan olmayan şərt serveri dondura bilməz.",
+      "risk": "Heç bitməyən dövrü «Limit» dayandırır; bu baş verəndə «Problemlər» paneli bunu deyir.",
+      "example": "Raund başlayanda «While dövrü» işə düşür.",
       "in": {
         "exec": {
           "help": "Bu düyünü işə salır."
         },
         "cond": {
-          "label": "Şərt"
+          "label": "Şərt",
+          "help": "Şərt: bəli və ya xeyr. Kabel qoşulmalıdır."
         }
       },
       "out": {
+        "body": {
+          "label": "Dövr gövdəsi",
+          "help": "Hər addım üçün bir dəfə işə düşür."
+        },
         "then": {
+          "label": "Tamamlandı",
           "help": "Bitəndə davam edir."
+        }
+      },
+      "params": {
+        "limit": {
+          "label": "Limit",
+          "help": "1 ilə 10.000 arası ədəd."
         }
       }
     },
     "flow~for_each_array": {
+      "title": "Hər biri üçün",
+      "help": "«Dövr gövdəsi» çıxışını massivin hər elementi üçün bir dəfə işə salır («Dövrü dayandır» tez dayandırır), sonra «Tamamlandı».",
       "in": {
         "exec": {
           "help": "Bu düyünü işə salır."
         },
         "break": {
-          "label": "Dövrü dayandır"
+          "label": "Dövrü dayandır",
+          "help": "Dövrü dayandırır."
+        },
+        "array": {
+          "label": "Massiv",
+          "help": "Massiv: «Tərkib» ayarında seçilən tipdə siyahı. Kabel qoşulmalıdır."
         }
       },
       "out": {
+        "body": {
+          "label": "Dövr gövdəsi",
+          "help": "Hər addım üçün bir dəfə işə düşür."
+        },
         "item": {
-          "label": "Əşya"
+          "label": "Əşya",
+          "help": "Element: «Tərkib» ayarında seçilən tip."
         },
         "index": {
-          "label": "İndeks"
+          "label": "İndeks",
+          "help": "İndeks: ədəd."
         },
         "then": {
+          "label": "Tamamlandı",
           "help": "Bitəndə davam edir."
+        }
+      },
+      "params": {
+        "of": {
+          "label": "Tərkib",
+          "help": "Hansı növ dəyərləri saxlayır."
         }
       }
     },
     "flow~switch_num": {
+      "title": "Ədədə görə switch",
+      "help": "Halı bu ədəd olan çıxışa, yoxsa «Standart» çıxışına gedir (hallar vergüllə ayrılır).",
+      "example": "Raund başlayanda «Ədədə görə switch» işə düşür.",
       "in": {
         "exec": {
           "help": "Bu düyünü işə salır."
+        },
+        "in": {
+          "label": "Seçim",
+          "help": "Seçim: ədəd. Kabel qoşulmalıdır."
+        }
+      },
+      "out": {
+        "default": {
+          "label": "Standart",
+          "help": "Heç bir hal uyğun gəlməyəndə işə düşür."
+        }
+      },
+      "params": {
+        "cases": {
+          "label": "Hallar",
+          "help": "Vergüllə ayrılmış hallar; hər birinin öz axın pini olur."
         }
       }
     },
     "flow~switch_text": {
+      "title": "Mətnə görə switch",
+      "help": "Halı bu mətn olan çıxışa, yoxsa «Standart» çıxışına gedir (böyük-kiçik hərf fərq etmir; hallar vergüllə ayrılır).",
+      "example": "Raund başlayanda «Mətnə görə switch» işə düşür.",
       "in": {
         "exec": {
           "help": "Bu düyünü işə salır."
+        },
+        "in": {
+          "label": "Seçim",
+          "help": "Seçim: mətn. Kabel qoşulmalıdır."
+        }
+      },
+      "out": {
+        "default": {
+          "label": "Standart",
+          "help": "Heç bir hal uyğun gəlməyəndə işə düşür."
+        }
+      },
+      "params": {
+        "cases": {
+          "label": "Hallar",
+          "help": "Vergüllə ayrılmış hallar; hər birinin öz axın pini olur."
         }
       }
     },
     "flow~switch_enum": {
+      "title": "Enum-a görə switch",
+      "help": "Enum-un dəyərinə uyğun çıxışa gedir.",
       "in": {
         "exec": {
           "help": "Bu düyünü işə salır."
+        },
+        "in": {
+          "label": "Seçim",
+          "help": "Seçim: enum-un dəyəri. Kabel qoşulmalıdır."
         }
       },
       "params": {
         "enum": {
+          "label": "Enum",
           "help": "Bu rejimin öz hissələrindən seçilir."
         }
       }
     },
     "flow~if_valid": {
+      "title": "Etibarlıdırsa",
+      "help": "Entity varsa «Etibarlıdır», yoxsa «Etibarlı deyil» çıxışına gedir. İstənilən entity tipi işləyir: oyunçu və ya bot, prop, məxluq, NPC, interaktiv obyekt, komponent, yaradılmış entity və ya silah (yaratma düyününün «Entity» çıxışı), xəritə entity-si. Silinmiş entity etibarlı deyil.",
+      "example": "Raund başlayanda «Etibarlıdırsa» işə düşür.",
       "in": {
         "exec": {
           "help": "Bu düyünü işə salır."
+        },
+        "in": {
+          "label": "Obyekt",
+          "help": "Obyekt: entity (xəritədəki obyekt). İstəyə bağlı."
+        }
+      },
+      "out": {
+        "valid": {
+          "label": "Etibarlıdır",
+          "help": "Entity varsa işə düşür."
+        },
+        "invalid": {
+          "label": "Etibarlı deyil",
+          "help": "Entity yoxdursa işə düşür."
         }
       }
     },
     "timer~retrigger": {
+      "title": "Yenidən başlanan gecikmə",
+      "help": "Gözləyir, sonra davam edir; gözləmə zamanı yenə axın gəlsə, gözləmə yenidən başlayır.",
+      "more": "«Gecikmə» kimidir, amma yenidən işə salmaq gözləməni təzədən başladır, ona görə «Sonra» hər şey sakitləşəndə işə düşür.",
+      "example": "Raund başlayanda «Yenidən başlanan gecikmə» işə düşür.",
       "in": {
         "exec": {
           "help": "Bu düyünü işə salır."
@@ -10554,6 +10782,8 @@
       }
     },
     "timer~by_function": {
+      "title": "Funksiya ilə taymer qur",
+      "help": "Bir neçə saniyədən sonra funksiyanı (öz qrafı ilə) işə salır, «Təkrarlanan» açıqdırsa, təkrar-təkrar. Onun girişləri heç nə almır (0, boş).",
       "in": {
         "exec": {
           "help": "Bu düyünü işə salır."
@@ -10582,11 +10812,14 @@
           "help": "0,1 ilə 3600 arası ədəd. Eyni adlı pinə kabel qoşulubsa, onun dəyəri işlədilir."
         },
         "loop": {
+          "label": "Təkrarlanan",
           "help": "Açıq və ya bağlı."
         }
       }
     },
     "timer~by_event": {
+      "title": "Hadisə ilə taymer qur",
+      "help": "Bir neçə saniyədən sonra xüsusi hadisəni (girişsiz) işə salır, «Təkrarlanan» açıqdırsa, təkrar-təkrar.",
       "in": {
         "exec": {
           "help": "Bu düyünü işə salır."
@@ -10607,6 +10840,7 @@
       },
       "params": {
         "event": {
+          "label": "Xüsusi hadisə",
           "help": "Bu rejimin öz hissələrindən seçilir."
         },
         "secs": {
@@ -10614,11 +10848,14 @@
           "help": "0,1 ilə 3600 arası ədəd. Eyni adlı pinə kabel qoşulubsa, onun dəyəri işlədilir."
         },
         "loop": {
+          "label": "Təkrarlanan",
           "help": "Açıq və ya bağlı."
         }
       }
     },
     "event~custom": {
+      "title": "Xüsusi hadisə",
+      "help": "Bu xüsusi hadisəni nəsə çağıranda işə düşür («Xüsusi hadisəni çağır», «Hadisə ilə taymer qur» və ya xəritə: ls_event entity-si, ya da lsev_ və ardınca xəritədəki adı olan info_target, işə salınanda). Onun girişləri özünündür («Mənim rejimim > Xüsusi hadisələr»).",
       "out": {
         "then": {
           "help": "Bitəndə davam edir."
@@ -10626,11 +10863,14 @@
       },
       "params": {
         "event": {
+          "label": "Xüsusi hadisə",
           "help": "Bu rejimin öz hissələrindən seçilir."
         }
       }
     },
     "event~call": {
+      "title": "Xüsusi hadisəni çağır",
+      "help": "Xüsusi hadisəni bu dəyərlərlə indi işə salır (onun üçün olan bütün «Xüsusi hadisə» düyünlərini, qrafların sırası ilə).",
       "in": {
         "exec": {
           "help": "Bu düyünü işə salır."
@@ -10643,11 +10883,15 @@
       },
       "params": {
         "event": {
+          "label": "Xüsusi hadisə",
           "help": "Bu rejimin öz hissələrindən seçilir."
         }
       }
     },
     "creature~for_each": {
+      "title": "Hər məxluq üçün",
+      "help": "«Hər dəfə» çıxışını hər sağ məxluq üçün (bir növdən və ya istənilən) bir dəfə, sonra «Sonra» çıxışını işə salır. Dost məxluqlar (turellər) buraxılır. Hər işə düşəndə bütün məxluqları gəzir: onu hər kadrda işləyən axınlardan kənarda saxlayın.",
+      "example": "Raund başlayanda «Hər məxluq üçün» işə düşür və nəticəsi yazılır.",
       "in": {
         "exec": {
           "help": "Bu düyünü işə salır."
@@ -10669,18 +10913,41 @@
       },
       "params": {
         "type": {
+          "label": "Növ (boş: istənilən)",
           "help": "Xəritənin və ya oyunun tanıdığı ad (hərflər, rəqəmlər, _ . -)."
         }
       }
     },
     "creature~of_type": {
+      "title": "Növə görə məxluqlar",
+      "help": "Bir növdən (boş: istənilən) bütün sağ məxluqlar, massiv kimi. Hər dəfə hamısını gəzir: dövr içində yox, dəyişəndə saxlayın.",
+      "out": {
+        "out": {
+          "label": "Məxluqlar",
+          "help": "Məxluqlar: entity siyahısı (xəritədəki obyektlər)."
+        }
+      },
       "params": {
         "type": {
+          "label": "Növ (boş: istənilən)",
           "help": "Xəritənin və ya oyunun tanıdığı ad (hərflər, rəqəmlər, _ . -)."
         }
       }
     },
     "creature~nearest": {
+      "title": "Ən yaxın məxluq",
+      "help": "Nöqtəyə və ya entity-yə (oyunçu, darvaza) ən yaxın sağ məxluq, bir növdən və ya istənilən; heç biri yoxdursa heç kim.",
+      "example": "Raund başlayanda «Ən yaxın məxluq» oxunur və server konsoluna yazılır.",
+      "in": {
+        "pos": {
+          "label": "Nöqtəyə",
+          "help": "Nöqtəyə: mövqe və ya istiqamət (X, Y, Z). İstəyə bağlı."
+        },
+        "to": {
+          "label": "Entity-yə",
+          "help": "Entity-yə: entity (xəritədəki obyekt). İstəyə bağlı."
+        }
+      },
       "out": {
         "out": {
           "label": "Məxluq",
@@ -10689,19 +10956,32 @@
       },
       "params": {
         "type": {
+          "label": "Növ (boş: istənilən)",
           "help": "Xəritənin və ya oyunun tanıdığı ad (hərflər, rəqəmlər, _ . -)."
         }
       }
     },
     "creature~type": {
+      "title": "Məxluqun növü",
+      "help": "Məxluqun növü (zombie, runner...); başqa şeylər üçün boş.",
+      "example": "Raund başlayanda «Məxluqun növü» oxunur və server konsoluna yazılır.",
       "in": {
         "creature": {
           "label": "Məxluq",
           "help": "Məxluq: entity (xəritədəki obyekt). Kabel qoşulmalıdır."
         }
+      },
+      "out": {
+        "out": {
+          "label": "Növ",
+          "help": "Növ: mətn."
+        }
       }
     },
     "creature~idle_for": {
+      "title": "Hərəkətsizlik müddəti",
+      "help": "Məxluqun neçə saniyədir yerində durduğu (32 vahiddən az hərəkət). Saniyədə bir dəfə sayılır.",
+      "example": "Raund başlayanda «Hərəkətsizlik müddəti» oxunur və server konsoluna yazılır.",
       "in": {
         "creature": {
           "label": "Məxluq",
@@ -10716,14 +10996,30 @@
       }
     },
     "creature~can_see": {
+      "title": "Görürmü?",
+      "help": "Məxluqun gözlərindən oyunçuya və ya entity-yə açıq xətt varmı?",
+      "example": "Raund başlayanda «Görürmü?» oxunur və server konsoluna yazılır.",
       "in": {
         "creature": {
           "label": "Məxluq",
           "help": "Məxluq: entity (xəritədəki obyekt). Kabel qoşulmalıdır."
+        },
+        "what": {
+          "label": "Oyunçu və ya entity",
+          "help": "Oyunçu və ya entity: entity (xəritədəki obyekt). Kabel qoşulmalıdır."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Görür",
+          "help": "Görür: bəli və ya xeyr."
         }
       }
     },
     "creature~go_to": {
+      "title": "Məxluqu göndər",
+      "help": "Məxluqu bir yerə göndərir: qoşulan entity (oyunçu, markerin entity-si), nöqtə və ya bu adda entity. Sonra: «Orada qoru» (orada qalıb vuruşur) və ya «Ova qayıt» (çatandan sonra yenidən ova başlayır).",
+      "example": "Raund başlayanda «Məxluqu göndər» işə düşür.",
       "in": {
         "exec": {
           "help": "Bu düyünü işə salır."
@@ -10731,6 +11027,14 @@
         "creature": {
           "label": "Məxluq",
           "help": "Məxluq: entity (xəritədəki obyekt). Kabel qoşulmalıdır."
+        },
+        "to": {
+          "label": "Entity-yə",
+          "help": "Entity-yə: entity (xəritədəki obyekt). İstəyə bağlı."
+        },
+        "pos": {
+          "label": "Nöqtəyə",
+          "help": "Nöqtəyə: mövqe və ya istiqamət (X, Y, Z). İstəyə bağlı."
         }
       },
       "out": {
@@ -10744,11 +11048,19 @@
           "help": "Xəritənin və ya oyunun tanıdığı ad (hərflər, rəqəmlər, _ . -)."
         },
         "then": {
-          "label": "Sonra"
+          "label": "Sonra",
+          "help": "Birini seçin: Orada qoru, Ova qayıt.",
+          "choices": {
+            "guard": "Orada qoru",
+            "resume": "Ova qayıt"
+          }
         }
       }
     },
     "creature~attack": {
+      "title": "Məxluqu hücuma göndər",
+      "help": "Məxluqu oyunçunun və ya entity-nin (darvaza, turel) üstünə göndərir, o yox olana qədər.",
+      "example": "Raund başlayanda «Məxluqu hücuma göndər» işə düşür.",
       "in": {
         "exec": {
           "help": "Bu düyünü işə salır."
@@ -10769,6 +11081,9 @@
       }
     },
     "creature~hold": {
+      "title": "Məxluqu saxla",
+      "help": "Məxluqu olduğu yerdə saxlayır (yeri qoruyur: yaxına gələnlə yenə vuruşur, sonra qayıdır), «Məxluqu öz AI-ına qaytar» və ya «Məxluqu göndər» gələnə qədər.",
+      "example": "Raund başlayanda «Məxluqu saxla» işə düşür.",
       "in": {
         "exec": {
           "help": "Bu düyünü işə salır."
@@ -10785,6 +11100,9 @@
       }
     },
     "creature~resume": {
+      "title": "Məxluqu öz AI-ına qaytar",
+      "help": "Məxluqu öz AI-ına qaytarır: növünün özbaşına etdiyi iş (gəzmək, patrul, qorumaq və ya ov), spawn yeri ev kimi, məcburi hədəf yoxdur. Köhnə bot beyni ilə əvəzinə ov edir.",
+      "example": "Raund başlayanda «Məxluqu öz AI-ına qaytar» işə düşür.",
       "in": {
         "exec": {
           "help": "Bu düyünü işə salır."
@@ -10801,6 +11119,9 @@
       }
     },
     "creature~state": {
+      "title": "Məxluqun vəziyyəti",
+      "help": "Məxluqun indi nə etdiyi: 1 boşda, 2 gəzir, 3 patrul, 4 qoruyur, 5 təqib, 6 qaçır, 7 hücum, 8 axtarış, 9 ölü (0: məxluq deyil). «Ad» sözü verir (idle ... dead). Məxluq idarəsi 2 olan bot beyni lazımdır (ls_creature_ver 2); köhnədirsə, rejim bunu server logunda yazır.",
+      "example": "Raund başlayanda «Məxluqun vəziyyəti» oxunur və server konsoluna yazılır.",
       "in": {
         "creature": {
           "label": "Məxluq",
@@ -10808,20 +11129,37 @@
         }
       },
       "out": {
+        "state": {
+          "label": "Vəziyyət",
+          "help": "Vəziyyət: ədəd."
+        },
         "name": {
-          "label": "Ad"
+          "label": "Ad",
+          "help": "Ad: mətn."
         }
       }
     },
     "creature~target": {
+      "title": "Məxluqun hədəfi",
+      "help": "Məxluqun indi kimin dalınca olduğu: oyunçu və ya başqa məxluq; heç kim yoxdursa heç kim. Məxluq idarəsi 2 olan bot beyni lazımdır (ls_creature_ver 2); köhnədirsə, rejim bunu server logunda yazır.",
+      "example": "Raund başlayanda «Məxluqun hədəfi» oxunur və server konsoluna yazılır.",
       "in": {
         "creature": {
           "label": "Məxluq",
           "help": "Məxluq: entity (xəritədəki obyekt). Kabel qoşulmalıdır."
         }
+      },
+      "out": {
+        "out": {
+          "label": "Hədəf",
+          "help": "Hədəf: entity (xəritədəki obyekt)."
+        }
       }
     },
     "creature~set_speed": {
+      "title": "Məxluqun sürətini təyin et",
+      "help": "Məxluqun adi yeriş və qaçış sürətini o ölənə qədər vurur (0,2-dən 3-ə; 1 onun öz sürətidir). Qəzəb üstəlik gəlir. Məxluq idarəsi 2 olan bot beyni lazımdır (ls_creature_ver 2); köhnədirsə, rejim bunu server logunda yazır.",
+      "example": "Raund başlayanda «Məxluqun sürətini təyin et» işə düşür.",
       "in": {
         "exec": {
           "help": "Bu düyünü işə salır."
@@ -10839,9 +11177,18 @@
         "then": {
           "help": "Bitəndə davam edir."
         }
+      },
+      "params": {
+        "mult": {
+          "label": "Sürət əmsalı",
+          "help": "0,2 ilə 3 arası ədəd. Eyni adlı pinə kabel qoşulubsa, onun dəyəri işlədilir."
+        }
       }
     },
     "creature~set_tier": {
+      "title": "Məxluqun səviyyəsini təyin et",
+      "help": "Məxluqu 0-dan 3-ə səviyyəyə qaldırır (2: sarı qabıq, 3: qırmızı-narıncı və bir az böyük), spawn açarı tier kimi; canı öz payını saxlayır. Məxluq idarəsi 2 olan bot beyni lazımdır (ls_creature_ver 2); köhnədirsə, rejim bunu server logunda yazır.",
+      "example": "Raund başlayanda «Məxluqun səviyyəsini təyin et» işə düşür.",
       "in": {
         "exec": {
           "help": "Bu düyünü işə salır."
@@ -10862,11 +11209,15 @@
       },
       "params": {
         "tier": {
-          "label": "Səviyyə"
+          "label": "Səviyyə",
+          "help": "0 ilə 3 arası ədəd. Eyni adlı pinə kabel qoşulubsa, onun dəyəri işlədilir."
         }
       }
     },
     "creature~flee_to": {
+      "title": "Məxluqu qaçır",
+      "help": "Məxluqu bir yerə qaçırdır (qoşulan entity, nöqtə və ya bu adda entity).",
+      "example": "Raund başlayanda «Məxluqu qaçır» işə düşür.",
       "in": {
         "exec": {
           "help": "Bu düyünü işə salır."
@@ -10874,6 +11225,14 @@
         "creature": {
           "label": "Məxluq",
           "help": "Məxluq: entity (xəritədəki obyekt). Kabel qoşulmalıdır."
+        },
+        "to": {
+          "label": "Entity-yə",
+          "help": "Entity-yə: entity (xəritədəki obyekt). İstəyə bağlı."
+        },
+        "pos": {
+          "label": "Nöqtəyə",
+          "help": "Nöqtəyə: mövqe və ya istiqamət (X, Y, Z). İstəyə bağlı."
         }
       },
       "out": {
@@ -10889,6 +11248,9 @@
       }
     },
     "creature~set_health": {
+      "title": "Məxluqun canını təyin et",
+      "help": "Məxluqun canını (və tam canını, ki aşmasın) təyin edir.",
+      "example": "Raund başlayanda «Məxluqun canını təyin et» işə düşür.",
       "in": {
         "exec": {
           "help": "Bu düyünü işə salır."
@@ -10909,11 +11271,15 @@
       },
       "params": {
         "hp": {
-          "label": "Can"
+          "label": "Can",
+          "help": "1 ilə 100.000 arası ədəd. Eyni adlı pinə kabel qoşulubsa, onun dəyəri işlədilir."
         }
       }
     },
     "creature~remove": {
+      "title": "Məxluqu sil",
+      "help": "Məxluqu götürür. «Öldür»: ölür («Məxluq öldü» işə düşür, dalğalar onu sayır; heç kimə ödənilmir). «Səssizcə sil»: yox olur, heç nə işə düşmür.",
+      "example": "Raund başlayanda «Məxluqu sil» işə düşür.",
       "in": {
         "exec": {
           "help": "Bu düyünü işə salır."
@@ -10927,9 +11293,22 @@
         "then": {
           "help": "Bitəndə davam edir."
         }
+      },
+      "params": {
+        "how": {
+          "label": "Necə",
+          "help": "Birini seçin: Öldür (ölüm sayılır), Səssizcə sil.",
+          "choices": {
+            "kill": "Öldür (ölüm sayılır)",
+            "remove": "Səssizcə sil"
+          }
+        }
       }
     },
     "creature~on_idle": {
+      "title": "Məxluq hərəkətsizdir",
+      "help": "Məxluq bu qədər saniyə yerində duranda (və istənilibsə, heç bir oyunçunu görmürsə) işə düşür: onu «Məxluqu göndər» ilə bir yerə göndərin. Hələ də ilişibsə, bir o qədər saniyədən sonra yenə işə düşür.",
+      "example": "«Məxluq hərəkətsizdir» düyünü verdiyi hər şeyi server konsoluna yazır.",
       "out": {
         "then": {
           "help": "Bitəndə davam edir."
@@ -10937,21 +11316,41 @@
         "creature": {
           "label": "Məxluq",
           "help": "Məxluq: entity (xəritədəki obyekt)."
+        },
+        "secs": {
+          "label": "Hərəkətsiz",
+          "help": "Hərəkətsiz: ədəd."
         }
       },
       "params": {
         "secs": {
-          "label": "Saniyə"
+          "label": "Saniyə",
+          "help": "2 ilə 600 arası ədəd."
         },
         "unseen": {
+          "label": "Yalnız görünən oyunçu olmayanda",
           "help": "Açıq və ya bağlı."
         }
       }
     },
     "table~get_row": {
+      "title": "Sətri al",
+      "help": "Açarı bu olan sətri (cədvəlin açar sütunu) tapır və onun hər xanasını verir. Heç bir sətrin bu açarı yoxdursa, «Tapıldı» «Xeyr» olur (xanalar onda 0, Xeyr və ya boş olur).",
+      "more": "Məlumat cədvəlləri («Mənim rejimim > Məlumat cədvəlləri») yazdığınız və ya cədvəl proqramından yapışdırdığınız dəyərlər torudur: silah siyahısı, qiymətlər, dalğalar. «Sətri al» açar sütununda bu dəyər olan sətri tapır və onun hər xanasını pin kimi verir.",
+      "in": {
+        "key": {
+          "label": "Açar",
+          "help": "Açar sütununda axtarılacaq dəyər."
+        }
+      },
       "out": {
         "found": {
-          "label": "Tapıldı"
+          "label": "Tapıldı",
+          "help": "Hansısa sətrin bu açarı varsa «bəli»."
+        },
+        "row": {
+          "label": "Sətir",
+          "help": "Sətrin nömrəsi (0-dan), heç birinin bu açarı yoxdursa -1."
         }
       },
       "params": {
@@ -10962,9 +11361,19 @@
       }
     },
     "table~get_cell": {
+      "title": "Xananı al",
+      "help": "Bir xana: sətrin bir sütunu (sətirlər 0-dan sayılır). Sondan kənar: 0, Xeyr və ya boş.",
+      "more": "Bir xananı oxuyur. Sətirlər 0-dan sayılır, ona görə birinci sətir 0-dır; sondan kənar sətir 0, Xeyr və ya boş mətn verir.",
+      "in": {
+        "row": {
+          "label": "Sətir",
+          "help": "Sətir: ədəd. Boş qalsa, ayardakı dəyər işlədilir."
+        }
+      },
       "out": {
         "out": {
-          "label": "Dəyər"
+          "label": "Dəyər",
+          "help": "Dəyər."
         }
       },
       "params": {
@@ -10973,14 +11382,20 @@
           "help": "Bu rejimin öz hissələrindən seçilir."
         },
         "column": {
+          "label": "Sütun",
           "help": "Bu rejimin öz hissələrindən seçilir."
         },
         "row": {
+          "label": "Sətir",
           "help": "0 ilə 255 arası ədəd. Eyni adlı pinə kabel qoşulubsa, onun dəyəri işlədilir."
         }
       }
     },
     "table~for_each": {
+      "title": "Hər sətir üçün",
+      "help": "«Hər dəfə» çıxışını cədvəlin hər sətri üçün sıra ilə, o sətrin xanaları ilə bir dəfə işə salır; sonra «Sonra».",
+      "more": "«Hər dəfə» çıxışını hər sətir üçün sıra ilə, o sətrin xanalarını pin kimi (və «Sətir» — onun nömrəsi) verərək işə salır. «Sonra» sonuncudan sonra bir dəfə işə düşür.",
+      "cost": "Cədvəldə ən çox 256 sətir olur və birini oxumaq demək olar ki, heç nəyə başa gəlmir: plagin cədvəlləri sabit siyahılar kimi saxlayır.",
       "in": {
         "exec": {
           "help": "Bu düyünü işə salır."
@@ -10990,6 +11405,14 @@
         "each": {
           "label": "Hər dəfə",
           "help": "Hər element üçün bir dəfə işə düşür."
+        },
+        "row": {
+          "label": "Sətir",
+          "help": "Sətir: ədəd."
+        },
+        "key": {
+          "label": "Açar",
+          "help": "Açar: istənilən dəyər."
         },
         "then": {
           "label": "Sonra",
@@ -11004,9 +11427,19 @@
       }
     },
     "table~find": {
+      "title": "Sətirləri tap",
+      "help": "Sütunda bu dəyər olan sətirlər (sətir nömrələri kimi), sıra ilə. Hər biri üçün «Xananı al» düyününü işlədin.",
+      "more": "Seçdiyiniz sütunda bu dəyər olan bütün sətirlər (sətir nömrələri kimi, sıra ilə). Onların xanalarını «Xananı al» ilə oxuyun və ya «Hər biri üçün» ilə üstlərindən keçin.",
       "in": {
         "value": {
-          "label": "Dəyər"
+          "label": "Dəyər",
+          "help": "Dəyər. Kabel qoşulmalıdır."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Sətirlər",
+          "help": "Uyğun gələn sətir nömrələri, siyahı kimi (sətir sırası ilə)."
         }
       },
       "params": {
@@ -11015,11 +11448,20 @@
           "help": "Bu rejimin öz hissələrindən seçilir."
         },
         "column": {
+          "label": "Sütun",
           "help": "Bu rejimin öz hissələrindən seçilir."
         }
       }
     },
     "table~count": {
+      "title": "Sətir sayı",
+      "help": "Cədvəldə neçə sətir var.",
+      "out": {
+        "out": {
+          "label": "Sətirlər",
+          "help": "Sətirlər: ədəd."
+        }
+      },
       "params": {
         "table": {
           "label": "Cədvəl",
@@ -11028,6 +11470,14 @@
       }
     },
     "table~keys": {
+      "title": "Sətir açarları",
+      "help": "Cədvəlin açarları (açar sütunu), sətir sırası ilə.",
+      "out": {
+        "out": {
+          "label": "Açarlar",
+          "help": "Açarlar, siyahı kimi (sətir sırası ilə)."
+        }
+      },
       "params": {
         "table": {
           "label": "Cədvəl",
@@ -11036,24 +11486,75 @@
       }
     },
     "timeline~play": {
+      "title": "Zaman xətti",
+      "help": "Zaman xəttini oxudur («Mənim rejimim > Zaman xətləri»): zamanla dəyişən dəyərlər (ədəd, mövqe, rəng) və müəyyən anlarda hadisələr. «Yeniləmə» oxunarkən hər tikdə, «Bitdi» sonda işə düşür. «Oyunçu» girişi olan funksiyada hər oyunçunun özününkü olur. Treklərini redaktə etmək üçün iki dəfə klikləyin.",
+      "more": "Hər açar trekin növbətiyə necə keçdiyini deyir: Xətti, Sabit (pillə), Yavaş başlanğıc, Yavaş son, Yavaş başlanğıc və son və ya Xüsusi — burada əyrini formalaşdırmaq üçün açarın tangens tutacaqlarını dartırsınız (Alt bir tərəfi dartır; «Avtomatik tangenslər» onları geri qaytarır). Plagin əyriləri hər tikdə bir neçə vurma ilə hesablayır, cədvəlsiz.",
+      "cost": "«Oyunçu» girişi olan funksiyadakı zaman xətti hər oyunçu üçün bir dəfə işləyir: 32 nüsxəyə qədər, standart «Tik» ilə hər biri saniyədə 20 dəfə.",
       "in": {
         "exec": {
+          "label": "Oxut",
           "help": "Bu düyünü işə salır."
+        },
+        "play_start": {
+          "label": "Əvvəldən oxut",
+          "help": "«Əvvəldən oxut» əmrini işə salır."
+        },
+        "stop": {
+          "label": "Dayandır",
+          "help": "«Dayandır» əmrini işə salır."
+        },
+        "reverse": {
+          "label": "Tərsinə oxut",
+          "help": "«Tərsinə oxut» əmrini işə salır."
+        },
+        "reverse_end": {
+          "label": "Sondan tərsinə oxut",
+          "help": "«Sondan tərsinə oxut» əmrini işə salır."
+        },
+        "set_time": {
+          "label": "Yeni vaxtı təyin et",
+          "help": "«Yeni vaxtı təyin et» əmrini işə salır."
+        },
+        "new_time": {
+          "label": "Yeni vaxt",
+          "help": "Yeni vaxt: ədəd."
+        }
+      },
+      "out": {
+        "update": {
+          "label": "Yeniləmə",
+          "help": "Oxunarkən hər tikdə işə düşür."
+        },
+        "finished": {
+          "label": "Bitdi",
+          "help": "Sona çatanda işə düşür."
+        },
+        "forward": {
+          "label": "İrəli",
+          "help": "İrəli: bəli və ya xeyr."
+        },
+        "time": {
+          "label": "Vaxt",
+          "help": "Vaxt: ədəd."
         }
       },
       "params": {
         "timeline": {
+          "label": "Zaman xətti",
           "help": "Bu rejimin öz hissələrindən seçilir."
         }
       }
     },
     "timer~clear": {
+      "title": "Taymeri təmizlə",
+      "help": "Taymeri dayandırır: «Gecikmə», «Təkrarla», «Geri sayım», «Funksiya ilə taymer qur» və ya «Hadisə ilə taymer qur» düyününün «Taymer» çıxışı.",
       "in": {
         "exec": {
           "help": "Bu düyünü işə salır."
         },
         "handle": {
-          "label": "Taymer"
+          "label": "Taymer",
+          "help": "Taymer. Kabel qoşulmalıdır."
         }
       },
       "out": {
@@ -11063,13 +11564,26 @@
       }
     },
     "timer~is_active": {
+      "title": "Taymer aktivdirmi?",
+      "help": "Taymer işə düşməyi gözləyirmi?",
       "in": {
         "handle": {
-          "label": "Taymer"
+          "label": "Taymer",
+          "help": "Taymer. Kabel qoşulmalıdır."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Aktiv",
+          "help": "Aktiv: bəli və ya xeyr."
         }
       }
     },
     "debug~print": {
+      "title": "Mətni yazdır",
+      "help": "Mətni (və qoşulan dəyəri) server konsoluna və Studiyanın çıxışına, istəsəniz çata da yazır.",
+      "more": "Server konsoluna sətir yazır («Çatda da» açıqdırsa, çata da). Qurarkən əlverişlidir: sınaq oyununun logu bu sətirləri göstərir.",
+      "example": "Raund başlayanda «Mətni yazdır» işə düşür.",
       "in": {
         "exec": {
           "help": "Bu düyünü işə salır."
@@ -11090,17 +11604,22 @@
           "help": "Mətn: hərflər, rəqəmlər, boşluqlar və sadə durğu işarələri."
         },
         "chat": {
+          "label": "Çatda da",
           "help": "Açıq və ya bağlı."
         }
       }
     },
     "logic~equal": {
+      "title": "Bərabərdir",
+      "help": "İki dəyər eynidirmi (və ya fərqlidirmi)?",
       "in": {
         "a": {
-          "label": "A"
+          "label": "A",
+          "help": "A: «Tərkib» ayarında seçilən tip. Kabel qoşulmalıdır."
         },
         "b": {
-          "label": "B"
+          "label": "B",
+          "help": "B: «Tərkib» ayarında seçilən tip. Kabel qoşulmalıdır."
         }
       },
       "out": {
@@ -11110,32 +11629,75 @@
         }
       },
       "params": {
+        "of": {
+          "label": "Tərkib",
+          "help": "Hansı növ dəyərləri saxlayır."
+        },
         "op": {
-          "label": "Müqayisə"
+          "label": "Müqayisə",
+          "help": "Birini seçin: bərabərdir, bərabər deyil.",
+          "choices": {
+            "eq": "bərabərdir",
+            "ne": "bərabər deyil"
+          }
         }
       }
     },
     "logic~select": {
+      "title": "Seç",
+      "help": "Şərt doğrudursa A-nı, yoxsa B-ni seçir.",
       "in": {
+        "cond": {
+          "label": "A-nı seç",
+          "help": "A-nı seç: bəli və ya xeyr. Boş qalsa, ayardakı dəyər işlədilir."
+        },
         "a": {
-          "label": "A"
+          "label": "A",
+          "help": "A: «Tərkib» ayarında seçilən tip. İstəyə bağlı."
         },
         "b": {
-          "label": "B"
+          "label": "B",
+          "help": "B: «Tərkib» ayarında seçilən tip. İstəyə bağlı."
         }
       },
       "out": {
         "out": {
-          "label": "Nəticə"
+          "label": "Nəticə",
+          "help": "Nəticə: «Tərkib» ayarında seçilən tip."
         }
       },
       "params": {
+        "of": {
+          "label": "Tərkib",
+          "help": "Hansı növ dəyərləri saxlayır."
+        },
         "cond": {
+          "label": "A-nı seç",
           "help": "Açıq və ya bağlı. Eyni adlı pinə kabel qoşulubsa, onun dəyəri işlədilir."
         }
       }
     },
+    "cond~is_valid": {
+      "title": "Etibarlıdırmı?",
+      "help": "Entity varmı? İstənilən entity tipi işləyir: oyunçu və ya bot, prop, məxluq, NPC, interaktiv obyekt, komponent, yaradılmış entity və ya silah (yaratma düyününün «Entity» çıxışı), xəritə entity-si. Silinmiş entity etibarlı deyil.",
+      "example": "Raund başlayanda «Etibarlıdırmı?» oxunur və server konsoluna yazılır.",
+      "in": {
+        "in": {
+          "label": "Obyekt",
+          "help": "Obyekt: entity (xəritədəki obyekt). İstəyə bağlı."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Etibarlı",
+          "help": "Etibarlı: bəli və ya xeyr."
+        }
+      }
+    },
     "player~is_player": {
+      "title": "Oyunçudurmu?",
+      "help": "Entity oyundakı oyunçudurmu (və ya bot)?",
+      "example": "Raund başlayanda «Oyunçudurmu?» oxunur və server konsoluna yazılır.",
       "in": {
         "in": {
           "label": "Entity",
@@ -11144,11 +11706,15 @@
       },
       "out": {
         "out": {
-          "label": "Oyunçu"
+          "label": "Oyunçu",
+          "help": "Oyunçu: bəli və ya xeyr."
         }
       }
     },
     "creature~is": {
+      "title": "Məxluqdurmu?",
+      "help": "Entity bot beyninin məxluqlarından biridirmi?",
+      "example": "Raund başlayanda «Məxluqdurmu?» oxunur və server konsoluna yazılır.",
       "in": {
         "in": {
           "label": "Entity",
@@ -11157,14 +11723,19 @@
       },
       "out": {
         "out": {
-          "label": "Məxluq"
+          "label": "Məxluq",
+          "help": "Məxluq: bəli və ya xeyr."
         }
       }
     },
     "math~fn": {
+      "title": "Riyazi funksiya",
+      "help": "Mütləq qiymət, yuvarlaqlaşdırma, kvadrat kök və s.; «Kəs» kəsr hissəni sıfıra doğru atır (-2,7 -2 olur, «Aşağı yuvarlaqlaşdır» isə -3 verir).",
+      "example": "Raund başlayanda «Riyazi funksiya» oxunur və server konsoluna yazılır.",
       "in": {
         "a": {
-          "label": "Giriş"
+          "label": "Giriş",
+          "help": "Giriş: ədəd. Boş qalsa, ayardakı dəyər işlədilir."
         }
       },
       "out": {
@@ -11179,13 +11750,28 @@
           "help": "-100.000 ilə 100.000 arası ədəd. Eyni adlı pinə kabel qoşulubsa, onun dəyəri işlədilir."
         },
         "op": {
-          "label": "Əməl"
+          "label": "Əməl",
+          "help": "Birini seçin: Mütləq qiymət (mənfisiz), Yuvarlaqlaşdır, Aşağı yuvarlaqlaşdır, Yuxarı yuvarlaqlaşdır, Kvadrat kök, Mənfi, İşarə (-1, 0, 1), Kəs (sıfıra doğru).",
+          "choices": {
+            "abs": "Mütləq qiymət (mənfisiz)",
+            "round": "Yuvarlaqlaşdır",
+            "floor": "Aşağı yuvarlaqlaşdır",
+            "ceil": "Yuxarı yuvarlaqlaşdır",
+            "sqrt": "Kvadrat kök",
+            "neg": "Mənfi",
+            "sign": "İşarə (-1, 0, 1)",
+            "trunc": "Kəs (sıfıra doğru)"
+          }
         }
       }
     },
     "math~clamp": {
+      "title": "Hüdudla",
+      "help": "Ədədi «Min» ilə «Maks» arasında saxlayır.",
+      "example": "Raund başlayanda «Hüdudla» oxunur və server konsoluna yazılır.",
       "in": {
         "a": {
+          "label": "Dəyər",
           "help": "Dəyər: ədəd. Boş qalsa, ayardakı dəyər işlədilir."
         },
         "min": {
@@ -11205,6 +11791,7 @@
       },
       "params": {
         "a": {
+          "label": "Dəyər",
           "help": "-100.000 ilə 100.000 arası ədəd. Eyni adlı pinə kabel qoşulubsa, onun dəyəri işlədilir."
         },
         "min": {
@@ -11218,6 +11805,9 @@
       }
     },
     "math~lerp": {
+      "title": "Lerp",
+      "help": "A ilə B arasında ədəd: «Alfa» 0 — A, 1 — B, 0,5 — ortası.",
+      "example": "Raund başlayanda «Lerp» oxunur və server konsoluna yazılır.",
       "in": {
         "a": {
           "label": "A",
@@ -11226,6 +11816,10 @@
         "b": {
           "label": "B",
           "help": "B: ədəd. Boş qalsa, ayardakı dəyər işlədilir."
+        },
+        "alpha": {
+          "label": "Alfa",
+          "help": "Alfa: ədəd. Boş qalsa, ayardakı dəyər işlədilir."
         }
       },
       "out": {
@@ -11242,11 +11836,22 @@
         "b": {
           "label": "B",
           "help": "-100.000 ilə 100.000 arası ədəd. Eyni adlı pinə kabel qoşulubsa, onun dəyəri işlədilir."
+        },
+        "alpha": {
+          "label": "Alfa",
+          "help": "-100 ilə 100 arası ədəd. Eyni adlı pinə kabel qoşulubsa, onun dəyəri işlədilir."
         }
       }
     },
     "math~in_range": {
+      "title": "Aralıqdadırmı?",
+      "help": "Ədəd «Min» ilə «Maks» arasındadırmı?",
+      "example": "Raund başlayanda «Aralıqdadırmı?» oxunur və server konsoluna yazılır.",
       "in": {
+        "a": {
+          "label": "Dəyər",
+          "help": "Dəyər: ədəd. Kabel qoşulmalıdır."
+        },
         "min": {
           "label": "Min",
           "help": "Min: ədəd. Boş qalsa, ayardakı dəyər işlədilir."
@@ -11254,6 +11859,12 @@
         "max": {
           "label": "Maks",
           "help": "Maks: ədəd. Boş qalsa, ayardakı dəyər işlədilir."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Aralıqda",
+          "help": "Aralıqda: bəli və ya xeyr."
         }
       },
       "params": {
@@ -11268,27 +11879,57 @@
       }
     },
     "math~number": {
+      "title": "Ədəd",
+      "help": "Ədəd.",
+      "example": "Raund başlayanda «Ədəd» oxunur və server konsoluna yazılır.",
       "out": {
         "out": {
           "label": "Ədəd",
           "help": "Ədəd."
         }
+      },
+      "params": {
+        "value": {
+          "label": "Ədəd",
+          "help": "-100.000 ilə 100.000 arası ədəd."
+        }
       }
     },
     "text~literal": {
+      "title": "Mətn",
+      "help": "Mətn.",
+      "example": "Raund başlayanda «Mətn» oxunur və server konsoluna yazılır.",
+      "out": {
+        "out": {
+          "label": "Mətn",
+          "help": "Mətn."
+        }
+      },
       "params": {
         "value": {
+          "label": "Mətn",
           "help": "Mətn: hərflər, rəqəmlər, boşluqlar və sadə durğu işarələri."
         }
       }
     },
     "text~append": {
+      "title": "Mətni birləşdir",
+      "help": "A-dan dərhal sonra B (boşluq istəyirsinizsə, B-yə əlavə edin).",
+      "example": "Raund başlayanda «Mətni birləşdir» oxunur və server konsoluna yazılır.",
       "in": {
         "a": {
-          "label": "A"
+          "label": "A",
+          "help": "A: mətn. Boş qalsa, ayardakı dəyər işlədilir."
         },
         "b": {
-          "label": "B"
+          "label": "B",
+          "help": "B: mətn. Boş qalsa, ayardakı dəyər işlədilir."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Mətn",
+          "help": "Mətn."
         }
       },
       "params": {
@@ -11303,34 +11944,88 @@
       }
     },
     "text~format": {
+      "title": "Mətni formatla",
+      "help": "[0] [1] [2] [3] yerinə qoşulan dəyərlər qoyulmuş mətn.",
+      "example": "Raund başlayanda «Mətni formatla» oxunur və server konsoluna yazılır.",
+      "in": {
+        "a0": {
+          "label": "[0]",
+          "help": "[0]: istənilən dəyər. İstəyə bağlı."
+        },
+        "a1": {
+          "label": "[1]",
+          "help": "[1]: istənilən dəyər. İstəyə bağlı."
+        },
+        "a2": {
+          "label": "[2]",
+          "help": "[2]: istənilən dəyər. İstəyə bağlı."
+        },
+        "a3": {
+          "label": "[3]",
+          "help": "[3]: istənilən dəyər. İstəyə bağlı."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Mətn",
+          "help": "Mətn."
+        }
+      },
       "params": {
         "text": {
+          "label": "Format",
           "help": "Mətn: hərflər, rəqəmlər, boşluqlar və sadə durğu işarələri."
         }
       }
     },
     "text~contains": {
+      "title": "Mətn varmı?",
+      "help": "B A-nın içində haradasa varmı (böyük-kiçik hərf fərq etmir)?",
+      "example": "Raund başlayanda «Mətn varmı?» oxunur və server konsoluna yazılır.",
+      "in": {
+        "a": {
+          "label": "Mətn",
+          "help": "Mətn. Kabel qoşulmalıdır."
+        },
+        "b": {
+          "label": "Axtar",
+          "help": "Axtar: mətn. Boş qalsa, ayardakı dəyər işlədilir."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Var",
+          "help": "Var: bəli və ya xeyr."
+        }
+      },
+      "params": {
+        "b": {
+          "label": "Axtar",
+          "help": "Mətn: hərflər, rəqəmlər, boşluqlar və sadə durğu işarələri. Eyni adlı pinə kabel qoşulubsa, onun dəyəri işlədilir."
+        }
+      }
+    },
+    "text~length": {
+      "title": "Mətnin uzunluğu",
+      "help": "Mətndə neçə simvol var.",
+      "example": "Raund başlayanda «Mətnin uzunluğu» oxunur və server konsoluna yazılır.",
       "in": {
         "a": {
           "label": "Mətn",
           "help": "Mətn. Kabel qoşulmalıdır."
         }
       },
-      "params": {
-        "b": {
-          "help": "Mətn: hərflər, rəqəmlər, boşluqlar və sadə durğu işarələri. Eyni adlı pinə kabel qoşulubsa, onun dəyəri işlədilir."
-        }
-      }
-    },
-    "text~length": {
-      "in": {
-        "a": {
-          "label": "Mətn",
-          "help": "Mətn. Kabel qoşulmalıdır."
+      "out": {
+        "out": {
+          "label": "Uzunluq",
+          "help": "Uzunluq: ədəd."
         }
       }
     },
     "text~to_number": {
+      "title": "Mətndən ədədə",
+      "help": "Mətndə yazılan ədəd (yoxdursa 0).",
+      "example": "Raund başlayanda «Mətndən ədədə» oxunur və server konsoluna yazılır.",
       "in": {
         "a": {
           "label": "Mətn",
@@ -11344,10 +12039,41 @@
         }
       }
     },
-    "marker~find": {
+    "text~from": {
+      "title": "Mətnə çevir",
+      "help": "Dəyər mətn kimi: ədəd, oyunçunun adı, vektor, enum-un adı...",
+      "in": {
+        "a": {
+          "label": "Dəyər",
+          "help": "Dəyər: «Tərkib» ayarında seçilən tip. Kabel qoşulmalıdır."
+        }
+      },
       "out": {
         "out": {
-          "label": "Marker"
+          "label": "Mətn",
+          "help": "Mətn."
+        }
+      },
+      "params": {
+        "of": {
+          "label": "Tərkib",
+          "help": "Hansı növ dəyərləri saxlayır."
+        }
+      }
+    },
+    "marker~find": {
+      "title": "Marker tap",
+      "help": "Xəritənin bu növdən markeri (xəritənin sırası ilə 1-ci, 2-ci...; yolun nöqtələri öz sırası ilə), harada olduğu və xəritədə olub-olmadığı.",
+      "in": {
+        "n": {
+          "label": "Hansı",
+          "help": "Hansı: ədəd. Boş qalsa, ayardakı dəyər işlədilir."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Marker",
+          "help": "Marker: entity (xəritədəki obyekt)."
         },
         "pos": {
           "label": "Mövqe",
@@ -11362,10 +12088,16 @@
         "marker": {
           "label": "Marker",
           "help": "Bu rejimin öz hissələrindən seçilir."
+        },
+        "n": {
+          "label": "Hansı (1-ci, 2-ci...)",
+          "help": "1 ilə 128 arası ədəd. Eyni adlı pinə kabel qoşulubsa, onun dəyəri işlədilir."
         }
       }
     },
     "marker~count": {
+      "title": "Marker sayı",
+      "help": "Xəritədə bu növdən neçə marker var.",
       "out": {
         "out": {
           "label": "Say",
@@ -11380,6 +12112,15 @@
       }
     },
     "marker~get": {
+      "title": "Marker açarı",
+      "help": "Xəritənin markerə verdiyi açar (xəritə onu buraxıbsa, dəstin standart dəyəri), mətn və ədəd kimi.",
+      "example": "Raund başlayanda «Marker açarı» oxunur və server konsoluna yazılır.",
+      "in": {
+        "in": {
+          "label": "Marker",
+          "help": "Marker: entity (xəritədəki obyekt). Kabel qoşulmalıdır."
+        }
+      },
       "out": {
         "text": {
           "label": "Mətn",
@@ -11392,11 +12133,14 @@
       },
       "params": {
         "key": {
+          "label": "Açar",
           "help": "Xəritənin və ya oyunun tanıdığı ad (hərflər, rəqəmlər, _ . -)."
         }
       }
     },
     "marker~for_each": {
+      "title": "Hər marker üçün",
+      "help": "«Hər dəfə» çıxışını bu növdən hər marker üçün (yolun nöqtələri sıra ilə) bir dəfə, sonra «Sonra» çıxışını işə salır.",
       "in": {
         "exec": {
           "help": "Bu düyünü işə salır."
@@ -11406,6 +12150,14 @@
         "each": {
           "label": "Hər dəfə",
           "help": "Hər element üçün bir dəfə işə düşür."
+        },
+        "entity": {
+          "label": "Marker",
+          "help": "Marker: entity (xəritədəki obyekt)."
+        },
+        "index": {
+          "label": "Nömrə (1-dən)",
+          "help": "Nömrə (1-dən): ədəd."
         },
         "then": {
           "label": "Sonra",
@@ -11420,35 +12172,93 @@
       }
     },
     "vec~make": {
-      "params": {
+      "title": "Vektor yarat",
+      "help": "X, Y və Z-dən mövqe və ya istiqamət.",
+      "example": "Raund başlayanda «Vektor yarat» oxunur və server konsoluna yazılır.",
+      "in": {
         "x": {
-          "help": "-100.000 ilə 100.000 arası ədəd. Eyni adlı pinə kabel qoşulubsa, onun dəyəri işlədilir."
+          "label": "X",
+          "help": "X: ədəd. Boş qalsa, ayardakı dəyər işlədilir."
         },
         "y": {
-          "help": "-100.000 ilə 100.000 arası ədəd. Eyni adlı pinə kabel qoşulubsa, onun dəyəri işlədilir."
+          "label": "Y",
+          "help": "Y: ədəd. Boş qalsa, ayardakı dəyər işlədilir."
         },
         "z": {
-          "help": "-100.000 ilə 100.000 arası ədəd. Eyni adlı pinə kabel qoşulubsa, onun dəyəri işlədilir."
-        }
-      }
-    },
-    "vec~op": {
-      "in": {
-        "a": {
-          "label": "A"
-        },
-        "b": {
-          "label": "B"
+          "label": "Z",
+          "help": "Z: ədəd. Boş qalsa, ayardakı dəyər işlədilir."
         }
       },
       "out": {
         "out": {
-          "label": "Nəticə"
+          "label": "Vektor",
+          "help": "Vektor: mövqe və ya istiqamət (X, Y, Z)."
+        }
+      },
+      "params": {
+        "x": {
+          "label": "X",
+          "help": "-100.000 ilə 100.000 arası ədəd. Eyni adlı pinə kabel qoşulubsa, onun dəyəri işlədilir."
+        },
+        "y": {
+          "label": "Y",
+          "help": "-100.000 ilə 100.000 arası ədəd. Eyni adlı pinə kabel qoşulubsa, onun dəyəri işlədilir."
+        },
+        "z": {
+          "label": "Z",
+          "help": "-100.000 ilə 100.000 arası ədəd. Eyni adlı pinə kabel qoşulubsa, onun dəyəri işlədilir."
+        }
+      }
+    },
+    "vec~break": {
+      "title": "Vektoru ayır",
+      "help": "Vektorun X, Y və Z-i.",
+      "example": "Raund başlayanda «Vektoru ayır» oxunur və server konsoluna yazılır.",
+      "in": {
+        "in": {
+          "label": "Vektor",
+          "help": "Vektor: mövqe və ya istiqamət (X, Y, Z). Kabel qoşulmalıdır."
+        }
+      },
+      "out": {
+        "x": {
+          "label": "X",
+          "help": "X: ədəd."
+        },
+        "y": {
+          "label": "Y",
+          "help": "Y: ədəd."
+        },
+        "z": {
+          "label": "Z",
+          "help": "Z: ədəd."
+        }
+      }
+    },
+    "vec~op": {
+      "title": "Vektor riyaziyyatı",
+      "help": "İki vektoru toplayır və ya çıxır.",
+      "example": "Raund başlayanda «Vektor riyaziyyatı» oxunur və server konsoluna yazılır.",
+      "in": {
+        "a": {
+          "label": "A",
+          "help": "A: mövqe və ya istiqamət (X, Y, Z). Kabel qoşulmalıdır."
+        },
+        "b": {
+          "label": "B",
+          "help": "B: mövqe və ya istiqamət (X, Y, Z). Kabel qoşulmalıdır."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Nəticə",
+          "help": "Nəticə: mövqe və ya istiqamət (X, Y, Z)."
         }
       },
       "params": {
         "op": {
           "label": "Əməl",
+          "help": "Birini seçin: A + B, A - B.",
           "choices": {
             "add": "A + B",
             "sub": "A - B"
@@ -11457,35 +12267,77 @@
       }
     },
     "vec~scale": {
+      "title": "Vektoru miqyasla",
+      "help": "Vektoru ədədə vurur (uzadır və ya qısaldır).",
+      "example": "Raund başlayanda «Vektoru miqyasla» oxunur və server konsoluna yazılır.",
       "in": {
+        "a": {
+          "label": "Vektor",
+          "help": "Vektor: mövqe və ya istiqamət (X, Y, Z). Kabel qoşulmalıdır."
+        },
         "n": {
+          "label": "Əmsal",
           "help": "Əmsal: ədəd. Boş qalsa, ayardakı dəyər işlədilir."
         }
       },
       "out": {
         "out": {
-          "label": "Nəticə"
+          "label": "Nəticə",
+          "help": "Nəticə: mövqe və ya istiqamət (X, Y, Z)."
         }
       },
       "params": {
         "n": {
+          "label": "Əmsal",
           "help": "-100.000 ilə 100.000 arası ədəd. Eyni adlı pinə kabel qoşulubsa, onun dəyəri işlədilir."
         }
       }
     },
-    "vec~distance": {
+    "vec~length": {
+      "title": "Vektorun uzunluğu",
+      "help": "Vektor nə qədər uzundur.",
+      "example": "Raund başlayanda «Vektorun uzunluğu» oxunur və server konsoluna yazılır.",
       "in": {
         "a": {
-          "label": "A"
+          "label": "Vektor",
+          "help": "Vektor: mövqe və ya istiqamət (X, Y, Z). Kabel qoşulmalıdır."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Uzunluq",
+          "help": "Uzunluq: ədəd."
+        }
+      }
+    },
+    "vec~distance": {
+      "title": "Məsafə",
+      "help": "İki mövqe arasındakı məsafə.",
+      "example": "Raund başlayanda «Məsafə» oxunur və server konsoluna yazılır.",
+      "in": {
+        "a": {
+          "label": "A",
+          "help": "A: mövqe və ya istiqamət (X, Y, Z). Kabel qoşulmalıdır."
         },
         "b": {
-          "label": "B"
+          "label": "B",
+          "help": "B: mövqe və ya istiqamət (X, Y, Z). Kabel qoşulmalıdır."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Məsafə",
+          "help": "Məsafə: ədəd."
         }
       }
     },
     "vec~direction": {
+      "title": "Aradakı istiqamət",
+      "help": "Bir mövqedən digərinə istiqamət (uzunluğu 1).",
+      "example": "Raund başlayanda «Aradakı istiqamət» oxunur və server konsoluna yazılır.",
       "in": {
         "from": {
+          "label": "Haradan",
           "help": "Haradan: mövqe və ya istiqamət (X, Y, Z). Kabel qoşulmalıdır."
         },
         "to": {
@@ -11495,31 +12347,62 @@
       },
       "out": {
         "out": {
+          "label": "İstiqamət",
           "help": "İstiqamət: mövqe və ya istiqamət (X, Y, Z)."
         }
       }
     },
     "vec~normalize": {
+      "title": "Normallaşdır",
+      "help": "Eyni istiqamət, uzunluğu 1.",
+      "example": "Raund başlayanda «Normallaşdır» oxunur və server konsoluna yazılır.",
+      "in": {
+        "a": {
+          "label": "Vektor",
+          "help": "Vektor: mövqe və ya istiqamət (X, Y, Z). Kabel qoşulmalıdır."
+        }
+      },
       "out": {
         "out": {
-          "label": "Nəticə"
+          "label": "Nəticə",
+          "help": "Nəticə: mövqe və ya istiqamət (X, Y, Z)."
         }
       }
     },
     "vec~player": {
+      "title": "Oyunçunun mövqeyi",
+      "help": "Oyunçu haradadır: ayaqları, gözləri, hansı tərəfə nişan alır, nəyə nişan alır və ya nə qədər sürətlə hərəkət edir.",
+      "example": "Oyunçu spawn olanda «Oyunçunun mövqeyi» oxunur və server konsoluna yazılır.",
       "in": {
         "player": {
           "label": "Oyunçu",
           "help": "Oyunçu. Kabel qoşulmalıdır."
         }
       },
+      "out": {
+        "out": {
+          "label": "Vektor",
+          "help": "Vektor: mövqe və ya istiqamət (X, Y, Z)."
+        }
+      },
       "params": {
         "what": {
-          "label": "Nə"
+          "label": "Nə",
+          "help": "Birini seçin: Mövqe, Göz mövqeyi, Nişan istiqaməti, Nişan aldığı yer (nişanın dəydiyi yer), Sürət vektoru.",
+          "choices": {
+            "origin": "Mövqe",
+            "eyes": "Göz mövqeyi",
+            "aim": "Nişan istiqaməti",
+            "aim_point": "Nişan aldığı yer (nişanın dəydiyi yer)",
+            "velocity": "Sürət vektoru"
+          }
         }
       }
     },
     "ent~transform": {
+      "title": "Entity transformunu al",
+      "help": "İstənilən entity-nin yeri və hərəkəti: oyunçu, məxluq, prop, xəritə entity-si. «Mövqe» (origin-i olmayan brush entity-nin ortası), «Fırlanma» (pitch, yaw, roll; oyunçunun baxışı), «Sürət vektoru», onun qutusu («Mins», «Maxs», «Mərkəz») və yerdə dayanıb-dayanmadığı.",
+      "example": "Raund başlayanda «Entity transformunu al» oxunur və server konsoluna yazılır.",
       "in": {
         "in": {
           "label": "Entity",
@@ -11539,6 +12422,22 @@
           "label": "Sürət vektoru",
           "help": "Sürət vektoru: mövqe və ya istiqamət (X, Y, Z)."
         },
+        "mins": {
+          "label": "Mins",
+          "help": "Mins: mövqe və ya istiqamət (X, Y, Z)."
+        },
+        "maxs": {
+          "label": "Maxs",
+          "help": "Maxs: mövqe və ya istiqamət (X, Y, Z)."
+        },
+        "center": {
+          "label": "Mərkəz",
+          "help": "Mərkəz: mövqe və ya istiqamət (X, Y, Z)."
+        },
+        "ground": {
+          "label": "Yerdə dayanır",
+          "help": "Yerdə dayanır: bəli və ya xeyr."
+        },
         "transform": {
           "label": "Transform",
           "help": "Transform."
@@ -11546,14 +12445,9 @@
       }
     },
     "ent~position": {
-      "in": {
-        "in": {
-          "label": "Entity",
-          "help": "Entity. Kabel qoşulmalıdır."
-        }
-      }
-    },
-    "ent~rotation": {
+      "title": "Entity mövqeyini al",
+      "help": "Entity haradadır (oyunçu, məxluq, prop; brush entity-nin ortası).",
+      "example": "Raund başlayanda «Entity mövqeyini al» oxunur və server konsoluna yazılır.",
       "in": {
         "in": {
           "label": "Entity",
@@ -11562,45 +12456,107 @@
       },
       "out": {
         "out": {
+          "label": "Mövqe",
+          "help": "Mövqe."
+        }
+      }
+    },
+    "ent~rotation": {
+      "title": "Entity fırlanmasını al",
+      "help": "Entity hansı tərəfə baxır: pitch, yaw, roll (oyunçunun baxışı).",
+      "example": "Raund başlayanda «Entity fırlanmasını al» oxunur və server konsoluna yazılır.",
+      "in": {
+        "in": {
+          "label": "Entity",
+          "help": "Entity. Kabel qoşulmalıdır."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Fırlanma",
           "help": "Fırlanma: dərəcə ilə bucaqlar (pitch, yaw, roll)."
         }
       }
     },
     "ent~distance": {
+      "title": "Aradakı məsafə",
+      "help": "İki şey arasındakı məsafə: hər biri entity (oyunçu, məxluq...) və ya nöqtə.",
+      "example": "Raund başlayanda «Aradakı məsafə» oxunur və server konsoluna yazılır.",
       "in": {
         "a": {
-          "label": "A"
+          "label": "A",
+          "help": "A: entity (xəritədəki obyekt). İstəyə bağlı."
+        },
+        "a_pos": {
+          "label": "Və ya A nöqtəsi",
+          "help": "Və ya A nöqtəsi: mövqe və ya istiqamət (X, Y, Z). İstəyə bağlı."
         },
         "b": {
-          "label": "B"
-        }
-      }
-    },
-    "ent~direction": {
-      "in": {
-        "a": {
-          "label": "Haradan"
+          "label": "B",
+          "help": "B: entity (xəritədəki obyekt). İstəyə bağlı."
         },
-        "b": {
-          "label": "Hara",
-          "help": "Hara: entity (xəritədəki obyekt). İstəyə bağlı."
+        "b_pos": {
+          "label": "Və ya B nöqtəsi",
+          "help": "Və ya B nöqtəsi: mövqe və ya istiqamət (X, Y, Z). İstəyə bağlı."
         }
       },
       "out": {
         "out": {
+          "label": "Məsafə",
+          "help": "Məsafə: ədəd."
+        }
+      }
+    },
+    "ent~direction": {
+      "title": "Hədəfə istiqamət",
+      "help": "Bir şeydən digərinə istiqamət (uzunluğu 1): hər biri entity və ya nöqtə.",
+      "example": "Raund başlayanda «Hədəfə istiqamət» oxunur və server konsoluna yazılır.",
+      "in": {
+        "a": {
+          "label": "Haradan",
+          "help": "Haradan: entity (xəritədəki obyekt). İstəyə bağlı."
+        },
+        "a_pos": {
+          "label": "Və ya nöqtədən",
+          "help": "Və ya nöqtədən: mövqe və ya istiqamət (X, Y, Z). İstəyə bağlı."
+        },
+        "b": {
+          "label": "Hara",
+          "help": "Hara: entity (xəritədəki obyekt). İstəyə bağlı."
+        },
+        "b_pos": {
+          "label": "Və ya nöqtəyə",
+          "help": "Və ya nöqtəyə: mövqe və ya istiqamət (X, Y, Z). İstəyə bağlı."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "İstiqamət",
           "help": "İstiqamət: mövqe və ya istiqamət (X, Y, Z)."
         }
       }
     },
     "vec~entity": {
+      "title": "Entity-nin mövqeyi",
+      "help": "Entity haradadır (brush entity-nin ortası).",
+      "example": "Raund başlayanda «Entity-nin mövqeyi» oxunur və server konsoluna yazılır.",
       "in": {
         "in": {
           "label": "Entity",
           "help": "Entity. Kabel qoşulmalıdır."
         }
+      },
+      "out": {
+        "out": {
+          "label": "Mövqe",
+          "help": "Mövqe."
+        }
       }
     },
     "player~set_position": {
+      "title": "Mövqe təyin et",
+      "help": "Sağ oyunçunu mövqeyə keçirir (sığacağı yeri seçin).",
+      "example": "Oyunçu spawn olanda «Mövqe təyin et» işə düşür.",
       "in": {
         "exec": {
           "help": "Bu düyünü işə salır."
@@ -11610,6 +12566,7 @@
           "help": "Oyunçu. Kabel qoşulmalıdır."
         },
         "at": {
+          "label": "Mövqe",
           "help": "Mövqe. Kabel qoşulmalıdır."
         }
       },
@@ -11620,6 +12577,9 @@
       }
     },
     "player~set_velocity": {
+      "title": "Sürət vektorunu təyin et",
+      "help": "Sağ oyunçunu atır: onun sürəti və istiqaməti vektor kimi.",
+      "example": "Oyunçu spawn olanda «Sürət vektorunu təyin et» işə düşür.",
       "in": {
         "exec": {
           "help": "Bu düyünü işə salır."
@@ -11629,6 +12589,7 @@
           "help": "Oyunçu. Kabel qoşulmalıdır."
         },
         "v": {
+          "label": "Sürət vektoru",
           "help": "Sürət vektoru: mövqe və ya istiqamət (X, Y, Z). Kabel qoşulmalıdır."
         }
       },
@@ -11639,26 +12600,53 @@
       }
     },
     "struct~make": {
+      "title": "Struktur yarat",
+      "help": "Sahələrindən struktur. Hər sahə bir dəyərdir (ədəd, bəli/xeyr, mətn, vektor, rəng, fayl (model, sprayt, səs və ya dekal), oyunçu, entity və ya entity tipi (NPC, məxluq, mərmi...), komanda, taymer, səs dövrəsi və ya enum); siyahı üçün strukturun massivi.",
+      "out": {
+        "out": {
+          "label": "Struktur",
+          "help": "Struktur."
+        }
+      },
       "params": {
         "struct": {
+          "label": "Struktur",
           "help": "Bu rejimin öz hissələrindən seçilir."
         }
+      },
+      "presets": {
+        "0": "Transform yarat"
       }
     },
     "struct~break": {
+      "title": "Strukturu ayır",
+      "help": "Strukturun sahələri, hər biri bir dəyər (ədəd, mətn, rəng, fayl, entity və ya entity tipi, enum...).",
+      "in": {
+        "in": {
+          "label": "Struktur",
+          "help": "Struktur. Kabel qoşulmalıdır."
+        }
+      },
       "params": {
         "struct": {
+          "label": "Struktur",
           "help": "Bu rejimin öz hissələrindən seçilir."
         }
+      },
+      "presets": {
+        "0": "Transformu ayır"
       }
     },
     "struct~set_field": {
+      "title": "Sahəni təyin et",
+      "help": "Struktur dəyişəninin bir sahəsini təyin edir.",
       "in": {
         "exec": {
           "help": "Bu düyünü işə salır."
         },
         "value": {
-          "label": "Dəyər"
+          "label": "Dəyər",
+          "help": "Dəyər: sahənin tipi. İstəyə bağlı."
         }
       },
       "out": {
@@ -11672,18 +12660,23 @@
           "help": "Bu rejimin öz hissələrindən seçilir."
         },
         "field": {
+          "label": "Sahə",
           "help": "Bu rejimin öz hissələrindən seçilir."
         }
       }
     },
     "enum~value": {
+      "title": "Enum dəyəri",
+      "help": "Enum-un dəyərlərindən biri.",
       "out": {
         "out": {
-          "label": "Dəyər"
+          "label": "Dəyər",
+          "help": "Dəyər: enum-un dəyəri."
         }
       },
       "params": {
         "enum": {
+          "label": "Enum",
           "help": "Bu rejimin öz hissələrindən seçilir."
         },
         "value": {
@@ -11693,6 +12686,14 @@
       }
     },
     "enum~to_number": {
+      "title": "Enum-dan ədədə",
+      "help": "Enum dəyərinin nömrəsi (birincisi 0).",
+      "in": {
+        "in": {
+          "label": "Dəyər",
+          "help": "Dəyər: enum-un dəyəri. Kabel qoşulmalıdır."
+        }
+      },
       "out": {
         "out": {
           "label": "Ədəd",
@@ -11701,14 +12702,44 @@
       },
       "params": {
         "enum": {
+          "label": "Enum",
           "help": "Bu rejimin öz hissələrindən seçilir."
         }
       }
     },
-    "array~players": {
+    "array~make": {
+      "title": "Massiv yarat",
+      "help": "Qoşulan elementlərdən massiv (hər hesablananda yenisi).",
+      "in": {
+        "i": {
+          "label": "Element",
+          "help": "Element: «Tərkib» ayarında seçilən tip. İstəyə bağlı."
+        }
+      },
       "out": {
         "out": {
-          "label": "Oyunçular"
+          "label": "Massiv",
+          "help": "Massiv: «Tərkib» ayarında seçilən tipdə siyahı."
+        }
+      },
+      "params": {
+        "of": {
+          "label": "Tərkib",
+          "help": "Hansı növ dəyərləri saxlayır."
+        },
+        "count": {
+          "label": "Elementlər",
+          "help": "0 ilə 8 arası ədəd."
+        }
+      }
+    },
+    "array~players": {
+      "title": "Oyunçular massivi",
+      "help": "Uyğun gələn bütün oyunçuların massivi.",
+      "out": {
+        "out": {
+          "label": "Oyunçular",
+          "help": "Oyunçular: oyunçu siyahısı."
         }
       },
       "params": {
@@ -11730,12 +12761,19 @@
       }
     },
     "array~add": {
+      "title": "Massivə əlavə et",
+      "help": "Elementi sona əlavə edir (massivdə ən çox 10.000 element olur).",
       "in": {
         "exec": {
           "help": "Bu düyünü işə salır."
         },
+        "array": {
+          "label": "Massiv",
+          "help": "Massiv: «Tərkib» ayarında seçilən tipdə siyahı. Kabel qoşulmalıdır."
+        },
         "item": {
-          "label": "Əşya"
+          "label": "Əşya",
+          "help": "Element: «Tərkib» ayarında seçilən tip. İstəyə bağlı."
         }
       },
       "out": {
@@ -11743,17 +12781,35 @@
           "help": "Bitəndə davam edir."
         },
         "index": {
-          "label": "İndeks"
+          "label": "İndeks",
+          "help": "İndeks: ədəd."
+        }
+      },
+      "params": {
+        "of": {
+          "label": "Tərkib",
+          "help": "Hansı növ dəyərləri saxlayır."
         }
       }
     },
     "array~insert": {
+      "title": "Massivə daxil et",
+      "help": "Elementi indeksə qoyur (qalanları bir yer irəli sürüşür).",
       "in": {
         "exec": {
           "help": "Bu düyünü işə salır."
         },
+        "array": {
+          "label": "Massiv",
+          "help": "Massiv: «Tərkib» ayarında seçilən tipdə siyahı. Kabel qoşulmalıdır."
+        },
         "item": {
-          "label": "Əşya"
+          "label": "Əşya",
+          "help": "Element: «Tərkib» ayarında seçilən tip. İstəyə bağlı."
+        },
+        "at": {
+          "label": "İndeks",
+          "help": "İndeks: ədəd. Boş qalsa, ayardakı dəyər işlədilir."
         }
       },
       "out": {
@@ -11762,30 +12818,62 @@
         }
       },
       "params": {
+        "of": {
+          "label": "Tərkib",
+          "help": "Hansı növ dəyərləri saxlayır."
+        },
         "at": {
+          "label": "İndeks",
           "help": "0 ilə 10.000 arası ədəd. Eyni adlı pinə kabel qoşulubsa, onun dəyəri işlədilir."
         }
       }
     },
     "array~remove": {
+      "title": "Massivdən elementi sil",
+      "help": "Buna bərabər olan bütün elementləri çıxarır.",
       "in": {
         "exec": {
           "help": "Bu düyünü işə salır."
         },
+        "array": {
+          "label": "Massiv",
+          "help": "Massiv: «Tərkib» ayarında seçilən tipdə siyahı. Kabel qoşulmalıdır."
+        },
         "item": {
-          "label": "Əşya"
+          "label": "Əşya",
+          "help": "Element: «Tərkib» ayarında seçilən tip. İstəyə bağlı."
         }
       },
       "out": {
         "then": {
           "help": "Bitəndə davam edir."
+        },
+        "removed": {
+          "label": "Silindi",
+          "help": "Silindi: bəli və ya xeyr."
+        }
+      },
+      "params": {
+        "of": {
+          "label": "Tərkib",
+          "help": "Hansı növ dəyərləri saxlayır."
         }
       }
     },
     "array~remove_index": {
+      "title": "Massivdən indeksə görə sil",
+      "help": "İndeksdəki elementi çıxarır.",
       "in": {
         "exec": {
           "help": "Bu düyünü işə salır."
+        },
+        "array": {
+          "label": "Massiv",
+          "help": "Massiv: «Tərkib» ayarında seçilən tipdə siyahı. Kabel qoşulmalıdır."
+        },
+        "at": {
+          "label": "İndeks",
+          "help": "İndeks: ədəd. Boş qalsa, ayardakı dəyər işlədilir."
         }
       },
       "out": {
@@ -11794,18 +12882,34 @@
         }
       },
       "params": {
+        "of": {
+          "label": "Tərkib",
+          "help": "Hansı növ dəyərləri saxlayır."
+        },
         "at": {
+          "label": "İndeks",
           "help": "0 ilə 10.000 arası ədəd. Eyni adlı pinə kabel qoşulubsa, onun dəyəri işlədilir."
         }
       }
     },
     "array~set": {
+      "title": "Massiv elementini təyin et",
+      "help": "İndeksdəki elementi dəyişir (sondan kənarda heç nə olmur).",
       "in": {
         "exec": {
           "help": "Bu düyünü işə salır."
         },
+        "array": {
+          "label": "Massiv",
+          "help": "Massiv: «Tərkib» ayarında seçilən tipdə siyahı. Kabel qoşulmalıdır."
+        },
+        "at": {
+          "label": "İndeks",
+          "help": "İndeks: ədəd. Boş qalsa, ayardakı dəyər işlədilir."
+        },
         "item": {
-          "label": "Əşya"
+          "label": "Əşya",
+          "help": "Element: «Tərkib» ayarında seçilən tip. İstəyə bağlı."
         }
       },
       "out": {
@@ -11814,39 +12918,74 @@
         }
       },
       "params": {
+        "of": {
+          "label": "Tərkib",
+          "help": "Hansı növ dəyərləri saxlayır."
+        },
         "at": {
+          "label": "İndeks",
           "help": "0 ilə 10.000 arası ədəd. Eyni adlı pinə kabel qoşulubsa, onun dəyəri işlədilir."
         }
       }
     },
     "array~clear": {
+      "title": "Massivi təmizlə",
+      "help": "Massivi boşaldır.",
       "in": {
         "exec": {
           "help": "Bu düyünü işə salır."
+        },
+        "array": {
+          "label": "Massiv",
+          "help": "Massiv: «Tərkib» ayarında seçilən tipdə siyahı. Kabel qoşulmalıdır."
         }
       },
       "out": {
         "then": {
           "help": "Bitəndə davam edir."
+        }
+      },
+      "params": {
+        "of": {
+          "label": "Tərkib",
+          "help": "Hansı növ dəyərləri saxlayır."
         }
       }
     },
     "array~shuffle": {
+      "title": "Massivi qarışdır",
+      "help": "Massivin elementlərini təsadüfi sıraya qoyur.",
       "in": {
         "exec": {
           "help": "Bu düyünü işə salır."
+        },
+        "array": {
+          "label": "Massiv",
+          "help": "Massiv: «Tərkib» ayarında seçilən tipdə siyahı. Kabel qoşulmalıdır."
         }
       },
       "out": {
         "then": {
           "help": "Bitəndə davam edir."
+        }
+      },
+      "params": {
+        "of": {
+          "label": "Tərkib",
+          "help": "Hansı növ dəyərləri saxlayır."
         }
       }
     },
     "array~sort": {
+      "title": "Massivi sırala",
+      "help": "Massivi sıralayır (ədədlər böyüklüyə görə, mətn A-dan Z-yə, qalanları nömrələrinə görə).",
       "in": {
         "exec": {
           "help": "Bu düyünü işə salır."
+        },
+        "array": {
+          "label": "Massiv",
+          "help": "Massiv: «Tərkib» ayarında seçilən tipdə siyahı. Kabel qoşulmalıdır."
         }
       },
       "out": {
@@ -11855,128 +12994,450 @@
         }
       },
       "params": {
+        "of": {
+          "label": "Tərkib",
+          "help": "Hansı növ dəyərləri saxlayır."
+        },
         "order": {
-          "label": "Sıra"
+          "label": "Sıra",
+          "help": "Birini seçin: Ən kiçik birinci, Ən böyük birinci.",
+          "choices": {
+            "asc": "Ən kiçik birinci",
+            "desc": "Ən böyük birinci"
+          }
         }
       }
     },
     "array~get": {
-      "params": {
+      "title": "Massivdən al",
+      "help": "İndeksdəki element (sondan kənarda heç nə, 0 və ya boş).",
+      "in": {
+        "array": {
+          "label": "Massiv",
+          "help": "Massiv: «Tərkib» ayarında seçilən tipdə siyahı. Kabel qoşulmalıdır."
+        },
         "at": {
-          "help": "0 ilə 10.000 arası ədəd. Eyni adlı pinə kabel qoşulubsa, onun dəyəri işlədilir."
-        }
-      }
-    },
-    "array~contains": {
-      "in": {
-        "item": {
-          "label": "Əşya"
-        }
-      }
-    },
-    "array~find": {
-      "in": {
-        "item": {
-          "label": "Əşya"
-        }
-      }
-    },
-    "map~add": {
-      "in": {
-        "exec": {
-          "help": "Bu düyünü işə salır."
-        },
-        "map": {
-          "label": "Xəritə"
-        },
-        "value": {
-          "label": "Dəyər"
-        }
-      },
-      "out": {
-        "then": {
-          "help": "Bitəndə davam edir."
-        }
-      }
-    },
-    "map~remove": {
-      "in": {
-        "exec": {
-          "help": "Bu düyünü işə salır."
-        },
-        "map": {
-          "label": "Xəritə"
-        }
-      },
-      "out": {
-        "then": {
-          "help": "Bitəndə davam edir."
-        }
-      }
-    },
-    "map~clear": {
-      "in": {
-        "exec": {
-          "help": "Bu düyünü işə salır."
-        },
-        "map": {
-          "label": "Xəritə"
-        }
-      },
-      "out": {
-        "then": {
-          "help": "Bitəndə davam edir."
-        }
-      }
-    },
-    "map~find": {
-      "in": {
-        "map": {
-          "label": "Xəritə"
+          "label": "İndeks",
+          "help": "İndeks: ədəd. Boş qalsa, ayardakı dəyər işlədilir."
         }
       },
       "out": {
         "out": {
-          "label": "Dəyər"
+          "label": "Element",
+          "help": "Element: «Tərkib» ayarında seçilən tip."
+        }
+      },
+      "params": {
+        "of": {
+          "label": "Tərkib",
+          "help": "Hansı növ dəyərləri saxlayır."
+        },
+        "at": {
+          "label": "İndeks",
+          "help": "0 ilə 10.000 arası ədəd. Eyni adlı pinə kabel qoşulubsa, onun dəyəri işlədilir."
+        }
+      }
+    },
+    "array~length": {
+      "title": "Massivin uzunluğu",
+      "help": "Massivdə neçə element var.",
+      "in": {
+        "array": {
+          "label": "Massiv",
+          "help": "Massiv: «Tərkib» ayarında seçilən tipdə siyahı. Kabel qoşulmalıdır."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Uzunluq",
+          "help": "Uzunluq: ədəd."
+        }
+      },
+      "params": {
+        "of": {
+          "label": "Tərkib",
+          "help": "Hansı növ dəyərləri saxlayır."
+        }
+      }
+    },
+    "array~contains": {
+      "title": "Massivdə varmı?",
+      "help": "Element massivdə varmı?",
+      "in": {
+        "array": {
+          "label": "Massiv",
+          "help": "Massiv: «Tərkib» ayarında seçilən tipdə siyahı. Kabel qoşulmalıdır."
+        },
+        "item": {
+          "label": "Əşya",
+          "help": "Element: «Tərkib» ayarında seçilən tip. İstəyə bağlı."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Var",
+          "help": "Var: bəli və ya xeyr."
+        }
+      },
+      "params": {
+        "of": {
+          "label": "Tərkib",
+          "help": "Hansı növ dəyərləri saxlayır."
+        }
+      }
+    },
+    "array~find": {
+      "title": "Massivdə tap",
+      "help": "Buna bərabər ilk elementin indeksi (yoxdursa -1).",
+      "in": {
+        "array": {
+          "label": "Massiv",
+          "help": "Massiv: «Tərkib» ayarında seçilən tipdə siyahı. Kabel qoşulmalıdır."
+        },
+        "item": {
+          "label": "Əşya",
+          "help": "Element: «Tərkib» ayarında seçilən tip. İstəyə bağlı."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "İndeks",
+          "help": "İndeks: ədəd."
+        }
+      },
+      "params": {
+        "of": {
+          "label": "Tərkib",
+          "help": "Hansı növ dəyərləri saxlayır."
+        }
+      }
+    },
+    "array~random": {
+      "title": "Massivdən təsadüfi element",
+      "help": "Təsadüfi seçilən element (hər hesablananda yeni seçim).",
+      "in": {
+        "array": {
+          "label": "Massiv",
+          "help": "Massiv: «Tərkib» ayarında seçilən tipdə siyahı. Kabel qoşulmalıdır."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Element",
+          "help": "Element: «Tərkib» ayarında seçilən tip."
+        }
+      },
+      "params": {
+        "of": {
+          "label": "Tərkib",
+          "help": "Hansı növ dəyərləri saxlayır."
+        }
+      }
+    },
+    "map~add": {
+      "title": "Lüğətə əlavə et",
+      "help": "Dəyəri lüğətə açarın altında qoyur (orada olanı əvəz edir).",
+      "in": {
+        "exec": {
+          "help": "Bu düyünü işə salır."
+        },
+        "map": {
+          "label": "Xəritə",
+          "help": "Lüğət. Kabel qoşulmalıdır."
+        },
+        "key": {
+          "label": "Açar",
+          "help": "Açar. İstəyə bağlı."
+        },
+        "value": {
+          "label": "Dəyər",
+          "help": "Dəyər: «Tərkib» ayarında seçilən tip. İstəyə bağlı."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitəndə davam edir."
+        }
+      },
+      "params": {
+        "key": {
+          "label": "Açarlar",
+          "help": "Birini seçin: Mətn, Ədədlər, Oyunçular.",
+          "choices": {
+            "text": "Mətn",
+            "number": "Ədədlər",
+            "player": "Oyunçular"
+          }
+        },
+        "of": {
+          "label": "Tərkib",
+          "help": "Hansı növ dəyərləri saxlayır."
+        }
+      }
+    },
+    "map~remove": {
+      "title": "Lüğətdən sil",
+      "help": "Açarı (və dəyərini) lüğətdən çıxarır.",
+      "in": {
+        "exec": {
+          "help": "Bu düyünü işə salır."
+        },
+        "map": {
+          "label": "Xəritə",
+          "help": "Lüğət. Kabel qoşulmalıdır."
+        },
+        "key": {
+          "label": "Açar",
+          "help": "Açar. İstəyə bağlı."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitəndə davam edir."
+        }
+      },
+      "params": {
+        "key": {
+          "label": "Açarlar",
+          "help": "Birini seçin: Mətn, Ədədlər, Oyunçular.",
+          "choices": {
+            "text": "Mətn",
+            "number": "Ədədlər",
+            "player": "Oyunçular"
+          }
+        },
+        "of": {
+          "label": "Tərkib",
+          "help": "Hansı növ dəyərləri saxlayır."
+        }
+      }
+    },
+    "map~clear": {
+      "title": "Lüğəti təmizlə",
+      "help": "Lüğəti boşaldır.",
+      "in": {
+        "exec": {
+          "help": "Bu düyünü işə salır."
+        },
+        "map": {
+          "label": "Xəritə",
+          "help": "Lüğət. Kabel qoşulmalıdır."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitəndə davam edir."
+        }
+      },
+      "params": {
+        "key": {
+          "label": "Açarlar",
+          "help": "Birini seçin: Mətn, Ədədlər, Oyunçular.",
+          "choices": {
+            "text": "Mətn",
+            "number": "Ədədlər",
+            "player": "Oyunçular"
+          }
+        },
+        "of": {
+          "label": "Tərkib",
+          "help": "Hansı növ dəyərləri saxlayır."
+        }
+      }
+    },
+    "map~find": {
+      "title": "Lüğətdə tap",
+      "help": "Açarın altındakı dəyər və onun olub-olmadığı.",
+      "in": {
+        "map": {
+          "label": "Xəritə",
+          "help": "Lüğət. Kabel qoşulmalıdır."
+        },
+        "key": {
+          "label": "Açar",
+          "help": "Açar. İstəyə bağlı."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Dəyər",
+          "help": "Dəyər: «Tərkib» ayarında seçilən tip."
         },
         "found": {
           "label": "Tapıldı",
           "help": "Tapıldı: bəli və ya xeyr."
         }
+      },
+      "params": {
+        "key": {
+          "label": "Açarlar",
+          "help": "Birini seçin: Mətn, Ədədlər, Oyunçular.",
+          "choices": {
+            "text": "Mətn",
+            "number": "Ədədlər",
+            "player": "Oyunçular"
+          }
+        },
+        "of": {
+          "label": "Tərkib",
+          "help": "Hansı növ dəyərləri saxlayır."
+        }
       }
     },
     "map~contains": {
+      "title": "Lüğətdə varmı?",
+      "help": "Açar lüğətdə varmı?",
       "in": {
         "map": {
-          "label": "Xəritə"
+          "label": "Xəritə",
+          "help": "Lüğət. Kabel qoşulmalıdır."
+        },
+        "key": {
+          "label": "Açar",
+          "help": "Açar. İstəyə bağlı."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Var",
+          "help": "Var: bəli və ya xeyr."
+        }
+      },
+      "params": {
+        "key": {
+          "label": "Açarlar",
+          "help": "Birini seçin: Mətn, Ədədlər, Oyunçular.",
+          "choices": {
+            "text": "Mətn",
+            "number": "Ədədlər",
+            "player": "Oyunçular"
+          }
+        },
+        "of": {
+          "label": "Tərkib",
+          "help": "Hansı növ dəyərləri saxlayır."
         }
       }
     },
     "map~length": {
+      "title": "Lüğətin uzunluğu",
+      "help": "Lüğətdə neçə açar var.",
       "in": {
         "map": {
-          "label": "Xəritə"
+          "label": "Xəritə",
+          "help": "Lüğət. Kabel qoşulmalıdır."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Uzunluq",
+          "help": "Uzunluq: ədəd."
+        }
+      },
+      "params": {
+        "key": {
+          "label": "Açarlar",
+          "help": "Birini seçin: Mətn, Ədədlər, Oyunçular.",
+          "choices": {
+            "text": "Mətn",
+            "number": "Ədədlər",
+            "player": "Oyunçular"
+          }
+        },
+        "of": {
+          "label": "Tərkib",
+          "help": "Hansı növ dəyərləri saxlayır."
         }
       }
     },
     "map~keys": {
+      "title": "Lüğətin açarları",
+      "help": "Lüğətin açarlarının massivi (çıxmış oyunçu buraxılır).",
       "in": {
         "map": {
-          "label": "Xəritə"
+          "label": "Xəritə",
+          "help": "Lüğət. Kabel qoşulmalıdır."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Açarlar",
+          "help": "Açarlar: «Açarlar» ayarında seçilən açar tipində siyahı."
+        }
+      },
+      "params": {
+        "key": {
+          "label": "Açarlar",
+          "help": "Birini seçin: Mətn, Ədədlər, Oyunçular.",
+          "choices": {
+            "text": "Mətn",
+            "number": "Ədədlər",
+            "player": "Oyunçular"
+          }
+        },
+        "of": {
+          "label": "Tərkib",
+          "help": "Hansı növ dəyərləri saxlayır."
         }
       }
     },
     "map~values": {
+      "title": "Lüğətin dəyərləri",
+      "help": "Lüğətin dəyərlərinin massivi.",
       "in": {
         "map": {
-          "label": "Xəritə"
+          "label": "Xəritə",
+          "help": "Lüğət. Kabel qoşulmalıdır."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Dəyərlər",
+          "help": "Dəyərlər: «Tərkib» ayarında seçilən tipdə siyahı."
+        }
+      },
+      "params": {
+        "key": {
+          "label": "Açarlar",
+          "help": "Birini seçin: Mətn, Ədədlər, Oyunçular.",
+          "choices": {
+            "text": "Mətn",
+            "number": "Ədədlər",
+            "player": "Oyunçular"
+          }
+        },
+        "of": {
+          "label": "Tərkib",
+          "help": "Hansı növ dəyərləri saxlayır."
+        }
+      }
+    },
+    "flow~reroute": {
+      "title": "Yönləndirmə nöqtəsi",
+      "help": "Qrafı səliqəli saxlamaq üçün kabeldə əyilmə. Gələni olduğu kimi ötürür.",
+      "in": {
+        "in": {
+          "help": "giriş: istənilən dəyər."
+        }
+      },
+      "out": {
+        "out": {
+          "help": "çıxış: istənilən dəyər."
         }
       }
     },
     "eng~hide_hud": {
+      "title": "HUD hissələrini gizlət",
+      "help": "Oyunçunun (və ya hamının) HUD-unun hissələrini gizlədir: nişangah, pul, raund taymeri, can və zirehlə radar (oyunda bir açardır), silah və patron paneli, fənər ikonu. Heç nə seçilməyibsə, hamısı yenə göstərilir. Oyun HUD-u yenidən çəksə də qalır; «Ölüm/respawn-da normala qayıt» onu orada bitirir.",
+      "more": "Oyunun öz HUD açarlarını (HideWeapon) işlədir, ona görə açıq olarkən heç nəyə başa gəlmir. Counter-Strike-da radar, can və zireh bir açardır. Tamaşaçının öz HUD-una toxunulmur.",
+      "example": "Raund başlayanda «HUD hissələrini gizlət» işə düşür.",
       "in": {
         "exec": {
           "help": "Bu düyünü işə salır."
+        },
+        "player": {
+          "label": "Oyunçu (boş: hamı)",
+          "help": "Oyunçu (boş: hamı): oyunçu. İstəyə bağlı."
         }
       },
       "out": {
@@ -11986,32 +13447,51 @@
       },
       "params": {
         "crosshair": {
+          "label": "Nişangah",
           "help": "Açıq və ya bağlı."
         },
         "money": {
+          "label": "Pul",
           "help": "Açıq və ya bağlı."
         },
         "timer": {
+          "label": "Raund taymeri",
           "help": "Açıq və ya bağlı."
         },
         "radar": {
+          "label": "Radar, can və zireh",
           "help": "Açıq və ya bağlı."
         },
         "weapons": {
+          "label": "Silah və patron paneli",
           "help": "Açıq və ya bağlı."
         },
         "flashlight": {
+          "label": "Fənər ikonu",
           "help": "Açıq və ya bağlı."
         },
         "reset": {
+          "label": "Ölüm/respawn-da normala qayıt",
           "help": "Açıq və ya bağlı."
         }
       }
     },
     "eng~fov": {
+      "title": "Görmə bucağını təyin et",
+      "help": "Oyunçunun (və ya hamının) nə qədər geniş gördüyü: 90 normal, az olsa yaxınlaşdırır, çox olsa balıq gözü olur. Snayper optikası yenə yaxınlaşdırır və buna qayıdır. «Ölüm/respawn-da normala qayıt» orada 90-ı qaytarır.",
+      "more": "Optikalar işləyir: snayper yaxınlaşdırır və bu görmə bucağına qayıdır. Çox geniş və ya çox dar baxış adamların başını gicəlləndirə bilər; uzun oyun üçün 60 ilə 120 arasında saxlayın.",
+      "example": "Raund başlayanda «Görmə bucağını təyin et» işə düşür.",
       "in": {
         "exec": {
           "help": "Bu düyünü işə salır."
+        },
+        "player": {
+          "label": "Oyunçu (boş: hamı)",
+          "help": "Oyunçu (boş: hamı): oyunçu. İstəyə bağlı."
+        },
+        "fov": {
+          "label": "Dərəcə",
+          "help": "Dərəcə: ədəd. Boş qalsa, ayardakı dəyər işlədilir."
         }
       },
       "out": {
@@ -12020,12 +13500,22 @@
         }
       },
       "params": {
+        "fov": {
+          "label": "Dərəcə",
+          "help": "10 ilə 170 arası ədəd. Eyni adlı pinə kabel qoşulubsa, onun dəyəri işlədilir."
+        },
         "reset": {
+          "label": "Ölüm/respawn-da normala qayıt",
           "help": "Açıq və ya bağlı."
         }
       }
     },
     "eng~view_model": {
+      "title": "Silahın görünüş modelini təyin et",
+      "help": "Oyunçunun öz əllərində gördüyü model (models/v_...mdl) əldəki silah və ya seçilmiş silah üçün, onu hər dəfə yenidən çıxaranda qalır; həmçinin, təyin olunubsa, başqalarının onun əlində gördüyü model (models/p_...mdl). «Normal modelə qayıt» oyunun öz modelini qaytarır. Öz modelləriniz xəritə ilə yüklənir və dərc edəndə rejimlə birlikdə gedir.",
+      "more": "Model models/ altında fayl olmalıdır (oyunun özününkü, məsələn models/v_knife.mdl, və ya sizinki). Olmayan fayl buraxılır və silah öz modelini saxlayır. Yalnız görünüş dəyişir: zərər, sürət və səslər silahın özününküdür.",
+      "risk": "Rejimin işlətdiyi hər model xəritə ilə yüklənir (oyunun 512 model limiti var).",
+      "example": "Oyunçu spawn olanda «Silahın görünüş modelini təyin et» işə düşür.",
       "in": {
         "exec": {
           "help": "Bu düyünü işə salır."
@@ -12043,7 +13533,9 @@
       "params": {
         "weapon": {
           "label": "Silah",
+          "help": "Birini seçin: Əldəki, Bıçaq, AK-47, M4A1, AWP, Scout, FAMAS, Galil, AUG, SG 552, MP5, P90 və daha 15 silah.",
           "choices": {
+            "current": "Əldəki",
             "knife": "Bıçaq",
             "ak47": "AK-47",
             "m4a1": "M4A1",
@@ -12073,17 +13565,24 @@
           }
         },
         "model": {
+          "label": "Görünüş modeli",
           "help": "Bu rejimin öz hissələrindən seçilir."
         },
         "pmodel": {
+          "label": "Başqalarının gördüyü model (boş: dəyişmir)",
           "help": "Bu rejimin öz hissələrindən seçilir."
         },
         "restore": {
+          "label": "Normal modelə qayıt",
           "help": "Açıq və ya bağlı."
         }
       }
     },
     "eng~flashlight": {
+      "title": "Fənər",
+      "help": "Oyunçunun fənərini yandırır və ya söndürür, işlətməyə icazə verir və ya vermir (F) və batareyasını təyin edir (0-dan 100-ə; -1 olduğu kimi saxlayır).",
+      "more": "«İşlətməyə qoyma» onu həm də söndürür; «İşlətməyə icazə ver» bunu geri alır. Batareya HUD-da göstərilən dəyərdir; adi qaydada boşalır və dolur.",
+      "example": "Oyunçu spawn olanda «Fənər» işə düşür.",
       "in": {
         "exec": {
           "help": "Bu düyünü işə salır."
@@ -12100,11 +13599,25 @@
       },
       "params": {
         "do": {
-          "label": "Əməl"
+          "label": "Əməl",
+          "help": "Birini seçin: Yandır, Söndür, İşlətməyə icazə ver, İşlətməyə qoyma.",
+          "choices": {
+            "on": "Yandır",
+            "off": "Söndür",
+            "allow": "İşlətməyə icazə ver",
+            "deny": "İşlətməyə qoyma"
+          }
+        },
+        "battery": {
+          "label": "Batareya",
+          "help": "-1 ilə 100 arası ədəd."
         }
       }
     },
     "eng~nightvision": {
+      "title": "Gecə görmə",
+      "help": "Oyunçuya gecə görmə cihazı verir və ya alır, yaxud onu yandırır və ya söndürür (lazımsa əvvəlcə verir). Counter-Strike və Condition Zero-da eynidir.",
+      "example": "Oyunçu spawn olanda «Gecə görmə» işə düşür.",
       "in": {
         "exec": {
           "help": "Bu düyünü işə salır."
@@ -12121,11 +13634,22 @@
       },
       "params": {
         "do": {
-          "label": "Əməl"
+          "label": "Əməl",
+          "help": "Birini seçin: Cihazı ver, Cihazı al, Yandır, Söndür.",
+          "choices": {
+            "give": "Cihazı ver",
+            "take": "Cihazı al",
+            "on": "Yandır",
+            "off": "Söndür"
+          }
         }
       }
     },
     "eng~footsteps": {
+      "title": "Səssiz addımlar",
+      "help": "Oyunçunun addımları səs çıxarmır (açıq) və ya yenə səslənir (bağlı). Söndürülənə və ya oyunçu çıxana qədər qalır.",
+      "more": "Yalnız addım səsləri: tullanma və yerə düşmə yenə səs çıxarır, botlar atəş açan oyunçuları yenə eşidir.",
+      "example": "Oyunçu spawn olanda «Səssiz addımlar» işə düşür.",
       "in": {
         "exec": {
           "help": "Bu düyünü işə salır."
@@ -12142,11 +13666,16 @@
       },
       "params": {
         "on": {
+          "label": "Səssiz",
           "help": "Açıq və ya bağlı."
         }
       }
     },
     "eng~score_tag": {
+      "title": "Hesab cədvəli nişanı",
+      "help": "Hamının hesab cədvəlində oyunçunun adının yanında VIP, Bomba və ya Ölü göstərir (və ya heç nə: yenə oyunun özününkü). Yalnız nişan: oyunçu həqiqətən VIP deyil, bomba daşımır və ölü deyil. «Ölüm/respawn-da təmizlə» onu orada bitirir.",
+      "more": "Kimsə ölüncə, spawn olanda və ya bombanı götürəndə oyun nişanları yenidən göndərir; bu nişan «Yox» qoyulana qədər hər dəfə geri qoyulur.",
+      "example": "Oyunçu spawn olanda «Hesab cədvəli nişanı» işə düşür.",
       "in": {
         "exec": {
           "help": "Bu düyünü işə salır."
@@ -12163,14 +13692,27 @@
       },
       "params": {
         "tag": {
-          "label": "Etiket"
+          "label": "Etiket",
+          "help": "Birini seçin: Yox (oyunun özününkü), VIP, Bomba, Ölü.",
+          "choices": {
+            "none": "Yox (oyunun özününkü)",
+            "vip": "VIP",
+            "bomb": "Bomba",
+            "dead": "Ölü"
+          }
         },
         "reset": {
+          "label": "Ölüm/respawn-da təmizlə",
           "help": "Açıq və ya bağlı."
         }
       }
     },
     "eng~score_color": {
+      "title": "Hesab cədvəlində komanda rəngi",
+      "help": "Oyunçunu yerindən tərpətmədən hamının oyununda terrorçu, antiterrorçu və ya tamaşaçı kimi göstərir (ad rəngi, hesab cədvəlinin bölməsi): onun həqiqi komandası, spawn-ları və qaydaları qalır. «Həqiqi komanda» kimi göstərmək onu qaytarır. Yan təsirlər: radar və ad yazıları göstəriləni izləyir, oyunçunun öz alış menyusu və komanda HUD-u da.",
+      "more": "Yalnız oyunçunun necə göstərildiyi dəyişir. Oyun zərər, spawn, alış və qələbə üçün onu yenə həqiqi komandası sayır. Hamının radarı və ad yazıları göstərilən komandanı izləyir, oyunçunun öz klienti də (alış menyusu o komandanın silahlarını göstərir, onları ala bilmir).",
+      "risk": "Oyunçular kimin hansı komandada olduğunu qarışdıra bilər; bunu rejimin təsvirində deyin.",
+      "example": "Oyunçu spawn olanda «Hesab cədvəlində komanda rəngi» işə düşür.",
       "in": {
         "exec": {
           "help": "Bu düyünü işə salır."
@@ -12184,15 +13726,36 @@
         "then": {
           "help": "Bitəndə davam edir."
         }
+      },
+      "params": {
+        "team": {
+          "label": "Necə göstərilsin",
+          "help": "Birini seçin: Terrorçu, Antiterrorçu, Tamaşaçı, Həqiqi komanda.",
+          "choices": {
+            "t": "Terrorçu",
+            "ct": "Antiterrorçu",
+            "spec": "Tamaşaçı",
+            "real": "Həqiqi komanda"
+          }
+        }
       }
     },
     "eng~spectate": {
+      "title": "Məcburi izləmə",
+      "help": "Ölü oyunçunu və ya tamaşaçını «Hədəf» pinindəki oyunçunu onun gözləri ilə izləməyə məcbur edir və «Burax» gələnə qədər (və ya hədəf çıxana qədər) onu hədəfdə saxlayır. Sağ oyunçu üçün rədd edilir.",
+      "more": "İzləyən hədəfin gözləri ilə görür və bu müddətdə başqasına keçə bilmir. Hədəf öləndə, «Burax» və ya yeni hədəf gələnə qədər cəsədi izləməyə davam edir.",
+      "example": "Oyunçu spawn olanda «Məcburi izləmə» işə düşür.",
       "in": {
         "exec": {
           "help": "Bu düyünü işə salır."
         },
+        "player": {
+          "label": "İzləyən",
+          "help": "İzləyən: oyunçu. Kabel qoşulmalıdır."
+        },
         "target": {
-          "label": "Hədəf"
+          "label": "Hədəf",
+          "help": "Hədəf: oyunçu. İstəyə bağlı."
         }
       },
       "out": {
@@ -12202,14 +13765,27 @@
       },
       "params": {
         "do": {
-          "label": "Əməl"
+          "label": "Əməl",
+          "help": "Birini seçin: Hədəfi izlə, Burax.",
+          "choices": {
+            "watch": "Hədəfi izlə",
+            "release": "Burax"
+          }
         }
       }
     },
     "eng~soundtrack": {
+      "title": "Saundtrek oxut",
+      "help": "Half-Life saundtrekindən treki hamıya və ya bir oyunçuya oxudur (oyunun öz musiqi faylları, xəritənin trigger_cdaudio-su kimi), istənilsə dövrə ilə; və ya dayandırır. Oyunçular onu yalnız oyunlarında saundtrek varsa eşidir (Steam-in Half-Life faylları ilə var).",
+      "more": "Treklər Half-Life saundtrekinindir, oyunun nömrələdiyi kimi nömrələnib (birincisi 2-dir). Səs oyunçunun öz musiqi səviyyəsidir (ayarlarda MP3 volume).",
+      "example": "Raund başlayanda «Saundtrek oxut» işə düşür.",
       "in": {
         "exec": {
           "help": "Bu düyünü işə salır."
+        },
+        "player": {
+          "label": "Oyunçu (boş: hamı)",
+          "help": "Oyunçu (boş: hamı): oyunçu. İstəyə bağlı."
         }
       },
       "out": {
@@ -12219,58 +13795,185 @@
       },
       "params": {
         "do": {
-          "label": "Əməl"
+          "label": "Əməl",
+          "help": "Birini seçin: Oxut, Dayandır.",
+          "choices": {
+            "play": "Oxut",
+            "stop": "Dayandır"
+          }
+        },
+        "track": {
+          "label": "Trek",
+          "help": "Birini seçin: 2: Adrenaline Horror, 3: Vague Voices, 4: Klaxon Beat, 5: Space Ocean, 6: Cavern Ambiance, 7: Apprehensive Short, 8: Bass String Short, 9: Hurricane Strings, 10: Diabolical Adrenaline Guitar, 11: Valve Theme (long), 12: Nepal Monastery, 13: Alien Shock və daha 15 trek.",
+          "choices": {
+            "2": "2: Adrenaline Horror",
+            "3": "3: Vague Voices",
+            "4": "4: Klaxon Beat",
+            "5": "5: Space Ocean",
+            "6": "6: Cavern Ambiance",
+            "7": "7: Apprehensive Short",
+            "8": "8: Bass String Short",
+            "9": "9: Hurricane Strings",
+            "10": "10: Diabolical Adrenaline Guitar",
+            "11": "11: Valve Theme (long)",
+            "12": "12: Nepal Monastery",
+            "13": "13: Alien Shock",
+            "14": "14: Sirens in the Distance",
+            "15": "15: Nuclear Mission Jam",
+            "16": "16: Scared Confusion Short",
+            "17": "17: Drums and Riffs",
+            "18": "18: Hard Technology Rock",
+            "19": "19: Steam in the Pipes",
+            "20": "20: Electric Guitar Ambience",
+            "21": "21: Dimensionless Deepness",
+            "22": "22: Military Precision",
+            "23": "23: Jungle Drums",
+            "24": "24: Traveling Through Limbo",
+            "25": "25: Credits / Closing Theme",
+            "26": "26: Threatening Short",
+            "27": "27: Dark Piano Short",
+            "28": "28: Sharp Fear Short"
+          }
         },
         "loop": {
+          "label": "Dövrə",
           "help": "Açıq və ya bağlı."
         }
       }
     },
     "in~pressed": {
+      "title": "Oyunçu oyun düyməsini basdı",
+      "help": "Oyunçu oyunun tanıdığı düyməni basanda (və ya buraxanda) işə düşür: atəş, sağ klik, istifadə, tullanma, çömbəlmə, yenidən doldurma, yeriş və ya hərəkət düyməsi. Oyunçunun etdiyi hər şey kimi onun pingi ilə gəlir. «Yalnız bu oyunçu»: yalnız bir oyunçunu dinləmək üçün oyunçu (dəyişəndən) qoşun. «Botlar da daxil»: botlar da düymə basır.",
+      "more": "Öz oyununuzda, listen serverdə və ayrıca Linux serverində eyni işləyir: server düyməni oyunçunun oyunu göndərəndə görür, ona görə o, oyunçunun pingi ilə gəlir (100 ms pingli oyunçunun basması təxminən 100 ms sonra görünür). Yalnız oyunun özündə olan düymələr: atəş, sağ klik, istifadə, tullanma, çömbəlmə, yenidən doldurma, yeriş və hərəkət düymələri. Başqa istənilən düymə üçün «Oyunçu əmri» düyününü işlədin (oyunçular düyməni ona bind edir). «Botlar da daxil»: botlar da düymə basır (standart olaraq açıq); yalnız insanların işə sala biləcəyi şey üçün işarəni götürün.",
+      "cost": "Hər server kadrında hər oyunçunun düymələri yoxlanılır, yalnız rejimdə bu düyün varsa; axın yalnız basılanda işə düşür.",
+      "example": "«Oyunçu oyun düyməsini basdı» düyünü verdiyi hər şeyi server konsoluna yazır.",
+      "in": {
+        "only": {
+          "label": "Yalnız bu oyunçu",
+          "help": "Dinləniləcək oyunçu (dəyişəndən, seçiləndə təyin olunur): başqalarının basması onu işə salmır. Qoşulmayıbsa: hamınınkı."
+        }
+      },
       "out": {
         "then": {
           "help": "Bitəndə davam edir."
         },
         "player": {
-          "label": "Oyunçu"
+          "label": "Oyunçu",
+          "help": "Kim basdı."
+        },
+        "button": {
+          "label": "Düymə",
+          "help": "Hansı düymə, adı ilə: attack, attack2, use, jump, duck, reload, walk, forward, back, left, right."
         }
       },
       "params": {
+        "button": {
+          "label": "Düymə",
+          "help": "Birini seçin: Hücum (atəş), Hücum 2 (sağ klik), İstifadə (E), Tullan, Çömbəl, Yenidən doldur, Yeriş (Shift), İrəli, Geri, Sola, Sağa, Bunlardan istənilən.",
+          "choices": {
+            "attack": "Hücum (atəş)",
+            "attack2": "Hücum 2 (sağ klik)",
+            "use": "İstifadə (E)",
+            "jump": "Tullan",
+            "duck": "Çömbəl",
+            "reload": "Yenidən doldur",
+            "walk": "Yeriş (Shift)",
+            "forward": "İrəli",
+            "back": "Geri",
+            "left": "Sola",
+            "right": "Sağa",
+            "any": "Bunlardan istənilən"
+          }
+        },
+        "when": {
+          "label": "Nə vaxt",
+          "help": "Birini seçin: Basıldı, Buraxıldı.",
+          "choices": {
+            "pressed": "Basıldı",
+            "released": "Buraxıldı"
+          }
+        },
         "bots": {
+          "label": "Botlar da daxil",
           "help": "Açıq və ya bağlı."
         }
       }
     },
     "in~holding": {
+      "title": "Düyməni basılı saxlayırmı?",
+      "help": "Oyunçu bu düyməni indi basılı saxlayırmı? (Serverə çatan: onun ekranından pingi qədər geri qalır.)",
+      "more": "Serverə çatan vəziyyətdir, ona görə oyunçunun ekranından pingi qədər geri qalır. Atəş və ya çömbəlmənin indi basılı olub-olmadığını soruşmaq üçün onu artıq işləyən axında (taymer, «Hər tikdə») işlədin.",
+      "example": "Oyunçu spawn olanda «Düyməni basılı saxlayırmı?» oxunur və server konsoluna yazılır.",
       "in": {
         "player": {
           "label": "Oyunçu",
           "help": "Oyunçu. Kabel qoşulmalıdır."
         }
+      },
+      "out": {
+        "out": {
+          "label": "Basılı saxlayır",
+          "help": "Basılı saxlayır: bəli və ya xeyr."
+        }
+      },
+      "params": {
+        "button": {
+          "label": "Düymə",
+          "help": "Birini seçin: Hücum (atəş), Hücum 2 (sağ klik), İstifadə (E), Tullan, Çömbəl, Yenidən doldur, Yeriş (Shift), İrəli, Geri, Sola, Sağa.",
+          "choices": {
+            "attack": "Hücum (atəş)",
+            "attack2": "Hücum 2 (sağ klik)",
+            "use": "İstifadə (E)",
+            "jump": "Tullan",
+            "duck": "Çömbəl",
+            "reload": "Yenidən doldur",
+            "walk": "Yeriş (Shift)",
+            "forward": "İrəli",
+            "back": "Geri",
+            "left": "Sola",
+            "right": "Sağa"
+          }
+        }
       }
     },
     "in~command": {
+      "title": "Oyunçu əmri",
+      "help": "Oyunçu rejimin adlandırdığı konsol əmrini (ls_ və hərflər, məsələn ls_dash) işlədəndə işə düşür: istənilən düyməni ona bind edə bilər (bind f \"ls_dash\"). «Arqumentlər» sətrin qalanıdır, yalnız mətn kimi: heç vaxt icra olunmur. Hər oyunçu onu saniyədə ən çox bir neçə dəfə işlədə bilər (rejimin «Limitlər» ayarlarında: Saniyədə «Oyunçu əmri» istifadəsi).",
+      "more": "Oyunda düyməsi olmayan klaviş (F, G, siçan düyməsi) də axın başlada bilər: əmrə ad verin (ls_ və hərflər, məsələn ls_dash), oyunçular da konsolda ona düymə bind etsin (bind f \"ls_dash\"); «Oyunçuya bind göstər» onlara sətri göstərir. «Arqumentlər» əmrdən sonra gələn hər şeydir, yalnız mətn kimi: rejim onu oxuya bilər, amma heç vaxt əmr kimi icra olunmur. Saniyədə «Oyunçu əmri» istifadəsi (hər oyunçu) basılı saxlanan və ya skriptli düymənin serveri boğmasına imkan vermir: rejimin «Limitlər» qrupunda ayar, başlanğıcda 5 (20-dən çox olanda yoxlamalar xəbərdarlıq edir).",
+      "risk": "Quruluşca təhlükəsizdir: əmrin adı yalnız ls_ və hərflər ola bilər (heç vaxt oyunun öz əmrlərindən biri yox), arqumentlər isə heç vaxt icra olunmur.",
+      "example": "«Oyunçu əmri» düyünü verdiyi hər şeyi server konsoluna yazır.",
       "out": {
         "then": {
           "help": "Bitəndə davam edir."
         },
         "player": {
-          "label": "Oyunçu"
+          "label": "Oyunçu",
+          "help": "Əmri kim işlətdi."
         },
         "args": {
-          "label": "Arqumentlər"
+          "label": "Arqumentlər",
+          "help": "Sətrin qalanı, mətn kimi (yoxdursa boş)."
         }
       },
       "params": {
         "command": {
+          "label": "Əmr (ls_...)",
           "help": "Xəritənin və ya oyunun tanıdığı ad (hərflər, rəqəmlər, _ . -)."
         }
       }
     },
     "in~tell_bind": {
+      "title": "Oyunçuya bind göstər",
+      "help": "«Oyunçu əmri» düyünü üçün düyməni necə bind etməyi göstərir: konsolda yazılacaq sətir (bind f \"ls_dash\"). Onun üçün heç nə bind edilmir: oyun serverə heç vaxt oyunçunun düymələrini dəyişməyə imkan vermir.",
+      "more": "Oyun serverə heç vaxt oyunçunun düymələrini dəyişməyə imkan vermir, ona görə bu yalnız nə yazmalı olduğunu deyir: sətri çatda göstərir. Onun üçün heç nə bind edilmir.",
+      "example": "Raund başlayanda «Oyunçuya bind göstər» işə düşür.",
       "in": {
         "exec": {
           "help": "Bu düyünü işə salır."
+        },
+        "player": {
+          "label": "Oyunçu (boş: hamı)",
+          "help": "Oyunçu (boş: hamı): oyunçu. İstəyə bağlı."
         }
       },
       "out": {
@@ -12280,26 +13983,35 @@
       },
       "params": {
         "key": {
+          "label": "Açar",
           "help": "Xəritənin və ya oyunun tanıdığı ad (hərflər, rəqəmlər, _ . -)."
         },
         "command": {
+          "label": "Əmr (ls_...)",
           "help": "Xəritənin və ya oyunun tanıdığı ad (hərflər, rəqəmlər, _ . -)."
         }
       }
     },
     "cd~start": {
+      "title": "Gözləmə vaxtını başlat",
+      "help": "Adı ilə (məsələn dash) gözləmə vaxtını «Saniyə» qədər başladır: hər oyunçu, hər komanda və ya hamı üçün. Bitənə qədər «Hazırdırmı?» «xeyr» deyir.",
+      "more": "Hər bacarıq adına bir gözləmə vaxtı: hər oyunçu, hər komanda üçün və ya hamıya bir. Bacarıq işlədiləndə başladın, yenidən işləməyə qoymazdan əvvəl «Hazırdırmı?» ilə yoxlayın. Oyunçu çıxanda onun gözləmə vaxtları sıfırlanır; yeni xəritə hamısını sıfırlayır.",
+      "example": "Raund başlayanda «Gözləmə vaxtını başlat» işə düşür.",
       "in": {
         "exec": {
           "help": "Bu düyünü işə salır."
         },
         "player": {
-          "label": "Oyunçu"
+          "label": "Oyunçu",
+          "help": "Kimin gözləmə vaxtı («Kim üçün»: hər oyunçu)."
         },
         "team": {
-          "label": "Komanda"
+          "label": "Komanda",
+          "help": "Hansı komandanın gözləmə vaxtı («Kim üçün»: hər komanda)."
         },
         "secs": {
-          "label": "Saniyə"
+          "label": "Saniyə",
+          "help": "Yenidən hazır olana qədər nə qədər vaxt."
         }
       },
       "out": {
@@ -12309,14 +14021,28 @@
       },
       "params": {
         "name": {
+          "label": "Bacarıq",
           "help": "Xəritənin və ya oyunun tanıdığı ad (hərflər, rəqəmlər, _ . -)."
         },
+        "scope": {
+          "label": "Kim üçün",
+          "help": "Birini seçin: Hər oyunçu, Hər komanda, Hamı (hamıya bir).",
+          "choices": {
+            "player": "Hər oyunçu",
+            "team": "Hər komanda",
+            "global": "Hamı (hamıya bir)"
+          }
+        },
         "secs": {
-          "label": "Saniyə"
+          "label": "Saniyə",
+          "help": "0 ilə 86.400 arası ədəd. Eyni adlı pinə kabel qoşulubsa, onun dəyəri işlədilir."
         }
       }
     },
     "cd~ready": {
+      "title": "Hazırdırmı?",
+      "help": "Bu bacarığın gözləmə vaxtı bitibmi (və ya heç başlamayıb)?",
+      "example": "Raund başlayanda «Hazırdırmı?» oxunur və server konsoluna yazılır.",
       "in": {
         "player": {
           "label": "Oyunçu",
@@ -12327,13 +14053,33 @@
           "help": "Komanda. İstəyə bağlı."
         }
       },
+      "out": {
+        "out": {
+          "label": "Hazır",
+          "help": "Hazır: bəli və ya xeyr."
+        }
+      },
       "params": {
         "name": {
+          "label": "Bacarıq",
           "help": "Xəritənin və ya oyunun tanıdığı ad (hərflər, rəqəmlər, _ . -)."
+        },
+        "scope": {
+          "label": "Kim üçün",
+          "help": "Birini seçin: Hər oyunçu, Hər komanda, Hamı (hamıya bir).",
+          "choices": {
+            "player": "Hər oyunçu",
+            "team": "Hər komanda",
+            "global": "Hamı (hamıya bir)"
+          }
         }
       }
     },
     "cd~left": {
+      "title": "Qalan gözləmə vaxtı",
+      "help": "Bu bacarığın gözləmə vaxtı bitənə qədər saniyələr (hazırdırsa 0).",
+      "more": "HUD sətri üçün yaxşıdır (Dash 3 s-dən sonra hazırdır).",
+      "example": "Raund başlayanda «Qalan gözləmə vaxtı» oxunur və server konsoluna yazılır.",
       "in": {
         "player": {
           "label": "Oyunçu",
@@ -12352,11 +14098,24 @@
       },
       "params": {
         "name": {
+          "label": "Bacarıq",
           "help": "Xəritənin və ya oyunun tanıdığı ad (hərflər, rəqəmlər, _ . -)."
+        },
+        "scope": {
+          "label": "Kim üçün",
+          "help": "Birini seçin: Hər oyunçu, Hər komanda, Hamı (hamıya bir).",
+          "choices": {
+            "player": "Hər oyunçu",
+            "team": "Hər komanda",
+            "global": "Hamı (hamıya bir)"
+          }
         }
       }
     },
     "cd~reset": {
+      "title": "Gözləmə vaxtını sıfırla",
+      "help": "Gözləmə vaxtını indi bitirir (bacarıq yenə hazırdır).",
+      "example": "Raund başlayanda «Gözləmə vaxtını sıfırla» işə düşür.",
       "in": {
         "exec": {
           "help": "Bu düyünü işə salır."
@@ -12377,42 +14136,68 @@
       },
       "params": {
         "name": {
+          "label": "Bacarıq",
           "help": "Xəritənin və ya oyunun tanıdığı ad (hərflər, rəqəmlər, _ . -)."
+        },
+        "scope": {
+          "label": "Kim üçün",
+          "help": "Birini seçin: Hər oyunçu, Hər komanda, Hamı (hamıya bir).",
+          "choices": {
+            "player": "Hər oyunçu",
+            "team": "Hər komanda",
+            "global": "Hamı (hamıya bir)"
+          }
         }
       }
     },
     "item~picked_up": {
+      "title": "Götürdü",
+      "help": "Oyunçu yerdən silah və ya əşya götürəndə işə düşür (alanda və ya rejim verəndə yox). «Əşya» onun qısa adıdır: ak47, kevlar, hegrenade...",
+      "more": "Yerdən silahlar və qumbaralar (atılmışlar və ya xəritənin cəbbəxanası) və xəritənin cəbbəxanasından zireh. Alınan, rejimin verdiyi və ya spawn-da paylananlar yox.",
+      "example": "«Götürdü» düyünü verdiyi hər şeyi server konsoluna yazır.",
       "out": {
         "then": {
           "help": "Bitəndə davam edir."
         },
         "player": {
-          "label": "Oyunçu"
+          "label": "Oyunçu",
+          "help": "Kim götürdü."
         },
         "item": {
-          "label": "Əşya"
+          "label": "Əşya",
+          "help": "Onun qısa adı: ak47, deagle, hegrenade, kevlar."
         }
       }
     },
     "item~dropped": {
+      "title": "Yerə atdı",
+      "help": "Oyunçu silahı yerə atanda işə düşür (G və ya rejim atdıranda). «Ölümdə də»: ölən oyunçunun silahı düşəndə də.",
+      "example": "«Yerə atdı» düyünü verdiyi hər şeyi server konsoluna yazır.",
       "out": {
         "then": {
           "help": "Bitəndə davam edir."
         },
         "player": {
-          "label": "Oyunçu"
+          "label": "Oyunçu",
+          "help": "Kim atdı."
         },
         "weapon": {
-          "label": "Silah"
+          "label": "Silah",
+          "help": "Onun qısa adı: ak47, deagle, c4."
         }
       },
       "params": {
         "death": {
+          "label": "Ölümdə də",
           "help": "Açıq və ya bağlı."
         }
       }
     },
     "wpn~infinite_ammo": {
+      "title": "Sonsuz patron",
+      "help": "Oyunçunun patronunu dolu saxlayır: daraq (yenidən doldurmadan), ehtiyat patron və ya hər ikisi. «Ölümdə sıfırla»: öləndə normala qayıdır.",
+      "more": "Daraq: hər atəş gülləni geri qoyur, ona görə heç vaxt yenidən doldurmurlar. Ehtiyat patron: dəyişən kimi o silahın daşıya biləcəyi maksimuma qədər doldurulur. Hər silahla işləyir; qumbaralar patron deyil.",
+      "example": "Oyunçu spawn olanda «Sonsuz patron» işə düşür.",
       "in": {
         "exec": {
           "help": "Bu düyünü işə salır."
@@ -12432,12 +14217,27 @@
           "label": "Açıq",
           "help": "Açıq və ya bağlı."
         },
+        "what": {
+          "label": "Dolu saxla",
+          "help": "Birini seçin: Daraq, Ehtiyat patron, Hər ikisi.",
+          "choices": {
+            "clip": "Daraq",
+            "reserve": "Ehtiyat patron",
+            "both": "Hər ikisi"
+          }
+        },
         "reset": {
+          "label": "Ölümdə sıfırla",
           "help": "Açıq və ya bağlı."
         }
       }
     },
     "wpn~fire_rate": {
+      "title": "Atəş tempi",
+      "help": "Oyunçunun silahlarını daha sürətli (2 = iki dəfə sürətli) və ya yavaş (0,5 = yarı) atəş açdırır. 1 normaldır. «Ölümdə sıfırla»: öləndə 1-ə qayıdır.",
+      "more": "Hər atəşdən sonra atəşlər arasındakı vaxtı dəyişir, ona görə hər silahın öz sürətini izləyir (2 AK-47-ni iki dəfə sürətli atdırır). Çox yüksək dəyərlər qəribə görünə bilər: animasiyalar silahın özününküdür.",
+      "cost": "Hər silahın atəşinə hook, yalnız rejimdə silah tənzimləmə düyünü varsa.",
+      "example": "Oyunçu spawn olanda «Atəş tempi» işə düşür.",
       "in": {
         "exec": {
           "help": "Bu düyünü işə salır."
@@ -12445,6 +14245,10 @@
         "player": {
           "label": "Oyunçu",
           "help": "Oyunçu. Kabel qoşulmalıdır."
+        },
+        "mult": {
+          "label": "Əmsal",
+          "help": "Əmsal: ədəd. Boş qalsa, ayardakı dəyər işlədilir."
         }
       },
       "out": {
@@ -12454,14 +14258,20 @@
       },
       "params": {
         "mult": {
+          "label": "Əmsal",
           "help": "0,1 ilə 10 arası ədəd. Eyni adlı pinə kabel qoşulubsa, onun dəyəri işlədilir."
         },
         "reset": {
+          "label": "Ölümdə sıfırla",
           "help": "Açıq və ya bağlı."
         }
       }
     },
     "wpn~recoil": {
+      "title": "Geri təpmə",
+      "help": "Oyunçu atəş açanda baxışının nə qədər tullandığını dəyişir: 0 yox, 0,5 yarı, 1 normal, 2 iki qat. «Ölümdə sıfırla»: öləndə 1-ə qayıdır.",
+      "more": "Hər atəşin verdiyi baxış təkanını dəyişir. Səpələnmə (güllələrin hara getdiyi) oyunun özününküdür və dəyişmir.",
+      "example": "Oyunçu spawn olanda «Geri təpmə» işə düşür.",
       "in": {
         "exec": {
           "help": "Bu düyünü işə salır."
@@ -12469,6 +14279,10 @@
         "player": {
           "label": "Oyunçu",
           "help": "Oyunçu. Kabel qoşulmalıdır."
+        },
+        "mult": {
+          "label": "Əmsal",
+          "help": "Əmsal: ədəd. Boş qalsa, ayardakı dəyər işlədilir."
         }
       },
       "out": {
@@ -12478,18 +14292,29 @@
       },
       "params": {
         "mult": {
+          "label": "Əmsal",
           "help": "0 ilə 5 arası ədəd. Eyni adlı pinə kabel qoşulubsa, onun dəyəri işlədilir."
         },
         "reset": {
+          "label": "Ölümdə sıfırla",
           "help": "Açıq və ya bağlı."
         }
       }
     },
     "save~text_get": {
+      "title": "Saxlanmış mətn",
+      "help": "Bu oyunçu üçün xəritələr, restartlar və çökmələr arasında saxlanılan mətn (təyin olunana qədər boş). Hər rejimin öz faylı var.",
+      "example": "Oyunçu spawn olanda «Saxlanmış mətn» oxunur və server konsoluna yazılır.",
       "in": {
         "player": {
           "label": "Oyunçu",
           "help": "Oyunçu. Kabel qoşulmalıdır."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Mətn",
+          "help": "Mətn."
         }
       },
       "params": {
@@ -12500,6 +14325,10 @@
       }
     },
     "save~text_set": {
+      "title": "Mətni saxla",
+      "help": "Bu oyunçu üçün mətni xəritələr və restartlar arasında saxlayır (63 hərfə qədər).",
+      "more": "Rejimin öz faylında, «Saxlanmış dəyər» düyününün dəyərləri ilə yanaşı saxlanılır (5 saniyə ərzində və xəritənin sonunda yazılır; çökmə bütöv bir fayl qoyur). Oyunçular Steam ID-ləri ilə, botlar və LAN oyunçuları adları ilə tanınır.",
+      "example": "Oyunçu spawn olanda «Mətni saxla» işə düşür.",
       "in": {
         "exec": {
           "help": "Bu düyünü işə salır."
@@ -12530,12 +14359,18 @@
       }
     },
     "save~server_get": {
+      "title": "Server dəyəri",
+      "help": "Bütün server üçün (hər oyunçu üçün yox) xəritələr və restartlar arasında saxlanılan dəyər: ədəd və mətn (təyin olunana qədər 0 və ya boş).",
+      "more": "Oyunçuya yox, serverə aid şeylər üçün: rekord vaxt və onu kimin qoyduğu, xəritələr boyu oynanılan raundların sayğacı.",
+      "example": "Raund başlayanda «Server dəyəri» oxunur və server konsoluna yazılır.",
       "out": {
         "out": {
-          "label": "Ədəd"
+          "label": "Ədəd",
+          "help": "Saxlanmış ədəd (təyin olunana qədər 0)."
         },
         "text": {
-          "label": "Mətn"
+          "label": "Mətn",
+          "help": "Saxlanmış mətn (təyin olunana qədər boş)."
         }
       },
       "params": {
@@ -12546,15 +14381,20 @@
       }
     },
     "save~server_set": {
+      "title": "Server dəyərini təyin et",
+      "help": "Bütün server üçün ədədi və ya mətni xəritələr və restartlar arasında saxlayır.",
+      "example": "Raund başlayanda «Server dəyərini təyin et» işə düşür.",
       "in": {
         "exec": {
           "help": "Bu düyünü işə salır."
         },
         "value": {
+          "label": "Ədəd",
           "help": "Ədəd. Boş qalsa, ayardakı dəyər işlədilir."
         },
         "text": {
-          "label": "Mətn"
+          "label": "Mətn",
+          "help": "Mətn. İstəyə bağlı."
         }
       },
       "out": {
@@ -12566,10 +14406,27 @@
         "key": {
           "label": "Ad",
           "help": "Xəritənin və ya oyunun tanıdığı ad (hərflər, rəqəmlər, _ . -)."
+        },
+        "what": {
+          "label": "Saxla",
+          "help": "Birini seçin: Ədədi, Mətni.",
+          "choices": {
+            "number": "Ədədi",
+            "text": "Mətni"
+          }
+        },
+        "value": {
+          "label": "Ədəd",
+          "help": "-1e+08 ilə 1e+08 arası ədəd. Eyni adlı pinə kabel qoşulubsa, onun dəyəri işlədilir."
         }
       }
     },
     "save~top": {
+      "title": "Ən yaxşı oyunçular",
+      "help": "Saxlanmış dəyərə («Saxlanmış dəyər» düyününün adı) görə ən yaxşı oyunçular, ən yüksək və ya ən aşağı birinci, oflayn oyunçular da (saxlama faylı onların adlarını saxlayır): «Hər dəfə» hər yer üçün «Yer», «Ad» və «Dəyər» ilə bir dəfə, sonra «Sonra» işə düşür. Neçə yer: rejimin «Limitlər» ayarlarında «Ən yaxşı oyunçular» yerləri (başlanğıcda 10).",
+      "more": "Bir saxlanmış dəyərin (adına görə) hər oyunçu üçün qiymətini saxlama faylından oxuyur, ona görə serverdə olmayan oyunçular da sayılır, son görüldükləri adla. «Hər dəfə» hər yer üçün bir dəfə, ən yaxşısı birinci işə düşür. Neçə yer — «Ən yaxşı oyunçular» yerləri, rejimin «Limitlər» qrupunda ayar, başlanğıcda 10 (50-dən çox olanda yoxlamalar xəbərdarlıq edir).",
+      "cost": "Hər işə düşəndə bütün saxlama faylını gəzir: onu arabir işə salın (raundun əvvəli, çat əmri), hər tikdə yox.",
+      "example": "Raund başlayanda «Ən yaxşı oyunçular» işə düşür və nəticəsi yazılır.",
       "in": {
         "exec": {
           "help": "Bu düyünü işə salır."
@@ -12580,11 +14437,17 @@
           "label": "Hər dəfə",
           "help": "Hər element üçün bir dəfə işə düşür."
         },
+        "rank": {
+          "label": "Yer",
+          "help": "Yer: ən yaxşı üçün 1."
+        },
         "name": {
-          "label": "Ad"
+          "label": "Ad",
+          "help": "Son görüldüyü ad (botlar və LAN oyunçuları: saxlandıqları ad)."
         },
         "value": {
-          "label": "Dəyər"
+          "label": "Dəyər",
+          "help": "Onun saxlanmış dəyəri."
         },
         "then": {
           "label": "Sonra",
@@ -12593,14 +14456,24 @@
       },
       "params": {
         "key": {
+          "label": "Saxlanmış dəyər",
           "help": "Xəritənin və ya oyunun tanıdığı ad (hərflər, rəqəmlər, _ . -)."
         },
         "order": {
-          "label": "Sıra"
+          "label": "Sıra",
+          "help": "Birini seçin: Ən yüksək birinci, Ən aşağı birinci.",
+          "choices": {
+            "high": "Ən yüksək birinci",
+            "low": "Ən aşağı birinci"
+          }
         }
       }
     },
     "ent~bone_pos": {
+      "title": "Sümüyün mövqeyini al",
+      "help": "Oyunçunun və ya istənilən model entity-sinin skeletindəki sümüyün (məsələn Bip01 R Hand və ya Bip01 Head) indi harada olduğu və hansı tərəfə yönəldiyi. «Model» yalnız sümüklərin siyahısı üçündür; sümük entity-nin həqiqi modelində adına görə axtarılır və belə sümük yoxdursa, «Tapıldı» «Xeyr» olur. Mövqelər serverin animasiyasını izləyir: yaxındır, piksel dəqiqliyində deyil.",
+      "more": "Sümük hər dəfə entity-nin öz modelində adına görə tapılır (serverdə oyunçu, hansı skini geyinməsindən asılı olmayaraq, models/player.mdl-dir), ona görə bir düyün hər oyunçu üçün işləyir. Server modeli öz animasiyası ilə qoyur, bu da oyunçuların gördüyünə yaxındır, amma dəqiq deyil.",
+      "example": "Raund başlayanda «Sümüyün mövqeyini al» oxunur və server konsoluna yazılır.",
       "in": {
         "ent": {
           "label": "Entity",
@@ -12613,19 +14486,30 @@
           "help": "Mövqe."
         },
         "angles": {
-          "label": "Bucaqlar"
+          "label": "Bucaqlar",
+          "help": "Sümüyün pitch, yaw və roll bucaqları."
         },
         "found": {
-          "label": "Tapıldı"
+          "label": "Tapıldı",
+          "help": "Entity-nin modelində bu adda sümük yoxdursa və ya studio model deyilsə «xeyr»."
         }
       },
       "params": {
+        "model": {
+          "label": "Model (siyahı üçün)",
+          "help": "Oyun qovluğunda fayl, məsələn models/w_c4.mdl və ya ambience/thunder_clap.wav."
+        },
         "bone": {
+          "label": "Sümük",
           "help": "Bu rejimin öz hissələrindən seçilir."
         }
       }
     },
     "ent~attachment_pos": {
+      "title": "Bağlantı nöqtəsinin mövqeyini al",
+      "help": "Entity modelinin bağlantı nöqtəsinin (silahın lüləsi, əl; modellər onları 0-dan 3-ə nömrələyir) indi harada olduğu və bucaqları. «Model» yalnız siyahı üçündür; entity-nin həqiqi modelində belə bağlantı nöqtəsi yoxdursa, «Tapıldı» «Xeyr» olur. Mövqelər serverin animasiyasını izləyir: yaxındır, piksel dəqiqliyində deyil.",
+      "more": "Bağlantı nöqtələri modelin sabit nöqtələridir (silahın lüləsi və gilizin atıldığı yer, əl): çoxunun adı yoxdur, ona görə siyahı hər birinin nömrəsini və oturduğu sümüyü göstərir.",
+      "example": "Raund başlayanda «Bağlantı nöqtəsinin mövqeyini al» oxunur və server konsoluna yazılır.",
       "in": {
         "ent": {
           "label": "Entity",
@@ -12638,22 +14522,36 @@
           "help": "Mövqe."
         },
         "angles": {
-          "label": "Bucaqlar"
+          "label": "Bucaqlar",
+          "help": "Bucaqlar: dərəcə ilə bucaqlar (pitch, yaw, roll)."
         },
         "found": {
-          "label": "Tapıldı"
+          "label": "Tapıldı",
+          "help": "Entity-nin modelində daha az bağlantı nöqtəsi varsa və ya studio model deyilsə «xeyr»."
         }
       },
       "params": {
+        "model": {
+          "label": "Model (siyahı üçün)",
+          "help": "Oyun qovluğunda fayl, məsələn models/w_c4.mdl və ya ambience/thunder_clap.wav."
+        },
         "attachment": {
+          "label": "Bağlantı nöqtəsi",
           "help": "Bu rejimin öz hissələrindən seçilir."
         }
       }
     },
     "col~semiclip": {
+      "title": "Oyunçular bir-birinin içindən keçsin",
+      "help": "Oyunçulara bir-birinin içindən keçməyə imkan verir (semiclip): heç kim, hamı, yalnız komanda yoldaşları və ya seçilmiş oyunçular (hər qoşulan oyunçu açıq və ya bağlı təyin olunur; seçilmiş oyunçu hamının içindən keçir). Güllələr yenə dəyir. Söndürmək başqasının içində qalan hər kəsi azad edir. Botlar adi qaydada yol tapır.",
+      "example": "Raund başlayanda «Oyunçular bir-birinin içindən keçsin» işə düşür.",
       "in": {
         "exec": {
           "help": "Bu düyünü işə salır."
+        },
+        "player": {
+          "label": "Oyunçu (seçilmiş oyunçular)",
+          "help": "Oyunçu (seçilmiş oyunçular): oyunçu. İstəyə bağlı."
         }
       },
       "out": {
@@ -12663,16 +14561,25 @@
       },
       "params": {
         "mode": {
+          "label": "Kim",
+          "help": "Birini seçin: Heç kim (bağlı), Hamı, Yalnız komanda yoldaşları, Seçilmiş oyunçular.",
           "choices": {
-            "all": "Hamı"
+            "off": "Heç kim (bağlı)",
+            "all": "Hamı",
+            "team": "Yalnız komanda yoldaşları",
+            "chosen": "Seçilmiş oyunçular"
           }
         },
         "on": {
+          "label": "Bu oyunçu içindən keçir (seçilmiş oyunçular)",
           "help": "Açıq və ya bağlı."
         }
       }
     },
     "col~set_solid": {
+      "title": "Entity toqquşmasını təyin et",
+      "help": "Prop, NPC və ya yaradılmış şeyin necə toqquşduğu: bərk (saxlayır və ona dəyir), trigger (şeylər içindən keçir, o toxunuşları yenə hiss edir) və ya keçilən (heç nə). Oyunçular üçün deyil (onlar üçün «Oyunçular bir-birinin içindən keçsin» var).",
+      "example": "Raund başlayanda «Entity toqquşmasını təyin et» işə düşür və nəticəsi yazılır.",
       "in": {
         "exec": {
           "help": "Bu düyünü işə salır."
@@ -12685,10 +14592,28 @@
       "out": {
         "then": {
           "help": "Bitəndə davam edir."
+        },
+        "ok": {
+          "label": "Edildi",
+          "help": "Edildi: bəli və ya xeyr."
+        }
+      },
+      "params": {
+        "kind": {
+          "label": "Toqquşma",
+          "help": "Birini seçin: Bərk, Trigger, Keçilən.",
+          "choices": {
+            "solid": "Bərk",
+            "trigger": "Trigger",
+            "none": "Keçilən"
+          }
         }
       }
     },
     "col~set_size": {
+      "title": "Entity ölçüsünü təyin et",
+      "help": "Entity-nin tutduğu qutu, origin-dən mins və maxs kimi (hər min öz max-ından aşağı). Oyunçular üçün deyil: onların qutusu oyunundur.",
+      "example": "Raund başlayanda «Entity ölçüsünü təyin et» işə düşür və nəticəsi yazılır.",
       "in": {
         "exec": {
           "help": "Bu düyünü işə salır."
@@ -12701,6 +14626,33 @@
       "out": {
         "then": {
           "help": "Bitəndə davam edir."
+        },
+        "ok": {
+          "label": "Edildi",
+          "help": "Edildi: bəli və ya xeyr."
+        }
+      },
+      "params": {
+        "minx": {
+          "label": "Min X",
+          "help": "-4096 ilə 4096 arası ədəd."
+        },
+        "miny": {
+          "label": "Min Y",
+          "help": "-4096 ilə 4096 arası ədəd."
+        },
+        "minz": {
+          "label": "Min Z",
+          "help": "-4096 ilə 4096 arası ədəd."
+        },
+        "maxx": {
+          "help": "-4096 ilə 4096 arası ədəd."
+        },
+        "maxy": {
+          "help": "-4096 ilə 4096 arası ədəd."
+        },
+        "maxz": {
+          "help": "-4096 ilə 4096 arası ədəd."
         }
       }
     },
@@ -12717,6 +14669,10 @@
       "out": {
         "then": {
           "help": "Bitəndə davam edir."
+        },
+        "ok": {
+          "label": "Edildi",
+          "help": "Edildi: bəli və ya xeyr."
         }
       },
       "params": {
@@ -12756,6 +14712,10 @@
       "out": {
         "then": {
           "help": "Bitəndə davam edir."
+        },
+        "ok": {
+          "label": "Edildi",
+          "help": "Edildi: bəli və ya xeyr."
         }
       },
       "params": {
@@ -13090,6 +15050,10 @@
         "exec": {
           "help": "Bu düyünü işə salır."
         },
+        "player": {
+          "label": "Oyunçu (boş: hamı)",
+          "help": "Oyunçu (boş: hamı): oyunçu. İstəyə bağlı."
+        },
         "value": {
           "label": "Dəyər",
           "help": "Dəyər. İstəyə bağlı."
@@ -13126,6 +15090,10 @@
       "in": {
         "exec": {
           "help": "Bu düyünü işə salır."
+        },
+        "player": {
+          "label": "Oyunçu (boş: hamı)",
+          "help": "Oyunçu (boş: hamı): oyunçu. İstəyə bağlı."
         },
         "value": {
           "label": "Dəyər",
@@ -13181,6 +15149,10 @@
         "exec": {
           "help": "Bu düyünü işə salır."
         },
+        "target": {
+          "label": "Oyunçu və ya entity",
+          "help": "Oyunçu və ya entity: entity (xəritədəki obyekt). Kabel qoşulmalıdır."
+        },
         "dir": {
           "label": "İstiqamət",
           "help": "İstiqamət: mövqe və ya istiqamət (X, Y, Z). İstəyə bağlı."
@@ -13200,6 +15172,9 @@
         },
         "lift": {
           "help": "0 ilə 1000 arası ədəd."
+        },
+        "how": {
+          "label": "Necə"
         }
       }
     },
@@ -13207,6 +15182,10 @@
       "in": {
         "exec": {
           "help": "Bu düyünü işə salır."
+        },
+        "player": {
+          "label": "Oyunçu (boş: hamı)",
+          "help": "Oyunçu (boş: hamı): oyunçu. İstəyə bağlı."
         }
       },
       "out": {
@@ -13322,6 +15301,7 @@
           "help": "Açıq və ya bağlı."
         },
         "loop": {
+          "label": "Dövrə",
           "help": "Açıq və ya bağlı."
         },
         "length": {
@@ -13448,6 +15428,13 @@
         "then": {
           "help": "Bitəndə davam edir."
         }
+      },
+      "params": {
+        "who": {
+          "choices": {
+            "team": "Yalnız komanda yoldaşları"
+          }
+        }
       }
     },
     "player~voice_override": {
@@ -13474,6 +15461,9 @@
         "player": {
           "label": "Oyunçu",
           "help": "Oyunçu. İstəyə bağlı."
+        },
+        "from": {
+          "label": "Haradan"
         }
       },
       "out": {
@@ -13559,6 +15549,9 @@
         "player": {
           "label": "Oyunçu",
           "help": "Oyunçu. Kabel qoşulmalıdır."
+        },
+        "more": {
+          "help": "Mətn. İstəyə bağlı."
         }
       },
       "out": {
@@ -13585,6 +15578,10 @@
         "npc": {
           "label": "NPC",
           "help": "NPC: entity (xəritədəki obyekt). Kabel qoşulmalıdır."
+        },
+        "to": {
+          "label": "Entity-yə",
+          "help": "Entity-yə: entity (xəritədəki obyekt). İstəyə bağlı."
         }
       },
       "out": {
@@ -13619,6 +15616,10 @@
         "then": {
           "help": "Bitəndə davam edir."
         },
+        "finished": {
+          "label": "Bitdi",
+          "help": "Sona çatanda işə düşür."
+        },
         "failed": {
           "label": "Alınmadı",
           "help": "Cəhdlər dayananda işə düşür."
@@ -13632,6 +15633,7 @@
           "label": "Sürət"
         },
         "loop": {
+          "label": "Dövrə",
           "help": "Açıq və ya bağlı."
         },
         "stay": {
@@ -13873,7 +15875,7 @@
           "label": "Əməl"
         },
         "sprite": {
-          "label": "Sprite",
+          "label": "Sprayt",
           "help": "Bu rejimin öz hissələrindən seçilir."
         },
         "secs": {
@@ -13913,7 +15915,7 @@
       },
       "params": {
         "sprite": {
-          "label": "Sprite",
+          "label": "Sprayt",
           "help": "Bu rejimin öz hissələrindən seçilir."
         },
         "scale": {
@@ -13931,6 +15933,7 @@
           "help": "Bu düyünü işə salır."
         },
         "from": {
+          "label": "Haradan",
           "help": "Haradan: mövqe və ya istiqamət (X, Y, Z). Kabel qoşulmalıdır."
         },
         "to": {
@@ -14003,6 +16006,10 @@
       "in": {
         "exec": {
           "help": "Bu düyünü işə salır."
+        },
+        "player": {
+          "label": "Oyunçu (boş: hamı)",
+          "help": "Oyunçu (boş: hamı): oyunçu. İstəyə bağlı."
         }
       },
       "out": {
@@ -14015,6 +16022,10 @@
       "in": {
         "exec": {
           "help": "Bu düyünü işə salır."
+        },
+        "player": {
+          "label": "Oyunçu (boş: hamı)",
+          "help": "Oyunçu (boş: hamı): oyunçu. İstəyə bağlı."
         }
       },
       "out": {
@@ -14581,7 +16592,8 @@
       },
       "out": {
         "out": {
-          "label": "Oyunçular"
+          "label": "Oyunçular",
+          "help": "Oyunçular: oyunçu siyahısı."
         }
       },
       "params": {
@@ -14605,6 +16617,9 @@
         "out": {
           "label": "Oyunçu",
           "help": "Oyunçu."
+        },
+        "dist": {
+          "help": "Məsafə: ədəd."
         }
       },
       "params": {
@@ -14647,6 +16662,9 @@
         "out": {
           "label": "Entity",
           "help": "Entity."
+        },
+        "dist": {
+          "help": "Məsafə: ədəd."
         }
       },
       "params": {
@@ -14660,8 +16678,16 @@
         "a": {
           "label": "A"
         },
+        "a_pos": {
+          "label": "Və ya A nöqtəsi",
+          "help": "Və ya A nöqtəsi: mövqe və ya istiqamət (X, Y, Z). İstəyə bağlı."
+        },
         "b": {
           "label": "B"
+        },
+        "b_pos": {
+          "label": "Və ya B nöqtəsi",
+          "help": "Və ya B nöqtəsi: mövqe və ya istiqamət (X, Y, Z). İstəyə bağlı."
         }
       },
       "out": {
@@ -14690,16 +16716,25 @@
       },
       "out": {
         "index": {
-          "label": "İndeks"
+          "label": "İndeks",
+          "help": "İndeks: ədəd."
         },
         "item": {
-          "label": "Əşya"
+          "label": "Əşya",
+          "help": "Element: «Tərkib» ayarında seçilən tip."
+        }
+      },
+      "params": {
+        "of": {
+          "label": "Tərkib",
+          "help": "Hansı növ dəyərləri saxlayır."
         }
       }
     },
     "math~map_range": {
       "in": {
         "a": {
+          "label": "Dəyər",
           "help": "Dəyər: ədəd. Boş qalsa, ayardakı dəyər işlədilir."
         }
       },
@@ -14711,6 +16746,7 @@
       },
       "params": {
         "a": {
+          "label": "Dəyər",
           "help": "-100.000 ilə 100.000 arası ədəd. Eyni adlı pinə kabel qoşulubsa, onun dəyəri işlədilir."
         },
         "in_min": {
@@ -14747,11 +16783,23 @@
       }
     },
     "math~atan2": {
+      "in": {
+        "y": {
+          "label": "Y",
+          "help": "Y: ədəd. Boş qalsa, ayardakı dəyər işlədilir."
+        },
+        "x": {
+          "label": "X",
+          "help": "X: ədəd. Boş qalsa, ayardakı dəyər işlədilir."
+        }
+      },
       "params": {
         "y": {
+          "label": "Y",
           "help": "-100.000 ilə 100.000 arası ədəd. Eyni adlı pinə kabel qoşulubsa, onun dəyəri işlədilir."
         },
         "x": {
+          "label": "X",
           "help": "-100.000 ilə 100.000 arası ədəd. Eyni adlı pinə kabel qoşulubsa, onun dəyəri işlədilir."
         }
       }
@@ -14815,6 +16863,15 @@
         "a": {
           "label": "Mətn",
           "help": "Mətn. Kabel qoşulmalıdır."
+        },
+        "find": {
+          "help": "Axtar: mətn. Boş qalsa, ayardakı dəyər işlədilir."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Mətn",
+          "help": "Mətn."
         }
       },
       "params": {
@@ -14832,6 +16889,12 @@
           "label": "Mətn",
           "help": "Mətn. Kabel qoşulmalıdır."
         }
+      },
+      "out": {
+        "out": {
+          "label": "Mətn",
+          "help": "Mətn."
+        }
       }
     },
     "text~upper": {
@@ -14839,6 +16902,12 @@
         "a": {
           "label": "Mətn",
           "help": "Mətn. Kabel qoşulmalıdır."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Mətn",
+          "help": "Mətn."
         }
       }
     },
@@ -14848,6 +16917,12 @@
           "label": "Mətn",
           "help": "Mətn. Kabel qoşulmalıdır."
         }
+      },
+      "out": {
+        "out": {
+          "label": "Mətn",
+          "help": "Mətn."
+        }
       }
     },
     "text~trim": {
@@ -14855,6 +16930,12 @@
         "a": {
           "label": "Mətn",
           "help": "Mətn. Kabel qoşulmalıdır."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Mətn",
+          "help": "Mətn."
         }
       }
     },
@@ -14885,6 +16966,12 @@
       }
     },
     "text~join": {
+      "out": {
+        "out": {
+          "label": "Mətn",
+          "help": "Mətn."
+        }
+      },
       "params": {
         "sep": {
           "help": "Mətn: hərflər, rəqəmlər, boşluqlar və sadə durğu işarələri. Eyni adlı pinə kabel qoşulubsa, onun dəyəri işlədilir."
@@ -14896,9 +16983,21 @@
         "secs": {
           "label": "Saniyə"
         }
+      },
+      "out": {
+        "out": {
+          "label": "Mətn",
+          "help": "Mətn."
+        }
       }
     },
     "text~format_number": {
+      "out": {
+        "out": {
+          "label": "Mətn",
+          "help": "Mətn."
+        }
+      },
       "params": {
         "decimals": {
           "help": "0 ilə 4 arası ədəd."
@@ -14911,7 +17010,8 @@
     "array~min": {
       "out": {
         "index": {
-          "label": "İndeks"
+          "label": "İndeks",
+          "help": "İndeks: ədəd."
         }
       }
     },
@@ -14922,7 +17022,8 @@
           "help": "Maks: ədəd."
         },
         "index": {
-          "label": "İndeks"
+          "label": "İndeks",
+          "help": "İndeks: ədəd."
         }
       }
     },
@@ -14930,21 +17031,45 @@
       "in": {
         "exec": {
           "help": "Bu düyünü işə salır."
+        },
+        "array": {
+          "label": "Massiv",
+          "help": "Massiv: «Tərkib» ayarında seçilən tipdə siyahı. Kabel qoşulmalıdır."
         }
       },
       "out": {
         "then": {
           "help": "Bitəndə davam edir."
         }
+      },
+      "params": {
+        "of": {
+          "label": "Tərkib",
+          "help": "Hansı növ dəyərləri saxlayır."
+        }
       }
     },
     "array~slice": {
       "in": {
+        "array": {
+          "label": "Massiv",
+          "help": "Massiv: «Tərkib» ayarında seçilən tipdə siyahı. Kabel qoşulmalıdır."
+        },
         "count": {
           "label": "Say"
         }
       },
+      "out": {
+        "out": {
+          "label": "Massiv",
+          "help": "Massiv: «Tərkib» ayarında seçilən tipdə siyahı."
+        }
+      },
       "params": {
+        "of": {
+          "label": "Tərkib",
+          "help": "Hansı növ dəyərləri saxlayır."
+        },
         "start": {
           "help": "0 ilə 10.000 arası ədəd. Eyni adlı pinə kabel qoşulubsa, onun dəyəri işlədilir."
         },
@@ -14957,20 +17082,24 @@
     "vec~dot": {
       "in": {
         "a": {
-          "label": "A"
+          "label": "A",
+          "help": "A: mövqe və ya istiqamət (X, Y, Z). Kabel qoşulmalıdır."
         },
         "b": {
-          "label": "B"
+          "label": "B",
+          "help": "B: mövqe və ya istiqamət (X, Y, Z). Kabel qoşulmalıdır."
         }
       }
     },
     "vec~cross": {
       "in": {
         "a": {
-          "label": "A"
+          "label": "A",
+          "help": "A: mövqe və ya istiqamət (X, Y, Z). Kabel qoşulmalıdır."
         },
         "b": {
-          "label": "B"
+          "label": "B",
+          "help": "B: mövqe və ya istiqamət (X, Y, Z). Kabel qoşulmalıdır."
         }
       }
     },
@@ -14988,31 +17117,75 @@
       }
     },
     "vec~rotate": {
+      "in": {
+        "a": {
+          "label": "Vektor",
+          "help": "Vektor: mövqe və ya istiqamət (X, Y, Z). Kabel qoşulmalıdır."
+        }
+      },
       "out": {
         "out": {
-          "label": "Nəticə"
+          "label": "Nəticə",
+          "help": "Nəticə: mövqe və ya istiqamət (X, Y, Z)."
         }
       }
     },
     "vec~lerp": {
       "in": {
         "a": {
-          "label": "A"
+          "label": "A",
+          "help": "A: mövqe və ya istiqamət (X, Y, Z). Kabel qoşulmalıdır."
         },
         "b": {
-          "label": "B"
+          "label": "B",
+          "help": "B: mövqe və ya istiqamət (X, Y, Z). Kabel qoşulmalıdır."
+        },
+        "alpha": {
+          "label": "Alfa",
+          "help": "Alfa: ədəd. Boş qalsa, ayardakı dəyər işlədilir."
         }
       },
       "out": {
         "out": {
-          "label": "Nəticə"
+          "label": "Nəticə",
+          "help": "Nəticə: mövqe və ya istiqamət (X, Y, Z)."
+        }
+      },
+      "params": {
+        "alpha": {
+          "label": "Alfa",
+          "help": "-100 ilə 100 arası ədəd. Eyni adlı pinə kabel qoşulubsa, onun dəyəri işlədilir."
+        }
+      }
+    },
+    "vec~to_angles": {
+      "out": {
+        "out": {
+          "help": "Bucaqlar: dərəcə ilə bucaqlar (pitch, yaw, roll)."
         }
       }
     },
     "vec~forward": {
       "out": {
         "out": {
+          "label": "İstiqamət",
           "help": "İstiqamət: mövqe və ya istiqamət (X, Y, Z)."
+        }
+      }
+    },
+    "rel~to_local": {
+      "in": {
+        "thing": {
+          "label": "Oyunçu və ya entity",
+          "help": "Oyunçu və ya entity: entity (xəritədəki obyekt). Kabel qoşulmalıdır."
+        }
+      }
+    },
+    "rel~to_world": {
+      "in": {
+        "thing": {
+          "label": "Oyunçu və ya entity",
+          "help": "Oyunçu və ya entity: entity (xəritədəki obyekt). Kabel qoşulmalıdır."
         }
       }
     },
@@ -15023,6 +17196,11 @@
         },
         "b": {
           "label": "B"
+        }
+      },
+      "out": {
+        "forward": {
+          "label": "İrəli"
         }
       }
     },
@@ -15073,6 +17251,7 @@
       },
       "out": {
         "out": {
+          "label": "İstiqamət",
           "help": "İstiqamət: mövqe və ya istiqamət (X, Y, Z)."
         }
       }
@@ -15095,16 +17274,26 @@
       }
     },
     "flow~multi_gate": {
+      "more": "32-yə qədər çıxış: düyündə «+ Pin əlavə et» basın (və ya «Təfərrüatlar» panelində «Çıxışlar» sayını təyin edin); yanındakı mənfi, ona heç nə qoşulmayıbsa, sonuncunu çıxarır.",
       "in": {
         "exec": {
           "help": "Bu düyünü işə salır."
+        },
+        "reset": {
+          "label": "Sıfırla",
+          "help": "Yenidən işləməyə imkan verir."
         }
       },
       "params": {
+        "count": {
+          "label": "Çıxışlar",
+          "help": "1 ilə 32 arası ədəd."
+        },
         "random": {
           "help": "Açıq və ya bağlı."
         },
         "loop": {
+          "label": "Dövrə",
           "help": "Açıq və ya bağlı."
         }
       }
@@ -15114,6 +17303,10 @@
         "exec": {
           "help": "Bu düyünü işə salır."
         },
+        "reset": {
+          "label": "Sıfırla",
+          "help": "Yenidən işləməyə imkan verir."
+        },
         "player": {
           "label": "Oyunçu",
           "help": "Oyunçu. Kabel qoşulmalıdır."
@@ -15121,6 +17314,7 @@
       },
       "out": {
         "then": {
+          "label": "Tamamlandı",
           "help": "Bitəndə davam edir."
         }
       }
@@ -15318,6 +17512,10 @@
         "found": {
           "label": "Tapıldı",
           "help": "Tapıldı: bəli və ya xeyr."
+        },
+        "out": {
+          "label": "Mövqe",
+          "help": "Mövqe."
         }
       }
     },
@@ -15476,6 +17674,9 @@
         },
         "b": {
           "label": "Mavi"
+        },
+        "a": {
+          "help": "Alfa: ədəd. Boş qalsa, ayardakı dəyər işlədilir."
         }
       },
       "params": {
