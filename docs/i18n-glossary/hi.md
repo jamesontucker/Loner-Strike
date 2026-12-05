@@ -1,8 +1,8 @@
 # Hindi (hi) glossary
 
 AMX Mod X code: `hi`. Readers: Indian CS 1.6 players (cyber-café LAN generation, college LAN
-players, private-server hosts). Started 2026-12-05 (batch 2 prep); the first translator settles
-open terms.
+players, private-server hosts). Started 2026-12-05 (batch 2 prep); terms settled by the first
+translator the same day.
 
 ## Notes for translators
 
@@ -19,7 +19,7 @@ open terms.
   करें, जुड़ें. Busy labels: सहेजा जा रहा है…, लोड हो रहा है…
 - **Typography**: sentences end with the पूर्ण विराम "।"; "?" and "!" as in English. Latin digits
   0-9 (not ०१२). Nukta for loan sounds, consistently: फ़ (f), ज़ (z) (फ़ाइल, फ़्लैश, ज़ोंबी).
-  Quotes "…". A space before and after Latin words and numbers.
+  Quotes “…”. A space before and after Latin words and numbers.
 - Gender: Hindi verbs agree with the subject's gender; the user's gender is unknown, so use
   forms that don't show it (आप + imperatives, passive "सहेजा गया", noun phrases), not "आप जुड़
   गए"/"गई". Things have grammatical gender: मैप (m), सेटिंग (f), फ़ाइल (f), सर्वर (m).
@@ -30,59 +30,301 @@ open terms.
   game in English. `loner_hi.txt` holds only the keys the app reads (`GMS_*` and the
   mode/add-on/preset texts). No bot chat lines.
 
+## Tone and typography (settled by the first translator, 2026-12-05)
+
+- **Voice**: friendly, plain, short, like Indian gaming apps (Hinglish words in Devanagari, Hindi
+  grammar). आप forms, never तुम/तू. No कृपया on buttons; only in real requests ("कृपया" sparingly).
+- **Statements**: "सहेजा गया।", "सर्वर शुरू हो गया।", "मैप नहीं मिला।". Help under a setting
+  says what it does ("बॉट चैट का जवाब देते हैं।"), never an order. Tooltips the same.
+- **Requests**: polite imperative with -एँ/-ें: "फिर से कोशिश करें।", "पहले मैप चुनें।".
+- **Errors**: "X नहीं हो सका ({{reason}})" / passive "सहेजा नहीं जा सका ({{reason}})",
+  "ऐप से कनेक्ट नहीं हो सका।". Not "माफ़ कीजिए" on every line.
+- **Questions** (confirm dialogs): "“{{name}}” हटाएँ?", "बदलाव छोड़ दें?".
+- **Full stop**: "।" (U+0964) glued to the last word, a space after it. A sentence ending in a
+  Latin token or placeholder still takes "।" ("मैप de_dust2 तैयार है।"). Titles, buttons and
+  labels without a full stop in English get none.
+- **Spaces**: one space around Latin words, numbers and placeholders; none between a placeholder
+  and punctuation/brackets ("({{reason}})"). Units "5 सेकंड", "200 MB", "60 fps", "40%".
+- **Busy labels** end with "…" (U+2026): सहेजा जा रहा है…, लोड हो रहा है…, शुरू हो रहा है…,
+  इंस्टॉल हो रहा है…. Where the code adds "…" itself, don't add one.
+- **Quotes**: UI names, quoted labels and typed things in “…”: “सेटिंग्स > ऐप” खोलें, “सहेजें”
+  दबाएँ, “{{name}}” हटाया गया. Menu paths “A > B” (in markup texts `&gt;`). Map and game names
+  need no quotes (de_dust2, Condition Zero).
+- **Inserted names**: Hindi postpositions are separate words, so the name itself never changes,
+  but avoid verbs/adjectives agreeing with an unknown name's gender: put a noun in front ("मैप
+  {{map}}", "गेम {{game}}", "मोड {{mode}}", "खिलाड़ी {{name}}") so the verb agrees with that noun,
+  or use a colon form "हटाया गया: {{name}}".
+- **The user's gender**: never "आप तैयार हो गए/गई", "आप अकेले/अकेली"; use आप + present/imperative,
+  passive, or noun forms ("आपका सर्वर", "स्वागत है", "अकेले खेलें" as imperative is fine).
+- **Colon**: ASCII ": " ("वजह: {{reason}}").
+- **Lists**: `listSep` ", ", `listLastSep` " और ", `sentenceSep` " ".
+- **Numbers without a plural key**: colon form or unit ("खिलाड़ी: {{n}}", "{{n}} सेकंड").
+- **Plurals**: `_one` and `_other`; 0 and 1 are "one" (Hindi says "0 बॉट", "1 फ़ाइल"). Most
+  loanwords don't change (बॉट, मैप, राउंड, सर्वर, खिलाड़ी, मिनट, सेकंड, दिन); native/feminine
+  ones do: फ़ाइल/फ़ाइलें, चीज़/चीज़ें, घंटा/घंटे, बार (times) same, गलती/गलतियाँ, समस्या/समस्याएँ.
+  Ordinals: `_ordinal_other` only, written so no gendered -वाँ/-वीं suffix is needed: "वेव
+  {{count}}", "#{{count}}", "{{count}}. स्थान".
+- **Dates/times**: "5 मिनट पहले", "अभी-अभी", "कल". Digits 0-9 only.
+- **Nukta** always: फ़ाइल, फ़्लैश, फ़ोल्डर, ज़ोन, ज़ोंबी, फ़्री, ग़लत.
+- **Chandrabindu** in -एँ imperatives and plurals: हटाएँ, चुनें, जोड़ें, फ़ाइलें, जगहें.
+- **Key names** (`common:keyNames.*`): Indian keyboards print English labels: Ctrl, Shift, Alt,
+  Tab, Enter, Esc, Delete, Backspace, Space, Home, End, Page Up/Down, F1… keep them; mouse
+  buttons लेफ़्ट क्लिक / राइट क्लिक / मिडिल क्लिक / Mouse4 / Mouse5; wheel माउस व्हील.
+- Radio lines, announcer lines and Half-Life soundtrack titles stay English; bot command
+  examples (go b, rush a) stay English.
+
 ## CS gameplay
 
 | English | हिन्दी | Notes |
 |---|---|---|
 | round | राउंड | |
 | match | मैच | |
-| map | मैप | |
+| map | मैप | (m) |
 | mode / game mode | मोड / गेम मोड | |
-| bot | बॉट | |
-| difficulty | कठिनाई | Easy आसान, Normal सामान्य, Hard कठिन, Expert एक्सपर्ट |
+| bot | बॉट | (m) |
+| difficulty | कठिनाई / डिफ़िकल्टी | Easy आसान, Normal नॉर्मल, Hard मुश्किल, Expert एक्सपर्ट |
 | Terrorists / T | टेररिस्ट / T | |
 | Counter-Terrorists / CT | काउंटर-टेररिस्ट / CT | |
 | team / side | टीम / साइड | |
+| player | खिलाड़ी | |
 | bomb / C4 | बम / C4 | |
-| plant / defuse | बम लगाना (प्लांट) / डिफ़्यूज़ करना | |
+| plant / defuse | बम प्लांट करना / डिफ़्यूज़ करना | |
 | bomb site | बम साइट / A साइट | |
-| hostage | बंधक | |
-| kill / death | किल / डेथ | K/D kept |
+| hostage | होस्टेज (बंधक) | rescue बचाना |
+| kill / death / assist | किल / डेथ / असिस्ट | K/D kept; killed by X: X ने मारा |
 | headshot | हेडशॉट | |
-| spawn / respawn | स्पॉन / रीस्पॉन | |
-| buy / buy menu | खरीदें / बाय मेन्यू | |
+| spawn / respawn | स्पॉन / रीस्पॉन | spawn point स्पॉन पॉइंट, spawn protection स्पॉन प्रोटेक्शन |
+| revive (Last Stand, BR) | रिवाइव करना (ज़िंदा करना) | never रीस्पॉन |
+| knocked down / bleed out | नॉक डाउन / खून बहकर मरना | Downed गिरा हुआ |
+| buy / buy menu / buy zone / buy time | खरीदें / बाय मेन्यू / बाय ज़ोन / बाय टाइम | |
 | money | पैसे | |
-| freeze time | फ़्रीज़ टाइम | |
-| friendly fire | फ़्रेंडली फ़ायर | |
-| knife | नाइफ़ / चाकू | knife round नाइफ़ राउंड |
+| freeze time / round time / time limit | फ़्रीज़ टाइम / राउंड टाइम / टाइम लिमिट | |
+| friendly fire / team kill | फ़्रेंडली फ़ायर / टीम किल | |
+| knife | नाइफ़ (चाकू) | knife round नाइफ़ राउंड |
+| primary / pistol / rifle / SMG / shotgun | प्राइमरी / पिस्टल / राइफ़ल / SMG / शॉटगन | |
 | AWP / Deagle | AWP / डीगल | |
-| HE / flashbang / smoke | ग्रेनेड / फ़्लैश / स्मोक | |
-| Kevlar | आर्मर | |
-| bunnyhop / camp / rush | बनी हॉप / कैंप करना / रश | |
-| eco / clutch | इको / क्लच | |
+| grenade / HE / flashbang / smoke | ग्रेनेड / HE / फ़्लैश / स्मोक | |
+| armor / Kevlar + helmet | आर्मर / आर्मर + हेलमेट | |
+| defuse kit | डिफ़्यूज़ किट | |
+| bunnyhop / camp / rush | बनी हॉप (bhop) / कैंप करना / रश | |
+| lurk / roam | लर्क / रोम | |
+| eco / force buy / clutch | इको / फ़ोर्स बाय / क्लच | |
+| half-time / ready / pause / draw | हाफ़-टाइम / रेडी / पॉज़ / ड्रॉ | |
 | spray (logo) | स्प्रे | |
 | warmup / overtime | वॉर्म-अप / ओवरटाइम | |
 | scoreboard | स्कोरबोर्ड | |
-| spectate | देखना / स्पेक्टेट | |
+| spectate / spectators | स्पेक्टेट करना / स्पेक्टेटर | |
 | ping / AFK | पिंग / AFK | |
-| cheater | चीटर / हैकर | |
-| rock the vote | मैप वोट (rtv) | |
-| demo | डेमो | |
+| cheater | चीटर / हैकर | closet चुपके से चीट करने वाला, rage खुलेआम चीटर |
+| aimbot / wallhack / triggerbot / spinbot | aimbot / wallhack / triggerbot / spinbot | kept Latin |
+| no recoil / no spread / backtrack | नो रिकॉइल / नो स्प्रेड / backtrack | |
+| god mode / noclip | गॉड मोड / noclip | |
+| rock the vote / nominate / rtm | मैप वोट (rtv) / मैप नॉमिनेट करना / मोड वोट (rtm) | |
+| radio | रेडियो | radio lines kept English |
+| zombie modes | ज़ोंबी मोड | Zombie Plague kept |
+| demo / record | डेमो / डेमो रिकॉर्ड करना | HLTV demo HLTV डेमो |
+| teabag | टीबैग | |
+| tilt / noob | टिल्ट / नूब | |
+| regular (player) | रेगुलर खिलाड़ी | |
+| lobby | लॉबी | |
 
 ## The app
 
 | English | हिन्दी | Notes |
 |---|---|---|
-| Play | खेलें | |
+| Play (page / button) | खेलें | start a game गेम शुरू करें |
 | Settings | सेटिंग्स | |
-| server / dedicated server | सर्वर / डेडिकेटेड सर्वर | |
-| host | होस्ट करना | |
-| setup | सेटअप | Repair ठीक करें |
+| Rules (page) | नियम | |
+| Fun & effects | फ़न और इफ़ेक्ट्स | |
+| Mods (page) | मॉड्स | |
+| Get more | और पाएँ | |
+| Moderation | मॉडरेशन | reports, bans, mutes |
+| Players / Admins | खिलाड़ी / एडमिन | |
+| server / dedicated server | सर्वर / डेडिकेटेड सर्वर | (m) |
+| host (verb / person) / hosting | होस्ट करना / होस्ट / होस्टिंग | |
+| machine (rented Linux) | मशीन | |
+| setup / Run full setup / Repair | सेटअप / पूरा सेटअप चलाएँ / ठीक करें | |
+| defaults / Restore defaults | डिफ़ॉल्ट / डिफ़ॉल्ट वापस लाएँ | |
 | preset | प्रीसेट | |
 | add-on / plugin / mod | ऐड-ऑन / प्लगइन / मॉड | |
-| Tools / map editor | टूल्स / मैप एडिटर | |
-| Game Mode Studio | गेम मोड स्टूडियो | |
-| Community | कम्युनिटी | |
-| kick / ban / mute | किक / बैन / म्यूट | |
-| update / backup / restore | अपडेट / बैकअप / रीस्टोर | |
+| rotation / map rotation | रोटेशन / मैप रोटेशन | |
+| Quick bar | क्विक बार | |
+| nav file / learn a map | nav फ़ाइल / बॉट को मैप सिखाना | |
+| waypoint / sprite / player model | वेपॉइंट / स्प्राइट / प्लेयर मॉडल | |
+| texture pack / sound pack | टेक्सचर पैक / साउंड पैक | |
+| round-end music / track | राउंड-एंड म्यूज़िक / ट्रैक | |
+| kick / ban / unban / mute / gag | किक / बैन / अनबैन / म्यूट / चैट बंद (gag) | mute kinds चैट / वॉइस / चैट और वॉइस |
+| slay / slap / freeze | स्ले (मार देना) / थप्पड़ (slap) / फ़्रीज़ | |
+| roles: Owner, Admin, Moderator, VIP, helper | ओनर, एडमिन, मॉडरेटर, VIP, हेल्पर | role रोल |
+| phone panel | फ़ोन पैनल | |
+| sign in / out | साइन इन / साइन आउट | |
+| update / Update available | अपडेट / अपडेट उपलब्ध है | |
+| personality | पर्सनैलिटी | |
+| model (AI) / AI agent | मॉडल / AI एजेंट | |
+| token | टोकन | |
+| port / router / firewall / relay | पोर्ट / राउटर / फ़ायरवॉल / रिले | |
+| invite | इनवाइट / न्योता | |
+| player slots / reserved slot | प्लेयर स्लॉट / रिज़र्व स्लॉट | |
+| Save / Cancel / Close / Back / Apply / OK | सहेजें / रद्द करें / बंद करें / वापस / लागू करें / ठीक है | |
+| Undo / Redo | अनडू / रीडू | |
+| Try again / Refresh / Reset | फिर से कोशिश करें / रीफ़्रेश करें / रीसेट करें | Refresh reloads; Reset puts back |
+| Remove / Delete | हटाएँ / डिलीट करें | हटाएँ takes off a list (files stay); डिलीट करें deletes |
+| Install / Reinstall / Uninstall | इंस्टॉल करें / फिर से इंस्टॉल करें / अनइंस्टॉल करें | |
+| Enable / Disable / On / Off | चालू करें / बंद करें / चालू / बंद | |
+| Show / Hide / Sort / Filter | दिखाएँ / छिपाएँ / क्रम से लगाएँ (sort) / फ़िल्टर | |
+| Search / Copy / Paste / Open / Rename | खोजें / कॉपी करें / पेस्ट करें / खोलें / नाम बदलें | |
+| Import / Export | इम्पोर्ट करें / एक्सपोर्ट करें | |
+| Loading… / Saving… / Working… | लोड हो रहा है… / सहेजा जा रहा है… / काम चल रहा है… | |
+| Leave them (discard changes) | बदलाव छोड़ दें | |
+| Lost track of X | X की स्थिति अब पता नहीं चल रही | |
+| Join password / RCON password | जॉइन पासवर्ड / RCON पासवर्ड | |
+| start options | शुरू करने के विकल्प | |
+| listed / unlisted | लिस्ट में दिखता है / लिस्ट में नहीं | Listed on Steam Steam पर लिस्टेड |
+| public address | पब्लिक पता | |
+| activity log | गतिविधि लॉग | |
+| Shared control | साझा कंट्रोल | |
+| Who can join | कौन जुड़ सकता है | |
+| Health (tab) | हेल्थ | |
+| Overview | ओवरव्यू | (radar overview image too) |
+| My library | मेरी लाइब्रेरी | |
+| Find servers | सर्वर खोजें | |
+| report (by a player) / report (generated) | रिपोर्ट | |
+| crash | क्रैश | |
+| tick rate | tickrate | |
+| fast downloads / mirror | फ़ास्ट डाउनलोड / मिरर | |
+| tunnel | टनल | |
+| SSH key / private key / public key / fingerprint | SSH की / प्राइवेट की / पब्लिक की / फ़िंगरप्रिंट | |
+| stats & ranks | आँकड़े और रैंक | stats स्टैट्स in short labels |
+| donate / supporter | डोनेट / सपोर्टर | |
+| claim (a server) | क्लेम करना (मालिकाना हक़ साबित करना) | claim token क्लेम टोकन |
+| HLTV broadcast / delay | HLTV ब्रॉडकास्ट / डिले | |
+| folder / file / path | फ़ोल्डर / फ़ाइल / पाथ | |
+| download / upload / share | डाउनलोड / अपलोड / शेयर | |
+| preview | प्रीव्यू | |
+| warning / problem / note | चेतावनी / समस्या / नोट | |
+| skin | स्किन | |
 | AI Conversation | AI बातचीत | feature name (feature-names.md) |
+
+## Mode names
+
+क्लासिक · Deathmatch · फ़्री फ़ॉर ऑल · Gun Game (टीम / सोलो) · मैच (5v5) · नाइफ़ अरीना · सिर्फ़ पिस्टल ·
+सिर्फ़ डीगल · सिर्फ़ AWP · ग्रेनेड वॉर · Surf · छुपन-छुपाई (Hide and Seek) · Kreedz · Jailbreak · फ़न ·
+रेसिंग · Last Stand · Battle Royale (डुओ / स्क्वॉड). Kept in English: Scoutz & Knivez, Zombie Plague
+(Advanced), Zombie Escape, Gun Game, Deathrun, Base Builder, Paintball, SoccerJam, SuperHero,
+Warcraft 3, Last Stand, Battle Royale, Nemesis, Survivor. Presets and example modes are translated
+(Infection संक्रमण · King of the Hill किंग ऑफ़ द हिल · One in the Chamber एक गोली · Juggernaut जगरनॉट).
+
+## Bot styles (games:botStyle)
+
+Original ओरिजिनल · Newbie lobby नौसिखियों की लॉबी · Pub server पब सर्वर · Mixed lobby मिक्स लॉबी ·
+LAN party LAN पार्टी · Matchmaking मैचमेकिंग · Old-timers पुराने खिलाड़ी · Veterans वेटरन ·
+Locked in पूरे फ़ोकस में · Gods गॉड्स · Hackers हैकर्स. Occasional hacker कभी-कभार कोई हैकर.
+
+## Feature names (feature-names.md)
+
+Game Mode Studio गेम मोड स्टूडियो · Studio स्टूडियो · Creature Studio क्रीचर स्टूडियो · Plugin
+Studio प्लगइन स्टूडियो · Game Mode Menu गेम मोड मेन्यू · Tools टूल्स · Map viewer मैप व्यूअर · Radar
+maker रडार मेकर · Spray maker स्प्रे मेकर · Nav fixer nav फ़िक्सर · Callouts कॉलआउट्स · Crosshair &
+config क्रॉसहेयर और कॉन्फ़िग · Replay रीप्ले · Demo(s) डेमो · Timeline टाइमलाइन · Custom Event कस्टम
+इवेंट · Community कम्युनिटी · Add-ons ऐड-ऑन · Presets प्रीसेट · Kit किट (defuse kit डिफ़्यूज़ किट,
+turret kit टरेट किट) · Badges बैज · Beta बीटा. Indian players and software use these English words;
+they're written in Devanagari, nothing stays Latin except nav.
+Other tools: Map doctor मैप डॉक्टर · Map simulator मैप सिम्युलेटर · Bot people बॉट किरदार ·
+Textures & models टेक्सचर और मॉडल. Tools groups: Create बनाएँ · Map tools मैप टूल्स · Personalize
+अपना बनाएँ (पर्सनलाइज़) · Watch & inspect देखें और जाँचें · Share शेयर करें.
+
+## Map editor
+
+brush ब्रश · face फ़ेस · entity एंटिटी (point / brush entity पॉइंट एंटिटी / ब्रश एंटिटी, world brush
+वर्ल्ड ब्रश) · key / value की / वैल्यू · classname, WAD, pointfile kept · texture टेक्सचर · prefab
+प्रीफ़ैब · visgroup विज़ग्रुप · grid ग्रिड · snap स्नैप · vertex वर्टेक्स · shear शियर (तिरछा करें) ·
+extrude एक्सट्रूड · hollow खोखला करें · carve काटकर निकालें (carve) · clip क्लिप · merge मर्ज · Group /
+Ungroup ग्रुप बनाएँ / ग्रुप तोड़ें · Tie to entity एंटिटी से जोड़ें · Move to world वर्ल्ड में वापस ·
+Isolate सिर्फ़ यही दिखाएँ · Transform ट्रांसफ़ॉर्म · Duplicate डुप्लिकेट · Top / Front / Side ऊपर / सामने /
+साइड · 2D views 2D व्यू · pane पैन · dock / float डॉक / फ़्लोट · Inspector इंस्पेक्टर · Outline आउटलाइन ·
+Content browser कंटेंट ब्राउज़र · Checks जाँच · compile कंपाइल · Playtest टेस्ट खेलें · Publish पब्लिश ·
+leak / leak line लीक / लीक लाइन · cordon कॉर्डन · set off (trigger) चालू करना (Sets off चालू करता है ·
+Set off by इससे चालू) · texture lock टेक्सचर लॉक · pick up (texture) टेक्सचर उठाएँ · paint पेंट ·
+shift / scale / turn खिसकाएँ / स्केल / घुमाएँ · justify / fit अलाइन / फ़िट · roll / pitch / yaw kept as
+रोल / पिच / यॉ · tools Select चुनें · Move खिसकाएँ · Rotate घुमाएँ · Scale स्केल · Vertex वर्टेक्स · Box
+बॉक्स · Clip क्लिप · Entity एंटिटी · Texture टेक्सचर · Measure नापें · render modes Textured टेक्सचर
+सहित · Flat सादा रंग · Wireframe वायरफ़्रेम · Collision कोलिज़न · cylinder/cone/sphere/arch/torus
+सिलेंडर/कोन/गोला/आर्च/टोरस · wedge वेज · Fit (zoom) फ़िट करें · budget बजट · precache प्रीकैश ·
+Fast/Normal/Final compile फ़ास्ट/नॉर्मल/फ़ाइनल.
+
+## Game Mode Studio
+
+node नोड · pin पिन · wire वायर · flow (exec) फ़्लो (फ़्लो पिन) · Event Graph इवेंट ग्राफ़ · Function
+फ़ंक्शन · Pure Function प्योर फ़ंक्शन · Macro मैक्रो · Custom Event कस्टम इवेंट · variable / local variable
+वेरिएबल / लोकल वेरिएबल · struct स्ट्रक्ट · enum enum · array ऐरे · Map (collection) Map (Latin, never मैप:
+Map में जोड़ें) · Set (collection) Set · data table डेटा टेबल · Timeline टाइमलाइन · key (Timeline) की ·
+track ट्रैक · tangent टैंजेंट · Ease In/Out धीरे शुरू / धीरे खत्म · Promote to Variable वेरिएबल बनाएँ ·
+Collapse to Function/Macro फ़ंक्शन / मैक्रो में समेटें · reroute रीरूट पॉइंट · comment कमेंट · snippet
+स्निपेट · breakpoint ब्रेकपॉइंट · debugger डीबगर · cast कास्ट · component कंपोनेंट · scope स्कोप ·
+Compile कंपाइल · Test run टेस्ट रन · Quick check / Full check जल्दी जाँच / पूरी जाँच · Make it mine
+अपनी कॉपी बनाएँ.
+Node titles: events say what happened (Round Started राउंड शुरू हुआ · Player Killed खिलाड़ी मारा गया ·
+Bomb Planted बम प्लांट हुआ); actions a verb (Set X X सेट करें · Give X X दें · Spawn X X स्पॉन करें ·
+Remove X X हटाएँ · Find X X खोजें); getters a noun (Health Of …की हेल्थ); questions end with "?"
+(Is Alive ज़िंदा है? · Is Bot बॉट है? · Is Valid वैलिड है?).
+Branch ब्रांच · Delay डिले · Sequence सीक्वेंस · Do Once एक बार करें · Do N N बार करें · Gate गेट ·
+Flip Flop फ़्लिप फ़्लॉप · For Each हर एक के लिए (For Each Player हर खिलाड़ी के लिए) · For Loop / While
+Loop For लूप / While लूप · Switch on X X के हिसाब से · Select चुनें · Compare तुलना करें · And / Or /
+Not AND / OR / NOT · Random Number रैंडम नंबर · Clamp सीमा में रखें · Lerp, Alpha, Min, Max, Delta kept ·
+Print String टेक्स्ट प्रिंट करें · Make / Break Vector वेक्टर बनाएँ / वेक्टर तोड़ें · Dot / Cross Product
+डॉट प्रोडक्ट / क्रॉस प्रोडक्ट · Nearly Equal लगभग बराबर · Map Range रेंज बदलें · On Tick हर टिक पर.
+Pins: True / False सही / ग़लत (true/false values) · Then फिर · Each हर बार · Break लूप तोड़ें · Index इंडेक्स ·
+Found मिला · Not Found नहीं मिला · None कुछ नहीं · Done / Completed पूरा हुआ · Result नतीजा · Value वैल्यू ·
+Success सफल · Failure reason फ़ेल होने की वजह · Who कौन · Item (array) आइटम (एलिमेंट) · Loop Body लूप बॉडी ·
+Default डिफ़ॉल्ट.
+Short labels by sense: Round (math) राउंड ऑफ़ vs राउंड (CS) · Round down/up नीचे/ऊपर राउंड करें ·
+Truncate दशमलव हटाएँ · Volume (sound) वॉल्यूम vs ज़ोन (trigger volume ट्रिगर ज़ोन) · Pitch (sound) पिच
+(सुर) vs पिच (ऊपर-नीचे का कोण) · Clear साफ़ करें · Key की · Times कितनी बार · Normal (vector) नॉर्मल
+वेक्टर vs नॉर्मल (difficulty) · Dot (product) डॉट प्रोडक्ट · Cross (product) क्रॉस प्रोडक्ट.
+Stock help: "Runs this node." यह नोड चलाता है। · "Goes on when it's done." पूरा होने पर आगे बढ़ता है। ·
+"Leave it empty to use the setting." सेटिंग वाली वैल्यू के लिए खाली छोड़ें। · "A wire into the pin of the
+same name is used instead." उसी नाम के पिन में वायर जुड़ा हो तो उसकी वैल्यू ली जाती है। · "Needs a
+wire." वायर ज़रूरी है। · "Pick one: a, b." एक चुनें: a, b। · "Optional." ज़रूरी नहीं। · "A number from A
+to B." A से B तक का नंबर। Node titles named in help text go in “…”.
+Components: capture point कैप्चर पॉइंट · safe zone / shrinking zone सेफ़ ज़ोन / छोटा होता ज़ोन · loot
+container लूट बॉक्स · wave spawner वेव स्पॉनर · extraction point एक्सट्रैक्शन पॉइंट · perk पर्क ·
+modifier मॉडिफ़ायर · interactable इंटरैक्ट होने वाली चीज़ · projectile प्रोजेक्टाइल · turret टरेट.
+
+## Community, creatures, spray, bot people
+
+creation क्रिएशन · Browse / Installed / Publish / Yours ब्राउज़ करें / इंस्टॉल किए हुए / पब्लिश करें /
+आपके · Try it आज़माएँ · package पैकेज · list / unlist लिस्ट करें / लिस्ट से हटाएँ · remix रीमिक्स ·
+credits / permissions क्रेडिट / अनुमतियाँ · cover card कवर कार्ड · Works with bots बॉट के साथ चलता है ·
+Checked with bots बॉट के साथ जाँचा गया · Featured फ़ीचर्ड · Made with Loner-Strike Loner-Strike से
+बना · Must fix ठीक करना ज़रूरी · Worth a look देखने लायक · maker मेकर (बनाने वाला) · ported पोर्ट किया
+हुआ. GameBanana's own UI words stay English.
+Creatures: creature क्रीचर · type टाइप · built in बिल्ट-इन · template टेम्पलेट · wave वेव (वेव 3) · boss
+बॉस · tier टियर · enrage गुस्से में आना (enrage) · aggression आक्रामकता · Hunt / Guard / Patrol / Wander /
+Stand still / Keep away शिकार / पहरा / गश्त / घूमना / खड़े रहना / दूरी रखना · home range इलाका · tint
+रंगत · flee भागना · Half-Life creatures headcrab हेडक्रैब · houndeye हाउंडआई · vortigaunt वॉर्टिगॉन्ट ·
+gargantua गार्गेंटुआ · bullsquid बुलस्क्विड · snark स्नार्क · barnacle बार्नेकल · templates Zombie ज़ोंबी ·
+Runner रनर · Brute ब्रूट · Spitter स्पिटर · Assassin हत्यारा (Assassin) · Soldier सैनिक · Turret टरेट.
+Spray maker: design डिज़ाइन · layer लेयर · sticker स्टिकर · canvas कैनवस · lettering लिखावट · one color /
+full color एक रंग / फ़ुल कलर · opacity अपारदर्शिता (opacity) · YOUR TAG आपका टैग.
+Bot people: trait आदत / खूबी · fixed / random तय / रैंडम · weight वज़न · regular रेगुलर · play styles
+Rusher रशर · Roamer रोमर · Lurker लर्कर · Careful सावधान · Camper कैंपर · Knifer नाइफ़र · Nade thrower
+ग्रेनेड फेंकने वाला · Ex-clan pro पूर्व क्लैन प्रो.
+
+## Map tools, crosshair, demos
+
+Nav fixer: link लिंक (one way / both ways एक तरफ़ / दोनों तरफ़) · drop ड्रॉप (गिरने की ऊँचाई) · area एरिया ·
+island अलग-थलग एरिया · Crouch क्राउच · Jump जंप · Precise सटीक · No jump जंप नहीं · hiding spot छिपने
+की जगह · camp spot कैंप स्पॉट · sniper spot स्नाइपर स्पॉट · hold point होल्ड पॉइंट · sightlines नज़र की
+लाइनें · wallbangs वॉलबैंग · cover कवर.
+Callouts: Paint / Erase पेंट / मिटाएँ · floor (story) मंज़िल. Map doctor: Fix all safe सब सुरक्षित ठीक करें ·
+download list (.res) डाउनलोड लिस्ट. Simulator: fights फ़ाइट · fall गिरना · stuck फँसना · choke point चोक
+पॉइंट · median मीडियन. Radar maker: overview ओवरव्यू (रडार इमेज). Crosshair & config: crosshair
+क्रॉसहेयर · sensitivity / zoomed सेंसिटिविटी / ज़ूम पर · raw input raw input · fast weapon switch फ़ास्ट
+वेपन स्विच · walk quietly धीरे चलना. Demos: Watch देखें · Cut short बीच में खत्म करें. Replay: recording
+रिकॉर्डिंग · bot thoughts बॉट के विचार · heat map हीट मैप · layers लेयर · camera Orbit / Fly / Top-down
+ऑर्बिट / फ़्लाई / ऊपर से.
+
+## In game (loner_hi.txt)
+
+Only the keys the app reads (GMS_*, GM_MODE_*, GM_ADDON_*, GM_PRESET_*); the rest stays English in
+game. On / Off चालू / बंद. Setting values "5 सेकंड", multipliers "1.5x".
