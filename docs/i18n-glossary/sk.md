@@ -246,3 +246,14 @@ Radio lines, announcer words and soundtrack names stay English (that's what the 
 ## Settled while translating
 
 (Add terms here as they get settled; keep the same word everywhere.)
+
+App areas (sidebar): Hrať · Boti · Pravidlá · Efekty · Doplnky · Rotácia a extra · Hráči ·
+Moderovanie · Štatistiky · Admini · Uvítacia stránka · Hrať s kamošmi · Hľadať servery · Mapy · Módy
+· Skiny a modely · Zvuky · Získať ďalšie · Servery · Nástroje · Nastavenia. Server tabs: Prehľad ·
+Kto sa môže pripojiť · Stav (Health) · Web, sťahovanie a Discord · Spoločná správa · Diváci a demá ·
+AI a hlas. Visibility: Táto sieť / Ktokoľvek s adresou / V zozname Steamu / Priamo. Heslo
+servera · Heslo konzoly · mozog botov · skrytý server.
+
+Bot styles: Pôvodný, Lobby nováčikov, Pub server, Zmiešané lobby, LAN párty, Matchmaking, Starí
+mazáci, Veteráni, Plné sústredenie, Bohovia, Cheateri. Personality Povaha: Strohá / Mierna /
+Normálna / Silná / Prehnaná.
