@@ -328,7 +328,7 @@ help is looked up in nodes.json (`lstr.py ro get studio/nodes nodes.<id>.title`)
   settings: the setting's name (Gravitație, Frecare, Viteză maximă, Timp de rundă, Freeze
   time, Timp de cumpărare, Friendly fire, Bani la start, Timer C4).
 - **Questions** end in „?”: Is Team „E din echipă?”, Is Alive „E în viață?”, Is Bot „E bot?”,
-  Has Perk „Are perkul?”, Is Valid „E valid?”.
+  Has Perk „Are perkul?”, Is Valid „E valid” (shipped without „?”).
 - **Blueprint nodes**: Branch „Ramificare”, Compare „Compară”, And / Or „ȘI / SAU”, Not „NU”,
   Math „Matematică”, Random Number „Număr aleatoriu”, For Each Player/Entity „Pentru fiecare
   jucător/entitate”, Sequence „Secvență”, Do Once „O singură dată”, Do N „De N ori”, Gate
@@ -431,3 +431,11 @@ help is looked up in nodes.json (`lstr.py ro get studio/nodes nodes.<id>.title`)
   ascultă exact; 50 – ca de obicei; 100 – decid personalitatea și skillul fiecărui bot …”.
   Timeline „Cronologie” (Tick, Update kept), On Tick „La fiecare tick”, Handle „Referință”,
   damage „daune”, Pitch (sound) „Ton”, announcer „Crainic”.
+- Studio (studio.json): Playtest „Test în joc” (button „Testează în joc”), Test run „Rulare de
+  test”, Quick / Full check „Verificare rapidă / completă”, Make it mine „Fă-l al meu”, My mode
+  „Modul meu”, Details „Detalii”, Event Graph kept, Promote to Variable „Transformă în
+  variabilă”, Collapse to Function „Restrânge într-o funcție”, Context Sensitive „După context”,
+  reroute „Redirecționare”, map marker „marcaj de hartă”, map makers „maperi”, collections
+  Structuri / Enumuri / Arrayuri / Mapuri, data table „tabel de date”, track „pistă”; spawn pins
+  At entity / At position „La entitate / La poziție”, Local offset „Decalaj local”; knocked down
+  „doborât”, Knock Down „Doboară”, Get Up „Ridică”.
