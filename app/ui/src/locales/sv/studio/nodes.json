@@ -13634,11 +13634,22 @@
       },
       "params": {
         "do": {
-          "label": "Gör"
+          "label": "Gör",
+          "help": "Välj en: ge mörkerseende, ta mörkerseende, slå på, slå av.",
+          "choices": {
+            "give": "Ge mörkerseende",
+            "take": "Ta mörkerseende",
+            "on": "Slå på",
+            "off": "Slå av"
+          }
         }
       }
     },
     "eng~footsteps": {
+      "title": "Tysta fotsteg",
+      "help": "En spelares fotsteg låter inte (på) eller låter igen (av). Det varar tills det slås av eller spelaren lämnar.",
+      "more": "Bara fotstegsljuden: hopp och landningar låter fortfarande, och bottar hör fortfarande spelare som skjuter.",
+      "example": "När en spelare spawnar körs ”Tysta fotsteg”.",
       "in": {
         "exec": {
           "help": "Kör den här noden."
@@ -13655,11 +13666,16 @@
       },
       "params": {
         "on": {
+          "label": "Tyst",
           "help": "På eller av."
         }
       }
     },
     "eng~score_tag": {
+      "title": "Scoreboard-tagg",
+      "help": "Visar VIP, Bomb eller Död bredvid en spelares namn på allas scoreboard (eller ingen: spelets egen igen). Bara taggen: spelaren är inte på riktigt VIP, bär inte bomben och är inte död. ”Rensa vid död/respawn” avslutar det då.",
+      "more": "Spelet skickar taggarna igen när någon dör, spawnar eller plockar upp bomben; den här sätts tillbaka varje gång tills den sätts till ”Ingen”.",
+      "example": "När en spelare spawnar körs ”Scoreboard-tagg”.",
       "in": {
         "exec": {
           "help": "Kör den här noden."
@@ -13676,14 +13692,27 @@
       },
       "params": {
         "tag": {
-          "label": "Tagg"
+          "label": "Tagg",
+          "help": "Välj en: ingen (spelets egen), VIP, bomb, död.",
+          "choices": {
+            "none": "Ingen (spelets egen)",
+            "vip": "VIP",
+            "bomb": "Bomb",
+            "dead": "Död"
+          }
         },
         "reset": {
+          "label": "Rensa vid död/respawn",
           "help": "På eller av."
         }
       }
     },
     "eng~score_color": {
+      "title": "Lagfärg på scoreboard",
+      "help": "Visar en spelare som terrorist, antiterrorist eller åskådare i allas spel (namnfärg, del av scoreboarden) utan att flytta spelaren: det riktiga laget, spawnar och regler står kvar. ”Visa som: riktigt lag” ställer tillbaka det. Bieffekter: radarn och namnskyltarna följer det som visas, och det gör även spelarens egen köpmeny och lag-HUD.",
+      "more": "Bara hur spelaren visas ändras. Spelet behandlar fortfarande spelaren som sitt riktiga lag för skada, spawnar, köp och vinst. Allas radar och namnskyltar följer det visade laget, och spelarens egen klient gör det också (köpmenyn visar det lagets vapen, som spelaren inte kan köpa).",
+      "risk": "Spelare kan bli förvirrade över vem som är i vilket lag; skriv det i lägets beskrivning.",
+      "example": "När en spelare spawnar körs ”Lagfärg på scoreboard”.",
       "in": {
         "exec": {
           "help": "Kör den här noden."
@@ -13697,15 +13726,36 @@
         "then": {
           "help": "Fortsätter när den är klar."
         }
+      },
+      "params": {
+        "team": {
+          "label": "Visa som",
+          "help": "Välj en: terrorist, antiterrorist, åskådare, riktigt lag.",
+          "choices": {
+            "t": "Terrorist",
+            "ct": "Antiterrorist",
+            "spec": "Åskådare",
+            "real": "Riktigt lag"
+          }
+        }
       }
     },
     "eng~spectate": {
+      "title": "Tvinga åskådning",
+      "help": "Får en död spelare eller en åskådare att titta genom ”Mål”s ögon och håller kvar dem på målet tills ”Släpp” (eller målet lämnar). En levande spelare nekas.",
+      "more": "Tittaren ser genom målets ögon och kan inte byta bort medan det varar. När målet dör fortsätter tittaren att titta på kroppen tills ”Släpp” eller ett nytt mål.",
+      "example": "När en spelare spawnar körs ”Tvinga åskådning”.",
       "in": {
         "exec": {
           "help": "Kör den här noden."
         },
+        "player": {
+          "label": "Tittare",
+          "help": "Tittare: en spelare. Behöver en koppling."
+        },
         "target": {
-          "label": "Mål"
+          "label": "Mål",
+          "help": "Mål: en spelare. Valfritt."
         }
       },
       "out": {
@@ -13715,11 +13765,20 @@
       },
       "params": {
         "do": {
-          "label": "Gör"
+          "label": "Gör",
+          "help": "Välj en: titta på målet, släpp.",
+          "choices": {
+            "watch": "Titta på målet",
+            "release": "Släpp"
+          }
         }
       }
     },
     "eng~soundtrack": {
+      "title": "Spela soundtrack",
+      "help": "Spelar ett spår från Half-Lifes soundtrack för alla eller en spelare (spelets egna musikfiler, som en banas trigger_cdaudio gör), loopat om du vill; eller stoppar det. Spelare hör det bara om deras spel har soundtracket (Steams Half-Life-filer har det).",
+      "more": "Spåren är Half-Lifes soundtrack, numrerade som spelet numrerar dem (2 är det första). Det spelas på spelarens egen musikvolym (MP3-volym i inställningarna).",
+      "example": "När en rond startar körs ”Spela soundtrack”.",
       "in": {
         "exec": {
           "help": "Kör den här noden."
@@ -13736,55 +13795,178 @@
       },
       "params": {
         "do": {
-          "label": "Gör"
+          "label": "Gör",
+          "help": "Välj en: spela, stoppa.",
+          "choices": {
+            "play": "Spela",
+            "stop": "Stoppa"
+          }
+        },
+        "track": {
+          "label": "Spår",
+          "help": "Välj en: 2: Adrenaline Horror, 3: Vague Voices, 4: Klaxon Beat, 5: Space Ocean, 6: Cavern Ambiance, 7: Apprehensive Short, 8: Bass String Short, 9: Hurricane Strings, 10: Diabolical Adrenaline Guitar, 11: Valve Theme (long), 12: Nepal Monastery, 13: Alien Shock och 15 till.",
+          "choices": {
+            "2": "2: Adrenaline Horror",
+            "3": "3: Vague Voices",
+            "4": "4: Klaxon Beat",
+            "5": "5: Space Ocean",
+            "6": "6: Cavern Ambiance",
+            "7": "7: Apprehensive Short",
+            "8": "8: Bass String Short",
+            "9": "9: Hurricane Strings",
+            "10": "10: Diabolical Adrenaline Guitar",
+            "11": "11: Valve Theme (long)",
+            "12": "12: Nepal Monastery",
+            "13": "13: Alien Shock",
+            "14": "14: Sirens in the Distance",
+            "15": "15: Nuclear Mission Jam",
+            "16": "16: Scared Confusion Short",
+            "17": "17: Drums and Riffs",
+            "18": "18: Hard Technology Rock",
+            "19": "19: Steam in the Pipes",
+            "20": "20: Electric Guitar Ambience",
+            "21": "21: Dimensionless Deepness",
+            "22": "22: Military Precision",
+            "23": "23: Jungle Drums",
+            "24": "24: Traveling Through Limbo",
+            "25": "25: Credits / Closing Theme",
+            "26": "26: Threatening Short",
+            "27": "27: Dark Piano Short",
+            "28": "28: Sharp Fear Short"
+          }
         },
         "loop": {
+          "label": "Loopa",
           "help": "På eller av."
         }
       }
     },
     "in~pressed": {
+      "title": "Spelare tryckte på knapp",
+      "help": "Körs när en spelare trycker på (eller släpper) en knapp som spelet känner till: skjut, högerklick, använd, hoppa, ducka, ladda om, smyg eller en rörelseknapp. Det kommer fram med spelarens ping, som allt spelaren gör. ”Bara den här spelaren”: koppla in en spelare (från en variabel) för att bara lyssna på en spelare. ”Ta med bottar”: bottar trycker också på knappar.",
+      "more": "Fungerar likadant i ditt eget spel, på en listen-server och på en dedikerad Linux-server: servern ser en knapp när spelarens spel skickar den, så den kommer fram med spelarens ping (en spelare med 100 ms syns ungefär 100 ms efter trycket). Bara knappar som spelet självt har: skjut, högerklick, använd, hoppa, ducka, ladda om, smyg och rörelseknapparna. För andra tangenter, använd ”Spelarkommando” (spelare binder tangenten till det). ”Ta med bottar”: bottar trycker också på knappar (på som standard); kryssa ur för något som bara människor ska kunna utlösa.",
+      "cost": "En kontroll av varje spelares knappar varje serverframe, bara när ett läge har den här noden; flödet körs bara vid ett tryck.",
+      "example": "”Spelare tryckte på knapp” skriver ut det den ger till serverkonsolen.",
+      "in": {
+        "only": {
+          "label": "Bara den här spelaren",
+          "help": "En spelare att lyssna på (från en variabel, satt när spelaren väljs): ingen annans tryck kör den. Inte inkopplad: allas."
+        }
+      },
       "out": {
         "then": {
           "help": "Fortsätter när den är klar."
         },
         "player": {
-          "label": "Spelare"
+          "label": "Spelare",
+          "help": "Vem som tryckte."
+        },
+        "button": {
+          "label": "Knapp",
+          "help": "Vilken knapp, efter namn: attack, attack2, use, jump, duck, reload, walk, forward, back, left, right."
         }
       },
       "params": {
+        "button": {
+          "label": "Knapp",
+          "help": "Välj en: attack (skjut), attack 2 (högerklick), använd (E), hoppa, ducka, ladda om, smyg (Skift), framåt, bakåt, gå vänster, gå höger, någon av dessa.",
+          "choices": {
+            "attack": "Attack (skjut)",
+            "attack2": "Attack 2 (högerklick)",
+            "use": "Använd (E)",
+            "jump": "Hoppa",
+            "duck": "Ducka",
+            "reload": "Ladda om",
+            "walk": "Smyg (Skift)",
+            "forward": "Framåt",
+            "back": "Bakåt",
+            "left": "Gå vänster",
+            "right": "Gå höger",
+            "any": "Någon av dessa"
+          }
+        },
+        "when": {
+          "label": "När",
+          "help": "Välj en: nedtryckt, släppt.",
+          "choices": {
+            "pressed": "Nedtryckt",
+            "released": "Släppt"
+          }
+        },
         "bots": {
+          "label": "Ta med bottar",
           "help": "På eller av."
         }
       }
     },
     "in~holding": {
+      "title": "Håller ned knapp",
+      "help": "Håller spelaren ned den här knappen just nu? (Det som nådde servern: det ligger efter spelarens skärm med spelarens ping.)",
+      "more": "Det som nådde servern, så det ligger efter spelarens skärm med spelarens ping. Använd den inne i ett flöde som redan körs (en timer, ”Varje tick”) för att fråga om skjut eller ducka hålls ned just nu.",
+      "example": "När en spelare spawnar läses ”Håller ned knapp” och skrivs ut till serverkonsolen.",
       "in": {
         "player": {
           "label": "Spelare",
           "help": "Spelaren. Behöver en koppling."
         }
+      },
+      "out": {
+        "out": {
+          "label": "Håller ned",
+          "help": "Håller ned: ja eller nej."
+        }
+      },
+      "params": {
+        "button": {
+          "label": "Knapp",
+          "help": "Välj en: attack (skjut), attack 2 (högerklick), använd (E), hoppa, ducka, ladda om, smyg (Skift), framåt, bakåt, gå vänster, gå höger.",
+          "choices": {
+            "attack": "Attack (skjut)",
+            "attack2": "Attack 2 (högerklick)",
+            "use": "Använd (E)",
+            "jump": "Hoppa",
+            "duck": "Ducka",
+            "reload": "Ladda om",
+            "walk": "Smyg (Skift)",
+            "forward": "Framåt",
+            "back": "Bakåt",
+            "left": "Gå vänster",
+            "right": "Gå höger"
+          }
+        }
       }
     },
     "in~command": {
+      "title": "Spelarkommando",
+      "help": "Körs när en spelare använder ett konsolkommando som läget namnger (ls_ och bokstäver, som ls_dash): spelaren kan binda vilken tangent som helst till det (bind f \"ls_dash\"). ”Argument” är resten av raden, bara som text: det körs aldrig. Varje spelare kan använda det högst några gånger i sekunden (”Spelarkommando: användningar per sekund” i lägets inställningar under ”Gränser”).",
+      "more": "En tangent som spelet saknar knapp för (F, G, en musknapp) kan ändå starta ett flöde: namnge ett kommando (ls_ och bokstäver, som ls_dash), så binder spelarna en tangent till det i sin konsol (bind f \"ls_dash\"); ”Visa bind för spelare” visar dem raden. ”Argument” är det som kom efter kommandot, bara som text: läget kan läsa det, men det körs aldrig som ett kommando. ”Spelarkommando: användningar per sekund” (per spelare) hindrar en nedhållen eller scriptad tangent från att dränka servern: en inställning i lägets grupp ”Gränser”, 5 från början (kontrollerna varnar över 20).",
+      "risk": "Säkert från grunden: kommandonamnet kan bara vara ls_ och bokstäver (aldrig ett av spelets egna), och argumenten körs aldrig.",
+      "example": "”Spelarkommando” skriver ut det den ger till serverkonsolen.",
       "out": {
         "then": {
           "help": "Fortsätter när den är klar."
         },
         "player": {
-          "label": "Spelare"
+          "label": "Spelare",
+          "help": "Vem som använde kommandot."
         },
         "args": {
-          "label": "Argument"
+          "label": "Argument",
+          "help": "Resten av raden, som text (tom när det inte fanns någon)."
         }
       },
       "params": {
         "command": {
+          "label": "Kommando (ls_...)",
           "help": "Ett namn som banan eller spelet känner det (bokstäver, siffror, _ . -)."
         }
       }
     },
     "in~tell_bind": {
+      "title": "Visa bind för spelare",
+      "help": "Visar hur man binder en tangent till ett ”Spelarkommando”: raden att skriva i konsolen (bind f \"ls_dash\"). Inget binds åt spelaren: spelet låter aldrig en server ändra en spelares tangenter.",
+      "more": "Spelet låter aldrig en server ändra en spelares tangenter, så den här talar bara om vad spelaren ska skriva: den visar raden i chatten. Inget binds åt spelaren.",
+      "example": "När en rond startar körs ”Visa bind för spelare”.",
       "in": {
         "exec": {
           "help": "Kör den här noden."
@@ -13805,23 +13987,31 @@
           "help": "Ett namn som banan eller spelet känner det (bokstäver, siffror, _ . -)."
         },
         "command": {
+          "label": "Kommando (ls_...)",
           "help": "Ett namn som banan eller spelet känner det (bokstäver, siffror, _ . -)."
         }
       }
     },
     "cd~start": {
+      "title": "Starta cooldown",
+      "help": "Startar en cooldown efter namn (som dash) i ”Sekunder”: för varje spelare, varje lag eller alla. ”Är redo” säger nej tills den är över.",
+      "more": "En cooldown per förmågenamn: för varje spelare, varje lag, eller en för alla. Starta den när förmågan används och kontrollera ”Är redo” innan den får köras igen. En spelares cooldowns nollställs när spelaren lämnar; en ny bana nollställer alla.",
+      "example": "När en rond startar körs ”Starta cooldown”.",
       "in": {
         "exec": {
           "help": "Kör den här noden."
         },
         "player": {
-          "label": "Spelare"
+          "label": "Spelare",
+          "help": "Vems cooldown (”För”: varje spelare)."
         },
         "team": {
-          "label": "Lag"
+          "label": "Lag",
+          "help": "Vilket lags cooldown (”För”: varje lag)."
         },
         "secs": {
-          "label": "Sekunder"
+          "label": "Sekunder",
+          "help": "Hur länge tills den är redo igen."
         }
       },
       "out": {
@@ -13831,14 +14021,28 @@
       },
       "params": {
         "name": {
+          "label": "Förmåga",
           "help": "Ett namn som banan eller spelet känner det (bokstäver, siffror, _ . -)."
         },
+        "scope": {
+          "label": "För",
+          "help": "Välj en: varje spelare, varje lag, alla (en för alla).",
+          "choices": {
+            "player": "Varje spelare",
+            "team": "Varje lag",
+            "global": "Alla (en för alla)"
+          }
+        },
         "secs": {
-          "label": "Sekunder"
+          "label": "Sekunder",
+          "help": "Ett tal från 0 till 86 400. En koppling till stiftet med samma namn används i stället."
         }
       }
     },
     "cd~ready": {
+      "title": "Är redo",
+      "help": "Är den här förmågans cooldown över (eller aldrig startad)?",
+      "example": "När en rond startar läses ”Är redo” och skrivs ut till serverkonsolen.",
       "in": {
         "player": {
           "label": "Spelare",
@@ -13849,13 +14053,33 @@
           "help": "Laget. Valfritt."
         }
       },
+      "out": {
+        "out": {
+          "label": "Redo",
+          "help": "Redo: ja eller nej."
+        }
+      },
       "params": {
         "name": {
+          "label": "Förmåga",
           "help": "Ett namn som banan eller spelet känner det (bokstäver, siffror, _ . -)."
+        },
+        "scope": {
+          "label": "För",
+          "help": "Välj en: varje spelare, varje lag, alla (en för alla).",
+          "choices": {
+            "player": "Varje spelare",
+            "team": "Varje lag",
+            "global": "Alla (en för alla)"
+          }
         }
       }
     },
     "cd~left": {
+      "title": "Cooldown kvar",
+      "help": "Sekunder tills den här förmågans cooldown är över (0 när den är redo).",
+      "more": "Bra för en HUD-rad (Dash redo om 3 s).",
+      "example": "När en rond startar läses ”Cooldown kvar” och skrivs ut till serverkonsolen.",
       "in": {
         "player": {
           "label": "Spelare",
@@ -13874,11 +14098,24 @@
       },
       "params": {
         "name": {
+          "label": "Förmåga",
           "help": "Ett namn som banan eller spelet känner det (bokstäver, siffror, _ . -)."
+        },
+        "scope": {
+          "label": "För",
+          "help": "Välj en: varje spelare, varje lag, alla (en för alla).",
+          "choices": {
+            "player": "Varje spelare",
+            "team": "Varje lag",
+            "global": "Alla (en för alla)"
+          }
         }
       }
     },
     "cd~reset": {
+      "title": "Återställ cooldown",
+      "help": "Avslutar en cooldown nu (förmågan är redo igen).",
+      "example": "När en rond startar körs ”Återställ cooldown”.",
       "in": {
         "exec": {
           "help": "Kör den här noden."
@@ -13899,42 +14136,68 @@
       },
       "params": {
         "name": {
+          "label": "Förmåga",
           "help": "Ett namn som banan eller spelet känner det (bokstäver, siffror, _ . -)."
+        },
+        "scope": {
+          "label": "För",
+          "help": "Välj en: varje spelare, varje lag, alla (en för alla).",
+          "choices": {
+            "player": "Varje spelare",
+            "team": "Varje lag",
+            "global": "Alla (en för alla)"
+          }
         }
       }
     },
     "item~picked_up": {
+      "title": "Föremål upplockat",
+      "help": "Körs när en spelare plockar upp ett vapen eller ett föremål från marken (inte när spelaren köper ett eller läget ger det). ”Föremål” är dess kortnamn: ak47, kevlar, hegrenade…",
+      "more": "Vapen och granater från marken (släppta, eller från en banas vapenförråd), och rustning från en banas vapenförråd. Inte det som köps, ges av läget eller delas ut vid spawn.",
+      "example": "”Föremål upplockat” skriver ut det den ger till serverkonsolen.",
       "out": {
         "then": {
           "help": "Fortsätter när den är klar."
         },
         "player": {
-          "label": "Spelare"
+          "label": "Spelare",
+          "help": "Vem som plockade upp det."
         },
         "item": {
-          "label": "Föremål"
+          "label": "Föremål",
+          "help": "Dess kortnamn: ak47, deagle, hegrenade, kevlar."
         }
       }
     },
     "item~dropped": {
+      "title": "Vapen släppt",
+      "help": "Körs när en spelare släpper ett vapen (G, eller när läget får spelaren att göra det). ”Även vid död”: också när en döende spelares vapen faller.",
+      "example": "”Vapen släppt” skriver ut det den ger till serverkonsolen.",
       "out": {
         "then": {
           "help": "Fortsätter när den är klar."
         },
         "player": {
-          "label": "Spelare"
+          "label": "Spelare",
+          "help": "Vem som släppte det."
         },
         "weapon": {
-          "label": "Vapen"
+          "label": "Vapen",
+          "help": "Dess kortnamn: ak47, deagle, c4."
         }
       },
       "params": {
         "death": {
+          "label": "Även vid död",
           "help": "På eller av."
         }
       }
     },
     "wpn~infinite_ammo": {
+      "title": "Obegränsad ammo",
+      "help": "Håller en spelares ammo full: magasinet (ingen omladdning), reservammon eller båda. ”Återställ vid död”: tillbaka till normalt när spelaren dör.",
+      "more": "Magasinet: varje skott lägger tillbaka kulan, så spelaren laddar aldrig om. Reservammo: fylls på till det mesta vapnet kan bära varje gång den ändras. Fungerar med alla vapen; granater är inte ammo.",
+      "example": "När en spelare spawnar körs ”Obegränsad ammo”.",
       "in": {
         "exec": {
           "help": "Kör den här noden."
@@ -13954,12 +14217,27 @@
           "label": "På",
           "help": "På eller av."
         },
+        "what": {
+          "label": "Håll full",
+          "help": "Välj en: magasinet, reservammo, båda.",
+          "choices": {
+            "clip": "Magasinet",
+            "reserve": "Reservammo",
+            "both": "Båda"
+          }
+        },
         "reset": {
+          "label": "Återställ vid död",
           "help": "På eller av."
         }
       }
     },
     "wpn~fire_rate": {
+      "title": "Eldhastighet",
+      "help": "Får en spelares vapen att skjuta snabbare (2 = dubbelt så snabbt) eller långsammare (0,5 = hälften). 1 är normalt. ”Återställ vid död”: tillbaka till 1 när spelaren dör.",
+      "more": "Ändrar tiden mellan skotten efter varje skott, så den följer varje vapens egen takt (2 får en AK-47 att skjuta dubbelt så snabbt). Väldigt höga värden kan se konstiga ut: animationerna är vapnets egna.",
+      "cost": "En hook på varje vapens avfyrning, bara när ett läge har en nod som justerar vapen.",
+      "example": "När en spelare spawnar körs ”Eldhastighet”.",
       "in": {
         "exec": {
           "help": "Kör den här noden."
@@ -13967,6 +14245,10 @@
         "player": {
           "label": "Spelare",
           "help": "Spelaren. Behöver en koppling."
+        },
+        "mult": {
+          "label": "Multiplikator",
+          "help": "Multiplikator: ett tal. Lämna tomt för att använda inställningen."
         }
       },
       "out": {
@@ -13976,14 +14258,20 @@
       },
       "params": {
         "mult": {
+          "label": "Multiplikator",
           "help": "Ett tal från 0,1 till 10. En koppling till stiftet med samma namn används i stället."
         },
         "reset": {
+          "label": "Återställ vid död",
           "help": "På eller av."
         }
       }
     },
     "wpn~recoil": {
+      "title": "Rekyl",
+      "help": "Skalar hur mycket en spelares vy sparkar när spelaren skjuter: 0 ingen, 0,5 hälften, 1 normalt, 2 dubbelt. ”Återställ vid död”: tillbaka till 1 när spelaren dör.",
+      "more": "Skalar vysparken från varje skott. Spridningen (vart kulorna går) är spelets egen och ändras inte.",
+      "example": "När en spelare spawnar körs ”Rekyl”.",
       "in": {
         "exec": {
           "help": "Kör den här noden."
@@ -13991,6 +14279,10 @@
         "player": {
           "label": "Spelare",
           "help": "Spelaren. Behöver en koppling."
+        },
+        "mult": {
+          "label": "Multiplikator",
+          "help": "Multiplikator: ett tal. Lämna tomt för att använda inställningen."
         }
       },
       "out": {
@@ -14000,14 +14292,19 @@
       },
       "params": {
         "mult": {
+          "label": "Multiplikator",
           "help": "Ett tal från 0 till 5. En koppling till stiftet med samma namn används i stället."
         },
         "reset": {
+          "label": "Återställ vid död",
           "help": "På eller av."
         }
       }
     },
     "save~text_get": {
+      "title": "Sparad text",
+      "help": "Text som sparas för den här spelaren över banbyten, omstarter och krascher (tom tills den sätts). Varje läge har sin egen fil.",
+      "example": "När en spelare spawnar läses ”Sparad text” och skrivs ut till serverkonsolen.",
       "in": {
         "player": {
           "label": "Spelare",
@@ -14028,6 +14325,10 @@
       }
     },
     "save~text_set": {
+      "title": "Spara text",
+      "help": "Sparar text för den här spelaren över banbyten och omstarter (upp till 63 bokstäver).",
+      "more": "Sparas i lägets egen fil bredvid den för ”Sparat värde” (skrivs inom 5 sekunder, och när banan slutar; en krasch lämnar en hel fil). Spelare känns igen på sitt Steam-ID; bottar och LAN-spelare på sitt namn.",
+      "example": "När en spelare spawnar körs ”Spara text”.",
       "in": {
         "exec": {
           "help": "Kör den här noden."
@@ -14058,12 +14359,18 @@
       }
     },
     "save~server_get": {
+      "title": "Servervärde",
+      "help": "Ett värde som sparas för hela servern (inte per spelare) över banbyten och omstarter: ett tal och en text (0 respektive tomt tills de sätts).",
+      "more": "För sådant som hör till servern, inte en spelare: en rekordtid och vem som satte den, en räknare för spelade ronder över banbyten.",
+      "example": "När en rond startar läses ”Servervärde” och skrivs ut till serverkonsolen.",
       "out": {
         "out": {
-          "label": "Tal"
+          "label": "Tal",
+          "help": "Det sparade talet (0 tills det sätts)."
         },
         "text": {
-          "label": "Text"
+          "label": "Text",
+          "help": "Den sparade texten (tom tills den sätts)."
         }
       },
       "params": {
@@ -14074,6 +14381,9 @@
       }
     },
     "save~server_set": {
+      "title": "Sätt servervärde",
+      "help": "Sparar ett tal eller en text för hela servern över banbyten och omstarter.",
+      "example": "När en rond startar körs ”Sätt servervärde”.",
       "in": {
         "exec": {
           "help": "Kör den här noden."
@@ -14083,7 +14393,8 @@
           "help": "Talet. Lämna tomt för att använda inställningen."
         },
         "text": {
-          "label": "Text"
+          "label": "Text",
+          "help": "Texten. Valfritt."
         }
       },
       "out": {
@@ -14096,12 +14407,26 @@
           "label": "Namn",
           "help": "Ett namn som banan eller spelet känner det (bokstäver, siffror, _ . -)."
         },
+        "what": {
+          "label": "Spara",
+          "help": "Välj en: talet, texten.",
+          "choices": {
+            "number": "Talet",
+            "text": "Texten"
+          }
+        },
         "value": {
-          "label": "Tal"
+          "label": "Tal",
+          "help": "Ett tal från -1e+08 till 1e+08. En koppling till stiftet med samma namn används i stället."
         }
       }
     },
     "save~top": {
+      "title": "Topplista",
+      "help": "De bästa spelarna efter ett sparat värde (namnet i ”Sparat värde”), högst först eller lägst först, även spelare som inte är online (sparfilen behåller deras namn): ”Varje gång” körs en gång per placering med ”Placering”, ”Namn” och ”Värde”, sedan ”Sedan”. Hur många placeringar: ”Platser i Topplista” i lägets inställningar under ”Gränser” (10 från början).",
+      "more": "Läser varje spelares värde för ett ”Sparat värde” (dess namn) från sparfilen, så spelare som inte är på servern räknas också, med namnet de senast hade. ”Varje gång” körs en gång per placering, bäst först. Hur många placeringar styrs av ”Platser i Topplista”, en inställning i lägets grupp ”Gränser”, 10 från början (kontrollerna varnar över 50).",
+      "cost": "Går igenom hela sparfilen varje gång den körs: kör den då och då (vid rondstart, ett chattkommando), inte varje tick.",
+      "example": "När en rond startar körs ”Topplista” och dess resultat skrivs ut.",
       "in": {
         "exec": {
           "help": "Kör den här noden."
@@ -14112,11 +14437,17 @@
           "label": "Varje gång",
           "help": "Körs en gång för varje element."
         },
+        "rank": {
+          "label": "Placering",
+          "help": "Placeringen: 1 för den bästa."
+        },
         "name": {
-          "label": "Namn"
+          "label": "Namn",
+          "help": "Namnet som spelaren senast hade (bottar och LAN-spelare: namnet de sparades under)."
         },
         "value": {
-          "label": "Värde"
+          "label": "Värde",
+          "help": "Spelarens sparade värde."
         },
         "then": {
           "label": "Sedan",
@@ -14125,14 +14456,24 @@
       },
       "params": {
         "key": {
+          "label": "Sparat värde",
           "help": "Ett namn som banan eller spelet känner det (bokstäver, siffror, _ . -)."
         },
         "order": {
-          "label": "Ordning"
+          "label": "Ordning",
+          "help": "Välj en: högst först, lägst först.",
+          "choices": {
+            "high": "Högst först",
+            "low": "Lägst först"
+          }
         }
       }
     },
     "ent~bone_pos": {
+      "title": "Hämta benets position",
+      "help": "Var ett ben i en spelares eller annan modellentitets skelett är just nu (som Bip01 R Hand eller Bip01 Head), och åt vilket håll det pekar. ”Modell” är bara till för listan med ben; benet slås upp efter namn i den modell entiteten faktiskt har, och ”Hittad” är nej när den inte har något sådant ben. Positionerna följer serverns animation: nära, inte pixelexakt.",
+      "more": "Benet hittas efter namn i entitetens egen modell varje gång (en spelare är models/player.mdl på servern, oavsett vilket skin den har), så en nod fungerar för alla spelare. Servern poserar modellen efter sin egen animation, som ligger nära det spelarna ser men inte exakt.",
+      "example": "När en rond startar läses ”Hämta benets position” och skrivs ut till serverkonsolen.",
       "in": {
         "ent": {
           "label": "Entitet",
@@ -14145,19 +14486,30 @@
           "help": "Positionen."
         },
         "angles": {
-          "label": "Vinklar"
+          "label": "Vinklar",
+          "help": "Benets pitch, yaw och roll."
         },
         "found": {
-          "label": "Hittad"
+          "label": "Hittad",
+          "help": "Nej när entitetens modell inte har något ben med det namnet, eller inte är en studiomodell."
         }
       },
       "params": {
+        "model": {
+          "label": "Modell (för listan)",
+          "help": "En fil i spelmappen, som models/w_c4.mdl eller ambience/thunder_clap.wav."
+        },
         "bone": {
+          "label": "Ben",
           "help": "Väljs bland lägets egna delar."
         }
       }
     },
     "ent~attachment_pos": {
+      "title": "Hämta fästpunktens position",
+      "help": "Var en fästpunkt på en entitets modell är just nu (ett vapens mynning, en hand; modeller numrerar dem 0 till 3), och dess vinklar. ”Modell” är bara till för listan; ”Hittad” är nej när entitetens riktiga modell inte har någon sådan fästpunkt. Positionerna följer serverns animation: nära, inte pixelexakt.",
+      "more": "Fästpunkter är en modells fasta punkter (ett vapens mynning och hylsutkast, en hand): de flesta saknar namn, så listan visar varje punkts nummer och benet den sitter på.",
+      "example": "När en rond startar läses ”Hämta fästpunktens position” och skrivs ut till serverkonsolen.",
       "in": {
         "ent": {
           "label": "Entitet",
@@ -14170,22 +14522,36 @@
           "help": "Positionen."
         },
         "angles": {
-          "label": "Vinklar"
+          "label": "Vinklar",
+          "help": "Vinklar: vinklar i grader (pitch, yaw, roll)."
         },
         "found": {
-          "label": "Hittad"
+          "label": "Hittad",
+          "help": "Nej när entitetens modell har färre fästpunkter, eller inte är en studiomodell."
         }
       },
       "params": {
+        "model": {
+          "label": "Modell (för listan)",
+          "help": "En fil i spelmappen, som models/w_c4.mdl eller ambience/thunder_clap.wav."
+        },
         "attachment": {
+          "label": "Fästpunkt",
           "help": "Väljs bland lägets egna delar."
         }
       }
     },
     "col~semiclip": {
+      "title": "Spelare går igenom varandra",
+      "help": "Låter spelare gå igenom varandra (semiclip): ingen, alla, bara lagkamrater, eller valda spelare (varje inkopplad spelare slås på eller av; en vald spelare går igenom alla). Kulor träffar fortfarande. När det slås av knuffas den som är kvar inne i någon annan loss. Bottar hittar vägen som vanligt.",
+      "example": "När en rond startar körs ”Spelare går igenom varandra”.",
       "in": {
         "exec": {
           "help": "Kör den här noden."
+        },
+        "player": {
+          "label": "Spelare (valda spelare)",
+          "help": "Spelare (valda spelare): en spelare. Valfritt."
         }
       },
       "out": {
@@ -14195,16 +14561,25 @@
       },
       "params": {
         "mode": {
+          "label": "Vem",
+          "help": "Välj en: ingen (av), alla, bara lagkamrater, valda spelare.",
           "choices": {
-            "all": "Alla"
+            "off": "Ingen (av)",
+            "all": "Alla",
+            "team": "Bara lagkamrater",
+            "chosen": "Valda spelare"
           }
         },
         "on": {
+          "label": "Den här spelaren går igenom (valda spelare)",
           "help": "På eller av."
         }
       }
     },
     "col~set_solid": {
+      "title": "Sätt entitetens kollision",
+      "help": "Hur en prop, en NPC eller en spawnad sak kolliderar: solid (blockerar och kan träffas), trigger (saker går igenom, den känner fortfarande beröring) eller genomgänglig (inget). Inte för spelare (”Spelare går igenom varandra” är till för dem).",
+      "example": "När en rond startar körs ”Sätt entitetens kollision” och dess resultat skrivs ut.",
       "in": {
         "exec": {
           "help": "Kör den här noden."
@@ -14217,10 +14592,28 @@
       "out": {
         "then": {
           "help": "Fortsätter när den är klar."
+        },
+        "ok": {
+          "label": "Klart",
+          "help": "Klart: ja eller nej."
+        }
+      },
+      "params": {
+        "kind": {
+          "label": "Kollision",
+          "help": "Välj en: solid, trigger, genomgänglig.",
+          "choices": {
+            "solid": "Solid",
+            "trigger": "Trigger",
+            "none": "Genomgänglig"
+          }
         }
       }
     },
     "col~set_size": {
+      "title": "Sätt entitetens storlek",
+      "help": "Lådan en entitet tar upp, som mins och maxs från dess origin (varje min under sin max). Inte för spelare: deras låda är spelets.",
+      "example": "När en rond startar körs ”Sätt entitetens storlek” och dess resultat skrivs ut.",
       "in": {
         "exec": {
           "help": "Kör den här noden."
@@ -14233,10 +14626,43 @@
       "out": {
         "then": {
           "help": "Fortsätter när den är klar."
+        },
+        "ok": {
+          "label": "Klart",
+          "help": "Klart: ja eller nej."
+        }
+      },
+      "params": {
+        "minx": {
+          "label": "Min X",
+          "help": "Ett tal från -4096 till 4096."
+        },
+        "miny": {
+          "label": "Min Y",
+          "help": "Ett tal från -4096 till 4096."
+        },
+        "minz": {
+          "label": "Min Z",
+          "help": "Ett tal från -4096 till 4096."
+        },
+        "maxx": {
+          "label": "Max X",
+          "help": "Ett tal från -4096 till 4096."
+        },
+        "maxy": {
+          "label": "Max Y",
+          "help": "Ett tal från -4096 till 4096."
+        },
+        "maxz": {
+          "label": "Max Z",
+          "help": "Ett tal från -4096 till 4096."
         }
       }
     },
     "col~takes_damage": {
+      "title": "Entitet tar skada",
+      "help": "Om en prop eller en NPC kan skadas (på) eller inte (av). Inte för spelare (”God mode” är deras).",
+      "example": "När en rond startar körs ”Entitet tar skada” och dess resultat skrivs ut.",
       "in": {
         "exec": {
           "help": "Kör den här noden."
@@ -14249,15 +14675,23 @@
       "out": {
         "then": {
           "help": "Fortsätter när den är klar."
+        },
+        "ok": {
+          "label": "Klart",
+          "help": "Klart: ja eller nej."
         }
       },
       "params": {
         "on": {
+          "label": "Tar skada",
           "help": "På eller av."
         }
       }
     },
     "col~health": {
+      "title": "Entitetens hälsa",
+      "help": "En entitets hälsa (en prop, en NPC, en varelse, en spelare).",
+      "example": "När en rond startar läses ”Entitetens hälsa” och skrivs ut till serverkonsolen.",
       "in": {
         "ent": {
           "label": "Entitet",
@@ -14272,6 +14706,9 @@
       }
     },
     "col~set_health": {
+      "title": "Sätt entitetens hälsa",
+      "help": "Sätter en props eller en NPC:s hälsa (minst 1; för att förstöra den, använd dess egen skada eller borttagning). Inte för spelare (”Sätt hälsa” är deras).",
+      "example": "När en rond startar körs ”Sätt entitetens hälsa” och dess resultat skrivs ut.",
       "in": {
         "exec": {
           "help": "Kör den här noden."
@@ -14288,15 +14725,23 @@
       "out": {
         "then": {
           "help": "Fortsätter när den är klar."
+        },
+        "ok": {
+          "label": "Klart",
+          "help": "Klart: ja eller nej."
         }
       },
       "params": {
         "hp": {
-          "label": "Hälsa"
+          "label": "Hälsa",
+          "help": "Ett tal från 1 till 1e+06. En koppling till stiftet med samma namn används i stället."
         }
       }
     },
     "vol~spawn": {
+      "title": "Spawna triggervolym",
+      "help": "En osynlig låda eller sfär som talar om vem som går in och ut (”Överlappning börjar”, ”Överlappning slutar”). Var: en ”Position”, eller ”Vid entitet” plus en ”Lokal förskjutning” (X framåt, Y höger, Z upp enligt dess riktning) – fäst följer den entiteten och vrider sig med den. ”Rotation (pitch, yaw, roll)” vrider en låda; en sfär ignorerar den. Storleken är en egen inställning; ”Hastighetsvektor” och ”Skala” gäller inte (en volym rör sig inte av sig själv). ”Vem räknas”: spelare, varelser eller vad som helst. Kontrolleras tio gånger i sekunden (en sökning per volym). Ett namn låter ”Spelare nuddade” och överlappningshändelserna peka ut den. ”Sedan” körs direkt vad som än hände; ”Spawnad” eller ”Misslyckades” säger vilket, och ”Felorsak” varför (slut på entitetsplatser, gränsen nådd: ”Triggervolymer samtidigt” under ”Gränser”, eller felaktig indata: ”Vid entitet” är borta och det finns ingen ”Position”). Den är inte solid, så den kontrollerar aldrig platsen.",
+      "example": "När en rond startar körs ”Spawna triggervolym” och dess resultat skrivs ut.",
       "in": {
         "exec": {
           "help": "Kör den här noden."
@@ -14312,6 +14757,10 @@
         "at_ent": {
           "label": "Vid entitet",
           "help": "Vid entitet: en entitet (en sak på banan). Valfritt."
+        },
+        "offset": {
+          "label": "Lokal förskjutning",
+          "help": "Lokal förskjutning: en position eller riktning (X, Y, Z). Valfritt."
         }
       },
       "out": {
@@ -14327,7 +14776,8 @@
           "help": "Körs när den ger upp."
         },
         "out": {
-          "label": "Entitet"
+          "label": "Entitet",
+          "help": "Entitet: en triggervolymentitet (ett triggervolymhandtag)."
         },
         "ok": {
           "label": "Lyckades",
@@ -14339,6 +14789,39 @@
         }
       },
       "params": {
+        "shape": {
+          "label": "Form",
+          "help": "Välj en: låda, sfär.",
+          "choices": {
+            "box": "Låda",
+            "sphere": "Sfär"
+          }
+        },
+        "sx": {
+          "label": "Bredd (låda)",
+          "help": "Ett tal från 8 till 8192."
+        },
+        "sy": {
+          "label": "Djup (låda)",
+          "help": "Ett tal från 8 till 8192."
+        },
+        "sz": {
+          "label": "Höjd (låda)",
+          "help": "Ett tal från 8 till 8192."
+        },
+        "radius": {
+          "label": "Radie (sfär)",
+          "help": "Ett tal från 8 till 4096."
+        },
+        "filter": {
+          "label": "Vem räknas",
+          "help": "Välj en: spelare, varelser, vad som helst.",
+          "choices": {
+            "players": "Spelare",
+            "creatures": "Varelser",
+            "any": "Vad som helst"
+          }
+        },
         "name": {
           "label": "Namn",
           "help": "Ett namn som banan eller spelet känner det (bokstäver, siffror, _ . -)."
@@ -14346,9 +14829,16 @@
       }
     },
     "vol~remove": {
+      "title": "Ta bort triggervolym",
+      "help": "Tar bort en triggervolym (den som var inne får ”Överlappning slutar”).",
+      "example": "När en rond startar körs ”Ta bort triggervolym”.",
       "in": {
         "exec": {
           "help": "Kör den här noden."
+        },
+        "volume": {
+          "label": "Volym",
+          "help": "Volym: en entitet (en sak på banan). Behöver en koppling."
         }
       },
       "out": {
@@ -14358,44 +14848,78 @@
       }
     },
     "vol~is_overlapping": {
+      "title": "Överlappar",
+      "help": "Är den här entiteten (en spelare, en varelse…) inne i triggervolymen just nu (och en som dess filter räknar)?",
+      "example": "När en rond startar läses ”Överlappar” och skrivs ut till serverkonsolen.",
       "in": {
+        "volume": {
+          "label": "Volym",
+          "help": "Volym: en entitet (en sak på banan). Behöver en koppling."
+        },
         "ent": {
           "label": "Entitet",
           "help": "Entiteten. Behöver en koppling."
         }
+      },
+      "out": {
+        "out": {
+          "label": "Överlappar",
+          "help": "Överlappar: ja eller nej."
+        }
       }
     },
     "vol~on_begin": {
+      "title": "Överlappning börjar",
+      "help": "Körs när något som dess filter räknar går in i en triggervolym (”Spawna triggervolym”). Namn: bara volymer med det här namnet (tomt: alla).",
+      "example": "”Överlappning börjar” skriver ut det den ger till serverkonsolen.",
       "out": {
         "then": {
           "help": "Fortsätter när den är klar."
         },
+        "volume": {
+          "label": "Volym",
+          "help": "Volym: en entitet (en sak på banan)."
+        },
         "who": {
-          "label": "Vem"
+          "label": "Vem",
+          "help": "Vem: en entitet (en sak på banan)."
         }
       },
       "params": {
         "name": {
+          "label": "Volymnamn",
           "help": "Ett namn som banan eller spelet känner det (bokstäver, siffror, _ . -)."
         }
       }
     },
     "vol~on_end": {
+      "title": "Överlappning slutar",
+      "help": "Körs när något lämnar en triggervolym (eller volymen tas bort, eller det dog eller lämnade servern där inne). Namn: bara volymer med det här namnet (tomt: alla).",
+      "example": "”Överlappning slutar” skriver ut det den ger till serverkonsolen.",
       "out": {
         "then": {
           "help": "Fortsätter när den är klar."
         },
+        "volume": {
+          "label": "Volym",
+          "help": "Volym: en entitet (en sak på banan)."
+        },
         "who": {
-          "label": "Vem"
+          "label": "Vem",
+          "help": "Vem: en entitet (en sak på banan)."
         }
       },
       "params": {
         "name": {
+          "label": "Volymnamn",
           "help": "Ett namn som banan eller spelet känner det (bokstäver, siffror, _ . -)."
         }
       }
     },
     "col~on_touch": {
+      "title": "Entitet nuddad",
+      "help": "Körs när en entitet nuddar en annan (props, projektiler, NPC:er, varelser, spelare; inte världens väggar och golv). Namn: bara en entitet med det här namnet (tomt: alla). Den första beröringen per N sekunder för varje entitet (spelare som står på en prop skulle annars nudda den varje frame).",
+      "example": "”Entitet nuddad” skriver ut det den ger till serverkonsolen.",
       "out": {
         "then": {
           "help": "Fortsätter när den är klar."
@@ -14403,23 +14927,37 @@
         "entity": {
           "label": "Entitet",
           "help": "Entiteten."
+        },
+        "other": {
+          "label": "Annan",
+          "help": "Annan: en entitet (en sak på banan)."
         }
       },
       "params": {
         "name": {
+          "label": "Entitetsnamn",
           "help": "Ett namn som banan eller spelet känner det (bokstäver, siffror, _ . -)."
         },
         "secs": {
+          "label": "Bara första beröringen per (sekunder)",
           "help": "Ett tal från 0,1 till 60."
         }
       }
     },
     "col~on_bullet": {
+      "title": "Kula träffade",
+      "help": "Körs där ett skott landar: skytten, träffpositionen, ytans normal, vad det träffade (en entitet, eller ”Världen”), vapnet och, på en spelare, var (huvud, bröst…). Högst en gång per skytt var N:e sekund (automatvapen och hagelgevär skulle annars dränka den).",
+      "example": "”Kula träffade” skriver ut det den ger till serverkonsolen.",
       "out": {
         "then": {
           "help": "Fortsätter när den är klar."
         },
+        "shooter": {
+          "label": "Skytt",
+          "help": "Skytt: en spelare."
+        },
         "pos": {
+          "label": "Träffposition",
           "help": "Träffposition: en position eller riktning (X, Y, Z)."
         },
         "normal": {
@@ -14427,9 +14965,11 @@
           "help": "Normal: en position eller riktning (X, Y, Z)."
         },
         "hit": {
+          "label": "Träffad entitet",
           "help": "Träffad entitet: en entitet (en sak på banan)."
         },
         "world": {
+          "label": "Träffade världen",
           "help": "Träffade världen: ja eller nej."
         },
         "weapon": {
@@ -14440,9 +14980,18 @@
           "label": "Träffställe",
           "help": "Träffställe: text."
         }
+      },
+      "params": {
+        "secs": {
+          "label": "Högst en gång per skytt var (sekunder)",
+          "help": "Ett tal från 0,05 till 10."
+        }
       }
     },
     "bots~avoid": {
+      "title": "Bottar: Undvik område",
+      "help": "Markerar en plats som bottar håller sig borta från: en ”Position” med en radie, eller ”Vid entitet” (den följer med: en bärare, en brinnande spelare, en triggervolym; den upphör när den är borta). Styrka 1–10: från 5 och uppåt står de inte i den, under det går de bara runt den. Sekunder: 0 tills ”Bottar: Sluta undvika”. Vilka bottar: alla bottar, eller ett lags (bärarens eget lag kan uteslutas). Samma tagg igen flyttar eller ändrar den. Bothjärnan håller 32 samtidigt.",
+      "example": "När en rond startar körs ”Bottar: Undvik område”.",
       "in": {
         "exec": {
           "help": "Kör den här noden."
@@ -14467,17 +15016,22 @@
           "help": "Ett namn som banan eller spelet känner det (bokstäver, siffror, _ . -)."
         },
         "radius": {
-          "label": "Radie"
+          "label": "Radie",
+          "help": "Ett tal från 16 till 4096."
         },
         "strength": {
           "label": "Styrka",
           "help": "Ett tal från 1 till 10."
         },
         "secs": {
+          "label": "Sekunder (0: tills stoppad)",
           "help": "Ett tal från 0 till 3600."
         },
         "team": {
+          "label": "Vilka bottar",
+          "help": "Välj en: alla bottar, T-bottar, CT-bottar.",
           "choices": {
+            "all": "Alla bottar",
             "t": "T-bottar",
             "ct": "CT-bottar"
           }
@@ -14485,6 +15039,9 @@
       }
     },
     "bots~avoid_stop": {
+      "title": "Bottar: Sluta undvika",
+      "help": "Bottar slutar undvika platsen med den här taggen (”Bottar: Undvik område”).",
+      "example": "När en rond startar körs ”Bottar: Sluta undvika”.",
       "in": {
         "exec": {
           "help": "Kör den här noden."
@@ -14503,6 +15060,9 @@
       }
     },
     "col~on_landed": {
+      "title": "Landning efter fall",
+      "help": "Körs när en spelare landar efter ett fall: hur snabbt spelaren föll (enheter per sekund; över 580 gör ont) och fallskadan spelet ger för det (0 med ”Ingen fallskada”, eller när fallskada är av). Små hopp räknas inte.",
+      "example": "”Landning efter fall” skriver ut det den ger till serverkonsolen.",
       "out": {
         "then": {
           "help": "Fortsätter när den är klar."
@@ -14511,6 +15071,10 @@
           "label": "Spelare",
           "help": "Spelaren."
         },
+        "speed": {
+          "label": "Fallhastighet",
+          "help": "Fallhastighet: ett tal."
+        },
         "damage": {
           "label": "Skada",
           "help": "Skada: ett tal."
@@ -14518,11 +15082,15 @@
       },
       "params": {
         "min": {
+          "label": "Bara fall snabbare än",
           "help": "Ett tal från 0 till 2000."
         }
       }
     },
     "damage~deal": {
+      "title": "Tillfoga skada",
+      "help": "Skadar en spelare eller vilken entitet som helst som kan skadas (något förstörbart, en NPC, en varelse) med ”Mängd”, som om ”Angripare” gjorde det: kills, killfeeden, poäng och ”Spelare skadad” / ”Spelare dödad” räknas som vanligt. Ingen angripare: världen gjorde det. ”Typ” är vad det räknas som (en brännskada, ett fall…); ”Träffzon” är var (en huvudträff visas som headshot i killfeeden; mängden multipliceras inte). Rustningen tar sin del om inte ”Ignorera rustning” är på.",
+      "example": "När en rond startar körs ”Tillfoga skada”.",
       "in": {
         "exec": {
           "help": "Kör den här noden."
@@ -14532,7 +15100,8 @@
           "help": "Mål: en entitet (en sak på banan). Behöver en koppling."
         },
         "attacker": {
-          "label": "Angripare"
+          "label": "Angripare",
+          "help": "Angripare: en spelare. Valfritt."
         },
         "amount": {
           "label": "Mängd",
@@ -14550,17 +15119,45 @@
           "help": "Ett tal från 0 till 10 000. En koppling till stiftet med samma namn används i stället."
         },
         "kind": {
-          "label": "Typ"
+          "label": "Typ",
+          "help": "Välj en: allmän, kula, hugg (kniv), brännskada, sprängning, fall, elchock, krossning, gift, frysning.",
+          "choices": {
+            "generic": "Allmän",
+            "bullet": "Kula",
+            "slash": "Hugg (kniv)",
+            "burn": "Brännskada",
+            "blast": "Sprängning",
+            "fall": "Fall",
+            "shock": "Elchock",
+            "crush": "Krossning",
+            "poison": "Gift",
+            "freeze": "Frysning"
+          }
         },
         "zone": {
-          "label": "Träffzon"
+          "label": "Träffzon",
+          "help": "Välj en: var som helst (allmän), huvud, bröst, mage, vänster arm, höger arm, vänster ben, höger ben.",
+          "choices": {
+            "generic": "Var som helst (allmän)",
+            "head": "Huvud",
+            "chest": "Bröst",
+            "stomach": "Mage",
+            "leftarm": "Vänster arm",
+            "rightarm": "Höger arm",
+            "leftleg": "Vänster ben",
+            "rightleg": "Höger ben"
+          }
         },
         "armor": {
+          "label": "Ignorera rustning",
           "help": "På eller av."
         }
       }
     },
     "ent~prop_get": {
+      "title": "Hämta entitetsegenskap",
+      "help": "Läser en egenskap hos vilken entitet som helst (en prop, en NPC, en banentitet, en spelare): renderingsläge, effekt, färg, mängd, skin, body, skala, gravitation, rörelse, kollision, hälsa eller animationshastighet. ”Värde” är talet som spelet sparar (renderingslägen och liknande är numrerade som i baneditorn); ”Färg” är röd, grön, blå.",
+      "example": "När en rond startar läses ”Hämta entitetsegenskap” och skrivs ut till serverkonsolen.",
       "in": {
         "ent": {
           "label": "Entitet",
@@ -14573,11 +15170,35 @@
           "help": "Värde: ett tal."
         },
         "color": {
-          "label": "Färg"
+          "label": "Färg",
+          "help": "Färg: en position eller riktning (X, Y, Z)."
+        }
+      },
+      "params": {
+        "field": {
+          "label": "Egenskap",
+          "help": "Välj en: renderingsläge, renderingseffekt, färg, renderingsmängd (0–255), skin, body (delmodell), skala (sprites, modeller), gravitation, rörelse, kollision, hälsa, animationshastighet.",
+          "choices": {
+            "rendermode": "Renderingsläge",
+            "renderfx": "Renderingseffekt",
+            "color": "Färg",
+            "amount": "Renderingsmängd (0–255)",
+            "skin": "Skin",
+            "body": "Body (delmodell)",
+            "scale": "Skala (sprites, modeller)",
+            "gravity": "Gravitation",
+            "movetype": "Rörelse",
+            "solid": "Kollision",
+            "health": "Hälsa",
+            "framerate": "Animationshastighet"
+          }
         }
       }
     },
     "ent~prop_set": {
+      "title": "Sätt entitetsegenskap",
+      "help": "Ändrar en egenskap hos vilken entitet som helst: renderingsläge, effekt och färg (så att props och NPC:er kan glöda eller tona ut), mängd, skin, body, skala, gravitation, rörelse, kollision, hälsa eller animationshastighet. ”Värde” är för talegenskaperna; ”Val” för de namngivna (renderingsläge, effekt, rörelse, kollision); ”Färg” för färg. Spelare: rendering, färg, skin, body, gravitation och hälsa fungerar här; rörelse och kollision får de behålla (använd ”Noclip”, ”Frys”).",
+      "example": "När en rond startar körs ”Sätt entitetsegenskap”.",
       "in": {
         "exec": {
           "help": "Kör den här noden."
@@ -14591,7 +15212,8 @@
           "help": "Värde: ett tal. Lämna tomt för att använda inställningen."
         },
         "color": {
-          "label": "Färg"
+          "label": "Färg",
+          "help": "Färg: en position eller riktning (X, Y, Z). Valfritt."
         }
       },
       "out": {
@@ -14600,8 +15222,58 @@
         }
       },
       "params": {
+        "field": {
+          "label": "Egenskap",
+          "help": "Välj en: renderingsläge, renderingseffekt, färg, renderingsmängd (0–255), skin, body (delmodell), skala (sprites, modeller), gravitation, rörelse, kollision, hälsa, animationshastighet.",
+          "choices": {
+            "rendermode": "Renderingsläge",
+            "renderfx": "Renderingseffekt",
+            "color": "Färg",
+            "amount": "Renderingsmängd (0–255)",
+            "skin": "Skin",
+            "body": "Body (delmodell)",
+            "scale": "Skala (sprites, modeller)",
+            "gravity": "Gravitation",
+            "movetype": "Rörelse",
+            "solid": "Kollision",
+            "health": "Hälsa",
+            "framerate": "Animationshastighet"
+          }
+        },
         "value": {
-          "label": "Värde"
+          "label": "Värde",
+          "help": "Ett tal från -10 000 till 10 000. En koppling till stiftet med samma namn används i stället."
+        },
+        "pick": {
+          "label": "Val",
+          "help": "Välj en: Renderingsläge: Normal, Renderingsläge: Färg, Renderingsläge: Textur (genomskinlig), Renderingsläge: Glöd (sprites), Renderingsläge: Solid (urklippt), Renderingsläge: Additiv (ljus, genomskinlig), Effekt: Ingen, Effekt: Puls, Effekt: Snabb puls, Effekt: Tona ut långsamt, Effekt: Stroboskop, Effekt: Flimmer och 13 till.",
+          "choices": {
+            "normal": "Renderingsläge: Normal",
+            "color": "Renderingsläge: Färg",
+            "texture": "Renderingsläge: Textur (genomskinlig)",
+            "glow": "Renderingsläge: Glöd (sprites)",
+            "solid": "Renderingsläge: Solid (urklippt)",
+            "additive": "Renderingsläge: Additiv (ljus, genomskinlig)",
+            "fx_none": "Effekt: Ingen",
+            "fx_pulse": "Effekt: Puls",
+            "fx_pulsefast": "Effekt: Snabb puls",
+            "fx_fadeslow": "Effekt: Tona ut långsamt",
+            "fx_strobe": "Effekt: Stroboskop",
+            "fx_flicker": "Effekt: Flimmer",
+            "fx_hologram": "Effekt: Hologram",
+            "fx_glowshell": "Effekt: Glödskal",
+            "fx_distort": "Effekt: Förvrängning",
+            "mv_none": "Rörelse: Ingen (står still)",
+            "mv_toss": "Rörelse: Faller",
+            "mv_bounce": "Rörelse: Faller och studsar",
+            "mv_fly": "Rörelse: Flyger (ingen gravitation)",
+            "mv_flymissile": "Rörelse: Flyger, träffar saker",
+            "mv_noclip": "Rörelse: Genom väggar",
+            "mv_step": "Rörelse: Går på golvet",
+            "so_not": "Kollision: Inte solid",
+            "so_trigger": "Kollision: Bara beröring",
+            "so_box": "Kollision: Solid"
+          }
         },
         "r": {
           "label": "Röd",
@@ -14618,6 +15290,9 @@
       }
     },
     "msg~big_hud": {
+      "title": "Stor HUD-text",
+      "help": "Stor text på skärmen (director-HUD:en: större än HUD-text, egna platser), för en spelare eller alla, på en position (X och Y från 0 till 1; -1 centrerar), i en färg, med en effekt, i några sekunder. Ett inkopplat ”Värde” hamnar efter texten.",
+      "example": "När en rond startar körs ”Stor HUD-text”.",
       "in": {
         "exec": {
           "help": "Kör den här noden."
@@ -14641,6 +15316,14 @@
           "label": "Text",
           "help": "Text: bokstäver, siffror, mellanslag och vanliga skiljetecken."
         },
+        "x": {
+          "label": "X (-1: mitten)",
+          "help": "Ett tal från -1 till 1."
+        },
+        "y": {
+          "label": "Y (-1: mitten)",
+          "help": "Ett tal från -1 till 1."
+        },
         "r": {
           "label": "Röd",
           "help": "Ett tal från 0 till 255."
@@ -14653,12 +15336,25 @@
           "label": "Blå",
           "help": "Ett tal från 0 till 255."
         },
+        "effect": {
+          "label": "Effekt",
+          "help": "Välj en: tona in och ut, flimmer, skrivs fram.",
+          "choices": {
+            "fade": "Tona in och ut",
+            "flicker": "Flimmer",
+            "type": "Skrivs fram"
+          }
+        },
         "seconds": {
-          "label": "Sekunder"
+          "label": "Sekunder",
+          "help": "Ett tal från 0,5 till 30."
         }
       }
     },
     "msg~color_chat": {
+      "title": "Färgad chatt",
+      "help": "En chattrad i färg, till en spelare eller alla: först en grön ”Tagg” (tomt: ingen), sedan texten i en lagfärg (röd, blå, grå, eller färgen för spelaren som är inkopplad i ”Färg från”), grön, eller den vanliga gula. Ett inkopplat ”Värde” hamnar efter texten; färgkoder i en spelares namn eller text släpps aldrig igenom.",
+      "example": "När en rond startar körs ”Färgad chatt”.",
       "in": {
         "exec": {
           "help": "Kör den här noden."
@@ -14670,6 +15366,10 @@
         "value": {
           "label": "Värde",
           "help": "Värdet. Valfritt."
+        },
+        "of": {
+          "label": "Färg från",
+          "help": "Färg från: en spelare. Valfritt."
         }
       },
       "out": {
@@ -14688,13 +15388,22 @@
         },
         "color": {
           "label": "Färg",
+          "help": "Välj en: lagets färg, röd (terrorist), blå (antiterrorist), grå, grön, gul (normal).",
           "choices": {
-            "green": "Grön"
+            "team": "Lagets färg",
+            "red": "Röd (terrorist)",
+            "blue": "Blå (antiterrorist)",
+            "gray": "Grå",
+            "green": "Grön",
+            "normal": "Gul (normal)"
           }
         }
       }
     },
     "player~move_state": {
+      "title": "Spelarens rörelsetillstånd",
+      "help": "Vad en spelare gör med fötterna: på marken, duckar, i vatten (och hur djupt: 0 torr, 1 fötterna, 2 midjan, 3 under ytan), på en stege, och hur snabbt (längs marken, och uppåt eller nedåt: fall är negativt).",
+      "example": "När en spelare spawnar läses ”Spelarens rörelsetillstånd” och skrivs ut till serverkonsolen.",
       "in": {
         "player": {
           "label": "Spelare",
@@ -14710,13 +15419,32 @@
           "label": "Duckar",
           "help": "Duckar: ja eller nej."
         },
+        "water": {
+          "label": "I vatten",
+          "help": "I vatten: ja eller nej."
+        },
+        "level": {
+          "label": "Vattennivå",
+          "help": "Vattennivå: ett tal."
+        },
+        "ladder": {
+          "label": "På stege",
+          "help": "På stege: ja eller nej."
+        },
         "speed": {
           "label": "Hastighet",
           "help": "Hastighet: ett tal."
+        },
+        "vspeed": {
+          "label": "Vertikal hastighet",
+          "help": "Vertikal hastighet: ett tal."
         }
       }
     },
     "player~push": {
+      "title": "Knuffa",
+      "help": "Knuffar en spelare eller en entitet: dit den siktar, dit den är vänd (plant), längs den inkopplade ”Riktning”, bort från en punkt, eller rakt upp, med ”Styrka” (enheter per sekund). ”Lägg till” behåller farten och lägger till; ”Ersätt” sätter den. ”Lyft” ger en liten knuff uppåt så att den som står på marken inte hålls kvar av friktionen. Hoppkuddar, dashar, knockback.",
+      "example": "När en rond startar körs ”Knuffa”.",
       "in": {
         "exec": {
           "help": "Kör den här noden."
@@ -14729,8 +15457,13 @@
           "label": "Riktning",
           "help": "Riktning: en position eller riktning (X, Y, Z). Valfritt."
         },
+        "point": {
+          "label": "Bort från punkt",
+          "help": "Bort från punkt: en position eller riktning (X, Y, Z). Valfritt."
+        },
         "strength": {
-          "label": "Styrka"
+          "label": "Styrka",
+          "help": "Styrka: ett tal. Lämna tomt för att använda inställningen."
         }
       },
       "out": {
@@ -14739,18 +15472,39 @@
         }
       },
       "params": {
+        "along": {
+          "label": "Längs",
+          "help": "Välj en: dit den siktar, dit den är vänd (plant), riktningen, bort från punkten, rakt upp.",
+          "choices": {
+            "aim": "Dit den siktar",
+            "facing": "Dit den är vänd (plant)",
+            "dir": "Riktningen",
+            "away": "Bort från punkten",
+            "up": "Rakt upp"
+          }
+        },
         "strength": {
-          "label": "Styrka"
+          "label": "Styrka",
+          "help": "Ett tal från 0 till 3000. En koppling till stiftet med samma namn används i stället."
         },
         "lift": {
+          "label": "Lyft",
           "help": "Ett tal från 0 till 1000."
         },
         "how": {
-          "label": "Hur"
+          "label": "Hur",
+          "help": "Välj en: lägg till farten, ersätt farten.",
+          "choices": {
+            "add": "Lägg till farten",
+            "replace": "Ersätt farten"
+          }
         }
       }
     },
     "player~jump_rules": {
+      "title": "Hoppregler",
+      "help": "Hoppregler för en spelare (eller alla): blockera hopp eller duckning, extra hopp i luften (dubbelhopp och fler), och automatisk bunnyhop (håll hopp för att hoppa utan att tappa fart). Spelarens eget spel förutsäger standardrörelserna, så ett blockerat hopp kan se ut som ett litet skutt på spelarens skärm.",
+      "example": "När en rond startar körs ”Hoppregler”.",
       "in": {
         "exec": {
           "help": "Kör den här noden."
@@ -14767,29 +15521,50 @@
       },
       "params": {
         "nojump": {
+          "label": "Blockera hopp",
           "help": "På eller av."
         },
         "noduck": {
+          "label": "Blockera duckning",
           "help": "På eller av."
         },
         "air": {
+          "label": "Extra hopp i luften",
           "help": "Ett tal från 0 till 10."
         },
+        "power": {
+          "label": "Styrka på lufthopp",
+          "help": "Ett tal från 100 till 1000."
+        },
         "bhop": {
+          "label": "Automatisk bunnyhop",
           "help": "På eller av."
         },
         "reset_death": {
+          "label": "Tillbaka till normalt vid död",
           "help": "På eller av."
         },
         "reset_round": {
+          "label": "Tillbaka till normalt vid ny rond",
           "help": "På eller av."
         }
       }
     },
     "event~grenade_thrown": {
+      "title": "Granat kastad",
+      "help": "Körs när en spelare kastar en granat: vem, granaten (en entitet: ”Sätt granatens tändtid”, ”Knuffa”, ”Ta bort entitet” fungerar på den), vilken sort och var. Typ: bara den sorten.",
+      "example": "”Granat kastad” skriver ut det den ger till serverkonsolen.",
       "out": {
         "then": {
           "help": "Fortsätter när den är klar."
+        },
+        "player": {
+          "label": "Kastare",
+          "help": "Kastare: en spelare."
+        },
+        "grenade": {
+          "label": "Granat",
+          "help": "Granat: en entitet (en sak på banan)."
         },
         "kind": {
           "label": "Typ",
@@ -14802,14 +15577,32 @@
       },
       "params": {
         "type": {
-          "label": "Typ"
+          "label": "Typ",
+          "help": "Välj en: valfri granat, HE-granat, flash, smoke.",
+          "choices": {
+            "any": "Valfri granat",
+            "he": "HE-granat",
+            "flash": "Flash",
+            "smoke": "Smoke"
+          }
         }
       }
     },
     "event~grenade_exploded": {
+      "title": "Granat exploderad",
+      "help": "Körs när en kastad granat smäller (en smoke när den börjar ryka): vem som kastade den, granaten, vilken sort och var. Typ: bara den sorten.",
+      "example": "”Granat exploderad” skriver ut det den ger till serverkonsolen.",
       "out": {
         "then": {
           "help": "Fortsätter när den är klar."
+        },
+        "player": {
+          "label": "Kastare",
+          "help": "Kastare: en spelare."
+        },
+        "grenade": {
+          "label": "Granat",
+          "help": "Granat: en entitet (en sak på banan)."
         },
         "kind": {
           "label": "Typ",
@@ -14822,14 +15615,28 @@
       },
       "params": {
         "type": {
-          "label": "Typ"
+          "label": "Typ",
+          "help": "Välj en: valfri granat, HE-granat, flash, smoke.",
+          "choices": {
+            "any": "Valfri granat",
+            "he": "HE-granat",
+            "flash": "Flash",
+            "smoke": "Smoke"
+          }
         }
       }
     },
     "ent~grenade_fuse": {
+      "title": "Sätt granatens tändtid",
+      "help": "Hur många sekunder tills en kastad granat smäller, räknat från nu (0: direkt). Allt som inte är en kastad granat lämnas i fred.",
+      "example": "När en rond startar körs ”Sätt granatens tändtid”.",
       "in": {
         "exec": {
           "help": "Kör den här noden."
+        },
+        "grenade": {
+          "label": "Granat",
+          "help": "Granat: en entitet (en sak på banan). Behöver en koppling."
         },
         "secs": {
           "label": "Sekunder",
@@ -14843,11 +15650,15 @@
       },
       "params": {
         "secs": {
-          "label": "Sekunder"
+          "label": "Sekunder",
+          "help": "Ett tal från 0 till 60. En koppling till stiftet med samma namn används i stället."
         }
       }
     },
     "ent~play_anim": {
+      "title": "Spela animation",
+      "help": "Spelar en animation (en sekvens i dess modell, efter namn eller nummer) på en prop, en NPC eller vilken modellentitet som helst, i en hastighet (1 normal), från början eller inte; ”Loopa” spelar en engångsanimation igen var ”Längd” sekund (loopande animationer loopar av sig själva). Spelare, varelser och NPC:er som går animeras av spelet och byter tillbaka.",
+      "example": "När en rond startar körs ”Spela animation”.",
       "in": {
         "exec": {
           "help": "Kör den här noden."
@@ -14855,6 +15666,10 @@
         "ent": {
           "label": "Entitet",
           "help": "Entiteten. Behöver en koppling."
+        },
+        "number": {
+          "label": "Sekvensnummer",
+          "help": "Sekvensnummer: ett tal. Valfritt."
         }
       },
       "out": {
@@ -14864,23 +15679,31 @@
       },
       "params": {
         "sequence": {
+          "label": "Sekvensnamn",
           "help": "Ett namn som banan eller spelet känner det (bokstäver, siffror, _ . -)."
         },
         "rate": {
+          "label": "Hastighet",
           "help": "Ett tal från 0 till 10."
         },
         "restart": {
+          "label": "Från början",
           "help": "På eller av."
         },
         "loop": {
+          "label": "Loopa",
           "help": "På eller av."
         },
         "length": {
+          "label": "Längd (sekunder, för Loopa)",
           "help": "Ett tal från 0,1 till 60."
         }
       }
     },
     "ent~attach": {
+      "title": "Fäst vid",
+      "help": "Får en entitet (en prop, en sprite, en NPC) att följa en spelare eller en annan entitet, med en förskjutning (X framåt går längs världen, inte deras riktning) eller, vid en fästpunkt på deras modell (0 till 3), följa den punkten. Den släpps när ”Lossa” körs, föräldern tas bort eller dör (om du vill), eller den fästa tas bort.",
+      "example": "När en rond startar körs ”Fäst vid”.",
       "in": {
         "exec": {
           "help": "Kör den här noden."
@@ -14888,6 +15711,14 @@
         "ent": {
           "label": "Entitet",
           "help": "Entiteten. Behöver en koppling."
+        },
+        "to": {
+          "label": "Förälder",
+          "help": "Förälder: en entitet (en sak på banan). Behöver en koppling."
+        },
+        "offset": {
+          "label": "Förskjutning",
+          "help": "Förskjutning: en position eller riktning (X, Y, Z). Valfritt."
         }
       },
       "out": {
@@ -14896,12 +15727,27 @@
         }
       },
       "params": {
+        "point": {
+          "label": "Följ",
+          "help": "Välj en: dess position (och vridning), fästpunkt 0, fästpunkt 1, fästpunkt 2, fästpunkt 3.",
+          "choices": {
+            "origin": "Dess position (och vridning)",
+            "a0": "Fästpunkt 0",
+            "a1": "Fästpunkt 1",
+            "a2": "Fästpunkt 2",
+            "a3": "Fästpunkt 3"
+          }
+        },
         "on_death": {
+          "label": "Släpp när föräldern dör",
           "help": "På eller av."
         }
       }
     },
     "ent~detach": {
+      "title": "Lossa",
+      "help": "Släpper en entitet som fästs med ”Fäst vid”; den stannar där den är (eller faller, om ”Fall” är på).",
+      "example": "När en rond startar körs ”Lossa”.",
       "in": {
         "exec": {
           "help": "Kör den här noden."
@@ -14918,27 +15764,47 @@
       },
       "params": {
         "fall": {
+          "label": "Fall",
           "help": "På eller av."
         }
       }
     },
     "event~map_fired": {
+      "title": "Banentitet utlöst",
+      "help": "Körs när en namngiven entitet på banan utlöses (av en knapp, en trigger, en timer eller en annan entitet) eller används: dess namn, entiteten, vem som satte igång den (en spelare, eller ingen) och entiteten som utlöste den. Namn: bara den entiteten (tomt: vilken namngiven som helst). Banans logik styr läget utan en ls_event.",
+      "example": "”Banentitet utlöst” skriver ut det den ger till serverkonsolen.",
       "out": {
         "then": {
           "help": "Fortsätter när den är klar."
         },
+        "name": {
+          "label": "Entitetsnamn",
+          "help": "Entitetsnamn: text."
+        },
         "entity": {
           "label": "Entitet",
           "help": "Entiteten."
+        },
+        "activator": {
+          "label": "Aktiverare",
+          "help": "Aktiverare: en spelare."
+        },
+        "caller": {
+          "label": "Anropare",
+          "help": "Anropare: en entitet (en sak på banan)."
         }
       },
       "params": {
         "name": {
+          "label": "Entitetsnamn",
           "help": "Ett namn som banan eller spelet känner det (bokstäver, siffror, _ . -)."
         }
       }
     },
     "game~remove_objectives": {
+      "title": "Ta bort banans uppdrag",
+      "help": "Tar bort banans uppdrag (kryssa i vilka): köpzoner, bombplatser, gisslan, räddningszoner för gisslan, VIP-säkerhetszoner, flyktzoner. Spelet märker det vid nästa rond (bomben delas inte ut, ingen gisslan att rädda); borttagna köpzoner gör inte att köp vid spawn tar över. Bäst vid ”Bana startad”.",
+      "example": "När en rond startar körs ”Ta bort banans uppdrag”.",
       "in": {
         "exec": {
           "help": "Kör den här noden."
@@ -14951,34 +15817,62 @@
       },
       "params": {
         "buy": {
+          "label": "Köpzoner",
           "help": "På eller av."
         },
         "bomb": {
+          "label": "Bombplatser",
           "help": "På eller av."
         },
         "hostages": {
+          "label": "Gisslan",
           "help": "På eller av."
         },
         "rescue": {
+          "label": "Räddningszoner",
           "help": "På eller av."
         },
         "vip": {
+          "label": "VIP-säkerhetszoner",
           "help": "På eller av."
         },
         "escape": {
+          "label": "Flyktzoner",
           "help": "På eller av."
         }
       }
     },
     "game~map_type": {
+      "title": "Bantyp",
+      "help": "Vilken sorts bana det här är just nu: bomb (de_), gisslan (cs_), VIP (as_), flykt (es_) eller annan, utifrån vad den innehåller; och var och en som ja eller nej.",
+      "example": "När en rond startar läses ”Bantyp” och skrivs ut till serverkonsolen.",
       "out": {
         "type": {
           "label": "Typ",
           "help": "Typ: text."
+        },
+        "bomb": {
+          "label": "Har bombplatser",
+          "help": "Har bombplatser: ja eller nej."
+        },
+        "hostage": {
+          "label": "Har gisslan",
+          "help": "Har gisslan: ja eller nej."
+        },
+        "vip": {
+          "label": "Har VIP-zon",
+          "help": "Har VIP-zon: ja eller nej."
+        },
+        "escape": {
+          "label": "Har flyktzon",
+          "help": "Har flyktzon: ja eller nej."
         }
       }
     },
     "event~weapon_switched": {
+      "title": "Vapen bytt",
+      "help": "Körs när en spelare tar fram ett vapen (ett byte, en upplockning som hamnar i handen, en spawn): spelaren, det nya vapnet och det förra (kortnamn: ak47, knife; tomt när det inte fanns något), och vapenentiteten.",
+      "example": "”Vapen bytt” skriver ut det den ger till serverkonsolen.",
       "out": {
         "then": {
           "help": "Fortsätter när den är klar."
@@ -14986,10 +15880,25 @@
         "player": {
           "label": "Spelare",
           "help": "Spelaren."
+        },
+        "new": {
+          "label": "Nytt vapen",
+          "help": "Nytt vapen: text."
+        },
+        "old": {
+          "label": "Förra vapnet",
+          "help": "Förra vapnet: text."
+        },
+        "weapon": {
+          "label": "Vapenentitet",
+          "help": "Vapenentitet: en entitet (en sak på banan)."
         }
       }
     },
     "game~voice_rules": {
+      "title": "Röstregler",
+      "help": "Vem som hör vem i röstchatten: alla, bara lagkamrater, döda bara döda och levande bara levande, eller bara de inom ett avstånd (0: vilket avstånd som helst, med de andra reglerna). Åskådare hör åskådare. ”Röstundantag” ändrar det för en spelare; ”Muta röst” mutar fortfarande.",
+      "example": "När en rond startar körs ”Röstregler”.",
       "in": {
         "exec": {
           "help": "Kör den här noden."
@@ -14999,9 +15908,29 @@
         "then": {
           "help": "Fortsätter när den är klar."
         }
+      },
+      "params": {
+        "who": {
+          "label": "Vem hör",
+          "help": "Välj en: alla hör alla; bara lagkamrater; döda med döda, levande med levande; lagkamrater, och döda med döda; bara inom avståndet.",
+          "choices": {
+            "all": "Alla hör alla",
+            "team": "Bara lagkamrater",
+            "life": "Döda med döda, levande med levande",
+            "team_life": "Lagkamrater, och döda med döda",
+            "near": "Bara inom avståndet"
+          }
+        },
+        "dist": {
+          "label": "Inom (enheter, 0: vilket som helst)",
+          "help": "Ett tal från 0 till 8192."
+        }
       }
     },
     "player~voice_override": {
+      "title": "Röstundantag",
+      "help": "Ändrar röstreglerna för en spelare: alla hör spelaren, ingen gör det, spelaren hör alla, eller tillbaka till reglerna.",
+      "example": "När en spelare spawnar körs ”Röstundantag”.",
       "in": {
         "exec": {
           "help": "Kör den här noden."
@@ -15015,9 +15944,24 @@
         "then": {
           "help": "Fortsätter när den är klar."
         }
+      },
+      "params": {
+        "how": {
+          "label": "Undantag",
+          "help": "Välj en: alla hör spelaren, ingen hör spelaren, spelaren hör alla, tillbaka till reglerna.",
+          "choices": {
+            "heard": "Alla hör spelaren",
+            "silent": "Ingen hör spelaren",
+            "hears": "Spelaren hör alla",
+            "rules": "Tillbaka till reglerna"
+          }
+        }
       }
     },
     "msg~radio": {
+      "title": "Spela radio",
+      "help": "Spelar en av spelets radiorepliker eller utroparord för en spelare, ett lag eller alla, med radiotexten i chatten (som ”Från”, om en spelare är inkopplad). Bara spelets egna ljud: inget att ladda.",
+      "example": "När en rond startar körs ”Spela radio”.",
       "in": {
         "exec": {
           "help": "Kör den här noden."
@@ -15027,7 +15971,8 @@
           "help": "Spelaren. Valfritt."
         },
         "from": {
-          "label": "Från"
+          "label": "Från",
+          "help": "Från: en spelare. Valfritt."
         }
       },
       "out": {
@@ -15036,29 +15981,83 @@
         }
       },
       "params": {
+        "line": {
+          "label": "Replik",
+          "help": "Välj en: Go go go!, Team, fall back!, Stick together, team., Get in position and wait., Storm the front!, Report in, team., Affirmative / Roger that., Roger that., Enemy spotted., Need backup., Sector clear., I'm in position. och 20 till.",
+          "choices": {
+            "go": "Go go go!",
+            "fallback": "Team, fall back!",
+            "sticktog": "Stick together, team.",
+            "getinpos": "Get in position and wait.",
+            "stormfront": "Storm the front!",
+            "reportin": "Report in, team.",
+            "affirm": "Affirmative / Roger that.",
+            "roger": "Roger that.",
+            "enemyspot": "Enemy spotted.",
+            "backup": "Need backup.",
+            "clear": "Sector clear.",
+            "inpos": "I'm in position.",
+            "reportingin": "Reporting in.",
+            "blow": "Get out of there, it's gonna blow!",
+            "negative": "Negative.",
+            "enemydown": "Enemy down.",
+            "coverme": "Cover me!",
+            "takepoint": "You take the point.",
+            "position": "Hold this position.",
+            "regroup": "Regroup, team.",
+            "followme": "Follow me.",
+            "takingfire": "Taking fire, need assistance!",
+            "fireinhole": "Fire in the hole!",
+            "a_terwin": "Utropare: Terrorists win!",
+            "a_ctwin": "Utropare: Counter-Terrorists win!",
+            "a_draw": "Utropare: Round draw.",
+            "a_bombpl": "Utropare: The bomb has been planted.",
+            "a_bombdef": "Utropare: The bomb has been defused.",
+            "a_rescued": "Utropare: All hostages have been rescued.",
+            "a_letsgo": "Utropare: Let's go! (rondstart)",
+            "a_locknload": "Utropare: Lock and load.",
+            "a_moveout": "Utropare: Move out."
+          }
+        },
         "to": {
           "label": "Till",
+          "help": "Välj en: alla (eller spelaren), terrorister, antiterrorister.",
           "choices": {
+            "all": "Alla (eller spelaren)",
             "t": "Terrorister",
             "ct": "Antiterrorister"
           }
         },
         "text": {
+          "label": "Visa radiotexten",
           "help": "På eller av."
         }
       }
     },
     "player~in_zone": {
+      "title": "I banzon",
+      "help": "Är en spelare i en av banans zoner just nu: en köpzon, en bombplats, en räddningszon för gisslan, en flyktzon eller en VIP-säkerhetszon (banans egna, som spelet ser dem).",
+      "example": "När en spelare spawnar läses ”I banzon” och skrivs ut till serverkonsolen.",
       "in": {
         "player": {
           "label": "Spelare",
           "help": "Spelaren. Behöver en koppling."
         }
       },
+      "out": {
+        "out": {
+          "label": "I den",
+          "help": "I den: ja eller nej."
+        }
+      },
       "params": {
         "zone": {
           "label": "Zon",
+          "help": "Välj en: köpzon, bombplats, räddningszon för gisslan, flyktzon, VIP-säkerhetszon.",
           "choices": {
+            "buy": "Köpzon",
+            "bomb": "Bombplats",
+            "rescue": "Räddningszon för gisslan",
             "escape": "Flyktzon",
             "vip": "VIP-säkerhetszon"
           }
@@ -15066,6 +16065,9 @@
       }
     },
     "event~zone_enter": {
+      "title": "Gick in i banzon",
+      "help": "Körs när en levande spelare går in i en av banans zoner (kontrolleras fyra gånger i sekunden).",
+      "example": "”Gick in i banzon” skriver ut det den ger till serverkonsolen.",
       "out": {
         "then": {
           "help": "Fortsätter när den är klar."
@@ -15078,7 +16080,11 @@
       "params": {
         "zone": {
           "label": "Zon",
+          "help": "Välj en: köpzon, bombplats, räddningszon för gisslan, flyktzon, VIP-säkerhetszon.",
           "choices": {
+            "buy": "Köpzon",
+            "bomb": "Bombplats",
+            "rescue": "Räddningszon för gisslan",
             "escape": "Flyktzon",
             "vip": "VIP-säkerhetszon"
           }
@@ -15086,6 +16092,9 @@
       }
     },
     "event~zone_leave": {
+      "title": "Lämnade banzon",
+      "help": "Körs när en levande spelare går ut ur en av banans zoner (kontrolleras fyra gånger i sekunden).",
+      "example": "”Lämnade banzon” skriver ut det den ger till serverkonsolen.",
       "out": {
         "then": {
           "help": "Fortsätter när den är klar."
@@ -15098,7 +16107,11 @@
       "params": {
         "zone": {
           "label": "Zon",
+          "help": "Välj en: köpzon, bombplats, räddningszon för gisslan, flyktzon, VIP-säkerhetszon.",
           "choices": {
+            "buy": "Köpzon",
+            "bomb": "Bombplats",
+            "rescue": "Räddningszon för gisslan",
             "escape": "Flyktzon",
             "vip": "VIP-säkerhetszon"
           }
@@ -15106,6 +16119,9 @@
       }
     },
     "msg~info_window": {
+      "title": "Visa infofönster",
+      "help": "Öppnar spelets infofönster (det som serverns dagens meddelande använder) för en spelare, med en rubrik och text: texten härifrån, sedan eventuell inkopplad ”Text” (från en datatabell eller ”Formatera text”). [br] börjar en ny rad, [b]...[b] gör ord feta. Bara vanlig text: aldrig en webbsida eller en länk.",
+      "example": "När en spelare spawnar körs ”Visa infofönster”.",
       "in": {
         "exec": {
           "help": "Kör den här noden."
@@ -15113,6 +16129,10 @@
         "player": {
           "label": "Spelare",
           "help": "Spelaren. Behöver en koppling."
+        },
+        "more": {
+          "label": "Text",
+          "help": "Texten. Valfritt."
         }
       },
       "out": {
@@ -15132,6 +16152,9 @@
       }
     },
     "npc~move_to": {
+      "title": "NPC: Gå till",
+      "help": "Skickar en NPC gående (eller springande) till en entitet eller en punkt nu, längs banans botnavigering (rakt när banan saknar sådan), vänd dit den går. ”Framme” körs när den kommer fram, ”Misslyckades” när den inte kan (ingen väg, fast, eller för länge). Sedan går den tillbaka till det den gjorde, eller stannar där.",
+      "example": "När en rond startar körs ”NPC: Gå till”.",
       "in": {
         "exec": {
           "help": "Kör den här noden."
@@ -15143,11 +16166,19 @@
         "to": {
           "label": "Till entitet",
           "help": "Till entitet: en entitet (en sak på banan). Valfritt."
+        },
+        "pos": {
+          "label": "Eller punkt",
+          "help": "Eller punkt: en position eller riktning (X, Y, Z)."
         }
       },
       "out": {
         "then": {
           "help": "Fortsätter när den är klar."
+        },
+        "arrived": {
+          "label": "Framme",
+          "help": "Körs när den kommer fram."
         },
         "failed": {
           "label": "Misslyckades",
@@ -15156,14 +16187,23 @@
       },
       "params": {
         "speed": {
-          "label": "Hastighet"
+          "label": "Hastighet",
+          "help": "Välj en: gå, spring.",
+          "choices": {
+            "walk": "Gå",
+            "run": "Spring"
+          }
         },
         "stay": {
+          "label": "Stanna där efteråt",
           "help": "På eller av."
         }
       }
     },
     "npc~follow_path": {
+      "title": "NPC: Följ stig",
+      "help": "Skickar en NPC längs punkter i ordning: en array med positioner, eller en kedja av path_track på banan efter det första namnet. ”Vid punkt” körs vid varje punkt, ”Färdig” vid slutet (aldrig med ”Loopa”), ”Misslyckades” när den inte kommer ut på stigen. Sedan går den tillbaka till det den gjorde, eller stannar där.",
+      "example": "När en rond startar körs ”NPC: Följ stig”.",
       "in": {
         "exec": {
           "help": "Kör den här noden."
@@ -15171,11 +16211,19 @@
         "npc": {
           "label": "NPC",
           "help": "NPC: en entitet (en sak på banan). Behöver en koppling."
+        },
+        "points": {
+          "label": "Punkter",
+          "help": "Punkter: en lista med positioner eller riktningar (X, Y, Z). Valfritt."
         }
       },
       "out": {
         "then": {
           "help": "Fortsätter när den är klar."
+        },
+        "point": {
+          "label": "Vid punkt",
+          "help": "Körs vid varje punkt den når."
         },
         "finished": {
           "label": "Färdig",
@@ -15188,20 +16236,31 @@
       },
       "params": {
         "track": {
+          "label": "Eller path_track (första namnet)",
           "help": "Ett namn som banan eller spelet känner det (bokstäver, siffror, _ . -)."
         },
         "speed": {
-          "label": "Hastighet"
+          "label": "Hastighet",
+          "help": "Välj en: gå, spring.",
+          "choices": {
+            "walk": "Gå",
+            "run": "Spring"
+          }
         },
         "loop": {
+          "label": "Loopa",
           "help": "På eller av."
         },
         "stay": {
+          "label": "Stanna vid slutet",
           "help": "På eller av."
         }
       }
     },
     "npc~stop": {
+      "title": "NPC: Stanna",
+      "help": "Stoppar en NPC:s ”Gå till” eller ”Följ stig” där den är (varken ”Framme” eller ”Misslyckades” körs); den går tillbaka till det den gjorde, eller stannar.",
+      "example": "När en rond startar körs ”NPC: Stanna”.",
       "in": {
         "exec": {
           "help": "Kör den här noden."
@@ -15218,11 +16277,15 @@
       },
       "params": {
         "stay": {
+          "label": "Stanna där",
           "help": "På eller av."
         }
       }
     },
     "game~round_end_rules": {
+      "title": "Regler för rondslut",
+      "help": "Hindrar ronder från att sluta av sig själva: när ett lag är utslaget, när tiden tar slut, eller båda (”Avsluta rond” är då det enda sättet en rond slutar). ”Slutar som vanligt” tar bort det; ett nytt läge börjar som vanligt.",
+      "example": "När en rond startar körs ”Regler för rondslut”.",
       "in": {
         "exec": {
           "help": "Kör den här noden."
@@ -15232,9 +16295,24 @@
         "then": {
           "help": "Fortsätter när den är klar."
         }
+      },
+      "params": {
+        "rule": {
+          "label": "Ronder slutar inte när",
+          "help": "Välj en: (slutar som vanligt), ett lag är utslaget, tiden tar slut, något av dem (bara ”Avsluta rond” avslutar dem).",
+          "choices": {
+            "normal": "(Slutar som vanligt)",
+            "elim": "Ett lag är utslaget",
+            "time": "Tiden tar slut",
+            "both": "Något av dem (bara Avsluta rond avslutar dem)"
+          }
+        }
       }
     },
     "player~has_flag": {
+      "title": "Har adminflagga",
+      "help": "Har en spelare den här adminflaggan (från serverns adminlista): kick, ban, byta bana, en egen nivå och så vidare.",
+      "example": "När en spelare spawnar läses ”Har adminflagga” och skrivs ut till serverkonsolen.",
       "in": {
         "player": {
           "label": "Spelare",
@@ -15246,9 +16324,41 @@
           "label": "Har den",
           "help": "Har den: ja eller nej."
         }
+      },
+      "params": {
+        "flag": {
+          "label": "Flagga",
+          "help": "Välj en: immunitet (a), reserverad plats (b), kick (c), ban (d), slay och slap (e), byta bana (f), ändra inställningar (g), serverkonfig (h), adminchatt (i), starta omröstningar (j), serverlösenord (k), RCON (l) och 9 till.",
+          "choices": {
+            "a": "Immunitet (a)",
+            "b": "Reserverad plats (b)",
+            "c": "Kick (c)",
+            "d": "Ban (d)",
+            "e": "Slay och slap (e)",
+            "f": "Byta bana (f)",
+            "g": "Ändra inställningar (g)",
+            "h": "Serverkonfig (h)",
+            "i": "Adminchatt (i)",
+            "j": "Starta omröstningar (j)",
+            "k": "Serverlösenord (k)",
+            "l": "RCON (l)",
+            "m": "Egen nivå A (m)",
+            "n": "Egen nivå B (n)",
+            "o": "Egen nivå C (o)",
+            "p": "Egen nivå D (p)",
+            "q": "Egen nivå E (q)",
+            "r": "Egen nivå F (r)",
+            "s": "Egen nivå G (s)",
+            "t": "Egen nivå H (t)",
+            "u": "Menyer (u)"
+          }
+        }
       }
     },
     "game~start_vote": {
+      "title": "Starta omröstning",
+      "help": "Ställer en fråga till alla (eller ett lag, eller de levande) med 2 till 8 svar i några sekunder; kör sedan det vinnande svarets utgång, ”Oavgjort” eller ”Inga röster”. Bottar röstar slumpvis om ”Bottar röstar” är på. Bara en omröstning åt gången, och aldrig över serverns ban- eller lägesomröstning (då körs ”Inga röster”). ”Rösträkning” läser resultatet.",
+      "example": "När en rond startar körs ”Starta omröstning”.",
       "in": {
         "exec": {
           "help": "Kör den här noden."
@@ -15257,55 +16367,147 @@
       "out": {
         "then": {
           "help": "Fortsätter när den är klar."
+        },
+        "w1": {
+          "label": "1",
+          "help": "Körs när svar 1 vinner."
+        },
+        "w2": {
+          "label": "2",
+          "help": "Körs när svar 2 vinner."
+        },
+        "w3": {
+          "label": "3",
+          "help": "Körs när svar 3 vinner."
+        },
+        "w4": {
+          "label": "4",
+          "help": "Körs när svar 4 vinner."
+        },
+        "w5": {
+          "label": "5",
+          "help": "Körs när svar 5 vinner."
+        },
+        "w6": {
+          "label": "6",
+          "help": "Körs när svar 6 vinner."
+        },
+        "w7": {
+          "label": "7",
+          "help": "Körs när svar 7 vinner."
+        },
+        "w8": {
+          "label": "8",
+          "help": "Körs när svar 8 vinner."
+        },
+        "tie": {
+          "label": "Oavgjort",
+          "help": "Körs när de främsta svaren får lika många röster."
+        },
+        "none": {
+          "label": "Inga röster",
+          "help": "Körs när ingen röstade, eller när en annan omröstning redan pågick."
         }
       },
       "params": {
         "question": {
+          "label": "Fråga",
           "help": "Text: bokstäver, siffror, mellanslag och vanliga skiljetecken."
         },
+        "count": {
+          "label": "Antal svar",
+          "help": "Ett tal från 2 till 8."
+        },
         "o1": {
+          "label": "Svar 1",
           "help": "Text: bokstäver, siffror, mellanslag och vanliga skiljetecken."
         },
         "o2": {
+          "label": "Svar 2",
           "help": "Text: bokstäver, siffror, mellanslag och vanliga skiljetecken."
         },
         "o3": {
+          "label": "Svar 3",
           "help": "Text: bokstäver, siffror, mellanslag och vanliga skiljetecken."
         },
         "o4": {
+          "label": "Svar 4",
           "help": "Text: bokstäver, siffror, mellanslag och vanliga skiljetecken."
         },
         "o5": {
+          "label": "Svar 5",
           "help": "Text: bokstäver, siffror, mellanslag och vanliga skiljetecken."
         },
         "o6": {
+          "label": "Svar 6",
           "help": "Text: bokstäver, siffror, mellanslag och vanliga skiljetecken."
         },
         "o7": {
+          "label": "Svar 7",
           "help": "Text: bokstäver, siffror, mellanslag och vanliga skiljetecken."
         },
         "o8": {
+          "label": "Svar 8",
           "help": "Text: bokstäver, siffror, mellanslag och vanliga skiljetecken."
         },
         "secs": {
-          "label": "Sekunder"
+          "label": "Sekunder",
+          "help": "Ett tal från 5 till 60."
         },
         "who": {
+          "label": "Vem röstar",
+          "help": "Välj en: alla, terrorister, antiterrorister, de levande.",
           "choices": {
             "all": "Alla",
             "t": "Terrorister",
-            "ct": "Antiterrorister"
+            "ct": "Antiterrorister",
+            "alive": "De levande"
           }
         },
         "bots": {
+          "label": "Bottar röstar",
           "help": "På eller av."
         }
       }
     },
+    "game~vote_count": {
+      "title": "Rösträkning",
+      "help": "Hur många röster ett svar fick i den senaste ”Starta omröstning” (0: alla röster).",
+      "example": "När en rond startar läses ”Rösträkning” och skrivs ut till serverkonsolen.",
+      "in": {
+        "option": {
+          "label": "Svar",
+          "help": "Svar: ett tal. Lämna tomt för att använda inställningen."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Röster",
+          "help": "Röster: ett tal."
+        }
+      },
+      "params": {
+        "option": {
+          "label": "Svar (0: alla)",
+          "help": "Ett tal från 0 till 8. En koppling till stiftet med samma namn används i stället."
+        }
+      }
+    },
     "hostage~follow": {
+      "title": "Gisslan: Följ",
+      "help": "Får en gisslan att följa en spelare (som om spelaren tryckte USE på den), oavsett lag.",
+      "example": "När en spelare spawnar körs ”Gisslan: Följ”.",
       "in": {
         "exec": {
           "help": "Kör den här noden."
+        },
+        "hostage": {
+          "label": "Gisslan",
+          "help": "Gisslan: en entitet (en sak på banan). Behöver en koppling."
+        },
+        "player": {
+          "label": "Ledare",
+          "help": "Ledare: en spelare. Behöver en koppling."
         }
       },
       "out": {
@@ -15315,9 +16517,16 @@
       }
     },
     "hostage~stop": {
+      "title": "Gisslan: Vänta",
+      "help": "Får en gisslan att sluta följa och vänta där den är.",
+      "example": "När en rond startar körs ”Gisslan: Vänta”.",
       "in": {
         "exec": {
           "help": "Kör den här noden."
+        },
+        "hostage": {
+          "label": "Gisslan",
+          "help": "Gisslan: en entitet (en sak på banan). Behöver en koppling."
         }
       },
       "out": {
@@ -15326,12 +16535,37 @@
         }
       }
     },
+    "hostage~is_following": {
+      "title": "Följer",
+      "help": "Följer en gisslan någon, och i så fall vem.",
+      "example": "När en rond startar läses ”Följer” och skrivs ut till serverkonsolen.",
+      "in": {
+        "hostage": {
+          "label": "Gisslan",
+          "help": "Gisslan: en entitet (en sak på banan). Behöver en koppling."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Följer",
+          "help": "Följer: ja eller nej."
+        },
+        "leader": {
+          "label": "Ledare",
+          "help": "Ledare: en spelare."
+        }
+      }
+    },
     "botctl~add": {
+      "title": "Lägg till bottar",
+      "help": "Lägger till bottar via bothjärnans egna kommandon: hur många, till vilket lag, hur bra (bara nya bottar). Aldrig fler än de lediga platserna (en hålls öppen för en människa). Värdens antal bottar kommer tillbaka vid nästa bana.",
+      "example": "När en rond startar körs ”Lägg till bottar”.",
       "in": {
         "exec": {
           "help": "Kör den här noden."
         },
         "count": {
+          "label": "Hur många",
           "help": "Hur många: ett tal. Lämna tomt för att använda inställningen."
         }
       },
@@ -15341,21 +16575,42 @@
         }
       },
       "params": {
+        "count": {
+          "label": "Hur många",
+          "help": "Ett tal från 1 till 31. En koppling till stiftet med samma namn används i stället."
+        },
         "team": {
           "label": "Lag",
+          "help": "Välj en: endera (spelet balanserar), terrorister, antiterrorister.",
           "choices": {
+            "any": "Endera (spelet balanserar)",
             "t": "Terrorister",
             "ct": "Antiterrorister"
+          }
+        },
+        "skill": {
+          "label": "Svårighet",
+          "help": "Välj en: värdens inställning, lätt, normal, svår, expert.",
+          "choices": {
+            "host": "Värdens inställning",
+            "0": "Lätt",
+            "1": "Normal",
+            "2": "Svår",
+            "3": "Expert"
           }
         }
       }
     },
     "botctl~remove": {
+      "title": "Ta bort bottar",
+      "help": "Tar bort bottar från servern (i ett lag, eller vilka som helst) och sänker antalet bottar så att de inte kommer tillbaka på den här banan. Värdens antal bottar kommer tillbaka vid nästa bana.",
+      "example": "När en rond startar körs ”Ta bort bottar”.",
       "in": {
         "exec": {
           "help": "Kör den här noden."
         },
         "count": {
+          "label": "Hur många",
           "help": "Hur många: ett tal. Lämna tomt för att använda inställningen."
         }
       },
@@ -15365,9 +16620,15 @@
         }
       },
       "params": {
+        "count": {
+          "label": "Hur många",
+          "help": "Ett tal från 1 till 31. En koppling till stiftet med samma namn används i stället."
+        },
         "team": {
           "label": "Lag",
+          "help": "Välj en: valfritt lag, terrorister, antiterrorister.",
           "choices": {
+            "any": "Valfritt lag",
             "t": "Terrorister",
             "ct": "Antiterrorister"
           }
@@ -15375,15 +16636,21 @@
       }
     },
     "fx~beam_ents": {
+      "title": "Stråle mellan entiteter",
+      "help": "En stråle från en spelare eller entitet till en annan som följer båda när de rör sig, i några sekunder. Effekter hoppas över (och felsökaren säger det) efter 24 under en serverframe, så många samtidigt inte kan dränka spelarnas spel.",
+      "risk": "Varje stråle är en tillfällig effekt i varje spelares spel, som har en gemensam gräns; efter 24 effekter under en serverframe hoppas resten över.",
+      "example": "När en rond startar körs ”Stråle mellan entiteter”.",
       "in": {
         "exec": {
           "help": "Kör den här noden."
         },
         "a": {
-          "label": "Från"
+          "label": "Från",
+          "help": "Från: en entitet (en sak på banan). Behöver en koppling."
         },
         "b": {
-          "label": "Till"
+          "label": "Till",
+          "help": "Till: en entitet (en sak på banan). Behöver en koppling."
         }
       },
       "out": {
@@ -15408,14 +16675,20 @@
           "help": "Ett tal från 0,1 till 25."
         },
         "width": {
-          "label": "Bredd"
+          "label": "Bredd",
+          "help": "Ett tal från 1 till 100."
         },
         "noise": {
+          "label": "Darr",
           "help": "Ett tal från 0 till 100."
         }
       }
     },
     "fx~icon_over": {
+      "title": "Ikon över spelare",
+      "help": "En sprite som svävar över en spelares huvud (spelets egen, som sprites/iplayervip.spr, eller din egen), i några sekunder eller tills den tas bort (0), synlig för alla, ett lag eller bara ”Tittare”. ”Ta bort” tar bort ikonerna från den spelaren.",
+      "more": "Ikonen följer spelarens huvud på skärmen för alla som ser den. Synlig för ett lag betyder laget i det ögonblick den visas. En spritefil som inte finns på servern hoppas över (inget visas).",
+      "example": "När en spelare spawnar körs ”Ikon över spelare”.",
       "in": {
         "exec": {
           "help": "Kör den här noden."
@@ -15423,6 +16696,10 @@
         "player": {
           "label": "Spelare",
           "help": "Spelaren. Behöver en koppling."
+        },
+        "viewer": {
+          "label": "Tittare",
+          "help": "Tittare: en spelare. Valfritt."
         }
       },
       "out": {
@@ -15432,29 +16709,41 @@
       },
       "params": {
         "do": {
-          "label": "Gör"
+          "label": "Gör",
+          "help": "Välj en: visa, ta bort.",
+          "choices": {
+            "show": "Visa",
+            "remove": "Ta bort"
+          }
         },
         "sprite": {
           "label": "Sprite",
           "help": "Väljs bland lägets egna delar."
         },
         "secs": {
+          "label": "Sekunder (0: tills borttagen)",
           "help": "Ett tal från 0 till 600."
         },
         "height": {
-          "label": "Höjd ovanför"
+          "label": "Höjd ovanför",
+          "help": "Ett tal från 0 till 200."
         },
         "who": {
           "label": "Syns för",
+          "help": "Välj en: alla, terrorister, antiterrorister, bara tittaren.",
           "choices": {
             "all": "Alla",
             "t": "Terrorister",
-            "ct": "Antiterrorister"
+            "ct": "Antiterrorister",
+            "player": "Bara tittaren"
           }
         }
       }
     },
     "fx~sprite_at": {
+      "title": "Sprite vid",
+      "help": "Visar en sprite en gång vid en position eller en entitet (spelets egen eller din egen), i en storlek och ljusstyrka.",
+      "example": "När en rond startar körs ”Sprite vid”.",
       "in": {
         "exec": {
           "help": "Kör den här noden."
@@ -15483,11 +16772,15 @@
           "help": "Ett tal från 0,1 till 25."
         },
         "bright": {
+          "label": "Ljusstyrka",
           "help": "Ett tal från 0 till 255."
         }
       }
     },
     "fx~tracer": {
+      "title": "Spårljus",
+      "help": "En strimma spårljus från en position till en annan.",
+      "example": "När en rond startar körs ”Spårljus”.",
       "in": {
         "exec": {
           "help": "Kör den här noden."
@@ -15508,6 +16801,10 @@
       }
     },
     "hud~radar_blip": {
+      "title": "Radarprick",
+      "help": "En prick på spelarnas radar vid en position eller en entitet (allas, ett lags eller bara tittarens), eller tar bort den. Gisslanprickar: fyra platser, en prick var (en gisslanbanas egen gisslan delar spelets prickar). Bombprick: en, pricken för en släppt bomb (spelet flyttar den när den riktiga bomben släpps eller plockas upp).",
+      "more": "Radarn har bara plats för några få prickar: fyra gisslanprickar (plats 1 till 4) och en prick för släppt bomb. På en gisslanbana använder den riktiga gisslan samma sorts prickar. Spelet ritar om bombpricken när den riktiga bomben släpps eller plockas upp.",
+      "example": "När en rond startar körs ”Radarprick”.",
       "in": {
         "exec": {
           "help": "Kör den här noden."
@@ -15519,6 +16816,10 @@
         "pos": {
           "label": "Position",
           "help": "Positionen. Valfritt."
+        },
+        "viewer": {
+          "label": "Tittare",
+          "help": "Tittare: en spelare. Valfritt."
         }
       },
       "out": {
@@ -15528,22 +16829,49 @@
       },
       "params": {
         "do": {
-          "label": "Gör"
+          "label": "Gör",
+          "help": "Välj en: visa, ta bort.",
+          "choices": {
+            "show": "Visa",
+            "clear": "Ta bort"
+          }
+        },
+        "kind": {
+          "label": "Prick",
+          "help": "Välj en: gisslanprick, bombprick.",
+          "choices": {
+            "hostage": "Gisslanprick",
+            "bomb": "Bombprick"
+          }
+        },
+        "slot": {
+          "label": "Plats (gisslanprickar)",
+          "help": "Välj en: 1, 2, 3, 4."
         },
         "who": {
           "label": "Syns för",
+          "help": "Välj en: alla, terrorister, antiterrorister, bara tittaren.",
           "choices": {
             "all": "Alla",
             "t": "Terrorister",
-            "ct": "Antiterrorister"
+            "ct": "Antiterrorister",
+            "player": "Bara tittaren"
           }
         }
       }
     },
     "hud~team_score": {
+      "title": "Visa lagpoäng",
+      "help": "Visar ett lags poäng på allas scoreboard (bara siffran: spelets egen räkning av vunna ronder är oförändrad och visas igen när nästa rond slutar).",
+      "more": "Bara siffran som visas: spelet håller sin egen räkning av vunna ronder och visar den igen när nästa rond slutar.",
+      "example": "När en rond startar körs ”Visa lagpoäng”.",
       "in": {
         "exec": {
           "help": "Kör den här noden."
+        },
+        "score": {
+          "label": "Poäng",
+          "help": "Poäng: ett tal. Lämna tomt för att använda inställningen."
         }
       },
       "out": {
@@ -15559,10 +16887,18 @@
             "t": "Terrorister",
             "ct": "Antiterrorister"
           }
+        },
+        "score": {
+          "label": "Poäng",
+          "help": "Ett tal från 0 till 32767. En koppling till stiftet med samma namn används i stället."
         }
       }
     },
     "world~weather": {
+      "title": "Sätt väder",
+      "help": "Regn, snö eller klart väder för alla eller en spelare, kvar genom respawns (Counter-Strike 1.6 och Condition Zero ritar det; hur mycket beror på spelarens inställningar).",
+      "more": "Spelare som har stängt av vädereffekter i sina inställningar ser inget; det är bara utseende (inga ljud, ingen inbromsning).",
+      "example": "När en rond startar körs ”Sätt väder”.",
       "in": {
         "exec": {
           "help": "Kör den här noden."
@@ -15576,9 +16912,25 @@
         "then": {
           "help": "Fortsätter när den är klar."
         }
+      },
+      "params": {
+        "kind": {
+          "label": "Väder",
+          "help": "Välj en: klart, regn, snö.",
+          "choices": {
+            "none": "Klart",
+            "rain": "Regn",
+            "snow": "Snö"
+          }
+        }
       }
     },
     "world~fog": {
+      "title": "Sätt dimma",
+      "help": "Dimma i en färg och tjocklek för alla eller en spelare (tjocklek 0: ingen), kvar genom respawns. Det beror på spelarens renderare: OpenGL ritar den, software-läget gör det inte.",
+      "more": "OpenGL ritar dimma; software-renderaren gör det inte. Tjocklek 0,001 till 0,005 är ett lätt dis; 0,02 och uppåt döljer saker en bit bort.",
+      "risk": "Tjock dimma döljer spelare för människor men inte för bottar.",
+      "example": "När en rond startar körs ”Sätt dimma”.",
       "in": {
         "exec": {
           "help": "Kör den här noden."
@@ -15605,13 +16957,24 @@
         "b": {
           "label": "Blå",
           "help": "Ett tal från 0 till 255."
+        },
+        "density": {
+          "label": "Tjocklek",
+          "help": "Ett tal från 0 till 0,05."
         }
       }
     },
     "fx~dlight": {
+      "title": "Dynamiskt ljus",
+      "help": "Ett ljus som lyser upp omgivningen en stund: vid en position, eller följande en entitet (en spelare, en projektil) i de angivna sekunderna. ”Toning” dämpar det över tid (enheter per sekund; 0 lyser starkt till slutet). Spelarna ser det i sitt eget spel.",
+      "example": "När en rond startar körs ”Dynamiskt ljus”.",
       "in": {
         "exec": {
           "help": "Kör den här noden."
+        },
+        "follow": {
+          "label": "Följ (valfritt)",
+          "help": "Följ (valfritt): en entitet (en sak på banan). Valfritt."
         },
         "pos": {
           "label": "Vid position",
@@ -15622,7 +16985,12 @@
           "help": "Radie: ett tal. Lämna tomt för att använda inställningen."
         },
         "life": {
+          "label": "Sekunder",
           "help": "Sekunder: ett tal. Lämna tomt för att använda inställningen."
+        },
+        "decay": {
+          "label": "Toning (enheter per sekund)",
+          "help": "Toning (enheter per sekund): ett tal. Lämna tomt för att använda inställningen."
         }
       },
       "out": {
@@ -15644,14 +17012,38 @@
           "help": "Ett tal från 0 till 255."
         },
         "radius": {
-          "label": "Radie"
+          "label": "Radie",
+          "help": "Ett tal från 10 till 2550. En koppling till stiftet med samma namn används i stället."
+        },
+        "life": {
+          "label": "Sekunder",
+          "help": "Ett tal från 0,1 till 25. En koppling till stiftet med samma namn används i stället."
+        },
+        "decay": {
+          "label": "Toning (enheter per sekund)",
+          "help": "Ett tal från 0 till 2550. En koppling till stiftet med samma namn används i stället."
         }
       }
     },
     "fx~decal": {
+      "title": "Placera decal",
+      "help": "Sätter en decal (ett brännmärke, blod, ett kulhål…) på ytan närmast en position: den tittar åt sex håll från punkten inom ”Räckvidd” och målar närmaste vägg, golv eller tak, eller en dörr den träffar. Spelets egna decals; de bleknar som alla decals.",
+      "example": "När en rond startar körs ”Placera decal”.",
       "in": {
         "exec": {
           "help": "Kör den här noden."
+        },
+        "pos": {
+          "label": "Nära position",
+          "help": "Nära position: en position eller riktning (X, Y, Z). Behöver en koppling."
+        },
+        "reach": {
+          "label": "Räckvidd",
+          "help": "Räckvidd: ett tal. Lämna tomt för att använda inställningen."
+        },
+        "decal": {
+          "label": "Decal",
+          "help": "Decalen. Lämna tomt för att använda inställningen."
         }
       },
       "out": {
@@ -15661,13 +17053,29 @@
       },
       "params": {
         "decal": {
+          "label": "Decal",
+          "help": "Välj en: kulhål, stort kulhål, brännmärke, litet brännmärke, blod, gult blod, krossat glas, lambda. En koppling till stiftet med samma namn används i stället.",
           "choices": {
-            "blood": "Blod"
+            "shot": "Kulhål",
+            "bigshot": "Stort kulhål",
+            "scorch": "Brännmärke",
+            "smscorch": "Litet brännmärke",
+            "blood": "Blod",
+            "yblood": "Gult blod",
+            "break": "Krossat glas",
+            "lambda": "Lambda"
           }
+        },
+        "reach": {
+          "label": "Räckvidd",
+          "help": "Ett tal från 8 till 512. En koppling till stiftet med samma namn används i stället."
         }
       }
     },
     "fx~gibs": {
+      "title": "Splittra i bitar",
+      "help": "Bitar flyger ut från en position eller en entitets mitt, som när något går sönder: trä, glas, metall, sten, kött, eller delar av din egen modell (”Egen modell”). Materialet är ljudet de gör. Storleken är hur stort utrymmet de flyger ut från är.",
+      "example": "När en rond startar körs ”Splittra i bitar”.",
       "in": {
         "exec": {
           "help": "Kör den här noden."
@@ -15680,16 +17088,25 @@
           "label": "Vid position",
           "help": "Vid position: en position eller riktning (X, Y, Z). Valfritt."
         },
+        "count": {
+          "label": "Bitar",
+          "help": "Bitar: ett tal. Lämna tomt för att använda inställningen."
+        },
         "speed": {
           "label": "Hastighet",
           "help": "Hastighet: ett tal. Lämna tomt för att använda inställningen."
         },
         "life": {
+          "label": "Sekunder",
           "help": "Sekunder: ett tal. Lämna tomt för att använda inställningen."
         },
         "size": {
           "label": "Storlek",
           "help": "Storlek: ett tal. Lämna tomt för att använda inställningen."
+        },
+        "custom": {
+          "label": "Egen modell (tomt: den ovan)",
+          "help": "Egen modell (tomt: den ovan): en modellfil (.mdl). Lämna tomt för att använda inställningen."
         }
       },
       "out": {
@@ -15699,13 +17116,26 @@
       },
       "params": {
         "model": {
-          "label": "Modell"
+          "label": "Modell",
+          "help": "Välj en: träplankor, glasskärvor, metallplåtar, betongbitar, takplattor, datordelar, stenar, kött.",
+          "choices": {
+            "wood": "Träplankor",
+            "glass": "Glasskärvor"
+          }
         },
         "custom": {
+          "label": "Egen modell (tomt: den ovan)",
           "help": "Väljs bland lägets egna delar. En koppling till stiftet med samma namn används i stället."
+        },
+        "count": {
+          "label": "Bitar"
         },
         "speed": {
           "label": "Hastighet"
+        },
+        "life": {
+          "label": "Sekunder",
+          "help": "Ett tal från 0,1 till 25. En koppling till stiftet med samma namn används i stället."
         },
         "size": {
           "label": "Storlek"
@@ -15730,6 +17160,7 @@
           "help": "Radie: ett tal. Lämna tomt för att använda inställningen."
         },
         "life": {
+          "label": "Sekunder",
           "help": "Sekunder: ett tal. Lämna tomt för att använda inställningen."
         },
         "width": {
@@ -15757,6 +17188,10 @@
         "radius": {
           "label": "Radie"
         },
+        "life": {
+          "label": "Sekunder",
+          "help": "Ett tal från 0,1 till 25. En koppling till stiftet med samma namn används i stället."
+        },
         "width": {
           "label": "Bredd"
         }
@@ -15770,6 +17205,9 @@
         "player": {
           "label": "Spelare",
           "help": "Spelaren. Valfritt."
+        },
+        "volume": {
+          "label": "Volym"
         },
         "sound": {
           "label": "Ljud",
@@ -15792,6 +17230,9 @@
         "sound": {
           "label": "Ljud",
           "help": "Väljs bland lägets egna delar. En koppling till stiftet med samma namn används i stället."
+        },
+        "volume": {
+          "label": "Volym"
         }
       }
     },
@@ -15808,6 +17249,9 @@
           "label": "Vid position",
           "help": "Vid position: en position eller riktning (X, Y, Z). Valfritt."
         },
+        "volume": {
+          "label": "Volym"
+        },
         "sound": {
           "label": "Ljud",
           "help": "Ljudet. Lämna tomt för att använda inställningen."
@@ -15822,6 +17266,9 @@
         "sound": {
           "label": "Ljud",
           "help": "Väljs bland lägets egna delar. En koppling till stiftet med samma namn används i stället."
+        },
+        "volume": {
+          "label": "Volym"
         },
         "falloff": {
           "choices": {
@@ -15835,6 +17282,9 @@
         "exec": {
           "help": "Kör den här noden."
         },
+        "volume": {
+          "label": "Volym"
+        },
         "sound": {
           "label": "Ljud",
           "help": "Ljudet. Lämna tomt för att använda inställningen."
@@ -15849,6 +17299,9 @@
         "sound": {
           "label": "Ljud",
           "help": "Väljs bland lägets egna delar. En koppling till stiftet med samma namn används i stället."
+        },
+        "volume": {
+          "label": "Volym"
         },
         "falloff": {
           "choices": {
@@ -15866,6 +17319,9 @@
           "label": "Vid position",
           "help": "Vid position: en position eller riktning (X, Y, Z). Valfritt."
         },
+        "volume": {
+          "label": "Volym"
+        },
         "sound": {
           "label": "Ljud",
           "help": "Ljudet. Lämna tomt för att använda inställningen."
@@ -15880,6 +17336,9 @@
         "sound": {
           "label": "Ljud",
           "help": "Väljs bland lägets egna delar. En koppling till stiftet med samma namn används i stället."
+        },
+        "volume": {
+          "label": "Volym"
         },
         "falloff": {
           "choices": {
@@ -16165,7 +17624,9 @@
         },
         "team": {
           "label": "Lag",
+          "help": "Välj en: valfritt lag, terrorister, antiterrorister.",
           "choices": {
+            "any": "Valfritt lag",
             "t": "Terrorister",
             "ct": "Antiterrorister"
           }
@@ -16188,7 +17649,9 @@
         },
         "team": {
           "label": "Lag",
+          "help": "Välj en: valfritt lag, terrorister, antiterrorister.",
           "choices": {
+            "any": "Valfritt lag",
             "t": "Terrorister",
             "ct": "Antiterrorister"
           }
@@ -16718,6 +18181,13 @@
         }
       }
     },
+    "vec~to_angles": {
+      "out": {
+        "out": {
+          "help": "Vinklar: vinklar i grader (pitch, yaw, roll)."
+        }
+      }
+    },
     "vec~forward": {
       "out": {
         "out": {
@@ -16846,6 +18316,7 @@
           "help": "På eller av."
         },
         "loop": {
+          "label": "Loopa",
           "help": "På eller av."
         }
       }
@@ -17025,6 +18496,9 @@
         "text": {
           "label": "Text",
           "help": "Text: bokstäver, siffror, mellanslag och vanliga skiljetecken. En koppling till stiftet med samma namn används i stället."
+        },
+        "most": {
+          "help": "Ett tal från 1 till 100."
         }
       }
     },
@@ -17312,8 +18786,16 @@
     "asset~decal": {
       "params": {
         "decal": {
+          "label": "Decal",
           "choices": {
-            "blood": "Blod"
+            "shot": "Kulhål",
+            "bigshot": "Stort kulhål",
+            "scorch": "Brännmärke",
+            "smscorch": "Litet brännmärke",
+            "blood": "Blod",
+            "yblood": "Gult blod",
+            "break": "Krossat glas",
+            "lambda": "Lambda"
           }
         }
       }
