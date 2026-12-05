@@ -1868,15 +1868,15 @@
     },
     "comp~loot_roll": {
       "title": "Tirer le loot",
-      "help": "Tire un objet d'une table de loot (configs/gamemodes/loot.ini), uniquement parmi les objets de ce palier ou inférieur (0 : n'importe lequel).",
+      "help": "Tire un objet d'une table de loot (configs/gamemodes/loot.ini), uniquement parmi les objets de ce niveau ou inférieur (0 : n'importe lequel).",
       "example": "Quand un round commence, « Tirer le loot » s'exécute et son résultat est affiché.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
         },
         "tier": {
-          "label": "Palier",
-          "help": "Palier : un nombre. Laisse vide pour utiliser la valeur réglée sur le nœud."
+          "label": "Niveau",
+          "help": "Niveau : un nombre. Laisse vide pour utiliser la valeur réglée sur le nœud."
         }
       },
       "out": {
@@ -1898,7 +1898,7 @@
           "help": "Un nom, tel que la map ou le jeu le connaît (lettres, chiffres, _ . -)."
         },
         "tier": {
-          "label": "Palier (0 : n'importe lequel)",
+          "label": "Niveau (0 : n'importe lequel)",
           "help": "Un nombre de 0 à 10. Un câble branché sur le pin du même nom est prioritaire."
         }
       }
@@ -2090,13 +2090,13 @@
           "help": "Un nombre de 0 à 100000. Un câble branché sur le pin du même nom est prioritaire."
         },
         "tier": {
-          "label": "Palier (apparence et rage ; 0 aucun)",
-          "help": "Au choix : Aucun, Palier 1, Palier 2, Palier 3.",
+          "label": "Niveau (apparence et rage ; 0 aucun)",
+          "help": "Au choix : Aucun, Niveau 1, Niveau 2, Niveau 3.",
           "choices": {
             "0": "Aucun",
-            "1": "Palier 1",
-            "2": "Palier 2",
-            "3": "Palier 3"
+            "1": "Niveau 1",
+            "2": "Niveau 2",
+            "3": "Niveau 3"
           }
         },
         "pay": {
@@ -5063,7 +5063,7 @@
     },
     "wave~table": {
       "title": "Table des rounds activée",
-      "help": "Chaque « Lancer une vague » à partir de maintenant prépare un round de survie zombie sur les spawners de vagues de la map : combien (selon le round et la taille de l'équipe), quels types de créatures (débloqués selon le round, avec des remplaçants), leur vie, les boss, les meutes, les lourds, les paliers, combien en vie à la fois. Une section de waves.ini remplace le mélange intégré. « Les créatures traquent les joueurs » : activé, elles foncent sur les défenseurs où qu'ils soient ; désactivé, chaque type garde sa propre agressivité (un chien ne combat que ce qui s'approche). « Fuir quand gravement blessées » : Jamais, elles continuent d'avancer ; Selon la créature, chaque type fuit à son propre seuil. Une section de waves.ini (hunt =, flee =) ou la ligne d'une vague (hunt=0 flee=own) peut toujours en décider autrement pour ses vagues.",
+      "help": "Chaque « Lancer une vague » à partir de maintenant prépare un round de survie zombie sur les spawners de vagues de la map : combien (selon le round et la taille de l'équipe), quels types de créatures (débloqués selon le round, avec des remplaçants), leur vie, les boss, les meutes, les lourds, les niveaux, combien en vie à la fois. Une section de waves.ini remplace le mélange intégré. « Les créatures traquent les joueurs » : activé, elles foncent sur les défenseurs où qu'ils soient ; désactivé, chaque type garde sa propre agressivité (un chien ne combat que ce qui s'approche). « Fuir quand gravement blessées » : Jamais, elles continuent d'avancer ; Selon la créature, chaque type fuit à son propre seuil. Une section de waves.ini (hunt =, flee =) ou la ligne d'une vague (hunt=0 flee=own) peut toujours en décider autrement pour ses vagues.",
       "example": "Quand un round commence, « Table des rounds activée » s'exécute.",
       "in": {
         "exec": {
@@ -5180,9 +5180,9 @@
       }
     },
     "wave~tiers": {
-      "title": "Paliers des créatures",
-      "help": "Paliers activés (jaune à partir du round 15, rouge-orange à partir du 20) ou désactivés.",
-      "example": "Quand un round commence, « Paliers des créatures » s'exécute.",
+      "title": "Niveaux des créatures",
+      "help": "Niveaux activés (jaune à partir du round 15, rouge-orange à partir du 20) ou désactivés.",
+      "example": "Quand un round commence, « Niveaux des créatures » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
@@ -11186,9 +11186,9 @@
       }
     },
     "creature~set_tier": {
-      "title": "Définir le palier de la créature",
-      "help": "Met une créature au palier 0 à 3 (2 : une carapace jaune, 3 : rouge-orange et un peu plus grande), comme la clé d'apparition tier ; sa vie garde la même proportion. Nécessite un cerveau des bots avec le contrôle des créatures 2 (ls_creature_ver 2) ; le mode le signale dans le log du serveur quand il est plus ancien.",
-      "example": "Quand un round commence, « Définir le palier de la créature » s'exécute.",
+      "title": "Définir le niveau de la créature",
+      "help": "Met une créature au niveau 0 à 3 (2 : une carapace jaune, 3 : rouge-orange et un peu plus grande), comme la clé d'apparition tier ; sa vie garde la même proportion. Nécessite un cerveau des bots avec le contrôle des créatures 2 (ls_creature_ver 2) ; le mode le signale dans le log du serveur quand il est plus ancien.",
+      "example": "Quand un round commence, « Définir le niveau de la créature » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
@@ -11198,8 +11198,8 @@
           "help": "Créature : une entité (un élément de la map). Nécessite un câble."
         },
         "tier": {
-          "label": "Palier",
-          "help": "Palier : un nombre. Laisse vide pour utiliser la valeur réglée sur le nœud."
+          "label": "Niveau",
+          "help": "Niveau : un nombre. Laisse vide pour utiliser la valeur réglée sur le nœud."
         }
       },
       "out": {
@@ -11209,7 +11209,7 @@
       },
       "params": {
         "tier": {
-          "label": "Palier",
+          "label": "Niveau",
           "help": "Un nombre de 0 à 3. Un câble branché sur le pin du même nom est prioritaire."
         }
       }
@@ -11488,7 +11488,7 @@
     "timeline~play": {
       "title": "Timeline",
       "help": "Joue une Timeline (« Mon mode », « Timelines ») : des valeurs qui changent avec le temps (un nombre, une position, une couleur) et des événements à des moments précis. « Mise à jour » s'exécute à chaque tick pendant la lecture ; « Terminé » à la fin. Dans une fonction avec une entrée Joueur, chaque joueur a la sienne. Double-clique pour modifier ses pistes.",
-      "more": "Chaque clé indique comment la piste va vers la suivante : Linéaire, Constante (un palier), Ease In, Ease Out, Ease In-Out, ou Personnalisée, où tu fais glisser les poignées de tangente de la clé pour façonner la courbe (Alt fait glisser un seul côté ; « Tangentes auto » les remet en place). Le plugin calcule les courbes avec quelques multiplications par tick, sans tables.",
+      "more": "Chaque clé indique comment la piste va vers la suivante : Linéaire, Constante (un niveau), Ease In, Ease Out, Ease In-Out, ou Personnalisée, où tu fais glisser les poignées de tangente de la clé pour façonner la courbe (Alt fait glisser un seul côté ; « Tangentes auto » les remet en place). Le plugin calcule les courbes avec quelques multiplications par tick, sans tables.",
       "cost": "Une Timeline dans une fonction avec une entrée Joueur s'exécute une fois par joueur : jusqu'à 32 copies, chacune avec 20 ticks par seconde au « Tick » par défaut.",
       "in": {
         "exec": {
