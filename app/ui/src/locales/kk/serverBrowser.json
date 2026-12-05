@@ -37,8 +37,8 @@
     "bots": "Боттар",
     "map": "Карта",
     "latency": "Пинг",
-    "peopleOfSlots_one": "{{slots}} слоттың {{count}} адамы",
-    "peopleOfSlots_other": "{{slots}} слоттың {{count}} адамы",
+    "peopleOfSlots_one": "{{slots}} слоттан {{count}} адам",
+    "peopleOfSlots_other": "{{slots}} слоттан {{count}} адам",
     "joiningBusy": "Кіруде: {{server}}…"
   },
   "filterBar": {

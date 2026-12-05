@@ -20,10 +20,10 @@
     "ban": "Бан"
   },
   "statsTab": {
-    "resetEveryonesStatsAndRanks": "Барлығының статистикасы мен рангтерін тастайсың ба? Мұны қайтару мүмкін емес. Ойындағы /rank және /top15 те басынан басталады.",
-    "resetStats": "Статистиканы тастау",
-    "statsReset": "Статистика тасталды",
-    "resettingStats": "Статистика тасталуда…",
+    "resetEveryonesStatsAndRanks": "Барлығының статистикасы мен рангтерін ысырасың ба? Мұны қайтару мүмкін емес. Ойындағы /rank және /top15 те басынан басталады.",
+    "resetStats": "Статистиканы ысыру",
+    "statsReset": "Статистика ысырылды",
+    "resettingStats": "Статистика ысырылуда…",
     "statsRanks": "Статистика және рангтер",
     "everyoneWhoHasPlayedHere": "Мұнда ойнаған әркім, ойындағы /rank және /top15 сияқты рангтелген. Боттар кірмейді.",
     "refresh": "Жаңарту",
@@ -52,7 +52,7 @@
     "countGamesAgainstBots": "Боттарға қарсы ойындарды есептеу",
     "killsAndDeathsAgainstBots": "Боттарға қарсы фрагтар мен өлімдер барлығының статистикасына кіреді. Тек адамдар арасындағы ойындарды рангтеу үшін өшір. Келесі картадан бастап.",
     "startOverClearsEveryPlayers": "Басынан бастау<span>Әр ойыншының статистикасы мен рангін осы жерде және ойындағы /rank пен /top15 ішінде тазалайды.</span>",
-    "resetting": "Тасталуда…",
+    "resetting": "Ысырылуда…",
     "botsLeftOut_one": ", {{count}} бот жазбасы кірмеді",
     "botsLeftOut_other": ", {{count}} бот жазбасы кірмеді",
     "players_one": "{{count}} ойыншы",
@@ -127,7 +127,7 @@
     "anAdminOrTheOwner": "Мутты админ не иесі алады",
     "nobodyIsMuted": "Ешкім мутта емес.",
     "muteBySteamid": "SteamID бойынша мут",
-    "mutesThemForEveryoneOn": "Сервердегі барлығы үшін мут салады. Ойыншылар біреуді тек өзі үшін ұпай кестесінен бәрібір мутқа қоя алады.",
+    "mutesThemForEveryoneOn": "Сервердегі барлығы үшін мут салады. Ойыншылар бәрібір ұпай кестесінен біреуге тек өздері үшін мут сала алады.",
     "steamidLikeSteam01": "SteamID, мысалы STEAM_0:1:12345",
     "orSelectSomeoneOnThe": "Немесе біреуді <TabLink>Ойыншылар</TabLink> қойындысынан, чат логынан не статистикадан таңда.",
     "thatIsntASteamidYet": "Бұл әлі SteamID емес. Ол STEAM_0:1:12345 сияқты болады.",
@@ -135,7 +135,7 @@
     "swearFilter": "Балағат сүзгісі",
     "wordsThatGetStarredOut": "Жұлдызшамен жабылатын не хабарды тоқтататын сөздер. Сөз өзімен басталатын ұзын сөздерді де ұстайды, мысалы «бля» сөзі «блять» сөзін де ұстайды. /rtv сияқты командаларға тиіспейді.",
     "whenSomeoneSwears": "Біреу балағаттаса",
-    "starItOutStillSends": "«Жұлдызшамен» хабарды бәрібір жібереді, сөз жұлдызшалармен жасырылады. «Жібермеу» бүкіл хабарды алып тастап, жіберушіге себебін айтады.",
+    "starItOutStillSends": "«Жұлдызшамен» нұсқасы хабарды бәрібір жібереді, сөз жұлдызшалармен жасырылады. «Жібермеу» нұсқасы бүкіл хабарды алып тастап, жіберушіге себебін айтады.",
     "addWordsBelowFirst": "Алдымен төменде сөздер қос.",
     "starItOut": "Жұлдызшамен",
     "dontSendIt": "Жібермеу",
@@ -173,7 +173,7 @@
     "linkYourSteamAccountTo": "Steam аккаунтыңды Discord-қа байла",
     "onAnyLonerStrikeServer": "Кез келген Loner-Strike серверінде ойын чатына <b>/link</b> жаз. <code>ABCD-EFGH</code> сияқты 10 минутқа жарамды код аласың.",
     "inTheDiscord": "<link>Loner-Strike Discord</link> серверінде кез келген арнаға <code>/link code:ABCD-EFGH</code> жаз (ботқа жеке хабарда емес). Жауапты тек сен көресің.",
-    "thatTiesYourDiscordAccount": "Бұл Discord аккаунтыңды SteamID-іңе бір-біріне байлайды. Қолдаушы VIP пен серверде модератор болуға өтініш беру үшін керек. Discord-та жай <code>/link</code> неге байланғаныңды айтады; <code2>/unlink</code2> оны алып тастайды. Тіркелмеген немесе иесінің Loner-Strike-ы жабық сервер код жасай алмайды: ондайда ресми серверді қолдан. Ресми серверде модератор болу үшін ресми серверде байла."
+    "thatTiesYourDiscordAccount": "Бұл Discord аккаунтыңды SteamID-іңе бір-біріне байлайды. Қолдаушы VIP пен серверде модератор болуға өтініш беру үшін керек. Discord-та жай <code>/link</code> қай аккаунтқа байланғаныңды айтады; <code2>/unlink</code2> оны алып тастайды. Тіркелмеген немесе иесінің Loner-Strike-ы жабық сервер код жасай алмайды: ондайда ресми серверді қолдан. Ресми серверде модератор болу үшін ресми серверде байла."
   },
   "rolesCard": {
     "claimedFinishItInThe": "Тіркелді. Оны төмендегі кодпен Loner-Strike Discord-ында аяқта.",
@@ -213,11 +213,11 @@
     "inviteSentToOnDiscord": "Шақыру Discord арқылы жіберілді: {{discord_name}}.",
     "sendingInvite": "Шақыру жіберілуде…",
     "removeAsAModeratorTheir": "{{discord_name}} модераторлықтан алынсын ба? Оның қолданбаға қолжетімділігі мен ойындағы рөлі, сондай-ақ Discord рөлі бірден алынады.",
-    "cancelSInviteItStops": "{{discord_name}} шақыруы болдырылмасын ба? Ол жұмыс істемей қалады.",
+    "cancelSInviteItStops": "{{discord_name}} шақыруын жоясың ба? Ол жұмыс істемей қалады.",
     "remove": "Алып тастау",
-    "cancelTheInvite": "Шақыруды болдырмау",
+    "cancelTheInvite": "Шақыруды жою",
     "isntAModeratorAnyMore": "{{discord_name}} енді модератор емес.",
-    "inviteCanceled": "Шақыру болдырылмады.",
+    "inviteCanceled": "Шақыру жойылды.",
     "revoking": "Алынуда…",
     "moderatorApplications": "Модератор өтініштері",
     "moderatorApplications2": "модератор өтініштері",
@@ -233,14 +233,14 @@
     "linkedOn": "Байланған жері: {{linked_on}}",
     "aLinkMadeOnA": "Хосттың серверінде жасалған байланыс тек сол сервер көргенді дәлелдейді.",
     "revoke": "Алу",
-    "cancelInvite": "Шақыруды болдырмау",
+    "cancelInvite": "Шақыруды жою",
     "waitingForThemToAccept": "Қабылдауы күтілуде; шақыру мерзімі бітеді: {{when}}.",
     "waitingForThemToAccept2": "Қабылдауы күтілуде.",
     "theirLastInviteRanOut": "Соңғы шақыруы қолданылмай мерзімі бітті. Тағы біреуін жасай аласың.",
     "decidedBy": "Шешкен: {{decided_by}}.",
     "theirDiscordDmsAreClosed": "Оның Discord жеке хабарлары жабық: басқа жолмен жібер. Ол оның SteamID-іне бір рет, 24 сағатқа жарамды.",
     "theirApplication": "Оның өтініші",
-    "whenTheyreAround": "Қашан болады"
+    "whenTheyreAround": "Қашан онлайн болады"
   },
   "supporterVip": {
     "savingSupporterVip": "Қолдаушы VIP сақталуда…",
@@ -259,7 +259,7 @@
     "reservedSlotsKeptFreeFor": "Резервтік слоттар <span>Қолдаушылар мен өз VIP-терің үшін бос ұсталады. Біреуін басқа адам алса, ол шығарылады немесе орын босату үшін бот шығады.</span>",
     "reservedSlots": "Резервтік слоттар",
     "none": "Жоқ",
-    "joinMessageExample": "«<name>, Loner-Strike қолдаушысы, кірді.»",
+    "joinMessageExample": "«<есім>, Loner-Strike қолдаушысы, кірді.»",
     "supportersLabel": "Қолдаушылар: {{label}}"
   },
   "timeLeft": {

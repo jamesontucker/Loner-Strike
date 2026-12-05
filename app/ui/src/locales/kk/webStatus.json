@@ -52,7 +52,7 @@
     "theresACloudflareTunnelOn": "Бұл машинада Cloudflare Tunnel бар, бірақ жұмыс істемей тұр. Оны SSH арқылы sudo systemctl start cloudflared командасымен қайта іске қос немесе жаңасын жасау үшін төменге токен қой.",
     "inCloudflareOpenZeroTrust": "Cloudflare ішінде Zero Trust, содан соң Networks, содан соң Tunnels ашып, Cloudflared түріндегі туннель жаса.",
     "addAPublicHostnameWith": "Public hostname қос: {{domain}}, қызметі <code>{{service}}</code>.",
-    "onTheInstallConnectorPage": "Install connector бетінде токенді (cloudflared service install кейінгі ұзын мәтін) көшіріп, осында қой.",
+    "onTheInstallConnectorPage": "Install connector бетінде токенді (cloudflared service install дегеннен кейінгі ұзын мәтін) көшіріп, осында қой.",
     "tunnelToken": "Туннель токені",
     "keptOnThisComputerAnd": "Осы компьютерде және серверде сақталады, тек олардың әкімшілері оқи алады. Сақталған соң қайта көрсетілмейді.",
     "saved": "Сақталды",

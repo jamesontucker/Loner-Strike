@@ -113,7 +113,7 @@ key names, MR12/MR15, HLTV, RCON, UPnP, SteamID, FastDL, HUD, FPS, NPC.
 | freeze time | қату уақыты (freeze time) | `mp_freezetime` |
 | warmup | разминка | Kazakh players say «разминка» |
 | half-time / overtime | тайм ауысуы / овертайм | «Бірінші тайм» |
-| friendly fire | өз адамына оқ (FF) | short «FF» |
+| friendly fire | өз командасына оқ (FF) | short «FF»; never «өз адамына оқ» |
 | bunnyhop | банихоп / бхоп | |
 | spray (logo) | спрей | |
 | scoreboard | ұпай кестесі | |
@@ -136,7 +136,7 @@ key names, MR12/MR15, HLTV, RCON, UPnP, SteamID, FastDL, HUD, FPS, NPC.
 | wallhack / aimbot | вх (wallhack) / аимбот | |
 | hacker (bot style) | читерлер | |
 | teach a map | ботқа картаны үйрету | builds the .nav |
-| difficulty | қиындық: Оңай / Қалыпты / Қиын / Сарапшы | |
+| difficulty | қиындық: Оңай / Қалыпты / Қиын / Эксперт | «сарапшы» is a TV analyst; players say «Эксперт» |
 | personality | мінез | |
 | regular (returning bot) | тұрақты ойыншы | |
 | human / real player | нақты ойыншы (бот емес) | «тірі» means alive in CS |
@@ -222,11 +222,13 @@ Save — Сақтау; Cancel — Болдырмау; Close — Жабу; Back �
 Undo — Қайтару; Redo — Қайта жасау; Delete — Жою; Rename — Атын
 өзгерту; Add — Қосу; Remove — Алып тастау; Copy — Көшіру; Paste — Қою; Cut — Қиып алу; Open —
 Ашу; Start — Іске қосу; Stop — Тоқтату; Restart — Қайта іске қосу; Change — Өзгерту; Pick/Choose
-— Таңдау; Show — Көрсету; Hide — Жасыру; Search — Іздеу; Apply — Қолдану; Reset — Тастау
-(«Әдепкіге қайтару»); Install — Орнату; Send — Жіберу; Import — Импорттау; Export —
+— Таңдау; Show — Көрсету; Hide — Жасыру; Search — Іздеу; Apply — Қолдану; Reset — Ысыру (busy «Ысырылуда…», ask «ысырасың ба?»; «әдепкіге қайтару» when
+the text says "to default"; never «тастау», which reads "throw away"); Install — Орнату; Send — Жіберу; Import — Импорттау; Export —
 Экспорттау; Edit — Өңдеу; Learn — Үйрену; Leave — Шығу; Dismiss — Жабу; Undo (toast) —
 Қайтару. Note: Undo = «Қайтару» everywhere (Cancel already is «Болдырмау»), Redo = «Қайта
-жасау».
+жасау». Only the Cancel button is «Болдырмау»: its passive forms read as negations, so
+canceled / canceling = «тоқтатылды» / «Тоқтатылуда…», and for invites «Шақыруды жою» /
+«Шақыру жойылды» / «Жойылуда…». Removing… = «Алып тасталуда…», removed = «алып тасталды».
 
 ## Feature names
 
@@ -323,7 +325,7 @@ UI labels, programming keywords in node titles (For, While, Switch, Lerp, sin/co
 | Bots can be rude / Spawn protection / Welcome screen / Modes in the vote | Боттар дөрекі бола алады / Спавндағы қорғаныс / Сәлемдесу экраны / Дауыс берудегі режимдер | |
 | Who can join: This network / Anyone with the address / Listed on Steam | Осы желі / Мекенжайы барлардың бәрі / Steam тізімінде | |
 | bot styles | Түпнұсқа, Нубтар лоббиі, Паблик, Аралас лобби, LAN-пати, Матчмейкинг, Олдтар, Ветерандар, Фокуста, Құдайлар, Читерлер | |
-| personality levels | Біркелкі / Жұмсақ / Қалыпты / Күшті / Асыра | |
+| personality levels | Қарапайым / Жұмсақ / Қалыпты / Күшті / Тым күшті | «асыра» is an adverb, «біркелкі» means uniform |
 | Kill all / Kick all | Бәрін өлтіру / Бәрін кик | |
 | game's own menus (Find Servers, LAN, New Game, Options) | kept in English | CS 1.6 has no Kazakh UI |
 | Windows menus | «Параметрлер» → «Желі және интернет», «Жеке желі», «Қолданбалар», «Құпиялылық» → «Микрофон» | macOS menus kept English (System Settings → …): no Kazakh macOS UI |
@@ -369,3 +371,32 @@ UI labels, programming keywords in node titles (For, While, Switch, Lerp, sin/co
 | armory (LST) / shopkeeper | қойма / дүкенші | |
 | Nightmare (LST difficulty) | Қорқынышты түс | |
 | Wallbangs (hack) | Прострелдер | matches panels.json |
+
+## Settled by the validation (2026-12)
+
+| English | Kazakh | Note |
+|---|---|---|
+| aim (a player's skill) / skill | аим («аимі жақсы») / скилл | section «Скилл және аим»; the verb stays «нысана алу», target «нысана» |
+| health | денсаулық | kept: the stat name, like ru «здоровье» in official builds; «HP» only where English says HP |
+| medkit / flashlight / bind / shotgun / AWPer / rifle (AK, M4) | аптечка / фонарик / бинд (бинд жасау) / дробовик / авпер / автомат | player words |
+| donate / game engine | донат / движок | «қозғалтқыш» is a motor |
+| Competitive (5v5, players) | Турнирлік 5v5 / турнир ойыншылары | «Жарыс» is the Racing mode |
+| Advanced | Кеңейтілген | «Қосымша» is Add-ons |
+| Storage / What's new | Дискідегі орын / Жаңалықтар | «жад» is RAM |
+| built-in | кіріктірілген | «кірістіру» is Insert |
+| spectator (HLTV too) / HLTV viewers, watchers | бақылаушы / көрермендер | |
+| up to date / live (values, preview) | өзекті / ағымдағы, бірден | «тірі» only means alive |
+| Boss | босс (боссты, босстар) | «бос» is "empty" |
+| Alien / hound pack | келімсек / хаундайлар үйірі | |
+| breakable(s) | сынғыш (сынғыштар) | |
+| drop (nav, one-way) | түсу, түсу жері («бір жақты түсу») | «секіру» is the Jump attribute |
+| thanks | рахмет | one spelling in app and game |
+| Up to {{x}} / ranges with placeholders | «ең көбі {{x}}», «Өлшемі {{size}} аспайтын», «0 – {{last}}» | дейін/кейін/кем need a case on the placeholder |
+| countdowns in game | «Келесі дауыс беруге дейін: %d:%02d», «Инфекцияға дейін: %d с» | never «%d кейін» |
+| server voice in game | neutral or сен, never "we" («Ойын жалғасады», «Карта ауыспайды: %s») | |
+| Flip (editor) / Torus | аудару / торус | «айналдыру» is rotate, «тор» is the grid |
+| Pick something first to X | «X үшін алдымен бірдеңе белгіле.» | condition first, not a trailing «…үшін» |
+| Studio shared labels | Volume (sound) «Дыбыс деңгейі», trigger Volume «Аймақ»; Pitch (rotation) «Pitch», sound pitch «Тон биіктігі»; Round (math) «Дөңгелектеу»; Clear (weather, line of sight) «Ашық», Clear (array) «Тазалау»; Map (collection) «Сөздік»; Dot / Cross «Скаляр көбейтінді» / «Векторлық көбейтінді»; Key (keyboard) «Перне», Key (table) «Кілт»; Item (array) «Элемент», Item (game) «Зат»; Normal (ordinary) «Қалыпты», surface normal «Нормаль»; Solid (collision) «Өтпейтін», render solid «тұтас»; Do «Әрекет»; Box (shape) «Қорап», mystery box «жәшік»; Done (yes/no result) «Орындалды»; From (radio sender) «Кімнен»; Tolerance «Ауытқу шегі»; Every (s) «Аралық (с)» | translate the sense of that node |
+| Studio Reset pins / Reset on death / Reset Components | «Ысыру» / «Өлгенде қалпына келтіру» / «Компоненттерді қалпына келтіру» | |
+| loop sound / kill feed / walk (Shift) | қайталанатын дыбыс / килл-лента / ақырын жүру | |
+| Roll Loot / Roll Mystery Box / Strip Weapons | Лутты кездейсоқ таңдау / Құпия жәшікті айналдыру / Қарусыздандыру | |

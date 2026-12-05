@@ -12,8 +12,8 @@
   "preparedNewerLonerStrike": "Мұны Loner-Strike-тың жаңарақ нұсқасы дайындаған. Көру үшін қолданбаны жаңарт.",
   "unitsAverage": "орта есеппен {{round}} юнит",
   "damagedMap": "Бұл картаның 3D деректері оқылмады. Карта файлы бүлінген болуы мүмкін.",
-  "navArea": "{{id}} nav аймағы",
-  "navAreaPlace": "{{id}} nav аймағы · {{place}}",
+  "navArea": "Nav аймағы №{{id}}",
+  "navAreaPlace": "Nav аймағы №{{id}} · {{place}}",
   "lookGame": "Ойындағыдай",
   "lookBright": "Жарық"
 }

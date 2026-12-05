@@ -31,7 +31,7 @@
     "n4OpenUdp2701527020": "4. UDP 27015-27020 аш",
     "serversOnALinuxMachine": "Linux машинасындағы серверлер UDP 27015–27019 (әрқайсысына бір порт) және HLTV үшін 27020 қолданады. (Бұл компьютердегі серверлер 27016-дан жоғары порттарды қолданады, өйткені 27015 өз ойыныңда.)",
     "n5AddItHere": "5. Оны осында қос",
-    "newServerAndPickA": "«Жаңа сервер» басып, «Linux сервер (VPS)» таңда.",
+    "newServerAndPickA": "«Жаңа сервер» батырмасын басып, «Linux сервер (VPS)» нұсқасын таңда.",
     "addressThePublicIpUser": "Мекенжай: ашық IP. Пайдаланушы: <code>ubuntu</code> немесе <code2>root</code2>.",
     "sshKeyBrowseToThe": "SSH кілті: жеке кілтті, .pub жоқ файлды таңда. Mac-та таңдау терезесінде Cmd+Shift+G басып, <code>~/.ssh</code> жаз.",
     "checkTheServerItShows": "Машинаны тексер. Ол машинаның fingerprint-ін және оның компьютеріңдегі known_hosts-қа сәйкес келетінін көрсетеді. Жаңа машина үшін оны провайдеріңнің веб-консолінде <code>ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub</code> көрсететінмен салыстыр.",

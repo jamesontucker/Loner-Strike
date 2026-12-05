@@ -11,9 +11,9 @@
     "isntSteamidLooksLike": "Бұл SteamID емес. Ол STEAM_0:1:12345 сияқты болады. LAN және бот ID-лерін қолдануға болмайды.",
     "isntSteamidLooksLikeSteam": "Бұл SteamID емес. Ол STEAM_0:1:12345 сияқты болады. LAN және бот ID-леріне бан салуға болмайды.",
     "noGameFound": "Ойын табылмады.",
-    "noGameRunning": "Бірде-бір ойын жұмыс істеп тұрған жоқ.",
+    "noGameRunning": "Ойын іске қосылмаған.",
     "someoneSteamidAlreadyList": "Бұл SteamID-і бар адам тізімде бар.",
-    "supportersCanHonoredYour": "Қолдаушыларды серверлеріңде оларды тіркегеннен кейін құрметтеуге болады («Ортақ басқару» › «Loner-Strike рөлдері»).",
+    "supportersCanHonoredYour": "Серверлеріңді тіркегеннен кейін, оларда қолдаушыларды құрметтеуге болады («Ортақ басқару» › «Loner-Strike рөлдері»).",
     "supportersOnALinuxServer": "Linux сервердегі қолдаушылар оның өз ортақ басқару қызметінен алынады.",
     "thatEndDateIsntA": "Бұл аяқталу күні нақты күн емес.",
     "thatHasCharactersTheGames": "Мұнда ойын консолі қабылдай алмайтын таңбалар бар.",
@@ -33,19 +33,19 @@
     "somethingBeingSetRestoredWait": "Бірдеңе бапталып не қалпына келтіріліп жатыр. Біткенін күтіп, қайталап көр.",
     "startDedicatedServersServers": "Бөлек серверлерді «Серверлер» қойындысынан іске қос.",
     "thatIsntASettingValue": "Бұл баптау мәні емес.",
-    "thatsTheModeBeingPlayed": "Бұл қазір ойналып жатқан режим: оның орнына оны тікелей өзгерт.",
+    "thatsTheModeBeingPlayed": "Бұл қазір ойналып жатқан режим: оны ойын барысында өзгерт.",
     "theUpdateDidntInstall": "Жаңарту орнатылмады ({{reason}})."
   },
   "archive": {
     "couldntRunTheUnpacker": "Ашқыш іске қосылмады ({{reason}}).",
-    "downloadFileNamedCould": "Бұл жүктеуде басқа жерге түсуі мүмкін атаулы файл бар ({{file}}: {{reason}}), сондықтан ол орнатылмады.",
+    "downloadFileNamedCould": "Бұл жүктеуде атауына қарай басқа жерге түсіп кетуі мүмкін файл бар ({{file}}: {{reason}}), сондықтан ол орнатылмады.",
     "downloadFilePointsOutside": "Бұл жүктеуде одан тыс жерге сілтейтін файл бар ({{file}}), сондықтан ол орнатылмады.",
     "downloadFileWhoseName": "Бұл жүктеуде атауы күмәнді файл бар ({{file}}: {{reason}}), сондықтан ол орнатылмады.",
     "downloadTwoFilesUnpack": "Бұл жүктеуде {{path}} болып ашылатын екі файл бар, сондықтан ол орнатылмады.",
     "downloadUnpacksFileFar": "Бұл жүктеу {{packed}} файлынан {{unpacked}} болып ашылады — нақты ойын контентінен әлдеқайда көп, сондықтан ол ашылмады.",
     "lonerStrikeCreationsCome": "Loner-Strike туындылары .zip файлы болып келеді; бұл олай емес, сондықтан ол орнатылмады.",
     "lonerStrikePackagesCome": "Loner-Strike пакеттері .zip файлы болып келеді; бұл олай емес, сондықтан ол орнатылмады.",
-    "thisDownloadHasAFile": "Бұл жүктеуде басқа жерге түсуі мүмкін атаулы файл бар ({{path}}), сондықтан ол орнатылмады.",
+    "thisDownloadHasAFile": "Бұл жүктеуде атауына қарай басқа жерге түсіп кетуі мүмкін файл бар ({{path}}), сондықтан ол орнатылмады.",
     "thisDownloadHasTwoFiles": "Бұл жүктеуде бір файл болып ашылатын екі файл бар, сондықтан ол орнатылмады.",
     "unpackFailed": "Жүктеуді толық ашу мүмкін болмады ({{reason}}).",
     "unpackFailedLinux": "Жүктеуді толық ашу мүмкін болмады ({{reason}}). Жүйе пакеттерінен unar не 7zip (7zz) орнатсаң, Loner-Strike оны аша алады.",
@@ -103,7 +103,7 @@
     "notAvailable": "Қолжетімсіз.",
     "notPutBackVersion": "Қайтарылмады, өйткені Loner-Strike-тың бұл нұсқасы оларды орната алмайды: {{names}}.",
     "olderVersionLonerStrike": "Loner-Strike-тың ескі нұсқасынан, сол күйінде қалдырылды: {{names}}. Оның бетіндегі «Бәрін жаңарту» оларды жаңартады.",
-    "openBackupAgainLoner": "Көшірмені қайта аш: Loner-Strike оның бақылауын жоғалтты.",
+    "openBackupAgainLoner": "Көшірмені қайта аш: оның бақылауы үзілді.",
     "pickAtLeastOnePart": "Көшірме жасау үшін кемінде бір бөлікті таңда.",
     "pickBack": "Неден көшірме жасайтыныңды таңда.",
     "pickLeastOnePart": "Қалпына келтіру үшін кемінде бір бөлікті таңда.",
@@ -174,7 +174,7 @@
     }
   },
   "community": {
-    "aMuteCanLastA": "Мут ең көбі бір жылға созыла алады. Ұзағырақ болса, «алынғанша» таңда.",
+    "aMuteCanLastA": "Мут ең көбі бір жылға созыла алады. Ұзағырақ болса, «алынғанша» нұсқасын таңда.",
     "couldntDeleteTheStatsFile": "Статистика файлы жойылмады ({{reason}}).",
     "couldntReadTheChatLog": "Серверден чат логы оқылмады ({{reason}}).",
     "couldntReadTheMutes": "Муттар оқылмады ({{reason}}).",
@@ -186,7 +186,7 @@
     "isntSteamidLooksLike": "Бұл SteamID емес. Ол STEAM_0:1:12345 сияқты болады. Боттар мен LAN ойыншыларына осы жерден мут салуға болмайды.",
     "keepTheListToWords": "Тізім {{max}} сөзден аспасын.",
     "pickChatVoiceOrBoth": "Чат, дауыс не екеуін де таңда.",
-    "startTheServerToReset": "Статистикасын тастау үшін серверді іске қос: карта ауысқанда ол оны өзі тазалайды.",
+    "startTheServerToReset": "Статистикасын ысыру үшін серверді іске қос: карта ауысқанда ол оны өзі тазалайды.",
     "statsClearWhenTheMap": "Статистика карта ауысқанда тазаланады.",
     "statsCleared": "Статистика тазаланды.",
     "unknownAction": "Белгісіз әрекет.",
@@ -201,7 +201,7 @@
     "yourRouterRefusedToOpen": "Роутерің портты ашудан бас тартты ({{reason}}). Оның орнына playit.gg қолданып көр."
   },
   "consolehints": {
-    "serverDidntListCommands": "Сервер командаларын тізбеді. Сәлден соң қайталап көр.",
+    "serverDidntListCommands": "Сервер командаларын көрсетпеді. Сәлден соң қайталап көр.",
     "theServerDidntAnswerCheck": "Сервер жауап бермеді. Оның жұмыс істеп тұрғанын тексер."
   },
   "content": {
@@ -248,7 +248,7 @@
     "couldntSaveSharingSettings": "Бөлісу баптаулары сақталмады ({{reason}}).",
     "couldntUndo": "Оны қайтару мүмкін болмады ({{reason}}).",
     "inviteDoesntWorkAny": "Бұл шақыру енді жұмыс істемейді. Жаңасын сұра.",
-    "inviteWasAlreadyUsed": "Бұл шақыру бұрын қолданылған, болдырылмаған немесе мерзімі біткен.",
+    "inviteWasAlreadyUsed": "Бұл шақыру бұрын қолданылған, жойылған немесе мерзімі біткен.",
     "ipv6AddressesCantUsed": "IPv6 мекенжайларын бөлісуге әзірге қолдануға болмайды. IPv4 мекенжайын, хост атауын немесе туннельдің https:// мекенжайын қолдан.",
     "isntSteamIDLooksLike": "Бұл SteamID емес. Ол STEAM_0:1:12345 сияқты болады.",
     "lonerStrikeIsntListening": "Loner-Strike тыңдап тұрған жоқ.",
@@ -264,7 +264,7 @@
     "rules": {
       "moderatorsBanMinuteDays": "Модераторлар 1 минуттан 7 күнге (10080 минут) дейін бан салады.",
       "moderatorsBanMuteSteamid": "Мұнда модераторлар SteamID бойынша бан мен мут салады (STEAM_0:1:12345). Ойындағы ойыншыға «Ойыншылар» бетін қолдан.",
-      "moderatorsKickSlapAndSlay": "Мұнда модераторлар SteamID бойынша kick, slap және slay береді (STEAM_0:1:12345). Ойындағы ойыншыға «Ойыншылар» бетін қолдан.",
+      "moderatorsKickSlapAndSlay": "Мұнда модераторлар SteamID бойынша кик, slap және slay жасайды (STEAM_0:1:12345). Ойындағы ойыншыға «Ойыншылар» бетін қолдан.",
       "moderatorsSendCommandsWithoutQuotes": "Модераторлар командаларды тырнақшасыз жібереді.",
       "oneCommandAtATime": "Бір уақытта бір команда (; жоқ).",
       "passwordsKeysStayServers": "Құпиясөздер мен кілттер сервер иесінде қалады.",
@@ -308,7 +308,7 @@
       "pickSomeEntitiesFirst": "Алдымен бірнеше энтити белгіле.",
       "pickSomethingToDuplicateFirst": "Алдымен көшірмесін жасайтын нәрсені белгіле.",
       "pickThreeOrMoreThings": "Тарату үшін үш не одан көп нәрсені белгіле.",
-      "pickTwoOrMoreThings": "Түзету үшін екі не одан көп нәрсені белгіле.",
+      "pickTwoOrMoreThings": "Бір сызыққа тізу үшін екі не одан көп нәрсені белгіле.",
       "somethingPickedHasNo": "Белгіленгендердің бірінің картада орны жоқ.",
       "textureNameLettersDigits": "Текстура атауы — бос орынсыз 1–15 әріп, сан не таңба.",
       "thatEditWasntUnderstood": "Бұл өңдеу түсінілмеді.",
@@ -369,12 +369,12 @@
       "lineAQuoteIsNever": "{{start}}-жол: тырнақша жабылмаған.",
       "lineExpected": "{{line}}-жол: «{{expected}}» күтілген.",
       "lineExpectedAClassName": "{{line}}-жол: класс атауы күтілген.",
-      "lineExpectedAClassType": "{{line}}-жол: @ кейін класс түрі күтілген.",
+      "lineExpectedAClassType": "{{line}}-жол: @ белгісінен кейін класс түрі күтілген.",
       "lineExpectedAKeyName": "{{line}}-жол: кілт атауы күтілген.",
       "lineExpectedAValue": "{{line}}-жол: мән күтілген.",
       "lineExpectedAnClass": "{{line}}-жол: @ класы күтілген.",
       "lineExpectedAndAClass": "{{line}}-жол: «=» және класс атауы күтілген.",
-      "lineExpectedTextAfter": "{{line}}-жол: «+» кейін мәтін күтілген.",
+      "lineExpectedTextAfter": "{{line}}-жол: «+» белгісінен кейін мәтін күтілген.",
       "lineExpectedTextQuotes": "{{line}}-жол: тырнақшадағы мәтін күтілген.",
       "lineExpectedTheKeysType": "{{line}}-жол: кілт түрі күтілген.",
       "lineFlagMustNumber": "{{line}}-жол: жалау сан болуы керек.",
@@ -412,7 +412,7 @@
       "thisMapFileIsToo": "Бұл .map файлы ашуға тым үлкен."
     },
     "ops": {
-      "aFaceCollapsed": "Жақ жабысып қалды.",
+      "aFaceCollapsed": "Бір жақ сығылып жойылды.",
       "cylinderNeedsBetweenSides": "Цилиндрге 3 және 64 аралығында жақ керек.",
       "faceCantGoFar": "Жақ соншалықты алысқа бара алмайды: браш ішіне қарай аударылып кетеді.",
       "faceCantGoThatFar": "Жақ соншалықты алысқа бара алмайды.",
@@ -520,15 +520,15 @@
     "couldntMakeFolderWhy": "Бума жасау мүмкін болмады: {{file}} ({{reason}}).",
     "couldntOpenTheGameFolder": "Ойын бумасы ашылмады ({{reason}}).",
     "couldntRead": "Оқу мүмкін болмады: {{path}} ({{reason}}).",
-    "couldntReadTheServersFiles": "Бұл машинадағы сервер файлдары оқылмады (оған python3 керек, оны Loner-Strike орнатуы орнатады).",
-    "couldntReadTheServersMaps": "Бұл машинадағы сервер карталары оқылмады (оған python3 керек, оны Loner-Strike орнатуы орнатады).",
+    "couldntReadTheServersFiles": "Бұл машинадағы сервер файлдары оқылмады (оған python3 керек, оны Loner-Strike-тың орнатуы қояды).",
+    "couldntReadTheServersMaps": "Бұл машинадағы сервер карталары оқылмады (оған python3 керек, оны Loner-Strike-тың орнатуы қояды).",
     "couldntWriteTheManifest": "Манифест жазылмады ({{reason}}).",
     "onlyLonerStrikesOwnServers": "Оның айнасын тек Loner-Strike-тың өз серверлері қолданады.",
     "theServersGameFolderIsnt": "Сервердің ойын бумасы бұл машинада жоқ.",
     "unknownServer": "Белгісіз сервер."
   },
   "game": {
-    "offline": "Бірде-бір ойын жүктелмеген. Оны «Ойнау» бетінен баста.",
+    "offline": "Ойын іске қосылмаған. «Ойнау» бетінен баста.",
     "serverUsingGamesPort": "«{{name}}» сервері ойыныңның портын ({{port}}) қолданып тұр. Ойыныңнан хост ету үшін оны тоқтат.",
     "theGameIsRunningBut": "Ойын жұмыс істеп тұр, бірақ Loner-Strike онда жауап бермейді. Картаны қайта баста; көмектеспесе, «Модтар» бетін ашып, «Жөндеу» бас."
   },
@@ -549,7 +549,7 @@
     "couldntReadMdl": "{{name}}.mdl оқылмады ({{reason}})."
   },
   "hltv": {
-    "allowAtLeastOneSpectator": "Кемінде бір көрерменге рұқсат бер немесе жазуды қос.",
+    "allowAtLeastOneSpectator": "Кемінде бір бақылаушыға рұқсат бер немесе жазуды қос.",
     "couldntCopyWhy": "Оны көшіру мүмкін болмады ({{reason}}).",
     "couldntDelete": "Оны жою мүмкін болмады ({{details}}).",
     "couldntDeleteWhy": "Оны жою мүмкін болмады ({{reason}}).",
@@ -565,7 +565,7 @@
     "hltvOnUsesPortPick": "«{{name}}» серверіндегі HLTV {{port}} портын қолданады. Басқасын таңда.",
     "hltvSetServerBut": "HLTV серверде бапталды, бірақ оның баптаулары осында сақталмады ({{reason}}).",
     "hltvStillRecordingDemo": "HLTV бұл демоны әлі жазып жатыр. Алдымен HLTV-ді тоқтат.",
-    "hltvTakesAtMostSpectators": "HLTV ең көбі 255 көрерменді қабылдайды.",
+    "hltvTakesAtMostSpectators": "HLTV ең көбі 255 бақылаушыны қабылдайды.",
     "onALinuxServerHltv": "Linux серверде HLTV 27015–27020 аралығынан сервер қолданбайтын портты қолданады (сервер {{port}} портында болса, 27020).",
     "pickDelaySeconds": "0-ден 600 секундқа дейінгі кешігуді таңда.",
     "pickHltvPort": "1024-тен 65000-ға дейінгі HLTV портын таңда.",
@@ -577,7 +577,7 @@
     "serversFolderDoesntHltv": "Бұл сервердің бумасында HLTV жоқ. Оны алу үшін сервердің «Күйі» қойындысында Valve сервер файлдарын жаңарт.",
     "startTheServerFirstHltv": "Алдымен серверді іске қос. HLTV онымен бірге басталады.",
     "turnHltvOnFirst": "Алдымен HLTV-ді қос.",
-    "useUpToLettersNumbers": "Көрермен құпиясөзіне 32-ге дейін әріп, сан, нүкте, сызықша не астын сызу қолдан."
+    "useUpToLettersNumbers": "Бақылаушы құпиясөзіне 32-ге дейін әріп, сан, нүкте, сызықша не астыңғы сызық (_) қолдан."
   },
   "lists": {
     "couldntCopy": "Көшіру мүмкін болмады: {{servers}}.",
@@ -599,7 +599,7 @@
   },
   "modevote": {
     "couldntReadTheList": "Тізім оқылмады.",
-    "couldntResetTheList": "Тізімді тастау мүмкін болмады ({{reason}}).",
+    "couldntResetTheList": "Тізімді ысыру мүмкін болмады ({{reason}}).",
     "couldntSaveList": "Тізім сақталмады.",
     "couldntSaveTheList": "Тізім сақталмады ({{reason}}).",
     "pickAtLeastTwoModes": "Дауыс беруге кемінде екі режим таңда."
@@ -616,8 +616,8 @@
     "noFreePortHidden": "Жасырын серверге бос порт жоқ.",
     "noServers": "Әзірге серверің жоқ.",
     "setUpTheGameFirst": "Алдымен ойынды орнат.",
-    "stoppedBotsLearnedMaps_one": "Тоқтатылды. Боттар {{count}} картаның {{learned}} үйренді.",
-    "stoppedBotsLearnedMaps_other": "Тоқтатылды. Боттар {{count}} картаның {{learned}} үйренді.",
+    "stoppedBotsLearnedMaps_one": "Тоқтатылды. Боттар үйренген карталар: {{learned}} / {{count}}.",
+    "stoppedBotsLearnedMaps_other": "Тоқтатылды. Боттар үйренген карталар: {{learned}} / {{count}}.",
     "theHiddenServerDidntStart": "Жасырын сервер іске қосылмады ({{reason}}).",
     "theHiddenServersStartFile": "Жасырын сервердің іске қосу файлы жазылмады ({{reason}}).",
     "valvesServerForCameWithout": "{{game}} үшін Valve сервері ботсыз келді, ал ойыныңда оған беретін бот жоқ. «Модтар» бетін ашып, «Жөндеу» бас, содан соң қайталап көр."
@@ -685,7 +685,7 @@
     "sshDidntStart": "SSH іске қосылмады ({{reason}}).",
     "thatsAPuttyKeyPpk": "Бұл PuTTY кілті (.ppk). Оны PuTTYgen ішінде OpenSSH кілті ретінде экспортта (Conversions, содан соң Export OpenSSH key) және соны таңда.",
     "theConnectionToKeptStalling": "Файлдарды жіберу кезінде {{host}} машинасымен байланыс қайта-қайта тоқтап қалды ({{reason}}). Интернетің мен сервер арасындағы бағытта ақау болуы мүмкін: кейінірек қайталап көр.",
-    "theLogUpkeepDidntRun": "Логтарды күту орындалмады ({{details}})."
+    "theLogUpkeepDidntRun": "Логтарды тазалау орындалмады ({{details}})."
   },
   "roles": {
     "applicationIsntServerAny": "Бұл өтініш енді бұл серверге арналмаған.",
@@ -715,13 +715,13 @@
   "saved": {
     "couldntFindTheGame": "Ойын табылмады.",
     "couldntReadTheSettings": "Баптаулар оқылмады.",
-    "couldntResetWhy": "Оларды тастау мүмкін болмады ({{reason}}).",
+    "couldntResetWhy": "Оларды ысыру мүмкін болмады ({{reason}}).",
     "couldntSave": "Сақтау мүмкін болмады.",
     "couldntSaveTheBotCount": "Боттар саны сақталмады ({{reason}}).",
     "isntOneSettings": "Бұл оның баптауларының бірі емес.",
     "isntSettingHere": "Мұнда мұндай баптау жоқ.",
     "nothingToChange": "Өзгертетін ештеңе жоқ.",
-    "nothingToReset": "Тастайтын ештеңе жоқ.",
+    "nothingToReset": "Ысыратын ештеңе жоқ.",
     "thatModeIsntInstalled": "Бұл режим орнатылмаған.",
     "thatSettingIsntSaved": "Бұл баптау сақталмаған."
   },
@@ -796,9 +796,9 @@
     "portUsedByServer": "{{port}} портын бұл машинада «{{server}}» қолданып тұр. Басқасын таңда.",
     "portUsedHLTVPick": "{{port}} портын HLTV қолданады. Басқасын таңда.",
     "rebuildScratchServersAnother": "Нөлден қайта жинау басқа машинадағы серверлерге арналған.",
-    "rehldsDownloadMissingEngine": "ReHLDS жүктеуінде қозғалтқыш жоқ. Қайталап көр.",
-    "savedHereButServers": "Осында сақталды, бірақ сервердің қызметі жаңартылмады. Сервер келесі рет іске қосылмас бұрын қайта байқалады.",
-    "savedHereButServers2": "Осында сақталды, бірақ қызметін жаңарту үшін сервер машинасына қосылу мүмкін болмады ({{reason}}). Сервер келесі рет іске қосылмас бұрын қайта байқалады.",
+    "rehldsDownloadMissingEngine": "ReHLDS жүктеуінде движок (engine) жоқ. Қайталап көр.",
+    "savedHereButServers": "Осында сақталды, бірақ сервердің қызметі жаңартылмады. Сервер келесі рет іске қосылар алдында тағы әрекет жасалады.",
+    "savedHereButServers2": "Осында сақталды, бірақ қызметін жаңарту үшін сервер машинасына қосылу мүмкін болмады ({{reason}}). Сервер келесі рет іске қосылар алдында тағы әрекет жасалады.",
     "securityCheckServersLinux": "Қауіпсіздік тексеруі Linux машинасындағы серверлерге арналған.",
     "serverComputer": "Бұл сервер осы компьютерде.",
     "serverDidntStart": "Сервер іске қосылмады ({{reason}}).",
@@ -854,7 +854,7 @@
       "lonerStrikesFilesAreDamaged": "Loner-Strike файлдары бүлінген (quake дыбыстары: {{reason}}).",
       "lonerStrikesFilesAreIncomplete": "Loner-Strike файлдары толық емес ({{file}}: {{reason}}).",
       "lonerStrikesFilesIncomplete": "Loner-Strike файлдары толық емес (quake дыбыстары: {{reason}}).",
-      "theCompilerStoppedPartWay": "Компилятор {{path}} файлының ортасында тоқтады; тағы бір рет байқалуда.",
+      "theCompilerStoppedPartWay": "Компилятор {{path}} файлының ортасында тоқтады; тағы бір рет компиляциялануда.",
       "unknownAnnouncer": "Белгісіз диктор.",
       "yourChangesToWereReplaced": "{{path}} файлына енгізген өзгерістерің осы нұсқадағысымен ауыстырылды; сенікі «Баптаулар» → «Сақтық көшірмелер және әдепкілер» ішінде сақталған."
     },
@@ -932,7 +932,7 @@
       "llamaCppDownloadMissing": "llama.cpp жүктеуінде llama-server жоқ."
     },
     "smarterChatDoesntRun": "«ЖИ-мен сөйлесу» әзірге мұндай компьютерде жұмыс істемейді.",
-    "tooSlowSoAWritten": "Тым баяу, сондықтан жазылған жол қолданылар еді.",
+    "tooSlowSoAWritten": "Тым баяу, сондықтан дайын жол қолданылар еді.",
     "typeSomethingFirst": "Алдымен бірдеңе жаз."
   },
   "sounds": {
@@ -1238,8 +1238,8 @@
       "renamed": "Аты өзгертілді: {{name}}.",
       "startingGameDemo": "Ойын демоңмен іске қосылуда…",
       "switchedGameDemo": "Ойын демоңа ауыстырылды.",
-      "theGameCantBeTold": "Атауында мұндай әріптер бар демоны ойынға ойнатуды айтуға болмайды. Алдымен атын өзгерт (мысалы, {{name}}).",
-      "theGameIsOpenAlready": "Ойын ашық. Оның консолін аш (~ пернесі) де, жаз: {{command}}",
+      "theGameCantBeTold": "Атауында мұндай әріптер бар демоны ойын ойната алмайды. Алдымен атын өзгерт (мысалы, {{name}}).",
+      "theGameIsOpenAlready": "Ойын ашық. Оның консолін ашып (~ пернесі), мынаны жаз: {{command}}",
       "theresAlreadyADemoCalled": "{{name}} деген демо бұрыннан бар.",
       "thisDemoHasNoPlayer": "Бұл демода жүріп жүрген ойыншы жоқ (HLTV демосы ойыншыны емес, камераны қадағалайды).",
       "thisDemoIsTooBig": "Бұл демо ішін қарауға тым үлкен.",
@@ -1289,7 +1289,7 @@
         "brushes_other": "{{class}} #{{entity}} ({{count}} браш)",
         "clipnodesFix": "Егжей-тегжейлі объектілерді CLIP брашымен жауып, оларды func_illusionary ет (немесе zhlt_noclip 1 бар func_detail); ойыншылар тиетін еңіс және дөңгелек браштарды жеңілдет.",
         "edictsName": "Басындағы edict-тер (бағалау)",
-        "edictsWhat": "ойында тіршілік ететін энтитилер (атаусыз жарықтар мен func_detail компиляция кезінде жойылады) және 32 ойыншы",
+        "edictsWhat": "ойында қалатын энтитилер (атаусыз жарықтар мен func_detail компиляция кезінде жойылады) және 32 ойыншы",
         "entitiesFix": "Энтитилерді азайт немесе кілттерді қысқарт.",
         "entitiesName": "Энтитилер",
         "entitiesWhat": "картадағы әр энтити, әлемді қоса",
@@ -1298,9 +1298,9 @@
         "fromLastCompile": "соңғы компиляциядан",
         "geometryFix": "Ұсақ бөлшектерді әлемнің листтерін бөлмеуі үшін func_detail-ге байла; дөңгелек пішіндерде жақтарды азайт; ешкім көрмейтін жақтарға NULL.",
         "lightingFix": "Үлкен жақтарда текстура масштабын үлкейт (лайтмап үлгілері азаяды); ешкім көрмейтін жақтарға NULL не SKY.",
-        "liveEdictsFix": "Тірі энтитилерді азайт: атаусыз жарықтар, func_detail және func_group есептелмейді; env_sprite, cycler_sprite және ambient_generic әрқайсысы есептеледі.",
+        "liveEdictsFix": "Ойында қалатын энтитилерді азайт: атаусыз жарықтар, func_detail және func_group есептелмейді; env_sprite, cycler_sprite және ambient_generic әрқайсысы есептеледі.",
         "liveEntitiesFix": "Атаусыз жарықтар компиляция кезінде жойылады; info_ және env_ көмекшілерін азайт немесе көп нысанаға бір multi_manager қолдан.",
-        "liveModelsFix": "Ешқашан қозғалмайтын не өзгермейтін func_wall-дарды біреуге біріктір (немесе func_detail ет); әр есік, триггер және сынатын зат — бір модель.",
+        "liveModelsFix": "Ешқашан қозғалмайтын не өзгермейтін func_wall-дарды біреуге біріктір (немесе func_detail ет); әр есік, триггер және сынғыш зат — бір модель.",
         "liveTexturesFix": "Сирек қолданылатын текстураларды картада бар текстуралармен ауыстыр (Edit > Find and replace).",
         "modelsFix": "Ешқашан қозғалмайтын не өзгермейтін func_wall-дарды біреуге біріктір немесе func_detail ет.",
         "modelsName": "Браш-энтитилер (модельдер)",
@@ -1560,7 +1560,7 @@
       "saved": "{{file}} болып сақталды.",
       "thatFileHasNoKinds": "Бұл файлда адам типтері жоқ ([archetypes] бөлімі). Бұл people.ini ме?",
       "theresNoEarlierPeopleIni": "Сақталған бұрынғы people.ini жоқ.",
-      "thisServerIsOnAnother": "Бұл сервер басқа компьютерде: оның бот адамдарын сол жерде өңде."
+      "thisServerIsOnAnother": "Бұл сервер басқа компьютерде: оның бот тұлғаларын сол жерде өңде."
     },
     "playercfg": {
       "couldntKeepCopyOld": "Ескі {{file}} көшірмесі сақталмады: {{reason}}",
@@ -1660,8 +1660,8 @@
     },
     "spritemaker": {
       "aPictureCouldntBeRead": "Бір сурет оқылмады.",
-      "clearColorIsntColor": "Мөлдір түс түс емес (#rrggbb).",
-      "colorIsntColorRrggbb": "Түс түс емес (#rrggbb).",
+      "clearColorIsntColor": "Мөлдір түс дұрыс түс коды емес (#rrggbb).",
+      "colorIsntColorRrggbb": "Түс дұрыс түс коды емес (#rrggbb).",
       "isntPictureSpriteMaker": "Бұл спрайт жасау құралы оқитын сурет емес. PNG, JPEG, BMP, TGA не WebP қолдан.",
       "pickARenderFormatNormal": "Рендер форматын таңда: normal, additive, index alpha не alpha test.",
       "pickHowFaces": "Қалай бағытталатынын таңда: 0-ден 4-ке дейін.",
@@ -1751,7 +1751,7 @@
         "pickAModelFileModels": "Модель файлын таңда: models/...mdl.",
         "theModelFileIsDamaged": "Модель файлы бүлінген."
       },
-      "openGameDidntTake": "Ашық ойын өзгерісті қабылдамады ({{reason}}). Оның орнына оны қайта іске қос.",
+      "openGameDidntTake": "Ашық ойын өзгерісті қабылдамады ({{reason}}). Ойынды қайта іске қос.",
       "partSaysCameMode": "Бұл бөлік режимнен келгенін айтады, бірақ бұл қолданба білетін uid-пен емес.",
       "playerTeamIsntRight": "Бұл ойыншы не команда бұл айнымалыға сай емес.",
       "settings": {
@@ -1812,7 +1812,7 @@
     "couldntSaveTheToken": "Токен сақталмады ({{reason}}).",
     "couldntTurnTheStatusPage": "Серверде күй бетін өшіру мүмкін болмады.",
     "discordAnsweredHttpDiscordMay": "Discord HTTP {{status}} деп жауап берді. Discord-та ақау болуы мүмкін: бірнеше минуттан кейін қайта тексер.",
-    "discordSaysWebhookDeleted": "Discord бұл вебхук жойылғанын айтады. Жаңасын жасап, осында қой.",
+    "discordSaysWebhookDeleted": "Discord бұл вебхуктың жойылғанын айтады. Жаңасын жасап, осында қой.",
     "enterAtMostSites": "Ең көбі {{max}} сайт енгіз.",
     "everyPortStatusService": "Бұл машинада күй қызметі қолдана алатын әр порт бос емес.",
     "fastDownloadsNeedAnAddress": "Жылдам жүктеулерге files.example.com сияқты мекенжай керек. Ойыншылардың ойындары содан жүктейді.",
@@ -1821,7 +1821,7 @@
     "setUpFailed": "Серверде күй беті бапталмады.",
     "setUpFailedWhy": "Серверде күй беті бапталмады ({{reason}}).",
     "showingStatusWebsiteNeeds": "Күйді сайтыңда көрсету үшін status.example.com сияқты мекенжай керек.",
-    "thatDoesntLookLikeA": "Бұл туннель токеніне ұқсамайды. Оны Cloudflare-дегі туннельдің Install connector бетінен көшір: cloudflared service install кейінгі ұзын мәтін.",
+    "thatDoesntLookLikeA": "Бұл туннель токеніне ұқсамайды. Оны Cloudflare-дегі туннельдің Install connector бетінен көшір: «cloudflared service install» жазуынан кейінгі ұзын мәтін.",
     "theVisitCounterCountsVisits": "Кіру санауышы сайтыңа кірулерді санайды. Сайтыңды «Оны көрсете алатын сайттар» бөлімінде енгіз, мысалы https://example.com.",
     "theresNoCloudflareTunnelRunning": "Бұл машинада жұмыс істеп тұрған Cloudflare Tunnel жоқ. Cloudflare-ден туннель токенін қой.",
     "unknownSetting": "Белгісіз баптау.",
