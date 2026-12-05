@@ -35,7 +35,7 @@
     "addressThePublicIpUser": "Adresse : l'IP publique. Utilisateur : <code>ubuntu</code> ou <code2>root</code2>.",
     "sshKeyBrowseToThe": "Clé SSH : « Parcourir » jusqu'à la clé privée, le fichier sans .pub. Sur Mac, appuie sur Cmd+Maj+G dans le sélecteur et tape <code>~/.ssh</code>.",
     "checkTheServerItShows": "Vérifie la machine. Ça affiche l'empreinte de la machine et si elle correspond au known_hosts de ton ordinateur. Pour une nouvelle machine, compare-la avec ce qu'affiche <code>ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub</code> dans la console web de ton hébergeur.",
-    "pickANameTheGame": "Choisis un nom, le jeu, et « Configurer comme » : « Mon jeu » ou « Repartir de zéro ».",
+    "pickANameTheGame": "Choisis un nom, le jeu, et « Le configurer comme » : « Mon jeu » ou « Partir de zéro ».",
     "whoCanJoinListedOn": "« Qui peut rejoindre » : « Listé sur Steam » l'affiche dans le navigateur de serveurs ; « Toute personne ayant l'adresse » le garde non listé. Un mot de passe pour rejoindre écarte les inconnus dans les deux cas.",
     "makeTheServer": "Crée le serveur.",
     "setupTakes5To15": "L'installation prend 5 à 15 minutes ; garde Loner-Strike ouvert jusqu'à la fin. Le premier serveur tourne sur l'UDP 27015 comme un service nommé <code>lonerstrike-</code> suivi du nom court du serveur (<code2>lsctl list</code2> l'affiche), continue de tourner avec l'app fermée et redémarre après un crash ou un redémarrage de la machine.",

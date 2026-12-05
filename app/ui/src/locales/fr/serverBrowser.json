@@ -94,7 +94,7 @@
     "conditionZero": "Condition Zero"
   },
   "empty": {
-    "noServersAreOnThe": "Aucun serveur dans la liste pour l'instant. Héberges-en un dans « Serveurs » et active « Sur la liste des serveurs Loner-Strike » dans son onglet « Qui peut rejoindre ».",
+    "noServersAreOnThe": "Aucun serveur dans la liste pour l'instant. Héberges-en un dans « Serveurs » et active « Dans la liste des serveurs Loner-Strike » dans son onglet « Qui peut rejoindre ».",
     "noFavoritesYetAddA": "Pas encore de favoris. Ajoute un serveur par son adresse, ou choisis-en un dans un autre onglet et appuie sur « Ajouter aux favoris ».",
     "serversYouJoinFromHere": "Les serveurs que tu rejoins d'ici s'affichent ici.",
     "noGamesFoundOnYour": "Aucune partie trouvée sur ton réseau. Vérifie que le jeu tourne sur l'autre ordinateur et que vous êtes sur le même Wi-Fi, puis clique sur « Tout actualiser »."

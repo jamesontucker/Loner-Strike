@@ -260,7 +260,7 @@
     "waiting": "Activé. Écoute quand tu héberges une partie depuis « Jouer ».",
     "starting": "Démarrage de l'écoute…",
     "listening": "À l'écoute",
-    "hearing": "Je t'entends…",
+    "hearing": "Voix captée…",
     "pttReady": "Prêt : maintiens {{key}} pour parler",
     "needsModels": "Il faut d'abord les modèles de parole.",
     "notWorking": "Ne fonctionne pas : {{reason}}",
