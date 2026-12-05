@@ -17712,7 +17712,8 @@
           "help": "Rezervna municija: broj. Ostavi prazno da se koristi podešavanje."
         },
         "respawn": {
-          "label": "Vraća se posle (sekundi)"
+          "label": "Vraća se posle (sekundi)",
+          "help": "Vraća se posle (sekundi): broj. Ostavi prazno da se koristi podešavanje."
         }
       },
       "out": {
@@ -17746,6 +17747,8 @@
       },
       "params": {
         "item": {
+          "label": "Oružje ili predmet",
+          "help": "Izaberi: MP5, TMP, P90, MAC-10, AK-47, SG 552, M4A1, AUG, Scout, G3SG1, AWP, M3 sačmara i još 18.",
           "choices": {
             "mp5navy": "MP5",
             "tmp": "TMP",
@@ -17756,15 +17759,19 @@
             "m4a1": "M4A1",
             "aug": "AUG",
             "scout": "Scout",
+            "g3sg1": "G3SG1",
             "awp": "AWP",
             "m3": "M3 sačmara",
             "xm1014": "XM1014 sačmara",
             "m249": "M249",
             "flashbang": "Flešbeng",
             "hegrenade": "HE granata",
+            "kevlar": "Pancir",
             "assault": "Pancir i kaciga",
             "smokegrenade": "Dimna bomba",
+            "shield": "Taktički štit",
             "famas": "FAMAS",
+            "sg550": "SG 550",
             "galil": "Galil",
             "ump45": "UMP 45",
             "glock18": "Glock",
@@ -17775,7 +17782,12 @@
             "deagle": "Desert Eagle"
           }
         },
+        "ammo": {
+          "label": "Rezervna municija (-1: uobičajeno za igru)",
+          "help": "Broj od -1 do 1000. Ako je veza uključena u istoimeni pin, koristi se ona."
+        },
         "respawn": {
+          "label": "Vraća se posle (sekundi; 0: sledeća runda)",
           "help": "Broj od 0 do 600. Ako je veza uključena u istoimeni pin, koristi se ona."
         },
         "copy_rot": {
@@ -17812,7 +17824,17 @@
       }
     },
     "spatial~players_in_radius": {
+      "title": "Igrači u radijusu",
+      "help": "Svaki igrač unutar Radijusa od tačke ili entiteta, kao niz (povezani entitet se sam ne računa).",
       "in": {
+        "pos": {
+          "label": "Oko tačke",
+          "help": "Oko tačke: položaj ili smer (X, Y, Z). Opciono."
+        },
+        "to": {
+          "label": "Oko entiteta",
+          "help": "Oko entiteta: entitet (stvar na mapi)."
+        },
         "radius": {
           "label": "Radijus",
           "help": "Radijus: broj. Ostavi prazno da se koristi podešavanje."
@@ -17826,9 +17848,11 @@
       },
       "params": {
         "radius": {
-          "label": "Radijus"
+          "label": "Radijus",
+          "help": "Broj od 1 do 8192. Ako je veza uključena u istoimeni pin, koristi se ona."
         },
         "alive": {
+          "label": "Samo živi",
           "help": "Uključeno ili isključeno."
         },
         "team": {
@@ -17843,17 +17867,36 @@
       }
     },
     "spatial~nearest_player": {
+      "title": "Najbliži igrač",
+      "help": "Igrač najbliži tački ili entitetu (ne sam entitet), unutar Maks. udaljenosti; niko ako ga nema.",
+      "example": "Kad runda počne, „Najbliži igrač“ se čita i ispisuje u konzolu servera.",
+      "in": {
+        "pos": {
+          "label": "Oko tačke",
+          "help": "Oko tačke: položaj ili smer (X, Y, Z). Opciono."
+        },
+        "to": {
+          "label": "Oko entiteta",
+          "help": "Oko entiteta: entitet (stvar na mapi)."
+        }
+      },
       "out": {
         "out": {
           "label": "Igrač",
           "help": "Igrač."
         },
         "dist": {
+          "label": "Udaljenost",
           "help": "Udaljenost: broj."
         }
       },
       "params": {
+        "max": {
+          "label": "Maks. udaljenost",
+          "help": "Broj od 1 do 16384."
+        },
         "alive": {
+          "label": "Samo živi",
           "help": "Uključeno ili isključeno."
         },
         "team": {
@@ -17864,11 +17907,30 @@
             "t": "Teroristi",
             "ct": "Kontra-teroristi"
           }
+        },
+        "bots": {
+          "label": "Ko",
+          "help": "Izaberi: Botovi i ljudi, Samo ljudi, Samo botovi.",
+          "choices": {
+            "all": "Botovi i ljudi",
+            "humans": "Samo ljudi",
+            "bots": "Samo botovi"
+          }
         }
       }
     },
     "spatial~entities_in_radius": {
+      "title": "Entiteti u radijusu",
+      "help": "Entiteti unutar Radijusa od tačke ili entiteta, jedne klase ili bilo koje, kao niz (do podešavanja Ograničenja moda, 64 na početku). Igrači se ne navode (koristi „Igrači u radijusu“).",
       "in": {
+        "pos": {
+          "label": "Oko tačke",
+          "help": "Oko tačke: položaj ili smer (X, Y, Z). Opciono."
+        },
+        "to": {
+          "label": "Oko entiteta",
+          "help": "Oko entiteta: entitet (stvar na mapi)."
+        },
         "radius": {
           "label": "Radijus",
           "help": "Radijus: broj. Ostavi prazno da se koristi podešavanje."
@@ -17882,20 +17944,36 @@
       },
       "params": {
         "radius": {
-          "label": "Radijus"
+          "label": "Radijus",
+          "help": "Broj od 1 do 32768. Ako je veza uključena u istoimeni pin, koristi se ona."
         },
         "class": {
+          "label": "Klasa (prazno: bilo koja)",
           "help": "Ime, kako ga mapa ili igra zna (slova, cifre, _ . -)."
         }
       }
     },
     "spatial~nearest_entity": {
+      "title": "Najbliži entitet",
+      "help": "Entitet jedne klase najbliži tački ili entitetu, unutar Maks. udaljenosti; ništa ako ga nema. Igrači se ne računaju.",
+      "example": "Kad runda počne, „Najbliži entitet“ se čita i ispisuje u konzolu servera.",
+      "in": {
+        "pos": {
+          "label": "Oko tačke",
+          "help": "Oko tačke: položaj ili smer (X, Y, Z). Opciono."
+        },
+        "to": {
+          "label": "Oko entiteta",
+          "help": "Oko entiteta: entitet (stvar na mapi)."
+        }
+      },
       "out": {
         "out": {
           "label": "Entitet",
           "help": "Entitet."
         },
         "dist": {
+          "label": "Udaljenost",
           "help": "Udaljenost: broj."
         }
       },
@@ -17903,20 +17981,29 @@
         "class": {
           "label": "Klasa",
           "help": "Ime, kako ga mapa ili igra zna (slova, cifre, _ . -)."
+        },
+        "max": {
+          "label": "Maks. udaljenost",
+          "help": "Broj od 1 do 32768."
         }
       }
     },
     "spatial~line_of_sight": {
+      "title": "Linija vida",
+      "help": "Da li postoji čista linija između A i B (svaki je entitet ili tačka)? Povezani entiteti je ne blokiraju (koriste se oči igrača). Mesto pogotka je gde je nešto stalo na put.",
+      "example": "Kad runda počne, „Linija vida“ se čita i ispisuje u konzolu servera.",
       "in": {
         "a": {
-          "label": "A"
+          "label": "A",
+          "help": "A: entitet (stvar na mapi)."
         },
         "a_pos": {
           "label": "Ili tačka A",
           "help": "Ili tačka A: položaj ili smer (X, Y, Z). Opciono."
         },
         "b": {
-          "label": "B"
+          "label": "B",
+          "help": "B: entitet (stvar na mapi)."
         },
         "b_pos": {
           "label": "Ili tačka B",
@@ -17924,27 +18011,67 @@
         }
       },
       "out": {
+        "clear": {
+          "label": "Čisto",
+          "help": "Čisto: da ili ne."
+        },
         "hit": {
+          "label": "Mesto pogotka",
           "help": "Mesto pogotka: položaj ili smer (X, Y, Z)."
         }
       },
       "params": {
         "monsters": {
+          "label": "Stvorenja i igrači blokiraju",
           "help": "Uključeno ili isključeno."
         }
       }
     },
     "random~chance": {
+      "title": "Nasumična šansa",
+      "help": "Da u Procenat % slučajeva (novo bacanje svaki put kad se računa).",
+      "example": "Kad runda počne, „Nasumična šansa“ se čita i ispisuje u konzolu servera.",
+      "in": {
+        "pct": {
+          "label": "Procenat",
+          "help": "Procenat: broj. Ostavi prazno da se koristi podešavanje."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Da",
+          "help": "Da: da ili ne."
+        }
+      },
       "params": {
         "pct": {
+          "label": "Procenat",
           "help": "Broj od 0 do 100. Ako je veza uključena u istoimeni pin, koristi se ona."
         }
       }
     },
+    "random~bool": {
+      "title": "Nasumično da/ne",
+      "help": "Da ili ne, svako u pola slučajeva.",
+      "example": "Kad runda počne, „Nasumično da/ne“ se čita i ispisuje u konzolu servera.",
+      "out": {
+        "out": {
+          "label": "Da",
+          "help": "Da: da ili ne."
+        }
+      }
+    },
     "random~weighted": {
+      "title": "Ponderisan nasumičan izbor",
+      "help": "Bira indeks iz niza težina (težina 3 se bira tri puta češće od 1); uz povezane Stavke, i stavku na tom indeksu. -1 kad su sve težine 0.",
       "in": {
+        "weights": {
+          "label": "Težine",
+          "help": "Težine: lista brojeva. Treba veza."
+        },
         "items": {
-          "label": "Predmeti"
+          "label": "Predmeti",
+          "help": "Predmeti: lista tipa postavljenog u Sadrži. Opciono."
         }
       },
       "out": {
@@ -17965,10 +18092,29 @@
       }
     },
     "math~map_range": {
+      "title": "Preslikaj opseg",
+      "help": "Vrednost iz jednog opsega prebačena u drugi: Ulaz min..Ulaz maks postaje Izlaz min..Izlaz maks (Ograniči je drži unutra).",
+      "example": "Kad runda počne, „Preslikaj opseg“ se čita i ispisuje u konzolu servera.",
       "in": {
         "a": {
           "label": "Vrednost",
           "help": "Vrednost: broj. Ostavi prazno da se koristi podešavanje."
+        },
+        "in_min": {
+          "label": "Ulaz min",
+          "help": "Ulaz min: broj. Ostavi prazno da se koristi podešavanje."
+        },
+        "in_max": {
+          "label": "Ulaz maks",
+          "help": "Ulaz maks: broj. Ostavi prazno da se koristi podešavanje."
+        },
+        "out_min": {
+          "label": "Izlaz min",
+          "help": "Izlaz min: broj. Ostavi prazno da se koristi podešavanje."
+        },
+        "out_max": {
+          "label": "Izlaz maks",
+          "help": "Izlaz maks: broj. Ostavi prazno da se koristi podešavanje."
         }
       },
       "out": {
@@ -17983,23 +18129,37 @@
           "help": "Broj od -100000 do 100000. Ako je veza uključena u istoimeni pin, koristi se ona."
         },
         "in_min": {
+          "label": "Ulaz min",
           "help": "Broj od -100000 do 100000. Ako je veza uključena u istoimeni pin, koristi se ona."
         },
         "in_max": {
+          "label": "Ulaz maks",
           "help": "Broj od -100000 do 100000. Ako je veza uključena u istoimeni pin, koristi se ona."
         },
         "out_min": {
+          "label": "Izlaz min",
           "help": "Broj od -100000 do 100000. Ako je veza uključena u istoimeni pin, koristi se ona."
         },
         "out_max": {
+          "label": "Izlaz maks",
           "help": "Broj od -100000 do 100000. Ako je veza uključena u istoimeni pin, koristi se ona."
         },
         "clamp": {
+          "label": "Ograniči",
           "help": "Uključeno ili isključeno."
         }
       }
     },
     "math~trig": {
+      "title": "Sin / Cos / Tan",
+      "help": "Sinus, kosinus ili tangens ugla (stepeni ili radijani).",
+      "example": "Kad runda počne, „Sin / Cos / Tan“ se čita i ispisuje u konzolu servera.",
+      "in": {
+        "a": {
+          "label": "Ugao",
+          "help": "Ugao: broj. Ostavi prazno da se koristi podešavanje."
+        }
+      },
       "out": {
         "out": {
           "label": "Rezultat",
@@ -18008,14 +18168,32 @@
       },
       "params": {
         "a": {
+          "label": "Ugao",
           "help": "Broj od -100000 do 100000. Ako je veza uključena u istoimeni pin, koristi se ona."
         },
         "op": {
-          "label": "Radnja"
+          "label": "Radnja",
+          "help": "Izaberi: Sin, Cos, Tan.",
+          "choices": {
+            "sin": "Sin",
+            "cos": "Cos",
+            "tan": "Tan"
+          }
+        },
+        "unit": {
+          "label": "Uglovi u",
+          "help": "Izaberi: Stepeni, Radijani.",
+          "choices": {
+            "deg": "Stepeni",
+            "rad": "Radijani"
+          }
         }
       }
     },
     "math~atan2": {
+      "title": "Atan2",
+      "help": "Ugao smera X, Y (od ose X, -180..180 stepeni, ili radijani).",
+      "example": "Kad runda počne, „Atan2“ se čita i ispisuje u konzolu servera.",
       "in": {
         "y": {
           "label": "Y",
@@ -18026,6 +18204,12 @@
           "help": "X: broj. Ostavi prazno da se koristi podešavanje."
         }
       },
+      "out": {
+        "out": {
+          "label": "Ugao",
+          "help": "Ugao: broj."
+        }
+      },
       "params": {
         "y": {
           "label": "Y",
@@ -18034,10 +18218,27 @@
         "x": {
           "label": "X",
           "help": "Broj od -100000 do 100000. Ako je veza uključena u istoimeni pin, koristi se ona."
+        },
+        "unit": {
+          "label": "Uglovi u",
+          "help": "Izaberi: Stepeni, Radijani.",
+          "choices": {
+            "deg": "Stepeni",
+            "rad": "Radijani"
+          }
         }
       }
     },
     "math~angle_convert": {
+      "title": "Stepeni / radijani",
+      "help": "Stepeni u radijane ili radijani u stepene.",
+      "example": "Kad runda počne, „Stepeni / radijani“ se čita i ispisuje u konzolu servera.",
+      "in": {
+        "a": {
+          "label": "Ugao",
+          "help": "Ugao: broj. Ostavi prazno da se koristi podešavanje."
+        }
+      },
       "out": {
         "out": {
           "label": "Rezultat",
@@ -18046,14 +18247,23 @@
       },
       "params": {
         "a": {
+          "label": "Ugao",
           "help": "Broj od -100000 do 100000. Ako je veza uključena u istoimeni pin, koristi se ona."
         },
         "op": {
-          "label": "Radnja"
+          "label": "Radnja",
+          "help": "Izaberi: Stepeni u radijane, Radijani u stepene.",
+          "choices": {
+            "to_rad": "Stepeni u radijane",
+            "to_deg": "Radijani u stepene"
+          }
         }
       }
     },
     "flow~nearly_equal": {
+      "title": "Skoro jednako",
+      "help": "Da li su A i B unutar Tolerancije jedno od drugog (za brojeve koji su izašli iz računa, a retko su tačno jednaki)?",
+      "example": "Kad runda počne, „Skoro jednako“ se čita i ispisuje u konzolu servera.",
       "in": {
         "a": {
           "label": "A",
@@ -18062,6 +18272,16 @@
         "b": {
           "label": "B",
           "help": "B: broj. Ostavi prazno da se koristi podešavanje."
+        },
+        "tol": {
+          "label": "Tolerancija",
+          "help": "Tolerancija: broj. Ostavi prazno da se koristi podešavanje."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Skoro jednako",
+          "help": "Skoro jednako: da ili ne."
         }
       },
       "params": {
@@ -18074,31 +18294,53 @@
           "help": "Broj od -100000 do 100000. Ako je veza uključena u istoimeni pin, koristi se ona."
         },
         "tol": {
+          "label": "Tolerancija",
           "help": "Broj od 0 do 100000. Ako je veza uključena u istoimeni pin, koristi se ona."
         }
       }
     },
     "text~split": {
+      "title": "Podeli tekst",
+      "help": "Tekst presečen na svakom Separatoru, kao niz tekstova (najviše 64 dela; prazni delovi se zadržavaju).",
       "in": {
         "a": {
           "label": "Tekst",
           "help": "Tekst. Treba veza."
+        },
+        "sep": {
+          "label": "Separator",
+          "help": "Separator: tekst. Ostavi prazno da se koristi podešavanje."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Delovi",
+          "help": "Delovi: lista delova teksta."
         }
       },
       "params": {
         "sep": {
+          "label": "Separator",
           "help": "Tekst: slova, cifre, razmaci i obični znaci interpunkcije. Ako je veza uključena u istoimeni pin, koristi se ona."
         }
       }
     },
     "text~replace": {
+      "title": "Zameni tekst",
+      "help": "Tekst u kom je svako Traži zamenjeno sa Sa (velika slova su bitna).",
+      "example": "Kad runda počne, „Zameni tekst“ se čita i ispisuje u konzolu servera.",
       "in": {
         "a": {
           "label": "Tekst",
           "help": "Tekst. Treba veza."
         },
         "find": {
+          "label": "Traži",
           "help": "Traži: tekst. Ostavi prazno da se koristi podešavanje."
+        },
+        "with": {
+          "label": "Sa",
+          "help": "Sa: tekst. Ostavi prazno da se koristi podešavanje."
         }
       },
       "out": {
@@ -18109,18 +18351,31 @@
       },
       "params": {
         "find": {
+          "label": "Traži",
           "help": "Tekst: slova, cifre, razmaci i obični znaci interpunkcije. Ako je veza uključena u istoimeni pin, koristi se ona."
         },
         "with": {
+          "label": "Sa",
           "help": "Tekst: slova, cifre, razmaci i obični znaci interpunkcije. Ako je veza uključena u istoimeni pin, koristi se ona."
         }
       }
     },
     "text~substring": {
+      "title": "Podniz",
+      "help": "Deo teksta: Dužina znakova od Početak (prvi je 0).",
+      "example": "Kad runda počne, „Podniz“ se čita i ispisuje u konzolu servera.",
       "in": {
         "a": {
           "label": "Tekst",
           "help": "Tekst. Treba veza."
+        },
+        "start": {
+          "label": "Početak",
+          "help": "Početak: broj. Ostavi prazno da se koristi podešavanje."
+        },
+        "len": {
+          "label": "Dužina",
+          "help": "Dužina: broj. Ostavi prazno da se koristi podešavanje."
         }
       },
       "out": {
@@ -18128,9 +18383,22 @@
           "label": "Tekst",
           "help": "Tekst."
         }
+      },
+      "params": {
+        "start": {
+          "label": "Početak",
+          "help": "Broj od 0 do 127. Ako je veza uključena u istoimeni pin, koristi se ona."
+        },
+        "len": {
+          "label": "Dužina",
+          "help": "Broj od 0 do 127. Ako je veza uključena u istoimeni pin, koristi se ona."
+        }
       }
     },
     "text~upper": {
+      "title": "Velika slova",
+      "help": "TEKST VELIKIM SLOVIMA.",
+      "example": "Kad runda počne, „Velika slova“ se čita i ispisuje u konzolu servera.",
       "in": {
         "a": {
           "label": "Tekst",
@@ -18145,6 +18413,9 @@
       }
     },
     "text~lower": {
+      "title": "Mala slova",
+      "help": "tekst malim slovima.",
+      "example": "Kad runda počne, „Mala slova“ se čita i ispisuje u konzolu servera.",
       "in": {
         "a": {
           "label": "Tekst",
@@ -18159,6 +18430,9 @@
       }
     },
     "text~trim": {
+      "title": "Skrati razmake",
+      "help": "Tekst bez razmaka na početku i kraju.",
+      "example": "Kad runda počne, „Skrati razmake“ se čita i ispisuje u konzolu servera.",
       "in": {
         "a": {
           "label": "Tekst",
@@ -18173,32 +18447,72 @@
       }
     },
     "text~starts_with": {
+      "title": "Počinje sa",
+      "help": "Da li tekst počinje ovim (velika slova nisu bitna)?",
+      "example": "Kad runda počne, „Počinje sa“ se čita i ispisuje u konzolu servera.",
       "in": {
         "a": {
           "label": "Tekst",
           "help": "Tekst. Treba veza."
+        },
+        "b": {
+          "label": "Početak",
+          "help": "Početak: tekst. Ostavi prazno da se koristi podešavanje."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Počinje sa",
+          "help": "Počinje sa: da ili ne."
         }
       },
       "params": {
         "b": {
+          "label": "Početak",
           "help": "Tekst: slova, cifre, razmaci i obični znaci interpunkcije. Ako je veza uključena u istoimeni pin, koristi se ona."
         }
       }
     },
     "text~ends_with": {
+      "title": "Završava se sa",
+      "help": "Da li se tekst završava ovim (velika slova nisu bitna)?",
+      "example": "Kad runda počne, „Završava se sa“ se čita i ispisuje u konzolu servera.",
       "in": {
         "a": {
           "label": "Tekst",
           "help": "Tekst. Treba veza."
+        },
+        "b": {
+          "label": "Kraj",
+          "help": "Kraj: tekst. Ostavi prazno da se koristi podešavanje."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Završava se sa",
+          "help": "Završava se sa: da ili ne."
         }
       },
       "params": {
         "b": {
+          "label": "Kraj",
           "help": "Tekst: slova, cifre, razmaci i obični znaci interpunkcije. Ako je veza uključena u istoimeni pin, koristi se ona."
         }
       }
     },
     "text~join": {
+      "title": "Spoji niz",
+      "help": "Tekstovi niza u jednom, sa Separatorom između (koliko stane u 127 znakova).",
+      "in": {
+        "array": {
+          "label": "Tekstovi",
+          "help": "Tekstovi: lista delova teksta. Treba veza."
+        },
+        "sep": {
+          "label": "Separator",
+          "help": "Separator: tekst. Ostavi prazno da se koristi podešavanje."
+        }
+      },
       "out": {
         "out": {
           "label": "Tekst",
@@ -18207,14 +18521,19 @@
       },
       "params": {
         "sep": {
+          "label": "Separator",
           "help": "Tekst: slova, cifre, razmaci i obični znaci interpunkcije. Ako je veza uključena u istoimeni pin, koristi se ona."
         }
       }
     },
     "text~format_time": {
+      "title": "Formatiraj vreme",
+      "help": "Sekunde kao sat: 1:05, ili 1:02:05 (Auto: sati samo kad ih ima).",
+      "example": "Kad runda počne, „Formatiraj vreme“ se čita i ispisuje u konzolu servera.",
       "in": {
         "secs": {
-          "label": "Sekunde"
+          "label": "Sekunde",
+          "help": "Sekunde: broj. Treba veza."
         }
       },
       "out": {
@@ -18222,9 +18541,29 @@
           "label": "Tekst",
           "help": "Tekst."
         }
+      },
+      "params": {
+        "style": {
+          "label": "Stil",
+          "help": "Izaberi: Auto, m:ss, h:mm:ss.",
+          "choices": {
+            "auto": "Auto",
+            "ms": "m:ss",
+            "hms": "h:mm:ss"
+          }
+        }
       }
     },
     "text~format_number": {
+      "title": "Formatiraj broj",
+      "help": "Broj kao tekst sa zadatim brojem decimala, i hiljade odvojene zarezima ako želiš (12,345.6).",
+      "example": "Kad runda počne, „Formatiraj broj“ se čita i ispisuje u konzolu servera.",
+      "in": {
+        "a": {
+          "label": "Broj",
+          "help": "Broj. Treba veza."
+        }
+      },
       "out": {
         "out": {
           "label": "Tekst",
@@ -18233,15 +18572,45 @@
       },
       "params": {
         "decimals": {
+          "label": "Decimale",
           "help": "Broj od 0 do 4."
         },
         "thousands": {
+          "label": "Separator hiljada",
           "help": "Uključeno ili isključeno."
         }
       }
     },
-    "array~min": {
+    "array~sum": {
+      "title": "Zbir",
+      "help": "Svi brojevi sabrani (0 za prazan niz).",
+      "in": {
+        "array": {
+          "label": "Brojevi",
+          "help": "Brojevi: lista brojeva. Treba veza."
+        }
+      },
       "out": {
+        "out": {
+          "label": "Zbir",
+          "help": "Zbir: broj."
+        }
+      }
+    },
+    "array~min": {
+      "title": "Min. niza",
+      "help": "Najmanji broj i njegov indeks (-1 za prazan niz).",
+      "in": {
+        "array": {
+          "label": "Brojevi",
+          "help": "Brojevi: lista brojeva. Treba veza."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Min",
+          "help": "Min: broj."
+        },
         "index": {
           "label": "Indeks",
           "help": "Indeks: broj."
@@ -18249,6 +18618,14 @@
       }
     },
     "array~max": {
+      "title": "Maks. niza",
+      "help": "Najveći broj i njegov indeks (-1 za prazan niz).",
+      "in": {
+        "array": {
+          "label": "Brojevi",
+          "help": "Brojevi: lista brojeva. Treba veza."
+        }
+      },
       "out": {
         "out": {
           "label": "Maks.",
@@ -18260,7 +18637,25 @@
         }
       }
     },
+    "array~average": {
+      "title": "Prosek",
+      "help": "Prosek brojeva (0 za prazan niz).",
+      "in": {
+        "array": {
+          "label": "Brojevi",
+          "help": "Brojevi: lista brojeva. Treba veza."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Prosek",
+          "help": "Prosek: broj."
+        }
+      }
+    },
     "array~reverse": {
+      "title": "Obrni",
+      "help": "Okreće niz: poslednja stavka prva.",
       "in": {
         "exec": {
           "help": "Pokreće ovaj nod."
@@ -18283,13 +18678,20 @@
       }
     },
     "array~slice": {
+      "title": "Isečak",
+      "help": "Novi niz sa Broj stavki od Početak (prva je 0).",
       "in": {
         "array": {
           "label": "Niz",
           "help": "Niz: lista tipa postavljenog u Sadrži. Treba veza."
         },
+        "start": {
+          "label": "Početak",
+          "help": "Početak: broj. Ostavi prazno da se koristi podešavanje."
+        },
         "count": {
-          "label": "Broj"
+          "label": "Broj",
+          "help": "Broj: broj. Ostavi prazno da se koristi podešavanje."
         }
       },
       "out": {
@@ -18304,6 +18706,7 @@
           "help": "Kakve vrednosti sadrži."
         },
         "start": {
+          "label": "Početak",
           "help": "Broj od 0 do 10000. Ako je veza uključena u istoimeni pin, koristi se ona."
         },
         "count": {
@@ -18313,6 +18716,9 @@
       }
     },
     "vec~dot": {
+      "title": "Skalarni proizvod",
+      "help": "A·B: koliko dva smera pokazuju na istu stranu (oba dužine 1: 1 isto, 0 pod pravim uglom, -1 suprotno).",
+      "example": "Kad runda počne, „Skalarni proizvod“ se čita i ispisuje u konzolu servera.",
       "in": {
         "a": {
           "label": "A",
@@ -18321,10 +18727,19 @@
         "b": {
           "label": "B",
           "help": "B: položaj ili smer (X, Y, Z). Treba veza."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Skalarni",
+          "help": "Skalarni: broj."
         }
       }
     },
     "vec~cross": {
+      "title": "Vektorski proizvod",
+      "help": "A×B: smer pod pravim uglom na oba (njegova dužina je koliko se razilaze).",
+      "example": "Kad runda počne, „Vektorski proizvod“ se čita i ispisuje u konzolu servera.",
       "in": {
         "a": {
           "label": "A",
@@ -18334,26 +18749,61 @@
           "label": "B",
           "help": "B: položaj ili smer (X, Y, Z). Treba veza."
         }
+      },
+      "out": {
+        "out": {
+          "label": "Vektorski",
+          "help": "Vektorski: položaj ili smer (X, Y, Z)."
+        }
       }
     },
     "vec~random_in_radius": {
+      "title": "Nasumična tačka u radijusu",
+      "help": "Nasumična tačka unutar Radijusa od Centra: na ravnom krugu (2D, Z se zadržava) ili u lopti (3D).",
+      "example": "Kad runda počne, „Nasumična tačka u radijusu“ se čita i ispisuje u konzolu servera.",
       "in": {
+        "c": {
+          "label": "Centar",
+          "help": "Centar: položaj ili smer (X, Y, Z). Treba veza."
+        },
         "radius": {
           "label": "Radijus",
           "help": "Radijus: broj. Ostavi prazno da se koristi podešavanje."
         }
       },
+      "out": {
+        "out": {
+          "label": "Tačka",
+          "help": "Tačka: položaj ili smer (X, Y, Z)."
+        }
+      },
       "params": {
         "radius": {
-          "label": "Radijus"
+          "label": "Radijus",
+          "help": "Broj od 0 do 8192. Ako je veza uključena u istoimeni pin, koristi se ona."
+        },
+        "mode": {
+          "label": "Oblik",
+          "help": "Izaberi: Krug (2D), Lopta (3D).",
+          "choices": {
+            "2d": "Krug (2D)",
+            "3d": "Lopta (3D)"
+          }
         }
       }
     },
     "vec~rotate": {
+      "title": "Rotiraj vektor",
+      "help": "Okreće vektor oko vertikale za Yaw stepeni (i gore-dole za Pitch).",
+      "example": "Kad runda počne, „Rotiraj vektor“ se čita i ispisuje u konzolu servera.",
       "in": {
         "a": {
           "label": "Vektor",
           "help": "Vektor: položaj ili smer (X, Y, Z). Treba veza."
+        },
+        "yaw": {
+          "label": "Yaw",
+          "help": "Yaw: broj. Ostavi prazno da se koristi podešavanje."
         },
         "pitch": {
           "label": "Visina tona",
@@ -18367,12 +18817,20 @@
         }
       },
       "params": {
+        "yaw": {
+          "label": "Yaw",
+          "help": "Broj od -360 do 360. Ako je veza uključena u istoimeni pin, koristi se ona."
+        },
         "pitch": {
-          "label": "Visina tona"
+          "label": "Visina tona",
+          "help": "Broj od -90 do 90. Ako je veza uključena u istoimeni pin, koristi se ona."
         }
       }
     },
     "vec~lerp": {
+      "title": "Lerp vektora",
+      "help": "Tačka između A i B: Alfa 0 je A, 1 je B, 0,5 na pola.",
+      "example": "Kad runda počne, „Lerp vektora“ se čita i ispisuje u konzolu servera.",
       "in": {
         "a": {
           "label": "A",
@@ -18401,13 +18859,32 @@
       }
     },
     "vec~to_angles": {
+      "title": "Smer u uglove",
+      "help": "Smer kao uglovi (pitch, yaw, 0), za nišanjenje i račun za „Pogledaj u“.",
+      "example": "Kad runda počne, „Smer u uglove“ se čita i ispisuje u konzolu servera.",
+      "in": {
+        "a": {
+          "label": "Smer",
+          "help": "Smer: položaj ili smer (X, Y, Z). Treba veza."
+        }
+      },
       "out": {
         "out": {
+          "label": "Uglovi",
           "help": "Uglovi: uglovi u stepenima (pitch, yaw, roll)."
         }
       }
     },
     "vec~forward": {
+      "title": "Uglovi u vektor napred",
+      "help": "Uglovi (pitch, yaw, roll) kao smer u koji gledaju, dužine 1.",
+      "example": "Kad runda počne, „Uglovi u vektor napred“ se čita i ispisuje u konzolu servera.",
+      "in": {
+        "a": {
+          "label": "Uglovi",
+          "help": "Uglovi: uglovi u stepenima (pitch, yaw, roll). Treba veza."
+        }
+      },
       "out": {
         "out": {
           "label": "Smer",
@@ -18416,75 +18893,172 @@
       }
     },
     "rel~to_local": {
+      "title": "U lokalni prostor",
+      "help": "Položaj u svetu gledano od igrača ili entiteta: X napred, Y desno, Z gore (prema njegovom smeru; yaw pogleda igrača).",
+      "example": "Kad runda počne, „U lokalni prostor“ se čita i ispisuje u konzolu servera.",
       "in": {
         "thing": {
           "label": "Igrač ili entitet",
           "help": "Igrač ili entitet: entitet (stvar na mapi). Treba veza."
+        },
+        "pos": {
+          "label": "Položaj u svetu",
+          "help": "Položaj u svetu: položaj ili smer (X, Y, Z). Treba veza."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Lokalni pomak",
+          "help": "Lokalni pomak: položaj ili smer (X, Y, Z)."
         }
       }
     },
     "rel~to_world": {
+      "title": "U prostor sveta",
+      "help": "Pomak od igrača ili entiteta (X napred, Y desno, Z gore, prema njegovom smeru) kao položaj u svetu.",
+      "example": "Kad runda počne, „U prostor sveta“ se čita i ispisuje u konzolu servera.",
       "in": {
         "thing": {
           "label": "Igrač ili entitet",
           "help": "Igrač ili entitet: entitet (stvar na mapi). Treba veza."
+        },
+        "off": {
+          "label": "Lokalni pomak",
+          "help": "Lokalni pomak: položaj ili smer (X, Y, Z). Treba veza."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Položaj u svetu",
+          "help": "Položaj u svetu: položaj ili smer (X, Y, Z)."
         }
       }
     },
     "rel~position_of": {
+      "title": "Relativni položaj",
+      "help": "Koliko je B ispred, desno i iznad A (prema smeru A; iza i levo su negativni).",
+      "example": "Kad runda počne, „Relativni položaj“ se čita i ispisuje u konzolu servera.",
       "in": {
         "a": {
-          "label": "A"
+          "label": "A",
+          "help": "A: entitet (stvar na mapi). Treba veza."
         },
         "b": {
-          "label": "B"
+          "label": "B",
+          "help": "B: entitet (stvar na mapi). Treba veza."
         }
       },
       "out": {
         "forward": {
-          "label": "Unapred"
+          "label": "Unapred",
+          "help": "Unapred: broj."
+        },
+        "right": {
+          "label": "Desno",
+          "help": "Desno: broj."
+        },
+        "up": {
+          "label": "Gore",
+          "help": "Gore: broj."
         }
       }
     },
     "rel~angle_to": {
+      "title": "Ugao ka",
+      "help": "Koliko bi A morao da se okrene da gleda u B: razlika yaw, -180..180 stepeni (pozitivno: ulevo).",
+      "example": "Kad runda počne, „Ugao ka“ se čita i ispisuje u konzolu servera.",
       "in": {
         "a": {
-          "label": "A"
+          "label": "A",
+          "help": "A: entitet (stvar na mapi). Treba veza."
         },
         "b": {
-          "label": "B"
+          "label": "B",
+          "help": "B: entitet (stvar na mapi). Treba veza."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Ugao",
+          "help": "Ugao: broj."
         }
       }
     },
     "rel~is_in_front": {
+      "title": "Da li je ispred",
+      "help": "Da li je B ispred A, unutar kupe od ovoliko stepeni oko smera A?",
+      "example": "Kad runda počne, „Da li je ispred“ se čita i ispisuje u konzolu servera.",
       "in": {
         "a": {
-          "label": "A"
+          "label": "A",
+          "help": "A: entitet (stvar na mapi). Treba veza."
         },
         "b": {
-          "label": "B"
+          "label": "B",
+          "help": "B: entitet (stvar na mapi). Treba veza."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Ispred",
+          "help": "Ispred: da ili ne."
+        }
+      },
+      "params": {
+        "cone": {
+          "label": "Kupa (stepeni)",
+          "help": "Broj od 1 do 360."
         }
       }
     },
     "rel~is_behind": {
+      "title": "Da li je iza",
+      "help": "Da li je B iza A, unutar kupe od ovoliko stepeni oko leđa A (bekstab, šunjanje)?",
+      "example": "Kad runda počne, „Da li je iza“ se čita i ispisuje u konzolu servera.",
       "in": {
         "a": {
-          "label": "A"
+          "label": "A",
+          "help": "A: entitet (stvar na mapi). Treba veza."
         },
         "b": {
-          "label": "B"
+          "label": "B",
+          "help": "B: entitet (stvar na mapi). Treba veza."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Iza",
+          "help": "Iza: da ili ne."
+        }
+      },
+      "params": {
+        "cone": {
+          "label": "Kupa (stepeni)",
+          "help": "Broj od 1 do 360."
         }
       }
     },
     "aim~eye_pos": {
+      "title": "Položaj očiju",
+      "help": "Gde su oči igrača (njegov položaj plus visina pogleda).",
+      "example": "Kad se igrač spawnuje, „Položaj očiju“ se čita i ispisuje u konzolu servera.",
       "in": {
         "player": {
           "label": "Igrač",
           "help": "Igrač. Treba veza."
         }
+      },
+      "out": {
+        "out": {
+          "label": "Oči",
+          "help": "Oči: položaj ili smer (X, Y, Z)."
+        }
       }
     },
     "aim~dir": {
+      "title": "Smer nišana",
+      "help": "Kuda igrač nišani, dužine 1 (iz uglova pogleda).",
+      "example": "Kad se igrač spawnuje, „Smer nišana“ se čita i ispisuje u konzolu servera.",
       "in": {
         "player": {
           "label": "Igrač",
@@ -18499,6 +19073,9 @@
       }
     },
     "aim~point": {
+      "title": "Tačka nišana",
+      "help": "U šta igrač nišani, do Maks. udaljenosti: gde linija iz očiju pogađa, pogođeni entitet, normala površine i da li je išta pogodila (igrač se ignoriše).",
+      "example": "Kad se igrač spawnuje, „Tačka nišana“ se čita i ispisuje u konzolu servera.",
       "in": {
         "player": {
           "label": "Igrač",
@@ -18510,13 +19087,31 @@
           "label": "Mesto pogotka",
           "help": "Mesto pogotka: položaj ili smer (X, Y, Z)."
         },
+        "ent": {
+          "label": "Pogođeni entitet",
+          "help": "Pogođeni entitet: entitet (stvar na mapi)."
+        },
+        "normal": {
+          "label": "Normala pogotka",
+          "help": "Normala pogotka: položaj ili smer (X, Y, Z)."
+        },
         "hit": {
-          "label": "Pogođeno"
+          "label": "Pogođeno",
+          "help": "Pogođeno: da ili ne."
+        }
+      },
+      "params": {
+        "max": {
+          "label": "Maks. udaljenost",
+          "help": "Broj od 16 do 32768."
         }
       }
     },
     "flow~multi_gate": {
+      "title": "Višestruka kapija",
+      "help": "Svaki put kad tok uđe, izlazi na sledeći izlaz (redom, ili nasumično); posle poslednjeg staje, ili počinje iznova uz Petlju. Reset počinje ponovo od Početnog indeksa.",
       "more": "Do 32 izlaza: pritisni „+ Dodaj pin“ na nodu (ili postavi Izlaze u Detaljima); minus pored skida poslednji kad ništa nije povezano na njega.",
+      "example": "Kad runda počne, pokreće se „Višestruka kapija“.",
       "in": {
         "exec": {
           "help": "Pokreće ovaj nod."
@@ -18526,21 +19121,39 @@
           "help": "Dozvoljava da se ponovo pokrene."
         }
       },
+      "out": {
+        "then0": {
+          "label": "Izlaz 0",
+          "help": "Pokreće se kad je red na ovaj izlaz."
+        },
+        "then1": {
+          "label": "Izlaz 1",
+          "help": "Pokreće se kad je red na ovaj izlaz."
+        }
+      },
       "params": {
         "count": {
           "label": "Izlazi",
           "help": "Broj od 1 do 32."
         },
         "random": {
+          "label": "Nasumično",
           "help": "Uključeno ili isključeno."
         },
         "loop": {
           "label": "U petlji",
           "help": "Uključeno ili isključeno."
+        },
+        "start": {
+          "label": "Početni indeks",
+          "help": "Broj od 0 do 7."
         }
       }
     },
     "flow~do_once_per_player": {
+      "title": "Uradi jednom po igraču",
+      "help": "Propušta tok jednom za svakog igrača, do Reseta (svi) ili Reseta igrača (igrač koji je tada povezan).",
+      "example": "Kad se igrač spawnuje, pokreće se „Uradi jednom po igraču“.",
       "in": {
         "exec": {
           "help": "Pokreće ovaj nod."
@@ -18548,6 +19161,10 @@
         "reset": {
           "label": "Reset",
           "help": "Dozvoljava da se ponovo pokrene."
+        },
+        "reset_player": {
+          "label": "Reset igrača",
+          "help": "Pokreće Reset igrača."
         },
         "player": {
           "label": "Igrač",
@@ -18562,6 +19179,8 @@
       }
     },
     "var~toggle": {
+      "title": "Prebaci promenljivu",
+      "help": "Obrće da/ne promenljivu (da postaje ne, ne postaje da); Nova vrednost je ono što je sada. Promenljivoj po igraču treba Igrač, po timu Tim.",
       "in": {
         "exec": {
           "help": "Pokreće ovaj nod."
@@ -18578,6 +19197,10 @@
       "out": {
         "then": {
           "help": "Nastavlja kad završi."
+        },
+        "value": {
+          "label": "Nova vrednost",
+          "help": "Nova vrednost: da ili ne."
         }
       },
       "params": {
@@ -18588,13 +19211,29 @@
       }
     },
     "event~on_tick": {
+      "title": "Na svaki tik",
+      "help": "Pokreće se iznova i iznova, na svakih Interval sekundi (0,1: deset puta u sekundi; 0: onoliko često koliko dozvoljava podešavanje Ograničenja moda, 100 u sekundi na početku), kroz celu mapu. Delta su sekunde od prošlog puta.",
+      "example": "„Na svaki tik“ ispisuje u konzolu servera ono što daje.",
       "out": {
         "then": {
           "help": "Nastavlja kad završi."
+        },
+        "delta": {
+          "label": "Delta",
+          "help": "Delta: broj."
+        }
+      },
+      "params": {
+        "interval": {
+          "label": "Interval (sekundi)",
+          "help": "Broj od 0 do 60."
         }
       }
     },
     "debug~draw_line": {
+      "title": "Nacrtaj debug liniju",
+      "help": "Crta liniju od A do B nekoliko sekundi, da vidiš gde su stvari. Prikazuje se samo tokom testiranja (Probna igra i Probni rad); gotov mod ništa ne crta.",
+      "example": "Kad runda počne, pokreće se „Nacrtaj debug liniju“.",
       "in": {
         "exec": {
           "help": "Pokreće ovaj nod."
@@ -18616,12 +19255,14 @@
       "params": {
         "color": {
           "label": "Boja",
+          "help": "Izaberi: Crvena, Zelena, Plava, Žuta, Bela, Narandžasta, Ljubičasta.",
           "choices": {
             "red": "Crvena",
             "green": "Zelena",
             "blue": "Plava",
             "yellow": "Žuta",
             "white": "Bela",
+            "orange": "Narandžasta",
             "purple": "Ljubičasta"
           }
         },
@@ -18632,9 +19273,20 @@
       }
     },
     "debug~draw_box": {
+      "title": "Nacrtaj debug kutiju",
+      "help": "Crta kutiju između dva suprotna ugla nekoliko sekundi. Prikazuje se samo tokom testiranja (Probna igra i Probni rad); gotov mod ništa ne crta.",
+      "example": "Kad runda počne, pokreće se „Nacrtaj debug kutiju“.",
       "in": {
         "exec": {
           "help": "Pokreće ovaj nod."
+        },
+        "a": {
+          "label": "Ugao",
+          "help": "Ugao: položaj ili smer (X, Y, Z). Treba veza."
+        },
+        "b": {
+          "label": "Suprotni ugao",
+          "help": "Suprotni ugao: položaj ili smer (X, Y, Z). Treba veza."
         }
       },
       "out": {
@@ -18645,12 +19297,14 @@
       "params": {
         "color": {
           "label": "Boja",
+          "help": "Izaberi: Crvena, Zelena, Plava, Žuta, Bela, Narandžasta, Ljubičasta.",
           "choices": {
             "red": "Crvena",
             "green": "Zelena",
             "blue": "Plava",
             "yellow": "Žuta",
             "white": "Bela",
+            "orange": "Narandžasta",
             "purple": "Ljubičasta"
           }
         },
@@ -18661,6 +19315,9 @@
       }
     },
     "debug~draw_point": {
+      "title": "Nacrtaj debug tačku",
+      "help": "Crta malu kutiju oko tačke nekoliko sekundi. Prikazuje se samo tokom testiranja (Probna igra i Probni rad); gotov mod ništa ne crta.",
+      "example": "Kad runda počne, pokreće se „Nacrtaj debug tačku“.",
       "in": {
         "exec": {
           "help": "Pokreće ovaj nod."
@@ -18678,12 +19335,14 @@
       "params": {
         "color": {
           "label": "Boja",
+          "help": "Izaberi: Crvena, Zelena, Plava, Žuta, Bela, Narandžasta, Ljubičasta.",
           "choices": {
             "red": "Crvena",
             "green": "Zelena",
             "blue": "Plava",
             "yellow": "Žuta",
             "white": "Bela",
+            "orange": "Narandžasta",
             "purple": "Ljubičasta"
           }
         },
@@ -18692,11 +19351,15 @@
           "help": "Broj od 0,1 do 60."
         },
         "size": {
-          "label": "Veličina"
+          "label": "Veličina",
+          "help": "Broj od 1 do 256."
         }
       }
     },
     "debug~log_line": {
+      "title": "Linija u logu",
+      "help": "Upisuje liniju u log AMX Mod X-a (addons/amxmodx/logs), najviše Najviše u sekundi (broj linija iz tog podešavanja) iz ovog noda; ostale se broje u sledećoj liniji.",
+      "example": "Kad runda počne, pokreće se „Linija u logu“.",
       "in": {
         "exec": {
           "help": "Pokreće ovaj nod."
@@ -18717,11 +19380,15 @@
           "help": "Tekst: slova, cifre, razmaci i obični znaci interpunkcije. Ako je veza uključena u istoimeni pin, koristi se ona."
         },
         "most": {
+          "label": "Najviše u sekundi",
           "help": "Broj od 1 do 100."
         }
       }
     },
     "math~bitwise": {
+      "title": "Bitovi",
+      "help": "Bitovi celih brojeva (decimale se odbacuju): And, Or, Xor, Not (od A), ili A pomeren levo ili desno za B bitova. Tačno do 16.777.216.",
+      "example": "Kad runda počne, „Bitovi“ se čita i ispisuje u konzolu servera.",
       "in": {
         "a": {
           "label": "A",
@@ -18748,7 +19415,14 @@
           "help": "Broj od -100000 do 100000. Ako je veza uključena u istoimeni pin, koristi se ona."
         },
         "op": {
-          "label": "Radnja"
+          "label": "Radnja",
+          "help": "Izaberi: And (&), Or (|), Xor (^), Not (~A), Pomak levo (<<), Pomak desno (>>).",
+          "choices": {
+            "and": "And (&)",
+            "or": "Or (|)",
+            "xor": "Xor (^)",
+            "not": "Not (~A)"
+          }
         }
       }
     },
@@ -18761,6 +19435,11 @@
         "out": {
           "label": "Položaj",
           "help": "Položaj."
+        }
+      },
+      "params": {
+        "max": {
+          "label": "Maks. udaljenost"
         }
       }
     },
