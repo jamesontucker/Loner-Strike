@@ -503,3 +503,12 @@ ce nœud." · "Goes on when it's done." "Continue une fois terminé." · "Option
 | player kill feed "died" | meurt | present tense, gender-neutral |
 | Live / gl hf in game (SC_LIVE) | LIVE / Bonne chance, amusez-vous bien | |
 | bot command examples, radio and announcer lines | English | bot parser reads English |
+| kill on sight (Jailbreak) | à abattre | HUD « À abattre : %s » |
+| Simon Says / red light green light | Jacques a dit / 1, 2, 3, soleil | calls FEU ROUGE / FEU VERT |
+| duels: shot for shot / gun toss / dodgeball | tir pour tir / lancer d'arme / balle aux prisonniers (HE) | |
+| muted (player, in game) | « Ton chat est coupé » / « Ton micro est coupé » | avoids muet/muette |
+| perks (LST/BR) | Costaud, Mains rapides, Double tap, Relève rapide, Pied léger | |
+| one-hit kills / double pay / airstrike | one-shots / paie double / frappe aérienne | |
+| meeting / voted out | réunion / exclu | |
+| name inserted in a toast | colon form « Enregistré : {{name}} » | no agreement with names |
+| fill-ins (chat message tokens) | variables | |
