@@ -1,0 +1,333 @@
+# Estonian (et) glossary
+
+Locale `et`, AMX Mod X code `et` (`loner_et.txt`). Written for Estonian CS 1.6 / CZ players: people
+who grew up on LAN parties, school computer classes and Estonian pub servers, and who talk on
+Discord in Estonian mixed with English loanwords that take Estonian endings (bot, botid, raund,
+fräg, respawnima, kämpima, rushima, headshot, kickima, bännima). Read this before translating
+anything into Estonian, and add to it when you settle a new term.
+
+## Tone
+
+- **sina, implied.** Loner-Strike talks like a teammate. Estonian drops the pronoun: the 2nd-person
+  verb or the imperative carries it ("Kontrolli, et arvuti oleks sees", "Vali kaart", "Proovi
+  uuesti"). Never "teie"/"Teie" (reads like a letter from the tax office). Write "sinu" only where
+  it's needed ("sinu server" when it contrasts with someone else's).
+- **Buttons, menu items: imperative singular**, as Estonian Windows, macOS and Steam do: "Salvesta",
+  "Loobu", "Sulge", "Rakenda", "Taaskäivita", "Vaheta kaart". Tabs and headings are nouns
+  ("Seaded", "Serverid", "Ülevaade").
+- **Busy labels** (ending in "…"): the -mine noun: "Salvestamine…", "Laadimine…",
+  "Installimine…", "Saatmine…", "Ühendamine…", "Käivitamine: {{name}}…". Never the imperative
+  ("Salvesta…" reads like a menu item).
+- **Results**: passive participle: "Salvestatud.", "Eemaldatud: {{name}}", "Kopeeritud.".
+  "Couldn't X" = "X ebaõnnestus" / "Ei õnnestunud X-da" / "X-ga ei saanud ühendust"
+  ("Salvestamine ebaõnnestus ({{reason}})", "Rakendusega ei saanud ühendust."). Never first person.
+- **No gender anywhere** (Estonian has none), but still avoid adjectives aimed at the player where a
+  state reads better ("Valmisolek märgitud" rather than "Oled valmis?").
+- **Descriptions are statements, not orders**: a node, option or setting help says what it does
+  ("Annab mängijale relva."), not "Anna mängijale relv.".
+- Gamers mix Estonian with English loanwords inflected the Estonian way. Use them where players
+  really do (bot, raund, fräg, respawn, spawn, headshot, clutch, eco, rush, AWP, kämpima); don't
+  invent purist words nobody says, but keep the app readable: **"kaart"** (not "mapp") and
+  **"server"** in the app; "mapp", "kill", "rushime", "defuusima" only in chat-like and banter
+  lines (bot chat, in-game banter, jokes).
+- Always the real letters õ ä ö ü š ž. Never "translit" (no "mangija", "sõnum" stays "sõnum").
+  Loanwords with š: "matš", "šaht". ž only in real words (žanr).
+- **Quotes**: „…“ (low 9 + left double quote, U+201E … U+201C). Inner ‚…‘. Ellipsis "…". Dash
+  " – " (en dash with spaces). Decimal comma ("44,1 kHz", "1,5 s"), thousands with a space
+  ("16 000"). In-game money as the game prints it ("$16000"); in prose "16 000 $".
+  Times: "1:45" for timers.
+- **Sentence case** for labels and headings ("Mängurežiim", "Bottide raskusaste").
+- `common:listSep` ", ", `listLastSep` " ja ", `sentenceSep` ". ".
+- **UI names in sentences are quoted**: „Seaded“, vahekaardil „Seisund“, paths as
+  „Seaded > Rakendus > Keel“ (written `&gt;` inside markup texts). Quotes go outside a link tag:
+  „<TabLink>Seisund</TabLink>“. Game and OS menu labels stay English in quotes („Find Servers“,
+  „Options“, „Allow“): CS 1.6 has no Estonian UI.
+- **Inserted names are never inflected**: no "{{map}}-il", "{{name}}'i", "{{game}}is". Put a noun in
+  front that takes the case ("kaardil {{map}}", "serverisse {{name}}", "mängus {{game}}",
+  "režiimis {{mode}}", "mängijale {{player}}", "masinas {{host}}") or use a colon form
+  ("Eemaldatud: {{name}}", "Bännitud nädalaks: {{player}}", "{{name}}: käivitamine…"). Values
+  passed in from English code (`{{who}}`, `{{kind}}`, `{{where}}`) go after a colon or in parentheses.
+- **Numbers**: plural keys `_one` / `_other`. After a number Estonian uses the **partitive
+  singular**: "1 bot", "5 botti", "2 kaarti", "3 raundi", "10 sekundit", "4 mängijat". The
+  sentence's verb stays singular after a number > 1 ("5 botti liitus"). A number in a string without
+  a plural key goes after a colon ("Botid: {{count}}", "Alasid: {{count}}") or uses a unit
+  abbreviation ("{{n}} s", "{{n}} min").
+- **Ordinals**: `_ordinal_other` only, "{{count}}." ("iga {{count}}. laine", "1. koht"). In game
+  RC_PLACE = "%d.".
+- "Lost track of X" = "X olek pole enam teada" → with a name: "Serveri {{name}} olek pole enam
+  teada." Never "Ühendus katkes" (reads as a dropped connection).
+- "live" (status that updates) = "reaalajas"; the match state LIVE stays; "otseülekanne" only for
+  HLTV broadcasts.
+
+## Names (never translated)
+
+Loner-Strike, Counter-Strike, CS 1.6, Condition Zero, CZ, Tour of Duty, Steam, CrossOver, Wine,
+AMX Mod X, AMXX, Metamod, ReGameDLL, ReHLDS, GameBanana, Discord, GitHub, YaPB, PODBot, SyPB,
+E-Bot, HLTV, RCON, UPnP, SteamID, playit.gg, Tailscale, ZeroTier, Hamachi, Radmin VPN, map names
+(de_dust2), chat commands (/rtv, /menu), console commands, cvars, file names, F-keys (F3), game
+menu labels, CS radio / announcer lines (Fire in the hole, Headshot, Godlike), Half-Life
+soundtrack names, bot command examples (go b, rush a: the bot chat parser reads English).
+
+## CS gameplay
+
+| English | Estonian | Notes |
+|---|---|---|
+| round | raund | gen. raundi, part. "3 raundi", pl. raundid |
+| match | matš | gen. matši; running game = mäng |
+| game (running) | mäng | "sinu mäng" |
+| map | kaart | gen. kaardi, part. kaarti, pl. kaardid; "mapp" only in banter; with a name: "kaart {{map}}", "kaardil {{map}}" |
+| map rotation / cycle | kaardiringlus | |
+| next map | järgmine kaart | |
+| mode, game mode | režiim, mängurežiim | worldwide mode names stay (Deathmatch, Gun Game, Surf…) |
+| bot / bots | bot / botid | gen. boti, part. "5 botti", gen. pl. bottide, part. pl. botte |
+| bot difficulty | bottide raskusaste | Easy/Normal/Hard/Expert = Lihtne / Tavaline / Raske / Ekspert |
+| bot style | bottide stiil | names below |
+| player / human | mängija / inimene (inimmängija) | |
+| team / teammate | tiim / tiimikaaslane | Estonian players say tiim |
+| Terrorists / Counter-Terrorists | terroristid / antiterroristid | short T / CT (pl. "T-d", "CT-d") |
+| spectator / spectate | pealtvaataja / vaatama | |
+| bomb (C4) | pomm (C4) | |
+| plant / defuse | pommi maha panema / pommi demineerima | "Pomm pandud", "Pomm demineeritud"; plantima / defuusima only in banter; planter = pommi panija |
+| bomb site | pommiplats (A/B) | "A-plats" |
+| defuse kit | demineerimiskomplekt | |
+| hostage / rescue | pantvang / päästma | |
+| frag / kill | fräg / tapp | "kills" stat = tapud; K/D stays; "kill" in banter |
+| death | surm | pl. surmad |
+| headshot | headshot | pl. headshotid; "HS" in tables |
+| assist | abi (assist) | |
+| knife / knife round | nuga / noaraund | |
+| grenade / HE / flash / smoke | granaat / HE / flash / smoke | long forms in help: pimestusgranaat, suitsugranaat |
+| spawn / respawn | spawn / respawn; spawnima / respawnima | spawn protection = spawnikaitse; respawn point = respawnipunkt. Revive (Last Stand) = elustama, never respawn |
+| buy / buy menu / buy time | ostma / ostumenüü / ostuaeg | |
+| money / start money | raha / algraha | |
+| friendly fire | friendly fire (omade tulistamine) | |
+| time limit / round time | ajalimiit / raundi aeg | |
+| freeze time | külmumisaeg | buying time at round start |
+| win / lose / draw | võit / kaotus / viik | |
+| score | skoor / punktid | |
+| clutch, eco, rush, camp | clutch, eco, rush (rushima), kämpima (kämper, kämpimine) | |
+| warmup / overtime / half-time | soojendus / lisaaeg / poolaeg | |
+| scrim / captain / tactical pause | scrim / kapten / taktikaline paus | |
+| zombie / human | zombi / inimene | |
+| gravity | gravitatsioon | |
+| ping / lag | ping / lag (lagama) | |
+| slots | kohad | "player slot" = mängijakoht |
+| AWP, AK-47, M4A1, Deagle, Scout | unchanged | |
+| bunnyhop | bunnyhop, bhop | |
+| wallhack, aimbot, spinbot, triggerbot | unchanged | |
+| crosshair | sihik | |
+| HUD / radar / scoreboard | HUD / radar / tulemustabel | |
+| vote / rock the vote / nominate | hääletus / rock the vote (rtv) / nomineerima | |
+| kick / ban / mute | kickima (välja viskama) / bännima, bänn / vaigistama | menu items: "Kicki", "Bänni 1 tunniks"; unban = eemalda bänn |
+| slay / slap / freeze | tapma / laksama / külmutama | |
+| admin / moderator | admin (pl. adminid) / moderaator | |
+| regular (player) | püsimängija | |
+| lobby | lobby | |
+| health / armor | elud (HP) / soomus | node pins: Elud / Soomus |
+| damage | kahju | |
+| weapon / primary / pistol | relv / põhirelv / püstol | |
+| aim | sihtimine | |
+
+## Game modes
+
+Kept: Deathmatch, Gun Game, Zombie Plague, Zombie Escape, Surf, Warcraft 3, Paintball, Kreedz,
+Deathrun, Jailbreak, Base Builder, SoccerJam, SuperHero, Battle Royale, Scoutz & Knivez, Gun Game
+Lite. Translated: Classic „Klassikaline“, Free for all „Kõik kõigi vastu“, Gun Game (Teams) /
+(Solo) „Gun Game (tiimid) / (solo)“, Match (5v5) „Matš (5v5)“, Knife Arena „Noaareen“, Pistols /
+Deagle / AWP Only „Ainult püstolid / Deagle / AWP“, Grenade War „Granaadisõda“, Hide and Seek
+„Peitus“, Fun „Lõbu“, Racing „Võidusõit“, Last Stand „Viimane kaitse“, Battle Royale: Duos /
+Squads „Battle Royale: paarid / salgad“, King of the Hill „Mäekuningas“, One in the Chamber „Üks
+kuul salves“. In a sentence: "režiim „Peitus“" or "režiimis Deathrun".
+
+## App
+
+| English | Estonian | Notes |
+|---|---|---|
+| app | rakendus | |
+| computer | arvuti | |
+| phone / phone panel | telefon / telefonipaneel | |
+| Play (page) | Mängi | |
+| Servers / server | Serverid / server | dedicated server = dedikeeritud server |
+| host / hosting | hostima / hostimine; "a game you host" = sinu hostitud mäng | hosting provider = teenusepakkuja |
+| Settings | Seaded | |
+| Setup / set up | seadistus / seadistama | "Run full setup" = Täielik seadistus |
+| Rules (page) | Reeglid | |
+| Bots | Botid | |
+| Fun / Fun & effects | Lõbu / Lõbu ja efektid | |
+| Get more | Hangi juurde | |
+| Moderation | Modereerimine | |
+| Stats | Statistika | |
+| Tools | Tööriistad | |
+| editor / map editor | redaktor / kaardiredaktor | |
+| plugin | plugin (pl. pluginad) | |
+| add-on | lisa (pl. lisad) | extras on top of any mode |
+| mod / mods | mod / modid | installed content |
+| preset | eelseade (pl. eelseaded) | |
+| backup / back up / restore | varukoopia / varundama / taastama | never "salvestama" for back up |
+| install / uninstall / remove | installima / desinstallima / eemaldama | |
+| update | uuendus / uuendama | |
+| download / upload | alla laadima (allalaadimine) / üles laadima | |
+| folder / file | kaust / fail | |
+| log / console | logi / konsool | |
+| nav (bot navigation file) | nav-fail | "bottide nav-fail"; nav area = ala; never bare "nav" in a sentence |
+| waypoint | waypoint (pl. waypointid) | other bot programs' path files |
+| hint (bot) | vihje | |
+| sprite / spray | sprite / spray | |
+| skin / player model | skin (pl. skinid) / mängijamudel | |
+| friends / invite | sõbrad / kutsuma, kutse | |
+| agent / AI | agent / tehisaru (TI) | AI Conversation = TI-vestlus |
+| report (player) | kaebus | report (Health) = aruanne |
+| sound pack / texture pack | helipakk / tekstuuripakk | |
+| favorite / hidden | lemmikud / peidetud | |
+| token / bridge / port | token / sild / port | |
+| bottle (CrossOver) | CrossOveri „pudel“ | |
+| machine (VPS) | masin ("masinas {{host}}") | |
+| crash | krahh (pl. krahhid) | |
+| webhook | webhook | |
+| firewall | tulemüür | |
+| tick rate | tickrate | |
+| bot brain | bottide aju | |
+| learn / teach a map | kaarti õppima / botidele kaarti õpetama | |
+| map knowledge | kaarditeadmised | |
+| shared control | jagatud juhtimine | |
+| console password (RCON) | konsooli parool | |
+| invite / helper / owner | kutse / abiline / omanik | |
+| start options | käivitusvalikud | |
+| mirror (FastDL) / fast downloads | peegel / kiired allalaadimised | |
+| demo / demos | demo / demod | |
+| beta / preview | beeta / eelvaade | |
+
+## UI verbs
+
+| English | Estonian |
+|---|---|
+| Save / Saving… / Saved | Salvesta / Salvestamine… / Salvestatud |
+| Cancel / Close / Back / OK | Loobu / Sulge / Tagasi / OK |
+| Apply / Restart | Rakenda / Taaskäivita |
+| Remove / Delete / Add | Eemalda / Kustuta / Lisa |
+| Edit / Rename / Open | Muuda / Nimeta ümber / Ava |
+| Start / Stop | Käivita / Peata |
+| Undo / Redo | Võta tagasi / Tee uuesti |
+| Try again / Look again | Proovi uuesti / Otsi uuesti |
+| Copy / Import / Export | Kopeeri / Impordi / Ekspordi |
+| Enable / Disable; On / Off | Lülita sisse / Lülita välja; Sees / Väljas |
+| Loading… / Working… | Laadimine… / Töötlemine… |
+| Search / Show all / More | Otsi / Näita kõiki / Veel |
+| Default / Restore defaults | Vaikimisi / Taasta vaikeseaded |
+| Reset / Refresh | Lähtesta / Värskenda |
+| Unsaved changes / Discard | Salvestamata muudatused / Hülga |
+| Details / Check again | Üksikasjad / Kontrolli uuesti |
+| Lock / Unlock | Lukusta / Ava lukk |
+| Leave (page) | Lahku |
+
+## Units and keys
+
+s / min / h / p (days); KB/MB/GB, kHz, ms, FPS unchanged. Estonian keyboards print the English
+labels on the modifiers; the names used in Estonian software: Ctrl, Cmd, Shift, Alt, Delete,
+Backspace, Enter, Esc, Tühik (Space), Tab, Insert, Home, End, Page Up, Page Down, Caps Lock,
+Pause; arrows = Nool üles / Nool alla / Nool vasakule / Nool paremale; mouse = Hiire vasak nupp /
+Hiire parem nupp / Hiire keskmine nupp, Hiire nupp 4/5; wheel = Ratas üles / alla; keypad =
+Numbriklahvistik ("Numbriklahvistik {{key}}"); alternatives "{{first}} või {{second}}". In a
+sentence write keys the same way ("Ctrl+Z võtab tagasi", "vajuta Tühikut").
+
+## In game (loner_et.txt)
+
+õ ä ö ü š ž are 2 bytes in UTF-8; Estonian words are long, so keep chat lines short (target well
+under 190 bytes, toasts 128). On / Off = Sees / Väljas. Game Mode Menu = Režiimimenüü (titles
+`\yRežiimimenüü \d> …`). Players are addressed in the singular; announcements to a team in the
+plural ("Pange pomm maha!"). `_1` / `_N` count pairs: one wording for both after a colon
+("hääli: %d").
+
+## Bot style names (`games:botStyle.*`)
+
+Originaal, Algajate lobby, Pubiserver, Segalobby, LAN-pidu, Matchmaking, Vanad kalad, Veteranid,
+Täielik fookus, Jumalad, Häkkerid.
+
+## Studio (Game Mode Studio, studio/nodes)
+
+- Node titles are short. **Events** (something happened): subject + past participle / past
+  tense: „Raund algas“, „Mängija tapeti“, „Pomm pandud“, „Laine puhastatud“. **Actions**:
+  imperative, like buttons: „Anna relv“, „Lõpeta raund“, „Spawni olend“, „Vaheta kaart“. Set X =
+  „Määra X“, Get X = „Loe X“ („Loe muutuja“, „Loe seade“). **Getters** „X Of“ = „Mängija X“
+  („Mängija elud / tiim / nimi / raha / skoor / surmad“). **Checks** Is/Has = „Kas …“ („Kas bot“,
+  „Kas elus“, „Kas kehtiv“, „Kas on perk“).
+- In help text, node titles and pin names go in „…“; put "sõlm"/"viik" in front when the sentence
+  needs a case („kasuta sõlme „Tapa““, „viigus „Kogus“ antud väärtus“).
+- graph / node / pin / wire / canvas / flow = graaf / sõlm / viik (pl. viigud) / juhe / lõuend / voog
+- pin types Flow / Yes/No / Number / Text / Vector / Anything / Timer = Voog / Jah/Ei / Arv / Tekst /
+  Vektor / Mis tahes / Taimer; Model / Sprite / Sound / Decal / Color / Creature / Projectile =
+  Mudel / Sprite / Heli / Decal / Värv / Olend / Mürsk; Trigger Volume / Objective Marker /
+  Component / Sound Loop = Päästikuala / Eesmärgimarker / Komponent / Helikordus.
+- Then / Each / True / False / Break / Index / Done / Result / In = Siis / Iga kord / Tõene / Väär /
+  Katkesta / Indeks / Valmis / Tulemus / Sisend; Condition / Value / Amount / Who = Tingimus /
+  Väärtus / Kogus / Kes.
+- Flow: Branch „Hargnemine“, Compare „Võrdle“, And / Or / Not „Ja / Või / Mitte“, Math
+  „Matemaatika“, Delay „Viivitus“, Repeat „Korda“, Countdown „Loendus“, For Each Player „Iga
+  mängija kohta“, Sequence „Jada“, Do Once „Tee üks kord“, Do N „Tee N korda“, Gate „Värav“, Flip
+  Flop „Vaheldumisi“, For Loop „For-tsükkel“, While Loop „While-tsükkel“, Print String „Prindi
+  tekst“, Function / Call Function „Funktsioon / Kutsu funktsioon“, Macro „Makro“, Custom Event
+  „Oma sündmus“, Timeline „Ajajoon“. Lerp, Sin, Cos, Tan, Atan2, Delta stay.
+- variable / local / scope = muutuja / kohalik muutuja / skoop; struct / enum / array / map
+  (collection) = struktuur / loend (enum) / massiiv / sõnastik; data table = andmetabel; item
+  (array) = element; game item = ese.
+- Timeline track / keyframe / tangent / lane = rada / võtmekaader / puutuja / rida; reroute /
+  comment / bookmark / minimap = ümbersuunamispunkt / kommentaar / järjehoidja / minikaart.
+- compile = kompileerima; breakpoint / debugger / debugging = katkestuspunkt / silur / silumine;
+  errors / warnings = vead / hoiatused.
+- Short-label senses: Round (math) „Ümarda“ vs CS round „Raund“; Volume (sound) „Helitugevus“ vs
+  trigger volume „Ala“; Pitch (sound) „Helikõrgus“ vs rotation pitch „Kallak“; Dot (product)
+  „Skalaarkorrutis“; Cross (product) „Vektorkorrutis“; Item (array) „Element“ vs game item „Ese“;
+  Clear „Tühjenda“; Key (keyframe) „Võtmekaader“ vs keyboard key „Klahv“ vs map key „Võti“; Times
+  (multiplier) „Kordaja“; Normal (surface) „Normaal“ vs difficulty „Tavaline“.
+- rotation pitch / yaw / roll = kallak / pööre / kreen.
+
+## Editor and tools
+
+| English | Estonian |
+|---|---|
+| entity / brush entity / point entity / world brush | olem / brush-olem / punktolem / maailma brush |
+| brush / face / vertex | brush (pl. brushid) / tahk / tipp |
+| texture / prefab / visgroup | tekstuur / prefab / visgrupp |
+| key / value (entity property) | võti / väärtus (keyboard key = klahv) |
+| grid / snap | ruudustik / haaku (haakimine ruudustikule) |
+| pick / select; selection | vali; valik |
+| playtest / publish | testi (testimine) / avalda |
+| leak / pointfile / cordon | leke / pointfile / kordon |
+| carve / hollow / merge / clip | välja lõigata / õõnesta / ühenda / lõika |
+| wireframe | sõrestik |
+| tour (first map) | ringkäik |
+| menus File, Edit, View, Map, Help | Fail, Muuda, Vaade, Kaart, Abi |
+| creature (NPC) / wave / boss | olend / laine / boss |
+| screenshot | kuvatõmmis |
+| overview (radar) | ülevaatekaart |
+| hiding spot / link (nav) | peidukoht / ühendus |
+| sensitivity / raw mouse input | tundlikkus / toores hiiresisend (raw input) |
+| net graph, rate, quick switch | stay English |
+
+## Feature names (docs/i18n-glossary/feature-names.md)
+
+| English | Estonian |
+|---|---|
+| Game Mode Studio / Studio | Mängurežiimide stuudio / Stuudio (sidebar and Tools card: Režiimistuudio) |
+| Creature Studio / Plugin Studio | Olendistuudio / Pluginastuudio |
+| Game Mode Menu (in game) | Režiimimenüü |
+| Tools | Tööriistad |
+| Map viewer / Radar maker / Spray maker / Nav fixer | Kaardivaatur / Radari looja / Spray looja / Nav-parandaja |
+| Callouts / Crosshair & config / Replay | Calloutid / Sihik ja konfig / Kordus |
+| Demos (tool) | Demod |
+| Timeline / Custom Event | Ajajoon / Oma sündmus |
+| Community / Add-ons / Presets / Kit / Badges | Kogukond / Lisad / Eelseaded / komplekt / Märgid |
+| Beta | Beeta |
+| Effects, Rotation, Overview, Mods, Skins | Efektid, Kaardiringlus, Ülevaade, Modid, Skinid |
+
+Kept English (with Estonian endings), and why: **demo / demod** (what Estonian players say),
+**Calloutid** (Estonian players say "callid"/"calloutid"; no native word in use), **Matchmaking**
+(bot style name players know), **spray / sprite / skin** (players' words). "Konfig" is what
+Estonian players call a config.
+
+## Settled while translating
+
+(add terms here as they're settled: English | Estonian)
+
+| English | Estonian |
+|---|---|
