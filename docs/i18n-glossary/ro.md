@@ -380,3 +380,54 @@ help is looked up in nodes.json (`lstr.py ro get studio/nodes nodes.<id>.title`)
   claim token „token de revendicare”; the basics „baza”.
 - `caps.what.*` / `tools.editor.what.*` nouns are inserted in parentheses: „Prea mare
   ({{what}}) — maximul e {{max}}.”
+
+## Settled in the other namespaces (2026-12-04)
+
+- Editor panels: Content „Conținut”, Inspect „Inspector”, Outline „Structură”, Budget
+  „Limite”, Checks „Verificări” (levels Problemă / Avertisment / Notă), History „Istoric”;
+  Content browser / drawer „Browser / Sertar de conținut”, Mine „Ale mele”. Views Top / Front /
+  Side „De sus / Față / Lateral”. Tools Selecție, Mutare, Rotire, Scalare, Vertex, Cutie,
+  Tăiere, Entitate, Textură, Măsurare, Hint. hollow / carve / merge „golește / sculptează /
+  unește”, tie to entity „leagă de entitate”, move to world „mută în world”, shear / extrude /
+  flip „înclină / extrudează / oglindește”, texture lock „blocare textură”, set off / set off by
+  „activează / Activată de”, mode kit „kit de mod”, marker „marcaj”, cordon kept, seal
+  „sigilare”, keys sheet „fițuica de taste”, inline on / off toggles „da / nu”.
+- Tool cards: Editor de hărți, Doctor de hărți, Simulator de hărți, Reparator nav, Callout-uri,
+  Creator de radar, Crosshair și config, Personajele boților, Creator de spray-uri,
+  Vizualizator de hărți, Replay, Demo-uri, Texturi și modele, Comunitate. Groups Creează,
+  Unelte pentru hărți, Personalizează, Privește și analizează, Partajează.
+- Nav fixer: area „zonă”, link „legătură” / „Leagă”, both ways / one way / drop „în ambele
+  sensuri / într-un sens / cădere”, reach check „verificarea de acces”, hiding spot „ascunziș”,
+  bot knowledge „cunoștințele boților”, crouch / jump / precise / no jump „Ghemuire / Săritură /
+  Precis / Fără săritură”, snap to floor „Lipește de podea”, mouse buttons in hints „click
+  mijloc / click dreapta”.
+- In game: warden „Simon”, prisoners / guards „deținuți / gardieni”, KOS kept, armory
+  „armurărie”, „Simon spune”, „Roșu, verde”; Last Stand shopkeeper „Negustor”, downed „căzut”,
+  revive „a ridica”, airstrike „Atac aerian”, double pay „Plată dublă”; turret „turetă”, upgrade
+  bench „Banc de upgrade”; perks Rezistent, Mâini rapide, Double tap, Quick revive, Pas ușor;
+  menu breadcrumb `\yMeniul de moduri \d> …`; Match mode tag „Meci”.
+- Setting option labels (rules notes and GMS_*_V must match): Fix, Umple serverul, Per om,
+  Minim, Radio, Niciunul, Elimină, Votează jucătorii, Următorul din listă, Aleatoriu din listă,
+  Toxic, Prietenos, Simplă, „Boții pot fi nesimțiți”, „Protecție la spawn”, De obicei, Mereu,
+  Cum vor ei, Discret / Mixt / Rage, Aleatoriu, „Toate modurile”, „Boții îți răspund”, „Ecran
+  de bun venit”.
+- Hosting / demos: Copy to my game „Copiază în jocul meu”, spectator password „parolă de
+  spectator”, delay „întârziere”, broadcast „transmisie”, heat map „heat map”, cover
+  „acoperire”, units without a plural key „u.”.
+- Creatures: wave „val” („fiecare al {{count}}-lea val”), pack „haită”, tier „nivel”, enraged
+  „înfuriat”, stand-in „înlocuitor”; the generated summary uses feminine noun phrases so the
+  adjectives agree.
+- Bot orders and bot chat are typed without diacritics, the way players type: „hai b”, „rush
+  a”, „toti mid”, „fa-mi trade”, „da-mi un ak”, „planteaza pe b”, „cine are awp?”.
+- Bot people archetypes: Romanian pub nicknames („Gigel”, „Curvă de AWP”, „Oftică”, „Antrenor
+  de pe canapea”, „Puști 1337”, „Șobolan de LAN”); CS slang kept (Lurker, Camper, Tryhard,
+  Rager, Rage quitter, Coach, Leetspeak).
+- Studio nodes: single-bot nodes „Bot: mergi la / stai pe loc / urmărește”, Bot Free „Eliberează
+  botul”; group nodes „Boți: …” with plural imperatives („Boți: evitați zona”, „Boți: nu
+  cumpărați”) or a noun („Boți: obiectiv”, „Boți: fază”); Creature X „Creatura: mergi la /
+  atacă / stai pe loc”; NPC X „NPC: mergi la / oprește-te”; casts „Ca jucător / Ca creatură”
+  („Casting:” kept in help); example lines „Când începe o rundă, rulează „X”.”, „„X” afișează
+  în consola serverului ce dă.”; Personality influence help: „Influența personalității: 0 –
+  ascultă exact; 50 – ca de obicei; 100 – decid personalitatea și skillul fiecărui bot …”.
+  Timeline „Cronologie” (Tick, Update kept), On Tick „La fiecare tick”, Handle „Referință”,
+  damage „daune”, Pitch (sound) „Ton”, announcer „Crainic”.

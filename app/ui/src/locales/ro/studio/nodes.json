@@ -3278,7 +3278,7 @@
           "choices": {
             "tough": "Rezistent (+50 % viață)",
             "hands": "Mâini rapide (reîncărcare, schimbare)",
-            "doubletap": "Double tap (+25 % damage)",
+            "doubletap": "Double tap (+25% daune)",
             "revive": "Revive rapid",
             "feet": "Pas ușor (+10 % viteză)"
           }
@@ -3314,7 +3314,7 @@
           "choices": {
             "tough": "Rezistent (+50 % viață)",
             "hands": "Mâini rapide (reîncărcare, schimbare)",
-            "doubletap": "Double tap (+25 % damage)",
+            "doubletap": "Double tap (+25% daune)",
             "revive": "Revive rapid",
             "feet": "Pas ușor (+10 % viteză)"
           }
@@ -3344,7 +3344,7 @@
           "choices": {
             "tough": "Rezistent (+50 % viață)",
             "hands": "Mâini rapide (reîncărcare, schimbare)",
-            "doubletap": "Double tap (+25 % damage)",
+            "doubletap": "Double tap (+25% daune)",
             "revive": "Revive rapid",
             "feet": "Pas ușor (+10 % viteză)"
           }
@@ -15248,7 +15248,7 @@
           "label": "Alegere",
           "help": "Alege una: Render mode: Normal, Render mode: Culoare, Render mode: Textură (transparent), Render mode: Glow (sprite-uri), Render mode: Solid (decupat), Render mode: Aditiv (luminos, transparent), Efect: Niciunul, Efect: Puls, Efect: Puls rapid, Efect: Dispare încet, Efect: Stroboscop, Efect: Pâlpâire și încă 13.",
           "choices": {
-            "normal": "Render mode: Normal",
+            "normal": "Mod de randare: Normal",
             "color": "Render mode: Culoare",
             "texture": "Render mode: Textură (transparent)",
             "glow": "Render mode: Glow (sprite-uri)",
@@ -17600,7 +17600,7 @@
           "help": "Alege una: Sprite (env_sprite: model=sprites/...spr), Glow (env_glow: model=sprites/...spr), Sprite sau model animat (cycler_sprite: model=...), Scântei (env_spark), Explozie (env_explosion: iMagnitude=100), Tremurat de ecran (env_shake), Estompare de ecran (env_fade), Schimbător de randare (env_render), Jet de sânge (env_blood), Pâlnie de particule (env_funnel), Automat de suc (env_beverage), Aruncător de modele (env_shooter: shootmodel=models/...mdl) și încă 11.",
           "choices": {
             "env_sprite": "Sprite (env_sprite: model=sprites/...spr)",
-            "env_glow": "Glow (env_glow: model=sprites/...spr)",
+            "env_glow": "Strălucire (env_glow: model=sprites/...spr)",
             "cycler_sprite": "Sprite sau model animat (cycler_sprite: model=...)",
             "env_spark": "Scântei (env_spark)",
             "env_explosion": "Explozie (env_explosion: iMagnitude=100)",
