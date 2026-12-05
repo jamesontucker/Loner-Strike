@@ -8,7 +8,7 @@
   "serverBrowser": {
     "lookingForGamesOnYour": "Пошук гульняў у тваёй сетцы…",
     "askingTheServers": "Апытанне сервераў…",
-    "joining": "Падключэнне да {{server}}",
+    "joining": "Падключэнне: {{server}}",
     "addedToFavorites": "Дададзена ў абраныя",
     "removedFromFavorites": "Прыбрана з абраных",
     "addingToFavorites": "Даданне ў абраныя…",
@@ -37,11 +37,11 @@
     "bots": "Боты",
     "map": "Мапа",
     "latency": "Пінг",
-    "peopleOfSlots_one": "{{count}} чалавек са слотаў: {{slots}}",
-    "peopleOfSlots_few": "{{count}} чалавекі са слотаў: {{slots}}",
-    "peopleOfSlots_many": "{{count}} чалавек са слотаў: {{slots}}",
-    "peopleOfSlots_other": "{{count}} чалавека са слотаў: {{slots}}",
-    "joiningBusy": "Падключэнне да {{server}}…"
+    "peopleOfSlots_one": "{{count}} чалавек з {{slots}} слотаў",
+    "peopleOfSlots_few": "{{count}} чалавекі з {{slots}} слотаў",
+    "peopleOfSlots_many": "{{count}} чалавек з {{slots}} слотаў",
+    "peopleOfSlots_other": "{{count}} чалавека з {{slots}} слотаў",
+    "joiningBusy": "Падключэнне: {{server}}…"
   },
   "filterBar": {
     "game": "Гульня",
@@ -52,7 +52,7 @@
     "latency": "Пінг",
     "lessThanMs": "Менш за {{ping}} мс",
     "hasPeoplePlaying": "Ёсць людзі",
-    "serverNotFull": "Сервер не поўны",
+    "serverNotFull": "Ёсць вольныя месцы",
     "noPassword": "Без пароля"
   },
   "serverInfo": {

@@ -55,15 +55,15 @@
     "backupHasNoApp": "У гэтай рэзервовай копіі няма налад праграмы.",
     "backupMadeNewerLoner": "Гэтая рэзервовая копія зроблена навейшай версіяй Loner-Strike. Абнаві праграму, каб яе аднавіць.",
     "backupMissing": "У рэзервовай копіі няма {{file}}.",
-    "backupPasswordsWebhooksLocked": "Паролі і вэбхукі ў гэтай копіі зачынены паролем. Увядзі яго або аднаўляй без іх.",
+    "backupPasswordsWebhooksLocked": "Паролі і вэбхукі ў гэтай копіі абаронены паролем. Увядзі яго або аднаўляй без іх.",
     "backupRunsPickServer": "Гэтая копія для гульні {{game}}, а на серверы {{name}} працуе {{game2}}. Выберы сервер для той жа гульні.",
     "compiledPluginsBackupWerent_one": "{{count}} скампіляваны плагін з копіі не адноўлены, як і было выбрана. Яго зыходны код (.sma) вернуты, калі ён быў у копіі: збяры яго зноў на старонцы «Моды».",
     "compiledPluginsBackupWerent_few": "{{count}} скампіляваныя плагіны з копіі не адноўлены, як і было выбрана. Іх зыходны код (.sma) вернуты, калі ён быў у копіі: збяры іх зноў на старонцы «Моды».",
     "compiledPluginsBackupWerent_many": "{{count}} скампіляваных плагінаў з копіі не адноўлена, як і было выбрана. Іх зыходны код (.sma) вернуты, калі ён быў у копіі: збяры іх зноў на старонцы «Моды».",
     "compiledPluginsBackupWerent_other": "{{count}} скампіляванага плагіна з копіі не адноўлена, як і было выбрана. Іх зыходны код (.sma) вернуты, калі ён быў у копіі: збяры іх зноў на старонцы «Моды».",
-    "copyBeforeUndoRestore": "Копія таго, што было раней, ляжыць у {{saved}}. Каб адрабіць, аднаві гэты файл («Налады», «Рэзервовая копія і аднаўленне»; паролі таксама вернуцца).",
+    "copyBeforeUndoRestore": "Копія таго, што было раней, ляжыць у {{saved}}. Каб адрабіць, аднаві гэты файл («Налады > Рэзервовая копія і аднаўленне»; паролі таксама вернуцца).",
     "couldntDownloadAgain": "Не ўдалося спампаваць зноў: {{names}}.",
-    "couldntLockThePasswords": "Не ўдалося зачыніць паролі.",
+    "couldntLockThePasswords": "Не ўдалося абараніць паролі.",
     "couldntMake": "Не ўдалося стварыць {{path}} ({{reason}}).",
     "couldntOpenBackupStill": "Не ўдалося адкрыць рэзервовую копію ({{reason}}). Яна яшчэ на месцы?",
     "couldntOpenWhy": "Не ўдалося адкрыць ({{reason}}).",
@@ -77,7 +77,7 @@
     "couldntWrite": "Не ўдалося запісаць {{path}} ({{reason}}).",
     "couldntWriteIfTheServer": "Не ўдалося запісаць {{name}} ({{reason}}). Калі сервер або гульня запушчаныя, спыні іх і паспрабуй зноў.",
     "counterStrikeIsOpenClose": "Counter-Strike адкрыты. Закрый яго і паспрабуй зноў: файлы гульні нельга мяняць, пакуль яна працуе.",
-    "crossoverIsntInstalledInApplications": "CrossOver не ўсталяваны ў «Праграмы» (Applications). Ён патрэбны, каб запускаць і збіраць серверы на Mac.",
+    "crossoverIsntInstalledInApplications": "CrossOver не ўсталяваны ў тэчку «Праграмы» (Applications). Ён патрэбны, каб запускаць і збіраць серверы на Mac.",
     "filesBackupCouldntUsed_one": "{{count}} файл з копіі нельга было бяспечна выкарыстаць, таму ён прапушчаны.",
     "filesBackupCouldntUsed_few": "{{count}} файлы з копіі нельга было бяспечна выкарыстаць, таму яны прапушчаны.",
     "filesBackupCouldntUsed_many": "{{count}} файлаў з копіі нельга было бяспечна выкарыстаць, таму яны прапушчаны.",
@@ -141,7 +141,7 @@
     "stopFirstThenRestore": "Спачатку спыні сервер {{name}}, потым аднаўляй.",
     "thatsBeingRestoredAlready": "Гэта ўжо аднаўляецца.",
     "theBackupIsMissing": "У рэзервовай копіі няма {{name}}.",
-    "thePasswordsInThisBackup": "Паролі ў гэтай копіі зачыніла навейшая версія Loner-Strike. Абнаві праграму або аднаўляй без іх.",
+    "thePasswordsInThisBackup": "Паролі ў гэтай копіі абараніла навейшая версія Loner-Strike. Абнаві праграму або аднаўляй без іх.",
     "thereIsntEnoughFreeSpace": "Не хапае месца для аднаўлення: трэба каля {{want}}, а на дыску вольна {{free}}. Вызвалі месца і паспрабуй зноў.",
     "updatedVersionBackupOlder": "Абноўлена да гэтай версіі, бо ў копіі былі старэйшыя: {{names}}.",
     "websiteDownloadsDiscordIsntSet": "«Сайт, спампоўкі і Discord» яшчэ не наладжаны на машыне: {{reason}}"
@@ -152,7 +152,7 @@
     "couldntSaveWhy": "Не ўдалося захаваць ({{reason}}).",
     "keepItToFavorites": "Не больш за {{max}} у абраным.",
     "lonerStrikeHitAnInternal": "Унутраная памылка Loner-Strike. Паспрабуй зноў.",
-    "passwordsCanUseLettersNumbers": "У паролі можна літары, лічбы, - і _ (да 24).",
+    "passwordsCanUseLettersNumbers": "У паролі можна выкарыстоўваць літары, лічбы, - і _ (да 24 сімвалаў).",
     "serverListSentSomething": "Спіс сервераў адказаў нечакана. Паспрабуй праз хвіліну.",
     "serverListSentSomething2": "Спіс сервераў адказаў нечакана.",
     "thatIsntAServerAddress": "Гэта не адрас сервера.",
@@ -242,7 +242,7 @@
       "theAppsCopyOfLs": "Копія ls-control у праграме не супадае з кантрольнай сумай. Пераўсталёўка праграмы павінна гэта выправіць."
     },
     "applicantsSteamIDIsntOne": "SteamID заяўніка не падыходзіць для запрашэння.",
-    "bothYouNeedSame": "Каб дзяліць сервер, у вас абодвух павінна быць адна версія Loner-Strike (першыя дзве лічбы). У ўладальніка {{version}}.",
+    "bothYouNeedSame": "Каб дзяліць сервер, у вас абодвух павінна быць адна версія Loner-Strike (першыя дзве лічбы). Ва ўладальніка {{version}}.",
     "changeCantUndone": "Гэтую змену нельга адрабіць.",
     "changeIsntLogAny": "Гэтай змены больш няма ў журнале.",
     "client": {
@@ -273,7 +273,7 @@
     "isntSteamIDLooksLike": "Гэта не SteamID. Ён выглядае так: STEAM_0:1:12345.",
     "lonerStrikeIsntListening": "Loner-Strike не слухае падключэнні.",
     "moderatorsCantKickUnknown": "Мадэратары не могуць кікнуць гульца, чый SteamID яшчэ невядомы. Паспрабуй праз імгненне або звярніся да адміна.",
-    "ownerHasntSetPublic": "Уладальнік не задаў публічны адрас гульні. Папрасі яго задаць («Агляд», «Публічны адрас»).",
+    "ownerHasntSetPublic": "Уладальнік не задаў публічны адрас гульні. Папрасі яго задаць («Агляд > Публічны адрас»).",
     "ownersLonerStrikeAnswered": "Loner-Strike уладальніка адказаў дзіўна.",
     "ownersLonerStrikeRefused": "Loner-Strike уладальніка адмовіў.",
     "ownersLonerStrikeSent": "Loner-Strike уладальніка даслаў няправільны адрас.",
@@ -326,7 +326,7 @@
       "nothingToPaste": "Няма чаго ўставіць.",
       "pasteDoesntChangeEntity": "Устаўка не мяняе тып энтыці (яго classname).",
       "pickSomeEntitiesFirst": "Спачатку выберы энтыці.",
-      "pickSomethingToDuplicateFirst": "Спачатку выберы, што дубліраваць.",
+      "pickSomethingToDuplicateFirst": "Спачатку выберы, што дубляваць.",
       "pickThreeOrMoreThings": "Выберы тры або больш аб'ектаў, каб размеркаваць іх.",
       "pickTwoOrMoreThings": "Выберы два або больш аб'ектаў, каб выраўнаваць іх.",
       "somethingPickedHasNo": "Нешта з выбранага не мае месца на мапе.",
@@ -372,7 +372,7 @@
       },
       "textureIsntMapsWads_one": "Тэкстуры «{{name}}» няма ні ў адным WAD мапы ({{count}} браш).",
       "textureIsntMapsWads_few": "Тэкстуры «{{name}}» няма ні ў адным WAD мапы ({{count}} брашы).",
-      "textureIsntMapsWads_many": "Тэкстуры «{{name}}» няма ні ў адным WAD мапы ({{count}} брашаў).",
+      "textureIsntMapsWads_many": "Тэкстуры «{{name}}» няма ні ў адным WAD мапы ({{count}} брашоў).",
       "textureIsntMapsWads_other": "Тэкстуры «{{name}}» няма ні ў адным WAD мапы ({{count}} браша).",
       "things": {
         "onlySpawnsAboutMoreUsual_one": "Толькі {{count}} спаўн {{team}} ({{classname}}); звычайна каля 10 або больш.",
@@ -385,7 +385,7 @@
         "spawnsOutsideEveryBuyZone_other": "{{count}} спаўна {{team}} па-за ўсімі зонамі закупкі {{team}}."
       },
       "views": {
-        "theCompiledMapsLeavesCant": "Не ўдалося прачытаць лісты скампіляванай мапы."
+        "theCompiledMapsLeavesCant": "Не ўдалося прачытаць лісце (leaves) BSP скампіляванай мапы."
       }
     },
     "doc": {
@@ -450,11 +450,11 @@
       "thisMapFileIsToo": "Гэты файл .map завялікі, каб яго адкрыць."
     },
     "ops": {
-      "aFaceCollapsed": "Грань схлопнулася.",
+      "aFaceCollapsed": "Грань сплюшчылася ў нішто.",
       "cylinderNeedsBetweenSides": "У цыліндра павінна быць ад 3 да 64 бакоў.",
       "faceCantGoFar": "Грань не можа зайсці так далёка: браш вывернецца.",
       "faceCantGoThatFar": "Грань не можа зайсці так далёка.",
-      "hollowingLeftNothing": "Пасля пустаты нічога не засталося.",
+      "hollowingLeftNothing": "Пасля стварэння пустаты нічога не засталося.",
       "pickAtLeastTwoBrushes": "Выберы хоць бы два брашы для зліцця.",
       "roundingBentTheCylinder": "Акругленне сагнула цыліндр.",
       "roundingMergedTwoCorners": "Акругленне зліло дзве вяршыні.",
@@ -477,7 +477,7 @@
     "rmf": {
       "brushesCouldntReadClosed_one": "{{count}} браш не ўдалося прачытаць як замкнутую форму, і ён прапушчаны.",
       "brushesCouldntReadClosed_few": "{{count}} брашы не ўдалося прачытаць як замкнутыя формы, і яны прапушчаны.",
-      "brushesCouldntReadClosed_many": "{{count}} брашаў не ўдалося прачытаць як замкнутыя формы, і яны прапушчаны.",
+      "brushesCouldntReadClosed_many": "{{count}} брашоў не ўдалося прачытаць як замкнутыя формы, і яны прапушчаны.",
       "brushesCouldntReadClosed_other": "{{count}} браша не ўдалося прачытаць як замкнутыя формы, і яны прапушчаны.",
       "curvedSurfacesJCK_one": "{{count}} крывая паверхня (патчы J.A.C.K.) не падыходзіць для мап GoldSrc і прапушчана.",
       "curvedSurfacesJCK_few": "{{count}} крывыя паверхні (патчы J.A.C.K.) не падыходзяць для мап GoldSrc і прапушчаны.",
@@ -530,7 +530,7 @@
     "shear": {
       "pickEdgeSelectionShear": "Выберы рабро вылучанага, уздоўж якога зрушваць.",
       "thatShearIsntANumber": "Зрух — не лік.",
-      "thatsTooSteepToShear": "Занадта крута для зруху (больш за {{max}} юн. уздоўж на кожную адзінку ўпоперак). Зрушвай менш або павярні браш."
+      "thatsTooSteepToShear": "Занадта крута для скосу (больш за {{max}} юн. уздоўж на кожны юніт упоперак). Скось менш або павярні браш."
     },
     "vertex": {
       "cornerIsntBrushAny": "Гэтай вяршыні больш няма на брашы.",
@@ -606,9 +606,9 @@
     "couldntWriteHltvsSettings": "Не ўдалося запісаць налады HLTV ({{reason}}).",
     "demoComputerAlready": "Гэтае дэма ўжо ёсць на гэтым камп'ютары.",
     "demoIsntThereAny": "Гэтага дэма больш няма.",
-    "demosServerUseCopy": "Дэма ляжаць на серверы. Каб скапіяваць адно ў сваю гульню, націсні «Скапіяваць у маю гульню».",
+    "demosServerUseCopy": "Дэма ляжаць на серверы. Каб скапіяваць адно ў сваю гульню, націсні «Капіяваць у маю гульню».",
     "hltvDidntStart": "HLTV не запусціўся ({{reason}}).",
-    "hltvIsntInThisServers": "HLTV няма ў файлах гэтага сервера. Спыні сервер і націсні «Абнавіць» у «Агляд», «Абслугоўванне», потым паспрабуй зноў.",
+    "hltvIsntInThisServers": "HLTV няма ў файлах гэтага сервера. Спыні сервер і націсні «Абнавіць» у раздзеле «Агляд > Абслугоўванне», потым паспрабуй зноў.",
     "hltvNeedsPortOwn": "HLTV патрэбны ўласны порт, не порт сервера.",
     "hltvOnUsesPortPick": "HLTV на «{{name}}» займае порт {{port}}. Выберы іншы.",
     "hltvSetServerBut": "HLTV наладжаны на серверы, але яго налады не ўдалося захаваць тут ({{reason}}).",
@@ -660,7 +660,7 @@
     "botFilesCouldntCopied": "Не ўдалося скапіяваць файлы ботаў ({{reason}}).",
     "botsArentLearningMapsRight": "Зараз боты не вывучаюць мапы.",
     "couldntMakeTheHiddenServers": "Не ўдалося стварыць тэчку схаванага сервера ({{reason}}).",
-    "crossoverIsntInstalledInApplications": "CrossOver не ўсталяваны ў «Праграмы» (Applications). Схаваны сервер працуе праз яго, як і гульня.",
+    "crossoverIsntInstalledInApplications": "CrossOver не ўсталяваны ў тэчку «Праграмы» (Applications). Схаваны сервер працуе праз яго, як і гульня.",
     "hiddenServerInsideGames": "Схаваны сервер павінен быць унутры бутэлькі CrossOver гульні.",
     "hiddenServersFilesMissing": "Няма файлаў схаванага сервера.",
     "noFreePortHidden": "Няма вольнага порта для схаванага сервера.",
@@ -682,9 +682,9 @@
     "portBusy": "Порт {{port}} займае іншая праграма — магчыма, другая копія Loner-Strike. Закрый яе, потым выключы і зноў уключы доступ з тэлефона."
   },
   "playvoice": {
-    "couldntSaveKey": "Не ўдалося захаваць клавішу push-to-talk у userconfig.cfg ({{reason}}).",
+    "couldntSaveKey": "Не ўдалося захаваць клавішу голасу па кнопцы ў userconfig.cfg ({{reason}}).",
     "didntStart": "Голас не запусціўся ({{reason}}).",
-    "keyCantBeBound": "Гульня не можа выкарыстаць гэтую клавішу для push-to-talk. Выберы іншую.",
+    "keyCantBeBound": "Гульня не можа выкарыстаць гэтую клавішу для голасу па кнопцы. Выберы іншую.",
     "keyTaken": "Гэтая клавіша занятая (стральба або ўласныя меню Loner-Strike). Выберы іншую.",
     "noProgram": "У гэтай копіі Loner-Strike няма галасавой праграмы. Пераўсталёўка праграмы павінна гэта выправіць.",
     "stopped": "Голас спынены ({{reason}})."
@@ -693,7 +693,7 @@
     "amxModXIsntInstalled": "AMX Mod X тут яшчэ не ўсталяваны. Спачатку ўсталюй асновы.",
     "compilerDidntRun": "Кампілятар не запусціўся.",
     "couldntFindGamesInstall": "Не ўдалося знайсці ўсталёўку гульні для кампіляцыі.",
-    "crossoverIsntInstalledInApplications": "CrossOver не ўсталяваны ў «Праграмы» (Applications), таму плагін нельга скампіляваць. Дадай яго .amxx.",
+    "crossoverIsntInstalledInApplications": "CrossOver не ўсталяваны ў тэчку «Праграмы» (Applications), таму плагін нельга скампіляваць. Дадай яго .amxx.",
     "didntCompile": "Не скампілявалася: {{errors}}",
     "didntCompileNoReason": "Не скампілявалася: кампілятар не назваў прычыну",
     "pickAnAmxModX": "Выберы плагін AMX Mod X: файл .amxx або яго зыходнік .sma.",
@@ -742,17 +742,17 @@
   "roles": {
     "applicationIsntServerAny": "Гэтая заяўка больш не для гэтага сервера.",
     "claimServerFirstShared": "Спачатку замацуй гэты сервер («Агульнае кіраванне › Ролі Loner-Strike»), тады тут можна будзе адзначаць падтрымальнікаў.",
-    "couldntReachLonerStrikes": "Не ўдалося звязацца са службай спіса Loner-Strike. Правер падключэнне да інтэрнэту.",
+    "couldntReachLonerStrikes": "Не ўдалося звязацца са службай спісу Loner-Strike. Правер падключэнне да інтэрнэту.",
     "couldntSaveTheClaim": "Не ўдалося захаваць замацаванне ({{reason}}).",
     "helpersReachLinuxServer": "Памочнікі звязваюцца з Linux-серверам праз яго службу стану. Спачатку наладзь яе на ўкладцы сервера «Сайт, спампоўкі і Discord».",
     "isntApplication": "Гэта не заяўка.",
     "isntOneYourServers": "Гэта не адзін з тваіх сервераў.",
-    "listServiceSentSomething": "Служба спіса адказала нечакана. Паспрабуй зноў.",
+    "listServiceSentSomething": "Служба спісу адказала нечакана. Паспрабуй зноў.",
     "serverDidntAnswerConsole": "Сервер не адказаў у кансолі. Ён запушчаны?",
     "serverIsntSetUp": "Гэты сервер не наладжаны.",
     "serversConsolePasswordIsnt": "Пароля кансолі сервера яшчэ няма. Запусці сервер адзін раз.",
     "sharedControlServerMade": "Агульнае кіраванне на серверы стварыла недзейснае запрашэнне. Паспрабуй зноў.",
-    "startServerFirstList": "Спачатку запусці сервер: служба спіса правярае, што ён твой, звяртаючыся да яго."
+    "startServerFirstList": "Спачатку запусці сервер: служба спісу правярае, што ён твой, звяртаючыся да яго."
   },
   "safety": {
     "couldntKeepCopy": "Не ўдалося захаваць копію ({{reason}}).",
@@ -815,8 +815,8 @@
     "couldntSetUpService": "Не ўдалося наладзіць службу ({{failed}}).",
     "couldntSwapFreshServer": "Не ўдалося падмяніць сервер свежай спампоўкай ({{reason}}).",
     "couldntWriteFriendsCfg": "Не ўдалося запісаць friends.cfg ({{reason}}).",
-    "crossoverIsntInstalledApplications": "CrossOver не ўсталяваны ў «Праграмы» (Applications). Сервер працуе праз яго, як і гульня.",
-    "crossoverIsntInstalledApplications2": "CrossOver не ўсталяваны ў «Праграмы» (Applications). Ён патрэбны, каб сабраць плагіны сервера.",
+    "crossoverIsntInstalledApplications": "CrossOver не ўсталяваны ў тэчку «Праграмы» (Applications). Сервер працуе праз яго, як і гульня.",
+    "crossoverIsntInstalledApplications2": "CrossOver не ўсталяваны ў тэчку «Праграмы» (Applications). Ён патрэбны, каб сабраць плагіны сервера.",
     "didntFinish": "Не завяршылася.",
     "didntWorkMachine": "На машыне не спрацавала ({{last}}).",
     "enterMachinesAddressLike": "Увядзі адрас машыны, напрыклад 146.235.20.10 або myserver.example.com.",
@@ -845,9 +845,9 @@
     "pickPortHltv": "Выберы порт ад 27015 да 27019 (27020 — для HLTV).",
     "portUseAnotherProgram": "Порт {{port}} займае іншая праграма на гэтым камп'ютары. Закрый яе або змяні порт гэтага сервера.",
     "portUsedByHltv": "Порт {{port}} на гэтай машыне ўжо займае HLTV сервера «{{server}}». Выберы іншы.",
-    "portUsedByServer": "Порт {{port}} на гэтай машыне ўжо займае «{{server}}». Выберы іншы.",
+    "portUsedByServer": "Порт {{port}} на гэтай машыне ўжо займае сервер «{{server}}». Выберы іншы.",
     "portUsedHLTVPick": "Порт {{port}} займае HLTV. Выберы іншы.",
-    "rebuildScratchServersAnother": "Перасборка з нуля — для сервераў на іншай машыне.",
+    "rebuildScratchServersAnother": "Перабудова з нуля — для сервераў на іншай машыне.",
     "rehldsDownloadMissingEngine": "У спампоўцы ReHLDS няма рухавіка. Паспрабуй зноў.",
     "savedHereButServers": "Захавана тут, але службу сервера не ўдалося абнавіць. Спроба паўторыцца перад наступным запускам сервера.",
     "savedHereButServers2": "Захавана тут, але не ўдалося дастукацца да машыны сервера, каб абнавіць службу ({{reason}}). Спроба паўторыцца перад наступным запускам сервера.",
@@ -860,7 +860,7 @@
     "serverIsntFinishedSetting": "Усталёўка гэтага сервера яшчэ не завершана.",
     "serverLinuxMachineListens": "Сервер на Linux-машыне слухае на ўсіх яе адрасах. Пакінь адрас праслухоўвання пустым.",
     "serverListAlready": "Гэты сервер ужо ёсць у спісе.",
-    "serverWasMadeRestore": "Гэты сервер створаны аднаўленнем, якое не завяршылася. Выдалі яго са спіса, потым аднаві копію зноў.",
+    "serverWasMadeRestore": "Гэты сервер створаны аднаўленнем, якое не завяршылася. Выдалі яго са спісу, потым аднаві копію зноў.",
     "serversFilesAreMissing": "Няма файлаў сервера. Выдалі яго і ствары зноў.",
     "setUpGameComputer": "Спачатку наладзь гульню на гэтым камп'ютары: з ёй збіраюцца плагіны сервера.",
     "setUpGameFirst": "Спачатку наладзь гульню: серверы ствараюцца з яе.",
@@ -877,8 +877,8 @@
     "tickRate100300": "Цікрэйт — 100, 300, 500 або 1000.",
     "typeYourOwnConsole": "Свой пароль кансолі ўводзь на камп'ютары, дзе працуе Loner-Strike. Тут можна стварыць выпадковы.",
     "unknownVisibility": "Невядомая бачнасць.",
-    "updatesAreGoingStarts": "Абнаўленні ўсталёўваюцца. Калі сервер працаваў, ён запусціцца сам; інакш запусці яго, калі яны ўстануць.",
-    "updatesAreGoingStarts2": "Абнаўленні ўсталёўваюцца. Сервер запусціцца сам, калі яны ўстануць.",
+    "updatesAreGoingStarts": "Абнаўленні ўсталёўваюцца. Калі сервер працаваў, ён запусціцца сам; інакш запусці яго, калі яны ўсталююцца.",
+    "updatesAreGoingStarts2": "Абнаўленні ўсталёўваюцца. Сервер запусціцца сам, калі яны ўсталююцца.",
     "userNameHasCharacters": "У гэтым імені карыстальніка недапушчальныя сімвалы."
   },
   "setup": {
@@ -898,7 +898,7 @@
       "compilerCrashedCrossover": "Не ўдалося скампіляваць {{path}}: кампілятар зваліўся (пад CrossOver такое часам бывае). Запусці поўную ўсталёўку яшчэ раз, каб паспрабаваць зноў.",
       "compiling": "Кампіляцыя {{name}} ({{number}} з {{total}})",
       "couldntCompile": "Не ўдалося скампіляваць {{path}}: {{reason}}",
-      "couldntCompileCrossoverIsntInstalled": "Не ўдалося скампіляваць {{path}}: CrossOver не ўсталяваны ў «Праграмы» (Applications).",
+      "couldntCompileCrossoverIsntInstalled": "Не ўдалося скампіляваць {{path}}: CrossOver не ўсталяваны ў тэчку «Праграмы» (Applications).",
       "couldntCompileTheCompilerDidnt": "Не ўдалося скампіляваць {{path}}: кампілятар не запусціўся або працаваў занадта доўга.",
       "couldntCopyTheModeMap": "Не ўдалося скапіяваць набор мап рэжыму {{name}} ({{reason}}).",
       "couldntReadFromLonerStrikes": "Не ўдалося прачытаць {{path}} з файлаў Loner-Strike ({{reason}}).",
@@ -908,12 +908,12 @@
       "lonerStrikesFilesIncomplete": "Файлы Loner-Strike няпоўныя (гукі Quake: {{reason}}).",
       "theCompilerStoppedPartWay": "Кампілятар спыніўся пасярод {{path}}; яшчэ адна спроба.",
       "unknownAnnouncer": "Невядомы дыктар.",
-      "yourChangesToWereReplaced": "Твае змены ў {{path}} заменены варыянтам гэтай версіі; твой захаваны ў «Налады», «Рэзервовыя копіі і стандартныя»."
+      "yourChangesToWereReplaced": "Твае змены ў {{path}} заменены варыянтам гэтай версіі; твой захаваны ў раздзеле «Налады > Копіі і стандартныя файлы»."
     },
     "couldntMakeWorkFolder": "Не ўдалося стварыць працоўную тэчку ({{reason}}).",
     "fetch": {
       "couldntMakeTheDownloadFolder": "Не ўдалося стварыць тэчку спамповак {{cache}} ({{reason}}).",
-      "downloadIsntFileLoner": "Спампаваны {{what}} — не той файл, з якім тэставаўся Loner-Strike, таму ўсталёўка спынена, каб абараніць гульню. Правер абнаўленне Loner-Strike у «Наладах» або паспрабуй пазней.",
+      "downloadIsntFileLoner": "Спампаваны файл {{what}} — не той, з якім тэставаўся Loner-Strike, таму ўсталёўка спынена, каб абараніць гульню. Правер абнаўленне Loner-Strike у «Наладах» або паспрабуй пазней.",
       "downloading": "Спампоўка: {{what}}",
       "downloadingMb": "Спампоўка: {{what}} ({{done}} МБ)",
       "downloadingOfMb": "Спампоўка: {{what}} ({{done}} з {{size}} МБ)",
@@ -946,7 +946,7 @@
     "setupCouldntStart": "Усталёўка не запусцілася.",
     "somethingWentWrongTryAgain": "Нешта пайшло не так. Паспрабуй зноў.",
     "stopServerFirstTry": "Спачатку спыні сервер, потым паспрабуй зноў.",
-    "thatGameFolderWasntFound": "Гэтая тэчка гульні больш не знаходзіцца. Пашукай зноў."
+    "thatGameFolderWasntFound": "Гэтай тэчкі гульні больш няма. Пашукай зноў."
   },
   "sharing": {
     "setUpPlayitGg": "Спачатку наладзь playit.gg.",
@@ -984,11 +984,11 @@
       "couldntMakeFolderWhy": "Не ўдалося стварыць тэчку для {{what}} ({{reason}}).",
       "couldntStartLlamaServer": "Не ўдалося запусціць llama-server ({{reason}}).",
       "couldntUnpackLlamaCpp": "Не ўдалося распакаваць llama.cpp ({{reason}}).",
-      "downloadIsntFileLoner": "Спампаваны {{what}} — не той файл, які чакае Loner-Strike (ён змяніўся ў крыніцы), таму не захаваны.",
+      "downloadIsntFileLoner": "Спампаваны файл {{what}} — не той, які чакае Loner-Strike (ён змяніўся ў крыніцы), таму не захаваны.",
       "llamaCppDownloadMissing": "У спампоўцы llama.cpp няма llama-server."
     },
     "smarterChatDoesntRun": "«Размовы з ШІ» пакуль не працуюць на камп'ютарах такога тыпу.",
-    "tooSlowSoAWritten": "Занадта павольна, таму будзе гатовы радок.",
+    "tooSlowSoAWritten": "Занадта павольна, таму будзе выкарыстаны гатовы радок.",
     "typeSomethingFirst": "Спачатку напішы што-небудзь."
   },
   "sounds": {
@@ -1086,7 +1086,7 @@
     },
     "community": {
       "atMostScreenshots": "Не больш за {{max}} скрыншотаў.",
-      "bringsSharedCreaturesThose": "Ён прывозіць агульных істот, а яны ўсталёўваюцца толькі са спіса супольнасці Loner-Strike (яго там няма або спіс недаступны). Не ўсталявана.",
+      "bringsSharedCreaturesThose": "Ён прывозіць агульных істот, а яны ўсталёўваюцца толькі са спісу супольнасці Loner-Strike (яго там няма або спіс недаступны). Не ўсталявана.",
       "communityListCouldntRead": "Не ўдалося прачытаць спіс супольнасці.",
       "confirmFirst": "Спачатку пацвердзі.",
       "couldntFinishThePackage": "Не ўдалося завяршыць пакет ({{reason}}).",
@@ -1163,7 +1163,7 @@
       "gameFolderIsntThere": "Тэчкі гульні няма.",
       "gamebananaSentSomethingTheApp": "GameBanana даслаў нешта, чаго праграма не можа прачытаць.",
       "gamebananasAnswerWasCutOff": "Адказ GameBanana абарваўся.",
-      "graphProblemsStudioWont": "У яго графе праблемы, з якімі Студыя не збярэ ({{problem}}).",
+      "graphProblemsStudioWont": "У яго графе праблемы, праз якія Студыя не можа яго сабраць ({{problem}}).",
       "isntCommunityCreation": "Гэта не твор супольнасці.",
       "itHasMoreThanOne": "У ім больш за адзін граф Студыі рэжымаў; пакет рэжыму нясе адзін.",
       "itsGraphCouldntBeRead": "Не ўдалося прачытаць яго граф.",
@@ -1200,9 +1200,9 @@
       "couldntPutSdhltInPlace": "Не ўдалося паставіць SDHLT на месца ({{reason}}).",
       "couldntReadCompiledMap": "Не ўдалося прачытаць скампіляваную мапу ({{reason}}).",
       "couldntWriteMapCompiler": "Не ўдалося запісаць мапу для кампілятара ({{reason}}).",
-      "crossoverIsntInstalledInApplications": "CrossOver не ўсталяваны ў «Праграмы» (Applications). Кампілятар працуе праз яго, як і гульня.",
-      "mapHasNoBrushes": "На мапе яшчэ няма брашаў. Спачатку намалюй пакой.",
-      "mapLeaksSoCant": "У мапе лік, таму яе нельга завяршыць. Закрый шчыліну, праз якую ідзе чырвоная лінія, і скампілюй зноў.",
+      "crossoverIsntInstalledInApplications": "CrossOver не ўсталяваны ў тэчку «Праграмы» (Applications). Кампілятар працуе праз яго, як і гульня.",
+      "mapHasNoBrushes": "На мапе яшчэ няма брашоў. Спачатку намалюй пакой.",
+      "mapLeaksSoCant": "У мапе ўцечка, таму яе нельга завяршыць. Закрый шчыліну, праз якую ідзе чырвоная лінія, і скампілюй зноў.",
       "sdhltDownloadIsntFile": "Спампаваны SDHLT — не той файл, з якім тэставаўся Loner-Strike, таму ён не выкарыстаны. Паспрабуй пазней.",
       "sdhltsLinuxDownloadMissing": "У Linux-спампоўцы SDHLT не хапае праграм, таму яна не выкарыстана.",
       "sdhltsLinuxProgramsDidnt": "Linux-праграмы SDHLT не супалі з файлам, з якім тэставаўся Loner-Strike, таму яны не выкарыстаны. Паспрабуй пазней.",
@@ -1262,8 +1262,8 @@
       "notAModelPath": "Гэта не шлях да мадэлі.",
       "notInYourGamesFolders": "Няма ў тэчках тваёй гульні.",
       "notSaved": "Не захавана: {{text}}",
-      "notSavedWouldCome": "Не захавана: {{name}} у гульні выйшла б іначай ({{setting}}: {{got}} замест {{wanted}}). Магчыма, у файле там нешта, чаго Студыя не разумее.",
-      "notSavedWouldntGame": "Не захавана: {{name}} не трапіла б у гульню (зашмат тыпаў?).",
+      "notSavedWouldCome": "Не захавана: істота {{name}} у гульні выйшла б іначай ({{setting}}: {{got}} замест {{wanted}}). Магчыма, у файле там нешта, чаго Студыя не разумее.",
+      "notSavedWouldntGame": "Не захавана: істота {{name}} не трапіла б у гульню (зашмат тыпаў?).",
       "spawnedAtSpawn": "{{kind}}: у гульні, на спаўне тэрарыстаў.",
       "spawnedWhereLooking": "{{kind}}: у гульні, там, куды ты глядзіш.",
       "thatIsntACreatureTypes": "Гэта не назва тыпу істоты.",
@@ -1358,10 +1358,10 @@
         "gameIsntSetUp": "Гульня не наладжана, таму няма тэчкі гульні, куды капіяваць.",
         "noFolderCopy": "Няма тэчкі, куды капіяваць.",
         "saveMapFirstFiles": "Спачатку захавай мапу: файлы ідуць у тэчку праекта.",
-        "soundsMissing_one": "Няма {{count}} гуку, які выкарыстоўваецца (ён не прайграецца).",
-        "soundsMissing_few": "Няма {{count}} гукаў, якія выкарыстоўваюцца (яны не прайграюцца).",
-        "soundsMissing_many": "Няма {{count}} гукаў, якія выкарыстоўваюцца (яны не прайграюцца).",
-        "soundsMissing_other": "Няма {{count}} гуку, якія выкарыстоўваюцца (яны не прайграюцца)."
+        "soundsMissing_one": "Не хапае {{count}} гуку, які выкарыстоўваецца (ён не прайграецца).",
+        "soundsMissing_few": "Не хапае {{count}} гукаў, якія выкарыстоўваюцца (яны не прайграюцца).",
+        "soundsMissing_many": "Не хапае {{count}} гукаў, якія выкарыстоўваюцца (яны не прайграюцца).",
+        "soundsMissing_other": "Не хапае {{count}} гуку, які выкарыстоўваецца (ён не прайграецца)."
       },
       "browser": {
         "fileIsntCantRead": "Гэтага файла няма або яго не ўдаецца прачытаць.",
@@ -1373,7 +1373,7 @@
       "budget": {
         "brushes_one": "{{class}} #{{entity}} ({{count}} браш)",
         "brushes_few": "{{class}} #{{entity}} ({{count}} брашы)",
-        "brushes_many": "{{class}} #{{entity}} ({{count}} брашаў)",
+        "brushes_many": "{{class}} #{{entity}} ({{count}} брашоў)",
         "brushes_other": "{{class}} #{{entity}} ({{count}} браша)",
         "clipnodesFix": "Накрый дэталёвы рэквізіт брашам CLIP і зрабі яго func_illusionary (або func_detail з zhlt_noclip 1); спрасці нахіленыя і круглыя брашы, да якіх дакранаюцца гульцы.",
         "edictsName": "Edicts на старце (ацэнка)",
@@ -1386,7 +1386,7 @@
         "faces_many": "{{texture}} на {{count}} гранях",
         "faces_other": "{{texture}} на {{count}} грані",
         "fromLastCompile": "з апошняй кампіляцыі",
-        "geometryFix": "Прывяжы дробныя дэталі да func_detail, каб яны не дзялілі лісты свету; менш бакоў у круглых форм; NULL на гранях, якіх ніхто не бачыць.",
+        "geometryFix": "Прывяжы дробныя дэталі да func_detail, каб яны не дзялілі лісце (leaves) свету; менш бакоў у круглых форм; NULL на гранях, якіх ніхто не бачыць.",
         "lightingFix": "Большы маштаб тэкстуры на вялікіх гранях (менш сэмплаў lightmap); NULL або SKY на гранях, якіх ніхто не бачыць.",
         "liveEdictsFix": "Менш жывых энтыці: святло без назвы, func_detail і func_group не лічацца; env_sprite, cycler_sprite і ambient_generic — лічацца.",
         "liveEntitiesFix": "Святло без назвы выдаляецца пры кампіляцыі; выкарыстоўвай менш памочнікаў info_ і env_ або адзін multi_manager на шмат мэт.",
@@ -1403,7 +1403,7 @@
       },
       "carvedBrushes_one": "Выразана {{count}} браш.",
       "carvedBrushes_few": "Выразана {{count}} брашы.",
-      "carvedBrushes_many": "Выразана {{count}} брашаў.",
+      "carvedBrushes_many": "Выразана {{count}} брашоў.",
       "carvedBrushes_other": "Выразана {{count}} браша.",
       "components": {
         "couldntMakeTheComponentsFolder": "Не ўдалося стварыць тэчку кампанентаў ({{reason}}).",
@@ -1455,7 +1455,7 @@
       "keyValueTooLong": "Ключ або значэнне задоўгія.",
       "keysValuesCantEmpty": "Ключы і значэнні не могуць быць пустымі, вельмі доўгімі або з двукоссямі.",
       "kits": {
-        "aCreatureNameIsntPlain": "Назва істоты не простая.",
+        "aCreatureNameIsntPlain": "У назве істоты недапушчальныя сімвалы.",
         "componentNotAnLsClassname": "Кампанент «{{classname}}»: не classname ls_ або min/max па-за дыяпазонам.",
         "itCouldntBeRead": "Не ўдалося прачытаць.",
         "itDoesntFollowTheKit": "Не адпавядае фармату набору ({{reason}}).",
@@ -1471,9 +1471,9 @@
       },
       "leak": {
         "fileCantRead": "Не ўдалося прачытаць файл ({{reason}}).",
-        "pickLeakLineCompilers": "Выберы лінію ліку: файл .lin або .pts кампілятара побач з мапай, якую ён кампіляваў.",
-        "pointfileTooBigLeak": "Гэты pointfile завялікі для лініі ліку.",
-        "theresNoLeakLine": "У гэтым файле няма лініі ліку."
+        "pickLeakLineCompilers": "Выберы лінію ўцечкі: файл .lin або .pts кампілятара побач з мапай, якую ён кампіляваў.",
+        "pointfileTooBigLeak": "Гэты pointfile завялікі для лініі ўцечкі.",
+        "theresNoLeakLine": "У гэтым файле няма лініі ўцечкі."
       },
       "pickABrushFirst": "Спачатку выберы браш.",
       "pickAFaceFirst": "Спачатку выберы грань.",
@@ -1519,7 +1519,7 @@
       "thatIsntATextureName": "Гэта не назва тэкстуры.",
       "thatIsntAnEntityClass": "Гэта не назва класа энтыці.",
       "thatWadListIsntValid": "Спіс WAD няправільны.",
-      "thatsTooManyBrushes": "Зашмат брашаў адразу.",
+      "thatsTooManyBrushes": "Зашмат брашоў адразу.",
       "thatsTooManyCorners": "Зашмат вяршынь адразу.",
       "thatsTooManyFaces": "Зашмат граней адразу.",
       "thatsTooManyVisibility": "Зашмат набораў бачнасці.",
@@ -1566,7 +1566,7 @@
     },
     "health": {
       "aSimulationIsAlreadyRunning": "Сімуляцыя ўжо ідзе. Дачакайся яе або спачатку спыні.",
-      "botsDontKnowNo": "Боты яшчэ не ведаюць {{name}}: у яе няма nav. Спачатку навучы іх мапе («Мапы», потым «Навучыць ботаў»), потым правер.",
+      "botsDontKnowNo": "Боты яшчэ не ведаюць мапу {{name}}: у яе няма nav. Спачатку навучы іх мапе («Мапы», потым «Навучыць ботаў»), потым правер.",
       "couldntClearTheOldHidden": "Не ўдалося ачысціць стары схаваны сервер ({{reason}}).",
       "couldntCopyIntoTheHidden": "Не ўдалося скапіяваць {{path}} у схаваны сервер ({{reason}}).",
       "couldntMakeHiddenServers": "Не ўдалося стварыць тэчку мап схаванага сервера ({{reason}}).",
@@ -1628,7 +1628,7 @@
       "pickTheAreasToDelete": "Спачатку выберы зоны для выдалення.",
       "pickTwoDifferentAreas": "Выберы дзве розныя зоны, каб звязаць.",
       "placeNamesCanUseLetters": "Назвы месцаў — літары, лічбы, _ - і . (без прабелаў), да 63 сімвалаў. Гульня паказвае іх на радары, напрыклад BombsiteA або Long.",
-      "thatAreaIsTooSmall": "Зона замалая: малюй хоць бы на адну адзінку ўшыркі ў кожны бок.",
+      "thatAreaIsTooSmall": "Зона замалая: малюй яе хоць бы на адзін юніт ушыркі ў кожны бок.",
       "thatsOutsideTheMap": "Гэта па-за мапай.",
       "theHiddenServersFilesCouldnt": "Не ўдалося змяніць файлы схаванага сервера ({{reason}}).",
       "theKnowledgeCameOutDamaged": "Веды атрымаліся пашкоджанымі ({{reason}}).",
@@ -1698,7 +1698,7 @@
       "couldntReadTheCompiledPlugin": "Не ўдалося прачытаць скампіляваны плагін ({{reason}}).",
       "couldntRemoveTheOldName": "Не ўдалося прыбраць старую назву ({{reason}}).",
       "couldntSaveWhy": "Не ўдалося захаваць туды ({{reason}}).",
-      "crossoverIsntInstalledInApplications": "CrossOver не ўсталяваны ў «Праграмы» (Applications), таму плагіны на гэтым Mac не скампіляваць.",
+      "crossoverIsntInstalledInApplications": "CrossOver не ўсталяваны ў тэчку «Праграмы» (Applications), таму плагіны на гэтым Mac не скампіляваць.",
       "didntCompileErrorsFix_one": "Не скампілявалася: {{count}} памылка.",
       "didntCompileErrorsFix_few": "Не скампілявалася: {{count}} памылкі.",
       "didntCompileErrorsFix_many": "Не скампілявалася: {{count}} памылак.",
@@ -1848,7 +1848,7 @@
         "modeMapKitIsnt": "Гэтая праграма не можа выкарыстаць гэты набор мапы рэжыму: не ўдаецца прачытаць палі маркера.",
         "thatModeMapKitIsnt": "Гэтая праграма не можа выкарыстаць гэты набор мапы рэжыму: {{reason}}."
       },
-      "libraryItemDoesntHold": "У гэтым элеменце бібліятэкі няма той часткі, у гонар якой ён названы.",
+      "libraryItemDoesntHold": "У гэтым элеменце бібліятэкі няма той часткі, паводле якой ён названы.",
       "libraryItemFunctionMacro": "Элемент бібліятэкі — гэта функцыя, макрас, структура або пералік.",
       "libraryItemHasProblem": "У элемента бібліятэкі праблема: {{reason}}",
       "libraryItemNeedsName": "Элементу бібліятэкі патрэбныя назва (да 40 літар, лічбаў, прабелаў або простых знакаў прыпынку), кароткае апісанне і катэгорыя.",

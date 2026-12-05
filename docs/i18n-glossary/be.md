@@ -88,7 +88,7 @@ h / min / sec / d / ms = гадз / хв / с / д / мс; KB/MB/GB = КБ/МБ/
 units (map) = юніты, short «юн.»; u/s stays; HP stays HP.
 Belarusian keyboards print Latin key labels: Ctrl, Shift, Alt, Tab, Esc, Enter, Delete,
 Backspace, Page Up/Down, Home, End stay. Space = Прабел; arrows = Уверх / Уніз / Улева /
-Управа; mouse = левая / правая / сярэдняя кнопка мышы, колца мышы.
+Управа; mouse = левая / правая / сярэдняя кнопка мышы, кола мышы (Wheel up / down = Кола ўверх / ўніз).
 
 ## Names (never translated)
 
@@ -276,7 +276,7 @@ the way ru/uk do).
 | drag | перацягнуць | |
 | screenshot | скрыншот | |
 | simulation / recorder | сімуляцыя / рэкордэр | |
-| Bot style names | Арыгінал, Лобі навічкоў, Паблік, Змешанае лобі, LAN-паці, Матчмэйкінг, Олды, Ветэраны, У патоку, Багі, Чытэры | `games:botStyle.*` |
+| Bot style names | Арыгінал, Лобі навічкоў, Паблік, Змешанае лобі, LAN-паці, Матчмэйкінг, Олды, Ветэраны, У патоку, Боскія, Чытэры | `games:botStyle.*`; Gods = «Боскія», never «Багі» (reads as Russian slang "bugs") |
 | Personality (bots) | Характар: Нейтральны / Мяккі / Звычайны / Моцны / Перабольшаны | |
 | Old-timer (trait) | Олд | |
 | kinds of people / trait | тыпы людзей / рыса | |
@@ -312,7 +312,7 @@ the way ru/uk do).
 | English | Belarusian |
 |---|---|
 | Fixed / Fill server / Per human | Фіксавана / Запаўняць сервер / На кожнага чалавека |
-| Normal / Minimal / Radio / Off (bot_chatter) | Звычайна / Мінімум / Радыё / Выкл. |
+| Normal / Minimal / Radio only / Off (bot_chatter) | Звычайныя / Мінімум / Толькі радыё / Выкл. |
 | Keep / Remove (map weapons) | Пакінуць / Прыбраць |
 | Players vote / Next on the list / Random from the list | Галасаванне гульцоў / Наступная ў спісе / Выпадковая са спісу |
 | Friendly / Normal / Toxic (lobby mood) | Сяброўскі / Звычайны / Таксічны |
@@ -337,9 +337,9 @@ the way ru/uk do).
 | Inspect / Outline / Content | Інспектар / Структура / Кантэнт | |
 | Checks / Problem / Warning / Note | Праверкі / Праблема / Папярэджанне / Заўвага | |
 | compile / Playtest / Publish | кампіляцыя / Плэйтэст / Апублікаваць | |
-| leak / pointfile | лік (дзірка) / pointfile | |
+| leak / leak line / Go to leak / pointfile | уцечка / лінія ўцечкі / Да ўцечкі / pointfile | never «лік» (= number, score); the hole itself = дзірка, gap = шчыліна |
 | cordon | кардон | |
-| Hollow / Carve / Clip | Пустата (зрабіць полым) / Выразаць / Разрэз | |
+| Hollow / Carve / Clip | command «Зрабіць полым» (tour tick «Пустата») / «Выразаць брашам» (Cut = Выразаць) / Разрэз | |
 | tool names | Вылучэнне, Рух, Паварот, Маштаб, Вяршыні, Скрыня, Разрэз, Энтыці, Тэкстура, Вымярэнне, Падказка | |
 | render modes | Тэкстуры, Плоска, Каркас, Калізія | |
 | roll / pitch / yaw | крэн / тангаж / рыск (рысканне) | |
@@ -426,7 +426,7 @@ Cheats (bot people, mode settings): ВХ (волхак), аімбот, трыг�
 | Lost track of X | Не ўдалося адсачыць X | |
 | player events in feeds / logs | present tense or noun: «{{killer}} забівае {{victim}}», «{{victim}}: падзенне з вышыні {{drop}} юн.», «смерць» | dead tag = «смерць» |
 | joined (chat example) | «Alex (Германія) заходзіць» | present tense |
-| Live (badge) / LIVE (match start) | Наўжыва / LIVE | in game «LIVE^nУдачы і добрай гульні» |
+| Live (badge, match state) / LIVE (match start) | LIVE / LIVE; watch live (HLTV) = наўпрост | in game «LIVE^nУдачы і добрай гульні» |
 | Windows / Mac UI names | «Параметры > Сетка і інтэрнэт», «Прыватная сетка», «Сістэмныя налады > Сетка > Брандмаўэр», «Дазволіць», Кошык, Праваднік (Explorer), Finder | iOS: «Абагуліць» > «На экран „Дадому“» |
 | CrossOver bottle | «бутэлька» CrossOver | |
 | Find Servers / LAN / New Game (game window) | Find Servers / LAN / New Game | CS 1.6 has no Belarusian UI |
@@ -475,16 +475,16 @@ Cheats (bot people, mode settings): ВХ (волхак), аімбот, трыг�
 | Content browser / drawer; Mine | Браўзер кантэнту / Шуфляда кантэнту; Маё | |
 | Budget / Precache | Бюджэт / Прэкэш | |
 | seal (cordon) / texture lock / scale lock | заглушка / фіксацыя тэкстур / фіксацыя маштабу | |
-| dock / float; box select | замацаваць / адкрапіць; рамка | Box tool «Скрыня» |
+| dock / float; box select | замацаваць / адмацаваць (never «адкрапіць»); рамка | Box tool «Скрыня»; a dragged nav area box = рамка |
 | gap / hole (leak) | шчыліна / дзірка | |
 | keys cheat sheet / props | шпаргалка клавіш / аб'екты | |
 | creature guard (reserve) | ахоўнік істот | |
 | Simon Says / KOS / warday / ring (Jailbreak) | Сайман кажа / забіваць на месцы (HUD «Забіваць: %s») / вардэй / рынг | |
-| downed HUD tags | ЛЯЖЫЦЬ / па-за | |
+| downed HUD tags | ЛЯЖЫЦЬ / выбыў | «па-за» = outside, only for zones | |
 | gear / vest / bandage / energy drink (BR) | рыштунак / камізэлька / бінт / энергетык | |
 | extraction / meeting; armory; shopkeeper | эвакуацыя / сход; збраёўня; гандляр | |
 | rarity tags C U R E L | З Н Р Э Л | |
-| perks Tough / Quick hands / Double tap / Quick revive / Light feet | Трывалы / Хуткія рукі / Двайны стрэл / Хуткі ўздым / Лёгкія ногі | tags ТРВ ХР ДС ХУ ЛН |
+| perks Tough / Quick hands / Double tap / Quick revive / Light feet | Трывалы / Хуткія рукі / Двайны стрэл / Хуткі ўздым / Лёгкія ногі | tags ТРВ ХР ДС УЗД ЛН (never «ХУ») |
 
 ### Community and bot people (helper notes)
 
@@ -502,6 +502,67 @@ Cheats (bot people, mode settings): ВХ (волхак), аімбот, трыг�
 | trait names: Temper, Warmth, Humor, Ego, Talk, Skill, Hobby, Role | Тэмперамент, Прыязнасць, Гумар, Эга, Балбатлівасць, Уменне, Хобі, Роля на серверы |
 | hacker levels closet / mixed / rage | схаваны / змешаны / рэйдж |
 | cheat names (people) | ВХ, аімбот, трыгербот, спінбот, без аддачы, антыфлэш, прастрэлы, бхоп, без раскіду, бэктрэк | glossary list, not English |
-| slang archetypes | AWP-шлюха, задрот статыстыкі/мувменту, дыванны трэнер, трайхард, колер, рэйджар, лагер, ліцспік, грамар-нацы, олд | kept authentic |
+| slang archetypes | AWP-шлюха, задрот статыстыкі/мувменту, дыванны трэнер, трайхард, колер, рэйджар, лагер, літспік, грамар-нацы, олд | kept authentic |
 
 Cheat names in «As a hacker» lines come from `people:cheat.*`, so they use the Belarusian words above (ВХ, аімбот…). "AWP whore" = «AWP-шлюха» (authentic slang, kept).
+
+## Settled by the validation (be-A / be-B)
+
+| English | Belarusian | Notes |
+|---|---|---|
+| damage | шкода (лічбы шкоды, шкода ад падзення, +25% шкоды) | never «урон» |
+| armor | браня (бранёй, брані) | never «броня» |
+| gear / loadout | рыштунак | never «экіпіроўка» |
+| list (gen.) | спісу («са спісу», «служба спісу»); instr. «спісам» | never «спіса» |
+| setup / install (noun) | усталёўка; settings = налады, наладка | never «устаноўка», «настройка» |
+| Duplicate | Дубляваць | never «дубліраваць» |
+| rebuild (noun) | перабудова | never «перасборка»; verb «перасабраць» stays |
+| hit (bullet) | трапленне | never «пападанне» |
+| spawn (verb, creatures) | выпускаць / з'яўляцца; noun спаўн | «спаўняць» = to fulfil |
+| hound (Half-Life) | хаўнд, хаўнды | never «гаўнд» |
+| ex-clan / clan member | былы кланавы / сябра клана | |
+| number (value) / digit | лік / лічба | «Увядзі лік», «Гэта не лік» |
+| duration (pause, round, ban) | працягласць | «даўжыня» only for physical length |
+| pan (camera) | зрух; label «Зрух выгляду» | never «панарама» |
+| watch an angle | трымаць кут | never «пасці» |
+| Bold (text) | Тлусты | |
+| BSP leaves | лісце (leaves) | «лісты» = letters |
+| brushes gen. pl. | брашоў | 5 брашоў |
+| kart | картынг | «карты» = cards/maps |
+| football goal | вароты | Last Stand gates = брамы |
+| push to talk | голас па кнопцы; key = «Клавіша голасу па кнопцы» | |
+| Normal (option value) | agree with the noun («Звычайны», «Звычайнае», «Звычайныя»), «Як звычайна», or «(800 — норма)» in helps | never a bare «Звычайна» |
+| real player (not a bot) | чалавек, людзі (не боты) | «жывы гулец» = alive in the round |
+| state tags (dead / frozen) | смерць / замарозка | neutral nouns, no gender |
+| ends {{when}} (= «праз 5 хвілін») | сканчаецца {{when}} | never «да {{when}}» |
+| busy label with a server name | colon form: «Запуск: {{name}}…», «Падключэнне: {{name}}…» | |
+| Removing… (busy) | Выдаленне… | «прыбіранне» = house cleaning |
+| Loner-Strike's default(s) | стандартная версія / стандартныя версіі Loner-Strike | no dangling «стандартнага» |
+| Backups & defaults (page) | «Копіі і стандартныя файлы» | path «Налады > Копіі і стандартныя файлы» |
+| UI paths | «A > B» with a noun in front: «у раздзеле «Налады > Даведка»», «у тэчку «Праграмы»», «у тэчцы «Мае плагіны»» | inner quotes „…“ |
+| Bot people (tool) | Асобы ботаў | not «людзі-боты» |
+| does more than its own game (risk) | выходзіць за межы сваёй гульні | |
+| Must fix (badge) | Трэба выправіць | |
+| bot calls in chat | заклікі | «колы» = wheels |
+| Quick revive tag | УЗД | |
+
+### Studio nodes (validation)
+
+| English | Belarusian | Notes |
+|---|---|---|
+| pitch, yaw, roll (helps) | тангаж, рыск, крэн | never English in help text |
+| Viewer (one player who sees an icon/blip) | Каму бачна | not «Глядач» (= spectator) |
+| From / To (radio) | Ад каго / Каму | spatial From/To stay Адкуль / Куды |
+| Clear Timer | Скасаваць таймер | Stop Timer = Спыніць таймер |
+| Normal / Far (large) / Close by (small) (sound falloff) | Звычайны радыус / Далёка (вялікі радыус) / Побач (малы радыус) | |
+| X: the type set in Holds | X: значэнне тыпу, зададзенага ў «Змяшчае» | Value: the variable's type = Значэнне: таго ж тыпу, што і зменная |
+| (wins over the setting) / (separate pins win) | (замест налады) / (асобныя піны маюць перавагу) | |
+| Effect: Glow shell / Fade out slowly | Эфект: свячэнне абалонкі / павольнае згасанне | |
+| Bot Nature / Bot Free | Характар бота / Бот: адпусціць | |
+| Bled Out / Landed (events) | Гулец сцёк крывёй / Гулец прызямліўся | event titles name the subject |
+| Slap / Fire Trap / View From | Даць аплявуху / Запусціць пастку / Выгляд з пункта | |
+| Use (E) / Duck (button choices) | Выкарыстанне (E) / Прысяданне | |
+| Score (team) | Лік каманды | player frags stay «Ачкі» |
+| Decimals | Знакаў пасля кропкі | |
+| Hit (yes/no output) / Alive (count) | Трапіў / Жывых | |
+| any type (wildcard pin) | тып «Што заўгодна» | |

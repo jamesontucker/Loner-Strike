@@ -134,7 +134,7 @@
     "adding": "Даданне мапы {{name}} у абраныя…",
     "removing": "Выдаленне мапы {{name}} з абраных…"
   },
-  "sendingNav": "Адпраўка {{name}} на твае серверы…",
+  "sendingNav": "Адпраўка nav-файла мапы {{name}} на твае серверы…",
   "hidingNamed": "Хаванне мапы {{name}}…",
   "showingNamed": "Паказ мапы {{name}}…",
   "fromCommunityName": "З «Супольнасці»: {{name}}",

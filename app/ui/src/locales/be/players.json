@@ -96,7 +96,7 @@
     "bring": "Перамясціць да мяне",
     "copySteamId": "Капіяваць SteamID",
     "goTo": "Перамясціцца да гульца",
-    "heal": "Лячэнне і броня",
+    "heal": "Лячэнне і браня",
     "help": "Дапамога і фан",
     "money": "Даць $16,000",
     "team": "Змяніць каманду",
@@ -190,10 +190,10 @@
     "makingAdmin": "Прызначэнне адмінам: {{name}}…",
     "makingVip": "Выдача VIP: {{name}}…",
     "removed": "{{name}} зноў звычайны гулец",
-    "removing": "Забранне ролі: {{name}}…"
+    "removing": "Зняцце ролі: {{name}}…"
   },
   "copySteamIdFailed": "Не ўдалося скапіяваць. SteamID гульца: {{steamid}}",
-  "kickedName": "Кік выкананы: {{name}}",
+  "kickedName": "Кікнулі: {{name}}",
   "kickingName": "Кік: {{name}}…",
   "banningName": "Бан: {{name}}…",
   "banName": "Забаніць гульца {{name}}",

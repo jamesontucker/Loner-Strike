@@ -147,19 +147,19 @@
     "bots_many": "({{count}} ботаў)",
     "bots_other": "({{count}} бота)",
     "left": "засталося {{time}}",
-    "next": "далей {{map}}",
+    "next": "далей: {{map}}",
     "paused": "Паўза",
     "recording": "Запіс",
     "scoreRounds": "Выйграныя раўнды: T {{t}}, CT {{ct}}",
     "scoreKills": "Забойствы: T {{t}}, CT {{ct}}",
     "scoreKillsByTeam": "Забойствы па камандах: T {{t}}, CT {{ct}}",
     "rounds": "раўнды",
-    "kills": "фрагі",
+    "kills": "забойствы",
     "updating": "Абнаўленне…",
     "healthTab": "Яго ўкладка «Стан»",
     "updateWaiting": "Чакае абнаўленне",
     "reconnecting": "Перападключэнне…",
-    "live": "Наўжыва"
+    "live": "LIVE"
   },
   "uptime": {
     "justStarted": "толькі запусціўся",
