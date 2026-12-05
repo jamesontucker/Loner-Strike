@@ -62,12 +62,12 @@ new const TRAIT_VALUES[T_COUNT][] = {
 	"kid teen adult old",
 	"newbie average good pro",
 	"regular drifter admin clan afk",
-	"us uk de se pl ru br fr nl es au fi dk lv tr ua cn",
+	"us uk de se pl ru br fr nl es au fi dk lv tr ua cn ro bg rs hr cz sk hu lt it pt kz az uz vn id mn gr ee by ph my",
 	"rusher roamer lurker careful camper awper knifer nader ninja objective weirdgun"
 }
 new const HOBBIES[] = "wc3 wow halo school work cars music lan cz source awp sleep food girlfriend footy metal"
 #define HOBBY_COUNT 16
-#define MAX_VALUES  20
+#define MAX_VALUES  40
 
 #define MAX_ARCH      200
 #define MAX_CONFLICTS 64
