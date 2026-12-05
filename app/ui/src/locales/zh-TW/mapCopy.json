@@ -1,0 +1,73 @@
+{
+  "post": {
+    "couldntReachTheApp": "無法連線到 App。"
+  },
+  "useCopy": {
+    "lostTrackOfTheCopy": "無法取得複製進度。請查看伺服器的地圖，確認哪些已經送達。",
+    "copied": "已複製。",
+    "couldntCopyThoseMaps": "無法複製這些地圖。",
+    "stopping": "停止中…"
+  },
+  "copyProgress": {
+    "copyingMaps": "正在複製地圖…",
+    "stop": "停止",
+    "mapsAlreadyCopiedStayOn": "已複製的地圖會留在伺服器上。"
+  },
+  "copyToServers": {
+    "copyToAServer": "將地圖 {{map}} 複製到伺服器",
+    "theMapGoesWithWhat": "地圖會連同所需的檔案一起複製（材質、天空、模型、音效、機器人的導航檔）。伺服器已有的檔案會保持原樣。",
+    "lookingAtYourServers": "正在查看你的伺服器…",
+    "youHaveNoServersThat": "你還沒有已設定好的伺服器。",
+    "servers": "伺服器",
+    "hasIt": "已有",
+    "notInYourGame": "不在你的遊戲中",
+    "conditionZero": "Condition Zero",
+    "cs16": "CS 1.6",
+    "isAConditionZeroMap": "地圖 {{map}} 是 Condition Zero 地圖。通常在 CS 1.6 上也能用，但請確認能正常載入。",
+    "copy": "複製",
+    "close": "關閉",
+    "copyToServers_other": "複製到 {{count}} 台伺服器"
+  },
+  "copyFromGame": {
+    "copyingMapsTo": "正在複製地圖到伺服器 {{name}}…",
+    "copyMapsFromYourGame": "從你的遊戲複製地圖",
+    "mapsInYourGameThat": "你遊戲中有、但伺服器 {{name}} 還沒有的地圖。每張都會連同所需的檔案一起複製；伺服器已有的檔案會保持原樣。",
+    "lookingAtYourMaps": "正在查看你的地圖…",
+    "hasEveryMapYourGame": "伺服器 {{name}} 已經有你遊戲中的所有地圖。",
+    "searchYourMaps": "搜尋你的地圖",
+    "searchMaps": "搜尋地圖",
+    "mapType": "地圖類型",
+    "selectAll": "全選",
+    "clear": "清除",
+    "noMapsPickedYet": "還沒有選取地圖",
+    "yourMaps": "你的地圖",
+    "conditionZero": "Condition Zero · ",
+    "noMapsMatch": "沒有符合的地圖。",
+    "conditionZeroMapsUsuallyWork": "Condition Zero 地圖通常在 CS 1.6 上也能用，但請確認能正常載入。",
+    "copy": "複製",
+    "copying": "複製中…",
+    "close": "關閉",
+    "pickedSize_other": "{{count}} 張地圖，{{size}}",
+    "copyMaps_other": "複製 {{count}} 張地圖"
+  },
+  "copyNote": {
+    "playersDownloadEachMapThe": "每張地圖第一次輪到時，玩家都要下載。大量地圖下載會很慢，除非伺服器有快速下載（「地圖輪替與附加功能 > 快速下載」）。"
+  },
+  "cats": {
+    "recentlyPlayed": "最近玩過",
+    "bombDefusal": "爆破",
+    "hostageRescue": "救人質",
+    "jailbreak": "越獄",
+    "zombie": "殭屍",
+    "racing": "競速",
+    "arenaFun": "競技場與娛樂",
+    "all": "全部",
+    "favorites": "我的最愛",
+    "objectives": "目標模式",
+    "surf": "衝浪",
+    "other": "其他"
+  },
+  "busy": {
+    "copyingMap": "正在複製地圖 {{map}}…"
+  }
+}

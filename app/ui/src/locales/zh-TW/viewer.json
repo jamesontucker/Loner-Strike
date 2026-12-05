@@ -1,0 +1,18 @@
+{
+  "anglesWatched": "盯守的角度",
+  "sees": "可見範圍",
+  "corners": "角落",
+  "areas_other": "{{count}} 個區域",
+  "hp": "{{name}} · {{hp}} HP",
+  "likeGameLightColors": "和遊戲一樣：光照、顏色、天空、水面和透明部分都照 Counter-Strike 的畫法，並套用你遊戲本身的亮度和 Gamma 設定。明亮：一樣的畫面但調亮，方便看清暗處角落。",
+  "look": "外觀",
+  "openAround": "周圍開闊度",
+  "reading": "正在讀取地圖 {{map}}…",
+  "preparedNewerLonerStrike": "這是由較新版本的 Loner-Strike 準備的。請更新 App 才能檢視。",
+  "unitsAverage": "平均 {{round}} 單位",
+  "damagedMap": "無法讀取這張地圖的 3D 資料。地圖檔案可能已損毀。",
+  "navArea": "導航區域 {{id}}",
+  "navAreaPlace": "導航區域 {{id}} · {{place}}",
+  "lookGame": "和遊戲一樣",
+  "lookBright": "明亮"
+}
