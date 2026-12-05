@@ -1,13 +1,13 @@
 {
   "modes": {
     "classic": "Bombahatástalanítás és túszmentés",
-    "csdm": "Csapatok, azonnali respawn, választható fegyverek",
+    "csdm": "Csapatok, azonnali respawn, fegyverválasztás",
     "csdm_ffa": "Mindenki mindenki ellen, azonnali respawn",
-    "gungame": "Ölj, és lépj szintet a fegyvereken át",
+    "gungame": "Killekkel szintlépés fegyverről fegyverre",
     "gungame_team": "A csapat közös szinten van",
     "gungame_solo": "Két csapat, mindenki egyedül lép szintet",
     "zombie": "Éld túl a fertőzést",
-    "match": "Scrimek: /ready, késes kör, MR15, félidei csere",
+    "match": "Scrimek: /ready, késes kör, MR15, félidőben oldalcsere",
     "knife": "Csak kés",
     "pistols": "Nincs elsődleges fegyver",
     "deagle": "Ingyen Deagle minden spawnnál",
@@ -16,22 +16,22 @@
     "grenadewar": "Csak HE gránát: minden dobás után új",
     "surf": "Légi irányítás, ingyen fegyverek, hosszú körök",
     "war3": "Fajok, képességek, tárgyak és ultik; az XP mentődik",
-    "hns": "A T-k bújnak, a CT-k késsel keresik őket",
-    "paintball": "Egy találat és kiestél; akkor jössz vissza, amikor a gyilkosod",
+    "hns": "A T-k bújnak, a CT-k késsel keresnek",
+    "paintball": "Egy találat és kiestél; visszajössz, amikor a gyilkosod is kiesik",
     "kreedz": "Egyéni mászás: időmérő, checkpointok, top 15",
-    "deathrun": "Egy csapdaindító, mindenki más végigfut a pályán",
-    "jailbreak": "Rabok és őrök: a parancsnok utasításai, lázadók, LR",
+    "deathrun": "Egy csapdakezelő, a többiek végigfutják a pályát",
+    "jailbreak": "Rabok és őrök: a parancsnok parancsai, lázadók, LR-ek",
     "fun": "Fun pályák: a pálya saját gombjai, teleportjai, arénái és fegyverei",
     "basebuilder": "Építs bázist, éld túl a zombikat",
     "soccerjam": "Késes foci: rúgd a labdát az ellenfél kapujába",
-    "zp5": "Sniper, Assassin, Nemesis, Survivor és mások",
+    "zp5": "Sniper, Assassin, Nemesis, Survivor és még sok más",
     "ze": "Az emberek menekülnek, a zombik vadásznak rájuk",
     "race": "Gokart- és versenypályák: célba érés vagy körök, a befutási sorrend a HUD-on",
-    "shero": "Lépj szintet és válassz szuperhősöket; az XP mentődik",
-    "laststand": "Tartsd a bázist a lényhullámok ellen",
-    "br": "Lootolj, éld túl a szűkülő zónát, légy az utolsó túlélő",
+    "shero": "Szintlépés és szuperhősök választása; az XP mentődik",
+    "laststand": "Tartsd a bázist a lények hullámai ellen",
+    "br": "Lootolj, éld túl a szűkülő zónát, legyél az utolsó életben",
     "br_duo": "Battle Royale párban: ha leütnek, a társad felsegít",
-    "br_squads": "Battle Royale négyfős osztagokban: csapatosodj a lobbiban"
+    "br_squads": "Battle Royale négyfős osztagokban: társulj a lobbiban"
   },
   "modeNames": {
     "classic": "Klasszikus",
@@ -62,7 +62,7 @@
     "ze": "Zombie Escape",
     "race": "Verseny",
     "shero": "SuperHero",
-    "laststand": "Utolsó védvonal",
+    "laststand": "Last Stand",
     "br": "Battle Royale",
     "br_duo": "Battle Royale: Párosok",
     "br_squads": "Battle Royale: Osztagok"
@@ -74,7 +74,7 @@
     },
     "quakesounds": {
       "name": "Quake hangok",
-      "desc": "First blood, multi kill…"
+      "desc": "First blood, multi kill..."
     },
     "gore": {
       "name": "Ultimate gore",
@@ -82,7 +82,7 @@
     },
     "dice": {
       "name": "Roll the Dice",
-      "desc": "Írd be: /rtd, egy véletlen buffért vagy átokért"
+      "desc": "Írd be: /rtd, és kapsz egy véletlen buffot vagy átkot"
     },
     "parachute": {
       "name": "Ejtőernyő",
@@ -90,12 +90,12 @@
     },
     "roundmusic": {
       "name": "Kör végi zene",
-      "desc": "Győzelmi zene, tedd az mp3-akat a sound/roundsound mappába"
+      "desc": "Győzelmi zene, az mp3-akat a sound/roundsound mappába tedd"
     }
   },
   "presets": {
     "competitive": {
-      "name": "Kompetitív 5v5",
+      "name": "Versenyszerű 5v5",
       "desc": "Szakértő botok, $800 kezdőpénz, rövid körök"
     },
     "arcade": {
@@ -112,10 +112,10 @@
     },
     "zombienight": {
       "name": "Zombiéjszaka",
-      "desc": "Zombie Plague sötétben, teli szerverrel"
+      "desc": "Zombie Plague sötétben, tele szerverrel"
     },
     "surf": {
-      "name": "Surfözés",
+      "name": "Surf session",
       "desc": "surf_ski_2 légi irányítással és ingyen fegyverekkel"
     },
     "practice": {
