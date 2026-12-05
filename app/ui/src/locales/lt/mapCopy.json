@@ -1,0 +1,79 @@
+{
+  "post": {
+    "couldntReachTheApp": "Nepavyko pasiekti programos."
+  },
+  "useCopy": {
+    "lostTrackOfTheCopy": "Kopijavimo būsena nežinoma. Patikrink serverio žemėlapius, kad pamatytum, kas atkeliavo.",
+    "copied": "Nukopijuota.",
+    "couldntCopyThoseMaps": "Nepavyko nukopijuoti tų žemėlapių.",
+    "stopping": "Stabdoma…"
+  },
+  "copyProgress": {
+    "copyingMaps": "Kopijuojami žemėlapiai…",
+    "stop": "Sustabdyti",
+    "mapsAlreadyCopiedStayOn": "Jau nukopijuoti žemėlapiai lieka serveryje."
+  },
+  "copyToServers": {
+    "copyToAServer": "Kopijuoti žemėlapį {{map}} į serverį",
+    "theMapGoesWithWhat": "Žemėlapis keliauja su tuo, ko jam reikia (tekstūros, dangus, modeliai, garsai, botų failas). Failai, kuriuos serveris jau turi, lieka kaip yra.",
+    "lookingAtYourServers": "Tikrinami tavo serveriai…",
+    "youHaveNoServersThat": "Dar neturi paruoštų serverių.",
+    "servers": "Serveriai",
+    "hasIt": "Jau turi",
+    "notInYourGame": "Nėra tavo žaidime",
+    "conditionZero": "Condition Zero",
+    "cs16": "CS 1.6",
+    "isAConditionZeroMap": "{{map}} yra Condition Zero žemėlapis. Paprastai jis veikia ir CS 1.6, bet patikrink, ar įsikelia.",
+    "copy": "Kopijuoti",
+    "close": "Uždaryti",
+    "copyToServers_one": "Kopijuoti į {{count}} serverį",
+    "copyToServers_few": "Kopijuoti į {{count}} serverius",
+    "copyToServers_other": "Kopijuoti į serverius ({{count}})"
+  },
+  "copyFromGame": {
+    "copyingMapsTo": "Kopijuojami žemėlapiai į serverį {{name}}…",
+    "copyMapsFromYourGame": "Kopijuoti žemėlapius iš tavo žaidimo",
+    "mapsInYourGameThat": "Tavo žaidimo žemėlapiai, kurių serveris {{name}} dar neturi. Kiekvienas keliauja su tuo, ko jam reikia; failai, kuriuos serveris jau turi, lieka kaip yra.",
+    "lookingAtYourMaps": "Peržiūrimi tavo žemėlapiai…",
+    "hasEveryMapYourGame": "Serveris {{name}} turi visus tavo žaidimo žemėlapius.",
+    "searchYourMaps": "Ieškoti tavo žemėlapių",
+    "searchMaps": "Ieškoti žemėlapių",
+    "mapType": "Žemėlapio tipas",
+    "selectAll": "Pažymėti visus",
+    "clear": "Išvalyti",
+    "noMapsPickedYet": "Dar nepasirinktas joks žemėlapis",
+    "yourMaps": "Tavo žemėlapiai",
+    "conditionZero": "Condition Zero · ",
+    "noMapsMatch": "Neatitinka joks žemėlapis.",
+    "conditionZeroMapsUsuallyWork": "Condition Zero žemėlapiai paprastai veikia ir CS 1.6, bet patikrink, ar įsikelia.",
+    "copy": "Kopijuoti",
+    "copying": "Kopijuojama…",
+    "close": "Uždaryti",
+    "pickedSize_one": "{{count}} žemėlapis, {{size}}",
+    "pickedSize_few": "{{count}} žemėlapiai, {{size}}",
+    "pickedSize_other": "{{count}} žemėlapių, {{size}}",
+    "copyMaps_one": "Kopijuoti {{count}} žemėlapį",
+    "copyMaps_few": "Kopijuoti {{count}} žemėlapius",
+    "copyMaps_other": "Kopijuoti {{count}} žemėlapių"
+  },
+  "copyNote": {
+    "playersDownloadEachMapThe": "Žaidėjai atsisiunčia kiekvieną žemėlapį, kai jis žaidžiamas pirmą kartą. Didelės kolekcijos siunčiasi lėtai, nebent serveris turi greitus atsisiuntimus („Rotacija ir priedai“, „Greiti atsisiuntimai“)."
+  },
+  "cats": {
+    "recentlyPlayed": "Neseniai žaisti",
+    "bombDefusal": "Bombos išminavimas",
+    "hostageRescue": "Įkaitų gelbėjimas",
+    "jailbreak": "Jailbreak",
+    "zombie": "Zombiai",
+    "racing": "Lenktynės",
+    "arenaFun": "Arena ir pramogos",
+    "all": "Visi",
+    "favorites": "Mėgstamiausi",
+    "objectives": "Užduotys",
+    "surf": "Surf",
+    "other": "Kita"
+  },
+  "busy": {
+    "copyingMap": "Kopijuojamas žemėlapis {{map}}…"
+  }
+}
