@@ -152,7 +152,7 @@
   "recordingGetMapOpen": "Cet enregistrement est sur {{map}}. Récupère la map, puis rouvre l'enregistrement.",
   "tools": "Outils",
   "toolsWorkComputerRunning": "Les outils fonctionnent sur l'ordinateur où tourne Loner-Strike.",
-  "wasdMoveShiftFaster": "WASD pour bouger · Maj plus vite · Clic pour sélectionner · Échap pour lâcher",
+  "wasdMoveShiftFaster": "ZQSD pour bouger · Maj plus vite · Clic pour sélectionner · Échap pour lâcher",
   "cameraGameUnitsX": "Position de la caméra, en unités du jeu (x y z), et sa direction",
   "botThoughts": " · avec les pensées des bots",
   "computersGraphicsStoppedDrawing": "La carte graphique de ton ordinateur a cessé d'afficher la map. Ça peut arriver après une mise en veille ou une mise à jour des pilotes.",

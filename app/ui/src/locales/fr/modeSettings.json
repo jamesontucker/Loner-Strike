@@ -242,7 +242,7 @@
     }
   },
   "gm_hb_tilt": {
-    "name": "Bots tilt et paniquent",
+    "name": "Bots qui tiltent et paniquent",
     "options": {
       "0": "Activé",
       "1": "Désactivé"
@@ -298,14 +298,14 @@
     }
   },
   "gm_bf_flashlight": {
-    "name": "Bots qui jouent de la lampe",
+    "name": "Bots qui jouent avec leur lampe",
     "options": {
       "0": "Activé",
       "1": "Désactivé"
     }
   },
   "gm_bf_salute": {
-    "name": "Bots qui saluent leurs mates",
+    "name": "Bots qui saluent leurs coéquipiers",
     "options": {
       "0": "Activé",
       "1": "Désactivé"
@@ -447,7 +447,7 @@
     "name": "Choix du mode suivant",
     "options": {
       "0": "Les joueurs votent",
-      "1": "Suivante dans la liste",
+      "1": "Suivant dans la liste",
       "2": "Au hasard dans la liste"
     }
   },
@@ -495,7 +495,7 @@
     "name": "Races",
     "options": {
       "0": "Les 8 standard",
-      "1": "Plus Chameleon"
+      "1": "Avec Chameleon"
     }
   },
   "wc3_ult_cooldown": {
@@ -842,7 +842,7 @@
     }
   },
   "gm_jb_freekill_limit": {
-    "name": "Freekills avant échange",
+    "name": "Freekills avant changement d'équipe",
     "options": {
       "0": "2",
       "1": "3",
@@ -991,7 +991,7 @@
     }
   },
   "gm_ze_knockback": {
-    "name": "Recul",
+    "name": "Knockback",
     "options": {
       "0": "1,5x",
       "1": "2,5x",

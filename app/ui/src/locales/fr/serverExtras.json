@@ -11,7 +11,7 @@
   "rotation": {
     "leaveWithoutSavingYourChanges": "Quitter sans enregistrer tes modifications de cette rotation ?",
     "leave": "Quitter",
-    "rotationSavedItCountsFrom": "Rotation enregistrée. Elle compte dès le prochain changement de map.",
+    "rotationSavedItCountsFrom": "Rotation enregistrée. Elle s'applique dès le prochain changement de map.",
     "removeSOwnListIt": "Retirer la liste propre au mode {{mode}} ? Il repasse sur {{fallback}}.",
     "remove": "Retirer",
     "removingSOwnRotation": "Retrait de la rotation propre au mode {{modeName}}…",
@@ -124,7 +124,7 @@
     "joinAndLeaveMessages": "Messages d'arrivée et de départ",
     "notOnMapChangesOnly": "Pas aux changements de map, seulement quand quelqu'un arrive ou part vraiment.",
     "showTheCountry": "Afficher le pays",
-    "playersOnYourOwnNetwork": "Les joueurs de ton propre réseau n'en affichent aucun, et ceux qui passent par playit.gg non plus parfois.",
+    "playersOnYourOwnNetwork": "Les joueurs de ton propre réseau n'en affichent aucun, et ceux qui passent par playit.gg parfois non plus.",
     "country": "Pays",
     "thisGameDoesntHaveAmx": "Ce jeu n'a pas la base de données des pays d'AMX Mod X, les messages s'affichent donc sans pays. {{setupPlace}}",
     "leaveOutBots": "Ignorer les bots",

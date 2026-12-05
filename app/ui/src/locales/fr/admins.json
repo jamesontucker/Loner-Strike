@@ -22,7 +22,7 @@
     "adding30DaysFor": "Ajout de 30 jours pour {{player}}…",
     "added30DaysFor": "30 jours ajoutés pour {{player}}",
     "edit": "Modifier",
-    "removing": "Suppression…",
+    "removing": "Retrait…",
     "nobodyYetAddYourselfAs": "Personne pour l'instant. Ajoute-toi en tant que propriétaire pour avoir les pouvoirs d'admin sur ce serveur.",
     "nobodyYetAsTheHost": "Personne pour l'instant. En tant qu'hôte, tu as déjà tous les pouvoirs dans ton propre jeu.",
     "peopleAreRecognizedByTheir": "Les gens sont reconnus par leur SteamID. Les admins ouvrent le menu admin avec <b>amxmodmenu</b> dans la console. Quand le temps d'un VIP est écoulé, la personne redevient un joueur normal.",
@@ -85,7 +85,7 @@
     "untilTheEndOf": "Jusqu'à la fin du {{date}}.",
     "noEndDate": "Pas de date de fin.",
     "note": "Note",
-    "onlyForYouToRemember": "Rien que pour toi, pour te rappeler pourquoi cette personne a ce rôle. Les joueurs ne la voient jamais.",
+    "onlyForYouToRemember": "Rien que pour toi, pour te rappeler pourquoi cette personne a ce rôle. Les joueurs ne voient jamais cette note.",
     "likeDonated5OnKo": "Par ex. don de 5 $ sur Ko-fi",
     "save": "Enregistrer",
     "cancel": "Annuler",
@@ -96,7 +96,7 @@
     "couldntLoadTheBans": "Impossible de charger les bans."
   },
   "useBanAsk": {
-    "aTimedBanAlsoEnds": " Un ban temporaire se termine aussi si le serveur redémarre.",
+    "aTimedBanAlsoEnds": " Un ban temporaire prend aussi fin si le serveur redémarre.",
     "ban": "Bannir",
     "banned": "Banni",
     "banForMinutes_one": "Bannir {{player}} pendant {{count}} minute ? Kick immédiat si la personne est en jeu.",

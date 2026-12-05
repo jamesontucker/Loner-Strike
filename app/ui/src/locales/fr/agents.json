@@ -22,7 +22,7 @@
   "intro": "Permet aux agents de code comme Claude Code d'utiliser les Outils (Bêta) de Loner-Strike : lire des maps, les vérifier pour les bots, construire dans l'éditeur de maps, réparer des navs, gérer tes serveurs. Seuls les programmes de cet ordinateur qui ont le jeton peuvent se connecter.",
   "limits": {
     "secrets": "Les mots de passe, jetons et clés ne sont jamais montrés aux agents.",
-    "text": "Les agents peuvent faire ce que tu fais dans l'app, avec les mêmes règles que les pages. On te demande ici d'abord avant tout ce qui supprime, retire, kicke ou bannit, arrête un serveur où des gens jouent, ferme ton jeu, ou rend quelque chose public ou en ligne. Ceci reste réservé à toi :",
+    "text": "Les agents peuvent faire ce que tu fais dans l'app, avec les mêmes règles que les pages. On te demande ici d'abord avant tout ce qui supprime, retire, kicke ou bannit, arrête un serveur où des gens jouent, ferme ton jeu, ou rend quelque chose public ou en ligne. Ceci t'est réservé :",
     "title": "Ce que les agents ne peuvent pas faire"
   },
   "loadFailed": "Impossible de charger ce paramètre.",

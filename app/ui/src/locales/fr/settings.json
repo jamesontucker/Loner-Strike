@@ -5,7 +5,7 @@
   "trouble": {
     "noBots": "Pas de bots, ou l'app n'arrive pas à joindre le jeu",
     "noBotsFix": "Réparer",
-    "friends": "Les amis ne peuvent pas rejoindre",
+    "friends": "Tes amis n'arrivent pas à te rejoindre",
     "friendsFix": "Jouer entre amis",
     "server": "Un serveur refuse de démarrer",
     "serverFix": "Serveurs"
@@ -14,7 +14,7 @@
     "title": "Mises à jour",
     "available": "La version {{version}} est disponible.",
     "whatsNew": "Nouveautés",
-    "upToDateSince": "Tu es à jour depuis la dernière vérification.",
+    "upToDateSince": "D'après la dernière vérification, tu es à jour.",
     "notChecked": "Pas encore vérifié.",
     "latest": "Tu as la dernière version.",
     "installOnComputer": "Installe-la sur l'ordinateur où tourne Loner-Strike.",
@@ -71,7 +71,7 @@
   "notifications": {
     "title": "Notifications",
     "note": "Affichées sur l'ordinateur où tourne Loner-Strike quand l'app est en arrière-plan. Chaque serveur dédié a les siennes : dans son onglet « Vue d'ensemble » (arrivées) et son onglet « Contrôle partagé » (assistants). Les signalements de joueurs (/report dans le chat) envoient toujours une notification.",
-    "joins": "Me prévenir quand quelqu'un rejoint ta partie",
+    "joins": "Me prévenir quand quelqu'un rejoint ma partie",
     "joinsNote": "Quand une personne (pas un bot) rejoint la partie que tu héberges depuis « Jouer ». Les serveurs dédiés sans réglage propre suivent aussi celui-ci.",
     "joinsLabel": "Me prévenir quand quelqu'un rejoint"
   },
@@ -114,10 +114,10 @@
     "runFullInfo": "Installe un autre jeu, ou ajoute ou retire plusieurs modes d'un coup. Rien de ce qui est déjà installé n'est perdu.",
     "watchIntro": "Voir l'intro",
     "removeFrom": "Retirer du jeu {{game}}",
-    "removing": "Suppression…",
+    "removing": "Retrait…",
     "removeEverything": "Tout supprimer",
-    "removeAsk": "Retirer Loner-Strike du jeu {{game}} et restaurer ses fichiers d'origine ? Ferme d'abord le jeu. Tes paramètres, admins et stats sont conservés, au cas où tu le réinstalles.",
-    "removeAskOther": "Retirer Loner-Strike du jeu {{game}} et restaurer ses fichiers d'origine ? Ferme d'abord le jeu. Le jeu {{other}} n'est pas touché : passe dessus et retire-le aussi si tu veux. Tes paramètres, admins et stats sont conservés, au cas où tu le réinstalles.",
+    "removeAsk": "Retirer Loner-Strike du jeu {{game}} et restaurer ses fichiers d'origine ? Ferme d'abord le jeu. Tes paramètres, admins et stats sont conservés, au cas où tu le réinstallerais.",
+    "removeAskOther": "Retirer Loner-Strike du jeu {{game}} et restaurer ses fichiers d'origine ? Ferme d'abord le jeu. Le jeu {{other}} n'est pas touché : passe dessus et retire-le aussi si tu veux. Tes paramètres, admins et stats sont conservés, au cas où tu le réinstallerais.",
     "removingFrom": "Retrait de Loner-Strike du jeu {{game}}. L'app redémarre une fois terminé.",
     "removingFromBusy": "Retrait de Loner-Strike du jeu {{game}}…",
     "lostTrack": "Impossible de suivre la suppression. Regarde dans « Mods » si elle s'est terminée, puis redémarre Loner-Strike.",

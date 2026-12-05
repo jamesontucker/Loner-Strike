@@ -99,7 +99,7 @@
         },
         "weapon_kind": {
           "label": "Type d'arme",
-          "help": "Type d'arme : une arme (ak47, awp, knife...)."
+          "help": "Type d'arme : une arme (ak47, awp, knife…)."
         }
       }
     },
@@ -967,7 +967,7 @@
     },
     "var~add": {
       "title": "Ajouter à la variable",
-      "help": "Ajoute à une variable numérique (un montant négatif soustrait).",
+      "help": "Ajoute à une variable numérique (une quantité négative soustrait).",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
@@ -981,8 +981,8 @@
           "help": "L'équipe. Facultatif."
         },
         "amount": {
-          "label": "Montant",
-          "help": "Montant : un nombre. Laisse vide pour utiliser la valeur réglée sur le nœud."
+          "label": "Quantité",
+          "help": "Quantité : un nombre. Laisse vide pour utiliser la valeur réglée sur le nœud."
         }
       },
       "out": {
@@ -996,7 +996,7 @@
           "help": "À choisir parmi les éléments de ce mode."
         },
         "amount": {
-          "label": "Montant",
+          "label": "Quantité",
           "help": "Un nombre de -100000 à 100000. Un câble branché sur le pin du même nom est prioritaire."
         }
       }
@@ -1033,8 +1033,8 @@
     },
     "timer~repeat": {
       "title": "Répéter",
-      "help": "Exécute « À chaque fois » toutes les quelques secondes, un certain nombre de fois (0 : jusqu'à la fin du round). Puis exécute aussitôt la suite.",
-      "more": "Exécute « À chaque fois » à intervalle régulier, autant de fois que « Fois » l'indique (0 : jusqu'à la fin du round ou jusqu'à ce que tu l'arrêtes). Puis exécute aussitôt la suite.",
+      "help": "Exécute « À chaque fois » à intervalle régulier, un certain nombre de fois (0 : jusqu'à la fin du round). Puis exécute aussitôt la suite.",
+      "more": "Exécute « À chaque fois » à intervalle régulier, autant de fois que « Nombre de fois » l'indique (0 : jusqu'à la fin du round ou jusqu'à ce que tu l'arrêtes). Puis exécute aussitôt la suite.",
       "cost": "Un intervalle court avec beaucoup de choses après « À chaque fois », c'est la façon la plus courante d'alourdir un mode. Une demi-seconde ou plus suffit en général largement.",
       "example": "Quand un round commence, « Répéter » s'exécute.",
       "in": {
@@ -1065,7 +1065,7 @@
           "help": "Un nombre de 0.1 à 3600. Un câble branché sur le pin du même nom est prioritaire."
         },
         "times": {
-          "label": "Fois (0 = jusqu'à la fin du round)",
+          "label": "Nombre de fois (0 = jusqu'à la fin du round)",
           "help": "Un nombre de 0 à 10000."
         }
       }
@@ -1131,7 +1131,7 @@
     },
     "player~give_weapon": {
       "title": "Donner une arme",
-      "help": "Donne une arme et des balles de réserve à un joueur vivant. Ne fait rien pour un joueur mort, ou qui a déjà cette arme (le débogueur le signale). Le nom d'une arme peut être branché (depuis une table de données, par exemple) : ak47, deagle, knife...",
+      "help": "Donne une arme et des balles de réserve à un joueur vivant. Ne fait rien pour un joueur mort, ou qui a déjà cette arme (le débogueur le signale). Le nom d'une arme peut être branché (depuis une table de données, par exemple) : ak47, deagle, knife…",
       "more": "Donne l'arme avec des munitions de réserve. Un joueur qui a déjà une arme dans ce slot la reçoit quand même ; utilise d'abord « Retirer les armes » pour un équipement propre.",
       "example": "Quand un joueur apparaît, « Donner une arme » s'exécute.",
       "in": {
@@ -1550,16 +1550,16 @@
         },
         "reason": {
           "label": "Raison de l'échec",
-          "help": "Raison de l'échec : pourquoi l'apparition a échoué (none, blocked, out of entity slots...)."
+          "help": "Raison de l'échec : pourquoi l'apparition a échoué (none, blocked, out of entity slots…)."
         }
       },
       "params": {
         "kind": {
           "label": "Composant",
-          "help": "Au choix : Point de capture, Zone sûre, Zone qui rétrécit, Zone de dégâts, Conteneur de loot, Spawner d'armes, Largage, Spawner de vagues, Point d'extraction, Checkpoint, Piège, Point de respawn, et 6 autres.",
+          "help": "Au choix : Point de capture, Zone de sécurité, Zone qui rétrécit, Zone de dégâts, Conteneur de loot, Spawner d'armes, Largage, Spawner de vagues, Point d'extraction, Checkpoint, Piège, Point de respawn, et 6 autres.",
           "choices": {
             "ls_capture_point": "Point de capture",
-            "ls_safe_zone": "Zone sûre",
+            "ls_safe_zone": "Zone de sécurité",
             "ls_zone_shrinker": "Zone qui rétrécit",
             "ls_damage_zone": "Zone de dégâts",
             "ls_loot_container": "Conteneur de loot",
@@ -1570,7 +1570,7 @@
             "ls_checkpoint": "Checkpoint",
             "ls_trap": "Piège",
             "ls_respawn_point": "Point de respawn",
-            "ls_shop": "Boutique (un comptoir, items=Name|price|give|what ;...)",
+            "ls_shop": "Boutique (un comptoir, items=Name|price|give|what;...)",
             "ls_perk_machine": "Machine à perks",
             "ls_upgrade_bench": "Établi d'amélioration",
             "ls_mystery_box": "Boîte mystère",
@@ -1617,7 +1617,7 @@
     },
     "comp~zone_set": {
       "title": "Définir la zone",
-      "help": "Définit le rayon d'une zone sûre (branche la zone sûre, ou la zone qui rétrécit qui la pilote), et déplace son centre vers une entité branchée sur « Centre » ou celle qui porte ce nom (sans nom : il reste où il est).",
+      "help": "Définit le rayon d'une zone de sécurité (branche la zone de sécurité, ou la zone qui rétrécit qui la pilote), et déplace son centre vers une entité branchée sur « Centre » ou celle qui porte ce nom (sans nom : il reste où il est).",
       "example": "Quand un round commence, « Définir la zone » s'exécute.",
       "in": {
         "exec": {
@@ -1654,7 +1654,7 @@
     },
     "comp~zone_shrink": {
       "title": "Rétrécir la zone",
-      "help": "Fait rétrécir une zone sûre (ou celle d'une zone qui rétrécit) en quelques secondes jusqu'à un nouveau rayon, autour d'une entité branchée sur « Centre » ou celle qui porte ce nom (sans nom : son centre ne bouge pas).",
+      "help": "Fait rétrécir une zone de sécurité (ou celle d'une zone qui rétrécit) en quelques secondes jusqu'à un nouveau rayon, autour d'une entité branchée sur « Centre » ou celle qui porte ce nom (sans nom : son centre ne bouge pas).",
       "example": "Quand un round commence, « Rétrécir la zone » s'exécute.",
       "in": {
         "exec": {
@@ -2073,7 +2073,7 @@
         },
         "reason": {
           "label": "Raison de l'échec",
-          "help": "Raison de l'échec : pourquoi l'apparition a échoué (none, blocked, out of entity slots...)."
+          "help": "Raison de l'échec : pourquoi l'apparition a échoué (none, blocked, out of entity slots…)."
         }
       },
       "params": {
@@ -2184,7 +2184,7 @@
         },
         "zone": {
           "label": "Zone touchée",
-          "help": "Zone touchée : où le coup a porté (head, chest, stomach...)."
+          "help": "Zone touchée : où le coup a porté (head, chest, stomach…)."
         }
       }
     },
@@ -2306,7 +2306,7 @@
     },
     "flow~for_each_player": {
       "title": "Pour chaque joueur",
-      "help": "Exécute « À chaque fois » une fois pour chaque joueur qui correspond, puis « Ensuite ». « Qui » et « Équipe » peuvent être branchés (une variable, un « Sélectionner ») ; « Uniquement ceux-ci » parcourt plutôt une liste de joueurs (« Joueurs dans un rayon »...). « Arrêter » stoppe avant la fin. Pour une liste à toi, utilise « Tableaux > Pour chaque ».",
+      "help": "Exécute « À chaque fois » une fois pour chaque joueur qui correspond, puis « Ensuite ». « Qui » et « Équipe » peuvent être branchés (une variable, un « Sélectionner ») ; « Uniquement ceux-ci » parcourt plutôt une liste de joueurs (« Joueurs dans un rayon »…). « Arrêter » stoppe avant la fin. Pour une liste à toi, utilise « Tableaux > Pour chaque ».",
       "more": "Exécute « À chaque fois » une fois pour chaque joueur qui correspond, puis « Ensuite ». Le pin « Joueur » est le joueur en cours dans « À chaque fois ». « Qui » suit le réglage du nœud tant que rien n'y est branché (une variable de l'enum Qui, un « Sélectionner ») ; « Équipe », quand il est branché, décide à la place. Pour une liste que tu as faite toi-même, utilise « Tableaux > Pour chaque ».",
       "cost": "32 joueurs au plus, donc c'est léger. Dans un « Répéter » qui tourne souvent, ça finit par compter.",
       "example": "Quand un round commence, « Pour chaque joueur » s'exécute et son résultat est affiché.",
@@ -2328,7 +2328,7 @@
         },
         "only": {
           "label": "Uniquement ceux-ci",
-          "help": "Parcourt ces joueurs au lieu de chercher (depuis « Joueurs dans un rayon », une variable...). Les joueurs partis sont ignorés."
+          "help": "Parcourt ces joueurs au lieu de chercher (depuis « Joueurs dans un rayon », une variable…). Les joueurs partis sont ignorés."
         }
       },
       "out": {
@@ -2386,7 +2386,7 @@
         },
         "only": {
           "label": "Uniquement ceux-ci",
-          "help": "Parcourt ces entités au lieu de chercher (depuis « Chercher des entités », « Entités dans un rayon »...). Celles qui ont été supprimées sont ignorées."
+          "help": "Parcourt ces entités au lieu de chercher (depuis « Chercher des entités », « Entités dans un rayon »…). Celles qui ont été supprimées sont ignorées."
         }
       },
       "out": {
@@ -2423,9 +2423,9 @@
       }
     },
     "flow~pick_player": {
-      "title": "Joueur au hasard",
+      "title": "Choisir un joueur au hasard",
       "help": "Choisit au hasard un joueur qui correspond (« Trouvé »), ou exécute « Aucun ». « Qui » et « Équipe » peuvent être branchés ; « Uniquement ceux-ci » choisit plutôt dans une liste de joueurs.",
-      "example": "Quand un round commence, « Joueur au hasard » s'exécute et son résultat est affiché.",
+      "example": "Quand un round commence, « Choisir un joueur au hasard » s'exécute et son résultat est affiché.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
@@ -2476,9 +2476,9 @@
       }
     },
     "flow~pick_entity": {
-      "title": "Entité au hasard",
+      "title": "Choisir une entité au hasard",
       "help": "Choisit au hasard une entité d'un type ou portant un nom (« Trouvé »), ou exécute « Aucun ». Le type ou le nom peut être branché ; « Uniquement ceux-ci » choisit plutôt dans une liste d'entités.",
-      "example": "Quand un round commence, « Entité au hasard » s'exécute et son résultat est affiché.",
+      "example": "Quand un round commence, « Choisir une entité au hasard » s'exécute et son résultat est affiché.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
@@ -2570,7 +2570,7 @@
     },
     "player~add_money": {
       "title": "Donner de l'argent",
-      "help": "Donne de l'argent (ou en retire, avec un moins) ; il reste entre 0 et 16000.",
+      "help": "Donne de l'argent (ou en retire, avec un moins) ; il reste entre 0 et 16 000.",
       "example": "Quand un joueur apparaît, « Donner de l'argent » s'exécute.",
       "in": {
         "exec": {
@@ -2627,8 +2627,8 @@
           "help": "Le joueur. Nécessite un câble."
         },
         "amount": {
-          "label": "Montant",
-          "help": "Montant : un nombre. Laisse vide pour utiliser la valeur réglée sur le nœud."
+          "label": "Quantité",
+          "help": "Quantité : un nombre. Laisse vide pour utiliser la valeur réglée sur le nœud."
         }
       },
       "out": {
@@ -2638,7 +2638,7 @@
       },
       "params": {
         "amount": {
-          "label": "Montant",
+          "label": "Quantité",
           "help": "Un nombre de -1000 à 1000. Un câble branché sur le pin du même nom est prioritaire."
         }
       }
@@ -2900,7 +2900,7 @@
     },
     "player~set_role": {
       "title": "Définir le rôle",
-      "help": "Donne à un joueur un rôle dans ce mode (traître, médecin...).",
+      "help": "Donne à un joueur un rôle dans ce mode (traître, médecin…).",
       "example": "Quand un joueur apparaît, « Définir le rôle » s'exécute.",
       "in": {
         "exec": {
@@ -4207,7 +4207,7 @@
         },
         "reason": {
           "label": "Raison de l'échec",
-          "help": "Raison de l'échec : pourquoi l'apparition a échoué (none, blocked, out of entity slots...)."
+          "help": "Raison de l'échec : pourquoi l'apparition a échoué (none, blocked, out of entity slots…)."
         }
       },
       "params": {
@@ -4339,7 +4339,7 @@
         },
         "reason": {
           "label": "Raison de l'échec",
-          "help": "Raison de l'échec : pourquoi l'apparition a échoué (none, blocked, out of entity slots...)."
+          "help": "Raison de l'échec : pourquoi l'apparition a échoué (none, blocked, out of entity slots…)."
         }
       },
       "params": {
@@ -4402,7 +4402,7 @@
     },
     "proj~spawn": {
       "title": "Créer un projectile",
-      "help": "Tire un modèle ou un sprite (chargé avec la map). D'où : « À la position », sinon « Sur l'entité » (les yeux d'un joueur) décalé de « Décalage local » selon son propre avant, sa droite et son haut (16 vers l'avant quand rien n'y est branché), sinon les yeux du propriétaire. Dans quelle direction : « Direction », sinon « Rotation », sinon la direction où regarde « Sur l'entité » (ou le propriétaire) quand « Orienter comme Sur l'entité » est activé, tournée de « Décalage de rotation » ; « Vélocité », quand elle est branchée, fixe directement le mouvement. « Gravité » 0 vole tout droit ; 1 tombe comme une grenade. « Rebonds » : sur les murs avant de s'arrêter. « Dégâts » : à ce qu'il touche, ou à tout ce qui est dans « Rayon » (moins loin du centre avec « Atténuation »). Les kills comptent pour le propriétaire. « À l'impact » s'exécute plus tard pour ce projectile uniquement, avec ce qu'il a touché (à chaque rebond aussi) ; « À expiration » quand son temps est écoulé. 64 au plus en vol ; un nouveau round les efface. Si l'endroit est bloqué (le Spawn Collision Handling d'Unreal) : Toujours faire apparaître, ignorer les collisions (Always Spawn d'Unreal : il peut rester coincé) ; Essayer un endroit proche, mais toujours faire apparaître (Adjust If Possible But Always Spawn) ; Essayer un endroit proche, ne pas faire apparaître si encore bloqué (Adjust If Possible But Don't Spawn If Colliding) ; Ne pas faire apparaître si bloqué (Do Not Spawn) ; ou Réessayer toutes les N secondes, jusqu'à M essais (0 : jusqu'à ce que la place soit libre). « Proche » veut dire dans la limite de la distance max ; « Déplacé » indique qu'il a été déplacé. Sorties : « Ensuite » continue tout de suite ; « Apparu » une fois qu'il existe, « Échec » quand il abandonne (avec « Réessayer », ils peuvent arriver plus tard) ; « Entité », « Réussite », « Déplacé » et « Raison de l'échec » (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) te permettent de prévoir une solution de repli, comme un autre endroit.",
+      "help": "Tire un modèle ou un sprite (chargé avec la map). D'où : « À la position », sinon « Sur l'entité » (les yeux d'un joueur) décalé de « Décalage local » selon son propre avant, sa droite et son haut (16 vers l'avant quand rien n'y est branché), sinon les yeux du propriétaire. Dans quelle direction : « Direction », sinon « Rotation », sinon la direction où regarde « Sur l'entité » (ou le propriétaire) quand « Orienter comme Sur l'entité » est activé, tournée de « Décalage de rotation » ; « Vélocité », quand elle est branchée, fixe directement le mouvement. « Gravité » 0 vole tout droit ; 1 tombe comme une grenade. « Rebonds » : sur les murs avant de s'arrêter. « Dégâts » : à ce qu'il touche, ou à tout ce qui est dans « Rayon » (moins fort en s'éloignant du centre avec « Atténuation »). Les kills comptent pour le propriétaire. « À l'impact » s'exécute plus tard pour ce projectile uniquement, avec ce qu'il a touché (à chaque rebond aussi) ; « À expiration » quand son temps est écoulé. 64 au plus en vol ; un nouveau round les efface. Si l'endroit est bloqué (le Spawn Collision Handling d'Unreal) : Toujours faire apparaître, ignorer les collisions (Always Spawn d'Unreal : il peut rester coincé) ; Essayer un endroit proche, mais toujours faire apparaître (Adjust If Possible But Always Spawn) ; Essayer un endroit proche, ne pas faire apparaître si encore bloqué (Adjust If Possible But Don't Spawn If Colliding) ; Ne pas faire apparaître si bloqué (Do Not Spawn) ; ou Réessayer toutes les N secondes, jusqu'à M essais (0 : jusqu'à ce que la place soit libre). « Proche » veut dire dans la limite de la distance max ; « Déplacé » indique qu'il a été déplacé. Sorties : « Ensuite » continue tout de suite ; « Apparu » une fois qu'il existe, « Échec » quand il abandonne (avec « Réessayer », ils peuvent arriver plus tard) ; « Entité », « Réussite », « Déplacé » et « Raison de l'échec » (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) te permettent de prévoir une solution de repli, comme un autre endroit.",
       "example": "Quand un round commence, « Créer un projectile » s'exécute et son résultat est affiché.",
       "in": {
         "exec": {
@@ -4519,7 +4519,7 @@
         },
         "reason": {
           "label": "Raison de l'échec",
-          "help": "Raison de l'échec : pourquoi l'apparition a échoué (none, blocked, out of entity slots...)."
+          "help": "Raison de l'échec : pourquoi l'apparition a échoué (none, blocked, out of entity slots…)."
         }
       },
       "params": {
@@ -4642,7 +4642,7 @@
         },
         "zone": {
           "label": "Zone touchée",
-          "help": "Zone touchée : où le coup a porté (head, chest, stomach...)."
+          "help": "Zone touchée : où le coup a porté (head, chest, stomach…)."
         }
       }
     },
@@ -4988,7 +4988,7 @@
     },
     "br~lobby": {
       "title": "Lobby d'escouades",
-      "help": "Un lobby de quelques secondes où les gens forment des équipes (en écrivant /squad) ; ensuite les escouades sont complétées (« Lobby terminé »). 0 : les compléter tout de suite.",
+      "help": "Un lobby de quelques secondes où les gens forment des escouades (en écrivant /squad) ; ensuite les escouades sont complétées (« Lobby terminé »). 0 : les compléter tout de suite.",
       "example": "Quand un round commence, « Lobby d'escouades » s'exécute.",
       "in": {
         "exec": {
@@ -5013,7 +5013,7 @@
     },
     "br~squad_size": {
       "title": "Taille des escouades",
-      "help": "Définit la taille des escouades : 1 solo, 2 duos, 4 escouades...",
+      "help": "Définit la taille des escouades : 1 solo, 2 duos, 4 escouades…",
       "example": "Quand un round commence, « Taille des escouades » s'exécute.",
       "in": {
         "exec": {
@@ -5478,7 +5478,7 @@
     },
     "game~time": {
       "title": "Temps de jeu",
-      "help": "Les secondes écoulées depuis le début de la map (pour chronométrer : garde-la dans une variable, compare plus tard).",
+      "help": "Le nombre de secondes écoulées depuis le début de la map (pour chronométrer : garde-le dans une variable, compare plus tard).",
       "example": "Quand un round commence, « Temps de jeu » est lu et affiché dans la console du serveur.",
       "out": {
         "out": {
@@ -6336,7 +6336,7 @@
     },
     "player~weapon_held": {
       "title": "Arme en main",
-      "help": "L'arme que le joueur a en main (ak47, knife...).",
+      "help": "L'arme que le joueur a en main (ak47, knife…).",
       "example": "Quand un joueur apparaît, « Arme en main » est lu et affiché dans la console du serveur.",
       "in": {
         "player": {
@@ -6351,7 +6351,7 @@
         },
         "weapon": {
           "label": "Type d'arme",
-          "help": "Type d'arme : une arme (ak47, awp, knife...)."
+          "help": "Type d'arme : une arme (ak47, awp, knife…)."
         }
       }
     },
@@ -6530,7 +6530,7 @@
     },
     "player~by_steam": {
       "title": "Joueur par Steam ID",
-      "help": "Le joueur connecté qui a ce Steam ID (STEAM_0:1:2345, tel que « Steam ID » le donne), ou personne ; « Trouvé » indique lequel. La casse et le chiffre STEAM_0 / STEAM_1 n'ont pas d'importance (c'est le même joueur dans les deux cas). Les bots et les joueurs en LAN n'ont pas de Steam ID.",
+      "help": "Le joueur connecté qui a ce Steam ID (STEAM_0:1:2345, tel que « Steam ID » le donne), ou personne ; « Trouvé » indique s'il a été trouvé. La casse et le chiffre STEAM_0 / STEAM_1 n'ont pas d'importance (c'est le même joueur dans les deux cas). Les bots et les joueurs en LAN n'ont pas de Steam ID.",
       "example": "Quand un round commence, « Joueur par Steam ID » est lu et affiché dans la console du serveur.",
       "in": {
         "id": {
@@ -7279,9 +7279,9 @@
       }
     },
     "player~gag": {
-      "title": "Gag du chat",
+      "title": "Couper le chat",
       "help": "Le chat du joueur n'est plus affiché pendant quelques secondes (0 : jusqu'à la fin de la map).",
-      "example": "Quand un joueur apparaît, « Gag du chat » s'exécute.",
+      "example": "Quand un joueur apparaît, « Couper le chat » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
@@ -7489,7 +7489,7 @@
         },
         "reason": {
           "label": "Raison de l'échec",
-          "help": "Raison de l'échec : pourquoi l'apparition a échoué (none, blocked, out of entity slots...)."
+          "help": "Raison de l'échec : pourquoi l'apparition a échoué (none, blocked, out of entity slots…)."
         }
       },
       "params": {
@@ -7802,7 +7802,7 @@
     },
     "msg~status_icon": {
       "title": "Icône d'état",
-      "help": "Affiche, fait clignoter ou masque une des icônes d'état du HUD du jeu (le caddie de la zone d'achat, la C4, le kit de désamorçage, la zone de sauvetage...) pour un joueur ou pour tout le monde (sans « Joueur »), dans une couleur. Uniquement les icônes que le jeu de chaque joueur possède (son hud.txt) : pour tes propres images, utilise « Marqueur d'objectif » ou « Afficher un texte HUD ». « Jusqu'à la mort » : elle disparaît quand il meurt ou part.",
+      "help": "Affiche, fait clignoter ou masque une des icônes d'état du HUD du jeu (le caddie de la zone d'achat, la C4, le kit de désamorçage, la zone de sauvetage…) pour un joueur ou pour tout le monde (sans « Joueur »), dans une couleur. Uniquement les icônes que le jeu de chaque joueur possède (son hud.txt) : pour tes propres images, utilise « Marqueur d'objectif » ou « Afficher un texte HUD ». « Jusqu'à la mort » : elle disparaît quand il meurt ou part.",
       "example": "Quand un round commence, « Icône d'état » s'exécute.",
       "in": {
         "exec": {
@@ -8530,13 +8530,13 @@
       "out": {
         "out": {
           "label": "Type",
-          "help": "Type : un type d'entité (joueur, bot, créature, PNJ...)."
+          "help": "Type : un type d'entité (joueur, bot, créature, PNJ…)."
         }
       }
     },
     "ent~comp_kind": {
       "title": "Type de composant",
-      "help": "Casting : quel type de composant de mode de jeu est l'entité, sous forme de l'enum intégré Type de composant (point de capture, boutique, barricade, porte minutée...), ou Aucun. Branche-le sur « Switch sur enum » pour une sortie par type.",
+      "help": "Casting : quel type de composant de mode de jeu est l'entité, sous forme de l'enum intégré Type de composant (point de capture, boutique, barricade, porte minutée…), ou Aucun. Branche-le sur « Switch sur enum » pour une sortie par type.",
       "in": {
         "in": {
           "label": "Entité",
@@ -8552,7 +8552,7 @@
     },
     "ent~is_component": {
       "title": "Est un composant ?",
-      "help": "Casting : l'entité est-elle un composant de mode de jeu (n'importe lequel, ou d'un type : un point de capture, une boutique, une barricade...) ?",
+      "help": "Casting : l'entité est-elle un composant de mode de jeu (n'importe lequel, ou d'un type : un point de capture, une boutique, une barricade…) ?",
       "example": "Quand un round commence, « Est un composant ? » est lu et affiché dans la console du serveur.",
       "in": {
         "in": {
@@ -8588,7 +8588,7 @@
             "ls_moving_platform": "Plateforme mobile",
             "ls_timed_door": "Porte minutée",
             "ls_wave_spawner": "Spawner de vagues",
-            "ls_safe_zone": "Zone sûre",
+            "ls_safe_zone": "Zone de sécurité",
             "ls_zone_shrinker": "Zone qui rétrécit",
             "ls_damage_zone": "Zone de dégâts",
             "ls_weapon_spawner": "Spawner d'armes",
@@ -8992,9 +8992,9 @@
       }
     },
     "bots~layer": {
-      "title": "Bots : niveau préféré",
-      "help": "Les bots cherchent du loot et tiennent leur position sur ce niveau de la map : en dessous (tunnels, sous-sols), la surface, ou en hauteur (toits, crêtes) ; ou de nouveau à leur choix. Influence de la personnalité : 0, ils obéissent à la lettre ; 50, comme d'habitude ; 100, la personnalité et le niveau de chaque bot décident (un prudent peut refuser une mission risquée, un lent commence plus tard).",
-      "example": "Quand un round commence, « Bots : niveau préféré » s'exécute.",
+      "title": "Bots : étage préféré",
+      "help": "Les bots cherchent du loot et tiennent leur position à cet étage de la map : en dessous (tunnels, sous-sols), en surface, ou en hauteur (toits, crêtes) ; ou de nouveau à leur choix. Influence de la personnalité : 0, ils obéissent à la lettre ; 50, comme d'habitude ; 100, la personnalité et le niveau de chaque bot décident (un prudent peut refuser une mission risquée, un lent commence plus tard).",
+      "example": "Quand un round commence, « Bots : étage préféré » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
@@ -9030,7 +9030,7 @@
           "help": "Un nom, tel que la map ou le jeu le connaît (lettres, chiffres, _ . -)."
         },
         "layer": {
-          "label": "Niveau",
+          "label": "Étage",
           "help": "Au choix : En dessous, Surface, En hauteur, À leur choix.",
           "choices": {
             "below": "En dessous",
@@ -9408,7 +9408,7 @@
     },
     "bot~skill": {
       "title": "Nature du bot",
-      "help": "La nature d'un bot, telle que le cerveau des bots la joue : Niveau, Agressivité, Jeu d'équipe et Avidité (0-100) et son style de jeu (rusher, lurker, prudent, campeur...). Les humains donnent 0 et vide.",
+      "help": "La nature d'un bot, telle que le cerveau des bots la joue : Niveau, Agressivité, Jeu d'équipe et Avidité (0-100) et son style de jeu (rusher, lurker, prudent, campeur…). Pour les humains : 0 et vide.",
       "example": "Quand un joueur apparaît, « Nature du bot » est lu et affiché dans la console du serveur.",
       "in": {
         "bot": {
@@ -9492,7 +9492,7 @@
     },
     "comp~load_pack": {
       "title": "Charger un pack de map",
-      "help": "Charge le pack de map d'un autre mode pour cette map (configs/gamemodes/components/<map>.<pack>.ini) : br, laststand...",
+      "help": "Charge le pack de map d'un autre mode pour cette map (configs/gamemodes/components/<map>.<pack>.ini) : br, laststand…",
       "example": "Quand un round commence, « Charger un pack de map » s'exécute.",
       "in": {
         "exec": {
@@ -9630,9 +9630,9 @@
       }
     },
     "comp~respawn_at": {
-      "title": "Réapparaître au point",
+      "title": "Faire réapparaître au point",
       "help": "Ramène un joueur mort à un point de respawn (ls_respawn_point), ou y déplace un joueur vivant.",
-      "example": "Quand un joueur apparaît, « Réapparaître au point » s'exécute.",
+      "example": "Quand un joueur apparaît, « Faire réapparaître au point » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
@@ -9687,7 +9687,7 @@
     "event~player_about_hurt": {
       "title": "Joueur sur le point d'être blessé",
       "help": "S'exécute juste avant qu'un joueur prenne des dégâts. Bloque, multiplie ou définis les dégâts ici (ils s'appliquent juste après ce flux).",
-      "more": "S'exécute avant que les dégâts ne tombent, pour que les nœuds de dégâts qui suivent puissent les multiplier ou les bloquer.",
+      "more": "S'exécute avant que les dégâts ne s'appliquent, pour que les nœuds de dégâts qui suivent puissent les multiplier ou les bloquer.",
       "cost": "S'exécute à chaque coup. Garde ce qui suit léger.",
       "example": "« Joueur sur le point d'être blessé » affiche dans la console du serveur ce qu'il renvoie.",
       "out": {
@@ -9720,11 +9720,11 @@
         },
         "zone": {
           "label": "Zone touchée",
-          "help": "Zone touchée : où le coup a porté (head, chest, stomach...)."
+          "help": "Zone touchée : où le coup a porté (head, chest, stomach…)."
         },
         "dmg_kind": {
           "label": "Type de dégâts",
-          "help": "Type de dégâts : la nature des dégâts (shot, slash, blast, burn, fall...)."
+          "help": "Type de dégâts : la nature des dégâts (shot, slash, blast, burn, fall…)."
         }
       }
     },
@@ -10138,8 +10138,8 @@
           "help": "Le joueur. Nécessite un câble."
         },
         "amount": {
-          "label": "Montant",
-          "help": "Montant : un nombre. Laisse vide pour utiliser la valeur réglée sur le nœud."
+          "label": "Quantité",
+          "help": "Quantité : un nombre. Laisse vide pour utiliser la valeur réglée sur le nœud."
         }
       },
       "out": {
@@ -10153,7 +10153,7 @@
           "help": "Un nom, tel que la map ou le jeu le connaît (lettres, chiffres, _ . -)."
         },
         "amount": {
-          "label": "Montant",
+          "label": "Quantité",
           "help": "Un nombre de -100000 à 100000. Un câble branché sur le pin du même nom est prioritaire."
         }
       }
@@ -10472,7 +10472,7 @@
     },
     "flow~flipflop": {
       "title": "Bascule",
-      "help": "Va vers A, puis B, puis de nouveau A... « Est A » indique lequel vient d'être fait.",
+      "help": "Va vers A, puis B, puis de nouveau A… « Est A » indique lequel vient d'être fait.",
       "example": "Quand un round commence, « Bascule » s'exécute et son résultat est affiché.",
       "in": {
         "exec": {
@@ -10496,7 +10496,7 @@
     },
     "flow~for_loop": {
       "title": "Boucle For",
-      "help": "Exécute « Corps de boucle » une fois pour chaque nombre de « Premier » à « Dernier » (10000 fois au plus), puis « Terminé ».",
+      "help": "Exécute « Corps de boucle » une fois pour chaque nombre de « Premier » à « Dernier » (10 000 fois au plus), puis « Terminé ».",
       "cost": "Chaque tour exécute tout ce qui est branché sur « Corps de boucle ». Des milliers de tours d'un coup peuvent bloquer le serveur un instant.",
       "example": "Quand un round commence, « Boucle For » s'exécute et son résultat est affiché.",
       "in": {
@@ -10963,7 +10963,7 @@
     },
     "creature~type": {
       "title": "Type de créature",
-      "help": "Le type d'une créature (zombie, runner...) ; vide pour tout le reste.",
+      "help": "Le type d'une créature (zombie, runner…) ; vide pour tout le reste.",
       "example": "Quand un round commence, « Type de créature » est lu et affiché dans la console du serveur.",
       "in": {
         "creature": {
@@ -10980,7 +10980,7 @@
     },
     "creature~idle_for": {
       "title": "Immobile depuis",
-      "help": "Les secondes depuis lesquelles une créature est immobile (bougé de moins de 32 unités). Compté une fois par seconde.",
+      "help": "Le nombre de secondes depuis lequel une créature est immobile (déplacée de moins de 32 unités). Compté une fois par seconde.",
       "example": "Quand un round commence, « Immobile depuis » est lu et affiché dans la console du serveur.",
       "in": {
         "creature": {
@@ -11488,7 +11488,7 @@
     "timeline~play": {
       "title": "Timeline",
       "help": "Joue une Timeline (« Mon mode », « Timelines ») : des valeurs qui changent avec le temps (un nombre, une position, une couleur) et des événements à des moments précis. « Mise à jour » s'exécute à chaque tick pendant la lecture ; « Terminé » à la fin. Dans une fonction avec une entrée Joueur, chaque joueur a la sienne. Double-clique pour modifier ses pistes.",
-      "more": "Chaque clé indique comment la piste va vers la suivante : Linéaire, Constante (un niveau), Ease In, Ease Out, Ease In-Out, ou Personnalisée, où tu fais glisser les poignées de tangente de la clé pour façonner la courbe (Alt fait glisser un seul côté ; « Tangentes auto » les remet en place). Le plugin calcule les courbes avec quelques multiplications par tick, sans tables.",
+      "more": "Chaque clé indique comment la piste va vers la suivante : Linéaire, Constante (par paliers), Ease In, Ease Out, Ease In-Out, ou Personnalisée, où tu fais glisser les poignées de tangente de la clé pour façonner la courbe (Alt fait glisser un seul côté ; « Tangentes auto » les remet en place). Le plugin calcule les courbes avec quelques multiplications par tick, sans tables.",
       "cost": "Une Timeline dans une fonction avec une entrée Joueur s'exécute une fois par joueur : jusqu'à 32 copies, chacune avec 20 ticks par seconde au « Tick » par défaut.",
       "in": {
         "exec": {
@@ -11546,7 +11546,7 @@
       }
     },
     "timer~clear": {
-      "title": "Effacer le timer",
+      "title": "Arrêter le timer",
       "help": "Arrête un timer : le « Timer » d'un « Délai », « Répéter », « Compte à rebours », « Définir un timer par fonction » ou « Définir un timer par événement ».",
       "in": {
         "exec": {
@@ -12041,7 +12041,7 @@
     },
     "text~from": {
       "title": "En texte",
-      "help": "Une valeur en texte : un nombre, le nom d'un joueur, un vecteur, le nom d'une valeur d'enum...",
+      "help": "Une valeur en texte : un nombre, le nom d'un joueur, un vecteur, le nom d'une valeur d'enum…",
       "in": {
         "a": {
           "label": "Valeur",
@@ -12063,7 +12063,7 @@
     },
     "marker~find": {
       "title": "Chercher un marqueur",
-      "help": "Le marqueur de ce type dans la map (1er, 2e... dans l'ordre de la map ; les points d'un chemin dans leur ordre), où il se trouve, et si la map en a un.",
+      "help": "Le marqueur de ce type dans la map (1er, 2e… dans l'ordre de la map ; les points d'un chemin dans leur ordre), où il se trouve, et si la map en a un.",
       "in": {
         "n": {
           "label": "Lequel",
@@ -12090,7 +12090,7 @@
           "help": "À choisir parmi les éléments de ce mode."
         },
         "n": {
-          "label": "Lequel (1er, 2e...)",
+          "label": "Lequel (1er, 2e…)",
           "help": "Un nombre de 1 à 128. Un câble branché sur le pin du même nom est prioritaire."
         }
       }
@@ -12480,7 +12480,7 @@
     },
     "ent~distance": {
       "title": "Distance entre",
-      "help": "La distance entre deux choses : chacune une entité (un joueur, une créature...) ou un point.",
+      "help": "La distance entre deux choses : chacune une entité (un joueur, une créature…) ou un point.",
       "example": "Quand un round commence, « Distance entre » est lu et affiché dans la console du serveur.",
       "in": {
         "a": {
@@ -12521,7 +12521,7 @@
           "help": "Ou depuis le point : une position ou une direction (X, Y, Z). Facultatif."
         },
         "b": {
-          "label": "À",
+          "label": "Vers",
           "help": "Vers : une entité (un élément de la map). Facultatif."
         },
         "b_pos": {
@@ -12601,7 +12601,7 @@
     },
     "struct~make": {
       "title": "Créer une struct",
-      "help": "Une struct à partir de ses champs. Chaque champ est une valeur (un nombre, oui/non, du texte, un vecteur, une couleur, un fichier (modèle, sprite, son ou decal), un joueur, une entité ou un handle d'entité (PNJ, créature, projectile...), une équipe, un timer, un son en boucle ou un enum) ; pour une liste, un tableau de la struct.",
+      "help": "Une struct à partir de ses champs. Chaque champ est une valeur (un nombre, oui/non, du texte, un vecteur, une couleur, un fichier (modèle, sprite, son ou decal), un joueur, une entité ou un handle d'entité (PNJ, créature, projectile…), une équipe, un timer, un son en boucle ou un enum) ; pour une liste, un tableau de la struct.",
       "out": {
         "out": {
           "label": "Struct",
@@ -12620,7 +12620,7 @@
     },
     "struct~break": {
       "title": "Décomposer la struct",
-      "help": "Les champs d'une struct, chacun une valeur (un nombre, du texte, une couleur, un fichier, une entité ou un handle, un enum...).",
+      "help": "Les champs d'une struct, chacun une valeur (un nombre, du texte, une couleur, un fichier, une entité ou un handle, un enum…).",
       "in": {
         "in": {
           "label": "Struct",
@@ -12762,7 +12762,7 @@
     },
     "array~add": {
       "title": "Ajouter",
-      "help": "Ajoute un élément à la fin (un tableau contient 10000 éléments au plus).",
+      "help": "Ajoute un élément à la fin (un tableau contient 10 000 éléments au plus).",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
@@ -13843,8 +13843,8 @@
     },
     "in~pressed": {
       "title": "Touche pressée",
-      "help": "S'exécute quand un joueur appuie sur (ou relâche) une touche que le jeu connaît : tir, clic droit, utiliser, saut, accroupi, recharger, marcher ou une touche de déplacement. Ça arrive avec le ping du joueur, comme tout ce qu'il fait. « Seulement ce joueur » : branche un joueur (depuis une variable) pour n'écouter que lui. « Inclure les bots » : les bots appuient aussi sur des touches.",
-      "more": "Fonctionne pareil sur ton propre jeu, un serveur local et un serveur dédié Linux : le serveur voit une touche quand le jeu du joueur l'envoie, donc elle arrive avec son ping (l'appui d'un joueur à 100 ms apparaît environ 100 ms après). Uniquement les touches que le jeu a lui-même : tir, clic droit, utiliser, saut, accroupi, recharger, marcher et les touches de déplacement. Pour toute autre touche, utilise « Commande du joueur » (les joueurs y bindent la touche). « Inclure les bots » : les bots appuient aussi sur des touches (activé par défaut) ; décoche-le pour quelque chose que seuls les humains doivent déclencher.",
+      "help": "S'exécute quand un joueur appuie sur (ou relâche) une touche que le jeu connaît : tirer, clic droit, utiliser, sauter, s'accroupir, recharger, marcher ou une touche de déplacement. Ça arrive avec le ping du joueur, comme tout ce qu'il fait. « Seulement ce joueur » : branche un joueur (depuis une variable) pour n'écouter que lui. « Inclure les bots » : les bots appuient aussi sur des touches.",
+      "more": "Fonctionne pareil sur ton propre jeu, un serveur local et un serveur dédié Linux : le serveur voit une touche quand le jeu du joueur l'envoie, donc elle arrive avec son ping (l'appui d'un joueur à 100 ms apparaît environ 100 ms après). Uniquement les touches que le jeu a lui-même : tirer, clic droit, utiliser, sauter, s'accroupir, recharger, marcher et les touches de déplacement. Pour toute autre touche, utilise « Commande du joueur » (les joueurs y bindent la touche). « Inclure les bots » : les bots appuient aussi sur des touches (activé par défaut) ; décoche-le pour quelque chose que seuls les humains doivent déclencher.",
       "cost": "Une vérification des touches de chaque joueur à chaque frame du serveur, uniquement quand un mode a ce nœud ; le flux ne s'exécute qu'à l'appui.",
       "example": "« Touche pressée » affiche dans la console du serveur ce qu'il renvoie.",
       "in": {
@@ -13869,19 +13869,19 @@
       "params": {
         "button": {
           "label": "Touche",
-          "help": "Au choix : Tir (attaque), Attaque 2 (clic droit), Utiliser (E), Saut, S'accroupir, Recharger, Marcher (Maj), Avancer, Reculer, Gauche, Droite, N'importe laquelle.",
+          "help": "Au choix : Tirer (attaque), Attaque 2 (clic droit), Utiliser (E), Sauter, S'accroupir, Recharger, Marcher (Maj), Avancer, Reculer, Pas à gauche, Pas à droite, N'importe laquelle.",
           "choices": {
-            "attack": "Tir (attaque)",
+            "attack": "Tirer (attaque)",
             "attack2": "Attaque 2 (clic droit)",
             "use": "Utiliser (E)",
-            "jump": "Saut",
+            "jump": "Sauter",
             "duck": "S'accroupir",
             "reload": "Recharger",
             "walk": "Marcher (Maj)",
             "forward": "Avancer",
             "back": "Reculer",
-            "left": "Gauche",
-            "right": "Droite",
+            "left": "Pas à gauche",
+            "right": "Pas à droite",
             "any": "N'importe laquelle"
           }
         },
@@ -13919,19 +13919,19 @@
       "params": {
         "button": {
           "label": "Touche",
-          "help": "Au choix : Tir (attaque), Attaque 2 (clic droit), Utiliser (E), Saut, S'accroupir, Recharger, Marcher (Maj), Avancer, Reculer, Gauche, Droite.",
+          "help": "Au choix : Tirer (attaque), Attaque 2 (clic droit), Utiliser (E), Sauter, S'accroupir, Recharger, Marcher (Maj), Avancer, Reculer, Pas à gauche, Pas à droite.",
           "choices": {
-            "attack": "Tir (attaque)",
+            "attack": "Tirer (attaque)",
             "attack2": "Attaque 2 (clic droit)",
             "use": "Utiliser (E)",
-            "jump": "Saut",
+            "jump": "Sauter",
             "duck": "S'accroupir",
             "reload": "Recharger",
             "walk": "Marcher (Maj)",
             "forward": "Avancer",
             "back": "Reculer",
-            "left": "Gauche",
-            "right": "Droite"
+            "left": "Pas à gauche",
+            "right": "Pas à droite"
           }
         }
       }
@@ -14152,7 +14152,7 @@
     },
     "item~picked_up": {
       "title": "Objet ramassé",
-      "help": "S'exécute quand un joueur ramasse une arme ou un objet au sol (pas quand il en achète un ou que le mode le lui donne). « Objet » est son nom court : ak47, kevlar, hegrenade...",
+      "help": "S'exécute quand un joueur ramasse une arme ou un objet au sol (pas quand il en achète un ou que le mode le lui donne). « Objet » est son nom court : ak47, kevlar, hegrenade…",
       "more": "Les armes et grenades au sol (lâchées, ou l'armurerie d'une map), et l'armure de l'armurerie d'une map. Pas ce qui est acheté, donné par le mode, ou distribué au spawn.",
       "example": "« Objet ramassé » affiche dans la console du serveur ce qu'il renvoie.",
       "out": {
@@ -14785,7 +14785,7 @@
         },
         "reason": {
           "label": "Raison de l'échec",
-          "help": "Raison de l'échec : pourquoi l'apparition a échoué (none, blocked, out of entity slots...)."
+          "help": "Raison de l'échec : pourquoi l'apparition a échoué (none, blocked, out of entity slots…)."
         }
       },
       "params": {
@@ -14849,7 +14849,7 @@
     },
     "vol~is_overlapping": {
       "title": "Chevauche ?",
-      "help": "Cette entité (un joueur, une créature...) est-elle dans le volume de déclenchement en ce moment (et comptée par son filtre) ?",
+      "help": "Cette entité (un joueur, une créature…) est-elle dans le volume de déclenchement en ce moment (et comptée par son filtre) ?",
       "example": "Quand un round commence, « Chevauche ? » est lu et affiché dans la console du serveur.",
       "in": {
         "volume": {
@@ -14946,7 +14946,7 @@
     },
     "col~on_bullet": {
       "title": "Impact de balle",
-      "help": "S'exécute là où un tir arrive : le tireur, la position de l'impact, la normale de la surface, ce qui a été touché (une entité, ou le monde), l'arme et, sur un joueur, où (head, chest...). Au plus une fois par tireur toutes les N secondes (les armes automatiques et les fusils à pompe le submergeraient).",
+      "help": "S'exécute là où un tir arrive : le tireur, la position de l'impact, la normale de la surface, ce qui a été touché (une entité, ou le monde), l'arme et, sur un joueur, où (head, chest…). Au plus une fois par tireur toutes les N secondes (les armes automatiques et les fusils à pompe le submergeraient).",
       "example": "« Impact de balle » affiche dans la console du serveur ce qu'il renvoie.",
       "out": {
         "then": {
@@ -15089,7 +15089,7 @@
     },
     "damage~deal": {
       "title": "Infliger des dégâts",
-      "help": "Blesse un joueur ou n'importe quelle entité qui peut l'être (un objet cassable, un PNJ, une créature) de « Montant », comme si « Attaquant » l'avait fait : les kills, le kill feed, les scores et « Joueur blessé » / « Joueur tué » comptent comme d'habitude. Sans « Attaquant » : c'est le monde. « Type » est ce que ça compte comme (une brûlure, une chute...) ; « Zone touchée » est l'endroit (un coup à la tête apparaît comme un headshot dans le kill feed ; le montant n'est pas multiplié). L'armure en absorbe sa part sauf avec « Ignorer l'armure ».",
+      "help": "Blesse un joueur ou n'importe quelle entité qui peut l'être (un objet cassable, un PNJ, une créature) de « Quantité », comme si « Attaquant » l'avait fait : les kills, le kill feed, les scores et « Joueur blessé » / « Joueur tué » comptent comme d'habitude. Sans « Attaquant » : c'est le monde. « Type » est ce que ça compte comme (une brûlure, une chute…) ; « Zone touchée » est l'endroit (un coup à la tête apparaît comme un headshot dans le kill feed ; la quantité n'est pas multipliée). L'armure en absorbe sa part sauf avec « Ignorer l'armure ».",
       "example": "Quand un round commence, « Infliger des dégâts » s'exécute.",
       "in": {
         "exec": {
@@ -15104,8 +15104,8 @@
           "help": "Attaquant : un joueur. Facultatif."
         },
         "amount": {
-          "label": "Montant",
-          "help": "Montant : un nombre. Laisse vide pour utiliser la valeur réglée sur le nœud."
+          "label": "Quantité",
+          "help": "Quantité : un nombre. Laisse vide pour utiliser la valeur réglée sur le nœud."
         }
       },
       "out": {
@@ -15115,7 +15115,7 @@
       },
       "params": {
         "amount": {
-          "label": "Montant",
+          "label": "Quantité",
           "help": "Un nombre de 0 à 10000. Un câble branché sur le pin du même nom est prioritaire."
         },
         "kind": {
@@ -15959,9 +15959,9 @@
       }
     },
     "msg~radio": {
-      "title": "Message radio",
-      "help": "Joue une des lignes radio ou des annonces du jeu pour un joueur, une équipe ou tout le monde, avec le texte radio dans le chat (de la part de « De », si un joueur est branché). Uniquement les sons du jeu : rien à charger.",
-      "example": "Quand un round commence, « Message radio » s'exécute.",
+      "title": "Jouer un message radio",
+      "help": "Joue une des lignes radio ou des annonces du jeu pour un joueur, une équipe ou tout le monde, avec le texte radio dans le chat (au nom du joueur branché sur « De », s'il y en a un). Uniquement les sons du jeu : rien à charger.",
+      "example": "Quand un round commence, « Jouer un message radio » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
@@ -16035,9 +16035,9 @@
       }
     },
     "player~in_zone": {
-      "title": "Dans une zone de la map",
+      "title": "Dans une zone de la map ?",
       "help": "Un joueur est-il en ce moment dans une des zones de la map : une zone d'achat, un site de bombe, une zone de sauvetage des otages, une zone d'évasion ou une zone de sécurité VIP (celles de la map, telles que le jeu les voit).",
-      "example": "Quand un joueur apparaît, « Dans une zone de la map » est lu et affiché dans la console du serveur.",
+      "example": "Quand un joueur apparaît, « Dans une zone de la map ? » est lu et affiché dans la console du serveur.",
       "in": {
         "player": {
           "label": "Joueur",
@@ -16227,7 +16227,7 @@
         },
         "finished": {
           "label": "Terminé",
-          "help": "S'exécute quand elle atteint la fin."
+          "help": "S'exécute quand il atteint la fin."
         },
         "failed": {
           "label": "Échec",
@@ -16518,7 +16518,7 @@
     },
     "hostage~stop": {
       "title": "Otage : s'arrêter",
-      "help": "Fait arrêter un otage de suivre et attendre là où il est.",
+      "help": "L'otage arrête de suivre et attend là où il est.",
       "example": "Quand un round commence, « Otage : s'arrêter » s'exécute.",
       "in": {
         "exec": {
@@ -17027,7 +17027,7 @@
     },
     "fx~decal": {
       "title": "Poser un decal",
-      "help": "Pose un decal (une brûlure, du sang, un impact de balle...) sur la surface la plus proche d'une position : il regarde dans six directions depuis le point dans la limite de « Portée » et peint le mur, le sol ou le plafond le plus proche, ou une porte qu'il touche. Les decals du jeu ; ils s'effacent comme n'importe quel decal.",
+      "help": "Pose un decal (une brûlure, du sang, un impact de balle…) sur la surface la plus proche d'une position : il regarde dans six directions depuis le point dans la limite de « Portée » et peint le mur, le sol ou le plafond le plus proche, ou une porte qu'il touche. Les decals du jeu ; ils s'effacent comme n'importe quel decal.",
       "example": "Quand un round commence, « Poser un decal » s'exécute.",
       "in": {
         "exec": {
@@ -17591,7 +17591,7 @@
         },
         "reason": {
           "label": "Raison de l'échec",
-          "help": "Raison de l'échec : pourquoi l'apparition a échoué (none, blocked, out of entity slots...)."
+          "help": "Raison de l'échec : pourquoi l'apparition a échoué (none, blocked, out of entity slots…)."
         }
       },
       "params": {
@@ -17742,7 +17742,7 @@
         },
         "reason": {
           "label": "Raison de l'échec",
-          "help": "Raison de l'échec : pourquoi l'apparition a échoué (none, blocked, out of entity slots...)."
+          "help": "Raison de l'échec : pourquoi l'apparition a échoué (none, blocked, out of entity slots…)."
         }
       },
       "params": {
@@ -18029,7 +18029,7 @@
     },
     "random~chance": {
       "title": "Probabilité",
-      "help": "Oui « Pourcentage » % du temps (un nouveau tirage à chaque calcul).",
+      "help": "Oui dans « Pourcentage » % des cas (un nouveau tirage à chaque calcul).",
       "example": "Quand un round commence, « Probabilité » est lu et affiché dans la console du serveur.",
       "in": {
         "pct": {
@@ -19429,9 +19429,9 @@
       }
     },
     "spatial~free_spot": {
-      "title": "Place libre près de",
+      "title": "Chercher une place libre près de",
       "help": "Un endroit près d'un point où un joueur (ou la taille choisie) tient : le point lui-même s'il est libre, sinon le plus proche qui l'est, en cercles autour, jusqu'à « Distance max » (au plus le nombre d'essais du paramètre « Limites » du mode, 64 au départ). « Trouvé » vaut non quand il n'y en a pas (« Position » est alors le point).",
-      "example": "Quand un round commence, « Place libre près de » est lu et affiché dans la console du serveur.",
+      "example": "Quand un round commence, « Chercher une place libre près de » est lu et affiché dans la console du serveur.",
       "in": {
         "pos": {
           "label": "Près de",
@@ -19484,10 +19484,10 @@
       "params": {
         "source": {
           "label": "Source",
-          "help": "Au choix : AMX Mod X (en, de...), Le jeu (english...).",
+          "help": "Au choix : AMX Mod X (en, de…), Le jeu (english…).",
           "choices": {
-            "amxx": "AMX Mod X (en, de...)",
-            "game": "Le jeu (english...)"
+            "amxx": "AMX Mod X (en, de…)",
+            "game": "Le jeu (english…)"
           }
         }
       }
@@ -19758,7 +19758,7 @@
         },
         "t": {
           "label": "Quantité",
-          "help": "Montant : un nombre. Laisse vide pour utiliser la valeur réglée sur le nœud."
+          "help": "Quantité : un nombre. Laisse vide pour utiliser la valeur réglée sur le nœud."
         }
       },
       "out": {
@@ -19878,7 +19878,7 @@
     },
     "asset~decal": {
       "title": "Decal",
-      "help": "Un type de decal du decals.wad du jeu (impact de balle, brûlure, sang...) : garde-le dans une variable ou un tableau, et branche-le sur « Poser un decal », qui en choisit un de ce type.",
+      "help": "Un type de decal du decals.wad du jeu (impact de balle, brûlure, sang…) : garde-le dans une variable ou un tableau, et branche-le sur « Poser un decal », qui en choisit un de ce type.",
       "out": {
         "out": {
           "label": "Decal",

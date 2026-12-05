@@ -1,6 +1,6 @@
 {
   "admins": {
-    "bansForASetTime": "Les bans à durée limitée nécessitent que le jeu tourne. Un ban définitif fonctionne à tout moment.",
+    "bansForASetTime": "Les bans temporaires nécessitent que le jeu tourne. Un ban définitif fonctionne à tout moment.",
     "couldntRead": "Impossible de lire {{kind}} ({{reason}}).",
     "couldntReadTheServersUsers": "Impossible de lire le users.ini du serveur ({{reason}}).",
     "couldntSaveTheAdminList": "Impossible d'enregistrer la liste des admins ({{reason}}).",
@@ -20,7 +20,7 @@
     "theGameDidntAcceptLoner": "Le jeu n'a pas accepté le mot de passe console de Loner-Strike. Redémarre la map une fois."
   },
   "appApi": {
-    "checkForUpdatesFirst": "Recherche d'abord les mises à jour.",
+    "checkForUpdatesFirst": "Vérifie d'abord les mises à jour.",
     "closeCounterStrikeComputer": "Ferme Counter-Strike sur l'ordinateur, puis lance le jeu.",
     "closeCounterStrikeFirst": "Ferme d'abord Counter-Strike, puis réessaie.",
     "couldntCheckForUpdatesCheck": "Impossible de rechercher les mises à jour. Vérifie ta connexion internet.",
@@ -88,7 +88,7 @@
     "hltvIsntSetMachine": "HLTV n'est pas encore installé sur la machine : {{reason}}",
     "installRecordBackupDamaged": "Le registre d'installation de la sauvegarde est endommagé, les mods n'ont donc pas pu être remis en place.",
     "isntBackup": "Ce n'est pas dans la sauvegarde.",
-    "itSharedSomeListsAdmins": "Il partageait des listes (admins, bans...) avec d'autres serveurs. Le jeu {{game}} n'est pas celui qu'utilise l'app actuellement, elles n'ont donc pas été rajoutées : passe à ce jeu et reconfigure-les dans « Admins » si tu veux.",
+    "itSharedSomeListsAdmins": "Il partageait des listes (admins, bans…) avec d'autres serveurs. Le jeu {{game}} n'est pas celui qu'utilise l'app actuellement, elles n'ont donc pas été rajoutées : passe à ce jeu et reconfigure-les dans « Admins » si tu veux.",
     "leftOutAsYouChose": "Écarté, comme tu l'as choisi : {{skipped}}.",
     "lonerStrikesInstallRecordHere": "Le registre d'installation de Loner-Strike ici est endommagé, les mods n'ont donc pas pu être remis en place.",
     "lookingUpOnGamebanana": "Recherche de {{name}} sur GameBanana",
@@ -116,7 +116,7 @@
     "setUpGameComputer": "Installe d'abord le jeu sur cet ordinateur : les serveurs sont créés à partir de lui, et leurs plugins sont compilés avec.",
     "setupInstallsLs": "L'installation installe Loner-Strike depuis ses propres téléchargements vérifiés (les fichiers de programme qu'une sauvegarde n'apporte jamais).",
     "setupInstallsParts": "L'installation installe {{names}} depuis ses propres téléchargements vérifiés (les fichiers de programme qu'une sauvegarde n'apporte jamais).",
-    "sharedListsNotHere": "Il partageait des listes (admins, bans...) avec d'autres serveurs, mais aucun ici : il garde donc les siennes. Reconfigure le partage dans « Admins » si tu veux.",
+    "sharedListsNotHere": "Il partageait des listes (admins, bans…) avec d'autres serveurs, mais avec aucun d'ici : il garde donc les siennes. Reconfigure le partage dans « Admins » si tu veux.",
     "somethingElseIsBeingSet": "Une autre installation est en cours. Attends qu'elle se termine, puis restaure.",
     "stopFirstThenRestore": "Arrête d'abord {{name}}, puis restaure.",
     "thatsBeingRestoredAlready": "C'est déjà en cours de restauration.",
@@ -142,9 +142,9 @@
     "unknownTab": "Onglet inconnu."
   },
   "caps": {
-    "answerTooBig": "Trop volumineux ({{what}}) : {{max}} maximum.",
-    "fileTooBig": "Trop volumineux ({{what}}) : {{max}} maximum.",
-    "fileTooBigSize": "Trop volumineux ({{what}}) : {{size}}, pour {{max}} maximum.",
+    "answerTooBig": "Taille trop grande ({{what}}) : {{max}} maximum.",
+    "fileTooBig": "Taille trop grande ({{what}}) : {{max}} maximum.",
+    "fileTooBigSize": "Taille trop grande ({{what}}) : {{size}}, pour {{max}} maximum.",
     "thatCouldntBeOpened": "Impossible d'ouvrir l'élément ({{what}}).",
     "thatCouldntBeRead": "Impossible de lire l'élément ({{what}}).",
     "thatIsntAPictureLoner": "Ce n'est pas une image lisible par Loner-Strike. Utilise un fichier PNG, JPEG, BMP, TGA ou WebP.",
@@ -174,7 +174,7 @@
     }
   },
   "community": {
-    "aMuteCanLastA": "Une sanction de silence dure un an au plus. Choisis « jusqu'à levée » pour plus long.",
+    "aMuteCanLastA": "Un mute dure un an maximum. Choisis « jusqu'à levée » pour plus longtemps.",
     "couldntDeleteTheStatsFile": "Impossible de supprimer le fichier de stats ({{reason}}).",
     "couldntReadTheChatLog": "Impossible de lire le journal du chat du serveur ({{reason}}).",
     "couldntReadTheMutes": "Impossible de lire les mutes ({{reason}}).",
@@ -222,7 +222,7 @@
       "theAppsCopyOfLs": "La copie de ls-control de l'app ne correspond pas à sa somme de contrôle. Réinstaller l'app devrait régler le problème."
     },
     "applicantsSteamIDIsntOne": "Le SteamID du candidat ne peut pas être utilisé dans une invitation.",
-    "bothYouNeedSame": "Vous devez avoir la même version de Loner-Strike tous les deux (les deux premiers chiffres) pour partager un serveur. Le propriétaire a la {{version}}.",
+    "bothYouNeedSame": "Il vous faut la même version de Loner-Strike, au propriétaire et à toi (les deux premiers chiffres), pour partager un serveur. Le propriétaire a la version {{version}}.",
     "changeCantUndone": "Ce changement ne peut pas être annulé.",
     "changeIsntLogAny": "Ce changement n'est plus dans le journal.",
     "client": {
@@ -262,7 +262,7 @@
     "pickPort102465535": "Choisis un port de 1024 à 65535 qui n'est pas un port de jeu (27015 à 27020).",
     "playerIsntInGameAnyMore": "Ce joueur n'est plus en jeu.",
     "rules": {
-      "moderatorsBanMinuteDays": "Les modérateurs bannissent de 1 minute à 7 jours (10080 minutes).",
+      "moderatorsBanMinuteDays": "Les modérateurs bannissent de 1 minute à 7 jours (10 080 minutes).",
       "moderatorsBanMuteSteamid": "Ici, les modérateurs bannissent et rendent muet par SteamID (STEAM_0:1:12345). Pour un joueur en jeu, utilise la page « Joueurs ».",
       "moderatorsKickSlapAndSlay": "Ici, les modérateurs kickent, slappent et slayent par SteamID (STEAM_0:1:12345). Pour un joueur en jeu, utilise la page « Joueurs ».",
       "moderatorsSendCommandsWithoutQuotes": "Les modérateurs envoient les commandes sans guillemets.",
@@ -523,20 +523,20 @@
     "couldntReadTheServersFiles": "Impossible de lire les fichiers du serveur sur cette machine (il faut python3, que l'installation de Loner-Strike installe).",
     "couldntReadTheServersMaps": "Impossible de lire les maps du serveur sur cette machine (il faut python3, que l'installation de Loner-Strike installe).",
     "couldntWriteTheManifest": "Impossible d'écrire le manifeste ({{reason}}).",
-    "onlyLonerStrikesOwnServers": "Seuls les serveurs propres à Loner-Strike utilisent son miroir.",
+    "onlyLonerStrikesOwnServers": "Seuls les serveurs officiels de Loner-Strike utilisent son miroir.",
     "theServersGameFolderIsnt": "Le dossier du jeu du serveur n'est pas sur cette machine.",
     "unknownServer": "Serveur inconnu."
   },
   "game": {
-    "offline": "Aucun jeu chargé. Lances-en un depuis « Jouer ».",
+    "offline": "Aucune partie en cours. Lances-en une depuis « Jouer ».",
     "serverUsingGamesPort": "Le serveur « {{name}} » utilise le port de ton jeu ({{port}}). Arrête-le pour héberger depuis ton jeu.",
     "theGameIsRunningBut": "Le jeu tourne mais Loner-Strike n'y répond pas. Redémarre la map ; si ça ne suffit pas, ouvre « Mods » et clique sur « Réparer »."
   },
   "gamebanana": {
-    "installedFilesReplacingOriginalsCome_one": "{{name}} installé ({{count}} fichier, remplace {{replaced}} ; les originaux reviennent si tu le retires).",
-    "installedFilesReplacingOriginalsCome_other": "{{name}} installé ({{count}} fichiers, remplace {{replaced}} ; les originaux reviennent si tu le retires).",
-    "installedFiles_one": "{{name}} installé ({{count}} fichier).",
-    "installedFiles_other": "{{name}} installé ({{count}} fichiers)."
+    "installedFilesReplacingOriginalsCome_one": "Installé : {{name}} ({{count}} fichier, remplace {{replaced}} ; les originaux reviennent si tu le retires).",
+    "installedFilesReplacingOriginalsCome_other": "Installé : {{name}} ({{count}} fichiers, remplace {{replaced}} ; les originaux reviennent si tu le retires).",
+    "installedFiles_one": "Installé : {{name}} ({{count}} fichier).",
+    "installedFiles_other": "Installé : {{name}} ({{count}} fichiers)."
   },
   "hamguard": {
     "couldntKeepCopyHam": "Impossible de garder une copie du module Ham Sandwich présent ({{reason}}).",
@@ -719,7 +719,7 @@
     "couldntSave": "Impossible de l'enregistrer.",
     "couldntSaveTheBotCount": "Impossible d'enregistrer le nombre de bots ({{reason}}).",
     "isntOneSettings": "Ce n'est pas un de ses paramètres.",
-    "isntSettingHere": "Ce n'est pas un paramètre d'ici.",
+    "isntSettingHere": "Ce paramètre n'existe pas ici.",
     "nothingToChange": "Rien à changer.",
     "nothingToReset": "Rien à réinitialiser.",
     "thatModeIsntInstalled": "Ce mode n'est pas installé.",
@@ -958,7 +958,7 @@
   },
   "tools": {
     "assetimport": {
-      "addedToYourGame": "{{next}} ajouté à ton jeu.",
+      "addedToYourGame": "Ajouté à ton jeu : {{next}}.",
       "couldntReadTheFile": "Impossible de lire le fichier ({{reason}}).",
       "fileIsntMore": "Ce fichier n'existe plus.",
       "fileIsntProjectsFolder": "Ce fichier n'est pas dans le dossier du projet.",
@@ -976,7 +976,7 @@
       "tooManyFilesAtOnce": "Trop de fichiers à la fois."
     },
     "assets": {
-      "added": "{{path}} ajouté.",
+      "added": "Ajouté : {{path}}.",
       "addingTextures": "Ajout de {{file}} (textures : {{textures}}).",
       "addingTheGamesOwnFile": "Ajout de {{file}}. Le fichier d'origine du jeu est conservé et revient si tu le retires dans « Obtenir plus ».",
       "couldntCopyTheModel": "Impossible de copier le modèle : {{reason}}",
@@ -987,7 +987,7 @@
       "gameAlready": "Le jeu a déjà {{path}}.",
       "gameMoreOneApp": "Le jeu a plusieurs {{file}}, l'app ne sait donc pas lequel remplacer.",
       "modelsAddedHereRemoved": "Seuls les modèles ajoutés ici peuvent être retirés ici. Les autres se retirent dans « Obtenir plus ».",
-      "saved": "{{file}} enregistré.",
+      "saved": "Enregistré : {{file}}.",
       "thatFileOnlyHoldsAnother": "Ce fichier ne contient que les textures d'un autre modèle. Ajoute plutôt le modèle principal (sans le T).",
       "thatFilesNameHasCharacters": "Le nom de ce fichier contient des caractères inutilisables par le jeu. Renomme-le (lettres, chiffres, - et _) et réessaie.",
       "thatIsntAFile": "Ce n'est pas un fichier .{{ext}}.",
@@ -1149,7 +1149,7 @@
       "couldntNoteWhereItCame": "Impossible de noter sa provenance ({{reason}}).",
       "couldntSaveThePreview": "Impossible d'enregistrer l'aperçu ({{reason}}).",
       "downloadHasNoCreature": "Ce téléchargement ne contient aucune créature (creatures/creatures.ini).",
-      "madeOwnCopyShare": "{{name}} créé, ta propre copie de {{name2}}. Partage-le quand tu l'auras personnalisé.",
+      "madeOwnCopyShare": "Créé : {{name}}, ta propre copie de {{name2}}. Partage-la quand tu l'auras personnalisée.",
       "noTypeCalledCreatures": "Aucun type nommé {{name}} dans tes créatures. Enregistre-le d'abord dans le Studio de créatures."
     },
     "creaturepack": {
@@ -1190,7 +1190,7 @@
       "couldntSave": "Impossible d'enregistrer {{file}} : {{reason}}",
       "couldntTellWhichMap": "Impossible de savoir sur quelle map est le jeu.",
       "gameDoesntKnowSave": "Le jeu ne connaît pas encore {{kind}} : enregistre, puis clique d'abord sur « Appliquer au jeu ».",
-      "lastStandReadsLaststand": "Le Dernier rempart lit [laststand] au début de la map (les types qui y sont nommés sont chargés pour cette map).",
+      "lastStandReadsLaststand": "Le mode Dernier rempart lit [laststand] au début de la map (les types qui y sont nommés sont chargés pour cette map).",
       "notAModelPath": "Ce n'est pas un chemin de modèle.",
       "notInYourGamesFolders": "Pas dans les dossiers de ton jeu.",
       "notSaved": "Non enregistré : {{text}}",
@@ -1206,10 +1206,10 @@
     },
     "creaturesend": {
       "modeServerLoadsEvery": "Ce mode sur le serveur charge déjà tous les types.",
-      "removedFromServers_one": "Retiré de {{count}} serveur. Il s'en sert dès sa prochaine map.",
-      "removedFromServers_other": "Retiré de {{count}} serveurs. Ils s'en servent dès leur prochaine map.",
-      "sentToServers_one": "Envoyé à {{count}} serveur. Il s'en sert dès sa prochaine map.",
-      "sentToServers_other": "Envoyé à {{count}} serveurs. Ils s'en servent dès leur prochaine map.",
+      "removedFromServers_one": "Retiré de {{count}} serveur. Pris en compte dès sa prochaine map.",
+      "removedFromServers_other": "Retiré de {{count}} serveurs. Pris en compte dès leur prochaine map.",
+      "sentToServers_one": "Envoyé à {{count}} serveur. Disponible dès sa prochaine map.",
+      "sentToServers_other": "Envoyé à {{count}} serveurs. Disponible dès leur prochaine map.",
       "serverIsntListMore": "Ce serveur n'est plus dans ta liste."
     },
     "credits": {
@@ -1225,7 +1225,7 @@
       "couldntPrepareTheGame": "Impossible de préparer le jeu ({{reason}}).",
       "couldntRenameWhy": "Impossible de la renommer ({{reason}}).",
       "couldntShowTheFolder": "Impossible d'afficher le dossier ({{reason}}).",
-      "deleted": "{{name}} supprimée.",
+      "deleted": "Démo supprimée : {{name}}.",
       "demoRecordedIsntGame": "Cette démo a été enregistrée sur la map {{map}}, absente de ton jeu. Récupère d'abord cette map (« Maps » ou « Obtenir plus »), puis regarde-la.",
       "demosNameMapCant": "Le nom ou la map de cette démo ne peut pas servir de nom de fichier.",
       "gameAlreadyDifferentDemo": "Ton jeu a déjà une autre démo nommée {{name}}. Renomme d'abord l'une des deux.",
@@ -1624,7 +1624,7 @@
       "thisTraceFileHasNo": "Ce fichier de trace ne contient aucune ligne de bot."
     },
     "requirements": {
-      "aLinkIsAGamebanana": "Un lien est une page Mod ou Spray de GameBanana.",
+      "aLinkIsAGamebanana": "Un lien doit pointer vers une page Mod ou Spray de GameBanana.",
       "atMostRecommendedMaps": "{{max}} maps recommandées maximum.",
       "couldntSaveTheRequirements": "Impossible d'enregistrer les prérequis ({{reason}}).",
       "linkNeedsPagesNumber": "Un lien a besoin du numéro de la page.",
@@ -1666,8 +1666,8 @@
       "pickARenderFormatNormal": "Choisis un format de rendu : normal, additive, index alpha ou alpha test.",
       "pickHowFaces": "Choisis son orientation : 0 à 4.",
       "pickHowPicturesFitContain": "Choisis comment les images s'adaptent : contain, cover ou stretch.",
-      "spriteCameOutWrong": "Le sprite est sorti incorrect.",
-      "theSpriteCameOutWrong": "Le sprite est sorti incorrect ({{reason}}).",
+      "spriteCameOutWrong": "Le sprite généré est incorrect.",
+      "theSpriteCameOutWrong": "Le sprite généré est incorrect ({{reason}}).",
       "theSpriteCouldntBeMade": "Impossible de créer le sprite."
     },
     "studio": {
@@ -1687,7 +1687,7 @@
       "couldntWriteCode": "Impossible d'écrire le code ({{reason}}).",
       "couldntWritePlugin": "Impossible d'écrire le plugin ({{reason}}).",
       "debug": {
-        "isntNumber": "Ce n'est pas un nombre (jusqu'à 100000).",
+        "isntNumber": "Ce n'est pas un nombre (jusqu'à 100 000).",
         "onlyNumbersYesNoText": "Seuls les nombres, oui/non, le texte et les valeurs d'enum peuvent être modifiés en jeu.",
         "pickOneOfTheEnums": "Choisis une des valeurs de l'enum.",
         "textUpToLettersDigits": "Texte : jusqu'à 60 lettres, chiffres, espaces et signes de ponctuation simples.",
@@ -1836,6 +1836,6 @@
     "pageBytesGameShows": "La page fait {{html}} octets, et le jeu n'en affiche que {{max}}. Raccourcis-la, ou héberge-la comme page web.",
     "thatWebAddressDoesntLook": "Cette adresse web semble incorrecte.",
     "unknownStyle": "Style inconnu.",
-    "writePageFirstPick": "Écris d'abord la page, ou choisis celle intégrée."
+    "writePageFirstPick": "Écris d'abord la page, ou choisis la page intégrée."
   }
 }

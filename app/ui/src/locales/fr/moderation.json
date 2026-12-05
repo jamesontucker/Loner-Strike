@@ -11,7 +11,7 @@
     "ban": "Bannir",
     "isBanned": "Banni : {{player}}",
     "banning": "Ban de {{player}}…",
-    "aTimedBanAlsoEnds": "Un ban à durée limitée prend aussi fin si le serveur redémarre.",
+    "aTimedBanAlsoEnds": "Un ban temporaire prend aussi fin si le serveur redémarre.",
     "banWeek": "Bannir {{player}} pour une semaine ? Le joueur est kické s'il est en jeu. {{note}}",
     "banGood": "Bannir {{player}} définitivement ? Le joueur est kické s'il est en jeu. {{note}}"
   },
@@ -44,7 +44,7 @@
     "kD": "K/D",
     "hs": "HS",
     "acc": "Préc.",
-    "played": "Joué",
+    "played": "Temps de jeu",
     "showMoreLeft_one": "Afficher plus ({{count}} restant)",
     "showMoreLeft_other": "Afficher plus ({{count}} restants)",
     "updated": "Mis à jour à {{time}}. ",
@@ -97,7 +97,7 @@
     "reports": "Signalements",
     "playersReportSomeoneWithReport": "Les joueurs signalent quelqu'un avec /report <nom> <ce qui s'est passé>. Chaque signalement s'affiche aussi en notification sur l'ordinateur où tourne Loner-Strike.",
     "letPlayersReport": "Autoriser les signalements",
-    "sayReportInTheGame": "Écrire /report en jeu. Un signalement par minute et par joueur. Les admins en jeu les voient aussi.",
+    "sayReportInTheGame": "Les joueurs écrivent /report en jeu. Un signalement par minute et par joueur. Les admins en jeu les voient aussi.",
     "noReports": "Aucun signalement.",
     "reported": "{{from}} a signalé {{about}}",
     "handled": "Traité",
@@ -131,7 +131,7 @@
     "steamidLikeSteam01": "SteamID, comme STEAM_0:1:12345",
     "orSelectSomeoneOnThe": "Ou sélectionne quelqu'un dans l'onglet <TabLink>Joueurs</TabLink>, dans le journal du chat ou dans les stats.",
     "thatIsntASteamidYet": "Ce n'est pas encore un SteamID. Ça ressemble à STEAM_0:1:12345.",
-    "adminsAndModeratorsInThe": "Admins et modérateurs en jeu : <span>amx_gag &lt;nom&gt ; &lt;minutes&gt ; [chat|voice|both]</span> et <span2>amx_ungag &lt;nom&gt;</span2> dans la console. 0 minute signifie jusqu'à levée.",
+    "adminsAndModeratorsInThe": "Admins et modérateurs en jeu : <span>amx_gag &lt;nom&gt; &lt;minutes&gt; [chat|voice|both]</span> et <span2>amx_ungag &lt;nom&gt;</span2> dans la console. 0 minute signifie jusqu'à levée.",
     "swearFilter": "Filtre à insultes",
     "wordsThatGetStarredOut": "Les mots masqués par des étoiles, ou qui bloquent le message. Un mot attrape aussi les mots plus longs qui commencent par lui, donc « encul » attrape « enculé ». Les commandes comme /rtv ne sont jamais touchées.",
     "whenSomeoneSwears": "Quand quelqu'un insulte",
@@ -172,7 +172,7 @@
   "linkHelp": {
     "linkYourSteamAccountTo": "Lier ton compte Steam à Discord",
     "onAnyLonerStrikeServer": "Sur n'importe quel serveur Loner-Strike, écris <b>/link</b> dans le chat du jeu. Tu reçois un code comme <code>ABCD-EFGH</code>, valable 10 minutes.",
-    "inTheDiscord": "Sur le serveur <link>Discord Loner-Strike</link>, tape <code>/link code:ABCD-EFGH</code> dans n'importe quel salon (pas en MP au bot). Toi seul vois la réponse.",
+    "inTheDiscord": "Sur le serveur <link>Discord Loner-Strike</link>, tape <code>/link code:ABCD-EFGH</code> dans n'importe quel salon (pas en MP au bot). La réponse n'est visible que par toi.",
     "thatTiesYourDiscordAccount": "Ça lie ton compte Discord à ton SteamID, un pour un. Le VIP supporter et la candidature pour modérer un serveur en ont besoin. <code>/link</code> seul dans Discord indique à quoi tu es lié ; <code2>/unlink</code2> l'annule. Un serveur non revendiqué, ou dont le Loner-Strike du propriétaire est fermé, ne peut pas créer de codes : utilise alors un serveur officiel. Pour modérer un serveur officiel, lie-toi sur un serveur officiel."
   },
   "rolesCard": {
@@ -206,7 +206,7 @@
     "letLonerStrikeDiscordModerators": "Laisser décider les modérateurs du Discord Loner-Strike",
     "applicationsAlsoGoToThe": "Les candidatures vont aussi aux modérateurs du Discord, qui peuvent les accepter ou les refuser. Tu peux toujours décider toi-même.",
     "honorLonerStrikeSupporters": "Honorer les supporters de Loner-Strike",
-    "supportersOnThisServerGet": "Les supporters sur ce serveur reçoivent le VIP supporter (« Admins › VIP et dons »). Ton app ne demande que pour les joueurs présents."
+    "supportersOnThisServerGet": "Les supporters sur ce serveur reçoivent le VIP supporter (« Admins › VIP et dons »). Ton app ne se renseigne que sur les joueurs présents."
   },
   "applications": {
     "hasDiscordDmsClosedCopy": "{{discord_name}} a fermé ses MP Discord. Copie l'invitation et envoie-la autrement.",
@@ -247,7 +247,7 @@
     "theSupportersVipSettingsDidnt": "Les paramètres VIP des supporters ne se sont pas chargés",
     "lonerStrikeDidntAnswerIf": "Loner-Strike n'a pas répondu. S'il démarre encore, attends un instant, puis réessaie.",
     "lonerStrikeSupporters": "Supporters de Loner-Strike",
-    "peopleWhoSupportLonerStrike": "Les personnes qui soutiennent Loner-Strike reçoivent un VIP cosmétique sur les serveurs officiels. Tu peux aussi l'honorer sur les tiens : ton app ne demande à Loner-Strike que pour les joueurs présents sur le serveur. Ça ne donne jamais de pouvoirs d'admin, d'équipement, d'argent ni de capacités.",
+    "peopleWhoSupportLonerStrike": "Les personnes qui soutiennent Loner-Strike reçoivent un VIP cosmétique sur les serveurs officiels. Tu peux aussi l'honorer sur les tiens : ton app n'interroge Loner-Strike que sur les joueurs présents sur le serveur. Ça ne donne jamais de pouvoirs d'admin, d'équipement, d'argent ni de capacités.",
     "offUnlessYouTurnIt": "Désactivé sauf si tu l'actives.",
     "claimTheServerFirstUnder": "Revendique d'abord le serveur, dans « Contrôle partagé › Rôles Loner-Strike ».",
     "thisIsAnOfficialServer": "C'est un serveur officiel : les supporters y ont toujours leur VIP.",
@@ -256,7 +256,7 @@
     "scoreboardMark": "Marque au tableau des scores",
     "theScoreboardsVipColumn": "La colonne VIP du tableau des scores.",
     "joinMessage": "Message d'arrivée",
-    "reservedSlotsKeptFreeFor": "Slots réservés <span>Gardés libres pour les supporters et tes propres VIP. Quelqu'un d'autre qui en prend un est sorti, ou un bot part pour faire de la place.</span>",
+    "reservedSlotsKeptFreeFor": "Slots réservés <span>Gardés libres pour les supporters et tes propres VIP. Si quelqu'un d'autre en prend un, il est kické, ou un bot part pour faire de la place.</span>",
     "reservedSlots": "Slots réservés",
     "none": "Aucun",
     "joinMessageExample": "« <nom>, supporter de Loner-Strike, vient d'arriver. »",
@@ -311,7 +311,7 @@
     "approved": "Acceptée",
     "denied": "Refusée",
     "moderator": "Modérateur",
-    "removed": "Retiré"
+    "removed": "Rôle retiré"
   },
   "status": {
     "wordsStarredOut": "mots masqués par des étoiles",

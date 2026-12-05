@@ -38,7 +38,7 @@
     "other": "En cours…"
   },
   "vlanInfo": {
-    "zerotier": "ZeroTier relie vos ordinateurs dans un réseau privé via Internet : ta partie apparaît dans l'onglet LAN de tes amis comme si vous étiez dans la même pièce. Tout le monde l'installe et rejoint ton réseau.",
+    "zerotier": "ZeroTier relie ton ordinateur et ceux de tes amis dans un réseau privé via internet : ta partie apparaît dans leur onglet LAN comme si vous étiez dans la même pièce. Tout le monde l'installe et rejoint ton réseau.",
     "radmin": "Radmin VPN est un LAN virtuel gratuit pour Windows, populaire pour les vieux jeux. Tout le monde l'installe et rejoint ton réseau, puis ta partie apparaît dans leur onglet LAN.",
     "hamachi": "Hamachi est un LAN virtuel plus ancien que beaucoup utilisent encore pour jouer. Tout le monde rejoint ton réseau avec son ID et son mot de passe ; les réseaux gratuits acceptent 5 personnes."
   },
@@ -49,7 +49,7 @@
     "browser": "Colle ça dans la barre d'adresse de ton navigateur et Steam ouvre le jeu et rejoint la partie :",
     "console": "Ou en jeu, ouvre la console (~) et tape :",
     "password": "Mot de passe : {{pw}}",
-    "firstTime": "La première fois, ça télécharge mes maps, ce qui peut prendre une minute."
+    "firstTime": "La première fois que tu rejoins, le jeu télécharge mes maps, ce qui peut prendre une minute."
   },
   "copied": "Copié",
   "copyFailed": "Impossible de copier. Sélectionne le texte et copie-le toi-même.",
@@ -104,10 +104,10 @@
     "stopping": "Arrêt…",
     "start": "Démarrer",
     "asking": "Demande au routeur…",
-    "shared": "Ta connexion Internet partage son adresse avec d'autres clients (courant en 4G/5G et chez certains fournisseurs fibre), tes amis ne peuvent donc pas te joindre directement. Utilise plutôt playit.gg.",
+    "shared": "Ta connexion internet partage son adresse avec d'autres clients (courant en 4G/5G et chez certains fournisseurs fibre), tes amis ne peuvent donc pas te joindre directement. Utilise plutôt playit.gg.",
     "send": "Envoie ton adresse à tes amis",
-    "sendNoteWho": "C'est l'adresse Internet de ta box : ne la partage qu'avec des amis. Définis un mot de passe pour rejoindre dans « Qui peut rejoindre ».",
-    "sendNoteServer": "C'est l'adresse Internet de ta box : ne la partage qu'avec des amis. Définis un mot de passe pour rejoindre dans « Ton serveur »."
+    "sendNoteWho": "C'est l'adresse internet de ta box : ne la partage qu'avec des amis. Définis un mot de passe pour rejoindre dans « Qui peut rejoindre ».",
+    "sendNoteServer": "C'est l'adresse internet de ta box : ne la partage qu'avec des amis. Définis un mot de passe pour rejoindre dans « Ton serveur »."
   },
   "playit": {
     "account": "Crée un compte playit.gg gratuit",

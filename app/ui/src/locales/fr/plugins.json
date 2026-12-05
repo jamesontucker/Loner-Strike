@@ -131,7 +131,7 @@
   "lonerIncLonerStrikes": "loner.inc : les helpers de Loner-Strike",
   "modesGameModeMenu": "Modes pour le Menu des modes, slots HUD partagés, armes avec munitions, timers, ordres aux bots.",
   "gameModeComponents": "Composants de modes de jeu",
-  "lsPiecesModesBuilt": "Les briques ls_* dont les modes sont faits, leurs keys, et les natives et forwards de ls_components.inc.",
+  "lsPiecesModesBuilt": "Les briques ls_* dont les modes sont faits, leurs clés, et les natives et forwards de ls_components.inc.",
   "saving": "Enregistrement…",
   "openPluginSmaCompile": "Ouvre un plugin (.sma) pour le compiler.",
   "amxxGameRebuiltToo": " {{stemOf}}.amxx dans ton jeu est aussi recompilé à partir de lui.",
@@ -162,7 +162,7 @@
   "nameWord": "nom",
   "fromIncludeFilesCount_one": "Depuis {{count}} fichier include de ton jeu, loner.inc et ls_components.inc. {{nothing}}",
   "fromIncludeFilesCount_other": "Depuis {{count}} fichiers include de ton jeu, loner.inc et ls_components.inc. {{nothing}}",
-  "fromYourIncludeFiles": "Depuis tes fichiers include de ton jeu, loner.inc et ls_components.inc. {{nothing}}",
+  "fromYourIncludeFiles": "Depuis les fichiers include de ton jeu, loner.inc et ls_components.inc. {{nothing}}",
   "busy": {
     "opening": "Ouverture…",
     "saving": "Enregistrement…",

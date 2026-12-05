@@ -56,7 +56,7 @@
   "pickMapNamePlaces": "Choisis une map pour nommer ses lieux",
   "pickNamePaint": "Choisis un nom à peindre",
   "pickAreasPaintShift": "Sélectionner ses zones et peindre avec (Maj ajoute)",
-  "picked": " · {{count}} sélectionnées",
+  "picked": " · sélection : {{count}}",
   "placeName": "Nom du lieu",
   "placeNameEG": "Nom du lieu, par ex. Catwalk",
   "places": "Lieux",

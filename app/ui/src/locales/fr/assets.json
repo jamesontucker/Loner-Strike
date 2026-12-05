@@ -63,7 +63,7 @@
   "removeAddedBrowserFile": "Retirer {{name}} ? Il a été ajouté avec ce navigateur, son fichier est donc supprimé du dossier du jeu.",
   "removeModel": "Retirer ce modèle",
   "removed": "Retiré : {{name}}.",
-  "removing": "Suppression…",
+  "removing": "Retrait…",
   "save": "Enregistrer…",
   "savePicture": "Enregistrer en image…",
   "saveAlt": "Enregistrer dans",

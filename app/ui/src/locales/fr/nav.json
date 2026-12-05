@@ -108,7 +108,7 @@
     "running": "en cours",
     "settingUp": "installation",
     "failed": "pas terminé",
-    "crashed": "crashé",
+    "crashed": "planté",
     "stopped": "arrêté"
   },
   "servers": {
@@ -132,7 +132,7 @@
   },
   "strip": {
     "cantReach": "Injoignable",
-    "notHosting": "Pas d'hébergement",
+    "notHosting": "Aucune partie hébergée",
     "notRunning": "Arrêté",
     "players_one": "{{n}}/{{max}} joueur",
     "players_other": "{{n}}/{{max}} joueurs",

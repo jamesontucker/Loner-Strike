@@ -48,7 +48,7 @@
     "suggests": "L'auteur du mode suggère {{min}}-{{max}}",
     "reset": "Réinitialiser",
     "limitsGroup": "Limites",
-    "limitHelp": "Une limite de confort (par défaut {{value}}). Plus haut peut faire lagger les serveurs avec beaucoup de joueurs."
+    "limitHelp": "Une limite de confort (par défaut {{value}}). Au-delà, les serveurs avec beaucoup de joueurs peuvent lagger."
   },
   "job": {
     "downloading": "Téléchargement {{done}} sur {{total}}",
@@ -60,7 +60,7 @@
     "bigBatches": "Les gros lots prennent quelques minutes.",
     "step": "Étape {{n}} sur {{total}}",
     "stepParen": "(étape {{n}} sur {{total}})",
-    "soFar": "{{time}} écoulé",
+    "soFar": "Écoulé : {{time}}",
     "usually": "en général 5 à 15 minutes",
     "settingUp": "Installation du serveur…",
     "installing": "Installation…",
@@ -93,15 +93,15 @@
       "60": "1 heure",
       "1440": "1 jour",
       "10080": "1 semaine",
-      "0": "Jusqu'au retrait"
+      "0": "Jusqu'à levée"
     },
     "kind": {
       "chat": "Chat",
       "voice": "Voix",
       "both": "Chat et voix"
     },
-    "mutedFor": "Mute de {{name}} pour {{time}}",
-    "mutedUntil": "Mute de {{name}} jusqu'à ce que tu le retires",
+    "mutedFor": "{{name}} est mute pour {{time}}",
+    "mutedUntil": "{{name}} est mute jusqu'à ce que tu le démutes",
     "howLong": "Durée du mute de {{name}}",
     "what": "Que couper",
     "mute": "Rendre muet",
@@ -179,8 +179,8 @@
     "title": "Page d'accueil",
     "saved": "Enregistré. Les joueurs la verront à leur prochaine connexion.",
     "saving": "Enregistrement de la page d'accueil…",
-    "note": "Ce que voient les joueurs en rejoignant. Pour la désactiver ou l'afficher à chaque map, utilise le paramètre « Écran d'accueil » de la page « Règles », avec les paramètres des rounds. Les joueurs peuvent écrire /welcome pour la revoir.",
-    "noteServer": "Ce que voient les joueurs en rejoignant. Pour la désactiver ou l'afficher à chaque map, utilise le paramètre « Écran d'accueil » de l'onglet « Règles » du serveur, avec les paramètres des rounds. Les joueurs peuvent écrire /welcome pour la revoir.",
+    "note": "Ce que voient les joueurs en arrivant sur le serveur. Pour la désactiver ou l'afficher à chaque map, utilise le paramètre « Écran d'accueil » de la page « Règles », avec les paramètres des rounds. Les joueurs peuvent écrire /welcome pour la revoir.",
+    "noteServer": "Ce que voient les joueurs en arrivant sur le serveur. Pour la désactiver ou l'afficher à chaque map, utilise le paramètre « Écran d'accueil » de l'onglet « Règles » du serveur, avec les paramètres des rounds. Les joueurs peuvent écrire /welcome pour la revoir.",
     "message": "Ton message",
     "messagePlaceholder": "Jouez fair-play, amusez-vous. gl hf",
     "page": "Page",
@@ -203,7 +203,7 @@
     "starter": {
       "greeting": "Bienvenue, {player}. En ce moment : {mode} sur {map}.",
       "rule": "Pas de cheat, pas de spawn camping",
-      "rtv": "Écris <b>rtv</b> pour voter une nouvelle map"
+      "rtv": "Écris <b>rtv</b> pour voter pour une nouvelle map"
     }
   },
   "voice": {
@@ -213,7 +213,7 @@
     "removeAsk": "Retirer les commandes vocales des bots ? La voix se désactive sur tous les serveurs et les modèles sont supprimés de cet ordinateur. Tu peux la réinstaller quand tu veux.",
     "remove": "Retirer",
     "removed": "Commandes vocales des bots retirées.",
-    "removing": "Suppression…",
+    "removing": "Retrait…",
     "settingUp": "Installation de la voix sur le serveur…",
     "turningOn": "Activation de la voix…",
     "turningOff": "Désactivation de la voix…",
@@ -264,14 +264,14 @@
     "pttReady": "Prêt : maintiens {{key}} pour parler",
     "needsModels": "Il faut d'abord les modèles de parole.",
     "notWorking": "Ne fonctionne pas : {{reason}}",
-    "silentMac": "Aucun son du micro. Autorise Loner-Strike dans « Réglages Système > Confidentialité et sécurité > Micro », puis désactive et réactive ceci.",
+    "silentMac": "Aucun son du micro. Autorise Loner-Strike dans « Réglages Système > Confidentialité et sécurité > Microphone », puis désactive et réactive ceci.",
     "silentWindows": "Aucun son du micro. Vérifie qu'il n'est pas coupé et que Windows autorise les apps à l'utiliser (« Paramètres > Confidentialité > Microphone »).",
     "unsupported": "Les commandes vocales depuis ton micro fonctionnent dans les apps Windows et Mac.",
     "noProgram": "Cette copie de Loner-Strike n'inclut pas le programme vocal. Réinstaller l'app devrait régler ça.",
     "englishOnly": "Anglais uniquement pour l'instant.",
     "key": "Touche pour parler",
-    "keyIsVoice": "Ta touche de voix en jeu, pour que ce soit pareil (elle parle aussi aux autres joueurs).",
-    "keyOther": "Ta touche de voix en jeu est {{key}} ; celle-ci parle aussi aux autres joueurs.",
+    "keyIsVoice": "Ta touche de voix en jeu, pour garder tes habitudes (elle ouvre aussi ton micro aux autres joueurs).",
+    "keyOther": "Ta touche de voix en jeu est {{key}} ; celle-ci ouvre aussi ton micro aux autres joueurs.",
     "keyWhere": "Loner-Strike la met dans ton userconfig.cfg et la retire quand ceci est désactivé.",
     "keyButton": "Touche pour parler : {{key}}. Clique, puis appuie sur une touche ou un bouton de souris",
     "pressKey": "Appuie sur une touche…",

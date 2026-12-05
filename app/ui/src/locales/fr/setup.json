@@ -28,7 +28,7 @@
   },
   "games": {
     "title": "Quel jeu ?",
-    "steam": "Installation de Steam",
+    "steam": "Installation Steam",
     "steamInfo": "Loner-Strike a trouvé plusieurs Steam sur cet ordinateur ; sur Mac, chaque bouteille CrossOver avec Steam compte. Choisis celle où se trouve ton Counter-Strike.",
     "bottle": "Bouteille CrossOver « {{bottle}} » : {{path}}",
     "plainSteam": "Steam : {{path}}",

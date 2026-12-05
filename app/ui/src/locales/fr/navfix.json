@@ -56,8 +56,8 @@
   "different": "(différent)",
   "doneEsc": "Terminé <kbd>Échap</kbd>",
   "dragOnTheFloorCorners": "Glisse sur le sol. Les coins s'aimantent à la grille et aux bords voisins (Alt : sans aimantation). Glisser clic {{button}} déplace la vue.",
-  "dragFloorDragPans": "Glisse sur le sol · glisser clic {{button}} panoramique · Alt : sans aimantation",
-  "dragFloorDrawArea": "Glisse sur le sol pour dessiner une zone · glisser clic droit panoramique · Alt : sans aimantation · Échap arrête",
+  "dragFloorDragPans": "Glisse sur le sol · glisser clic {{button}} : déplacer la vue · Alt : sans aimantation",
+  "dragFloorDrawArea": "Glisse sur le sol pour dessiner une zone · glisser clic droit : déplacer la vue · Alt : sans aimantation · Échap arrête",
   "dragDrawArea": "Glisse pour dessiner une zone",
   "dragTurnRoundPoint": "Glisse pour tourner autour d'un point",
   "drawAreaAlt": "Dessiner une zone",
@@ -77,7 +77,7 @@
   "halfDoneNavBots": "À moitié fait pour cette nav (les bots continuent la prochaine fois qu'ils y jouent).",
   "hidingSpot_one": " · {{count}} cachette",
   "hidingSpot_other": " · {{count}} cachettes",
-  "holdRightMouseLook": "Maintiens le clic droit pour regarder, WASD pour voler, Q/E pour descendre et monter, Maj plus vite",
+  "holdRightMouseLook": "Maintiens le clic droit pour regarder, ZQSD pour voler, A/E pour descendre et monter, Maj plus vite",
   "botsMove": "Comment les bots bougent ici",
   "leaveWithoutSavingChanges": "Quitter sans enregistrer tes modifications de la nav et de ses indices ?",
   "likeWaypointsTopNav": "Comme des waypoints, en plus de la nav : clique pour placer ou sélectionner · glisser tourne la vue",
@@ -150,7 +150,7 @@
   "text": "{{round}} × {{round2}}{{snapped}}",
   "text2": "{{linkFrom}} {{arrow}} {{area}}{{direction}}",
   "n3dViewStopped": "La vue 3D s'est arrêtée",
-  "botsHaventStudiedMap": "Les bots n'ont pas encore étudié cette map. Ils le font en y jouant, ou reconstruis-la ici.",
+  "botsHaventStudiedMap": "Les bots n'ont pas encore étudié cette map. Ils le font en y jouant, ou lance l'étude ici.",
   "navFixerIsntVersion": "Le Réparateur de nav n'est pas dans cette version de l'app.",
   "rebuildDidntStart": "La reconstruction n'a pas démarré.",
   "navMadeDifferentVersion": "Cette nav a été faite pour une autre version de la map. La réparer ne pose pas de problème, mais le jeu risque d'en apprendre une nouvelle en chargeant la map.",
@@ -214,10 +214,10 @@
   "linksPicked": "Sélection",
   "linksAll": "Tous",
   "flyHint": {
-    "select": "Clique sur une zone pour la sélectionner · Maj+clic en ajoute · F la regarde · la molette zoome vers la souris · Maintiens le clic droit + WASD pour voler",
-    "draw": "Glisse sur le sol pour dessiner une zone · glisser clic molette panoramique · Alt : sans aimantation · Échap arrête · Maintiens le clic droit + WASD pour voler",
-    "link": "Clique sur une zone, puis sur celle où elle mène · Maj+clic pour une chute à sens unique · Échap arrête · Maintiens le clic droit + WASD pour voler",
-    "hints": "Clique sur la map pour placer un indice · clique sur un indice pour le sélectionner · Suppr le supprime · Échap arrête · Maintiens le clic droit + WASD pour voler"
+    "select": "Clique sur une zone pour la sélectionner · Maj+clic en ajoute · F la regarde · la molette zoome vers la souris · Maintiens le clic droit + ZQSD pour voler",
+    "draw": "Glisse sur le sol pour dessiner une zone · glisser clic molette : déplacer la vue · Alt : sans aimantation · Échap arrête · Maintiens le clic droit + ZQSD pour voler",
+    "link": "Clique sur une zone, puis sur celle où elle mène · Maj+clic pour une chute à sens unique · Échap arrête · Maintiens le clic droit + ZQSD pour voler",
+    "hints": "Clique sur la map pour placer un indice · clique sur un indice pour le sélectionner · Suppr le supprime · Échap arrête · Maintiens le clic droit + ZQSD pour voler"
   },
   "saved": "Enregistré.",
   "otherProblems": "Autres"

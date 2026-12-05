@@ -63,8 +63,8 @@
     "downloading": "Téléchargement de {{name}}…",
     "remove": "Retirer",
     "removed": "Retiré : {{name}}",
-    "removing": "Suppression de {{name}}…",
-    "removingShort": "Suppression…",
+    "removing": "Retrait de {{name}}…",
+    "removingShort": "Retrait…",
     "use": "Utiliser la Conversation IA",
     "turningOn": "Activation de la Conversation IA…",
     "turningOff": "Désactivation de la Conversation IA…",
@@ -94,7 +94,7 @@
     "downloadedTag": "Téléchargé",
     "askDownload": "La Conversation IA a d'abord besoin de son modèle : {{name}}, {{size}}. Il est téléchargé une seule fois pour cet ordinateur, et la Conversation IA s'active une fois le téléchargement terminé.",
     "downloadAndTurnOn": "Télécharger et activer",
-    "turnsOnAfter": "Téléchargement du modèle. Elle s'active une fois terminé.",
+    "turnsOnAfter": "Téléchargement du modèle. La Conversation IA s'active une fois terminé.",
     "removeAskShared": "Retirer {{name}} de cet ordinateur ? Ça libère {{size}}. Ton jeu et tes serveurs locaux perdent la Conversation IA jusqu'à ce que tu le retélécharges.",
     "playNote": "Pour les parties que tu joues ici. Chaque serveur a son propre interrupteur dans son onglet « IA et voix ».",
     "voiceNote": "Les commandes vocales pour les bots sont juste en dessous.",
@@ -149,7 +149,7 @@
     "movedHint": "La Conversation IA et les commandes vocales des bots sont dans l'onglet « IA et voix » de ce serveur."
   },
   "talking": {
-    "title": "Parole",
+    "title": "Communication",
     "note": "Les callouts vocaux sont dits à voix haute ; le chat écrit, c'est ce que les bots tapent dans le chat."
   },
   "sections": {

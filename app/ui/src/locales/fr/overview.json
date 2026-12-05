@@ -67,7 +67,7 @@
   "newOverview": "Le nouvel overview de {{map}}",
   "oldFilesKeptBak": "Les anciens fichiers sont gardés (.bak) : tu peux les remettre.",
   "overviewNow": "L'overview actuel de {{map}}",
-  "topDownPictureSpectators": "L'image vue du dessus que voient les spectateurs et les spectateurs HLTV, dessinée à partir de la map.",
+  "topDownPictureSpectators": "L'image vue du dessus que voient les spectateurs, en jeu ou sur HLTV, dessinée à partir de la map.",
   "mapNoOverviewYet": "Cette map n'a pas encore d'overview.",
   "putOldOverviewBackAlt": "Pour remettre l'ancien overview : « Plus », ci-dessous.",
   "turn": "Orientation",

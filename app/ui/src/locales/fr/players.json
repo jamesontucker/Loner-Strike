@@ -89,7 +89,7 @@
   "killsDeaths": "Kills et morts",
   "loadingRoles": "Chargement des rôles…",
   "makeAdmin": "Nommer admin",
-  "makeAdminAsk": "Nommer {{name}} admin ? Les admins peuvent kicker, bannir, slay et changer de map.",
+  "makeAdminAsk": "Nommer {{name}} admin ? Les admins peuvent kicker, bannir, slayer et changer de map.",
   "menu": {
     "bring": "Amener à moi",
     "copySteamId": "Copier le SteamID",
@@ -100,7 +100,7 @@
     "team": "Changer d'équipe",
     "slay": "Slay",
     "slap": "Slap",
-    "respawn": "Réapparaître",
+    "respawn": "Faire réapparaître",
     "freeze": "Geler",
     "unfreeze": "Dégeler",
     "noclip": "Noclip"
@@ -128,7 +128,7 @@
   "players": "Joueurs",
   "removeRole": "Retirer le rôle",
   "removeRoleAsk": "Retirer le rôle {{role}} à {{name}} ? Retour au statut de joueur normal.",
-  "removing": "Suppression…",
+  "removing": "Retrait…",
   "respawning": "Réapparition…",
   "roleAdmin": "Admin",
   "roleIs": "{{role}}.",
@@ -198,7 +198,7 @@
     "bot": "bot",
     "god": "dieu",
     "noclip": "noclip",
-    "frozen": "gel",
+    "frozen": "gelé",
     "warden": "chef"
   },
   "killFeed": {

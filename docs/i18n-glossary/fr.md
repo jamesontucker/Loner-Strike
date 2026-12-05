@@ -57,7 +57,7 @@ isn't CS slang is plain, standard French (France), the way Steam, Discord and Wi
 - **Ordinals** (CLDR: one = 1, other): `_ordinal_one` "1re/1er", `_ordinal_other` "{{count}}e".
   "every 3rd wave" reads best as "toutes les {{count}} vagues" (`_ordinal_other`) and "à chaque
   vague" style for one ("chaque {{count}}re vague" only if the placeholder must stay).
-  Race places in game: `%de` (app: 1er, 2e).
+  Race places in game: `RC_PLACE = %d` with « en position %s » (`%de` gave « 1e » for the winner; app: 1er, 2e).
 - **Elision and contractions** are mandatory: l'app, d'abord, du serveur, au bot, des maps.
   "l'app" (feminine: "l'app est à jour"), "le PC" not used: say "l'ordinateur".
 - Units: o / Ko / Mo / Go (octets), ms, s, min, h, j (days), Hz, kHz, fps (FPS).
@@ -265,7 +265,7 @@ Radio / Off = Normal / Minimal / Radio / Désactivé, Friendly / Normal / Toxic 
 Normal / Toxique, Closet / Mixed / Rage = Discret / Mixte / Rage, Plain / Mild / Normal /
 Strong / Exaggerated = Simple / Léger / Normal / Fort / Exagéré, Rarely / Their own way /
 Mostly / Always = Rarement / À leur façon / Presque toujours / Toujours, Players vote = Les
-joueurs votent, Next on the list = Suivante dans la liste, Random from the list = Au hasard
+joueurs votent, Next on the list = Suivant dans la liste (le mode), Random from the list = Au hasard
 dans la liste, "Bots can be rude" = Bots grossiers autorisés, "Bots answer you" = Les bots te
 répondent, "Spawn protection" = Protection au spawn, "Welcome screen" = Écran d'accueil,
 None / Remove / Random = Aucun / Retirer / Aléatoire, "Every mode" = Tous les modes.
@@ -507,8 +507,38 @@ ce nœud." · "Goes on when it's done." "Continue une fois terminé." · "Option
 | Simon Says / red light green light | Jacques a dit / 1, 2, 3, soleil | calls FEU ROUGE / FEU VERT |
 | duels: shot for shot / gun toss / dodgeball | tir pour tir / lancer d'arme / balle aux prisonniers (HE) | |
 | muted (player, in game) | « Ton chat est coupé » / « Ton micro est coupé » | avoids muet/muette |
-| perks (LST/BR) | Costaud, Mains rapides, Double tap, Relève rapide, Pied léger | |
+| perks (LST/BR) | Costaud, Mains rapides, Double tap, Relève rapide, Pieds légers | |
 | one-hit kills / double pay / airstrike | one-shots / paie double / frappe aérienne | |
 | meeting / voted out | réunion / exclu | |
 | name inserted in a toast | colon form « Enregistré : {{name}} » | no agreement with names |
 | fill-ins (chat message tokens) | variables | |
+| package (Publish zip, Community) | paquet (Créer le paquet, Paquets, Création du paquet…) | never « package » |
+| knockback (ZE/ZP) | knockback | « recul » is weapon recoil |
+| Live (match status) | Live | « En direct » is TV wording |
+| busy label of Remove / Delete | Retrait… / Suppression… | busy label follows its button verb |
+| mute (app) / Until removed | mute (« {{name}} est mute ») / Jusqu'à levée | |
+| timed ban / permanent ban | ban temporaire / ban définitif | |
+| Make admin | Nommer admin | not « Passer admin » |
+| slay (admin verb in a list) | slayer | |
+| cover card (Community) / listing | image de couverture / fiche | |
+| Bot support (Community) | prise en charge des bots | « support » is a false friend |
+| Any (filter value) | Peu importe | |
+| Add to Community / Browse Community | Ajouter à la Communauté / Parcourir la Communauté | quoted as « Ajouter à la Communauté » |
+| Loner-Strike's own servers | serveurs officiels de Loner-Strike | not « propres à » |
+| Chat to everyone / team chat | chat général / chat d'équipe | |
+| tilty (people trait) | tilté | |
+| Keep it safe (server) | sécuriser / sécurisé | not « garder sûr » |
+| internet (in prose) | internet, lowercase | « Internet » only for a tab/UI name |
+| spectating (the user) | en spec, en mode spectateur | never « tu es spectateur » |
+| 3D view movement keys | Z Q S D, A/E (haut/bas) | the views read physical key positions (AZERTY) |
+| percent in game | `%d %%`, `+50 %` | plain space, like : ; ! ? |
+| "{{x}} recorded / left / so far" | colon or noun form: « Écoulé : {{time}} », « Encore environ {{duration}} » | no agreement with an inserted duration |
+| pan (camera) / fly camera | déplacer la vue / caméra libre | |
+| Amount (Studio pins) | Quantité | « Montant » only for money |
+| map layer / Times (node) / frame (limits) | étage / Nombre de fois / image | |
+| strafe left / right (buttons) | Pas à gauche / Pas à droite | |
+| safe zone | zone de sécurité | Studio and game (CP_SAFE_ZONE_M) |
+| Wedge (editor shape) | Cale | |
+| Pick Random / Find (nodes) | Choisir… au hasard / Chercher… | |
+| Hammer mouse-look key | W | physical KeyZ on AZERTY |
+| date in a sentence ({{whenText}}) | parentheses: « la version ({{whenText}}) » | whenText can be « Aujourd'hui à 14:05 » |

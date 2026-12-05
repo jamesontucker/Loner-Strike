@@ -48,7 +48,7 @@
   "notRunningServer": "Le serveur ne tourne pas, ou le mode Match n'a pas encore répondu.",
   "now": "En ce moment",
   "off": {
-    "text": "Le mode Match n'est pas activé. Passe dessus quand tes joueurs sont sur le serveur ; tout le monde a un warmup jusqu'à taper /ready."
+    "text": "Le mode Match n'est pas activé. Passe dessus quand tes joueurs sont sur le serveur ; tout le monde reste en warmup jusqu'à ce que chacun tape /ready."
   },
   "openMods": "Ouvrir « Mods »",
   "overtime": "Prolongations",
@@ -112,7 +112,7 @@
   "tsPicking": "Les Terroristes ont gagné le round au couteau et choisissent leur côté",
   "unreachable": "Impossible de joindre l'app.",
   "won": "Victoire",
-  "live": "En direct",
+  "live": "Live",
   "onMap": "Sur {{map}}",
   "readyCount": "Prêts : {{ready}}/{{needed}}",
   "roundFirstHalf": "Round {{round}} sur {{max}}, première mi-temps",
@@ -121,6 +121,6 @@
   "scoreLabel": "CT {{ct}}, T {{t}}",
   "watching": "Spectateurs : {{names}}",
   "dateOvertime": "{{date}}, prolongations",
-  "teamCaptain": "Équipe {{name}}",
+  "teamCaptain": "Équipe de {{name}}",
   "teamNumber": "Équipe {{n}}"
 }

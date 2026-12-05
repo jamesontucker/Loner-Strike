@@ -214,8 +214,8 @@
     "aNotificationOnWhenA": "Une notification sur cet ordinateur quand une personne rejoint ce serveur, pendant que Loner-Strike est en arrière-plan",
     "aNotificationOnWhenARemote": "Une notification sur l'ordinateur où tourne Loner-Strike quand une personne rejoint ce serveur, pendant que l'app est en arrière-plan",
     "tellMeWhenSomeoneJoins2": "Me prévenir quand quelqu'un rejoint ce serveur",
-    "keepRunningAfterIClose": "Continuer après la fermeture de Loner-Strike<span>Désactivé : fermer l'app l'arrête. Activé : il continue, et l'app le reprend la fois suivante</span>",
-    "keepRunningAfterIClose2": "Continuer après la fermeture de Loner-Strike",
+    "keepRunningAfterIClose": "Continuer de tourner après la fermeture de Loner-Strike<span>Désactivé : fermer l'app l'arrête. Activé : il continue, et l'app le reprend la fois suivante</span>",
+    "keepRunningAfterIClose2": "Continuer de tourner après la fermeture de Loner-Strike",
     "advanced": "Avancé",
     "port": "Port",
     "thePortPlayersConnectTo": "Le port auquel les joueurs se connectent : 27015 à 27019 sur un serveur Linux (27020 est pour HLTV). Ouvre-le aussi dans le pare-feu de ton hébergeur.",
@@ -265,7 +265,7 @@
   },
   "healthTab": {
     "health": "État",
-    "keepingTheServerUpTo": "Garder le serveur à jour, sûr et sauvegardé, et le réparer en cas de problème.",
+    "keepingTheServerUpTo": "Garder le serveur à jour, sécurisé et sauvegardé, et le réparer en cas de problème.",
     "backingUpToAFile": "La sauvegarde dans un fichier, la restauration, les réparations et la suppression du serveur se font sur l'ordinateur où tourne Loner-Strike."
   },
   "updates": {
@@ -359,8 +359,8 @@
     "delete": "Supprimer",
     "stopToRebuild": "Arrête d'abord le serveur pour le reconstruire.",
     "stopToReinstall": "Arrête d'abord le serveur pour le réinstaller.",
-    "reinstallsExtra_one": "Réinstalle Metamod-P, AMX Mod X, ReGameDLL et le mode supplémentaire et les add-ons présents. Répare un serveur qui ne démarre pas ou qui a perdu ses mods. Les paramètres, admins et maps sont conservés.",
-    "reinstallsExtra_other": "Réinstalle Metamod-P, AMX Mod X, ReGameDLL et les {{count}} modes supplémentaires et add-ons présents. Répare un serveur qui ne démarre pas ou qui a perdu ses mods. Les paramètres, admins et maps sont conservés.",
+    "reinstallsExtra_one": "Réinstalle Metamod-P, AMX Mod X, ReGameDLL, ainsi que le mode supplémentaire et les add-ons présents. Répare un serveur qui ne démarre pas ou qui a perdu ses mods. Les paramètres, admins et maps sont conservés.",
+    "reinstallsExtra_other": "Réinstalle Metamod-P, AMX Mod X, ReGameDLL, ainsi que les {{count}} modes supplémentaires et les add-ons présents. Répare un serveur qui ne démarre pas ou qui a perdu ses mods. Les paramètres, admins et maps sont conservés.",
     "reinstallsBuiltIn": "Réinstalle Metamod-P, AMX Mod X, ReGameDLL et les modes intégrés. Répare un serveur qui ne démarre pas ou qui a perdu ses mods. Les paramètres, admins et maps sont conservés."
   },
   "console": {
@@ -406,7 +406,7 @@
     "giveItAName": "Donne-lui un nom.",
     "newServer": "Nouveau serveur",
     "whereItRuns": "Où il tourne",
-    "thisComputerALinuxServer": "Cet ordinateur : il tourne tant que Loner-Strike est ouvert, ou après que tu l'as quitté si tu actives « Continuer après la fermeture de Loner-Strike » dans son onglet « Vue d'ensemble ». Un serveur Linux est une machine que tu loues (un VPS, comme l'offre gratuite d'Oracle) qui tourne en permanence ; l'app l'installe par SSH avec ta clé.",
+    "thisComputerALinuxServer": "Cet ordinateur : il tourne tant que Loner-Strike est ouvert, ou après que tu l'as quitté si tu actives « Continuer de tourner après la fermeture de Loner-Strike » dans son onglet « Vue d'ensemble ». Un serveur Linux est une machine que tu loues (un VPS, comme l'offre gratuite d'Oracle) qui tourne en permanence ; l'app l'installe par SSH avec ta clé.",
     "thisComputer": "Cet ordinateur",
     "aLinuxServerVps": "Un serveur Linux (VPS)",
     "dontHaveAMachineOr": "Pas encore de machine ni de clé SSH ? <button>Voir le guide</button>",
@@ -425,7 +425,7 @@
     "pickYourKeyFile": "Choisis ton fichier de clé",
     "browse": "Parcourir",
     "machinesIdentity": "Identité de la machine",
-    "everySshServerHasA": "Chaque serveur SSH a une empreinte. La vérifier une fois garantit que tu es connecté à ta machine et pas à un imposteur ; l'app refuse ensuite de se connecter si elle change.",
+    "everySshServerHasA": "Chaque serveur SSH a une empreinte. La vérifier une fois garantit que la connexion se fait bien avec ta machine et pas avec un imposteur ; l'app refuse ensuite de se connecter si elle change.",
     "checkTheMachine": "Vérifier la machine",
     "connecting": "Connexion…",
     "fillInTheAddressUser": "Remplis d'abord l'adresse, l'utilisateur et la clé.",
@@ -478,9 +478,9 @@
   },
   "goodPractice": {
     "runningAServerWell": "Bien gérer un serveur",
-    "keepingItSafeLettingThe": "Le garder sûr, laisser entrer les bonnes personnes, partager le travail",
+    "keepingItSafeLettingThe": "Le sécuriser, laisser entrer les bonnes personnes, partager le travail",
     "runningAServer": "gérer un serveur",
-    "keepItSafe": "Le garder sûr",
+    "keepItSafe": "Le sécuriser",
     "updateLonerStrikeWhenIt": "Mets à jour Loner-Strike quand il le demande : les correctifs arrivent aussi sur tes serveurs, et le partage exige la même version des deux côtés.",
     "neverGiveOutTheConsole": "Ne donne jamais le mot de passe console (RCON). Donne plutôt l'admin en jeu avec le SteamID dans « Admins », ou le contrôle partagé.",
     "useAJoinPasswordFor": "Utilise un mot de passe pour rejoindre pour les parties privées. Change-le quand quelqu'un ne doit plus entrer.",
@@ -497,7 +497,7 @@
     "keepItRunningSmoothly": "Le faire tourner sans accroc",
     "backUpAServerBefore": "Sauvegarde un serveur avant les gros changements (« État », « Sauvegarder ce serveur »), et garde une copie ailleurs. « Paramètres », « Sauvegarde et restauration » enregistre tout d'un coup.",
     "botsCostCpuOnA": "Les bots consomment du CPU : sur une petite machine, moins de bots ou aucun quand personne ne joue (« Les bots jouent sur un serveur vide »).",
-    "aDailyRestartKeepsA": "Un redémarrage quotidien garde frais un serveur qui tourne longtemps (« État », « Redémarrage quotidien »).",
+    "aDailyRestartKeepsA": "Un redémarrage quotidien garde en forme un serveur qui tourne en continu (« État », « Redémarrage quotidien »).",
     "dontGiveEveryoneAdminA": "Ne donne pas l'admin à tout le monde : quelques personnes de confiance avec le bon rôle valent mieux qu'une foule avec tous les pouvoirs."
   },
   "whereToHost": {
@@ -560,7 +560,7 @@
     "copied": "Copié",
     "couldntCopySelectTheText": "Impossible de copier. Sélectionne plutôt le texte.",
     "lonerStrikesMirror": "Miroir de Loner-Strike",
-    "forLonerStrikesOwnServers": "Pour les serveurs propres à Loner-Strike : les joueurs téléchargent les fichiers personnalisés de ce serveur depuis",
+    "forLonerStrikesOwnServers": "Pour les serveurs officiels de Loner-Strike : les joueurs téléchargent les fichiers personnalisés de ce serveur depuis",
     "onCloudflarePrepareTheFiles": ", sur Cloudflare. Prépare les fichiers, envoie-les avec le script sur ce Mac, puis vérifie.",
     "stopUsingTheMirror": "Ne plus utiliser le miroir",
     "useTheMirror": "Utiliser le miroir",
@@ -618,7 +618,7 @@
     "tryingAgainRebuildingAndDeleting": "Les nouveaux essais, reconstructions et suppressions se font sur l'ordinateur où tourne Loner-Strike."
   },
   "runsWhile": {
-    "aServerOnThisComputer": "Un serveur sur cet ordinateur tourne tant que Loner-Strike est ouvert, ou après que tu l'as quitté si tu actives « Continuer après la fermeture de Loner-Strike » dans son onglet « Vue d'ensemble »."
+    "aServerOnThisComputer": "Un serveur sur cet ordinateur tourne tant que Loner-Strike est ouvert, ou après que tu l'as quitté si tu actives « Continuer de tourner après la fermeture de Loner-Strike » dans son onglet « Vue d'ensemble »."
   },
   "publicAddressInfo": {
     "aDomainNameThatPoints": "Un nom de domaine qui pointe vers ce serveur. L'app l'affiche à la place de l'IP : dans les invitations, l'adresse HLTV et les liens pour rejoindre. Fais pointer le nom vers l'IP du serveur chez ton fournisseur DNS ; avec Cloudflare, mets-le en DNS only (nuage gris), car le trafic du jeu ne passe pas par son proxy."
@@ -668,7 +668,7 @@
     "aiVoice": "IA et voix"
   },
   "hosts": {
-    "makeAServerHereFriends": "Crée un serveur ici. Il tourne tant que Loner-Strike est ouvert, ou après que tu l'as quitté si tu actives « Continuer après la fermeture de Loner-Strike » dans son onglet « Vue d'ensemble ». Les amis hors de ton réseau entrent via Direct, playit.gg ou un LAN virtuel (voir « Jouer entre amis »).",
+    "makeAServerHereFriends": "Crée un serveur ici. Il tourne tant que Loner-Strike est ouvert, ou après que tu l'as quitté si tu actives « Continuer de tourner après la fermeture de Loner-Strike » dans son onglet « Vue d'ensemble ». Les amis hors de ton réseau entrent via Direct, playit.gg ou un LAN virtuel (voir « Jouer entre amis »).",
     "nothingExtra": "Rien de plus.",
     "anOldWindowsPcOr": "Un vieux PC ou portable Windows qui reste allumé. Installe-y Loner-Strike et Steam avec Counter-Strike, puis crée le serveur dessus.",
     "leaveItOnAndOpen": "Laisse-le allumé, et ouvre le port UDP du serveur sur ton routeur (27016 pour le premier serveur), ou utilise Direct.",
@@ -678,7 +678,7 @@
     "buyAnUbuntuPlanOpen": "Achète une offre Ubuntu, ouvre les ports UDP 27015-27020 dans son pare-feu, puis ajoute-la ici : « Nouveau serveur », « Un serveur Linux (VPS) ».",
     "thisComputer": "Cet ordinateur",
     "free": "Gratuit",
-    "aSparePcAtHome": "Un PC de rechange à la maison",
+    "aSparePcAtHome": "Un vieux PC qui traîne à la maison",
     "freeCloudServers": "Serveurs cloud gratuits",
     "monthly": "Mensuel",
     "rentedServer": "Un serveur loué (VPS)"
@@ -725,10 +725,10 @@
       "why": "Le service du jeu vient d'une ancienne version de Loner-Strike. Il sera mis à jour au prochain démarrage du serveur."
     },
     "memory": {
-      "why": "La mémoire est presque pleine, la machine risque donc de ralentir ou d'arrêter le serveur. Moins de bots ou de serveurs sur cette machine aident, ou une offre avec plus de mémoire."
+      "why": "La mémoire est presque pleine : la machine risque de ralentir ou d'arrêter le serveur. Réduis le nombre de bots ou de serveurs sur cette machine, ou passe à une offre avec plus de mémoire."
     },
     "cpu": {
-      "why": "La machine est plus chargée que ses processeurs ne peuvent suivre, ce que les joueurs ressentent comme du lag. Moins de bots ou de serveurs aident, ou une offre avec plus de CPU."
+      "why": "La machine est plus chargée que ses processeurs ne peuvent suivre, et les joueurs le sentent en lag. Réduis le nombre de bots ou de serveurs dessus, ou passe à une offre avec plus de CPU."
     },
     "logs": {
       "label": "Logs sous contrôle",
