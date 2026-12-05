@@ -1027,3 +1027,19 @@ Brain ls-ze2 `3ef7479`, `1ceb098`:
 - Not merged yet: origin/ls-24 now has `orders-brain` in it (8ff3649), which also touches cs_bot_ls_ze.cpp. The merge
   with ls-ze3 is clean (tree f223cce) but needs a build check first, and brain builds now go on testbench_ubuntu,
   which has no compiler yet.
+- Merged ls-ze3 into ls24 after a bench build (~/tc on testbench_ubuntu) and a moon smoke round: origin/ls-24 `3447001`.
+
+## Round 40: mario's fragile bridge
+
+- No shots at a barricade that would land on a fragile floor, meaning a flat breakable with 60 health or less (checked
+  along the shot, through the barricade), and `bot_ls_ze_off` 67108864 turns it off. Near such a floor, shots at a
+  barricade only go standing still and spaced 0.35 s apart (134217728 off). ls-ze3 `279bec3`.
+- With the wall shot properly, it breaks within 20-25 s of the first shot (97 -> ~120 s, 578 -> 599 s).
+- Humans now cross the bridge crouched and reach its far end (2 of 3 rounds in one batch, before: 1 of 3). There they
+  stop: the nav's way on at x -656..-500 runs through a player-clip wall (a hull trace starts solid, a point trace sees
+  floor 1280 and a 310-unit room). So the bridge is a dead end too, and the real way on from the wall is unknown.
+  Likely it's inside the broken wall's own space (x -2192..-1136, z 1280..1600), which the nav has no areas for since
+  it was learned with the wall standing.
+- Next for mario: find the real way after the wall breaks (a flood from the wall's space once it's broken), and let the
+  round-35 rule (links humans get stuck on, shared as bad) cut the clip link at the bridge's end sooner.
+- Regression arm: glacial_dp 1/7 (v160). Not merged into ls24 yet: no win gained, and it can wait for the next stable point.
