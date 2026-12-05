@@ -1,0 +1,196 @@
+{
+  "method": {
+    "lan": {
+      "name": "Det här nätverket",
+      "blurb": "Kompisar i samma rum eller på samma wifi",
+      "tag": "LAN-party"
+    },
+    "direct": {
+      "name": "Direkt",
+      "blurb": "Din router öppnar porten själv. Bäst ping, inget att installera",
+      "tag": "UPnP"
+    },
+    "playit": {
+      "blurb": "Ett gratis relä. Kompisarna installerar inget"
+    },
+    "tailscale": {
+      "blurb": "Ett privat nätverk som alla går med i"
+    },
+    "zerotier": {
+      "blurb": "Ett virtuellt LAN som alla går med i"
+    },
+    "radmin": {
+      "blurb": "Ett virtuellt LAN för gamers",
+      "tag": "Bara Windows"
+    },
+    "hamachi": {
+      "blurb": "Ett äldre virtuellt LAN. Gratis för upp till 5 personer"
+    }
+  },
+  "busy": {
+    "connect": "Ansluter till playit.gg…",
+    "disconnect": "Kopplar från playit.gg…",
+    "cancel": "Avbryter…",
+    "start": "Startar delning…",
+    "stop": "Stoppar delning…",
+    "server": "Sparar din server…",
+    "method": "Byter hur kompisar ansluter…",
+    "other": "Arbetar…"
+  },
+  "vlanInfo": {
+    "zerotier": "ZeroTier länkar ihop era datorer till ett privat nätverk över internet, så att ditt spel syns under kompisarnas LAN-flik som om ni satt i samma rum. Alla installerar det och går med i ditt nätverk.",
+    "radmin": "Radmin VPN är ett gratis virtuellt LAN för Windows, populärt för gamla spel. Alla installerar det och går med i ditt nätverk, sedan syns ditt spel under deras LAN-flik.",
+    "hamachi": "Hamachi är ett äldre virtuellt LAN som många fortfarande använder för spel. Alla går med i ditt nätverk med dess ID och lösenord; gratisnätverk rymmer 5 personer."
+  },
+  "invite": {
+    "join": "Kom och spela {{game}} med mig.",
+    "joinNamed": "Kom och spela {{game}} med mig på ”{{name}}”.",
+    "lanTab": "Öppna ”Find Servers” i spelet, sedan ”LAN”, och anslut. Eller öppna konsolen (~) och skriv:",
+    "browser": "Klistra in det här i webbläsarens adressfält så öppnar Steam spelet och ansluter:",
+    "console": "Eller öppna konsolen (~) i spelet och skriv:",
+    "password": "Lösenord: {{pw}}",
+    "firstTime": "Första gången du ansluter laddas mina banor ner, vilket kan ta en minut."
+  },
+  "copied": "Kopierat",
+  "copyFailed": "Kunde inte kopiera. Markera texten och kopiera den själv.",
+  "noAddress": "Kunde inte hitta den här datorns nätverksadress.",
+  "which": {
+    "title": "Ditt spel eller en dedikerad server",
+    "yours": "Kompisarna ansluter till spelet du spelar: ditt spel är servern. När du avslutar, byter spel eller ditt spel kraschar, åker alla ut.",
+    "dedicated": "För ett större gäng eller en hel kväll, kör en dedikerad server: den rullar vidare på egen hand, på den här datorn eller en hyrd maskin, medan du spelar som alla andra.",
+    "make": "Skapa en dedikerad server",
+    "which": "Vilken ska jag använda?"
+  },
+  "changeFailed": "Kunde inte ändra delningen. Försök igen.",
+  "unreachable": "Kunde inte nå appen.",
+  "opening": "Ber din router att öppna porten…",
+  "closing": "Stänger porten på din router…",
+  "titleServer": "Vem som får ansluta",
+  "title": "Spela med vänner",
+  "notInVersion": "Delning finns inte i den här versionen av appen än.",
+  "loadFailed": "Kunde inte ladda hur kompisar ansluter.",
+  "vlan": {
+    "intro": "Ha {{app}} igång och gå med i mitt nätverk först ({{site}}).",
+    "install": "Installera {{app}}",
+    "running": "Körs.",
+    "download": "<link>Ladda ner {{app}}</link> (gratis) på den här datorn och alla kompisars.",
+    "make": "Skapa ett nätverk och dela det",
+    "start": "Starta ditt spel",
+    "seeLan": "På samma {{app}}-nätverk ser kompisarna din server under fliken <b>LAN</b> i <b>Find Servers</b>, eller så använder de adressen nedan.",
+    "zerotierHint": "Skapa ett gratis nätverk på my.zerotier.com, gå med i det från ZeroTier-appen med dess Network ID och skicka ID:t till kompisarna. Godkänn dem i nätverkets medlemslista när de går med.",
+    "radminMac": "Radmin VPN körs bara på Windows, så det fungerar inte från en Mac.",
+    "radminHint": "I Radmin VPN, välj ”Create network” i menyn ”Network”, ge det ett namn och lösenord, och skicka båda till kompisarna så att de kan gå med.",
+    "hamachiFree": "Gratisplanen tillåter 5 personer per nätverk.",
+    "hamachiHint": "I Hamachi, skapa ett nytt nätverk med ett ID och lösenord, och skicka båda till kompisarna så att de kan gå med i det."
+  },
+  "lan": {
+    "same": "Få alla på samma nätverk",
+    "sameNote": "Samma wifi, eller inkopplade i samma router.",
+    "startServer": "Starta servern",
+    "startGame": "Starta ditt spel",
+    "mac": "Första gången en kompis ansluter kan din Mac fråga om inkommande anslutningar ska tillåtas för spelet (CrossOver): klicka på ”Tillåt”.",
+    "windows": "Första gången kan Windows fråga om spelet får passera brandväggen: tillåt det på privata nätverk. Om kompisarna fortfarande inte ser det kan Windows tro att det här wifi-nätverket är offentligt: under ”Inställningar > Nätverk och Internet”, öppna ditt wifi och välj ”Privat nätverk”.",
+    "join": "Kompisarna ansluter från LAN-fliken",
+    "joinNote": "I Counter-Strike, öppna <b>Find Servers</b> och fliken <b>LAN</b>, så finns din server där.",
+    "joinNoteNamed": "I Counter-Strike, öppna <b>Find Servers</b> och fliken <b>LAN</b>, så finns din server där som ”{{name}}”."
+  },
+  "direct": {
+    "open": "Öppna porten på din router",
+    "openInfo": "Kompisarna ansluter direkt till din dator, så pingen blir så låg som möjligt. Kräver att UPnP är påslaget i routern, och fungerar inte om din internetleverantör delar en adress mellan flera kunder.",
+    "note": "Loner-Strike ber din router att skicka speltrafiken till den här datorn (UPnP) och stänger den igen när du stoppar eller avslutar.",
+    "elsewhereServer": "Direkt är öppet för port {{port}} just nu. Startar du det här flyttas det till den här servern.",
+    "elsewhereGame": "Direkt är öppet för port {{port}} just nu. Startar du det här flyttas det till det här spelet.",
+    "stop": "Stoppa",
+    "stopping": "Stoppar…",
+    "start": "Starta",
+    "asking": "Frågar din router…",
+    "shared": "Din internetanslutning delar adress med andra kunder (vanligt med mobilt bredband och vissa fiberleverantörer), så kompisarna kan inte nå dig direkt. Använd playit.gg i stället.",
+    "send": "Skicka din adress till kompisarna",
+    "sendNoteWho": "Det är ditt hems internetadress, så dela den bara med kompisar. Sätt ett anslutningslösenord under ”Vem som får ansluta”.",
+    "sendNoteServer": "Det är ditt hems internetadress, så dela den bara med kompisar. Sätt ett anslutningslösenord under ”Din server”."
+  },
+  "playit": {
+    "account": "Skapa ett gratis konto på playit.gg",
+    "accountInfo": "playit.gg skickar speltrafiken genom sina egna servrar, så du behöver inte röra routern och kompisarna installerar inget. Pingen är lite högre än med Direkt, beroende på hur långt bort reläet är.",
+    "done": "Klart.",
+    "signUp": "<link>Registrera dig på playit.gg</link> och bekräfta sedan mejlet de skickar. Gratisplanen räcker.",
+    "connect": "Koppla den här datorn till ditt konto",
+    "disconnect": "Koppla från",
+    "disconnecting": "Kopplar från…",
+    "disconnectAsk": "Koppla från playit.gg? Du måste godkänna det igen.",
+    "retry": "Försök igen",
+    "connecting": "Ansluter…",
+    "approve": "Öppna playit.gg för att godkänna den här datorn",
+    "comeBack": " och kom sedan tillbaka.",
+    "waitingApprove": "Väntar på att du godkänner…",
+    "waitingPage": "Väntar på att sidan ska öppnas…",
+    "cancel": "Avbryt",
+    "canceling": "Avbryter…",
+    "connectBtn": "Anslut till playit.gg",
+    "share": "Dela spelet",
+    "onlyOpen": "Delningen körs bara medan Loner-Strike är öppet.",
+    "onceConnected": "Tillgängligt när den här datorn är ansluten.",
+    "elsewhereServer": "playit.gg delar ditt spel eller en annan server just nu. Startar du det här flyttas delningen.",
+    "elsewhereGame": "playit.gg delar en server just nu. Startar du det här flyttas delningen.",
+    "stopSharing": "Sluta dela",
+    "stopping": "Stoppar…",
+    "startSharing": "Börja dela",
+    "starting": "Startar…"
+  },
+  "tailscale": {
+    "intro": "Ha Tailscale igång och var inloggad i nätverket jag delade med dig först (tailscale.com/download).",
+    "install": "Installera Tailscale på den här datorn",
+    "installInfo": "Tailscale är ett privat nätverk för dina enheter och kompisarna du bjuder in. Bara de som är med i det kan nå ditt spel; varje kompis installerar också Tailscale.",
+    "installed": "Installerat.",
+    "download": "Ladda ner Tailscale (gratis) och logga in.",
+    "turnOn": "Slå på det",
+    "connectedAs": "Ansluten som {{name}}.",
+    "openApp": "Öppna Tailscale-appen och anslut.",
+    "openAppMac": "Öppna Tailscale-appen från menyraden och anslut.",
+    "openAppWindows": "Öppna Tailscale-appen från aktivitetsfältets meddelandefält och anslut.",
+    "after": "Efter installationen.",
+    "letIn": "Släpp in din kompis",
+    "letInNote": "Din kompis installerar också Tailscale. Dela sedan den här datorn med kompisen, eller bjud in kompisen till ditt nätverk, från <link>Tailscales adminkonsol</link>."
+  },
+  "server": {
+    "pwRule": "Lösenord kan innehålla bokstäver, siffror, - och _.",
+    "savedFor": "Sparat för {{name}}",
+    "savedServer": "Sparat. Det gäller när servern startar.",
+    "savedApplied": "Sparat och tillämpat i spelet",
+    "savedGame": "Sparat. Det gäller när du startar ett spel.",
+    "title": "Din server",
+    "name": "Servernamn",
+    "nameInfo": "Visas i serverlistan och på scoreboarden.",
+    "namePlaceholder": "T.ex. Fredagsfrags",
+    "pw": "Anslutningslösenord",
+    "pwInfo": "Alla som ansluter behöver det, oavsett hur de ansluter. Inbjudan innehåller det.",
+    "pwPlaceholder": "Inget lösenord",
+    "makeOne": "Skapa ett",
+    "pwNote": "Bokstäver, siffror, - och _. Lämna tomt för att släppa in alla som har adressen.",
+    "save": "Spara",
+    "saving": "Sparar…"
+  },
+  "vps": {
+    "note": "{{name}} körs på {{host}}, så kompisarna ansluter direkt till den. De behöver Counter-Strike på Steam.",
+    "canJoin": "Kompisarna kan ansluta nu",
+    "startServer": "Starta servern så kan kompisarna ansluta",
+    "copyAddress": "Kopiera adress",
+    "firewall": "Om kompisarna inte kan ansluta, kontrollera att UDP-port {{port}} är öppen i leverantörens brandvägg (security list, security group eller firewall group). Installationen öppnade den på själva maskinen, men inte hos leverantören."
+  },
+  "sendThis": "Skicka det här till dina kompisar",
+  "copyMessage": "Kopiera meddelandet",
+  "note": "De behöver Counter-Strike på Steam. Välj hur de ansluter.",
+  "noteServer": "Kompisarna ansluter till {{name}}. De behöver Counter-Strike på Steam. Välj hur de ansluter.",
+  "lanOnly": "Den här servern släpper bara in folk på ditt nätverk. För att använda det här, välj ”Alla med adressen” eller ”Listad på Steam” under ”Vem som får ansluta” och spara.",
+  "how": "Hur kompisar ansluter",
+  "cantGetIn": "Kommer kompisarna inte in? <link>Vad du ska kontrollera</link>.",
+  "startGame": "Starta spelet så kan kompisarna ansluta",
+  "fullServer": "Servern är full, så det finns ingen plats för kompisar. Lägg till fler spelarplatser på serverns flik <tab>Översikt</tab>.",
+  "fullGame": "Ditt spel är fullt, så det finns ingen plats för kompisar.",
+  "fullBots": "Servern är full av bottar, så det finns ingen plats för kompisar.",
+  "makeRoom": "Gör plats",
+  "makingRoom": "Gör plats…",
+  "kicking": "Kickar bottar för att göra plats…",
+  "inGame": "I ditt spel: {{names}}",
+  "inviteHere": "Din inbjudan visas här när kompisarna kan ansluta."
+}
