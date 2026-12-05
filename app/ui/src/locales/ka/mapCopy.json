@@ -1,0 +1,76 @@
+{
+  "post": {
+    "couldntReachTheApp": "აპთან დაკავშირება ვერ მოხერხდა."
+  },
+  "useCopy": {
+    "lostTrackOfTheCopy": "კოპირების პროცესს კავშირი დაეკარგა. სერვერის რუკებში შეამოწმე, რა ჩავიდა.",
+    "copied": "დაკოპირდა.",
+    "couldntCopyThoseMaps": "ამ რუკების კოპირება ვერ მოხერხდა.",
+    "stopping": "ჩერდება…"
+  },
+  "copyProgress": {
+    "copyingMaps": "რუკები კოპირდება…",
+    "stop": "გაჩერება",
+    "mapsAlreadyCopiedStayOn": "უკვე დაკოპირებული რუკები სერვერზე რჩება."
+  },
+  "copyToServers": {
+    "copyToAServer": "{{map}}: სერვერზე კოპირება",
+    "theMapGoesWithWhat": "რუკა მიდის იმასთან ერთად, რაც სჭირდება (ტექსტურები, ცა, მოდელები, ხმები, ბოტების ფაილი). ფაილები, რომლებიც სერვერს უკვე აქვს, ისეთივე რჩება.",
+    "lookingAtYourServers": "შენი სერვერები მოწმდება…",
+    "youHaveNoServersThat": "დაყენებული სერვერები ჯერ არ გაქვს.",
+    "servers": "სერვერები",
+    "hasIt": "აქვს",
+    "notInYourGame": "შენს თამაშში არ არის",
+    "conditionZero": "Condition Zero",
+    "cs16": "CS 1.6",
+    "isAConditionZeroMap": "{{map}} Condition Zero-ს რუკაა. ჩვეულებრივ CS 1.6-ზეც მუშაობს, მაგრამ შეამოწმე, რომ იტვირთება.",
+    "copy": "კოპირება",
+    "close": "დახურვა",
+    "copyToServers_one": "კოპირება {{count}} სერვერზე",
+    "copyToServers_other": "კოპირება {{count}} სერვერზე"
+  },
+  "copyFromGame": {
+    "copyingMapsTo": "რუკები კოპირდება სერვერზე {{name}}…",
+    "copyMapsFromYourGame": "რუკების კოპირება შენი თამაშიდან",
+    "mapsInYourGameThat": "შენი თამაშის რუკები, რომლებიც სერვერს {{name}} ჯერ არ აქვს. თითოეული მიდის იმასთან ერთად, რაც სჭირდება; ფაილები, რომლებიც სერვერს უკვე აქვს, ისეთივე რჩება.",
+    "lookingAtYourMaps": "შენი რუკები მოწმდება…",
+    "hasEveryMapYourGame": "სერვერს {{name}} აქვს ყველა რუკა, რაც შენს თამაშს.",
+    "searchYourMaps": "შენს რუკებში ძებნა",
+    "searchMaps": "რუკების ძებნა",
+    "mapType": "რუკის ტიპი",
+    "selectAll": "ყველას არჩევა",
+    "clear": "გასუფთავება",
+    "noMapsPickedYet": "რუკები ჯერ არ არის არჩეული",
+    "yourMaps": "შენი რუკები",
+    "conditionZero": "Condition Zero · ",
+    "noMapsMatch": "რუკა ვერ მოიძებნა.",
+    "conditionZeroMapsUsuallyWork": "Condition Zero-ს რუკები ჩვეულებრივ CS 1.6-ზეც მუშაობს, მაგრამ შეამოწმე, რომ იტვირთება.",
+    "copy": "კოპირება",
+    "copying": "კოპირდება…",
+    "close": "დახურვა",
+    "pickedSize_one": "{{count}} რუკა, {{size}}",
+    "pickedSize_other": "{{count}} რუკა, {{size}}",
+    "copyMaps_one": "{{count}} რუკის კოპირება",
+    "copyMaps_other": "{{count}} რუკის კოპირება"
+  },
+  "copyNote": {
+    "playersDownloadEachMapThe": "მოთამაშეები თითოეულ რუკას მისი პირველი თამაშისას ჩამოტვირთავენ. დიდი კოლექციები ნელა იტვირთება, თუ სერვერს სწრაფი ჩამოტვირთვები არ აქვს („როტაცია და სხვა > სწრაფი ჩამოტვირთვები“)."
+  },
+  "cats": {
+    "recentlyPlayed": "ბოლოს ნათამაშები",
+    "bombDefusal": "ბომბის განაღმვა",
+    "hostageRescue": "მძევლების გადარჩენა",
+    "jailbreak": "Jailbreak",
+    "zombie": "ზომბი",
+    "racing": "რბოლა",
+    "arenaFun": "არენა და გართობა",
+    "all": "ყველა",
+    "favorites": "რჩეულები",
+    "objectives": "მიზნები",
+    "surf": "Surf",
+    "other": "სხვა"
+  },
+  "busy": {
+    "copyingMap": "კოპირდება: {{map}}…"
+  }
+}
