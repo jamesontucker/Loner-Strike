@@ -40,8 +40,8 @@
     "name": "Boti se přidávají",
     "options": {
       "0": "Kamkoli",
-      "1": "Teroristé",
-      "2": "CT"
+      "1": "K teroristům",
+      "2": "K CT"
     }
   },
   "gm_botstyle": {
@@ -90,7 +90,7 @@
     }
   },
   "gm_hb_bhop": {
-    "name": "Pro boti bunnyhopují",
+    "name": "Zkušení boti bunnyhopují",
     "options": {
       "0": "Zapnuto",
       "1": "Vypnuto"
@@ -377,7 +377,7 @@
     }
   },
   "gm_botchat_stop": {
-    "name": "Boti se zastaví psát",
+    "name": "Boti při psaní zastaví",
     "options": {
       "0": "Zapnuto",
       "1": "Vypnuto"
@@ -598,7 +598,7 @@
       "0": "5",
       "1": "10",
       "2": "15",
-      "3": "Nekonečně"
+      "3": "Bez konce"
     }
   },
   "lst_difficulty": {
@@ -1085,7 +1085,7 @@
     }
   },
   "bot_allow_rogues": {
-    "name": "Samorostové mezi boty",
+    "name": "Boti samotáři",
     "options": {
       "0": "Pár",
       "1": "Žádní"
@@ -1259,15 +1259,15 @@
   "mp_scoreboard_showhealth": {
     "name": "Zdraví v tabulce",
     "options": {
-      "0": "Zobrazit",
-      "1": "Skrýt"
+      "0": "Zobrazené",
+      "1": "Skryté"
     }
   },
   "mp_scoreboard_showmoney": {
     "name": "Peníze v tabulce",
     "options": {
-      "0": "Zobrazit",
-      "1": "Skrýt"
+      "0": "Zobrazené",
+      "1": "Skryté"
     }
   },
   "gm_nobomb": {
@@ -1401,15 +1401,15 @@
   "gg_kills_botmod": {
     "name": "Zabití botů se počítají",
     "options": {
-      "0": "Celá",
-      "1": "Poloviční"
+      "0": "Naplno",
+      "1": "Napůl"
     }
   },
   "gg_turbo": {
     "name": "Nová zbraň",
     "options": {
       "0": "Hned",
-      "1": "Další spawn"
+      "1": "Při dalším spawnu"
     }
   },
   "gg_knife_pro": {
@@ -1559,7 +1559,7 @@
     }
   },
   "zp_lighting": {
-    "name": "Tma pro zombíky",
+    "name": "Tma v zombie režimu",
     "options": {
       "0": "Černočerná",
       "1": "Velmi tmavá",

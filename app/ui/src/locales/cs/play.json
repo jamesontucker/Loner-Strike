@@ -16,10 +16,10 @@
     "startingOn": "Spouštění hry {{game}} na mapě {{map}}…",
     "restarting": "Restartování hry {{game}}…",
     "restartingOn": "Restartování hry {{game}} na mapě {{map}}…",
-    "startAgain": "Pořád neotevřeno? Spustit znovu",
-    "restartPlayMode": "Restartovat {{game}} a hrát {{mode}} na mapě {{map}}",
+    "startAgain": "Pořád se neotevřela? Spustit znovu",
+    "restartPlayMode": "Restartovat hru {{game}} a hrát režim {{mode}} na mapě {{map}}",
     "restartPlay": "Restartovat {{game}} a hrát mapu {{map}}",
-    "playMode": "Hrát {{mode}} na mapě {{map}}",
+    "playMode": "Hrát režim {{mode}} na mapě {{map}}",
     "play": "Hrát mapu {{map}}",
     "restartingShort": "Restartování…",
     "startingShort": "Spouštění…"
@@ -28,8 +28,8 @@
     "title": "Ještě není nastaveno",
     "text": "Loner-Strike přidá do hry {{game}} boty, režimy a Menu režimů. Instalace obvykle trvá 2 až 8 minut podle toho, co vybereš, a všechno, co změní, se zálohuje.",
     "setUp": "Nastavit",
-    "stillNotOpen": "Pořád neotevřeno? <start>Spusť ji znovu</start>.",
-    "startWithout": "Nebo <start>spusť {{game}} bez něj</start>.",
+    "stillNotOpen": "Pořád se neotevřela? <start>Spusť ji znovu</start>.",
+    "startWithout": "Nebo <start>spusť hru {{game}} bez něj</start>.",
     "starting": "Spouštění hry {{game}}…"
   },
   "noGame": {
@@ -43,14 +43,14 @@
   "start": {
     "title": "Spustit hru",
     "openOnComputer": "Hra {{game}} je otevřená na počítači. Spusť hru tam v jejím menu New Game, nebo ji zavři a spusť hru tady.",
-    "openNotHosting": "Hra {{game}} je otevřená, ale nehostuje hru. Vyber všechno tady a Loner-Strike ji restartuje rovnou do tvé hry, nebo spusť hru v jejím menu New Game.",
+    "openNotHosting": "Hra {{game}} je otevřená, ale nic nehostuje. Vyber všechno tady a Loner-Strike ji restartuje rovnou do tvé hry, nebo spusť hru v jejím menu New Game.",
     "intro": "Vyber režim, mapu a boty. Loner-Strike spustí hru a sám se připojí.",
     "openMods": "Otevřít Módy",
     "stuck": "Pořád se nepřipojuje? Oprav to na stránce Módy.",
     "fineTune": "Doladit to můžeš na stránkách <bots>Boti</bots>, <rules>Pravidla</rules> nebo <addons>Doplňky</addons> a cokoli změnit později, tady nebo klávesou F3 ve hře.",
     "or": "Nebo",
     "openingLower": "otevírání hry {{game}}…",
-    "openMenu": "otevřít {{game}} do hlavního menu"
+    "openMenu": "otevřít hru {{game}} do hlavního menu"
   },
   "field": {
     "mode": "Režim",
@@ -60,9 +60,9 @@
     "loadingModes": "Načítání režimů…",
     "modeInfo": "Režim, ve kterém se hra spustí. Každý režim si pamatuje svoje nastavení a přepnout můžeš, až budeš ve hře.",
     "map": "Mapa",
-    "mapInfo": "Nejdřív nedávno hrané a oblíbené mapy, pak mapy vytvořené pro tenhle režim. Otevři seznam a piš pro hledání.",
+    "mapInfo": "Nejdřív nedávno hrané a oblíbené mapy, pak mapy vytvořené pro tenhle režim. Otevři seznam a začni psát, ať hledáš.",
     "timeLimit": "Časový limit",
-    "timeLimitInfo": "Jak dlouho mapa trvá, než přijde další. „Žádný“ hraje, dokud ji nezměníš.",
+    "timeLimitInfo": "Jak dlouho se hraje jedna mapa, než přijde další. S volbou „Žádný“ se na ní hraje, dokud ji nezměníš.",
     "asMode": "Podle režimu",
     "none": "Žádný",
     "noBots": "Žádní",
@@ -89,9 +89,9 @@
     "note": "Spustí se hned s nastavením výše."
   },
   "live": {
-    "changingMap": "Změna mapy na {{map}}…",
-    "switching": "Přepínání na {{mode}}…",
-    "switchingOn": "Přepínání na {{mode}} na mapě {{map}}…",
+    "changingMap": "Změna mapy na mapu {{map}}…",
+    "switching": "Přepínání na režim {{mode}}…",
+    "switchingOn": "Přepínání na režim {{mode}} na mapě {{map}}…",
     "presets": "Předvolby",
     "presetsNote": "Jedno kliknutí nastaví režim, jeho nastavení i boty.",
     "presetAsk": "Hrát „{{name}}“? Nastavení toho režimu se vrátí na předvolbu.",
@@ -99,14 +99,14 @@
     "loadingPreset": "Načítání předvolby „{{name}}“…",
     "gameMode": "Herní režim",
     "reloads": "Přepnutí znovu načte mapu.",
-    "changeMapAsk": "Změnit mapu na {{map}}? Všichni hráči se přesunou na ni.",
+    "changeMapAsk": "Změnit mapu na mapu {{map}}? Všichni hráči se přesunou na ni.",
     "changeMap": "Změnit mapu"
   },
   "maps": {
     "recent": "Nedávno hrané",
     "all": "Všechny mapy",
     "favorites": "Oblíbené",
-    "forMode": "Mapy pro {{mode}}",
+    "forMode": "Mapy pro režim {{mode}}",
     "forThisMode": "Mapy pro tento režim",
     "search": "Hledat mapy",
     "label": "Mapy",
@@ -118,7 +118,7 @@
     "noFavorites": "Zatím žádné oblíbené mapy. Označ mapy hvězdičkou na <link>stránce Mapy</link>.",
     "noRecent": "Zatím se nehrály žádné mapy.",
     "noMaps": "Zatím žádné mapy. Nějaké si stáhni na stránce <link>Získat další</link>.",
-    "label": "Hrát {{mode}}",
+    "label": "Hrát režim {{mode}}",
     "same": "Tenhle režim právě hraješ. Vyber mapu, na kterou přepnout.",
     "pick": "Vyber mapu, na které ho hrát. Režim si pamatuje svoje nastavení.",
     "keep": "Ponechat {{map}}",
@@ -126,9 +126,9 @@
     "keepMayNotSuit": "Ponechat {{map}} (nemusí se hodit k tomuto režimu)",
     "whichMaps": "Které mapy",
     "finding": "Hledání map pro tento režim…",
-    "noneForMode": "Pro tenhle režim zatím žádná mapa nevypadá stavěná, takže tu jsou všechny mapy.",
+    "noneForMode": "Zatím tu není žádná mapa, která by vypadala dělaná pro tenhle režim, takže tu máš všechny.",
     "noMatch": "Tady žádná mapa neodpovídá „{{q}}“.",
-    "changeTo": "Přepnout na {{map}}",
+    "changeTo": "Přepnout na mapu {{map}}",
     "changeToAny": "Přepnout na mapu"
   }
 }

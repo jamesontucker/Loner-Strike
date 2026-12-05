@@ -1,7 +1,7 @@
 {
   "mapGameDoesnt": "mapy, kterou tvoje hra nemá",
-  "recordingCsvFilePer": "Nahrávka je soubor .csv pro každý zápas, který zapisuje plugin gm_simrec, zatímco běží simulátor. Otevřeš ji tlačítkem Otevřít nahrávku….",
-  "recordingCsvFilePerFolder": "Nahrávka je soubor .csv pro každý zápas, který zapisuje plugin gm_simrec, zatímco běží simulátor. Otevřeš ji tlačítkem Otevřít nahrávku…, nebo je dej do <folder>{{folder}}</folder> a ukážou se tady.",
+  "recordingCsvFilePer": "Záznam je soubor .csv pro každý zápas, který zapisuje plugin gm_simrec, zatímco běží simulátor. Otevřeš ho tlačítkem „Otevřít záznam…“.",
+  "recordingCsvFilePerFolder": "Záznam je soubor .csv pro každý zápas, který zapisuje plugin gm_simrec, zatímco běží simulátor. Otevřeš ho tlačítkem „Otevřít záznam…“, nebo je dej do <folder>{{folder}}</folder> a ukážou se tady.",
   "backRecordings": "Zpět na nahrávky",
   "beta": "Beta",
   "camera": "Kamera",
@@ -154,7 +154,7 @@
   "filesArentGame": "Tyhle soubory ve tvé hře nejsou: {{list}}.",
   "mapFileNoSurfaces": "Tento soubor mapy nemá žádné povrchy ke kreslení. Může být nedokončený nebo poškozený.",
   "mapsEntitiesCouldntRead": "Entity této mapy se nepodařilo přečíst, takže spawny a dveře nejsou vidět.",
-  "recordingGetMapOpen": "Tahle nahrávka je z {{map}}. Získej mapu a pak nahrávku otevři znovu.",
+  "recordingGetMapOpen": "Tahle nahrávka je z mapy {{map}}. Získej mapu a pak nahrávku otevři znovu.",
   "tools": "Nástroje",
   "toolsWorkComputerRunning": "Nástroje fungují na počítači, kde běží Loner-Strike.",
   "wasdMoveShiftFaster": "WASD pohyb · Shift rychleji · Klik vybírá · Esc pustí",

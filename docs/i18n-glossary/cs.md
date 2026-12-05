@@ -110,7 +110,7 @@ comes separately; don't use Slovak forms.
 | AFK / lobby | AFK / lobby | |
 | regular (player) | štamgast | |
 | hacker / cheater | cheater / hacker | aimbot, wallhack (WH), spinbot, triggerbot kept |
-| God mode / noclip | God mode (nesmrtelnost) / noclip | |
+| God mode / noclip | God mode (nesmrtelnost) / noclip | never „god mód“ (mód = an installed mod) |
 | callouts | callouty | |
 | rock the vote / rtv | hlasování o mapě (rtv) | rtm = hlasování o režimu |
 | nominate | nominovat | |
@@ -150,7 +150,7 @@ Survivor, Chameleon. Quake sounds Zvuky z Quake · Roll the Dice Hod kostkou.
 | Players / Admins | Hráči / Admini | |
 | Servers / server | Servery / server | dedicated = dedikovaný server |
 | host / hosting | hostovat / hostování | |
-| machine (rented Linux) | stroj | |
+| machine (rented Linux) | stroj | linuxový stroj / linuxový server in running text; „Linux server (VPS)“ and „Nastavení Linux serveru“ only as UI labels |
 | setup / set it up | instalace / nastavit | Run full setup = Spustit celou instalaci |
 | Repair | Opravit | |
 | settings | nastavení | |
@@ -182,6 +182,18 @@ Survivor, Chameleon. Quake sounds Zvuky z Quake · Roll the Dice Hod kostkou.
 | Remove / Delete | Odebrat / Smazat | Smazat only where files are deleted |
 | Loading… / Saving… / Working… | Načítání… / Ukládání… / Pracuji… | |
 | Dismiss | Zavřít | |
+
+## Settled in validation (app)
+
+- Reset (settings back to defaults) = Resetovat / Resetování…; „Obnovit“ stays restore/refresh.
+- Rebuild (server) = Přestavba; nav rebuild = Přestavba / postavit navigaci znovu. Generate a password = Vygenerovat.
+- Kick in prose = „dostane kick“ (never „bude vyhozen“); ban prompts name the noun: „Zabanovat hráče {{player}}…“.
+- Other people: colon or noun forms: „autor: X“, „Rozhodnutí: X“, „Další přezdívky: X“, „poprvé {{ago}}“, „Má ban“, „Návštěvy: N“, „umírá“ (kill feed).
+- Worth a look = Stojí za kontrolu / „ke kontrole“. Likes = lajk / lajky / lajků. Heatmap = heatmapa. Rage stays rage (not „zuření“).
+- Recording (Replay/simulator .csv) = záznam everywhere. Spot light = reflektor. Average Joe = Franta Vomáčka. Clan recruiter = Verbíř do klanu.
+- Windows/macOS paths quoted with „>“: „Nastavení > Síť a internet“, „Soukromá síť“. In-game CS menus keep English names (Find Servers, New Game).
+- Bot command examples (misc botCommands.lines.*) stay English: the bots only parse English for now.
+- „pro + verbal noun“ calques („pro zastavení“, „pro souhlas“) become a clause: „dalším stiskem ho zastavíš“, „Souhlasíš? Napiš …“. Short in-game HUD hints („klikni pro použití“) may keep it for bytes.
 
 ## Feature names (docs/i18n-glossary/feature-names.md)
 
@@ -246,3 +258,16 @@ Hotovo, Spawnuto/Selhalo/Úspěch/Posunuto/Důvod selhání. Set-cvar-style worl
 gravitaci“ etc. Help fragments: „Nech prázdné a použije se nastavení.“, „Potřebuje kabel.“,
 „Volitelné.“, „Místo toho se použije kabel do stejnojmenného pinu.“, „X: entita (věc v mapě).“
 Radio lines and announcer words stay English (that's what the game plays); soundtrack track names too.
+
+Settled in validation (per-key, shared short labels split by sense): Volume = Hlasitost on sound
+nodes, „Volume“ only for the trigger volume (masculine: ten volume); Pitch = Výška on sounds, Pitch on
+Rotate Vector; Item = Předmět for game items, Položka for list entries; Times = Násobek; At = U entity
+(spawn-style pins) / Na entitu (Look At, supply drop); By = Podle (find by), Kdo srazil / Kdo zvedl /
+Kdo zvedá / Kdo zapálil / Kdo oživil (no bare past tense as a pin name); Viewer = Kdo vidí (Divák
+stays the spectator); From/To = Od/Komu on radio, Odkud/Kam for positions; Tie = Nerozhodně (votes).
+Get Up / Got Up = Zvednout / Zvednut (revive = zvednout, also in game: „na zvednutí“). Action node
+titles are infinitives: Plácnout (Slap), Respawnout, Seskočit, Umlčet hlas, Změnit nastavení (Set
+Cvar), Negace (Not), Bot/Tvor/NPC: Jít k · Držet pozici · Sledovat · Uvolnit · Zaútočit · Utéct k ·
+Zastavit, Rukojmí: Následovat. Is-nodes are questions: Je časovač aktivní. Zabarvení obrazovky
+(Screen Fade), Zpráva do týmového chatu, Bod respawnu, Lobby skončilo (lobby is neuter), Vliv povahy.
+Scope = puškohled, sniper = sniperka. Grenades in lists: Granát HE, Oslepující granát, Kouřový granát.

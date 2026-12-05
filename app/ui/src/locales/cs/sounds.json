@@ -48,7 +48,7 @@
   "overLimit_other": "Zapnutých je {{count}} skladeb; hra z nich na každé mapě použije náhodných {{limit}}.",
   "own": {
     "none": "Zatím žádné. Získej nějaké z GameBanana tlačítkem výše.",
-    "note": "Zvuky, které jsi získal z GameBanana. Nahrazují vlastní zvuky hry a odebráním se vrátí.",
+    "note": "Zvuky stažené z GameBanana. Nahrazují vlastní zvuky hry a když nějaký odebereš, původní se vrátí.",
     "title": "Tvoje stažené zvuky"
   },
   "packs": {

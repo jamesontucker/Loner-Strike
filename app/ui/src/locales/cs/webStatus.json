@@ -20,7 +20,7 @@
     "aSmallServiceOnThe": "Malá služba na serveru. Sama o sobě posílá na Discord, kdo hraje. S adresou na doméně, kterou vlastníš, dává hráčům i rychlé stahování, umožní pomocníkům používat Společnou správu, i když je tvůj počítač vypnutý, a řekne tvému webu název serveru, mapu a hráče.",
     "cantReachTheAppShowing": "Nedaří se spojit s aplikací. Zobrazuje se, co naposledy hlásila.",
     "service": "Služba",
-    "itsOffFillInThe": "Je vypnutá. Vyplň nastavení a stiskni Nainstalovat.",
+    "itsOffFillInThe": "Je vypnutá. Vyplň nastavení a stiskni „Nainstalovat“.",
     "runningOnTheServerIt": "Běží na serveru. Posílá zprávy na Discord. Přidej adresu pro rychlé stahování, Společnou správu pro pomocníky a tvůj web.",
     "game": "Hra",
     "thePageWorksTheGame": "Stránka funguje. Herní server jí teď neodpovídá, takže ho tvůj web ukazuje jako offline.",
@@ -130,12 +130,12 @@
   },
   "secretShow": {
     "token": "Zobrazit token tunelu",
-    "live": "Zobrazit živou stavovou zprávu",
-    "busy": "Zobrazit, když lidi přijdou"
+    "live": "Zobrazit webhook živé stavové zprávy",
+    "busy": "Zobrazit webhook „Když lidi přijdou“"
   },
   "secretHide": {
     "token": "Skrýt token tunelu",
-    "live": "Skrýt živou stavovou zprávu",
-    "busy": "Skrýt, když lidi přijdou"
+    "live": "Skrýt webhook živé stavové zprávy",
+    "busy": "Skrýt webhook „Když lidi přijdou“"
   }
 }

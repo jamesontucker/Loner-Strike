@@ -15,7 +15,7 @@
     "install": "Instalace"
   },
   "welcome": {
-    "tagline": "Hraj Counter-Strike jako v roce 2004,<br/>sám nebo s kamarády, které nemáš.",
+    "tagline": "Hraj Counter-Strike jako v roce 2004,<br/>sólo nebo s kamarády, které nemáš.",
     "intro": "Instalace přidá boty, kteří hrají jako lidé, 22 klasických komunitních režimů, Poslední vzdor a Battle Royale. Tahle aplikace taky vytváří mapy a herní režimy. Všechno, co změní, se zálohuje a dá se zase odebrat.",
     "closeGame": "Než začneš, zavři Counter-Strike.",
     "start": "Nastavit",
@@ -85,7 +85,7 @@
     "progressTitle": "Instalace Loner-Strike…",
     "gettingReady": "Příprava…",
     "foot": "Může to trvat pár minut. Přesně jako kdysi.",
-    "errorHelp": "Nic, co doběhlo, se neztratilo. Vrať se na kontrolu a nainstaluj znovu, aby se pokračovalo. Pořád to selhává? <docs>Dokumentace</docs> popisuje obvyklé příčiny.",
+    "errorHelp": "Nic, co doběhlo, se neztratilo. Vrať se na kontrolu a spusť instalaci znovu, naváže tam, kde skončila. Pořád to selhává? <docs>Dokumentace</docs> popisuje obvyklé příčiny.",
     "backToReview": "Zpět na kontrolu"
   },
   "done": {
@@ -93,14 +93,14 @@
     "text": "Spusť hru a Loner-Strike se připojí sám.",
     "f3": "Ve hře: režimy, mapy, boti a nastavení. <b>F4</b> je rychlé menu.",
     "mapsKey": "Mapy",
-    "maps": "Většina map je pro boty připravená. Novou se pár minut učí.",
+    "maps": "Většina map je pro boty připravená. Novou mapu se boti naučí za pár minut.",
     "makeKey": "Tvorba",
     "make": "Stav mapy a herní režimy, nebo hostuj server, v Nástrojích a Serverech.",
     "phoneKey": "Telefon",
     "phone": "Ovládej všechno odsud, nebo z telefonu (viz „Používat v telefonu“ v Nastavení).",
     "gamesKey": "Hry",
     "games": "Dvě hry: přepínáš mezi nimi tlačítky CS 1.6 a CZ nahoře.",
-    "failedCompiles": "Tohle se nesestavilo, takže se to nenačte: {{list}}. Pro nový pokus spusť znovu celou instalaci v Nastavení. Pokud to dál selhává, použij „Kopírovat diagnostiku“ v Nastavení, Nápověda.",
+    "failedCompiles": "Tohle se nesestavilo, takže se to nenačte: {{list}}. Pro nový pokus spusť znovu celou instalaci v Nastavení. Pokud to dál selhává, použij „Kopírovat diagnostiku“ v „Nastavení > Nápověda“.",
     "start": "Začít hrát",
     "opening": "Otevírání…",
     "links": "Spoluhráče najdeš na <discord>našem Discordu</discord> a novinky na <site>lonerstrike.com</site>."

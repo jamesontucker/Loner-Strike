@@ -6,14 +6,14 @@
   },
   "useBan": {
     "onlyPlayersWithASteamid": "Zabanovat jde jen hráče se SteamID. Hráče z LAN a boty ne.",
-    "anAdminOrTheOwner": "Admin nebo vlastník ho může zrušit v Bany.",
-    "youCanLiftItUnder": "Zrušit ho můžeš v Bany.",
+    "anAdminOrTheOwner": "Admin nebo vlastník ho může zrušit na kartě Bany.",
+    "youCanLiftItUnder": "Zrušit ho můžeš na kartě Bany.",
     "ban": "Zabanovat",
     "isBanned": "{{player}}: zabanováno",
     "banning": "Banování: {{player}}…",
     "aTimedBanAlsoEnds": "Časový ban skončí i při restartu serveru.",
-    "banWeek": "Zabanovat {{player}} na týden? Pokud hraje, bude vyhozen. {{note}}",
-    "banGood": "Zabanovat {{player}} natrvalo? Pokud hraje, bude vyhozen. {{note}}"
+    "banWeek": "Zabanovat hráče {{player}} na týden? Pokud hraje, dostane kick. {{note}}",
+    "banGood": "Zabanovat hráče {{player}} natrvalo? Pokud hraje, dostane kick. {{note}}"
   },
   "banButton": {
     "banning": "Banování…",
@@ -36,7 +36,7 @@
     "rankIsTheOrderRank": "Pořadí je stejné, jaké používají /rank a /top15: zabití mínus smrti a týmová zabití. HS je podíl zabití headshotem, Přes. podíl výstřelů, které trefily.",
     "nobodyMatchesThat": "Nikdo tomu neodpovídá.",
     "noRankedPlayersYetStats": "Zatím žádní hráči v pořadí. Statistiky se počítají, jakmile někdo odehraje kolo.",
-    "noStatsYetTheyShow": "Zatím žádné statistiky. Ukážou se po skončení mapy, nebo když stiskneš Obnovit, zatímco hra běží.",
+    "noStatsYetTheyShow": "Zatím žádné statistiky. Ukážou se po skončení mapy, nebo když stiskneš „Obnovit“, zatímco hra běží.",
     "playersByRank": "Hráči podle pořadí",
     "player": "Hráč",
     "kills": "Zabití",
@@ -88,8 +88,8 @@
     "nothingSaidYetChatShows": "Zatím nic nenapsáno. Chat se tu objeví, jak lidé píšou.",
     "chatLines": "Řádky chatu",
     "team": "(tým)",
-    "muted": " · umlčen, {{left}}",
-    "everythingTheySaid": "Všechno, co napsal",
+    "muted": " · umlčení: {{left}}",
+    "everythingTheySaid": "Všechny jeho zprávy",
     "noSteamidALanPlayer": "Nemá SteamID (hráč z LAN), takže ho odsud nejde umlčet ani zabanovat. Admini ve hře můžou použít amx_gag.",
     "showOlderLines": "Zobrazit starší řádky"
   },
@@ -139,7 +139,7 @@
     "swearFilter": "Filtr nadávek",
     "wordsThatGetStarredOut": "Slova, která se nahradí hvězdičkami, nebo zprávu zastaví. Slovo zachytí i delší slova, která jím začínají, takže „kurv“ zachytí i „kurva“ a „kurvy“. Příkazů jako /rtv se to nikdy nedotkne.",
     "whenSomeoneSwears": "Když někdo nadává",
-    "starItOutStillSends": "Hvězdičky zprávu pořád odešlou, se slovem skrytým za hvězdičkami. Neodesílat zahodí celou zprávu a řekne odesílateli proč.",
+    "starItOutStillSends": "Volba „Hvězdičky“ zprávu pořád odešle se slovem skrytým za hvězdičkami. „Neodesílat“ zahodí celou zprávu a řekne odesílateli proč.",
     "addWordsBelowFirst": "Nejdřív níže přidej slova.",
     "starItOut": "Hvězdičky",
     "dontSendIt": "Neodesílat",
@@ -178,15 +178,15 @@
     "linkYourSteamAccountTo": "Propoj svůj účet Steam s Discordem",
     "onAnyLonerStrikeServer": "Na jakémkoli serveru Loner-Strike napiš do herního chatu <b>/link</b>. Dostaneš kód jako <code>ABCD-EFGH</code>, platný 10 minut.",
     "inTheDiscord": "Na serveru <link>Discord Loner-Strike</link> napiš <code>/link code:ABCD-EFGH</code> do jakéhokoli kanálu (ne do soukromé zprávy botovi). Odpověď vidíš jen ty.",
-    "thatTiesYourDiscordAccount": "Tím se tvůj účet Discord propojí s tvým SteamID, jeden k jednomu. Potřebuješ to pro VIP podporovatele a žádost o moderování serveru. <code>/link</code> samotné v Discordu řekne, s čím jsi propojený; <code2>/unlink</code2> to zruší. Server, který není převzatý nebo jehož vlastník má Loner-Strike zavřený, kódy vytvářet neumí: použij pak oficiální server. Pro moderování oficiálního serveru se propoj na oficiálním serveru."
+    "thatTiesYourDiscordAccount": "Tím se tvůj účet Discord propojí s tvým SteamID, jeden k jednomu. Potřebuješ to pro VIP podporovatele a žádost o moderování serveru. <code>/link</code> samotné v Discordu řekne, s čím je tvůj účet propojený; <code2>/unlink</code2> to zruší. Server, který není převzatý nebo jehož vlastník má Loner-Strike zavřený, kódy vytvářet neumí: použij pak oficiální server. Pro moderování oficiálního serveru se propoj na oficiálním serveru."
   },
   "rolesCard": {
     "claimedFinishItInThe": "Převzato. Dokonči to na Discordu Loner-Strike s kódem níže.",
     "claimingTheServer": "Přebírání serveru…",
     "makingACode": "Vytváření kódu…",
-    "unclaimOpenApplicationsCloseAnd": "Uvolnit {{name}}? Otevřené žádosti se uzavřou a hráči tu nebudou moct vytvářet kódy pro propojení. Přidaní moderátoři si ponechají přístup, dokud je neodebereš v sekci Kdo ho může spravovat.",
+    "unclaimOpenApplicationsCloseAnd": "Uvolnit server {{name}}? Otevřené žádosti se uzavřou a hráči tu nebudou moct vytvářet kódy pro propojení. Přidaní moderátoři si ponechají přístup, dokud je neodebereš v sekci „Kdo ho může spravovat“.",
     "unclaim": "Uvolnit",
-    "isUnclaimed": "{{name}} je uvolněný.",
+    "isUnclaimed": "Server {{name}} je uvolněný.",
     "unclaiming": "Uvolňování…",
     "copiedPasteItInThe": "Zkopírováno. Vlož to na Discord Loner-Strike.",
     "couldntCopyIt": "Nepodařilo se zkopírovat.",
@@ -209,9 +209,9 @@
     "takeModeratorApplications": "Přijímat žádosti o moderátora",
     "playersCanApplyToModerate": "Hráči můžou z Discordu Loner-Strike požádat o moderování tohoto serveru.",
     "letLonerStrikeDiscordModerators": "Nechat rozhodnout moderátory Discordu Loner-Strike",
-    "applicationsAlsoGoToThe": "Žádosti jdou i moderátorům Discordu, kteří je můžou schválit nebo zamítnout. Rozhodnout můžeš vždycky i sám.",
+    "applicationsAlsoGoToThe": "Žádosti jdou i moderátorům Discordu, kteří je můžou schválit nebo zamítnout. Rozhodnout můžeš vždycky i ty.",
     "honorLonerStrikeSupporters": "Ocenit podporovatele Loner-Strike",
-    "supportersOnThisServerGet": "Podporovatelé na tomto serveru dostanou VIP podporovatele (Admini › VIP a podpora). Tvoje aplikace se ptá jen na hráče, kteří jsou na něm právě teď."
+    "supportersOnThisServerGet": "Podporovatelé na tomto serveru dostanou VIP podporovatele („Admini › VIP a podpora“). Tvoje aplikace se ptá jen na hráče, kteří jsou na něm právě teď."
   },
   "applications": {
     "hasDiscordDmsClosedCopy": "{{discord_name}} má na Discordu zavřené soukromé zprávy. Zkopíruj pozvánku a pošli ji jinak.",
@@ -242,7 +242,7 @@
     "waitingForThemToAccept": "Čeká se, až přijme; pozvánka končí {{when}}.",
     "waitingForThemToAccept2": "Čeká se, až přijme.",
     "theirLastInviteRanOut": "Jeho poslední pozvánka vypršela nepoužitá. Můžeš vytvořit další.",
-    "decidedBy": "Rozhodl: {{decided_by}}.",
+    "decidedBy": "Rozhodnutí: {{decided_by}}.",
     "theirDiscordDmsAreClosed": "Má na Discordu zavřené soukromé zprávy: pošli ji jinak. Funguje jednou, pro jeho SteamID, 24 hodin.",
     "theirApplication": "Jeho žádost",
     "whenTheyreAround": "Kdy bývá online"
@@ -254,7 +254,7 @@
     "lonerStrikeSupporters": "Podporovatelé Loner-Strike",
     "peopleWhoSupportLonerStrike": "Lidé, kteří podporují Loner-Strike, mají na oficiálních serverech kosmetické VIP. Můžeš ho ocenit i na svých: tvoje aplikace se Loner-Strike ptá jen na hráče, kteří jsou na serveru právě teď. Nikdy nedává pravomoci admina, vybavení, peníze ani schopnosti.",
     "offUnlessYouTurnIt": "Vypnuto, dokud to nezapneš.",
-    "claimTheServerFirstUnder": "Nejdřív server převezmi v Společná správa › Role Loner-Strike.",
+    "claimTheServerFirstUnder": "Nejdřív server převezmi v „Společná správa › Role Loner-Strike“.",
     "thisIsAnOfficialServer": "Tohle je oficiální server: podporovatelé tu dostávají VIP vždycky.",
     "vipTag": "Tag [VIP]",
     "inChatInFrontOf": "V chatu, před jejich jménem.",
@@ -264,7 +264,7 @@
     "reservedSlotsKeptFreeFor": "Rezervované sloty <span>Drží se volné pro podporovatele a tvoje vlastní VIP. Kdo jiný ho obsadí, bude přesunut, nebo odejde bot, aby se udělalo místo.</span>",
     "reservedSlots": "Rezervované sloty",
     "none": "Žádné",
-    "joinMessageExample": "„<name>, podporovatel Loner-Strike, se připojil.“",
+    "joinMessageExample": "„<name>, podporovatel Loner-Strike, se připojuje.“",
     "supportersLabel": "Podporovatelé: {{label}}"
   },
   "timeLeft": {
@@ -322,7 +322,7 @@
   "status": {
     "wordsStarredOut": "slova nahrazena hvězdičkami",
     "notSentSwearing": "neodesláno: nadávky",
-    "mutedNotSent": "umlčen, neodesláno",
+    "mutedNotSent": "umlčení, neodesláno",
     "report": "hlášení"
   },
   "time": {
@@ -334,7 +334,7 @@
     "inHours_other": "za {{count}} hodin"
   },
   "labels": {
-    "banPlayer": "Zabanovat {{player}}",
+    "banPlayer": "Zabanovat hráče {{player}}",
     "removeWord": "Odebrat {{word}}"
   },
   "savedUntilThen": "Do té doby jsou tvoje nastavení uložená tady, ale hra je nepoužívá.",

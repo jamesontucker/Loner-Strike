@@ -9,7 +9,7 @@
   "likeGameLightColors": "Jako ve hře: světlo, barvy, obloha, voda a průhledné části tak, jak je kreslí Counter-Strike, s jasem a gamou podle nastavení tvé hry. Jasný: totéž, zesvětlené, pro pohled do tmavých koutů.",
   "look": "Vzhled",
   "openAround": "Otevřenost okolí",
-  "reading": "Čtení {{map}}…",
+  "reading": "Čtení mapy {{map}}…",
   "preparedNewerLonerStrike": "Tohle připravila novější verze Loner-Strike. Pro zobrazení aktualizuj aplikaci.",
   "unitsAverage": "v průměru {{round}} j.",
   "damagedMap": "3D data této mapy se nepodařilo přečíst. Soubor mapy může být poškozený.",

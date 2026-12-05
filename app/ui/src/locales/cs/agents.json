@@ -17,7 +17,7 @@
   "copiedTerminal": "Zkopírováno. Vlož to do terminálu.",
   "copy": "Kopírovat",
   "copyFailed": "Nepodařilo se zkopírovat. Označ text a zkopíruj ho ručně.",
-  "didnTWork": "Nefungovalo",
+  "didnTWork": "Nepovedlo se",
   "done": "Hotovo",
   "intro": "Nech kódovací agenty jako Claude Code používat Nástroje Loner-Strike (Beta): číst mapy, kontrolovat je pro boty, stavět v editoru map, opravovat navy, spravovat tvoje servery. Připojit se můžou jen programy na tomto počítači s tokenem.",
   "limits": {

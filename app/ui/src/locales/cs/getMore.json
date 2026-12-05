@@ -42,7 +42,7 @@
   "note": {
     "maps": "Zkopírují se jen soubory map a nic, co máš, se nenahradí.",
     "replace": "Tohle nahrazuje vlastní soubory hry. Všechno nahrazené se zálohuje a odebráním se originály vrátí.",
-    "serverDownload": "Hráči si při připojení stáhnou, co tento server používá. Skiny a modely hráčů jdou pod vlastními názvy, takže je vidí všichni, ne jen ty."
+    "serverDownload": "Hráči si při připojení stáhnou, co tento server používá. Skiny a modely hráčů se ukládají pod vlastními názvy, takže je vidí všichni, ne jen ty."
   },
   "nothingYet": "Zatím nic staženo. Všechno, co odsud nainstaluješ, se objeví v tomhle seznamu.",
   "offNextMap": "Od další mapy se z tohoto serveru odebere.",
@@ -65,7 +65,7 @@
   "skins": {
     "back": "Zpět na skiny a modely",
     "none": "Zatím tu nic není: tvoje hra používá vlastní. Získej nějaké z GameBanana tlačítkem výše.",
-    "noneServer": "Tento server používá vlastní skiny a modely hry. Získej nějaké výše: jdou pod vlastními názvy, takže soubory hry zůstanou, jak jsou.",
+    "noneServer": "Tento server používá vlastní skiny a modely hry. Získej nějaké výše: uloží se pod vlastními názvy, takže soubory hry zůstanou, jak jsou.",
     "note": "Skiny zbraní, modely hráčů, spreje, efekty a HUD ve tvé hře. Vidíš je jen ty. Odebráním se vrátí vlastní soubory hry.",
     "noteServer": "Skiny zbraní a modely hráčů, které tento server používá. Hráči si je stáhnou při připojení. Změny platí od další mapy."
   },
@@ -107,7 +107,7 @@
   "getName": "Získat {{name}}",
   "installedDone": "Nainstalováno.",
   "installedDoneRemote": "Nainstalováno. Pro odebrání použij počítač, kde běží Loner-Strike.",
-  "libraryNote": "Co sis stáhl, najdeš v Moje knihovna, kde můžeš odebrat, co nechceš:",
+  "libraryNote": "Stažené věci najdeš v sekci „Moje knihovna“, kde můžeš odebrat, co nechceš:",
   "byAuthor": "autor: {{author}}",
   "byAuthorType": "autor: {{author}} · {{type}}",
   "slots": "modely {{models}} z {{limit}}, zvuky {{sounds}} z {{limit}}.",

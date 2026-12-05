@@ -15,7 +15,7 @@
   },
   "copyToServers": {
     "copyToAServer": "Zkopírovat {{map}} na server",
-    "theMapGoesWithWhat": "Mapa jde s tím, co potřebuje (textury, obloha, modely, zvuky, soubor botů). Soubory, které server už má, zůstanou, jak jsou.",
+    "theMapGoesWithWhat": "Mapa se zkopíruje se vším, co potřebuje (textury, obloha, modely, zvuky, soubor botů). Soubory, které server už má, zůstanou, jak jsou.",
     "lookingAtYourServers": "Prohlížení tvých serverů…",
     "youHaveNoServersThat": "Zatím nemáš žádné nastavené servery.",
     "servers": "Servery",
@@ -31,11 +31,11 @@
     "copyToServers_other": "Zkopírovat na {{count}} serverů"
   },
   "copyFromGame": {
-    "copyingMapsTo": "Kopírování map na {{name}}…",
+    "copyingMapsTo": "Kopírování map na server {{name}}…",
     "copyMapsFromYourGame": "Zkopírovat mapy z tvé hry",
-    "mapsInYourGameThat": "Mapy ve tvé hře, které {{name}} ještě nemá. Každá jde s tím, co potřebuje; soubory, které server už má, zůstanou, jak jsou.",
+    "mapsInYourGameThat": "Mapy ve tvé hře, které server {{name}} ještě nemá. Každá se zkopíruje se vším, co potřebuje; soubory, které server už má, zůstanou, jak jsou.",
     "lookingAtYourMaps": "Prohlížení tvých map…",
-    "hasEveryMapYourGame": "{{name}} má všechny mapy, které má tvoje hra.",
+    "hasEveryMapYourGame": "Server {{name}} má všechny mapy, které má tvoje hra.",
     "searchYourMaps": "Hledat ve tvých mapách",
     "searchMaps": "Hledat mapy",
     "mapType": "Typ mapy",
@@ -57,7 +57,7 @@
     "copyMaps_other": "Zkopírovat {{count}} map"
   },
   "copyNote": {
-    "playersDownloadEachMapThe": "Hráči si každou mapu stáhnou, když se poprvé hraje. Velké sbírky se stahují pomalu, pokud server nemá Rychlé stahování (Rotace a doplňky, Rychlé stahování)."
+    "playersDownloadEachMapThe": "Hráči si každou mapu stáhnou, když se poprvé hraje. Velké sbírky se stahují pomalu, pokud server nemá zapnuté rychlé stahování („Rotace a doplňky > Rychlé stahování“)."
   },
   "cats": {
     "recentlyPlayed": "Nedávno hrané",
@@ -74,6 +74,6 @@
     "other": "Ostatní"
   },
   "busy": {
-    "copyingMap": "Kopírování {{map}}…"
+    "copyingMap": "Kopírování mapy {{map}}…"
   }
 }

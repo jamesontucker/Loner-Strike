@@ -39,7 +39,7 @@
   "yourGame": "Tvoje hra",
   "gameSwitch": {
     "back": "Zpět do tvé hry",
-    "backThenSwitch": "Zpět do tvé hry, pak přepnout na {{game}}"
+    "backThenSwitch": "Zpět do tvé hry, pak přepnout na hru {{game}}"
   },
   "mine": {
     "head": "Moje hra",
@@ -50,8 +50,8 @@
   "switchGame": {
     "unsaved": "Přepnout hru bez uložení změn?",
     "ok": "Přepnout",
-    "whileOpen": "Přepnout na {{game}}? Otevřená hra poběží dál, ale aplikace bude ukazovat {{game}}, dokud nepřepneš zpět.",
-    "busy": "Přepínání na {{game}}…"
+    "whileOpen": "Přepnout na hru {{game}}? Otevřená hra poběží dál, ale aplikace bude ukazovat hru {{game}}, dokud nepřepneš zpět.",
+    "busy": "Přepínání na hru {{game}}…"
   },
   "leave": {
     "unsaved": "Odejít bez uložení změn?",
@@ -95,7 +95,7 @@
   "foot": {
     "website": "Web",
     "docs": "Dokumentace",
-    "madeBy": "Vytvořil <link>nanoshrine</link>"
+    "madeBy": "Autor: <link>nanoshrine</link>"
   },
   "more": {
     "tab": "Další",
@@ -152,7 +152,7 @@
     "rounds": "kola",
     "kills": "zabití",
     "updating": "Aktualizace…",
-    "healthTab": "Jeho karta Stav",
+    "healthTab": "Karta Stav serveru",
     "updateWaiting": "Čeká aktualizace",
     "reconnecting": "Opětovné připojování…",
     "live": "Živě"
@@ -171,8 +171,8 @@
     "yourGame": "Tvoje hra"
   },
   "waiting": {
-    "gameOpenComputer": "Tohle funguje ve hře, kterou hostuješ. Hra {{game}} je otevřená, ale nehostuje hru: spusť hru v jejím menu New Game, nebo ji vyber na stránce Hrát a Loner-Strike ji restartuje.",
-    "gameOpenPhone": "Tohle funguje ve hře, kterou hostuješ. Hra {{game}} je otevřená, ale nehostuje hru: spusť hru v jejím menu New Game, nebo ji na počítači zavři a spusť hru ze stránky Hrát.",
+    "gameOpenComputer": "Tohle funguje ve hře, kterou hostuješ. Hra {{game}} je otevřená, ale nic nehostuje: spusť hru v jejím menu New Game, nebo ji vyber na stránce Hrát a Loner-Strike ji restartuje.",
+    "gameOpenPhone": "Tohle funguje ve hře, kterou hostuješ. Hra {{game}} je otevřená, ale nic nehostuje: spusť hru v jejím menu New Game, nebo ji na počítači zavři a spusť hru ze stránky Hrát.",
     "start": "Tohle funguje ve hře, kterou hostuješ. Spusť ji ze stránky Hrát a tahle stránka se naplní.",
     "goToPlay": "Přejít na Hrát",
     "startGame": "Spustit hru",

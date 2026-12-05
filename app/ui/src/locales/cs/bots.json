@@ -1,11 +1,11 @@
 {
   "title": "Boti",
   "countSaving": "Ukládání počtu botů…",
-  "learning": "Zahajuje se učení mapy {{map}}…",
-  "resetAsk": "Obnovit nastavení botů a zábavy? Každé nastavení botů a zábavy společné všem režimům se vrátí na výchozí hodnotu. Počet botů zůstane, stejně jako vlastní nastavení každého režimu.",
-  "reset": "Obnovit",
-  "resetting": "Obnovování…",
-  "resettingShared": "Obnovování nastavení botů a zábavy…",
+  "learning": "Spouštění učení mapy {{map}}…",
+  "resetAsk": "Resetovat nastavení botů a zábavy? Každé nastavení botů a zábavy společné všem režimům se vrátí na výchozí hodnotu. Počet botů zůstane, stejně jako vlastní nastavení každého režimu.",
+  "reset": "Resetovat",
+  "resetting": "Resetování…",
+  "resettingShared": "Resetování nastavení botů a zábavy…",
   "note": "Při změně obtížnosti se boti přidají znovu, aby ji převzali hned.",
   "learn": "Naučit boty tuto mapu",
   "starting": "Spouštění…",
@@ -28,7 +28,7 @@
   "kickAsk": "Vyhodit všechny boty? Zůstanou venku, dokud nepřidáš další.",
   "kickingAll": "Vyhazování všech botů…",
   "killInfo": "„Zabít všechny“ jen zabije boty a další kolo jsou zpátky. „Vyhodit všechny“ odstraní všechny boty, dokud nepřidáš další.",
-  "resetTitle": "Obnovit nastavení botů a zábavy",
+  "resetTitle": "Resetovat nastavení botů a zábavy",
   "resetNote": "Každé nastavení botů a zábavy společné všem režimům se vrátí na výchozí hodnotu. Počet botů zůstane.",
   "personality": {
     "plain": "Obyčejná",
@@ -40,11 +40,11 @@
     "info": "Jak silně se projevuje povaha každého bota. Na 0 % hrají svůj styl bez ozdob: žádný tilt, zvláštnosti, předvádění ani zvyky a skoro nepíšou do chatu. 100 % je normál, 200 % to přehání.",
     "label": "Povaha",
     "valueText": {
-      "plain": "{{value}} procent, obyčejná",
-      "mild": "{{value}} procent, mírná",
-      "normal": "{{value}} procent, normální",
-      "strong": "{{value}} procent, silná",
-      "exaggerated": "{{value}} procent, přehnaná"
+      "plain": "{{value}} %, obyčejná",
+      "mild": "{{value}} %, mírná",
+      "normal": "{{value}} %, normální",
+      "strong": "{{value}} %, silná",
+      "exaggerated": "{{value}} %, přehnaná"
     }
   },
   "smartChat": {
@@ -55,7 +55,7 @@
     "waiting": "Zapnuto. Spustí se, až budeš hrát.",
     "off": "Vypnuto",
     "title": "AI konverzace",
-    "info": "Když mluvíš s boty, jejich odpovědi a krátké přestřelky mezi nimi píše malý model na tomhle počítači. Zabití, vyhraná kola a další události ve hře dál používají napsané hlášky. Když bota o něco požádáš, model může také vybrat akci z krátkého seznamu, zkontrolovanou stejně jako napsaný požadavek. Nic neopouští tvůj počítač. Když je model pomalý nebo napíše něco divného, bot místo toho použije napsanou hlášku.",
+    "info": "Když mluvíš s boty, jejich odpovědi a krátké pokecy mezi nimi píše malý model na tomhle počítači. Zabití, vyhraná kola a další události ve hře dál používají napsané hlášky. Když bota o něco požádáš, model může také vybrat akci z krátkého seznamu; ta se zkontroluje stejně jako napsaný požadavek. Nic neopouští tvůj počítač. Když je model pomalý nebo napíše něco divného, bot místo toho použije napsanou hlášku.",
     "loadFailed": "AI konverzaci se nepodařilo načíst. Zkus to za chvíli znovu.",
     "loading": "Načítání…",
     "unsupported": "AI konverzace na tomhle typu počítače zatím neběží.",
@@ -73,7 +73,7 @@
     "removeOnComputer": "Model odeber na počítači, kde běží Loner-Strike.",
     "unreachable": "Nepodařilo se spojit s aplikací. Zkus to znovu.",
     "tryTitle": "Vyzkoušet AI konverzaci",
-    "tryNote": "Napiš něco tak, jak bys to napsal ve hře. Odpoví tři boti s různou povahou.",
+    "tryNote": "Napiš něco tak, jak píšeš ve hře. Odpoví tři boti s různou povahou.",
     "notWorkingShort": "Nefunguje. {{reason}}",
     "readyShort": "Připraveno",
     "loadingModel": "Načítání modelu…",
@@ -125,9 +125,9 @@
     "note": "Boti na tomhle serveru odpovídají jako opravdoví hráči.",
     "use": "Používat AI konverzaci na tomto serveru",
     "off": "Vypnuto",
-    "linuxRunning_one": "Běží. Místo pro {{count}} bota, který odpovídá najednou.",
-    "linuxRunning_few": "Běží. Místo pro {{count}} boty, kteří odpovídají najednou.",
-    "linuxRunning_other": "Běží. Místo pro {{count}} botů, kteří odpovídají najednou.",
+    "linuxRunning_one": "Běží. Najednou může odpovídat {{count}} bot.",
+    "linuxRunning_few": "Běží. Najednou můžou odpovídat {{count}} boti.",
+    "linuxRunning_other": "Běží. Najednou může odpovídat {{count}} botů.",
     "linuxStopped": "Zapnuto. Běží, dokud běží server.",
     "localStopped": "Zapnuto. Spustí se, až poběží server.",
     "localWaiting": "Zapnuto. Spustí se, až server bude hostovat mapu.",
@@ -151,7 +151,7 @@
     "movedHint": "AI konverzace a hlasové příkazy pro boty jsou na kartě AI a hlas tohoto serveru."
   },
   "talking": {
-    "title": "Mluvení",
+    "title": "Komunikace",
     "note": "Hlasové callouty zaznějí nahlas; psaný chat je to, co boti píšou do chatu."
   },
   "sections": {

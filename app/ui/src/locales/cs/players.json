@@ -1,10 +1,10 @@
 {
   "aBot": "Bot",
   "actionsNote": "Kick, ban a umlčení jsou na každém řádku.",
-  "aka": "Hrál taky jako {{names}}.",
-  "akaMore_one": "Hrál taky jako {{names}} a další {{count}}.",
-  "akaMore_few": "Hrál taky jako {{names}} a další {{count}}.",
-  "akaMore_other": "Hrál taky jako {{names}} a dalších {{count}}.",
+  "aka": "Další přezdívky: {{names}}.",
+  "akaMore_one": "Další přezdívky: {{names}} a další {{count}}.",
+  "akaMore_few": "Další přezdívky: {{names}} a další {{count}}.",
+  "akaMore_other": "Další přezdívky: {{names}} a dalších {{count}}.",
   "all": {
     "heal": "Vyléčit všechny",
     "healing": "Léčení všech…",
@@ -22,10 +22,10 @@
     "forever": "Ban navždy"
   },
   "banAsk": {
-    "hour": "Zabanovat {{name}} na 1 hodinu? Hned bude vyhozen. {{more}}",
-    "day": "Zabanovat {{name}} na 1 den? Hned bude vyhozen. {{more}}",
-    "week": "Zabanovat {{name}} na 1 týden? Hned bude vyhozen. {{more}}",
-    "forever": "Zabanovat {{name}} navždy? Hned bude vyhozen. {{more}}"
+    "hour": "Zabanovat hráče {{name}} na 1 hodinu? Hned dostane kick. {{more}}",
+    "day": "Zabanovat hráče {{name}} na 1 den? Hned dostane kick. {{more}}",
+    "week": "Zabanovat hráče {{name}} na 1 týden? Hned dostane kick. {{more}}",
+    "forever": "Zabanovat hráče {{name}} navždy? Hned dostane kick. {{more}}"
   },
   "banned": {
     "hour": "Zabanováno na 1 hodinu: {{name}}",
@@ -34,20 +34,20 @@
     "forever": "Zabanováno navždy: {{name}}"
   },
   "banNote": {
-    "lift": "Admin nebo vlastník ho může zrušit v Moderace, Bany.",
-    "liftYou": "Zrušit ho můžeš v Moderace, Bany.",
+    "lift": "Admin nebo vlastník ho může zrušit v „Moderace > Bany“.",
+    "liftYou": "Zrušit ho můžeš v „Moderace > Bany“.",
     "timed": "Časový ban skončí i při restartu hry nebo serveru."
   },
   "banning": "Banování…",
   "bringing": "Přivádění…",
   "busy": {
-    "god": "Přepínání god módu: {{name}}…",
+    "god": "Přepínání God mode: {{name}}…",
     "noclip": "Přepínání noclipu: {{name}}…",
     "heal": "Léčení: {{name}}…",
-    "money": "Dávání $16,000: {{name}}…",
+    "money": "Přidávání $16,000: {{name}}…",
     "respawn": "Respawnování: {{name}}…",
     "team": "Přepínání týmu: {{name}}…",
-    "weapon": "Dávání zbraně: {{name}}…",
+    "weapon": "Přidělování zbraně: {{name}}…",
     "bring": "Přivádění: {{name}}…",
     "goTo": "Přesun k hráči: {{name}}…",
     "freeze": "Zmrazování: {{name}}…",
@@ -63,9 +63,9 @@
   "feedNote": "Zabití, chat a výsledky kol z této mapy, nejnovější nahoře.",
   "freezing": "Zmrazování…",
   "give": "Dát",
-  "giving": "Dávání…",
-  "godMode": "God mód",
-  "godModeOff": "God mód vypnutý",
+  "giving": "Přidělování…",
+  "godMode": "God mode",
+  "godModeOff": "God mode vypnutý",
   "going": "Přesun…",
   "healing": "Léčení…",
   "health": "Zdraví",
@@ -94,7 +94,7 @@
   "menu": {
     "bring": "Přivést ke mně",
     "copySteamId": "Kopírovat SteamID",
-    "goTo": "Jít za ním",
+    "goTo": "Jít za hráčem",
     "heal": "Vyléčit a dát vestu",
     "help": "Pomoc a zábava",
     "money": "Dát $16,000",
@@ -138,14 +138,14 @@
   "roleUntil": "{{role}} do {{date}}.",
   "roleVip": "VIP",
   "roles": "Role",
-  "rolesLoadFailed": "Role se nepodařilo načíst. Otevři Admini a zkus to znovu.",
+  "rolesLoadFailed": "Role se nepodařilo načíst. Otevři stránku Admini a zkus to znovu.",
   "rolesNotSetUp": "Loner-Strike pro tuhle hru ještě není nastavený, takže role nic nedělají.",
   "saveFailed": "Nepodařilo se uložit. Zkus to znovu.",
   "saving": "Ukládání…",
-  "seen_one": "Viděn {{count}}krát, poprvé {{date}}.",
-  "seen_few": "Viděn {{count}}krát, poprvé {{date}}.",
-  "seen_other": "Viděn {{count}}krát, poprvé {{date}}.",
-  "selectNote": "Vyber někoho pro god mód, zbraně a teleport. Kick, ban, role a zbytek jsou pod … na jeho řádku.",
+  "seen_one": "Návštěvy: {{count}}, poprvé {{date}}.",
+  "seen_few": "Návštěvy: {{count}}, poprvé {{date}}.",
+  "seen_other": "Návštěvy: {{count}}, poprvé {{date}}.",
+  "selectNote": "Vyber někoho pro God mode, zbraně a teleport. Kick, ban, role a zbytek jsou pod … na jeho řádku.",
   "sending": "Odesílání…",
   "show": "Zobrazit",
   "slapping": "Plácání…",
@@ -194,7 +194,7 @@
   "kickingName": "Vyhazování: {{name}}…",
   "banningName": "Banování: {{name}}…",
   "banName": "Zabanovat {{name}}",
-  "givingWeapon": "Dávání {{weapon}}: {{name}}…",
+  "givingWeapon": "Přidělování zbraně {{weapon}}: {{name}}…",
   "aWeapon": "zbraň",
   "tag": {
     "you": "ty",
@@ -205,7 +205,7 @@
     "warden": "velitel"
   },
   "killFeed": {
-    "died": "zemřel",
+    "died": "umírá",
     "headshot": "headshot",
     "team": "(tým)"
   },

@@ -13,8 +13,8 @@
     "noGameFound": "Žádná hra nenalezena.",
     "noGameRunning": "Neběží žádná hra.",
     "someoneSteamidAlreadyList": "Někdo s tímhle SteamID už na seznamu je.",
-    "supportersCanHonoredYour": "Podporovatele můžeš na svých serverech ocenit, až je převezmeš (Společná správa › Role Loner-Strike).",
-    "supportersOnALinuxServer": "Podporovatelé na Linux serveru přicházejí z jeho vlastní služby společné správy.",
+    "supportersCanHonoredYour": "Podporovatele můžeš na svých serverech ocenit, až je převezmeš („Společná správa › Role Loner-Strike“).",
+    "supportersOnALinuxServer": "Podporovatelé na linuxovém serveru přicházejí z jeho vlastní služby společné správy.",
     "thatEndDateIsntA": "Tohle datum konce není skutečné datum.",
     "thatHasCharactersTheGames": "Obsahuje znaky, které konzole hry nepřijme.",
     "theGameDidntAcceptLoner": "Hra nepřijala heslo konzole Loner-Strike. Jednou restartuj mapu."
@@ -56,11 +56,11 @@
     "backupMadeNewerLoner": "Ta záloha pochází z novější verze Loner-Strike. Pro obnovení aktualizuj aplikaci.",
     "backupMissing": "V záloze chybí {{file}}.",
     "backupPasswordsWebhooksLocked": "Tahle záloha má hesla a webhooky zamčené heslem. Zadej ho, nebo obnov bez nich.",
-    "backupRunsPickServer": "Ta záloha je pro {{game}} a {{name}} běží na {{game2}}. Vyber server pro stejnou hru.",
+    "backupRunsPickServer": "Ta záloha je pro hru {{game}}, ale server {{name}} je pro hru {{game2}}. Vyber server pro stejnou hru.",
     "compiledPluginsBackupWerent_one": "{{count}} zkompilovaný plugin ze zálohy se podle tvé volby neobnovil. Jeho zdroják (.sma) je zpět, pokud byl v záloze: sestav ho znovu na stránce Módy.",
     "compiledPluginsBackupWerent_few": "{{count}} zkompilované pluginy ze zálohy se podle tvé volby neobnovily. Jejich zdrojáky (.sma) jsou zpět, pokud byly v záloze: sestav je znovu na stránce Módy.",
     "compiledPluginsBackupWerent_other": "{{count}} zkompilovaných pluginů ze zálohy se podle tvé volby neobnovilo. Jejich zdrojáky (.sma) jsou zpět, pokud byly v záloze: sestav je znovu na stránce Módy.",
-    "copyBeforeUndoRestore": "Kopie toho, co tam bylo předtím, je v {{saved}}. Pro vrácení obnov ten soubor („Nastavení, Záloha a obnovení“; vrátí se i jeho hesla).",
+    "copyBeforeUndoRestore": "Kopie toho, co tam bylo předtím, je v {{saved}}. Pro vrácení obnov ten soubor („Nastavení > Záloha a obnovení“; vrátí se i jeho hesla).",
     "couldntDownloadAgain": "Nepodařilo se znovu stáhnout: {{names}}.",
     "couldntLockThePasswords": "Hesla se nepodařilo zamknout.",
     "couldntMake": "Nepodařilo se vytvořit {{path}} ({{reason}}).",
@@ -116,7 +116,7 @@
     "pickAtLeastOnePart": "Vyber aspoň jednu část k zálohování.",
     "pickBack": "Vyber, co zálohovat.",
     "pickLeastOnePart": "Vyber aspoň jednu část k obnovení.",
-    "pickOneYourLinux": "Vyber jeden ze svých Linux strojů.",
+    "pickOneYourLinux": "Vyber jeden ze svých linuxových strojů.",
     "pickPasswordLeastCharacters": "Vyber pro hesla a webhooky heslo o délce aspoň 6 znaků.",
     "pickWhereRestore": "Vyber, kam ji obnovit.",
     "pluginFilesBackupWerent_one": "{{count}} soubor pluginu v záloze se neobnovil: záloha ho neuvádí jako tvůj, nebo patří Loner-Strike.",
@@ -134,7 +134,7 @@
     "thePasswordsInThisBackup": "Hesla v téhle záloze zamkla novější verze Loner-Strike. Aktualizuj aplikaci, nebo obnov bez nich.",
     "thereIsntEnoughFreeSpace": "Na tohle obnovení není dost volného místa: potřebuje asi {{want}} a na disku je volných {{free}}. Udělej místo a zkus to znovu.",
     "updatedVersionBackupOlder": "Aktualizováno na tuto verzi, protože záloha měla starší: {{names}}.",
-    "websiteDownloadsDiscordIsntSet": "Web, stahování a Discord na stroji ještě nejsou nastavené: {{reason}}"
+    "websiteDownloadsDiscordIsntSet": "„Web, stahování a Discord“ na stroji ještě nejsou nastavené: {{reason}}"
   },
   "browser": {
     "couldntReachLonerStrike": "Nepodařilo se spojit se seznamem serverů Loner-Strike.",
@@ -147,7 +147,7 @@
     "serverListSentSomething2": "Seznam serverů poslal něco nečekaného.",
     "thatIsntAServerAddress": "Tohle není adresa serveru.",
     "theServerDidntAnswer": "Server neodpověděl.",
-    "thisServerRunsWhichIsnt": "Tenhle server běží na {{game}}, která tu není nainstalovaná.",
+    "thisServerRunsWhichIsnt": "Tenhle server je pro hru {{game}}, která tu není nainstalovaná.",
     "typeAnAddressLikePlay": "Zadej adresu jako play.example.com nebo 1.2.3.4:27015.",
     "unknownTab": "Neznámá karta."
   },
@@ -184,7 +184,7 @@
     }
   },
   "community": {
-    "aMuteCanLastA": "Umlčení může trvat nejvýš rok. Pro delší dobu vyber „dokud se nezruší“.",
+    "aMuteCanLastA": "Umlčení může trvat nejvýš rok. Pro delší dobu vyber „Do zrušení“.",
     "couldntDeleteTheStatsFile": "Soubor se statistikami se nepodařilo smazat ({{reason}}).",
     "couldntReadTheChatLog": "Log chatu ze serveru se nepodařilo přečíst ({{reason}}).",
     "couldntReadTheMutes": "Umlčení se nepodařilo přečíst ({{reason}}).",
@@ -203,10 +203,10 @@
     "wordCantStart": "Slovo nemůže začínat znakem ;."
   },
   "connect": {
-    "routerDidntAnswerUpnp": "Tvůj router neodpověděl. UPnP může být v jeho nastavení vypnuté: přesměruj port sám, nebo použij virtuální LAN.",
+    "routerDidntAnswerUpnp": "Tvůj router neodpověděl. UPnP může být v jeho nastavení vypnuté: přesměruj port ručně, nebo použij virtuální LAN.",
     "routerDidntSayInternet": "Tvůj router neřekl, jakou má internetovou adresu. Zkus místo toho playit.gg.",
     "routerDidntSayInternetAddress": "Tvůj router neřekl, jakou má internetovou adresu.",
-    "routerRefusedOpenPort": "Tvůj router odmítl otevřít port ({{reason}}). Přesměruj TCP {{port}} na tento počítač sám, nebo použij virtuální LAN.",
+    "routerRefusedOpenPort": "Tvůj router odmítl otevřít port ({{reason}}). Přesměruj TCP {{port}} na tento počítač ručně, nebo použij virtuální LAN.",
     "yourRouterDidntAnswerUpnp": "Tvůj router neodpověděl. UPnP může být v jeho nastavení vypnuté, nebo ho nepodporuje. Zkus místo toho playit.gg.",
     "yourRouterRefusedToOpen": "Tvůj router odmítl otevřít port ({{reason}}). Zkus místo toho playit.gg."
   },
@@ -226,8 +226,8 @@
       "couldntSaveClaimServer": "Převzetí se na serveru nepodařilo uložit ({{details}}).",
       "couldntSaveSharedControlsSettings": "Nastavení společné správy se na serveru nepodařilo uložit ({{details}}).",
       "couldntSetUpSharedControl": "Společnou správu se na serveru nepodařilo nastavit ({{reason}}).",
-      "serverIsntLinuxMachine": "Ten server není na Linux stroji.",
-      "sharedControlServerServers": "Společná správa na serveru je pro servery na Linux stroji.",
+      "serverIsntLinuxMachine": "Ten server není na linuxovém stroji.",
+      "sharedControlServerServers": "Společná správa na serveru je pro servery na linuxovém stroji.",
       "thatIsntAClaimToken": "Tohle není token pro převzetí.",
       "theAppsCopyOfLs": "Kopie ls-control v aplikaci neodpovídá kontrolnímu součtu. Přeinstalace aplikace by to měla spravit."
     },
@@ -263,7 +263,7 @@
     "isntSteamIDLooksLike": "Tohle není SteamID. Vypadá jako STEAM_0:1:12345.",
     "lonerStrikeIsntListening": "Loner-Strike nenaslouchá.",
     "moderatorsCantKickUnknown": "Moderátoři nemůžou kicknout hráče, jehož SteamID ještě není známé. Zkus to za chvíli znovu, nebo požádej admina.",
-    "ownerHasntSetPublic": "Vlastník nenastavil pro hru veřejnou adresu. Požádej ho, ať ji nastaví (Přehled, Veřejná adresa).",
+    "ownerHasntSetPublic": "Vlastník nenastavil pro hru veřejnou adresu. Požádej ho, ať ji nastaví („Přehled > Veřejná adresa“).",
     "ownersLonerStrikeAnswered": "Loner-Strike vlastníka odpověděl divně.",
     "ownersLonerStrikeRefused": "Loner-Strike vlastníka odmítl.",
     "ownersLonerStrikeSent": "Loner-Strike vlastníka poslal adresu, která není adresou.",
@@ -289,7 +289,7 @@
     "sharingCertificateFileDamaged": "Soubor certifikátu pro sdílení je poškozený.",
     "sharingSettingsFileDamaged": "Soubor nastavení sdílení je poškozený.",
     "thatsAlreadyUndone": "Tohle už je vrácené.",
-    "thereAreAlreadyUnused": "Pro tento server už existuje {{max}} nepoužitých pozvánek. Počkej, až se použijí nebo vyprší (za den).",
+    "thereAreAlreadyUnused": "Nepoužitých pozvánek pro tento server je už {{max}} (maximum). Počkej, až se použijí nebo vyprší (za den).",
     "theresNothingUndo": "Není co vrátit.",
     "theyDontHaveAccess": "Už nemá přístup.",
     "yourRoutersInternetAddress": "Internetovou adresu tvého routeru ({{ip}}) sdílí poskytovatel internetu s dalšími (CGNAT), takže se k ní kamarádi zvenku nedostanou. Použij místo toho virtuální LAN nebo tunel."
@@ -298,7 +298,7 @@
     "couldntReadTheServersCrash": "Soubory s pády serveru se nepodařilo přečíst ({{details}}).",
     "couldntSaveSettingWhy": "Nastavení se nepodařilo uložit ({{reason}}).",
     "couldntSaveTheSetting": "Nastavení se nepodařilo uložit.",
-    "linkThisServersDiscordChannel": "Propoj Discord kanál tohoto serveru na kartě Web, stahování a Discord.",
+    "linkThisServersDiscordChannel": "Propoj Discord kanál tohoto serveru na kartě „Web, stahování a Discord“.",
     "serverIsntMore": "Ten server už tam není.",
     "thatDidntFinish": "Nedokončilo se to.",
     "theCheckDidntFinish": "Kontrola se nedokončila.",
@@ -551,7 +551,7 @@
   },
   "game": {
     "offline": "Není načtená žádná hra. Spusť ji ze stránky Hrát.",
-    "serverUsingGamesPort": "Server „{{name}}“ používá port tvé hry ({{port}}). Zastav ho, abys mohl hostovat ze své hry.",
+    "serverUsingGamesPort": "Server „{{name}}“ používá port tvé hry ({{port}}). Zastav ho a pak budeš moct hostovat ze své hry.",
     "theGameIsRunningBut": "Hra běží, ale Loner-Strike v ní neodpovídá. Restartuj mapu; pokud to nepomůže, otevři Módy a klikni na „Opravit“."
   },
   "gamebanana": {
@@ -584,13 +584,13 @@
     "demoIsntThereAny": "To demo už tam není.",
     "demosServerUseCopy": "Dema jsou na serveru. Tlačítkem „Kopírovat do mé hry“ zkopíruješ jedno do své hry.",
     "hltvDidntStart": "HLTV se nespustilo ({{reason}}).",
-    "hltvIsntInThisServers": "HLTV není v souborech tohoto serveru. Zastav server a stiskni „Aktualizovat“ v Přehled, Údržba, pak to zkus znovu.",
+    "hltvIsntInThisServers": "HLTV není v souborech tohoto serveru. Zastav server a stiskni „Aktualizovat“ v „Přehled > Údržba“, pak to zkus znovu.",
     "hltvNeedsPortOwn": "HLTV potřebuje vlastní port, ne port serveru.",
     "hltvOnUsesPortPick": "HLTV na „{{name}}“ používá port {{port}}. Vyber jiný.",
     "hltvSetServerBut": "HLTV je na serveru nastavené, ale jeho nastavení se tu nepodařilo uložit ({{reason}}).",
     "hltvStillRecordingDemo": "HLTV to demo pořád nahrává. Nejdřív HLTV zastav.",
     "hltvTakesAtMostSpectators": "HLTV pojme nejvýš 255 diváků.",
-    "onALinuxServerHltv": "Na Linux serveru používá HLTV port od 27015 do 27020, který nepoužívá server (27020, pokud je server na {{port}}).",
+    "onALinuxServerHltv": "Na linuxovém serveru používá HLTV port od 27015 do 27020, který nepoužívá server (27020, pokud je server na {{port}}).",
     "pickDelaySeconds": "Vyber zpoždění od 0 do 600 sekund.",
     "pickHltvPort": "Vyber port HLTV od 1024 do 65000.",
     "portAlreadyUsedMachine": "Port {{port}} už na tomto stroji používá jiný program. Vyber jiný.",
@@ -646,14 +646,14 @@
     "stoppedBotsLearnedMaps_other": "Zastaveno. Boti se naučili {{learned}} z {{count}} map.",
     "theHiddenServerDidntStart": "Skrytý server se nespustil ({{reason}}).",
     "theHiddenServersStartFile": "Spouštěcí soubor skrytého serveru se nepodařilo zapsat ({{reason}}).",
-    "valvesServerForCameWithout": "Server od Valve pro {{game}} přišel bez botů a tvoje hra mu žádné nemá jak půjčit. Otevři Módy, klikni na „Opravit“ a zkus to znovu."
+    "valvesServerForCameWithout": "Server od Valve pro hru {{game}} přišel bez botů a tvoje hra mu žádné nemá jak půjčit. Otevři Módy, klikni na „Opravit“ a zkus to znovu."
   },
   "panelApi": {
     "couldntFindConditionZero": "Na tomto počítači se nepodařilo najít Condition Zero ani Counter-Strike 1.6."
   },
   "phone": {
     "noNetwork": "Tento počítač teď není v žádné síti.",
-    "portBusy": "Port {{port}} používá jiný program, možná druhá kopie Loner-Strike. Ukonči ji a pak vypni a znovu zapni Přístup z telefonu."
+    "portBusy": "Port {{port}} používá jiný program, možná druhá kopie Loner-Strike. Ukonči ji a pak vypni a znovu zapni „Přístup z telefonu“."
   },
   "playvoice": {
     "couldntSaveKey": "Klávesu push-to-talk se nepodařilo uložit do userconfig.cfg ({{reason}}).",
@@ -671,9 +671,9 @@
     "didntCompile": "Nezkompilovalo se: {{errors}}",
     "didntCompileNoReason": "Nezkompilovalo se: kompilátor neuvedl důvod",
     "pickAnAmxModX": "Vyber plugin AMX Mod X: soubor .amxx, nebo jeho zdroják .sma.",
-    "pluginIsntOneAdded": "Ten plugin jsi nepřidal ty.",
+    "pluginIsntOneAdded": "Tenhle plugin není mezi tvými přidanými.",
     "renameTheFileToUse": "Nejdřív soubor přejmenuj, aby měl jen písmena, číslice, - a _.",
-    "theresAlreadyAPluginCalled": "Už existuje plugin {{name}}.amxx, který jsi sem nepřidal. Pro přidání ten svůj přejmenuj."
+    "theresAlreadyAPluginCalled": "Už existuje plugin {{name}}.amxx, který není mezi tvými přidanými. Pro přidání ten svůj přejmenuj."
   },
   "prefs": {
     "badAddress": "Tuhle adresu nejde otevřít.",
@@ -715,10 +715,10 @@
   },
   "roles": {
     "applicationIsntServerAny": "Ta žádost už není pro tento server.",
-    "claimServerFirstShared": "Nejdřív tento server převezmi (Společná správa › Role Loner-Strike), pak tu jde ocenit podporovatele.",
+    "claimServerFirstShared": "Nejdřív tento server převezmi („Společná správa › Role Loner-Strike“), pak tu jde ocenit podporovatele.",
     "couldntReachLonerStrikes": "Nepodařilo se spojit se službou seznamu Loner-Strike. Zkontroluj připojení k internetu.",
     "couldntSaveTheClaim": "Převzetí se nepodařilo uložit ({{reason}}).",
-    "helpersReachLinuxServer": "Pomocníci se k Linux serveru dostanou přes jeho stavovou službu. Nejdřív ji nastav na kartě Web, stahování a Discord serveru.",
+    "helpersReachLinuxServer": "Pomocníci se k linuxovému serveru dostanou přes jeho stavovou službu. Nejdřív ji nastav na kartě „Web, stahování a Discord“ serveru.",
     "isntApplication": "Tohle není žádost.",
     "isntOneYourServers": "Tohle není jeden z tvých serverů.",
     "listServiceSentSomething": "Služba seznamu poslala něco nečekaného. Zkus to znovu.",
@@ -825,20 +825,20 @@
     "rehldsDownloadMissingEngine": "Ve staženém ReHLDS chybí engine. Zkus to znovu.",
     "savedHereButServers": "Uloženo tady, ale službu serveru se nepodařilo aktualizovat. Zkusí se to znovu před dalším spuštěním serveru.",
     "savedHereButServers2": "Uloženo tady, ale se strojem serveru se nepodařilo spojit a aktualizovat jeho službu ({{reason}}). Zkusí se to znovu před dalším spuštěním serveru.",
-    "securityCheckServersLinux": "Kontrola zabezpečení je pro servery na Linux stroji.",
+    "securityCheckServersLinux": "Kontrola zabezpečení je pro servery na linuxovém stroji.",
     "serverComputer": "Ten server je na tomto počítači.",
     "serverDidntStart": "Server se nespustil ({{reason}}).",
-    "serverDidntTakeNew": "Server nové heslo nepřijal, takže se nezměnilo. Zkus to znovu, nebo server zastav a změň ho pak.",
+    "serverDidntTakeNew": "Server nové heslo nepřijal, takže se nezměnilo. Zkus to znovu, nebo server zastav a změň ho, až bude zastavený.",
     "serverHasInsideGames": "Server musí být uvnitř lahve CrossOver se hrou.",
     "serverHasNoConsole": "Tenhle server ještě nemá heslo konzole.",
     "serverIsntFinishedSetting": "Instalace tohoto serveru ještě není dokončená.",
-    "serverLinuxMachineListens": "Server na Linux stroji naslouchá na všech jeho adresách. Nech adresu naslouchání prázdnou.",
+    "serverLinuxMachineListens": "Server na linuxovém stroji naslouchá na všech svých adresách. Nech adresu naslouchání prázdnou.",
     "serverListAlready": "Ten server už v seznamu je.",
     "serverWasMadeRestore": "Tenhle server vznikl obnovením, které se nedokončilo. Smaž ho v seznamu a obnov zálohu znovu.",
     "serversFilesAreMissing": "Chybí soubory serveru. Smaž ho a vytvoř znovu.",
     "setUpGameComputer": "Nejdřív nastav hru na tomto počítači: pluginy serveru se s ní sestavují.",
     "setUpGameFirst": "Nejdřív nastav hru: servery se z ní vytvářejí.",
-    "somethingElseBeingSet": "Instaluje se něco jiného. Počkej, až to skončí, a pak stav znovu.",
+    "somethingElseBeingSet": "Instaluje se něco jiného. Počkej, až to skončí, a pak server postav znovu.",
     "startOptionsBeginLike": "Možnosti spuštění začínají - nebo +, třeba -pingboost 2. Herní nastavení (gravitace, čas kola) patří do Menu režimů: server je nastavuje znovu na každé mapě.",
     "steamcmdDidntStart": "SteamCMD se nespustil ({{reason}}).",
     "steamcmdDidntUnpackProperly": "SteamCMD se správně nerozbalil. Zkus to znovu.",
@@ -849,7 +849,7 @@
     "thatsPublicHalfPub": "Tohle je veřejná polovina (.pub). Vyber soubor se stejným názvem bez .pub.",
     "thatsTooManyStartOptions": "Tolik možností spuštění nejde.",
     "tickRate100300": "Tickrate je 100, 300, 500 nebo 1000.",
-    "typeYourOwnConsole": "Vlastní heslo konzole zadej na počítači, kde běží Loner-Strike. Tady můžeš vytvořit náhodné.",
+    "typeYourOwnConsole": "Vlastní heslo konzole zadej na počítači, kde běží Loner-Strike. Tady můžeš vygenerovat náhodné.",
     "unknownVisibility": "Neznámá viditelnost.",
     "updatesAreGoingStarts": "Instalují se jeho aktualizace. Pokud běžel, sám se znovu spustí; jinak ho spusť, až budou hotové.",
     "updatesAreGoingStarts2": "Instalují se jeho aktualizace. Až budou hotové, sám se znovu spustí.",
@@ -887,14 +887,14 @@
     "couldntMakeWorkFolder": "Pracovní složku se nepodařilo vytvořit ({{reason}}).",
     "fetch": {
       "couldntMakeTheDownloadFolder": "Složku pro stahování {{cache}} se nepodařilo vytvořit ({{reason}}).",
-      "downloadIsntFileLoner": "Stažený {{what}} není soubor, se kterým byl Loner-Strike testován, takže se instalace zastavila, aby byla tvoje hra v bezpečí. Zkontroluj v Nastavení aktualizaci Loner-Strike, nebo to zkus později.",
+      "downloadIsntFileLoner": "Stažený soubor {{what}} není ten, se kterým byl Loner-Strike testován, takže se instalace zastavila, aby byla tvoje hra v bezpečí. Zkontroluj v Nastavení aktualizaci Loner-Strike, nebo to zkus později.",
       "downloading": "Stahování: {{what}}",
       "downloadingMb": "Stahování: {{what}} ({{done}} MB)",
       "downloadingOfMb": "Stahování: {{what}} ({{done}} z {{size}} MB)",
       "downloadingTryingAgain": "Stahování: {{what}} (nový pokus)"
     },
     "foundation": {
-      "theDownloadIsMissingA": "Ve staženém {{what}} chybí soubor, který Loner-Strike potřebuje ({{file}}).",
+      "theDownloadIsMissingA": "Ve staženém balíčku {{what}} chybí soubor, který Loner-Strike potřebuje ({{file}}).",
       "unpacking": "Rozbalování: {{what}}"
     },
     "gameIsntHalfLife": "Ta hra v této složce Half-Life není.",
@@ -914,7 +914,7 @@
     "setupAlreadyWorkingSomething": "Instalace už na něčem pracuje. Počkej, až to skončí."
   },
   "setupApi": {
-    "couldntLookForTheGame": "Hru se nepodařilo hledat.",
+    "couldntLookForTheGame": "Hledání hry selhalo.",
     "setupCouldntStart": "Instalace se nemohla spustit.",
     "somethingWentWrongTryAgain": "Něco se pokazilo. Zkus to znovu.",
     "stopServerFirstTry": "Nejdřív zastav server a pak to zkus znovu.",
@@ -956,7 +956,7 @@
       "couldntMakeFolderWhy": "Nepodařilo se vytvořit složku pro {{what}} ({{reason}}).",
       "couldntStartLlamaServer": "llama-server se nepodařilo spustit ({{reason}}).",
       "couldntUnpackLlamaCpp": "llama.cpp se nepodařilo rozbalit ({{reason}}).",
-      "downloadIsntFileLoner": "Stažený {{what}} není soubor, který Loner-Strike čeká (u zdroje se změnil), takže se neponechal.",
+      "downloadIsntFileLoner": "Stažený soubor {{what}} není ten, který Loner-Strike čeká (u zdroje se změnil), takže se neponechal.",
       "llamaCppDownloadMissing": "Ve staženém llama.cpp chybí llama-server."
     },
     "smarterChatDoesntRun": "AI konverzace na tomto typu počítače zatím neběží.",
@@ -990,11 +990,11 @@
       "couldntReadTheFile": "Soubor se nepodařilo přečíst ({{reason}}).",
       "fileIsntMore": "Ten soubor už tam není.",
       "fileIsntProjectsFolder": "Ten soubor není ve složce projektu.",
-      "isntKindFilePickers": "Tenhle typ souboru výběry neberou.",
+      "isntKindFilePickers": "Tenhle typ souboru tu vybrat nejde.",
       "nothingToImport": "Není co importovat.",
-      "pickerTakesModel": "Tento výběr bere model (.mdl).",
-      "pickerTakesSound": "Tento výběr bere zvuk (.wav).",
-      "pickerTakesSprite": "Tento výběr bere sprite (.spr).",
+      "pickerTakesModel": "Sem patří model (.mdl).",
+      "pickerTakesSound": "Sem patří zvuk (.wav).",
+      "pickerTakesSprite": "Sem patří sprite (.spr).",
       "projectIsntYourRecent": "Ten projekt už není mezi tvými nedávnými projekty map.",
       "projectsFolderCantRead": "Složku toho projektu nejde přečíst.",
       "thatsMoreThanMb": "To je víc než {{maxMb}} MB.",
@@ -1086,12 +1086,12 @@
       "noFileAppCanInstall": "Na stránce není žádný soubor, který aplikace umí nainstalovat.",
       "noneOfThePagesFiles": "Žádný ze souborů stránky není balíček, který aplikace vytvořila. Nahraj ten zip (beze změn), počkej, až ho GameBanana zkontroluje, a zkus to znovu.",
       "onGamebananasTechnicalTabUnder": "Na kartě Technical na GameBanana přidej pod Tags položku Custom Tag s hodnotou {{tag}} (title může zůstat prázdný), pak stiskni + a ulož. Potom to zkus znovu.",
-      "onlyOwnPrefabs": "Publikovat jde jen prefaby, které jsi vytvořil (nebo přidal).",
-      "pageDoesntCarryLoner": "Tahle stránka nemá tag Loner-Strike, takže se odsud neinstaluje. Použij místo toho Získat další.",
+      "onlyOwnPrefabs": "Publikovat jde jen tvoje vlastní (nebo přidané) prefaby.",
+      "pageDoesntCarryLoner": "Tahle stránka nemá tag Loner-Strike, takže se odsud neinstaluje. Použij místo toho stránku Získat další.",
       "pasteLinkGamebananaPage": "Vlož odkaz na svou stránku GameBanana (gamebanana.com/mods/…).",
       "pickMapsProjectEditable": "Vyber projekt mapy pro její upravitelný zdroj (nebo to vypni).",
       "pickWhatsWrong": "Vyber, co je s tím špatně.",
-      "prefabsMadeAddedPublished": "Publikovat jde jen prefaby, které jsi vytvořil (nebo přidal), ne ty startovní.",
+      "prefabsMadeAddedPublished": "Publikovat jde jen tvoje vlastní (nebo přidané) prefaby, ne ty startovní.",
       "remixFolderCouldntFound": "Složku remixu se nepodařilo najít.",
       "sayMadeGamebananaName": "Uveď, kdo to vytvořil (tvoje jméno na GameBanana).",
       "shotDamaged": "Screenshot je poškozený.",
@@ -1135,7 +1135,7 @@
       "itsGraphCouldntBeRead": "Jeho graf se nepodařilo přečíst.",
       "itsGraphIsTooBig": "Jeho graf je na graf moc velký.",
       "modesGraphCouldntRead": "Graf tohoto režimu se nepodařilo přečíst.",
-      "newVersionCouldntInstalled": "Novou verzi se nepodařilo nainstalovat ({{reason}}); pořád máš tu, kterou jsi měl.",
+      "newVersionCouldntInstalled": "Novou verzi se nepodařilo nainstalovat ({{reason}}); tvoje dosavadní verze zůstává.",
       "noEarlierVersionGo": "Není dřívější verze, ke které se vrátit.",
       "onlyGameModeStudioModes": "Remixovat jde jen režimy ze Studia herních režimů.",
       "serverIsntSetMore": "Ten server (už) není nastavený.",
@@ -1191,7 +1191,7 @@
       "couldntReadCreaturesIni": "Nepodařilo se přečíst creatures.ini ({{reason}}).",
       "couldntSaveCreaturesIni": "Nepodařilo se uložit creatures.ini ({{reason}}).",
       "couldntTellUploadedDownload": "Nepodařilo se zjistit, kdo tohle stažení nahrál, takže se jeho soubory NPC nepřidaly.",
-      "creatureDownloadBasedDoesnt": "Tvor ve stažení vychází z {{base}}, kterého ale nepřináší.",
+      "creatureDownloadBasedDoesnt": "Tvor ve stažení vychází z typu {{base}}, který ale nepřináší.",
       "creatureListDownloadToo": "Seznam tvorů v tomto stažení je moc velký.",
       "downloadBringsMoreCreature": "Stažení přináší víc než 32 typů tvorů.",
       "downloadBringsMoreNpc": "Stažení přináší víc než 64 souborů NPC.",
@@ -1223,13 +1223,13 @@
       "couldntRead": "Nepodařilo se přečíst {{path}}: {{reason}}",
       "couldntSave": "Nepodařilo se uložit {{file}}: {{reason}}",
       "couldntTellWhichMap": "Nepodařilo se zjistit, na které mapě hra je.",
-      "gameDoesntKnowSave": "Hra {{kind}} ještě nezná: nejdřív ulož a pak dej „Použít ve hře“.",
+      "gameDoesntKnowSave": "Hra typ {{kind}} ještě nezná: nejdřív ulož a pak dej „Použít ve hře“.",
       "lastStandReadsLaststand": "Poslední vzdor čte [laststand] na začátku mapy (typy, které uvádí, se pro tu mapu načtou).",
       "notAModelPath": "Není to cesta k modelu.",
       "notInYourGamesFolders": "Není to ve složkách tvé hry.",
       "notSaved": "Neuloženo: {{text}}",
-      "notSavedWouldCome": "Neuloženo: {{name}} by ve hře vyšel jinak ({{setting}}: {{got}} místo {{wanted}}). Soubor tam možná má něco, čemu Studio nerozumí.",
-      "notSavedWouldntGame": "Neuloženo: {{name}} by ve hře nebyl (příliš mnoho typů?).",
+      "notSavedWouldCome": "Neuloženo: typ {{name}} by ve hře vyšel jinak ({{setting}}: {{got}} místo {{wanted}}). Soubor tam možná má něco, čemu Studio nerozumí.",
+      "notSavedWouldntGame": "Neuloženo: typ {{name}} by ve hře chyběl (příliš mnoho typů?).",
       "spawnedAtSpawn": "Tvor {{kind}} je ve hře na spawnu teroristů.",
       "spawnedWhereLooking": "Tvor {{kind}} je ve hře tam, kam se díváš.",
       "thatIsntACreatureTypes": "Tohle není název typu tvora.",
@@ -1253,7 +1253,7 @@
       "isntGameFolder": "Tohle není složka hry.",
       "isntPageFileNote": "Tohle není stránka ani soubor k poznamenání.",
       "mapIsntComputer": "Ta mapa na tomto počítači není.",
-      "sayHowYouGotPermission": "Uveď, jak jsi získal svolení (kdo souhlasil, kde, kdy)."
+      "sayHowYouGotPermission": "Uveď, odkud máš svolení (kdo souhlasil, kde, kdy)."
     },
     "demos": {
       "couldntCopyDemoGame": "Demo se nepodařilo zkopírovat do tvé hry ({{reason}}).",
@@ -1284,9 +1284,9 @@
     "doctor": {
       "couldntCopy": "Nepodařilo se zkopírovat {{path}}: {{reason}}",
       "couldntMakeFolderWhy": "Nepodařilo se vytvořit složku pro {{path}} ({{reason}}).",
-      "filesCopied_one": "Do {{game}} zkopírován {{count}} soubor.",
-      "filesCopied_few": "Do {{game}} zkopírovány {{count}} soubory.",
-      "filesCopied_other": "Do {{game}} zkopírováno {{count}} souborů.",
+      "filesCopied_one": "Do hry {{game}} zkopírován {{count}} soubor.",
+      "filesCopied_few": "Do hry {{game}} zkopírovány {{count}} soubory.",
+      "filesCopied_other": "Do hry {{game}} zkopírováno {{count}} souborů.",
       "itIsntAMapKnowledge": "Není to soubor znalostí mapy, který boti umí přečíst.",
       "mapFileCantRead": "Soubor mapy nejde přečíst: {{reason}}",
       "nothingNeededCopyingThoseFiles": "Nebylo co kopírovat: ty soubory už jsou tam, kde je hra hledá, nebo na tomto počítači nejsou.",
@@ -1343,14 +1343,14 @@
         "fromLastCompile": "z poslední kompilace",
         "geometryFix": "Připni malé detaily k func_detail, ať nedělí listy světa; méně stran u kulatých tvarů; NULL na stěny, které nikdo nevidí.",
         "lightingFix": "Větší měřítko textur na velkých stěnách (méně vzorků lightmapy); NULL nebo SKY na stěny, které nikdo nevidí.",
-        "liveEdictsFix": "Méně živých entit: světla bez názvu, func_detail a func_group se nepočítají; env_sprite, cycler_sprite a ambient_generic ano, každá.",
+        "liveEdictsFix": "Méně živých entit: světla bez názvu, func_detail a func_group se nepočítají; env_sprite, cycler_sprite i ambient_generic se počítají každá zvlášť.",
         "liveEntitiesFix": "Světla bez názvu se při kompilaci odstraní; použij méně pomocníků info_ a env_, nebo jeden multi_manager pro víc cílů.",
         "liveModelsFix": "Slouč func_wall, které se nikdy nehýbou ani nemění, do jednoho (nebo z nich udělej func_detail); každé dveře, trigger a rozbitelný objekt jsou jeden model.",
-        "liveTexturesFix": "Nahraď málo používané textury těmi, které už v mapě jsou (Úpravy > Najít a nahradit).",
+        "liveTexturesFix": "Nahraď málo používané textury těmi, které už v mapě jsou („Úpravy > Najít a nahradit“).",
         "modelsFix": "Slouč func_wall, které se nikdy nehýbou ani nemění, do jednoho, nebo z nich udělej func_detail.",
         "modelsName": "Brush entity (modely)",
         "modelsWhat": "každá brush entita je model, plus svět (func_detail a func_group ne)",
-        "texinfoFix": "Méně různých zarovnání textur: Přichytit k mřížce a stejné měřítko na odpovídajících stěnách.",
+        "texinfoFix": "Méně různých zarovnání textur: „Přichytit k mřížce“ a stejné měřítko na odpovídajících stěnách.",
         "texturesFix": "Méně různých textur, nebo menší; nedávej wadinclude u velkých WADů.",
         "texturesName": "Různé textury",
         "texturesWhat": "každá textura, kterou stěna používá, počítaná jednou",
@@ -1400,7 +1400,7 @@
         "importedFiles_one": "Importován {{count}} soubor.",
         "importedFiles_few": "Importovány {{count}} soubory.",
         "importedFiles_other": "Importováno {{count}} souborů.",
-        "saveTheProjectFirstImported": "Nejdřív ulož projekt: importované soubory jdou do jeho složky. Nebo je dej do hry přes Nástroje › Přidat vlastní.",
+        "saveTheProjectFirstImported": "Nejdřív ulož projekt: importované soubory jdou do jeho složky. Nebo je dej do hry přes „Nástroje › Přidat vlastní“.",
         "thatsMoreMbOne": "To je víc než {{maxMb}} MB najednou. Importuj méně souborů naráz."
       },
       "keyValueTooLong": "Ten klíč nebo hodnota je moc dlouhá.",
@@ -1415,7 +1415,7 @@
         "itIsntAPlainFile": "Není to obyčejný soubor.",
         "itIsntValidJson": "Není to platný JSON ({{reason}}).",
         "itsModeUidIsntA": "Jeho uid režimu není UUID.",
-        "modeIdIsntZ": "Jeho id režimu nemá 2–24 znaků z a-z, 0-9 a _ a nezačíná písmenem.",
+        "modeIdIsntZ": "Jeho id režimu musí mít 2–24 znaků z a-z, 0-9 a _ a začínat písmenem.",
         "modeNameDescriptionNotes": "Jeho název režimu, popis nebo poznámky jsou moc dlouhé.",
         "tooBigKit": "Na sadu je to moc velké.",
         "tooManyKits": "Příliš mnoho sad."
@@ -1516,7 +1516,7 @@
     },
     "health": {
       "aSimulationIsAlreadyRunning": "Simulace už běží. Počkej na ni, nebo ji nejdřív zastav.",
-      "botsDontKnowNo": "Boti {{name}} ještě neznají: mapa nemá nav. Nejdřív je mapu nauč (Mapy, pak Naučit boty) a pak ji zkontroluj.",
+      "botsDontKnowNo": "Boti mapu {{name}} ještě neznají: nemá nav. Nejdřív je mapu nauč („Mapy > Naučit boty“) a pak ji zkontroluj.",
       "couldntClearTheOldHidden": "Starý skrytý server se nepodařilo vyčistit ({{reason}}).",
       "couldntCopyIntoTheHidden": "Nepodařilo se zkopírovat {{path}} do skrytého serveru ({{reason}}).",
       "couldntMakeHiddenServers": "Složku maps skrytého serveru se nepodařilo vytvořit ({{reason}}).",
@@ -1619,15 +1619,15 @@
       "noEarlierKept": "Pro {{label}} není uchovaný žádný dřívější {{file}}.",
       "nothingToChangeTheGame": "Není co měnit: hra už tohle nastavení používá.",
       "ownGameIsntComputer": "Tvoje vlastní hra na tomto počítači není.",
-      "previousBack": "Tvůj předchozí {{file}} je zpět pro {{label}}.",
-      "tookBuildersSettingsRestart": "Nastavení z tvůrce odstraněno z {{file}} pro {{label}}. Restartuj hru a vrátí se k vlastnímu."
+      "previousBack": "Tvůj předchozí {{file}} je zpět pro hru {{label}}.",
+      "tookBuildersSettingsRestart": "Nastavení z tvůrce odstraněno z {{file}} pro hru {{label}}. Restartuj hru a vrátí se k vlastnímu."
     },
     "playshots": {
       "thatScreenshotCouldntBeRead": "Ten screenshot se nepodařilo přečíst.",
       "thatScreenshotCouldntBeTurned": "Ten screenshot se nepodařilo převést na PNG."
     },
     "plugins": {
-      "alreadyFileCalledMy": "V Mých pluginech už je soubor {{file}}.",
+      "alreadyFileCalledMy": "V sekci „Moje pluginy“ už je soubor {{file}}.",
       "alreadyFileCalledPick": "Soubor {{file}} už existuje. Vyber jiný název.",
       "amxModXIsnt": "AMX Mod X ještě není ve tvé hře nainstalovaný. Nejdřív nainstaluj základ (stránka Módy).",
       "amxModXIsntInstalled": "AMX Mod X ještě není ve tvé hře nainstalovaný. Nejdřív nainstaluj základ.",
@@ -1651,14 +1651,14 @@
       "didntCompileErrorsFix_few": "Nezkompilovalo se: {{count}} chyby k opravě.",
       "didntCompileErrorsFix_other": "Nezkompilovalo se: {{count}} chyb k opravě.",
       "fileIsntGameNothing": "Ten soubor ve tvé hře není, takže není co obnovovat: používá se vlastní kopie Loner-Strike.",
-      "filesMyPluginsRenamed": "Tady jde přejmenovat jen soubory v Mých pluginech.",
+      "filesMyPluginsRenamed": "Tady jde přejmenovat jen soubory v sekci „Moje pluginy“.",
       "folderIsntOnePlugin": "Tuhle složku Studio pluginů nepoužívá.",
       "gameAlreadyPluginCalled": "Tvoje hra už má plugin {{name}}.amxx, který tam nedalo Studio pluginů. Pro vyzkoušení ulož ten svůj pod jiným názvem.",
       "includeFileIsnt": "Ten include soubor tam není.",
       "includeNotSaved": "{{inc}} tam nejde uložit ({{reason}}).",
       "keepTheSameEndingSma": "Zachovej stejnou příponu (.sma nebo .inc).",
       "lonerStrikeDoesntShip": "Loner-Strike nedodává verzi tohoto souboru, ke které se vrátit.",
-      "onlyFilesInMyPlugins": "Tady jde smazat jen soubory v Mých pluginech.",
+      "onlyFilesInMyPlugins": "Tady jde smazat jen soubory v sekci „Moje pluginy“.",
       "onlyPluginSourcesSmaCompile": "Kompilují se jen zdrojáky pluginů (.sma); include soubory se kompilují s pluginy, které je používají.",
       "pickFilesAgain": "Vyber soubory znovu.",
       "saveTheFileFirst": "Nejdřív soubor ulož.",
@@ -1677,7 +1677,7 @@
       "thisTraceFileHasNo": "Tento soubor stopy neobsahuje žádné řádky botů."
     },
     "requirements": {
-      "aLinkIsAGamebanana": "Odkaz je stránka Mod nebo Spray na GameBanana.",
+      "aLinkIsAGamebanana": "Odkaz musí vést na stránku Mod nebo Spray na GameBanana.",
       "atMostRecommendedMaps": "Nejvýš {{max}} doporučených map.",
       "couldntSaveTheRequirements": "Požadavky se nepodařilo uložit ({{reason}}).",
       "linkNeedsPagesNumber": "Odkaz potřebuje číslo stránky.",
@@ -1702,7 +1702,7 @@
       "theDrawnSprayWasDamaged": "Nakreslený sprej byl poškozený.",
       "theresNoEarlierSprayKept": "Pro {{label}} není uchovaný žádný dřívější sprej.",
       "thisDesignIsTooBig": "Tento návrh je moc velký na uložení ({{body}} MB). Použij menší obrázky.",
-      "yourPreviousSprayIsBack": "Tvůj předchozí sprej je zpět v {{label}}."
+      "yourPreviousSprayIsBack": "Tvůj předchozí sprej je zpět ve hře {{label}}."
     },
     "sprayFonts": {
       "couldntReadThatFont": "To písmo se nepodařilo přečíst.",
@@ -1836,14 +1836,14 @@
     },
     "waypoints": {
       "thatFileIsTooSmall": "Ten soubor je na soubor waypointů moc malý.",
-      "thatIsntAWaypointFile": "Tohle není soubor waypointů, který to umí přečíst (YaPB .graph, PODBot / SyPB .pwf, E-Bot .ewp).",
+      "thatIsntAWaypointFile": "Tohle není soubor waypointů, který Loner-Strike umí přečíst (YaPB .graph, PODBot / SyPB .pwf, E-Bot .ewp).",
       "thatWaypointFileHasNo": "Ten soubor waypointů nemá žádné waypointy, nebo je poškozený.",
       "thatWaypointFileIsCut": "Ten soubor waypointů je useknutý.",
-      "thatWaypointFileIsVersion": "Ten soubor waypointů má verzi {{version}}, kterou to neumí přečíst (PODBot/SyPB 5-7, E-Bot 125-127).",
+      "thatWaypointFileIsVersion": "Ten soubor waypointů má verzi {{version}}, kterou Loner-Strike neumí přečíst (PODBot/SyPB 5-7, E-Bot 125-127).",
       "thatYapbFileIsntA": "Ten soubor YaPB není graf (může to být soubor practice nebo vis).",
       "theEBotWaypointFile": "Soubor waypointů E-Bot je useknutý nebo poškozený.",
       "theWaypointFileIsCut": "Soubor waypointů je useknutý.",
-      "theYapbGraphIsDamaged": "Graf YaPB je poškozený nebo z verze, kterou to neumí přečíst."
+      "theYapbGraphIsDamaged": "Graf YaPB je poškozený nebo z verze, kterou Loner-Strike neumí přečíst."
     }
   },
   "voice": {
@@ -1861,7 +1861,7 @@
     "theVoiceProgramDidntArrive": "Hlasový program nedorazil na server celý ({{details}}). Zkus to znovu.",
     "turnOffFailed": "Hlas se na serveru nepodařilo vypnout ({{reason}}). Zkus to znovu; pokud to dál selhává, zkontroluj panel Zabezpečení a stav serveru.",
     "voiceDidntStartTryTurning": "Hlas se nespustil ({{reason}}). Zkus ho vypnout a zapnout, nebo ho odeber a nainstaluj znovu.",
-    "voiceOnALinuxServer": "Hlas na Linux serveru se nastavuje z jeho stránky."
+    "voiceOnALinuxServer": "Hlas na linuxovém serveru se nastavuje z jeho stránky."
   },
   "webstatus": {
     "couldntSaveTheDiscordLink": "Odkaz na Discord se nepodařilo uložit ({{reason}}).",
@@ -1884,7 +1884,7 @@
     "useHttps": "Pro {{host}} použij https://.",
     "useHttpsSiteOwn": "Pro {{host}} použij https://. Jen web na tvém vlastním počítači (localhost) může použít http://.",
     "waitForTheServersSetup": "Nejdřív počkej, až skončí instalace serveru.",
-    "websiteDownloadsDiscordServers": "Web, stahování a Discord je pro servery na Linux stroji."
+    "websiteDownloadsDiscordServers": "„Web, stahování a Discord“ je pro servery na linuxovém stroji."
   },
   "welcome": {
     "enterWebAddressStarts": "Zadej webovou adresu začínající https://.",

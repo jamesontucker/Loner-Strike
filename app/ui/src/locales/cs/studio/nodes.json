@@ -40,7 +40,7 @@
     },
     "event~round_ended": {
       "title": "Kolo skončilo",
-      "help": "Spustí se, když kolo skončí. Při remíze je vítěz žádný tým.",
+      "help": "Spustí se, když kolo skončí. Při remíze je Vítěz „žádný tým“.",
       "example": "Kolo skončilo vypíše do konzole serveru, co dává.",
       "out": {
         "then": {
@@ -48,7 +48,7 @@
         },
         "winner": {
           "label": "Vítěz",
-          "help": "Tým, který vyhrál; při remíze žádný tým."
+          "help": "Tým, který vyhrál; při remíze „žádný tým“."
         },
         "round": {
           "label": "Číslo kola",
@@ -106,7 +106,7 @@
     "event~player_spawned": {
       "title": "Hráč se spawnul",
       "help": "Spustí se, když hráč ožije (každé kolo, nebo respawn).",
-      "more": "Běží pokaždé, když hráč ožije: každé kolo a po Respawnu. Místo pro výbavu a nastavení jednotlivých hráčů.",
+      "more": "Běží pokaždé, když hráč ožije: každé kolo a po nodu Respawnout. Místo pro výbavu a nastavení jednotlivých hráčů.",
       "example": "Hráč se spawnul vypíše do konzole serveru, co dává.",
       "out": {
         "then": {
@@ -348,7 +348,7 @@
     },
     "comp~on_wave_spawn": {
       "title": "Vlna spawnula jednoho",
-      "help": "Spawner vlny se chystá přivést jednoho nepřítele. Spawner je spawner vlny, ne nepřítel (ten ještě neexistuje): pro práci s jejími nepřáteli použij Pro každého tvora (o chvíli později) nebo Tvor zabit.",
+      "help": "Spawner vlny se chystá přivést jednoho nepřítele. Spawner je spawner vlny, ne nepřítel (ten ještě neexistuje): na jeho nepřátele použij Pro každého tvora (o chvíli později) nebo Tvor zabit.",
       "example": "Vlna spawnula jednoho vypíše do konzole serveru, co dává.",
       "out": {
         "then": {
@@ -693,9 +693,9 @@
       }
     },
     "logic~not": {
-      "title": "Ne",
+      "title": "Negace",
       "help": "Ano se stane Ne a Ne se stane Ano.",
-      "example": "Když začne kolo, přečte se Ne a vypíše do konzole serveru.",
+      "example": "Když začne kolo, přečte se Negace a vypíše do konzole serveru.",
       "in": {
         "a": {
           "label": "Vstup",
@@ -1034,7 +1034,7 @@
     "timer~repeat": {
       "title": "Opakuj",
       "help": "Spouští Pokaždé každých pár sekund, kolikrát zadáš (0: do konce kola). Pak hned spustí Pak.",
-      "more": "Spouští Pokaždé každých tolik sekund, Kolikrát krát (0: do konce kola, nebo dokud to nezastavíš). Pak hned pokračuje.",
+      "more": "Spouští Pokaždé každých tolik sekund, tolikrát, kolik je v Kolikrát (0: do konce kola, nebo dokud to nezastavíš). Pak hned pokračuje.",
       "cost": "Krátký interval se spoustou věcí za Pokaždé je nejčastější důvod, proč je režim náročný. Půl sekundy nebo víc obvykle stačí.",
       "example": "Když začne kolo, spustí se Opakuj.",
       "in": {
@@ -1183,9 +1183,9 @@
             "p228": "P228",
             "fiveseven": "Five-SeveN",
             "elite": "Dual Elites",
-            "hegrenade": "HE granát",
-            "flashbang": "Flashbang",
-            "smokegrenade": "Smoke granát"
+            "hegrenade": "Granát HE",
+            "flashbang": "Oslepující granát",
+            "smokegrenade": "Kouřový granát"
           }
         },
         "ammo": {
@@ -1556,7 +1556,7 @@
       "params": {
         "kind": {
           "label": "Komponenta",
-          "help": "Vyber jedno: Bod k obsazení, Bezpečná zóna, Zmenšující se zóna, Zóna poškození, Kontejner s lootem, Spawner zbraní, Shoz zásob, Spawner vln, Evakuační bod, Checkpoint, Past, Respawn bod a 6 dalších.",
+          "help": "Vyber jedno: Bod k obsazení, Bezpečná zóna, Zmenšující se zóna, Zóna poškození, Kontejner s lootem, Spawner zbraní, Shoz zásob, Spawner vln, Evakuační bod, Checkpoint, Past, Bod respawnu a 6 dalších.",
           "choices": {
             "ls_capture_point": "Bod k obsazení",
             "ls_safe_zone": "Bezpečná zóna",
@@ -1569,7 +1569,7 @@
             "ls_extraction": "Evakuační bod",
             "ls_checkpoint": "Checkpoint",
             "ls_trap": "Past",
-            "ls_respawn_point": "Respawn bod",
+            "ls_respawn_point": "Bod respawnu",
             "ls_shop": "Obchod (pult, items=Name|price|give|what;...)",
             "ls_perk_machine": "Automat na perky",
             "ls_upgrade_bench": "Ponk na vylepšení",
@@ -1884,8 +1884,8 @@
           "help": "Pokračuje, až je hotovo."
         },
         "item": {
-          "label": "Položka",
-          "help": "Položka: text."
+          "label": "Předmět",
+          "help": "Předmět: text."
         },
         "rolled": {
           "label": "Vylosováno",
@@ -2307,7 +2307,7 @@
     "flow~for_each_player": {
       "title": "Pro každého hráče",
       "help": "Spustí Pokaždé jednou pro každého hráče, který odpovídá, a pak Pak. Kdo a Tým jdou zapojit (proměnná, Select); Jen tyto místo toho projde seznam hráčů (Hráči v okruhu...). Přerušit skončí dřív. Pro jakýkoli vlastní seznam použij Pole > Pro každý.",
-      "more": "Spustí Pokaždé jednou pro každého hráče, který odpovídá, a pak Pak. Pin Hráč je uvnitř Pokaždé ten aktuální. Kdo je nastavení, dokud do něj něco nezapojíš (proměnná enumu Kdo, Select); Tým, když je zapojený, rozhoduje místo něj. Pro seznam, který sis udělal sám, použij Pole > Pro každý.",
+      "more": "Spustí Pokaždé jednou pro každého hráče, který odpovídá, a pak Pak. Pin Hráč je uvnitř Pokaždé ten aktuální. Kdo je nastavení, dokud do něj něco nezapojíš (proměnná enumu Kdo, Select); Tým, když je zapojený, rozhoduje místo něj. Pro vlastní seznam použij Pole > Pro každý.",
       "cost": "Nejvýš 32 hráčů, takže je to levné. Uvnitř často tikajícího Opakuj se to sčítá.",
       "example": "Když začne kolo, spustí se Pro každého hráče a vypíše se jeho výsledek.",
       "in": {
@@ -2327,7 +2327,7 @@
           "help": "Jen hráči tohoto týmu (připojení, živí i mrtví). Zapojený rozhoduje místo Kdo."
         },
         "only": {
-          "label": "Jen tyto",
+          "label": "Jen tito",
           "help": "Projít tyto hráče místo hledání (z Hráči v okruhu, proměnné...). Hráči, kteří odešli, se přeskočí."
         }
       },
@@ -2697,7 +2697,7 @@
       },
       "params": {
         "item": {
-          "label": "Položka",
+          "label": "Předmět",
           "help": "Vyber jedno: Kevlar, Kevlar a helma, Defuse kit, Noční vidění.",
           "choices": {
             "vest": "Kevlar",
@@ -2795,7 +2795,7 @@
     },
     "player~set_model": {
       "title": "Nastavit model",
-      "help": "Oblékne hráče jako jednu z postav hry (nebo zpátky do vlastní).",
+      "help": "Převleče hráče za jednu z postav hry (nebo mu vrátí jeho vlastní).",
       "example": "Když se hráč spawne, spustí se Nastavit model.",
       "in": {
         "exec": {
@@ -2830,10 +2830,10 @@
       }
     },
     "player~respawn": {
-      "title": "Respawn",
+      "title": "Respawnout",
       "help": "Vrátí mrtvého hráče zpátky na spawn.",
       "more": "Vrátí mrtvého hráče zpátky na spawn. Pokud je živý nebo divák, nic se nestane.",
-      "example": "Když se hráč spawne, spustí se Respawn.",
+      "example": "Když se hráč spawne, spustí se Respawnout.",
       "in": {
         "exec": {
           "help": "Spustí tento node."
@@ -2947,7 +2947,7 @@
       }
     },
     "game~count_role": {
-      "title": "Počet s rolí",
+      "title": "Počet hráčů s rolí",
       "help": "Kolik živých hráčů má tuto roli.",
       "example": "Když začne kolo, přečte se Počet s rolí a vypíše do konzole serveru.",
       "out": {
@@ -3112,11 +3112,11 @@
       }
     },
     "game~set_cvar": {
-      "title": "Nastavit nastavení",
+      "title": "Změnit nastavení",
       "help": "Hned změní jedno z nastavení hry.",
       "more": "Nastavení změněné pro zbytek mapy. Nastavení, která režim chce vždy, přidej raději do Nastavení hry tohoto režimu (nastavují se každou mapu).",
       "risk": "Pár nastavení znovu nastaví vlastní game.cfg hry po tom režimu, takže nevydrží: jedno z nich je bomba pro teroristy (mp_give_player_c4). Bombu místo toho vezmi pomocí Odebrat zbraň (c4) v Kolo začalo.",
-      "example": "Když začne kolo, spustí se Nastavit nastavení.",
+      "example": "Když začne kolo, spustí se Změnit nastavení.",
       "in": {
         "exec": {
           "help": "Spustí tento node."
@@ -3192,8 +3192,8 @@
           "help": "Hráč. Potřebuje kabel."
         },
         "mult": {
-          "label": "Krát",
-          "help": "Krát: číslo. Nech prázdné a použije se nastavení."
+          "label": "Násobek",
+          "help": "Násobek: číslo. Nech prázdné a použije se nastavení."
         }
       },
       "out": {
@@ -3216,7 +3216,7 @@
           }
         },
         "mult": {
-          "label": "Krát",
+          "label": "Násobek",
           "help": "Číslo od 0,1 do 10. Místo toho se použije kabel do stejnojmenného pinu."
         }
       }
@@ -3233,8 +3233,8 @@
       },
       "out": {
         "out": {
-          "label": "Krát",
-          "help": "Krát: číslo."
+          "label": "Násobek",
+          "help": "Násobek: číslo."
         }
       },
       "params": {
@@ -3288,7 +3288,7 @@
     "up~perk_buy": {
       "title": "Koupit perk",
       "help": "Hráč koupí perk za jeho cenu (1500 + 1000 za každý perk, který má, nejvýš 4); Koupeno řekne, jestli to vyšlo.",
-      "example": "Když začne kolo, spustí se Koupit perk a vypíše se jeho výsledek.",
+      "example": "Když se hráč spawne, spustí se Koupit perk a vypíše se jeho výsledek.",
       "in": {
         "exec": {
           "help": "Spustí tento node."
@@ -3429,15 +3429,15 @@
     },
     "up~pickup": {
       "title": "Shodit sběratelný předmět",
-      "help": "Shodí u entity sběratelný předmět; kdo přes něj přejde, ten ho vezme (Předmět sebrán řekne, co to bylo). Druh jako resupply, doublepay, onehit, airstrike, nebo cokoli, co obsloužíš sám.",
+      "help": "Shodí u entity sběratelný předmět; kdo přes něj přejde, ten ho vezme (Předmět sebrán řekne, co to bylo). Druh jako resupply, doublepay, onehit, airstrike, nebo cokoli dalšího, co si obsloužíš ve vlastním grafu.",
       "example": "Když začne kolo, spustí se Shodit sběratelný předmět a vypíše se jeho výsledek.",
       "in": {
         "exec": {
           "help": "Spustí tento node."
         },
         "at": {
-          "label": "U",
-          "help": "U: entita (věc v mapě). Potřebuje kabel."
+          "label": "U entity",
+          "help": "U entity: entita (věc v mapě). Potřebuje kabel."
         }
       },
       "out": {
@@ -3592,7 +3592,7 @@
     },
     "kd~enable": {
       "title": "Sražení zapnuto",
-      "help": "Zapnuto: zásah, který by hráče (týmu, nebo kohokoli) zabil, ho místo toho srazí: plazí se a během několika sekund vykrvácí; spoluhráč (se squady člen squadu), který na něm 4 s drží USE, ho postaví s 50 zdraví. Vypnuto: nikdo další nepadne.",
+      "help": "Zapnuto: zásah, který by hráče (týmu, nebo kohokoli) zabil, ho místo toho srazí: plazí se a během několika sekund vykrvácí; spoluhráč (se squady člen squadu), který na něm 4 s drží USE, ho zvedne s 50 zdraví. Vypnuto: nikdo další nepadne.",
       "example": "Když začne kolo, spustí se Sražení zapnuto.",
       "in": {
         "exec": {
@@ -3682,9 +3682,9 @@
       }
     },
     "kd~revive": {
-      "title": "Postavit",
-      "help": "Postaví sraženého hráče (zapojeným hráčem, nebo nikým).",
-      "example": "Když se hráč spawne, spustí se Postavit.",
+      "title": "Zvednout",
+      "help": "Zvedne sraženého hráče (zvedá ho zapojený hráč, nebo nikdo).",
+      "example": "Když se hráč spawne, spustí se Zvednout.",
       "in": {
         "exec": {
           "help": "Spustí tento node."
@@ -3694,8 +3694,8 @@
           "help": "Hráč. Potřebuje kabel."
         },
         "by": {
-          "label": "Kdo",
-          "help": "Kdo: hráč. Volitelné."
+          "label": "Kdo zvedá",
+          "help": "Kdo zvedá: hráč. Volitelné."
         }
       },
       "out": {
@@ -3717,15 +3717,15 @@
           "help": "Hráč."
         },
         "attacker": {
-          "label": "Kdo",
-          "help": "Kdo: entita (věc v mapě)."
+          "label": "Kdo srazil",
+          "help": "Kdo srazil: entita (věc v mapě)."
         }
       }
     },
     "kd~on_up": {
-      "title": "Postaven",
-      "help": "Sražený hráč je zpátky na nohou (Kdo: kdo pomohl; on sám u Quick revive; nikdo, když to udělal režim).",
-      "example": "Postaven vypíše do konzole serveru, co dává.",
+      "title": "Zvednut",
+      "help": "Sražený hráč je zpátky na nohou (Kdo zvedl: kdo pomohl; on sám u Quick revive; nikdo, když to udělal režim).",
+      "example": "Zvednut vypíše do konzole serveru, co dává.",
       "out": {
         "then": {
           "help": "Pokračuje, až je hotovo."
@@ -3735,8 +3735,8 @@
           "help": "Hráč."
         },
         "by": {
-          "label": "Kdo",
-          "help": "Kdo: hráč."
+          "label": "Kdo zvedl",
+          "help": "Kdo zvedl: hráč."
         }
       }
     },
@@ -3906,7 +3906,7 @@
     "npc~choose": {
       "title": "Říct a vybrat",
       "help": "NPC (nebo vypravěč, když žádné není zapojené) řekne řádek a hráč vybere odpověď; každá odpověď spustí svůj výstup (později, až vybere) a Vybráno řekne kterou (1-6; 0 žádnou). Vypršel čas: nevybral včas. Odešel: odešel pryč, umřel, odpojil se nebo to zavřel. Každý text jde zapojit (proměnná, buňka tabulky), takže jeden node zvládne celý rozhovor z datové tabulky; Odpovědi nastaví, kolik se jich nabídne (prázdné se vynechají). Jeden rozhovor na hráče: nový ukončí starý (jako Odešel).",
-      "example": "Když začne kolo, spustí se Říct a vybrat a vypíše se jeho výsledek.",
+      "example": "Když se hráč spawne, spustí se Říct a vybrat a vypíše se jeho výsledek.",
       "in": {
         "exec": {
           "help": "Spustí tento node."
@@ -4236,7 +4236,7 @@
           }
         },
         "unkillable": {
-          "label": "Nezabitelné",
+          "label": "Nesmrtelné",
           "help": "Zapnuto, nebo vypnuto."
         },
         "blocked": {
@@ -4812,8 +4812,8 @@
           "help": "Spustí tento node."
         },
         "at": {
-          "label": "U",
-          "help": "U: entita (věc v mapě). Potřebuje kabel."
+          "label": "U entity",
+          "help": "U entity: entita (věc v mapě). Potřebuje kabel."
         }
       },
       "out": {
@@ -4950,9 +4950,9 @@
       }
     },
     "br~drop_in": {
-      "title": "Seskok",
-      "help": "Hráč seskočí z výšky nad místem (entita zapojená do U, jinak rozptýlené místo přistání: značky br_drop mapy); padá pomalu a do přistání nedostává poškození.",
-      "example": "Když se hráč spawne, spustí se Seskok.",
+      "title": "Seskočit",
+      "help": "Hráč seskočí z výšky nad místem (entita zapojená do U entity, jinak rozptýlené místo přistání: značky br_drop mapy); padá pomalu a do přistání nedostává poškození.",
+      "example": "Když se hráč spawne, spustí se Seskočit.",
       "in": {
         "exec": {
           "help": "Spustí tento node."
@@ -4962,8 +4962,8 @@
           "help": "Hráč. Potřebuje kabel."
         },
         "at": {
-          "label": "U",
-          "help": "U: entita (věc v mapě). Volitelné."
+          "label": "U entity",
+          "help": "U entity: entita (věc v mapě). Volitelné."
         }
       },
       "out": {
@@ -4988,7 +4988,7 @@
     },
     "br~lobby": {
       "title": "Lobby squadů",
-      "help": "Lobby na několik sekund, kde se lidé dávají dohromady (napiš /squad); pak se squady doplní (Lobby skončila). 0: doplnit hned.",
+      "help": "Lobby na několik sekund, kde se lidé dávají dohromady (napiš /squad); pak se squady doplní (Lobby skončilo). 0: doplnit hned.",
       "example": "Když začne kolo, spustí se Lobby squadů.",
       "in": {
         "exec": {
@@ -5037,9 +5037,9 @@
       }
     },
     "br~on_lobby_end": {
-      "title": "Lobby skončila",
-      "help": "Lobby squadů skončila a squady jsou doplněné.",
-      "example": "Lobby skončila vypíše do konzole serveru, co dává.",
+      "title": "Lobby skončilo",
+      "help": "Lobby squadů skončilo a squady jsou doplněné.",
+      "example": "Lobby skončilo vypíše do konzole serveru, co dává.",
       "out": {
         "then": {
           "help": "Pokračuje, až je hotovo."
@@ -5130,12 +5130,12 @@
           "help": "Spustí tento node."
         },
         "count": {
-          "label": "Počet krát",
-          "help": "Počet krát: číslo. Nech prázdné a použije se nastavení."
+          "label": "Násobek počtu",
+          "help": "Násobek počtu: číslo. Nech prázdné a použije se nastavení."
         },
         "hp": {
-          "label": "Zdraví krát",
-          "help": "Zdraví krát: číslo. Nech prázdné a použije se nastavení."
+          "label": "Násobek zdraví",
+          "help": "Násobek zdraví: číslo. Nech prázdné a použije se nastavení."
         }
       },
       "out": {
@@ -5215,7 +5215,7 @@
         },
         "hp": {
           "label": "Zdraví krát",
-          "help": "Zdraví krát: číslo."
+          "help": "Násobek zdraví: číslo."
         },
         "boss": {
           "label": "Kolo s bossem",
@@ -5571,7 +5571,7 @@
     },
     "game~get_setting": {
       "title": "Získat nastavení",
-      "help": "Přečte nastavení serveru (cvar) jako číslo a jako text: protějšek Nastavit nastavení. Hesla a podobně přečíst nejde.",
+      "help": "Přečte nastavení serveru (cvar) jako číslo a jako text: protějšek Změnit nastavení. Hesla a podobně přečíst nejde.",
       "example": "Když začne kolo, přečte se Získat nastavení a vypíše do konzole serveru.",
       "out": {
         "num": {
@@ -6530,7 +6530,7 @@
     },
     "player~by_steam": {
       "title": "Hráč podle Steam ID",
-      "help": "Připojený hráč s tímto Steam ID (STEAM_0:1:2345, jak ho dává Steam ID), nebo žádný; Nalezen řekne který. Na velikosti písmen a číslici STEAM_0 / STEAM_1 nezáleží (stejný hráč tak jako tak). Boti a hráči z LAN Steam ID nemají.",
+      "help": "Připojený hráč s tímto Steam ID (STEAM_0:1:2345, jak ho dává Steam ID), nebo žádný; Nalezen řekne, jestli se našel. Na velikosti písmen a číslici STEAM_0 / STEAM_1 nezáleží (stejný hráč tak jako tak). Boti a hráči z LAN Steam ID nemají.",
       "example": "Když začne kolo, přečte se Hráč podle Steam ID a vypíše do konzole serveru.",
       "in": {
         "id": {
@@ -6578,7 +6578,7 @@
       "example": "Když začne kolo, přečte se Hráč podle jména a vypíše do konzole serveru.",
       "in": {
         "name": {
-          "label": "Název",
+          "label": "Jméno",
           "help": "Jméno: text. Nech prázdné a použije se nastavení."
         }
       },
@@ -6777,8 +6777,8 @@
           "help": "Hráč. Potřebuje kabel."
         },
         "at": {
-          "label": "U",
-          "help": "U: entita (věc v mapě). Volitelné."
+          "label": "Na entitu",
+          "help": "Na entitu: entita (věc v mapě). Volitelné."
         },
         "pos": {
           "label": "Pozice",
@@ -6792,9 +6792,9 @@
       }
     },
     "player~slap": {
-      "title": "Facka",
+      "title": "Plácnout",
       "help": "Dá hráči facku: trochu poškození a šťouchnutí.",
-      "example": "Když se hráč spawne, spustí se Facka.",
+      "example": "Když se hráč spawne, spustí se Plácnout.",
       "in": {
         "exec": {
           "help": "Spustí tento node."
@@ -6821,9 +6821,9 @@
       }
     },
     "player~fade": {
-      "title": "Ztmavení obrazovky",
+      "title": "Zabarvení obrazovky",
       "help": "Zaplní obrazovku hráče na několik sekund barvou (bílá: oslepený).",
-      "example": "Když se hráč spawne, spustí se Ztmavení obrazovky.",
+      "example": "Když se hráč spawne, spustí se Zabarvení obrazovky.",
       "in": {
         "exec": {
           "help": "Spustí tento node."
@@ -7254,9 +7254,9 @@
       }
     },
     "player~mute": {
-      "title": "Ztlumit hlas",
+      "title": "Umlčet hlas",
       "help": "Hlas hráče nebude několik sekund slyšet (0: do konce mapy).",
-      "example": "Když se hráč spawne, spustí se Ztlumit hlas.",
+      "example": "Když se hráč spawne, spustí se Umlčet hlas.",
       "in": {
         "exec": {
           "help": "Spustí tento node."
@@ -7304,9 +7304,9 @@
       }
     },
     "msg~team_chat": {
-      "title": "Chat týmu",
+      "title": "Zpráva do týmového chatu",
       "help": "Řádek do chatu, který vidí jen jeden tým.",
-      "example": "Když začne kolo, spustí se Chat týmu.",
+      "example": "Když začne kolo, spustí se Zpráva do týmového chatu.",
       "in": {
         "exec": {
           "help": "Spustí tento node."
@@ -7402,12 +7402,12 @@
       "out": {
         "out": {
           "label": "Entity",
-          "help": "Entity: seznam entit (věc v mapě)."
+          "help": "Entity: seznam entit (věcí v mapě)."
         }
       },
       "params": {
         "by": {
-          "label": "Kdo",
+          "label": "Podle",
           "help": "Vyber jedno: Třída, Název.",
           "choices": {
             "class": "Třída",
@@ -7829,7 +7829,7 @@
           "choices": {
             "buyzone": "Buy zóna (vozík)",
             "c4": "C4",
-            "defuser": "Defuser",
+            "defuser": "Defuse kit",
             "rescue": "Záchranná zóna",
             "escape": "Úniková zóna",
             "vipsafety": "Bezpečná zóna VIP",
@@ -7846,7 +7846,7 @@
             "dmg_poison": "Jed",
             "dmg_bio": "Biohazard",
             "dmg_chem": "Chemikálie",
-            "dmg_drown": "Topení",
+            "dmg_drown": "Tonutí",
             "dmg_gas": "Plyn",
             "dmg_cold": "Chlad",
             "dmg_heat": "Horko",
@@ -8018,7 +8018,7 @@
     },
     "fun~burn": {
       "title": "Zapálit",
-      "help": "Zapálí živého hráče na několik sekund: poškození každou sekundu (frag dostane Zapálil), plameny na něm. Uhasí to voda nebo vypršení času; taky Uhasit, smrt nebo nové kolo.",
+      "help": "Zapálí živého hráče na několik sekund: poškození každou sekundu (frag dostane Kdo zapálil), plameny na něm. Uhasí to voda nebo vypršení času; taky Uhasit, smrt nebo nové kolo.",
       "example": "Když se hráč spawne, spustí se Zapálit.",
       "in": {
         "exec": {
@@ -8029,8 +8029,8 @@
           "help": "Hráč. Potřebuje kabel."
         },
         "by": {
-          "label": "Zapálil",
-          "help": "Zapálil: hráč. Volitelné."
+          "label": "Kdo zapálil",
+          "help": "Kdo zapálil: hráč. Volitelné."
         }
       },
       "out": {
@@ -8077,8 +8077,8 @@
           "help": "Spustí tento node."
         },
         "ent": {
-          "label": "Na",
-          "help": "Na: entita (věc v mapě). Potřebuje kabel."
+          "label": "Na kom",
+          "help": "Na kom: entita (věc v mapě). Potřebuje kabel."
         },
         "color": {
           "label": "Barva (má přednost před nastavením)",
@@ -8126,8 +8126,8 @@
           "help": "Spustí tento node."
         },
         "at": {
-          "label": "U",
-          "help": "U: entita (věc v mapě)."
+          "label": "U entity",
+          "help": "U entity: entita (věc v mapě)."
         },
         "pos": {
           "label": "Pozice",
@@ -8244,7 +8244,7 @@
     },
     "fun~camera": {
       "title": "Nastavit kameru",
-      "help": "Pohled hráče: z třetí osoby (zezadu), zpátky z první osoby, nebo přepnout mezi nimi. Zpět na první osobu po smrti/respawnu: zapnuto, smrt to ukončí; vypnuto, zůstává ve třetí osobě přes smrti i respawny. Odpojení to vždy ukončí.",
+      "help": "Pohled hráče: z třetí osoby (zezadu), zpátky do první osoby, nebo přepnout mezi nimi. Zpět na první osobu po smrti/respawnu: zapnuto, smrt to ukončí; vypnuto, zůstává ve třetí osobě přes smrti i respawny. Odpojení to vždy ukončí.",
       "example": "Když se hráč spawne, spustí se Nastavit kameru.",
       "in": {
         "exec": {
@@ -8295,7 +8295,7 @@
     },
     "fun~view_from": {
       "title": "Pohled z",
-      "help": "Filmový pohled: vybraní hráči (zapojený, tým nebo všichni; každý dostane vlastní kameru) vidí z pozice a úhlů, nebo z entity (sleduje ji, Posun nad ní), na několik sekund (0: do Vrátit pohled). Dívat se na: entita nebo pozice, na kterou stále míří (úhly se dopočítají, přes Úhly). Přesunout na: během Doby přesunu tam doplachtí. Zarámovat rozhovor: se zapojeným hráčem a NPC v Dívat se na stojí kamera stranou od obou a dívá se na NPC (pro Říct a vybrat); Do konce rozhovoru vrátí pohled, až rozhovor skončí. Smrt, odpojení a nové kolo vrátí pohled samy. Zmrazit: mezitím se nemůžou hýbat ani střílet. Vlastní trigger_camera mapy dál funguje.",
+      "help": "Filmový pohled: vybraní hráči (zapojený, tým nebo všichni; každý dostane vlastní kameru) vidí z pozice a úhlů, nebo z entity (sleduje ji, Posun nad ní), na několik sekund (0: do Vrátit pohled). Dívat se na: entita nebo pozice, na kterou stále míří (úhly se dopočítají a mají přednost před Úhly). Přesunout na: během Doby přesunu tam doplachtí. Zarámovat rozhovor: se zapojeným hráčem a NPC v Dívat se na stojí kamera stranou od obou a dívá se na NPC (pro Říct a vybrat); Do konce rozhovoru vrátí pohled, až rozhovor skončí. Smrt, odpojení a nové kolo vrátí pohled samy. Zmrazit: mezitím se nemůžou hýbat ani střílet. Vlastní trigger_camera mapy dál funguje.",
       "example": "Když začne kolo, spustí se Pohled z.",
       "in": {
         "exec": {
@@ -8440,11 +8440,11 @@
       "out": {
         "ok": {
           "label": "Úspěch",
-          "help": "Spustí se, když to je on."
+          "help": "Spustí se, když to ten typ je."
         },
         "fail": {
           "label": "Selhalo",
-          "help": "Spustí se, když to není on."
+          "help": "Spustí se, když to ten typ není."
         },
         "out": {
           "label": "Hráč",
@@ -8592,7 +8592,7 @@
             "ls_zone_shrinker": "Zmenšující se zóna",
             "ls_damage_zone": "Zóna poškození",
             "ls_weapon_spawner": "Spawner zbraní",
-            "ls_respawn_point": "Respawn bod",
+            "ls_respawn_point": "Bod respawnu",
             "ls_player_class": "Třída hráče",
             "ls_pickup": "Sběratelný předmět",
             "ls_npc": "NPC",
@@ -8846,15 +8846,15 @@
     },
     "bots~phase": {
       "title": "Boti: Fáze",
-      "help": "Řekne botům, jaká část hry teď je: Loot (nikdo není nepřítel: vybavují se a drží se od sebe), Boj, nebo zpět na normál. Vliv osobnosti: 0 poslechnou přesně; 50 jako obvykle; 100 rozhoduje osobnost a skill každého bota (opatrný může riskantní úkol odmítnout, pomalý začne později).",
+      "help": "Řekne botům, jaká část hry teď je: Loot (nikdo není nepřítel: vybavují se a drží se od sebe), Boj, nebo zpět na normál. Vliv povahy: 0 poslechnou přesně; 50 jako obvykle; 100 rozhoduje povaha a skill každého bota (opatrný může riskantní úkol odmítnout, pomalý začne později).",
       "example": "Když začne kolo, spustí se Boti: Fáze.",
       "in": {
         "exec": {
           "help": "Spustí tento node."
         },
         "influence": {
-          "label": "Vliv osobnosti",
-          "help": "Vliv osobnosti: číslo. Nech prázdné a použije se nastavení."
+          "label": "Vliv povahy",
+          "help": "Vliv povahy: číslo. Nech prázdné a použije se nastavení."
         }
       },
       "out": {
@@ -8873,7 +8873,7 @@
           }
         },
         "influence": {
-          "label": "Vliv osobnosti (0-100)",
+          "label": "Vliv povahy (0-100)",
           "help": "Číslo od 0 do 100. Místo toho se použije kabel do stejnojmenného pinu."
         }
       }
@@ -8905,7 +8905,7 @@
     },
     "bots~friends": {
       "title": "Boti: Přátelé",
-      "help": "Udělá z dvou skupin pro boty přátele (nebudou na sebe útočit a můžou se držet pohromadě), nebo ne. Štítek se nastavuje pomocí Boti: Štítek.",
+      "help": "Udělá ze dvou skupin pro boty přátele (nebudou na sebe útočit a můžou se držet pohromadě), nebo ne. Štítek se nastavuje pomocí Boti: Štítek.",
       "example": "Když začne kolo, spustí se Boti: Přátelé.",
       "in": {
         "exec": {
@@ -8968,7 +8968,7 @@
     },
     "bots~tag": {
       "title": "Boti: Štítek",
-      "help": "Dá hráči štítek (squad, úkol), aby ho ostatní nody Boti mohly jmenovat všechny najednou.",
+      "help": "Dá hráči štítek (squad, úkol), aby ostatní nody Boti mohly vybrat všechny takové hráče najednou.",
       "example": "Když se hráč spawne, spustí se Boti: Štítek.",
       "in": {
         "exec": {
@@ -8993,7 +8993,7 @@
     },
     "bots~layer": {
       "title": "Boti: Preferovat vrstvu",
-      "help": "Boti hledají loot a drží se v této vrstvě mapy: dole (tunely, sklepy), na povrchu, nebo nahoře (střechy, hřebeny); nebo zase podle sebe. Vliv osobnosti: 0 poslechnou přesně; 50 jako obvykle; 100 rozhoduje osobnost a skill každého bota (opatrný může riskantní úkol odmítnout, pomalý začne později).",
+      "help": "Boti hledají loot a drží se v této vrstvě mapy: dole (tunely, sklepy), na povrchu, nebo nahoře (střechy, hřebeny); nebo zase podle sebe. Vliv povahy: 0 poslechnou přesně; 50 jako obvykle; 100 rozhoduje povaha a skill každého bota (opatrný může riskantní úkol odmítnout, pomalý začne později).",
       "example": "Když začne kolo, spustí se Boti: Preferovat vrstvu.",
       "in": {
         "exec": {
@@ -9004,8 +9004,8 @@
           "help": "Bot: hráč. Volitelné."
         },
         "influence": {
-          "label": "Vliv osobnosti",
-          "help": "Vliv osobnosti: číslo. Nech prázdné a použije se nastavení."
+          "label": "Vliv povahy",
+          "help": "Vliv povahy: číslo. Nech prázdné a použije se nastavení."
         }
       },
       "out": {
@@ -9040,7 +9040,7 @@
           }
         },
         "influence": {
-          "label": "Vliv osobnosti (0-100)",
+          "label": "Vliv povahy (0-100)",
           "help": "Číslo od 0 do 100. Místo toho se použije kabel do stejnojmenného pinu."
         }
       }
@@ -9072,7 +9072,7 @@
     },
     "bots~goal": {
       "title": "Boti: Cíl",
-      "help": "Dá botům úkol u entity: bránit ji nebo obsadit, použít ji (držet USE), vylootit ji, nebo tam jít a držet pozici, s prioritou (0-100), na několik sekund, v okruhu. Vliv osobnosti: 0 poslechnou přesně; 50 jako obvykle; 100 rozhoduje osobnost a skill každého bota (opatrný může riskantní úkol odmítnout, pomalý začne později).",
+      "help": "Dá botům úkol u entity: bránit ji nebo obsadit, použít ji (držet USE), vylootit ji, nebo tam jít a držet pozici, s prioritou (0-100), na několik sekund, v okruhu. Vliv povahy: 0 poslechnou přesně; 50 jako obvykle; 100 rozhoduje povaha a skill každého bota (opatrný může riskantní úkol odmítnout, pomalý začne později).",
       "example": "Když začne kolo, spustí se Boti: Cíl.",
       "in": {
         "exec": {
@@ -9083,8 +9083,8 @@
           "help": "Bot: hráč. Volitelné."
         },
         "at": {
-          "label": "U",
-          "help": "U: entita (věc v mapě). Potřebuje kabel."
+          "label": "U entity",
+          "help": "U entity: entita (věc v mapě). Potřebuje kabel."
         },
         "prio": {
           "label": "Priorita",
@@ -9095,8 +9095,8 @@
           "help": "Po dobu (sekund): číslo. Nech prázdné a použije se nastavení."
         },
         "influence": {
-          "label": "Vliv osobnosti",
-          "help": "Vliv osobnosti: číslo. Nech prázdné a použije se nastavení."
+          "label": "Vliv povahy",
+          "help": "Vliv povahy: číslo. Nech prázdné a použije se nastavení."
         }
       },
       "out": {
@@ -9145,7 +9145,7 @@
           "help": "Číslo od 8 do 4000."
         },
         "influence": {
-          "label": "Vliv osobnosti (0-100)",
+          "label": "Vliv povahy (0-100)",
           "help": "Číslo od 0 do 100. Místo toho se použije kabel do stejnojmenného pinu."
         }
       }
@@ -9200,7 +9200,7 @@
     },
     "bots~offer": {
       "title": "Boti: Nabídka",
-      "help": "Řekne botům, že tady jde něco koupit nebo použít za cenu (perk, ponk na vylepšení, mystery box, past, místo pro věž); vezmou si to jako člověk, když na to mají a je klid. Vliv osobnosti: 0 poslechnou přesně; 50 jako obvykle; 100 rozhoduje osobnost a skill každého bota (opatrný může riskantní úkol odmítnout, pomalý začne později).",
+      "help": "Řekne botům, že tady jde něco koupit nebo použít za cenu (perk, ponk na vylepšení, mystery box, past, místo pro věž); vezmou si to jako člověk, když na to mají a je klid. Vliv povahy: 0 poslechnou přesně; 50 jako obvykle; 100 rozhoduje povaha a skill každého bota (opatrný může riskantní úkol odmítnout, pomalý začne později).",
       "example": "Když začne kolo, spustí se Boti: Nabídka.",
       "in": {
         "exec": {
@@ -9211,16 +9211,16 @@
           "help": "Bot: hráč. Volitelné."
         },
         "at": {
-          "label": "U",
-          "help": "U: entita (věc v mapě). Potřebuje kabel."
+          "label": "U entity",
+          "help": "U entity: entita (věc v mapě). Potřebuje kabel."
         },
         "cost": {
           "label": "Cena",
           "help": "Cena: číslo. Nech prázdné a použije se nastavení."
         },
         "influence": {
-          "label": "Vliv osobnosti",
-          "help": "Vliv osobnosti: číslo. Nech prázdné a použije se nastavení."
+          "label": "Vliv povahy",
+          "help": "Vliv povahy: číslo. Nech prázdné a použije se nastavení."
         }
       },
       "out": {
@@ -9266,7 +9266,7 @@
           "help": "Číslo od 0 do 20."
         },
         "influence": {
-          "label": "Vliv osobnosti (0-100)",
+          "label": "Vliv povahy (0-100)",
           "help": "Číslo od 0 do 100. Místo toho se použije kabel do stejnojmenného pinu."
         }
       }
@@ -9284,8 +9284,8 @@
           "help": "Bot: hráč. Volitelné."
         },
         "at": {
-          "label": "U",
-          "help": "U: entita (věc v mapě). Volitelné."
+          "label": "U entity",
+          "help": "U entity: entita (věc v mapě). Volitelné."
         }
       },
       "out": {
@@ -9312,9 +9312,9 @@
       }
     },
     "bot~goto": {
-      "title": "Bot: Jdi na",
+      "title": "Bot: Jít k",
       "help": "Pošle bota k entitě s tímto názvem (cestou dál bojuje), na několik sekund (0: dokud se neuvolní).",
-      "example": "Když se hráč spawne, spustí se Bot: Jdi na.",
+      "example": "Když se hráč spawne, spustí se Bot: Jít k.",
       "in": {
         "exec": {
           "help": "Spustí tento node."
@@ -9341,9 +9341,9 @@
       }
     },
     "bot~hold": {
-      "title": "Bot: Drž pozici",
+      "title": "Bot: Držet pozici",
       "help": "Bot bude několik sekund držet pozici, kde je.",
-      "example": "Když se hráč spawne, spustí se Bot: Drž pozici.",
+      "example": "Když se hráč spawne, spustí se Bot: Držet pozici.",
       "in": {
         "exec": {
           "help": "Spustí tento node."
@@ -9370,9 +9370,9 @@
       }
     },
     "bot~follow": {
-      "title": "Bot: Sleduj",
-      "help": "Bot bude několik sekund sledovat hráče. Vliv osobnosti: 0 poslechnou přesně; 50 jako obvykle; 100 rozhoduje osobnost a skill každého bota (opatrný může riskantní úkol odmítnout, pomalý začne později).",
-      "example": "Když se hráč spawne, spustí se Bot: Sleduj.",
+      "title": "Bot: Sledovat",
+      "help": "Bot bude několik sekund sledovat hráče. Vliv povahy: 0 poslechnou přesně; 50 jako obvykle; 100 rozhoduje povaha a skill každého bota (opatrný může riskantní úkol odmítnout, pomalý začne později).",
+      "example": "Když se hráč spawne, spustí se Bot: Sledovat.",
       "in": {
         "exec": {
           "help": "Spustí tento node."
@@ -9386,8 +9386,8 @@
           "help": "Sledovat: hráč. Potřebuje kabel."
         },
         "influence": {
-          "label": "Vliv osobnosti",
-          "help": "Vliv osobnosti: číslo. Nech prázdné a použije se nastavení."
+          "label": "Vliv povahy",
+          "help": "Vliv povahy: číslo. Nech prázdné a použije se nastavení."
         }
       },
       "out": {
@@ -9401,7 +9401,7 @@
           "help": "Číslo od 1 do 600."
         },
         "influence": {
-          "label": "Vliv osobnosti (0-100)",
+          "label": "Vliv povahy (0-100)",
           "help": "Číslo od 0 do 100. Místo toho se použije kabel do stejnojmenného pinu."
         }
       }
@@ -9472,9 +9472,9 @@
       }
     },
     "bot~release": {
-      "title": "Bot: Volno",
+      "title": "Bot: Uvolnit",
       "help": "Nechá bota zase dělat, co chce.",
-      "example": "Když se hráč spawne, spustí se Bot: Volno.",
+      "example": "Když se hráč spawne, spustí se Bot: Uvolnit.",
       "in": {
         "exec": {
           "help": "Spustí tento node."
@@ -9631,7 +9631,7 @@
     },
     "comp~respawn_at": {
       "title": "Respawn na bodě",
-      "help": "Vrátí mrtvého hráče zpátky na respawn bodě (ls_respawn_point), nebo tam přesune živého.",
+      "help": "Vrátí mrtvého hráče zpátky na bod respawnu (ls_respawn_point), nebo tam přesune živého.",
       "example": "Když se hráč spawne, spustí se Respawn na bodě.",
       "in": {
         "exec": {
@@ -9650,15 +9650,15 @@
     },
     "comp~drop_call": {
       "title": "Přivolat shoz zásob",
-      "help": "Přivolá shoz zásob na entitu (zapojenou do U, nebo tu s tímto názvem).",
+      "help": "Přivolá shoz zásob na entitu (zapojenou do Na entitu, nebo tu s tímto názvem).",
       "example": "Když začne kolo, spustí se Přivolat shoz zásob.",
       "in": {
         "exec": {
           "help": "Spustí tento node."
         },
         "at_ent": {
-          "label": "U",
-          "help": "U: entita (věc v mapě). Volitelné."
+          "label": "Na entitu",
+          "help": "Na entitu: entita (věc v mapě). Volitelné."
         }
       },
       "out": {
@@ -9752,8 +9752,8 @@
           "help": "Spustí tento node."
         },
         "factor": {
-          "label": "Krát",
-          "help": "Krát: číslo. Nech prázdné a použije se nastavení."
+          "label": "Násobek",
+          "help": "Násobek: číslo. Nech prázdné a použije se nastavení."
         }
       },
       "out": {
@@ -9763,7 +9763,7 @@
       },
       "params": {
         "factor": {
-          "label": "Krát",
+          "label": "Násobek",
           "help": "Číslo od 0 do 100. Místo toho se použije kabel do stejnojmenného pinu."
         }
       }
@@ -9858,7 +9858,7 @@
     },
     "comp~revive_pay": {
       "title": "Odměna za oživení",
-      "help": "Peníze za postavení spoluhráče (sražení hráči komponent: Poslední vzdor, Battle Royale), jednou za sražení, nikdy za postavení sebe; dostávají je i boti. 0: vypnuto.",
+      "help": "Peníze za zvednutí spoluhráče (sražení hráči komponent: Poslední vzdor, Battle Royale), jednou za sražení, nikdy za zvednutí sebe; dostávají je i boti. 0: vypnuto.",
       "example": "Když začne kolo, spustí se Odměna za oživení.",
       "in": {
         "exec": {
@@ -9911,8 +9911,8 @@
           "help": "Hráč."
         },
         "by": {
-          "label": "Oživil",
-          "help": "Oživil: hráč."
+          "label": "Kdo oživil",
+          "help": "Kdo oživil: hráč."
         }
       }
     },
@@ -10482,11 +10482,11 @@
       "out": {
         "a": {
           "label": "A",
-          "help": "Spustí se poprvé a pak každý druhý."
+          "help": "Spustí se poprvé a pak při každém druhém spuštění."
         },
         "b": {
           "label": "B",
-          "help": "Spustí se podruhé a pak každý druhý."
+          "help": "Spustí se podruhé a pak při každém druhém spuštění."
         },
         "is_a": {
           "label": "Je A",
@@ -10586,7 +10586,7 @@
     "flow~while": {
       "title": "Cyklus While",
       "help": "Spouští Tělo cyklu, dokud je podmínka pravdivá (kontroluje se pokaždé; nejvýš Limit krát), a pak Hotovo.",
-      "more": "Opakuje Tělo, dokud je podmínka pravdivá. Limit ho zastaví po tolika opakováních, takže podmínka, která nikdy nezneplatní, nezamrazí server.",
+      "more": "Opakuje Tělo, dokud je podmínka pravdivá. Limit ho zastaví po tolika opakováních, takže podmínka, která nikdy nepřestane platit, nezamrazí server.",
       "risk": "Cyklus, který nikdy neskončí, zastaví Limit; panel Problémy řekne, kdy se to stalo.",
       "example": "Když začne kolo, spustí se Cyklus While.",
       "in": {
@@ -10924,7 +10924,7 @@
       "out": {
         "out": {
           "label": "Tvorové",
-          "help": "Tvorové: seznam entit (věc v mapě)."
+          "help": "Tvorové: seznam entit (věcí v mapě)."
         }
       },
       "params": {
@@ -11017,9 +11017,9 @@
       }
     },
     "creature~go_to": {
-      "title": "Tvor: Jdi na",
+      "title": "Tvor: Jít k",
       "help": "Pošle tvora na místo: zapojenou entitu (hráč, entita značky), bod, nebo entitu s tímto názvem. Pak: Hlídat tam (zůstane a bojuje tam) nebo Pokračovat v lovu (až tam dojde, vrátí se k lovu).",
-      "example": "Když začne kolo, spustí se Tvor: Jdi na.",
+      "example": "Když začne kolo, spustí se Tvor: Jít k.",
       "in": {
         "exec": {
           "help": "Spustí tento node."
@@ -11058,9 +11058,9 @@
       }
     },
     "creature~attack": {
-      "title": "Tvor: Útoč",
+      "title": "Tvor: Zaútočit",
       "help": "Tvor půjde po hráči nebo entitě (brána, věž), dokud nezmizí.",
-      "example": "Když začne kolo, spustí se Tvor: Útoč.",
+      "example": "Když začne kolo, spustí se Tvor: Zaútočit.",
       "in": {
         "exec": {
           "help": "Spustí tento node."
@@ -11081,9 +11081,9 @@
       }
     },
     "creature~hold": {
-      "title": "Tvor: Drž pozici",
+      "title": "Tvor: Držet pozici",
       "help": "Tvor zůstane, kde je (hlídá místo: dál bojuje s tím, co přijde blízko, a pak se vrátí), do Obnovit AI nebo Jdi na.",
-      "example": "Když začne kolo, spustí se Tvor: Drž pozici.",
+      "example": "Když začne kolo, spustí se Tvor: Držet pozici.",
       "in": {
         "exec": {
           "help": "Spustí tento node."
@@ -11169,8 +11169,8 @@
           "help": "Tvor: entita (věc v mapě). Potřebuje kabel."
         },
         "mult": {
-          "label": "Krát",
-          "help": "Krát: číslo. Nech prázdné a použije se nastavení."
+          "label": "Násobek",
+          "help": "Násobek: číslo. Nech prázdné a použije se nastavení."
         }
       },
       "out": {
@@ -11180,7 +11180,7 @@
       },
       "params": {
         "mult": {
-          "label": "Krát jeho rychlost",
+          "label": "Násobek rychlosti",
           "help": "Číslo od 0,2 do 3. Místo toho se použije kabel do stejnojmenného pinu."
         }
       }
@@ -11215,9 +11215,9 @@
       }
     },
     "creature~flee_to": {
-      "title": "Tvor: Utíkej na",
+      "title": "Tvor: Utéct k",
       "help": "Tvor uteče na místo (zapojená entita, bod, nebo entita s tímto názvem).",
-      "example": "Když začne kolo, spustí se Tvor: Utíkej na.",
+      "example": "Když začne kolo, spustí se Tvor: Utéct k.",
       "in": {
         "exec": {
           "help": "Spustí tento node."
@@ -11307,7 +11307,7 @@
     },
     "creature~on_idle": {
       "title": "Tvor nečinný",
-      "help": "Spustí se, když tvor stojí tolik sekund (a pokud je to požadováno, nevidí žádného hráče): pošli ho někam pomocí Tvor: Jdi na. Spustí se znovu po stejné době, pokud je pořád zaseknutý.",
+      "help": "Spustí se, když tvor stojí tolik sekund (a pokud je to požadováno, nevidí žádného hráče): pošli ho někam pomocí Tvor: Jít k. Spustí se znovu po stejné době, pokud je pořád zaseknutý.",
       "example": "Tvor nečinný vypíše do konzole serveru, co dává.",
       "out": {
         "then": {
@@ -11340,7 +11340,7 @@
       "in": {
         "key": {
           "label": "Klíč",
-          "help": "Hodnota, kterou hledat v klíčovém sloupci."
+          "help": "Hodnota, která se hledá v klíčovém sloupci."
         }
       },
       "out": {
@@ -11564,7 +11564,7 @@
       }
     },
     "timer~is_active": {
-      "title": "Časovač je aktivní",
+      "title": "Je časovač aktivní",
       "help": "Čeká časovač na spuštění?",
       "in": {
         "handle": {
@@ -12276,8 +12276,8 @@
           "help": "Vektor: pozice nebo směr (X, Y, Z). Potřebuje kabel."
         },
         "n": {
-          "label": "Krát",
-          "help": "Krát: číslo. Nech prázdné a použije se nastavení."
+          "label": "Násobek",
+          "help": "Násobek: číslo. Nech prázdné a použije se nastavení."
         }
       },
       "out": {
@@ -12288,7 +12288,7 @@
       },
       "params": {
         "n": {
-          "label": "Krát",
+          "label": "Násobek",
           "help": "Číslo od -100000 do 100000. Místo toho se použije kabel do stejnojmenného pinu."
         }
       }
@@ -13478,8 +13478,8 @@
     },
     "eng~fov": {
       "title": "Nastavit zorné pole",
-      "help": "Jak široce hráč vidí (nebo všichni): 90 je normální, méně přibližuje, víc je rybí oko. Snajperský zaměřovač pořád přibližuje a vrací se na tuto hodnotu. Zpět na normál po smrti/respawnu tam vrátí 90.",
-      "more": "Zaměřovače fungují dál: snajperka přiblíží a vrátí se na toto zorné pole. Velmi široké nebo úzké pohledy můžou lidem dělat zle; pro dlouhé hraní drž 60 až 120.",
+      "help": "Jak široce hráč vidí (nebo všichni): 90 je normální, méně přibližuje, víc je rybí oko. Puškohled sniperky pořád přibližuje a vrací se na tuto hodnotu. Zpět na normál po smrti/respawnu tam vrátí 90.",
+      "more": "Puškohledy fungují dál: sniperka přiblíží a vrátí se na toto zorné pole. Velmi široké nebo úzké pohledy můžou lidem dělat zle; pro dlouhé hraní drž 60 až 120.",
       "example": "Když začne kolo, spustí se Nastavit zorné pole.",
       "in": {
         "exec": {
@@ -13844,7 +13844,7 @@
     "in~pressed": {
       "title": "Hráč stiskl tlačítko",
       "help": "Spustí se, když hráč stiskne (nebo pustí) tlačítko, které hra zná: střelba, pravé tlačítko, použít, skok, skrčení, přebití, chůze nebo klávesa pohybu. Přijde s pingem hráče jako všechno, co dělá. Jen: zapoj hráče (z proměnné) a poslouchej jen jeho. Včetně botů: boti tlačítka mačkají taky.",
-      "more": "Funguje stejně ve tvé vlastní hře, na listen serveru i na dedikovaném Linux serveru: server vidí tlačítko, když ho hra hráče pošle, takže přijde s jeho pingem (stisk hráče se 100 ms se ukáže asi 100 ms po stisku). Jen tlačítka, která hra sama má: střelba, pravé tlačítko, použít, skok, skrčení, přebití, chůze a klávesy pohybu. Pro jakoukoli jinou klávesu použij Příkaz hráče (hráči si na něj klávesu nabindují). Včetně botů: boti tlačítka mačkají taky (výchozí zap.); odškrtni to pro něco, co mají spouštět jen lidé.",
+      "more": "Funguje stejně ve tvé vlastní hře, na listen serveru i na dedikovaném linuxovém serveru: server vidí tlačítko, když ho hra hráče pošle, takže přijde s jeho pingem (stisk hráče se 100 ms se ukáže asi 100 ms po stisku). Jen tlačítka, která hra sama má: střelba, pravé tlačítko, použít, skok, skrčení, přebití, chůze a klávesy pohybu. Pro jakoukoli jinou klávesu použij Příkaz hráče (hráči si na něj klávesu nabindují). Včetně botů: boti tlačítka mačkají taky (výchozí zap.); odškrtni to pro něco, co mají spouštět jen lidé.",
       "cost": "Kontrola tlačítek každého hráče každý snímek serveru, jen když režim tento node má; tok běží jen při stisku.",
       "example": "Hráč stiskl tlačítko vypíše do konzole serveru, co dává.",
       "in": {
@@ -14055,8 +14055,8 @@
       },
       "out": {
         "out": {
-          "label": "Připraven",
-          "help": "Připraven: ano, nebo ne."
+          "label": "Připraveno",
+          "help": "Připraveno: ano, nebo ne."
         }
       },
       "params": {
@@ -14164,7 +14164,7 @@
           "help": "Kdo to sebral."
         },
         "item": {
-          "label": "Položka",
+          "label": "Předmět",
           "help": "Jeho krátký název: ak47, deagle, hegrenade, kevlar."
         }
       }
@@ -14235,7 +14235,7 @@
     "wpn~fire_rate": {
       "title": "Kadence",
       "help": "Zbraně hráče budou střílet rychleji (2 = dvakrát rychleji) nebo pomaleji (0,5 = poloviční). 1 je normální. Vynulovat při smrti: zpět na 1, když umře.",
-      "more": "Mění dobu mezi výstřely po každém výstřelu, takže se řídí vlastní rychlostí každé zbraně (2 udělá z AK-47 dvakrát rychlejší). Velmi vysoké hodnoty můžou vypadat divně: animace jsou zbraně.",
+      "more": "Mění dobu mezi výstřely po každém výstřelu, takže se řídí vlastní rychlostí každé zbraně (při 2 střílí AK-47 dvakrát rychleji). Velmi vysoké hodnoty můžou vypadat divně: animace zůstávají původní.",
       "cost": "Hook na střelbu každé zbraně, jen když režim má node ladění zbraní.",
       "example": "Když se hráč spawne, spustí se Kadence.",
       "in": {
@@ -14740,7 +14740,7 @@
     },
     "vol~spawn": {
       "title": "Spawnout Trigger Volume",
-      "help": "Neviditelný kvádr nebo koule, která ti říká, kdo vchází a vychází (Začátek překryvu, Konec překryvu). Kde: Pozice, nebo U entity plus Lokální posun (X dopředu, Y doprava, Z nahoru podle jejího natočení) - připojená sleduje entitu a otáčí se s ní. Otočení (pitch, yaw, roll) otáčí kvádr; koule ho ignoruje. Velikost je vlastní nastavení; Rychlost a Měřítko neplatí (volume se sám nepohybuje). Kdo se počítá: hráči, tvorové nebo cokoli. Kontroluje se desetkrát za sekundu (jedno hledání na volume). Název umožní Hráč se dotkl a událostem překryvu ho vybrat. Pak se spustí hned, ať se stalo cokoli; Spawnuto nebo Selhalo řekne co a Důvod selhání proč (Došly sloty entit, Dosažen limit: Trigger volumes najednou v Limitech, nebo Špatný vstup: U entity zmizela a není Pozice). Není pevný, takže místo nikdy nekontroluje.",
+      "help": "Neviditelný kvádr nebo koule, která ti říká, kdo vchází a vychází (Začátek překryvu, Konec překryvu). Kde: Pozice, nebo U entity plus Lokální posun (X dopředu, Y doprava, Z nahoru podle jejího natočení) - připojený sleduje entitu a otáčí se s ní. Otočení (pitch, yaw, roll) otáčí kvádr; koule ho ignoruje. Velikost je vlastní nastavení; Rychlost a Měřítko neplatí (volume se sám nepohybuje). Kdo se počítá: hráči, tvorové nebo cokoli. Kontroluje se desetkrát za sekundu (jedno hledání na volume). Název umožní Hráč se dotkl a událostem překryvu ho vybrat. Pak se spustí hned, ať se stalo cokoli; Spawnuto nebo Selhalo řekne co a Důvod selhání proč (Došly sloty entit, Dosažen limit: Trigger volumes najednou v Limitech, nebo Špatný vstup: U entity zmizela a není Pozice). Není pevný, takže místo nikdy nekontroluje.",
       "example": "Když začne kolo, spustí se Spawnout Trigger Volume a vypíše se jeho výsledek.",
       "in": {
         "exec": {
@@ -14870,7 +14870,7 @@
     },
     "vol~on_begin": {
       "title": "Začátek překryvu",
-      "help": "Spustí se, když něco, co jeho filtr počítá, vejde do trigger volume (Spawnout Trigger Volume). Název: jen volumes s tímto názvem (prázdné: jakýkoli).",
+      "help": "Spustí se, když něco, co jeho filtr počítá, vejde do trigger volume (Spawnout Trigger Volume). Název: jen trigger volume s tímto názvem (prázdné: jakékoli).",
       "example": "Začátek překryvu vypíše do konzole serveru, co dává.",
       "out": {
         "then": {
@@ -14894,7 +14894,7 @@
     },
     "vol~on_end": {
       "title": "Konec překryvu",
-      "help": "Spustí se, když něco opustí trigger volume (nebo je volume odebráno, nebo to uvnitř umřelo či opustilo server). Název: jen volumes s tímto názvem (prázdné: jakýkoli).",
+      "help": "Spustí se, když něco opustí trigger volume (nebo je volume odebrán, nebo to uvnitř umřelo či opustilo server). Název: jen trigger volume s tímto názvem (prázdné: jakýkoli).",
       "example": "Konec překryvu vypíše do konzole serveru, co dává.",
       "out": {
         "then": {
@@ -15353,7 +15353,7 @@
     },
     "msg~color_chat": {
       "title": "Barevný chat",
-      "help": "Řádek do chatu v barvě, jednomu hráči nebo všem: nejdřív zelený Štítek (prázdné: žádný), pak text v barvě týmu (červená, modrá, šedá, nebo barva hráče zapojeného do Barva hráče), zelené, nebo obvyklé žluté. Zapojená Hodnota jde za text; barevné kódy ve jméně nebo textu hráče nikdy neprojdou.",
+      "help": "Řádek do chatu v barvě, jednomu hráči nebo všem: nejdřív zelený Štítek (prázdné: žádný), pak text v barvě týmu (červená, modrá, šedá, nebo barva hráče zapojeného do Barva hráče), zeleně, nebo v obvyklé žluté. Zapojená Hodnota jde za text; barevné kódy ve jméně nebo textu hráče nikdy neprojdou.",
       "example": "Když začne kolo, spustí se Barevný chat.",
       "in": {
         "exec": {
@@ -15578,12 +15578,12 @@
       "params": {
         "type": {
           "label": "Typ",
-          "help": "Vyber jedno: Jakýkoli granát, HE granát, Flashbang, Smoke granát.",
+          "help": "Vyber jedno: Jakýkoli granát, Granát HE, Oslepující granát, Kouřový granát.",
           "choices": {
             "any": "Jakýkoli granát",
-            "he": "HE granát",
-            "flash": "Flashbang",
-            "smoke": "Smoke granát"
+            "he": "Granát HE",
+            "flash": "Oslepující granát",
+            "smoke": "Kouřový granát"
           }
         }
       }
@@ -15897,7 +15897,7 @@
     },
     "game~voice_rules": {
       "title": "Pravidla hlasu",
-      "help": "Kdo koho slyší v hlasovém chatu: všichni, jen spoluhráči, mrtví jen mrtvé a živí jen živé, nebo jen ti do určité vzdálenosti (0: jakákoli vzdálenost, s ostatními pravidly). Diváci slyší diváky. Přepsání hlasu to mění pro jednoho hráče; Ztlumit hlas pořád ztlumí.",
+      "help": "Kdo koho slyší v hlasovém chatu: všichni, jen spoluhráči, mrtví jen mrtvé a živí jen živé, nebo jen ti do určité vzdálenosti (0: jakákoli vzdálenost, s ostatními pravidly). Diváci slyší diváky. Přepsání hlasu to mění pro jednoho hráče; Umlčet hlas pořád umlčí.",
       "example": "Když začne kolo, spustí se Pravidla hlasu.",
       "in": {
         "exec": {
@@ -15912,12 +15912,12 @@
       "params": {
         "who": {
           "label": "Kdo slyší",
-          "help": "Vyber jedno: Všichni slyší všechny, Jen spoluhráči, Mrtví s mrtvými, živí s živými, Spoluhráči, a mrtví s mrtvými, Jen do vzdálenosti.",
+          "help": "Vyber jedno: Všichni slyší všechny, Jen spoluhráči, Mrtví s mrtvými, živí s živými, Spoluhráči a mrtví s mrtvými, Jen do vzdálenosti.",
           "choices": {
             "all": "Všichni slyší všechny",
             "team": "Jen spoluhráči",
             "life": "Mrtví s mrtvými, živí s živými",
-            "team_life": "Spoluhráči, a mrtví s mrtvými",
+            "team_life": "Spoluhráči a mrtví s mrtvými",
             "near": "Jen do vzdálenosti"
           }
         },
@@ -15971,7 +15971,7 @@
           "help": "Hráč. Volitelné."
         },
         "from": {
-          "label": "Odkud",
+          "label": "Od",
           "help": "Od: hráč. Volitelné."
         }
       },
@@ -16020,7 +16020,7 @@
           }
         },
         "to": {
-          "label": "Kam",
+          "label": "Komu",
           "help": "Vyber jedno: Všichni (nebo Hráč), Teroristé, Protiteroristé.",
           "choices": {
             "all": "Všichni (nebo Hráč)",
@@ -16152,9 +16152,9 @@
       }
     },
     "npc~move_to": {
-      "title": "NPC: Jdi na",
+      "title": "NPC: Jít k",
       "help": "Pošle NPC hned pěšky (nebo během) k entitě nebo bodu, po navigaci botů mapy (rovně, když ji mapa nemá), čelem tam, kam jde. Dorazilo se spustí, když tam dojde, Selhalo, když nemůže (žádná cesta, zaseknutí, nebo moc dlouho). Pak se vrátí k tomu, co dělalo, nebo tam zůstane.",
-      "example": "Když začne kolo, spustí se NPC: Jdi na.",
+      "example": "Když začne kolo, spustí se NPC: Jít k.",
       "in": {
         "exec": {
           "help": "Spustí tento node."
@@ -16201,9 +16201,9 @@
       }
     },
     "npc~follow_path": {
-      "title": "NPC: Sleduj cestu",
+      "title": "NPC: Sledovat cestu",
       "help": "Pošle NPC po bodech v pořadí: pole pozic, nebo řetěz path_track mapy podle jeho prvního názvu. Na bodě se spustí u každého, Dokončeno na konci (se Smyčkou nikdy), Selhalo, když se na ni nedostane. Pak se vrátí k tomu, co dělalo, nebo tam zůstane.",
-      "example": "Když začne kolo, spustí se NPC: Sleduj cestu.",
+      "example": "Když začne kolo, spustí se NPC: Sledovat cestu.",
       "in": {
         "exec": {
           "help": "Spustí tento node."
@@ -16258,9 +16258,9 @@
       }
     },
     "npc~stop": {
-      "title": "NPC: Stůj",
+      "title": "NPC: Zastavit",
       "help": "Zastaví Jdi na nebo Sleduj cestu NPC tam, kde je (nespustí se Dorazilo ani Selhalo); vrátí se k tomu, co dělalo, nebo zůstane.",
-      "example": "Když začne kolo, spustí se NPC: Stůj.",
+      "example": "Když začne kolo, spustí se NPC: Zastavit.",
       "in": {
         "exec": {
           "help": "Spustí tento node."
@@ -16284,7 +16284,7 @@
     },
     "game~round_end_rules": {
       "title": "Pravidla konce kola",
-      "help": "Zabrání kolům končit samým od sebe: když je tým vyhlazen, když vyprší čas, nebo obojí (Ukončit kolo je pak jediný způsob, jak kolo skončí). Končit jako obvykle to vrátí; nový režim začíná jako obvykle.",
+      "help": "Zabrání tomu, aby kola končila sama od sebe: když je tým vyhlazen, když vyprší čas, nebo obojí (Ukončit kolo je pak jediný způsob, jak kolo skončí). Končit jako obvykle to vrátí; nový režim začíná jako obvykle.",
       "example": "Když začne kolo, spustí se Pravidla konce kola.",
       "in": {
         "exec": {
@@ -16357,7 +16357,7 @@
     },
     "game~start_vote": {
       "title": "Spustit hlasování",
-      "help": "Položí všem (nebo týmu, nebo živým) otázku se 2 až 8 odpověďmi na několik sekund; pak spustí výstup vítězné odpovědi, Remíza, nebo Bez hlasů. Boti hlasují náhodně, pokud je zapnuté Boti hlasují. Jen jedno hlasování najednou a nikdy přes hlasování serveru o mapě nebo režimu (pak se spustí Bez hlasů). Počet hlasů přečte výsledek.",
+      "help": "Položí všem (nebo týmu, nebo živým) otázku se 2 až 8 odpověďmi na několik sekund; pak spustí výstup vítězné odpovědi, Nerozhodně, nebo Bez hlasů. Boti hlasují náhodně, pokud je zapnuté Boti hlasují. Jen jedno hlasování najednou a nikdy přes hlasování serveru o mapě nebo režimu (pak se spustí Bez hlasů). Počet hlasů přečte výsledek.",
       "example": "Když začne kolo, spustí se Spustit hlasování.",
       "in": {
         "exec": {
@@ -16401,7 +16401,7 @@
           "help": "Spustí se, když vyhraje odpověď 8."
         },
         "tie": {
-          "label": "Remíza",
+          "label": "Nerozhodně",
           "help": "Spustí se, když mají nejlepší odpovědi stejně."
         },
         "none": {
@@ -16494,9 +16494,9 @@
       }
     },
     "hostage~follow": {
-      "title": "Rukojmí: Následuj",
+      "title": "Rukojmí: Následovat",
       "help": "Rukojmí bude následovat hráče (jako by na něm stiskl USE), z jakéhokoli týmu.",
-      "example": "Když se hráč spawne, spustí se Rukojmí: Následuj.",
+      "example": "Když se hráč spawne, spustí se Rukojmí: Následovat.",
       "in": {
         "exec": {
           "help": "Spustí tento node."
@@ -16517,9 +16517,9 @@
       }
     },
     "hostage~stop": {
-      "title": "Rukojmí: Stůj",
+      "title": "Rukojmí: Zastavit",
       "help": "Rukojmí přestane následovat a počká, kde je.",
-      "example": "Když začne kolo, spustí se Rukojmí: Stůj.",
+      "example": "Když začne kolo, spustí se Rukojmí: Zastavit.",
       "in": {
         "exec": {
           "help": "Spustí tento node."
@@ -16558,7 +16558,7 @@
     },
     "botctl~add": {
       "title": "Přidat boty",
-      "help": "Přidá boty vlastními příkazy mozku botů: kolik, do kterého týmu, jak dobré (jen noví boti). Nikdy víc, než je volných slotů (jeden zůstane volný pro člověka). Počet botů hostitele se vrátí s další mapou.",
+      "help": "Přidá boty vlastními příkazy mozku botů: kolik, do kterého týmu, jak dobří (jen noví boti). Nikdy víc, než je volných slotů (jeden zůstane volný pro člověka). Počet botů hostitele se vrátí s další mapou.",
       "example": "Když začne kolo, spustí se Přidat boty.",
       "in": {
         "exec": {
@@ -16686,7 +16686,7 @@
     },
     "fx~icon_over": {
       "title": "Ikona nad hráčem",
-      "help": "Sprite vznášející se nad hlavou hráče (herní, třeba sprites/iplayervip.spr, nebo vlastní), na několik sekund nebo do odebrání (0), viditelný pro všechny, tým, nebo jen Diváka. Odebrat sundá ikony z toho hráče.",
+      "help": "Sprite vznášející se nad hlavou hráče (herní, třeba sprites/iplayervip.spr, nebo vlastní), na několik sekund nebo do odebrání (0), viditelný pro všechny, tým, nebo jen hráče v pinu Kdo vidí. Odebrat sundá ikony z toho hráče.",
       "more": "Ikona sleduje hlavu hráče na obrazovce každého, kdo ji vidí. Viditelná pro tým znamená tým v okamžiku zobrazení. Soubor spritu, který na serveru není, se vynechá (nic se neukáže).",
       "example": "Když se hráč spawne, spustí se Ikona nad hráčem.",
       "in": {
@@ -16698,8 +16698,8 @@
           "help": "Hráč. Potřebuje kabel."
         },
         "viewer": {
-          "label": "Divák",
-          "help": "Divák: hráč. Volitelné."
+          "label": "Kdo vidí",
+          "help": "Kdo vidí: hráč. Volitelné."
         }
       },
       "out": {
@@ -16730,12 +16730,12 @@
         },
         "who": {
           "label": "Vidí",
-          "help": "Vyber jedno: Všichni, Teroristé, Protiteroristé, Jen Divák.",
+          "help": "Vyber jedno: Všichni, Teroristé, Protiteroristé, Jen zvolený hráč.",
           "choices": {
             "all": "Všichni",
             "t": "Teroristé",
             "ct": "Protiteroristé",
-            "player": "Jen Divák"
+            "player": "Jen zvolený hráč"
           }
         }
       }
@@ -16749,8 +16749,8 @@
           "help": "Spustí tento node."
         },
         "at": {
-          "label": "U",
-          "help": "U: entita (věc v mapě). Volitelné."
+          "label": "U entity",
+          "help": "U entity: entita (věc v mapě). Volitelné."
         },
         "pos": {
           "label": "Pozice",
@@ -16802,7 +16802,7 @@
     },
     "hud~radar_blip": {
       "title": "Tečka na radaru",
-      "help": "Tečka na radaru hráčů na pozici nebo u entity (všech, týmu, nebo jen Diváka), nebo ji sundá. Tečky rukojmích: čtyři sloty, každý jedna tečka (vlastní rukojmí mapy s rukojmími sdílejí tečky hry). Tečka bomby: jedna, tečka zahozené bomby (hra ji přesune, když skutečná bomba spadne nebo ji někdo sebere).",
+      "help": "Tečka na radaru hráčů na pozici nebo u entity (všech, týmu, nebo jen hráče v pinu Kdo vidí), nebo ji sundá. Tečky rukojmích: čtyři sloty, každý jedna tečka (vlastní rukojmí mapy s rukojmími sdílejí tečky hry). Tečka bomby: jedna, tečka zahozené bomby (hra ji přesune, když skutečná bomba spadne nebo ji někdo sebere).",
       "more": "Radar má místo jen pro pár teček: čtyři tečky rukojmích (sloty 1 až 4) a jednu tečku zahozené bomby. Na mapě s rukojmími používají skutečná rukojmí stejný druh teček. Hra tečku bomby překreslí, když skutečná bomba spadne nebo ji někdo sebere.",
       "example": "Když začne kolo, spustí se Tečka na radaru.",
       "in": {
@@ -16810,16 +16810,16 @@
           "help": "Spustí tento node."
         },
         "at": {
-          "label": "U",
-          "help": "U: entita (věc v mapě). Volitelné."
+          "label": "U entity",
+          "help": "U entity: entita (věc v mapě). Volitelné."
         },
         "pos": {
           "label": "Pozice",
           "help": "Pozice. Volitelné."
         },
         "viewer": {
-          "label": "Divák",
-          "help": "Divák: hráč. Volitelné."
+          "label": "Kdo vidí",
+          "help": "Kdo vidí: hráč. Volitelné."
         }
       },
       "out": {
@@ -16850,12 +16850,12 @@
         },
         "who": {
           "label": "Vidí",
-          "help": "Vyber jedno: Všichni, Teroristé, Protiteroristé, Jen Divák.",
+          "help": "Vyber jedno: Všichni, Teroristé, Protiteroristé, Jen zvolený hráč.",
           "choices": {
             "all": "Všichni",
             "t": "Teroristé",
             "ct": "Protiteroristé",
-            "player": "Jen Divák"
+            "player": "Jen zvolený hráč"
           }
         }
       }
@@ -17237,7 +17237,7 @@
           "help": "Hráč. Volitelné."
         },
         "volume": {
-          "label": "Volume",
+          "label": "Hlasitost",
           "help": "Hlasitost: číslo. Nech prázdné a použije se nastavení."
         },
         "pitch": {
@@ -17270,7 +17270,7 @@
           "help": "Vybírá se z vlastních částí tohoto režimu. Místo toho se použije kabel do stejnojmenného pinu."
         },
         "volume": {
-          "label": "Volume",
+          "label": "Hlasitost",
           "help": "Číslo od 0 do 1. Místo toho se použije kabel do stejnojmenného pinu."
         },
         "pitch": {
@@ -17281,7 +17281,7 @@
     },
     "snd~play_at": {
       "title": "Přehrát zvuk na místě",
-      "help": "Zvuk z místa (pozice, nebo kde je teď entita), zblízka hlasitější. Slyšet je, jak daleko nese. Hlasitost 0 až 1, výška 50 až 255 (100 normální). Používej mono soubory .wav: stereo je slyšet uvnitř hlavy hráče, ne z místa, kde hraje. Vlastní zvuky (sound/custom/...wav) se načítají s mapou a jdou s režimem, když ho publikuješ.",
+      "help": "Zvuk z místa (pozice, nebo kde je teď entita), zblízka hlasitější. Slyšet určuje, jak daleko zvuk nese. Hlasitost 0 až 1, výška 50 až 255 (100 normální). Používej mono soubory .wav: stereo je slyšet uvnitř hlavy hráče, ne z místa, kde hraje. Vlastní zvuky (sound/custom/...wav) se načítají s mapou a jdou s režimem, když ho publikuješ.",
       "example": "Když začne kolo, spustí se Přehrát zvuk na místě.",
       "in": {
         "exec": {
@@ -17296,7 +17296,7 @@
           "help": "Na pozici: pozice nebo směr (X, Y, Z). Volitelné."
         },
         "volume": {
-          "label": "Volume",
+          "label": "Hlasitost",
           "help": "Hlasitost: číslo. Nech prázdné a použije se nastavení."
         },
         "pitch": {
@@ -17319,7 +17319,7 @@
           "help": "Vybírá se z vlastních částí tohoto režimu. Místo toho se použije kabel do stejnojmenného pinu."
         },
         "volume": {
-          "label": "Volume",
+          "label": "Hlasitost",
           "help": "Číslo od 0 do 1. Místo toho se použije kabel do stejnojmenného pinu."
         },
         "pitch": {
@@ -17351,7 +17351,7 @@
           "help": "Entita nebo hráč: entita (věc v mapě). Potřebuje kabel."
         },
         "volume": {
-          "label": "Volume",
+          "label": "Hlasitost",
           "help": "Hlasitost: číslo. Nech prázdné a použije se nastavení."
         },
         "pitch": {
@@ -17387,7 +17387,7 @@
           }
         },
         "volume": {
-          "label": "Volume",
+          "label": "Hlasitost",
           "help": "Číslo od 0 do 1. Místo toho se použije kabel do stejnojmenného pinu."
         },
         "pitch": {
@@ -17423,7 +17423,7 @@
           "help": "Na pozici: pozice nebo směr (X, Y, Z). Volitelné."
         },
         "volume": {
-          "label": "Volume",
+          "label": "Hlasitost",
           "help": "Hlasitost: číslo. Nech prázdné a použije se nastavení."
         },
         "pitch": {
@@ -17454,7 +17454,7 @@
           "help": "Vybírá se z vlastních částí tohoto režimu. Místo toho se použije kabel do stejnojmenného pinu."
         },
         "volume": {
-          "label": "Volume",
+          "label": "Hlasitost",
           "help": "Číslo od 0 do 1. Místo toho se použije kabel do stejnojmenného pinu."
         },
         "pitch": {
@@ -17530,7 +17530,7 @@
     },
     "ent~spawn_entity": {
       "title": "Spawnout entitu",
-      "help": "Vytvoří jednu z herních entit s tvými klíči (dvojice klíč=hodnota jako v mapě, mezi nimi |: model=sprites/glow01.spr|rendercolor=255 0 0|targetname=door_fx). Uvedené jsou jen třídy, které je bezpečné vytvářet za běhu hry: efekty, zvuky, značky, relé, sběratelné předměty. Nikdy hráči, worldspawn, serverové ovládání game_* ani nic, co spouští příkazy. Soubory, které klíče uvádějí, se načítají s mapou; pokud některý na serveru není, přeskočí se, nikdy nespadne. Kde: U entity (její místo, posunuté o Lokální posun podél jejího vlastního směru dopředu, doprava a nahoru; dívá se stejně jako entita, pokud je zapnuté Dívat se jako U entity, otočené o Posun otočení) nebo Na pozici. Otočení (pitch, yaw, roll) nastaví natočení napevno; Rychlost to rozpohybuje (stojící věc pak padá a klouže); Měřítko mění velikost modelů a spritů. Pokud je místo zablokované (Spawn Collision Handling z Unrealu): Vždy spawnout, ignorovat kolize (Always Spawn z Unrealu: může se zaseknout); Zkusit místo poblíž, ale vždy spawnout (Adjust If Possible But Always Spawn); Zkusit místo poblíž, nespawnovat, pokud je stále zablokované (Adjust If Possible But Don't Spawn If Colliding); Nespawnovat, pokud je zablokované (Do Not Spawn); nebo Zkusit znovu každých N sekund až M pokusů (0: dokud se neuvolní). Poblíž znamená do Max. vzdálenosti; Posunuto říká, že se posunulo. Výstupy: Pak pokračuje hned; Spawnuto, jakmile to existuje, Selhalo, jakmile se to vzdá (se Zkusit znovu můžou přijít později); Entita, Úspěch, Posunuto a Důvod selhání (Zablokováno, Došly sloty entit, Dosažen limit, Chybí soubor, Pokusy vyčerpány, Špatný vstup) ti dovolí zkusit náhradu, třeba jiné místo. Kolize (třída s modelem: cycler_sprite, cycler): Jak to udělá třída, Žádná (projde se), Kvádr, jen hráči, nebo Kvádr, hráči a kulky: kvádr velikosti modelu. Za běhu oba kvádry zastaví i kulky (engine nemá pro entitu pevnost jen pro hráče; v editoru map je jen pro hráče neviditelný brush CLIP).",
+      "help": "Vytvoří jednu z herních entit s tvými klíči (dvojice klíč=hodnota jako v mapě, mezi nimi |: model=sprites/glow01.spr|rendercolor=255 0 0|targetname=door_fx). Uvedené jsou jen třídy, které je bezpečné vytvářet za běhu hry: efekty, zvuky, značky, relé, sběratelné předměty. Nikdy hráči, worldspawn, serverové ovládání game_* ani nic, co spouští příkazy. Soubory, které klíče uvádějí, se načítají s mapou; pokud některý na serveru není, přeskočí se a server kvůli tomu nespadne. Kde: U entity (její místo, posunuté o Lokální posun podél jejího vlastního směru dopředu, doprava a nahoru; dívá se stejně jako entita, pokud je zapnuté Dívat se jako U entity, otočené o Posun otočení) nebo Na pozici. Otočení (pitch, yaw, roll) nastaví natočení napevno; Rychlost to rozpohybuje (stojící věc pak padá a klouže); Měřítko mění velikost modelů a spritů. Pokud je místo zablokované (Spawn Collision Handling z Unrealu): Vždy spawnout, ignorovat kolize (Always Spawn z Unrealu: může se zaseknout); Zkusit místo poblíž, ale vždy spawnout (Adjust If Possible But Always Spawn); Zkusit místo poblíž, nespawnovat, pokud je stále zablokované (Adjust If Possible But Don't Spawn If Colliding); Nespawnovat, pokud je zablokované (Do Not Spawn); nebo Zkusit znovu každých N sekund až M pokusů (0: dokud se neuvolní). Poblíž znamená do Max. vzdálenosti; Posunuto říká, že se posunulo. Výstupy: Pak pokračuje hned; Spawnuto, jakmile to existuje, Selhalo, jakmile se to vzdá (se Zkusit znovu můžou přijít později); Entita, Úspěch, Posunuto a Důvod selhání (Zablokováno, Došly sloty entit, Dosažen limit, Chybí soubor, Pokusy vyčerpány, Špatný vstup) ti dovolí zkusit náhradu, třeba jiné místo. Kolize (třída s modelem: cycler_sprite, cycler): Jak to udělá třída, Žádná (projde se), Kvádr, jen hráči, nebo Kvádr, hráči a kulky: kvádr velikosti modelu. Za běhu oba kvádry zastaví i kulky (engine nemá pro entitu pevnost jen pro hráče; v editoru map je jen pro hráče neviditelný brush CLIP).",
       "example": "Když začne kolo, spustí se Spawnout entitu a vypíše se jeho výsledek.",
       "in": {
         "exec": {
@@ -17597,7 +17597,7 @@
       "params": {
         "class": {
           "label": "Třída",
-          "help": "Vyber jedno: Sprite (env_sprite: model=sprites/...spr), Záře (env_glow: model=sprites/...spr), Animovaný sprite nebo model (cycler_sprite: model=...), Jiskry (env_spark), Výbuch (env_explosion: iMagnitude=100), Třesení obrazovky (env_shake), Ztmavení obrazovky (env_fade), Měnič vykreslení (env_render), Stříkání krve (env_blood), Trychtýř částic (env_funnel), Automat na plechovky (env_beverage), Vystřelovač modelů (env_shooter: shootmodel=models/...mdl) a 11 dalších.",
+          "help": "Vyber jedno: Sprite (env_sprite: model=sprites/...spr), Záře (env_glow: model=sprites/...spr), Animovaný sprite nebo model (cycler_sprite: model=...), Jiskry (env_spark), Výbuch (env_explosion: iMagnitude=100), Třesení obrazovky (env_shake), Zabarvení obrazovky (env_fade), Měnič vykreslení (env_render), Stříkání krve (env_blood), Trychtýř částic (env_funnel), Automat na plechovky (env_beverage), Vystřelovač modelů (env_shooter: shootmodel=models/...mdl) a 11 dalších.",
           "choices": {
             "env_sprite": "Sprite (env_sprite: model=sprites/...spr)",
             "env_glow": "Záře (env_glow: model=sprites/...spr)",
@@ -17605,7 +17605,7 @@
             "env_spark": "Jiskry (env_spark)",
             "env_explosion": "Výbuch (env_explosion: iMagnitude=100)",
             "env_shake": "Třesení obrazovky (env_shake)",
-            "env_fade": "Ztmavení obrazovky (env_fade)",
+            "env_fade": "Zabarvení obrazovky (env_fade)",
             "env_render": "Měnič vykreslení (env_render)",
             "env_blood": "Stříkání krve (env_blood)",
             "env_funnel": "Trychtýř částic (env_funnel)",
@@ -17939,7 +17939,7 @@
       "out": {
         "out": {
           "label": "Entity",
-          "help": "Entity: seznam entit (věc v mapě)."
+          "help": "Entity: seznam entit (věcí v mapě)."
         }
       },
       "params": {
@@ -18012,8 +18012,8 @@
       },
       "out": {
         "clear": {
-          "label": "Volno",
-          "help": "Volno: ano, nebo ne."
+          "label": "Je vidět",
+          "help": "Je vidět: ano, nebo ne."
         },
         "hit": {
           "label": "Pozice zásahu",
@@ -18070,7 +18070,7 @@
           "help": "Váhy: seznam čísel. Potřebuje kabel."
         },
         "items": {
-          "label": "Předměty",
+          "label": "Položky",
           "help": "Položky: seznam typu nastaveného v Obsahuje. Volitelné."
         }
       },
@@ -18806,8 +18806,8 @@
           "help": "Yaw: číslo. Nech prázdné a použije se nastavení."
         },
         "pitch": {
-          "label": "Výška",
-          "help": "Výška: číslo. Nech prázdné a použije se nastavení."
+          "label": "Pitch",
+          "help": "Pitch: číslo. Nech prázdné a použije se nastavení."
         }
       },
       "out": {
@@ -18822,7 +18822,7 @@
           "help": "Číslo od -360 do 360. Místo toho se použije kabel do stejnojmenného pinu."
         },
         "pitch": {
-          "label": "Výška",
+          "label": "Pitch",
           "help": "Číslo od -90 do 90. Místo toho se použije kabel do stejnojmenného pinu."
         }
       }
@@ -19232,7 +19232,7 @@
     },
     "debug~draw_line": {
       "title": "Nakreslit ladicí čáru",
-      "help": "Nakreslí čáru z A do B na několik sekund, abys viděl, kde věci jsou. Zobrazí se jen při testování (Playtest a testovací běh); hotový režim nekreslí nic.",
+      "help": "Nakreslí čáru z A do B na několik sekund, ať je vidět, kde věci jsou. Zobrazí se jen při testování (Playtest a testovací běh); hotový režim nekreslí nic.",
       "example": "Když začne kolo, spustí se Nakreslit ladicí čáru.",
       "in": {
         "exec": {
@@ -19358,7 +19358,7 @@
     },
     "debug~log_line": {
       "title": "Řádek do logu",
-      "help": "Zapíše řádek do logu AMX Mod X (addons/amxmodx/logs), z tohoto nodu nejvýš Nejvýš za sekundu (počet řádků z nastavení); zbytek se započítá do dalšího řádku.",
+      "help": "Zapíše řádek do logu AMX Mod X (addons/amxmodx/logs), z tohoto nodu nejvýš tolik řádků za sekundu, kolik udává Nejvýš za sekundu; zbytek se započítá do dalšího řádku.",
       "example": "Když začne kolo, spustí se Řádek do logu.",
       "in": {
         "exec": {
@@ -19483,7 +19483,7 @@
       },
       "params": {
         "source": {
-          "label": "Odkud",
+          "label": "Zdroj",
           "help": "Vyber jedno: AMX Mod X (en, de...), Hra (english...).",
           "choices": {
             "amxx": "AMX Mod X (en, de...)",
@@ -19757,7 +19757,7 @@
           "help": "B: barva (node Barva s jejím výběrem, Sestavit barvu nebo proměnná Barva). Potřebuje kabel."
         },
         "t": {
-          "label": "Míra",
+          "label": "Množství",
           "help": "Množství: číslo. Nech prázdné a použije se nastavení."
         }
       },

@@ -8,14 +8,14 @@
   "serverBrowser": {
     "lookingForGamesOnYour": "Hledání her ve tvé síti…",
     "askingTheServers": "Dotazování serverů…",
-    "joining": "Připojování na {{server}}",
+    "joining": "Připojování na server {{server}}",
     "addedToFavorites": "Přidáno do oblíbených",
     "removedFromFavorites": "Odebráno z oblíbených",
     "addingToFavorites": "Přidávání do oblíbených…",
     "removingFromFavorites": "Odebírání z oblíbených…",
     "findServers": "Najít servery",
-    "findServersIsOnThe": "Najít servery je na počítači, kde je hra.",
-    "serversOtherLonerStrikePlayers": "Servery, které sdílejí ostatní hráči Loner-Strike, tvoje oblíbené a ty, na kterých jsi hrál, a hry ve tvé vlastní síti. Dvojklikem na server se připojíš.",
+    "findServersIsOnThe": "Hledání serverů najdeš na počítači, kde je hra.",
+    "serversOtherLonerStrikePlayers": "Servery, které sdílejí ostatní hráči Loner-Strike, tvoje oblíbené a ty, kde už máš odehráno, a hry ve tvé vlastní síti. Dvojklikem na server se připojíš.",
     "serverLists": "Seznamy serverů",
     "password": "Heslo",
     "valveAntiCheat": "Valve Anti-Cheat",
@@ -40,7 +40,7 @@
     "peopleOfSlots_one": "{{count}} člověk z {{slots}} slotů",
     "peopleOfSlots_few": "{{count}} lidé z {{slots}} slotů",
     "peopleOfSlots_other": "{{count}} lidí z {{slots}} slotů",
-    "joiningBusy": "Připojování na {{server}}…"
+    "joiningBusy": "Připojování na server {{server}}…"
   },
   "filterBar": {
     "game": "Hra",
@@ -97,8 +97,8 @@
     "conditionZero": "Condition Zero"
   },
   "empty": {
-    "noServersAreOnThe": "Na seznamu teď nejsou žádné servery. Hostuj nějaký v Servery a na jeho kartě Kdo se může připojit zapni „Na seznamu serverů Loner-Strike“.",
-    "noFavoritesYetAddA": "Zatím žádné oblíbené. Přidej server podle adresy, nebo ho vyber na jiné kartě a stiskni Přidat do oblíbených.",
+    "noServersAreOnThe": "Na seznamu teď nejsou žádné servery. Hostuj nějaký na stránce Servery a na jeho kartě „Kdo se může připojit“ zapni „Na seznamu serverů Loner-Strike“.",
+    "noFavoritesYetAddA": "Zatím žádné oblíbené. Přidej server podle adresy, nebo ho vyber na jiné kartě a stiskni „Přidat do oblíbených“.",
     "serversYouJoinFromHere": "Servery, na které se odsud připojíš, se ukážou tady.",
     "noGamesFoundOnYour": "Ve tvé síti nebyly nalezeny žádné hry. Zkontroluj, že hra na druhém počítači běží a že jste oba na stejné Wi-Fi, a pak klikni na Obnovit vše."
   },
