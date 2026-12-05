@@ -1,6 +1,7 @@
 {
   "glowShellOverModel": "Ett glödande skal över modellen, som spelet ritar det",
-  "leadsWave_ordinal_other": "Bossen {{boss}} leder en våg per {{count}} vågor",
+  "leadsWave_ordinal_one": "Bossen {{boss}} leder var {{count}}:a våg",
+  "leadsWave_ordinal_other": "Bossen {{boss}} leder var {{count}}:e våg",
   "leadsWaveUnset": "Bossen {{boss}} leder bossvågor; ställ in hur ofta nedan",
   "nameNewTypeSmall": "Ett namn för den nya typen: små bokstäver, siffror och _ (den börjar som en kopia av {{from}}). Lämna tomt för {{suggested}}.",
   "playerHas": "En spelare har 100",
