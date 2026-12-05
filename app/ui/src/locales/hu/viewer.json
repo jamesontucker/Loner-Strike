@@ -1,0 +1,19 @@
+{
+  "anglesWatched": "Figyelt szögek",
+  "sees": "Lát",
+  "corners": "Csúcsok",
+  "areas_one": "{{count}} terület",
+  "areas_other": "{{count}} terület",
+  "hp": "{{name}} · {{hp}} HP",
+  "likeGameLightColors": "Mint a játékban: a fényeket, színeket, eget, vizet és az átlátszó részeket úgy rajzolja, ahogy a Counter-Strike, a játékod saját fényerő- és gammabeállításaival. Világos: ugyanez, kivilágosítva, hogy a sötét sarkokba is belásson.",
+  "look": "Megjelenés",
+  "openAround": "Nyitottság körülötte",
+  "reading": "Beolvasás: {{map}}…",
+  "preparedNewerLonerStrike": "Ezt egy újabb Loner-Strike készítette. Frissítsd az appot a megtekintéshez.",
+  "unitsAverage": "átlagosan {{round}} egység",
+  "damagedMap": "A pálya 3D adatait nem sikerült beolvasni. Lehet, hogy a pályafájl sérült.",
+  "navArea": "{{id}}. nav terület",
+  "navAreaPlace": "{{id}}. nav terület · {{place}}",
+  "lookGame": "Mint a játékban",
+  "lookBright": "Világos"
+}

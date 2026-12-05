@@ -1,0 +1,171 @@
+{
+  "mapGameDoesnt": "egy pálya, ami nincs meg a játékodban",
+  "recordingCsvFilePer": "A felvétel meccsenként egy .csv fájl, amit a gm_simrec plugin ír, amíg a szimulátor fut. Nyiss meg egyet a „Felvétel megnyitása…” gombbal.",
+  "recordingCsvFilePerFolder": "A felvétel meccsenként egy .csv fájl, amit a gm_simrec plugin ír, amíg a szimulátor fut. Nyiss meg egyet a „Felvétel megnyitása…” gombbal, vagy tedd őket ide: <folder>{{folder}}</folder>, és itt megjelennek.",
+  "backRecordings": "Vissza a felvételekhez",
+  "beta": "Béta",
+  "camera": "Kamera",
+  "clickWatch": "{{file}}: kattints a megnézéshez",
+  "couldntListRecordings": "Nem sikerült listázni a felvételeket.",
+  "couldntOpen": "Nem sikerült megnyitni: {{map}}",
+  "couldntOpenFile": "Nem sikerült megnyitni ezt a fájlt.",
+  "couldntOpenRecording": "Nem sikerült megnyitni ezt a felvételt",
+  "facing": "{{xyz}} · irány: {{degrees}}°",
+  "getMap": "Pálya beszerzése",
+  "groups": {
+    "create": {
+      "label": "Alkotás",
+      "blurb": "Készíts saját pályákat, játékmódokat, lényeket és pluginokat."
+    },
+    "mapTools": {
+      "label": "Pályaeszközök",
+      "blurb": "Készíts fel bármelyik pályát botoknak és játékosoknak: pótold, ami hiányzik, tanítsd meg a botokat, nevezd el a helyeket, készítsd el a radarját."
+    },
+    "personalize": {
+      "label": "Személyre szabás",
+      "blurb": "Tedd a játékot a sajátoddá: a célkereszted és a billentyűid, kik a botok, a sprayd."
+    },
+    "watch": {
+      "label": "Nézés és vizsgálat",
+      "blurb": "Nézz körül a pályákon, nézz botmeccseket és demókat, böngéssz textúrák és modellek között."
+    },
+    "share": {
+      "label": "Megosztás",
+      "blurb": "Nézd meg, mit készítettek mások a Loner-Strike-kal, és oszd meg a sajátodat."
+    }
+  },
+  "lonerStrikeCantFind": "A Loner-Strike még nem talál pályát a játékodban. Adj hozzá néhányat a „Továbbiak” vagy a „Pályák” oldalról, aztán gyere vissza belenézni.",
+  "makeOwnMapsModes": "Készíts saját pályákat és módokat, készíts fel bármelyik pályát botoknak, és tedd a játékot a sajátoddá. A Pályaszerkesztő és a stúdiók béta állapotban vannak.",
+  "min": "{{round}} perc",
+  "minS": "{{floor}} perc {{sec}} mp",
+  "sec": "{{sec}} mp",
+  "botsCount_one": "{{n}} bot",
+  "botsCount_other": "{{n}} bot",
+  "playersCount_one": "{{n}} játékos",
+  "playersCount_other": "{{n}} játékos",
+  "killsPart_one": " · {{n}} kill",
+  "killsPart_other": " · {{n}} kill",
+  "noMapsMatch": "Nincs a keresésnek („{{query}}”) megfelelő pálya.",
+  "noMapsYet": "Még nincs pálya",
+  "noRecordingsYet": "Még nincs felvétel",
+  "notAvailable": "Nem érhető el.",
+  "nothingShow": "Nincs mit mutatni",
+  "computer": "Csak a számítógépen",
+  "openRecording": "Felvétel megnyitása…",
+  "openMapSimulator": "A Pályaszimulátor megnyitása",
+  "opening": "Megnyitás…",
+  "openingRecording": "Felvétel megnyitása…",
+  "otherMap": "Másik pálya",
+  "otherRecording": "Másik felvétel",
+  "pickMapLookInside": "Válassz egy pályát, hogy belenézz",
+  "readingMap": "A pálya beolvasása…",
+  "readingRecording": "A felvétel beolvasása…",
+  "recordingNewestFirstClickOne_one": "{{count}} felvétel, a legújabb elöl. Kattints egyre a megnézéshez.",
+  "recordingNewestFirstClickOne_other": "{{count}} felvétel, a legújabb elöl. Kattints egyre a megnézéshez.",
+  "registry": {
+    "editor": {
+      "label": "Pályaszerkesztő",
+      "blurb": "Építs saját pályákat brushokból, mint a Hammerben, egyetlen 3D nézetben."
+    },
+    "studio": {
+      "label": "Játékmód-stúdió",
+      "blurb": "Rakj össze egy játékmódot csomópontokból és vezetékekből, aztán próbáld ki botokkal, és nézd, ahogy fut."
+    },
+    "creatures": {
+      "label": "Lénystúdió",
+      "blurb": "Készítsd el a lényeket, amiket a módok rád küldenek: zombik, aliensek, lövegtornyok és bossok, a hullámaikkal együtt."
+    },
+    "plugins": {
+      "label": "Pluginstúdió",
+      "blurb": "Írj AMX Mod X pluginokat javaslatokkal és dokumentációval, aztán próbáld ki őket a játékban egy kattintással."
+    },
+    "doctor": {
+      "label": "Pályadoktor",
+      "blurb": "Megkeresi egy pálya hiányzó textúráit, modelljeit, hangjait, letöltési listáját vagy navját játék nélkül, és kijavítja őket."
+    },
+    "health": {
+      "label": "Pályaszimulátor",
+      "blurb": "A botok pár percig meccset játszanak egy pályán; a jelentés megmutatja, hol harcolnak, esnek le, akadnak el, vagy hova nem mennek soha."
+    },
+    "navfix": {
+      "label": "Nav-javító",
+      "blurb": "Javítsd, merre járhatnak a botok: add hozzá a kihagyott gerendákat és párkányokat, köss össze területeket, jelöld a leeséseket."
+    },
+    "callouts": {
+      "label": "Callout-ok",
+      "blurb": "Nevezd el a pálya helyeit, hogy a botok megmondják, hol vannak, és értsék, hova gondolsz."
+    },
+    "radar": {
+      "label": "Radarkészítő",
+      "blurb": "Készítsd el a pálya overview-ját: a felülnézeti képet, amit a nézők és a HLTV-nézők látnak, a pályából rajzolva."
+    },
+    "playercfg": {
+      "label": "Célkereszt és config",
+      "blurb": "Állítsd be a célkeresztet, a billentyűket, az egeret és a kapcsolatot, élőben rajzolt célkereszttel."
+    },
+    "people": {
+      "label": "Botemberek",
+      "blurb": "Döntsd el, kik a botok: milyen emberek, hogyan játszanak és beszélnek, és mi a törzsjátékosok neve."
+    },
+    "spray": {
+      "label": "Spraykészítő",
+      "blurb": "Készítsd el a játékbeli sprayed képekből, szövegekből és matricákból, és lásd úgy, ahogy a játék rajzolja."
+    },
+    "map": {
+      "label": "Pályanéző",
+      "blurb": "Sétálj körbe egy pályán: spawnok, ajtók, triggerek, a botok navja és amit megtanultak."
+    },
+    "replay": {
+      "label": "Visszajátszás",
+      "blurb": "Nézz vissza egy rögzített botmeccset: merre ment minden bot, miért, és hol esett le."
+    },
+    "demos": {
+      "label": "Demók",
+      "blurb": "A rögzített demóid és a szervereid HLTV-demói: mi van bennük, átnevezés, törlés, megnézés."
+    },
+    "assets": {
+      "label": "Textúrák és modellek",
+      "blurb": "Böngészd a játékod összes textúráját és modelljét, adj hozzá sajátot, vagy szerezz többet."
+    },
+    "community": {
+      "label": "Közösség",
+      "blurb": "Találj a Loner-Strike-kal készült pályákat, módokat és egyebeket, próbáld ki őket egy kattintással, és tedd közzé a sajátodat."
+    }
+  },
+  "replaysComeMapSimulator": "A visszajátszások a Pályaszimulátorból jönnek: a botok játszanak egy pályán, te pedig megnézed, merre mentek.",
+  "searchMaps": "Pályák keresése",
+  "showMoreLeft": "Több mutatása (még {{left}})",
+  "somethingWentWrong": "Hiba történt.",
+  "somethingWentWrongReading": "Hiba történt a pálya beolvasásakor.",
+  "text": "{{players}} · {{mins}}{{thoughts}}",
+  "mapIsntGameMore": "Ez a pálya már nincs meg a játékodban.",
+  "mapIsntComputer": "Ez a pálya nincs ezen a számítógépen",
+  "n3dViewStopped": "A 3D nézet leállt",
+  "fileIsntGame": "Ez a fájl nincs meg a játékodban: {{wads}}.",
+  "texturesMissingList_one": "{{count}} textúra hiányzik: {{list}}{{more}}. Lila sakktáblaként jelenik meg.",
+  "texturesMissingList_other": "{{count}} textúra hiányzik: {{list}}{{more}}. Lila sakktáblaként jelennek meg.",
+  "testRoomNoNav": "A tesztszobának nincs navja.",
+  "testRoomNoKnowledge": "A tesztszobának nincs pályatudása.",
+  "filesArentGame": "Ezek a fájlok nincsenek meg a játékodban: {{list}}.",
+  "mapFileNoSurfaces": "Ebben a pályafájlban nincs kirajzolható felület. Lehet, hogy befejezetlen vagy sérült.",
+  "mapsEntitiesCouldntRead": "A pálya entitásait nem sikerült beolvasni, így a spawnok és az ajtók nem látszanak.",
+  "recordingGetMapOpen": "Ez a felvétel ezen a pályán készült: {{map}}. Szerezd be a pályát, aztán nyisd meg újra a felvételt.",
+  "tools": "Eszközök",
+  "toolsWorkComputerRunning": "Az eszközök azon a számítógépen működnek, amin a Loner-Strike fut.",
+  "wasdMoveShiftFaster": "WASD: mozgás · Shift: gyorsabban · Kattintás: kijelölés · Esc: elengedés",
+  "cameraGameUnitsX": "Hol van a kamera játékegységben (x y z), és merre néz",
+  "botThoughts": " · bot gondolatokkal",
+  "computersGraphicsStoppedDrawing": "A számítógéped grafikája abbahagyta a pálya rajzolását. Ez alvás vagy illesztőprogram-frissítés után előfordulhat.",
+  "systemCantShow3d": "A rendszered nem tud 3D-t megjeleníteni",
+  "lonerStrikeCouldntStart": "A Loner-Strike nem tudta elindítani a 3D rajzolást ezen a számítógépen. A rendszer vagy a grafikus illesztőprogram frissítése általában megoldja.",
+  "dragTurnRightDrag": "Húzás: forgatás · Jobb gombos húzás: mozgatás · Görgetés: nagyítás · Kattintás: kijelölés",
+  "clickViewLookAround": "Kattints a nézetbe a körülnézéshez",
+  "dragMoveScrollZoom": "Húzás: mozgatás · Görgetés: nagyítás · Kattintás: kijelölés",
+  "unknownMap": "ismeretlen pálya",
+  "cameraOrbit": "Körbe",
+  "cameraFly": "Repülés",
+  "cameraTop": "Felülnézet",
+  "atPoint": "itt: {{point}}",
+  "damagedKnowledge": "A pálya tudásfájlját nem sikerült beolvasni. Lehet, hogy sérült; ha botokkal játszol a pályán, újraépül.",
+  "damagedRecording": "Ezt a felvételt nem sikerült beolvasni. Lehet, hogy megszakadt vagy sérült."
+}
