@@ -102,3 +102,11 @@ on Windows, set them too:
 
     set CMAKE_C_FLAGS_RELEASE=/O2 /Ob2 /DNDEBUG
     set CMAKE_CXX_FLAGS_RELEASE=/O2 /Ob2 /DNDEBUG
+
+## Not shipped, for the record
+
+- **Kazakh** (kk_KZ-iseke-x_low, one voice at two speeds, 32 clips, told `kk`): 1 of 24 orders
+  with Base, 1 of 24 with Small, WER over 100% (Base writes Latin-letter guesses: "Munda-kir"
+  for "Мұнда кел"). Unusable with either; typed chat only.
+- **Mongolian**: not measured, Piper has no Mongolian voice and nothing else offline was at
+  hand. Whisper's own tables put it among its weakest languages, so expect Kazakh-like results.
