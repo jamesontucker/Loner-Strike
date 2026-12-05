@@ -59,7 +59,7 @@ PLACEHOLDERS = {"name", "other", "map", "place", "weapon", "hs", "carrier", "us"
                 # the bot's made-up life (gm_botchat persona())
                 "age", "city", "job",
                 # answers to questions and requests
-                "money", "gun", "hp", "left", "ago", "site"}
+                "money", "gun", "hp", "left", "ago", "site", "kills"}
 LETTERS = set("ftsjqncokxhzpbiduwrmABCDEFGHLMNOPSTYIJKQRUVWXZ0123aeglvy456789")
 MOODS = set("-+^=")
 # later than the era (about 2008 on), whole words

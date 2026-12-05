@@ -98,6 +98,7 @@
 
 #include <amxmodx>
 #include <ls_lang>
+#include <ls_botlang>
 #include <amxmisc>
 #include <nvault>
 #include <cstrike>
@@ -190,6 +191,18 @@ new bool:g_MatchMode, bool:g_ClassicMode, bool:g_SteeredMode   // from the mode'
 new g_pPersonality                  // gm_personality (gm_humanbots), 0 if it isn't there
 new g_CfgDir[128]
 new Trie:g_Sections                 // section name -> Array of "letters|text"
+// other languages' lines (configs/gamemodes/botchat/<dir>/*.ini), loaded the first time a bot
+// of that language talks; a section a language doesn't have is said in English
+new Trie:g_LangSec[LS_LANGS], bool:g_LangLoaded[LS_LANGS], Array:g_LangLists = Invalid_Array
+#define LANG_LINE 256
+new g_Lang[33]                      // the language each bot types in (ls_botlang.inc), 0 English
+new bool:g_KnowsEn[33]              // a bot of another language that also gets by in English
+new g_SaidLang[33]                  // the language each player last wrote in (people: detected)
+new Float:g_SaidLangAt[33]
+new g_PickLang                      // the language of the line pick_line just chose
+new bool:g_SpeakX                   // picking English for someone it isn't the first language of
+new g_FillLang                      // the language of the line being filled in and typed
+new g_pBotLang, g_pBotLangMix, g_pBotLangOther, g_pAiLangs
 new Array:g_Lists[MAX_SECTIONS], g_ListCount
 new bool:g_Career
 
@@ -349,7 +362,7 @@ new g_ThreadBot[33], g_ThreadTopic[33][24], g_ThreadTurns[33], Float:g_ThreadAt[
 
 // lines waiting to be "typed"
 new g_PendBot[MAX_PENDING], g_PendUser[MAX_PENDING], g_PendOther[MAX_PENDING], g_PendChain[MAX_PENDING], bool:g_PendTeam[MAX_PENDING]
-new g_PendText[MAX_PENDING][128], g_PendSec[MAX_PENDING][24], bool:g_PendQuiet[MAX_PENDING]   // quiet: starts no thread
+new g_PendText[MAX_PENDING][LANG_LINE], g_PendLang[MAX_PENDING], g_PendSec[MAX_PENDING][24], bool:g_PendQuiet[MAX_PENDING]   // quiet: starts no thread
 new bool:g_PendRaw[MAX_PENDING]     // the model's text: said as it is
 new bool:g_PendAlive[MAX_PENDING]   // alive when it started typing (dying cuts it off)
 new g_PendWaited[MAX_PENDING]       // times put off already (it was in a fight)
@@ -412,7 +425,7 @@ new Float:g_DeferAt[33], bool:g_Replaying, bool:g_LineTeam, bool:g_LineTyped, g_
 // flags lines set for a while
 new Trie:g_LineAt, Trie:g_LineOnce, Trie:g_Flags
 new bool:g_Freeze, bool:g_RoundOver
-new g_PickCond[96], g_PickBase[128], g_PickScore     // the line pick_line chose last
+new g_PickCond[96], g_PickBase[LANG_LINE], g_PickScore     // the line pick_line chose last
 #define MAX_CANDIDATES 256
 #define BOT_RECENT     24                     // a bot doesn't say the same longer line twice in a while
 new g_BotRecent[33][BOT_RECENT], g_BotRecentPos[33]
@@ -426,7 +439,7 @@ new g_BotRecent[33][BOT_RECENT], g_BotRecentPos[33]
 #define TASK_TYPEHOLD 8440                // a bot stopped to type: still not in a teammate's way (+ the bot)
 #define TASK_GGLEAD  8480                 // Gun Game: someone on the last level
 #define TASK_NAV     8481                 // no nav for this map yet: a hint
-new g_OfferBot[MAX_OFFERS], g_OfferOther[MAX_OFFERS], g_OfferText[MAX_OFFERS][128], g_OfferBase[MAX_OFFERS][128]
+new g_OfferBot[MAX_OFFERS], g_OfferOther[MAX_OFFERS], g_OfferText[MAX_OFFERS][LANG_LINE], g_OfferBase[MAX_OFFERS][LANG_LINE], g_OfferLang[MAX_OFFERS]
 new g_OfferCond[MAX_OFFERS][96], g_OfferSec[MAX_OFFERS][24], bool:g_OfferTeam[MAX_OFFERS], Float:g_OfferDelay[MAX_OFFERS]
 new Float:g_OfferBid[MAX_OFFERS], g_OfferCount
 
@@ -733,6 +746,14 @@ public plugin_init()
 	g_pObey = register_cvar("gm_botchat_obey", "2")
 	// bots near someone talking glance at them now and then (0 off)
 	g_pGlance = register_cvar("gm_botchat_glance", "1")
+	// the bots' language (ls_botlang.inc): auto is the host's; a share of bots from elsewhere and
+	// what they speak (any, or a code)
+	g_pBotLang = register_cvar("gm_botlang", "auto")
+	g_pBotLangMix = register_cvar("gm_botlang_mix", "0")
+	g_pBotLangOther = register_cvar("gm_botlang_other", "en")
+	// the languages the trained chat model writes (codes, space separated); a bot answering in
+	// another one says its written line instead
+	g_pAiLangs = register_cvar("gm_ai_model_langs", "en")
 	register_srvcmd("gm_botchat_reload", "cmd_reload")
 	// Loner-Strike's engine (ReHLDS fork) runs this when a person starts and stops talking
 	register_srvcmd("gm_voice", "cmd_voice")
@@ -993,7 +1014,7 @@ public n_say(plugin, params)
 		bare_of(id, name, charsmax(name))
 		TrieSetCell(g_Left, name, floatround(get_gametime()))
 		// about half say bye (fewer at a low gm_personality); the rest just go
-		new text[128]
+		new text[LANG_LINE]
 		if (get_pcvar_num(g_pLevel) && !g_Career && random_float(0.0, 100.0) <= 15.0 + 30.0 * floatmin(personality(), 1.5)
 			&& pick_line(id, "leave", text, charsmax(text), true))
 			queue(id, 0, text, MAX_CHAIN, false, random_float(0.3, 1.2))
@@ -1026,7 +1047,7 @@ public n_say_now(plugin, params)
 		return 0
 	get_string(2, section, charsmax(section))
 	strtolower(section)
-	new other = get_param(3), text[128]
+	new other = get_param(3), text[LANG_LINE]
 	g_CtxOther = other
 	new bool:ok = pick_line(id, section, text, charsmax(text))
 	g_CtxOther = 0
@@ -1047,7 +1068,7 @@ public n_say_about(plugin, params)
 		return 0
 	get_string(2, section, charsmax(section))
 	strtolower(section)
-	new other = get_param(3), text[128]
+	new other = get_param(3), text[LANG_LINE]
 	get_string(4, g_CtxSite, charsmax(g_CtxSite))
 	g_CtxOther = other
 	new bool:ok = pick_line(id, section, text, charsmax(text), true)
@@ -1118,28 +1139,48 @@ public plugin_cfg()
 	g_Career = pass[0] && (equali(team, "CT") || equali(team, "T"))
 }
 
-// ---- orders in other languages (configs/gamemodes/orders/<lang>.ini) ------------------------
+// ---- what people write in other languages (configs/gamemodes/orders/<lang>.ini) ----------
 // Each file maps what players type in that language to the English the rest of this plugin reads:
 //   folg mir = follow me
 //   去b = go b
-// A line is lowercased (UTF-8: Latin with accents, Polish, Latvian, Turkish, Cyrillic) and every
-// phrase found is put in English before anything else reads it; the longest phrases go first.
+//   на # минут = for # minutes      (# is a number: 2, 30, 1:30)
+// and a [words] section lists words typical of the language (they only tell languages apart).
+// A line is lowercased (UTF-8: Latin with accents, Polish, Latvian, Turkish, Cyrillic); for the
+// Latin-script languages the marks come off too (on both sides: "nāc līdzi" is "nac lidzi"). Then
+// the language it's in is worked out (detect_lang: its letters, the phrases and words each table
+// finds, else what the person wrote lately or their game's language) and that language's
+// phrases are put in English, the longest first; English already put in isn't read again.
 // Phrases are whole words (a Latin or Cyrillic phrase isn't matched inside a longer word); Chinese
 // has no spaces, so a Chinese phrase matches anywhere. Bytes of one character are never split.
-// Add a language by adding a file; gm_botchat_reload re-reads them.
+// Add a language by adding a file (its name is the language's code, ls_botlang.inc);
+// gm_botchat_reload re-reads them.
 
-#define ORDER_LEN 64
-new Array:g_OrderFrom = Invalid_Array, Array:g_OrderTo = Invalid_Array
+#define ORDER_LEN 112
+// a phrase: its byte length, then the phrase and its English
+#define OE_LEN  0
+#define OE_FROM 1
+#define OE_TO   (OE_FROM + ORDER_LEN)
+#define OE_SIZE (OE_TO + ORDER_LEN)
+new Array:g_Ord[LS_LANGS], Array:g_OrdWords[LS_LANGS]
+
+// The languages written in Latin letters with marks (they're read without them)
+bool:lang_latin(l)
+{
+	return l == 1 || l == 2 || l == 3 || l == 4 || l == 5 || l == 7
+}
 
 orders_load()
 {
-	if (g_OrderFrom == Invalid_Array)
+	for (new l = 0; l < LS_LANGS; l++)
 	{
-		g_OrderFrom = ArrayCreate(ORDER_LEN)
-		g_OrderTo = ArrayCreate(ORDER_LEN)
+		if (g_Ord[l] == Invalid_Array)
+		{
+			g_Ord[l] = ArrayCreate(OE_SIZE)
+			g_OrdWords[l] = ArrayCreate(32)
+		}
+		ArrayClear(g_Ord[l])
+		ArrayClear(g_OrdWords[l])
 	}
-	ArrayClear(g_OrderFrom)
-	ArrayClear(g_OrderTo)
 	new dir[160], file[64]
 	formatex(dir, charsmax(dir), "%s/gamemodes/orders", g_CfgDir)
 	new h = open_dir(dir, file, charsmax(file))
@@ -1147,39 +1188,36 @@ orders_load()
 		return
 	do
 	{
-		new l = strlen(file)
-		if (l > 4 && equali(file[l - 4], ".ini"))
-			orders_load_from(fmt("%s/%s", dir, file))
+		new n = strlen(file)
+		if (n > 4 && equali(file[n - 4], ".ini"))
+		{
+			new code[16]
+			copy(code, min(n - 4, charsmax(code)), file)
+			new l = ls_lang_index(code)
+			if (l >= 0)
+				orders_load_from(fmt("%s/%s", dir, file), l)
+		}
 	}
 	while (next_file(h, file, charsmax(file)))
 	close_dir(h)
-	// longest first, so "go b slow" wins over "go b" (insertion sort on byte length)
-	new n = ArraySize(g_OrderFrom), a[ORDER_LEN], b[ORDER_LEN], c[ORDER_LEN], d[ORDER_LEN]
-	for (new i = 1; i < n; i++)
-	{
-		ArrayGetString(g_OrderFrom, i, a, charsmax(a))
-		ArrayGetString(g_OrderTo, i, b, charsmax(b))
-		new j = i - 1
-		for (; j >= 0; j--)
-		{
-			ArrayGetString(g_OrderFrom, j, c, charsmax(c))
-			if (strlen(c) >= strlen(a))
-				break
-			ArrayGetString(g_OrderTo, j, d, charsmax(d))
-			ArraySetString(g_OrderFrom, j + 1, c)
-			ArraySetString(g_OrderTo, j + 1, d)
-		}
-		ArraySetString(g_OrderFrom, j + 1, a)
-		ArraySetString(g_OrderTo, j + 1, b)
-	}
+	// longest first, so "go b slow" wins over "go b"
+	for (new l = 0; l < LS_LANGS; l++)
+		if (ArraySize(g_Ord[l]) > 1)
+			ArraySort(g_Ord[l], "order_longer")
 }
 
-orders_load_from(const path[])
+public order_longer(Array:a, i1, i2, const data[], size)
+{
+	new l1 = ArrayGetCell(a, i1, OE_LEN), l2 = ArrayGetCell(a, i2, OE_LEN)
+	return l1 > l2 ? -1 : l1 < l2 ? 1 : 0
+}
+
+orders_load_from(const path[], l)
 {
 	new f = fopen(path, "rt")
 	if (!f)
 		return
-	new line[192], from[ORDER_LEN], to[ORDER_LEN]
+	new line[256], e[OE_SIZE], from[ORDER_LEN], to[ORDER_LEN], bool:words
 	while (!feof(f))
 	{
 		fgets(f, line, charsmax(line))
@@ -1187,8 +1225,22 @@ orders_load_from(const path[])
 		// (a UTF-8 BOM at the start of the file)
 		if ((line[0] & 0xFF) == 0xEF && (line[1] & 0xFF) == 0xBB && (line[2] & 0xFF) == 0xBF)
 			copy(line, charsmax(line), line[3])
-		if (!line[0] || line[0] == ';' || line[0] == '#')
+		if (!line[0] || line[0] == ';' || (line[0] == '#' && contain(line, " = ") < 0))
 			continue
+		if (line[0] == '[')
+		{
+			words = equali(line, "[words]")
+			continue
+		}
+		if (words)
+		{
+			utf8_lower(line, charsmax(line))
+			if (lang_latin(l))
+				utf8_fold(line, charsmax(line))
+			if (line[0] && strlen(line) < 32)
+				ArrayPushString(g_OrdWords[l], line)
+			continue
+		}
 		new eq = contain(line, " = ")
 		if (eq <= 0)
 			continue
@@ -1198,13 +1250,213 @@ orders_load_from(const path[])
 		trim(from)
 		trim(to)
 		utf8_lower(from, charsmax(from))
-		if (from[0] && to[0])
+		if (lang_latin(l))
+			utf8_fold(from, charsmax(from))
+		if (!from[0] || !to[0])
+			continue
+		e[OE_LEN] = strlen(from)
+		for (new i = 0; i < ORDER_LEN; i++)
 		{
-			ArrayPushString(g_OrderFrom, from)
-			ArrayPushString(g_OrderTo, to)
+			e[OE_FROM + i] = from[i]
+			e[OE_TO + i] = to[i]
 		}
+		ArrayPushArray(g_Ord[l], e)
 	}
 	fclose(f)
+}
+
+// `from` (a phrase, # a number) at msg[at]: its length there and the number, or 0
+order_match_at(const msg[], at, const from[], num[], nlen)
+{
+	new i = at, j = 0
+	num[0] = 0
+	while (from[j])
+	{
+		if (from[j] == '#')
+		{
+			new k, start = i
+			while (isdigit(msg[i]) || (msg[i] == ':' && i > start && isdigit(msg[i + 1])))
+			{
+				if (k < nlen)
+					num[k++] = msg[i]
+				i++
+			}
+			num[k] = 0
+			if (i == start)
+				return 0
+			j++
+			continue
+		}
+		if (msg[i] != from[j])
+			return 0
+		i++
+		j++
+	}
+	return i - at
+}
+
+// Where `from` next is in msg from `pos` as a whole word (Chinese: anywhere), not in English put
+// in already; -1 none. mlen: how long it is there, num: the # it read
+order_find(const msg[], pos, const from[], const bool:prot[], &mlen, num[], nlen)
+{
+	new fl = strlen(from)
+	new bool:cjk_start = (from[0] & 0xFF) >= 0xE0
+	new lastlead = fl - 1
+	while (lastlead > 0 && (from[lastlead] & 0xC0) == 0x80)
+		lastlead--
+	new bool:cjk_end = (from[lastlead] & 0xFF) >= 0xE0
+	new hash = contain(from, "#")
+	new ml = strlen(msg)
+	for (new s = pos; s < ml; s++)
+	{
+		if (hash < 0)
+		{
+			new at = contain(msg[s], from)
+			if (at < 0)
+				return -1
+			s += at
+			mlen = fl
+			num[0] = 0
+		}
+		else
+		{
+			mlen = order_match_at(msg, s, from, num, nlen)
+			if (!mlen)
+				continue
+		}
+		new eend = s + mlen
+		if ((msg[s] & 0xC0) == 0x80 || (!cjk_start && order_wordy(msg, s - 1)) || (!cjk_end && order_wordy(msg, eend)))
+			continue
+		new bool:taken
+		for (new k = s; k < eend; k++)
+			if (prot[k])
+				taken = true
+		if (!taken)
+			return s
+	}
+	return -1
+}
+
+// How much of a line looks like language l: its phrases and words found (by length)
+lang_hits(const msg[], l)
+{
+	new score, e[OE_SIZE], from[ORDER_LEN], num[8], mlen
+	static bool:none[256]
+	new n = ArraySize(g_Ord[l])
+	for (new i = 0; i < n; i++)
+	{
+		ArrayGetArray(g_Ord[l], i, e)
+		for (new k = 0; k < ORDER_LEN; k++)
+			from[k] = e[OE_FROM + k]
+		// (one letter on its own says little: "a", "b", "б")
+		if (utf8_chars(from) < 2 && (from[0] & 0xFF) < 0xE0)
+			continue
+		if (order_find(msg, 0, from, none, mlen, num, charsmax(num)) >= 0)
+			score += utf8_chars(from)
+	}
+	new w[32]
+	n = ArraySize(g_OrdWords[l])
+	for (new i = 0; i < n; i++)
+	{
+		ArrayGetString(g_OrdWords[l], i, w, charsmax(w))
+		if (order_find(msg, 0, w, none, mlen, num, charsmax(num)) >= 0)
+			score += 3 + utf8_chars(w)
+	}
+	return score
+}
+
+// The language a line is in (lowercase `low`, and `folded` without the marks): its letters,
+// then the phrase tables; nothing to go by, what the person wrote lately or their game's language
+detect_lang(id, const low[], const folded[])
+{
+	new score[LS_LANGS]
+	new cyr, cjk
+	for (new i = 0; low[i]; )
+	{
+		new c = low[i] & 0xFF
+		if (c < 0x80)
+		{
+			i++
+			continue
+		}
+		if (c >= 0xE0)
+		{
+			if (c >= 0xE3 && c <= 0xE9)
+				cjk++
+			i += c >= 0xF0 ? 4 : 3
+			continue
+		}
+		new cp = ((c & 0x1F) << 6) | (low[i + 1] & 0x3F)
+		i += 2
+		if (cp >= 0x430 && cp <= 0x45F || cp == 0x491)
+		{
+			cyr++
+			// і ї є ґ: Ukrainian; ы э ъ ё: Russian
+			if (cp == 0x456 || cp == 0x457 || cp == 0x454 || cp == 0x491)
+				score[8] += 6
+			else if (cp == 0x44B || cp == 0x44D || cp == 0x44A || cp == 0x451)
+				score[6] += 6
+			continue
+		}
+		switch (cp)
+		{
+			// ā ē ī ū ģ ķ ļ ņ: Latvian; č š ž: Latvian mostly
+			case 0x101, 0x113, 0x12B, 0x16B, 0x123, 0x137, 0x13C, 0x146: score[3] += 4
+			case 0x10D, 0x161, 0x17E: score[3] += 2
+			// ą ć ę ł ń ś ź ż: Polish
+			case 0x105, 0x107, 0x119, 0x142, 0x144, 0x15B, 0x17A, 0x17C: score[4] += 4
+			// ğ ı ş: Turkish
+			case 0x11F, 0x131, 0x15F: score[7] += 4
+			// ä ß: German; ö ü: German or Turkish
+			case 0xE4, 0xDF: score[1] += 4
+			case 0xF6, 0xFC: { score[1] += 1; score[7] += 1; }
+			// ñ ¿ ¡: Spanish
+			case 0xF1, 0xBF, 0xA1: score[2] += 4
+			// ã õ â ê ô à: Portuguese; ç both it and Turkish
+			case 0xE3, 0xF5, 0xE2, 0xEA, 0xF4, 0xE0: score[5] += 4
+			case 0xE7: { score[5] += 1; score[7] += 1; }
+			// á é í ú: Spanish or Portuguese; ó those and Polish
+			case 0xE1, 0xE9, 0xED, 0xFA: { score[2] += 1; score[5] += 1; }
+			case 0xF3: { score[2] += 1; score[5] += 1; score[4] += 1; }
+		}
+	}
+	if (cyr)
+	{
+		score[6] += min(cyr, 6)
+		score[8] += min(cyr, 6)
+	}
+	if (cjk)
+		score[9] += 3 * cjk
+	for (new l = 0; l < LS_LANGS; l++)
+		score[l] += lang_hits(lang_latin(l) ? folded : low, l)
+	// the person's usual language wins a tie
+	new usual = id > 0 ? person_lang(id) : 0
+	new best = -1, top = 0
+	for (new l = 0; l < LS_LANGS; l++)
+	{
+		if (score[l] > top || (score[l] == top && top > 0 && l == usual))
+		{
+			top = score[l]
+			best = l
+		}
+	}
+	return best >= 0 ? best : usual
+}
+
+// What someone wrote, as the rest of this plugin reads it: lowercase, and put in English when it's
+// in another language; the language it was in
+understand(id, msg[], len)
+{
+	utf8_lower(msg, len)
+	new folded[192]
+	copy(folded, charsmax(folded), msg)
+	utf8_fold(folded, charsmax(folded))
+	new l = detect_lang(id, msg, folded)
+	if (lang_latin(l))
+		copy(msg, len, folded)
+	if (l > 0)
+		orders_translate(msg, len, l)
+	return l
 }
 
 // Lowercase in place, UTF-8 aware: ASCII, Latin-1 (À-Þ), Latin Extended-A (Polish, Latvian,
@@ -1269,6 +1521,112 @@ utf8_lower(s[], len)
 	copy(s, len, out)
 }
 
+// Letters in a UTF-8 string (not bytes)
+utf8_chars(const s[])
+{
+	new n
+	for (new i = 0; s[i]; i++)
+		if ((s[i] & 0xC0) != 0x80)
+			n++
+	return n
+}
+
+// Ends the string at `at`, or before it if that's inside a letter
+utf8_cut(s[], at)
+{
+	if (at < 0)
+		at = 0
+	while (at > 0 && (s[at] & 0xC0) == 0x80)
+		at--
+	s[at] = 0
+}
+
+// Capitals in place: ASCII, Latin-1, Latin Extended-A (pairs), Cyrillic; anything else as it is
+utf8_upper(s[])
+{
+	for (new i = 0; s[i]; )
+	{
+		new c = s[i] & 0xFF
+		if (c < 0x80)
+		{
+			if (c >= 'a' && c <= 'z')
+				s[i] = c - 32
+			i++
+			continue
+		}
+		if (c >= 0xC0 && c < 0xE0 && (s[i + 1] & 0xC0) == 0x80)
+		{
+			new cp = ((c & 0x1F) << 6) | (s[i + 1] & 0x3F)
+			if ((cp >= 0xE0 && cp <= 0xFE && cp != 0xF7) || (cp >= 0x430 && cp <= 0x44F))
+				cp -= 32
+			else if (cp >= 0x450 && cp <= 0x45F)
+				cp -= 80
+			else if (cp == 0x491)
+				cp = 0x490
+			else if (cp >= 0x100 && cp <= 0x17F && cp != 0x131 && cp != 0x138 && cp != 0x149)
+			{
+				new bool:oddcap = (cp >= 0x139 && cp <= 0x148) || (cp >= 0x179 && cp <= 0x17E)
+				if (oddcap ? (cp & 1) == 0 : (cp & 1) == 1)
+					cp--
+			}
+			s[i] = 0xC0 | (cp >> 6)
+			s[i + 1] = 0x80 | (cp & 0x3F)
+			i += 2
+			continue
+		}
+		i++
+	}
+}
+
+// Latin letters without their marks, in place (lowercase already): ā -> a, ł -> l, ş -> s, ß -> ss,
+// so "nāc līdzi" and "nac lidzi" read the same. Cyrillic and Chinese are left as they are
+utf8_fold(s[], len)
+{
+	// 0xE0-0xFF, then 0x100-0x17F: the plain letter ('.' for the ones handled apart or kept)
+	static const L1[] = "aaaaaa.ceeeeiiiidnooooo.ouuuuyty"
+	static const LA[] = "aaaaaaccccccccddddeeeeeeeeeegggggggghhhhiiiiiiiii...jjkkkllllllllllnnnnnnnnnoooooo..rrrrrrssssssssttttttuuuuuuuuuuuuwwyyyzzzzzzs"
+	new out[256], k, i
+	while (s[i] && k < charsmax(out) - 2 && k < len)
+	{
+		new c = s[i] & 0xFF
+		if (c >= 0xC0 && c < 0xE0 && (s[i + 1] & 0xC0) == 0x80)
+		{
+			new cp = ((c & 0x1F) << 6) | (s[i + 1] & 0x3F)
+			new r = 0
+			if (cp == 0xDF)
+			{
+				out[k++] = 's'
+				r = 's'
+			}
+			else if (cp == 0xE6)
+			{
+				out[k++] = 'a'
+				r = 'e'
+			}
+			else if (cp == 0x153)
+			{
+				out[k++] = 'o'
+				r = 'e'
+			}
+			else if (cp == 0x131)
+				r = 'i'
+			else if (cp >= 0xE0 && cp <= 0xFF && L1[cp - 0xE0] != '.')
+				r = L1[cp - 0xE0]
+			else if (cp >= 0x100 && cp <= 0x17F && LA[cp - 0x100] != '.')
+				r = LA[cp - 0x100]
+			if (r)
+			{
+				out[k++] = r
+				i += 2
+				continue
+			}
+		}
+		out[k++] = s[i++]
+	}
+	out[k] = 0
+	copy(s, len, out)
+}
+
 // A byte that's part of a word for phrase edges: ASCII letters and digits, and the bytes of
 // non-ASCII letters (Cyrillic, accented Latin), but not of Chinese (no spaces there) or CJK punctuation
 bool:order_wordy(const s[], at)
@@ -1285,42 +1643,55 @@ bool:order_wordy(const s[], at)
 	return (s[p] & 0xFF) < 0xE0
 }
 
-// msg (lowercase already) with every known phrase put in English
-orders_translate(msg[], len)
+// msg (lowercase already, without marks for the Latin-script languages) with language l's
+// phrases put in English
+orders_translate(msg[], len, l)
 {
-	if (g_OrderFrom == Invalid_Array)
+	if (l < 0 || l >= LS_LANGS || g_Ord[l] == Invalid_Array)
 		return
-	new n = ArraySize(g_OrderFrom)
+	new n = ArraySize(g_Ord[l])
 	if (!n)
 		return
-	new from[ORDER_LEN], to[ORDER_LEN], out[256]
-	for (new e = 0; e < n; e++)
+	static bool:prot[256], bool:np[256]
+	for (new k = 0; k < sizeof prot; k++)
+		prot[k] = false
+	new e[OE_SIZE], from[ORDER_LEN], to[ORDER_LEN], out[256], num[8], mlen
+	for (new i = 0; i < n; i++)
 	{
-		ArrayGetString(g_OrderFrom, e, from, charsmax(from))
-		new fl = strlen(from), pos = 0, at
-		if (!fl)
-			continue
-		new bool:cjk_start = (from[0] & 0xFF) >= 0xE0
-		new lastlead = fl - 1
-		while (lastlead > 0 && (from[lastlead] & 0xC0) == 0x80)
-			lastlead--
-		new bool:cjk_end = (from[lastlead] & 0xFF) >= 0xE0
-		while ((at = contain(msg[pos], from)) != -1)
+		ArrayGetArray(g_Ord[l], i, e)
+		for (new k = 0; k < ORDER_LEN; k++)
 		{
-			new s = pos + at, eend = s + fl
-			// never inside a character, and whole words for Latin and Cyrillic
-			if ((msg[s] & 0xC0) == 0x80 || (!cjk_start && order_wordy(msg, s - 1)) || (!cjk_end && order_wordy(msg, eend)))
-			{
-				pos = s + 1
-				continue
-			}
-			ArrayGetString(g_OrderTo, e, to, charsmax(to))
-			// " to " in place of the phrase (spaces keep it apart from Chinese around it)
-			new head[256]
+			from[k] = e[OE_FROM + k]
+			to[k] = e[OE_TO + k]
+		}
+		new pos = 0, s
+		while ((s = order_find(msg, pos, from, prot, mlen, num, charsmax(num))) >= 0)
+		{
+			new eend = s + mlen
+			new eng[ORDER_LEN + 8]
+			copy(eng, charsmax(eng), to)
+			if (num[0])
+				replace_string(eng, charsmax(eng), "#", num)
+			// " eng " in place of the phrase (spaces keep it apart from Chinese around it)
+			new head[256], pre = (s > 0 && msg[s - 1] != ' ') ? 1 : 0, post = (msg[eend] && msg[eend] != ' ') ? 1 : 0
 			copy(head, min(s, charsmax(head)), msg)
-			formatex(out, charsmax(out), "%s%s%s%s%s", head, (s > 0 && msg[s - 1] != ' ') ? " " : "", to, (msg[eend] && msg[eend] != ' ') ? " " : "", msg[eend])
+			formatex(out, charsmax(out), "%s%s%s%s%s", head, pre ? " " : "", eng, post ? " " : "", msg[eend])
+			// what's protected moves with the text: the head as it was, the English, the rest
+			new el = strlen(eng), k = 0
+			for (; k < s && k < sizeof np; k++)
+				np[k] = prot[k]
+			for (new q = 0; q < pre + el && k < sizeof np; q++)
+				np[k++] = true
+			for (new q = 0; q < post && k < sizeof np; q++)
+				np[k++] = false
+			for (new q = eend; msg[q] && k < sizeof np; q++)
+				np[k++] = prot[q]
+			for (; k < sizeof np; k++)
+				np[k] = false
+			for (new q = 0; q < sizeof np; q++)
+				prot[q] = np[q]
 			copy(msg, len, out)
-			pos = s + strlen(to)
+			pos = s + pre + el
 		}
 	}
 }
@@ -1331,6 +1702,7 @@ public cmd_reload()
 	for (new i = 0; i < g_ListCount; i++)
 		ArrayDestroy(g_Lists[i])
 	g_ListCount = 0
+	lang_unload()
 	load_lines()
 	server_print("[botchat] %d sections", g_ListCount)
 	return PLUGIN_HANDLED
@@ -1339,32 +1711,47 @@ public cmd_reload()
 // botchat.ini, then every botchat-*.ini beside it (sections in them add to the same ones)
 load_lines()
 {
-	load_lines_from("botchat.ini")
+	load_lines_from(fmt("%s/gamemodes/botchat.ini", g_CfgDir), g_Sections, true)
 	orders_load()
 	new dir[160], file[64]
 	formatex(dir, charsmax(dir), "%s/gamemodes", g_CfgDir)
 	new h = open_dir(dir, file, charsmax(file))
-	if (!h)
-		return
-	do
+	if (h)
 	{
-		if (equali(file, "botchat-", 8) && strlen(file) > 12 && equali(file[strlen(file) - 4], ".ini"))
-			load_lines_from(file)
+		do
+		{
+			if (equali(file, "botchat-", 8) && strlen(file) > 12 && equali(file[strlen(file) - 4], ".ini"))
+				load_lines_from(fmt("%s/%s", dir, file), g_Sections, true)
+		}
+		while (next_file(h, file, charsmax(file)))
+		close_dir(h)
 	}
-	while (next_file(h, file, charsmax(file)))
-	close_dir(h)
+	// the languages the bots speak now are read up front (others the first time they're needed)
+	lang_need(ls_main_lang())
+	new code[8]
+	get_pcvar_string(g_pBotLangOther, code, charsmax(code))
+	if (get_pcvar_num(g_pBotLangMix) > 0)
+	{
+		new o = ls_lang_index(code)
+		if (o >= 0)
+			lang_need(o)
+	}
 }
 
-load_lines_from(const name[])
+// A file's sections into `into` (English: the fixed table of lists; a language: lists of its own)
+load_lines_from(const path[], Trie:into, bool:eng)
 {
-	new f = fopen(fmt("%s/gamemodes/%s", g_CfgDir, name), "rt")
+	new f = fopen(path, "rt")
 	if (!f)
 		return
-	new line[192], Array:cur = Invalid_Array
+	new line[320], Array:cur = Invalid_Array
 	while (!feof(f))
 	{
 		fgets(f, line, charsmax(line))
 		trim(line)
+		// (a UTF-8 BOM at the start of the file)
+		if ((line[0] & 0xFF) == 0xEF && (line[1] & 0xFF) == 0xBB && (line[2] & 0xFF) == 0xBF)
+			copy(line, charsmax(line), line[3])
 		if (!line[0] || line[0] == ';')
 			continue
 		if (line[0] == '[')
@@ -1372,15 +1759,23 @@ load_lines_from(const name[])
 			new name[48]
 			copyc(name, charsmax(name), line[1], ']')
 			strtolower(name)
-			if (!TrieGetCell(g_Sections, name, cur))
+			if (!TrieGetCell(into, name, cur))
 			{
-				if (g_ListCount >= MAX_SECTIONS)
+				if (eng)
 				{
-					cur = Invalid_Array
-					continue
+					if (g_ListCount >= MAX_SECTIONS)
+					{
+						cur = Invalid_Array
+						continue
+					}
+					cur = g_Lists[g_ListCount++] = ArrayCreate(128)
 				}
-				cur = g_Lists[g_ListCount++] = ArrayCreate(128)
-				TrieSetCell(g_Sections, name, cur)
+				else
+				{
+					cur = ArrayCreate(LANG_LINE)
+					ArrayPushCell(g_LangLists, cur)
+				}
+				TrieSetCell(into, name, cur)
 			}
 			continue
 		}
@@ -1388,6 +1783,179 @@ load_lines_from(const name[])
 			ArrayPushString(cur, line)
 	}
 	fclose(f)
+}
+
+// ---- other languages: the lines, and how bots of each one type --------------------------
+
+// A language's lines, read the first time they're needed (every .ini in its folder)
+bool:lang_need(l)
+{
+	if (l <= 0 || l >= LS_LANGS)
+		return false
+	if (g_LangLoaded[l])
+		return g_LangSec[l] != Invalid_Trie
+	g_LangLoaded[l] = true
+	if (g_LangLists == Invalid_Array)
+		g_LangLists = ArrayCreate()
+	new dir[160], file[64]
+	formatex(dir, charsmax(dir), "%s/gamemodes/botchat/%s", g_CfgDir, LS_LANG_DIR[l])
+	new h = open_dir(dir, file, charsmax(file))
+	if (!h)
+		return false
+	g_LangSec[l] = TrieCreate()
+	do
+	{
+		new n = strlen(file)
+		if (n > 4 && equali(file[n - 4], ".ini"))
+			load_lines_from(fmt("%s/%s", dir, file), g_LangSec[l], false)
+	}
+	while (next_file(h, file, charsmax(file)))
+	close_dir(h)
+	server_print("[botchat] %s: %d sections", LS_LANG_DIR[l], TrieGetSize(g_LangSec[l]))
+	return true
+}
+
+lang_unload()
+{
+	if (g_LangLists != Invalid_Array)
+	{
+		for (new i = 0; i < ArraySize(g_LangLists); i++)
+		{
+			new Array:a = ArrayGetCell(g_LangLists, i)
+			ArrayDestroy(a)
+		}
+		ArrayClear(g_LangLists)
+	}
+	for (new l = 0; l < LS_LANGS; l++)
+	{
+		if (g_LangSec[l] != Invalid_Trie)
+			TrieDestroy(g_LangSec[l])
+		g_LangSec[l] = Invalid_Trie
+		g_LangLoaded[l] = false
+	}
+}
+
+// A section's lines in a language (Invalid_Array: it has none)
+Array:lang_list(l, const section[])
+{
+	new Array:list = Invalid_Array
+	if (l == 0)
+		TrieGetCell(g_Sections, section, list)
+	else if (lang_need(l))
+		TrieGetCell(g_LangSec[l], section, list)
+	return list
+}
+
+// One of a language's style lines ([_laugh], [_word], [_city]...): the `n`th (wrapping), "" none
+bool:lang_style(l, const section[], n, out[], len)
+{
+	out[0] = 0
+	new Array:list = lang_list(l, section)
+	if (list == Invalid_Array || !ArraySize(list))
+		return false
+	new raw[LANG_LINE]
+	ArrayGetString(list, (n & 0x7FFFFFFF) % ArraySize(list), raw, charsmax(raw))
+	new bar = contain(raw, "|")
+	copy(out, len, raw[bar + 1])
+	trim(out)
+	return out[0] != 0
+}
+
+// A key=value style line of a language ([_fmt], [_hobby]): the value, or `def`
+lang_fmt(l, const section[], const key[], out[], len, const def[])
+{
+	copy(out, len, def)
+	if (l <= 0)
+		return
+	new Array:list = lang_list(l, section)
+	if (list == Invalid_Array)
+		return
+	new raw[LANG_LINE], kl = strlen(key)
+	for (new i = 0; i < ArraySize(list); i++)
+	{
+		ArrayGetString(list, i, raw, charsmax(raw))
+		new bar = contain(raw, "|")
+		if (equali(raw[bar + 1], key, kl) && raw[bar + 1 + kl] == '=')
+		{
+			copy(out, len, raw[bar + 2 + kl])
+			trim(out)
+			return
+		}
+	}
+}
+
+// A [_fmt] line with # for a number ("# sec ago")
+lang_fmt_num(l, const key[], n, out[], len, const def[])
+{
+	new f[64]
+	lang_fmt(l, "_fmt", key, f, charsmax(f), def)
+	replace_string(f, charsmax(f), "#", fmt("%d", n))
+	copy(out, len, f)
+}
+
+// Each bot's language, from its name and the server's settings (again each round: the
+// settings can change in the game)
+lang_assign(id)
+{
+	if (!is_user_connected(id))
+		return
+	new name[32]
+	get_user_name(id, name, charsmax(name))
+	if (is_user_bot(id))
+	{
+		g_Lang[id] = ls_bot_lang(name)
+		g_KnowsEn[id] = ls_bot_knows_en(name, g_Lang[id])
+	}
+	else
+	{
+		g_Lang[id] = 0
+		g_KnowsEn[id] = true
+	}
+}
+
+// What a person usually writes in: what they wrote lately, else their game's language
+person_lang(id)
+{
+	if (g_SaidLangAt[id] > 0.0 && get_gametime() - g_SaidLangAt[id] < 600.0)
+		return g_SaidLang[id]
+	new code[8]
+	get_user_info(id, "lang", code, charsmax(code))
+	new l = ls_lang_index(code)
+	return l >= 0 ? l : 0
+}
+
+bool:bot_speaks(id, l)
+{
+	return l == g_Lang[id] || (l == 0 && g_KnowsEn[id])
+}
+
+// The language `id` says its next line in: its own, or the one the person it answers wrote in
+// when it speaks that (a bot answers a bot the same way); someone it can't follow gets its own
+// language, or now and then its broken English
+speak_lang(id, other)
+{
+	g_SpeakX = false
+	if (id < 1 || id > MaxClients)
+		return 0
+	new own = g_Lang[id]
+	if (!other || other == id || other > MaxClients || !is_user_connected(other))
+		return own
+	new Float:now = get_gametime()
+	new heard = (g_SaidLangAt[other] > 0.0 && now - g_SaidLangAt[other] < 90.0) ? g_SaidLang[other] : (is_user_bot(other) ? g_Lang[other] : person_lang(other))
+	if (heard == own)
+		return own
+	if (bot_speaks(id, heard))
+	{
+		g_SpeakX = heard == 0 && own != 0
+		return heard
+	}
+	// (the same pair, the same choice for a few minutes, so it doesn't flip line to line)
+	if (own != 0 && g_KnowsEn[id] && ((id * 7 + other * 13 + floatround(now / 240.0, floatround_floor)) % 5) < 2)
+	{
+		g_SpeakX = true
+		return 0
+	}
+	return own
 }
 
 // ---- who the bots are ----------------------------------------------------------------
@@ -2124,6 +2692,9 @@ bool:has_persona(id, const letters[])
 {
 	if (letters[0] == '*')
 		return true
+	// (English that isn't its first language: the x lines fit it)
+	if (g_SpeakX && contain(letters, "x") != -1)
+		return true
 	return contain(letters, fmt("%c", PERSONAS[g_Persona[id]])) != -1
 }
 
@@ -2553,7 +3124,7 @@ want(id, const section[], other, Float:base, Float:delay = -1.0, chain = 0, bool
 	if (random_float(0.0, 1.0) > base * level_mult() * boost * phase_factor(id, section)
 		* ((match_like() && !equal(section, "callout", 7)) ? 0.4 : 1.0) * style_chat())
 		return
-	new text[128]
+	new text[LANG_LINE]
 	g_CtxOther = other
 	new bool:ok = pick_line(id, section, text, charsmax(text), false, chain > 0)
 	// deathmatch: quick reactions ("ns", "wtf", "again?"); up to three tries for a short one,
@@ -2585,6 +3156,8 @@ offer(id, other, const text[], const section[], Float:delay, bool:team)
 	g_OfferBot[o] = id
 	g_OfferOther[o] = other
 	copy(g_OfferText[o], charsmax(g_OfferText[]), text)
+	g_OfferLang[o] = g_PickLang
+	g_PickLang = 0
 	copy(g_OfferBase[o], charsmax(g_OfferBase[]), g_PickBase)
 	copy(g_OfferCond[o], charsmax(g_OfferCond[]), g_PickCond)
 	copy(g_OfferSec[o], charsmax(g_OfferSec[]), section)
@@ -2630,6 +3203,7 @@ public task_director()
 		new Float:delay = g_OfferDelay[best]
 		if (turn)
 			delay = (delay < 0.0 ? typing_time(g_OfferText[best]) : delay) + random_float(1.0, 3.0) * float(turn)
+		g_PickLang = g_OfferLang[best]
 		queue(g_OfferBot[best], g_OfferOther[best], g_OfferText[best], 0, g_OfferTeam[best], delay, g_OfferSec[best])
 		cap_count(get_gametime())
 		g_OfferBid[best] = 0.0
@@ -2798,16 +3372,38 @@ next_map(out[], len)
 // commit false: the director decides later whether it's said (commit_line)
 bool:pick_line(id, const section[], text[], len, bool:answer = false, bool:commit = true)
 {
+	// in the language it speaks to this one (its own, or the other's when it speaks that); a
+	// section that language doesn't have, or has nothing fitting in, is said in English
+	new l = speak_lang(id, g_CtxOther)
+	new bool:x = g_SpeakX
+	if (l > 0)
+	{
+		new Array:ll = lang_list(l, section)
+		g_PickLang = l
+		if (ll != Invalid_Array && pick_from(id, ll, section, text, len, answer, commit))
+			return true
+		// (English for it now: lines for people it isn't the first language of come up more)
+		x = true
+	}
 	new Array:list
 	if (!TrieGetCell(g_Sections, section, list))
 		return false
+	g_PickLang = 0
+	g_SpeakX = x && g_Lang[id] != 0
+	new bool:ok = pick_from(id, list, section, text, len, answer, commit)
+	g_SpeakX = false
+	return ok
+}
+
+bool:pick_from(id, Array:list, const section[], text[], len, bool:answer, bool:commit)
+{
 	new n = ArraySize(list)
 	if (!n)
 		return false
 	new Float:p = personality(), Float:now = get_gametime()
 	new mood[8]
 	mood_of(id, g_CtxOther, mood, charsmax(mood))
-	static raw[192], cond[96], Float:cw[MAX_CANDIDATES], cs[MAX_CANDIDATES], ci[MAX_CANDIDATES]
+	static raw[LANG_LINE], cond[96], Float:cw[MAX_CANDIDATES], cs[MAX_CANDIDATES], ci[MAX_CANDIDATES]
 	new cn, best = -1, fallback = -1, fseen
 	for (new i = 0; i < n; i++)
 	{
@@ -3221,7 +3817,8 @@ fact_match(id, other, const k[], const o[], const v[])
 // in game, and take a moment before they start
 Float:typing_time(const text[], Float:read_min = 0.8, Float:read_max = 2.2)
 {
-	return random_float(read_min, read_max) + float(strlen(text)) * random_float(0.1, 0.17)
+	// (letters, not bytes: Cyrillic is two bytes a letter, Chinese three and quick to type with an IME)
+	return random_float(read_min, read_max) + float(utf8_chars(text)) * random_float(0.1, 0.17)
 }
 
 queue(id, other, const text[], chain, bool:team, Float:delay, const section[] = "", bool:quiet = false, bool:raw = false)
@@ -3242,6 +3839,9 @@ queue(id, other, const text[], chain, bool:team, Float:delay, const section[] = 
 	g_PendChain[slot] = chain
 	g_PendTeam[slot] = team
 	copy(g_PendText[slot], charsmax(g_PendText[]), text)
+	// (the language of the line just picked; the model's own text: whatever the bot speaks now)
+	g_PendLang[slot] = raw ? speak_lang(id, other) : g_PickLang
+	g_PickLang = 0
 	copy(g_PendSec[slot], charsmax(g_PendSec[]), section)
 	g_PendQuiet[slot] = quiet
 	g_PendAlive[slot] = bool:is_user_alive(id)
@@ -3378,8 +3978,9 @@ public task_say(task)
 	if (other && !is_user_connected(other))
 		other = 0
 
-	new text[128], tag[24]
+	new text[LANG_LINE], tag[24]
 	copy(text, charsmax(text), g_PendText[slot])
+	g_FillLang = g_PendLang[slot]
 	// someone who sounds really down: no insults or "kys" at them, whatever the line was (checked
 	// before the typos go in, so "shtu up" is still "shut up"); only people get marked as down
 	if (other && distressed(other) && distress_unkind(text))
@@ -3410,17 +4011,20 @@ public task_say(task)
 		// killed while typing: it hits enter on what it had ("nice sh")
 		new l = strlen(text)
 		if (g_PendAlive[slot] && !is_user_alive(id) && l > 8 && random_num(1, 3) == 1 && !equal(g_PendSec[slot], "r_distress"))
-			text[random_num(l * 2 / 5, l * 3 / 4)] = 0
+			utf8_cut(text, random_num(l * 2 / 5, l * 3 / 4))
 		// the chat key's letter in front, now and then ("ygo b", "uok"): typing as the key's pressed
 		else if (g_Typos[id] >= 8 && random_num(1, 150) == 1)
 		{
-			new out[128]
+			new out[LANG_LINE]
 			formatex(out, charsmax(out), "%c%s", team ? 'u' : 'y', text)
 			copy(text, charsmax(text), out)
 		}
 	}
 	if (!text[0])
 		return
+	// (what it's speaking now: a bot answering it answers in that, when it can)
+	g_SaidLang[id] = g_PendLang[slot]
+	g_SaidLangAt[id] = get_gametime()
 	engclient_cmd(id, team ? "say_team" : "say", text)
 	// (to whom, for the model's prompt: the one it answers; else everyone or the team)
 	hist_add(id, text, team ? get_user_team(id) : 0, chain > 0 ? other : 0)
@@ -3598,7 +4202,7 @@ style_text(id, text[])
 	if (!shout && !old && contain("njcstkxhzpbdumAHLOS", fmt("%c", p)) != -1)
 	{
 		if (random_num(1, 100) <= 80)
-			strtolower(text)
+			utf8_lower(text, LANG_LINE - 1)
 		new l = strlen(text)
 		if (l > 1 && text[l - 1] == '.')
 			text[l - 1] = 0
@@ -3609,7 +4213,8 @@ style_text(id, text[])
 		if (l > 4)
 		{
 			new i = random_num(1, l - 3)
-			if (text[i] != ' ' && text[i + 1] != ' ')
+			// (two plain letters only: a letter of another script is several bytes)
+			if (text[i] != ' ' && text[i + 1] != ' ' && text[i] < 0x80 && text[i + 1] < 0x80 && text[i] > 0 && text[i + 1] > 0)
 			{
 				new c = text[i]
 				text[i] = text[i + 1]
@@ -3635,7 +4240,7 @@ decorate(id, text[], len)
 		{
 			if (contain("aeiouAEIOU", fmt("%c", text[i])) != -1)
 			{
-				new out[128], k
+				new out[LANG_LINE], k
 				for (new j = 0; j < l && k < charsmax(out) - 3; j++)
 				{
 					out[k++] = text[j]
@@ -3651,21 +4256,50 @@ decorate(id, text[], len)
 			}
 		}
 	}
-	// its own laugh and text-speak
-	if (g_Laugh[id] > 2)
+	// its laugh, word and text-speak: English ones, or its language's ([_laugh], [_word], [_short])
+	new lang = g_FillLang, laugh[24], word[24]
+	copy(laugh, charsmax(laugh), LAUGHS[g_Laugh[id]])
+	copy(word, charsmax(word), WORDS[g_Word[id]])
+	if (lang > 0)
 	{
-		replace_word(text, len, "lol", LAUGHS[g_Laugh[id]])
-		replace_word(text, len, "haha", LAUGHS[g_Laugh[id]])
+		new h = model_hash(id)
+		if (!lang_style(lang, "_laugh", h / 3, laugh, charsmax(laugh)))
+			copy(laugh, charsmax(laugh), "lol")
+		if (word[0])
+			lang_style(lang, "_word", h / 11, word, charsmax(word))
+		replace_word(text, len, "lol", laugh)
+		replace_word(text, len, "haha", laugh)
+		if (g_TextSpeak[id])
+		{
+			new Array:sl = lang_list(lang, "_short"), raw[LANG_LINE], from[64]
+			for (new w = 0; sl != Invalid_Array && w < ArraySize(sl); w++)
+			{
+				ArrayGetString(sl, w, raw, charsmax(raw))
+				new bar = contain(raw, "|"), eq = contain(raw[bar + 1], "=")
+				if (eq <= 0)
+					continue
+				copy(from, min(eq, charsmax(from)), raw[bar + 1])
+				replace_word(text, len, from, raw[bar + 2 + eq])
+			}
+		}
 	}
-	// "c1" for ok: an old habit from the radio menu days
-	if (LibraryExists("gm_people", LibType_Library) && people_get(id, "age") >= 2 && people_get(id, "skill") >= 2 && random_num(1, 4) == 1)
-		replace_word(text, len, "ok", "c1")
-	if (g_TextSpeak[id])
+	else
 	{
-		static const FROM[][] = { "you're", "your", "you", "thanks", "please", "though", "probably", "because", "okay", "really", "people", "tonight" }
-		static const TO[][] = { "ur", "ur", "u", "thx", "pls", "tho", "prob", "cuz", "k", "rly", "ppl", "tn" }
-		for (new w = 0; w < sizeof FROM; w++)
-			replace_word(text, len, FROM[w], TO[w])
+		if (g_Laugh[id] > 2)
+		{
+			replace_word(text, len, "lol", laugh)
+			replace_word(text, len, "haha", laugh)
+		}
+		// "c1" for ok: an old habit from the radio menu days
+		if (LibraryExists("gm_people", LibType_Library) && people_get(id, "age") >= 2 && people_get(id, "skill") >= 2 && random_num(1, 4) == 1)
+			replace_word(text, len, "ok", "c1")
+		if (g_TextSpeak[id])
+		{
+			static const FROM[][] = { "you're", "your", "you", "thanks", "please", "though", "probably", "because", "okay", "really", "people", "tonight" }
+			static const TO[][] = { "ur", "ur", "u", "thx", "pls", "tho", "prob", "cuz", "k", "rly", "ppl", "tn" }
+			for (new w = 0; w < sizeof FROM; w++)
+				replace_word(text, len, FROM[w], TO[w])
+		}
 	}
 	// already ends in a laugh, an emoticon or a question: nothing more on the end
 	l = strlen(text)
@@ -3675,15 +4309,13 @@ decorate(id, text[], len)
 	if (!ended)
 	{
 		// the word it keeps using
-		if (WORDS[g_Word[id]][0] && strlen(text) < 30 && random_float(0.0, 100.0) <= 7.0 * pm)
-			add(text, len, fmt(" %s", WORDS[g_Word[id]]))
+		if (word[0] && utf8_chars(text) < 30 && random_float(0.0, 100.0) <= 7.0 * pm)
+			add(text, len, fmt(" %s", word))
 		// its emoticon, or an ending its personality likes (with its own laugh)
 		else if (EMOTES[g_Emote[id]][0] && random_float(0.0, 100.0) <= 6.0 * pm)
 			add(text, len, fmt(" %s", EMOTES[g_Emote[id]]))
 		else
 		{
-			new laugh[12]
-			copy(laugh, charsmax(laugh), LAUGHS[g_Laugh[id]])
 			new Float:r = random_float(0.0, 100.0) / floatmax(pm, 0.01)
 			switch (p)
 			{
@@ -3698,8 +4330,8 @@ decorate(id, text[], len)
 		}
 	}
 	// shouting is rare: only the loud ones, now and then, and short lines
-	if (g_Shouty[id] > 1 && (p == 'j' || p == 's' || p == 'k' || p == 'h') && random_float(0.0, 100.0) <= 1.5 * pm && strlen(text) <= 20)
-		strtoupper(text)
+	if (g_Shouty[id] > 1 && (p == 'j' || p == 's' || p == 'k' || p == 'h') && random_float(0.0, 100.0) <= 1.5 * pm && utf8_chars(text) <= 20)
+		utf8_upper(text)
 }
 
 // `from` as a whole word (any case) replaced by `to`
@@ -3710,9 +4342,10 @@ replace_word(text[], len, const from[], const to[])
 	{
 		new s = start + at
 		new before = s > 0 ? text[s - 1] : ' ', after = text[s + fl]
-		if (!isalnum(before) && !isalnum(after) && before != 39 && after != 39)
+		// (a letter of another script is a word letter too: "лол" inside "лолка" stays)
+		if (!isalnum(before) && !isalnum(after) && before != 39 && after != 39 && (before & 0xFF) < 0x80 && (after & 0xFF) < 0x80)
 		{
-			new rest[128]
+			new rest[LANG_LINE]
 			copy(rest, charsmax(rest), text[s + fl])
 			text[s] = 0
 			add(text, len, to)
@@ -4260,7 +4893,7 @@ crash_out(id)
 		|| random_float(0.0, 1.0) > 0.8 * level_mult() * floatmin(personality() * mood_factor("rage"), 3.0))
 		return
 	g_RageAt = now
-	new text[128], Float:at = random_float(1.0, 2.0)
+	new text[LANG_LINE], Float:at = random_float(1.0, 2.0)
 	new n = random_num(1, 3)
 	for (new i = 0; i < n; i++)
 	{
@@ -4396,7 +5029,7 @@ public ev_intermission()
 		order[j] = order[k]
 		if (random_float(0.0, 100.0) > pct)
 			continue
-		new text[128]
+		new text[LANG_LINE]
 		if (pick_line(i, "map_end", text, charsmax(text), true))
 		{
 			queue(i, 0, text, MAX_CHAIN, false, random_float(0.8, 3.0) + said * random_float(0.8, 2.0) + typing_time(text, 0.0, 0.0))
@@ -5968,7 +6601,7 @@ bool:answer(bot, const what[], human, bool:team, Float:extra, bool:quiet = false
 	// still typing an answer from the model
 	if (!bot || g_AiState[bot])
 		return false
-	new section[32], text[128]
+	new section[32], text[LANG_LINE]
 	copy(section, charsmax(section), what)
 	resolve_state(section, charsmax(section), human, bot)
 	g_CtxOther = human
@@ -13144,7 +13777,7 @@ heard_line(id, const said[], bool:team, bool:typed)
 		trace_add(g_TrDecision, charsmax(g_TrDecision), "off")
 		return
 	}
-	new msg[128]
+	new msg[192]
 	copy(msg, charsmax(msg), said)
 	trim(msg)
 	if (!msg[0] || msg[0] == '/' || msg[0] == '!')
@@ -13159,8 +13792,9 @@ heard_line(id, const said[], bool:team, bool:typed)
 	if (!g_Replaying)
 		hist_add(id, msg, team ? get_user_team(id) : 0, -1, !typed)
 	// other languages: lowercase (UTF-8) and the phrases the order files know, in English
-	utf8_lower(msg, charsmax(msg))
-	orders_translate(msg, charsmax(msg))
+	new said_lang = understand(id, msg, charsmax(msg))
+	g_SaidLang[id] = said_lang
+	g_SaidLangAt[id] = get_gametime()
 	normalize(msg)
 	// "timeleft", "nextmap": the server answers those itself
 	new first[16]
@@ -13756,7 +14390,7 @@ ai_finish(bot, const said[])
 	ai_close(bot)
 	if (stale)
 		return
-	new text[128], bool:raw = said[0] != 0
+	new text[LANG_LINE], bool:raw = said[0] != 0
 	copy(text, charsmax(text), raw ? said : g_AiFallback[bot])
 	// the model said to do something too: the same yes or no as asking in chat; if it won't
 	// or can't after all, it says that instead of what the model wrote
@@ -16499,8 +17133,7 @@ public cmd_selftest()
 	{
 		new m[128]
 		copy(m, charsmax(m), O[i])
-		utf8_lower(m, charsmax(m))
-		orders_translate(m, charsmax(m))
+		understand(0, m, charsmax(m))
 		normalize(m)
 		new want[64]
 		copy(want, charsmax(want), OE[i])
@@ -16537,8 +17170,7 @@ public cmd_selftest()
 	{
 		new m[128], social[24], list[3], args[3], places[3][32], targets[3][4], ntargets[3]
 		copy(m, charsmax(m), R[i])
-		utf8_lower(m, charsmax(m))
-		orders_translate(m, charsmax(m))
+		understand(0, m, charsmax(m))
 		normalize(m)
 		social_section(m, social, charsmax(social))
 		new n = parse_intents(0, m, list, args, places, targets, ntargets)
