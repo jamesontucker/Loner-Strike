@@ -1,0 +1,126 @@
+{
+  "modes": {
+    "classic": "Gỡ bom & giải cứu con tin",
+    "csdm": "Theo đội, hồi sinh ngay, tự chọn súng",
+    "csdm_ffa": "Ai cũng là địch, hồi sinh ngay",
+    "gungame": "Lấy kill để lên cấp súng",
+    "gungame_team": "Cả đội chung cấp",
+    "gungame_solo": "Hai đội, mỗi người tự lên cấp",
+    "zombie": "Sống sót qua dịch lây nhiễm",
+    "match": "Scrim: /ready, round dao, MR15, đổi phe giữa trận",
+    "knife": "Chỉ dao",
+    "pistols": "Không súng chính",
+    "deagle": "Mỗi lần spawn có Deagle",
+    "awp": "Mỗi lần spawn có AWP",
+    "scoutz": "Scout, trọng lực thấp, lái trên không",
+    "grenadewar": "Chỉ lựu đạn HE: ném xong có quả mới",
+    "surf": "Lái trên không, súng miễn phí, round dài",
+    "war3": "Chủng tộc, kỹ năng, vật phẩm & chiêu cuối; lưu XP",
+    "hns": "T trốn, CT cầm dao đi tìm",
+    "paintball": "Trúng một phát là loại, về lại khi kẻ hạ bạn bị loại",
+    "kreedz": "Leo một mình: bấm giờ, checkpoint, top 15",
+    "deathrun": "Một người bật bẫy, còn lại chạy qua đường đua",
+    "jailbreak": "Tù nhân và cai ngục: lệnh quản ngục, nổi loạn, last request",
+    "fun": "Map vui: nút bấm, dịch chuyển, đấu trường và súng của map",
+    "basebuilder": "Dựng căn cứ, sống sót trước zombie",
+    "soccerjam": "Bóng đá bằng dao: sút bóng vào khung thành địch",
+    "zp5": "Sniper, Assassin, Nemesis, Survivor & hơn nữa",
+    "ze": "Người chạy tới lối thoát, zombie săn đuổi",
+    "race": "Map đua kart và đua: về đích hoặc chạy vòng, thứ tự về đích trên HUD",
+    "shero": "Lên cấp và chọn siêu anh hùng; lưu XP",
+    "laststand": "Giữ căn cứ trước các đợt sinh vật",
+    "br": "Nhặt đồ, sống sót qua vùng thu hẹp, trụ lại cuối cùng",
+    "br_duo": "Battle Royale theo cặp: bị đánh gục thì đồng đội cứu dậy",
+    "br_squads": "Battle Royale tổ đội bốn người: lập đội ở phòng chờ"
+  },
+  "modeNames": {
+    "classic": "Cổ điển",
+    "csdm": "Deathmatch",
+    "csdm_ffa": "Hỗn chiến",
+    "gungame": "Gun Game",
+    "gungame_team": "Gun Game (Đồng đội)",
+    "gungame_solo": "Gun Game (Cá nhân)",
+    "zombie": "Zombie Plague",
+    "match": "Thi đấu (5v5)",
+    "knife": "Đấu dao",
+    "pistols": "Chỉ súng lục",
+    "deagle": "Chỉ Deagle",
+    "awp": "Chỉ AWP",
+    "scoutz": "Scoutz & Knivez",
+    "grenadewar": "Đại chiến lựu đạn",
+    "surf": "Surf",
+    "war3": "Warcraft 3",
+    "hns": "Trốn tìm",
+    "paintball": "Paintball",
+    "kreedz": "Kreedz (leo)",
+    "deathrun": "Deathrun",
+    "jailbreak": "Jailbreak",
+    "fun": "Vui nhộn",
+    "basebuilder": "Base Builder",
+    "soccerjam": "SoccerJam",
+    "zp5": "Zombie Plague Advanced",
+    "ze": "Zombie Escape",
+    "race": "Đua",
+    "shero": "SuperHero",
+    "laststand": "Tử thủ",
+    "br": "Battle Royale",
+    "br_duo": "Battle Royale: Đôi",
+    "br_squads": "Battle Royale: Tổ đội"
+  },
+  "addons": {
+    "hook": {
+      "name": "Móc kéo",
+      "desc": "Gán một phím cho +hook"
+    },
+    "quakesounds": {
+      "name": "Âm thanh Quake",
+      "desc": "First blood, multi kill..."
+    },
+    "gore": {
+      "name": "Ultimate gore",
+      "desc": "Máu, xác văng, vết bắn tung tóe"
+    },
+    "dice": {
+      "name": "Tung xúc xắc",
+      "desc": "Gõ /rtd để nhận buff hoặc lời nguyền ngẫu nhiên"
+    },
+    "parachute": {
+      "name": "Dù",
+      "desc": "Giữ nút nhảy khi đang rơi"
+    },
+    "roundmusic": {
+      "name": "Nhạc cuối round",
+      "desc": "Nhạc thắng, thả mp3 vào sound/roundsound"
+    }
+  },
+  "presets": {
+    "competitive": {
+      "name": "Thi đấu 5v5",
+      "desc": "Bot chuyên gia, khởi đầu $800, round ngắn"
+    },
+    "arcade": {
+      "name": "Hỗn loạn arcade",
+      "desc": "Deathmatch, tia laser, số sát thương, bhop"
+    },
+    "sniperduel": {
+      "name": "Đấu súng tỉa",
+      "desc": "AWP, chỉ tính headshot, ba bot chuyên gia"
+    },
+    "moonknife": {
+      "name": "Đấu dao trên mặt trăng",
+      "desc": "Dao, trọng lực scoutzknivez, bhop"
+    },
+    "zombienight": {
+      "name": "Đêm zombie",
+      "desc": "Zombie Plague trong bóng tối, server đầy người"
+    },
+    "surf": {
+      "name": "Buổi surf",
+      "desc": "surf_ski_2, lái trên không và súng miễn phí"
+    },
+    "practice": {
+      "name": "Luyện tập thư giãn",
+      "desc": "Bot dễ, $16000, đạn vô hạn"
+    }
+  }
+}
