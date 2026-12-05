@@ -1043,3 +1043,29 @@ Brain ls-ze2 `3ef7479`, `1ceb098`:
 - Next for mario: find the real way after the wall breaks (a flood from the wall's space once it's broken), and let the
   round-35 rule (links humans get stuck on, shared as bad) cut the clip link at the bridge's end sooner.
 - Regression arm: glacial_dp 1/7 (v160). Not merged into ls24 yet: no win gained, and it can wait for the next stable point.
+
+## Round 41: mario's way past the wall, blackmesa
+
+- Checked the guess from round 40 first: the learner already walks through breakables (WALK_THRU_BREAKABLES), so the
+  nav isn't missing areas behind mario's wall. A hull flood (it respects clips) from the wall finds the real way: the
+  far side of the clip wall is reached from the east, through a teleport (triggers at x 832..1344, y 896..1408,
+  z 1152, which go to x 2824, y 3088..3295) and then a walk west. The nav runs straight through the clip wall instead,
+  and the in-play rule from round 35 never took that link out: LsZeBadLink only takes out climbs, so level links
+  were never shared as bad.
+- New, general: a human held still for 3 s on its path, with the next point near and level, whose body hull is
+  blocked by the world where a line is not (a clip), takes that link out for everyone for two minutes. So do the
+  nav's other links across the same wall from round there, and it goes around (`bot_ls_ze_off` 268435456 off).
+  ls-ze3 `721ca42`. At mario's bridge end it fires and takes out the parallel links (5 cuts in one round).
+- Also: no jumps on a floor that breaks when landed on (a stuck-jump's landing broke the bridge under two crouched
+  humans), and the barricade shots by a fragile floor were relaxed to "at a walk or slower, 0.15 s apart". At
+  "standing still" the wall only broke in 1 of 3 rounds; relaxed, it broke in 3 of 3.
+- mario after the cuts: the humans go back and down to the 384 level, and the nav then sends them to the end over a
+  link from (-1475 1275 384) straight to (-20 -1649 -2432), a fall into the map's bottom teleport. They wait there and
+  don't take it. Not solved yet; next is to find out what that link is and whether a body can use it.
+- blackmesa (v163, 25 min, 7 rounds, 0 wins): the catwalk gap isn't the bottleneck now. Humans hardly reach it
+  (1 trace row near it). Most of the time goes to the first three route points: the spawn 31%, (-3188 -462) 20%,
+  (-3012 1000) 23%.
+- Regression arms: glacial_dp 1/14 (v161, with the clip check), 1/14 (v163), against 2/11-2/15 and 1/7 before.
+- Classic, de_dust2, 10 min: v164 8 rounds, 46 kills, 56% moving, 2 stuck spells over 10 s; the pushed ls-24 build 8 rounds,
+  45 kills, 60% moving, 4 stuck spells. No difference (the new code only runs with Zombie Escape on).
+- Not merged into ls24: no win gained yet, and ls28 is being cut from ls-24 `3447001`.
