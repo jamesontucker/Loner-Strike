@@ -21,7 +21,10 @@ hosts, CS2 players trying the classic). Write what they say in game and on forum
 - **Counters**: 명 (players, bots), 개 (things, maps, add-ons), 판 / 라운드 (rounds), 번 (times),
   초/분/시간. **Plurals**: write `_other` only.
 - Hanja: none (the language check flags it). Loanwords in Hangul the way players write them.
-- Punctuation: Latin . , ? ! and "" quotes; … for ellipsis.
+- Punctuation: Latin . , ? ! and … for ellipsis. **UI names, menu paths and quoted labels in
+  sentences: ‘…’** (curly single quotes, as Korean software writes them): ‘설정 > 도움말’에서,
+  ‘저장’을 누르세요. Example text the user types or sees in game: "…" (curly double quotes “…”).
+- Lists: `common:listSep` ", ", `listLastSep` " 및 "; `sentenceSep` ". ".
 - Names stay: Loner-Strike, Counter-Strike, Condition Zero, Steam, CrossOver, AMX Mod X,
   ReGameDLL, GameBanana, Discord, map names, cvars, console commands, file names.
 - **In game**: Hangul shows on the Windows client (Valve ships the client in Korean); the Linux
@@ -74,7 +77,7 @@ hosts, CS2 players trying the classic). Write what they say in game and on forum
 | AFK | 잠수 / AFK | |
 | cheater / hacker | 핵 사용자 / 핵쟁이 | casual 핵; wallhack 월핵, aimbot 에임핵 |
 | god mode / noclip | 무적 / noclip | |
-| rock the vote / nominate | 맵 투표 (rtv) / 추천 | |
+| rock the vote / nominate | 맵 투표 (rtv) / 맵 추천 | rtm 모드 투표 |
 | demo | 데모 | record 데모 녹화 |
 
 ## The app
@@ -93,7 +96,177 @@ hosts, CS2 players trying the classic). Write what they say in game and on forum
 | Game Mode Studio | 게임 모드 스튜디오 | |
 | Get more / Community | 더 받기 / 커뮤니티 | |
 | Moderation / Admins | 관리 / 관리자 | |
-| kick / ban / mute | 추방 / 차단 / 음소거 | 킥, 밴 in casual lines |
+| kick / ban / mute | 강퇴 / 밴 / 음소거 | unban 밴 해제; chat gag 채팅 금지; 차단 only for blocking a friend/person |
 | update / backup / restore | 업데이트 / 백업 / 복원 | |
 | skin / player model | 스킨 / 캐릭터 모델 | |
 | AI Conversation | AI 대화 | feature name (feature-names.md) |
+| match (5v5) / scrim | 매치 / 스크림 (연습 경기) | |
+| bomb site | A 사이트 / B 사이트 | 폭탄 설치 지점 in formal text |
+| buy zone / buy time | 구매 구역 / 구매 시간 | |
+| primary / secondary weapon | 주무기 / 보조무기 | |
+| half-time | 하프 타임 / 진영 교체 | |
+| draw | 무승부 | |
+| ready | 준비 | `/ready` kept |
+| pause / tactical pause | 일시정지 / 작전 타임 | |
+| callouts | 콜아웃 (위치 콜) | tool name 콜아웃 |
+| map vote / next map | 맵 투표 / 다음 맵 | map restart 맵 재시작 |
+| zombie modes | 좀비 모드 | Zombie Plague kept |
+| teabagging | 티배깅 | |
+| tilt | 멘탈 나감 | |
+| regular (player) | 단골 | |
+| lobby (people on a server) | 방 / 서버 인원 | |
+| team kill | 팀킬 | |
+| assist | 어시스트 | |
+| accuracy / headshot % | 명중률 / 헤드샷 비율 | |
+
+## The app (settled)
+
+| English | 한국어 | Notes |
+|---|---|---|
+| Play (page / button) | 플레이 / 시작 | sidebar 플레이 |
+| Rules (page) | 규칙 | |
+| Fun & effects | 재미와 효과 | sidebar 재미 |
+| Add-ons | 애드온 | |
+| Mods (page) | 모드 | |
+| Get more | 더 받기 | |
+| Players / Admins | 플레이어 / 관리자 | |
+| Moderation | 관리 | reports, bans, mutes |
+| host (the person) | 방장 | 호스트 only for a host name / machine ("호스트 이름") |
+| machine (rented Linux) | 머신 | |
+| dedicated server | 전용 서버 | |
+| setup (the installer) | 설치 / 설치 프로그램 | Run full setup 전체 설치 실행 |
+| Repair | 복구 | |
+| rotation | 로테이션 (맵 로테이션) | |
+| Quick bar | 퀵 바 | |
+| nav (file) | nav 파일 | learn a map 맵 학습 (bots build the .nav) |
+| waypoint | 웨이포인트 | |
+| sprite | 스프라이트 | |
+| texture / texture pack | 텍스처 / 텍스처 팩 | |
+| sound pack / track | 사운드 팩 / 곡 | round-end music 라운드 종료 음악 |
+| defaults | 기본값 | Restore defaults 기본값 복원 |
+| slay / slap / freeze | 처형 / 때리기 / 얼리기 | |
+| roles: Owner, Admin, Moderator, VIP | 소유자, 관리자, 운영자, VIP | |
+| phone panel | 휴대폰 패널 | sign out 로그아웃 |
+| personality | 성격 | |
+| AI agent / model / token | AI 에이전트 / 모델 / 토큰 | |
+| port / router / firewall | 포트 / 공유기 / 방화벽 | |
+| relay | 릴레이 | |
+| invite | 초대 | cancel an invite 초대 취소 |
+| player slots | 슬롯 | reserved slot 예약 슬롯 |
+| Save / Cancel / Close / Back / OK | 저장 / 취소 / 닫기 / 뒤로 / 확인 | |
+| Undo / Redo | 실행 취소 / 다시 실행 | |
+| Try again | 다시 시도 | |
+| Remove / Delete | 제거 / 삭제 | 제거 keeps the files elsewhere |
+| Install / Reinstall / Uninstall | 설치 / 재설치 / 제거 | |
+| Show / Hide / Sort / Search / Copy | 표시 / 숨기기 / 정렬 / 검색 / 복사 | |
+| Loading… / Saving… / Working… | 불러오는 중… / 저장 중… / 처리 중… | |
+| Lost track of X | X 진행 상황을 확인할 수 없어요 | |
+| Leave them (discard changes) | 변경 사항 버리기 | Leave (a page) 나가기; Close without saving 저장하지 않고 닫기 |
+| Reset / Refresh | 초기화 / 새로고침 | |
+| Revive / Respawn | 부활 / 리스폰 | |
+| Join password | 접속 비밀번호 | |
+| console password / RCON | 콘솔 비밀번호 / RCON | |
+| start options | 실행 옵션 | |
+| listed / unlisted | 공개 / 비공개 | |
+| public address | 공인 주소 | |
+| crash | 크래시 / 튕김 | |
+| fast downloads | 빠른 다운로드 | |
+| report (a player) | 신고 | chat log 채팅 기록 |
+| swear filter | 욕설 필터 | |
+| stats & ranks | 전적과 랭킹 | |
+| HLTV broadcast | HLTV 중계 | |
+| remix | 리믹스 | |
+| tier | 티어 | |
+| Fit (zoom) | 화면에 맞추기 | |
+| Uses (where a file is used) | 사용 위치 | |
+| overtime / add map time | 연장전 / 10분 연장 | |
+| Restart round busy | 재시작 중… | |
+
+## Feature names (feature-names.md)
+
+Game Mode Studio 게임 모드 스튜디오 · Studio (short) 스튜디오 · Creature Studio 크리처 스튜디오 ·
+Plugin Studio 플러그인 스튜디오 · Game Mode Menu 게임 모드 메뉴 (in game F3) · Tools 도구 · Map viewer 맵 뷰어 ·
+Radar maker 레이더 제작기 · Spray maker 스프레이 제작기 · Nav fixer nav 수정기 · Callouts 콜아웃 ·
+Crosshair & config 크로스헤어 & 컨피그 · Replay 리플레이 · Demo(s) 데모 (record 데모 녹화; viewdemo/record kept) ·
+Timeline 타임라인 · Custom Event 커스텀 이벤트 · Community 커뮤니티 · Add-ons 애드온 · Presets 프리셋 ·
+Kit 키트 (defuse kit 해체 키트) · Badges 배지 · Beta 베타 · Map editor 맵 에디터 · Map doctor 맵 진단 ·
+Map simulator 맵 시뮬레이터 · Bot people 봇 인물 · Textures & models 텍스처와 모델 · Effects 효과 · Overview 개요 · Skins 스킨.
+Korean players write these loanwords in Hangul, so nothing but brand names stays in Latin letters.
+
+## Mode names
+
+Classic 클래식 · Deathmatch 데스매치 · Free for all 개인전 · Match (5v5) 매치 (5v5) · Knife arena 칼전 ·
+Pistols Only 권총전 · Deagle Only 데글전 · AWP Only AWP전 · Grenade War 수류탄전 · Surf 서핑 · Hide and Seek 숨바꼭질 ·
+Kreedz (climb) Kreedz (점프맵) · Jailbreak 탈옥 · Fun 펀 모드 · Racing 레이싱 · Last Stand 최후의 저항 ·
+Battle Royale 배틀로얄 (Solo 솔로, Duos 듀오, Squads 스쿼드) · (Teams) (팀) · (Solo) (개인).
+Kept: Gun Game, Zombie Plague (Advanced), Zombie Escape, Scoutz & Knivez, Warcraft 3, Paintball, Deathrun,
+Base Builder, SoccerJam, SuperHero, Nemesis, Survivor, Chameleon. Add-on Roll the Dice 주사위 굴리기.
+
+## Bot styles (games:botStyle)
+
+Original 오리지널 · Newbie lobby 뉴비방 · Pub server 공방 · Mixed lobby 혼합방 · LAN party PC방 내전 ·
+Matchmaking 매치메이킹 · Old-timers 고인물 · Veterans 베테랑 · Locked in 집중 모드 · Gods 신 · Hackers 핵 유저.
+Option labels: Fixed 고정 · Fill server 서버 채우기 · Per human 사람당 · Minimal 최소 · Radio 무전 · None 없음 ·
+Players vote 플레이어 투표 · Next on the list 목록의 다음 · Random from the list 목록에서 무작위 ·
+Toxic 독설 · Friendly 친절 · Plain 무난 (Mild 약하게, Normal 보통, Strong 강하게, Exaggerated 과장) ·
+Their own way 마음대로 · Mostly 대체로 · Always 항상 · Closet 클로짓 · Mixed 혼합 · Rage 레이지 · Random 무작위 ·
+"Welcome screen" 환영 화면 · "Bots answer you" 봇이 대답 · "Spawn protection" 스폰 보호.
+
+## Map editor
+
+brush 브러시 · face 면 · entity 엔티티 (point / brush entity 포인트 / 브러시 엔티티, world brush 월드 브러시) ·
+classname kept · key / value 키 / 값 · prefab 프리팹 · visgroup 비스그룹 · grid 그리드 · vertex 꼭짓점 · shear 기울이기 ·
+extrude 돌출 · hollow 속 비우기 · carve 파내기 · Clip 자르기 · Merge 병합 · Group / Ungroup 그룹 / 그룹 해제 ·
+Isolate 단독 표시 · Transform 변형 · snap 스냅 (그리드에 스냅) · texture lock 텍스처 고정 · justify / fit 정렬 / 맞춤 ·
+roll / pitch / yaw 롤 / 피치 / 요 · Duplicate 복제 · Paste special 선택하여 붙여넣기 · compile 컴파일 · Playtest 플레이 테스트 ·
+Publish 게시 · leak / leak line 릭 / 릭 라인 · pointfile kept · cordon 코든 영역 · pane 창 · dock / float 도킹 / 띄우기 ·
+Top / Front / Side 위 / 앞 / 옆 · Inspector 인스펙터 · Outline 아웃라인 · Content browser 콘텐츠 브라우저 · Checks 검사
+(Problem 문제 · Warning 경고 · Note 참고) · set off (trigger) 작동시키기 · cylinder/cone/sphere/arch/ring/tube/spike/wedge/torus
+원기둥/원뿔/구/아치/링/튜브/스파이크/쐐기/토러스 · render: Textured 텍스처 · Flat 단색 · Wireframe 와이어프레임 · Collision 충돌.
+
+## Studio (Unreal Blueprint terms as Korean UE docs say them)
+
+node 노드 · pin 핀 · wire 와이어 · exec flow 실행 흐름 (실행 핀) · Event Graph 이벤트 그래프 · Function 함수 ·
+Pure Function 순수 함수 · Macro 매크로 · Custom Event 커스텀 이벤트 · variable / local 변수 / 로컬 변수 · struct 구조체 ·
+enum 열거형 · array 배열 · map (collection) 맵 컨테이너 · data table 데이터 테이블 · Timeline 타임라인 · key (Timeline) 키 ·
+track 트랙 · Promote to Variable 변수로 승격 · Collapse to Function/Macro 함수로/매크로로 접기 · Context Sensitive 컨텍스트 감지 ·
+reroute 경유 노드 · comment 코멘트 · snippet 스니펫 · breakpoint 중단점 · debugger 디버거 · component 컴포넌트 · cast 형변환.
+Node titles: events as "~함/~됨" statements (Round Started 라운드 시작됨 · Player Killed 플레이어 처치됨 · Player Spawned
+플레이어 스폰됨 · Bomb Planted 폭탄 설치됨); actions "X 설정 / X 지급 / X 생성 / X 제거 / X 찾기"; getters nouns
+(Health Of 체력 · Team Of 팀); questions "~ 여부" (Is Alive 생존 여부 · Is Bot 봇 여부 · Is Valid 유효 여부).
+Blueprint nodes: Branch 분기 · Delay 지연 · Sequence 시퀀스 · Do Once 한 번만 실행 · Do N N번 실행 · Gate 게이트 ·
+Flip Flop kept · For Loop / While Loop For 루프 / While 루프 · For Each X X마다 반복 · Switch on X X로 분기 ·
+Print String 문자열 출력 · Clamp 범위 제한 · Make X / Break X X 만들기 / X 분해 · Select 선택.
+Pins: True / False 참 / 거짓 · Then 다음 · Each 반복 · Break 중단 · Index 인덱스 · Found 찾음 · None 없음 · Done / Completed 완료 ·
+Result 결과 · Value 값 · Alpha / Lerp / Min / Max / Delta kept. Volume (sound) 볼륨 vs (zone) 볼륨 영역 · Pitch (sound) 음높이 vs
+(angle) 피치 · Dot / Cross Product 내적 / 외적 · Round (math) 반올림 vs CS 라운드 · Item (array) 항목 vs game 아이템.
+Stock help: "Runs this node." 이 노드를 실행해요. · "Goes on when it's done." 끝나면 계속해요. · "Needs a wire." 와이어를 연결해야 해요.
+Names of pins and settings inside help text in ‘ ’.
+
+## Community, creatures, spray, bot people
+
+creation 작품 · Browse / Installed / Publish / Yours 둘러보기 / 설치됨 / 게시 / 내 작품 · list / unlist 등록 / 등록 해제 ·
+credits / permissions 크레딧 / 허락 · Featured 추천 · Works with bots 봇 지원 · Checked with bots 봇 테스트 완료 ·
+moderator (Loner-Strike team) 검토자 · maker 제작자 · ported 이식.
+Creatures: type 종류 · template 템플릿 · wave 웨이브 (3웨이브) · boss 보스 · enraged 분노 · Hunt / Guard / Patrol / Wander /
+Stand still / Keep away 추격 / 경비 / 순찰 / 배회 / 제자리 / 거리 유지 · health 체력 · headcrab 헤드크랩 · vortigaunt 보르티건트 ·
+houndeye 하운드아이 · garg 가르강튀아 · snark 스나크 · Zombie 좀비 · Runner 러너 · Brute 브루트 · Turret 터렛.
+Spray: layer 레이어 · sticker 스티커 · canvas 캔버스 · opacity 불투명도 · YOUR TAG 내 태그.
+Bot people: kind of people 인물 유형 · trait 특성 · weight 가중치 · play styles Rusher 돌격형 · Roamer 로머 · Lurker 뒤치기형 ·
+Careful 신중형 · Camper 캠퍼 · Knifer 칼잡이 · Nade thrower 수류탄 장인 · troll 트롤 · spammer 도배러.
+
+## In game
+
+Chat tags: Server 서버 · Game Mode 게임 모드 · Match 매치 · Host 방장 · Report 신고 · Squads 스쿼드. On / Off 켜짐 / 꺼짐.
+Quick actions (F4) 빠른 메뉴 · Player tools 플레이어 도구 · Admin tools 관리자 도구 · save a spot / teleport 위치 저장 / 텔레포트.
+Race: lap 바퀴 · checkpoint 체크포인트 · place %d위. Jailbreak: warden 간수장 · prisoner 죄수 · guard 간수 · rebel 반란자 ·
+freeday 프리데이 · freekill 프리킬 · last request 마지막 요청 (LR) · cells 감방 · duel 결투 · Simon Says 시몬 가라사대 ·
+warday 워데이. Last Stand: wave %d웨이브 · barricade 바리케이드 · down / out 다운 / 탈락 · revive 부활 · overrun 함락.
+Battle Royale: zone 자기장 (first shrink 첫 자기장 축소) · loot 파밍 · crate 상자 · supply drop 보급 · knocked down 기절 ·
+squad 스쿼드. rarity 일반 / 고급 / 희귀 / 영웅 / 전설. Cheats: 월핵 · 에임핵 · 트리거봇 · 스핀봇 · 노리코일 · 노스프레드 ·
+버니합 스크립트 · 백트랙. Radio lines and Half-Life soundtrack titles stay English; bot command examples stay English.
+
+## Key names
+
+Keys as Korean keyboards print them: Ctrl, Shift, Alt, Delete, Enter, Esc, Tab, Page Up kept; Space 스페이스바;
+mouse 마우스 왼쪽 / 오른쪽 / 가운데 버튼; wheel 마우스 휠.
