@@ -85,7 +85,7 @@ private servers). Started 2026-12-05 (batch 2 prep); the first translator settle
 | pub server | პაბლიკი / საჯარო სერვერი | |
 | lobby | ლობი | |
 | wallhack / aimbot | ვოლჰაკი (WH) / აიმბოტი | |
-| God mode / noclip | უკვდავება (god mode) / noclip | |
+| God mode / noclip | უკვდავება / noclip | grappling hook კაუჭი (not ჰუკი/კაკვი) |
 | nominate | ნომინირება (შეთავაზება) | |
 | vote | კენჭისყრა / ხმის მიცემა | |
 
@@ -102,7 +102,7 @@ private servers). Started 2026-12-05 (batch 2 prep); the first translator settle
 | Tools / map editor | ხელსაწყოები / რუკის რედაქტორი | |
 | Game Mode Studio | თამაშის რეჟიმების სტუდია | |
 | kick / ban / mute | გაგდება / დაბლოკვა (ბანი) / დადუმება | |
-| update / backup / restore | განახლება / სარეზერვო ასლი / აღდგენა | |
+| update / backup / restore | განახლება / ბექაპი / აღდგენა | |
 | AI Conversation | AI საუბარი | feature name (feature-names.md) |
 | app | აპი | |
 | game (your game) | თამაში (შენი თამაში) | |
@@ -156,7 +156,7 @@ private servers). Started 2026-12-05 (batch 2 prep); the first translator settle
 | webhook | ვებჰუკი | |
 | creation (community) | ნამუშევარი | |
 | supporter | მხარდამჭერი | |
-| backup / restore | სარეზერვო ასლი (ბექაპი) / აღდგენა | |
+| backup / restore | ბექაპი / აღდგენა | one term everywhere, never სარეზერვო ასლი |
 
 ## Tone and typography (settled)
 
@@ -194,7 +194,7 @@ private servers). Started 2026-12-05 (batch 2 prep); the first translator settle
 | Game Mode Menu (in game) | რეჟიმების მენიუ |
 | Tools | ხელსაწყოები |
 | Map viewer / Radar maker / Spray maker / Nav fixer | რუკების მნახველი / რადარის შემქმნელი / სპრეის შემქმნელი / nav-ის შესწორება |
-| Callouts / Crosshair & config | ქოლაუთები / სამიზნე და კონფიგი |
+| Callouts / Crosshair & config | ქოლაუთები / კროსჰეირი და კონფიგი |
 | Replay / Demos | რიპლეი / დემოები |
 | Timeline / Custom Event / Event Graph | თაიმლაინი / საკუთარი მოვლენა / მოვლენების გრაფი |
 | Community / Add-ons / Presets / Kit / Badges / Beta | საზოგადოება / დამატებები / პრესეტები / ნაკრები / ნიშნები / ბეტა |
@@ -240,7 +240,7 @@ Difficulty: მარტივი / ჩვეულებრივი / რთ�
 | roll / pitch / yaw | გორება (roll) / დახრა (pitch) / მობრუნება (yaw) | sound pitch „ტონის სიმაღლე“ |
 | unit(s) | ერთეული (ერთ.) | |
 | precache | პრექეში | |
-| Volume (sound) / volume (zone) | ხმის სიმაღლე / მოცულობა (ზონა) | |
+| Volume (sound) / volume (zone) | ხმის სიძლიერე / მოცულობა (ზონა) | ხმის სიმაღლე reads as pitch |
 | Round (math) / round (CS) | დამრგვალება / რაუნდი | |
 | creature / NPC | არსება / NPC | |
 | wave / tier / spawner | ტალღა / ტირი / სპაუნერი | |
@@ -251,7 +251,7 @@ Difficulty: მარტივი / ჩვეულებრივი / რთ�
 | projectile / hitgroup | ჭურვი / ჰიტჯგუფი | |
 | heat map / layer / trace | სითბური რუკა / ფენა / ტრეისი | |
 | sprite / frame | სპრაიტი / კადრი | |
-| crosshair / sensitivity | სამიზნე / მგრძნობელობა (სენსა) | |
+| crosshair / sensitivity | კროსჰეირი / მგრძნობელობა (სენსა) | სამიზნე = a target |
 
 Studio node titles: events as short statements („რაუნდი დაიწყო“, „მოთამაშე მოკლეს“), actions as
 masdar („ჯანმრთელობის დაყენება“, „იარაღის მიცემა“, „ცვლადის დაყენება“), getters as nouns
@@ -270,7 +270,7 @@ Half-Life track names stay English. Bot command examples (go b, rush a) stay Eng
 - **Option labels quoted in the app** come from loner_ka.txt: „ფიქსირებული / სერვერის შევსება / ყოველ მოთამაშეზე“, „ბოტები შენს ჩატს პასუხობენ“, „ბოტები შეიძლება უხეშები იყვნენ“, „მისასალმებელი ეკრანი“, „როგორც აპში“, „ნებისმიერი“, „მოთამაშეები ირჩევენ / სიაში შემდეგი / სიიდან შემთხვევითი“, „დაცვა გაჩენისას“.
 - **Map simulator falls**: ვარდნა, „ვარდნა N ერთეულამდე სიმაღლიდან“; deaths to the map „სიკვდილი რუკისგან“.
 - **Ordinals**: Georgian writes მე-N („ყოველ მე-{{count}} ტალღას“), `_ordinal_other` only.
-- Lost track of X: „X-ის პროცესს კავშირი დაეკარგა“.
+- Lost track of X: „X-ის პროცესთან კავშირი დაიკარგა“ (never „…პროცესს კავშირი დაეკარგა“).
 - Push to talk: „დააჭირე და ილაპარაკე“; AI agents „AI აგენტები“, token ტოკენი.
 
 ### Studio nodes (from the nodes pass)
@@ -329,10 +329,10 @@ Half-Life track names stay English. Bot command examples (go b, rush a) stay Eng
 - Loop Body / Completed / Exit / Enter | ციკლის ტანი / დასრულდა / გასასვლელი / შესასვლელი
 - Out 0 / Then 0 | გამოსავალი 0 / შემდეგ 0
 - Is Valid / Is Not Valid (If Valid pins) | არსებობს / არ არსებობს
-- Timeline pins Play / Play from Start / Stop / Reverse / Reverse from End / Set New Time / Update | დაკვრა / დაკვრა თავიდან / გაჩერება / უკუღმა / უკუღმა ბოლოდან / ახალი დროის დაყენება / განახლება
+- Timeline pins Play / Play from Start / Stop / Reverse / Reverse from End / Set New Time / Update | გაშვება / გაშვება თავიდან / გაჩერება / უკუღმა / უკუღმა ბოლოდან / ახალი დროის დაყენება / განახლება
 - Round (math) choices | დამრგვალება / დამრგვალება ქვემოთ / ზემოთ; Truncate ჩამოჭრა
 - Dot / Cross product | სკალარული / ვექტორული ნამრავლი
-- Volume (sound) / Pitch (sound) / Pitch (rotation) | ხმის სიმაღლე / ტონის სიმაღლე / დახრა (pitch)
+- Volume (sound) / Pitch (sound) / Pitch (rotation) | ხმის სიძლიერე / ტონის სიმაღლე / დახრა (pitch)
 - input key (in~ nodes) / Use button func_button | კლავიში / ღილაკი
 - map marker / objective marker | მარკერი / მიზნის ნიშნული
 - Announcer: (radio) | დიქტორი: (line stays English)
@@ -424,8 +424,35 @@ Half-Life track names stay English. Bot command examples (go b, rush a) stay Eng
 - dock / float (panels) | მიმაგრება / ჩამოხსნა
 - frame (camera) | ხედში მოქცევა
 - leak / leak line | ხვრელი / ხვრელის ხაზი
-- key set (keyboard) | ღილაკების ნაკრები
+- key set (keyboard) | კლავიშების ნაკრები
 - Leave them (unsaved) | არ შევინახოთ
 - Textured / Flat / Wireframe / Collision | ტექსტურებით / ბრტყელი / კარკასული / შეჯახება
 - tool bar: Select Move Rotate Scale Vertex Box Clip Entity Texture Measure Hint | მონიშვნა, გადაადგილება, ბრუნვა, მასშტაბი, წვეროები, ბლოკი, ჭრა, ენთითი, ტექსტურა, საზომი, მინიშნება
 - shapes: cylinder wedge spike sphere arch cone torus | ცილინდრი, სოლი, წვეტი, სფერო, თაღი, კონუსი, ტორი
+
+## Settled by the validation (2026-12-05)
+
+- **Hacks** (section) ჰაკები; the person ჩიტერი, cheating ჩიტერობა. Never ჩიტები (reads "birds").
+- **cover** (to hide behind) საფარი, never ფარი (= shield). **solid** (not see-through) გაუმჭვირვალე; collision solid stays მყარი.
+- **crosshair** კროსჰეირი. **FPS** stays FPS („FPS-ის ჩვენება“).
+- **backup** ბექაპი everywhere (UI path „პარამეტრები > ბექაპი და აღდგენა“).
+- **the basics** (mods/setup) ძირითადი ნაკრები / ძირითადი რეჟიმები, never საფუძველი.
+- **objective** (bomb, hostages) დავალება, never მიზანი (= aim/target). **human** on a team: ადამიანი.
+- **keyboard key** კლავიში; mouse and on-screen buttons ღილაკი. **click** დააწკაპე … -ზე / კლიკი.
+- **Advanced** გაფართოებული; **Passed** (checks) წარმატებული, never გავიდა; **Undone** გაუქმდა / Undoing უქმდება…; **Live** ლაივ (ლაივ სტატუსი), ცოცხალი only for alive; **live details** (MOTD) მიმდინარე მონაცემები.
+- **missing** (files, maps players lack) ნაკლული / „რომლებიც აკლიათ“, never დაკლებული/დაკარგული.
+- **None** by context: არცერთი (count), ულიმიტო (time limit); never არა. Toggles ჩართული / გამორთული, no dotted abbreviations. Game menus Yes = კი (app bool types keep დიახ/არა).
+- **Busy labels**: present or masdar, never future passive: სახელი იცვლება…, იღება…, გადატანა…, სიიდან იღება… (Forgetting), სწორდება… (Repairing), იტვირთება: {{name}}… (Getting).
+- **Passive reports**: „X: წაკითხვა ვერ მოხერხდა“, „არ შენახულა“, „არ გამოყენებულა“, never active „ვერ წაიკითხა / არ შეინახა / არ გამოიყენა“. "They're kicked" = „სერვერიდან გავარდება“, never subjectless გააგდებს.
+- **Confirm questions** in the we-form: წავშალოთ?, დავაბრუნოთ?, გადავტვირთოთ?, დავადოთ?, დავუშვათ?.
+- **Placeholders with a helper noun**: „{{team}} გუნდის“, „{{map}} რუკის“; Latin game names take a hyphen ending: „{{game}}-ისთვის“. No double genitive („Loner-Strike-ის ვერსია“, not „-ისის“).
+- **plain letters** ლათინური ასოები. **recent list** ბოლოს გახსნილების სია. **Featured / Picked** გამორჩეული (რჩეული = favorites). **Kind** ტიპი.
+- **In-game sample text** stays English: chat message examples, swear-filter words (fuck / fucking), join and supporter lines, sample server names, „[Server]“. The MOTD starter page (HTML) may be Georgian.
+- **iOS menus** quoted in English (Share, Add to Home Screen); Windows dialog buttons too (Cancel).
+- **Pub slang keeps its edge**: AWP-ის ბოზი, რეიჯქვითერი, ჭკუის მასწავლებელი (backseat gamer), ადმინობაზე მეოცნებე (wannabe), წაგებას ვერ იტანს (sore loser), პონტაობენ (show off).
+- **Temper** ტემპერამენტი (ხასიათი = personality); **Quiet** წყნარი. Personality scale უბრალო / რბილი / ჩვეულებრივი / ძლიერი / გაზვიადებული.
+- **competitive** კომპეტიტივი / ტურნირის (never საკონკურსო). **died** მოკვდა (never დაიღუპა). **compiler** კომპილერი.
+- **Storage** (disk) დისკის ადგილი (მეხსიერება = RAM). **Follow** (camera) მიყოლა / მიჰყვება. **Unfreeze** გაყინვის მოხსნა.
+- **Studio**: input pin შესასვლელი; reload გადატენვა (not გადატენა); Drop in ჩამოშვება; finish off მიკვლა; hold position ადგილზე დგომა; keyframe საკვანძო კადრი; play a timeline/animation გაშვება (not დაკვრა/უკრავს); Hit Position მოხვედრის პოზიცია; Strip Weapons განიარაღება; Vest ჯავშანჟილეტი; Rank (leaderboard) ადგილი.
+- **Editor/tools**: space character ჰარი; one way / both ways ცალმხრივი / ორმხრივი; beam კოჭი; health (creatures) ჯანმრთელობა, damage დაზიანება; shear ძვრა; flip არეკვლა; nudge ოდნავ გაწევა; pan გაწევა; Tops / Bottoms ზედა / ქვედა კიდეები; One tap ვანთაპი; machine (creature) მექანიზმი; magenta checker ვარდისფერ-შავი ჭადრაკი.
+

@@ -42,7 +42,7 @@
     "downloadFilePointsOutside": "ამ ჩამოტვირთულში ფაილია, რომელიც მის გარეთ მიუთითებს ({{file}}), ამიტომ არ დაყენდა.",
     "downloadFileWhoseName": "ამ ჩამოტვირთულში ფაილია, რომლის სახელიც არ ჯდება ({{file}}: {{reason}}), ამიტომ არ დაყენდა.",
     "downloadTwoFilesUnpack": "ამ ჩამოტვირთულში ორი ფაილია, რომლებიც ერთნაირად იხსნება ({{path}}), ამიტომ არ დაყენდა.",
-    "downloadUnpacksFileFar": "ეს ჩამოტვირთული იშლება ასე: {{packed}} ფაილიდან {{unpacked}} — გაცილებით მეტი, ვიდრე ნამდვილი სათამაშო კონტენტი, ამიტომ არ გაიხსნა.",
+    "downloadUnpacksFileFar": "ეს ჩამოტვირთული {{packed}} ფაილიდან {{unpacked}}-მდე იხსნება — გაცილებით მეტი, ვიდრე ნამდვილი სათამაშო კონტენტი, ამიტომ არ გაიხსნა.",
     "lonerStrikeCreationsCome": "Loner-Strike-ის ნამუშევრები .zip ფაილებად მოდის; ეს არ არის, ამიტომ არ დაყენდა.",
     "lonerStrikePackagesCome": "Loner-Strike-ის პაკეტები .zip ფაილებად მოდის; ეს არ არის, ამიტომ არ დაყენდა.",
     "thisDownloadHasAFile": "ამ ჩამოტვირთულში ისეთი სახელის ფაილია, რომ სხვაგან შეიძლება მოხვდეს ({{path}}), ამიტომ არ დაყენდა.",
@@ -56,7 +56,7 @@
     "backupMadeNewerLoner": "ეს ბექაპი Loner-Strike-ის უფრო ახალმა ვერსიამ შექმნა. აღსადგენად განაახლე აპი.",
     "backupMissing": "ბექაპს აკლია: {{file}}.",
     "backupPasswordsWebhooksLocked": "ამ ბექაპში პაროლები და ვებჰუკები პაროლითაა დაკეტილი. ჩაწერე ის, ან აღადგინე მათ გარეშე.",
-    "backupRunsPickServer": "ეს ბექაპი თამაშისთვისაა {{game}}, სერვერზე {{name}} კი {{game2}} მუშაობს. აირჩიე სერვერი იმავე თამაშისთვის.",
+    "backupRunsPickServer": "ეს ბექაპი {{game}}-ისთვისაა, სერვერზე {{name}} კი {{game2}} მუშაობს. აირჩიე სერვერი იმავე თამაშისთვის.",
     "compiledPluginsBackupWerent_one": "ბექაპიდან {{count}} დაკომპილირებული პლაგინი არ აღდგა, როგორც აირჩიე. მისი წყარო (.sma) დაბრუნდა, თუ ბექაპში იყო: ხელახლა ააწყვე „მოდების“ გვერდზე.",
     "compiledPluginsBackupWerent_other": "ბექაპიდან {{count}} დაკომპილირებული პლაგინი არ აღდგა, როგორც აირჩიე. მათი წყარო (.sma) დაბრუნდა, თუ ბექაპში იყო: ხელახლა ააწყვე „მოდების“ გვერდზე.",
     "copyBeforeUndoRestore": "მანამდე არსებულის ასლი აქაა: {{saved}}. გასაუქმებლად ეს ფაილი აღადგინე („პარამეტრები > ბექაპი და აღდგენა“; მისი პაროლებიც დაბრუნდება).",
@@ -94,8 +94,8 @@
     "lookingUpOnGamebanana": "GameBanana-ზე იძებნება: {{name}}",
     "mapsDownloadsGamebananaDownloadingAgain_one": "GameBanana-დან {{count}} რუკა და ჩამოტვირთული ფონურად ხელახლა იტვირთება („რუკები“ და „მეტი კონტენტი“ აჩვენებს).",
     "mapsDownloadsGamebananaDownloadingAgain_other": "GameBanana-დან {{count}} რუკა და ჩამოტვირთული ფონურად ხელახლა იტვირთება („რუკები“ და „მეტი კონტენტი“ აჩვენებს).",
-    "modFilesBackupWerent_one": "ბექაპში მოდის {{count}} ფაილი არ გამოიყენება: პროგრამული ფაილები და ყველაფერი, რაც დაყენების ჩანაწერში არ წერია, მხოლოდ დაყენებიდან მოდის.",
-    "modFilesBackupWerent_other": "ბექაპში მოდების {{count}} ფაილი არ გამოიყენება: პროგრამული ფაილები და ყველაფერი, რაც დაყენების ჩანაწერში არ წერია, მხოლოდ დაყენებიდან მოდის.",
+    "modFilesBackupWerent_one": "ბექაპში მოდის {{count}} ფაილი არ გამოყენებულა: პროგრამული ფაილები და ყველაფერი, რაც დაყენების ჩანაწერში არ წერია, მხოლოდ დაყენებიდან მოდის.",
+    "modFilesBackupWerent_other": "ბექაპში მოდების {{count}} ფაილი არ გამოყენებულა: პროგრამული ფაილები და ყველაფერი, რაც დაყენების ჩანაწერში არ წერია, მხოლოდ დაყენებიდან მოდის.",
     "modFilesCouldntPut_one": "მოდის {{count}} ფაილი ვერ დაბრუნდა, ამიტომ დაყენება მის მოდს ხელახლა აყენებს: {{files}}.",
     "modFilesCouldntPut_other": "მოდების {{count}} ფაილი ვერ დაბრუნდა, ამიტომ დაყენება მათ მოდებს ხელახლა აყენებს: {{files}}.",
     "modFilesPutBack_one": "ბექაპიდან დაბრუნდა მოდის {{count}} ფაილი, ჩამოტვირთვის გარეშე.",
@@ -146,12 +146,12 @@
     "fileTooBig": "{{what}} ძალიან დიდია — მაქსიმუმი {{max}}.",
     "fileTooBigSize": "{{what}} ძალიან დიდია: {{size}} — მაქსიმუმი {{max}}.",
     "thatCouldntBeOpened": "{{what}} ვერ გაიხსნა.",
-    "thatCouldntBeRead": "{{what}} ვერ წაიკითხა.",
+    "thatCouldntBeRead": "{{what}}: წაკითხვა ვერ მოხერხდა.",
     "thatIsntAPictureLoner": "ეს ისეთი სურათი არ არის, რომელსაც Loner-Strike წაიკითხავს. გამოიყენე PNG, JPEG, BMP, TGA ან WebP ფაილი.",
     "thatPictureCouldntBeRead": "ამ სურათის წაკითხვა ვერ მოხერხდა.",
     "thatPictureIsTooBig": "ეს სურათი ძალიან დიდია: {{width}}×{{height}} — მაქსიმუმი {{max}}×{{max}}.",
     "thatPictureLooksDamaged": "ეს სურათი დაზიანებული ჩანს.",
-    "theCouldntBeRead": "{{what}} ვერ წაიკითხა.",
+    "theCouldntBeRead": "{{what}}: წაკითხვა ვერ მოხერხდა.",
     "what": {
       "answer": "პასუხი",
       "demo": "დემო",
@@ -193,11 +193,11 @@
     "wordCantStart": "სიტყვა ;-ით ვერ დაიწყება."
   },
   "connect": {
-    "routerDidntAnswerUpnp": "შენმა როუტერმა არ უპასუხა. შეიძლება UPnP მის პარამეტრებში გამორთულია: პორტი თავად გადაამისამართე, ან ვირტუალური LAN გამოიყენე.",
+    "routerDidntAnswerUpnp": "შენმა როუტერმა არ უპასუხა. შეიძლება UPnP მის პარამეტრებში გამორთული იყოს: პორტი თავად გადაამისამართე, ან ვირტუალური LAN გამოიყენე.",
     "routerDidntSayInternet": "შენმა როუტერმა არ თქვა, რა არის მისი ინტერნეტ-მისამართი. სანაცვლოდ სცადე playit.gg.",
     "routerDidntSayInternetAddress": "შენმა როუტერმა არ თქვა, რა არის მისი ინტერნეტ-მისამართი.",
     "routerRefusedOpenPort": "შენმა როუტერმა პორტის გახსნაზე უარი თქვა ({{reason}}). თავად გადაამისამართე TCP {{port}} ამ კომპიუტერზე, ან ვირტუალური LAN გამოიყენე.",
-    "yourRouterDidntAnswerUpnp": "შენმა როუტერმა არ უპასუხა. შეიძლება UPnP მის პარამეტრებში გამორთულია, ან არ უჭერს მხარს. სანაცვლოდ სცადე playit.gg.",
+    "yourRouterDidntAnswerUpnp": "შენმა როუტერმა არ უპასუხა. შეიძლება UPnP მის პარამეტრებში გამორთული იყოს, ან როუტერი მას მხარს არ უჭერდეს. სანაცვლოდ სცადე playit.gg.",
     "yourRouterRefusedToOpen": "შენმა როუტერმა პორტის გახსნაზე უარი თქვა ({{reason}}). სანაცვლოდ სცადე playit.gg."
   },
   "consolehints": {
@@ -221,7 +221,7 @@
       "thatIsntAClaimToken": "ეს რეგისტრაციის ტოკენი არ არის.",
       "theAppsCopyOfLs": "აპის ls-control-ის ასლი საკონტროლო ჯამს არ ემთხვევა. აპის ხელახლა დაყენებამ უნდა გაასწოროს."
     },
-    "applicantsSteamIDIsntOne": "კანდიდატის SteamID ისეთი არ არის, რომელიც მოწვევას შეუძლია ატაროს.",
+    "applicantsSteamIDIsntOne": "კანდიდატის SteamID მოწვევაში ვერ ჩაიწერება.",
     "bothYouNeedSame": "სერვერის გასაზიარებლად ორივეს Loner-Strike-ის ერთი ვერსია გჭირდებათ (პირველი ორი რიცხვი). მფლობელს აქვს {{version}}.",
     "changeCantUndone": "ამ ცვლილების დაბრუნება შეუძლებელია.",
     "changeIsntLogAny": "ეს ცვლილება ჟურნალში აღარ არის.",
@@ -266,9 +266,9 @@
       "moderatorsBanMuteSteamid": "აქ მოდერატორები ბანს დებენ და ადუმებენ SteamID-ით (STEAM_0:1:12345). თამაშში მყოფი მოთამაშისთვის გამოიყენე „მოთამაშეების“ გვერდი.",
       "moderatorsKickSlapAndSlay": "აქ მოდერატორები აგდებენ, შლაპავენ (slap) და კლავენ (slay) SteamID-ით (STEAM_0:1:12345). თამაშში მყოფი მოთამაშისთვის გამოიყენე „მოთამაშეების“ გვერდი.",
       "moderatorsSendCommandsWithoutQuotes": "მოდერატორები ბრძანებებს ბრჭყალების გარეშე აგზავნიან.",
-      "oneCommandAtATime": "თითო ბრძანება ერთდროულად (; გარეშე).",
+      "oneCommandAtATime": "ერთ ჯერზე მხოლოდ ერთი ბრძანება (; გარეშე).",
       "passwordsKeysStayServers": "პაროლები და გასაღებები სერვერის მფლობელთან რჩება.",
-      "plainLettersNumbersSymbols": "გაგზავნა მხოლოდ უბრალო ასოების, ციფრების და სიმბოლოების შეიძლება.",
+      "plainLettersNumbersSymbols": "გაგზავნა მხოლოდ ლათინური ასოების, ციფრების და სიმბოლოების შეიძლება.",
       "startWithTheCommandsPlain": "დაიწყე ბრძანების უბრალო სახელით (ბრჭყალების გარეშე).",
       "thatCommandCantBeSent": "ამ ბრძანების გაგზავნა არ შეიძლება."
     },
@@ -299,7 +299,7 @@
       "aGroupCantGoInside": "ჯგუფი თავის თავში ვერ ჩაჯდება.",
       "aKeyIsToCharacters": "გასაღები 1-დან 63 სიმბოლომდეა, ჰარებისა და ბრჭყალების გარეშე.",
       "aValueIsAtMost": "მნიშვნელობა მაქსიმუმ 1023 სიმბოლოა, ბრჭყალებისა და ახალი ხაზების გარეშე.",
-      "everyEntityNeedsAClassname": "ყოველ ენთითის classname სჭირდება.",
+      "everyEntityNeedsAClassname": "ყოველ ენთითს classname სჭირდება.",
       "groupNameCharactersWithout": "ჯგუფის სახელი 1-დან 64 სიმბოლომდეა, ბრჭყალების გარეშე.",
       "namesCantEmptySpaces": "სახელები ცარიელი ან ჰარიანი ვერ იქნება.",
       "namesValuesCantQuotes": "სახელებში და მნიშვნელობებში ბრჭყალები და ახალი ხაზები არ შეიძლება.",
@@ -311,7 +311,7 @@
       "pickTwoOrMoreThings": "გასასწორებლად მონიშნე ორი ან მეტი ობიექტი.",
       "somethingPickedHasNo": "მონიშნულთაგან რაღაცას რუკაზე ადგილი არ აქვს.",
       "textureNameLettersDigits": "ტექსტურის სახელი 1-დან 15-მდე ასო, ციფრი ან სიმბოლოა, ჰარების გარეშე.",
-      "thatEditWasntUnderstood": "ეს ცვლილება ვერ გაიგო.",
+      "thatEditWasntUnderstood": "ეს ცვლილება გაუგებარია.",
       "thatGroupNoLongerExists": "ეს ჯგუფი აღარ არსებობს.",
       "thatNameIsTooLong": "ეს სახელი ძალიან გრძელია (მაქსიმუმ 63 სიმბოლო).",
       "thatValueIsTooLong": "ეს მნიშვნელობა ძალიან გრძელია (მაქსიმუმ 1023 სიმბოლო).",
@@ -341,10 +341,10 @@
       "textureIsntMapsWads_one": "ტექსტურა „{{name}}“ რუკის არცერთ WAD-ში არ არის ({{count}} ბრაში).",
       "textureIsntMapsWads_other": "ტექსტურა „{{name}}“ რუკის არცერთ WAD-ში არ არის ({{count}} ბრაში).",
       "things": {
-        "onlySpawnsAboutMoreUsual_one": "გუნდისთვის {{team}} მხოლოდ {{count}} სპაუნია ({{classname}}); ჩვეულებრივ 10 ან მეტია.",
-        "onlySpawnsAboutMoreUsual_other": "გუნდისთვის {{team}} მხოლოდ {{count}} სპაუნია ({{classname}}); ჩვეულებრივ 10 ან მეტია.",
-        "spawnsOutsideEveryBuyZone_one": "გუნდის {{team}} {{count}} სპაუნი მისი ყველა ყიდვის ზონის გარეთაა.",
-        "spawnsOutsideEveryBuyZone_other": "გუნდის {{team}} {{count}} სპაუნი მისი ყველა ყიდვის ზონის გარეთაა."
+        "onlySpawnsAboutMoreUsual_one": "{{team}} გუნდისთვის მხოლოდ {{count}} სპაუნია ({{classname}}); ჩვეულებრივ 10 ან მეტია.",
+        "onlySpawnsAboutMoreUsual_other": "{{team}} გუნდისთვის მხოლოდ {{count}} სპაუნია ({{classname}}); ჩვეულებრივ 10 ან მეტია.",
+        "spawnsOutsideEveryBuyZone_one": "{{team}} გუნდის {{count}} სპაუნი მისი ყველა ყიდვის ზონის გარეთაა.",
+        "spawnsOutsideEveryBuyZone_other": "{{team}} გუნდის {{count}} სპაუნი მისი ყველა ყიდვის ზონის გარეთაა."
       },
       "views": {
         "theCompiledMapsLeavesCant": "დაკომპილირებული რუკის ფოთლების (leaves) წაკითხვა ვერ ხერხდება."
@@ -437,8 +437,8 @@
       "theThumbnailIsntAPng": "მინიატურა არ არის 1 MB-ზე ნაკლები PNG სურათი."
     },
     "rmf": {
-      "brushesCouldntReadClosed_one": "{{count}} ბრაში დახურულ ფორმად ვერ წაიკითხა და გამოტოვებულია.",
-      "brushesCouldntReadClosed_other": "{{count}} ბრაში დახურულ ფორმად ვერ წაიკითხა და გამოტოვებულია.",
+      "brushesCouldntReadClosed_one": "{{count}} ბრაშის დახურულ ფორმად წაკითხვა ვერ მოხერხდა და ის გამოტოვებულია.",
+      "brushesCouldntReadClosed_other": "{{count}} ბრაშის დახურულ ფორმად წაკითხვა ვერ მოხერხდა და ის გამოტოვებულია.",
       "curvedSurfacesJCK_one": "{{count}} მრუდი ზედაპირი (J.A.C.K. patches) GoldSrc რუკებში ვერ გამოიყენება და გამოტოვებულია.",
       "curvedSurfacesJCK_other": "{{count}} მრუდი ზედაპირი (J.A.C.K. patches) GoldSrc რუკებში ვერ გამოიყენება და გამოტოვებულია.",
       "fileImpossibleTextLength": "ამ ფაილს ({{format}}) ბაიტზე {{byte}} ტექსტის შეუძლებელი სიგრძე აქვს.",
@@ -593,8 +593,8 @@
   },
   "mcp": {
     "studio_tools": {
-      "aiAgentWantsWritePlace_one": "AI აგენტს უნდა ჩაწეროს {{count}} ადგილის სახელი რუკის {{map}} nav-ში (ბოტების რუკა). ძველი nav „ისტორიაში“ ინახება. დავუშვა?",
-      "aiAgentWantsWritePlace_other": "AI აგენტს უნდა ჩაწეროს {{count}} ადგილის სახელი რუკის {{map}} nav-ში (ბოტების რუკა). ძველი nav „ისტორიაში“ ინახება. დავუშვა?"
+      "aiAgentWantsWritePlace_one": "AI აგენტს სურს ჩაწეროს {{count}} ადგილის სახელი {{map}} რუკის nav-ში (ბოტების რუკა). ძველი nav „ისტორიაში“ ინახება. დავუშვათ?",
+      "aiAgentWantsWritePlace_other": "AI აგენტს სურს ჩაწეროს {{count}} ადგილის სახელი {{map}} რუკის nav-ში (ბოტების რუკა). ძველი nav „ისტორიაში“ ინახება. დავუშვათ?"
     }
   },
   "modevote": {
@@ -630,15 +630,15 @@
     "portBusy": "პორტს {{port}} სხვა პროგრამა იყენებს, შეიძლება Loner-Strike-ის მეორე ასლი. დახურე, მერე „ტელეფონით წვდომა“ გამორთე და ისევ ჩართე."
   },
   "playvoice": {
-    "couldntSaveKey": "push-to-talk ღილაკის userconfig.cfg-ში შენახვა ვერ მოხერხდა ({{reason}}).",
+    "couldntSaveKey": "„დააჭირე და ილაპარაკე“ კლავიშის userconfig.cfg-ში შენახვა ვერ მოხერხდა ({{reason}}).",
     "didntStart": "ხმა არ ჩაირთო ({{reason}}).",
-    "keyCantBeBound": "თამაში ამ ღილაკს push-to-talk-ისთვის ვერ იყენებს. აირჩიე სხვა.",
-    "keyTaken": "ეს ღილაკი დაკავებულია (სროლა ან Loner-Strike-ის მენიუები). აირჩიე სხვა.",
+    "keyCantBeBound": "თამაში ამ კლავიშს „დააჭირე და ილაპარაკე“-სთვის ვერ გამოიყენებს. აირჩიე სხვა.",
+    "keyTaken": "ეს კლავიში დაკავებულია (სროლა ან Loner-Strike-ის მენიუები). აირჩიე სხვა.",
     "noProgram": "Loner-Strike-ის ამ ასლში ხმის პროგრამა არ არის. აპის ხელახლა დაყენებამ უნდა გაასწოროს.",
     "stopped": "ხმა გაჩერდა ({{reason}})."
   },
   "plugins": {
-    "amxModXIsntInstalled": "AMX Mod X აქ ჯერ არ არის დაყენებული. ჯერ საფუძვლები დააყენე.",
+    "amxModXIsntInstalled": "AMX Mod X აქ ჯერ არ არის დაყენებული. ჯერ ძირითადი ნაკრები დააყენე.",
     "compilerDidntRun": "კომპილერი არ გაეშვა.",
     "couldntFindGamesInstall": "კომპილაციისთვის ამ თამაშის ინსტალაცია ვერ მოიძებნა.",
     "crossoverIsntInstalledInApplications": "CrossOver არ არის დაყენებული „Applications“-ში, ამიტომ პლაგინი ვერ დაკომპილირდება. სანაცვლოდ მისი .amxx დაამატე.",
@@ -842,12 +842,12 @@
       "lonerStrikesFilesAreIncomplete": "Loner-Strike-ის ფაილები არასრულია ({{vendor}} აკლია). აპის ხელახლა დაყენებამ უნდა გაასწოროს."
     },
     "core": {
-      "compilerCrashed": "კომპილაცია ვერ მოხერხდა: {{path}}: კომპილერი დაქრაშდა. სრული დაყენება ხელახლა გაუშვი, რომ კიდევ ერთხელ სცადოს.",
-      "compilerCrashedCrossover": "კომპილაცია ვერ მოხერხდა: {{path}}: კომპილერი დაქრაშდა (CrossOver-ში ეს ხანდახან ხდება). სრული დაყენება ხელახლა გაუშვი, რომ კიდევ ერთხელ სცადოს.",
+      "compilerCrashed": "{{path}}: კომპილაცია ვერ მოხერხდა: კომპილერი დაქრაშდა. სრული დაყენება ხელახლა გაუშვი, რომ კიდევ ერთხელ სცადოს.",
+      "compilerCrashedCrossover": "{{path}}: კომპილაცია ვერ მოხერხდა: კომპილერი დაქრაშდა (CrossOver-ში ეს ხანდახან ხდება). სრული დაყენება ხელახლა გაუშვი, რომ კიდევ ერთხელ სცადოს.",
       "compiling": "კომპილირდება {{name}} ({{number}}/{{total}})",
-      "couldntCompile": "კომპილაცია ვერ მოხერხდა: {{path}}: {{reason}}",
-      "couldntCompileCrossoverIsntInstalled": "კომპილაცია ვერ მოხერხდა: {{path}}: CrossOver არ არის დაყენებული „Applications“-ში.",
-      "couldntCompileTheCompilerDidnt": "კომპილაცია ვერ მოხერხდა: {{path}}: კომპილერი არ გაეშვა ან ძალიან დიდხანს მუშაობდა.",
+      "couldntCompile": "{{path}}: კომპილაცია ვერ მოხერხდა: {{reason}}",
+      "couldntCompileCrossoverIsntInstalled": "{{path}}: კომპილაცია ვერ მოხერხდა: CrossOver არ არის დაყენებული „Applications“-ში.",
+      "couldntCompileTheCompilerDidnt": "{{path}}: კომპილაცია ვერ მოხერხდა: კომპილერი არ გაეშვა ან ძალიან დიდხანს მუშაობდა.",
       "couldntCopyTheModeMap": "რეჟიმის რუკების ნაკრების კოპირება ვერ მოხერხდა: {{name}} ({{reason}}).",
       "couldntReadFromLonerStrikes": "Loner-Strike-ის ფაილებიდან წაკითხვა ვერ მოხერხდა: {{path}} ({{reason}}).",
       "keptChangesVersionsBeside": "შენი ცვლილებები შენარჩუნდა: {{path}}. ამ ვერსიისა გვერდით დევს სახელით {{path}}.new.",
@@ -932,7 +932,7 @@
       "llamaCppDownloadMissing": "llama.cpp-ის ჩამოტვირთულს llama-server აკლია."
     },
     "smarterChatDoesntRun": "AI საუბარი ასეთ კომპიუტერზე ჯერ არ მუშაობს.",
-    "tooSlowSoAWritten": "ძალიან ნელია, ამიტომ დაწერილი ხაზი გამოიყენებოდა.",
+    "tooSlowSoAWritten": "ძალიან ნელია, ამიტომ წინასწარ დაწერილი ფრაზა გამოიყენებოდა.",
     "typeSomethingFirst": "ჯერ რამე ჩაწერე."
   },
   "sounds": {
@@ -962,15 +962,15 @@
       "couldntReadTheFile": "ფაილის წაკითხვა ვერ მოხერხდა ({{reason}}).",
       "fileIsntMore": "ეს ფაილი აღარ არის.",
       "fileIsntProjectsFolder": "ეს ფაილი პროექტის საქაღალდეში არ არის.",
-      "isntKindFilePickers": "ასეთ ფაილს ამომრჩევები არ იღებენ.",
+      "isntKindFilePickers": "ასეთ ფაილს ასარჩევი ველები არ იღებენ.",
       "nothingToImport": "იმპორტისთვის არაფერია.",
-      "pickerTakesModel": "ეს ამომრჩევი მოდელს (.mdl) იღებს.",
-      "pickerTakesSound": "ეს ამომრჩევი ხმას (.wav) იღებს.",
-      "pickerTakesSprite": "ეს ამომრჩევი სპრაიტს (.spr) იღებს.",
+      "pickerTakesModel": "ეს ველი მხოლოდ მოდელს (.mdl) იღებს.",
+      "pickerTakesSound": "ეს ველი მხოლოდ ხმას (.wav) იღებს.",
+      "pickerTakesSprite": "ეს ველი მხოლოდ სპრაიტს (.spr) იღებს.",
       "projectIsntYourRecent": "ეს პროექტი შენს ბოლო რუკის პროექტებში აღარ არის.",
       "projectsFolderCantRead": "ამ პროექტის საქაღალდის წაკითხვა შეუძლებელია.",
       "thatsMoreThanMb": "ეს {{maxMb}} MB-ზე მეტია.",
-      "theFilePickerIsntAvailable": "ფაილის ამომრჩევი მიუწვდომელია.",
+      "theFilePickerIsntAvailable": "ფაილის არჩევის ფანჯარა მიუწვდომელია.",
       "theGameHasItsOwn": "თამაშს უკვე აქვს საკუთარი ფაილი სახელით {{file}}. აირჩიე სხვა სახელი.",
       "thisServerIsOnAnother": "ეს სერვერი სხვა კომპიუტერზეა: ფაილები იქ დაამატე.",
       "tooManyFilesAtOnce": "ერთდროულად ძალიან ბევრი ფაილია."
@@ -1016,7 +1016,7 @@
       "thatsPlacesNavHold": "ადგილები: {{places}}; nav-ში მაქსიმუმ {{max}} ეტევა.",
       "theNavCouldntBeSaved": "nav-ის რუკების საქაღალდეში შენახვა ვერ მოხერხდა ({{reason}}).",
       "theNewNavDidntCome": "ახალი nav უკან წაკითხვისას იგივე არ გამოვიდა. არაფერი შენახულა.",
-      "theNewNavDidntRead": "ახალი nav უკან ვერ წაიკითხა ({{reason}}). არაფერი შენახულა."
+      "theNewNavDidntRead": "ახალი nav-ის უკან წაკითხვა ვერ მოხერხდა ({{reason}}). არაფერი შენახულა."
     },
     "community": {
       "atMostScreenshots": "მაქსიმუმ {{max}} სქრინშოტი.",
@@ -1135,12 +1135,12 @@
       "crossoverIsntInstalledInApplications": "CrossOver არ არის დაყენებული „Applications“-ში. კომპილერი მისით ეშვება, ისევე როგორც თამაში.",
       "mapHasNoBrushes": "რუკაში ჯერ ბრაშები არ არის. ჯერ ოთახი დახატე.",
       "mapLeaksSoCant": "რუკას ხვრელი (leak) აქვს, ამიტომ ვერ დასრულდება. დახურე ღრიჭო, რომელშიც წითელი ხაზი გადის, და ხელახლა დააკომპილირე.",
-      "sdhltDownloadIsntFile": "SDHLT-ის ჩამოტვირთული ის ფაილი არ არის, რომლითაც Loner-Strike შემოწმდა, ამიტომ არ გამოიყენა. მოგვიანებით სცადე.",
-      "sdhltsLinuxDownloadMissing": "SDHLT-ის Linux ჩამოტვირთულს ზოგი პროგრამა აკლია, ამიტომ არ გამოიყენა.",
-      "sdhltsLinuxProgramsDidnt": "SDHLT-ის Linux პროგრამები არ დაემთხვა ფაილს, რომლითაც Loner-Strike შემოწმდა, ამიტომ არ გამოიყენა. მოგვიანებით სცადე.",
+      "sdhltDownloadIsntFile": "SDHLT-ის ჩამოტვირთული ის ფაილი არ არის, რომლითაც Loner-Strike შემოწმდა, ამიტომ არ გამოყენებულა. მოგვიანებით სცადე.",
+      "sdhltsLinuxDownloadMissing": "SDHLT-ის Linux ჩამოტვირთულს ზოგი პროგრამა აკლია, ამიტომ არ გამოყენებულა.",
+      "sdhltsLinuxProgramsDidnt": "SDHLT-ის Linux პროგრამები არ დაემთხვა ფაილს, რომლითაც Loner-Strike შემოწმდა, ამიტომ არ გამოყენებულა. მოგვიანებით სცადე.",
       "thatAreaIsTooSmall": "ეს ზონა კომპილაციისთვის ძალიან პატარაა ან ძალიან შორსაა.",
       "theMapCompilerNeedsA": "რუკის კომპილერს ამაზე ახალი Linux სჭირდება (glibc 2.29; ამ სისტემას აქვს {{version}}): Ubuntu 20.04, Debian 11, Linux Mint 20 ან უფრო ახალი.",
-      "theSdhltDownloadIsMissing": "SDHLT-ის ჩამოტვირთულს ზოგი პროგრამა აკლია, ამიტომ არ გამოიყენა.",
+      "theSdhltDownloadIsMissing": "SDHLT-ის ჩამოტვირთულს ზოგი პროგრამა აკლია, ამიტომ არ გამოყენებულა.",
       "theresNoFreeFloor": "კორდონში მოთამაშის გასაჩენად თავისუფალი იატაკი არ არის."
     },
     "creaturekind": {
@@ -1193,9 +1193,9 @@
       "lastStandReadsLaststand": "ბოლო ბრძოლა რუკის დაწყებისას [laststand]-ს კითხულობს (მასში დასახელებული ტიპები ამ რუკისთვის იტვირთება).",
       "notAModelPath": "ეს მოდელის მისამართი არ არის.",
       "notInYourGamesFolders": "შენი თამაშის საქაღალდეებში არ არის.",
-      "notSaved": "არ შეინახა: {{text}}",
-      "notSavedWouldCome": "არ შეინახა: {{name}} თამაშში სხვანაირი გამოვიდოდა ({{setting}}: მიღებულია {{got}}, საჭირო იყო {{wanted}}). ფაილში იქ შეიძლება ისეთი რამაა, რაც სტუდიას არ ესმის.",
-      "notSavedWouldntGame": "არ შეინახა: {{name}} თამაშში არ იქნებოდა (ძალიან ბევრი ტიპი?).",
+      "notSaved": "არ შენახულა: {{text}}",
+      "notSavedWouldCome": "არ შენახულა: {{name}} თამაშში სხვანაირი გამოვიდოდა ({{setting}}: მიღებულია {{got}}, საჭირო იყო {{wanted}}). ფაილში იქ შეიძლება ისეთი რამაა, რაც სტუდიას არ ესმის.",
+      "notSavedWouldntGame": "არ შენახულა: {{name}} თამაშში არ იქნებოდა (ძალიან ბევრი ტიპი?).",
       "spawnedAtSpawn": "არსება ({{kind}}) თამაშშია, ტერორისტების სპაუნზე.",
       "spawnedWhereLooking": "არსება ({{kind}}) თამაშშია, იქ, საითაც იყურები.",
       "thatIsntACreatureTypes": "ეს არსების ტიპის სახელი არ არის.",
@@ -1239,7 +1239,7 @@
       "startingGameDemo": "თამაში შენი დემოთი ეშვება…",
       "switchedGameDemo": "თამაში შენს დემოზე გადაირთო.",
       "theGameCantBeTold": "თამაშს ვერ ვეტყვით, ჩართოს დემო, რომლის სახელშიც ასეთი ასოებია. ჯერ გადაარქვი (მაგ. {{name}}).",
-      "theGameIsOpenAlready": "თამაში უკვე გახსნილია. გახსენი მისი კონსოლი (~ ღილაკი) და ჩაწერე: {{command}}",
+      "theGameIsOpenAlready": "თამაში უკვე გახსნილია. გახსენი მისი კონსოლი (~ კლავიში) და ჩაწერე: {{command}}",
       "theresAlreadyADemoCalled": "უკვე არის დემო სახელით {{name}}.",
       "thisDemoHasNoPlayer": "ამ დემოში მოსიარულე მოთამაშე არ არის (HLTV დემო კამერას მისდევს და არა მოთამაშეს).",
       "thisDemoIsTooBig": "ეს დემო შიგნით ჩასახედად ძალიან დიდია.",
@@ -1264,7 +1264,7 @@
         "copiedFilesIntoGameS_other": "თამაშის ჩამოტვირთვების საქაღალდეში დაკოპირდა {{count}} ფაილი.",
         "copiedFilesNextProject_one": "პროექტის გვერდით დაკოპირდა {{count}} ფაილი.",
         "copiedFilesNextProject_other": "პროექტის გვერდით დაკოპირდა {{count}} ფაილი.",
-        "copyThemWhere": "სად დავაკოპირო?",
+        "copyThemWhere": "სად დავაკოპიროთ?",
         "couldntMake": "შექმნა ვერ მოხერხდა: {{parent}} ({{reason}}).",
         "filesNameIsntModel": "ამ ფაილის სახელი არც მოდელის, არც სპრაიტის, არც ხმის და არც ცის მისამართია.",
         "foundAllIntoGame_one": "ნაპოვნია {{count}} დაკარგული ფაილი და თამაშში დაკოპირდა.",
@@ -1298,7 +1298,7 @@
         "fromLastCompile": "ბოლო კომპილაციიდან",
         "geometryFix": "მცირე დეტალები func_detail-ზე მიაბი, რომ სამყაროს ფოთლები არ დაყოს; მრგვალ ფორმებს ნაკლები გვერდი; NULL უხილავ წახნაგებზე.",
         "lightingFix": "დიდ წახნაგებზე ტექსტურის დიდი მასშტაბი (ნაკლები lightmap-ის ნიმუში); NULL ან SKY უხილავ წახნაგებზე.",
-        "liveEdictsFix": "ნაკლები ცოცხალი ენთითი: უსახელო სინათლეები, func_detail და func_group არ ითვლება; env_sprite, cycler_sprite და ambient_generic თითოეული ითვლება.",
+        "liveEdictsFix": "ნაკლები აქტიური ენთითი: უსახელო სინათლეები, func_detail და func_group არ ითვლება; env_sprite, cycler_sprite და ambient_generic თითოეული ითვლება.",
         "liveEntitiesFix": "უსახელო სინათლეები კომპილაციისას ქრება; გამოიყენე ნაკლები info_ და env_ დამხმარე, ან ერთი multi_manager ბევრი სამიზნისთვის.",
         "liveModelsFix": "func_wall-ები, რომლებიც არასოდეს მოძრაობენ და არ იცვლებიან, ერთში გააერთიანე (ან func_detail გახადე); ყოველი კარი, ტრიგერი და მსხვრევადი ობიექტი ერთი მოდელია.",
         "liveTexturesFix": "იშვიათად გამოყენებული ტექსტურები რუკაში უკვე არსებულებით ჩაანაცვლე („რედაქტირება > ძებნა და ჩანაცვლება“).",
@@ -1329,14 +1329,14 @@
       "couldntWriteFilePick": "ფაილის იქ ჩაწერა ვერ მოხერხდა. აირჩიე სხვა საქაღალდე.",
       "fgdFileCouldntRead": "ამ FGD ფაილის წაკითხვა ვერ მოხერხდა: {{reason}}",
       "fileCantUsed": "ეს ფაილი ვერ გამოიყენება.",
-      "fileIsntRecentList": "ეს ფაილი ბოლოების სიაში აღარ არის.",
+      "fileIsntRecentList": "ეს ფაილი ბოლოს გახსნილების სიაში აღარ არის.",
       "fileIsntThereAny": "ეს ფაილი აღარ არის. შეიძლება გადაიტანეს ან წაშალეს.",
       "filemgr": {
         "couldntMake": "შექმნა ვერ მოხერხდა: {{path}} ({{reason}}).",
         "fileStaysKindModels": "ფაილი თავის ტიპთან რჩება: მოდელები models/-ში, სპრაიტები sprites/-ში, ხმები sound/-ში.",
         "keepFilesTypeEnding": "ფაილის ტიპი (დაბოლოება) შეინარჩუნე: .mdl, .spr, .wav ან .wad.",
-        "mapStillUsesPlacesDelete_one": "რუკა ჯერ კიდევ იყენებს ფაილს {{file}} ({{count}} ადგილას). მაინც წავშალო?",
-        "mapStillUsesPlacesDelete_other": "რუკა ჯერ კიდევ იყენებს ფაილს {{file}} ({{count}} ადგილას). მაინც წავშალო?",
+        "mapStillUsesPlacesDelete_one": "რუკა ჯერ კიდევ იყენებს ფაილს {{file}} ({{count}} ადგილას). მაინც წავშალოთ?",
+        "mapStillUsesPlacesDelete_other": "რუკა ჯერ კიდევ იყენებს ფაილს {{file}} ({{count}} ადგილას). მაინც წავშალოთ?",
         "otherProjectsFolderMayUse_one": "ამ საქაღალდეში {{count}} სხვა პროექტიც შეიძლება იყენებდეს; განახლდა მხოლოდ გახსნილი.",
         "otherProjectsFolderMayUse_other": "ამ საქაღალდეში {{count}} სხვა პროექტიც შეიძლება იყენებდეს; განახლდა მხოლოდ გახსნილი.",
         "thatOneIsYoursAlready": "ეს უკვე შენია.",
@@ -1348,7 +1348,7 @@
       "folderCantUsed": "ეს საქაღალდე ვერ გამოიყენება.",
       "importexport": {
         "fileCantCopied": "ამ ფაილის კოპირება შეუძლებელია.",
-        "importMostFilesOnce": "ერთდროულად მაქსიმუმ {{max}} ფაილის იმპორტი.",
+        "importMostFilesOnce": "ერთდროულად მაქსიმუმ {{max}} ფაილის იმპორტი შეიძლება.",
         "importedFiles_one": "იმპორტირდა {{count}} ფაილი.",
         "importedFiles_other": "იმპორტირდა {{count}} ფაილი.",
         "saveTheProjectFirstImported": "ჯერ პროექტი შეინახე: იმპორტირებული ფაილები მის საქაღალდეში მიდის. ან ჩადე ისინი თამაშში „ხელსაწყოები > საკუთარის დამატებით“.",
@@ -1569,7 +1569,7 @@
       "nothingToChangeTheGame": "შესაცვლელი არაფერია: თამაში უკვე ამ პარამეტრებს იყენებს.",
       "ownGameIsntComputer": "შენი თამაში ამ კომპიუტერზე არ არის.",
       "previousBack": "შენი წინა {{file}} დაბრუნდა: {{label}}.",
-      "tookBuildersSettingsRestart": "ამომწყობის პარამეტრები ამოღებულია ({{label}}, {{file}}). საკუთარზე დასაბრუნებლად თამაში გადატვირთე."
+      "tookBuildersSettingsRestart": "კონსტრუქტორის პარამეტრები ამოღებულია ({{label}}, {{file}}). თამაშის საკუთარ პარამეტრებზე დასაბრუნებლად თამაში გადატვირთე."
     },
     "playshots": {
       "thatScreenshotCouldntBeRead": "ამ სქრინშოტის წაკითხვა ვერ მოხერხდა.",
@@ -1578,8 +1578,8 @@
     "plugins": {
       "alreadyFileCalledMy": "„ჩემს პლაგინებში“ უკვე არის ფაილი სახელით {{file}}.",
       "alreadyFileCalledPick": "უკვე არის ფაილი სახელით {{file}}. აირჩიე სხვა სახელი.",
-      "amxModXIsnt": "AMX Mod X შენს თამაშში ჯერ არ არის დაყენებული. ჯერ საფუძვლები დააყენე („მოდების“ გვერდი).",
-      "amxModXIsntInstalled": "AMX Mod X შენს თამაშში ჯერ არ არის დაყენებული. ჯერ საფუძვლები დააყენე.",
+      "amxModXIsnt": "AMX Mod X შენს თამაშში ჯერ არ არის დაყენებული. ჯერ ძირითადი ნაკრები დააყენე („მოდების“ გვერდი).",
+      "amxModXIsntInstalled": "AMX Mod X შენს თამაშში ჯერ არ არის დაყენებული. ჯერ ძირითადი ნაკრები დააყენე.",
       "compiledWarnings_one": "დაკომპილირდა, {{count}} გაფრთხილებით.",
       "compiledWarnings_other": "დაკომპილირდა, {{count}} გაფრთხილებით.",
       "compilerDidntRunTook": "კომპილერი არ გაეშვა, ან ძალიან დიდხანს მუშაობდა.",
@@ -1616,7 +1616,7 @@
       "thePluginStudioOnlyTries": "პლაგინების სტუდია პლაგინებს მხოლოდ შენს თამაშში, ამ კომპიუტერზე სცდის.",
       "theSaveDialogIsntAvailable": "შენახვის ფანჯარა მიუწვდომელია.",
       "theresAlreadyAFileCalled": "უკვე არის ფაილი სახელით {{name}}. აირჩიე სხვა სახელი.",
-      "yourGameHasNoAmx": "შენს თამაშს AMX Mod X-ის კომპილერი ჯერ არ აქვს. ჯერ საფუძვლები დააყენე („მოდების“ გვერდი)."
+      "yourGameHasNoAmx": "შენს თამაშს AMX Mod X-ის კომპილერი ჯერ არ აქვს. ჯერ ძირითადი ნაკრები დააყენე („მოდების“ გვერდი)."
     },
     "replay": {
       "couldntReadTheFile": "ფაილის წაკითხვა ვერ მოხერხდა: {{reason}}",
@@ -1718,10 +1718,10 @@
         "pickWhichFunctionCall2": "აირჩიე, რომელი ფუნქცია გამოიძახოს.",
         "pickWhichMacroUse": "აირჩიე, რომელი მაკროსი გამოიყენოს.",
         "pickWhichTimerStop": "აირჩიე, რომელი ტაიმერი გააჩეროს.",
-        "timelinePerPlayerTooBusy_one": "ეს თაიმლაინი თითო მოთამაშეზე ერთხელ ეშვება (32 ასლამდე), თითოეული წამში {{rate}} განახლებით: წამში {{updates}} განახლებამდე, თითოეული {{count}} ნოდს უშვებს. გაზარდე მისი Tick (0,2 წმ მაინც გლუვად ჩანს), Update მოკლე დატოვე, ან ერთი თაიმლაინი ყველასთვის გაუშვი.",
-        "timelinePerPlayerTooBusy_other": "ეს თაიმლაინი თითო მოთამაშეზე ერთხელ ეშვება (32 ასლამდე), თითოეული წამში {{rate}} განახლებით: წამში {{updates}} განახლებამდე, თითოეული {{count}} ნოდს უშვებს. გაზარდე მისი Tick (0,2 წმ მაინც გლუვად ჩანს), Update მოკლე დატოვე, ან ერთი თაიმლაინი ყველასთვის გაუშვი.",
-        "timelineTooBusy_one": "ეს თაიმლაინი წამში {{updates}} განახლებას აკეთებს, თითოეული {{count}} ნოდს უშვებს. გაზარდე მისი Tick (0,2 წმ მაინც გლუვად ჩანს), Update მოკლე დატოვე, ან ერთი თაიმლაინი ყველასთვის გაუშვი.",
-        "timelineTooBusy_other": "ეს თაიმლაინი წამში {{updates}} განახლებას აკეთებს, თითოეული {{count}} ნოდს უშვებს. გაზარდე მისი Tick (0,2 წმ მაინც გლუვად ჩანს), Update მოკლე დატოვე, ან ერთი თაიმლაინი ყველასთვის გაუშვი."
+        "timelinePerPlayerTooBusy_one": "ეს თაიმლაინი თითო მოთამაშეზე ერთხელ ეშვება (32 ასლამდე), თითოეული წამში {{rate}} განახლებით: წამში {{updates}} განახლებამდე, თითოეული {{count}} ნოდს უშვებს. გაზარდე მისი „ტიკი“ (0,2 წმ მაინც გლუვად ჩანს), „განახლების“ ჯაჭვი მოკლე დატოვე, ან ერთი თაიმლაინი ყველასთვის გაუშვი.",
+        "timelinePerPlayerTooBusy_other": "ეს თაიმლაინი თითო მოთამაშეზე ერთხელ ეშვება (32 ასლამდე), თითოეული წამში {{rate}} განახლებით: წამში {{updates}} განახლებამდე, თითოეული {{count}} ნოდს უშვებს. გაზარდე მისი „ტიკი“ (0,2 წმ მაინც გლუვად ჩანს), „განახლების“ ჯაჭვი მოკლე დატოვე, ან ერთი თაიმლაინი ყველასთვის გაუშვი.",
+        "timelineTooBusy_one": "ეს თაიმლაინი წამში {{updates}} განახლებას აკეთებს, თითოეული {{count}} ნოდს უშვებს. გაზარდე მისი „ტიკი“ (0,2 წმ მაინც გლუვად ჩანს), „განახლების“ ჯაჭვი მოკლე დატოვე, ან ერთი თაიმლაინი ყველასთვის გაუშვი.",
+        "timelineTooBusy_other": "ეს თაიმლაინი წამში {{updates}} განახლებას აკეთებს, თითოეული {{count}} ნოდს უშვებს. გაზარდე მისი „ტიკი“ (0,2 წმ მაინც გლუვად ჩანს), „განახლების“ ჯაჭვი მოკლე დატოვე, ან ერთი თაიმლაინი ყველასთვის გაუშვი."
       },
       "graphFileTooBig": "გრაფის ეს ფაილი გრაფისთვის ძალიან დიდია.",
       "graphIsntThereAny": "ეს გრაფი აღარ არის.",
