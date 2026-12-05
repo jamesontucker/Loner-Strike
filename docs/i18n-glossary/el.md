@@ -392,3 +392,97 @@ Bot chatter = Φωνές bots, Normal = Κανονικό.
 Bot people archetypes: Greek slang nicknames, CS slang kept (Lurker, Camper, Tryhard, Rager,
 Rage quitter, Backseat gamer, Coach, Leetspeak, AWP whore); trait values are neuter
 adjectives agreeing with "το bot" (Χαλαρό, Φλύαρο, Ψυχρό, Ζεστό).
+
+## Terms settled while translating (merged from the helpers' notes, 2026-12-05)
+
+- Game names: {{game}} is always Counter-Strike 1.6 or Condition Zero, which Greek treats as neuter brand names (το Counter-Strike, του Condition Zero); the article goes on the implied noun, the name itself is never declined. Servers, maps and modes get a noun in front: «ο server {{name}}», «το map {{map}}», «το mode {{mode}}»; people get a colon form («Admin πλέον: {{name}}»).
+- face: έδρα in backend messages (server.json, common), kept as "face" in the map editor where it sits beside brush/entity/key.
+- Bot style names identical in app and game file (GMS_GM_BOTSTYLE_V).
+
+- component (gm_components) = component (το component, τα components)
+- creature = πλάσμα; projectile = βλήμα; barricade = οδόφραγμα; crate = κιβώτιο; supply drop = εφόδια (ρίψη εφοδίων)
+- extraction = διαφυγή; zone stage = στάδιο ζώνης; turret = πυργίσκος; tier = βαθμίδα
+- timer = χρονόμετρο; vector = διάνυσμα; marker (map marker) = δείκτης; objective marker = δείκτης στόχου
+- Trigger Volume = trigger volume; transform = transform; prop = prop
+- knocked down / downed = κάτω / πεσμένος (avoid agreement: "περιμένει σήκωμα"); revive/get up = σήκωμα, σηκώνω
+- flow pin "Then" = Μετά; "Goes on when it's done." = Συνεχίζει όταν τελειώσει.
+- Runs when = Εκτελείται όταν; node help names nodes/pins in «…» with the Greek title
+- Action titles: Ορισμός X / Λήψη X / Αφαίρεση X / Δημιουργία X; Give X = Δώσε X; event/action title collisions -> action as imperative (Τερμάτισε τον γύρο, Άνοιξε κιβώτιο, Ξεκίνα κύμα)
+- Yes/No (type) = Ναι/Όχι; Anything = Οτιδήποτε; Flow = Ροή
+- Runs X = Εκτελεί το «X»; Runs when ... = Εκτελείται όταν ...; Optional = Προαιρετικό; Needs a wire = Χρειάζεται καλώδιο
+- Leave it empty to use the setting = Άφησέ το κενό για να ισχύει η ρύθμιση
+- A wire into the pin of the same name is used instead = Αν συνδέσεις καλώδιο στο pin με το ίδιο όνομα, χρησιμοποιείται εκείνο
+- Pick one: = Διάλεξε:; A number from X to Y = Αριθμός από X έως Y
+- Casting = Casting (kept); handle = handle; index (array) = index; key (data table / map) = κλειδί; keys (entity key=value) = keys
+- Details (panel) = «Λεπτομέρειες»; My mode = «Το mode μου»; Limits (settings group) = «Όρια» (setting names inside kept English: Player Command uses a second, Top Players places, Loop sounds at once, Trigger volumes at once)
+- cooldown = cooldown; bind = bind (κάνω bind); semiclip = semiclip; tracer = tracer; decal = decal; prop = prop; sprite = sprite
+- Timeline curve names (Linear, Constant, Ease In/Out, Custom, Auto tangents) kept English in node help
+- radio / announcer lines kept English; "Announcer:" = «Εκφωνητής:»
+- downed = πεσμένος (avoid agreement in labels: «Κάτω», «Περιμένει σήκωμα;»)
+- overview (map overview) = το overview (feature: Δημιουργός ραντάρ); roof = στέγη; outline walls = Περίγραμμα τοίχων
+- brush (Callouts paint tool) = πινέλο; paint / erase / pick = Βάψιμο / Σβήσιμο / Επιλογή; place (callout) = τοποθεσία; floor (story) = όροφος
+- texture = υφή; skin = skin; look (model skin count) = εμφάνιση; bones = οστά; wireframe = Συρμάτινο; props = Props
+- track (music) = κομμάτι; announcer = εκφωνητής; take (recording) = ηχογράφηση; sound pack = πακέτο ήχων; round-end music = μουσική τέλους γύρου
+- coding agent / AI agent = πράκτορας AI (Claude Code etc. "coding agents" kept); bridge = γέφυρα; setup (agent config) = setup
+- Replay "dead" tag = εκτός; "{{killer}} killed {{victim}}" = "{{killer}} σκότωσε: {{victim}}" (no article agreement)
+- Show in {{FOLDER}} = "Εμφάνιση σε {{FOLDER}}", theFolder = φάκελο
+- studio/nodes: all "X· y" joiners replaced by ". Y" (or ", " inside parentheses)
+- Content browser = Εξερευνητής περιεχομένου; Content drawer = Συρτάρι περιεχομένου; Mine = Δικά μου; Downloaded = Ληφθέντα
+- Budget (panel) = Όρια; Checks = Έλεγχοι (Πρόβλημα / Προειδοποίηση / Σημείωση)
+- Inspect / Outline / History (panels) = Επιθεώρηση / Διάρθρωση / Ιστορικό
+- compiler = μεταγλωττιστής (maps)
+- set off / Sets off / Set off by = ενεργοποιώ / Ενεργοποιεί / Ενεργοποιείται από
+- face = face (το face, τα faces), kept like brush/entity
+- key (entity) = key (το key, τα keys)
+- Frame (camera verb) = Πλαισίωση
+- dock / float = πρόσδεση / αιώρηση
+- Cordon = Cordon (kept); seal = σφράγισμα (σφράγισμα ουρανού / μαύρο σφράγισμα)
+- component / marker = component / marker (kept); mode kit = κιτ mode(s)
+- Tool names: Επιλογή, Μετακίνηση, Περιστροφή, Κλίμακα, Κορυφή, Κουτί, Κοπή, Entity, Υφή, Μέτρηση, Hint
+- tie to entity / move to world = Δέσιμο σε entity / Μεταφορά στον κόσμο; Ungroup = Κατάργηση ομάδας
+- texture lock / scale lock = κλείδωμα υφής / κλείδωμα κλίμακας; across / down = οριζόντια / κάθετα; Justify = Στοίχιση
+- shear = στρέβλωση; extrude = εξώθηση; nudge = μικρή μετακίνηση
+- pan / orbit / zoom = μετατόπιση / τροχιά / ζουμ; right-drag = δεξί σύρσιμο; scroll = ροδέλα
+- remix = remix (το remix)
+- Collision (render mode) = Σύγκρουση; Wireframe = Συρμάτινο
+- on/off in menu toggles = ναι / όχι
+- Starter prefabs = Αρχικά prefabs; Made by me = Δικά μου
+- marker (map marker, kit marker) = δείκτης (δείκτης map, Δείκτες) — aligned with h1 nodes
+- My mode = Το mode μου; My library = Η βιβλιοθήκη μου; Starter library = Αρχική βιβλιοθήκη
+- Make it mine = Κάν' το δικό μου; Blank mode = Κενό mode; Example modes = Modes-παραδείγματα
+- Quick check / Full check = Γρήγορος έλεγχος / Πλήρης έλεγχος; Test run = Δοκιμαστική εκτέλεση
+- bookmark (canvas view) = σελιδοδείκτης; reroute point = σημείο εκτροπής; comment = σχόλιο
+- Promote to (Local) Variable = Μετατροπή σε (τοπική) μεταβλητή; Collapse to Function = Σύμπτυξη σε Συνάρτηση
+- Context Sensitive = Ανάλογα με το πλαίσιο; break (a wire/link) = αποσύνδεση
+- data table = πίνακας δεδομένων; key column = στήλη κλειδιού; track (Timeline) = κανάλι; key (keyframe) = keyframe; tangent = εφαπτόμενη; interpolation = παρεμβολή
+- Details (panel) = Λεπτομέρειες; Game settings (inspector) = Ρυθμίσεις mode; map advice = Συμβουλές για maps; map makers = mappers
+- example mode names (Infection, Gun Game Lite, King of the Hill, One in the Chamber, Juggernaut, The Quest Giver, Rifle Reward) kept; Last Stand = Τελευταία άμυνα
+- Bot people (tool) = Άτομα bots; Map simulator = Προσομοιωτής maps; Textures & models = Υφές και μοντέλα; Personalize = Εξατομίκευση; Watch & inspect = Παρακολούθηση και εξέταση
+- hint kinds: Σημείο camp, Σημείο sniper, Σημείο άμυνας, Κουμπί, Άλμα, Σκύψιμο, Ζώνη αποφυγής, Προτιμώμενη διαδρομή
+- focus mode = λειτουργία εστίασης; History & restore = Ιστορικό και επαναφορά
+- reach check = έλεγχος προσβασιμότητας; one way / both ways = μίας κατεύθυνσης / και προς τις δύο κατευθύνσεις; drop = πτώση
+- bot knowledge = γνώση των bots; place (callout area name) = μέρος; beam / ledge = δοκάρι / προεξοχή; Precise = Ακρίβεια; Start over = Από την αρχή
+- Game Mode Menu (in game) = Μενού modes
+- warden = Simon ("Simon: name"); Simon Says = Ο Simon λέει; red light green light = Κόκκινο φως, πράσινο φως
+- kill on sight = kill on sight / KOS (kept, JB slang)
+- duels: shot for shot = Βολή για βολή; gun toss = Πέταγμα όπλου; dodgeball = Μήλα (HE); Russian roulette = Ρωσική ρουλέτα; race = Αγώνας δρόμου
+- hide and seek (day) = Κρυφτό / Μέρα κρυφτού
+- extraction = διαφυγή; meeting (vote-out) = σύσκεψη; mystery box = μυστήριο κουτί; upgrade bench = πάγκος αναβάθμισης
+- perks: Αντοχή, Γρήγορα χέρια, Διπλή βολή, Γρήγορο σήκωμα, Ελαφριά πόδια (tags ΑΝΤ ΓΧ ΔΒ ΓΣ ΕΠ)
+- power-ups: Πλήρης ανεφοδιασμός, Διπλά λεφτά, One-hit kills, Αεροπορική επιδρομή
+- healing: Επίδεσμος, Φαρμακείο, Ενεργειακό ποτό; vest = γιλέκο
+- shopkeeper = πωλητής; shop = μαγαζί; supply drop = ρίψη εφοδίων
+- point (capture) = σημείο; contested = υπό αμφισβήτηση
+- dead tag in player list = ", εκτός"
+- RC_PLACE = %dη (θέση); race standings "%s: τερματισμός, 1η θέση"
+- bot styles: Αρχικό|Lobby αρχαρίων|Pub server|Μικτό lobby|LAN party|Matchmaking|Βετεράνοι|Παλιοσειρές|Locked In|Θεοί|Hackers
+- Couldn't X = Δεν ήταν δυνατή η/το <noun> (...); didn't compile = Απέτυχε η μεταγλώττιση
+- hidden server = κρυφός server; bot brain = εγκέφαλος των bots; knowledge (map) = γνώση map
+- face = έδρα; corner (vertex) = κορυφή; texture = υφή; shear = shear; cordon box kept
+- caps.what.* ({{what}}) used as "Υπέρβαση μεγέθους ({{what}})" to avoid gender agreement
+- creature tier = βαθμίδα; enraged = έξαλλο / έξαλλη κατάσταση; stand-in = αναπληρωματικό (μοντέλο); wave mix = μείγμα; weight = βάρος
+- creature templates: Ζόμπι, Δρομέας, Θηρίο (Brute), Δολοφόνος (Assassin), Στρατιώτης, Μίνι πυργίσκος; HL names kept (Headcrab, Gonarch, Snark, Vortigaunt, Hound, Spitter)
+- spray: design = σχέδιο, layer = στρώση, lettering = Γράμματα, words = Κείμενο, full color / one color = Όλα τα χρώματα / Ένα χρώμα, YOUR TAG = ΤΟ TAG ΣΟΥ
+- Teach bots = Μάθε στα bots; Get more = «Βρες κι άλλα»; My plugins = «Τα plugins μου»; Plugin Studio = Στούντιο plugins
+- Security and health panel = «Ασφάλεια και υγεία»; Overview > Maintenance = «Επισκόπηση › Συντήρηση»
+- radio = Ραδιόφωνο; station = σταθμός; Quick actions = Γρήγορες ενέργειες
