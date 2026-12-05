@@ -91,8 +91,8 @@ export function VoiceChoice({ choice, onChange, disabled }: { choice?: VoiceChoi
                 <span className="sc-choice-title">
                   <b>{sizeName(s.size)}</b> <span className="muted">{size(s.bytes)}</span>
                 </span>
-                {s.recommended && <span className="tag ok">{tr("bots:smartChat.recommended")}</span>}
-                <small className="muted">{s.downloaded ? tr("bots:smartChat.downloadedTag") : tr("bots:smartChat.notDownloaded")}</small>
+                {s.recommended && <span className="tag ok">{tv("recommended")}</span>}
+                <small className="muted">{s.downloaded ? tv("downloaded") : tv("notDownloaded")}</small>
               </span>
             </label>
           ))}
