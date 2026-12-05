@@ -1,0 +1,359 @@
+# Glossary: European Portuguese (pt-PT)
+
+AMX Mod X code `pt`. Readers are Portuguese CS 1.6 / CZ players: the LAN party and
+cibercafé generation (old PT clan forums, mIRC, TeamSpeak), today's Discord and YouTube
+crowd, and the pub, mix and Jailbreak/Zombie server regulars. Portuguese CS players keep a lot
+of English and conjugate it: "a ronda", "o bot", "as kills", "o frag", "o respawn", "campar",
+"rushar", "kickar", "dar ban", "o headshot", "o clutch", "o eco". Everything that is not CS
+slang is plain standard European Portuguese, the way Steam, Discord, Windows and macOS write
+it in Portugal. This is **not** pt-BR: no "você", no gerunds, no "tela/arquivo/salvar/baixar/
+time/usuário/celular".
+
+## Tone and typography
+
+- **tu**, casual and direct, with 2nd-person verbs everywhere (app, phone panel, game,
+  Studio help): "Escolhe um mapa", "Tens bots a mais", "O teu servidor". Never "você", never
+  "o senhor". "vocês" only as a real plural addressing several players in game ("Baixem-se!").
+- **Buttons, menu items, tabs with an action: infinitive**, as Windows, macOS and Steam in
+  pt-PT do: Guardar, Cancelar, Fechar, Instalar, Eliminar, Abrir, Jogar.
+  **Instructions inside sentences: tu imperative**: "Escolhe um mapa", "Clica em «Guardar»",
+  "Carrega em F3" (press a key = carregar em; click = clicar em), "Abre o jogo".
+- **Busy labels** (next to a spinner, ending in "…"): **"a" + infinitive**, never a gerund:
+  A guardar…, A carregar…, A instalar…, A ler…, A copiar…, A importar…, A procurar…,
+  A iniciar…, A ligar a {{name}}…, A verificar…, A compilar…, A eliminar…, A atualizar…,
+  A enviar…, A transferir…
+- **Done labels**: past participle, masculine singular when no noun is shown (Guardado,
+  Copiado, Instalado, Cancelado); agree with the noun when it's shown (Cópia feita, Mapa
+  copiado).
+- **Gender-neutral for the user and other players**: "Tens a certeza?" (neutral), never
+  "Estás pronto/sozinho/ligado", never "Bem-vindo/a", never "o/a". Use: "Tudo a postos?",
+  "Só tu aqui" / "Mais ninguém aqui", "Olá!" / "Boas-vindas ao {{name}}" (noun), "Ligação
+  feita". Past tense of verbs is fine ("Entraste", "Saíste do servidor", "Guardaste");
+  avoid "ficaste sozinho", "estás banido" (use "Tens ban", "Levaste kick"). A generic player
+  in rules text is "o jogador" (standard generic masculine, as Steam PT).
+- **Quotes: «…»** (aspas angulares, no inner spaces), inner quotes "…". `common:quoted` =
+  «{{text}}». UI names in sentences always quoted: Clica em «Verificar outra vez». Menu
+  paths: «Definições > App» (`&gt;` in markup texts). In game the same « » (2 bytes each).
+- **Numbers**: decimal comma (`0,5 s`, `1,5x`), thousands with a space (`16 000`). Money stays
+  as the game prints it (`$16,000`, `$800`). Studio help that says what to TYPE into a number
+  field keeps the dot as typed ("um número de 0.1 a 60").
+- **Units**: B / KB / MB / GB, ms, s, min, h, d ("há 3 d"), Hz, kHz, FPS. Space between number
+  and unit (`5 s`, `128 MB`).
+- **Sentence case** for titles, buttons and tabs: «Definições do servidor».
+- Ellipsis "…" (one character). No space before `: ; ! ?`.
+- `common:listSep` = ", ", `listLastSep` = " e ", `sentenceSep` = ". ".
+- **Spelling: AO90 as Portuguese software writes it**: ação, atual, ativo, direção, ótimo,
+  objeto, projeto, seleção, coleção, receção, exceção, perceção, aspeto; but contacto and
+  facto keep their c (pronounced in Portugal). Portugal forms: registo
+  (not registro), equipa, ecrã, ficheiro, utilizador, telemóvel, rato, palavra-passe,
+  transferir, partilhar, aceder, ligação, consola (a consola), separador (tab), predefinido.
+- **Inserted names** ({{name}} {{map}} {{game}} {{mode}}, %s) never get a contracted article
+  that has to agree ("no {{map}}", "da {{name}}"): put a noun in front ("o mapa {{map}}", "no
+  mapa {{map}}", "o jogo {{game}}", "o modo {{mode}}", "o servidor {{name}}") or use a colon
+  ("Eliminado: {{name}}").
+- **Numbers without plural keys**: no noun that has to agree after them; use a colon
+  ("Bots: {{count}}") or a unit abbreviation.
+- **Plurals** (CLDR pt-PT): `_one` = exactly 1, `_other` everything else **including 0**
+  ("0 bots", "1 bot", "2 bots"; "0 mapas", "1 mapa"). `_many` (millions) is optional and not
+  written (falls back to `_other`). A `_one` text that would read "o 1 ficheiro" drops the
+  number: "o único ficheiro", "este ficheiro". In game `_ONE` / `_OTHER` the same way.
+- **Ordinals**: AO90 "3.º" / "3.ª" ("3.ª vaga", "3.ª ronda"). "every 3rd wave" reads best as
+  "a cada {{count}} vagas" (all `_ordinal_*` the same text; only `_ordinal_other` needed).
+  Race places in game: `%d.º`.
+- **Key names** on Portuguese keyboards (as Microsoft and Apple pt-PT name them): Ctrl, Cmd,
+  Shift, Alt, Delete, Retrocesso (Backspace), Enter, Esc, Espaço, Tab, Insert, Home, End,
+  Page Up, Page Down, Caps Lock, Pause, Cima / Baixo / Esquerda / Direita (arrows), Botão
+  esquerdo / direito / do meio (mouse), Botão 4 / 5 do rato, Roda para cima / baixo, Enter
+  (teclado numérico), Teclado numérico {{key}}. Inside sentences: "Ctrl+Z anula", "mantém o
+  Shift premido", "carrega em Delete". On a Mac the app shows ⌘ ⌥ ⇧ ⌃.
+- **In game** (`loner_pt.txt`): same tu and « », lines counted in bytes (á à â ã ç é ê í ó ô
+  õ ú are 2 bytes each): keep them short, drop articles in menu items. ASCII ' as apostrophe.
+
+## Names that stay as they are
+
+Loner-Strike, Counter-Strike, Condition Zero, CS 1.6, CZ, Steam (a Steam), CrossOver, AMX
+Mod X, Metamod, ReHLDS, ReGameDLL, Reunion, GameBanana, Discord, GitHub, YaPB, PODBot,
+playit.gg, Tailscale, ZeroTier, Hamachi, Radmin VPN, map names (de_dust2), commands (`/rtv`,
+`/ready`, `nominate`, `/lr`), cvars, file names, key names inside `{{...}}`, MR12/MR15, HLTV
+(o HLTV), RCON, UPnP, SteamID, FastDL, Cloudflare (a Cloudflare), Quake announcer lines (First
+Blood, Headshot, Godlike), CS radio lines ("Fire in the hole!"), Half-Life soundtrack names, bot
+command examples (misc `botCommands.lines.*`: "go b", "rush a"; the bot parser reads English).
+
+## Gameplay terms
+
+| English | pt-PT | Notes |
+|---|---|---|
+| round | ronda (f) | "a ronda", "as rondas" (Steam PT, PT players); knife round = ronda de facas |
+| match / game (a session) | partida / jogo | "começar um jogo"; the program is "o jogo" |
+| map | mapa (m) | map names never translated |
+| game mode / mode | modo de jogo / modo | |
+| bot / bots | bot / bots | "o bot" |
+| bomb / plant / defuse | bomba (C4) / plantar / desarmar | defuse kit = kit de desarmamento |
+| bomb site | bombsite / local A, B | "bomb A", "site B" fine in game |
+| hostage / rescue | refém / resgatar | |
+| team | equipa | never "time" |
+| Terrorist / T | Terrorista / T | official names "Terroristas", "Contra-Terroristas" |
+| Counter-Terrorist / CT | Contra-Terrorista / CT | |
+| frag / kill | frag / kill (a kill, as kills) | "matar" as verb; scores: Kills, Mortes |
+| death | morte | |
+| score | pontos / pontuação | "Pontos" in tables |
+| headshot | headshot (HS) (m) | |
+| spawn / respawn | spawn (o spawn) / respawn | verb "fazer respawn", "dar spawn"; "renascer" only in long explanations; Revive = reanimar (never mixed with respawn) |
+| freeze time | freeze time | |
+| warmup | aquecimento (warmup) | "aquecimento" in UI |
+| buy / buy menu / buy time | comprar / menu de compras / tempo de compra | |
+| knife | faca | |
+| primaries / pistols | armas principais / pistolas | |
+| HE, flashbang, smoke | granada HE, flash, smoke | "a flash", "a smoke" |
+| AWP, Scout, Deagle, AK, M4 | as the game shows | "a AWP", "a Deagle", "a AK" |
+| friendly fire | fogo amigo | |
+| bunnyhop / bhop | bunny hop / bhop | |
+| spray (logo) / spray (bullets) | spray | "o spray" |
+| clutch, eco, rush, camp | clutch, eco, rush (rushar), campar (camper) | |
+| lurker, entry | lurker, entry | |
+| tilt / teabag / trash talk | tilt (tiltar, tiltado) / teabag / trash talk | |
+| AFK, ping, lag | AFK, ping, lag | "o ping" |
+| scoreboard | tabela de pontuação (TAB) | |
+| clan tag | tag do clã | |
+| half-time / overtime / tactical pause | troca de lado / prolongamento (overtime) / pausa tática | |
+| side | lado | |
+| draw | empate | |
+| captain | capitão | |
+| ready / not ready | prontos / não prontos (of a team) | `/ready` kept |
+| scrim / mix | scrim / mix | |
+| pub server | servidor público / pub | |
+| God mode / noclip | modo Deus / noclip | tag/command "god" stays |
+| wallhack, aimbot, spinbot, triggerbot | kept | cheat names No recoil, No spread, No flash stay |
+| hacker / cheats | hacker / cheats | |
+| rock the vote / rtv | votação de mapa (rtv) | `rtv`, `rtm` as typed |
+| nominate | nomear | |
+| demo | demo (f) | "a demo", "as demos" |
+| kill feed | kill feed | |
+| difficulty | dificuldade | Fácil, Normal, Difícil, Perito |
+| regulars | habituais | "os habituais do servidor" |
+| slot | slot (m) | "os slots" |
+| spectator / spectate | espectador / ver como espectador | |
+| lobby | lobby (m) | |
+
+## Admin actions
+
+| English | pt-PT | Notes |
+|---|---|---|
+| kick | kickar / kick (m) | "levou kick" |
+| ban / unban | banir / ban (m) / tirar o ban (desbanir) | "dar ban" in chat |
+| mute / unmute | silenciar / tirar o silêncio (mutar in chat) | Discord PT: Silenciar |
+| gag | gag | amx_gag kept |
+| slay / slap | slay (matar) / slap (estalo) | |
+| freeze / unfreeze | congelar / descongelar | |
+| roles | Dono, Admin, Moderador, VIP | |
+
+## App terms
+
+| English | pt-PT | Notes |
+|---|---|---|
+| app | app (f) | "a app", "na app" |
+| game (program) | jogo | |
+| Play | Jogar | |
+| server / dedicated server | servidor / servidor dedicado | |
+| host / hosting | alojar / alojamento; "criar o servidor" | "a game you host" = um jogo alojado por ti |
+| setup / set up | instalação / configurar | |
+| Settings | Definições | page name |
+| default(s) | predefinição / predefinido | Restore defaults = Repor predefinições |
+| Presets | Presets (kept; o preset) | "predefinição" means default in pt-PT software, so it can't be presets |
+| Add-ons | Complementos (o complemento) | |
+| mods | mods (o mod) | |
+| file / folder | ficheiro / pasta | |
+| download / upload | transferir (a transferência) / enviar | "Download" button = Transferir |
+| fast downloads | transferências rápidas | |
+| log | registo (logs ok in tech text) | chat log = registo do chat |
+| screen / screenshot | ecrã / captura de ecrã | |
+| mouse | rato | |
+| phone / phone panel | telemóvel / painel do telemóvel | |
+| user | utilizador | |
+| password | palavra-passe | join password = palavra-passe de entrada |
+| share | partilhar | Shared control = Controlo partilhado |
+| connect / connection | ligar / ligação | Can't reach X = Não foi possível ligar a X; status "sem resposta" |
+| access | aceder / acesso | |
+| console | consola (f) | |
+| tab | separador | |
+| link | ligação (URL); vincular (Steam to Discord) | |
+| update | atualização / atualizar | |
+| backup / restore | backup (o backup) / restaurar | Back up = Fazer backup |
+| install / reinstall / repair | instalar / reinstalar / reparar | |
+| Rules (page) | Regras | |
+| Fun & effects | Diversão e efeitos; sidebar "Diversão" | |
+| Get more | Obter mais | |
+| Skins & models | Skins e modelos | |
+| player model | modelo de jogador | |
+| sound pack | pacote de sons | |
+| favorite | favorito | |
+| hidden | oculto | |
+| Find servers | Procurar servidores | |
+| port / router / firewall | porta / router / firewall | |
+| QR code / token | código QR / token | |
+| Lost track of X | Deixou de ser possível acompanhar X | never a calque ("perdemos o rasto") |
+| No X matches | Nenhum X encontrado | |
+| smooth (game) | fluido | |
+| AI agent / AI Conversation | agente de IA / Conversa com IA | |
+| crash | crash / crashar | |
+| report (player) | denúncia / denunciar | |
+| swear filter | filtro de palavrões | |
+| webhook, mirror, tick rate | kept | |
+| claim (server) | reivindicar | |
+| machine (VPS) | máquina | |
+| owner / helper / role / invite | dono / ajudante / cargo / convite | |
+| bot brain | cérebro dos bots | |
+| start options | opções de arranque | |
+
+## UI verbs
+
+| English | pt-PT |
+|---|---|
+| Save / Saving… / Saved | Guardar / A guardar… / Guardado |
+| Cancel / Close / Back | Cancelar / Fechar / Voltar |
+| Try again | Tentar novamente |
+| Delete / Remove | Eliminar / Remover |
+| Start / Stop / Restart | Iniciar / Parar / Reiniciar |
+| Open / Add / Edit | Abrir / Adicionar / Editar |
+| Copy / Copied | Copiar / Copiado |
+| Undo / Redo | Anular / Refazer |
+| Import / Export | Importar / Exportar |
+| Rename | Mudar o nome |
+| Search | Pesquisar |
+| Show / Hide | Mostrar / Ocultar |
+| Switch (game) | Mudar |
+| Got it | Entendido |
+| Reset / Refresh | Repor / Atualizar |
+| Couldn't … | Não foi possível … |
+
+## Feature names (feature-names.md row)
+
+| English | pt-PT |
+|---|---|
+| Game Mode Studio / Studio | Estúdio de modos / Estúdio |
+| Creature Studio / Plugin Studio | Estúdio de criaturas / Estúdio de plugins |
+| Game Mode Menu (in game) | Menu de modos |
+| Tools | Ferramentas |
+| Map viewer / Radar maker / Spray maker / Nav fixer | Visualizador de mapas / Criador de radar / Criador de sprays / Corretor de nav |
+| Callouts | **Callouts** (kept) |
+| Crosshair & config | Mira e config |
+| Replay | **Replay** (kept) |
+| Demo / Demos | **demo / demos** (kept, feminine) |
+| Timeline (Studio) | Linha temporal |
+| Custom Event | Evento personalizado |
+| Community | Comunidade |
+| Add-ons | Complementos |
+| Presets | **Presets** (kept) |
+| Kit | **kit** (kept, Portuguese word) |
+| Badges | Emblemas |
+| Beta | **Beta** (kept) |
+
+Kept, and why: Portuguese players say "replay", "demo", "callouts" and "preset" (and
+"predefinição" is pt-PT software's word for default); "kit" and "beta" are Portuguese words.
+
+## Mode names
+
+Kept: Deathmatch, Gun Game, Zombie Plague, Zombie Escape, Surf, Warcraft 3, Paintball, Kreedz,
+Deathrun, Jailbreak, Base Builder, SoccerJam, SuperHero, Battle Royale, Scoutz & Knivez.
+Translated: Clássico, Todos contra todos, (Equipas), (Solo), Partida (5v5), Arena de facas, Só
+pistolas, Só Deagle, Só AWP, Guerra de granadas, Diversão, Corridas, Última resistência,
+Escondidas (hide and seek, the Portuguese game), Duplas, Esquadrões.
+
+## Bot styles
+
+Original, Lobby de noobs, Servidor pub, Lobby misto, LAN party, Matchmaking, Velha guarda
+(Old-timers), Veteranos, Concentrados (Locked in), Deuses, Hackers.
+
+## Map editor (editor)
+
+| English | pt-PT | Notes |
+|---|---|---|
+| pick / selection | selecionar / seleção | |
+| view / pane | vista | 3D view = vista 3D; Top / Front / Side = Cima / Frente / Lado |
+| grid / snap | grelha / ajustar | "Ajustar à grelha" |
+| brush, face, entity, key, classname | brush, face, entidade, key, classname | |
+| texture, prefab, visgroup, WAD | textura, prefab, visgroup, WAD | |
+| corner / vertex / edge | vértice / aresta | |
+| merge / carve / hollow / clip | unir / recortar (carve) / hollow / clip | |
+| flip / mirror | espelhar | |
+| frame (camera) | enquadrar | |
+| dock / float / fold | ancorar / flutuar / recolher | |
+| leak / pointfile | leak / pointfile | |
+| compile / stage | compilar / etapa | |
+| Playtest | Playtest | |
+| set off (trigger) | ativar | |
+| link (I/O) | ligação | |
+| cordon | cordon | |
+| Outline / Inspector / Checks / Budget | Estrutura / Inspetor / Verificações / Limites | |
+| Hints | Dicas (do mapa) | |
+| Paste special | Colar especial | |
+| Roll / Pitch / Yaw | Roll / Pitch / Yaw | sound pitch = tom |
+
+## Tools and Studio
+
+| English | pt-PT | Notes |
+|---|---|---|
+| node / pin / wire / flow | node / pin / fio / fluxo | "o node", "os pins" |
+| graph / Event Graph | grafo / Event Graph | |
+| Function / Pure Function / Macro | Função / Função pura / Macro | |
+| variable / struct / enum / array / map (collection) | variável / struct / enum / array / map | |
+| snippet / reroute / breakpoint / comment | snippet / reroute / breakpoint / comentário | |
+| canvas | canvas | |
+| debugger | debugger / depuração | |
+| data table | tabela de dados | |
+| track / key (keyframe) | faixa / key | |
+| Quick add: X | Adição rápida: X | X = node title from nodes.json |
+| Rank | Classificação | Posição = position (X, Y, Z) |
+| spot | ponto | |
+| heat map / cover | mapa de calor / cobertura | |
+| one-way / both ways | sentido único / dois sentidos | |
+| drop (nav) | queda | |
+| hiding spot | esconderijo | |
+| teach bots this map | Ensinar o mapa aos bots | |
+| overview (radar) | overview | tool = Criador de radar |
+| crosshair | mira | |
+| duck | agachar | |
+| warning (compiler) | warning | "aviso" for app notices |
+| native / forward / stock / include | kept | |
+| creature / wave / boss / tier | criatura / vaga / boss / tier | |
+| health | vida | |
+| built-in | incluído / de origem | "De origem" as a label |
+| layer / sticker / template | camada / autocolante / modelo | |
+| units | unidades | |
+
+## Studio nodes (studio/nodes.json)
+
+- Titles short, sentence case. **Events**: past statement ("Ronda começou", "Jogador morto",
+  "Jogador fez spawn", "Bomba plantada"). **Actions**: infinitive + object ("Definir vida",
+  "Obter variável", "Criar criatura", "Dar arma"). **Getters**: a noun ("Vida do jogador").
+  **Questions** end with "?" ("Está vivo?", "É bot?").
+- Blueprint nodes: Branch "Ramificação", Sequence "Sequência", Delay "Esperar", For Each Player
+  "Para cada jogador", Select "Selecionar", Clamp "Limitar (clamp)", Lerp.
+- Pins: Then "Depois", True/False "Sim/Não", Index "Índice", Done/Completed "Concluído", Value
+  "Valor", Result "Resultado".
+- Stock help: "Runs this node." "Executa este node." · "Goes on when it's done." "Continua
+  quando termina." · "Needs a wire." "Precisa de um fio." · "Optional." "Opcional." · node,
+  pin and choice names inside help in «…».
+- Animations "correm"/"são reproduzidas", Timelines "são reproduzidas"; "tocar" only for
+  sounds and music.
+
+## In game (loner_pt.txt)
+
+| English | pt-PT | Notes |
+|---|---|---|
+| On / Off | Ligado / Desligado | GMS_*_V |
+| T / CT | T / CT | |
+| USE (key) | USAR | |
+| warden / freeday / freekill / last request | warden / freeday / freekill / last request (LR) | JB slang kept |
+| Simon Says / red light, green light / hide and seek | O rei manda / Macaquinho do chinês / escondidas | the Portuguese playground games |
+| Russian roulette / dodgeball | roleta russa / mata (dodgeball) | |
+| vent | conduta de ventilação | |
+| down / out / revive | caído / fora / reanimar | |
+| squad / loot / crate / zone | squad / loot / caixa / zona | |
+| rarity | Comum, Incomum, Raro, Épico, Lendário | |
+| compass | N, NE, E, SE, S, SO, O, NO | |
+| race place | %d.º | RC_PLACE |
+
+## Settled while translating
+
+(Add terms here as they are settled.)
