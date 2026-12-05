@@ -401,3 +401,69 @@ Mode", "Studio", "Tools", "Map viewer", "Replay", "Demo", "Preset", "Add-ons". T
 player says them. Filipino stays in everything around the name: verbs, linkers, sentences.
 
 ## Settled while translating (2026-12)
+
+### Helper notes (merged 2026-12-05)
+
+#### Studio nodes
+
+Full node title list (EN<TAB>fil): work/fil/a/titles.tsv. Use these exact titles in studio.json.
+- Patterns: Set X = I-set ang X · Get X = Kunin ang X · Give X = Bigyan ng X · Spawn X = I-spawn ang X · Remove X = Alisin ang X · Find X = Hanapin ang X · Make X = Gumawa ng X · Break X (struct/vector/color) = Hatiin ang X · X Of (getter) = X ng player / X ng entity · Is X = X ba? · events = completed aspect (Nagsimula ang round, Napatay ang player)
+- Starters: Round Started = Nagsimula ang round · Player Killed = Napatay ang player · Player Spawned = Nag-spawn ang player
+- For Each Player = Para sa bawat player · For Each (array) = Para sa bawat isa · For Each Row = Para sa bawat row · For Each Creature = Para sa bawat creature
+- Call Function = Tawagin ang function · Call = Tawagin · Call Custom Event = Tawagin ang custom event · Custom Event = Custom event · Set Timer by Function/Event = I-set ang timer gamit ang function/event · Switch on Number/Text/Enum = Switch sa numero/text/enum
+- Studio.json name patterns: Set Timer by {{name}} = I-set ang timer gamit ang {{name}} · Switch on {{name}} = Switch sa {{name}} · Call {{name}} = Tawagin ang {{name}} · Get/Set {{name}} = Kunin ang {{name}} / I-set ang {{name}} · Make/Break {{name}} = Gumawa ng {{name}} / Hatiin ang {{name}}
+- Function Entry = Simula ng function · Return Node = Return node · Macro Entry/Exit = Pasukan / Labasan ng macro · Sequence = Sequence · Multi Gate = Multi gate · Reroute = Reroute point · Timeline = Timeline · Find Marker = Hanapin ang marker · Get Row = Kunin ang row · Player Command = Command ng player · Aim Point = Aim point · On Tick = Bawat tick · Top Players = Mga top player
+- Branch = Branch (kept, Blueprint) · Delay = Maghintay · Print String = I-print ang text · Select = Pumili ng value · Is Valid = Valid ba?
+- Pin types: Flow, Player, Entity, Team, Numero, Oo/Hindi, Text, Vector, Timer, Enum, Struct, Kahit ano, Model, Sprite, Sound, Decal, Model o Sprite, Kulay, NPC, Creature, Projectile, Trigger volume, Objective marker, Component, Sound loop, Variable
+- Stock: Runs this node = Pinapatakbo ang node na ito · Goes on when it's done = Tutuloy kapag tapos na · Optional = Opsyonal · Needs a wire = Kailangan ng wire · Leave it empty to use the setting = Iwanang blangko para gamitin ang setting ng node · an entity (a thing in the map) = entity (isang bagay sa map) · nobody = walang tao (empty player)
+- Examples: "X prints what it gives to the server console." = Ipi-print ng “X” sa server console ang ibinibigay nito. · "When a round starts, X runs." = Pagsimula ng round, tatakbo ang “X”.
+- Downed/knock down: knocked down = bagsak (Pabagsakin, Bumagsak ang player); downed (components) = downed (Gawing downed, Downed ba?); revive = i-revive
+- Pins: Then = Tapos · Done = Tapos na · Each = Bawat isa · True/False = Oo/Hindi · At entity = Sa entity · At position = Sa posisyon · Spawned = Na-spawn · Failed = Pumalya · Success = Tagumpay · Moved = Nailipat · Failure reason = Dahilan ng pagpalya · Victim/Attacker = Biktima/Umatake · Winner = Nanalo · Value = Value · Amount = Halaga · Seconds = Segundo
+- Spawn collision choices: Laging i-spawn, huwag pansinin ang banggaan · Subukan ang malapit na puwesto, pero laging i-spawn · Subukan ang malapit na puwesto, huwag i-spawn kung may harang pa rin · Huwag i-spawn kung may harang · Subukan ulit bawat N segundo hanggang M beses
+- Picked from this mode's own pieces = Pinili mula sa sariling mga piyesa ng mode na ito · A wire into the pin of the same name is used instead = Kung may wire sa pin na may parehong pangalan, iyon ang gagamitin · Pick one: = Pumili ng isa: · and N more = at N pa
+- Sequence pins Then 0/1 = Tapos 0/1 · Holds = Laman · Loop Body = Loop body · Completed = Natapos · Selection = Pinili · Cases = Mga case · Default = Default · Is Valid/Is Not Valid (If Valid pins) = Valid/Hindi valid · Looping = Paulit-ulit · Exit = Labas · Enter = Pasok · Reset = Reset
+- Timeline pins: I-play · I-play mula sa simula · Ihinto · Pabaligtad · Pabaligtad mula sa dulo · I-set ang bagong oras · Bagong oras · Update (kept) · Natapos · Pasulong · Oras
+- Round (math) = I-round off · Round down/up = I-round pababa/pataas · Times (multiplier) = Multiplier · Personality influence = Impluwensya ng personalidad
+- Details panel referenced as “Details”; My mode panel as “My mode” (check studio.json and align)
+- (aligned to studio.json) Details panel = “Detalye” · My mode = “Mode ko” · + Add pin = “+ Magdagdag ng pin” · Data tables = “Mga data table” · Timelines = “Mga timeline” · Custom events = “Mga custom event”
+- Limits group (studio.json limits.*, for whoever does them): group = “Mga limit”; command_rate = Paggamit ng Command ng player bawat segundo; top_players = Bilang ng puwesto sa Mga top player; nodes help quotes them that way
+- limits trigger_volumes = Trigger volume nang sabay (as quoted in Spawn Trigger Volume help)
+- Short-label senses fixed per node: Search by (Find Entities) = Ayon sa · rotation Pitch = Pitch vs sound Pitch = Pitch ng tunog · Dot/Cross (vector) = Dot product/Cross product vs radar Dot = Tuldok · trigger Volume = Trigger volume vs sound Volume = Volume · Arrays > For Each = “Mga array > Para sa bawat isa”
+
+#### Game, Studio, editor
+- Studio UI names as studio.json has them (for nodes.json references): Details panel = “Detalye” · + Add pin = “+ Magdagdag ng pin” · My mode panel = “Mode ko” (sections “Mga graph”, “Mga function”, “Mga variable”, “Mga custom event”, “Mga macro”, “Mga timeline”, “Mga data table”, “Mga struct”, “Mga enum”, “Mga map marker”, “Mga snippet”) · Outputs (inspector) = “Mga output” · Problems = “Mga problema” · Results = “Resulta”
+- Multi gate pins "Out n" = "Labas n" (pins.outN); Macro In/Out (nodeName) = "{{name}}: Pasok" / "{{name}}: Labas"
+- Quick check / Full check = Mabilis na check / Buong check · Test run = Test run (kept, like Playtest) · Make it mine = Gawing akin · Blank mode = Blangkong mode · server cost = Bigat sa server; Cost: (node help) = Bigat:
+- In game: Simon Says = "Sabi ni Simon" (JB_SIMON_* start with it); crouch/stand/jump calls = Yuko!/Tayo!/Talon!; hide and seek = Taguan; shot for shot = Palitan ng tira; gun toss = Hagisan ng baril; Russian roulette kept; perks Matibay / Mabilis na kamay / Double tap / Quick revive / Magaan na paa
+- In game: "%s started the match" pattern (SC_HOST subject) = "%s ang nagsimula ng match." (SC_HOST = "Ang host")
+- Last Stand mode name = "Huling laban" everywhere (also Studio example name)
+- Editor: dock panel tab names kept English (Content, Inspect, Outline, Textures, Gameplay, Budget, Checks, Compile, Project, History, Hints); menu bar names kept (File, Edit, Brush, View, Select, Map, Tools, Help), items translated ("File > I-save", "Help > Tour sa unang map", "Edit > Kopyahin ang properties", "View > Gumalaw gaya ng Blender"); tool names kept (Select, Move, Rotate, Scale, Vertex, Box, Clip, Entity, Texture, Measure, Hint); shape names kept (Cylinder, Wedge...)
+- Editor words: pick = piliin / napili; Hollow, Carve kept, Merge = Pagsamahin; seal (cordon) = takip (itim na takip / sky na takip); Mine (content) = “Akin”; teach bots = Turuan ang bot; check levels Problema / Warning / Paalala; across/down (texture) = pahalang/patayo; facing dirs pataas/pababa/pasilangan/pakanluran/pahilaga/patimog
+
+#### Servers, community, moderation
+- hidden server (bot training/test runs) = nakatagong server
+- Couldn't write X = "Hindi ma-write ang X"; damaged = sira; missing = nawawala / kulang
+- machine identity / fingerprint = identity ng machine / fingerprint; Browse = Mag-browse
+- Security and health (panel) = Seguridad at kalusugan; Repair or remove = Ayusin o alisin
+- Keep running after I close Loner-Strike = Tuloy ang takbo kahit isara ko ang Loner-Strike
+- start options kept English; tick rate kept; player slots = Player slots (label)
+- "Hindi maabot ang X" for couldn't reach a host/list; "Hindi makakonekta sa X" for connect
+- creation (community) = gawa / mga gawa; Must fix = Kailangang ayusin; Works with bots = Gumagana sa bot; Checked with bots = Na-check gamit ang bot; Made with Loner-Strike = Gawa sa Loner-Strike; Featured kept
+- remix = i-remix / remix; publish = i-publish; unlist = Alisin sa listahan; list again = Ilista ulit
+- Owner (role) = May-ari; VIP perks = perks ng VIP; reserved slot kept; abilities kept (noclip, god mode, double jump, grappling hook)
+- Light / Everything included (backup) = Light / Kasama lahat; Backups & defaults = Backups at default; bot people = mga tao ng bot
+- swear filter example uses "puta" catches "putangina"; Star it out = I-asterisk; Don't send it = Huwag ipadala
+- away (AFK) players = AFK na player; Daily restart = Araw-araw na restart; Fast downloads = Fast download
+
+#### App pages (coordinator)
+- Sidebar: Maglaro, Mga bot, Patakaran, Effects, Add-ons, Rotation at extras, Mga player, Moderation, Stats, Mga admin, Welcome page, Kasama ang barkada (page title "Maglaro kasama ang barkada"), Maghanap ng server, Mga map, Mods, Skins at models, Mga sound, Kumuha pa, Mga server, Tools, Settings
+- Who can join = Sino ang pwedeng sumali · Your server = Server mo · Join password = Password sa pagsali · Direct = Direkta · This network = Network na ito
+- Match mode = Competitive mode · Match (5v5) = Competitive (5v5) · Last Stand = Huling laban
+- AI Conversation = Usapang AI · AI & voice tab = “AI at boses” · bot voice commands = voice command sa bot · Always on = Laging naka-on · Push to talk kept
+- Bot quota options quoted: “Nakapirmi”, “Punuin ang server”, “Bawat tao”
+- My plugins = Mga plugin ko · My library = Library ko · Backups & defaults = Backups at default
+- Tool names kept: Map editor, Map doctor, Map simulator, Map viewer, Nav fixer, Radar maker, Spray maker, Bot people, Replay; Textures & models = Textures at models; Demos = Mga demo
+- Archetypes: Adik sa AWP (AWP whore), Batang comshop (LAN rat), Under ng girlfriend, Grammar police, Feeling admin, Pikon (sore loser), Puyat (night owl); regulars = suki
+- Fall height (replay): "nahulog mula sa taas na {{drop}}" / "Nahulog si X (taas na N unit)"
+- Bot command example lines stay English; the note adds that bots understand English only for now
+- Quick add: = “Mabilisang idagdag: <node title>” with titles from nodes.json

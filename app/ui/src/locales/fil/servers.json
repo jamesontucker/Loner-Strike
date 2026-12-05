@@ -229,7 +229,7 @@
     "howManyTimesASecond": "Ilang beses bawat segundo pinapatakbo ng server ang game, kasama ang pag-iisip ng mga bot. Mas mataas, medyo mas smooth pero mas malakas sa CPU, lalo na kung maraming bot. Bagay ang 300 sa karamihan ng server.",
     "n300Recommended": "300 (recommended)",
     "setByTheExtraStart": "Itinakda ng extra start options sa ibaba",
-    "extraStartOptions": "Extra start options",
+    "extraStartOptions": "Dagdag na start options",
     "addedToTheServersCommand": "Idinadagdag sa command line ng server, gaya ng -pingboost 2, simula sa susunod na start. Ang port, map, player slots at mga password ay itinatakda sa itaas.",
     "likePingboost2SysTicrate": "Gaya ng -pingboost 2 +sys_ticrate 1000",
     "none": "Wala",
@@ -690,8 +690,8 @@
     "wiping": "Binubura ang {{name}}…",
     "wrongArch": "{{arch}} ang machine na ito. Sa x86 (AMD o Intel) na machine lang tumatakbo ang Counter-Strike server."
   },
-  "upMin": "up {{min}} min",
-  "upHMin": "up {{h}} h {{min}} min",
+  "upMin": "{{min}} min nang bukas",
+  "upHMin": "{{h}} oras {{min}} min nang bukas",
   "sectionsOf": "Mga section ng {{name}}",
   "portNumber": "port {{port}}",
   "security": {

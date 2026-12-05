@@ -47,7 +47,7 @@
   "puttingBack": "Ibinabalik…",
   "rate": "Rate",
   "rateS": "{{rate}} rate · {{cl_updaterate}}/s",
-  "rawMouseInput": "Raw mouse input",
+  "rawMouseInput": "Raw na mouse input",
   "readingGamesSettings": "Binabasa ang settings ng game mo…",
   "readsMouseDirectlyWithout": "Direktang binabasa ang mouse, walang acceleration ng system",
   "replaces": "Papalitan ang {{keyLabel}}: {{commandWords}}.",

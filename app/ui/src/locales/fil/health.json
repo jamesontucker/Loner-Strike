@@ -165,8 +165,8 @@
   "fellTimes_other": "{{count}} beses",
   "fellTimesDrop_one": "{{count}} beses · bagsak na hanggang {{drop}} unit",
   "fellTimesDrop_other": "{{count}} beses · bagsak na hanggang {{drop}} unit",
-  "deathsBySide_one": "{{count}} death · {{t}} T, {{ct}} CT",
-  "deathsBySide_other": "{{count}} death · {{t}} T, {{ct}} CT",
+  "deathsBySide_one": "{{count}} namatay · {{t}} T, {{ct}} CT",
+  "deathsBySide_other": "{{count}} namatay · {{t}} T, {{ct}} CT",
   "aboveLayer": {
     "time": "{{map}} mula sa itaas: saan pumunta ang mga bot",
     "deaths": "{{map}} mula sa itaas: saan sila namatay",

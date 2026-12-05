@@ -1516,7 +1516,7 @@
           "help": "Local offset (harap, kanan, taas): posisyon o direksyon (X, Y, Z). Opsyonal."
         },
         "angles": {
-          "label": "Rotation (pitch, yaw, roll)",
+          "label": "Ikot (pitch, yaw, roll)",
           "help": "Rotation (pitch, yaw, roll): mga anggulo sa degrees. Opsyonal."
         },
         "angles_offset": {
@@ -2031,7 +2031,7 @@
           "help": "Local offset (harap, kanan, taas): posisyon o direksyon (X, Y, Z). Opsyonal."
         },
         "angles": {
-          "label": "Rotation (pitch, yaw, roll)",
+          "label": "Ikot (pitch, yaw, roll)",
           "help": "Rotation (pitch, yaw, roll): mga anggulo sa degrees. Opsyonal."
         },
         "angles_offset": {
@@ -3136,8 +3136,8 @@
           "label": "Setting",
           "help": "Pumili ng isa: Free for all (1 on), Friendly fire (1 on), Gravity (800 normal), Buy time (minuto), Panimulang pera, Air control (10 normal), Oras ng round (minuto, susunod na round), Freeze time (segundo, susunod na round), Natatapos lang ang round kapag sinabi ng mode (1 on), Team balance (1 on), Max na lamang ng player sa kabilang team (0 kahit ilan), Bomba para sa mga Terrorist (1 on), at 2 pa.",
           "choices": {
-            "mp_freeforall": "Free for all (1 on)",
-            "mp_friendlyfire": "Friendly fire (1 on)",
+            "mp_freeforall": "Free for all (1 naka-on)",
+            "mp_friendlyfire": "Friendly fire (1 naka-on)",
             "sv_gravity": "Gravity (800 normal)",
             "mp_buytime": "Buy time (minuto)",
             "mp_startmoney": "Panimulang pera",
@@ -3145,7 +3145,7 @@
             "mp_roundtime": "Oras ng round (minuto, susunod na round)",
             "mp_freezetime": "Freeze time (segundo, susunod na round)",
             "mp_round_infinite": "Natatapos lang ang round kapag sinabi ng mode (1 on)",
-            "mp_autoteambalance": "Team balance (1 on)",
+            "mp_autoteambalance": "Balanse ng team (1 naka-on)",
             "mp_limitteams": "Max na lamang ng player sa kabilang team (0 kahit ilan)",
             "mp_give_player_c4": "Bomba para sa mga Terrorist (1 on)",
             "ls_down_finish": "Puwedeng tapusin ng kalaban ang downed player (1 on; components)",
@@ -4161,7 +4161,7 @@
           "help": "Local offset (harap, kanan, taas): posisyon o direksyon (X, Y, Z). Opsyonal."
         },
         "angles": {
-          "label": "Rotation (pitch, yaw, roll)",
+          "label": "Ikot (pitch, yaw, roll)",
           "help": "Rotation (pitch, yaw, roll): mga anggulo sa degrees. Opsyonal."
         },
         "angles_offset": {
@@ -4293,7 +4293,7 @@
           "help": "Local offset (harap, kanan, taas): posisyon o direksyon (X, Y, Z). Opsyonal."
         },
         "angles": {
-          "label": "Rotation (pitch, yaw, roll)",
+          "label": "Ikot (pitch, yaw, roll)",
           "help": "Rotation (pitch, yaw, roll): mga anggulo sa degrees. Opsyonal."
         },
         "angles_offset": {
@@ -4425,7 +4425,7 @@
           "help": "Local offset (harap, kanan, taas): posisyon o direksyon (X, Y, Z). Opsyonal."
         },
         "angles": {
-          "label": "Rotation (pitch, yaw, roll)",
+          "label": "Ikot (pitch, yaw, roll)",
           "help": "Rotation (pitch, yaw, roll): mga anggulo sa degrees. Opsyonal."
         },
         "angles_offset": {
@@ -6490,7 +6490,7 @@
       "out": {
         "out": {
           "label": "Steam ID",
-          "help": "Steam ID: text."
+          "help": "Steam ID: bilang text."
         }
       }
     },
@@ -7443,7 +7443,7 @@
           "help": "Local offset (harap, kanan, taas): posisyon o direksyon (X, Y, Z). Opsyonal."
         },
         "angles": {
-          "label": "Rotation (pitch, yaw, roll)",
+          "label": "Ikot (pitch, yaw, roll)",
           "help": "Rotation (pitch, yaw, roll): mga anggulo sa degrees. Opsyonal."
         },
         "angles_offset": {
@@ -7827,12 +7827,12 @@
           "label": "Icon",
           "help": "Pumili ng isa: Buy zone (cart), C4, Defuser, Rescue zone, Escape zone, VIP safety zone, Stopwatch, Bungo, Maliit na C4, Maliit na VIP, Hostage, Dollar sign, at 13 pa.",
           "choices": {
-            "buyzone": "Buy zone (cart)",
+            "buyzone": "Buy zone (kariton)",
             "c4": "C4",
             "defuser": "Defuser",
             "rescue": "Rescue zone",
             "escape": "Escape zone",
-            "vipsafety": "VIP safety zone",
+            "vipsafety": "Safety zone ng VIP",
             "stopwatch": "Stopwatch",
             "smallskull": "Bungo",
             "smallc4": "Maliit na C4",
@@ -15249,8 +15249,8 @@
           "help": "Pumili ng isa: Render mode: Normal, Render mode: Color, Render mode: Texture (see-through), Render mode: Glow (sprite), Render mode: Solid (cut-out), Render mode: Additive (maliwanag, see-through), Effect: Wala, Effect: Pulse, Effect: Mabilis na pulse, Effect: Dahan-dahang fade out, Effect: Strobe, Effect: Flicker, at 13 pa.",
           "choices": {
             "normal": "Render mode: Normal",
-            "color": "Render mode: Color",
-            "texture": "Render mode: Texture (see-through)",
+            "color": "Render mode: Kulay",
+            "texture": "Render mode: Texture (transparent)",
             "glow": "Render mode: Glow (sprite)",
             "solid": "Render mode: Solid (cut-out)",
             "additive": "Render mode: Additive (maliwanag, see-through)",
@@ -15537,7 +15537,7 @@
           "help": "Numero mula 100 hanggang 1000."
         },
         "bhop": {
-          "label": "Auto bunny hop",
+          "label": "Awtomatikong bunny hop",
           "help": "On o off."
         },
         "reset_death": {
@@ -16057,9 +16057,9 @@
           "choices": {
             "buy": "Buy zone",
             "bomb": "Bombsite",
-            "rescue": "Hostage rescue zone",
+            "rescue": "Hostage rescue zone (ligtasan ng hostage)",
             "escape": "Escape zone",
-            "vip": "VIP safety zone"
+            "vip": "Safety zone ng VIP"
           }
         }
       }
@@ -16084,9 +16084,9 @@
           "choices": {
             "buy": "Buy zone",
             "bomb": "Bombsite",
-            "rescue": "Hostage rescue zone",
+            "rescue": "Hostage rescue zone (ligtasan ng hostage)",
             "escape": "Escape zone",
-            "vip": "VIP safety zone"
+            "vip": "Safety zone ng VIP"
           }
         }
       }
@@ -16111,9 +16111,9 @@
           "choices": {
             "buy": "Buy zone",
             "bomb": "Bombsite",
-            "rescue": "Hostage rescue zone",
+            "rescue": "Hostage rescue zone (ligtasan ng hostage)",
             "escape": "Escape zone",
-            "vip": "VIP safety zone"
+            "vip": "Safety zone ng VIP"
           }
         }
       }
@@ -16331,25 +16331,25 @@
           "help": "Pumili ng isa: Immunity (a), Reserved slot (b), Kick (c), Ban (d), Slay at slap (e), Palit ng map (f), Palit ng settings (g), Server config (h), Admin chat (i), Magsimula ng botohan (j), Password ng server (k), RCON (l), at 9 pa.",
           "choices": {
             "a": "Immunity (a)",
-            "b": "Reserved slot (b)",
+            "b": "Reserved na slot (b)",
             "c": "Kick (c)",
             "d": "Ban (d)",
             "e": "Slay at slap (e)",
             "f": "Palit ng map (f)",
             "g": "Palit ng settings (g)",
-            "h": "Server config (h)",
-            "i": "Admin chat (i)",
+            "h": "Config ng server (h)",
+            "i": "Chat ng admin (i)",
             "j": "Magsimula ng botohan (j)",
             "k": "Password ng server (k)",
             "l": "RCON (l)",
-            "m": "Custom level A (m)",
-            "n": "Custom level B (n)",
-            "o": "Custom level C (o)",
-            "p": "Custom level D (p)",
-            "q": "Custom level E (q)",
-            "r": "Custom level F (r)",
-            "s": "Custom level G (s)",
-            "t": "Custom level H (t)",
+            "m": "Custom na level A (m)",
+            "n": "Custom na level B (n)",
+            "o": "Custom na level C (o)",
+            "p": "Custom na level D (p)",
+            "q": "Custom na level E (q)",
+            "r": "Custom na level F (r)",
+            "s": "Custom na level G (s)",
+            "t": "Custom na level H (t)",
             "u": "Mga menu (u)"
           }
         }
@@ -17549,7 +17549,7 @@
           "help": "Local offset (harap, kanan, taas): posisyon o direksyon (X, Y, Z). Opsyonal."
         },
         "angles": {
-          "label": "Rotation (pitch, yaw, roll)",
+          "label": "Ikot (pitch, yaw, roll)",
           "help": "Rotation (pitch, yaw, roll): mga anggulo sa degrees. Opsyonal."
         },
         "angles_offset": {
@@ -17605,16 +17605,16 @@
             "env_spark": "Spark (env_spark)",
             "env_explosion": "Pagsabog (env_explosion: iMagnitude=100)",
             "env_shake": "Yanig ng screen (env_shake)",
-            "env_fade": "Screen fade (env_fade)",
-            "env_render": "Render changer (env_render)",
+            "env_fade": "Fade ng screen (env_fade)",
+            "env_render": "Pampalit ng render (env_render)",
             "env_blood": "Talsik ng dugo (env_blood)",
-            "env_funnel": "Particle funnel (env_funnel)",
-            "env_beverage": "Soda can chute (env_beverage)",
-            "env_shooter": "Model shooter (env_shooter: shootmodel=models/...mdl)",
-            "gibshooter": "Gib shooter (gibshooter)",
+            "env_funnel": "Funnel ng particle (env_funnel)",
+            "env_beverage": "Labasan ng soda (env_beverage)",
+            "env_shooter": "Pambaril ng model (env_shooter: shootmodel=models/...mdl)",
+            "gibshooter": "Pambaril ng gib (gibshooter)",
             "env_beam": "Beam (env_beam: texture=sprites/laserbeam.spr)",
             "env_laser": "Laser (env_laser: texture=sprites/laserbeam.spr)",
-            "ambient_generic": "Sound (ambient_generic: message=ambience/x.wav)",
+            "ambient_generic": "Tunog (ambient_generic: message=ambience/x.wav)",
             "info_target": "Target point (info_target)",
             "path_corner": "Hintuan ng path (path_corner)",
             "trigger_relay": "Relay (trigger_relay)",
@@ -17692,7 +17692,7 @@
           "help": "Local offset (harap, kanan, taas): posisyon o direksyon (X, Y, Z). Opsyonal."
         },
         "angles": {
-          "label": "Rotation (pitch, yaw, roll)",
+          "label": "Ikot (pitch, yaw, roll)",
           "help": "Rotation (pitch, yaw, roll): mga anggulo sa degrees. Opsyonal."
         },
         "angles_offset": {
